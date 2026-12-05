@@ -30,7 +30,7 @@ the game. There is no port and no game data in this repository.
 
 | Piece | On the cartridge | In scope | State today |
 |---|---|---|---|
-| Main executable | ExeFS `.code`, about 5.9 MB loaded at `0x00100000` | yes | 17003 functions found (Ghidra plus `tools/ghidra/DiscoverFunctions.java`), 174 named in `symbols/functions.csv` |
+| Main executable | ExeFS `.code`, about 5.9 MB loaded at `0x00100000` | yes | every function's address and size in [`config/us/functions.csv`](./config/us/functions.csv), names in `symbols/functions.csv`, progress on the [site](https://nojcc.github.io/mm3d-decomp/) |
 | Structures and globals | inside `.code` | yes | `include/z3D.h` |
 | Asset formats | RomFS (`.gar`, `.gar.lzs`, `.zsi`, `.cmb`, `.csab`, `.gzf`) | yes, as formats | `docs/formats/` |
 | System modules and SDK | firmware, `nn::` libraries | no | not studied |
@@ -43,7 +43,7 @@ at `0x00100000`; [`config/versions.json`](./config/versions.json) has its hashes
 and segment layout.
 
 It was compiled with ARM Compiler (armcc) **5.04 build 82** and OoT3D's flags. This
-is **provisional**: it rests on eight small functions so far, and stands until a
+is **provisional**: the matches so far are all under 1 KB, and it stands until a
 function of more than 1 KB matches ([`docs/compiler.md`](./docs/compiler.md)).
 
 Earlier work on this project used USA 1.0's layout (the one Project
@@ -60,26 +60,16 @@ python3 tools/version_map.py 0x1F6524      # -> 001f6314
 
 ## How it works
 
-- **Static RE.** `tools/extract_code.py` pulls `.code` out of a decrypted dump
-  and decompresses it. Ghidra (headless) analyzes it, and the scripts in
-  `tools/` dump functions, decompile them by address and map them to source
-  files.
-- **Source-file attribution.** A function is placed in a module only when its
-  own body loads the address of an assert string naming that `.cpp` file, or
-  when it is called only from such a function. See
-  [`docs/source_file_attribution.md`](./docs/source_file_attribution.md) and
-  [`docs/code_layout.md`](./docs/code_layout.md).
-- **Live RE.** Names and field layouts are checked against the running game in
-  a modded Azahar emulator by reading and writing RAM, injecting input and
-  taking screenshots. A name stays out of the repository until the game's
-  behavior confirms it.
-
-```
-┌──────────────────────────────────────────────────────────────┐
-│  Ghidra headless + tools/*.py + Azahar (live RAM / input)    │
-│  ground truth: the USA 1.1 code.bin, base 0x00100000         │
-└──────────────────────────────────────────────────────────────┘
-```
+- **Matching C.** `src/game/*.cpp` holds C that armcc 5.04, with Grezzo's settings, compiles to
+  the exact bytes of the original functions. `compile.py` splices each one into your own
+  `code.bin` at its address and checks the md5 of the result
+  ([`docs/build_pipeline.md`](./docs/build_pipeline.md)). Most of it so far is zeldaret's C for
+  OoT3D and the N64 game, which share the engine ([`docs/oot3d_shared.md`](./docs/oot3d_shared.md)).
+- **Static RE.** `tools/extract_code.py` pulls the executable out of a decrypted dump. Ghidra
+  (headless) analyzes it, and the scripts in `tools/` list functions, decompile them by address
+  and map them to source files ([`docs/source_file_attribution.md`](./docs/source_file_attribution.md)).
+- **Live RE.** Names and field layouts are checked against the running game in an emulator. A
+  name stays out of the repository until the evidence supports it.
 
 Related work this project draws on (licences and how each is used are in
 [`docs/prior-art.md`](./docs/prior-art.md)):
@@ -92,15 +82,18 @@ Related work this project draws on (licences and how each is used are in
 
 ```
 .
-├── include/z3D.h            structures, globals and constants (USA 1.1)
-├── symbols/functions.csv    named functions: vaddr,name
-├── src/                     decompiled output, one directory per original .cpp
-│                            (regenerated locally, gitignored; see src/README.md)
-├── docs/                    per-subsystem findings (player, camera, UI, save, ...)
-│   └── formats/             RomFS file formats (LzS, GZF, scene files)
-├── tools/                   extraction, Ghidra scripts, attribution
-├── build/                   Ghidra projects and raw decompiler output (gitignored)
-└── scratch/                 your decompressed .code and local work (gitignored)
+├── src/game/                 the matched C, one .cpp per original source file
+├── include/                  z3D.h (structures), functions.h, variables.h, types.h
+├── symbols/                  names: functions.csv and data.csv (vaddr,name)
+├── config/                   versions, the md5, us/functions.csv (every function's address and size)
+├── progress/report.json      the progress report (objdiff)
+├── docs/                     findings per subsystem, file formats, build docs
+├── tools/                    build helpers, checks, Ghidra scripts, the site builder
+├── tests/                    the test suite CI runs
+├── compile.py                the build: compile, splice, link, check
+├── orig/                     your code.bin and exheader (gitignored)
+├── tools_cache/              the compiler (gitignored)
+└── build/                    build output (gitignored)
 ```
 
 ## Setup
@@ -172,9 +165,10 @@ committed report disagrees ([`docs/STYLE.md`](./docs/STYLE.md) covers naming).
 ## Contributing
 
 Contributions are welcome. [`CONTRIBUTING.md`](./CONTRIBUTING.md) covers setup,
-the workflow for identifying and documenting a function, and the rules for
-names. [`docs/STYLE.md`](./docs/STYLE.md) covers naming and file conventions.
-Open an issue to coordinate on something larger or to ask a question.
+matching a function, naming one and the rules; [`docs/STYLE.md`](./docs/STYLE.md) covers
+naming and file conventions, and [`REVIEWING.md`](./REVIEWING.md) is the checklist pull
+requests are reviewed against. Open an issue to coordinate on something larger or to ask a
+question.
 
 ## Legal
 

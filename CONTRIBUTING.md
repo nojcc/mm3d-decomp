@@ -17,7 +17,8 @@ by evidence.
 
 - **The build** (`compile.py`) compiles every file in `src/` with armcc 5.04 build 82
   ([`docs/compiler.md`](./docs/compiler.md)), puts each C function back at its address in your
-  own copy of the game's `code.bin`, and checks the md5 of the result. If a C function is not
+  own copy of the game's `code.bin`, and checks the md5 of the result
+  ([`docs/build_pipeline.md`](./docs/build_pipeline.md) has the details). If a C function is not
   byte-identical to the original, the md5 fails. Nothing from the game is in the repository:
   every byte that is not C comes from your copy at build time.
 - **Progress** is measured by [objdiff](https://github.com/encounter/objdiff): the share of the
@@ -71,7 +72,7 @@ open the repository folder after `python3 compile.py --setup`.
 | `symbols/functions.csv`, `symbols/data.csv` | names of functions and globals, `vaddr,name` |
 | `config/us/functions.csv` | every function's address and size (generated, [`docs/function_table.md`](./docs/function_table.md)) |
 | `progress/report.json` | the committed progress report |
-| `docs/` | evidence for names and layouts, per subsystem; build docs (`compiler.md`, `versions.md`) |
+| `docs/` | evidence for names and layouts, per subsystem; build docs (`build_pipeline.md`, `compiler.md`, `versions.md`) |
 | `tools/` | the build's helpers, checks, Ghidra scripts and the site builder |
 | `tests/` | the test suite CI runs |
 | `orig/`, `build/`, `tools_cache/` | your game files, build output and the compiler (all gitignored) |
@@ -171,7 +172,8 @@ A function can be named before anyone writes it in C, if the evidence holds:
 
 ## 7. Submitting work
 
-Work in a branch on your fork, then open a pull request against `main`.
+Work in a branch on your fork, then open a pull request against `main`. Reviewers go through
+[`REVIEWING.md`](./REVIEWING.md); checking your PR against it first saves a round trip.
 
 - **One focused change per PR:** a few matched functions, a structure, a file format, or one
   tool. Smaller PRs are reviewed and merged sooner.
