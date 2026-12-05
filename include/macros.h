@@ -5,5 +5,7 @@
 
 #define SQ(x) ((x) * (x))
 #define ABS(x) ((x) >= 0 ? (x) : -(x))
+// From zeldaret/mm (CC0-1.0), include/macros.h.
+#define SQXYZ(vec) ((vec).x * (vec).x + (vec).y * (vec).y + (vec).z * (vec).z)
 
 #endif
