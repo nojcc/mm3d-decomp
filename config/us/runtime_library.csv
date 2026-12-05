@@ -1,0 +1,156 @@
+address,name,confidence,evidence
+00100048,srand,confirmed,Fills a 55-word additive-generator table from the seed with LCG multiplier 69069 and sets two lag pointers 24 apart; game boot calls it with the svc 0x28 tick. 0x100074 = srand(1)
+00100084,printf,confirmed,Varargs wrapper passing format and stdout (FILE at 0x7cb1e8) with a va_list to _printf_char_file (0x2ff1a8)
+001000a0,ferror,confirmed,Returns the stream's error flag bit 0x80; called by _printf_char_file after printing to decide whether to return EOF
+001000a8,fputc,confirmed,"Stores a byte at the buffer pointer if count > 0, else calls the buffer-flush routine 0x2ff264; it is the output callback _printf_char_file hands to the printf core"
+001000c8,mbrtowc,confirmed,"(pwc, s, n, ps): feeds bytes to the locale step 0x2ff530, -2 if incomplete, errno 4 (EILSEQ) on bad byte, stores wchar, returns bytes used or 0 for NUL"
+0010016a,mbsinit,confirmed,Returns 1 if the state pointer is NULL or the state word is zero; shares its 9 ARM callers with mbrtowc and mbrlen
+0010017c,mbrlen,confirmed,"(s, n, ps): calls mbrtowc(NULL, s, n, ps or the internal state); the internal-state fetch is a weak call stubbed to NOPs"
+001001a8,_printf_longlong_hex,probable,"Hex printf conversion of a 64-bit value using digit table ""0123456789ABCDEF@0X"", 0x/0X prefix for #, then the int-common routine; holds hex int/ll/%p entries"
+00100240,strcat,confirmed,Finds the NUL at the end of dst then copies src byte by byte including its NUL; returns dst
+00100260,__ARM_exceptions_buffer_init,probable,"Allocates a 0x88-byte emergency exception buffer with an in-use byte; adjacent entries allocate (size <= 128, returns buf+8) and free it"
+001002aa,__cxa_get_globals,probable,"Lazily allocates a 32-byte per-thread C++ EH globals block (terminate handler at +8 defaults to abort, emergency buffer at +28); std::terminate reads it"
+001002f8,__aeabi_vec_dtor_cookie,confirmed,"If the array is non-NULL, reads element size and count from the 8-byte cookie before it and calls __aeabi_vec_dtor; called by __aeabi_vec_delete"
+0010030c,swprintf,confirmed,"(ws, n, fmt, ...): wide printf into a 16-bit buffer bounded at ws+n-1 chars, writes the terminating NUL, returns -1 when the output reached n"
+00100358,strstr,confirmed,"For each haystack position compares against the needle; returns the position when the needle ends, NULL when the haystack ends"
+00100380,wcscpy,confirmed,Copies 16-bit characters up to and including the NUL; returns dst
+0010039c,__aeabi_vec_dtor,confirmed,"(array, dtor, size, count): calls dtor on elements in reverse order and returns array-8, the cookie address; has an ARM-to-Thumb veneer at 0x100394"
+001003c8,_printf_cs_common,probable,Outputs a %c/%s string via the wide (0x10083c) or narrow (0x100438) string writer by the state's wide flag; entries 0x1003de (%c) and 0x1003ee (%s)
+00100400,,unknown,Not a function start: the final bx lr of the wide format-fetch routine at 0x1003f8 (loads the next 16-bit format char and advances by 2)
+00100402,_printf_wchar_common,probable,"Wide twin of _printf_char_common (0x2ff22a): builds the printf state with wide flag 1 and the 16-bit format fetcher at 0x1003f8, calls the core 0x2ff7b0"
+00100428,_snputwc,probable,swprintf's output callback: stores a 16-bit char and advances the pointer only while it is below the end pointer; the name is a guess
+00100438,_printf_str,probable,"Writes a byte string to the printf state: length limited by precision (flag 0x20), pre-padding, per-char output callback, post-padding"
+0010048a,wcslen,confirmed,"Counts 16-bit characters up to the NUL; the same block also holds _printf_int_dec at 0x1004a4 (divides by 10 via __rt_udiv10, sign prefixes - + space)"
+00100510,atoi,probable,"Saves errno, calls strtol(s, NULL, 10), restores errno; atoi and atol are identical on ARM"
+001005ac,memcmp,confirmed,"Compares word-at-a-time when both pointers are aligned, then byte-wise, returning the first byte difference; never stops at NUL"
+00100620,sprintf,confirmed,"(buf, fmt, ...): calls _printf_char_common with output callback _sputc (0x300130), then writes the terminating NUL with _sputc"
+0010065e,__set_errno,probable,Stores its argument into errno via the errno-address routine 0x2ff570; called from 9 ARM sites
+0010066c,strtol,confirmed,"Skips ctype spaces, handles sign, calls the unsigned core 0x1006dc, and on overflow sets errno 2 (ERANGE) and returns 0x7fffffff or 0x80000000"
+001006dc,_strtoul,probable,"Unsigned conversion core: 0x/0X prefix, base auto-detect 8/10/16, 16-bit halves for overflow (errno 2, returns -1), sets endptr"
+00100784,strncat,confirmed,"Appends at most n bytes of src at dst's NUL, stopping at src's NUL, and terminates; returns dst"
+001007b0,__aeabi_vec_ctor_nocookie_nodtor,confirmed,"(array, ctor, size, count): calls ctor on each element in forward order and returns the array; 95 ARM callers"
+001007d2,__aeabi_vec_cctor_nocookie_nodtor,confirmed,"(dst, src, size, count, cctor): calls cctor(dst, src) pairwise if cctor is non-NULL, returns dst; block also holds snprintf at 0x100800"
+0010083c,_printf_mbtowc,probable,"In wide printf, a byte string is converted to wide with the locale mbrtowc step (0x2ff530), padded, and each wide char sent to the callback"
+001008cc,_printf_wstr,probable,"Wide twin of _printf_str: 16-bit string limited by precision, pre-padding, output, post-padding; block also holds 64-bit decimal at 0x10092c"
+0010099c,wcsncpy,confirmed,"Copies exactly n 16-bit chars, padding with zeros after src's NUL; returns dst"
+001009b8,wcsncmp,confirmed,Compares up to n 16-bit chars stopping at the first NUL or difference; returns the difference
+001009e0,__cpp_initialize__aeabi_,confirmed,Walks a table of 144 self-relative words (0x64aae8 to 0x64ad28) calling each target; RVCT's relative init_array runner for static constructors
+00100a04,vsnprintf,confirmed,"(buf,size,fmt,va): end=buf+size-1, calls _printf_char_common with the _snputc callback at 0x100a3c (bounded store), then NUL-terminates via _sputc."
+00100a4c,_printf_wctomb,probable,"Prints a 16-bit wide string for %ls: converts each wchar via the locale wcrtomb helper, honours precision, pre/post padding, emits bytes through the putc callback."
+00100b10,_printf_lcs_common,probable,"Picks the wide or narrow %lc/%ls writer by a state flag; extra entries at 0x100b26 (%lc, stores wchar+NUL) and 0x100b36 (%ls, precision -1) branch into it."
+00100b48,_printf_longlong_oct,probable,"Builds octal digits (&7 +'0') of a 64-bit value, '#' flag adds a '0' prefix, then calls _printf_int_common."
+00100b8c,_printf_int_oct,probable,"Fetches an int from va_list, truncates with _printf_truncate_unsigned, calls the octal formatter; entry 0x100ba4 is the 64-bit va_arg variant (_printf_ll_oct)."
+00100bb8,sscanf,confirmed,Varargs; sets up a string source (length -1) with _sgetc/_sbackspace callbacks and calls __vfscanf_char then __vfscanf.
+00100bf8,,unknown,"Calls __rt_raise(12 = SIGPVFN, pure virtual function called, arg); reached from a tiny stub at 0x103240 that is likely __cxa_pure_virtual."
+00100c04,strrchr,confirmed,"Scans a byte string to its NUL remembering the last match of (char)c, NUL included; block tail 0x100c1c is a wide copy (n*2 bytes passed to an ARM memcpy)."
+00100c28,_scanf_longlong,probable,"scanf integer conversion into a 64-bit accumulator (__aeabi_lmul by base), handles sign and 0x/0 prefixes, stores 64-bit result."
+00100d72,_scanf_int,probable,Same shape as the 64-bit one but with a 32-bit accumulator; stores to char/short/int according to hh/h flags.
+00100ebc,_scanf_string,probable,"%s/%c/%[ conversion, narrow input to narrow output: skips spaces unless %c/%[, tests a 256-bit charset bitmap, stores bytes and NUL."
+00100fb0,__vfscanf_char,probable,"Installs the narrow format reader (0x100fa4) and isspace (0x101434) into the scanf state, clears wide mode, calls __vfscanf."
+00101000,_sbackspace,probable,"Not a real function start: middle of _sbackspace at 0x100ff4 (string scanf unget: if not at EOF and not at start, ptr--, count++)."
+00101010,_sbackspace,probable,"Not a real function start: tail of _sbackspace at 0x100ff4 (return 0, or -1 on failure)."
+00101018,_scanf_mbtowc,probable,%ls/%l[ with narrow input: converts each byte via the locale mbrtowc helper and stores 16-bit wide chars plus terminator.
+00101138,_scanf_wctomb,probable,"%s/%[ with wide input: matches chars against a wide charset list, converts each via the wcrtomb helper and stores bytes."
+00101220,_scanf_wstring,probable,%ls/%l[ with wide input stores 16-bit chars; this block also holds _initio at 0x1012f0 (opens stdin/stdout/stderr via freopen) and _terminateio at 0x1013c8.
+0010142c,,unknown,Two-instruction wrapper calling std::terminate; its only reference is as the fallback new-handler inside operator new at 0x302688.
+00101434,isspace,confirmed,Returns __rt_ctype_table()[c] & 1 (__ARM_CT_S); block also contains the %a formatter _printf_fp_hex_real at 0x101450.
+00101640,_printf_fp_hex_real,probable,"Not a real function start: middle of the %a hex-float formatter at 0x101450 (decimal exponent digits via /1000,/100,/10, then padding)."
+00101724,__vfscanf,confirmed,"scanf core: walks the format via callbacks, handles %, *, width, hh/h/l/ll/L/j/z/t, %n, %[ bitmap, and dispatches to the _scanf_* converters."
+00101abc,,unknown,Converts a sign plus 0xFF-terminated decimal digit buffer and exponent to a double using _btod_etento and extended mul/div; sets errno ERANGE on overflow.
+00101cd0,_scanf_really_real,probable,"scanf floating conversion: sign, inf/nan and hex sub-parsers, locale decimal point, digit/exponent collection, stores float or double."
+00101f94,fwrite,confirmed,"(ptr,size,nmemb,FILE): copies size*nmemb bytes into the stream buffer with memcpy, falls back to __flsbuf per byte, returns nmemb."
+00102504,catgets,probable,"Takes (catd, set, msg, default string), looks the catd up in the open-catalog table and returns the default string unchanged; a stub catgets."
+00102524,catopen,probable,Stub catalog open: allocates and frees a byte then returns -1; its result is tested against -1 by __rw_cat_open.
+00102546,std::allocator<char>::allocate,probable,Calls operator new and raises Rogue Wave error 3 (bad_alloc) on null; string rep allocator called with size+14.
+00102568,__rw::__rw_vfmtwhat,probable,"Reads RWSTDERR (default rwstderr:1), opens the catalog via the messages facet, fetches message id and formats it with the va_list."
+001026d8,std::allocator<char>::deallocate,probable,"Thin wrapper over operator delete; called by the string rep release with (rep, size+14, 0)."
+001026e4,__rw::__rw_throw_proc,confirmed,"Default handler stored in the throw-proc pointer: prints Exception: %s. to stderr, or exception/unexpected/bad_alloc text by id, then aborts."
+0010277c,,unknown,Linear search of a small table of open catalog descriptors at 0x6b0a28; helper of the catopen/catgets stubs.
+001027b4,__rw::__rw_cat_open,probable,"Calls catopen, returns -1 on failure, else stores catd plus locale in a free slot of the catalog table (growing it) and returns the index."
+00102822,__rw::__rw_get_locale,probable,"Returns the locale stored with catalog index n in the catalog table, or locale::classic() when out of range."
+00102840,__rw::__rw_get_message,probable,"Given catalog index, set and message id, validates the slot and calls catgets; returns null when catgets returns its default."
+001028b8,,unknown,Non-virtual wrapper calling virtual slot +28 of a codecvt facet; used as a boolean by the char filebuf code.
+001028d4,"std::codecvt<char, char, mbstate_t>::encoding",probable,Wrapper calling do_encoding (vtable +24); result used as bytes-per-char width in filebuf seek code.
+001028e2,"std::codecvt<wchar_t, char, mbstate_t>::encoding",probable,"Same vtable +24 wrapper as 0x1028d4, used by the wchar_t filebuf code."
+0010297c,,unknown,"ctype_byname mask-table builder: classic table for C or POSIX, else setlocale(LC_CTYPE) and convert C-library ctype bits to 256 masks."
+00102a44,std::ctype_byname<char>::ctype_byname,probable,"Builds a mask table via 0x10297c, runs the ctype<char> ctor, sets its own vtable and rebuilds the upper/lower tables."
+00102b90,,unknown,"Rogue Wave exception what() formatter: catalog text or __rw_errors[id] (23 strings), formatted with args and appended to the existing what."
+00102c18,__rw::__rw_exception::__rw_exception,probable,"Runs the std::exception ctor, then sets a vtable whose what() returns the +4 string and clears that string pointer."
+00102c48,,unknown,Default ctor of the 8-byte catalog-table element: catd = -1 plus a copy of locale::classic(); used when the table grows.
+00103180,,unknown,Destructor that destroys a std::string member at +16; referenced from a facet vtable.
+00103190,std::exception::exception,probable,Only stores a vtable pointer; called first by the Rogue Wave exception ctor.
+0010319c,__cxa_vec_new2,confirmed,"Args (count, size, padding, ctor, dtor, alloc, dealloc); allocates count*size+padding, writes ARM cookie {size, count} at -8 and runs ctor per element."
+00103248,__cxa_vec_new,confirmed,"Forwards (count, size, padding, ctor, dtor) to __cxa_vec_new2 with default allocation and the delete function."
+001033a0,,unknown,Destructor that frees the data pointer at +0 of a vector-like holder; used for the locale implementation's facet array.
+001033bc,,unknown,Returns &data[i] for a word array (data at +0); identical to 0x302cd0.
+001033c4,,unknown,"Resizes the catalog table: allocates new 8-byte elements, copy-constructs old ones, default-fills the rest, frees the old array."
+00103502,,unknown,"Rogue Wave string rep allocation with growth (n + n/2 + n/8, at least n+32), via _C_get_rep; returns the data pointer."
+00103534,std::string::replace,probable,"Rogue Wave basic_string replace(pos1, n1, s, slen, pos2, n2); raises error 9 out_of_range and 8 length_error, reallocates or memmoves in place."
+001036b0,std::string::operator=,probable,"assign(const char*): strlen then replace, or clears/unshares for an empty string; image range also spans filebuf code."
+002ff1a8,_printf_char_file,probable,"Calls _printf_char_common with the fputc-style callback 0x1000a8, then returns -1 if ferror (0x1000a0) reports an error."
+002ff1d0,_printf_pre_padding,confirmed,"Unless left-justify flag set, emits width count of '0' (zero-pad flag) or ' ' through the putc callback, counting output."
+002ff1fc,_printf_post_padding,confirmed,"If left-justify flag set, emits width count spaces through the putc callback, counting output."
+002ff22a,_printf_char_common,probable,"Builds the __printf state (putc callback, handle, narrow format reader 0x2ff220) and calls __printf; shared by sprintf, vsnprintf and file printf."
+002ff264,__flsbuf,probable,"Writes one char to a FILE when its buffer is full or unbuffered: allocates the buffer, handles line buffering on newline, flushes via _writebuf."
+002ff454,_printf_int_common,confirmed,"Takes reversed digit buffer, prefix and length: applies precision zero-fill, width padding, emits prefix then digits through the putc callback."
+002ff504,_printf_truncate_signed,probable,Sign-extends the value to 8 or 16 bits according to the hh / h printf flags.
+002ff51a,_printf_truncate_unsigned,probable,Zero-extends the value to 8 or 16 bits according to the hh / h printf flags.
+002ff530,,unknown,"Single byte to wide char: uses the locale ctype table, or calls the locale's own mbrtowc hook when the multibyte flag is set; returns 1 or -1."
+002ff5f8,_seterr,probable,"Marks a FILE as errored: sets the error flag bit 0x80, clears a mode bit and zeroes the buffer count and pointer."
+002ff60c,_writebuf,probable,"Writes a FILE buffer to the device: optional seek first (0x15b4b4), then the write call (0x15b4bc); on failure marks the stream errored."
+002ff658,_fflush,probable,Flushes pending output of a FILE through _writebuf and resets the buffer pointers; used by fclose and the read/write switch.
+002ff6a4,_deferredlazyseek,probable,"Clears a pending-seek flag, flushes and resyncs the buffer position when the saved position differs; called from __flsbuf."
+002ff7b0,__printf,confirmed,"printf core: flag table, width/precision with '*', h/hh/l/ll/L/j/z/t modifiers, uppercase flag, dispatches each conversion, returns character count."
+0030000c,_is_digit,probable,Returns 1 if c-'0' < 10 else 0; used by __printf and scanf float parsing.
+00300048,,unknown,"Wide char to single byte: uses the locale ctype table for c<256, or calls the locale's own wcrtomb hook when multibyte; returns 1 or -1."
+00300130,_sputc,confirmed,Stores char at *handle and increments the pointer; vsnprintf calls it with 0 to NUL-terminate.
+0030013a,_chval,probable,"Digit value of a character (0-9, A-Z/a-z as 10+) returning -1 if not below the base; used by the scanf integer converters."
+00300364,_btod_etento,probable,"Computes 10^n in extended (12-byte) precision from tables, splitting n by 55, multiplying via _btod_emul and dividing for negative n."
+0030056c,_printf_fp_infnan,probable,Prints INF/inf/NAN/nan (uppercase by flag) with optional sign char and width padding; used by the %e/%f/%g and %a formatters.
+003007aa,_fp_digits,probable,Generates up to 17 decimal digits of a double plus decimal exponent using _btod_etento and extended mul/div; block also holds _printf_fp_dec_real at 0x300940.
+00301ef0,,unknown,"Searches a list of 16-bit chars for a wide char, with negate flag (wide %[ set test); block also holds freopen 0x301f10, fopen 0x301fa4, setvbuf 0x302004, fclose 0x302050."
+003020a8,std::terminate,probable,"Gets the EH globals (0x1002aa), calls a one-shot handler at +16 (cleared first) or the terminate handler at +8, then abort."
+003024ac,,unknown,"Builds the locale name string for a category mask: the single category's name, or '*' plus 5x8 hex words of the __rt_locale pointers."
+0030254a,_setlocale_r,probable,"(buffer, category mask 1..31, name): NULL name queries; a '*' name decodes the hex encoding back into __rt_locale; otherwise applies the named locale."
+003025b4,,unknown,"Applies a named locale per category bit, calling _get_lc_ctype/_get_lc_numeric (others linked out as nops) into __rt_locale, then builds the result name."
+00302678,std::string::string,probable,Default ctor: stores the shared null-rep data pointer (0x7cb2cc) into the string.
+00302688,operator new,confirmed,"Turns size 0 into 1 and loops calling malloc, invoking the current new_handler (or a default) until allocation succeeds."
+003026b0,__rw::__rw_throw,confirmed,"Variadic (id, ...): ids up to 3 go straight to the throw-proc pointer, others build a formatted exception first; used with ids 3, 4, 8, 9, 10."
+00302710,operator new[],probable,Just calls operator new; used as the default array allocator and by many library allocations.
+00302718,std::string::string,probable,"Construct from C string: strlen, allocate rep, memcpy; null-rep when empty. Overload (const char*, const allocator&)."
+00302750,std::string::string,probable,"Copy ctor: shares the rep by bumping its refcount, or deep-copies when the rep is unshareable (refcount -1)."
+0030278c,std::string::~string,probable,Calls the rep unlink (refcount drop and free); used as the element destructor in __aeabi_vec_new_cookie calls.
+00302798,std::locale::locale,probable,Default ctor: copies the global locale implementation pointer (initialising it first if null) and increments its refcount at +28.
+003027bc,,unknown,Destroys the locale implementation's string-name array via __aeabi_vec_delete with the string destructor.
+003027d0,__rw::__rw_vsnprintf,probable,"Allocating vsnprintf: default 64-byte buffer, calls vsnprintf and grows/retries until the output fits."
+00302888,__aeabi_vec_new_cookie,confirmed,"Reorders (element_size, count, ctor, dtor) into __cxa_vec_new(count, size, 8, ctor, dtor); 8 is the ARM cookie size."
+0030289c,std::string::operator=,probable,"Assignment from another string: shares the rep (refcount++) after unlinking, or copies via replace when the rep is unshareable."
+003028d8,__aeabi_vec_delete,confirmed,"Runs the cookie-reading array destructor 0x1002f8 (array, dtor), then frees the returned cookie pointer; called from 10 game sites."
+003028e4,setlocale,probable,"setlocale(category, name) wrapper forwarding to the C library worker with its locale state block."
+00302990,fprintf,confirmed,"Variadic (stream, fmt, ...) forwarding to the vfprintf worker 0x2ff1a8; used with stderr by __rw_throw_proc."
+003029a6,__rw::__rw_setlocale::__rw_setlocale,probable,"RAII: saves a copy of the current setlocale(cat, 0) name, then sets the requested locale name for category cat."
+003029e0,,unknown,"Guarded static {ptr, size} catalog table with atexit dtor; returns its address (Rogue Wave messages catalog list)."
+00302a20,__rw::__rw_setlocale::~__rw_setlocale,probable,Restores the saved locale name with setlocale and frees the saved copy.
+00302a3a,std::locale::operator=,probable,"Copies the implementation pointer: increments the new refcount at +28, drops the old one and deletes it when it reaches zero."
+00302a70,std::locale::classic,probable,"Returns a guarded static locale built from the classic implementation (initialising locales first), registered with atexit."
+00302ab8,,unknown,"Locale facet lookup by id (use_facet helper): checks the facet array, falls back to a factory, raises error 4 (bad_cast) if missing."
+00302bc0,,unknown,"Resizes a facet-pointer vector: new[] array, copies old entries, fills the rest with a value, frees the old array."
+00302c08,std::locale::locale,probable,"Constructs a locale from an implementation pointer: ensures locale init, stores it and increments its refcount."
+00302c2c,,unknown,"Installs a facet into a locale implementation: assigns the facet id from a global counter, grows the array, releases the old facet."
+00302cac,std::locale::~locale,probable,Decrements the implementation refcount at +28 and destroys/deletes the implementation when it reaches zero.
+00302cd0,,unknown,Returns &data[i] for a word array; identical to 0x1033bc.
+00302e78,std::ctype<char>::ctype,confirmed,"Ctor (tab, del, refs): sets vtable, uses the classic mask table when tab is null, builds toupper/tolower maps from the upper(8)/lower(16) masks."
+003031a4,std::ctype<char>::is,probable,Returns (table[c] & mask) != 0 using the 16-bit mask table at +20; the image range also holds the ctype dtor.
+003031dc,std::locale::locale,probable,Copy ctor: copies the implementation pointer and increments its refcount at +28.
+003032f8,,unknown,"Locale implementation ctor: facet array of n slots, a 6-entry string-name array (vec_new_cookie), copied locale name, refcount."
+003033e0,,unknown,"Locale implementation dtor: frees the name, the facet array and the category-name strings."
+003033fc,,unknown,"One-time locale init: builds the classic (C) implementation with category names and a second one, and sets the global locale pointer."
+00303484,__cxa_guard_acquire,confirmed,"Returns 1 and sets *guard=1 if the guard is 0, else 0 (single-threaded); brackets 733 ARM static inits and the library's own."
+00303b80,,unknown,"Copy ctor of the 8-byte catalog-table element (catd, locale): copies catd and assigns the locale."
+00303cd4,std::max<unsigned int>,confirmed,Returns a reference to the larger of two unsigned values; used in string capacity growth.
+00303ce0,std::string::_C_get_rep,probable,"Allocates a refcounted string rep (12-byte header {refs, capacity, size}) for (capacity, size); raises error 8 length_error if too large."
+00303f38,std::char_traits<char>::copy,probable,Calls memcpy and returns the destination; used by string construct/replace.
+00303f44,std::string::_C_unlink,probable,"Unless it is the null rep, decrements the rep refcount at data-12 and frees the rep (size+14) via deallocate when it drops to zero."
+00303f8c,,unknown,String rep add-reference: increments the refcount unless the rep is the shared null rep.
+00303fa0,std::string::replace,probable,"Overload forwarding (pos, n1, s, n) to the 6-argument replace 0x103534; the image range also holds small iostream helpers."
+00304474,std::fpos<mbstate_t>::operator+,probable,"Copies the position, adds a streamoff to its offset and copies the result out; called from filebuf seek code."

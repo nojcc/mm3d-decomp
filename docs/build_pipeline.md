@@ -68,7 +68,8 @@ the image:
   build, because C data is not placed yet: declare it `extern` and name its address in
   `symbols/data.csv`;
 - the function's name gives its address, from `symbols/functions.csv`, or from the name itself
-  if it is `FUN_<address>`;
+  if it is `FUN_<address>`. A C++ function's symbol is mangled
+  (`_ZN14AnimPlayerList6UpdateEv`); the file's `mangled` column maps it to its row;
 - the address must be a function entry in `config/us/functions.csv`;
 - the section must be no larger than the original piece (the function, its pool and any
   padding up to the next function). If it fits, nothing else moves.
@@ -86,7 +87,9 @@ on every pull request.
 - **`build/us/code.ld`** pins every piece, C or original, at its address
   (`.c_<address>` and `.b_<address>` output sections), and drops sections that never reach
   the image (exception tables, debug information).
-- Every name the C uses but does not define becomes an **absolute symbol** in `code.ld`:
+- Every name the placed C refers to but does not define becomes an **absolute symbol** in
+  `code.ld` (names referred to only from sections that never reach the image, like a class's
+  type info in the `--vfe` call records, are left out):
   functions from `symbols/functions.csv` (with the Thumb bit set for Thumb functions), globals
   from `symbols/data.csv`, source-location strings from `symbols/source_locations.csv`
   ([`source_file_attribution.md`](./source_file_attribution.md)), or the address in a
@@ -137,8 +140,13 @@ checkout at `/src`.
   pool words that point into the image become relocations by name, so they compare like
   armcc's own output.
 - **Units:** one per source file in `src/`, whose base object is the compiled C, and one per
-  64 KB of `.text` for the functions no C file defines yet. Those have a target and no base, so
-  they count as unmatched. Padding and data pieces are left out.
+  64 KB of `.text` and category for the functions no C file defines yet. Those have a target and
+  no base, so they count as unmatched. Padding and data pieces are left out.
+- **Categories:** `game`, `runtime` (ARM's runtime library) and `sdk` (Nintendo's SDK), from
+  `config/us/progress_categories.csv` (`tools/progress_categories.py`;
+  [`runtime_library.md`](./runtime_library.md), [`sdk.md`](./sdk.md)). Unmatched library and
+  SDK functions go in units of their own (`asm/runtime/`, `asm/sdk/`), so the `game` category,
+  which the site and badge show, counts only Grezzo's code.
 - **`objdiff.json`**, committed, lists the units.
 
 `tools/progress.sh` runs `--setup`, then `objdiff-cli report generate`, and writes
@@ -149,8 +157,9 @@ checkout at `/src`.
 `tools/check.py` runs every check the project has: formatting and lint (clang-format, ruff,
 shellcheck, pinned in `docker/requirements.txt`), the tests, the leak guard, the report checks,
 the site build, `compile.py --objects` with and without `-DNON_MATCHING`, and, when you have the
-game, the full build, `no_game_bytes.py`, `tools/source_locations.py --check` and a fresh progress
-report compared with the committed one. [`CONTRIBUTING.md`](../CONTRIBUTING.md#checks) lists them.
+game, the full build, `no_game_bytes.py`, the generated files' `--check`s (source locations, code
+layout, runtime library, progress categories) and a fresh progress report compared with the
+committed one. [`CONTRIBUTING.md`](../CONTRIBUTING.md#checks) lists them.
 
 - **Git hooks** (`.githooks/`, installed by `sh tools/install_hooks.sh`): pre-commit runs the
   formatting and lint checks, pre-push runs all of them in the build image, on a clean tree.

@@ -63,17 +63,32 @@ def num(n):
 # ---- inputs ----
 
 
+def category(report, cid):
+    for c in report.get("categories", []):
+        if c.get("id") == cid:
+            return c
+    return None
+
+
 def headline(report):
-    m = report["measures"]
-    code = int(m["total_code"])
-    done = int(m["matched_code"])
+    """The game's own code: the report's `game` category (tools/progress_categories.py), which
+    leaves out ARM's runtime library and Nintendo's SDK; the whole report if it has none."""
+    game = category(report, "game")
+    m = game["measures"] if game else report["measures"]
+    code = int(m.get("total_code", 0))
+    done = int(m.get("matched_code", 0))
     return {
         "matched_code": done,
         "total_code": code,
         "matched_code_percent": 100.0 * done / code if code else 0.0,
-        "matched_functions": int(m["matched_functions"]),
-        "total_functions": int(m["total_functions"]),
+        "matched_functions": int(m.get("matched_functions", 0)),
+        "total_functions": int(m.get("total_functions", 0)),
         "source_files": sum(1 for u in report["units"] if (u.get("metadata") or {}).get("source_path")),
+        "apart": [
+            dict(name=c["name"], total_code=int(c["measures"].get("total_code", 0)))
+            for c in report.get("categories", [])
+            if c.get("id") != "game" and int(c["measures"].get("total_code", 0))
+        ],
     }
 
 
@@ -124,8 +139,15 @@ def load_names(root):
         return {int(r["vaddr"], 16): r["name"] for r in csv.DictReader(f)}
 
 
-def functions(report, rows, names):
+def load_symbols(root):
+    """address -> the report's name for a C++ function: its mangled name (tools/symbols.py)."""
+    with open(os.path.join(root, "symbols", "functions.csv")) as f:
+        return {int(r["vaddr"], 16): r["mangled"] for r in csv.DictReader(f) if r.get("mangled")}
+
+
+def functions(report, rows, names, mangled=None):
     """Every func piece with its name, status and (if decompiled) its source file."""
+    mangled = mangled or {}
     source = {}
     for u in report["units"]:
         src = (u.get("metadata") or {}).get("source_path")
@@ -138,7 +160,8 @@ def functions(report, rows, names):
             continue
         name = names.get(r["address"])
         shown = name or "FUN_%08x" % r["address"]
-        if shown in source:
+        sym = mangled.get(r["address"], shown)
+        if sym in source:
             status = DECOMPILED
         elif name:
             status = NAMED
@@ -151,7 +174,7 @@ def functions(report, rows, names):
                 code=r["code"],
                 thumb=r["thumb"],
                 status=status,
-                source=source.get(shown),
+                source=source.get(sym),
             )
         )
     return out
@@ -348,7 +371,7 @@ def index_body(h, points, cells, repo):
 <section class="card">
   <h2>Progress</h2>
   <p class="hero-figure">%(pct)s</p>
-  <p class="hero-caption">of the game's code is decompiled</p>
+  <p class="hero-caption">of the game's code is decompiled</p>%(apart)s
   <div class="tiles">
     <div class="tile"><p class="label">Functions decompiled</p><p class="value">%(mf)s</p><p class="sub">of %(tf)s</p></div>
     <div class="tile"><p class="label">Bytes of code decompiled</p><p class="value">%(mc)s</p><p class="sub">of %(tc)s</p></div>
@@ -399,7 +422,8 @@ def index_body(h, points, cells, repo):
 
   <h2>How progress is measured</h2>
   <p>Progress is the share of the game's code, in bytes, that is decompiled, measured by
-  <a href="https://github.com/encounter/objdiff">objdiff</a>. Padding and data are left out. The figures on this
+  <a href="https://github.com/encounter/objdiff">objdiff</a>. Padding and data are left out, and so are the
+  compiler's runtime library and Nintendo's SDK, which Grezzo did not write: they are counted apart. The figures on this
   page and in the project's badge all come from one file in the repository,
   <a href="https://github.com/%(repo)s/blob/main/progress/report.json"><code>progress/report.json</code></a>, so they always agree.</p>
 
@@ -421,6 +445,12 @@ def index_body(h, points, cells, repo):
         mc=num(h["matched_code"]),
         tc=num(h["total_code"]),
         sf=num(h["source_files"]),
+        apart=(
+            '\n  <p class="sub">Counted apart, not in this figure: %s.</p>'
+            % ", ".join("%s (%s bytes)" % (html.escape(c["name"]), num(c["total_code"])) for c in h["apart"])
+            if h.get("apart")
+            else ""
+        ),
         chart=chart_svg(points),
         rows=rows,
         map=map_svg(cells),
@@ -473,7 +503,7 @@ def build(out, root=ROOT, repo=None):
     lo, hi = int(text["start"], 16), int(text["end"], 16)
     h = headline(report)
     rows = load_rows(root)
-    funcs = functions(report, rows, load_names(root))
+    funcs = functions(report, rows, load_names(root), load_symbols(root))
     points = history(root)
     if not points or points[-1]["matched_code"] != h["matched_code"]:
         # an uncommitted report: show it as the latest point
@@ -544,7 +574,7 @@ def main():
     h, funcs = build(args.out, repo=args.repo)
     print(
         "site: %s decompiled, %d of %d functions; written to %s"
-        % (pct(h["matched_code_percent"]), h["matched_functions"], len(funcs), os.path.relpath(args.out))
+        % (pct(h["matched_code_percent"]), h["matched_functions"], h["total_functions"], os.path.relpath(args.out))
     )
     return 0
 

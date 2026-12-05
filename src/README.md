@@ -10,12 +10,18 @@ result.
 One file per original source file, named as the game's own assert strings name it
 (`z_actor.cpp`, `z_play.cpp`, ...) and placed as OoT3D places it (`src/game/`). Where
 the game never names the file, use the N64 game's or OoT3D's name for the same code
-(`z_lib.cpp`, `z_collision_check.cpp`).
+(`z_lib.cpp`, `z_collision_check.cpp`). Where neither does, use a placeholder named after
+the code (`anim_player.cpp`) and say so in the file's header comment.
 
 ## Rules
 
-- Wrap the file in `extern "C" { }`: the build finds a function's address by its
+- Wrap free functions in `extern "C" { }`: the build finds their address by their
   unmangled name.
+- Write a C++ member function as one, outside `extern "C"`, with its class declared once
+  in the owning header (`AnimPlayerList::Update` in `anim_player.cpp`, the class in
+  `include/z3Dactor.h`). Its row in `symbols/functions.csv` gives the project's name and,
+  in the `mangled` column, the symbol armcc gives it (`_ZN14AnimPlayerList6UpdateEv`); the
+  build places it by that. `arm-none-eabi-nm` on the object prints the symbol.
 - A function's name comes from `symbols/functions.csv`. An unnamed one is
   `FUN_<address>` (8 lowercase hex digits), and the build places it there.
 - Everything the C refers to must have an address: functions in
@@ -26,7 +32,9 @@ the game never names the file, use the N64 game's or OoT3D's name for the same c
 
 ## Where the C comes from
 
-So far, all of it is zeldaret's C (CC0): Ocarina of Time 3D's matched files and the N64
+Almost all of it is zeldaret's C (CC0): Ocarina of Time 3D's matched files and the N64
 Majora's Mask, compiled as is or over MM3D's struct layouts. Each file's header comment says
 which repository, commit and file it comes from, and what changed;
 [`docs/oot3d_shared.md`](../docs/oot3d_shared.md) lists every function with its evidence.
+`anim_player.cpp` is the project's own: the probe in [`docs/compiler.md`](../docs/compiler.md)
+("C++") showed it compiles to the game's bytes.

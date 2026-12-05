@@ -228,7 +228,7 @@ tools/docker-build.sh python3 tools/check.py --fix --quick  # format C and Pytho
 | `objects` | `src/` compiles and every function names a real entry, also with `-DNON_MATCHING` |
 | `build` | the full build and its md5 (needs your `code.bin`) |
 | `game-bytes` | no tracked file holds bytes of your `code.bin` |
-| `locations` | the source-location symbols are current |
+| `locations` | the source-location symbols, the code layout, the runtime-library page and the progress categories are current |
 | `report-fresh` | the committed progress report is what `tools/progress.sh` makes |
 
 **The git hooks** (`sh tools/install_hooks.sh`) run the formatting and lint checks before each
@@ -255,5 +255,6 @@ on every pull request, and a pull request cannot merge until they pass.
 | Format everything | `tools/docker-build.sh python3 tools/check.py --fix --quick` |
 | Find near matches for some C | `tools/docker-build.sh python3 tools/near_match.py <file.c>` |
 | Regenerate the source-location files and code layout | `python3 tools/source_locations.py && python3 tools/code_layout.py` |
+| Regenerate the runtime-library page and the progress categories | `python3 tools/runtime_library.py && python3 tools/progress_categories.py` |
 
 Start with one small function end to end; it covers the whole loop.

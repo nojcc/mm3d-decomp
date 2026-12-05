@@ -44,7 +44,8 @@ The SDK is linked in among the game's own objects, not as one block. A lower bou
 contain a system call (`svc`) or read the thread-local-storage register
 (`mrc p15, 0, rX, c13, c0, 3`), which game code does not do directly.
 
-- **262 functions, 62,172 bytes** (about 1% of `.text`).
+- **262 functions, 62,172 bytes** with their literal pools, 60,500 bytes of code (about 1% of
+  `.text`).
 - Most lie between `0x00103ec8` and `0x001dfa68`, in clusters (for example `0x00103ec8`–`0x0010a244`,
   `0x0012d64c`–`0x00130324`, `0x0014c104`–`0x00154ed4`, `0x001d536c`–`0x001d9860`); 24 more lie
   between `0x005c69a4` and `0x005d0cfc`.
@@ -53,7 +54,8 @@ contain a system call (`svc`) or read the thread-local-storage register
 
 ## Progress categories
 
-The progress report counts all of `.text` as one category, `game`. Splitting out the SDK would
-need a classifier better than the lower bound above, and the SDK's different compiler means those
-functions would be matched differently anyway. For now the report stays a single category; this
-page records the evidence for a split later.
+The progress report puts these 262 functions in their own category, `sdk`, so the game's
+percentage leaves them out (`tools/progress_categories.py`, which applies the rule above to every
+ARM function's code, not its literal pools). It is a lower bound: SDK code with neither marker
+still counts as `game` until a better classifier finds it. ARM's runtime library is the third
+category ([`runtime_library.md`](./runtime_library.md)).
