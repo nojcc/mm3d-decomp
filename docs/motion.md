@@ -1,30 +1,30 @@
 # Motion: the gyroscope and the first-person look
 
-Addresses are the USA 1.0 layout (Project Restoration's output). Offsets on the player are from
-the player actor.
+Addresses are USA 1.1. Live checks were made on the 1.0 layout under Project Restoration; the addresses were converted with `tools/version_map.py`.
+Offsets on the player are from the player actor.
 
 ## The path
 
-1. `GyroscopeReader_ReadLocal` (0x121FB0, the SDK's reader) takes up to 32 new HID samples (the
+1. `GyroscopeReader_ReadLocal` (0x121F88, the SDK's reader) takes up to 32 new HID samples (the
    HID service makes about 100 a second). Per sample and axis `GyroscopeReader_CalculateAxis`
-   (0x12E2D8) turns the raw value into a speed, `GyroscopeReader_UpdateDirection` (0x12E10C) turns
+   (0x12E2B0) turns the raw value into a speed, `GyroscopeReader_UpdateDirection` (0x12E0E4) turns
    the reader's direction matrix by it, and the angle sums it. Once per call, with the
-   accelerometer, `GyroscopeReader_ReviseDirection` (0x12E494) pulls the matrix toward gravity.
-2. `Motion_Update` (0x219610), once a game frame from the main loop, reads the latest status
-   (`GyroscopeReader_Read`, 0x114518) and takes only the direction matrix: yaw from the matrix's
+   accelerometer, `GyroscopeReader_ReviseDirection` (0x12E46C) pulls the matrix toward gravity.
+2. `Motion_Update` (0x219400), once a game frame from the main loop, reads the latest status
+   (`GyroscopeReader_Read`, 0x1144EC) and takes only the direction matrix: yaw from the matrix's
    first row projected on the horizontal plane, pitch from what is left after that yaw is undone.
    It stores them in degrees in `gMotionState`, unwrapped, minus a reference taken at the last
    reset. Roll is always 0. The speed and angle of the status are not used.
-3. `Player_UpdateLook` (0x21C5AC), called from four player action functions (first person and the
+3. `Player_UpdateLook` (0x21C39C), called from four player action functions (first person and the
    aimed items), first moves `Actor.focus.rot` by the circle pad, then, while the gyro look is
    active, overwrites it: pitch = `lookBase.x` + `gMotionState.pitch` * `pitchScale`, yaw =
    `lookBase.y` + `gMotionState.yaw` * `yawScale`, both clamped to the look's limits.
-   `Motion_GetLook` (0x2232F8) does the scaling. A turn on the HID x axis is positive pitch and
+   `Motion_GetLook` (0x2230E8) does the scaling. A turn on the HID x axis is positive pitch and
    looks down; a turn on y is positive yaw and looks left.
 
 So the view is a function of the 3DS's orientation since the last reset, not of its turn rate.
 One degree of yaw of the 3DS is 2.1 degrees of view, one degree of pitch 1.46 (`yawScale`,
-`pitchScale`, set once in the main thread's start, 0x103EC8).
+`pitchScale`, set once in the main thread's start, 0x103ED4).
 
 ## When the gyro look is active
 
@@ -32,12 +32,12 @@ All of:
 - `gCommonData.motionOff` (+0x3520) is 0. Written 1 live, the same input leaves the view still.
 - `Player_UpdateLook`'s last argument is 0.
 - Player +0x129BC bit 0. It is set, with a reset, on the first frame where bit 1 is set, or
-  `stateFlags1` (+0x11DB0) has 0x1000000, or the action function (+0x140) is 0x221AD8. In the
+  `stateFlags1` (+0x11DB0) has 0x1000000, or the action function (+0x140) is 0x2218C8. In the
   plain first-person view (ZL under Project Restoration, `stateFlags1` 0x100000) the word reads 3.
 - `gMotionState.valid`.
 
-`Player_ResetLook` (0x2118C8) copies `focus.rot` to `lookBase` (+0x125B8, three s16) and calls
-`Motion_Reset` (0x228E5C), which zeroes the angles and asks `Motion_Update` for a new reference.
+`Player_ResetLook` (0x2116B8) copies `focus.rot` to `lookBase` (+0x125B8, three s16) and calls
+`Motion_Reset` (0x228C4C), which zeroes the angles and asks `Motion_Update` for a new reference.
 It runs when the look becomes active and on every frame where the circle pad is off centre (pad
 state at player +0x129CC: its direction bits 0xF0000000, or stick x and y at +0x40 and +0x44 with
 a squared length of 5.2 or more). So the pad moves the view, and the gyro carries on from there.
@@ -47,7 +47,7 @@ binary angle units)) * 725 (pitch) or 715 (yaw) units, with the stick's sign.
 
 ## What the reader does to the rate
 
-`GyroscopeReader_Reset` (0x114898) and the game's start (`Motion_Init`, 0x105670) leave the reader
+`GyroscopeReader_Reset` (0x114870) and the game's start (`Motion_Init`, 0x105644) leave the reader
 with (flags read live as 01 01 01 00):
 
 | Offset | Value | Meaning |
@@ -87,7 +87,7 @@ Speeds are in units of 360 degrees a second. Other fields: +0x7E0 speed x, y, z;
   direction n/1437.5 degrees.
 - `GyroscopeReader_UpdateDirection` turns the matrix to first order. Per axis a = +0x850 * s *
   (1 + 0.0001 * (+0x84C * s)^2), with s the speed and +0x84C = 3.6, which is close to the tangent
-  of the angle; then M becomes (I + [a]x) M from the old rows, and 0x13D0CC makes it orthonormal
+  of the angle; then M becomes (I + [a]x) M from the old rows, and 0x13D0A4 makes it orthonormal
   again (rows normalised and averaged with their cross products until it settles). A turn on
   one axis comes out right; a sample that turns on two axes at once is off in the second order
   of its angle (a 14 degree sample around an axis between y and z: 0.14% short, and 0.1 degrees
@@ -100,7 +100,7 @@ Speeds are in units of 360 degrees a second. Other fields: +0x7E0 speed x, y, z;
 
 Player +0x129BC: `PLAYER_LOOK_GYRO` (bit 0) stays set once the look has ended (it reads 1 back
 in third person). `PLAYER_LOOK_FIRST_PERSON` (bit 1) is written every frame by the player's draw
-(0x201074): set when the draw is the first-person one, clear otherwise. Both are set in the
+(0x200E64): set when the draw is the first-person one, clear otherwise. Both are set in the
 first-person view (3) and while the bow is aimed (0x43), and that is where the gyroscope sets the
 view. On the frame a look starts, `lookBase` is new while `gMotionState`'s angles are still the
 old ones; they are 0 from the next `Motion_Update`.
@@ -147,7 +147,7 @@ the reader's own angle, which is what reached the game.
 ## Not known
 
 - The hookshot and the Zora's fins were not run. The looks that start on `stateFlags1`
-  0x1000000 or the action function 0x221AD8 without the first-person draw were not seen.
+  0x1000000 or the action function 0x2218C8 without the first-person draw were not seen.
 - What sets bit 1 of player +0x129BC, and the +0x3524 byte the pad's look reads (1 and 3 flip the
   pitch stick, 2 and 3 the yaw stick, by the code).
 - `GyroscopeReader_ReadLocal`'s raw-to-speed scale was not checked against a real console's

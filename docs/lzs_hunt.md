@@ -24,7 +24,7 @@ emit `00 00 00`s — they're copying from the still-zero dictionary region.
   printf format-specifier parsers (`%L`/`%z`/`%S`), not header checks.
 - **`.gar.lzs` string-caller trace** (Ghidra call-graph BFS depth 5 from the 2 direct
   callers of hardcoded `.gar.lzs` paths) — only 4 candidates surfaced, none were LZ77-shaped.
-  The archive-open path (`FUN_0020abec`) just allocates a descriptor and records the
+  The archive-open path (`FUN_0020a9dc`) just allocates a descriptor and records the
   filename; the actual read + decompress happens later on demand, from code not reachable
   via that call graph.
 - **Body-heuristic LZ77 scan** over all 13598 functions — top candidates were 3DS texture

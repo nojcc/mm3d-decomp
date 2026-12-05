@@ -1,4 +1,4 @@
-// Structures and globals of the USA 1.0 layout, as far as they are named. Offsets in the
+// Structures and globals of USA 1.1, as far as they are named. Offsets in the
 // `/* 0x.. */` comments are what symbols users generate their constants from.
 #ifndef MM3D_Z3D_H
 #define MM3D_Z3D_H
@@ -51,7 +51,7 @@
 #define PAD_X 0x400
 #define PAD_Y 0x800
 // The item screens' cursor moves on the D-pad's or the Circle Pad's direction, each in
-// buttonsPressed or buttonsPressed2 (ItemScreen's browsing update 0x5C1328).
+// buttonsPressed or buttonsPressed2 (ItemScreen's browsing update 0x5C1498).
 #define PAD_MENU_UP 0x40000040
 #define PAD_MENU_DOWN 0x80000080
 #define PAD_MENU_LEFT 0x20000020
@@ -239,7 +239,7 @@ typedef struct CsCmdActorCue {
 #define CS_CMD_CAMERA 90
 
 // Command 90's camera (docs/cutscene.md "The camera's shots"): CutsceneCamera_UpdateSplines
-// (0x1AD820) steps an interpolator for the eye and one for at through the command's points, a
+// (0x1AD620) steps an interpolator for the eye and one for at through the command's points, a
 // group of points (a shot) at a time.
 typedef struct {
     /* 0x00 */ char unk_00[0x4];
@@ -387,7 +387,7 @@ typedef struct CmabResource {
     /* 0x4 */ CmabHeader* file;
 } CmabResource;
 
-// A material animation playing on a model (docs/frame.md "Material animations"), vtable 0x63BF00.
+// A material animation playing on a model (docs/frame.md "Material animations"), vtable 0x63BF20.
 // AnimPlayer_Step adds `speed` to `frame`, wraps it at the animation's frame count when `loop` is
 // set and holds it at the end otherwise; AnimPlayer_Update steps it when `autoStep` is set, then
 // applies the frame to each target.
@@ -457,12 +457,12 @@ typedef struct Camera {
 } Camera; // size = 0x198
 
 // Indices into sCameraFunctions (0x667D38), in the N64 order.
-#define CAM_FUNC_SPEC9 70 // Camera_Special9 (0x470818), the room door camera
+#define CAM_FUNC_SPEC9 70 // Camera_Special9 (0x470970), the room door camera
 
 // Camera_Special9's animState when it has moved the eye to the door's far side.
 #define CAM_SPEC9_ANIM_FAR_SIDE 2
 
-// Camera_Update (0x180CC4) runs sCameraFunctions[sCameraSettings[setting].cameraModes[mode].funcIdx].
+// Camera_Update (0x180B68) runs sCameraFunctions[sCameraSettings[setting].cameraModes[mode].funcIdx].
 typedef struct {
     /* 0x00 */ int16_t funcIdx;
     /* 0x02 */ int16_t valueCnt;
@@ -477,7 +477,7 @@ typedef struct {
 extern CameraSetting sCameraSettings[]; // 0x00667894
 
 // The view the frame is drawn from (docs/camera.md "The view"), the N64 game's layout as far as
-// it is known. Camera_Update ends with View_LookAt (0x184618) writing eye, at and up.
+// it is known. Camera_Update ends with View_LookAt (0x1844BC) writing eye, at and up.
 typedef struct View {
     /* 0x00 */ char unk_00[0x18];
     /* 0x18 */ float fovy; // degrees
@@ -537,7 +537,7 @@ typedef struct PlayState {
     /* 0x0038 */ char unk_0038[0x54];
     /* 0x008C */ uint32_t buttonsPressed2; // the notebook's list reads it ORed with buttonsPressed (docs/ui.md)
     /* 0x0090 */ char unk_0090[0xA8];
-    /* 0x0138 */ uint32_t frames; // the game state's ticks (counted by 0x10676C), from 0 again in a new scene
+    /* 0x0138 */ uint32_t frames; // the game state's ticks (counted by 0x106740), from 0 again in a new scene
     /* 0x013C */ char unk_013C[0xC];
     /* 0x0148 */ int16_t sceneNum;
     /* 0x014A */ char unk_014A[0xAE];
@@ -604,11 +604,11 @@ typedef struct {
 
 typedef struct {
     /* 0x00 */ char unk_00[0x9C];
-    /* 0x9C */ GxCmdlist* boundCmdlist; // the list nngxBindCmdlist (0x136A1C) bound, which draws append to
+    /* 0x9C */ GxCmdlist* boundCmdlist; // the list nngxBindCmdlist (0x1369F4) bound, which draws append to
 } NngxState;
 extern NngxState gNngxState; // 0x007B2700
 
-// nn::os::CriticalSection (docs/frame.md "The GSP interrupt lock"): enter 0x192D3C, leave 0x192D9C.
+// nn::os::CriticalSection (docs/frame.md "The GSP interrupt lock"): enter 0x192BE0, leave 0x192C40.
 typedef struct {
     /* 0x00 */ int32_t event; // a light event: 1 free, -1 held, one lower for each thread waiting
     /* 0x04 */ uint32_t ownerTls; // the holding thread's TLS address
@@ -634,7 +634,7 @@ extern OsCriticalSection gGspInterruptLock; // 0x007C0F50
 #define UI_SCREEN_OCARINA 7
 #define UI_SCREEN_COUNT 8
 
-// A screen's prompts over the touch screen (vtable 0x63CA00): the window, its buttons, and the
+// A screen's prompts over the touch screen (vtable 0x63CA20): the window, its buttons, and the
 // black that dims the screen behind it (docs/ui.md "Title and file select").
 typedef struct UiDialogLayout {
     /* 0x000 */ char unk_000[0x3B4];
@@ -643,7 +643,7 @@ typedef struct UiDialogLayout {
     /* 0x3F4 */ struct UiWidget* blackScreen; // black_screen_g, the touch screen's 320x240 from its top left
 } UiDialogLayout; // size = 0x3F8 (at least)
 
-// File select's list on the touch screen (vtable 0x63C7F4). Its groups and panes are found by name
+// File select's list on the touch screen (vtable 0x63C814). Its groups and panes are found by name
 // (UiLayout_FindWidget): start_g holds the Start page's btn_start_g, btn_copy_g, btn_delete_g and
 // btn_option_g, each with bb_* panes holding its touch rect on screen as last drawn (left, top,
 // right, bottom floats at +0x2C), what the game hit-tests; cursor_g holds
@@ -686,7 +686,7 @@ typedef struct FileSelectScreen {
 // How far the cursor animation moves cursor_copy_del_g from Copy to Erase: their distance.
 #define FILE_START_ERASE_CURSOR_SHIFT 104
 // File select's Options screen: OptionsScreen_Draw queues each layout it holds; the function at
-// 0x5A1E2C puts the cursor's root at its place for the plate chosen.
+// 0x5A1F9C puts the cursor's root at its place for the plate chosen.
 #define OPTIONS_CURSOR_PLACES 8
 typedef struct OptionsScreen {
     /* 0x000 */ char unk_00[0xA];
@@ -709,11 +709,11 @@ typedef struct OptionsScreen {
 #define OPTIONS_SCREEN_DRAW_LIST_CALL 0xA8
 #define OPTIONS_SCREEN_DRAW_CURSOR_CALL 0x100
 #define OPTIONS_SCREEN_DRAW_TITLE_BAR_CALL 0x140
-#define OPTIONS_SCREEN_VTABLE 0x0063A11C
+#define OPTIONS_SCREEN_VTABLE 0x0063A13C
 #define OPTIONS_SCREEN_INIT_SLOT 7
 #define OPTIONS_SCREEN_UPDATE_SLOT 8 // OptionsScreen_Update
 // FileSelectScreen's vtable: its build (FileSelectScreen_Init) and its update.
-#define FILE_SELECT_SCREEN_VTABLE 0x0063A550
+#define FILE_SELECT_SCREEN_VTABLE 0x0063A570
 #define FILE_SELECT_SCREEN_INIT_SLOT 7
 // FileSelectScreen_Update's call of FileSelectScreen_UpdateStart, from its start.
 #define FILE_SELECT_UPDATE_START_CALL 0x580
@@ -925,7 +925,7 @@ typedef struct ScheduleScreen {
 #define SCHEDULE_UPDATE_STEP 0x170
 // SaveData.time the title bar shows while the clock is stopped: 6:00.
 #define SCHEDULE_CLOCK_STOPPED_TIME 0x4000
-#define SCHEDULE_SCREEN_VTABLE 0x0063A3BC
+#define SCHEDULE_SCREEN_VTABLE 0x0063A3DC
 #define SCHEDULE_SCREEN_UPDATE_SLOT 8 // ScheduleScreen_Update
 #define SCHEDULE_VIEW_EVENTS 0 // Event Notes: the list and the entry
 #define SCHEDULE_VIEW_SCHEDULE 1 // Schedule: the days' table and the person's entry
@@ -938,7 +938,7 @@ typedef struct ScheduleScreen {
 #define SCHEDULE_LIST_SHOW_ALL 0xFF
 #define SCHEDULE_PROMPT_NONE 0xFF
 #define SCHEDULE_PROMPT_CLOSING 0x8
-// _DrawTopA's and _DrawTopB's black: func_00179AE8 (func_00175BE4's object, lane, rgba, order).
+// _DrawTopA's and _DrawTopB's black: func_0017998C (func_00175A88's object, lane, rgba, order).
 #define SCHEDULE_DIM_ALPHA 0xD0
 #define SCHEDULE_DIM_LANE 4
 
@@ -1279,7 +1279,7 @@ typedef struct MainScreen {
 #define ITEM_ICON_BUTTON_ICON 0x1C0
 // Texture_InitFromCtxb's object: a vtable, the ctxb header and the GPU texture (docs/ui.md "Elements").
 #define TEXTURE_SIZE 0x58
-// A picture element (vtable 0x63CE98): its texture object, offset, size and texture rect (u, v,
+// A picture element (vtable 0x63CEB8): its texture object, offset, size and texture rect (u, v,
 // width, height).
 #define PICTURE_TEXTURE 0x10
 #define PICTURE_OFFSET 0x14
@@ -1287,7 +1287,7 @@ typedef struct MainScreen {
 #define PICTURE_UV 0x28
 // A pane's element.
 #define UI_PANE_ELEMENT 0x28
-// A text element (vtable 0x63C844): its box's offset from the pane and size, its shadow's offset
+// A text element (vtable 0x63C864): its box's offset from the pane and size, its shadow's offset
 // (none at 0, 0), its lines' alignment (TEXT_ALIGN_*) and vertical place in the box (0 and 3
 // centred, 2 and 5 at the bottom, else the top), the gap after each glyph, its colours by colour
 // code, RGBA floats, and its glyphs' quads, TEXT_GLYPH_SIZE bytes each, the first's top at TEXT_GLYPH_Y.
@@ -1352,7 +1352,7 @@ typedef struct QuadBatch {
     /* 0x398 */ float* colors; // 16 a quad: four RGBA corners, or none
 } QuadBatch; // size = 0x39C (at least)
 
-// A draw queue's layouts by order (0x1B89D4, docs/ui.md "Making layouts"); the manager
+// A draw queue's layouts by order (0x1B87CC, docs/ui.md "Making layouts"); the manager
 // LayoutDrawManager_Draw takes holds each queue's list at +8 + queue * 4.
 #define LAYOUT_DRAW_MANAGER_LISTS 8
 #define LAYOUT_DRAW_ORDERS 16
@@ -1412,8 +1412,8 @@ typedef struct MotionState {
 
 // Pictograph_IsOn's word: 1 while the pictograph box's view is up.
 extern int16_t gPictographOn; // 0x0068D302
-extern MotionState gMotionState; // 0x006B1DF4
-extern UiLayout* gUiCommonLayouts[UI_LAYOUT_COUNT]; // 0x006B7B8C
+extern MotionState gMotionState; // 0x006B1DF8
+extern UiLayout* gUiCommonLayouts[UI_LAYOUT_COUNT]; // 0x006B7B94
 extern LayoutDrawManager gLayoutDrawManager; // 0x0071B000
 // LayoutManager.cpp's: the layout project rom:/layout/Joker.mfpj and the layouts made from it.
 extern uint8_t gLayoutManager[]; // 0x007CDC9C
@@ -1421,32 +1421,32 @@ extern uint8_t gLayoutManager[]; // 0x007CDC9C
 extern QuadBatch* gMinimapQuads[2]; // 0x006890EC
 extern QuadBatch* gMinimapMarkerQuads; // 0x00728198
 extern uint8_t sItemIconFrames[ITEM_ICON_COUNT]; // 0x006562F0
-extern uint8_t gUpgradeShifts[UPGRADE_COUNT]; // 0x00626C34
-extern uint8_t gItemSlots[]; // 0x00626CDC
-extern uint32_t gUpgradeMasks[UPGRADE_COUNT]; // 0x00626D3C
-extern uint16_t gUpgradeCapacities[UPGRADE_COUNT][UPGRADE_LEVELS]; // 0x00626D60
+extern uint8_t gUpgradeShifts[UPGRADE_COUNT]; // 0x00626C54
+extern uint8_t gItemSlots[]; // 0x00626CFC
+extern uint32_t gUpgradeMasks[UPGRADE_COUNT]; // 0x00626D5C
+extern uint16_t gUpgradeCapacities[UPGRADE_COUNT][UPGRADE_LEVELS]; // 0x00626D80
 extern CommonData gCommonData; // 0x007751D8
 extern PlayState* gPlayState; // 0x00667890
 extern UiScreenContext gUiScreenContext; // 0x0072F5BC
 extern void* gUiScreens[UI_SCREEN_COUNT]; // 0x00656B00
 // The touch screens of the title (PRESS START) and of file select, outside gUiScreens: activeScreen
 // points at one of them outside play (docs/ui.md).
-extern TitleScreen gTitleUiScreen; // 0x006F7FB4
-extern FileSelectScreen gFileSelectUiScreen; // 0x006F79D4
-extern OptionsScreen gOptionsUiScreen; // 0x006F7348
+extern TitleScreen gTitleUiScreen; // 0x006F7FBC
+extern FileSelectScreen gFileSelectUiScreen; // 0x006F79DC
+extern OptionsScreen gOptionsUiScreen; // 0x006F7350
 // gUiScreens[UI_SCREEN_ITEMS] and [UI_SCREEN_MASKS].
-extern ItemScreen gItemsUiScreen; // 0x006F42D8
-extern ItemScreen gMasksUiScreen; // 0x006F660C
+extern ItemScreen gItemsUiScreen; // 0x006F42E0
+extern ItemScreen gMasksUiScreen; // 0x006F6614
 // gUiScreens[UI_SCREEN_GEAR].
-extern GearScreen gGearUiScreen; // 0x006F4130
+extern GearScreen gGearUiScreen; // 0x006F4138
 // gUiScreens[UI_SCREEN_MAP].
-extern MapScreen gMapUiScreen; // 0x006F45B8
+extern MapScreen gMapUiScreen; // 0x006F45C0
 // gUiScreens[UI_SCREEN_OCARINA].
-extern OcarinaScreen gOcarinaUiScreen; // 0x006F72F4
+extern OcarinaScreen gOcarinaUiScreen; // 0x006F72FC
 // gUiScreens[UI_SCREEN_SCHEDULE].
-extern ScheduleScreen gScheduleUiScreen; // 0x006F6B3C
+extern ScheduleScreen gScheduleUiScreen; // 0x006F6B44
 // Where the GPU driver writes its next PICA command (a value, then its header) and the end of the
-// list it writes into; the game's own register writes (0x146C00, the GL state flush at 0x10BB00) go
+// list it writes into; the game's own register writes (0x146AB8, the GL state flush at 0x10BAD4) go
 // there too (docs/ui.md "Clipping a layout").
 extern uint32_t* gPicaCommandNext; // 0x006A3A88
 extern uint32_t* gPicaCommandEnd; // 0x006A3A8C
@@ -1463,7 +1463,7 @@ extern uint32_t gPadInjected; // 0x0072A0DC
 // The touch item buttons as the pad update leaves them: held, and pressed this frame.
 extern uint8_t gTouchButtonsHeld; // 0x0072A0ED
 extern uint8_t gTouchButtonsPressed; // 0x0072A0EE
-extern void* gMessageObject; // 0x006B3724
+extern void* gMessageObject; // 0x006B372C
 extern uint8_t gOcarinaSongButtons[][OCARINA_SONG_BUTTONS_SIZE]; // 0x006A2AF6
 extern uint8_t gOcarinaListSongs[OCARINA_LIST_SONGS]; // 0x00620D64
 

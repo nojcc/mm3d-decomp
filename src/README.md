@@ -153,12 +153,12 @@ pointer, or the referencing function was not split out by Ghidra): `FragmentEffe
 
 ```bash
 # decompile any function by address into build/decomp/
-MM3D_DECOMP_OUT=$PWD/build/decomp DECOMP_TARGETS=0x001f5e88 \
+MM3D_DECOMP_OUT=$PWD/build/decomp DECOMP_TARGETS=0x001f5c78 \
   analyzeHeadless build/ghidra-mm3d mm3d -process -noanalysis \
     -scriptPath tools -postScript DumpDecomp.py
 ```
 
 The scripts that derived the module model (`build/decomp/modules.json`) and placed
 functions into module directories are not in this repository. The tables above are
-their recorded output, for USA 1.0.
+their recorded output, for USA 1.0; they are to be regenerated from 1.1.
 

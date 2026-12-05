@@ -22,9 +22,9 @@ else. Placeholders are always preferred over guessed names.
 | Kind | Convention | Example |
 |------|------------|---------|
 | Function | `Subsystem_Verb[Noun]`, matching the N64 name where the function is the same | `Play_Update`, `UiLayout_FindWidget` |
-| Unnamed function | Ghidra's default | `FUN_00204640` |
+| Unnamed function | Ghidra's default | `FUN_00204430` |
 | Global data | `g`-prefixed | `gCommonData`, `gNngxState` |
-| Unnamed global | Ghidra's default | `DAT_001f62c0` |
+| Unnamed global | Ghidra's default | `DAT_001f60b0` |
 | Struct / typedef | PascalCase, `typedef struct X { ... } X;` | `SaveData`, `RespawnData` |
 | Struct field | camelCase; unknown fields `unk_<offset>` | `buttonItems`, `unk_68` |
 | Constant | `UPPER_SNAKE`, grouped by prefix | `ITEM_MASK_DEKU`, `EQUIP_BUTTON_X` |
@@ -41,7 +41,8 @@ else. Placeholders are always preferred over guessed names.
 
 - Two columns, `vaddr,name`. The address is 8 lowercase hex digits with no `0x`.
 - Sorted by address. One row per function.
-- Addresses are for the USA 1.0 layout.
+- Addresses are for unpatched USA 1.1. Convert a 1.0 address with
+  `python3 tools/version_map.py <address>`.
 
 ## Hard rules
 

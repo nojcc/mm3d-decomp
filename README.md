@@ -6,9 +6,10 @@ structures, functions and behavior from the retail executable, one source file
 at a time, with every name and layout backed by evidence from the binary or
 from the running game.
 
-| key | product code | region | version | executable | status |
-|-----|--------------|--------|---------|------------|--------|
-| `us` | CTR-P-AJRE | USA | 1.0 layout | `.code` (ExeFS) | reverse engineering (primary) |
+| key | product code | title ID | region | version | `code.bin` md5 | status |
+|-----|--------------|----------|--------|---------|----------------|--------|
+| `us` | CTR-P-AJRE | 0004000000125500 | USA | 1.1 (Rev 1) | `44ff75629b2902c5135b9040e115e979` | primary target |
+| `us_1.0` | CTR-P-AJRE | 0004000000125500 | USA | 1.0 | `642437817cee4a6ee73c4518fd1fe71f` | address map only |
 
 MM3D has no public decompilation and ships with no symbols. Everything in this
 repository comes from the retail code image and from watching the game run.
@@ -24,19 +25,29 @@ the game. There is no port and no game data in this repository.
 
 | Piece | On the cartridge | In scope | State today |
 |---|---|---|---|
-| Main executable | ExeFS `.code`, about 5.9 MB loaded at `0x00100000` | yes | 12054 functions inventoried, 174 named in `symbols/functions.csv` |
+| Main executable | ExeFS `.code`, about 5.9 MB loaded at `0x00100000` | yes | 17003 functions found (Ghidra plus `tools/ghidra/DiscoverFunctions.java`), 174 named in `symbols/functions.csv` |
 | Structures and globals | inside `.code` | yes | `include/z3D.h` |
 | Asset formats | RomFS (`.gar`, `.gar.lzs`, `.zsi`, `.cmb`, `.csab`, `.gzf`) | yes, as formats | `docs/formats/` |
 | System modules and SDK | firmware, `nn::` libraries | no | not studied |
 
 ### Build
 
-The USA **1.0** executable (asset paths `C:\Jenkins\workspace\joker\...`).
-Project Restoration v110 produces this layout from the USA 1.1 dump, so mods
-built on Project Restoration use these addresses unchanged. For example, the LDR
-at `0x1F6524` and the `z_player.cpp(28254)` string at `0x64656C` are byte-exact
-in its output. Disassemble that layout, not the 1.1 dump itself: code between
-those points moves by tens to hundreds of bytes.
+Unpatched USA **1.1** (Rev 1, remaster version 2), the last version Nintendo
+released. `code.bin` is the decompressed ExeFS `.code`, `0x5B1000` bytes loaded
+at `0x00100000`; [`config/versions.json`](./config/versions.json) has its hashes
+and segment layout.
+
+Earlier work on this project used USA 1.0's layout (the one Project
+Restoration's patches rebuild 1.1 into). Every address in the repository has
+been converted to 1.1 with `tools/version_map.py`, which pairs the two
+versions' functions and data. To convert an address from older notes or from a
+Project Restoration build:
+
+```bash
+python3 tools/version_map.py 0x1F6524      # -> 001f6314
+```
+
+[`docs/versions.md`](./docs/versions.md) lists what 1.1 changed.
 
 ## How it works
 
@@ -57,7 +68,7 @@ those points moves by tens to hundreds of bytes.
 ```
 ┌──────────────────────────────────────────────────────────────┐
 │  Ghidra headless + tools/*.py + Azahar (live RAM / input)    │
-│  ground truth: the USA 1.0 .code image, base 0x00100000      │
+│  ground truth: the USA 1.1 code.bin, base 0x00100000         │
 └──────────────────────────────────────────────────────────────┘
 ```
 
@@ -66,13 +77,13 @@ Related work this project draws on (licences and how each is used are in
 - [zeldaret/mm](https://github.com/zeldaret/mm), the N64 decompilation of the
   engine's ancestor
 - [Project Restoration](https://github.com/leoetlino/project-restoration), for
-  the 1.0 layout and struct names
+  struct names
 
 ## Layout
 
 ```
 .
-├── include/z3D.h            structures, globals and constants of the 1.0 layout
+├── include/z3D.h            structures, globals and constants (USA 1.1)
 ├── symbols/functions.csv    named functions: vaddr,name
 ├── src/                     decompiled output, one directory per original .cpp
 │                            (regenerated locally, gitignored; see src/README.md)
@@ -85,30 +96,37 @@ Related work this project draws on (licences and how each is used are in
 
 ## Setup
 
-You need your own legally dumped and decrypted copy of the game. This repository
-ships no game data. Never commit any.
+You need your own legally dumped and decrypted copy of the game (a GodMode9
+"decrypted" `.3ds`, or a decrypted `.cia`). This repository ships no game data.
+Never commit any.
 
 ```bash
-# 1. Extract and decompress the executable from your decrypted dump.
-#    Set ZELDA3D_TOOLS to the directory holding ctr_romfs.py (the NCCH parser).
-python3 tools/extract_code.py "<your dump>.3ds" scratch/mm3d.code
+# 1. Extract and decompress the executable. Checks the hashes against
+#    config/versions.json and says which version it is.
+python3 tools/extract_code.py "<your USA 1.1 dump>.3ds" scratch/v11
 
-# 2. Import it into a Ghidra project: ARM little-endian, 32-bit, base 0x00100000.
-analyzeHeadless build/ghidra-mm3d mm3d -import scratch/mm3d.code \
-  -processor ARM:LE:32:v6 -loader BinaryLoader -loader-baseAddr 0x00100000
+# 2. Analyse it with Ghidra 12 (headless) and export the function list to
+#    build/decomp/v11_functions.csv.
+tools/ghidra/analyze.sh v11
+```
 
-# 3. Decompile any function by address into build/decomp/.
-MM3D_DECOMP_OUT=$PWD/build/decomp DECOMP_TARGETS=0x001f5e88 \
-  analyzeHeadless build/ghidra-mm3d mm3d -process -noanalysis \
+To use the address map, do the same for a USA 1.0 dump into `scratch/v10`
+(`analyze.sh v10`), then run `python3 tools/version_map.py`.
+
+The Python scripts under `tools/` (`DumpDecomp.py` and the attribution scripts)
+are Jython. Ghidra 12 no longer ships Jython, so run them with PyGhidra or an
+older Ghidra:
+
+```bash
+MM3D_DECOMP_OUT=$PWD/build/decomp DECOMP_TARGETS=0x001f5c78 \
+  analyzeHeadless build/ghidra-v11 mm3d_v11 -process code.bin -noanalysis \
     -scriptPath tools -postScript DumpDecomp.py
 ```
 
-Step 1 should produce a code image whose first bytes disassemble as ARM at
-`0x00100000`:
-
-```bash
-objdump -b binary -m arm --adjust-vma=0x00100000 -D scratch/mm3d.code | head
-```
+Builds (once there is something to build) run in Docker, so every platform
+uses the same Linux toolchain. `docker/Dockerfile` defines the image;
+`tools/docker-build.sh` runs a command in it with the repository at `/src` and,
+when `ARMCC_DIR` is set, your ARM compiler at `/compiler`.
 
 ## Measuring progress
 

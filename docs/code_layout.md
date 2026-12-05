@@ -1,5 +1,9 @@
 # MM3D code layout — module organization of the 12054-function image
 
+> **USA 1.0 addresses.** This page is a record of an analysis of the 1.0 image and has not
+> been converted. The project now targets USA 1.1 (see [`versions.md`](./versions.md)); use
+> `python3 tools/version_map.py <address>` to translate an address, and expect this page to be regenerated from 1.1.
+
 Generated from `build/decomp/modules.json` by a script that is not in this repository; the JSON
 is the authority, this file is its view. Addresses are for USA 1.0.
 

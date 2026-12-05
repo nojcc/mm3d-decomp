@@ -1,6 +1,6 @@
 # Camera: the player's camera and the C-stick
 
-Addresses are the USA 1.0 layout (Project Restoration's output).
+Addresses are USA 1.1. Live checks were made on the 1.0 layout under Project Restoration; the addresses were converted with `tools/version_map.py`.
 
 ## Where it lives
 
@@ -14,17 +14,17 @@ Addresses are the USA 1.0 layout (Project Restoration's output).
 ## Which camera runs
 
 - Standing or walking with the C-stick neutral, the player's camera runs the default follow
-  function at 0x447FE8.
-- `Input_CStickNeutral` (0x2185C8) takes play + 0x14 and tests the two floats at its +0x58 and
+  function at 0x448140.
+- `Input_CStickNeutral` (0x2183B8) takes play + 0x14 and tests the two floats at its +0x58 and
   +0x5C. When it returns false, the player's camera switches to mode 0x1F, whose function is
-  `Camera_Follow` (0x46FAD4).
+  `Camera_Follow` (0x46FC2C).
 - `Camera_Follow` reads the floats at play + 0x80 and + 0x84 as the stick's turn. Read from the
   disassembly only; not checked live.
 
 ## How Camera_Follow places the eye
 
-- Each update it measures eyeNext from at with `OLib_Vec3fDiffToVecGeo` (0x1BF070), adds the
-  stick's turn, and writes eyeNext back with `OLib_AddVecGeoToVec3f` (0x1B049C). It then derives
+- Each update it measures eyeNext from at with `OLib_Vec3fDiffToVecGeo` (0x1BEE68), adds the
+  stick's turn, and writes eyeNext back with `OLib_AddVecGeoToVec3f` (0x1B029C). It then derives
   eye from eyeNext through its own distance limits and collision.
 - `VecGeo` is { float r; s16 pitch; s16 yaw }. Pitch is the elevation, so positive puts the eye
   above at.
@@ -45,26 +45,26 @@ the same turn back moved it by +3642. A turn of 1820 up moved its pitch by +1789
 - `PlayState.view` (+0x1F8) is the N64 game's `View` as far as it is read: `fovy` +0x18 (45.17 in
   South Clock Town), `zNear` +0x1C (5), `zFar` +0x20 (20000), `scale` +0x24 (1), `eye` +0x28,
   `at` +0x34, `up` +0x40.
-- The camera's update ends at 0x181BD0: it writes `view.scale` and `view.fovy`, then calls
-  `View_LookAt` (0x184618, OoT3D's 0x2D77DC with the N64 offsets) on `camera->play->view` with
+- The camera's update ends at 0x181A74: it writes `view.scale` and `view.fovy`, then calls
+  `View_LookAt` (0x1844BC, OoT3D's 0x2D7724 with the N64 offsets) on `camera->play->view` with
   the eye, at and up it made. Write watches on the view's eye and up stop only there.
 - Standing in South Clock Town the view's eye is the main camera's `eye`, and its at the
   camera's `at` within 0.02.
 - `PlayState.cameraPtrs` (+0xA68) holds the main camera (play + 0x408) first;
   `PlayState.activeCamera` (+0xA78) is the index the view follows: 0 in play, 1 during South
   Clock Town's arrival cutscene with a second camera in `cameraPtrs[1]` (run mm-cs-cams).
-- `PlayState.frames` (+0x138) counts the game state's ticks (0x10676C, from the game thread's
+- `PlayState.frames` (+0x138) counts the game state's ticks (0x106740, from the game thread's
   loop); a warp starts it from 0 again (run mm-frames-warp: 0x20E in the old scene, 0x41 three
   seconds into the new one).
 
 ## The door camera
 
-- `Camera_Update` (0x180CC4) runs the function `sCameraSettings[setting].cameraModes[mode]
+- `Camera_Update` (0x180B68) runs the function `sCameraSettings[setting].cameraModes[mode]
   .funcIdx` names in `sCameraFunctions` (0x667D38): `Camera.setting` (+0x156) and `Camera.mode`
   (+0x158) index the settings (0x667894, 12 bytes each, the modes at +8) and the modes (8 bytes,
   the function index first).
 - A door within a scene switches the camera to setting 0x8, mode 0, whose function is 70,
-  `Camera_Special9` (0x470818), the N64 game's door camera. Its step is `Camera.animState`
+  `Camera_Special9` (0x470970), the N64 game's door camera. Its step is `Camera.animState`
   (+0x172): 0, 10 or 20 starts it; 1 counts the door's timer down; when that runs out it becomes
   2 in the same update that puts the eye beyond the door (`CAM_SPEC9_ANIM_FAR_SIDE`); 3 to 5 then
   swing the eye back behind Link.

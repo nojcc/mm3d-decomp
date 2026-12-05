@@ -24,8 +24,8 @@ for byte by z3d-mods' `tools/z3dmods/gzf.py`:
   (z3d-mods run `txt-dump2`). So a texture pack can replace a sheet, and a font file with
   other sheets is replaced under the hash of those: a font drawn from an outline font prints
   in a dialog from a pack's 2048x2048 copy (runs `txt-mm-r1`, `txt-mm-r4`).
-- In the code (the 1.0 layout): `GzfFont_Init(font, data, size)` (0x133930) checks the magic
-  (the literal at 0x133A54), the entry sizes and that every sheet starts on a multiple of
+- In the code (USA 1.1): `GzfFont_Init(font, data, size)` (0x133908) checks the magic
+  (the literal at 0x133A2C), the entry sizes and that every sheet starts on a multiple of
   0x80 and ends inside the file, and keeps the file (+4), its size (+8), the sheet table
-  (+0xC) and the glyph table (+0x10). The path is a string at 0x104EA0 and again at 0x6001F8.
+  (+0xC) and the glyph table (+0x10). The path is a string at 0x104E74 and again at 0x600354.
   What draws a glyph is not read.

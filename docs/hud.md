@@ -1,7 +1,8 @@
 # HUD
 
 What each piece of the game's HUD reads, for a HUD drawn from the game's state, and what draws the
-game's own. Addresses are the USA 1.0 layout under Project Restoration; `SaveData` is at 0x7751E0
+game's own. Addresses are USA 1.1 (live checks ran on the 1.0 layout under Project Restoration and
+were converted with `tools/version_map.py`); `SaveData` is at 0x7751E0
 (`gCommonData` + 8). Runs are z3d-mods harness runs (`scratch/runs/<name>/`), South Clock Town's
 owl statue room, a fresh file; "live" means the value was written and the game's HUD looked at in
 the frame.
@@ -42,9 +43,9 @@ Items screen: Select opens it with the cursor on the first item, and Y or X puts
 the cursor on that button (hud-mmlive3).
 
 ## Ammo and its capacity
-`Inventory_ChangeAmmo(item, change)` (0x20E894) adds to an item's count
-(`Inventory_GetAmmo` 0x224EF8, `Inventory_SetAmmo` 0x21D440: `SaveData.ammo[gItemSlots[item]]`,
-`gItemSlots` 0x626CDC, where items 0 to 15 are their own slot) and then clamps it to 0 and to the
+`Inventory_ChangeAmmo(item, change)` (0x20E684) adds to an item's count
+(`Inventory_GetAmmo` 0x224CE8, `Inventory_SetAmmo` 0x21D230: `SaveData.ammo[gItemSlots[item]]`,
+`gItemSlots` 0x626CFC, where items 0 to 15 are their own slot) and then clamps it to 0 and to the
 capacity of the item's upgrade: the bow's is the quiver (`UPGRADE_QUIVER` 0), bombs' and
 bombchus' the bomb bag (1), sticks' 6 and nuts' 7. The capacity is
 `gUpgradeCapacities[upgrade][(SaveData.upgrades & gUpgradeMasks[upgrade]) >> gUpgradeShifts[upgrade]]`.
@@ -63,14 +64,14 @@ arrows (3, 4) count the bow's; the item ids are `ITEM_*` in z3D.h (z3d-mods hudf
 | 6 sticks | 0xE0000 | 17 | 0, 10, 20, 30 |
 | 7 nuts | 0x700000 | 20 | 0, 20, 30, 40 |
 
-`gUpgradeMasks` 0x626D3C, `gUpgradeShifts` 0x626C34, `gUpgradeCapacities` 0x626D60; read live.
+`gUpgradeMasks` 0x626D5C, `gUpgradeShifts` 0x626C54, `gUpgradeCapacities` 0x626D80; read live.
 A count written into a file without the item's bag is therefore 0 after one use. Live (hud-mm-bomb):
 bombs written as 10 with no bomb bag, one bomb pulled: a write watch on the count sees 9 from
-0x21D440, then 0 from 0x20E9D8. With the bag's field at 1 the same bomb leaves 19 of 20, and an
+0x21D230, then 0 from 0x20E7C8. With the bag's field at 1 the same bomb leaves 19 of 20, and an
 arrow 29 of 30 with the quiver's at 1 (hud-mmlive3).
 
 ## The A button's word
-`PlayActionIcon_Update(icon, play)` (0x5F9D04) runs the A button: it copies
+`PlayActionIcon_Update(icon, play)` (0x5F9E74) runs the A button: it copies
 `PlayState.aButtonDoAction` into `textNum` when the change's animation has played
 (`changeState`), fades the icon toward `PlayState.aButtonAlpha` and shows the word's pane. No word
 is shown for `DO_ACTION_NONE` (10) or a number above 0x29 other than 0x30 to 0x33. With the A
@@ -120,8 +121,8 @@ above); red for 2 is the remaining cell and was not run. Henriko's pack replaces
 
 ## Minimap
 
-`MainScreen_Draw` calls `MainScreen_DrawMinimap` (0x2A326C, from 0x59B348) while the play
-state's +0x13D is 4, and it calls `Minimap_Draw` (0x36DEBC). That fills the quad batches
+`MainScreen_Draw` calls `MainScreen_DrawMinimap` (0x2A3120, from 0x59B4B8) while the play
+state's +0x13D is 4, and it calls `Minimap_Draw` (0x36DE84). That fills the quad batches
 `gMinimapQuads[0]`, `[1]` (the room's layers) and `gMinimapMarkerQuads` (the player's arrow and
 the markers) with screen-space quads and queues them on `gLayoutDrawManager`'s
 `LAYOUT_DRAW_QUEUE_TOUCH`; the frame draws each queue in ascending priority (which queue draws on
@@ -130,17 +131,17 @@ which screen: docs/ui.md "Title and file select", where layouts in queue 4 draw 
 A quad's extent is its four `corners` times `sizes[i]`, turned by the first three floats of each
 row of `rotations[i]`, plus `positions[i]` (z3d-mods `patch/mm3d/minimap.cpp` fits the rooms' extent to a box; live: South Clock Town, Termina Field and Woodfall Temple, mmmap3, mmmap7).
 
-The map data loads in every scene that has one (the header at `*0x6890F4`, written by 0x4BD4C8 and
-0x4BD504 on a scene change, mmmap5); the room index is the state's +0x54. The rooms are drawn only
-while `Inventory_IsMapVisible(sceneNum)` (0x5475A8: `SaveData.scenesVisible`, Tingle's maps) or
-0x1CF20C (a dungeon) holds: a new file shows nothing in Termina Field until the scene's bit is set
+The map data loads in every scene that has one (the header at `*0x6890F4`, written by 0x4BD610 and
+0x4BD64C on a scene change, mmmap5); the room index is the state's +0x54. The rooms are drawn only
+while `Inventory_IsMapVisible(sceneNum)` (0x547718: `SaveData.scenesVisible`, Tingle's maps) or
+0x1CF004 (a dungeon) holds: a new file shows nothing in Termina Field until the scene's bit is set
 (mmmap4, mmmap7). `WEEK_EVENT_REGION_MAPS` is the Map screen's loupe and does not show it (mmmap3).
 
 ## The view icon
 
 The main touch screen's corner (`MainScreen`, `gUiScreens[UI_SCREEN_MAIN]`) holds three widgets
-and `MainScreen_UpdateButtons` (0x59A874) shows one each frame, by `UiWidget_SetVisible`:
-- `camReturn` (+0x28, the camera, "Return") while `Pictograph_IsOn` (0x4AFFE0, `gPictographOn`)
+and `MainScreen_UpdateButtons` (0x59A9E4) shows one each frame, by `UiWidget_SetVisible`:
+- `camReturn` (+0x28, the camera, "Return") while `Pictograph_IsOn` (0x4B0128, `gPictographOn`)
   or the player's `PLAYER_VIEW_MODE` (+0x11DF1) is not 0;
 - else `camPicture` (+0x24) when `Inventory_GetSlotItem(SLOT_PICTOGRAPH_BOX)` holds an item;
 - else `camChange` (+0x20, the eye, "View").
@@ -153,17 +154,17 @@ room and 1 after ZL (Project Restoration's View), and z3d's HUD draws the eye, t
 ## What draws the game's HUD
 
 Layouts are trees of widgets (`UiLayout`, `UiWidget`; the layout matches Project Restoration's
-`game/ui.h`, GPL, evidence only, checked here on live memory). `gUiCommonLayouts` (0x6B7B8C) holds
+`game/ui.h`, GPL, evidence only, checked here on live memory). `gUiCommonLayouts` (0x6B7B94) holds
 the shared ones: [0] `Joker.Main.Play.TouchPanel`, [1] `BackGround`, [2] `Joker.Main.Play.Hud`
-(`PlayHud`). `LayoutDrawManager_Draw(manager, layout, screen, order)` (0x17EC58) queues a layout
+(`PlayHud`). `LayoutDrawManager_Draw(manager, layout, screen, order)` (0x17EAFC) queues a layout
 for this frame.
 
 | Piece | Owner | Hides it |
 |---|---|---|
-| Top screen: clock, A and B buttons, chat alert | `PlayHud_Draw` (0x195478), called from 0x1707CC with `PlayState` + 0xCCC4; queues the layout while `PlayHud.opacity` > 0 | live: the root widget hidden (below) leaves the top screen without clock or A (mmre-hud7, play_hidden). `opacity` is written back every frame |
+| Top screen: clock, A and B buttons, chat alert | `PlayHud_Draw` (0x19531C), called from 0x170670 with `PlayState` + 0xCCC4; queues the layout while `PlayHud.opacity` > 0 | live: the root widget hidden (below) leaves the top screen without clock or A (mmre-hud7, play_hidden). `opacity` is written back every frame |
 | A button alone | the widget `PlayHud.aActionButton` (+0x180) | live: hidden, the clock stays (mmre-hud5, hideA2) |
 | Clock alone | `PlayHud.gameTimerGroup` (+0x208, `game_timer_g`) and the final hours' `lastTimerGroup` (+0x204, `last_timer_g`) | live: each of the group's seven children hidden leaves no clock, no day bar and no frame (z3d-mods clk6, all); the group's own flags are written back every frame, so hiding it changes nothing (mmre-hud5, mmre-hud6; clk-083be8c8) |
-| Touch screen's main HUD | `MainScreen_Draw` (0x59B27C, `gUiScreens[1]`'s vtable slot 9) queues the bottom background, `BackGround` and the touch panel | live: the touch panel's root widget hidden leaves the background alone (mmre-hud6, touchRoot; mmre-hud7) |
+| Touch screen's main HUD | `MainScreen_Draw` (0x59B3EC, `gUiScreens[1]`'s vtable slot 9) queues the bottom background, `BackGround` and the touch panel | live: the touch panel's root widget hidden leaves the background alone (mmre-hud6, touchRoot; mmre-hud7) |
 
 A widget names itself (`name`, +0x10) and holds its children (`children`, `childCount`); a child
 points back at its parent's array (`siblings`, `index`). `PlayHud`'s tree, read live in South Clock
@@ -174,7 +175,7 @@ hours to seconds and two moon icons.
 
 Hiding a widget: write `flags` (+0x84) = 0x0FFFFF0E and `activeFlags` (+0x88) = 0x0FFDFF00. For a
 layout's root that is the layout + 0x8C and + 0x90. Clearing bit 0 alone does nothing, and writing
-the shown values back (0x0000000F, 0x0FFFFF00) does not bring it back. `UiWidget_SetVisible` (0x1E13BC: the widget's
+the shown values back (0x0000000F, 0x0FFFFF00) does not bring it back. `UiWidget_SetVisible` (0x1E11AC: the widget's
 place block at +0x3C, 0 or 1) does both ways: it sets or clears bit 0 of `flags` with
 `UI_WIDGET_VISIBLE_CHANGED`, and sets that bit in `activeFlags` while shown; it does nothing when
 bit 0 already matches. The write holds through a
