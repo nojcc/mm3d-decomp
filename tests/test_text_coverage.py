@@ -1,0 +1,29 @@
+"""text_coverage: the committed table, report and sources agree."""
+import text_coverage
+
+
+def test_committed_files_pass():
+    assert text_coverage.main() == 0
+
+
+def test_gap_and_overrun_are_caught():
+    rows = [dict(address=0x100000, size=8, code=8, thumb=False, kind="func"),
+            dict(address=0x10000C, size=4, code=4, thumb=False, kind="func")]
+    problems = text_coverage.check_table(rows, 0x100000, 0x100014)
+    assert any("next piece starts" in p for p in problems)
+    assert any("ends at" in p for p in problems)
+
+
+def test_unknown_kind_and_code_size_are_caught():
+    rows = [dict(address=0x100000, size=8, code=12, thumb=False, kind="blob")]
+    problems = text_coverage.check_table(rows, 0x100000, 0x100008)
+    assert any("unknown kind" in p for p in problems)
+    assert any("code 12" in p for p in problems)
+
+
+def test_definition_versus_declaration(tmp_path):
+    src = tmp_path / "a.cpp"
+    src.write_text('void Decl(int a);\nextern "C" {\nvoid Def(Actor* actor, f32 (*fn)(int)) {\n}\n}\n')
+    assert text_coverage.defines(str(src), "Def")
+    assert not text_coverage.defines(str(src), "Decl")
+    assert not text_coverage.defines(str(src), "Missing")

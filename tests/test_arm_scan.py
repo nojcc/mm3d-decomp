@@ -1,0 +1,50 @@
+"""arm_scan: branch and literal decoding on hand-assembled words (no game data)."""
+import struct
+
+import arm_scan
+
+BASE = 0x100000
+
+
+def image(*words):
+    return struct.pack("<%dI" % len(words), *words)
+
+
+def test_bl_forward_and_back():
+    assert arm_scan.branch_target(0xEB000002, 0x100004) == (0x100014, True, False)
+    assert arm_scan.branch_target(0xEBFFFFFE, 0x100008) == (0x100008, True, False)
+
+
+def test_conditional_b_is_not_a_link():
+    assert arm_scan.branch_target(0x1A000000, 0x100000) == (0x100008, False, False)
+
+
+def test_blx_immediate_sets_halfword():
+    t, link, blx = arm_scan.branch_target(0xFB000000, 0x100000)
+    assert (t, link, blx) == (0x10000A, True, True)
+
+
+def test_not_a_branch():
+    assert arm_scan.branch_target(0xE12FFF1E, 0x100000) is None
+
+
+def test_ldr_literal_up_and_down():
+    assert arm_scan.literal_targets(0xE59F0004, 0x100000) == (0x10000C,)
+    assert arm_scan.literal_targets(0xE51F0004, 0x100000) == (0x100004,)
+
+
+def test_vldr_double_reads_two_words():
+    assert arm_scan.literal_targets(0xED9F0B02, 0x100000) == (0x100010, 0x100014)
+
+
+def test_unconditional_space_is_not_a_load():
+    assert arm_scan.literal_targets(0xF59F0004, 0x100000) == ()
+
+
+def test_code_size_drops_pool_and_zero_padding():
+    code = image(0xE59F0004,  # ldr r0, [pc, #4] -> 0x10000C
+                 0xE12FFF1E,  # bx lr
+                 0x00000000,  # padding
+                 0x12345678)  # pool
+    assert arm_scan.pool_words(code, BASE, BASE, 16) == {3}
+    assert arm_scan.code_size(code, BASE, BASE, 16) == 8

@@ -127,10 +127,10 @@ MM3D_DECOMP_OUT=$PWD/build/decomp DECOMP_TARGETS=0x001f5c78 \
     -scriptPath tools -postScript DumpDecomp.py
 ```
 
-Builds (once there is something to build) run in Docker, so every platform
-uses the same Linux toolchain. `docker/Dockerfile` defines the image;
-`tools/docker-build.sh` runs a command in it with the repository at `/src` and,
-when `ARMCC_DIR` is set, your ARM compiler at `/compiler`.
+Builds run in Docker, so every platform uses the same Linux toolchain.
+`docker/Dockerfile` defines the image; `tools/docker-build.sh` runs a command in it
+with the repository at `/src` (the compiler is in `tools_cache/`, inside the
+checkout). `compile.py` calls it for you when wibo is not on the path.
 
 ## Measuring progress
 

@@ -1,5 +1,6 @@
-# Build environment for mm3d-decomp. Tools only: the ROM and the compiler are
-# mounted at run time (see docker/README.md) and never baked into this image.
+# Build environment for mm3d-decomp. Tools only: your code.bin and the compiler
+# (tools/setup_toolchain.sh, into tools_cache/) live in the mounted checkout and
+# are never baked into this image.
 #
 #   docker build --platform linux/amd64 -t mm3d-build docker/
 FROM --platform=linux/amd64 ubuntu:24.04
@@ -38,6 +39,4 @@ RUN curl -fsSL -o /tmp/ctrtool.zip \
     && unzip -o /tmp/ctrtool.zip -d /usr/local/bin \
     && chmod +x /usr/local/bin/ctrtool && rm /tmp/ctrtool.zip
 
-# The compiler is mounted here (read-only) for local builds; CI's private image adds it.
-ENV ARMCC_PATH=/compiler
 WORKDIR /src

@@ -109,6 +109,21 @@ In the same commit:
 - Write the evidence in the subsystem's doc under `docs/`.
 - Update the matching step in `docs/re-frontier.md` if there is one.
 
+### Matching a function in C
+
+Once a function is understood, write it in C under `src/` so it compiles to the
+original bytes. [`src/README.md`](./src/README.md) has the rules for a matched file.
+
+1. Copy your `code.bin` and `exheader.bin` to `orig/us/` (gitignored), and fetch the
+   compiler once: `sh tools/setup_toolchain.sh`.
+2. Write the function in the right `src/` file, named as in `symbols/functions.csv`
+   (or `FUN_<address>`).
+3. `python3 compile.py` compiles everything with armcc 5.04 b82, puts each C function
+   at its original address and checks the md5. A mismatch means the C is not there yet.
+4. `tools/progress.sh` regenerates `objdiff.json` and `progress/report.json`; commit
+   the report with the C. objdiff (`compile.py --setup`, then open the project) shows a
+   per-instruction diff while you work.
+
 ---
 
 ## 5. Rules
@@ -153,6 +168,25 @@ These make a PR easier to merge:
 
 Names and documentation fixes need no issue. Open the PR directly.
 
+### Checks
+
+CI (`.github/workflows/pr.yml`) never builds the game. It runs, and you can run first:
+
+```bash
+python3 -m pytest tests/ -q
+bash tools/checks/ci_no_game_data.sh $(git ls-files)
+python3 tools/checks/report_lint.py
+python3 tools/checks/text_coverage.py
+python3 compile.py --objects
+```
+
+The leak guard rejects game data, the compiler, build output and any binary file.
+`report_lint.py` re-derives the report's headline from its own detail;
+`text_coverage.py` checks that the function table covers `.text`, that the report
+counts every function once, and that each matched function is defined in its source
+file. Locally, `python3 tools/checks/no_game_bytes.py` also checks that no committed
+file holds bytes from your `code.bin`.
+
 ---
 
 ## 7. Quick reference
@@ -164,6 +198,9 @@ Names and documentation fixes need no issue. Open the PR directly.
 | Force-create a missed function | `analyzeHeadless ... -postScript FindPlayerUpdate.py` |
 | Re-derive source-file attribution | `python3 tools/run_source_attribution.py` |
 | Look up a named function | `grep -i <name> symbols/functions.csv` |
+| Build and check the md5 | `python3 compile.py` |
+| Regenerate the progress report | `tools/progress.sh` |
+| Convert a 1.0 address to 1.1 | `python3 tools/version_map.py <address>` |
 
 Start by naming one small function end to end. It covers the whole loop in an
 afternoon.

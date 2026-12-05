@@ -20,7 +20,7 @@ CLI:
 
     python3 compile.py               # build and check
     python3 compile.py --no-check    # build only
-    python3 compile.py --objects     # compile the C only (no link)
+    python3 compile.py --objects     # compile the C and check its names (no code.bin needed)
     python3 compile.py --setup       # build, then write the objdiff targets and objdiff.json
     python3 compile.py --clean
 
@@ -271,7 +271,7 @@ def in_container():
 def main():
     ap = argparse.ArgumentParser(description="Build MM3D (USA 1.1) code.bin.")
     ap.add_argument("--no-check", action="store_true")
-    ap.add_argument("--objects", action="store_true", help="compile the C only")
+    ap.add_argument("--objects", action="store_true", help="compile the C and check its names; needs no code.bin")
     ap.add_argument("--clean", action="store_true")
     ap.add_argument("--setup", action="store_true", help="also write objdiff targets and objdiff.json")
     args = ap.parse_args()
@@ -283,7 +283,7 @@ def main():
         return subprocess.call([str(ROOT / "tools" / "docker-build.sh"), "python3", "compile.py", *sys.argv[1:]])
     if not ARMCC.exists():
         raise BuildError("no compiler; run tools/setup_toolchain.sh")
-    if not ORIG.exists():
+    if not ORIG.exists() and not args.objects:
         raise BuildError("no %s; extract it from your dump: python3 tools/extract_code.py <dump> orig/us"
                          % ORIG.relative_to(ROOT))
 
@@ -291,12 +291,14 @@ def main():
     srcs = sources()
     objs = compile_all(srcs)
     print("compiled %d source files" % len(srcs))
-    if args.objects:
-        return 0
     functions = load_functions()
     names = load_names(ROOT / "symbols" / "functions.csv")
     data_names = load_names(ROOT / "symbols" / "data.csv")
     placed, undefined = c_functions(objs, functions, names)
+    if args.objects:
+        # Committed files only (CI): every C function names a table entry and fits it.
+        print("checked %d C functions against config/%s/functions.csv" % (len(placed), VERSION))
+        return 0
     image_size = ORIG.stat().st_size
     write_base_and_script(placed, undefined, functions, names, data_names, image_size)
     link()
