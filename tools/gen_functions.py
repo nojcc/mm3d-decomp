@@ -68,12 +68,12 @@ NOP = 0xE1A00000  # mov r0, r0
 
 
 def references(code, text_lo, text_hi):
-    """(branch targets, words anywhere in the image) as sets of addresses."""
-    calls = set()
+    """(branch targets -> whether one is a BL, words anywhere in the image)."""
+    calls = {}  # branch target -> True if some BL/BLX reaches it
     for off in range(0, text_hi - text_lo, 4):
         bt = arm_scan.branch_target(arm_scan.word(code, text_lo, text_lo + off), text_lo + off)
         if bt:
-            calls.add(bt[0])
+            calls[bt[0]] = calls.get(bt[0], False) or bt[1]
     ptrs = set(struct.unpack_from("<%dI" % (len(code) // 4), code))
     return calls, ptrs
 
@@ -156,6 +156,150 @@ def fix_misread_entries(code, text_lo, entries, rows, calls, ptrs):
     return out
 
 
+def leaves(w):
+    """An unconditional instruction after which execution does not reach the next word:
+    a branch (B, BX), or any write of pc (MOV/ADD/LDR/LDM/POP into pc)."""
+    if (w >> 28) != 0xE:
+        return False
+    if (w >> 24) == 0xEA:  # b
+        return True
+    if (w & 0x0FFFFFF0) == 0x012FFF10:  # bx rN
+        return True
+    if (w & 0x0E000000) == 0x08000000 and (w & (1 << 20)) and (w & 0x8000):  # ldm with pc
+        return True
+    if (w & 0x0C100000) == 0x04100000 and ((w >> 12) & 0xF) == 15:  # ldr pc
+        return True
+    if (w & 0x0C000000) == 0x00000000 and ((w >> 12) & 0xF) == 15 and ((w >> 21) & 0xF) not in (8, 9, 10, 11):
+        return True  # data processing into pc (not TST/TEQ/CMP/CMN)
+    return False
+
+
+def merge_fallthrough(code, text_lo, entries, rows, calls):
+    """armcc with --split_sections never runs from one function into the next, so a piece whose
+    code does not end in a branch, a return or another write of pc continues into the piece after
+    it: Ghidra split a function at its push when the compiler scheduled loads before it, or at a
+    64 KB boundary. The next piece is merged into it, unless a BL calls the next piece, the last
+    word is not an unconditional instruction (data), a NOP pads the next piece's start (functions
+    are aligned; armcc chains a tail into the next function this way, after a pop {.., lr}), or the
+    piece is a C++ this-adjusting thunk (add/sub r0, r0, #imm) in front of its target."""
+    bl = {t for t, link in calls.items() if link}
+    with open(os.path.join(REPO, "symbols", "functions.csv")) as f:
+        named = {int(r["vaddr"], 16) for r in csv.DictReader(f)}
+    out, merged = [], 0
+    for i, a in enumerate(entries):
+        if out and i > 0:
+            p = out[-1]
+            if not rows[p] and not p & 3 and not rows[a] and a not in bl and a not in named:
+                csize = arm_scan.code_size(code, text_lo, p, a - p)
+                ws = [arm_scan.word(code, text_lo, p + 4 * k) for k in range(csize // 4)]
+                padded = arm_scan.word(code, text_lo, a - 4) == NOP  # alignment: a function boundary
+                while ws and ws[-1] in (NOP, 0):
+                    ws.pop()
+                last = ws[-1] if ws else None
+                # Only an unconditional instruction can be a function's last: a word with another
+                # condition is data (a string's tail, a table). pop {.., lr} then NOP is armcc's
+                # chained tail into the next function (split_merged), not a fall-through.
+                if (last is not None and not padded and (last >> 28) == 0xE and not leaves(last)
+                        and (last & 0xFFFF8000) != 0xE8BD0000
+                        and not (len(ws) == 1 and (last & 0xFFFFF000) in (0xE2800000, 0xE2400000))
+                        and classify(code, text_lo, p, a - p, False, ()) == "func"):
+                    merged += 1
+                    continue
+        out.append(a)
+    print("fall-through pieces: %d merged into the piece before" % merged)
+    return out
+
+
+def writes_pc(w):
+    """Any instruction (of any condition) that writes pc: a jump table's ldr/add pc."""
+    if (w & 0x0C100000) == 0x04100000 and ((w >> 12) & 0xF) == 15:
+        return True
+    return (w & 0x0C000000) == 0 and ((w >> 12) & 0xF) == 15 and ((w >> 21) & 0xF) not in (8, 9, 10, 11)
+
+
+def jump_tables(code, text_lo, text_hi):
+    """armcc's switch: ldr pc, [pc, rN, lsl #2] (any condition), then a branch to the default
+    case, then a table of case addresses. Returns (set of table word addresses, set of case
+    addresses)."""
+    words, cases = set(), set()
+    for off in range(0, text_hi - text_lo - 8, 4):
+        j = text_lo + off
+        w = arm_scan.word(code, text_lo, j)
+        if (w & 0x0FFFFFF0) != 0x079FF100:  # ldr pc, [pc, rN, lsl #2]
+            continue
+        t = j + 8
+        while t < text_hi:
+            v = arm_scan.word(code, text_lo, t)
+            if not (j < v < j + 0x10000 and v % 4 == 0):
+                break
+            words.add(t)
+            cases.add(v)
+            t += 4
+    return words, cases
+
+
+def merge_jump_tables(entries, table_words, cases, calls):
+    """An entry on a jump table's word, or on one of its cases, is the middle of the switch's
+    function: merged, unless a BL calls it or it is named."""
+    with open(os.path.join(REPO, "symbols", "functions.csv")) as f:
+        named = {int(r["vaddr"], 16) for r in csv.DictReader(f)}
+    keep = lambda a: a in named or calls.get(a)
+    out = [a for a in entries if keep(a) or (a not in table_words and a not in cases)]
+    print("jump tables: %d entries inside a table or on a case merged" % (len(entries) - len(out)))
+    return out
+
+
+def computed_jump(w):
+    """A write of pc from a register (a switch's dispatch), other than a return through lr or
+    a pop: add pc, pc, rN, lsl #k; ldr pc, [rA, rB]; mov pc, rN (rN not lr)."""
+    if not writes_pc(w):
+        return False
+    if (w & 0x0E000000) == 0x04000000:  # ldr pc, [rN, #imm]: a return only when rN is sp
+        return ((w >> 16) & 0xF) != 13
+    if (w & 0x0E000000) == 0x06000000:  # ldr pc, [rN, rM]
+        return True
+    return (w & 0x02000000) == 0 and not ((w & 0x0FFFFFFF) == 0x01A0F00E)  # register operand, not mov pc, lr
+
+
+def split_after_return(code, text_lo, text_hi, entries, rows, cases, calls):
+    """Split off a function that follows another's return in the same piece.
+
+    Ghidra misses a function that nothing calls directly (one reached through a pointer) when it
+    sits right after another function. An instruction after an unconditional return or branch
+    that no branch anywhere reaches, that no load reads, and that is not padding or a jump
+    table's case starts a new function. A piece with a computed jump (add pc, pc, rN, lsl #k) is
+    left alone: its cases are reached by arithmetic on pc."""
+    out, split = [], 0
+    for i, a in enumerate(entries):
+        out.append(a)
+        if rows[a] or a & 3:
+            continue
+        end = entries[i + 1] if i + 1 < len(entries) else text_hi
+        n = (end - a) // 4
+        pool = arm_scan.pool_words(code, text_lo, a, end - a)
+        ws = [arm_scan.word(code, text_lo, a + 4 * k) for k in range(n)]
+        if any(computed_jump(w) for k, w in enumerate(ws) if k not in pool):
+            continue  # a switch's cases are reached by computing pc: no telling them from functions
+        targets = {w for w in ws if a <= w < end}  # jump tables: ldr pc from a table of addresses
+        for k, w in enumerate(ws):
+            if k in pool:
+                continue
+            bt = arm_scan.branch_target(w, a + 4 * k)
+            if bt and a <= bt[0] < end:
+                targets.add(bt[0])
+        for k in range(2, n):
+            x, w, prev = a + 4 * k, ws[k], ws[k - 1]
+            if (leaves(prev) and k not in pool and (k - 1) not in pool and w not in (0, NOP)
+                    and (w >> 28) == 0xE and (w >> 24) != 0xEA and x not in targets and x not in cases
+                    and x not in calls
+                    and not writes_pc(ws[k - 2])):
+                out.append(x)
+                rows[x] = False
+                split += 1
+    print("functions after a return: %d split off" % split)
+    return sorted(out)
+
+
 def classify(code, text_lo, a, size, thumb, calls):
     """func, pad (NOP or zero words nobody branches to) or data (never code)."""
     if thumb or a & 3 or a in calls:
@@ -201,6 +345,10 @@ def main():
     calls, ptrs = references(code, text_lo, text_hi)
     entries = merge_called_nops(code, text_lo, entries, rows, calls, ptrs)
     entries = fix_misread_entries(code, text_lo, entries, rows, calls, ptrs)
+    table_words, cases = jump_tables(code, text_lo, text_hi)
+    entries = merge_jump_tables(entries, table_words, cases, calls)
+    entries = merge_fallthrough(code, text_lo, entries, rows, calls)
+    entries = split_after_return(code, text_lo, text_hi, entries, rows, cases, calls)
     out = os.path.join(REPO, "config", "us", "functions.csv")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out, "w", newline="") as f:

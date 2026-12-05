@@ -57,10 +57,31 @@ def pool_words(code, base, start, size):
     return out
 
 
+NOP = 0xE1A00000
+
+
+def vfp_literal(w):
+    """VLDR from a PC-relative address (a float or double constant)."""
+    return (w >> 28) != 0xF and (w & 0x0F3F0E00) == 0x0D1F0A00
+
+
 def code_size(code, base, start, size):
-    """size without the literal pool (and padding) at the end, as armcc sizes a function."""
+    """The size armcc gives the function's symbol.
+
+    Alignment padding after the function (zero or NOP words nothing loads) is never part of it.
+    The literal pool at the end is left out when only integer loads (LDR) read it, and kept
+    when a VLDR reads a word of it. This is armcc 5.04's rule: it predicts the symbol size of all
+    289 functions compiled so far (OoT3D's matched C, the N64 game's z_lib.c and src/).
+    """
     pool = pool_words(code, base, start, size)
     n = size // 4
-    while n > 1 and ((n - 1) in pool or word(code, base, start + (n - 1) * 4) == 0):
+    while n > 1 and (n - 1) not in pool and word(code, base, start + (n - 1) * 4) in (0, NOP):
         n -= 1
-    return n * 4
+    k = n  # the pool, with any zero word aligning it (andeq r0, r0, r0 is never armcc's code)
+    while k > 1 and ((k - 1) in pool or word(code, base, start + (k - 1) * 4) == 0):
+        k -= 1
+    for off in range(k):
+        w = word(code, base, start + off * 4)
+        if vfp_literal(w) and any(k * 4 <= t - start < n * 4 for t in literal_targets(w, start + off * 4)):
+            return n * 4
+    return k * 4

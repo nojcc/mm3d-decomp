@@ -310,6 +310,10 @@ typedef struct Color_RGBA8 {
     uint8_t r, g, b, a;
 } Color_RGBA8; // size = 0x4
 
+typedef struct Color_RGB8 {
+    uint8_t r, g, b;
+} Color_RGB8; // size = 0x3
+
 struct Actor;
 struct Lights;
 struct PlayState;

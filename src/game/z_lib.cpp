@@ -2,8 +2,11 @@
 /* From zeldaret/oot3d (https://github.com/zeldaret/oot3d, CC0-1.0),
  * commit 3a4fc4f9f99711d7935be6e21956f01e4fb8566b, src/game/z_lib.cpp.
  * Function bodies unchanged: Math_Vec3f_Copy, Math_Vec3s_ToVec3f; Math_Vec3f_DistXZ and Math_Vec3f_Yaw
- * from include/z3Dmath.hpp, where they are inline. Math_Vec3f_Pitch is MM's (zeldaret/mm,
- * src/code/z_lib.c). */
+ * from include/z3Dmath.hpp, where they are inline.
+ * From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
+ * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/code/z_lib.c, bodies
+ * unchanged: Math_Vec3f_Pitch and every function after it in this file, except IChain_Apply_u16,
+ * which stores through s16 (MM3D sign-extends the value there and not in IChain_Apply_s16). */
 #include "global.h"
 
 extern "C" {
@@ -34,6 +37,186 @@ void Math_Vec3s_ToVec3f(Vec3f* dest, Vec3s* src) {
     dest->x = static_cast<f32>(src->x);
     dest->y = static_cast<f32>(src->y);
     dest->z = static_cast<f32>(src->z);
+}
+
+s16 Rand_S16Offset(s16 base, s16 range) {
+    return (s16)(Rand_ZeroOne() * range) + base;
+}
+
+void Math_Vec3s_Copy(Vec3s* dest, Vec3s* src) {
+    s16 x = src->x;
+    s16 y = src->y;
+    s16 z = src->z;
+
+    dest->x = x;
+    dest->y = y;
+    dest->z = z;
+}
+
+void Math_Vec3f_Sum(Vec3f* l, Vec3f* r, Vec3f* dest) {
+    dest->x = l->x + r->x;
+    dest->y = l->y + r->y;
+    dest->z = l->z + r->z;
+}
+
+void Math_Vec3f_Diff(Vec3f* l, Vec3f* r, Vec3f* dest) {
+    dest->x = l->x - r->x;
+    dest->y = l->y - r->y;
+    dest->z = l->z - r->z;
+}
+
+void Math_Vec3f_Scale(Vec3f* vec, f32 scale) {
+    vec->x *= scale;
+    vec->y *= scale;
+    vec->z *= scale;
+}
+
+void Math_Vec3f_ScaleAndStore(Vec3f* vec, f32 scale, Vec3f* dest) {
+    dest->x = vec->x * scale;
+    dest->y = vec->y * scale;
+    dest->z = vec->z * scale;
+}
+
+void Math_Vec3f_Lerp(Vec3f* a, Vec3f* b, f32 t, Vec3f* dest) {
+    dest->x = (b->x - a->x) * t + a->x;
+    dest->y = (b->y - a->y) * t + a->y;
+    dest->z = (b->z - a->z) * t + a->z;
+}
+
+void Math_Vec3f_SumScaled(Vec3f* a, Vec3f* b, f32 scale, Vec3f* dest) {
+    dest->x = b->x * scale + a->x;
+    dest->y = b->y * scale + a->y;
+    dest->z = b->z * scale + a->z;
+}
+
+void Math_Vec3f_AddRand(Vec3f* orig, f32 scale, Vec3f* dest) {
+    dest->x = Rand_CenteredFloat(scale) + orig->x;
+    dest->y = Rand_CenteredFloat(scale) + orig->y;
+    dest->z = Rand_CenteredFloat(scale) + orig->z;
+}
+
+void Math_Vec3f_DistXYZAndStoreNormDiff(Vec3f* a, Vec3f* b, f32 scale, Vec3f* dest) {
+    f32 diff = Math_Vec3f_DistXYZAndStoreDiff(a, b, dest);
+    f32 normScale;
+
+    if (diff == 0) {
+        return;
+    }
+
+    normScale = scale / diff;
+
+    dest->x *= normScale;
+    dest->y *= normScale;
+    dest->z *= normScale;
+}
+
+f32 Math_Vec3f_DistXYZ(Vec3f* a, Vec3f* b) {
+    Vec3f diff;
+    Math_Vec3f_Diff(b, a, &diff);
+    return sqrtf(SQXYZ(diff));
+}
+
+f32 Math_Vec3f_DistXYZAndStoreDiff(Vec3f* a, Vec3f* b, Vec3f* dest) {
+    Math_Vec3f_Diff(b, a, dest);
+    return sqrtf(SQ(dest->x) + SQ(dest->y) + SQ(dest->z));
+}
+
+f32 Math_Vec3f_DiffY(Vec3f* a, Vec3f* b) {
+    return b->y - a->y;
+}
+
+void IChain_Apply_u8(u8* ptr, InitChainEntry* ichain) {
+    *(u8*)(ptr + ichain->offset) = (u8)(ichain->value);
+}
+
+void IChain_Apply_s8(u8* ptr, InitChainEntry* ichain) {
+    *(u8*)(ptr + ichain->offset) = (u8)(ichain->value);
+}
+
+void IChain_Apply_u16(u8* ptr, InitChainEntry* ichain) {
+    *(s16*)(ptr + ichain->offset) = (s16)(ichain->value);
+}
+
+void IChain_Apply_s16(u8* ptr, InitChainEntry* ichain) {
+    *(u16*)(ptr + ichain->offset) = (u16)(ichain->value);
+}
+
+void IChain_Apply_u32(u8* ptr, InitChainEntry* ichain) {
+    *(u32*)(ptr + ichain->offset) = (u32)(ichain->value);
+}
+
+void IChain_Apply_s32(u8* ptr, InitChainEntry* ichain) {
+    *(u32*)(ptr + ichain->offset) = (u32)(ichain->value);
+}
+
+void IChain_Apply_f32(u8* ptr, InitChainEntry* ichain) {
+    *(f32*)(ptr + ichain->offset) = (f32)(ichain->value);
+}
+
+void IChain_Apply_f32div1000(u8* ptr, InitChainEntry* ichain) {
+    *(f32*)(ptr + ichain->offset) = (f32)(ichain->value) / 1000;
+}
+
+void IChain_Apply_Vec3f(u8* ptr, InitChainEntry* ichain) {
+    Vec3f* v0 = (Vec3f*)(ptr + ichain->offset);
+    f32 f0 = (f32)(ichain->value);
+
+    v0->z = f0;
+    v0->y = f0;
+    v0->x = f0;
+}
+
+void IChain_Apply_Vec3fdiv1000(u8* ptr, InitChainEntry* ichain) {
+    Vec3f* v0 = (Vec3f*)(ptr + ichain->offset);
+    f32 f0 = (f32)(ichain->value) / 1000;
+
+    v0->z = f0;
+    v0->y = f0;
+    v0->x = f0;
+}
+
+void IChain_Apply_Vec3s(u8* ptr, InitChainEntry* ichain) {
+    Vec3s* v0 = (Vec3s*)(ptr + ichain->offset);
+    s16 v1 = (s16)(ichain->value);
+
+    v0->z = v1;
+    v0->y = v1;
+    v0->x = v1;
+}
+
+void Color_RGBA8_Copy(Color_RGBA8* dst, Color_RGBA8* src) {
+    dst->r = src->r;
+    dst->g = src->g;
+    dst->b = src->b;
+    dst->a = src->a;
+}
+
+void Color_RGB8_Lerp(Color_RGB8* from, Color_RGB8* to, f32 lerp, Color_RGB8* dst) {
+    f32 aF;
+
+    aF = from->r;
+    dst->r = aF + (to->r - aF) * lerp;
+    aF = from->g;
+    dst->g = aF + (to->g - aF) * lerp;
+    aF = from->b;
+    dst->b = aF + (to->b - aF) * lerp;
+}
+
+void* Lib_MemSet(void* buffer, s32 value, size_t size) {
+    u8* v0;
+    s32 i;
+
+    if (value == 0) {
+        bzero(buffer, size);
+
+        return buffer;
+    }
+
+    for (v0 = (u8*)buffer, i = size; i > 0; i--) {
+        *v0++ = value;
+    }
+
+    return buffer;
 }
 
 }

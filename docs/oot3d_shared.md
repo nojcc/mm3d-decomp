@@ -1,4 +1,4 @@
-# Code shared with Ocarina of Time 3D
+# Code shared with Ocarina of Time 3D and the N64 game
 
 Addresses are USA 1.1. Grezzo built both 3DS Zelda games on one engine, and
 [zeldaret/oot3d](https://github.com/zeldaret/oot3d) (CC0) has matched part of it in C. A function
@@ -15,6 +15,10 @@ compared with every MM3D function of similar size, with load/store offsets and b
 out of the comparison. A function that differs only in offsets is the same code over a different
 struct layout: the offsets MM3D uses give the layout, and the C compiles to MM3D's bytes once
 `include/z3D.h` has it.
+
+The N64 game's `src/code/z_lib.c` (61 functions, compiled as C behind a small header that stands
+in for the N64 one) was put through the same probe: 23 functions are in MM3D byte for byte, and
+the init chain handlers differ from MM3D's only in reading `InitChainEntry.value` as signed.
 
 ## Unchanged from OoT3D
 
@@ -74,3 +78,44 @@ no function here reads them yet. No `Flags_UnsetClear` or `Flags_UnsetClearTemp`
 armlink drops functions nothing references, which would explain it.
 
 Read, not run: none of these names was checked in the running game.
+
+## From the N64 game's z_lib.c
+
+These compile unchanged from zeldaret/mm's `src/code/z_lib.c` (`src/game/z_lib.cpp`):
+
+| Function | MM3D 1.1 | Function | MM3D 1.1 |
+|---|---|---|---|
+| `Rand_S16Offset` | `0x15E850` | `Math_Vec3f_DistXYZ` | `0x22C2F4` |
+| `Math_Vec3f_Sum` | `0x1EE1DC` | `Math_Vec3f_DistXYZAndStoreDiff` | `0x22C328` |
+| `Color_RGB8_Lerp` | `0x1EE5E0` | `Color_RGBA8_Copy` | `0x22E1B0` |
+| `Math_Vec3f_ScaleAndStore` | `0x20BE80` | `Math_Vec3s_Copy` | `0x260A28` |
+| `Math_Vec3f_SumScaled` | `0x20CB54` | `Math_Vec3f_Scale` | `0x2B40E4` |
+| `Math_Vec3f_AddRand` | `0x20D574` | `Math_Vec3f_DiffY` | `0x44A750` |
+| `Math_Vec3f_Diff` | `0x219358` | `Lib_MemSet` | `0x5182C0` |
+| `Math_Vec3f_DistXYZAndStoreNormDiff` | `0x21938C` | `Math_Vec3f_Lerp` | `0x21B8AC` |
+
+The init chain handlers are named by their slot in `sIChainHandlers` (`0x6890A0`), whose order
+is the N64 game's (`IChain_Apply_u8` first, `IChain_Apply_Vec3s` eleventh):
+
+| Slot | Handler | MM3D 1.1 | Slot | Handler | MM3D 1.1 |
+|---|---|---|---|---|---|
+| 0 | `IChain_Apply_u8` | `0x371554` | 6 | `IChain_Apply_f32` | `0x32FFBC` |
+| 1 | `IChain_Apply_s8` | `0x371568` | 7 | `IChain_Apply_f32div1000` | `0x469634` |
+| 2 | `IChain_Apply_u16` | `0x3B6144` | 8 | `IChain_Apply_Vec3f` | `0x330024` |
+| 3 | `IChain_Apply_s16` | `0x3B615C` | 9 | `IChain_Apply_Vec3fdiv1000` | `0x469660` |
+| 4 | `IChain_Apply_u32` | `0x32FFDC` | 10 | `IChain_Apply_Vec3s` | `0x32FFF0` |
+| 5 | `IChain_Apply_s32` | `0x330010` | | | |
+
+armcc reads a plain `int` bit-field as unsigned; the N64 header's `s32 value : 16` compiles to
+`lsr`, MM3D's handlers use `asr`, so `InitChainEntry.value` is `int32_t` (signed) in
+`include/z3D.h`. `IChain_Apply_u16` alone needs an `s16` store to sign-extend as MM3D does;
+`IChain_Apply_s16` does not.
+
+Callees named from these matches: `Rand_ZeroOne` (`0x20A6E8`, called by `Rand_S16Offset`),
+`Rand_CenteredFloat` (`0x22CDE0`, called three times by `Math_Vec3f_AddRand`), and the ARM
+runtime's `__aeabi_memclr` (`0x16E4E0`), which armcc calls for `memset(p, 0, n)`: `Lib_MemSet`'s
+`bzero` is that.
+
+Not yet matched from `z_lib.c`: the step and approach functions (`Math_StepToS`,
+`Math_SmoothStepToF`, ...), which MM3D has in different forms (the N64 game's frame-rate
+divisor, for one, is not there).

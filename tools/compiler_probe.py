@@ -128,6 +128,8 @@ def main():
     ap.add_argument("--out", default="build/probe")
     ap.add_argument("--no-compile", action="store_true")
     ap.add_argument("--min-size", type=int, default=12, help="ignore functions smaller than this")
+    ap.add_argument("--list", action="store_true",
+                    help="list every match: function, size, and every entry whose bytes it equals")
     args = ap.parse_args()
 
     blist = args.builds.split(",") if args.builds else builds()
@@ -138,6 +140,7 @@ def main():
     # function name -> build -> game address (or None)
     found = collections.defaultdict(dict)
     sizes = {}
+    every = {}
     for b in blist:
         tag = b.replace("/", "_")
         for src in args.sources:
@@ -148,12 +151,15 @@ def main():
                 if len(body) < args.min_size or len(masked) * 4 >= len(body):
                     continue
                 sizes.setdefault(name, set()).add(len(body))
-                hit = None
-                for a in entries:
-                    if match_at(code, a, body, masked, thumb):
-                        hit = a
-                        break
-                found[name][b] = hit
+                hits = [a for a in entries if match_at(code, a, body, masked, thumb)]
+                found[name][b] = hits[0] if hits else None
+                if hits:
+                    every.setdefault(name, set()).update(hits)
+    if args.list:
+        print("matches (function, size, entries):")
+        for n in sorted(every, key=lambda n: min(every[n])):
+            print("  %-40s %5d  %s" % (n[:40], max(sizes[n]), " ".join("0x%06x" % a for a in sorted(every[n]))))
+        print()
     # report: functions that matched with at least one build, and which builds
     rows = [(n, d) for n, d in found.items() if any(v is not None for v in d.values())]
     discriminating = [(n, d) for n, d in rows if not all(v is not None for v in d.values())]

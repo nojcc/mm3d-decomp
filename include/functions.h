@@ -43,8 +43,46 @@ f32 Math_Vec3f_DistXZ(Vec3f* a, Vec3f* b);
 s16 Math_Vec3f_Yaw(Vec3f* a, Vec3f* b);
 s16 Math_Vec3f_Pitch(Vec3f* a, Vec3f* b);
 
+void Math_Vec3s_Copy(Vec3s* dest, Vec3s* src);
+void Math_Vec3f_Sum(Vec3f* l, Vec3f* r, Vec3f* dest);
+void Math_Vec3f_Diff(Vec3f* l, Vec3f* r, Vec3f* dest);
+void Math_Vec3f_Scale(Vec3f* vec, f32 scale);
+void Math_Vec3f_ScaleAndStore(Vec3f* vec, f32 scale, Vec3f* dest);
+void Math_Vec3f_Lerp(Vec3f* a, Vec3f* b, f32 t, Vec3f* dest);
+void Math_Vec3f_SumScaled(Vec3f* a, Vec3f* b, f32 scale, Vec3f* dest);
+void Math_Vec3f_AddRand(Vec3f* orig, f32 scale, Vec3f* dest);
+void Math_Vec3f_DistXYZAndStoreNormDiff(Vec3f* a, Vec3f* b, f32 scale, Vec3f* dest);
+f32 Math_Vec3f_DistXYZ(Vec3f* a, Vec3f* b);
+f32 Math_Vec3f_DistXYZAndStoreDiff(Vec3f* a, Vec3f* b, Vec3f* dest);
+f32 Math_Vec3f_DiffY(Vec3f* a, Vec3f* b);
+s16 Rand_S16Offset(s16 base, s16 range);
+void IChain_Apply_u8(u8* ptr, InitChainEntry* ichain);
+void IChain_Apply_s8(u8* ptr, InitChainEntry* ichain);
+void IChain_Apply_u16(u8* ptr, InitChainEntry* ichain);
+void IChain_Apply_s16(u8* ptr, InitChainEntry* ichain);
+void IChain_Apply_u32(u8* ptr, InitChainEntry* ichain);
+void IChain_Apply_s32(u8* ptr, InitChainEntry* ichain);
+void IChain_Apply_f32(u8* ptr, InitChainEntry* ichain);
+void IChain_Apply_f32div1000(u8* ptr, InitChainEntry* ichain);
+void IChain_Apply_Vec3f(u8* ptr, InitChainEntry* ichain);
+void IChain_Apply_Vec3fdiv1000(u8* ptr, InitChainEntry* ichain);
+void IChain_Apply_Vec3s(u8* ptr, InitChainEntry* ichain);
+void Color_RGBA8_Copy(Color_RGBA8* dst, Color_RGBA8* src);
+void Color_RGB8_Lerp(Color_RGB8* from, Color_RGB8* to, f32 lerp, Color_RGB8* dst);
+void* Lib_MemSet(void* buffer, s32 value, size_t size);
+
 // not decompiled yet
 s16 Math_Atan2S(f32 a, f32 b); // 0x1BEEE0
+f32 Rand_ZeroOne(void); // 0x20A6E8
+f32 Rand_CenteredFloat(f32 scale); // 0x22CDE0
+
+// The C library. armcc compiles memset(p, 0, n) to a call of __aeabi_memclr (0x16E4E0) and
+// __sqrtf to one VSQRT; sqrtf and bzero are the N64 game's names for them.
+void* memset(void* s, int c, size_t n);
+#define sqrtf __sqrtf
+static inline void bzero(void* s, size_t n) {
+    memset(s, 0, n);
+}
 void Math_Vec3f_Copy(Vec3f* dest, Vec3f* src);
 void Math_Vec3s_ToVec3f(Vec3f* dest, Vec3s* src);
 
