@@ -184,14 +184,15 @@ education and non-commercial research.
 
 ## License
 
-The original code, tooling and documentation in this repository are released
-under the [MIT License](./LICENSE). This covers only the project's own authored
-work: the tools, the headers, the documentation and the reconstructed code.
+The project's own work (the tools, the headers, the documentation and the
+reconstructed C) is dedicated to the public domain under
+[CC0 1.0](./LICENSE), as zeldaret's OoT3D and Majora's Mask projects are. No one
+holds a copyright in it, and anyone may use it for any purpose without credit.
 
-It grants no rights to *Majora's Mask 3D* itself. The game, its code and its
-assets remain the property of Nintendo. This is an independent, unofficial
-reverse-engineering project, and it is not affiliated with, authorized by, or
-endorsed by Nintendo or Grezzo.
+That covers only what this project wrote. *Majora's Mask 3D* itself (its code,
+its data and its assets) is copyright Nintendo and Grezzo, and nothing here
+grants any rights to it. This is an independent, unofficial reverse-engineering
+project, not affiliated with, authorized by, or endorsed by Nintendo or Grezzo.
 
-By contributing, you agree that your contributions are licensed under the same
-MIT License.
+By contributing, you dedicate your contribution to the public domain under the
+same CC0 1.0 terms.

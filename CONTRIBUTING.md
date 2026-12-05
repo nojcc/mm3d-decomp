@@ -9,8 +9,8 @@ by evidence.
 > taking one function from an address to a confirmed, documented name. Small,
 > self-contained functions make good first contributions (see §4). Open an
 > issue to coordinate on something larger or to ask a question. By submitting
-> a contribution you agree to license it under the project's
-> [MIT License](./LICENSE).
+> a contribution you dedicate it to the public domain under the project's
+> [CC0 1.0](./LICENSE) terms.
 
 ---
 
