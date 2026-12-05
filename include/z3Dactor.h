@@ -84,7 +84,10 @@ typedef void (*ActorFunc)(struct Actor* actor, struct PlayState* play);
 
 // The start of every actor (docs/actors.md); the names are the N64 game's. Offsets from 0x96 to
 // 0xC0 and 0x140/0x144 are read from the OoT3D functions that compile to MM3D's bytes with them
-// (docs/oot3d_shared.md): 4 bytes later than OoT3D's from yawTowardsPlayer on.
+// (docs/oot3d_shared.md): 4 bytes later than OoT3D's from yawTowardsPlayer on. The size is 0xB4
+// more than the N64 game's 0x144: an actor's own fields follow at their N64 offset + 0xB4 (ObjMure2's,
+// with which ObjMure2_WaitForPlayerOutOfRange compiles to MM3D's bytes), and an actor's SkelAnime,
+// which the N64 game's actors put first, is at +0x1F8.
 typedef struct Actor {
     /* 0x000 */ int16_t id;       // 0 is the player
     /* 0x002 */ uint8_t category; // ACTORCAT_*
@@ -110,7 +113,8 @@ typedef struct Actor {
     /* 0x0A0 */ float playerHeightRel; // the player's height above this actor, likewise
     /* 0x0A4 */ CollisionCheckInfo colChkInfo;
     /* 0x0C0 */ ActorShape shape;
-    /* 0x0F0 */ char unk_0F0[0x1C];
+    /* 0x0F0 */ Vec3f projectedPos; // the position in projected space
+    /* 0x0FC */ char unk_0FC[0x10];
     /* 0x10C */ Vec3f prevPos; // world.pos before this frame's update
     /* 0x118 */ char unk_118[0x2];
     /* 0x11A */ uint16_t textId; // the message a check or a talk opens
@@ -119,7 +123,8 @@ typedef struct Actor {
     /* 0x138 */ char unk_138[0x8];
     /* 0x140 */ ActorFunc update; // Actor_Kill clears update and draw
     /* 0x144 */ ActorFunc draw;
-} Actor; // size = 0x148 (at least)
+    /* 0x148 */ char unk_148[0xB0];
+} Actor; // size = 0x1F8
 
 // One actor category's list (docs/actors.md).
 typedef struct ActorListEntry {
@@ -171,6 +176,7 @@ struct AnimationHeader;
 #define SKELANIME_DRAW_OPA_EX_QUEUE_CALL 0x40
 
 // Actor.flags bits, the N64 game's names.
+#define ACTOR_FLAG_UPDATE_CULLING_DISABLED (1 << 4) // updates even when off screen
 #define ACTOR_FLAG_CAN_PRESS_HEAVY_SWITCHES (1 << 17)
 #define ACTOR_FLAG_CAN_PRESS_SWITCHES (1 << 26)
 
@@ -178,7 +184,7 @@ struct AnimationHeader;
 // the functions here read it.
 typedef struct DynaPolyActor {
     /* 0x000 */ struct Actor actor;
-} DynaPolyActor; // size = 0x148 (at least)
+} DynaPolyActor; // size = 0x1F8 (at least)
 
 #define ACTORCAT_PLAYER 2
 #define ACTORCAT_COUNT 12

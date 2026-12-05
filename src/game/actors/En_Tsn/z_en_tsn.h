@@ -11,7 +11,7 @@ extern "C" {
 
 typedef struct EnTsn {
     /* 0x000 */ Actor actor;
-} EnTsn; // size = 0x148 (at least)
+} EnTsn; // size = 0x1F8 (at least)
 
 #ifdef __cplusplus
 }

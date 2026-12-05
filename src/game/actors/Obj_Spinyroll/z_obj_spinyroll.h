@@ -11,7 +11,7 @@ extern "C" {
 
 typedef struct ObjSpinyroll {
     /* 0x000 */ DynaPolyActor dyna;
-} ObjSpinyroll; // size = 0x148 (at least)
+} ObjSpinyroll; // size = 0x1F8 (at least)
 
 #ifdef __cplusplus
 }

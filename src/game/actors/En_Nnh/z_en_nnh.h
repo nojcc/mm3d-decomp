@@ -11,7 +11,7 @@ extern "C" {
 
 typedef struct EnNnh {
     /* 0x000 */ Actor actor;
-} EnNnh; // size = 0x148 (at least)
+} EnNnh; // size = 0x1F8 (at least)
 
 void EnNnh_SetupWaitForDialogue(EnNnh* self); // 0x4804A4
 

@@ -19,7 +19,7 @@ typedef enum BgDblueElevatorWaterFlow {
 
 typedef struct BgDblueElevator {
     /* 0x000 */ DynaPolyActor dyna;
-} BgDblueElevator; // size = 0x148 (at least)
+} BgDblueElevator; // size = 0x1F8 (at least)
 
 #ifdef __cplusplus
 }
