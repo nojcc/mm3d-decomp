@@ -1,4 +1,4 @@
-#@runtime Jython
+# @runtime Jython
 # Ghidra 12 runs headless scripts under PyGhidra, which this host does not have; without
 # this header every script in this directory fails to load with "Python is not available",
 # which is why MM3D had a fully built Ghidra project and zero decompiled output.
@@ -8,6 +8,7 @@
 # to the containing function. That function is the actor-archive loader — from there
 # we trace forward to LzS detection + decompression.
 import os
+
 listing = currentProgram.getListing()
 memory = currentProgram.getMemory()
 af = currentProgram.getAddressFactory().getDefaultAddressSpace()
@@ -15,6 +16,7 @@ fm = currentProgram.getFunctionManager()
 
 # This repository's root: the parent of tools/, which holds this script.
 REPO = os.path.dirname(os.path.dirname(getSourceFile().getAbsolutePath()))
+
 
 # Output dir: $MM3D_DECOMP_OUT, else <repo>/build<sub>.
 def _out_dir(sub=""):
@@ -25,10 +27,11 @@ def _out_dir(sub=""):
         os.makedirs(o)
     return o
 
-OUT = _out_dir('')
+
+OUT = _out_dir("")
 
 TABLE_LO = 0x00692818
-TABLE_HI = 0x006a0000
+TABLE_HI = 0x006A0000
 
 # Approach: scan memory (well, the data section) for u32 words in that range,
 # treating them as literal pool entries. Then find LDR instructions that reference
@@ -41,7 +44,7 @@ base = int(data.getStart().getOffset())
 
 lit_pool_entries = []
 for i in range(0, size - 4):
-    v = b[i] | (b[i+1] << 8) | (b[i+2] << 16) | (b[i+3] << 24)
+    v = b[i] | (b[i + 1] << 8) | (b[i + 2] << 16) | (b[i + 3] << 24)
     if TABLE_LO <= v < TABLE_HI:
         lit_pool_entries.append((base + i, v))
 
@@ -53,14 +56,14 @@ for lit_a, tgt in lit_pool_entries:
     lit_addr = af.getAddress(lit_a)
     # The literal is inside a function's constant pool — find the enclosing function.
     f = fm.getFunctionContaining(lit_addr)
-    if f is None: continue
+    if f is None:
+        continue
     loader_funcs.setdefault(f, []).append((lit_a, tgt))
 
 # Sort by hit count.
 by_hits = sorted(loader_funcs.items(), key=lambda kv: -len(kv[1]))
 for f, hits in by_hits[:20]:
-    print("  %s @ 0x%x hits=%d  sample tgt 0x%x" %
-          (f.getName(), f.getEntryPoint().getOffset(), len(hits), hits[0][1]))
+    print("  %s @ 0x%x hits=%d  sample tgt 0x%x" % (f.getName(), f.getEntryPoint().getOffset(), len(hits), hits[0][1]))
 
 with open(os.path.join(OUT, "mm3d_archive_openers.txt"), "w") as fp:
     for f, hits in by_hits:

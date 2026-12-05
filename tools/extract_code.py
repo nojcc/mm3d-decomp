@@ -16,6 +16,7 @@ No decryption is done here: the NCCH must have its NoCrypto flag set (GodMode9's
 Usage:
   python3 tools/extract_code.py <dump.3ds|.cci|.cia> [outdir]
 """
+
 import argparse
 import hashlib
 import json
@@ -105,8 +106,7 @@ def find_ncch(f) -> int:
     # header, certificate chain, ticket, TMD, content.
     f.seek(0)
     hdr = f.read(0x20)
-    hdr_size, _typ, _ver, cert_size, tik_size, tmd_size, _meta, _content = struct.unpack_from(
-        "<IHHIIIIQ", hdr, 0)
+    hdr_size, _typ, _ver, cert_size, tik_size, tmd_size, _meta, _content = struct.unpack_from("<IHHIIIIQ", hdr, 0)
     if hdr_size != 0x2020:
         raise SystemExit("not a .3ds/.cci, NCCH or CIA file")
     content_off = align(hdr_size, 64) + align(cert_size, 64) + align(tik_size, 64) + align(tmd_size, 64)
@@ -139,10 +139,10 @@ def extract(path):
         f.seek(exefs)
         exefs_hdr = f.read(0x200)
         for i in range(10):
-            name = exefs_hdr[i * 16:i * 16 + 8].split(b"\x00")[0]
+            name = exefs_hdr[i * 16 : i * 16 + 8].split(b"\x00")[0]
             if name == b".code":
                 off, size = u32(exefs_hdr, i * 16 + 8), u32(exefs_hdr, i * 16 + 12)
-                stored_hash = exefs_hdr[0xC0 + (9 - i) * 32:0xC0 + (10 - i) * 32]
+                stored_hash = exefs_hdr[0xC0 + (9 - i) * 32 : 0xC0 + (10 - i) * 32]
                 break
         else:
             raise SystemExit(".code not found in ExeFS")
@@ -151,8 +151,15 @@ def extract(path):
     if hashlib.sha256(raw).digest() != stored_hash:
         raise SystemExit(".code does not match the ExeFS hash; the dump is damaged")
     code = blz_decompress(raw) if compressed else raw
-    return dict(title_id=title_id, product=product, remaster=remaster, text_addr=text_addr,
-                exheader=exheader, code=code, raw_size=len(raw))
+    return dict(
+        title_id=title_id,
+        product=product,
+        remaster=remaster,
+        text_addr=text_addr,
+        exheader=exheader,
+        code=code,
+        raw_size=len(raw),
+    )
 
 
 def known_version(md5):

@@ -80,9 +80,9 @@ typedef struct ScheduleEventState {
 // The notebook's alarm: play rings it on its day once the clock reaches its time.
 typedef struct ScheduleAlarm {
     /* 0x0 */ uint8_t person; // SCHEDULE_ALARM_NONE when unset
-    /* 0x1 */ uint8_t day; // 1 to 3, as SaveData.day
-    /* 0x2 */ uint16_t time; // as SaveData.time, on the hour
-} ScheduleAlarm; // size = 0x4
+    /* 0x1 */ uint8_t day;    // 1 to 3, as SaveData.day
+    /* 0x2 */ uint16_t time;  // as SaveData.time, on the hour
+} ScheduleAlarm;              // size = 0x4
 
 typedef struct SaveData {
     /* 0x0000 */ char unk_0000[0x4];
@@ -101,7 +101,7 @@ typedef struct SaveData {
     /* 0x0137 */ uint8_t magic; // 0x30 fills the single meter
     /* 0x0138 */ uint16_t rupees;
     /* 0x013A */ char unk_013A[0x4];
-    /* 0x013E */ uint8_t magicAcquired; // the meter is drawn
+    /* 0x013E */ uint8_t magicAcquired;       // the meter is drawn
     /* 0x013F */ uint8_t doubleMagicAcquired; // the meter is twice as long
     /* 0x0140 */ char unk_0140[0xA];
     /* 0x014A */ EquipmentData equipment;
@@ -110,12 +110,13 @@ typedef struct SaveData {
     /* 0x01A4 */ char unk_01A4[0xC];
     /* 0x01B0 */ uint8_t ammo[11]; // by item id (docs/hud.md)
     /* 0x01BB */ char unk_01BB[0x31];
-    /* 0x01EC */ uint32_t upgrades; // UPGRADE_WALLET_*
+    /* 0x01EC */ uint32_t upgrades;   // UPGRADE_WALLET_*
     /* 0x01F0 */ uint32_t questItems; // QUEST_*; bit 18: the Bombers' Notebook
     /* 0x01F4 */ uint8_t dungeonItems[10];
     /* 0x01FE */ int8_t dungeonKeys[9]; // by DUNGEON_INDEX_*; -1 none yet
     /* 0x0207 */ char unk_0207[0xFE1];
-    /* 0x11E8 */ uint32_t scenesVisible[SCENES_VISIBLE_WORDS]; // a scene's map in play and on the Map screen: bit sceneNum % 32 of word sceneNum / 32 (Tingle's maps)
+    /* 0x11E8 */ uint32_t scenesVisible[SCENES_VISIBLE_WORDS]; // a scene's map in play and on the Map screen: bit
+                                                               // sceneNum % 32 of word sceneNum / 32 (Tingle's maps)
     /* 0x1204 */ char unk_1204[0x44];
     /* 0x1248 */ uint8_t weekEventReg[100]; // flag n is byte n / 8, bit n % 8
     /* 0x12AC */ char unk_12AC[0x238];
@@ -169,18 +170,18 @@ typedef struct CommonData {
     /* 0x00000 */ char unk_00000[0x8]; // start and scene
     /* 0x00008 */ SaveData save;
     /* 0x01A90 */ char unk_01A90[0x1A88];
-    /* 0x03518 */ uint32_t entrance; // the scene's entrance in play; on load, where the file starts
+    /* 0x03518 */ uint32_t entrance;       // the scene's entrance in play; on load, where the file starts
     /* 0x0351C */ uint16_t statueEntrance; // where a statue save loads (docs/save.md)
-    /* 0x0351E */ uint8_t statueSave; // the file was saved at a statue: its load resumes the cycle
-    /* 0x0351F */ uint8_t targetHold; // the L-Targeting option: 1 Hold, 0 Switch (docs/ui.md "Options")
-    /* 0x03520 */ uint8_t motionOff; // the Motion Controls option: 0 is on (docs/motion.md)
-    /* 0x03521 */ uint8_t circlePadPro; // the Circle Pad Pro option: 1 Use; 0 also turns the free camera off
+    /* 0x0351E */ uint8_t statueSave;      // the file was saved at a statue: its load resumes the cycle
+    /* 0x0351F */ uint8_t targetHold;      // the L-Targeting option: 1 Hold, 0 Switch (docs/ui.md "Options")
+    /* 0x03520 */ uint8_t motionOff;       // the Motion Controls option: 0 is on (docs/motion.md)
+    /* 0x03521 */ uint8_t circlePadPro;    // the Circle Pad Pro option: 1 Use; 0 also turns the free camera off
     /* 0x03522 */ char unk_03522[0x2];
     /* 0x03524 */ uint8_t firstPersonInvert; // the First-Person Camera option: CAMERA_INVERT_*
     /* 0x03525 */ char unk_03525[0x7];
-    /* 0x0352C */ uint8_t swimInvert; // the Swimming Controls option: 1 inverts up and down
+    /* 0x0352C */ uint8_t swimInvert;       // the Swimming Controls option: 1 inverts up and down
     /* 0x0352D */ uint8_t freeCameraInvert; // the Free Camera option: CAMERA_INVERT_*
-    /* 0x0352E */ uint8_t volume; // the Adjust Volume option: VOLUME_*, applied by Audio_SetVolumeSetting
+    /* 0x0352E */ uint8_t volume;           // the Adjust Volume option: VOLUME_*, applied by Audio_SetVolumeSetting
     /* 0x0352F */ char unk_0352F[0x100ED];
     /* 0x1361C */ int32_t setup; // 1 on the title screen, 0 in play
     /* 0x13620 */ char unk_13620[0x4];
@@ -190,7 +191,7 @@ typedef struct CommonData {
     /* 0x13740 */ uint8_t buttonStatus[9]; // by EQUIP_BUTTON_*: BUTTON_ENABLED or BUTTON_DISABLED, set every frame
     /* 0x13749 */ char unk_13749[0x1];
     /* 0x1374A */ uint16_t nextHudVisibility; // set for a frame when the HUD is asked to change
-    /* 0x1374C */ uint16_t hudVisibility; // HUD_VISIBILITY_*
+    /* 0x1374C */ uint16_t hudVisibility;     // HUD_VISIBILITY_*
     /* 0x1374E */ uint16_t hudVisibilityTimer;
 } CommonData;
 
@@ -209,15 +210,15 @@ typedef struct CutsceneScript {
     /* 0x0C */ char name[0x20];
     /* 0x2C */ char unk_2C[0x4];
     /* 0x30 */ uint8_t commandCount[4]; // s32, read a byte at a time: scripts may be unaligned
-    /* 0x34 */ uint8_t endFrame[2]; // u16, read the same way
+    /* 0x34 */ uint8_t endFrame[2];     // u16, read the same way
     /* 0x36 */ char unk_36[0x2];
 } CutsceneScript; // size = 0x38
 
 // Every command starts with this; its entries follow.
 typedef struct CsCmdHeader {
-    /* 0x0 */ uint8_t id[4]; // u32
+    /* 0x0 */ uint8_t id[4];    // u32
     /* 0x4 */ uint8_t count[4]; // s32 entries; CS_CMD_CAMERA: bytes of data
-} CsCmdHeader; // size = 0x8
+} CsCmdHeader;                  // size = 0x8
 
 typedef struct CsCmdText {
     /* 0x0 */ uint16_t textId; // CS_TEXT_NONE: no text
@@ -226,7 +227,7 @@ typedef struct CsCmdText {
     /* 0x6 */ uint16_t type;
     /* 0x8 */ uint16_t altTextId1; // follows the first answer of a choice, or replaces textId (types 4 and 5)
     /* 0xA */ uint16_t altTextId2; // follows any other answer
-} CsCmdText; // size = 0xC
+} CsCmdText;                       // size = 0xC
 
 typedef struct CsCmdActorCue {
     /* 0x00 */ uint16_t id;
@@ -244,11 +245,11 @@ typedef struct CsCmdActorCue {
 typedef struct {
     /* 0x00 */ char unk_00[0x4];
     /* 0x04 */ int16_t curFrame;
-    /* 0x06 */ int16_t waypoint; // in the group
+    /* 0x06 */ int16_t waypoint;   // in the group
     /* 0x08 */ int16_t groupCount; // the group's points
     /* 0x0A */ int16_t numEntries;
     /* 0x0C */ uint8_t group; // the group's first point
-    /* 0x0D */ uint8_t type; // the group's interpolation; CS_CAM_GROUP_PENDING until it is read
+    /* 0x0D */ uint8_t type;  // the group's interpolation; CS_CAM_GROUP_PENDING until it is read
     /* 0x0E */ char unk_0E[0xBA];
 } CutsceneCameraInterp; // size = 0xC8
 
@@ -349,7 +350,8 @@ typedef struct ActorShape {
     /* 0x18 */ Vec3f feetPos[2];
 } ActorShape; // size = 0x30
 
-// An actor's damage table: one byte per kind of hit. From zeldaret/oot3d (CC0-1.0), commit 3a4fc4f9f997, include/z3Dactor.hpp.
+// An actor's damage table: one byte per kind of hit. From zeldaret/oot3d (CC0-1.0), commit 3a4fc4f9f997,
+// include/z3Dactor.hpp.
 typedef struct DamageTable {
     uint8_t table[32];
 } DamageTable; // size = 0x20
@@ -405,7 +407,7 @@ typedef void (*ActorFunc)(struct Actor* actor, struct PlayState* play);
 // 0xC0 and 0x140/0x144 are read from the OoT3D functions that compile to MM3D's bytes with them
 // (docs/oot3d_shared.md): 4 bytes later than OoT3D's from yawTowardsPlayer on.
 typedef struct Actor {
-    /* 0x000 */ int16_t id; // 0 is the player
+    /* 0x000 */ int16_t id;       // 0 is the player
     /* 0x002 */ uint8_t category; // ACTORCAT_*
     /* 0x003 */ int8_t room;
     /* 0x004 */ uint32_t flags;
@@ -423,7 +425,7 @@ typedef struct Actor {
     /* 0x07C */ char unk_07C[0x1A];
     /* 0x096 */ int16_t yawTowardsPlayer;
     /* 0x098 */ char unk_098[0x4];
-    /* 0x09C */ float xzDistToPlayer; // set by Actor_UpdateAll before the update
+    /* 0x09C */ float xzDistToPlayer;  // set by Actor_UpdateAll before the update
     /* 0x0A0 */ float playerHeightRel; // the player's height above this actor, likewise
     /* 0x0A4 */ CollisionCheckInfo colChkInfo;
     /* 0x0C0 */ ActorShape shape;
@@ -459,8 +461,8 @@ typedef struct SkelAnime {
     /* 0x7C */ uint8_t limbCount;
     /* 0x7D */ char unk_7D[0x3];
     /* 0x80 */ SkelJoint* jointTable; // limbCount joints, posed in the update, read by the draw
-    /* 0x84 */ SkelJoint* unk_84; // a second joint table
-} SkelAnime; // size = 0x88 (at least)
+    /* 0x84 */ SkelJoint* unk_84;     // a second joint table
+} SkelAnime;                          // size = 0x88 (at least)
 
 // The calls that queue a skeleton's model (r1 the SkelAnime), from the start of SkelAnime_DrawOpa
 // and of SkelAnime_DrawOpaEx, which takes one more word from its caller.
@@ -502,7 +504,7 @@ typedef struct AnimPlayer {
     /* 0x14 */ float speed;
     /* 0x18 */ uint8_t loop;
     /* 0x19 */ uint8_t paused; // no step while set, nor while its group's bit is in 0x6A3A18
-    /* 0x1A */ uint8_t done; // the frame reached the end
+    /* 0x1A */ uint8_t done;   // the frame reached the end
     /* 0x1B */ uint8_t autoStep;
     /* 0x1C */ uint8_t group;
     /* 0x1D */ char unk_1D[0x3];
@@ -564,7 +566,7 @@ typedef struct Camera {
     /* 0x0A0 */ struct PlayState* play;
     /* 0x0A4 */ char unk_0A4[0xB2];
     /* 0x156 */ int16_t setting; // an index of sCameraSettings
-    /* 0x158 */ int16_t mode; // an index of the setting's cameraModes
+    /* 0x158 */ int16_t mode;    // an index of the setting's cameraModes
     /* 0x15A */ char unk_15A[0x18];
     /* 0x172 */ int16_t animState; // the camera function's step
     /* 0x174 */ char unk_174[0x24];
@@ -642,11 +644,11 @@ typedef struct {
         char data[0x234];
     } instanceData;
     /* 0x234 */ void* draw; // void (*)(void* instance)
-} TransitionContext; // size = 0x238 (at least)
+} TransitionContext;        // size = 0x238 (at least)
 
 typedef struct PlayState {
     /* 0x0000 */ char unk_0000[0x30];
-    /* 0x0030 */ uint32_t buttonsHeld; // pad bits; bit 12 passes through from the pad
+    /* 0x0030 */ uint32_t buttonsHeld;    // pad bits; bit 12 passes through from the pad
     /* 0x0034 */ uint32_t buttonsPressed; // pressed this frame; bit 3 is Start
     /* 0x0038 */ char unk_0038[0x54];
     /* 0x008C */ uint32_t buttonsPressed2; // the notebook's list reads it ORed with buttonsPressed (docs/ui.md)
@@ -660,7 +662,7 @@ typedef struct PlayState {
     /* 0x0408 */ Camera mainCamera;
     /* 0x05A0 */ char unk_05A0[0x4C8];
     /* 0x0A68 */ Camera* cameraPtrs[CAMERA_COUNT]; // the main camera first
-    /* 0x0A78 */ int16_t activeCamera; // the index of the camera the view follows
+    /* 0x0A78 */ int16_t activeCamera;             // the index of the camera the view follows
     /* 0x0A7A */ char unk_0A7A[0x1636];
     /* 0x20B0 */ ActorContext actorCtx;
     /* 0x2320 */ char unk_2320[0x108];
@@ -700,9 +702,9 @@ typedef struct PlayState {
 // nn::gx's command list (docs/frame.md), OoT3D's layout: a buffer of PICA commands and the
 // requests the frame end hands the GSP in order.
 typedef struct {
-    /* 0x00 */ uint32_t type; // the GSP GX command it becomes (docs/frame.md "Requests"), in the low byte
+    /* 0x00 */ uint32_t type;    // the GSP GX command it becomes (docs/frame.md "Requests"), in the low byte
     /* 0x04 */ uint32_t args[6]; // nngx's encoding of its parameters, not the GSP command's
-} GxRequest; // size = 0x1C
+} GxRequest;                     // size = 0x1C
 
 typedef struct {
     /* 0x00 */ uint32_t unk_00;
@@ -724,10 +726,10 @@ extern NngxState gNngxState; // 0x007B2700
 
 // nn::os::CriticalSection (docs/frame.md "The GSP interrupt lock"): enter 0x192BE0, leave 0x192C40.
 typedef struct {
-    /* 0x00 */ int32_t event; // a light event: 1 free, -1 held, one lower for each thread waiting
+    /* 0x00 */ int32_t event;     // a light event: 1 free, -1 held, one lower for each thread waiting
     /* 0x04 */ uint32_t ownerTls; // the holding thread's TLS address
-    /* 0x08 */ uint32_t count; // the holder's nested entries
-} OsCriticalSection; // size = 0xC
+    /* 0x08 */ uint32_t count;    // the holder's nested entries
+} OsCriticalSection;              // size = 0xC
 
 // nngx's GSP interrupt dispatcher's lock, which its interrupt thread holds while it runs a callback.
 extern OsCriticalSection gGspInterruptLock; // 0x007C0F50
@@ -755,7 +757,7 @@ typedef struct UiDialogLayout {
     /* 0x3B4 */ struct UiWidget* window; // window_g
     /* 0x3B8 */ char unk_3B8[0x3C];
     /* 0x3F4 */ struct UiWidget* blackScreen; // black_screen_g, the touch screen's 320x240 from its top left
-} UiDialogLayout; // size = 0x3F8 (at least)
+} UiDialogLayout;                             // size = 0x3F8 (at least)
 
 // File select's list on the touch screen (vtable 0x63C814). Its groups and panes are found by name
 // (UiLayout_FindWidget): start_g holds the Start page's btn_start_g, btn_copy_g, btn_delete_g and
@@ -765,7 +767,7 @@ typedef struct UiDialogLayout {
 typedef struct FileSelectList {
     /* 0x000 */ char unk_000[0x6E4];
     /* 0x6E4 */ struct UiWidget* returnButton; // btn_return_l, at (0, 202)
-} FileSelectList; // size = 0x6E8 (at least)
+} FileSelectList;                              // size = 0x6E8 (at least)
 
 // The title's screen (docs/ui.md "Title and file select"): TitleScreen_Draw queues pressStart.
 typedef struct TitleScreen {
@@ -773,23 +775,23 @@ typedef struct TitleScreen {
     /* 0x08 */ struct UiLayout* pressStart; // PRESS START, queue 5
     /* 0x0C */ char unk_0C[0x10];
     /* 0x1C */ struct UiLayout* touchBackground; // queue 4
-} TitleScreen; // size = 0x20 (at least)
+} TitleScreen;                                   // size = 0x20 (at least)
 
 // File select's screen: FileSelectScreen_Draw queues each layout it holds.
 typedef struct FileSelectScreen {
     /* 0x000 */ char unk_00[0x1C];
     /* 0x1C */ FileSelectList* files; // the touch screen's list, the file's Start, Copy and Erase, Return; queue 5
     /* 0x20 */ struct UiLayout* touchBackground; // queue 4
-    /* 0x24 */ struct UiLayout* details; // the top screen's plate of the file under the cursor; queue 2
-    /* 0x28 */ struct UiLayout* topBackground; // queue 0
-    /* 0x2C */ struct UiLayout* titleBar; // "Select File" and the clock; queue 2
-    /* 0x30 */ UiDialogLayout* dialogs; // the touch screen's prompts ("Saving...", yes and no); queue 5
+    /* 0x24 */ struct UiLayout* details;         // the top screen's plate of the file under the cursor; queue 2
+    /* 0x28 */ struct UiLayout* topBackground;   // queue 0
+    /* 0x2C */ struct UiLayout* titleBar;        // "Select File" and the clock; queue 2
+    /* 0x30 */ UiDialogLayout* dialogs;          // the touch screen's prompts ("Saving...", yes and no); queue 5
     /* 0x34 */ char unk_34[0x588];
-    /* 0x5BC */ uint8_t page; // FILE_SELECT_PAGE_*, set once the slide to it ends
+    /* 0x5BC */ uint8_t page;     // FILE_SELECT_PAGE_*, set once the slide to it ends
     /* 0x5BD */ uint8_t nextPage; // the page being slid to, or page
     /* 0x5BE */ char unk_5BE[0xA];
     /* 0x5C8 */ int32_t startChoice; // FILE_START_CHOICE_*: the Start page's button under the cursor
-} FileSelectScreen; // size = 0x5CC (at least)
+} FileSelectScreen;                  // size = 0x5CC (at least)
 #define FILE_SELECT_PAGE_FILES 0
 #define FILE_SELECT_PAGE_START 1 // the file's Start, Copy, Erase and Options
 #define FILE_SELECT_PAGE_COPY 2
@@ -808,12 +810,12 @@ typedef struct OptionsScreen {
     /* 0x00B */ char unk_0B[0x5];
     /* 0x10 */ struct UiLayout* list; // the touch screen's option plates on two pages, their tabs, Return; queue 5
     /* 0x14 */ struct UiLayout* touchBackground; // queue 4
-    /* 0x18 */ struct UiLayout* cursor; // the frame on the plate chosen, its root moved there; queue 5
-    /* 0x1C */ struct UiLayout* topBackground; // queue 0
-    /* 0x20 */ struct UiLayout* titleBar; // "Options" with the clock; queue 2
+    /* 0x18 */ struct UiLayout* cursor;          // the frame on the plate chosen, its root moved there; queue 5
+    /* 0x1C */ struct UiLayout* topBackground;   // queue 0
+    /* 0x20 */ struct UiLayout* titleBar;        // "Options" with the clock; queue 2
     /* 0x24 */ char unk_24[0x128];
     /* 0x14C */ Vec3f cursorPlaces[OPTIONS_CURSOR_PLACES]; // the cursor's root on each plate, both pages
-} OptionsScreen; // size = 0x1AC (at least)
+} OptionsScreen;                                           // size = 0x1AC (at least)
 // The options' working copies, by plate: L-Targeting, First-Person Camera, Motion Controls,
 // Swimming Controls, Adjust Volume, Circle Pad Pro, Free Camera; OptionsScreen_Init reads them from
 // gCommonData and OptionsScreen_Commit writes them back.
@@ -853,10 +855,10 @@ typedef struct OptionsScreen {
 
 typedef struct UiScreenContext {
     /* 0x00 */ void* vtable;
-    /* 0x04 */ void* owner; // the game's system: the running game state at UI_OWNER_GAME_STATE
+    /* 0x04 */ void* owner;        // the game's system: the running game state at UI_OWNER_GAME_STATE
     /* 0x08 */ void* activeScreen; // the gUiScreens entry that is up
-    /* 0x0C */ void* nextScreen; // the gUiScreens entry to change to, null once changed
-} UiScreenContext; // size = 0x10 (at least)
+    /* 0x0C */ void* nextScreen;   // the gUiScreens entry to change to, null once changed
+} UiScreenContext;                 // size = 0x10 (at least)
 // The owner's running game state: the play state in play, whose input the screens read.
 #define UI_OWNER_GAME_STATE 0x16C
 // Game_Loop's load of activeScreen before the screen's update (docs/ui.md "The screen step").
@@ -868,15 +870,15 @@ typedef struct UiScreenContext {
 typedef struct ItemScreen {
     /* 0x00 */ void* vtable;
     /* 0x04 */ struct UiLayout* touchBackground; // queue 4
-    /* 0x08 */ struct UiLayout* cursors[2]; // the frames on the cell under the cursor, queue 5
+    /* 0x08 */ struct UiLayout* cursors[2];      // the frames on the cell under the cursor, queue 5
     /* 0x10 */ char unk_10[0x8];
     /* 0x18 */ int8_t cursorColumn; // buttonColumn on the item buttons' column
     /* 0x19 */ int8_t cursorRow;
     /* 0x1A */ char unk_1A[0x2];
     /* 0x1C */ uint8_t cursorsShown; // bit n draws cursors[n]
     /* 0x1D */ char unk_1D[0x7];
-    /* 0x24 */ struct UiLayout* titleBar; // the top screen's title and clock, queue 3
-    /* 0x28 */ struct UiLayout* topDim; // over play on the top screen, queue 0
+    /* 0x24 */ struct UiLayout* titleBar;       // the top screen's title and clock, queue 3
+    /* 0x28 */ struct UiLayout* topDim;         // over play on the top screen, queue 0
     /* 0x2C */ struct UiLayout* buttonIcons[4]; // in the item buttons' column, queue 5
     /* 0x3C */ char unk_3C[0x2C];
     /* 0x68 */ struct UiLayout* unk_68; // queue 5
@@ -893,7 +895,7 @@ typedef struct ItemScreen {
     /* 0xC0 */ struct UiLayout* page; // grid, tabs, item buttons' column and Return, queue 5
     /* 0xC4 */ char unk_C4[0xC];
     /* 0xD0 */ struct UiLayout* cells[1]; // 20 on Items, 24 on Masks, queue 5 (the array runs on)
-} ItemScreen; // size = 0xD0 (at least)
+} ItemScreen;                             // size = 0xD0 (at least)
 // The calls of LayoutDrawManager_Draw, from each function's start: ItemScreen_DrawCursor's of the
 // cursors, ItemScreen_DrawBase's of unk_68, unk_70, the column's icons and the held ones, and each
 // screen draw's of its page and its cells.
@@ -916,8 +918,8 @@ typedef struct GearScreen {
     /* 0x000 */ void* vtable;
     /* 0x004 */ char unk_004[0x8];
     /* 0x00C */ struct UiLayout* titleBar; // "Gear" and the clock
-    /* 0x010 */ struct UiLayout* picture; // the top screen's pictograph
-    /* 0x014 */ struct UiLayout* page; // the gear, the event items, Options and Return
+    /* 0x010 */ struct UiLayout* picture;  // the top screen's pictograph
+    /* 0x014 */ struct UiLayout* page;     // the gear, the event items, Options and Return
     /* 0x018 */ struct UiLayout* touchBackground;
     /* 0x01C */ char unk_01C[0x114];
     /* 0x130 */ struct UiLayout* cursor; // its root carries its place
@@ -951,11 +953,11 @@ typedef struct OcarinaScreen {
     /* 0x0C */ struct UiLayout* touchBackground;
     /* 0x10 */ struct UiLayout* playLayout; // the prompt, the notes' buttons, the list's button, Cancel
     /* 0x14 */ struct UiLayout* listLayout; // the staff, the songs, the instrument's button, Cancel
-    /* 0x18 */ struct UiLayout* cursor; // on the song under it, its root carries its place
+    /* 0x18 */ struct UiLayout* cursor;     // on the song under it, its root carries its place
     /* 0x1C */ char unk_1C[0x24];
-    /* 0x40 */ int32_t playPage; // 1 on "Play your instrument", 0 on the song list
+    /* 0x40 */ int32_t playPage;   // 1 on "Play your instrument", 0 on the song list
     /* 0x44 */ int32_t songCursor; // the song list's entry, five to a row
-} OcarinaScreen; // size = 0x48 (at least)
+} OcarinaScreen;                   // size = 0x48 (at least)
 // OcarinaScreen_Draw's calls of LayoutDrawManager_Draw for playLayout, listLayout and cursor, from
 // its start; the first and last are tail calls.
 #define OCARINA_SCREEN_DRAW_PLAY_CALL 0x54
@@ -972,25 +974,26 @@ typedef struct ScheduleScreen {
     /* 0x004 */ char unk_004[0x8];
     /* 0x00C */ uint8_t view; // SCHEDULE_VIEW_*
     /* 0x00D */ char unk_00D[0x2];
-    /* 0x00F */ uint8_t topOverlayShown; // _DrawTopA and _DrawTopB queue topOverlay
+    /* 0x00F */ uint8_t topOverlayShown;   // _DrawTopA and _DrawTopB queue topOverlay
     /* 0x010 */ uint8_t touchOverlayShown; // with topOverlayShown and unk_59C, _DrawTouchA queues touchOverlay
     /* 0x011 */ char unk_011[0x4];
-    /* 0x015 */ uint8_t topOverlay2Hidden; // _DrawTopB queues topOverlay2 and topOverlay while clear; the update counts overlayTimer down
+    /* 0x015 */ uint8_t topOverlay2Hidden; // _DrawTopB queues topOverlay2 and topOverlay while clear; the update counts
+                                           // overlayTimer down
     /* 0x016 */ char unk_016[0x2];
     /* 0x018 */ float overlayTimer; // down by the update's step to 0 while topOverlay2Hidden
-    /* 0x01C */ uint32_t latch; // the update moves it to latched and clears it
+    /* 0x01C */ uint32_t latch;     // the update moves it to latched and clears it
     /* 0x020 */ uint32_t latched;
     /* 0x024 */ uint32_t latchedNew; // latched's bits not set the frame before
     /* 0x028 */ struct UiLayout* titleBar;
     /* 0x02C */ struct UiLayout* topBackground;
     /* 0x030 */ struct UiLayout* touchBackground;
-    /* 0x034 */ struct UiLayout* list; // _DrawList, queue 2
-    /* 0x038 */ struct UiLayout* topB; // _DrawTopB, queue 2
-    /* 0x03C */ struct UiLayout* topA; // _DrawTopA, queue 2
+    /* 0x034 */ struct UiLayout* list;      // _DrawList, queue 2
+    /* 0x038 */ struct UiLayout* topB;      // _DrawTopB, queue 2
+    /* 0x03C */ struct UiLayout* topA;      // _DrawTopA, queue 2
     /* 0x040 */ struct UiLayout* entryPage; // _DrawEntry, queue 5
-    /* 0x044 */ struct UiLayout* touchA; // _DrawTouchA, queue 5
-    /* 0x048 */ struct UiLayout* touchB; // _DrawTouchB, queue 5
-    /* 0x04C */ int32_t prompt; // 0xFF without one
+    /* 0x044 */ struct UiLayout* touchA;    // _DrawTouchA, queue 5
+    /* 0x048 */ struct UiLayout* touchB;    // _DrawTouchB, queue 5
+    /* 0x04C */ int32_t prompt;             // 0xFF without one
     /* 0x050 */ char unk_050[0x4];
     /* 0x054 */ struct UiLayout* promptLayout;
     /* 0x058 */ uint8_t* promptState; // its byte at +8 set also keeps promptLayout queued
@@ -1001,7 +1004,7 @@ typedef struct ScheduleScreen {
     /* 0x074 */ char unk_074[0x160];
     /* 0x1D4 */ struct UiLayout* listCursor; // _DrawList, queue 2 order 1
     /* 0x1D8 */ char unk_1D8[0x7C];
-    /* 0x254 */ int8_t listTop; // the item in the list's first row place, from -2
+    /* 0x254 */ int8_t listTop;   // the item in the list's first row place, from -2
     /* 0x255 */ int8_t listIndex; // the item under the cursor, from 1
     /* 0x256 */ char unk_256[0x1];
     /* 0x257 */ uint8_t listMove; // the pad's move this frame: 1 up, 2 down, 3 a page up, 4 a page down
@@ -1041,8 +1044,8 @@ typedef struct ScheduleScreen {
 #define SCHEDULE_CLOCK_STOPPED_TIME 0x4000
 #define SCHEDULE_SCREEN_VTABLE 0x0063A3DC
 #define SCHEDULE_SCREEN_UPDATE_SLOT 8 // ScheduleScreen_Update
-#define SCHEDULE_VIEW_EVENTS 0 // Event Notes: the list and the entry
-#define SCHEDULE_VIEW_SCHEDULE 1 // Schedule: the days' table and the person's entry
+#define SCHEDULE_VIEW_EVENTS 0        // Event Notes: the list and the entry
+#define SCHEDULE_VIEW_SCHEDULE 1      // Schedule: the days' table and the person's entry
 // ScheduleScreen.listItems: an event, with its id in the low byte, or a heading.
 #define SCHEDULE_ITEM_EVENT 0x1000
 // Item i's row place in list is at y SCHEDULE_LIST_ROW_TOP + (i - listTop) * SCHEDULE_LIST_ROW_PITCH.
@@ -1063,8 +1066,8 @@ typedef struct ScheduleEvent {
     /* 0x02 */ uint8_t flags; // SCHEDULE_EVENT_DONE_LAST: done with its last step, else with every step
     /* 0x03 */ char unk_03[0x1];
     /* 0x04 */ uint16_t steps[8]; // ScheduleStep indices; 0xFF past stepCount
-    /* 0x14 */ uint32_t title; // a message
-} ScheduleEvent; // size = 0x18
+    /* 0x14 */ uint32_t title;    // a message
+} ScheduleEvent;                  // size = 0x18
 typedef struct ScheduleStep {
     /* 0x00 */ uint8_t person; // SchedulePerson.code
     /* 0x01 */ char unk_01[0x3];
@@ -1119,7 +1122,7 @@ extern ScheduleData gScheduleData; // 0x0072F060
 // ScheduleScreen + 0x6C: per list item, the step count, the step shown, then the steps 2 bytes apart.
 #define SCHEDULE_SCREEN_ITEM_STEPS 0x6C
 #define SCHEDULE_ITEM_STEPS_SIZE 0x12
-#define SCHEDULE_STEP_DATA_KEPT 0x1 // stays done across cycles
+#define SCHEDULE_STEP_DATA_KEPT 0x1        // stays done across cycles
 #define SCHEDULE_STEP_DATA_HEARD_PLACE 0x2 // its place shows while only heard of
 // SaveData.scheduleEvents[].flags
 #define SCHEDULE_EVENT_STARTED 0x3
@@ -1129,8 +1132,8 @@ extern ScheduleData gScheduleData; // 0x0072F060
 #define SCHEDULE_EVENT_DONE_SHOWN 0x400
 // SaveData.scheduleSteps[]
 #define SCHEDULE_STEP_KNOWN 0x1
-#define SCHEDULE_STEP_HEARD_SHOWN 0x2 // with SCHEDULE_STEP_HEARD the entry shows it as heard of
-#define SCHEDULE_STEP_STAMPED 0x4 // with SCHEDULE_STEP_DONE
+#define SCHEDULE_STEP_HEARD_SHOWN 0x2  // with SCHEDULE_STEP_HEARD the entry shows it as heard of
+#define SCHEDULE_STEP_STAMPED 0x4      // with SCHEDULE_STEP_DONE
 #define SCHEDULE_STEP_FAILED_SHOWN 0x8 // with SCHEDULE_STEP_FAILED
 #define SCHEDULE_STEP_OUTCOME 0x30
 #define SCHEDULE_STEP_DONE 0x10
@@ -1138,7 +1141,7 @@ extern ScheduleData gScheduleData; // 0x0072F060
 #define SCHEDULE_STEP_DONE_BEFORE 0x40
 #define SCHEDULE_STEP_HEARD 0x80
 #define SCHEDULE_STEP_SHOWN 0x44 // the entry shows its title, place and description
-#define SCHEDULE_STEP_FACE 0x4C // its row shows the person's face
+#define SCHEDULE_STEP_FACE 0x4C  // its row shows the person's face
 // SaveData.schedulePeople[]: named, and on the days' table with bit 1 or 2 or SCHEDULE_PERSON_LISTED_TOO.
 #define SCHEDULE_PERSON_NAMED 0x1
 #define SCHEDULE_PERSON_LISTED 0x6
@@ -1166,29 +1169,29 @@ extern ScheduleData gScheduleData; // 0x0072F060
 typedef struct MessagePrinterVtbl {
     /* 0x00 */ void* character;
     /* 0x04 */ char unk_04[0x10];
-    /* 0x14 */ void* instantOn; // code 0x27
+    /* 0x14 */ void* instantOn;  // code 0x27
     /* 0x18 */ void* instantOff; // code 0x28
-    /* 0x1C */ void* delay; // code 0x29
-} MessagePrinterVtbl; // size = 0x78
+    /* 0x1C */ void* delay;      // code 0x29
+} MessagePrinterVtbl;            // size = 0x78
 
 // The message window's printer (MessageWindow + 0x368).
 typedef struct MessagePrinter {
     /* 0x00 */ MessagePrinterVtbl* vtable;
     /* 0x04 */ void* input; // asks the pad; null stops the update
     /* 0x08 */ void* listener;
-    /* 0x0C */ void* elements; // the MessageSet being printed
-    /* 0x10 */ float speed; // by language: 1 Japanese, 3 the others
+    /* 0x0C */ void* elements;     // the MessageSet being printed
+    /* 0x10 */ float speed;        // by language: 1 Japanese, 3 the others
     /* 0x14 */ int32_t speedIndex; // code 0x2D; 3 at the start
-    /* 0x18 */ float printed; // characters due, in thirtieths
-    /* 0x1C */ int32_t element; // the next element
-    /* 0x20 */ int32_t character; // the next character in it
-    /* 0x24 */ int32_t shown; // characters printed
+    /* 0x18 */ float printed;      // characters due, in thirtieths
+    /* 0x1C */ int32_t element;    // the next element
+    /* 0x20 */ int32_t character;  // the next character in it
+    /* 0x24 */ int32_t shown;      // characters printed
     /* 0x28 */ char unk_28[0x24];
-    /* 0x4C */ float delay; // seconds left of a code 0x29
+    /* 0x4C */ float delay;   // seconds left of a code 0x29
     /* 0x50 */ uint8_t state; // MESSAGE_PRINTER_*
     /* 0x51 */ char unk_51[0x1];
     /* 0x52 */ uint8_t instant; // the rest of the box prints in this update
-    /* 0x53 */ uint8_t choice; // code 0x2F
+    /* 0x53 */ uint8_t choice;  // code 0x2F
     /* 0x54 */ char unk_54[0x8];
 } MessagePrinter; // size = 0x5C
 
@@ -1260,8 +1263,8 @@ typedef struct BgCheckSceneSubdiv {
     /* 0x08 */ int32_t nodeListMax;
 } BgCheckSceneSubdiv; // size = 0xC
 
-extern int16_t sBgCheckSpotScenes[BGCHECK_SPOT_SCENE_COUNT]; // 0x0065C330
-extern BgCheckSceneDyna sBgCheckSceneDyna[BGCHECK_SCENE_DYNA_COUNT]; // 0x0065C332
+extern int16_t sBgCheckSpotScenes[BGCHECK_SPOT_SCENE_COUNT];               // 0x0065C330
+extern BgCheckSceneDyna sBgCheckSceneDyna[BGCHECK_SCENE_DYNA_COUNT];       // 0x0065C332
 extern BgCheckSceneSubdiv sBgCheckSceneSubdiv[BGCHECK_SCENE_SUBDIV_COUNT]; // 0x0065C3EC
 
 // Scene files by scene id.
@@ -1304,9 +1307,9 @@ extern SceneTableEntry gSceneTable[SCENE_TABLE_COUNT]; // 0x0069B340
 #define BUTTON_DISABLED 0xFF
 
 // A node of a layout's tree (docs/hud.md).
-#define UI_WIDGET_VISIBLE 0x1 // flags
+#define UI_WIDGET_VISIBLE 0x1             // flags
 #define UI_WIDGET_VISIBLE_CHANGED 0x20000 // flags: set by a change; activeFlags: set while visible
-#define UI_WIDGET_TRANSLATE_X 0x100 // flags: translate.x was set; activeFlags: it is the default, 0
+#define UI_WIDGET_TRANSLATE_X 0x100       // flags: translate.x was set; activeFlags: it is the default, 0
 #define UI_WIDGET_TRANSLATE_Y 0x200
 #define UI_WIDGET_SCALE_X 0x800 // flags: scale.x was set; activeFlags: it is the default, 1
 #define UI_WIDGET_SCALE_Y 0x1000
@@ -1317,14 +1320,14 @@ typedef struct UiWidget {
     /* 0x000 */ void* vtable;
     /* 0x004 */ struct UiLayout* owner;
     /* 0x008 */ struct UiWidget** siblings; // the parent's children, NULL for a root
-    /* 0x00C */ int32_t index; // in siblings, -1 for a root
+    /* 0x00C */ int32_t index;              // in siblings, -1 for a root
     /* 0x010 */ const char* name;
     /* 0x014 */ struct UiWidget** children;
     /* 0x018 */ uint32_t childCount;
     /* 0x01C */ char unk_01C[0x4];
     /* 0x020 */ struct UiLayout* layout; // the layout a widget stands for, or NULL
     /* 0x024 */ char unk_024[0x4];
-    /* 0x028 */ void* element; // what the pane draws: a text or a picture (docs/ui.md "Elements")
+    /* 0x028 */ void* element;   // what the pane draws: a text or a picture (docs/ui.md "Elements")
     /* 0x02C */ float bounds[4]; // left, top, right, bottom on the screen, as last drawn
     /* 0x03C */ Vec3f translate; // from the parent's origin, y down; a root's from the screen's top left
     /* 0x048 */ Vec3f scale;
@@ -1348,9 +1351,9 @@ typedef struct UiLayout {
 typedef struct PlayActionIcon {
     /* 0x000 */ UiLayout layout;
     /* 0x170 */ char unk_170[0x20];
-    /* 0x190 */ uint16_t textNum; // the label shown: PlayState.aButtonDoAction once the change has played
+    /* 0x190 */ uint16_t textNum;    // the label shown: PlayState.aButtonDoAction once the change has played
     /* 0x192 */ uint8_t changeState; // 0 settled, 1 the old word leaving, 2 the new one arriving
-} PlayActionIcon; // size = 0x194 (at least)
+} PlayActionIcon;                    // size = 0x194 (at least)
 
 // Joker.Main.Play.Hud: the top screen's clock and action buttons.
 typedef struct PlayHud {
@@ -1369,15 +1372,15 @@ typedef struct PlayHud {
     /* 0x208 */ UiWidget* gameTimerGroup; // game_timer_g: the clock, its day bar and frame
     /* 0x20C */ char unk_20C[0x24];
     /* 0x230 */ float opacity; // set every frame; PlayHud_Draw draws nothing at 0
-} PlayHud; // size = 0x234 (at least)
+} PlayHud;                     // size = 0x234 (at least)
 
 // The main touch screen (gUiScreens[UI_SCREEN_MAIN], docs/hud.md "The view icon").
 typedef struct MainScreen {
     /* 0x00 */ char unk_00[0x20];
-    /* 0x20 */ UiWidget* camChange; // cam_change: the eye, "View"
+    /* 0x20 */ UiWidget* camChange;  // cam_change: the eye, "View"
     /* 0x24 */ UiWidget* camPicture; // cam_picture: the pictograph box
-    /* 0x28 */ UiWidget* camReturn; // cam_return: the camera, "Return"
-} MainScreen; // size = 0x2C (at least)
+    /* 0x28 */ UiWidget* camReturn;  // cam_return: the camera, "Return"
+} MainScreen;                        // size = 0x2C (at least)
 
 // gUiCommonLayouts.
 #define UI_LAYOUT_TOUCH_PANEL 0 // Joker.Main.Play.TouchPanel: the main touch screen's HUD
@@ -1430,7 +1433,7 @@ typedef struct MainScreen {
 // queue drawn in ascending priority.
 #define LAYOUT_DRAW_QUEUE_COUNT 8
 #define LAYOUT_DRAW_QUEUE_CAPACITY 0x180
-#define LAYOUT_DRAW_QUEUE_TOP 4 // the top screen's 2D, over the 3D
+#define LAYOUT_DRAW_QUEUE_TOP 4   // the top screen's 2D, over the 3D
 #define LAYOUT_DRAW_QUEUE_TOUCH 6 // the touch screen's map
 // Graph_DrawTopScreen draws queues 0 to 3 on the top screen, 0 under the 3D and 1 to 3 over it;
 // Graph_DrawFrame draws 4 and 5, where the title's, file select's and MainScreen's layouts land on
@@ -1464,7 +1467,7 @@ typedef struct QuadBatch {
     /* 0x2CC */ Vec3f corners[4];
     /* 0x2FC */ char unk_2FC[0x9C];
     /* 0x398 */ float* colors; // 16 a quad: four RGBA corners, or none
-} QuadBatch; // size = 0x39C (at least)
+} QuadBatch;                   // size = 0x39C (at least)
 
 // A draw queue's layouts by order (0x1B87CC, docs/ui.md "Making layouts"); the manager
 // LayoutDrawManager_Draw takes holds each queue's list at +8 + queue * 4.
@@ -1487,67 +1490,67 @@ typedef struct MotionState {
     /* 0x00 */ void* reader; // the SDK's GyroscopeReader, GYRO_READER_*
     /* 0x04 */ float pitch;
     /* 0x08 */ float yaw;
-    /* 0x0C */ float roll; // always 0
+    /* 0x0C */ float roll;         // always 0
     /* 0x10 */ float direction[3]; // pitch, yaw, roll of the reader's direction matrix
     /* 0x1C */ float unwrapped[3];
     /* 0x28 */ float previous[3];
     /* 0x34 */ float reference[3];
-    /* 0x40 */ float yawScale; // 2.1: view degrees per degree of the 3DS
-    /* 0x44 */ float pitchScale; // 1.46
-    /* 0x48 */ uint8_t reset; // asks Motion_Update for a new reference
+    /* 0x40 */ float yawScale;    // 2.1: view degrees per degree of the 3DS
+    /* 0x44 */ float pitchScale;  // 1.46
+    /* 0x48 */ uint8_t reset;     // asks Motion_Update for a new reference
     /* 0x49 */ uint8_t resetDone; // for the frame the reference was taken
     /* 0x4A */ uint8_t valid;
 } MotionState; // size = 0x4C
 
 // MotionState.reader. Speeds are in units of 360 degrees a second.
-#define GYRO_READER_SPEED 0x7E0 // float[3]
-#define GYRO_READER_ANGLE 0x7EC // float[3], turns
-#define GYRO_READER_DIRECTION 0x7F8 // float[9], rows are the 3DS's axes
-#define GYRO_READER_ZERO_PLAY_ON 0x854 // u8
+#define GYRO_READER_SPEED 0x7E0         // float[3]
+#define GYRO_READER_ANGLE 0x7EC         // float[3], turns
+#define GYRO_READER_DIRECTION 0x7F8     // float[9], rows are the 3DS's axes
+#define GYRO_READER_ZERO_PLAY_ON 0x854  // u8
 #define GYRO_READER_ZERO_DRIFT_ON 0x855 // u8
-#define GYRO_READER_REVISE_ON 0x856 // u8: the accelerometer pulls the direction toward gravity
-#define GYRO_READER_ZERO_PLAY 0x858 // float
-#define GYRO_READER_DRIFT_RADIUS 0x85C // float: samples this near the newest are averaged with it; negative, none is
-#define GYRO_READER_SCALE 0x888 // double[3]: the HID sample times this, rounded, is the reader's raw unit
-#define GYRO_READER_DRIFT_BIAS 0x8A0 // float[3], raw units
+#define GYRO_READER_REVISE_ON 0x856     // u8: the accelerometer pulls the direction toward gravity
+#define GYRO_READER_ZERO_PLAY 0x858     // float
+#define GYRO_READER_DRIFT_RADIUS 0x85C  // float: samples this near the newest are averaged with it; negative, none is
+#define GYRO_READER_SCALE 0x888         // double[3]: the HID sample times this, rounded, is the reader's raw unit
+#define GYRO_READER_DRIFT_BIAS 0x8A0    // float[3], raw units
 
 // The player's look in first person and with an aimed item (Player_UpdateLook).
 #define PLAYER_STATE_FLAGS_1 0x11DB0 // u32
 #define PLAYER_STATE1_FIRST_PERSON 0x100000
 #define PLAYER_STATE1_ITEM_AIMED 0x8 // an item is aimed (the bow); clear in the plain look
-#define PLAYER_VIEW_MODE 0x11DF1 // u8, PLAYER_VIEW_* (docs/hud.md "The view icon")
+#define PLAYER_VIEW_MODE 0x11DF1     // u8, PLAYER_VIEW_* (docs/hud.md "The view icon")
 #define PLAYER_VIEW_NONE 0
 #define PLAYER_VIEW_FIRST_PERSON 1
-#define PLAYER_LOOK_BASE 0x125B8 // s16[3]: focus.rot at the last motion reset
-#define PLAYER_LOOK_FLAGS 0x129BC // u32, PLAYER_LOOK_*
-#define PLAYER_LOOK_GYRO 0x1 // the gyroscope sets focus.rot; stays set after the look ends
+#define PLAYER_LOOK_BASE 0x125B8     // s16[3]: focus.rot at the last motion reset
+#define PLAYER_LOOK_FLAGS 0x129BC    // u32, PLAYER_LOOK_*
+#define PLAYER_LOOK_GYRO 0x1         // the gyroscope sets focus.rot; stays set after the look ends
 #define PLAYER_LOOK_FIRST_PERSON 0x2 // the player's draw sets it each frame the view is first person
-#define PLAYER_PAD 0x129CC // pointer to the pad state the player reads
+#define PLAYER_PAD 0x129CC           // pointer to the pad state the player reads
 
 // Pictograph_IsOn's word: 1 while the pictograph box's view is up.
-extern int16_t gPictographOn; // 0x0068D302
-extern MotionState gMotionState; // 0x006B1DF8
+extern int16_t gPictographOn;                       // 0x0068D302
+extern MotionState gMotionState;                    // 0x006B1DF8
 extern UiLayout* gUiCommonLayouts[UI_LAYOUT_COUNT]; // 0x006B7B94
-extern LayoutDrawManager gLayoutDrawManager; // 0x0071B000
+extern LayoutDrawManager gLayoutDrawManager;        // 0x0071B000
 // LayoutManager.cpp's: the layout project rom:/layout/Joker.mfpj and the layouts made from it.
 extern uint8_t gLayoutManager[]; // 0x007CDC9C
 // The touch screen's map in play: the room's two layers, and its markers (the player's arrow).
-extern QuadBatch* gMinimapQuads[2]; // 0x006890EC
-extern QuadBatch* gMinimapMarkerQuads; // 0x00728198
-extern uint8_t sItemIconFrames[ITEM_ICON_COUNT]; // 0x006562F0
-extern uint8_t gUpgradeShifts[UPGRADE_COUNT]; // 0x00626C54
-extern uint8_t gItemSlots[]; // 0x00626CFC
-extern uint32_t gUpgradeMasks[UPGRADE_COUNT]; // 0x00626D5C
+extern QuadBatch* gMinimapQuads[2];                                // 0x006890EC
+extern QuadBatch* gMinimapMarkerQuads;                             // 0x00728198
+extern uint8_t sItemIconFrames[ITEM_ICON_COUNT];                   // 0x006562F0
+extern uint8_t gUpgradeShifts[UPGRADE_COUNT];                      // 0x00626C54
+extern uint8_t gItemSlots[];                                       // 0x00626CFC
+extern uint32_t gUpgradeMasks[UPGRADE_COUNT];                      // 0x00626D5C
 extern uint16_t gUpgradeCapacities[UPGRADE_COUNT][UPGRADE_LEVELS]; // 0x00626D80
-extern CommonData gCommonData; // 0x007751D8
-extern PlayState* gPlayState; // 0x00667890
-extern UiScreenContext gUiScreenContext; // 0x0072F5BC
-extern void* gUiScreens[UI_SCREEN_COUNT]; // 0x00656B00
+extern CommonData gCommonData;                                     // 0x007751D8
+extern PlayState* gPlayState;                                      // 0x00667890
+extern UiScreenContext gUiScreenContext;                           // 0x0072F5BC
+extern void* gUiScreens[UI_SCREEN_COUNT];                          // 0x00656B00
 // The touch screens of the title (PRESS START) and of file select, outside gUiScreens: activeScreen
 // points at one of them outside play (docs/ui.md).
-extern TitleScreen gTitleUiScreen; // 0x006F7FBC
+extern TitleScreen gTitleUiScreen;           // 0x006F7FBC
 extern FileSelectScreen gFileSelectUiScreen; // 0x006F79DC
-extern OptionsScreen gOptionsUiScreen; // 0x006F7350
+extern OptionsScreen gOptionsUiScreen;       // 0x006F7350
 // gUiScreens[UI_SCREEN_ITEMS] and [UI_SCREEN_MASKS].
 extern ItemScreen gItemsUiScreen; // 0x006F42E0
 extern ItemScreen gMasksUiScreen; // 0x006F6614
@@ -1563,7 +1566,7 @@ extern ScheduleScreen gScheduleUiScreen; // 0x006F6B44
 // list it writes into; the game's own register writes (0x146AB8, the GL state flush at 0x10BAD4) go
 // there too (docs/ui.md "Clipping a layout").
 extern uint32_t* gPicaCommandNext; // 0x006A3A88
-extern uint32_t* gPicaCommandEnd; // 0x006A3A8C
+extern uint32_t* gPicaCommandEnd;  // 0x006A3A8C
 // The game's stylus read (Input_ReadTouch): it calls nn::hid::TouchPanelReader::ReadLatest at
 // INPUT_READ_TOUCH_CALL into a TouchPanelStatus and keeps it in its input at +0x14.
 typedef struct TouchPanelStatus {
@@ -1575,10 +1578,10 @@ typedef struct TouchPanelStatus {
 // Pad buttons ORed into the next pad update's held word, then cleared (docs/ocarina.md).
 extern uint32_t gPadInjected; // 0x0072A0DC
 // The touch item buttons as the pad update leaves them: held, and pressed this frame.
-extern uint8_t gTouchButtonsHeld; // 0x0072A0ED
-extern uint8_t gTouchButtonsPressed; // 0x0072A0EE
-extern void* gMessageObject; // 0x006B372C
+extern uint8_t gTouchButtonsHeld;                                // 0x0072A0ED
+extern uint8_t gTouchButtonsPressed;                             // 0x0072A0EE
+extern void* gMessageObject;                                     // 0x006B372C
 extern uint8_t gOcarinaSongButtons[][OCARINA_SONG_BUTTONS_SIZE]; // 0x006A2AF6
-extern uint8_t gOcarinaListSongs[OCARINA_LIST_SONGS]; // 0x00620D64
+extern uint8_t gOcarinaListSongs[OCARINA_LIST_SONGS];            // 0x00620D64
 
 #endif

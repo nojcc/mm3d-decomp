@@ -13,7 +13,11 @@ cd "$ROOT"
 if [ "${1:-}" != "--no-regen" ]; then
     python3 compile.py --setup
     mkdir -p progress
-    "$ROOT/tools/docker-build.sh" objdiff-cli report generate -p . -o progress/report.json -f json-pretty
+    if command -v objdiff-cli >/dev/null 2>&1; then
+        objdiff-cli report generate -p . -o progress/report.json -f json-pretty
+    else
+        "$ROOT/tools/docker-build.sh" objdiff-cli report generate -p . -o progress/report.json -f json-pretty
+    fi
 fi
 python3 - <<'PY'
 import json

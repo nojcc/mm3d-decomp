@@ -1,4 +1,4 @@
-#@runtime Jython
+# @runtime Jython
 # Ghidra 12 runs headless scripts under PyGhidra, which this host does not have; without
 # this header every script in this directory fails to load with "Python is not available",
 # which is why MM3D had a fully built Ghidra project and zero decompiled output.
@@ -9,6 +9,7 @@
 # (ARM has no direct 32-bit-imm CMP). Also look for MOV-imm variants —
 # ARM often uses `MOV R?, #imm` before `CMP` when the CMP register is fixed.
 import os
+
 listing = currentProgram.getListing()
 memory = currentProgram.getMemory()
 af = currentProgram.getAddressFactory().getDefaultAddressSpace()
@@ -16,6 +17,7 @@ fm = currentProgram.getFunctionManager()
 
 # This repository's root: the parent of tools/, which holds this script.
 REPO = os.path.dirname(os.path.dirname(getSourceFile().getAbsolutePath()))
+
 
 # Output dir: $MM3D_DECOMP_OUT, else <repo>/build<sub>.
 def _out_dir(sub=""):
@@ -26,7 +28,8 @@ def _out_dir(sub=""):
         os.makedirs(o)
     return o
 
-OUT = _out_dir('')
+
+OUT = _out_dir("")
 
 MAGIC = [0x4C, 0x7A, 0x53, 0x01]
 
@@ -36,7 +39,8 @@ for f in fm.getFunctions(True):
     imms = []
     for ins in listing.getInstructions(body, True):
         mnem = ins.getMnemonicString()
-        if not mnem: continue
+        if not mnem:
+            continue
         if mnem.startswith("cmp") or mnem.startswith("mov"):
             for op_i in range(ins.getNumOperands()):
                 for o in ins.getOpObjects(op_i):
@@ -49,14 +53,15 @@ for f in fm.getFunctions(True):
     for i in range(len(imms)):
         addrs = [imms[i][0]]
         seen = {imms[i][1]: imms[i][0]} if imms[i][1] in MAGIC else {}
-        for j in range(i+1, len(imms)):
+        for j in range(i + 1, len(imms)):
             if imms[j][0] - imms[i][0] > 48:
                 break
             if imms[j][1] in MAGIC:
                 seen[imms[j][1]] = imms[j][0]
         if len(seen) >= 3 and 0x4C in seen and 0x7A in seen:
-            candidates.append((f.getEntryPoint().getOffset(), f.getName(),
-                               len(seen), min(seen.values()), max(seen.values())))
+            candidates.append(
+                (f.getEntryPoint().getOffset(), f.getName(), len(seen), min(seen.values()), max(seen.values()))
+            )
             break
 
 candidates.sort(key=lambda t: -t[2])
@@ -65,6 +70,6 @@ for a, n, hit, lo, hi in candidates[:30]:
     print("  0x%08x  %s  hit=%d window=[0x%x..0x%x]" % (a, n, hit, lo, hi))
 
 with open(os.path.join(OUT, "mm3d_lzs_hunt2.txt"), "w") as fp:
-    for a, n, hit, lo, hi in candidates:
+    for a, n, hit, _lo, _hi in candidates:
         fp.write("0x%08x  %s  hit=%d\n" % (a, n, hit))
 print("wrote mm3d_lzs_hunt2.txt (%d)" % len(candidates))

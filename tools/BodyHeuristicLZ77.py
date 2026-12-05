@@ -1,4 +1,4 @@
-#@runtime Jython
+# @runtime Jython
 # Ghidra 12 runs headless scripts under PyGhidra, which this host does not have; without
 # this header every script in this directory fails to load with "Python is not available",
 # which is why MM3D had a fully built Ghidra project and zero decompiled output.
@@ -23,11 +23,13 @@
 #   analyzeHeadless build/ghidra-mm3d mm3d -process code.bin -noanalysis \
 #     -scriptPath tools -postScript BodyHeuristicLZ77.py
 import os
+
 from ghidra.app.decompiler import DecompInterface
 from ghidra.util.task import ConsoleTaskMonitor
 
 # This repository's root: the parent of tools/, which holds this script.
 REPO = os.path.dirname(os.path.dirname(getSourceFile().getAbsolutePath()))
+
 
 # Output dir: $MM3D_DECOMP_OUT, else <repo>/build<sub>.
 def _out_dir(sub=""):
@@ -38,7 +40,8 @@ def _out_dir(sub=""):
         os.makedirs(o)
     return o
 
-OUT = _out_dir('')
+
+OUT = _out_dir("")
 DEC_OUT = os.path.join(OUT, "decomp", "lz77")
 for d in (OUT, DEC_OUT):
     if not os.path.isdir(d):
@@ -56,12 +59,26 @@ NIBBLE_MASKS = set([0xF, 0xFF, 0xFFF, 0xFFFF, 0x80, 0x7F, 0xFE])
 BIT_MASKS = set([0x1, 0x80, 0x2, 0x40, 0x4])
 SHIFTS_OF_INTEREST = set([4, 8, 12, 3, 5])
 
-def is_ldrb(m):  return m in ("ldrb", "ldrb.w", "ldrbt")
-def is_strb(m):  return m in ("strb", "strb.w", "strbt")
-def is_shift(m): return m in ("lsr", "lsl", "asr", "lsrs", "lsls", "asrs")
-def is_mask(m):  return m in ("and", "ands", "bic", "bics", "tst")
+
+def is_ldrb(m):
+    return m in ("ldrb", "ldrb.w", "ldrbt")
+
+
+def is_strb(m):
+    return m in ("strb", "strb.w", "strbt")
+
+
+def is_shift(m):
+    return m in ("lsr", "lsl", "asr", "lsrs", "lsls", "asrs")
+
+
+def is_mask(m):
+    return m in ("and", "ands", "bic", "bics", "tst")
+
+
 def is_branch(m):
     return m.startswith("b") and not m.startswith("bl") and not m.startswith("bx") and m not in ("bic", "bics")
+
 
 results = []
 n = 0
@@ -79,7 +96,8 @@ for f in fm.getFunctions(True):
     mnems = []
     for ins in ins_list:
         m = ins.getMnemonicString()
-        if m is None: m = ""
+        if m is None:
+            m = ""
         mnems.append(m.lower())
 
     # (a) LDRB immediately followed by STRB (within window)
@@ -148,9 +166,20 @@ for f in fm.getFunctions(True):
     elif L > 1500:
         score -= 2
 
-    results.append((score, entry_off, f.getName(), L,
-                    ldrb_strb_pairs, postinc_strb, bit_mask_hits,
-                    nibble_hits, shift4_hits, backedges))
+    results.append(
+        (
+            score,
+            entry_off,
+            f.getName(),
+            L,
+            ldrb_strb_pairs,
+            postinc_strb,
+            bit_mask_hits,
+            nibble_hits,
+            shift4_hits,
+            backedges,
+        )
+    )
 
 print("scanned %d functions, %d candidates" % (n, len(results)))
 results.sort(reverse=True)
@@ -180,8 +209,10 @@ for r in results[:TOP_N_DECOMP]:
     path = os.path.join(DEC_OUT, "s%03d_fn_0x%08x.c" % (score, va))
     with open(path, "w") as fp:
         fp.write("// score=%d va=0x%08x name=%s size=%d\n" % (score, va, name, L))
-        fp.write("// ldrb_strb=%d postinc=%d bit_mask=%d nibble=%d shift4=%d back=%d\n" %
-                 (r[4], r[5], r[6], r[7], r[8], r[9]))
+        fp.write(
+            "// ldrb_strb=%d postinc=%d bit_mask=%d nibble=%d shift4=%d back=%d\n"
+            % (r[4], r[5], r[6], r[7], r[8], r[9])
+        )
         fp.write(c)
     print("wrote %s" % path)
 

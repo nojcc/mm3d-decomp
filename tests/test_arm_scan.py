@@ -1,4 +1,5 @@
 """arm_scan: branch and literal decoding on hand-assembled words (no game data)."""
+
 import struct
 
 import arm_scan
@@ -42,9 +43,11 @@ def test_unconditional_space_is_not_a_load():
 
 
 def test_code_size_drops_pool_and_zero_padding():
-    code = image(0xE59F0004,  # ldr r0, [pc, #4] -> 0x10000C
-                 0xE12FFF1E,  # bx lr
-                 0x00000000,  # padding
-                 0x12345678)  # pool
+    code = image(
+        0xE59F0004,  # ldr r0, [pc, #4] -> 0x10000C
+        0xE12FFF1E,  # bx lr
+        0x00000000,  # padding
+        0x12345678,
+    )  # pool
     assert arm_scan.pool_words(code, BASE, BASE, 16) == {3}
     assert arm_scan.code_size(code, BASE, BASE, 16) == 8

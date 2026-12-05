@@ -26,6 +26,7 @@ Usage:
 
 Exit codes: 0 consistent, 1 inconsistent, 77 no report.
 """
+
 import argparse
 import json
 import os
@@ -79,14 +80,14 @@ def check_measures(where, m, derived):
     for k, v in m.items():
         if k.endswith("_percent") and not (isinstance(v, (int, float)) and 0.0 <= v <= 100.0):
             problems.append("%s: %s out of range: %r" % (where, k, v))
-    for k, num, den in (("matched_code_percent", "matched_code", "total_code"),
-                        ("matched_functions_percent", "matched_functions", "total_functions")):
+    for k, num, den in (
+        ("matched_code_percent", "matched_code", "total_code"),
+        ("matched_functions_percent", "matched_functions", "total_functions"),
+    ):
         if k in m and abs(m[k] - pct(vals[num], vals[den])) > PCT_TOL:
-            problems.append("%s: %s %.6f but %s/%s gives %.6f"
-                            % (where, k, m[k], num, den, pct(vals[num], vals[den])))
+            problems.append("%s: %s %.6f but %s/%s gives %.6f" % (where, k, m[k], num, den, pct(vals[num], vals[den])))
     tc, mc, tf, mf = derived
-    for k, want in (("total_code", tc), ("matched_code", mc), ("total_functions", tf),
-                    ("matched_functions", mf)):
+    for k, want in (("total_code", tc), ("matched_code", mc), ("total_functions", tf), ("matched_functions", mf)):
         if vals[k] != want:
             problems.append("%s: %s is %d but the function detail gives %d" % (where, k, vals[k], want))
     return problems
@@ -124,8 +125,7 @@ def lint_report(report):
     except ValueError as e:
         problems.append("report: %s" % e)
     if to_int(measures.get("total_units")) != len(units):
-        problems.append("report: total_units is %r but there are %d units"
-                        % (measures.get("total_units"), len(units)))
+        problems.append("report: total_units is %r but there are %d units" % (measures.get("total_units"), len(units)))
     return problems
 
 
@@ -149,9 +149,16 @@ def main(argv=None):
         print("report_lint: %d problem(s)" % len(problems))
         return 1
     m = report["measures"]
-    print("report_lint: consistent: %s of %s bytes, %s of %s functions, %d units"
-          % (m.get("matched_code"), m.get("total_code"), m.get("matched_functions"),
-             m.get("total_functions"), len(report["units"])))
+    print(
+        "report_lint: consistent: %s of %s bytes, %s of %s functions, %d units"
+        % (
+            m.get("matched_code"),
+            m.get("total_code"),
+            m.get("matched_functions"),
+            m.get("total_functions"),
+            len(report["units"]),
+        )
+    )
     return 0
 
 

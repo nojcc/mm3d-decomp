@@ -1,4 +1,5 @@
 """report_lint: a hand-edited headline is caught; the committed report is consistent."""
+
 import copy
 
 import report_lint
@@ -12,15 +13,32 @@ def report():
         tc = sum(int(f["size"]) for f in funcs)
         mc = sum(int(f["size"]) for f in funcs if f["fuzzy_match_percent"] == 100.0)
         mf = sum(1 for f in funcs if f["fuzzy_match_percent"] == 100.0)
-        return {"name": name, "functions": funcs,
-                "measures": {"total_code": str(tc), "matched_code": str(mc), "total_functions": len(funcs),
-                             "matched_functions": mf, "matched_code_percent": 100.0 * mc / tc,
-                             "matched_functions_percent": 100.0 * mf / len(funcs)}}
+        return {
+            "name": name,
+            "functions": funcs,
+            "measures": {
+                "total_code": str(tc),
+                "matched_code": str(mc),
+                "total_functions": len(funcs),
+                "matched_functions": mf,
+                "matched_code_percent": 100.0 * mc / tc,
+                "matched_functions_percent": 100.0 * mf / len(funcs),
+            },
+        }
+
     units = [unit("src/a", [fn("A", 24, 100.0), fn("B", 40, 99.5)]), unit("asm/x", [fn("C", 36, 0.0)])]
-    return {"measures": {"total_code": "100", "matched_code": "24", "total_functions": 3,
-                         "matched_functions": 1, "matched_code_percent": 24.0,
-                         "matched_functions_percent": 100.0 / 3, "total_units": 2},
-            "units": units}
+    return {
+        "measures": {
+            "total_code": "100",
+            "matched_code": "24",
+            "total_functions": 3,
+            "matched_functions": 1,
+            "matched_code_percent": 24.0,
+            "matched_functions_percent": 100.0 / 3,
+            "total_units": 2,
+        },
+        "units": units,
+    }
 
 
 def test_consistent_report_passes():

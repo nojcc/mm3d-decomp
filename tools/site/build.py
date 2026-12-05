@@ -21,6 +21,7 @@ Writes:
 
 Reads no game data and needs nothing outside the standard library.
 """
+
 import argparse
 import csv
 import html
@@ -42,6 +43,7 @@ DECOMPILED, NAMED, UNNAMED = 2, 1, 0
 
 # ---- formatting: the site and the badge both use these ----
 
+
 def pct(value):
     """A percentage as the site and the badge print it: 0.07%, 1.3%, 12.5%."""
     value = float(value)
@@ -60,6 +62,7 @@ def num(n):
 
 # ---- inputs ----
 
+
 def headline(report):
     m = report["measures"]
     code = int(m["total_code"])
@@ -77,16 +80,22 @@ def headline(report):
 def history(root):
     """The headline at every commit that changed the report, oldest first."""
     try:
-        out = subprocess.run(["git", "log", "--reverse", "--format=%H %cI %s", "--", REPORT],
-                             cwd=root, capture_output=True, text=True, check=True).stdout
+        out = subprocess.run(
+            ["git", "log", "--reverse", "--format=%H %cI %s", "--", REPORT],
+            cwd=root,
+            capture_output=True,
+            text=True,
+            check=True,
+        ).stdout
     except (OSError, subprocess.CalledProcessError):
         return []
     points = []
     for line in out.splitlines():
         sha, date, subject = line.split(" ", 2)
         try:
-            blob = subprocess.run(["git", "show", "%s:%s" % (sha, REPORT)], cwd=root,
-                                  capture_output=True, text=True, check=True).stdout
+            blob = subprocess.run(
+                ["git", "show", "%s:%s" % (sha, REPORT)], cwd=root, capture_output=True, text=True, check=True
+            ).stdout
             h = headline(json.loads(blob))
         except (subprocess.CalledProcessError, ValueError, KeyError):
             continue
@@ -98,8 +107,15 @@ def load_rows(root):
     rows = []
     with open(os.path.join(root, "config", VERSION, "functions.csv")) as f:
         for r in csv.DictReader(f):
-            rows.append(dict(address=int(r["address"], 16), size=int(r["size"]), code=int(r["code"]),
-                             thumb=r["thumb"] == "1", kind=r["kind"]))
+            rows.append(
+                dict(
+                    address=int(r["address"], 16),
+                    size=int(r["size"]),
+                    code=int(r["code"]),
+                    thumb=r["thumb"] == "1",
+                    kind=r["kind"],
+                )
+            )
     return rows
 
 
@@ -128,8 +144,16 @@ def functions(report, rows, names):
             status = NAMED
         else:
             status = UNNAMED
-        out.append(dict(address=r["address"], name=shown, code=r["code"], thumb=r["thumb"],
-                        status=status, source=source.get(shown)))
+        out.append(
+            dict(
+                address=r["address"],
+                name=shown,
+                code=r["code"],
+                thumb=r["thumb"],
+                status=status,
+                source=source.get(shown),
+            )
+        )
     return out
 
 
@@ -155,6 +179,7 @@ def code_map(rows, funcs, lo, hi):
 
 # ---- outputs ----
 
+
 def badge(h):
     return {
         "schemaVersion": 1,
@@ -167,8 +192,9 @@ def badge(h):
 
 def page(title, body, repo, active, scripts=()):
     nav = [("index.html", "Progress"), ("functions.html", "Functions")]
-    links = "".join('<a href="%s"%s>%s</a>' % (href, ' aria-current="page"' if href == active else "", label)
-                    for href, label in nav)
+    links = "".join(
+        '<a href="%s"%s>%s</a>' % (href, ' aria-current="page"' if href == active else "", label) for href, label in nav
+    )
     js = "".join('<script src="%s" defer></script>' % s for s in scripts)
     return """<!DOCTYPE html>
 <html lang="en">
@@ -217,20 +243,25 @@ def chart_svg(points):
     parts = ['<svg class="chart" viewBox="0 0 %d %d" role="img" aria-labelledby="chart-title">' % (W, H)]
     for k in range(5):
         v = top * k / 4
-        parts.append('<line class="grid%s" x1="%d" x2="%d" y1="%.1f" y2="%.1f"/>'
-                     % (" base" if k == 0 else "", L, W - R, y(v), y(v)))
-        parts.append('<text class="tick" x="%d" y="%.1f" text-anchor="end" dy="0.32em">%s</text>'
-                     % (L - 8, y(v), tick(v, top)))
+        parts.append(
+            '<line class="grid%s" x1="%d" x2="%d" y1="%.1f" y2="%.1f"/>'
+            % (" base" if k == 0 else "", L, W - R, y(v), y(v))
+        )
+        parts.append(
+            '<text class="tick" x="%d" y="%.1f" text-anchor="end" dy="0.32em">%s</text>' % (L - 8, y(v), tick(v, top))
+        )
     for i in sorted({0, n - 1}):
-        parts.append('<text class="tick" x="%.1f" y="%d" text-anchor="middle">%s</text>'
-                     % (x(i), H - 8, points[i]["date"][:10]))
+        parts.append(
+            '<text class="tick" x="%.1f" y="%d" text-anchor="middle">%s</text>' % (x(i), H - 8, points[i]["date"][:10])
+        )
     line = " ".join("%.1f,%.1f" % (x(i), y(v)) for i, v in enumerate(ys))
     area = "%.1f,%.1f %s %.1f,%.1f" % (x(0), y(0), line, x(n - 1), y(0))
     parts.append('<polygon class="area" points="%s"/>' % area)
     parts.append('<polyline class="line" points="%s"/>' % line)
     parts.append('<circle class="dot" cx="%.1f" cy="%.1f" r="4"/>' % (x(n - 1), y(ys[-1])))
-    parts.append('<text class="end-label" x="%.1f" y="%.1f" dy="0.32em">%s</text>'
-                 % (x(n - 1) + 10, y(ys[-1]), pct(ys[-1])))
+    parts.append(
+        '<text class="end-label" x="%.1f" y="%.1f" dy="0.32em">%s</text>' % (x(n - 1) + 10, y(ys[-1]), pct(ys[-1]))
+    )
     parts.append('<line class="crosshair" x1="0" x2="0" y1="%d" y2="%d" visibility="hidden"/>' % (T, H - B))
     parts.append('<rect class="hit" x="%d" y="%d" width="%d" height="%d"/>' % (L, T, W - L - R, H - T - B))
     parts.append("</svg>")
@@ -252,7 +283,7 @@ def tick(v, top):
     if v == 0:
         return "0%"
     digits = max(0, -int(("%e" % (top / 4)).split("e")[1]))
-    if top / 4 * 10 ** digits % 1:
+    if top / 4 * 10**digits % 1:
         digits += 1
     return "%.*f%%" % (digits, v)
 
@@ -261,13 +292,17 @@ def map_svg(cells):
     cols, size, gap = 64, 10, 2
     rows = (len(cells) + cols - 1) // cols
     W, H = cols * (size + gap) - gap, rows * (size + gap) - gap
-    parts = ['<svg class="codemap" viewBox="0 0 %d %d" role="img" aria-label="Map of the game\'s code, %d squares of 4 KB each">'
-             % (W, H, len(cells))]
-    for i, (addr, total, done) in enumerate(cells):
+    parts = [
+        '<svg class="codemap" viewBox="0 0 %d %d" role="img" aria-label="Map of the game\'s code, %d squares of 4 KB each">'
+        % (W, H, len(cells))
+    ]
+    for i, (_addr, total, done) in enumerate(cells):
         share = done / total if total else 0
         level = 0 if done == 0 else min(4, 1 + int(share * 4 - 1e-9))
-        parts.append('<rect class="m%d" x="%d" y="%d" width="%d" height="%d" rx="2" data-i="%d"/>'
-                     % (level, (i % cols) * (size + gap), (i // cols) * (size + gap), size, size, i))
+        parts.append(
+            '<rect class="m%d" x="%d" y="%d" width="%d" height="%d" rx="2" data-i="%d"/>'
+            % (level, (i % cols) * (size + gap), (i // cols) * (size + gap), size, size, i)
+        )
     parts.append("</svg>")
     return "".join(parts)
 
@@ -275,15 +310,32 @@ def map_svg(cells):
 def index_body(h, points, cells, repo):
     goal_share = min(100.0, 100.0 * h["matched_code_percent"] / GOAL)
     rows = "".join(
-        "<tr><td>%s</td><td class=num>%s</td><td class=num>%s</td><td><a href=\"https://github.com/%s/commit/%s\">%s</a></td></tr>"
-        % (p["date"][:16].replace("T", " "), pct(p["matched_code_percent"]), num(p["matched_functions"]),
-           html.escape(repo), p["commit"], html.escape(p["subject"]))
-        for p in reversed(points))
-    data = json.dumps({
-        "history": [{"date": p["date"][:16].replace("T", " "), "percent": pct(p["matched_code_percent"]),
-                     "functions": num(p["matched_functions"]), "bytes": num(p["matched_code"])} for p in points],
-        "cells": cells,
-    }, separators=(",", ":"))
+        '<tr><td>%s</td><td class=num>%s</td><td class=num>%s</td><td><a href="https://github.com/%s/commit/%s">%s</a></td></tr>'
+        % (
+            p["date"][:16].replace("T", " "),
+            pct(p["matched_code_percent"]),
+            num(p["matched_functions"]),
+            html.escape(repo),
+            p["commit"],
+            html.escape(p["subject"]),
+        )
+        for p in reversed(points)
+    )
+    data = json.dumps(
+        {
+            "history": [
+                {
+                    "date": p["date"][:16].replace("T", " "),
+                    "percent": pct(p["matched_code_percent"]),
+                    "functions": num(p["matched_functions"]),
+                    "bytes": num(p["matched_code"]),
+                }
+                for p in points
+            ],
+            "cells": cells,
+        },
+        separators=(",", ":"),
+    )
     return """
 <section class="intro">
   <p class="eyebrow">The Legend of Zelda: Majora's Mask 3D &middot; Nintendo 3DS</p>
@@ -357,11 +409,25 @@ def index_body(h, points, cells, repo):
   to take a function from an address to matching C. The repository has no game files, and never will.</p>
 </section>
 <script type="application/json" id="site-data">%(data)s</script>
-""" % dict(pct=pct(h["matched_code_percent"]), pctv="%.4f" % h["matched_code_percent"], goal=pct(GOAL),
-           goalv="%g" % GOAL, gs=goal_share, gsp=pct(goal_share), mf=num(h["matched_functions"]),
-           tf=num(h["total_functions"]), mc=num(h["matched_code"]), tc=num(h["total_code"]),
-           sf=num(h["source_files"]), chart=chart_svg(points), rows=rows, map=map_svg(cells),
-           cells=num(len(cells)), repo=html.escape(repo), data=data.replace("</", "<\\/"))
+""" % dict(
+        pct=pct(h["matched_code_percent"]),
+        pctv="%.4f" % h["matched_code_percent"],
+        goal=pct(GOAL),
+        goalv="%g" % GOAL,
+        gs=goal_share,
+        gsp=pct(goal_share),
+        mf=num(h["matched_functions"]),
+        tf=num(h["total_functions"]),
+        mc=num(h["matched_code"]),
+        tc=num(h["total_code"]),
+        sf=num(h["source_files"]),
+        chart=chart_svg(points),
+        rows=rows,
+        map=map_svg(cells),
+        cells=num(len(cells)),
+        repo=html.escape(repo),
+        data=data.replace("</", "<\\/"),
+    )
 
 
 def functions_body(h, repo):
@@ -395,8 +461,7 @@ def functions_body(h, repo):
   <noscript><p>The list needs JavaScript. The same data is in <a href="data/functions.json">data/functions.json</a>.</p></noscript>
 </section>
 <script type="application/json" id="site-data">%(data)s</script>
-""" % dict(tf=num(h["total_functions"]), mf=num(h["matched_functions"]),
-           data=json.dumps({"repo": repo}))
+""" % dict(tf=num(h["total_functions"]), mf=num(h["matched_functions"]), data=json.dumps({"repo": repo}))
 
 
 def build(out, root=ROOT, repo=None):
@@ -425,17 +490,42 @@ def build(out, root=ROOT, repo=None):
         with open(os.path.join(out, name), "w") as f:
             f.write(text)
 
-    write("index.html", page("Majora's Mask 3D decompilation", index_body(h, points, cells, repo), repo,
-                             "index.html", ["site.js"]))
-    write("functions.html", page("Functions | Majora's Mask 3D decompilation", functions_body(h, repo), repo,
-                                 "functions.html", ["functions.js"]))
+    write(
+        "index.html",
+        page("Majora's Mask 3D decompilation", index_body(h, points, cells, repo), repo, "index.html", ["site.js"]),
+    )
+    write(
+        "functions.html",
+        page(
+            "Functions | Majora's Mask 3D decompilation",
+            functions_body(h, repo),
+            repo,
+            "functions.html",
+            ["functions.js"],
+        ),
+    )
     sources = sorted({f["source"] for f in funcs if f["source"]})
-    write("data/functions.json", json.dumps({
-        "columns": ["address", "name", "code", "thumb", "status", "source"],
-        "sources": sources,
-        "rows": [[f["address"], f["name"], f["code"], int(f["thumb"]), f["status"],
-                  sources.index(f["source"]) if f["source"] else -1] for f in funcs],
-    }, separators=(",", ":")))
+    write(
+        "data/functions.json",
+        json.dumps(
+            {
+                "columns": ["address", "name", "code", "thumb", "status", "source"],
+                "sources": sources,
+                "rows": [
+                    [
+                        f["address"],
+                        f["name"],
+                        f["code"],
+                        int(f["thumb"]),
+                        f["status"],
+                        sources.index(f["source"]) if f["source"] else -1,
+                    ]
+                    for f in funcs
+                ],
+            },
+            separators=(",", ":"),
+        ),
+    )
     write("data/progress.json", json.dumps(dict(h, percent=pct(h["matched_code_percent"]), history=points), indent=1))
     write("badge.json", json.dumps(badge(h), indent=1))
     write(".nojekyll", "")
@@ -452,8 +542,10 @@ def main():
             print("site: %s is absent" % p)
             return 77
     h, funcs = build(args.out, repo=args.repo)
-    print("site: %s decompiled, %d of %d functions; written to %s"
-          % (pct(h["matched_code_percent"]), h["matched_functions"], len(funcs), os.path.relpath(args.out)))
+    print(
+        "site: %s decompiled, %d of %d functions; written to %s"
+        % (pct(h["matched_code_percent"]), h["matched_functions"], len(funcs), os.path.relpath(args.out))
+    )
     return 0
 
 

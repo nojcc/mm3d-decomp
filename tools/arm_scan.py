@@ -3,6 +3,7 @@
 Shared by gen_functions.py (code size without the trailing literal pool) and the
 objdiff target generator (which words are calls, pool data or pointers).
 """
+
 import struct
 
 

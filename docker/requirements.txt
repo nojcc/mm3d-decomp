@@ -1,0 +1,6 @@
+# Pinned tools for tools/check.py: the build image installs these, and so does CI.
+# A different clang-format or ruff formats differently, so check.py checks these versions.
+clang-format==19.1.7
+ruff==0.17.6
+shellcheck-py==0.11.0.1
+pytest==9.2.0

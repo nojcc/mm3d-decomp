@@ -1,4 +1,4 @@
-#@runtime Jython
+# @runtime Jython
 # Ghidra 12 runs headless scripts under PyGhidra, which this host does not have; without
 # this header every script in this directory fails to load with "Python is not available",
 # which is why MM3D had a fully built Ghidra project and zero decompiled output.
@@ -8,11 +8,13 @@
 # Reads DECOMP_TARGETS env var (comma-separated hex VAs) OR falls back to a hardcoded
 # list. For each VA, decompiles the containing function.
 import os
+
 from ghidra.app.decompiler import DecompInterface
 from ghidra.util.task import ConsoleTaskMonitor
 
 # This repository's root: the parent of tools/, which holds this script.
 REPO = os.path.dirname(os.path.dirname(getSourceFile().getAbsolutePath()))
+
 
 # Output dir: $MM3D_DECOMP_OUT, else <repo>/build<sub>.
 def _out_dir(sub=""):
@@ -23,7 +25,8 @@ def _out_dir(sub=""):
         os.makedirs(o)
     return o
 
-OUT = _out_dir('/decomp')
+
+OUT = _out_dir("/decomp")
 
 fm = currentProgram.getFunctionManager()
 af = currentProgram.getAddressFactory().getDefaultAddressSpace()
@@ -35,7 +38,7 @@ env = os.environ.get("DECOMP_TARGETS", "").strip()
 if env:
     targets = [int(x, 16) for x in env.split(",") if x.strip()]
 else:
-    targets = [0x005e2868]  # LzS-label xref anchor
+    targets = [0x005E2868]  # LzS-label xref anchor
 
 for va in targets:
     addr = af.getAddress(va)

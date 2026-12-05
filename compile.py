@@ -21,12 +21,14 @@ CLI:
     python3 compile.py               # build and check
     python3 compile.py --no-check    # build only
     python3 compile.py --objects     # compile the C and check its names (no code.bin needed)
+    python3 compile.py --non-matching  # the same with NON_MATCHING defined
     python3 compile.py --setup       # build, then write the objdiff targets and objdiff.json
     python3 compile.py --clean
 
 On a Mac (or anywhere without wibo), the script re-runs itself inside the
 mm3d-build Docker image (tools/docker-build.sh).
 """
+
 import argparse
 import csv
 import hashlib
@@ -40,8 +42,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "tools"))
-from elf import Elf, STT_FUNC, SHN_UNDEF  # noqa: E402
 import targets  # noqa: E402
+from elf import SHN_UNDEF, STT_FUNC, Elf  # noqa: E402
 
 VERSION = "us"
 ORIG = ROOT / "orig" / VERSION / "code.bin"
@@ -50,14 +52,18 @@ BASE_ADDR = 0x100000
 ARMCC = ROOT / "tools_cache" / "armcc" / "5.04" / "b82" / "bin" / "armcc.exe"
 # docs/compiler.md. --multibyte-chars --locale=japanese are left out: wibo cannot set
 # up the locale, and they only change how string literals are read.
-CFLAGS = ("--apcs=//interwork --cpu=MPCore --fpmode=fast --vfe --no_rtti --no_rtti_data "
-          "--cpp --arm --force_new_nothrow --signed_chars --data-reorder --split_sections "
-          "--forceinline -O3 -Otime").split()
+CFLAGS = (
+    "--apcs=//interwork --cpu=MPCore --fpmode=fast --vfe --no_rtti --no_rtti_data "
+    "--cpp --arm --force_new_nothrow --signed_chars --data-reorder --split_sections "
+    "--forceinline -O3 -Otime"
+).split()
 INCLUDES = ["include", "src"]
 AUTO_NAME = re.compile(r"^(FUN|DAT|LAB|PTR)_([0-9a-fA-F]{8})$")
 # Sections of an armcc object that never reach the image.
-DROP_SECTIONS = re.compile(r"^(\.ARM\.exidx|\.debug|\.comment|\.arm_vfe_header|\.ARM\.attributes|"
-                           r"\.symtab|\.strtab|\.shstrtab|\.rel|__ARM_grp)")
+DROP_SECTIONS = re.compile(
+    r"^(\.ARM\.exidx|\.debug|\.comment|\.arm_vfe_header|\.ARM\.attributes|"
+    r"\.symtab|\.strtab|\.shstrtab|\.rel|__ARM_grp)"
+)
 
 
 class BuildError(Exception):
@@ -106,14 +112,22 @@ def sources():
 
 # ---- step 1: compile
 
+
+# --non-matching: compile with NON_MATCHING defined, into its own objects, to check that the
+# C kept under #ifdef NON_MATCHING still compiles. It is never placed (docs/STYLE.md).
+NON_MATCHING = False
+
+
 def object_path(src):
-    return BUILD / "obj" / src.relative_to(ROOT).with_suffix(".o")
+    return BUILD / ("obj_nonmatching" if NON_MATCHING else "obj") / src.relative_to(ROOT).with_suffix(".o")
 
 
 def compile_one(src):
     obj = object_path(src)
     obj.parent.mkdir(parents=True, exist_ok=True)
     cmd = ["wibo", str(ARMCC), "-c", *CFLAGS]
+    if NON_MATCHING:
+        cmd.append("-DNON_MATCHING")
     for inc in INCLUDES:
         cmd += ["-I", str(ROOT / inc)]
     cmd += [str(src), "-o", str(obj)]
@@ -128,6 +142,7 @@ def compile_all(srcs):
 
 # ---- step 2-3: place the C, fill the rest from code.bin
 
+
 def c_functions(obj_paths, functions, names):
     """[(address, obj, section name, size)] for every C function, checked."""
     placed = []
@@ -139,25 +154,32 @@ def c_functions(obj_paths, functions, names):
             if not (s["flags"] & 2) or DROP_SECTIONS.match(s["name"]) or s["size"] == 0:
                 continue  # not allocated, or never placed
             if not s["name"].startswith("i."):
-                raise BuildError("%s: section %s (%d bytes): C data is not placed yet; declare it "
-                                 "extern and name it in symbols/data.csv" % (obj.relative_to(ROOT), s["name"], s["size"]))
+                raise BuildError(
+                    "%s: section %s (%d bytes): C data is not placed yet; declare it "
+                    "extern and name it in symbols/data.csv" % (obj.relative_to(ROOT), s["name"], s["size"])
+                )
             funcs = [y for y in syms if y["shndx"] == s["index"] and y["type"] == STT_FUNC]
             if len(funcs) != 1 or funcs[0]["value"] != 0:
-                raise BuildError("%s: section %s must hold exactly one function at offset 0"
-                                 % (obj.relative_to(ROOT), s["name"]))
+                raise BuildError(
+                    "%s: section %s must hold exactly one function at offset 0" % (obj.relative_to(ROOT), s["name"])
+                )
             name = funcs[0]["name"]
             m = AUTO_NAME.match(name)
             addr = names.get(name, int(m.group(2), 16) if m else None)
             if addr is None:
-                raise BuildError("%s: %s is not in symbols/functions.csv (or call it FUN_<address>)"
-                                 % (obj.relative_to(ROOT), name))
+                raise BuildError(
+                    "%s: %s is not in symbols/functions.csv (or call it FUN_<address>)" % (obj.relative_to(ROOT), name)
+                )
             if addr not in functions:
-                raise BuildError("%s: %s at %08x is not a function entry in config/us/functions.csv"
-                                 % (obj.relative_to(ROOT), name, addr))
+                raise BuildError(
+                    "%s: %s at %08x is not a function entry in config/us/functions.csv"
+                    % (obj.relative_to(ROOT), name, addr)
+                )
             size, thumb = functions[addr]
-            if s["size"] > size:
-                raise BuildError("%s: %s is %d bytes; the original is %d"
-                                 % (obj.relative_to(ROOT), name, s["size"], size))
+            if s["size"] > size and not NON_MATCHING:
+                raise BuildError(
+                    "%s: %s is %d bytes; the original is %d" % (obj.relative_to(ROOT), name, s["size"], size)
+                )
             placed.append((addr, obj, s["name"], s["size"], name))
         for y in syms:
             if y["shndx"] == SHN_UNDEF and y["name"] and not y["name"].startswith("Lib$$"):
@@ -174,7 +196,7 @@ def write_base_and_script(placed, undefined, functions, names, data_names, image
     """base.s covers every byte not replaced by C; code.ld pins every piece."""
     pieces = []  # (address, kind, payload)
     cur = BASE_ADDR
-    for addr, obj, sec, size, name in placed:
+    for addr, obj, sec, size, _name in placed:
         if addr > cur:
             pieces.append((cur, "base", addr - cur))
         pieces.append((addr, "c", (obj, sec)))
@@ -188,8 +210,10 @@ def write_base_and_script(placed, undefined, functions, names, data_names, image
         f.write("@ Generated by compile.py: the bytes of code.bin that are not C.\n")
         for addr, kind, payload in pieces:
             if kind == "base":
-                f.write('\t.section .b_%08x,"ax",%%progbits\n\t.incbin "%s", 0x%x, 0x%x\n'
-                        % (addr, orig, addr - BASE_ADDR, payload))
+                f.write(
+                    '\t.section .b_%08x,"ax",%%progbits\n\t.incbin "%s", 0x%x, 0x%x\n'
+                    % (addr, orig, addr - BASE_ADDR, payload)
+                )
 
     lines = ["/* Generated by compile.py. */", "SECTIONS", "{"]
     for addr, kind, payload in pieces:
@@ -219,13 +243,15 @@ def write_base_and_script(placed, undefined, functions, names, data_names, image
             continue
         lines.append("%s = 0x%08x;" % (name, addr))
     if missing:
-        raise BuildError("no address for: %s (add them to symbols/functions.csv or symbols/data.csv)"
-                         % ", ".join(missing))
+        raise BuildError(
+            "no address for: %s (add them to symbols/functions.csv or symbols/data.csv)" % ", ".join(missing)
+        )
     (BUILD / "code.ld").write_text("\n".join(lines) + "\n")
     return pieces
 
 
 # ---- step 4-5: link and check
+
 
 def link():
     run(["arm-none-eabi-as", "-mcpu=mpcore", "-mfpu=vfpv2", "-o", "base.o", "base.s"], cwd=BUILD)
@@ -240,14 +266,16 @@ def check(placed):
     if got != want:
         # Name the C functions whose bytes differ, and where.
         orig = ORIG.read_bytes()
-        for addr, obj, sec, size, name in placed:
+        for addr, obj, _sec, size, name in placed:
             o = addr - BASE_ADDR
-            a, b = built[o:o + size], orig[o:o + size]
+            a, b = built[o : o + size], orig[o : o + size]
             if a != b:
                 k = next(i for i in range(size) if a[i] != b[i]) & ~3
-                print("  %s (%08x, %s): differs at +0x%x: %s, original %s"
-                      % (name, addr, obj.relative_to(ROOT), k, a[k:k + 4][::-1].hex(), b[k:k + 4][::-1].hex()),
-                      file=sys.stderr)
+                print(
+                    "  %s (%08x, %s): differs at +0x%x: %s, original %s"
+                    % (name, addr, obj.relative_to(ROOT), k, a[k : k + 4][::-1].hex(), b[k : k + 4][::-1].hex()),
+                    file=sys.stderr,
+                )
         raise BuildError("build/us/code.bin: FAILED (md5 %s, expected %s)" % (got, want))
     print("build/us/code.bin: OK")
 
@@ -255,11 +283,17 @@ def check(placed):
 def setup(placed):
     """objdiff targets for every unit, and objdiff.json."""
     code = ORIG.read_bytes()
-    t = targets.Targets(ROOT, VERSION, code, BASE_ADDR, targets.load_functions(FUNCTIONS_CSV),
-                        load_names(ROOT / "symbols" / "functions.csv"),
-                        load_names(ROOT / "symbols" / "data.csv"))
+    t = targets.Targets(
+        ROOT,
+        VERSION,
+        code,
+        BASE_ADDR,
+        targets.load_functions(FUNCTIONS_CSV),
+        load_names(ROOT / "symbols" / "functions.csv"),
+        load_names(ROOT / "symbols" / "data.csv"),
+    )
     by_obj = {}
-    for addr, obj, sec, size, name in placed:
+    for addr, obj, _sec, _size, _name in placed:
         by_obj.setdefault(obj, []).append(addr)
     c_units = []
     for src in sources():
@@ -285,7 +319,16 @@ def main():
     ap.add_argument("--objects", action="store_true", help="compile the C and check its names; needs no code.bin")
     ap.add_argument("--clean", action="store_true")
     ap.add_argument("--setup", action="store_true", help="also write objdiff targets and objdiff.json")
+    ap.add_argument(
+        "--non-matching",
+        action="store_true",
+        help="compile with NON_MATCHING defined and check names only (implies --objects)",
+    )
     args = ap.parse_args()
+    if args.non_matching:
+        global NON_MATCHING
+        NON_MATCHING = True
+        args.objects = True
 
     if args.clean:
         shutil.rmtree(BUILD, ignore_errors=True)
@@ -295,8 +338,9 @@ def main():
     if not ARMCC.exists():
         raise BuildError("no compiler; run tools/setup_toolchain.sh")
     if not ORIG.exists() and not args.objects:
-        raise BuildError("no %s; extract it from your dump: python3 tools/extract_code.py <dump> orig/us"
-                         % ORIG.relative_to(ROOT))
+        raise BuildError(
+            "no %s; extract it from your dump: python3 tools/extract_code.py <dump> orig/us" % ORIG.relative_to(ROOT)
+        )
 
     BUILD.mkdir(parents=True, exist_ok=True)
     srcs = sources()
@@ -307,8 +351,12 @@ def main():
     data_names = load_names(ROOT / "symbols" / "data.csv")
     placed, undefined = c_functions(objs, functions, names)
     if args.objects:
-        # Committed files only (CI): every C function names a table entry and fits it.
-        print("checked %d C functions against config/%s/functions.csv" % (len(placed), VERSION))
+        # Committed files only (CI): every C function names a table entry and fits it (the
+        # size is not checked under NON_MATCHING: such C need not fit yet).
+        print(
+            "checked %d C functions against config/%s/functions.csv%s"
+            % (len(placed), VERSION, " (NON_MATCHING)" if NON_MATCHING else "")
+        )
         return 0
     image_size = ORIG.stat().st_size
     write_base_and_script(placed, undefined, functions, names, data_names, image_size)

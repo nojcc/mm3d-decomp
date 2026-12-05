@@ -1,18 +1,23 @@
 """targets: the objdiff target for a function relocates like armcc's output."""
+
 import struct
 
 import targets
 
 BASE = 0x100000
-CODE = struct.pack("<6I",
-                   0xE92D4010,  # 100000 push {r4, lr}
-                   0xEB000002,  # 100004 bl 100014
-                   0xE59F0000,  # 100008 ldr r0, [pc] -> 100010
-                   0xE8BD8010,  # 10000c pop {r4, pc}
-                   0x00100014,  # 100010 pool: pointer to the function at 100014
-                   0xE12FFF1E)  # 100014 bx lr
-ROWS = {0x100000: dict(size=0x14, code=0x10, thumb=False, kind="func"),
-        0x100014: dict(size=4, code=4, thumb=False, kind="func")}
+CODE = struct.pack(
+    "<6I",
+    0xE92D4010,  # 100000 push {r4, lr}
+    0xEB000002,  # 100004 bl 100014
+    0xE59F0000,  # 100008 ldr r0, [pc] -> 100010
+    0xE8BD8010,  # 10000c pop {r4, pc}
+    0x00100014,  # 100010 pool: pointer to the function at 100014
+    0xE12FFF1E,
+)  # 100014 bx lr
+ROWS = {
+    0x100000: dict(size=0x14, code=0x10, thumb=False, kind="func"),
+    0x100014: dict(size=4, code=4, thumb=False, kind="func"),
+}
 
 
 def make(names=None):
@@ -25,7 +30,7 @@ def test_call_and_pointer_become_symbols():
     assert "\tbl FUN_00100014" in asm
     assert "\t.word FUN_00100014" in asm
     assert "\t.size Func_A, 16" in asm
-    assert "\t.section i.Func_A,\"ax\",%progbits" in asm
+    assert '\t.section i.Func_A,"ax",%progbits' in asm
 
 
 def test_other_words_are_kept_verbatim():

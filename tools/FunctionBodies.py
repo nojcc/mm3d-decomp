@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-#@runtime Jython
+# @runtime Jython
 # Two jobs, both about not trusting a function's single `size`:
 #
 #  1. Dump every function's REAL body ranges to function_bodies.csv. `functions.csv` records one
@@ -12,25 +12,22 @@
 # The disputed claim set is fixed below: each was flagged by scratch/mm3d_attr/verify_rows.py.
 import os
 
-import jarray
-
 prog = currentProgram
 fm = prog.getFunctionManager()
 af = prog.getAddressFactory().getDefaultAddressSpace()
 
 # This repository's root: the parent of tools/, which holds this script.
 REPO = os.path.dirname(os.path.dirname(getSourceFile().getAbsolutePath()))
-out_path = os.environ.get("MM3D_BODIES_OUT") or os.path.join(
-    REPO, "build", "decomp", "function_bodies.csv")
+out_path = os.environ.get("MM3D_BODIES_OUT") or os.path.join(REPO, "build", "decomp", "function_bodies.csv")
 
 # (function entry claimed, address the evidence says references the pool slot)
 CLAIMS = [
-    (0x00138ec4, 0x001582d4, "EnemyBasicEffectContainer.cpp"),
-    (0x0014eeac, 0x00168224, "z_effect_soft_sprite.cpp/FragmentEffectContainer.cpp"),
-    (0x0014eeac, 0x0016824c, "z_effect_soft_sprite.cpp/FragmentEffectContainer.cpp"),
-    (0x0015141c, 0x0012cf4c, "Package.cpp"),
-    (0x003c8200, 0x004f902c, "z_eff_blure.cpp"),
-    (0x005ef1ac, 0x005ef1c0, "MajoraEffect.cpp"),
+    (0x00138EC4, 0x001582D4, "EnemyBasicEffectContainer.cpp"),
+    (0x0014EEAC, 0x00168224, "z_effect_soft_sprite.cpp/FragmentEffectContainer.cpp"),
+    (0x0014EEAC, 0x0016824C, "z_effect_soft_sprite.cpp/FragmentEffectContainer.cpp"),
+    (0x0015141C, 0x0012CF4C, "Package.cpp"),
+    (0x003C8200, 0x004F902C, "z_eff_blure.cpp"),
+    (0x005EF1AC, 0x005EF1C0, "MajoraEffect.cpp"),
     (0x00204640, 0x00204970, "z_oceff_storm.cpp (DATA ref, non-LDR)"),
 ]
 
@@ -50,15 +47,14 @@ while fns.hasNext():
     n_ranges += len(ranges)
     if len(ranges) > 1:
         n_multi += 1
-    for (a, b) in ranges:
+    for a, b in ranges:
         rows.append((f.getEntryPoint().getOffset(), f.getName(), a, b))
 rows.sort()
 with open(out_path, "w") as fp:
     fp.write("fn_entry,fn_name,range_start,range_end\n")
     for entry, name, a, b in rows:
         fp.write("0x%08x,%s,0x%08x,0x%08x\n" % (entry, name, a, b))
-print("BODIES functions=%d ranges=%d multi_range_functions=%d"
-      % (fm.getFunctionCount(), n_ranges, n_multi))
+print("BODIES functions=%d ranges=%d multi_range_functions=%d" % (fm.getFunctionCount(), n_ranges, n_multi))
 print("BODIES wrote %s" % out_path)
 
 # ---- 2. settle the flagged claims --------------------------------------------
@@ -86,14 +82,17 @@ for entry, addr, label in CLAIMS:
             maxr = r.getMaxAddress()
         if r.getMinAddress().getOffset() <= addr <= r.getMaxAddress().getOffset():
             contains = r
-    print("  body ranges=%d  span 0x%08x..0x%08x  (getSize=%d)"
-          % (n, minr.getOffset(), maxr.getOffset(), f.getBody().getNumAddresses()))
+    print(
+        "  body ranges=%d  span 0x%08x..0x%08x  (getSize=%d)"
+        % (n, minr.getOffset(), maxr.getOffset(), f.getBody().getNumAddresses())
+    )
     if contains is not None:
-        print("  VERDICT: 0x%08x IS in the body of 0x%08x (range 0x%08x..0x%08x)"
-              % (addr, entry, contains.getMinAddress().getOffset(), contains.getMaxAddress().getOffset()))
+        print(
+            "  VERDICT: 0x%08x IS in the body of 0x%08x (range 0x%08x..0x%08x)"
+            % (addr, entry, contains.getMinAddress().getOffset(), contains.getMaxAddress().getOffset())
+        )
     else:
         print("  VERDICT: 0x%08x is NOT in the body of 0x%08x" % (addr, entry))
     # What does Ghidra think contains the query address?
     g = fm.getFunctionContaining(af.getAddress(addr))
-    print("  getFunctionContaining(0x%08x) = %s"
-          % (addr, ("0x%08x" % g.getEntryPoint().getOffset()) if g else "None"))
+    print("  getFunctionContaining(0x%08x) = %s" % (addr, ("0x%08x" % g.getEntryPoint().getOffset()) if g else "None"))

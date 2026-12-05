@@ -1,0 +1,11 @@
+#!/bin/sh
+# pre-commit: formatting and lint (tools/check.py --quick), in the build image.
+# Installed by tools/install_hooks.sh. Fix what it reports with:
+#   tools/docker-build.sh python3 tools/check.py --fix --quick
+set -eu
+ROOT=$(git rev-parse --show-toplevel)
+if ! docker info >/dev/null 2>&1; then
+    echo "pre-commit: Docker is not running; the checks run in the build image. Start Docker and retry." >&2
+    exit 1
+fi
+exec "$ROOT/tools/docker-build.sh" python3 tools/check.py --quick

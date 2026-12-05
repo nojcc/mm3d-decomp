@@ -1,4 +1,4 @@
-#@runtime Jython
+# @runtime Jython
 # Ghidra 12 runs headless scripts under PyGhidra, which this host does not have; without
 # this header every script in this directory fails to load with "Python is not available",
 # which is why MM3D had a fully built Ghidra project and zero decompiled output.
@@ -12,10 +12,10 @@
 # We also scan for LDR patterns that dereference a magic byte comparison sequence:
 #   LDRB Rn, [Rx]  ; CMP Rn, #'L'  ; then further compares with #'z' 'S' 0x01.
 import os
-from ghidra.util.task import ConsoleTaskMonitor
 
 # This repository's root: the parent of tools/, which holds this script.
 REPO = os.path.dirname(os.path.dirname(getSourceFile().getAbsolutePath()))
+
 
 # Output dir: $MM3D_DECOMP_OUT, else <repo>/build<sub>.
 def _out_dir(sub=""):
@@ -26,7 +26,8 @@ def _out_dir(sub=""):
         os.makedirs(o)
     return o
 
-OUT = _out_dir('')
+
+OUT = _out_dir("")
 
 listing = currentProgram.getListing()
 memory = currentProgram.getMemory()
@@ -54,11 +55,11 @@ try:
     base = int(data.getStart().getOffset())
     # Find 0x4C 7A 53 01 aligned to 4 bytes
     for i in range(0, size - 4, 4):
-        if b[i] == 0x4C and b[i+1] == 0x7A and b[i+2] == 0x53 and b[i+3] == 0x01:
+        if b[i] == 0x4C and b[i + 1] == 0x7A and b[i + 2] == 0x53 and b[i + 3] == 0x01:
             magic_words.append(base + i)
     # Also try any alignment
     for i in range(size - 4):
-        if b[i] == 0x4C and b[i+1] == 0x7A and b[i+2] == 0x53 and b[i+3] == 0x01:
+        if b[i] == 0x4C and b[i + 1] == 0x7A and b[i + 2] == 0x53 and b[i + 3] == 0x01:
             if (base + i) not in magic_words:
                 magic_words.append(base + i)
 except Exception as e:
@@ -78,8 +79,7 @@ for w in magic_words:
         f = fm.getFunctionContaining(from_a)
         if f:
             xref_funcs.add(f)
-            print("  ref from 0x%x in %s @ 0x%x" %
-                  (from_a.getOffset(), f.getName(), f.getEntryPoint().getOffset()))
+            print("  ref from 0x%x in %s @ 0x%x" % (from_a.getOffset(), f.getName(), f.getEntryPoint().getOffset()))
 
 # 3. Additionally: scan every function for the byte-CMP sequence 'L' then 'z':
 #    Look for two CMP-with-imm instructions within a 32-byte window where the imms
@@ -105,7 +105,7 @@ for f in fm.getFunctions(True):
     # Check if we ever have 0x4C then 0x7A within 32 bytes
     for i in range(len(imms) - 1):
         a1, v1 = imms[i]
-        a2, v2 = imms[i+1] if i+1 < len(imms) else (0, 0)
+        a2, v2 = imms[i + 1] if i + 1 < len(imms) else (0, 0)
         if v1 == 0x4C and v2 == 0x7A and abs(a2 - a1) < 32:
             byte_cmp_funcs.add(f)
             break

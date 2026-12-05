@@ -1,4 +1,5 @@
 """text_coverage: the committed table, report and sources agree."""
+
 import text_coverage
 
 
@@ -7,8 +8,10 @@ def test_committed_files_pass():
 
 
 def test_gap_and_overrun_are_caught():
-    rows = [dict(address=0x100000, size=8, code=8, thumb=False, kind="func"),
-            dict(address=0x10000C, size=4, code=4, thumb=False, kind="func")]
+    rows = [
+        dict(address=0x100000, size=8, code=8, thumb=False, kind="func"),
+        dict(address=0x10000C, size=4, code=4, thumb=False, kind="func"),
+    ]
     problems = text_coverage.check_table(rows, 0x100000, 0x100014)
     assert any("next piece starts" in p for p in problems)
     assert any("ends at" in p for p in problems)

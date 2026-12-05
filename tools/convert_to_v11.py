@@ -17,6 +17,7 @@ regenerated from 1.1 later.
 
 Usage: python3 tools/convert_to_v11.py [--dry-run]
 """
+
 import argparse
 import csv
 import io
@@ -31,9 +32,15 @@ import version_map as vmod  # noqa: E402
 REPO = pathlib.Path(vmod.REPO)
 LO, HI = 0x100000, 0x800000
 # In-range numbers that are not addresses.
-NOT_ADDRESSES = {0x100000, 0x5B1000, 0x51D000,
-                 0x120000, 0x700000,   # save-field values (docs/hud.md)
-                 0x600000, 0x7FFFFF}   # a memory-range bound (docs/frame.md)
+NOT_ADDRESSES = {
+    0x100000,
+    0x5B1000,
+    0x51D000,
+    0x120000,
+    0x700000,  # save-field values (docs/hud.md)
+    0x600000,
+    0x7FFFFF,
+}  # a memory-range bound (docs/frame.md)
 TOKEN = re.compile(r"(?<![0-9A-Za-z_])(0x|FUN_|DAT_|func_|fn_0x|LAB_)([0-9A-Fa-f]{6,8})\b")
 SKIP_FILES = {"docs/code_layout.md", "docs/source_file_attribution.md"}
 # Lines that already give 1.1 addresses.
@@ -54,7 +61,8 @@ def convert_token(vm, m, where):
     width = len(digits)
     # keep the original's letter case; digits-only tokens follow the prefix's habit
     lower = any(c in "abcdef" for c in digits) or (
-        not any(c in "ABCDEF" for c in digits) and prefix in ("FUN_", "DAT_", "LAB_", "func_", "fn_0x"))
+        not any(c in "ABCDEF" for c in digits) and prefix in ("FUN_", "DAT_", "LAB_", "func_", "fn_0x")
+    )
     text = ("%0*x" if lower else "%0*X") % (width, new)
     if new != v:
         log.append("%s: %s%s -> %s%s (%s)" % (where, prefix, digits, prefix, text, how))
@@ -70,13 +78,13 @@ def convert_text(vm, text, path, only_comments=False):
             continue
         if only_comments:
             if re.match(r"\s*#define \w+_VTABLE\b", line):
-                line = TOKEN.sub(lambda m: convert_token(vm, m, where), line)
+                line = TOKEN.sub(lambda m, where=where: convert_token(vm, m, where), line)
             elif "//" in line:
                 code, _, comment = line.partition("//")
-                line = code + "//" + TOKEN.sub(lambda m: convert_token(vm, m, where), comment)
+                line = code + "//" + TOKEN.sub(lambda m, where=where: convert_token(vm, m, where), comment)
             out.append(line)
         else:
-            out.append(TOKEN.sub(lambda m: convert_token(vm, m, where), line))
+            out.append(TOKEN.sub(lambda m, where=where: convert_token(vm, m, where), line))
     return "".join(out)
 
 
@@ -112,15 +120,17 @@ def main():
 
     changes = {}
     changes["symbols/functions.csv"] = convert_functions_csv(vm, REPO / "symbols/functions.csv")
-    changes["include/z3D.h"] = convert_text(vm, (REPO / "include/z3D.h").read_text(), "include/z3D.h", only_comments=True)
+    changes["include/z3D.h"] = convert_text(
+        vm, (REPO / "include/z3D.h").read_text(), "include/z3D.h", only_comments=True
+    )
     docs = sorted(str(p.relative_to(REPO)) for p in (REPO / "docs").rglob("*.md"))
     for rel in docs + ["README.md", "CONTRIBUTING.md", "src/README.md"]:
         if rel in SKIP_FILES:
             continue
         changes[rel] = convert_text(vm, (REPO / rel).read_text(), rel)
 
-    kept = sum(1 for l in log if "KEPT" in l)
-    moved = sum(1 for l in log if "->" in l)
+    kept = sum(1 for entry in log if "KEPT" in entry)
+    moved = sum(1 for entry in log if "->" in entry)
     (REPO / "build/decomp").mkdir(parents=True, exist_ok=True)
     (REPO / "build/decomp/convert_to_v11.log").write_text("\n".join(log) + "\n")
     print("addresses changed: %d; kept and marked (1.0): %d; see build/decomp/convert_to_v11.log" % (moved, kept))

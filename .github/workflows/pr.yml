@@ -5,11 +5,13 @@ name: PR checks
 # never sees game data. The byte match itself is checked locally with compile.py and
 # objdiff (CONTRIBUTING.md).
 #
-#   checks     the pytest suite, the game-data leak guard, the report lint and the
-#              .text coverage check: Python and git only.
+#   checks     tools/check.py, the runner the git hooks use: formatting (clang-format,
+#              ruff), lint (ruff, shellcheck), the tests, the game-data leak guard, the
+#              report lint, the .text coverage check and the site build. Tools pinned
+#              in docker/requirements.txt.
 #   c-objects  downloads the public compiler the way a fresh clone does and compiles
-#              every file in src/, then checks that each C function names an entry
-#              of the committed function table and fits it.
+#              every file in src/, also with NON_MATCHING defined, then checks that each
+#              C function names an entry of the committed function table and fits it.
 #
 # Exit codes: 0 pass, 1 violation, 2 void (the gate could not determine its input),
 # 77 a prerequisite is absent. No code is turned into a pass here: everything these
@@ -39,11 +41,8 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Install test dependencies
-        run: python -m pip install --upgrade pip pytest
-
-      - name: Run test suite
-        run: python -m pytest tests/ -q
+      - name: Install the pinned formatters, linters and test runner
+        run: python -m pip install -r docker/requirements.txt
 
       # On a pull request the base is the target commit. On a push it is the commit
       # main pointed at before the push: origin/main is the pushed commit itself, so
@@ -70,19 +69,12 @@ jobs:
           echo "resolved diff base: ${base:-<empty>} (source: $src)"
           echo "sha=$base" >> "$GITHUB_OUTPUT"
 
-      - name: Guard against committed game data
+      # The same runner as the git hooks. Without the game, build, game-bytes and report-fresh
+      # skip; objects runs in the c-objects job, which has the compiler.
+      - name: Format, lint, tests, leak guard, report checks and the site
         env:
           DIFF_BASE: ${{ steps.diff_base.outputs.sha }}
-        run: bash tools/checks/ci_no_game_data.sh
-
-      - name: Lint progress report consistency
-        run: python3 tools/checks/report_lint.py
-
-      - name: Check the report covers .text and matches only defined functions
-        run: python3 tools/checks/text_coverage.py
-
-      - name: Build the site (the same build pages.yml deploys)
-        run: python3 tools/site/build.py --out _site
+        run: python3 tools/check.py --skip objects
 
   c-objects:
     runs-on: ubuntu-24.04
@@ -103,5 +95,5 @@ jobs:
           sudo install -m 755 wibo /usr/local/bin/wibo
           sh tools/setup_toolchain.sh
 
-      - name: Compile src/ and check every function's name and size
-        run: python3 compile.py --objects
+      - name: Compile src/ (and its NON_MATCHING C) and check every function's name and size
+        run: python3 tools/check.py --only objects
