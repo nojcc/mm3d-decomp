@@ -24,7 +24,7 @@
 #
 # Env:
 #   MM3D_STR_SUBSTR  comma-separated substrings to require (default: none = all .cpp paths)
-#   MM3D_STR_OUT     output CSV path (default: <repo>/mm3d-decomp/build/decomp/source_files.csv)
+#   MM3D_STR_OUT     output CSV path (default: <repo>/build/decomp/source_files.csv)
 import os
 import re
 import jarray
@@ -35,19 +35,13 @@ rm = prog.getReferenceManager()
 mem = prog.getMemory()
 af = prog.getAddressFactory().getDefaultAddressSpace()
 
+# This repository's root: the parent of tools/, which holds this script.
+REPO = os.path.dirname(os.path.dirname(getSourceFile().getAbsolutePath()))
+
+
 def _default_out():
-    # Walk up from the script looking for the checkout root, rather than guessing at a relative
-    # path from the CWD: Ghidra headless runs the script with the CWD somewhere else entirely, and
-    # the first version of this resolved to a path OUTSIDE the repository and wrote there.
-    here = os.path.abspath(os.getcwd())
-    for _ in range(6):
-        if os.path.isdir(os.path.join(here, "mm3d-decomp", "build", "decomp")):
-            return os.path.join(here, "mm3d-decomp", "build", "decomp", "source_files.csv")
-        parent = os.path.dirname(here)
-        if parent == here:
-            break
-        here = parent
-    raise RuntimeError("cannot locate the zelda3d checkout; set MM3D_STR_OUT explicitly")
+    # Resolved from the script's location: Ghidra headless runs scripts with an unrelated CWD.
+    return os.path.join(REPO, "build", "decomp", "source_files.csv")
 
 
 out_path = os.environ.get("MM3D_STR_OUT") or _default_out()

@@ -16,7 +16,7 @@
 # zero by construction, and a project that trusted that number would ship a clean, confident, and
 # completely vacuous "0 references".
 #
-#   Verified on mm3d.code: 216 pool slots hold a pointer to an assert string; 192 of them have a
+#   Verified on the 1.0 code.bin: 216 pool slots hold a pointer to an assert string; 192 of them have a
 #   real code reference, which is the actual attribution signal.
 #
 # CONFIDENCE, and why there are only two values:
@@ -30,7 +30,7 @@
 # NO function -- it is reported in the summary as unattributed rather than guessed at.
 #
 # Env:
-#   MM3D_ATTR_OUT  output CSV (default: <checkout>/mm3d-decomp/build/decomp/function_source_map.csv)
+#   MM3D_ATTR_OUT  output CSV (default: <repo>/build/decomp/function_source_map.csv)
 #   MM3D_ATTR_SUMMARY  summary text file (default: alongside the CSV)
 #   MM3D_ATTR_REQUIRE  file name the control must positively confirm (default: z_kankyo.cpp).
 #                      Settable so the control's FAILURE path can be exercised on purpose; a control
@@ -49,24 +49,11 @@ af = prog.getAddressFactory().getDefaultAddressSpace()
 listing = prog.getListing()
 
 
-def _checkout_root():
-    # Ghidra headless runs scripts with an unrelated CWD, so walk up looking for the checkout
-    # rather than writing to a path resolved from wherever the daemon happened to start.
-    here = os.path.abspath(os.getcwd())
-    for _ in range(6):
-        if os.path.isdir(os.path.join(here, "mm3d-decomp", "build", "decomp")):
-            return here
-        parent = os.path.dirname(here)
-        if parent == here:
-            break
-        here = parent
-    return None
-
-
-_root = _checkout_root()
-if _root is None:
-    raise RuntimeError("cannot locate the zelda3d checkout; set MM3D_ATTR_OUT explicitly")
-_default_dir = os.path.join(_root, "mm3d-decomp", "build", "decomp")
+# Ghidra headless runs scripts with an unrelated CWD, so outputs are resolved from the
+# script's own location, never from the CWD.
+# This repository's root: the parent of tools/, which holds this script.
+REPO = os.path.dirname(os.path.dirname(getSourceFile().getAbsolutePath()))
+_default_dir = os.path.join(REPO, "build", "decomp")
 out_path = os.environ.get("MM3D_ATTR_OUT") or os.path.join(_default_dir, "function_source_map.csv")
 summary_path = os.environ.get("MM3D_ATTR_SUMMARY") or os.path.join(_default_dir, "function_source_map.summary.txt")
 

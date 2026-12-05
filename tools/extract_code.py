@@ -1,36 +1,42 @@
 #!/usr/bin/env python3
-"""extract_code.py — pull the executable .code out of a decrypted MM3D .3ds and
-decompress it to a flat, load-address-correct binary for static disassembly.
+"""extract_code.py: pull the executable out of a decrypted MM3D dump.
 
-Same algorithm oot3d-decomp uses (Nintendo backward-LZSS "BLZ", CUE's decoder ported
-line-for-line). The 3DS NCCH ExeFS holds a ".code" file; MM3D's ExHeader SCI compress
-flag is set, so we unpack it here.
+Reads a decrypted cartridge image (.3ds / .cci) or a decrypted .cia, finds the
+game's NCCH, and writes:
 
-Output: mm3d.code = the full code image (text+rodata+data) as it sits in memory. First
-byte maps to the .text load address (0x00100000 for MM3D — verified).
+  <outdir>/code.bin      the ExeFS .code, decompressed when the exheader says so
+                         (the image as it sits in memory from its .text address)
+  <outdir>/exheader.bin  the 0x400-byte extended header
 
-Verify: `objdump -b binary -m arm --adjust-vma=0x00100000 mm3d.code` should show
-sane ARM disassembly at the entry point.
+then prints the hashes and checks them against config/versions.json.
 
-No crypto here — decrypted dumps only.
+No decryption is done here: the NCCH must have its NoCrypto flag set (GodMode9's
+"decrypt" output, or a decrypted .cia).
+
+Usage:
+  python3 tools/extract_code.py <dump.3ds|.cci|.cia> [outdir]
 """
-import argparse, os, struct, sys
+import argparse
+import hashlib
+import json
+import os
+import struct
+import sys
 
-# Reuse the zelda3d NCCH/ExeFS parser (locates exefs/exheader offsets).
-# Resolve the engine tools dir (ctr_romfs.py) WITHOUT a machine-specific path: mm3d-decomp is
-# vendored as a submodule of the zelda3d engine repo, so tools/ sits two levels up. ZELDA3D_TOOLS
-# overrides for a standalone checkout.
-ZELDA3D_TOOLS_DIR = os.environ.get(
-    "ZELDA3D_TOOLS",
-    os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "tools"))
-if not os.path.isdir(ZELDA3D_TOOLS_DIR):
-    sys.exit("engine tools dir not found: %s (set ZELDA3D_TOOLS)" % ZELDA3D_TOOLS_DIR)
-sys.path.insert(0, ZELDA3D_TOOLS_DIR)
-import ctr_romfs as C
+MEDIA_UNIT = 0x200
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 def u32(b, o):
     return struct.unpack_from("<I", b, o)[0]
+
+
+def u64(b, o):
+    return struct.unpack_from("<Q", b, o)[0]
+
+
+def align(x, a):
+    return (x + a - 1) // a * a
 
 
 def blz_decompress(data: bytes) -> bytes:
@@ -85,46 +91,107 @@ def blz_decompress(data: bytes) -> bytes:
     return bytes(buf[:dec_len])
 
 
-def get_code(rom_path: str):
-    rom = C.CtrRom(rom_path)
-    f = rom.fp
-    # ExHeader -> .text load address + compress flag
-    f.seek(rom.ncch_off + 0x200)
-    exh = f.read(0x400)
-    text_addr = u32(exh, 0x10)
-    sci_flag = exh[0x0D]
-    # ExeFS header: 10 entries of {name[8], off u32, size u32}; data at exefs_off+0x200
-    f.seek(rom.exefs_off)
-    ex = f.read(0x200)
-    code_off = code_size = None
-    for i in range(10):
-        nm = ex[i * 16:i * 16 + 8].split(b"\x00")[0].decode("latin1")
-        if nm == ".code":
-            code_off = u32(ex, i * 16 + 8)
-            code_size = u32(ex, i * 16 + 12)
-            break
-    if code_off is None:
-        raise SystemExit(".code not found in ExeFS")
-    f.seek(rom.exefs_off + 0x200 + code_off)
-    raw = f.read(code_size)
-    if sci_flag & 1:
-        code = blz_decompress(raw)
-    else:
-        code = raw
-    return text_addr, code, len(raw)
+def find_ncch(f) -> int:
+    """Return the file offset of the game's NCCH (content 0 / partition 0)."""
+    f.seek(0x100)
+    magic = f.read(4)
+    if magic == b"NCSD":  # cartridge image (.3ds / .cci)
+        f.seek(0x120)
+        off = u32(f.read(8), 0)
+        return off * MEDIA_UNIT
+    if magic == b"NCCH":  # bare NCCH (.cxi)
+        return 0
+    # CIA: header at 0, sections aligned to 64 bytes in this order:
+    # header, certificate chain, ticket, TMD, content.
+    f.seek(0)
+    hdr = f.read(0x20)
+    hdr_size, _typ, _ver, cert_size, tik_size, tmd_size, _meta, _content = struct.unpack_from(
+        "<IHHIIIIQ", hdr, 0)
+    if hdr_size != 0x2020:
+        raise SystemExit("not a .3ds/.cci, NCCH or CIA file")
+    content_off = align(hdr_size, 64) + align(cert_size, 64) + align(tik_size, 64) + align(tmd_size, 64)
+    f.seek(content_off + 0x100)
+    if f.read(4) != b"NCCH":
+        raise SystemExit("CIA content 0 is not a plain NCCH (is the CIA decrypted?)")
+    return content_off
+
+
+def extract(path):
+    with open(path, "rb") as f:
+        base = find_ncch(f)
+        f.seek(base + 0x100)
+        ncch = f.read(0x100)
+        if ncch[0:4] != b"NCCH":
+            raise SystemExit("no NCCH at 0x%x" % base)
+        flags = ncch[0x88:0x90]
+        if not flags[7] & 0x04:
+            raise SystemExit("the NCCH is encrypted; decrypt the dump first (e.g. GodMode9)")
+        title_id = u64(ncch, 0x08)
+        product = ncch[0x50:0x60].split(b"\x00")[0].decode("ascii")
+
+        f.seek(base + 0x200)
+        exheader = f.read(0x400)
+        text_addr = u32(exheader, 0x10)
+        compressed = exheader[0x0D] & 1
+        remaster = struct.unpack_from("<H", exheader, 0x0E)[0]
+
+        exefs = base + u32(ncch, 0xA0) * MEDIA_UNIT
+        f.seek(exefs)
+        exefs_hdr = f.read(0x200)
+        for i in range(10):
+            name = exefs_hdr[i * 16:i * 16 + 8].split(b"\x00")[0]
+            if name == b".code":
+                off, size = u32(exefs_hdr, i * 16 + 8), u32(exefs_hdr, i * 16 + 12)
+                stored_hash = exefs_hdr[0xC0 + (9 - i) * 32:0xC0 + (10 - i) * 32]
+                break
+        else:
+            raise SystemExit(".code not found in ExeFS")
+        f.seek(exefs + 0x200 + off)
+        raw = f.read(size)
+    if hashlib.sha256(raw).digest() != stored_hash:
+        raise SystemExit(".code does not match the ExeFS hash; the dump is damaged")
+    code = blz_decompress(raw) if compressed else raw
+    return dict(title_id=title_id, product=product, remaster=remaster, text_addr=text_addr,
+                exheader=exheader, code=code, raw_size=len(raw))
+
+
+def known_version(md5):
+    try:
+        with open(os.path.join(REPO, "config", "versions.json")) as f:
+            versions = json.load(f)
+    except OSError:
+        return None
+    for key, v in versions.items():
+        if v["code_bin"]["md5"] == md5:
+            return key, v
+    return None
 
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("rom", help="decrypted MM3D .3ds")
-    ap.add_argument("out", nargs="?", default="mm3d.code")
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("dump", help="decrypted .3ds, .cci or .cia")
+    ap.add_argument("outdir", nargs="?", default=".", help="where to write code.bin and exheader.bin")
     args = ap.parse_args()
-    text_addr, code, raw_sz = get_code(args.rom)
-    with open(args.out, "wb") as f:
-        f.write(code)
-    text_size = (u32(code, 0) if False else len(code))  # simple; text_size not needed for disasm
-    print(f".text load addr 0x{text_addr:08x}  decompressed code 0x{len(code):x} bytes  (raw 0x{raw_sz:x})")
-    print(f"wrote {args.out}")
+
+    r = extract(args.dump)
+    os.makedirs(args.outdir, exist_ok=True)
+    with open(os.path.join(args.outdir, "code.bin"), "wb") as f:
+        f.write(r["code"])
+    with open(os.path.join(args.outdir, "exheader.bin"), "wb") as f:
+        f.write(r["exheader"])
+
+    md5 = hashlib.md5(r["code"]).hexdigest()
+    sha1 = hashlib.sha1(r["code"]).hexdigest()
+    print(f"title {r['title_id']:016X}  {r['product']}  remaster version {r['remaster']}")
+    print(f".text at 0x{r['text_addr']:08x}; code.bin 0x{len(r['code']):x} bytes (ExeFS .code 0x{r['raw_size']:x})")
+    print(f"code.bin md5 {md5}  sha1 {sha1}")
+    match = known_version(md5)
+    if match:
+        key, v = match
+        print(f"known version: {key} ({v['region']} {v['version']})")
+    else:
+        print("WARNING: code.bin matches no version in config/versions.json", file=sys.stderr)
+        sys.exit(1)
 
 
 if __name__ == "__main__":

@@ -18,20 +18,10 @@ prog = currentProgram
 fm = prog.getFunctionManager()
 af = prog.getAddressFactory().getDefaultAddressSpace()
 
-_root = None
-_here = os.path.abspath(os.getcwd())
-for _ in range(6):
-    if os.path.isdir(os.path.join(_here, "mm3d-decomp", "build", "decomp")):
-        _root = _here
-        break
-    parent = os.path.dirname(_here)
-    if parent == _here:
-        break
-    _here = parent
-if _root is None:
-    raise RuntimeError("cannot locate the zelda3d checkout")
+# This repository's root: the parent of tools/, which holds this script.
+REPO = os.path.dirname(os.path.dirname(getSourceFile().getAbsolutePath()))
 out_path = os.environ.get("MM3D_BODIES_OUT") or os.path.join(
-    _root, "mm3d-decomp", "build", "decomp", "function_bodies.csv")
+    REPO, "build", "decomp", "function_bodies.csv")
 
 # (function entry claimed, address the evidence says references the pool slot)
 CLAIMS = [

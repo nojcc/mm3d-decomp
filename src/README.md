@@ -152,14 +152,13 @@ pointer, or the referencing function was not split out by Ghidra): `FragmentEffe
 ## Reproducing
 
 ```bash
-# 1. re-derive the module model (writes build/decomp/modules.json)
-uv run --frozen python scratch/mm3d_modules/modules.py
-# 2. decompile any function by address
-cd <zelda3d checkout>
-MM3D_DECOMP_OUT=$PWD/mm3d-decomp/build/decomp DECOMP_TARGETS=0x001f5e88 \
+# decompile any function by address into build/decomp/
+MM3D_DECOMP_OUT=$PWD/build/decomp DECOMP_TARGETS=0x001f5e88 \
   analyzeHeadless build/ghidra-mm3d mm3d -process -noanalysis \
-    -scriptPath mm3d-decomp/tools -postScript DumpDecomp.py
-# 3. place it into its module directory
-uv run --frozen python scratch/mm3d_modules/treesrc.py
+    -scriptPath tools -postScript DumpDecomp.py
 ```
+
+The scripts that derived the module model (`build/decomp/modules.json`) and placed
+functions into module directories are not in this repository. The tables above are
+their recorded output, for USA 1.0.
 

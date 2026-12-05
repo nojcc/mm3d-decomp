@@ -2,7 +2,7 @@
 #@runtime Jython
 # Attribute MM3D functions to their ORIGINAL source file, from the engine's own assert strings.
 #
-# WHY (see mm3d-decomp/docs/source_file_attribution.md for the measured result):
+# WHY (see docs/source_file_attribution.md for the measured result):
 #   MM3D ships without symbols -- every recovered function is `FUN_<addr>`. But its asserts embed
 #   the absolute path the string was compiled from, e.g.
 #       C:\Jenkins\workspace\joker\prog\game\sources\original\z_kankyo.cpp(2070)
@@ -35,7 +35,7 @@
 # Anything that cannot be proven by 1-4 is NOT written. No inference, no nearest-file guessing.
 #
 # Env:
-#   MM3D_FSM_OUT    output CSV (default <repo>/mm3d-decomp/build/decomp/function_source_map.csv)
+#   MM3D_FSM_OUT    output CSV (default <repo>/build/decomp/function_source_map.csv)
 #   MM3D_FSM_REACH  SPEED ONLY. prefilter radius in bytes for which functions get interpreted;
 #                   0 (default) interprets every function. Too small a radius loses references.
 #   MM3D_FSM_DEBUG  if 1, dump the first few interpreted memory references (decode self-check)
@@ -57,16 +57,13 @@ BLOCK_HI = max([b.getStart().getOffset() + int(b.getSize())
                 for b in mem.getBlocks() if b.isInitialized()])
 
 
+# This repository's root: the parent of tools/, which holds this script.
+REPO = os.path.dirname(os.path.dirname(getSourceFile().getAbsolutePath()))
+
+
 def _default_out():
-    here = os.path.abspath(os.getcwd())
-    for _ in range(6):
-        if os.path.isdir(os.path.join(here, "mm3d-decomp", "build", "decomp")):
-            return os.path.join(here, "mm3d-decomp", "build", "decomp", "function_source_map.csv")
-        parent = os.path.dirname(here)
-        if parent == here:
-            break
-        here = parent
-    raise RuntimeError("cannot locate the zelda3d checkout; set MM3D_FSM_OUT explicitly")
+    # Resolved from the script's location: Ghidra headless runs scripts with an unrelated CWD.
+    return os.path.join(REPO, "build", "decomp", "function_source_map.csv")
 
 
 out_path = os.environ.get("MM3D_FSM_OUT") or _default_out()
