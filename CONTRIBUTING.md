@@ -195,6 +195,14 @@ A function can be named before anyone writes it in C, if the evidence holds:
 Work in a branch on your fork, then open a pull request against `main`. Reviewers go through
 [`REVIEWING.md`](./REVIEWING.md); checking your PR against it first saves a round trip.
 
+`main` is protected: every change reaches it through a pull request. A pull request merges once
+
+- CI's two jobs, `checks` and `c-objects`, pass;
+- the maintainer has approved it (a push after the approval needs a new one);
+- every review thread is resolved.
+
+Force-pushing to `main` and deleting it are blocked. Only the maintainer can bypass these rules.
+
 - **One focused change per PR:** a few matched functions, a structure, a file format, or one
   tool. Smaller PRs are reviewed and merged sooner.
 - **Open an issue first** for new tools or workflow changes.
@@ -227,7 +235,7 @@ tools/docker-build.sh python3 tools/check.py --fix --quick  # format C and Pytho
 commit and every check before each push; a push stops if one fails or if you have uncommitted
 changes (the checks would not be checking what you push). They need Docker running.
 `git push --no-verify` skips them, but CI runs the same checks, less the four that need the game,
-on every pull request.
+on every pull request, and a pull request cannot merge until they pass.
 
 ---
 
