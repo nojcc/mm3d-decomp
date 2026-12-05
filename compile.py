@@ -233,10 +233,21 @@ def link():
     run(["arm-none-eabi-objcopy", "-O", "binary", "code.elf", "code.bin"], cwd=BUILD)
 
 
-def check():
+def check(placed):
     want = (ROOT / "config" / "checksum.md5").read_text().split()[0]
-    got = hashlib.md5((BUILD / "code.bin").read_bytes()).hexdigest()
+    built = (BUILD / "code.bin").read_bytes()
+    got = hashlib.md5(built).hexdigest()
     if got != want:
+        # Name the C functions whose bytes differ, and where.
+        orig = ORIG.read_bytes()
+        for addr, obj, sec, size, name in placed:
+            o = addr - BASE_ADDR
+            a, b = built[o:o + size], orig[o:o + size]
+            if a != b:
+                k = next(i for i in range(size) if a[i] != b[i]) & ~3
+                print("  %s (%08x, %s): differs at +0x%x: %s, original %s"
+                      % (name, addr, obj.relative_to(ROOT), k, a[k:k + 4][::-1].hex(), b[k:k + 4][::-1].hex()),
+                      file=sys.stderr)
         raise BuildError("build/us/code.bin: FAILED (md5 %s, expected %s)" % (got, want))
     print("build/us/code.bin: OK")
 
@@ -304,7 +315,7 @@ def main():
     link()
     print("placed %d C functions (%d bytes)" % (len(placed), sum(p[3] for p in placed)))
     if not args.no_check:
-        check()
+        check(placed)
     if args.setup:
         setup(placed)
     return 0

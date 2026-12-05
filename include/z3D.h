@@ -317,14 +317,14 @@ typedef void (*ActorShadowFunc)(struct Actor*, struct Lights*, struct PlayState*
 
 typedef struct PosRot {
     /* 0x00 */ Vec3f pos;
-    /* 0x0C */ int16_t rot[3];
+    /* 0x0C */ Vec3s rot;
 } PosRot; // size = 0x14
 
 // How an actor's model is placed (docs/actors.md); the N64 game's ActorShape. The layout from
 // +0x06 is from zeldaret/oot3d (CC0-1.0), commit 3a4fc4f9f997, include/z3Dactor.hpp; ActorShape_Init
 // compiles to the same bytes in both games.
 typedef struct ActorShape {
-    /* 0x00 */ int16_t rot[3]; // the model's rotation; the player's yaw follows world.rot's
+    /* 0x00 */ Vec3s rot; // the model's rotation; the player's yaw follows world.rot's
     /* 0x06 */ int16_t face;
     /* 0x08 */ float yOffset; // model y offset, in model space units
     /* 0x0C */ ActorShadowFunc shadowDraw;
@@ -384,7 +384,11 @@ typedef struct InitChainEntry {
 typedef void (*IChainHandler)(struct Actor* actor, InitChainEntry* chain);
 extern IChainHandler sIChainHandlers[]; // 0x006890A0
 
-// The start of every actor (docs/actors.md); the names are the N64 game's.
+typedef void (*ActorFunc)(struct Actor* actor, struct PlayState* play);
+
+// The start of every actor (docs/actors.md); the names are the N64 game's. Offsets from 0x96 to
+// 0xC0 and 0x140/0x144 are read from the OoT3D functions that compile to MM3D's bytes with them
+// (docs/oot3d_shared.md): 4 bytes later than OoT3D's from yawTowardsPlayer on.
 typedef struct Actor {
     /* 0x000 */ int16_t id; // 0 is the player
     /* 0x002 */ uint8_t category; // ACTORCAT_*
@@ -401,7 +405,12 @@ typedef struct Actor {
     /* 0x070 */ float speed;
     /* 0x074 */ float gravity;
     /* 0x078 */ float terminalVelocity;
-    /* 0x07C */ char unk_07C[0x44];
+    /* 0x07C */ char unk_07C[0x1A];
+    /* 0x096 */ int16_t yawTowardsPlayer;
+    /* 0x098 */ char unk_098[0x4];
+    /* 0x09C */ float xzDistToPlayer; // set by Actor_UpdateAll before the update
+    /* 0x0A0 */ float playerHeightRel; // the player's height above this actor, likewise
+    /* 0x0A4 */ CollisionCheckInfo colChkInfo;
     /* 0x0C0 */ ActorShape shape;
     /* 0x0F0 */ char unk_0F0[0x1C];
     /* 0x10C */ Vec3f prevPos; // world.pos before this frame's update
@@ -409,7 +418,10 @@ typedef struct Actor {
     /* 0x11A */ uint16_t textId; // the message a check or a talk opens
     /* 0x11C */ char unk_11C[0x18];
     /* 0x134 */ struct Actor* next; // in its category's list
-} Actor; // size = 0x138 (at least)
+    /* 0x138 */ char unk_138[0x8];
+    /* 0x140 */ ActorFunc update; // Actor_Kill clears update and draw
+    /* 0x144 */ ActorFunc draw;
+} Actor; // size = 0x148 (at least)
 
 // One actor category's list (docs/actors.md).
 typedef struct ActorListEntry {
@@ -496,10 +508,22 @@ typedef struct AnimPlayerList {
 // player at the model's +0x98, r1 the method: AnimPlayer_Update for an AnimPlayer), from its start.
 #define MODEL_UPDATE_MATERIAL_CALL 0x58
 
+// The current scene's flags (docs/oot3d_shared.md "Scene flags"); the N64 game's ActorContextSceneFlags, as
+// far as the Flags_* functions show it.
+typedef struct ActorContextSceneFlags {
+    /* 0x00 */ uint32_t unk_00[4]; // the N64 game's switch flags; not seen yet
+    /* 0x10 */ uint32_t chest;
+    /* 0x14 */ uint32_t clearedRoom;
+    /* 0x18 */ uint32_t clearedRoomTemp;
+} ActorContextSceneFlags; // size = 0x1C
+
 typedef struct ActorContext {
-    /* 0x00 */ char unk_00[0x10];
-    /* 0x10 */ ActorListEntry actorLists[ACTORCAT_COUNT];
-} ActorContext; // size = 0xA0 (at least)
+    /* 0x000 */ char unk_000[0x10];
+    /* 0x010 */ ActorListEntry actorLists[ACTORCAT_COUNT];
+    /* 0x0A0 */ char unk_0A0[0x1A4];
+    /* 0x244 */ ActorContextSceneFlags sceneFlags;
+    /* 0x260 */ char unk_260[0x10];
+} ActorContext; // size = 0x270
 
 // A point seen from another (OLib_Vec3fDiffToVecGeo): pitch is the elevation, so positive is above.
 typedef struct VecGeo {
@@ -624,7 +648,7 @@ typedef struct PlayState {
     /* 0x0A78 */ int16_t activeCamera; // the index of the camera the view follows
     /* 0x0A7A */ char unk_0A7A[0x1636];
     /* 0x20B0 */ ActorContext actorCtx;
-    /* 0x2150 */ char unk_2150[0x2D8];
+    /* 0x2320 */ char unk_2320[0x108];
     /* 0x2428 */ CutsceneContext csCtx;
     /* 0x2690 */ char unk_2690[0x155C];
     /* 0x3BEC */ SaveWriter saveWriter; // a statue's save (docs/save.md)
