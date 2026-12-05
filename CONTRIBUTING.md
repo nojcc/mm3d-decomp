@@ -1,206 +1,216 @@
 # Contributing to mm3d-decomp
 
-This project reverse engineers *The Legend of Zelda: Majora's Mask 3D* (Nintendo
-3DS, 2015, Grezzo / Nintendo). The goal is to recover the game's functions,
-structures and file formats from the retail executable, with every name backed
+This is a **matching decompilation** of *The Legend of Zelda: Majora's Mask 3D* (Nintendo
+3DS, 2015, Grezzo / Nintendo): C that ARM's compiler, with Grezzo's settings, turns back into
+the exact bytes of the retail USA 1.1 executable. A function counts as decompiled only when it
+does. Alongside the C, the project names the game's functions and structures, each name backed
 by evidence.
 
-> Contributions are welcome. This guide covers setup and the workflow for
-> taking one function from an address to a confirmed, documented name. Small,
-> self-contained functions make good first contributions (see §4). Open an
-> issue to coordinate on something larger or to ask a question. By submitting
-> a contribution you dedicate it to the public domain under the project's
-> [CC0 1.0](./LICENSE) terms.
+> Contributions are welcome: matched functions, names, structures, docs and tools. Small
+> functions make good first contributions (§4). Open an issue to coordinate on something
+> larger or to ask a question. By submitting a contribution you dedicate it to the public
+> domain under the project's [CC0 1.0](./LICENSE) terms.
 
 ---
 
 ## 1. How the project works
 
-Read this section first.
-
-MM3D's executable is stripped: no symbols, no RTTI names, no debug tables. The
-project recovers names from three kinds of evidence, strongest first.
-
-- **The binary's own strings.** About 280 assert strings name the original
-  source file and line (`z_player.cpp(28254)`). A function whose body loads one
-  of those strings belongs to that file. This is the anchor for placing code in
-  modules.
-- **Structural alignment.** The engine descends from *Majora's Mask* on the N64,
-  which [zeldaret/mm](https://github.com/zeldaret/mm) has decompiled. A 3DS
-  function that matches an N64 function's calls, constants and control flow
-  point for point can take its name. One resemblance is not enough.
-- **Live behavior.** Writing a field in the running game and watching the
-  result confirms what it is. A name confirmed this way says so in its doc.
-
-A name with none of this evidence stays a placeholder (`FUN_00204430`,
-`unk_68`). A wrong name costs more than a missing one.
+- **The build** (`compile.py`) compiles every file in `src/` with armcc 5.04 build 82
+  ([`docs/compiler.md`](./docs/compiler.md)), puts each C function back at its address in your
+  own copy of the game's `code.bin`, and checks the md5 of the result. If a C function is not
+  byte-identical to the original, the md5 fails. Nothing from the game is in the repository:
+  every byte that is not C comes from your copy at build time.
+- **Progress** is measured by [objdiff](https://github.com/encounter/objdiff): the share of the
+  game's code, in bytes, that is matched C. You regenerate the report (`tools/progress.sh`)
+  and commit it with your C; CI checks it against the source tree, and the
+  [project site](https://nojcc.github.io/mm3d-decomp/) and README badge are built from it.
+- **The engine is shared.** MM3D descends from the N64 *Majora's Mask*
+  ([zeldaret/mm](https://github.com/zeldaret/mm)) and shares its engine with *Ocarina of Time 3D*
+  ([zeldaret/oot3d](https://github.com/zeldaret/oot3d)). Both are decompiled, under CC0. A
+  function they have in C is often the same code here, sometimes over a different struct
+  layout. Most matches so far started that way ([`docs/oot3d_shared.md`](./docs/oot3d_shared.md)).
+- **Names** follow the zeldaret projects. Where a name comes from, and the conventions for
+  files, headers and symbols, are in [`docs/STYLE.md`](./docs/STYLE.md).
 
 ---
 
 ## 2. One-time setup
 
-Follow [README → Setup](./README.md#setup). In short: supply your own legally
-dumped and decrypted USA copy, extract `.code` with `tools/extract_code.py`,
-import it into Ghidra at base `0x00100000`, then decompile by address with
-`tools/DumpDecomp.py`.
+You need Docker, Python 3 and git, and your own legally dumped and decrypted copy of the game
+(USA, version 1.1 / "Rev 1"; a GodMode9 decrypted `.3ds`, or a decrypted `.cia`).
 
-Disassemble the unpatched USA 1.1 executable (see [README → Build](./README.md#build)).
-Addresses from 1.0, or from Project Restoration's 1.0-layout output, do not line up; convert
-them with `python3 tools/version_map.py <address>`.
+```bash
+# 1. Extract the executable into orig/us/ (gitignored). It checks the hashes
+#    and says which version you have.
+python3 tools/extract_code.py "<your USA 1.1 dump>.3ds" orig/us
+
+# 2. Fetch the compiler into tools_cache/ (gitignored), from the community's
+#    public compiler archive.
+sh tools/setup_toolchain.sh
+
+# 3. Build and check. The first run builds the Docker image (mm3d-build).
+python3 compile.py
+```
+
+The last line should print `build/us/code.bin: OK`. Builds run in Docker on every platform;
+`compile.py` starts the container itself when it is not already inside one.
+
+For reading code, Ghidra 12 with `tools/ghidra/analyze.sh v11` gives you a project with the
+function list ([README → Setup](./README.md#setup)). To view a matched function next to the
+original instruction by instruction, install [objdiff](https://github.com/encounter/objdiff) and
+open the repository folder after `python3 compile.py --setup`.
 
 ---
 
 ## 3. Repository layout
 
-You will use these paths often:
-
 | Path | What it is |
 |---|---|
-| `include/z3D.h` | structures, globals and constants of USA 1.1, with offsets in `/* 0x.. */` comments |
-| `symbols/functions.csv` | named functions, `vaddr,name`, sorted by address |
-| `docs/<subsystem>.md` | findings per subsystem, with the evidence for each name |
-| `docs/formats/` | RomFS file formats |
-| `docs/code_layout.md` | how the functions of the 1.0 image map onto the 104 source files (to be regenerated for 1.1) |
-| `docs/re-frontier.md` | the ordered list of RE steps, with status, evidence and gaps |
-| `tools/` | extraction, Ghidra scripts and attribution |
-| `build/decomp/` | raw decompiler output, regenerated locally (gitignored) |
+| `src/game/*.cpp` | the matched C, one file per original source file ([`src/README.md`](./src/README.md)) |
+| `include/` | `z3D.h` (structures), `functions.h`, `variables.h`, `types.h`, `macros.h` |
+| `symbols/functions.csv`, `symbols/data.csv` | names of functions and globals, `vaddr,name` |
+| `config/us/functions.csv` | every function's address and size (generated, [`docs/function_table.md`](./docs/function_table.md)) |
+| `progress/report.json` | the committed progress report |
+| `docs/` | evidence for names and layouts, per subsystem; build docs (`compiler.md`, `versions.md`) |
+| `tools/` | the build's helpers, checks, Ghidra scripts and the site builder |
+| `tests/` | the test suite CI runs |
+| `orig/`, `build/`, `tools_cache/` | your game files, build output and the compiler (all gitignored) |
 
 ---
 
-## 4. The per-function workflow
+## 4. Matching a function
 
-### Step 0. Pick a target
+### Step 1. Pick a target
 
-Good first targets:
+- **A function zeldaret already has.** Find its counterpart in zeldaret/oot3d or zeldaret/mm
+  (same calls, constants and control flow) and start from their C. Many compile unchanged;
+  others need only MM3D's struct offsets in `include/z3D.h`.
+- **A small function** near one that is already matched, or a callee of one. The
+  [functions page](https://nojcc.github.io/mm3d-decomp/functions.html) lists every function
+  with its size and status.
 
-- A function placed in a module (`docs/code_layout.md`) that has no name yet.
-- A callee of an already-named function, where the caller's N64 counterpart
-  tells you what to expect. `docs/player_port.md` lists several.
-- An open gap in `docs/re-frontier.md`.
+### Step 2. Write it
 
-### Step 1. Decompile it
+- Put it in the right `src/game/` file (create it if needed, as [`src/README.md`](./src/README.md)
+  says), under the name in `symbols/functions.csv`. Name it there first if it has no name yet,
+  or write it as `FUN_<address>`.
+- Add the prototype to `include/functions.h`, and any structure fields it reads to
+  `include/z3D.h` with their offsets.
+- If the C comes from zeldaret, add the credit comment ([`docs/STYLE.md`](./docs/STYLE.md)).
+
+### Step 3. Match it
 
 ```bash
-MM3D_DECOMP_OUT=$PWD/build/decomp DECOMP_TARGETS=0x0022a4c8 \
-  analyzeHeadless build/ghidra-mm3d mm3d -process -noanalysis \
-    -scriptPath tools -postScript DumpDecomp.py
+python3 compile.py
 ```
 
-If Ghidra did not split the function out, `tools/FindPlayerUpdate.py` can
-force-create it at the address of its `STMFD` prologue.
+It stops with the function's name if the C does not fit its slot, and on an md5 mismatch it
+lists each function that differs, with the first differing word. For an instruction-level diff,
+run `python3 compile.py --setup` and open the project in objdiff.
 
-### Step 2. Align it
+What armcc 5.04 does differently from what you might expect:
 
-Find the N64 function it corresponds to in zeldaret/mm. Compare calls,
-constants, struct offsets and control flow. Write down each point that lines up.
-`docs/player_port.md` ("Role pinned") shows the level of evidence expected.
-
-### Step 3. Confirm it
-
-Where you can, confirm the function or field in the running game. Record what
-you did and what you saw.
+- A plain `int` bit-field is unsigned; write `int32_t` (or `s32`) for a signed one.
+- `memset(p, 0, n)` becomes a call to `__aeabi_memclr`.
+- `sqrtf` is an intrinsic: `functions.h` maps it to `__sqrtf`.
+- A `static` function that is only called from one place is usually inlined, and then emits no
+  code of its own. Use this for helpers the original inlined (`sys_math3d.cpp` does).
+- Anonymous structs and unions need `#pragma anon_unions`.
 
 ### Step 4. Record it
 
 In the same commit:
 
-- Add the name to `symbols/functions.csv`, keeping the file sorted by address.
-- Add or correct the structures and fields you learned in `include/z3D.h`.
-- Write the evidence in the subsystem's doc under `docs/`.
-- Update the matching step in `docs/re-frontier.md` if there is one.
-
-### Matching a function in C
-
-Once a function is understood, write it in C under `src/` so it compiles to the
-original bytes. [`src/README.md`](./src/README.md) has the rules for a matched file.
-
-1. Copy your `code.bin` and `exheader.bin` to `orig/us/` (gitignored), and fetch the
-   compiler once: `sh tools/setup_toolchain.sh`.
-2. Write the function in the right `src/` file, named as in `symbols/functions.csv`
-   (or `FUN_<address>`).
-3. `python3 compile.py` compiles everything with armcc 5.04 b82, puts each C function
-   at its original address and checks the md5. A mismatch means the C is not there yet.
-4. `tools/progress.sh` regenerates `objdiff.json` and `progress/report.json`; commit
-   the report with the C. objdiff (`compile.py --setup`, then open the project) shows a
-   per-instruction diff while you work.
+- the C, and any header and `symbols/` changes;
+- the evidence: for C from zeldaret, a row in [`docs/oot3d_shared.md`](./docs/oot3d_shared.md)
+  (address, and what the match shows, such as a struct offset); otherwise the subsystem's
+  doc under `docs/`;
+- the regenerated report: `tools/progress.sh`, then commit `progress/report.json` and
+  `objdiff.json`.
 
 ---
 
-## 5. Rules
+## 5. Naming without matching
 
-1. **Evidence before names.** Every name in `symbols/functions.csv` and
-   `include/z3D.h` must be backed by a doc that says how it was found. Do not
-   name anything on a guess. Use `FUN_<addr>`, `DAT_<addr>` or `unk_<offset>`
-   until you have the evidence.
+A function can be named before anyone writes it in C, if the evidence holds:
 
-2. **No game data.** Never commit the ROM, `.code`, RomFS files, extracted
-   assets, screenshots of copyrighted content, or Nintendo SDK material.
-   `.gitignore` covers the usual paths; check `git status` before you commit.
+1. **Find it.** Decompile it in Ghidra, by address:
 
-3. **Regenerate, don't type.** Counts and percentages in the docs come from
-   the tools. Rerun them instead of editing the numbers by hand.
+   ```bash
+   MM3D_DECOMP_OUT=$PWD/build/decomp DECOMP_TARGETS=0x0022a4c8 \
+     analyzeHeadless build/ghidra-v11 mm3d_v11 -process code.bin -noanalysis \
+       -scriptPath tools -postScript DumpDecomp.py
+   ```
 
-4. **Say what is not known.** A doc that states its gaps ("read, not run";
-   "only seen in South Clock Town") is worth more than one that sounds
-   complete. Mark partial findings as partial.
-
-5. **One focused change per commit.** Start the commit subject with a short
-   scope, for example `docs(player): Player_Init's handler table` or
-   `fix(symbols): ...`. Keep unrelated fixes out.
+2. **Align it** with its N64 counterpart in zeldaret/mm: calls, constants, struct offsets and
+   control flow, point for point. [`docs/player_port.md`](./docs/player_port.md) ("Role pinned")
+   shows the level of evidence expected. The game's assert strings, which name source files,
+   place a function in its file ([`docs/source_file_attribution.md`](./docs/source_file_attribution.md)).
+3. **Confirm it** in the running game where you can, and record what you did and saw.
+4. **Record it:** the name in `symbols/functions.csv` (sorted by address), fields in
+   `include/z3D.h`, the evidence in the subsystem's doc, and the step in
+   [`docs/re-frontier.md`](./docs/re-frontier.md) if there is one.
 
 ---
 
-## 6. Submitting work
+## 6. Rules
 
-### Fork and pull request
+1. **Evidence before names.** Every name must be backed by a doc that says how it was found.
+   Until then, use `FUN_<address>`, `DAT_<address>` or `unk_<offset>`. A wrong name costs more
+   than a missing one.
+2. **No game data.** Never commit the game, `code.bin`, the exheader, RomFS files, extracted
+   assets, the compiler, or build output. `.gitignore` covers the usual paths; check
+   `git status` before you commit.
+3. **Regenerate, don't type.** The progress report, `objdiff.json` and the function table come
+   from the tools. Rerun them instead of editing them.
+4. **Say what is not known.** Mark partial findings as partial ("read, not run").
+5. **One focused change per commit**, with a short subject that says what changed, for example
+   `Match 13 functions from the N64 sys_math3d.c`.
 
-Work in a branch on your fork, then open a pull request against `main`. Review
-and merge happen on the pull request, and your commits keep your authorship.
+---
 
-These make a PR easier to merge:
+## 7. Submitting work
 
-- **One focused change per PR.** A named function, a structure, a file format
-  or a single new tool. Smaller PRs get reviewed and merged sooner.
-- **Open an issue first for tooling changes.** Discuss new scripts and workflow
-  changes in an issue before you write them.
-- **Ask when unsure.** If you do not know whether something is worth doing,
-  open an issue before you spend time on it.
+Work in a branch on your fork, then open a pull request against `main`.
 
-Names and documentation fixes need no issue. Open the PR directly.
+- **One focused change per PR:** a few matched functions, a structure, a file format, or one
+  tool. Smaller PRs are reviewed and merged sooner.
+- **Open an issue first** for new tools or workflow changes.
+- Names and doc fixes need no issue.
 
 ### Checks
 
-CI (`.github/workflows/pr.yml`) never builds the game. It runs, and you can run first:
+CI (`.github/workflows/pr.yml`) never builds the game. It runs these, and you can run them first:
 
 ```bash
 python3 -m pytest tests/ -q
-bash tools/checks/ci_no_game_data.sh $(git ls-files)
+sh tools/checks/ci_no_game_data.sh          # the files changed since origin/main
 python3 tools/checks/report_lint.py
 python3 tools/checks/text_coverage.py
-python3 compile.py --objects
+python3 compile.py --objects                # compile src/ and check its names (no game needed)
+python3 tools/site/build.py                 # the project site and badge, into build/site/
 ```
 
 The leak guard rejects game data, the compiler, build output and any binary file.
-`report_lint.py` re-derives the report's headline from its own detail;
-`text_coverage.py` checks that the function table covers `.text`, that the report
-counts every function once, and that each matched function is defined in its source
-file. Locally, `python3 tools/checks/no_game_bytes.py` also checks that no committed
-file holds bytes from your `code.bin`.
+`report_lint.py` checks the report's headline against its own detail; `text_coverage.py` checks
+that the function table covers all of `.text`, that the report counts every function once, and
+that each matched function is defined in its source file. Locally,
+`python3 tools/checks/no_game_bytes.py` also checks that no committed file holds bytes from your
+`code.bin`.
 
 ---
 
-## 7. Quick reference
+## 8. Quick reference
 
 | Task | Command |
 |---|---|
-| Extract `.code` from a dump | `python3 tools/extract_code.py <dump>.3ds scratch/mm3d.code` |
-| Decompile a function | `DECOMP_TARGETS=0x... analyzeHeadless ... -postScript DumpDecomp.py` |
-| Force-create a missed function | `analyzeHeadless ... -postScript FindPlayerUpdate.py` |
-| Re-derive source-file attribution | `python3 tools/run_source_attribution.py` |
-| Look up a named function | `grep -i <name> symbols/functions.csv` |
+| Extract the executable | `python3 tools/extract_code.py <dump>.3ds orig/us` |
+| Fetch the compiler | `sh tools/setup_toolchain.sh` |
 | Build and check the md5 | `python3 compile.py` |
+| Set up objdiff | `python3 compile.py --setup` |
 | Regenerate the progress report | `tools/progress.sh` |
+| Look up a name | `grep -i <name> symbols/functions.csv` |
 | Convert a 1.0 address to 1.1 | `python3 tools/version_map.py <address>` |
+| Shell in the build image | `tools/docker-build.sh` |
 
-Start by naming one small function end to end. It covers the whole loop in an
-afternoon.
+Start with one small function end to end; it covers the whole loop.
