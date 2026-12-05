@@ -122,6 +122,9 @@ s32 Math_StepToF(f32* pValue, f32 target, f32 step);                            
 struct Actor* Item_DropCollectible(struct PlayState* play, Vec3f* spawnPos, u32 params); // 0x238174
 s32 func_800A8150(s32 index);                                                            // 0x418D08
 s32 Actor_HasParent(struct Actor* actor, struct PlayState* play);                        // 0x389A78
+s32 SkelAnime_Update(SkelAnime* skelAnime);                                              // 0x4E7918
+s32 Player_GetMask(struct PlayState* play);                                              // 0x24B230
+s32 Math_ScaledStepToS(s16* pValue, s16 target, s16 step);                               // 0x22E13C
 s32 Actor_TextboxIsClosing(struct Actor* actor, struct PlayState* play);                 // 0x41A454
 void Message_StartTextbox(struct PlayState* play, u16 textId, struct Actor* actor);      // 0x21B8EC
 void EffectSs_Spawn(struct PlayState* play, s32 type, s32 priority, void* initParams);   // 0x22166C

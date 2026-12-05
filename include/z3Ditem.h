@@ -3,6 +3,7 @@
 #define MM3D_Z3DITEM_H
 
 #include "types.h"
+#include "z3Dactor.h"
 
 // Item buttons, in this order in both arrays (docs/items.md).
 #define EQUIP_BUTTON_B 0
@@ -96,5 +97,13 @@ typedef enum Item00Type {
 
     /* 0xFF */ ITEM00_NO_DROP = -1
 } Item00Type;
+
+// A collectible on the ground (rupee, heart, ...); the N64 game's EnItem00, as far as the functions
+// here read it. unk1A4 is 0xC0 bytes later than the N64 game's (ObjMure3's func_8098F680).
+typedef struct EnItem00 {
+    /* 0x000 */ Actor actor;
+    /* 0x1F8 */ char unk_1F8[0x6C];
+    /* 0x264 */ s8 unk1A4; // the N64 game's name, after its offset there
+} EnItem00;                // size = 0x268 (at least)
 
 #endif
