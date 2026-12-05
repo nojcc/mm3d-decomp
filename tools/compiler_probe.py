@@ -13,10 +13,12 @@ Usage:
   python3 tools/compiler_probe.py [--flags "..."] [--builds 4.1/b894,...] \\
       [--include DIR ...] SOURCE [SOURCE ...]
 """
+
 import argparse
 import collections
 import csv
 import os
+import shutil
 import struct
 import subprocess
 import sys
@@ -28,9 +30,11 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = 0x100000
 # OoT3D's flags (zeldaret/oot3d CMakeLists.txt), less --multibyte-chars --locale=japanese,
 # which wibo cannot set up and which only affect how string literals are read.
-OOT3D_FLAGS = ("--apcs=//interwork --cpu=MPCore --fpmode=fast --vfe --no_rtti --no_rtti_data "
-               "--cpp --arm --force_new_nothrow --signed_chars "
-               "--data-reorder --split_sections --forceinline -O3 -Otime")
+OOT3D_FLAGS = (
+    "--apcs=//interwork --cpu=MPCore --fpmode=fast --vfe --no_rtti --no_rtti_data "
+    "--cpp --arm --force_new_nothrow --signed_chars "
+    "--data-reorder --split_sections --forceinline -O3 -Otime"
+)
 
 
 def builds():
@@ -63,11 +67,13 @@ def functions(obj_path):
 
 
 def load_game():
-    code = open(os.path.join(REPO, "scratch", "v11", "code.bin"), "rb").read()
+    with open(os.path.join(REPO, "orig", "us", "code.bin"), "rb") as f:
+        code = f.read()
     entries = []
-    with open(os.path.join(REPO, "build", "decomp", "v11_functions.csv")) as f:
+    with open(os.path.join(REPO, "config", "us", "functions.csv")) as f:
         for row in csv.DictReader(f):
-            entries.append(int(row["entry"], 16))
+            if row["kind"] == "func":
+                entries.append(int(row["address"], 16))
     return code, entries
 
 
@@ -83,7 +89,7 @@ def match_at(code, addr, body, masked, thumb):
     if o < 0 or o + len(body) > len(code):
         return False
     if thumb:
-        return code[o:o + len(body)] == body  # Thumb probes: compare whole (rare)
+        return code[o : o + len(body)] == body  # Thumb probes: compare whole (rare)
     n = len(body) // 4
     for i in range(n):
         a = struct.unpack_from("<I", body, i * 4)[0]
@@ -99,7 +105,7 @@ def match_at(code, addr, body, masked, thumb):
 
 
 def compile_all(sources, build_list, flags, includes, outdir):
-    """Compile every source with every build in one container run."""
+    """Compile every source with every build in one container run (or here, in the image)."""
     os.makedirs(os.path.join(REPO, outdir), exist_ok=True)
     inc = " ".join("-I%s" % i for i in includes)
     script = []
@@ -107,14 +113,32 @@ def compile_all(sources, build_list, flags, includes, outdir):
         tag = b.replace("/", "_")
         for src in sources:
             obj = "%s/%s__%s.o" % (outdir, tag, os.path.splitext(os.path.basename(src))[0])
-            script.append("wibo tools_cache/armcc/%s/bin/armcc.exe -c %s %s %s -o %s >%s.log 2>&1 || echo FAIL %s %s"
-                          % (b, flags, inc, src, obj, obj, b, src))
+            script.append(
+                "wibo tools_cache/armcc/%s/bin/armcc.exe -c %s %s %s -o %s >%s.log 2>&1 || echo FAIL %s %s"
+                % (b, flags, inc, src, obj, obj, b, src)
+            )
     # one script file: the command line would be too long for many builds and sources
     script_path = os.path.join(REPO, outdir, "compile.sh")
     with open(script_path, "w") as f:
         f.write("\n".join(script) + "\n")
-    cmd = ["docker", "run", "--rm", "--platform", "linux/amd64", "-v", "%s:/src" % REPO, "-w", "/src",
-           "mm3d-build", "sh", os.path.relpath(script_path, REPO)]
+    if shutil.which("wibo"):  # already in the build image
+        r = subprocess.run(["sh", script_path], cwd=REPO, capture_output=True, text=True)
+        sys.stderr.write(r.stdout + r.stderr)
+        return
+    cmd = [
+        "docker",
+        "run",
+        "--rm",
+        "--platform",
+        "linux/amd64",
+        "-v",
+        "%s:/src" % REPO,
+        "-w",
+        "/src",
+        "mm3d-build",
+        "sh",
+        os.path.relpath(script_path, REPO),
+    ]
     r = subprocess.run(cmd, capture_output=True, text=True)
     sys.stderr.write(r.stdout + r.stderr)
 
@@ -128,8 +152,9 @@ def main():
     ap.add_argument("--out", default="build/probe")
     ap.add_argument("--no-compile", action="store_true")
     ap.add_argument("--min-size", type=int, default=12, help="ignore functions smaller than this")
-    ap.add_argument("--list", action="store_true",
-                    help="list every match: function, size, and every entry whose bytes it equals")
+    ap.add_argument(
+        "--list", action="store_true", help="list every match: function, size, and every entry whose bytes it equals"
+    )
     args = ap.parse_args()
 
     blist = args.builds.split(",") if args.builds else builds()
@@ -166,7 +191,7 @@ def main():
     print("builds: %s" % ", ".join(blist))
     print("functions found in MM3D with some build: %d of %d compiled" % (len(rows), len(found)))
     score = collections.Counter()
-    for n, d in rows:
+    for _n, d in rows:
         for b in blist:
             if d.get(b) is not None:
                 score[b] += 1
