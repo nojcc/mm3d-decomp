@@ -69,12 +69,17 @@ difference `Actor_UpdateAll` stores at +0xA0 (docs/actors.md).
 | `Flags_SetClear` | `0x500208` | `clearedRoom` |
 | `Flags_GetClearTemp` | `0x503AB4` | `clearedRoomTemp` (+0x230C) |
 | `Flags_SetClearTemp` | `0x4EFDA4` | `clearedRoomTemp` |
+| `Flags_GetSwitch` | `0x176A68` | `switches` (+0x22F4, four words) |
+| `Flags_SetSwitch` | `0x494D2C` | `switches` |
+| `Flags_UnsetSwitch` | `0x4B13B8` | `switches` |
+| `Flags_GetCollectible` | `0x23C7E8` | `collectible` (+0x2310, four words) |
+| `Flags_SetCollectible` | `0x4C6EB8` | `collectible` |
 
 Which word is which follows from the "All" pair: only the chest flags have
 `Flags_GetAllTreasure`/`Flags_SetAllTreasure`, and MM3D has them at `0x5001F0`/`0x5001FC` on
 +0x2304, next to `Flags_SetClear`. The N64 order (`chest`, `clearedRoom`, `clearedRoomTemp`) then
-gives the other two. The four words before `chest` are the N64 game's switch flags by position;
-no function here reads them yet. No `Flags_UnsetClear` or `Flags_UnsetClearTemp` was found;
+gives the other two. The four words before `chest` are the switch flags and the four after `clearedRoomTemp` the
+collectible flags, as in the N64 game. No `Flags_UnsetClear` or `Flags_UnsetClearTemp` was found;
 armlink drops functions nothing references, which would explain it.
 
 Read, not run: none of these names was checked in the running game.

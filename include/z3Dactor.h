@@ -217,19 +217,21 @@ struct AnimPlayerList {
 
 // The current scene's flags (docs/oot3d_shared.md "Scene flags"); the N64 game's ActorContextSceneFlags, as
 // far as the Flags_* functions show it.
+#define SWITCH_FLAG_NONE -1
+
 typedef struct ActorContextSceneFlags {
-    /* 0x00 */ uint32_t unk_00[4]; // the N64 game's switch flags; not seen yet
+    /* 0x00 */ uint32_t switches[4];
     /* 0x10 */ uint32_t chest;
     /* 0x14 */ uint32_t clearedRoom;
     /* 0x18 */ uint32_t clearedRoomTemp;
-} ActorContextSceneFlags; // size = 0x1C
+    /* 0x1C */ uint32_t collectible[4];
+} ActorContextSceneFlags; // size = 0x2C
 
 typedef struct ActorContext {
     /* 0x000 */ char unk_000[0x10];
     /* 0x010 */ ActorListEntry actorLists[ACTORCAT_COUNT];
     /* 0x0A0 */ char unk_0A0[0x1A4];
     /* 0x244 */ ActorContextSceneFlags sceneFlags;
-    /* 0x260 */ char unk_260[0x10];
 } ActorContext; // size = 0x270
 
 #endif
