@@ -13,6 +13,10 @@ the game never names the file, use the N64 game's or OoT3D's name for the same c
 (`z_lib.cpp`, `z_collision_check.cpp`). Where neither does, use a placeholder named after
 the code (`anim_player.cpp`) and say so in the file's header comment.
 
+An actor's file and its own header go in `src/game/actors/<Name>/`, as OoT3D places them
+(`src/game/actors/En_Maruta/z_en_maruta.cpp` and `.h`). The header holds the actor's struct,
+as far as the functions in the file read it. N64 C's `this` is `self` in C++, as in OoT3D.
+
 ## Rules
 
 - Wrap free functions in `extern "C" { }`: the build finds their address by their
