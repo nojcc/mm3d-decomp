@@ -1,9 +1,10 @@
 /* armcc 5.04 b82 matched TU. */
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/code/z_effect_soft_sprite_old_init.c.
- * Function bodies unchanged; the parameter structs and effect types are in include/z3Deffect.h.
- * Not here yet: EffectSsBlast_SpawnWhiteCustomScale (0x451B10) and EffectSsBlast_SpawnWhiteShockwave
- * (0x23C450), whose colors are function-local static data, which the build does not place yet. */
+ * Function bodies unchanged (EffectSsEnFire_SpawnVec3f's sound id is MM3D's, include/z3Dsfx.h); the parameter structs
+ * and effect types are in include/z3Deffect.h. Not here yet: EffectSsBlast_SpawnWhiteCustomScale (0x451B10) and
+ * EffectSsBlast_SpawnWhiteShockwave (0x23C450), whose colors are function-local static data, which the build does not
+ * place yet. */
 #include "global.h"
 
 extern "C" {
@@ -166,5 +167,23 @@ void EffectSsIceBlock_Spawn(PlayState* play, Vec3f* pos, Vec3f* velocity, Vec3f*
     initParams.scale = scale;
 
     EffectSs_Spawn(play, EFFECT_EN_ICE_BLOCK, 128, &initParams);
+}
+
+void EffectSsEnFire_SpawnVec3f(PlayState* play, Actor* actor, Vec3f* pos, s16 scale, s16 params, s16 flags,
+                               s16 bodyPart) {
+    EffectSsEnFireInitParams initParams;
+
+    Math_Vec3f_Copy(&initParams.pos, pos);
+    initParams.actor = actor;
+    initParams.scale = scale;
+    initParams.params = params;
+    initParams.flags = flags;
+    initParams.bodyPart = bodyPart;
+
+    if (actor != NULL) {
+        Actor_PlaySfx(actor, NA_SE_EV_FLAME_IGNITION);
+    }
+
+    EffectSs_Spawn(play, EFFECT_SS_EN_FIRE, 128, &initParams);
 }
 }

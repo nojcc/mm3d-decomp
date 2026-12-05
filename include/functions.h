@@ -96,11 +96,21 @@ s32 BgCheck_CheckCeilingImpl(CollisionContext* colCtx, u16 xpFlags, f32* outY, V
 s32 BgCheck_CheckLineAgainstSSList(StaticLineTest* arg0);                                 // 0x1D2A84
 s32 BgCheck_SphVsFirstPolyImpl(CollisionContext* colCtx, u16 xpFlags, CollisionPoly** outPoly, s32* outBgId,
                                Vec3f* center, f32 radius, struct Actor* actor, u16 bciFlags); // 0x22CA20
-void EffectSs_Spawn(struct PlayState* play, s32 type, s32 priority, void* initParams);        // 0x22166C
-s16 Math_Atan2S_XY(f32 x, f32 y);      // 0x1BEEE0, runs on into Math_Atan2S
-VecSph OLib_Vec3fToVecSph(Vec3f* vec); // 0x1C84DC
-f32 Rand_ZeroOne(void);                // 0x20A6E8
-f32 Rand_CenteredFloat(f32 scale);     // 0x22CDE0
+void Actor_PlaySfx(struct Actor* actor, u32 sfxId); // 0x226000: MM3D's sound ids are wider than the N64 game's u16
+void Animation_ChangeImpl(SkelAnime* skelAnime, struct AnimationHeader* animation, f32 playSpeed, f32 startFrame,
+                          f32 endFrame, u8 mode, f32 morphFrames, s8 taper);           // 0x48E850
+void Actor_WorldToActorCoords(struct Actor* actor, Vec3f* offset, Vec3f* point);       // 0x514CFC
+void Actor_MoveWithGravity(struct Actor* actor);                                       // 0x212988
+void EffectSs_Spawn(struct PlayState* play, s32 type, s32 priority, void* initParams); // 0x22166C
+s16 Math_Atan2S_XY(f32 x, f32 y);                                            // 0x1BEEE0, runs on into Math_Atan2S
+VecSph OLib_Vec3fToVecSph(Vec3f* vec);                                       // 0x1C84DC
+f32 Rand_ZeroOne(void);                                                      // 0x20A6E8
+f32 Rand_CenteredFloat(f32 scale);                                           // 0x22CDE0
+s32 DynaPoly_IsBgIdBgActor(s32 bgId);                                        // 0x1F1068
+struct DynaPolyActor* DynaPoly_GetActor(CollisionContext* colCtx, s32 bgId); // 0x222284
+void DynaPolyActor_SetActorOnTop(struct DynaPolyActor* dynaActor);           // 0x1F066C
+void DynaPolyActor_SetSwitchPressed(struct DynaPolyActor* dynaActor);        // 0x1F067C
+void DynaPolyActor_SetHeavySwitchPressed(struct DynaPolyActor* dynaActor);   // 0x1F0728
 
 // The C library. armcc compiles memset(p, 0, n) to a call of __aeabi_memclr (0x16E4E0) and
 // __sqrtf to one VSQRT (and __fabsf to one VABS); sqrtf, fabsf and bzero are the N64 game's names for them.
