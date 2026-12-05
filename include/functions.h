@@ -78,9 +78,10 @@ f32 Rand_ZeroOne(void);            // 0x20A6E8
 f32 Rand_CenteredFloat(f32 scale); // 0x22CDE0
 
 // The C library. armcc compiles memset(p, 0, n) to a call of __aeabi_memclr (0x16E4E0) and
-// __sqrtf to one VSQRT; sqrtf and bzero are the N64 game's names for them.
+// __sqrtf to one VSQRT (and __fabsf to one VABS); sqrtf, fabsf and bzero are the N64 game's names for them.
 void* memset(void* s, int c, size_t n);
 #define sqrtf __sqrtf
+#define fabsf __fabsf
 static inline void bzero(void* s, size_t n) {
     memset(s, 0, n);
 }

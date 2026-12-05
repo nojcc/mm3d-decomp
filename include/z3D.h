@@ -312,6 +312,12 @@ typedef struct Plane {
     /* 0xC */ float originDist;
 } Plane; // size = 0x10
 
+// From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64math.h.
+typedef struct InfiniteLine {
+    /* 0x00 */ Vec3f point;
+    /* 0x0C */ Vec3f dir;
+} InfiniteLine; // size = 0x18
+
 typedef struct TriNorm {
     /* 0x00 */ Vec3f vtx[3];
     /* 0x24 */ Plane plane;

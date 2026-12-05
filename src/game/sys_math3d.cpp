@@ -1,8 +1,8 @@
 /* armcc 5.04 b82 matched TU. */
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/code/sys_math3d.c.
- * Function bodies unchanged. Math3D_PointOnDirectedLine and Math3D_Plane are static here: MM3D
- * inlines them into their callers and has no copy of its own. */
+ * Function bodies unchanged; IS_ZERO's threshold is MM3D's (include/macros.h). Math3D_PointOnDirectedLine
+ * and Math3D_Plane are static here: MM3D inlines them into their callers and has no copy of its own. */
 #include "global.h"
 
 extern "C" {
@@ -103,6 +103,25 @@ void Math3D_Vec3f_Cross(Vec3f* a, Vec3f* b, Vec3f* ret) {
     ret->x = (a->y * b->z) - (a->z * b->y);
     ret->y = (a->z * b->x) - (a->x * b->z);
     ret->z = (a->x * b->y) - (a->y * b->x);
+}
+
+f32 Math3D_LineClosestToPoint(InfiniteLine* line, Vec3f* pos, Vec3f* closestPoint) {
+    f32 dirMagnitudeSq = Math3D_Vec3fMagnitudeSq(&line->dir);
+    f32 t;
+
+    if (IS_ZERO(dirMagnitudeSq)) {
+        Math_Vec3f_Copy(closestPoint, pos);
+        //! @bug Missing early return
+    }
+
+    t = (((pos->x - line->point.x) * line->dir.x) + ((pos->y - line->point.y) * line->dir.y) +
+         ((pos->z - line->point.z) * line->dir.z)) /
+        dirMagnitudeSq;
+    closestPoint->x = (line->dir.x * t) + line->point.x;
+    closestPoint->y = (line->dir.y * t) + line->point.y;
+    closestPoint->z = (line->dir.z * t) + line->point.z;
+
+    return t;
 }
 
 s32 Math3D_PointRelativeToCubeFaces(Vec3f* point, Vec3f* min, Vec3f* max) {

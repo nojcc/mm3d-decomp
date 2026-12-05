@@ -6,6 +6,9 @@
 #define SQ(x) ((x) * (x))
 #define ABS(x) ((x) >= 0 ? (x) : -(x))
 // From zeldaret/mm (CC0-1.0), include/macros.h.
+// zeldaret/mm's IS_ZERO, with MM3D's threshold: 0.0001f, where the N64 game has 0.008f
+// (Math3D_LineClosestToPoint's literal pool, docs/oot3d_shared.md).
+#define IS_ZERO(f) (fabsf(f) < 0.0001f)
 #define SQXYZ(vec) ((vec).x * (vec).x + (vec).y * (vec).y + (vec).z * (vec).z)
 
 #endif

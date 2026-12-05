@@ -132,9 +132,13 @@ These compile unchanged from zeldaret/mm's `src/code/sys_math3d.c` (`src/game/sy
 | `Math3D_Dist1D` | `0x3B0A78` | `Math3D_PointRelativeToCubeFaces` | `0x512808` |
 | `Math3D_Dist2DSq` | `0x435BFC` | `Math3D_PlaneF` | `0x32D754` |
 | `Math3D_Dist2D` | `0x2EA84C` | `Math3D_TriVsTriIntersect` | `0x502CB8` (648 bytes) |
-| `Math3D_Vec3fMagnitudeSq` | `0x464A20` | | |
+| `Math3D_Vec3fMagnitudeSq` | `0x464A20` | `Math3D_LineClosestToPoint` | `0x4E4E3C` |
 
 `Math3D_PointOnDirectedLine` and `Math3D_Plane` are `static` in the file: MM3D inlines them and
 has no copy of its own (`Math3D_PointOnDirectedLine`'s body is `Math_Vec3f_SumScaled`, `0x20CB54`,
 which is already matched from `z_lib.c`). `Math3D_TriVsTriIntersect` names its callee
-`Math3D_TriLineIntersect` (`0x1D3F5C`, not decompiled).
+`Math3D_TriLineIntersect` (`0x1D3F5C`, not decompiled). `Math3D_LineClosestToPoint` was found by
+`tools/near_match.py`, which compiled the whole file and compared it with every MM3D function: it
+also gives MM3D's `InfiniteLine` (the N64 layout). The body is unchanged, but MM3D's `IS_ZERO`
+is `fabsf(f) < 0.0001f` where the N64 game's is `< 0.008f`: the code is identical and only the
+constant in the literal pool differs.
