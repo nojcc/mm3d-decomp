@@ -143,7 +143,8 @@ tools/progress.sh
 ```
 
 - **What counts:** every function in `.text`, by its code size (without the literal
-  pool at its end), from [`config/us/functions.csv`](./config/us/functions.csv).
+  pool at its end), from [`config/us/functions.csv`](./config/us/functions.csv)
+  ([`docs/function_table.md`](./docs/function_table.md) says how it is made).
   Padding and data inside `.text` are left out.
 - **What is matched:** a function written in C that objdiff finds byte-identical to
   the original. The build (`compile.py`) also checks the whole image's md5, so a
