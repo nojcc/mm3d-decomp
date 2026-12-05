@@ -21,6 +21,9 @@ import struct
 import subprocess
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from elf import Elf  # noqa: E402
+
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = 0x100000
 # OoT3D's flags (zeldaret/oot3d CMakeLists.txt), less --multibyte-chars --locale=japanese,
@@ -39,54 +42,9 @@ def builds():
     return out
 
 
-# ---- a minimal ELF32 little-endian reader: sections, symbols, REL relocations
-class Elf:
-    def __init__(self, data):
-        self.d = data
-        (shoff,) = struct.unpack_from("<I", data, 0x20)
-        shentsize, shnum, shstrndx = struct.unpack_from("<HHH", data, 0x2E)
-        self.sh = []
-        for i in range(shnum):
-            name, typ, flags, addr, off, size, link, info, align, entsize = struct.unpack_from(
-                "<10I", data, shoff + i * shentsize)
-            self.sh.append(dict(name=name, type=typ, flags=flags, off=off, size=size, link=link,
-                                info=info, entsize=entsize))
-        strtab = self.sh[shstrndx]
-        for s in self.sh:
-            s["name"] = self._str(strtab, s["name"])
-
-    def _str(self, sec, off):
-        b = self.d[sec["off"] + off:]
-        return b[:b.index(b"\0")].decode("latin-1")
-
-    def data(self, i):
-        s = self.sh[i]
-        return self.d[s["off"]:s["off"] + s["size"]]
-
-    def symbols(self):
-        for s in self.sh:
-            if s["type"] == 2:  # SYMTAB
-                strs = self.sh[s["link"]]
-                for k in range(s["size"] // 16):
-                    name, value, size, info, other, shndx = struct.unpack_from("<IIIBBH", self.d, s["off"] + k * 16)
-                    yield dict(name=self._str(strs, name), value=value, size=size, type=info & 0xF,
-                               bind=info >> 4, shndx=shndx)
-
-    def reloc_offsets(self):
-        """section index -> set of offsets that carry a relocation."""
-        out = collections.defaultdict(set)
-        for s in self.sh:
-            if s["type"] in (9, 4):  # REL, RELA
-                ent = 8 if s["type"] == 9 else 12
-                for k in range(s["size"] // ent):
-                    off, _info = struct.unpack_from("<II", self.d, s["off"] + k * ent)
-                    out[s["info"]].add(off)
-        return out
-
-
 def functions(obj_path):
     """[(name, bytes, masked word indexes, thumb)] for each function in the object."""
-    e = Elf(open(obj_path, "rb").read())
+    e = Elf.load(obj_path)
     rel = e.reloc_offsets()
     out = []
     for sym in e.symbols():
