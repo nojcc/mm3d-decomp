@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Independently re-check mm3d-decomp/build/decomp/function_source_map.csv against the raw image.
+"""Independently re-check build/decomp/function_source_map.csv against the raw image.
 
 FunctionSourceMap.py is a Ghidra script; a Ghidra script grading its own output proves nothing.
 This checker shares no code with it. It re-derives every claim from the raw executable bytes with a
@@ -16,12 +16,12 @@ hand-written ARM/Thumb decoder and a live dump of Ghidra's function map:
     as verified.
 
 Inputs (override with argv):
-  1. the CSV              mm3d-decomp/build/decomp/function_source_map.csv
-  2. the raw executable   scratch/mm3d_layout/mm3d.code   (md5 642437817cee4a6ee73c4518fd1fe71f)
+  1. the CSV              build/decomp/function_source_map.csv
+  2. the raw executable   scratch/v11/code.bin   (see config/versions.json)
   3. Ghidra's function map, dumped by DumpFnMap.py in scratch/mm3d_attr/ghidra
 
 Exit status is 1 if any row fails. Usage:
-    python3 mm3d-decomp/tools/verify_function_source_map.py
+    python3 tools/verify_function_source_map.py
 """
 import bisect
 import csv
@@ -31,10 +31,10 @@ import re
 import struct
 import sys
 
-REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-DEFAULT_CSV = os.path.join(REPO, "mm3d-decomp/build/decomp/function_source_map.csv")
-DEFAULT_IMAGE = os.path.join(REPO, "scratch/mm3d_layout/mm3d.code")
-DEFAULT_FNMAP = os.path.join(REPO, "scratch/mm3d_attr/fnmap.csv")
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DEFAULT_CSV = os.path.join(REPO, "build/decomp/function_source_map.csv")
+DEFAULT_IMAGE = os.path.join(REPO, "scratch/v11/code.bin")
+DEFAULT_FNMAP = os.path.join(REPO, "build/decomp/fnmap.csv")
 IMAGE_BASE = 0x00100000
 IMAGE_MD5 = "642437817cee4a6ee73c4518fd1fe71f"
 

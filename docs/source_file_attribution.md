@@ -61,8 +61,8 @@ literal pool. Both readings are defensible; this file's `evidence` column names 
 
 ## Verification
 
-`scratch/mm3d_attr_modules/verify_claims.py` re-derives every claim from the raw image
-(`scratch/mm3d_layout/mm3d.code`) with a hand-written decoder, sharing no code with the attribution
+`tools/verify_function_source_map.py` re-derives every claim from the raw image
+(`code.bin`) with a hand-written decoder, sharing no code with the attribution
 script and making no use of Ghidra's reference manager.
 
     rows=137  evidence claims=258  verified=258  contradicted=0
@@ -140,18 +140,17 @@ The 4 slots referenced from data are counted (`slots_with_data_refs=4`) so it is
 
 ## Reproducing
 
-    cd <zelda3d checkout>
-    python3 mm3d-decomp/tools/run_source_attribution.py              # must exit 0
-    python3 mm3d-decomp/tools/run_source_attribution.py \
+    python3 tools/run_source_attribution.py                          # must exit 0
+    python3 tools/run_source_attribution.py \
         --require definitely_not_a_real_file.cpp                      # must exit 1
-    python3 scratch/mm3d_attr_modules/verify_claims.py                # must exit 0
+    python3 tools/verify_function_source_map.py                      # must exit 0
 
-The Ghidra project used is a **copy** at `mm3d-decomp/build/ghidra-mm3d-attrib`, because running
+The Ghidra project used is a **copy** at `build/ghidra-mm3d-attrib`, because running
 analysis against the pristine project would modify it. The raw command, if the runner is bypassed:
 
     MM3D_ATTR_REQUIRE=z_kankyo.cpp timeout 1800 analyzeHeadless \
-        mm3d-decomp/build/ghidra-mm3d-attrib mm3d -process -noanalysis \
-        -scriptPath mm3d-decomp/tools -postScript FunctionSourceAttribution.py
+        build/ghidra-mm3d-attrib mm3d -process -noanalysis \
+        -scriptPath tools -postScript FunctionSourceAttribution.py
 
 ### On the control
 

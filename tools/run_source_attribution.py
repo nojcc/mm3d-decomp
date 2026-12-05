@@ -26,10 +26,10 @@ import re
 import subprocess
 import sys
 
-REPO = pathlib.Path(__file__).resolve().parents[2]
-DEFAULT_PROJECT = REPO / "mm3d-decomp" / "build" / "ghidra-mm3d-attrib"
-DEFAULT_SCRIPT = REPO / "mm3d-decomp" / "tools" / "FunctionSourceAttribution.py"
-TOOL_DIR = REPO / "mm3d-decomp" / "tools"
+REPO = pathlib.Path(__file__).resolve().parents[1]
+DEFAULT_PROJECT = REPO / "build" / "ghidra-mm3d-attrib"
+DEFAULT_SCRIPT = REPO / "tools" / "FunctionSourceAttribution.py"
+TOOL_DIR = REPO / "tools"
 
 # `MATCH functions_attributed=136 of 12054` -- the count the whole exercise exists to produce.
 MATCH_RE = re.compile(r"MATCH functions_attributed=(\d+) of (\d+)")
