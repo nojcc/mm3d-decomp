@@ -1,0 +1,109 @@
+// Actor colliders and the frame's collision check lists (z_collision_check.cpp).
+// From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64collision_check.h. MM3D's
+// CollisionCheck_OC, CollisionCheck_Damage, CollisionCheck_LineOCCheck and Collider_DestroyTris
+// compile to the same bytes over these layouts, which confirms each field they use.
+#ifndef MM3D_Z3DCOLLISION_H
+#define MM3D_Z3DCOLLISION_H
+
+#include "z3Dmath.h"
+
+struct Actor;
+struct PlayState;
+
+typedef struct Collider {
+    /* 0x00 */ struct Actor* actor; // the actor it is attached to
+    /* 0x04 */ struct Actor* at;    // the actor of what it hit as an AT collider
+    /* 0x08 */ struct Actor* ac;    // likewise as an AC collider
+    /* 0x0C */ struct Actor* oc;    // likewise as an OC collider
+    /* 0x10 */ u8 atFlags;          // AT_*
+    /* 0x11 */ u8 acFlags;          // AC_*
+    /* 0x12 */ u8 ocFlags1;         // OC1_*
+    /* 0x13 */ u8 ocFlags2;         // OC2_*: which OC colliders it collides with
+    /* 0x14 */ u8 colMaterial;
+    /* 0x15 */ u8 shape; // ColliderShape
+} Collider;              // size = 0x18
+
+typedef struct ColliderElementDamageInfoAT {
+    /* 0x0 */ u32 dmgFlags;
+    /* 0x4 */ u8 effect;
+    /* 0x5 */ u8 damage;
+} ColliderElementDamageInfoAT; // size = 0x8
+
+typedef struct ColliderElementDamageInfoAC {
+    /* 0x0 */ u32 dmgFlags;
+    /* 0x4 */ u8 effect;
+    /* 0x5 */ u8 defense;
+    /* 0x6 */ Vec3s hitPos;    // the point of contact
+} ColliderElementDamageInfoAC; // size = 0xC
+
+typedef struct ColliderElement {
+    /* 0x00 */ ColliderElementDamageInfoAT atDmgInfo;
+    /* 0x08 */ ColliderElementDamageInfoAC acDmgInfo;
+    /* 0x14 */ u8 elemMaterial;
+    /* 0x15 */ u8 atElemFlags; // ATELEM_*
+    /* 0x16 */ u8 acElemFlags; // ACELEM_*
+    /* 0x17 */ u8 ocElemFlags; // OCELEM_*
+    /* 0x18 */ Collider* atHit;
+    /* 0x1C */ Collider* acHit;
+    /* 0x20 */ struct ColliderElement* atHitElem;
+    /* 0x24 */ struct ColliderElement* acHitElem;
+} ColliderElement; // size = 0x28
+
+typedef struct ColliderTrisElement {
+    /* 0x00 */ ColliderElement base;
+    /* 0x28 */ TriNorm dim;
+} ColliderTrisElement; // size = 0x5C
+
+typedef struct ColliderTris {
+    /* 0x00 */ Collider base;
+    /* 0x18 */ s32 count;
+    /* 0x1C */ ColliderTrisElement* elements;
+} ColliderTris; // size = 0x20
+
+typedef struct OcLine {
+    /* 0x00 */ Linef line;
+    /* 0x18 */ u16 ocFlags;
+} OcLine; // size = 0x1C
+
+typedef struct CollisionCheckContext {
+    /* 0x000 */ s16 colATCount;
+    /* 0x002 */ u16 sacFlags;
+    /* 0x004 */ Collider* colAT[50];
+    /* 0x0CC */ s32 colACCount;
+    /* 0x0D0 */ Collider* colAC[60];
+    /* 0x1C0 */ s32 colOCCount;
+    /* 0x1C4 */ Collider* colOC[50];
+    /* 0x28C */ s32 colLineCount;
+    /* 0x290 */ OcLine* colLine[3];
+} CollisionCheckContext; // size = 0x29C
+
+typedef enum ColliderShape {
+    /* 0 */ COLSHAPE_JNTSPH,
+    /* 1 */ COLSHAPE_CYLINDER,
+    /* 2 */ COLSHAPE_TRIS,
+    /* 3 */ COLSHAPE_QUAD,
+    /* 4 */ COLSHAPE_SPHERE,
+    /* 5 */ COLSHAPE_MAX
+} ColliderShape;
+
+#define AC_NO_DAMAGE (1 << 6) // does not take damage
+
+#define OC1_TYPE_PLAYER (1 << 3)
+#define OC1_TYPE_1 (1 << 4)
+#define OC1_TYPE_2 (1 << 5)
+#define OC1_TYPE_ALL (OC1_TYPE_PLAYER | OC1_TYPE_1 | OC1_TYPE_2)
+
+#define OC2_UNK1 (1 << 1) // no OC collisions with OC2_UNK2
+#define OC2_UNK2 (1 << 2) // no OC collisions with OC2_UNK1
+
+#define OCELEM_ON (1 << 0) // can have OC collisions
+
+typedef void (*ColChkApplyFunc)(struct PlayState*, CollisionCheckContext*, Collider*);
+typedef void (*ColChkVsFunc)(struct PlayState*, CollisionCheckContext*, Collider*, Collider*);
+typedef s32 (*ColChkLineFunc)(struct PlayState*, CollisionCheckContext*, Collider*, Vec3f*, Vec3f*);
+
+extern ColChkVsFunc sOCVsFuncs[COLSHAPE_MAX][COLSHAPE_MAX]; // 0x006687CC
+extern ColChkApplyFunc sApplyDamageFuncs[COLSHAPE_MAX];     // 0x00668830
+extern ColChkLineFunc sOCLineCheckFuncs[COLSHAPE_MAX];      // 0x00668844
+
+#endif

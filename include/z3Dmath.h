@@ -35,6 +35,12 @@ typedef struct InfiniteLine {
     /* 0x0C */ Vec3f dir;
 } InfiniteLine; // size = 0x18
 
+// From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64math.h.
+typedef struct Linef {
+    /* 0x00 */ Vec3f a;
+    /* 0x0C */ Vec3f b;
+} Linef; // size = 0x18
+
 typedef struct TriNorm {
     /* 0x00 */ Vec3f vtx[3];
     /* 0x24 */ Plane plane;

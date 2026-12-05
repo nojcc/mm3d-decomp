@@ -24,5 +24,6 @@
 #include "z3Deffect.h"
 #include "z3Dbgcheck.h"
 #include "z3Dsubs.h"
+#include "z3Dcollision.h"
 
 #endif

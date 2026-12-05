@@ -1,7 +1,11 @@
 /* armcc 5.04 b82 matched TU. */
 /* From zeldaret/oot3d (https://github.com/zeldaret/oot3d, CC0-1.0),
  * commit 3a4fc4f9f99711d7935be6e21956f01e4fb8566b, src/game/z_collision_check.cpp.
- * Function bodies unchanged: CollisionCheck_SetInfo, CollisionCheck_SetInfo2. */
+ * Function bodies unchanged: CollisionCheck_SetInfo, CollisionCheck_SetInfo2.
+ * The rest from zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
+ * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/code/z_collision_check.c, bodies unchanged: the
+ * colliders are in include/z3Dcollision.h. The static ones are inlined into their callers in MM3D,
+ * which has no copy of them of its own. */
 #include "global.h"
 
 extern "C" {
@@ -21,5 +25,155 @@ void CollisionCheck_SetInfo2(CollisionCheckInfo* info, DamageTable* damageTable,
     info->cylHeight = init->cylHeight;
     info->cylYShift = init->cylYShift;
     info->mass = init->mass;
+}
+
+static s32 Collider_DestroyElementDamageInfoAT(PlayState* play, ColliderElementDamageInfoAT* atDmgInfo) {
+    return 1;
+}
+
+static s32 Collider_DestroyElementDamageInfoAC(PlayState* play, ColliderElementDamageInfoAC* acDmgInfo) {
+    return 1;
+}
+
+static s32 Collider_DestroyElement(PlayState* play, ColliderElement* elem) {
+    Collider_DestroyElementDamageInfoAT(play, &elem->atDmgInfo);
+    Collider_DestroyElementDamageInfoAC(play, &elem->acDmgInfo);
+    return 1;
+}
+
+static s32 Collider_DestroyTrisElementDim(PlayState* play, TriNorm* dim) {
+    return 1;
+}
+
+static s32 Collider_DestroyBase(PlayState* play, Collider* col) {
+    return 1;
+}
+
+static s32 Collider_DestroyTrisElement(PlayState* play, ColliderTrisElement* trisElem) {
+    Collider_DestroyElement(play, &trisElem->base);
+    Collider_DestroyTrisElementDim(play, &trisElem->dim);
+    return 1;
+}
+
+s32 Collider_DestroyTris(PlayState* play, ColliderTris* tris) {
+    ColliderTrisElement* trisElem;
+
+    Collider_DestroyBase(play, &tris->base);
+
+    for (trisElem = tris->elements; trisElem < &tris->elements[tris->count]; trisElem++) {
+        Collider_DestroyTrisElement(play, trisElem);
+    }
+    tris->count = 0;
+    tris->elements = NULL;
+    return 1;
+}
+
+static s32 CollisionCheck_SkipOC(Collider* col) {
+    if (!(col->ocFlags1 & OCELEM_ON)) {
+        return 1;
+    }
+    return 0;
+}
+
+static s32 CollisionCheck_Incompatible(Collider* leftCol, Collider* rightCol) {
+    if (!(leftCol->ocFlags1 & rightCol->ocFlags2 & OC1_TYPE_ALL) ||
+        !(leftCol->ocFlags2 & rightCol->ocFlags1 & OC1_TYPE_ALL) ||
+        ((leftCol->ocFlags2 & OC2_UNK1) && (rightCol->ocFlags2 & OC2_UNK2)) ||
+        ((rightCol->ocFlags2 & OC2_UNK1) && (leftCol->ocFlags2 & OC2_UNK2))) {
+        return 1;
+    }
+    if (leftCol->actor == rightCol->actor) {
+        return 1;
+    }
+    return 0;
+}
+
+void CollisionCheck_OC(PlayState* play, CollisionCheckContext* colChkCtx) {
+    Collider** leftColP;
+    Collider** rightColP;
+    ColChkVsFunc vsFunc;
+
+    for (leftColP = colChkCtx->colOC; leftColP < colChkCtx->colOC + colChkCtx->colOCCount; leftColP++) {
+        if ((*leftColP == NULL) || CollisionCheck_SkipOC(*leftColP)) {
+            continue;
+        }
+        for (rightColP = leftColP + 1; rightColP < colChkCtx->colOC + colChkCtx->colOCCount; rightColP++) {
+            if ((*rightColP == NULL) || CollisionCheck_SkipOC(*rightColP) ||
+                CollisionCheck_Incompatible(*leftColP, *rightColP)) {
+                continue;
+            }
+            vsFunc = sOCVsFuncs[(*leftColP)->shape][(*rightColP)->shape];
+            if (vsFunc == NULL) {
+                continue;
+            }
+            vsFunc(play, colChkCtx, *leftColP, *rightColP);
+        }
+    }
+}
+
+void CollisionCheck_Damage(PlayState* play, CollisionCheckContext* colChkCtx) {
+    s32 i;
+
+    for (i = 0; i < colChkCtx->colACCount; i++) {
+        Collider* col = colChkCtx->colAC[i];
+
+        if (col == NULL) {
+            continue;
+        }
+        if (col->acFlags & AC_NO_DAMAGE) {
+            continue;
+        }
+        sApplyDamageFuncs[col->shape](play, colChkCtx, col);
+    }
+}
+
+static s32 CollisionCheck_LineOC(PlayState* play, CollisionCheckContext* colChkCtx, Vec3f* a, Vec3f* b,
+                                 Actor** exclusions, s32 numExclusions) {
+    ColChkLineFunc lineCheck;
+    Collider** colP;
+    s32 i;
+    s32 exclude;
+    s32 result = false;
+
+    for (colP = colChkCtx->colOC; colP < &colChkCtx->colOC[colChkCtx->colOCCount]; colP++) {
+        if (CollisionCheck_SkipOC(*colP)) {
+            continue;
+        }
+
+        exclude = false;
+        for (i = 0; i < numExclusions; i++) {
+            if ((*colP)->actor == exclusions[i]) {
+                exclude = 1;
+                break;
+            }
+        }
+        if (exclude) {
+            continue;
+        }
+
+        lineCheck = sOCLineCheckFuncs[(*colP)->shape];
+        if (lineCheck == NULL) {
+            continue;
+        }
+
+        result = lineCheck(play, colChkCtx, *colP, a, b);
+        if (result) {
+            break;
+        }
+    }
+    return result;
+}
+
+s32 CollisionCheck_LineOCCheck(PlayState* play, CollisionCheckContext* colChkCtx, Vec3f* a, Vec3f* b,
+                               Actor** exclusions, s32 numExclusions) {
+    return CollisionCheck_LineOC(play, colChkCtx, a, b, exclusions, numExclusions);
+}
+
+void CollisionCheck_ResetDamage(CollisionCheckInfo* info) {
+    info->damage = 0;
+    info->damageEffect = 0;
+    info->atHitEffect = 0;
+    info->acHitEffect = 0;
+    info->displacement.x = info->displacement.y = info->displacement.z = 0.0f;
 }
 }
