@@ -8,7 +8,10 @@
  * MM3D's (include/z3Dactor.h). From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/code/z_actor.c:
  * Actor_WorldPitchTowardPoint and the Flags_* functions (the switch and collectible flags too); Flags_UnsetTreasure has
- * no N64 counterpart and is written like Flags_UnsetClear; Actor_GetSlopeDirection, unchanged. */
+ * no N64 counterpart and is written like Flags_UnsetClear; Actor_GetSlopeDirection, Actor_WorldDistXYZToActor,
+ * Actor_ActorAIsFacingActorB and Actor_ActorAIsFacingAndNearActorB, unchanged (Actor_WorldYawTowardActor is
+ * static: MM3D inlines it and has no copy of its own); Player_IsFacingActor reads the player as the head of
+ * the player category's list, where the N64 game's GET_PLAYER casts it to Player*. */
 #include "global.h"
 
 extern "C" {
@@ -173,5 +176,43 @@ void Actor_GetSlopeDirection(CollisionPoly* floorPoly, Vec3f* slopeNormal, s16* 
     slopeNormal->y = COLPOLY_GET_NORMAL(floorPoly->normal.y);
     slopeNormal->z = COLPOLY_GET_NORMAL(floorPoly->normal.z);
     *downwardSlopeYaw = Math_Atan2S_XY(slopeNormal->z, slopeNormal->x);
+}
+
+static s16 Actor_WorldYawTowardActor(Actor* actorA, Actor* actorB) {
+    return Math_Vec3f_Yaw(&actorA->world.pos, &actorB->world.pos);
+}
+
+f32 Actor_WorldDistXYZToActor(Actor* actorA, Actor* actorB) {
+    return Math_Vec3f_DistXYZ(&actorA->world.pos, &actorB->world.pos);
+}
+
+s32 Actor_ActorAIsFacingActorB(Actor* actorA, Actor* actorB, s16 maxAngleDiff) {
+    s16 dist = Actor_WorldYawTowardActor(actorA, actorB) - actorA->shape.rot.y;
+
+    if (ABS_ALT(dist) < maxAngleDiff) {
+        return true;
+    }
+    return false;
+}
+
+s32 Actor_ActorAIsFacingAndNearActorB(Actor* actorA, Actor* actorB, f32 range, s16 maxAngleDiff) {
+    if (Actor_WorldDistXYZToActor(actorA, actorB) < range) {
+        s16 dist = Actor_WorldYawTowardActor(actorA, actorB) - actorA->shape.rot.y;
+
+        if (ABS_ALT(dist) < maxAngleDiff) {
+            return true;
+        }
+    }
+    return false;
+}
+
+s32 Player_IsFacingActor(Actor* actor, s16 maxAngleDiff, PlayState* play) {
+    Actor* player = play->actorCtx.actorLists[ACTORCAT_PLAYER].head;
+    s16 yawDiff = BINANG_ADD(actor->yawTowardsPlayer, 0x8000) - player->shape.rot.y;
+
+    if (ABS_ALT(yawDiff) < maxAngleDiff) {
+        return true;
+    }
+    return false;
 }
 }
