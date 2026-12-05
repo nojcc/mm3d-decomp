@@ -1,0 +1,279 @@
+#!/usr/bin/env python3
+"""code_layout.py: write docs/code_layout.md, where each source file's functions are in .text.
+
+Reads, all committed except the first:
+
+  orig/us/code.bin                    to decode the calls anchored functions make
+  config/us/functions.csv             every function's address and size
+  config/us/source_attribution.csv    functions that load a source-location string
+                                      (tools/source_locations.py)
+  symbols/source_locations.csv        where each file's strings are
+
+Two tiers of evidence:
+
+  anchored   the function loads a location string naming the file: the developers' own
+             statement of where it was compiled (docs/source_file_attribution.md).
+  helper     an inference: the function is called (ARM BL/BLX) by anchored functions of
+             exactly one file and by no anchored function of another. A file's static
+             helpers usually sit in its translation unit, but a shared utility can have
+             one caller too, so this tier is reported apart.
+
+Usage:
+  python3 tools/code_layout.py            regenerate docs/code_layout.md
+  python3 tools/code_layout.py --check    exit 1 if the committed page differs
+
+Exit codes: 0 done (or up to date), 1 --check found a difference, 77 no code.bin.
+"""
+
+import argparse
+import bisect
+import collections
+import csv
+import json
+import os
+import struct
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BASE = 0x100000
+DOC = os.path.join(ROOT, "docs", "code_layout.md")
+BUCKET = 0x10000
+FAR = 0x40000
+
+
+def read_csv(*parts):
+    with open(os.path.join(ROOT, *parts)) as f:
+        return list(csv.DictReader(f))
+
+
+def load():
+    with open(os.path.join(ROOT, "config", "versions.json")) as f:
+        text = json.load(f)["us"]["text"]
+    funcs = [
+        (int(r["address"], 16), int(r["size"]), r["thumb"] == "1")
+        for r in read_csv("config", "us", "functions.csv")
+        if r["kind"] == "func"
+    ]
+    anchors = collections.defaultdict(set)  # function -> files
+    for r in read_csv("config", "us", "source_attribution.csv"):
+        anchors[int(r["function"], 16)].add(r["file"])
+    strings = collections.defaultdict(list)  # file -> string addresses
+    for r in read_csv("symbols", "source_locations.csv"):
+        strings[r["file"]].append(int(r["vaddr"], 16))
+    return int(text["start"], 16), int(text["end"], 16), funcs, anchors, strings
+
+
+def calls(code, addr, size):
+    """Targets of the ARM BL and BLX (immediate) instructions in [addr, addr+size)."""
+    out = set()
+    for at in range(addr, addr + size - 3, 4):
+        (w,) = struct.unpack_from("<I", code, at - BASE)
+        if (w & 0x0E000000) != 0x0A000000:
+            continue
+        off = ((w & 0xFFFFFF) ^ 0x800000) - 0x800000
+        if (w >> 28) == 0xF:  # BLX to Thumb; H gives the halfword
+            out.add(at + 8 + off * 4 + ((w >> 23) & 2))
+        elif w & 0x01000000:  # BL
+            out.add(at + 8 + off * 4)
+    return out
+
+
+def inversions(a, b):
+    """Pairs ordered differently by the key lists a and b (same items)."""
+    rank = {x: i for i, x in enumerate(b)}
+    seq = [rank[x] for x in a]
+    n = 0
+    for i in range(len(seq)):
+        for j in range(i + 1, len(seq)):
+            n += seq[i] > seq[j]
+    return n
+
+
+def analyse(code, funcs, anchors):
+    entries = {a: (s, t) for a, s, t in funcs}
+    callers = collections.defaultdict(set)  # callee -> files of anchored callers
+    for fn, files in anchors.items():
+        size, thumb = entries[fn]
+        if thumb:
+            continue
+        for t in calls(code, fn, size):
+            if t in entries and t not in anchors:
+                callers[t] |= files
+    helpers = {fn: next(iter(fs)) for fn, fs in callers.items() if len(fs) == 1}
+    return helpers
+
+
+def fmt_pct(n, d):
+    return "%.2f%%" % (100.0 * n / d)
+
+
+def render(code, start, end, funcs, anchors, strings):
+    helpers = analyse(code, funcs, anchors)
+    sizes = {a: s for a, s, _ in funcs}
+    n = len(funcs)
+    total = sum(s for _a, s, _t in funcs)
+    file_anchors = collections.defaultdict(list)
+    for fn, files in anchors.items():
+        for f in files:
+            file_anchors[f].append(fn)
+    file_helpers = collections.defaultdict(list)
+    for fn, f in helpers.items():
+        file_helpers[f].append(fn)
+    files = sorted(file_anchors, key=str.lower)
+    named = sorted(strings, key=str.lower)
+
+    spread = {f: max(v) - min(v) for f, v in file_anchors.items()}
+    far = sorted((f for f in files if spread[f] > FAR), key=lambda f: -spread[f])
+    by_string = sorted(files, key=lambda f: min(strings[f]))
+    by_code = sorted(files, key=lambda f: min(file_anchors[f]))
+    pairs = len(files) * (len(files) - 1) // 2
+    inv = inversions(by_string, by_code)
+
+    out = []
+    w = out.append
+    w("# Code layout: where each source file's functions are")
+    w("")
+    w("> Generated by `tools/code_layout.py` from `config/us/functions.csv`,")
+    w("> `config/us/source_attribution.csv` and your `code.bin`. Do not edit by hand: rerun it.")
+    w("> Addresses are USA 1.1.")
+    w("")
+    w("## The image")
+    w("")
+    w("| | |")
+    w("|---|---|")
+    w("| `.text` | `0x%08x`-`0x%08x` (%d bytes) |" % (start, end, end - start))
+    w(
+        "| Functions | %d (%d ARM, %d Thumb), %d bytes |"
+        % (n, sum(1 for f in funcs if not f[2]), sum(1 for f in funcs if f[2]), total)
+    )
+    w("| Source files named by location strings | %d |" % len(named))
+    w("| Files with an anchored function | %d |" % len(files))
+    w("")
+    w("## `.text` is not laid out file by file")
+    w("")
+    w('A source file\'s functions are not one contiguous block, so "which file is this address in"')
+    w("has no answer for most addresses. Measured on the anchored functions:")
+    w("")
+    w(
+        "1. **One file's functions can be megabytes apart.** %d of the %d files have anchored functions "
+        "more than %d KB apart%s."
+        % (
+            len(far),
+            len(files),
+            FAR // 1024,
+            (
+                "; the widest is `%s`, from `0x%08x` to `0x%08x`"
+                % (far[0], min(file_anchors[far[0]]), max(file_anchors[far[0]]))
+                if far
+                else ""
+            ),
+        )
+    )
+    w(
+        "2. **The order of the strings does not predict the order of the code.** Sorting the %d files "
+        "by their first location string and by their first anchored function disagrees on %d of %d "
+        "pairs (%s agree; a linker that kept each file together in both would agree on nearly all)."
+        % (len(files), inv, pairs, fmt_pct(pairs - inv, pairs))
+    )
+    w("")
+    w("So the layout is a function-to-file assignment, not a partition of addresses. The table at the")
+    w("end buckets addresses only to help plan where to look.")
+    w("")
+    w("## Coverage")
+    w("")
+    w("| Tier | Rule | Functions | Share | Bytes |")
+    w("|---|---|---|---|---|")
+    an_b = sum(sizes[f] for f in anchors)
+    he_b = sum(sizes[f] for f in helpers)
+    w(
+        "| anchored | loads a location string naming the file | %d | %s | %d |"
+        % (len(anchors), fmt_pct(len(anchors), n), an_b)
+    )
+    w(
+        "| helper | called by anchored functions of exactly one file (ARM calls only) | %d | %s | %d |"
+        % (len(helpers), fmt_pct(len(helpers), n), he_b)
+    )
+    rest = n - len(anchors) - len(helpers)
+    w("| unknown | no evidence | %d | %s | %d |" % (rest, fmt_pct(rest, n), total - an_b - he_b))
+    w("")
+    w("Callers of anchored functions are not counted: shared code such as the archive reader is")
+    w("called from everywhere, and would be credited to whichever file happened to call it.")
+    w("")
+    w("### Files with the most functions")
+    w("")
+    w("| File | Anchored | Helpers | Functions `0x%x`+ apart |" % FAR)
+    w("|---|---|---|---|")
+    top = sorted(files, key=lambda f: (-(len(file_anchors[f]) + len(file_helpers[f])), f.lower()))[:20]
+    for f in top:
+        w("| `%s` | %d | %d | %s |" % (f, len(file_anchors[f]), len(file_helpers[f]), "yes" if spread[f] > FAR else ""))
+    w("")
+    w("## Address buckets")
+    w("")
+    w(
+        "`.text` in 0x%x-byte buckets. A file is listed in a bucket only if an anchored function there "
+        "proves it; the bucket's other functions are not claimed. Runs of buckets with no anchored "
+        "function are merged." % BUCKET
+    )
+    w("")
+    w("| Range | Functions | Anchored | Files (anchored functions) |")
+    w("|---|---|---|---|")
+    starts = [a for a, _s, _t in funcs]
+    rows = []
+    for b in range(start, end, BUCKET):
+        lo, hi = bisect.bisect_left(starts, b), bisect.bisect_left(starts, b + BUCKET)
+        fns = starts[lo:hi]
+        c = collections.Counter(f for a in fns if a in anchors for f in anchors[a])
+        rows.append([b, b + BUCKET, len(fns), sum(c.values()), c])
+    merged = []
+    for r in rows:
+        if merged and not r[4] and not merged[-1][4]:
+            merged[-1][1] = r[1]
+            merged[-1][2] += r[2]
+        else:
+            merged.append(r)
+    for lo, hi, nf, na, c in merged:
+        names = ", ".join("`%s` (%d)" % (f, k) for f, k in sorted(c.items(), key=lambda x: (-x[1], x[0].lower())))
+        w("| `0x%08x`-`0x%08x` | %d | %d | %s |" % (lo, hi, nf, na, names or "none"))
+    w("")
+    missing = [f for f in named if f not in file_anchors]
+    w("## Files with no anchored function")
+    w("")
+    w(
+        "%d of the %d files named by location strings: %s."
+        % (len(missing), len(named), ", ".join("`%s`" % f for f in missing) or "none")
+    )
+    w("")
+    w("## Using it")
+    w("")
+    w("Matched C goes in `src/game/<file>.cpp`, named after the file an anchor proves")
+    w("([`src/README.md`](../src/README.md)). A helper's file is a guess to check, not a fact.")
+    w("")
+    return "\n".join(out)
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--check", action="store_true", help="compare with the committed page, write nothing")
+    args = ap.parse_args()
+    path = os.path.join(ROOT, "orig", "us", "code.bin")
+    if not os.path.exists(path):
+        print("code_layout: no orig/us/code.bin; extract it with tools/extract_code.py")
+        return 77
+    with open(path, "rb") as f:
+        code = f.read()
+    text = render(code, *load())
+    old = open(DOC).read() if os.path.exists(DOC) else None
+    if old == text:
+        print("code_layout: docs/code_layout.md is current")
+        return 0
+    if args.check:
+        print("code_layout: docs/code_layout.md is stale (python3 tools/code_layout.py)")
+        return 1
+    with open(DOC, "w") as f:
+        f.write(text)
+    print("code_layout: wrote docs/code_layout.md")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

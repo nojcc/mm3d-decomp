@@ -47,9 +47,9 @@ python3 tools/version_map.py 0x1F6524 0x64656C
 
 `tools/convert_to_v11.py` used the map to rewrite every address in the repository.
 It refuses to write a function it cannot map, and an address it cannot place is
-kept and marked "(1.0)" (none were). `docs/code_layout.md` is recorded 1.0
-analysis output and was left as 1.0. `docs/source_file_attribution.md` was later
-regenerated from 1.1 by `tools/source_locations.py`.
+kept and marked "(1.0)" (none were). `docs/code_layout.md` and
+`docs/source_file_attribution.md` were 1.0 analysis output; both were later
+regenerated from 1.1 by `tools/code_layout.py` and `tools/source_locations.py`.
 
 ## What 1.1 changed
 
