@@ -1,0 +1,164 @@
+"""targets.py: objdiff target objects and objdiff.json for the progress report.
+
+objdiff compares each unit's compiled C (the base object) with a target object that
+holds the original functions. The targets are generated at build time from the
+contributor's own orig/us/code.bin and never committed:
+
+  - each function gets its own section, i.<name>, as armcc's --split_sections gives,
+    and a symbol sized like armcc's (code without the trailing literal pool);
+  - a B/BL/BLX to another function's entry becomes a relocation to that function's
+    name, and a literal-pool word that points into the image becomes a relocation to
+    its name (symbols/functions.csv, symbols/data.csv, else FUN_/DAT_<address>), so
+    the target relocates like armcc's output does;
+  - everything else is the original word.
+
+Units: one per source file in src/ (target: the original of every function that file
+defines), and one per 64 KB of .text for every function no C file defines yet (target
+only, so it counts as unmatched). Padding and data pieces (config/us/functions.csv
+kind) are left out, so they count neither way.
+"""
+import csv
+import json
+import os
+
+import arm_scan
+
+CONDS = ["eq", "ne", "cs", "cc", "mi", "pl", "vs", "vc", "hi", "ls", "ge", "lt", "gt", "le", "", ""]
+RANGE = 0x10000
+IMAGE_END = 0x7D0000  # past .bss's end
+
+
+class Targets:
+    def __init__(self, root, version, code, base, functions, names, data_names):
+        self.root = root
+        self.version = version
+        self.code = code
+        self.base = base
+        self.rows = functions            # address -> dict(size, code, thumb, kind)
+        self.name_at = {}
+        for name, addr in names.items():
+            self.name_at[addr] = name
+        self.data_at = {addr: name for name, addr in data_names.items()}
+        self.entries = sorted(self.rows)
+
+    def fname(self, addr):
+        return self.name_at.get(addr, "FUN_%08x" % addr)
+
+    def symbol_for_word(self, v):
+        """Name a pointer word, or None if it is not an address we name."""
+        if v & 1 and (v & ~1) in self.rows and self.rows[v & ~1]["thumb"]:
+            return self.fname(v & ~1)
+        if v in self.rows and self.rows[v]["kind"] == "func":
+            return self.fname(v)
+        if v in self.data_at:
+            return self.data_at[v]
+        if self.base + 0x51D000 <= v < IMAGE_END:  # .rodata, .data, .bss
+            return "DAT_%08x" % v
+        return None
+
+    # ---- one function as assembly
+    def function_asm(self, addr):
+        r = self.rows[addr]
+        name = self.fname(addr)
+        size, csize = r["size"], r["code"]
+        out = ['\t.section i.%s,"ax",%%progbits' % name, "\t.global %s" % name, "\t.type %s, %%function" % name]
+        if r["thumb"] or addr & 3:
+            out += ["\t.thumb", "\t.thumb_func", "%s:" % name]
+            for off in range(0, size - size % 2, 2):
+                h = self.code[addr - self.base + off] | (self.code[addr - self.base + off + 1] << 8)
+                out.append("\t.inst.n 0x%04x" % h)
+            out.append("\t.size %s, %d" % (name, size))
+            return out
+        out += ["\t.arm", "%s:" % name]
+        pool = arm_scan.pool_words(self.code, self.base, addr, size)
+        end = addr + size
+        for k in range(size // 4):
+            a = addr + 4 * k
+            w = arm_scan.word(self.code, self.base, a)
+            if 4 * k == csize:
+                out.append("\t.size %s, %d" % (name, csize))
+            if k in pool or 4 * k >= csize:
+                sym = self.symbol_for_word(w)
+                out.append("\t.word %s" % sym if sym else "\t.word 0x%08x" % w)
+                continue
+            bt = arm_scan.branch_target(w, a)
+            if bt:
+                t, link, blx = bt
+                outside = not (addr <= t < end) or (t == addr and link)
+                if outside and blx and t in self.rows:
+                    out.append("\tblx %s" % self.fname(t))
+                    continue
+                if outside and not blx and t in self.rows and self.rows[t]["kind"] == "func":
+                    cond = CONDS[w >> 28]
+                    out.append("\t%s%s %s" % ("bl" if link else "b", cond, self.fname(t)))
+                    continue
+            out.append("\t.inst 0x%08x" % w)
+        if csize >= size:
+            out.append("\t.size %s, %d" % (name, csize))
+        return out
+
+    # ---- units
+    def units(self, c_units):
+        """c_units: [(unit name, source path, base object, [function addresses])]."""
+        in_c = {a for _, _, _, addrs in c_units for a in addrs}
+        units = [(name, src, base_obj, addrs) for name, src, base_obj, addrs in c_units]
+        ranges = {}
+        for a in self.entries:
+            if self.rows[a]["kind"] != "func" or a in in_c:
+                continue
+            ranges.setdefault(a & ~(RANGE - 1), []).append(a)
+        for start in sorted(ranges):
+            units.append(("asm/text_%06x" % start, None, None, ranges[start]))
+        return units
+
+    def write(self, c_units, build_dir, assemble):
+        """Write and assemble each unit's target; return objdiff.json's unit list."""
+        out = []
+        for name, src, base_obj, addrs in self.units(c_units):
+            s_path = os.path.join(build_dir, "target", name + ".s")
+            o_path = s_path[:-2] + ".o"
+            os.makedirs(os.path.dirname(s_path), exist_ok=True)
+            lines = ["@ Generated from orig/%s/code.bin by compile.py --setup. Never commit." % self.version,
+                     "\t.syntax unified"]
+            for a in addrs:
+                lines += self.function_asm(a)
+            with open(s_path, "w") as f:
+                f.write("\n".join(lines) + "\n")
+            assemble(s_path, o_path)
+            unit = {"name": name, "target_path": os.path.relpath(o_path, self.root)}
+            if base_obj:
+                unit["base_path"] = os.path.relpath(base_obj, self.root)
+            meta = {"progress_categories": ["game"], "auto_generated": src is None}
+            if src:
+                meta["source_path"] = os.path.relpath(src, self.root)
+            unit["metadata"] = meta
+            out.append(unit)
+        return out
+
+
+def objdiff_json(units):
+    return {
+        "$schema": "https://raw.githubusercontent.com/encounter/objdiff/main/config.schema.json",
+        "custom_make": "python3",
+        "custom_args": ["compile.py", "--setup"],
+        "build_target": False,
+        "build_base": True,
+        "watch_patterns": ["*.c", "*.cpp", "*.h"],
+        "units": units,
+        "progress_categories": [{"id": "game", "name": "Game"}],
+    }
+
+
+def load_functions(path):
+    out = {}
+    with open(path) as f:
+        for r in csv.DictReader(f):
+            out[int(r["address"], 16)] = dict(size=int(r["size"]), code=int(r["code"]),
+                                              thumb=r["thumb"] == "1", kind=r["kind"])
+    return out
+
+
+def dump(obj, path):
+    with open(path, "w") as f:
+        json.dump(obj, f, indent=2)
+        f.write("\n")
