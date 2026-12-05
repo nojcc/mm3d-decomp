@@ -9,7 +9,7 @@
 | | |
 |---|---|
 | `.text` | `0x00100000`-`0x0061d000` (5361664 bytes) |
-| Functions | 16696 (16448 ARM, 248 Thumb), 5361540 bytes |
+| Functions | 16698 (16450 ARM, 248 Thumb), 5361540 bytes |
 | Source files named by location strings | 106 |
 | Files with an anchored function | 106 |
 
@@ -30,7 +30,7 @@ end buckets addresses only to help plan where to look.
 |---|---|---|---|---|
 | anchored | loads a location string naming the file | 155 | 0.93% | 108640 |
 | helper | called by anchored functions of exactly one file (ARM calls only) | 437 | 2.62% | 87416 |
-| unknown | no evidence | 16104 | 96.45% | 5165484 |
+| unknown | no evidence | 16106 | 96.45% | 5165484 |
 
 Callers of anchored functions are not counted: shared code such as the archive reader is
 called from everywhere, and would be credited to whichever file happened to call it.
@@ -81,7 +81,7 @@ called from everywhere, and would be credited to whichever file happened to call
 | `0x001c0000`-`0x001d0000` | 289 | 0 | none |
 | `0x001d0000`-`0x001e0000` | 239 | 1 | `ObjectBankArchive.cpp` (1) |
 | `0x001e0000`-`0x001f0000` | 149 | 0 | none |
-| `0x001f0000`-`0x00200000` | 150 | 4 | `ObjectBankArchive.cpp` (2), `z_actor.cpp` (1), `z_player.cpp` (1) |
+| `0x001f0000`-`0x00200000` | 151 | 4 | `ObjectBankArchive.cpp` (2), `z_actor.cpp` (1), `z_player.cpp` (1) |
 | `0x00200000`-`0x00210000` | 126 | 3 | `ActorMultiEffect.cpp` (1), `fileUtility.cpp` (1), `z_eff_footmark.cpp` (1) |
 | `0x00210000`-`0x00220000` | 161 | 2 | `ActorMultiEffect.cpp` (2) |
 | `0x00220000`-`0x00230000` | 232 | 2 | `actor_util.cpp` (2) |
@@ -108,7 +108,7 @@ called from everywhere, and would be credited to whichever file happened to call
 | `0x00450000`-`0x00460000` | 147 | 2 | `z_eff_ss_dust.cpp` (1), `z_en_clear_tag.cpp` (1) |
 | `0x00460000`-`0x00470000` | 224 | 1 | `z_obj_syokudai.cpp` (1) |
 | `0x00470000`-`0x00480000` | 167 | 5 | `z_eff_hahen.cpp` (1), `z_eff_ss_blast.cpp` (1), `z_eff_ss_bomb2.cpp` (1), `z_eff_ss_extra.cpp` (1), `z_eff_ss_g_spk.cpp` (1) |
-| `0x00480000`-`0x00490000` | 181 | 1 | `z_en_po_sisters.cpp` (1) |
+| `0x00480000`-`0x00490000` | 182 | 1 | `z_en_po_sisters.cpp` (1) |
 | `0x00490000`-`0x004a0000` | 198 | 6 | `z_eff_shield_particle.cpp` (1), `z_eff_ss_bubble.cpp` (1), `z_eff_ss_g_fire.cpp` (1), `z_eff_ss_sibuki.cpp` (1), `z_eff_ss_stone1.cpp` (1), `z_scene_proc.cpp` (1) |
 | `0x004a0000`-`0x004b0000` | 204 | 0 | none |
 | `0x004b0000`-`0x004c0000` | 204 | 4 | `z_eff_ss_dead_db.cpp` (1), `z_eff_ss_dead_dd.cpp` (1), `z_eff_ss_dead_ds.cpp` (1), `z_obj_jgame_light.cpp` (1) |
