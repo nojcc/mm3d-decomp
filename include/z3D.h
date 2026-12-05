@@ -305,6 +305,17 @@ typedef struct Vec3s {
     /* 0x4 */ int16_t z;
 } Vec3s; // size = 0x6
 
+// From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64math.h.
+typedef struct Plane {
+    /* 0x0 */ Vec3f normal;
+    /* 0xC */ float originDist;
+} Plane; // size = 0x10
+
+typedef struct TriNorm {
+    /* 0x00 */ Vec3f vtx[3];
+    /* 0x24 */ Plane plane;
+} TriNorm; // size = 0x34
+
 // From zeldaret/oot3d (CC0-1.0), commit 3a4fc4f9f997, include/color.hpp.
 typedef struct Color_RGBA8 {
     uint8_t r, g, b, a;
