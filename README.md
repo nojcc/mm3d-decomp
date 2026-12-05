@@ -1,48 +1,157 @@
 # mm3d-decomp
 
-Reverse-engineering / decompilation lab for **The Legend of Zelda: Majora's Mask 3D** (Nintendo 3DS,
-product code `CTR-P-AJRE`). Sibling of [`oot3d-decomp`](../oot3d-decomp): same tooling shape, same
-philosophy — recover MM3D's structures and behavior as ground truth so [`soh3d`](../soh3d)'s Zelda3D
-engine can render MM using OoT3D-style assets instead of guessing from N64 MM (2S2H).
+Reverse engineering and decompilation of *The Legend of Zelda: Majora's Mask 3D*
+(Nintendo 3DS, 2015, Grezzo / Nintendo). The goal is to recover the game's
+structures, functions and behavior from the retail executable, one source file
+at a time, with every name and layout backed by evidence from the binary or
+from the running game.
 
-## Build
-The USA **1.0** executable (asset paths `C:\Jenkins\workspace\joker\...`). Project Restoration
-v110 produces this layout from the USA 1.1 dump (`joker-1_1_0`), so mods that ride on Project
-Restoration use these addresses unchanged: the LDR at 0x1F6524 and `z_player.cpp(28254)` at
-0x64656C are byte-exact in its output. Disassemble that output, never the 1.1 dump itself: code
-between them moves by tens to hundreds of bytes. Named addresses are in `symbols/functions.csv` and
-`include/z3D.h`; cutscene findings in `docs/cutscene.md`. Raw Ghidra output (`build/decomp/`,
-`src/<module>/`) is regenerated locally by the tools and gitignored.
+| key | product code | region | version | executable | status |
+|-----|--------------|--------|---------|------------|--------|
+| `us` | CTR-P-AJRE | USA | 1.0 layout | `.code` (ExeFS) | reverse engineering (primary) |
 
-MM3D has **no public decompilation or symbols**. Everything here is derived empirically:
-- **Static RE** of the decompressed ARM executable (`.code`) and of the RomFS assets (`.gar.lzs`,
-  `.zsi`, `.cmb`, `.csab`). See `tools/extract_code.py`, `docs/formats/`.
-- **Live RE** by driving MM3D in a modded Azahar (same oracle scaffolding oot3d-decomp uses —
-  RAM read/write, screenshot, injected input); tooling migrates from soh3d as it matures.
+MM3D has no public decompilation and ships with no symbols. Everything in this
+repository comes from the retail code image and from watching the game run.
 
-## Immediate need: **Grezzo LzS (`LzS\x01`) decompressor**
+## Goal
 
-Most of MM3D's `/actors/zelda2_*.gar.lzs` archives are actually raw GAR2 (uncompressed) — but a
-significant subset (box, tsubo, obj_tokeidai, tree, milk_bin, ...) are wrapped in Grezzo's own LzS
-container. `soh3d`'s Zelda3D_LookupModel currently rejects those at map-time so the caller falls
-back to the vanilla N64 draw. First goal here: **find the LzS decompression function in `.code`,
-port its exact semantics to C++**, then land the decompressor in `soh3d/Shipwright/cmb3d/`.
+Recover MM3D's code as readable C/C++ and document its data, organized by the
+original source files the developers' own assert strings name (`z_player.cpp`,
+`z_play.cpp`, `MenuMapState.cpp`, and about 100 more). The project only studies
+the game. There is no port and no game data in this repository.
 
-Sample-driven reverse fails: the first control byte 0xFF acts as "8 literals" (verified — produces
-"GAR\\2" + fileSize) and the second control byte 0x5F reads 6 literals + 2 refs producing an output
-window that matches the expected GAR2 header (nTypes / nFiles / typesOff low byte), but the ref
-encoding (2 bytes each producing 3 output bytes of `00 00 00`) doesn't fit any standard 3DS LZ
-variant (LZ11, plain LZ77 either bit-1-lit or bit-1-ref). The refs must be RLE-style or use a
-Grezzo-specific bit split — reversing the function is the tractable route.
+### Scope
 
-## Status
-Bootstrap. `scratch/` holds the decompressed `.code`. Next: load into Ghidra headless, find LzS by
-scanning for the "LzS\\1" magic constant, decompile the callers, extract the algorithm.
+| Piece | On the cartridge | In scope | State today |
+|---|---|---|---|
+| Main executable | ExeFS `.code`, about 5.9 MB loaded at `0x00100000` | yes | 12054 functions inventoried, 174 named in `symbols/functions.csv` |
+| Structures and globals | inside `.code` | yes | `include/z3D.h` |
+| Asset formats | RomFS (`.gar`, `.gar.lzs`, `.zsi`, `.cmb`, `.csab`, `.gzf`) | yes, as formats | `docs/formats/` |
+| System modules and SDK | firmware, `nn::` libraries | no | not studied |
 
-## Relationship to soh3d / oot3d-decomp
-Same conventions:
-- Copyrighted assets (`.3ds`, `.z64`) NEVER committed — provided via env vars in `soh3d/.env`
-  (`ZELDA3D_MM3D_ROM`, `ZELDA3D_MM_ROM`).
-- Tooling that's genuinely shared with oot3d-decomp stays there; MM3D-specific work lives here.
+### Build
 
-Built with AI assistance (Claude and other LLMs).
+The USA **1.0** executable (asset paths `C:\Jenkins\workspace\joker\...`).
+Project Restoration v110 produces this layout from the USA 1.1 dump, so mods
+built on Project Restoration use these addresses unchanged. For example, the LDR
+at `0x1F6524` and the `z_player.cpp(28254)` string at `0x64656C` are byte-exact
+in its output. Disassemble that layout, not the 1.1 dump itself: code between
+those points moves by tens to hundreds of bytes.
+
+## How it works
+
+- **Static RE.** `tools/extract_code.py` pulls `.code` out of a decrypted dump
+  and decompresses it. Ghidra (headless) analyzes it, and the scripts in
+  `tools/` dump functions, decompile them by address and map them to source
+  files.
+- **Source-file attribution.** A function is placed in a module only when its
+  own body loads the address of an assert string naming that `.cpp` file, or
+  when it is called only from such a function. See
+  [`docs/source_file_attribution.md`](./docs/source_file_attribution.md) and
+  [`docs/code_layout.md`](./docs/code_layout.md).
+- **Live RE.** Names and field layouts are checked against the running game in
+  a modded Azahar emulator by reading and writing RAM, injecting input and
+  taking screenshots. A name stays out of the repository until the game's
+  behavior confirms it.
+
+```
+┌──────────────────────────────────────────────────────────────┐
+│  Ghidra headless + tools/*.py + Azahar (live RAM / input)    │
+│  ground truth: the USA 1.0 .code image, base 0x00100000      │
+└──────────────────────────────────────────────────────────────┘
+```
+
+Related work this project draws on (licences and how each is used are in
+[`docs/prior-art.md`](./docs/prior-art.md)):
+- [zeldaret/mm](https://github.com/zeldaret/mm), the N64 decompilation of the
+  engine's ancestor
+- [Project Restoration](https://github.com/leoetlino/project-restoration), for
+  the 1.0 layout and struct names
+
+## Layout
+
+```
+.
+├── include/z3D.h            structures, globals and constants of the 1.0 layout
+├── symbols/functions.csv    named functions: vaddr,name
+├── src/                     decompiled output, one directory per original .cpp
+│                            (regenerated locally, gitignored; see src/README.md)
+├── docs/                    per-subsystem findings (player, camera, UI, save, ...)
+│   └── formats/             RomFS file formats (LzS, GZF, scene files)
+├── tools/                   extraction, Ghidra scripts, attribution
+├── build/                   Ghidra projects and raw decompiler output (gitignored)
+└── scratch/                 your decompressed .code and local work (gitignored)
+```
+
+## Setup
+
+You need your own legally dumped and decrypted copy of the game. This repository
+ships no game data. Never commit any.
+
+```bash
+# 1. Extract and decompress the executable from your decrypted dump.
+#    Set ZELDA3D_TOOLS to the directory holding ctr_romfs.py (the NCCH parser).
+python3 tools/extract_code.py "<your dump>.3ds" scratch/mm3d.code
+
+# 2. Import it into a Ghidra project: ARM little-endian, 32-bit, base 0x00100000.
+analyzeHeadless build/ghidra-mm3d mm3d -import scratch/mm3d.code \
+  -processor ARM:LE:32:v6 -loader BinaryLoader -loader-baseAddr 0x00100000
+
+# 3. Decompile any function by address into build/decomp/.
+MM3D_DECOMP_OUT=$PWD/build/decomp DECOMP_TARGETS=0x001f5e88 \
+  analyzeHeadless build/ghidra-mm3d mm3d -process -noanalysis \
+    -scriptPath tools -postScript DumpDecomp.py
+```
+
+Step 1 should produce a code image whose first bytes disassemble as ARM at
+`0x00100000`:
+
+```bash
+objdump -b binary -m arm --adjust-vma=0x00100000 -D scratch/mm3d.code | head
+```
+
+## Measuring progress
+
+Two figures track progress, and both are regenerated from the image rather than
+typed by hand:
+
+- **Attributed functions.** Functions tied to their original source file on the
+  binary's own evidence. `tools/run_source_attribution.py` regenerates the
+  count. See [`docs/source_file_attribution.md`](./docs/source_file_attribution.md).
+- **Named functions.** Rows in `symbols/functions.csv`, each confirmed in the
+  disassembly or in the running game.
+
+This is not yet a matching decompilation. There is no build that compiles the C
+back into the retail `.code`, so no matched-code percentage is reported.
+
+## Contributing
+
+Contributions are welcome. [`CONTRIBUTING.md`](./CONTRIBUTING.md) covers setup,
+the workflow for identifying and documenting a function, and the rules for
+names. [`docs/STYLE.md`](./docs/STYLE.md) covers naming and file conventions.
+Open an issue to coordinate on something larger or to ask a question.
+
+## Legal
+
+This repository contains no copyrighted Nintendo or Grezzo assets: no ROM, no
+executable, no RomFS files. You must supply your own legally obtained dump. The
+documentation records addresses, structure layouts and file formats observed in
+the retail game for interoperability and research.
+
+Trademarks of *The Legend of Zelda*, *Majora's Mask*, *Nintendo* and *Grezzo*
+belong to their respective holders. This project is for preservation,
+education and non-commercial research.
+
+## License
+
+The original code, tooling and documentation in this repository are released
+under the [MIT License](./LICENSE). This covers only the project's own authored
+work: the tools, the headers, the documentation and the reconstructed code.
+
+It grants no rights to *Majora's Mask 3D* itself. The game, its code and its
+assets remain the property of Nintendo. This is an independent, unofficial
+reverse-engineering project, and it is not affiliated with, authorized by, or
+endorsed by Nintendo or Grezzo.
+
+By contributing, you agree that your contributions are licensed under the same
+MIT License.

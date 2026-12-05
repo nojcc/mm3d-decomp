@@ -116,8 +116,7 @@ CONFIRMED. `prm.first` indexes **u16 slots**, so the byte offset is `first * 2` 
 still read at its declared width. MM3D room CMBs do carry UBYTE prms (OoT3D's are all USHORT, which is
 why `first*2 == first*dtSize` there and the wrong model never surfaced). Fixed in
 `Shipwright/cmb3d/asset/cmb.cpp`; corroborated by noclip's `OcarinaOfTime3D/cmb.ts`
-(`prm.offset = getUint16(0x16) * 2`). Details + verification in
-`debug_journal/2026-07-21-mm-scene-room-pipeline.md`.
+(`prm.offset = getUint16(0x16) * 2`).
 
 NOTE: the engine allocating `index_count << 1` does NOT mean every index is READ as u16 — that mistake
 (forcing uniform u16 reads) was tried and made things strictly worse.

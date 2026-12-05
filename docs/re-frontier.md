@@ -1,34 +1,25 @@
-# RE Frontier — the ordered RE dependency chain toward a faithful port
+# RE frontier
 
-Tracked by `tools/re_frontier.py` (consult it FIRST; update it in the SAME commit
-that changes a step). This is the fine-grained companion to `docs/codemap.md`:
-the codemap says *what subsystem exists*, this says *which ordered RE step is
-real reverse-engineering vs a hack that jumped ahead*.
+The ordered list of reverse-engineering steps, by subsystem. Each step names what it depends on,
+the evidence for it, where it is documented and what is still missing.
 
-**Hard rule (no hacks / no fallbacks):** a `⛔ hack` status is DEBT, never an
-acceptable resting state. It marks a shortcut standing in for absent RE and MUST
-be removed as its real mechanism lands. `re_frontier.py hacks` is the debt list;
-`re_frontier.py next` tells you the next RE-ready step.
+**A shortcut is debt.** A `⛔ hack` status marks a shortcut standing in for missing RE. It is never
+a resting state; it goes away when the real mechanism is understood.
 
-**`re-verified` MEANS FAITHFUL to the real target — not "the mechanism runs."** A
-step is `re-verified` only when its OUTPUT matches the real game/binary (look /
-sound / behavior) on real data. An internal trace ("bytecode reached the call
-site", "N rows attached") is a mechanism check, NOT faithfulness — if it runs but
-the result doesn't match the real target, it is `re-partial` with the
-faithfulness gap named. The user observes the running system; that observation
-overrides any internal trace.
+**`re-verified` means faithful to the real game, not "the mechanism runs."** A step is
+`re-verified` only when its output matches the real game on real data: how it looks, sounds and
+behaves. An internal trace ("the call site was reached", "N rows attached") checks the mechanism,
+not faithfulness. If it runs but the result does not match the game, the step is `re-partial` with
+the gap named. What the running game shows overrides any internal trace.
 
-**Fail fast & loud:** a failure must surface loudly, never silently fall back —
-unless the fallback IS intended behavior of the real target being reproduced.
+**Fail loudly.** A failure must surface, never fall back silently, unless the fallback is the
+real game's own behavior.
 
 Statuses: ✅ re-verified · 🟡 re-partial (honest gap) · 🔬 in-progress ·
 ⛔ hack (debt, must remove) · ⬜ todo · ➖ skip-by-design · ✍ authored · ⏸ blocked (computed).
 
-<!-- Entries are `## <area>` sections holding `### <id> — <title>` headings, each
-     followed by `- <field>: <value>` lines. Prose ANYWHERE in this file — before,
-     between or inside entries — is yours: tools/re_frontier.py edits only the
-     field lines it is told to change and copies everything else through byte for
-     byte, refusing the write if anything else would be lost. -->
+<!-- Entries are `## <area>` sections holding `### <id> — <title>` headings, each followed by
+     `- <field>: <value>` lines (status, deps, evidence, where, gap, notes). -->
 
 ## cutscene
 
