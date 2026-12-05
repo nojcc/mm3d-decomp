@@ -12,4 +12,4 @@ ignore = ["B905", "E501"]
 [lint.per-file-ignores]
 # Ghidra scripts: Ghidra defines currentProgram, monitor, getFunctionAt, ... before it runs them, and
 # under Jython a bare except is what catches Java exceptions too.
-"tools/{AttrDiag,BodyHeuristicLZ77,Blocks,DumpFunctions,FunctionBodies,DumpDecomp,FindPlayerUpdate,HuntLzS,HuntLzS2,FunctionSourceMap,HuntArchiveOpener,FunctionSourceAttribution,SourceFileMap,TraceGarLzsCallers}.py" = ["F821", "E722"]
+"tools/{BodyHeuristicLZ77,Blocks,DumpFunctions,FunctionBodies,DumpDecomp,FindPlayerUpdate,HuntLzS,HuntLzS2,HuntArchiveOpener,TraceGarLzsCallers}.py" = ["F821", "E722"]
