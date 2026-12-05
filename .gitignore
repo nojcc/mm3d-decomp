@@ -8,11 +8,9 @@ __pycache__/
 .env
 
 # Ghidra projects and raw decompiler output are regenerated locally, never tracked.
-build/decomp/
+build/
 src/*/
 /fn_0x*.c
-build/ghidra/
-build/ghidra-*/
 *.lock
 *.lock~
 
