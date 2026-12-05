@@ -73,7 +73,10 @@ the image:
 - the section must be no larger than the original piece (the function, its pool and any
   padding up to the next function). If it fits, nothing else moves.
 
-`python3 compile.py --objects` stops here. It needs no `code.bin`, which is how CI checks the C
+`python3 compile.py --objects` stops here. `python3 compile.py --non-matching` does the same with
+`-DNON_MATCHING`, into `build/us/obj_nonmatching/`, without the size check: it shows that C kept
+under `#ifdef NON_MATCHING` ([`STYLE.md`](./STYLE.md)) still compiles and names real functions.
+That C is never placed. It needs no `code.bin`, which is how CI checks the C
 on every pull request.
 
 ### 3. Write the rest of the image and the linker script
@@ -85,7 +88,9 @@ on every pull request.
   the image (exception tables, debug information).
 - Every name the C uses but does not define becomes an **absolute symbol** in `code.ld`:
   functions from `symbols/functions.csv` (with the Thumb bit set for Thumb functions), globals
-  from `symbols/data.csv`, or the address in a `FUN_`/`DAT_` name. A name with no address
+  from `symbols/data.csv`, source-location strings from `symbols/source_locations.csv`
+  ([`source_file_attribution.md`](./source_file_attribution.md)), or the address in a
+  `FUN_`/`DAT_` name. A name with no address
   stops the build. So a call from C to a function still in the original image links to that
   function's real address.
 
@@ -139,19 +144,18 @@ checkout at `/src`.
 `tools/progress.sh` runs `--setup`, then `objdiff-cli report generate`, and writes
 `progress/report.json`. Contributors commit that report with their C.
 
-## What CI checks without the game
+## Checks, hooks and CI
 
-CI never sees the game, so it cannot run the md5 check. Instead, on every pull request and push
-(`.github/workflows/pr.yml`), it:
+`tools/check.py` runs every check the project has: formatting and lint (clang-format, ruff,
+shellcheck, pinned in `docker/requirements.txt`), the tests, the leak guard, the report checks,
+the site build, `compile.py --objects` with and without `-DNON_MATCHING`, and, when you have the
+game, the full build, `no_game_bytes.py`, `tools/source_locations.py --check` and a fresh progress
+report compared with the committed one. [`CONTRIBUTING.md`](../CONTRIBUTING.md#checks) lists them.
 
-- runs the test suite;
-- runs the leak guard, which rejects game files, the compiler and build output;
-- re-derives the committed report's headline from its own detail (`report_lint.py`);
-- checks that the function table covers `.text` exactly, that the report counts every function
-  once at its table size, and that every matched function is defined in its unit's source file
-  (`text_coverage.py`);
-- downloads the compiler and runs `compile.py --objects`;
-- builds the project site.
-
-On a push to `main`, `progress.yml` uploads the report for decomp.dev, and `pages.yml` publishes
-the site and the badge from it.
+- **Git hooks** (`.githooks/`, installed by `sh tools/install_hooks.sh`): pre-commit runs the
+  formatting and lint checks, pre-push runs all of them in the build image, on a clean tree.
+- **CI** (`.github/workflows/pr.yml`) never sees the game. On every pull request and push it
+  installs the pinned tools and runs `tools/check.py`, where the four checks that need the game
+  skip; a second job downloads the compiler and runs the `objects` check.
+- On a push to `main`, `progress.yml` uploads the report for decomp.dev, and `pages.yml`
+  publishes the site and the badge from it.
