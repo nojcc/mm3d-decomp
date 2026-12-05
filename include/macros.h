@@ -15,6 +15,7 @@
 #define CLAMP_MIN(x, min) ((x) < (min) ? (min) : (x))
 // From zeldaret/mm (CC0-1.0), include/z64math.h.
 #define ABS_ALT(x) ((x) < 0 ? -(x) : (x))
+#define CHECK_FLAG_ALL(flags, mask) (((flags) & (mask)) == (mask))
 #define BINANG_ADD(a, b) ((s16)(a + b))
 #define BINANG_SUB(a, b) ((s16)(a - b))
 #define DOTXYZ(vec1, vec2) ((vec1.x) * (vec2.x) + (vec1.y) * (vec2.y) + (vec1.z) * (vec2.z))

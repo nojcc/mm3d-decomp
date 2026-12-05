@@ -144,10 +144,37 @@ typedef struct SkelAnime {
     /* 0x84 */ SkelJoint* unk_84;     // a second joint table
 } SkelAnime;                          // size = 0x88 (at least)
 
+// How an animation plays (Animation_ChangeImpl); from zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
+// include/z64animation.h.
+typedef enum AnimationMode {
+    /* 0 */ ANIMMODE_LOOP,
+    /* 1 */ ANIMMODE_LOOP_INTERP,
+    /* 2 */ ANIMMODE_ONCE,
+    /* 3 */ ANIMMODE_ONCE_INTERP,
+    /* 4 */ ANIMMODE_LOOP_PARTIAL,
+    /* 5 */ ANIMMODE_LOOP_PARTIAL_INTERP
+} AnimationMode;
+
+typedef enum AnimationTaper {
+    /* -1 */ ANIMTAPER_DECEL = -1,
+    /*  0 */ ANIMTAPER_NONE,
+    /*  1 */ ANIMTAPER_ACCEL
+} AnimationTaper;
+
+// A skeleton animation; its layout is not read yet.
+struct AnimationHeader;
+
 // The calls that queue a skeleton's model (r1 the SkelAnime), from the start of SkelAnime_DrawOpa
 // and of SkelAnime_DrawOpaEx, which takes one more word from its caller.
 #define SKELANIME_DRAW_OPA_QUEUE_CALL 0x48
 #define SKELANIME_DRAW_OPA_EX_QUEUE_CALL 0x40
+
+// Actor.flags bits, the N64 game's names.
+#define ACTOR_FLAG_CAN_PRESS_HEAVY_SWITCHES (1 << 17)
+#define ACTOR_FLAG_CAN_PRESS_SWITCHES (1 << 26)
+
+// An actor with dynamic collision (a platform, a block); its layout is not read yet.
+struct DynaPolyActor;
 
 #define ACTORCAT_PLAYER 2
 #define ACTORCAT_COUNT 12
