@@ -1,7 +1,8 @@
 /* armcc 5.04 b82 matched TU. */
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/code/z_play.c.
- * Function bodies unchanged. */
+ * Function bodies unchanged but for `this`, which is `self` in C++ as in zeldaret/oot3d; MM3D's
+ * SCREEN_WIDTH and SCREEN_HEIGHT are its own (include/z3Dgfx.h). */
 #include "global.h"
 
 extern "C" {
@@ -38,5 +39,19 @@ s16 Play_GetOriginalSceneId(s16 sceneId) {
     }
 
     return sceneId;
+}
+
+bool Play_InCsMode(PlayState* self) {
+    return (self->csCtx.state != CS_STATE_IDLE) || Player_InCsMode(self);
+}
+
+void Play_GetScreenPos(PlayState* self, Vec3f* worldPos, Vec3f* screenPos) {
+    f32 invW;
+
+    // screenPos temporarily stores the projectedPos
+    Actor_GetProjectedPos(self, worldPos, screenPos, &invW);
+
+    screenPos->x = (SCREEN_WIDTH / 2) + (screenPos->x * invW * (SCREEN_WIDTH / 2));
+    screenPos->y = (SCREEN_HEIGHT / 2) - (screenPos->y * invW * (SCREEN_HEIGHT / 2));
 }
 }
