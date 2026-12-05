@@ -178,5 +178,4 @@ s32 Math3D_TriVsTriIntersect(TriNorm* ta, TriNorm* tb, Vec3f* intersect) {
     }
     return false;
 }
-
 }

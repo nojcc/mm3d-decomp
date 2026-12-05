@@ -17,6 +17,7 @@ defines), and one per 64 KB of .text for every function no C file defines yet (t
 only, so it counts as unmatched). Padding and data pieces (config/us/functions.csv
 kind) are left out, so they count neither way.
 """
+
 import csv
 import json
 import os
@@ -34,7 +35,7 @@ class Targets:
         self.version = version
         self.code = code
         self.base = base
-        self.rows = functions            # address -> dict(size, code, thumb, kind)
+        self.rows = functions  # address -> dict(size, code, thumb, kind)
         self.name_at = {}
         for name, addr in names.items():
             self.name_at[addr] = name
@@ -118,8 +119,10 @@ class Targets:
             s_path = os.path.join(build_dir, "target", name + ".s")
             o_path = s_path[:-2] + ".o"
             os.makedirs(os.path.dirname(s_path), exist_ok=True)
-            lines = ["@ Generated from orig/%s/code.bin by compile.py --setup. Never commit." % self.version,
-                     "\t.syntax unified"]
+            lines = [
+                "@ Generated from orig/%s/code.bin by compile.py --setup. Never commit." % self.version,
+                "\t.syntax unified",
+            ]
             for a in addrs:
                 lines += self.function_asm(a)
             with open(s_path, "w") as f:
@@ -153,8 +156,9 @@ def load_functions(path):
     out = {}
     with open(path) as f:
         for r in csv.DictReader(f):
-            out[int(r["address"], 16)] = dict(size=int(r["size"]), code=int(r["code"]),
-                                              thumb=r["thumb"] == "1", kind=r["kind"])
+            out[int(r["address"], 16)] = dict(
+                size=int(r["size"]), code=int(r["code"]), thumb=r["thumb"] == "1", kind=r["kind"]
+            )
     return out
 
 

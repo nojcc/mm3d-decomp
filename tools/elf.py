@@ -3,6 +3,7 @@
 Sections, symbols and REL/RELA relocations; enough for the build, the probe and the
 progress tools without a third-party package.
 """
+
 import collections
 import struct
 
@@ -21,9 +22,22 @@ class Elf:
         self.sections = []
         for i in range(shnum):
             name, typ, flags, addr, off, size, link, info, align, entsize = struct.unpack_from(
-                "<10I", data, shoff + i * shentsize)
-            self.sections.append(dict(index=i, name=name, type=typ, flags=flags, off=off, size=size,
-                                      link=link, info=info, align=align, entsize=entsize))
+                "<10I", data, shoff + i * shentsize
+            )
+            self.sections.append(
+                dict(
+                    index=i,
+                    name=name,
+                    type=typ,
+                    flags=flags,
+                    off=off,
+                    size=size,
+                    link=link,
+                    info=info,
+                    align=align,
+                    entsize=entsize,
+                )
+            )
         strtab = self.sections[shstrndx]
         for s in self.sections:
             s["name"] = self._str(strtab, s["name"])
@@ -34,14 +48,14 @@ class Elf:
             return cls(f.read())
 
     def _str(self, sec, off):
-        b = self.d[sec["off"] + off:]
-        return b[:b.index(b"\0")].decode("latin-1")
+        b = self.d[sec["off"] + off :]
+        return b[: b.index(b"\0")].decode("latin-1")
 
     def data(self, index):
         s = self.sections[index]
         if s["type"] == 8:  # NOBITS
             return b"\0" * s["size"]
-        return self.d[s["off"]:s["off"] + s["size"]]
+        return self.d[s["off"] : s["off"] + s["size"]]
 
     def symbols(self):
         for s in self.sections:
@@ -49,8 +63,15 @@ class Elf:
                 strs = self.sections[s["link"]]
                 for k in range(s["size"] // 16):
                     name, value, size, info, other, shndx = struct.unpack_from("<IIIBBH", self.d, s["off"] + k * 16)
-                    yield dict(index=k, name=self._str(strs, name), value=value, size=size, type=info & 0xF,
-                               bind=info >> 4, shndx=shndx)
+                    yield dict(
+                        index=k,
+                        name=self._str(strs, name),
+                        value=value,
+                        size=size,
+                        type=info & 0xF,
+                        bind=info >> 4,
+                        shndx=shndx,
+                    )
 
     def relocations(self):
         """target section index -> [(offset, type, symbol index)]."""

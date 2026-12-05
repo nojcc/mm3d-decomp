@@ -22,5 +22,4 @@ void CollisionCheck_SetInfo2(CollisionCheckInfo* info, DamageTable* damageTable,
     info->cylYShift = init->cylYShift;
     info->mass = init->mass;
 }
-
 }

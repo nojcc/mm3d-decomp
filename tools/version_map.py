@@ -24,6 +24,7 @@ Usage: python3 tools/version_map.py              build both outputs
        python3 tools/version_map.py 0x1f6524 ...  print the 1.1 address of each 1.0 address
 The module can also be imported: VersionMap(...).to_v11(addr) converts one address.
 """
+
 import bisect
 import collections
 import csv
@@ -52,8 +53,12 @@ def load_exheader(path):
     bss = struct.unpack_from("<I", e, 0x3C)[0]
     text_end = text[0] + text[1] * 0x1000
     data_end = data[0] + data[1] * 0x1000
-    return dict(text=(text[0], text_end), ro=(ro[0], ro[0] + ro[1] * 0x1000),
-                data=(data[0], data_end), bss=(data_end, data_end + bss))
+    return dict(
+        text=(text[0], text_end),
+        ro=(ro[0], ro[0] + ro[1] * 0x1000),
+        data=(data[0], data_end),
+        bss=(data_end, data_end + bss),
+    )
 
 
 def load_functions(path):
@@ -67,8 +72,16 @@ def load_functions(path):
             # compare the contiguous piece that starts at the entry (bodies can include pieces
             # elsewhere: code the compiler shares, or a range split by a literal pool)
             first = int(row.get("first") or 0) or (size if contiguous else 0)
-            out.append(dict(entry=entry, size=size, span=first, contiguous=first > 0,
-                            thumb=row["thumb"] == "1", name=row["name"]))
+            out.append(
+                dict(
+                    entry=entry,
+                    size=size,
+                    span=first,
+                    contiguous=first > 0,
+                    thumb=row["thumb"] == "1",
+                    name=row["name"],
+                )
+            )
     out.sort(key=lambda r: r["entry"])
     return out
 
@@ -145,7 +158,7 @@ class VersionMap:
         self.code = {k: load_code(os.path.join(REPO, "scratch", k, "code.bin")) for k in ("v10", "v11")}
         self.seg = {k: load_exheader(os.path.join(REPO, "scratch", k, "exheader.bin")) for k in ("v10", "v11")}
         self.funcs = {"v10": v10, "v11": v11}
-        self.pairs = []      # (f10, f11, method, score)
+        self.pairs = []  # (f10, f11, method, score)
         self.data_pairs = {}  # v10 addr -> v11 addr
         self._build()
 
@@ -177,7 +190,8 @@ class VersionMap:
         paired10, paired11 = set(), set()
         for i10, i11 in anchors:
             self.pairs.append((self.funcs["v10"][i10], self.funcs["v11"][i11], "exact", 1.0))
-            paired10.add(i10); paired11.add(i11)
+            paired10.add(i10)
+            paired11.add(i11)
         # order pairing inside gaps
         bounds = [(-1, -1)] + anchors + [(len(self.funcs["v10"]), len(self.funcs["v11"]))]
         for (a10, a11), (b10, b11) in zip(bounds, bounds[1:]):
@@ -200,13 +214,16 @@ class VersionMap:
         for n, (_, j) in enumerate(pairs):
             k = bisect.bisect_left(tails, j)
             if k == len(tails):
-                tails.append(j); idx.append(n)
+                tails.append(j)
+                idx.append(n)
             else:
-                tails[k] = j; idx[k] = n
+                tails[k] = j
+                idx[k] = n
             prev[n] = idx[k - 1] if k else None
         out, n = [], idx[-1] if idx else None
         while n is not None:
-            out.append(pairs[n]); n = prev[n]
+            out.append(pairs[n])
+            n = prev[n]
         return out[::-1]
 
     def _in_text(self, k, a):
@@ -258,7 +275,7 @@ class VersionMap:
             self._runs.append((a10, a11, head * unit))
         if tail:
             self._runs.append((a10 + (len(s10) - tail) * unit, a11 + (len(s11) - tail) * unit, tail * unit))
-        mid10, mid11 = s10[head:len(s10) - tail], s11[head:len(s11) - tail]
+        mid10, mid11 = s10[head : len(s10) - tail], s11[head : len(s11) - tail]
         if not mid10 or not mid11:
             return
         sm = difflib.SequenceMatcher(None, mid10, mid11, autojunk=False)
@@ -284,11 +301,12 @@ class VersionMap:
             self._align(a10, b10, a11, b11, 4, lambda c, a, n: normalize(words(c, a, n - n % 4)))
         dlo10, dhi10 = hi10, self.seg["v10"]["data"][1]
         dlo11, dhi11 = hi11, self.seg["v11"]["data"][1]
-        anchors = self._lis(sorted((a, b) for a, b in self.data_pairs.items()
-                                   if dlo10 <= a < dhi10 and dlo11 <= b < dhi11))
+        anchors = self._lis(
+            sorted((a, b) for a, b in self.data_pairs.items() if dlo10 <= a < dhi10 and dlo11 <= b < dhi11)
+        )
         cuts = [(dlo10, dlo11)] + anchors + [(dhi10, dhi11)]
         for (a10, a11), (b10, b11) in zip(cuts, cuts[1:]):
-            self._align(a10, b10, a11, b11, 1, lambda c, a, n: c[a - BASE:a - BASE + n])
+            self._align(a10, b10, a11, b11, 1, lambda c, a, n: c[a - BASE : a - BASE + n])
         self._runs.sort()
         self._run_keys = [r[0] for r in self._runs]
 
@@ -370,8 +388,11 @@ def main():
         f.write("unpaired: v10 %d  v11 %d\n" % (len(fn10) - len(paired10), len(fn11) - len(paired11)))
         f.write("data pairs: %d\n\n" % len(vm.data_pairs))
         f.write("order-paired functions that differ (size or instructions):\n")
-        for f10, f11, method, sc in changed:
-            f.write("  %08x -> %08x  size %d -> %d  score %.3f  %s\n" % (f10["entry"], f11["entry"], f10["size"], f11["size"], sc, f10["name"]))
+        for f10, f11, _method, sc in changed:
+            f.write(
+                "  %08x -> %08x  size %d -> %d  score %.3f  %s\n"
+                % (f10["entry"], f11["entry"], f10["size"], f11["size"], sc, f10["name"])
+            )
         f.write("\nunpaired 1.0 functions:\n")
         for fn in fn10:
             if fn["entry"] not in paired10:

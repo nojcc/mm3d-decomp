@@ -1,4 +1,4 @@
-#@runtime Jython
+# @runtime Jython
 # Ghidra 12 runs headless scripts under PyGhidra, which this host does not have; without
 # this header every script in this directory fails to load with "Python is not available",
 # which is why MM3D had a fully built Ghidra project and zero decompiled output.
@@ -7,14 +7,17 @@
 # Env vars:
 #   MM3D_TARGETS  = comma-separated hex VAs to decompile
 #   MM3D_FORCE    = "1" to force-create missing functions (ARM mode, TMode=0)
-import os, java.math.BigInteger as BigInteger
+import os
+
+import java.math.BigInteger as BigInteger
+from ghidra.app.cmd.disassemble import ArmDisassembleCommand
+from ghidra.app.cmd.function import CreateFunctionCmd
 from ghidra.app.decompiler import DecompInterface
 from ghidra.util.task import ConsoleTaskMonitor
-from ghidra.app.cmd.function import CreateFunctionCmd
-from ghidra.app.cmd.disassemble import ArmDisassembleCommand
 
 # This repository's root: the parent of tools/, which holds this script.
 REPO = os.path.dirname(os.path.dirname(getSourceFile().getAbsolutePath()))
+
 
 # Output dir: $MM3D_DECOMP_OUT, else <repo>/build<sub>.
 def _out_dir(sub=""):
@@ -25,7 +28,8 @@ def _out_dir(sub=""):
         os.makedirs(o)
     return o
 
-OUT = _out_dir('/decomp')
+
+OUT = _out_dir("/decomp")
 
 fm = currentProgram.getFunctionManager()
 af = currentProgram.getAddressFactory().getDefaultAddressSpace()
@@ -67,19 +71,22 @@ def decomp_va(va):
     c = dres.getDecompiledFunction().getC()
     path = os.path.join(OUT, "fn_0x%08x.c" % f.getEntryPoint().getOffset())
     with open(path, "w") as fp:
-        fp.write("// Function at VA 0x%08x - %s (size=%d)\n" % (
-            f.getEntryPoint().getOffset(), f.getName(),
-            f.getBody().getNumAddresses()))
+        fp.write(
+            "// Function at VA 0x%08x - %s (size=%d)\n"
+            % (f.getEntryPoint().getOffset(), f.getName(), f.getBody().getNumAddresses())
+        )
         fp.write(c)
     return f, path
 
 
 env = os.environ.get("MM3D_TARGETS", "").strip()
 if not env:
-    print("no MM3D_TARGETS supplied"); exit()
+    print("no MM3D_TARGETS supplied")
+    exit()
 for tok in env.split(","):
     tok = tok.strip()
-    if not tok: continue
+    if not tok:
+        continue
     va = int(tok, 16)
     f, res = decomp_va(va)
     print("0x%x -> %s" % (va, res))

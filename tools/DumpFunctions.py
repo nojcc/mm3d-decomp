@@ -1,4 +1,4 @@
-#@runtime Jython
+# @runtime Jython
 # Ghidra 12 runs headless scripts under PyGhidra, which this host does not have; without
 # this header every script in this directory fails to load with "Python is not available",
 # which is why MM3D had a fully built Ghidra project and zero decompiled output.
@@ -19,10 +19,10 @@
 #   analyzeHeadless build/ghidra-mm3d mm3d -process code.bin -noanalysis \
 #     -scriptPath tools -postScript DumpFunctions.py
 import os
-from ghidra.util.task import ConsoleTaskMonitor
 
 # This repository's root: the parent of tools/, which holds this script.
 REPO = os.path.dirname(os.path.dirname(getSourceFile().getAbsolutePath()))
+
 
 # Output dir: $MM3D_DECOMP_OUT, else <repo>/build<sub>.
 def _out_dir(sub=""):
@@ -33,7 +33,8 @@ def _out_dir(sub=""):
         os.makedirs(o)
     return o
 
-OUT = _out_dir('')
+
+OUT = _out_dir("")
 
 fm = currentProgram.getFunctionManager()
 listing = currentProgram.getListing()
@@ -57,7 +58,7 @@ with open(os.path.join(OUT, "mm3d_functions.csv"), "w") as fp:
 print("wrote mm3d_functions.csv (%d funcs)" % len(inv))
 
 # 2. Find xrefs to VA 0x00646f84 (the "LzS\0" label).
-tgt = af.getAddress(0x00646f84)
+tgt = af.getAddress(0x00646F84)
 refs = list(currentProgram.getReferenceManager().getReferencesTo(tgt))
 print("xrefs to LzS label: %d" % len(refs))
 lzs_funcs = set()
@@ -66,8 +67,7 @@ for r in refs:
     f = fm.getFunctionContaining(from_a)
     if f:
         lzs_funcs.add(f)
-        print("  xref from 0x%x in fn %s @ 0x%x" %
-              (from_a.getOffset(), f.getName(), f.getEntryPoint().getOffset()))
+        print("  xref from 0x%x in fn %s @ 0x%x" % (from_a.getOffset(), f.getName(), f.getEntryPoint().getOffset()))
 
 # 3. Scan every function for a 4-byte literal-pool entry equal to 0x01537A4C ("LzS\1" LE)
 #    OR the byte-wise CMP with 'L' followed by 'z' (0x4C, 0x7A) as immediates. Both signatures
@@ -88,8 +88,10 @@ for f in fm.getFunctions(True):
                     v = int(o.getValue())
                 except:
                     continue
-                if v == 0x4C: saw_L = True
-                if v == 0x7A: saw_z = True
+                if v == 0x4C:
+                    saw_L = True
+                if v == 0x7A:
+                    saw_z = True
                 if v == MAGIC_LE:
                     saw_ref = True
         # LDR from literal pool: check refs to nearby data equal to MAGIC_LE
@@ -108,9 +110,8 @@ for f in lzs_funcs:
 with open(os.path.join(OUT, "mm3d_lzs_candidates.csv"), "w") as fp:
     fp.write("addr,name,cmp_L,cmp_z,literal_ref,xref_LzS_label\n")
     seen = set()
-    for a, n, l, z, ref in magic_candidates:
-        fp.write("0x%08x,%s,%d,%d,%d,%d\n" % (a, n, int(l), int(z), int(ref),
-                                              int((a, n) in label_funcs)))
+    for a, n, cmp_l, z, ref in magic_candidates:
+        fp.write("0x%08x,%s,%d,%d,%d,%d\n" % (a, n, int(cmp_l), int(z), int(ref), int((a, n) in label_funcs)))
         seen.add((a, n))
     for a, n in label_funcs:
         if (a, n) not in seen:

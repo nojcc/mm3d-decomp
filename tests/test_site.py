@@ -1,4 +1,5 @@
 """site/build.py: the badge and the site print the same figures, all from the committed report."""
+
 import json
 import os
 import re
@@ -11,9 +12,18 @@ sys.path.insert(0, os.path.join(ROOT, "tools", "site"))
 import build as site  # noqa: E402
 
 
-@pytest.mark.parametrize("value,text", [
-    (0, "0%"), (0.06607525, "0.07%"), (0.5, "0.50%"), (1.3, "1.3%"), (5.0, "5%"), (12.54, "12.5%"), (100, "100%"),
-])
+@pytest.mark.parametrize(
+    "value,text",
+    [
+        (0, "0%"),
+        (0.06607525, "0.07%"),
+        (0.5, "0.50%"),
+        (1.3, "1.3%"),
+        (5.0, "5%"),
+        (12.54, "12.5%"),
+        (100, "100%"),
+    ],
+)
 def test_pct(value, text):
     assert site.pct(value) == text
 
@@ -24,8 +34,10 @@ def test_nice_top(v, top):
 
 
 def test_code_map_splits_a_function_across_squares():
-    rows = [dict(address=0x1000, size=0x2000, code=0x1800, thumb=False, kind="func"),
-            dict(address=0x3000, size=0x1000, code=0x1000, thumb=False, kind="pad")]
+    rows = [
+        dict(address=0x1000, size=0x2000, code=0x1800, thumb=False, kind="func"),
+        dict(address=0x3000, size=0x1000, code=0x1000, thumb=False, kind="pad"),
+    ]
     funcs = [dict(address=0x1000, status=site.DECOMPILED)]
     cells = site.code_map(rows, funcs, 0x1000, 0x4000)
     assert cells == [[0x1000, 0x1000, 0x1000], [0x2000, 0x800, 0x800], [0x3000, 0, 0]]

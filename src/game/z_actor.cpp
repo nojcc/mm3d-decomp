@@ -135,5 +135,4 @@ void Actor_ProcessInitChain(Actor* actor, InitChainEntry* chain) {
         sIChainHandlers[chain->type](actor, chain);
     } while ((chain++->cont) != 0);
 }
-
 }

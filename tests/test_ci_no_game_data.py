@@ -1,4 +1,5 @@
 """ci_no_game_data.sh: game data and binaries fail, a degenerate range is void."""
+
 import os
 import subprocess
 
@@ -14,8 +15,17 @@ def run(*args, env=None):
     return subprocess.run(["bash", GUARD, *args], cwd=ROOT, env=e, capture_output=True, text=True).returncode
 
 
-@pytest.mark.parametrize("path", ["orig/us/code.bin", "romfs/actors/zelda2_link.zar", "build/us/code.ld",
-                                  "tools_cache/armcc/armcc.exe", "dump/exheader.bin", "x/game.cia"])
+@pytest.mark.parametrize(
+    "path",
+    [
+        "orig/us/code.bin",
+        "romfs/actors/zelda2_link.zar",
+        "build/us/code.ld",
+        "tools_cache/armcc/armcc.exe",
+        "dump/exheader.bin",
+        "x/game.cia",
+    ],
+)
 def test_denied_paths_fail(path):
     assert run(path) == 1
 

@@ -30,7 +30,7 @@
 set -uo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-cd "$ROOT"
+cd "$ROOT" || exit 77
 
 # Matched case-insensitively against each repository-relative path.
 DENY_RE='\.(bin|cia|3ds|cci|cxi|cfa|app|romfs|exefs|bcsar|bcstm|zar|gar|lzs|o|obj|elf|axf|map|lst|exe|dll|zip|7z)$|^orig/|^build/|^tools_cache/|(^|/)code\.bin|(^|/)exheader'

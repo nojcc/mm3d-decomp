@@ -12,6 +12,7 @@ exheader for .text's bounds. The table holds addresses and sizes only, no game b
 
 Usage: python3 tools/gen_functions.py
 """
+
 import collections
 import csv
 import os
@@ -103,8 +104,12 @@ def split_merged(code, text_lo, text_hi, entries, rows):
                 continue
             p1 = arm_scan.word(code, text_lo, x - 4)
             p2 = arm_scan.word(code, text_lo, x - 8)
-            if (ends_flow(p1) or (k - 1) in pool or p1 == 0
-                    or (p1 == NOP and ((p2 & 0xFFFF4000) == 0xE8BD4000 or ends_flow(p2) or (k - 2) in pool))):
+            if (
+                ends_flow(p1)
+                or (k - 1) in pool
+                or p1 == 0
+                or (p1 == NOP and ((p2 & 0xFFFF4000) == 0xE8BD4000 or ends_flow(p2) or (k - 2) in pool))
+            ):
                 out.append(x)
                 rows[x] = False
                 split.append(x)
@@ -117,8 +122,14 @@ def merge_called_nops(code, text_lo, entries, rows, calls, ptrs):
     drop = set()
     for i, a in enumerate(entries[:-1]):
         nxt = entries[i + 1]
-        if (not rows[a] and nxt == a + 4 and arm_scan.word(code, text_lo, a) == NOP and a in calls
-                and nxt not in calls and nxt not in ptrs):
+        if (
+            not rows[a]
+            and nxt == a + 4
+            and arm_scan.word(code, text_lo, a) == NOP
+            and a in calls
+            and nxt not in calls
+            and nxt not in ptrs
+        ):
             drop.add(nxt)
     print("called NOPs: %d merged with the function after them" % len(drop))
     return [a for a in entries if a not in drop]
@@ -133,9 +144,13 @@ def fix_misread_entries(code, text_lo, entries, rows, calls, ptrs):
     """
     # A function cannot start with a conditional branch: the flags are undefined on
     # entry (AAPCS). Words elsewhere that happen to equal the address do not change that.
-    cand = {a for a in entries if not rows[a]
-            and ((arm_scan.word(code, text_lo, a) >> 25) & 7) == 5
-            and (arm_scan.word(code, text_lo, a) >> 28) not in (0xE, 0xF)}
+    cand = {
+        a
+        for a in entries
+        if not rows[a]
+        and ((arm_scan.word(code, text_lo, a) >> 25) & 7) == 5
+        and (arm_scan.word(code, text_lo, a) >> 28) not in (0xE, 0xF)
+    }
     sources = collections.defaultdict(list)  # candidate -> [(branch address, link)]
     text_hi = entries[-1] + 4
     for off in range(0, text_hi - text_lo, 4):
@@ -199,10 +214,15 @@ def merge_fallthrough(code, text_lo, entries, rows, calls):
                 # Only an unconditional instruction can be a function's last: a word with another
                 # condition is data (a string's tail, a table). pop {.., lr} then NOP is armcc's
                 # chained tail into the next function (split_merged), not a fall-through.
-                if (last is not None and not padded and (last >> 28) == 0xE and not leaves(last)
-                        and (last & 0xFFFF8000) != 0xE8BD0000
-                        and not (len(ws) == 1 and (last & 0xFFFFF000) in (0xE2800000, 0xE2400000))
-                        and classify(code, text_lo, p, a - p, False, ()) == "func"):
+                if (
+                    last is not None
+                    and not padded
+                    and (last >> 28) == 0xE
+                    and not leaves(last)
+                    and (last & 0xFFFF8000) != 0xE8BD0000
+                    and not (len(ws) == 1 and (last & 0xFFFFF000) in (0xE2800000, 0xE2400000))
+                    and classify(code, text_lo, p, a - p, False, ()) == "func"
+                ):
                     merged += 1
                     continue
         out.append(a)
@@ -243,7 +263,10 @@ def merge_jump_tables(entries, table_words, cases, calls):
     function: merged, unless a BL calls it or it is named."""
     with open(os.path.join(REPO, "symbols", "functions.csv")) as f:
         named = {int(r["vaddr"], 16) for r in csv.DictReader(f)}
-    keep = lambda a: a in named or calls.get(a)
+
+    def keep(a):
+        return a in named or calls.get(a)
+
     out = [a for a in entries if keep(a) or (a not in table_words and a not in cases)]
     print("jump tables: %d entries inside a table or on a case merged" % (len(entries) - len(out)))
     return out
@@ -289,10 +312,18 @@ def split_after_return(code, text_lo, text_hi, entries, rows, cases, calls):
                 targets.add(bt[0])
         for k in range(2, n):
             x, w, prev = a + 4 * k, ws[k], ws[k - 1]
-            if (leaves(prev) and k not in pool and (k - 1) not in pool and w not in (0, NOP)
-                    and (w >> 28) == 0xE and (w >> 24) != 0xEA and x not in targets and x not in cases
-                    and x not in calls
-                    and not writes_pc(ws[k - 2])):
+            if (
+                leaves(prev)
+                and k not in pool
+                and (k - 1) not in pool
+                and w not in (0, NOP)
+                and (w >> 28) == 0xE
+                and (w >> 24) != 0xEA
+                and x not in targets
+                and x not in cases
+                and x not in calls
+                and not writes_pc(ws[k - 2])
+            ):
                 out.append(x)
                 rows[x] = False
                 split += 1
@@ -340,8 +371,10 @@ def main():
     bounds = entries + [text_hi]
     big = [(a, b) for a, b in zip(bounds, bounds[1:]) if b - a >= 4096]
     entries, split = split_merged(code, text_lo, text_hi, entries, rows)
-    print("  of them in the %d pieces of 4 KB or more: %d"
-          % (len(big), sum(1 for x in split if any(a < x < b for a, b in big))))
+    print(
+        "  of them in the %d pieces of 4 KB or more: %d"
+        % (len(big), sum(1 for x in split if any(a < x < b for a, b in big)))
+    )
     calls, ptrs = references(code, text_lo, text_hi)
     entries = merge_called_nops(code, text_lo, entries, rows, calls, ptrs)
     entries = fix_misread_entries(code, text_lo, entries, rows, calls, ptrs)

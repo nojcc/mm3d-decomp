@@ -28,8 +28,7 @@ void Flags_SetClear(struct PlayState* play, s32 roomNumber);
 s32 Flags_GetClearTemp(struct PlayState* play, s32 roomNumber);
 void Flags_SetClearTemp(struct PlayState* play, s32 roomNumber);
 void ActorShape_Init(ActorShape* shape, f32 yOffset, ActorShadowFunc shadowDraw, f32 shadowScale);
-void ActorShadow_Draw(struct Actor* actor, struct Lights* lights, struct PlayState* play, s32 arg3,
-                      Color_RGBA8* color);
+void ActorShadow_Draw(struct Actor* actor, struct Lights* lights, struct PlayState* play, s32 arg3, Color_RGBA8* color);
 void ActorShadow_DrawWhiteCircle(struct Actor* actor, struct Lights* lights, struct PlayState* play);
 void ActorShadow_DrawHorse(struct Actor* actor, struct Lights* lights, struct PlayState* play);
 void Actor_ProcessInitChain(struct Actor* actor, InitChainEntry* chain);
@@ -46,8 +45,8 @@ s16 Math_Vec3f_Pitch(Vec3f* a, Vec3f* b);
 void Math_Vec3s_Copy(Vec3s* dest, Vec3s* src);
 void Math_Vec3f_Sum(Vec3f* l, Vec3f* r, Vec3f* dest);
 void Math_Vec3f_Diff(Vec3f* l, Vec3f* r, Vec3f* dest);
-s32 Math3D_TriLineIntersect(Vec3f* v0, Vec3f* v1, Vec3f* v2, f32 nx, f32 ny, f32 nz, f32 originDist,
-                            Vec3f* linePointA, Vec3f* linePointB, Vec3f* intersect, s32 fromFront);
+s32 Math3D_TriLineIntersect(Vec3f* v0, Vec3f* v1, Vec3f* v2, f32 nx, f32 ny, f32 nz, f32 originDist, Vec3f* linePointA,
+                            Vec3f* linePointB, Vec3f* intersect, s32 fromFront);
 void Math_Vec3f_Scale(Vec3f* vec, f32 scale);
 void Math_Vec3f_ScaleAndStore(Vec3f* vec, f32 scale, Vec3f* dest);
 void Math_Vec3f_Lerp(Vec3f* a, Vec3f* b, f32 t, Vec3f* dest);
@@ -74,8 +73,8 @@ void Color_RGB8_Lerp(Color_RGB8* from, Color_RGB8* to, f32 lerp, Color_RGB8* dst
 void* Lib_MemSet(void* buffer, s32 value, size_t size);
 
 // not decompiled yet
-s16 Math_Atan2S(f32 a, f32 b); // 0x1BEEE0
-f32 Rand_ZeroOne(void); // 0x20A6E8
+s16 Math_Atan2S(f32 a, f32 b);     // 0x1BEEE0
+f32 Rand_ZeroOne(void);            // 0x20A6E8
 f32 Rand_CenteredFloat(f32 scale); // 0x22CDE0
 
 // The C library. armcc compiles memset(p, 0, n) to a call of __aeabi_memclr (0x16E4E0) and

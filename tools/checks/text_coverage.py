@@ -18,6 +18,7 @@ numerator. This re-derives both from committed text only, no game data:
 
 Exit codes: 0 pass, 1 fail, 77 a tracked input is absent.
 """
+
 import csv
 import json
 import os
@@ -32,8 +33,15 @@ def load_table(path):
     rows = []
     with open(path) as f:
         for r in csv.DictReader(f):
-            rows.append(dict(address=int(r["address"], 16), size=int(r["size"]), code=int(r["code"]),
-                             thumb=r["thumb"] == "1", kind=r["kind"]))
+            rows.append(
+                dict(
+                    address=int(r["address"], 16),
+                    size=int(r["size"]),
+                    code=int(r["code"]),
+                    thumb=r["thumb"] == "1",
+                    kind=r["kind"],
+                )
+            )
     return rows
 
 
@@ -58,8 +66,10 @@ def check_table(rows, lo, hi):
         problems.append("the table starts at %08x, .text at %08x" % (rows[0]["address"], lo))
     for a, b in zip(rows, rows[1:]):
         if a["address"] + a["size"] != b["address"]:
-            problems.append("%08x + 0x%x is %08x, but the next piece starts at %08x"
-                            % (a["address"], a["size"], a["address"] + a["size"], b["address"]))
+            problems.append(
+                "%08x + 0x%x is %08x, but the next piece starts at %08x"
+                % (a["address"], a["size"], a["address"] + a["size"], b["address"])
+            )
     end = rows[-1]["address"] + rows[-1]["size"]
     if end != hi:
         problems.append("the table ends at %08x, .text at %08x" % (end, hi))
@@ -94,8 +104,9 @@ def check_report(report, rows, names):
                 problems.append("%s: %s is listed twice" % (u["name"], n))
             seen.add(n)
             if int(f["size"]) != want[n]["code"]:
-                problems.append("%s: %s is %s bytes in the report, %d in the table"
-                                % (u["name"], n, f["size"], want[n]["code"]))
+                problems.append(
+                    "%s: %s is %s bytes in the report, %d in the table" % (u["name"], n, f["size"], want[n]["code"])
+                )
             if f.get("fuzzy_match_percent") == 100.0:
                 matched.append(n)
                 if not src:
@@ -119,8 +130,12 @@ def check_report(report, rows, names):
 def main():
     table = os.path.join(ROOT, "config", VERSION, "functions.csv")
     report_path = os.path.join(ROOT, "progress", "report.json")
-    for p in (table, report_path, os.path.join(ROOT, "config", "versions.json"),
-              os.path.join(ROOT, "symbols", "functions.csv")):
+    for p in (
+        table,
+        report_path,
+        os.path.join(ROOT, "config", "versions.json"),
+        os.path.join(ROOT, "symbols", "functions.csv"),
+    ):
         if not os.path.exists(p):
             print("text_coverage: %s is absent" % os.path.relpath(p, ROOT))
             return 77
@@ -142,8 +157,10 @@ def main():
     kinds = {}
     for r in rows:
         kinds[r["kind"]] = kinds.get(r["kind"], 0) + r["size"]
-    print("text_coverage: .text 0x%x-0x%x = %d bytes: func %d (code %d), pad %d, data %d"
-          % (lo, hi, hi - lo, kinds.get("func", 0), total, kinds.get("pad", 0), kinds.get("data", 0)))
+    print(
+        "text_coverage: .text 0x%x-0x%x = %d bytes: func %d (code %d), pad %d, data %d"
+        % (lo, hi, hi - lo, kinds.get("func", 0), total, kinds.get("pad", 0), kinds.get("data", 0))
+    )
     print("text_coverage: %d matched function(s), each defined in its unit's source" % len(matched))
     return 0
 

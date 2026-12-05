@@ -1,0 +1,15 @@
+# Python lint and format settings (ruff). tools/check.py runs both; CI and the git hooks run it.
+line-length = 120
+target-version = "py38"
+
+[lint]
+# pycodestyle errors and warnings, pyflakes, import order, bugbear.
+select = ["E", "W", "F", "I", "B"]
+# zip(strict=) needs Python 3.10, and the Ghidra scripts run under Jython 2.7. The formatter wraps
+# code at line-length; what it cannot wrap (HTML templates, long comments) may run over.
+ignore = ["B905", "E501"]
+
+[lint.per-file-ignores]
+# Ghidra scripts: Ghidra defines currentProgram, monitor, getFunctionAt, ... before it runs them, and
+# under Jython a bare except is what catches Java exceptions too.
+"tools/{AttrDiag,BodyHeuristicLZ77,Blocks,DumpFunctions,FunctionBodies,DumpDecomp,FindPlayerUpdate,HuntLzS,HuntLzS2,FunctionSourceMap,HuntArchiveOpener,FunctionSourceAttribution,SourceFileMap,TraceGarLzsCallers}.py" = ["F821", "E722"]

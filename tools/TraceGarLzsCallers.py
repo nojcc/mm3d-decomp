@@ -1,4 +1,4 @@
-#@runtime Jython
+# @runtime Jython
 # Ghidra 12 runs headless scripts under PyGhidra, which this host does not have; without
 # this header every script in this directory fails to load with "Python is not available",
 # which is why MM3D had a fully built Ghidra project and zero decompiled output.
@@ -7,12 +7,13 @@
 # across ALL blocks so we don't miss ones outside block[0]. Then walks references
 # TO each string and rolls up seed functions + forward call graph.
 import os
-from ghidra.util.task import ConsoleTaskMonitor
+
 from ghidra.app.decompiler import DecompInterface
-from ghidra.program.model.address import AddressSet
+from ghidra.util.task import ConsoleTaskMonitor
 
 # This repository's root: the parent of tools/, which holds this script.
 REPO = os.path.dirname(os.path.dirname(getSourceFile().getAbsolutePath()))
+
 
 # Output dir: $MM3D_DECOMP_OUT, else <repo>/build<sub>.
 def _out_dir(sub=""):
@@ -23,7 +24,8 @@ def _out_dir(sub=""):
         os.makedirs(o)
     return o
 
-OUT = _out_dir('')
+
+OUT = _out_dir("")
 DEC_OUT = os.path.join(OUT, "decomp", "trace")
 SEED_OUT = os.path.join(OUT, "decomp", "seeds")
 for d in (OUT, DEC_OUT, SEED_OUT):
@@ -53,6 +55,7 @@ while cur is not None and cur.compareTo(end) <= 0:
     cur = hit.add(1)
 print("found %d '.gar.lzs' occurrences" % len(starts))
 
+
 # For each hit, walk back through raw memory to find the start of the C string
 # (previous null byte). Then that's the string-VA we look for xrefs to.
 def string_start_va(hit_va):
@@ -63,9 +66,10 @@ def string_start_va(hit_va):
             b = memory.getByte(a.subtract(k + 1)) & 0xFF
         except:
             return hit_va - k
-        if b == 0 or b < 0x20 or b >= 0x7f:
+        if b == 0 or b < 0x20 or b >= 0x7F:
             return hit_va - k
     return hit_va
+
 
 string_vas = set()
 for h in starts:
@@ -110,7 +114,8 @@ for f, _ in frontier:
     reachable[f] = 0
 head = 0
 while head < len(frontier):
-    f, depth = frontier[head]; head += 1
+    f, depth = frontier[head]
+    head += 1
     if depth >= D:
         continue
     try:
@@ -129,10 +134,22 @@ NIBBLE_MASKS = set([0xF, 0xFF, 0xFFF])
 BIT_MASKS = set([0x1, 0x80, 0x2, 0x40, 0x4])
 SHIFTS_OF_INTEREST = set([4, 8, 12])
 
-def is_ldrb(m):  return m in ("ldrb", "ldrb.w", "ldrbt")
-def is_strb(m):  return m in ("strb", "strb.w", "strbt")
-def is_shift(m): return m in ("lsr", "lsl", "asr", "lsrs", "lsls", "asrs")
-def is_mask(m):  return m in ("and", "ands", "bic", "bics", "tst")
+
+def is_ldrb(m):
+    return m in ("ldrb", "ldrb.w", "ldrbt")
+
+
+def is_strb(m):
+    return m in ("strb", "strb.w", "strbt")
+
+
+def is_shift(m):
+    return m in ("lsr", "lsl", "asr", "lsrs", "lsls", "asrs")
+
+
+def is_mask(m):
+    return m in ("and", "ands", "bic", "bics", "tst")
+
 
 scored = []
 for f, depth in reachable.items():
@@ -158,12 +175,17 @@ for f, depth in reachable.items():
         if is_mask(m) or is_shift(m):
             for op_i in range(ins.getNumOperands()):
                 for o in ins.getOpObjects(op_i):
-                    try: v = int(o.getValue())
-                    except: continue
-                    if is_mask(m) and v in NIBBLE_MASKS: nibble += 1
-                    if is_mask(m) and v in BIT_MASKS: bit_mask += 1
-                    if is_shift(m) and v in SHIFTS_OF_INTEREST: shift4 += 1
-        if m and m.startswith("b") and not m.startswith("bl") and not m.startswith("bx") and m not in ("bic","bics"):
+                    try:
+                        v = int(o.getValue())
+                    except:
+                        continue
+                    if is_mask(m) and v in NIBBLE_MASKS:
+                        nibble += 1
+                    if is_mask(m) and v in BIT_MASKS:
+                        bit_mask += 1
+                    if is_shift(m) and v in SHIFTS_OF_INTEREST:
+                        shift4 += 1
+        if m and m.startswith("b") and not m.startswith("bl") and not m.startswith("bx") and m not in ("bic", "bics"):
             for r in ins.getReferencesFrom():
                 to = r.getToAddress()
                 if to and int(to.getOffset()) < int(ins.getAddress().getOffset()):
@@ -171,11 +193,33 @@ for f, depth in reachable.items():
                     break
     if ldrb_strb == 0:
         continue
-    score = 3*min(ldrb_strb,6) + 2*min(postinc,6) + 2*min(bit_mask,4) + 2*min(nibble,4) + 2*min(shift4,4) + min(back,8)
-    if 60 <= L <= 350: score += 5
-    elif L > 800: score -= 3
-    scored.append((score, depth, int(f.getEntryPoint().getOffset()), f.getName(), L,
-                   ldrb_strb, postinc, bit_mask, nibble, shift4, back))
+    score = (
+        3 * min(ldrb_strb, 6)
+        + 2 * min(postinc, 6)
+        + 2 * min(bit_mask, 4)
+        + 2 * min(nibble, 4)
+        + 2 * min(shift4, 4)
+        + min(back, 8)
+    )
+    if 60 <= L <= 350:
+        score += 5
+    elif L > 800:
+        score -= 3
+    scored.append(
+        (
+            score,
+            depth,
+            int(f.getEntryPoint().getOffset()),
+            f.getName(),
+            L,
+            ldrb_strb,
+            postinc,
+            bit_mask,
+            nibble,
+            shift4,
+            back,
+        )
+    )
 
 scored.sort(reverse=True)
 csv_path = os.path.join(OUT, "mm3d_lz77_from_garlzs.csv")
@@ -192,21 +236,26 @@ for r in scored[:20]:
     score, depth, va = r[0], r[1], r[2]
     addr = af.getAddress(va)
     f = fm.getFunctionContaining(addr)
-    if not f: continue
+    if not f:
+        continue
     dres = di.decompileFunction(f, 60, mon)
-    if not (dres and dres.decompileCompleted()): continue
+    if not (dres and dres.decompileCompleted()):
+        continue
     c = dres.getDecompiledFunction().getC()
     path = os.path.join(DEC_OUT, "s%03d_d%d_fn_0x%08x.c" % (score, depth, va))
     with open(path, "w") as fp:
         fp.write("// score=%d depth=%d va=0x%08x name=%s size=%d\n" % (score, depth, va, r[3], r[4]))
-        fp.write("// ldrb_strb=%d postinc=%d bit_mask=%d nibble=%d shift4=%d back=%d\n" %
-                 (r[5], r[6], r[7], r[8], r[9], r[10]))
+        fp.write(
+            "// ldrb_strb=%d postinc=%d bit_mask=%d nibble=%d shift4=%d back=%d\n"
+            % (r[5], r[6], r[7], r[8], r[9], r[10])
+        )
         fp.write(c)
     print("wrote %s" % path)
 
 for f in list(seed_funcs)[:8]:
     dres = di.decompileFunction(f, 60, mon)
-    if not (dres and dres.decompileCompleted()): continue
+    if not (dres and dres.decompileCompleted()):
+        continue
     c = dres.getDecompiledFunction().getC()
     va = int(f.getEntryPoint().getOffset())
     path = os.path.join(SEED_OUT, "seed_fn_0x%08x.c" % va)

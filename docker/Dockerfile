@@ -16,7 +16,7 @@ ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update && apt-get install -y --no-install-recommends \
         ca-certificates curl unzip git \
         cmake ninja-build make \
-        python3 python3-git \
+        python3 python3-git python3-pip \
         binutils-arm-none-eabi \
     && rm -rf /var/lib/apt/lists/*
 
@@ -38,5 +38,12 @@ RUN curl -fsSL -o /tmp/ctrtool.zip \
     && echo "${CTRTOOL_SHA256}  /tmp/ctrtool.zip" | sha256sum -c - \
     && unzip -o /tmp/ctrtool.zip -d /usr/local/bin \
     && chmod +x /usr/local/bin/ctrtool && rm /tmp/ctrtool.zip
+
+# Formatters, linters and the test runner, pinned (tools/check.py checks the versions).
+COPY requirements.txt /tmp/requirements.txt
+RUN pip3 install --no-cache-dir --break-system-packages -r /tmp/requirements.txt && rm /tmp/requirements.txt
+
+# The checkout is mounted at /src and owned by your user, not root: let git read it.
+RUN git config --system --add safe.directory /src
 
 WORKDIR /src
