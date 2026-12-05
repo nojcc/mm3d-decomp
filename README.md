@@ -1,5 +1,7 @@
 # mm3d-decomp
 
+[![PR checks](https://github.com/nojcc/mm3d-decomp/actions/workflows/pr.yml/badge.svg)](https://github.com/nojcc/mm3d-decomp/actions/workflows/pr.yml)
+
 Reverse engineering and decompilation of *The Legend of Zelda: Majora's Mask 3D*
 (Nintendo 3DS, 2015, Grezzo / Nintendo). The goal is to recover the game's
 structures, functions and behavior from the retail executable, one source file
@@ -151,6 +153,13 @@ tools/progress.sh
   function in C that does not match breaks the build.
 - **Units:** one per source file in `src/`, plus one per 64 KB of `.text` for the
   functions no C file has yet.
+
+Today: 69 functions, 3,512 of 5,315,152 bytes of code (0.07%).
+
+On every push to `main`, [`progress.yml`](./.github/workflows/progress.yml) uploads the report
+as the `us_report` artifact, the form decomp.dev reads. The project is not listed on
+[decomp.fun](https://decomp.fun) yet: listing asks for 5% of the code. Code and function badges
+will come from there once it is.
 
 CI re-derives the figures from the committed source tree and fails if the
 committed report disagrees ([`docs/STYLE.md`](./docs/STYLE.md) covers naming).
