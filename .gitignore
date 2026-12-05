@@ -1,0 +1,17 @@
+scratch/
+*.3ds
+*.code
+*.code.raw
+*.bin
+__pycache__/
+*.pyc
+.env
+
+# Ghidra projects and raw decompiler output are regenerated locally, never tracked.
+build/decomp/
+src/*/
+/fn_0x*.c
+build/ghidra/
+build/ghidra-*/
+*.lock
+*.lock~
