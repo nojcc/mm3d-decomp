@@ -1,0 +1,104 @@
+name: PR checks
+
+# Gates for every pull request (forks included) and every push to main, after God
+# Hand's pr.yml. The game is not redistributable, so CI never builds code.bin and
+# never sees game data. The byte match itself is checked locally with compile.py and
+# objdiff (CONTRIBUTING.md).
+#
+#   checks     the pytest suite, the game-data leak guard, the report lint and the
+#              .text coverage check: Python and git only.
+#   c-objects  downloads the public compiler the way a fresh clone does and compiles
+#              every file in src/, then checks that each C function names an entry
+#              of the committed function table and fits it.
+#
+# Exit codes: 0 pass, 1 violation, 2 void (the gate could not determine its input),
+# 77 a prerequisite is absent. No code is turned into a pass here: everything these
+# gates read is tracked, so a 77 means the checkout lost something and the gate
+# checked nothing. That is red, not green.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout (full history for the diff guard)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install test dependencies
+        run: python -m pip install --upgrade pip pytest
+
+      - name: Run test suite
+        run: python -m pytest tests/ -q
+
+      # On a pull request the base is the target commit. On a push it is the commit
+      # main pointed at before the push: origin/main is the pushed commit itself, so
+      # it would make the range empty and the guard vacuous.
+      - name: Resolve the diff base
+        id: diff_base
+        env:
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
+        run: |
+          set -uo pipefail
+          ZERO=0000000000000000000000000000000000000000
+          base=""
+          if [ -n "${PR_BASE:-}" ]; then
+            base="$PR_BASE"; src="pull_request.base.sha"
+          elif [ -n "${PUSH_BEFORE:-}" ] && [ "$PUSH_BEFORE" != "$ZERO" ] \
+               && git cat-file -e "${PUSH_BEFORE}^{commit}" 2>/dev/null; then
+            base="$PUSH_BEFORE"; src="push.before"
+          elif git rev-parse --verify -q 'HEAD^{commit}' >/dev/null; then
+            base="$(git rev-parse HEAD^)"; src="HEAD^ fallback"
+          else
+            src="none"
+          fi
+          echo "resolved diff base: ${base:-<empty>} (source: $src)"
+          echo "sha=$base" >> "$GITHUB_OUTPUT"
+
+      - name: Guard against committed game data
+        env:
+          DIFF_BASE: ${{ steps.diff_base.outputs.sha }}
+        run: bash tools/checks/ci_no_game_data.sh
+
+      - name: Lint progress report consistency
+        run: python3 tools/checks/report_lint.py
+
+      - name: Check the report covers .text and matches only defined functions
+        run: python3 tools/checks/text_coverage.py
+
+  c-objects:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install the toolchain
+        env:
+          WIBO_VERSION: "1.2.0"
+          WIBO_SHA256: 2575d3b0a2f408b2c2b0850db56f1af5d005a138394a6774eba77b6708ecc304
+        run: |
+          set -eu
+          sudo apt-get update -q
+          sudo apt-get install -yq binutils-arm-none-eabi
+          curl -fsSL -o wibo "https://github.com/decompals/wibo/releases/download/${WIBO_VERSION}/wibo-i686"
+          echo "${WIBO_SHA256}  wibo" | sha256sum -c -
+          sudo install -m 755 wibo /usr/local/bin/wibo
+          sh tools/setup_toolchain.sh
+
+      - name: Compile src/ and check every function's name and size
+        run: python3 compile.py --objects

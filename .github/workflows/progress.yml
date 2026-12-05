@@ -1,0 +1,35 @@
+name: Upload progress report
+
+# decomp.dev: on every push to main, upload the committed objdiff report as the
+# artifact "<version>_report". Once the repository is registered at
+# https://decomp.dev, decomp.dev reads that artifact for the progress page and badges.
+#
+# The report is generated locally (tools/progress.sh) from the contributor's own
+# code.bin and committed as progress/report.json, so this job builds nothing and
+# needs no compiler. pr.yml lints it (report_lint.py, text_coverage.py).
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify the report exists
+        run: test -f progress/report.json
+
+      - name: Upload progress report
+        uses: actions/upload-artifact@v4
+        with:
+          name: us_report
+          path: progress/report.json
+          if-no-files-found: error
