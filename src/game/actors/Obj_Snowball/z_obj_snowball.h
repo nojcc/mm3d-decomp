@@ -14,7 +14,7 @@ extern "C" {
 
 typedef struct ObjSnowball {
     /* 0x000 */ Actor actor;
-} ObjSnowball; // size = 0x148 (at least)
+} ObjSnowball; // size = 0x1F8 (at least)
 
 #ifdef __cplusplus
 }

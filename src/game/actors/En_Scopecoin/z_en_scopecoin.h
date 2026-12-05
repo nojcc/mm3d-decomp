@@ -13,7 +13,7 @@ extern "C" {
 
 typedef struct EnScopecoin {
     /* 0x000 */ Actor actor;
-} EnScopecoin; // size = 0x148 (at least)
+} EnScopecoin; // size = 0x1F8 (at least)
 
 #ifdef __cplusplus
 }

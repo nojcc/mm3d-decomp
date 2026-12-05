@@ -11,7 +11,7 @@ extern "C" {
 
 typedef struct EnMaYto {
     /* 0x000 */ Actor actor;
-} EnMaYto; // size = 0x148 (at least)
+} EnMaYto; // size = 0x1F8 (at least)
 
 s32 EnMaYto_TryFindRomani(EnMaYto* self, PlayState* play); // 0x4065DC
 void EnMaYto_ChooseAction(EnMaYto* self, PlayState* play); // 0x4CDBA4

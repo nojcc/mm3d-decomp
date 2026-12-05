@@ -121,6 +121,7 @@ f32 Math_SmoothStepToF(f32* pValue, f32 target, f32 fraction, f32 step, f32 minS
 s32 Math_StepToF(f32* pValue, f32 target, f32 step);                                     // 0x22CDFC
 struct Actor* Item_DropCollectible(struct PlayState* play, Vec3f* spawnPos, u32 params); // 0x238174
 s32 func_800A8150(s32 index);                                                            // 0x418D08
+s32 Actor_HasParent(struct Actor* actor, struct PlayState* play);                        // 0x389A78
 s32 Actor_TextboxIsClosing(struct Actor* actor, struct PlayState* play);                 // 0x41A454
 void Message_StartTextbox(struct PlayState* play, u16 textId, struct Actor* actor);      // 0x21B8EC
 void EffectSs_Spawn(struct PlayState* play, s32 type, s32 priority, void* initParams);   // 0x22166C
