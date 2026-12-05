@@ -50,6 +50,9 @@ extern OsCriticalSection gGspInterruptLock; // 0x007C0F50
 // rows a line, its y leftwards across it; the pass sets its scissor to the whole target.
 #define TOP_SCREEN_TARGET_WIDTH 480
 #define TOP_SCREEN_TARGET_HEIGHT 400
+// The top screen as the game's projections see it (Play_GetScreenPos); the N64 game's are 320x240.
+#define SCREEN_WIDTH 400
+#define SCREEN_HEIGHT 240
 
 // Where the GPU driver writes its next PICA command (a value, then its header) and the end of the
 // list it writes into; the game's own register writes (0x146AB8, the GL state flush at 0x10BAD4) go

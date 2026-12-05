@@ -112,22 +112,25 @@ s32 BgCheck_SphVsFirstPolyImpl(CollisionContext* colCtx, u16 xpFlags, CollisionP
                                Vec3f* center, f32 radius, struct Actor* actor, u16 bciFlags); // 0x22CA20
 void Actor_PlaySfx(struct Actor* actor, u32 sfxId); // 0x226000: MM3D's sound ids are wider than the N64 game's u16
 void Animation_ChangeImpl(SkelAnime* skelAnime, struct AnimationHeader* animation, f32 playSpeed, f32 startFrame,
-                          f32 endFrame, u8 mode, f32 morphFrames, s8 taper);             // 0x48E850
-void Actor_WorldToActorCoords(struct Actor* actor, Vec3f* offset, Vec3f* point);         // 0x514CFC
-void Actor_MoveWithGravity(struct Actor* actor);                                         // 0x212988
-void AudioOcarina_SetInstrument(u8 ocarinaInstrumentId);                                 // 0x1DF230
-void AudioOcarina_SetPlaybackSong(s8 songIndexPlusOne, u8 playbackState);                // 0x1CEF54
-f32 Math_SmoothStepToF(f32* pValue, f32 target, f32 fraction, f32 step, f32 minStep);    // 0x222FD8
-s32 Math_StepToF(f32* pValue, f32 target, f32 step);                                     // 0x22CDFC
-struct Actor* Item_DropCollectible(struct PlayState* play, Vec3f* spawnPos, u32 params); // 0x238174
-s32 func_800A8150(s32 index);                                                            // 0x418D08
-s32 Actor_HasParent(struct Actor* actor, struct PlayState* play);                        // 0x389A78
-s32 SkelAnime_Update(SkelAnime* skelAnime);                                              // 0x4E7918
-s32 Player_GetMask(struct PlayState* play);                                              // 0x24B230
-s32 Math_ScaledStepToS(s16* pValue, s16 target, s16 step);                               // 0x22E13C
-s32 Actor_TextboxIsClosing(struct Actor* actor, struct PlayState* play);                 // 0x41A454
-void Message_StartTextbox(struct PlayState* play, u16 textId, struct Actor* actor);      // 0x21B8EC
-void EffectSs_Spawn(struct PlayState* play, s32 type, s32 priority, void* initParams);   // 0x22166C
+                          f32 endFrame, u8 mode, f32 morphFrames, s8 taper);                         // 0x48E850
+void Actor_WorldToActorCoords(struct Actor* actor, Vec3f* offset, Vec3f* point);                     // 0x514CFC
+void Actor_MoveWithGravity(struct Actor* actor);                                                     // 0x212988
+void AudioOcarina_SetInstrument(u8 ocarinaInstrumentId);                                             // 0x1DF230
+void AudioOcarina_SetPlaybackSong(s8 songIndexPlusOne, u8 playbackState);                            // 0x1CEF54
+f32 Math_SmoothStepToF(f32* pValue, f32 target, f32 fraction, f32 step, f32 minStep);                // 0x222FD8
+s32 Math_StepToF(f32* pValue, f32 target, f32 step);                                                 // 0x22CDFC
+struct Actor* Item_DropCollectible(struct PlayState* play, Vec3f* spawnPos, u32 params);             // 0x238174
+s32 func_800A8150(s32 index);                                                                        // 0x418D08
+s32 Actor_HasParent(struct Actor* actor, struct PlayState* play);                                    // 0x389A78
+s32 SkelAnime_Update(SkelAnime* skelAnime);                                                          // 0x4E7918
+s32 Player_GetMask(struct PlayState* play);                                                          // 0x24B230
+s32 Math_ScaledStepToS(s16* pValue, s16 target, s16 step);                                           // 0x22E13C
+s32 Player_InCsMode(struct PlayState* play);                                                         // 0x1E71C0
+void Actor_GetProjectedPos(struct PlayState* play, Vec3f* worldPos, Vec3f* projectedPos, f32* invW); // 0x1BFE30
+u32 SurfaceType_GetData(CollisionContext* colCtx, CollisionPoly* poly, s32 bgId, s32 dataIdx);       // 0x220574
+s32 Actor_TextboxIsClosing(struct Actor* actor, struct PlayState* play);                             // 0x41A454
+void Message_StartTextbox(struct PlayState* play, u16 textId, struct Actor* actor);                  // 0x21B8EC
+void EffectSs_Spawn(struct PlayState* play, s32 type, s32 priority, void* initParams);               // 0x22166C
 s16 Math_Atan2S_XY(f32 x, f32 y);                                            // 0x1BEEE0, runs on into Math_Atan2S
 VecSph OLib_Vec3fToVecSph(Vec3f* vec);                                       // 0x1C84DC
 f32 Rand_ZeroOne(void);                                                      // 0x20A6E8

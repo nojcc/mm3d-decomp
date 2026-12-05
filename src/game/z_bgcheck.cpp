@@ -180,4 +180,14 @@ s32 BgCheck_SphVsFirstWall(CollisionContext* colCtx, Vec3f* center, f32 radius) 
     return BgCheck_SphVsFirstPolyImpl(colCtx, COLPOLY_IGNORE_NONE, &poly, &bgId, center, radius, NULL,
                                       BGCHECK_IGNORE_FLOOR | BGCHECK_IGNORE_CEILING);
 }
+
+u32 SurfaceType_GetConveyorDirection(CollisionContext* colCtx, CollisionPoly* poly, s32 bgId) {
+    u32 data;
+
+    data = SurfaceType_GetData(colCtx, poly, bgId, 1) >> 21;
+    if (colCtx->flags & 1) {
+        data += 0x20;
+    }
+    return data & 0x3F;
+}
 }

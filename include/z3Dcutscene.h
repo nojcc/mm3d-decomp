@@ -18,6 +18,15 @@ typedef struct CsCmdActorCue {
     /* 0x24 */ Vec3f normal;
 } CsCmdActorCue; // size = 0x30
 
+// From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64cutscene.h.
+typedef enum CutsceneState {
+    /* 0 */ CS_STATE_IDLE,
+    /* 1 */ CS_STATE_START,
+    /* 2 */ CS_STATE_RUN,
+    /* 3 */ CS_STATE_STOP,
+    /* 4 */ CS_STATE_RUN_UNSTOPPABLE
+} CutsceneState;
+
 typedef struct CutsceneContext {
     /* 0x000 */ char unk_000[0x20];
     /* 0x020 */ uint16_t curFrame;
@@ -25,7 +34,7 @@ typedef struct CutsceneContext {
     /* 0x044 */ CsCmdActorCue* actorCues[10]; // one per cue channel; the count is the N64 game's
     /* 0x06C */ char unk_06C[0x1F4];
     /* 0x260 */ void* script;
-    /* 0x264 */ uint8_t state; // 2 while a script runs
+    /* 0x264 */ uint8_t state; // CutsceneState: CS_STATE_RUN (2) while a script runs
 } CutsceneContext;
 
 // A cutscene script (.jdb), stored in its scene's _info.zsi. Its commands follow the header.
