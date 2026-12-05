@@ -80,6 +80,18 @@ void Color_RGB8_Lerp(Color_RGB8* from, Color_RGB8* to, f32 lerp, Color_RGB8* dst
 void* Lib_MemSet(void* buffer, s32 value, size_t size);
 
 // not decompiled yet
+f32 BgCheck_RaycastFloorImpl(struct PlayState* play, CollisionContext* colCtx, u16 xpFlags, CollisionPoly** outPoly,
+                             s32* outBgId, Vec3f* pos, struct Actor* actor, u32 arg7, f32 checkDist,
+                             s32 arg9); // 0x227ECC
+s32 BgCheck_CheckWallImpl(CollisionContext* colCtx, u16 xpFlags, Vec3f* posResult, Vec3f* posNext, Vec3f* posPrev,
+                          f32 radius, CollisionPoly** outPoly, s32* outBgId, struct Actor* actor, f32 checkHeight,
+                          u8 argA); // 0x1EC610
+s32 BgCheck_CheckCeilingImpl(CollisionContext* colCtx, u16 xpFlags, f32* outY, Vec3f* pos, f32 checkHeight,
+                             CollisionPoly** outPoly, s32* outBgId, struct Actor* actor); // 0x1D35A4
+s32 BgCheck_CheckLineAgainstSSList(StaticLineTest* arg0);                                 // 0x1D2A84
+s32 BgCheck_SphVsFirstPolyImpl(CollisionContext* colCtx, u16 xpFlags, CollisionPoly** outPoly, s32* outBgId,
+                               Vec3f* center, f32 radius, struct Actor* actor, u16 bciFlags); // 0x22CA20
+void EffectSs_Spawn(struct PlayState* play, s32 type, s32 priority, void* initParams);        // 0x22166C
 s16 Math_Atan2S_XY(f32 x, f32 y);      // 0x1BEEE0, runs on into Math_Atan2S
 VecSph OLib_Vec3fToVecSph(Vec3f* vec); // 0x1C84DC
 f32 Rand_ZeroOne(void);                // 0x20A6E8

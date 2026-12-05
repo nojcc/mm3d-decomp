@@ -1,0 +1,166 @@
+// Soft sprite effects: the type of each, and the parameters its spawn function fills in.
+// From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/tables/effect_ss_table.h and the
+// effects' headers in src/overlays/effects. MM3D's spawn functions (z_effect_soft_sprite_old_init.cpp)
+// compile to the same bytes over these, which confirms every field they write and each type's value.
+#ifndef MM3D_Z3DEFFECT_H
+#define MM3D_Z3DEFFECT_H
+
+#include "color.h"
+#include "z3Dmath.h"
+
+struct Actor;
+
+typedef enum EffectSsType {
+    /* 0x00 */ EFFECT_SS_DUST,
+    /* 0x01 */ EFFECT_SS_KIRAKIRA,
+    /* 0x02 */ EFFECT_SS_UNSET_02,
+    /* 0x03 */ EFFECT_SS_BOMB2,
+    /* 0x04 */ EFFECT_SS_BLAST,
+    /* 0x05 */ EFFECT_SS_G_SPK,
+    /* 0x06 */ EFFECT_SS_D_FIRE,
+    /* 0x07 */ EFFECT_SS_BUBBLE,
+    /* 0x08 */ EFFECT_SS_UNSET_08,
+    /* 0x09 */ EFFECT_SS_G_RIPPLE,
+    /* 0x0A */ EFFECT_SS_G_SPLASH,
+    /* 0x0B */ EFFECT_SS_UNSET_0B,
+    /* 0x0C */ EFFECT_SS_G_FIRE,
+    /* 0x0D */ EFFECT_SS_LIGHTNING,
+    /* 0x0E */ EFFECT_SS_DT_BUBBLE,
+    /* 0x0F */ EFFECT_SS_HAHEN,
+    /* 0x10 */ EFFECT_SS_STICK,
+    /* 0x11 */ EFFECT_SS_SIBUKI,
+    /* 0x12 */ EFFECT_SS_UNSET_12,
+    /* 0x13 */ EFFECT_SS_UNSET_13,
+    /* 0x14 */ EFFECT_SS_STONE1,
+    /* 0x15 */ EFFECT_SS_HITMARK,
+    /* 0x16 */ EFFECT_SS_FHG_FLASH,
+    /* 0x17 */ EFFECT_SS_K_FIRE,
+    /* 0x18 */ EFFECT_SS_SOLDER_SRCH_BALL,
+    /* 0x19 */ EFFECT_SS_KAKERA,
+    /* 0x1A */ EFFECT_SS_ICE_PIECE,
+    /* 0x1B */ EFFECT_SS_EN_ICE,
+    /* 0x1C */ EFFECT_SS_FIRE_TAIL,
+    /* 0x1D */ EFFECT_SS_EN_FIRE,
+    /* 0x1E */ EFFECT_SS_EXTRA,
+    /* 0x1F */ EFFECT_SS_UNSET_1F,
+    /* 0x20 */ EFFECT_SS_DEAD_DB,
+    /* 0x21 */ EFFECT_SS_DEAD_DD,
+    /* 0x22 */ EFFECT_SS_DEAD_DS,
+    /* 0x23 */ EFFECT_SS_UNSET_23,
+    /* 0x24 */ EFFECT_SS_ICE_SMOKE,
+    /* 0x25 */ EFFECT_EN_ICE_BLOCK,
+    /* 0x26 */ EFFECT_SS_SBN,
+    /* 0x27 */ EFFECT_SS_MAX
+} EffectSsType;
+
+typedef enum FhgFlashType {
+    /* 0 */ FHGFLASH_LIGHTBALL,
+    /* 1 */ FHGFLASH_SHOCK
+} FhgFlashType;
+
+typedef struct {
+    /* 0x00 */ Vec3f pos;
+    /* 0x0C */ u8 type;
+    /* 0x0D */ u8 customColor;
+    /* 0x0E */ s16 scale;
+    /* 0x10 */ Color_RGBA8 primColor;
+    /* 0x14 */ Color_RGBA8 envColor;
+} EffectSsGSplashInitParams; // size = 0x18
+
+typedef struct {
+    /* 0x00 */ Vec3f pos;
+    /* 0x0C */ s16 radius;
+    /* 0x0E */ s16 radiusMax;
+    /* 0x10 */ s16 life;
+} EffectSsGRippleInitParams; // size = 0x14
+
+typedef struct {
+    /* 0x00 */ Vec3f pos;
+    /* 0x0C */ Vec3f velocity;
+    /* 0x18 */ Vec3f accel;
+    /* 0x24 */ Color_RGBA8 primColor;
+    /* 0x28 */ Color_RGBA8 envColor;
+    /* 0x2C */ s16 scale;
+    /* 0x2E */ s16 scaleStep;
+    /* 0x30 */ s16 life;
+    /* 0x32 */ u16 drawFlags;
+    /* 0x34 */ u8 updateMode;
+} EffectSsDustInitParams; // size = 0x38
+
+typedef struct {
+    /* 0x00 */ Vec3f pos;
+    /* 0x0C */ Vec3f velocity;
+    /* 0x18 */ Vec3f accel;
+    /* 0x24 */ s16 scale;
+    /* 0x26 */ u8 params;
+    /* 0x28 */ struct Actor* actor;
+    /* 0x2C */ u8 type;
+} EffectSsFhgFlashInitParams; // size = 0x30
+
+typedef struct {
+    /* 0x00 */ Vec3f pos;
+    /* 0x0C */ f32 yPosOffset;
+    /* 0x10 */ f32 yPosRandScale;
+    /* 0x14 */ f32 xzPosRandScale;
+    /* 0x18 */ f32 scale;
+} EffectSsBubbleInitParams; // size = 0x1C
+
+typedef struct {
+    /* 0x00 */ Vec3f pos;
+} EffectSsGFireInitParams; // size = 0xC
+
+typedef struct {
+    /* 0x00 */ Vec3f pos;
+    /* 0x0C */ Vec3f velocity;
+    /* 0x18 */ Vec3f accel;
+    /* 0x24 */ s16 scaleMax;
+    /* 0x26 */ u8 type;
+} EffectSsKFireInitParams; // size = 0x28
+
+typedef struct {
+    /* 0x00 */ Vec3f pos;
+    /* 0x0C */ Vec3f velocity;
+    /* 0x18 */ Vec3f accel;
+    /* 0x24 */ s16 scale;
+    /* 0x26 */ s16 scoreIndex;
+} EffectSsExtraInitParams; // size = 0x28
+
+typedef struct {
+    /* 0x00 */ Vec3f pos;
+    /* 0x0C */ Vec3f velocity;
+    /* 0x18 */ Vec3f accel;
+    /* 0x24 */ s16 scale;
+} EffectSsIceSmokeInitParams; // size = 0x28
+
+typedef struct {
+    /* 0x00 */ Vec3f pos;
+    /* 0x0C */ Vec3f velocity;
+    /* 0x18 */ Vec3f accel;
+    /* 0x24 */ Color_RGBA8 primColor;
+    /* 0x28 */ Color_RGBA8 envColor;
+    /* 0x2C */ s16 scale;
+    /* 0x2E */ s16 life;
+    /* 0x30 */ s16 colorProfile;
+    /* 0x32 */ s16 randXZ; // randomly moves in the xz plane if true
+    /* 0x34 */ u8 customColor;
+} EffectSsDtBubbleInitParams; // size = 0x3C
+
+typedef struct {
+    /* 0x00 */ Vec3f pos;
+    /* 0x0C */ Color_RGBA8 primColor;
+    /* 0x10 */ Color_RGBA8 envColor;
+    /* 0x14 */ s16 scale;
+    /* 0x16 */ s16 yaw;
+    /* 0x18 */ s16 life;
+    /* 0x1A */ s16 numBolts;
+} EffectSsLightningInitParams; // size = 0x1C
+
+typedef struct {
+    /* 0x00 */ struct Actor* actor;
+    /* 0x04 */ Vec3f pos;
+    /* 0x10 */ Vec3f velocity;
+    /* 0x1C */ Vec3f accel;
+    /* 0x28 */ s16 scale;
+} EffectEnIceBlockInitParams; // size = 0x2C
+
+#endif

@@ -1,0 +1,183 @@
+/* armcc 5.04 b82 matched TU. */
+/* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
+ * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/code/z_bgcheck.c.
+ * Function bodies unchanged, except that CollisionPoly_GetVertices names the vertex words by index
+ * (include/z3Dbgcheck.h has no union). BgCheck_Vec3sToVec3f is static here: MM3D inlines it into
+ * CollisionPoly_GetVertices and has no copy of its own. */
+#include "global.h"
+
+extern "C" {
+
+static void BgCheck_Vec3sToVec3f(Vec3s* src, Vec3f* dest) {
+    dest->x = src->x;
+    dest->y = src->y;
+    dest->z = src->z;
+}
+
+void BgCheck_Vec3fToVec3s(Vec3s* dest, Vec3f* src) {
+    dest->x = src->x;
+    dest->y = src->y;
+    dest->z = src->z;
+}
+
+s32 func_800BFDEC(CollisionPoly* polyA, CollisionPoly* polyB, u32* outVtxId0, u32* outVtxId1) {
+    s32 vtxIdA[3];
+    s32 vtxIdB[3];
+    s32 i;
+    s32 j;
+    s32 count;
+
+    *outVtxId0 = *outVtxId1 = 0;
+    for (i = 0; i < ARRAY_COUNT(vtxIdA); i++) {
+        vtxIdA[i] = COLPOLY_VTX_INDEX(polyA->vtxData[i]);
+        vtxIdB[i] = COLPOLY_VTX_INDEX(polyB->vtxData[i]);
+    }
+
+    count = 0;
+    for (i = 0; i < 2; i++) {
+        for (j = i + 1; j < 3; j++) {
+            if (vtxIdA[i] == vtxIdB[j]) {
+                if (count == 0) {
+                    *outVtxId0 = vtxIdA[i];
+                } else if (count == 1) {
+                    *outVtxId1 = vtxIdA[i];
+                }
+                count++;
+            }
+        }
+    }
+    return count;
+}
+
+void CollisionPoly_GetNormalF(CollisionPoly* poly, f32* nx, f32* ny, f32* nz) {
+    *nx = COLPOLY_GET_NORMAL(poly->normal.x);
+    *ny = COLPOLY_GET_NORMAL(poly->normal.y);
+    *nz = COLPOLY_GET_NORMAL(poly->normal.z);
+}
+
+void CollisionPoly_GetVertices(CollisionPoly* poly, Vec3s* vtxList, Vec3f* dest) {
+    BgCheck_Vec3sToVec3f(&vtxList[COLPOLY_VTX_INDEX(poly->vtxData[0])], &dest[0]);
+    BgCheck_Vec3sToVec3f(&vtxList[COLPOLY_VTX_INDEX(poly->vtxData[1])], &dest[1]);
+    BgCheck_Vec3sToVec3f(&vtxList[poly->vtxData[2]], &dest[2]);
+}
+
+s32 BgCheck_CheckLineInSubdivision(StaticLineTest* arg0) {
+    s32 result = false;
+
+    if ((arg0->bccFlags & BGCHECK_CHECK_FLOOR) && (arg0->lookup->floor.head != SS_NULL)) {
+        arg0->ssList = &arg0->lookup->floor;
+        if (BgCheck_CheckLineAgainstSSList(arg0)) {
+            result = true;
+        }
+    }
+
+    if ((arg0->bccFlags & BGCHECK_CHECK_WALL) && (arg0->lookup->wall.head != SS_NULL)) {
+        arg0->ssList = &arg0->lookup->wall;
+        if (BgCheck_CheckLineAgainstSSList(arg0)) {
+            result = true;
+        }
+    }
+
+    if ((arg0->bccFlags & BGCHECK_CHECK_CEILING) && (arg0->lookup->ceiling.head != SS_NULL)) {
+        arg0->ssList = &arg0->lookup->ceiling;
+        if (BgCheck_CheckLineAgainstSSList(arg0)) {
+            result = true;
+        }
+    }
+    return result;
+}
+
+void BgCheck_GetStaticLookupIndicesFromPos(CollisionContext* colCtx, Vec3f* pos, Vec3i* sector) {
+    sector->x = (pos->x - colCtx->minBounds.x) * colCtx->subdivLengthInv.x;
+    sector->y = (pos->y - colCtx->minBounds.y) * colCtx->subdivLengthInv.y;
+    sector->z = (pos->z - colCtx->minBounds.z) * colCtx->subdivLengthInv.z;
+
+    if (sector->x < 0) {
+        sector->x = 0;
+    } else if (sector->x >= colCtx->subdivAmount.x) {
+        sector->x = colCtx->subdivAmount.x - 1;
+    }
+
+    if (sector->y < 0) {
+        sector->y = 0;
+    } else if (sector->y >= colCtx->subdivAmount.y) {
+        sector->y = colCtx->subdivAmount.y - 1;
+    }
+
+    if (sector->z < 0) {
+        sector->z = 0;
+    } else if (sector->z >= colCtx->subdivAmount.z) {
+        sector->z = colCtx->subdivAmount.z - 1;
+    }
+}
+
+f32 BgCheck_EntityRaycastFloor1(CollisionContext* colCtx, CollisionPoly** outPoly, Vec3f* pos) {
+    s32 bgId;
+
+    return BgCheck_RaycastFloorImpl(NULL, colCtx, COLPOLY_IGNORE_ENTITY, outPoly, &bgId, pos, NULL, 0x1C, 1.0f, 0);
+}
+
+f32 BgCheck_EntityRaycastFloor2(PlayState* play, CollisionContext* colCtx, CollisionPoly** outPoly, Vec3f* pos) {
+    s32 bgId;
+
+    return BgCheck_RaycastFloorImpl(play, colCtx, COLPOLY_IGNORE_ENTITY, outPoly, &bgId, pos, NULL, 0x1C, 1.0f, 0);
+}
+
+f32 BgCheck_EntityRaycastFloor2_1(PlayState* play, CollisionContext* colCtx, CollisionPoly** outPoly, Vec3f* pos) {
+    s32 bgId;
+
+    return BgCheck_RaycastFloorImpl(play, colCtx, COLPOLY_IGNORE_ENTITY, outPoly, &bgId, pos, NULL, 0x1C, 1.0f, 1);
+}
+
+f32 BgCheck_EntityRaycastFloor3(CollisionContext* colCtx, CollisionPoly** outPoly, s32* bgId, Vec3f* pos) {
+    return BgCheck_RaycastFloorImpl(NULL, colCtx, COLPOLY_IGNORE_ENTITY, outPoly, bgId, pos, NULL, 0x1C, 1.0f, 0);
+}
+
+f32 BgCheck_EntityRaycastFloor5(CollisionContext* colCtx, CollisionPoly** outPoly, s32* outBgId, Actor* actor,
+                                Vec3f* pos) {
+    return BgCheck_RaycastFloorImpl(NULL, colCtx, COLPOLY_IGNORE_ENTITY, outPoly, outBgId, pos, actor, 0x1C, 1.0f, 0);
+}
+
+f32 BgCheck_EntityRaycastFloor6(CollisionContext* colCtx, CollisionPoly** outPoly, s32* bgId, Actor* actor, Vec3f* pos,
+                                f32 checkDist) {
+    return BgCheck_RaycastFloorImpl(NULL, colCtx, COLPOLY_IGNORE_ENTITY, outPoly, bgId, pos, actor, 0x1C, checkDist, 0);
+}
+
+f32 BgCheck_EntityRaycastFloor7(CollisionContext* colCtx, CollisionPoly** outPoly, s32* bgId, Actor* actor,
+                                Vec3f* pos) {
+    return BgCheck_RaycastFloorImpl(NULL, colCtx, COLPOLY_IGNORE_ENTITY, outPoly, bgId, pos, actor, 0x06, 1.0f, 0);
+}
+
+f32 BgCheck_CameraRaycastFloor2(CollisionContext* colCtx, CollisionPoly** outPoly, s32* bgId, Vec3f* pos) {
+    return BgCheck_RaycastFloorImpl(NULL, colCtx, COLPOLY_IGNORE_CAMERA, outPoly, bgId, pos, NULL, 0x06, 1.0f, 0);
+}
+
+s32 BgCheck_EntitySphVsWall1(CollisionContext* colCtx, Vec3f* posResult, Vec3f* posNext, Vec3f* posPrev, f32 radius,
+                             CollisionPoly** outPoly, f32 checkHeight) {
+    s32 bgId;
+
+    return BgCheck_CheckWallImpl(colCtx, COLPOLY_IGNORE_ENTITY, posResult, posNext, posPrev, radius, outPoly, &bgId,
+                                 NULL, checkHeight, 0);
+}
+
+s32 BgCheck_EntityCheckCeiling(CollisionContext* colCtx, f32* outY, Vec3f* pos, f32 checkHeight,
+                               CollisionPoly** outPoly, s32* outBgId, Actor* actor) {
+    return BgCheck_CheckCeilingImpl(colCtx, COLPOLY_IGNORE_ENTITY, outY, pos, checkHeight, outPoly, outBgId, actor);
+}
+
+s32 BgCheck_SphVsFirstPoly(CollisionContext* colCtx, Vec3f* center, f32 radius) {
+    CollisionPoly* poly;
+    s32 bgId;
+
+    return BgCheck_SphVsFirstPolyImpl(colCtx, COLPOLY_IGNORE_NONE, &poly, &bgId, center, radius, NULL,
+                                      BGCHECK_IGNORE_NONE);
+}
+
+s32 BgCheck_SphVsFirstWall(CollisionContext* colCtx, Vec3f* center, f32 radius) {
+    CollisionPoly* poly;
+    s32 bgId;
+
+    return BgCheck_SphVsFirstPolyImpl(colCtx, COLPOLY_IGNORE_NONE, &poly, &bgId, center, radius, NULL,
+                                      BGCHECK_IGNORE_FLOOR | BGCHECK_IGNORE_CEILING);
+}
+}

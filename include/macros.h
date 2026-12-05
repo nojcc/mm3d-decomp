@@ -10,6 +10,7 @@
 // (Math3D_LineClosestToPoint's literal pool, docs/oot3d_shared.md).
 #define IS_ZERO(f) (fabsf(f) < 0.0001f)
 // From zeldaret/mm (CC0-1.0), include/macros.h.
+#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))
 #define CLAMP_MAX(x, max) ((x) > (max) ? (max) : (x))
 #define CLAMP_MIN(x, min) ((x) < (min) ? (min) : (x))
 // From zeldaret/mm (CC0-1.0), include/z64math.h.

@@ -17,6 +17,13 @@ typedef struct Vec3s {
 } Vec3s; // size = 0x6
 
 // From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64math.h.
+typedef struct Vec3i {
+    /* 0x0 */ s32 x;
+    /* 0x4 */ s32 y;
+    /* 0x8 */ s32 z;
+} Vec3i; // size = 0xC
+
+// From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64math.h.
 typedef struct Plane {
     /* 0x0 */ Vec3f normal;
     /* 0xC */ float originDist;

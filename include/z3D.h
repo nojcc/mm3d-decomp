@@ -21,5 +21,7 @@
 #include "z3Dui.h"
 #include "z3Dschedule.h"
 #include "z3Dmessage.h"
+#include "z3Deffect.h"
+#include "z3Dbgcheck.h"
 
 #endif
