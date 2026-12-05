@@ -162,13 +162,11 @@ control that cannot fail the build is decoration, so the enforcement lives in
 directions have been run: with `--require z_kankyo.cpp` it exits 0, and with a deliberately bogus
 require it exits 1.
 
-## Known conflict
+## Known discrepancy
 
-Another agent working this image concurrently writes its own version of
-`mm3d-decomp/build/decomp/function_source_map.csv` (257 rows, all `pooled`, a different `evidence`
-grammar) and extended `mm3d-decomp/tools/SourceFileMap.py`. The two runs independently agree on
-**136 of 137** (function, file) pairs. They differ on one: this file says `Package.cpp` belongs to
-`FUN_0015141c`; the other says `FUN_0012cee4`. `0x12cee4` is the *start of a body range* of the
-function whose entry point is `0x15141c` (see `function_bodies.csv`), so this file's key is the
-canonical entry point that matches `functions.csv`'s `vaddr` convention. Whichever version is in
-that path when you read it, regenerate before trusting it.
+A second, independent attribution run (257 rows, all `pooled`, a different `evidence` grammar)
+agrees on **136 of 137** (function, file) pairs. They differ on one: this file says `Package.cpp`
+belongs to `FUN_0015141c`; the other says `FUN_0012cee4`. `0x12cee4` is the *start of a body range*
+of the function whose entry point is `0x15141c` (see `function_bodies.csv`), so this file's key is
+the canonical entry point that matches `functions.csv`'s `vaddr` convention. Regenerate
+`build/decomp/function_source_map.csv` before trusting it.

@@ -1,33 +1,31 @@
-# Porting MM3D Link's player code — plan & journal
+# MM3D Link's player code
 
-Sibling of `oot3d-decomp/docs/player_port.md`. Goal: recover MM3D's `Player_Update` /
-`Player_Draw` (and the surrounding action-func machinery) as ground truth so zelda3d can port MM
-Link into the shared OoT/MM Link behavior module — *not* graft the N64 MM (2S2H) logic onto 3DS
-assets.
+Goal: recover MM3D's `Player_Update` /
+`Player_Draw` (and the surrounding action-func machinery) as ground truth for a faithful port of MM
+Link's behavior, rather than grafting the N64 MM logic onto 3DS assets.
 
-## Status (2026-07-02, later3): **`Player_Update` = VA `0x00204640`**, **`Player_Init` = VA `0x001f5e88`**. Handler-pointer table read directly from the Player_Init body. See "Player_Update pinned via handler-install table" section.
+## Status
 
-## Status (2026-07-02, later): anchor `0x001f5e88` = **`Player_Init`** — pinned by structural alignment against MM N64 `z_player.c` (`Player_Init` @ line 11257). See "Role pinned" section below.
+- **`Player_Init` = VA `0x001f5e88`**, pinned by structural alignment against MM N64 `z_player.c` (`Player_Init` @ line 11257). See "Role pinned" below.
+- **`Player_Update` = VA `0x00204640`**, read from the handler-pointer table in the `Player_Init` body. See "Player_Update pinned via handler-install table" below.
+- **`Player_Draw` = VA `0x001f9038`**, see `docs/player_draw.md`.
 
-## Status (2026-07-02): BLOCKED at anchor identification — one z_player TU function verified, role TBD
+## The single z_player.cpp anchor
 
 MM3D's `.code` is stripped (no symbols, no RTTI names, no OTF debug tables) and — crucially —
 **contains only ONE assert string from `z_player.cpp` in the entire binary**
 (`z_player.cpp(28254)` @ file off `0x54656c` / VA `0x64656c`). Unlike OoT3D, we cannot cluster
 z_player.cpp functions by grouping `__assert` string references (there is exactly one to group).
-That anchor is documented below; further identification requires call-graph / structural work.
+That anchor is documented below; everything else was identified by call-graph and structural work.
 
-## Tooling this run used
+## Tooling
 
-- Ghidra 11.0.3 headless project at `scratch/ghidra/mm3d.rep` (pre-existing,
-  imported from `scratch/mm3d.code` at base `0x00100000`, ARM LE 32).
-- `tools/FindPlayerUpdate.py` (this repo, new): decompile arbitrary VAs; force-create Ghidra
+- Ghidra 11.0.3 headless project at `scratch/ghidra/mm3d.rep`, imported from
+  `scratch/mm3d.code` at base `0x00100000`, ARM LE 32.
+- `tools/FindPlayerUpdate.py`: decompile arbitrary VAs; force-create Ghidra
   functions Ghidra missed (ARM mode / TMode=0), write `build/decomp/fn_0x<vaddr>.c`.
-- `tools/DumpDecomp.py` (pre-existing): simpler single-list decompile driver.
-- Reference: `oot3d-decomp/docs/player_port.md`, `oot3d-decomp/tools/ghidra_scripts/DecompDump.py`
-  (the OoT3D-side twin — same conventions).
-- N64 Rosetta stone:
-  `<engine>/soh/src/overlays/actors/ovl_player_actor/z_player.c` (fully decompiled).
+- `tools/DumpDecomp.py`: simpler single-list decompile driver.
+- N64 reference: zeldaret/mm `src/overlays/actors/ovl_player_actor/z_player.c` (fully decompiled).
 
 ## Verified anchor #1 — the only z_player.cpp assert string ref
 
@@ -61,12 +59,11 @@ That anchor is documented below; further identification requires call-graph / st
   (`this->actionFunc(this,play)` dispatch, timer-decrement block, `stateFlags` bit tests).
 - **Actor-name / debug-name strings.** `strings` on the binary yields no `Player`, `Link`,
   `プレイヤ`, actor-category, or overlay-filename markers that would seed the search. Total
-  distinct source files referenced by asserts = 104 (see
-  `scratchpad/mm3d_sources.txt`); only `z_player.cpp` matches player, and it has just one entry.
+  distinct source files referenced by asserts = 104 (see `docs/code_layout.md`); only `z_player.cpp` matches player, and it has just one entry.
 
-## What remains for the next session
+## Paths that were open before the anchor was named
 
-Two viable paths forward — either unblocks the port:
+Kept for the record; path 1 is the one that named `Player_Init`.
 
 1. **Structural alignment on `fn_0x001f5e88`.** Diff its call-graph and control-flow against
    N64 `z_player.c` functions in the `Player_Draw` / `Player_UpdateCommon` / `Player_Init`
@@ -85,10 +82,10 @@ Not yet documented (MM-specific quirks to look for once Player_Update is anchore
 - Two-day cycle / owl-save save-state hooks in Player_Update.
 - MM's playtime / clockdown side effects in the update chain.
 
-## Role pinned (2026-07-02): `FUN_001f5e88` = `Player_Init`
+## Role pinned: `FUN_001f5e88` = `Player_Init`
 
 Structural diff of `build/decomp/fn_0x001f5e88.c` against MM N64
-`Shipwright/mm/src/overlays/actors/ovl_player_actor/z_player.c` `Player_Init` (line 11257)
+`src/overlays/actors/ovl_player_actor/z_player.c` `Player_Init` (line 11257)
 yields a **multi-point, unambiguous match**. Every distinctive shape lines up. Evidence:
 
 1. **Play-struct handler install block (smoking gun).** The very first thing MM's `Player_Init`
@@ -162,19 +159,15 @@ Callees of `Player_Init` are now candidates for identification:
 - `FUN_0022a6d8(this)` — tail-called after a negative return → `Actor_Kill(&this->actor)`
   candidate (matches `Player_Init` line 11290 `if (objectSlot <= OBJECT_SLOT_NONE) { Actor_Kill(...); return; }`).
 
-Next session should verify at least `FUN_0022a6d8 = Actor_Kill` (small, distinctive: flips
+Next to verify: `FUN_0022a6d8 = Actor_Kill` (small, distinctive: flips
 one flag on the actor and appends to a free list) and `FUN_00238138 = Effect_Add` — both
 are low-risk, high-fanout wins that unlock hundreds of downstream calls across the binary.
 
-## Artifacts committed by this session
+## Reproducing
 
-- `docs/player_port.md` (this file).
-- `tools/FindPlayerUpdate.py` — reusable targeted-VA decompiler with force-create for missed
-  functions (used to force-create `0x001f5e88`).
-
-The decompiled C for `fn_0x001f5e88.c` lives in `build/decomp/`
-(gitignored per repo policy — do NOT check large auto-generated dumps into the repo). Re-produce
-with:
+`tools/FindPlayerUpdate.py` is a targeted-VA decompiler that force-creates functions Ghidra
+missed (it created `0x001f5e88`). The decompiled C for `fn_0x001f5e88.c` goes to `build/decomp/`,
+which is gitignored like all generated decompiler output. Reproduce with:
 
 ```bash
 cd <repo>
@@ -185,7 +178,7 @@ MM3D_FORCE=1 MM3D_TARGETS=0x1f5e88 \
     -scriptPath tools -postScript FindPlayerUpdate.py
 ```
 
-## Player_Update pinned via handler-install table (2026-07-02, later3)
+## Player_Update pinned via handler-install table
 
 `FUN_001f5e88` (Player_Init) opens with 13 consecutive stores of literal-pool words to `play + N`, the
 writes at N = 0xc42c..0xc45c (MM z_player.c installs `play->playerInit`, `playerUpdate`,
@@ -228,14 +221,14 @@ not `Player_Init`). Do not conflate.
 ```bash
 python3 -c "
 import struct
-with open('$SCRATCH/mm3d-decomp/mm3d.code','rb') as f: data=f.read()
+with open('scratch/mm3d.code','rb') as f: data=f.read()
 def rd(va): off=va-0x100000; return struct.unpack('<I', data[off:off+4])[0]
 for name, va in [('playerInit',0x1f628c),('playerUpdate',0x1f6290)]:
     print(f'{name:22s} DAT_{va:08x} -> VA 0x{rd(va) & ~1:08x}')
 "
 ```
 
-### Next-session targets
+### Open targets
 
 - **`Player_Draw = 0x001f9038` is now pinned.** The callback installer at `0x001f47ec`
   writes init/destroy/update/draw directly to `0x006919ac`. Its base mesh reset and
