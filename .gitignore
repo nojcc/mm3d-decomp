@@ -9,7 +9,6 @@ __pycache__/
 
 # Ghidra projects and raw decompiler output are regenerated locally, never tracked.
 build/
-src/*/
 /fn_0x*.c
 *.lock
 *.lock~
@@ -19,3 +18,6 @@ src/*/
 
 # Downloaded toolchains (tools/setup_toolchain.sh), never tracked.
 tools_cache/
+
+# Your own code.bin and exheader (tools/extract_code.py <dump> orig/us), never tracked.
+orig/

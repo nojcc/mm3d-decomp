@@ -76,6 +76,7 @@ vaddr,name
 001c4fc8,MessageMgr_Get
 001ca5c0,ScheduleData_StepKnown
 001ca7bc,ScheduleData_StepDone
+001cefc0,Math_Vec3s_ToVec3f
 001d0fc4,MessageWindow_SetText
 001d1b6c,MessageWindow_StartPrinter
 001d8388,MessagePrinter_Update
@@ -86,13 +87,17 @@ vaddr,name
 001ef018,Message_CloseTextbox
 001f57b8,Motion_Get
 001fe904,SkelAnime_DrawOpa
+001fe9b0,Math_Vec3f_Copy
 00200e50,Inventory_GetSlotItem
 0020e684,Inventory_ChangeAmmo
+0020e988,Actor_ProcessInitChain
 002116b8,Player_ResetLook
 002183b8,Input_CStickNeutral
 00219400,Motion_Update
 0021c39c,Player_UpdateLook
 0021d230,Inventory_SetAmmo
+0021e17c,ActorShape_Init
+0021ec40,ActorShadow_Draw
 002230e8,Motion_GetLook
 00223edc,Model_Update
 00223f8c,AnimPlayer_Update
@@ -105,6 +110,7 @@ vaddr,name
 00346a78,SaveFile_Load
 0036de84,Minimap_Draw
 00378078,SkelAnime_DrawOpaEx
+003c336c,ActorShadow_DrawHorse
 003f1ba4,CutsceneHandler_RunScript
 0043aaa8,StaticLookup_AddPolyToSSList
 0043e970,SaveFile_StartWriteSlot
@@ -112,7 +118,10 @@ vaddr,name
 00470970,Camera_Special9
 0048ad28,Scene_CommandCollisionHeader
 004b0128,Pictograph_IsOn
+004c6fe4,ActorShadow_DrawWhiteCircle
 004cfb08,CutsceneHandler_StartScript
+004d642c,CollisionCheck_SetInfo
+004d6454,CollisionCheck_SetInfo2
 00547718,Inventory_IsMapVisible
 00596d90,MapScreen_Draw
 0059a9e4,MainScreen_UpdateButtons

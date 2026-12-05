@@ -3,7 +3,7 @@
 #ifndef MM3D_Z3D_H
 #define MM3D_Z3D_H
 
-#include <stdint.h>
+#include "types.h"
 
 // Item buttons, in this order in both arrays (docs/items.md).
 #define EQUIP_BUTTON_B 0
@@ -299,15 +299,81 @@ typedef struct Vec3f {
     /* 0x8 */ float z;
 } Vec3f; // size = 0xC
 
+typedef struct Vec3s {
+    /* 0x0 */ int16_t x;
+    /* 0x2 */ int16_t y;
+    /* 0x4 */ int16_t z;
+} Vec3s; // size = 0x6
+
+typedef struct Color_RGBA8 {
+    uint8_t r, g, b, a;
+} Color_RGBA8; // size = 0x4
+
+struct Actor;
+struct Lights;
+struct PlayState;
+typedef void (*ActorShadowFunc)(struct Actor*, struct Lights*, struct PlayState*);
+
 typedef struct PosRot {
     /* 0x00 */ Vec3f pos;
     /* 0x0C */ int16_t rot[3];
 } PosRot; // size = 0x14
 
-// How an actor's model is placed (docs/actors.md); the N64 game's ActorShape, as far as it is read.
+// How an actor's model is placed (docs/actors.md); the N64 game's ActorShape. The layout from
+// +0x08 is OoT3D's: ActorShape_Init compiles to the same bytes in both games.
 typedef struct ActorShape {
-    /* 0x0 */ int16_t rot[3]; // the model's rotation; the player's yaw follows world.rot's
-} ActorShape; // size = 0x6 (at least)
+    /* 0x00 */ int16_t rot[3]; // the model's rotation; the player's yaw follows world.rot's
+    /* 0x06 */ int16_t face;
+    /* 0x08 */ float yOffset; // model y offset, in model space units
+    /* 0x0C */ ActorShadowFunc shadowDraw;
+    /* 0x10 */ float shadowScale;
+    /* 0x14 */ uint8_t shadowAlpha; // 255 by default
+    /* 0x15 */ uint8_t feetFloorFlags;
+    /* 0x18 */ Vec3f feetPos[2];
+} ActorShape; // size = 0x30
+
+// An actor's damage table: one byte per kind of hit.
+typedef struct DamageTable {
+    uint8_t table[32];
+} DamageTable; // size = 0x20
+
+// An actor's collision properties (OoT3D's layout; CollisionCheck_SetInfo2 matches it).
+typedef struct CollisionCheckInfo {
+    /* 0x00 */ DamageTable* damageTable;
+    /* 0x04 */ Vec3f displacement;
+    /* 0x10 */ int16_t cylRadius;
+    /* 0x12 */ int16_t cylHeight;
+    /* 0x14 */ int16_t cylYShift;
+    /* 0x16 */ uint8_t mass;
+    /* 0x17 */ uint8_t health;
+    /* 0x18 */ uint8_t damage;
+    /* 0x19 */ uint8_t damageEffect;
+    /* 0x1A */ uint8_t atHitEffect;
+    /* 0x1B */ uint8_t acHitEffect;
+} CollisionCheckInfo; // size = 0x1C
+
+typedef struct CollisionCheckInfoInit {
+    /* 0x00 */ uint8_t health;
+    /* 0x02 */ int16_t cylRadius;
+    /* 0x04 */ int16_t cylHeight;
+    /* 0x06 */ uint8_t mass;
+} CollisionCheckInfoInit; // size = 0x8
+
+typedef struct CollisionCheckInfoInit2 {
+    /* 0x00 */ uint8_t health;
+    /* 0x02 */ int16_t cylRadius;
+    /* 0x04 */ int16_t cylHeight;
+    /* 0x06 */ int16_t cylYShift;
+    /* 0x08 */ uint8_t mass;
+} CollisionCheckInfoInit2; // size = 0xA
+
+// One entry of an actor's init chain (Actor_ProcessInitChain).
+typedef struct InitChainEntry {
+    uint32_t cont : 1;
+    uint32_t type : 4;
+    uint32_t offset : 11;
+    int32_t value : 16;
+} InitChainEntry; // size = 0x4
 
 // The start of every actor (docs/actors.md); the names are the N64 game's.
 typedef struct Actor {
@@ -328,7 +394,7 @@ typedef struct Actor {
     /* 0x078 */ float terminalVelocity;
     /* 0x07C */ char unk_07C[0x44];
     /* 0x0C0 */ ActorShape shape;
-    /* 0x0C6 */ char unk_0C6[0x46];
+    /* 0x0F0 */ char unk_0F0[0x1C];
     /* 0x10C */ Vec3f prevPos; // world.pos before this frame's update
     /* 0x118 */ char unk_118[0x2];
     /* 0x11A */ uint16_t textId; // the message a check or a talk opens
@@ -778,7 +844,7 @@ typedef struct ItemScreen {
     /* 0xBC */ char unk_BC[0x4];
     /* 0xC0 */ struct UiLayout* page; // grid, tabs, item buttons' column and Return, queue 5
     /* 0xC4 */ char unk_C4[0xC];
-    /* 0xD0 */ struct UiLayout* cells[]; // 20 on Items, 24 on Masks, queue 5
+    /* 0xD0 */ struct UiLayout* cells[1]; // 20 on Items, 24 on Masks, queue 5 (the array runs on)
 } ItemScreen; // size = 0xD0 (at least)
 // The calls of LayoutDrawManager_Draw, from each function's start: ItemScreen_DrawCursor's of the
 // cursors, ItemScreen_DrawBase's of unk_68, unk_70, the column's icons and the held ones, and each

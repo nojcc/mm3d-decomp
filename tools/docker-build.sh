@@ -14,5 +14,7 @@ if [ -n "${ARMCC_DIR:-}" ]; then
     MOUNTS="$MOUNTS -v $ARMCC_DIR:/compiler:ro"
 fi
 if [ $# -eq 0 ]; then set -- bash; fi
+TTY=""
+if [ -t 0 ] && [ -t 1 ]; then TTY="-it"; fi
 # shellcheck disable=SC2086
-exec docker run --rm -it --platform linux/amd64 $MOUNTS -w /src "$IMAGE" "$@"
+exec docker run --rm $TTY --platform linux/amd64 $MOUNTS -w /src "$IMAGE" "$@"
