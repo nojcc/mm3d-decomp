@@ -157,5 +157,7 @@ report compared with the committed one. [`CONTRIBUTING.md`](../CONTRIBUTING.md#c
 - **CI** (`.github/workflows/pr.yml`) never sees the game. On every pull request and push it
   installs the pinned tools and runs `tools/check.py`, where the four checks that need the game
   skip; a second job downloads the compiler and runs the `objects` check.
+- **Branch protection:** `main` takes changes only through pull requests, and both CI jobs
+  (`checks`, `c-objects`) must pass before one merges. Only the maintainer can bypass it.
 - On a push to `main`, `progress.yml` uploads the report for decomp.dev, and `pages.yml`
   publishes the site and the badge from it.
