@@ -60,7 +60,7 @@ typedef struct CollisionContext {
     /* 0x40 */ StaticLookup* lookupTbl;
     /* 0x44 */ char unk_44[0x15B8];
     /* 0x15FC */ u32 flags; // bit 0 reverses conveyors (Great Bay Temple's water); the N64 game's +0x146C
-} CollisionContext;
+} CollisionContext;         // size = 0x1600: PlayState.colCtx runs up to actorCtx
 
 typedef struct StaticLineTest {
     /* 0x00 */ StaticLookup* lookup;

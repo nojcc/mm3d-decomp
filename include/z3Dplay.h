@@ -8,6 +8,7 @@
 #include "z3Dactor.h"
 #include "z3Dcamera.h"
 #include "z3Dmessage.h"
+#include "z3Dbgcheck.h"
 
 // An entrance is scene << 9 | spawn << 4 | layer; a statue's entrance has layer 0.
 #define ENTRANCE_LAYER_MASK 0xF
@@ -53,7 +54,8 @@ typedef struct PlayState {
     /* 0x05A0 */ char unk_05A0[0x4C8];
     /* 0x0A68 */ Camera* cameraPtrs[CAMERA_COUNT]; // the main camera first
     /* 0x0A78 */ int16_t activeCamera;             // the index of the camera the view follows
-    /* 0x0A7A */ char unk_0A7A[0x1636];
+    /* 0x0A7A */ char unk_0A7A[0x36];
+    /* 0x0AB0 */ CollisionContext colCtx; // Camera_GetFloorYLayer
     /* 0x20B0 */ ActorContext actorCtx;
     /* 0x2320 */ char unk_2320[0x108];
     /* 0x2428 */ CutsceneContext csCtx;

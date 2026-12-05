@@ -20,10 +20,15 @@ typedef struct Camera {
     /* 0x074 */ Vec3f eyeNext; // before collision
     /* 0x080 */ char unk_080[0x20];
     /* 0x0A0 */ struct PlayState* play;
-    /* 0x0A4 */ char unk_0A4[0xB2];
+    /* 0x0A4 */ struct Actor* focalActor; // what the camera follows, most often the player
+    /* 0x0A8 */ char unk_0A8[0x70];
+    /* 0x118 */ float focalActorFloorHeight;
+    /* 0x11C */ char unk_11C[0x3A];
     /* 0x156 */ int16_t setting; // an index of sCameraSettings
     /* 0x158 */ int16_t mode;    // an index of the setting's cameraModes
-    /* 0x15A */ char unk_15A[0x18];
+    /* 0x15A */ char unk_15A[0x6];
+    /* 0x160 */ int16_t stateFlags; // CAM_STATE_*
+    /* 0x162 */ char unk_162[0x10];
     /* 0x172 */ int16_t animState; // the camera function's step
     /* 0x174 */ char unk_174[0x24];
 } Camera; // size = 0x198
@@ -42,9 +47,13 @@ typedef struct {
 } CameraMode; // size = 0x8
 
 typedef struct {
-    /* 0x00 */ char unk_00[0x8];
+    /* 0x00 */ uint32_t validModes; // bit n: mode n is allowed (Camera_CheckValidMode)
+    /* 0x04 */ char unk_04[0x4];
     /* 0x08 */ CameraMode* cameraModes;
 } CameraSetting; // size = 0xC
+
+// Camera.stateFlags bits, the N64 game's names.
+#define CAM_STATE_DISABLE_MODE_CHANGE (1 << 5)
 
 extern CameraSetting sCameraSettings[]; // 0x00667894
 

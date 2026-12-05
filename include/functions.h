@@ -48,6 +48,7 @@ s16 Math_Atan2S(f32 y, f32 x);
 // z_bgcheck.cpp
 f32 BgCheck_EntityRaycastFloor5(CollisionContext* colCtx, CollisionPoly** outPoly, s32* outBgId, struct Actor* actor,
                                 Vec3f* pos);
+f32 BgCheck_CameraRaycastFloor2(CollisionContext* colCtx, CollisionPoly** outPoly, s32* bgId, Vec3f* pos);
 s32 BgCheck_EntityCheckCeiling(CollisionContext* colCtx, f32* outY, Vec3f* pos, f32 checkHeight,
                                CollisionPoly** outPoly, s32* outBgId, struct Actor* actor);
 
@@ -128,9 +129,11 @@ s32 Math_ScaledStepToS(s16* pValue, s16 target, s16 step);                      
 s32 Player_InCsMode(struct PlayState* play);                                                         // 0x1E71C0
 void Actor_GetProjectedPos(struct PlayState* play, Vec3f* worldPos, Vec3f* projectedPos, f32* invW); // 0x1BFE30
 u32 SurfaceType_GetData(CollisionContext* colCtx, CollisionPoly* poly, s32 bgId, s32 dataIdx);       // 0x220574
-s32 Actor_TextboxIsClosing(struct Actor* actor, struct PlayState* play);                             // 0x41A454
-void Message_StartTextbox(struct PlayState* play, u16 textId, struct Actor* actor);                  // 0x21B8EC
-void EffectSs_Spawn(struct PlayState* play, s32 type, s32 priority, void* initParams);               // 0x22166C
+f32 BgCheck_EntityRaycastFloor5_3(struct PlayState* play, CollisionContext* colCtx, CollisionPoly** outPoly, s32* bgId,
+                                  struct Actor* actor, Vec3f* pos);                    // 0x190ED8
+s32 Actor_TextboxIsClosing(struct Actor* actor, struct PlayState* play);               // 0x41A454
+void Message_StartTextbox(struct PlayState* play, u16 textId, struct Actor* actor);    // 0x21B8EC
+void EffectSs_Spawn(struct PlayState* play, s32 type, s32 priority, void* initParams); // 0x22166C
 s16 Math_Atan2S_XY(f32 x, f32 y);                                            // 0x1BEEE0, runs on into Math_Atan2S
 VecSph OLib_Vec3fToVecSph(Vec3f* vec);                                       // 0x1C84DC
 f32 Rand_ZeroOne(void);                                                      // 0x20A6E8
