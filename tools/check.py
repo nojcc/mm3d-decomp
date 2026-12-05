@@ -21,8 +21,8 @@ Checks, in order:
   objects       compile.py --objects, and again with -DNON_MATCHING (needs the compiler)
   build         compile.py: the full build and its md5 (needs your code.bin)
   game-bytes    no_game_bytes.py: no tracked file holds bytes of your code.bin
-  locations     tools/source_locations.py --check: the location symbols and attribution
-                are current (needs your code.bin)
+  locations     tools/source_locations.py --check and tools/code_layout.py --check: the
+                location symbols, attribution and layout page are current (needs your code.bin)
   report-fresh  tools/progress.sh regenerates the report; it must equal the committed one
 
 The tools are pinned in docker/requirements.txt, and their versions are checked: a
@@ -193,7 +193,10 @@ def locations(fix):
     have_game()
     if fix:
         run([sys.executable, "tools/source_locations.py"])
-    return run([sys.executable, "tools/source_locations.py", "--check"]).splitlines()[-1]
+        run([sys.executable, "tools/code_layout.py"])
+    a = run([sys.executable, "tools/source_locations.py", "--check"]).splitlines()[-1]
+    run([sys.executable, "tools/code_layout.py", "--check"])
+    return a + "; code_layout.md current"
 
 
 def report_fresh(fix):

@@ -254,6 +254,6 @@ on every pull request, and a pull request cannot merge until they pass.
 | Run every check | `tools/docker-build.sh python3 tools/check.py` |
 | Format everything | `tools/docker-build.sh python3 tools/check.py --fix --quick` |
 | Find near matches for some C | `tools/docker-build.sh python3 tools/near_match.py <file.c>` |
-| Regenerate the source-location files | `python3 tools/source_locations.py` |
+| Regenerate the source-location files and code layout | `python3 tools/source_locations.py && python3 tools/code_layout.py` |
 
 Start with one small function end to end; it covers the whole loop.
