@@ -102,6 +102,13 @@ def load_names(path):
     return out
 
 
+def data_symbols():
+    """Globals: symbols/data.csv, and the source-location strings (tools/source_locations.py)."""
+    out = load_names(ROOT / "symbols" / "source_locations.csv")
+    out.update(load_names(ROOT / "symbols" / "data.csv"))
+    return out
+
+
 def sources():
     out = []
     for p in sorted((ROOT / "src").rglob("*")):
@@ -290,7 +297,7 @@ def setup(placed):
         BASE_ADDR,
         targets.load_functions(FUNCTIONS_CSV),
         load_names(ROOT / "symbols" / "functions.csv"),
-        load_names(ROOT / "symbols" / "data.csv"),
+        data_symbols(),
     )
     by_obj = {}
     for addr, obj, _sec, _size, _name in placed:
@@ -348,7 +355,7 @@ def main():
     print("compiled %d source files" % len(srcs))
     functions = load_functions()
     names = load_names(ROOT / "symbols" / "functions.csv")
-    data_names = load_names(ROOT / "symbols" / "data.csv")
+    data_names = data_symbols()
     placed, undefined = c_functions(objs, functions, names)
     if args.objects:
         # Committed files only (CI): every C function names a table entry and fits it (the

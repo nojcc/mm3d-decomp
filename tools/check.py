@@ -21,6 +21,8 @@ Checks, in order:
   objects       compile.py --objects, and again with -DNON_MATCHING (needs the compiler)
   build         compile.py: the full build and its md5 (needs your code.bin)
   game-bytes    no_game_bytes.py: no tracked file holds bytes of your code.bin
+  locations     tools/source_locations.py --check: the location symbols and attribution
+                are current (needs your code.bin)
   report-fresh  tools/progress.sh regenerates the report; it must equal the committed one
 
 The tools are pinned in docker/requirements.txt, and their versions are checked: a
@@ -28,7 +30,7 @@ different clang-format or ruff formats differently. Run it in the build image
 (tools/docker-build.sh python3 tools/check.py), as the hooks do, or after
 pip install -r docker/requirements.txt, as CI does.
 
-A check whose input is legitimately absent is skipped and says so: the three that need
+A check whose input is legitimately absent is skipped and says so: the four that need
 your code.bin skip without one (CI never has it). Everything else that cannot run is a
 failure, so a missing tool or compiler cannot pass silently.
 
@@ -187,6 +189,13 @@ def game_bytes(fix):
     return run([sys.executable, "tools/checks/no_game_bytes.py"]).splitlines()[-1]
 
 
+def locations(fix):
+    have_game()
+    if fix:
+        run([sys.executable, "tools/source_locations.py"])
+    return run([sys.executable, "tools/source_locations.py", "--check"]).splitlines()[-1]
+
+
 def report_fresh(fix):
     have_game()
     run(["sh", "tools/progress.sh"])
@@ -211,6 +220,7 @@ CHECKS = [
     ("objects", objects, False),
     ("build", build, False),
     ("game-bytes", game_bytes, False),
+    ("locations", locations, False),
     ("report-fresh", report_fresh, False),
 ]
 
