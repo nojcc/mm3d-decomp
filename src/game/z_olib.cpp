@@ -33,4 +33,14 @@ VecGeo OLib_Vec3fToVecGeo(Vec3f* vec) {
 
     return sph;
 }
+
+VecGeo OLib_Vec3fDiffToVecGeo(Vec3f* a, Vec3f* b) {
+    Vec3f diff;
+
+    diff.x = b->x - a->x;
+    diff.y = b->y - a->y;
+    diff.z = b->z - a->z;
+
+    return OLib_Vec3fToVecGeo(&diff);
+}
 }

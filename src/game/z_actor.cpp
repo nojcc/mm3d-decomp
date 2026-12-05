@@ -8,7 +8,7 @@
  * MM3D's (include/z3Dactor.h). From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/code/z_actor.c:
  * Actor_WorldPitchTowardPoint and the Flags_* functions; Flags_UnsetTreasure has no N64 counterpart and
- * is written like Flags_UnsetClear. */
+ * is written like Flags_UnsetClear; Actor_GetSlopeDirection, unchanged. */
 #include "global.h"
 
 extern "C" {
@@ -134,5 +134,12 @@ void Actor_ProcessInitChain(Actor* actor, InitChainEntry* chain) {
     do {
         sIChainHandlers[chain->type](actor, chain);
     } while ((chain++->cont) != 0);
+}
+
+void Actor_GetSlopeDirection(CollisionPoly* floorPoly, Vec3f* slopeNormal, s16* downwardSlopeYaw) {
+    slopeNormal->x = COLPOLY_GET_NORMAL(floorPoly->normal.x);
+    slopeNormal->y = COLPOLY_GET_NORMAL(floorPoly->normal.y);
+    slopeNormal->z = COLPOLY_GET_NORMAL(floorPoly->normal.z);
+    *downwardSlopeYaw = Math_Atan2S_XY(slopeNormal->z, slopeNormal->x);
 }
 }
