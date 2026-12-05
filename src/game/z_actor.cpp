@@ -7,8 +7,8 @@
  * Actor_IsFacingAndNearPlayer's yDistToPlayer is MM's playerHeightRel. The Actor fields they read are
  * MM3D's (include/z3Dactor.h). From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/code/z_actor.c:
- * Actor_WorldPitchTowardPoint and the Flags_* functions; Flags_UnsetTreasure has no N64 counterpart and
- * is written like Flags_UnsetClear; Actor_GetSlopeDirection, unchanged. */
+ * Actor_WorldPitchTowardPoint and the Flags_* functions (the switch and collectible flags too); Flags_UnsetTreasure has
+ * no N64 counterpart and is written like Flags_UnsetClear; Actor_GetSlopeDirection, unchanged. */
 #include "global.h"
 
 extern "C" {
@@ -77,6 +77,38 @@ s16 Actor_WorldPitchTowardPoint(Actor* actor, Vec3f* point) {
 
 s16 Actor_WorldYawTowardPoint(Actor* actor, Vec3f* point) {
     return Math_Vec3f_Yaw(&actor->world.pos, point);
+}
+
+s32 Flags_GetSwitch(PlayState* play, s32 flag) {
+    if ((flag > SWITCH_FLAG_NONE) && (flag < 0x80)) {
+        return play->actorCtx.sceneFlags.switches[(flag & ~0x1F) >> 5] & (1 << (flag & 0x1F));
+    }
+    return 0;
+}
+
+void Flags_SetSwitch(PlayState* play, s32 flag) {
+    if ((flag > SWITCH_FLAG_NONE) && (flag < 0x80)) {
+        play->actorCtx.sceneFlags.switches[(flag & ~0x1F) >> 5] |= 1 << (flag & 0x1F);
+    }
+}
+
+void Flags_UnsetSwitch(PlayState* play, s32 flag) {
+    if ((flag > SWITCH_FLAG_NONE) && (flag < 0x80)) {
+        play->actorCtx.sceneFlags.switches[(flag & ~0x1F) >> 5] &= ~(1 << (flag & 0x1F));
+    }
+}
+
+s32 Flags_GetCollectible(PlayState* play, s32 flag) {
+    if ((flag > 0) && (flag < 0x80)) {
+        return play->actorCtx.sceneFlags.collectible[(flag & ~0x1F) >> 5] & (1 << (flag & 0x1F));
+    }
+    return 0;
+}
+
+void Flags_SetCollectible(PlayState* play, s32 flag) {
+    if ((flag > 0) && (flag < 0x80)) {
+        play->actorCtx.sceneFlags.collectible[(flag & ~0x1F) >> 5] |= 1 << (flag & 0x1F);
+    }
 }
 
 s32 Flags_GetTreasure(PlayState* play, s32 flag) {
