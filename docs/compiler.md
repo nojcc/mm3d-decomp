@@ -1,0 +1,67 @@
+# Compiler
+
+MM3D was compiled with **ARM Compiler 5.04, build 82** (`armcc`), not the RVCT
+4.0 build 821 that Ocarina of Time 3D uses.
+
+## Evidence
+
+`tools/compiler_probe.py` compiles C with every 3DS armcc build decomp.me offers
+(the `decompme/compilers` archive), masks the words that carry relocations, and
+looks for each compiled function at a function entry in MM3D 1.1's `code.bin`.
+Everything runs locally; no game code leaves the machine.
+
+The probe source is Ocarina of Time 3D's matched C (zeldaret/oot3d, CC0): 25 files,
+135 functions. Eight of them are also in MM3D:
+
+| Build | Functions reproduced |
+|---|---|
+| 4.0 b821 (OoT3D's) | 5 |
+| 4.1 b894 | 5 |
+| 4.1 b1454 | 5 |
+| **5.04 b82** | **8** |
+
+All fourteen builds were tried on `z_actor.cpp`; every 4.0 and 4.1 build gives the
+same 2 of its 4 shared functions, 5.04 b82 all 4. Three functions are reproduced by
+5.04 b82 alone:
+
+| Function | MM3D 1.1 |
+|---|---|
+| `ActorShape_Init` | `0x21E17C` |
+| `Actor_ProcessInitChain` | `0x20E988` |
+| `Math_Vec3f_Copy` | `0x1FE9B0` |
+
+```bash
+O=tools_cache/oot3d   # a clone of zeldaret/oot3d with library/3ds_sdk
+python3 tools/compiler_probe.py -I $O/include -I $O/library/3ds_sdk/include \
+    -I $O/src/game $O/src/game/z_actor.cpp
+```
+
+The binary itself names no compiler: there is no RVCT or ARM Compiler string in
+either version. No other project has published MM3D's build.
+
+## Flags
+
+Start from OoT3D's flags:
+
+```
+--apcs=//interwork --cpu=MPCore --fpmode=fast --vfe --no_rtti --no_rtti_data
+--cpp --arm --force_new_nothrow --signed_chars --multibyte-chars --locale=japanese
+--data-reorder --split_sections --forceinline -O3 -Otime
+```
+
+- `--multibyte-chars --locale=japanese` are dropped: wibo cannot set up the
+  locale, and the flags only change how string literals are read.
+- `-O2`/`-O3` and `-Otime`/`-Ospace` give the same bytes for all eight probe
+  functions; they are too small to tell. Larger matched functions will settle it
+  (record the result here).
+- 1.0 and 1.1 use the same build: the probe functions are byte-identical in both.
+
+## Getting it
+
+`tools/setup_toolchain.sh` downloads `armcc.zip` from the `decompme/compilers`
+releases (sha256-pinned) into `tools_cache/` (gitignored). The project never
+commits or stores the compiler. The archive has `armcc.exe` only, no `armasm`,
+`armlink` or `fromelf`, so the build assembles and links with GNU binutils
+(`arm-none-eabi-as`, `ld`) instead of OoT3D's armlink scatter file.
+
+It runs under wibo in the build image (`tools/docker-build.sh`), like decomp.me.
