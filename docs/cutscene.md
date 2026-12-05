@@ -18,7 +18,7 @@ Findings from z3d-mods (its Start cutscene skip), checked in Azahar on Project R
 ## Script format (.jdb)
 Scripts sit in their scene's `scenes/<scene>_info.zsi`, each starting with `"\0BDJ"`; the scene
 header's command 0x17 lists them (script offset, next entrance, spawn, spawn flags; 8 bytes each).
-`CutsceneScript` in `include/z3D.h`: name at +0x0C, command count (s32) at +0x30, end frame (u16)
+`CutsceneScript` in `include/z3Dcutscene.h`: name at +0x0C, command count (s32) at +0x30, end frame (u16)
 at +0x34, commands from +0x38. Walking all 334 scripts of the USA dump with the sizes below lands
 on the next script's magic every time.
 
@@ -30,7 +30,7 @@ A command is `CsCmdHeader` (u32 id, s32 count) and `count` entries:
 
 ## The camera's shots
 - Command 90 calls `CutsceneCamera_UpdateSplines` (0x1AD620, the N64 game's) with the command's
-  data and `sCutsceneCameraInfo` (0x78A8A4, `CutsceneCamera` in `include/z3D.h`) each frame. A
+  data and `sCutsceneCameraInfo` (0x78A8A4, `CutsceneCamera` in `include/z3Dcutscene.h`) each frame. A
   spline's header gives its point count and duration; its points are 12 bytes each, the eye's
   then at's. Each of the two interpolators (+0x30, +0xF8) walks the points a group at a time:
   `group` (+0xC) is the group's first point, `groupCount` (+0x8) its size, `type` (+0xD) its

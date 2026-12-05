@@ -1,0 +1,254 @@
+// The touch screen's screens: title, file select, options, items, gear, map, ocarina (docs/ui.md).
+#ifndef MM3D_Z3DUI_H
+#define MM3D_Z3DUI_H
+
+#include "types.h"
+#include "z3Dmath.h"
+#include "z3Dschedule.h"
+
+// CommonData.hudVisibility (docs/ui.md); the names are the N64 game's.
+#define HUD_VISIBILITY_NONE 1
+#define HUD_VISIBILITY_NONE_ALT 2
+#define HUD_VISIBILITY_ALL 50
+
+// The touch screen's screens (docs/ui.md); the values index gUiScreens.
+#define UI_SCREEN_BLACK 0
+#define UI_SCREEN_MAIN 1
+#define UI_SCREEN_SCHEDULE 2 // the Bombers' Notebook
+#define UI_SCREEN_GEAR 3
+#define UI_SCREEN_ITEMS 4
+#define UI_SCREEN_MAP 5
+#define UI_SCREEN_MASKS 6
+#define UI_SCREEN_OCARINA 7
+#define UI_SCREEN_COUNT 8
+
+// A screen's prompts over the touch screen (vtable 0x63CA20): the window, its buttons, and the
+// black that dims the screen behind it (docs/ui.md "Title and file select").
+typedef struct UiDialogLayout {
+    /* 0x000 */ char unk_000[0x3B4];
+    /* 0x3B4 */ struct UiWidget* window; // window_g
+    /* 0x3B8 */ char unk_3B8[0x3C];
+    /* 0x3F4 */ struct UiWidget* blackScreen; // black_screen_g, the touch screen's 320x240 from its top left
+} UiDialogLayout;                             // size = 0x3F8 (at least)
+
+// File select's list on the touch screen (vtable 0x63C814). Its groups and panes are found by name
+// (UiLayout_FindWidget): start_g holds the Start page's btn_start_g, btn_copy_g, btn_delete_g and
+// btn_option_g, each with bb_* panes holding its touch rect on screen as last drawn (left, top,
+// right, bottom floats at +0x2C), what the game hit-tests; cursor_g holds
+// their glows, cursor_start_g, cursor_copy_del_g (Copy's and Erase's) and cursor_option_g.
+typedef struct FileSelectList {
+    /* 0x000 */ char unk_000[0x6E4];
+    /* 0x6E4 */ struct UiWidget* returnButton; // btn_return_l, at (0, 202)
+} FileSelectList;                              // size = 0x6E8 (at least)
+
+// The title's screen (docs/ui.md "Title and file select"): TitleScreen_Draw queues pressStart.
+typedef struct TitleScreen {
+    /* 0x00 */ char unk_00[0x8];
+    /* 0x08 */ struct UiLayout* pressStart; // PRESS START, queue 5
+    /* 0x0C */ char unk_0C[0x10];
+    /* 0x1C */ struct UiLayout* touchBackground; // queue 4
+} TitleScreen;                                   // size = 0x20 (at least)
+
+// File select's screen: FileSelectScreen_Draw queues each layout it holds.
+typedef struct FileSelectScreen {
+    /* 0x000 */ char unk_00[0x1C];
+    /* 0x1C */ FileSelectList* files; // the touch screen's list, the file's Start, Copy and Erase, Return; queue 5
+    /* 0x20 */ struct UiLayout* touchBackground; // queue 4
+    /* 0x24 */ struct UiLayout* details;         // the top screen's plate of the file under the cursor; queue 2
+    /* 0x28 */ struct UiLayout* topBackground;   // queue 0
+    /* 0x2C */ struct UiLayout* titleBar;        // "Select File" and the clock; queue 2
+    /* 0x30 */ UiDialogLayout* dialogs;          // the touch screen's prompts ("Saving...", yes and no); queue 5
+    /* 0x34 */ char unk_34[0x588];
+    /* 0x5BC */ uint8_t page;     // FILE_SELECT_PAGE_*, set once the slide to it ends
+    /* 0x5BD */ uint8_t nextPage; // the page being slid to, or page
+    /* 0x5BE */ char unk_5BE[0xA];
+    /* 0x5C8 */ int32_t startChoice; // FILE_START_CHOICE_*: the Start page's button under the cursor
+} FileSelectScreen;                  // size = 0x5CC (at least)
+#define FILE_SELECT_PAGE_FILES 0
+#define FILE_SELECT_PAGE_START 1 // the file's Start, Copy, Erase and Options
+#define FILE_SELECT_PAGE_COPY 2
+#define FILE_START_CHOICE_START 0
+#define FILE_START_CHOICE_COPY 1
+#define FILE_START_CHOICE_OPTIONS 2
+#define FILE_START_CHOICE_ERASE 3
+// How far the cursor animation moves cursor_copy_del_g from Copy to Erase: their distance.
+#define FILE_START_ERASE_CURSOR_SHIFT 104
+// File select's Options screen: OptionsScreen_Draw queues each layout it holds; the function at
+// 0x5A1F9C puts the cursor's root at its place for the plate chosen.
+#define OPTIONS_CURSOR_PLACES 8
+typedef struct OptionsScreen {
+    /* 0x000 */ char unk_00[0xA];
+    /* 0x00A */ uint8_t choice; // the plate chosen, an index of cursorPlaces
+    /* 0x00B */ char unk_0B[0x5];
+    /* 0x10 */ struct UiLayout* list; // the touch screen's option plates on two pages, their tabs, Return; queue 5
+    /* 0x14 */ struct UiLayout* touchBackground; // queue 4
+    /* 0x18 */ struct UiLayout* cursor;          // the frame on the plate chosen, its root moved there; queue 5
+    /* 0x1C */ struct UiLayout* topBackground;   // queue 0
+    /* 0x20 */ struct UiLayout* titleBar;        // "Options" with the clock; queue 2
+    /* 0x24 */ char unk_24[0x128];
+    /* 0x14C */ Vec3f cursorPlaces[OPTIONS_CURSOR_PLACES]; // the cursor's root on each plate, both pages
+} OptionsScreen;                                           // size = 0x1AC (at least)
+// The options' working copies, by plate: L-Targeting, First-Person Camera, Motion Controls,
+// Swimming Controls, Adjust Volume, Circle Pad Pro, Free Camera; OptionsScreen_Init reads them from
+// gCommonData and OptionsScreen_Commit writes them back.
+#define OPTIONS_SCREEN_VALUES 0x13C
+#define OPTIONS_SCREEN_VALUE_COUNT 7
+// OptionsScreen_Draw's calls of LayoutDrawManager_Draw for the list and the cursor.
+#define OPTIONS_SCREEN_DRAW_LIST_CALL 0xA8
+#define OPTIONS_SCREEN_DRAW_CURSOR_CALL 0x100
+#define OPTIONS_SCREEN_DRAW_TITLE_BAR_CALL 0x140
+#define OPTIONS_SCREEN_VTABLE 0x0063A13C
+#define OPTIONS_SCREEN_INIT_SLOT 7
+#define OPTIONS_SCREEN_UPDATE_SLOT 8 // OptionsScreen_Update
+// FileSelectScreen's vtable: its build (FileSelectScreen_Init) and its update.
+#define FILE_SELECT_SCREEN_VTABLE 0x0063A570
+#define FILE_SELECT_SCREEN_INIT_SLOT 7
+// FileSelectScreen_Update's call of FileSelectScreen_UpdateStart, from its start.
+#define FILE_SELECT_UPDATE_START_CALL 0x580
+// Their draws' calls of LayoutDrawManager_Draw, from each function's start: the title's PRESS START
+// (a tail call), file select's details, title bar, files and dialogs (a tail call).
+#define TITLE_SCREEN_DRAW_PRESS_START_CALL 0x30
+#define FILE_SELECT_DRAW_DETAILS_CALL 0x50
+#define FILE_SELECT_DRAW_TITLE_BAR_CALL 0x70
+#define FILE_SELECT_DRAW_FILES_CALL 0xF8
+#define FILE_SELECT_DRAW_DIALOGS_CALL 0x11C
+
+typedef struct UiScreenContext {
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ void* owner;        // the game's system: the running game state at UI_OWNER_GAME_STATE
+    /* 0x08 */ void* activeScreen; // the gUiScreens entry that is up
+    /* 0x0C */ void* nextScreen;   // the gUiScreens entry to change to, null once changed
+} UiScreenContext;                 // size = 0x10 (at least)
+// The owner's running game state: the play state in play, whose input the screens read.
+#define UI_OWNER_GAME_STATE 0x16C
+// Game_Loop's load of activeScreen before the screen's update (docs/ui.md "The screen step").
+#define GAME_LOOP_SCREEN_UPDATE 0x9C8
+
+// The Items and Masks screens (gUiScreens[UI_SCREEN_ITEMS] and [UI_SCREEN_MASKS], docs/items.md).
+// ItemScreen_DrawBase queues the parts both share, ItemScreen_Draw and MaskScreen_Draw the page and
+// its cells.
+typedef struct ItemScreen {
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ struct UiLayout* touchBackground; // queue 4
+    /* 0x08 */ struct UiLayout* cursors[2];      // the frames on the cell under the cursor, queue 5
+    /* 0x10 */ char unk_10[0x8];
+    /* 0x18 */ int8_t cursorColumn; // buttonColumn on the item buttons' column
+    /* 0x19 */ int8_t cursorRow;
+    /* 0x1A */ char unk_1A[0x2];
+    /* 0x1C */ uint8_t cursorsShown; // bit n draws cursors[n]
+    /* 0x1D */ char unk_1D[0x7];
+    /* 0x24 */ struct UiLayout* titleBar;       // the top screen's title and clock, queue 3
+    /* 0x28 */ struct UiLayout* topDim;         // over play on the top screen, queue 0
+    /* 0x2C */ struct UiLayout* buttonIcons[4]; // in the item buttons' column, queue 5
+    /* 0x3C */ char unk_3C[0x2C];
+    /* 0x68 */ struct UiLayout* unk_68; // queue 5
+    /* 0x6C */ char unk_6C[0x4];
+    /* 0x70 */ struct UiLayout* unk_70; // queue 5 while unk_9E is set
+    /* 0x74 */ char unk_74[0x2A];
+    /* 0x9E */ uint8_t unk_9E;
+    /* 0x9F */ uint8_t state; // 2 while browsing
+    /* 0xA0 */ char unk_A0[0x3];
+    /* 0xA3 */ uint8_t buttonColumn; // 5 on Items, 6 on Masks
+    /* 0xA4 */ char unk_A4[0x10];
+    /* 0xB4 */ struct UiLayout* held[2]; // cells or icons being moved, drawn over the rest
+    /* 0xBC */ char unk_BC[0x4];
+    /* 0xC0 */ struct UiLayout* page; // grid, tabs, item buttons' column and Return, queue 5
+    /* 0xC4 */ char unk_C4[0xC];
+    /* 0xD0 */ struct UiLayout* cells[1]; // 20 on Items, 24 on Masks, queue 5 (the array runs on)
+} ItemScreen;                             // size = 0xD0 (at least)
+// The calls of LayoutDrawManager_Draw, from each function's start: ItemScreen_DrawCursor's of the
+// cursors, ItemScreen_DrawBase's of unk_68, unk_70, the column's icons and the held ones, and each
+// screen draw's of its page and its cells.
+#define ITEM_SCREEN_DRAW_CURSOR_CALL 0x48
+#define ITEM_SCREEN_DRAW_BASE_68_CALL 0x48
+#define ITEM_SCREEN_DRAW_BASE_70_CALL 0x68
+#define ITEM_SCREEN_DRAW_BASE_ICON_CALL 0x120
+#define ITEM_SCREEN_DRAW_BASE_HELD_CALL 0x15C
+#define ITEM_SCREEN_DRAW_PAGE_CALL 0x20
+#define ITEM_SCREEN_DRAW_CELL_CALL 0xD8
+#define MASK_SCREEN_DRAW_PAGE_CALL 0x1C
+#define MASK_SCREEN_DRAW_CELL_CALL 0xDC
+// ItemScreen_Update's calls of ItemScreen_StepColumn for Left and Right, from its start.
+#define ITEM_SCREEN_UPDATE_LEFT_CALL 0x170
+#define ITEM_SCREEN_UPDATE_RIGHT_CALL 0x1A8
+
+// The Gear screen (gUiScreens[UI_SCREEN_GEAR], docs/ui.md "Gear"). GearScreen_Draw queues
+// titleBar and picture on 2, touchBackground on 4, page on 5 and, while cursorShown, cursor on 5.
+typedef struct GearScreen {
+    /* 0x000 */ void* vtable;
+    /* 0x004 */ char unk_004[0x8];
+    /* 0x00C */ struct UiLayout* titleBar; // "Gear" and the clock
+    /* 0x010 */ struct UiLayout* picture;  // the top screen's pictograph
+    /* 0x014 */ struct UiLayout* page;     // the gear, the event items, Options and Return
+    /* 0x018 */ struct UiLayout* touchBackground;
+    /* 0x01C */ char unk_01C[0x114];
+    /* 0x130 */ struct UiLayout* cursor; // its root carries its place
+    /* 0x134 */ char unk_134[0x62];
+    /* 0x196 */ uint8_t cursorShown;
+} GearScreen; // size = 0x197 (at least)
+// GearScreen_Draw's calls of LayoutDrawManager_Draw for page and cursor, from its start.
+#define GEAR_SCREEN_DRAW_PAGE_CALL 0xB4
+#define GEAR_SCREEN_DRAW_CURSOR_CALL 0xD4
+
+// The Map screen (gUiScreens[UI_SCREEN_MAP], docs/ui.md "Map screen"). MapScreen_Draw queues the
+// touch backdrops on 4, page on 5 and info on 2, and draws the maps itself.
+typedef struct MapScreen {
+    /* 0x000 */ void* vtable;
+    /* 0x004 */ char unk_004[0x14];
+    /* 0x018 */ struct UiLayout* page; // the loupe or the arrows, A's button, the place name, Return
+    /* 0x01C */ struct UiLayout* info; // the top screen's place name and X's prompt
+    /* 0x020 */ char unk_020[0x73C];
+    /* 0x75C */ float loupeX; // the touch point, x clamped to 244
+    /* 0x760 */ float loupeY;
+} MapScreen; // size = 0x764 (at least)
+// MapScreen_Draw's calls of LayoutDrawManager_Draw for page and info, from its start.
+#define MAP_SCREEN_DRAW_PAGE_CALL 0x74
+#define MAP_SCREEN_DRAW_INFO_CALL 0xE8
+
+// The Ocarina screen (gUiScreens[UI_SCREEN_OCARINA], docs/ocarina.md). OcarinaScreen_Draw queues
+// touchBackground on 4, then on 5 playLayout on "Play your instrument" (a tail call), or listLayout
+// and, while its animations are done, cursor (a tail call).
+typedef struct OcarinaScreen {
+    /* 0x00 */ char unk_00[0xC];
+    /* 0x0C */ struct UiLayout* touchBackground;
+    /* 0x10 */ struct UiLayout* playLayout; // the prompt, the notes' buttons, the list's button, Cancel
+    /* 0x14 */ struct UiLayout* listLayout; // the staff, the songs, the instrument's button, Cancel
+    /* 0x18 */ struct UiLayout* cursor;     // on the song under it, its root carries its place
+    /* 0x1C */ char unk_1C[0x24];
+    /* 0x40 */ int32_t playPage;   // 1 on "Play your instrument", 0 on the song list
+    /* 0x44 */ int32_t songCursor; // the song list's entry, five to a row
+} OcarinaScreen;                   // size = 0x48 (at least)
+// OcarinaScreen_Draw's calls of LayoutDrawManager_Draw for playLayout, listLayout and cursor, from
+// its start; the first and last are tail calls.
+#define OCARINA_SCREEN_DRAW_PLAY_CALL 0x54
+#define OCARINA_SCREEN_DRAW_LIST_CALL 0x74
+#define OCARINA_SCREEN_DRAW_CURSOR_CALL 0xC0
+
+// gOcarinaListSongs: an entry's value less this is its row of gOcarinaSongButtons.
+#define OCARINA_LIST_SONG_BASE 0x12
+#define OCARINA_LIST_SONGS 14
+#define OCARINA_SONG_BUTTONS_SIZE 9
+
+extern UiScreenContext gUiScreenContext;  // 0x0072F5BC
+extern void* gUiScreens[UI_SCREEN_COUNT]; // 0x00656B00
+// The touch screens of the title (PRESS START) and of file select, outside gUiScreens: activeScreen
+// points at one of them outside play (docs/ui.md).
+extern TitleScreen gTitleUiScreen;           // 0x006F7FBC
+extern FileSelectScreen gFileSelectUiScreen; // 0x006F79DC
+extern OptionsScreen gOptionsUiScreen;       // 0x006F7350
+// gUiScreens[UI_SCREEN_ITEMS] and [UI_SCREEN_MASKS].
+extern ItemScreen gItemsUiScreen; // 0x006F42E0
+extern ItemScreen gMasksUiScreen; // 0x006F6614
+// gUiScreens[UI_SCREEN_GEAR].
+extern GearScreen gGearUiScreen; // 0x006F4138
+// gUiScreens[UI_SCREEN_MAP].
+extern MapScreen gMapUiScreen; // 0x006F45C0
+// gUiScreens[UI_SCREEN_OCARINA].
+extern OcarinaScreen gOcarinaUiScreen; // 0x006F72FC
+// gUiScreens[UI_SCREEN_SCHEDULE].
+extern ScheduleScreen gScheduleUiScreen; // 0x006F6B44
+
+extern uint8_t gOcarinaSongButtons[][OCARINA_SONG_BUTTONS_SIZE]; // 0x006A2AF6
+extern uint8_t gOcarinaListSongs[OCARINA_LIST_SONGS];            // 0x00620D64
+
+#endif

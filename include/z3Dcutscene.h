@@ -1,0 +1,106 @@
+// Cutscenes: their scripts, commands and camera (docs/cutscene.md).
+#ifndef MM3D_Z3DCUTSCENE_H
+#define MM3D_Z3DCUTSCENE_H
+
+#include "types.h"
+
+typedef struct CutsceneContext {
+    /* 0x000 */ char unk_000[0x20];
+    /* 0x020 */ uint16_t frames;
+    /* 0x022 */ char unk_022[0x23E];
+    /* 0x260 */ void* script;
+    /* 0x264 */ uint8_t state; // 2 while a script runs
+} CutsceneContext;
+
+// A cutscene script (.jdb), stored in its scene's _info.zsi. Its commands follow the header.
+typedef struct CutsceneScript {
+    /* 0x00 */ char magic[4]; // "\0BDJ"
+    /* 0x04 */ char unk_04[0x8];
+    /* 0x0C */ char name[0x20];
+    /* 0x2C */ char unk_2C[0x4];
+    /* 0x30 */ uint8_t commandCount[4]; // s32, read a byte at a time: scripts may be unaligned
+    /* 0x34 */ uint8_t endFrame[2];     // u16, read the same way
+    /* 0x36 */ char unk_36[0x2];
+} CutsceneScript; // size = 0x38
+
+// Every command starts with this; its entries follow.
+typedef struct CsCmdHeader {
+    /* 0x0 */ uint8_t id[4];    // u32
+    /* 0x4 */ uint8_t count[4]; // s32 entries; CS_CMD_CAMERA: bytes of data
+} CsCmdHeader;                  // size = 0x8
+
+typedef struct CsCmdText {
+    /* 0x0 */ uint16_t textId; // CS_TEXT_NONE: no text
+    /* 0x2 */ uint16_t startFrame;
+    /* 0x4 */ uint16_t endFrame; // held here while the box is open
+    /* 0x6 */ uint16_t type;
+    /* 0x8 */ uint16_t altTextId1; // follows the first answer of a choice, or replaces textId (types 4 and 5)
+    /* 0xA */ uint16_t altTextId2; // follows any other answer
+} CsCmdText;                       // size = 0xC
+
+typedef struct CsCmdActorCue {
+    /* 0x00 */ uint16_t id;
+    /* 0x02 */ uint16_t startFrame;
+    /* 0x04 */ uint16_t endFrame;
+    /* 0x06 */ char unk_06[0x2A];
+} CsCmdActorCue; // size = 0x30
+
+#define CS_CMD_TEXT 10
+#define CS_CMD_CAMERA 90
+
+// Command 90's camera (docs/cutscene.md "The camera's shots"): CutsceneCamera_UpdateSplines
+// (0x1AD620) steps an interpolator for the eye and one for at through the command's points, a
+// group of points (a shot) at a time.
+typedef struct {
+    /* 0x00 */ char unk_00[0x4];
+    /* 0x04 */ int16_t curFrame;
+    /* 0x06 */ int16_t waypoint;   // in the group
+    /* 0x08 */ int16_t groupCount; // the group's points
+    /* 0x0A */ int16_t numEntries;
+    /* 0x0C */ uint8_t group; // the group's first point
+    /* 0x0D */ uint8_t type;  // the group's interpolation; CS_CAM_GROUP_PENDING until it is read
+    /* 0x0E */ char unk_0E[0xBA];
+} CutsceneCameraInterp; // size = 0xC8
+
+#define CS_CAM_GROUP_PENDING 8
+
+typedef struct {
+    /* 0x00 */ int16_t splineIndex;
+    /* 0x02 */ int16_t cmdIndex; // the next spline's offset in the command's data
+    /* 0x04 */ int16_t splineNeedsInit;
+    /* 0x06 */ int16_t state;
+    /* 0x08 */ int16_t nextSplineTimer;
+    /* 0x0A */ int16_t updateSplineTimer;
+    /* 0x0C */ int16_t duration;
+    /* 0x0E */ char unk_0E[0x22];
+    /* 0x30 */ CutsceneCameraInterp eyeInterp;
+    /* 0xF8 */ CutsceneCameraInterp atInterp;
+} CutsceneCamera; // size = 0x1C0 (at least)
+
+extern CutsceneCamera sCutsceneCameraInfo; // 0x0078A8A4
+// Actor cue lists: 100..149, 200 (the player), 201 and 450..599.
+#define CS_CMD_ACTOR_CUE_FIRST 100
+#define CS_CMD_ACTOR_CUE_COUNT 50
+#define CS_CMD_PLAYER_CUE 200
+#define CS_CMD_ACTOR_CUE_201 201
+#define CS_CMD_ACTOR_CUE_EXTRA_FIRST 450
+#define CS_CMD_ACTOR_CUE_EXTRA_COUNT 150
+// Lists of 12-byte entries; every other list holds 8-byte entries.
+#define CS_CMD_TRANSITION_GENERAL 155
+#define CS_CMD_FADE_OUT_SEQ 156
+#define CS_CMD_TIME 157
+#define CS_CMD_RUMBLE 400
+#define CS_CMD_601 601
+#define CS_CMD_604 604
+#define CS_CMD_END -1
+#define CS_ENTRY_SIZE 8
+#define CS_ENTRY_SIZE_WIDE 12
+
+#define CS_TEXT_NONE 0xFFFF
+#define CS_TEXT_TYPE_DEFAULT 0
+#define CS_TEXT_TYPE_OCARINA_ACTION 2
+#define CS_TEXT_TYPE_3 3 // a choice whose first answer shows altTextId1 and asks again
+#define CS_TEXT_TYPE_BOSSES_REMAINS 4
+#define CS_TEXT_TYPE_ALL_NORMAL_MASKS 5
+
+#endif

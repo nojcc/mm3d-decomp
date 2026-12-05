@@ -3,7 +3,7 @@
 
 Uses tools/version_map.py. Rewrites, in place:
   symbols/functions.csv   every vaddr
-  include/z3D.h           addresses in comments, and *_VTABLE defines
+  include/z3D*.h          addresses in comments, and *_VTABLE defines
   docs/**/*.md, README.md, CONTRIBUTING.md, src/README.md
                           every 0x/FUN_/DAT_/func_/fn_0x token in the image's range
 
@@ -120,9 +120,9 @@ def main():
 
     changes = {}
     changes["symbols/functions.csv"] = convert_functions_csv(vm, REPO / "symbols/functions.csv")
-    changes["include/z3D.h"] = convert_text(
-        vm, (REPO / "include/z3D.h").read_text(), "include/z3D.h", only_comments=True
-    )
+    for header in sorted((REPO / "include").glob("z3D*.h")):
+        rel = str(header.relative_to(REPO))
+        changes[rel] = convert_text(vm, header.read_text(), rel, only_comments=True)
     docs = sorted(str(p.relative_to(REPO)) for p in (REPO / "docs").rglob("*.md"))
     for rel in docs + ["README.md", "CONTRIBUTING.md", "src/README.md"]:
         if rel in SKIP_FILES:

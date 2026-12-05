@@ -49,7 +49,7 @@ Clock Town), the nodes used the u16 at +0x46.
 
 ### The room a scene's collision gets (BgCheck_Allocate, 0x29B5D4)
 Scene command 0x03 (`Scene_CommandCollisionHeader`, 0x48AD28) calls it; the names are in
-`include/z3D.h`. Every scene gets 0x40000 bytes.
+`include/z3Dscene.h`. Every scene gets 0x40000 bytes.
 
 | Scene | Cells x, y, z | Moving collision: nodes, triangles, vertices |
 |---|---|---|

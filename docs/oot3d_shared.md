@@ -14,7 +14,7 @@ function's bytes at an MM3D function entry: 8 are there unchanged. Then each com
 compared with every MM3D function of similar size, with load/store offsets and branch targets left
 out of the comparison. A function that differs only in offsets is the same code over a different
 struct layout: the offsets MM3D uses give the layout, and the C compiles to MM3D's bytes once
-`include/z3D.h` has it.
+the headers in `include/` have it.
 
 The N64 game's `src/code/z_lib.c` (61 functions, compiled as C behind a small header that stands
 in for the N64 one) was put through the same probe: 23 functions are in MM3D byte for byte, and
@@ -108,7 +108,7 @@ is the N64 game's (`IChain_Apply_u8` first, `IChain_Apply_Vec3s` eleventh):
 
 armcc reads a plain `int` bit-field as unsigned; the N64 header's `s32 value : 16` compiles to
 `lsr`, MM3D's handlers use `asr`, so `InitChainEntry.value` is `int32_t` (signed) in
-`include/z3D.h`. `IChain_Apply_u16` alone needs an `s16` store to sign-extend as MM3D does;
+`include/z3Dactor.h`. `IChain_Apply_u16` alone needs an `s16` store to sign-extend as MM3D does;
 `IChain_Apply_s16` does not.
 
 Callees named from these matches: `Rand_ZeroOne` (`0x20A6E8`, called by `Rand_S16Offset`),

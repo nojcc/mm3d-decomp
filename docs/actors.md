@@ -1,6 +1,6 @@
 # Actors
 
-Addresses are USA 1.1. Structures are in `include/z3D.h`.
+Addresses are USA 1.1. Structures are in `include/z3Dactor.h`.
 
 - The actor context is `PlayState.actorCtx` (+0x20B0). Its twelve category lists start at +0x10,
   12 bytes each: a count, then the first actor. `Actor.next` (+0x134) links a list.

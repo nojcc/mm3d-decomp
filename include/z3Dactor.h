@@ -1,0 +1,224 @@
+// Actors, their collision info, skeletons and material animations (docs/actors.md).
+#ifndef MM3D_Z3DACTOR_H
+#define MM3D_Z3DACTOR_H
+
+#include "types.h"
+#include "z3Dmath.h"
+
+struct Actor;
+struct Lights;
+struct PlayState;
+typedef void (*ActorShadowFunc)(struct Actor*, struct Lights*, struct PlayState*);
+
+typedef struct PosRot {
+    /* 0x00 */ Vec3f pos;
+    /* 0x0C */ Vec3s rot;
+} PosRot; // size = 0x14
+
+// How an actor's model is placed (docs/actors.md); the N64 game's ActorShape. The layout from
+// +0x06 is from zeldaret/oot3d (CC0-1.0), commit 3a4fc4f9f997, include/z3Dactor.hpp; ActorShape_Init
+// compiles to the same bytes in both games.
+typedef struct ActorShape {
+    /* 0x00 */ Vec3s rot; // the model's rotation; the player's yaw follows world.rot's
+    /* 0x06 */ int16_t face;
+    /* 0x08 */ float yOffset; // model y offset, in model space units
+    /* 0x0C */ ActorShadowFunc shadowDraw;
+    /* 0x10 */ float shadowScale;
+    /* 0x14 */ uint8_t shadowAlpha; // 255 by default
+    /* 0x15 */ uint8_t feetFloorFlags;
+    /* 0x18 */ Vec3f feetPos[2];
+} ActorShape; // size = 0x30
+
+// An actor's damage table: one byte per kind of hit. From zeldaret/oot3d (CC0-1.0), commit 3a4fc4f9f997,
+// include/z3Dactor.hpp.
+typedef struct DamageTable {
+    uint8_t table[32];
+} DamageTable; // size = 0x20
+
+// An actor's collision properties. This and the two Init structs are from
+// zeldaret/oot3d (CC0-1.0), commit 3a4fc4f9f997, include/z3Dactor.hpp; CollisionCheck_SetInfo and
+// CollisionCheck_SetInfo2 compile to the same bytes in both games.
+typedef struct CollisionCheckInfo {
+    /* 0x00 */ DamageTable* damageTable;
+    /* 0x04 */ Vec3f displacement;
+    /* 0x10 */ int16_t cylRadius;
+    /* 0x12 */ int16_t cylHeight;
+    /* 0x14 */ int16_t cylYShift;
+    /* 0x16 */ uint8_t mass;
+    /* 0x17 */ uint8_t health;
+    /* 0x18 */ uint8_t damage;
+    /* 0x19 */ uint8_t damageEffect;
+    /* 0x1A */ uint8_t atHitEffect;
+    /* 0x1B */ uint8_t acHitEffect;
+} CollisionCheckInfo; // size = 0x1C
+
+typedef struct CollisionCheckInfoInit {
+    /* 0x00 */ uint8_t health;
+    /* 0x02 */ int16_t cylRadius;
+    /* 0x04 */ int16_t cylHeight;
+    /* 0x06 */ uint8_t mass;
+} CollisionCheckInfoInit; // size = 0x8
+
+typedef struct CollisionCheckInfoInit2 {
+    /* 0x00 */ uint8_t health;
+    /* 0x02 */ int16_t cylRadius;
+    /* 0x04 */ int16_t cylHeight;
+    /* 0x06 */ int16_t cylYShift;
+    /* 0x08 */ uint8_t mass;
+} CollisionCheckInfoInit2; // size = 0xA
+
+// One entry of an actor's init chain (Actor_ProcessInitChain). From zeldaret/oot3d (CC0-1.0),
+// commit 3a4fc4f9f997, include/ichain.hpp.
+typedef struct InitChainEntry {
+    uint32_t cont : 1;
+    uint32_t type : 4;
+    uint32_t offset : 11;
+    int32_t value : 16;
+} InitChainEntry; // size = 0x4
+
+// Applies one init chain entry to an actor; sIChainHandlers is indexed by InitChainEntry.type.
+typedef void (*IChainHandler)(struct Actor* actor, InitChainEntry* chain);
+extern IChainHandler sIChainHandlers[]; // 0x006890A0
+
+typedef void (*ActorFunc)(struct Actor* actor, struct PlayState* play);
+
+// The start of every actor (docs/actors.md); the names are the N64 game's. Offsets from 0x96 to
+// 0xC0 and 0x140/0x144 are read from the OoT3D functions that compile to MM3D's bytes with them
+// (docs/oot3d_shared.md): 4 bytes later than OoT3D's from yawTowardsPlayer on.
+typedef struct Actor {
+    /* 0x000 */ int16_t id;       // 0 is the player
+    /* 0x002 */ uint8_t category; // ACTORCAT_*
+    /* 0x003 */ int8_t room;
+    /* 0x004 */ uint32_t flags;
+    /* 0x008 */ PosRot home;
+    /* 0x01C */ char unk_01C[0x8];
+    /* 0x024 */ PosRot world;
+    /* 0x038 */ char unk_038[0x4];
+    /* 0x03C */ PosRot focus;
+    /* 0x050 */ char unk_050[0x8];
+    /* 0x058 */ Vec3f scale;
+    /* 0x064 */ Vec3f velocity;
+    /* 0x070 */ float speed;
+    /* 0x074 */ float gravity;
+    /* 0x078 */ float terminalVelocity;
+    /* 0x07C */ char unk_07C[0x1A];
+    /* 0x096 */ int16_t yawTowardsPlayer;
+    /* 0x098 */ char unk_098[0x4];
+    /* 0x09C */ float xzDistToPlayer;  // set by Actor_UpdateAll before the update
+    /* 0x0A0 */ float playerHeightRel; // the player's height above this actor, likewise
+    /* 0x0A4 */ CollisionCheckInfo colChkInfo;
+    /* 0x0C0 */ ActorShape shape;
+    /* 0x0F0 */ char unk_0F0[0x1C];
+    /* 0x10C */ Vec3f prevPos; // world.pos before this frame's update
+    /* 0x118 */ char unk_118[0x2];
+    /* 0x11A */ uint16_t textId; // the message a check or a talk opens
+    /* 0x11C */ char unk_11C[0x18];
+    /* 0x134 */ struct Actor* next; // in its category's list
+    /* 0x138 */ char unk_138[0x8];
+    /* 0x140 */ ActorFunc update; // Actor_Kill clears update and draw
+    /* 0x144 */ ActorFunc draw;
+} Actor; // size = 0x148 (at least)
+
+// One actor category's list (docs/actors.md).
+typedef struct ActorListEntry {
+    /* 0x0 */ int32_t length;
+    /* 0x4 */ struct Actor* head;
+    /* 0x8 */ char unk_8[0x4];
+} ActorListEntry; // size = 0xC
+
+// One limb's pose relative to its parent, as the update leaves it (docs/actors.md "Skeletons").
+typedef struct SkelJoint {
+    /* 0x00 */ float mtx[3][4];
+    /* 0x30 */ uint32_t unk_30;
+} SkelJoint; // size = 0x34
+
+// An actor's skeleton (docs/actors.md "Skeletons"); the player's is at +0x334.
+typedef struct SkelAnime {
+    /* 0x00 */ char unk_00[0x34];
+    /* 0x34 */ void* model; // what SkelAnime_DrawOpa queues
+    /* 0x38 */ char unk_38[0x44];
+    /* 0x7C */ uint8_t limbCount;
+    /* 0x7D */ char unk_7D[0x3];
+    /* 0x80 */ SkelJoint* jointTable; // limbCount joints, posed in the update, read by the draw
+    /* 0x84 */ SkelJoint* unk_84;     // a second joint table
+} SkelAnime;                          // size = 0x88 (at least)
+
+// The calls that queue a skeleton's model (r1 the SkelAnime), from the start of SkelAnime_DrawOpa
+// and of SkelAnime_DrawOpaEx, which takes one more word from its caller.
+#define SKELANIME_DRAW_OPA_QUEUE_CALL 0x48
+#define SKELANIME_DRAW_OPA_EX_QUEUE_CALL 0x40
+
+#define ACTORCAT_PLAYER 2
+#define ACTORCAT_COUNT 12
+
+// A CMAB material animation's file (docs/frame.md "Material animations"): the animation's block at
+// `animOffset` from its start.
+typedef struct CmabHeader {
+    /* 0x00 */ char magic[4]; // "cmab"
+    /* 0x04 */ char unk_04[0x10];
+    /* 0x14 */ uint32_t animOffset;
+} CmabHeader;
+
+typedef struct CmabAnim {
+    /* 0x0 */ int32_t unk_0;
+    /* 0x4 */ int32_t frameCount; // AnimPlayer_Step wraps or holds the frame here
+} CmabAnim;
+
+// A loaded CMAB, as an AnimPlayer holds it.
+typedef struct CmabResource {
+    /* 0x0 */ void* vtable;
+    /* 0x4 */ CmabHeader* file;
+} CmabResource;
+
+// A material animation playing on a model (docs/frame.md "Material animations"), vtable 0x63BF20.
+// AnimPlayer_Step adds `speed` to `frame`, wraps it at the animation's frame count when `loop` is
+// set and holds it at the end otherwise; AnimPlayer_Update steps it when `autoStep` is set, then
+// applies the frame to each target.
+typedef struct AnimPlayer {
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ char unk_04[0x4];
+    /* 0x08 */ void* model;
+    /* 0x0C */ CmabResource* anim;
+    /* 0x10 */ float frame;
+    /* 0x14 */ float speed;
+    /* 0x18 */ uint8_t loop;
+    /* 0x19 */ uint8_t paused; // no step while set, nor while its group's bit is in 0x6A3A18
+    /* 0x1A */ uint8_t done;   // the frame reached the end
+    /* 0x1B */ uint8_t autoStep;
+    /* 0x1C */ uint8_t group;
+    /* 0x1D */ char unk_1D[0x3];
+    /* 0x20 */ void* targets[32];
+    /* 0xA0 */ int32_t targetCount;
+} AnimPlayer; // size = 0xA4
+
+// A model's material animations, updated together by AnimPlayerList_Update.
+typedef struct AnimPlayerList {
+    /* 0x0 */ uint16_t count;
+    /* 0x2 */ char unk_2[0x2];
+    /* 0x4 */ AnimPlayer* players; // `count` of them
+} AnimPlayerList;
+
+// AnimPlayerList_Update's call of each player's AnimPlayer_Update (r0 the player), from its start.
+#define ANIM_PLAYER_LIST_UPDATE_CALL 0x30
+// Model_Update's call of its material animation's update through the player's vtable (r0 the
+// player at the model's +0x98, r1 the method: AnimPlayer_Update for an AnimPlayer), from its start.
+#define MODEL_UPDATE_MATERIAL_CALL 0x58
+
+// The current scene's flags (docs/oot3d_shared.md "Scene flags"); the N64 game's ActorContextSceneFlags, as
+// far as the Flags_* functions show it.
+typedef struct ActorContextSceneFlags {
+    /* 0x00 */ uint32_t unk_00[4]; // the N64 game's switch flags; not seen yet
+    /* 0x10 */ uint32_t chest;
+    /* 0x14 */ uint32_t clearedRoom;
+    /* 0x18 */ uint32_t clearedRoomTemp;
+} ActorContextSceneFlags; // size = 0x1C
+
+typedef struct ActorContext {
+    /* 0x000 */ char unk_000[0x10];
+    /* 0x010 */ ActorListEntry actorLists[ACTORCAT_COUNT];
+    /* 0x0A0 */ char unk_0A0[0x1A4];
+    /* 0x244 */ ActorContextSceneFlags sceneFlags;
+    /* 0x260 */ char unk_260[0x10];
+} ActorContext; // size = 0x270
+
+#endif

@@ -18,6 +18,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         cmake ninja-build make \
         python3 python3-git python3-pip \
         binutils-arm-none-eabi \
+        g++ \
     && rm -rf /var/lib/apt/lists/*
 
 # wibo: runs the 32-bit Windows ARM compiler tools (armcc, armasm, armlink, fromelf).

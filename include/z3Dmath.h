@@ -1,0 +1,43 @@
+// Vectors, planes and lines. The N64 game's z64math.h, as far as MM3D needs it.
+#ifndef MM3D_Z3DMATH_H
+#define MM3D_Z3DMATH_H
+
+#include "types.h"
+
+typedef struct Vec3f {
+    /* 0x0 */ float x;
+    /* 0x4 */ float y;
+    /* 0x8 */ float z;
+} Vec3f; // size = 0xC
+
+typedef struct Vec3s {
+    /* 0x0 */ int16_t x;
+    /* 0x2 */ int16_t y;
+    /* 0x4 */ int16_t z;
+} Vec3s; // size = 0x6
+
+// From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64math.h.
+typedef struct Plane {
+    /* 0x0 */ Vec3f normal;
+    /* 0xC */ float originDist;
+} Plane; // size = 0x10
+
+// From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64math.h.
+typedef struct InfiniteLine {
+    /* 0x00 */ Vec3f point;
+    /* 0x0C */ Vec3f dir;
+} InfiniteLine; // size = 0x18
+
+typedef struct TriNorm {
+    /* 0x00 */ Vec3f vtx[3];
+    /* 0x24 */ Plane plane;
+} TriNorm; // size = 0x34
+
+// A point seen from another (OLib_Vec3fDiffToVecGeo): pitch is the elevation, so positive is above.
+typedef struct VecGeo {
+    /* 0x0 */ float r;
+    /* 0x4 */ int16_t pitch;
+    /* 0x6 */ int16_t yaw;
+} VecGeo; // size = 0x8
+
+#endif

@@ -72,7 +72,7 @@ open the repository folder after `python3 compile.py --setup`.
 | Path | What it is |
 |---|---|
 | `src/game/*.cpp` | the matched C, one file per original source file ([`src/README.md`](./src/README.md)) |
-| `include/` | `z3D.h` (structures), `functions.h`, `variables.h`, `types.h`, `macros.h` |
+| `include/` | `z3D*.h` (structures, one header per subsystem), `functions.h`, `variables.h`, `types.h`, `macros.h` |
 | `symbols/functions.csv`, `symbols/data.csv` | names of functions and globals, `vaddr,name` |
 | `config/us/functions.csv` | every function's address and size (generated, [`docs/function_table.md`](./docs/function_table.md)) |
 | `progress/report.json` | the committed progress report |
@@ -89,7 +89,7 @@ open the repository folder after `python3 compile.py --setup`.
 
 - **A function zeldaret already has.** Find its counterpart in zeldaret/oot3d or zeldaret/mm
   (same calls, constants and control flow) and start from their C. Many compile unchanged;
-  others need only MM3D's struct offsets in `include/z3D.h`.
+  others need only MM3D's struct offsets in `include/`.
 - **Let the tool find them.** `tools/near_match.py` compiles C (yours, or a zeldaret file) and
   compares every function in it with every MM3D function of similar size, ignoring what a struct
   layout or an address changes:
@@ -111,7 +111,7 @@ open the repository folder after `python3 compile.py --setup`.
   says), under the name in `symbols/functions.csv`. Name it there first if it has no name yet,
   or write it as `FUN_<address>`.
 - Add the prototype to `include/functions.h`, and any structure fields it reads to
-  `include/z3D.h` with their offsets.
+  its subsystem's `include/z3D<subsystem>.h` with their offsets.
 - If the C comes from zeldaret, add the credit comment ([`docs/STYLE.md`](./docs/STYLE.md)).
 
 ### Step 3. Match it
@@ -169,7 +169,7 @@ A function can be named before anyone writes it in C, if the evidence holds:
    place a function in its file ([`docs/source_file_attribution.md`](./docs/source_file_attribution.md)).
 3. **Confirm it** in the running game where you can, and record what you did and saw.
 4. **Record it:** the name in `symbols/functions.csv` (sorted by address), fields in
-   `include/z3D.h`, the evidence in the subsystem's doc, and the step in
+   `include/z3D<subsystem>.h`, the evidence in the subsystem's doc, and the step in
    [`docs/re-frontier.md`](./docs/re-frontier.md) if there is one.
 
 ---
