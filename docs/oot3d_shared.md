@@ -160,3 +160,23 @@ constant in the literal pool differs.
 From `src/code/z_olib.c`, unchanged: `OLib_ClampMaxDist` (`0x19107C`), `OLib_Vec3fDist`
 (`0x1BF4A8`), `OLib_Vec3fDistXZ` (`0x26E0C4`) and `OLib_Vec3fToVecGeo` (`0x2B40A4`), which names
 its callee `OLib_Vec3fToVecSph` (`0x1C84DC`).
+
+## The candidate list
+
+`config/us/candidates.csv` is Phase 5's work list, written by `tools/candidates.py`. It compiles
+every C file of zeldaret/mm (`src/code` and `src/overlays`, against mm's own headers, with empty
+stubs for what the N64 build generates from the ROM) and every C++ file of zeldaret/oot3d with
+MM3D's compiler and flags, then pairs each unmatched `game` function with its closest compiled
+function and records the evidence: the instruction-shape score, an exact byte match (relocated
+words aside), named callees both call, shared literal-pool constants, the same name, or a location
+string naming the same file. Found pairings come first, exact ones first among them, then the
+256 B to 1 KB band. A pairing found with mm's headers but not exact usually needs MM3D's struct
+layout (the `Actor` fields differ) before it compiles to the game's bytes.
+
+```bash
+tools/docker-build.sh python3 tools/candidates.py compile
+```
+
+```bash
+python3 tools/candidates.py rank
+```
