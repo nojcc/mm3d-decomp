@@ -165,7 +165,12 @@ committed one. [`CONTRIBUTING.md`](../CONTRIBUTING.md#checks) lists them.
   formatting and lint checks, pre-push runs all of them in the build image, on a clean tree.
 - **CI** (`.github/workflows/pr.yml`) never sees the game. On every pull request and push it
   installs the pinned tools and runs `tools/check.py`, where the four checks that need the game
-  skip; a second job downloads the compiler and runs the `objects` check.
+  (`build`, `game-bytes`, `locations`, `report-fresh`) skip; a second job downloads the compiler
+  and runs the `objects` check.
+- **Not checked in CI:** the staleness checks of the runtime-library page
+  (`tools/runtime_library.py --check`) and the progress categories
+  (`tools/progress_categories.py --check`) read `code.bin`, so they run locally and in the
+  pre-push hook, and are skipped in CI. A pull request that leaves them stale passes CI.
 - **Branch protection:** `main` takes changes only through pull requests, and both CI jobs
   (`checks`, `c-objects`) must pass before one merges. Only the maintainer can bypass it.
 - On a push to `main`, `progress.yml` uploads the report for decomp.dev, and `pages.yml`

@@ -79,8 +79,8 @@ only resolves names that placed code refers to.
 
 ## Thumb code and the runtime library
 
-All game code is ARM. The image's 155 Thumb functions sit in two runs, 88 from `0x100048` and
-67 between `0x2FF1A8` and `0x304474`, and they are ARM's runtime library, linked
+All game code is ARM. The image's 248 Thumb functions sit in two runs, 161 from `0x100048` and
+87 between `0x2FF1A8` and `0x3045CC`, and they are ARM's runtime library, linked
 in from the compiler's own libraries rather than compiled by Grezzo:
 
 | MM3D 1.1 | What it is |
@@ -106,7 +106,7 @@ written as C):
   reproduce different routines under different builds (4.1 b894 one of three, 4.0 b821 one).
 
 So the Thumb functions, like the SDK ([`sdk.md`](./sdk.md)), are not code to match with the
-game's settings. [`runtime_library.md`](./runtime_library.md) classifies all 155: those confirmed
+game's settings. [`runtime_library.md`](./runtime_library.md) classifies all 248: those confirmed
 as library are counted apart in the progress report (the `runtime` category), out of the game's
 percentage.
 

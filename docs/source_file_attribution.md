@@ -48,7 +48,7 @@ in your copy of the game.
 | Strings with a pool word pointing at them | 283 |
 | Strings loaded by a function | 283 |
 | Verified literal loads | 298 |
-| **Functions attributed to a source file** | **155** of 16586 |
+| **Functions attributed to a source file** | **155** of 16696 |
 | Functions that load strings of two or more files | 0 |
 | Source files with an attributed function | 106 of 106 |
 

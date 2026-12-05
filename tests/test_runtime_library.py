@@ -1,41 +1,49 @@
-"""runtime_library: the tiers, and the Thumb call decoder."""
+"""The callgraph closure behind the runtime and sdk categories, and the Thumb call decoder."""
 
-import collections
 import struct
 
+import callgraph
 import runtime_library as rl
 
 
-def graph(callers, ptr_from=None, ptr_data=None, arm=()):
-    thumb = sorted(set(callers) | {x for v in callers.values() for x in v} - set(arm))
-    rows = [dict(address=a, size=4, code=4, thumb=a not in arm) for a in sorted(set(thumb) | set(arm))]
-    return dict(
-        thumb=[r for r in rows if r["thumb"]],
-        by_addr={r["address"]: r for r in rows},
-        callers=collections.defaultdict(set, {k: set(v) for k, v in callers.items()}),
-        callees=collections.defaultdict(set),
-        ptr_from=collections.defaultdict(set, ptr_from or {}),
-        ptr_data=collections.defaultdict(int, ptr_data or {}),
-    )
+def table(arm=(), thumb=()):
+    rows = [dict(address=a, size=4, code=4, thumb=False) for a in arm]
+    rows += [dict(address=a, size=4, code=4, thumb=True) for a in thumb]
+    return sorted(rows, key=lambda r: r["address"])
 
 
-def test_internal_is_a_fixed_point_over_library_callers():
-    # 1 named; 2 called by 1; 3 called by 2; 4 called by 3 and by the game's 9
-    a = graph({2: {1}, 3: {2}, 4: {3, 9}}, arm=(9,))
-    tiers = rl.classify(a, {1: ("name", "evidence")})
-    assert tiers == {1: "named", 2: "internal", 3: "internal", 4: "unknown"}
+def refs(pairs):
+    out = {}
+    for src, dst in pairs:
+        out.setdefault(dst, set()).add((src, "call"))
+    return out
 
 
-def test_a_data_pointer_or_no_reference_keeps_it_unknown():
-    a = graph({2: {1}, 3: set()}, ptr_data={2: 1})
-    tiers = rl.classify(a, {1: ("name", "evidence")})
-    assert tiers[2] == "unknown" and tiers[3] == "unknown"
+def test_closure_is_a_fixed_point_over_categorised_callers():
+    # 1 runtime seed; 2 called by 1; 3 by 2; 4 by 3 and by the game's 9
+    t = table(arm=(9,), thumb=(1, 2, 3, 4))
+    cats = callgraph.closure(t, refs([(1, 2), (2, 3), (3, 4), (9, 4)]), {}, {1: "runtime"})
+    assert cats == {1: "runtime", 2: "runtime", 3: "runtime"}
+
+
+def test_runtime_and_sdk_callers_make_sdk_unless_thumb():
+    # 5 sdk seed, 1 runtime seed; ARM 6 reached by both -> sdk; Thumb 7 reached by both -> runtime
+    t = table(arm=(5, 6), thumb=(1, 7))
+    r = refs([(1, 6), (5, 6), (1, 7), (5, 7)])
+    cats = callgraph.closure(t, r, {}, {1: "runtime", 5: "sdk"})
+    assert cats[6] == "sdk" and cats[7] == "runtime"
+
+
+def test_a_data_pointer_the_barrier_or_no_reference_keeps_it_out():
+    t = table(arm=(5, 6, 7, 8))
+    r = refs([(5, 6), (5, 7)])
+    cats = callgraph.closure(t, r, {6: 1}, {5: "sdk"}, barrier={7})
+    assert cats == {5: "sdk"}
 
 
 def test_thumb_bl_and_blx():
     base = rl.BASE
 
-    # at base: bl to base+0x100 (Thumb); at base+4: blx to base+0x204 (ARM, word-aligned)
     def pair(at, target, blx):
         off = target - (at + 4)
         hi = 0xF000 | ((off >> 12) & 0x7FF)

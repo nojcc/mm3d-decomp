@@ -4,23 +4,36 @@
 The report splits .text into three categories, the way God Hand's keeps CRI's middleware
 apart, so the game's percentage counts only code Grezzo wrote:
 
-  runtime   ARM's runtime library: the Thumb functions tools/runtime_library.py confirms
-            (named, or reached only from the library); docs/runtime_library.md
-  sdk       Nintendo's SDK, by a lower bound: ARM functions with a system call (svc) or a
-            read of the thread-local-storage register (mrc p15, 0, rX, c13, c0, 3), which
-            game code never does itself; docs/sdk.md
-  game      everything else
+  runtime   ARM's runtime library (docs/runtime_library.md). Seeds: the Thumb routines
+            config/us/runtime_library.csv names with confidence `confirmed`.
+  sdk       Nintendo's SDK (docs/sdk.md). Seeds: ARM functions with a system call (svc) other
+            than the ones the SDK's inline wrappers put into game code too (INLINE_SVCS), or a
+            read of the thread-local-storage register (mrc p15, 0, rX, c13, c0, 3), less the
+            game's own functions, and
+            functions whose name marks them as the SDK's (an `nn` C name such as
+            nngxRunCmdlist, an nn::hid class's method, a mangled nn:: name, or a string naming
+            nn::).
+  game      everything else.
 
-Writes config/us/progress_categories.csv (address,category) with the runtime and sdk rows;
-a function not listed is game. tools/targets.py reads it to put each unmatched function in
-a unit of its category, and objdiff.json lists the three.
+From the seeds, tools/callgraph.py's closure() adds every function that only categorised code
+reaches (calls, tail branches, veneers, address-takes, literal-pool pointers; a pointer in a
+data table keeps a function out): to `runtime` if it is Thumb or only the runtime reaches it,
+else to `sdk`. Nothing the game reaches is added, and the game's known functions (anchored by
+a location string, or named, and not the SDK's by name), and every function whose code reaches
+one, never are: the SDK does not call the game, so a function that does is the game's even with
+an inlined svc. That also stops the closure at the game's entry points (the SDK's startup calls
+the game's main).
+
+Writes config/us/progress_categories.csv (address,category); a function not listed is game.
+tools/targets.py reads it to put each unmatched function in a unit of its category.
 
 Reads: orig/us/code.bin (not committed), config/us/functions.csv,
-config/us/runtime_library.csv.
+config/us/runtime_library.csv, symbols/functions.csv.
 
 Usage:
   python3 tools/progress_categories.py           regenerate the CSV
   python3 tools/progress_categories.py --check   exit 1 if the committed CSV differs
+  python3 tools/progress_categories.py --stats   print the seeds and the closure, by category
 
 Exit codes: 0 done (or up to date), 1 --check found a difference, 77 no code.bin.
 """
@@ -35,17 +48,28 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import arm_scan  # noqa: E402
-import runtime_library  # noqa: E402
+import callgraph  # noqa: E402
+
+import symbols  # noqa: E402
 
 BASE = 0x100000
 CODE = os.path.join(ROOT, "orig", "us", "code.bin")
 OUT = os.path.join(ROOT, "config", "us", "progress_categories.csv")
 
 
-def sdk_functions(code):
-    """ARM functions whose code (not their literal pool) has an svc or reads the TLS register."""
+# System calls the SDK's header-inline wrappers make, so they compile into game code too:
+# SleepThread (0x0A), ReleaseMutex (0x14), SignalEvent (0x18), ClearEvent (0x19), CloseHandle
+# (0x23, in a handle object's destructor), WaitSynchronization1 (0x24), GetSystemTick (0x28).
+# Game functions (Game_Loop, Play_Main, Actor_UpdateAll...) hold these and no other.
+INLINE_SVCS = frozenset((0x0A, 0x14, 0x18, 0x19, 0x23, 0x24, 0x28))
+
+
+def sdk_markers(code, table, strong_only=False):
+    """ARM functions whose code (not their literal pool) has an svc or reads the TLS register.
+    strong_only: only an svc outside INLINE_SVCS, or the TLS read (the IPC command buffer is
+    thread-local; every IPC request, svc 0x32, reads it)."""
     out = set()
-    for r in runtime_library.load_table():
+    for r in table:
         if r["thumb"]:
             continue
         a, size = r["address"], r["size"]
@@ -54,21 +78,124 @@ def sdk_functions(code):
             if k in pool:
                 continue
             (w,) = struct.unpack_from("<I", code, a - BASE + 4 * k)
-            if (w & 0xFF000000) == 0xEF000000 or (w & 0x0FFF0FFF) == 0x0E1D0F70:  # svc (AL); mrc TLS
+            svc = (w & 0xFF000000) == 0xEF000000  # svc (AL)
+            if (w & 0x0FFF0FFF) == 0x0E1D0F70 or (svc and not (strong_only and (w & 0xFFFFFF) in INLINE_SVCS)):
                 out.add(a)
                 break
     return out
 
 
+def sdk_names(code, table):
+    """Functions the SDK's own names identify: an `nn` C name (nngx..., nnsnd...), a method of an
+    nn::hid class (SDK_CLASSES) or a mangled nn:: name in symbols/functions.csv, or a function
+    whose literal pool points at a string naming nn:: (USA 1.1's image has no such string)."""
+    entries = {r["address"] for r in table}
+    out = {r["vaddr"] for r in symbols.load() if is_sdk_name(r["name"], r["mangled"])}
+    out &= entries
+    strings = set()
+    i = code.find(b"nn::")
+    while i >= 0:
+        strings.add(BASE + code.rfind(b"\0", 0, i) + 1)
+        i = code.find(b"nn::", i + 1)
+    if strings:
+        for r in table:
+            a, size = r["address"], r["size"]
+            for off in range(0, size - 3, 4):
+                if arm_scan.word(code, BASE, a + off) in strings:
+                    out.add(a)
+                    break
+    return out
+
+
+# Classes of the SDK's nn::hid the project names functions after (docs/motion.md, docs/ui.md):
+# their methods are the SDK's, whoever calls them.
+SDK_CLASSES = ("GyroscopeReader_", "TouchPanelReader_")
+
+
+def is_sdk_name(name, mangled=""):
+    return name.startswith("nn") or name.startswith(SDK_CLASSES) or mangled.startswith("_ZN2nn")
+
+
+def game_functions():
+    """Functions known to be the game's: anchored to a game source file by a location string
+    (config/us/source_attribution.csv), or named in symbols/functions.csv with a name that is
+    not the SDK's (every matched C function is named). The SDK's inline functions (svc
+    SleepThread, svc GetSystemTick, the TLS read) compile into game code, so a marker alone
+    does not make a function the SDK's: these are never seeds and never join."""
+    out = set()
+    with open(os.path.join(ROOT, "config", "us", "source_attribution.csv")) as f:
+        out |= {int(r["function"], 16) for r in csv.DictReader(f)}
+    out |= {r["vaddr"] for r in symbols.load() if not is_sdk_name(r["name"], r["mangled"])}
+    return out
+
+
+def runtime_seeds():
+    path = os.path.join(ROOT, "config", "us", "runtime_library.csv")
+    with open(path) as f:
+        return {int(r["address"], 16) for r in csv.DictReader(f) if r["confidence"] == "confirmed" and r["name"]}
+
+
+def categories(code):
+    """(categories, seeds): address -> runtime or sdk for every function not in game."""
+    table = callgraph.load_table()
+    refs, data = callgraph.references(code, table)
+    named_sdk = sdk_names(code, table)
+    game = callers_of(refs, game_functions() - named_sdk, named_sdk)
+    seeds = {a: "runtime" for a in runtime_seeds()}
+    for a in (sdk_markers(code, table, strong_only=True) - game) | named_sdk:
+        seeds.setdefault(a, "sdk")
+    merged = callgraph.merged_pieces(code, table)
+    glue = callgraph.veneers(code, table)
+    return callgraph.closure(table, refs, data, seeds, game - set(seeds), merged, glue), seeds
+
+
+def callers_of(refs, known, stop):
+    """The known game functions and every function whose code reaches one (calls, branches to,
+    or takes its address), transitively: the SDK and the runtime do not call the game's code, so
+    a function that does is the game's, svc or not. Literal-pool pointers do not count, and an
+    SDK function by name (stop) is never added."""
+    game = set(known)
+    todo = list(game)
+    while todo:
+        f = todo.pop()
+        for s, kind in refs.get(f, ()):
+            if kind != "pointer" and s not in game and s not in stop:
+                game.add(s)
+                todo.append(s)
+    return game
+
+
 def render(code):
-    rows = [(a, "runtime") for a in runtime_library.library_functions(code)]
-    rows += [(a, "sdk") for a in sdk_functions(code)]
-    rows.sort()
+    cats, _seeds = categories(code)
     buf = io.StringIO()
     w = csv.writer(buf, lineterminator="\n")
     w.writerow(["address", "category"])
-    w.writerows(("%08x" % a, c) for a, c in rows)
+    w.writerows(("%08x" % a, c) for a, c in sorted(cats.items()))
     return buf.getvalue()
+
+
+def stats(code):
+    cats, seeds = categories(code)
+    table = callgraph.load_table()
+    size = {r["address"]: r["code"] for r in table}
+    low = sdk_markers(code, table)
+    strong = sdk_markers(code, table, strong_only=True)
+    refs, _data = callgraph.references(code, table)
+    named_sdk = sdk_names(code, table)
+    game = callers_of(refs, game_functions() - named_sdk, named_sdk)
+
+    def line(label, fs):
+        print("%-17s %5d functions %8d code bytes" % (label, len(fs), sum(size[a] for a in fs)))
+
+    line("svc/TLS any", low)
+    line("  game's own", low & game)
+    line("  inline svc only", low - strong - game)
+    line("  strong markers", strong - game)
+    line("named SDK", named_sdk)
+    for name, d in (("seeds", seeds), ("closure", cats)):
+        for c in ("runtime", "sdk"):
+            fs = [a for a, k in d.items() if k == c]
+            print("%-8s %-8s %5d functions %8d code bytes" % (name, c, len(fs), sum(size[a] for a in fs)))
 
 
 def load(path=OUT):
@@ -82,12 +209,16 @@ def load(path=OUT):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--check", action="store_true", help="compare with the committed CSV, write nothing")
+    ap.add_argument("--stats", action="store_true", help="print the seeds and the closure, by category")
     args = ap.parse_args()
     if not os.path.exists(CODE):
         print("progress_categories: no orig/us/code.bin; extract it with tools/extract_code.py")
         return 77
     with open(CODE, "rb") as f:
         code = f.read()
+    if args.stats:
+        stats(code)
+        return 0
     new = render(code)
     old = open(OUT).read() if os.path.exists(OUT) else None
     rel = os.path.relpath(OUT, ROOT)

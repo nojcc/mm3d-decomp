@@ -9,7 +9,7 @@
 | | |
 |---|---|
 | `.text` | `0x00100000`-`0x0061d000` (5361664 bytes) |
-| Functions | 16586 (16431 ARM, 155 Thumb), 5361540 bytes |
+| Functions | 16696 (16448 ARM, 248 Thumb), 5361540 bytes |
 | Source files named by location strings | 106 |
 | Files with an anchored function | 106 |
 
@@ -29,8 +29,8 @@ end buckets addresses only to help plan where to look.
 | Tier | Rule | Functions | Share | Bytes |
 |---|---|---|---|---|
 | anchored | loads a location string naming the file | 155 | 0.93% | 108640 |
-| helper | called by anchored functions of exactly one file (ARM calls only) | 437 | 2.63% | 87524 |
-| unknown | no evidence | 15994 | 96.43% | 5165376 |
+| helper | called by anchored functions of exactly one file (ARM calls only) | 437 | 2.62% | 87416 |
+| unknown | no evidence | 16104 | 96.45% | 5165484 |
 
 Callers of anchored functions are not counted: shared code such as the archive reader is
 called from everywhere, and would be credited to whichever file happened to call it.
@@ -66,7 +66,7 @@ called from everywhere, and would be credited to whichever file happened to call
 
 | Range | Functions | Anchored | Files (anchored functions) |
 |---|---|---|---|
-| `0x00100000`-`0x00110000` | 244 | 7 | `graph.cpp` (2), `DisplayBoardManager.cpp` (1), `fileEntityContainer.cpp` (1), `LayoutDrawManager.cpp` (1), `main.cpp` (1), `z_movie.cpp` (1) |
+| `0x00100000`-`0x00110000` | 327 | 7 | `graph.cpp` (2), `DisplayBoardManager.cpp` (1), `fileEntityContainer.cpp` (1), `LayoutDrawManager.cpp` (1), `main.cpp` (1), `z_movie.cpp` (1) |
 | `0x00110000`-`0x00120000` | 208 | 7 | `imageHelper.cpp` (2), `SceneGraph.cpp` (2), `first_game.cpp` (1), `homeRejectIcon.cpp` (1), `ScreenCapture.cpp` (1) |
 | `0x00120000`-`0x00130000` | 336 | 5 | `Package.cpp` (2), `fileUtility.cpp` (1), `ScreenCapture.cpp` (1), `z_play.cpp` (1) |
 | `0x00130000`-`0x00140000` | 338 | 6 | `gamealloc.cpp` (1), `LayoutBuilder.cpp` (1), `LayoutManager.cpp` (1), `MessageManager.cpp` (1), `TbdRes.cpp` (1), `z_effect_soft_sprite.cpp` (1) |
@@ -89,14 +89,14 @@ called from everywhere, and would be credited to whichever file happened to call
 | `0x00240000`-`0x002d0000` | 1228 | 0 | none |
 | `0x002d0000`-`0x002e0000` | 177 | 2 | `z_en_am.cpp` (1), `z_en_bb.cpp` (1) |
 | `0x002e0000`-`0x002f0000` | 142 | 1 | `z_fireobj.cpp` (1) |
-| `0x002f0000`-`0x00320000` | 550 | 0 | none |
+| `0x002f0000`-`0x00320000` | 571 | 0 | none |
 | `0x00320000`-`0x00330000` | 180 | 2 | `z_en_jso.cpp` (1), `z_en_wiz.cpp` (1) |
 | `0x00330000`-`0x00340000` | 165 | 0 | none |
 | `0x00340000`-`0x00350000` | 153 | 2 | `z_boss_01.cpp` (1), `z_boss_06.cpp` (1) |
 | `0x00350000`-`0x00360000` | 94 | 0 | none |
 | `0x00360000`-`0x00370000` | 121 | 2 | `z_en_jso2.cpp` (1), `z_en_part.cpp` (1) |
 | `0x00370000`-`0x00380000` | 162 | 0 | none |
-| `0x00380000`-`0x00390000` | 196 | 1 | `z_eff_tire_mark.cpp` (1) |
+| `0x00380000`-`0x00390000` | 202 | 1 | `z_eff_tire_mark.cpp` (1) |
 | `0x00390000`-`0x003a0000` | 118 | 3 | `z_en_bigpo.cpp` (1), `z_en_light.cpp` (1), `z_en_mag.cpp` (1) |
 | `0x003a0000`-`0x003b0000` | 109 | 1 | `z_en_test3.cpp` (1) |
 | `0x003b0000`-`0x003c0000` | 226 | 1 | `z_obj_chan.cpp` (1) |

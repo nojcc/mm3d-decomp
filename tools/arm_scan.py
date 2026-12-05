@@ -86,3 +86,75 @@ def code_size(code, base, start, size):
         if vfp_literal(w) and any(k * 4 <= t - start < n * 4 for t in literal_targets(w, start + off * 4)):
             return n * 4
     return k * 4
+
+
+def half(code, base, addr):
+    return struct.unpack_from("<H", code, addr - base)[0]
+
+
+def thumb_calls(code, base, addr, size):
+    """Targets of Thumb BL (to Thumb) and BLX (to ARM, word-aligned) pairs in [addr, addr+size)."""
+    out = set()
+    at, end = addr, addr + size
+    while at + 4 <= end:
+        hi, lo = half(code, base, at), half(code, base, at + 2)
+        if (hi & 0xF800) == 0xF000 and (lo & 0xE800) == 0xE800:
+            off = ((hi & 0x7FF) << 12) | ((lo & 0x7FF) << 1)
+            if off & 0x400000:
+                off -= 0x800000
+            t = at + 4 + off
+            if (lo & 0x1000) == 0:  # BLX
+                t &= ~3
+            out.add(t)
+            at += 4
+        else:
+            at += 2
+    return out
+
+
+def thumb_adr_targets(code, base, addr, size):
+    """Thumb code addresses a routine takes (a callback's address): adr rD, ...; adds rD, #1,
+    or ldr rD, =offset; add rD, pc with an odd result (position-independent)."""
+    out = set()
+    for at in range(addr, addr + size - 2, 2):
+        h = half(code, base, at)
+        if (h & 0xF800) == 0x4800:  # ldr rD, [pc, #imm8*4]
+            rd = (h >> 8) & 7
+            slot = ((at + 4) & ~3) + (h & 0xFF) * 4
+            for k in range(1, 4):
+                x = at + 2 * k
+                if x + 2 > addr + size or slot + 4 > base + len(code):
+                    break
+                if half(code, base, x) == 0x4478 | rd:  # add rD, pc
+                    v = (word(code, base, slot) + x + 4) & 0xFFFFFFFF
+                    if v & 1:
+                        out.add(v & ~1)
+                    break
+            continue
+        if (h & 0xF800) != 0xA000:  # add rD, pc, #imm8*4
+            continue
+        rd = (h >> 8) & 7
+        v = ((at + 4) & ~3) + (h & 0xFF) * 4
+        for k in range(1, 4):
+            if at + 2 * k + 2 > addr + size:
+                break
+            if half(code, base, at + 2 * k) == (0x3001 | rd << 8):  # adds rD, #1
+                out.add(v)
+                break
+    return out
+
+
+def thumb_ends_flow(h):
+    """bx rN, pop {.., pc} or an unconditional b: execution does not reach the next halfword."""
+    return (h & 0xFF87) == 0x4700 or (h & 0xFF00) == 0xBD00 or 0xE000 <= h < 0xE800
+
+
+def thumb_push(h):
+    return (h & 0xFE00) == 0xB400
+
+
+def veneer_target(w0, w1, addr):
+    """add ip, pc, #n; bx ip: an ARM-to-Thumb veneer at addr, and its Thumb target."""
+    if (w0 & 0xFFFFFF00) == 0xE28FC000 and w1 == 0xE12FFF1C:
+        return (addr + 8 + (w0 & 0xFF)) & ~1
+    return None
