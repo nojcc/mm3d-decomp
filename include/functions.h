@@ -80,6 +80,9 @@ void Color_RGB8_Lerp(Color_RGB8* from, Color_RGB8* to, f32 lerp, Color_RGB8* dst
 void* Lib_MemSet(void* buffer, s32 value, size_t size);
 
 // not decompiled yet
+s16 CutsceneManager_GetAdditionalCsId(s16 csId); // 0x43ECA8
+f32 Math3D_Dist1DSq(f32 a, f32 b);
+f32 Math3D_Vec3fMagnitudeSq(Vec3f* vec);
 f32 BgCheck_RaycastFloorImpl(struct PlayState* play, CollisionContext* colCtx, u16 xpFlags, CollisionPoly** outPoly,
                              s32* outBgId, Vec3f* pos, struct Actor* actor, u32 arg7, f32 checkDist,
                              s32 arg9); // 0x227ECC

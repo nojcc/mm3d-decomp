@@ -103,4 +103,10 @@ extern CutsceneCamera sCutsceneCameraInfo; // 0x0078A8A4
 #define CS_TEXT_TYPE_BOSSES_REMAINS 4
 #define CS_TEXT_TYPE_ALL_NORMAL_MASKS 5
 
+// From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64cutscene.h: an actor's or a scene's
+// cutscene, an index into the scene's CutsceneEntry list.
+typedef enum CutsceneId {
+    /* -1 */ CS_ID_NONE = -1
+} CutsceneId;
+
 #endif

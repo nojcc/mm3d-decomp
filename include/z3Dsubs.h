@@ -1,0 +1,51 @@
+// Actor helpers shared by many actors (z_sub_s.cpp): following a path.
+// From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64subs.h. MM3D's SubS_ActorPathing_*
+// functions compile to the same bytes over this layout, which confirms each field they use.
+#ifndef MM3D_Z3DSUBS_H
+#define MM3D_Z3DSUBS_H
+
+#include "z3Dmath.h"
+
+struct Actor;
+struct Path;
+struct PlayState;
+struct ActorPathing;
+
+#define ACTOR_PATHING_RETURN_TO_START (1 << 0)
+#define ACTOR_PATHING_SWITCH_DIRECTION (1 << 1)
+#define ACTOR_PATHING_MOVE_BACKWARDS (1 << 3)
+#define ACTOR_PATHING_REACHED_POINT_PERMANENT (1 << 4)
+#define ACTOR_PATHING_REACHED_END_PERMANENT (1 << 5)
+#define ACTOR_PATHING_REACHED_POINT_TEMPORARY (1 << 6)
+#define ACTOR_PATHING_REACHED_END_TEMPORARY (1 << 7)
+#define ACTOR_PATHING_REACHED_POINT (ACTOR_PATHING_REACHED_POINT_PERMANENT | ACTOR_PATHING_REACHED_POINT_TEMPORARY)
+#define ACTOR_PATHING_REACHED_END (ACTOR_PATHING_REACHED_END_PERMANENT | ACTOR_PATHING_REACHED_END_TEMPORARY)
+
+typedef void (*ActorPathingComputeFunc)(struct PlayState*, struct ActorPathing*);
+typedef s32 (*ActorPathingUpdateFunc)(struct PlayState*, struct ActorPathing*);
+
+typedef struct ActorPathing {
+    /* 0x00 */ struct Path* setupPathList;
+    /* 0x04 */ s32 pathIndex;
+    /* 0x08 */ Vec3s* points;
+    /* 0x0C */ s32 count;
+    /* 0x10 */ s32 curPointIndex;
+    /* 0x14 */ s32 begPointIndex;
+    /* 0x18 */ s32 endPointIndex;
+    /* 0x1C */ u8 flags;
+    /* 0x1D */ u8 prevFlags;
+    /* 0x20 */ Vec3f curPoint;
+    /* 0x2C */ Vec3f pointOffset;
+    /* 0x38 */ Vec3f prevPoint;
+    /* 0x44 */ Vec3f* worldPos;
+    /* 0x48 */ struct Actor* actor;
+    /* 0x4C */ f32 distSqToCurPointXZ;
+    /* 0x50 */ f32 distSqToCurPoint;
+    /* 0x54 */ Vec3s rotToCurPoint;
+    /* 0x5C */ ActorPathingComputeFunc computePointInfoFunc;
+    /* 0x60 */ ActorPathingUpdateFunc updateActorInfoFunc; // true: set the next point; false: move forward
+    /* 0x64 */ ActorPathingUpdateFunc moveFunc;            // true: compute and update again
+    /* 0x68 */ ActorPathingUpdateFunc setNextPointFunc;    // true: compute and update again
+} ActorPathing;                                            // size = 0x6C
+
+#endif

@@ -93,7 +93,8 @@ typedef struct Actor {
     /* 0x008 */ PosRot home;
     /* 0x01C */ char unk_01C[0x8];
     /* 0x024 */ PosRot world;
-    /* 0x038 */ char unk_038[0x4];
+    /* 0x038 */ s8 csId; // CutsceneEntry index, or CS_ID_NONE (SubS_FillCutscenesList)
+    /* 0x039 */ char unk_039[0x3];
     /* 0x03C */ PosRot focus;
     /* 0x050 */ char unk_050[0x8];
     /* 0x058 */ Vec3f scale;
