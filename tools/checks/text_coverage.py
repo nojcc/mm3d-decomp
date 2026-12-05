@@ -168,6 +168,20 @@ def main():
         "text_coverage: .text 0x%x-0x%x = %d bytes: func %d (code %d), pad %d, data %d"
         % (lo, hi, hi - lo, kinds.get("func", 0), total, kinds.get("pad", 0), kinds.get("data", 0))
     )
+    count = {}
+    for r in rows:
+        count[r["kind"]] = count.get(r["kind"], 0) + 1
+    print(
+        "text_coverage: %d rows in config/%s/functions.csv = %d func (the report's %s functions) + %d pad + %d data"
+        % (
+            len(rows),
+            VERSION,
+            count.get("func", 0),
+            report["measures"]["total_functions"],
+            count.get("pad", 0),
+            count.get("data", 0),
+        )
+    )
     print("text_coverage: %d matched function(s), each defined in its unit's source" % len(matched))
     return 0
 

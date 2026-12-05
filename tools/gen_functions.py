@@ -331,6 +331,110 @@ def split_after_return(code, text_lo, text_hi, entries, rows, cases, calls):
     return sorted(out)
 
 
+def thumb_entries(code, text_lo, text_hi, entries, rows, ptrs):
+    """Entries of the Thumb runtime library (docs/runtime_library.md).
+
+    Ghidra found the library's Thumb routines only where something reached them directly, so a
+    routine reached through a veneer, by a call from a neighbour or by a pointer ended up inside
+    the piece before it. A new Thumb entry goes on:
+
+    - the target of an ARM-to-Thumb veneer (add ip, pc, #n; bx ip); a veneer that nothing runs
+      into starts an ARM piece of its own, and Thumb code between a veneer and its target (after
+      a push) a Thumb piece; a long veneer (ldr pc, [pc, #-4]; .word target+1) is an ARM piece
+      of its own too;
+    - the target of a Thumb BL/BLX, an ARM BLX, or an adr-plus-one (a callback), when it starts
+      like a function: a push, or after a return, a branch, padding or a literal pool;
+    - an address with the Thumb bit held in a word anywhere in the image, when it starts after a
+      return or a branch, or with a push (a pointer alone is too common to trust otherwise);
+    - a push {.., lr} right after a return or a branch (not in a literal pool), as split_merged
+      does for ARM.
+
+    A Thumb entry nothing reaches, right after an instruction that does not end the flow, is the
+    middle of the routine before it: merged back.
+    """
+    word = lambda a: arm_scan.word(code, text_lo, a)  # noqa: E731
+    half = lambda a: arm_scan.half(code, text_lo, a)  # noqa: E731
+
+    def bounds():
+        return list(zip(entries, entries[1:] + [text_hi]))
+
+    def after_pool(x):
+        return x % 4 == 0 and 0x100000 <= word(x - 4) < 0x800000
+
+    def starts_like(x):
+        p = half(x - 2)
+        return arm_scan.thumb_push(half(x)) or arm_scan.thumb_ends_flow(p) or p in (0, 0x46C0) or after_pool(x)
+
+    def data_like(x):
+        return half(x) in (0, 0xFFFF)
+
+    add_thumb, add_arm = set(), set()
+    calls = set()
+    for a, end in bounds():
+        if rows[a]:
+            calls |= arm_scan.thumb_calls(code, text_lo, a, end - a)
+            calls |= arm_scan.thumb_adr_targets(code, text_lo, a, end - a)
+        else:
+            for off in range(0, end - a - 3, 4):
+                bt = arm_scan.branch_target(word(a + off), a + off)
+                if bt and bt[2]:  # BLX to Thumb
+                    calls.add(bt[0])
+        for x in range((a + 3) & ~3, end - 7, 4):
+            if word(x) == 0xE51FF004 and word(x + 4) & 1 and not rows[a]:  # ldr pc, [pc, #-4]; .word t|1
+                add_arm.add(x)  # a long veneer: the linker's, one per Thumb target
+                if text_lo <= word(x + 4) < text_hi:
+                    add_thumb.add(word(x + 4) & ~1)
+                continue
+            t = arm_scan.veneer_target(word(x), word(x + 4), x)
+            if t is None:
+                continue
+            add_thumb.add(t)
+            # the veneer is an ARM piece of its own unless code runs into it
+            runs_in = not arm_scan.thumb_ends_flow(half(x - 2)) if rows[a] else not leaves(word(x - 4))
+            if x != a and (not runs_in or rows[a]):
+                add_arm.add(x)
+            if t > x + 8 and arm_scan.thumb_push(half(x + 8)):
+                add_thumb.add(x + 8)
+    for a, end in bounds():
+        if not rows[a]:
+            continue
+        # a push {.., lr} after a return or branch starts a routine, as split_merged does for ARM;
+        # a literal-pool slot that happens to look like one does not
+        slots = set()
+        for x in range(a, end - 1, 2):
+            h = half(x)
+            if (h & 0xF800) == 0x4800:
+                slots.add(((x + 4) & ~3) + (h & 0xFF) * 4)
+        for x in range(a + 2, end - 1, 2):
+            if (half(x) & 0xFF00) == 0xB500 and arm_scan.thumb_ends_flow(half(x - 2)) and (x & ~3) not in slots:
+                if ((x - 2) & ~3) not in slots:
+                    add_thumb.add(x)
+        for t in calls:
+            if a < t < end and starts_like(t) and not data_like(t):
+                add_thumb.add(t)
+        for t in range(a + 2, end, 2):
+            if (t | 1) in ptrs and not data_like(t):
+                p = half(t - 2)
+                if arm_scan.thumb_push(half(t)) or arm_scan.thumb_ends_flow(p):
+                    add_thumb.add(t)
+    added = 0
+    for t in sorted(add_thumb | add_arm):
+        if t not in rows or (t in add_thumb and not rows[t]):
+            if t not in rows:
+                added += 1
+            rows[t] = t in add_thumb
+    entries = sorted(set(entries) | add_thumb | add_arm)
+    reached = calls | add_thumb | {p & ~1 for p in ptrs if p & 1}
+    out, merged = [], 0
+    for a in entries:
+        if rows[a] and out and a not in reached and not starts_like(a):
+            merged += 1
+            continue
+        out.append(a)
+    print("Thumb library: %d entries added, %d mid-routine entries merged" % (added, merged))
+    return out
+
+
 def classify(code, text_lo, a, size, thumb, calls):
     """func, pad (NOP or zero words nobody branches to) or data (never code)."""
     if thumb or a & 3 or a in calls:
@@ -382,6 +486,7 @@ def main():
     entries = merge_jump_tables(entries, table_words, cases, calls)
     entries = merge_fallthrough(code, text_lo, entries, rows, calls)
     entries = split_after_return(code, text_lo, text_hi, entries, rows, cases, calls)
+    entries = thumb_entries(code, text_lo, text_hi, entries, rows, ptrs)
     out = os.path.join(REPO, "config", "us", "functions.csv")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out, "w", newline="") as f:

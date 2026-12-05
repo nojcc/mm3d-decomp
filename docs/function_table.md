@@ -24,6 +24,7 @@ places C by it, objdiff's targets are cut by it, and the progress denominator is
 | jump tables | an entry inside a switch's table of case addresses (`ldr pc, [pc, rN, lsl #2]`), or on one of its cases, is the middle of the switch's function | 10 merged |
 | fall-through pieces | a piece that runs into the next (no branch, return or other write of `pc` at its end) is part of it: Ghidra started the function at its `push` when armcc scheduled loads before it, or cut it at a 64 KB boundary | 623 merged |
 | functions after a return | an instruction after an unconditional return or branch that nothing reaches (no branch anywhere, no table, no load) starts a function Ghidra missed: one reached only through a pointer | 230 split off |
+| Thumb library | the Thumb runtime library ([`runtime_library.md`](./runtime_library.md)): an entry on each veneer's target (`add ip, pc, #n; bx ip`, and the long `ldr pc, [pc, #-4]` kind, each its own ARM piece), on each Thumb `BL`/`BLX`, ARM `BLX` or address-take (`adr`+1, `ldr`+`add rD, pc`) target and each `push {.., lr}` after a return that starts like a function, and on each pointer with the Thumb bit that follows a return or starts with a `push`; a Thumb entry nothing reaches, in the middle of a routine, merged back | 114 added, 4 merged |
 | kinds | NOP or zero pieces nobody branches to are `pad`; a piece that is never code is `data` | 26 pad, 2 data |
 
 The fall-through rule keeps an entry apart when a `BL` calls it, when it is named, when a NOP
@@ -44,13 +45,33 @@ of all 289 functions compiled so far: OoT3D's matched C, the N64 game's `z_lib.c
 
 ## Today
 
-16614 pieces: 16431 ARM and 155 Thumb functions (5,315,152 bytes of code), 26 padding pieces
+16724 pieces: 16448 ARM and 248 Thumb functions (5,315,130 bytes of code), 26 padding pieces
 and 2 data pieces (`0x10009C`, `0x5F87E0`).
+
+## Rows and the report's function count
+
+The progress report counts functions, not rows: objdiff's targets hold only the `func` pieces,
+so its `total_functions` is the table's rows less the padding and data pieces. Nothing else is
+dropped; `text_coverage.py` checks that every `func` piece is in the report exactly once and
+prints the sum:
+
+```bash
+python3 tools/checks/text_coverage.py
+# text_coverage: 16724 rows in config/us/functions.csv = 16696 func (the report's 16696 functions) + 26 pad + 2 data
+```
+
+The file has one more line than it has rows: its header.
 
 ## Checks
 
 - `tools/checks/text_coverage.py` (CI): the pieces cover `.text` with no gap or overlap, and
   the progress report counts each `func` piece once, at its code size.
+- The Thumb library step, checked against three independent readings of the disassembly: it
+  finds the routines they named behind veneers, callbacks and calls, and the three entries
+  they found starting inside another routine (`0x101000`, `0x101010`, `0x101640`), plus
+  `0x100400` (the last `bx lr` of the routine before). Four routines they named are left inside
+  their pieces because nothing in the bytes reaches them (`0x100272`, `0x10028C`, `0x1013C8`,
+  `0x2FF220`).
 - Spot checks of random boundaries in the disassembly: 20 of 20 before the fall-through step
   (seed 20261205). Fall-through merges: 28 read by hand, 27 right; the rule was narrowed for the
   one that was not (a chained tail behind a NOP). Splits after a return: the first version split

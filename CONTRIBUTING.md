@@ -228,7 +228,7 @@ tools/docker-build.sh python3 tools/check.py --fix --quick  # format C and Pytho
 | `objects` | `src/` compiles and every function names a real entry, also with `-DNON_MATCHING` |
 | `build` | the full build and its md5 (needs your `code.bin`) |
 | `game-bytes` | no tracked file holds bytes of your `code.bin` |
-| `locations` | the source-location symbols, the code layout, the runtime-library page and the progress categories are current |
+| `locations` | the source-location symbols, the code layout, the runtime-library page and the progress categories are current (needs your `code.bin`) |
 | `report-fresh` | the committed progress report is what `tools/progress.sh` makes |
 
 **The git hooks** (`sh tools/install_hooks.sh`) run the formatting and lint checks before each
@@ -236,6 +236,13 @@ commit and every check before each push; a push stops if one fails or if you hav
 changes (the checks would not be checking what you push). They need Docker running.
 `git push --no-verify` skips them, but CI runs the same checks, less the four that need the game,
 on every pull request, and a pull request cannot merge until they pass.
+
+**What CI does not check.** `build`, `game-bytes`, `locations` and `report-fresh` need your
+`code.bin`, which CI never has, so they run only locally and in the pre-push hook. In particular
+the staleness checks of `docs/runtime_library.md` (`tools/runtime_library.py --check`) and
+`config/us/progress_categories.csv` (`tools/progress_categories.py --check`) are skipped in CI:
+regenerate them yourself after changing the function table, the symbols or
+`config/us/runtime_library.csv`.
 
 ---
 
