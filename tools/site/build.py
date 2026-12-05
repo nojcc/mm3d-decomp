@@ -1,0 +1,461 @@
+#!/usr/bin/env python3
+"""build.py: the project's static site and its progress badge, from committed files only.
+
+    python3 tools/site/build.py              # writes build/site/
+    python3 tools/site/build.py --out _site  # what pages.yml deploys
+
+One source: every figure on the site and in the badge comes from the committed
+progress/report.json (objdiff's report, made by tools/progress.sh), read once here
+and formatted by the same functions, so the two cannot disagree. The history is the
+same file at each commit that changed it (git log). Addresses and sizes come from
+config/us/functions.csv and names from symbols/functions.csv, joined to the report by
+name as tools/checks/text_coverage.py does.
+
+Writes:
+  index.html           the landing page: what the project is, progress, history, code map
+  functions.html       every function in .text, searchable, with its status
+  data/functions.json  the rows functions.html searches
+  data/progress.json   the headline and the history, for anyone who wants the numbers
+  badge.json           a shields.io endpoint badge (https://shields.io/badges/endpoint-badge)
+  style.css, site.js, functions.js
+
+Reads no game data and needs nothing outside the standard library.
+"""
+import argparse
+import csv
+import html
+import json
+import os
+import shutil
+import subprocess
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+HERE = os.path.dirname(os.path.abspath(__file__))
+VERSION = "us"
+REPORT = "progress/report.json"
+GOAL = 5.0  # percent of code decompiled that a decomp.fun listing asks for
+CELL = 4096  # bytes of .text per square of the code map
+
+DECOMPILED, NAMED, UNNAMED = 2, 1, 0
+
+
+# ---- formatting: the site and the badge both use these ----
+
+def pct(value):
+    """A percentage as the site and the badge print it: 0.07%, 1.3%, 12.5%."""
+    value = float(value)
+    if value == 0:
+        return "0%"
+    if value < 1:
+        return "%.2f%%" % value
+    if value < 100:
+        return "%d%%" % value if value == int(value) else "%.1f%%" % value
+    return "100%"
+
+
+def num(n):
+    return "{:,}".format(int(n))
+
+
+# ---- inputs ----
+
+def headline(report):
+    m = report["measures"]
+    code = int(m["total_code"])
+    done = int(m["matched_code"])
+    return {
+        "matched_code": done,
+        "total_code": code,
+        "matched_code_percent": 100.0 * done / code if code else 0.0,
+        "matched_functions": int(m["matched_functions"]),
+        "total_functions": int(m["total_functions"]),
+        "source_files": sum(1 for u in report["units"] if (u.get("metadata") or {}).get("source_path")),
+    }
+
+
+def history(root):
+    """The headline at every commit that changed the report, oldest first."""
+    try:
+        out = subprocess.run(["git", "log", "--reverse", "--format=%H %cI %s", "--", REPORT],
+                             cwd=root, capture_output=True, text=True, check=True).stdout
+    except (OSError, subprocess.CalledProcessError):
+        return []
+    points = []
+    for line in out.splitlines():
+        sha, date, subject = line.split(" ", 2)
+        try:
+            blob = subprocess.run(["git", "show", "%s:%s" % (sha, REPORT)], cwd=root,
+                                  capture_output=True, text=True, check=True).stdout
+            h = headline(json.loads(blob))
+        except (subprocess.CalledProcessError, ValueError, KeyError):
+            continue
+        points.append(dict(commit=sha, date=date, subject=subject, **h))
+    return points
+
+
+def load_rows(root):
+    rows = []
+    with open(os.path.join(root, "config", VERSION, "functions.csv")) as f:
+        for r in csv.DictReader(f):
+            rows.append(dict(address=int(r["address"], 16), size=int(r["size"]), code=int(r["code"]),
+                             thumb=r["thumb"] == "1", kind=r["kind"]))
+    return rows
+
+
+def load_names(root):
+    with open(os.path.join(root, "symbols", "functions.csv")) as f:
+        return {int(r["vaddr"], 16): r["name"] for r in csv.DictReader(f)}
+
+
+def functions(report, rows, names):
+    """Every func piece with its name, status and (if decompiled) its source file."""
+    source = {}
+    for u in report["units"]:
+        src = (u.get("metadata") or {}).get("source_path")
+        for f in u.get("functions", []):
+            if src and f.get("fuzzy_match_percent") == 100.0:
+                source[f["name"]] = src
+    out = []
+    for r in rows:
+        if r["kind"] != "func":
+            continue
+        name = names.get(r["address"])
+        shown = name or "FUN_%08x" % r["address"]
+        if shown in source:
+            status = DECOMPILED
+        elif name:
+            status = NAMED
+        else:
+            status = UNNAMED
+        out.append(dict(address=r["address"], name=shown, code=r["code"], thumb=r["thumb"],
+                        status=status, source=source.get(shown)))
+    return out
+
+
+def code_map(rows, funcs, lo, hi):
+    """Per CELL bytes of .text: (function code bytes, decompiled code bytes)."""
+    n = (hi - lo + CELL - 1) // CELL
+    total = [0] * n
+    done = [0] * n
+    decompiled = {f["address"] for f in funcs if f["status"] == DECOMPILED}
+    for r in rows:
+        if r["kind"] != "func":
+            continue
+        a, b = r["address"], r["address"] + r["code"]
+        while a < b:
+            i = (a - lo) // CELL
+            end = min(b, lo + (i + 1) * CELL)
+            total[i] += end - a
+            if r["address"] in decompiled:
+                done[i] += end - a
+            a = end
+    return [[lo + i * CELL, total[i], done[i]] for i in range(n)]
+
+
+# ---- outputs ----
+
+def badge(h):
+    return {
+        "schemaVersion": 1,
+        "label": "decompiled",
+        "message": "%s (%s functions)" % (pct(h["matched_code_percent"]), num(h["matched_functions"])),
+        "color": "blue",
+        "cacheSeconds": 3600,
+    }
+
+
+def page(title, body, repo, active, scripts=()):
+    nav = [("index.html", "Progress"), ("functions.html", "Functions")]
+    links = "".join('<a href="%s"%s>%s</a>' % (href, ' aria-current="page"' if href == active else "", label)
+                    for href, label in nav)
+    js = "".join('<script src="%s" defer></script>' % s for s in scripts)
+    return """<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>%(title)s</title>
+<meta name="description" content="Progress of the Majora's Mask 3D decompilation: the game's code rebuilt in C that compiles to the original bytes.">
+<link rel="stylesheet" href="style.css">
+%(js)s
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="index.html">mm3d-decomp</a>
+  <nav>%(links)s<a href="https://github.com/%(repo)s">GitHub</a></nav>
+</header>
+<main>
+%(body)s
+</main>
+<footer class="site">
+  <p>The project's own code and documentation are in the public domain
+  (<a href="https://github.com/%(repo)s/blob/main/LICENSE">CC0 1.0</a>). <em>The Legend of Zelda: Majora's Mask 3D</em>,
+  its code and its assets are copyright Nintendo and Grezzo; none of them are on this site or in the repository.
+  This is an unofficial project, not affiliated with or endorsed by Nintendo or Grezzo.</p>
+</footer>
+</body>
+</html>
+""" % dict(title=html.escape(title), body=body, repo=html.escape(repo), links=links, js=js)
+
+
+def chart_svg(points):
+    """A line chart of code decompiled over the report's history; site.js adds the hover layer."""
+    W, H, L, R, T, B = 720, 240, 56, 72, 16, 32
+    if not points:
+        return '<p class="muted">No history yet.</p>'
+    ys = [p["matched_code_percent"] for p in points]
+    top = nice_top(max(ys))
+    n = len(points)
+
+    def x(i):
+        return L + (W - L - R) * (i / (n - 1) if n > 1 else 0.5)
+
+    def y(v):
+        return T + (H - T - B) * (1 - v / top)
+
+    parts = ['<svg class="chart" viewBox="0 0 %d %d" role="img" aria-labelledby="chart-title">' % (W, H)]
+    for k in range(5):
+        v = top * k / 4
+        parts.append('<line class="grid%s" x1="%d" x2="%d" y1="%.1f" y2="%.1f"/>'
+                     % (" base" if k == 0 else "", L, W - R, y(v), y(v)))
+        parts.append('<text class="tick" x="%d" y="%.1f" text-anchor="end" dy="0.32em">%s</text>'
+                     % (L - 8, y(v), tick(v, top)))
+    for i in sorted({0, n - 1}):
+        parts.append('<text class="tick" x="%.1f" y="%d" text-anchor="middle">%s</text>'
+                     % (x(i), H - 8, points[i]["date"][:10]))
+    line = " ".join("%.1f,%.1f" % (x(i), y(v)) for i, v in enumerate(ys))
+    area = "%.1f,%.1f %s %.1f,%.1f" % (x(0), y(0), line, x(n - 1), y(0))
+    parts.append('<polygon class="area" points="%s"/>' % area)
+    parts.append('<polyline class="line" points="%s"/>' % line)
+    parts.append('<circle class="dot" cx="%.1f" cy="%.1f" r="4"/>' % (x(n - 1), y(ys[-1])))
+    parts.append('<text class="end-label" x="%.1f" y="%.1f" dy="0.32em">%s</text>'
+                 % (x(n - 1) + 10, y(ys[-1]), pct(ys[-1])))
+    parts.append('<line class="crosshair" x1="0" x2="0" y1="%d" y2="%d" visibility="hidden"/>' % (T, H - B))
+    parts.append('<rect class="hit" x="%d" y="%d" width="%d" height="%d"/>' % (L, T, W - L - R, H - T - B))
+    parts.append("</svg>")
+    return "".join(parts)
+
+
+def nice_top(v):
+    """The smallest 1, 2, 2.5 or 5 times a power of ten at or above v (and above 0)."""
+    if v <= 0:
+        return 1.0
+    p = 10.0 ** int(("%e" % v).split("e")[1])
+    for m in (1, 2, 2.5, 5, 10):
+        if m * p >= v * 1.0001:
+            return m * p
+    return 10 * p
+
+
+def tick(v, top):
+    if v == 0:
+        return "0%"
+    digits = max(0, -int(("%e" % (top / 4)).split("e")[1]))
+    if top / 4 * 10 ** digits % 1:
+        digits += 1
+    return "%.*f%%" % (digits, v)
+
+
+def map_svg(cells):
+    cols, size, gap = 64, 10, 2
+    rows = (len(cells) + cols - 1) // cols
+    W, H = cols * (size + gap) - gap, rows * (size + gap) - gap
+    parts = ['<svg class="codemap" viewBox="0 0 %d %d" role="img" aria-label="Map of the game\'s code, %d squares of 4 KB each">'
+             % (W, H, len(cells))]
+    for i, (addr, total, done) in enumerate(cells):
+        share = done / total if total else 0
+        level = 0 if done == 0 else min(4, 1 + int(share * 4 - 1e-9))
+        parts.append('<rect class="m%d" x="%d" y="%d" width="%d" height="%d" rx="2" data-i="%d"/>'
+                     % (level, (i % cols) * (size + gap), (i // cols) * (size + gap), size, size, i))
+    parts.append("</svg>")
+    return "".join(parts)
+
+
+def index_body(h, points, cells, repo):
+    goal_share = min(100.0, 100.0 * h["matched_code_percent"] / GOAL)
+    rows = "".join(
+        "<tr><td>%s</td><td class=num>%s</td><td class=num>%s</td><td><a href=\"https://github.com/%s/commit/%s\">%s</a></td></tr>"
+        % (p["date"][:16].replace("T", " "), pct(p["matched_code_percent"]), num(p["matched_functions"]),
+           html.escape(repo), p["commit"], html.escape(p["subject"]))
+        for p in reversed(points))
+    data = json.dumps({
+        "history": [{"date": p["date"][:16].replace("T", " "), "percent": pct(p["matched_code_percent"]),
+                     "functions": num(p["matched_functions"]), "bytes": num(p["matched_code"])} for p in points],
+        "cells": cells,
+    }, separators=(",", ":"))
+    return """
+<section class="intro">
+  <p class="eyebrow">The Legend of Zelda: Majora's Mask 3D &middot; Nintendo 3DS</p>
+  <h1>Rebuilding Majora's Mask 3D's code in C, one function at a time.</h1>
+  <p class="lead">The game shipped as machine code only. This project writes C that, put through the
+  same compiler Grezzo used, produces the very same bytes as the original game. Each function that
+  does is <em>decompiled</em>: its code can now be read, understood and changed.</p>
+</section>
+
+<section class="card">
+  <h2>Progress</h2>
+  <p class="hero-figure">%(pct)s</p>
+  <p class="hero-caption">of the game's code is decompiled</p>
+  <div class="tiles">
+    <div class="tile"><p class="label">Functions decompiled</p><p class="value">%(mf)s</p><p class="sub">of %(tf)s</p></div>
+    <div class="tile"><p class="label">Bytes of code decompiled</p><p class="value">%(mc)s</p><p class="sub">of %(tc)s</p></div>
+    <div class="tile"><p class="label">Source files</p><p class="value">%(sf)s</p><p class="sub">in <code>src/</code></p></div>
+  </div>
+  <div class="meter-block">
+    <p class="label">Toward a listing on <a href="https://decomp.fun">decomp.fun</a>, which asks for %(goal)s of the code</p>
+    <div class="meter" role="meter" aria-valuemin="0" aria-valuemax="%(goalv)s" aria-valuenow="%(pctv)s" aria-label="Code decompiled toward the %(goal)s listing goal">
+      <div class="meter-fill" style="width:%(gs).2f%%"></div>
+    </div>
+    <p class="sub">%(pct)s of %(goal)s: %(gsp)s of the way there</p>
+  </div>
+</section>
+
+<section class="card">
+  <h2 id="chart-title">Code decompiled over time</h2>
+  <p class="sub">Share of the game's code decompiled, at each update of the progress report.</p>
+  <div class="chart-wrap">%(chart)s<div class="tooltip" hidden></div></div>
+  <details><summary>Table</summary>
+    <table><thead><tr><th>Date (UTC)</th><th class=num>Code</th><th class=num>Functions</th><th>Change</th></tr></thead>
+    <tbody>%(rows)s</tbody></table>
+  </details>
+</section>
+
+<section class="card">
+  <h2>Map of the code</h2>
+  <p class="sub">The game's executable code in address order, %(cells)s squares of 4 KB each. The more of a square's code is decompiled, the stronger its blue (key below).</p>
+  <div class="chart-wrap">%(map)s<div class="tooltip" hidden></div></div>
+  <ul class="legend">
+    <li><span class="swatch m0"></span>None</li>
+    <li><span class="swatch m1"></span>Up to 25%%</li>
+    <li><span class="swatch m2"></span>25 to 50%%</li>
+    <li><span class="swatch m3"></span>50 to 75%%</li>
+    <li><span class="swatch m4"></span>75 to 100%%</li>
+  </ul>
+  <p class="sub">Every function, with its address and status, is on the <a href="functions.html">functions page</a>.</p>
+</section>
+
+<section class="card prose">
+  <h2>What this is</h2>
+  <p>A decompilation turns a game's compiled machine code back into source code. This one is a
+  <em>matching</em> decompilation: a function only counts when its C compiles, with the original
+  compiler (ARM Compiler 5.04) and settings, to exactly the bytes in the retail game. That makes every
+  line checkable. The project builds the game's code from the C and compares it with the original.</p>
+  <p>Majora's Mask 3D shares its engine with Ocarina of Time 3D and descends from the Nintendo 64
+  Majora's Mask, so the <a href="https://github.com/zeldaret">zeldaret</a> projects for those games
+  are a large head start: a function they have already decompiled is often the same code here.</p>
+
+  <h2>How progress is measured</h2>
+  <p>Progress is the share of the game's code, in bytes, that is decompiled, measured by
+  <a href="https://github.com/encounter/objdiff">objdiff</a>. Padding and data are left out. The figures on this
+  page and in the project's badge all come from one file in the repository,
+  <a href="https://github.com/%(repo)s/blob/main/progress/report.json"><code>progress/report.json</code></a>, so they always agree.</p>
+
+  <h2>How to help</h2>
+  <p>You need your own copy of the game (USA, version 1.1), and some C. The
+  <a href="https://github.com/%(repo)s/blob/main/CONTRIBUTING.md">contributing guide</a> covers the setup and how
+  to take a function from an address to matching C. The repository has no game files, and never will.</p>
+</section>
+<script type="application/json" id="site-data">%(data)s</script>
+""" % dict(pct=pct(h["matched_code_percent"]), pctv="%.4f" % h["matched_code_percent"], goal=pct(GOAL),
+           goalv="%g" % GOAL, gs=goal_share, gsp=pct(goal_share), mf=num(h["matched_functions"]),
+           tf=num(h["total_functions"]), mc=num(h["matched_code"]), tc=num(h["total_code"]),
+           sf=num(h["source_files"]), chart=chart_svg(points), rows=rows, map=map_svg(cells),
+           cells=num(len(cells)), repo=html.escape(repo), data=data.replace("</", "<\\/"))
+
+
+def functions_body(h, repo):
+    return """
+<section class="intro">
+  <h1>Functions</h1>
+  <p class="lead">All %(tf)s functions in the game's code, in address order. %(mf)s are decompiled.
+  A <em>named</em> function has been identified but not yet written in C.</p>
+</section>
+<section class="card">
+  <form class="filters" onsubmit="return false">
+    <label>Search <input type="search" id="q" placeholder="Name or address, e.g. Actor_Kill or 22a4c8" autocomplete="off"></label>
+    <label>Status <select id="status">
+      <option value="">All</option>
+      <option value="2">Decompiled</option>
+      <option value="1">Named</option>
+      <option value="0">Not yet named</option>
+    </select></label>
+    <label>Sort <select id="sort">
+      <option value="address">Address</option>
+      <option value="size">Size, largest first</option>
+      <option value="name">Name</option>
+    </select></label>
+  </form>
+  <p class="sub" id="count" aria-live="polite">Loading&hellip;</p>
+  <table class="functions">
+    <thead><tr><th>Address</th><th>Name</th><th class="num">Size (bytes)</th><th>Status</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <p><button type="button" id="more" hidden>Show more</button></p>
+  <noscript><p>The list needs JavaScript. The same data is in <a href="data/functions.json">data/functions.json</a>.</p></noscript>
+</section>
+<script type="application/json" id="site-data">%(data)s</script>
+""" % dict(tf=num(h["total_functions"]), mf=num(h["matched_functions"]),
+           data=json.dumps({"repo": repo}))
+
+
+def build(out, root=ROOT, repo=None):
+    repo = repo or os.environ.get("GITHUB_REPOSITORY") or "nojcc/mm3d-decomp"
+    with open(os.path.join(root, REPORT)) as f:
+        report = json.load(f)
+    with open(os.path.join(root, "config", "versions.json")) as f:
+        text = json.load(f)[VERSION]["text"]
+    lo, hi = int(text["start"], 16), int(text["end"], 16)
+    h = headline(report)
+    rows = load_rows(root)
+    funcs = functions(report, rows, load_names(root))
+    points = history(root)
+    if not points or points[-1]["matched_code"] != h["matched_code"]:
+        # an uncommitted report: show it as the latest point
+        points.append(dict(commit="HEAD", date="(uncommitted)", subject="working tree", **h))
+    cells = code_map(rows, funcs, lo, hi)
+
+    if os.path.isdir(out):
+        shutil.rmtree(out)
+    os.makedirs(os.path.join(out, "data"))
+    for name in ("style.css", "site.js", "functions.js"):
+        shutil.copy(os.path.join(HERE, name), os.path.join(out, name))
+
+    def write(name, text):
+        with open(os.path.join(out, name), "w") as f:
+            f.write(text)
+
+    write("index.html", page("Majora's Mask 3D decompilation", index_body(h, points, cells, repo), repo,
+                             "index.html", ["site.js"]))
+    write("functions.html", page("Functions | Majora's Mask 3D decompilation", functions_body(h, repo), repo,
+                                 "functions.html", ["functions.js"]))
+    sources = sorted({f["source"] for f in funcs if f["source"]})
+    write("data/functions.json", json.dumps({
+        "columns": ["address", "name", "code", "thumb", "status", "source"],
+        "sources": sources,
+        "rows": [[f["address"], f["name"], f["code"], int(f["thumb"]), f["status"],
+                  sources.index(f["source"]) if f["source"] else -1] for f in funcs],
+    }, separators=(",", ":")))
+    write("data/progress.json", json.dumps(dict(h, percent=pct(h["matched_code_percent"]), history=points), indent=1))
+    write("badge.json", json.dumps(badge(h), indent=1))
+    write(".nojekyll", "")
+    return h, funcs
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--out", default=os.path.join(ROOT, "build", "site"))
+    ap.add_argument("--repo", help="owner/name for links (default: $GITHUB_REPOSITORY)")
+    args = ap.parse_args()
+    for p in (REPORT, "config/%s/functions.csv" % VERSION, "symbols/functions.csv", "config/versions.json"):
+        if not os.path.exists(os.path.join(ROOT, p)):
+            print("site: %s is absent" % p)
+            return 77
+    h, funcs = build(args.out, repo=args.repo)
+    print("site: %s decompiled, %d of %d functions; written to %s"
+          % (pct(h["matched_code_percent"]), h["matched_functions"], len(funcs), os.path.relpath(args.out)))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

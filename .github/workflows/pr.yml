@@ -81,6 +81,9 @@ jobs:
       - name: Check the report covers .text and matches only defined functions
         run: python3 tools/checks/text_coverage.py
 
+      - name: Build the site (the same build pages.yml deploys)
+        run: python3 tools/site/build.py --out _site
+
   c-objects:
     runs-on: ubuntu-24.04
     steps:
