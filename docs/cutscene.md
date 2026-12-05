@@ -11,7 +11,8 @@ Findings from z3d-mods (its Start cutscene skip), checked in Azahar on Project R
   `CutsceneHandler_RunScript` (0x3F1BA4, tail `b` at +0x28, states 2 and 4). Ghidra's analysis
   alone misses the last one (it starts after the two `bx lr` at 0x3F1B9C);
   `tools/ghidra/DiscoverFunctions.java` creates it.
-- `CutsceneContext` (`play + 0x2428`): `frames` +0x20 is the current frame, `state` +0x264 is 2
+- `CutsceneContext` (`play + 0x2428`): `curFrame` +0x20 is the current frame, `actorCues` +0x44 the
+  current cue of each actor channel (Cutscene_ActorTranslateAndYawSmooth), `state` +0x264 is 2
   while a script runs. The end frame stays in the script header (u16 at +0x34, read a byte at a
   time because scripts may be unaligned).
 

@@ -44,6 +44,9 @@ s16 Math_Atan2S(f32 y, f32 x);
 void CollisionCheck_SetInfo(CollisionCheckInfo* info, DamageTable* damageTable, CollisionCheckInfoInit* init);
 void CollisionCheck_SetInfo2(CollisionCheckInfo* info, DamageTable* damageTable, CollisionCheckInfoInit2* init);
 
+// z_kankyo.cpp
+f32 Environment_LerpWeight(u16 max, u16 min, u16 val);
+
 // z_lib.cpp
 f32 Math_Vec3f_DistXZ(Vec3f* a, Vec3f* b);
 s16 Math_Vec3f_Yaw(Vec3f* a, Vec3f* b);
@@ -101,6 +104,8 @@ void Animation_ChangeImpl(SkelAnime* skelAnime, struct AnimationHeader* animatio
                           f32 endFrame, u8 mode, f32 morphFrames, s8 taper);           // 0x48E850
 void Actor_WorldToActorCoords(struct Actor* actor, Vec3f* offset, Vec3f* point);       // 0x514CFC
 void Actor_MoveWithGravity(struct Actor* actor);                                       // 0x212988
+void AudioOcarina_SetInstrument(u8 ocarinaInstrumentId);                               // 0x1DF230
+void AudioOcarina_SetPlaybackSong(s8 songIndexPlusOne, u8 playbackState);              // 0x1CEF54
 void EffectSs_Spawn(struct PlayState* play, s32 type, s32 priority, void* initParams); // 0x22166C
 s16 Math_Atan2S_XY(f32 x, f32 y);                                            // 0x1BEEE0, runs on into Math_Atan2S
 VecSph OLib_Vec3fToVecSph(Vec3f* vec);                                       // 0x1C84DC

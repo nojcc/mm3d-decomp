@@ -7,6 +7,7 @@
 #include "z3Dcutscene.h"
 #include "z3Dactor.h"
 #include "z3Dcamera.h"
+#include "z3Dmessage.h"
 
 // An entrance is scene << 9 | spawn << 4 | layer; a statue's entrance has layer 0.
 #define ENTRANCE_LAYER_MASK 0xF
@@ -59,7 +60,7 @@ typedef struct PlayState {
     /* 0x2690 */ char unk_2690[0x155C];
     /* 0x3BEC */ SaveWriter saveWriter; // a statue's save (docs/save.md)
     /* 0x3C00 */ char unk_3C00[0x4420];
-    /* 0x8020 */ char msgCtx[0x62A];
+    /* 0x8020 */ MessageContext msgCtx;
     /* 0x864A */ uint16_t aButtonDoAction; // DO_ACTION_*: the A button's word (docs/hud.md)
     /* 0x864C */ char unk_864C[0x26];
     /* 0x8672 */ int16_t aButtonAlpha; // PlayActionIcon_Update fades the A button toward it; not run
