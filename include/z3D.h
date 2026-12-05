@@ -305,6 +305,7 @@ typedef struct Vec3s {
     /* 0x4 */ int16_t z;
 } Vec3s; // size = 0x6
 
+// From zeldaret/oot3d (CC0-1.0), commit 3a4fc4f9f997, include/color.hpp.
 typedef struct Color_RGBA8 {
     uint8_t r, g, b, a;
 } Color_RGBA8; // size = 0x4
@@ -320,7 +321,8 @@ typedef struct PosRot {
 } PosRot; // size = 0x14
 
 // How an actor's model is placed (docs/actors.md); the N64 game's ActorShape. The layout from
-// +0x08 is OoT3D's: ActorShape_Init compiles to the same bytes in both games.
+// +0x06 is from zeldaret/oot3d (CC0-1.0), commit 3a4fc4f9f997, include/z3Dactor.hpp; ActorShape_Init
+// compiles to the same bytes in both games.
 typedef struct ActorShape {
     /* 0x00 */ int16_t rot[3]; // the model's rotation; the player's yaw follows world.rot's
     /* 0x06 */ int16_t face;
@@ -332,12 +334,14 @@ typedef struct ActorShape {
     /* 0x18 */ Vec3f feetPos[2];
 } ActorShape; // size = 0x30
 
-// An actor's damage table: one byte per kind of hit.
+// An actor's damage table: one byte per kind of hit. From zeldaret/oot3d (CC0-1.0), commit 3a4fc4f9f997, include/z3Dactor.hpp.
 typedef struct DamageTable {
     uint8_t table[32];
 } DamageTable; // size = 0x20
 
-// An actor's collision properties (OoT3D's layout; CollisionCheck_SetInfo2 matches it).
+// An actor's collision properties. This and the two Init structs are from
+// zeldaret/oot3d (CC0-1.0), commit 3a4fc4f9f997, include/z3Dactor.hpp; CollisionCheck_SetInfo and
+// CollisionCheck_SetInfo2 compile to the same bytes in both games.
 typedef struct CollisionCheckInfo {
     /* 0x00 */ DamageTable* damageTable;
     /* 0x04 */ Vec3f displacement;
@@ -367,13 +371,18 @@ typedef struct CollisionCheckInfoInit2 {
     /* 0x08 */ uint8_t mass;
 } CollisionCheckInfoInit2; // size = 0xA
 
-// One entry of an actor's init chain (Actor_ProcessInitChain).
+// One entry of an actor's init chain (Actor_ProcessInitChain). From zeldaret/oot3d (CC0-1.0),
+// commit 3a4fc4f9f997, include/ichain.hpp.
 typedef struct InitChainEntry {
     uint32_t cont : 1;
     uint32_t type : 4;
     uint32_t offset : 11;
     int32_t value : 16;
 } InitChainEntry; // size = 0x4
+
+// Applies one init chain entry to an actor; sIChainHandlers is indexed by InitChainEntry.type.
+typedef void (*IChainHandler)(struct Actor* actor, InitChainEntry* chain);
+extern IChainHandler sIChainHandlers[]; // 0x006890A0
 
 // The start of every actor (docs/actors.md); the names are the N64 game's.
 typedef struct Actor {

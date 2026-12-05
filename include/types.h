@@ -1,4 +1,5 @@
-// Fixed-size types for the decompiled code (the zeldaret names) and the headers.
+// Fixed-size types for the decompiled code and the headers. The short names (s8 ... f64)
+// follow zeldaret/oot3d (CC0-1.0), commit 3a4fc4f9f997, include/types.h.
 #ifndef MM3D_TYPES_H
 #define MM3D_TYPES_H
 

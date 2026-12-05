@@ -37,6 +37,10 @@ released. `code.bin` is the decompressed ExeFS `.code`, `0x5B1000` bytes loaded
 at `0x00100000`; [`config/versions.json`](./config/versions.json) has its hashes
 and segment layout.
 
+It was compiled with ARM Compiler (armcc) **5.04 build 82** and OoT3D's flags. This
+is **provisional**: it rests on eight small functions so far, and stands until a
+function of more than 1 KB matches ([`docs/compiler.md`](./docs/compiler.md)).
+
 Earlier work on this project used USA 1.0's layout (the one Project
 Restoration's patches rebuild 1.1 into). Every address in the repository has
 been converted to 1.1 with `tools/version_map.py`, which pairs the two

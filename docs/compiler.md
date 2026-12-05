@@ -3,6 +3,9 @@
 MM3D was compiled with **ARM Compiler 5.04, build 82** (`armcc`), not the RVCT
 4.0 build 821 that Ocarina of Time 3D uses.
 
+**Status: provisional.** The build and the flags stand until a function of more than
+1 KB matches; the probe functions so far are 12 to 64 bytes.
+
 ## Evidence
 
 `tools/compiler_probe.py` compiles C with every 3DS armcc build decomp.me offers
@@ -13,16 +16,16 @@ Everything runs locally; no game code leaves the machine.
 The probe source is Ocarina of Time 3D's matched C (zeldaret/oot3d, CC0): 25 files,
 135 functions. Eight of them are also in MM3D:
 
-| Build | Functions reproduced |
+| Build | Functions reproduced (of 8) |
 |---|---|
-| 4.0 b821 (OoT3D's) | 5 |
-| 4.1 b894 | 5 |
-| 4.1 b1454 | 5 |
+| 4.0 b771, b821 (OoT3D's), b865, b902 | 5 each |
+| 4.1 b561, b713, b791, b844, b894, b921, b1049, b1440, b1454 | 5 each |
 | **5.04 b82** | **8** |
 
-All fourteen builds were tried on `z_actor.cpp`; every 4.0 and 4.1 build gives the
-same 2 of its 4 shared functions, 5.04 b82 all 4. Three functions are reproduced by
-5.04 b82 alone:
+All fourteen builds in the archive were run on all 25 files. **5.04 b82 is the only
+5.x build in the `decompme/compilers` archive**, which is why it is the unique
+candidate: other 5.0x builds (5.03, 5.05, 5.06) cannot be ruled out until they are
+tried, and could match too. Three functions are reproduced by 5.04 b82 alone:
 
 | Function | MM3D 1.1 |
 |---|---|

@@ -1,3 +1,7 @@
+/* armcc 5.04 b82 matched TU. */
+/* From zeldaret/oot3d (https://github.com/zeldaret/oot3d, CC0-1.0),
+ * commit 3a4fc4f9f99711d7935be6e21956f01e4fb8566b, src/game/z_lib.cpp.
+ * Function bodies unchanged: Math_Vec3f_Copy, Math_Vec3s_ToVec3f. */
 #include "global.h"
 
 extern "C" {

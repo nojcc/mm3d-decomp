@@ -109,8 +109,12 @@ def compile_all(sources, build_list, flags, includes, outdir):
             obj = "%s/%s__%s.o" % (outdir, tag, os.path.splitext(os.path.basename(src))[0])
             script.append("wibo tools_cache/armcc/%s/bin/armcc.exe -c %s %s %s -o %s >%s.log 2>&1 || echo FAIL %s %s"
                           % (b, flags, inc, src, obj, obj, b, src))
+    # one script file: the command line would be too long for many builds and sources
+    script_path = os.path.join(REPO, outdir, "compile.sh")
+    with open(script_path, "w") as f:
+        f.write("\n".join(script) + "\n")
     cmd = ["docker", "run", "--rm", "--platform", "linux/amd64", "-v", "%s:/src" % REPO, "-w", "/src",
-           "mm3d-build", "sh", "-c", "\n".join(script)]
+           "mm3d-build", "sh", os.path.relpath(script_path, REPO)]
     r = subprocess.run(cmd, capture_output=True, text=True)
     sys.stderr.write(r.stdout + r.stderr)
 
