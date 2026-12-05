@@ -12,4 +12,44 @@ s16 Camera_ScaledStepToCeilS(s16 target, s16 cur, f32 stepScale, s16 minDiff) {
 
     return (ABS(diff) >= minDiff) ? cur + step : target;
 }
+
+f32 Camera_GetFloorYLayer(Camera* camera, Vec3f* norm, Vec3f* pos, s32* bgId) {
+    CollisionPoly* floorPoly;
+    CollisionContext* colCtx = &camera->play->colCtx;
+    f32 floorY;
+
+    if (camera->focalActor != NULL) {
+        floorY = BgCheck_EntityRaycastFloor5_3(camera->play, &camera->play->colCtx, &floorPoly, bgId,
+                                               camera->focalActor, pos);
+    } else {
+        floorY = BgCheck_CameraRaycastFloor2(colCtx, &floorPoly, bgId, pos);
+    }
+
+    if ((floorY == BGCHECK_Y_MIN) ||
+        ((camera->focalActorFloorHeight < floorY) && !(COLPOLY_GET_NORMAL(floorPoly->normal.y) > 0.5f))) {
+        // no floor, or player is below the floor and floor is not considered steep
+        norm->x = 0.0f;
+        norm->y = 1.0f;
+        norm->z = 0.0f;
+        floorY = BGCHECK_Y_MIN;
+    } else {
+        norm->x = COLPOLY_GET_NORMAL(floorPoly->normal.x);
+        norm->y = COLPOLY_GET_NORMAL(floorPoly->normal.y);
+        norm->z = COLPOLY_GET_NORMAL(floorPoly->normal.z);
+    }
+
+    return floorY;
+}
+
+s32 Camera_CheckValidMode(Camera* camera, s16 mode) {
+    if (camera->stateFlags & CAM_STATE_DISABLE_MODE_CHANGE) {
+        return 0;
+    } else if (!(sCameraSettings[camera->setting].validModes & (1 << mode))) {
+        return 0;
+    } else if (mode == camera->mode) {
+        return -1;
+    } else {
+        return mode | 0x80000000;
+    }
+}
 }
