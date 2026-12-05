@@ -27,6 +27,11 @@ s32 Flags_GetClear(struct PlayState* play, s32 roomNumber);
 void Flags_SetClear(struct PlayState* play, s32 roomNumber);
 s32 Flags_GetClearTemp(struct PlayState* play, s32 roomNumber);
 void Flags_SetClearTemp(struct PlayState* play, s32 roomNumber);
+s32 Flags_GetSwitch(struct PlayState* play, s32 flag);
+void Flags_SetSwitch(struct PlayState* play, s32 flag);
+void Flags_UnsetSwitch(struct PlayState* play, s32 flag);
+s32 Flags_GetCollectible(struct PlayState* play, s32 flag);
+void Flags_SetCollectible(struct PlayState* play, s32 flag);
 void ActorShape_Init(ActorShape* shape, f32 yOffset, ActorShadowFunc shadowDraw, f32 shadowScale);
 void ActorShadow_Draw(struct Actor* actor, struct Lights* lights, struct PlayState* play, s32 arg3, Color_RGBA8* color);
 void ActorShadow_DrawWhiteCircle(struct Actor* actor, struct Lights* lights, struct PlayState* play);
@@ -43,6 +48,8 @@ s16 Math_Atan2S(f32 y, f32 x);
 // z_bgcheck.cpp
 f32 BgCheck_EntityRaycastFloor5(CollisionContext* colCtx, CollisionPoly** outPoly, s32* outBgId, struct Actor* actor,
                                 Vec3f* pos);
+s32 BgCheck_EntityCheckCeiling(CollisionContext* colCtx, f32* outY, Vec3f* pos, f32 checkHeight,
+                               CollisionPoly** outPoly, s32* outBgId, struct Actor* actor);
 
 // z_collision_check.cpp
 void CollisionCheck_SetInfo(CollisionCheckInfo* info, DamageTable* damageTable, CollisionCheckInfoInit* init);
@@ -114,6 +121,8 @@ f32 Math_SmoothStepToF(f32* pValue, f32 target, f32 fraction, f32 step, f32 minS
 s32 Math_StepToF(f32* pValue, f32 target, f32 step);                                     // 0x22CDFC
 struct Actor* Item_DropCollectible(struct PlayState* play, Vec3f* spawnPos, u32 params); // 0x238174
 s32 func_800A8150(s32 index);                                                            // 0x418D08
+s32 Actor_TextboxIsClosing(struct Actor* actor, struct PlayState* play);                 // 0x41A454
+void Message_StartTextbox(struct PlayState* play, u16 textId, struct Actor* actor);      // 0x21B8EC
 void EffectSs_Spawn(struct PlayState* play, s32 type, s32 priority, void* initParams);   // 0x22166C
 s16 Math_Atan2S_XY(f32 x, f32 y);                                            // 0x1BEEE0, runs on into Math_Atan2S
 VecSph OLib_Vec3fToVecSph(Vec3f* vec);                                       // 0x1C84DC
