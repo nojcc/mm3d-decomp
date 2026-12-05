@@ -1,9 +1,10 @@
 # Reviewing pull requests
 
 A checklist for whoever reviews a pull request, and for contributors who want to check their
-own work first. CI covers what it can without the game (the "Checks" section of
-[`CONTRIBUTING.md`](./CONTRIBUTING.md)). Everything below needs a person, and the first section
-needs your own copy of the game.
+own work first. CI runs `tools/check.py` without the game: formatting, lint, tests, the leak
+guard, the report checks and the C objects (the "Checks" section of
+[`CONTRIBUTING.md`](./CONTRIBUTING.md)). Don't review formatting by hand; if CI is red, that comes
+first. Everything below needs a person, and the first section needs your own copy of the game.
 
 Be specific in review comments: point at the line, and say what to change and why. Approve when
 the change is right, even if you would have written it differently. Style alone is a suggestion,
@@ -15,7 +16,7 @@ CI cannot build the game, so a reviewer does:
 
 ```bash
 git fetch origin pull/<number>/head:pr-<number> && git switch pr-<number>
-python3 compile.py
+tools/docker-build.sh python3 tools/check.py   # everything, including the build and the report
 ```
 
 - [ ] `build/us/code.bin: OK`. If not, it is not mergeable: `compile.py` names the functions
@@ -35,6 +36,9 @@ python3 compile.py
 - [ ] Types are honest: a field the code treats as signed is declared signed, pointers have
       their real type, no casts that only paper over a wrong declaration.
 - [ ] `static` helpers are there because the original inlined them, and a comment says so.
+- [ ] C under `#ifdef NON_MATCHING` says what still differs, and does what the original does.
+- [ ] A file-and-line argument is a `LOC_` symbol from `include/source_locations.h`, not a string
+      literal.
 - [ ] No data defined in C (strings, tables, statics): the build does not place data yet, so it
       must be `extern`, with its address in `symbols/data.csv`.
 

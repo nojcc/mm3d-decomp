@@ -44,7 +44,8 @@ and segment layout.
 
 It was compiled with ARM Compiler (armcc) **5.04 build 82** and OoT3D's flags. This
 is **provisional**: the matches so far are all under 1 KB, and it stands until a
-function of more than 1 KB matches ([`docs/compiler.md`](./docs/compiler.md)).
+function of more than 1 KB matches ([`docs/compiler.md`](./docs/compiler.md)). Nintendo's SDK,
+linked in among the game's code, was built with an older compiler ([`docs/sdk.md`](./docs/sdk.md)).
 
 Earlier work on this project used USA 1.0's layout (the one Project
 Restoration's patches rebuild 1.1 into). Every address in the repository has
@@ -66,8 +67,9 @@ python3 tools/version_map.py 0x1F6524      # -> 001f6314
   ([`docs/build_pipeline.md`](./docs/build_pipeline.md)). Most of it so far is zeldaret's C for
   OoT3D and the N64 game, which share the engine ([`docs/oot3d_shared.md`](./docs/oot3d_shared.md)).
 - **Static RE.** `tools/extract_code.py` pulls the executable out of a decrypted dump. Ghidra
-  (headless) analyzes it, and the scripts in `tools/` list functions, decompile them by address
-  and map them to source files ([`docs/source_file_attribution.md`](./docs/source_file_attribution.md)).
+  (headless) analyzes it, and the scripts in `tools/` list functions and decompile them by
+  address. `tools/source_locations.py` maps functions to source files from the game's assert
+  strings ([`docs/source_file_attribution.md`](./docs/source_file_attribution.md)).
 - **Live RE.** Names and field layouts are checked against the running game in an emulator. A
   name stays out of the repository until the evidence supports it.
 

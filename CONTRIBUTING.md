@@ -51,10 +51,14 @@ sh tools/setup_toolchain.sh
 
 # 3. Build and check. The first run builds the Docker image (mm3d-build).
 python3 compile.py
+
+# 4. Install the git hooks: formatting and lint before each commit, every
+#    check before each push.
+sh tools/install_hooks.sh
 ```
 
-The last line should print `build/us/code.bin: OK`. Builds run in Docker on every platform;
-`compile.py` starts the container itself when it is not already inside one.
+The build's last line should print `build/us/code.bin: OK`. Builds run in Docker on every
+platform; `compile.py` starts the container itself when it is not already inside one.
 
 For reading code, Ghidra 12 with `tools/ghidra/analyze.sh v11` gives you a project with the
 function list ([README → Setup](./README.md#setup)). To view a matched function next to the
@@ -86,6 +90,17 @@ open the repository folder after `python3 compile.py --setup`.
 - **A function zeldaret already has.** Find its counterpart in zeldaret/oot3d or zeldaret/mm
   (same calls, constants and control flow) and start from their C. Many compile unchanged;
   others need only MM3D's struct offsets in `include/z3D.h`.
+- **Let the tool find them.** `tools/near_match.py` compiles C (yours, or a zeldaret file) and
+  compares every function in it with every MM3D function of similar size, ignoring what a struct
+  layout or an address changes:
+
+  ```bash
+  # a copy of zeldaret/mm's file, inside the checkout (the container sees only the checkout)
+  tools/docker-build.sh python3 tools/near_match.py -I build/mm/include build/mm/sys_math3d.c
+  ```
+
+  `exact` means the C already compiles to that function; a ratio near 1.0 means it is the same
+  code, probably over different offsets. `--unnamed` keeps only functions with no name yet.
 - **A small function** near one that is already matched, or a callee of one. The
   [functions page](https://nojcc.github.io/mm3d-decomp/functions.html) lists every function
   with its size and status.
@@ -117,6 +132,11 @@ What armcc 5.04 does differently from what you might expect:
 - A `static` function that is only called from one place is usually inlined, and then emits no
   code of its own. Use this for helpers the original inlined (`sys_math3d.cpp` does).
 - Anonymous structs and unions need `#pragma anon_unions`.
+
+If the C is right but will not match yet, commit it under `#ifdef NON_MATCHING` with a comment
+saying what differs ([`docs/STYLE.md`](./docs/STYLE.md#functions-that-do-not-match-yet-non_matching)).
+An assert or allocation that passes a file and line passes a `LOC_` symbol, not a string
+([`docs/STYLE.md`](./docs/STYLE.md#source-location-strings)).
 
 ### Step 4. Record it
 
@@ -182,23 +202,32 @@ Work in a branch on your fork, then open a pull request against `main`. Reviewer
 
 ### Checks
 
-CI (`.github/workflows/pr.yml`) never builds the game. It runs these, and you can run them first:
+Every check is in one command, `tools/check.py`. Run it in the build image, where the pinned
+formatters are:
 
 ```bash
-python3 -m pytest tests/ -q
-sh tools/checks/ci_no_game_data.sh          # the files changed since origin/main
-python3 tools/checks/report_lint.py
-python3 tools/checks/text_coverage.py
-python3 compile.py --objects                # compile src/ and check its names (no game needed)
-python3 tools/site/build.py                 # the project site and badge, into build/site/
+tools/docker-build.sh python3 tools/check.py              # everything
+tools/docker-build.sh python3 tools/check.py --fix --quick  # format C and Python, fix lint
 ```
 
-The leak guard rejects game data, the compiler, build output and any binary file.
-`report_lint.py` checks the report's headline against its own detail; `text_coverage.py` checks
-that the function table covers all of `.text`, that the report counts every function once, and
-that each matched function is defined in its source file. Locally,
-`python3 tools/checks/no_game_bytes.py` also checks that no committed file holds bytes from your
-`code.bin`.
+| Check | What it does |
+|---|---|
+| `format-c`, `format-py`, `lint-py`, `lint-sh` | clang-format, ruff and shellcheck ([`docs/STYLE.md`](./docs/STYLE.md#formatting)) |
+| `tests` | the pytest suite |
+| `game-data` | the leak guard: no game data, compiler, build output or binary file in your changes |
+| `report` | the report's headline agrees with its detail; the function table covers `.text` |
+| `site` | the project site and badge build |
+| `objects` | `src/` compiles and every function names a real entry, also with `-DNON_MATCHING` |
+| `build` | the full build and its md5 (needs your `code.bin`) |
+| `game-bytes` | no tracked file holds bytes of your `code.bin` |
+| `locations` | the source-location symbols are current |
+| `report-fresh` | the committed progress report is what `tools/progress.sh` makes |
+
+**The git hooks** (`sh tools/install_hooks.sh`) run the formatting and lint checks before each
+commit and every check before each push; a push stops if one fails or if you have uncommitted
+changes (the checks would not be checking what you push). They need Docker running.
+`git push --no-verify` skips them, but CI runs the same checks, less the four that need the game,
+on every pull request.
 
 ---
 
@@ -214,5 +243,9 @@ that each matched function is defined in its source file. Locally,
 | Look up a name | `grep -i <name> symbols/functions.csv` |
 | Convert a 1.0 address to 1.1 | `python3 tools/version_map.py <address>` |
 | Shell in the build image | `tools/docker-build.sh` |
+| Run every check | `tools/docker-build.sh python3 tools/check.py` |
+| Format everything | `tools/docker-build.sh python3 tools/check.py --fix --quick` |
+| Find near matches for some C | `tools/docker-build.sh python3 tools/near_match.py <file.c>` |
+| Regenerate the source-location files | `python3 tools/source_locations.py` |
 
 Start with one small function end to end; it covers the whole loop.

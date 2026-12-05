@@ -62,6 +62,11 @@ Start from OoT3D's flags:
   (record the result here).
 - 1.0 and 1.1 use the same build: the probe functions are byte-identical in both.
 
+## The SDK
+
+Nintendo's SDK code in the image was not built with 5.04 build 82: the one function compared,
+`nn::err::CTR::FatalErr::Throw`, agrees with RVCT 4.1 ([`sdk.md`](./sdk.md)).
+
 ## Getting it
 
 `tools/setup_toolchain.sh` downloads `armcc.zip` from the `decompme/compilers`
