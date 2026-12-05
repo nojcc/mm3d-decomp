@@ -1,5 +1,9 @@
 # MM3D source-file attribution
 
+> **USA 1.0 addresses.** This page is a record of an analysis of the 1.0 image and has not
+> been converted. The project now targets USA 1.1 (see [`versions.md`](./versions.md)); use
+> `python3 tools/version_map.py <address>` to translate an address, and expect this page to be regenerated from 1.1.
+
 How many of MM3D's 12054 recovered functions can be tied to the original C++ source file they were
 compiled from, on the engine's own evidence rather than on a guess.
 

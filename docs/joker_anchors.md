@@ -45,14 +45,14 @@ Resolved anchors:
 
 | assert string VA | source | function |
 |---|---|---|
-| `0x006465C0` | `z_room.cpp(453)` | `FUN_004dd3f0` |
-| `0x00646608` | `z_scene_proc.cpp(1848)` | `FUN_004938d8` |
-| `0x006414FC` | `SceneGraph.cpp(41)` | `FUN_0011f074`, `FUN_001111b8` |
-| `0x00640E14` | `ObjectBankArchive.cpp(200)` | `FUN_001d4844` |
-| `0x006412D4` | `ObjectBankArchive.cpp(787)` | `FUN_001f5c00` |
-| `0x00641450` | `ObjectBankArchive.cpp(979)` | `FUN_001fe9e8` |
+| `0x00646CCC` | `z_room.cpp(453)` | `FUN_004dd538` |
+| `0x00646D18` | `z_scene_proc.cpp(1848)` | `FUN_00493a30` |
+| `0x0064172C` | `SceneGraph.cpp(41)` | `FUN_0011f04c`, `FUN_0011118c` |
+| `0x00640F94` | `ObjectBankArchive.cpp(200)` | `FUN_001d4614` |
+| `0x006414D4` | `ObjectBankArchive.cpp(787)` | `FUN_001f59f0` |
+| `0x00641678` | `ObjectBankArchive.cpp(979)` | `FUN_001fe7d8` |
 
-## FUN_001d4844 — `ObjectBankArchive` init = the GAR2 archive parser
+## FUN_001d4614 — `ObjectBankArchive` init = the GAR2 archive parser
 
 Confirms our ported GAR reader against the real engine. It rebases the header's offsets by the archive base:
 
@@ -63,17 +63,17 @@ archive.dataHdrOff = header[0x14] + base
 then checks nTypes, the s16 at header+0x08
 ```
 
-It then initialises **16** slots at `+0x1C..+0x58` to `0xFFFFFFFF` and strcmp's (`FUN_00302e3c`) each
-archive type name against a 16-entry table at `DAT_001d54ec`, caching the matched type index per slot —
+It then initialises **16** slots at `+0x1C..+0x58` to `0xFFFFFFFF` and strcmp's (`FUN_00302d84`) each
+archive type name against a 16-entry table at `DAT_001d52bc`, caching the matched type index per slot —
 i.e. a fixed set of 16 known member types (cmb/csab/cmab/ctxb/...), looked up once at load.
 
 This matches `Shipwright/cmb3d/asset/gar.{h,cpp}` — the header layout our port uses is CORRECT.
 
 ## Engine shape — C++ scene graph, not the N64 C path
 
-`FUN_004dd3f0` (z_room.cpp) allocates a 0x4c-byte object, dispatches through its **vtable**
+`FUN_004dd538` (z_room.cpp) allocates a 0x4c-byte object, dispatches through its **vtable**
 (`(**(code**)*obj)(obj, arg)`), stores it into a 0x44-stride table at `play+0xC260` indexed by a counter
-at `play+0xC267`, then attaches it via `FUN_001fd904`. Together with `SceneGraph.cpp`, this says MM3D
+at `play+0xC267`, then attaches it via `FUN_001fd6f4`. Together with `SceneGraph.cpp`, this says MM3D
 renders through a **C++ scene graph of polymorphic nodes**, not a direct display-list/CMB blit.
 
 Consequence for the port: reproducing MM3D room rendering by parsing a room CMB as a self-contained
@@ -81,10 +81,10 @@ mesh is modelling a different architecture. Combined with the split asset layout
 textures, per-scene `.gar` holding only a CMAB), the room CMB is one input to a scene-graph node, not a
 standalone drawable.
 
-## FUN_005e1994 — CMB model instantiation (reached from z_room.cpp -> ctor vtable[0])
+## FUN_005e1b04 — CMB model instantiation (reached from z_room.cpp -> ctor vtable[0])
 
-Chain: `z_room.cpp` assert `0x006465C0` -> `FUN_004dd3f0` (allocates a 0x4c node, ctor `FUN_00140678`
-sets vtable `0x0063ba5c`) -> vtable[0] = **`FUN_005e1994`**, called with the CMB base.
+Chain: `z_room.cpp` assert `0x00646CCC` -> `FUN_004dd538` (allocates a 0x4c node, ctor `FUN_00140650`
+sets vtable `0x0063ba7c`) -> vtable[0] = **`FUN_005e1b04`**, called with the CMB base.
 
 It sizes its runtime allocation straight from the CMB header's chunk counts, confirming the header
 layout our port uses (for version >= 7):
@@ -105,7 +105,7 @@ The engine uploads the index buffer as a single flat array sized `*(cmb+0x20) <<
 indices are u16**, uniformly, for the whole CMB:
 
     index buffer = cmb + the word at cmb+0x40
-    FUN_00131cc8(heap, buf, twice the index count at cmb+0x20)
+    FUN_00131ca0(heap, buf, twice the index count at cmb+0x20)
 
 Our parser instead derives the element size PER PRM and scales `prm.first` by it:
 
@@ -123,15 +123,15 @@ NOTE: the engine allocating `index_count << 1` does NOT mean every index is READ
 
 ## Load-path call chain (walked; index math is NOT here)
 
-    FUN_004dd3f0      z_room.cpp — allocates the 0x4c node, ctor FUN_00140678 (vtable 0x0063ba5c)
-      vtable[0] = FUN_005e1994    CMB model setup; sizes allocation from chunk counts
-        FUN_005e1f84              sklm (cmb+0x34) setup
-          FUN_005e2380            per-MESH construction
+    FUN_004dd538      z_room.cpp — allocates the 0x4c node, ctor FUN_00140650 (vtable 0x0063ba7c)
+      vtable[0] = FUN_005e1b04    CMB model setup; sizes allocation from chunk counts
+        FUN_005e20f4              sklm (cmb+0x34) setup
+          FUN_005e24f0            per-MESH construction
 
 Confirmations of our parser along the way: material stride **0x16C** for v>=7 (the index times 0x16C), mesh
 count at `chunk+8` with **0xC** stride, texture data fetched as `cmb + *(cmb+0x44) + texEntry[4]`.
 
-`FUN_005e1f84` computes a **prefix sum** of the eight words at `0x2C..0x48` of a descriptor into slots
+`FUN_005e20f4` computes a **prefix sum** of the eight words at `0x2C..0x48` of a descriptor into slots
 [3..10] — i.e. it derives base offsets by ACCUMULATING sizes. Worth revisiting if the index-layout
 question turns out to hinge on accumulated bases.
 

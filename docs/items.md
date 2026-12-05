@@ -4,7 +4,8 @@
 then `buttonSlots[4][5]`, then the sword and shield halfword. A row's five bytes are B, Y, X, I
 and II; 0xFF is empty.
 
-Live (USA 1.0 layout under Project Restoration, South Clock Town, human Link):
+Live (1.0 layout under Project Restoration, South Clock Town, human Link; addresses converted
+to 1.1):
 - A fresh file reads `4D FF FF FF FF` in rows 0 to 2 (the Kokiri Sword on B), `FD FF FF FF FF` in
   row 3, and `00 FF FF FF FF` then 0xFF in the slots.
 - With an item of id 1 in `items[1]`, X pressed on it in the Items screen writes 1 to
@@ -30,8 +31,8 @@ statue keeps all three.
 `PlayState.buttonsHeld` (+0x30) is the pad's held buttons and `buttonsPressed` (+0x34) the ones
 pressed this frame. Bit 12, which no 3DS button sets, arrives there unchanged.
 
-`Actor_UpdateAll` (0x174640) walks the twelve actor categories of the actor context
-(`PlayState` + 0x20B0) once a frame, called from the play update at 0x15F644.
+`Actor_UpdateAll` (0x1744E4) walks the twelve actor categories of the actor context
+(`PlayState` + 0x20B0) once a frame, called from the play update at 0x15F4FC.
 
 ## The inventory's slots, the Items and Masks screens
 `SaveData.items` runs past its 24 bytes as one array of slots: items 0 to 23, masks 24 to 47
@@ -56,8 +57,8 @@ while browsing. Live (ctl-mm1): the cursor reads 0,0 when the screen opens, 1,0 
 right and 1,1 after a move down.
 
 ### Their draws
-`ItemScreen_Draw` (0x59E3E4) and `MaskScreen_Draw` (0x59F5E0) first call `ItemScreen_DrawBase`
-(0x5C215C), which calls `ItemScreen_DrawCursor` (0x5A19D8: `touchBackground` on queue 4, then
+`ItemScreen_Draw` (0x59E554) and `MaskScreen_Draw` (0x59F750) first call `ItemScreen_DrawBase`
+(0x5C22CC), which calls `ItemScreen_DrawCursor` (0x5A1B48: `touchBackground` on queue 4, then
 each of `cursors` whose bit is set in `cursorsShown` on queue 5), then queues `titleBar` on 3 and
 `topDim` on 0, `unk_68` and (while `unk_9E` is set) `unk_70` on 5, the four `buttonIcons` on 5
 unless held, and each `held` on 5 with order 7. The screen draw then queues `page` on 5 and its
@@ -75,12 +76,12 @@ own layouts' roots take them. The game hit-tests the tabs and Return where they 
 `page` queued on the top screen, placed at 0.75 with each tab and its touch area moved together,
 switched to Masks on a touch at the tab's new place and back to play on Return's (z3d-mods
 items18 to items21). The item's description is play's message box (`gMessageObject`, a layout
-whose root is the box's middle, 200 by 195), queued by `MessageMgr_DrawWindow` (0x17EBD8) on
+whose root is the box's middle, 200 by 195), queued by `MessageMgr_DrawWindow` (0x17EA7C) on
 queue 3 at `MESSAGE_MGR_DRAW_WINDOW_CALL`; placed and scaled by its root while the screen is up, it
 drew there, and put back it drew a later message at its own place (items17).
 
 ## Pressing an item button for the player
-`Play_Update` (0x15F644) runs every frame of a play state, a touch screen up or not;
+`Play_Update` (0x15F4FC) runs every frame of a play state, a touch screen up or not;
 `Actor_UpdateAll` does not run while the Items screen is up (a hook there saw no frame, ctl-mm5).
 
 Live (ctl-mm6), written at the start of `Play_Update`:
@@ -89,7 +90,7 @@ Live (ctl-mm6), written at the start of `Play_Update`:
   `gTouchButtonsPressed` (0x72A0EE), which the pad update fills from the touch screen, uses the
   item: the Hero's Bow on I was drawn and aimed, a bomb on II taken in hand.
 - Y and X read `PAD_Y` and `PAD_X` of `buttonsHeld` and `buttonsPressed` instead (read from the
-  item button loop at 0x1DB748, not run this way).
+  item button loop at 0x1DB518, not run this way).
 - `TOUCH_BUTTON_OCARINA` in both brings the ocarina out (ctl-mm7).
 
 ## Bytes the game leaves alone

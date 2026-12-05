@@ -7,29 +7,29 @@ CMB v10 parser.
 
 ## Player callback identities
 
-The function at `0x001f47ec` installs four consecutive Player actor callbacks at
+The function at `0x001f45dc` installs four consecutive Player actor callbacks at
 `0x006919ac`:
 
 | callback | VA |
 |---|---:|
-| init | `0x001f5e88` |
-| destroy | `0x001f71ec` |
-| update | `0x001f9e80` |
-| draw | `0x001f9038` |
+| init | `0x001f5c78` |
+| destroy | `0x001f6fdc` |
+| update | `0x001f9c70` |
+| draw | `0x001f8e28` |
 
-This directly identifies `FUN_001f9038` as `Player_Draw`; it does not depend on
+This directly identifies `FUN_001f8e28` as `Player_Draw`; it does not depend on
 an inferred function shape. The function is 3480 bytes and its main Player body
-route calls `FUN_00201074`, which first calls the mesh visibility reset below.
+route calls `FUN_00200e64`, which first calls the mesh visibility reset below.
 
 ## Base mesh reset
 
-`FUN_0020cfa4(Player*)` is the first mesh-selection stage. It enumerates every
+`FUN_0020cd94(Player*)` is the first mesh-selection stage. It enumerates every
 mesh group in the live form model, disables groups not in a form-specific base
 set, and enables the base groups. Visibility is routed through
-`FUN_00219c20(Player*, meshId, visible)`: nonzero branches to the model virtual at
-`0x0021ac14`; zero branches to the virtual at `0x0021ac24`.
+`FUN_00219a10(Player*, meshId, visible)`: nonzero branches to the model virtual at
+`0x0021aa04`; zero branches to the virtual at `0x0021aa14`.
 
-The function copies a five-by-five `s32` table from `0x00626b5c`. Its rows are:
+The function copies a five-by-five `s32` table from `0x00626b7c`. Its rows are:
 
 ```text
 { 10,  7,  6,  5, 28 }
@@ -61,8 +61,8 @@ simultaneously rather than a valid Player state.
 The model-selector fields can be aligned without using host struct offsets.
 This local MM3D `Player` window preserves the N64 field order and enum
 semantics while widening its display-list pointers. Three independent selector
-functions confirm the pointer roles: `FUN_00201074` consumes `+0x210`,
-`FUN_00211aa4` consumes `+0x214`, and `FUN_0020cfa4` consumes `+0x218`.
+functions confirm the pointer roles: `FUN_00200e64` consumes `+0x210`,
+`FUN_00211894` consumes `+0x214`, and `FUN_0020cd94` consumes `+0x218`.
 
 | MM3D `Player` offset | typed 2S2H field | selector evidence |
 |---:|---|---|
@@ -82,22 +82,22 @@ functions confirm the pointer roles: `FUN_00201074` consumes `+0x210`,
 | `+0x370` | `skelAnime.animation` identity | both hand selectors compare exact retail animation IDs |
 | `+0x37c` | `skelAnime.curFrame` | bottle in/out thresholds `12.0f`/`36.0f` and Zora guitar threshold `6.0f` |
 | `+0x380` | `skelAnime.endFrame` | sign selects the direction of the bottle item-change threshold |
-| `+0xe14` | `actionFunc` | Bremen-march, ExchangeItem, and `0x00200974` = typed `Player_Action_95` (Deku spin) callback identities |
+| `+0xe14` | `actionFunc` | Bremen-march, ExchangeItem, and `0x00200764` = typed `Player_Action_95` (Deku spin) callback identities |
 | `+0x11db0` | `stateFlags1` | hand selectors consume typed movement, swim, carry, and Zora-boomerang flags |
 | `+0x11db8` | `stateFlags3` | Deku-stick group 27 is hidden while bit `0x04000000` is set |
-| `+0x11e20` | `upperActionFunc` | Giant's Mask open hand compares this callback with `FUN_001ef758` |
+| `+0x11e20` | `upperActionFunc` | Giant's Mask open hand compares this callback with `FUN_001ef548` |
 | `+0x11e78` | `unk_B10[1]` | Deku-spin phase initialized to `196608.0f` and stepped toward zero by `Player_Action_95` |
 | `+0x129bc` bit 16 | multi-producer open-hand render flag | set by live `En_Boom` actors and a separate mount-transition path; the boomerang producer maps to typed `Player::zoraBoomerangActor`, while the mount predicate remains unresolved |
 
 The save value used by the Human sheath override is also aligned. At
-`0x0020d18c..0x0020d1c4`, retail reads the equipment halfword at save offset
-`+0x7a`, applies the mask at `0x00626d2c` (`0x000f`) and shift at
-`0x00626d5c` (`0`). These are exactly 2S2H's
+`0x0020cf7c..0x0020cfb4`, retail reads the equipment halfword at save offset
+`+0x7a`, applies the mask at `0x00626d4c` (`0x000f`) and shift at
+`0x00626d7c` (`0`). These are exactly 2S2H's
 `GET_CUR_EQUIP_VALUE(EQUIP_TYPE_SWORD)` constants.
 
 ## Sheath and back-shield selector
 
-The complete sheath-limb stage remains inside `FUN_0020cfa4` after the base
+The complete sheath-limb stage remains inside `FUN_0020cd94` after the base
 reset. Its control flow is:
 
 ```c
@@ -148,19 +148,19 @@ base mask. Hand/held-weapon selection is a separate selector below.
 
 ## Right-hand and held-equipment selector
 
-`FUN_00201074` tail-shares its complete right-hand stage at `0x00211fd4` after
-calling the left-hand stage `FUN_00211aa4`. The branch terminates at
-`0x00212124`; its literal pool is:
+`FUN_00200e64` tail-shares its complete right-hand stage at `0x00211dc4` after
+calling the left-hand stage `FUN_00211894`. The branch terminates at
+`0x00211F14`; its literal pool is:
 
 | literal VA | value | role |
 |---:|---:|---|
-| `0x00212128` | `0x00000402` | `PLAYER_STATE1_2 | PLAYER_STATE1_400` |
-| `0x0021212c` | `0x006919bc` | live Player draw state (`+0x78` LOD, `+0x84` right-hand type) |
-| `0x00212130` | `0x006913ac` | form-indexed closed-hand table |
-| `0x00212134` | `0x00691514` | Human held-shield table |
-| `0x00212138` | `0x00691a64` | animation right-hand override pointer table |
-| `0x0021213c` | `0x001ef758` | Giant's Mask open-hand upper-action callback |
-| `0x00212140` | `0x00691384` | animation-open table |
+| `0x00211F18` | `0x00000402` | `PLAYER_STATE1_2 | PLAYER_STATE1_400` |
+| `0x00211f1c` | `0x006919bc` | live Player draw state (`+0x78` LOD, `+0x84` right-hand type) |
+| `0x00211F20` | `0x006913ac` | form-indexed closed-hand table |
+| `0x00211F24` | `0x00691514` | Human held-shield table |
+| `0x00211F28` | `0x00691a64` | animation right-hand override pointer table |
+| `0x00211f2c` | `0x001ef548` | Giant's Mask open-hand upper-action callback |
+| `0x00211F30` | `0x00691384` | animation-open table |
 
 In exact retail branch order, with `defaultRightHand` initialized from
 `Player + 0x210`, the selector is:
@@ -207,10 +207,10 @@ table (`mesh 4` instead of `mesh 3`). Animation overrides precede Giant's Mask,
 so they retain the live form index; only the no-animation-override Giant branch
 deliberately uses Fierce Deity's hand pair regardless of `transformation`.
 
-The animation input is also structurally aligned. `FUN_00201074` obtains the
+The animation input is also structurally aligned. `FUN_00200e64` obtains the
 current linkb frame record and reads its signed right-hand byte at record `+4`;
 `-1` means no override and `0/1` select the pointer table above. The next byte
-at record `+5` is passed to `FUN_00211aa4` as the left-hand override. 2S2H's
+at record `+5` is passed to `FUN_00211894` as the left-hand override. 2S2H's
 typed `PlayerAnimationFrame.appearanceInfo` exposes the homologous values
 through `GET_RIGHT_HAND_INDEX_FROM_JOINT_TABLE`: zero means no override and
 `0x0100/0x0200` decode to closed/open. The N64 Rosetta selector in
@@ -218,7 +218,7 @@ through `GET_RIGHT_HAND_INDEX_FROM_JOINT_TABLE`: zero means no override and
 same precedence point. Unexpected encoded indices are not retail states, so the
 adapter refuses them rather than indexing outside the grounded table.
 
-`FUN_001ef758` is not an address-only guess. Its decomp checks the typed
+`FUN_001ef548` is not an address-only guess. Its decomp checks the typed
 `PLAYER_STATE1_CARRYING_ACTOR` bit, handles a null `heldActor`, invokes the held
 actor action, contains the Cucco actor-ID `0x11` special case, and writes the
 same gravity `-0.5f` and terminal velocity `-2.0f` as typed 2S2H
@@ -240,28 +240,28 @@ sheath masks.
 
 ## Left-hand, sword, and bottle selector
 
-`FUN_00211aa4(Player*, animationLeftHandOverride)` spans
-`0x00211aa4..0x00211f8c`. Its literal pools and the helper it calls identify the
+`FUN_00211894(Player*, animationLeftHandOverride)` spans
+`0x00211894..0x00211d7c`. Its literal pools and the helper it calls identify the
 visibility inputs without texture inference:
 
 | literal VA | value | role |
 |---:|---:|---|
-| `0x00211dcc` | `0x006269c4` | 23 bottle-material RGBA records, four floats each |
-| `0x00211dd4` | `0x00626b34` | form-indexed bottle hand mesh table |
-| `0x00211dd8` | `0x007751d8` | save context used for button-item validation |
-| `0x00211ddc` | `0x001ff52c` | ExchangeItem action callback |
-| `0x00211de0` | `0x00626b48` | form material indices used by the bottle constant-color call |
-| `0x00211de4` | `36.0f` | bottle-out visibility threshold; subtracting `0x00d00000` produces `12.0f` |
-| `0x00211de8` | `0x0000026b` | first of the three Deku drink animation IDs |
-| `0x00211dec` | `0x00691348` | form-indexed bottle-content mesh table |
-| `0x00211fac` | `0x006919bc` | live draw state (`+0x78` LOD, `+0x7c` form, `+0x80` left-hand type) |
-| `0x00211fb0` | `0x00691250` | form-indexed open-hand table |
-| `0x00211fb8` | `0x00691280` | form-indexed closed-hand table |
-| `0x00211fbc` | `0x001eff18` | Bremen-march action callback |
-| `0x00211fc0` | `0x00691a5c` | animation left-hand override pointer table |
-| `0x00211fc4` | `0x00000402` | `PLAYER_STATE1_2 | PLAYER_STATE1_400` |
-| `0x00211fcc` | `0x00691278` | Zora guitar pair, mesh 10 in both LODs |
-| `0x00211fd0` | `0x001ef758` | carry upper-action callback |
+| `0x00211bbc` | `0x006269e4` | 23 bottle-material RGBA records, four floats each |
+| `0x00211bc4` | `0x00626b54` | form-indexed bottle hand mesh table |
+| `0x00211bc8` | `0x007751d8` | save context used for button-item validation |
+| `0x00211bcc` | `0x001ff31c` | ExchangeItem action callback |
+| `0x00211bd0` | `0x00626b68` | form material indices used by the bottle constant-color call |
+| `0x00211bd4` | `36.0f` | bottle-out visibility threshold; subtracting `0x00d00000` produces `12.0f` |
+| `0x00211bd8` | `0x0000026b` | first of the three Deku drink animation IDs |
+| `0x00211bdc` | `0x00691348` | form-indexed bottle-content mesh table |
+| `0x00211d9c` | `0x006919bc` | live draw state (`+0x78` LOD, `+0x7c` form, `+0x80` left-hand type) |
+| `0x00211da0` | `0x00691250` | form-indexed open-hand table |
+| `0x00211da8` | `0x00691280` | form-indexed closed-hand table |
+| `0x00211dac` | `0x001efd08` | Bremen-march action callback |
+| `0x00211db0` | `0x00691a5c` | animation left-hand override pointer table |
+| `0x00211db4` | `0x00000402` | `PLAYER_STATE1_2 | PLAYER_STATE1_400` |
+| `0x00211dbc` | `0x00691278` | Zora guitar pair, mesh 10 in both LODs |
+| `0x00211dc0` | `0x001ef548` | carry upper-action callback |
 
 The exact duplicate-LOD mesh tables, in Fierce Deity/Goron/Zora/Deku/Human
 form order, are:
@@ -275,8 +275,8 @@ bottle hand:     6, 8, 8, 6, 0
 bottle contents: 7, 9, 9, 7, 24
 ```
 
-`FUN_00219aa0` at `0x00219aa0..0x00219bf0` filters the selected mesh through
-form whitelists at `0x00626950`. Its Human one-hand sword override reads
+`FUN_00219890` at `0x00219890..0x002199e0` filters the selected mesh through
+form whitelists at `0x00626970`. Its Human one-hand sword override reads
 `0x0068ee50`, which contains duplicate-LOD mesh pairs `12, 14, 16` for
 Kokiri/Razor/Gilded. Fierce Deity is the only additive hand case: selecting
 mesh 8 also enables mesh 1. The other whitelists are Goron `{1,2,8}`, Zora
@@ -293,7 +293,7 @@ In exact branch order, the visibility selector is:
    `Player+0x129bc` bit 16. The flag's exact producer/lifetime is recovered in
    [Live-boomerang producer](#live-boomerang-producer-player0x129bc-bit-16) below.
 3. Convert nominal open to closed above speed `2.0f`, except while swimming,
-   carrying an actor, or running `FUN_001eff18`. Decompilation of that callback
+   carrying an actor, or running `FUN_001efd08`. Decompilation of that callback
    and the N64 Rosetta behavior identify typed `Player_Action_11` (Bremen
    march).
 4. Apply the signed linkb override (`-1` none, `0` closed, `1` open).
@@ -308,7 +308,7 @@ In exact branch order, the visibility selector is:
 
 The bottle-content index is `itemAction - 0x15` through `0x2b`. A primary
 action is retained only when one of the four live B/C button items maps back to
-that action, or the action callback is `FUN_001ff52c`; otherwise the selector
+that action, or the action callback is `FUN_001ff31c`; otherwise the selector
 uses `heldItemAction`, then empty index zero. The save checks honor disabled
 button status except under HUD visibility `0x10`, exactly 2S2H
 `HUD_VISIBILITY_A_B_C`. Bottle content is visible after frame 12 for IDs
@@ -327,13 +327,13 @@ also prove that every selected group exists in its form body.
 
 ### Bottle material constant
 
-The call at `0x00211c90..0x00211cc8` is not a skeletal joint transform. It
-loads one four-float record from `0x006269c4`, selects the form entry from
-`0x00626b48`, and calls `FUN_0020ce94(Player+0x334, material, 0, rgba, 0)`.
-The wrapper at `0x0020ce94` forwards to `FUN_001ff274`; its mode-zero path
-calls `FUN_00223fc8` with all four components. `FUN_00223fc8` writes the
+The call at `0x00211a80..0x00211ab8` is not a skeletal joint transform. It
+loads one four-float record from `0x006269e4`, selects the form entry from
+`0x00626b68`, and calls `FUN_0020cc84(Player+0x334, material, 0, rgba, 0)`.
+The wrapper at `0x0020cc84` forwards to `FUN_001ff064`; its mode-zero path
+calls `FUN_00223db8` with all four components. `FUN_00223db8` writes the
 selected runtime material's constant slot `(constantIndex + 5)`, mirrors the
-float values to clamped RGBA8, and `FUN_001ff274` marks the corresponding
+float values to clamped RGBA8, and `FUN_001ff064` marks the corresponding
 constant-presence bit. This is the MM3D equivalent of the already-identified
 OoT3D `Model_SetMaterialConstantColor` channel.
 
@@ -374,7 +374,7 @@ result. `mm3d_player.c` submits that write through the existing emit-ordered
 ### Deku spin material alpha
 
 The next bounded material stage is in `Player_Draw` itself at
-`0x001f9c9c..0x001f9d18`. It runs only for Deku and always writes material 6,
+`0x001f9a8c..0x001f9b08`. It runs only for Deku and always writes material 6,
 constant 4, through mode 2:
 
 ```c
@@ -388,20 +388,20 @@ if (player->actionFunc == Player_Action_95) {
         alpha = 1.0f;
     }
 }
-FUN_0020ce94(0.0f, 0.0f, 0.0f, alpha, Player + 0x334, 6, 4, 2);
+FUN_0020cc84(0.0f, 0.0f, 0.0f, alpha, Player + 0x334, 6, 4, 2);
 ```
 
 The literal words are `0x48133333`, `0x37b6db6e`, `0x48400000`, and
-`0x47333333` at `0x001f9e64..0x001f9e70`. The call chain is
-`Player_Draw (0x001f9038) -> FUN_0020ce94 (0x0020ce94) -> FUN_001ff274
-(0x001ff274) -> FUN_00223fc8`. Mode 2 in `FUN_001ff274` reads the live
+`0x47333333` at `0x001f9c54..0x001f9c60`. The call chain is
+`Player_Draw (0x001f8e28) -> FUN_0020cc84 (0x0020cc84) -> FUN_001ff064
+(0x001ff064) -> FUN_00223db8`. Mode 2 in `FUN_001ff064` reads the live
 constant, replaces alpha only, then writes it back and marks the constant
 present.
 
 The action and phase inputs have independent N64 Rosetta alignment. The setup
-branch in `FUN_001f0244` at `0x001f02bc..0x001f0318` installs callback
-`0x00200974`, writes `20000.0f` to `Player+0x11e74`, and writes
-`196608.0f` to `Player+0x11e78`. Decompilation of `0x00200974` matches typed
+branch in `FUN_001f0034` at `0x001f00ac..0x001f0108` installs callback
+`0x00200764`, writes `20000.0f` to `Player+0x11e74`, and writes
+`196608.0f` to `Player+0x11e78`. Decompilation of `0x00200764` matches typed
 2S2H `Player_Action_95`: both set state flags 0x20/0x40, run the Deku-spin
 attack cylinder, subtract `800.0f` from the first `unk_B10` value, rotate the
 Player, and step the second value toward zero. Therefore the port reads typed
@@ -428,12 +428,12 @@ This flag was initially described only as a mount/contact transient. That label
 was incomplete: one exact producer belongs to MM3D's two-sided Zora boomerang
 actor:
 
-- actor profile `0x00671c1c` routes init `0x00353d2c`, destroy `0x00353e8c`,
-  update `0x003cc27c`, and draw `0x003cbbe0`; actor params 0/1 select the two
+- actor profile `0x00671c1c` routes init `0x00353cf4`, destroy `0x00353e54`,
+  update `0x003cc3d4`, and draw `0x003cbd38`; actor params 0/1 select the two
   boomerang sides;
-- update `0x003cc27c` and flight action `0x0057c7f4` both OR bit `0x10000`
+- update `0x003cc3d4` and flight action `0x0057c964` both OR bit `0x10000`
   into `Player+0x129bc` while the actor is live;
-- destroy `0x00353e8c` maintains the surviving sibling link, clears
+- destroy `0x00353e54` maintains the surviving sibling link, clears
   `PLAYER_STATE1_ZORA_BOOMERANG_THROWN` when the last actor dies, sets
   `stateFlags3` bit `0x00800000`, and clears private bit `0x10000`.
 
@@ -448,27 +448,27 @@ nut projectile; pointer non-null by itself would fabricate an open-hand state.
 ### Mount-transition open-hand pulse (`Player+0x129bc` bit 16)
 
 Static Ghidra recovery from the retail ARM image now bounds the second producer
-without guessing from the N64 `rideActor` pointer. `FUN_002250f0`
-(`0x002250f0`, 4240 bytes) first calls virtual slot `+0x20` on the object at
+without guessing from the N64 `rideActor` pointer. `FUN_00224ee0`
+(`0x00224ee0`, 4240 bytes) first calls virtual slot `+0x20` on the object at
 `Player+0x334`. A nonzero result takes the mount-attach path: at
-`0x00225310..0x0022531c` it clears bit `0x10000` and writes `1` to the attached
+`0x00225100..0x0022510c` it clears bit `0x10000` and writes `1` to the attached
 object at `+0x1fc`.
 
 Only the zero-result branch can pulse the render flag. At
-`0x0022532c..0x00225380`, retail requires all of:
+`0x0022511c..0x00225170`, retail requires all of:
 
 ```c
 Player + 0x11e4e == 0 &&
 (int32_t)*(uint32_t *)(Player + 0x129d4) > 0x42480000 &&
-FUN_0022de58(40.0f, 0.0f, Player + 0x334) != 0
+FUN_0022dc64(40.0f, 0.0f, Player + 0x334) != 0
 ```
 
 It then copies `skelAnime.endFrame` (`+0x388`) to `skelAnime.curFrame`
 (`+0x37c`) and ORs bit `0x10000`. The constants are literal-pool values
 `0x42480000` and `0x42200000` (40.0f). The former shares 50.0f's IEEE-754
 encoding, but retail reaches it through an integer `ldr`/signed-`cmp`/`ble`
-sequence at `0x0022533c..0x0022534c`, not VFP; it must remain a raw-word
-predicate until the field is typed. `FUN_0022de58` (`0x0022de58`, 184 bytes)
+sequence at `0x0022512c..0x0022513c`, not VFP; it must remain a raw-word
+predicate until the field is typed. `FUN_0022dc64` (`0x0022dc64`, 184 bytes)
 is the retail wrap-aware predicate over the `+0x334` substructure.
 
 This is enough to rule out the old approximation, but not enough to enable a

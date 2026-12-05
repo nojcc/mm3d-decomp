@@ -32,7 +32,7 @@ project recovers names from three kinds of evidence, strongest first.
 - **Live behavior.** Writing a field in the running game and watching the
   result confirms what it is. A name confirmed this way says so in its doc.
 
-A name with none of this evidence stays a placeholder (`FUN_00204640`,
+A name with none of this evidence stays a placeholder (`FUN_00204430`,
 `unk_68`). A wrong name costs more than a missing one.
 
 ---
@@ -44,8 +44,9 @@ dumped and decrypted USA copy, extract `.code` with `tools/extract_code.py`,
 import it into Ghidra at base `0x00100000`, then decompile by address with
 `tools/DumpDecomp.py`.
 
-Disassemble the 1.0 layout (see [README → Build](./README.md#build)). Addresses
-from the 1.1 dump do not line up.
+Disassemble the unpatched USA 1.1 executable (see [README → Build](./README.md#build)).
+Addresses from 1.0, or from Project Restoration's 1.0-layout output, do not line up; convert
+them with `python3 tools/version_map.py <address>`.
 
 ---
 
@@ -55,11 +56,11 @@ You will use these paths often:
 
 | Path | What it is |
 |---|---|
-| `include/z3D.h` | structures, globals and constants of the 1.0 layout, with offsets in `/* 0x.. */` comments |
+| `include/z3D.h` | structures, globals and constants of USA 1.1, with offsets in `/* 0x.. */` comments |
 | `symbols/functions.csv` | named functions, `vaddr,name`, sorted by address |
 | `docs/<subsystem>.md` | findings per subsystem, with the evidence for each name |
 | `docs/formats/` | RomFS file formats |
-| `docs/code_layout.md` | how the 12054 functions map onto the 104 source files |
+| `docs/code_layout.md` | how the functions of the 1.0 image map onto the 104 source files (to be regenerated for 1.1) |
 | `docs/re-frontier.md` | the ordered list of RE steps, with status, evidence and gaps |
 | `tools/` | extraction, Ghidra scripts and attribution |
 | `build/decomp/` | raw decompiler output, regenerated locally (gitignored) |
@@ -80,7 +81,7 @@ Good first targets:
 ### Step 1. Decompile it
 
 ```bash
-MM3D_DECOMP_OUT=$PWD/build/decomp DECOMP_TARGETS=0x0022a6d8 \
+MM3D_DECOMP_OUT=$PWD/build/decomp DECOMP_TARGETS=0x0022a4c8 \
   analyzeHeadless build/ghidra-mm3d mm3d -process -noanalysis \
     -scriptPath tools -postScript DumpDecomp.py
 ```
