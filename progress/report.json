@@ -1,13 +1,13 @@
 {
   "measures": {
-    "fuzzy_match_percent": 0.23668283,
-    "total_code": "5315130",
-    "matched_code": "12124",
-    "matched_code_percent": 0.22810355,
+    "fuzzy_match_percent": 0.23672834,
+    "total_code": "5315122",
+    "matched_code": "12224",
+    "matched_code_percent": 0.22998531,
     "matched_data_percent": 100.0,
-    "total_functions": 16696,
-    "matched_functions": 150,
-    "matched_functions_percent": 0.8984188,
+    "total_functions": 16697,
+    "matched_functions": 151,
+    "matched_functions_percent": 0.9043541,
     "complete_data_percent": 100.0,
     "total_units": 127
   },
@@ -945,10 +945,14 @@
     {
       "name": "src/game/z_bg_collect",
       "measures": {
-        "fuzzy_match_percent": 97.6,
+        "fuzzy_match_percent": 100.0,
         "total_code": "100",
+        "matched_code": "100",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -968,7 +972,7 @@
         {
           "name": "i.DynaPolyActor_AttachCarriedActor",
           "size": "100",
-          "fuzzy_match_percent": 97.6,
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
@@ -976,7 +980,7 @@
         {
           "name": "DynaPolyActor_AttachCarriedActor",
           "size": "100",
-          "fuzzy_match_percent": 97.6,
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
@@ -25223,9 +25227,9 @@
     {
       "name": "asm/text_1f0000",
       "measures": {
-        "total_code": "64628",
+        "total_code": "64620",
         "matched_data_percent": 100.0,
-        "total_functions": 146,
+        "total_functions": 147,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -25256,52 +25260,58 @@
           "address": "0"
         },
         {
-          "name": "DynaPolyActor_SetSwitchPressed",
+          "name": "DynaPolyActor_SetHeavySwitchPressed",
           "size": "16",
           "metadata": {},
           "address": "16"
         },
         {
-          "name": "DynaPoly_IsBgIdBgActor",
+          "name": "DynaPolyActor_SetSwitchPressed",
           "size": "16",
           "metadata": {},
           "address": "32"
         },
         {
+          "name": "DynaPoly_IsBgIdBgActor",
+          "size": "16",
+          "metadata": {},
+          "address": "48"
+        },
+        {
           "name": "FUN_001f0034",
           "size": "448",
           "metadata": {},
-          "address": "48"
+          "address": "64"
         },
         {
           "name": "FUN_001f01f4",
           "size": "300",
           "metadata": {},
-          "address": "496"
+          "address": "512"
         },
         {
           "name": "FUN_001f0320",
           "size": "84",
           "metadata": {},
-          "address": "796"
+          "address": "812"
         },
         {
           "name": "FUN_001f0384",
           "size": "448",
           "metadata": {},
-          "address": "896"
+          "address": "912"
         },
         {
           "name": "FUN_001f0548",
           "size": "280",
           "metadata": {},
-          "address": "1344"
+          "address": "1360"
         },
         {
           "name": "FUN_001f068c",
-          "size": "172",
+          "size": "148",
           "metadata": {},
-          "address": "1636"
+          "address": "1652"
         },
         {
           "name": "FUN_001f0738",
@@ -105205,14 +105215,14 @@
       "id": "game",
       "name": "Game",
       "measures": {
-        "fuzzy_match_percent": 0.23806766,
-        "total_code": "5284212",
-        "matched_code": "12124",
-        "matched_code_percent": 0.22943819,
+        "fuzzy_match_percent": 0.23811345,
+        "total_code": "5284204",
+        "matched_code": "12224",
+        "matched_code_percent": 0.23133096,
         "matched_data_percent": 100.0,
-        "total_functions": 16390,
-        "matched_functions": 150,
-        "matched_functions_percent": 0.9151922,
+        "total_functions": 16391,
+        "matched_functions": 151,
+        "matched_functions_percent": 0.9212373,
         "complete_data_percent": 100.0,
         "total_units": 106
       }
