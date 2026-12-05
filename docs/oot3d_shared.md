@@ -119,3 +119,22 @@ runtime's `__aeabi_memclr` (`0x16E4E0`), which armcc calls for `memset(p, 0, n)`
 Not yet matched from `z_lib.c`: the step and approach functions (`Math_StepToS`,
 `Math_SmoothStepToF`, ...), which MM3D has in different forms (the N64 game's frame-rate
 divisor, for one, is not there).
+
+## From the N64 game's sys_math3d.c
+
+These compile unchanged from zeldaret/mm's `src/code/sys_math3d.c` (`src/game/sys_math3d.cpp`):
+
+| Function | MM3D 1.1 | Function | MM3D 1.1 |
+|---|---|---|---|
+| `Math3D_LineSplitRatio` | `0x1D89A8` | `Math3D_Vec3fMagnitude` | `0x224D78` |
+| `Math3D_CirSquareVsTriSquareZX` | `0x1B2D90` | `Math3D_Vec3fDistSq` | `0x1CF034` |
+| `Math3D_Dist1DSq` | `0x4A7AB8` | `Math3D_Vec3f_Cross` | `0x4A7AC4` |
+| `Math3D_Dist1D` | `0x3B0A78` | `Math3D_PointRelativeToCubeFaces` | `0x512808` |
+| `Math3D_Dist2DSq` | `0x435BFC` | `Math3D_PlaneF` | `0x32D754` |
+| `Math3D_Dist2D` | `0x2EA84C` | `Math3D_TriVsTriIntersect` | `0x502CB8` (648 bytes) |
+| `Math3D_Vec3fMagnitudeSq` | `0x464A20` | | |
+
+`Math3D_PointOnDirectedLine` and `Math3D_Plane` are `static` in the file: MM3D inlines them and
+has no copy of its own (`Math3D_PointOnDirectedLine`'s body is `Math_Vec3f_SumScaled`, `0x20CB54`,
+which is already matched from `z_lib.c`). `Math3D_TriVsTriIntersect` names its callee
+`Math3D_TriLineIntersect` (`0x1D3F5C`, not decompiled).
