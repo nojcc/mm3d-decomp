@@ -50,7 +50,7 @@ capacity of the item's upgrade: the bow's is the quiver (`UPGRADE_QUIVER` 0), bo
 bombchus' the bomb bag (1), sticks' 6 and nuts' 7. The capacity is
 `gUpgradeCapacities[upgrade][(SaveData.upgrades & gUpgradeMasks[upgrade]) >> gUpgradeShifts[upgrade]]`.
 Beans (item 0xA) are not clamped and the powder keg (0xC) is kept at 0 or 1. The ice and light
-arrows (3, 4) count the bow's; the item ids are `ITEM_*` in z3D.h (z3d-mods hudfull1: the keg's 1,
+arrows (3, 4) count the bow's; the item ids are `ITEM_*` in z3Ditem.h (z3d-mods hudfull1: the keg's 1,
 30 ice arrows full in a 30 quiver, 5 light arrows, 20 beans, each on Y).
 
 | Upgrade | Mask | Shift | Capacities (u16, levels 0 to 3) |

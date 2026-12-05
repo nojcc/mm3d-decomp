@@ -5,7 +5,7 @@
  * Actor_WorldDistXZToPoint, Actor_ApplyDamage, Actor_IsFacingPlayer, Actor_WorldYawTowardPoint,
  * ActorShape_Init, ActorShadow_DrawWhiteCircle, ActorShadow_DrawHorse, Actor_ProcessInitChain;
  * Actor_IsFacingAndNearPlayer's yDistToPlayer is MM's playerHeightRel. The Actor fields they read are
- * MM3D's (include/z3D.h). From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
+ * MM3D's (include/z3Dactor.h). From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/code/z_actor.c:
  * Actor_WorldPitchTowardPoint and the Flags_* functions; Flags_UnsetTreasure has no N64 counterpart and
  * is written like Flags_UnsetClear. */

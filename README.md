@@ -31,7 +31,7 @@ the game. There is no port and no game data in this repository.
 | Piece | On the cartridge | In scope | State today |
 |---|---|---|---|
 | Main executable | ExeFS `.code`, about 5.9 MB loaded at `0x00100000` | yes | every function's address and size in [`config/us/functions.csv`](./config/us/functions.csv), names in `symbols/functions.csv`, progress on the [site](https://nojcc.github.io/mm3d-decomp/) |
-| Structures and globals | inside `.code` | yes | `include/z3D.h` |
+| Structures and globals | inside `.code` | yes | `include/z3D*.h` |
 | Asset formats | RomFS (`.gar`, `.gar.lzs`, `.zsi`, `.cmb`, `.csab`, `.gzf`) | yes, as formats | `docs/formats/` |
 | System modules and SDK | firmware, `nn::` libraries | no | not studied |
 
@@ -85,7 +85,7 @@ Related work this project draws on (licences and how each is used are in
 ```
 .
 ├── src/game/                 the matched C, one .cpp per original source file
-├── include/                  z3D.h (structures), functions.h, variables.h, types.h
+├── include/                  z3D*.h (structures, by subsystem), functions.h, variables.h, types.h
 ├── symbols/                  names: functions.csv and data.csv (vaddr,name)
 ├── config/                   versions, the md5, us/functions.csv (every function's address and size)
 ├── progress/report.json      the progress report (objdiff)

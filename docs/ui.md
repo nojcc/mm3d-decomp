@@ -256,7 +256,7 @@ What the notebook shows is `rom:/layout/schedule/schedule.scd`, read by `Schedul
 (0x5B4E24, from the screen's init 0x5A9D94) into `gScheduleData` (0x72F060, returned by
 0x18EFD0), and the save's state of each event, step and person. The file: "scd", version 1,
 then the counts of events (64), steps (122) and people (28), then the three tables
-(`ScheduleEvent`, `ScheduleStep`, `SchedulePerson` in include/z3D.h). `ScheduleData_Link`
+(`ScheduleEvent`, `ScheduleStep`, `SchedulePerson` in include/z3Dschedule.h). `ScheduleData_Link`
 (0x14FCD4) then notes for each step the events (index + 1) and the people (whose entry for it
 has part 1) it belongs to.
 
@@ -272,7 +272,7 @@ has part 1) it belongs to.
 - A person: the code, name and description messages, and eight entries (step, part; 0xFF ends):
   a step in two parts is two bars, the pendant's on days 1 and 2.
 
-The state lives in `SaveData` (include/z3D.h), set through `ScheduleData_Event` (0x1C0FB0:
+The state lives in `SaveData` (include/z3Dsave.h), set through `ScheduleData_Event` (0x1C0FB0:
 data, kind, operation, step), which for kind 0 runs operation 0 `ScheduleData_StepKnown`
 (0x1CA5C0), 1 `ScheduleData_StepHeard` (0x1C0EA0) and 3 `ScheduleData_StepDone` (0x1CA7BC);
 `ScheduleData_StepFailed` (0x1C0CC8) and the cycle's reset (0x1C0BBC) are called directly.

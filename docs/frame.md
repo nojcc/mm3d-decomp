@@ -20,7 +20,7 @@ installed base mod, loaded at 0x100000). The engine's shape is OoT3D's (decomp/o
 - `Graph_RunBoundCmdlist` takes a pair at the frame end's `this` + 0xAC: an index and two list
   ids. It binds the indexed one (`nngxBindCmdlist` 0x1369F4), runs it, flips the index and binds
   the other: the command lists are double-buffered, as in OoT3D.
-- The command-list object is OoT3D's (`GxCmdlist`, `GxRequest` in include/z3D.h; nngxBindCmdlist
+- The command-list object is OoT3D's (`GxCmdlist`, `GxRequest` in include/z3Dgfx.h; nngxBindCmdlist
   allocates 0x44 bytes for one); the bound one is `gNngxState.boundCmdlist` (0x7B2700 + 0x9C,
   read by nngxRunCmdlist and written by nngxBindCmdlist).
 
@@ -117,7 +117,7 @@ cutscene, 2026-11-18), per tick:
 ## Material animations
 
 - Texture scroll and the other material animations (CMAB files) play through `AnimPlayer`s (0xA4
-  bytes, vtable 0x63BF20, include/z3D.h). The scene's are stepped in the update, not the draw as
+  bytes, vtable 0x63BF20, include/z3Dactor.h). The scene's are stepped in the update, not the draw as
   in OoT3D: `Play_Update` calls `Scene_UpdateRoomAnims` (0x171C44, from 0x15FAF4), which for the
   current room (`PlayState` +0xC260) and the previous one (+0xC2C4), while each is loaded (+7) and
   bit 0 of `PlayState` +0xAAC is clear, runs `AnimPlayerList_Update` (0x194B4C) on the room's

@@ -1,0 +1,96 @@
+// The play state, transitions and fades (docs/frame.md).
+#ifndef MM3D_Z3DPLAY_H
+#define MM3D_Z3DPLAY_H
+
+#include "types.h"
+#include "z3Dsave.h"
+#include "z3Dcutscene.h"
+#include "z3Dactor.h"
+#include "z3Dcamera.h"
+
+// An entrance is scene << 9 | spawn << 4 | layer; a statue's entrance has layer 0.
+#define ENTRANCE_LAYER_MASK 0xF
+
+// A screen fill faded in or out (docs/frame.md "Fades"), OoT3D's layout.
+typedef struct {
+    /* 0x0 */ uint8_t type;
+    /* 0x1 */ uint8_t isDone;
+    /* 0x2 */ uint8_t direction;
+    /* 0x3 */ char unk_3;
+    /* 0x4 */ uint8_t a; // the fill's colour, alpha first; TransitionFade_Draw skips a fill with alpha 0
+    /* 0x5 */ uint8_t b;
+    /* 0x6 */ uint8_t g;
+    /* 0x7 */ uint8_t r;
+    /* 0x8 */ uint16_t timer;
+    /* 0xA */ char unk_A[0x2];
+} TransitionFade; // size = 0xC
+
+// The scene transition (docs/frame.md "Fades"): its instance, a TransitionFade while `draw` is
+// TransitionFade_Draw.
+typedef struct {
+    /* 0x000 */ union {
+        TransitionFade fade;
+        char data[0x234];
+    } instanceData;
+    /* 0x234 */ void* draw; // void (*)(void* instance)
+} TransitionContext;        // size = 0x238 (at least)
+
+typedef struct PlayState {
+    /* 0x0000 */ char unk_0000[0x30];
+    /* 0x0030 */ uint32_t buttonsHeld;    // pad bits; bit 12 passes through from the pad
+    /* 0x0034 */ uint32_t buttonsPressed; // pressed this frame; bit 3 is Start
+    /* 0x0038 */ char unk_0038[0x54];
+    /* 0x008C */ uint32_t buttonsPressed2; // the notebook's list reads it ORed with buttonsPressed (docs/ui.md)
+    /* 0x0090 */ char unk_0090[0xA8];
+    /* 0x0138 */ uint32_t frames; // the game state's ticks (counted by 0x106740), from 0 again in a new scene
+    /* 0x013C */ char unk_013C[0xC];
+    /* 0x0148 */ int16_t sceneNum;
+    /* 0x014A */ char unk_014A[0xAE];
+    /* 0x01F8 */ View view; // the eye is where the frame is drawn from (docs/actors.md)
+    /* 0x0244 */ char unk_0244[0x1C4];
+    /* 0x0408 */ Camera mainCamera;
+    /* 0x05A0 */ char unk_05A0[0x4C8];
+    /* 0x0A68 */ Camera* cameraPtrs[CAMERA_COUNT]; // the main camera first
+    /* 0x0A78 */ int16_t activeCamera;             // the index of the camera the view follows
+    /* 0x0A7A */ char unk_0A7A[0x1636];
+    /* 0x20B0 */ ActorContext actorCtx;
+    /* 0x2320 */ char unk_2320[0x108];
+    /* 0x2428 */ CutsceneContext csCtx;
+    /* 0x2690 */ char unk_2690[0x155C];
+    /* 0x3BEC */ SaveWriter saveWriter; // a statue's save (docs/save.md)
+    /* 0x3C00 */ char unk_3C00[0x4420];
+    /* 0x8020 */ char msgCtx[0x62A];
+    /* 0x864A */ uint16_t aButtonDoAction; // DO_ACTION_*: the A button's word (docs/hud.md)
+    /* 0x864C */ char unk_864C[0x26];
+    /* 0x8672 */ int16_t aButtonAlpha; // PlayActionIcon_Update fades the A button toward it; not run
+    /* 0x8674 */ char unk_8674[0x3BEC];
+    /* 0xC260 */ int8_t roomNum; // the room in play
+    /* 0xC261 */ char unk_C261[0x2C8];
+    /* 0xC529 */ int8_t transitionTrigger; // 20 requests a scene transition
+    /* 0xC52A */ char unk_C52A[0x4];
+    /* 0xC52E */ int16_t nextEntrance;
+    /* 0xC530 */ char unk_C530[0x32A];
+    /* 0xC85A */ uint8_t transitionMode; // Play_Draw draws transitionCtx in 3 and 0xB
+    /* 0xC85B */ char unk_C85B[0x5];
+    /* 0xC860 */ TransitionContext transitionCtx;
+    /* 0xCA98 */ char unk_CA98[0x14];
+    /* 0xCAAC */ TransitionFade transitionFadeFlash; // drawn by TransitionFade_Draw after the transition
+} PlayState;
+
+// Play_Main's call of Play_Draw (docs/frame.md), from the function's start.
+#define PLAY_MAIN_DRAW_CALL 0x160
+// Graph_DrawFrame's call of the frame end (Graph_FrameEnd, docs/frame.md), from its start.
+#define GRAPH_DRAW_FRAME_END_CALL 0xA04
+// Target_Draw's turn of the arrow (docs/actors.md "The target arrow"), from its start: the angle
+// moved to s0, then made a float.
+#define TARGET_DRAW_ARROW_TURN_MOVE 0x814
+#define TARGET_DRAW_ARROW_TURN_CONVERT 0x820
+// The arrow's turn each tick, in binary angles.
+#define TARGET_ARROW_TURN_STEP 3000
+
+// Pictograph_IsOn's word: 1 while the pictograph box's view is up.
+extern int16_t gPictographOn; // 0x0068D302
+
+extern PlayState* gPlayState; // 0x00667890
+
+#endif

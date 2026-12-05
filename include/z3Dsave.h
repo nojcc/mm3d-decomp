@@ -1,0 +1,156 @@
+// The save data, CommonData and the save writer (docs/save.md).
+#ifndef MM3D_Z3DSAVE_H
+#define MM3D_Z3DSAVE_H
+
+#include "types.h"
+
+#define SCENES_VISIBLE_WORDS 7
+
+typedef struct EquipmentData {
+    /* 0x00 */ uint8_t buttonItems[4][5]; // item on each button; row 0 is Link's in human form
+    /* 0x14 */ uint8_t buttonSlots[4][5]; // the inventory slot each item came from
+    /* 0x28 */ uint16_t swordShield;
+} EquipmentData; // size = 0x2A
+
+// SaveData.scheduleEvents: an event's state in the notebook (docs/ui.md "The notebook's data").
+typedef struct ScheduleEventState {
+    /* 0x00 */ uint8_t unk_00; // cleared by the cycle's reset
+    /* 0x01 */ char unk_01[0x1];
+    /* 0x02 */ uint16_t flags; // SCHEDULE_EVENT_*
+    /* 0x04 */ char unk_04[0x8];
+} ScheduleEventState; // size = 0xC
+
+// The notebook's alarm: play rings it on its day once the clock reaches its time.
+typedef struct ScheduleAlarm {
+    /* 0x0 */ uint8_t person; // SCHEDULE_ALARM_NONE when unset
+    /* 0x1 */ uint8_t day;    // 1 to 3, as SaveData.day
+    /* 0x2 */ uint16_t time;  // as SaveData.time, on the hour
+} ScheduleAlarm;              // size = 0x4
+
+typedef struct SaveData {
+    /* 0x0000 */ char unk_0000[0x4];
+    /* 0x0004 */ uint8_t isNight;
+    /* 0x0005 */ char unk_0005[0x7];
+    /* 0x000C */ int32_t day;
+    /* 0x0010 */ int32_t totalDay;
+    /* 0x0014 */ char unk_0014[0x4];
+    /* 0x0018 */ uint16_t time; // 0x4000 is 6:00, 0xC000 is 18:00
+    /* 0x001A */ char unk_001A[0x4];
+    /* 0x001E */ uint8_t playerForm; // PLAYER_FORM_*
+    /* 0x001F */ char unk_001F[0x113];
+    /* 0x0132 */ uint16_t healthCapacity; // 0x10 a heart
+    /* 0x0134 */ uint16_t health;
+    /* 0x0136 */ char unk_0136[0x1];
+    /* 0x0137 */ uint8_t magic; // 0x30 fills the single meter
+    /* 0x0138 */ uint16_t rupees;
+    /* 0x013A */ char unk_013A[0x4];
+    /* 0x013E */ uint8_t magicAcquired;       // the meter is drawn
+    /* 0x013F */ uint8_t doubleMagicAcquired; // the meter is twice as long
+    /* 0x0140 */ char unk_0140[0xA];
+    /* 0x014A */ EquipmentData equipment;
+    /* 0x0174 */ uint8_t items[24]; // by slot; the mask slots follow
+    /* 0x018C */ uint8_t masks[24];
+    /* 0x01A4 */ char unk_01A4[0xC];
+    /* 0x01B0 */ uint8_t ammo[11]; // by item id (docs/hud.md)
+    /* 0x01BB */ char unk_01BB[0x31];
+    /* 0x01EC */ uint32_t upgrades;   // UPGRADE_WALLET_*
+    /* 0x01F0 */ uint32_t questItems; // QUEST_*; bit 18: the Bombers' Notebook
+    /* 0x01F4 */ uint8_t dungeonItems[10];
+    /* 0x01FE */ int8_t dungeonKeys[9]; // by DUNGEON_INDEX_*; -1 none yet
+    /* 0x0207 */ char unk_0207[0xFE1];
+    /* 0x11E8 */ uint32_t scenesVisible[SCENES_VISIBLE_WORDS]; // a scene's map in play and on the Map screen: bit
+                                                               // sceneNum % 32 of word sceneNum / 32 (Tingle's maps)
+    /* 0x1204 */ char unk_1204[0x44];
+    /* 0x1248 */ uint8_t weekEventReg[100]; // flag n is byte n / 8, bit n % 8
+    /* 0x12AC */ char unk_12AC[0x238];
+    /* 0x14E4 */ ScheduleEventState scheduleEvents[64]; // by ScheduleEvent
+    /* 0x17E4 */ char unk_17E4[0xC0];
+    /* 0x18A4 */ uint16_t scheduleSteps[122]; // by ScheduleStep: SCHEDULE_STEP_*
+    /* 0x1998 */ char unk_1998[0x2C];
+    /* 0x19C4 */ uint16_t schedulePeople[28]; // by SchedulePerson: SCHEDULE_PERSON_*
+    /* 0x19FC */ char unk_19FC[0x28];
+    /* 0x1A24 */ ScheduleAlarm scheduleAlarm;
+    /* 0x1A28 */ uint8_t itemGrid[20]; // the Items screen's cells, five to a row: an inventory slot
+    /* 0x1A3C */ uint8_t maskGrid[24]; // the Masks screen's cells, six to a row
+    /* 0x1A54 */ char unk_1A54[0x34];
+} SaveData; // size = 0x1A88
+
+// The final hours: from midnight of the last day, SaveData.day, until the moon falls at dawn.
+#define FINAL_DAY 3
+#define CLOCK_TIME_DAWN 0x4000
+
+// SaveData.questItems: the songs, in the song table's order from the Sonata of Awakening; the
+// Song of Time is the seventh. The Goron Lullaby's intro has its own bit.
+#define QUEST_SONG_FIRST 6
+#define QUEST_SONG_COUNT 12
+#define QUEST_SONG_LULLABY_INTRO 24
+#define QUEST_BOMBERS_NOTEBOOK 18
+#define WEEK_EVENT_REGION_MAPS 0x23 // weekEventReg byte: bit n owns region n's map, the Map screen's loupe (docs/ui.md)
+#define REGION_MAP_COUNT 6
+
+// Where and how the player comes back into a scene (docs/save.md, "Respawn").
+typedef struct RespawnData {
+    /* 0x00 */ float pos[3];
+    /* 0x0C */ int16_t yaw;
+    /* 0x0E */ int16_t playerParams; // 0x0DFF at South Clock Town's owl statue
+    /* 0x10 */ uint16_t entrance;
+    /* 0x12 */ uint8_t room; // the room the scene loads first
+    /* 0x13 */ char unk_13[0xD];
+} RespawnData; // size = 0x20
+
+#define RESPAWN_COUNT 8
+
+// The camera options' choices, in the order the Options screen steps through them.
+#define CAMERA_INVERT_NONE 0
+#define CAMERA_INVERT_Y 1
+#define CAMERA_INVERT_X 2
+#define CAMERA_INVERT_BOTH 3
+#define VOLUME_LOWER 0
+#define VOLUME_NORMAL 1
+#define VOLUME_HIGHER 2
+
+typedef struct CommonData {
+    /* 0x00000 */ char unk_00000[0x8]; // start and scene
+    /* 0x00008 */ SaveData save;
+    /* 0x01A90 */ char unk_01A90[0x1A88];
+    /* 0x03518 */ uint32_t entrance;       // the scene's entrance in play; on load, where the file starts
+    /* 0x0351C */ uint16_t statueEntrance; // where a statue save loads (docs/save.md)
+    /* 0x0351E */ uint8_t statueSave;      // the file was saved at a statue: its load resumes the cycle
+    /* 0x0351F */ uint8_t targetHold;      // the L-Targeting option: 1 Hold, 0 Switch (docs/ui.md "Options")
+    /* 0x03520 */ uint8_t motionOff;       // the Motion Controls option: 0 is on (docs/motion.md)
+    /* 0x03521 */ uint8_t circlePadPro;    // the Circle Pad Pro option: 1 Use; 0 also turns the free camera off
+    /* 0x03522 */ char unk_03522[0x2];
+    /* 0x03524 */ uint8_t firstPersonInvert; // the First-Person Camera option: CAMERA_INVERT_*
+    /* 0x03525 */ char unk_03525[0x7];
+    /* 0x0352C */ uint8_t swimInvert;       // the Swimming Controls option: 1 inverts up and down
+    /* 0x0352D */ uint8_t freeCameraInvert; // the Free Camera option: CAMERA_INVERT_*
+    /* 0x0352E */ uint8_t volume;           // the Adjust Volume option: VOLUME_*, applied by Audio_SetVolumeSetting
+    /* 0x0352F */ char unk_0352F[0x100ED];
+    /* 0x1361C */ int32_t setup; // 1 on the title screen, 0 in play
+    /* 0x13620 */ char unk_13620[0x4];
+    /* 0x13624 */ int32_t respawnFlag; // n > 0: the next scene load starts from respawn[n - 1], then it is 0
+    /* 0x13628 */ RespawnData respawn[RESPAWN_COUNT];
+    /* 0x13728 */ char unk_13728[0x18];
+    /* 0x13740 */ uint8_t buttonStatus[9]; // by EQUIP_BUTTON_*: BUTTON_ENABLED or BUTTON_DISABLED, set every frame
+    /* 0x13749 */ char unk_13749[0x1];
+    /* 0x1374A */ uint16_t nextHudVisibility; // set for a frame when the HUD is asked to change
+    /* 0x1374C */ uint16_t hudVisibility;     // HUD_VISIBILITY_*
+    /* 0x1374E */ uint16_t hudVisibilityTimer;
+} CommonData;
+
+// Writes a built file to save<n>.bin as a job; SaveFile_UpdateWrite frees the job once done.
+typedef struct SaveWriter {
+    /* 0x00 */ void* job;
+    /* 0x04 */ char unk_04[0x4];
+    /* 0x08 */ void* buffer; // the file's 0x13618 bytes
+    /* 0x0C */ char unk_0C[0x4];
+    /* 0x10 */ int16_t state; // SAVE_WRITER_*
+    /* 0x12 */ char unk_12[0x2];
+} SaveWriter; // size = 0x14
+
+#define SAVE_WRITER_IDLE 0
+#define SAVE_WRITER_WRITING 2
+
+extern CommonData gCommonData; // 0x007751D8
+
+#endif
