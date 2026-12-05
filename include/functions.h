@@ -33,6 +33,13 @@ void ActorShadow_DrawWhiteCircle(struct Actor* actor, struct Lights* lights, str
 void ActorShadow_DrawHorse(struct Actor* actor, struct Lights* lights, struct PlayState* play);
 void Actor_ProcessInitChain(struct Actor* actor, InitChainEntry* chain);
 
+// sys_math3d.cpp
+f32 Math3D_Vec3fMagnitude(Vec3f* vec);
+s32 Math3D_CosOut(Vec3f* a, Vec3f* b, f32* dst);
+
+// sys_math_atan.cpp
+s16 Math_Atan2S(f32 y, f32 x);
+
 // z_collision_check.cpp
 void CollisionCheck_SetInfo(CollisionCheckInfo* info, DamageTable* damageTable, CollisionCheckInfoInit* init);
 void CollisionCheck_SetInfo2(CollisionCheckInfo* info, DamageTable* damageTable, CollisionCheckInfoInit2* init);
@@ -73,9 +80,10 @@ void Color_RGB8_Lerp(Color_RGB8* from, Color_RGB8* to, f32 lerp, Color_RGB8* dst
 void* Lib_MemSet(void* buffer, s32 value, size_t size);
 
 // not decompiled yet
-s16 Math_Atan2S(f32 a, f32 b);     // 0x1BEEE0
-f32 Rand_ZeroOne(void);            // 0x20A6E8
-f32 Rand_CenteredFloat(f32 scale); // 0x22CDE0
+s16 Math_Atan2S_XY(f32 x, f32 y);      // 0x1BEEE0, runs on into Math_Atan2S
+VecSph OLib_Vec3fToVecSph(Vec3f* vec); // 0x1C84DC
+f32 Rand_ZeroOne(void);                // 0x20A6E8
+f32 Rand_CenteredFloat(f32 scale);     // 0x22CDE0
 
 // The C library. armcc compiles memset(p, 0, n) to a call of __aeabi_memclr (0x16E4E0) and
 // __sqrtf to one VSQRT (and __fabsf to one VABS); sqrtf, fabsf and bzero are the N64 game's names for them.

@@ -25,6 +25,24 @@ void Math3D_LineSplitRatio(Vec3f* v0, Vec3f* v1, f32 ratio, Vec3f* ret) {
     Math3D_PointOnDirectedLine(v0, &diff, ratio, ret);
 }
 
+f32 Math3D_Cos(Vec3f* a, Vec3f* b) {
+    f32 ret;
+
+    Math3D_CosOut(a, b, &ret);
+    return ret;
+}
+
+s32 Math3D_CosOut(Vec3f* a, Vec3f* b, f32* dst) {
+    f32 magProduct = Math3D_Vec3fMagnitude(a) * Math3D_Vec3fMagnitude(b);
+
+    if (IS_ZERO(magProduct)) {
+        *dst = 0.0f;
+        return true;
+    }
+    *dst = ((a->x * b->x) + (a->y * b->y) + (a->z * b->z)) / magProduct;
+    return false;
+}
+
 s32 Math3D_CirSquareVsTriSquareZX(Vec3f* v0, Vec3f* v1, Vec3f* v2, f32 centerZ, f32 centerX, f32 radius) {
     f32 min;
     f32 max;
@@ -105,6 +123,62 @@ void Math3D_Vec3f_Cross(Vec3f* a, Vec3f* b, Vec3f* ret) {
     ret->z = (a->x * b->y) - (a->y * b->x);
 }
 
+s32 Math3D_LineSegMakePerpLineSeg(Vec3f* lineAPointA, Vec3f* lineAPointB, Vec3f* lineBPointA, Vec3f* lineBPointB,
+                                  Vec3f* lineAClosestToB, Vec3f* lineBClosestToA) {
+    f32 magSq;
+    f32 scaleB;
+    f32 lineAx = lineAPointB->x - lineAPointA->x;
+    f32 lineAy = lineAPointB->y - lineAPointA->y;
+    f32 lineAz = lineAPointB->z - lineAPointA->z;
+    f32 lineBx = lineBPointB->x - lineBPointA->x;
+    f32 lineBy = lineBPointB->y - lineBPointA->y;
+    f32 lineBz = lineBPointB->z - lineBPointA->z;
+    f32 compAAlongB;
+    f32 compBAAlongB;
+    Vec3f lineAPerpB;
+    Vec3f lineBAPerpB;
+    f32 tA;
+    f32 tB;
+
+    magSq = SQ(lineBx) + SQ(lineBy) + SQ(lineBz);
+    if (IS_ZERO(magSq)) {
+        return false;
+    }
+
+    scaleB = 1.0f / magSq;
+
+    compAAlongB = ((lineAx * lineBx) + (lineAy * lineBy) + (lineAz * lineBz)) * scaleB;
+
+    compBAAlongB = ((lineBx * (lineAPointA->x - lineBPointA->x)) + (lineBy * (lineAPointA->y - lineBPointA->y)) +
+                    (lineBz * (lineAPointA->z - lineBPointA->z))) *
+                   scaleB;
+
+    lineAPerpB.x = lineAx - (lineBx * compAAlongB);
+    lineAPerpB.y = lineAy - (lineBy * compAAlongB);
+    lineAPerpB.z = lineAz - (lineBz * compAAlongB);
+
+    magSq = SQXYZ(lineAPerpB);
+    if (IS_ZERO(magSq)) {
+        return false;
+    }
+
+    lineBAPerpB.x = (lineAPointA->x - lineBPointA->x) - (lineBx * compBAAlongB);
+    lineBAPerpB.y = (lineAPointA->y - lineBPointA->y) - (lineBy * compBAAlongB);
+    lineBAPerpB.z = (lineAPointA->z - lineBPointA->z) - (lineBz * compBAAlongB);
+
+    tA = -DOTXYZ(lineAPerpB, lineBAPerpB) / magSq;
+    lineAClosestToB->x = (lineAx * tA) + lineAPointA->x;
+    lineAClosestToB->y = (lineAy * tA) + lineAPointA->y;
+    lineAClosestToB->z = (lineAz * tA) + lineAPointA->z;
+
+    tB = (compAAlongB * tA) + compBAAlongB;
+    lineBClosestToA->x = (lineBx * tB) + lineBPointA->x;
+    lineBClosestToA->y = (lineBy * tB) + lineBPointA->y;
+    lineBClosestToA->z = (lineBz * tB) + lineBPointA->z;
+
+    return true;
+}
+
 f32 Math3D_LineClosestToPoint(InfiniteLine* line, Vec3f* pos, Vec3f* closestPoint) {
     f32 dirMagnitudeSq = Math3D_Vec3fMagnitudeSq(&line->dir);
     f32 t;
@@ -150,6 +224,122 @@ s32 Math3D_PointRelativeToCubeFaces(Vec3f* point, Vec3f* min, Vec3f* max) {
 
 f32 Math3D_PlaneF(f32 nx, f32 ny, f32 nz, f32 originDist, Vec3f* pointOnPlane) {
     return (nx * pointOnPlane->x) + (ny * pointOnPlane->y) + (nz * pointOnPlane->z) + originDist;
+}
+
+f32 Math3D_DistPlaneToPos(f32 nx, f32 ny, f32 nz, f32 originDist, Vec3f* p) {
+    f32 normMagnitude = sqrtf(SQ(nx) + SQ(ny) + SQ(nz));
+
+    if (IS_ZERO(normMagnitude)) {
+        return 0.0f;
+    }
+    return Math3D_PlaneF(nx, ny, nz, originDist, p) / normMagnitude;
+}
+
+s32 Math3D_PointDistSqToLine2DImpl(f32 x0, f32 y0, f32 x1, f32 y1, f32 x2, f32 y2, f32* perpXOut, f32* perpYOut,
+                                   f32* lineLenSq) {
+    f32 perpendicularRatio;
+    f32 xDiff = x2 - x1;
+    f32 yDiff = y2 - y1;
+    f32 distSq = SQ(xDiff) + SQ(yDiff);
+    s32 ret = false;
+
+    if (IS_ZERO(distSq)) {
+        *lineLenSq = 0.0f;
+        return false;
+    }
+
+    perpendicularRatio = ((x0 - x1) * xDiff + (y0 - y1) * yDiff) / distSq;
+    if ((perpendicularRatio >= 0.0f) && (perpendicularRatio <= 1.0f)) {
+        ret = true;
+    }
+
+    *perpXOut = (xDiff * perpendicularRatio) + x1;
+    *perpYOut = (yDiff * perpendicularRatio) + y1;
+
+    *lineLenSq = SQ(*perpXOut - x0) + SQ(*perpYOut - y0);
+    return ret;
+}
+
+s32 Math3D_PointDistSqToLine2D(f32 x0, f32 y0, f32 x1, f32 y1, f32 x2, f32 y2, f32* lineLenSq) {
+    f32 perpX;
+    f32 perpY;
+
+    return Math3D_PointDistSqToLine2DImpl(x0, y0, x1, y1, x2, y2, &perpX, &perpY, lineLenSq);
+}
+
+s32 Math3D_PointDistSqToLineXY(f32 x0, f32 y0, Vec3f* p1, Vec3f* p2, f32* lineLenSq) {
+    f32 perpendicularRatio;
+    f32 xDiff = p2->x - p1->x;
+    f32 yDiff = p2->y - p1->y;
+    f32 distSq = SQ(xDiff) + SQ(yDiff);
+    f32 perpX;
+    f32 perpY;
+    s32 ret = false;
+
+    if (IS_ZERO(distSq)) {
+        *lineLenSq = 0.0f;
+        return false;
+    }
+
+    perpendicularRatio = ((x0 - p1->x) * xDiff + (y0 - p1->y) * yDiff) / distSq;
+    if ((perpendicularRatio >= 0.0f) && (perpendicularRatio <= 1.0f)) {
+        ret = true;
+    }
+    perpX = (xDiff * perpendicularRatio) + p1->x;
+    perpY = (yDiff * perpendicularRatio) + p1->y;
+    *lineLenSq = SQ(perpX - x0) + SQ(perpY - y0);
+
+    return ret;
+}
+
+s32 Math3D_PointDistSqToLineYZ(f32 y0, f32 z0, Vec3f* p1, Vec3f* p2, f32* lineLenSq) {
+    f32 perpendicularRatio;
+    f32 yDiff = p2->y - p1->y;
+    f32 zDiff = p2->z - p1->z;
+    f32 distSq = SQ(yDiff) + SQ(zDiff);
+    f32 perpY;
+    f32 perpZ;
+    s32 ret = false;
+
+    if (IS_ZERO(distSq)) {
+        *lineLenSq = 0.0f;
+        return false;
+    }
+
+    perpendicularRatio = ((y0 - p1->y) * yDiff + (z0 - p1->z) * zDiff) / distSq;
+    if ((perpendicularRatio >= 0.0f) && (perpendicularRatio <= 1.0f)) {
+        ret = true;
+    }
+    perpY = (yDiff * perpendicularRatio) + p1->y;
+    perpZ = (zDiff * perpendicularRatio) + p1->z;
+    *lineLenSq = SQ(perpY - y0) + SQ(perpZ - z0);
+
+    return ret;
+}
+
+s32 Math3D_PointDistSqToLineZX(f32 z0, f32 x0, Vec3f* p1, Vec3f* p2, f32* lineLenSq) {
+    f32 perpendicularRatio;
+    f32 zDiff = p2->z - p1->z;
+    f32 xDiff = p2->x - p1->x;
+    f32 distSq = SQ(zDiff) + SQ(xDiff);
+    f32 perpZ;
+    f32 perpX;
+    s32 ret = false;
+
+    if (IS_ZERO(distSq)) {
+        *lineLenSq = 0.0f;
+        return false;
+    }
+
+    perpendicularRatio = ((z0 - p1->z) * zDiff + (x0 - p1->x) * xDiff) / distSq;
+    if ((perpendicularRatio >= 0.0f) && (perpendicularRatio <= 1.0f)) {
+        ret = true;
+    }
+    perpZ = (zDiff * perpendicularRatio) + p1->z;
+    perpX = (xDiff * perpendicularRatio) + p1->x;
+    *lineLenSq = SQ(perpZ - z0) + SQ(perpX - x0);
+
+    return ret;
 }
 
 s32 Math3D_TriVsTriIntersect(TriNorm* ta, TriNorm* tb, Vec3f* intersect) {

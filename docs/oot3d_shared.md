@@ -47,8 +47,8 @@ the init chain handlers differ from MM3D's only in reading `InitChainEntry.value
 | `Actor_WorldYawTowardPoint` | `0x4E81C4` | `world.pos` +0x24, then `Math_Vec3f_Yaw` |
 | `Actor_WorldPitchTowardPoint` | `0x4E81BC` | `world.pos` +0x24, then `Math_Vec3f_Pitch` (the N64 game's) |
 | `Math_Vec3f_DistXZ` | `0x236F58` | inline in OoT3D (`z3Dmath.hpp`), a function in MM3D |
-| `Math_Vec3f_Yaw` | `0x231084` | likewise; it tail-calls `Math_Atan2S` (`0x1BEEE0`, not decompiled) |
-| `Math_Vec3f_Pitch` | `0x2364F4` | the N64 game's: `Math_Atan2S(DistXZ(a, b), a->y - b->y)` with `DistXZ` inlined |
+| `Math_Vec3f_Yaw` | `0x231084` | likewise; it tail-calls `Math_Atan2S_XY` (`0x1BEEE0`, below) |
+| `Math_Vec3f_Pitch` | `0x2364F4` | the N64 game's: `Math_Atan2S_XY(DistXZ(a, b), a->y - b->y)` with `DistXZ` inlined |
 
 `Actor_IsFacingAndNearPlayer` reads OoT3D's `yDistToPlayer` as MM's `playerHeightRel`, the height
 difference `Actor_UpdateAll` stores at +0xA0 (docs/actors.md).
@@ -134,6 +134,12 @@ These compile unchanged from zeldaret/mm's `src/code/sys_math3d.c` (`src/game/sy
 | `Math3D_Dist2D` | `0x2EA84C` | `Math3D_TriVsTriIntersect` | `0x502CB8` (648 bytes) |
 | `Math3D_Vec3fMagnitudeSq` | `0x464A20` | `Math3D_LineClosestToPoint` | `0x4E4E3C` |
 
+With MM3D's `IS_ZERO` threshold these also compile unchanged: `Math3D_Cos` (`0x246674`),
+`Math3D_CosOut` (`0x26978C`), `Math3D_LineSegMakePerpLineSeg` (`0x23B670`), `Math3D_DistPlaneToPos`
+(`0x1ECC64`), `Math3D_PointDistSqToLine2DImpl` (`0x51689C`), `Math3D_PointDistSqToLine2D`
+(`0x5143D4`), `Math3D_PointDistSqToLineXY` (`0x1D9028`), `Math3D_PointDistSqToLineYZ` (`0x1D90BC`)
+and `Math3D_PointDistSqToLineZX` (`0x1C00C0`).
+
 `Math3D_PointOnDirectedLine` and `Math3D_Plane` are `static` in the file: MM3D inlines them and
 has no copy of its own (`Math3D_PointOnDirectedLine`'s body is `Math_Vec3f_SumScaled`, `0x20CB54`,
 which is already matched from `z_lib.c`). `Math3D_TriVsTriIntersect` names its callee
@@ -142,3 +148,15 @@ which is already matched from `z_lib.c`). `Math3D_TriVsTriIntersect` names its c
 also gives MM3D's `InfiniteLine` (the N64 layout). The body is unchanged, but MM3D's `IS_ZERO`
 is `fabsf(f) < 0.0001f` where the N64 game's is `< 0.008f`: the code is identical and only the
 constant in the literal pool differs.
+
+## From the N64 game's sys_math_atan.c and z_olib.c
+
+`Math_Atan2S` (`0x1BEEF0`) compiles unchanged from `src/code/sys_math_atan.c`, with
+`Math_GetAtan2Tbl` inlined and the table `sATan2Tbl` at `0x656BAA`. The 16 bytes before it
+(`0x1BEEE0`) are `Math_Atan2S_XY`: they swap the two arguments and run on into `Math_Atan2S`
+(a NOP where a C tail call would branch), so it stays assembly. `Math_Vec3f_Yaw` and
+`Math_Vec3f_Pitch` call it, as in the N64 game's `z_lib.c`.
+
+From `src/code/z_olib.c`, unchanged: `OLib_ClampMaxDist` (`0x19107C`), `OLib_Vec3fDist`
+(`0x1BF4A8`), `OLib_Vec3fDistXZ` (`0x26E0C4`) and `OLib_Vec3fToVecGeo` (`0x2B40A4`), which names
+its callee `OLib_Vec3fToVecSph` (`0x1C84DC`).

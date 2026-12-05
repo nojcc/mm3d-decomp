@@ -2,7 +2,8 @@
 /* From zeldaret/oot3d (https://github.com/zeldaret/oot3d, CC0-1.0),
  * commit 3a4fc4f9f99711d7935be6e21956f01e4fb8566b, src/game/z_lib.cpp.
  * Function bodies unchanged: Math_Vec3f_Copy, Math_Vec3s_ToVec3f; Math_Vec3f_DistXZ and Math_Vec3f_Yaw
- * from include/z3Dmath.hpp, where they are inline.
+ * from include/z3Dmath.hpp, where they are inline; Math_Vec3f_Yaw calls Math_Atan2S_XY, MM3D's callee there
+ * (0x1BEEE0) and the N64 game's.
  * From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/code/z_lib.c, bodies
  * unchanged: Math_Vec3f_Pitch and every function after it in this file, except IChain_Apply_u16,
@@ -22,11 +23,11 @@ s16 Math_Vec3f_Yaw(Vec3f* a, Vec3f* b) {
     f32 dx = b->x - a->x;
     f32 dz = b->z - a->z;
 
-    return Math_Atan2S(dz, dx);
+    return Math_Atan2S_XY(dz, dx);
 }
 
 s16 Math_Vec3f_Pitch(Vec3f* a, Vec3f* b) {
-    return Math_Atan2S(Math_Vec3f_DistXZ(a, b), a->y - b->y);
+    return Math_Atan2S_XY(Math_Vec3f_DistXZ(a, b), a->y - b->y);
 }
 
 void Math_Vec3f_Copy(Vec3f* dest, Vec3f* src) {
