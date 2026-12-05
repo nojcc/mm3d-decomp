@@ -10,6 +10,7 @@ extern "C" {
 #endif
 
 extern Color_RGBA8 gWhiteColor;
+extern u16 sATan2Tbl[]; // sys_math_atan.c's arctangent table
 
 #ifdef __cplusplus
 }

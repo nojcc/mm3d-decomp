@@ -40,4 +40,7 @@ typedef struct VecGeo {
     /* 0x6 */ int16_t yaw;
 } VecGeo; // size = 0x8
 
+// zeldaret/mm (CC0-1.0), include/z64math.h: VecSph and VecGeo are one struct.
+typedef VecGeo VecSph;
+
 #endif

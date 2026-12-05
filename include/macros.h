@@ -9,6 +9,11 @@
 // zeldaret/mm's IS_ZERO, with MM3D's threshold: 0.0001f, where the N64 game has 0.008f
 // (Math3D_LineClosestToPoint's literal pool, docs/oot3d_shared.md).
 #define IS_ZERO(f) (fabsf(f) < 0.0001f)
+// From zeldaret/mm (CC0-1.0), include/macros.h.
+#define CLAMP_MAX(x, max) ((x) > (max) ? (max) : (x))
+#define CLAMP_MIN(x, min) ((x) < (min) ? (min) : (x))
+// From zeldaret/mm (CC0-1.0), include/z64math.h.
+#define DOTXYZ(vec1, vec2) ((vec1.x) * (vec2.x) + (vec1.y) * (vec2.y) + (vec1.z) * (vec2.z))
 #define SQXYZ(vec) ((vec).x * (vec).x + (vec).y * (vec).y + (vec).z * (vec).z)
 
 #endif
