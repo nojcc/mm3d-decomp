@@ -30,7 +30,9 @@ tools/docker-build.sh python3 tools/check.py   # everything, including the build
 
 - [ ] Each function is in the right file, `src/game/<file>.cpp`, named as the game's asserts,
       the N64 game or OoT3D name it ([`src/README.md`](./src/README.md)).
-- [ ] Its name is in `symbols/functions.csv` at the right address, or it is `FUN_<address>`.
+- [ ] Its name is in `symbols/functions.csv` at the right address, or it is `FUN_<address>`. A
+      C++ member function's row has its mangled symbol in the `mangled` column, and the class
+      is declared once, in its header; no hand-written vtable calls.
 - [ ] It reads like code a person would write. No `goto` or meaningless temporaries that exist
       only to force a match, unless a comment says why and nothing cleaner matches.
 - [ ] Types are honest: a field the code treats as signed is declared signed, pointers have

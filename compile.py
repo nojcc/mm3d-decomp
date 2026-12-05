@@ -11,7 +11,8 @@ Pipeline (USA 1.1, `us`):
     5. md5 against config/checksum.md5
 
 A C function goes back at the address of the function it decompiles: its name is
-looked up in symbols/functions.csv, or it is called FUN_<address>. Every other name
+looked up in symbols/functions.csv (a C++ function by its mangled name, the file's
+`mangled` column), or it is called FUN_<address>. Every other name
 the C refers to (functions, and data as DAT_<address> or by its symbols/data.csv
 name) becomes an absolute symbol in the linker script. Nothing from the game is
 committed: the bytes that are not C come from your own code.bin at build time.
@@ -42,8 +43,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "tools"))
+import progress_categories  # noqa: E402
 import targets  # noqa: E402
 from elf import SHN_UNDEF, STT_FUNC, Elf  # noqa: E402
+
+import symbols  # noqa: E402
 
 VERSION = "us"
 ORIG = ROOT / "orig" / VERSION / "code.bin"
@@ -157,6 +161,7 @@ def c_functions(obj_paths, functions, names):
     for obj in obj_paths:
         e = Elf.load(obj)
         syms = list(e.symbols())
+        rels = e.relocations()
         for s in e.sections:
             if not (s["flags"] & 2) or DROP_SECTIONS.match(s["name"]) or s["size"] == 0:
                 continue  # not allocated, or never placed
@@ -175,7 +180,8 @@ def c_functions(obj_paths, functions, names):
             addr = names.get(name, int(m.group(2), 16) if m else None)
             if addr is None:
                 raise BuildError(
-                    "%s: %s is not in symbols/functions.csv (or call it FUN_<address>)" % (obj.relative_to(ROOT), name)
+                    "%s: %s is not in symbols/functions.csv (its name, or its mangled name for C++; or call it FUN_<address>)"
+                    % (obj.relative_to(ROOT), name)
                 )
             if addr not in functions:
                 raise BuildError(
@@ -188,9 +194,12 @@ def c_functions(obj_paths, functions, names):
                     "%s: %s is %d bytes; the original is %d" % (obj.relative_to(ROOT), name, s["size"], size)
                 )
             placed.append((addr, obj, s["name"], s["size"], name))
-        for y in syms:
-            if y["shndx"] == SHN_UNDEF and y["name"] and not y["name"].startswith("Lib$$"):
-                undefined.add(y["name"])
+            # what the placed code refers to; references from sections that never reach the
+            # image (a C++ class's type info from the --vfe call records, say) need no address
+            for _off, _type, k in rels.get(s["index"], []):
+                y = syms[k]
+                if y["shndx"] == SHN_UNDEF and y["name"] and not y["name"].startswith("Lib$$"):
+                    undefined.add(y["name"])
     placed.sort()
     for a, b in zip(placed, placed[1:]):
         if a[0] == b[0]:
@@ -296,8 +305,9 @@ def setup(placed):
         code,
         BASE_ADDR,
         targets.load_functions(FUNCTIONS_CSV),
-        load_names(ROOT / "symbols" / "functions.csv"),
+        symbols.addresses(),
         data_symbols(),
+        progress_categories.load(),
     )
     by_obj = {}
     for addr, obj, _sec, _size, _name in placed:
@@ -354,7 +364,7 @@ def main():
     objs = compile_all(srcs)
     print("compiled %d source files" % len(srcs))
     functions = load_functions()
-    names = load_names(ROOT / "symbols" / "functions.csv")
+    names = symbols.addresses()
     data_names = data_symbols()
     placed, undefined = c_functions(objs, functions, names)
     if args.objects:

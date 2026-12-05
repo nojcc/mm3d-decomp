@@ -13,8 +13,10 @@ contributor's own orig/us/code.bin and never committed:
   - everything else is the original word.
 
 Units: one per source file in src/ (target: the original of every function that file
-defines), and one per 64 KB of .text for every function no C file defines yet (target
-only, so it counts as unmatched). Padding and data pieces (config/us/functions.csv
+defines), and one per 64 KB of .text and progress category for every function no C file
+defines yet (target only, so it counts as unmatched): asm/text_<start> for the game,
+asm/runtime/ and asm/sdk/ for the functions config/us/progress_categories.csv puts in
+the runtime library or the SDK (tools/progress_categories.py). Padding and data pieces (config/us/functions.csv
 kind) are left out, so they count neither way.
 """
 
@@ -26,19 +28,30 @@ import arm_scan
 
 CONDS = ["eq", "ne", "cs", "cc", "mi", "pl", "vs", "vc", "hi", "ls", "ge", "lt", "gt", "le", "", ""]
 RANGE = 0x10000
+# tools/progress_categories.py: the game's own code, and what is not Grezzo's
+CATEGORIES = [
+    {"id": "game", "name": "Game"},
+    {"id": "runtime", "name": "ARM runtime library"},
+    {"id": "sdk", "name": "Nintendo SDK"},
+]
 IMAGE_END = 0x7D0000  # past .bss's end
 
 
 class Targets:
-    def __init__(self, root, version, code, base, functions, names, data_names):
+    def __init__(self, root, version, code, base, functions, names, data_names, categories=None):
         self.root = root
+        # address -> "runtime" or "sdk" (config/us/progress_categories.csv); the rest is game
+        self.categories = categories or {}
         self.version = version
         self.code = code
         self.base = base
         self.rows = functions  # address -> dict(size, code, thumb, kind)
         self.name_at = {}
         for name, addr in names.items():
-            self.name_at[addr] = name
+            # a C++ function is listed by name and mangled name: the target uses the symbol
+            # the compiled C has, the mangled one (tools/symbols.py)
+            if addr not in self.name_at or name.startswith("_Z"):
+                self.name_at[addr] = name
         self.data_at = {addr: name for name, addr in data_names.items()}
         self.entries = sorted(self.rows)
 
@@ -107,10 +120,20 @@ class Targets:
         for a in self.entries:
             if self.rows[a]["kind"] != "func" or a in in_c:
                 continue
-            ranges.setdefault(a & ~(RANGE - 1), []).append(a)
-        for start in sorted(ranges):
-            units.append(("asm/text_%06x" % start, None, None, ranges[start]))
+            cat = self.categories.get(a, "game")
+            ranges.setdefault((a & ~(RANGE - 1), cat), []).append(a)
+        for start, cat in sorted(ranges, key=lambda k: (k[1] != "game", k[1], k[0])):
+            prefix = "asm/" if cat == "game" else "asm/%s/" % cat
+            units.append(("%stext_%06x" % (prefix, start), None, None, ranges[start, cat]))
         return units
+
+    @staticmethod
+    def unit_category(name):
+        """The progress category of a unit: asm/<category>/... for the library and the SDK."""
+        parts = name.split("/")
+        if parts[0] == "asm" and len(parts) == 3:
+            return parts[1]
+        return "game"
 
     def write(self, c_units, build_dir, assemble):
         """Write and assemble each unit's target; return objdiff.json's unit list."""
@@ -131,7 +154,7 @@ class Targets:
             unit = {"name": name, "target_path": os.path.relpath(o_path, self.root)}
             if base_obj:
                 unit["base_path"] = os.path.relpath(base_obj, self.root)
-            meta = {"progress_categories": ["game"], "auto_generated": src is None}
+            meta = {"progress_categories": [self.unit_category(name)], "auto_generated": src is None}
             if src:
                 meta["source_path"] = os.path.relpath(src, self.root)
             unit["metadata"] = meta
@@ -148,7 +171,7 @@ def objdiff_json(units):
         "build_base": True,
         "watch_patterns": ["*.c", "*.cpp", "*.h"],
         "units": units,
-        "progress_categories": [{"id": "game", "name": "Game"}],
+        "progress_categories": CATEGORIES,
     }
 
 

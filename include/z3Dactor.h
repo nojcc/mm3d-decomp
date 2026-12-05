@@ -170,12 +170,20 @@ typedef struct CmabResource {
     /* 0x4 */ CmabHeader* file;
 } CmabResource;
 
-// A material animation playing on a model (docs/frame.md "Material animations"), vtable 0x63BF20.
+// A material animation playing on a model (docs/frame.md "Material animations"). A C++ class: its
+// vtable is at 0x63BF20, five entries with no RTTI before them, and the vtable pointer is at +0x00.
 // AnimPlayer_Step adds `speed` to `frame`, wraps it at the animation's frame count when `loop` is
 // set and holds it at the end otherwise; AnimPlayer_Update steps it when `autoStep` is set, then
 // applies the frame to each target.
-typedef struct AnimPlayer {
-    /* 0x00 */ void* vtable;
+struct AnimPlayer {
+    // 0x63BF20 [0] 0x1EE430, [1] 0x5EC464: each stores a vtable and walks `targets`; probably the
+    // two destructors, not confirmed.
+    virtual void vfunc_00();
+    virtual void vfunc_04();
+    virtual void Step();     // [2] AnimPlayer_Step (0x5EC308)
+    virtual void Update();   // [3] AnimPlayer_Update (0x223F8C)
+    virtual void vfunc_10(); // [4] 0x229B94: not read yet
+
     /* 0x04 */ char unk_04[0x4];
     /* 0x08 */ void* model;
     /* 0x0C */ CmabResource* anim;
@@ -189,14 +197,16 @@ typedef struct AnimPlayer {
     /* 0x1D */ char unk_1D[0x3];
     /* 0x20 */ void* targets[32];
     /* 0xA0 */ int32_t targetCount;
-} AnimPlayer; // size = 0xA4
+}; // size = 0xA4
 
 // A model's material animations, updated together by AnimPlayerList_Update.
-typedef struct AnimPlayerList {
+struct AnimPlayerList {
     /* 0x0 */ uint16_t count;
     /* 0x2 */ char unk_2[0x2];
     /* 0x4 */ AnimPlayer* players; // `count` of them
-} AnimPlayerList;
+
+    void Update(); // AnimPlayerList_Update (0x194B4C)
+};
 
 // AnimPlayerList_Update's call of each player's AnimPlayer_Update (r0 the player), from its start.
 #define ANIM_PLAYER_LIST_UPDATE_CALL 0x30

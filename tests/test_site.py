@@ -59,7 +59,8 @@ def read(out, name):
 
 def test_badge_and_page_agree_with_the_report(built):
     out, report = built
-    m = report["measures"]
+    game = [c for c in report.get("categories", []) if c["id"] == "game"]
+    m = game[0]["measures"] if game else report["measures"]
     percent = site.pct(100.0 * int(m["matched_code"]) / int(m["total_code"]))
     badge = json.loads(read(out, "badge.json"))
     assert badge["schemaVersion"] == 1
@@ -90,3 +91,17 @@ def test_no_unescaped_script_end_in_embedded_data(built):
     index = read(out, "index.html")
     blob = re.search(r'<script type="application/json" id="site-data">(.*?)</script>', index, re.S).group(1)
     json.loads(blob)
+
+
+def test_headline_is_the_game_category():
+    m = dict(total_code="100", matched_code="10", matched_functions=1, total_functions=10)
+    g = dict(total_code="80", matched_code="10", matched_functions=1, total_functions=8)
+    r = dict(total_code="20", matched_code="0", matched_functions=0, total_functions=2)
+    report = dict(
+        measures=m,
+        units=[],
+        categories=[dict(id="game", name="Game", measures=g), dict(id="runtime", name="Runtime", measures=r)],
+    )
+    h = site.headline(report)
+    assert h["total_code"] == 80 and h["matched_code_percent"] == 12.5
+    assert h["apart"] == [dict(name="Runtime", total_code=20)]

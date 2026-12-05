@@ -1,5 +1,6 @@
 #!/bin/sh
-# Regenerate progress/report.json with objdiff-cli and print the headline.
+# Regenerate progress/report.json with objdiff-cli and print its figures: all of .text, then
+# each category (game, runtime, sdk: tools/progress_categories.py).
 #
 #   tools/progress.sh            # build, write targets and objdiff.json, report
 #   tools/progress.sh --no-regen # print the headline of the committed report
@@ -21,9 +22,12 @@ if [ "${1:-}" != "--no-regen" ]; then
 fi
 python3 - <<'PY'
 import json
-m = json.load(open("progress/report.json"))["measures"]
-code = int(m.get("total_code", 0))
-done = int(m.get("matched_code", 0))
-print("code: %d of %d bytes matched (%.4f%%), %d of %d functions"
-      % (done, code, 100.0 * done / code if code else 0, m.get("matched_functions", 0), m.get("total_functions", 0)))
+r = json.load(open("progress/report.json"))
+rows = [("all", r["measures"])] + [(c["id"], c["measures"]) for c in r.get("categories", [])]
+for name, m in rows:
+    code = int(m.get("total_code", 0))
+    done = int(m.get("matched_code", 0))
+    print("%-8s %d of %d bytes matched (%.4f%%), %d of %d functions"
+          % (name + ":", done, code, 100.0 * done / code if code else 0,
+             m.get("matched_functions", 0), m.get("total_functions", 0)))
 PY

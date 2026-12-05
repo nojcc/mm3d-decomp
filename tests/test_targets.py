@@ -49,3 +49,19 @@ def test_padding_is_left_out():
     rows[0x100014] = dict(size=4, code=4, thumb=False, kind="pad")
     t = targets.Targets("/r", "us", CODE, BASE, rows, {}, {})
     assert t.units([]) == [("asm/text_100000", None, None, [0x100000])]
+
+
+def test_categories_get_their_own_units():
+    t = targets.Targets("/r", "us", CODE, BASE, ROWS, {}, {}, {0x100014: "runtime"})
+    units = t.units([])
+    assert units == [
+        ("asm/text_100000", None, None, [0x100000]),
+        ("asm/runtime/text_100000", None, None, [0x100014]),
+    ]
+    assert [t.unit_category(u[0]) for u in units] == ["game", "runtime"]
+    assert t.unit_category("src/game/z_lib") == "game"
+
+
+def test_a_cpp_function_is_named_by_its_mangled_symbol():
+    names = {"AnimPlayerList_Update": 0x100000, "_ZN14AnimPlayerList6UpdateEv": 0x100000}
+    assert make(names).fname(0x100000) == "_ZN14AnimPlayerList6UpdateEv"

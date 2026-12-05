@@ -70,10 +70,17 @@ member function: a loop over the list's players calling each one's `Update` thro
 (+0xC), `this` in r0. With the flags above, 5.04 b82 reproduces it exactly (so do the 4.1
 builds; 4.0 b821 does not). The flags need nothing extra for methods or virtual calls.
 
+It is now matched C: `src/game/anim_player.cpp`, with `AnimPlayer` and its vtable declared in
+`include/z3Dactor.h`. The build places a C++ function by the symbol armcc gives it, from the
+`mangled` column of `symbols/functions.csv` ([`src/README.md`](../src/README.md)). A virtual
+call through a class with no RTTI still leaves a reference to its type info
+(`_ZTI10AnimPlayer`) in the `--vfe` call records; those never reach the image, so the build
+only resolves names that placed code refers to.
+
 ## Thumb code and the runtime library
 
 All game code is ARM. The image's 155 Thumb functions sit in two runs, 88 from `0x100048` and
-67 between `0x2FF1A8` and `0x304474`, and the ones examined are ARM's runtime library, linked
+67 between `0x2FF1A8` and `0x304474`, and they are ARM's runtime library, linked
 in from the compiler's own libraries rather than compiled by Grezzo:
 
 | MM3D 1.1 | What it is |
@@ -99,7 +106,9 @@ written as C):
   reproduce different routines under different builds (4.1 b894 one of three, 4.0 b821 one).
 
 So the Thumb functions, like the SDK ([`sdk.md`](./sdk.md)), are not code to match with the
-game's settings. They count in the progress report like any other function for now.
+game's settings. [`runtime_library.md`](./runtime_library.md) classifies all 155: those confirmed
+as library are counted apart in the progress report (the `runtime` category), out of the game's
+percentage.
 
 ```bash
 python3 tools/probes/run.py    # compiles both probes with three builds, compares with your code.bin

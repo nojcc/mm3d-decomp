@@ -21,8 +21,10 @@ Checks, in order:
   objects       compile.py --objects, and again with -DNON_MATCHING (needs the compiler)
   build         compile.py: the full build and its md5 (needs your code.bin)
   game-bytes    no_game_bytes.py: no tracked file holds bytes of your code.bin
-  locations     tools/source_locations.py --check and tools/code_layout.py --check: the
-                location symbols, attribution and layout page are current (needs your code.bin)
+  locations     tools/source_locations.py, code_layout.py, runtime_library.py and
+                progress_categories.py, each with --check: the location symbols, attribution,
+                layout and runtime-library pages and the progress categories are current
+                (needs your code.bin)
   report-fresh  tools/progress.sh regenerates the report; it must equal the committed one
 
 The tools are pinned in docker/requirements.txt, and their versions are checked: a
@@ -191,12 +193,14 @@ def game_bytes(fix):
 
 def locations(fix):
     have_game()
+    generated = ["tools/code_layout.py", "tools/runtime_library.py", "tools/progress_categories.py"]
     if fix:
-        run([sys.executable, "tools/source_locations.py"])
-        run([sys.executable, "tools/code_layout.py"])
+        for tool in ["tools/source_locations.py"] + generated:
+            run([sys.executable, tool])
     a = run([sys.executable, "tools/source_locations.py", "--check"]).splitlines()[-1]
-    run([sys.executable, "tools/code_layout.py", "--check"])
-    return a + "; code_layout.md current"
+    for tool in generated:
+        run([sys.executable, tool, "--check"])
+    return a + "; code_layout.md, runtime_library.md and progress_categories.csv current"
 
 
 def report_fresh(fix):

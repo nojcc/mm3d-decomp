@@ -58,7 +58,11 @@ supersedes an older one; otherwise leave the existing name.
   braces on the same line, 120 columns. Write braces on every `if` and one declaration per line
   yourself; the formatter does not add them. `python3 tools/check.py --fix --quick` formats
   everything, and the checks fail on unformatted C (see "Formatting" below).
-- Wrap each file in `extern "C" { }`: the build finds a function by its unmangled name.
+- Wrap free functions in `extern "C" { }`: the build finds them by their unmangled name. A C++
+  member function is written as one, with its class declared once in the owning header, and its
+  `symbols/functions.csv` row carries the mangled symbol in the `mangled` column
+  ([`src/README.md`](../src/README.md)). Don't call a virtual method by hand through a vtable
+  cast to keep a function C.
 
 ## Functions that do not match yet (`NON_MATCHING`)
 

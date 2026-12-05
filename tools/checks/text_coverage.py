@@ -10,7 +10,8 @@ numerator. This re-derives both from committed text only, no game data:
                             with no gap or overlap; code <= size; kind is func, pad or
                             data;
   progress/report.json      must list every func piece exactly once, by its name
-                            (symbols/functions.csv, else FUN_<address>), with the
+                            (symbols/functions.csv, the mangled name for C++, else
+                            FUN_<address>), with the
                             piece's code size, and no pad or data piece; so its
                             total_code is the sum of the func code sizes;
   src/                      every matched function must be defined in its unit's
@@ -26,6 +27,9 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+import symbols  # noqa: E402
+
 VERSION = "us"
 
 
@@ -46,12 +50,15 @@ def load_table(path):
 
 
 def load_names(path):
+    """address -> the name the report uses: the mangled name for C++ (tools/symbols.py)."""
     with open(path) as f:
-        return {int(r["vaddr"], 16): r["name"] for r in csv.DictReader(f)}
+        return {int(r["vaddr"], 16): r.get("mangled") or r["name"] for r in csv.DictReader(f)}
 
 
 def defines(source, name):
-    """True if the source file defines (not just declares) the function."""
+    """True if the source file defines (not just declares) the function; a C++ function by its
+    qualified name (Class::Method)."""
+    name = symbols.demangle(name) or name
     with open(source) as f:
         text = f.read()
     # name, its parameter list, then a body brace (not a semicolon)
