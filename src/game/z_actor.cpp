@@ -1,10 +1,118 @@
 /* armcc 5.04 b82 matched TU. */
 /* From zeldaret/oot3d (https://github.com/zeldaret/oot3d, CC0-1.0),
  * commit 3a4fc4f9f99711d7935be6e21956f01e4fb8566b, src/game/z_actor.cpp.
- * Function bodies unchanged: ActorShape_Init, ActorShadow_DrawWhiteCircle, ActorShadow_DrawHorse, Actor_ProcessInitChain. */
+ * Function bodies unchanged: Actor_Kill, Actor_Find, Actor_IsFacingAndNearPlayer, Actor_SetScale,
+ * Actor_WorldDistXZToPoint, Actor_ApplyDamage, Actor_IsFacingPlayer, Actor_WorldYawTowardPoint,
+ * ActorShape_Init, ActorShadow_DrawWhiteCircle, ActorShadow_DrawHorse, Actor_ProcessInitChain;
+ * Actor_IsFacingAndNearPlayer's yDistToPlayer is MM's playerHeightRel. The Actor fields they read are
+ * MM3D's (include/z3D.h). From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0), src/code/z_actor.c:
+ * Actor_WorldPitchTowardPoint and the Flags_* functions; Flags_UnsetTreasure has no N64 counterpart and
+ * is written like Flags_UnsetClear. */
 #include "global.h"
 
 extern "C" {
+
+void Actor_Kill(Actor* actor) {
+    actor->draw = 0;
+    actor->update = 0;
+    actor->flags &= ~0x1;
+}
+
+Actor* Actor_Find(ActorContext* actorCtx, s32 actorId, s32 actorCategory) {
+    Actor* actor = actorCtx->actorLists[actorCategory].head;
+
+    while (actor != NULL) {
+        if (actorId == actor->id) {
+            return actor;
+        }
+        actor = actor->next;
+    }
+
+    return NULL;
+}
+
+s32 Actor_IsFacingAndNearPlayer(Actor* actor, f32 range, s16 maxAngle) {
+    const s16 yawDiff = actor->yawTowardsPlayer - actor->shape.rot.y;
+
+    if (ABS(yawDiff) < maxAngle) {
+        const f32 xyzDistanceFromLink = __sqrtf(SQ(actor->xzDistToPlayer) + SQ(actor->playerHeightRel));
+
+        if (xyzDistanceFromLink < range) {
+            return true;
+        }
+    }
+
+    return false;
+}
+
+void Actor_SetScale(Actor* actor, f32 scale) {
+    actor->scale.z = scale;
+    actor->scale.y = scale;
+    actor->scale.x = scale;
+}
+
+f32 Actor_WorldDistXZToPoint(Actor* actor, Vec3f* point) {
+    return Math_Vec3f_DistXZ(&actor->world.pos, point);
+}
+
+u8 Actor_ApplyDamage(Actor* actor) {
+    if (actor->colChkInfo.health <= actor->colChkInfo.damage) {
+        actor->colChkInfo.health = 0;
+    } else {
+        actor->colChkInfo.health -= actor->colChkInfo.damage;
+    }
+
+    return actor->colChkInfo.health;
+}
+
+s32 Actor_IsFacingPlayer(Actor* actor, s16 angle) {
+    s16 yawDiff = actor->yawTowardsPlayer - actor->shape.rot.y;
+    return ABS(yawDiff) < angle;
+}
+
+s16 Actor_WorldPitchTowardPoint(Actor* actor, Vec3f* point) {
+    return Math_Vec3f_Pitch(&actor->world.pos, point);
+}
+
+s16 Actor_WorldYawTowardPoint(Actor* actor, Vec3f* point) {
+    return Math_Vec3f_Yaw(&actor->world.pos, point);
+}
+
+s32 Flags_GetTreasure(PlayState* play, s32 flag) {
+    return play->actorCtx.sceneFlags.chest & (1 << flag);
+}
+
+void Flags_SetTreasure(PlayState* play, s32 flag) {
+    play->actorCtx.sceneFlags.chest |= (1 << flag);
+}
+
+void Flags_UnsetTreasure(PlayState* play, s32 flag) {
+    play->actorCtx.sceneFlags.chest &= ~(1 << flag);
+}
+
+s32 Flags_GetAllTreasure(PlayState* play) {
+    return play->actorCtx.sceneFlags.chest;
+}
+
+void Flags_SetAllTreasure(PlayState* play, s32 flag) {
+    play->actorCtx.sceneFlags.chest = flag;
+}
+
+s32 Flags_GetClear(PlayState* play, s32 roomNumber) {
+    return play->actorCtx.sceneFlags.clearedRoom & (1 << roomNumber);
+}
+
+void Flags_SetClear(PlayState* play, s32 roomNumber) {
+    play->actorCtx.sceneFlags.clearedRoom |= (1 << roomNumber);
+}
+
+s32 Flags_GetClearTemp(PlayState* play, s32 roomNumber) {
+    return play->actorCtx.sceneFlags.clearedRoomTemp & (1 << roomNumber);
+}
+
+void Flags_SetClearTemp(PlayState* play, s32 roomNumber) {
+    play->actorCtx.sceneFlags.clearedRoomTemp |= (1 << roomNumber);
+}
 
 void ActorShape_Init(ActorShape* shape, f32 yOffset, ActorShadowFunc shadowDraw, f32 shadowScale) {
     shape->yOffset = yOffset;

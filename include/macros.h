@@ -1,0 +1,9 @@
+// Common macros. SQ and ABS are from zeldaret/oot3d (CC0-1.0), commit 3a4fc4f9f997,
+// include/macros.hpp; the N64 decompilations define them the same way.
+#ifndef MM3D_MACROS_H
+#define MM3D_MACROS_H
+
+#define SQ(x) ((x) * (x))
+#define ABS(x) ((x) >= 0 ? (x) : -(x))
+
+#endif
