@@ -11,6 +11,7 @@
 struct Actor;
 
 #define SS_NULL 0xFFFF
+#define BGCHECK_Y_MIN -32000.0f // what a floor raycast that hits nothing returns
 
 #define COLPOLY_GET_NORMAL(n) ((n) * (1.0f / 32767))
 #define COLPOLY_VTX_INDEX(vI) ((vI) & 0x1FFF)

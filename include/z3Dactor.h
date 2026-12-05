@@ -91,7 +91,8 @@ typedef struct Actor {
     /* 0x003 */ int8_t room;
     /* 0x004 */ uint32_t flags;
     /* 0x008 */ PosRot home;
-    /* 0x01C */ char unk_01C[0x8];
+    /* 0x01C */ int16_t params; // what the spawner asks of this actor; each actor reads it its own way
+    /* 0x01E */ char unk_01E[0x6];
     /* 0x024 */ PosRot world;
     /* 0x038 */ s8 csId; // CutsceneEntry index, or CS_ID_NONE (SubS_FillCutscenesList)
     /* 0x039 */ char unk_039[0x3];
@@ -173,8 +174,11 @@ struct AnimationHeader;
 #define ACTOR_FLAG_CAN_PRESS_HEAVY_SWITCHES (1 << 17)
 #define ACTOR_FLAG_CAN_PRESS_SWITCHES (1 << 26)
 
-// An actor with dynamic collision (a platform, a block); its layout is not read yet.
-struct DynaPolyActor;
+// An actor with dynamic collision (a platform, a block); the N64 game's DynaPolyActor, as far as
+// the functions here read it.
+typedef struct DynaPolyActor {
+    /* 0x000 */ struct Actor actor;
+} DynaPolyActor; // size = 0x148 (at least)
 
 #define ACTORCAT_PLAYER 2
 #define ACTORCAT_COUNT 12

@@ -172,7 +172,10 @@ def c_functions(obj_paths, functions, names):
                     "%s: section %s (%d bytes): C data is not placed yet; declare it "
                     "extern and name it in symbols/data.csv" % (obj.relative_to(ROOT), s["name"], s["size"])
                 )
-            funcs = [y for y in syms if y["shndx"] == s["index"] and y["type"] == STT_FUNC]
+            # armcc labels a switch's jump table inside its function: __switch$$, a local "function"
+            funcs = [
+                y for y in syms if y["shndx"] == s["index"] and y["type"] == STT_FUNC and y["name"] != "__switch$$"
+            ]
             if len(funcs) != 1 or funcs[0]["value"] != 0:
                 raise BuildError(
                     "%s: section %s must hold exactly one function at offset 0" % (obj.relative_to(ROOT), s["name"])
