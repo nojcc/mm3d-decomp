@@ -62,6 +62,49 @@ Start from OoT3D's flags:
   (record the result here).
 - 1.0 and 1.1 use the same build: the probe functions are byte-identical in both.
 
+## C++
+
+The game is C++ (`--cpp`), and its methods compile like its functions. A probe
+(`tools/probes/cpp_method.cpp`) writes `AnimPlayerList_Update` (`0x194B4C`, 72 bytes) as a
+member function: a loop over the list's players calling each one's `Update` through its vtable
+(+0xC), `this` in r0. With the flags above, 5.04 b82 reproduces it exactly (so do the 4.1
+builds; 4.0 b821 does not). The flags need nothing extra for methods or virtual calls.
+
+## Thumb code and the runtime library
+
+All game code is ARM. The image's 155 Thumb functions sit in two runs, 88 from `0x100048` and
+67 between `0x2FF1A8` and `0x304474`, and the ones examined are ARM's runtime library, linked
+in from the compiler's own libraries rather than compiled by Grezzo:
+
+| MM3D 1.1 | What it is |
+|---|---|
+| `0x303484` | `__cxa_guard_acquire` (a local static's first-use guard; 1,226 calls from game code) |
+| `0x1007B0` | the C++ ABI's array-constructor loop (`__aeabi_vec_ctor_nocookie_nodtor`'s shape) |
+| `0x100380`, `0x10048A` | `wcscpy` and `wcslen` for 16-bit characters |
+| `0x100048` | `srand`'s table seeding (55 entries, multiplier 69069) |
+| `0x2FF1D0` | printf's padding (`'0'` or `' '` by a flag bit, through the output callback) |
+
+`__aeabi_memclr` (`0x16E4E0`) is ARM code: that routine is hand-written assembly in ARM's
+library.
+
+What the library was built with (`tools/probes/runtime_thumb.c`, three of these routines
+written as C):
+
+- **An older architecture, for size.** Its register moves are `MOVS Rd, Rm` encoded as
+  `LSLS Rd, Rm, #0` (`0x0800`), which compilers emit for ARMv4T and ARMv5TE; for MPCore
+  (ARMv6K) armcc emits `MOV Rd, Rm` (`0x4608`). With `--cpu=4T --thumb -O3 -Ospace`, 5.04 b82
+  reproduces `__cxa_guard_acquire` and `wcslen` exactly, and `wcscpy`'s instructions with two
+  registers swapped. With the game's flags plus `--thumb`, none matches.
+- **Not which compiler build.** ARM's own source for these is not public, and the guesses
+  reproduce different routines under different builds (4.1 b894 one of three, 4.0 b821 one).
+
+So the Thumb functions, like the SDK ([`sdk.md`](./sdk.md)), are not code to match with the
+game's settings. They count in the progress report like any other function for now.
+
+```bash
+python3 tools/probes/run.py    # compiles both probes with three builds, compares with your code.bin
+```
+
 ## The SDK
 
 Nintendo's SDK code in the image was not built with 5.04 build 82: the one function compared,
