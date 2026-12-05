@@ -23,5 +23,6 @@
 #include "z3Dmessage.h"
 #include "z3Deffect.h"
 #include "z3Dbgcheck.h"
+#include "z3Dsubs.h"
 
 #endif
