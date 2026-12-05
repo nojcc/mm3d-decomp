@@ -134,17 +134,25 @@ when `ARMCC_DIR` is set, your ARM compiler at `/compiler`.
 
 ## Measuring progress
 
-Two figures track progress, and both are regenerated from the image rather than
-typed by hand:
+Progress is the share of the game's code that is decompiled into C that compiles to
+the original bytes. It is measured by [objdiff](https://github.com/encounter/objdiff)
+and committed as [`progress/report.json`](./progress/report.json):
 
-- **Attributed functions.** Functions tied to their original source file on the
-  binary's own evidence. `tools/run_source_attribution.py` regenerates the
-  count. See [`docs/source_file_attribution.md`](./docs/source_file_attribution.md).
-- **Named functions.** Rows in `symbols/functions.csv`, each confirmed in the
-  disassembly or in the running game.
+```bash
+tools/progress.sh
+```
 
-This is not yet a matching decompilation. There is no build that compiles the C
-back into the retail `.code`, so no matched-code percentage is reported.
+- **What counts:** every function in `.text`, by its code size (without the literal
+  pool at its end), from [`config/us/functions.csv`](./config/us/functions.csv).
+  Padding and data inside `.text` are left out.
+- **What is matched:** a function written in C that objdiff finds byte-identical to
+  the original. The build (`compile.py`) also checks the whole image's md5, so a
+  function in C that does not match breaks the build.
+- **Units:** one per source file in `src/`, plus one per 64 KB of `.text` for the
+  functions no C file has yet.
+
+CI re-derives the figures from the committed source tree and fails if the
+committed report disagrees ([`docs/STYLE.md`](./docs/STYLE.md) covers naming).
 
 ## Contributing
 

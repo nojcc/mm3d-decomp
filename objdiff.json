@@ -1,0 +1,879 @@
+{
+  "$schema": "https://raw.githubusercontent.com/encounter/objdiff/main/config.schema.json",
+  "custom_make": "python3",
+  "custom_args": [
+    "compile.py",
+    "--setup"
+  ],
+  "build_target": false,
+  "build_base": true,
+  "watch_patterns": [
+    "*.c",
+    "*.cpp",
+    "*.h"
+  ],
+  "units": [
+    {
+      "name": "src/game/z_actor",
+      "target_path": "build/us/target/src/game/z_actor.o",
+      "base_path": "build/us/obj/src/game/z_actor.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": false,
+        "source_path": "src/game/z_actor.cpp"
+      }
+    },
+    {
+      "name": "src/game/z_collision_check",
+      "target_path": "build/us/target/src/game/z_collision_check.o",
+      "base_path": "build/us/obj/src/game/z_collision_check.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": false,
+        "source_path": "src/game/z_collision_check.cpp"
+      }
+    },
+    {
+      "name": "src/game/z_lib",
+      "target_path": "build/us/target/src/game/z_lib.o",
+      "base_path": "build/us/obj/src/game/z_lib.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": false,
+        "source_path": "src/game/z_lib.cpp"
+      }
+    },
+    {
+      "name": "asm/text_100000",
+      "target_path": "build/us/target/asm/text_100000.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/text_110000",
+      "target_path": "build/us/target/asm/text_110000.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/text_120000",
+      "target_path": "build/us/target/asm/text_120000.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/text_130000",
+      "target_path": "build/us/target/asm/text_130000.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/text_140000",
+      "target_path": "build/us/target/asm/text_140000.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/text_150000",
+      "target_path": "build/us/target/asm/text_150000.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/text_160000",
+      "target_path": "build/us/target/asm/text_160000.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/text_170000",
+      "target_path": "build/us/target/asm/text_170000.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/text_180000",
+      "target_path": "build/us/target/asm/text_180000.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/text_190000",
+      "target_path": "build/us/target/asm/text_190000.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/text_1a0000",
+      "target_path": "build/us/target/asm/text_1a0000.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/text_1b0000",
+      "target_path": "build/us/target/asm/text_1b0000.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/text_1c0000",
+      "target_path": "build/us/target/asm/text_1c0000.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/text_1d0000",
+      "target_path": "build/us/target/asm/text_1d0000.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/text_1e0000",
+      "target_path": "build/us/target/asm/text_1e0000.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/text_1f0000",
+      "target_path": "build/us/target/asm/text_1f0000.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/text_200000",
+      "target_path": "build/us/target/asm/text_200000.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/text_210000",
+      "target_path": "build/us/target/asm/text_210000.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/text_220000",
+      "target_path": "build/us/target/asm/text_220000.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/text_230000",
+      "target_path": "build/us/target/asm/text_230000.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/text_240000",
+      "target_path": "build/us/target/asm/text_240000.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/text_250000",
+      "target_path": "build/us/target/asm/text_250000.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/text_260000",
+      "target_path": "build/us/target/asm/text_260000.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/text_270000",
+      "target_path": "build/us/target/asm/text_270000.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/text_280000",
+      "target_path": "build/us/target/asm/text_280000.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/text_290000",
+      "target_path": "build/us/target/asm/text_290000.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/text_2a0000",
+      "target_path": "build/us/target/asm/text_2a0000.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/text_2b0000",
+      "target_path": "build/us/target/asm/text_2b0000.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/text_2c0000",
+      "target_path": "build/us/target/asm/text_2c0000.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/text_2d0000",
+      "target_path": "build/us/target/asm/text_2d0000.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/text_2e0000",
+      "target_path": "build/us/target/asm/text_2e0000.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/text_2f0000",
+      "target_path": "build/us/target/asm/text_2f0000.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/text_300000",
+      "target_path": "build/us/target/asm/text_300000.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/text_310000",
+      "target_path": "build/us/target/asm/text_310000.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/text_320000",
+      "target_path": "build/us/target/asm/text_320000.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/text_330000",
+      "target_path": "build/us/target/asm/text_330000.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/text_340000",
+      "target_path": "build/us/target/asm/text_340000.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/text_350000",
+      "target_path": "build/us/target/asm/text_350000.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/text_360000",
+      "target_path": "build/us/target/asm/text_360000.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/text_370000",
+      "target_path": "build/us/target/asm/text_370000.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/text_380000",
+      "target_path": "build/us/target/asm/text_380000.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/text_390000",
+      "target_path": "build/us/target/asm/text_390000.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/text_3a0000",
+      "target_path": "build/us/target/asm/text_3a0000.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/text_3b0000",
+      "target_path": "build/us/target/asm/text_3b0000.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/text_3c0000",
+      "target_path": "build/us/target/asm/text_3c0000.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/text_3d0000",
+      "target_path": "build/us/target/asm/text_3d0000.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/text_3e0000",
+      "target_path": "build/us/target/asm/text_3e0000.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/text_3f0000",
+      "target_path": "build/us/target/asm/text_3f0000.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/text_400000",
+      "target_path": "build/us/target/asm/text_400000.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/text_410000",
+      "target_path": "build/us/target/asm/text_410000.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/text_420000",
+      "target_path": "build/us/target/asm/text_420000.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/text_430000",
+      "target_path": "build/us/target/asm/text_430000.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/text_440000",
+      "target_path": "build/us/target/asm/text_440000.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/text_450000",
+      "target_path": "build/us/target/asm/text_450000.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/text_460000",
+      "target_path": "build/us/target/asm/text_460000.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/text_470000",
+      "target_path": "build/us/target/asm/text_470000.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/text_480000",
+      "target_path": "build/us/target/asm/text_480000.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/text_490000",
+      "target_path": "build/us/target/asm/text_490000.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/text_4a0000",
+      "target_path": "build/us/target/asm/text_4a0000.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/text_4b0000",
+      "target_path": "build/us/target/asm/text_4b0000.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/text_4c0000",
+      "target_path": "build/us/target/asm/text_4c0000.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/text_4d0000",
+      "target_path": "build/us/target/asm/text_4d0000.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/text_4e0000",
+      "target_path": "build/us/target/asm/text_4e0000.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/text_4f0000",
+      "target_path": "build/us/target/asm/text_4f0000.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/text_500000",
+      "target_path": "build/us/target/asm/text_500000.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/text_510000",
+      "target_path": "build/us/target/asm/text_510000.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/text_520000",
+      "target_path": "build/us/target/asm/text_520000.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/text_530000",
+      "target_path": "build/us/target/asm/text_530000.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/text_540000",
+      "target_path": "build/us/target/asm/text_540000.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/text_550000",
+      "target_path": "build/us/target/asm/text_550000.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/text_560000",
+      "target_path": "build/us/target/asm/text_560000.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/text_570000",
+      "target_path": "build/us/target/asm/text_570000.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/text_580000",
+      "target_path": "build/us/target/asm/text_580000.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/text_590000",
+      "target_path": "build/us/target/asm/text_590000.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/text_5a0000",
+      "target_path": "build/us/target/asm/text_5a0000.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/text_5b0000",
+      "target_path": "build/us/target/asm/text_5b0000.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/text_5c0000",
+      "target_path": "build/us/target/asm/text_5c0000.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/text_5d0000",
+      "target_path": "build/us/target/asm/text_5d0000.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/text_5e0000",
+      "target_path": "build/us/target/asm/text_5e0000.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/text_5f0000",
+      "target_path": "build/us/target/asm/text_5f0000.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/text_600000",
+      "target_path": "build/us/target/asm/text_600000.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": true
+      }
+    },
+    {
+      "name": "asm/text_610000",
+      "target_path": "build/us/target/asm/text_610000.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": true
+      }
+    }
+  ],
+  "progress_categories": [
+    {
+      "id": "game",
+      "name": "Game"
+    }
+  ]
+}

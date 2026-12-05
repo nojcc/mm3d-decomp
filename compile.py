@@ -21,6 +21,7 @@ CLI:
     python3 compile.py               # build and check
     python3 compile.py --no-check    # build only
     python3 compile.py --objects     # compile the C only (no link)
+    python3 compile.py --setup       # build, then write the objdiff targets and objdiff.json
     python3 compile.py --clean
 
 On a Mac (or anywhere without wibo), the script re-runs itself inside the
@@ -40,6 +41,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "tools"))
 from elf import Elf, STT_FUNC, SHN_UNDEF  # noqa: E402
+import targets  # noqa: E402
 
 VERSION = "us"
 ORIG = ROOT / "orig" / VERSION / "code.bin"
@@ -71,10 +73,13 @@ def run(cmd, **kw):
 
 # ---- inputs
 
+FUNCTIONS_CSV = ROOT / "config" / VERSION / "functions.csv"
+
+
 def load_functions():
     """address -> (size, thumb) for every piece of .text (config/us/functions.csv)."""
     out = {}
-    with open(ROOT / "config" / VERSION / "functions.csv") as f:
+    with open(FUNCTIONS_CSV) as f:
         for r in csv.DictReader(f):
             out[int(r["address"], 16)] = (int(r["size"]), r["thumb"] == "1")
     return out
@@ -236,6 +241,29 @@ def check():
     print("build/us/code.bin: OK")
 
 
+def setup(placed):
+    """objdiff targets for every unit, and objdiff.json."""
+    code = ORIG.read_bytes()
+    t = targets.Targets(ROOT, VERSION, code, BASE_ADDR, targets.load_functions(FUNCTIONS_CSV),
+                        load_names(ROOT / "symbols" / "functions.csv"),
+                        load_names(ROOT / "symbols" / "data.csv"))
+    by_obj = {}
+    for addr, obj, sec, size, name in placed:
+        by_obj.setdefault(obj, []).append(addr)
+    c_units = []
+    for src in sources():
+        obj = object_path(src)
+        unit = str(src.relative_to(ROOT).with_suffix(""))
+        c_units.append((unit, src, obj, sorted(by_obj.get(obj, []))))
+
+    def assemble(s_path, o_path):
+        run(["arm-none-eabi-as", "-mcpu=mpcore", "-mfpu=vfpv2", "-o", o_path, s_path])
+
+    units = t.write(c_units, str(BUILD), assemble)
+    targets.dump(targets.objdiff_json(units), ROOT / "objdiff.json")
+    print("objdiff.json: %d units" % len(units))
+
+
 def in_container():
     return shutil.which("wibo") is not None and shutil.which("arm-none-eabi-ld") is not None
 
@@ -245,6 +273,7 @@ def main():
     ap.add_argument("--no-check", action="store_true")
     ap.add_argument("--objects", action="store_true", help="compile the C only")
     ap.add_argument("--clean", action="store_true")
+    ap.add_argument("--setup", action="store_true", help="also write objdiff targets and objdiff.json")
     args = ap.parse_args()
 
     if args.clean:
@@ -274,6 +303,8 @@ def main():
     print("placed %d C functions (%d bytes)" % (len(placed), sum(p[3] for p in placed)))
     if not args.no_check:
         check()
+    if args.setup:
+        setup(placed)
     return 0
 
 
