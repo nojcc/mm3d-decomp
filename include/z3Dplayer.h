@@ -19,4 +19,36 @@
 #define PLAYER_LOOK_FIRST_PERSON 0x2 // the player's draw sets it each frame the view is first person
 #define PLAYER_PAD 0x129CC           // pointer to the pad state the player reads
 
+// The mask the player wears (Player_GetMask); from zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
+// include/z64player.h, where each is GET_MASK_FROM_IA of its item action. func_80894454 compares with
+// PLAYER_MASK_STONE at MM3D's value.
+typedef enum PlayerMask {
+    /* 0x00 */ PLAYER_MASK_NONE,
+    /* 0x01 */ PLAYER_MASK_TRUTH,
+    /* 0x02 */ PLAYER_MASK_KAFEIS_MASK,
+    /* 0x03 */ PLAYER_MASK_ALL_NIGHT,
+    /* 0x04 */ PLAYER_MASK_BUNNY,
+    /* 0x05 */ PLAYER_MASK_KEATON,
+    /* 0x06 */ PLAYER_MASK_GARO,
+    /* 0x07 */ PLAYER_MASK_ROMANI,
+    /* 0x08 */ PLAYER_MASK_CIRCUS_LEADER,
+    /* 0x09 */ PLAYER_MASK_POSTMAN,
+    /* 0x0A */ PLAYER_MASK_COUPLE,
+    /* 0x0B */ PLAYER_MASK_GREAT_FAIRY,
+    /* 0x0C */ PLAYER_MASK_GIBDO,
+    /* 0x0D */ PLAYER_MASK_DON_GERO,
+    /* 0x0E */ PLAYER_MASK_KAMARO,
+    /* 0x0F */ PLAYER_MASK_CAPTAIN,
+    /* 0x10 */ PLAYER_MASK_STONE,
+    /* 0x11 */ PLAYER_MASK_BREMEN,
+    /* 0x12 */ PLAYER_MASK_BLAST,
+    /* 0x13 */ PLAYER_MASK_SCENTS,
+    /* 0x14 */ PLAYER_MASK_GIANT,
+    /* 0x15 */ PLAYER_MASK_FIERCE_DEITY,
+    /* 0x16 */ PLAYER_MASK_GORON,
+    /* 0x17 */ PLAYER_MASK_ZORA,
+    /* 0x18 */ PLAYER_MASK_DEKU,
+    /* 0x19 */ PLAYER_MASK_MAX
+} PlayerMask;
+
 #endif

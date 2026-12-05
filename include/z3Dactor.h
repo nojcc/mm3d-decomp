@@ -106,7 +106,10 @@ typedef struct Actor {
     /* 0x070 */ float speed;
     /* 0x074 */ float gravity;
     /* 0x078 */ float terminalVelocity;
-    /* 0x07C */ char unk_07C[0x1A];
+    /* 0x07C */ char unk_07C[0x10];
+    /* 0x08C */ float depthInWater;
+    /* 0x090 */ char unk_090[0x4];
+    /* 0x094 */ uint16_t bgCheckFlags; // BGCHECKFLAG_*: 4 bytes later than the N64 game's
     /* 0x096 */ int16_t yawTowardsPlayer;
     /* 0x098 */ char unk_098[0x4];
     /* 0x09C */ float xzDistToPlayer;  // set by Actor_UpdateAll before the update
@@ -176,6 +179,9 @@ struct AnimationHeader;
 #define SKELANIME_DRAW_OPA_EX_QUEUE_CALL 0x40
 
 // Actor.flags bits, the N64 game's names.
+// Actor.bgCheckFlags bits, the N64 game's names.
+#define BGCHECKFLAG_WATER (1 << 5) // in water
+
 #define ACTOR_FLAG_UPDATE_CULLING_DISABLED (1 << 4) // updates even when off screen
 #define ACTOR_FLAG_CAN_PRESS_HEAVY_SWITCHES (1 << 17)
 #define ACTOR_FLAG_CAN_PRESS_SWITCHES (1 << 26)
