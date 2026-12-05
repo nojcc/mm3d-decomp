@@ -26,5 +26,7 @@ the game never names the file, use the N64 game's or OoT3D's name for the same c
 
 ## Where the C comes from
 
-Eight functions are Ocarina of Time 3D's matched C (zeldaret/oot3d, CC0), unchanged:
-the same source compiles to the same bytes in MM3D. See `docs/compiler.md`.
+So far, all of it is zeldaret's C (CC0): Ocarina of Time 3D's matched files and the N64
+Majora's Mask, compiled as is or over MM3D's struct layouts. Each file's header comment says
+which repository, commit and file it comes from, and what changed;
+[`docs/oot3d_shared.md`](../docs/oot3d_shared.md) lists every function with its evidence.

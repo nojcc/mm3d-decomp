@@ -1,53 +1,101 @@
 # Style & naming conventions
 
-MM3D is a C++ game built by Grezzo on the N64 *Majora's Mask* engine. The
-project uses the N64 decompilation's names where a function or field is shown to
-be the same one, the developers' own names where the binary attests them (assert
-paths, layout and widget names in RomFS), and plain placeholders everywhere
-else. Placeholders are always preferred over guessed names.
+MM3D is a C++ game Grezzo built on the N64 *Majora's Mask* engine, and it shares that engine
+with *Ocarina of Time 3D*. This project uses the names and code style of the zeldaret projects
+for those games ([zeldaret/mm](https://github.com/zeldaret/mm),
+[zeldaret/oot3d](https://github.com/zeldaret/oot3d)), so code and names move freely between
+them. Placeholders are always preferred over guessed names.
 
-## Files & modules
+## Where a name comes from
 
-- **One module = one original source file.** A module is named after the `.cpp`
-  file an assert string names, without the extension: `z_player.cpp` becomes
-  `src/z_player/`. See [`src/README.md`](../src/README.md) for the placement
-  tiers (`anchored`, `helper1`).
-- Decompiled functions are files named `<module>_<vaddr8>[_<name>].c`. The name
-  suffix appears only once a doc pins the function's role.
-- Findings go in the subsystem's doc under `docs/` (`player_draw.md`,
-  `camera.md`, `ui.md`, ...). File formats go in `docs/formats/`.
+Strongest evidence first:
+
+1. **A byte match with zeldaret's C.** If a function in zeldaret/oot3d or zeldaret/mm compiles to
+   this function's bytes (as is, or over MM3D's struct layout), it takes that function's name.
+   [`docs/oot3d_shared.md`](./oot3d_shared.md) lists every one so far.
+2. **The game's own strings.** Assert strings name the original source files
+   (`z_player.cpp(28254)`), and RomFS names layouts and widgets.
+3. **Structural alignment** with an N64 function: the same calls, constants, struct offsets
+   and control flow, point for point. One resemblance is not enough.
+4. **Otherwise a placeholder:** `FUN_<address>`, `DAT_<address>`, `unk_<offset>`.
+
+A function with no counterpart in the other games is named in the same pattern as its
+neighbours (`Flags_UnsetTreasure` next to `Flags_UnsetClear`). A better-evidenced name
+supersedes an older one; otherwise leave the existing name.
 
 ## Names
 
 | Kind | Convention | Example |
-|------|------------|---------|
-| Function | `Subsystem_Verb[Noun]`, matching the N64 name where the function is the same | `Play_Update`, `UiLayout_FindWidget` |
-| Unnamed function | Ghidra's default | `FUN_00204430` |
-| Global data | `g`-prefixed | `gCommonData`, `gNngxState` |
-| Unnamed global | Ghidra's default | `DAT_001f60b0` |
-| Struct / typedef | PascalCase, `typedef struct X { ... } X;` | `SaveData`, `RespawnData` |
-| Struct field | camelCase; unknown fields `unk_<offset>` | `buttonItems`, `unk_68` |
-| Constant | `UPPER_SNAKE`, grouped by prefix | `ITEM_MASK_DEKU`, `EQUIP_BUTTON_X` |
+|---|---|---|
+| Function | zeldaret's name; new ones `Subsystem_Verb[Noun]` | `Actor_Kill`, `Math3D_PlaneF` |
+| Actor function | `<Actor>_<Verb>`, as zeldaret/mm | `EnTest_Update` |
+| Unnamed function | `FUN_` + 8 lowercase hex digits | `FUN_00204430` |
+| Global data | `g` prefix; file-local `s` prefix | `gCommonData`, `sIChainHandlers` |
+| Unnamed global | `DAT_` + 8 lowercase hex digits | `DAT_001f60b0` |
+| Struct / typedef | PascalCase, `typedef struct X { ... } X;` | `PlayState`, `TriNorm` |
+| Struct field | camelCase, zeldaret's name; unknown fields `unk_<offset>` | `yawTowardsPlayer`, `unk_138` |
+| Constant | `UPPER_SNAKE`, grouped by prefix | `ITEM_MASK_DEKU` |
 
-## `include/z3D.h`
+## Source files
 
-- Every struct field carries its offset: `/* 0x14 */ uint8_t buttonSlots[4][5];`
-- Use the fixed-width types from `<stdint.h>`.
-- A trailing comment says what the field holds, or where it is documented, in a
-  few words.
-- A global declared `extern` carries its address: `extern NngxState gNngxState; // 0x007B2700`
+- **`src/game/<file>.cpp`**, one per original source file, named as the game's assert strings
+  name it (`z_actor.cpp`). Where the game never names the file, use the N64 game's or
+  OoT3D's name for the same code (`z_lib.cpp`, `sys_math3d.cpp`). Rules for a file are in
+  [`src/README.md`](../src/README.md).
+- **First line:** `/* armcc 5.04 b82 matched TU. */`
+- **Then a credit comment** for any C taken from another project: its repository and licence,
+  the commit, the file, and what changed. For example:
 
-## `symbols/functions.csv`
+  ```c
+  /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
+   * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/code/sys_math3d.c.
+   * Function bodies unchanged. Math3D_Plane is static here: MM3D inlines it. */
+  ```
 
-- Two columns, `vaddr,name`. The address is 8 lowercase hex digits with no `0x`.
-- Sorted by address. One row per function.
-- Addresses are for unpatched USA 1.1. Convert a 1.0 address with
-  `python3 tools/version_map.py <address>`.
+- **Bodies copied from zeldaret stay as they are** unless the match needs a change, and the
+  credit comment names each change. That keeps them diffable against the source.
+- **Code style is zeldaret/mm's:** 4-space indent, braces on the same line, braces on every
+  `if`, one declaration per line. Until a `.clang-format` is added, match the file you are in.
+- Wrap each file in `extern "C" { }`: the build finds a function by its unmangled name.
+
+## Headers (`include/`)
+
+| File | Holds |
+|---|---|
+| `types.h` | the short types (`s8` ... `f64`, `u32`) from OoT3D's `types.h` |
+| `z3D.h` | structures, globals and constants, as laid out in USA 1.1 |
+| `functions.h` | prototypes of the game's functions, grouped by source file |
+| `variables.h` | `extern` declarations of the game's globals |
+| `macros.h` | small macros shared with zeldaret (`SQ`, `ABS`) |
+| `global.h` | includes all of the above; a source file includes only this |
+
+- Every struct field carries its offset: `/* 0x14 */ u8 buttonSlots[4][5];`
+- A field's trailing comment says what it holds, or which doc has the evidence, in a few words.
+- A definition taken from zeldaret carries a one-line credit above it:
+  `// From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64math.h.`
+- A global the C uses is declared `extern` in `variables.h`, and its address goes in
+  `symbols/data.csv`, where the build looks it up.
+
+## `symbols/`
+
+- `functions.csv` and `data.csv`: two columns, `vaddr,name`. The address is 8 lowercase hex
+  digits with no `0x`, for unpatched USA 1.1.
+- Sorted by address, one row per symbol. The build places a C function by looking its name up
+  here, so a name in C and in this file must agree.
+- Convert a 1.0 address with `python3 tools/version_map.py <address>`.
+- `config/us/functions.csv` (every function's address and size) is generated by
+  `tools/gen_functions.py`. Never edit it by hand ([`function_table.md`](./function_table.md)).
+
+## Docs
+
+- Evidence goes in the subsystem's doc under `docs/` (`camera.md`, `player_draw.md`, ...), file
+  formats in `docs/formats/`. A function matched from zeldaret's C goes in
+  [`oot3d_shared.md`](./oot3d_shared.md) with its address and what the match shows.
+- Every address in a doc is USA 1.1 unless its header says otherwise.
 
 ## Hard rules
 
-- **Evidence first.** A name lands with the doc that justifies it, in the same
-  commit. Never invent a name the evidence does not support.
-- **A better-evidenced name supersedes an older one.** Otherwise leave the
-  existing name.
+- **Evidence first.** A name lands with the doc that justifies it, in the same commit.
 - **No game data** in the repository, in any form.
+- **Generated files are regenerated, not edited:** `config/us/functions.csv`, `objdiff.json`,
+  `progress/report.json`.
