@@ -4,7 +4,10 @@ MM3D was compiled with **ARM Compiler 5.04, build 82** (`armcc`), not the RVCT
 4.0 build 821 that Ocarina of Time 3D uses.
 
 **Status: provisional.** The build and the flags stand until a function of more than
-1 KB matches; the probe functions so far are 12 to 64 bytes.
+1 KB matches. 69 functions match today (`docs/oot3d_shared.md`), all from OoT3D's or the N64
+game's C. The largest is `Math3D_TriVsTriIntersect` (`0x502CB8`, 648 bytes, two loops, an
+inlined callee, float compares). No function in the N64 files probed so far is 1 KB or more and
+close enough to MM3D's to rewrite.
 
 ## Evidence
 
