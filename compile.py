@@ -8,6 +8,7 @@ Pipeline (USA 1.1, `us`):
                                 -> build/us/base.s (.incbin)     -> build/us/base.o
     3. one output section per piece, pinned at its address       -> build/us/code.ld
     4. arm-none-eabi-ld + objcopy                                -> build/us/code.bin
+       (then armlink's --branchnop, on by default: a branch to the next instruction is a NOP)
     5. md5 against config/checksum.md5
 
 A C function goes back at the address of the function it decompiles: its name is
@@ -36,6 +37,7 @@ import hashlib
 import os
 import re
 import shutil
+import struct
 import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
@@ -275,6 +277,27 @@ def link():
     run(["arm-none-eabi-objcopy", "-O", "binary", "code.elf", "code.bin"], cwd=BUILD)
 
 
+R_ARM_JUMP24 = 29
+B_TO_NEXT = 0xEAFFFFFF  # b <the next instruction>
+NOP = 0xE1A00000  # mov r0, r0
+
+
+def branch_nops(placed):
+    """armlink's --branchnop, on by default, which arm-none-eabi-ld does not do: a relocated branch
+    that lands on the next instruction becomes a NOP. A C function that tail-calls the function
+    after it (one the game falls through into) needs it."""
+    path = BUILD / "code.bin"
+    built = bytearray(path.read_bytes())
+    for addr, obj, sec, _size, _name in placed:
+        e = Elf.load(obj)
+        index = next(s["index"] for s in e.sections if s["name"] == sec)
+        for off, typ, _k in e.relocations().get(index, []):
+            o = addr - BASE_ADDR + off
+            if typ == R_ARM_JUMP24 and struct.unpack_from("<I", built, o)[0] == B_TO_NEXT:
+                struct.pack_into("<I", built, o, NOP)
+    path.write_bytes(bytes(built))
+
+
 def check(placed):
     want = (ROOT / "config" / "checksum.md5").read_text().split()[0]
     built = (BUILD / "code.bin").read_bytes()
@@ -378,6 +401,7 @@ def main():
     image_size = ORIG.stat().st_size
     write_base_and_script(placed, undefined, functions, names, data_names, image_size)
     link()
+    branch_nops(placed)
     print("placed %d C functions (%d bytes)" % (len(placed), sum(p[3] for p in placed)))
     if not args.no_check:
         check(placed)

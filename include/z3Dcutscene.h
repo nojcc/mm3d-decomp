@@ -3,11 +3,27 @@
 #define MM3D_Z3DCUTSCENE_H
 
 #include "types.h"
+#include "z3Dmath.h"
+
+// What an actor does in a cutscene (command "dousa"); from zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
+// include/z64cutscene.h. Cutscene_ActorTranslateAndYawSmooth reads startFrame, endFrame, startPos
+// and endPos at the N64 game's offsets.
+typedef struct CsCmdActorCue {
+    /* 0x00 */ u16 id;
+    /* 0x02 */ u16 startFrame;
+    /* 0x04 */ u16 endFrame;
+    /* 0x06 */ Vec3us rot;
+    /* 0x0C */ Vec3i startPos;
+    /* 0x18 */ Vec3i endPos;
+    /* 0x24 */ Vec3f normal;
+} CsCmdActorCue; // size = 0x30
 
 typedef struct CutsceneContext {
     /* 0x000 */ char unk_000[0x20];
-    /* 0x020 */ uint16_t frames;
-    /* 0x022 */ char unk_022[0x23E];
+    /* 0x020 */ uint16_t curFrame;
+    /* 0x022 */ char unk_022[0x22];
+    /* 0x044 */ CsCmdActorCue* actorCues[10]; // one per cue channel; the count is the N64 game's
+    /* 0x06C */ char unk_06C[0x1F4];
     /* 0x260 */ void* script;
     /* 0x264 */ uint8_t state; // 2 while a script runs
 } CutsceneContext;
@@ -37,13 +53,6 @@ typedef struct CsCmdText {
     /* 0x8 */ uint16_t altTextId1; // follows the first answer of a choice, or replaces textId (types 4 and 5)
     /* 0xA */ uint16_t altTextId2; // follows any other answer
 } CsCmdText;                       // size = 0xC
-
-typedef struct CsCmdActorCue {
-    /* 0x00 */ uint16_t id;
-    /* 0x02 */ uint16_t startFrame;
-    /* 0x04 */ uint16_t endFrame;
-    /* 0x06 */ char unk_06[0x2A];
-} CsCmdActorCue; // size = 0x30
 
 #define CS_CMD_TEXT 10
 #define CS_CMD_CAMERA 90

@@ -4,6 +4,14 @@
 
 #include "types.h"
 
+// The play state's message context (PlayState +0x8020); the N64 game's MessageContext, as far as
+// func_80152CAC reads it.
+typedef struct MessageContext {
+    /* 0x000 */ char unk_000[0x348];
+    /* 0x348 */ u16 ocarinaAction; // OcarinaSongActionId
+    /* 0x34A */ char unk_34A[0x2E0];
+} MessageContext; // size = 0x62A
+
 // The songs' names alone, in docs/message.md's order (not the list's: the Lullaby's intro is tenth).
 #define MESSAGE_SONG_NAMES 0x4E39
 // A message's text is compiled into elements; the printer shows them over time (docs/message.md).

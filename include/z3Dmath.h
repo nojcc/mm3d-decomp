@@ -16,6 +16,12 @@ typedef struct Vec3s {
     /* 0x4 */ int16_t z;
 } Vec3s; // size = 0x6
 
+typedef struct Vec3us {
+    /* 0x0 */ u16 x;
+    /* 0x2 */ u16 y;
+    /* 0x4 */ u16 z;
+} Vec3us; // size = 0x6
+
 // From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64math.h.
 typedef struct Vec3i {
     /* 0x0 */ s32 x;
@@ -55,5 +61,14 @@ typedef struct VecGeo {
 
 // zeldaret/mm (CC0-1.0), include/z64math.h: VecSph and VecGeo are one struct.
 typedef VecGeo VecSph;
+
+// From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64math.h.
+#define VEC3F_LERPIMPDST(dst, v0, v1, t)                \
+    {                                                   \
+        (dst)->x = (v0)->x + (((v1)->x - (v0)->x) * t); \
+        (dst)->y = (v0)->y + (((v1)->y - (v0)->y) * t); \
+        (dst)->z = (v0)->z + (((v1)->z - (v0)->z) * t); \
+    }                                                   \
+    (void)0
 
 #endif
