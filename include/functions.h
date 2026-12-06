@@ -136,6 +136,7 @@ struct CutsceneEntry* CutsceneManager_GetCutsceneEntry(s16 csId);               
 s32 Cutscene_IsCueInChannel(struct PlayState* play, u16 cueType);                             // 0x296ADC
 s32 Cutscene_GetCueChannel(struct PlayState* play, u16 cueType);                              // 0x2B4EA8
 void Actor_PlaySfx(struct Actor* actor, u32 sfxId); // 0x226000: MM3D's sound ids are wider than the N64 game's u16
+void Actor_PlaySfx_Flagged(struct Actor* actor, u32 sfxId); // 0x3C3268
 void Animation_ChangeImpl(SkelAnime* skelAnime, struct AnimationHeader* animation, f32 playSpeed, f32 startFrame,
                           f32 endFrame, u8 mode, f32 morphFrames, s8 taper);     // 0x48E850
 void Actor_WorldToActorCoords(struct Actor* actor, Vec3f* offset, Vec3f* point); // 0x514CFC
@@ -277,6 +278,8 @@ s8 SubS_GetObjectSlot(s16 objectId, struct PlayState* play);               // 0x
 void DynaPolyActor_SetActorOnTop(struct DynaPolyActor* dynaActor);         // 0x1F066C
 void DynaPolyActor_SetSwitchPressed(struct DynaPolyActor* dynaActor);      // 0x1F067C
 void DynaPolyActor_SetHeavySwitchPressed(struct DynaPolyActor* dynaActor); // 0x1F0728
+s32 DynaPolyActor_IsSwitchPressed(struct DynaPolyActor* dynaActor);        // 0x486EF4
+s32 DynaPolyActor_IsHeavySwitchPressed(struct DynaPolyActor* dynaActor);   // 0x4A7FFC
 
 // The C library. armcc compiles memset(p, 0, n) to a call of __aeabi_memclr (0x16E4E0) and
 // __sqrtf to one VSQRT (and __fabsf to one VABS); sqrtf, fabsf and bzero are the N64 game's names for them.

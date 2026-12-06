@@ -2,6 +2,8 @@
 #ifndef MM3D_Z3DSFX_H
 #define MM3D_Z3DSFX_H
 
+// EnMinideath_Dead's sound, played every frame; the N64 game's passes NA_SE_EN_COMMON_EXTINCT_LEV - SFX_FLAG.
+#define NA_SE_EN_COMMON_EXTINCT_LEV 0x1000688
 // EffectSsEnFire_SpawnVec3f's ignition sound; the N64 game's 0x2822.
 #define NA_SE_EV_FLAME_IGNITION 0x1000278
 // EnElfgrp's fairy group, played every frame; the N64 game's 0x2988 with SFX_FLAG off.

@@ -15,6 +15,9 @@ typedef struct BgDblueBalance {
     /* 0x000 */ DynaPolyActor dyna;
     /* 0x20C */ char unk_20C[0x1C];
     /* 0x228 */ s16 unk_228; // mm's unk_178
+    /* 0x22A */ char unk_22A[0x6];
+    /* 0x230 */ s8 isSwitchPressed;
+    /* 0x231 */ s8 isHeavySwitchPressed;
 } BgDblueBalance;
 
 void func_80B833A8(BgDblueBalance* self); // 0x4C500C

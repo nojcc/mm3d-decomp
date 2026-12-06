@@ -19,6 +19,8 @@ typedef struct EnGs {
     /* 0x250 */ EnGsActionFunc actionFunc;
     /* 0x254 */ char unk_254[0x1C];
     /* 0x270 */ Vec3f unk_270[2]; // mm's unk_1B0
+    /* 0x288 */ char unk_288[0xC];
+    /* 0x294 */ s16 unk_294; // mm's unk_1D4
 } EnGs;
 
 void func_8099807C(EnGs* self, PlayState* play); // 0x2A786C
