@@ -9,9 +9,17 @@
 extern "C" {
 #endif
 
+struct EnTsn;
+
+typedef void (*EnTsnActionFunc)(struct EnTsn*, PlayState*);
+
 typedef struct EnTsn {
     /* 0x000 */ Actor actor;
-} EnTsn; // size = 0x1F8 (at least)
+    /* 0x1F8 */ char unk_1F8[0x2D8];
+    /* 0x4D0 */ EnTsnActionFunc actionFunc;
+} EnTsn;
+
+void EnTsn_Seahorse_Idle(EnTsn* self, PlayState* play); // 0x5843EC
 
 #ifdef __cplusplus
 }
