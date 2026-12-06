@@ -136,21 +136,24 @@ u8 Message_GetState(struct MessageContext* msgCtx);                             
 s32 Message_ShouldAdvance(struct PlayState* play);                                                           // 0x1AD990
 f32 Rand_ZeroFloat(f32 scale);                                                                               // 0x218418
 s32 Actor_OfferGetItem(struct Actor* actor, struct PlayState* play, s32 getItemId, f32 xzRange, f32 yRange); // 0x4B13E8
-void Actor_MoveWithGravity(struct Actor* actor);                                                             // 0x212988
-void AudioOcarina_SetInstrument(u8 ocarinaInstrumentId);                                                     // 0x1DF230
-void AudioOcarina_SetPlaybackSong(s8 songIndexPlusOne, u8 playbackState);                                    // 0x1CEF54
-f32 Math_SmoothStepToF(f32* pValue, f32 target, f32 fraction, f32 step, f32 minStep);                        // 0x222FD8
-s32 Math_StepToF(f32* pValue, f32 target, f32 step);                                                         // 0x22CDFC
-struct Actor* Item_DropCollectible(struct PlayState* play, Vec3f* spawnPos, u32 params);                     // 0x238174
-s32 func_800A8150(s32 index);                                                                                // 0x418D08
-s32 Actor_HasParent(struct Actor* actor, struct PlayState* play);                                            // 0x389A78
-s32 SkelAnime_Update(SkelAnime* skelAnime);                                                                  // 0x4E7918
-s32 Player_GetMask(struct PlayState* play);                                                                  // 0x24B230
-s32 Math_ScaledStepToS(s16* pValue, s16 target, s16 step);                                                   // 0x22E13C
-s32 Player_SetCsActionWithHaltedActors(struct PlayState* play, struct Actor* csActor, u8 csAction);          // 0x20420C
-s32 Player_InCsMode(struct PlayState* play);                                                                 // 0x1E71C0
-void Actor_GetProjectedPos(struct PlayState* play, Vec3f* worldPos, Vec3f* projectedPos, f32* invW);         // 0x1BFE30
-u32 SurfaceType_GetData(CollisionContext* colCtx, CollisionPoly* poly, s32 bgId, s32 dataIdx);               // 0x220574
+// mm's CollisionCheck_SpawnShieldParticles takes (play, v); MM3D's also takes a third argument, 8 from EnFz_Damaged.
+void CollisionCheck_SpawnShieldParticles(struct PlayState* play, Vec3f* v, s32 arg2);                      // 0x237868
+void SoundSource_PlaySfxAtFixedWorldPos(struct PlayState* play, Vec3f* worldPos, u32 duration, u32 sfxId); // 0x23AE54
+void Actor_MoveWithGravity(struct Actor* actor);                                                           // 0x212988
+void AudioOcarina_SetInstrument(u8 ocarinaInstrumentId);                                                   // 0x1DF230
+void AudioOcarina_SetPlaybackSong(s8 songIndexPlusOne, u8 playbackState);                                  // 0x1CEF54
+f32 Math_SmoothStepToF(f32* pValue, f32 target, f32 fraction, f32 step, f32 minStep);                      // 0x222FD8
+s32 Math_StepToF(f32* pValue, f32 target, f32 step);                                                       // 0x22CDFC
+struct Actor* Item_DropCollectible(struct PlayState* play, Vec3f* spawnPos, u32 params);                   // 0x238174
+s32 func_800A8150(s32 index);                                                                              // 0x418D08
+s32 Actor_HasParent(struct Actor* actor, struct PlayState* play);                                          // 0x389A78
+s32 SkelAnime_Update(SkelAnime* skelAnime);                                                                // 0x4E7918
+s32 Player_GetMask(struct PlayState* play);                                                                // 0x24B230
+s32 Math_ScaledStepToS(s16* pValue, s16 target, s16 step);                                                 // 0x22E13C
+s32 Player_SetCsActionWithHaltedActors(struct PlayState* play, struct Actor* csActor, u8 csAction);        // 0x20420C
+s32 Player_InCsMode(struct PlayState* play);                                                               // 0x1E71C0
+void Actor_GetProjectedPos(struct PlayState* play, Vec3f* worldPos, Vec3f* projectedPos, f32* invW);       // 0x1BFE30
+u32 SurfaceType_GetData(CollisionContext* colCtx, CollisionPoly* poly, s32 bgId, s32 dataIdx);             // 0x220574
 f32 BgCheck_EntityRaycastFloor5_3(struct PlayState* play, CollisionContext* colCtx, CollisionPoly** outPoly, s32* bgId,
                                   struct Actor* actor, Vec3f* pos); // 0x190ED8
 f32 Math_CosS(u16 angle);                                  // 0x229260: MM3D's sine and cosine take the angle unsigned
