@@ -36,7 +36,8 @@ void Flags_SetCollectible(struct PlayState* play, s32 flag);
 // counterpart.
 void* func_003B9C2C(struct Actor* actor, struct PlayState* play, s32 arg2, s32 arg3); // 0x3B9D84
 // MM3D's: frees the model func_003B9C2C made and clears the pointer; Destroy calls it. Mm has no counterpart.
-void func_0048E654(void** model); // 0x48E7AC
+void func_0048E654(void** model);                     // 0x48E7AC
+void Actor_SetFocus(struct Actor* actor, f32 height); // 0x3C3C4C
 void ActorShape_Init(ActorShape* shape, f32 yOffset, ActorShadowFunc shadowDraw, f32 shadowScale);
 void ActorShadow_Draw(struct Actor* actor, struct Lights* lights, struct PlayState* play, s32 arg3, Color_RGBA8* color);
 void ActorShadow_DrawCircle(struct Actor* actor, struct Lights* lights, struct PlayState* play); // 0x203890
