@@ -208,6 +208,7 @@ struct AnimationHeader;
 #define ACTOR_FLAG_TALK_OFFER_AUTO_ACCEPTED (1 << 16)
 #define ACTOR_FLAG_CAN_PRESS_HEAVY_SWITCHES (1 << 17)
 #define ACTOR_FLAG_CAN_PRESS_SWITCHES (1 << 26)
+#define ACTOR_FLAG_LOCK_ON_DISABLED (1 << 27) // cannot be locked onto
 
 // An actor with dynamic collision (a platform, a block); the N64 game's DynaPolyActor, as far as
 // the functions here read it.
