@@ -174,9 +174,15 @@ void Audio_PlaySfx_MessageCancel(void);                                         
 s32 Inventory_GetAmmo(s32 item);                                                           // 0x224CE8
 void Message_BombersNotebookQueueEvent(struct PlayState* play, u16 event, s32 arg2);       // 0x2202DC
 void CollisionCheck_HitEffects(struct PlayState* play, Collider* at, ColliderElement* atElem, Collider* ac,
-                               ColliderElement* acElem, Vec3f* hitPos);     // 0x4C8694
-s32 Math3D_CylVsCylOverlap(Cylinderf* ca, Cylinderf* cb, f32* overlapSize); // 0x436330
-s32 Math3D_SphVsCylOverlap(Spheref* sph, Cylinderf* cyl, f32* overlapSize); // 0x486E40
+                               ColliderElement* acElem, Vec3f* hitPos);      // 0x4C8694
+s32 Math3D_CylVsCylOverlap(Cylinderf* ca, Cylinderf* cb, f32* overlapSize);  // 0x436330
+s32 Math3D_SphVsCylOverlap(Spheref* sph, Cylinderf* cyl, f32* overlapSize);  // 0x486E40
+s32 Collider_InitCylinder(struct PlayState* play, ColliderCylinder* cyl);    // 0x296978
+s32 Collider_DestroyCylinder(struct PlayState* play, ColliderCylinder* cyl); // 0x2969E4
+s32 Collider_SetCylinder(struct PlayState* play, ColliderCylinder* cyl, struct Actor* actor,
+                         ColliderCylinderInit* src);                                                    // 0x2D8FF4
+void Collider_UpdateCylinder(struct Actor* actor, ColliderCylinder* cyl);                               // 0x2183FC
+s32 CollisionCheck_SetAT(struct PlayState* play, CollisionCheckContext* colChkCtx, Collider* collider); // 0x2201E8
 void CollisionCheck_SetOCvsOC(struct PlayState* play, Collider* leftCol, ColliderElement* leftElem, Vec3f* leftPos,
                               Collider* rightCol, ColliderElement* rightElem, Vec3f* rightPos,
                               f32 overlapSize);                                                      // 0x4E91AC
