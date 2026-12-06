@@ -1,6 +1,11 @@
 #!/bin/sh
 # pre-push: every check (tools/check.py), in the build image. Nothing is pushed unless all
 # of them pass. Installed by tools/install_hooks.sh.
+#
+# A push whose changed files are all outside the game build (no_build_path below) skips the
+# four checks that rebuild or re-derive from it: objects, build, locations and report-fresh.
+# Everything else, the leak guards included, still runs. A path not on that list, or a push
+# whose base the remote does not have here, runs every check.
 set -eu
 ROOT=$(git rev-parse --show-toplevel)
 ZERO=0000000000000000000000000000000000000000
@@ -12,17 +17,39 @@ if [ -n "$(git status --porcelain --untracked-files=no)" ]; then
     exit 1
 fi
 
+# Files that feed none of the build checks: the site generator, CI, the hooks, the tests and
+# prose. docs/ is on the list but for the three pages tools/source_locations.py,
+# code_layout.py and runtime_library.py generate, which the locations check compares.
+no_build_path() {
+    case "$1" in
+    docs/code_layout.md | docs/runtime_library.md | docs/source_file_attribution.md) return 1 ;;
+    docs/* | tools/site/* | .github/* | .githooks/* | tests/*) return 0 ;;
+    README.md | CONTRIBUTING.md | LICENSE* | .gitignore) return 0 ;;
+    *) return 1 ;;
+    esac
+}
+
 # The leak guard checks the commits being pushed: from what the remote has to what is pushed.
+GAME_CHANGE=0
 while read -r _local_ref local_sha _remote_ref remote_sha; do
     [ "$local_sha" = "$ZERO" ] && continue  # deleting a branch
     if [ "$remote_sha" != "$ZERO" ] && git cat-file -e "$remote_sha^{commit}" 2>/dev/null; then
         DIFF_BASE=$remote_sha
         export DIFF_BASE
+        for f in $(git diff --name-only "$remote_sha" "$local_sha"); do
+            no_build_path "$f" || GAME_CHANGE=1
+        done
+    else
+        GAME_CHANGE=1  # a new branch, or a base not fetched here: no diff to judge by
     fi
 done
 
 if ! docker info >/dev/null 2>&1; then
     echo "pre-push: Docker is not running; the checks run in the build image. Start Docker and retry." >&2
     exit 1
+fi
+if [ "$GAME_CHANGE" = 0 ]; then
+    echo "pre-push: no file the game build reads changed; skipping objects, build, locations and report-fresh." >&2
+    exec "$ROOT/tools/docker-build.sh" python3 tools/check.py --skip objects,build,locations,report-fresh
 fi
 "$ROOT/tools/docker-build.sh" python3 tools/check.py

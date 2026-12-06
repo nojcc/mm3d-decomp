@@ -247,7 +247,12 @@ layout, runtime library, progress categories) and a fresh progress report compar
 committed one. [`CONTRIBUTING.md`](../CONTRIBUTING.md#checks) lists them.
 
 - **Git hooks** (`.githooks/`, installed by `sh tools/install_hooks.sh`): pre-commit runs the
-  formatting and lint checks, pre-push runs all of them in the build image, on a clean tree.
+  formatting and lint checks, pre-push runs all of them in the build image, on a clean tree. A
+  push that changes only files the game build does not read (`docs/` but for the three generated
+  pages, `tools/site/`, `.github/`, `.githooks/`, `tests/`, `README.md`, `CONTRIBUTING.md`,
+  `LICENSE`, `.gitignore`) skips `objects`, `build`, `locations` and `report-fresh`; the rest,
+  the leak guards included, still run. Any other file, or a base the remote does not have here,
+  runs every check.
 - **CI** (`.github/workflows/pr.yml`) never sees the game. On every pull request and push it
   installs the pinned tools and runs `tools/check.py`, where the four checks that need the game
   (`build`, `game-bytes`, `locations`, `report-fresh`) skip; a second job downloads the compiler
