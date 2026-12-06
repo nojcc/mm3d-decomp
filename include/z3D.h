@@ -31,5 +31,6 @@
 #include "z3Dsnap.h"
 #include "z3Dobject.h"
 #include "z3Dquake.h"
+#include "z3Deff_tire_mark.h"
 
 #endif
