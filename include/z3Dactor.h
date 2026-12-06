@@ -175,7 +175,8 @@ typedef struct Actor {
     /* 0x12C */ struct Actor* child;  // the actor it spawned or holds (MsgEvent_FocusToChild)
     /* 0x130 */ char unk_130[0x4];
     /* 0x134 */ struct Actor* next; // in its category's list
-    /* 0x138 */ char unk_138[0x8];
+    /* 0x138 */ ActorFunc init;     // cleared once it has run (Horse_IsActive)
+    /* 0x13C */ char unk_13C[0x4];
     /* 0x140 */ ActorFunc update; // Actor_Kill clears update and draw
     /* 0x144 */ ActorFunc draw;
     /* 0x148 */ char unk_148[0xB0];
@@ -279,6 +280,7 @@ typedef struct DynaPolyActor {
 
 #define ACTOR_PLAYER 0 // the player's actor id
 
+#define ACTORCAT_BG 1
 #define ACTORCAT_PLAYER 2
 #define ACTORCAT_PROP 6
 
