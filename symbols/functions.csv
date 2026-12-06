@@ -215,6 +215,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 002116b8,Player_ResetLook,,,
 00212988,Actor_MoveWithGravity,,,
 00212bcc,CollisionCheck_SetAC,,,
+002130a4,CollisionCheck_SetOC,,,
 0021312c,Play_GetCamera,,,
 00213c20,Actor_Find,,,
 00213c54,FaceChange_UpdateBlinkingNonHuman,,,
@@ -363,6 +364,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 002b40a4,OLib_Vec3fToVecGeo,,,
 002b40e4,Math_Vec3f_Scale,,,
 002b49c8,EnBaba_Talk,,,
+002b4c70,Collider_SetSphere,,,
 002b4ea8,Cutscene_GetCueChannel,,,
 002b8bac,BgCheck_InitializeStaticLookup,,,
 002b97dc,EnMs_Sell,,,
@@ -392,6 +394,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 002d8250,Actor_TestFloorInDirection,,,
 002d82f0,EnBaba_GaveBlastMask,,,
 002d8f54,Actor_Noop,,,
+002d8f58,Collider_SetCylinderType1,,,
 002d8ff4,Collider_SetCylinder,,,
 002e9df0,BgUmajump_StopCutscene,,,
 002ea114,EnFz_Damaged,,,
@@ -429,6 +432,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00313d94,func_80A671CC,,,
 00316d7c,func_808B066C,,,
 00316f4c,Play_SaveAtStatue,,,
+0031b3a0,EffectSsDeadDb_Spawn,,,
 0031f00c,EnDrs_Init,,,
 00320b38,func_80ACE4C8,,,
 00324ac4,EnMaruta_WaitToFlatten,,,
@@ -472,6 +476,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0034eef0,FUN_0034eef0,,Collider_ResetCylinderOC,"byte match with this counterpart; ambiguous: a cylinder's and a sphere's OC resets compile to the same code, and 3 game functions have it; no placed caller, table or literal pool names it"
 0034ef28,Collider_DestroyTris,,,
 0034f2e4,DmNb_Update,,,
+0034fde4,EffectSsDeadDd_Spawn,,,
 0034ff1c,EffectSsKFire_Spawn,,,
 00357f10,EnGamelupy_Idle,,,
 0035cefc,func_80C204F0,,,
@@ -609,7 +614,9 @@ vaddr,name,mangled,candidate,candidate_evidence
 00418538,MsgEvent_SetSwitchFlag,,,
 00418d08,func_800A8150,,,
 0041a454,Actor_TextboxIsClosing,,,
+00420444,EffectSsBomb2_SpawnLayered,,,
 00420a2c,EffectSsExtra_Update,,,
+00420a78,EffectSsHitmark_SpawnFixedScale,,,
 004212f4,EnAob01_Race_SkipNonRaceCutscene,,,
 00424cd4,EnElfgrp_Update,,,
 00425c64,func_80ACE51C,,,
@@ -643,6 +650,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0044a750,FUN_0044a750,,Math_Vec3f_DiffY,"byte match with this counterpart; ambiguous: 2 zeldaret functions and 2 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 0044c7b8,Actor_SetClosestSecretDistance,,,
 0044c7e0,Actor_FindSharedMemoryEntry,,,
+0044fc5c,Collider_QuadSetNearestAC,,,
 0044fe0c,Cutscene_ActorTranslateAndYawSmooth,,,
 00451440,DynaPoly_SetBgActor,,,
 004518d4,FUN_004518d4,,Effect_GetPlayState,"byte match with this counterpart; ambiguous: 12 zeldaret functions and 26 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
@@ -846,6 +854,8 @@ vaddr,name,mangled,candidate,candidate_evidence
 00503ab4,FUN_00503ab4,,Flags_GetClearTemp,"byte match with this counterpart; ambiguous: 4 zeldaret functions and 3 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 00503b04,FUN_00503b04,,Actor_WorldDistXZToPoint,"byte match with this counterpart; ambiguous: 30 zeldaret functions and 49 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 00503c6c,CollisionCheck_SetSphereHitFX,,,
+00504b30,CollisionCheck_OC_JntSphVsCyl,,,
+00504c0c,CollisionCheck_OC_CylVsJntSph,,,
 00508328,func_005081C8,,,
 005085d4,Player_IsFacingActor,,,
 00508644,func_80B8330C,,,

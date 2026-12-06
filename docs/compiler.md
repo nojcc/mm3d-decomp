@@ -145,6 +145,19 @@ with a placed function also have one of those functions. That is a lower bound: 
 known file, from a counterpart or a location string. Such functions stay near misses. No unions,
 integer-typed fields, `memcpy` or other workarounds stand in for them.
 
+**Whole float structs.** The same split shows in struct assignment. Where the core registers left free
+would not hold the struct, the game copies a `Cylinderf` or `Spheref` with VLDM/VSTM. b82 copies it with
+LDM/STM and saves registers to do so. The game's `Collider_SetCylinder` (`0x2D8FF4`),
+`Collider_SetCylinderType1` and `Collider_SetSphere` are near misses for this reason alone. Where enough
+core registers are free, as in `Collider_InitAndSetSphere`, both use LDM/STM. `--sites` does not count
+these.
+
+**Integers held in VFP registers.** The game's compiler also keeps an integer or pointer in a VFP
+register across calls. The effect spawners load their last stack argument (`life`, or Hahen's display
+list) into s16 with VLDR, save d8, and store it after the calls with VSTR. b82 keeps the value in a core
+register, or spills it when none is free. Near misses for this reason: `EffectSsDeadDb_Spawn`,
+`EffectSsDeadDd_Spawn`, and mm's `func_800B31BC` (`0x34FE9C`). `--sites` does not count these either.
+
 ```bash
 python3 tools/probes/float_copy.py --combos     # the game, the build's flags, the option sweep
 python3 tools/probes/float_copy.py --builds     # the probe under every build in tools_cache/armcc

@@ -515,3 +515,23 @@ day,address,name,outcome,words_off,reason
 5,0038c228,FUN_0038c228,match,,cylinder-shaped OC reset; candidate Collider_ResetCylinderOC
 5,0038c260,FUN_0038c260,match,,cylinder-shaped OC reset; candidate Collider_ResetCylinderOC
 5,0021ba0c,Collider_InitElement,skipped,,a struct copy whose layout is not yet known
+5,002130a4,CollisionCheck_SetOC,match,,"listed as SetAC; it fills colOC (0x1C4), so it is SetOC"
+5,002d8ff4,Collider_SetCylinder,near_miss,5,"Cylinderf copied with VLDM/VSTM in the game, LDM/STM in b82"
+5,002d8f58,Collider_SetCylinderType1,near_miss,7,"Cylinderf copied with VLDM/VSTM in the game, LDM/STM in b82"
+5,002b4c70,Collider_SetSphere,near_miss,7,"Spheref copied with VLDM/VSTM in the game, LDM/STM in b82"
+5,002b4d30,Collider_InitAndSetSphere,skipped,,needs Collider_InitElement and the default base and dim tables
+5,00220288,Collider_UpdateCylinder,skipped,,mislabelled: converts the player's position to Vec3s into a global; not UpdateCylinder
+5,0044fc5c,Collider_QuadSetNearestAC,match,,AC_BOUNCED is bit 7 as in mm (the header had bit 2); ResetACElement clears pointers first
+5,004f8afc,FUN_004f8afc,skipped,,a LineOC variant with a float argument and a second line-check table at 0x668858; no name evidence
+5,00221edc,CollisionCheck_LineOC,skipped,,a copy of the LineOC shape; the placed LineOC is static in this file
+5,00504b30,CollisionCheck_OC_JntSphVsCyl,match,,Math_Vec3f_Copy for the Vec3f positions
+5,00504c0c,CollisionCheck_OC_CylVsJntSph,match,,JntSphVsCyl inlined with the colliders swapped
+5,00420a78,EffectSsHitmark_SpawnFixedScale,match,,MM3D's hitmark params set a halfword at 0x6 to 1
+5,00420444,EffectSsBomb2_SpawnLayered,match,,MM3D's Bomb2 params have a byte at 0x29 cleared after drawMode
+5,0034fe9c,func_800B31BC,blocked,32,"listed as EnIce_SpawnFlying; it is mm's func_800B31BC (DeadDs, gZeroVec3f). The game copies the s32 life argument through s16 (VLDR/VSTR), b82 through a core register"
+5,004f3f8c,FUN_004f3f8c,skipped,,"listed as IcePiece; spawns effect 0x18 with (s16, f32, s16) params; no counterpart"
+5,001f3eec,FUN_001f3eec,skipped,,listed as DeadDs; spawns effect 0xF with a negated last argument; no counterpart
+5,0031b3a0,EffectSsDeadDb_Spawn,near_miss,17,"life kept in s16 across the calls in the game, in a core register by b82"
+5,0034fde4,EffectSsDeadDd_Spawn,near_miss,19,"life kept in s16 across the calls in the game, spilled by b82"
+5,001e63d0,FUN_001e63d0,blocked,,"Hahen-shaped (effect 0xF); its display list is kept in s16 across the calls, which b82 does not do"
+5,004208dc,FUN_004208dc,skipped,,a second Hahen-shaped spawner; same VFP-held argument

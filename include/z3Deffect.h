@@ -207,6 +207,56 @@ typedef struct {
     /* 0x16 */ s16 bodyPart;
 } EffectSsEnFireInitParams; // size = 0x18
 
+typedef struct {
+    /* 0x00 */ Vec3f pos;
+    /* 0x0C */ Vec3f velocity;
+    /* 0x18 */ Vec3f accel;
+    /* 0x24 */ s16 scale;
+    /* 0x26 */ s16 scaleStep;
+    /* 0x28 */ Color_RGBA8 primColor;
+    /* 0x2C */ Color_RGBA8 envColor;
+    /* 0x30 */ s32 life;
+} EffectSsDeadDbInitParams; // size = 0x34
+
+typedef enum {
+    /* 0 */ DEADDD_TYPE_0,
+    /* 1 */ DEADDD_TYPE_1
+} EffectSsDeadDdType;
+
+typedef struct {
+    /* 0x00 */ Vec3f pos;
+    /* 0x0C */ Vec3f velocity;
+    /* 0x18 */ Vec3f accel;
+    /* 0x24 */ s16 scale;
+    /* 0x26 */ s16 scaleStep;
+    /* 0x28 */ Color_RGBA8 primColor;
+    /* 0x2C */ Color_RGBA8 envColor;
+    /* 0x30 */ s16 alphaStep;
+    /* 0x34 */ s32 life;
+    /* 0x38 */ f32 randPosScale;
+    /* 0x3C */ s32 randIter;
+    /* 0x40 */ u8 type;
+} EffectSsDeadDdInitParams; // size = 0x44
+
+// mm's, with a byte at 0x29 that EffectSsBomb2_SpawnLayered clears.
+typedef struct {
+    /* 0x00 */ Vec3f pos;
+    /* 0x0C */ Vec3f velocity;
+    /* 0x18 */ Vec3f accel;
+    /* 0x24 */ s16 scale;
+    /* 0x26 */ s16 scaleStep;
+    /* 0x28 */ u8 drawMode;
+    /* 0x29 */ u8 unk_29;
+} EffectSsBomb2InitParams; // size = 0x2C
+
+// mm's, with a halfword at 0x6 that EffectSsHitmark_Spawn sets to 1 after the position.
+typedef struct {
+    /* 0x00 */ s32 type;
+    /* 0x04 */ s16 scale;
+    /* 0x06 */ s16 unk_06;
+    /* 0x08 */ Vec3f pos;
+} EffectSsHitmarkInitParams; // size = 0x14
+
 #ifdef __cplusplus
 extern "C" {
 #endif

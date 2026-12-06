@@ -5,7 +5,8 @@
  * EffectSsDtBubble_SpawnColorProfile sets customColor after scale, the order MM3D's stores come in); the parameter
  * structs and effect types are in include/z3Deffect.h. EffectSsBlast_Spawn is static here: MM3D inlines it into its
  * callers and has no copy of its own. EffectSsBlast_SpawnShockwave is external, as in mm; MM3D has no copy of it
- * either, because armlink removed it once every call was inlined (symbols/removed.csv). */
+ * either, because armlink removed it once every call was inlined (symbols/removed.csv). EffectSsHitmark_Spawn is
+ * static for the same reason as EffectSsBlast_Spawn. */
 #include "global.h"
 
 extern "C" {
@@ -240,4 +241,85 @@ void EffectSsDtBubble_SpawnColorProfile(PlayState* play, Vec3f* pos, Vec3f* velo
 
     EffectSs_Spawn(play, EFFECT_SS_DT_BUBBLE, 128, &initParams);
 }
+
+static void EffectSsHitmark_Spawn(PlayState* play, s32 type, s16 scale, Vec3f* pos) {
+    EffectSsHitmarkInitParams initParams;
+
+    initParams.type = type;
+    initParams.scale = scale;
+    Math_Vec3f_Copy(&initParams.pos, pos);
+    initParams.unk_06 = 1;
+
+    EffectSs_Spawn(play, EFFECT_SS_HITMARK, 128, &initParams);
+}
+
+void EffectSsHitmark_SpawnFixedScale(PlayState* play, s32 type, Vec3f* pos) {
+    EffectSsHitmark_Spawn(play, type, 300, pos);
+}
+
+void EffectSsBomb2_SpawnLayered(PlayState* play, Vec3f* pos, Vec3f* velocity, Vec3f* accel, s16 scale, s16 scaleStep) {
+    EffectSsBomb2InitParams initParams;
+
+    Math_Vec3f_Copy(&initParams.pos, pos);
+    Math_Vec3f_Copy(&initParams.velocity, velocity);
+    Math_Vec3f_Copy(&initParams.accel, accel);
+    initParams.scale = scale;
+    initParams.scaleStep = scaleStep;
+    initParams.drawMode = 1;
+    initParams.unk_29 = 0;
+
+    EffectSs_Spawn(play, EFFECT_SS_BOMB2, 10, &initParams);
+}
+
+#ifdef NON_MATCHING
+// 17 words off: the game keeps life in s16 across the calls, where 5.04 b82 keeps it in a core register
+// (docs/compiler.md, "Pure float copies").
+void EffectSsDeadDb_Spawn(PlayState* play, Vec3f* pos, Vec3f* velocity, Vec3f* accel, Color_RGBA8* prim,
+                          Color_RGBA8* env, s16 scale, s16 scaleStep, s32 life) {
+    EffectSsDeadDbInitParams initParams;
+
+    Math_Vec3f_Copy(&initParams.pos, pos);
+    Math_Vec3f_Copy(&initParams.velocity, velocity);
+    Math_Vec3f_Copy(&initParams.accel, accel);
+    initParams.scale = scale;
+    initParams.scaleStep = scaleStep;
+    initParams.primColor.r = prim->r;
+    initParams.primColor.g = prim->g;
+    initParams.primColor.b = prim->b;
+    initParams.primColor.a = prim->a;
+    initParams.envColor.r = env->r;
+    initParams.envColor.g = env->g;
+    initParams.envColor.b = env->b;
+    initParams.life = life;
+
+    EffectSs_Spawn(play, EFFECT_SS_DEAD_DB, 120, &initParams);
+}
+#endif
+
+#ifdef NON_MATCHING
+// 19 words off: the game keeps life in s16 across the calls, where 5.04 b82 keeps it in a core register
+// (docs/compiler.md, "Pure float copies").
+void EffectSsDeadDd_Spawn(PlayState* play, Vec3f* pos, Vec3f* velocity, Vec3f* accel, Color_RGBA8* prim,
+                          Color_RGBA8* env, s16 scale, s16 scaleStep, s16 alphaStep, s32 life) {
+    EffectSsDeadDdInitParams initParams;
+
+    Math_Vec3f_Copy(&initParams.pos, pos);
+    Math_Vec3f_Copy(&initParams.velocity, velocity);
+    Math_Vec3f_Copy(&initParams.accel, accel);
+    initParams.scale = scale;
+    initParams.scaleStep = scaleStep;
+    initParams.primColor.r = prim->r;
+    initParams.primColor.g = prim->g;
+    initParams.primColor.b = prim->b;
+    initParams.primColor.a = prim->a;
+    initParams.envColor.r = env->r;
+    initParams.envColor.g = env->g;
+    initParams.envColor.b = env->b;
+    initParams.type = DEADDD_TYPE_0;
+    initParams.alphaStep = alphaStep;
+    initParams.life = life;
+
+    EffectSs_Spawn(play, EFFECT_SS_DEAD_DD, 120, &initParams);
+}
+#endif
 }
