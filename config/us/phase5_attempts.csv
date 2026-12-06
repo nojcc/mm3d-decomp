@@ -254,3 +254,17 @@ day,address,name,outcome,words_off,reason
 3,001380c8,Distortion_Init,match,,"data units: z_quake's .bss (sQuakeRequests, sDistortionRequest) at 0x7AEB58 and .data at 0x6926B0; MM3D's QuakeRequest is 0x20 bytes"
 3,0017862c,Quake_RemoveRequest,match,,data units: z_quake's .bss at 0x7AEB58 and .data at 0x6926B0; Quake_GetRequest and Quake_Remove inlined and removed by the linker
 3,0018d9b4,Quake_GetNumActiveQuakes,near_miss,6,the game loads sQuakeRequests' address twice; s16 counters and a request-pointer loop are no closer
+3,001fbcc8,Actor_UpdatePos,blocked,,"sActorMovementScale is +0x3C of z_actor's .data at 0x6573B0, after 15 words of statics only unported functions use"
+3,0017439c,Actor_SetMovementScale,blocked,,"sActorMovementScale is +0x3C of z_actor's .data at 0x6573B0, after 15 words of statics only unported functions use"
+3,00494f34,Actor_MoveWithoutGravity,blocked,,"sActorMovementScale is +0x3C of z_actor's .data at 0x6573B0, after 15 words of statics only unported functions use"
+3,004b15ec,Actor_MoveWithoutGravityReverse,blocked,,"sActorMovementScale is +0x3C of z_actor's .data at 0x6573B0, after 15 words of statics only unported functions use"
+3,00212988,Actor_MoveWithGravity,blocked,,"sActorMovementScale is +0x3C of z_actor's .data at 0x6573B0, after 15 words of statics only unported functions use"
+3,00449e74,Camera_Normal4,skipped,,D_801EDBF0 is +2 of z_camera's .bss; the statics before it need other camera functions
+3,001ef6ec,Effect_Destroy,match,,"data units: sEffectContext, z_effect's .bss at 0x78AACC; MM3D's EffectInfo is 7 words and its effects are 0x54C/0x288/0x1DC/0x614 bytes"
+3,0016e520,Effect_UpdateAll,match,,"data units: sEffectContext, z_effect's .bss at 0x78AACC; MM3D's EffectInfo is 7 words and its effects are 0x54C/0x288/0x1DC/0x614 bytes"
+3,00182da4,Effect_DrawAll,match,,"data units: sEffectContext, z_effect's .bss at 0x78AACC; MM3D's EffectInfo is 7 words and its effects are 0x54C/0x288/0x1DC/0x614 bytes"
+3,002174d4,Effect_GetByIndex,match,,"data units: sEffectContext, z_effect's .bss at 0x78AACC; MM3D's EffectInfo is 7 words and its effects are 0x54C/0x288/0x1DC/0x614 bytes"
+3,004518d4,Effect_GetPlayState,match,,"data units: sEffectContext, z_effect's .bss at 0x78AACC; MM3D's EffectInfo is 7 words and its effects are 0x54C/0x288/0x1DC/0x614 bytes"
+3,00137f28,Effect_Init,match,,"data units: sEffectContext, z_effect's .bss at 0x78AACC; MM3D's EffectInfo is 7 words and its effects are 0x54C/0x288/0x1DC/0x614 bytes; MM3D adds a call to func_0014E060; Effect_InitStatus inlined and removed by the linker"
+3,0014e6a4,Effect_DestroyAll,match,,"data units: sEffectContext, z_effect's .bss at 0x78AACC; MM3D's EffectInfo is 7 words and its effects are 0x54C/0x288/0x1DC/0x614 bytes; MM3D adds a loop over each EffectInfo's unk_18"
+3,00237f44,Effect_Add,match,,"data units: sEffectContext, z_effect's .bss at 0x78AACC; MM3D's EffectInfo is 7 words and its effects are 0x54C/0x288/0x1DC/0x614 bytes; MM3D calls the EffectInfo's unk_14 before its init"
