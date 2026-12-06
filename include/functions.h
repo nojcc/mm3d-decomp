@@ -166,17 +166,18 @@ f32 Math3D_Dist2D(f32 x0, f32 y0, f32 x1, f32 y1);                              
 s32 Quake_GetNumActiveQuakes(void);                                                                        // 0x18D9B4
 void Interface_StartTimer(s16 timerId, s16 seconds);                                                       // 0x3B8008
 void Actor_ChangeCategory(struct PlayState* play, struct ActorContext* actorCtx, struct Actor* actor,
-                          u8 actorCategory);                                               // 0x211524
-void Actor_MoveWithGravity(struct Actor* actor);                                           // 0x212988
-void AudioOcarina_SetInstrument(u8 ocarinaInstrumentId);                                   // 0x1DF230
-void AudioOcarina_SetPlaybackSong(s8 songIndexPlusOne, u8 playbackState);                  // 0x1CEF54
-f32 Math_SmoothStepToF(f32* pValue, f32 target, f32 fraction, f32 step, f32 minStep);      // 0x222FD8
-s32 Math_StepToF(f32* pValue, f32 target, f32 step);                                       // 0x22CDFC
-struct Actor* Item_DropCollectible(struct PlayState* play, Vec3f* spawnPos, u32 params);   // 0x238174
-s32 func_800A8150(s32 index);                                                              // 0x418D08
-s32 Actor_HasParent(struct Actor* actor, struct PlayState* play);                          // 0x389A78
-s32 SkelAnime_Update(SkelAnime* skelAnime);                                                // 0x4E7918
-s32 Player_GetMask(struct PlayState* play);                                                // 0x24B230
+                          u8 actorCategory);                                             // 0x211524
+void Actor_MoveWithGravity(struct Actor* actor);                                         // 0x212988
+void AudioOcarina_SetInstrument(u8 ocarinaInstrumentId);                                 // 0x1DF230
+void AudioOcarina_SetPlaybackSong(s8 songIndexPlusOne, u8 playbackState);                // 0x1CEF54
+f32 Math_SmoothStepToF(f32* pValue, f32 target, f32 fraction, f32 step, f32 minStep);    // 0x222FD8
+s32 Math_StepToF(f32* pValue, f32 target, f32 step);                                     // 0x22CDFC
+struct Actor* Item_DropCollectible(struct PlayState* play, Vec3f* spawnPos, u32 params); // 0x238174
+s32 func_800A8150(s32 index);                                                            // 0x418D08
+s32 Actor_HasParent(struct Actor* actor, struct PlayState* play);                        // 0x389A78
+s32 SkelAnime_Update(SkelAnime* skelAnime);                                              // 0x4E7918
+u8 func_001F3D5C(s32 item);                 // 0x1F3B4C: mm's INV_CONTENT(item), the item in item's inventory slot
+s32 Player_GetMask(struct PlayState* play); // 0x24B230
 s32 Actor_ChangeFocus(struct Actor* actor1, struct PlayState* play, struct Actor* actor2); // 0x389B20
 void Audio_PlaySfx_MessageDecide(void);                                                    // 0x1AEE34
 void Audio_PlaySfx_MessageCancel(void);                                                    // 0x1AE298

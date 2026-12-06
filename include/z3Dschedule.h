@@ -199,7 +199,47 @@ extern ScheduleData gScheduleData; // 0x0072F060
 #define MESSAGE_SCHEDULE_UNKNOWN 0x5207 // "???"
 
 // The schedule scripts' interpreter (z_schedule.cpp); from zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
-// include/z64schedule.h, as far as it is used.
+// include/z64schedule.h.
+typedef enum ScheduleCommandId {
+    /* 0x00 */ SCHEDULE_CMD_ID_CHECK_WEEK_EVENT_REG_S, // Checks if a weekEventReg flag is set and branches if so, short
+                                                       // range branch
+    /* 0x01 */ SCHEDULE_CMD_ID_CHECK_WEEK_EVENT_REG_L, // Checks if a weekEventReg flag is set and branches if so, long
+                                                       // range branch
+    /* 0x02 */ SCHEDULE_CMD_ID_CHECK_TIME_RANGE_S, // Checks if the current time is within the range of the two provided
+                                                   // times and branches if so, short range branch
+    /* 0x03 */ SCHEDULE_CMD_ID_CHECK_TIME_RANGE_L, // Checks if the current time is within the range of the two provided
+                                                   // times and branches if so, long range branch
+    /* 0x04 */ SCHEDULE_CMD_ID_RET_VAL_L, // Ends script and returns 2-byte value (Note: bugged as the return value size
+                                          // is only 1 byte in the struct)
+    /* 0x05 */ SCHEDULE_CMD_ID_RET_NONE,  // Ends script without returning anything
+    /* 0x06 */ SCHEDULE_CMD_ID_RET_EMPTY, // Ends script and indicates return without changing existing value
+    /* 0x07 */ SCHEDULE_CMD_ID_NOP,       // No-Op
+    /* 0x08 */ SCHEDULE_CMD_ID_CHECK_MISC_S, // Special check based on items or masks and branches if check passes,
+                                             // short range branch
+    /* 0x09 */ SCHEDULE_CMD_ID_RET_VAL_S,    // Ends script and returns byte value
+    /* 0x0A */ SCHEDULE_CMD_ID_CHECK_NOT_IN_SCENE_S, // Checks if the current scene is not SceneId and branches if so,
+                                                     // short range branch
+    /* 0x0B */ SCHEDULE_CMD_ID_CHECK_NOT_IN_SCENE_L, // Checks if the current scene is not SceneId and branches if so,
+                                                     // long range branch
+    /* 0x0C */ SCHEDULE_CMD_ID_CHECK_NOT_IN_DAY_S,   // Checks if the current day is not Day and branches if so, short
+                                                     // range branch
+    /* 0x0D */ SCHEDULE_CMD_ID_CHECK_NOT_IN_DAY_L,   // Checks if the current day is not Day and branches if so, long
+                                                     // range branch
+    /* 0x0E */ SCHEDULE_CMD_ID_RET_TIME,             // Returns 2 time values
+    /* 0x0F */ SCHEDULE_CMD_ID_CHECK_BEFORE_TIME_S, // Branches if the current time is less than the command time, short
+                                                    // range branch
+    /* 0x10 */ SCHEDULE_CMD_ID_CHECK_BEFORE_TIME_L, // Branches if the current time is less than the command time, long
+                                                    // range branch
+    /* 0x11 */ SCHEDULE_CMD_ID_BRANCH_S,            // Always branch, short range branch
+    /* 0x12 */ SCHEDULE_CMD_ID_BRANCH_L             // Always branch, long range branch
+} ScheduleCommandId;
+
+typedef enum {
+    /* 0 */ SCHEDULE_CHECK_MISC_ROOM_KEY,
+    /* 1 */ SCHEDULE_CHECK_MISC_LETTER_TO_KAFEI,
+    /* 2 */ SCHEDULE_CHECK_MISC_MASK_ROMANI
+} ScheduleCheckMisc;
+
 typedef struct {
     /* 0x0 */ u8 result;
     /* 0x4 */ s32 time0;
@@ -213,9 +253,91 @@ typedef struct {
 
 typedef struct {
     /* 0x0 */ ScheduleCmdBase base;
+    /* 0x1 */ u8 flagByte;
+    /* 0x2 */ u8 flagMask;
+    /* 0x3 */ s8 offset;
+} ScheduleCmdCheckWeekEventRegS; // size = 0x4
+
+typedef struct {
+    /* 0x0 */ ScheduleCmdBase base;
+    /* 0x1 */ u8 flagByte;
+    /* 0x2 */ u8 flagMask;
+    /* 0x3 */ u8 offsetH;
+    /* 0x4 */ u8 offsetL;
+} ScheduleCmdCheckWeekEventRegL; // size = 0x5
+
+typedef struct {
+    /* 0x0 */ ScheduleCmdBase base;
+    /* 0x1 */ u8 startHr;
+    /* 0x2 */ u8 startMin;
+    /* 0x3 */ u8 endHr;
+    /* 0x4 */ u8 endMin;
+    /* 0x5 */ s8 offset;
+} ScheduleCmdCheckTimeRangeS; // size = 0x6
+
+typedef struct {
+    /* 0x0 */ ScheduleCmdBase base;
+    /* 0x1 */ u8 startHr;
+    /* 0x2 */ u8 startMin;
+    /* 0x3 */ u8 endHr;
+    /* 0x4 */ u8 endMin;
+    /* 0x5 */ u8 offsetH;
+    /* 0x6 */ u8 offsetL;
+} ScheduleCmdCheckTimeRangeL; // size = 0x7
+
+typedef struct {
+    /* 0x0 */ ScheduleCmdBase base;
     /* 0x1 */ u8 retH;
     /* 0x2 */ u8 retL;
 } ScheduleCmdReturnValueL; // size = 0x3
+
+typedef struct {
+    /* 0x0 */ ScheduleCmdBase base;
+    /* 0x1 */ u8 unk1;
+    /* 0x2 */ u8 unk2;
+    /* 0x3 */ u8 unk3;
+} ScheduleCmdNop; // size = 0x4
+
+typedef struct {
+    /* 0x0 */ ScheduleCmdBase base;
+    /* 0x1 */ u8 which;
+    /* 0x2 */ s8 offset;
+} ScheduleCmdCheckMiscS; // size = 0x3
+
+typedef struct {
+    /* 0x0 */ ScheduleCmdBase base;
+    /* 0x1 */ u8 result;
+} ScheduleCmdReturnValueS; // size = 0x2
+
+typedef struct {
+    /* 0x0 */ ScheduleCmdBase base;
+    /* 0x1 */ u8 sceneIdH;
+    /* 0x2 */ u8 sceneIdL;
+    /* 0x3 */ s8 offset;
+} ScheduleCmdCheckNotInSceneS; // size = 0x4
+
+typedef struct {
+    /* 0x0 */ ScheduleCmdBase base;
+    /* 0x1 */ u8 sceneIdH;
+    /* 0x2 */ u8 sceneIdL;
+    /* 0x3 */ u8 offsetH;
+    /* 0x4 */ u8 offsetL;
+} ScheduleCmdCheckNotInSceneL; // size = 0x5
+
+typedef struct {
+    /* 0x0 */ ScheduleCmdBase base;
+    /* 0x1 */ u8 dayH;
+    /* 0x2 */ u8 dayL;
+    /* 0x3 */ s8 offset;
+} ScheduleCmdCheckNotInDayS; // size = 0x4
+
+typedef struct {
+    /* 0x0 */ ScheduleCmdBase base;
+    /* 0x1 */ u8 dayH;
+    /* 0x2 */ u8 dayL;
+    /* 0x3 */ u8 offsetH;
+    /* 0x4 */ u8 offsetL;
+} ScheduleCmdCheckNotInDayL; // size = 0x5
 
 typedef struct {
     /* 0x0 */ ScheduleCmdBase base;
@@ -225,5 +347,43 @@ typedef struct {
     /* 0x4 */ u8 time1Min;
     /* 0x5 */ u8 result;
 } ScheduleCmdReturnTime; // size = 0x6
+
+typedef struct {
+    /* 0x0 */ ScheduleCmdBase base;
+    /* 0x1 */ u8 timeHr;
+    /* 0x2 */ u8 timeMin;
+    /* 0x3 */ s8 offset;
+} ScheduleCmdCheckBeforeTimeS; // size = 0x4
+
+typedef struct {
+    /* 0x0 */ ScheduleCmdBase base;
+    /* 0x1 */ u8 timeHr;
+    /* 0x2 */ u8 timeMin;
+    /* 0x3 */ u8 offsetH;
+    /* 0x4 */ u8 offsetL;
+} ScheduleCmdCheckBeforeTimeL; // size = 0x5
+
+typedef struct {
+    /* 0x0 */ ScheduleCmdBase base;
+    /* 0x1 */ s8 offset;
+} ScheduleCmdBranchS; // size = 0x2
+
+typedef struct {
+    /* 0x0 */ ScheduleCmdBase base;
+    /* 0x1 */ u8 offsetH;
+    /* 0x2 */ u8 offsetL;
+} ScheduleCmdBranchL; // size = 0x3
+
+typedef u8 ScheduleScript;
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+s32 Schedule_RunScript(struct PlayState* play, ScheduleScript* script, ScheduleOutput* output); // 0x3DCB88
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif
