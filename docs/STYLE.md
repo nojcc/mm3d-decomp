@@ -43,7 +43,7 @@ supersedes an older one; otherwise leave the existing name.
   OoT3D's name for the same code (`z_lib.cpp`, `sys_math3d.cpp`). Rules for a file are in
   [`src/README.md`](../src/README.md).
 - **First line:** `/* armcc 5.04 b82 matched TU. */`
-- **Then a credit comment** for any C taken from another project: its repository and licence,
+- **Then a credit comment** for any C taken from another project: its repository and license,
   the commit, the file, and what changed. For example:
 
   ```c
