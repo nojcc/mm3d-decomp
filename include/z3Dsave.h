@@ -177,6 +177,18 @@ typedef enum WeekEventRegHorseRaceState {
 // `(void)0,` it reads the time through.
 #define CURRENT_TIME (gCommonData.save.time)
 
+// SaveData.weekEventReg's flags, packed as (byte << 8) | mask, and the player's form; from zeldaret/mm (CC0-1.0),
+// commit c632c7afa7c1, include/z64save.h, without the `(void)0,` they read through.
+#define PACK_WEEKEVENTREG_FLAG(index, mask) (((index) << 8) | (mask))
+#define WEEKEVENTREG(index) (gCommonData.save.weekEventReg[(index)])
+#define GET_WEEKEVENTREG(index) (WEEKEVENTREG(index))
+#define SET_WEEKEVENTREG(flag) (WEEKEVENTREG((flag) >> 8) = GET_WEEKEVENTREG((flag) >> 8) | ((flag) & 0xFF))
+#define WEEKEVENTREG_PLAYED_WIND_FISH_AS_HUMAN PACK_WEEKEVENTREG_FLAG(56, 0x10)
+#define WEEKEVENTREG_PLAYED_WIND_FISH_AS_DEKU PACK_WEEKEVENTREG_FLAG(56, 0x20)
+#define WEEKEVENTREG_PLAYED_WIND_FISH_AS_ZORA PACK_WEEKEVENTREG_FLAG(56, 0x40)
+#define WEEKEVENTREG_PLAYED_WIND_FISH_AS_GORON PACK_WEEKEVENTREG_FLAG(56, 0x80)
+#define GET_PLAYER_FORM (gCommonData.save.playerForm)
+
 extern CommonData gCommonData; // 0x007751D8
 
 #endif

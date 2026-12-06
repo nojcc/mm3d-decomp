@@ -4,6 +4,9 @@
 
 #include "types.h"
 
+#define PLAYER_FORM_GORON 1
+#define PLAYER_FORM_ZORA 2
+#define PLAYER_FORM_DEKU 3
 #define PLAYER_FORM_HUMAN 4
 
 // The player's look in first person and with an aimed item (Player_UpdateLook).
