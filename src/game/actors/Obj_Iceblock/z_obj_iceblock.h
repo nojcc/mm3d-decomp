@@ -11,7 +11,7 @@ extern "C" {
 
 typedef struct ObjIceblock {
     /* 0x000 */ DynaPolyActor dyna;
-} ObjIceblock; // size = 0x208 (at least)
+} ObjIceblock; // size = 0x20C (at least)
 
 #ifdef __cplusplus
 }

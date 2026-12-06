@@ -15,7 +15,6 @@ typedef void (*ObjPurifyActionFunc)(struct ObjPurify*, PlayState*);
 
 typedef struct ObjPurify {
     /* 0x000 */ DynaPolyActor dyna;
-    /* 0x208 */ char unk_208[0x4];
     /* 0x20C */ ObjPurifyActionFunc actionFunc;
     /* 0x210 */ u8 gfxIndex;
     /* 0x211 */ char unk_211[0x17];

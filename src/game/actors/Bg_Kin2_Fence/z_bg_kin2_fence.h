@@ -15,7 +15,7 @@ typedef void (*BgKin2FenceActionFunc)(struct BgKin2Fence*, PlayState*);
 
 typedef struct BgKin2Fence {
     /* 0x000 */ DynaPolyActor dyna;
-    /* 0x208 */ char unk_208[0x164];
+    /* 0x20C */ char unk_20C[0x160];
     /* 0x36C */ BgKin2FenceActionFunc actionFunc;
 } BgKin2Fence;
 

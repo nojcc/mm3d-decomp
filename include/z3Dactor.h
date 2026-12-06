@@ -249,17 +249,18 @@ struct AnimationHeader;
 #define ACTOR_FLAG_CAN_PRESS_SWITCHES (1 << 26)
 #define ACTOR_FLAG_LOCK_ON_DISABLED (1 << 27) // cannot be locked onto
 
-// An actor with dynamic collision (a platform, a block); the N64 game's DynaPolyActor, as far as
-// the functions here read it.
+// An actor with dynamic collision (a platform, a block); the N64 game's DynaPolyActor, laid out as
+// DynaPolyActor_Init writes it.
 typedef struct DynaPolyActor {
     /* 0x000 */ struct Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x4];
+    /* 0x1F8 */ s32 bgId;
     /* 0x1FC */ f32 pushForce;
-    /* 0x200 */ char unk_200[0x4];
+    /* 0x200 */ f32 unk14C;
     /* 0x204 */ s16 yRotation;
     /* 0x206 */ u8 interactFlags; // DYNA_INTERACT_*
     /* 0x207 */ char unk_207[0x1];
-} DynaPolyActor; // size = 0x208 (at least)
+    /* 0x208 */ u32 transformFlags; // DynaPolyActor_Init's second argument
+} DynaPolyActor;                    // size = 0x20C
 
 // What is on or above a DynaPolyActor; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64actor.h.
 #define DYNA_INTERACT_ACTOR_ON_TOP (1 << 0)

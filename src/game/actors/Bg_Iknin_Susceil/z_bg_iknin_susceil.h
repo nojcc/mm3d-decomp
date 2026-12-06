@@ -17,7 +17,7 @@ typedef void (*BgIkninSusceilActionFunc)(struct BgIkninSusceil*, PlayState*);
 
 typedef struct BgIkninSusceil {
     /* 0x000 */ DynaPolyActor dyna;
-    /* 0x208 */ char unk_208[0x8];
+    /* 0x20C */ char unk_20C[0x4];
     /* 0x210 */ BgIkninSusceilActionFunc actionFunc;
 } BgIkninSusceil;
 

@@ -249,21 +249,27 @@ s32 Actor_TextboxIsClosing(struct Actor* actor, struct PlayState* play);        
 void Message_ContinueTextbox(struct PlayState* play, u16 textId);                               // 0x1CEC1C
 void Message_StartTextbox(struct PlayState* play, u16 textId, struct Actor* actor);             // 0x21B8EC
 void EffectSs_Spawn(struct PlayState* play, s32 type, s32 priority, void* initParams);          // 0x22166C
-s16 Math_Atan2S_XY(f32 x, f32 y);                                            // 0x1BEEE0, runs on into Math_Atan2S
-VecSph OLib_Vec3fToVecSph(Vec3f* vec);                                       // 0x1C84DC
-void Audio_PlaySfx(u32 sfxId);                                               // 0x2004D4
-void Actor_Noop(struct Actor* actor, struct PlayState* play);                // 0x2D8F54
-f32 Rand_ZeroOne(void);                                                      // 0x20A6E8
-f32 Rand_CenteredFloat(f32 scale);                                           // 0x22CDE0
-s32 DynaPoly_IsBgIdBgActor(s32 bgId);                                        // 0x1F1068
-struct DynaPolyActor* DynaPoly_GetActor(CollisionContext* colCtx, s32 bgId); // 0x222284
-s32 Object_GetSlot(struct ObjectContext* objectCtx, s16 objectId);           // 0x1F55CC: MM3D returns a word
-s32 Object_IsLoaded(struct ObjectContext* objectCtx, s32 slot);              // 0x1DF798
-s8 SubS_IsObjectLoaded(s8 objectSlot, struct PlayState* play);               // 0x3DD978
-s8 SubS_GetObjectSlot(s16 objectId, struct PlayState* play);                 // 0x2BFEE0
-void DynaPolyActor_SetActorOnTop(struct DynaPolyActor* dynaActor);           // 0x1F066C
-void DynaPolyActor_SetSwitchPressed(struct DynaPolyActor* dynaActor);        // 0x1F067C
-void DynaPolyActor_SetHeavySwitchPressed(struct DynaPolyActor* dynaActor);   // 0x1F0728
+s16 Math_Atan2S_XY(f32 x, f32 y);                                                // 0x1BEEE0, runs on into Math_Atan2S
+VecSph OLib_Vec3fToVecSph(Vec3f* vec);                                           // 0x1C84DC
+void Audio_PlaySfx(u32 sfxId);                                                   // 0x2004D4
+void Actor_Noop(struct Actor* actor, struct PlayState* play);                    // 0x2D8F54
+f32 Rand_ZeroOne(void);                                                          // 0x20A6E8
+f32 Rand_CenteredFloat(f32 scale);                                               // 0x22CDE0
+s32 DynaPoly_IsBgIdBgActor(s32 bgId);                                            // 0x1F1068
+struct DynaPolyActor* DynaPoly_GetActor(CollisionContext* colCtx, s32 bgId);     // 0x222284
+void CollisionHeader_GetVirtual(void* colHeader, struct CollisionHeader** dest); // 0x4995F0
+s32 DynaPoly_SetBgActor(struct PlayState* play, struct DynaCollisionContext* dyna, struct Actor* actor,
+                        struct CollisionHeader* colHeader);                   // 0x451440
+void DynaPolyActor_Init(struct DynaPolyActor* dynaActor, s32 transformFlags); // 0x547B50
+void DynaPolyActor_LoadMesh(struct PlayState* play, struct DynaPolyActor* dynaActor,
+                            struct CollisionHeader* meshHeader);           // 0x2466E4
+s32 Object_GetSlot(struct ObjectContext* objectCtx, s16 objectId);         // 0x1F55CC: MM3D returns a word
+s32 Object_IsLoaded(struct ObjectContext* objectCtx, s32 slot);            // 0x1DF798
+s8 SubS_IsObjectLoaded(s8 objectSlot, struct PlayState* play);             // 0x3DD978
+s8 SubS_GetObjectSlot(s16 objectId, struct PlayState* play);               // 0x2BFEE0
+void DynaPolyActor_SetActorOnTop(struct DynaPolyActor* dynaActor);         // 0x1F066C
+void DynaPolyActor_SetSwitchPressed(struct DynaPolyActor* dynaActor);      // 0x1F067C
+void DynaPolyActor_SetHeavySwitchPressed(struct DynaPolyActor* dynaActor); // 0x1F0728
 
 // The C library. armcc compiles memset(p, 0, n) to a call of __aeabi_memclr (0x16E4E0) and
 // __sqrtf to one VSQRT (and __fabsf to one VABS); sqrtf, fabsf and bzero are the N64 game's names for them.
