@@ -22,6 +22,7 @@ typedef struct BgF40Block {
 } BgF40Block;
 
 void func_80BC4344(BgF40Block* self, PlayState* play); // 0x416EEC
+void func_80BC44F4(BgF40Block* self, PlayState* play); // 0x446394
 
 #ifdef __cplusplus
 }

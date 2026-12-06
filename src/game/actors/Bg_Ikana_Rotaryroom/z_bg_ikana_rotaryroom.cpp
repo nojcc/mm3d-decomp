@@ -1,12 +1,12 @@
 /* armcc 5.04 b82 matched TU. */
-/* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
- * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_Bg_Ikana_Rotaryroom/z_bg_ikana_rotaryroom.c.
- * Function bodies unchanged but in func_80B819F0: `this` is `self` in C++ as in zeldaret/oot3d, the parameter is
- * declared as the BgIkanaRotaryroom it is rather than cast from Actor, the cutscene test reads `csId >= 0` (mm:
- * `> CS_ID_NONE`), and MM3D's CutsceneManager_IsNext and CutsceneManager_Queue take a second argument
- * (include/functions.h). func_80B81A64 is static here because MM3D inlines it; its timer starts at 38 in MM3D (25
- * in mm). */
+/* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0), commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69,
+ * src/overlays/actors/ovl_Bg_Ikana_Rotaryroom/z_bg_ikana_rotaryroom.c. Function bodies unchanged but in func_80B819F0:
+ * `this` is `self` in C++ as in zeldaret/oot3d, the parameter is declared as the BgIkanaRotaryroom it is rather than
+ * cast from Actor (also in func_80B8198C), the cutscene test reads `csId >= 0` (mm: `> CS_ID_NONE`), and MM3D's
+ * CutsceneManager_IsNext and CutsceneManager_Queue take a second argument (include/functions.h). func_80B819DC and
+ * func_80B81A64 are static here because MM3D inlines them; its timer starts at 38 in MM3D (25 in mm). */
 #include "game/actors/Bg_Ikana_Rotaryroom/z_bg_ikana_rotaryroom.h"
+#include "game/actors/Bg_Ikana_Block/z_bg_ikana_block.h"
 
 extern "C" {
 
@@ -18,6 +18,19 @@ void func_80B80358(Vec3f* arg0) {
     arg0->x = (s32)arg0->x;
     arg0->y = (s32)arg0->y;
     arg0->z = (s32)arg0->z;
+}
+
+static void func_80B819DC(BgIkanaRotaryroom* self) {
+    self->unk_200 = func_80B819F0;
+}
+
+void func_80B8198C(BgIkanaRotaryroom* self, PlayState* play) {
+    if (self->unk_204.unk_00 == NULL) {
+        func_80B819DC(self);
+    } else if (((BgIkanaBlock*)self->unk_204.unk_00)->unk_22C & 1) {
+        ((BgIkanaBlock*)self->unk_204.unk_00)->unk_22C |= 8;
+        func_80B819DC(self);
+    }
 }
 
 static void func_80B81A64(BgIkanaRotaryroom* self) {
