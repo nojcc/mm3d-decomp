@@ -13,6 +13,10 @@
 // An entrance is scene << 9 | spawn << 4 | layer; a statue's entrance has layer 0.
 #define ENTRANCE_LAYER_MASK 0xF
 
+// PlayState.transitionTrigger's request for a scene transition; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
+// include/z64transition.h.
+#define TRANS_TRIGGER_START 20
+
 // A screen fill faded in or out (docs/frame.md "Fades"), OoT3D's layout.
 typedef struct {
     /* 0x0 */ uint8_t type;
@@ -76,8 +80,10 @@ typedef struct PlayState {
     /* 0xC260 */ int8_t roomNum; // the room in play
     /* 0xC261 */ char unk_C261[0x1FF];
     /* 0xC460 */ int16_t playerCsIds[PLAYER_CS_ID_MAX]; // CutsceneEntry indices, by PlayerCsId
-    /* 0xC474 */ char unk_C474[0xB5];
-    /* 0xC529 */ int8_t transitionTrigger; // 20 requests a scene transition
+    /* 0xC474 */ char unk_C474[0x74];
+    /* 0xC4E8 */ u16* setupExitList; // the scene setup's exits, entrances indexed by an actor's exit number
+    /* 0xC4EC */ char unk_C4EC[0x3D];
+    /* 0xC529 */ int8_t transitionTrigger; // TRANS_TRIGGER_START (20) requests a scene transition
     /* 0xC52A */ char unk_C52A[0x4];
     /* 0xC52E */ int16_t nextEntrance;
     /* 0xC530 */ char unk_C530[0x32A];

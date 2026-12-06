@@ -33,4 +33,14 @@ void func_80B41C54(EnKgy* self, PlayState* play) {
     }
     func_80B40EE8(self, play);
 }
+
+void func_80B41A48(EnKgy* self, PlayState* play) {
+    SkelAnime_Update(&self->skelAnime);
+    if (self->unk_2E4 > 0) {
+        self->unk_2E4--;
+    } else {
+        play->nextEntrance = play->setupExitList[ENKGY_GET_1F(&self->actor)];
+        play->transitionTrigger = TRANS_TRIGGER_START;
+    }
+}
 }
