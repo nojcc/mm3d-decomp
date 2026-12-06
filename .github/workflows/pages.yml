@@ -73,7 +73,7 @@ jobs:
   refresh-badge:
     needs: [build, deploy]
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - name: Wait for shields.io, then purge GitHub's cached badges
         env:
@@ -98,8 +98,10 @@ jobs:
             hex=$(printf '%s' "$badge" | od -An -tx1 | tr -d ' \n')
             camo=$(printf '%s' "$page" | grep -o "https://camo.githubusercontent.com/[0-9a-f]*/$hex" | sort -u)
             [ -n "$camo" ] || { echo "no camo URL for the $name badge on $REPO_PAGE"; exit 1; }
+            # camo caches for 300 s (its s-maxage) and a PURGE does not always take at once: retry for
+            # 6 minutes, past that lifetime, before calling it stale.
             ok=0
-            for _ in 1 2 3 4 5; do
+            for _ in $(seq 1 36); do
               curl -fsS -X PURGE "$camo" >/dev/null
               if curl -fsS "$camo" | grep -qF "$message"; then ok=1; break; fi
               sleep 10
