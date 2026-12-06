@@ -116,9 +116,14 @@ void Animation_ChangeImpl(SkelAnime* skelAnime, struct AnimationHeader* animatio
                           f32 endFrame, u8 mode, f32 morphFrames, s8 taper);     // 0x48E850
 void Actor_WorldToActorCoords(struct Actor* actor, Vec3f* offset, Vec3f* point); // 0x514CFC
 void Actor_UpdateBgCheckInfo(struct PlayState* play, struct Actor* actor, f32 wallCheckHeight, f32 wallCheckRadius,
-                             f32 ceilingCheckHeight, u32 updBgCheckInfoFlags);                       // 0x1E5DB4
-void Audio_PlayObjSoundBgm(Vec3f* pos, s8 seqId);                                                    // 0x3B0F84
-void SubS_SetOfferMode(u16* flags, u16 offerMode, u16 mask);                                         // 0x388800
+                             f32 ceilingCheckHeight, u32 updBgCheckInfoFlags); // 0x1E5DB4
+void Audio_PlayObjSoundBgm(Vec3f* pos, s8 seqId);                              // 0x3B0F84
+void SubS_SetOfferMode(u16* flags, u16 offerMode, u16 mask);                   // 0x388800
+s32 DynaPolyActor_IsPlayerAbove(struct DynaPolyActor* dynaActor);              // 0x4EC7CC
+void Item_DropCollectibleRandom(struct PlayState* play, struct Actor* fromActor, Vec3f* spawnPos,
+                                s16 params);                                                         // 0x299E88
+s32 SubS_StartCutscene(struct Actor* actor, s16 nextCsId, s16 curCsId, s32 type);                    // 0x4AC814
+void Message_DisplayOcarinaStaff(struct PlayState* play, u16 ocarinaAction);                         // 0x1E124C
 void Actor_MoveWithGravity(struct Actor* actor);                                                     // 0x212988
 void AudioOcarina_SetInstrument(u8 ocarinaInstrumentId);                                             // 0x1DF230
 void AudioOcarina_SetPlaybackSong(s8 songIndexPlusOne, u8 playbackState);                            // 0x1CEF54
