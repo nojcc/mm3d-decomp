@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""build.py: the project's static site and its progress badge, from committed files only.
+"""build.py: the project's static site and its progress badges, from committed files only.
 
     python3 tools/site/build.py              # writes build/site/
     python3 tools/site/build.py --out _site  # what pages.yml deploys
 
-One source: every figure on the site and in the badge comes from the committed
+One source: every figure on the site and in the badges comes from the committed
 progress/report.json (objdiff's report, made by tools/progress.sh), read once here
 and formatted by the same functions, so the two cannot disagree. The history is the
 same file at each commit that changed it (git log). Addresses and sizes come from
@@ -16,7 +16,8 @@ Writes:
   functions.html       every function in .text, searchable, with its status
   data/functions.json  the rows functions.html searches
   data/progress.json   the headline and the history, for anyone who wants the numbers
-  badge.json           a shields.io endpoint badge (https://shields.io/badges/endpoint-badge)
+  badges/code.json     shields.io endpoint badges (https://shields.io/badges/endpoint-badge):
+  badges/functions.json  the code decompiled, and functions matched out of all of them
   style.css, site.js, functions.js
 
 Reads no game data and needs nothing outside the standard library.
@@ -203,13 +204,24 @@ def code_map(rows, funcs, lo, hi):
 # ---- outputs ----
 
 
-def badge(h):
+def badges(h):
+    """The README's two shields.io endpoint badges, as God Hand shows its own: the share of code
+    decompiled, and functions matched out of all of them."""
+
+    def badge(label, message):
+        return {
+            "schemaVersion": 1,
+            "label": label,
+            "message": message,
+            "color": "blue",
+            "cacheSeconds": 300,  # shields.io's minimum: a badge follows a push within about 5 minutes
+        }
+
     return {
-        "schemaVersion": 1,
-        "label": "decompiled",
-        "message": "%s (%s functions)" % (pct(h["matched_code_percent"]), num(h["matched_functions"])),
-        "color": "blue",
-        "cacheSeconds": 300,  # shields.io's minimum: the badge follows a push within about 5 minutes
+        "badges/code.json": badge("Code", pct(h["matched_code_percent"])),
+        "badges/functions.json": badge(
+            "Functions", "%s / %s" % (num(h["matched_functions"]), num(h["total_functions"]))
+        ),
     }
 
 
@@ -513,6 +525,7 @@ def build(out, root=ROOT, repo=None):
     if os.path.isdir(out):
         shutil.rmtree(out)
     os.makedirs(os.path.join(out, "data"))
+    os.makedirs(os.path.join(out, "badges"))
     for name in ("style.css", "site.js", "functions.js"):
         shutil.copy(os.path.join(HERE, name), os.path.join(out, name))
 
@@ -557,7 +570,8 @@ def build(out, root=ROOT, repo=None):
         ),
     )
     write("data/progress.json", json.dumps(dict(h, percent=pct(h["matched_code_percent"]), history=points), indent=1))
-    write("badge.json", json.dumps(badge(h), indent=1))
+    for name, b in badges(h).items():
+        write(name, json.dumps(b, indent=1))
     write(".nojekyll", "")
     return h, funcs
 
