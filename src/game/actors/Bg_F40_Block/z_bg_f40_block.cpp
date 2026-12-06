@@ -7,6 +7,12 @@
 
 extern "C" {
 
+void func_80BC4380(BgF40Block* self, PlayState* play) {
+    if (Flags_GetSwitch(play, BGF40BLOCK_GET_SWITCH_FLAG(&self->dyna.actor))) {
+        self->actionFunc = func_80BC4344;
+    }
+}
+
 void BgF40Block_Update(BgF40Block* self, PlayState* play) {
     self->actionFunc(self, play);
 
