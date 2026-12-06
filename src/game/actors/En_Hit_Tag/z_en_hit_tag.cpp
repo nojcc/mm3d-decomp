@@ -42,13 +42,13 @@ void EnHitTag_Init(Actor* thisx, PlayState* play) {
     }
 }
 
-void EnHitTag_Destroy(Actor* thisx, PlayState* play) {
+void FUN_003fc66c(Actor* thisx, PlayState* play) {
     EnHitTag* self = (EnHitTag*)thisx;
 
     Collider_DestroyCylinder(play, &self->collider);
 }
 
-void EnHitTag_Update(Actor* thisx, PlayState* play) {
+void FUN_0045a250(Actor* thisx, PlayState* play) {
     EnHitTag* self = (EnHitTag*)thisx;
     self->actionFunc(self, play);
 }

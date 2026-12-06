@@ -1,11 +1,11 @@
 /* armcc 5.04 b82 matched TU. */
 /* From zeldaret/oot3d (https://github.com/zeldaret/oot3d, CC0-1.0), commit 3a4fc4f9f99711d7935be6e21956f01e4fb8566b,
  * src/game/z_actor.cpp. Function bodies unchanged: Actor_Kill, Actor_Find, Actor_IsFacingAndNearPlayer, Actor_SetScale,
- * Actor_WorldDistXZToPoint, Actor_ApplyDamage, Actor_IsFacingPlayer, Actor_WorldYawTowardPoint, ActorShape_Init,
+ * FUN_00503b04, Actor_ApplyDamage, Actor_IsFacingPlayer, FUN_004e81c4, ActorShape_Init,
  * ActorShadow_DrawWhiteCircle, ActorShadow_DrawHorse, Actor_ProcessInitChain; Actor_IsFacingAndNearPlayer's
  * yDistToPlayer is MM's playerHeightRel. The Actor fields they read are MM3D's (include/z3Dactor.h). From zeldaret/mm
  * (https://github.com/zeldaret/mm, CC0-1.0), commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/code/z_actor.c:
- * Actor_WorldPitchTowardPoint and the Flags_* functions (the switch and collectible flags too); Flags_UnsetTreasure has
+ * FUN_004e81bc and the Flags_* functions (the switch and collectible flags too); FUN_004d42d4 has
  * no N64 counterpart and is written like Flags_UnsetClear; Actor_GetSlopeDirection, Actor_WorldDistXYZToActor,
  * Actor_ActorAIsFacingActorB, Actor_ActorAIsFacingAndNearActorB and Actor_TestFloorInDirection, unchanged
  * (Actor_WorldYawTowardActor is static: MM3D inlines it and has no copy of its own); Player_IsFacingActor reads the
@@ -57,7 +57,7 @@ void Actor_SetScale(Actor* actor, f32 scale) {
     actor->scale.x = scale;
 }
 
-f32 Actor_WorldDistXZToPoint(Actor* actor, Vec3f* point) {
+f32 FUN_00503b04(Actor* actor, Vec3f* point) {
     return Math_Vec3f_DistXZ(&actor->world.pos, point);
 }
 
@@ -76,11 +76,11 @@ s32 Actor_IsFacingPlayer(Actor* actor, s16 angle) {
     return ABS(yawDiff) < angle;
 }
 
-s16 Actor_WorldPitchTowardPoint(Actor* actor, Vec3f* point) {
+s16 FUN_004e81bc(Actor* actor, Vec3f* point) {
     return Math_Vec3f_Pitch(&actor->world.pos, point);
 }
 
-s16 Actor_WorldYawTowardPoint(Actor* actor, Vec3f* point) {
+s16 FUN_004e81c4(Actor* actor, Vec3f* point) {
     return Math_Vec3f_Yaw(&actor->world.pos, point);
 }
 
@@ -120,19 +120,19 @@ s32 Flags_GetTreasure(PlayState* play, s32 flag) {
     return play->actorCtx.sceneFlags.chest & (1 << flag);
 }
 
-void Flags_SetTreasure(PlayState* play, s32 flag) {
+void FUN_004c6ea0(PlayState* play, s32 flag) {
     play->actorCtx.sceneFlags.chest |= (1 << flag);
 }
 
-void Flags_UnsetTreasure(PlayState* play, s32 flag) {
+void FUN_004d42d4(PlayState* play, s32 flag) {
     play->actorCtx.sceneFlags.chest &= ~(1 << flag);
 }
 
-s32 Flags_GetAllTreasure(PlayState* play) {
+s32 FUN_005001f0(PlayState* play) {
     return play->actorCtx.sceneFlags.chest;
 }
 
-void Flags_SetAllTreasure(PlayState* play, s32 flag) {
+void FUN_005001fc(PlayState* play, s32 flag) {
     play->actorCtx.sceneFlags.chest = flag;
 }
 
@@ -144,11 +144,11 @@ void Flags_SetClear(PlayState* play, s32 roomNumber) {
     play->actorCtx.sceneFlags.clearedRoom |= (1 << roomNumber);
 }
 
-s32 Flags_GetClearTemp(PlayState* play, s32 roomNumber) {
+s32 FUN_00503ab4(PlayState* play, s32 roomNumber) {
     return play->actorCtx.sceneFlags.clearedRoomTemp & (1 << roomNumber);
 }
 
-void Flags_SetClearTemp(PlayState* play, s32 roomNumber) {
+void FUN_004efda4(PlayState* play, s32 roomNumber) {
     play->actorCtx.sceneFlags.clearedRoomTemp |= (1 << roomNumber);
 }
 

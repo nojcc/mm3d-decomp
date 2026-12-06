@@ -6,12 +6,12 @@
 
 extern "C" {
 
-void func_80B9FDDC(EnZob* self, PlayState* play) {
+void FUN_00382300(EnZob* self, PlayState* play) {
     Message_StartTextbox(play, 0x120C, &self->actor);
     self->actionFunc = func_80BA00BC;
 }
 
-void func_80B9FE1C(EnZob* self, PlayState* play) {
+void FUN_0030ea58(EnZob* self, PlayState* play) {
     Message_StartTextbox(play, 0x1211, &self->actor);
     self->actionFunc = func_80BA00BC;
 }

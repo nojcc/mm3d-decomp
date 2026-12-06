@@ -44,7 +44,7 @@ s32 Math3D_CosOut(Vec3f* a, Vec3f* b, f32* dst) {
     return false;
 }
 
-s32 Math3D_CirSquareVsTriSquareZX(Vec3f* v0, Vec3f* v1, Vec3f* v2, f32 centerZ, f32 centerX, f32 radius) {
+s32 FUN_001b2d90(Vec3f* v0, Vec3f* v1, Vec3f* v2, f32 centerZ, f32 centerX, f32 radius) {
     f32 min;
     f32 max;
 
@@ -282,7 +282,7 @@ s32 Math3D_PointDistSqToLine2D(f32 x0, f32 y0, f32 x1, f32 y1, f32 x2, f32 y2, f
     return Math3D_PointDistSqToLine2DImpl(x0, y0, x1, y1, x2, y2, &perpX, &perpY, lineLenSq);
 }
 
-s32 Math3D_PointDistSqToLineXY(f32 x0, f32 y0, Vec3f* p1, Vec3f* p2, f32* lineLenSq) {
+s32 FUN_001d9028(f32 x0, f32 y0, Vec3f* p1, Vec3f* p2, f32* lineLenSq) {
     f32 perpendicularRatio;
     f32 xDiff = p2->x - p1->x;
     f32 yDiff = p2->y - p1->y;
@@ -307,7 +307,7 @@ s32 Math3D_PointDistSqToLineXY(f32 x0, f32 y0, Vec3f* p1, Vec3f* p2, f32* lineLe
     return ret;
 }
 
-s32 Math3D_PointDistSqToLineYZ(f32 y0, f32 z0, Vec3f* p1, Vec3f* p2, f32* lineLenSq) {
+s32 FUN_001d90bc(f32 y0, f32 z0, Vec3f* p1, Vec3f* p2, f32* lineLenSq) {
     f32 perpendicularRatio;
     f32 yDiff = p2->y - p1->y;
     f32 zDiff = p2->z - p1->z;
@@ -332,7 +332,7 @@ s32 Math3D_PointDistSqToLineYZ(f32 y0, f32 z0, Vec3f* p1, Vec3f* p2, f32* lineLe
     return ret;
 }
 
-s32 Math3D_PointDistSqToLineZX(f32 z0, f32 x0, Vec3f* p1, Vec3f* p2, f32* lineLenSq) {
+s32 FUN_001c00c0(f32 z0, f32 x0, Vec3f* p1, Vec3f* p2, f32* lineLenSq) {
     f32 perpendicularRatio;
     f32 zDiff = p2->z - p1->z;
     f32 xDiff = p2->x - p1->x;

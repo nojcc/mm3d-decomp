@@ -18,7 +18,7 @@ s32 MsgEvent_CheckWeekEventReg(Actor* actor, PlayState* play, u8** script, MsgSc
     return false;
 }
 
-s32 MsgEvent_CheckGoron(Actor* actor, PlayState* play, u8** script, MsgScriptCallback callback, s32* endScript) {
+s32 FUN_004eee24(Actor* actor, PlayState* play, u8** script, MsgScriptCallback callback, s32* endScript) {
     Player* player = GET_PLAYER(play);
     MsgScriptCmdCheckGoron* cmd = (MsgScriptCmdCheckGoron*)*script;
     s16 skip = SCRIPT_PACK_16(cmd->offsetH, cmd->offsetL);
@@ -29,7 +29,7 @@ s32 MsgEvent_CheckGoron(Actor* actor, PlayState* play, u8** script, MsgScriptCal
     return false;
 }
 
-s32 MsgEvent_CheckZora(Actor* actor, PlayState* play, u8** script, MsgScriptCallback callback, s32* endScript) {
+s32 FUN_004e7da8(Actor* actor, PlayState* play, u8** script, MsgScriptCallback callback, s32* endScript) {
     Player* player = GET_PLAYER(play);
     MsgScriptCmdCheckZora* cmd = (MsgScriptCmdCheckZora*)*script;
     s16 skip = SCRIPT_PACK_16(cmd->offsetH, cmd->offsetL);
@@ -40,7 +40,7 @@ s32 MsgEvent_CheckZora(Actor* actor, PlayState* play, u8** script, MsgScriptCall
     return false;
 }
 
-s32 MsgEvent_CheckDeku(Actor* actor, PlayState* play, u8** script, MsgScriptCallback callback, s32* endScript) {
+s32 FUN_004e7d78(Actor* actor, PlayState* play, u8** script, MsgScriptCallback callback, s32* endScript) {
     Player* player = GET_PLAYER(play);
     MsgScriptCmdCheckDeku* cmd = (MsgScriptCmdCheckDeku*)*script;
     s16 skip = SCRIPT_PACK_16(cmd->offsetH, cmd->offsetL);
@@ -51,7 +51,7 @@ s32 MsgEvent_CheckDeku(Actor* actor, PlayState* play, u8** script, MsgScriptCall
     return false;
 }
 
-s32 MsgEvent_CheckHuman(Actor* actor, PlayState* play, u8** script, MsgScriptCallback callback, s32* endScript) {
+s32 FUN_004eedf4(Actor* actor, PlayState* play, u8** script, MsgScriptCallback callback, s32* endScript) {
     Player* player = GET_PLAYER(play);
     MsgScriptCmdCheckHuman* cmd = (MsgScriptCmdCheckHuman*)*script;
     s16 skip = SCRIPT_PACK_16(cmd->offsetH, cmd->offsetL);
@@ -343,12 +343,12 @@ s32 MsgEvent_Jump3(Actor* actor, PlayState* play, u8** script, MsgScriptCallback
     return true;
 }
 
-s32 MsgEvent_PlayDecide(Actor* actor, PlayState* play, u8** script, MsgScriptCallback callback, s32* endScript) {
+s32 FUN_003866e8(Actor* actor, PlayState* play, u8** script, MsgScriptCallback callback, s32* endScript) {
     Audio_PlaySfx_MessageDecide();
     return false;
 }
 
-s32 MsgEvent_PlayCancel(Actor* actor, PlayState* play, u8** script, MsgScriptCallback callback, s32* endScript) {
+s32 FUN_0034594c(Actor* actor, PlayState* play, u8** script, MsgScriptCallback callback, s32* endScript) {
     Audio_PlaySfx_MessageCancel();
     return false;
 }
@@ -416,7 +416,7 @@ s32 MsgEvent_AwaitTextJump(Actor* actor, PlayState* play, u8** script, MsgScript
     return false;
 }
 
-s32 MsgEvent_AwaitText(Actor* actor, PlayState* play, u8** script, MsgScriptCallback callback, s32* endScript) {
+s32 FUN_004184f0(Actor* actor, PlayState* play, u8** script, MsgScriptCallback callback, s32* endScript) {
     switch (Message_GetState(&play->msgCtx)) {
         case TEXT_STATE_CHOICE:
         case TEXT_STATE_EVENT:

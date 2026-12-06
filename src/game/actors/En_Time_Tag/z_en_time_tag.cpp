@@ -19,7 +19,7 @@ void EnTimeTag_SoaringEngraving_StartCutscene(EnTimeTag* self, PlayState* play) 
     }
 }
 
-void EnTimeTag_SoaringEngraving_SubsequentInteraction(EnTimeTag* self, PlayState* play) {
+void FUN_00384ffc(EnTimeTag* self, PlayState* play) {
     if ((Message_GetState(&play->msgCtx) == TEXT_STATE_EVENT) && Message_ShouldAdvance(play)) {
         Message_CloseTextbox(play);
         self->actionFunc = EnTimeTag_SoaringEngraving_Wait;

@@ -80,4 +80,4 @@ The file has one more line than it has rows: its header.
 - A matched C function must fit its piece; `compile.py` stops when one does not, which is how
   the split inside `IChain_Apply_Vec3s` (`0x32FFF0`, cut at `0x330000`) was found. objdiff
   scoring a byte-identical function below 100% is how the code-size rule and the function Ghidra
-  missed after `Math_Vec3f_Sum` (`0x1EE210`) were found.
+  missed after `FUN_001ee1dc` (candidate `Math_Vec3f_Sum`) (`0x1EE210`) were found.

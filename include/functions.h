@@ -13,20 +13,20 @@ void Actor_Kill(struct Actor* actor);
 struct Actor* Actor_Find(struct ActorContext* actorCtx, s32 actorId, s32 actorCategory);
 s32 Actor_IsFacingAndNearPlayer(struct Actor* actor, f32 range, s16 maxAngle);
 void Actor_SetScale(struct Actor* actor, f32 scale);
-f32 Actor_WorldDistXZToPoint(struct Actor* actor, Vec3f* point);
+f32 FUN_00503b04(struct Actor* actor, Vec3f* point);
 u8 Actor_ApplyDamage(struct Actor* actor);
 s32 Actor_IsFacingPlayer(struct Actor* actor, s16 angle);
-s16 Actor_WorldPitchTowardPoint(struct Actor* actor, Vec3f* point);
-s16 Actor_WorldYawTowardPoint(struct Actor* actor, Vec3f* point);
+s16 FUN_004e81bc(struct Actor* actor, Vec3f* point);
+s16 FUN_004e81c4(struct Actor* actor, Vec3f* point);
 s32 Flags_GetTreasure(struct PlayState* play, s32 flag);
-void Flags_SetTreasure(struct PlayState* play, s32 flag);
-void Flags_UnsetTreasure(struct PlayState* play, s32 flag);
-s32 Flags_GetAllTreasure(struct PlayState* play);
-void Flags_SetAllTreasure(struct PlayState* play, s32 flag);
+void FUN_004c6ea0(struct PlayState* play, s32 flag);
+void FUN_004d42d4(struct PlayState* play, s32 flag);
+s32 FUN_005001f0(struct PlayState* play);
+void FUN_005001fc(struct PlayState* play, s32 flag);
 s32 Flags_GetClear(struct PlayState* play, s32 roomNumber);
 void Flags_SetClear(struct PlayState* play, s32 roomNumber);
-s32 Flags_GetClearTemp(struct PlayState* play, s32 roomNumber);
-void Flags_SetClearTemp(struct PlayState* play, s32 roomNumber);
+s32 FUN_00503ab4(struct PlayState* play, s32 roomNumber);
+void FUN_004efda4(struct PlayState* play, s32 roomNumber);
 s32 Flags_GetSwitch(struct PlayState* play, s32 flag);
 void Flags_SetSwitch(struct PlayState* play, s32 flag);
 void Flags_UnsetSwitch(struct PlayState* play, s32 flag);
@@ -74,7 +74,7 @@ s16 Math_Vec3f_Yaw(Vec3f* a, Vec3f* b);
 s16 Math_Vec3f_Pitch(Vec3f* a, Vec3f* b);
 
 void Math_Vec3s_Copy(Vec3s* dest, Vec3s* src);
-void Math_Vec3f_Sum(Vec3f* l, Vec3f* r, Vec3f* dest);
+void FUN_001ee1dc(Vec3f* l, Vec3f* r, Vec3f* dest);
 void Math_Vec3f_Diff(Vec3f* l, Vec3f* r, Vec3f* dest);
 s32 Math3D_TriChkPointParaXImpl(Vec3f* v0, Vec3f* v1, Vec3f* v2, f32 y, f32 z, f32 detMax, f32 chkDist,
                                 f32 nx); // 0x217E80
@@ -83,19 +83,19 @@ s32 Math3D_TriLineIntersect(Vec3f* v0, Vec3f* v1, Vec3f* v2, f32 nx, f32 ny, f32
 void Math_Vec3f_Scale(Vec3f* vec, f32 scale);
 void Math_Vec3f_ScaleAndStore(Vec3f* vec, f32 scale, Vec3f* dest);
 void Math_Vec3f_Lerp(Vec3f* a, Vec3f* b, f32 t, Vec3f* dest);
-void Math_Vec3f_SumScaled(Vec3f* a, Vec3f* b, f32 scale, Vec3f* dest);
+void FUN_0020cb54(Vec3f* a, Vec3f* b, f32 scale, Vec3f* dest);
 void Math_Vec3f_AddRand(Vec3f* orig, f32 scale, Vec3f* dest);
 void Math_Vec3f_DistXYZAndStoreNormDiff(Vec3f* a, Vec3f* b, f32 scale, Vec3f* dest);
 f32 Math_Vec3f_DistXYZ(Vec3f* a, Vec3f* b);
 f32 Math_Vec3f_DistXYZAndStoreDiff(Vec3f* a, Vec3f* b, Vec3f* dest);
-f32 Math_Vec3f_DiffY(Vec3f* a, Vec3f* b);
+f32 FUN_0044a750(Vec3f* a, Vec3f* b);
 s16 Rand_S16Offset(s16 base, s16 range);
-void IChain_Apply_u8(u8* ptr, InitChainEntry* ichain);
-void IChain_Apply_s8(u8* ptr, InitChainEntry* ichain);
-void IChain_Apply_u16(u8* ptr, InitChainEntry* ichain);
-void IChain_Apply_s16(u8* ptr, InitChainEntry* ichain);
-void IChain_Apply_u32(u8* ptr, InitChainEntry* ichain);
-void IChain_Apply_s32(u8* ptr, InitChainEntry* ichain);
+void FUN_00371554(u8* ptr, InitChainEntry* ichain);
+void FUN_00371568(u8* ptr, InitChainEntry* ichain);
+void FUN_003b6144(u8* ptr, InitChainEntry* ichain);
+void FUN_003b615c(u8* ptr, InitChainEntry* ichain);
+void FUN_0032ffdc(u8* ptr, InitChainEntry* ichain);
+void FUN_00330010(u8* ptr, InitChainEntry* ichain);
 void IChain_Apply_f32(u8* ptr, InitChainEntry* ichain);
 void IChain_Apply_f32div1000(u8* ptr, InitChainEntry* ichain);
 void IChain_Apply_Vec3f(u8* ptr, InitChainEntry* ichain);
@@ -242,7 +242,7 @@ void Camera_Init(Camera* camera, View* view, CollisionContext* colCtx, struct Pl
 void func_0014E060(struct PlayState* play);                                                     // 0x14DF18
 void* Effect_GetByIndex(s32 index);                                                             // 0x2174D4
 void Effect_Init(struct PlayState* play);                                                       // 0x137F28
-struct PlayState* Effect_GetPlayState(void);                                                    // 0x4518D4
+struct PlayState* FUN_004518d4(void);                                                           // 0x4518D4
 s32 FrameAdvance_IsEnabled(struct PlayState* play);                                             // 0x21F030
 void Effect_DrawAll(struct GraphicsContext* gfxCtx);                                            // 0x182DA4
 void Effect_UpdateAll(struct PlayState* play);                                                  // 0x16E520

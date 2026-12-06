@@ -6,8 +6,8 @@
  * (0x1BEEE0) and the N64 game's.
  * From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/code/z_lib.c, bodies
- * unchanged: Math_Vec3f_Pitch and every function after it in this file, except IChain_Apply_u16,
- * which stores through s16 (MM3D sign-extends the value there and not in IChain_Apply_s16).
+ * unchanged: Math_Vec3f_Pitch and every function after it in this file, except FUN_003b6144,
+ * which stores through s16 (MM3D sign-extends the value there and not in FUN_003b615c).
  * Lib_SegmentedToVirtual: mm returns SEGMENTED_TO_K0(ptr); MM3D has no segments and returns ptr. The game has no
  * call to it: armlink inlined each one as a NOP, and the build does the same (symbols/removed.csv). */
 #include "global.h"
@@ -56,7 +56,7 @@ void Math_Vec3s_Copy(Vec3s* dest, Vec3s* src) {
     dest->z = z;
 }
 
-void Math_Vec3f_Sum(Vec3f* l, Vec3f* r, Vec3f* dest) {
+void FUN_001ee1dc(Vec3f* l, Vec3f* r, Vec3f* dest) {
     dest->x = l->x + r->x;
     dest->y = l->y + r->y;
     dest->z = l->z + r->z;
@@ -86,7 +86,7 @@ void Math_Vec3f_Lerp(Vec3f* a, Vec3f* b, f32 t, Vec3f* dest) {
     dest->z = (b->z - a->z) * t + a->z;
 }
 
-void Math_Vec3f_SumScaled(Vec3f* a, Vec3f* b, f32 scale, Vec3f* dest) {
+void FUN_0020cb54(Vec3f* a, Vec3f* b, f32 scale, Vec3f* dest) {
     dest->x = b->x * scale + a->x;
     dest->y = b->y * scale + a->y;
     dest->z = b->z * scale + a->z;
@@ -124,31 +124,31 @@ f32 Math_Vec3f_DistXYZAndStoreDiff(Vec3f* a, Vec3f* b, Vec3f* dest) {
     return sqrtf(SQ(dest->x) + SQ(dest->y) + SQ(dest->z));
 }
 
-f32 Math_Vec3f_DiffY(Vec3f* a, Vec3f* b) {
+f32 FUN_0044a750(Vec3f* a, Vec3f* b) {
     return b->y - a->y;
 }
 
-void IChain_Apply_u8(u8* ptr, InitChainEntry* ichain) {
+void FUN_00371554(u8* ptr, InitChainEntry* ichain) {
     *(u8*)(ptr + ichain->offset) = (u8)(ichain->value);
 }
 
-void IChain_Apply_s8(u8* ptr, InitChainEntry* ichain) {
+void FUN_00371568(u8* ptr, InitChainEntry* ichain) {
     *(u8*)(ptr + ichain->offset) = (u8)(ichain->value);
 }
 
-void IChain_Apply_u16(u8* ptr, InitChainEntry* ichain) {
+void FUN_003b6144(u8* ptr, InitChainEntry* ichain) {
     *(s16*)(ptr + ichain->offset) = (s16)(ichain->value);
 }
 
-void IChain_Apply_s16(u8* ptr, InitChainEntry* ichain) {
+void FUN_003b615c(u8* ptr, InitChainEntry* ichain) {
     *(u16*)(ptr + ichain->offset) = (u16)(ichain->value);
 }
 
-void IChain_Apply_u32(u8* ptr, InitChainEntry* ichain) {
+void FUN_0032ffdc(u8* ptr, InitChainEntry* ichain) {
     *(u32*)(ptr + ichain->offset) = (u32)(ichain->value);
 }
 
-void IChain_Apply_s32(u8* ptr, InitChainEntry* ichain) {
+void FUN_00330010(u8* ptr, InitChainEntry* ichain) {
     *(u32*)(ptr + ichain->offset) = (u32)(ichain->value);
 }
 

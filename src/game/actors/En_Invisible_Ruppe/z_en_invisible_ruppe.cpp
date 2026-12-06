@@ -52,7 +52,7 @@ void EnInvisibleRuppe_Init(Actor* thisx, PlayState* play) {
     self->actionFunc = func_80C2590C;
 }
 
-void EnInvisibleRuppe_Destroy(Actor* thisx, PlayState* play) {
+void FUN_004e30f0(Actor* thisx, PlayState* play) {
     EnInvisibleRuppe* self = (EnInvisibleRuppe*)thisx;
 
     Collider_DestroyCylinder(play, &self->collider);

@@ -10,7 +10,7 @@ static void func_80C0ACD4(BgIkninSusceil* self) {
     self->actionFunc = func_80C0ACE8;
 }
 
-void func_80C0AC90(BgIkninSusceil* self, PlayState* play) {
+void FUN_005780e4(BgIkninSusceil* self, PlayState* play) {
     if (Flags_GetSwitch(play, SUSCEIL_GET_SWITCH_FLAG(&self->dyna.actor))) {
         func_80C0ACD4(self);
     }

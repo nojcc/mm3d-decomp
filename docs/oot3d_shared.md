@@ -43,9 +43,9 @@ the init chain handlers differ from MM3D's only in reading `InitChainEntry.value
 | `Actor_SetScale` | `0x21E0FC` | `scale` +0x58 |
 | `Actor_ApplyDamage` | `0x2285A0` | `colChkInfo` +0xA4: `health` +0xBB, `damage` +0xBC |
 | `Actor_IsFacingPlayer` | `0x4E8194` | as `Actor_IsFacingAndNearPlayer` |
-| `Actor_WorldDistXZToPoint` | `0x503B04` | `world.pos` +0x24, then a tail call of `Math_Vec3f_DistXZ` |
-| `Actor_WorldYawTowardPoint` | `0x4E81C4` | `world.pos` +0x24, then `Math_Vec3f_Yaw` |
-| `Actor_WorldPitchTowardPoint` | `0x4E81BC` | `world.pos` +0x24, then `Math_Vec3f_Pitch` (the N64 game's) |
+| `FUN_00503b04` (candidate `Actor_WorldDistXZToPoint`) | `0x503B04` | `world.pos` +0x24, then a tail call of `Math_Vec3f_DistXZ` |
+| `FUN_004e81c4` (candidate `Actor_WorldYawTowardPoint`) | `0x4E81C4` | `world.pos` +0x24, then `Math_Vec3f_Yaw` |
+| `FUN_004e81bc` (candidate `Actor_WorldPitchTowardPoint`) | `0x4E81BC` | `world.pos` +0x24, then `Math_Vec3f_Pitch` (the N64 game's) |
 | `Math_Vec3f_DistXZ` | `0x236F58` | inline in OoT3D (`z3Dmath.hpp`), a function in MM3D |
 | `Math_Vec3f_Yaw` | `0x231084` | likewise; it tail-calls `Math_Atan2S_XY` (`0x1BEEE0`, below) |
 | `Math_Vec3f_Pitch` | `0x2364F4` | the N64 game's: `Math_Atan2S_XY(DistXZ(a, b), a->y - b->y)` with `DistXZ` inlined |
@@ -61,14 +61,14 @@ difference `Actor_UpdateAll` stores at +0xA0 (docs/actors.md).
 | Function | MM3D 1.1 | Field |
 |---|---|---|
 | `Flags_GetTreasure` | `0x177708` | `chest` (+0x2304 in `PlayState`) |
-| `Flags_SetTreasure` | `0x4C6EA0` | `chest` |
-| `Flags_UnsetTreasure` | `0x4D42D4` | `chest`; MM3D only, named like `Flags_UnsetClear` |
-| `Flags_GetAllTreasure` | `0x5001F0` | `chest` |
-| `Flags_SetAllTreasure` | `0x5001FC` | `chest` |
+| `FUN_004c6ea0` (candidate `Flags_SetTreasure`) | `0x4C6EA0` | `chest` |
+| `FUN_004d42d4` (candidate `Flags_UnsetTreasure`) | `0x4D42D4` | `chest`; MM3D only, named like `Flags_UnsetClear` |
+| `FUN_005001f0` (candidate `Flags_GetAllTreasure`) | `0x5001F0` | `chest` |
+| `FUN_005001fc` (candidate `Flags_SetAllTreasure`) | `0x5001FC` | `chest` |
 | `Flags_GetClear` | `0x50B708` | `clearedRoom` (+0x2308) |
 | `Flags_SetClear` | `0x500208` | `clearedRoom` |
-| `Flags_GetClearTemp` | `0x503AB4` | `clearedRoomTemp` (+0x230C) |
-| `Flags_SetClearTemp` | `0x4EFDA4` | `clearedRoomTemp` |
+| `FUN_00503ab4` (candidate `Flags_GetClearTemp`) | `0x503AB4` | `clearedRoomTemp` (+0x230C) |
+| `FUN_004efda4` (candidate `Flags_SetClearTemp`) | `0x4EFDA4` | `clearedRoomTemp` |
 | `Flags_GetSwitch` | `0x176A68` | `switches` (+0x22F4, four words) |
 | `Flags_SetSwitch` | `0x494D2C` | `switches` |
 | `Flags_UnsetSwitch` | `0x4B13B8` | `switches` |
@@ -76,7 +76,7 @@ difference `Actor_UpdateAll` stores at +0xA0 (docs/actors.md).
 | `Flags_SetCollectible` | `0x4C6EB8` | `collectible` |
 
 Which word is which follows from the "All" pair: only the chest flags have
-`Flags_GetAllTreasure`/`Flags_SetAllTreasure`, and MM3D has them at `0x5001F0`/`0x5001FC` on
+`FUN_005001f0`/`FUN_005001fc`, and MM3D has them at `0x5001F0`/`0x5001FC` on
 +0x2304, next to `Flags_SetClear`. The N64 order (`chest`, `clearedRoom`, `clearedRoomTemp`) then
 gives the other two. The four words before `chest` are the switch flags and the four after `clearedRoomTemp` the
 collectible flags, as in the N64 game. No `Flags_UnsetClear` or `Flags_UnsetClearTemp` was found;
@@ -91,30 +91,30 @@ These compile unchanged from zeldaret/mm's `src/code/z_lib.c` (`src/game/z_lib.c
 | Function | MM3D 1.1 | Function | MM3D 1.1 |
 |---|---|---|---|
 | `Rand_S16Offset` | `0x15E850` | `Math_Vec3f_DistXYZ` | `0x22C2F4` |
-| `Math_Vec3f_Sum` | `0x1EE1DC` | `Math_Vec3f_DistXYZAndStoreDiff` | `0x22C328` |
+| `FUN_001ee1dc` (candidate `Math_Vec3f_Sum`) | `0x1EE1DC` | `Math_Vec3f_DistXYZAndStoreDiff` | `0x22C328` |
 | `Color_RGB8_Lerp` | `0x1EE5E0` | `Color_RGBA8_Copy` | `0x22E1B0` |
 | `Math_Vec3f_ScaleAndStore` | `0x20BE80` | `Math_Vec3s_Copy` | `0x260A28` |
-| `Math_Vec3f_SumScaled` | `0x20CB54` | `Math_Vec3f_Scale` | `0x2B40E4` |
-| `Math_Vec3f_AddRand` | `0x20D574` | `Math_Vec3f_DiffY` | `0x44A750` |
+| `FUN_0020cb54` (candidate `Math_Vec3f_SumScaled`) | `0x20CB54` | `Math_Vec3f_Scale` | `0x2B40E4` |
+| `Math_Vec3f_AddRand` | `0x20D574` | `FUN_0044a750` (candidate `Math_Vec3f_DiffY`) | `0x44A750` |
 | `Math_Vec3f_Diff` | `0x219358` | `Lib_MemSet` | `0x5182C0` |
 | `Math_Vec3f_DistXYZAndStoreNormDiff` | `0x21938C` | `Math_Vec3f_Lerp` | `0x21B8AC` |
 
 The init chain handlers are named by their slot in `sIChainHandlers` (`0x6890A0`), whose order
-is the N64 game's (`IChain_Apply_u8` first, `IChain_Apply_Vec3s` eleventh):
+is the N64 game's (`FUN_00371554` (candidate `IChain_Apply_u8`) first, `IChain_Apply_Vec3s` eleventh):
 
 | Slot | Handler | MM3D 1.1 | Slot | Handler | MM3D 1.1 |
 |---|---|---|---|---|---|
-| 0 | `IChain_Apply_u8` | `0x371554` | 6 | `IChain_Apply_f32` | `0x32FFBC` |
-| 1 | `IChain_Apply_s8` | `0x371568` | 7 | `IChain_Apply_f32div1000` | `0x469634` |
-| 2 | `IChain_Apply_u16` | `0x3B6144` | 8 | `IChain_Apply_Vec3f` | `0x330024` |
-| 3 | `IChain_Apply_s16` | `0x3B615C` | 9 | `IChain_Apply_Vec3fdiv1000` | `0x469660` |
-| 4 | `IChain_Apply_u32` | `0x32FFDC` | 10 | `IChain_Apply_Vec3s` | `0x32FFF0` |
-| 5 | `IChain_Apply_s32` | `0x330010` | | | |
+| 0 | `FUN_00371554` | `0x371554` | 6 | `IChain_Apply_f32` | `0x32FFBC` |
+| 1 | `FUN_00371568` (candidate `IChain_Apply_s8`) | `0x371568` | 7 | `IChain_Apply_f32div1000` | `0x469634` |
+| 2 | `FUN_003b6144` (candidate `IChain_Apply_u16`) | `0x3B6144` | 8 | `IChain_Apply_Vec3f` | `0x330024` |
+| 3 | `FUN_003b615c` (candidate `IChain_Apply_s16`) | `0x3B615C` | 9 | `IChain_Apply_Vec3fdiv1000` | `0x469660` |
+| 4 | `FUN_0032ffdc` (candidate `IChain_Apply_u32`) | `0x32FFDC` | 10 | `IChain_Apply_Vec3s` | `0x32FFF0` |
+| 5 | `FUN_00330010` (candidate `IChain_Apply_s32`) | `0x330010` | | | |
 
 armcc reads a plain `int` bit-field as unsigned; the N64 header's `s32 value : 16` compiles to
 `lsr`, MM3D's handlers use `asr`, so `InitChainEntry.value` is `int32_t` (signed) in
-`include/z3Dactor.h`. `IChain_Apply_u16` alone needs an `s16` store to sign-extend as MM3D does;
-`IChain_Apply_s16` does not.
+`include/z3Dactor.h`. `FUN_003b6144` alone needs an `s16` store to sign-extend as MM3D does;
+`FUN_003b615c` does not.
 
 Callees named from these matches: `Rand_ZeroOne` (`0x20A6E8`, called by `Rand_S16Offset`),
 `Rand_CenteredFloat` (`0x22CDE0`, called three times by `Math_Vec3f_AddRand`), and the ARM
@@ -132,7 +132,7 @@ These compile unchanged from zeldaret/mm's `src/code/sys_math3d.c` (`src/game/sy
 | Function | MM3D 1.1 | Function | MM3D 1.1 |
 |---|---|---|---|
 | `Math3D_LineSplitRatio` | `0x1D89A8` | `Math3D_Vec3fMagnitude` | `0x224D78` |
-| `Math3D_CirSquareVsTriSquareZX` | `0x1B2D90` | `Math3D_Vec3fDistSq` | `0x1CF034` |
+| `FUN_001b2d90` (candidate `Math3D_CirSquareVsTriSquareZX`) | `0x1B2D90` | `Math3D_Vec3fDistSq` | `0x1CF034` |
 | `Math3D_Dist1DSq` | `0x4A7AB8` | `Math3D_Vec3f_Cross` | `0x4A7AC4` |
 | `Math3D_Dist1D` | `0x3B0A78` | `Math3D_PointRelativeToCubeFaces` | `0x512808` |
 | `Math3D_Dist2DSq` | `0x435BFC` | `Math3D_PlaneF` | `0x32D754` |
@@ -142,11 +142,11 @@ These compile unchanged from zeldaret/mm's `src/code/sys_math3d.c` (`src/game/sy
 With MM3D's `IS_ZERO` threshold these also compile unchanged: `Math3D_Cos` (`0x246674`),
 `Math3D_CosOut` (`0x26978C`), `Math3D_LineSegMakePerpLineSeg` (`0x23B670`), `Math3D_DistPlaneToPos`
 (`0x1ECC64`), `Math3D_PointDistSqToLine2DImpl` (`0x51689C`), `Math3D_PointDistSqToLine2D`
-(`0x5143D4`), `Math3D_PointDistSqToLineXY` (`0x1D9028`), `Math3D_PointDistSqToLineYZ` (`0x1D90BC`)
-and `Math3D_PointDistSqToLineZX` (`0x1C00C0`).
+(`0x5143D4`), `FUN_001d9028` (candidate `Math3D_PointDistSqToLineXY`) (`0x1D9028`), `FUN_001d90bc` (candidate `Math3D_PointDistSqToLineYZ`) (`0x1D90BC`)
+and `FUN_001c00c0` (candidate `Math3D_PointDistSqToLineZX`) (`0x1C00C0`).
 
 `Math3D_PointOnDirectedLine` and `Math3D_Plane` are `static` in the file: MM3D inlines them and
-has no copy of its own (`Math3D_PointOnDirectedLine`'s body is `Math_Vec3f_SumScaled`, `0x20CB54`,
+has no copy of its own (`Math3D_PointOnDirectedLine`'s body is `FUN_0020cb54`, `0x20CB54`,
 which is already matched from `z_lib.c`). `Math3D_TriVsTriIntersect` names its callee
 `Math3D_TriLineIntersect` (`0x1D3F5C`, not decompiled). `Math3D_LineClosestToPoint` was found by
 `tools/near_match.py`, which compiled the whole file and compared it with every MM3D function: it

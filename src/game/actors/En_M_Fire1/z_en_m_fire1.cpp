@@ -38,7 +38,7 @@ void EnMFire1_Init(Actor* thisx, PlayState* play) {
     }
 }
 
-void EnMFire1_Destroy(Actor* thisx, PlayState* play) {
+void FUN_003fe360(Actor* thisx, PlayState* play) {
     EnMFire1* self = (EnMFire1*)thisx;
 
     Collider_DestroyCylinder(play, &self->collider);

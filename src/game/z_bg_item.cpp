@@ -1,7 +1,7 @@
 /* armcc 5.04 b82 matched TU. */
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0), commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69,
  * src/code/z_bg_item.c. Function bodies unchanged; DynaPolyActor_SetPlayerOnTop and DynaPolyActor_SetPlayerAbove are
- * static here because MM3D inlines them into DynaPoly_SetPlayerOnTop and DynaPoly_SetPlayerAbove. */
+ * static here because MM3D inlines them into FUN_001e8738 and FUN_001e8718. */
 #include "global.h"
 
 extern "C" {
@@ -21,7 +21,7 @@ void DynaPolyActor_LoadMesh(PlayState* play, DynaPolyActor* dynaActor, Collision
     dynaActor->bgId = DynaPoly_SetBgActor(play, &play->colCtx.dyna, &dynaActor->actor, header);
 }
 
-void DynaPolyActor_UnsetAllInteractFlags(DynaPolyActor* dynaActor) {
+void FUN_001afc80(DynaPolyActor* dynaActor) {
     dynaActor->interactFlags = 0;
 }
 
@@ -33,7 +33,7 @@ static void DynaPolyActor_SetPlayerOnTop(DynaPolyActor* dynaActor) {
     dynaActor->interactFlags |= DYNA_INTERACT_PLAYER_ON_TOP;
 }
 
-void DynaPoly_SetPlayerOnTop(CollisionContext* colCtx, s32 bgId) {
+void FUN_001e8738(CollisionContext* colCtx, s32 bgId) {
     DynaPolyActor* dynaActor = DynaPoly_GetActor(colCtx, bgId);
 
     if (dynaActor != NULL) {
@@ -45,7 +45,7 @@ static void DynaPolyActor_SetPlayerAbove(DynaPolyActor* dynaActor) {
     dynaActor->interactFlags |= DYNA_INTERACT_PLAYER_ABOVE;
 }
 
-void DynaPoly_SetPlayerAbove(CollisionContext* colCtx, s32 bgId) {
+void FUN_001e8718(CollisionContext* colCtx, s32 bgId) {
     DynaPolyActor* dynaActor = DynaPoly_GetActor(colCtx, bgId);
 
     if (dynaActor != NULL) {
@@ -61,7 +61,7 @@ void DynaPolyActor_SetHeavySwitchPressed(DynaPolyActor* dynaActor) {
     dynaActor->interactFlags |= DYNA_INTERACT_ACTOR_HEAVY_SWITCH_PRESSED;
 }
 
-s32 DynaPolyActor_IsActorOnTop(DynaPolyActor* dynaActor) {
+s32 FUN_00486ee4(DynaPolyActor* dynaActor) {
     if (dynaActor->interactFlags & DYNA_INTERACT_ACTOR_ON_TOP) {
         return true;
     } else {
@@ -69,7 +69,7 @@ s32 DynaPolyActor_IsActorOnTop(DynaPolyActor* dynaActor) {
     }
 }
 
-s32 DynaPolyActor_IsPlayerOnTop(DynaPolyActor* dynaActor) {
+s32 FUN_004ec7dc(DynaPolyActor* dynaActor) {
     if (dynaActor->interactFlags & DYNA_INTERACT_PLAYER_ON_TOP) {
         return true;
     } else {

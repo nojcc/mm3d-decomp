@@ -20,8 +20,13 @@ Strongest evidence first:
 4. **Otherwise a placeholder:** `FUN_<address>`, `DAT_<address>`, `unk_<offset>`.
 
 A function with no counterpart in the other games is named in the same pattern as its
-neighbours (`Flags_UnsetTreasure` next to `Flags_UnsetClear`). A better-evidenced name
-supersedes an older one; otherwise leave the existing name.
+neighbours only when its code is not ambiguous.
+A match proves the code at an address, not which function it is: when two or more zeldaret
+functions, or two or more game functions, have the same code shape, the name needs independent
+evidence (a placed caller, a placed table or literal pool that holds it, a specific callee its
+counterpart also calls, or a location string), or it stays `FUN_<address>` with the counterpart
+in symbols/functions.csv's `candidate` column. `tools/checks/name_evidence.py` enforces this. A
+better-evidenced name supersedes an older one; otherwise leave the existing name.
 
 ## Names
 

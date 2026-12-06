@@ -1,7 +1,7 @@
 /* armcc 5.04 b82 matched TU. */
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_In/z_en_in.c.
- * Function bodies as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and func_808F3AD4's talk radius,
+ * Function bodies as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and FUN_003b9678's talk radius,
  * which is 9999 in MM3D where the N64 game has 200. */
 #include "game/actors/En_In/z_en_in.h"
 
@@ -20,7 +20,7 @@ void func_808F395C(EnIn* self, PlayState* play) {
     }
 }
 
-void func_808F3AD4(EnIn* self, PlayState* play) {
+void FUN_003b9678(EnIn* self, PlayState* play) {
     if (Actor_TalkOfferAccepted(&self->actor, &play->state)) {
         self->actor.flags &= ~ACTOR_FLAG_TALK_OFFER_AUTO_ACCEPTED;
         self->unkF54 = 1;

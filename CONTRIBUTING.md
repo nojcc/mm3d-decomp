@@ -178,7 +178,11 @@ A function can be named before anyone writes it in C, if the evidence holds:
 
 1. **Evidence before names.** Every name must be backed by a doc that says how it was found.
    Until then, use `FUN_<address>`, `DAT_<address>` or `unk_<offset>`. A wrong name costs more
-   than a missing one.
+   than a missing one. A byte match is evidence only when the code shape is unambiguous; an
+   ambiguous match needs independent evidence ([`docs/STYLE.md`](./docs/STYLE.md)), which the
+   `names` check (`tools/checks/name_evidence.py`) enforces. Until it turns up, the function is
+   `FUN_<address>` and its counterpart stays in the `candidate` and `candidate_evidence` columns
+   of `symbols/functions.csv`, so the name can be restored.
 2. **No game data.** Never commit the game, `code.bin`, the exheader, RomFS files, extracted
    assets, the compiler, or build output. `.gitignore` covers the usual paths; check
    `git status` before you commit.

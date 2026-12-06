@@ -43,7 +43,7 @@ void ObjMilkBin_Init(Actor* thisx, PlayState* play) {
     self->unk_25C = func_003B9C2C(&self->actor, play, 0, 1);
 }
 
-void ObjMilkBin_Destroy(Actor* thisx, PlayState* play) {
+void FUN_00466b88(Actor* thisx, PlayState* play) {
     ObjMilkBin* self = (ObjMilkBin*)thisx;
 
     Collider_DestroyCylinder(play, &self->collider);

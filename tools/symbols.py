@@ -1,11 +1,14 @@
 """symbols.py: read symbols/functions.csv, where C++ functions also carry their mangled name.
 
-symbols/functions.csv has three columns:
+symbols/functions.csv has five columns:
 
   vaddr     the function's address (USA 1.1)
   name      the project's name for it, as docs and the site show it (AnimPlayerList_Update)
   mangled   for a C++ function, the symbol armcc gives it (_ZN14AnimPlayerList6UpdateEv);
             empty for a function compiled with C linkage
+  candidate           for a FUN_<address> whose code matches a zeldaret function too ambiguous to
+                      name it by (tools/checks/name_evidence.py), that function's name
+  candidate_evidence  why it is a candidate and what evidence is missing
 
 A function's *symbol* is its mangled name if it has one, else its name: that is what compiled
 objects, the objdiff targets and progress/report.json call it. demangle() turns the subset of

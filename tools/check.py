@@ -24,6 +24,9 @@ Checks, in order:
   context       compile.py --context-deps: lists the placed functions whose match depends on
                 the NON_MATCHING context (inlining or data); a list, it does not fail
   build         compile.py: the full build and its md5 (needs your code.bin)
+  names         tools/checks/name_evidence.py: a matched name whose code shape is ambiguous has
+                independent evidence, or is FUN_<address> (CONTRIBUTING section 6, rule 1; needs the
+                build and tools/candidates.py compile's counterparts)
   game-bytes    no_game_bytes.py: no tracked file holds bytes of your code.bin
   locations     tools/source_locations.py, code_layout.py, runtime_library.py and
                 progress_categories.py, each with --check: the location symbols, attribution,
@@ -195,6 +198,16 @@ def build(fix):
     return run([sys.executable, "compile.py"]).splitlines()[-1]
 
 
+def names(fix):
+    r = subprocess.run([sys.executable, "tools/checks/name_evidence.py"], cwd=ROOT, capture_output=True, text=True)
+    out = (r.stdout + r.stderr).strip()
+    if r.returncode == 77:
+        raise Skip(out.splitlines()[-1])
+    if r.returncode != 0:
+        raise Fail(out)
+    return out.splitlines()[-1]
+
+
 def game_bytes(fix):
     have_game()
     return run([sys.executable, "tools/checks/no_game_bytes.py"]).splitlines()[-1]
@@ -236,6 +249,7 @@ CHECKS = [
     ("objects", objects, False),
     ("context", context, False),
     ("build", build, False),
+    ("names", names, False),
     ("game-bytes", game_bytes, False),
     ("locations", locations, False),
     ("report-fresh", report_fresh, False),
