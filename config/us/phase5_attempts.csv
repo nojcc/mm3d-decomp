@@ -246,3 +246,11 @@ day,address,name,outcome,words_off,reason
 3,0032dc2c,ObjHgdoor_HandleCutscene,match,,data units: sOpenFlag at 0x68AD2C; Grezzo's door speed 0xD05 (mm 0x1388); cue test reversed
 3,002b4ea8,Cutscene_GetCueChannel,match,,mm body unchanged; MM3D's sCueTypeList has 16 entries
 3,00296adc,Cutscene_IsCueInChannel,match,,mm body unchanged; inlines Cutscene_GetCueChannel
+3,0016fb48,Quake_GetTimeLeft,match,,"data units: z_quake's .bss (sQuakeRequests, sDistortionRequest) at 0x7AEB58 and .data at 0x6926B0; MM3D's QuakeRequest is 0x20 bytes"
+3,0020cd0c,Quake_SetSpeed,match,,"data units: z_quake's .bss (sQuakeRequests, sDistortionRequest) at 0x7AEB58 and .data at 0x6926B0; MM3D's QuakeRequest is 0x20 bytes"
+3,0020cd4c,Quake_SetDuration,match,,"data units: z_quake's .bss (sQuakeRequests, sDistortionRequest) at 0x7AEB58 and .data at 0x6926B0; MM3D's QuakeRequest is 0x20 bytes"
+3,0020ccac,Quake_SetPerturbations,match,,"data units: z_quake's .bss (sQuakeRequests, sDistortionRequest) at 0x7AEB58 and .data at 0x6926B0; MM3D's QuakeRequest is 0x20 bytes"
+3,001722c8,Quake_Init,match,,"data units: z_quake's .bss (sQuakeRequests, sDistortionRequest) at 0x7AEB58 and .data at 0x6926B0; MM3D's QuakeRequest is 0x20 bytes"
+3,001380c8,Distortion_Init,match,,"data units: z_quake's .bss (sQuakeRequests, sDistortionRequest) at 0x7AEB58 and .data at 0x6926B0; MM3D's QuakeRequest is 0x20 bytes"
+3,0017862c,Quake_RemoveRequest,match,,data units: z_quake's .bss at 0x7AEB58 and .data at 0x6926B0; Quake_GetRequest and Quake_Remove inlined and removed by the linker
+3,0018d9b4,Quake_GetNumActiveQuakes,near_miss,6,the game loads sQuakeRequests' address twice; s16 counters and a request-pointer loop are no closer
