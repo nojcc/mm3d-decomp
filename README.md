@@ -5,7 +5,7 @@
 
 **Project site: https://nojcc.github.io/mm3d-decomp/**
 
-Reverse engineering and decompilation of *The Legend of Zelda: Majora's Mask 3D*
+Reverse engineering (RE) and decompilation of *The Legend of Zelda: Majora's Mask 3D*
 (Nintendo 3DS, 2015, Grezzo / Nintendo). The goal is to recover the game's
 structures, functions and behavior from the retail executable, one source file
 at a time, with every name and layout backed by evidence from the binary or
@@ -66,8 +66,7 @@ python3 tools/version_map.py 0x1F6524      # -> 001f6314
   `code.bin` at its address and checks the md5 of the result
   ([`docs/build_pipeline.md`](./docs/build_pipeline.md)). Most of it so far is zeldaret's C for
   OoT3D and the N64 game, which share the engine ([`docs/oot3d_shared.md`](./docs/oot3d_shared.md)).
-- **Static RE (reverse engineering).** `tools/extract_code.py` pulls the executable out of a
-  decrypted dump. Ghidra (headless) analyzes it, and the scripts in `tools/` list functions and
+- **Static RE.** `tools/extract_code.py` pulls the executable out of a decrypted dump. Ghidra (headless) analyzes it, and the scripts in `tools/` list functions and
   decompile them by address. `tools/source_locations.py` maps functions to source files from the game's assert
   strings ([`docs/source_file_attribution.md`](./docs/source_file_attribution.md)).
 - **Live RE.** Names and field layouts are checked against the running game in an emulator. A
