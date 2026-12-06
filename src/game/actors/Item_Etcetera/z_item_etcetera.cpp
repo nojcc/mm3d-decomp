@@ -14,4 +14,10 @@ void func_8092009C(ItemEtcetera* self, PlayState* play) {
 
     Actor_OfferGetItem(&self->actor, play, self->getItemId, 30.0f, 50.0f);
 }
+
+void func_809200F8(ItemEtcetera* self, PlayState* play) {
+    if (Flags_GetTreasure(play, ITEMETCETERA_GET_TREASUREFLAG(&self->actor))) {
+        Actor_Kill(&self->actor);
+    }
+}
 }
