@@ -238,3 +238,5 @@ day,address,name,outcome,words_off,reason
 3,0045be98,EnMinislime_Init,match,,"data units: sColChkInfoInit, sCylinderInit, sDamageTable at 0x67D3A0; id read as thisx->params"
 3,00466b00,ObjMilkBin_Init,skipped,,"MM3D's Init ends with a call mm doesn't have (0x3B9D84, this, play, 0, 1, stored at 0x25C)"
 3,004647a0,ItemBHeart_Init,match,,"data units: sInitChain at 0x6885A4; MM3D's added func_003B9C2C(thisx, play, 1, 1)"
+3,00466b00,ObjMilkBin_Init,match,,"re-run with func_003B9C2C declared: data units: sCylinderInit at 0x68B6EC; MM3D's model call (&self->actor, play, 0, 1)"
+3,00466b88,ObjMilkBin_Destroy,match,,"MM3D frees the model (func_0048E654); its call to Collider_DestroyCylinder is linker-inlined (mov r0, #1), which compile.py now reads for a named function inside a table piece"

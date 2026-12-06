@@ -442,9 +442,15 @@ def leaf_bodies(objs, functions, names):
     for name, addr in names.items():
         if addr in functions and not functions[addr][1] and functions[addr][0] <= 8:
             body = orig[addr - BASE_ADDR : addr - BASE_ADDR + functions[addr][0]]
-            ins = leaf_instruction(body)
-            if ins is not None:
-                out[name] = ins
+        elif addr not in functions and BASE_ADDR <= addr < BASE_ADDR + len(orig):
+            # A named function that starts inside a table piece: the piece before it ends in a branch to it that
+            # --branchnop made a NOP, so the two read as one (Collider_DestroyCylinder, after 0x2969B4).
+            body = orig[addr - BASE_ADDR : addr - BASE_ADDR + 8]
+        else:
+            continue
+        ins = leaf_instruction(body)
+        if ins is not None:
+            out[name] = ins
     for obj in objs:
         e = Elf.load(obj)
         for y in e.symbols():

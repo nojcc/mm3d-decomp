@@ -176,7 +176,11 @@ the game. armcc emits the `BL`, so the object is one word off from the game at e
 
 - **Which functions:** a C function whose compiled code is `bx lr` alone, or one unconditional
   instruction that does not touch `pc`, `sp` or `lr` followed by `bx lr` (`leaf_instruction`);
-  and a function of the original image named in `symbols/functions.csv` whose code is.
+  and a function of the original image named in `symbols/functions.csv` whose code is. A named
+  function that is not a table entry is read from its address: `Collider_DestroyCylinder`
+  (`mov r0, #1`, `bx lr`, at 0x2969E4) follows a function whose tail branch to it `--branchnop`
+  made a NOP, so the function table reads the two as one piece. `ObjMilkBin_Destroy`'s call to it
+  is the game's `mov r0, #1`.
 - **Which calls:** an unconditional `BL` in a placed C function, relocated to such a function,
   is overwritten with its instruction after the link. A conditional `BL` is left as it is.
 - **The callee:** if the game has no copy (every call inlined, so `--remove` dropped it) it is in
