@@ -17,7 +17,6 @@ typedef void (*BgSpdwebActionFunc)(struct BgSpdweb*, PlayState*);
 
 typedef struct BgSpdweb {
     /* 0x000 */ DynaPolyActor dyna;
-    /* 0x208 */ char unk_208[0x4];
     /* 0x20C */ BgSpdwebActionFunc actionFunc;
     /* 0x210 */ u8 switchFlag;
     /* 0x211 */ u8 unk_161;  // mm's unk_161

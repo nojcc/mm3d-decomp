@@ -18,7 +18,6 @@ typedef void (*ObjHsblockActionFunc)(struct ObjHsblock*, PlayState*);
 
 typedef struct ObjHsblock {
     /* 0x000 */ DynaPolyActor dyna;
-    /* 0x208 */ char unk_208[0x4];
     /* 0x20C */ ObjHsblockActionFunc actionFunc;
 } ObjHsblock;
 

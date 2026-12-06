@@ -15,7 +15,6 @@ typedef void (*BgUmajumpActionFunc)(struct BgUmajump*, PlayState*);
 
 typedef struct BgUmajump {
     /* 0x000 */ DynaPolyActor dyna;
-    /* 0x208 */ char unk_208[0x4];
     /* 0x20C */ BgUmajumpActionFunc actionFunc;
     /* 0x210 */ char unk_210[0x4];
     /* 0x214 */ s32 hasSoundPlayed;

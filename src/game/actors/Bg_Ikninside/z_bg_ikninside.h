@@ -15,7 +15,7 @@ typedef void (*BgIkninsideActionFunc)(struct BgIkninside*, PlayState*);
 
 typedef struct BgIkninside {
     /* 0x000 */ DynaPolyActor dyna;
-    /* 0x208 */ char unk_208[0xB8];
+    /* 0x20C */ char unk_20C[0xB4];
     /* 0x2C0 */ BgIkninsideActionFunc actionFunc;
 } BgIkninside;
 

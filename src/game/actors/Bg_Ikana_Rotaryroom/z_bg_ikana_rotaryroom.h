@@ -16,7 +16,7 @@ typedef void (*BgIkanaRotaryroomActionFunc)(struct BgIkanaRotaryroom*, PlayState
 
 typedef struct BgIkanaRotaryroom {
     /* 0x000 */ DynaPolyActor dyna;
-    /* 0x208 */ char unk_208[0xC8];
+    /* 0x20C */ char unk_20C[0xC4];
     /* 0x2D0 */ BgIkanaRotaryroomActionFunc unk_200; // mm's unk_200
     /* 0x2D4 */ char unk_2D4[0x2C0];
     /* 0x594 */ s16 unk_584; // mm's unk_584

@@ -17,7 +17,6 @@ typedef void (*BgCraceMovebgActionFunc)(struct BgCraceMovebg*, PlayState*);
 
 typedef struct BgCraceMovebg {
     /* 0x000 */ DynaPolyActor dyna;
-    /* 0x208 */ char unk_208[0x4];
     /* 0x20C */ BgCraceMovebgActionFunc actionFunc;
     /* 0x210 */ f32 doorHeight;
     /* 0x214 */ f32 targetDoorHeight;

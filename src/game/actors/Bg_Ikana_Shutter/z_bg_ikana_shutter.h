@@ -15,7 +15,6 @@ typedef void (*BgIkanaShutterActionFunc)(struct BgIkanaShutter*, PlayState*);
 
 typedef struct BgIkanaShutter {
     /* 0x000 */ DynaPolyActor dyna;
-    /* 0x208 */ char unk_208[0x4];
     /* 0x20C */ BgIkanaShutterActionFunc actionFunc;
 } BgIkanaShutter;
 

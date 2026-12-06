@@ -18,7 +18,6 @@ typedef void (*ObjHgdoorActionFunc)(struct ObjHgdoor*, PlayState*);
 
 typedef struct ObjHgdoor {
     /* 0x000 */ DynaPolyActor dyna;
-    /* 0x208 */ char unk_208[0x4];
     /* 0x20C */ ObjHgdoorActionFunc actionFunc;
     /* 0x210 */ s16 csId;
     /* 0x212 */ s16 rotation;

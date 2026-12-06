@@ -11,7 +11,7 @@ extern "C" {
 
 typedef struct ObjBean {
     /* 0x000 */ DynaPolyActor dyna;
-} ObjBean; // size = 0x208 (at least)
+} ObjBean; // size = 0x20C (at least)
 
 void func_80936F24(ObjBean* self); // 0x4C2A80
 void func_80938804(ObjBean* self); // 0x3C15FC
