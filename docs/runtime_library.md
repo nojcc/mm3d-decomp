@@ -88,7 +88,7 @@ Confirmed library (named and internal): **92 of 248** Thumb functions, 8332 of 2
 
 ### ARM functions
 
-**19** ARM functions, 364 code bytes, are in `runtime`: only the runtime reaches them. Of the 28 ARM functions that only Thumb code reaches, 5 are `runtime`, 1 `sdk` and 22 stay `game` (a Thumb function that reaches them is not confirmed library).
+**19** ARM functions, 364 code bytes, are in `runtime`: only the runtime reaches them. Of the 29 ARM functions that only Thumb code reaches, 5 are `runtime`, 1 `sdk` and 23 stay `game` (a Thumb function that reaches them is not confirmed library).
 
 | Address | Code bytes | Reached from |
 |---|---|---|
@@ -134,7 +134,7 @@ Confirmed library (named and internal): **92 of 248** Thumb functions, 8332 of 2
 | `0x00100620` | `sprintf` | 11 ARM game | (buf, fmt, ...): calls _printf_char_common with output callback _sputc (0x300130), then writes the terminating NUL with _sputc |
 | `0x0010066c` | `strtol` | 1 Thumb game | Skips ctype spaces, handles sign, calls the unsigned core 0x1006dc, and on overflow sets errno 2 (ERANGE) and returns 0x7fffffff or 0x80000000 |
 | `0x00100784` | `strncat` | 1 ARM game | Appends at most n bytes of src at dst's NUL, stopping at src's NUL, and terminates; returns dst |
-| `0x001007b0` | `__aeabi_vec_ctor_nocookie_nodtor` | 95 ARM game, 1 ARM sdk | (array, ctor, size, count): calls ctor on each element in forward order and returns the array; 95 ARM callers |
+| `0x001007b0` | `__aeabi_vec_ctor_nocookie_nodtor` | 104 ARM game, 1 ARM sdk | (array, ctor, size, count): calls ctor on each element in forward order and returns the array; 95 ARM callers |
 | `0x001007d2` | `__aeabi_vec_cctor_nocookie_nodtor` | 3 ARM game | (dst, src, size, count, cctor): calls cctor(dst, src) pairwise if cctor is non-NULL, returns dst |
 | `0x0010099c` | `wcsncpy` | 1 ARM game | Copies exactly n 16-bit chars, padding with zeros after src's NUL; returns dst |
 | `0x001009b8` | `wcsncmp` | 2 ARM game | Compares up to n 16-bit chars stopping at the first NUL or difference; returns the difference |
@@ -159,7 +159,7 @@ Confirmed library (named and internal): **92 of 248** Thumb functions, 8332 of 2
 | `0x003028d8` | `__aeabi_vec_delete` | 10 ARM game, 4 Thumb game | Runs the cookie-reading array destructor 0x1002f8 (array, dtor), then frees the returned cookie pointer; called from 10 game sites. |
 | `0x00302990` | `fprintf` | 1 Thumb runtime | Variadic (stream, fmt, ...) forwarding to the vfprintf worker 0x2ff1a8; used with stderr by __rw_throw_proc. |
 | `0x00302e78` | `std::ctype<char>::ctype` | 2 Thumb game | Ctor (tab, del, refs): sets vtable, uses the classic mask table when tab is null, builds toupper/tolower maps from the upper(8)/lower(16) masks. |
-| `0x00303484` | `__cxa_guard_acquire` | 732 ARM game, 1 ARM sdk, 2 Thumb game | Returns 1 and sets *guard=1 if the guard is 0, else 0 (single-threaded); brackets 733 ARM static inits and the library's own. |
+| `0x00303484` | `__cxa_guard_acquire` | 745 ARM game, 1 ARM sdk, 2 Thumb game | Returns 1 and sets *guard=1 if the guard is 0, else 0 (single-threaded); brackets 733 ARM static inits and the library's own. |
 | `0x00303cd4` | `std::max<unsigned int>` | 2 Thumb game | Returns a reference to the larger of two unsigned values; used in string capacity growth. |
 
 ### Internal: reached only from the library
@@ -273,8 +273,8 @@ Confirmed library (named and internal): **92 of 248** Thumb functions, 8332 of 2
 | `0x00102d9c` | 8 | 1 data pointer |  |
 | `0x00102da4` | 8 | 1 data pointer |  |
 | `0x00102dac` | 8 | 1 data pointer |  |
-| `0x00102db4` | 784 | 3 ARM game | ios_base::Init constructor (agent reading). |
-| `0x001030c4` | 176 | 3 ARM game | ios_base::Init destructor (agent reading). |
+| `0x00102db4` | 784 | 4 ARM game | ios_base::Init constructor (agent reading). |
+| `0x001030c4` | 176 | 4 ARM game | ios_base::Init destructor (agent reading). |
 | `0x00103174` | 12 | 1 data pointer |  |
 | `0x00103180` | 16 | 1 Thumb game, 1 data pointer | Destructor that destroys a std::string member at +16; referenced from a facet vtable. |
 | `0x001032bc` | 72 | 1 ARM game, 1 Thumb game |  |

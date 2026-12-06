@@ -16,7 +16,8 @@ Checks, in order:
   tests         the pytest suite
   game-data     the leak guard (tools/checks/ci_no_game_data.sh) on the changes since
                 $DIFF_BASE, by default the upstream branch or origin/main
-  report        report_lint.py and text_coverage.py on the committed report
+  report        report_lint.py, text_coverage.py and placed_match.py (every placed C function
+                scores 100% in objdiff) on the committed report
   site          the project site and badge build (tools/site/build.py)
   objects       compile.py --objects, and again with -DNON_MATCHING (needs the compiler)
   build         compile.py: the full build and its md5 (needs your code.bin)
@@ -163,7 +164,8 @@ def game_data(fix):
 def report(fix):
     a = run([sys.executable, "tools/checks/report_lint.py"])
     b = run([sys.executable, "tools/checks/text_coverage.py"])
-    return a.splitlines()[-1] + "; " + b.splitlines()[-1]
+    m = run([sys.executable, "tools/checks/placed_match.py"])
+    return a.splitlines()[-1] + "; " + b.splitlines()[-1] + "; " + m.splitlines()[-1]
 
 
 def site(fix):

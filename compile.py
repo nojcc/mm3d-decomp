@@ -301,13 +301,28 @@ def branch_nops(placed):
     path.write_bytes(bytes(built))
 
 
-def check(placed):
-    want = (ROOT / "config" / "checksum.md5").read_text().split()[0]
+def check(placed, functions):
+    """Each placed C function fills its piece and its bytes are the original's; then the md5.
+
+    The md5 alone would pass a C function shorter than its piece whose missing tail is
+    supplied by base.o from the original."""
     built = (BUILD / "code.bin").read_bytes()
+    orig = ORIG.read_bytes()
+    bad = []
+    for addr, _obj, _sec, size, name in placed:
+        o = addr - BASE_ADDR
+        if size != functions[addr][0]:
+            bad.append("%s (%08x): %d bytes, its piece is %d" % (name, addr, size, functions[addr][0]))
+        elif built[o : o + size] != orig[o : o + size]:
+            bad.append("%s (%08x): bytes differ from the original" % (name, addr))
+    if bad:
+        for line in bad:
+            print("  " + line, file=sys.stderr)
+        raise BuildError("%d placed C function(s) do not match their pieces" % len(bad))
+    want = (ROOT / "config" / "checksum.md5").read_text().split()[0]
     got = hashlib.md5(built).hexdigest()
     if got != want:
         # Name the C functions whose bytes differ, and where.
-        orig = ORIG.read_bytes()
         for addr, obj, _sec, size, name in placed:
             o = addr - BASE_ADDR
             a, b = built[o : o + size], orig[o : o + size]
@@ -407,7 +422,7 @@ def main():
     branch_nops(placed)
     print("placed %d C functions (%d bytes)" % (len(placed), sum(p[3] for p in placed)))
     if not args.no_check:
-        check(placed)
+        check(placed, functions)
     if args.setup:
         setup(placed)
     return 0

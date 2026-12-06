@@ -9,7 +9,7 @@
 | | |
 |---|---|
 | `.text` | `0x00100000`-`0x0061d000` (5361664 bytes) |
-| Functions | 16705 (16457 ARM, 248 Thumb), 5361540 bytes |
+| Functions | 17511 (17263 ARM, 248 Thumb), 5361540 bytes |
 | Source files named by location strings | 106 |
 | Files with an anchored function | 106 |
 
@@ -28,9 +28,9 @@ end buckets addresses only to help plan where to look.
 
 | Tier | Rule | Functions | Share | Bytes |
 |---|---|---|---|---|
-| anchored | loads a location string naming the file | 155 | 0.93% | 108640 |
-| helper | called by anchored functions of exactly one file (ARM calls only) | 437 | 2.62% | 87416 |
-| unknown | no evidence | 16113 | 96.46% | 5165484 |
+| anchored | loads a location string naming the file | 155 | 0.89% | 108636 |
+| helper | called by anchored functions of exactly one file (ARM calls only) | 437 | 2.50% | 87156 |
+| unknown | no evidence | 16919 | 96.62% | 5165748 |
 
 Callers of anchored functions are not counted: shared code such as the archive reader is
 called from everywhere, and would be credited to whichever file happened to call it.
@@ -66,68 +66,68 @@ called from everywhere, and would be credited to whichever file happened to call
 
 | Range | Functions | Anchored | Files (anchored functions) |
 |---|---|---|---|
-| `0x00100000`-`0x00110000` | 327 | 7 | `graph.cpp` (2), `DisplayBoardManager.cpp` (1), `fileEntityContainer.cpp` (1), `LayoutDrawManager.cpp` (1), `main.cpp` (1), `z_movie.cpp` (1) |
-| `0x00110000`-`0x00120000` | 208 | 7 | `imageHelper.cpp` (2), `SceneGraph.cpp` (2), `first_game.cpp` (1), `homeRejectIcon.cpp` (1), `ScreenCapture.cpp` (1) |
-| `0x00120000`-`0x00130000` | 336 | 5 | `Package.cpp` (2), `fileUtility.cpp` (1), `ScreenCapture.cpp` (1), `z_play.cpp` (1) |
-| `0x00130000`-`0x00140000` | 338 | 6 | `gamealloc.cpp` (1), `LayoutBuilder.cpp` (1), `LayoutManager.cpp` (1), `MessageManager.cpp` (1), `TbdRes.cpp` (1), `z_effect_soft_sprite.cpp` (1) |
-| `0x00140000`-`0x00150000` | 279 | 10 | `fileUtility.cpp` (2), `LayoutFactory.cpp` (1), `LayoutMenuHintPlayer.cpp` (1), `MessageManager.cpp` (1), `MoviePlayer.cpp` (1), `SaveDataMaintainer.cpp` (1), `z_effect_soft_sprite.cpp` (1), `z_fbdemo_wipe3.cpp` (1), `z_visfbuf.cpp` (1) |
-| `0x00150000`-`0x00160000` | 313 | 9 | `MoviePlayer.cpp` (4), `ActorMultiEffect.cpp` (1), `EnemyBasicEffectContainer.cpp` (1), `helper_Resource.h` (1), `Luminary.cpp` (1), `z_daytelop.cpp` (1) |
-| `0x00160000`-`0x00170000` | 327 | 7 | `MultiTorchModelContainer.cpp` (2), `actor_util.cpp` (1), `FragmentEffectContainer.cpp` (1), `HintMovieManager.cpp` (1), `TextSprite.cpp` (1), `z_lights.cpp` (1) |
-| `0x00170000`-`0x00180000` | 269 | 1 | `EffectMaterialUpdater.cpp` (1) |
-| `0x00180000`-`0x00190000` | 143 | 2 | `z_kankyo.cpp` (1), `z_sram.cpp` (1) |
-| `0x00190000`-`0x001a0000` | 307 | 2 | `Luminary.cpp` (1), `VRBox.cpp` (1) |
-| `0x001a0000`-`0x001b0000` | 298 | 0 | none |
-| `0x001b0000`-`0x001c0000` | 213 | 1 | `HintMovieManager.cpp` (1) |
-| `0x001c0000`-`0x001d0000` | 289 | 0 | none |
-| `0x001d0000`-`0x001e0000` | 239 | 1 | `ObjectBankArchive.cpp` (1) |
-| `0x001e0000`-`0x001f0000` | 149 | 0 | none |
+| `0x00100000`-`0x00110000` | 332 | 7 | `graph.cpp` (2), `DisplayBoardManager.cpp` (1), `fileEntityContainer.cpp` (1), `LayoutDrawManager.cpp` (1), `main.cpp` (1), `z_movie.cpp` (1) |
+| `0x00110000`-`0x00120000` | 215 | 7 | `imageHelper.cpp` (2), `SceneGraph.cpp` (2), `first_game.cpp` (1), `homeRejectIcon.cpp` (1), `ScreenCapture.cpp` (1) |
+| `0x00120000`-`0x00130000` | 346 | 5 | `Package.cpp` (2), `fileUtility.cpp` (1), `ScreenCapture.cpp` (1), `z_play.cpp` (1) |
+| `0x00130000`-`0x00140000` | 342 | 6 | `gamealloc.cpp` (1), `LayoutBuilder.cpp` (1), `LayoutManager.cpp` (1), `MessageManager.cpp` (1), `TbdRes.cpp` (1), `z_effect_soft_sprite.cpp` (1) |
+| `0x00140000`-`0x00150000` | 289 | 10 | `fileUtility.cpp` (2), `LayoutFactory.cpp` (1), `LayoutMenuHintPlayer.cpp` (1), `MessageManager.cpp` (1), `MoviePlayer.cpp` (1), `SaveDataMaintainer.cpp` (1), `z_effect_soft_sprite.cpp` (1), `z_fbdemo_wipe3.cpp` (1), `z_visfbuf.cpp` (1) |
+| `0x00150000`-`0x00160000` | 321 | 9 | `MoviePlayer.cpp` (4), `ActorMultiEffect.cpp` (1), `EnemyBasicEffectContainer.cpp` (1), `helper_Resource.h` (1), `Luminary.cpp` (1), `z_daytelop.cpp` (1) |
+| `0x00160000`-`0x00170000` | 336 | 7 | `MultiTorchModelContainer.cpp` (2), `actor_util.cpp` (1), `FragmentEffectContainer.cpp` (1), `HintMovieManager.cpp` (1), `TextSprite.cpp` (1), `z_lights.cpp` (1) |
+| `0x00170000`-`0x00180000` | 276 | 1 | `EffectMaterialUpdater.cpp` (1) |
+| `0x00180000`-`0x00190000` | 146 | 2 | `z_kankyo.cpp` (1), `z_sram.cpp` (1) |
+| `0x00190000`-`0x001a0000` | 311 | 2 | `Luminary.cpp` (1), `VRBox.cpp` (1) |
+| `0x001a0000`-`0x001b0000` | 299 | 0 | none |
+| `0x001b0000`-`0x001c0000` | 216 | 1 | `HintMovieManager.cpp` (1) |
+| `0x001c0000`-`0x001d0000` | 297 | 0 | none |
+| `0x001d0000`-`0x001e0000` | 244 | 1 | `ObjectBankArchive.cpp` (1) |
+| `0x001e0000`-`0x001f0000` | 151 | 0 | none |
 | `0x001f0000`-`0x00200000` | 151 | 4 | `ObjectBankArchive.cpp` (2), `z_actor.cpp` (1), `z_player.cpp` (1) |
-| `0x00200000`-`0x00210000` | 126 | 3 | `ActorMultiEffect.cpp` (1), `fileUtility.cpp` (1), `z_eff_footmark.cpp` (1) |
+| `0x00200000`-`0x00210000` | 128 | 3 | `ActorMultiEffect.cpp` (1), `fileUtility.cpp` (1), `z_eff_footmark.cpp` (1) |
 | `0x00210000`-`0x00220000` | 161 | 2 | `ActorMultiEffect.cpp` (2) |
-| `0x00220000`-`0x00230000` | 232 | 2 | `actor_util.cpp` (2) |
-| `0x00230000`-`0x00240000` | 193 | 3 | `EnemyBasicEffectContainer.cpp` (3) |
-| `0x00240000`-`0x002d0000` | 1232 | 0 | none |
-| `0x002d0000`-`0x002e0000` | 177 | 2 | `z_en_am.cpp` (1), `z_en_bb.cpp` (1) |
-| `0x002e0000`-`0x002f0000` | 142 | 1 | `z_fireobj.cpp` (1) |
-| `0x002f0000`-`0x00320000` | 571 | 0 | none |
-| `0x00320000`-`0x00330000` | 180 | 2 | `z_en_jso.cpp` (1), `z_en_wiz.cpp` (1) |
-| `0x00330000`-`0x00340000` | 165 | 0 | none |
-| `0x00340000`-`0x00350000` | 153 | 2 | `z_boss_01.cpp` (1), `z_boss_06.cpp` (1) |
+| `0x00220000`-`0x00230000` | 236 | 2 | `actor_util.cpp` (2) |
+| `0x00230000`-`0x00240000` | 196 | 3 | `EnemyBasicEffectContainer.cpp` (3) |
+| `0x00240000`-`0x002d0000` | 1360 | 0 | none |
+| `0x002d0000`-`0x002e0000` | 187 | 2 | `z_en_am.cpp` (1), `z_en_bb.cpp` (1) |
+| `0x002e0000`-`0x002f0000` | 147 | 1 | `z_fireobj.cpp` (1) |
+| `0x002f0000`-`0x00320000` | 608 | 0 | none |
+| `0x00320000`-`0x00330000` | 188 | 2 | `z_en_jso.cpp` (1), `z_en_wiz.cpp` (1) |
+| `0x00330000`-`0x00340000` | 172 | 0 | none |
+| `0x00340000`-`0x00350000` | 159 | 2 | `z_boss_01.cpp` (1), `z_boss_06.cpp` (1) |
 | `0x00350000`-`0x00360000` | 94 | 0 | none |
-| `0x00360000`-`0x00370000` | 121 | 2 | `z_en_jso2.cpp` (1), `z_en_part.cpp` (1) |
-| `0x00370000`-`0x00380000` | 162 | 0 | none |
-| `0x00380000`-`0x00390000` | 202 | 1 | `z_eff_tire_mark.cpp` (1) |
-| `0x00390000`-`0x003a0000` | 118 | 3 | `z_en_bigpo.cpp` (1), `z_en_light.cpp` (1), `z_en_mag.cpp` (1) |
+| `0x00360000`-`0x00370000` | 126 | 2 | `z_en_jso2.cpp` (1), `z_en_part.cpp` (1) |
+| `0x00370000`-`0x00380000` | 172 | 0 | none |
+| `0x00380000`-`0x00390000` | 223 | 1 | `z_eff_tire_mark.cpp` (1) |
+| `0x00390000`-`0x003a0000` | 122 | 3 | `z_en_bigpo.cpp` (1), `z_en_light.cpp` (1), `z_en_mag.cpp` (1) |
 | `0x003a0000`-`0x003b0000` | 109 | 1 | `z_en_test3.cpp` (1) |
-| `0x003b0000`-`0x003c0000` | 226 | 1 | `z_obj_chan.cpp` (1) |
-| `0x003c0000`-`0x003d0000` | 213 | 3 | `z_dm_char01.cpp` (1), `z_eff_spark.cpp` (1), `z_en_bbfall.cpp` (1) |
-| `0x003d0000`-`0x00420000` | 893 | 0 | none |
-| `0x00420000`-`0x00430000` | 160 | 1 | `z_en_honotrap.cpp` (1) |
-| `0x00430000`-`0x00440000` | 205 | 2 | `z_oceff_storm.cpp` (1), `z_sram.cpp` (1) |
-| `0x00440000`-`0x00450000` | 162 | 1 | `z_actor.cpp` (1) |
-| `0x00450000`-`0x00460000` | 147 | 2 | `z_eff_ss_dust.cpp` (1), `z_en_clear_tag.cpp` (1) |
-| `0x00460000`-`0x00470000` | 224 | 1 | `z_obj_syokudai.cpp` (1) |
-| `0x00470000`-`0x00480000` | 167 | 5 | `z_eff_hahen.cpp` (1), `z_eff_ss_blast.cpp` (1), `z_eff_ss_bomb2.cpp` (1), `z_eff_ss_extra.cpp` (1), `z_eff_ss_g_spk.cpp` (1) |
-| `0x00480000`-`0x00490000` | 182 | 1 | `z_en_po_sisters.cpp` (1) |
-| `0x00490000`-`0x004a0000` | 198 | 6 | `z_eff_shield_particle.cpp` (1), `z_eff_ss_bubble.cpp` (1), `z_eff_ss_g_fire.cpp` (1), `z_eff_ss_sibuki.cpp` (1), `z_eff_ss_stone1.cpp` (1), `z_scene_proc.cpp` (1) |
-| `0x004a0000`-`0x004b0000` | 204 | 0 | none |
-| `0x004b0000`-`0x004c0000` | 204 | 4 | `z_eff_ss_dead_db.cpp` (1), `z_eff_ss_dead_dd.cpp` (1), `z_eff_ss_dead_ds.cpp` (1), `z_obj_jgame_light.cpp` (1) |
-| `0x004c0000`-`0x004d0000` | 233 | 4 | `z_eff_ss_g_ripple.cpp` (1), `z_eff_ss_g_splash.cpp` (1), `z_eff_ss_hitmark.cpp` (1), `z_eff_ss_kirakira.cpp` (1) |
-| `0x004d0000`-`0x004e0000` | 223 | 5 | `z_eff_fhg_flash.cpp` (1), `z_eff_ss_dt_bubble.cpp` (1), `z_eff_ss_ice_smoke.cpp` (1), `z_eff_ss_lightning.cpp` (1), `z_room.cpp` (1) |
-| `0x004e0000`-`0x004f0000` | 315 | 1 | `z_eff_spark.cpp` (1) |
-| `0x004f0000`-`0x00500000` | 159 | 4 | `z_eff_blure.cpp` (1), `z_eff_en_ice_block.cpp` (1), `z_eff_tire_mark.cpp` (1), `z_en_elf.cpp` (1) |
-| `0x00500000`-`0x00510000` | 223 | 1 | `z_eff_blure.cpp` (1) |
-| `0x00510000`-`0x00520000` | 162 | 1 | `z_eff_shield_particle.cpp` (1) |
-| `0x00520000`-`0x00590000` | 891 | 0 | none |
-| `0x00590000`-`0x005a0000` | 179 | 5 | `MenuMapState.cpp` (3), `fileEntity.cpp` (1), `WaterSurface.cpp` (1) |
-| `0x005a0000`-`0x005b0000` | 223 | 3 | `actor_util.cpp` (1), `MenuOptionState.cpp` (1), `MenuScheduleState.cpp` (1) |
-| `0x005b0000`-`0x005c0000` | 194 | 3 | `MenuFileSelecterState.cpp` (2), `MenuScheduleState.cpp` (1) |
-| `0x005c0000`-`0x005d0000` | 282 | 5 | `LayoutClass.cpp` (2), `Package.cpp` (2), `Project.cpp` (1) |
-| `0x005d0000`-`0x005e0000` | 356 | 0 | none |
-| `0x005e0000`-`0x005f0000` | 337 | 4 | `ActorMultiEffect.cpp` (2), `MajoraEffect.cpp` (2) |
-| `0x005f0000`-`0x00600000` | 388 | 3 | `MoviePlayer.cpp` (2), `TextSprite.cpp` (1) |
-| `0x00600000`-`0x00610000` | 563 | 2 | `ExtraPadCheckDialog.cpp` (1), `TbdRes.cpp` (1) |
-| `0x00610000`-`0x00620000` | 468 | 1 | `Project.cpp` (1) |
+| `0x003b0000`-`0x003c0000` | 244 | 1 | `z_obj_chan.cpp` (1) |
+| `0x003c0000`-`0x003d0000` | 220 | 3 | `z_dm_char01.cpp` (1), `z_eff_spark.cpp` (1), `z_en_bbfall.cpp` (1) |
+| `0x003d0000`-`0x00420000` | 934 | 0 | none |
+| `0x00420000`-`0x00430000` | 164 | 1 | `z_en_honotrap.cpp` (1) |
+| `0x00430000`-`0x00440000` | 210 | 2 | `z_oceff_storm.cpp` (1), `z_sram.cpp` (1) |
+| `0x00440000`-`0x00450000` | 168 | 1 | `z_actor.cpp` (1) |
+| `0x00450000`-`0x00460000` | 156 | 2 | `z_eff_ss_dust.cpp` (1), `z_en_clear_tag.cpp` (1) |
+| `0x00460000`-`0x00470000` | 238 | 1 | `z_obj_syokudai.cpp` (1) |
+| `0x00470000`-`0x00480000` | 174 | 5 | `z_eff_hahen.cpp` (1), `z_eff_ss_blast.cpp` (1), `z_eff_ss_bomb2.cpp` (1), `z_eff_ss_extra.cpp` (1), `z_eff_ss_g_spk.cpp` (1) |
+| `0x00480000`-`0x00490000` | 187 | 1 | `z_en_po_sisters.cpp` (1) |
+| `0x00490000`-`0x004a0000` | 206 | 6 | `z_eff_shield_particle.cpp` (1), `z_eff_ss_bubble.cpp` (1), `z_eff_ss_g_fire.cpp` (1), `z_eff_ss_sibuki.cpp` (1), `z_eff_ss_stone1.cpp` (1), `z_scene_proc.cpp` (1) |
+| `0x004a0000`-`0x004b0000` | 214 | 0 | none |
+| `0x004b0000`-`0x004c0000` | 209 | 4 | `z_eff_ss_dead_db.cpp` (1), `z_eff_ss_dead_dd.cpp` (1), `z_eff_ss_dead_ds.cpp` (1), `z_obj_jgame_light.cpp` (1) |
+| `0x004c0000`-`0x004d0000` | 247 | 4 | `z_eff_ss_g_ripple.cpp` (1), `z_eff_ss_g_splash.cpp` (1), `z_eff_ss_hitmark.cpp` (1), `z_eff_ss_kirakira.cpp` (1) |
+| `0x004d0000`-`0x004e0000` | 230 | 5 | `z_eff_fhg_flash.cpp` (1), `z_eff_ss_dt_bubble.cpp` (1), `z_eff_ss_ice_smoke.cpp` (1), `z_eff_ss_lightning.cpp` (1), `z_room.cpp` (1) |
+| `0x004e0000`-`0x004f0000` | 326 | 1 | `z_eff_spark.cpp` (1) |
+| `0x004f0000`-`0x00500000` | 172 | 4 | `z_eff_blure.cpp` (1), `z_eff_en_ice_block.cpp` (1), `z_eff_tire_mark.cpp` (1), `z_en_elf.cpp` (1) |
+| `0x00500000`-`0x00510000` | 243 | 1 | `z_eff_blure.cpp` (1) |
+| `0x00510000`-`0x00520000` | 174 | 1 | `z_eff_shield_particle.cpp` (1) |
+| `0x00520000`-`0x00590000` | 984 | 0 | none |
+| `0x00590000`-`0x005a0000` | 187 | 5 | `MenuMapState.cpp` (3), `fileEntity.cpp` (1), `WaterSurface.cpp` (1) |
+| `0x005a0000`-`0x005b0000` | 233 | 3 | `actor_util.cpp` (1), `MenuOptionState.cpp` (1), `MenuScheduleState.cpp` (1) |
+| `0x005b0000`-`0x005c0000` | 196 | 3 | `MenuFileSelecterState.cpp` (2), `MenuScheduleState.cpp` (1) |
+| `0x005c0000`-`0x005d0000` | 288 | 5 | `LayoutClass.cpp` (2), `Package.cpp` (2), `Project.cpp` (1) |
+| `0x005d0000`-`0x005e0000` | 358 | 0 | none |
+| `0x005e0000`-`0x005f0000` | 339 | 4 | `ActorMultiEffect.cpp` (2), `MajoraEffect.cpp` (2) |
+| `0x005f0000`-`0x00600000` | 391 | 3 | `MoviePlayer.cpp` (2), `TextSprite.cpp` (1) |
+| `0x00600000`-`0x00610000` | 564 | 2 | `ExtraPadCheckDialog.cpp` (1), `TbdRes.cpp` (1) |
+| `0x00610000`-`0x00620000` | 595 | 1 | `Project.cpp` (1) |
 
 ## Files with no anchored function
 

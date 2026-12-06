@@ -35,6 +35,7 @@ CATEGORIES = [
     {"id": "sdk", "name": "Nintendo SDK"},
 ]
 IMAGE_END = 0x7D0000  # past .bss's end
+NOP = 0xE1A00000  # mov r0, r0
 
 
 class Targets:
@@ -86,11 +87,35 @@ class Targets:
         out += ["\t.arm", "%s:" % name]
         pool = arm_scan.pool_words(self.code, self.base, addr, size)
         end = addr + size
+        nxt = self.rows.get(end)
+        if (
+            csize == size - 4
+            and arm_scan.word(self.code, self.base, addr + csize) == NOP
+            and nxt
+            and nxt["kind"] == "func"
+            and not nxt["thumb"]
+        ):
+            # armlink's --branchnop: the object had `b <the next function>`, a tail call into it
+            csize = size
+            branch_nop = addr + size - 4
+        else:
+            branch_nop = None
+        switch = None  # __switch$$, armcc's label after an ldr pc, [pc, rN, lsl #2]
         for k in range(size // 4):
             a = addr + 4 * k
             w = arm_scan.word(self.code, self.base, a)
             if 4 * k == csize:
                 out.append("\t.size %s, %d" % (name, csize))
+            if a == branch_nop:
+                out.append("\tb %s" % self.fname(end))
+                continue
+            if switch is not None and a == switch:
+                out.append('\t.set "__switch$$", .')
+            if switch is not None and a > switch and addr <= w < end and k < csize // 4:
+                out.append('\t.word "__switch$$"+%d' % (w - switch))
+                continue
+            if (w & 0x0FFFFFF0) == 0x079FF100 and k not in pool:  # ldr<c> pc, [pc, rN, lsl #2]
+                switch = a + 4
             if k in pool or 4 * k >= csize:
                 sym = self.symbol_for_word(w)
                 out.append("\t.word %s" % sym if sym else "\t.word 0x%08x" % w)

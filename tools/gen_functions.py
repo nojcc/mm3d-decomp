@@ -284,14 +284,24 @@ def computed_jump(w):
     return (w & 0x02000000) == 0 and not ((w & 0x0FFFFFFF) == 0x01A0F00E)  # register operand, not mov pc, lr
 
 
+def after_returned_pool(ws, pool, k):
+    """Word k follows a literal pool that follows an unconditional return or tail branch."""
+    j = k - 1
+    while j >= 0 and j in pool:
+        j -= 1
+    return j >= 1 and leaves(ws[j]) and not writes_pc(ws[j - 1])
+
+
 def split_after_return(code, text_lo, text_hi, entries, rows, cases, calls):
     """Split off a function that follows another's return in the same piece.
 
     Ghidra misses a function that nothing calls directly (one reached through a pointer) when it
     sits right after another function. An instruction after an unconditional return or branch
     that no branch anywhere reaches, that no load reads, and that is not padding or a jump
-    table's case starts a new function. A piece with a computed jump (add pc, pc, rN, lsl #k) is
-    left alone: its cases are reached by arithmetic on pc."""
+    table's case starts a new function. So does one right after the literal pool of a function that
+    returned (a leaf, `bx lr`, or a lone tail branch out of the piece: an empty function or a
+    one-call wrapper, reached through a pointer or a branch from elsewhere). A piece with a computed jump (add pc, pc, rN,
+    lsl #k) is left alone: its cases are reached by arithmetic on pc."""
     out, split = [], 0
     for i, a in enumerate(entries):
         out.append(a)
@@ -312,6 +322,20 @@ def split_after_return(code, text_lo, text_hi, entries, rows, cases, calls):
                 targets.add(bt[0])
         for k in range(2, n):
             x, w, prev = a + 4 * k, ws[k], ws[k - 1]
+            if (k - 1) in pool and k not in pool and after_returned_pool(ws, pool, k):
+                bt = arm_scan.branch_target(w, x)
+                tail_out = (w >> 24) == 0xEA and bt and not (a <= bt[0] < end)
+                if (
+                    w not in (0, NOP)
+                    and (w >> 28) == 0xE
+                    and ((w >> 24) != 0xEA or tail_out)
+                    and x not in targets
+                    and x not in cases
+                ):
+                    out.append(x)
+                    rows[x] = False
+                    split += 1
+                continue
             if (
                 leaves(prev)
                 and k not in pool
