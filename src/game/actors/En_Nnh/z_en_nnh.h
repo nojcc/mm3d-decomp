@@ -15,7 +15,7 @@ typedef void (*EnNnhActionFunc)(struct EnNnh*, PlayState*);
 
 typedef struct EnNnh {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x58];
+    /* 0x1F8 */ ColliderCylinder collider;
     /* 0x250 */ EnNnhActionFunc actionFunc;
 } EnNnh;
 

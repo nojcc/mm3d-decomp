@@ -18,6 +18,7 @@ typedef struct EnMttag {
     /* 0x1F8 */ EnMttagActionFunc actionFunc;
 } EnMttag;
 
+void EnMttag_RaceStart(EnMttag* self, PlayState* play);           // 0x52E8D4
 void EnMttag_HandleCantWinChoice(EnMttag* self, PlayState* play); // 0x52E1A8
 
 #ifdef __cplusplus

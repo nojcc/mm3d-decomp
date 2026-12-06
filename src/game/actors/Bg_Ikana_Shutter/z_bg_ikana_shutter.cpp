@@ -39,6 +39,20 @@ static void func_80BD5BC4(BgIkanaShutter* self) {
     self->actionFunc = func_80BD5BD8;
 }
 
+#ifdef NON_MATCHING
+// 3 words off: the game copies home.pos.y to world.pos.y through a core register (docs/compiler.md).
+static void func_80BD5B44(BgIkanaShutter* self) {
+    self->actionFunc = func_80BD5B60;
+    self->dyna.actor.world.pos.y = self->dyna.actor.home.pos.y;
+}
+
+void func_80BD5B04(BgIkanaShutter* self, PlayState* play) {
+    if (FUN_00503ab4(play, self->dyna.actor.room)) {
+        func_80BD5B44(self);
+    }
+}
+#endif
+
 void func_80BD5B60(BgIkanaShutter* self, PlayState* play) {
     if (CutsceneManager_IsNext(self->dyna.actor.csId, 0)) {
         CutsceneManager_StartWithPlayerCs(self->dyna.actor.csId, &self->dyna.actor);

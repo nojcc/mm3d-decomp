@@ -98,6 +98,7 @@ typedef struct {
 extern CutsceneCamera sCutsceneCameraInfo; // 0x0078A8A4
 // Actor cue lists: 100..149, 200 (the player), 201 and 450..599.
 #define CS_CMD_ACTOR_CUE_FIRST 100
+#define CS_CMD_ACTOR_CUE_100 100
 #define CS_CMD_ACTOR_CUE_COUNT 50
 #define CS_CMD_PLAYER_CUE 200
 #define CS_CMD_ACTOR_CUE_201 201

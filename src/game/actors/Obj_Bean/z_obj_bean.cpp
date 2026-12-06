@@ -12,4 +12,15 @@ void func_80938958(ObjBean* self, PlayState* play) {
     }
     func_80936F24(self);
 }
+
+static void func_8093876C(ObjBean* self) {
+    self->actionFunc = func_80938780;
+}
+
+void func_80938728(ObjBean* self, PlayState* play) {
+    if (self->unk_200 != 0) {
+        CutsceneManager_Queue(self->dyna.actor.csId, 1);
+        func_8093876C(self);
+    }
+}
 }

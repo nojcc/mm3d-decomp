@@ -11,4 +11,11 @@ void EnMttag_ShowCantWinMessage(EnMttag* self, PlayState* play) {
     Player_SetCsActionWithHaltedActors(play, &self->actor, PLAYER_CSACTION_WAIT);
     self->actionFunc = EnMttag_HandleCantWinChoice;
 }
+
+void EnMttag_WaitForIntroCutsceneToEnd(EnMttag* self, PlayState* play) {
+    if (CutsceneManager_GetCurrentCsId() != self->actor.csId) {
+        SET_WEEKEVENTREG(WEEKEVENTREG_12_02);
+        self->actionFunc = EnMttag_RaceStart;
+    }
+}
 }

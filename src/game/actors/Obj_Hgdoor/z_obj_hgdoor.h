@@ -14,6 +14,7 @@ struct ObjHgdoor;
 
 typedef void (*ObjHgdoorActionFunc)(struct ObjHgdoor*, PlayState*);
 
+#define OBJHGDOOR_IS_RIGHT_DOOR(thisx) ((thisx)->params & 0x8000)
 #define ACTOR_EN_HG 0x1DF // MM3D's id for the N64 game's ACTOR_EN_HG (0x250)
 
 typedef struct ObjHgdoor {

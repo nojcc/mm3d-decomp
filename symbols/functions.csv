@@ -309,6 +309,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0023e748,func_800A640C,,,
 00241d68,EnGirlA_CanBuyPotionBlue,,,
 00243f7c,EnHg_ChasePlayerWait,,,
+002457c4,FUN_002457c4,,EnGirlA_CanBuyFairy,"byte match with this counterpart; ambiguous: 0 zeldaret functions and 3 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 00246674,Math3D_Cos,,,
 002466e4,DynaPolyActor_LoadMesh,,,
 00247098,func_80AD4110,,,
@@ -394,6 +395,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 002b97dc,EnMs_Sell,,,
 002b9848,EnMs_Talk,,,
 002b99c8,MsgEvent_RunScript,,,
+002b9a64,EnMttag_WaitForIntroCutsceneToEnd,,,
 002b9ddc,FUN_002b9ddc,,EnOssan_WaitForBlink,"byte match with this counterpart; ambiguous: 1 zeldaret functions and 2 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 002ba134,Schedule_BranchL,,,
 002ba150,Schedule_BranchS,,,
@@ -404,8 +406,10 @@ vaddr,name,mangled,candidate,candidate_evidence
 002c850c,func_808B0508,,,
 002cb410,func_80B41C30,,,
 002cb58c,func_80B41E18,,,
+002cc500,func_80A3A0AC,,,
 002cf94c,BgKin2Fence_WaitBeforeOpen,,,
 002d0b68,FUN_002d0b68,,func_80BC4380,"byte match with this counterpart; ambiguous: 2 zeldaret functions and 2 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
+002d1084,func_80BD5B04,,,
 002d10bc,BgIkanaShutter_DoNothing,,,
 002d10c0,func_80A1EAE0,,,
 002d1418,EnTsn_Seahorse_RemoveFromFishbowl,,,
@@ -698,6 +702,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00464a20,Math3D_Vec3fMagnitudeSq,,,
 0046590c,ObjHariko_Update,,,
 00465950,ObjHariko_BobHead,,,
+00465a28,ObjHgdoor_Update,,,
 00466b00,ObjMilkBin_Init,,,
 00466b88,FUN_00466b88,,ObjMilkBin_Destroy,"byte match with this counterpart; ambiguous: 0 zeldaret functions and 27 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 00466de0,func_80A851C8,,,
@@ -723,6 +728,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0046fc2c,Camera_Follow,,,
 00470970,Camera_Special9,,,
 004726fc,func_80893A9C,,,
+0047d7a0,EnNnh_Update,,,
 0047f858,EnKujiya_FinishGivePrize,,,
 0047fc24,EnMinifrog_UpdateMissingFrog,,,
 004804a4,EnNnh_SetupWaitForDialogue,,,
@@ -789,6 +795,8 @@ vaddr,name,mangled,candidate,candidate_evidence
 004c507c,MsgEvent_CheckItem,,,
 004c5138,MsgEvent_PlayerTalk,,,
 004c5168,MsgEvent_CheckEventInf,,,
+004c51a8,func_80938780,,,
+004c5258,func_80938728,,,
 004c60d4,func_80AF6DE0,,,
 004c6ea0,FUN_004c6ea0,,Flags_SetTreasure,"byte match with this counterpart; ambiguous: 4 zeldaret functions and 3 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 004c6eb8,Flags_SetCollectible,,,
@@ -931,6 +939,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0052c3ac,func_80B3D2D4,,,
 0052d05c,EnDrs_Setup,,,
 0052e1a8,EnMttag_HandleCantWinChoice,,,
+0052e8d4,EnMttag_RaceStart,,,
 0052fd28,func_80C229FC,,,
 0052fd5c,func_80C229AC,,,
 00537ea0,EnMttag_ShowCantWinMessage,,,
@@ -976,6 +985,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0058a648,func_80BDE090,,,
 0058ab5c,func_8096EFD0,,,
 0058b47c,EnTest5_HandleBottleAction,,,
+0058b968,EnElfgrp_DoNothing,,,
 0058bf84,EnHitTag_WaitForHit,,,
 0058da2c,BgF40Switch_IdleUnpressed,,,
 0058daf8,func_80B6DCAC,,,

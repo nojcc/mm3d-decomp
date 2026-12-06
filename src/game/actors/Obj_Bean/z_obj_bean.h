@@ -9,12 +9,20 @@
 extern "C" {
 #endif
 
+struct ObjBean;
+
+typedef void (*ObjBeanActionFunc)(struct ObjBean*, PlayState*);
+
 typedef struct ObjBean {
     /* 0x000 */ DynaPolyActor dyna;
-} ObjBean; // size = 0x20C (at least)
+    /* 0x20C */ ObjBeanActionFunc actionFunc;
+    /* 0x210 */ char unk_210[0xB0];
+    /* 0x2C0 */ u8 unk_200; // mm's unk_200
+} ObjBean;                  // size = 0x2C1 (at least)
 
-void func_80936F24(ObjBean* self); // 0x4C2A80
-void func_80938804(ObjBean* self); // 0x3C15FC
+void func_80936F24(ObjBean* self);                  // 0x4C2A80
+void func_80938804(ObjBean* self);                  // 0x3C15FC
+void func_80938780(ObjBean* self, PlayState* play); // 0x4C51A8
 
 #ifdef __cplusplus
 }
