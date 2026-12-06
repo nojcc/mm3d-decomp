@@ -1,13 +1,13 @@
 {
   "measures": {
-    "fuzzy_match_percent": 0.45730928,
+    "fuzzy_match_percent": 0.4590402,
     "total_code": "5315090",
-    "matched_code": "23608",
-    "matched_code_percent": 0.44416934,
+    "matched_code": "23700",
+    "matched_code_percent": 0.44590026,
     "matched_data_percent": 100.0,
     "total_functions": 16705,
-    "matched_functions": 272,
-    "matched_functions_percent": 1.6282551,
+    "matched_functions": 273,
+    "matched_functions_percent": 1.6342412,
     "complete_data_percent": 100.0,
     "total_units": 209
   },
@@ -2591,12 +2591,12 @@
       "name": "src/game/actors/En_Ossan/z_en_ossan",
       "measures": {
         "fuzzy_match_percent": 100.0,
-        "total_code": "36",
-        "matched_code": "36",
+        "total_code": "128",
+        "matched_code": "128",
         "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 1,
-        "matched_functions": 1,
+        "total_functions": 2,
+        "matched_functions": 2,
         "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
@@ -2615,19 +2615,26 @@
           "metadata": {}
         },
         {
-          "name": "i.EnOssan_WaitForBlink",
-          "size": "40",
+          "name": "i",
+          "size": "132",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
+          "name": "EnOssan_CannotBuy",
+          "size": "92",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        },
+        {
           "name": "EnOssan_WaitForBlink",
           "size": "36",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "0"
+          "address": "92"
         }
       ],
       "metadata": {
@@ -51228,9 +51235,9 @@
     {
       "name": "asm/text_360000",
       "measures": {
-        "total_code": "64324",
+        "total_code": "64232",
         "matched_data_percent": 100.0,
-        "total_functions": 119,
+        "total_functions": 118,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -51249,7 +51256,7 @@
         },
         {
           "name": "i",
-          "size": "64628",
+          "size": "64536",
           "metadata": {}
         }
       ],
@@ -51945,28 +51952,22 @@
           "address": "59940"
         },
         {
-          "name": "FUN_0036fed4",
-          "size": "92",
-          "metadata": {},
-          "address": "60112"
-        },
-        {
           "name": "FUN_0036ff30",
           "size": "188",
           "metadata": {},
-          "address": "60204"
+          "address": "60112"
         },
         {
           "name": "FUN_0036ffec",
           "size": "152",
           "metadata": {},
-          "address": "60392"
+          "address": "60300"
         },
         {
           "name": "Minimap_Draw",
           "size": "4076",
           "metadata": {},
-          "address": "60552"
+          "address": "60460"
         }
       ],
       "metadata": {
@@ -108981,14 +108982,14 @@
       "id": "game",
       "name": "Game",
       "measures": {
-        "fuzzy_match_percent": 0.45963693,
+        "fuzzy_match_percent": 0.46137664,
         "total_code": "5288174",
-        "matched_code": "23608",
-        "matched_code_percent": 0.4464301,
+        "matched_code": "23700",
+        "matched_code_percent": 0.44816983,
         "matched_data_percent": 100.0,
         "total_functions": 16418,
-        "matched_functions": 272,
-        "matched_functions_percent": 1.6567181,
+        "matched_functions": 273,
+        "matched_functions_percent": 1.662809,
         "complete_data_percent": 100.0,
         "total_units": 188
       }
