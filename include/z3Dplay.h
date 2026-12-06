@@ -79,7 +79,7 @@ typedef struct PlayState {
     /* 0x3BEC */ SaveWriter saveWriter; // a statue's save (docs/save.md)
     /* 0x3C00 */ char unk_3C00[0x4420];
     /* 0x8020 */ MessageContext msgCtx;
-    /* 0x8648 */ char unk_8648[0x2];
+    /* 0x8648 */ char unk_8648[0x2];       // unverified: may be the end of msgCtx (z3Dmessage.h)
     /* 0x864A */ uint16_t aButtonDoAction; // DO_ACTION_*: the A button's word (docs/hud.md)
     /* 0x864C */ char unk_864C[0x1C];
     /* 0x8668 */ int16_t minigamePoints; // mm's interfaceCtx.minigamePoints (EffectSsExtra_Update)

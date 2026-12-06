@@ -37,7 +37,9 @@ typedef struct MessageContext {
     /* 0x34A */ char unk_34A[0x3E];
     /* 0x388 */ s32 firstChoicePrice; // a shop item's price (EnGirlA's CanBuy functions)
     /* 0x38C */ char unk_38C[0x29C];
-} MessageContext; // size = 0x628 (at least: the s32 makes it 4-aligned, so PlayState keeps the last two bytes)
+} MessageContext; // size = 0x628: unverified. Matched code checks only firstChoicePrice's word at 0x388 and
+                  // PlayState's aButtonDoAction at 0x864A; whether the two bytes at PlayState 0x8648 end this
+                  // struct or start PlayState's next field is not known.
 
 // MessageContext.ocarinaMode; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64ocarina.h, as far as
 // it is used.
@@ -123,9 +125,9 @@ typedef enum FaceReactionSet {
 // The message window (gMessageObject) and MessageMgr_Get's manager, as far as the C reads them.
 typedef struct MessageWindow {
     /* 0x000 */ char unk_000[MESSAGE_WINDOW_TEXT_ID];
-    /* 0x3F4 */ s32 textId; // MessageWindow_SetText's id: mm's msgCtx.currentTextId
+    /* 0x3F4 */ s32 textId; // MessageWindow_SetText's id (it stores a word): mm's msgCtx.currentTextId
     /* 0x3F8 */ char unk_3F8[0x38];
-    /* 0x430 */ s32 choiceIndex; // mm's msgCtx.choiceIndex, read as the u8 mm keeps
+    /* 0x430 */ s32 choiceIndex; // mm's msgCtx.choiceIndex; MessageWindow_SetText stores a word
 } MessageWindow;
 
 typedef struct MessageMgr {
@@ -139,12 +141,16 @@ extern "C" {
 
 MessageMgr* MessageMgr_Get(void); // 0x1C4FC8
 
-// mm's play->msgCtx.currentTextId: the window's message id, read as the u16 mm keeps.
+// mm's play->msgCtx.currentTextId: the window's message id, read as the u16 mm keeps. The game's own
+// getter: 245 of the 268 word loads of window->textId after MessageMgr_Get, in 115 functions, narrow it
+// to 16 bits (UXTH or LSL #16) before use (tools/probes/message_reads.py).
 static inline u16 Message_GetCurrentTextId(void) {
     return MessageMgr_Get()->window->textId;
 }
 
-// mm's play->msgCtx.choiceIndex: the window's chosen answer, read as the u8 mm keeps.
+// mm's play->msgCtx.choiceIndex: the window's chosen answer, read as the u8 mm keeps. The game's own
+// getter: 132 reads of window->choiceIndex after MessageMgr_Get, in 83 functions, are LDRB, against one
+// LDR (tools/probes/message_reads.py).
 static inline u8 Message_GetChoiceIndex(void) {
     return MessageMgr_Get()->window->choiceIndex;
 }
