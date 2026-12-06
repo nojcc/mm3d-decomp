@@ -129,6 +129,33 @@ typedef enum CutsceneId {
     /* 0x7C */ CS_ID_GLOBAL_TALK = 0x7C
 } CutsceneId;
 
+// A scene's cutscene entry; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64cutscene.h.
+typedef struct CutsceneEntry {
+    /* 0x0 */ s16 priority; // Lower means higher priority. -1 means it ignores priority
+    /* 0x2 */ s16 length;
+    /* 0x4 */ s16 csCamId; // a CsCameraEntry index, or a CS_CAM_ID_GLOBAL_* setting below 0
+    /* 0x6 */ s16 scriptIndex;
+    /* 0x8 */ s16 additionalCsId;
+    /* 0xA */ u8 endSfx;
+    /* 0xB */ u8 customValue;
+    /* 0xC */ s16 hudVisibility;
+    /* 0xE */ u8 endCam;
+    /* 0xF */ u8 letterboxSize;
+} CutsceneEntry; // size = 0x10
+
+// The global camera settings a cutscene entry's csCamId can name; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
+// include/z64cutscene.h, as far as it is used.
+#define CS_CAM_ID_GLOBAL_WARP_PAD_ENTRANCE -16
+#define CS_CAM_ID_GLOBAL_MASK_TRANSFORMATION -11
+#define CS_CAM_ID_GLOBAL_REVIVE -9
+#define CS_CAM_ID_GLOBAL_DEATH -8
+#define CS_CAM_ID_GLOBAL_WARP_PAD_MOON -7
+#define CS_CAM_ID_GLOBAL_SONG_WARP -6
+#define CS_CAM_ID_GLOBAL_ITEM_SHOW -5
+#define CS_CAM_ID_GLOBAL_ITEM_BOTTLE -4
+#define CS_CAM_ID_GLOBAL_ITEM_OCARINA -3
+#define CS_CAM_ID_GLOBAL_ITEM_GET -2
+
 // The cutscenes the player's own actions start (PlayState.playerCsIds); from zeldaret/mm (CC0-1.0), commit
 // c632c7afa7c1, include/z64cutscene.h.
 typedef enum PlayerCsId {
