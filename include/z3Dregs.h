@@ -25,8 +25,15 @@ extern RegEditor* gRegEditor; // 0x0066889C
 
 #define BASE_REG(n, r) (gRegEditor->data[n * REG_PER_GROUP + r])
 #define REG(r) BASE_REG(0, r)
+#define MREG(r) BASE_REG(5, r)
 #define KREG(r) BASE_REG(13, r)
+#define sREG(r) BASE_REG(16, r)
 
 #define R_TIME_SPEED REG(15)
+#define R_PLAY_FILL_SCREEN_ON MREG(64)
+#define R_PLAY_FILL_SCREEN_R MREG(65)
+#define R_PLAY_FILL_SCREEN_G MREG(66)
+#define R_PLAY_FILL_SCREEN_B MREG(67)
+#define R_PLAY_FILL_SCREEN_ALPHA MREG(68)
 
 #endif

@@ -179,6 +179,7 @@ void CollisionCheck_SetOCvsOC(struct PlayState* play, Collider* leftCol, Collide
                               f32 overlapSize);                                                      // 0x4E91AC
 s32 BgCheck_SphVsFirstWall(CollisionContext* colCtx, Vec3f* center, f32 radius);                     // 0x4DE290
 void Actor_UpdatePos(struct Actor* actor);                                                           // 0x1FBCC8
+void Math_ApproachF(f32* pValue, f32 target, f32 scale, f32 maxStep);                                // 0x548B70
 void Rupees_ChangeBy(s16 rupeeChange);                                                               // 0x2C157C
 s32 Inventory_HasEmptyBottle(void);                                                                  // 0x3335F4
 s32 Math_ScaledStepToS(s16* pValue, s16 target, s16 step);                                           // 0x22E13C

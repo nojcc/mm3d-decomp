@@ -4,7 +4,7 @@ These functions port from zeldaret/mm and are expected to match, but the build c
 config/us/phase5_attempts.csv logs them with the outcome `blocked`. Each section says what compile.py
 would need to support.
 
-## Static data of their own file (7)
+## Static data of their own file (9)
 
 Each one reads data that mm keeps `static` in the same file, either directly or through a static
 callee that MM3D inlines. Following the review rule, the data stays in its file: no `extern` in a
@@ -19,8 +19,9 @@ in the table is the literal-pool word in the game's function.
 | Item_CanDropBigFairy | 0x4D1810 | the drop table of func_800A8150, inlined | 0x67A930 |
 | LightContext_RemoveLight | 0x1F1090 | sLightsBuffer, through Lights_FreeNode, inlined | 0x79C6EC |
 | Environment_SetTimeJump | 0x29C800 | sTimeJump | 0x688648 |
-| Play_FillScreen | 0x486C38 | the fill-screen state, a static pointer in MM3D | 0x66889C |
 | CutsceneManager_GetCutsceneEntry | 0x20F804 | sCutsceneMgr and the global cutscene list, through CutsceneManager_GetCutsceneEntryImpl, inlined | 0x687B8C, 0x687B94 |
+| func_8097E384 (Effect_Ss_Kakera) | 0x26EE08 | D_8097EAE4 | 0x66C26C |
+| func_8097E3C0 (Effect_Ss_Kakera, two copies) | 0x2A29F8, 0x2F4780 | D_8097EAE4 | 0x66C26C |
 
 What the build needs: **data units**. Today a C object's `.data`, `.constdata` or `.bss` section is
 an error. Placement would work like this:
@@ -30,6 +31,10 @@ an error. Placement would work like this:
 3. The object's initial bytes are checked against code.bin, and `.bss` is checked for size only.
 
 The same unit lets the file's other functions that read the data be placed as well.
+
+Day 1 also filed Play_FillScreen (0x486C38) here. Its data at 0x66889C is `gRegEditor`, which
+include/z3Dregs.h already declares, and its stores are mm's `R_PLAY_FILL_SCREEN_*` (MREG 64 to 68).
+It matched on day 2 and is no longer blocked.
 
 ## Callee folded by armlink --inline (4)
 
