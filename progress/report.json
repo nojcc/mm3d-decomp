@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 0.7718946,
+    "fuzzy_match_percent": 0.77370197,
     "total_code": "5311606",
-    "matched_code": "41000",
-    "matched_code_percent": 0.7718946,
+    "matched_code": "41096",
+    "matched_code_percent": 0.77370197,
     "matched_data_percent": 100.0,
     "total_functions": 17511,
-    "matched_functions": 496,
-    "matched_functions_percent": 2.8325052,
+    "matched_functions": 497,
+    "matched_functions_percent": 2.838216,
     "complete_data_percent": 100.0,
-    "total_units": 262
+    "total_units": 263
   },
   "units": [
     {
@@ -5732,6 +5732,57 @@
       ],
       "metadata": {
         "source_path": "src/game/actors/Obj_Milk_Bin/z_obj_milk_bin.cpp",
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": false
+      }
+    },
+    {
+      "name": "src/game/actors/Obj_Mine/z_obj_mine",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "96",
+        "matched_code": "96",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".bss",
+          "metadata": {}
+        },
+        {
+          "name": ".data",
+          "metadata": {}
+        },
+        {
+          "name": ".text",
+          "metadata": {}
+        },
+        {
+          "name": "i.ObjMine_GetUnitVec3f",
+          "size": "96",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "ObjMine_GetUnitVec3f",
+          "size": "96",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/game/actors/Obj_Mine/z_obj_mine.cpp",
         "progress_categories": [
           "game"
         ],
@@ -57324,9 +57375,9 @@
     {
       "name": "asm/text_370000",
       "measures": {
-        "total_code": "64712",
+        "total_code": "64616",
         "matched_data_percent": 100.0,
-        "total_functions": 164,
+        "total_functions": 163,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -57345,7 +57396,7 @@
         },
         {
           "name": "i",
-          "size": "65040",
+          "size": "64944",
           "metadata": {}
         }
       ],
@@ -58317,22 +58368,16 @@
           "address": "63876"
         },
         {
-          "name": "ObjMine_GetUnitVec3f",
-          "size": "96",
-          "metadata": {},
-          "address": "64092"
-        },
-        {
           "name": "SkelAnime_DrawOpaEx",
           "size": "80",
           "metadata": {},
-          "address": "64188"
+          "address": "64092"
         },
         {
           "name": "func_8099FB64",
           "size": "772",
           "metadata": {},
-          "address": "64268"
+          "address": "64172"
         }
       ],
       "metadata": {
@@ -116414,16 +116459,16 @@
       "id": "game",
       "name": "Game",
       "measures": {
-        "fuzzy_match_percent": 0.7756798,
+        "fuzzy_match_percent": 0.77749604,
         "total_code": "5285686",
-        "matched_code": "41000",
-        "matched_code_percent": 0.7756798,
+        "matched_code": "41096",
+        "matched_code_percent": 0.7774961,
         "matched_data_percent": 100.0,
         "total_functions": 17224,
-        "matched_functions": 496,
-        "matched_functions_percent": 2.8797026,
+        "matched_functions": 497,
+        "matched_functions_percent": 2.8855085,
         "complete_data_percent": 100.0,
-        "total_units": 241
+        "total_units": 242
       }
     },
     {
