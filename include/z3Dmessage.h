@@ -118,9 +118,34 @@ typedef enum FaceReactionSet {
     /* 0x36 */ FACE_REACTION_SET_PART_TIMER = 0x36
 } FaceReactionSet;
 
+// The message window (gMessageObject) and MessageMgr_Get's manager, as far as the C reads them.
+typedef struct MessageWindow {
+    /* 0x000 */ char unk_000[MESSAGE_WINDOW_TEXT_ID];
+    /* 0x3F4 */ s32 textId; // MessageWindow_SetText's id: mm's msgCtx.currentTextId
+    /* 0x3F8 */ char unk_3F8[0x38];
+    /* 0x430 */ s32 choiceIndex; // mm's msgCtx.choiceIndex, read as the u8 mm keeps
+} MessageWindow;
+
+typedef struct MessageMgr {
+    /* 0x00 */ char unk_00[MESSAGE_MGR_WINDOW];
+    /* 0x2C */ MessageWindow* window;
+} MessageMgr;
+
 #ifdef __cplusplus
 extern "C" {
 #endif
+
+MessageMgr* MessageMgr_Get(void); // 0x1C4FC8
+
+// mm's play->msgCtx.currentTextId: the window's message id, read as the u16 mm keeps.
+static inline u16 Message_GetCurrentTextId(void) {
+    return MessageMgr_Get()->window->textId;
+}
+
+// mm's play->msgCtx.choiceIndex: the window's chosen answer, read as the u8 mm keeps.
+static inline u8 Message_GetChoiceIndex(void) {
+    return MessageMgr_Get()->window->choiceIndex;
+}
 
 u16 Text_GetFaceReaction(struct PlayState* play, FaceReactionSet reactionSet); // 0x376250
 

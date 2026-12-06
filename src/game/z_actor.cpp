@@ -12,7 +12,13 @@
  * player as the head of the player category's list, where the N64 game's GET_PLAYER casts it to Player*.
  * Actor_FindSharedMemoryEntry, Player_SetCsAction, Player_SetCsActionWithHaltedActors, Actor_TextboxIsClosing,
  * func_800B8C20, Actor_KillAllWithMissingObject and Actor_OtherIsTargeted are unchanged; ActorListEntry's first is head
- * here. */
+ * here. Also from mm's z_actor.c, unchanged: Actor_IsTargeted, Actor_SetClosestSecretDistance,
+ * Actor_UpdateVelocityWithoutGravity, Actor_SetDropFlagJntSph, Actor_FindNearby, Actor_RequestQuake, func_800BC444
+ * (func_800BC1B4 static: MM3D inlines it) and Attention_ShouldReleaseLockOn (Attention_ActorIsInRange static, inlined);
+ * with MM3D's constants: Actor_PlaySfx_FlaggedTimer's thresholds are 60 and 150 (mm: 40 and 100),
+ * Player_GetRunSpeedLimit's first speed is 8.0f (mm: 15.0f), Player_GetHeight's Zora height is 74.0f (mm: 68.0f);
+ * Actor_SetClosestSecretDistance compares the player's distance with the actor's, where mm compares the actor's with
+ * the player's. Actor_FindNearby and func_800BC444 do not match yet (NON_MATCHING). */
 #include "global.h"
 #include "game/actors/En_Box/z_en_box.h"
 
@@ -386,6 +392,203 @@ s32 Actor_OtherIsTargeted(PlayState* play, Actor* actor) {
 
     if ((player->stateFlags3 & PLAYER_STATE3_HOSTILE_LOCK_ON) && !actor->isLockedOn) {
         return true;
+    }
+
+    return false;
+}
+
+s32 Actor_IsTargeted(PlayState* play, Actor* actor) {
+    Player* player = GET_PLAYER(play);
+
+    if ((player->stateFlags3 & PLAYER_STATE3_HOSTILE_LOCK_ON) && actor->isLockedOn) {
+        return true;
+    }
+
+    return false;
+}
+
+void Actor_SetClosestSecretDistance(Actor* actor, PlayState* play) {
+    Player* player = GET_PLAYER(play);
+
+    if (player->closestSecretDistSq > actor->xyzDistToPlayerSq) {
+        player->closestSecretDistSq = actor->xyzDistToPlayerSq;
+    }
+}
+
+void Actor_PlaySfx_FlaggedTimer(Actor* actor, s32 timer) {
+    actor->audioFlags &= ~ACTOR_AUDIO_FLAG_SFX_ALL;
+    actor->audioFlags |= ACTOR_AUDIO_FLAG_SFX_TIMER;
+
+    if (timer < 60) {
+        actor->sfxId = 3;
+    } else if (timer < 150) {
+        actor->sfxId = 2;
+    } else {
+        actor->sfxId = 1;
+    }
+}
+
+void Actor_UpdateVelocityWithoutGravity(Actor* actor) {
+    f32 speedXZ = Math_CosS(actor->world.rot.x) * actor->speed;
+
+    actor->velocity.x = Math_SinS(actor->world.rot.y) * speedXZ;
+    actor->velocity.y = Math_SinS(actor->world.rot.x) * actor->speed;
+    actor->velocity.z = Math_CosS(actor->world.rot.y) * speedXZ;
+}
+
+void Actor_SetDropFlagJntSph(Actor* actor, ColliderJntSph* jntSph) {
+    s32 i;
+    ColliderJntSphElement* jntSphElem;
+    ColliderElement* acHitElem;
+    s32 flag;
+
+    actor->dropFlag = DROPFLAG_NONE;
+
+    for (i = jntSph->count - 1; i >= 0; i--) {
+        jntSphElem = &jntSph->elements[i];
+        acHitElem = jntSphElem->base.acHitElem;
+
+        if (acHitElem == NULL) {
+            flag = DROPFLAG_NONE;
+        } else {
+            s32 dmgFlags = acHitElem->atDmgInfo.dmgFlags;
+
+            if (dmgFlags & DMG_FIRE_ARROW) {
+                flag = DROPFLAG_1;
+            } else if (dmgFlags & DMG_ICE_ARROW) {
+                flag = DROPFLAG_2;
+            } else {
+                flag = (dmgFlags & DMG_LIGHT_ARROW) ? DROPFLAG_20 : DROPFLAG_NONE;
+            }
+        }
+
+        actor->dropFlag |= flag;
+    }
+}
+
+#ifdef NON_MATCHING
+// 2 words off: the game calls Actor_WorldDistXYZToActor, which this file inlines.
+Actor* Actor_FindNearby(PlayState* play, Actor* inActor, s16 actorId, u8 actorCategory, f32 distance) {
+    Actor* actor = play->actorCtx.actorLists[actorCategory].head;
+
+    while (actor != NULL) {
+        if ((actor == inActor) || ((actorId != -1) && (actorId != actor->id))) {
+            actor = actor->next;
+            continue;
+        }
+
+        if (Actor_WorldDistXYZToActor(inActor, actor) <= distance) {
+            return actor;
+        }
+
+        actor = actor->next;
+    }
+
+    return NULL;
+}
+#endif
+
+f32 Player_GetHeight(Player* player) {
+    f32 extraHeight;
+
+    if (player->stateFlags1 & PLAYER_STATE1_800000) {
+        extraHeight = 32.0f;
+    } else {
+        extraHeight = 0.0f;
+    }
+
+    switch (player->transformation) {
+        default:
+        case PLAYER_FORM_FIERCE_DEITY:
+            return extraHeight + 124.0f;
+
+        case PLAYER_FORM_GORON:
+            return extraHeight + ((player->stateFlags3 & PLAYER_STATE3_1000) ? 34.0f : 80.0f);
+
+        case PLAYER_FORM_ZORA:
+            return extraHeight + 74.0f;
+
+        case PLAYER_FORM_DEKU:
+            return extraHeight + 36.0f;
+
+        case PLAYER_FORM_HUMAN:
+            return extraHeight + 44.0f;
+    }
+}
+
+f32 Player_GetRunSpeedLimit(Player* player) {
+    if (player->stateFlags1 & PLAYER_STATE1_800000) {
+        return 8.0f;
+    } else if (player->stateFlags1 & PLAYER_STATE1_8000000) {
+        return (R_RUN_SPEED_LIMIT / 100.0f) * 0.6f;
+    } else {
+        return R_RUN_SPEED_LIMIT / 100.0f;
+    }
+}
+
+void Actor_RequestQuake(PlayState* play, s16 y, s16 duration) {
+    s16 quakeIndex = Quake_Request(&play->mainCamera, QUAKE_TYPE_3);
+
+    Quake_SetSpeed(quakeIndex, 20000);
+    Quake_SetPerturbations(quakeIndex, y, 0, 0, 0);
+    Quake_SetDuration(quakeIndex, duration);
+}
+
+#ifdef NON_MATCHING
+// func_800BC444's context: MM3D inlines it there.
+static s32 func_800BC1B4(Actor* actor, Actor* projectile, f32 distance, f32 speed) {
+    if ((speed > 0.0f) && (Actor_WorldDistXYZToActor(projectile, actor) < ((speed * 2.5f) + distance))) {
+        s16 temp_v1 = BINANG_SUB(Actor_WorldYawTowardActor(projectile, actor), projectile->world.rot.y);
+
+        if (ABS_ALT(temp_v1) < 0x1400) {
+            return true;
+        }
+    }
+
+    return false;
+}
+#endif
+
+#ifdef NON_MATCHING
+// 9 words off: distance is kept in s20 and copied into s16 each pass, where this keeps it in s16.
+Actor* func_800BC444(PlayState* play, Actor* actor, f32 distance) {
+    Actor* explosive = play->actorCtx.actorLists[ACTORCAT_EXPLOSIVES].head;
+
+    while (explosive != NULL) {
+        if (((explosive->id == ACTOR_EN_BOM) || (explosive->id == ACTOR_EN_BOM_CHU) ||
+             (explosive->id == ACTOR_EN_BOMBF))) {
+            if (func_800BC1B4(actor, explosive, distance, explosive->speed)) {
+                break;
+            }
+        }
+        explosive = explosive->next;
+    }
+
+    return explosive;
+}
+#endif
+
+static s32 Attention_ActorIsInRange(Actor* actor, f32 distSq) {
+    return distSq < gAttentionRanges[actor->attentionRangeType].attentionRangeSq;
+}
+
+s32 Attention_ShouldReleaseLockOn(Actor* actor, Player* player, s32 ignoreLeash) {
+    if ((actor->update == NULL) || !(actor->flags & ACTOR_FLAG_ATTENTION_ENABLED) ||
+        (actor->flags & ACTOR_FLAG_LOCK_ON_DISABLED)) {
+        return true;
+    }
+
+    if (!ignoreLeash) {
+        s16 yawDiffAbs = ABS_ALT(BINANG_SUB(BINANG_SUB(actor->yawTowardsPlayer, 0x8000), player->actor.shape.rot.y));
+        f32 distSq;
+
+        if ((player->focusActor == NULL) && (yawDiffAbs > (0x10000 / 6))) {
+            distSq = FLT_MAX;
+        } else {
+            distSq = actor->xyzDistToPlayerSq;
+        }
+
+        return !Attention_ActorIsInRange(actor, gAttentionRanges[actor->attentionRangeType].lockOnLeashScale * distSq);
     }
 
     return false;

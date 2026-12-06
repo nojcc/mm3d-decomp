@@ -131,14 +131,16 @@ typedef struct Actor {
     /* 0x008 */ PosRot home;
     /* 0x01C */ int16_t params;        // what the spawner asks of this actor; each actor reads it its own way
     /* 0x01E */ int8_t objectSlot;     // its object's slot in the ObjectContext
-    /* 0x01F */ u8 attentionRangeType; // ATTENTION_RANGE_*
+    /* 0x01F */ s8 attentionRangeType; // ATTENTION_RANGE_*; signed: Attention_ShouldReleaseLockOn reads it with ldrsb
     /* 0x020 */ char unk_020[0x2];
     /* 0x022 */ s16 halfDaysBits; // mm's, at 0x20 there and u16; passed on to the actors it spawns
     /* 0x024 */ PosRot world;
-    /* 0x038 */ s8 csId; // CutsceneEntry index, or CS_ID_NONE (SubS_FillCutscenesList)
-    /* 0x039 */ char unk_039[0x3];
+    /* 0x038 */ s8 csId;       // CutsceneEntry index, or CS_ID_NONE (SubS_FillCutscenesList)
+    /* 0x039 */ u8 audioFlags; // ACTOR_AUDIO_FLAG_*
+    /* 0x03A */ char unk_03A[0x2];
     /* 0x03C */ PosRot focus;
-    /* 0x050 */ char unk_050[0x8];
+    /* 0x050 */ u32 sfxId; // Actor_PlaySfx_FlaggedTimer's channel data; mm's is a u16
+    /* 0x054 */ char unk_054[0x4];
     /* 0x058 */ Vec3f scale;
     /* 0x064 */ Vec3f velocity;
     /* 0x070 */ float speed;
@@ -154,7 +156,7 @@ typedef struct Actor {
     /* 0x090 */ char unk_090[0x4];
     /* 0x094 */ uint16_t bgCheckFlags; // BGCHECKFLAG_*: 4 bytes later than the N64 game's
     /* 0x096 */ int16_t yawTowardsPlayer;
-    /* 0x098 */ char unk_098[0x4];
+    /* 0x098 */ f32 xyzDistToPlayerSq;
     /* 0x09C */ float xzDistToPlayer;  // set by Actor_UpdateAll before the update
     /* 0x0A0 */ float playerHeightRel; // the player's height above this actor, likewise
     /* 0x0A4 */ CollisionCheckInfo colChkInfo;
@@ -252,6 +254,14 @@ struct AnimationHeader;
 #define ACTOR_FLAG_TALK_WITH_C_UP (1 << 18) // Tatl's C-up hint
 #define ACTOR_FLAG_FREEZE_EXCEPTION (1 << 20)
 #define ACTOR_FLAG_CAN_PRESS_SWITCHES (1 << 26)
+// MM3D's actor ids, as far as the C compares them (func_800BC444); mm's names, MM3D's numbers.
+#define ACTOR_EN_BOM 0x9
+#define ACTOR_EN_BOMBF 0x27
+#define ACTOR_EN_BOM_CHU 0x4F
+
+// Actor.audioFlags; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64actor.h.
+#define ACTOR_AUDIO_FLAG_SFX_TIMER (1 << 4)
+#define ACTOR_AUDIO_FLAG_SFX_ALL 0x1F
 #define ACTOR_FLAG_LOCK_ON_DISABLED (1 << 27) // cannot be locked onto
 
 #define TATL_HINT_ID_NONE 0xFF
@@ -287,6 +297,7 @@ typedef struct DynaPolyActor {
 
 #define ACTORCAT_BG 1
 #define ACTORCAT_PLAYER 2
+#define ACTORCAT_EXPLOSIVES 3
 #define ACTORCAT_PROP 6
 
 // Actor.attentionRangeType: how far away the actor can be targeted or talked to; from zeldaret/mm (CC0-1.0),
@@ -303,6 +314,20 @@ typedef enum AttentionRangeType {
     /* 8 */ ATTENTION_RANGE_8,
     /* 9 */ ATTENTION_RANGE_9
 } AttentionRangeType;
+
+// An attention range: from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, src/code/z_actor.c.
+typedef struct AttentionRangeParams {
+    /* 0x0 */ f32 attentionRangeSq;
+    /* 0x4 */ f32 lockOnLeashScale;
+} AttentionRangeParams; // size = 0x8
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+extern AttentionRangeParams gAttentionRanges[]; // 0x006574FC
+#ifdef __cplusplus
+}
+#endif
 #define ACTORCAT_COUNT 12
 
 // A CMAB material animation's file (docs/frame.md "Material animations"): the animation's block at
@@ -382,6 +407,7 @@ typedef struct ActorContextSceneFlags {
 
 // ActorContext.flags; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64actor.h, as far as it is used.
 #define ACTORCTX_FLAG_0 (1 << 0)
+#define ACTORCTX_FLAG_5 (1 << 5)
 
 // An actor's entry in ActorContext's shared memory; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
 // include/z64actor.h.

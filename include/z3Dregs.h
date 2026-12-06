@@ -30,6 +30,7 @@ extern RegEditor* gRegEditor; // 0x0066889C
 #define sREG(r) BASE_REG(16, r)
 
 #define R_TIME_SPEED REG(15)
+#define R_RUN_SPEED_LIMIT REG(45)
 #define R_PLAY_FILL_SCREEN_ON MREG(64)
 #define R_PLAY_FILL_SCREEN_R MREG(65)
 #define R_PLAY_FILL_SCREEN_G MREG(66)
