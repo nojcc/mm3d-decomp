@@ -47,10 +47,10 @@ tools/docker-build.sh python3 tools/check.py   # everything, including the build
 ## 3. Code from other projects
 
 - [ ] C taken from zeldaret/oot3d or zeldaret/mm carries the credit comment: repository,
-      licence, commit, file ([`docs/STYLE.md`](./docs/STYLE.md)).
+      license, commit, file ([`docs/STYLE.md`](./docs/STYLE.md)).
 - [ ] The comment names every change from the original body. Unchanged bodies really are
       unchanged: diff them against the cited commit.
-- [ ] Only code under a licence that allows it (zeldaret's is CC0). Nothing from GPL projects
+- [ ] Only code under a license that allows it (zeldaret's is CC0). Nothing from GPL projects
       such as Project Restoration: those are evidence for names, not a source of code
       ([`docs/prior-art.md`](./docs/prior-art.md)).
 

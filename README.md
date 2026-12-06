@@ -3,7 +3,7 @@
 [![Decompiled](https://img.shields.io/endpoint?url=https%3A%2F%2Fnojcc.github.io%2Fmm3d-decomp%2Fbadge.json)](https://nojcc.github.io/mm3d-decomp/)
 [![CI](https://github.com/nojcc/mm3d-decomp/actions/workflows/pr.yml/badge.svg)](https://github.com/nojcc/mm3d-decomp/actions/workflows/pr.yml)
 
-**Progress, the function list and the project in plain words: https://nojcc.github.io/mm3d-decomp/**
+**Project site: https://nojcc.github.io/mm3d-decomp/**
 
 Reverse engineering and decompilation of *The Legend of Zelda: Majora's Mask 3D*
 (Nintendo 3DS, 2015, Grezzo / Nintendo). The goal is to recover the game's
@@ -24,7 +24,7 @@ repository comes from the retail code image and from watching the game run.
 Recover MM3D's code as readable C/C++ and document its data, organized by the
 original source files the developers' own assert strings name (`z_player.cpp`,
 `z_play.cpp`, `MenuMapState.cpp`, and about 100 more). The project only studies
-the game. There is no port and no game data in this repository.
+the game. **There is no port and no game data in this repository.**
 
 ### Scope
 
@@ -66,14 +66,14 @@ python3 tools/version_map.py 0x1F6524      # -> 001f6314
   `code.bin` at its address and checks the md5 of the result
   ([`docs/build_pipeline.md`](./docs/build_pipeline.md)). Most of it so far is zeldaret's C for
   OoT3D and the N64 game, which share the engine ([`docs/oot3d_shared.md`](./docs/oot3d_shared.md)).
-- **Static RE.** `tools/extract_code.py` pulls the executable out of a decrypted dump. Ghidra
-  (headless) analyzes it, and the scripts in `tools/` list functions and decompile them by
-  address. `tools/source_locations.py` maps functions to source files from the game's assert
+- **Static RE (reverse engineering).** `tools/extract_code.py` pulls the executable out of a
+  decrypted dump. Ghidra (headless) analyzes it, and the scripts in `tools/` list functions and
+  decompile them by address. `tools/source_locations.py` maps functions to source files from the game's assert
   strings ([`docs/source_file_attribution.md`](./docs/source_file_attribution.md)).
 - **Live RE.** Names and field layouts are checked against the running game in an emulator. A
   name stays out of the repository until the evidence supports it.
 
-Related work this project draws on (licences and how each is used are in
+Related work this project draws on (licenses and how each is used are in
 [`docs/prior-art.md`](./docs/prior-art.md)):
 - [zeldaret/mm](https://github.com/zeldaret/mm), the N64 decompilation of the
   engine's ancestor
