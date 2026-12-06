@@ -1,7 +1,7 @@
 /* armcc 5.04 b82 matched TU. */
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/code/z_camera.c.
- * Function bodies unchanged. */
+ * Function bodies unchanged but for Camera_AddQuake's y, an s32 in MM3D (it is narrowed at the call). */
 #include "global.h"
 
 extern "C" {
@@ -60,5 +60,18 @@ s32 Camera_ChangeSetting(Camera* camera, s16 setting) {
         camera->bgCamIndex = -1;
     }
     return settingChangeSuccessful;
+}
+
+s32 Camera_AddQuake(Camera* camera, s32 arg1, s32 y, s32 countdown) {
+    s16 quakeIndex = Quake_Request(camera, QUAKE_TYPE_3);
+
+    if (quakeIndex == 0) {
+        return false;
+    }
+
+    Quake_SetSpeed(quakeIndex, 25000);
+    Quake_SetPerturbations(quakeIndex, y, 0, 0, 0);
+    Quake_SetDuration(quakeIndex, countdown);
+    return true;
 }
 }

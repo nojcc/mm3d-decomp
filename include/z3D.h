@@ -30,5 +30,6 @@
 #include "z3Dregs.h"
 #include "z3Dsnap.h"
 #include "z3Dobject.h"
+#include "z3Dquake.h"
 
 #endif

@@ -58,7 +58,10 @@ typedef struct SaveData {
     /* 0x01F0 */ uint32_t questItems; // QUEST_*; bit 18: the Bombers' Notebook
     /* 0x01F4 */ uint8_t dungeonItems[10];
     /* 0x01FE */ int8_t dungeonKeys[9]; // by DUNGEON_INDEX_*; -1 none yet
-    /* 0x0207 */ char unk_0207[0xFE1];
+    /* 0x0207 */ char unk_0207[0xFAD];
+    /* 0x11B4 */ uint32_t pictoFlags0; // PictoValidFlag 0 to 31 (Snap_CheckFlag)
+    /* 0x11B8 */ uint32_t pictoFlags1; // PictoValidFlag 32 to 63
+    /* 0x11BC */ char unk_11BC[0x2C];
     /* 0x11E8 */ uint32_t scenesVisible[SCENES_VISIBLE_WORDS]; // a scene's map in play and on the Map screen: bit
                                                                // sceneNum % 32 of word sceneNum / 32 (Tingle's maps)
     /* 0x1204 */ char unk_1204[0x44];
