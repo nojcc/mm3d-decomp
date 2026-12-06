@@ -272,3 +272,25 @@ day,address,name,outcome,words_off,reason
 3,003dd978,SubS_IsObjectLoaded,match,,mm body unchanged; PlayState's objectCtx at 0x9438
 3,002bfee0,SubS_GetObjectSlot,match,,"mm body unchanged; MM3D's Object_GetSlot returns a word, so the s8 return sign-extends"
 3,0016fd08,Cutscene_UpdateManual,skipped,,"reads sManualCutsceneHandlers, a z_demo .data table of handlers not ported"
+3,00137710,func_801382C4,skipped,,"a generic forwarder of stack arguments; several game functions have the shape, none tied to z_skin"
+3,001376d0,func_801382C4,skipped,,"a generic forwarder of stack arguments; several game functions have the shape, none tied to z_skin"
+3,0015bb18,func_801382C4,skipped,,"a generic forwarder of stack arguments; several game functions have the shape, none tied to z_skin"
+3,004f7108,Schedule_CheckWeekEventRegS,match,,mm body unchanged; the game's handler table gives its address
+3,004f70c8,Schedule_CheckWeekEventRegL,match,,mm body unchanged; the game's handler table gives its address
+3,004c0c4c,Schedule_CheckTimeRangeS,match,,mm body unchanged; the game's handler table gives its address
+3,004c0b84,Schedule_CheckTimeRangeL,match,,mm body unchanged; the game's handler table gives its address
+3,003dcb78,Schedule_ReturnNone,match,,mm body unchanged; the game's handler table gives its address
+3,003b534c,Schedule_ReturnEmpty,match,,mm body unchanged; the game's handler table gives its address
+3,004c0b7c,Schedule_Nop,match,,mm body unchanged; the game's handler table gives its address
+3,003dcab4,Schedule_ReturnValueS,match,,mm body unchanged; the game's handler table gives its address
+3,004ece24,Schedule_CheckNotInSceneS,match,,mm body unchanged; the game's handler table gives its address
+3,004ecdec,Schedule_CheckNotInSceneL,match,,mm body unchanged; the game's handler table gives its address
+3,004ab7d4,Schedule_CheckNotInDayS,match,,mm body unchanged; the game's handler table gives its address
+3,004ab794,Schedule_CheckNotInDayL,match,,mm body unchanged; the game's handler table gives its address
+3,005031ac,Schedule_CheckBeforeTimeS,match,,mm body unchanged; the game's handler table gives its address
+3,002ba150,Schedule_BranchS,match,,mm body unchanged; the game's handler table gives its address
+3,002ba134,Schedule_BranchL,match,,mm body unchanged; the game's handler table gives its address
+3,004ecd68,Schedule_CheckMiscS,match,,MM3D reads the inventory through func_001F3D5C where mm has INV_CONTENT
+3,00508328,func_005081C8,match,,MM3D's schedule command 0x13: Schedule_CheckBeforeTimeS with the test reversed
+3,003dcb88,Schedule_RunScript,match,,"data units: sScheduleCmdHandlers and sScheduleCmdSizes, z_schedule's .data at 0x6A0084, with MM3D's 20th command"
+3,00503128,Schedule_CheckBeforeTimeL,near_miss,11,"MM3D reads the offset as one halfword and byte-swaps it (ldrh, rev16); SCRIPT_PACK_16 and its spelled-out forms are no closer"
