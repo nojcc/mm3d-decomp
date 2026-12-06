@@ -106,7 +106,8 @@ typedef struct Actor {
     /* 0x070 */ float speed;
     /* 0x074 */ float gravity;
     /* 0x078 */ float terminalVelocity;
-    /* 0x07C */ char unk_07C[0x10];
+    /* 0x07C */ char unk_07C[0xC];
+    /* 0x088 */ float floorHeight; // the floor's y below the actor
     /* 0x08C */ float depthInWater;
     /* 0x090 */ char unk_090[0x4];
     /* 0x094 */ uint16_t bgCheckFlags; // BGCHECKFLAG_*: 4 bytes later than the N64 game's

@@ -71,5 +71,6 @@ typedef struct View {
 } View; // size = 0x4C (at least)
 
 #define CAMERA_COUNT 4
+#define CAM_ID_MAIN 0 // the index of the main camera
 
 #endif

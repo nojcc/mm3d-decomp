@@ -1,0 +1,29 @@
+// The register editor: debug values the N64 game's code reads through REG macros, which MM3D keeps.
+// From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/regs.h. EffectSsSibuki_Update reads KREG
+// with MM3D's bytes through these.
+#ifndef MM3D_Z3DREGS_H
+#define MM3D_Z3DREGS_H
+
+#include "types.h"
+
+#define REG_GROUPS 29 // REG, SREG, OREG, ...
+#define REG_PAGES 6
+#define REG_PER_PAGE 16
+#define REG_PER_GROUP REG_PAGES* REG_PER_PAGE
+
+typedef struct RegEditor {
+    /* 0x00 */ u8 regPage;
+    /* 0x01 */ u8 regGroup;
+    /* 0x02 */ u8 regCur;
+    /* 0x03 */ u8 dPadInputPrev;
+    /* 0x04 */ u32 inputRepeatTimer;
+    /* 0x08 */ char unk_08[0xC];
+    /* 0x14 */ s16 data[REG_GROUPS * REG_PER_GROUP];
+} RegEditor; // size = 0x15D4
+
+extern RegEditor* gRegEditor; // 0x0066889C
+
+#define BASE_REG(n, r) (gRegEditor->data[n * REG_PER_GROUP + r])
+#define KREG(r) BASE_REG(13, r)
+
+#endif
