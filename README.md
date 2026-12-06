@@ -1,6 +1,7 @@
 # mm3d-decomp
 
-[![Decompiled](https://img.shields.io/endpoint?url=https%3A%2F%2Fnojcc.github.io%2Fmm3d-decomp%2Fbadge.json)](https://nojcc.github.io/mm3d-decomp/)
+[![Code](https://img.shields.io/endpoint?url=https%3A%2F%2Fnojcc.github.io%2Fmm3d-decomp%2Fbadges%2Fcode.json)](https://nojcc.github.io/mm3d-decomp/)
+[![Functions](https://img.shields.io/endpoint?url=https%3A%2F%2Fnojcc.github.io%2Fmm3d-decomp%2Fbadges%2Ffunctions.json)](https://nojcc.github.io/mm3d-decomp/functions.html)
 [![CI](https://github.com/nojcc/mm3d-decomp/actions/workflows/pr.yml/badge.svg)](https://github.com/nojcc/mm3d-decomp/actions/workflows/pr.yml)
 
 **Project site: https://nojcc.github.io/mm3d-decomp/**
@@ -151,7 +152,7 @@ tools/progress.sh
 - **Units:** one per source file in `src/`, plus one per 64 KB of `.text` for the
   functions no C file has yet.
 
-The [project site](https://nojcc.github.io/mm3d-decomp/) and the progress badge above are
+The [project site](https://nojcc.github.io/mm3d-decomp/) and the progress badges above are
 built from this one file by [`tools/site/build.py`](./tools/site/build.py) (`pages.yml`, on every
 push to `main`), so they always agree with it and with each other. The site also charts the
 report's history and lists every function with its status.

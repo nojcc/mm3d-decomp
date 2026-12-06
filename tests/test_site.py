@@ -62,9 +62,15 @@ def test_badge_and_page_agree_with_the_report(built):
     game = [c for c in report.get("categories", []) if c["id"] == "game"]
     m = game[0]["measures"] if game else report["measures"]
     percent = site.pct(100.0 * int(m["matched_code"]) / int(m["total_code"]))
-    badge = json.loads(read(out, "badge.json"))
-    assert badge["schemaVersion"] == 1
-    assert badge["message"] == "%s (%s functions)" % (percent, "{:,}".format(m["matched_functions"]))
+    code = json.loads(read(out, "badges/code.json"))
+    assert code["schemaVersion"] == 1
+    assert code["message"] == percent
+    functions = json.loads(read(out, "badges/functions.json"))
+    assert functions["schemaVersion"] == 1
+    assert functions["message"] == "%s / %s" % (
+        "{:,}".format(m["matched_functions"]),
+        "{:,}".format(m["total_functions"]),
+    )
     index = read(out, "index.html")
     assert '<p class="hero-figure">%s</p>' % percent in index
     assert "{:,}".format(m["matched_functions"]) in index

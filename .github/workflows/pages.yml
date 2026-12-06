@@ -1,9 +1,10 @@
 name: Site
 
 # Builds the project site (tools/site/build.py) and publishes it on GitHub Pages:
-# the landing page, the function list, and badge.json, the shields.io endpoint behind
-# the README's progress badge. All of it comes from the committed progress/report.json,
-# in one build, so the badge and the site always show the same figures. The history
+# the landing page, the function list, and badges/code.json and badges/functions.json, the
+# shields.io endpoints behind the README's two progress badges. All of it comes from the
+# committed progress/report.json, in one build, so the badges and the site always show the
+# same figures. The history
 # chart reads that file at each commit that changed it, hence the full checkout.
 # Reads no game data and needs no compiler.
 
@@ -25,7 +26,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     outputs:
-      badge: ${{ steps.badge.outputs.message }}
+      code: ${{ steps.badge.outputs.code }}
+      functions: ${{ steps.badge.outputs.functions }}
     steps:
       - name: Checkout (full history for the progress chart)
         uses: actions/checkout@v4
@@ -40,9 +42,12 @@ jobs:
       - name: Build the site
         run: python3 tools/site/build.py --out _site
 
-      - name: Read the badge's text
+      - name: Read the badges' text
         id: badge
-        run: echo "message=$(python3 -c 'import json; print(json.load(open("_site/badge.json"))["message"])')" >> "$GITHUB_OUTPUT"
+        run: |
+          for b in code functions; do
+            echo "$b=$(python3 -c 'import json, sys; print(json.load(open(sys.argv[1]))["message"])' "_site/badges/$b.json")" >> "$GITHUB_OUTPUT"
+          done
 
       - name: Upload the site
         uses: actions/upload-pages-artifact@v3
@@ -61,40 +66,44 @@ jobs:
         uses: actions/deploy-pages@v4
 
   # GitHub shows README images through its proxy (camo), which can keep serving an expired
-  # copy of the badge long after shields.io has the new one. Once shields.io renders the text
-  # just published, purge camo's copy (GitHub's documented way: an HTTP PURGE of the camo URL)
-  # and check that camo now serves it. Purging earlier would let camo re-cache the old badge.
+  # copy of a badge long after shields.io has the new one. For each badge: once shields.io
+  # renders the text just published, purge camo's copy (GitHub's documented way: an HTTP PURGE
+  # of the camo URL) and check that camo now serves it. Purging earlier would let camo re-cache
+  # the old badge.
   refresh-badge:
     needs: [build, deploy]
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - name: Wait for shields.io, then purge GitHub's cached badge
+      - name: Wait for shields.io, then purge GitHub's cached badges
         env:
-          MESSAGE: ${{ needs.build.outputs.badge }}
-          BADGE: https://img.shields.io/endpoint?url=https%3A%2F%2Fnojcc.github.io%2Fmm3d-decomp%2Fbadge.json
+          CODE: ${{ needs.build.outputs.code }}
+          FUNCTIONS: ${{ needs.build.outputs.functions }}
+          SITE: https%3A%2F%2Fnojcc.github.io%2Fmm3d-decomp%2Fbadges%2F
           REPO_PAGE: https://github.com/${{ github.repository }}
         run: |
-          echo "badge text: $MESSAGE"
-          # shields.io caches a badge for its cacheSeconds (300, tools/site/build.py).
-          for _ in $(seq 1 60); do
-            curl -fsS "$BADGE" | grep -qF "$MESSAGE" && break
-            sleep 15
-          done
-          curl -fsS "$BADGE" | grep -qF "$MESSAGE" || { echo "shields.io still serves an older badge"; exit 1; }
-          # A camo URL ends in its target URL in hex; 696d672e736869656c64732e696f is img.shields.io.
-          camo=$(curl -fsS "$REPO_PAGE" | grep -o 'https://camo.githubusercontent.com/[0-9a-f]*/[0-9a-f]*' |
-            grep 696d672e736869656c64732e696f | sort -u)
-          [ -n "$camo" ] || { echo "no camo URL for the shields.io badge on $REPO_PAGE"; exit 1; }
-          for url in $camo; do
+          page=$(curl -fsS "$REPO_PAGE")
+          for pair in "code:$CODE" "functions:$FUNCTIONS"; do
+            name=${pair%%:*}
+            message=${pair#*:}
+            badge="https://img.shields.io/endpoint?url=${SITE}${name}.json"
+            echo "$name badge: $message"
+            # shields.io caches a badge for its cacheSeconds (300, tools/site/build.py).
+            for _ in $(seq 1 60); do
+              curl -fsS "$badge" | grep -qF "$message" && break
+              sleep 15
+            done
+            curl -fsS "$badge" | grep -qF "$message" || { echo "shields.io still serves an older $name badge"; exit 1; }
+            # A camo URL ends in its target URL in hex.
+            hex=$(printf '%s' "$badge" | od -An -tx1 | tr -d ' \n')
+            camo=$(printf '%s' "$page" | grep -o "https://camo.githubusercontent.com/[0-9a-f]*/$hex" | sort -u)
+            [ -n "$camo" ] || { echo "no camo URL for the $name badge on $REPO_PAGE"; exit 1; }
+            ok=0
             for _ in 1 2 3 4 5; do
-              curl -fsS -X PURGE "$url" >/dev/null
-              if curl -fsS "$url" | grep -qF "$MESSAGE"; then
-                echo "camo serves the new badge: $url"
-                continue 2
-              fi
+              curl -fsS -X PURGE "$camo" >/dev/null
+              if curl -fsS "$camo" | grep -qF "$message"; then ok=1; break; fi
               sleep 10
             done
-            echo "camo still serves an older image: $url"
-            exit 1
+            [ "$ok" = 1 ] || { echo "camo still serves an older $name badge: $camo"; exit 1; }
+            echo "camo serves the new $name badge"
           done
