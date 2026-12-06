@@ -242,3 +242,4 @@ day,address,name,outcome,words_off,reason
 3,00466b88,ObjMilkBin_Destroy,match,,"MM3D frees the model (func_0048E654); its call to Collider_DestroyCylinder is linker-inlined (mov r0, #1), which compile.py now reads for a named function inside a table piece"
 3,00403c98,EnTanron6_Init,match,,data units: sDamageTable at 0x6854B8
 3,00487f58,ObjHsblock_Update,match,,"data units: sFocusHeights at 0x68AD50, the first of the file's statics"
+3,00420a2c,EffectSsExtra_Update,match,,data units: sScores at 0x66D09C; minigamePoints at PlayState 0x8668
