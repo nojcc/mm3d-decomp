@@ -26,9 +26,13 @@ pairing, each column of the CSV:
   file       the MM3D function loads a location string naming a source file (Grezzo's
              z_xxx.cpp) whose stem the counterpart's file shares
 
+  blocked    "compiler" when the MM3D function copies a float through a core register
+             (tools/float_copies.py): armcc 5.04 b82 never does that, so the function cannot match
+             (docs/compiler.md, "Pure float copies"); empty otherwise
+
 A counterpart counts as found when the name agrees, or the ratio is at least FOUND_RATIO, or
 it is at least WEAK_RATIO with two more agreeing calls, constants or the file. The list is
-ranked: found first, exact before the rest, then the 256 B to 1 KB band (God Hand's best bytes per attempt), then 1 KB
+ranked: blocked rows last, then found first, exact before the rest, then the 256 B to 1 KB band (God Hand's best bytes per attempt), then 1 KB
 to 4 KB, then 64 to 256 B, then the rest; by ratio within a band. Nothing from the game goes in
 the CSV: addresses, sizes, names and scores only.
 
@@ -59,6 +63,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import float_copies  # noqa: E402
 import near_match  # noqa: E402
 from elf import STT_FUNC, Elf  # noqa: E402
 
@@ -300,6 +305,7 @@ def cmd_rank(args):
     with open(cb, "rb") as f:
         code = f.read()
     funcs, files = game_side(code)
+    blocked = float_copies.core_copy_functions(code, [(a, g["size"]) for a, g in funcs.items()])
     index = collections.defaultdict(list)
     for a, g in funcs.items():
         g["sh"] = shingles(g["words"])
@@ -351,10 +357,27 @@ def cmd_rank(args):
                 evid.append("%d shared constants" % ev["consts"])
             if ev["file"]:
                 evid.append("location string names %s" % stem(rel))
-            rows.append((not found, not exact, b, -sc, a, g, label, project, rel, name, size, "; ".join(evid), found))
+            rows.append(
+                (
+                    a in blocked,
+                    not found,
+                    not exact,
+                    b,
+                    -sc,
+                    a,
+                    g,
+                    label,
+                    project,
+                    rel,
+                    name,
+                    size,
+                    "; ".join(evid),
+                    found,
+                )
+            )
         elif g["name"] or a in files:
-            rows.append((True, True, b, 0, a, g, label, "", "", "", 0, "", False))
-    rows.sort(key=lambda r: r[:5])
+            rows.append((a in blocked, True, True, b, 0, a, g, label, "", "", "", 0, "", False))
+    rows.sort(key=lambda r: r[:6])
     with open(CSV_OUT, "w") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(
@@ -370,16 +393,41 @@ def cmd_rank(args):
                 "counterpart",
                 "counterpart_size",
                 "evidence",
+                "blocked",
             ]
         )
         for i, r in enumerate(rows, 1):
-            _nf, _ne, _b, _s, a, g, label, project, rel, name, size, evid, found = r
+            blk, _nf, _ne, _b, _s, a, g, label, project, rel, name, size, evid, found = r
             w.writerow(
-                [i, "%08x" % a, g["size"], label, g["name"] or "", int(found), project, rel, name, size or "", evid]
+                [
+                    i,
+                    "%08x" % a,
+                    g["size"],
+                    label,
+                    g["name"] or "",
+                    int(found),
+                    project,
+                    rel,
+                    name,
+                    size or "",
+                    evid,
+                    "compiler" if blk else "",
+                ]
             )
     nfound = sum(1 for r in rows if r[-1])
-    nexact = sum(1 for r in rows if not r[1])
-    by_band = collections.Counter(r[6] for r in rows if r[-1])
+    nexact = sum(1 for r in rows if not r[2])
+    by_band = collections.Counter(r[7] for r in rows if r[-1])
+    nblk = [r for r in rows if r[0]]
+    print(
+        "candidates: %d rows blocked by the compiler (a float copied through a core register), %d bytes; "
+        "%d of them with a found counterpart, %d bytes"
+        % (
+            len(nblk),
+            sum(r[6]["size"] for r in nblk),
+            sum(1 for r in nblk if r[-1]),
+            sum(r[6]["size"] for r in nblk if r[-1]),
+        )
+    )
     print("candidates: %d compiled functions compared with %d unmatched game functions" % (ncomp, len(funcs)))
     print(
         "candidates: %d counterparts found, %d exact (%s), %d rows in %s"

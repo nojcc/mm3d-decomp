@@ -140,7 +140,9 @@ of 497 on the placed C would replace b82.
 
 **What it means for matching.** Plain C with b82 never gives these copies, so a function with a pure float
 copy cannot match. `float_copy.py --sites` counts them in the game: 1,893 copies of a float field through
-a core register outside the placed C, and 0 inside it. Such functions stay near misses. No unions,
+a core register outside the placed C, and 0 inside it. They sit in 525 functions. 23 of the 160 source files
+with a placed function also have one of those functions. That is a lower bound: only 142 of the 525 have a
+known file, from a counterpart or a location string. Such functions stay near misses. No unions,
 integer-typed fields, `memcpy` or other workarounds stand in for them.
 
 ```bash
