@@ -13,4 +13,9 @@ s32 Actor_TrackNone(Vec3s* headRot, Vec3s* torsoRot) {
     Math_SmoothStepToS(&torsoRot->x, 0, 6, 0x1838, 0x64);
     return true;
 }
+
+void Actor_ContinueText(PlayState* play, Actor* actor, u16 textId) {
+    Message_ContinueTextbox(play, textId);
+    actor->textId = textId;
+}
 }

@@ -143,6 +143,7 @@ s32 Camera_ChangeStatus(Camera* camera, s16 status);                            
 s16 Camera_ChangeSettingFlags(Camera* camera, s16 setting, s16 flags);                 // 0x1DBA18
 void Magic_Reset(struct PlayState* play);                                              // 0x1EAAC8
 s32 Actor_TextboxIsClosing(struct Actor* actor, struct PlayState* play);               // 0x41A454
+void Message_ContinueTextbox(struct PlayState* play, u16 textId);                      // 0x1CEC1C
 void Message_StartTextbox(struct PlayState* play, u16 textId, struct Actor* actor);    // 0x21B8EC
 void EffectSs_Spawn(struct PlayState* play, s32 type, s32 priority, void* initParams); // 0x22166C
 s16 Math_Atan2S_XY(f32 x, f32 y);                                            // 0x1BEEE0, runs on into Math_Atan2S
