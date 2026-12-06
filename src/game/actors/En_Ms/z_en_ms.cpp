@@ -17,4 +17,15 @@ void EnMs_TalkAfterPurchase(EnMs* self, PlayState* play) {
                                 PLAYER_IA_MINUS1);
     }
 }
+
+void EnMs_Sell(EnMs* self, PlayState* play) {
+    if (Actor_HasParent(&self->actor, play)) {
+        self->actor.textId = 0;
+        Actor_OfferTalkExchange(&self->actor, play, self->actor.xzDistToPlayer, self->actor.playerHeightRel,
+                                PLAYER_IA_NONE);
+        self->actionFunc = EnMs_TalkAfterPurchase;
+    } else {
+        Actor_OfferGetItem(&self->actor, play, GI_MAGIC_BEANS, self->actor.xzDistToPlayer, self->actor.playerHeightRel);
+    }
+}
 }
