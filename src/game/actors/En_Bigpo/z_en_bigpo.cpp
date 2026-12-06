@@ -7,7 +7,7 @@
 
 extern "C" {
 
-void EnBigpo_ScoopSoulFadingAway(EnBigpo* self, PlayState* play) {
+void FUN_00380010(EnBigpo* self, PlayState* play) {
     EnBigpo_AdjustPoAlpha(self, -13);
     if (self->mainColor.a == 0) { // fully invisible
         Actor_Kill(&self->actor);

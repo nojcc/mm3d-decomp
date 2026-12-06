@@ -6,7 +6,7 @@
 
 extern "C" {
 
-void EnDemoheishi_Talk(EnDemoheishi* self, PlayState* play) {
+void FUN_005681b4(EnDemoheishi* self, PlayState* play) {
     if ((Message_GetState(&play->msgCtx) == TEXT_STATE_EVENT) && Message_ShouldAdvance(play)) {
         Message_CloseTextbox(play);
         EnDemoheishi_SetupIdle(self);

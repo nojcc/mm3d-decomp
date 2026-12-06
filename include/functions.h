@@ -41,7 +41,7 @@ void Actor_SetFocus(struct Actor* actor, f32 height); // 0x3C3C4C
 void ActorShape_Init(ActorShape* shape, f32 yOffset, ActorShadowFunc shadowDraw, f32 shadowScale);
 void ActorShadow_Draw(struct Actor* actor, struct Lights* lights, struct PlayState* play, s32 arg3, Color_RGBA8* color);
 void ActorShadow_DrawCircle(struct Actor* actor, struct Lights* lights, struct PlayState* play); // 0x203890
-void ActorShadow_DrawWhiteCircle(struct Actor* actor, struct Lights* lights, struct PlayState* play);
+void FUN_004c6fe4(struct Actor* actor, struct Lights* lights, struct PlayState* play);
 void ActorShadow_DrawHorse(struct Actor* actor, struct Lights* lights, struct PlayState* play);
 void Actor_ProcessInitChain(struct Actor* actor, InitChainEntry* chain);
 

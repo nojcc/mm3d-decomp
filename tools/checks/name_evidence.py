@@ -10,7 +10,8 @@ functions of that shape. An ambiguous name needs one of:
   1. data-table   its address is a slot of a data table a C file of this unit places (its bytes are checked, so
                   the table is itself named with evidence), or in the literal pool of a placed function of the unit
   2. caller       a placed C function calls it (the image's md5 checks the call, and the caller's C names it)
-  3. callees      it calls a named function with at most 20 callers that the counterpart also calls
+  3. callees      it calls a function with at most 20 callers that the counterpart also calls, and that function is
+                  placed and its own name trusted (a name in symbols/functions.csv alone is an unchecked claim)
   4. assert       it loads a location string naming its file (config/us/source_attribution.csv)
 
 An address neighbour that is a match from the same file is not enough alone (27% of candidates next to a match
@@ -178,10 +179,7 @@ def main():
         shared = sorted(
             names[t]
             for t in calls[a]
-            if t in names
-            and (t not in placed or t in trusted)
-            and len(callers[t]) <= SPECIFIC_CALLERS
-            and names[t] in refs.get(name, ())
+            if t in names and t in trusted and len(callers[t]) <= SPECIFIC_CALLERS and names[t] in refs.get(name, ())
         )
         if shared:
             ev.append("callees: " + ", ".join(shared))

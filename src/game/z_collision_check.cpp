@@ -132,7 +132,7 @@ void CollisionCheck_SetJntSphHitFX(PlayState* play, CollisionCheckContext* colCh
     }
 }
 
-void CollisionCheck_SetCylHitFX(PlayState* play, CollisionCheckContext* colChkCtx, Collider* col) {
+void FUN_005089d8(PlayState* play, CollisionCheckContext* colChkCtx, Collider* col) {
     ColliderCylinder* cyl = (ColliderCylinder*)col;
 
     if ((cyl->elem.acElemFlags & ACELEM_DRAW_HITMARK) && (cyl->elem.acHitElem != NULL) &&
@@ -145,7 +145,7 @@ void CollisionCheck_SetCylHitFX(PlayState* play, CollisionCheckContext* colChkCt
     }
 }
 
-void CollisionCheck_SetQuadHitFX(PlayState* play, CollisionCheckContext* colChkCtx, Collider* col) {
+void FUN_00508a4c(PlayState* play, CollisionCheckContext* colChkCtx, Collider* col) {
     ColliderQuad* quad = (ColliderQuad*)col;
 
     if ((quad->elem.acElemFlags & ACELEM_DRAW_HITMARK) && (quad->elem.acHitElem != NULL) &&
@@ -158,7 +158,7 @@ void CollisionCheck_SetQuadHitFX(PlayState* play, CollisionCheckContext* colChkC
     }
 }
 
-void CollisionCheck_SetSphereHitFX(PlayState* play, CollisionCheckContext* colChkCtx, Collider* col) {
+void FUN_00503c6c(PlayState* play, CollisionCheckContext* colChkCtx, Collider* col) {
     ColliderSphere* sph = (ColliderSphere*)col;
 
     if ((sph->elem.acElemFlags & ACELEM_DRAW_HITMARK) && (sph->elem.acHitElem != NULL) &&
@@ -191,8 +191,7 @@ void CollisionCheck_OC_CylVsCyl(PlayState* play, CollisionCheckContext* colChkCt
     }
 }
 
-void CollisionCheck_OC_JntSphVsCyl(PlayState* play, CollisionCheckContext* colChkCtx, Collider* leftCol,
-                                   Collider* rightCol) {
+void FUN_00504b30(PlayState* play, CollisionCheckContext* colChkCtx, Collider* leftCol, Collider* rightCol) {
     ColliderJntSph* leftJntSph = (ColliderJntSph*)leftCol;
     ColliderCylinder* rightCyl = (ColliderCylinder*)rightCol;
     ColliderJntSphElement* leftJntSphElem;
@@ -218,9 +217,8 @@ void CollisionCheck_OC_JntSphVsCyl(PlayState* play, CollisionCheckContext* colCh
     }
 }
 
-void CollisionCheck_OC_CylVsJntSph(PlayState* play, CollisionCheckContext* colChkCtx, Collider* leftCol,
-                                   Collider* rightCol) {
-    CollisionCheck_OC_JntSphVsCyl(play, colChkCtx, rightCol, leftCol);
+void FUN_00504c0c(PlayState* play, CollisionCheckContext* colChkCtx, Collider* leftCol, Collider* rightCol) {
+    FUN_00504b30(play, colChkCtx, rightCol, leftCol);
 }
 
 void CollisionCheck_OC_CylVsSphere(PlayState* play, CollisionCheckContext* colChkCtx, Collider* leftCol,
@@ -443,7 +441,7 @@ s32 Collider_SetSphere(PlayState* play, ColliderSphere* dest, Actor* actor, Coll
 }
 #endif
 
-s32 CollisionCheck_SetOC(PlayState* play, CollisionCheckContext* colChkCtx, Collider* col) {
+s32 FUN_002130a4(PlayState* play, CollisionCheckContext* colChkCtx, Collider* col) {
     s32 index;
 
     if (FrameAdvance_IsEnabled(play)) {
