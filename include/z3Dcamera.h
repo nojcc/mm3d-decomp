@@ -21,7 +21,8 @@ typedef struct Camera {
     /* 0x080 */ char unk_080[0x20];
     /* 0x0A0 */ struct PlayState* play;
     /* 0x0A4 */ struct Actor* focalActor; // what the camera follows, most often the player
-    /* 0x0A8 */ char unk_0A8[0x70];
+    /* 0x0A8 */ PosRot focalActorPosRot;
+    /* 0x0BC */ char unk_0BC[0x5C];
     /* 0x118 */ float focalActorFloorHeight;
     /* 0x11C */ char unk_11C[0x3A];
     /* 0x156 */ int16_t setting; // an index of sCameraSettings
@@ -57,7 +58,12 @@ typedef struct {
 } CameraSetting; // size = 0xC
 
 // Camera.stateFlags bits, the N64 game's names.
+#define CAM_STATE_CHECK_WATER (1 << 1)
+#define CAM_STATE_2 (1 << 2)
+#define CAM_STATE_3 (1 << 3)
+#define CAM_STATE_4 (1 << 4)
 #define CAM_STATE_DISABLE_MODE_CHANGE (1 << 5)
+#define CAM_STATE_10 (1 << 10) // the bg surface does not change the setting
 
 extern CameraSetting sCameraSettings[]; // 0x00667894
 

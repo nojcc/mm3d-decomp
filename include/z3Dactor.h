@@ -12,11 +12,6 @@ struct Lights;
 struct PlayState;
 typedef void (*ActorShadowFunc)(struct Actor*, struct Lights*, struct PlayState*);
 
-typedef struct PosRot {
-    /* 0x00 */ Vec3f pos;
-    /* 0x0C */ Vec3s rot;
-} PosRot; // size = 0x14
-
 // How an actor's model is placed (docs/actors.md); the N64 game's ActorShape. The layout from
 // +0x06 is from zeldaret/oot3d (CC0-1.0), commit 3a4fc4f9f997, include/z3Dactor.hpp; ActorShape_Init
 // compiles to the same bytes in both games.

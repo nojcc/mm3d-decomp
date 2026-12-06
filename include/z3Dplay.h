@@ -109,6 +109,7 @@ typedef struct PlayState {
 
 // From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64play.h.
 #define GET_PLAYER(play) ((Player*)(play)->actorCtx.actorLists[ACTORCAT_PLAYER].head)
+#define GET_ACTIVE_CAM(play) ((play)->cameraPtrs[(play)->activeCamId])
 
 // Play_Main's call of Play_Draw (docs/frame.md), from the function's start.
 #define PLAY_MAIN_DRAW_CALL 0x160

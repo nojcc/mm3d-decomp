@@ -1,10 +1,72 @@
 /* armcc 5.04 b82 matched TU. */
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/code/z_camera.c.
- * Function bodies unchanged but for Camera_AddQuake's y, an s32 in MM3D (it is narrowed at the call). */
+ * Function bodies unchanged but for Camera_AddQuake's y, an s32 in MM3D (it is narrowed at the call), and
+ * Camera_ScaledStepToCeilF, which in MM3D first limits stepScale to 1.0f. Camera_fabsf and Camera_SetStateFlag are
+ * static: MM3D inlines them and has no copy of its own. */
 #include "global.h"
 
 extern "C" {
+
+#define RELOAD_PARAMS(camera) ((camera->animState == 0) || (camera->animState == 10) || (camera->animState == 20))
+
+static f32 Camera_fabsf(f32 f) {
+    return ABS(f);
+}
+
+static s16 Camera_SetStateFlag(Camera* camera, s16 flags) {
+    camera->stateFlags |= flags;
+    return camera->stateFlags;
+}
+
+s32 func_800CB950(Camera* camera) {
+    if (camera->focalActor == &GET_PLAYER(camera->play)->actor) {
+        return ((Camera_fabsf(camera->focalActorPosRot.pos.y - camera->focalActorFloorHeight)) < 11.0f) ||
+               (camera->focalActor->gravity > -0.1f) ||
+               (((Player*)camera->focalActor)->stateFlags1 & PLAYER_STATE1_200000);
+    } else {
+        return true;
+    }
+}
+
+f32 Camera_ScaledStepToCeilF(f32 target, f32 cur, f32 stepScale, f32 minDiff) {
+    f32 diff = target - cur;
+    f32 step;
+
+    if (stepScale > 1.0f) {
+        stepScale = 1.0f;
+    }
+    step = diff * stepScale;
+    return (Camera_fabsf(diff) >= minDiff) ? cur + step : target;
+}
+
+f32 Camera_CalcSlopeYAdj(Vec3f* floorNorm, s16 playerYRot, s16 eyeAtYaw, f32 adjAmt) {
+    f32 tmp;
+    VecGeo floorNormGeo;
+
+    floorNormGeo = OLib_Vec3fToVecGeo(floorNorm);
+    tmp = Math_CosS(floorNormGeo.pitch) * Math_CosS(playerYRot - floorNormGeo.yaw);
+    return (Camera_fabsf(tmp) * adjAmt) * Math_CosS(playerYRot - eyeAtYaw);
+}
+
+void func_800E0348(Camera* camera) {
+    if (!RELOAD_PARAMS(camera)) {
+        camera->animState = 999;
+        Camera_SetStateFlag(camera, CAM_STATE_10 | CAM_STATE_4 | CAM_STATE_2 | CAM_STATE_CHECK_WATER);
+    } else {
+        camera->animState = 666;
+    }
+}
+
+s16 Camera_SetFinishedFlag(Camera* camera) {
+    Camera_SetStateFlag(camera, CAM_STATE_3);
+    if ((camera->camId == CAM_ID_MAIN) && (camera->play->activeCamId != CAM_ID_MAIN)) {
+        Camera_SetStateFlag(GET_ACTIVE_CAM(camera->play), CAM_STATE_3);
+        return camera->play->activeCamId;
+    } else {
+        return camera->camId;
+    }
+}
 
 s16 Camera_ScaledStepToCeilS(s16 target, s16 cur, f32 stepScale, s16 minDiff) {
     s16 diff = target - cur;
