@@ -294,4 +294,9 @@ s16 Actor_TestFloorInDirection(Actor* actor, PlayState* play, f32 distance, s16 
 
     return ret;
 }
+
+void Actor_SetSpeeds(Actor* actor, f32 speed) {
+    actor->speed = Math_CosS(actor->world.rot.x) * speed;
+    actor->velocity.y = -Math_SinS(actor->world.rot.x) * speed;
+}
 }

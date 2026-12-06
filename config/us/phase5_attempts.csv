@@ -222,3 +222,4 @@ day,address,name,outcome,words_off,reason
 3,002d2138,func_809613C4,blocked,,"compiles exact in the whole file; without the rest armcc inlines ObjMure2_SetupWaitForPlayerInRange into ObjMure2_WaitForPlayerOutOfRange, which the game tail-calls, so it waits for the file's statics like the others"
 3,0030e62c,DoorAna_GrabLink,match,,"near miss re-run: sine and cosine take s16 at the call (include/functions.h), from Obj_Mure2's spawn positions"
 3,00511dec,func_80977F28,match,,"near miss re-run: sine and cosine take s16 at the call (include/functions.h), from Obj_Mure2's spawn positions"
+3,004f853c,Actor_SetSpeeds,match,,near miss re-run: sine and cosine take s16 at the call (include/functions.h)
