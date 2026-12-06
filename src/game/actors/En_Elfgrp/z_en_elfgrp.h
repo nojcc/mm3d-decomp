@@ -23,6 +23,8 @@ typedef struct EnElfgrp {
     /* 0x200 */ EnElfgrpActionFunc actionFunc;
 } EnElfgrp;
 
+void func_80A3A0F4(EnElfgrp* self, PlayState* play); // 0x340124
+
 #ifdef __cplusplus
 }
 #endif
