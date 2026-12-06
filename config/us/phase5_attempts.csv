@@ -71,3 +71,4 @@ address,name,outcome,reason
 00296a54,Cutscene_ActorTranslateAndYaw,near_miss,inlined Cutscene_ActorTranslate: three vstr instead of vstmia and register order; 4 bytes long
 003f1b20,Cutscene_ActorTranslate,near_miss,register order s16-s18 swapped; original stores z with vstr and x/y with vstmia
 004d42ec,Actor_OnScreen,near_miss,with x/y products in locals only the frame differs (sub sp 20 vs 16; 2 words); mm's form is 8 bytes long
+001376f0,func_801382C4,skipped,two copies call different unnamed callees (0x13ed6c, 0x13eeac); which is Skin_DrawImpl is not established
