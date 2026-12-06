@@ -3,7 +3,8 @@
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/code/z_bgcheck.c.
  * Function bodies unchanged, except that CollisionPoly_GetVertices names the vertex words by index
  * (include/z3Dbgcheck.h has no union). BgCheck_Vec3sToVec3f is static here: MM3D inlines it into
- * CollisionPoly_GetVertices and has no copy of its own. */
+ * CollisionPoly_GetVertices and has no copy of its own. BgCheck_PosInStaticBoundingBox writes its minimum tests
+ * as `bound > pos` (mm: `pos < bound`), the order MM3D compares them in. */
 #include "global.h"
 
 extern "C" {
@@ -189,5 +190,17 @@ u32 SurfaceType_GetConveyorDirection(CollisionContext* colCtx, CollisionPoly* po
         data += 0x20;
     }
     return data & 0x3F;
+}
+
+s32 BgCheck_PosInStaticBoundingBox(CollisionContext* colCtx, Vec3f* pos) {
+    if (((colCtx->minBounds.x - BGCHECK_SUBDIV_OVERLAP) > pos->x) ||
+        ((colCtx->maxBounds.x + BGCHECK_SUBDIV_OVERLAP) < pos->x) ||
+        ((colCtx->minBounds.y - BGCHECK_SUBDIV_OVERLAP) > pos->y) ||
+        ((colCtx->maxBounds.y + BGCHECK_SUBDIV_OVERLAP) < pos->y) ||
+        ((colCtx->minBounds.z - BGCHECK_SUBDIV_OVERLAP) > pos->z) ||
+        ((colCtx->maxBounds.z + BGCHECK_SUBDIV_OVERLAP) < pos->z)) {
+        return false;
+    }
+    return true;
 }
 }
