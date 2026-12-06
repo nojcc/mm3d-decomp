@@ -195,4 +195,19 @@ typedef struct {
     /* 0x16 */ s16 bodyPart;
 } EffectSsEnFireInitParams; // size = 0x18
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+// The spawners (z_effect_soft_sprite_old_init.cpp), as far as other files call them.
+void EffectSsGSplash_Spawn(struct PlayState* play, Vec3f* pos, Color_RGBA8* primColor, Color_RGBA8* envColor, s16 type,
+                           s16 scale);                                                               // 0x1DE0EC
+void EffectSsGRipple_Spawn(struct PlayState* play, Vec3f* pos, s16 radius, s16 radiusMax, s16 life); // 0x1F4CB4
+void EffectSsEnIce_Spawn(struct PlayState* play, Vec3f* pos, f32 scale, Vec3f* velocity, Vec3f* accel,
+                         Color_RGBA8* primColor, Color_RGBA8* envColor, s32 life); // 0x49A5B4
+
+#ifdef __cplusplus
+}
+#endif
+
 #endif
