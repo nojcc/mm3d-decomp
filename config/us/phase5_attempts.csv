@@ -233,3 +233,5 @@ day,address,name,outcome,words_off,reason
 3,003fc66c,EnHitTag_Destroy,match,,data units: sCylinderInit at 0x678F9C
 3,0045a250,EnHitTag_Update,match,,data units: sCylinderInit at 0x678F9C
 3,0058bf84,EnHitTag_WaitForHit,near_miss,6,"MM3D drops five blue rupees when params & 0xF is 5 (written as an if); the game copies the position with ldr/str pairs where mm's x, y, z copy gives vldr/vstr, a struct copy ldm/stm"
+3,004e3068,EnInvisibleRuppe_Init,match,,data units: sCylinderInit at 0x67A540; switchFlag >= 0 (mm > SWITCH_FLAG_NONE)
+3,004e30f0,EnInvisibleRuppe_Destroy,match,,data units: same file
