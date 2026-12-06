@@ -56,6 +56,11 @@ typedef struct StaticLookup {
 #define BG_ACTOR_MAX 50
 #define BGCHECK_SCENE BG_ACTOR_MAX
 #define BGACTOR_IN_USE (1 << 0) // DynaCollisionContext.bgActorFlags: the slot holds an actor
+// From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64bgcheck.h.
+#define BGACTOR_COLLISION_DISABLED (1 << 2)         // The collision of the bgActor is disabled
+#define BGACTOR_CEILING_COLLISION_DISABLED (1 << 3) // The ceiling collision of the bgActor is ignored
+#define BGACTOR_FLOOR_COLLISION_DISABLED (1 << 5)   // The floor collision of the bgActor is ignored
+#define DYNAPOLY_INVALIDATE_LOOKUP (1 << 0)         // DynaCollisionContext.bitFlag
 
 // A water box of the scene's collision; the N64 game's layout as far as it is known (EnTest5_Init reads it).
 typedef struct WaterBox {
@@ -72,7 +77,8 @@ typedef struct BgActor {
 } BgActor; // size = 0x6C
 
 typedef struct DynaCollisionContext {
-    /* 0x0000 */ char unk_0000[0x4];
+    /* 0x0000 */ u8 bitFlag; // DYNAPOLY_*
+    /* 0x0001 */ char unk_0001[0x3];
     /* 0x0004 */ BgActor bgActors[BG_ACTOR_MAX];
     /* 0x151C */ u16 bgActorFlags[BG_ACTOR_MAX]; // BGACTOR_*
     /* 0x1580 */ char unk_1580[0x2C];
