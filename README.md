@@ -157,8 +157,8 @@ push to `main`), so they always agree with it and with each other. The site also
 report's history and lists every function with its status.
 
 On every push to `main`, [`progress.yml`](./.github/workflows/progress.yml) also uploads the report
-as the `us_report` artifact, the form decomp.dev reads. The project is not listed on
-[decomp.fun](https://decomp.fun) yet: listing asks for 5% of the code.
+as the `us_report` artifact, the form [decomp.fun](https://decomp.fun) reads. The project is not
+listed there yet: listing asks for 5% of the code.
 
 CI re-derives the figures from the committed source tree and fails if the
 committed report disagrees ([`docs/STYLE.md`](./docs/STYLE.md) covers naming).

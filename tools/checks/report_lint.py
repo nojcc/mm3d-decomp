@@ -3,7 +3,7 @@
 
 Adapted from God Hand's scripts/checks/report_lint.py. objdiff-cli writes the report
 from the contributor's own code.bin, so CI cannot regenerate it. The committed report
-is what decomp.dev reads and what the badges show, so a hand-edited headline (more
+is what decomp.fun reads and what the badge shows, so a hand-edited headline (more
 matched bytes or functions than the detail supports) would otherwise go unnoticed.
 
 This re-derives the headline measures from the per-unit and per-function detail in
