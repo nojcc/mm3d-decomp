@@ -97,7 +97,9 @@ typedef struct Actor {
     /* 0x004 */ uint32_t flags;
     /* 0x008 */ PosRot home;
     /* 0x01C */ int16_t params; // what the spawner asks of this actor; each actor reads it its own way
-    /* 0x01E */ char unk_01E[0x6];
+    /* 0x01E */ char unk_01E[0x1];
+    /* 0x01F */ u8 attentionRangeType; // ATTENTION_RANGE_*
+    /* 0x020 */ char unk_020[0x4];
     /* 0x024 */ PosRot world;
     /* 0x038 */ s8 csId; // CutsceneEntry index, or CS_ID_NONE (SubS_FillCutscenesList)
     /* 0x039 */ char unk_039[0x3];
@@ -237,6 +239,21 @@ typedef struct DynaPolyActor {
 
 #define ACTORCAT_PLAYER 2
 #define ACTORCAT_PROP 6
+
+// Actor.attentionRangeType: how far away the actor can be targeted or talked to; from zeldaret/mm (CC0-1.0),
+// commit c632c7afa7c1, include/z64actor.h.
+typedef enum AttentionRangeType {
+    /* 0 */ ATTENTION_RANGE_0,
+    /* 1 */ ATTENTION_RANGE_1,
+    /* 2 */ ATTENTION_RANGE_2,
+    /* 3 */ ATTENTION_RANGE_3,
+    /* 4 */ ATTENTION_RANGE_4,
+    /* 5 */ ATTENTION_RANGE_5,
+    /* 6 */ ATTENTION_RANGE_6,
+    /* 7 */ ATTENTION_RANGE_7,
+    /* 8 */ ATTENTION_RANGE_8,
+    /* 9 */ ATTENTION_RANGE_9
+} AttentionRangeType;
 #define ACTORCAT_COUNT 12
 
 // A CMAB material animation's file (docs/frame.md "Material animations"): the animation's block at

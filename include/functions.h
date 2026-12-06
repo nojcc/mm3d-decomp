@@ -99,6 +99,13 @@ void* Lib_MemSet(void* buffer, s32 value, size_t size);
 s16 Math_SmoothStepToS(s16* pValue, s16 target, s16 scale, s16 step, s16 minStep); // 0x2303C0
 VecGeo OLib_Vec3fToVecGeo(Vec3f* vec);
 s16 CutsceneManager_GetAdditionalCsId(s16 csId); // 0x43ECA8
+s16 CutsceneManager_GetCurrentCsId(void);        // 0x1F3B68
+s16 CutsceneManager_Stop(s16 csId);              // 0x20E804
+// MM3D's Queue and IsNext take a second argument the N64 game's don't: the actors pass 1 to Queue and 0 to IsNext.
+void CutsceneManager_Queue(s16 csId, s32 arg1);                       // 0x20EBE8
+s16 CutsceneManager_IsNext(s16 csId, s32 arg1);                       // 0x21E8EC
+s16 CutsceneManager_Start(s16 csId, struct Actor* actor);             // 0x203150
+s16 CutsceneManager_StartWithPlayerCs(s16 csId, struct Actor* actor); // 0x15E880
 f32 Math3D_Dist1DSq(f32 a, f32 b);
 f32 Math3D_Vec3fMagnitudeSq(Vec3f* vec);
 f32 BgCheck_RaycastFloorImpl(struct PlayState* play, CollisionContext* colCtx, u16 xpFlags, CollisionPoly** outPoly,

@@ -124,7 +124,8 @@ extern CutsceneCamera sCutsceneCameraInfo; // 0x0078A8A4
 // From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64cutscene.h: an actor's or a scene's
 // cutscene, an index into the scene's CutsceneEntry list.
 typedef enum CutsceneId {
-    /* -1 */ CS_ID_NONE = -1
+    /* -1 */ CS_ID_NONE = -1,
+    /* 0x7C */ CS_ID_GLOBAL_TALK = 0x7C
 } CutsceneId;
 
 // The cutscenes the player's own actions start (PlayState.playerCsIds); from zeldaret/mm (CC0-1.0), commit
