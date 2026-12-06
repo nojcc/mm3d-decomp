@@ -1,9 +1,9 @@
 /* armcc 5.04 b82 matched TU. */
-/* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
- * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/code/z_play.c.
- * Function bodies unchanged but for `this`, which is `self` in C++ as in zeldaret/oot3d; MM3D's
- * SCREEN_WIDTH and SCREEN_HEIGHT are its own (include/z3Dgfx.h); Play_SetCameraFov's empty `if (1) {}`
- * is left out; Play_CreateSubCamera's NUM_CAMS is CAMERA_COUNT here (include/z3Dcamera.h). */
+/* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0), commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69,
+ * src/code/z_play.c. Function bodies unchanged but for `this`, which is `self` in C++ as in zeldaret/oot3d; MM3D's
+ * SCREEN_WIDTH and SCREEN_HEIGHT are its own (include/z3Dgfx.h); Play_SetCameraFov's empty `if (1) {}` is left out;
+ * Play_CreateSubCamera's NUM_CAMS is CAMERA_COUNT here (include/z3Dcamera.h). sPlayerCsIdToCsCamId is placed at its
+ * address (symbols/data.csv). */
 #include "global.h"
 
 extern "C" {
@@ -98,5 +98,51 @@ void Play_FillScreen(PlayState* self, s16 fillScreenOn, u8 red, u8 green, u8 blu
     R_PLAY_FILL_SCREEN_G = green;
     R_PLAY_FILL_SCREEN_B = blue;
     R_PLAY_FILL_SCREEN_ALPHA = alpha;
+}
+
+// A mapping from playerCsIds to sGlobalCamDataSettings indices.
+s16 sPlayerCsIdToCsCamId[] = {
+    CS_CAM_ID_GLOBAL_ITEM_OCARINA,        // PLAYER_CS_ID_ITEM_OCARINA
+    CS_CAM_ID_GLOBAL_ITEM_GET,            // PLAYER_CS_ID_ITEM_GET
+    CS_CAM_ID_GLOBAL_ITEM_BOTTLE,         // PLAYER_CS_ID_ITEM_BOTTLE
+    CS_CAM_ID_GLOBAL_ITEM_SHOW,           // PLAYER_CS_ID_ITEM_SHOW
+    CS_CAM_ID_GLOBAL_WARP_PAD_MOON,       // PLAYER_CS_ID_WARP_PAD_MOON
+    CS_CAM_ID_GLOBAL_MASK_TRANSFORMATION, // PLAYER_CS_ID_MASK_TRANSFORMATION
+    CS_CAM_ID_GLOBAL_DEATH,               // PLAYER_CS_ID_DEATH
+    CS_CAM_ID_GLOBAL_REVIVE,              // PLAYER_CS_ID_REVIVE
+    CS_CAM_ID_GLOBAL_SONG_WARP,           // PLAYER_CS_ID_SONG_WARP
+    CS_CAM_ID_GLOBAL_WARP_PAD_ENTRANCE,   // PLAYER_CS_ID_WARP_PAD_ENTRANCE
+};
+
+// Used by Player
+/**
+ * Extract the common cutscene ids used by Player from the scene and set the cutscene ids in self->playerCsIds.
+ * If a playerCsId is not present in the scene, then that particular id is set to CS_ID_NONE.
+ * Otherwise, if there is an CutsceneEntry where csCamId matches the appropriate element of sPlayerCsIdToCsCamId,
+ * set the corresponding playerActorCsId (and possibly change its priority for the zeroth one).
+ */
+void Play_AssignPlayerCsIdsFromScene(PlayState* self, s32 spawnCsId) {
+    s32 i;
+    s16* curPlayerCsId = self->playerCsIds;
+    s16* csCamId = sPlayerCsIdToCsCamId;
+
+    for (i = 0; i < ARRAY_COUNT(self->playerCsIds); i++, curPlayerCsId++, csCamId++) {
+        CutsceneEntry* csEntry;
+        s32 curCsId;
+
+        *curPlayerCsId = CS_ID_NONE;
+
+        for (curCsId = spawnCsId; curCsId != CS_ID_NONE; curCsId = csEntry->additionalCsId) {
+            csEntry = CutsceneManager_GetCutsceneEntry(curCsId);
+
+            if (csEntry->csCamId == *csCamId) {
+                if ((csEntry->csCamId == CS_CAM_ID_GLOBAL_ITEM_OCARINA) && (csEntry->priority == 700)) {
+                    csEntry->priority = 550;
+                }
+                *curPlayerCsId = curCsId;
+                break;
+            }
+        }
+    }
 }
 }
