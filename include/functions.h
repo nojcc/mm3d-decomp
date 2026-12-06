@@ -209,6 +209,7 @@ s32 Math_ScaledStepToS(s16* pValue, s16 target, s16 step);                      
 s32 Player_IsFacingActor(struct Actor* actor, s16 maxAngleDiff, struct PlayState* play);             // 0x5085D4
 s32 Player_SetCsActionWithHaltedActors(struct PlayState* play, struct Actor* csActor, u8 csAction);  // 0x20420C
 s32 Player_SetCsAction(struct PlayState* play, struct Actor* csActor, u8 csAction);                  // 0x46F51C
+f32 Actor_WorldDistXYZToActor(struct Actor* actorA, struct Actor* actorB);                           // 0x4E0BB0
 void* Actor_FindSharedMemoryEntry(struct PlayState* play, s16 id);                                   // 0x44C7E0
 void func_800B8C20(struct Actor* actorA, struct Actor* actorB, struct PlayState* play);              // 0x3C3210
 void Actor_KillAllWithMissingObject(struct PlayState* play, struct ActorContext* actorCtx);          // 0x4E0AD4
