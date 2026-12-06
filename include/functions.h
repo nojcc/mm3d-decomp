@@ -164,6 +164,7 @@ s32 func_800A8150(s32 index);                                                   
 s32 Actor_HasParent(struct Actor* actor, struct PlayState* play);                                    // 0x389A78
 s32 SkelAnime_Update(SkelAnime* skelAnime);                                                          // 0x4E7918
 s32 Player_GetMask(struct PlayState* play);                                                          // 0x24B230
+s32 Inventory_HasEmptyBottle(void);                                                                  // 0x3335F4
 s32 Math_ScaledStepToS(s16* pValue, s16 target, s16 step);                                           // 0x22E13C
 s32 Player_IsFacingActor(struct Actor* actor, s16 maxAngleDiff, struct PlayState* play);             // 0x5085D4
 s32 Player_SetCsActionWithHaltedActors(struct PlayState* play, struct Actor* csActor, u8 csAction);  // 0x20420C
