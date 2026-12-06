@@ -75,7 +75,9 @@ typedef struct PlayState {
     /* 0x3C00 */ char unk_3C00[0x4420];
     /* 0x8020 */ MessageContext msgCtx;
     /* 0x864A */ uint16_t aButtonDoAction; // DO_ACTION_*: the A button's word (docs/hud.md)
-    /* 0x864C */ char unk_864C[0x26];
+    /* 0x864C */ char unk_864C[0x1C];
+    /* 0x8668 */ int16_t minigamePoints; // mm's interfaceCtx.minigamePoints (EffectSsExtra_Update)
+    /* 0x866A */ char unk_866A[0x8];
     /* 0x8672 */ int16_t aButtonAlpha; // PlayActionIcon_Update fades the A button toward it; not run
     /* 0x8674 */ char unk_8674[0x3BEC];
     /* 0xC260 */ int8_t roomNum; // the room in play
