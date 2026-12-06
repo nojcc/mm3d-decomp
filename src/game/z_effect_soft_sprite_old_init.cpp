@@ -3,9 +3,9 @@
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/code/z_effect_soft_sprite_old_init.c.
  * Function bodies unchanged (EffectSsEnFire_SpawnVec3f's sound id is MM3D's, include/z3Dsfx.h, and
  * EffectSsDtBubble_SpawnColorProfile sets customColor after scale, the order MM3D's stores come in); the parameter
- * structs and effect types are in include/z3Deffect.h. Not here yet: EffectSsBlast_SpawnWhiteCustomScale (0x451B10) and
- * EffectSsBlast_SpawnWhiteShockwave (0x23C450), whose colors are function-local static data, which the build does not
- * place yet. */
+ * structs and effect types are in include/z3Deffect.h. EffectSsBlast_Spawn is static here: MM3D inlines it into its
+ * callers and has no copy of its own. EffectSsBlast_SpawnShockwave is external, as in mm; MM3D has no copy of it
+ * either, because armlink removed it once every call was inlined (symbols/removed.csv). */
 #include "global.h"
 
 extern "C" {
@@ -70,6 +70,43 @@ void EffectSsGSplash_Spawn(PlayState* play, Vec3f* pos, Color_RGBA8* primColor, 
     }
 
     EffectSs_Spawn(play, EFFECT_SS_G_SPLASH, 128, &initParams);
+}
+
+void EffectSsBlast_Spawn(PlayState* play, Vec3f* pos, Vec3f* velocity, Vec3f* accel, Color_RGBA8* primColor,
+                         Color_RGBA8* envColor, s16 scale, s16 scaleStep, s16 scaleStepDecay, s16 life) {
+    EffectSsBlastInitParams initParams;
+
+    Math_Vec3f_Copy(&initParams.pos, pos);
+    Math_Vec3f_Copy(&initParams.velocity, velocity);
+    Math_Vec3f_Copy(&initParams.accel, accel);
+    Color_RGBA8_Copy(&initParams.primColor, primColor);
+    Color_RGBA8_Copy(&initParams.envColor, envColor);
+    initParams.scale = scale;
+    initParams.scaleStep = scaleStep;
+    initParams.scaleStepDecay = scaleStepDecay;
+    initParams.life = life;
+
+    EffectSs_Spawn(play, EFFECT_SS_BLAST, 128, &initParams);
+}
+
+void EffectSsBlast_SpawnWhiteCustomScale(PlayState* play, Vec3f* pos, Vec3f* velocity, Vec3f* accel, s16 scale,
+                                         s16 scaleStep, s16 life) {
+    static Color_RGBA8 sPrimColor = { 255, 255, 255, 255 };
+    static Color_RGBA8 sEnvColor = { 200, 200, 200, 0 };
+
+    EffectSsBlast_Spawn(play, pos, velocity, accel, &sPrimColor, &sEnvColor, scale, scaleStep, 35, life);
+}
+
+void EffectSsBlast_SpawnShockwave(PlayState* play, Vec3f* pos, Vec3f* velocity, Vec3f* accel, Color_RGBA8* primColor,
+                                  Color_RGBA8* envColor, s16 life) {
+    EffectSsBlast_Spawn(play, pos, velocity, accel, primColor, envColor, 100, 375, 35, life);
+}
+
+void EffectSsBlast_SpawnWhiteShockwave(PlayState* play, Vec3f* pos, Vec3f* velocity, Vec3f* accel) {
+    static Color_RGBA8 sPrimColor = { 255, 255, 255, 255 };
+    static Color_RGBA8 sEnvColor = { 200, 200, 200, 0 };
+
+    EffectSsBlast_SpawnShockwave(play, pos, velocity, accel, &sPrimColor, &sEnvColor, 10);
 }
 
 void EffectSsGFire_Spawn(PlayState* play, Vec3f* pos) {

@@ -7,7 +7,9 @@
  * From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/code/z_lib.c, bodies
  * unchanged: Math_Vec3f_Pitch and every function after it in this file, except IChain_Apply_u16,
- * which stores through s16 (MM3D sign-extends the value there and not in IChain_Apply_s16). */
+ * which stores through s16 (MM3D sign-extends the value there and not in IChain_Apply_s16).
+ * Lib_SegmentedToVirtual: mm returns SEGMENTED_TO_K0(ptr); MM3D has no segments and returns ptr. The game has no
+ * call to it: armlink inlined each one as a NOP, and the build does the same (symbols/removed.csv). */
 #include "global.h"
 
 extern "C" {
@@ -218,5 +220,9 @@ void* Lib_MemSet(void* buffer, s32 value, size_t size) {
     }
 
     return buffer;
+}
+
+void* Lib_SegmentedToVirtual(void* ptr) {
+    return ptr;
 }
 }

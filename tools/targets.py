@@ -54,6 +54,9 @@ class Targets:
             if addr not in self.name_at or name.startswith("_Z"):
                 self.name_at[addr] = name
         self.data_at = {addr: name for name, addr in data_names.items()}
+        # armlink's --inline: call address -> callee, where the image has the callee's one instruction in place of
+        # the call (compile.py's linker_inline); the target has the call, as armcc's object does
+        self.inlined_calls = {}
         self.entries = sorted(self.rows)
 
     def fname(self, addr):
@@ -108,6 +111,9 @@ class Targets:
                 out.append("\t.size %s, %d" % (name, csize))
             if a == branch_nop:
                 out.append("\tb %s" % self.fname(end))
+                continue
+            if a in self.inlined_calls:
+                out.append("\tbl %s" % self.inlined_calls[a])
                 continue
             if switch is not None and a == switch:
                 out.append('\t.set "__switch$$", .')

@@ -7,9 +7,17 @@
 #include "z3Dmath.h"
 
 struct Actor;
-struct Path;
 struct PlayState;
 struct ActorPathing;
+
+// A scene's path; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64path.h. SubS_CopyPointFromPathList
+// steps through a list of them 8 bytes at a time and reads points at +4.
+typedef struct Path {
+    /* 0x0 */ u8 count;
+    /* 0x1 */ u8 additionalPathIndex;
+    /* 0x2 */ s16 customValue;
+    /* 0x4 */ Vec3s* points;
+} Path; // size = 0x8
 
 // How an actor offers a talk exchange (SubS_SetOfferMode).
 typedef enum SubSOfferMode {

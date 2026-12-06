@@ -197,3 +197,18 @@ day,address,name,outcome,words_off,reason
 3,00503a00,MsgEvent_Autotalk,near_miss,10,"re-run under the revised rule, no Grezzo edit found to write: xzDistToPlayer saved through s16 vs r5; d8-d9 vs d8"
 3,0046f058,MsgEvent_CheckBetweenTime,near_miss,35,"re-run under the revised rule, no Grezzo edit found to write: VFP scheduling and register allocation of the two time conversions; reversed comparisons (now <= startTime, endTime <= now, a negated range) 35-36 off"
 3,00343dbc,EnTimeTag_SoaringEngraving_GetSong,near_miss,6,"re-run under the revised rule, no Grezzo edit found to write: literal-pool order and register choice for the actionFunc and textId-offset literals; with Item_Give named and mm's statement order; the swapped order is 9 off"
+3,00451b10,EffectSsBlast_SpawnWhiteCustomScale,match,,data units: its function-local colors placed at 0x66ABF4
+3,0023c450,EffectSsBlast_SpawnWhiteShockwave,match,,data units: colors at 0x66ABFC; EffectSsBlast_SpawnShockwave external as in mm and removed by the linker (symbols/removed.csv)
+3,001f1090,LightContext_RemoveLight,match,,data units: sLightsBuffer is z_lights' .bss at 0x79C6EC; Lights_FreeNode inlined and removed by the linker
+3,0020f804,CutsceneManager_GetCutsceneEntry,blocked,,"data units: compiles exact and the file's .data lays out as the game's (count +0, list +4, sGlobalCutsceneList +8, sCutsceneMgr +0x88, base 0x687B8C), but only with sSceneCutsceneCount and sCutsceneMgr kept, which armcc drops unless CutsceneManager_Init (a near miss) is in the file"
+3,00418c9c,CutsceneManager_Init,near_miss,8,"data units: the game's .bss has a 1-byte static between sWaitingCutsceneList and sNextCutsceneList (stores at +17..+29), and stores csId before targetActor"
+3,0029c800,Environment_SetTimeJump,blocked,,"data units: sTimeJump is at +20 of z_kankyo's .data (base 0x688648); the 20 bytes before it are statics only unported z_kankyo functions use, and armcc drops statics nothing references"
+3,0026ee08,func_8097E384,match,,data units: D_8097EAE4 placed at 0x66C26C; address from the file's function table at 0x66C2C8
+3,002a29f8,func_8097E3C0,match,,data units: D_8097EAE4 placed at 0x66C26C; address from the file's function table at 0x66C2C8
+3,002f4780,func_8097E400,match,,data units: D_8097EAE4 placed at 0x66C26C; address from the file's function table at 0x66C2C8
+3,004d1810,Item_CanDropBigFairy,match,,data units: D_801AE194 placed at 0x67A930 (mm's values)
+3,00418d08,func_800A8150,match,,"data units: reads D_801AE194, placed with Item_CanDropBigFairy"
+3,00411c50,SubS_CopyPointFromPath,match,,linker inlining: the call to Lib_SegmentedToVirtual is the NOP armlink's --inline leaves (compile.py)
+3,00411808,SubS_CopyPointFromPathList,match,,linker inlining: the call to Lib_SegmentedToVirtual is the NOP armlink's --inline leaves (compile.py)
+3,002f3bd8,SubS_CopyPointFromPathCheckBounds,match,,linker inlining: the call to Lib_SegmentedToVirtual is the NOP armlink's --inline leaves (compile.py)
+3,00289b64,SubS_GetDistSqAndOrientPath,match,,linker inlining: the call to Lib_SegmentedToVirtual is the NOP armlink's --inline leaves (compile.py)

@@ -73,7 +73,7 @@ open the repository folder after `python3 compile.py --setup`.
 |---|---|
 | `src/game/*.cpp` | the matched C, one file per original source file ([`src/README.md`](./src/README.md)) |
 | `include/` | `z3D*.h` (structures, one header per subsystem), `functions.h`, `variables.h`, `types.h`, `macros.h` |
-| `symbols/functions.csv`, `symbols/data.csv` | names of functions and globals, `vaddr,name` |
+| `symbols/functions.csv`, `symbols/data.csv`, `symbols/removed.csv` | names of functions and data (`vaddr,name`, and the defining file for a file's own data); functions the linker removed |
 | `config/us/functions.csv` | every function's address and size (generated, [`docs/function_table.md`](./docs/function_table.md)) |
 | `progress/report.json` | the committed progress report |
 | `docs/` | evidence for names and layouts, per subsystem; build docs (`build_pipeline.md`, `compiler.md`, `versions.md`) |

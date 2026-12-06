@@ -45,6 +45,7 @@ s32 Math3D_CosOut(Vec3f* a, Vec3f* b, f32* dst);
 
 // sys_math_atan.cpp
 s16 Math_Atan2S(f32 y, f32 x);
+void* Lib_SegmentedToVirtual(void* ptr); // MM3D's returns ptr; armlink inlines every call (docs/build_pipeline.md)
 
 // z_bgcheck.cpp
 f32 BgCheck_EntityRaycastFloor5(CollisionContext* colCtx, CollisionPoly** outPoly, s32* outBgId, struct Actor* actor,
