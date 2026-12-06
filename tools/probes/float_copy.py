@@ -213,87 +213,57 @@ def probe(change, tmp, armcc=None):
     return change, kinds, None, text
 
 
-def _sreg(w, pos):
-    """A single-precision register field: Vd (bits 12, 22), Vn (16, 7) or Vm (0, 5)."""
-    return ((w >> pos) & 15) * 2 + ((w >> {12: 22, 16: 7, 0: 5}[pos]) & 1)
-
-
-def _vldst(w):
-    """('l' or 's', Sd) for a VLDR/VSTR of a single register off a base register, else None."""
-    if (w >> 24) & 0xF == 0xD and (w >> 8) & 0xF == 0xA and not (w >> 21) & 1 and (w >> 16) & 15 != 15:
-        return ("l" if (w >> 20) & 1 else "s"), _sreg(w, 12)
-    return None
-
-
-def _vreads(w):
-    if (w >> 24) & 0xF == 0xE and (w >> 8) & 0xF == 0xA:
-        if (w >> 4) & 1:  # VMOV core <- single reads Vn
-            return {_sreg(w, 16)} if (w >> 20) & 1 and (w >> 21) & 7 == 0 else set()
-        return {_sreg(w, 16), _sreg(w, 0)}
-    return set()
-
-
-def _vwrites(w):
-    if (w >> 24) & 0xF == 0xE and (w >> 8) & 0xF == 0xA:
-        if not (w >> 4) & 1:
-            return {_sreg(w, 12)}
-        if not (w >> 20) & 1 and (w >> 21) & 7 == 0:
-            return {_sreg(w, 16)}
-    return set()
-
-
-def _ldst(w):
-    """('l' or 's', Rd) for an LDR/STR word with an immediate offset off a base register (not pc), else None."""
-    if (w >> 26) & 3 == 1 and not (w >> 25) & 1 and (w >> 24) & 1 and not (w >> 22) & 1 and not (w >> 21) & 1:
-        if (w >> 16) & 15 != 15:
-            return ("l" if (w >> 20) & 1 else "s"), (w >> 12) & 15
-    return None
-
-
 def sites():
-    """Count, over every ARM function of code.bin, (a) copies of a field through a core register (LDR then STR of
-    that register) where the same function also reads that field with VLDR, so the field is a float; (b) pure
-    float copies, VLDR then VSTR of the register with no VFP instruction reading it before it is reloaded. Each
-    split into functions the build places from C and the rest. Nothing from code.bin is printed."""
+    """Count the game's float copies (tools/float_copies.py) in placed and unmatched functions, and the source files
+    that have both a placed function and a function with a core-register float copy. A function's source file is
+    its unit's for a placed function, and otherwise its counterpart's file (config/us/candidates.csv, a found
+    counterpart) or a location string it loads (config/us/source_attribution.csv), compared by stem. Nothing
+    from code.bin is printed."""
     import csv
-    import struct
+
+    sys.path.insert(0, str(ROOT / "tools"))
+    import float_copies
 
     img = open(ROOT / "orig" / "us" / "code.bin", "rb").read()
     rows = csv.DictReader(open(ROOT / "config" / "us" / "functions.csv"))
     fs = [(int(r["address"], 16), int(r["code"])) for r in rows if r["thumb"] == "0" and r["kind"] == "func"]
     ld = open(ROOT / "build" / "us" / "code.ld").read()
-    placed = {int(m, 16) for m in re.findall(r"\.c_([0-9a-f]{8}) 0x[0-9a-f]+ : \{ \S+\(i\.", ld)}
-    vfp, core = [0, 0], [0, 0]
+    units = {int(a, 16): o for a, o in re.findall(r"\.c_([0-9a-f]{8}) 0x[0-9a-f]+ : \{ (\S+)\(i\.", ld)}
+    placed = set(units)
+    vfp, core, core_fns = [0, 0], [0, 0], set()
     for a, c in fs:
-        ws = struct.unpack_from("<%dI" % (c // 4), img, a - 0x100000)
-        vloads = {((v >> 16) & 15, (v & 0xFF) * 4) for v in ws if (_vldst(v) or ("",))[0] == "l" and (v >> 23) & 1}
-        for i, w in enumerate(ws):
-            x = _vldst(w)
-            if x and x[0] == "l":
-                n, stored = x[1], False
-                for v in ws[i + 1 : i + 10]:
-                    y = _vldst(v)
-                    if y and y[0] == "s" and y[1] == n:
-                        stored = True
-                        continue
-                    if n in _vreads(v):
-                        stored = False
-                        break
-                    if (y and y[1] == n) or n in _vwrites(v) or (v >> 25) & 7 == 5:
-                        break
-                vfp[a in placed] += stored
-            x = _ldst(w)
-            if x and x[0] == "l" and (w >> 23) & 1 and ((w >> 16) & 15, w & 0xFFF) in vloads:
-                for v in ws[i + 1 : i + 10]:
-                    y = _ldst(v)
-                    if y and y[0] == "s" and y[1] == x[1]:
-                        core[a in placed] += 1
-                        break
-                    if (v >> 25) & 7 == 5:
-                        break
+        n_core, n_vfp = float_copies.scan(img, a, c)
+        core[a in placed] += n_core
+        vfp[a in placed] += n_vfp
+        if n_core and a not in placed:
+            core_fns.add(a)
+
+    def stem(path):
+        s = os.path.splitext(os.path.basename(path))[0]
+        return s[2:] if s.startswith("z_") else s
+
+    files = {}
+    for r in csv.DictReader(open(ROOT / "config" / "us" / "candidates.csv")):
+        if r["found"] == "1" and r["file"]:
+            files.setdefault(int(r["address"], 16), set()).add(stem(r["file"]))
+    for r in csv.DictReader(open(ROOT / "config" / "us" / "source_attribution.csv")):
+        files.setdefault(int(r["function"], 16), set()).add(stem(r["file"]))
+    placed_stems = {stem(o) for o in units.values()}
+    site_stems = set().union(*(files.get(a, set()) for a in core_fns)) if core_fns else set()
+    attributed = sum(1 for a in core_fns if a in files)
+    both = sorted(placed_stems & site_stems)
     print("sites: %d ARM functions, %d placed from C" % (len(fs), len(placed)))
     print("  float fields copied through a core register (ldr/str): %d in unmatched, %d in placed" % tuple(core))
     print("  pure float copies through VFP (vldr/vstr):             %d in unmatched, %d in placed" % tuple(vfp))
+    print(
+        "  functions with a core-register float copy: %d, %d of them with a source file (candidate or location string)"
+        % (len(core_fns), attributed)
+    )
+    print(
+        "  source files with both a placed function and a float-copy site: %d of %d with a placed function"
+        % (len(both), len(placed_stems))
+    )
+    print("    " + " ".join(both))
     return 0
 
 
