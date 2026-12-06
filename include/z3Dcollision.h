@@ -168,6 +168,7 @@ typedef enum ColliderShape {
 #define AT_NONE 0
 #define AT_ON (1 << 0)          // can have AT collisions
 #define AT_TYPE_PLAYER (1 << 3) // has player-aligned damage
+#define AT_TYPE_ENEMY (1 << 4)  // has enemy-aligned damage
 
 #define AC_NONE 0
 #define AC_ON (1 << 0)                // can have AC collisions
@@ -198,9 +199,11 @@ typedef enum ColliderShape {
 #define ATELEM_NONE 0
 #define ATELEM_ON (1 << 0) // can have AT collisions
 #define ATELEM_SFX_NORMAL (0 << 3)
+#define ATELEM_SFX_HARD (1 << 3) // always the hard deflection sound
 #define ATELEM_SFX_NONE (3 << 3) // no hit sound
 #define ACELEM_NONE 0
-#define ACELEM_ON (1 << 0) // can have AC collisions
+#define ACELEM_ON (1 << 0)       // can have AC collisions
+#define ACELEM_HOOKABLE (1 << 2) // can be hooked
 #define OCELEM_NONE 0
 
 #define OCELEM_ON (1 << 0) // can have OC collisions
