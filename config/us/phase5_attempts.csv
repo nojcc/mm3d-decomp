@@ -72,3 +72,7 @@ address,name,outcome,reason
 003f1b20,Cutscene_ActorTranslate,near_miss,register order s16-s18 swapped; original stores z with vstr and x/y with vstmia
 004d42ec,Actor_OnScreen,near_miss,with x/y products in locals only the frame differs (sub sp 20 vs 16; 2 words); mm's form is 8 bytes long
 001376f0,func_801382C4,skipped,two copies call different unnamed callees (0x13ed6c, 0x13eeac); which is Skin_DrawImpl is not established
+0046cddc,EnKakasi_RisenDialogue,skipped,tail-calls EnKakasi_SetupIdleRisen at 0x443fa0, a second entry inside the function at 0x443f5c, which a symbol cannot name
+003fe370,EnMaYto_PostMilkRunWaitDialogueEnd,skipped,the original has NOPs between compares and branches that the compiler does not emit
+0046a8a0,EnSob1_BombShopkeeper_EndInteraction,skipped,inlines EnSob1_GetGoodbye with MM3D's own day and time logic
+003c0ef8,EnTimeTag_SoaringEngraving_SubsequentInteraction,skipped,an identical copy in another actor (actionFunc at 0x754); En_Time_Tag's own is matched at 0x384ffc

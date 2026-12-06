@@ -97,6 +97,7 @@ void* Lib_MemSet(void* buffer, s32 value, size_t size);
 
 // not decompiled yet
 s16 Math_SmoothStepToS(s16* pValue, s16 target, s16 scale, s16 step, s16 minStep); // 0x2303C0
+void Math_ApproachS(s16* pValue, s16 target, s16 scale, s16 maxStep);              // 0x237E98
 VecGeo OLib_Vec3fToVecGeo(Vec3f* vec);
 s16 CutsceneManager_GetAdditionalCsId(s16 csId); // 0x43ECA8
 s16 CutsceneManager_GetCurrentCsId(void);        // 0x1F3B68
