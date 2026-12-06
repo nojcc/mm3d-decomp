@@ -32,7 +32,9 @@ typedef struct Camera {
     /* 0x160 */ int16_t stateFlags; // CAM_STATE_*
     /* 0x162 */ char unk_162[0x10];
     /* 0x172 */ int16_t animState; // the camera function's step
-    /* 0x174 */ char unk_174[0x24];
+    /* 0x174 */ char unk_174[0x4];
+    /* 0x178 */ int16_t camId; // its index in PlayState.cameraPtrs
+    /* 0x17A */ char unk_17A[0x1E];
 } Camera; // size = 0x198
 
 // Indices into sCameraFunctions (0x667D38), in the N64 order.
@@ -73,8 +75,9 @@ typedef struct View {
 } View; // size = 0x4C (at least)
 
 #define CAMERA_COUNT 4
-#define CAM_ID_MAIN 0  // the index of the main camera
-#define CAM_ID_NONE -1 // no camera; some functions take it for the active one
+#define CAM_ID_MAIN 0      // the index of the main camera
+#define CAM_ID_SUB_FIRST 1 // the index of the first sub camera
+#define CAM_ID_NONE -1     // no camera; some functions take it for the active one
 
 // A camera setting (Camera_ChangeSetting); from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64camera.h,
 // as far as it is used.

@@ -177,17 +177,18 @@ f32 Math_SinS(u16 angle);                                  // 0x229298
 Camera* Play_GetCamera(struct PlayState* play, s16 camId); // 0x21312C
 s16 Camera_GetInputDirYaw(Camera* camera);                 // 0x233164
 f32 BgCheck_EntityRaycastFloor5_2(struct PlayState* play, CollisionContext* colCtx, CollisionPoly** outPoly, s32* bgId,
-                                  struct Actor* actor, Vec3f* pos);                    // 0x22201C
-s32 SurfaceType_GetFloorType(CollisionContext* colCtx, CollisionPoly* poly, s32 bgId); // 0x22189C
-s32 Camera_SetViewParam(Camera* camera, s32 viewFlag, void* param);                    // 0x21B4A4
-s32 Camera_ChangeStatus(Camera* camera, s16 status);                                   // 0x181E20
-s16 Camera_ChangeSettingFlags(Camera* camera, s16 setting, s16 flags);                 // 0x1DBA18
-s32 Camera_ChangeSetting(Camera* camera, s16 setting);                                 // 0x22A364
-void Magic_Reset(struct PlayState* play);                                              // 0x1EAAC8
-s32 Actor_TextboxIsClosing(struct Actor* actor, struct PlayState* play);               // 0x41A454
-void Message_ContinueTextbox(struct PlayState* play, u16 textId);                      // 0x1CEC1C
-void Message_StartTextbox(struct PlayState* play, u16 textId, struct Actor* actor);    // 0x21B8EC
-void EffectSs_Spawn(struct PlayState* play, s32 type, s32 priority, void* initParams); // 0x22166C
+                                  struct Actor* actor, Vec3f* pos);                             // 0x22201C
+s32 SurfaceType_GetFloorType(CollisionContext* colCtx, CollisionPoly* poly, s32 bgId);          // 0x22189C
+s32 Camera_SetViewParam(Camera* camera, s32 viewFlag, void* param);                             // 0x21B4A4
+s32 Camera_ChangeStatus(Camera* camera, s16 status);                                            // 0x181E20
+void Camera_Init(Camera* camera, View* view, CollisionContext* colCtx, struct PlayState* play); // 0x16B388
+s16 Camera_ChangeSettingFlags(Camera* camera, s16 setting, s16 flags);                          // 0x1DBA18
+s32 Camera_ChangeSetting(Camera* camera, s16 setting);                                          // 0x22A364
+void Magic_Reset(struct PlayState* play);                                                       // 0x1EAAC8
+s32 Actor_TextboxIsClosing(struct Actor* actor, struct PlayState* play);                        // 0x41A454
+void Message_ContinueTextbox(struct PlayState* play, u16 textId);                               // 0x1CEC1C
+void Message_StartTextbox(struct PlayState* play, u16 textId, struct Actor* actor);             // 0x21B8EC
+void EffectSs_Spawn(struct PlayState* play, s32 type, s32 priority, void* initParams);          // 0x22166C
 s16 Math_Atan2S_XY(f32 x, f32 y);                                            // 0x1BEEE0, runs on into Math_Atan2S
 VecSph OLib_Vec3fToVecSph(Vec3f* vec);                                       // 0x1C84DC
 void Audio_PlaySfx(u32 sfxId);                                               // 0x2004D4
