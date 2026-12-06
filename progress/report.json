@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 0.4371403,
+    "fuzzy_match_percent": 0.43939802,
     "total_code": "5315090",
-    "matched_code": "22644",
-    "matched_code_percent": 0.4260323,
+    "matched_code": "22764",
+    "matched_code_percent": 0.42829,
     "matched_data_percent": 100.0,
     "total_functions": 16705,
-    "matched_functions": 261,
-    "matched_functions_percent": 1.5624065,
+    "matched_functions": 262,
+    "matched_functions_percent": 1.5683926,
     "complete_data_percent": 100.0,
-    "total_units": 203
+    "total_units": 204
   },
   "units": [
     {
@@ -2043,6 +2043,57 @@
       ],
       "metadata": {
         "source_path": "src/game/actors/En_Maruta/z_en_maruta.cpp",
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": false
+      }
+    },
+    {
+      "name": "src/game/actors/En_Minideath/z_en_minideath",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "120",
+        "matched_code": "120",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".bss",
+          "metadata": {}
+        },
+        {
+          "name": ".data",
+          "metadata": {}
+        },
+        {
+          "name": ".text",
+          "metadata": {}
+        },
+        {
+          "name": "i.EnMinideath_CrowdParent",
+          "size": "120",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "EnMinideath_CrowdParent",
+          "size": "120",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/game/actors/En_Minideath/z_en_minideath.cpp",
         "progress_categories": [
           "game"
         ],
@@ -83339,9 +83390,9 @@
     {
       "name": "asm/text_530000",
       "measures": {
-        "total_code": "67532",
+        "total_code": "67412",
         "matched_data_percent": 100.0,
-        "total_functions": 102,
+        "total_functions": 101,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -83360,7 +83411,7 @@
         },
         {
           "name": "i",
-          "size": "67628",
+          "size": "67508",
           "metadata": {}
         }
       ],
@@ -83894,88 +83945,82 @@
           "address": "48896"
         },
         {
-          "name": "FUN_0053c498",
-          "size": "120",
-          "metadata": {},
-          "address": "50024"
-        },
-        {
           "name": "FUN_0053c510",
           "size": "744",
           "metadata": {},
-          "address": "50144"
+          "address": "50024"
         },
         {
           "name": "FUN_0053c7f8",
           "size": "352",
           "metadata": {},
-          "address": "50888"
+          "address": "50768"
         },
         {
           "name": "FUN_0053c958",
           "size": "8332",
           "metadata": {},
-          "address": "51240"
+          "address": "51120"
         },
         {
           "name": "FUN_0053e9f0",
           "size": "160",
           "metadata": {},
-          "address": "59584"
+          "address": "59464"
         },
         {
           "name": "FUN_0053ea90",
           "size": "160",
           "metadata": {},
-          "address": "59744"
+          "address": "59624"
         },
         {
           "name": "FUN_0053eb30",
           "size": "148",
           "metadata": {},
-          "address": "59904"
+          "address": "59784"
         },
         {
           "name": "FUN_0053ebc4",
           "size": "936",
           "metadata": {},
-          "address": "60052"
+          "address": "59932"
         },
         {
           "name": "FUN_0053ef6c",
           "size": "432",
           "metadata": {},
-          "address": "60988"
+          "address": "60868"
         },
         {
           "name": "FUN_0053f11c",
           "size": "76",
           "metadata": {},
-          "address": "61420"
+          "address": "61300"
         },
         {
           "name": "FUN_0053f168",
           "size": "1232",
           "metadata": {},
-          "address": "61496"
+          "address": "61376"
         },
         {
           "name": "FUN_0053f638",
           "size": "1908",
           "metadata": {},
-          "address": "62728"
+          "address": "62608"
         },
         {
           "name": "FUN_0053fdac",
           "size": "324",
           "metadata": {},
-          "address": "64636"
+          "address": "64516"
         },
         {
           "name": "FUN_0053fef0",
           "size": "2668",
           "metadata": {},
-          "address": "64960"
+          "address": "64840"
         }
       ],
       "metadata": {
@@ -108705,16 +108750,16 @@
       "id": "game",
       "name": "Game",
       "measures": {
-        "fuzzy_match_percent": 0.43936527,
+        "fuzzy_match_percent": 0.44163448,
         "total_code": "5288174",
-        "matched_code": "22644",
-        "matched_code_percent": 0.42820075,
+        "matched_code": "22764",
+        "matched_code_percent": 0.43046996,
         "matched_data_percent": 100.0,
         "total_functions": 16418,
-        "matched_functions": 261,
-        "matched_functions_percent": 1.5897187,
+        "matched_functions": 262,
+        "matched_functions_percent": 1.5958095,
         "complete_data_percent": 100.0,
-        "total_units": 182
+        "total_units": 183
       }
     },
     {
