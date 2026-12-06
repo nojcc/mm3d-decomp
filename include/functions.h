@@ -229,6 +229,15 @@ s32 SurfaceType_GetFloorType(CollisionContext* colCtx, CollisionPoly* poly, s32 
 s32 Camera_SetViewParam(Camera* camera, s32 viewFlag, void* param);                             // 0x21B4A4
 s32 Camera_ChangeStatus(Camera* camera, s16 status);                                            // 0x181E20
 void Camera_Init(Camera* camera, View* view, CollisionContext* colCtx, struct PlayState* play); // 0x16B388
+void func_0014E060(struct PlayState* play);                                                     // 0x14DF18
+void* Effect_GetByIndex(s32 index);                                                             // 0x2174D4
+void Effect_Init(struct PlayState* play);                                                       // 0x137F28
+struct PlayState* Effect_GetPlayState(void);                                                    // 0x4518D4
+s32 FrameAdvance_IsEnabled(struct PlayState* play);                                             // 0x21F030
+void Effect_DrawAll(struct GraphicsContext* gfxCtx);                                            // 0x182DA4
+void Effect_UpdateAll(struct PlayState* play);                                                  // 0x16E520
+void Effect_Destroy(struct PlayState* play, s32 index);                                         // 0x1EF6EC
+void Effect_DestroyAll(struct PlayState* play);                                                 // 0x14E6A4
 s32 View_ClearDistortion(View* view);                                                           // 0x17230C
 void Distortion_Init(struct PlayState* play);                                                   // 0x1380C8
 s16 Camera_ChangeSettingFlags(Camera* camera, s16 setting, s16 flags);                          // 0x1DBA18

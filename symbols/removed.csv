@@ -6,3 +6,4 @@ Lib_SegmentedToVirtual,"one instruction (bx lr): armlink's --inline puts a NOP i
 func_8098F598,"Obj_Mure3: inlined into ObjMure3_Init (0x3DBD80); the only word in .text that points at func_8098F5AC (0x2D2148) is ObjMure3_Init's literal pool, so no copy sets it"
 Quake_GetRequest,"inlined into Quake_SetSpeed, Quake_SetDuration, Quake_GetTimeLeft, Quake_SetPerturbations and Quake_RemoveRequest; tools/near_match.py finds no copy (best 0.48, Actor_Find)"
 Quake_Remove,"inlined into Quake_RemoveRequest (0x17862C); tools/near_match.py finds no copy (best 0.47)"
+Effect_InitStatus,"inlined into Effect_Init (0x137F28); tools/near_match.py finds no copy (best 0.89, 0x17E218, which stores to other offsets)"
