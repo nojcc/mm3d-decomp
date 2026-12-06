@@ -229,6 +229,8 @@ s32 SurfaceType_GetFloorType(CollisionContext* colCtx, CollisionPoly* poly, s32 
 s32 Camera_SetViewParam(Camera* camera, s32 viewFlag, void* param);                             // 0x21B4A4
 s32 Camera_ChangeStatus(Camera* camera, s16 status);                                            // 0x181E20
 void Camera_Init(Camera* camera, View* view, CollisionContext* colCtx, struct PlayState* play); // 0x16B388
+s32 View_ClearDistortion(View* view);                                                           // 0x17230C
+void Distortion_Init(struct PlayState* play);                                                   // 0x1380C8
 s16 Camera_ChangeSettingFlags(Camera* camera, s16 setting, s16 flags);                          // 0x1DBA18
 s32 Camera_ChangeSetting(Camera* camera, s16 setting);                                          // 0x22A364
 void Magic_Reset(struct PlayState* play);                                                       // 0x1EAAC8

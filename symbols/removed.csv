@@ -4,3 +4,5 @@ EffectSsBlast_Spawn,"inlined into EffectSsBlast_SpawnWhiteCustomScale (0x451B10)
 Lights_FreeNode,"inlined into LightContext_RemoveLight (0x1F1090); tools/near_match.py finds no copy (best 0.30)"
 Lib_SegmentedToVirtual,"one instruction (bx lr): armlink's --inline puts a NOP in place of every call (SubS_CopyPointFromPath and the other SubS path functions), so no call to it is left; a copy, if kept, cannot be told apart from the image's other bx-lr-only functions"
 func_8098F598,"Obj_Mure3: inlined into ObjMure3_Init (0x3DBD80); the only word in .text that points at func_8098F5AC (0x2D2148) is ObjMure3_Init's literal pool, so no copy sets it"
+Quake_GetRequest,"inlined into Quake_SetSpeed, Quake_SetDuration, Quake_GetTimeLeft, Quake_SetPerturbations and Quake_RemoveRequest; tools/near_match.py finds no copy (best 0.48, Actor_Find)"
+Quake_Remove,"inlined into Quake_RemoveRequest (0x17862C); tools/near_match.py finds no copy (best 0.47)"

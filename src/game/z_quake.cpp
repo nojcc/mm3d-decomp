@@ -1,0 +1,135 @@
+/* armcc 5.04 b82 matched TU. */
+/* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0), commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69,
+ * src/code/z_quake.c. Function bodies unchanged. MM3D's QuakeRequest is 0x20 bytes: type is a u8 and the fields after
+ * it are packed. sQuakeRequests and sDistortionRequest are this file's .bss and sQuakeUnused starts its .data, each
+ * placed at its address (symbols/data.csv). */
+#include "global.h"
+
+extern "C" {
+
+typedef struct QuakeRequest {
+    /* 0x00 */ s16 index;
+    /* 0x02 */ s16 duration;
+    /* 0x04 */ Camera* camera;
+    /* 0x08 */ u8 type;
+    /* 0x0A */ s16 y;
+    /* 0x0C */ s16 x;
+    /* 0x0E */ s16 fov;
+    /* 0x10 */ s16 upRollOffset;
+    /* 0x12 */ Vec3s orientation;
+    /* 0x18 */ s16 speed;
+    /* 0x1A */ s16 isRelativeToScreen;
+    /* 0x1C */ s16 timer;
+    /* 0x1E */ s16 camId;
+} QuakeRequest; // size = 0x20
+
+typedef struct DistortionRequest {
+    /* 0x0 */ PlayState* play;
+    /* 0x4 */ s32 type;
+    /* 0x8 */ s16 timer;
+    /* 0xA */ s16 state;
+} DistortionRequest; // size = 0xC
+
+typedef enum DistortionState {
+    /* 0 */ DISTORTION_INACTIVE,
+    /* 1 */ DISTORTION_ACTIVE,
+    /* 2 */ DISTORTION_SETUP
+} DistortionState;
+
+QuakeRequest sQuakeRequests[4];
+DistortionRequest sDistortionRequest;
+
+static s16 sQuakeUnused = 1;
+static s16 sQuakeRequestCount = 0;
+
+void Quake_Remove(QuakeRequest* req) {
+    req->type = QUAKE_TYPE_NONE;
+    req->timer = -1;
+    sQuakeRequestCount--;
+}
+
+QuakeRequest* Quake_GetRequest(s16 index) {
+    QuakeRequest* req = &sQuakeRequests[index & 3];
+
+    if (req->type == QUAKE_TYPE_NONE) {
+        return NULL;
+    }
+
+    if (index != req->index) {
+        return NULL;
+    }
+
+    return req;
+}
+
+u32 Quake_SetSpeed(s16 index, s16 speed) {
+    QuakeRequest* req = Quake_GetRequest(index);
+
+    if (req != NULL) {
+        req->speed = speed;
+        return true;
+    }
+    return false;
+}
+
+u32 Quake_SetDuration(s16 index, s16 duration) {
+    QuakeRequest* req = Quake_GetRequest(index);
+
+    if (req != NULL) {
+        req->duration = req->timer = duration;
+        return true;
+    }
+    return false;
+}
+
+s16 Quake_GetTimeLeft(s16 index) {
+    QuakeRequest* req = Quake_GetRequest(index);
+
+    if (req != NULL) {
+        return req->timer;
+    }
+    return 0;
+}
+
+u32 Quake_SetPerturbations(s16 index, s16 y, s16 x, s16 fov, s16 roll) {
+    QuakeRequest* req = Quake_GetRequest(index);
+
+    if (req != NULL) {
+        req->y = y;
+        req->x = x;
+        req->fov = fov;
+        req->upRollOffset = roll;
+        return true;
+    }
+    return false;
+}
+
+void Quake_Init(void) {
+    s16 i;
+
+    for (i = 0; i < ARRAY_COUNT(sQuakeRequests); i++) {
+        sQuakeRequests[i].type = QUAKE_TYPE_NONE;
+        sQuakeRequests[i].timer = 0;
+    }
+    sQuakeUnused = 1;
+    sQuakeRequestCount = 0;
+}
+
+u32 Quake_RemoveRequest(s16 index) {
+    QuakeRequest* req = Quake_GetRequest(index);
+
+    if (req != NULL) {
+        Quake_Remove(req);
+        return true;
+    }
+    return false;
+}
+
+void Distortion_Init(PlayState* play) {
+    sDistortionRequest.play = play;
+    View_ClearDistortion(&play->view);
+    sDistortionRequest.type = 0;
+    sDistortionRequest.timer = 0;
+    sDistortionRequest.state = DISTORTION_INACTIVE;
+}
+}
