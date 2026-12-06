@@ -24,4 +24,13 @@ void func_80B41CBC(EnKgy* self, PlayState* play) {
         Actor_OfferTalkExchange(&self->actor, play, 1000.0f, 1000.0f, PLAYER_IA_MINUS1);
     }
 }
+
+void func_80B41C54(EnKgy* self, PlayState* play) {
+    SkelAnime_Update(&self->skelAnime);
+    if (Actor_TextboxIsClosing(&self->actor, play)) {
+        self->actionFunc = func_80B41C30;
+        self->actor.flags &= ~ACTOR_FLAG_TALK;
+    }
+    func_80B40EE8(self, play);
+}
 }

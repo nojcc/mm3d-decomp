@@ -26,6 +26,8 @@ typedef struct EnKgy {
 
 void func_80B411DC(EnKgy* self, PlayState* play, s32 arg2); // 0x4AD87C
 void func_80B41E18(EnKgy* self, PlayState* play);           // 0x2CB58C
+void func_80B41C30(EnKgy* self, PlayState* play);           // 0x2CB410
+void func_80B40EE8(EnKgy* self, PlayState* play);           // 0x29D360
 
 #ifdef __cplusplus
 }

@@ -19,8 +19,16 @@ typedef struct EnZot {
     /* 0xD88 */ EnZotActionFunc actionFunc;
 } EnZot;
 
-void func_80B96D4C(EnZot* self);                  // 0x3B77D0
-void func_80B973BC(EnZot* self, PlayState* play); // 0x4474F8
+void func_80B96D4C(EnZot* self);                                // 0x3B77D0
+void func_80B973BC(EnZot* self, PlayState* play);               // 0x4474F8
+void func_80B990A4(EnZot* self, PlayState* play);               // 0x288064
+void func_80B97B5C(EnZot* self, PlayState* play);               // 0x284A5C
+s32 func_80B96E5C(EnZot* self);                                 // 0x2A2714
+void EnZot_ChangeAnim(EnZot* self, s16 animIndex, u8 animMode); // 0x3EDDEC
+
+typedef enum EnZotAnimation {
+    /* 0 */ ENZOT_ANIM_0
+} EnZotAnimation;
 
 #ifdef __cplusplus
 }
