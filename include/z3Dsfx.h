@@ -9,6 +9,7 @@
 #define NA_SE_EV_KID_HORSE_NEIGH 0x100029A
 #define NA_SE_EV_IKANA_BLOCK_SWITCH 0x10003FC
 #define NA_SE_EV_FAIRY_GROUP_FRY 0x10003DE
+#define NA_SE_EN_BAKUO_APPEAR 0x1000631
 
 // The sequence an object's sound plays in (Audio_PlayObjSoundBgm); from zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
 // include/tables/sequence_table.h.
