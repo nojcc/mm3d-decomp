@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Phase 5's day report: what was matched, and every attempt, for one day of work.
+"""The day report: what was matched, and every attempt to match a function, for one day of work.
 
     python3 tools/day_report.py --day N --base COMMIT [--end COMMIT]
 
@@ -8,7 +8,7 @@ the working tree) that the base commit's report does not have. Every placed C fu
 in objdiff and fills its piece (tools/checks/placed_match.py, compile.py). Each is credited to the
 project its file's provenance header names.
 
-Attempts are config/us/phase5_attempts.csv, one row per attempt: day, address, name, outcome
+Attempts are config/us/match_attempts.csv, one row per attempt: day, address, name, outcome
 (match, near_miss, gate, blocked, skipped), words_off (tools/words_off.py, for near misses) and
 reason. Day 1 logged only what did not land; its matches come from the report. From day 2 every
 attempt is logged as it is made, matches included, and the report checks that the logged matches
@@ -84,7 +84,7 @@ def main():
     new = {k: v for k, v in now.items() if k not in before}
 
     sizes = {int(r["address"], 16): int(r["size"]) for r in csv.DictReader(open(ROOT / "config/us/functions.csv"))}
-    all_rows = list(csv.DictReader(open(ROOT / "config/us/phase5_attempts.csv")))
+    all_rows = list(csv.DictReader(open(ROOT / "config/us/match_attempts.csv")))
     log = [r for r in all_rows if int(r["day"]) == args.day]
     if args.day >= 3:
         last = {}

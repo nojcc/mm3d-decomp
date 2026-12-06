@@ -267,7 +267,11 @@ s32 DynaPoly_IsBgIdBgActor(s32 bgId);                                           
 struct DynaPolyActor* DynaPoly_GetActor(CollisionContext* colCtx, s32 bgId);     // 0x222284
 void CollisionHeader_GetVirtual(void* colHeader, struct CollisionHeader** dest); // 0x4995F0
 s32 DynaPoly_SetBgActor(struct PlayState* play, struct DynaCollisionContext* dyna, struct Actor* actor,
-                        struct CollisionHeader* colHeader);                   // 0x451440
+                        struct CollisionHeader* colHeader); // 0x451440
+void FUN_004d66a0(struct PlayState* play, struct DynaCollisionContext* dyna,
+                  s32 bgId); // 0x4D66A0, mm's DynaPoly_DisableCollision
+void FUN_004e9810(struct PlayState* play, struct DynaCollisionContext* dyna,
+                  s32 bgId);                                                  // 0x4E9810, mm's DynaPoly_EnableCollision
 void DynaPolyActor_Init(struct DynaPolyActor* dynaActor, s32 transformFlags); // 0x547B50
 void DynaPolyActor_LoadMesh(struct PlayState* play, struct DynaPolyActor* dynaActor,
                             struct CollisionHeader* meshHeader);      // 0x2466E4

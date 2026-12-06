@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """candidates.py: which unmatched game functions have a counterpart in zeldaret/mm or zeldaret/oot3d.
 
-Phase 5's work list. Two steps:
+The matching work list: which unmatched functions to port next, from what. Two steps:
 
   compile   compile every C file of zeldaret/mm (src/code, src/overlays) and every C++ file of
             zeldaret/oot3d (src/game) with MM3D's compiler and flags (compile.py), in the build

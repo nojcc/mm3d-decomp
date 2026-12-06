@@ -1,7 +1,7 @@
 # Blocked on the build
 
 These functions port from zeldaret/mm and are expected to match, but the build can't place them yet.
-config/us/phase5_attempts.csv logs them with the outcome `blocked`. Each section says what compile.py
+config/us/match_attempts.csv logs them with the outcome `blocked`. Each section says what compile.py
 would need to support.
 
 ## Resolved: data units and linker inlining

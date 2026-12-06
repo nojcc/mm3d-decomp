@@ -16,7 +16,7 @@ rest:
 
 Other 5.0x builds (5.03, 5.05, 5.06) are not in the archive and have not been tried.
 
-The status no longer waits on a 1 KB match. Phase 5's 1 KB attempt on 2026-12-05,
+The status no longer waits on a 1 KB match. The first 1 KB attempt, on 2026-12-05,
 `Actor_GetClosestPosOnPath` (`0x4DD77C`, 1084 bytes), did not match: it is 133 words off by
 `tools/words_off.py`, mostly in register allocation. The largest matched function is still
 `Math3D_TriVsTriIntersect` (`0x502CB8`, 648 bytes, two loops, an inlined callee, float compares).
@@ -80,7 +80,7 @@ Start from OoT3D's flags:
 Where the game only copies a float (to another field, or into a stack `Vec3f` before a call), it moves it
 through a core register: `ldr r0, [r4, #0x58]` / `str r0, [r4, #0x60]`. Where the same value also feeds
 arithmetic, it uses VFP (`vldr`, `vstr`). 5.04 build 82 uses VFP for both. This is not something a source edit
-reaches. The field is an `f32` in every case checked, and `phase5_attempts.csv` logs the seven near misses
+reaches. The field is an `f32` in every case checked, and `match_attempts.csv` logs the seven near misses
 it blocks.
 
 **The probe.** `tools/probes/float_copy.cpp` is plain C:

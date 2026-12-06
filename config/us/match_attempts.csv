@@ -454,3 +454,19 @@ day,address,name,outcome,words_off,reason
 4,004ec940,func_8099FD7C,near_miss,4,"permuter trial (9 natural passes, 5 min, then 160 s without perm_temp_for_expr): not run, the saved body no longer compiles to the function under the current headers"
 4,004bf14c,ObjMakekinsuta_Destroy,near_miss,2,"permuter trial (9 natural passes, 5 min, then 160 s without perm_temp_for_expr): not run, no body over MM3D's headers saved from the earlier attempt"
 4,0044692c,func_80B163C4,near_miss,3,"permuter trial (9 natural passes, 5 min, then 160 s without perm_temp_for_expr): not run, no body over MM3D's headers saved from the earlier attempt"
+5,004e6f74,EnDinofos_EnableBumperCollision,match,,"the actor's real address (0x444140, ported before under this file's name, is another actor's and is FUN_00444140 now)"
+5,0056af2c,EnDinofos_Idle,match,,"the actor's real address (0x444140, ported before under this file's name, is another actor's and is FUN_00444140 now)"
+5,0027ed8c,EnDinofos_TurnToPlayer,match,,"the actor's real address (0x444140, ported before under this file's name, is another actor's and is FUN_00444140 now)"
+5,0033c640,EnDinofos_Recoil,match,,"the actor's real address (0x444140, ported before under this file's name, is another actor's and is FUN_00444140 now)"
+5,0046e534,func_80B15B1C,match,,"MM3D's timers, two-argument cutscene calls and its GET_20 collision toggle, noted in the file"
+5,0046e580,FUN_0046e580,match,,"MM3D's timers, two-argument cutscene calls and its GET_20 collision toggle, noted in the file"
+5,0046e4d0,FUN_0046e4d0,match,,"MM3D's timers, two-argument cutscene calls and its GET_20 collision toggle, noted in the file"
+5,003eba60,func_80B161A0,match,,"MM3D's timers, two-argument cutscene calls and its GET_20 collision toggle, noted in the file"
+5,0034492c,func_80B16400,match,,"MM3D's timers, two-argument cutscene calls and its GET_20 collision toggle, noted in the file"
+5,003c0e44,func_80B16520,match,,"MM3D's timers, two-argument cutscene calls and its GET_20 collision toggle, noted in the file"
+5,00446850,func_80B165A0,match,,found as the out-of-line copy func_80B16520 takes the address of; not on the candidate list
+5,0041635c,func_80B15A68,near_miss,7,the entry pointer and self + 0x200 in swapped registers (r5/r6); two declaration variants tried
+5,003841c8,func_80B15E78,near_miss,11,the table base and the entry in swapped registers (r5/r6); two variants tried
+5,00383f14,func_80B160DC,near_miss,,"176 bytes where the game has 140: armcc inlines func_80B15B1C, which the game calls; needs the rest of the file"
+5,003eb1fc,func_80B15F88,skipped,,"MM3D reads D_80B16AF0's comparison from two PlayState words (0xC4BC, 0xCE20) where mm compares a static with gameplayFrames; not identified yet"
+5,003447ac,func_80B162AC,skipped,,"MM3D walks an actor list (next at +0x134, Actor_Kill on type 1) before the hit test; not in mm"
