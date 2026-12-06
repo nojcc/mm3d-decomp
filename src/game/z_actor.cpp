@@ -3,9 +3,9 @@
  * src/game/z_actor.cpp. Function bodies unchanged: Actor_Kill, Actor_Find, Actor_IsFacingAndNearPlayer, Actor_SetScale,
  * FUN_00503b04, Actor_ApplyDamage, Actor_IsFacingPlayer, FUN_004e81c4, ActorShape_Init,
  * FUN_004c6fe4, ActorShadow_DrawHorse, Actor_ProcessInitChain; Actor_IsFacingAndNearPlayer's
- * yDistToPlayer is MM's playerHeightRel. The Actor fields they read are MM3D's (include/z3Dactor.h). From zeldaret/mm
- * (https://github.com/zeldaret/mm, CC0-1.0), commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/code/z_actor.c:
- * FUN_004e81bc and the Flags_* functions (the switch and collectible flags too); FUN_004d42d4 has
+ * yDistToPlayer is MM's playerHeightRel. The Actor fields they read are MM3D's (include/z3Dactor.h).
+ * From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0), commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69,
+ * src/code/z_actor.c: FUN_004e81bc and the Flags_* functions (the switch and collectible flags too); FUN_004d42d4 has
  * no N64 counterpart and is written like Flags_UnsetClear; Actor_GetSlopeDirection, Actor_WorldDistXYZToActor,
  * Actor_ActorAIsFacingActorB, Actor_ActorAIsFacingAndNearActorB and Actor_TestFloorInDirection, unchanged
  * (Actor_WorldYawTowardActor is static: MM3D inlines it and has no copy of its own); Player_IsFacingActor reads the
@@ -14,7 +14,8 @@
  * func_800B8C20, Actor_KillAllWithMissingObject and Actor_OtherIsTargeted are unchanged; ActorListEntry's first is head
  * here. Also from mm's z_actor.c, unchanged: Actor_IsTargeted, Actor_SetClosestSecretDistance,
  * Actor_UpdateVelocityWithoutGravity, Actor_SetDropFlagJntSph, Actor_FindNearby, Actor_RequestQuake, func_800BC444
- * (func_800BC1B4 static: MM3D inlines it) and Attention_ShouldReleaseLockOn (Attention_ActorIsInRange static, inlined);
+ * (func_800BC1B4 static: MM3D inlines it), func_800B7128 (func_800B7118 static, inlined) and
+ * Attention_ShouldReleaseLockOn (Attention_ActorIsInRange static, inlined);
  * with MM3D's constants: Actor_PlaySfx_FlaggedTimer's thresholds are 60 and 150 (mm: 40 and 100),
  * Player_GetRunSpeedLimit's first speed is 8.0f (mm: 15.0f), Player_GetHeight's Zora height is 74.0f (mm: 68.0f);
  * Actor_SetClosestSecretDistance compares the player's distance with the actor's, where mm compares the actor's with
