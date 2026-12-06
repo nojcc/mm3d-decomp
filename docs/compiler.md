@@ -3,7 +3,10 @@
 MM3D was compiled with **ARM Compiler 5.04, build 82** (`armcc`), not the RVCT
 4.0 build 821 that Ocarina of Time 3D uses.
 
-**Status: confirmed** (2026-12-05): armcc 5.04 build 82 with `-O3 -Otime`. Two things settle it:
+**Status: confirmed for code without pure float copies** (2026-12-05; the limit found 2026-12-06): armcc 5.04
+build 82 with `-O3 -Otime`. Where the game copies a float without doing arithmetic on it, it copies through
+integer registers, and 5.04 b82 does not, under any option ("Pure float copies" below). Two things settle the
+rest:
 
 - `tools/flag_probe.py` recompiled all 283 matched C functions under each flag combination. With
   `-O3 -Otime`, 0 differ from `code.bin`; every other combination leaves 126 or more different
@@ -71,6 +74,81 @@ Start from OoT3D's flags:
   2026-12-05, of 283 functions: `-O3 -Otime` 0 differ, `-O2 -Otime` 126, `-O3 -Ospace` 151,
   `-O2 -Ospace` 197. The eight probe functions alone were too small to tell.
 - 1.0 and 1.1 use the same build: the probe functions are byte-identical in both.
+
+## Pure float copies
+
+Where the game only copies a float (to another field, or into a stack `Vec3f` before a call), it moves it
+through a core register: `ldr r0, [r4, #0x58]` / `str r0, [r4, #0x60]`. Where the same value also feeds
+arithmetic, it uses VFP (`vldr`, `vstr`). 5.04 build 82 uses VFP for both. This is not something a source edit
+reaches. The field is an `f32` in every case checked, and `phase5_attempts.csv` logs the seven near misses
+it blocks.
+
+**The probe.** `tools/probes/float_copy.cpp` is plain C:
+
+- a field copied to two others after a call (as `EnWallmas_Die`, `0x555048`);
+- a position copied member by member to a stack `Vec3f` (as `EnHitTag_WaitForHit`, `0x58BF84`);
+- a control where the copied field also feeds arithmetic (as `0x4AEF04`).
+
+`tools/probes/float_copy.py` classifies how each loads the field, and reads the game's three functions the
+same way from your `code.bin`:
+
+| | copy_field | copy_to_stack | control_arith |
+|---|---|---|---|
+| the game | ldr | ldr | vldr |
+| 5.04 b82, the build's flags | vldr | vldr | vldr |
+
+**No option does it.** `float_copy.py --combos` starts from the build's flags and changes one option at a
+time:
+
+- every `--fpmode`;
+- every `--fpu` and `--cpu` the compiler lists;
+- `-O0` to `-O3` with `-Otime` and `-Ospace`;
+- 33 documented options on float code or load/store selection: `--apcs=/hardfp` and `/softfp`,
+  `--unaligned_access`, `--split_ldm`, `--retain`, `--memaccess`, `--vectorize`, inlining,
+  `--no_data_reorder`, `--reduce_paths`, `--library_interface`, `--c90` and `--c99`, among others.
+
+It then tries every pair and triple of the 17 distinct outputs those produce. Of 438 variants, none gives
+ldr, ldr, vldr. Every accepted variant gives either vldr, vldr, vldr, or ldr, ldr, ldr: a CPU without
+VFP, or `--fpu=SoftVFP`, where the arithmetic leaves VFP too.
+
+**Older builds do it, but match nothing else.** `float_copy.py --builds` runs the probe under every build in
+`tools_cache/armcc`, and `flag_probe.py --armcc` recompiles the placed C under each, with the build's flags:
+
+| Build | Probe | Placed functions that differ (of 497) |
+|---|---|---|
+| 4.0 b771, b821, b865, b902 | vldr, vldr, vldr | 358 |
+| 4.1 b561 | vldr, vldr, vldr | 358 |
+| 4.1 b713 | **ldr, ldr, vldr** | 222 |
+| 4.1 b791, b844, b921, b1049, b1440, b1454 | **ldr, ldr, vldr** | 209 |
+| 4.1 b894 | **ldr, ldr, vldr** | 210 |
+| **5.04 b82** | vldr, vldr, vldr | **0** |
+
+The game's float copies are what RVCT 4.1 from build 713 on does. The rest of the game is what 5.04 b82 does,
+and no 4.1 build comes close.
+
+**The leading explanation: a different 5.x build.** ARM Compiler 5 grew out of RVCT 4.1, so a 5.x build
+earlier than 5.04 b82, or another 5.04 build, may still copy floats through core registers while generating
+everything else as b82 does. No build on hand can test this. To check, compile `float_copy.cpp` and the
+placed C (`flag_probe.py --armcc`):
+
+- ARM Compiler 5.01, 5.02 and 5.03, any build;
+- 5.04 builds other than b82;
+- 5.05 and 5.06, the less likely since they come after b82.
+
+None of these is in the `decompme/compilers` archive. A build that gives ldr, ldr, vldr on the probe and 0
+of 497 on the placed C would replace b82.
+
+**What it means for matching.** Plain C with b82 never gives these copies, so a function with a pure float
+copy cannot match. `float_copy.py --sites` counts them in the game: 1,893 copies of a float field through
+a core register outside the placed C, and 0 inside it. Such functions stay near misses. No unions,
+integer-typed fields, `memcpy` or other workarounds stand in for them.
+
+```bash
+python3 tools/probes/float_copy.py --combos     # the game, the build's flags, the option sweep
+python3 tools/probes/float_copy.py --builds     # the probe under every build in tools_cache/armcc
+python3 tools/flag_probe.py --armcc tools_cache/armcc/4.1/b1454/bin/armcc.exe
+python3 tools/probes/float_copy.py --sites      # the game's float copies, placed and not
+```
 
 ## C++
 

@@ -2,15 +2,22 @@
 """Compile every C file with other optimisation flags and count the placed functions that stop matching.
 
     tools/docker-build.sh python3 tools/flag_probe.py
+    tools/docker-build.sh python3 tools/flag_probe.py --armcc tools_cache/armcc/4.1/b1454/bin/armcc.exe
+
+With --armcc, each compiler given compiles with the build's own flags instead (a file it fails to compile is
+counted, and its functions are left out of the comparison).
 
 The build's flags end in -O3 -Otime (docs/compiler.md). For each variant this recompiles src/ into a scratch
-directory and compares each C function with code.bin at its address, masking the words a relocation fills
+directory, with NON_MATCHING defined as the build compiles, and compares each placed C function with code.bin at its address, masking the words a relocation fills
 in and the branches to the next instruction that compile.py turns into NOPs. The build's own flags must
 come out with no differences, which checks the comparison itself.
 """
 
+import argparse
 import os
+import re
 import struct
+import subprocess
 import sys
 import tempfile
 from concurrent.futures import ThreadPoolExecutor
@@ -27,22 +34,34 @@ VARIANTS = [["-O3", "-Otime"], ["-O2", "-Otime"], ["-O3", "-Ospace"], ["-O2", "-
 NOP, B_NEXT = 0xE320F000, 0xEAFFFFFF
 
 
-def compile_variant(srcs, opt, outdir):
+def compile_variant(srcs, opt, outdir, armcc=None):
+    """Objects of every source; a source the compiler rejects is left out (the count is returned too)."""
     flags = [f for f in build.CFLAGS if f not in ("-O3", "-Otime")] + opt
 
     def one(src):
         obj = outdir / (src.relative_to(ROOT).as_posix().replace("/", "__") + ".o")
-        cmd = ["wibo", str(build.ARMCC), "-c", *flags]
+        # as the build: every file with NON_MATCHING defined, so its context C keeps the data layout
+        cmd = ["wibo", str(armcc or build.ARMCC), "-c", *flags, "-DNON_MATCHING"]
         for inc in build.INCLUDES:
             cmd += ["-I", str(ROOT / inc)]
-        build.run(cmd + [str(src), "-o", str(obj)], cwd=ROOT)
-        return obj
+        if armcc is None:
+            build.run(cmd + [str(src), "-o", str(obj)], cwd=ROOT)
+            return obj
+        r = subprocess.run(cmd + [str(src), "-o", str(obj)], cwd=ROOT, capture_output=True)
+        return obj if r.returncode == 0 and obj.exists() else None
 
     with ThreadPoolExecutor(max_workers=max(1, (os.cpu_count() or 2) - 1)) as ex:
-        return list(ex.map(one, srcs))
+        objs = list(ex.map(one, srcs))
+    return [o for o in objs if o], sum(o is None for o in objs)
+
+
+def placed_addresses():
+    ld = (ROOT / "build" / "us" / "code.ld").read_text()
+    return {int(a, 16) for a in re.findall(r"\.c_([0-9a-f]{8}) 0x[0-9a-f]+ : \{ \S+\(i\.", ld)}
 
 
 def compare(objs, names, functions, code):
+    placed = placed_addresses()
     total, differ = 0, []
     for obj in objs:
         e = Elf.load(obj)
@@ -54,7 +73,8 @@ def compare(objs, names, functions, code):
             funcs = [
                 y for y in syms if y["shndx"] == s["index"] and y["type"] == STT_FUNC and y["name"] != "__switch$$"
             ]
-            if not funcs or funcs[0]["name"] not in names:
+            # placed functions only: a NON_MATCHING context function is compiled but never placed
+            if not funcs or funcs[0]["name"] not in names or names[funcs[0]["name"]] not in placed:
                 continue
             name = funcs[0]["name"]
             addr = names[name]
@@ -79,13 +99,28 @@ def compare(objs, names, functions, code):
 
 
 def main():
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--armcc", action="append", help="another armcc.exe to compile with, with the build's flags")
+    args = ap.parse_args()
     code = build.ORIG.read_bytes()
     names = build.symbols.addresses()
     functions = build.load_functions()
     srcs = build.sources()
+    if args.armcc:
+        for armcc in args.armcc:
+            with tempfile.TemporaryDirectory() as tmp:
+                objs, failed = compile_variant(srcs, ["-O3", "-Otime"], Path(tmp), ROOT / armcc)
+                total, differ = compare(objs, names, functions, code)
+            print(
+                "%-44s %d of %d C functions differ (%d of %d files did not compile)"
+                % (armcc, len(differ), total, failed, len(srcs))
+            )
+            for name, why in differ[:5]:
+                print("    %s: %s" % (name, why))
+        return 0
     for opt in VARIANTS:
         with tempfile.TemporaryDirectory() as tmp:
-            objs = compile_variant(srcs, opt, Path(tmp))
+            objs, _failed = compile_variant(srcs, opt, Path(tmp))
             total, differ = compare(objs, names, functions, code)
         print("%-16s %d of %d C functions differ" % (" ".join(opt), len(differ), total))
         for name, why in differ[:5]:
