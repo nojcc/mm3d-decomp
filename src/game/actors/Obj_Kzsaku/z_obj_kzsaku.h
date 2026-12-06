@@ -19,6 +19,7 @@ typedef struct ObjKzsaku {
     /* 0x210 */ ObjKzsakuActionFunc actionFunc;
     /* 0x214 */ f32 raisedAmount;
     /* 0x218 */ s32 switchFlag;
+    /* 0x21C */ s16 timer;
 } ObjKzsaku;
 
 void ObjKzsaku_Rise(ObjKzsaku* self, PlayState* play); // 0x32DF0C
