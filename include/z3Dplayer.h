@@ -62,15 +62,35 @@ typedef enum PlayerMask {
 
 // A cutscene action the player is put in (Player_SetCsActionWithHaltedActors); from zeldaret/mm (CC0-1.0),
 // commit c632c7afa7c1, include/z64player.h, as far as it is used.
+#define PLAYER_CSACTION_NONE 0
 #define PLAYER_CSACTION_4 4
+#define PLAYER_CSACTION_5 5
+#define PLAYER_CSACTION_END 6
 #define PLAYER_CSACTION_WAIT 7
 
+// From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64player.h.
+#define PLAYER_STATE3_HOSTILE_LOCK_ON (1 << 31)
+
 // The player actor, as far as it is known; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64player.h.
-// MM3D's fields keep mm's offsets from the end of Actor.
+// The offsets are MM3D's, from the functions that read each field.
 typedef struct Player {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ char unk_1F8[0x7];
     /* 0x1FF */ uint8_t transformation; // PLAYER_FORM_*
+    /* 0x200 */ char unk_200[0x6E4];
+    /* 0x8E4 */ Actor* heldActor;
+    /* 0x8E8 */ char unk_8E8[0x38];
+    /* 0x920 */ Actor* interactRangeActor;
+    /* 0x924 */ char unk_924[0x8];
+    /* 0x92C */ u8 csAction; // PLAYER_CSACTION_*
+    /* 0x92D */ char unk_92D[0x3];
+    /* 0x930 */ Actor* csActor;
+    /* 0x934 */ char unk_934[0x1E];
+    /* 0x952 */ union {
+        s16 haltActorsDuringCsAction; // Player_SetCsActionWithHaltedActors
+    } cv;
+    /* 0x954 */ char unk_954[0x11464];
+    /* 0x11DB8 */ u32 stateFlags3; // PLAYER_STATE3_*
 } Player;
 
 #endif

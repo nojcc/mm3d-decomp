@@ -1,17 +1,18 @@
 /* armcc 5.04 b82 matched TU. */
-/* From zeldaret/oot3d (https://github.com/zeldaret/oot3d, CC0-1.0),
- * commit 3a4fc4f9f99711d7935be6e21956f01e4fb8566b, src/game/z_actor.cpp.
- * Function bodies unchanged: Actor_Kill, Actor_Find, Actor_IsFacingAndNearPlayer, Actor_SetScale,
- * Actor_WorldDistXZToPoint, Actor_ApplyDamage, Actor_IsFacingPlayer, Actor_WorldYawTowardPoint,
- * ActorShape_Init, ActorShadow_DrawWhiteCircle, ActorShadow_DrawHorse, Actor_ProcessInitChain;
- * Actor_IsFacingAndNearPlayer's yDistToPlayer is MM's playerHeightRel. The Actor fields they read are
- * MM3D's (include/z3Dactor.h). From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
- * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/code/z_actor.c:
+/* From zeldaret/oot3d (https://github.com/zeldaret/oot3d, CC0-1.0), commit 3a4fc4f9f99711d7935be6e21956f01e4fb8566b,
+ * src/game/z_actor.cpp. Function bodies unchanged: Actor_Kill, Actor_Find, Actor_IsFacingAndNearPlayer, Actor_SetScale,
+ * Actor_WorldDistXZToPoint, Actor_ApplyDamage, Actor_IsFacingPlayer, Actor_WorldYawTowardPoint, ActorShape_Init,
+ * ActorShadow_DrawWhiteCircle, ActorShadow_DrawHorse, Actor_ProcessInitChain; Actor_IsFacingAndNearPlayer's
+ * yDistToPlayer is MM's playerHeightRel. The Actor fields they read are MM3D's (include/z3Dactor.h). From zeldaret/mm
+ * (https://github.com/zeldaret/mm, CC0-1.0), commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/code/z_actor.c:
  * Actor_WorldPitchTowardPoint and the Flags_* functions (the switch and collectible flags too); Flags_UnsetTreasure has
  * no N64 counterpart and is written like Flags_UnsetClear; Actor_GetSlopeDirection, Actor_WorldDistXYZToActor,
  * Actor_ActorAIsFacingActorB, Actor_ActorAIsFacingAndNearActorB and Actor_TestFloorInDirection, unchanged
  * (Actor_WorldYawTowardActor is static: MM3D inlines it and has no copy of its own); Player_IsFacingActor reads the
- * player as the head of the player category's list, where the N64 game's GET_PLAYER casts it to Player*. */
+ * player as the head of the player category's list, where the N64 game's GET_PLAYER casts it to Player*.
+ * Actor_FindSharedMemoryEntry, Player_SetCsAction, Player_SetCsActionWithHaltedActors, Actor_TextboxIsClosing,
+ * func_800B8C20, Actor_KillAllWithMissingObject and Actor_OtherIsTargeted are unchanged; ActorListEntry's first is head
+ * here. */
 #include "global.h"
 #include "game/actors/En_Box/z_en_box.h"
 
@@ -298,5 +299,95 @@ s16 Actor_TestFloorInDirection(Actor* actor, PlayState* play, f32 distance, s16 
 void Actor_SetSpeeds(Actor* actor, f32 speed) {
     actor->speed = Math_CosS(actor->world.rot.x) * speed;
     actor->velocity.y = -Math_SinS(actor->world.rot.x) * speed;
+}
+
+void* Actor_FindSharedMemoryEntry(PlayState* play, s16 id) {
+    ActorSharedMemoryEntry* entry = play->actorCtx.actorSharedMemory;
+    s32 i;
+
+    for (i = 0; i < ARRAY_COUNT(play->actorCtx.actorSharedMemory); i++) {
+        if (id == entry->id) {
+            return entry->ptr;
+        }
+
+        entry++;
+    }
+
+    return NULL;
+}
+
+s32 Player_SetCsAction(PlayState* play, Actor* csActor, u8 csAction) {
+    Player* player = GET_PLAYER(play);
+
+    if ((player->csAction == PLAYER_CSACTION_5) ||
+        ((csAction == PLAYER_CSACTION_END) && (player->csAction == PLAYER_CSACTION_NONE))) {
+        return false;
+    }
+
+    player->csAction = csAction;
+    player->csActor = csActor;
+    player->cv.haltActorsDuringCsAction = false;
+    return true;
+}
+
+s32 Player_SetCsActionWithHaltedActors(PlayState* play, Actor* csActor, u8 csAction) {
+    Player* player = GET_PLAYER(play);
+
+    if (Player_SetCsAction(play, csActor, csAction)) {
+        player->cv.haltActorsDuringCsAction = true;
+        return true;
+    }
+    return false;
+}
+
+s32 Actor_TextboxIsClosing(Actor* actor, PlayState* play) {
+    if (Message_GetState(&play->msgCtx) == TEXT_STATE_CLOSING) {
+        actor->flags &= ~ACTOR_FLAG_TALK;
+        return true;
+    }
+
+    return false;
+}
+
+void func_800B8C20(Actor* actorA, Actor* actorB, PlayState* play) {
+    Actor* parent = actorA->parent;
+
+    if (parent->id == ACTOR_PLAYER) {
+        Player* player = (Player*)parent;
+
+        player->heldActor = actorB;
+        player->interactRangeActor = actorB;
+    }
+
+    parent->child = actorB;
+    actorB->parent = parent;
+    actorA->parent = NULL;
+}
+
+void Actor_KillAllWithMissingObject(PlayState* play, ActorContext* actorCtx) {
+    Actor* actor;
+    s32 category;
+
+    for (category = 0; category < ACTORCAT_COUNT; category++) {
+        actor = actorCtx->actorLists[category].head;
+
+        while (actor != NULL) {
+            if (!Object_IsLoaded(&play->objectCtx, actor->objectSlot)) {
+                Actor_Kill(actor);
+            }
+
+            actor = actor->next;
+        }
+    }
+}
+
+s32 Actor_OtherIsTargeted(PlayState* play, Actor* actor) {
+    Player* player = GET_PLAYER(play);
+
+    if ((player->stateFlags3 & PLAYER_STATE3_HOSTILE_LOCK_ON) && !actor->isLockedOn) {
+        return true;
+    }
+
+    return false;
 }
 }

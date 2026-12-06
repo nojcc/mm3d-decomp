@@ -73,7 +73,7 @@ typedef struct PlayState {
     /* 0x0A7A */ char unk_0A7A[0x36];
     /* 0x0AB0 */ CollisionContext colCtx; // Camera_GetFloorYLayer
     /* 0x20B0 */ ActorContext actorCtx;
-    /* 0x2320 */ char unk_2320[0x108];
+    /* 0x238C */ char unk_238C[0x9C];
     /* 0x2428 */ CutsceneContext csCtx;
     /* 0x2690 */ char unk_2690[0x155C];
     /* 0x3BEC */ SaveWriter saveWriter; // a statue's save (docs/save.md)

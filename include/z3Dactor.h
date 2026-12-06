@@ -129,8 +129,8 @@ typedef struct Actor {
     /* 0x003 */ int8_t room;
     /* 0x004 */ uint32_t flags;
     /* 0x008 */ PosRot home;
-    /* 0x01C */ int16_t params; // what the spawner asks of this actor; each actor reads it its own way
-    /* 0x01E */ char unk_01E[0x1];
+    /* 0x01C */ int16_t params;        // what the spawner asks of this actor; each actor reads it its own way
+    /* 0x01E */ int8_t objectSlot;     // its object's slot in the ObjectContext
     /* 0x01F */ u8 attentionRangeType; // ATTENTION_RANGE_*
     /* 0x020 */ char unk_020[0x2];
     /* 0x022 */ s16 halfDaysBits; // mm's, at 0x20 there and u16; passed on to the actors it spawns
@@ -165,7 +165,8 @@ typedef struct Actor {
     /* 0x104 */ f32 cullingVolumeScale;
     /* 0x108 */ f32 cullingVolumeDownward;
     /* 0x10C */ Vec3f prevPos; // world.pos before this frame's update
-    /* 0x118 */ char unk_118[0x2];
+    /* 0x118 */ u8 isLockedOn; // Actor_OtherIsTargeted
+    /* 0x119 */ char unk_119[0x1];
     /* 0x11A */ uint16_t textId; // the message a check or a talk opens
     /* 0x11C */ char unk_11C[0xA];
     /* 0x126 */ uint8_t dropFlag; // DROPFLAG_*: what Item_DropCollectibleRandom drops; the N64 game's +0x11E
@@ -375,6 +376,14 @@ typedef struct ActorContextSceneFlags {
 // ActorContext.flags; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64actor.h, as far as it is used.
 #define ACTORCTX_FLAG_0 (1 << 0)
 
+// An actor's entry in ActorContext's shared memory; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
+// include/z64actor.h.
+typedef struct ActorSharedMemoryEntry {
+    /* 0x0 */ s16 id;
+    /* 0x2 */ s8 isDynamicallyInitialised;
+    /* 0x4 */ void* ptr;
+} ActorSharedMemoryEntry; // size = 0x8
+
 typedef struct ActorContext {
     /* 0x000 */ char unk_000[0x3];
     /* 0x003 */ uint8_t lensActive; // the Lens of Truth is on
@@ -384,6 +393,8 @@ typedef struct ActorContext {
     /* 0x010 */ ActorListEntry actorLists[ACTORCAT_COUNT];
     /* 0x0A0 */ char unk_0A0[0x1A4];
     /* 0x244 */ ActorContextSceneFlags sceneFlags;
-} ActorContext; // size = 0x270
+    /* 0x270 */ char unk_270[0x2C];
+    /* 0x29C */ ActorSharedMemoryEntry actorSharedMemory[8]; // Actor_FindSharedMemoryEntry
+} ActorContext;                                              // size = 0x2DC
 
 #endif
