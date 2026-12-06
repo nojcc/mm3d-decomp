@@ -19,4 +19,14 @@ void EnBaguo_UndergroundIdle(EnBaguo* self, PlayState* play) {
     }
     self->actor.shape.rot.y = self->actor.world.rot.y;
 }
+
+// MM3D's frame count: past 38 where mm has 26 and up.
+void EnBaguo_PostDetonation(EnBaguo* self, PlayState* play) {
+    if (self->timer == 0) {
+        Actor_Kill(&self->actor);
+    }
+    if (self->timer > 38) {
+        CollisionCheck_SetAT(play, &play->colChkCtx, &self->collider.base);
+    }
+}
 }

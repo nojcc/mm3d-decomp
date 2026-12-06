@@ -11,7 +11,10 @@ extern "C" {
 
 typedef struct EnTrt {
     /* 0x0000 */ Actor actor;
-    /* 0x01F8 */ char unk_1F8[0xE52];
+    /* 0x01F8 */ char unk_1F8[0xE22];
+    /* 0x101A */ s16 blinkTimer;
+    /* 0x101C */ s16 eyeTexIndex;
+    /* 0x101E */ char unk_101E[0x2C];
     /* 0x104A */ u16 textId;
 } EnTrt;
 

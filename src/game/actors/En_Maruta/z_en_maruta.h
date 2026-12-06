@@ -9,11 +9,18 @@
 extern "C" {
 #endif
 
+struct EnMaruta;
+
+typedef void (*EnMarutaActionFunc)(struct EnMaruta*, PlayState*);
+
 typedef struct EnMaruta {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0xE6];
+    /* 0x1F8 */ EnMarutaActionFunc actionFunc;
+    /* 0x1FC */ char unk_1FC[0xE2];
     /* 0x2DE */ s16 timer;
 } EnMaruta;
+
+void EnMaruta_InPositionWhole(EnMaruta* self, PlayState* play); // 0x2E41C8
 
 #ifdef __cplusplus
 }

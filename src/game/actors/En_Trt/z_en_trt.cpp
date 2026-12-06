@@ -24,4 +24,23 @@ void EnTrt_Goodbye(EnTrt* self, PlayState* play) {
         }
     }
 }
+
+// MM3D's frame counts: 30 and 6 where mm has 20 and 3; it tests the eye index against 3, mm against 2.
+void EnTrt_NodOff(EnTrt* self) {
+    s16 decr = self->blinkTimer - 1;
+    s16 eyeTexIndex;
+
+    if (decr != 0) {
+        self->blinkTimer = decr;
+        return;
+    }
+    eyeTexIndex = self->eyeTexIndex + 1;
+    if (eyeTexIndex >= 3) {
+        self->eyeTexIndex = 1;
+        self->blinkTimer = 30;
+    } else {
+        self->eyeTexIndex = eyeTexIndex;
+        self->blinkTimer = 6;
+    }
+}
 }
