@@ -54,4 +54,20 @@ void ObjHgdoor_HandleCutscene(ObjHgdoor* self, PlayState* play) {
         self->cueId = 99;
     }
 }
+
+static void ObjHgdoor_Open(ObjHgdoor* self) {
+    self->dyna.actor.shape.rot.y = self->dyna.actor.home.rot.y;
+    if (OBJHGDOOR_IS_RIGHT_DOOR(&self->dyna.actor)) {
+        self->dyna.actor.shape.rot.y += self->rotation;
+    } else {
+        self->dyna.actor.shape.rot.y -= self->rotation;
+    }
+}
+
+void ObjHgdoor_Update(Actor* thisx, PlayState* play) {
+    ObjHgdoor* self = (ObjHgdoor*)thisx;
+
+    self->actionFunc(self, play);
+    ObjHgdoor_Open(self);
+}
 }

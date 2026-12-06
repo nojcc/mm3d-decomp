@@ -23,4 +23,11 @@ void func_80A3A484(EnElfgrp* self, PlayState* play) {
         self->timer = 45;
     }
 }
+
+void func_80A3A0AC(EnElfgrp* self, PlayState* play) {
+    if (!Cutscene_IsCueInChannel(play, CS_CMD_ACTOR_CUE_100)) {
+        self->actionFunc = EnElfgrp_DoNothing;
+        CutsceneManager_Stop(self->actor.csId);
+    }
+}
 }

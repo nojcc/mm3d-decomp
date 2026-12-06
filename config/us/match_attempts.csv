@@ -617,3 +617,14 @@ day,address,name,outcome,words_off,reason
 6,0030b950,func_808B04E4,skipped,,"mislabeled: stores the constant 40, not home.rot.y"
 6,003798e8,EnFamos_SetupAttack,skipped,,"the EnFamos header has none of its fields (collider at 0x528, timer 0x4F4, actionFunc 0x4EC)"
 6,0030c3ec,EnMaruta_StopBouncing,skipped,,mislabeled: no gravity store; halfwords at 0x928 and 0x92C
+6,00465a28,ObjHgdoor_Update,match,,mm's code with ObjHgdoor_Open inlined
+6,002b9a64,EnMttag_WaitForIntroCutsceneToEnd,match,,mm's code
+6,004c5258,func_80938728,match,,mm's code; unk_200 is at 0x2C0
+6,002d1084,func_80BD5B04,near_miss,3,the game copies home.pos.y to world.pos.y through a core register (core-copy)
+6,00465734,EnNnh_Dialogue,skipped,,mislabeled: its actionFunc is at 0x20C; EnNnh's is at 0x250 and its Dialogue is 0x326304
+6,0046e5e4,func_80C0AB14,skipped,,"mislabeled: timer 0x630 and +35.0f, not 110 and +365.0f"
+6,005476dc,func_809AC68C,skipped,,mislabeled: resets the timer to 98 when it runs out
+6,002457c4,FUN_002457c4,match,,mm's code
+6,002cc500,func_80A3A0AC,match,,mm's code
+6,0047d7a0,EnNnh_Update,near_miss,4,the game loads actionFunc before it saves play in r5
+6,002473ec,EnGirlA_CanBuyFairy,skipped,,"mislabeled: tests func_001F3D5C(0x38) for 0x38, not an empty bottle"

@@ -24,4 +24,16 @@ void EnNnh_Dialogue(EnNnh* self, PlayState* play) {
         EnNnh_SetupWaitForDialogue(self);
     }
 }
+
+#ifdef NON_MATCHING
+// 4 words off: the game loads actionFunc before it saves play in r5; this saves play first.
+void EnNnh_Update(Actor* thisx, PlayState* play) {
+    EnNnh* self = (EnNnh*)thisx;
+    s32 pad;
+
+    self->actionFunc(self, play);
+    Collider_UpdateCylinder(&self->actor, &self->collider);
+    FUN_002130a4(play, &play->colChkCtx, &self->collider.base);
+}
+#endif
 }

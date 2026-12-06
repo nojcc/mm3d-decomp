@@ -198,6 +198,8 @@ void Collider_UpdateCylinder(struct Actor* actor, ColliderCylinder* cyl); // 0x2
 s32 Collider_InitAndSetCylinder(struct PlayState* play, ColliderCylinder* cyl, struct Actor* actor,
                                 ColliderCylinderInit* src);                                             // 0x20D5EC
 s32 CollisionCheck_SetAC(struct PlayState* play, CollisionCheckContext* colChkCtx, Collider* collider); // 0x212BCC
+s32 FUN_002130a4(struct PlayState* play, CollisionCheckContext* colChkCtx,
+                 Collider* collider); // mm's CollisionCheck_SetOC
 s32 CollisionCheck_SetAT(struct PlayState* play, CollisionCheckContext* colChkCtx, Collider* collider); // 0x2201E8
 void CollisionCheck_SetOCvsOC(struct PlayState* play, Collider* leftCol, ColliderElement* leftElem, Vec3f* leftPos,
                               Collider* rightCol, ColliderElement* rightElem, Vec3f* rightPos,
