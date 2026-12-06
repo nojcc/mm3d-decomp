@@ -33,7 +33,7 @@ u16 Environment_GetTimeSpeed(PlayState* play) {
 u8 Environment_IsFinalHours(PlayState* play) {
     u8 ret = false;
 
-    if ((gCommonData.save.day == 3) && (gCommonData.save.time < CLOCK_TIME(6, 0))) {
+    if ((gCommonData.save.day == 3) && (CURRENT_TIME < CLOCK_TIME(6, 0))) {
         ret = true;
     }
 
