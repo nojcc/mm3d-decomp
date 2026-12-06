@@ -68,3 +68,6 @@ address,name,outcome,reason
 0037b2bc,BgCraceMovebg_ClosingDoor_WaitToClose,near_miss,store order: the original writes world.pos.y first and doorHeight/targetDoorHeight with one vstmia
 004186bc,ObjOshihiki_SetupOnScene,near_miss,literal pool order of -1.0f and 0.0f; putting gravity last fixes the pool but moves its store
 00418628,func_80938298,near_miss,register choice r0 vs r1 for the stored 3; also needs unk_1E8 called with play
+00296a54,Cutscene_ActorTranslateAndYaw,near_miss,inlined Cutscene_ActorTranslate: three vstr instead of vstmia and register order; 4 bytes long
+003f1b20,Cutscene_ActorTranslate,near_miss,register order s16-s18 swapped; original stores z with vstr and x/y with vstmia
+004d42ec,Actor_OnScreen,near_miss,with x/y products in locals only the frame differs (sub sp 20 vs 16; 2 words); mm's form is 8 bytes long

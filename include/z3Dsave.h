@@ -173,16 +173,22 @@ typedef enum WeekEventRegHorseRaceState {
     /* 4 */ WEEKEVENTREG_HORSE_RACE_STATE_4
 } WeekEventRegHorseRaceState;
 
-// The time of day (SaveData.time); from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64save.h, without the
+// The time of day (SaveData.time) and the day (SaveData.day); from zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
+// include/z64save.h, without the
 // `(void)0,` it reads the time through.
 #define CURRENT_TIME (gCommonData.save.time)
+#define CURRENT_DAY (gCommonData.save.day % 5)
 
 // SaveData.weekEventReg's flags, packed as (byte << 8) | mask, and the player's form; from zeldaret/mm (CC0-1.0),
 // commit c632c7afa7c1, include/z64save.h, without the `(void)0,` they read through.
 #define PACK_WEEKEVENTREG_FLAG(index, mask) (((index) << 8) | (mask))
 #define WEEKEVENTREG(index) (gCommonData.save.weekEventReg[(index)])
 #define GET_WEEKEVENTREG(index) (WEEKEVENTREG(index))
+#define CHECK_WEEKEVENTREG(flag) (WEEKEVENTREG((flag) >> 8) & ((flag) & 0xFF))
 #define SET_WEEKEVENTREG(flag) (WEEKEVENTREG((flag) >> 8) = GET_WEEKEVENTREG((flag) >> 8) | ((flag) & 0xFF))
+#define WEEKEVENTREG_13_04 PACK_WEEKEVENTREG_FLAG(13, 0x04)
+#define WEEKEVENTREG_13_08 PACK_WEEKEVENTREG_FLAG(13, 0x08)
+#define WEEKEVENTREG_13_10 PACK_WEEKEVENTREG_FLAG(13, 0x10)
 #define WEEKEVENTREG_PLAYED_WIND_FISH_AS_HUMAN PACK_WEEKEVENTREG_FLAG(56, 0x10)
 #define WEEKEVENTREG_PLAYED_WIND_FISH_AS_DEKU PACK_WEEKEVENTREG_FLAG(56, 0x20)
 #define WEEKEVENTREG_PLAYED_WIND_FISH_AS_ZORA PACK_WEEKEVENTREG_FLAG(56, 0x40)
