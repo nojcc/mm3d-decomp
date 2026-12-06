@@ -24,6 +24,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      badge: ${{ steps.badge.outputs.message }}
     steps:
       - name: Checkout (full history for the progress chart)
         uses: actions/checkout@v4
@@ -37,6 +39,10 @@ jobs:
 
       - name: Build the site
         run: python3 tools/site/build.py --out _site
+
+      - name: Read the badge's text
+        id: badge
+        run: echo "message=$(python3 -c 'import json; print(json.load(open("_site/badge.json"))["message"])')" >> "$GITHUB_OUTPUT"
 
       - name: Upload the site
         uses: actions/upload-pages-artifact@v3
@@ -53,3 +59,42 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+  # GitHub shows README images through its proxy (camo), which can keep serving an expired
+  # copy of the badge long after shields.io has the new one. Once shields.io renders the text
+  # just published, purge camo's copy (GitHub's documented way: an HTTP PURGE of the camo URL)
+  # and check that camo now serves it. Purging earlier would let camo re-cache the old badge.
+  refresh-badge:
+    needs: [build, deploy]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Wait for shields.io, then purge GitHub's cached badge
+        env:
+          MESSAGE: ${{ needs.build.outputs.badge }}
+          BADGE: https://img.shields.io/endpoint?url=https%3A%2F%2Fnojcc.github.io%2Fmm3d-decomp%2Fbadge.json
+          REPO_PAGE: https://github.com/${{ github.repository }}
+        run: |
+          echo "badge text: $MESSAGE"
+          # shields.io caches a badge for its cacheSeconds (300, tools/site/build.py).
+          for _ in $(seq 1 60); do
+            curl -fsS "$BADGE" | grep -qF "$MESSAGE" && break
+            sleep 15
+          done
+          curl -fsS "$BADGE" | grep -qF "$MESSAGE" || { echo "shields.io still serves an older badge"; exit 1; }
+          # A camo URL ends in its target URL in hex; 696d672e736869656c64732e696f is img.shields.io.
+          camo=$(curl -fsS "$REPO_PAGE" | grep -o 'https://camo.githubusercontent.com/[0-9a-f]*/[0-9a-f]*' |
+            grep 696d672e736869656c64732e696f | sort -u)
+          [ -n "$camo" ] || { echo "no camo URL for the shields.io badge on $REPO_PAGE"; exit 1; }
+          for url in $camo; do
+            for _ in 1 2 3 4 5; do
+              curl -fsS -X PURGE "$url" >/dev/null
+              if curl -fsS "$url" | grep -qF "$MESSAGE"; then
+                echo "camo serves the new badge: $url"
+                continue 2
+              fi
+              sleep 10
+            done
+            echo "camo still serves an older image: $url"
+            exit 1
+          done
