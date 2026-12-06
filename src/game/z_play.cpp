@@ -3,7 +3,7 @@
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/code/z_play.c.
  * Function bodies unchanged but for `this`, which is `self` in C++ as in zeldaret/oot3d; MM3D's
  * SCREEN_WIDTH and SCREEN_HEIGHT are its own (include/z3Dgfx.h); Play_SetCameraFov's empty `if (1) {}`
- * is left out. */
+ * is left out; Play_CreateSubCamera's NUM_CAMS is CAMERA_COUNT here (include/z3Dcamera.h). */
 #include "global.h"
 
 extern "C" {
@@ -69,5 +69,26 @@ void Play_ClearCamera(PlayState* self, s16 camId) {
         Camera_ChangeStatus(self->cameraPtrs[camIdx], CAM_STATUS_INACTIVE);
         self->cameraPtrs[camIdx] = NULL;
     }
+}
+
+s16 Play_CreateSubCamera(PlayState* self) {
+    s16 subCamId;
+
+    for (subCamId = CAM_ID_SUB_FIRST; subCamId < CAMERA_COUNT; subCamId++) {
+        if (self->cameraPtrs[subCamId] == NULL) {
+            break;
+        }
+    }
+
+    // if no subCameras available
+    if (subCamId == CAMERA_COUNT) {
+        return CAM_ID_NONE;
+    }
+
+    self->cameraPtrs[subCamId] = &self->subCameras[subCamId - CAM_ID_SUB_FIRST];
+    Camera_Init(self->cameraPtrs[subCamId], &self->view, &self->colCtx, self);
+    self->cameraPtrs[subCamId]->camId = subCamId;
+
+    return subCamId;
 }
 }

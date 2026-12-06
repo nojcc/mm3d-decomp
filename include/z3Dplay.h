@@ -57,7 +57,7 @@ typedef struct PlayState {
     /* 0x01F8 */ View view; // the eye is where the frame is drawn from (docs/actors.md)
     /* 0x0244 */ char unk_0244[0x1C4];
     /* 0x0408 */ Camera mainCamera;
-    /* 0x05A0 */ char unk_05A0[0x4C8];
+    /* 0x05A0 */ Camera subCameras[CAMERA_COUNT - 1];
     /* 0x0A68 */ Camera* cameraPtrs[CAMERA_COUNT]; // the main camera first
     /* 0x0A78 */ int16_t activeCamId;              // the index of the camera the view follows
     /* 0x0A7A */ char unk_0A7A[0x36];

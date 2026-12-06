@@ -67,3 +67,4 @@ address,name,outcome,reason
 003d8294,FireObj_SetState,near_miss,4 bytes longer: the original copies size through an integer register
 0037b2bc,BgCraceMovebg_ClosingDoor_WaitToClose,near_miss,store order: the original writes world.pos.y first and doorHeight/targetDoorHeight with one vstmia
 004186bc,ObjOshihiki_SetupOnScene,near_miss,literal pool order of -1.0f and 0.0f; putting gravity last fixes the pool but moves its store
+00418628,func_80938298,near_miss,register choice r0 vs r1 for the stored 3; also needs unk_1E8 called with play
