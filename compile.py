@@ -72,6 +72,29 @@ DROP_SECTIONS = re.compile(
 )
 
 
+# Where each kind of C data goes (docs/versions.md): its section and the segment it must fall in.
+DATA_SECTIONS = {
+    ".constdata": (0x61D000, 0x64B000),  # .rodata
+    ".conststring": (0x61D000, 0x64B000),
+    ".data": (0x64B000, 0x6B1000),
+    ".bss": (0x6B1000, 0x7CE934),
+}
+
+
+def load_removed():
+    """Functions armlink removed as unused (its default --remove): C that compiles to a function the game has no
+    copy of, because every call to it was inlined in its own file. symbols/removed.csv names them, with the
+    evidence."""
+    path = ROOT / "symbols" / "removed.csv"
+    if not path.exists():
+        return set()
+    with open(path) as f:
+        return {r["name"] for r in csv.DictReader(f)}
+
+
+REMOVED = load_removed()
+
+
 class BuildError(Exception):
     pass
 
@@ -109,10 +132,25 @@ def load_names(path):
 
 
 def data_symbols():
-    """Globals: symbols/data.csv, and the source-location strings (tools/source_locations.py)."""
+    """Globals: symbols/data.csv rows with no unit, and the source-location strings (tools/source_locations.py)."""
     out = load_names(ROOT / "symbols" / "source_locations.csv")
-    out.update(load_names(ROOT / "symbols" / "data.csv"))
+    with open(ROOT / "symbols" / "data.csv") as f:
+        for r in csv.DictReader(f):
+            if not r.get("unit"):
+                out[r["name"]] = int(r["vaddr"], 16)
     return out
+
+
+def unit_data_symbols():
+    """A file's own data (statics): (unit, name) -> [addresses, ascending], from symbols/data.csv rows with a
+    unit (the source path without its suffix, src/game/z_kankyo). Function-local statics of the same name in one
+    file are listed once each, in address order."""
+    out = {}
+    with open(ROOT / "symbols" / "data.csv") as f:
+        for r in csv.DictReader(f):
+            if r.get("unit"):
+                out.setdefault((r["unit"], r["name"]), []).append(int(r["vaddr"], 16))
+    return {k: sorted(v) for k, v in out.items()}
 
 
 def sources():
@@ -156,9 +194,54 @@ def compile_all(srcs):
 # ---- step 2-3: place the C, fill the rest from code.bin
 
 
-def c_functions(obj_paths, functions, names):
-    """[(address, obj, section name, size)] for every C function, checked."""
+def unit_of(obj):
+    """The unit an object belongs to: its source path without the suffix (src/game/z_kankyo)."""
+    rel = obj.relative_to(BUILD / ("obj_nonmatching" if NON_MATCHING else "obj"))
+    return str(rel.with_suffix(""))
+
+
+def data_section(obj, s, syms, unit_names):
+    """(address, obj, section name, size, label) for one data section of a C object.
+
+    armcc puts all of a file's initialised data in one .data, its constants in one .constdata and its zeroed
+    data in one .bss (--split_sections splits only functions). The section goes where its objects are:
+    each object symbol in it that symbols/data.csv names for this unit gives the section's address
+    (its address less its offset), and they must all agree. Its bytes are then checked like a function's."""
+    unit = unit_of(obj)
+    objs = sorted((y for y in syms if y["shndx"] == s["index"] and y["type"] == 1), key=lambda y: y["value"])
+    seen = {}
+    bases = {}
+    for y in objs:
+        k = seen.get(y["name"], 0)
+        seen[y["name"]] = k + 1
+        addrs = unit_names.get((unit, y["name"]), [])
+        if k < len(addrs):
+            bases.setdefault(addrs[k] - y["value"], []).append(y["name"])
+    where = "%s: %s (%d bytes)" % (obj.relative_to(ROOT), s["name"], s["size"])
+    if not bases:
+        raise BuildError(
+            "%s: none of its objects (%s) has an address; name them in symbols/data.csv with unit %s"
+            % (where, ", ".join(y["name"] for y in objs) or "no symbols", unit)
+        )
+    if len(bases) > 1:
+        raise BuildError(
+            "%s: its objects' addresses disagree: %s"
+            % (where, "; ".join("%s at section base %08x" % (", ".join(v), b) for b, v in sorted(bases.items())))
+        )
+    addr = next(iter(bases))
+    lo, hi = DATA_SECTIONS[s["name"]]
+    if not (lo <= addr and addr + s["size"] <= hi):
+        raise BuildError("%s: at %08x-%08x, outside %08x-%08x" % (where, addr, addr + s["size"], lo, hi))
+    return (addr, obj, s["name"], s["size"], "%s(%s)" % (unit, s["name"]))
+
+
+def c_functions(obj_paths, functions, names, unit_names=None):
+    """[(address, obj, section name, size, name)] for every C function, checked, and the same for every C data
+    section."""
     placed = []
+    data = []
+    removed = set()
+    unit_names = unit_names or {}
     undefined = set()
     for obj in obj_paths:
         e = Elf.load(obj)
@@ -167,10 +250,17 @@ def c_functions(obj_paths, functions, names):
         for s in e.sections:
             if not (s["flags"] & 2) or DROP_SECTIONS.match(s["name"]) or s["size"] == 0:
                 continue  # not allocated, or never placed
+            if s["name"] in DATA_SECTIONS:
+                data.append(data_section(obj, s, syms, unit_names))
+                for _off, _type, k in rels.get(s["index"], []):
+                    y = syms[k]
+                    if y["shndx"] == SHN_UNDEF and y["name"]:
+                        undefined.add(y["name"])
+                continue
             if not s["name"].startswith("i."):
                 raise BuildError(
-                    "%s: section %s (%d bytes): C data is not placed yet; declare it "
-                    "extern and name it in symbols/data.csv" % (obj.relative_to(ROOT), s["name"], s["size"])
+                    "%s: section %s (%d bytes) is neither a function (i.*) nor data (%s)"
+                    % (obj.relative_to(ROOT), s["name"], s["size"], ", ".join(DATA_SECTIONS))
                 )
             # armcc labels a switch's jump table inside its function: __switch$$, a local "function"
             funcs = [
@@ -181,6 +271,9 @@ def c_functions(obj_paths, functions, names):
                     "%s: section %s must hold exactly one function at offset 0" % (obj.relative_to(ROOT), s["name"])
                 )
             name = funcs[0]["name"]
+            if name in REMOVED:
+                removed.add(name)
+                continue  # armlink's unused-section removal: the game has no copy (symbols/removed.csv)
             m = AUTO_NAME.match(name)
             addr = names.get(name, int(m.group(2), 16) if m else None)
             if addr is None:
@@ -210,14 +303,24 @@ def c_functions(obj_paths, functions, names):
         if a[0] == b[0]:
             raise BuildError("%s is defined twice (%s and %s)" % (a[4], a[1], b[1]))
     defined = {p[4] for p in placed}
-    return placed, undefined - defined
+    data.sort()
+    pieces = sorted(placed + [d for d in data if d[2] != ".bss"])
+    for a, b in zip(pieces, pieces[1:]):
+        if a[0] + a[3] > b[0]:
+            raise BuildError("%s (%08x-%08x) overlaps %s (%08x)" % (a[4], a[0], a[0] + a[3], b[4], b[0]))
+    bss = [d for d in data if d[2] == ".bss"]
+    for a, b in zip(bss, bss[1:]):
+        if a[0] + a[3] > b[0]:
+            raise BuildError("%s (%08x-%08x) overlaps %s (%08x)" % (a[4], a[0], a[0] + a[3], b[4], b[0]))
+    return placed, data, undefined - defined - removed, undefined & removed
 
 
-def write_base_and_script(placed, undefined, functions, names, data_names, image_size):
-    """base.s covers every byte not replaced by C; code.ld pins every piece."""
+def write_base_and_script(placed, data, undefined, functions, names, data_names, image_size, inlined_only=()):
+    """base.s covers every byte not replaced by C; code.ld pins every piece. C .bss goes past the image, where
+    objcopy writes nothing."""
     pieces = []  # (address, kind, payload)
     cur = BASE_ADDR
-    for addr, obj, sec, size, _name in placed:
+    for addr, obj, sec, size, _name in sorted(placed + [d for d in data if d[2] != ".bss"]):
         if addr > cur:
             pieces.append((cur, "base", addr - cur))
         pieces.append((addr, "c", (obj, sec)))
@@ -243,7 +346,11 @@ def write_base_and_script(placed, undefined, functions, names, data_names, image
         else:
             obj, sec = payload
             lines.append("  .c_%08x 0x%08x : { %s(%s) }" % (addr, addr, os.path.relpath(obj, BUILD), sec))
-    lines.append("  /DISCARD/ : { *(.ARM.exidx*) *(.debug*) *(.comment) *(.arm_vfe_header) }")
+    for addr, obj, sec, _size, _name in data:
+        if sec == ".bss":
+            lines.append("  .z_%08x 0x%08x (NOLOAD) : { %s(%s) }" % (addr, addr, os.path.relpath(obj, BUILD), sec))
+    removed = "".join(" *(i.%s)" % n for n in sorted(REMOVED))
+    lines.append("  /DISCARD/ : { *(.ARM.exidx*) *(.debug*) *(.comment) *(.arm_vfe_header)%s }" % removed)
     lines.append("}")
     # absolute addresses for everything the C refers to
     missing = []
@@ -263,6 +370,10 @@ def write_base_and_script(placed, undefined, functions, names, data_names, image
             missing.append(name)
             continue
         lines.append("%s = 0x%08x;" % (name, addr))
+    for name in sorted(inlined_only):
+        # a one-instruction function the game has no copy of: every call to it is replaced by its instruction
+        # after the link (linker_inline), so the call needs only some address in range
+        lines.append("%s = 0x%08x; /* inlined by the linker */" % (name, BASE_ADDR))
     if missing:
         raise BuildError(
             "no address for: %s (add them to symbols/functions.csv or symbols/data.csv)" % ", ".join(missing)
@@ -301,7 +412,77 @@ def branch_nops(placed):
     path.write_bytes(bytes(built))
 
 
-def check(placed, functions):
+R_ARM_PC24, R_ARM_CALL = 1, 28
+BX_LR = 0xE12FFF1E
+
+
+def leaf_instruction(body):
+    """The instruction armlink's --inline puts in place of a call to a function whose code is body, or None if it
+    does not inline it. Only one-instruction functions: `bx lr` alone (the call becomes a NOP) or one unconditional
+    instruction that does not touch pc, sp or lr, then `bx lr` (the call becomes that instruction)."""
+    words = [struct.unpack_from("<I", body, k)[0] for k in range(0, len(body) - len(body) % 4, 4)]
+    if words == [BX_LR]:
+        return NOP
+    if len(words) == 2 and words[1] == BX_LR:
+        w = words[0]
+        if (w >> 28) != 0xE or (w & 0x0E000000) in (0x0A000000, 0x08000000):  # conditional, a branch, ldm/stm
+            return None
+        regs = {(w >> 16) & 0xF, (w >> 12) & 0xF, w & 0xF}
+        if regs & {13, 14, 15}:
+            return None
+        return w
+    return None
+
+
+def leaf_bodies(objs, functions, names):
+    """name -> instruction for every function armlink would inline: C functions (placed or not) whose compiled
+    code is one instruction, and functions of the original image named in symbols/functions.csv whose code is."""
+    out = {}
+    orig = ORIG.read_bytes()
+    for name, addr in names.items():
+        if addr in functions and not functions[addr][1] and functions[addr][0] <= 8:
+            body = orig[addr - BASE_ADDR : addr - BASE_ADDR + functions[addr][0]]
+            ins = leaf_instruction(body)
+            if ins is not None:
+                out[name] = ins
+    for obj in objs:
+        e = Elf.load(obj)
+        for y in e.symbols():
+            if y["type"] == STT_FUNC and y["shndx"] not in (SHN_UNDEF,) and y["shndx"] < len(e.sections):
+                sec = e.sections[y["shndx"]]
+                if sec["name"] == "i." + y["name"] and not e.relocations().get(sec["index"]):
+                    ins = leaf_instruction(e.data(sec["index"]))
+                    if ins is not None:
+                        out[y["name"]] = ins
+    return out
+
+
+def linker_inline(placed, leaves):
+    """armlink's --inline, which the game was linked with and arm-none-eabi-ld does not do: an unconditional BL to
+    a one-instruction function becomes that instruction (leaf_instruction). Returns {call address: callee} for the
+    objdiff targets. The md5 and the per-piece check then compare the result with the original."""
+    path = BUILD / "code.bin"
+    built = bytearray(path.read_bytes())
+    sites = {}
+    for addr, obj, sec, _size, _name in placed:
+        e = Elf.load(obj)
+        syms = list(e.symbols())
+        index = next(s["index"] for s in e.sections if s["name"] == sec)
+        for off, typ, k in e.relocations().get(index, []):
+            callee = syms[k]["name"]
+            if typ not in (R_ARM_PC24, R_ARM_CALL) or callee not in leaves:
+                continue
+            o = addr - BASE_ADDR + off
+            w = struct.unpack_from("<I", built, o)[0]
+            if (w & 0xFF000000) != 0xEB000000:  # an unconditional BL only
+                continue
+            struct.pack_into("<I", built, o, leaves[callee])
+            sites[addr + off] = callee
+    path.write_bytes(bytes(built))
+    return sites
+
+
+def check(placed, data, functions):
     """Each placed C function fills its piece and its bytes are the original's; then the md5.
 
     The md5 alone would pass a C function shorter than its piece whose missing tail is
@@ -315,10 +496,19 @@ def check(placed, functions):
             bad.append("%s (%08x): %d bytes, its piece is %d" % (name, addr, size, functions[addr][0]))
         elif built[o : o + size] != orig[o : o + size]:
             bad.append("%s (%08x): bytes differ from the original" % (name, addr))
+    for addr, _obj, sec, size, label in data:
+        if sec == ".bss":
+            continue  # zeroed at run time: its place was checked when it was placed
+        o = addr - BASE_ADDR
+        if built[o : o + size] != orig[o : o + size]:
+            k = next(i for i in range(size) if built[o + i] != orig[o + i])
+            bad.append("%s (%08x): bytes differ from the original at +0x%x" % (label, addr, k))
+    if len(built) != len(orig):
+        bad.append("the image is %d bytes; the original is %d" % (len(built), len(orig)))
     if bad:
         for line in bad:
             print("  " + line, file=sys.stderr)
-        raise BuildError("%d placed C function(s) do not match their pieces" % len(bad))
+        raise BuildError("%d placed C piece(s) do not match the original" % len(bad))
     want = (ROOT / "config" / "checksum.md5").read_text().split()[0]
     got = hashlib.md5(built).hexdigest()
     if got != want:
@@ -337,7 +527,7 @@ def check(placed, functions):
     print("build/us/code.bin: OK")
 
 
-def setup(placed):
+def setup(placed, inlined=None):
     """objdiff targets for every unit, and objdiff.json."""
     code = ORIG.read_bytes()
     t = targets.Targets(
@@ -350,6 +540,7 @@ def setup(placed):
         data_symbols(),
         progress_categories.load(),
     )
+    t.inlined_calls = inlined or {}
     by_obj = {}
     for addr, obj, _sec, _size, _name in placed:
         by_obj.setdefault(obj, []).append(addr)
@@ -407,7 +598,7 @@ def main():
     functions = load_functions()
     names = symbols.addresses()
     data_names = data_symbols()
-    placed, undefined = c_functions(objs, functions, names)
+    placed, data, undefined, removed_refs = c_functions(objs, functions, names, unit_data_symbols())
     if args.objects:
         # Committed files only (CI): every C function names a table entry and fits it (the
         # size is not checked under NON_MATCHING: such C need not fit yet).
@@ -417,14 +608,32 @@ def main():
         )
         return 0
     image_size = ORIG.stat().st_size
-    write_base_and_script(placed, undefined, functions, names, data_names, image_size)
+    leaves = leaf_bodies(objs, functions, names)
+    if removed_refs - set(leaves):
+        raise BuildError(
+            "placed code refers to %s, which symbols/removed.csv says the linker removed"
+            % ", ".join(sorted(removed_refs - set(leaves)))
+        )
+    write_base_and_script(placed, data, undefined, functions, names, data_names, image_size, removed_refs)
     link()
     branch_nops(placed)
+    inlined = linker_inline(placed, leaves)
     print("placed %d C functions (%d bytes)" % (len(placed), sum(p[3] for p in placed)))
+    if inlined:
+        print("linker inlining: %d calls to one-instruction functions" % len(inlined))
+    print(
+        "placed %d C data sections (%d bytes: %d initialised, %d .bss)"
+        % (
+            len(data),
+            sum(d[3] for d in data),
+            sum(d[3] for d in data if d[2] != ".bss"),
+            sum(d[3] for d in data if d[2] == ".bss"),
+        )
+    )
     if not args.no_check:
-        check(placed, functions)
+        check(placed, data, functions)
     if args.setup:
-        setup(placed)
+        setup(placed, inlined)
     return 0
 
 

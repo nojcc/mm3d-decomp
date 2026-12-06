@@ -32,7 +32,7 @@ planning the same, and changed course:
 | Linker | GNU `ld`, one section per piece | armlink scatter file, one region per function |
 | Build time | seconds | longer: every function is reassembled and relinked |
 | A function can | only stay at its address, at most its original size | move and change size, once everything is relinkable |
-| C data | not placed yet: declared `extern`, at its original address | placed by the linker |
+| C data | placed at its original address, a file's section at a time (data units, below) | placed by the linker |
 
 The splice build gives up the ability to move code and data. A matching decompilation doesn't
 need that until it is nearly complete. If the project ever needs a relinkable build (for a
@@ -64,9 +64,11 @@ section, `i.<name>`, with its literal pool. Objects go to `build/us/obj/`.
 `compile.py` reads each object's sections and symbols, and for every section that ends up in
 the image:
 
-- it must be a function section (`i.*`) holding exactly one function. A data section stops the
-  build, because C data is not placed yet: declare it `extern` and name its address in
-  `symbols/data.csv`;
+- it is a function section (`i.*`) holding exactly one function, or one of the file's data
+  sections (`.data`, `.constdata`, `.conststring`, `.bss`; see [Data units](#data-units)). Anything
+  else stops the build;
+- a function that `symbols/removed.csv` lists is not placed: armlink removed it from the game
+  ([Functions the linker removed](#functions-the-linker-removed));
 - the function's name gives its address, from `symbols/functions.csv`, or from the name itself
   if it is `FUN_<address>`. A C++ function's symbol is mangled
   (`_ZN14AnimPlayerList6UpdateEv`); the file's `mangled` column maps it to its row;
@@ -103,13 +105,92 @@ literal pool and padding) comes from the original image like any other.
 ### 4. Link
 
 `arm-none-eabi-as` assembles `base.s`, `arm-none-eabi-ld` links everything by `code.ld`, and
-`arm-none-eabi-objcopy -O binary` writes `build/us/code.bin`.
+`arm-none-eabi-objcopy -O binary` writes `build/us/code.bin`. Then `compile.py` does the two things
+armlink did to the game that GNU `ld` does not:
+
+- **`--branchnop`** (armlink's default): a branch to the next instruction becomes a NOP.
+- **`--inline`** ([Linker inlining](#linker-inlining)): a call to a one-instruction function
+  becomes that instruction.
 
 ### 5. Check
 
-The md5 of `build/us/code.bin` must equal `config/checksum.md5`. If it does not, `compile.py`
-names each C function whose bytes differ from the original, with the offset and the first
-differing word, and exits with an error.
+Each placed piece is compared with the original at its address: every C function must fill its
+piece exactly and have the original's bytes, and every C data section (other than `.bss`) must
+have the original's bytes. The image must be the original's size. Then the md5 of
+`build/us/code.bin` must equal `config/checksum.md5`. If any of this fails, `compile.py` names each
+piece whose bytes differ, with the offset, and exits with an error.
+
+## Data units
+
+armcc puts a file's data in sections of its own, not in the function sections, and
+`--split_sections` does not split them the way it splits functions:
+
+- every **static** object of a file (file scope or function scope) goes in one `.data` (initialised),
+  one `.constdata` (`const`) or one `.bss` (zeroed) of that file, in the order `--data-reorder` gives,
+  and the code reaches them as that section's address plus an offset (`ldr r1, =.data` then
+  `strh r0, [r1, #20]`);
+- every **global** object gets a section of its own, with the same name, and the code reaches it
+  by its symbol.
+
+`compile.py` places each such section where its objects are in the game:
+
+1. `symbols/data.csv` names each object at its address. A file's own data has the source path
+   without its suffix in the `unit` column (`0066abf4,sPrimColor,src/game/z_effect_soft_sprite_old_init`),
+   so two files' statics of the same name do not clash; two function-local statics of the same
+   name in one file are listed once each, in address order. Globals with no unit are the
+   addresses of data no C file defines yet.
+2. Each named object in a section gives the section's address (its address less its offset in
+   the section). They must all agree, the section must fall in its segment (`.rodata`
+   `0x61D000`-`0x64B000` for `.constdata`, `.data` `0x64B000`-`0x6B1000`, `.bss`
+   `0x6B1000`-`0x7CE934`, [`versions.md`](./versions.md)) and it must not overlap a function or
+   another section.
+3. `.data` and `.constdata` replace the original bytes there, like a function, and are checked
+   the same way. `.bss` has no bytes in the image: it is linked at its address past the image's end
+   (`NOLOAD`), so the code's references resolve, and is checked for its place only (in `.bss`,
+   overlapping nothing else placed). Its size cannot be checked against the game.
+
+`compile.py` prints the data it placed (`placed N C data sections (B bytes: I initialised, Z .bss)`).
+
+A file's static section holds only the statics its C uses: armcc drops a static nothing refers
+to. So a static whose offset in the game's section depends on statics only unported functions use
+cannot be placed until those functions are in the file ([`blocked_on_build.md`](./blocked_on_build.md)).
+
+## Functions the linker removed
+
+armlink removes a section nothing refers to (its default `--remove`). A function that the
+compiler inlined into every caller in its own file, and that no other file calls, has no copy in
+the game. The C still defines it, as zeldaret/mm does, and armcc still emits it, so the build
+must not place it: `symbols/removed.csv` lists each such function with the evidence that the game
+has no copy (no candidate from `tools/near_match.py`, or no call left). `compile.py` drops its
+section (`/DISCARD/` in `code.ld`) and stops if placed code still calls it, unless the call is
+inlined by the linker (next section).
+
+## Linker inlining
+
+The game was linked with armlink's `--inline`: a `BL` to a function whose code is one instruction
+and a return is replaced by that instruction (a `NOP`, `mov r0, r0`, if the function is only
+`bx lr`). MM3D's `Lib_SegmentedToVirtual` returns its argument, so every call to it is a NOP in
+the game. armcc emits the `BL`, so the object is one word off from the game at each call.
+
+`compile.py` emulates it, for one-instruction functions only (`linker_inline`):
+
+- **Which functions:** a C function whose compiled code is `bx lr` alone, or one unconditional
+  instruction that does not touch `pc`, `sp` or `lr` followed by `bx lr` (`leaf_instruction`);
+  and a function of the original image named in `symbols/functions.csv` whose code is.
+- **Which calls:** an unconditional `BL` in a placed C function, relocated to such a function,
+  is overwritten with its instruction after the link. A conditional `BL` is left as it is.
+- **The callee:** if the game has no copy (every call inlined, so `--remove` dropped it) it is in
+  `symbols/removed.csv`, and `code.ld` gives it a placeholder address so the `BL` links before
+  it is overwritten.
+- **Checked like everything else:** the result goes through the per-piece check and the md5,
+  so a wrong instruction fails the build: making `Lib_SegmentedToVirtual` return `ptr + 1`
+  (`add r0, r0, #1` in place of the NOP) fails the four functions that call it.
+- **objdiff:** the target objects put the call back (`bl Lib_SegmentedToVirtual`) at each
+  inlined site, so a function scores against its compiled object like any other.
+
+`compile.py` prints the number of calls it inlined. The four `SubS_` path functions
+(`SubS_CopyPointFromPath`, `SubS_CopyPointFromPathList`, `SubS_CopyPointFromPathCheckBounds`,
+`SubS_GetDistSqAndOrientPath`) confirm it: each matches with its call inlined.
 
 The md5 proves that each C function compiles to exactly the bytes at its address. objdiff (below)
 is the second check: it compares each function at its exact size, so the report counts a
