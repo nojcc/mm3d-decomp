@@ -213,3 +213,12 @@ day,address,name,outcome,words_off,reason
 3,002f3bd8,SubS_CopyPointFromPathCheckBounds,match,,linker inlining: the call to Lib_SegmentedToVirtual is the NOP armlink's --inline leaves (compile.py)
 3,00289b64,SubS_GetDistSqAndOrientPath,match,,linker inlining: the call to Lib_SegmentedToVirtual is the NOP armlink's --inline leaves (compile.py)
 3,003dbd80,ObjMure3_Init,match,,data units: sRupeeCounts and sInitChain at 0x68B8FC; func_8098F598 inlined and removed by the linker
+3,00519aa0,ObjMure2_WaitForPlayerInRange,near_miss,35,"MM3D's spawn call takes the position as a Vec3f by value and one more argument (1); the argument stores schedule differently (stm pairs), with every parameter type tried"
+3,004def48,ObjMure2_GetBushCircleSpawnPos,blocked,,"compiles exact (0 words off) with sine and cosine taking s16; the file's statics (0x68B870-0x68B8DC) need ObjMure2_WaitForPlayerInRange too, a near miss"
+3,004edbfc,ObjMure2_GetBushScatteredPos,blocked,,"compiles exact (0 words off) with sine and cosine taking s16; the file's statics (0x68B870-0x68B8DC) need ObjMure2_WaitForPlayerInRange too, a near miss"
+3,004ac8d8,ObjMure2_GetRocksSpawnPos,blocked,,"compiles exact (0 words off) with sine and cosine taking s16; the file's statics (0x68B870-0x68B8DC) need ObjMure2_WaitForPlayerInRange too, a near miss"
+3,003dbd30,ObjMure2_Init,blocked,,"compiles exact (0 words off) with sine and cosine taking s16; the file's statics (0x68B870-0x68B8DC) need ObjMure2_WaitForPlayerInRange too, a near miss"
+3,00438ac8,ObjMure2_Update,match,,uses none of the file's statics; play->csCtx.state at MM3D's 0x268C
+3,002d2138,func_809613C4,blocked,,"compiles exact in the whole file; without the rest armcc inlines ObjMure2_SetupWaitForPlayerInRange into ObjMure2_WaitForPlayerOutOfRange, which the game tail-calls, so it waits for the file's statics like the others"
+3,0030e62c,DoorAna_GrabLink,match,,"near miss re-run: sine and cosine take s16 at the call (include/functions.h), from Obj_Mure2's spawn positions"
+3,00511dec,func_80977F28,match,,"near miss re-run: sine and cosine take s16 at the call (include/functions.h), from Obj_Mure2's spawn positions"

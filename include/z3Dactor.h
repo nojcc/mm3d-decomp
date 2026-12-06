@@ -129,7 +129,8 @@ typedef struct Actor {
     /* 0x01C */ int16_t params; // what the spawner asks of this actor; each actor reads it its own way
     /* 0x01E */ char unk_01E[0x1];
     /* 0x01F */ u8 attentionRangeType; // ATTENTION_RANGE_*
-    /* 0x020 */ char unk_020[0x4];
+    /* 0x020 */ char unk_020[0x2];
+    /* 0x022 */ s16 halfDaysBits; // mm's, at 0x20 there and u16; passed on to the actors it spawns
     /* 0x024 */ PosRot world;
     /* 0x038 */ s8 csId; // CutsceneEntry index, or CS_ID_NONE (SubS_FillCutscenesList)
     /* 0x039 */ char unk_039[0x3];
