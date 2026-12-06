@@ -76,3 +76,4 @@ address,name,outcome,reason
 003fe370,EnMaYto_PostMilkRunWaitDialogueEnd,skipped,the original has NOPs between compares and branches that the compiler does not emit
 0046a8a0,EnSob1_BombShopkeeper_EndInteraction,skipped,inlines EnSob1_GetGoodbye with MM3D's own day and time logic
 003c0ef8,EnTimeTag_SoaringEngraving_SubsequentInteraction,skipped,an identical copy in another actor (actionFunc at 0x754); En_Time_Tag's own is matched at 0x384ffc
+0058c048,func_809200F8,skipped,an identical copy in an unidentified actor (referenced from 0x40644c); Item_Etcetera's own is matched at 0x25ad58
