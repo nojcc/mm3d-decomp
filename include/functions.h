@@ -265,6 +265,7 @@ f32 Rand_ZeroOne(void);                                                         
 f32 Rand_CenteredFloat(f32 scale);                                               // 0x22CDE0
 s32 DynaPoly_IsBgIdBgActor(s32 bgId);                                            // 0x1F1068
 struct DynaPolyActor* DynaPoly_GetActor(CollisionContext* colCtx, s32 bgId);     // 0x222284
+void FUN_001afc80(struct DynaPolyActor* dynaActor);                              // 0x1AFC80
 void CollisionHeader_GetVirtual(void* colHeader, struct CollisionHeader** dest); // 0x4995F0
 s32 DynaPoly_SetBgActor(struct PlayState* play, struct DynaCollisionContext* dyna, struct Actor* actor,
                         struct CollisionHeader* colHeader); // 0x451440

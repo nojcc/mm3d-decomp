@@ -535,3 +535,24 @@ day,address,name,outcome,words_off,reason
 5,0034fde4,EffectSsDeadDd_Spawn,near_miss,19,"life kept in s16 across the calls in the game, spilled by b82"
 5,001e63d0,FUN_001e63d0,blocked,,"Hahen-shaped (effect 0xF); its display list is kept in s16 across the calls, which b82 does not do"
 5,004208dc,FUN_004208dc,skipped,,a second Hahen-shaped spawner; same VFP-held argument
+5,002367bc,FUN_002367bc,match,,listed as IsFloorDekuFlower; tests vtxData[0] & 0x4000; the flag returned directly
+5,001bff5c,SurfaceType_IsIgnoredByProjectiles,match,,listed as IsFloorConveyor; tests vtxData[0] & 0x8000
+5,001e0c24,SurfaceType_IsFloorConveyor,match,,listed as GetBgCamSettingImpl; tests vtxData[1] bit 13 with mm's NULL check
+5,00177988,FUN_00177988,skipped,,listed as GetBgCamCountImpl; reads an index from its second argument's byte 0xC and a list at header+0x24
+5,001779e8,BgCheck_GetBgCamSettingImpl,skipped,,"reads a list at header+0x24, where mm's bgCamList is at 0x20; CollisionHeader's layout past 0x18 not settled"
+5,0048af28,WaterBox_GetSurface,skipped,,numWaterBoxes at header+0x16 and waterBoxes at +0x28: CollisionHeader's layout not settled
+5,00222284,DynaPoly_GetActor,match,,mm's body; BGACTOR_1 is bit 1
+5,0049957c,DynaPoly_DeleteBgActor,match,,DynaPoly_GetActor inlined
+5,0018f2a8,DynaPoly_UnsetAllInteractFlags,match,,"calls FUN_001afc80, mm's DynaPolyActor_UnsetAllInteractFlags shape"
+5,004c0d10,BgCheck_AnyLineTest1,blocked,,"the outPoly stack argument is copied through a VFP register (VLDR/VSTR), which b82 does not do"
+5,001c003c,BgCheck_AnyLineTest2,blocked,,"the outPoly stack argument is copied through a VFP register (VLDR/VSTR), which b82 does not do"
+5,00222578,BgCheck_AnyLineTest2,blocked,,"the outPoly stack argument is copied through a VFP register (VLDR/VSTR), which b82 does not do"
+5,00231c2c,BgCheck_AnyLineTest2,blocked,,"the outPoly stack argument is copied through a VFP register (VLDR/VSTR), which b82 does not do"
+5,0050ae88,BgCheck_AnyLineTest2,blocked,,"the outPoly stack argument is copied through a VFP register (VLDR/VSTR), which b82 does not do"
+5,002bf70c,Quake_CallbackType6,match,,mm's body
+5,0043aebc,Quake_UpdateShakeInfo,blocked,,copies atEyeOffset (Vec3f) through core registers
+5,002d370c,Quake_CallbackType1,match,,timer tested as >= 1 (the game compares with 1)
+5,00260f6c,Quake_CallbackType5,match,,timer tested as >= 1 (the game compares with 1)
+5,002a298c,Quake_CallbackType3,match,,timer tested as >= 1 (the game compares with 1)
+5,002af264,Quake_CallbackType2,match,,timer tested as >= 1 (the game compares with 1)
+5,002d3684,Quake_CallbackType4,match,,timer tested as >= 1 (the game compares with 1)
