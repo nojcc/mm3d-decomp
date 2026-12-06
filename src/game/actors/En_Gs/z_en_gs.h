@@ -1,0 +1,28 @@
+// A Gossip Stone. From zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
+// src/overlays/actors/ovl_En_Gs/z_en_gs.h, as far as the functions in this directory read it.
+#ifndef MM3D_Z_EN_GS_H
+#define MM3D_Z_EN_GS_H
+
+#include "global.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+struct EnGs;
+
+typedef void (*EnGsActionFunc)(struct EnGs*, PlayState*);
+
+typedef struct EnGs {
+    /* 0x000 */ Actor actor;
+    /* 0x1F8 */ char unk_1F8[0x58];
+    /* 0x250 */ EnGsActionFunc actionFunc;
+} EnGs;
+
+void func_8099807C(EnGs* self, PlayState* play); // 0x2A786C
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif

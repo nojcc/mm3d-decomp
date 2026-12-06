@@ -13,6 +13,7 @@
  * static: MM3D inlines it and has no copy of its own); Player_IsFacingActor reads the player as the head of
  * the player category's list, where the N64 game's GET_PLAYER casts it to Player*. */
 #include "global.h"
+#include "game/actors/En_Box/z_en_box.h"
 
 extern "C" {
 
@@ -256,5 +257,14 @@ void Actor_DeactivateLens(PlayState* play) {
         play->actorCtx.lensActive = false;
         Magic_Reset(play);
     }
+}
+
+s32 Actor_IsSmallChest(struct EnBox* chest) {
+    if (chest->type == ENBOX_TYPE_SMALL || chest->type == ENBOX_TYPE_SMALL_INVISIBLE ||
+        chest->type == ENBOX_TYPE_SMALL_ROOM_CLEAR || chest->type == ENBOX_TYPE_SMALL_SWITCH_FLAG_FALL ||
+        chest->type == ENBOX_TYPE_SMALL_SWITCH_FLAG) {
+        return true;
+    }
+    return false;
 }
 }

@@ -68,7 +68,9 @@ typedef struct PlayState {
     /* 0x8672 */ int16_t aButtonAlpha; // PlayActionIcon_Update fades the A button toward it; not run
     /* 0x8674 */ char unk_8674[0x3BEC];
     /* 0xC260 */ int8_t roomNum; // the room in play
-    /* 0xC261 */ char unk_C261[0x2C8];
+    /* 0xC261 */ char unk_C261[0x1FF];
+    /* 0xC460 */ int16_t playerCsIds[PLAYER_CS_ID_MAX]; // CutsceneEntry indices, by PlayerCsId
+    /* 0xC474 */ char unk_C474[0xB5];
     /* 0xC529 */ int8_t transitionTrigger; // 20 requests a scene transition
     /* 0xC52A */ char unk_C52A[0x4];
     /* 0xC52E */ int16_t nextEntrance;

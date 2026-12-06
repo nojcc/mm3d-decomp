@@ -1,0 +1,15 @@
+/* armcc 5.04 b82 matched TU. */
+/* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
+ * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_Obj_Bean/z_obj_bean.c.
+ * Function bodies unchanged but for `this`, which is `self` in C++ as in zeldaret/oot3d. */
+#include "game/actors/Obj_Bean/z_obj_bean.h"
+
+extern "C" {
+
+void func_80938958(ObjBean* self, PlayState* play) {
+    if (!DynaPolyActor_IsPlayerAbove(&self->dyna)) {
+        func_80938804(self);
+    }
+    func_80936F24(self);
+}
+}

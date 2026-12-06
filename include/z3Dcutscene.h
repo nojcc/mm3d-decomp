@@ -127,4 +127,20 @@ typedef enum CutsceneId {
     /* -1 */ CS_ID_NONE = -1
 } CutsceneId;
 
+// The cutscenes the player's own actions start (PlayState.playerCsIds); from zeldaret/mm (CC0-1.0), commit
+// c632c7afa7c1, include/z64cutscene.h.
+typedef enum PlayerCsId {
+    /*  0 */ PLAYER_CS_ID_ITEM_OCARINA,
+    /*  1 */ PLAYER_CS_ID_ITEM_GET,
+    /*  2 */ PLAYER_CS_ID_ITEM_BOTTLE,
+    /*  3 */ PLAYER_CS_ID_ITEM_SHOW,
+    /*  4 */ PLAYER_CS_ID_WARP_PAD_MOON,
+    /*  5 */ PLAYER_CS_ID_MASK_TRANSFORMATION,
+    /*  6 */ PLAYER_CS_ID_DEATH,
+    /*  7 */ PLAYER_CS_ID_REVIVE,
+    /*  8 */ PLAYER_CS_ID_SONG_WARP,
+    /*  9 */ PLAYER_CS_ID_WARP_PAD_ENTRANCE,
+    /* 10 */ PLAYER_CS_ID_MAX
+} PlayerCsId;
+
 #endif
