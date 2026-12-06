@@ -337,7 +337,6 @@ day,address,name,outcome,words_off,reason
 3,00153e90,CmpDma_LoadFile,skipped,,MM3D's body calls 0x154264 then tail-calls 0x164E98: not mm's CmpDma_LoadFileImpl call
 3,00333eb4,Path_GetByIndex,match,,
 3,00591a24,Path_OrientAndGetDistSq,match,,
-3,00000000,Path_CopyLastPoint,skipped,,no copy in code.bin: near_match's best is SubS_CopyPointFromPath at 0.65
 3,0046f010,func_0046EEB8,skipped,,MM3D-only MsgEvent command handler (table entry 52; 4 bytes); no mm counterpart
 3,004b005c,func_004AFF14,skipped,,MM3D-only MsgEvent command handler (table entry 53); no mm counterpart
 3,00411550,func_80A29A80,match,,
