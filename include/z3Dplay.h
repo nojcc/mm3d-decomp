@@ -48,6 +48,11 @@ typedef struct GameState {
     /* 0x00 */ char unk_00[0x30];
 } GameState; // size = 0x30 (at least)
 
+// The loaded objects; MM3D's layout is not known, only where PlayState keeps it.
+typedef struct ObjectContext {
+    /* 0x0 */ char unk_0[0x4];
+} ObjectContext;
+
 typedef struct PlayState {
     /* 0x0000 */ GameState state;
     /* 0x0030 */ uint32_t buttonsHeld;    // pad bits; bit 12 passes through from the pad
@@ -79,7 +84,9 @@ typedef struct PlayState {
     /* 0x8668 */ int16_t minigamePoints; // mm's interfaceCtx.minigamePoints (EffectSsExtra_Update)
     /* 0x866A */ char unk_866A[0x8];
     /* 0x8672 */ int16_t aButtonAlpha; // PlayActionIcon_Update fades the A button toward it; not run
-    /* 0x8674 */ char unk_8674[0x3BEC];
+    /* 0x8674 */ char unk_8674[0xDC4];
+    /* 0x9438 */ ObjectContext objectCtx; // SubS_GetObjectSlot passes it to Object_GetSlot
+    /* 0x943C */ char unk_943C[0x2E24];
     /* 0xC260 */ int8_t roomNum; // the room in play
     /* 0xC261 */ char unk_C261[0x1FF];
     /* 0xC460 */ int16_t playerCsIds[PLAYER_CS_ID_MAX]; // CutsceneEntry indices, by PlayerCsId
