@@ -506,3 +506,12 @@ day,address,name,outcome,words_off,reason
 5,004c3cec,Actor_TextboxIsClosing,skipped,,"a copy of the shape of Actor_TextboxIsClosing, already placed at its own address"
 5,0015aa60,Actor_IsSmallChest,skipped,,"a copy of the shape of Actor_IsSmallChest, already placed at its own address"
 5,0060a2f0,Actor_IsSmallChest,skipped,,"a copy of the shape of Actor_IsSmallChest, already placed at its own address"
+5,00211540,Collider_ResetJntSphAT,match,,MM3D's helpers clear flags before pointers
+5,003f1960,Collider_ResetJntSphOC,match,,MM3D's helpers clear flags before pointers
+5,0038c384,Collider_ResetTrisOC,match,,MM3D's helpers clear flags before pointers
+5,0020f6d0,FUN_0020f6d0,match,,cylinder-shaped AT reset; candidate Collider_ResetCylinderAT
+5,0034eebc,FUN_0034eebc,match,,cylinder-shaped AT reset; candidate Collider_ResetCylinderAT
+5,0034eef0,FUN_0034eef0,match,,cylinder-shaped OC reset; candidate Collider_ResetCylinderOC
+5,0038c228,FUN_0038c228,match,,cylinder-shaped OC reset; candidate Collider_ResetCylinderOC
+5,0038c260,FUN_0038c260,match,,cylinder-shaped OC reset; candidate Collider_ResetCylinderOC
+5,0021ba0c,Collider_InitElement,skipped,,a struct copy whose layout is not yet known

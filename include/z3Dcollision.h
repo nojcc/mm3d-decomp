@@ -168,17 +168,21 @@ typedef enum ColliderShape {
 
 #define AT_NONE 0
 #define AT_ON (1 << 0)          // can have AT collisions
+#define AT_HIT (1 << 1)         // had an AT collision
+#define AT_BOUNCED (1 << 2)     // had an AT collision with an AC_HARD collider
 #define AT_TYPE_PLAYER (1 << 3) // has player-aligned damage
 #define AT_TYPE_ENEMY (1 << 4)  // has enemy-aligned damage
 
 #define AC_NONE 0
 #define AC_ON (1 << 0)                // can have AC collisions
 #define AC_HIT (1 << 1)               // had an AC collision
+#define AC_BOUNCED (1 << 2)           // its AT collider bounced off
 #define AC_TYPE_PLAYER AT_TYPE_PLAYER // takes player-aligned damage
 #define AC_NO_DAMAGE (1 << 6)         // does not take damage
 
 #define OC1_NONE 0
 #define OC1_ON (1 << 0)      // can have OC collisions
+#define OC1_HIT (1 << 1)     // had an OC collision
 #define OC1_NO_PUSH (1 << 2) // does not push other colliders away
 
 #define OC1_TYPE_PLAYER (1 << 3)
@@ -187,8 +191,9 @@ typedef enum ColliderShape {
 #define OC1_TYPE_ALL (OC1_TYPE_PLAYER | OC1_TYPE_1 | OC1_TYPE_2)
 
 #define OC2_NONE 0
-#define OC2_UNK1 (1 << 1) // no OC collisions with OC2_UNK2
-#define OC2_UNK2 (1 << 2) // no OC collisions with OC2_UNK1
+#define OC2_HIT_PLAYER (1 << 0) // had an OC collision with OC type player
+#define OC2_UNK1 (1 << 1)       // no OC collisions with OC2_UNK2
+#define OC2_UNK2 (1 << 2)       // no OC collisions with OC2_UNK1
 #define OC2_TYPE_PLAYER (1 << 3)
 #define OC2_TYPE_1 OC1_TYPE_1
 #define OC2_TYPE_2 OC1_TYPE_2
@@ -198,7 +203,8 @@ typedef enum ColliderShape {
 #define ELEM_MATERIAL_UNK4 4
 
 #define ATELEM_NONE 0
-#define ATELEM_ON (1 << 0) // can have AT collisions
+#define ATELEM_ON (1 << 0)  // can have AT collisions
+#define ATELEM_HIT (1 << 1) // had an AT collision
 #define ATELEM_SFX_NORMAL (0 << 3)
 #define ATELEM_SFX_HARD (1 << 3) // always the hard deflection sound
 #define ATELEM_SFX_NONE (3 << 3) // no hit sound
@@ -207,7 +213,8 @@ typedef enum ColliderShape {
 #define ACELEM_HOOKABLE (1 << 2) // can be hooked
 #define OCELEM_NONE 0
 
-#define OCELEM_ON (1 << 0) // can have OC collisions
+#define OCELEM_ON (1 << 0)  // can have OC collisions
+#define OCELEM_HIT (1 << 1) // had an OC collision
 
 #define ATELEM_DREW_HITMARK (1 << 6) // Already drew hitmark for this frame
 #define ACELEM_DRAW_HITMARK (1 << 7) // Draw hitmark for AC collision this frame.

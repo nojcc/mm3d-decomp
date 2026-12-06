@@ -207,9 +207,11 @@ vaddr,name,mangled,candidate,candidate_evidence
 0020e940,CollisionPoly_GetNormalF,,,
 0020e988,Actor_ProcessInitChain,,,
 0020ebe8,CutsceneManager_Queue,,,
+0020f6d0,FUN_0020f6d0,,Collider_ResetCylinderAT,"byte match with this counterpart; ambiguous: a cylinder's and a sphere's AT resets compile to the same code, and 2 game functions have it; no placed caller, table or literal pool names it"
 0020f804,CutsceneManager_GetCutsceneEntry,,,
 00210534,Attention_ShouldReleaseLockOn,,,
 00211524,Actor_ChangeCategory,,,
+00211540,Collider_ResetJntSphAT,,,
 002116b8,Player_ResetLook,,,
 00212988,Actor_MoveWithGravity,,,
 00212bcc,CollisionCheck_SetAC,,,
@@ -466,6 +468,8 @@ vaddr,name,mangled,candidate,candidate_evidence
 0034594c,FUN_0034594c,,MsgEvent_PlayCancel,"byte match with this counterpart; ambiguous: 2 zeldaret functions and 4 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 00346a78,SaveFile_Load,,,
 0034827c,Actor_TalkOfferAccepted,,,
+0034eebc,FUN_0034eebc,,Collider_ResetCylinderAT,"byte match with this counterpart; ambiguous: a cylinder's and a sphere's AT resets compile to the same code, and 2 game functions have it; no placed caller, table or literal pool names it"
+0034eef0,FUN_0034eef0,,Collider_ResetCylinderOC,"byte match with this counterpart; ambiguous: a cylinder's and a sphere's OC resets compile to the same code, and 3 game functions have it; no placed caller, table or literal pool names it"
 0034ef28,Collider_DestroyTris,,,
 0034f2e4,DmNb_Update,,,
 0034ff1c,EffectSsKFire_Spawn,,,
@@ -511,6 +515,9 @@ vaddr,name,mangled,candidate,candidate_evidence
 00388814,FUN_00388814,,BgCheck_Vec3fToVec3s,"byte match with this counterpart; ambiguous: 2 zeldaret functions and 1 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 00389a78,Actor_HasParent,,,
 00389b20,Actor_ChangeFocus,,,
+0038c228,FUN_0038c228,,Collider_ResetCylinderOC,"byte match with this counterpart; ambiguous: a cylinder's and a sphere's OC resets compile to the same code, and 3 game functions have it; no placed caller, table or literal pool names it"
+0038c260,FUN_0038c260,,Collider_ResetCylinderOC,"byte match with this counterpart; ambiguous: a cylinder's and a sphere's OC resets compile to the same code, and 3 game functions have it; no placed caller, table or literal pool names it"
+0038c384,Collider_ResetTrisOC,,,
 0038df50,EffectSsEnFire_SpawnVec3f,,,
 0038e978,ElfMsg2_Init,,,
 0039907c,func_80AD0288,,,
@@ -573,6 +580,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 003eddec,EnZot_ChangeAnim,,,
 003ede58,func_80B02D58,,,
 003f09d0,Actor_OtherIsTargeted,,,
+003f1960,Collider_ResetJntSphOC,,,
 003f1ba4,CutsceneHandler_RunScript,,,
 003f4064,ElfMsg5_Update,,,
 003f5698,EnBaguo_DrawBody,,,
