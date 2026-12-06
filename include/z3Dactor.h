@@ -207,7 +207,17 @@ struct AnimationHeader;
 // the functions here read it.
 typedef struct DynaPolyActor {
     /* 0x000 */ struct Actor actor;
-} DynaPolyActor; // size = 0x1F8 (at least)
+    /* 0x1F8 */ char unk_1F8[0xE];
+    /* 0x206 */ u8 interactFlags; // DYNA_INTERACT_*
+    /* 0x207 */ char unk_207[0x1];
+} DynaPolyActor; // size = 0x208 (at least)
+
+// What is on or above a DynaPolyActor; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64actor.h.
+#define DYNA_INTERACT_ACTOR_ON_TOP (1 << 0)
+#define DYNA_INTERACT_PLAYER_ON_TOP (1 << 1)
+#define DYNA_INTERACT_PLAYER_ABOVE (1 << 2)
+#define DYNA_INTERACT_ACTOR_SWITCH_PRESSED (1 << 3)
+#define DYNA_INTERACT_ACTOR_HEAVY_SWITCH_PRESSED (1 << 4)
 
 // What Actor_UpdateBgCheckInfo checks; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64actor.h.
 #define UPDBGCHECKINFO_FLAG_1 (1 << 0) // check wall

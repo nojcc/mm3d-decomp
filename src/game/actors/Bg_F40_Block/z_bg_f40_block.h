@@ -17,7 +17,7 @@ typedef void (*BgF40BlockActionFunc)(struct BgF40Block*, PlayState*);
 
 typedef struct BgF40Block {
     /* 0x000 */ DynaPolyActor dyna;
-    /* 0x1F8 */ char unk_1F8[0x28];
+    /* 0x208 */ char unk_208[0x18];
     /* 0x220 */ BgF40BlockActionFunc actionFunc;
 } BgF40Block;
 

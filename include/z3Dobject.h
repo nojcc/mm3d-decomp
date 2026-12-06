@@ -1,0 +1,9 @@
+// Object (model and animation file) ids, as far as decompiled code uses them.
+// From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/tables/object_table.h; MM3D keeps the N64 game's ids for
+// these.
+#ifndef MM3D_Z3DOBJECT_H
+#define MM3D_Z3DOBJECT_H
+
+#define OBJECT_MSMO 0x16 // the Moon's Mask
+
+#endif

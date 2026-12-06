@@ -1,0 +1,28 @@
+// A shutter in Ikana Castle. From zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
+// src/overlays/actors/ovl_Bg_Ikana_Shutter/z_bg_ikana_shutter.h, as far as the functions in this directory read it.
+#ifndef MM3D_Z_BG_IKANA_SHUTTER_H
+#define MM3D_Z_BG_IKANA_SHUTTER_H
+
+#include "global.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+struct BgIkanaShutter;
+
+typedef void (*BgIkanaShutterActionFunc)(struct BgIkanaShutter*, PlayState*);
+
+typedef struct BgIkanaShutter {
+    /* 0x000 */ DynaPolyActor dyna;
+    /* 0x208 */ char unk_208[0x4];
+    /* 0x20C */ BgIkanaShutterActionFunc actionFunc;
+} BgIkanaShutter;
+
+void BgIkanaShutter_DoNothing(BgIkanaShutter* self, PlayState* play); // 0x2D10BC
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif

@@ -13,7 +13,7 @@ extern "C" {
 
 typedef struct BgDblueBalance {
     /* 0x000 */ DynaPolyActor dyna;
-    /* 0x1F8 */ char unk_1F8[0x30];
+    /* 0x208 */ char unk_208[0x20];
     /* 0x228 */ s16 unk_228; // mm's unk_178
 } BgDblueBalance;
 

@@ -11,7 +11,7 @@ extern "C" {
 
 typedef struct BgHakuginSwitch {
     /* 0x000 */ DynaPolyActor dyna;
-} BgHakuginSwitch; // size = 0x1F8 (at least)
+} BgHakuginSwitch; // size = 0x208 (at least)
 
 void func_80B16244(BgHakuginSwitch* self, PlayState* play); // 0x4468B0
 

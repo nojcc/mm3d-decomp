@@ -27,7 +27,7 @@ typedef enum EnBoxType {
 
 typedef struct EnBox {
     /* 0x000 */ DynaPolyActor dyna;
-    /* 0x1F8 */ char unk_1F8[0x1F1];
+    /* 0x208 */ char unk_208[0x1E1];
     /* 0x3E9 */ u8 type; // EnBoxType
 } EnBox;
 
