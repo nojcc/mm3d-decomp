@@ -208,6 +208,11 @@ s32 Inventory_HasEmptyBottle(void);                                             
 s32 Math_ScaledStepToS(s16* pValue, s16 target, s16 step);                                           // 0x22E13C
 s32 Player_IsFacingActor(struct Actor* actor, s16 maxAngleDiff, struct PlayState* play);             // 0x5085D4
 s32 Player_SetCsActionWithHaltedActors(struct PlayState* play, struct Actor* csActor, u8 csAction);  // 0x20420C
+s32 Player_SetCsAction(struct PlayState* play, struct Actor* csActor, u8 csAction);                  // 0x46F51C
+void* Actor_FindSharedMemoryEntry(struct PlayState* play, s16 id);                                   // 0x44C7E0
+void func_800B8C20(struct Actor* actorA, struct Actor* actorB, struct PlayState* play);              // 0x3C3210
+void Actor_KillAllWithMissingObject(struct PlayState* play, struct ActorContext* actorCtx);          // 0x4E0AD4
+s32 Actor_OtherIsTargeted(struct PlayState* play, struct Actor* actor);                              // 0x3F09D0
 s32 Player_InCsMode(struct PlayState* play);                                                         // 0x1E71C0
 void Actor_GetProjectedPos(struct PlayState* play, Vec3f* worldPos, Vec3f* projectedPos, f32* invW); // 0x1BFE30
 u32 SurfaceType_GetData(CollisionContext* colCtx, CollisionPoly* poly, s32 bgId, s32 dataIdx);       // 0x220574
