@@ -1,0 +1,32 @@
+// The rupees of the Deku Scrub playground. From zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
+// src/overlays/actors/ovl_En_Gamelupy/z_en_gamelupy.h, as far as the functions in this directory read it.
+#ifndef MM3D_Z_EN_GAMELUPY_H
+#define MM3D_Z_EN_GAMELUPY_H
+
+#include "global.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+struct EnGamelupy;
+
+typedef void (*EnGamelupyActionFunc)(struct EnGamelupy*, PlayState*);
+
+#define ACTOR_EN_GAMELUPY 0x163
+
+typedef struct EnGamelupy {
+    /* 0x000 */ Actor actor;
+    /* 0x1F8 */ char unk_1F8[0x58];
+    /* 0x250 */ EnGamelupyActionFunc actionFunc;
+    /* 0x254 */ char unk_254[0x4];
+    /* 0x258 */ s16* minigameScore; // Pointer to shared memory location with actor EnLiftNuts
+} EnGamelupy;
+
+void EnGamelupy_Idle(EnGamelupy* self, PlayState* play); // 0x357F10
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif

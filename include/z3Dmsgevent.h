@@ -11,6 +11,13 @@ struct PlayState;
 
 typedef s32 (*MsgScriptCallback)(struct Actor* thisx, struct PlayState* play);
 
+// A message event script's bytes (z64msgevent.h's MsgScript).
+typedef u8 MsgScript;
+
+// Runs an actor's message event script from *pos; true once it ends. MM3D's wrapper of the N64 game's interpreter.
+extern "C" s32 MsgEvent_RunScript(struct Actor* actor, struct PlayState* play, MsgScript* script,
+                                  MsgScriptCallback callback, s32* pos); // 0x2B99C8
+
 typedef struct {
     /* 0x0 */ u8 cmd;
 } MsgScriptCmdBase;

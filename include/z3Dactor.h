@@ -169,8 +169,8 @@ typedef struct Actor {
     /* 0x119 */ char unk_119[0x1];
     /* 0x11A */ uint16_t textId; // the message a check or a talk opens
     /* 0x11C */ char unk_11C[0xA];
-    /* 0x126 */ uint8_t dropFlag; // DROPFLAG_*: what Item_DropCollectibleRandom drops; the N64 game's +0x11E
-    /* 0x127 */ char unk_127[0x1];
+    /* 0x126 */ uint8_t dropFlag;     // DROPFLAG_*: what Item_DropCollectibleRandom drops; the N64 game's +0x11E
+    /* 0x127 */ uint8_t hintId;       // TATL_HINT_ID_*; the N64 game's +0x11F
     /* 0x128 */ struct Actor* parent; // set if spawned as a child
     /* 0x12C */ struct Actor* child;  // the actor it spawned or holds (MsgEvent_FocusToChild)
     /* 0x130 */ char unk_130[0x4];
@@ -243,13 +243,18 @@ struct AnimationHeader;
 #define DROPFLAG_20 (1 << 5)
 
 #define ACTOR_FLAG_ATTENTION_ENABLED (1 << 0)
+#define ACTOR_FLAG_HOSTILE (1 << 2)
+#define ACTOR_FLAG_FRIENDLY (1 << 3)
 #define ACTOR_FLAG_UPDATE_CULLING_DISABLED (1 << 4) // updates even when off screen
 #define ACTOR_FLAG_TALK (1 << 8)                    // talking
 #define ACTOR_FLAG_TALK_OFFER_AUTO_ACCEPTED (1 << 16)
 #define ACTOR_FLAG_CAN_PRESS_HEAVY_SWITCHES (1 << 17)
 #define ACTOR_FLAG_TALK_WITH_C_UP (1 << 18) // Tatl's C-up hint
+#define ACTOR_FLAG_FREEZE_EXCEPTION (1 << 20)
 #define ACTOR_FLAG_CAN_PRESS_SWITCHES (1 << 26)
 #define ACTOR_FLAG_LOCK_ON_DISABLED (1 << 27) // cannot be locked onto
+
+#define TATL_HINT_ID_NONE 0xFF
 
 // An actor with dynamic collision (a platform, a block); the N64 game's DynaPolyActor, laid out as
 // DynaPolyActor_Init writes it.

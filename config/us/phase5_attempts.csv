@@ -386,3 +386,17 @@ day,address,name,outcome,words_off,reason
 3,00483410,DmSa_Update,skipped,,"MM3D's skeleton update is a virtual call (0x4CFAB0 loads a vtable slot), not mm's SkelAnime_Update"
 3,003e9dc4,func_80B5BE88,blocked,,"passes sAnimationSpeedInfo, a static of EnOt's .data that is not at the start of its section"
 3,004ea67c,EnInvadepohDemo_Draw,blocked,,"indexes sDrawFuncs, a static of EnInvadepohDemo's .data that is not at the start of its section"
+3,00248b0c,func_80BD6768,match,,
+3,0033f04c,func_80B8198C,match,,
+3,004212f4,EnAob01_Race_SkipNonRaceCutscene,match,,
+3,0046d0c0,EnBigpo_WaitingForDampe,match,,
+3,004cca20,func_80B723F8,match,,
+3,002ac50c,func_80BC4530,match,,
+3,003371d8,func_809AC68C,match,,
+3,004d8b0c,EnGamelupy_FindSharedMemory,match,,
+3,0052c3ac,func_80B3D2D4,match,,
+3,0052fd28,func_80C229FC,match,,
+3,0044692c,func_80B163C4,near_miss,3,register allocation around the inlined func_80B15790: the game loads the sfx literal before the compare (r2 for unk_26A)
+3,005292a0,func_80BC4380,skipped,,"not BgF40Block's: the copy reads switch-flag bits 8-14 and stores actionFunc at 0x20C (BgF40Block: bits 9-15, 0x220)"
+3,0022163c,SurfaceType_HasMaterialProperty,blocked,,"reads sSurfaceMaterialProperties, a z_bgcheck static not at the start of its section; MM3D's material getter takes a fourth argument"
+3,0057cfc4,EnGe2_TurnToPlayerFast,skipped,,"MM3D's skeleton update is a virtual call (0x4CFAB0), not mm's SkelAnime_Update"

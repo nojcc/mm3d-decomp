@@ -9,11 +9,26 @@
 extern "C" {
 #endif
 
+struct EnBigpo;
+
+typedef void (*EnBigpoActionFunc)(struct EnBigpo*, PlayState*);
+
+typedef enum EnBigpoType {
+    /* 4 */ BIG_POE_TYPE_REVEALED_FIRE = 4
+} EnBigpoType;
+
 typedef struct EnBigpo {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ char unk_1F8[0xA0];
     /* 0x298 */ Color_RGBA8 mainColor;
+    /* 0x29C */ char unk_29C[0x530];
+    /* 0x7CC */ EnBigpoActionFunc actionFunc;
+    /* 0x7D0 */ char unk_7D0[0x2];
+    /* 0x7D2 */ s16 idleTimer;
 } EnBigpo;
+
+void EnBigpo_RevealedFire(Actor* thisx, PlayState* play);         // 0x500F4C
+void EnBigpo_RevealedFireGrowing(EnBigpo* self, PlayState* play); // 0x4AEF04
 
 void EnBigpo_AdjustPoAlpha(EnBigpo* self, s32 alphaDiff); // 0x2AF040
 
