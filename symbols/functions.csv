@@ -150,6 +150,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 001e0f24,BgCheck_EntityRaycastFloor3,,,
 001e11ac,UiWidget_SetVisible,,,
 001e124c,Message_DisplayOcarinaStaff,,,
+001e4fdc,func_800E0348,,,
 001e5db4,Actor_UpdateBgCheckInfo,,,
 001e71c0,Player_InCsMode,,,
 001e7480,Actor_DeactivateLens,,,
@@ -267,6 +268,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00229298,Math_SinU,,,
 0022a19c,__hardfp_sinf,,,
 0022a364,Camera_ChangeSetting,,,
+0022a3ac,Camera_SetFinishedFlag,,,
 0022a4c8,Actor_Kill,,,
 0022c2f4,Math_Vec3f_DistXYZ,,,
 0022c328,Math_Vec3f_DistXYZAndStoreDiff,,,
@@ -282,7 +284,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00233164,Camera_GetInputDirYaw,,,
 00235af8,func_800B90AC,,,
 002364f4,Math_Vec3f_Pitch,,,
-002367bc,FUN_002367bc,,SurfaceType_IsIgnoredByEntities,"byte match with this counterpart; ambiguous: 2 game functions share its code shape"
+002367bc,FUN_002367bc,,SurfaceType_IsIgnoredByEntities,byte match with this counterpart; ambiguous: 2 game functions share its code shape
 00236f58,Math_Vec3f_DistXZ,,,
 00237868,CollisionCheck_SpawnShieldParticles,,,
 00237e98,Math_ApproachS,,,
@@ -547,11 +549,13 @@ vaddr,name,mangled,candidate,candidate_evidence
 003b6144,FUN_003b6144,,IChain_Apply_u16,"byte match with this counterpart; ambiguous: 2 zeldaret functions and 2 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 003b615c,FUN_003b615c,,IChain_Apply_s16,"byte match with this counterpart; ambiguous: 2 zeldaret functions and 2 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 003b61c8,EnToto_HandleTalk_SoundCheck_UpdatePlayedFlags,,,
+003b6aa4,Camera_CalcSlopeYAdj,,,
 003b6b20,Actor_TrackNone,,,
 003b77d0,func_80B96D4C,,,
 003b8008,Interface_StartTimer,,,
 003b88a4,TransitionWipe5_Update,,,
 003b9678,FUN_003b9678,,func_808F3AD4,"byte match with this counterpart; ambiguous: 0 zeldaret functions and 3 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
+003b9c3c,func_800CB950,,,
 003b9d84,func_003B9C2C,,,
 003be310,DmStk_ClockTower_Idle,,,
 003c0118,func_80BD5894,,,
@@ -894,6 +898,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00517e54,ObjMure2_WaitForPlayerOutOfRange,,,
 00517fc8,func_8098F680,,,
 005182c0,Lib_MemSet,,,
+00518518,Camera_ScaledStepToCeilF,,,
 00519aa0,ObjMure2_WaitForPlayerInRange,,,
 0051c2d4,EnWeatherTag_DoNothing,,,
 00521d4c,func_808F5A34,,,

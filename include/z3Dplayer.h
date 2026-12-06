@@ -71,6 +71,7 @@ typedef enum PlayerMask {
 #define PLAYER_CSACTION_68 68
 
 // From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64player.h.
+#define PLAYER_STATE1_200000 (1 << 21)
 #define PLAYER_STATE1_800000 (1 << 23)
 #define PLAYER_STATE1_8000000 (1 << 27)
 #define PLAYER_STATE3_1000 (1 << 12)

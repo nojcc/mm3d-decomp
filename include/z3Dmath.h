@@ -53,6 +53,12 @@ typedef struct Linef {
     /* 0x0C */ Vec3f b;
 } Linef; // size = 0x18
 
+// A position and a rotation (Actor.home, world and shape's focus; Camera.focalActorPosRot).
+typedef struct PosRot {
+    /* 0x00 */ Vec3f pos;
+    /* 0x0C */ Vec3s rot;
+} PosRot; // size = 0x14
+
 typedef struct TriNorm {
     /* 0x00 */ Vec3f vtx[3];
     /* 0x24 */ Plane plane;

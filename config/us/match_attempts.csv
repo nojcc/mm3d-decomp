@@ -556,3 +556,11 @@ day,address,name,outcome,words_off,reason
 5,002a298c,Quake_CallbackType3,match,,timer tested as >= 1 (the game compares with 1)
 5,002af264,Quake_CallbackType2,match,,timer tested as >= 1 (the game compares with 1)
 5,002d3684,Quake_CallbackType4,match,,timer tested as >= 1 (the game compares with 1)
+5,003b9c3c,func_800CB950,match,,focalActorPosRot at Camera+0xA8
+5,00518518,Camera_ScaledStepToCeilF,match,,MM3D limits stepScale to 1.0f first
+5,001e4fdc,func_800E0348,match,,mm's body
+5,0022a3ac,Camera_SetFinishedFlag,match,,mm's body
+5,003b6aa4,Camera_CalcSlopeYAdj,match,,mm's body
+5,001759b8,func_800DDFE0,skipped,,MM3D's room types and camera settings differ from mm's; mainCamera at play+0x408 not yet in PlayState
+5,0036da10,func_800FEA50,skipped,,writes two of z_kankyo's statics through one base (0x688648); the file's data block not yet laid out
+5,0015e674,Environment_GetStormState,skipped,,"MM3D's scene ids and PlayState fields (envCtx at 0x882A, sceneLayer at 0x7881D8+0x620) not yet defined"
