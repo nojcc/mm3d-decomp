@@ -132,6 +132,8 @@ s32 BgCheck_CheckCeilingImpl(CollisionContext* colCtx, u16 xpFlags, f32* outY, V
 s32 BgCheck_CheckLineAgainstSSList(StaticLineTest* arg0);                                 // 0x1D2A84
 s32 BgCheck_SphVsFirstPolyImpl(CollisionContext* colCtx, u16 xpFlags, CollisionPoly** outPoly, s32* outBgId,
                                Vec3f* center, f32 radius, struct Actor* actor, u16 bciFlags); // 0x22CA20
+s32 Cutscene_IsCueInChannel(struct PlayState* play, u16 cueType);                             // 0x296ADC
+s32 Cutscene_GetCueChannel(struct PlayState* play, u16 cueType);                              // 0x2B4EA8
 void Actor_PlaySfx(struct Actor* actor, u32 sfxId); // 0x226000: MM3D's sound ids are wider than the N64 game's u16
 void Animation_ChangeImpl(SkelAnime* skelAnime, struct AnimationHeader* animation, f32 playSpeed, f32 startFrame,
                           f32 endFrame, u8 mode, f32 morphFrames, s8 taper);     // 0x48E850
