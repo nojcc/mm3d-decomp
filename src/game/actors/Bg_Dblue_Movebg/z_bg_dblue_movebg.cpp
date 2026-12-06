@@ -11,7 +11,7 @@ u8 D_80A2B870[][2] = {
     { 0x03, 0x03 }, { 0x03, 0x05 }, { 0x03, 0x01 }, { 0x03, 0x06 }, { 0x03, 0x02 }, { 0x03, 0x04 }, { 0x03, 0x00 },
 };
 
-s32 func_80A29A80(PlayState* play, s32 switchFlagBase, s32 arg2) {
+s32 FUN_00411550(PlayState* play, s32 switchFlagBase, s32 arg2) {
     s32 sp2C = 1;
     s32 switchFlagOffset;
     s32 val2;

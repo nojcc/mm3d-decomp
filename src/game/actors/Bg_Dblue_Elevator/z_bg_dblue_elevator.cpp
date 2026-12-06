@@ -6,7 +6,7 @@
 
 extern "C" {
 
-s32 BgDblueElevator_GetWaterFlowFromCeiling(BgDblueElevator* self, PlayState* play) {
+s32 FUN_0050345c(BgDblueElevator* self, PlayState* play) {
     Actor* thisx = &self->dyna.actor;
 
     if (Flags_GetSwitch(play, BG_DBLUE_ELEVATOR_GET_SWITCH_FLAG(thisx, 0))) {

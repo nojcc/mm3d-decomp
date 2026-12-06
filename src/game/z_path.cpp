@@ -5,7 +5,7 @@
 
 extern "C" {
 
-Path* Path_GetByIndex(PlayState* play, s16 index, s16 indexNone) {
+Path* FUN_00333eb4(PlayState* play, s16 index, s16 indexNone) {
     Path* path;
 
     if (index != indexNone) {

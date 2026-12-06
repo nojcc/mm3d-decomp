@@ -77,7 +77,7 @@ typedef struct EffectInfo {
 
 extern EffectInfo sEffectInfoTable[5]; // 0x0066AAB0
 
-PlayState* Effect_GetPlayState(void) {
+PlayState* FUN_004518d4(void) {
     return sEffectContext.play;
 }
 

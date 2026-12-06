@@ -19,15 +19,15 @@ functions this page listed, 11 now match:
 | Item_CanDropBigFairy | 0x4D1810 | D_801AE194 at 0x67A930 (and func_800A8150, 0x418D08, which reads it) |
 | LightContext_RemoveLight | 0x1F1090 | sLightsBuffer, `.bss` at 0x79C6EC; Lights_FreeNode removed by the linker |
 | func_8097E384 (Effect_Ss_Kakera) | 0x26EE08 | D_8097EAE4 at 0x66C26C |
-| func_8097E3C0 (Effect_Ss_Kakera) | 0x2A29F8 | the same |
-| func_8097E400 (Effect_Ss_Kakera) | 0x2F4780 | the same; it inlines func_8097E3C0, hence the identical bytes |
+| FUN_002a29f8 (candidate func_8097E3C0) (Effect_Ss_Kakera) | 0x2A29F8 | the same |
+| FUN_002f4780 (candidate func_8097E400) (Effect_Ss_Kakera) | 0x2F4780 | the same; it inlines FUN_002a29f8, hence the identical bytes |
 | SubS_CopyPointFromPath | 0x411C50 | the call to Lib_SegmentedToVirtual inlined as a NOP |
 | SubS_CopyPointFromPathList | 0x411808 | the same |
 | SubS_CopyPointFromPathCheckBounds | 0x2F3BD8 | the same |
 | SubS_GetDistSqAndOrientPath | 0x289B64 | the same |
 
-The two Effect_Ss_Kakera addresses this page gave as "two copies of func_8097E3C0" are func_8097E3C0 and
-func_8097E400, told apart by the file's function table at 0x66C2C8.
+The two Effect_Ss_Kakera addresses this page gave as "two copies of FUN_002a29f8" are FUN_002a29f8 and
+FUN_002f4780, told apart by the file's function table at 0x66C2C8.
 
 ## Statics only unported functions use (2)
 

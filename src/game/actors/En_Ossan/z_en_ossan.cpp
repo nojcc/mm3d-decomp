@@ -6,7 +6,7 @@
 
 extern "C" {
 
-void EnOssan_WaitForBlink(EnOssan* self) {
+void FUN_002b9ddc(EnOssan* self) {
     s16 decr = self->blinkTimer - 1;
 
     if (decr != 0) {
@@ -16,7 +16,7 @@ void EnOssan_WaitForBlink(EnOssan* self) {
     }
 }
 
-void EnOssan_CannotBuy(EnOssan* self, PlayState* play) {
+void FUN_0036fed4(EnOssan* self, PlayState* play) {
     if ((Message_GetState(&play->msgCtx) == TEXT_STATE_EVENT) && Message_ShouldAdvance(play)) {
         self->actionFunc = self->prevActionFunc;
         Message_ContinueTextbox(play, self->items[self->cursorIndex]->actor.textId);

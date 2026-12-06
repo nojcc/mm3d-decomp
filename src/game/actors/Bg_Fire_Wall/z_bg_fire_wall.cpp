@@ -12,7 +12,7 @@ void func_809AC970(BgFireWall* self, PlayState* play) {
     }
 }
 
-void func_809AC68C(BgFireWall* self, PlayState* play) {
+void FUN_003371d8(BgFireWall* self, PlayState* play) {
     if (self->timer != 0) {
         self->timer--;
     }

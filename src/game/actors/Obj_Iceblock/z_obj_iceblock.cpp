@@ -6,7 +6,7 @@
 
 extern "C" {
 
-s32 func_80A25238(ObjIceblock* self) {
+s32 FUN_0048e104(ObjIceblock* self) {
     s16 phi_v0;
 
     if (fabsf(self->dyna.pushForce) > 0.1f) {

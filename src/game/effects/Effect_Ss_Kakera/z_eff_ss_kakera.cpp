@@ -2,8 +2,8 @@
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/effects/ovl_Effect_Ss_Kakera/z_eff_ss_kakera.c.
  * Function bodies unchanged. D_8097EAE4 is this file's data, placed at its address (symbols/data.csv). The
- * addresses come from the file's function table at 0x66C2C8 (func_8097E368, then func_8097E384, func_8097E3C0 and
- * func_8097E400 three times each); func_8097E400 inlines func_8097E3C0, so the two have the same bytes. */
+ * addresses come from the file's function table at 0x66C2C8 (func_8097E368, then func_8097E384, FUN_002a29f8 and
+ * FUN_002f4780 three times each); FUN_002f4780 inlines FUN_002a29f8, so the two have the same bytes. */
 #include "global.h"
 
 extern "C" {
@@ -18,7 +18,7 @@ f32 func_8097E384(f32 arg0, s32 index) {
     }
 }
 
-f32 func_8097E3C0(f32 arg0, s32 index) {
+f32 FUN_002a29f8(f32 arg0, s32 index) {
     f32 square = SQ(arg0);
 
     if (D_8097EAE4[index] < square) {
@@ -28,7 +28,7 @@ f32 func_8097E3C0(f32 arg0, s32 index) {
     }
 }
 
-f32 func_8097E400(f32 arg0, s32 index) {
-    return func_8097E3C0(arg0, index);
+f32 FUN_002f4780(f32 arg0, s32 index) {
+    return FUN_002a29f8(arg0, index);
 }
 }

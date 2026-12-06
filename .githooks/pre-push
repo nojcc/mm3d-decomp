@@ -49,7 +49,7 @@ if ! docker info >/dev/null 2>&1; then
     exit 1
 fi
 if [ "$GAME_CHANGE" = 0 ]; then
-    echo "pre-push: no file the game build reads changed; skipping objects, build, locations and report-fresh." >&2
-    exec "$ROOT/tools/docker-build.sh" python3 tools/check.py --skip objects,context,build,locations,report-fresh
+    echo "pre-push: no file the game build reads changed; skipping objects, context, build, names, locations and report-fresh." >&2
+    exec "$ROOT/tools/docker-build.sh" python3 tools/check.py --skip objects,context,build,names,locations,report-fresh
 fi
 "$ROOT/tools/docker-build.sh" python3 tools/check.py
