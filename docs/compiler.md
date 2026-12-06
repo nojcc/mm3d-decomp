@@ -4,7 +4,7 @@ MM3D was compiled with **ARM Compiler 5.04, build 82** (`armcc`), not the RVCT
 4.0 build 821 that Ocarina of Time 3D uses.
 
 **Status: provisional.** The build and the flags stand until a function of more than
-1 KB matches. 270 C functions match on 2026-12-05 (`tools/day_report.py`), from OoT3D's and the
+1 KB matches. 283 C functions match on 2026-12-05 (`tools/day_report.py`), from OoT3D's and the
 N64 game's C. The largest is still `Math3D_TriVsTriIntersect` (`0x502CB8`, 648 bytes, two loops,
 an inlined callee, float compares).
 
@@ -62,8 +62,8 @@ Start from OoT3D's flags:
   locale, and the flags only change how string literals are read.
 - `-O3 -Otime` it is. `tools/flag_probe.py` recompiles every matched C file with the other
   combinations and compares each function with `code.bin` (relocated words masked). On
-  2026-12-05, of 270 functions: `-O3 -Otime` 0 differ, `-O2 -Otime` 122, `-O3 -Ospace` 141,
-  `-O2 -Ospace` 186. The eight probe functions alone were too small to tell.
+  2026-12-05, of 283 functions: `-O3 -Otime` 0 differ, `-O2 -Otime` 126, `-O3 -Ospace` 151,
+  `-O2 -Ospace` 197. The eight probe functions alone were too small to tell.
 - 1.0 and 1.1 use the same build: the probe functions are byte-identical in both.
 
 ## C++
