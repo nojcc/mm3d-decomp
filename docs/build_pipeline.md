@@ -261,7 +261,9 @@ committed one. [`CONTRIBUTING.md`](../CONTRIBUTING.md#checks) lists them.
   (`tools/runtime_library.py --check`) and the progress categories
   (`tools/progress_categories.py --check`) read `code.bin`, so they run locally and in the
   pre-push hook, and are skipped in CI. A pull request that leaves them stale passes CI.
-- **Branch protection:** `main` takes changes only through pull requests, and both CI jobs
-  (`checks`, `c-objects`) must pass before one merges. Only the maintainer can bypass it.
+- **Branch protection:** contributors' changes reach `main` through pull requests, and both CI
+  jobs (`checks`, `c-objects`) must pass before one merges. The maintainer bypasses it and pushes
+  to `main` directly, after the pre-push hook; CI then runs on the push, and the README's CI badge
+  shows its result.
 - On a push to `main`, `progress.yml` uploads the report for decomp.dev, and `pages.yml`
   publishes the site and the badge from it.
