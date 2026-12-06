@@ -187,6 +187,24 @@ A function can be named before anyone writes it in C, if the evidence holds:
 4. **Say what is not known.** Mark partial findings as partial ("read, not run").
 5. **One focused change per commit**, with a short subject that says what changed, for example
    `Match 13 functions from the N64 sys_math3d.c`.
+6. **Real C, as zeldaret/mm writes it.** A match is committed only if a reviewer would accept
+   the C as the source:
+   - **Allowed:** anything zeldaret/mm's own source does in the function being ported. That
+     includes `Actor*` to `EnXxx*` downcasts (`EnXxx* this = (EnXxx*)thisx;`),
+     command structs read from script bytes (`MsgScript*`/`ScheduleScript*` cast to the
+     command's struct), `void*` instances cast to their type (`TransitionFade* this =
+     (TransitionFade*)thisx;`) and mm's `PlayState* play = play2;` alias. Cast as mm casts,
+     with `this` renamed `self`.
+   - **Also allowed:** what the port needs to sit in this repository and nothing more:
+     MM3D's struct layouts and constants in the owning header, one declaration per thing in
+     its owning header, and MM3D's extra call arguments (`include/functions.h` lists them).
+   - **Steering**, which is not accepted: adding a form that is not in mm's source to force a
+     match. Examples are a union, a dead store, a constant held in a variable, `volatile`,
+     identical `if`/`else` arms, a backward `goto`, a local `extern` or side header, a
+     reordered or split expression, or a cast mm does not have. A function that matches only
+     that way is committed under `#ifdef NON_MATCHING` with its clean form, or not at all.
+   - A function written from scratch (no zeldaret counterpart) follows the same spirit: plain
+     C that a programmer would have written, no codegen tricks.
 
 ---
 

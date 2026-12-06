@@ -1,13 +1,18 @@
 #!/usr/bin/env python3
-"""Phase 5's day report: what was matched since a base commit, and what was tried and not committed.
+"""Phase 5's day report: what was matched, and every attempt, for one day of work.
 
-    python3 tools/day_report.py [--base COMMIT]
+    python3 tools/day_report.py --day N --base COMMIT [--end COMMIT]
 
-Matched functions are the C functions in progress/report.json's src/ units that the base commit's
-report does not have (every placed C function is byte-identical: the build checks code.bin's md5).
-Each is credited to the project its file's provenance header names. Attempts that did not land are
-config/us/phase5_attempts.csv: gate failures (the review rules) and near misses. Sizes of those come
-from config/us/functions.csv.
+Matched functions are the C functions in src/ units of progress/report.json (at --end, by default
+the working tree) that the base commit's report does not have. Every placed C function scores 100%
+in objdiff and fills its piece (tools/checks/placed_match.py, compile.py). Each is credited to the
+project its file's provenance header names.
+
+Attempts are config/us/phase5_attempts.csv, one row per attempt: day, address, name, outcome
+(match, near_miss, gate, blocked, skipped), words_off (tools/words_off.py, for near misses) and
+reason. Day 1 logged only what did not land; its matches come from the report. From day 2 every
+attempt is logged as it is made, matches included, and the report checks that the logged matches
+are exactly the functions the report gained. Sizes come from config/us/functions.csv.
 """
 
 import argparse
@@ -57,39 +62,63 @@ def source(unit, name):
     return "unknown"
 
 
+def load_report(commit):
+    if commit is None:
+        return json.load(open(ROOT / "progress" / "report.json"))
+    return json.loads(subprocess.check_output(["git", "show", commit + ":progress/report.json"], cwd=ROOT))
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--base", default="ad1b15b")
+    ap.add_argument("--day", type=int, required=True)
+    ap.add_argument("--base", required=True, help="the last commit before the day's work")
+    ap.add_argument("--end", default=None, help="the day's last commit (default: the working tree)")
     args = ap.parse_args()
-    head = json.load(open(ROOT / "progress" / "report.json"))
-    base = json.loads(subprocess.check_output(["git", "show", args.base + ":progress/report.json"], cwd=ROOT))
-    now, before = c_functions(head), c_functions(base)
+    now, before = c_functions(load_report(args.end)), c_functions(load_report(args.base))
     new = {k: v for k, v in now.items() if k not in before}
 
     sizes = {int(r["address"], 16): int(r["size"]) for r in csv.DictReader(open(ROOT / "config/us/functions.csv"))}
-    fails = list(csv.DictReader(open(ROOT / "config/us/phase5_attempts.csv")))
+    log = [r for r in csv.DictReader(open(ROOT / "config/us/phase5_attempts.csv")) if int(r["day"]) == args.day]
+    logged_matches = [r for r in log if r["outcome"] == "match"]
+    fails = [r for r in log if r["outcome"] != "match"]
 
-    print("base %s; %d C functions then, %d now" % (args.base, len(before), len(now)))
-    print("matched since base: %d functions, %d bytes" % (len(new), sum(v[0] for v in new.values())))
+    print("day %d: base %s, end %s" % (args.day, args.base, args.end or "working tree"))
+    print("C functions: %d at base, %d at end" % (len(before), len(now)))
+    print("matched: %d functions, %d bytes" % (len(new), sum(v[0] for v in new.values())))
     by_src = {}
     for (unit, name), (size, _) in new.items():
         s = source(unit, name)
         n, b = by_src.get(s, (0, 0))
         by_src[s] = (n + 1, b + size)
+    for s in ("mm", "oot3d", "scratch"):
+        n, b = by_src.pop(s, (0, 0))
+        print("  from %-8s %3d functions, %6d bytes" % (s, n, b))
     for s in sorted(by_src):
         print("  from %-8s %3d functions, %6d bytes" % (s, by_src[s][0], by_src[s][1]))
     low = sorted((k, v) for k, v in now.items() if v[1] < 100.0)
-    print("C functions objdiff scores below 100%% (the md5 check passes): %d" % len(low))
+    print("C functions objdiff scores below 100%%: %d" % len(low))
     for (unit, name), (size, pct) in low:
         print("  %s %s %d B %.2f%%" % (unit, name, size, pct))
+
+    if args.day >= 2:
+        names_new = {name for (_, name) in new}
+        names_log = {r["name"] for r in logged_matches}
+        if names_new != names_log:
+            print(
+                "LOG MISMATCH: matched but not logged: %s; logged but not matched: %s"
+                % (sorted(names_new - names_log), sorted(names_log - names_new))
+            )
+        else:
+            print("log: the %d logged matches are exactly the functions the report gained" % len(names_log))
 
     print("\nby size band: attempts, matches, rate")
     att, mat = {}, {}
     for size, _ in new.values():
         b = band(size)
-        att[b] = att.get(b, 0) + 1
         mat[b] = mat.get(b, 0) + 1
-    for r in fails:
+        if args.day < 2:
+            att[b] = att.get(b, 0) + 1
+    for r in log if args.day >= 2 else fails:
         b = band(sizes[int(r["address"], 16)])
         att[b] = att.get(b, 0) + 1
     for _, _, name in BANDS:
@@ -98,11 +127,12 @@ def main():
     print("  %-11s %4d %4d" % ("all", sum(att.values()), sum(mat.values())))
 
     print("\nnot committed: %d" % len(fails))
-    for kind in ("gate", "near_miss"):
+    for kind in ("gate", "blocked", "near_miss", "skipped"):
         rows = [r for r in fails if r["outcome"] == kind]
         print("%s: %d" % (kind, len(rows)))
         for r in rows:
-            print("  %s %-44s %5d B  %s" % (r["address"], r["name"], sizes[int(r["address"], 16)], r["reason"]))
+            wo = (" %s words off" % r["words_off"]) if r["words_off"] else ""
+            print("  %s %-44s %5d B%s  %s" % (r["address"], r["name"], sizes[int(r["address"], 16)], wo, r["reason"]))
     return 0
 
 
