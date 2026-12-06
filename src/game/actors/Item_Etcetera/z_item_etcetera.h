@@ -15,6 +15,8 @@ typedef struct ItemEtcetera {
     /* 0x1FE */ s16 getItemId;
 } ItemEtcetera;
 
+#define ITEMETCETERA_GET_TREASUREFLAG(thisx) (((thisx)->params >> 8) & 0x1F)
+
 #ifdef __cplusplus
 }
 #endif
