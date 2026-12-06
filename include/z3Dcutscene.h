@@ -145,4 +145,7 @@ typedef enum PlayerCsId {
     /* 10 */ PLAYER_CS_ID_MAX
 } PlayerCsId;
 
+// The cue type each actor-cue channel takes (z_demo.c's sCueTypeList). MM3D's has 16 channels; mm's has 10.
+extern "C" u16 sCueTypeList[16]; // 0x0078AA58
+
 #endif
