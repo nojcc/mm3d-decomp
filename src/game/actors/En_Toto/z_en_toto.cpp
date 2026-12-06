@@ -1,7 +1,12 @@
 /* armcc 5.04 b82 matched TU. */
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0), commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69,
  * src/overlays/actors/ovl_En_Toto/z_en_toto.c. Function bodies unchanged but for `this`, which is `self` in C++ as in
- * zeldaret/oot3d. */
+ * zeldaret/oot3d, and these MM3D differences:
+ * - mm's msgCtx.choiceIndex is Message_GetChoiceIndex() (include/z3Dmessage.h);
+ * - CutsceneManager_IsNext and CutsceneManager_Queue take a second argument (0 and 1);
+ * - EnToto_SetupTalk_NextMessage's notebook event takes a third argument (-1).
+ * EnToto_HandleTalk_Closing, EnToto_HandleTalk_AfterChoice's call in EnToto_SetupTalk_NextMessage and
+ * EnToto_RunTalkStateSetupFunc are inlined by MM3D; the tables are extern until their data is placed. */
 #include "game/actors/En_Toto/z_en_toto.h"
 
 extern "C" {
@@ -35,6 +40,108 @@ s32 EnToto_HandleTalk_SoundCheck_UpdatePlayedFlags(EnToto* self, PlayState* play
 s32 EnToto_SetupTalk_StopCutsceneAndResetTimer(EnToto* self, PlayState* play) {
     CutsceneManager_Stop(self->csId);
     self->timer = 0;
+    return false;
+}
+
+static s32 EnToto_HandleTalk_Closing(EnToto* self, PlayState* play) {
+    if (Message_GetState(&play->msgCtx) == TEXT_STATE_CLOSING) {
+        return 1;
+    }
+    return 0;
+}
+
+static s32 EnToto_RunTalkStateSetupFunc(EnToto* self, PlayState* play) {
+    return sTalkStateSetupFuncs[self->speakData->talkActionIndex](self, play);
+}
+
+void EnToto_SetupSoundCheck(EnToto* self, PlayState* play) {
+    self->csId = self->actor.csId;
+    self->speakData = ENTOTO_HELPED_GORMAN ? &sSoundCheckSpeakData[ENTOTO_SPEAKDATA_WIND_FISH_PROMPT]
+                                           : &sSoundCheckSpeakData[ENTOTO_SPEAKDATA_SOUND_CHECK_REPLAY];
+    EnToto_RunTalkStateSetupFunc(self, play);
+    play->actorCtx.flags |= ACTORCTX_FLAG_5;
+    self->faceChangeFace = 0;
+}
+
+s32 EnToto_HandleTalk_Event(EnToto* self, PlayState* play) {
+    if ((Message_GetState(&play->msgCtx) == TEXT_STATE_EVENT) && Message_ShouldAdvance(play)) {
+        return 1;
+    }
+    return 0;
+}
+
+s32 EnToto_HandleTalk_Choice(EnToto* self, PlayState* play) {
+    if ((Message_GetState(&play->msgCtx) == TEXT_STATE_CHOICE) && Message_ShouldAdvance(play)) {
+        if (Message_GetChoiceIndex() != 0) {
+            Audio_PlaySfx_MessageCancel();
+        } else {
+            Audio_PlaySfx_MessageDecide();
+        }
+        return ((Message_GetChoiceIndex() != 0) ? 0 : self->speakData->arg) + 1;
+    }
+    return 0;
+}
+
+s32 EnToto_SetupTalk_NextMessage(EnToto* self, PlayState* play) {
+    if (self->speakData->textId != 0) {
+        Message_ContinueTextbox(play, self->speakData->textId);
+    } else {
+        Message_CloseTextbox(play);
+        EnToto_HandleTalk_AfterChoice(self, play);
+    }
+    if (self->speakData->talkActionIndex == ENTOTO_TALK_NEXT_MESSAGE) {
+        Message_BombersNotebookQueueEvent(play, BOMBERS_NOTEBOOK_EVENT_MET_TOTO, -1);
+    }
+    return false;
+}
+
+s32 EnToto_HandleTalk_StartCutscene(EnToto* self, PlayState* play) {
+    if (CutsceneManager_IsNext(self->csId, 0)) {
+        CutsceneManager_StartWithPlayerCs(self->csId, &GET_PLAYER(play)->actor);
+        return 1;
+    }
+
+    CutsceneManager_Queue(self->csId, 1);
+    return 0;
+}
+
+s32 EnToto_HandleTalk_SoundCheck_WaitForPromptTextbox(EnToto* self, PlayState* play) {
+    if (EnToto_HandleTalk_Closing(self, play)) {
+        Player_SetCsActionWithHaltedActors(play, NULL, PLAYER_CSACTION_END);
+        return 1;
+    }
+    return 0;
+}
+
+s32 EnToto_HandleTalk_SoundCheck_WaitAdvanceText(EnToto* self, PlayState* play) {
+    EnTotoSpotlight* targetSpotlight;
+
+    if (DECR(self->timer) == 0) {
+        if (!ENTOTO_HELPED_GORMAN) {
+            targetSpotlight = &sSpotlightList[gCommonData.save.playerForm - 1];
+            Message_StartTextbox(play,
+                                 (self->speakData->talkActionIndex == ENTOTO_TALK_MOVE_PLAYER_TO_STAGE)
+                                     ? targetSpotlight->promptTextId
+                                     : targetSpotlight->rightLightTextId,
+                                 NULL);
+        }
+        return 1;
+    }
+    return 0;
+}
+
+s32 EnToto_SetupTalk_StartAdditionalCutscene(EnToto* self, PlayState* play) {
+    s16 prevCsId = self->csId;
+
+    self->csId = CutsceneManager_GetAdditionalCsId(self->csId);
+    CutsceneManager_Queue(self->csId, 1);
+    CutsceneManager_Stop(prevCsId);
+    return false;
+}
+
+s32 EnToto_SetupTalk_InitWindFishOcarinaStaff(EnToto* self, PlayState* play) {
+    Player_SetCsActionWithHaltedActors(play, NULL, PLAYER_CSACTION_68);
+    Message_DisplayOcarinaStaff(play, sOcarinaActionWindFishPrompts[CUR_FORM]);
     return false;
 }
 }

@@ -15,14 +15,41 @@ typedef struct EnTotoSpeakData {
     /* 0x2 */ u16 textId;
 } EnTotoSpeakData; // size = 0x4
 
+typedef struct EnTotoSpotlight {
+    /* 0x0 */ u16 promptTextId;
+    /* 0x2 */ u16 wrongLightTextId;
+    /* 0x4 */ u16 rightLightTextId;
+    /* 0x6 */ Vec3s pos;
+} EnTotoSpotlight; // size = 0xC
+
+struct EnToto;
+
+typedef s32 (*EnTotoTalkFunc)(struct EnToto*, PlayState*);
+
+#define ENTOTO_HELPED_GORMAN \
+    (CHECK_WEEKEVENTREG(WEEKEVENTREG_HELPED_GORMAN_DAY_1) || CHECK_WEEKEVENTREG(WEEKEVENTREG_HELPED_GORMAN_DAY_2))
+
+#define ENTOTO_TALK_NEXT_MESSAGE 4
+#define ENTOTO_TALK_MOVE_PLAYER_TO_STAGE 6
+#define ENTOTO_SPEAKDATA_SOUND_CHECK_REPLAY 0
+#define ENTOTO_SPEAKDATA_WIND_FISH_PROMPT 13
+#define BOMBERS_NOTEBOOK_EVENT_MET_TOTO 9
+
 typedef struct EnToto {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x7D5];
+    /* 0x1F8 */ char unk_1F8[0x778];
+    /* 0x970 */ s16 faceChangeFace; // mm's faceChange.face
+    /* 0x972 */ char unk_972[0x5B];
     /* 0x9CD */ u8 timer;
     /* 0x9CE */ s8 csId;
     /* 0x9CF */ char unk_9CF[0x5];
     /* 0x9D4 */ EnTotoSpeakData* speakData;
 } EnToto;
+
+extern EnTotoSpeakData sSoundCheckSpeakData[];
+extern EnTotoSpotlight sSpotlightList[];
+extern u16 sOcarinaActionWindFishPrompts[];
+extern EnTotoTalkFunc sTalkStateSetupFuncs[];
 
 #ifdef __cplusplus
 }

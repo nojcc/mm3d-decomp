@@ -470,3 +470,39 @@ day,address,name,outcome,words_off,reason
 5,00383f14,func_80B160DC,near_miss,,"176 bytes where the game has 140: armcc inlines func_80B15B1C, which the game calls; needs the rest of the file"
 5,003eb1fc,func_80B15F88,skipped,,"MM3D reads D_80B16AF0's comparison from two PlayState words (0xC4BC, 0xCE20) where mm compares a static with gameplayFrames; not identified yet"
 5,003447ac,func_80B162AC,skipped,,"MM3D walks an actor list (next at +0x134, Actor_Kill on type 1) before the hit test; not in mm"
+5,00282694,func_80B97194,match,,"mm's currentTextId read through MessageMgr_Get's window (Message_GetCurrentTextId, new)"
+5,0028273c,func_80B97240,match,,inlined func_80B97110 assigns each text id in its branch
+5,003126a8,func_80B9765C,match,,"mm's currentTextId read through MessageMgr_Get's window (Message_GetCurrentTextId, new); MM3D queues notebook event 27"
+5,003831ac,func_80B9849C,match,,MM3D queues notebook events 210 and 211; unk_D80 is a u16
+5,003430c4,func_80B98AD0,match,,"mm's currentTextId read through MessageMgr_Get's window (Message_GetCurrentTextId, new); MM3D also toggles unk_D84 bit 0x80"
+5,00385044,func_80B991E4,match,,"mm's currentTextId read through MessageMgr_Get's window (Message_GetCurrentTextId, new); a switch where mm compares a copy"
+5,003c06c8,func_80B98BF4,near_miss,5,"the flags word and the save pointer in other registers (r0/r1/r2); actionFunc hoisted out of the branches tried, worse"
+5,00287e64,func_80B97FD0,match,,"body unchanged, func_80B97BF8 inlined"
+5,003856c0,func_80B98F94,match,,mm's currentTextId read through Message_GetCurrentTextId
+5,003eb9e4,EnToto_SetupSoundCheck,match,,body unchanged over MM3D's layout; MM3D's two-argument cutscene calls and notebook argument noted in the file
+5,004cfbbc,EnToto_HandleTalk_Event,match,,body unchanged over MM3D's layout; MM3D's two-argument cutscene calls and notebook argument noted in the file
+5,0048b520,EnToto_SetupTalk_NextMessage,match,,body unchanged over MM3D's layout; MM3D's two-argument cutscene calls and notebook argument noted in the file
+5,004aba10,EnToto_HandleTalk_StartCutscene,match,,body unchanged over MM3D's layout; MM3D's two-argument cutscene calls and notebook argument noted in the file
+5,0037157c,EnToto_HandleTalk_SoundCheck_WaitForPromptTextbox,match,,body unchanged over MM3D's layout; MM3D's two-argument cutscene calls and notebook argument noted in the file
+5,004c1428,EnToto_HandleTalk_SoundCheck_WaitAdvanceText,match,,body unchanged over MM3D's layout; MM3D's two-argument cutscene calls and notebook argument noted in the file
+5,0043ad78,EnToto_SetupTalk_StartAdditionalCutscene,match,,body unchanged over MM3D's layout; MM3D's two-argument cutscene calls and notebook argument noted in the file
+5,0043adb4,EnToto_SetupTalk_InitWindFishOcarinaStaff,match,,body unchanged over MM3D's layout; MM3D's two-argument cutscene calls and notebook argument noted in the file
+5,00469824,EnToto_HandleTalk_Choice,match,,"mm's choiceIndex is the message window's word at +0x430 read as a u8 (Message_GetChoiceIndex, new)"
+5,0041a090,EnToto_HandleTalk_Choice,skipped,,"another actor's copy of the function: its speak data is at +0x12CB8, not EnToto's +0x9D4"
+5,003c3c8c,Actor_IsTargeted,match,,body unchanged over MM3D's Player and Actor offsets (new fields in include/)
+5,004e0b48,Actor_UpdateVelocityWithoutGravity,match,,body unchanged over MM3D's Player and Actor offsets (new fields in include/)
+5,00333ecc,Actor_SetDropFlagJntSph,match,,body unchanged over MM3D's Player and Actor offsets (new fields in include/)
+5,005924cc,Actor_RequestQuake,match,,body unchanged over MM3D's Player and Actor offsets (new fields in include/)
+5,00210534,Attention_ShouldReleaseLockOn,match,,body unchanged over MM3D's Player and Actor offsets (new fields in include/)
+5,004b1700,Actor_PlaySfx_FlaggedTimer,match,,"MM3D's thresholds 60 and 150 (mm 40, 100); sfxId a u32 at +0x50"
+5,0018d9f8,Player_GetRunSpeedLimit,match,,MM3D's first speed 8.0f (mm 15.0f)
+5,001f2c0c,Player_GetHeight,match,,MM3D's Zora height 74.0f (mm 68.0f)
+5,0044c7b8,Actor_SetClosestSecretDistance,match,,compares the player's distance with the actor's (mm the reverse)
+5,0026142c,Actor_FindNearby,near_miss,2,"the game calls Actor_WorldDistXYZToActor, which z_actor.cpp inlines: likely another file"
+5,004e8e90,func_800BC444,near_miss,9,distance kept in s20 and copied to s16 each pass; operand order of the sum tried
+5,003f08b0,Actor_RequestQuake,skipped,,"not Actor_RequestQuake: its arguments are one register later (r1-r3), another function of the same shape"
+5,002dc340,Actor_TextboxIsClosing,skipped,,"a copy of the shape of Actor_TextboxIsClosing, already placed at its own address"
+5,00341cfc,Actor_TextboxIsClosing,skipped,,"a copy of the shape of Actor_TextboxIsClosing, already placed at its own address"
+5,004c3cec,Actor_TextboxIsClosing,skipped,,"a copy of the shape of Actor_TextboxIsClosing, already placed at its own address"
+5,0015aa60,Actor_IsSmallChest,skipped,,"a copy of the shape of Actor_IsSmallChest, already placed at its own address"
+5,0060a2f0,Actor_IsSmallChest,skipped,,"a copy of the shape of Actor_IsSmallChest, already placed at its own address"

@@ -5,6 +5,7 @@
 #include "types.h"
 #include "z3Dactor.h"
 
+#define PLAYER_FORM_FIERCE_DEITY 0
 #define PLAYER_FORM_GORON 1
 #define PLAYER_FORM_ZORA 2
 #define PLAYER_FORM_DEKU 3
@@ -67,8 +68,12 @@ typedef enum PlayerMask {
 #define PLAYER_CSACTION_5 5
 #define PLAYER_CSACTION_END 6
 #define PLAYER_CSACTION_WAIT 7
+#define PLAYER_CSACTION_68 68
 
 // From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64player.h.
+#define PLAYER_STATE1_800000 (1 << 23)
+#define PLAYER_STATE1_8000000 (1 << 27)
+#define PLAYER_STATE3_1000 (1 << 12)
 #define PLAYER_STATE3_HOSTILE_LOCK_ON (1 << 31)
 
 // The player actor, as far as it is known; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64player.h.
@@ -89,8 +94,14 @@ typedef struct Player {
     /* 0x952 */ union {
         s16 haltActorsDuringCsAction; // Player_SetCsActionWithHaltedActors
     } cv;
-    /* 0x954 */ char unk_954[0x11464];
+    /* 0x954 */ char unk_954[0x4A8];
+    /* 0xDFC */ Actor* focusActor; // the actor locked on to
+    /* 0xE00 */ char unk_E00[0x10FB0];
+    /* 0x11DB0 */ u32 stateFlags1; // PLAYER_STATE1_*
+    /* 0x11DB4 */ char unk_11DB4[0x4];
     /* 0x11DB8 */ u32 stateFlags3; // PLAYER_STATE3_*
+    /* 0x11DBC */ char unk_11DBC[0x30];
+    /* 0x11DEC */ f32 closestSecretDistSq;
 } Player;
 
 #endif

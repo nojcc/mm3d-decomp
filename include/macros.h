@@ -14,6 +14,10 @@
 // From zeldaret/mm (CC0-1.0), include/macros.h.
 // mm marks a switch case that falls through; armcc has no attribute for it.
 #define FALLTHROUGH ((void)0)
+// float.h's, which the N64 decompilation includes.
+#define FLT_MAX 3.40282347e+38f
+// From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/macros.h.
+#define DECR(x) ((x) == 0 ? 0 : --(x))
 #define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))
 #define CLAMP(x, min, max) ((x) < (min) ? (min) : (x) > (max) ? (max) : (x))
 #define CLAMP_MAX(x, max) ((x) > (max) ? (max) : (x))
