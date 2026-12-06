@@ -70,12 +70,12 @@ jobs:
           echo "resolved diff base: ${base:-<empty>} (source: $src)"
           echo "sha=$base" >> "$GITHUB_OUTPUT"
 
-      # The same runner as the git hooks. Without the game, build, game-bytes and report-fresh
-      # skip; objects runs in the c-objects job, which has the compiler.
+      # The same runner as the git hooks. Without the game, build, names, game-bytes and
+      # report-fresh skip; objects and context run in the c-objects job, which has the compiler.
       - name: Format, lint, tests, leak guard, report checks and the site
         env:
           DIFF_BASE: ${{ steps.diff_base.outputs.sha }}
-        run: python3 tools/check.py --skip objects
+        run: python3 tools/check.py --skip objects,context
 
   c-objects:
     runs-on: ubuntu-24.04
