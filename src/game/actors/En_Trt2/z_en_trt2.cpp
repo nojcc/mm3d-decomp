@@ -15,4 +15,11 @@ void func_80AD4110(EnTrt2* self, PlayState* play) {
         Actor_OfferTalkExchangeEquiCylinder(&self->actor, play, 400.0f, PLAYER_IA_MINUS1);
     }
 }
+
+void func_80AD40AC(EnTrt2* self, PlayState* play) {
+    if ((Message_GetState(&play->msgCtx) == TEXT_STATE_DONE) && Message_ShouldAdvance(play)) {
+        Actor_OfferTalkExchangeEquiCylinder(&self->actor, play, 400.0f, PLAYER_IA_MINUS1);
+        self->unk_FF2 = 13;
+    }
+}
 }

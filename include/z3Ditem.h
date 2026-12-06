@@ -106,4 +106,10 @@ typedef struct EnItem00 {
     /* 0x264 */ s8 unk1A4; // the N64 game's name, after its offset there
 } EnItem00;                // size = 0x268 (at least)
 
+// What an actor gives (Actor_OfferGetItem); from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64item.h, as far
+// as it is used.
+#define GI_NONE 0x00
+#define GI_RUPEE_GREEN 0x01
+#define GI_RUPEE_BLUE 0x02
+
 #endif

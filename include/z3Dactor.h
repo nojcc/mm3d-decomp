@@ -130,7 +130,9 @@ typedef struct Actor {
     /* 0x11A */ uint16_t textId; // the message a check or a talk opens
     /* 0x11C */ char unk_11C[0xA];
     /* 0x126 */ uint8_t dropFlag; // DROPFLAG_*: what Item_DropCollectibleRandom drops; the N64 game's +0x11E
-    /* 0x127 */ char unk_127[0xD];
+    /* 0x127 */ char unk_127[0x1];
+    /* 0x128 */ struct Actor* parent; // set if spawned as a child
+    /* 0x12C */ char unk_12C[0x8];
     /* 0x134 */ struct Actor* next; // in its category's list
     /* 0x138 */ char unk_138[0x8];
     /* 0x140 */ ActorFunc update; // Actor_Kill clears update and draw
@@ -200,6 +202,7 @@ struct AnimationHeader;
 
 #define ACTOR_FLAG_ATTENTION_ENABLED (1 << 0)
 #define ACTOR_FLAG_UPDATE_CULLING_DISABLED (1 << 4) // updates even when off screen
+#define ACTOR_FLAG_TALK (1 << 8)                    // talking
 #define ACTOR_FLAG_TALK_OFFER_AUTO_ACCEPTED (1 << 16)
 #define ACTOR_FLAG_CAN_PRESS_HEAVY_SWITCHES (1 << 17)
 #define ACTOR_FLAG_CAN_PRESS_SWITCHES (1 << 26)
@@ -226,6 +229,8 @@ typedef struct DynaPolyActor {
 #define UPDBGCHECKINFO_FLAG_4 (1 << 2) // check floor and water
 #define UPDBGCHECKINFO_FLAG_8 (1 << 3)
 #define UPDBGCHECKINFO_FLAG_10 (1 << 4)
+
+#define ACTOR_PLAYER 0 // the player's actor id
 
 #define ACTORCAT_PLAYER 2
 #define ACTORCAT_COUNT 12

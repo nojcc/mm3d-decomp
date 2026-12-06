@@ -38,7 +38,9 @@ typedef struct SaveData {
     /* 0x0018 */ uint16_t time; // 0x4000 is 6:00, 0xC000 is 18:00
     /* 0x001A */ char unk_001A[0x4];
     /* 0x001E */ uint8_t playerForm; // PLAYER_FORM_*
-    /* 0x001F */ char unk_001F[0x113];
+    /* 0x001F */ char unk_001F[0x2];
+    /* 0x0021 */ uint8_t stoneSetFlag; // the N64 game's gSaveContext.unk_1014, "stone_set_flag"
+    /* 0x0022 */ char unk_0022[0x110];
     /* 0x0132 */ uint16_t healthCapacity; // 0x10 a heart
     /* 0x0134 */ uint16_t health;
     /* 0x0136 */ char unk_0136[0x1];

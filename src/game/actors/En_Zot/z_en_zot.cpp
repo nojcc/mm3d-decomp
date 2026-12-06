@@ -14,4 +14,23 @@ void func_80B975F8(EnZot* self, PlayState* play) {
         Actor_OfferTalkExchange(&self->actor, play, 10000.0f, 1000.0f, PLAYER_IA_NONE);
     }
 }
+
+void func_80B98F30(EnZot* self, PlayState* play) {
+    if (Actor_HasParent(&self->actor, play)) {
+        self->actor.parent = NULL;
+        self->actionFunc = func_80B990A4;
+    } else {
+        Actor_OfferGetItem(&self->actor, play, GI_RUPEE_BLUE, 10000.0f, 50.0f);
+    }
+}
+
+void func_80B979DC(EnZot* self, PlayState* play) {
+    if (func_80B96E5C(self)) {
+        self->actionFunc = func_80B97B5C;
+        EnZot_ChangeAnim(self, ENZOT_ANIM_0, ANIMMODE_LOOP);
+        self->actor.speed = 0.0f;
+    } else {
+        self->actor.speed = 1.5f;
+    }
+}
 }
