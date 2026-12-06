@@ -12,4 +12,23 @@ s32 EnToto_HandleTalk_AfterChoice(EnToto* self, PlayState* play) {
     }
     return 0;
 }
+
+s32 EnToto_HandleTalk_SoundCheck_UpdatePlayedFlags(EnToto* self, PlayState* play) {
+    if (play->msgCtx.ocarinaMode == OCARINA_MODE_END) {
+        if (GET_PLAYER_FORM == PLAYER_FORM_HUMAN) {
+            SET_WEEKEVENTREG(WEEKEVENTREG_PLAYED_WIND_FISH_AS_HUMAN);
+        }
+        if (GET_PLAYER_FORM == PLAYER_FORM_DEKU) {
+            SET_WEEKEVENTREG(WEEKEVENTREG_PLAYED_WIND_FISH_AS_DEKU);
+        }
+        if (GET_PLAYER_FORM == PLAYER_FORM_ZORA) {
+            SET_WEEKEVENTREG(WEEKEVENTREG_PLAYED_WIND_FISH_AS_ZORA);
+        }
+        if (GET_PLAYER_FORM == PLAYER_FORM_GORON) {
+            SET_WEEKEVENTREG(WEEKEVENTREG_PLAYED_WIND_FISH_AS_GORON);
+        }
+        return 1;
+    }
+    return 0;
+}
 }
