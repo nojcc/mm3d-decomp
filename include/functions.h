@@ -154,22 +154,31 @@ f32 Math3D_Dist2D(f32 x0, f32 y0, f32 x1, f32 y1);                              
 s32 Quake_GetNumActiveQuakes(void);                                                                        // 0x18D9B4
 void Interface_StartTimer(s16 timerId, s16 seconds);                                                       // 0x3B8008
 void Actor_ChangeCategory(struct PlayState* play, struct ActorContext* actorCtx, struct Actor* actor,
-                          u8 actorCategory);                                                         // 0x211524
-void Actor_MoveWithGravity(struct Actor* actor);                                                     // 0x212988
-void AudioOcarina_SetInstrument(u8 ocarinaInstrumentId);                                             // 0x1DF230
-void AudioOcarina_SetPlaybackSong(s8 songIndexPlusOne, u8 playbackState);                            // 0x1CEF54
-f32 Math_SmoothStepToF(f32* pValue, f32 target, f32 fraction, f32 step, f32 minStep);                // 0x222FD8
-s32 Math_StepToF(f32* pValue, f32 target, f32 step);                                                 // 0x22CDFC
-struct Actor* Item_DropCollectible(struct PlayState* play, Vec3f* spawnPos, u32 params);             // 0x238174
-s32 func_800A8150(s32 index);                                                                        // 0x418D08
-s32 Actor_HasParent(struct Actor* actor, struct PlayState* play);                                    // 0x389A78
-s32 SkelAnime_Update(SkelAnime* skelAnime);                                                          // 0x4E7918
-s32 Player_GetMask(struct PlayState* play);                                                          // 0x24B230
-s32 Actor_ChangeFocus(struct Actor* actor1, struct PlayState* play, struct Actor* actor2);           // 0x389B20
-void Audio_PlaySfx_MessageDecide(void);                                                              // 0x1AEE34
-void Audio_PlaySfx_MessageCancel(void);                                                              // 0x1AE298
-s32 Inventory_GetAmmo(s32 item);                                                                     // 0x224CE8
-void Message_BombersNotebookQueueEvent(struct PlayState* play, u16 event, s32 arg2);                 // 0x2202DC
+                          u8 actorCategory);                                               // 0x211524
+void Actor_MoveWithGravity(struct Actor* actor);                                           // 0x212988
+void AudioOcarina_SetInstrument(u8 ocarinaInstrumentId);                                   // 0x1DF230
+void AudioOcarina_SetPlaybackSong(s8 songIndexPlusOne, u8 playbackState);                  // 0x1CEF54
+f32 Math_SmoothStepToF(f32* pValue, f32 target, f32 fraction, f32 step, f32 minStep);      // 0x222FD8
+s32 Math_StepToF(f32* pValue, f32 target, f32 step);                                       // 0x22CDFC
+struct Actor* Item_DropCollectible(struct PlayState* play, Vec3f* spawnPos, u32 params);   // 0x238174
+s32 func_800A8150(s32 index);                                                              // 0x418D08
+s32 Actor_HasParent(struct Actor* actor, struct PlayState* play);                          // 0x389A78
+s32 SkelAnime_Update(SkelAnime* skelAnime);                                                // 0x4E7918
+s32 Player_GetMask(struct PlayState* play);                                                // 0x24B230
+s32 Actor_ChangeFocus(struct Actor* actor1, struct PlayState* play, struct Actor* actor2); // 0x389B20
+void Audio_PlaySfx_MessageDecide(void);                                                    // 0x1AEE34
+void Audio_PlaySfx_MessageCancel(void);                                                    // 0x1AE298
+s32 Inventory_GetAmmo(s32 item);                                                           // 0x224CE8
+void Message_BombersNotebookQueueEvent(struct PlayState* play, u16 event, s32 arg2);       // 0x2202DC
+void CollisionCheck_HitEffects(struct PlayState* play, Collider* at, ColliderElement* atElem, Collider* ac,
+                               ColliderElement* acElem, Vec3f* hitPos);     // 0x4C8694
+s32 Math3D_CylVsCylOverlap(Cylinderf* ca, Cylinderf* cb, f32* overlapSize); // 0x436330
+s32 Math3D_SphVsCylOverlap(Spheref* sph, Cylinderf* cyl, f32* overlapSize); // 0x486E40
+void CollisionCheck_SetOCvsOC(struct PlayState* play, Collider* leftCol, ColliderElement* leftElem, Vec3f* leftPos,
+                              Collider* rightCol, ColliderElement* rightElem, Vec3f* rightPos,
+                              f32 overlapSize);                                                      // 0x4E91AC
+s32 BgCheck_SphVsFirstWall(CollisionContext* colCtx, Vec3f* center, f32 radius);                     // 0x4DE290
+void Actor_UpdatePos(struct Actor* actor);                                                           // 0x1FBCC8
 void Rupees_ChangeBy(s16 rupeeChange);                                                               // 0x2C157C
 s32 Inventory_HasEmptyBottle(void);                                                                  // 0x3335F4
 s32 Math_ScaledStepToS(s16* pValue, s16 target, s16 step);                                           // 0x22E13C
