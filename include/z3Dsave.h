@@ -169,6 +169,10 @@ typedef enum WeekEventRegHorseRaceState {
     /* 4 */ WEEKEVENTREG_HORSE_RACE_STATE_4
 } WeekEventRegHorseRaceState;
 
+// The time of day (SaveData.time); from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64save.h, without the
+// `(void)0,` it reads the time through.
+#define CURRENT_TIME (gCommonData.save.time)
+
 extern CommonData gCommonData; // 0x007751D8
 
 #endif
