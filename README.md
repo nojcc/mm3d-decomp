@@ -42,9 +42,9 @@ released. `code.bin` is the decompressed ExeFS `.code`, `0x5B1000` bytes loaded
 at `0x00100000`; [`config/versions.json`](./config/versions.json) has its hashes
 and segment layout.
 
-It was compiled with ARM Compiler (armcc) **5.04 build 82** and OoT3D's flags. This
-is **provisional**: the matches so far are all under 1 KB, and it stands until a
-function of more than 1 KB matches ([`docs/compiler.md`](./docs/compiler.md)). Nintendo's SDK,
+It was compiled with ARM Compiler (armcc) **5.04 build 82** and OoT3D's flags, `-O3 -Otime`.
+This is **confirmed**: every matched C function compiles to the game's bytes with these flags and
+to different bytes with the others ([`docs/compiler.md`](./docs/compiler.md)). Nintendo's SDK,
 linked in among the game's code, was built with an older compiler ([`docs/sdk.md`](./docs/sdk.md)).
 
 Earlier work on this project used USA 1.0's layout (the one Project
