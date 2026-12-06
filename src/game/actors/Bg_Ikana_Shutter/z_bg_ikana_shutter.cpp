@@ -1,7 +1,9 @@
 /* armcc 5.04 b82 matched TU. */
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_Bg_Ikana_Shutter/z_bg_ikana_shutter.c.
- * Function bodies unchanged but for `this`, which is `self` in C++ as in zeldaret/oot3d. */
+ * Function bodies unchanged but for `this`, which is `self` in C++ as in zeldaret/oot3d, and the second argument
+ * MM3D's CutsceneManager_IsNext and CutsceneManager_Queue take (include/functions.h); func_80BD58F0 and
+ * func_80BD5BC4 are static here because MM3D inlines them. */
 #include "game/actors/Bg_Ikana_Shutter/z_bg_ikana_shutter.h"
 
 extern "C" {
@@ -17,5 +19,33 @@ void func_80BD5BD8(BgIkanaShutter* self, PlayState* play) {
                            self->dyna.actor.velocity.y, 1.0f) < 0.5f) {
         BgIkanaShutter_SetupDoNothing(self);
     }
+}
+
+static void func_80BD58F0(BgIkanaShutter* self) {
+    self->dyna.actor.velocity.y = 0.6f;
+    self->actionFunc = func_80BD5910;
+}
+
+void func_80BD5894(BgIkanaShutter* self, PlayState* play) {
+    if (CutsceneManager_IsNext(self->dyna.actor.csId, 0)) {
+        CutsceneManager_StartWithPlayerCs(self->dyna.actor.csId, &self->dyna.actor);
+        func_80BD58F0(self);
+        return;
+    }
+    CutsceneManager_Queue(self->dyna.actor.csId, 1);
+}
+
+static void func_80BD5BC4(BgIkanaShutter* self) {
+    self->actionFunc = func_80BD5BD8;
+}
+
+void func_80BD5B60(BgIkanaShutter* self, PlayState* play) {
+    if (CutsceneManager_IsNext(self->dyna.actor.csId, 0)) {
+        CutsceneManager_StartWithPlayerCs(self->dyna.actor.csId, &self->dyna.actor);
+        Flags_SetClear(play, self->dyna.actor.room);
+        func_80BD5BC4(self);
+        return;
+    }
+    CutsceneManager_Queue(self->dyna.actor.csId, 1);
 }
 }

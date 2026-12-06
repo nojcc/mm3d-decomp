@@ -186,6 +186,8 @@ void Message_StartTextbox(struct PlayState* play, u16 textId, struct Actor* acto
 void EffectSs_Spawn(struct PlayState* play, s32 type, s32 priority, void* initParams); // 0x22166C
 s16 Math_Atan2S_XY(f32 x, f32 y);                                            // 0x1BEEE0, runs on into Math_Atan2S
 VecSph OLib_Vec3fToVecSph(Vec3f* vec);                                       // 0x1C84DC
+void Audio_PlaySfx(u32 sfxId);                                               // 0x2004D4
+void Actor_Noop(struct Actor* actor, struct PlayState* play);                // 0x2D8F54
 f32 Rand_ZeroOne(void);                                                      // 0x20A6E8
 f32 Rand_CenteredFloat(f32 scale);                                           // 0x22CDE0
 s32 DynaPoly_IsBgIdBgActor(s32 bgId);                                        // 0x1F1068

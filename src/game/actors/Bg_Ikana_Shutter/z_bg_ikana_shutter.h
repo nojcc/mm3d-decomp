@@ -20,6 +20,8 @@ typedef struct BgIkanaShutter {
 } BgIkanaShutter;
 
 void BgIkanaShutter_DoNothing(BgIkanaShutter* self, PlayState* play); // 0x2D10BC
+void func_80BD5910(BgIkanaShutter* self, PlayState* play);            // 0x342F70
+void func_80BD5BD8(BgIkanaShutter* self, PlayState* play);            // 0x343698
 
 #ifdef __cplusplus
 }

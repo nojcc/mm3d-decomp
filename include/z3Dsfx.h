@@ -5,6 +5,7 @@
 // EffectSsEnFire_SpawnVec3f's ignition sound; the N64 game's 0x2822.
 #define NA_SE_EV_FLAME_IGNITION 0x1000278
 // EnElfgrp's fairy group, played every frame; the N64 game's 0x2988 with SFX_FLAG off.
+#define NA_SE_EV_KID_HORSE_NEIGH 0x100029A
 #define NA_SE_EV_IKANA_BLOCK_SWITCH 0x10003FC
 #define NA_SE_EV_FAIRY_GROUP_FRY 0x10003DE
 
