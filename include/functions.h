@@ -165,6 +165,12 @@ s32 func_800A8150(s32 index);                                                   
 s32 Actor_HasParent(struct Actor* actor, struct PlayState* play);                                    // 0x389A78
 s32 SkelAnime_Update(SkelAnime* skelAnime);                                                          // 0x4E7918
 s32 Player_GetMask(struct PlayState* play);                                                          // 0x24B230
+s32 Actor_ChangeFocus(struct Actor* actor1, struct PlayState* play, struct Actor* actor2);           // 0x389B20
+void Audio_PlaySfx_MessageDecide(void);                                                              // 0x1AEE34
+void Audio_PlaySfx_MessageCancel(void);                                                              // 0x1AE298
+s32 Inventory_GetAmmo(s32 item);                                                                     // 0x224CE8
+void Message_BombersNotebookQueueEvent(struct PlayState* play, u16 event, s32 arg2);                 // 0x2202DC
+void Rupees_ChangeBy(s16 rupeeChange);                                                               // 0x2C157C
 s32 Inventory_HasEmptyBottle(void);                                                                  // 0x3335F4
 s32 Math_ScaledStepToS(s16* pValue, s16 target, s16 step);                                           // 0x22E13C
 s32 Player_IsFacingActor(struct Actor* actor, s16 maxAngleDiff, struct PlayState* play);             // 0x5085D4

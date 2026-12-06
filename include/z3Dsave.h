@@ -40,12 +40,14 @@ typedef struct SaveData {
     /* 0x001E */ uint8_t playerForm; // PLAYER_FORM_*
     /* 0x001F */ char unk_001F[0x2];
     /* 0x0021 */ uint8_t stoneSetFlag; // the N64 game's gSaveContext.unk_1014, "stone_set_flag"
-    /* 0x0022 */ char unk_0022[0x110];
+    /* 0x0022 */ char unk_0022[0x1];
+    /* 0x0023 */ uint8_t eventInf[8]; // the N64 game's gSaveContext.eventInf, "event_inf" (MsgEvent_SetEventInf)
+    /* 0x002B */ char unk_002B[0x107];
     /* 0x0132 */ uint16_t healthCapacity; // 0x10 a heart
     /* 0x0134 */ uint16_t health;
     /* 0x0136 */ char unk_0136[0x1];
     /* 0x0137 */ uint8_t magic; // 0x30 fills the single meter
-    /* 0x0138 */ uint16_t rupees;
+    /* 0x0138 */ int16_t rupees;
     /* 0x013A */ char unk_013A[0x4];
     /* 0x013E */ uint8_t magicAcquired;       // the meter is drawn
     /* 0x013F */ uint8_t doubleMagicAcquired; // the meter is twice as long
@@ -194,6 +196,8 @@ typedef enum WeekEventRegHorseRaceState {
 #define WEEKEVENTREG_PLAYED_WIND_FISH_AS_ZORA PACK_WEEKEVENTREG_FLAG(56, 0x40)
 #define WEEKEVENTREG_PLAYED_WIND_FISH_AS_GORON PACK_WEEKEVENTREG_FLAG(56, 0x80)
 #define GET_PLAYER_FORM (gCommonData.save.playerForm)
+// From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64save.h.
+#define CHECK_QUEST_ITEM(item) (gCommonData.save.questItems & gBitFlags[item])
 
 extern CommonData gCommonData; // 0x007751D8
 

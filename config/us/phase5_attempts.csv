@@ -85,3 +85,39 @@ day,address,name,outcome,words_off,reason
 2,0015e940,TransitionFade_SetType,match,,"mm, void* instance cast as mm"
 2,0040c940,Schedule_ReturnValueL,match,,"mm, script-byte command struct as mm"
 2,003dcad0,Schedule_ReturnTime,match,,"mm, script-byte command struct as mm"
+2,004e0360,MsgEvent_CheckSwitchFlag,match,,re-run under the mm cast rule (command struct cast as mm writes it)
+2,0046efcc,MsgEvent_CheckWornMask,match,,re-run under the mm cast rule (command struct cast as mm writes it)
+2,004e7cb4,MsgEvent_CheckCallback,match,,re-run under the mm cast rule (command struct cast as mm writes it)
+2,004f8260,MsgEvent_CheckCallbackContinue,match,,re-run under the mm cast rule (command struct cast as mm writes it)
+2,004ffaf4,MsgEvent_CheckCallbackMulti,match,,re-run under the mm cast rule (command struct cast as mm writes it)
+2,003ec8ac,MsgEvent_BeginText,match,,re-run under the mm cast rule (command struct cast as mm writes it)
+2,00418538,MsgEvent_SetSwitchFlag,match,,re-run under the mm cast rule (command struct cast as mm writes it)
+2,002ad3b4,MsgEvent_Jump,match,,re-run under the mm cast rule (command struct cast as mm writes it)
+2,003c15d4,MsgEvent_SetEventInf,match,,re-run under the mm cast rule (command struct cast as mm writes it)
+2,004479c0,MsgEvent_ChangeRupees,match,,re-run under the mm cast rule (command struct cast as mm writes it)
+2,004479e0,MsgEvent_Jump3,match,,re-run under the mm cast rule (command struct cast as mm writes it)
+2,0049226c,MsgEvent_ContinueText,match,,re-run under the mm cast rule (command struct cast as mm writes it)
+2,004c5168,MsgEvent_CheckEventInf,match,,re-run under the mm cast rule (command struct cast as mm writes it)
+2,004d3234,MsgEvent_CheckWeekEventReg,match,,"MsgEvent command table entry, mm body"
+2,004eee24,MsgEvent_CheckGoron,match,,"MsgEvent command table entry, mm body"
+2,004e7da8,MsgEvent_CheckZora,match,,"MsgEvent command table entry, mm body"
+2,004e7d78,MsgEvent_CheckDeku,match,,"MsgEvent command table entry, mm body"
+2,004eedf4,MsgEvent_CheckHuman,match,,"MsgEvent command table entry, mm body"
+2,0046ef88,MsgEvent_CheckRupees,match,,"MsgEvent command table entry, mm body"
+2,00288b58,MsgEvent_Done,match,,"MsgEvent command table entry, mm body"
+2,003ec800,MsgEvent_SetWeekEventReg,match,,"MsgEvent command table entry, mm body"
+2,003866bc,MsgEvent_CloseText,match,,"MsgEvent command table entry, mm body"
+2,004e7cf8,MsgEvent_UnsetAutotalk,match,,"MsgEvent command table entry, mm body"
+2,003ec8d0,MsgEvent_UnsetEventInf,match,,"MsgEvent command table entry, mm body"
+2,004b001c,MsgEvent_CheckOnDay,match,,"MsgEvent command table entry, mm body"
+2,003866e8,MsgEvent_PlayDecide,match,,"MsgEvent command table entry, mm body"
+2,0034594c,MsgEvent_PlayCancel,match,,"MsgEvent command table entry, mm body"
+2,003866d0,MsgEvent_PlayError,match,,"MsgEvent command table entry, mm body"
+2,004b00d8,MsgEvent_FocusToChild,match,,"MsgEvent command table entry, mm body"
+2,00447a04,MsgEvent_FocusToSelf,match,,"MsgEvent command table entry, mm body"
+2,004c5138,MsgEvent_PlayerTalk,match,,"MsgEvent command table entry, mm body"
+2,004184ac,MsgEvent_SetCollectible,match,,"MsgEvent command table entry, mm body"
+2,004eeda8,MsgEvent_CheckQuestItem,match,,"MsgEvent command table entry, mm body"
+2,004f82a0,MsgEvent_CheckHasSong,match,,"MsgEvent command table entry, mm body"
+2,004c5028,MsgEvent_CheckHasPowderKeg,match,,"MsgEvent command table entry, mm body"
+2,004e033c,MsgEvent_NotebookEvent,match,,"MsgEvent command table entry, mm body"
