@@ -19,6 +19,7 @@
 #include "z3Dgfx.h"
 #include "z3Dlayout.h"
 #include "z3Dui.h"
+#include "z3Dscripts.h"
 #include "z3Dschedule.h"
 #include "z3Dmessage.h"
 #include "z3Deffect.h"

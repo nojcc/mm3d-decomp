@@ -198,4 +198,32 @@ extern ScheduleData gScheduleData; // 0x0072F060
 #define MESSAGE_SCHEDULE_DONE 0x5204
 #define MESSAGE_SCHEDULE_UNKNOWN 0x5207 // "???"
 
+// The schedule scripts' interpreter (z_schedule.cpp); from zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
+// include/z64schedule.h, as far as it is used.
+typedef struct {
+    /* 0x0 */ u8 result;
+    /* 0x4 */ s32 time0;
+    /* 0x8 */ s32 time1;
+    /* 0xC */ s32 hasResult;
+} ScheduleOutput; // size = 0x10
+
+typedef struct {
+    /* 0x0 */ u8 cmd;
+} ScheduleCmdBase; // size = 0x1
+
+typedef struct {
+    /* 0x0 */ ScheduleCmdBase base;
+    /* 0x1 */ u8 retH;
+    /* 0x2 */ u8 retL;
+} ScheduleCmdReturnValueL; // size = 0x3
+
+typedef struct {
+    /* 0x0 */ ScheduleCmdBase base;
+    /* 0x1 */ u8 time0Hr;
+    /* 0x2 */ u8 time0Min;
+    /* 0x3 */ u8 time1Hr;
+    /* 0x4 */ u8 time1Min;
+    /* 0x5 */ u8 result;
+} ScheduleCmdReturnTime; // size = 0x6
+
 #endif
