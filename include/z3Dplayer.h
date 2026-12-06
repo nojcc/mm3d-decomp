@@ -58,6 +58,7 @@ typedef enum PlayerMask {
 
 // A cutscene action the player is put in (Player_SetCsActionWithHaltedActors); from zeldaret/mm (CC0-1.0),
 // commit c632c7afa7c1, include/z64player.h, as far as it is used.
+#define PLAYER_CSACTION_4 4
 #define PLAYER_CSACTION_WAIT 7
 
 #endif
