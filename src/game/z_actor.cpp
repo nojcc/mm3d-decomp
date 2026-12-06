@@ -9,9 +9,9 @@
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/code/z_actor.c:
  * Actor_WorldPitchTowardPoint and the Flags_* functions (the switch and collectible flags too); Flags_UnsetTreasure has
  * no N64 counterpart and is written like Flags_UnsetClear; Actor_GetSlopeDirection, Actor_WorldDistXYZToActor,
- * Actor_ActorAIsFacingActorB and Actor_ActorAIsFacingAndNearActorB, unchanged (Actor_WorldYawTowardActor is
- * static: MM3D inlines it and has no copy of its own); Player_IsFacingActor reads the player as the head of
- * the player category's list, where the N64 game's GET_PLAYER casts it to Player*. */
+ * Actor_ActorAIsFacingActorB, Actor_ActorAIsFacingAndNearActorB and Actor_TestFloorInDirection, unchanged
+ * (Actor_WorldYawTowardActor is static: MM3D inlines it and has no copy of its own); Player_IsFacingActor reads the
+ * player as the head of the player category's list, where the N64 game's GET_PLAYER casts it to Player*. */
 #include "global.h"
 #include "game/actors/En_Box/z_en_box.h"
 
@@ -266,5 +266,32 @@ s32 Actor_IsSmallChest(struct EnBox* chest) {
         return true;
     }
     return false;
+}
+
+s16 Actor_TestFloorInDirection(Actor* actor, PlayState* play, f32 distance, s16 angle) {
+    s16 ret;
+    u16 bgCheckFlags;
+    f32 dx;
+    f32 dz;
+    Vec3f actorPos;
+
+    Math_Vec3f_Copy(&actorPos, &actor->world.pos);
+
+    bgCheckFlags = actor->bgCheckFlags;
+
+    dx = Math_SinS(angle) * distance;
+    dz = Math_CosS(angle) * distance;
+
+    actor->world.pos.x += dx;
+    actor->world.pos.z += dz;
+
+    Actor_UpdateBgCheckInfo(play, actor, 0.0f, 0.0f, 0.0f, UPDBGCHECKINFO_FLAG_4);
+    Math_Vec3f_Copy(&actor->world.pos, &actorPos);
+
+    ret = actor->bgCheckFlags & BGCHECKFLAG_GROUND;
+
+    actor->bgCheckFlags = bgCheckFlags;
+
+    return ret;
 }
 }

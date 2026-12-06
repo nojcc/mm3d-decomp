@@ -60,3 +60,4 @@ address,name,outcome,reason
 004fe930,BgDblueElevator_GetWaterFlowFromPipes,near_miss,register allocation r4/r5
 00488968,ObjRoomtimer_Init,near_miss,register allocation: params loaded into r1 vs r3 with an extra uxth copy
 00511dec,func_80977F28,near_miss,Math_SinS takes u16 in include/functions.h so the angle converts unsigned; the original converts signed
+0057d490,func_80ACAE5C,near_miss,unk_164 kept in a register across the increment; the original reloads it
