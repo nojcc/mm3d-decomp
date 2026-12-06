@@ -76,6 +76,10 @@ typedef struct View {
 #define CAM_ID_MAIN 0  // the index of the main camera
 #define CAM_ID_NONE -1 // no camera; some functions take it for the active one
 
+// A camera setting (Camera_ChangeSetting); from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64camera.h,
+// as far as it is used.
+#define CAM_SET_DUNGEON0 0x11
+
 // Camera_SetViewParam's flags and Camera_ChangeStatus's statuses, the N64 game's names.
 #define CAM_VIEW_FOV (1 << 5)
 #define CAM_STATUS_INACTIVE 0x100

@@ -203,4 +203,17 @@ s32 BgCheck_PosInStaticBoundingBox(CollisionContext* colCtx, Vec3f* pos) {
     }
     return true;
 }
+
+CollisionHeader* BgCheck_GetCollisionHeader(CollisionContext* colCtx, s32 bgId) {
+    if (bgId == BGCHECK_SCENE) {
+        return colCtx->colHeader;
+    }
+    if ((bgId < 0) || (bgId > BG_ACTOR_MAX)) {
+        return NULL;
+    }
+    if (!(colCtx->dyna.bgActorFlags[bgId] & BGACTOR_IN_USE)) {
+        return NULL;
+    }
+    return colCtx->dyna.bgActors[bgId].colHeader;
+}
 }
