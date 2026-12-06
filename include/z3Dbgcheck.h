@@ -53,6 +53,24 @@ typedef struct StaticLookup {
     /* 0x4 */ SSList ceiling;
 } StaticLookup; // size = 0x6
 
+#define BG_ACTOR_MAX 50
+#define BGCHECK_SCENE BG_ACTOR_MAX
+#define BGACTOR_IN_USE (1 << 0) // DynaCollisionContext.bgActorFlags: the slot holds an actor
+
+// A DynaPolyActor's collision in the scene's DynaCollisionContext; the N64 game's layout as far as it is known.
+typedef struct BgActor {
+    /* 0x00 */ struct Actor* actor;
+    /* 0x04 */ struct CollisionHeader* colHeader;
+    /* 0x08 */ char unk_08[0x64];
+} BgActor; // size = 0x6C
+
+typedef struct DynaCollisionContext {
+    /* 0x0000 */ char unk_0000[0x4];
+    /* 0x0004 */ BgActor bgActors[BG_ACTOR_MAX];
+    /* 0x151C */ u16 bgActorFlags[BG_ACTOR_MAX]; // BGACTOR_*
+    /* 0x1580 */ char unk_1580[0x2C];
+} DynaCollisionContext; // size = 0x15AC
+
 typedef struct CollisionContext {
     /* 0x00 */ struct CollisionHeader* colHeader; // the scene's static collision
     /* 0x04 */ Vec3f minBounds;                   // the collision's bounding box
@@ -61,7 +79,8 @@ typedef struct CollisionContext {
     /* 0x28 */ Vec3f subdivLength;    // their lengths
     /* 0x34 */ Vec3f subdivLengthInv; // and their inverses
     /* 0x40 */ StaticLookup* lookupTbl;
-    /* 0x44 */ char unk_44[0x15B8];
+    /* 0x44 */ char unk_44[0xC];
+    /* 0x50 */ DynaCollisionContext dyna;
     /* 0x15FC */ u32 flags; // bit 0 reverses conveyors (Great Bay Temple's water); the N64 game's +0x146C
 } CollisionContext;         // size = 0x1600: PlayState.colCtx runs up to actorCtx
 
