@@ -5,5 +5,6 @@
 #define MM3D_Z3DOBJECT_H
 
 #define OBJECT_MSMO 0x16 // the Moon's Mask
+#define OBJECT_GI_HEARTS 0x96
 
 #endif

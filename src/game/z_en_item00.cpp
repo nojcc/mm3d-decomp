@@ -1,8 +1,7 @@
 /* armcc 5.04 b82 matched TU. */
-/* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
- * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/code/z_en_item00.c.
- * Function bodies unchanged. D_801AE194 is this file's data, placed at its address (symbols/data.csv); MM3D's
- * table holds mm's values. */
+/* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0), commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69,
+ * src/code/z_en_item00.c. Function bodies unchanged but for `this`, which is `self` in C++. D_801AE194 is this file's
+ * data, placed at its address (symbols/data.csv); MM3D's table holds mm's values. */
 #include "global.h"
 
 extern "C" {
@@ -27,5 +26,16 @@ s32 func_800A8150(s32 index) {
 
 bool Item_CanDropBigFairy(PlayState* play, s32 index, s32 collectibleFlag) {
     return (func_800A8150(index) == ITEM00_BIG_FAIRY) && (!Flags_GetCollectible(play, collectibleFlag));
+}
+
+void func_800A640C(EnItem00* self, PlayState* play);
+
+void EnItem00_WaitForHeartObject(EnItem00* self, PlayState* play) {
+    s32 objectSlot = Object_GetSlot(&play->objectCtx, OBJECT_GI_HEARTS);
+
+    if (Object_IsLoaded(&play->objectCtx, objectSlot)) {
+        self->actor.objectSlot = objectSlot;
+        self->actionFunc = func_800A640C;
+    }
 }
 }
