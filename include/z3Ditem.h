@@ -103,9 +103,13 @@ typedef enum Item00Type {
 
 // A collectible on the ground (rupee, heart, ...); the N64 game's EnItem00, as far as the functions
 // here read it. unk1A4 is 0xC0 bytes later than the N64 game's (ObjMure3's func_8098F680).
+struct EnItem00;
+typedef void (*EnItem00ActionFunc)(struct EnItem00*, struct PlayState*);
+
 typedef struct EnItem00 {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x6C];
+    /* 0x1F8 */ EnItem00ActionFunc actionFunc;
+    /* 0x1FC */ char unk_1FC[0x68];
     /* 0x264 */ s8 unk1A4; // the N64 game's name, after its offset there
 } EnItem00;                // size = 0x268 (at least)
 
