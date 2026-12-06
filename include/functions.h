@@ -68,6 +68,8 @@ s16 Math_Vec3f_Pitch(Vec3f* a, Vec3f* b);
 void Math_Vec3s_Copy(Vec3s* dest, Vec3s* src);
 void Math_Vec3f_Sum(Vec3f* l, Vec3f* r, Vec3f* dest);
 void Math_Vec3f_Diff(Vec3f* l, Vec3f* r, Vec3f* dest);
+s32 Math3D_TriChkPointParaXImpl(Vec3f* v0, Vec3f* v1, Vec3f* v2, f32 y, f32 z, f32 detMax, f32 chkDist,
+                                f32 nx); // 0x217E80
 s32 Math3D_TriLineIntersect(Vec3f* v0, Vec3f* v1, Vec3f* v2, f32 nx, f32 ny, f32 nz, f32 originDist, Vec3f* linePointA,
                             Vec3f* linePointB, Vec3f* intersect, s32 fromFront);
 void Math_Vec3f_Scale(Vec3f* vec, f32 scale);

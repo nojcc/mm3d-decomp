@@ -1,7 +1,8 @@
 /* armcc 5.04 b82 matched TU. */
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/code/z_msgevent.c.
- * Function bodies unchanged, except that gSaveContext.eventInf is gCommonData.save.eventInf. */
+ * Function bodies unchanged, except that gSaveContext.eventInf is gCommonData.save.eventInf, and:
+ * - MsgEvent_CheckBeforeTime: mm tests `time >= now`; MM3D tests `now <= time`. */
 #include "global.h"
 
 extern "C" {
@@ -214,6 +215,22 @@ s32 MsgEvent_CheckWornMask(Actor* actor, PlayState* play, u8** script, MsgScript
     s16 skip = SCRIPT_PACK_16(cmd->offsetH, cmd->offsetL);
 
     if (Player_GetMask(play) == mask) {
+        *script += skip;
+    }
+    return false;
+}
+
+s32 MsgEvent_CheckBeforeTime(Actor* actor, PlayState* play, u8** script, MsgScriptCallback callback, s32* endScript) {
+    MsgScriptCmdCheckBeforeTime* cmd = (MsgScriptCmdCheckBeforeTime*)*script;
+    s16 skip = SCRIPT_PACK_16(cmd->offsetH, cmd->offsetL);
+    f32 f;
+    u16 time;
+    u16 now;
+
+    SCRIPT_CALC_TIME(cmd->hr, cmd->min, time, f);
+    now = SCRIPT_TIME_NOW;
+
+    if (now <= time) {
         *script += skip;
     }
     return false;
