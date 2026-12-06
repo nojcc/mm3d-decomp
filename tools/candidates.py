@@ -26,9 +26,9 @@ pairing, each column of the CSV:
   file       the MM3D function loads a location string naming a source file (Grezzo's
              z_xxx.cpp) whose stem the counterpart's file shares
 
-  blocked    "compiler" when the MM3D function copies a float through a core register
-             (tools/float_copies.py): armcc 5.04 b82 never does that, so the function cannot match
-             (docs/compiler.md, "Pure float copies"); empty otherwise
+  blocked    "compiler: " and the patterns tools/float_copies.py finds in the MM3D function (core-copy,
+             struct-vfp, int-vfp): register-class choices armcc 5.04 b82 never makes, so the function
+             cannot match (docs/compiler.md, "Pure float copies"); empty otherwise
 
 A counterpart counts as found when the name agrees, or the ratio is at least FOUND_RATIO, or
 it is at least WEAK_RATIO with two more agreeing calls, constants or the file. The list is
@@ -305,7 +305,7 @@ def cmd_rank(args):
     with open(cb, "rb") as f:
         code = f.read()
     funcs, files = game_side(code)
-    blocked = float_copies.core_copy_functions(code, [(a, g["size"]) for a, g in funcs.items()])
+    blocked = float_copies.blocked_functions(code, [(a, g["size"]) for a, g in funcs.items()])
     index = collections.defaultdict(list)
     for a, g in funcs.items():
         g["sh"] = shingles(g["words"])
@@ -411,21 +411,35 @@ def cmd_rank(args):
                     name,
                     size or "",
                     evid,
-                    "compiler" if blk else "",
+                    "compiler: " + " ".join(p for p in float_copies.PATTERNS if p in blocked[a]) if blk else "",
                 ]
             )
     nfound = sum(1 for r in rows if r[-1])
     nexact = sum(1 for r in rows if not r[2])
     by_band = collections.Counter(r[7] for r in rows if r[-1])
     nblk = [r for r in rows if r[0]]
+    for p in float_copies.PATTERNS + (None,):
+        sel = [r for r in nblk if p is None or p in blocked[r[5]]]
+        allf = [a for a in blocked if p is None or p in blocked[a]]
+        print(
+            "candidates: %-10s %4d rows blocked, %7d bytes; %4d with a found counterpart, %7d bytes; "
+            "%4d unmatched game functions, %7d bytes"
+            % (
+                p or "any",
+                len(sel),
+                sum(r[6]["size"] for r in sel),
+                sum(1 for r in sel if r[-1]),
+                sum(r[6]["size"] for r in sel if r[-1]),
+                len(allf),
+                sum(funcs[a]["size"] for a in allf),
+            )
+        )
     print(
-        "candidates: %d rows blocked by the compiler (a float copied through a core register), %d bytes; "
-        "%d of them with a found counterpart, %d bytes"
+        "candidates: blocked game code is %d of %d unmatched bytes (%.1f%%)"
         % (
-            len(nblk),
-            sum(r[6]["size"] for r in nblk),
-            sum(1 for r in nblk if r[-1]),
-            sum(r[6]["size"] for r in nblk if r[-1]),
+            sum(funcs[a]["size"] for a in blocked),
+            sum(g["size"] for g in funcs.values()),
+            100.0 * sum(funcs[a]["size"] for a in blocked) / sum(g["size"] for g in funcs.values()),
         )
     )
     print("candidates: %d compiled functions compared with %d unmatched game functions" % (ncomp, len(funcs)))
