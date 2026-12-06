@@ -60,17 +60,36 @@ typedef struct ColliderCylinder {
     /* 0x40 */ Cylinderf dim;
 } ColliderCylinder; // size = 0x58
 
-// A sphere's model-space and world-space forms; mm's scale and limbIndex follow.
+// A sphere's model-space and world-space forms; CollisionCheck_SetJntSphHitFX steps elements by 0x50.
 typedef struct ColliderJntSphElementDim {
     /* 0x00 */ Spheref modelSphere;
     /* 0x10 */ Spheref worldSphere;
-} ColliderJntSphElementDim;
+    /* 0x20 */ f32 scale;
+    /* 0x24 */ u8 limbIndex;
+} ColliderJntSphElementDim; // size = 0x28
+
+typedef struct ColliderJntSphElement {
+    /* 0x00 */ ColliderElement base;
+    /* 0x28 */ ColliderJntSphElementDim dim;
+} ColliderJntSphElement; // size = 0x50
+
+typedef struct ColliderJntSph {
+    /* 0x00 */ Collider base;
+    /* 0x18 */ s32 count;
+    /* 0x1C */ ColliderJntSphElement* elements;
+} ColliderJntSph; // size = 0x20
 
 typedef struct ColliderSphere {
     /* 0x00 */ Collider base;
     /* 0x18 */ ColliderElement elem;
     /* 0x40 */ ColliderJntSphElementDim dim;
 } ColliderSphere;
+
+// A quad collider; mm's dim follows elem.
+typedef struct ColliderQuad {
+    /* 0x00 */ Collider base;
+    /* 0x18 */ ColliderElement elem;
+} ColliderQuad;
 
 typedef struct ColliderTris {
     /* 0x00 */ Collider base;

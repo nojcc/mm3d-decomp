@@ -91,4 +91,12 @@ s16 Play_CreateSubCamera(PlayState* self) {
 
     return subCamId;
 }
+
+void Play_FillScreen(PlayState* self, s16 fillScreenOn, u8 red, u8 green, u8 blue, u8 alpha) {
+    R_PLAY_FILL_SCREEN_ON = fillScreenOn;
+    R_PLAY_FILL_SCREEN_R = red;
+    R_PLAY_FILL_SCREEN_G = green;
+    R_PLAY_FILL_SCREEN_B = blue;
+    R_PLAY_FILL_SCREEN_ALPHA = alpha;
+}
 }

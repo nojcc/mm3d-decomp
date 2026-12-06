@@ -144,3 +144,13 @@ day,address,name,outcome,words_off,reason
 2,0032df0c,ObjKzsaku_Rise,skipped,,MM3D's inlined func_80C08C84 also stores raisedAmount = 450; mm's does not
 2,00371470,func_80B3B5D4,skipped,,MM3D sets a player state flag and a field where mm switches actionFunc; passes CutsceneManager's extra args
 2,004adc74,func_80BFF6CC,skipped,,MM3D tests the frame with a call (0x22DC60) where mm compares skelAnime.curFrame
+2,005089d8,CollisionCheck_SetCylHitFX,match,,candidates exact; ColliderCylinder/Quad/Sphere now in z3Dcollision.h; address from MM3D's hit-FX table at 0x66875C
+2,00508a4c,CollisionCheck_SetQuadHitFX,match,,candidates exact; ColliderCylinder/Quad/Sphere now in z3Dcollision.h; address from MM3D's hit-FX table at 0x66875C
+2,00503c6c,CollisionCheck_SetSphereHitFX,match,,candidates exact; ColliderCylinder/Quad/Sphere now in z3Dcollision.h; address from MM3D's hit-FX table at 0x66875C
+2,0050d600,CollisionCheck_SetJntSphHitFX,match,,"hit-FX table entry 0 at 0x66875C; ColliderJntSph, element 0x50"
+2,004c60d4,func_80AF6DE0,match,,candidates exact; ActorPathing as z3Dsubs.h has it
+2,0026ee08,func_8097E384,blocked,,"reads D_8097EAE4, static data of its own file (data units)"
+2,002a29f8,func_8097E3C0,blocked,,"reads D_8097EAE4, static data of its own file (data units)"
+2,002f4780,func_8097E3C0,blocked,,"reads D_8097EAE4, static data of its own file (data units)"
+2,00486c38,Play_FillScreen,match,,"day 1 filed it as blocked on static data; the data is gRegEditor (MREG 64-68), already extern in z3Dregs.h"
+2,0052a924,EnZo_TreadWater,match,,candidates exact; sREG is group 16 of the register editor
