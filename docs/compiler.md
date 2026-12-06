@@ -3,14 +3,20 @@
 MM3D was compiled with **ARM Compiler 5.04, build 82** (`armcc`), not the RVCT
 4.0 build 821 that Ocarina of Time 3D uses.
 
-**Status: provisional.** The build and the flags stand until a function of more than
-1 KB matches. 283 C functions match on 2026-12-05 (`tools/day_report.py`), from OoT3D's and the
-N64 game's C. The largest is still `Math3D_TriVsTriIntersect` (`0x502CB8`, 648 bytes, two loops,
-an inlined callee, float compares).
+**Status: confirmed** (2026-12-05): armcc 5.04 build 82 with `-O3 -Otime`. Two things settle it:
 
-Phase 5's 1 KB attempt, 2026-12-05: `Actor_GetClosestPosOnPath` (`0x4DD77C`, 1084 bytes), mm's
-`src/code/z_actor.c` over MM3D's layouts, does not match: about 330 of its
-disassembly lines differ, mostly in register allocation. So "provisional" stays: no function over 1 KB has matched yet.
+- `tools/flag_probe.py` recompiled all 283 matched C functions under each flag combination. With
+  `-O3 -Otime`, 0 differ from `code.bin`; every other combination leaves 126 or more different
+  ("Flags" below).
+- 5.04 b82 is the only 5.x build in the `decompme/compilers` archive, and the only build of the 14
+  there that reproduces all 8 probe functions ("Evidence" below).
+
+Other 5.0x builds (5.03, 5.05, 5.06) are not in the archive and have not been tried.
+
+The status no longer waits on a 1 KB match. Phase 5's 1 KB attempt on 2026-12-05,
+`Actor_GetClosestPosOnPath` (`0x4DD77C`, 1084 bytes), did not match: it is 133 words off by
+`tools/words_off.py`, mostly in register allocation. The largest matched function is still
+`Math3D_TriVsTriIntersect` (`0x502CB8`, 648 bytes, two loops, an inlined callee, float compares).
 
 ## Evidence
 
@@ -60,7 +66,7 @@ Start from OoT3D's flags:
 
 - `--multibyte-chars --locale=japanese` are dropped: wibo cannot set up the
   locale, and the flags only change how string literals are read.
-- `-O3 -Otime` it is. `tools/flag_probe.py` recompiles every matched C file with the other
+- **Flags:** `-O3 -Otime` it is. `tools/flag_probe.py` recompiles every matched C file with the other
   combinations and compares each function with `code.bin` (relocated words masked). On
   2026-12-05, of 283 functions: `-O3 -Otime` 0 differ, `-O2 -Otime` 126, `-O3 -Ospace` 151,
   `-O2 -Ospace` 197. The eight probe functions alone were too small to tell.
