@@ -53,7 +53,7 @@ typedef struct PlayState {
     /* 0x0408 */ Camera mainCamera;
     /* 0x05A0 */ char unk_05A0[0x4C8];
     /* 0x0A68 */ Camera* cameraPtrs[CAMERA_COUNT]; // the main camera first
-    /* 0x0A78 */ int16_t activeCamera;             // the index of the camera the view follows
+    /* 0x0A78 */ int16_t activeCamId;              // the index of the camera the view follows
     /* 0x0A7A */ char unk_0A7A[0x36];
     /* 0x0AB0 */ CollisionContext colCtx; // Camera_GetFloorYLayer
     /* 0x20B0 */ ActorContext actorCtx;

@@ -26,7 +26,9 @@ typedef struct Camera {
     /* 0x11C */ char unk_11C[0x3A];
     /* 0x156 */ int16_t setting; // an index of sCameraSettings
     /* 0x158 */ int16_t mode;    // an index of the setting's cameraModes
-    /* 0x15A */ char unk_15A[0x6];
+    /* 0x15A */ char unk_15A[0x2];
+    /* 0x15C */ int16_t bgCamIndex; // the scene's camera data in use, or -1
+    /* 0x15E */ char unk_15E[0x2];
     /* 0x160 */ int16_t stateFlags; // CAM_STATE_*
     /* 0x162 */ char unk_162[0x10];
     /* 0x172 */ int16_t animState; // the camera function's step
@@ -71,6 +73,11 @@ typedef struct View {
 } View; // size = 0x4C (at least)
 
 #define CAMERA_COUNT 4
-#define CAM_ID_MAIN 0 // the index of the main camera
+#define CAM_ID_MAIN 0  // the index of the main camera
+#define CAM_ID_NONE -1 // no camera; some functions take it for the active one
+
+// Camera_SetViewParam's flags and Camera_ChangeStatus's statuses, the N64 game's names.
+#define CAM_VIEW_FOV (1 << 5)
+#define CAM_STATUS_INACTIVE 0x100
 
 #endif

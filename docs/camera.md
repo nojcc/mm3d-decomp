@@ -51,7 +51,7 @@ the same turn back moved it by +3642. A turn of 1820 up moved its pitch by +1789
 - Standing in South Clock Town the view's eye is the main camera's `eye`, and its at the
   camera's `at` within 0.02.
 - `PlayState.cameraPtrs` (+0xA68) holds the main camera (play + 0x408) first;
-  `PlayState.activeCamera` (+0xA78) is the index the view follows: 0 in play, 1 during South
+  `PlayState.activeCamId` (+0xA78) is the index the view follows: 0 in play, 1 during South
   Clock Town's arrival cutscene with a second camera in `cameraPtrs[1]` (run mm-cs-cams).
 - `PlayState.frames` (+0x138) counts the game state's ticks (0x106740, from the game thread's
   loop); a warp starts it from 0 again (run mm-frames-warp: 0x20E in the old scene, 0x41 three

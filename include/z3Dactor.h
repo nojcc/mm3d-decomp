@@ -5,6 +5,8 @@
 #include "types.h"
 #include "z3Dmath.h"
 
+struct CollisionPoly;
+
 struct Actor;
 struct Lights;
 struct PlayState;
@@ -106,7 +108,11 @@ typedef struct Actor {
     /* 0x070 */ float speed;
     /* 0x074 */ float gravity;
     /* 0x078 */ float terminalVelocity;
-    /* 0x07C */ char unk_07C[0xC];
+    /* 0x07C */ struct CollisionPoly* wallPoly;
+    /* 0x080 */ struct CollisionPoly* floorPoly; // the floor below the actor
+    /* 0x084 */ uint8_t wallBgId;
+    /* 0x085 */ uint8_t floorBgId;
+    /* 0x086 */ char unk_086[0x2];
     /* 0x088 */ float floorHeight; // the floor's y below the actor
     /* 0x08C */ float depthInWater;
     /* 0x090 */ char unk_090[0x4];
@@ -122,7 +128,9 @@ typedef struct Actor {
     /* 0x10C */ Vec3f prevPos; // world.pos before this frame's update
     /* 0x118 */ char unk_118[0x2];
     /* 0x11A */ uint16_t textId; // the message a check or a talk opens
-    /* 0x11C */ char unk_11C[0x18];
+    /* 0x11C */ char unk_11C[0xA];
+    /* 0x126 */ uint8_t dropFlag; // DROPFLAG_*: what Item_DropCollectibleRandom drops; the N64 game's +0x11E
+    /* 0x127 */ char unk_127[0xD];
     /* 0x134 */ struct Actor* next; // in its category's list
     /* 0x138 */ char unk_138[0x8];
     /* 0x140 */ ActorFunc update; // Actor_Kill clears update and draw
@@ -182,6 +190,12 @@ struct AnimationHeader;
 // Actor.flags bits, the N64 game's names.
 // Actor.bgCheckFlags bits, the N64 game's names.
 #define BGCHECKFLAG_WATER (1 << 5) // in water
+
+// Actor.dropFlag values, the N64 game's names.
+#define DROPFLAG_NONE (0)
+#define DROPFLAG_1 (1 << 0)
+#define DROPFLAG_2 (1 << 1)
+#define DROPFLAG_20 (1 << 5)
 
 #define ACTOR_FLAG_UPDATE_CULLING_DISABLED (1 << 4) // updates even when off screen
 #define ACTOR_FLAG_CAN_PRESS_HEAVY_SWITCHES (1 << 17)

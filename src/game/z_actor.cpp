@@ -215,4 +215,39 @@ s32 Player_IsFacingActor(Actor* actor, s16 maxAngleDiff, PlayState* play) {
     }
     return false;
 }
+
+void Actor_SetDropFlag(Actor* actor, ColliderElement* elem) {
+    ColliderElement* acHitElem = elem->acHitElem;
+
+    if (acHitElem == NULL) {
+        actor->dropFlag = DROPFLAG_NONE;
+    } else if (acHitElem->atDmgInfo.dmgFlags & DMG_FIRE_ARROW) {
+        actor->dropFlag = DROPFLAG_1;
+    } else if (acHitElem->atDmgInfo.dmgFlags & DMG_ICE_ARROW) {
+        actor->dropFlag = DROPFLAG_2;
+    } else if (acHitElem->atDmgInfo.dmgFlags & DMG_LIGHT_ARROW) {
+        actor->dropFlag = DROPFLAG_20;
+    } else {
+        actor->dropFlag = DROPFLAG_NONE;
+    }
+}
+
+void func_800B4AEC(PlayState* play, Actor* actor, f32 y) {
+    s32 floorBgId;
+    f32 yPos = actor->world.pos.y;
+
+    actor->world.pos.y += y;
+    actor->floorHeight =
+        BgCheck_EntityRaycastFloor5_2(play, &play->colCtx, &actor->floorPoly, &floorBgId, actor, &actor->world.pos);
+    actor->floorBgId = floorBgId;
+    actor->world.pos.y = yPos;
+}
+
+s32 func_800B90AC(PlayState* play, Actor* actor, CollisionPoly* polygon, s32 bgId, Vec3f* arg4) {
+    if (SurfaceType_GetFloorType(&play->colCtx, polygon, bgId) == FLOOR_TYPE_8) {
+        return true;
+    }
+
+    return false;
+}
 }
