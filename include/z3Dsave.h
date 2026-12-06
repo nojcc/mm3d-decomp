@@ -159,6 +159,10 @@ typedef struct SaveWriter {
 #define SAVE_WRITER_IDLE 0
 #define SAVE_WRITER_WRITING 2
 
+// The timers the HUD shows (Interface_StartTimer); from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64save.h,
+// as far as it is used.
+#define TIMER_ID_MINIGAME_2 4
+
 // The state of the Gorman horse race, as weekEventReg 92 holds it; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
 // include/z64save.h.
 typedef enum WeekEventRegHorseRaceState {
