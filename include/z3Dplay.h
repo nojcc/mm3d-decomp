@@ -9,6 +9,7 @@
 #include "z3Dcamera.h"
 #include "z3Dmessage.h"
 #include "z3Dbgcheck.h"
+#include "z3Dcollision.h"
 
 // An entrance is scene << 9 | spawn << 4 | layer; a statue's entrance has layer 0.
 #define ENTRANCE_LAYER_MASK 0xF
@@ -86,7 +87,9 @@ typedef struct PlayState {
     /* 0xC529 */ int8_t transitionTrigger; // TRANS_TRIGGER_START (20) requests a scene transition
     /* 0xC52A */ char unk_C52A[0x4];
     /* 0xC52E */ int16_t nextEntrance;
-    /* 0xC530 */ char unk_C530[0x32A];
+    /* 0xC530 */ char unk_C530[0x8];
+    /* 0xC538 */ CollisionCheckContext colChkCtx;
+    /* 0xC7D4 */ char unk_C7D4[0x86];
     /* 0xC85A */ uint8_t transitionMode; // Play_Draw draws transitionCtx in 3 and 0xB
     /* 0xC85B */ char unk_C85B[0x5];
     /* 0xC860 */ TransitionContext transitionCtx;

@@ -97,6 +97,45 @@ typedef struct ColliderTris {
     /* 0x1C */ ColliderTrisElement* elements;
 } ColliderTris; // size = 0x20
 
+// A collider's initial values (Collider_SetCylinder). From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, its
+// ColliderInit, ColliderElementInit and ColliderCylinderInit; MM3D's cylinder is a Cylinderf, as zeldaret/oot3d's.
+// En_M_Fire1's sCylinderInit (0x67F044) confirms the layout.
+typedef struct ColliderInit {
+    /* 0x0 */ u8 colMaterial;
+    /* 0x1 */ u8 atFlags;
+    /* 0x2 */ u8 acFlags;
+    /* 0x3 */ u8 ocFlags1;
+    /* 0x4 */ u8 ocFlags2;
+    /* 0x5 */ u8 shape;
+} ColliderInit; // size = 0x6
+
+typedef struct ColliderElementDamageInfoATInit {
+    /* 0x0 */ u32 dmgFlags;
+    /* 0x4 */ u8 effect;
+    /* 0x5 */ u8 damage;
+} ColliderElementDamageInfoATInit; // size = 0x8
+
+typedef struct ColliderElementDamageInfoACInit {
+    /* 0x0 */ u32 dmgFlags;
+    /* 0x4 */ u8 effect;
+    /* 0x5 */ u8 defense;
+} ColliderElementDamageInfoACInit; // size = 0x8
+
+typedef struct ColliderElementInit {
+    /* 0x00 */ u8 elemMaterial;
+    /* 0x04 */ ColliderElementDamageInfoATInit atDmgInfo;
+    /* 0x0C */ ColliderElementDamageInfoACInit acDmgInfo;
+    /* 0x14 */ u8 atElemFlags;
+    /* 0x15 */ u8 acElemFlags;
+    /* 0x16 */ u8 ocElemFlags;
+} ColliderElementInit; // size = 0x18
+
+typedef struct ColliderCylinderInit {
+    /* 0x00 */ ColliderInit base;
+    /* 0x08 */ ColliderElementInit elem;
+    /* 0x20 */ Cylinderf dim;
+} ColliderCylinderInit; // size = 0x38
+
 typedef struct OcLine {
     /* 0x00 */ Linef line;
     /* 0x18 */ u16 ocFlags;
@@ -123,15 +162,35 @@ typedef enum ColliderShape {
     /* 5 */ COLSHAPE_MAX
 } ColliderShape;
 
+// From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64collision_check.h.
+#define COL_MATERIAL_NONE 10
+
+#define AT_NONE 0
+#define AT_ON (1 << 0)          // can have AT collisions
+#define AT_TYPE_PLAYER (1 << 3) // has player-aligned damage
+
+#define AC_NONE 0
 #define AC_NO_DAMAGE (1 << 6) // does not take damage
+
+#define OC1_NONE 0
 
 #define OC1_TYPE_PLAYER (1 << 3)
 #define OC1_TYPE_1 (1 << 4)
 #define OC1_TYPE_2 (1 << 5)
 #define OC1_TYPE_ALL (OC1_TYPE_PLAYER | OC1_TYPE_1 | OC1_TYPE_2)
 
+#define OC2_NONE 0
 #define OC2_UNK1 (1 << 1) // no OC collisions with OC2_UNK2
 #define OC2_UNK2 (1 << 2) // no OC collisions with OC2_UNK1
+#define OC2_TYPE_PLAYER (1 << 3)
+
+#define ELEM_MATERIAL_UNK2 2
+
+#define ATELEM_NONE 0
+#define ATELEM_ON (1 << 0)       // can have AT collisions
+#define ATELEM_SFX_NONE (3 << 3) // no hit sound
+#define ACELEM_NONE 0
+#define OCELEM_NONE 0
 
 #define OCELEM_ON (1 << 0) // can have OC collisions
 
