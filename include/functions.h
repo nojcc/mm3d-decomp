@@ -124,6 +124,7 @@ void Item_DropCollectibleRandom(struct PlayState* play, struct Actor* fromActor,
                                 s16 params);                                                         // 0x299E88
 s32 SubS_StartCutscene(struct Actor* actor, s16 nextCsId, s16 curCsId, s32 type);                    // 0x4AC814
 void Message_DisplayOcarinaStaff(struct PlayState* play, u16 ocarinaAction);                         // 0x1E124C
+s8 SubS_GetObjectSlot(s16 objectId, struct PlayState* play);                                         // 0x2BFEE0
 void Actor_MoveWithGravity(struct Actor* actor);                                                     // 0x212988
 void AudioOcarina_SetInstrument(u8 ocarinaInstrumentId);                                             // 0x1DF230
 void AudioOcarina_SetPlaybackSong(s8 songIndexPlusOne, u8 playbackState);                            // 0x1CEF54

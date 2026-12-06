@@ -29,5 +29,6 @@
 #include "z3Docarina.h"
 #include "z3Dregs.h"
 #include "z3Dsnap.h"
+#include "z3Dobject.h"
 
 #endif

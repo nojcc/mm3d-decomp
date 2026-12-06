@@ -1,0 +1,32 @@
+// The moving doors of the Deku Shrine's race. From zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
+// src/overlays/actors/ovl_Bg_Crace_Movebg/z_bg_crace_movebg.h, as far as the functions in this directory read it.
+#ifndef MM3D_Z_BG_CRACE_MOVEBG_H
+#define MM3D_Z_BG_CRACE_MOVEBG_H
+
+#include "global.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+#define BG_CRACE_MOVEBG_GET_SWITCH_FLAG(thisx) (((thisx)->params >> 4) & 0x7F)
+
+struct BgCraceMovebg;
+
+typedef void (*BgCraceMovebgActionFunc)(struct BgCraceMovebg*, PlayState*);
+
+typedef struct BgCraceMovebg {
+    /* 0x000 */ DynaPolyActor dyna;
+    /* 0x208 */ char unk_208[0x4];
+    /* 0x20C */ BgCraceMovebgActionFunc actionFunc;
+    /* 0x210 */ f32 doorHeight;
+    /* 0x214 */ f32 targetDoorHeight;
+} BgCraceMovebg;
+
+void BgCraceMovebg_OpeningDoor_Open(BgCraceMovebg* self, PlayState* play); // 0x2523C8
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif
