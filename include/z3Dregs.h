@@ -24,6 +24,9 @@ typedef struct RegEditor {
 extern RegEditor* gRegEditor; // 0x0066889C
 
 #define BASE_REG(n, r) (gRegEditor->data[n * REG_PER_GROUP + r])
+#define REG(r) BASE_REG(0, r)
 #define KREG(r) BASE_REG(13, r)
+
+#define R_TIME_SPEED REG(15)
 
 #endif

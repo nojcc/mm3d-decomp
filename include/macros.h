@@ -15,6 +15,8 @@
 #define CLAMP_MIN(x, min) ((x) < (min) ? (min) : (x))
 // From zeldaret/mm (CC0-1.0), include/z64math.h.
 #define ABS_ALT(x) ((x) < 0 ? -(x) : (x))
+// A time of day as the save holds it; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/macros.h.
+#define CLOCK_TIME(hr, min) (s32)(((hr) * 60 + (min)) * 0x10000 / (24 * 60))
 #define CHECK_FLAG_ALL(flags, mask) (((flags) & (mask)) == (mask))
 #define BINANG_ADD(a, b) ((s16)(a + b))
 #define BINANG_SUB(a, b) ((s16)(a - b))

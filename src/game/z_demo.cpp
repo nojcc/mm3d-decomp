@@ -27,4 +27,8 @@ void Cutscene_ActorTranslateAndYawSmooth(Actor* actor, PlayState* play, s32 cueC
     Math_SmoothStepToS(&actor->world.rot.y, Math_Vec3f_Yaw(&startPos, &endPos), 10, 0x3E8, 1);
     actor->shape.rot.y = actor->world.rot.y;
 }
+
+u8 Cutscene_IsPlaying(PlayState* play) {
+    return (gCommonData.cutsceneTrigger != 0) || (play->csCtx.state != CS_STATE_IDLE);
+}
 }
