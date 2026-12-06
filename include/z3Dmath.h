@@ -52,6 +52,20 @@ typedef struct TriNorm {
     /* 0x24 */ Plane plane;
 } TriNorm; // size = 0x34
 
+// The 3DS games' float forms of mm's Cylinder16 and Sphere16; Cylinderf from zeldaret/oot3d (CC0-1.0),
+// commit 3a4fc4f9f997, include/z3Dmath.hpp. Math3D_SphVsCylOverlap reads the sphere's radius at +0xC.
+typedef struct Cylinderf {
+    /* 0x00 */ f32 radius;
+    /* 0x04 */ f32 height;
+    /* 0x08 */ f32 yShift;
+    /* 0x0C */ Vec3f pos;
+} Cylinderf; // size = 0x18
+
+typedef struct Spheref {
+    /* 0x00 */ Vec3f center;
+    /* 0x0C */ f32 radius;
+} Spheref; // size = 0x10
+
 // A point seen from another (OLib_Vec3fDiffToVecGeo): pitch is the elevation, so positive is above.
 typedef struct VecGeo {
     /* 0x0 */ float r;

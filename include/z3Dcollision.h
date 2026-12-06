@@ -54,6 +54,24 @@ typedef struct ColliderTrisElement {
     /* 0x28 */ TriNorm dim;
 } ColliderTrisElement; // size = 0x5C
 
+typedef struct ColliderCylinder {
+    /* 0x00 */ Collider base;
+    /* 0x18 */ ColliderElement elem;
+    /* 0x40 */ Cylinderf dim;
+} ColliderCylinder; // size = 0x58
+
+// A sphere's model-space and world-space forms; mm's scale and limbIndex follow.
+typedef struct ColliderJntSphElementDim {
+    /* 0x00 */ Spheref modelSphere;
+    /* 0x10 */ Spheref worldSphere;
+} ColliderJntSphElementDim;
+
+typedef struct ColliderSphere {
+    /* 0x00 */ Collider base;
+    /* 0x18 */ ColliderElement elem;
+    /* 0x40 */ ColliderJntSphElementDim dim;
+} ColliderSphere;
+
 typedef struct ColliderTris {
     /* 0x00 */ Collider base;
     /* 0x18 */ s32 count;
@@ -97,6 +115,9 @@ typedef enum ColliderShape {
 #define OC2_UNK2 (1 << 2) // no OC collisions with OC2_UNK1
 
 #define OCELEM_ON (1 << 0) // can have OC collisions
+
+#define ATELEM_DREW_HITMARK (1 << 6) // Already drew hitmark for this frame
+#define ACELEM_DRAW_HITMARK (1 << 7) // Draw hitmark for AC collision this frame.
 
 // What an AT collider's damage is (atDmgInfo.dmgFlags), the N64 game's names.
 #define DMG_FIRE_ARROW (1 << 0x0B)

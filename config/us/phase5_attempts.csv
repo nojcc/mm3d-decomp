@@ -121,3 +121,9 @@ day,address,name,outcome,words_off,reason
 2,004f82a0,MsgEvent_CheckHasSong,match,,"MsgEvent command table entry, mm body"
 2,004c5028,MsgEvent_CheckHasPowderKeg,match,,"MsgEvent command table entry, mm body"
 2,004e033c,MsgEvent_NotebookEvent,match,,"MsgEvent command table entry, mm body"
+2,00508ac0,CollisionCheck_SetTrisHitFX,match,,re-run under the mm cast rule (Collider* to ColliderTris* as mm writes it)
+2,004f8a5c,CollisionCheck_OC_CylVsCyl,match,,re-run under the mm cast rule; Cylinderf/Spheref Vec3f pos copied with Math_Vec3f_Copy
+2,004f01fc,CollisionCheck_OC_CylVsSphere,match,,re-run under the mm cast rule; Cylinderf/Spheref Vec3f pos copied with Math_Vec3f_Copy
+2,004f029c,CollisionCheck_OC_SphereVsCyl,match,,re-run under the mm cast rule; Cylinderf/Spheref Vec3f pos copied with Math_Vec3f_Copy
+2,00500e48,EffectSsSolderSrchBall_Update,match,,re-run under the mm cast rule (EffectSs.actor read as s16* as mm writes it)
+2,00411518,func_80A94A90,match,,"re-run under the mm cast rule (Actor* to EnAz* as mm writes it); helpers static, MM3D has no copy"

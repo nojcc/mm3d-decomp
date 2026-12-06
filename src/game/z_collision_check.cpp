@@ -5,7 +5,8 @@
  * The rest from zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/code/z_collision_check.c, bodies unchanged: the
  * colliders are in include/z3Dcollision.h. The static ones are inlined into their callers in MM3D,
- * which has no copy of them of its own. */
+ * which has no copy of them of its own. MM3D's cylinders and spheres hold a Vec3f position
+ * (Cylinderf, Spheref), so the OC functions copy it with Math_Vec3f_Copy where mm converts a Vec3s. */
 #include "global.h"
 
 extern "C" {
@@ -66,6 +67,69 @@ s32 Collider_DestroyTris(PlayState* play, ColliderTris* tris) {
     tris->count = 0;
     tris->elements = NULL;
     return 1;
+}
+
+void CollisionCheck_SetTrisHitFX(PlayState* play, CollisionCheckContext* colChkCtx, Collider* col) {
+    ColliderTris* tris = (ColliderTris*)col;
+    ColliderTrisElement* trisElem;
+
+    for (trisElem = tris->elements; trisElem < &tris->elements[tris->count]; trisElem++) {
+        if ((trisElem->base.acElemFlags & ACELEM_DRAW_HITMARK) && (trisElem->base.acHitElem != NULL) &&
+            !(trisElem->base.acHitElem->atElemFlags & ATELEM_DREW_HITMARK)) {
+            Vec3f hitPos;
+
+            Math_Vec3s_ToVec3f(&hitPos, &trisElem->base.acDmgInfo.hitPos);
+            CollisionCheck_HitEffects(play, trisElem->base.acHit, trisElem->base.acHitElem, &tris->base,
+                                      &trisElem->base, &hitPos);
+            trisElem->base.acHitElem->atElemFlags |= ATELEM_DREW_HITMARK;
+            return;
+        }
+    }
+}
+
+void CollisionCheck_OC_CylVsCyl(PlayState* play, CollisionCheckContext* colChkCtx, Collider* leftCol,
+                                Collider* rightCol) {
+    ColliderCylinder* leftCyl = (ColliderCylinder*)leftCol;
+    ColliderCylinder* rightCyl = (ColliderCylinder*)rightCol;
+    f32 overlapSize;
+
+    if ((leftCyl->base.ocFlags1 & OCELEM_ON) && (rightCyl->base.ocFlags1 & OCELEM_ON) &&
+        (leftCyl->elem.ocElemFlags & OCELEM_ON) && (rightCyl->elem.ocElemFlags & OCELEM_ON)) {
+        if (Math3D_CylVsCylOverlap(&leftCyl->dim, &rightCyl->dim, &overlapSize)) {
+            Vec3f leftPos;
+            Vec3f rightPos;
+
+            Math_Vec3f_Copy(&leftPos, &leftCyl->dim.pos);
+            Math_Vec3f_Copy(&rightPos, &rightCyl->dim.pos);
+            CollisionCheck_SetOCvsOC(play, &leftCyl->base, &leftCyl->elem, &leftPos, &rightCyl->base, &rightCyl->elem,
+                                     &rightPos, overlapSize);
+        }
+    }
+}
+
+void CollisionCheck_OC_CylVsSphere(PlayState* play, CollisionCheckContext* colChkCtx, Collider* leftCol,
+                                   Collider* rightCol) {
+    ColliderCylinder* leftCyl = (ColliderCylinder*)leftCol;
+    ColliderSphere* rightSph = (ColliderSphere*)rightCol;
+    f32 overlapSize;
+
+    if ((leftCyl->base.ocFlags1 & OCELEM_ON) && (leftCyl->elem.ocElemFlags & OCELEM_ON) &&
+        (rightSph->base.ocFlags1 & OCELEM_ON) && (rightSph->elem.ocElemFlags & OCELEM_ON)) {
+        if (Math3D_SphVsCylOverlap(&rightSph->dim.worldSphere, &leftCyl->dim, &overlapSize)) {
+            Vec3f leftPos;
+            Vec3f rightPos;
+
+            Math_Vec3f_Copy(&leftPos, &leftCyl->dim.pos);
+            Math_Vec3f_Copy(&rightPos, &rightSph->dim.worldSphere.center);
+            CollisionCheck_SetOCvsOC(play, &leftCyl->base, &leftCyl->elem, &leftPos, &rightSph->base, &rightSph->elem,
+                                     &rightPos, overlapSize);
+        }
+    }
+}
+
+void CollisionCheck_OC_SphereVsCyl(PlayState* play, CollisionCheckContext* colChkCtx, Collider* leftCol,
+                                   Collider* rightCol) {
+    CollisionCheck_OC_CylVsSphere(play, colChkCtx, rightCol, leftCol);
 }
 
 static s32 CollisionCheck_SkipOC(Collider* col) {
