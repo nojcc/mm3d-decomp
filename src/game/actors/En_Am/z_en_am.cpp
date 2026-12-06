@@ -16,4 +16,17 @@ void func_808B0508(EnAm* self, PlayState* play) {
         func_808AFF9C(self);
     }
 }
+
+void func_808B066C(EnAm* self, PlayState* play) {
+    if (self->explodeTimer != 0) {
+        self->explodeTimer--;
+    } else {
+        self->armosYaw = self->actor.yawTowardsPlayer;
+        func_808B0208(self, play);
+        if (self->armosYaw == self->actor.shape.rot.y) {
+            Actor_PlaySfx(&self->actor, NA_SE_EN_AMOS_VOICE);
+            func_808B0358(self);
+        }
+    }
+}
 }
