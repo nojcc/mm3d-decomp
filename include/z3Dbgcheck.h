@@ -35,6 +35,10 @@ struct Actor;
 #define COLPOLY_IGNORE_CAMERA (1 << 0)
 #define COLPOLY_IGNORE_ENTITY (1 << 1)
 
+// From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64bgcheck.h: a flag in a vertex word's top three bits.
+#define COLPOLY_VTX_CHECK_FLAGS_ANY(vI, flags) ((vI) & (((flags) & 7) << 13))
+#define COLPOLY_IS_FLOOR_CONVEYOR (1 << 0) // the flags of vtxData[1]
+
 typedef struct CollisionPoly {
     /* 0x0 */ u16 type;
     /* 0x2 */ u16 vtxData[3]; // 0xE000 of the first two: flags; 0x1FFF: the vertex index
@@ -56,6 +60,8 @@ typedef struct StaticLookup {
 #define BG_ACTOR_MAX 50
 #define BGCHECK_SCENE BG_ACTOR_MAX
 #define BGACTOR_IN_USE (1 << 0) // DynaCollisionContext.bgActorFlags: the slot holds an actor
+#define BGACTOR_1 (1 << 1)      // the slot's actor is being deleted (DynaPoly_DeleteBgActor)
+#define BGACTOR_NEG_ONE -1      // a DynaPolyActor's bgId with no slot
 // From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64bgcheck.h.
 #define BGACTOR_COLLISION_DISABLED (1 << 2)         // The collision of the bgActor is disabled
 #define BGACTOR_CEILING_COLLISION_DISABLED (1 << 3) // The ceiling collision of the bgActor is ignored

@@ -3,7 +3,9 @@
  * src/code/z_bgcheck.c. Function bodies unchanged, except that CollisionPoly_GetVertices names the vertex words by
  * index (include/z3Dbgcheck.h has no union). BgCheck_Vec3sToVec3f is static here: MM3D inlines it into
  * CollisionPoly_GetVertices and has no copy of its own. BgCheck_PosInStaticBoundingBox writes its minimum tests as
- * `bound > pos` (mm: `pos < bound`), the order MM3D compares them in. */
+ * `bound > pos` (mm: `pos < bound`), the order MM3D compares them in. SurfaceType_IsIgnoredByProjectiles, FUN_002367bc
+ * and SurfaceType_IsFloorConveyor return the flag test directly (FUN_002367bc is mm's SurfaceType_IsIgnoredByEntities;
+ * the game has two copies of its code); mm keeps it in a u32 first, which compiles to ANDS. */
 #include "global.h"
 
 extern "C" {
@@ -216,11 +218,72 @@ CollisionHeader* BgCheck_GetCollisionHeader(CollisionContext* colCtx, s32 bgId) 
     return colCtx->dyna.bgActors[bgId].colHeader;
 }
 
+s32 FUN_002367bc(CollisionContext* colCtx, CollisionPoly* poly, s32 bgId) {
+    if (BgCheck_GetCollisionHeader(colCtx, bgId) == NULL) {
+        return true;
+    }
+    return !!(poly->vtxData[0] & 0x4000);
+}
+
+s32 SurfaceType_IsIgnoredByProjectiles(CollisionContext* colCtx, CollisionPoly* poly, s32 bgId) {
+    if (BgCheck_GetCollisionHeader(colCtx, bgId) == NULL) {
+        return true;
+    }
+    return !!(poly->vtxData[0] & 0x8000);
+}
+
+s32 SurfaceType_IsFloorConveyor(CollisionContext* colCtx, CollisionPoly* poly, s32 bgId) {
+    if (BgCheck_GetCollisionHeader(colCtx, bgId) == NULL) {
+        return true;
+    }
+    if (poly == NULL) {
+        return false;
+    }
+    return !!COLPOLY_VTX_CHECK_FLAGS_ANY(poly->vtxData[1], COLPOLY_IS_FLOOR_CONVEYOR);
+}
+
 s32 DynaPoly_IsBgIdBgActor(s32 bgId) {
     if ((bgId < 0) || (bgId >= BG_ACTOR_MAX)) {
         return false;
     }
     return true;
+}
+
+DynaPolyActor* DynaPoly_GetActor(CollisionContext* colCtx, s32 bgId) {
+    if (!DynaPoly_IsBgIdBgActor(bgId) || !(colCtx->dyna.bgActorFlags[bgId] & BGACTOR_IN_USE) ||
+        (colCtx->dyna.bgActorFlags[bgId] & BGACTOR_1)) {
+        return NULL;
+    }
+    return (DynaPolyActor*)colCtx->dyna.bgActors[bgId].actor;
+}
+
+void DynaPoly_DeleteBgActor(PlayState* play, DynaCollisionContext* dyna, s32 bgId) {
+    DynaPolyActor* actor;
+
+    if (!DynaPoly_IsBgIdBgActor(bgId)) {
+        return;
+    }
+    actor = DynaPoly_GetActor(&play->colCtx, bgId);
+    if (actor != NULL) {
+        actor->bgId = BGACTOR_NEG_ONE;
+        dyna->bgActors[bgId].actor = NULL;
+        dyna->bgActorFlags[bgId] |= BGACTOR_1;
+    }
+}
+
+void DynaPoly_UnsetAllInteractFlags(PlayState* play, DynaCollisionContext* dyna, Actor* actor) {
+    DynaPolyActor* dynaActor;
+    s32 i;
+
+    for (i = 0; i < BG_ACTOR_MAX; i++) {
+        if ((dyna->bgActorFlags[i] & BGACTOR_IN_USE)) {
+            dynaActor = DynaPoly_GetActor(&play->colCtx, i);
+            if ((dynaActor != NULL) && (&dynaActor->actor == actor)) {
+                FUN_001afc80((DynaPolyActor*)actor);
+                break;
+            }
+        }
+    }
 }
 
 void FUN_004d66a0(PlayState* play, DynaCollisionContext* dyna, s32 bgId) {

@@ -2,7 +2,8 @@
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0), commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69,
  * src/code/z_quake.c. Function bodies unchanged. MM3D's QuakeRequest is 0x20 bytes: type is a u8 and the fields after
  * it are packed. sQuakeRequests and sDistortionRequest are this file's .bss and sQuakeUnused starts its .data, each
- * placed at its address (symbols/data.csv). */
+ * placed at its address (symbols/data.csv). The callbacks test `req->timer >= 1` where mm has `req->timer > 0`: the
+ * game compares with 1. */
 #include "global.h"
 
 extern "C" {
@@ -36,6 +37,11 @@ typedef enum DistortionState {
     /* 2 */ DISTORTION_SETUP
 } DistortionState;
 
+// The camera shake a request gives (mm's ShakeInfo); the callbacks only pass it on.
+typedef struct ShakeInfo ShakeInfo;
+
+void Quake_UpdateShakeInfo(QuakeRequest* req, ShakeInfo* shake, f32 yOffset, f32 xOffset); // 0x43AEBC
+
 QuakeRequest sQuakeRequests[4];
 DistortionRequest sDistortionRequest;
 
@@ -60,6 +66,70 @@ QuakeRequest* Quake_GetRequest(s16 index) {
     }
 
     return req;
+}
+
+static f32 Quake_Random(void) {
+    return 2.0f * (Rand_ZeroOne() - 0.5f);
+}
+
+s16 Quake_CallbackType1(QuakeRequest* req, ShakeInfo* shake) {
+    if (req->timer >= 1) {
+        f32 xyOffset = Math_SinS(req->speed * req->timer);
+
+        Quake_UpdateShakeInfo(req, shake, xyOffset, Rand_ZeroOne() * xyOffset);
+        req->timer--;
+    }
+    return req->timer;
+}
+
+s16 Quake_CallbackType5(QuakeRequest* req, ShakeInfo* shake) {
+    if (req->timer >= 1) {
+        f32 xyOffset = Math_SinS(req->speed * req->timer);
+
+        Quake_UpdateShakeInfo(req, shake, xyOffset, xyOffset);
+        req->timer--;
+    }
+    return req->timer;
+}
+
+s16 Quake_CallbackType6(QuakeRequest* req, ShakeInfo* shake) {
+    f32 xyOffset;
+
+    req->timer--;
+    xyOffset = Math_SinS(req->speed * ((req->timer & 0xF) + 500));
+    Quake_UpdateShakeInfo(req, shake, xyOffset, Rand_ZeroOne() * xyOffset);
+    // Not returning the timer ensures quake type 6 continues indefinitely until manually removed
+    return 1;
+}
+
+s16 Quake_CallbackType3(QuakeRequest* req, ShakeInfo* shake) {
+    if (req->timer >= 1) {
+        f32 xyOffset = Math_SinS(req->speed * req->timer) * ((f32)req->timer / req->duration);
+
+        Quake_UpdateShakeInfo(req, shake, xyOffset, xyOffset);
+        req->timer--;
+    }
+    return req->timer;
+}
+
+s16 Quake_CallbackType2(QuakeRequest* req, ShakeInfo* shake) {
+    if (req->timer >= 1) {
+        f32 xyOffset = Quake_Random();
+
+        Quake_UpdateShakeInfo(req, shake, xyOffset, Rand_ZeroOne() * xyOffset);
+        req->timer--;
+    }
+    return req->timer;
+}
+
+s16 Quake_CallbackType4(QuakeRequest* req, ShakeInfo* shake) {
+    if (req->timer >= 1) {
+        f32 xyOffset = Quake_Random() * ((f32)req->timer / req->duration);
+
+        Quake_UpdateShakeInfo(req, shake, xyOffset, Rand_ZeroOne() * xyOffset);
+        req->timer--;
+    }
+    return req->timer;
 }
 
 u32 Quake_SetSpeed(s16 index, s16 speed) {
