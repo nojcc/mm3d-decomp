@@ -130,7 +130,11 @@ s32 Player_InCsMode(struct PlayState* play);                                    
 void Actor_GetProjectedPos(struct PlayState* play, Vec3f* worldPos, Vec3f* projectedPos, f32* invW); // 0x1BFE30
 u32 SurfaceType_GetData(CollisionContext* colCtx, CollisionPoly* poly, s32 bgId, s32 dataIdx);       // 0x220574
 f32 BgCheck_EntityRaycastFloor5_3(struct PlayState* play, CollisionContext* colCtx, CollisionPoly** outPoly, s32* bgId,
-                                  struct Actor* actor, Vec3f* pos);                    // 0x190ED8
+                                  struct Actor* actor, Vec3f* pos); // 0x190ED8
+f32 Math_CosS(u16 angle);                                  // 0x229260: MM3D's sine and cosine take the angle unsigned
+f32 Math_SinS(u16 angle);                                  // 0x229298
+Camera* Play_GetCamera(struct PlayState* play, s16 camId); // 0x21312C
+s16 Camera_GetInputDirYaw(Camera* camera);                 // 0x233164
 s32 Actor_TextboxIsClosing(struct Actor* actor, struct PlayState* play);               // 0x41A454
 void Message_StartTextbox(struct PlayState* play, u16 textId, struct Actor* actor);    // 0x21B8EC
 void EffectSs_Spawn(struct PlayState* play, s32 type, s32 priority, void* initParams); // 0x22166C

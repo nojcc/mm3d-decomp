@@ -16,6 +16,8 @@ the code (`anim_player.cpp`) and say so in the file's header comment.
 An actor's file and its own header go in `src/game/actors/<Name>/`, as OoT3D places them
 (`src/game/actors/En_Maruta/z_en_maruta.cpp` and `.h`). The header holds the actor's struct,
 as far as the functions in the file read it. N64 C's `this` is `self` in C++, as in OoT3D.
+A soft sprite effect's goes in `src/game/effects/<Name>/` the same way. An unused `pad` variable,
+which the N64 decompilation keeps for stack layout, is left out.
 
 ## Rules
 

@@ -9,6 +9,29 @@
 #include "z3Dmath.h"
 
 struct Actor;
+struct PlayState;
+struct EffectSs;
+
+typedef void (*EffectSsUpdateFunc)(struct PlayState* play, u32 index, struct EffectSs* effectSs);
+typedef void (*EffectSsDrawFunc)(struct PlayState* play, u32 index, struct EffectSs* effectSs);
+
+// One soft sprite effect; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64effect_ss.h.
+// EffectSsSibuki_Update reads it at the N64 game's offsets.
+typedef struct EffectSs {
+    /* 0x00 */ Vec3f pos;
+    /* 0x0C */ Vec3f velocity;
+    /* 0x18 */ Vec3f accel;
+    /* 0x24 */ EffectSsUpdateFunc update;
+    /* 0x28 */ EffectSsDrawFunc draw;
+    /* 0x2C */ Vec3f vec;
+    /* 0x38 */ void* gfx;
+    /* 0x3C */ struct Actor* actor;
+    /* 0x40 */ s16 regs[13]; // each effect's own; its file names them
+    /* 0x5A */ u16 flags;
+    /* 0x5C */ s16 life; // -1: the entry is free
+    /* 0x5E */ u8 priority;
+    /* 0x5F */ u8 type;
+} EffectSs; // size = 0x60
 
 typedef enum EffectSsType {
     /* 0x00 */ EFFECT_SS_DUST,
