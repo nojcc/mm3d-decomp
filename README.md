@@ -1,7 +1,7 @@
 # mm3d-decomp
 
 [![Decompiled](https://img.shields.io/endpoint?url=https%3A%2F%2Fnojcc.github.io%2Fmm3d-decomp%2Fbadge.json)](https://nojcc.github.io/mm3d-decomp/)
-[![PR checks](https://github.com/nojcc/mm3d-decomp/actions/workflows/pr.yml/badge.svg)](https://github.com/nojcc/mm3d-decomp/actions/workflows/pr.yml)
+[![CI](https://github.com/nojcc/mm3d-decomp/actions/workflows/pr.yml/badge.svg)](https://github.com/nojcc/mm3d-decomp/actions/workflows/pr.yml)
 
 **Progress, the function list and the project in plain words: https://nojcc.github.io/mm3d-decomp/**
 

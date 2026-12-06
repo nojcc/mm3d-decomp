@@ -219,7 +219,8 @@ A function can be named before anyone writes it in C, if the evidence holds:
 Work in a branch on your fork, then open a pull request against `main`. Reviewers go through
 [`REVIEWING.md`](./REVIEWING.md); checking your PR against it first saves a round trip.
 
-`main` is protected: every change reaches it through a pull request. A pull request merges once
+`main` is protected: a contributor's change reaches it through a pull request (the maintainer pushes directly, after
+the pre-push hook's checks). A pull request merges once
 
 - CI's two jobs, `checks` and `c-objects`, pass;
 - the maintainer has approved it (a push after the approval needs a new one);
