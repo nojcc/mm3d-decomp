@@ -4,7 +4,10 @@
     python3 tools/day_report.py --day N --base COMMIT [--end COMMIT]
 
 Matched functions are the C functions in src/ units of progress/report.json (at --end, by default
-the working tree) that the base commit's report does not have. Every placed C function scores 100%
+the working tree) whose address (symbols/functions.csv at the same commit) the base commit's report does not
+have. A function renamed since the base (a name that lost its evidence, now FUN_<address>) is placed at both
+and is not a match; the report counts such renames, and their log rows (outcome match at an address placed at
+the base) are left out of the attempts. Every placed C function scores 100%
 in objdiff and fills its piece (tools/checks/placed_match.py, compile.py). Each is credited to the
 project its file's provenance header names.
 
@@ -68,6 +71,15 @@ def source(unit, name):
     return "unknown"
 
 
+def symbol_addresses(commit):
+    """name -> address from symbols/functions.csv at a commit (the working tree when None)."""
+    if commit is None:
+        text = open(ROOT / "symbols" / "functions.csv").read()
+    else:
+        text = subprocess.check_output(["git", "show", commit + ":symbols/functions.csv"], cwd=ROOT).decode()
+    return {r["name"]: int(r["vaddr"], 16) for r in csv.DictReader(text.splitlines())}
+
+
 def load_report(commit):
     if commit is None:
         return json.load(open(ROOT / "progress" / "report.json"))
@@ -81,7 +93,10 @@ def main():
     ap.add_argument("--end", default=None, help="the day's last commit (default: the working tree)")
     args = ap.parse_args()
     now, before = c_functions(load_report(args.end)), c_functions(load_report(args.base))
-    new = {k: v for k, v in now.items() if k not in before}
+    addr_now, addr_before = symbol_addresses(args.end), symbol_addresses(args.base)
+    placed_before = {addr_before.get(name, name) for (_, name) in before}
+    new = {k: v for k, v in now.items() if addr_now.get(k[1], k[1]) not in placed_before}
+    renamed = sorted(k[1] for k in now if k not in before and k not in new)
 
     sizes = {int(r["address"], 16): int(r["size"]) for r in csv.DictReader(open(ROOT / "config/us/functions.csv"))}
     all_rows = list(csv.DictReader(open(ROOT / "config/us/match_attempts.csv")))
@@ -92,12 +107,16 @@ def main():
             last[r["address"]] = r
         print("attempt rows on day %d: %d, for %d functions" % (args.day, len(log), len(last)))
         log = list(last.values())
+    base_addrs = {a for a in placed_before if isinstance(a, int)}
+    renames = [r for r in log if r["outcome"] == "match" and int(r["address"], 16) in base_addrs]
+    log = [r for r in log if r not in renames]
     logged_matches = [r for r in log if r["outcome"] == "match"]
     fails = [r for r in log if r["outcome"] != "match"]
 
     print("day %d: base %s, end %s" % (args.day, args.base, args.end or "working tree"))
     print("C functions: %d at base, %d at end" % (len(before), len(now)))
     print("matched: %d functions, %d bytes" % (len(new), sum(v[0] for v in new.values())))
+    print("renamed, placed at base under another name: %d (%d log rows)" % (len(renamed), len(renames)))
     by_src = {}
     for (unit, name), (size, _) in new.items():
         s = source(unit, name)
