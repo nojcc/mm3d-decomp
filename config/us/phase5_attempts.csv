@@ -77,3 +77,9 @@ day,address,name,outcome,words_off,reason
 1,0046a8a0,EnSob1_BombShopkeeper_EndInteraction,skipped,,inlines EnSob1_GetGoodbye with MM3D's own day and time logic
 1,003c0ef8,EnTimeTag_SoaringEngraving_SubsequentInteraction,skipped,,an identical copy in another actor (actionFunc at 0x754); En_Time_Tag's own is matched at 0x384ffc
 1,0058c048,func_809200F8,skipped,,an identical copy in an unidentified actor (referenced from 0x40644c); Item_Etcetera's own is matched at 0x25ad58
+2,003e252c,TransitionCircle_Update,match,,"mm, void* instance cast as mm"
+2,0046b7cc,TransitionCircle_SetType,match,,"mm, void* instance cast as mm"
+2,0043e7f0,TransitionWipe4_SetType,match,,"mm, void* instance cast as mm"
+2,0043e87c,TransitionWipe5_SetType,match,,"mm, void* instance cast as mm"
+2,003b88a4,TransitionWipe5_Update,match,,"mm, void* instance cast as mm"
+2,0015e940,TransitionFade_SetType,match,,"mm, void* instance cast as mm"
