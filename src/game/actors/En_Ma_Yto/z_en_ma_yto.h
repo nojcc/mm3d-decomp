@@ -15,6 +15,7 @@ typedef struct EnMaYto {
 
 s32 EnMaYto_TryFindRomani(EnMaYto* self, PlayState* play); // 0x4065DC
 void EnMaYto_ChooseAction(EnMaYto* self, PlayState* play); // 0x4CDBA4
+s32 EnMaYto_HasSpokenToPlayer(void);
 
 #ifdef __cplusplus
 }
