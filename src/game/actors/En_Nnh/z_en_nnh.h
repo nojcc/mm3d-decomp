@@ -9,11 +9,18 @@
 extern "C" {
 #endif
 
+struct EnNnh;
+
+typedef void (*EnNnhActionFunc)(struct EnNnh*, PlayState*);
+
 typedef struct EnNnh {
     /* 0x000 */ Actor actor;
-} EnNnh; // size = 0x1F8 (at least)
+    /* 0x1F8 */ char unk_1F8[0x58];
+    /* 0x250 */ EnNnhActionFunc actionFunc;
+} EnNnh;
 
-void EnNnh_SetupWaitForDialogue(EnNnh* self); // 0x4804A4
+void EnNnh_SetupWaitForDialogue(EnNnh* self);      // 0x4804A4
+void EnNnh_Dialogue(EnNnh* self, PlayState* play); // 0x326304
 
 #ifdef __cplusplus
 }
