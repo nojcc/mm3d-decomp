@@ -12,6 +12,8 @@
 // (Math3D_LineClosestToPoint's literal pool, docs/oot3d_shared.md).
 #define IS_ZERO(f) (fabsf(f) < 0.0001f)
 // From zeldaret/mm (CC0-1.0), include/macros.h.
+// mm marks a switch case that falls through; armcc has no attribute for it.
+#define FALLTHROUGH ((void)0)
 #define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))
 #define CLAMP(x, min, max) ((x) < (min) ? (min) : (x) > (max) ? (max) : (x))
 #define CLAMP_MAX(x, max) ((x) > (max) ? (max) : (x))

@@ -211,4 +211,85 @@ typedef struct {
     /* 0x2 */ u8 offsetL;
 } MsgScriptCmdJump3; // size = 0x3
 
+typedef struct {
+    /* 0x0 */ MsgScriptCmdBase base;
+    /* 0x1 */ u8 offset0H;
+    /* 0x2 */ u8 offset0L;
+    /* 0x3 */ u8 offset1H;
+    /* 0x4 */ u8 offset1L;
+    /* 0x5 */ u8 offset2H;
+    /* 0x6 */ u8 offset2L;
+} MsgScriptCmdCheckTextChoice; // size = 0x7
+typedef struct {
+    /* 0x0 */ MsgScriptCmdBase base;
+    /* 0x1 */ u8 itemIdH;
+    /* 0x2 */ u8 itemIdL;
+    /* 0x3 */ u8 offsetH;
+    /* 0x4 */ u8 offsetL;
+} MsgScriptCmdOfferItem; // size = 0x5
+typedef struct {
+    /* 0x0 */ MsgScriptCmdBase base;
+    /* 0x1 */ u8 offsetH;
+    /* 0x2 */ u8 offsetL;
+} MsgScriptCmdAutotalk; // size = 0x3
+typedef struct {
+    /* 0x0 */ MsgScriptCmdBase base;
+    /* 0x1 */ u8 offsetDay1H;
+    /* 0x2 */ u8 offsetDay1L;
+    /* 0x3 */ u8 offsetNight1H;
+    /* 0x4 */ u8 offsetNight1L;
+    /* 0x5 */ u8 offsetDay2H;
+    /* 0x6 */ u8 offsetDay2L;
+    /* 0x7 */ u8 offsetNight2H;
+    /* 0x8 */ u8 offsetNight2L;
+    /* 0x9 */ u8 offsetDay3H;
+    /* 0xA */ u8 offsetDay3L;
+    /* 0xB */ u8 offsetNight3H;
+    /* 0xC */ u8 offsetNight3L;
+} MsgScriptCmdCheckDay; // size = 0xD
+typedef struct {
+    /* 0x0 */ MsgScriptCmdBase base;
+    /* 0x1 */ u8 offsetH;
+    /* 0x2 */ u8 offsetL;
+} MsgScriptCmdAwaitTextJump; // size = 0x3
+typedef struct {
+    /* 0x0 */ MsgScriptCmdBase base;
+    /* 0x1 */ u8 itemActionH;
+    /* 0x2 */ u8 itemActionL;
+    /* 0x3 */ u8 offsetEqualH;
+    /* 0x4 */ u8 offsetEqualL;
+    /* 0x5 */ u8 offsetDefaultH;
+    /* 0x6 */ u8 offsetDefaultL;
+    /* 0x7 */ u8 offsetContinueH;
+    /* 0x8 */ u8 offsetContinueL;
+} MsgScriptCmdCheckItemAction; // size = 0x9
+typedef struct {
+    /* 0x0 */ MsgScriptCmdBase base;
+    /* 0x1 */ u8 hr;
+    /* 0x2 */ u8 min;
+    /* 0x3 */ u8 offsetH;
+    /* 0x4 */ u8 offsetL;
+} MsgScriptCmdCheckAfterTime; // size = 0x5
+typedef struct {
+    /* 0x0 */ MsgScriptCmdBase base;
+    /* 0x1 */ u8 itemH;
+    /* 0x2 */ u8 itemL;
+    /* 0x3 */ u8 offsetH;
+    /* 0x4 */ u8 offsetL;
+} MsgScriptCmdCheckItem; // size = 0x5
+typedef struct {
+    /* 0x0 */ MsgScriptCmdBase base;
+    /* 0x1 */ u8 startHr;
+    /* 0x2 */ u8 startMin;
+    /* 0x3 */ u8 endHr;
+    /* 0x4 */ u8 endMin;
+    /* 0x5 */ u8 offsetH;
+    /* 0x6 */ u8 offsetL;
+} MsgScriptCmdCheckBetweenTime; // size = 0x7
+typedef struct {
+    /* 0x0 */ MsgScriptCmdBase base;
+    /* 0x1 */ u8 itemH;
+    /* 0x2 */ u8 itemL;
+} MsgScriptCmdDeleteItem; // size = 0x3
+
 #endif

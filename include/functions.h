@@ -176,7 +176,7 @@ struct Actor* Item_DropCollectible(struct PlayState* play, Vec3f* spawnPos, u32 
 s32 func_800A8150(s32 index);                                                            // 0x418D08
 s32 Actor_HasParent(struct Actor* actor, struct PlayState* play);                        // 0x389A78
 s32 SkelAnime_Update(SkelAnime* skelAnime);                                              // 0x4E7918
-u8 func_001F3D5C(s32 item);                 // 0x1F3B4C: mm's INV_CONTENT(item), the item in item's inventory slot
+u8 func_001F3D5C(u8 item);                  // 0x1F3B4C: mm's INV_CONTENT(item), the item in item's inventory slot
 s32 Player_GetMask(struct PlayState* play); // 0x24B230
 s32 Actor_ChangeFocus(struct Actor* actor1, struct PlayState* play, struct Actor* actor2); // 0x389B20
 void Audio_PlaySfx_MessageDecide(void);                                                    // 0x1AEE34

@@ -3,6 +3,8 @@ scratch/
 *.code
 *.code.raw
 *.bin
+# Compiler output (objects compiled next to their source while scoring a form).
+*.o
 __pycache__/
 *.pyc
 .env
