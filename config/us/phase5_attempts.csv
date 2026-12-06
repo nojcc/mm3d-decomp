@@ -236,3 +236,5 @@ day,address,name,outcome,words_off,reason
 3,004e3068,EnInvisibleRuppe_Init,match,,data units: sCylinderInit at 0x67A540; switchFlag >= 0 (mm > SWITCH_FLAG_NONE)
 3,004e30f0,EnInvisibleRuppe_Destroy,match,,data units: same file
 3,0045be98,EnMinislime_Init,match,,"data units: sColChkInfoInit, sCylinderInit, sDamageTable at 0x67D3A0; id read as thisx->params"
+3,00466b00,ObjMilkBin_Init,skipped,,"MM3D's Init ends with a call mm doesn't have (0x3B9D84, this, play, 0, 1, stored at 0x25C)"
+3,004647a0,ItemBHeart_Init,match,,"data units: sInitChain at 0x6885A4; MM3D's added func_003B9C2C(thisx, play, 1, 1)"

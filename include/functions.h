@@ -32,6 +32,9 @@ void Flags_SetSwitch(struct PlayState* play, s32 flag);
 void Flags_UnsetSwitch(struct PlayState* play, s32 flag);
 s32 Flags_GetCollectible(struct PlayState* play, s32 flag);
 void Flags_SetCollectible(struct PlayState* play, s32 flag);
+// MM3D's: an actor's model from its object, (actor, play, 0 or 1, 1); Init stores what it returns. Mm has no
+// counterpart.
+void* func_003B9C2C(struct Actor* actor, struct PlayState* play, s32 arg2, s32 arg3); // 0x3B9D84
 void ActorShape_Init(ActorShape* shape, f32 yOffset, ActorShadowFunc shadowDraw, f32 shadowScale);
 void ActorShadow_Draw(struct Actor* actor, struct Lights* lights, struct PlayState* play, s32 arg3, Color_RGBA8* color);
 void ActorShadow_DrawWhiteCircle(struct Actor* actor, struct Lights* lights, struct PlayState* play);
