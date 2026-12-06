@@ -188,6 +188,7 @@ void CollisionCheck_HitEffects(struct PlayState* play, Collider* at, ColliderEle
 s32 Math3D_CylVsCylOverlap(Cylinderf* ca, Cylinderf* cb, f32* overlapSize);  // 0x436330
 s32 Math3D_SphVsCylOverlap(Spheref* sph, Cylinderf* cyl, f32* overlapSize);  // 0x486E40
 s32 Collider_InitCylinder(struct PlayState* play, ColliderCylinder* cyl);    // 0x296978
+s32 Collider_DestroyJntSph(struct PlayState* play, ColliderJntSph* jntSph);  // 0x203404
 s32 Collider_DestroyCylinder(struct PlayState* play, ColliderCylinder* cyl); // 0x2969E4
 s32 Collider_SetCylinder(struct PlayState* play, ColliderCylinder* cyl, struct Actor* actor,
                          ColliderCylinderInit* src);                      // 0x2D8FF4

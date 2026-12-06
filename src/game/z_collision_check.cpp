@@ -1,12 +1,10 @@
 /* armcc 5.04 b82 matched TU. */
-/* From zeldaret/oot3d (https://github.com/zeldaret/oot3d, CC0-1.0),
- * commit 3a4fc4f9f99711d7935be6e21956f01e4fb8566b, src/game/z_collision_check.cpp.
- * Function bodies unchanged: CollisionCheck_SetInfo, CollisionCheck_SetInfo2.
- * The rest from zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
- * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/code/z_collision_check.c, bodies unchanged: the
- * colliders are in include/z3Dcollision.h. The static ones are inlined into their callers in MM3D,
- * which has no copy of them of its own. MM3D's cylinders and spheres hold a Vec3f position
- * (Cylinderf, Spheref), so the OC functions copy it with Math_Vec3f_Copy where mm converts a Vec3s. */
+/* From zeldaret/oot3d (https://github.com/zeldaret/oot3d, CC0-1.0), commit 3a4fc4f9f99711d7935be6e21956f01e4fb8566b,
+ * src/game/z_collision_check.cpp. Function bodies unchanged: CollisionCheck_SetInfo, CollisionCheck_SetInfo2. The rest
+ * from zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0), commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69,
+ * src/code/z_collision_check.c, bodies unchanged: the colliders are in include/z3Dcollision.h. The static ones are
+ * inlined into their callers in MM3D, which has no copy of them of its own. MM3D's cylinders and spheres hold a Vec3f
+ * position (Cylinderf, Spheref), so the OC functions copy it with Math_Vec3f_Copy where mm converts a Vec3s. */
 #include "global.h"
 
 extern "C" {
@@ -53,6 +51,29 @@ static s32 Collider_DestroyBase(PlayState* play, Collider* col) {
 static s32 Collider_DestroyTrisElement(PlayState* play, ColliderTrisElement* trisElem) {
     Collider_DestroyElement(play, &trisElem->base);
     Collider_DestroyTrisElementDim(play, &trisElem->dim);
+    return 1;
+}
+
+static s32 Collider_DestroyJntSphElementDim(PlayState* play, ColliderJntSphElementDim* dim) {
+    return 1;
+}
+
+static s32 Collider_DestroyJntSphElement(PlayState* play, ColliderJntSphElement* jntSphElem) {
+    Collider_DestroyElement(play, &jntSphElem->base);
+    Collider_DestroyJntSphElementDim(play, &jntSphElem->dim);
+    return 1;
+}
+
+s32 Collider_DestroyJntSph(PlayState* play, ColliderJntSph* jntSph) {
+    ColliderJntSphElement* jntSphElem;
+
+    Collider_DestroyBase(play, &jntSph->base);
+
+    for (jntSphElem = jntSph->elements; jntSphElem < &jntSph->elements[jntSph->count]; jntSphElem++) {
+        Collider_DestroyJntSphElement(play, jntSphElem);
+    }
+    jntSph->count = 0;
+    jntSph->elements = NULL;
     return 1;
 }
 
