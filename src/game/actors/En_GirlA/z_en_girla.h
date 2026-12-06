@@ -9,9 +9,25 @@
 extern "C" {
 #endif
 
+// mm's itemParams is at 0x1C2.
 typedef struct EnGirlA {
     /* 0x000 */ Actor actor;
+    /* 0x1F8 */ char unk_1F8[0x7A];
+    /* 0x272 */ s16 itemParams;
 } EnGirlA;
+
+typedef enum {
+    /* 0 */ CANBUY_RESULT_SUCCESS_1,
+    /* 1 */ CANBUY_RESULT_SUCCESS_2,
+    /* 2 */ CANBUY_RESULT_NO_ROOM,
+    /* 3 */ CANBUY_RESULT_NEED_EMPTY_BOTTLE,
+    /* 4 */ CANBUY_RESULT_NEED_RUPEES,
+    /* 5 */ CANBUY_RESULT_CANNOT_GET_NOW,
+    /* 6 */ CANBUY_RESULT_CANNOT_GET_NOW_2,
+    /* 7 */ CANBUY_RESULT_NO_ROOM_2,
+    /* 8 */ CANBUY_RESULT_ALREADY_HAVE,
+    /* 9 */ CANBUY_RESULT_HAVE_BETTER
+} EnGirlACanBuyResult;
 
 #ifdef __cplusplus
 }

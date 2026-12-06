@@ -296,6 +296,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0023c450,EffectSsBlast_SpawnWhiteShockwave,,,
 0023c7e8,Flags_GetCollectible,,,
 0023e748,func_800A640C,,,
+00241d68,EnGirlA_CanBuyPotionBlue,,,
 00243f7c,EnHg_ChasePlayerWait,,,
 00246674,Math3D_Cos,,,
 002466e4,DynaPolyActor_LoadMesh,,,
@@ -373,8 +374,10 @@ vaddr,name,mangled,candidate,candidate_evidence
 002b40a4,OLib_Vec3fToVecGeo,,,
 002b40e4,Math_Vec3f_Scale,,,
 002b49c8,EnBaba_Talk,,,
+002b4ba8,EnGirlA_CanBuyBombBag30BombShop,,,
 002b4c70,Collider_SetSphere,,,
 002b4ea8,Cutscene_GetCueChannel,,,
+002b8a4c,FUN_002b8a4c,,EnGirlA_CanBuyShieldHero,"byte match with this counterpart; ambiguous: 2 game functions share its code shape"
 002b8bac,BgCheck_InitializeStaticLookup,,,
 002b97dc,EnMs_Sell,,,
 002b9848,EnMs_Talk,,,
@@ -392,6 +395,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 002cf94c,BgKin2Fence_WaitBeforeOpen,,,
 002d0b68,FUN_002d0b68,,func_80BC4380,"byte match with this counterpart; ambiguous: 2 zeldaret functions and 2 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 002d10bc,BgIkanaShutter_DoNothing,,,
+002d10c0,func_80A1EAE0,,,
 002d1418,EnTsn_Seahorse_RemoveFromFishbowl,,,
 002d1c14,EnCow_TalkEnd,,,
 002d2138,func_809613C4,,,
@@ -563,6 +567,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 003c0bb4,func_80BD5B60,,,
 003c0ce0,EnTimeTag_SoaringEngraving_StartCutscene,,,
 003c0e44,func_80B16520,,,
+003c13d8,FUN_003c13d8,,func_80A1EA4C,"byte match with this counterpart; ambiguous: the game has a second copy for another actor; this one uses ObjSpinyroll's offsets (0x59A, 0x568)"
 003c15d4,MsgEvent_SetEventInf,,,
 003c15fc,func_80938804,,,
 003c1968,SubS_FindNearestActor,,,
@@ -589,6 +594,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 003e6b38,ObjWturn_AwaitInversion,,,
 003eac9c,func_80B98728,,,
 003eb1fc,func_80B15F88,,,
+003eb880,FUN_003eb880,,func_80A1EAAC,"byte match with this counterpart; ambiguous: the game has a second copy for another actor; this one uses ObjSpinyroll's offsets (0x59A, 0x568)"
 003eb9e4,EnToto_SetupSoundCheck,,,
 003eba60,func_80B161A0,,,
 003ec800,MsgEvent_SetWeekEventReg,,,
@@ -918,6 +924,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00541010,BgKin2Fence_DoNothing,,,
 00541c94,BgF40Switch_Unpress,,,
 00545608,Snap_ValidatePictograph,,,
+00545bec,EnGirlA_BuyArrows,,,
 00547718,Inventory_IsMapVisible,,,
 00547b50,DynaPolyActor_Init,,,
 00548978,EnTrt_Goodbye,,,
@@ -943,6 +950,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0057c3c0,func_8096EF98,,,
 00581564,func_80C25654,,,
 00581624,func_80C07220,,,
+00582b2c,FUN_00582b2c,,func_80A1E9E0,"byte match with this counterpart; ambiguous: the game has a second copy for another actor; this one uses ObjSpinyroll's offsets (0x59A, 0x568)"
 00582b50,func_80B7F0D0,,,
 005843ec,EnTsn_Seahorse_Idle,,,
 00584c74,EnCow_CheckForEmptyBottle,,,

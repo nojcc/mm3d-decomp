@@ -34,8 +34,10 @@ typedef struct MessageContext {
     /* 0x000 */ char unk_000[0x346];
     /* 0x346 */ u16 ocarinaMode;   // OCARINA_MODE_*
     /* 0x348 */ u16 ocarinaAction; // OcarinaSongActionId
-    /* 0x34A */ char unk_34A[0x2E0];
-} MessageContext; // size = 0x62A
+    /* 0x34A */ char unk_34A[0x3E];
+    /* 0x388 */ s32 firstChoicePrice; // a shop item's price (EnGirlA's CanBuy functions)
+    /* 0x38C */ char unk_38C[0x29C];
+} MessageContext; // size = 0x628 (at least: the s32 makes it 4-aligned, so PlayState keeps the last two bytes)
 
 // MessageContext.ocarinaMode; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64ocarina.h, as far as
 // it is used.

@@ -51,6 +51,15 @@
 #define UPGRADE_NUTS 7
 #define UPGRADE_COUNT 8
 
+// SaveData.equipment.swordShield's fields, the index into gEquipMasks and gEquipShifts; from zeldaret/mm (CC0-1.0),
+// commit c632c7afa7c1, include/z64save.h.
+#define EQUIP_TYPE_SWORD 0
+#define EQUIP_TYPE_SHIELD 1
+#define EQUIP_VALUE_SHIELD_NONE 0
+#define GET_CUR_EQUIP_VALUE(equip) \
+    ((gCommonData.save.equipment.swordShield & gEquipMasks[equip]) >> gEquipShifts[equip])
+#define GET_CUR_UPG_VALUE(upg) ((gCommonData.save.upgrades & gUpgradeMasks[upg]) >> gUpgradeShifts[upg])
+
 #define UPGRADE_LEVELS 4
 
 // sItemIconFrames: no icon.
@@ -59,6 +68,8 @@
 
 extern uint8_t sItemIconFrames[ITEM_ICON_COUNT];                   // 0x006562F0
 extern uint8_t gUpgradeShifts[UPGRADE_COUNT];                      // 0x00626C54
+extern uint16_t gEquipMasks[];                                     // 0x00626D4C
+extern uint8_t gEquipShifts[];                                     // 0x00626D7C
 extern uint32_t gBitFlags[32];                                     // 0x00626C5C
 extern uint8_t gItemSlots[];                                       // 0x00626CFC
 extern uint32_t gUpgradeMasks[UPGRADE_COUNT];                      // 0x00626D5C
