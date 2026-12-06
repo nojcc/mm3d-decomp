@@ -4,10 +4,13 @@ MM3D was compiled with **ARM Compiler 5.04, build 82** (`armcc`), not the RVCT
 4.0 build 821 that Ocarina of Time 3D uses.
 
 **Status: provisional.** The build and the flags stand until a function of more than
-1 KB matches. 69 functions match today (`docs/oot3d_shared.md`), all from OoT3D's or the N64
-game's C. The largest is `Math3D_TriVsTriIntersect` (`0x502CB8`, 648 bytes, two loops, an
-inlined callee, float compares). No function in the N64 files probed so far is 1 KB or more and
-close enough to MM3D's to rewrite.
+1 KB matches. 261 C functions match on 2026-12-05 (`tools/day_report.py`), from OoT3D's and the
+N64 game's C. The largest is still `Math3D_TriVsTriIntersect` (`0x502CB8`, 648 bytes, two loops,
+an inlined callee, float compares).
+
+Phase 5's 1 KB attempt, 2026-12-05: `Actor_GetClosestPosOnPath` (`0x4DD77C`, 1084 bytes), mm's
+`src/code/z_actor.c` over MM3D's layouts, does not match: about 330 of its
+disassembly lines differ, mostly in register allocation. So "provisional" stays: no function over 1 KB has matched yet.
 
 ## Evidence
 
@@ -57,9 +60,10 @@ Start from OoT3D's flags:
 
 - `--multibyte-chars --locale=japanese` are dropped: wibo cannot set up the
   locale, and the flags only change how string literals are read.
-- `-O2`/`-O3` and `-Otime`/`-Ospace` give the same bytes for all eight probe
-  functions; they are too small to tell. Larger matched functions will settle it
-  (record the result here).
+- `-O3 -Otime` it is. `tools/flag_probe.py` recompiles every matched C file with the other
+  combinations and compares each function with `code.bin` (relocated words masked). On
+  2026-12-05, of 261 functions: `-O3 -Otime` 0 differ, `-O2 -Otime` 117, `-O3 -Ospace` 137,
+  `-O2 -Ospace` 179. The eight probe functions alone were too small to tell.
 - 1.0 and 1.1 use the same build: the probe functions are byte-identical in both.
 
 ## C++

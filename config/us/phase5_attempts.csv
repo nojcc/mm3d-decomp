@@ -1,0 +1,60 @@
+address,name,outcome,reason
+00508ac0,CollisionCheck_SetTrisHitFX,gate,gate: needs a downcast (mm casts the base pointer to the derived type)
+004f8a5c,CollisionCheck_OC_CylVsCyl,gate,gate: needs a downcast (mm casts the base pointer to the derived type)
+004f01fc,CollisionCheck_OC_CylVsSphere,gate,gate: needs a downcast (mm casts the base pointer to the derived type)
+004f029c,CollisionCheck_OC_SphereVsCyl,gate,gate: needs a downcast (mm casts the base pointer to the derived type)
+00500e48,EffectSsSolderSrchBall_Update,gate,gate: needs a downcast (mm casts the base pointer to the derived type)
+00411518,func_80A94A90,gate,gate: needs a downcast (mm casts the base pointer to the derived type)
+004e0360,MsgEvent_CheckSwitchFlag,gate,gate: casts u8* script bytes to command structs
+003b88a4,TransitionWipe5_Update,gate,gate: casts a void* transition instance to its type
+003dcad0,Schedule_ReturnTime,gate,gate: casts u8* script bytes to command structs
+0046efcc,MsgEvent_CheckWornMask,gate,gate: casts u8* script bytes to command structs
+004e7cb4,MsgEvent_CheckCallback,gate,gate: casts u8* script bytes to command structs
+004f8260,MsgEvent_CheckCallbackContinue,gate,gate: casts u8* script bytes to command structs
+004ffaf4,MsgEvent_CheckCallbackMulti,gate,gate: casts u8* script bytes to command structs
+003e252c,TransitionCircle_Update,gate,gate: casts a void* transition instance to its type
+003ec8ac,MsgEvent_BeginText,gate,gate: casts u8* script bytes to command structs
+00418538,MsgEvent_SetSwitchFlag,gate,gate: casts u8* script bytes to command structs
+002ad3b4,MsgEvent_Jump,gate,gate: casts u8* script bytes to command structs
+003c15d4,MsgEvent_SetEventInf,gate,gate: casts u8* script bytes to command structs
+0040c940,Schedule_ReturnValueL,gate,gate: casts u8* script bytes to command structs
+0043e7f0,TransitionWipe4_SetType,gate,gate: casts a void* transition instance to its type
+0043e87c,TransitionWipe5_SetType,gate,gate: casts a void* transition instance to its type
+004479c0,MsgEvent_ChangeRupees,gate,gate: casts u8* script bytes to command structs
+004479e0,MsgEvent_Jump3,gate,gate: casts u8* script bytes to command structs
+0046b7cc,TransitionCircle_SetType,gate,gate: casts a void* transition instance to its type
+0049226c,MsgEvent_ContinueText,gate,gate: casts u8* script bytes to command structs
+004c5168,MsgEvent_CheckEventInf,gate,gate: casts u8* script bytes to command structs
+0023c450,EffectSsBlast_SpawnWhiteShockwave,gate,"gate: reads static data of its own TU, which would need a declaration outside it"
+00451b10,EffectSsBlast_SpawnWhiteCustomScale,gate,"gate: reads static data of its own TU, which would need a declaration outside it"
+004d1810,Item_CanDropBigFairy,gate,"gate: reads static data of its own TU, which would need a declaration outside it"
+001f1090,LightContext_RemoveLight,gate,"gate: reads static data of its own TU, which would need a declaration outside it"
+0029c800,Environment_SetTimeJump,gate,"gate: reads static data of its own TU, which would need a declaration outside it"
+00486c38,Play_FillScreen,gate,"gate: reads static data of its own TU, which would need a declaration outside it"
+0020f804,CutsceneManager_GetCutsceneEntry,gate,"gate: reads static data of its own TU, which would need a declaration outside it"
+00411c50,SubS_CopyPointFromPath,gate,gate: matches only with armlink --inline folding a callee
+00411808,SubS_CopyPointFromPathList,gate,gate: matches only with armlink --inline folding a callee
+002f3bd8,SubS_CopyPointFromPathCheckBounds,gate,gate: matches only with armlink --inline folding a callee
+00289b64,SubS_GetDistSqAndOrientPath,gate,gate: matches only with armlink --inline folding a callee
+004d3e30,func_80B2FC98,near_miss,instruction scheduling
+004c3dac,func_80A5BDB0,near_miss,float copied through integer registers
+0048ecdc,func_80B98348,near_miss,register allocation
+004dd77c,Actor_GetClosestPosOnPath,near_miss,register allocation (the >1 KB compiler target)
+00541c94,BgF40Switch_Unpress,near_miss,register r0/r1 after call
+00368dec,EnTalk_Init,near_miss,register r0/r1 after call
+00555048,EnWallmas_Die,near_miss,float copied through integer registers
+00556ce4,EnMinislime_Fall,near_miss,float copied through integer registers
+004f853c,Actor_SetSpeeds,near_miss,extra uxth on the angle
+004d8834,EnEndingHero2_Update,near_miss,register allocation r4/r5
+0039907c,func_80AD0288,near_miss,float copied through integer registers
+0034f2e4,DmNb_Update,near_miss,register allocation r4/r5
+001adc54,Environment_LerpColor,near_miss,register r0/r1
+004ec940,func_8099FD7C,near_miss,register allocation r4/r5
+003446e8,func_80B97CC8,near_miss,register r0/r1
+003791fc,ObjMine_GetUnitVec3f,near_miss,register allocation s2/s3
+0027f4a8,BgCtowerRot_CorridorRotate,near_miss,register allocation
+001f54f0,SurfaceType_IsFloorDekuFlower,near_miss,bit test codegen
+004b0f28,func_800BE33C,near_miss,register allocation s17/s18
+002d2330,EnHonotrap_FlameVanish,near_miss,register allocation r5/r6
+00213c54,FaceChange_UpdateBlinkingNonHuman,near_miss,4 bytes longer
+004fe930,BgDblueElevator_GetWaterFlowFromPipes,near_miss,register allocation r4/r5

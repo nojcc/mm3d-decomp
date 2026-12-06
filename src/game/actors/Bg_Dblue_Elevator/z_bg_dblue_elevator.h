@@ -14,7 +14,8 @@ extern "C" {
 typedef enum BgDblueElevatorWaterFlow {
     /* 0 */ BG_DBLUE_ELEVATOR_WATER_FLOW_STOPPED,
     /* 1 */ BG_DBLUE_ELEVATOR_WATER_FLOW_FORWARD,
-    /* 2 */ BG_DBLUE_ELEVATOR_WATER_FLOW_REVERSE
+    /* 2 */ BG_DBLUE_ELEVATOR_WATER_FLOW_REVERSED,
+    /* 3 */ BG_DBLUE_ELEVATOR_WATER_FLOW_BOTH_DIRECTIONS
 } BgDblueElevatorWaterFlow;
 
 typedef struct BgDblueElevator {
