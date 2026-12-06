@@ -132,3 +132,15 @@ day,address,name,outcome,words_off,reason
 2,004e03a8,MsgEvent_CheckAfterTime,near_miss,5,"compare operand order (time < now emitted as cmp time,now; the game has cmp now,time)"
 2,004e7e50,MsgEvent_CheckBeforeTime,near_miss,3,"compare operand order (cmp r1,r3 vs cmp r3,r1)"
 2,0046f058,MsgEvent_CheckBetweenTime,near_miss,35,VFP scheduling and register allocation of the two time conversions
+2,002b8aa0,Math3D_Vec3fReflect,near_miss,16,the game doubles with vmla by 2.0f where mm writes (a + a)
+2,001ebfd8,Math3D_TriChkPointParaZIntersect,near_miss,6,float argument registers: the game reads nz from s0 and keeps nx/ny in s21/s20; also MM3D's detMax 10.0f
+2,00109164,CutsceneFlags_UnsetAll,skipped,,the candidate clears a struct's fields one by one; not mm's loop over play->cutsceneFlags
+2,00190940,func_80169F78,skipped,,MM3D adds a scene check (scene 79) and an entrance override mm does not have
+2,00227cb4,func_80169FDC,skipped,,"a copy of the MM3D form of func_80169F78, not a call to it"
+2,00343dbc,EnTimeTag_SoaringEngraving_GetSong,near_miss,6,literal-pool order and register choice for the actionFunc and textId-offset literals
+2,003eddec,EnZob_ChangeAnim,skipped,,MM3D bounds-checks animIndex and reads the mode from its own table; not mm's body
+2,0058da9c,DemoEffect_WaitForObject,skipped,,MM3D adds a call (0x504CE8) and two stores mm's body does not have
+2,002ff6e8,EnPr2_SetupIdle,skipped,,MM3D's body clears a flag and sets speed; it does not copy newHome to waypointPos as mm does
+2,0032df0c,ObjKzsaku_Rise,skipped,,MM3D's inlined func_80C08C84 also stores raisedAmount = 450; mm's does not
+2,00371470,func_80B3B5D4,skipped,,MM3D sets a player state flag and a field where mm switches actionFunc; passes CutsceneManager's extra args
+2,004adc74,func_80BFF6CC,skipped,,MM3D tests the frame with a call (0x22DC60) where mm compares skelAnime.curFrame
