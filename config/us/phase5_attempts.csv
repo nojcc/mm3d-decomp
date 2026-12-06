@@ -294,3 +294,13 @@ day,address,name,outcome,words_off,reason
 3,00508328,func_005081C8,match,,MM3D's schedule command 0x13: Schedule_CheckBeforeTimeS with the test reversed
 3,003dcb88,Schedule_RunScript,match,,"data units: sScheduleCmdHandlers and sScheduleCmdSizes, z_schedule's .data at 0x6A0084, with MM3D's 20th command"
 3,00503128,Schedule_CheckBeforeTimeL,near_miss,11,"MM3D reads the offset as one halfword and byte-swaps it (ldrh, rev16); SCRIPT_PACK_16 and its spelled-out forms are no closer"
+3,0046eef0,MsgEvent_CheckDay,match,,mm body unchanged; the game's MsgEvent command table gives its address
+3,004affb4,MsgEvent_AwaitTextJump,match,,mm body unchanged; the game's MsgEvent command table gives its address
+3,004184f0,MsgEvent_AwaitText,match,,mm body unchanged; the game's MsgEvent command table gives its address
+3,00492218,MsgEvent_AwaitTextEnd,match,,mm body unchanged; the game's MsgEvent command table gives its address
+3,004e7d0c,MsgEvent_AwaitTextDone,match,,mm body unchanged; the game's MsgEvent command table gives its address
+3,004c507c,MsgEvent_CheckItem,match,,MM3D reads the inventory through func_001F3D5C (u8 item) where mm has INV_CONTENT
+3,004e0228,MsgEvent_CheckTextChoice,skipped,,"MM3D reads the choice from the message object (+0x2C of 0x1C4FC8's result, byte 0x430), not msgCtx"
+3,004e02a0,MsgEvent_Pause,skipped,,"MM3D pauses through the message object's function 0x606B1C, not msgCtx.msgMode"
+3,004c50c0,MsgEvent_CheckItemAction,skipped,,MM3D's body is restructured around 0x46870C; the message state's switch is gone
+3,003ec830,MsgEvent_DeleteItem,skipped,,MM3D special-cases items 0x26 and 0x27 before Inventory_DeleteItem; its slot table not ported

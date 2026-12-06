@@ -29,8 +29,7 @@ typedef struct ScheduleAlarm {
 
 typedef struct SaveData {
     /* 0x0000 */ char unk_0000[0x4];
-    /* 0x0004 */ uint8_t isNight;
-    /* 0x0005 */ char unk_0005[0x3];
+    /* 0x0004 */ int32_t isNight;         // a word: MsgEvent_CheckDay loads it whole
     /* 0x0008 */ int32_t timeSpeedOffset; // added to R_TIME_SPEED (Environment_GetTimeSpeed)
     /* 0x000C */ int32_t day;
     /* 0x0010 */ int32_t totalDay;

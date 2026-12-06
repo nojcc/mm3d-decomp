@@ -1,8 +1,8 @@
 /* armcc 5.04 b82 matched TU. */
-/* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
- * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/code/z_msgevent.c.
- * Function bodies unchanged, except that gSaveContext.eventInf is gCommonData.save.eventInf, and:
- * - MsgEvent_CheckBeforeTime: mm tests `time >= now`; MM3D tests `now <= time`. */
+/* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0), commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69,
+ * src/code/z_msgevent.c. Function bodies unchanged, except that gSaveContext is gCommonData, and: - MsgEvent_CheckItem:
+ * MM3D reads the inventory through func_001F3D5C where mm has the INV_CONTENT macro. - MsgEvent_CheckBeforeTime: mm
+ * tests `time >= now`; MM3D tests `now <= time`. */
 #include "global.h"
 
 extern "C" {
@@ -355,6 +355,138 @@ s32 MsgEvent_PlayCancel(Actor* actor, PlayState* play, u8** script, MsgScriptCal
 
 s32 MsgEvent_PlayError(Actor* actor, PlayState* play, u8** script, MsgScriptCallback callback, s32* endScript) {
     Audio_PlaySfx(NA_SE_SY_ERROR);
+    return false;
+}
+
+s32 MsgEvent_CheckDay(Actor* actor, PlayState* play, u8** script, MsgScriptCallback callback, s32* endScript) {
+    MsgScriptCmdCheckDay* cmd = (MsgScriptCmdCheckDay*)*script;
+    s16 skip = 0;
+
+    switch (gCommonData.save.day) {
+        case 1:
+            if (!gCommonData.save.isNight) {
+                skip = SCRIPT_PACK_16(cmd->offsetDay1H, cmd->offsetDay1L);
+            } else {
+                skip = SCRIPT_PACK_16(cmd->offsetNight1H, cmd->offsetNight1L);
+            }
+            break;
+
+        case 2:
+            if (!gCommonData.save.isNight) {
+                skip = SCRIPT_PACK_16(cmd->offsetDay2H, cmd->offsetDay2L);
+            } else {
+                skip = SCRIPT_PACK_16(cmd->offsetNight2H, cmd->offsetNight2L);
+            }
+            break;
+
+        case 3:
+            if (!gCommonData.save.isNight) {
+                skip = SCRIPT_PACK_16(cmd->offsetDay3H, cmd->offsetDay3L);
+            } else {
+                skip = SCRIPT_PACK_16(cmd->offsetNight3H, cmd->offsetNight3L);
+            }
+            break;
+
+        default:
+            break;
+    }
+    *script += skip;
+    return false;
+}
+
+s32 MsgEvent_AwaitTextJump(Actor* actor, PlayState* play, u8** script, MsgScriptCallback callback, s32* endScript) {
+    MsgScriptCmdAwaitTextJump* cmd = (MsgScriptCmdAwaitTextJump*)*script;
+    s16 skip;
+
+    switch (Message_GetState(&play->msgCtx)) {
+        case TEXT_STATE_CHOICE:
+        case TEXT_STATE_EVENT:
+            if (!Message_ShouldAdvance(play)) {
+                return true;
+            }
+            FALLTHROUGH;
+        case TEXT_STATE_CLOSING:
+            skip = SCRIPT_PACK_16(cmd->offsetH, cmd->offsetL);
+            break;
+
+        default:
+            return true;
+    }
+    *script += skip;
+    return false;
+}
+
+s32 MsgEvent_AwaitText(Actor* actor, PlayState* play, u8** script, MsgScriptCallback callback, s32* endScript) {
+    switch (Message_GetState(&play->msgCtx)) {
+        case TEXT_STATE_CHOICE:
+        case TEXT_STATE_EVENT:
+            if (!Message_ShouldAdvance(play)) {
+                return true;
+            }
+            break;
+
+        case TEXT_STATE_CLOSING:
+            break;
+
+        default:
+            return true;
+    }
+    return false;
+}
+
+s32 MsgEvent_AwaitTextEnd(Actor* actor, PlayState* play, u8** script, MsgScriptCallback callback, s32* endScript) {
+    s32 state = Message_GetState(&play->msgCtx);
+
+    *endScript = false;
+
+    switch (state) {
+        case TEXT_STATE_CHOICE:
+        case TEXT_STATE_EVENT:
+            if (!Message_ShouldAdvance(play)) {
+                break;
+            }
+            FALLTHROUGH;
+        case TEXT_STATE_CLOSING:
+            *endScript = true;
+            break;
+
+        default:
+            return true;
+    }
+    return true;
+}
+
+s32 MsgEvent_CheckItem(Actor* actor, PlayState* play, u8** script, MsgScriptCallback callback, s32* endScript) {
+    MsgScriptCmdCheckItem* cmd = (MsgScriptCmdCheckItem*)*script;
+    u16 item = SCRIPT_PACK_16(cmd->itemH, cmd->itemL);
+    s16 skip = SCRIPT_PACK_16(cmd->offsetH, cmd->offsetL);
+
+    if (func_001F3D5C(item) == item) {
+        *script += skip;
+    }
+    return false;
+}
+
+s32 MsgEvent_AwaitTextDone(Actor* actor, PlayState* play, u8** script, MsgScriptCallback callback, s32* endScript) {
+    switch (Message_GetState(&play->msgCtx)) {
+        case TEXT_STATE_CLOSING:
+            break;
+
+        case TEXT_STATE_CHOICE:
+        case TEXT_STATE_EVENT:
+            if (!Message_ShouldAdvance(play)) {
+                return true;
+            }
+            FALLTHROUGH;
+        case TEXT_STATE_DONE:
+            if (!Message_ShouldAdvance(play)) {
+                return true;
+            }
+            break;
+
+        default:
+            return true;
+    }
     return false;
 }
 }
