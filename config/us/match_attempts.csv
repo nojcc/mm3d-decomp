@@ -564,3 +564,14 @@ day,address,name,outcome,words_off,reason
 5,001759b8,func_800DDFE0,skipped,,MM3D's room types and camera settings differ from mm's; mainCamera at play+0x408 not yet in PlayState
 5,0036da10,func_800FEA50,skipped,,writes two of z_kankyo's statics through one base (0x688648); the file's data block not yet laid out
 5,0015e674,Environment_GetStormState,skipped,,"MM3D's scene ids and PlayState fields (envCtx at 0x882A, sceneLayer at 0x7881D8+0x620) not yet defined"
+5,00582b2c,FUN_00582b2c,match,,MM3D's step is 73 (mm 0x6E)
+5,003eb880,FUN_003eb880,match,,D_80A1F20C at 0x68C4D0
+5,003c13d8,FUN_003c13d8,near_miss,19,"inlines func_80A1EAAC, which the game calls; its other callers not ported"
+5,0058345c,func_80A1E9E0,skipped,,"the second copy, another actor's (offsets 0x47x)"
+5,003eb8bc,func_80A1EAAC,skipped,,"the second copy, another actor's (offsets 0x47x)"
+5,003c142c,func_80A1EA4C,skipped,,"the second copy, another actor's (offsets 0x47x)"
+5,00241d68,EnGirlA_CanBuyPotionBlue,match,,firstChoicePrice at msgCtx+0x388
+5,002b8a4c,FUN_002b8a4c,match,,mm's EnGirlA_CanBuyShieldHero; a second copy at 0x2B8B5C
+5,002b4ba8,EnGirlA_CanBuyBombBag30BombShop,match,,mm's body
+5,00545bec,EnGirlA_BuyArrows,match,,itemParams at 0x272
+5,002b8b5c,EnGirlA_CanBuyShieldHero,skipped,,the second copy of the shape placed at 0x2B8A4C

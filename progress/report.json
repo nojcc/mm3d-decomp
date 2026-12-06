@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 0.92318594,
+    "fuzzy_match_percent": 0.930566,
     "total_code": "5311606",
-    "matched_code": "49036",
-    "matched_code_percent": 0.923186,
+    "matched_code": "49428",
+    "matched_code_percent": 0.93056595,
     "matched_data_percent": 100.0,
     "total_functions": 17511,
-    "matched_functions": 565,
-    "matched_functions_percent": 3.2265432,
+    "matched_functions": 571,
+    "matched_functions_percent": 3.2608073,
     "complete_data_percent": 100.0,
-    "total_units": 264
+    "total_units": 265
   },
   "units": [
     {
@@ -2434,6 +2434,78 @@
       ],
       "metadata": {
         "source_path": "src/game/actors/En_Gb2/z_en_gb2.cpp",
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": false
+      }
+    },
+    {
+      "name": "src/game/actors/En_GirlA/z_en_girla",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "296",
+        "matched_code": "296",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 4,
+        "matched_functions": 4,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".bss",
+          "metadata": {}
+        },
+        {
+          "name": ".data",
+          "metadata": {}
+        },
+        {
+          "name": ".text",
+          "metadata": {}
+        },
+        {
+          "name": "i",
+          "size": "344",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "EnGirlA_BuyArrows",
+          "size": "48",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        },
+        {
+          "name": "EnGirlA_CanBuyBombBag30BombShop",
+          "size": "88",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "56"
+        },
+        {
+          "name": "EnGirlA_CanBuyPotionBlue",
+          "size": "92",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "160"
+        },
+        {
+          "name": "FUN_002b8a4c",
+          "size": "68",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "264"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/game/actors/En_GirlA/z_en_girla.cpp",
         "progress_categories": [
           "game"
         ],
@@ -6448,12 +6520,12 @@
       "name": "src/game/actors/Obj_Spinyroll/z_obj_spinyroll",
       "measures": {
         "fuzzy_match_percent": 100.0,
-        "total_code": "116",
-        "matched_code": "116",
+        "total_code": "212",
+        "matched_code": "212",
         "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 2,
-        "matched_functions": 2,
+        "total_functions": 4,
+        "matched_functions": 4,
         "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
@@ -6473,25 +6545,39 @@
         },
         {
           "name": "i",
-          "size": "120",
+          "size": "216",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
+          "name": "FUN_003eb880",
+          "size": "60",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        },
+        {
+          "name": "FUN_00582b2c",
+          "size": "36",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "60"
+        },
+        {
           "name": "func_80A1E334",
           "size": "68",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "0"
+          "address": "96"
         },
         {
           "name": "func_80A1E394",
           "size": "48",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "72"
+          "address": "168"
         }
       ],
       "metadata": {
@@ -39612,9 +39698,9 @@
     {
       "name": "asm/text_240000",
       "measures": {
-        "total_code": "64644",
+        "total_code": "64552",
         "matched_data_percent": 100.0,
-        "total_functions": 169,
+        "total_functions": 168,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -39633,7 +39719,7 @@
         },
         {
           "name": "i",
-          "size": "65156",
+          "size": "65052",
           "metadata": {}
         }
       ],
@@ -39873,784 +39959,778 @@
           "address": "7488"
         },
         {
-          "name": "FUN_00241d68",
-          "size": "92",
-          "metadata": {},
-          "address": "7644"
-        },
-        {
           "name": "FUN_00241dd0",
           "size": "488",
           "metadata": {},
-          "address": "7748"
+          "address": "7644"
         },
         {
           "name": "FUN_00241fb8",
           "size": "60",
           "metadata": {},
-          "address": "8236"
+          "address": "8132"
         },
         {
           "name": "FUN_00241ffc",
           "size": "564",
           "metadata": {},
-          "address": "8304"
+          "address": "8200"
         },
         {
           "name": "FUN_00242230",
           "size": "160",
           "metadata": {},
-          "address": "8868"
+          "address": "8764"
         },
         {
           "name": "FUN_002422e8",
           "size": "40",
           "metadata": {},
-          "address": "9052"
+          "address": "8948"
         },
         {
           "name": "FUN_00242314",
           "size": "264",
           "metadata": {},
-          "address": "9096"
+          "address": "8992"
         },
         {
           "name": "FUN_0024241c",
           "size": "120",
           "metadata": {},
-          "address": "9360"
+          "address": "9256"
         },
         {
           "name": "FUN_00242494",
           "size": "864",
           "metadata": {},
-          "address": "9480"
+          "address": "9376"
         },
         {
           "name": "FUN_002427f4",
           "size": "704",
           "metadata": {},
-          "address": "10344"
+          "address": "10240"
         },
         {
           "name": "FUN_00242ab4",
           "size": "184",
           "metadata": {},
-          "address": "11048"
+          "address": "10944"
         },
         {
           "name": "FUN_00242b6c",
           "size": "908",
           "metadata": {},
-          "address": "11232"
+          "address": "11128"
         },
         {
           "name": "FUN_00242ef8",
           "size": "104",
           "metadata": {},
-          "address": "12140"
+          "address": "12036"
         },
         {
           "name": "FUN_00242f64",
           "size": "900",
           "metadata": {},
-          "address": "12248"
+          "address": "12144"
         },
         {
           "name": "FUN_0024330c",
           "size": "704",
           "metadata": {},
-          "address": "13184"
+          "address": "13080"
         },
         {
           "name": "FUN_002435cc",
           "size": "348",
           "metadata": {},
-          "address": "13888"
+          "address": "13784"
         },
         {
           "name": "FUN_00243728",
           "size": "248",
           "metadata": {},
-          "address": "14236"
+          "address": "14132"
         },
         {
           "name": "FUN_0024383c",
           "size": "1056",
           "metadata": {},
-          "address": "14512"
+          "address": "14408"
         },
         {
           "name": "FUN_00243c5c",
           "size": "76",
           "metadata": {},
-          "address": "15568"
+          "address": "15464"
         },
         {
           "name": "FUN_00243cac",
           "size": "720",
           "metadata": {},
-          "address": "15648"
+          "address": "15544"
         },
         {
           "name": "FUN_00243fc0",
           "size": "176",
           "metadata": {},
-          "address": "16368"
+          "address": "16264"
         },
         {
           "name": "FUN_00244090",
           "size": "472",
           "metadata": {},
-          "address": "16576"
+          "address": "16472"
         },
         {
           "name": "FUN_00244268",
           "size": "284",
           "metadata": {},
-          "address": "17048"
+          "address": "16944"
         },
         {
           "name": "FUN_00244384",
           "size": "1584",
           "metadata": {},
-          "address": "17332"
+          "address": "17228"
         },
         {
           "name": "FUN_002449b4",
           "size": "1056",
           "metadata": {},
-          "address": "18916"
+          "address": "18812"
         },
         {
           "name": "FUN_00244dd4",
           "size": "428",
           "metadata": {},
-          "address": "19972"
+          "address": "19868"
         },
         {
           "name": "FUN_00244f80",
           "size": "1256",
           "metadata": {},
-          "address": "20400"
+          "address": "20296"
         },
         {
           "name": "FUN_00245468",
           "size": "204",
           "metadata": {},
-          "address": "21656"
+          "address": "21552"
         },
         {
           "name": "FUN_0024553c",
           "size": "648",
           "metadata": {},
-          "address": "21868"
+          "address": "21764"
         },
         {
           "name": "FUN_002457c4",
           "size": "56",
           "metadata": {},
-          "address": "22516"
+          "address": "22412"
         },
         {
           "name": "FUN_00245804",
           "size": "668",
           "metadata": {},
-          "address": "22580"
+          "address": "22476"
         },
         {
           "name": "FUN_00245abc",
           "size": "328",
           "metadata": {},
-          "address": "23276"
+          "address": "23172"
         },
         {
           "name": "FUN_00245c04",
           "size": "148",
           "metadata": {},
-          "address": "23604"
+          "address": "23500"
         },
         {
           "name": "FUN_00245c98",
           "size": "176",
           "metadata": {},
-          "address": "23752"
+          "address": "23648"
         },
         {
           "name": "FUN_00245d48",
           "size": "760",
           "metadata": {},
-          "address": "23928"
+          "address": "23824"
         },
         {
           "name": "FUN_00246040",
           "size": "316",
           "metadata": {},
-          "address": "24688"
+          "address": "24584"
         },
         {
           "name": "FUN_0024617c",
           "size": "540",
           "metadata": {},
-          "address": "25004"
+          "address": "24900"
         },
         {
           "name": "FUN_00246398",
           "size": "732",
           "metadata": {},
-          "address": "25544"
+          "address": "25440"
         },
         {
           "name": "FUN_00246720",
           "size": "820",
           "metadata": {},
-          "address": "26276"
+          "address": "26172"
         },
         {
           "name": "FUN_00246a54",
           "size": "128",
           "metadata": {},
-          "address": "27096"
+          "address": "26992"
         },
         {
           "name": "FUN_00246ad4",
           "size": "56",
           "metadata": {},
-          "address": "27224"
+          "address": "27120"
         },
         {
           "name": "FUN_00246b14",
           "size": "32",
           "metadata": {},
-          "address": "27288"
+          "address": "27184"
         },
         {
           "name": "FUN_00246b38",
           "size": "128",
           "metadata": {},
-          "address": "27324"
+          "address": "27220"
         },
         {
           "name": "FUN_00246bb8",
           "size": "568",
           "metadata": {},
-          "address": "27452"
+          "address": "27348"
         },
         {
           "name": "FUN_00246df0",
           "size": "240",
           "metadata": {},
-          "address": "28020"
+          "address": "27916"
         },
         {
           "name": "FUN_00246ee0",
           "size": "440",
           "metadata": {},
-          "address": "28260"
+          "address": "28156"
         },
         {
           "name": "FUN_002470f0",
           "size": "68",
           "metadata": {},
-          "address": "28700"
+          "address": "28596"
         },
         {
           "name": "FUN_00247134",
           "size": "696",
           "metadata": {},
-          "address": "28768"
+          "address": "28664"
         },
         {
           "name": "FUN_002473ec",
           "size": "60",
           "metadata": {},
-          "address": "29464"
+          "address": "29360"
         },
         {
           "name": "FUN_00247430",
           "size": "308",
           "metadata": {},
-          "address": "29532"
+          "address": "29428"
         },
         {
           "name": "FUN_00247564",
           "size": "184",
           "metadata": {},
-          "address": "29840"
+          "address": "29736"
         },
         {
           "name": "FUN_0024761c",
           "size": "8",
           "metadata": {},
-          "address": "30024"
+          "address": "29920"
         },
         {
           "name": "FUN_00247624",
           "size": "8",
           "metadata": {},
-          "address": "30032"
+          "address": "29928"
         },
         {
           "name": "FUN_0024762c",
           "size": "112",
           "metadata": {},
-          "address": "30040"
+          "address": "29936"
         },
         {
           "name": "FUN_0024769c",
           "size": "124",
           "metadata": {},
-          "address": "30152"
+          "address": "30048"
         },
         {
           "name": "FUN_00247718",
           "size": "164",
           "metadata": {},
-          "address": "30276"
+          "address": "30172"
         },
         {
           "name": "FUN_002477bc",
           "size": "108",
           "metadata": {},
-          "address": "30440"
+          "address": "30336"
         },
         {
           "name": "FUN_00247828",
           "size": "224",
           "metadata": {},
-          "address": "30548"
+          "address": "30444"
         },
         {
           "name": "FUN_00247908",
           "size": "60",
           "metadata": {},
-          "address": "30772"
+          "address": "30668"
         },
         {
           "name": "FUN_00247944",
           "size": "68",
           "metadata": {},
-          "address": "30832"
+          "address": "30728"
         },
         {
           "name": "FUN_00247988",
           "size": "600",
           "metadata": {},
-          "address": "30900"
+          "address": "30796"
         },
         {
           "name": "FUN_00247be0",
           "size": "68",
           "metadata": {},
-          "address": "31500"
+          "address": "31396"
         },
         {
           "name": "FUN_00247c24",
           "size": "84",
           "metadata": {},
-          "address": "31568"
+          "address": "31464"
         },
         {
           "name": "FUN_00247c78",
           "size": "4",
           "metadata": {},
-          "address": "31652"
+          "address": "31548"
         },
         {
           "name": "FUN_00247c7c",
           "size": "24",
           "metadata": {},
-          "address": "31656"
+          "address": "31552"
         },
         {
           "name": "FUN_00247c94",
           "size": "420",
           "metadata": {},
-          "address": "31680"
+          "address": "31576"
         },
         {
           "name": "FUN_00247f00",
           "size": "304",
           "metadata": {},
-          "address": "32100"
+          "address": "31996"
         },
         {
           "name": "FUN_00248030",
           "size": "332",
           "metadata": {},
-          "address": "32404"
+          "address": "32300"
         },
         {
           "name": "FUN_0024817c",
           "size": "500",
           "metadata": {},
-          "address": "32736"
+          "address": "32632"
         },
         {
           "name": "FUN_00248370",
           "size": "36",
           "metadata": {},
-          "address": "33236"
+          "address": "33132"
         },
         {
           "name": "FUN_00248398",
           "size": "408",
           "metadata": {},
-          "address": "33272"
+          "address": "33168"
         },
         {
           "name": "FUN_00248530",
           "size": "468",
           "metadata": {},
-          "address": "33680"
+          "address": "33576"
         },
         {
           "name": "FUN_00248704",
           "size": "388",
           "metadata": {},
-          "address": "34148"
+          "address": "34044"
         },
         {
           "name": "FUN_0024889c",
           "size": "160",
           "metadata": {},
-          "address": "34556"
+          "address": "34452"
         },
         {
           "name": "FUN_00248944",
           "size": "280",
           "metadata": {},
-          "address": "34724"
+          "address": "34620"
         },
         {
           "name": "FUN_00248a68",
           "size": "156",
           "metadata": {},
-          "address": "35016"
+          "address": "34912"
         },
         {
           "name": "FUN_00248b3c",
           "size": "412",
           "metadata": {},
-          "address": "35180"
+          "address": "35076"
         },
         {
           "name": "FUN_00248cd8",
           "size": "584",
           "metadata": {},
-          "address": "35592"
+          "address": "35488"
         },
         {
           "name": "FUN_00248f20",
           "size": "2668",
           "metadata": {},
-          "address": "36176"
+          "address": "36072"
         },
         {
           "name": "FUN_0024998c",
           "size": "76",
           "metadata": {},
-          "address": "38844"
+          "address": "38740"
         },
         {
           "name": "FUN_002499d8",
           "size": "72",
           "metadata": {},
-          "address": "38920"
+          "address": "38816"
         },
         {
           "name": "FUN_00249a24",
           "size": "404",
           "metadata": {},
-          "address": "38996"
+          "address": "38892"
         },
         {
           "name": "FUN_00249bb8",
           "size": "8",
           "metadata": {},
-          "address": "39400"
+          "address": "39296"
         },
         {
           "name": "FUN_00249bc0",
           "size": "1352",
           "metadata": {},
-          "address": "39408"
+          "address": "39304"
         },
         {
           "name": "FUN_0024a114",
           "size": "416",
           "metadata": {},
-          "address": "40772"
+          "address": "40668"
         },
         {
           "name": "FUN_0024a2b8",
           "size": "192",
           "metadata": {},
-          "address": "41192"
+          "address": "41088"
         },
         {
           "name": "FUN_0024a378",
           "size": "188",
           "metadata": {},
-          "address": "41384"
+          "address": "41280"
         },
         {
           "name": "FUN_0024a434",
           "size": "920",
           "metadata": {},
-          "address": "41572"
+          "address": "41468"
         },
         {
           "name": "FUN_0024a7cc",
           "size": "596",
           "metadata": {},
-          "address": "42492"
+          "address": "42388"
         },
         {
           "name": "FUN_0024aaa0",
           "size": "40",
           "metadata": {},
-          "address": "43216"
+          "address": "43112"
         },
         {
           "name": "FUN_0024aacc",
           "size": "936",
           "metadata": {},
-          "address": "43260"
+          "address": "43156"
         },
         {
           "name": "FUN_0024ae74",
           "size": "356",
           "metadata": {},
-          "address": "44196"
+          "address": "44092"
         },
         {
           "name": "FUN_0024afd8",
           "size": "600",
           "metadata": {},
-          "address": "44552"
+          "address": "44448"
         },
         {
           "name": "FUN_0024b240",
           "size": "1800",
           "metadata": {},
-          "address": "45152"
+          "address": "45048"
         },
         {
           "name": "FUN_0024b948",
           "size": "1556",
           "metadata": {},
-          "address": "46952"
+          "address": "46848"
         },
         {
           "name": "FUN_0024bf5c",
           "size": "780",
           "metadata": {},
-          "address": "48508"
+          "address": "48404"
         },
         {
           "name": "FUN_0024c268",
           "size": "256",
           "metadata": {},
-          "address": "49288"
+          "address": "49184"
         },
         {
           "name": "FUN_0024c368",
           "size": "112",
           "metadata": {},
-          "address": "49544"
+          "address": "49440"
         },
         {
           "name": "FUN_0024c3d8",
           "size": "340",
           "metadata": {},
-          "address": "49656"
+          "address": "49552"
         },
         {
           "name": "FUN_0024c52c",
           "size": "392",
           "metadata": {},
-          "address": "49996"
+          "address": "49892"
         },
         {
           "name": "FUN_0024c6b4",
           "size": "596",
           "metadata": {},
-          "address": "50388"
+          "address": "50284"
         },
         {
           "name": "FUN_0024c908",
           "size": "24",
           "metadata": {},
-          "address": "50984"
+          "address": "50880"
         },
         {
           "name": "FUN_0024c920",
           "size": "84",
           "metadata": {},
-          "address": "51008"
+          "address": "50904"
         },
         {
           "name": "FUN_0024c974",
           "size": "436",
           "metadata": {},
-          "address": "51092"
+          "address": "50988"
         },
         {
           "name": "FUN_0024cb28",
           "size": "152",
           "metadata": {},
-          "address": "51528"
+          "address": "51424"
         },
         {
           "name": "FUN_0024cbc0",
           "size": "1320",
           "metadata": {},
-          "address": "51680"
+          "address": "51576"
         },
         {
           "name": "FUN_0024d0e8",
           "size": "348",
           "metadata": {},
-          "address": "53000"
+          "address": "52896"
         },
         {
           "name": "FUN_0024d244",
           "size": "1144",
           "metadata": {},
-          "address": "53348"
+          "address": "53244"
         },
         {
           "name": "FUN_0024d6bc",
           "size": "88",
           "metadata": {},
-          "address": "54492"
+          "address": "54388"
         },
         {
           "name": "FUN_0024d718",
           "size": "1352",
           "metadata": {},
-          "address": "54584"
+          "address": "54480"
         },
         {
           "name": "FUN_0024dc60",
           "size": "480",
           "metadata": {},
-          "address": "55936"
+          "address": "55832"
         },
         {
           "name": "FUN_0024de40",
           "size": "424",
           "metadata": {},
-          "address": "56416"
+          "address": "56312"
         },
         {
           "name": "FUN_0024dfe8",
           "size": "628",
           "metadata": {},
-          "address": "56840"
+          "address": "56736"
         },
         {
           "name": "FUN_0024e25c",
           "size": "492",
           "metadata": {},
-          "address": "57468"
+          "address": "57364"
         },
         {
           "name": "FUN_0024e448",
           "size": "472",
           "metadata": {},
-          "address": "57960"
+          "address": "57856"
         },
         {
           "name": "FUN_0024e620",
           "size": "328",
           "metadata": {},
-          "address": "58432"
+          "address": "58328"
         },
         {
           "name": "FUN_0024e768",
           "size": "384",
           "metadata": {},
-          "address": "58760"
+          "address": "58656"
         },
         {
           "name": "FUN_0024e8e8",
           "size": "1648",
           "metadata": {},
-          "address": "59144"
+          "address": "59040"
         },
         {
           "name": "FUN_0024ef58",
           "size": "476",
           "metadata": {},
-          "address": "60792"
+          "address": "60688"
         },
         {
           "name": "FUN_0024f134",
           "size": "492",
           "metadata": {},
-          "address": "61268"
+          "address": "61164"
         },
         {
           "name": "FUN_0024f320",
           "size": "380",
           "metadata": {},
-          "address": "61760"
+          "address": "61656"
         },
         {
           "name": "FUN_0024f53c",
           "size": "120",
           "metadata": {},
-          "address": "62140"
+          "address": "62036"
         },
         {
           "name": "FUN_0024f5b8",
           "size": "56",
           "metadata": {},
-          "address": "62264"
+          "address": "62160"
         },
         {
           "name": "FUN_0024f5f0",
           "size": "120",
           "metadata": {},
-          "address": "62320"
+          "address": "62216"
         },
         {
           "name": "FUN_0024f668",
           "size": "4",
           "metadata": {},
-          "address": "62440"
+          "address": "62336"
         },
         {
           "name": "FUN_0024f66c",
           "size": "140",
           "metadata": {},
-          "address": "62444"
+          "address": "62340"
         },
         {
           "name": "FUN_0024f6fc",
           "size": "1372",
           "metadata": {},
-          "address": "62588"
+          "address": "62484"
         },
         {
           "name": "FUN_0024fc58",
           "size": "1020",
           "metadata": {},
-          "address": "63960"
+          "address": "63856"
         },
         {
           "name": "Player_GetMask",
           "size": "16",
           "metadata": {},
-          "address": "64980"
+          "address": "64876"
         },
         {
           "name": "func_80973D3C",
           "size": "140",
           "metadata": {},
-          "address": "64996"
+          "address": "64892"
         }
       ],
       "metadata": {
@@ -45829,9 +45909,9 @@
     {
       "name": "asm/text_2b0000",
       "measures": {
-        "total_code": "59828",
+        "total_code": "59672",
         "matched_data_percent": 100.0,
-        "total_functions": 172,
+        "total_functions": 170,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -45850,7 +45930,7 @@
         },
         {
           "name": "i",
-          "size": "60372",
+          "size": "60188",
           "metadata": {}
         }
       ],
@@ -46090,802 +46170,790 @@
           "address": "17352"
         },
         {
-          "name": "FUN_002b4ba8",
-          "size": "88",
-          "metadata": {},
-          "address": "17448"
-        },
-        {
           "name": "FUN_002b4c10",
           "size": "80",
           "metadata": {},
-          "address": "17552"
+          "address": "17448"
         },
         {
           "name": "FUN_002b4d30",
           "size": "260",
           "metadata": {},
-          "address": "17648"
+          "address": "17544"
         },
         {
           "name": "FUN_002b4e34",
           "size": "112",
           "metadata": {},
-          "address": "17908"
+          "address": "17804"
         },
         {
           "name": "FUN_002b4ee0",
           "size": "48",
           "metadata": {},
-          "address": "18024"
+          "address": "17920"
         },
         {
           "name": "FUN_002b4f14",
           "size": "140",
           "metadata": {},
-          "address": "18076"
+          "address": "17972"
         },
         {
           "name": "FUN_002b4fa4",
           "size": "108",
           "metadata": {},
-          "address": "18220"
+          "address": "18116"
         },
         {
           "name": "FUN_002b5014",
           "size": "64",
           "metadata": {},
-          "address": "18332"
+          "address": "18228"
         },
         {
           "name": "FUN_002b5054",
           "size": "80",
           "metadata": {},
-          "address": "18396"
+          "address": "18292"
         },
         {
           "name": "FUN_002b50b4",
           "size": "1432",
           "metadata": {},
-          "address": "18492"
+          "address": "18388"
         },
         {
           "name": "FUN_002b5680",
           "size": "1612",
           "metadata": {},
-          "address": "19976"
+          "address": "19872"
         },
         {
           "name": "FUN_002b5ccc",
           "size": "4804",
           "metadata": {},
-          "address": "21588"
+          "address": "21484"
         },
         {
           "name": "FUN_002b6f90",
           "size": "104",
           "metadata": {},
-          "address": "26392"
+          "address": "26288"
         },
         {
           "name": "FUN_002b6ff8",
           "size": "300",
           "metadata": {},
-          "address": "26496"
+          "address": "26392"
         },
         {
           "name": "FUN_002b7124",
           "size": "272",
           "metadata": {},
-          "address": "26796"
+          "address": "26692"
         },
         {
           "name": "FUN_002b7234",
           "size": "192",
           "metadata": {},
-          "address": "27068"
+          "address": "26964"
         },
         {
           "name": "FUN_002b72f4",
           "size": "60",
           "metadata": {},
-          "address": "27260"
+          "address": "27156"
         },
         {
           "name": "FUN_002b7330",
           "size": "1608",
           "metadata": {},
-          "address": "27320"
+          "address": "27216"
         },
         {
           "name": "FUN_002b7978",
           "size": "184",
           "metadata": {},
-          "address": "28928"
+          "address": "28824"
         },
         {
           "name": "FUN_002b7a40",
           "size": "176",
           "metadata": {},
-          "address": "29128"
+          "address": "29024"
         },
         {
           "name": "FUN_002b7af0",
           "size": "636",
           "metadata": {},
-          "address": "29304"
+          "address": "29200"
         },
         {
           "name": "FUN_002b7d6c",
           "size": "132",
           "metadata": {},
-          "address": "29940"
+          "address": "29836"
         },
         {
           "name": "FUN_002b7df0",
           "size": "140",
           "metadata": {},
-          "address": "30072"
+          "address": "29968"
         },
         {
           "name": "FUN_002b7e7c",
           "size": "120",
           "metadata": {},
-          "address": "30212"
+          "address": "30108"
         },
         {
           "name": "FUN_002b7ef8",
           "size": "120",
           "metadata": {},
-          "address": "30336"
+          "address": "30232"
         },
         {
           "name": "FUN_002b7f70",
           "size": "200",
           "metadata": {},
-          "address": "30456"
+          "address": "30352"
         },
         {
           "name": "FUN_002b8038",
           "size": "388",
           "metadata": {},
-          "address": "30656"
+          "address": "30552"
         },
         {
           "name": "FUN_002b81bc",
           "size": "2192",
           "metadata": {},
-          "address": "31044"
-        },
-        {
-          "name": "FUN_002b8a4c",
-          "size": "68",
-          "metadata": {},
-          "address": "33236"
+          "address": "30940"
         },
         {
           "name": "FUN_002b8a9c",
           "size": "4",
           "metadata": {},
-          "address": "33316"
+          "address": "33132"
         },
         {
           "name": "FUN_002b8aa0",
           "size": "188",
           "metadata": {},
-          "address": "33320"
+          "address": "33136"
         },
         {
           "name": "FUN_002b8b5c",
           "size": "68",
           "metadata": {},
-          "address": "33508"
+          "address": "33324"
         },
         {
           "name": "FUN_002b9a64",
           "size": "52",
           "metadata": {},
-          "address": "33588"
+          "address": "33404"
         },
         {
           "name": "FUN_002b9aa0",
           "size": "64",
           "metadata": {},
-          "address": "33648"
+          "address": "33464"
         },
         {
           "name": "FUN_002b9ae4",
           "size": "156",
           "metadata": {},
-          "address": "33716"
+          "address": "33532"
         },
         {
           "name": "FUN_002b9b94",
           "size": "144",
           "metadata": {},
-          "address": "33892"
+          "address": "33708"
         },
         {
           "name": "FUN_002b9c24",
           "size": "144",
           "metadata": {},
-          "address": "34036"
+          "address": "33852"
         },
         {
           "name": "FUN_002b9cb4",
           "size": "292",
           "metadata": {},
-          "address": "34180"
+          "address": "33996"
         },
         {
           "name": "FUN_002b9dd8",
           "size": "4",
           "metadata": {},
-          "address": "34472"
+          "address": "34288"
         },
         {
           "name": "FUN_002b9e04",
           "size": "128",
           "metadata": {},
-          "address": "34476"
+          "address": "34292"
         },
         {
           "name": "FUN_002b9e88",
           "size": "452",
           "metadata": {},
-          "address": "34608"
+          "address": "34424"
         },
         {
           "name": "FUN_002ba04c",
           "size": "128",
           "metadata": {},
-          "address": "35060"
+          "address": "34876"
         },
         {
           "name": "FUN_002ba0d4",
           "size": "96",
           "metadata": {},
-          "address": "35196"
+          "address": "35012"
         },
         {
           "name": "FUN_002ba168",
           "size": "952",
           "metadata": {},
-          "address": "35292"
+          "address": "35108"
         },
         {
           "name": "FUN_002ba520",
           "size": "444",
           "metadata": {},
-          "address": "36244"
+          "address": "36060"
         },
         {
           "name": "FUN_002ba6dc",
           "size": "352",
           "metadata": {},
-          "address": "36688"
+          "address": "36504"
         },
         {
           "name": "FUN_002ba83c",
           "size": "500",
           "metadata": {},
-          "address": "37040"
+          "address": "36856"
         },
         {
           "name": "FUN_002baa30",
           "size": "684",
           "metadata": {},
-          "address": "37540"
+          "address": "37356"
         },
         {
           "name": "FUN_002bacdc",
           "size": "452",
           "metadata": {},
-          "address": "38224"
+          "address": "38040"
         },
         {
           "name": "FUN_002baea0",
           "size": "176",
           "metadata": {},
-          "address": "38676"
+          "address": "38492"
         },
         {
           "name": "FUN_002baf50",
           "size": "412",
           "metadata": {},
-          "address": "38852"
+          "address": "38668"
         },
         {
           "name": "FUN_002bb0ec",
           "size": "424",
           "metadata": {},
-          "address": "39264"
+          "address": "39080"
         },
         {
           "name": "FUN_002bb294",
           "size": "136",
           "metadata": {},
-          "address": "39688"
+          "address": "39504"
         },
         {
           "name": "FUN_002bb31c",
           "size": "236",
           "metadata": {},
-          "address": "39824"
+          "address": "39640"
         },
         {
           "name": "FUN_002bb40c",
           "size": "368",
           "metadata": {},
-          "address": "40064"
+          "address": "39880"
         },
         {
           "name": "FUN_002bb588",
           "size": "184",
           "metadata": {},
-          "address": "40444"
+          "address": "40260"
         },
         {
           "name": "FUN_002bb654",
           "size": "332",
           "metadata": {},
-          "address": "40648"
+          "address": "40464"
         },
         {
           "name": "FUN_002bb7a0",
           "size": "504",
           "metadata": {},
-          "address": "40980"
+          "address": "40796"
         },
         {
           "name": "FUN_002bb998",
           "size": "80",
           "metadata": {},
-          "address": "41484"
+          "address": "41300"
         },
         {
           "name": "FUN_002bb9ec",
           "size": "40",
           "metadata": {},
-          "address": "41568"
+          "address": "41384"
         },
         {
           "name": "FUN_002bba18",
           "size": "36",
           "metadata": {},
-          "address": "41612"
+          "address": "41428"
         },
         {
           "name": "FUN_002bba3c",
           "size": "68",
           "metadata": {},
-          "address": "41648"
+          "address": "41464"
         },
         {
           "name": "FUN_002bba80",
           "size": "128",
           "metadata": {},
-          "address": "41716"
+          "address": "41532"
         },
         {
           "name": "FUN_002bbb00",
           "size": "460",
           "metadata": {},
-          "address": "41844"
+          "address": "41660"
         },
         {
           "name": "FUN_002bbccc",
           "size": "140",
           "metadata": {},
-          "address": "42304"
+          "address": "42120"
         },
         {
           "name": "FUN_002bbd5c",
           "size": "68",
           "metadata": {},
-          "address": "42448"
+          "address": "42264"
         },
         {
           "name": "FUN_002bbda0",
           "size": "244",
           "metadata": {},
-          "address": "42516"
+          "address": "42332"
         },
         {
           "name": "FUN_002bbe94",
           "size": "132",
           "metadata": {},
-          "address": "42760"
+          "address": "42576"
         },
         {
           "name": "FUN_002bbf18",
           "size": "68",
           "metadata": {},
-          "address": "42892"
+          "address": "42708"
         },
         {
           "name": "FUN_002bbf5c",
           "size": "604",
           "metadata": {},
-          "address": "42960"
+          "address": "42776"
         },
         {
           "name": "FUN_002bc1b8",
           "size": "136",
           "metadata": {},
-          "address": "43564"
+          "address": "43380"
         },
         {
           "name": "FUN_002bc240",
           "size": "556",
           "metadata": {},
-          "address": "43700"
+          "address": "43516"
         },
         {
           "name": "FUN_002bc46c",
           "size": "56",
           "metadata": {},
-          "address": "44256"
+          "address": "44072"
         },
         {
           "name": "FUN_002bc4a4",
           "size": "36",
           "metadata": {},
-          "address": "44312"
+          "address": "44128"
         },
         {
           "name": "FUN_002bc4c8",
           "size": "580",
           "metadata": {},
-          "address": "44348"
+          "address": "44164"
         },
         {
           "name": "FUN_002bc70c",
           "size": "128",
           "metadata": {},
-          "address": "44928"
+          "address": "44744"
         },
         {
           "name": "FUN_002bc78c",
           "size": "524",
           "metadata": {},
-          "address": "45056"
+          "address": "44872"
         },
         {
           "name": "FUN_002bc998",
           "size": "36",
           "metadata": {},
-          "address": "45580"
+          "address": "45396"
         },
         {
           "name": "FUN_002bc9bc",
           "size": "124",
           "metadata": {},
-          "address": "45616"
+          "address": "45432"
         },
         {
           "name": "FUN_002bca38",
           "size": "4",
           "metadata": {},
-          "address": "45740"
+          "address": "45556"
         },
         {
           "name": "FUN_002bca3c",
           "size": "236",
           "metadata": {},
-          "address": "45744"
+          "address": "45560"
         },
         {
           "name": "FUN_002bcb28",
           "size": "124",
           "metadata": {},
-          "address": "45980"
+          "address": "45796"
         },
         {
           "name": "FUN_002bcba4",
           "size": "120",
           "metadata": {},
-          "address": "46104"
+          "address": "45920"
         },
         {
           "name": "FUN_002bcc1c",
           "size": "68",
           "metadata": {},
-          "address": "46224"
+          "address": "46040"
         },
         {
           "name": "FUN_002bcc60",
           "size": "36",
           "metadata": {},
-          "address": "46292"
+          "address": "46108"
         },
         {
           "name": "FUN_002bcc84",
           "size": "36",
           "metadata": {},
-          "address": "46328"
+          "address": "46144"
         },
         {
           "name": "FUN_002bcca8",
           "size": "128",
           "metadata": {},
-          "address": "46364"
+          "address": "46180"
         },
         {
           "name": "FUN_002bcd28",
           "size": "96",
           "metadata": {},
-          "address": "46492"
+          "address": "46308"
         },
         {
           "name": "FUN_002bcd88",
           "size": "132",
           "metadata": {},
-          "address": "46588"
+          "address": "46404"
         },
         {
           "name": "FUN_002bce0c",
           "size": "16",
           "metadata": {},
-          "address": "46720"
+          "address": "46536"
         },
         {
           "name": "FUN_002bce1c",
           "size": "272",
           "metadata": {},
-          "address": "46736"
+          "address": "46552"
         },
         {
           "name": "FUN_002bcf2c",
           "size": "60",
           "metadata": {},
-          "address": "47008"
+          "address": "46824"
         },
         {
           "name": "FUN_002bcf68",
           "size": "140",
           "metadata": {},
-          "address": "47068"
+          "address": "46884"
         },
         {
           "name": "FUN_002bcff4",
           "size": "128",
           "metadata": {},
-          "address": "47208"
+          "address": "47024"
         },
         {
           "name": "FUN_002bd074",
           "size": "56",
           "metadata": {},
-          "address": "47336"
+          "address": "47152"
         },
         {
           "name": "FUN_002bd0ac",
           "size": "156",
           "metadata": {},
-          "address": "47392"
+          "address": "47208"
         },
         {
           "name": "FUN_002bd14c",
           "size": "568",
           "metadata": {},
-          "address": "47552"
+          "address": "47368"
         },
         {
           "name": "FUN_002bd384",
           "size": "60",
           "metadata": {},
-          "address": "48120"
+          "address": "47936"
         },
         {
           "name": "FUN_002bd3c0",
           "size": "148",
           "metadata": {},
-          "address": "48180"
+          "address": "47996"
         },
         {
           "name": "FUN_002bd454",
           "size": "128",
           "metadata": {},
-          "address": "48328"
+          "address": "48144"
         },
         {
           "name": "FUN_002bd4d4",
           "size": "84",
           "metadata": {},
-          "address": "48456"
+          "address": "48272"
         },
         {
           "name": "FUN_002bd528",
           "size": "156",
           "metadata": {},
-          "address": "48540"
+          "address": "48356"
         },
         {
           "name": "FUN_002bd5c8",
           "size": "60",
           "metadata": {},
-          "address": "48700"
+          "address": "48516"
         },
         {
           "name": "FUN_002bd604",
           "size": "68",
           "metadata": {},
-          "address": "48760"
+          "address": "48576"
         },
         {
           "name": "FUN_002bd648",
           "size": "8",
           "metadata": {},
-          "address": "48828"
+          "address": "48644"
         },
         {
           "name": "FUN_002bd650",
           "size": "112",
           "metadata": {},
-          "address": "48836"
+          "address": "48652"
         },
         {
           "name": "FUN_002bd970",
           "size": "408",
           "metadata": {},
-          "address": "48948"
+          "address": "48764"
         },
         {
           "name": "FUN_002bdb08",
           "size": "276",
           "metadata": {},
-          "address": "49356"
+          "address": "49172"
         },
         {
           "name": "FUN_002bdc1c",
           "size": "628",
           "metadata": {},
-          "address": "49632"
+          "address": "49448"
         },
         {
           "name": "FUN_002bde90",
           "size": "124",
           "metadata": {},
-          "address": "50260"
+          "address": "50076"
         },
         {
           "name": "FUN_002bdf0c",
           "size": "76",
           "metadata": {},
-          "address": "50384"
+          "address": "50200"
         },
         {
           "name": "FUN_002bdf58",
           "size": "696",
           "metadata": {},
-          "address": "50460"
+          "address": "50276"
         },
         {
           "name": "FUN_002be210",
           "size": "248",
           "metadata": {},
-          "address": "51156"
+          "address": "50972"
         },
         {
           "name": "FUN_002be308",
           "size": "332",
           "metadata": {},
-          "address": "51404"
+          "address": "51220"
         },
         {
           "name": "FUN_002be454",
           "size": "44",
           "metadata": {},
-          "address": "51736"
+          "address": "51552"
         },
         {
           "name": "FUN_002be480",
           "size": "456",
           "metadata": {},
-          "address": "51780"
+          "address": "51596"
         },
         {
           "name": "FUN_002be648",
           "size": "372",
           "metadata": {},
-          "address": "52236"
+          "address": "52052"
         },
         {
           "name": "FUN_002be7bc",
           "size": "1008",
           "metadata": {},
-          "address": "52608"
+          "address": "52424"
         },
         {
           "name": "FUN_002bebac",
           "size": "160",
           "metadata": {},
-          "address": "53616"
+          "address": "53432"
         },
         {
           "name": "FUN_002bec54",
           "size": "372",
           "metadata": {},
-          "address": "53784"
+          "address": "53600"
         },
         {
           "name": "FUN_002bedc8",
           "size": "64",
           "metadata": {},
-          "address": "54156"
+          "address": "53972"
         },
         {
           "name": "FUN_002bee08",
           "size": "280",
           "metadata": {},
-          "address": "54220"
+          "address": "54036"
         },
         {
           "name": "FUN_002bef20",
           "size": "468",
           "metadata": {},
-          "address": "54500"
+          "address": "54316"
         },
         {
           "name": "FUN_002bf0f4",
           "size": "244",
           "metadata": {},
-          "address": "54968"
+          "address": "54784"
         },
         {
           "name": "FUN_002bf1e8",
           "size": "1316",
           "metadata": {},
-          "address": "55212"
+          "address": "55028"
         },
         {
           "name": "FUN_002bf768",
           "size": "72",
           "metadata": {},
-          "address": "56528"
+          "address": "56344"
         },
         {
           "name": "FUN_002bf7b4",
           "size": "456",
           "metadata": {},
-          "address": "56604"
+          "address": "56420"
         },
         {
           "name": "FUN_002bf97c",
           "size": "220",
           "metadata": {},
-          "address": "57060"
+          "address": "56876"
         },
         {
           "name": "FUN_002bfa58",
           "size": "852",
           "metadata": {},
-          "address": "57280"
+          "address": "57096"
         },
         {
           "name": "FUN_002bfdac",
           "size": "308",
           "metadata": {},
-          "address": "58132"
+          "address": "57948"
         },
         {
           "name": "FUN_002bff00",
           "size": "1088",
           "metadata": {},
-          "address": "58440"
+          "address": "58256"
         },
         {
           "name": "MsgEvent_RunScript",
           "size": "152",
           "metadata": {},
-          "address": "59528"
+          "address": "59344"
         },
         {
           "name": "func_808B0208",
           "size": "688",
           "metadata": {},
-          "address": "59684"
+          "address": "59500"
         }
       ],
       "metadata": {
@@ -65108,9 +65176,9 @@
     {
       "name": "asm/text_3e0000",
       "measures": {
-        "total_code": "64516",
+        "total_code": "64456",
         "matched_data_percent": 100.0,
-        "total_functions": 178,
+        "total_functions": 177,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -65129,7 +65197,7 @@
         },
         {
           "name": "i",
-          "size": "64880",
+          "size": "64820",
           "metadata": {}
         }
       ],
@@ -65855,352 +65923,346 @@
           "address": "45204"
         },
         {
-          "name": "FUN_003eb880",
+          "name": "FUN_003eb8bc",
           "size": "60",
           "metadata": {},
           "address": "45816"
         },
         {
-          "name": "FUN_003eb8bc",
-          "size": "60",
-          "metadata": {},
-          "address": "45876"
-        },
-        {
           "name": "FUN_003eb8f8",
           "size": "236",
           "metadata": {},
-          "address": "45936"
+          "address": "45876"
         },
         {
           "name": "FUN_003ebae4",
           "size": "324",
           "metadata": {},
-          "address": "46172"
+          "address": "46112"
         },
         {
           "name": "FUN_003ebc28",
           "size": "256",
           "metadata": {},
-          "address": "46496"
+          "address": "46436"
         },
         {
           "name": "FUN_003ebd28",
           "size": "376",
           "metadata": {},
-          "address": "46752"
+          "address": "46692"
         },
         {
           "name": "FUN_003ebea0",
           "size": "792",
           "metadata": {},
-          "address": "47128"
+          "address": "47068"
         },
         {
           "name": "FUN_003ec1b8",
           "size": "396",
           "metadata": {},
-          "address": "47920"
+          "address": "47860"
         },
         {
           "name": "FUN_003ec344",
           "size": "1212",
           "metadata": {},
-          "address": "48316"
+          "address": "48256"
         },
         {
           "name": "FUN_003ec830",
           "size": "120",
           "metadata": {},
-          "address": "49528"
+          "address": "49468"
         },
         {
           "name": "FUN_003ec8fc",
           "size": "12",
           "metadata": {},
-          "address": "49652"
+          "address": "49592"
         },
         {
           "name": "FUN_003ec90c",
           "size": "124",
           "metadata": {},
-          "address": "49668"
+          "address": "49608"
         },
         {
           "name": "FUN_003ec990",
           "size": "104",
           "metadata": {},
-          "address": "49800"
+          "address": "49740"
         },
         {
           "name": "FUN_003ec9fc",
           "size": "584",
           "metadata": {},
-          "address": "49908"
+          "address": "49848"
         },
         {
           "name": "FUN_003ecc44",
           "size": "168",
           "metadata": {},
-          "address": "50492"
+          "address": "50432"
         },
         {
           "name": "FUN_003ecd20",
           "size": "128",
           "metadata": {},
-          "address": "50668"
+          "address": "50608"
         },
         {
           "name": "FUN_003ecda4",
           "size": "200",
           "metadata": {},
-          "address": "50800"
+          "address": "50740"
         },
         {
           "name": "FUN_003ece6c",
           "size": "48",
           "metadata": {},
-          "address": "51000"
+          "address": "50940"
         },
         {
           "name": "FUN_003ece9c",
           "size": "200",
           "metadata": {},
-          "address": "51048"
+          "address": "50988"
         },
         {
           "name": "FUN_003ecf64",
           "size": "412",
           "metadata": {},
-          "address": "51248"
+          "address": "51188"
         },
         {
           "name": "FUN_003ed100",
           "size": "204",
           "metadata": {},
-          "address": "51660"
+          "address": "51600"
         },
         {
           "name": "FUN_003ed1cc",
           "size": "8",
           "metadata": {},
-          "address": "51864"
+          "address": "51804"
         },
         {
           "name": "FUN_003ed1d4",
           "size": "260",
           "metadata": {},
-          "address": "51872"
+          "address": "51812"
         },
         {
           "name": "FUN_003ed2d8",
           "size": "196",
           "metadata": {},
-          "address": "52132"
+          "address": "52072"
         },
         {
           "name": "FUN_003ed39c",
           "size": "184",
           "metadata": {},
-          "address": "52328"
+          "address": "52268"
         },
         {
           "name": "FUN_003ed454",
           "size": "16",
           "metadata": {},
-          "address": "52512"
+          "address": "52452"
         },
         {
           "name": "FUN_003ed464",
           "size": "16",
           "metadata": {},
-          "address": "52528"
+          "address": "52468"
         },
         {
           "name": "FUN_003ed474",
           "size": "264",
           "metadata": {},
-          "address": "52544"
+          "address": "52484"
         },
         {
           "name": "FUN_003ed57c",
           "size": "108",
           "metadata": {},
-          "address": "52808"
+          "address": "52748"
         },
         {
           "name": "FUN_003ed5f0",
           "size": "268",
           "metadata": {},
-          "address": "52924"
+          "address": "52864"
         },
         {
           "name": "FUN_003ed6fc",
           "size": "136",
           "metadata": {},
-          "address": "53192"
+          "address": "53132"
         },
         {
           "name": "FUN_003ed784",
           "size": "396",
           "metadata": {},
-          "address": "53328"
+          "address": "53268"
         },
         {
           "name": "FUN_003ed910",
           "size": "144",
           "metadata": {},
-          "address": "53724"
+          "address": "53664"
         },
         {
           "name": "FUN_003ed9a0",
           "size": "168",
           "metadata": {},
-          "address": "53868"
+          "address": "53808"
         },
         {
           "name": "FUN_003eda48",
           "size": "224",
           "metadata": {},
-          "address": "54036"
+          "address": "53976"
         },
         {
           "name": "FUN_003edb28",
           "size": "112",
           "metadata": {},
-          "address": "54260"
+          "address": "54200"
         },
         {
           "name": "FUN_003edb98",
           "size": "164",
           "metadata": {},
-          "address": "54372"
+          "address": "54312"
         },
         {
           "name": "FUN_003edca4",
           "size": "112",
           "metadata": {},
-          "address": "54536"
+          "address": "54476"
         },
         {
           "name": "FUN_003edd14",
           "size": "216",
           "metadata": {},
-          "address": "54648"
+          "address": "54588"
         },
         {
           "name": "FUN_003ede98",
           "size": "152",
           "metadata": {},
-          "address": "54864"
+          "address": "54804"
         },
         {
           "name": "FUN_003edf30",
           "size": "596",
           "metadata": {},
-          "address": "55016"
+          "address": "54956"
         },
         {
           "name": "FUN_003ee184",
           "size": "116",
           "metadata": {},
-          "address": "55612"
+          "address": "55552"
         },
         {
           "name": "FUN_003ee204",
           "size": "328",
           "metadata": {},
-          "address": "55740"
+          "address": "55680"
         },
         {
           "name": "FUN_003ee34c",
           "size": "272",
           "metadata": {},
-          "address": "56068"
+          "address": "56008"
         },
         {
           "name": "FUN_003ee464",
           "size": "408",
           "metadata": {},
-          "address": "56348"
+          "address": "56288"
         },
         {
           "name": "FUN_003ee5fc",
           "size": "888",
           "metadata": {},
-          "address": "56756"
+          "address": "56696"
         },
         {
           "name": "FUN_003ee974",
           "size": "872",
           "metadata": {},
-          "address": "57644"
+          "address": "57584"
         },
         {
           "name": "FUN_003eecdc",
           "size": "216",
           "metadata": {},
-          "address": "58516"
+          "address": "58456"
         },
         {
           "name": "FUN_003eedb4",
           "size": "52",
           "metadata": {},
-          "address": "58732"
+          "address": "58672"
         },
         {
           "name": "FUN_003eede8",
           "size": "680",
           "metadata": {},
-          "address": "58784"
+          "address": "58724"
         },
         {
           "name": "FUN_003ef090",
           "size": "60",
           "metadata": {},
-          "address": "59464"
+          "address": "59404"
         },
         {
           "name": "FUN_003ef0cc",
           "size": "736",
           "metadata": {},
-          "address": "59524"
+          "address": "59464"
         },
         {
           "name": "FUN_003ef3ac",
           "size": "2860",
           "metadata": {},
-          "address": "60260"
+          "address": "60200"
         },
         {
           "name": "FUN_003efed8",
           "size": "184",
           "metadata": {},
-          "address": "63120"
+          "address": "63060"
         },
         {
           "name": "FUN_003eff90",
           "size": "152",
           "metadata": {},
-          "address": "63304"
+          "address": "63244"
         },
         {
           "name": "ObjWturn_AwaitInversion",
           "size": "288",
           "metadata": {},
-          "address": "63464"
+          "address": "63404"
         },
         {
           "name": "func_80B15F88",
           "size": "208",
           "metadata": {},
-          "address": "63752"
+          "address": "63692"
         },
         {
           "name": "func_80B98728",
           "size": "900",
           "metadata": {},
-          "address": "63980"
+          "address": "63920"
         }
       ],
       "metadata": {
@@ -90546,9 +90608,9 @@
     {
       "name": "asm/text_540000",
       "measures": {
-        "total_code": "62480",
+        "total_code": "62432",
         "matched_data_percent": 100.0,
-        "total_functions": 154,
+        "total_functions": 153,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -90567,7 +90629,7 @@
         },
         {
           "name": "i",
-          "size": "63128",
+          "size": "63072",
           "metadata": {}
         }
       ],
@@ -90873,628 +90935,622 @@
           "address": "20372"
         },
         {
-          "name": "FUN_00545bec",
-          "size": "48",
-          "metadata": {},
-          "address": "20456"
-        },
-        {
           "name": "FUN_00545c24",
           "size": "20",
           "metadata": {},
-          "address": "20512"
+          "address": "20456"
         },
         {
           "name": "FUN_00545c38",
           "size": "176",
           "metadata": {},
-          "address": "20532"
+          "address": "20476"
         },
         {
           "name": "FUN_00545ce8",
           "size": "652",
           "metadata": {},
-          "address": "20708"
+          "address": "20652"
         },
         {
           "name": "FUN_00545fa0",
           "size": "132",
           "metadata": {},
-          "address": "21404"
+          "address": "21348"
         },
         {
           "name": "FUN_0054603c",
           "size": "184",
           "metadata": {},
-          "address": "21560"
+          "address": "21504"
         },
         {
           "name": "FUN_005460f4",
           "size": "96",
           "metadata": {},
-          "address": "21744"
+          "address": "21688"
         },
         {
           "name": "FUN_0054615c",
           "size": "224",
           "metadata": {},
-          "address": "21848"
+          "address": "21792"
         },
         {
           "name": "FUN_0054623c",
           "size": "372",
           "metadata": {},
-          "address": "22072"
+          "address": "22016"
         },
         {
           "name": "FUN_005463b0",
           "size": "548",
           "metadata": {},
-          "address": "22444"
+          "address": "22388"
         },
         {
           "name": "FUN_00546600",
           "size": "492",
           "metadata": {},
-          "address": "23036"
+          "address": "22980"
         },
         {
           "name": "FUN_005467ec",
           "size": "212",
           "metadata": {},
-          "address": "23528"
+          "address": "23472"
         },
         {
           "name": "FUN_005468c0",
           "size": "152",
           "metadata": {},
-          "address": "23740"
+          "address": "23684"
         },
         {
           "name": "FUN_00546960",
           "size": "232",
           "metadata": {},
-          "address": "23900"
+          "address": "23844"
         },
         {
           "name": "FUN_00546a4c",
           "size": "192",
           "metadata": {},
-          "address": "24136"
+          "address": "24080"
         },
         {
           "name": "FUN_00546b18",
           "size": "696",
           "metadata": {},
-          "address": "24340"
+          "address": "24284"
         },
         {
           "name": "FUN_00546e04",
           "size": "580",
           "metadata": {},
-          "address": "25088"
+          "address": "25032"
         },
         {
           "name": "FUN_0054707c",
           "size": "524",
           "metadata": {},
-          "address": "25720"
+          "address": "25664"
         },
         {
           "name": "FUN_005472c0",
           "size": "252",
           "metadata": {},
-          "address": "26300"
+          "address": "26244"
         },
         {
           "name": "FUN_005473d8",
           "size": "408",
           "metadata": {},
-          "address": "26580"
+          "address": "26524"
         },
         {
           "name": "FUN_00547588",
           "size": "324",
           "metadata": {},
-          "address": "27012"
+          "address": "26956"
         },
         {
           "name": "FUN_005476dc",
           "size": "56",
           "metadata": {},
-          "address": "27352"
+          "address": "27296"
         },
         {
           "name": "FUN_005477a0",
           "size": "308",
           "metadata": {},
-          "address": "27412"
+          "address": "27356"
         },
         {
           "name": "FUN_005478d4",
           "size": "636",
           "metadata": {},
-          "address": "27720"
+          "address": "27664"
         },
         {
           "name": "FUN_00547b78",
           "size": "548",
           "metadata": {},
-          "address": "28356"
+          "address": "28300"
         },
         {
           "name": "FUN_00547d9c",
           "size": "304",
           "metadata": {},
-          "address": "28904"
+          "address": "28848"
         },
         {
           "name": "FUN_00547ecc",
           "size": "140",
           "metadata": {},
-          "address": "29208"
+          "address": "29152"
         },
         {
           "name": "FUN_00547f58",
           "size": "464",
           "metadata": {},
-          "address": "29348"
+          "address": "29292"
         },
         {
           "name": "FUN_00548128",
           "size": "284",
           "metadata": {},
-          "address": "29812"
+          "address": "29756"
         },
         {
           "name": "FUN_00548244",
           "size": "396",
           "metadata": {},
-          "address": "30096"
+          "address": "30040"
         },
         {
           "name": "FUN_005483d0",
           "size": "316",
           "metadata": {},
-          "address": "30492"
+          "address": "30436"
         },
         {
           "name": "FUN_00548524",
           "size": "160",
           "metadata": {},
-          "address": "30832"
+          "address": "30776"
         },
         {
           "name": "FUN_005485cc",
           "size": "88",
           "metadata": {},
-          "address": "31000"
+          "address": "30944"
         },
         {
           "name": "FUN_00548630",
           "size": "140",
           "metadata": {},
-          "address": "31100"
+          "address": "31044"
         },
         {
           "name": "FUN_005486cc",
           "size": "92",
           "metadata": {},
-          "address": "31256"
+          "address": "31200"
         },
         {
           "name": "FUN_00548728",
           "size": "188",
           "metadata": {},
-          "address": "31348"
+          "address": "31292"
         },
         {
           "name": "FUN_005487e4",
           "size": "148",
           "metadata": {},
-          "address": "31536"
+          "address": "31480"
         },
         {
           "name": "FUN_00548878",
           "size": "132",
           "metadata": {},
-          "address": "31684"
+          "address": "31628"
         },
         {
           "name": "FUN_00548908",
           "size": "112",
           "metadata": {},
-          "address": "31828"
+          "address": "31772"
         },
         {
           "name": "FUN_005489f4",
           "size": "108",
           "metadata": {},
-          "address": "31940"
+          "address": "31884"
         },
         {
           "name": "FUN_00548a60",
           "size": "72",
           "metadata": {},
-          "address": "32048"
+          "address": "31992"
         },
         {
           "name": "FUN_00548ab0",
           "size": "84",
           "metadata": {},
-          "address": "32128"
+          "address": "32072"
         },
         {
           "name": "FUN_00548b04",
           "size": "108",
           "metadata": {},
-          "address": "32212"
+          "address": "32156"
         },
         {
           "name": "FUN_00548bec",
           "size": "224",
           "metadata": {},
-          "address": "32320"
+          "address": "32264"
         },
         {
           "name": "FUN_00548ccc",
           "size": "2284",
           "metadata": {},
-          "address": "32544"
+          "address": "32488"
         },
         {
           "name": "FUN_005495b8",
           "size": "24",
           "metadata": {},
-          "address": "34828"
+          "address": "34772"
         },
         {
           "name": "FUN_005495d0",
           "size": "328",
           "metadata": {},
-          "address": "34852"
+          "address": "34796"
         },
         {
           "name": "FUN_00549718",
           "size": "1084",
           "metadata": {},
-          "address": "35180"
+          "address": "35124"
         },
         {
           "name": "FUN_00549b78",
           "size": "564",
           "metadata": {},
-          "address": "36264"
+          "address": "36208"
         },
         {
           "name": "FUN_00549dac",
           "size": "660",
           "metadata": {},
-          "address": "36828"
+          "address": "36772"
         },
         {
           "name": "FUN_0054a054",
           "size": "516",
           "metadata": {},
-          "address": "37508"
+          "address": "37452"
         },
         {
           "name": "FUN_0054a280",
           "size": "316",
           "metadata": {},
-          "address": "38064"
+          "address": "38008"
         },
         {
           "name": "FUN_0054a3bc",
           "size": "1188",
           "metadata": {},
-          "address": "38380"
+          "address": "38324"
         },
         {
           "name": "FUN_0054a860",
           "size": "564",
           "metadata": {},
-          "address": "39568"
+          "address": "39512"
         },
         {
           "name": "FUN_0054aa94",
           "size": "352",
           "metadata": {},
-          "address": "40132"
+          "address": "40076"
         },
         {
           "name": "FUN_0054abf8",
           "size": "916",
           "metadata": {},
-          "address": "40488"
+          "address": "40432"
         },
         {
           "name": "FUN_0054af94",
           "size": "368",
           "metadata": {},
-          "address": "41412"
+          "address": "41356"
         },
         {
           "name": "FUN_0054b104",
           "size": "188",
           "metadata": {},
-          "address": "41780"
+          "address": "41724"
         },
         {
           "name": "FUN_0054b304",
           "size": "328",
           "metadata": {},
-          "address": "41968"
+          "address": "41912"
         },
         {
           "name": "FUN_0054b44c",
           "size": "320",
           "metadata": {},
-          "address": "42296"
+          "address": "42240"
         },
         {
           "name": "FUN_0054b5a0",
           "size": "176",
           "metadata": {},
-          "address": "42636"
+          "address": "42580"
         },
         {
           "name": "FUN_0054b650",
           "size": "576",
           "metadata": {},
-          "address": "42812"
+          "address": "42756"
         },
         {
           "name": "FUN_0054b890",
           "size": "28",
           "metadata": {},
-          "address": "43388"
+          "address": "43332"
         },
         {
           "name": "FUN_0054b8b0",
           "size": "24",
           "metadata": {},
-          "address": "43420"
+          "address": "43364"
         },
         {
           "name": "FUN_0054b8cc",
           "size": "216",
           "metadata": {},
-          "address": "43448"
+          "address": "43392"
         },
         {
           "name": "FUN_0054b9a4",
           "size": "316",
           "metadata": {},
-          "address": "43664"
+          "address": "43608"
         },
         {
           "name": "FUN_0054bae0",
           "size": "460",
           "metadata": {},
-          "address": "43980"
+          "address": "43924"
         },
         {
           "name": "FUN_0054bcac",
           "size": "288",
           "metadata": {},
-          "address": "44440"
+          "address": "44384"
         },
         {
           "name": "FUN_0054bdcc",
           "size": "1068",
           "metadata": {},
-          "address": "44728"
+          "address": "44672"
         },
         {
           "name": "FUN_0054c1f8",
           "size": "268",
           "metadata": {},
-          "address": "45796"
+          "address": "45740"
         },
         {
           "name": "FUN_0054c304",
           "size": "196",
           "metadata": {},
-          "address": "46064"
+          "address": "46008"
         },
         {
           "name": "FUN_0054c3c8",
           "size": "1824",
           "metadata": {},
-          "address": "46260"
+          "address": "46204"
         },
         {
           "name": "FUN_0054cae8",
           "size": "244",
           "metadata": {},
-          "address": "48084"
+          "address": "48028"
         },
         {
           "name": "FUN_0054cbdc",
           "size": "292",
           "metadata": {},
-          "address": "48328"
+          "address": "48272"
         },
         {
           "name": "FUN_0054cd00",
           "size": "4",
           "metadata": {},
-          "address": "48620"
+          "address": "48564"
         },
         {
           "name": "FUN_0054cd04",
           "size": "4",
           "metadata": {},
-          "address": "48624"
+          "address": "48568"
         },
         {
           "name": "FUN_0054cd08",
           "size": "808",
           "metadata": {},
-          "address": "48628"
+          "address": "48572"
         },
         {
           "name": "FUN_0054d030",
           "size": "88",
           "metadata": {},
-          "address": "49436"
+          "address": "49380"
         },
         {
           "name": "FUN_0054d08c",
           "size": "592",
           "metadata": {},
-          "address": "49528"
+          "address": "49472"
         },
         {
           "name": "FUN_0054d2dc",
           "size": "644",
           "metadata": {},
-          "address": "50120"
+          "address": "50064"
         },
         {
           "name": "FUN_0054d560",
           "size": "516",
           "metadata": {},
-          "address": "50764"
+          "address": "50708"
         },
         {
           "name": "FUN_0054d764",
           "size": "760",
           "metadata": {},
-          "address": "51280"
+          "address": "51224"
         },
         {
           "name": "FUN_0054da5c",
           "size": "484",
           "metadata": {},
-          "address": "52040"
+          "address": "51984"
         },
         {
           "name": "FUN_0054dc40",
           "size": "296",
           "metadata": {},
-          "address": "52524"
+          "address": "52468"
         },
         {
           "name": "FUN_0054dd68",
           "size": "344",
           "metadata": {},
-          "address": "52820"
+          "address": "52764"
         },
         {
           "name": "FUN_0054dec0",
           "size": "1320",
           "metadata": {},
-          "address": "53164"
+          "address": "53108"
         },
         {
           "name": "FUN_0054e3e8",
           "size": "368",
           "metadata": {},
-          "address": "54484"
+          "address": "54428"
         },
         {
           "name": "FUN_0054e558",
           "size": "188",
           "metadata": {},
-          "address": "54852"
+          "address": "54796"
         },
         {
           "name": "FUN_0054e614",
           "size": "308",
           "metadata": {},
-          "address": "55040"
+          "address": "54984"
         },
         {
           "name": "FUN_0054e748",
           "size": "264",
           "metadata": {},
-          "address": "55348"
+          "address": "55292"
         },
         {
           "name": "FUN_0054e850",
           "size": "312",
           "metadata": {},
-          "address": "55612"
+          "address": "55556"
         },
         {
           "name": "FUN_0054e988",
           "size": "720",
           "metadata": {},
-          "address": "55924"
+          "address": "55868"
         },
         {
           "name": "FUN_0054ec58",
           "size": "72",
           "metadata": {},
-          "address": "56644"
+          "address": "56588"
         },
         {
           "name": "FUN_0054eca0",
           "size": "992",
           "metadata": {},
-          "address": "56716"
+          "address": "56660"
         },
         {
           "name": "FUN_0054f080",
           "size": "980",
           "metadata": {},
-          "address": "57708"
+          "address": "57652"
         },
         {
           "name": "FUN_0054f454",
           "size": "564",
           "metadata": {},
-          "address": "58688"
+          "address": "58632"
         },
         {
           "name": "FUN_0054f688",
           "size": "232",
           "metadata": {},
-          "address": "59252"
+          "address": "59196"
         },
         {
           "name": "FUN_0054f770",
           "size": "916",
           "metadata": {},
-          "address": "59484"
+          "address": "59428"
         },
         {
           "name": "FUN_0054fb04",
           "size": "168",
           "metadata": {},
-          "address": "60400"
+          "address": "60344"
         },
         {
           "name": "FUN_0054fbb0",
           "size": "1616",
           "metadata": {},
-          "address": "60572"
+          "address": "60516"
         },
         {
           "name": "Inventory_IsMapVisible",
           "size": "128",
           "metadata": {},
-          "address": "62188"
+          "address": "62132"
         },
         {
           "name": "Math_ApproachF",
           "size": "124",
           "metadata": {},
-          "address": "62324"
+          "address": "62268"
         },
         {
           "name": "Snap_ValidatePictograph",
           "size": "604",
           "metadata": {},
-          "address": "62448"
+          "address": "62392"
         },
         {
           "name": "func_80B23894",
           "size": "76",
           "metadata": {},
-          "address": "63052"
+          "address": "62996"
         }
       ],
       "metadata": {
@@ -93946,9 +94002,9 @@
     {
       "name": "asm/text_580000",
       "measures": {
-        "total_code": "64108",
+        "total_code": "64072",
         "matched_data_percent": 100.0,
-        "total_functions": 160,
+        "total_functions": 159,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -93967,7 +94023,7 @@
         },
         {
           "name": "i",
-          "size": "64580",
+          "size": "64544",
           "metadata": {}
         }
       ],
@@ -94117,820 +94173,814 @@
           "address": "9628"
         },
         {
-          "name": "FUN_00582b2c",
-          "size": "36",
-          "metadata": {},
-          "address": "10872"
-        },
-        {
           "name": "FUN_00582bd8",
           "size": "368",
           "metadata": {},
-          "address": "10908"
+          "address": "10872"
         },
         {
           "name": "FUN_00582d48",
           "size": "140",
           "metadata": {},
-          "address": "11276"
+          "address": "11240"
         },
         {
           "name": "FUN_00582dd8",
           "size": "688",
           "metadata": {},
-          "address": "11420"
+          "address": "11384"
         },
         {
           "name": "FUN_00583088",
           "size": "980",
           "metadata": {},
-          "address": "12108"
+          "address": "12072"
         },
         {
           "name": "FUN_0058345c",
           "size": "36",
           "metadata": {},
-          "address": "13088"
+          "address": "13052"
         },
         {
           "name": "FUN_00583480",
           "size": "4",
           "metadata": {},
-          "address": "13124"
+          "address": "13088"
         },
         {
           "name": "FUN_00583484",
           "size": "284",
           "metadata": {},
-          "address": "13128"
+          "address": "13092"
         },
         {
           "name": "FUN_005835a0",
           "size": "312",
           "metadata": {},
-          "address": "13412"
+          "address": "13376"
         },
         {
           "name": "FUN_005836d8",
           "size": "84",
           "metadata": {},
-          "address": "13724"
+          "address": "13688"
         },
         {
           "name": "FUN_00583730",
           "size": "124",
           "metadata": {},
-          "address": "13812"
+          "address": "13776"
         },
         {
           "name": "FUN_005837b4",
           "size": "124",
           "metadata": {},
-          "address": "13944"
+          "address": "13908"
         },
         {
           "name": "FUN_00583838",
           "size": "112",
           "metadata": {},
-          "address": "14076"
+          "address": "14040"
         },
         {
           "name": "FUN_005838b0",
           "size": "1760",
           "metadata": {},
-          "address": "14196"
+          "address": "14160"
         },
         {
           "name": "FUN_00583f90",
           "size": "124",
           "metadata": {},
-          "address": "15956"
+          "address": "15920"
         },
         {
           "name": "FUN_00584010",
           "size": "988",
           "metadata": {},
-          "address": "16084"
+          "address": "16048"
         },
         {
           "name": "FUN_00584448",
           "size": "312",
           "metadata": {},
-          "address": "17072"
+          "address": "17036"
         },
         {
           "name": "FUN_00584580",
           "size": "292",
           "metadata": {},
-          "address": "17384"
+          "address": "17348"
         },
         {
           "name": "FUN_005846a4",
           "size": "440",
           "metadata": {},
-          "address": "17676"
+          "address": "17640"
         },
         {
           "name": "FUN_0058485c",
           "size": "472",
           "metadata": {},
-          "address": "18116"
+          "address": "18080"
         },
         {
           "name": "FUN_00584a50",
           "size": "548",
           "metadata": {},
-          "address": "18616"
+          "address": "18580"
         },
         {
           "name": "FUN_00584d40",
           "size": "984",
           "metadata": {},
-          "address": "19164"
+          "address": "19128"
         },
         {
           "name": "FUN_00585118",
           "size": "796",
           "metadata": {},
-          "address": "20148"
+          "address": "20112"
         },
         {
           "name": "FUN_00585434",
           "size": "516",
           "metadata": {},
-          "address": "20944"
+          "address": "20908"
         },
         {
           "name": "FUN_0058564c",
           "size": "488",
           "metadata": {},
-          "address": "21480"
+          "address": "21444"
         },
         {
           "name": "FUN_00585834",
           "size": "324",
           "metadata": {},
-          "address": "21968"
+          "address": "21932"
         },
         {
           "name": "FUN_00585978",
           "size": "28",
           "metadata": {},
-          "address": "22292"
+          "address": "22256"
         },
         {
           "name": "FUN_00585998",
           "size": "404",
           "metadata": {},
-          "address": "22324"
+          "address": "22288"
         },
         {
           "name": "FUN_00585b3c",
           "size": "1772",
           "metadata": {},
-          "address": "22744"
+          "address": "22708"
         },
         {
           "name": "FUN_00586228",
           "size": "284",
           "metadata": {},
-          "address": "24516"
+          "address": "24480"
         },
         {
           "name": "FUN_0058635c",
           "size": "292",
           "metadata": {},
-          "address": "24824"
+          "address": "24788"
         },
         {
           "name": "FUN_0058648c",
           "size": "1196",
           "metadata": {},
-          "address": "25128"
+          "address": "25092"
         },
         {
           "name": "FUN_00586938",
           "size": "132",
           "metadata": {},
-          "address": "26324"
+          "address": "26288"
         },
         {
           "name": "FUN_005869c8",
           "size": "252",
           "metadata": {},
-          "address": "26468"
+          "address": "26432"
         },
         {
           "name": "FUN_00586acc",
           "size": "308",
           "metadata": {},
-          "address": "26728"
+          "address": "26692"
         },
         {
           "name": "FUN_00586cf0",
           "size": "176",
           "metadata": {},
-          "address": "27036"
+          "address": "27000"
         },
         {
           "name": "FUN_00586dac",
           "size": "716",
           "metadata": {},
-          "address": "27224"
+          "address": "27188"
         },
         {
           "name": "FUN_00587078",
           "size": "572",
           "metadata": {},
-          "address": "27940"
+          "address": "27904"
         },
         {
           "name": "FUN_005872b4",
           "size": "4",
           "metadata": {},
-          "address": "28512"
+          "address": "28476"
         },
         {
           "name": "FUN_005872b8",
           "size": "8",
           "metadata": {},
-          "address": "28516"
+          "address": "28480"
         },
         {
           "name": "FUN_005872c0",
           "size": "848",
           "metadata": {},
-          "address": "28524"
+          "address": "28488"
         },
         {
           "name": "FUN_00587610",
           "size": "776",
           "metadata": {},
-          "address": "29372"
+          "address": "29336"
         },
         {
           "name": "FUN_00587918",
           "size": "36",
           "metadata": {},
-          "address": "30148"
+          "address": "30112"
         },
         {
           "name": "FUN_00587940",
           "size": "612",
           "metadata": {},
-          "address": "30188"
+          "address": "30152"
         },
         {
           "name": "FUN_00587ba4",
           "size": "1116",
           "metadata": {},
-          "address": "30800"
+          "address": "30764"
         },
         {
           "name": "FUN_00588000",
           "size": "1576",
           "metadata": {},
-          "address": "31916"
+          "address": "31880"
         },
         {
           "name": "FUN_0058862c",
           "size": "328",
           "metadata": {},
-          "address": "33496"
+          "address": "33460"
         },
         {
           "name": "FUN_00588774",
           "size": "540",
           "metadata": {},
-          "address": "33824"
+          "address": "33788"
         },
         {
           "name": "FUN_00588990",
           "size": "208",
           "metadata": {},
-          "address": "34364"
+          "address": "34328"
         },
         {
           "name": "FUN_00588a68",
           "size": "1240",
           "metadata": {},
-          "address": "34580"
+          "address": "34544"
         },
         {
           "name": "FUN_00588fc4",
           "size": "4",
           "metadata": {},
-          "address": "35820"
+          "address": "35784"
         },
         {
           "name": "FUN_00588fc8",
           "size": "196",
           "metadata": {},
-          "address": "35824"
+          "address": "35788"
         },
         {
           "name": "FUN_00589098",
           "size": "4",
           "metadata": {},
-          "address": "36032"
+          "address": "35996"
         },
         {
           "name": "FUN_0058909c",
           "size": "8",
           "metadata": {},
-          "address": "36036"
+          "address": "36000"
         },
         {
           "name": "FUN_005890a4",
           "size": "460",
           "metadata": {},
-          "address": "36044"
+          "address": "36008"
         },
         {
           "name": "FUN_00589270",
           "size": "1044",
           "metadata": {},
-          "address": "36504"
+          "address": "36468"
         },
         {
           "name": "FUN_00589684",
           "size": "360",
           "metadata": {},
-          "address": "37548"
+          "address": "37512"
         },
         {
           "name": "FUN_005897ec",
           "size": "4",
           "metadata": {},
-          "address": "37908"
+          "address": "37872"
         },
         {
           "name": "FUN_005897f0",
           "size": "908",
           "metadata": {},
-          "address": "37912"
+          "address": "37876"
         },
         {
           "name": "FUN_00589b7c",
           "size": "128",
           "metadata": {},
-          "address": "38820"
+          "address": "38784"
         },
         {
           "name": "FUN_00589bfc",
           "size": "28",
           "metadata": {},
-          "address": "38948"
+          "address": "38912"
         },
         {
           "name": "FUN_00589c18",
           "size": "280",
           "metadata": {},
-          "address": "38976"
+          "address": "38940"
         },
         {
           "name": "FUN_00589d30",
           "size": "1288",
           "metadata": {},
-          "address": "39256"
+          "address": "39220"
         },
         {
           "name": "FUN_0058a250",
           "size": "44",
           "metadata": {},
-          "address": "40568"
+          "address": "40532"
         },
         {
           "name": "FUN_0058a284",
           "size": "956",
           "metadata": {},
-          "address": "40620"
+          "address": "40584"
         },
         {
           "name": "FUN_0058a640",
           "size": "8",
           "metadata": {},
-          "address": "41576"
+          "address": "41540"
         },
         {
           "name": "FUN_0058a6c0",
           "size": "728",
           "metadata": {},
-          "address": "41584"
+          "address": "41548"
         },
         {
           "name": "FUN_0058a998",
           "size": "452",
           "metadata": {},
-          "address": "42312"
+          "address": "42276"
         },
         {
           "name": "FUN_0058abc0",
           "size": "4",
           "metadata": {},
-          "address": "42764"
+          "address": "42728"
         },
         {
           "name": "FUN_0058abc4",
           "size": "4",
           "metadata": {},
-          "address": "42768"
+          "address": "42732"
         },
         {
           "name": "FUN_0058abc8",
           "size": "4",
           "metadata": {},
-          "address": "42772"
+          "address": "42736"
         },
         {
           "name": "FUN_0058abcc",
           "size": "468",
           "metadata": {},
-          "address": "42776"
+          "address": "42740"
         },
         {
           "name": "FUN_0058adb0",
           "size": "560",
           "metadata": {},
-          "address": "43260"
+          "address": "43224"
         },
         {
           "name": "FUN_0058afe0",
           "size": "16",
           "metadata": {},
-          "address": "43820"
+          "address": "43784"
         },
         {
           "name": "FUN_0058aff8",
           "size": "1156",
           "metadata": {},
-          "address": "43844"
+          "address": "43808"
         },
         {
           "name": "FUN_0058b574",
           "size": "500",
           "metadata": {},
-          "address": "45000"
+          "address": "44964"
         },
         {
           "name": "FUN_0058b768",
           "size": "176",
           "metadata": {},
-          "address": "45500"
+          "address": "45464"
         },
         {
           "name": "FUN_0058b820",
           "size": "168",
           "metadata": {},
-          "address": "45684"
+          "address": "45648"
         },
         {
           "name": "FUN_0058b8c8",
           "size": "4",
           "metadata": {},
-          "address": "45852"
+          "address": "45816"
         },
         {
           "name": "FUN_0058b8cc",
           "size": "152",
           "metadata": {},
-          "address": "45856"
+          "address": "45820"
         },
         {
           "name": "FUN_0058b968",
           "size": "4",
           "metadata": {},
-          "address": "46012"
+          "address": "45976"
         },
         {
           "name": "FUN_0058b96c",
           "size": "120",
           "metadata": {},
-          "address": "46016"
+          "address": "45980"
         },
         {
           "name": "FUN_0058b9f0",
           "size": "28",
           "metadata": {},
-          "address": "46148"
+          "address": "46112"
         },
         {
           "name": "FUN_0058ba10",
           "size": "732",
           "metadata": {},
-          "address": "46180"
+          "address": "46144"
         },
         {
           "name": "FUN_0058bcec",
           "size": "212",
           "metadata": {},
-          "address": "46912"
+          "address": "46876"
         },
         {
           "name": "FUN_0058bdd0",
           "size": "212",
           "metadata": {},
-          "address": "47140"
+          "address": "47104"
         },
         {
           "name": "FUN_0058bea4",
           "size": "224",
           "metadata": {},
-          "address": "47352"
+          "address": "47316"
         },
         {
           "name": "FUN_0058c044",
           "size": "4",
           "metadata": {},
-          "address": "47576"
+          "address": "47540"
         },
         {
           "name": "FUN_0058c048",
           "size": "56",
           "metadata": {},
-          "address": "47580"
+          "address": "47544"
         },
         {
           "name": "FUN_0058c080",
           "size": "192",
           "metadata": {},
-          "address": "47636"
+          "address": "47600"
         },
         {
           "name": "FUN_0058c150",
           "size": "84",
           "metadata": {},
-          "address": "47844"
+          "address": "47808"
         },
         {
           "name": "FUN_0058c1a4",
           "size": "176",
           "metadata": {},
-          "address": "47928"
+          "address": "47892"
         },
         {
           "name": "FUN_0058c25c",
           "size": "4",
           "metadata": {},
-          "address": "48112"
+          "address": "48076"
         },
         {
           "name": "FUN_0058c260",
           "size": "64",
           "metadata": {},
-          "address": "48116"
+          "address": "48080"
         },
         {
           "name": "FUN_0058c2a0",
           "size": "84",
           "metadata": {},
-          "address": "48180"
+          "address": "48144"
         },
         {
           "name": "FUN_0058c2f8",
           "size": "4",
           "metadata": {},
-          "address": "48268"
+          "address": "48232"
         },
         {
           "name": "FUN_0058c2fc",
           "size": "424",
           "metadata": {},
-          "address": "48272"
+          "address": "48236"
         },
         {
           "name": "FUN_0058c4a4",
           "size": "412",
           "metadata": {},
-          "address": "48696"
+          "address": "48660"
         },
         {
           "name": "FUN_0058c640",
           "size": "372",
           "metadata": {},
-          "address": "49108"
+          "address": "49072"
         },
         {
           "name": "FUN_0058c7b4",
           "size": "340",
           "metadata": {},
-          "address": "49480"
+          "address": "49444"
         },
         {
           "name": "FUN_0058c908",
           "size": "4",
           "metadata": {},
-          "address": "49820"
+          "address": "49784"
         },
         {
           "name": "FUN_0058c90c",
           "size": "836",
           "metadata": {},
-          "address": "49824"
+          "address": "49788"
         },
         {
           "name": "FUN_0058cc50",
           "size": "140",
           "metadata": {},
-          "address": "50660"
+          "address": "50624"
         },
         {
           "name": "FUN_0058ccec",
           "size": "304",
           "metadata": {},
-          "address": "50816"
+          "address": "50780"
         },
         {
           "name": "FUN_0058ce1c",
           "size": "4",
           "metadata": {},
-          "address": "51120"
+          "address": "51084"
         },
         {
           "name": "FUN_0058ce20",
           "size": "460",
           "metadata": {},
-          "address": "51124"
+          "address": "51088"
         },
         {
           "name": "FUN_0058cfec",
           "size": "212",
           "metadata": {},
-          "address": "51584"
+          "address": "51548"
         },
         {
           "name": "FUN_0058d0cc",
           "size": "448",
           "metadata": {},
-          "address": "51808"
+          "address": "51772"
         },
         {
           "name": "FUN_0058d28c",
           "size": "1192",
           "metadata": {},
-          "address": "52256"
+          "address": "52220"
         },
         {
           "name": "FUN_0058d734",
           "size": "756",
           "metadata": {},
-          "address": "53448"
+          "address": "53412"
         },
         {
           "name": "FUN_0058da28",
           "size": "4",
           "metadata": {},
-          "address": "54204"
+          "address": "54168"
         },
         {
           "name": "FUN_0058da44",
           "size": "72",
           "metadata": {},
-          "address": "54208"
+          "address": "54172"
         },
         {
           "name": "FUN_0058da9c",
           "size": "92",
           "metadata": {},
-          "address": "54296"
+          "address": "54260"
         },
         {
           "name": "FUN_0058db24",
           "size": "4",
           "metadata": {},
-          "address": "54388"
+          "address": "54352"
         },
         {
           "name": "FUN_0058db28",
           "size": "556",
           "metadata": {},
-          "address": "54392"
+          "address": "54356"
         },
         {
           "name": "FUN_0058dd54",
           "size": "316",
           "metadata": {},
-          "address": "54948"
+          "address": "54912"
         },
         {
           "name": "FUN_0058de90",
           "size": "104",
           "metadata": {},
-          "address": "55264"
+          "address": "55228"
         },
         {
           "name": "FUN_0058defc",
           "size": "212",
           "metadata": {},
-          "address": "55372"
+          "address": "55336"
         },
         {
           "name": "FUN_0058dfd0",
           "size": "516",
           "metadata": {},
-          "address": "55584"
+          "address": "55548"
         },
         {
           "name": "FUN_0058e1d4",
           "size": "968",
           "metadata": {},
-          "address": "56100"
+          "address": "56064"
         },
         {
           "name": "FUN_0058e59c",
           "size": "724",
           "metadata": {},
-          "address": "57068"
+          "address": "57032"
         },
         {
           "name": "FUN_0058e870",
           "size": "484",
           "metadata": {},
-          "address": "57792"
+          "address": "57756"
         },
         {
           "name": "FUN_0058ea60",
           "size": "156",
           "metadata": {},
-          "address": "58288"
+          "address": "58252"
         },
         {
           "name": "FUN_0058eafc",
           "size": "460",
           "metadata": {},
-          "address": "58444"
+          "address": "58408"
         },
         {
           "name": "FUN_0058ecc8",
           "size": "1168",
           "metadata": {},
-          "address": "58904"
+          "address": "58868"
         },
         {
           "name": "FUN_0058f158",
           "size": "524",
           "metadata": {},
-          "address": "60072"
+          "address": "60036"
         },
         {
           "name": "FUN_0058f364",
           "size": "652",
           "metadata": {},
-          "address": "60596"
+          "address": "60560"
         },
         {
           "name": "FUN_0058f5f0",
           "size": "608",
           "metadata": {},
-          "address": "61248"
+          "address": "61212"
         },
         {
           "name": "FUN_0058f850",
           "size": "576",
           "metadata": {},
-          "address": "61856"
+          "address": "61820"
         },
         {
           "name": "FUN_0058fa90",
           "size": "1496",
           "metadata": {},
-          "address": "62432"
+          "address": "62396"
         },
         {
           "name": "func_8096EFD0",
           "size": "92",
           "metadata": {},
-          "address": "63928"
+          "address": "63892"
         },
         {
           "name": "func_80B7F0D0",
           "size": "136",
           "metadata": {},
-          "address": "64028"
+          "address": "63992"
         },
         {
           "name": "func_80B81A80",
           "size": "220",
           "metadata": {},
-          "address": "64164"
+          "address": "64128"
         },
         {
           "name": "func_80BDE090",
           "size": "120",
           "metadata": {},
-          "address": "64404"
+          "address": "64368"
         },
         {
           "name": "func_80C07220",
           "size": "8",
           "metadata": {},
-          "address": "64524"
+          "address": "64488"
         },
         {
           "name": "func_80C25654",
           "size": "44",
           "metadata": {},
-          "address": "64532"
+          "address": "64496"
         }
       ],
       "metadata": {
@@ -116571,16 +116621,16 @@
       "id": "game",
       "name": "Game",
       "measures": {
-        "fuzzy_match_percent": 0.9277131,
+        "fuzzy_match_percent": 0.93512934,
         "total_code": "5285686",
-        "matched_code": "49036",
-        "matched_code_percent": 0.92771304,
+        "matched_code": "49428",
+        "matched_code_percent": 0.93512934,
         "matched_data_percent": 100.0,
         "total_functions": 17224,
-        "matched_functions": 565,
-        "matched_functions_percent": 3.2803066,
+        "matched_functions": 571,
+        "matched_functions_percent": 3.3151417,
         "complete_data_percent": 100.0,
-        "total_units": 243
+        "total_units": 244
       }
     },
     {
