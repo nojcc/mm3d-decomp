@@ -149,14 +149,24 @@ integer-typed fields, `memcpy` or other workarounds stand in for them.
 would not hold the struct, the game copies a `Cylinderf` or `Spheref` with VLDM/VSTM. b82 copies it with
 LDM/STM and saves registers to do so. The game's `Collider_SetCylinder` (`0x2D8FF4`),
 `Collider_SetCylinderType1` and `Collider_SetSphere` are near misses for this reason alone. Where enough
-core registers are free, as in `Collider_InitAndSetSphere`, both use LDM/STM. `--sites` does not count
-these.
+core registers are free, as for the Spheref in `Collider_InitAndSetSphere`, both use LDM/STM (that function
+still copies its default tables with VLDM/VSTM).
 
 **Integers held in VFP registers.** The game's compiler also keeps an integer or pointer in a VFP
 register across calls. The effect spawners load their last stack argument (`life`, or Hahen's display
 list) into s16 with VLDR, save d8, and store it after the calls with VSTR. b82 keeps the value in a core
 register, or spills it when none is free. Near misses for this reason: `EffectSsDeadDb_Spawn`,
-`EffectSsDeadDd_Spawn`, and mm's `func_800B31BC` (`0x34FE9C`). `--sites` does not count these either.
+`EffectSsDeadDd_Spawn`, and mm's `func_800B31BC` (`0x34FE9C`). The `BgCheck_AnyLineTest` copies pass
+`outPoly` on from their stack arguments through s1 the same way, with no call between.
+
+**Finding them.** `tools/float_copies.py` detects all three patterns: `core-copy` (a float field through
+a core register), `struct-vfp` (a VLDMIA of two or more single registers stored by a VSTMIA of the same
+registers within six instructions) and `int-vfp` (a VLDR from the caller's stack, past the frame the
+prologue built, whose register is only stored afterwards: under the hard-float calling convention a float
+argument arrives in s0-s15, so a stack argument is an integer or a pointer). None of the three occurs in
+any placed function. `tools/candidates.py rank` marks a candidate with any of them blocked by the
+compiler and names the patterns in its `blocked` column; `float_copy.py --sites` counts the functions
+with each.
 
 ```bash
 python3 tools/probes/float_copy.py --combos     # the game, the build's flags, the option sweep

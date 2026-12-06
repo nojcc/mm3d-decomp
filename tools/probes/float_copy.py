@@ -264,6 +264,16 @@ def sites():
         % (len(both), len(placed_stems))
     )
     print("    " + " ".join(both))
+    blocked = float_copies.blocked_functions(img, fs)
+    for p in float_copies.PATTERNS:
+        print(
+            "  %-10s functions: %d unmatched, %d placed"
+            % (
+                p,
+                sum(1 for a in blocked if p in blocked[a] and a not in placed),
+                sum(1 for a in blocked if p in blocked[a] and a in placed),
+            )
+        )
     return 0
 
 

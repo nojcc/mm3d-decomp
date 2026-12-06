@@ -1,8 +1,13 @@
-"""float_copies.py: find where the game copies a float through a core register, which armcc 5.04 b82 never does.
+"""float_copies.py: find the three register-class choices the game's compiler makes and armcc 5.04 b82 never does.
 
-docs/compiler.md ("Pure float copies"): where the game only moves an f32, it copies it with LDR/STR through a core
-register; 5.04 b82 copies with VLDR/VSTR under every option, so a function with such a copy cannot match. Used by
-tools/probes/float_copy.py --sites and tools/candidates.py rank (which ranks those functions below the rest).
+docs/compiler.md ("Pure float copies"). A function with any of them cannot match with b82, so tools/candidates.py
+rank marks it blocked by the compiler and ranks it below the rest; tools/probes/float_copy.py --sites counts them.
+
+  core-copy    an f32 field copied with LDR/STR through a core register (b82 copies it with VLDR/VSTR)
+  struct-vfp   a float struct copied with VLDMIA/VSTMIA (b82 copies it with LDM/STM, saving registers to do so)
+  int-vfp      an integer stack argument loaded into a VFP register and only stored from there (b82 keeps it in a
+               core register or spills it). Under the build's hard-float calling convention a float argument
+               arrives in s0-s15, so an argument read from the caller's stack is an integer or a pointer.
 
 A **core-register float copy** is an LDR from [Rn, #imm] whose register is then stored (STR) within the next nine
 instructions with no branch between, where the same function also reads [Rn, #imm] with VLDR, so the field is a
@@ -81,6 +86,102 @@ def scan(img, addr, code_size):
                 if (v >> 25) & 7 == 5:
                     break
     return core, vfp
+
+
+def _vldmstm(w):
+    """('l' or 's', Rn, first S register, count) for a VLDMIA/VSTMIA of single registers without writeback, else
+    None."""
+    if (w >> 25) & 7 == 6 and (w >> 8) & 0xF == 0xA and not (w >> 24) & 1 and (w >> 23) & 1 and not (w >> 21) & 1:
+        n = w & 0xFF
+        if n >= 2:
+            return ("l" if (w >> 20) & 1 else "s"), (w >> 16) & 15, _sreg(w, 12), n
+    return None
+
+
+def _vfp_data(w):
+    """A VFP data-processing or register-transfer instruction (not a load or store)."""
+    return (w >> 24) & 0xF == 0xE and (w >> 9) & 7 == 5
+
+
+def struct_copies(ws):
+    """VLDMIA of two or more single registers whose registers are stored by a VLDMIA's partner VSTMIA within six
+    instructions, with no VFP data-processing instruction between."""
+    n = 0
+    for i, w in enumerate(ws):
+        x = _vldmstm(w)
+        if not x or x[0] != "l":
+            continue
+        for v in ws[i + 1 : i + 7]:
+            y = _vldmstm(v)
+            if y and y[0] == "s" and y[2:] == x[2:]:
+                n += 1
+                break
+            if _vfp_data(v) or (v >> 25) & 7 == 5:
+                break
+    return n
+
+
+def _frame_step(w):
+    """The bytes an instruction of the prologue moves sp down by, or None if it does not."""
+    if w & 0x0FFF0000 == 0x092D0000:  # STMDB sp!, {...} (PUSH)
+        return 4 * bin(w & 0xFFFF).count("1")
+    if w & 0x0FBF0F00 == 0x0D2D0B00:  # VPUSH {d...}
+        return 4 * (w & 0xFF)
+    if w & 0x0FBF0F00 == 0x0D2D0A00:  # VPUSH {s...}
+        return 4 * (w & 0xFF)
+    if w & 0x0FFFF000 == 0x024DD000:  # SUB sp, sp, #imm
+        rot, imm = (w >> 8) & 15, w & 0xFF
+        return ((imm >> (2 * rot)) | (imm << (32 - 2 * rot))) & 0xFFFFFFFF
+    if w & 0x0FFF0FFF == 0x052D0004:  # STR rX, [sp, #-4]! (a one-register PUSH)
+        return 4
+    return None
+
+
+def int_vfp_copies(ws):
+    """VLDRs of a single register from the caller's stack (an offset past the frame the prologue built), whose
+    register is only ever stored afterwards in the function."""
+    frame, n = 0, 0
+    for i, w in enumerate(ws):
+        step = _frame_step(w)
+        if step is not None:
+            frame += step
+            continue
+        x = _vldst(w)
+        if not x or x[0] != "l" or (w >> 16) & 15 != 13 or not (w >> 23) & 1:
+            continue
+        if (w & 0xFF) * 4 < frame:
+            continue
+        reg, stored = x[1], False
+        for v in ws[i + 1 :]:
+            y = _vldst(v)
+            if y and y[0] == "s" and y[1] == reg:
+                stored = True
+                continue
+            if reg in _vreads(v) or (y and y[1] == reg) or reg in _vwrites(v):
+                stored = stored and reg not in _vreads(v)
+                break
+        n += stored
+    return n
+
+
+PATTERNS = ("core-copy", "struct-vfp", "int-vfp")
+
+
+def patterns(img, addr, code_size):
+    """{pattern: sites} for the ARM function at addr with code_size bytes of code, patterns with no site left out."""
+    ws = struct.unpack_from("<%dI" % (code_size // 4), img, addr - BASE)
+    out = {"core-copy": scan(img, addr, code_size)[0], "struct-vfp": struct_copies(ws), "int-vfp": int_vfp_copies(ws)}
+    return {k: v for k, v in out.items() if v}
+
+
+def blocked_functions(img, functions):
+    """{address: {pattern: sites}} for every (address, code size) given that has at least one pattern."""
+    out = {}
+    for a, c in functions:
+        p = patterns(img, a, c)
+        if p:
+            out[a] = p
+    return out
 
 
 def core_copy_functions(img, functions):
