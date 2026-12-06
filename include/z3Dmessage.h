@@ -105,4 +105,27 @@ typedef struct MessagePrinter {
 
 extern void* gMessageObject; // 0x006B372C
 
+// The face reaction tables Text_GetFaceReaction reads; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
+// include/z64message.h.
+typedef enum FaceReactionSet {
+    /* 0x11 */ FACE_REACTION_SET_JIM = 0x11,
+    /* 0x12 */ FACE_REACTION_SET_BOMBERS,
+    /* 0x15 */ FACE_REACTION_SET_BOMBERS_HIDEOUT_GUARD = 0x15,
+    /* 0x2D */ FACE_REACTION_SET_TREASURE_CHEST_SHOP_GAL = 0x2D,
+    /* 0x2F */ FACE_REACTION_SET_CURIOSITY_SHOP_MAN = 0x2F,
+    /* 0x30 */ FACE_REACTION_SET_TOWN_SHOOTING_GALLERY_MAN,
+    /* 0x31 */ FACE_REACTION_SET_SWAMP_SHOOTING_GALLERY_MAN,
+    /* 0x36 */ FACE_REACTION_SET_PART_TIMER = 0x36
+} FaceReactionSet;
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+u16 Text_GetFaceReaction(struct PlayState* play, FaceReactionSet reactionSet); // 0x376250
+
+#ifdef __cplusplus
+}
+#endif
+
 #endif
