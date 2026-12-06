@@ -1,0 +1,92 @@
+/* armcc 5.04 b82 matched TU. */
+/* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0), commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69,
+ * src/overlays/actors/ovl_En_Minislime/z_en_minislime.c. Function body as mm's but for `this`, which is `self` in C++
+ * as in zeldaret/oot3d, and the id read through thisx where mm reads this->actor.params. EnMinislime_SetupDisappear is
+ * static: MM3D inlines it. The file's data is placed at its addresses (symbols/data.csv). */
+#include "game/actors/En_Minislime/z_en_minislime.h"
+
+extern "C" {
+
+void EnMinislime_Disappear(EnMinislime* self, PlayState* play);
+
+static ColliderCylinderInit sCylinderInit = {
+    {
+        COL_MATERIAL_NONE,
+        AT_NONE | AT_TYPE_ENEMY,
+        AC_NONE | AC_TYPE_PLAYER,
+        OC1_NONE | OC1_TYPE_ALL,
+        OC2_TYPE_1,
+        COLSHAPE_CYLINDER,
+    },
+    {
+        ELEM_MATERIAL_UNK0,
+        { 0xF7CFFFFF, 0x00, 0x04 },
+        { 0xF7CFFFFF, 0x00, 0x00 },
+        ATELEM_ON | ATELEM_SFX_HARD,
+        ACELEM_ON | ACELEM_HOOKABLE,
+        OCELEM_ON,
+    },
+    { 54, 60, -30, { 0, 0, 0 } },
+};
+
+static CollisionCheckInfoInit sColChkInfoInit = { 4, 40, 40, 30 };
+
+typedef enum {
+    /* 0x0 */ MINISLIME_DMGEFF_NONE,
+    /* 0x2 */ MINISLIME_DMGEFF_FIRE = 0x2,
+    /* 0x3 */ MINISLIME_DMGEFF_ICE,
+    /* 0xE */ MINISLIME_DMGEFF_HOOKSHOT = 0xE,
+    /* 0xF */ MINISLIME_DMGEFF_BREAK_ICE
+} MinislimeDamageEffect;
+
+static DamageTable sDamageTable = {
+    /* Deku Nut       */ DMG_ENTRY(0, MINISLIME_DMGEFF_NONE),
+    /* Deku Stick     */ DMG_ENTRY(1, MINISLIME_DMGEFF_NONE),
+    /* Horse trample  */ DMG_ENTRY(1, MINISLIME_DMGEFF_NONE),
+    /* Explosives     */ DMG_ENTRY(1, MINISLIME_DMGEFF_BREAK_ICE),
+    /* Zora boomerang */ DMG_ENTRY(1, MINISLIME_DMGEFF_NONE),
+    /* Normal arrow   */ DMG_ENTRY(1, MINISLIME_DMGEFF_NONE),
+    /* UNK_DMG_0x06   */ DMG_ENTRY(1, MINISLIME_DMGEFF_NONE),
+    /* Hookshot       */ DMG_ENTRY(0, MINISLIME_DMGEFF_HOOKSHOT),
+    /* Goron punch    */ DMG_ENTRY(1, MINISLIME_DMGEFF_BREAK_ICE),
+    /* Sword          */ DMG_ENTRY(1, MINISLIME_DMGEFF_NONE),
+    /* Goron pound    */ DMG_ENTRY(1, MINISLIME_DMGEFF_BREAK_ICE),
+    /* Fire arrow     */ DMG_ENTRY(1, MINISLIME_DMGEFF_FIRE),
+    /* Ice arrow      */ DMG_ENTRY(1, MINISLIME_DMGEFF_ICE),
+    /* Light arrow    */ DMG_ENTRY(1, MINISLIME_DMGEFF_NONE),
+    /* Goron spikes   */ DMG_ENTRY(1, MINISLIME_DMGEFF_BREAK_ICE),
+    /* Deku spin      */ DMG_ENTRY(1, MINISLIME_DMGEFF_NONE),
+    /* Deku bubble    */ DMG_ENTRY(1, MINISLIME_DMGEFF_NONE),
+    /* Deku launch    */ DMG_ENTRY(1, MINISLIME_DMGEFF_NONE),
+    /* UNK_DMG_0x12   */ DMG_ENTRY(0, MINISLIME_DMGEFF_NONE),
+    /* Zora barrier   */ DMG_ENTRY(1, MINISLIME_DMGEFF_NONE),
+    /* Normal shield  */ DMG_ENTRY(0, MINISLIME_DMGEFF_NONE),
+    /* Light ray      */ DMG_ENTRY(0, MINISLIME_DMGEFF_NONE),
+    /* Thrown object  */ DMG_ENTRY(1, MINISLIME_DMGEFF_NONE),
+    /* Zora punch     */ DMG_ENTRY(1, MINISLIME_DMGEFF_NONE),
+    /* Spin attack    */ DMG_ENTRY(1, MINISLIME_DMGEFF_NONE),
+    /* Sword beam     */ DMG_ENTRY(0, MINISLIME_DMGEFF_NONE),
+    /* Normal Roll    */ DMG_ENTRY(0, MINISLIME_DMGEFF_NONE),
+    /* UNK_DMG_0x1B   */ DMG_ENTRY(0, MINISLIME_DMGEFF_NONE),
+    /* UNK_DMG_0x1C   */ DMG_ENTRY(0, MINISLIME_DMGEFF_NONE),
+    /* Unblockable    */ DMG_ENTRY(0, MINISLIME_DMGEFF_NONE),
+    /* UNK_DMG_0x1E   */ DMG_ENTRY(0, MINISLIME_DMGEFF_NONE),
+    /* Powder Keg     */ DMG_ENTRY(1, MINISLIME_DMGEFF_BREAK_ICE),
+};
+
+static void EnMinislime_SetupDisappear(EnMinislime* self) {
+    self->actor.params = MINISLIME_DISAPPEAR;
+    self->actionFunc = EnMinislime_Disappear;
+}
+
+void EnMinislime_Init(Actor* thisx, PlayState* play) {
+    EnMinislime* self = (EnMinislime*)thisx;
+
+    self->actor.flags &= ~ACTOR_FLAG_ATTENTION_ENABLED;
+    Collider_InitAndSetCylinder(play, &self->collider, &self->actor, &sCylinderInit);
+    CollisionCheck_SetInfo(&self->actor.colChkInfo, &sDamageTable, &sColChkInfoInit);
+    self->id = thisx->params;
+    self->actor.shape.shadowAlpha = 255;
+    EnMinislime_SetupDisappear(self);
+}
+}

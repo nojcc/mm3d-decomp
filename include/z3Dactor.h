@@ -37,6 +37,9 @@ typedef struct DamageTable {
     uint8_t table[32];
 } DamageTable; // size = 0x20
 
+// One damage table entry; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64actor.h.
+#define DMG_ENTRY(damage, effect) ((damage) | ((effect) << 4))
+
 // An actor's collision properties. This and the two Init structs are from
 // zeldaret/oot3d (CC0-1.0), commit 3a4fc4f9f997, include/z3Dactor.hpp; CollisionCheck_SetInfo and
 // CollisionCheck_SetInfo2 compile to the same bytes in both games.

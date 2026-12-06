@@ -1,0 +1,45 @@
+// The Gekko's small slimes. From zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
+// src/overlays/actors/ovl_En_Minislime/z_en_minislime.h, as far as the functions in this directory read it; its fields
+// at MM3D's offsets (Actor is 0x1F8 bytes).
+#ifndef MM3D_Z_EN_MINISLIME_H
+#define MM3D_Z_EN_MINISLIME_H
+
+#include "global.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+struct EnMinislime;
+
+typedef void (*EnMinislimeActionFunc)(struct EnMinislime*, PlayState*);
+
+typedef enum {
+    /* 0x0 */ MINISLIME_DISAPPEAR, // Either Bigslime is active or Gekko is defeated
+    /* 0x1 */ MINISLIME_INIT_FALL, // Initial fall when Gekko first calls
+    /* 0x2 */ MINISLIME_BREAK_BIGSLIME,
+    /* 0x3 */ MINISLIME_IDLE,
+    /* 0x4 */ MINISLIME_FORM_BIGSLIME,
+    /* 0x5 */ MINISLIME_SETUP_DISAPPEAR,
+    /* 0x6 */ MINISLIME_UNUSED,
+    /* 0x7 */ MINISLIME_DEFEAT_IDLE,
+    /* 0x8 */ MINISLIME_DEFEAT_MELT,
+    /* 0x9 */ MINISLIME_DESPAWN,
+    /* 0xA */ MINISLIME_SETUP_GEKKO_THROW,
+    /* 0xB */ MINISLIME_GEKKO_THROW
+} MinislimeState;
+
+typedef struct EnMinislime {
+    /* 0x000 */ Actor actor;
+    /* 0x1F8 */ EnMinislimeActionFunc actionFunc;
+    /* 0x1FC */ u8 frozenAlpha;
+    /* 0x1FD */ u8 id; // 0-14, each of the 15 minislimes gets a unique number
+    /* 0x1FE */ char unk_1FE[0x16];
+    /* 0x214 */ ColliderCylinder collider;
+} EnMinislime;
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif
