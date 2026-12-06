@@ -3,6 +3,7 @@
 #define MM3D_Z3DPLAYER_H
 
 #include "types.h"
+#include "z3Dactor.h"
 
 #define PLAYER_FORM_GORON 1
 #define PLAYER_FORM_ZORA 2
@@ -63,5 +64,13 @@ typedef enum PlayerMask {
 // commit c632c7afa7c1, include/z64player.h, as far as it is used.
 #define PLAYER_CSACTION_4 4
 #define PLAYER_CSACTION_WAIT 7
+
+// The player actor, as far as it is known; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64player.h.
+// MM3D's fields keep mm's offsets from the end of Actor.
+typedef struct Player {
+    /* 0x000 */ Actor actor;
+    /* 0x1F8 */ char unk_1F8[0x7];
+    /* 0x1FF */ uint8_t transformation; // PLAYER_FORM_*
+} Player;
 
 #endif

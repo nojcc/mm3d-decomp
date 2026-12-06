@@ -134,7 +134,8 @@ typedef struct Actor {
     /* 0x126 */ uint8_t dropFlag; // DROPFLAG_*: what Item_DropCollectibleRandom drops; the N64 game's +0x11E
     /* 0x127 */ char unk_127[0x1];
     /* 0x128 */ struct Actor* parent; // set if spawned as a child
-    /* 0x12C */ char unk_12C[0x8];
+    /* 0x12C */ struct Actor* child;  // the actor it spawned or holds (MsgEvent_FocusToChild)
+    /* 0x130 */ char unk_130[0x4];
     /* 0x134 */ struct Actor* next; // in its category's list
     /* 0x138 */ char unk_138[0x8];
     /* 0x140 */ ActorFunc update; // Actor_Kill clears update and draw
@@ -332,10 +333,15 @@ typedef struct ActorContextSceneFlags {
     /* 0x1C */ uint32_t collectible[4];
 } ActorContextSceneFlags; // size = 0x2C
 
+// ActorContext.flags; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64actor.h, as far as it is used.
+#define ACTORCTX_FLAG_0 (1 << 0)
+
 typedef struct ActorContext {
     /* 0x000 */ char unk_000[0x3];
     /* 0x003 */ uint8_t lensActive; // the Lens of Truth is on
-    /* 0x004 */ char unk_004[0xC];
+    /* 0x004 */ char unk_004[0x1];
+    /* 0x005 */ uint8_t flags; // ACTORCTX_FLAG_*
+    /* 0x006 */ char unk_006[0xA];
     /* 0x010 */ ActorListEntry actorLists[ACTORCAT_COUNT];
     /* 0x0A0 */ char unk_0A0[0x1A4];
     /* 0x244 */ ActorContextSceneFlags sceneFlags;

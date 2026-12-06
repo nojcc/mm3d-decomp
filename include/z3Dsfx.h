@@ -11,6 +11,8 @@
 #define NA_SE_EV_FAIRY_GROUP_FRY 0x10003DE
 #define NA_SE_EN_BAKUO_APPEAR 0x1000631
 #define NA_SE_EN_AMOS_VOICE 0x10004B0
+// MsgEvent_PlayError's sound; the N64 game's 0x4806.
+#define NA_SE_SY_ERROR 0x1000772
 
 // The sequence an object's sound plays in (Audio_PlayObjSoundBgm); from zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
 // include/tables/sequence_table.h.
