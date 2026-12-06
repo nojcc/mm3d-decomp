@@ -15,4 +15,11 @@ void EnOssan_WaitForBlink(EnOssan* self) {
         self->blinkFunc = EnOssan_Blink;
     }
 }
+
+void EnOssan_CannotBuy(EnOssan* self, PlayState* play) {
+    if ((Message_GetState(&play->msgCtx) == TEXT_STATE_EVENT) && Message_ShouldAdvance(play)) {
+        self->actionFunc = self->prevActionFunc;
+        Message_ContinueTextbox(play, self->items[self->cursorIndex]->actor.textId);
+    }
+}
 }
