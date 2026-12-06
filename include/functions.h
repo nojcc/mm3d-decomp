@@ -193,8 +193,16 @@ void Actor_GetProjectedPos(struct PlayState* play, Vec3f* worldPos, Vec3f* proje
 u32 SurfaceType_GetData(CollisionContext* colCtx, CollisionPoly* poly, s32 bgId, s32 dataIdx);       // 0x220574
 f32 BgCheck_EntityRaycastFloor5_3(struct PlayState* play, CollisionContext* colCtx, CollisionPoly** outPoly, s32* bgId,
                                   struct Actor* actor, Vec3f* pos); // 0x190ED8
-f32 Math_CosS(u16 angle);                                  // 0x229260: MM3D's sine and cosine take the angle unsigned
-f32 Math_SinS(u16 angle);                                  // 0x229298
+// MM3D's sine and cosine of a binary angle take it unsigned; callers pass it through s16 first, as mm's
+// Math_SinS(s16) and Math_CosS(s16): an int argument is truncated to s16, then widened to u16 (z_obj_mure2.cpp).
+f32 Math_CosU(u16 angle); // 0x229260
+f32 Math_SinU(u16 angle); // 0x229298
+static inline f32 Math_CosS(s16 angle) {
+    return Math_CosU(angle);
+}
+static inline f32 Math_SinS(s16 angle) {
+    return Math_SinU(angle);
+}
 Camera* Play_GetCamera(struct PlayState* play, s16 camId); // 0x21312C
 s16 Camera_GetInputDirYaw(Camera* camera);                 // 0x233164
 f32 BgCheck_EntityRaycastFloor5_2(struct PlayState* play, CollisionContext* colCtx, CollisionPoly** outPoly, s32* bgId,

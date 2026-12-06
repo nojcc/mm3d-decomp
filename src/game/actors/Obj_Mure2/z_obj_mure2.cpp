@@ -50,4 +50,15 @@ void ObjMure2_WaitForPlayerOutOfRange(ObjMure2* self, PlayState* play) {
         ObjMure2_SetupWaitForPlayerInRange(self);
     }
 }
+
+void ObjMure2_Update(Actor* thisx, PlayState* play) {
+    ObjMure2* self = (ObjMure2*)thisx;
+
+    if (play->csCtx.state == CS_STATE_IDLE) {
+        self->rangeMultiplier = 1.0f;
+    } else {
+        self->rangeMultiplier = 4.0f;
+    }
+    self->actionFunc(self, play);
+}
 }
