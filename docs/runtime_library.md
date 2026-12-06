@@ -80,15 +80,15 @@ stale.
 | Tier | Functions | Code bytes |
 |---|---|---|
 | named | 45 | 3942 |
-| internal | 53 | 6844 |
-| unknown | 150 | 11760 |
+| internal | 47 | 4390 |
+| unknown | 156 | 14214 |
 | **all Thumb** | **248** | **22546** |
 
-Confirmed library (named and internal): **98 of 248** Thumb functions, 10786 of 22546 code bytes. Still unknown: **150**.
+Confirmed library (named and internal): **92 of 248** Thumb functions, 8332 of 22546 code bytes. Still unknown: **156**.
 
 ### ARM functions
 
-**32** ARM functions, 1912 code bytes, are in `runtime`: only the runtime reaches them. Of the 28 ARM functions that only Thumb code reaches, 12 are `runtime`, 1 `sdk` and 15 stay `game` (a Thumb function that reaches them is not confirmed library).
+**19** ARM functions, 364 code bytes, are in `runtime`: only the runtime reaches them. Of the 28 ARM functions that only Thumb code reaches, 5 are `runtime`, 1 `sdk` and 22 stay `game` (a Thumb function that reaches them is not confirmed library).
 
 | Address | Code bytes | Reached from |
 |---|---|---|
@@ -99,30 +99,17 @@ Confirmed library (named and internal): **98 of 248** Thumb functions, 10786 of 
 | `0x00100924` | 8 | 1 ARM runtime |
 | `0x00100b08` | 8 | 1 ARM runtime |
 | `0x00100b40` | 8 | 1 ARM runtime |
-| `0x0010205c` | 8 | 1 ARM runtime |
-| `0x0010238c` | 4 | 1 Thumb runtime |
-| `0x00102390` | 12 | 1 Thumb runtime |
 | `0x00103e08` | 192 | 1 Thumb runtime |
 | `0x002413cc` | 8 | 1 Thumb runtime |
-| `0x0024182c` | 88 | 2 ARM runtime |
-| `0x00241964` | 48 | 1 Thumb runtime |
-| `0x00241994` | 48 | 1 Thumb runtime |
 | `0x002ff580` | 8 | 1 Thumb runtime |
 | `0x002ff588` | 8 | 1 Thumb runtime |
-| `0x00300bc4` | 24 | 2 Thumb runtime |
 | `0x00300da8` | 4 | 1 Thumb runtime |
-| `0x00301eec` | 4 | 1 Thumb runtime |
-| `0x003022f0` | 444 | 2 Thumb runtime |
 | `0x0038e940` | 4 | 1 ARM runtime |
 | `0x0038e950` | 4 | 1 ARM runtime |
 | `0x0038e958` | 4 | 1 ARM runtime |
 | `0x0038e960` | 4 | 1 ARM runtime |
 | `0x0038e968` | 4 | 1 ARM runtime |
 | `0x0038e970` | 4 | 1 ARM runtime |
-| `0x00618888` | 336 | 1 ARM runtime |
-| `0x0061b7c8` | 248 | 1 ARM runtime |
-| `0x0061ba80` | 172 | 1 ARM runtime |
-| `0x0061cf04` | 112 | 1 ARM runtime |
 | `0x0061cf74` | 64 | 1 ARM runtime |
 
 ### Named
@@ -213,10 +200,6 @@ Confirmed library (named and internal): **98 of 248** Thumb functions, 10786 of 
 | `0x00101138` | 232 | 1 Thumb runtime | `_scanf_wctomb`: %s/%[ with wide input: matches chars against a wide charset list, converts each via the wcrtomb helper and stores bytes. |
 | `0x00101220` | 208 | 1 Thumb runtime | `_scanf_wstring`: %ls/%l[ with wide input stores 16-bit chars |
 | `0x0010142c` | 8 | 1 Thumb runtime | Two-instruction wrapper calling std::terminate; its only reference is as the fallback new-handler inside operator new at 0x302688. |
-| `0x00101abc` | 532 | 1 Thumb runtime | Converts a sign plus 0xFF-terminated decimal digit buffer and exponent to a double using _btod_etento and extended mul/div; sets errno ERANGE on overflow. |
-| `0x00101cd0` | 708 | 1 ARM runtime | `_scanf_really_real`: scanf floating conversion: sign, inf/nan and hex sub-parsers, locale decimal point, digit/exponent collection, stores float or double. |
-| `0x00102064` | 808 | 1 ARM runtime |  |
-| `0x0010239c` | 360 | 1 ARM runtime |  |
 | `0x00102568` | 368 | 1 Thumb runtime | `__rw::__rw_vfmtwhat`: Reads RWSTDERR (default rwstderr:1), opens the catalog via the messages facet, fetches message id and formats it with the va_list. |
 | `0x00102b90` | 136 | 1 Thumb runtime | Rogue Wave exception what() formatter: catalog text or __rw_errors[id] (23 strings), formatted with args and appended to the existing what. |
 | `0x00102c18` | 20 | 1 Thumb runtime | `__rw::__rw_exception::__rw_exception`: Runs the std::exception ctor, then sets a vtable whose what() returns the +4 string and clears that string pointer. |
@@ -227,8 +210,6 @@ Confirmed library (named and internal): **98 of 248** Thumb functions, 10786 of 
 | `0x002ff504` | 22 | 1 Thumb runtime | `_printf_truncate_signed`: Sign-extends the value to 8 or 16 bits according to the hh / h printf flags. |
 | `0x002ff530` | 64 | 3 Thumb runtime | Single byte to wide char: uses the locale ctype table, or calls the locale's own mbrtowc hook when the multibyte flag is set; returns 1 or -1. |
 | `0x002ff6a4` | 68 | 1 Thumb runtime | `_deferredlazyseek`: Clears a pending-seek flag, flushes and resyncs the buffer position when the saved position differs; called from __flsbuf. |
-| `0x0030000c` | 16 | 2 Thumb runtime | `_is_digit`: Returns 1 if c-'0' < 10 else 0; used by __printf and scanf float parsing. |
-| `0x0030013a` | 30 | 4 Thumb runtime | `_chval`: Digit value of a character (0-9, A-Z/a-z as 10+) returning -1 if not below the base; used by the scanf integer converters. |
 | `0x00301ef0` | 32 | 2 Thumb runtime | Searches a list of 16-bit chars for a wide char, with negate flag (wide %[ set test) |
 | `0x00302798` | 36 | 1 Thumb runtime | `std::locale::locale`: Default ctor: copies the global locale implementation pointer (initialising it first if null) and increments its refcount at +28. |
 | `0x003027d0` | 88 | 2 Thumb runtime | `__rw::__rw_vsnprintf`: Allocating vsnprintf: default 64-byte buffer, calls vsnprintf and grows/retries until the output fits. |
@@ -245,12 +226,16 @@ Confirmed library (named and internal): **98 of 248** Thumb functions, 10786 of 
 | `0x00100510` | 28 | 1 ARM game | `atoi`: Saves errno, calls strtol(s, NULL, 10), restores errno; atoi and atol are identical on ARM |
 | `0x00100540` | 108 | 1 ARM game |  |
 | `0x00100654` | 10 | none found |  |
-| `0x0010065e` | 14 | 8 ARM game, 2 ARM runtime | `__set_errno`: Stores its argument into errno via the errno-address routine 0x2ff570; called from 9 ARM sites |
+| `0x0010065e` | 14 | 10 ARM game | `__set_errno`: Stores its argument into errno via the errno-address routine 0x2ff570; called from 9 ARM sites |
 | `0x00100800` | 60 | 1 ARM game | `snprintf`: (buf, n, fmt, ...) forwarding to vsnprintf; called from game code. |
 | `0x00100a3c` | 16 | 1 Thumb game, 1 Thumb runtime | `_snputc`: vsnprintf's output callback: stores the character only while the bounded end is not reached. |
 | `0x00100c1c` | 10 | 1 Thumb game | Wide string copy: passes n*2 bytes to an ARM memcpy. |
 | `0x001012f0` | 316 | none found | `_initio`: Opens stdin, stdout and stderr through freopen at startup. |
 | `0x00101450` | 724 | 1 ARM game | `_printf_fp_hex_real`: %a formatter: hexadecimal floating point. |
+| `0x00101abc` | 532 | 1 Thumb game | Converts a sign plus 0xFF-terminated decimal digit buffer and exponent to a double using _btod_etento and extended mul/div; sets errno ERANGE on overflow. |
+| `0x00101cd0` | 708 | 1 ARM runtime | `_scanf_really_real`: scanf floating conversion: sign, inf/nan and hex sub-parsers, locale decimal point, digit/exponent collection, stores float or double. |
+| `0x00102064` | 808 | 1 ARM game |  |
+| `0x0010239c` | 360 | 1 ARM game |  |
 | `0x00102504` | 32 | 1 Thumb game | `catgets`: Takes (catd, set, msg, default string), looks the catd up in the open-catalog table and returns the default string unchanged; a stub catgets. |
 | `0x00102524` | 34 | 1 Thumb game | `catopen`: Stub catalog open: allocates and frees a byte then returns -1; its result is tested against -1 by __rw_cat_open. |
 | `0x00102546` | 34 | 1 Thumb game | `std::allocator<char>::allocate`: Calls operator new and raises Rogue Wave error 3 (bad_alloc) on null; string rep allocator called with size+14. |
@@ -328,8 +313,10 @@ Confirmed library (named and internal): **98 of 248** Thumb functions, 10786 of 
 | `0x002ff5f8` | 20 | 1 Thumb game, 1 Thumb runtime | `_seterr`: Marks a FILE as errored: sets the error flag bit 0x80, clears a mode bit and zeroes the buffer count and pointer. |
 | `0x002ff60c` | 76 | 1 Thumb game, 2 Thumb runtime | `_writebuf`: Writes a FILE buffer to the device: optional seek first (0x15b4b4), then the write call (0x15b4bc); on failure marks the stream errored. |
 | `0x002ff658` | 76 | 1 Thumb game, 1 Thumb runtime | `_fflush`: Flushes pending output of a FILE through _writebuf and resets the buffer pointers; used by fclose and the read/write switch. |
+| `0x0030000c` | 16 | 1 Thumb game, 1 Thumb runtime | `_is_digit`: Returns 1 if c-'0' < 10 else 0; used by __printf and scanf float parsing. |
 | `0x00300048` | 68 | 1 Thumb game, 2 Thumb runtime | Wide char to single byte: uses the locale ctype table for c<256, or calls the locale's own wcrtomb hook when multibyte; returns 1 or -1. |
-| `0x00300364` | 208 | 1 Thumb game, 1 Thumb runtime | `_btod_etento`: Computes 10^n in extended (12-byte) precision from tables, splitting n by 55, multiplying via _btod_emul and dividing for negative n. |
+| `0x0030013a` | 30 | 1 Thumb game, 3 Thumb runtime | `_chval`: Digit value of a character (0-9, A-Z/a-z as 10+) returning -1 if not below the base; used by the scanf integer converters. |
+| `0x00300364` | 208 | 2 Thumb game | `_btod_etento`: Computes 10^n in extended (12-byte) precision from tables, splitting n by 55, multiplying via _btod_emul and dividing for negative n. |
 | `0x0030056c` | 136 | 2 Thumb game | `_printf_fp_infnan`: Prints INF/inf/NAN/nan (uppercase by flag) with optional sign char and width padding; used by the %e/%f/%g and %a formatters. |
 | `0x003007aa` | 406 | 1 Thumb game | `_fp_digits`: Generates up to 17 decimal digits of a double plus decimal exponent using _btod_etento and extended mul/div |
 | `0x00300940` | 632 | 1 ARM game | `_printf_fp_dec_real`: %e/%f/%g formatter built on the digit generator 0x3007aa. |
@@ -342,7 +329,7 @@ Confirmed library (named and internal): **98 of 248** Thumb functions, 10786 of 
 | `0x003024ac` | 158 | 2 Thumb game | Builds the locale name string for a category mask: the single category's name, or '*' plus 5x8 hex words of the __rt_locale pointers. |
 | `0x0030254a` | 106 | 1 Thumb game | `_setlocale_r`: (buffer, category mask 1..31, name): NULL name queries; a '*' name decodes the hex encoding back into __rt_locale; otherwise applies the named locale. |
 | `0x003025b4` | 156 | 1 Thumb game | Applies a named locale per category bit, calling _get_lc_ctype/_get_lc_numeric (others linked out as nops) into __rt_locale, then builds the result name. |
-| `0x00302678` | 16 | 1 Thumb game, 1 Thumb runtime | `std::string::string`: Default ctor: stores the shared null-rep data pointer (0x7cb2cc) into the string. |
+| `0x00302678` | 16 | 2 Thumb game | `std::string::string`: Default ctor: stores the shared null-rep data pointer (0x7cb2cc) into the string. |
 | `0x00302710` | 8 | 6 Thumb game, 5 Thumb runtime | `operator new[]`: Just calls operator new; used as the default array allocator and by many library allocations. |
 | `0x00302718` | 56 | 2 Thumb game, 1 Thumb runtime | `std::string::string`: Construct from C string: strlen, allocate rep, memcpy; null-rep when empty. Overload (const char*, const allocator&). |
 | `0x00302750` | 60 | 1 Thumb game, 1 Thumb runtime | `std::string::string`: Copy ctor: shares the rep by bumping its refcount, or deep-copies when the rep is unshareable (refcount -1). |

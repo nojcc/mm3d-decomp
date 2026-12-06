@@ -40,6 +40,7 @@ void Actor_ProcessInitChain(struct Actor* actor, InitChainEntry* chain);
 
 // sys_math3d.cpp
 f32 Math3D_Vec3fMagnitude(Vec3f* vec);
+void Math3D_Vec3f_Cross(Vec3f* a, Vec3f* b, Vec3f* ret); // 0x4A7AC4
 s32 Math3D_CosOut(Vec3f* a, Vec3f* b, f32* dst);
 
 // sys_math_atan.cpp
@@ -180,6 +181,7 @@ void DynaPolyActor_SetHeavySwitchPressed(struct DynaPolyActor* dynaActor);   // 
 // The C library. armcc compiles memset(p, 0, n) to a call of __aeabi_memclr (0x16E4E0) and
 // __sqrtf to one VSQRT (and __fabsf to one VABS); sqrtf, fabsf and bzero are the N64 game's names for them.
 void* memset(void* s, int c, size_t n);
+float sinf(float x); // 0x22A19C, which armcc links as __hardfp_sinf
 #define sqrtf __sqrtf
 #define fabsf __fabsf
 static inline void bzero(void* s, size_t n) {
