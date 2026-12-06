@@ -270,16 +270,20 @@ s32 DynaPoly_SetBgActor(struct PlayState* play, struct DynaCollisionContext* dyn
                         struct CollisionHeader* colHeader);                   // 0x451440
 void DynaPolyActor_Init(struct DynaPolyActor* dynaActor, s32 transformFlags); // 0x547B50
 void DynaPolyActor_LoadMesh(struct PlayState* play, struct DynaPolyActor* dynaActor,
-                            struct CollisionHeader* meshHeader);           // 0x2466E4
-s32 Object_GetSlot(struct ObjectContext* objectCtx, s16 objectId);         // 0x1F55CC: MM3D returns a word
-s32 Object_IsLoaded(struct ObjectContext* objectCtx, s32 slot);            // 0x1DF798
-s8 SubS_IsObjectLoaded(s8 objectSlot, struct PlayState* play);             // 0x3DD978
-s8 SubS_GetObjectSlot(s16 objectId, struct PlayState* play);               // 0x2BFEE0
-void DynaPolyActor_SetActorOnTop(struct DynaPolyActor* dynaActor);         // 0x1F066C
-void DynaPolyActor_SetSwitchPressed(struct DynaPolyActor* dynaActor);      // 0x1F067C
-void DynaPolyActor_SetHeavySwitchPressed(struct DynaPolyActor* dynaActor); // 0x1F0728
-s32 DynaPolyActor_IsSwitchPressed(struct DynaPolyActor* dynaActor);        // 0x486EF4
-s32 DynaPolyActor_IsHeavySwitchPressed(struct DynaPolyActor* dynaActor);   // 0x4A7FFC
+                            struct CollisionHeader* meshHeader);      // 0x2466E4
+s32 Object_GetSlot(struct ObjectContext* objectCtx, s16 objectId);    // 0x1F55CC: MM3D returns a word
+s32 Object_IsLoaded(struct ObjectContext* objectCtx, s32 slot);       // 0x1DF798
+s8 SubS_IsObjectLoaded(s8 objectSlot, struct PlayState* play);        // 0x3DD978
+s8 SubS_GetObjectSlot(s16 objectId, struct PlayState* play);          // 0x2BFEE0
+void DynaPolyActor_SetActorOnTop(struct DynaPolyActor* dynaActor);    // 0x1F066C
+void DynaPolyActor_SetSwitchPressed(struct DynaPolyActor* dynaActor); // 0x1F067C
+// mm's, with one more argument at the end (MM3D passes 1 from ObjMure2's spawn).
+struct Actor* Actor_SpawnAsChildAndCutscene(struct ActorContext* actorCtx, struct PlayState* play, s16 index, f32 x,
+                                            f32 y, f32 z, s16 rotX, s16 rotY, s16 rotZ, s32 params, u32 csId,
+                                            u32 halfDaysBits, struct Actor* parent, s32 arg13); // 0x1F49B8
+void DynaPolyActor_SetHeavySwitchPressed(struct DynaPolyActor* dynaActor);                      // 0x1F0728
+s32 DynaPolyActor_IsSwitchPressed(struct DynaPolyActor* dynaActor);                             // 0x486EF4
+s32 DynaPolyActor_IsHeavySwitchPressed(struct DynaPolyActor* dynaActor);                        // 0x4A7FFC
 
 // The C library. armcc compiles memset(p, 0, n) to a call of __aeabi_memclr (0x16E4E0) and
 // __sqrtf to one VSQRT (and __fabsf to one VABS); sqrtf, fabsf and bzero are the N64 game's names for them.

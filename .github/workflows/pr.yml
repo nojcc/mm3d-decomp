@@ -10,8 +10,9 @@ name: CI
 #              report lint, the .text coverage check and the site build. Tools pinned
 #              in docker/requirements.txt.
 #   c-objects  downloads the public compiler the way a fresh clone does and compiles
-#              every file in src/, also with NON_MATCHING defined, then checks that each
-#              C function names an entry of the committed function table and fits it.
+#              every file in src/, with and without its NON_MATCHING context, then checks that each
+#              C function names an entry of the committed function table and fits it, and lists the
+#              placed functions whose match depends on the context.
 #
 # Exit codes: 0 pass, 1 violation, 2 void (the gate could not determine its input),
 # 77 a prerequisite is absent. No code is turned into a pass here: everything these
@@ -95,5 +96,5 @@ jobs:
           sudo install -m 755 wibo /usr/local/bin/wibo
           sh tools/setup_toolchain.sh
 
-      - name: Compile src/ (and its NON_MATCHING C) and check every function's name and size
-        run: python3 tools/check.py --only objects
+      - name: Compile src/ with and without its NON_MATCHING context, check every function's name and size, and list what depends on the context
+        run: python3 tools/check.py --only objects,context

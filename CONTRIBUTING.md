@@ -209,6 +209,21 @@ A function can be named before anyone writes it in C, if the evidence holds:
      whether the form has a reason other than codegen; a Grezzo edit has one (the game does
      something different), a steer does not. A function that matches only by steering is
      committed under `#ifdef NON_MATCHING` with its clean form, or not at all.
+   - **`NON_MATCHING` C is context, and follows this rule too.** The build compiles every file
+     with `NON_MATCHING` defined and places only the functions that match. A function under
+     `#ifdef NON_MATCHING` is compiled with its file, so the statics it uses stay in the file's
+     data at the game's offsets and its calls keep a helper out of line, but it is never placed:
+     its bytes stay the original's ([`docs/build_pipeline.md`](./docs/build_pipeline.md#non_matching-context)).
+     Because it shapes the matching build, its body is held to this section like any other C:
+     natural C, mm's form or Grezzo's edits, no steering.
+   - **What a match depends on is listed.** `python3 compile.py --context-deps` (the `context`
+     check) compiles each file with and without its `NON_MATCHING` C and lists every placed
+     function whose bytes differ without it: its statics move (data), or it is compiled or
+     inlined differently (code).
+   - **Only placed C functions count toward code progress.** A `NON_MATCHING` function, the
+     original bytes around the C and the C's data never do; `tools/checks/code_progress.py`
+     checks that the report's matched code is exactly the placed functions' code. Data bytes
+     from C are checked against the game but are not part of the progress figure.
    - A function written from scratch (no zeldaret counterpart) follows the same rule: plain
      C that a programmer would have written, no codegen tricks.
 

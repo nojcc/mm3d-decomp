@@ -76,11 +76,9 @@ the image:
 - the section must be no larger than the original piece (the function, its pool and any
   padding up to the next function). If it fits, nothing else moves.
 
-`python3 compile.py --objects` stops here. `python3 compile.py --non-matching` does the same with
-`-DNON_MATCHING`, into `build/us/obj_nonmatching/`, without the size check: it shows that C kept
-under `#ifdef NON_MATCHING` ([`STYLE.md`](./STYLE.md)) still compiles and names real functions.
-That C is never placed. It needs no `code.bin`, which is how CI checks the C
-on every pull request.
+`python3 compile.py --objects` stops here. A `NON_MATCHING` context function is checked for its
+name only, not its size ([NON_MATCHING context](#non_matching-context)). It needs no `code.bin`,
+which is how CI checks the C on every pull request.
 
 ### 3. Write the rest of the image and the linker script
 
@@ -125,12 +123,18 @@ piece whose bytes differ, with the offset, and exits with an error.
 armcc puts a file's data in sections of its own, not in the function sections, and
 `--split_sections` does not split them the way it splits functions:
 
-- every **static** object of a file (file scope or function scope) goes in one `.data` (initialised),
-  one `.constdata` (`const`) or one `.bss` (zeroed) of that file, in the order `--data-reorder` gives,
-  and the code reaches them as that section's address plus an offset (`ldr r1, =.data` then
+- every object the file **references**, static or global, file scope or function scope, goes in one
+  `.data` (initialised), one `.constdata` (`const`) or one `.bss` (zeroed) of that file, and the
+  code reaches it as that section's address plus an offset (`ldr r1, =.data` then
   `strh r0, [r1, #20]`);
-- every **global** object gets a section of its own, with the same name, and the code reaches it
-  by its symbol.
+- zeroed objects of 4 bytes or less go in `.data`, not `.bss`;
+- `--data-reorder` orders the block: small objects by ascending size, ties in declaration order,
+  then larger aggregates in declaration order;
+- a **static** nothing references is dropped; a **global** nothing in the file references gets a
+  section of its own, with the same name.
+
+These rules were measured with probe files and on the image: of the 90 compiled mm `.data`
+sections with two or more objects found in `code.bin`, 85 lie in one block of the game.
 
 `compile.py` places each such section where its objects are in the game:
 
@@ -154,6 +158,33 @@ armcc puts a file's data in sections of its own, not in the function sections, a
 A file's static section holds only the statics its C uses: armcc drops a static nothing refers
 to. So a static whose offset in the game's section depends on statics only unported functions use
 cannot be placed until those functions are in the file ([`blocked_on_build.md`](./blocked_on_build.md)).
+
+## NON_MATCHING context
+
+Every file is compiled with `-DNON_MATCHING` into `build/us/obj/`. C kept under
+`#ifdef NON_MATCHING` ([`STYLE.md`](./STYLE.md)) is the file's **context**: it is right but does
+not match yet. It is compiled with its file because Grezzo compiled the whole file:
+
+- its statics are referenced, so armcc keeps them in the file's data block, and the block lays
+  out as the game's (see the rules above: a static nothing references is dropped, and the code
+  reaches every static as the block's base plus an offset);
+- its calls are there, so a helper with a second caller is not inlined into the first.
+
+A file that has such C is also compiled without it, into `build/us/obj_plain/`. The functions
+only the first object defines are its context functions. `code.ld` links each one `NOLOAD` at its
+address, so calls to it resolve to the right place, and nothing of it reaches the image: the base
+piece under it keeps the original bytes (`arm-none-eabi-ld --no-check-sections`, since that
+piece and the context function overlap; `compile.py` checks that no placed pieces overlap).
+objdiff never sees it: its unit's target has only the placed functions.
+
+`python3 compile.py --context-deps` compares the two objects of each such file and lists every
+placed function whose bytes differ without the context: its statics move (data), or it compiles
+differently, usually an inlining (code). `tools/check.py` runs it as the `context` check; it is a
+list, not a gate.
+
+Only placed C functions count toward code progress: `tools/checks/code_progress.py` checks that
+the report's matched code equals the code size of exactly the functions in `code.ld`'s `.c_`
+pieces.
 
 ## Functions the linker removed
 
