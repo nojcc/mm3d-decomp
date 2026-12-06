@@ -226,3 +226,5 @@ day,address,name,outcome,words_off,reason
 3,003fe31c,EnMFire1_Init,match,,"data units: sCylinderInit at 0x67F044, MM3D's ColliderCylinderInit (a Cylinderf)"
 3,003fe360,EnMFire1_Destroy,match,,"data units: sCylinderInit at 0x67F044, MM3D's ColliderCylinderInit (a Cylinderf)"
 3,004da5e4,EnMFire1_Update,match,,"data units: sCylinderInit at 0x67F044, MM3D's ColliderCylinderInit (a Cylinderf)"
+3,004bf0d0,ObjMakekinsuta_Init,match,,data units: sInitChain at 0x68B6A0; Grezzo's chest-flag mask 0xFC (mm 0x3FC)
+3,004bf14c,ObjMakekinsuta_Destroy,near_miss,2,"the same body as Init's check; mov r0, r1 and mov r5, r1 swapped"
