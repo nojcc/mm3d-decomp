@@ -242,6 +242,7 @@ struct AnimationHeader;
 #define ACTOR_FLAG_TALK (1 << 8)                    // talking
 #define ACTOR_FLAG_TALK_OFFER_AUTO_ACCEPTED (1 << 16)
 #define ACTOR_FLAG_CAN_PRESS_HEAVY_SWITCHES (1 << 17)
+#define ACTOR_FLAG_TALK_WITH_C_UP (1 << 18) // Tatl's C-up hint
 #define ACTOR_FLAG_CAN_PRESS_SWITCHES (1 << 26)
 #define ACTOR_FLAG_LOCK_ON_DISABLED (1 << 27) // cannot be locked onto
 

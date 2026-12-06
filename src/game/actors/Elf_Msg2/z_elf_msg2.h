@@ -10,6 +10,7 @@ extern "C" {
 #endif
 
 #define ELFMSG2_GET_SWITCH_FLAG(thisx) (((thisx)->params >> 8) & 0x7F)
+#define ELFMSG2_GET_FF(thisx) ((thisx)->params & 0xFF)
 
 struct ElfMsg2;
 
@@ -20,7 +21,9 @@ typedef struct ElfMsg2 {
     /* 0x1F8 */ ElfMsg2ActionFunc actionFunc;
 } ElfMsg2;
 
+s32 func_8096EC4C(ElfMsg2* self, PlayState* play);  // 0x46AC88
 void func_8096EF98(ElfMsg2* self, PlayState* play); // 0x57C3C0
+void func_8096EFD0(ElfMsg2* self, PlayState* play); // 0x58AB5C
 
 #ifdef __cplusplus
 }
