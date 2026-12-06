@@ -399,3 +399,10 @@ day,address,name,outcome,words_off,reason
 3,005292a0,func_80BC4380,skipped,,"not BgF40Block's: the copy reads switch-flag bits 8-14 and stores actionFunc at 0x20C (BgF40Block: bits 9-15, 0x220)"
 3,0022163c,SurfaceType_HasMaterialProperty,blocked,,"reads sSurfaceMaterialProperties, a z_bgcheck static not at the start of its section; MM3D's material getter takes a fourth argument"
 3,0057cfc4,EnGe2_TurnToPlayerFast,skipped,,"MM3D's skeleton update is a virtual call (0x4CFAB0), not mm's SkelAnime_Update"
+4,004def48,ObjMure2_GetBushCircleSpawnPos,match,,context build: ObjMure2_WaitForPlayerInRange compiled as NON_MATCHING context keeps the file's .data block at 0x68B870 with the game's offsets
+4,004edbfc,ObjMure2_GetBushScatteredPos,match,,context build: ObjMure2_WaitForPlayerInRange compiled as NON_MATCHING context keeps the file's .data block at 0x68B870 with the game's offsets
+4,004ac8d8,ObjMure2_GetRocksSpawnPos,match,,context build: ObjMure2_WaitForPlayerInRange compiled as NON_MATCHING context keeps the file's .data block at 0x68B870 with the game's offsets
+4,003dbd30,ObjMure2_Init,match,,context build: ObjMure2_WaitForPlayerInRange compiled as NON_MATCHING context keeps the file's .data block at 0x68B870 with the game's offsets
+4,002d2138,func_809613C4,match,,context build: ObjMure2_WaitForPlayerInRange compiled as NON_MATCHING context keeps the file's .data block at 0x68B870 with the game's offsets
+4,00288fec,ObjMure2_SetupWaitForPlayerInRange,match,,"defined in the whole file (before, it was only declared and its call resolved by name)"
+4,00519aa0,ObjMure2_WaitForPlayerInRange,near_miss,35,committed as NON_MATCHING context: MM3D's spawn call takes the position as a Vec3f by value and one more argument (1); the argument stores schedule differently (stm pairs)

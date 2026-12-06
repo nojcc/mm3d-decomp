@@ -19,14 +19,18 @@ Checks, in order:
   report        report_lint.py, text_coverage.py and placed_match.py (every placed C function
                 scores 100% in objdiff) on the committed report
   site          the project site and badge build (tools/site/build.py)
-  objects       compile.py --objects, and again with -DNON_MATCHING (needs the compiler)
+  objects       compile.py --objects: src/ compiles, with and without -DNON_MATCHING, and every
+                function names a real entry (needs the compiler)
+  context       compile.py --context-deps: lists the placed functions whose match depends on
+                the NON_MATCHING context (inlining or data); a list, it does not fail
   build         compile.py: the full build and its md5 (needs your code.bin)
   game-bytes    no_game_bytes.py: no tracked file holds bytes of your code.bin
   locations     tools/source_locations.py, code_layout.py, runtime_library.py and
                 progress_categories.py, each with --check: the location symbols, attribution,
                 layout and runtime-library pages and the progress categories are current
                 (needs your code.bin)
-  report-fresh  tools/progress.sh regenerates the report; it must equal the committed one
+  report-fresh  tools/progress.sh regenerates the report; it must equal the committed one, and its
+                matched code must be exactly the placed C functions' (code_progress.py)
 
 The tools are pinned in docker/requirements.txt, and their versions are checked: a
 different clang-format or ruff formats differently. Run it in the build image
@@ -173,9 +177,12 @@ def site(fix):
 
 
 def objects(fix):
-    a = run([sys.executable, "compile.py", "--objects"])
-    b = run([sys.executable, "compile.py", "--objects", "--non-matching"])
-    return a.splitlines()[-1] + "; NON_MATCHING: " + b.splitlines()[-1]
+    return run([sys.executable, "compile.py", "--objects"]).splitlines()[-1]
+
+
+def context(fix):
+    # A list, not a gate: the placed functions that match only with the NON_MATCHING context compiled in.
+    return run([sys.executable, "compile.py", "--context-deps"]).splitlines()[-1]
 
 
 def have_game():
@@ -214,7 +221,7 @@ def report_fresh(fix):
             "tools/progress.sh changed progress/report.json or objdiff.json: the committed report is "
             "stale. Commit the regenerated files."
         )
-    return "the committed report is current"
+    return "the committed report is current; " + run([sys.executable, "tools/checks/code_progress.py"]).splitlines()[-1]
 
 
 CHECKS = [
@@ -227,6 +234,7 @@ CHECKS = [
     ("report", report, False),
     ("site", site, False),
     ("objects", objects, False),
+    ("context", context, False),
     ("build", build, False),
     ("game-bytes", game_bytes, False),
     ("locations", locations, False),

@@ -78,11 +78,15 @@ void Foo_Bar(Foo* this) {
 #endif
 ```
 
-- The normal build compiles the file without `NON_MATCHING`, so the function does not exist and
-  the original bytes stay in place.
-- `python3 compile.py --non-matching` compiles everything with `-DNON_MATCHING` into
-  `build/us/obj_nonmatching/` and checks that each function names a real entry (not its size).
-  `tools/check.py` and CI run it, so non-matching C keeps compiling.
+- The build compiles every file with `NON_MATCHING` defined, and the function is the file's
+  context: compiled, so its statics and its calls shape the file as in the original, but never
+  placed. Its original bytes stay in place and it does not count as matched
+  ([`build_pipeline.md`](./build_pipeline.md#non_matching-context)).
+- A file with `NON_MATCHING` C is also compiled without it, into `build/us/obj_plain/`.
+  `python3 compile.py --context-deps` lists the placed functions whose bytes depend on the
+  context. `python3 compile.py --objects` checks that each function, context or not, names a
+  real entry. `tools/check.py` and CI run both.
+- It follows CONTRIBUTING §6 like any other C: natural C, no steering.
 - The comment above it says what differs. Remove the `#ifdef` in the commit that makes it match.
 - Never a function that does not do what the original does: `NON_MATCHING` means "same
   behaviour, different bytes".

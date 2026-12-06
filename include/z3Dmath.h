@@ -10,6 +10,12 @@ typedef struct Vec3f {
     /* 0x8 */ float z;
 } Vec3f; // size = 0xC
 
+// A distance and an angle (zeldaret/mm's z64math.h).
+typedef struct VecPolarS {
+    /* 0x0 */ s16 distance;
+    /* 0x2 */ s16 angle;
+} VecPolarS; // size = 0x4
+
 typedef struct Vec3s {
     /* 0x0 */ int16_t x;
     /* 0x2 */ int16_t y;

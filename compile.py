@@ -4,6 +4,8 @@
 Pipeline (USA 1.1, `us`):
 
     1. each src/**/*.c / *.cpp  -> armcc 5.04 b82 (under wibo)  -> build/us/obj/*.o
+       with -DNON_MATCHING: C that does not match yet is compiled as context (docs/build_pipeline.md)
+       and never placed; a file that has such C is also compiled without it, into build/us/obj_plain/
     2. every byte of orig/us/code.bin that no C function replaces
                                 -> build/us/base.s (.incbin)     -> build/us/base.o
     3. one output section per piece, pinned at its address       -> build/us/code.ld
@@ -23,7 +25,7 @@ CLI:
     python3 compile.py               # build and check
     python3 compile.py --no-check    # build only
     python3 compile.py --objects     # compile the C and check its names (no code.bin needed)
-    python3 compile.py --non-matching  # the same with NON_MATCHING defined
+    python3 compile.py --context-deps  # list placed functions whose match needs the NON_MATCHING context
     python3 compile.py --setup       # build, then write the objdiff targets and objdiff.json
     python3 compile.py --clean
 
@@ -164,20 +166,32 @@ def sources():
 # ---- step 1: compile
 
 
-# --non-matching: compile with NON_MATCHING defined, into its own objects, to check that the
-# C kept under #ifdef NON_MATCHING still compiles. It is never placed (docs/STYLE.md).
-NON_MATCHING = False
+# Every file is compiled with NON_MATCHING defined: C kept under #ifdef NON_MATCHING (docs/STYLE.md) is the
+# file's context. It is compiled with the file, so its statics are in the file's data and its calls keep a helper
+# out of line, as in Grezzo's file, but it is never placed: its bytes stay the original's. A file that has such C is
+# also compiled without it ("plain"); the functions only the first object defines are the context functions, and
+# --context-deps compares the two.
+OBJ_DIRS = {"context": "obj", "plain": "obj_plain"}
 
 
-def object_path(src):
-    return BUILD / ("obj_nonmatching" if NON_MATCHING else "obj") / src.relative_to(ROOT).with_suffix(".o")
+def object_path(src, variant="context"):
+    return BUILD / OBJ_DIRS[variant] / src.relative_to(ROOT).with_suffix(".o")
 
 
-def compile_one(src):
-    obj = object_path(src)
+def has_context(src):
+    return b"NON_MATCHING" in src.read_bytes()
+
+
+def plain_path(src):
+    return object_path(src, "plain") if has_context(src) else object_path(src)
+
+
+def compile_one(job):
+    src, variant = job
+    obj = object_path(src, variant)
     obj.parent.mkdir(parents=True, exist_ok=True)
     cmd = ["wibo", str(ARMCC), "-c", *CFLAGS]
-    if NON_MATCHING:
+    if variant == "context":
         cmd.append("-DNON_MATCHING")
     for inc in INCLUDES:
         cmd += ["-I", str(ROOT / inc)]
@@ -187,8 +201,28 @@ def compile_one(src):
 
 
 def compile_all(srcs):
+    jobs = [(s, "context") for s in srcs] + [(s, "plain") for s in srcs if has_context(s)]
     with ThreadPoolExecutor(max_workers=max(1, (os.cpu_count() or 2) - 1)) as ex:
-        return list(ex.map(compile_one, srcs))
+        list(ex.map(compile_one, jobs))
+    return [object_path(s) for s in srcs]
+
+
+def defined_functions(obj):
+    e = Elf.load(obj)
+    return {
+        y["name"]
+        for y in e.symbols()
+        if y["type"] == STT_FUNC and y["shndx"] != SHN_UNDEF and y["shndx"] < 0xFF00 and y["name"] != "__switch$$"
+    }
+
+
+def context_functions(srcs):
+    """object -> the names of its context functions: defined with NON_MATCHING, absent without it."""
+    return {
+        object_path(s): defined_functions(object_path(s)) - defined_functions(plain_path(s))
+        for s in srcs
+        if has_context(s)
+    }
 
 
 # ---- step 2-3: place the C, fill the rest from code.bin
@@ -196,15 +230,16 @@ def compile_all(srcs):
 
 def unit_of(obj):
     """The unit an object belongs to: its source path without the suffix (src/game/z_kankyo)."""
-    rel = obj.relative_to(BUILD / ("obj_nonmatching" if NON_MATCHING else "obj"))
+    rel = obj.relative_to(BUILD / OBJ_DIRS["context"])
     return str(rel.with_suffix(""))
 
 
 def data_section(obj, s, syms, unit_names):
     """(address, obj, section name, size, label) for one data section of a C object.
 
-    armcc puts all of a file's initialised data in one .data, its constants in one .constdata and its zeroed
-    data in one .bss (--split_sections splits only functions). The section goes where its objects are:
+    armcc puts all the data a file references in one .data (initialised, and zeroed objects of 4 bytes or less),
+    one .constdata and one .bss, reached as the section's base plus an offset; a global nothing in the file
+    references gets a section of its own (docs/build_pipeline.md, Data units). The section goes where its objects are:
     each object symbol in it that symbols/data.csv names for this unit gives the section's address
     (its address less its offset), and they must all agree. Its bytes are then checked like a function's."""
     unit = unit_of(obj)
@@ -235,10 +270,12 @@ def data_section(obj, s, syms, unit_names):
     return (addr, obj, s["name"], s["size"], "%s(%s)" % (unit, s["name"]))
 
 
-def c_functions(obj_paths, functions, names, unit_names=None):
+def c_functions(obj_paths, functions, names, unit_names=None, context=None):
     """[(address, obj, section name, size, name)] for every C function, checked, and the same for every C data
-    section."""
+    section and every context function (compiled, named, never placed)."""
     placed = []
+    ctx = []
+    context = context or {}
     data = []
     removed = set()
     unit_names = unit_names or {}
@@ -286,8 +323,16 @@ def c_functions(obj_paths, functions, names, unit_names=None):
                     "%s: %s at %08x is not a function entry in config/us/functions.csv"
                     % (obj.relative_to(ROOT), name, addr)
                 )
+            if name in context.get(obj, ()):
+                # NON_MATCHING context: linked NOLOAD at its address, so calls to it resolve, and never placed
+                ctx.append((addr, obj, s["name"], s["size"], name))
+                for _off, _type, k in rels.get(s["index"], []):
+                    y = syms[k]
+                    if y["shndx"] == SHN_UNDEF and y["name"] and not y["name"].startswith("Lib$$"):
+                        undefined.add(y["name"])
+                continue
             size, thumb = functions[addr]
-            if s["size"] > size and not NON_MATCHING:
+            if s["size"] > size:
                 raise BuildError(
                     "%s: %s is %d bytes; the original is %d" % (obj.relative_to(ROOT), name, s["size"], size)
                 )
@@ -302,7 +347,7 @@ def c_functions(obj_paths, functions, names, unit_names=None):
     for a, b in zip(placed, placed[1:]):
         if a[0] == b[0]:
             raise BuildError("%s is defined twice (%s and %s)" % (a[4], a[1], b[1]))
-    defined = {p[4] for p in placed}
+    defined = {p[4] for p in placed + ctx}
     data.sort()
     pieces = sorted(placed + [d for d in data if d[2] != ".bss"])
     for a, b in zip(pieces, pieces[1:]):
@@ -312,10 +357,12 @@ def c_functions(obj_paths, functions, names, unit_names=None):
     for a, b in zip(bss, bss[1:]):
         if a[0] + a[3] > b[0]:
             raise BuildError("%s (%08x-%08x) overlaps %s (%08x)" % (a[4], a[0], a[0] + a[3], b[4], b[0]))
-    return placed, data, undefined - defined - removed, undefined & removed
+    return placed, data, undefined - defined - removed, undefined & removed, ctx
 
 
-def write_base_and_script(placed, data, undefined, functions, names, data_names, image_size, inlined_only=()):
+def write_base_and_script(
+    placed, data, undefined, functions, names, data_names, image_size, inlined_only=(), context=()
+):
     """base.s covers every byte not replaced by C; code.ld pins every piece. C .bss goes past the image, where
     objcopy writes nothing."""
     pieces = []  # (address, kind, payload)
@@ -349,6 +396,9 @@ def write_base_and_script(placed, data, undefined, functions, names, data_names,
     for addr, obj, sec, _size, _name in data:
         if sec == ".bss":
             lines.append("  .z_%08x 0x%08x (NOLOAD) : { %s(%s) }" % (addr, addr, os.path.relpath(obj, BUILD), sec))
+    for addr, obj, sec, _size, _name in context:
+        # NON_MATCHING context: at its address for the references to it, but never written to the image
+        lines.append("  .x_%08x 0x%08x (NOLOAD) : { %s(%s) }" % (addr, addr, os.path.relpath(obj, BUILD), sec))
     removed = "".join(" *(i.%s)" % n for n in sorted(REMOVED))
     lines.append("  /DISCARD/ : { *(.ARM.exidx*) *(.debug*) *(.comment) *(.arm_vfe_header)%s }" % removed)
     lines.append("}")
@@ -387,7 +437,9 @@ def write_base_and_script(placed, data, undefined, functions, names, data_names,
 
 def link():
     run(["arm-none-eabi-as", "-mcpu=mpcore", "-mfpu=vfpv2", "-o", "base.o", "base.s"], cwd=BUILD)
-    run(["arm-none-eabi-ld", "--no-warn-mismatch", "-T", "code.ld", "-o", "code.elf"], cwd=BUILD)
+    # --no-check-sections: a NON_MATCHING context function is linked NOLOAD at its address, over the base piece that
+    # keeps the original bytes there. c_functions checks that no placed piece overlaps another.
+    run(["arm-none-eabi-ld", "--no-warn-mismatch", "--no-check-sections", "-T", "code.ld", "-o", "code.elf"], cwd=BUILD)
     run(["arm-none-eabi-objcopy", "-O", "binary", "code.elf", "code.bin"], cwd=BUILD)
 
 
@@ -434,7 +486,7 @@ def leaf_instruction(body):
     return None
 
 
-def leaf_bodies(objs, functions, names):
+def leaf_bodies(objs, functions, names, exclude=frozenset()):
     """name -> instruction for every function armlink would inline: C functions (placed or not) whose compiled
     code is one instruction, and functions of the original image named in symbols/functions.csv whose code is."""
     out = {}
@@ -454,7 +506,12 @@ def leaf_bodies(objs, functions, names):
     for obj in objs:
         e = Elf.load(obj)
         for y in e.symbols():
-            if y["type"] == STT_FUNC and y["shndx"] not in (SHN_UNDEF,) and y["shndx"] < len(e.sections):
+            if (
+                y["type"] == STT_FUNC
+                and y["shndx"] not in (SHN_UNDEF,)
+                and y["shndx"] < len(e.sections)
+                and y["name"] not in exclude
+            ):
                 sec = e.sections[y["shndx"]]
                 if sec["name"] == "i." + y["name"] and not e.relocations().get(sec["index"]):
                     ins = leaf_instruction(e.data(sec["index"]))
@@ -533,6 +590,53 @@ def check(placed, data, functions):
     print("build/us/code.bin: OK")
 
 
+def context_deps(srcs, placed):
+    """[(name, address, unit, reason)] for every placed function whose bytes differ without the NON_MATCHING context:
+    it is absent (inlined into a caller), its data offsets moved (data) or its code changed (inlining)."""
+    by_obj = {}
+    for addr, obj, sec, _size, name in placed:
+        by_obj.setdefault(obj, []).append((addr, sec, name))
+    out = []
+    for src in srcs:
+        if not has_context(src):
+            continue
+        ec, ep = Elf.load(object_path(src)), Elf.load(object_path(src, "plain"))
+
+        def data_of(e):
+            return sorted((s["name"], s["size"], e.data(s["index"])) for s in e.sections if s["name"] in DATA_SECTIONS)
+
+        data_moved = data_of(ec) != data_of(ep)
+
+        def body(e, secname):
+            s = next((s for s in e.sections if s["name"] == secname), None)
+            if s is None:
+                return None
+            syms = list(e.symbols())
+            rels = sorted(
+                (o, t, syms[k]["name"] or e.sections[syms[k]["shndx"]]["name"] if syms[k]["shndx"] < 0xFF00 else "")
+                for o, t, k in e.relocations().get(s["index"], [])
+            )
+            to_data = any(
+                e.sections[syms[k]["shndx"]]["name"] in DATA_SECTIONS
+                for _o, _t, k in e.relocations().get(s["index"], [])
+                if 0 < syms[k]["shndx"] < 0xFF00
+            )
+            return e.data(s["index"]), rels, to_data
+
+        for addr, sec, name in sorted(by_obj.get(object_path(src), [])):
+            a, b = body(ec, sec), body(ep, sec)
+            if b is None:
+                reason = "absent without the context (inlined into its caller)"
+            elif a[:2] == b[:2]:
+                continue
+            elif data_moved and a[2]:
+                reason = "data: its statics move without the context"
+            else:
+                reason = "code: compiled differently without the context (inlining)"
+            out.append((name, addr, str(src.relative_to(ROOT)), reason))
+    return out
+
+
 def setup(placed, inlined=None):
     """objdiff targets for every unit, and objdiff.json."""
     code = ORIG.read_bytes()
@@ -575,15 +679,11 @@ def main():
     ap.add_argument("--clean", action="store_true")
     ap.add_argument("--setup", action="store_true", help="also write objdiff targets and objdiff.json")
     ap.add_argument(
-        "--non-matching",
+        "--context-deps",
         action="store_true",
-        help="compile with NON_MATCHING defined and check names only (implies --objects)",
+        help="list the placed functions whose match depends on the NON_MATCHING context; needs no code.bin",
     )
     args = ap.parse_args()
-    if args.non_matching:
-        global NON_MATCHING
-        NON_MATCHING = True
-        args.objects = True
 
     if args.clean:
         shutil.rmtree(BUILD, ignore_errors=True)
@@ -592,7 +692,7 @@ def main():
         return subprocess.call([str(ROOT / "tools" / "docker-build.sh"), "python3", "compile.py", *sys.argv[1:]])
     if not ARMCC.exists():
         raise BuildError("no compiler; run tools/setup_toolchain.sh")
-    if not ORIG.exists() and not args.objects:
+    if not ORIG.exists() and not (args.objects or args.context_deps):
         raise BuildError(
             "no %s; extract it from your dump: python3 tools/extract_code.py <dump> orig/us" % ORIG.relative_to(ROOT)
         )
@@ -600,31 +700,40 @@ def main():
     BUILD.mkdir(parents=True, exist_ok=True)
     srcs = sources()
     objs = compile_all(srcs)
-    print("compiled %d source files" % len(srcs))
+    print("compiled %d source files (%d with NON_MATCHING context)" % (len(srcs), sum(map(has_context, srcs))))
     functions = load_functions()
     names = symbols.addresses()
     data_names = data_symbols()
-    placed, data, undefined, removed_refs = c_functions(objs, functions, names, unit_data_symbols())
+    context = context_functions(srcs)
+    placed, data, undefined, removed_refs, ctx = c_functions(objs, functions, names, unit_data_symbols(), context)
+    if args.context_deps:
+        deps = context_deps(srcs, placed)
+        for name, addr, src, reason in deps:
+            print("  %08x %-44s %s: %s" % (addr, name, src, reason))
+        print("%d of %d placed C functions depend on the NON_MATCHING context" % (len(deps), len(placed)))
+        return 0
     if args.objects:
-        # Committed files only (CI): every C function names a table entry and fits it (the
-        # size is not checked under NON_MATCHING: such C need not fit yet).
+        # Committed files only (CI): every C function names a table entry, and every placed one fits it (a context
+        # function need not fit yet).
         print(
-            "checked %d C functions against config/%s/functions.csv%s"
-            % (len(placed), VERSION, " (NON_MATCHING)" if NON_MATCHING else "")
+            "checked %d C functions and %d NON_MATCHING context functions against config/%s/functions.csv"
+            % (len(placed), len(ctx), VERSION)
         )
         return 0
     image_size = ORIG.stat().st_size
-    leaves = leaf_bodies(objs, functions, names)
+    leaves = leaf_bodies(objs, functions, names, {c[4] for c in ctx})
     if removed_refs - set(leaves):
         raise BuildError(
             "placed code refers to %s, which symbols/removed.csv says the linker removed"
             % ", ".join(sorted(removed_refs - set(leaves)))
         )
-    write_base_and_script(placed, data, undefined, functions, names, data_names, image_size, removed_refs)
+    write_base_and_script(placed, data, undefined, functions, names, data_names, image_size, removed_refs, ctx)
     link()
     branch_nops(placed)
     inlined = linker_inline(placed, leaves)
     print("placed %d C functions (%d bytes)" % (len(placed), sum(p[3] for p in placed)))
+    if ctx:
+        print("NON_MATCHING context: %d functions compiled, not placed" % len(ctx))
     if inlined:
         print("linker inlining: %d calls to one-instruction functions" % len(inlined))
     print(
