@@ -13,6 +13,8 @@
 #define NA_SE_EN_AMOS_VOICE 0x10004B0
 // MsgEvent_PlayError's sound; the N64 game's 0x4806.
 #define NA_SE_SY_ERROR 0x1000772
+// ObjHgdoor's door; the N64 game's 0x298A.
+#define NA_SE_EV_WOOD_DOOR_OPEN_SPEEDY 0x10003E0
 // EnHitTag's rupee sound; the N64 game's 0x4803.
 #define NA_SE_SY_GET_RUPY 0x100076F
 
