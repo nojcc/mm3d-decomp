@@ -147,7 +147,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 001df798,Object_IsLoaded,,,
 001e0c24,SurfaceType_IsFloorConveyor,,,
 001e0ef8,Play_InCsMode,,,
-001e0f24,BgCheck_EntityRaycastFloor3,,,
+001e0f24,FUN_001e0f24,,BgCheck_EntityRaycastFloor3,"byte match with this counterpart; ambiguous: 3 zeldaret functions and 2 game functions share its code shape, and its only evidence was a call to BgCheck_RaycastFloorImpl, named but not placed, so not itself a checked claim"
 001e11ac,UiWidget_SetVisible,,,
 001e124c,Message_DisplayOcarinaStaff,,,
 001e4fdc,func_800E0348,,,
@@ -219,7 +219,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 002116b8,Player_ResetLook,,,
 00212988,Actor_MoveWithGravity,,,
 00212bcc,CollisionCheck_SetAC,,,
-002130a4,CollisionCheck_SetOC,,,
+002130a4,FUN_002130a4,,CollisionCheck_SetOC,"byte match with this counterpart; ambiguous: 0 zeldaret functions and 2 game functions share its code shape, and its only evidence was a call to FrameAdvance_IsEnabled, named but not placed, so not itself a checked claim"
 0021312c,Play_GetCamera,,,
 00213c20,Actor_Find,,,
 00213c54,FaceChange_UpdateBlinkingNonHuman,,,
@@ -252,7 +252,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0022189c,SurfaceType_GetFloorType,,,
 0022201c,BgCheck_EntityRaycastFloor5_2,,,
 00222284,DynaPoly_GetActor,,,
-00222530,BgCheck_EntityRaycastFloor7,,,
+00222530,FUN_00222530,,BgCheck_EntityRaycastFloor7,"byte match with this counterpart; ambiguous: 2 zeldaret functions and 2 game functions share its code shape, and its only evidence was a call to BgCheck_RaycastFloorImpl, named but not placed, so not itself a checked claim"
 00222fd8,Math_SmoothStepToF,,,
 002230e8,Motion_GetLook,,,
 00223edc,Model_Update,,,
@@ -317,7 +317,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0025f5d4,OceffSpot_End,,,
 00260a28,Math_Vec3s_Copy,,,
 00260a44,SubS_TimePathing_FillKnots,,,
-00260c28,EnBigokuta_ValidatePictograph,,,
+00260c28,FUN_00260c28,,EnBigokuta_ValidatePictograph,"byte match with this counterpart; ambiguous: 2 zeldaret functions and 2 game functions share its code shape, and its only evidence was a call to Snap_ValidatePictograph, named but not placed, so not itself a checked claim"
 00260f6c,Quake_CallbackType5,,,
 0026142c,Actor_FindNearby,,,
 0026978c,Math3D_CosOut,,,
@@ -377,7 +377,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 002b4ba8,EnGirlA_CanBuyBombBag30BombShop,,,
 002b4c70,Collider_SetSphere,,,
 002b4ea8,Cutscene_GetCueChannel,,,
-002b8a4c,FUN_002b8a4c,,EnGirlA_CanBuyShieldHero,"byte match with this counterpart; ambiguous: 2 game functions share its code shape"
+002b8a4c,FUN_002b8a4c,,EnGirlA_CanBuyShieldHero,byte match with this counterpart; ambiguous: 2 game functions share its code shape
 002b8bac,BgCheck_InitializeStaticLookup,,,
 002b97dc,EnMs_Sell,,,
 002b9848,EnMs_Talk,,,
@@ -515,7 +515,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 003791fc,ObjMine_GetUnitVec3f,,,
 0037c6d4,EnFamos_DeathFade,,,
 0037c800,EnMinideath_Dead,,,
-00380010,EnBigpo_ScoopSoulFadingAway,,,
+00380010,FUN_00380010,,EnBigpo_ScoopSoulFadingAway,"byte match with this counterpart; ambiguous: 2 zeldaret functions and 1 game functions share its code shape, and its only evidence was a call to EnBigpo_AdjustPoAlpha, named but not placed, so not itself a checked claim"
 00381524,func_80B41CBC,,,
 00382300,FUN_00382300,,func_80B9FDDC,"byte match with this counterpart; ambiguous: 2 zeldaret functions and 2 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 003831ac,func_80B9849C,,,
@@ -696,7 +696,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0046ac88,func_8096EC4C,,,
 0046b040,EnDinofos_ChooseAction,,,
 0046b7cc,TransitionCircle_SetType,,,
-0046bf8c,Animation_Change,,,
+0046bf8c,FUN_0046bf8c,,Animation_Change,"byte match with this counterpart; ambiguous: 4 zeldaret functions and 1 game functions share its code shape, and its only evidence was a call to Animation_ChangeImpl, named but not placed, so not itself a checked claim"
 0046d0c0,EnBigpo_WaitingForDampe,,,
 0046e3c8,DmStk_ClockTower_WaitForDropOcarinaCutsceneToEnd,,,
 0046e4d0,FUN_0046e4d0,,func_80B1606C,"byte match with this counterpart; ambiguous: func_80B15E0C and func_80B1606C share its code shape (a sound, a flag, an action), and no placed caller, table or literal pool names it yet; the sound (0x10002B6, switch off) and the action it sets (func_80B160DC) are mm's func_80B1606C's"
@@ -767,7 +767,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 004c0b7c,Schedule_Nop,,,
 004c0b84,Schedule_CheckTimeRangeL,,,
 004c0c4c,Schedule_CheckTimeRangeS,,,
-004c0d6c,BgCheck_EntityRaycastFloor1,,,
+004c0d6c,FUN_004c0d6c,,BgCheck_EntityRaycastFloor1,"byte match with this counterpart; ambiguous: 2 zeldaret functions and 1 game functions share its code shape, and its only evidence was a call to BgCheck_RaycastFloorImpl, named but not placed, so not itself a checked claim"
 004c1428,EnToto_HandleTalk_SoundCheck_WaitAdvanceText,,,
 004c2a5c,func_80938958,,,
 004c2a80,func_80936F24,,,
@@ -779,7 +779,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 004c60d4,func_80AF6DE0,,,
 004c6ea0,FUN_004c6ea0,,Flags_SetTreasure,"byte match with this counterpart; ambiguous: 4 zeldaret functions and 3 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 004c6eb8,Flags_SetCollectible,,,
-004c6fe4,ActorShadow_DrawWhiteCircle,,,
+004c6fe4,FUN_004c6fe4,,ActorShadow_DrawWhiteCircle,"byte match with this counterpart; ambiguous: 1 zeldaret functions and 2 game functions share its code shape, and its only evidence was a call to ActorShadow_Draw, named but not placed, so not itself a checked claim"
 004c8694,CollisionCheck_HitEffects,,,
 004cb20c,EnKujiya_SetupWait,,,
 004cb860,EnMaYto_KeepLookingForRomani,,,
@@ -875,14 +875,14 @@ vaddr,name,mangled,candidate,candidate_evidence
 00503a00,MsgEvent_Autotalk,,,
 00503ab4,FUN_00503ab4,,Flags_GetClearTemp,"byte match with this counterpart; ambiguous: 4 zeldaret functions and 3 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 00503b04,FUN_00503b04,,Actor_WorldDistXZToPoint,"byte match with this counterpart; ambiguous: 30 zeldaret functions and 49 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
-00503c6c,CollisionCheck_SetSphereHitFX,,,
-00504b30,CollisionCheck_OC_JntSphVsCyl,,,
-00504c0c,CollisionCheck_OC_CylVsJntSph,,,
+00503c6c,FUN_00503c6c,,CollisionCheck_SetSphereHitFX,"byte match with this counterpart; ambiguous: 3 zeldaret functions and 3 game functions share its code shape, and its only evidence was a call to CollisionCheck_HitEffects, named but not placed, so not itself a checked claim"
+00504b30,FUN_00504b30,,CollisionCheck_OC_JntSphVsCyl,"byte match with this counterpart; ambiguous: 0 zeldaret functions and 2 game functions share its code shape, and its only evidence was a call to CollisionCheck_SetOCvsOC and Math3D_SphVsCylOverlap, named but not placed, so not itself a checked claim"
+00504c0c,FUN_00504c0c,,CollisionCheck_OC_CylVsJntSph,"byte match with this counterpart; ambiguous: 0 zeldaret functions and 2 game functions share its code shape, and its only evidence was a call to CollisionCheck_SetOCvsOC and Math3D_SphVsCylOverlap, named but not placed, so not itself a checked claim"
 00508328,func_005081C8,,,
 005085d4,Player_IsFacingActor,,,
 00508644,func_80B8330C,,,
-005089d8,CollisionCheck_SetCylHitFX,,,
-00508a4c,CollisionCheck_SetQuadHitFX,,,
+005089d8,FUN_005089d8,,CollisionCheck_SetCylHitFX,"byte match with this counterpart; ambiguous: 3 zeldaret functions and 3 game functions share its code shape, and its only evidence was a call to CollisionCheck_HitEffects, named but not placed, so not itself a checked claim"
+00508a4c,FUN_00508a4c,,CollisionCheck_SetQuadHitFX,"byte match with this counterpart; ambiguous: 3 zeldaret functions and 3 game functions share its code shape, and its only evidence was a call to CollisionCheck_HitEffects, named but not placed, so not itself a checked claim"
 00508ac0,CollisionCheck_SetTrisHitFX,,,
 00508ff8,EffectSsIceBlock_Spawn,,,
 0050af0c,BgCheck_EntityRaycastFloor6,,,
@@ -938,7 +938,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0055c2bc,func_80894454,,,
 00560a08,func_80BE60D0,,,
 005662e0,EnMinislime_Disappear,,,
-005681b4,EnDemoheishi_Talk,,,
+005681b4,FUN_005681b4,,EnDemoheishi_Talk,"byte match with this counterpart; ambiguous: 2 zeldaret functions and 1 game functions share its code shape, and its only evidence was a call to EnDemoheishi_SetupIdle, named but not placed, so not itself a checked claim"
 0056af2c,EnDinofos_Idle,,,
 0056c7b0,EnBaguo_EmergeFromUnderground,,,
 0056da68,ObjWturn_Idle,,,

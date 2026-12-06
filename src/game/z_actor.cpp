@@ -2,7 +2,7 @@
 /* From zeldaret/oot3d (https://github.com/zeldaret/oot3d, CC0-1.0), commit 3a4fc4f9f99711d7935be6e21956f01e4fb8566b,
  * src/game/z_actor.cpp. Function bodies unchanged: Actor_Kill, Actor_Find, Actor_IsFacingAndNearPlayer, Actor_SetScale,
  * FUN_00503b04, Actor_ApplyDamage, Actor_IsFacingPlayer, FUN_004e81c4, ActorShape_Init,
- * ActorShadow_DrawWhiteCircle, ActorShadow_DrawHorse, Actor_ProcessInitChain; Actor_IsFacingAndNearPlayer's
+ * FUN_004c6fe4, ActorShadow_DrawHorse, Actor_ProcessInitChain; Actor_IsFacingAndNearPlayer's
  * yDistToPlayer is MM's playerHeightRel. The Actor fields they read are MM3D's (include/z3Dactor.h). From zeldaret/mm
  * (https://github.com/zeldaret/mm, CC0-1.0), commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/code/z_actor.c:
  * FUN_004e81bc and the Flags_* functions (the switch and collectible flags too); FUN_004d42d4 has
@@ -165,7 +165,7 @@ void ActorShape_Init(ActorShape* shape, f32 yOffset, ActorShadowFunc shadowDraw,
     shape->shadowAlpha = 255;
 }
 
-void ActorShadow_DrawWhiteCircle(Actor* actor, Lights* lights, PlayState* play) {
+void FUN_004c6fe4(Actor* actor, Lights* lights, PlayState* play) {
     ActorShadow_Draw(actor, lights, play, 0, &gWhiteColor);
 }
 

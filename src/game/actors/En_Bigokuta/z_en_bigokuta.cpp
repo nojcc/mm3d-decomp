@@ -6,7 +6,7 @@
 
 extern "C" {
 
-s32 EnBigokuta_ValidatePictograph(PlayState* play, Actor* thisx) {
+s32 FUN_00260c28(PlayState* play, Actor* thisx) {
     return Snap_ValidatePictograph(play, thisx, PICTO_VALID_BIG_OCTO, &thisx->focus.pos, &thisx->shape.rot, 280.0f,
                                    1800.0f, -1);
 }
