@@ -1,7 +1,7 @@
 /* armcc 5.04 b82 matched TU. */
-/* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
- * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Maruta/z_en_maruta.c.
- * Function body unchanged but for `this`, which is `self` in C++ as in zeldaret/oot3d. */
+/* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0), commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69,
+ * src/overlays/actors/ovl_En_Maruta/z_en_maruta.c. Function body unchanged but for `this`, which is `self` in C++ as in
+ * zeldaret/oot3d. */
 #include "game/actors/En_Maruta/z_en_maruta.h"
 
 extern "C" {
@@ -16,6 +16,14 @@ void EnMaruta_Flatten(EnMaruta* self, PlayState* play) {
         Math_SmoothStepToF(&self->actor.scale.z, 0.0f, 0.2f, 0.01f, 0.001f);
     } else {
         Math_SmoothStepToF(&self->actor.scale.y, 0.0f, 0.2f, 0.003f, 0.001f);
+    }
+}
+
+void EnMaruta_WaitToFlatten(EnMaruta* self, PlayState* play) {
+    if (self->timer > 150) {
+        self->actor.colChkInfo.health = 0;
+    } else {
+        self->timer++;
     }
 }
 }

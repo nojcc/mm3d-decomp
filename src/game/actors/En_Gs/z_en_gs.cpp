@@ -1,7 +1,7 @@
 /* armcc 5.04 b82 matched TU. */
-/* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
- * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Gs/z_en_gs.c.
- * Function bodies unchanged but for `this`, which is `self` in C++ as in zeldaret/oot3d. */
+/* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0), commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69,
+ * src/overlays/actors/ovl_En_Gs/z_en_gs.c. Function bodies unchanged but for `this`, which is `self` in C++ as in
+ * zeldaret/oot3d. */
 #include "game/actors/En_Gs/z_en_gs.h"
 
 extern "C" {
@@ -28,5 +28,11 @@ f32 func_80998334(EnGs* self, PlayState* play, f32* arg2, f32* arg3, s16* arg4, 
         (*arg4)++;
     }
     return sp2C;
+}
+
+void func_80999A8C(EnGs* self, PlayState* play) {
+    if (self->unk_294-- <= 0) {
+        Actor_Kill(&self->actor);
+    }
 }
 }

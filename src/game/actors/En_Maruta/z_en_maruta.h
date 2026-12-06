@@ -11,7 +11,9 @@ extern "C" {
 
 typedef struct EnMaruta {
     /* 0x000 */ Actor actor;
-} EnMaruta; // size = 0x1F8 (at least)
+    /* 0x1F8 */ char unk_1F8[0xE6];
+    /* 0x2DE */ s16 timer;
+} EnMaruta;
 
 #ifdef __cplusplus
 }

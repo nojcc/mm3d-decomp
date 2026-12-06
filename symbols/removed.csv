@@ -9,3 +9,4 @@ Quake_Remove,"inlined into Quake_RemoveRequest (0x17862C); tools/near_match.py f
 Effect_InitStatus,"inlined into Effect_Init (0x137F28); tools/near_match.py finds no copy (best 0.89, 0x17E218, which stores to other offsets)"
 DynaPoly_EnableCeilingCollision,"unused: no function in the game clears BGACTOR_CEILING_COLLISION_DISABLED (no ldrh/bic #8 pair on bgActorFlags), so armlink removed it"
 DynaPoly_EnableFloorCollision,"unused: no function in the game clears BGACTOR_FLOOR_COLLISION_DISABLED (no ldrh/bic #0x20 pair on bgActorFlags), so armlink removed it"
+EnMaYts_SetFaceExpression,"inlined into every caller: near_match finds no copy (best 0.57 at 0x26B0E8), so armlink removed it"

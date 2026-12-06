@@ -17,7 +17,10 @@ typedef struct EnTotoSpeakData {
 
 typedef struct EnToto {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x7DC];
+    /* 0x1F8 */ char unk_1F8[0x7D5];
+    /* 0x9CD */ u8 timer;
+    /* 0x9CE */ s8 csId;
+    /* 0x9CF */ char unk_9CF[0x5];
     /* 0x9D4 */ EnTotoSpeakData* speakData;
 } EnToto;
 
