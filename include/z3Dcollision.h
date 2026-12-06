@@ -98,6 +98,11 @@ typedef enum ColliderShape {
 
 #define OCELEM_ON (1 << 0) // can have OC collisions
 
+// What an AT collider's damage is (atDmgInfo.dmgFlags), the N64 game's names.
+#define DMG_FIRE_ARROW (1 << 0x0B)
+#define DMG_ICE_ARROW (1 << 0x0C)
+#define DMG_LIGHT_ARROW (1 << 0x0D)
+
 typedef void (*ColChkApplyFunc)(struct PlayState*, CollisionCheckContext*, Collider*);
 typedef void (*ColChkVsFunc)(struct PlayState*, CollisionCheckContext*, Collider*, Collider*);
 typedef s32 (*ColChkLineFunc)(struct PlayState*, CollisionCheckContext*, Collider*, Vec3f*, Vec3f*);

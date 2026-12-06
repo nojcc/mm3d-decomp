@@ -2,7 +2,8 @@
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/code/z_play.c.
  * Function bodies unchanged but for `this`, which is `self` in C++ as in zeldaret/oot3d; MM3D's
- * SCREEN_WIDTH and SCREEN_HEIGHT are its own (include/z3Dgfx.h). */
+ * SCREEN_WIDTH and SCREEN_HEIGHT are its own (include/z3Dgfx.h); Play_SetCameraFov's empty `if (1) {}`
+ * is left out. */
 #include "global.h"
 
 extern "C" {
@@ -53,5 +54,20 @@ void Play_GetScreenPos(PlayState* self, Vec3f* worldPos, Vec3f* screenPos) {
 
     screenPos->x = (SCREEN_WIDTH / 2) + (screenPos->x * invW * (SCREEN_WIDTH / 2));
     screenPos->y = (SCREEN_HEIGHT / 2) - (screenPos->y * invW * (SCREEN_HEIGHT / 2));
+}
+
+s32 Play_SetCameraFov(PlayState* self, s16 camId, f32 fov) {
+    s32 successfullySet = Camera_SetViewParam(self->cameraPtrs[camId], CAM_VIEW_FOV, &fov) & 1;
+
+    return successfullySet;
+}
+
+void Play_ClearCamera(PlayState* self, s16 camId) {
+    s16 camIdx = (camId == CAM_ID_NONE) ? self->activeCamId : camId;
+
+    if (self->cameraPtrs[camIdx] != NULL) {
+        Camera_ChangeStatus(self->cameraPtrs[camIdx], CAM_STATUS_INACTIVE);
+        self->cameraPtrs[camIdx] = NULL;
+    }
 }
 }

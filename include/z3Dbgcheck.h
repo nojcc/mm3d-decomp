@@ -11,6 +11,9 @@
 struct Actor;
 
 #define SS_NULL 0xFFFF
+
+// A floor's kind (SurfaceType_GetFloorType); the N64 game's FLOOR_TYPE_8 is the only one named here.
+#define FLOOR_TYPE_8 8
 #define BGCHECK_Y_MIN -32000.0f // what a floor raycast that hits nothing returns
 
 #define COLPOLY_GET_NORMAL(n) ((n) * (1.0f / 32767))

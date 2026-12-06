@@ -121,4 +121,18 @@ s32 SubS_MoveActorToPoint(Actor* actor, Vec3f* point, s16 rotStep) {
     SubS_GetDistSqAndOrientPoints(point, &actor->world.pos, &distSqAfter);
     return ((offsetBefore.z > 0.0f) && (offsetAfter.z <= 0.0f)) ? true : false;
 }
+
+Actor* SubS_FindActor(PlayState* play, Actor* actorListStart, u8 actorCategory, s16 actorId) {
+    Actor* actor = actorListStart;
+
+    if (actor == NULL) {
+        actor = play->actorCtx.actorLists[actorCategory].head;
+    }
+
+    while ((actor != NULL) && (actorId != actor->id)) {
+        actor = actor->next;
+    }
+
+    return actor;
+}
 }

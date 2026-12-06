@@ -52,4 +52,13 @@ s32 Camera_CheckValidMode(Camera* camera, s16 mode) {
         return mode | 0x80000000;
     }
 }
+
+s32 Camera_ChangeSetting(Camera* camera, s16 setting) {
+    s32 settingChangeSuccessful = Camera_ChangeSettingFlags(camera, setting, 0);
+
+    if (settingChangeSuccessful >= 0) {
+        camera->bgCamIndex = -1;
+    }
+    return settingChangeSuccessful;
+}
 }
