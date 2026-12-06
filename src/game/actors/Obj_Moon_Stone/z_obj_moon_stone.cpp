@@ -12,4 +12,13 @@ void func_80C0670C(ObjMoonStone* self, PlayState* play) {
         func_80C0662C(self);
     }
 }
+
+void ObjMoonStone_Update(Actor* thisx, PlayState* play) {
+    ObjMoonStone* self = (ObjMoonStone*)thisx;
+    Player* player = GET_PLAYER(play);
+
+    if (!(player->stateFlags1 & (PLAYER_STATE1_2 | PLAYER_STATE1_DEAD | PLAYER_STATE1_200 | PLAYER_STATE1_10000000))) {
+        self->actionFunc(self, play);
+    }
+}
 }

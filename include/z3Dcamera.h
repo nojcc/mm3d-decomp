@@ -31,7 +31,9 @@ typedef struct Camera {
     /* 0x15C */ int16_t bgCamIndex; // the scene's camera data in use, or -1
     /* 0x15E */ char unk_15E[0x2];
     /* 0x160 */ int16_t stateFlags; // CAM_STATE_*
-    /* 0x162 */ char unk_162[0x10];
+    /* 0x162 */ char unk_162[0xC];
+    /* 0x16E */ int16_t roll; // Play_SetCameraRoll's
+    /* 0x170 */ char unk_170[0x2];
     /* 0x172 */ int16_t animState; // the camera function's step
     /* 0x174 */ char unk_174[0x4];
     /* 0x178 */ int16_t camId; // its index in PlayState.cameraPtrs
@@ -91,6 +93,7 @@ typedef struct View {
 
 // Camera_SetViewParam's flags and Camera_ChangeStatus's statuses, the N64 game's names.
 #define CAM_VIEW_FOV (1 << 5)
+#define CAM_STATUS_ACTIVE 7
 #define CAM_STATUS_INACTIVE 0x100
 
 #endif

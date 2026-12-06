@@ -3,7 +3,9 @@
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/code/sys_math3d.c.
  * Function bodies unchanged; IS_ZERO's threshold is MM3D's (include/macros.h). Math3D_PointOnDirectedLine
  * and Math3D_Plane are static here: MM3D inlines them into their callers and has no copy of its own.
- * Math3D_TriChkPointParaXIntersect: mm passes detMax 300.0f to Math3D_TriChkPointParaXImpl; MM3D passes 10.0f. */
+ * Math3D_TriChkPointParaXIntersect: mm passes detMax 300.0f to Math3D_TriChkPointParaXImpl; MM3D passes 10.0f.
+ * Math3D_UDistPlaneToPos keeps the distance in a variable before fabsf (with the call as fabsf's argument the
+ * result lands in s1, not s0). */
 #include "global.h"
 
 extern "C" {
@@ -234,6 +236,12 @@ f32 Math3D_DistPlaneToPos(f32 nx, f32 ny, f32 nz, f32 originDist, Vec3f* p) {
         return 0.0f;
     }
     return Math3D_PlaneF(nx, ny, nz, originDist, p) / normMagnitude;
+}
+
+f32 Math3D_UDistPlaneToPos(f32 nx, f32 ny, f32 nz, f32 originDist, Vec3f* p) {
+    f32 dist = Math3D_DistPlaneToPos(nx, ny, nz, originDist, p);
+
+    return fabsf(dist);
 }
 
 s32 Math3D_TriChkPointParaXIntersect(Vec3f* v0, Vec3f* v1, Vec3f* v2, f32 nx, f32 ny, f32 nz, f32 originDist, f32 y,

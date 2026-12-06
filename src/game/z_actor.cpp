@@ -43,6 +43,14 @@ Actor* Actor_Find(ActorContext* actorCtx, s32 actorId, s32 actorCategory) {
     return NULL;
 }
 
+static bool func_800B7118(Player* player) {
+    return player->stateFlags1 & PLAYER_STATE1_ITEM_AIMED;
+}
+
+bool func_800B7128(Player* player) {
+    return func_800B7118(player) && (player->unk_ACC != 0);
+}
+
 s32 Actor_IsFacingAndNearPlayer(Actor* actor, f32 range, s16 maxAngle) {
     const s16 yawDiff = actor->yawTowardsPlayer - actor->shape.rot.y;
 

@@ -9,9 +9,15 @@
 extern "C" {
 #endif
 
+struct ObjMoonStone;
+
+typedef void (*ObjMoonStoneActionFunc)(struct ObjMoonStone*, PlayState*);
+
 typedef struct ObjMoonStone {
     /* 0x000 */ Actor actor;
-} ObjMoonStone; // size = 0x1F8 (at least)
+    /* 0x1F8 */ char unk_1F8[0x58];
+    /* 0x250 */ ObjMoonStoneActionFunc actionFunc;
+} ObjMoonStone; // size = 0x254 (at least)
 
 void func_80C0662C(ObjMoonStone* self); // 0x4FE3F0
 

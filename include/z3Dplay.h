@@ -94,7 +94,9 @@ typedef struct PlayState {
     /* 0xC474 */ char unk_C474[0x74];
     /* 0xC4E8 */ u16* setupExitList;         // the scene setup's exits, entrances indexed by an actor's exit number
     /* 0xC4EC */ struct Path* setupPathList; // the scene setup's paths (SubS_GetAdditionalPath)
-    /* 0xC4F0 */ char unk_C4F0[0x39];
+    /* 0xC4F0 */ char unk_C4F0[0x10];
+    /* 0xC500 */ s32 cutsceneFlags[10]; // words in MM3D (CutsceneFlags_UnsetAll stores words); mm's are u16[20]
+    /* 0xC528 */ char unk_C528[0x1];
     /* 0xC529 */ int8_t transitionTrigger; // TRANS_TRIGGER_START (20) requests a scene transition
     /* 0xC52A */ char unk_C52A[0x4];
     /* 0xC52E */ int16_t nextEntrance;
