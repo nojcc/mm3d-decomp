@@ -211,7 +211,10 @@ struct AnimationHeader;
 // the functions here read it.
 typedef struct DynaPolyActor {
     /* 0x000 */ struct Actor actor;
-    /* 0x1F8 */ char unk_1F8[0xE];
+    /* 0x1F8 */ char unk_1F8[0x4];
+    /* 0x1FC */ f32 pushForce;
+    /* 0x200 */ char unk_200[0x4];
+    /* 0x204 */ s16 yRotation;
     /* 0x206 */ u8 interactFlags; // DYNA_INTERACT_*
     /* 0x207 */ char unk_207[0x1];
 } DynaPolyActor; // size = 0x208 (at least)
@@ -233,6 +236,7 @@ typedef struct DynaPolyActor {
 #define ACTOR_PLAYER 0 // the player's actor id
 
 #define ACTORCAT_PLAYER 2
+#define ACTORCAT_PROP 6
 #define ACTORCAT_COUNT 12
 
 // A CMAB material animation's file (docs/frame.md "Material animations"): the animation's block at
