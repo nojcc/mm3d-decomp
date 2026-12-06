@@ -78,6 +78,36 @@ typedef struct InitChainEntry {
     int32_t value : 16;
 } InitChainEntry; // size = 0x4
 
+typedef enum InitChainType {
+    /* 0x0 */ ICHAINTYPE_U8,
+    /* 0x1 */ ICHAINTYPE_S8,
+    /* 0x2 */ ICHAINTYPE_U16,
+    /* 0x3 */ ICHAINTYPE_S16,
+    /* 0x4 */ ICHAINTYPE_U32,
+    /* 0x5 */ ICHAINTYPE_S32,
+    /* 0x6 */ ICHAINTYPE_F32,
+    /* 0x7 */ ICHAINTYPE_F32_DIV1000,
+    /* 0x8 */ ICHAINTYPE_VEC3F,
+    /* 0x9 */ ICHAINTYPE_VEC3F_DIV1000,
+    /* 0xA */ ICHAINTYPE_VEC3S
+} InitChainType;
+
+// From zeldaret/oot3d (CC0-1.0), commit 3a4fc4f9f997, include/ichain.hpp.
+#define ICHAIN(type, member, value, cont) { cont, type, OFFSETOF(Actor, member), value }
+#define ICHAIN_U8(member, val, cont) ICHAIN(ICHAINTYPE_U8, member, val, cont)
+#define ICHAIN_S8(member, val, cont) ICHAIN(ICHAINTYPE_S8, member, val, cont)
+#define ICHAIN_U16(member, val, cont) ICHAIN(ICHAINTYPE_U16, member, val, cont)
+#define ICHAIN_S16(member, val, cont) ICHAIN(ICHAINTYPE_S16, member, val, cont)
+#define ICHAIN_U32(member, val, cont) ICHAIN(ICHAINTYPE_U32, member, val, cont)
+#define ICHAIN_S32(member, val, cont) ICHAIN(ICHAINTYPE_S32, member, val, cont)
+#define ICHAIN_F32(member, val, cont) ICHAIN(ICHAINTYPE_F32, member, val, cont)
+#define ICHAIN_F32_DIV1000(member, val, cont) ICHAIN(ICHAINTYPE_F32_DIV1000, member, val, cont)
+#define ICHAIN_VEC3F(member, val, cont) ICHAIN(ICHAINTYPE_VEC3F, member, val, cont)
+#define ICHAIN_VEC3F_DIV1000(member, val, cont) ICHAIN(ICHAINTYPE_VEC3F_DIV1000, member, val, cont)
+#define ICHAIN_VEC3S(member, val, cont) ICHAIN(ICHAINTYPE_VEC3S, member, val, cont)
+#define ICHAIN_CONTINUE 1
+#define ICHAIN_STOP 0
+
 // Applies one init chain entry to an actor; sIChainHandlers is indexed by InitChainEntry.type.
 typedef void (*IChainHandler)(struct Actor* actor, InitChainEntry* chain);
 extern IChainHandler sIChainHandlers[]; // 0x006890A0
@@ -126,7 +156,10 @@ typedef struct Actor {
     /* 0x0A4 */ CollisionCheckInfo colChkInfo;
     /* 0x0C0 */ ActorShape shape;
     /* 0x0F0 */ Vec3f projectedPos; // the position in projected space
-    /* 0x0FC */ char unk_0FC[0x10];
+    /* 0x0FC */ f32 projectedW;
+    /* 0x100 */ f32 cullingVolumeDistance; // ObjMure3_Init's init chain: mm's three, 4 bytes later
+    /* 0x104 */ f32 cullingVolumeScale;
+    /* 0x108 */ f32 cullingVolumeDownward;
     /* 0x10C */ Vec3f prevPos; // world.pos before this frame's update
     /* 0x118 */ char unk_118[0x2];
     /* 0x11A */ uint16_t textId; // the message a check or a talk opens

@@ -24,9 +24,9 @@ typedef struct ObjMure3 {
     /* 0x218 */ u16 unk164;
 } ObjMure3; // size = 0x21C
 
-extern s16 sRupeeCounts[]; // 0x0068B8FC
-
-void func_8098F5D0(ObjMure3* self); // 0x288FFC
+void func_8098F598(ObjMure3* self);
+void func_8098F5AC(ObjMure3* self, PlayState* play); // 0x2D2148
+void func_8098F5D0(ObjMure3* self);                  // 0x288FFC
 
 #ifdef __cplusplus
 }
