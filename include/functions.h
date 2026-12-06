@@ -108,6 +108,8 @@ s16 CutsceneManager_Start(s16 csId, struct Actor* actor);             // 0x20315
 s16 CutsceneManager_StartWithPlayerCs(s16 csId, struct Actor* actor); // 0x15E880
 f32 Math3D_Dist1DSq(f32 a, f32 b);
 f32 Math3D_Vec3fMagnitudeSq(Vec3f* vec);
+s32 BgCheck_GetWaterSurfaceNoBgIdAlt(struct PlayState* play, CollisionContext* colCtx, f32 x, f32 z, f32* ySurface,
+                                     WaterBox** outWaterBox); // 0x1ECC48
 f32 BgCheck_RaycastFloorImpl(struct PlayState* play, CollisionContext* colCtx, u16 xpFlags, CollisionPoly** outPoly,
                              s32* outBgId, Vec3f* pos, struct Actor* actor, u32 arg7, f32 checkDist,
                              s32 arg9); // 0x227ECC
