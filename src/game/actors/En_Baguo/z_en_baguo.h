@@ -24,8 +24,11 @@ typedef struct EnBaguo {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ char unk_1F8[0x130];
     /* 0x328 */ EnBaguoActionFunc actionFunc;
-    /* 0x32C */ char unk_32C[0x6];
+    /* 0x32C */ char unk_32C[0x4];
+    /* 0x330 */ s16 timer;
     /* 0x332 */ s16 action;
+    /* 0x334 */ char unk_334[0x24];
+    /* 0x358 */ ColliderJntSph collider;
 } EnBaguo;
 
 void EnBaguo_EmergeFromUnderground(EnBaguo* self, PlayState* play); // 0x56C7B0

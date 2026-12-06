@@ -26,4 +26,14 @@ void EnMaruta_WaitToFlatten(EnMaruta* self, PlayState* play) {
         self->timer++;
     }
 }
+
+static void EnMaruta_SetInPositionWhole(EnMaruta* self) {
+    self->actionFunc = EnMaruta_InPositionWhole;
+}
+
+void EnMaruta_RiseThroughFloor(EnMaruta* self, PlayState* play) {
+    if (Math_SmoothStepToF(&self->actor.world.pos.y, self->actor.home.pos.y, 0.4f, 100.0f, 10.0f) == 0.0f) {
+        EnMaruta_SetInPositionWhole(self);
+    }
+}
 }

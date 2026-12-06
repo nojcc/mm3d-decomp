@@ -23,4 +23,16 @@ void func_80938728(ObjBean* self, PlayState* play) {
         func_8093876C(self);
     }
 }
+
+static void func_80938408(ObjBean* self) {
+    Actor_SetScale(&self->dyna.actor, 0.01f);
+    self->actionFunc = func_80938444;
+}
+
+void func_809383D0(ObjBean* self, PlayState* play) {
+    if (self->unk_1B2 <= 0) {
+        self->unk_1FE |= 4;
+        func_80938408(self);
+    }
+}
 }

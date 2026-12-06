@@ -628,3 +628,14 @@ day,address,name,outcome,words_off,reason
 6,002cc500,func_80A3A0AC,match,,mm's code
 6,0047d7a0,EnNnh_Update,near_miss,4,the game loads actionFunc before it saves play in r5
 6,002473ec,EnGirlA_CanBuyFairy,skipped,,"mislabeled: tests func_001F3D5C(0x38) for 0x38, not an empty bottle"
+6,00314d88,func_809383D0,match,,mm's code; unk_1B2 at 0x26E and unk_1FE at 0x2BE
+6,003f11e8,BgDblueMovebg_Destroy,skipped,,"mislabeled: tests a word at 0x21C, no unk_160 cases"
+6,00380a50,func_80A2B1A0,skipped,,"mislabeled: stores 10 or 12 to a byte at 0x210, no shape.rot.z"
+6,004e0834,EnSyatekiDekunuts_WaitToStart,skipped,,"waits for 30, not 20, and the EnSyatekiDekunuts header has no fields at 0x6D4 or 0x730"
+6,003bda74,func_80966FEC,skipped,,MM3D multiplies the star count by 100 and has no SetupAction call; the EnWeatherTag header lacks gSkyboxNumStars
+6,003be164,func_80A84FB4,skipped,,ObjPurify_IsPurified's table at 0x68BAB8 and its two week-event bits are not declared
+6,003628e4,EnMaruta_RiseThroughFloor,match,,mm's code; actionFunc at 0x1F8
+6,00548ab0,EnTrt_NodOff,match,,"MM3D's frame counts 30 and 6, the index tested against 3"
+6,0054ec58,EnBaguo_PostDetonation,match,,"MM3D's frame count, past 38"
+6,00340c50,BgKin2Fence_PlayOpenCutscene,skipped,,MM3D sets no switch flag here; the fence header lacks 0x264 and 0x268
+6,002b5054,EnTimeTag_KickOut_Transition,skipped,,"MM3D stores the entrance 0xD260 itself, with no exit list or type test"
