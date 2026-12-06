@@ -4,7 +4,12 @@
  * from zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0), commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69,
  * src/code/z_collision_check.c, bodies unchanged: the colliders are in include/z3Dcollision.h. The static ones are
  * inlined into their callers in MM3D, which has no copy of them of its own. MM3D's cylinders and spheres hold a Vec3f
- * position (Cylinderf, Spheref), so the OC functions copy it with Math_Vec3f_Copy where mm converts a Vec3s. */
+ * position (Cylinderf, Spheref), so the OC functions copy it with Math_Vec3f_Copy where mm converts a Vec3s.
+ * The reset functions are named by the collider they walk: a JntSph element is 0x50 bytes, a Tris element 0x5C.
+ * A cylinder's and a sphere's resets compile to the same code (both a base and one element at +0x18), so those
+ * copies are FUN_<address>, with mm's Collider_ResetCylinderAT and Collider_ResetCylinderOC as candidates.
+ * MM3D's reset helpers clear the flags before the pointers (the game's byte and word stores, which armcc keeps in
+ * source order, are in that order); mm clears the pointers first. */
 #include "global.h"
 
 extern "C" {
@@ -317,5 +322,119 @@ void CollisionCheck_ResetDamage(CollisionCheckInfo* info) {
     info->atHitEffect = 0;
     info->acHitEffect = 0;
     info->displacement.x = info->displacement.y = info->displacement.z = 0.0f;
+}
+
+static void Collider_ResetATBase(PlayState* play, Collider* col) {
+    col->atFlags &= ~(AT_HIT | AT_BOUNCED);
+    col->at = NULL;
+}
+
+static void Collider_ResetOCBase(PlayState* play, Collider* col) {
+    col->ocFlags1 &= ~OC1_HIT;
+    col->oc = NULL;
+    col->ocFlags2 &= ~OC2_HIT_PLAYER;
+}
+
+static void Collider_ResetATElementUnk(PlayState* play, ColliderElement* elem) {
+}
+
+static void Collider_ResetATElement(PlayState* play, ColliderElement* elem) {
+    elem->atElemFlags &= ~ATELEM_HIT;
+    elem->atElemFlags &= ~ATELEM_DREW_HITMARK;
+    elem->atHit = NULL;
+    elem->atHitElem = NULL;
+    Collider_ResetATElementUnk(play, elem);
+}
+
+static void Collider_ResetOCElement(PlayState* play, ColliderElement* elem) {
+    elem->ocElemFlags &= ~OCELEM_HIT;
+}
+
+static s32 Collider_ResetJntSphElementAT(PlayState* play, ColliderJntSphElement* jntSphElem) {
+    Collider_ResetATElement(play, &jntSphElem->base);
+    return 1;
+}
+
+static s32 Collider_ResetJntSphElementOC(PlayState* play, ColliderJntSphElement* jntSphElem) {
+    Collider_ResetOCElement(play, &jntSphElem->base);
+    return 1;
+}
+
+static s32 Collider_ResetTrisElementOC(PlayState* play, ColliderTrisElement* trisElem) {
+    Collider_ResetOCElement(play, &trisElem->base);
+    return 1;
+}
+
+s32 Collider_ResetJntSphAT(PlayState* play, Collider* col) {
+    ColliderJntSphElement* jntSphElem;
+    ColliderJntSph* jntSph = (ColliderJntSph*)col;
+
+    Collider_ResetATBase(play, &jntSph->base);
+    for (jntSphElem = jntSph->elements; jntSphElem < &jntSph->elements[jntSph->count]; jntSphElem++) {
+        Collider_ResetJntSphElementAT(play, jntSphElem);
+    }
+    return 1;
+}
+
+s32 Collider_ResetJntSphOC(PlayState* play, Collider* col) {
+    ColliderJntSphElement* jntSphElem;
+    ColliderJntSph* jntSph = (ColliderJntSph*)col;
+
+    Collider_ResetOCBase(play, &jntSph->base);
+    for (jntSphElem = jntSph->elements; jntSphElem < &jntSph->elements[jntSph->count]; jntSphElem++) {
+        Collider_ResetJntSphElementOC(play, jntSphElem);
+    }
+    return 1;
+}
+
+s32 Collider_ResetTrisOC(PlayState* play, Collider* col) {
+    ColliderTrisElement* trisElem;
+    ColliderTris* tris = (ColliderTris*)col;
+
+    Collider_ResetOCBase(play, &tris->base);
+    for (trisElem = tris->elements; trisElem < &tris->elements[tris->count]; trisElem++) {
+        Collider_ResetTrisElementOC(play, trisElem);
+    }
+    return 1;
+}
+
+s32 FUN_0020f6d0(PlayState* play, Collider* col) {
+    ColliderCylinder* cyl = (ColliderCylinder*)col;
+
+    Collider_ResetATBase(play, &cyl->base);
+    Collider_ResetATElement(play, &cyl->elem);
+    return 1;
+}
+
+s32 FUN_0034eebc(PlayState* play, Collider* col) {
+    ColliderCylinder* cyl = (ColliderCylinder*)col;
+
+    Collider_ResetATBase(play, &cyl->base);
+    Collider_ResetATElement(play, &cyl->elem);
+    return 1;
+}
+
+s32 FUN_0034eef0(PlayState* play, Collider* col) {
+    ColliderCylinder* cyl = (ColliderCylinder*)col;
+
+    Collider_ResetOCBase(play, &cyl->base);
+    Collider_ResetOCElement(play, &cyl->elem);
+    return 1;
+}
+
+s32 FUN_0038c228(PlayState* play, Collider* col) {
+    ColliderCylinder* cyl = (ColliderCylinder*)col;
+
+    Collider_ResetOCBase(play, &cyl->base);
+    Collider_ResetOCElement(play, &cyl->elem);
+    return 1;
+}
+
+s32 FUN_0038c260(PlayState* play, Collider* col) {
+    ColliderCylinder* cyl = (ColliderCylinder*)col;
+
+    Collider_ResetOCBase(play, &cyl->base);
+    Collider_ResetOCElement(play, &cyl->elem);
+    return 1;
 }
 }
