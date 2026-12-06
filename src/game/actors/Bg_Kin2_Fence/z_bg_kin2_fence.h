@@ -17,6 +17,8 @@ typedef struct BgKin2Fence {
     /* 0x000 */ DynaPolyActor dyna;
     /* 0x20C */ char unk_20C[0x160];
     /* 0x36C */ BgKin2FenceActionFunc actionFunc;
+    /* 0x370 */ char unk_370[0x2];
+    /* 0x372 */ s8 waitBeforeOpenTimer;
 } BgKin2Fence;
 
 void BgKin2Fence_DoNothing(BgKin2Fence* self, PlayState* play); // 0x541010
