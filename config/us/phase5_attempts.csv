@@ -362,3 +362,14 @@ day,address,name,outcome,words_off,reason
 3,00508644,func_80B8330C,match,,
 3,00539090,func_80999A8C,match,,
 3,00196c24,func_80B79A24,skipped,,"not this function: the game's switch returns true for 0, 10 and 11, not 1, 2 and 3"
+3,003119c0,func_80B7F0A4,match,,
+3,003eccf4,EnHonotrap_SetupEyeIdle2,match,,
+3,00320b38,func_80ACE4C8,match,,
+3,00373b8c,func_80A3A484,match,,
+3,003b58ec,ShotSun_Destroy,match,,
+3,0046e82c,func_80B97E0C,match,,
+3,0047fc24,EnMinifrog_UpdateMissingFrog,match,,
+3,004ee8fc,EnNiw_Trigger,match,,
+3,00314fcc,EnHonotrap_EyeClose2,blocked,,the game tail-calls EnHonotrap_SetupEyeIdle2; with no second caller (EnHonotrap_Init) in the TU armcc inlines it (68 bytes for 36)
+3,00269b14,EnOssan_WaitForBlink,skipped,,not EnOssan's: the copy reads blinkTimer at 0x4DA and blinkFunc at 0x4DC (EnOssan's are at 0xBEE and 0xBF0); another shopkeeper's
+3,0047df34,func_809622FC,blocked,,"passes sAnimationInfo, a static at the start of EnFu's .data with the rest of the file's statics before any placed data"
