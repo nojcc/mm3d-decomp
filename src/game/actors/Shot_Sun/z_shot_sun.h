@@ -13,10 +13,17 @@ extern "C" {
 #define SHOTSUN_FAIRY_SPAWNER_SUNS 0x40
 #define SHOTSUN_FAIRY_SPAWNER_STORMS 0x41
 
+struct ShotSun;
+
+typedef void (*ShotSunActionFunc)(struct ShotSun*, PlayState*);
+
 typedef struct ShotSun {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ ColliderCylinder collider;
+    /* 0x250 */ ShotSunActionFunc actionFunc;
 } ShotSun;
+
+void ShotSun_TriggerFairy(ShotSun* self, PlayState* play); // 0x345028
 
 #ifdef __cplusplus
 }

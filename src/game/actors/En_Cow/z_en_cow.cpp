@@ -17,4 +17,13 @@ void EnCow_CheckForEmptyBottle(EnCow* self, PlayState* play) {
         }
     }
 }
+
+void EnCow_GiveMilkWait(EnCow* self, PlayState* play) {
+    if (Actor_HasParent(&self->actor, play)) {
+        self->actor.parent = NULL;
+        self->actionFunc = EnCow_GiveMilkEnd;
+    } else {
+        Actor_OfferGetItem(&self->actor, play, GI_MILK, 10000.0f, 100.0f);
+    }
+}
 }

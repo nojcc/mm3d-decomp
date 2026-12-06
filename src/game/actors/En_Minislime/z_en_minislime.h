@@ -14,6 +14,10 @@ struct EnMinislime;
 
 typedef void (*EnMinislimeActionFunc)(struct EnMinislime*, PlayState*);
 
+// From zeldaret/mm's z_en_bigslime.h: the Gekko room's top.
+#define GBT_ROOM_5_CENTER_Y -390.0f
+#define GBT_ROOM_5_MAX_Y (GBT_ROOM_5_CENTER_Y + 300.0f)
+
 typedef enum {
     /* 0x0 */ MINISLIME_DISAPPEAR, // Either Bigslime is active or Gekko is defeated
     /* 0x1 */ MINISLIME_INIT_FALL, // Initial fall when Gekko first calls

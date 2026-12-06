@@ -639,3 +639,8 @@ day,address,name,outcome,words_off,reason
 6,0054ec58,EnBaguo_PostDetonation,match,,"MM3D's frame count, past 38"
 6,00340c50,BgKin2Fence_PlayOpenCutscene,skipped,,MM3D sets no switch flag here; the fence header lacks 0x264 and 0x268
 6,002b5054,EnTimeTag_KickOut_Transition,skipped,,"MM3D stores the entrance 0xD260 itself, with no exit list or type test"
+6,0057bd68,EnCow_GiveMilkWait,match,,mm's code
+6,0058c150,OceffSpot_GrowCylinder,match,,"MM3D's frame rate: steps by 1/30, clamps at 1, waits 90"
+6,002ac29c,ShotSun_UpdateForOcarina,match,,mm's code; lastPlayedSong at msgCtx+0x34A
+6,00522898,EnMinislime_MoveToBigslime,match,,mm's code
+6,0043e820,TransitionWipe5_Start,skipped,,"MM3D's speeds (0.1, 0.05, 0.2) and colours (0xFF, -1) differ from mm's; TransitionWipe5 has no header"
