@@ -517,11 +517,25 @@ def main():
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["address", "size", "code", "thumb", "kind"])
         kinds = collections.Counter()
+        kind_of = {}
+        for i, a in enumerate(entries):
+            end = entries[i + 1] if i + 1 < len(entries) else text_hi
+            kind_of[a] = classify(code, text_lo, a, end - a, rows[a], calls)
         for i, a in enumerate(entries):
             end = entries[i + 1] if i + 1 < len(entries) else text_hi
             size = end - a
             csize = size if rows[a] or a & 3 else arm_scan.code_size(code, text_lo, a, size)
-            kind = classify(code, text_lo, a, size, rows[a], calls)
+            if (
+                not rows[a]
+                and not a & 3
+                and csize == size - 4
+                and arm_scan.word(code, text_lo, end - 4) == NOP
+                and kind_of.get(end) == "func"
+                and not rows[end]
+            ):
+                # armlink's --branchnop: the NOP was `b <the next function>`, part of armcc's symbol
+                csize = size
+            kind = kind_of[a]
             kinds[kind] += 1
             w.writerow(["%08x" % a, size, csize, int(rows[a]), kind])
     print("kinds: %s" % ", ".join("%s %d" % kv for kv in sorted(kinds.items())))
