@@ -8,8 +8,9 @@
  * The reset functions are named by the collider they walk: a JntSph element is 0x50 bytes, a Tris element 0x5C.
  * A cylinder's and a sphere's resets compile to the same code (both a base and one element at +0x18), so those
  * copies are FUN_<address>, with mm's Collider_ResetCylinderAT and Collider_ResetCylinderOC as candidates.
- * MM3D's reset helpers clear the flags before the pointers (the game's byte and word stores, which armcc keeps in
- * source order, are in that order); mm clears the pointers first. */
+ * The reset helpers' statements follow the game's stores, which armcc keeps in source order: MM3D's AT and OC
+ * helpers clear the flags before the pointers, where mm clears the pointers first, and Collider_ResetACElement
+ * clears its pointers before hitPos and the flags, where mm clears them last. */
 #include "global.h"
 
 extern "C" {
@@ -190,6 +191,38 @@ void CollisionCheck_OC_CylVsCyl(PlayState* play, CollisionCheckContext* colChkCt
     }
 }
 
+void CollisionCheck_OC_JntSphVsCyl(PlayState* play, CollisionCheckContext* colChkCtx, Collider* leftCol,
+                                   Collider* rightCol) {
+    ColliderJntSph* leftJntSph = (ColliderJntSph*)leftCol;
+    ColliderCylinder* rightCyl = (ColliderCylinder*)rightCol;
+    ColliderJntSphElement* leftJntSphElem;
+    f32 overlapSize;
+
+    if ((leftJntSph->count > 0) && (leftJntSph->elements != NULL) && (leftJntSph->base.ocFlags1 & OCELEM_ON) &&
+        (rightCyl->base.ocFlags1 & OCELEM_ON) && (rightCyl->elem.ocElemFlags & OCELEM_ON)) {
+        for (leftJntSphElem = leftJntSph->elements; leftJntSphElem < &leftJntSph->elements[leftJntSph->count];
+             leftJntSphElem++) {
+            if (!(leftJntSphElem->base.ocElemFlags & OCELEM_ON)) {
+                continue;
+            }
+            if (Math3D_SphVsCylOverlap(&leftJntSphElem->dim.worldSphere, &rightCyl->dim, &overlapSize)) {
+                Vec3f leftPos;
+                Vec3f rightPos;
+
+                Math_Vec3f_Copy(&leftPos, &leftJntSphElem->dim.worldSphere.center);
+                Math_Vec3f_Copy(&rightPos, &rightCyl->dim.pos);
+                CollisionCheck_SetOCvsOC(play, &leftJntSph->base, &leftJntSphElem->base, &leftPos, &rightCyl->base,
+                                         &rightCyl->elem, &rightPos, overlapSize);
+            }
+        }
+    }
+}
+
+void CollisionCheck_OC_CylVsJntSph(PlayState* play, CollisionCheckContext* colChkCtx, Collider* leftCol,
+                                   Collider* rightCol) {
+    CollisionCheck_OC_JntSphVsCyl(play, colChkCtx, rightCol, leftCol);
+}
+
 void CollisionCheck_OC_CylVsSphere(PlayState* play, CollisionCheckContext* colChkCtx, Collider* leftCol,
                                    Collider* rightCol) {
     ColliderCylinder* leftCyl = (ColliderCylinder*)leftCol;
@@ -316,6 +349,122 @@ s32 CollisionCheck_LineOCCheck(PlayState* play, CollisionCheckContext* colChkCtx
     return CollisionCheck_LineOC(play, colChkCtx, a, b, exclusions, numExclusions);
 }
 
+static s32 Collider_SetBase(PlayState* play, Collider* col, Actor* actor, ColliderInit* src) {
+    col->actor = actor;
+    col->colMaterial = src->colMaterial;
+    col->atFlags = src->atFlags;
+    col->acFlags = src->acFlags;
+    col->ocFlags1 = src->ocFlags1;
+    col->ocFlags2 = src->ocFlags2;
+    col->shape = src->shape;
+    return 1;
+}
+
+static s32 Collider_SetBaseType1(PlayState* play, Collider* col, Actor* actor, ColliderInitType1* src) {
+    col->actor = actor;
+    col->colMaterial = src->colMaterial;
+    col->atFlags = src->atFlags;
+    col->acFlags = src->acFlags;
+    col->ocFlags1 = src->ocFlags1;
+    col->ocFlags2 = OC2_TYPE_1;
+    col->shape = src->shape;
+    return 1;
+}
+
+static s32 Collider_SetElementDamageInfoAT(PlayState* play, ColliderElementDamageInfoAT* dest,
+                                           ColliderElementDamageInfoATInit* src) {
+    dest->dmgFlags = src->dmgFlags;
+    dest->effect = src->effect;
+    dest->damage = src->damage;
+    return 1;
+}
+
+static s32 Collider_SetElementDamageInfoAC(PlayState* play, ColliderElementDamageInfoAC* dest,
+                                           ColliderElementDamageInfoACInit* src) {
+    dest->dmgFlags = src->dmgFlags;
+    dest->effect = src->effect;
+    dest->defense = src->defense;
+    return 1;
+}
+
+static s32 Collider_SetElement(PlayState* play, ColliderElement* elem, ColliderElementInit* src) {
+    elem->elemMaterial = src->elemMaterial;
+    Collider_SetElementDamageInfoAT(play, &elem->atDmgInfo, &src->atDmgInfo);
+    Collider_SetElementDamageInfoAC(play, &elem->acDmgInfo, &src->acDmgInfo);
+    elem->atElemFlags = src->atElemFlags;
+    elem->acElemFlags = src->acElemFlags;
+    elem->ocElemFlags = src->ocElemFlags;
+    return 1;
+}
+
+static s32 Collider_SetCylinderDim(PlayState* play, Cylinderf* dest, Cylinderf* src) {
+    *dest = *src;
+    return 1;
+}
+
+static s32 Collider_SetJntSphElementDim(PlayState* play, ColliderJntSphElementDim* dest,
+                                        ColliderJntSphElementDimInit* src) {
+    dest->limbIndex = src->limbIndex;
+    dest->modelSphere = src->modelSphere;
+    dest->scale = src->scale * 0.01f;
+    return 1;
+}
+
+#ifdef NON_MATCHING
+// 7 words off: the game copies the Cylinderf with VLDM/VSTM, where 5.04 b82 copies it with LDM/STM and saves registers
+// for it (docs/compiler.md, "Pure float copies").
+s32 Collider_SetCylinderType1(PlayState* play, ColliderCylinder* dest, Actor* actor, ColliderCylinderInitType1* src) {
+    Collider_SetBaseType1(play, &dest->base, actor, &src->base);
+    Collider_SetElement(play, &dest->elem, &src->elem);
+    Collider_SetCylinderDim(play, &dest->dim, &src->dim);
+    return 1;
+}
+#endif
+
+#ifdef NON_MATCHING
+// 5 words off: the game copies the Cylinderf with VLDM/VSTM, where 5.04 b82 copies it with LDM/STM and saves registers
+// for it (docs/compiler.md, "Pure float copies").
+s32 Collider_SetCylinder(PlayState* play, ColliderCylinder* dest, Actor* actor, ColliderCylinderInit* src) {
+    Collider_SetBase(play, &dest->base, actor, &src->base);
+    Collider_SetElement(play, &dest->elem, &src->elem);
+    Collider_SetCylinderDim(play, &dest->dim, &src->dim);
+    return 1;
+}
+#endif
+
+#ifdef NON_MATCHING
+// 7 words off: the game copies the Spheref with VLDM/VSTM, where 5.04 b82 copies it with LDM/STM and saves registers
+// for it (docs/compiler.md, "Pure float copies").
+s32 Collider_SetSphere(PlayState* play, ColliderSphere* dest, Actor* actor, ColliderSphereInit* src) {
+    Collider_SetBase(play, &dest->base, actor, &src->base);
+    Collider_SetElement(play, &dest->elem, &src->elem);
+    Collider_SetJntSphElementDim(play, &dest->dim, &src->dim);
+    return 1;
+}
+#endif
+
+s32 CollisionCheck_SetOC(PlayState* play, CollisionCheckContext* colChkCtx, Collider* col) {
+    s32 index;
+
+    if (FrameAdvance_IsEnabled(play)) {
+        return -1;
+    }
+    sOCResetFuncs[col->shape](play, col);
+    if ((col->actor != NULL) && (col->actor->update == NULL)) {
+        return -1;
+    }
+    if (colChkCtx->colOCCount >= ARRAY_COUNT(colChkCtx->colOC)) {
+        return -1;
+    }
+    if (colChkCtx->sacFlags & SAC_ON) {
+        return -1;
+    }
+    index = colChkCtx->colOCCount;
+    colChkCtx->colOC[index] = col;
+    colChkCtx->colOCCount++;
+    return index;
+}
+
 void CollisionCheck_ResetDamage(CollisionCheckInfo* info) {
     info->damage = 0;
     info->damageEffect = 0;
@@ -327,6 +476,11 @@ void CollisionCheck_ResetDamage(CollisionCheckInfo* info) {
 static void Collider_ResetATBase(PlayState* play, Collider* col) {
     col->atFlags &= ~(AT_HIT | AT_BOUNCED);
     col->at = NULL;
+}
+
+static void Collider_ResetACBase(PlayState* play, Collider* col) {
+    col->ac = NULL;
+    col->acFlags &= ~(AC_HIT | AC_BOUNCED);
 }
 
 static void Collider_ResetOCBase(PlayState* play, Collider* col) {
@@ -344,6 +498,14 @@ static void Collider_ResetATElement(PlayState* play, ColliderElement* elem) {
     elem->atHit = NULL;
     elem->atHitElem = NULL;
     Collider_ResetATElementUnk(play, elem);
+}
+
+static void Collider_ResetACElement(PlayState* play, ColliderElement* elem) {
+    elem->acHit = NULL;
+    elem->acHitElem = NULL;
+    elem->acDmgInfo.hitPos.x = elem->acDmgInfo.hitPos.y = elem->acDmgInfo.hitPos.z = 0;
+    elem->acElemFlags &= ~ACELEM_HIT;
+    elem->acElemFlags &= ~ACELEM_DRAW_HITMARK;
 }
 
 static void Collider_ResetOCElement(PlayState* play, ColliderElement* elem) {
@@ -436,5 +598,28 @@ s32 FUN_0038c260(PlayState* play, Collider* col) {
     Collider_ResetOCBase(play, &cyl->base);
     Collider_ResetOCElement(play, &cyl->elem);
     return 1;
+}
+
+s32 Collider_QuadSetNearestAC(PlayState* play, ColliderQuad* quad, Vec3f* hitPos) {
+    f32 acDist;
+    Vec3f dcMid;
+
+    if (!(quad->elem.atElemFlags & ATELEM_NEAREST)) {
+        return 1;
+    }
+    Math_Vec3s_ToVec3f(&dcMid, &quad->dim.dcMid);
+    acDist = Math3D_Vec3fDistSq(&dcMid, hitPos);
+    if (acDist < quad->dim.acDist) {
+        quad->dim.acDist = acDist;
+        if (quad->elem.atHit != NULL) {
+            Collider_ResetACBase(play, quad->elem.atHit);
+        }
+        if (quad->elem.atHitElem != NULL) {
+            Collider_ResetACElement(play, quad->elem.atHitElem);
+        }
+        return 1;
+    } else {
+        return 0;
+    }
 }
 }

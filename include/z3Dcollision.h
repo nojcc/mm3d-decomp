@@ -85,11 +85,19 @@ typedef struct ColliderSphere {
     /* 0x40 */ ColliderJntSphElementDim dim;
 } ColliderSphere;
 
-// A quad collider; mm's dim follows elem.
+typedef struct ColliderQuadDim {
+    /* 0x00 */ Vec3f quad[4];
+    /* 0x30 */ Vec3s dcMid; // midpoint of vectors d, c
+    /* 0x36 */ Vec3s baMid; // midpoint of vectors b, a
+    /* 0x3C */ f32 acDist;  // distance to the nearest AC collision this frame
+} ColliderQuadDim;          // size = 0x40
+
+// A quad collider; Collider_QuadSetNearestAC reads dcMid at 0x70 and acDist at 0x7C.
 typedef struct ColliderQuad {
     /* 0x00 */ Collider base;
     /* 0x18 */ ColliderElement elem;
-} ColliderQuad;
+    /* 0x40 */ ColliderQuadDim dim;
+} ColliderQuad; // size = 0x80
 
 typedef struct ColliderTris {
     /* 0x00 */ Collider base;
@@ -136,6 +144,34 @@ typedef struct ColliderCylinderInit {
     /* 0x20 */ Cylinderf dim;
 } ColliderCylinderInit; // size = 0x38
 
+// A base without ocFlags2, which Collider_SetCylinderType1 sets to OC2_TYPE_1.
+typedef struct ColliderInitType1 {
+    /* 0x0 */ u8 colMaterial;
+    /* 0x1 */ u8 atFlags;
+    /* 0x2 */ u8 acFlags;
+    /* 0x3 */ u8 ocFlags1;
+    /* 0x4 */ u8 shape;
+} ColliderInitType1; // size = 0x5
+
+typedef struct ColliderCylinderInitType1 {
+    /* 0x00 */ ColliderInitType1 base;
+    /* 0x08 */ ColliderElementInit elem;
+    /* 0x20 */ Cylinderf dim;
+} ColliderCylinderInitType1; // size = 0x38
+
+// MM3D's model sphere is a Spheref, where mm's is a Sphere16 (Collider_SetSphere copies 16 bytes).
+typedef struct ColliderJntSphElementDimInit {
+    /* 0x00 */ u8 limbIndex;
+    /* 0x04 */ Spheref modelSphere;
+    /* 0x14 */ s16 scale;
+} ColliderJntSphElementDimInit; // size = 0x18
+
+typedef struct ColliderSphereInit {
+    /* 0x00 */ ColliderInit base;
+    /* 0x08 */ ColliderElementInit elem;
+    /* 0x20 */ ColliderJntSphElementDimInit dim;
+} ColliderSphereInit; // size = 0x38
+
 typedef struct OcLine {
     /* 0x00 */ Linef line;
     /* 0x18 */ u16 ocFlags;
@@ -176,9 +212,11 @@ typedef enum ColliderShape {
 #define AC_NONE 0
 #define AC_ON (1 << 0)                // can have AC collisions
 #define AC_HIT (1 << 1)               // had an AC collision
-#define AC_BOUNCED (1 << 2)           // its AT collider bounced off
+#define AC_HARD (1 << 2)              // AT colliders bounce off it
 #define AC_TYPE_PLAYER AT_TYPE_PLAYER // takes player-aligned damage
+#define SAC_ON (1 << 0)               // CollisionCheck_SetAT, SetAC and SetOC refuse new colliders
 #define AC_NO_DAMAGE (1 << 6)         // does not take damage
+#define AC_BOUNCED (1 << 7)           // an AT collider bounced off it
 
 #define OC1_NONE 0
 #define OC1_ON (1 << 0)      // can have OC collisions
@@ -203,13 +241,15 @@ typedef enum ColliderShape {
 #define ELEM_MATERIAL_UNK4 4
 
 #define ATELEM_NONE 0
-#define ATELEM_ON (1 << 0)  // can have AT collisions
-#define ATELEM_HIT (1 << 1) // had an AT collision
+#define ATELEM_ON (1 << 0)      // can have AT collisions
+#define ATELEM_HIT (1 << 1)     // had an AT collision
+#define ATELEM_NEAREST (1 << 2) // only the nearest AC collision counts
 #define ATELEM_SFX_NORMAL (0 << 3)
 #define ATELEM_SFX_HARD (1 << 3) // always the hard deflection sound
 #define ATELEM_SFX_NONE (3 << 3) // no hit sound
 #define ACELEM_NONE 0
 #define ACELEM_ON (1 << 0)       // can have AC collisions
+#define ACELEM_HIT (1 << 1)      // had an AC collision
 #define ACELEM_HOOKABLE (1 << 2) // can be hooked
 #define OCELEM_NONE 0
 
@@ -224,10 +264,12 @@ typedef enum ColliderShape {
 #define DMG_ICE_ARROW (1 << 0x0C)
 #define DMG_LIGHT_ARROW (1 << 0x0D)
 
+typedef s32 (*ColChkResetFunc)(struct PlayState*, Collider*);
 typedef void (*ColChkApplyFunc)(struct PlayState*, CollisionCheckContext*, Collider*);
 typedef void (*ColChkVsFunc)(struct PlayState*, CollisionCheckContext*, Collider*, Collider*);
 typedef s32 (*ColChkLineFunc)(struct PlayState*, CollisionCheckContext*, Collider*, Vec3f*, Vec3f*);
 
+extern ColChkResetFunc sOCResetFuncs[COLSHAPE_MAX];         // 0x0066870C
 extern ColChkVsFunc sOCVsFuncs[COLSHAPE_MAX][COLSHAPE_MAX]; // 0x006687CC
 extern ColChkApplyFunc sApplyDamageFuncs[COLSHAPE_MAX];     // 0x00668830
 extern ColChkLineFunc sOCLineCheckFuncs[COLSHAPE_MAX];      // 0x00668844

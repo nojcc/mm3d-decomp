@@ -300,6 +300,7 @@ static inline void bzero(void* s, size_t n) {
 }
 void Math_Vec3f_Copy(Vec3f* dest, Vec3f* src);
 void Math_Vec3s_ToVec3f(Vec3f* dest, Vec3s* src);
+f32 Math3D_Vec3fDistSq(Vec3f* a, Vec3f* b); // 0x1CF034
 
 #ifdef __cplusplus
 }
