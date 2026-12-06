@@ -1,10 +1,9 @@
 /* armcc 5.04 b82 matched TU. */
-/* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
- * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/code/z_bgcheck.c.
- * Function bodies unchanged, except that CollisionPoly_GetVertices names the vertex words by index
- * (include/z3Dbgcheck.h has no union). BgCheck_Vec3sToVec3f is static here: MM3D inlines it into
- * CollisionPoly_GetVertices and has no copy of its own. BgCheck_PosInStaticBoundingBox writes its minimum tests
- * as `bound > pos` (mm: `pos < bound`), the order MM3D compares them in. */
+/* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0), commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69,
+ * src/code/z_bgcheck.c. Function bodies unchanged, except that CollisionPoly_GetVertices names the vertex words by
+ * index (include/z3Dbgcheck.h has no union). BgCheck_Vec3sToVec3f is static here: MM3D inlines it into
+ * CollisionPoly_GetVertices and has no copy of its own. BgCheck_PosInStaticBoundingBox writes its minimum tests as
+ * `bound > pos` (mm: `pos < bound`), the order MM3D compares them in. */
 #include "global.h"
 
 extern "C" {
@@ -215,5 +214,54 @@ CollisionHeader* BgCheck_GetCollisionHeader(CollisionContext* colCtx, s32 bgId) 
         return NULL;
     }
     return colCtx->dyna.bgActors[bgId].colHeader;
+}
+
+s32 DynaPoly_IsBgIdBgActor(s32 bgId) {
+    if ((bgId < 0) || (bgId >= BG_ACTOR_MAX)) {
+        return false;
+    }
+    return true;
+}
+
+void DynaPoly_DisableCollision(PlayState* play, DynaCollisionContext* dyna, s32 bgId) {
+    if (DynaPoly_IsBgIdBgActor(bgId)) {
+        dyna->bgActorFlags[bgId] |= BGACTOR_COLLISION_DISABLED;
+        dyna->bitFlag |= DYNAPOLY_INVALIDATE_LOOKUP;
+    }
+}
+
+void DynaPoly_EnableCollision(PlayState* play, DynaCollisionContext* dyna, s32 bgId) {
+    if (DynaPoly_IsBgIdBgActor(bgId)) {
+        dyna->bgActorFlags[bgId] &= ~BGACTOR_COLLISION_DISABLED;
+        dyna->bitFlag |= DYNAPOLY_INVALIDATE_LOOKUP;
+    }
+}
+
+void DynaPoly_DisableCeilingCollision(PlayState* play, DynaCollisionContext* dyna, s32 bgId) {
+    if (DynaPoly_IsBgIdBgActor(bgId)) {
+        dyna->bgActorFlags[bgId] |= BGACTOR_CEILING_COLLISION_DISABLED;
+        dyna->bitFlag |= DYNAPOLY_INVALIDATE_LOOKUP;
+    }
+}
+
+void DynaPoly_EnableCeilingCollision(PlayState* play, DynaCollisionContext* dyna, s32 bgId) {
+    if (DynaPoly_IsBgIdBgActor(bgId)) {
+        dyna->bgActorFlags[bgId] &= ~BGACTOR_CEILING_COLLISION_DISABLED;
+        dyna->bitFlag |= DYNAPOLY_INVALIDATE_LOOKUP;
+    }
+}
+
+void DynaPoly_DisableFloorCollision(PlayState* play, DynaCollisionContext* dyna, s32 bgId) {
+    if (DynaPoly_IsBgIdBgActor(bgId)) {
+        dyna->bgActorFlags[bgId] |= BGACTOR_FLOOR_COLLISION_DISABLED;
+        dyna->bitFlag |= DYNAPOLY_INVALIDATE_LOOKUP;
+    }
+}
+
+void DynaPoly_EnableFloorCollision(PlayState* play, DynaCollisionContext* dyna, s32 bgId) {
+    if (DynaPoly_IsBgIdBgActor(bgId)) {
+        dyna->bgActorFlags[bgId] &= ~BGACTOR_FLOOR_COLLISION_DISABLED;
+        dyna->bitFlag |= DYNAPOLY_INVALIDATE_LOOKUP;
+    }
 }
 }

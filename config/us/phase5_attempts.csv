@@ -308,3 +308,8 @@ day,address,name,outcome,words_off,reason
 3,004f040c,CollisionCheck_QuadAvgPoint,near_miss,12,"matches only with the four sums reordered as (q2 + q3) + (q1 + q0), a reordering the steering rule excludes; mm's order and the plain left-to-right sum are 12 off"
 3,00547b50,DynaPolyActor_Init,match,,"mm body unchanged; DynaPolyActor gains transformFlags at 0x208 (size 0x20C), and the actors that embed it shift their padding"
 3,002466e4,DynaPolyActor_LoadMesh,match,,mm body unchanged; play->colCtx.dyna at 0xB00
+3,004d6674,DynaPoly_DisableCeilingCollision,match,,"mm body unchanged; DynaCollisionContext.bitFlag at 0, bgActorFlags at 0x151C"
+3,004d66a0,DynaPoly_DisableCollision,match,,"mm body unchanged; DynaCollisionContext.bitFlag at 0, bgActorFlags at 0x151C"
+3,004e983c,DynaPoly_DisableFloorCollision,match,,"mm body unchanged; DynaCollisionContext.bitFlag at 0, bgActorFlags at 0x151C"
+3,004e9810,DynaPoly_EnableCollision,match,,"mm body unchanged; DynaCollisionContext.bitFlag at 0, bgActorFlags at 0x151C"
+3,001f1068,DynaPoly_IsBgIdBgActor,match,,"mm body unchanged; DynaCollisionContext.bitFlag at 0, bgActorFlags at 0x151C"
