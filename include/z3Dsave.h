@@ -154,6 +154,16 @@ typedef struct SaveWriter {
 #define SAVE_WRITER_IDLE 0
 #define SAVE_WRITER_WRITING 2
 
+// The state of the Gorman horse race, as weekEventReg 92 holds it; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
+// include/z64save.h.
+typedef enum WeekEventRegHorseRaceState {
+    /* 0 */ WEEKEVENTREG_HORSE_RACE_STATE_END,
+    /* 1 */ WEEKEVENTREG_HORSE_RACE_STATE_START,
+    /* 2 */ WEEKEVENTREG_HORSE_RACE_STATE_2,
+    /* 3 */ WEEKEVENTREG_HORSE_RACE_STATE_3,
+    /* 4 */ WEEKEVENTREG_HORSE_RACE_STATE_4
+} WeekEventRegHorseRaceState;
+
 extern CommonData gCommonData; // 0x007751D8
 
 #endif
