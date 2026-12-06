@@ -126,6 +126,7 @@ s32 Actor_HasParent(struct Actor* actor, struct PlayState* play);               
 s32 SkelAnime_Update(SkelAnime* skelAnime);                                                          // 0x4E7918
 s32 Player_GetMask(struct PlayState* play);                                                          // 0x24B230
 s32 Math_ScaledStepToS(s16* pValue, s16 target, s16 step);                                           // 0x22E13C
+s32 Player_SetCsActionWithHaltedActors(struct PlayState* play, struct Actor* csActor, u8 csAction);  // 0x20420C
 s32 Player_InCsMode(struct PlayState* play);                                                         // 0x1E71C0
 void Actor_GetProjectedPos(struct PlayState* play, Vec3f* worldPos, Vec3f* projectedPos, f32* invW); // 0x1BFE30
 u32 SurfaceType_GetData(CollisionContext* colCtx, CollisionPoly* poly, s32 bgId, s32 dataIdx);       // 0x220574
