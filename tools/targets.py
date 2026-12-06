@@ -89,8 +89,8 @@ class Targets:
         end = addr + size
         nxt = self.rows.get(end)
         if (
-            csize == size - 4
-            and arm_scan.word(self.code, self.base, addr + csize) == NOP
+            csize >= size - 4
+            and arm_scan.word(self.code, self.base, end - 4) == NOP
             and nxt
             and nxt["kind"] == "func"
             and not nxt["thumb"]
