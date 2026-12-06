@@ -168,7 +168,7 @@ its callee `OLib_Vec3fToVecSph` (`0x1C84DC`).
 
 ## The candidate list
 
-`config/us/candidates.csv` is Phase 5's work list, written by `tools/candidates.py`. It compiles
+`config/us/candidates.csv` is the list of functions to match next, written by `tools/candidates.py`. It compiles
 every C file of zeldaret/mm (`src/code` and `src/overlays`, against mm's own headers, with empty
 stubs for what the N64 build generates from the ROM) and every C++ file of zeldaret/oot3d with
 MM3D's compiler and flags, then pairs each unmatched `game` function with its closest compiled
