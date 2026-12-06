@@ -229,3 +229,7 @@ day,address,name,outcome,words_off,reason
 3,004bf0d0,ObjMakekinsuta_Init,match,,data units: sInitChain at 0x68B6A0; Grezzo's chest-flag mask 0xFC (mm 0x3FC)
 3,004bf14c,ObjMakekinsuta_Destroy,near_miss,2,"the same body as Init's check; mov r0, r1 and mov r5, r1 swapped"
 3,0038e978,ElfMsg2_Init,match,,data units: sInitChain at 0x66E7E4; home.rot.x <= 7 (mm < 8)
+3,003fc5f8,EnHitTag_Init,match,,data units: sCylinderInit at 0x678F9C
+3,003fc66c,EnHitTag_Destroy,match,,data units: sCylinderInit at 0x678F9C
+3,0045a250,EnHitTag_Update,match,,data units: sCylinderInit at 0x678F9C
+3,0058bf84,EnHitTag_WaitForHit,near_miss,6,"MM3D drops five blue rupees when params & 0xF is 5 (written as an if); the game copies the position with ldr/str pairs where mm's x, y, z copy gives vldr/vstr, a struct copy ldm/stm"

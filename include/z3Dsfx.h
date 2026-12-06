@@ -13,6 +13,8 @@
 #define NA_SE_EN_AMOS_VOICE 0x10004B0
 // MsgEvent_PlayError's sound; the N64 game's 0x4806.
 #define NA_SE_SY_ERROR 0x1000772
+// EnHitTag's rupee sound; the N64 game's 0x4803.
+#define NA_SE_SY_GET_RUPY 0x100076F
 
 // The sequence an object's sound plays in (Audio_PlayObjSoundBgm); from zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
 // include/tables/sequence_table.h.
