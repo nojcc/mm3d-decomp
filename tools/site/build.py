@@ -209,7 +209,7 @@ def badge(h):
         "label": "decompiled",
         "message": "%s (%s functions)" % (pct(h["matched_code_percent"]), num(h["matched_functions"])),
         "color": "blue",
-        "cacheSeconds": 3600,
+        "cacheSeconds": 300,  # shields.io's minimum: the badge follows a push within about 5 minutes
     }
 
 
