@@ -143,6 +143,14 @@ typedef struct {
 
 typedef struct {
     /* 0x0 */ MsgScriptCmdBase base;
+    /* 0x1 */ u8 hr;
+    /* 0x2 */ u8 min;
+    /* 0x3 */ u8 offsetH;
+    /* 0x4 */ u8 offsetL;
+} MsgScriptCmdCheckBeforeTime; // size = 0x5
+
+typedef struct {
+    /* 0x0 */ MsgScriptCmdBase base;
     /* 0x1 */ u8 flagH;
     /* 0x2 */ u8 flagL;
     /* 0x3 */ u8 offsetH;

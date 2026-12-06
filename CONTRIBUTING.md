@@ -187,23 +187,29 @@ A function can be named before anyone writes it in C, if the evidence holds:
 4. **Say what is not known.** Mark partial findings as partial ("read, not run").
 5. **One focused change per commit**, with a short subject that says what changed, for example
    `Match 13 functions from the N64 sys_math3d.c`.
-6. **Real C, as zeldaret/mm writes it.** A match is committed only if a reviewer would accept
-   the C as the source:
-   - **Allowed:** anything zeldaret/mm's own source does in the function being ported. That
-     includes `Actor*` to `EnXxx*` downcasts (`EnXxx* this = (EnXxx*)thisx;`),
-     command structs read from script bytes (`MsgScript*`/`ScheduleScript*` cast to the
-     command's struct), `void*` instances cast to their type (`TransitionFade* this =
-     (TransitionFade*)thisx;`) and mm's `PlayState* play = play2;` alias. Cast as mm casts,
-     with `this` renamed `self`.
-   - **Also allowed:** what the port needs to sit in this repository and nothing more:
-     MM3D's struct layouts and constants in the owning header, one declaration per thing in
-     its owning header, and MM3D's extra call arguments (`include/functions.h` lists them).
-   - **Steering**, which is not accepted: adding a form that is not in mm's source to force a
-     match. Examples are a union, a dead store, a constant held in a variable, `volatile`,
-     identical `if`/`else` arms, a backward `goto`, a local `extern` or side header, a
-     reordered or split expression, or a cast mm does not have. A function that matches only
-     that way is committed under `#ifdef NON_MATCHING` with its clean form, or not at all.
-   - A function written from scratch (no zeldaret counterpart) follows the same spirit: plain
+6. **Natural C, starting from zeldaret/mm.** zeldaret/mm is the match for the N64 build
+   (IDO), not MM3D's source: Grezzo edited the code when they ported it. A match is committed
+   if it is natural C/C++ that a programmer would write:
+   - **Start from mm.** Anything zeldaret/mm's own source does is natural: `Actor*` to
+     `EnXxx*` downcasts (`EnXxx* this = (EnXxx*)thisx;`), command structs read from script
+     bytes (`MsgScript*`/`ScheduleScript*` cast to the command's struct), `void*` instances
+     cast to their type (`TransitionFade* this = (TransitionFade*)thisx;`) and mm's
+     `PlayState* play = play2;` alias. Cast as mm casts, with `this` renamed `self`.
+   - **Grezzo's edits are allowed.** Where MM3D's code differs from mm's, write what MM3D
+     does, in a form a programmer would write: a reversed comparison, a changed constant, an
+     added or dropped term, a different call. Each difference from mm is noted in the file's
+     header (the function, what mm has, what MM3D has).
+   - **What the port needs** to sit in this repository is allowed too: MM3D's struct layouts
+     and constants in the owning header, one declaration per thing in its owning header, and
+     MM3D's extra call arguments (`include/functions.h` lists them).
+   - **Steering** is not accepted: a contrived form added only to change the generated code.
+     Examples are a dummy variable, a meaningless cast, a reordering or split with no other
+     reason, `volatile`, a union, a dead store, a constant held in a variable, identical
+     `if`/`else` arms, a backward `goto`, or a local `extern` or side header. The test is
+     whether the form has a reason other than codegen; a Grezzo edit has one (the game does
+     something different), a steer does not. A function that matches only by steering is
+     committed under `#ifdef NON_MATCHING` with its clean form, or not at all.
+   - A function written from scratch (no zeldaret counterpart) follows the same rule: plain
      C that a programmer would have written, no codegen tricks.
 
 ---
