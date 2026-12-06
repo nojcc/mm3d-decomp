@@ -1,0 +1,29 @@
+// The Bomb Shop Lady. From zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
+// src/overlays/actors/ovl_En_Baba/z_en_baba.h, as far as the functions in this directory read it.
+#ifndef MM3D_Z_EN_BABA_H
+#define MM3D_Z_EN_BABA_H
+
+#include "global.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+struct EnBaba;
+
+typedef void (*EnBabaActionFunc)(struct EnBaba*, PlayState*);
+
+typedef struct EnBaba {
+    /* 0x000 */ Actor actor;
+    /* 0x1F8 */ char unk_1F8[0x4];
+    /* 0x1FC */ EnBabaActionFunc actionFunc;
+} EnBaba;
+
+void EnBaba_HandleConversation(EnBaba* self, PlayState* play); // 0x29C8C0
+void EnBaba_Talk(EnBaba* self, PlayState* play);               // 0x2B49C8
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif

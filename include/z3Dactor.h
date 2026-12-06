@@ -200,6 +200,7 @@ struct AnimationHeader;
 
 #define ACTOR_FLAG_ATTENTION_ENABLED (1 << 0)
 #define ACTOR_FLAG_UPDATE_CULLING_DISABLED (1 << 4) // updates even when off screen
+#define ACTOR_FLAG_TALK_OFFER_AUTO_ACCEPTED (1 << 16)
 #define ACTOR_FLAG_CAN_PRESS_HEAVY_SWITCHES (1 << 17)
 #define ACTOR_FLAG_CAN_PRESS_SWITCHES (1 << 26)
 

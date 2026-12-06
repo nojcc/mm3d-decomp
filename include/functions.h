@@ -121,10 +121,16 @@ void Audio_PlayObjSoundBgm(Vec3f* pos, s8 seqId);                              /
 void SubS_SetOfferMode(u16* flags, u16 offerMode, u16 mask);                   // 0x388800
 s32 DynaPolyActor_IsPlayerAbove(struct DynaPolyActor* dynaActor);              // 0x4EC7CC
 void Item_DropCollectibleRandom(struct PlayState* play, struct Actor* fromActor, Vec3f* spawnPos,
-                                s16 params);                                                         // 0x299E88
-s32 SubS_StartCutscene(struct Actor* actor, s16 nextCsId, s16 curCsId, s32 type);                    // 0x4AC814
-void Message_DisplayOcarinaStaff(struct PlayState* play, u16 ocarinaAction);                         // 0x1E124C
-s8 SubS_GetObjectSlot(s16 objectId, struct PlayState* play);                                         // 0x2BFEE0
+                                s16 params);                                      // 0x299E88
+s32 SubS_StartCutscene(struct Actor* actor, s16 nextCsId, s16 curCsId, s32 type); // 0x4AC814
+void Message_DisplayOcarinaStaff(struct PlayState* play, u16 ocarinaAction);      // 0x1E124C
+s8 SubS_GetObjectSlot(s16 objectId, struct PlayState* play);                      // 0x2BFEE0
+s32 Actor_TalkOfferAccepted(struct Actor* actor, struct GameState* gameState);    // 0x34827C
+s32 Actor_OfferTalk(struct Actor* actor, struct PlayState* play, f32 radius);     // 0x500220
+s32 Actor_OfferTalkExchange(struct Actor* actor, struct PlayState* play, f32 xzRange, f32 yRange,
+                            s32 exchangeItemAction); // 0x50022C
+s32 Actor_OfferTalkExchangeEquiCylinder(struct Actor* actor, struct PlayState* play, f32 radius,
+                                        s32 exchangeItemAction);                                     // 0x4E0BBC
 void Actor_MoveWithGravity(struct Actor* actor);                                                     // 0x212988
 void AudioOcarina_SetInstrument(u8 ocarinaInstrumentId);                                             // 0x1DF230
 void AudioOcarina_SetPlaybackSong(s8 songIndexPlusOne, u8 playbackState);                            // 0x1CEF54

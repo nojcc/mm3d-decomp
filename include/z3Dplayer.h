@@ -51,6 +51,11 @@ typedef enum PlayerMask {
     /* 0x19 */ PLAYER_MASK_MAX
 } PlayerMask;
 
+// The item action an actor accepts in a talk exchange (Actor_OfferTalkExchange); from zeldaret/mm (CC0-1.0),
+// commit c632c7afa7c1, include/z64player.h, as far as it is used.
+#define PLAYER_IA_MINUS1 -1
+#define PLAYER_IA_NONE 0
+
 // A cutscene action the player is put in (Player_SetCsActionWithHaltedActors); from zeldaret/mm (CC0-1.0),
 // commit c632c7afa7c1, include/z64player.h, as far as it is used.
 #define PLAYER_CSACTION_WAIT 7

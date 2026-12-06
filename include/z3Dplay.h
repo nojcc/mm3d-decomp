@@ -37,8 +37,14 @@ typedef struct {
     /* 0x234 */ void* draw; // void (*)(void* instance)
 } TransitionContext;        // size = 0x238 (at least)
 
+// The state every game mode starts with; the N64 game's GameState, as far as known. MM3D passes &play->state where the
+// N64 game does (Actor_TalkOfferAccepted).
+typedef struct GameState {
+    /* 0x00 */ char unk_00[0x30];
+} GameState; // size = 0x30 (at least)
+
 typedef struct PlayState {
-    /* 0x0000 */ char unk_0000[0x30];
+    /* 0x0000 */ GameState state;
     /* 0x0030 */ uint32_t buttonsHeld;    // pad bits; bit 12 passes through from the pad
     /* 0x0034 */ uint32_t buttonsPressed; // pressed this frame; bit 3 is Start
     /* 0x0038 */ char unk_0038[0x54];
