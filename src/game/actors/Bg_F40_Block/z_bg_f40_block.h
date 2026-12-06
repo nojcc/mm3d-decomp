@@ -9,6 +9,8 @@
 extern "C" {
 #endif
 
+#define BGF40BLOCK_GET_SWITCH_FLAG(thisx) (((thisx)->params & 0xFE00) >> 9)
+
 struct BgF40Block;
 
 typedef void (*BgF40BlockActionFunc)(struct BgF40Block*, PlayState*);
@@ -18,6 +20,8 @@ typedef struct BgF40Block {
     /* 0x1F8 */ char unk_1F8[0x28];
     /* 0x220 */ BgF40BlockActionFunc actionFunc;
 } BgF40Block;
+
+void func_80BC4344(BgF40Block* self, PlayState* play); // 0x416EEC
 
 #ifdef __cplusplus
 }

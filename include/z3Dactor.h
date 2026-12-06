@@ -189,7 +189,8 @@ struct AnimationHeader;
 
 // Actor.flags bits, the N64 game's names.
 // Actor.bgCheckFlags bits, the N64 game's names.
-#define BGCHECKFLAG_WATER (1 << 5) // in water
+#define BGCHECKFLAG_GROUND (1 << 0) // standing on the ground
+#define BGCHECKFLAG_WATER (1 << 5)  // in water
 
 // Actor.dropFlag values, the N64 game's names.
 #define DROPFLAG_NONE (0)
