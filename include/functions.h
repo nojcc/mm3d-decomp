@@ -180,8 +180,11 @@ s32 Math3D_SphVsCylOverlap(Spheref* sph, Cylinderf* cyl, f32* overlapSize);  // 
 s32 Collider_InitCylinder(struct PlayState* play, ColliderCylinder* cyl);    // 0x296978
 s32 Collider_DestroyCylinder(struct PlayState* play, ColliderCylinder* cyl); // 0x2969E4
 s32 Collider_SetCylinder(struct PlayState* play, ColliderCylinder* cyl, struct Actor* actor,
-                         ColliderCylinderInit* src);                                                    // 0x2D8FF4
-void Collider_UpdateCylinder(struct Actor* actor, ColliderCylinder* cyl);                               // 0x2183FC
+                         ColliderCylinderInit* src);                      // 0x2D8FF4
+void Collider_UpdateCylinder(struct Actor* actor, ColliderCylinder* cyl); // 0x2183FC
+s32 Collider_InitAndSetCylinder(struct PlayState* play, ColliderCylinder* cyl, struct Actor* actor,
+                                ColliderCylinderInit* src);                                             // 0x20D5EC
+s32 CollisionCheck_SetAC(struct PlayState* play, CollisionCheckContext* colChkCtx, Collider* collider); // 0x212BCC
 s32 CollisionCheck_SetAT(struct PlayState* play, CollisionCheckContext* colChkCtx, Collider* collider); // 0x2201E8
 void CollisionCheck_SetOCvsOC(struct PlayState* play, Collider* leftCol, ColliderElement* leftElem, Vec3f* leftPos,
                               Collider* rightCol, ColliderElement* rightElem, Vec3f* rightPos,
