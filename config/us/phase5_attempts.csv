@@ -373,3 +373,16 @@ day,address,name,outcome,words_off,reason
 3,00314fcc,EnHonotrap_EyeClose2,blocked,,the game tail-calls EnHonotrap_SetupEyeIdle2; with no second caller (EnHonotrap_Init) in the TU armcc inlines it (68 bytes for 36)
 3,00269b14,EnOssan_WaitForBlink,skipped,,not EnOssan's: the copy reads blinkTimer at 0x4DA and blinkFunc at 0x4DC (EnOssan's are at 0xBEE and 0xBF0); another shopkeeper's
 3,0047df34,func_809622FC,blocked,,"passes sAnimationInfo, a static at the start of EnFu's .data with the rest of the file's statics before any placed data"
+3,0028566c,func_80A674C4,match,,
+3,002ae864,func_809289B4,match,,
+3,0030ea58,func_80B9FE1C,match,,
+3,00382300,func_80B9FDDC,match,,
+3,0037c6d4,EnFamos_DeathFade,match,,
+3,003c2d28,EnSyatekiDekunuts_GameEnd,match,,
+3,0046e3c8,DmStk_ClockTower_WaitForDropOcarinaCutsceneToEnd,match,,
+3,004e0c2c,BgDanpeiMovebg_Update,match,,
+3,0058daf8,func_80B6DCAC,match,,
+3,0030c368,EnEgol_SetupSlam,skipped,,not this function: the copy passes anim 0 and sets action 0; no mm EnEgol setup pairs EYEGORE_ANIM_STAND with EYEGORE_ACTION_WAIT
+3,00483410,DmSa_Update,skipped,,"MM3D's skeleton update is a virtual call (0x4CFAB0 loads a vtable slot), not mm's SkelAnime_Update"
+3,003e9dc4,func_80B5BE88,blocked,,"passes sAnimationSpeedInfo, a static of EnOt's .data that is not at the start of its section"
+3,004ea67c,EnInvadepohDemo_Draw,blocked,,"indexes sDrawFuncs, a static of EnInvadepohDemo's .data that is not at the start of its section"

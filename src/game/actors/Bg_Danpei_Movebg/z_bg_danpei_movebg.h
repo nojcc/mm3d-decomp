@@ -9,6 +9,20 @@
 extern "C" {
 #endif
 
+struct BgDanpeiMovebg;
+
+typedef void (*BgDanpeiMovebgActionFunc)(struct BgDanpeiMovebg*, PlayState*);
+
+#define DANPEI_MOVEBG_FLAG_1 (1 << 0)
+
+typedef struct BgDanpeiMovebg {
+    /* 0x000 */ DynaPolyActor dyna;
+    /* 0x20C */ BgDanpeiMovebgActionFunc actionFunc;
+    /* 0x210 */ char unk_210[0x6C];
+    /* 0x27C */ u16 flags;
+    /* 0x27E */ u16 prevFlags;
+} BgDanpeiMovebg;
+
 #ifdef __cplusplus
 }
 #endif
