@@ -30,7 +30,8 @@ typedef struct ScheduleAlarm {
 typedef struct SaveData {
     /* 0x0000 */ char unk_0000[0x4];
     /* 0x0004 */ uint8_t isNight;
-    /* 0x0005 */ char unk_0005[0x7];
+    /* 0x0005 */ char unk_0005[0x3];
+    /* 0x0008 */ int32_t timeSpeedOffset; // added to R_TIME_SPEED (Environment_GetTimeSpeed)
     /* 0x000C */ int32_t day;
     /* 0x0010 */ int32_t totalDay;
     /* 0x0014 */ char unk_0014[0x4];
@@ -136,6 +137,8 @@ typedef struct CommonData {
     /* 0x1374A */ uint16_t nextHudVisibility; // set for a frame when the HUD is asked to change
     /* 0x1374C */ uint16_t hudVisibility;     // HUD_VISIBILITY_*
     /* 0x1374E */ uint16_t hudVisibilityTimer;
+    /* 0x13750 */ char unk_13750[0xD];
+    /* 0x1375D */ uint8_t cutsceneTrigger; // the N64 game's gSaveContext.cutsceneTrigger (Cutscene_IsPlaying)
 } CommonData;
 
 // Writes a built file to save<n>.bin as a job; SaveFile_UpdateWrite frees the job once done.

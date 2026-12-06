@@ -141,6 +141,7 @@ s32 SurfaceType_GetFloorType(CollisionContext* colCtx, CollisionPoly* poly, s32 
 s32 Camera_SetViewParam(Camera* camera, s32 viewFlag, void* param);                    // 0x21B4A4
 s32 Camera_ChangeStatus(Camera* camera, s16 status);                                   // 0x181E20
 s16 Camera_ChangeSettingFlags(Camera* camera, s16 setting, s16 flags);                 // 0x1DBA18
+void Magic_Reset(struct PlayState* play);                                              // 0x1EAAC8
 s32 Actor_TextboxIsClosing(struct Actor* actor, struct PlayState* play);               // 0x41A454
 void Message_StartTextbox(struct PlayState* play, u16 textId, struct Actor* actor);    // 0x21B8EC
 void EffectSs_Spawn(struct PlayState* play, s32 type, s32 priority, void* initParams); // 0x22166C

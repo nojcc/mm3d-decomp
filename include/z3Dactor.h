@@ -286,7 +286,9 @@ typedef struct ActorContextSceneFlags {
 } ActorContextSceneFlags; // size = 0x2C
 
 typedef struct ActorContext {
-    /* 0x000 */ char unk_000[0x10];
+    /* 0x000 */ char unk_000[0x3];
+    /* 0x003 */ uint8_t lensActive; // the Lens of Truth is on
+    /* 0x004 */ char unk_004[0xC];
     /* 0x010 */ ActorListEntry actorLists[ACTORCAT_COUNT];
     /* 0x0A0 */ char unk_0A0[0x1A4];
     /* 0x244 */ ActorContextSceneFlags sceneFlags;
