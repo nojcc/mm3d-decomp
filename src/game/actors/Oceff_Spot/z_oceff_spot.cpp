@@ -17,4 +17,17 @@ void OceffSpot_Wait(OceffSpot* self, PlayState* play) {
         OceffSpot_SetupAction(self, OceffSpot_End);
     }
 }
+
+// MM3D's frame rate: it grows by 1/30 a frame where mm grows by 0.05, stops at 1, and waits 90 frames, not 60.
+void OceffSpot_GrowCylinder(OceffSpot* self, PlayState* play) {
+    if (self->unk16C < 1.0f) {
+        self->unk16C += 1.0f / 30;
+        if (self->unk16C > 1.0f) {
+            self->unk16C = 1.0f;
+        }
+    } else {
+        OceffSpot_SetupAction(self, OceffSpot_Wait);
+        self->timer = 90;
+    }
+}
 }

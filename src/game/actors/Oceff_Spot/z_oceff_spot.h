@@ -15,12 +15,14 @@ typedef void (*OceffSpotActionFunc)(struct OceffSpot*, PlayState*);
 
 typedef struct OceffSpot {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x3C];
+    /* 0x1F8 */ char unk_1F8[0x38];
+    /* 0x230 */ f32 unk16C; // mm's unk16C
     /* 0x234 */ u16 timer;
     /* 0x238 */ OceffSpotActionFunc actionFunc;
 } OceffSpot;
 
-void OceffSpot_End(OceffSpot* self, PlayState* play); // 0x25F5D4
+void OceffSpot_Wait(OceffSpot* self, PlayState* play); // 0x25F480
+void OceffSpot_End(OceffSpot* self, PlayState* play);  // 0x25F5D4
 
 #ifdef __cplusplus
 }

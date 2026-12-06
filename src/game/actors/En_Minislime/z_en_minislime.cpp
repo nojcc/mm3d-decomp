@@ -89,4 +89,14 @@ void EnMinislime_Init(Actor* thisx, PlayState* play) {
     self->actor.shape.shadowAlpha = 255;
     EnMinislime_SetupDisappear(self);
 }
+
+void EnMinislime_MoveToBigslime(EnMinislime* self, PlayState* play) {
+    if (self->actor.params == MINISLIME_DISAPPEAR) {
+        EnMinislime_SetupDisappear(self);
+    } else if ((self->actor.scale.x > 0.0f) && (self->actor.world.pos.y > (GBT_ROOM_5_MAX_Y - 100.0f))) {
+        self->actor.params = MINISLIME_SETUP_DISAPPEAR;
+        self->actor.speed = 0.0f;
+        Actor_SetScale(&self->actor, 0.0f);
+    }
+}
 }

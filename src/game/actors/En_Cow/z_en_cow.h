@@ -19,8 +19,9 @@ typedef struct EnCow {
     /* 0x754 */ EnCowActionFunc actionFunc;
 } EnCow;
 
-void EnCow_TalkEnd(EnCow* self, PlayState* play);  // 0x2D1C14
-void EnCow_GiveMilk(EnCow* self, PlayState* play); // 0x25E6F8
+void EnCow_TalkEnd(EnCow* self, PlayState* play);     // 0x2D1C14
+void EnCow_GiveMilkEnd(EnCow* self, PlayState* play); // 0x311C20
+void EnCow_GiveMilk(EnCow* self, PlayState* play);    // 0x25E6F8
 
 #ifdef __cplusplus
 }

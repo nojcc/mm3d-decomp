@@ -130,5 +130,6 @@ typedef struct EnItem00 {
 #define GI_RUPEE_GREEN 0x01
 #define GI_RUPEE_BLUE 0x02
 #define GI_MAGIC_BEANS 0x35
+#define GI_MILK 0x92
 
 #endif
