@@ -18,7 +18,8 @@ typedef struct EnTimeTag {
     /* 0x1F8 */ EnTimeTagActionFunc actionFunc;
 } EnTimeTag;
 
-void EnTimeTag_SoaringEngraving_Wait(EnTimeTag* self, PlayState* play); // 0x287630
+void EnTimeTag_SoaringEngraving_Wait(EnTimeTag* self, PlayState* play);    // 0x287630
+void EnTimeTag_SoaringEngraving_GetSong(EnTimeTag* self, PlayState* play); // 0x343DBC
 
 #ifdef __cplusplus
 }

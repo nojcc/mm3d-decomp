@@ -5,6 +5,7 @@
 // EffectSsEnFire_SpawnVec3f's ignition sound; the N64 game's 0x2822.
 #define NA_SE_EV_FLAME_IGNITION 0x1000278
 // EnElfgrp's fairy group, played every frame; the N64 game's 0x2988 with SFX_FLAG off.
+#define NA_SE_EV_IKANA_BLOCK_SWITCH 0x10003FC
 #define NA_SE_EV_FAIRY_GROUP_FRY 0x10003DE
 
 // The sequence an object's sound plays in (Audio_PlayObjSoundBgm); from zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
