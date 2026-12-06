@@ -14,6 +14,14 @@ struct Actor;
 
 // A floor's kind (SurfaceType_GetFloorType); the N64 game's FLOOR_TYPE_8 is the only one named here.
 #define FLOOR_TYPE_8 8
+// A wall type's flags (sWallFlags, SurfaceType_GetWallFlags)
+#define WALL_FLAG_0 (1 << 0)
+#define WALL_FLAG_1 (1 << 1)
+#define WALL_FLAG_2 (1 << 2)
+
+// A surface's footstep sound for an unknown material (SurfaceType_GetSfxOffset)
+#define SURFACE_SFX_OFFSET_DIRT 0
+
 #define BGCHECK_Y_MIN -32000.0f // what a floor raycast that hits nothing returns
 
 #define COLPOLY_GET_NORMAL(n) ((n) * (1.0f / 32767))

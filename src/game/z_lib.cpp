@@ -124,6 +124,20 @@ f32 Math_Vec3f_DistXYZAndStoreDiff(Vec3f* a, Vec3f* b, Vec3f* dest) {
     return sqrtf(SQ(dest->x) + SQ(dest->y) + SQ(dest->z));
 }
 
+// mm's Math_ApproachF without its `*pValue != target` test (functions.csv's candidate): it steps by the
+// clamped difference every time.
+void FUN_00517744(f32* pValue, f32 target, f32 scale, f32 maxStep) {
+    f32 step = (target - *pValue) * scale;
+
+    if (step > maxStep) {
+        step = maxStep;
+    }
+    if (step < -maxStep) {
+        step = -maxStep;
+    }
+    *pValue += step;
+}
+
 f32 FUN_0044a750(Vec3f* a, Vec3f* b) {
     return b->y - a->y;
 }

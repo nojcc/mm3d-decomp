@@ -8,6 +8,24 @@ extern "C" {
 
 LightsBuffer sLightsBuffer;
 
+void Lights_DirectionalSetInfo(LightInfo* info, s8 x, s8 y, s8 z, u8 r, u8 g, u8 b) {
+    info->type = LIGHT_DIRECTIONAL;
+    info->params.dir.x = x;
+    info->params.dir.y = y;
+    info->params.dir.z = z;
+    info->params.dir.color[0] = r;
+    info->params.dir.color[1] = g;
+    info->params.dir.color[2] = b;
+}
+
+void LightContext_SetFog(LightContext* lightCtx, u8 r, u8 g, u8 b, s16 near, s16 far) {
+    lightCtx->fogColor[0] = r;
+    lightCtx->fogColor[1] = g;
+    lightCtx->fogColor[2] = b;
+    lightCtx->fogNear = near;
+    lightCtx->zFar = far;
+}
+
 void Lights_FreeNode(LightNode* light) {
     if (light == NULL) {
         return;

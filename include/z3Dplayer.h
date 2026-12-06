@@ -71,9 +71,13 @@ typedef enum PlayerMask {
 #define PLAYER_CSACTION_68 68
 
 // From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64player.h.
+#define PLAYER_STATE1_2 (1 << 1)
+#define PLAYER_STATE1_DEAD (1 << 7)
+#define PLAYER_STATE1_200 (1 << 9)
 #define PLAYER_STATE1_200000 (1 << 21)
 #define PLAYER_STATE1_800000 (1 << 23)
 #define PLAYER_STATE1_8000000 (1 << 27)
+#define PLAYER_STATE1_10000000 (1 << 28)
 #define PLAYER_STATE3_1000 (1 << 12)
 #define PLAYER_STATE3_HOSTILE_LOCK_ON (1 << 31)
 
@@ -103,6 +107,8 @@ typedef struct Player {
     /* 0x11DB8 */ u32 stateFlags3; // PLAYER_STATE3_*
     /* 0x11DBC */ char unk_11DBC[0x30];
     /* 0x11DEC */ f32 closestSecretDistSq;
+    /* 0x11DF0 */ char unk_11DF0[0x3C];
+    /* 0x11E2C */ u16 unk_ACC; // mm's unk_ACC (func_800B7128 reads a halfword)
 } Player;
 
 #endif

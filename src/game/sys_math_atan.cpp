@@ -56,4 +56,16 @@ s16 Math_Atan2S(f32 y, f32 x) {
     }
     return angle;
 }
+
+#ifdef NON_MATCHING
+static f32 Math_Atan2F(f32 y, f32 x) {
+    return BINANG_TO_RAD(Math_Atan2S(y, x));
+}
+
+// 3 words off: the game swaps x and y through s2 starting from x (s2 = s0), this from y.
+// Match the OoT implementation of Math_Atan2F
+f32 Math_Atan2F_XY(f32 x, f32 y) {
+    return Math_Atan2F(y, x);
+}
+#endif
 }

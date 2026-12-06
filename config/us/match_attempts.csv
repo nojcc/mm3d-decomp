@@ -590,3 +590,30 @@ day,address,name,outcome,words_off,reason
 6,005089d8,FUN_005089d8,match,,"already placed as CollisionCheck_SetCylHitFX, whose only evidence was a call to CollisionCheck_HitEffects, named but not placed; renamed, so not a new placement"
 6,00508a4c,FUN_00508a4c,match,,"already placed as CollisionCheck_SetQuadHitFX, whose only evidence was a call to CollisionCheck_HitEffects, named but not placed; renamed, so not a new placement"
 6,005681b4,FUN_005681b4,match,,"already placed as EnDemoheishi_Talk, whose only evidence was a call to EnDemoheishi_SetupIdle, named but not placed; renamed, so not a new placement"
+6,00209574,SurfaceType_GetWallFlags,match,,mm's getter over the game's wall-flag and sound tables
+6,001e857c,SurfaceType_CheckWallFlag0,match,,mm's getter over the game's wall-flag and sound tables
+6,001e81c0,FUN_001e81c0,match,,mm's getter over the game's wall-flag and sound tables
+6,001ec150,FUN_001ec150,match,,mm's getter over the game's wall-flag and sound tables
+6,002095e8,SurfaceType_GetSfxOffset,match,,mm's getter over the game's wall-flag and sound tables
+6,00181dfc,Play_ChangeCameraStatus,match,,mm's code over activeCamId (0xA78) and cameraPtrs
+6,004a7668,Play_SetCameraRoll,near_miss,4,the game sets the returned 1 in r3 before the store and keeps the camera in r0
+6,0026b228,Math_Atan2F_XY,near_miss,3,the game swaps x and y through s2 starting from x
+6,0060a6d4,Cutscene_IsPlaying,skipped,,"mislabeled: tests a 0xFF word at +0x4C and a byte through +0x58, not csCtx"
+6,00156e64,MapDisp_ConvertBossSceneToDungeonScene,skipped,,"mislabeled: maps 1, 2, 4 to 0, 1, 2, none of mm's boss scene ids"
+6,0015d274,CutsceneManager_GetCutsceneEntry,skipped,,"mislabeled: returns a halfword of a 16-byte entry from two tables split at 120, not the entry"
+6,0014649c,func_80161BAC,skipped,,mislabeled: indexes a 24-byte array by its second argument
+6,00213a04,LightContext_SetFog,match,,mm's code; MM3D's LightContext has fogNear at 0x16 and a byte zFar at 0x14
+6,0014f44c,CutsceneFlags_UnsetAll,match,,"mm's loop over cutsceneFlags, words in MM3D"
+6,001ebc9c,Math3D_UDistPlaneToPos,match,,"mislabeled DistPlaneToPos: it is mm's UDistPlaneToPos, the distance held in a variable before fabsf"
+6,00509174,EffectSs_LerpInv,match,,mm's code with an (s16) on the sum
+6,0018953c,Lights_DirectionalSetInfo,match,,mm's code; MM3D's LightInfo has params at 0x4
+6,00517744,FUN_00517744,match,,"mm's Math_ApproachF without the inequality test, the step clamped by two ifs"
+6,00126b3c,CutsceneFlags_UnsetAll,skipped,,"mislabeled: clears 17 words at +0x804 of its argument, not PlayState's flags"
+6,002364b4,func_800B7128,match,,mm's code; Player's unk_ACC is the halfword at 0x11E2C
+6,004cf02c,ObjMoonStone_Update,match,,mm's code; actionFunc at 0x250
+6,00115898,func_80867BDC,skipped,,"mislabeled: zeroes six words, no Vec3f copy"
+6,00318318,BgDblueElevator_SetupPause,skipped,,mislabeled: reads a table byte at +2 and returns 0
+6,003b2a70,EnMinifrog_Destroy,skipped,,mislabeled: destroys a JntSph and tail-calls 0x48E7AC
+6,0030b950,func_808B04E4,skipped,,"mislabeled: stores the constant 40, not home.rot.y"
+6,003798e8,EnFamos_SetupAttack,skipped,,"the EnFamos header has none of its fields (collider at 0x528, timer 0x4F4, actionFunc 0x4EC)"
+6,0030c3ec,EnMaruta_StopBouncing,skipped,,mislabeled: no gravity store; halfwords at 0x928 and 0x92C

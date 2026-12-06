@@ -62,6 +62,28 @@ s32 Play_SetCameraFov(PlayState* self, s16 camId, f32 fov) {
     return successfullySet;
 }
 
+s32 Play_ChangeCameraStatus(PlayState* self, s16 camId, s16 status) {
+    s16 camIdx = (camId == CAM_ID_NONE) ? self->activeCamId : camId;
+
+    if (status == CAM_STATUS_ACTIVE) {
+        self->activeCamId = camIdx;
+    }
+
+    return Camera_ChangeStatus(self->cameraPtrs[camIdx], status);
+}
+
+#ifdef NON_MATCHING
+// 4 words off: the game sets the 1 it returns in r3 before the store and keeps the camera in r0.
+s32 Play_SetCameraRoll(PlayState* self, s16 camId, s16 roll) {
+    s16 camIdx = (camId == CAM_ID_NONE) ? self->activeCamId : camId;
+    Camera* camera = self->cameraPtrs[camIdx];
+
+    camera->roll = roll;
+
+    return 1;
+}
+#endif
+
 void Play_ClearCamera(PlayState* self, s16 camId) {
     s16 camIdx = (camId == CAM_ID_NONE) ? self->activeCamId : camId;
 
