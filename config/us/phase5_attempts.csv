@@ -269,3 +269,6 @@ day,address,name,outcome,words_off,reason
 3,0014e6a4,Effect_DestroyAll,match,,"data units: sEffectContext, z_effect's .bss at 0x78AACC; MM3D's EffectInfo is 7 words and its effects are 0x54C/0x288/0x1DC/0x614 bytes; MM3D adds a loop over each EffectInfo's unk_18"
 3,00237f44,Effect_Add,match,,"data units: sEffectContext, z_effect's .bss at 0x78AACC; MM3D's EffectInfo is 7 words and its effects are 0x54C/0x288/0x1DC/0x614 bytes; MM3D calls the EffectInfo's unk_14 before its init"
 3,00376250,Text_GetFaceReaction,match,,"data units: sReactionTextIds, z_face_reaction's .data at 0x67D7E8, the same 135 rows as mm's; the mask test is >= TRUTH and <= SCENTS"
+3,003dd978,SubS_IsObjectLoaded,match,,mm body unchanged; PlayState's objectCtx at 0x9438
+3,002bfee0,SubS_GetObjectSlot,match,,"mm body unchanged; MM3D's Object_GetSlot returns a word, so the s8 return sign-extends"
+3,0016fd08,Cutscene_UpdateManual,skipped,,"reads sManualCutsceneHandlers, a z_demo .data table of handlers not ported"

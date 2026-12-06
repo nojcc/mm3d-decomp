@@ -1,8 +1,7 @@
 /* armcc 5.04 b82 matched TU. */
-/* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
- * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/code/z_sub_s.c.
- * Function bodies unchanged; ActorPathing is in include/z3Dsubs.h. SubS_GetDistSqAndOrientPoints is static:
- * MM3D inlines it into SubS_MoveActorToPoint. */
+/* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0), commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69,
+ * src/code/z_sub_s.c. Function bodies unchanged; ActorPathing is in include/z3Dsubs.h. SubS_GetDistSqAndOrientPoints is
+ * static: MM3D inlines it into SubS_MoveActorToPoint. */
 #include "global.h"
 
 extern "C" {
@@ -192,5 +191,13 @@ s32 SubS_CopyPointFromPathList(Path* paths, s32 pathIndex, s32 pointIndex, Vec3f
     dst->z = point->z;
 
     return false;
+}
+
+s8 SubS_IsObjectLoaded(s8 objectSlot, PlayState* play) {
+    return !Object_IsLoaded(&play->objectCtx, objectSlot) ? false : true;
+}
+
+s8 SubS_GetObjectSlot(s16 objectId, PlayState* play) {
+    return Object_GetSlot(&play->objectCtx, objectId);
 }
 }

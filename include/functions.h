@@ -255,6 +255,10 @@ f32 Rand_ZeroOne(void);                                                      // 
 f32 Rand_CenteredFloat(f32 scale);                                           // 0x22CDE0
 s32 DynaPoly_IsBgIdBgActor(s32 bgId);                                        // 0x1F1068
 struct DynaPolyActor* DynaPoly_GetActor(CollisionContext* colCtx, s32 bgId); // 0x222284
+s32 Object_GetSlot(struct ObjectContext* objectCtx, s16 objectId);           // 0x1F55CC: MM3D returns a word
+s32 Object_IsLoaded(struct ObjectContext* objectCtx, s32 slot);              // 0x1DF798
+s8 SubS_IsObjectLoaded(s8 objectSlot, struct PlayState* play);               // 0x3DD978
+s8 SubS_GetObjectSlot(s16 objectId, struct PlayState* play);                 // 0x2BFEE0
 void DynaPolyActor_SetActorOnTop(struct DynaPolyActor* dynaActor);           // 0x1F066C
 void DynaPolyActor_SetSwitchPressed(struct DynaPolyActor* dynaActor);        // 0x1F067C
 void DynaPolyActor_SetHeavySwitchPressed(struct DynaPolyActor* dynaActor);   // 0x1F0728
