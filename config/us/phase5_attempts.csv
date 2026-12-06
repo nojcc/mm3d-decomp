@@ -331,3 +331,7 @@ day,address,name,outcome,words_off,reason
 3,00514aac,SubS_OfferTalkExchangeFacing,skipped,,"needs SubS_OfferTalkExchangeCustom and SubS_ArePlayerAndActorFacing, not yet located"
 3,001ff678,Play_AssignPlayerCsIdsFromScene,match,,"data units: sPlayerCsIdToCsCamId at 0x68D588, mm's values; mm body unchanged"
 3,004f5510,EnItem00_WaitForHeartObject,match,,"mm body unchanged; EnItem00.actionFunc at 0x1F8; the action it sets, func_800A640C, is 0x23E748"
+3,001fc154,func_800B10C0,blocked,,"sDustBrownPrim and sDustBrownEnv at 0x66ABE4 are followed by 8 bytes of MM3D-only statics (1.0f, 10.0f) before the placed blast colors at 0x66ABF4"
+3,001fbdbc,func_800B11A0,blocked,,"sDustBrownPrim and sDustBrownEnv at 0x66ABE4 are followed by 8 bytes of MM3D-only statics (1.0f, 10.0f) before the placed blast colors at 0x66ABF4"
+3,0022c228,func_800B11A0,blocked,,"sDustBrownPrim and sDustBrownEnv at 0x66ABE4 are followed by 8 bytes of MM3D-only statics (1.0f, 10.0f) before the placed blast colors at 0x66ABF4"
+3,00153e90,CmpDma_LoadFile,skipped,,MM3D's body calls 0x154264 then tail-calls 0x164E98: not mm's CmpDma_LoadFileImpl call
