@@ -321,3 +321,11 @@ day,address,name,outcome,words_off,reason
 3,004e0ad4,Actor_KillAllWithMissingObject,match,,"mm body unchanged; MM3D's Player fields (csAction 0x92C, csActor 0x930, cv 0x952, heldActor 0x8E4, stateFlags3 0x11DB8) and actorCtx.actorSharedMemory at 0x29C"
 3,003f09d0,Actor_OtherIsTargeted,match,,"mm body unchanged; MM3D's Player fields (csAction 0x92C, csActor 0x930, cv 0x952, heldActor 0x8E4, stateFlags3 0x11DB8) and actorCtx.actorSharedMemory at 0x29C"
 3,00435b80,Horse_IsActive,match,,"mm body unchanged; Actor.init at 0x138, EnHorse.action a byte at 0x1F8"
+3,0054b2d8,SubS_GetAdditionalPath,match,,mm body unchanged; PlayState's setupPathList at 0xC4EC
+3,003c1968,SubS_FindNearestActor,match,,mm body unchanged
+3,00388134,SubS_HasReachedPoint,skipped,,"needs Math_FAtan2F and Math3D_RotateXZPlane, not yet located; five same-shaped copies"
+3,00388284,SubS_HasReachedPoint,skipped,,"needs Math_FAtan2F and Math3D_RotateXZPlane, not yet located; five same-shaped copies"
+3,003883d4,SubS_HasReachedPoint,skipped,,"needs Math_FAtan2F and Math3D_RotateXZPlane, not yet located; five same-shaped copies"
+3,00388524,SubS_HasReachedPoint,skipped,,"needs Math_FAtan2F and Math3D_RotateXZPlane, not yet located; five same-shaped copies"
+3,00388674,SubS_HasReachedPoint,skipped,,"needs Math_FAtan2F and Math3D_RotateXZPlane, not yet located; five same-shaped copies"
+3,00514aac,SubS_OfferTalkExchangeFacing,skipped,,"needs SubS_OfferTalkExchangeCustom and SubS_ArePlayerAndActorFacing, not yet located"

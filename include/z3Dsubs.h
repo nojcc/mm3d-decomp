@@ -12,6 +12,8 @@ struct ActorPathing;
 
 // A scene's path; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64path.h. SubS_CopyPointFromPathList
 // steps through a list of them 8 bytes at a time and reads points at +4.
+#define ADDITIONAL_PATH_INDEX_NONE 0xFF // Path.additionalPathIndex: no next path
+
 typedef struct Path {
     /* 0x0 */ u8 count;
     /* 0x1 */ u8 additionalPathIndex;

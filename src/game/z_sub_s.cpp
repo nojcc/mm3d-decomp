@@ -200,4 +200,52 @@ s8 SubS_IsObjectLoaded(s8 objectSlot, PlayState* play) {
 s8 SubS_GetObjectSlot(s16 objectId, PlayState* play) {
     return Object_GetSlot(&play->objectCtx, objectId);
 }
+
+Path* SubS_GetAdditionalPath(PlayState* play, u8 pathIndex, s32 limit) {
+    Path* path;
+    s32 i = 0;
+
+    do {
+        path = &play->setupPathList[pathIndex];
+        if (i >= limit) {
+            break;
+        }
+        pathIndex = path->additionalPathIndex;
+        i++;
+    } while (pathIndex != ADDITIONAL_PATH_INDEX_NONE);
+
+    return path;
+}
+
+Actor* SubS_FindNearestActor(Actor* actor, PlayState* play, u8 actorCategory, s16 actorId) {
+    Actor* actorIter = NULL;
+    Actor* actorTmp;
+    f32 dist;
+    Actor* closestActor = NULL;
+    f32 minDist = 99999.0f;
+    s32 isSetup = false;
+
+    do {
+        actorIter = SubS_FindActor(play, actorIter, actorCategory, actorId);
+
+        actorTmp = actorIter;
+        if (actorTmp == NULL) {
+            break;
+        }
+        actorIter = actorTmp;
+
+        if (actorIter != actor) {
+            dist = Actor_WorldDistXYZToActor(actor, actorIter);
+            if (!isSetup || dist < minDist) {
+                closestActor = actorIter;
+                minDist = dist;
+                isSetup = true;
+            }
+        }
+
+        actorIter = actorIter->next;
+    } while (actorIter != NULL);
+
+    return closestActor;
+}
 }

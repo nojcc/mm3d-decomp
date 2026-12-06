@@ -91,8 +91,9 @@ typedef struct PlayState {
     /* 0xC261 */ char unk_C261[0x1FF];
     /* 0xC460 */ int16_t playerCsIds[PLAYER_CS_ID_MAX]; // CutsceneEntry indices, by PlayerCsId
     /* 0xC474 */ char unk_C474[0x74];
-    /* 0xC4E8 */ u16* setupExitList; // the scene setup's exits, entrances indexed by an actor's exit number
-    /* 0xC4EC */ char unk_C4EC[0x3D];
+    /* 0xC4E8 */ u16* setupExitList;         // the scene setup's exits, entrances indexed by an actor's exit number
+    /* 0xC4EC */ struct Path* setupPathList; // the scene setup's paths (SubS_GetAdditionalPath)
+    /* 0xC4F0 */ char unk_C4F0[0x39];
     /* 0xC529 */ int8_t transitionTrigger; // TRANS_TRIGGER_START (20) requests a scene transition
     /* 0xC52A */ char unk_C52A[0x4];
     /* 0xC52E */ int16_t nextEntrance;
