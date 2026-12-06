@@ -9,7 +9,7 @@
 | | |
 |---|---|
 | `.text` | `0x00100000`-`0x0061d000` (5361664 bytes) |
-| Functions | 16701 (16453 ARM, 248 Thumb), 5361540 bytes |
+| Functions | 16702 (16454 ARM, 248 Thumb), 5361540 bytes |
 | Source files named by location strings | 106 |
 | Files with an anchored function | 106 |
 
@@ -30,7 +30,7 @@ end buckets addresses only to help plan where to look.
 |---|---|---|---|---|
 | anchored | loads a location string naming the file | 155 | 0.93% | 108640 |
 | helper | called by anchored functions of exactly one file (ARM calls only) | 437 | 2.62% | 87416 |
-| unknown | no evidence | 16109 | 96.46% | 5165484 |
+| unknown | no evidence | 16110 | 96.46% | 5165484 |
 
 Callers of anchored functions are not counted: shared code such as the archive reader is
 called from everywhere, and would be credited to whichever file happened to call it.
@@ -115,7 +115,7 @@ called from everywhere, and would be credited to whichever file happened to call
 | `0x004c0000`-`0x004d0000` | 231 | 4 | `z_eff_ss_g_ripple.cpp` (1), `z_eff_ss_g_splash.cpp` (1), `z_eff_ss_hitmark.cpp` (1), `z_eff_ss_kirakira.cpp` (1) |
 | `0x004d0000`-`0x004e0000` | 223 | 5 | `z_eff_fhg_flash.cpp` (1), `z_eff_ss_dt_bubble.cpp` (1), `z_eff_ss_ice_smoke.cpp` (1), `z_eff_ss_lightning.cpp` (1), `z_room.cpp` (1) |
 | `0x004e0000`-`0x004f0000` | 315 | 1 | `z_eff_spark.cpp` (1) |
-| `0x004f0000`-`0x00500000` | 158 | 4 | `z_eff_blure.cpp` (1), `z_eff_en_ice_block.cpp` (1), `z_eff_tire_mark.cpp` (1), `z_en_elf.cpp` (1) |
+| `0x004f0000`-`0x00500000` | 159 | 4 | `z_eff_blure.cpp` (1), `z_eff_en_ice_block.cpp` (1), `z_eff_tire_mark.cpp` (1), `z_en_elf.cpp` (1) |
 | `0x00500000`-`0x00510000` | 223 | 1 | `z_eff_blure.cpp` (1) |
 | `0x00510000`-`0x00520000` | 162 | 1 | `z_eff_shield_particle.cpp` (1) |
 | `0x00520000`-`0x00590000` | 891 | 0 | none |

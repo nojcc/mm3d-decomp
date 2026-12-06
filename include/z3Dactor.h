@@ -197,6 +197,7 @@ struct AnimationHeader;
 #define DROPFLAG_2 (1 << 1)
 #define DROPFLAG_20 (1 << 5)
 
+#define ACTOR_FLAG_ATTENTION_ENABLED (1 << 0)
 #define ACTOR_FLAG_UPDATE_CULLING_DISABLED (1 << 4) // updates even when off screen
 #define ACTOR_FLAG_CAN_PRESS_HEAVY_SWITCHES (1 << 17)
 #define ACTOR_FLAG_CAN_PRESS_SWITCHES (1 << 26)
@@ -206,6 +207,13 @@ struct AnimationHeader;
 typedef struct DynaPolyActor {
     /* 0x000 */ struct Actor actor;
 } DynaPolyActor; // size = 0x1F8 (at least)
+
+// What Actor_UpdateBgCheckInfo checks; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64actor.h.
+#define UPDBGCHECKINFO_FLAG_1 (1 << 0) // check wall
+#define UPDBGCHECKINFO_FLAG_2 (1 << 1) // check ceiling
+#define UPDBGCHECKINFO_FLAG_4 (1 << 2) // check floor and water
+#define UPDBGCHECKINFO_FLAG_8 (1 << 3)
+#define UPDBGCHECKINFO_FLAG_10 (1 << 4)
 
 #define ACTORCAT_PLAYER 2
 #define ACTORCAT_COUNT 12

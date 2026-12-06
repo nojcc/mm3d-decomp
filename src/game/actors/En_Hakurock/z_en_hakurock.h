@@ -1,0 +1,41 @@
+// Goht's boulders and stalactites. From zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
+// src/overlays/actors/ovl_En_Hakurock/z_en_hakurock.h, as far as the functions in this directory read it.
+#ifndef MM3D_Z_EN_HAKUROCK_H
+#define MM3D_Z_EN_HAKUROCK_H
+
+#include "global.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+#define EN_HAKUROCK_GET_TYPE(thisx) ((thisx)->params)
+
+typedef enum EnHakurockType {
+    /* 0x0 */ EN_HAKUROCK_TYPE_NONE,
+    /* 0x1 */ EN_HAKUROCK_TYPE_BOULDER,
+    /* 0x2 */ EN_HAKUROCK_TYPE_FALLING_STALACTITE,
+    /* 0x3 */ EN_HAKUROCK_TYPE_STUCK_STALACTITE,
+    /* 0x4 */ EN_HAKUROCK_TYPE_LARGE_STALACTITE
+} EnHakurockType;
+
+typedef enum EnHakurockEffectType {
+    /* 0x0 */ EN_HAKUROCK_EFFECT_TYPE_NONE,
+    /* 0x1 */ EN_HAKUROCK_EFFECT_TYPE_BOULDER_DESTROYED,
+    /* 0x2 */ EN_HAKUROCK_EFFECT_TYPE_FALLING_STALACTITE_DESTROYED,
+    /* 0x3 */ EN_HAKUROCK_EFFECT_TYPE_STALACTITE_DESTROYED
+} EnHakurockEffectType;
+
+typedef struct EnHakurock {
+    /* 0x000 */ Actor actor;
+} EnHakurock; // size = 0x1F8 (at least)
+
+// mm's EnHakurock_SpawnEffect takes (this, type); MM3D's also takes play.
+void EnHakurock_SpawnEffect(EnHakurock* self, s32 type, PlayState* play); // 0x4ACA24
+void EnHakurock_SetupWaitForSignal(EnHakurock* self);                     // 0x30C24C
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif

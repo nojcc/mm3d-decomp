@@ -113,8 +113,12 @@ s32 BgCheck_SphVsFirstPolyImpl(CollisionContext* colCtx, u16 xpFlags, CollisionP
                                Vec3f* center, f32 radius, struct Actor* actor, u16 bciFlags); // 0x22CA20
 void Actor_PlaySfx(struct Actor* actor, u32 sfxId); // 0x226000: MM3D's sound ids are wider than the N64 game's u16
 void Animation_ChangeImpl(SkelAnime* skelAnime, struct AnimationHeader* animation, f32 playSpeed, f32 startFrame,
-                          f32 endFrame, u8 mode, f32 morphFrames, s8 taper);                         // 0x48E850
-void Actor_WorldToActorCoords(struct Actor* actor, Vec3f* offset, Vec3f* point);                     // 0x514CFC
+                          f32 endFrame, u8 mode, f32 morphFrames, s8 taper);     // 0x48E850
+void Actor_WorldToActorCoords(struct Actor* actor, Vec3f* offset, Vec3f* point); // 0x514CFC
+void Actor_UpdateBgCheckInfo(struct PlayState* play, struct Actor* actor, f32 wallCheckHeight, f32 wallCheckRadius,
+                             f32 ceilingCheckHeight, u32 updBgCheckInfoFlags);                       // 0x1E5DB4
+void Audio_PlayObjSoundBgm(Vec3f* pos, s8 seqId);                                                    // 0x3B0F84
+void SubS_SetOfferMode(u16* flags, u16 offerMode, u16 mask);                                         // 0x388800
 void Actor_MoveWithGravity(struct Actor* actor);                                                     // 0x212988
 void AudioOcarina_SetInstrument(u8 ocarinaInstrumentId);                                             // 0x1DF230
 void AudioOcarina_SetPlaybackSong(s8 songIndexPlusOne, u8 playbackState);                            // 0x1CEF54

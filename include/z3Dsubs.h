@@ -11,6 +11,21 @@ struct Path;
 struct PlayState;
 struct ActorPathing;
 
+// How an actor offers a talk exchange (SubS_SetOfferMode).
+typedef enum SubSOfferMode {
+    /* 0 */ SUBS_OFFER_MODE_NONE,
+    /* 1 */ SUBS_OFFER_MODE_GET_ITEM,
+    /* 2 */ SUBS_OFFER_MODE_NEARBY,
+    /* 3 */ SUBS_OFFER_MODE_ONSCREEN,
+    /* 4 */ SUBS_OFFER_MODE_AUTO,
+    /* 5 */ SUBS_OFFER_MODE_AUTO_TARGETED,
+    /* 6 */ SUBS_OFFER_MODE_AUTO_NEARBY_ONSCREEN
+} SubSOfferMode;
+
+#define SUBS_OFFER_MODE_MASK                                                                               \
+    (SUBS_OFFER_MODE_GET_ITEM | SUBS_OFFER_MODE_NEARBY | SUBS_OFFER_MODE_ONSCREEN | SUBS_OFFER_MODE_AUTO | \
+     SUBS_OFFER_MODE_AUTO_TARGETED | SUBS_OFFER_MODE_AUTO_NEARBY_ONSCREEN)
+
 #define ACTOR_PATHING_RETURN_TO_START (1 << 0)
 #define ACTOR_PATHING_SWITCH_DIRECTION (1 << 1)
 #define ACTOR_PATHING_MOVE_BACKWARDS (1 << 3)
