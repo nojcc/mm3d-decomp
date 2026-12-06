@@ -57,6 +57,13 @@ typedef struct StaticLookup {
 #define BGCHECK_SCENE BG_ACTOR_MAX
 #define BGACTOR_IN_USE (1 << 0) // DynaCollisionContext.bgActorFlags: the slot holds an actor
 
+// A water box of the scene's collision; the N64 game's layout as far as it is known (EnTest5_Init reads it).
+typedef struct WaterBox {
+    /* 0x0 */ Vec3s minPos;
+    /* 0x6 */ s16 xLength;
+    /* 0x8 */ s16 zLength;
+} WaterBox;
+
 // A DynaPolyActor's collision in the scene's DynaCollisionContext; the N64 game's layout as far as it is known.
 typedef struct BgActor {
     /* 0x00 */ struct Actor* actor;

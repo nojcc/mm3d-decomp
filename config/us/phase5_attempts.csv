@@ -61,3 +61,8 @@ address,name,outcome,reason
 00488968,ObjRoomtimer_Init,near_miss,register allocation: params loaded into r1 vs r3 with an extra uxth copy
 00511dec,func_80977F28,near_miss,Math_SinS takes u16 in include/functions.h so the angle converts unsigned; the original converts signed
 0057d490,func_80ACAE5C,near_miss,unk_164 kept in a register across the increment; the original reloads it
+004b948c,EnKusa2_Update,near_miss,float copied through integer registers (world.pos.x and z)
+0056d150,EnAObj_Idle,near_miss,register allocation: yawDiff in r2 vs r0
+0030e62c,DoorAna_GrabLink,near_miss,extra uxth on the Math_SinS and Math_CosS angle (ldrh then uxth)
+003d8294,FireObj_SetState,near_miss,4 bytes longer: the original copies size through an integer register
+0037b2bc,BgCraceMovebg_ClosingDoor_WaitToClose,near_miss,store order: the original writes world.pos.y first and doorHeight/targetDoorHeight with one vstmia
