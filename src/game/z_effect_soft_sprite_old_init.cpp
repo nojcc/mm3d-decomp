@@ -1,8 +1,9 @@
 /* armcc 5.04 b82 matched TU. */
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/code/z_effect_soft_sprite_old_init.c.
- * Function bodies unchanged (EffectSsEnFire_SpawnVec3f's sound id is MM3D's, include/z3Dsfx.h); the parameter structs
- * and effect types are in include/z3Deffect.h. Not here yet: EffectSsBlast_SpawnWhiteCustomScale (0x451B10) and
+ * Function bodies unchanged (EffectSsEnFire_SpawnVec3f's sound id is MM3D's, include/z3Dsfx.h, and
+ * EffectSsDtBubble_SpawnColorProfile sets customColor after scale, the order MM3D's stores come in); the parameter
+ * structs and effect types are in include/z3Deffect.h. Not here yet: EffectSsBlast_SpawnWhiteCustomScale (0x451B10) and
  * EffectSsBlast_SpawnWhiteShockwave (0x23C450), whose colors are function-local static data, which the build does not
  * place yet. */
 #include "global.h"
@@ -185,5 +186,21 @@ void EffectSsEnFire_SpawnVec3f(PlayState* play, Actor* actor, Vec3f* pos, s16 sc
     }
 
     EffectSs_Spawn(play, EFFECT_SS_EN_FIRE, 128, &initParams);
+}
+
+void EffectSsDtBubble_SpawnColorProfile(PlayState* play, Vec3f* pos, Vec3f* velocity, Vec3f* accel, s16 scale, s16 life,
+                                        s16 colorProfile, s16 randXZ) {
+    EffectSsDtBubbleInitParams initParams;
+
+    Math_Vec3f_Copy(&initParams.pos, pos);
+    Math_Vec3f_Copy(&initParams.velocity, velocity);
+    Math_Vec3f_Copy(&initParams.accel, accel);
+    initParams.colorProfile = colorProfile;
+    initParams.scale = scale;
+    initParams.customColor = false;
+    initParams.life = life;
+    initParams.randXZ = randXZ;
+
+    EffectSs_Spawn(play, EFFECT_SS_DT_BUBBLE, 128, &initParams);
 }
 }
