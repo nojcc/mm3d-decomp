@@ -133,7 +133,10 @@ class Targets:
                 if outside and blx and t in self.rows:
                     out.append("\tblx %s" % self.fname(t))
                     continue
-                if outside and not blx and t in self.rows and self.rows[t]["kind"] == "func":
+                # a named function is a call target even where the table has no entry for it (one that starts
+                # inside a piece, after a tail branch --branchnop made a NOP: Collider_DestroyCylinder)
+                named = t in self.name_at and t not in self.rows
+                if outside and not blx and (named or (t in self.rows and self.rows[t]["kind"] == "func")):
                     cond = CONDS[w >> 28]
                     out.append("\t%s%s %s" % ("bl" if link else "b", cond, self.fname(t)))
                     continue

@@ -13,6 +13,12 @@ Attempts are config/us/phase5_attempts.csv, one row per attempt: day, address, n
 reason. Day 1 logged only what did not land; its matches come from the report. From day 2 every
 attempt is logged as it is made, matches included, and the report checks that the logged matches
 are exactly the functions the report gained. Sizes come from config/us/functions.csv.
+
+From day 3 a function can be tried more than once in a day (a near miss re-run after a header change, a skip
+re-run once the call it lacked was declared); its last row is its outcome, and the band table counts functions,
+each once, by that outcome. The report also gives the candidates config/us/candidates.csv found a counterpart for
+that no day's log has tried, and every near miss still open over all days (its last row a near_miss), with its
+words off.
 """
 
 import argparse
@@ -78,7 +84,14 @@ def main():
     new = {k: v for k, v in now.items() if k not in before}
 
     sizes = {int(r["address"], 16): int(r["size"]) for r in csv.DictReader(open(ROOT / "config/us/functions.csv"))}
-    log = [r for r in csv.DictReader(open(ROOT / "config/us/phase5_attempts.csv")) if int(r["day"]) == args.day]
+    all_rows = list(csv.DictReader(open(ROOT / "config/us/phase5_attempts.csv")))
+    log = [r for r in all_rows if int(r["day"]) == args.day]
+    if args.day >= 3:
+        last = {}
+        for r in log:
+            last[r["address"]] = r
+        print("attempt rows on day %d: %d, for %d functions" % (args.day, len(log), len(last)))
+        log = list(last.values())
     logged_matches = [r for r in log if r["outcome"] == "match"]
     fails = [r for r in log if r["outcome"] != "match"]
 
@@ -133,7 +146,46 @@ def main():
         for r in rows:
             wo = (" %s words off" % r["words_off"]) if r["words_off"] else ""
             print("  %s %-44s %5d B%s  %s" % (r["address"], r["name"], sizes[int(r["address"], 16)], wo, r["reason"]))
+
+    tried = {r["address"] for r in all_rows}
+    placed = {a for a, _ in matched_addresses()}
+    cands = [r for r in csv.DictReader(open(ROOT / "config/us/candidates.csv")) if r["found"] == "1"]
+    untried = [r for r in cands if r["address"] not in tried and int(r["address"], 16) not in placed]
+    print(
+        "\ncandidates with a counterpart: %d; tried on some day: %d; untried: %d"
+        % (len(cands), sum(1 for r in cands if r["address"] in tried), len(untried))
+    )
+
+    final = {}
+    for r in all_rows:
+        final[r["address"]] = r
+    open_nm = sorted(
+        (r for r in final.values() if r["outcome"] == "near_miss"), key=lambda r: (int(r["words_off"] or 0), r["name"])
+    )
+    print("\nnear misses still open, all days: %d" % len(open_nm))
+    for r in open_nm:
+        print(
+            "  day %s %s %-44s %5d B %4s words off  %s"
+            % (r["day"], r["address"], r["name"], sizes[int(r["address"], 16)], r["words_off"], r["reason"])
+        )
     return 0
+
+
+def matched_addresses():
+    """(address, name) of every C function in symbols/functions.csv that a src/ unit defines (report.json)."""
+    names = {}
+    for r in csv.reader(open(ROOT / "symbols/functions.csv")):
+        if r and r[0] != "vaddr":
+            names[r[1]] = int(r[0], 16)
+    rep = json.load(open(ROOT / "progress/report.json"))
+    out = []
+    for u in rep["units"]:
+        if u["name"].startswith("src/"):
+            for f in u.get("functions", []):
+                n = f["name"]
+                if n in names:
+                    out.append((names[n], n))
+    return out
 
 
 if __name__ == "__main__":
