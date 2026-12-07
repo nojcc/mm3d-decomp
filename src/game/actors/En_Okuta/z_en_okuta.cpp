@@ -96,6 +96,10 @@ void EnOkuta_Float(EnOkuta* self, PlayState* play) {
     }
 }
 
+static void EnOkuta_SpawnSplash(EnOkuta* self, PlayState* play) {
+    EffectSsGSplash_Spawn(play, &self->actor.home.pos, NULL, NULL, 0, 1300);
+}
+
 #ifdef NON_MATCHING
 // 17 words off: MM3D keeps 30.0f in s17 and moves it to s16 for the bubbles, keeps self in r4 through the bubble loop
 // and multiplies the scale by 0.5f and 0.01f apart; here self is copied to r6 and the two constants swap registers.
@@ -105,10 +109,6 @@ static void EnOkuta_SpawnBubbles(EnOkuta* self, PlayState* play) {
     for (i = 0; i < 10; i++) {
         EffectSsBubble_Spawn(play, &self->actor.world.pos, -10.0f, 10.0f, 30.0f, 0.25f);
     }
-}
-
-static void EnOkuta_SpawnSplash(EnOkuta* self, PlayState* play) {
-    EffectSsGSplash_Spawn(play, &self->actor.home.pos, NULL, NULL, 0, 1300);
 }
 
 void EnOkuta_Hide(EnOkuta* self, PlayState* play) {
@@ -148,6 +148,56 @@ void EnOkuta_FrozenInIceBlock(EnOkuta* self, PlayState* play) {
             self->actor.flags &= ~ACTOR_FLAG_UPDATE_CULLING_DISABLED;
             EnOkuta_SetupFloat(self);
         }
+    }
+}
+
+static void EnOkuta_SetupDie(EnOkuta* self) {
+    Animation_MorphToPlayOnce(&self->skelAnime, &gOctorokDieAnim, -3.0f);
+    self->actor.flags &= ~ACTOR_FLAG_ATTENTION_ENABLED;
+    self->timer = 0;
+    self->actionFunc = EnOkuta_Die;
+}
+
+void EnOkuta_Damaged(EnOkuta* self, PlayState* play) {
+    if (FUN_004cfab0(&self->skelAnime)) {
+        if (self->actor.colChkInfo.health == 0) {
+            EnOkuta_SetupDie(self);
+        } else {
+            self->collider.base.acFlags |= AC_ON;
+            EnOkuta_SetupFloat(self);
+        }
+    }
+
+    Math_ApproachF(&self->actor.world.pos.y, self->actor.home.pos.y, 0.5f, 5.0f);
+}
+
+void EnOkuta_Appear(EnOkuta* self, PlayState* play) {
+    if (FUN_004cfab0(&self->skelAnime)) {
+        if ((self->actor.xzDistToPlayer < 160.0f) && (EN_OKUTA_GET_TYPE(&self->actor) == EN_OKUTA_TYPE_RED_OCTOROK)) {
+            EnOkuta_SetupHide(self);
+        } else {
+            EnOkuta_SetupFloat(self);
+        }
+    } else {
+        f32 curFrame = FUN_004ab850(&self->skelAnime);
+
+        if (curFrame <= 4.0f) {
+            Actor_SetScale(&self->actor, curFrame * 0.25f * 0.01f);
+        } else if (FUN_004cfac0(&self->skelAnime, 5.0f, 2.0f / 3)) {
+            Actor_SetScale(&self->actor, 0.01f);
+        }
+    }
+
+    if (FUN_004cfac0(&self->skelAnime, 2.0f, 2.0f / 3)) {
+        Actor_PlaySfx(&self->actor, NA_SE_EN_OCTAROCK_JUMP);
+    }
+
+    if (FUN_004cfac0(&self->skelAnime, 12.0f, 2.0f / 3)) {
+        Actor_PlaySfx(&self->actor, NA_SE_EN_DAIOCTA_LAND);
+    }
+
+    if ((FUN_004cfac0(&self->skelAnime, 3.0f, 2.0f / 3)) || (FUN_004cfac0(&self->skelAnime, 15.0f, 2.0f / 3))) {
+        EnOkuta_SpawnSplash(self, play);
     }
 }
 }

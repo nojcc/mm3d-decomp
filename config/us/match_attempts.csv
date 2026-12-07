@@ -774,3 +774,6 @@ run,address,name,outcome,words_off,reason
 7,003ad764,EnZos_Update,near_miss,2,prologue: the two argument moves swapped
 7,00360f20,EnJs_Update,near_miss,10,registers for the csIdList[csIdIndex] reads
 7,00424f4c,EnEncount1_Init,match,,store order: distance before time and drop id; distance before total in the path branch
+7,002788ec,EnOkuta_Damaged,match,,"SetupDie inlined, flags cleared before timer"
+7,0037991c,EnOkuta_SetupShoot,match,,own unit: EnOkuta_Float calls it out of line
+7,002ca434,EnOkuta_Appear,match,,mm body

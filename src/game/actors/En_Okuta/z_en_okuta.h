@@ -39,6 +39,8 @@ typedef struct EnOkuta {
     /* 0x940 */ ColliderCylinder collider;
 } EnOkuta;
 
+extern struct AnimationHeader* gOctorokShootAnim; // 0x0067F944, a handle
+extern struct AnimationHeader* gOctorokDieAnim;   // 0x0067F948, a handle
 extern struct AnimationHeader* gOctorokHideAnim;  // 0x0067F94C, a handle
 extern struct AnimationHeader* gOctorokFloatAnim; // 0x0067F950, a handle
 extern struct AnimationHeader* gOctorokHitAnim;   // 0x0067F958, a handle
@@ -50,6 +52,7 @@ void EnOkuta_Float(EnOkuta* self, PlayState* play);      // 0x251450
 void EnOkuta_Hide(EnOkuta* self, PlayState* play);       // 0x33E6DC
 void EnOkuta_SetupShoot(EnOkuta* self, PlayState* play); // 0x37991C
 void EnOkuta_SetupWaitToAppear(EnOkuta* self);           // 0x30B910
+void EnOkuta_Die(EnOkuta* self, PlayState* play);        // 0x54F080
 
 #ifdef __cplusplus
 }
