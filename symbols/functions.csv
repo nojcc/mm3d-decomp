@@ -166,6 +166,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 001e8738,FUN_001e8738,,DynaPoly_SetPlayerOnTop,"byte match with this counterpart; ambiguous: 2 zeldaret functions and 2 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 001eaac8,Magic_Reset,,,
 001ebc9c,Math3D_UDistPlaneToPos,,,
+001ebeb0,EffectSsHahen_SpawnBurst,,,
 001ebfd8,Math3D_TriChkPointParaXIntersect,,,
 001ec150,FUN_001ec150,,SurfaceType_CheckWallFlag2,"byte match with this counterpart; ambiguous: 0 zeldaret functions and 2 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 001ec610,BgCheck_CheckWallImpl,,,
@@ -191,6 +192,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 001f55cc,Object_GetSlot,,,
 001f56a0,BgCheck_GetStaticLookupIndicesFromPos,,,
 001f57b8,Motion_Get,,,
+001f5ac8,Math_SinF,,,
 001fbcc8,Actor_UpdatePos,,,
 001fbd20,Actor_GetSlopeDirection,,,
 001fe904,SkelAnime_DrawOpa,,,
@@ -452,6 +454,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0030b750,func_80893ED4,,,
 0030b7a0,EnBaguo_UndergroundIdle,,,
 0030be94,EnWallmas_TimerInit,,,
+0030bfa0,EnDekubaba_SetupWait,,,
 0030c24c,EnHakurock_SetupWaitForSignal,,,
 0030cb94,func_808B0358,,,
 0030ce30,func_809CE830,,,
@@ -479,6 +482,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0032dc2c,ObjHgdoor_HandleCutscene,,,
 0032df0c,ObjKzsaku_Rise,,,
 0032e928,EnSob1_SetupWalk,,,
+0032f6f8,func_80BCBFFC,,,
 0032ffbc,IChain_Apply_f32,,,
 0032ffdc,FUN_0032ffdc,,IChain_Apply_u32,"byte match with this counterpart; ambiguous: 2 zeldaret functions and 2 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 0032fff0,IChain_Apply_Vec3s,,,
@@ -492,6 +496,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00335a94,func_80A72BA4,,,
 003371d8,FUN_003371d8,,func_809AC68C,"byte match with this counterpart; ambiguous: 2 zeldaret functions and 1 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 00337328,func_809CE234,,,
+0033afc8,EnDekubaba_Retract,,,
 0033c640,EnDinofos_Recoil,,,
 0033f04c,func_80B8198C,,,
 00340124,func_80A3A0F4,,,
@@ -526,6 +531,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0036de84,Minimap_Draw,,,
 0036fed4,FUN_0036fed4,,EnOssan_CannotBuy,"byte match with this counterpart; ambiguous: 2 zeldaret functions and 3 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 00370590,func_80B109DC,,,
+003705ec,func_80BCC288,,,
 00370a98,BgUmajump_PlayCutscene,,,
 00371554,FUN_00371554,,IChain_Apply_u8,"byte match with this counterpart; ambiguous: 2 zeldaret functions and 2 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 00371568,FUN_00371568,,IChain_Apply_s8,"byte match with this counterpart; ambiguous: 2 zeldaret functions and 2 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
@@ -629,6 +635,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 003edc3c,EnZod_ChangeAnim,,,
 003eddec,EnZot_ChangeAnim,,,
 003ede58,func_80B02D58,,,
+003ee34c,func_80BADD0C,,,
 003f09d0,Actor_OtherIsTargeted,,,
 003f1960,Collider_ResetJntSphOC,,,
 003f1ba4,CutsceneHandler_RunScript,,,
@@ -658,6 +665,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 004184f0,FUN_004184f0,,MsgEvent_AwaitText,"byte match with this counterpart; ambiguous: 1 zeldaret functions and 2 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 00418538,MsgEvent_SetSwitchFlag,,,
 00418d08,func_800A8150,,,
+004198f8,func_80BAAB78,,,
 0041a454,Actor_TextboxIsClosing,,,
 00420444,EffectSsBomb2_SpawnLayered,,,
 00420a2c,EffectSsExtra_Update,,,

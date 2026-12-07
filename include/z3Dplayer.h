@@ -105,7 +105,9 @@ typedef struct Player {
     /* 0x11DB0 */ u32 stateFlags1; // PLAYER_STATE1_*
     /* 0x11DB4 */ char unk_11DB4[0x4];
     /* 0x11DB8 */ u32 stateFlags3; // PLAYER_STATE3_*
-    /* 0x11DBC */ char unk_11DBC[0x30];
+    /* 0x11DBC */ char unk_11DBC[0xC];
+    /* 0x11DC8 */ Actor* tatlActor;
+    /* 0x11DCC */ char unk_11DCC[0x20];
     /* 0x11DEC */ f32 closestSecretDistSq;
     /* 0x11DF0 */ char unk_11DF0[0x3C];
     /* 0x11E2C */ u16 unk_ACC; // mm's unk_ACC (func_800B7128 reads a halfword)
