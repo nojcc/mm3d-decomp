@@ -283,6 +283,7 @@ struct AnimationHeader;
 #define ACTOR_OBJ_OSHIHIKI 0x54 // mm's 0x7A
 #define ACTOR_EN_ELFORG 0x145   // mm's 0x1B0
 #define ACTOR_OBJ_KINOKO 0x1CA  // mm's 0x23B
+#define ACTOR_OBJ_ICE_POLY 0x63 // mm's 0x8E
 
 // Actor.audioFlags; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64actor.h.
 #define ACTOR_AUDIO_FLAG_SFX_TIMER (1 << 4)
@@ -328,6 +329,7 @@ typedef struct DynaPolyActor {
 #define ACTORCAT_EXPLOSIVES 3
 #define ACTORCAT_NPC 4
 #define ACTORCAT_PROP 6
+#define ACTORCAT_ITEMACTION 7
 #define ACTORCAT_MISC 8
 
 // Actor.attentionRangeType: how far away the actor can be targeted or talked to; from zeldaret/mm (CC0-1.0),

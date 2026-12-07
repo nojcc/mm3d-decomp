@@ -733,3 +733,9 @@ run,address,name,outcome,words_off,reason
 7,001eba60,DynaPolyActor_TransformCarriedActor,match,,early returns return wasUpdated (still false); RotY helper inlined
 7,001f14ec,DynaPolyActor_UpdateCarriedActorPos,match,,transforms world.pos in place (no temp copy); MM3D's MtxF is 3x4
 7,00500898,CollisionCheck_AC_QuadVsSphere,near_miss,5,"register order in the shared-flags test and SetATvsAC args; MM3D keeps Collider_QuadSetNearestAC out of line (own TU), triangles on the stack"
+7,00500ad4,FUN_00500ad4,match,,candidates paired it with OC_JntSphVsCyl (same shape); the right collider is a sphere
+7,00500680,CollisionCheck_AC_SphereVsQuad,near_miss,5,same register-order difference as AC_QuadVsSphere
+7,0055701c,func_80AE9258,match,,mm's body; ObjIcePoly collider at 0x200
+7,0048e010,func_80A23F90,near_miss,5,"candidates paired it with ObjSkateblock func_80A21548; it is ObjIceblock's (fields +0xBC, calls func_80A23D08); final stores scheduled differently"
+7,00282b58,func_80BBC070,match,,MM3D's EnZos_ChangeAnim takes skip-if-playing and morph arguments
+7,003306a4,func_80BBAFFC,match,,MM3D morphs -5 only out of the shortened playing animations

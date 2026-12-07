@@ -234,6 +234,7 @@ void CollisionCheck_HitEffects(struct PlayState* play, Collider* at, ColliderEle
                                ColliderElement* acElem, Vec3f* hitPos);                          // 0x4C8694
 s32 Math3D_CylVsCylOverlap(Cylinderf* ca, Cylinderf* cb, f32* overlapSize);                      // 0x436330
 s32 Math3D_SphVsCylOverlap(Spheref* sph, Cylinderf* cyl, f32* overlapSize);                      // 0x486E40
+s32 Math3D_SphVsSphOverlap(Spheref* sphereA, Spheref* sphereB, f32* overlapSize);                // 0x4E5274
 s32 Collider_QuadSetNearestAC(struct PlayState* play, struct ColliderQuad* quad, Vec3f* hitPos); // 0x44FC5C
 // Where mm calls Math3D_TriNorm, Math3D_TriVsSphIntersect, CollisionCheck_QuadAvgPoint and CollisionCheck_SetATvsAC
 // (CollisionCheck_AC_QuadVsSphere).
