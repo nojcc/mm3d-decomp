@@ -17,4 +17,29 @@ void func_80B8330C(BgDblueBalance* self, PlayState* play) {
     self->isSwitchPressed = DynaPolyActor_IsSwitchPressed(&self->dyna);
     self->isHeavySwitchPressed = DynaPolyActor_IsHeavySwitchPressed(&self->dyna);
 }
+#ifdef NON_MATCHING
+// 3 words off: the decremented unk_17E goes to r1 in the game, r0 here.
+void func_80B83518(BgDblueBalance* self, PlayState* play) {
+    self->isSwitchFlagSet = Flags_GetSwitch(play, BGDBLUEBALANCE_GET_SWITCH_FLAG(&self->dyna.actor));
+
+    self->actionFunc(self, play);
+
+    if (self->unk_17F == 2) {
+        self->unk_17E--;
+        if (self->unk_17E <= 0) {
+            CutsceneManager_Stop(self->dyna.actor.csId);
+            self->unk_17F = 0;
+        }
+    } else if ((self->unk_17F != 0) && (self->unk_17F == 1)) {
+        if (CutsceneManager_IsNext(self->dyna.actor.csId, 0)) {
+            CutsceneManager_StartWithPlayerCs(self->dyna.actor.csId, &self->dyna.actor);
+            self->unk_17F = 2;
+            self->unk_17E = 120;
+        } else {
+            CutsceneManager_Queue(self->dyna.actor.csId, 1);
+        }
+    }
+    self->isSwitchFlagSet2 = self->isSwitchFlagSet;
+}
+#endif
 }

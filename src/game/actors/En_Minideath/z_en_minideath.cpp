@@ -88,4 +88,28 @@ void EnMinideath_Intro2(EnMinideath* self, PlayState* play) {
         EnMinideath_SetupIntro3(self);
     }
 }
+#ifdef NON_MATCHING
+// 4 words off: the game compares y with parentY + 50.0f and parentY + 200.0f the other way round (VCMPE operands).
+void EnMinideath_Death1(EnMinideath* self, PlayState* play) {
+    f32 y;
+    f32 parentY;
+
+    Math_StepToF(&self->actor.speed, 5.0f, 0.2f);
+    if (Math_ScaledStepToS(&self->actor.shape.rot.y, self->moveDirection.y, 0x480) &&
+        (self->actor.bgCheckFlags & BGCHECKFLAG_WALL)) {
+        // Fly away from walls
+        self->moveDirection.y = ((s32)Rand_Next() >> 18) + self->actor.wallYaw;
+    }
+
+    if (Math_ScaledStepToS(&self->actor.shape.rot.x, self->moveDirection.x, 0x480)) {
+        y = self->actor.world.pos.y;
+        parentY = self->actor.parent->home.pos.y;
+        if (y < parentY + 50.0f) {
+            self->moveDirection.x = -0x800 - (Rand_Next() >> 20);
+        } else if (y > parentY + 200.0f) {
+            self->moveDirection.x = 0x800 + (Rand_Next() >> 20);
+        }
+    }
+}
+#endif
 }

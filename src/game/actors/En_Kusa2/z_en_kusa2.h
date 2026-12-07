@@ -11,6 +11,16 @@ extern "C" {
 
 struct EnKusa2;
 
+// mm's, as far as func_80A5C718 reads it.
+typedef struct EnKusa2UnkBssSubStruct {
+    /* 0x00 */ Vec3f unk_00;
+    /* 0x0C */ Vec3f unk_0C;
+    /* 0x18 */ f32 unk_18;
+    /* 0x1C */ f32 unk_1C;
+    /* 0x20 */ s16 unk_20;
+    /* 0x22 */ s16 unk_22;
+} EnKusa2UnkBssSubStruct;
+
 typedef void (*EnKusa2ActionFunc)(struct EnKusa2*, PlayState*);
 
 typedef struct EnKusa2 {

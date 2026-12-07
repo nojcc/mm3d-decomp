@@ -30,4 +30,27 @@ void func_80A3A0AC(EnElfgrp* self, PlayState* play) {
         CutsceneManager_Stop(self->actor.csId);
     }
 }
+void func_80A3A398(EnElfgrp* self, PlayState* play) {
+    if (CutsceneManager_IsNext(self->actor.csId, 0)) {
+        CutsceneManager_StartWithPlayerCs(self->actor.csId, &self->actor);
+        self->actionFunc = func_80A3A274;
+        Flags_UnsetSwitch(play, ENELFGRP_GET_SWITCH_FLAG_PARAMS(&self->actor));
+
+        if (self->stateFlags & ELFGRP_STATE_1) {
+            Item_Give(play, ITEM_MASK_GREAT_FAIRY);
+        }
+
+        if (self->stateFlags & ELFGRP_STATE_2) {
+            SET_WEEKEVENTREG(WEEKEVENTREG_RECEIVED_GREAT_SPIN_ATTACK);
+        }
+
+        if (self->stateFlags & ELFGRP_STATE_4) {
+            Item_Give(play, ITEM_SWORD_GREAT_FAIRY);
+        }
+
+        self->stateFlags &= ~ELFGRP_STATE_3;
+    } else if (self->actor.xzDistToPlayer < 350.0f) {
+        CutsceneManager_Queue(self->actor.csId, 1);
+    }
+}
 }

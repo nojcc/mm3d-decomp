@@ -14,7 +14,8 @@ typedef enum EnZodAnimation {
     /*  0 */ ENZOD_ANIM_PLAYING_VIVACE,
     /*  1 */ ENZOD_ANIM_READY_TO_PLAY,
     /*  2 */ ENZOD_ANIM_ARMS_FOLDED,
-    /*  3 */ ENZOD_ANIM_PLAYING_LENTO
+    /*  3 */ ENZOD_ANIM_PLAYING_LENTO,
+    /*  4 */ ENZOD_ANIM_PLAYING_ANDANTINO
 } EnZodAnimation;
 
 struct EnZod;
@@ -23,7 +24,12 @@ typedef void (*EnZodActionFunc)(struct EnZod*, PlayState*);
 
 typedef struct EnZod {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0xB48];
+    /* 0x1F8 */ char unk_1F8[0x4];
+    /* 0x1FC */ SkelAnime skelAnime;
+    /* 0x284 */ char unk_284[0xA78];
+    /* 0xCFC */ s16 curAnimIndex;
+    /* 0xCFE */ s16 nextAnimIndex;
+    /* 0xD00 */ char unk_D00[0x40];
     /* 0xD40 */ EnZodActionFunc actionFunc;
 } EnZod;
 

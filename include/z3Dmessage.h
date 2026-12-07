@@ -147,6 +147,8 @@ MessageMgr* MessageMgr_Get(void); // 0x1C4FC8
 // Sets the window's mode (mm's msgCtx.msgMode); MSGMODE_TEXT_CLOSING (0x43) closes it instead. 5 callers.
 void FUN_001ccdc4(MessageWindow* window, struct MessageContext* msgCtx, s32 msgMode); // 0x1CCDC4
 #define MSGMODE_TEXT_CLOSING 0x43
+// Closes the window; where mm sets msgCtx.msgMode to MSGMODE_TEXT_CLOSING and msgCtx.stateTimer to 4. 110 callers.
+void FUN_001d17fc(MessageWindow* window, s32 arg1); // 0x1D17FC
 
 // mm's play->msgCtx.currentTextId: the window's message id, read as the u16 mm keeps. The game's own
 // getter: 245 of the 268 word loads of window->textId after MessageMgr_Get, in 115 functions, narrow it

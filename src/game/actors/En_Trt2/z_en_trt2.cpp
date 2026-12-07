@@ -22,4 +22,24 @@ void func_80AD40AC(EnTrt2* self, PlayState* play) {
         self->unk_FF2 = 13;
     }
 }
+void func_80AD3EF0(EnTrt2* self, PlayState* play) {
+    u8 talkState = Message_GetState(&play->msgCtx);
+
+    if (talkState == TEXT_STATE_DONE) {
+        if (Message_ShouldAdvance(play)) {
+            if ((Inventory_HasEmptyBottle() && !CHECK_WEEKEVENTREG(WEEKEVENTREG_RECEIVED_RED_POTION_FOR_KOUME)) ||
+                !CHECK_WEEKEVENTREG(WEEKEVENTREG_RECEIVED_KOTAKE_BOTTLE)) {
+                self->unk_FF2 = 12;
+            } else {
+                SET_WEEKEVENTREG(WEEKEVENTREG_FAILED_RECEIVED_RED_POTION_FOR_KOUME_WOODS);
+                self->unk_FE8 = 0x88E;
+                Message_StartTextbox(play, self->unk_FE8, &self->actor);
+                self->unk_FF2 = 10;
+            }
+        }
+    } else if ((talkState == TEXT_STATE_EVENT) && Message_ShouldAdvance(play)) {
+        FUN_001d17fc(MessageMgr_Get()->window, 1);
+        self->unk_FF2 = 12;
+    }
+}
 }
