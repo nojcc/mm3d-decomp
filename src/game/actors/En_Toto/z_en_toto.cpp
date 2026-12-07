@@ -5,8 +5,9 @@
  * - mm's msgCtx.choiceIndex is Message_GetChoiceIndex() (include/z3Dmessage.h);
  * - CutsceneManager_IsNext and CutsceneManager_Queue take a second argument (0 and 1);
  * - EnToto_SetupTalk_NextMessage's notebook event takes a third argument (-1).
- * EnToto_HandleTalk_Closing, EnToto_HandleTalk_AfterChoice's call in EnToto_SetupTalk_NextMessage and
- * EnToto_RunTalkStateSetupFunc are inlined by MM3D; the tables are extern until their data is placed. */
+ * EnToto_HandleTalk_Closing, EnToto_TurnTowardsPlayer, EnToto_HandleTalk_AfterChoice's call in
+ * EnToto_SetupTalk_NextMessage and EnToto_RunTalkStateSetupFunc are inlined by MM3D; the tables are extern until their
+ * data is placed. */
 #include "game/actors/En_Toto/z_en_toto.h"
 
 extern "C" {
@@ -126,6 +127,19 @@ s32 EnToto_HandleTalk_SoundCheck_WaitAdvanceText(EnToto* self, PlayState* play) 
                                  NULL);
         }
         return 1;
+    }
+    return 0;
+}
+
+static void EnToto_TurnTowardsPlayer(EnToto* self) {
+    Math_SmoothStepToS(&self->actor.shape.rot.y, self->actor.yawTowardsPlayer, 4, 0xFA0, 0x320);
+}
+
+s32 EnToto_HandleTalk_SoundCheck_MovePlayerToStage(EnToto* self, PlayState* play) {
+    EnToto_TurnTowardsPlayer(self);
+    if (Player_UpdateOverrideInput(play, &self->overrideInputEntry, 60.0f)) {
+        Player_SetCsActionWithHaltedActors(play, NULL, PLAYER_CSACTION_19);
+        return EnToto_HandleTalk_SoundCheck_WaitAdvanceText(self, play);
     }
     return 0;
 }

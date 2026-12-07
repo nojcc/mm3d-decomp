@@ -30,8 +30,10 @@ typedef enum EnSob1CutsceneState {
     /* 2 */ ENSOB1_CUTSCENESTATE_PLAYING
 } EnSob1CutsceneState;
 
-void EnSob1_Walk(EnSob1* self, PlayState* play);          // 0x2EAD1C
-void EnSob1_StartShopping(PlayState* play, EnSob1* self); // 0x40E484
+void EnSob1_Walk(EnSob1* self, PlayState* play);             // 0x2EAD1C
+void EnSob1_StartShopping(PlayState* play, EnSob1* self);    // 0x40E484
+void EnSob1_ContinueShopping(EnSob1* self, PlayState* play); // 0x4AB6CC
+void EnSob1_ItemPurchased(EnSob1* self, PlayState* play);    // 0x3B5160
 
 #ifdef __cplusplus
 }

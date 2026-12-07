@@ -203,6 +203,7 @@ typedef enum ColliderShape {
 #define COL_MATERIAL_HIT3 3
 #define COL_MATERIAL_METAL 9
 #define COL_MATERIAL_NONE 10
+#define COL_MATERIAL_HIT2 2
 #define COL_MATERIAL_HARD 12
 
 #define AT_NONE 0

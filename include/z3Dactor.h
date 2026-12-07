@@ -232,6 +232,17 @@ typedef enum AnimationTaper {
 // A skeleton animation; its layout is not read yet.
 struct AnimationHeader;
 
+// One entry of an actor's animation table for Actor_ChangeAnimationByInfo; from zeldaret/mm (CC0-1.0), commit
+// c632c7afa7c1, include/z64animation.h.
+typedef struct AnimationInfo {
+    /* 0x00 */ struct AnimationHeader* animation;
+    /* 0x04 */ f32 playSpeed;
+    /* 0x08 */ f32 startFrame;
+    /* 0x0C */ f32 frameCount;
+    /* 0x10 */ u8 mode;
+    /* 0x14 */ f32 morphFrames;
+} AnimationInfo; // size = 0x18
+
 // The calls that queue a skeleton's model (r1 the SkelAnime), from the start of SkelAnime_DrawOpa
 // and of SkelAnime_DrawOpaEx, which takes one more word from its caller.
 #define SKELANIME_DRAW_OPA_QUEUE_CALL 0x48
@@ -268,6 +279,7 @@ struct AnimationHeader;
 #define ACTOR_FLAG_ATTENTION_ENABLED (1 << 0)
 #define ACTOR_FLAG_HOSTILE (1 << 2)
 #define ACTOR_FLAG_FRIENDLY (1 << 3)
+#define MASS_IMMOVABLE 0xFF                         // CollisionCheckInfo.mass: never pushed
 #define ACTOR_FLAG_UPDATE_CULLING_DISABLED (1 << 4) // updates even when off screen
 #define ACTOR_FLAG_DRAW_CULLING_DISABLED (1 << 5)   // draws even when off screen
 #define ACTOR_FLAG_REACT_TO_LENS (1 << 7)

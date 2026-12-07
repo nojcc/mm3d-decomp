@@ -43,4 +43,28 @@ void EnSob1_LookToShopkeeperFromShelf(EnSob1* self, PlayState* play) {
         }
     }
 }
+
+void EnSob1_ItemPurchased(EnSob1* self, PlayState* play) {
+    Player* player = GET_PLAYER(play);
+
+    if (self->cutsceneState == ENSOB1_CUTSCENESTATE_STOPPED) {
+        if (CutsceneManager_IsNext(self->csId, 0)) {
+            CutsceneManager_StartWithPlayerCsAndSetFlag(self->csId, &self->actor);
+            player->stateFlags2 |= PLAYER_STATE2_20000000;
+            EnSob1_SetupAction(self, EnSob1_ContinueShopping);
+            self->cutsceneState = ENSOB1_CUTSCENESTATE_PLAYING;
+        } else {
+            if (CutsceneManager_GetCurrentCsId() == CS_ID_GLOBAL_TALK) {
+                CutsceneManager_Stop(CS_ID_GLOBAL_TALK);
+            }
+            self->csId = self->lookToShopkeeperCsId;
+            CutsceneManager_Queue(self->csId, 1);
+        }
+    }
+    if (Actor_TalkOfferAccepted(&self->actor, &play->state)) {
+        Message_ContinueTextbox(play, 0x647);
+    } else {
+        Actor_OfferTalkExchangeEquiCylinder(&self->actor, play, 400.0f, PLAYER_IA_MINUS1);
+    }
+}
 }

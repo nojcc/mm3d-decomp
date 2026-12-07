@@ -49,6 +49,7 @@ typedef struct EnToto {
     /* 0x9CE */ s8 csId;
     /* 0x9CF */ char unk_9CF[0x5];
     /* 0x9D4 */ EnTotoSpeakData* speakData;
+    /* 0x9D8 */ PlayerOverrideInputEntry overrideInputEntry;
 } EnToto;
 
 extern EnTotoSpeakData sSoundCheckSpeakData[];

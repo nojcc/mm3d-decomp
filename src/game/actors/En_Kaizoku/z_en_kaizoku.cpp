@@ -2,7 +2,8 @@
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Kaizoku/z_en_kaizoku.c.
  * `this` is `self` in C++ as in zeldaret/oot3d. EnKaizoku_Stunned's 90 is mm's 60 scaled for 30 frames a second, and it
  * sets the hookshot flag before it clears the damage effect. EnKaizoku_ReactToPlayer's slash case has no `return true`
- * of its own (the function returns true after it), and mm's FAKE label is gone. */
+ * of its own (the function returns true after it), and mm's FAKE label is gone. EnKaizoku_PlayerLoss splits mm's case 1
+ * in two: one state plays animation 15 and the shout, the next plays the sword swing and starts the textbox. */
 #include "game/actors/En_Kaizoku/z_en_kaizoku.h"
 
 extern "C" {
@@ -194,5 +195,75 @@ s32 EnKaizoku_ReactToPlayer(EnKaizoku* self, PlayState* play, s16 arg2) {
     }
 
     return false;
+}
+
+void EnKaizoku_PlayerLoss(EnKaizoku* self, PlayState* play) {
+    f32 curFrame = FUN_004ab850(&self->skelAnime);
+
+    Math_SmoothStepToS(&self->actor.shape.rot.y, self->actor.yawTowardsPlayer, 1, 0xFA0, 1);
+    self->subCamEye.x = Math_SinS(self->actor.yawTowardsPlayer) * 155.0f + self->actor.world.pos.x;
+    self->subCamEye.y = self->actor.world.pos.y + 10.0f;
+    self->subCamEye.z = Math_CosS(self->actor.yawTowardsPlayer) * 115.0f + self->actor.world.pos.z;
+
+    self->subCamAt.x = Math_SinS(self->actor.yawTowardsPlayer) + self->actor.world.pos.x;
+    self->subCamAt.y = self->actor.world.pos.y + 30.0f;
+    self->subCamAt.z = Math_CosS(self->actor.yawTowardsPlayer) * 11.0f + self->actor.world.pos.z;
+
+    switch (self->cutsceneState) {
+        case 0:
+            if (curFrame >= self->animEndFrame) {
+                EnKaizoku_ChangeAnim(self, KAIZOKU_ANIM_LOWER_WEAPONS);
+                self->textIdOffset = KAIZOKU_TALK_PLAYER_DEFEAT;
+                self->cutsceneTimer = 0;
+                self->cutsceneState++;
+            }
+            break;
+
+        case 1:
+            if (curFrame >= self->animEndFrame) {
+                EnKaizoku_ChangeAnim(self, KAIZOKU_ANIM_15);
+                Actor_PlaySfx(&self->actor, NA_SE_EN_LAST2_SHOUT);
+                self->cutsceneTimer = 0;
+                self->cutsceneState++;
+            }
+            break;
+
+        case 2:
+            if (curFrame >= self->animEndFrame) {
+                s32 textId;
+
+                EnKaizoku_ChangeAnim(self, KAIZOKU_ANIM_DEMONSTRATIVE_SWORD_SWING);
+                textId = self->textType * 4 + self->textIdOffset;
+                Message_StartTextbox(play, sKaizokuTextIds[textId], &self->actor);
+                self->cutsceneTimer = 0;
+                self->cutsceneState++;
+            }
+            break;
+
+        case 3:
+            if ((Message_GetState(&play->msgCtx) == TEXT_STATE_EVENT) && Message_ShouldAdvance(play)) {
+                Message_CloseTextbox(play);
+                Player_SetCsActionWithHaltedActors(play, &self->actor, PLAYER_CSACTION_END);
+                CutsceneManager_Stop(self->csId);
+                self->subCamId = SUB_CAM_ID_DONE;
+                play->nextEntrance = play->setupExitList[self->exitIndex];
+                gCommonData.nextCutsceneIndex = 0;
+                Scene_SetExitFade(play);
+                play->transitionTrigger = TRANS_TRIGGER_START;
+                self->cutsceneState++;
+                self->action = KAIZOKU_ACTION_SCENE_FADE;
+            }
+            break;
+
+        default:
+            break;
+    }
+
+    if (self->subCamId != SUB_CAM_ID_DONE) {
+        self->subCamUp.x = 0.0f;
+        self->subCamUp.y = 1.0f;
+        self->subCamUp.z = 0.0f;
+        Play_SetCameraAtEyeUp(play, self->subCamId, &self->subCamAt, &self->subCamEye, &self->subCamUp);
+    }
 }
 }

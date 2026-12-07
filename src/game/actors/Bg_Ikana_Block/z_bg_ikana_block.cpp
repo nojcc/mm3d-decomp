@@ -12,4 +12,35 @@ void func_80B7F0A4(BgIkanaBlock* self) {
     self->unk_22C |= 1;
     self->actionFunc = func_80B7F0D0;
 }
+
+#ifdef NON_MATCHING
+// 5 words off: the actor stays in r4 where the game keeps actor+0x200 in r5 for the byte loads, and two moves are
+// scheduled the other way round.
+void BgIkanaBlock_Update(Actor* thisx, PlayState* play) {
+    BgIkanaBlock* self = (BgIkanaBlock*)thisx;
+
+    if ((self->dyna.actor.shape.rot.x != self->unk_224.x) || (self->dyna.actor.shape.rot.y != self->unk_224.y) ||
+        (self->dyna.actor.shape.rot.z != self->unk_224.z)) {
+        self->unk_224 = self->dyna.actor.shape.rot;
+        func_80B7ED54(self);
+    }
+
+    self->actionFunc(self, play);
+
+    Actor_SetFocus(&self->dyna.actor, 30.0f);
+
+    if (self->unk_22E != 0) {
+        if (self->unk_22F > 0) {
+            self->unk_22F--;
+            CutsceneManager_Stop(self->dyna.actor.csId);
+            self->unk_22E = 0;
+        } else if (CutsceneManager_IsNext(self->dyna.actor.csId, 0)) {
+            CutsceneManager_StartWithPlayerCs(self->dyna.actor.csId, &self->dyna.actor);
+            self->unk_22F = 45;
+        } else {
+            CutsceneManager_Queue(self->dyna.actor.csId, 1);
+        }
+    }
+}
+#endif
 }

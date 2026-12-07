@@ -17,10 +17,28 @@ typedef struct ObjPurify {
     /* 0x000 */ DynaPolyActor dyna;
     /* 0x20C */ ObjPurifyActionFunc actionFunc;
     /* 0x210 */ u8 gfxIndex;
-    /* 0x211 */ char unk_211[0x17];
+    /* 0x211 */ char unk_211[0x3];
+    /* 0x214 */ s32 unk_214[4]; // MM3D's; Init clears them
+    /* 0x224 */ char unk_224[0x2];
+    /* 0x226 */ s16 objectSlot;
     /* 0x228 */ f32 unk168[2]; // mm's unk168
 } ObjPurify;
 
+// MM3D's is 0x28 bytes, mm's 0x20; only the fields Init reads are named.
+typedef struct ObjPurifyInfo {
+    /* 0x00 */ s16 objectId;
+    /* 0x04 */ f32 scale;
+    /* 0x08 */ char unk_08[0x1C];
+    /* 0x24 */ u8 isDekuCity;
+} ObjPurifyInfo; // size = 0x28
+
+#define OBJPURIFY_GET_INFO_INDEX(thisx) ((thisx)->params & 0xF)
+#define OBJPURIFY_GET_UNK_FLAG(thisx) (((thisx)->params >> 0xC) & 1)
+
+extern ObjPurifyInfo sObjPurifyInfo[]; // 0x0068BAB8
+
+void ObjPurify_Init(Actor* thisx, PlayState* play);         // 0x40A5BC
+void func_80A84EC0(ObjPurify* self, PlayState* play);       // 0x2CE19C
 void func_80A851C8(Actor* thisx, PlayState* play);          // 0x466DE0
 void ObjPurify_DoNothing(ObjPurify* self, PlayState* play); // 0x340230
 

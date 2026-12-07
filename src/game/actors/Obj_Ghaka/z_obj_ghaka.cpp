@@ -2,7 +2,8 @@
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_Obj_Ghaka/z_obj_ghaka.c.
  * Function bodies unchanged but for `this`, which is `self` in C++ as in zeldaret/oot3d, and func_80B3C39C's yaw test,
  * the same range with the bounds 0x5555 and the strict compares (mm's <= -0x5556 and >= 0x5556 compile to two signed
- * compares where MM3D has one unsigned one); func_80B3C39C inlines func_80B3C29C and func_80B3C2B0, static here. */
+ * compares where MM3D has one unsigned one); func_80B3C39C inlines func_80B3C29C and func_80B3C2B0, static here.
+ * func_80B3C4E0 closes the message window with FUN_001d17fc where mm sets msgMode to closing and stateTimer to 4. */
 #include "game/actors/Obj_Ghaka/z_obj_ghaka.h"
 
 extern "C" {
@@ -38,6 +39,39 @@ void func_80B3C39C(ObjGhaka* self, PlayState* play) {
     } else {
         player->stateFlags2 &= ~PLAYER_STATE2_10;
         self->dyna.pushForce = 0.0f;
+    }
+}
+
+void func_80B3C4E0(ObjGhaka* self, PlayState* play) {
+    u8 talkState = Message_GetState(&play->msgCtx);
+
+    if (talkState == TEXT_STATE_EVENT) {
+        if (Message_ShouldAdvance(play)) {
+            FUN_001d17fc(MessageMgr_Get()->window, 1);
+            func_80B3C260(self);
+        }
+    } else if (talkState == TEXT_STATE_CHOICE) {
+        if (Message_ShouldAdvance(play)) {
+            switch (Message_GetChoiceIndex()) {
+                case 0:
+                    Audio_PlaySfx_MessageDecide();
+                    self->dyna.actor.textId = 0xCF5;
+                    Message_StartTextbox(play, self->dyna.actor.textId, &self->dyna.actor);
+                    break;
+
+                case 1:
+                    Audio_PlaySfx_MessageDecide();
+                    self->dyna.actor.textId = 0xCF7;
+                    Message_StartTextbox(play, self->dyna.actor.textId, &self->dyna.actor);
+                    break;
+
+                case 2:
+                    Audio_PlaySfx_MessageCancel();
+                    FUN_001d17fc(MessageMgr_Get()->window, 1);
+                    func_80B3C260(self);
+                    break;
+            }
+        }
     }
 }
 }

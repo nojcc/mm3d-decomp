@@ -64,12 +64,20 @@ typedef enum PlayerMask {
 #define PLAYER_IA_MINUS1 -1
 #define PLAYER_IA_NONE 0
 
+// A path Player_UpdateOverrideInput walks the player along.
+typedef struct PlayerOverrideInputEntry {
+    /* 0x0 */ s8 numPoints;
+    /* 0x1 */ s8 curPoint;
+    /* 0x4 */ Vec3s* targetPosList;
+} PlayerOverrideInputEntry; // size = 0x8
+
 // A cutscene action the player is put in (Player_SetCsActionWithHaltedActors); from zeldaret/mm (CC0-1.0),
 // commit c632c7afa7c1, include/z64player.h, as far as it is used.
 #define PLAYER_CSACTION_NONE 0
 #define PLAYER_CSACTION_4 4
 #define PLAYER_CSACTION_5 5
 #define PLAYER_CSACTION_END 6
+#define PLAYER_CSACTION_19 19
 #define PLAYER_CSACTION_WAIT 7
 #define PLAYER_CSACTION_68 68
 

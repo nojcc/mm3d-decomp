@@ -52,8 +52,10 @@ typedef struct CollisionPoly {
     /* 0x0 */ u16 type;
     /* 0x2 */ u16 vtxData[3]; // 0xE000 of the first two: flags; 0x1FFF: the vertex index
     /* 0x8 */ Vec3s normal;   // unit normal, -0x7FFF to 0x7FFF for -1.0 to 1.0
-    /* 0xE */ s16 dist;       // plane distance from the origin along the normal
-} CollisionPoly;              // size = 0x10
+    /* 0xE */ char unk_E[0x2];
+    /* 0x10 */ f32 dist; // plane distance from the origin along the normal; mm's is an s16 at 0xE, MM3D's a float
+                         // (EnHorse_ResolveCollision loads it with vldr from 0x10)
+} CollisionPoly;
 
 // A linked list of SSNodes
 typedef struct SSList {

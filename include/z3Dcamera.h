@@ -33,7 +33,9 @@ typedef struct Camera {
     /* 0x0A0 */ struct PlayState* play;
     /* 0x0A4 */ struct Actor* focalActor; // what the camera follows, most often the player
     /* 0x0A8 */ PosRot focalActorPosRot;
-    /* 0x0BC */ char unk_0BC[0x34];
+    /* 0x0BC */ char unk_0BC[0x1C];
+    /* 0x0D8 */ float pitchUpdateRateInv; // mm's at 0xC4
+    /* 0x0DC */ char unk_0DC[0x14];
     /* 0x0F0 */ float dist; // from the eye to the at
     /* 0x0F4 */ char unk_0F4[0x4];
     /* 0x0F8 */ Vec3f focalActorAtOffset;
