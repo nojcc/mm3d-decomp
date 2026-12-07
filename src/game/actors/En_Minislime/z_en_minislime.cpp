@@ -10,6 +10,7 @@ extern "C" {
 void EnMinislime_Disappear(EnMinislime* self, PlayState* play);
 void EnMinislime_GekkoThrow(EnMinislime* self, PlayState* play); // 0x274670
 void EnMinislime_Fall(EnMinislime* self, PlayState* play);       // 0x556CE4
+void EnMinislime_SetupGrowAndShrink(EnMinislime* self);          // 0x300BDC
 
 static ColliderCylinderInit sCylinderInit = {
     {
@@ -122,5 +123,21 @@ void EnMinislime_SetupFall(EnMinislime* self, PlayState* play) {
         }
     }
     self->actionFunc = EnMinislime_Fall;
+}
+void EnMinislime_GekkoThrow(EnMinislime* self, PlayState* play) {
+    f32 xzScale;
+
+    self->throwTimer--;
+    xzScale = Math_SinF(self->throwTimer * (M_PIf / 7.5f));
+    self->actor.scale.x = ((0.3f * xzScale) + 1.5f) * 0.1f;
+    self->actor.scale.y = ((Math_CosF(self->throwTimer * (M_PIf / 7.5f)) * 0.2f) + 0.75f) * 0.1f;
+    self->actor.scale.z = 0.3f - self->actor.scale.x;
+    if (self->throwTimer == 0) {
+        self->throwTimer = 15;
+    }
+
+    if (self->actor.bgCheckFlags & BGCHECKFLAG_GROUND) {
+        EnMinislime_SetupGrowAndShrink(self);
+    }
 }
 }

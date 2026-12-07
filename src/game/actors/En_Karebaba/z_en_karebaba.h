@@ -31,6 +31,10 @@ extern struct AnimationHeader* gDekuBabaFastChompAnim; // 0x0067BCC0, a handle
 
 void EnKarebaba_Dead(EnKarebaba* self, PlayState* play);         // 0x3BCF28
 void EnKarebaba_DeadItemDrop(EnKarebaba* self, PlayState* play); // 0x335ED0
+void EnKarebaba_Regrow(EnKarebaba* self, PlayState* play);       // 0x2A8170
+void EnKarebaba_SetupIdle(EnKarebaba* self);                     // 0x30C2A0
+
+#define ENKAREBABA_1 1
 
 #ifdef __cplusplus
 }

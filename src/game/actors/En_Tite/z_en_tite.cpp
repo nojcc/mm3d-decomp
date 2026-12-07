@@ -23,6 +23,16 @@ static void func_80893B70(EnTite* self) {
     }
 }
 
+void func_80894024(EnTite* self, PlayState* play) {
+    if (SkelAnime_Update(&self->skelAnime)) {
+        func_8089408C(self, play);
+    } else {
+        func_80893B70(self);
+        Math_ScaledStepToS(&self->actor.shape.rot.y, self->actor.yawTowardsPlayer, 0x3E8);
+        self->actor.world.rot.y = self->actor.shape.rot.y;
+    }
+}
+
 void func_80894454(EnTite* self, PlayState* play) {
     if (SkelAnime_Update(&self->skelAnime)) {
         if ((Player_GetMask(play) == PLAYER_MASK_STONE) || (self->actor.xzDistToPlayer > 450.0f) ||

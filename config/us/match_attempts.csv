@@ -786,3 +786,11 @@ run,address,name,outcome,words_off,reason
 7,0026ffa4,EnBigpo_WarpingIn,skipped,,"inlines EnBigpo_SetupIdleFlying, whose savedHeight core-register copy is not reproduced, while EnBigpo_SpinningDown calls it out of line"
 7,004de52c,func_80AE8DE4,near_miss,9,pos.x and pos.z copied through core registers where armcc uses s0
 7,002aab00,func_80BBBD5C,skipped,,"inlined func_80BBB414 leaves nop pairs after its animation calls and after the cue check, which plain C does not produce"
+7,0052eb28,EnMttag_PotentiallyRestartRace,match,,
+7,0043ac6c,EnTrt_TryToGiveRedPotion,near_miss,3,msgCtx address computed in r0 and copied to r7
+7,0052e1a8,EnMttag_HandleCantWinChoice,near_miss,5,eventInf and the timer address take r2 and r1 the other way round
+7,002a8170,EnKarebaba_Regrow,match,,
+7,00546960,func_80B10A48,skipped,,"wrong pairing: its fields (actionFunc 0x694, textId 0x6F6) disagree with matched func_80B109DC's EnGb2 (actionFunc 0x47C, textId 0xCD8)"
+7,00337c20,func_80894024,match,,
+7,00274670,EnMinislime_GekkoThrow,match,,
+7,003bd3ec,EnMinideath_Intro2,match,,

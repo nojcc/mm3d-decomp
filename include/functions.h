@@ -18,6 +18,7 @@ u8 Actor_ApplyDamage(struct Actor* actor);
 s32 Actor_IsFacingPlayer(struct Actor* actor, s16 angle);
 s16 FUN_004e81bc(struct Actor* actor, Vec3f* point);
 s16 FUN_004e81c4(struct Actor* actor, Vec3f* point);
+f32 FUN_004f8534(struct Actor* actor, Vec3f* point); // candidate Actor_WorldDistXYZToPoint
 s32 Flags_GetTreasure(struct PlayState* play, s32 flag);
 void FUN_004c6ea0(struct PlayState* play, s32 flag);
 void FUN_004d42d4(struct PlayState* play, s32 flag);
@@ -189,6 +190,7 @@ void EffectSsHahen_SpawnBurst(struct PlayState* play, Vec3f* pos, f32 burstScale
 void EffectSsHahen_Spawn(struct PlayState* play, Vec3f* pos, Vec3f* velocity, Vec3f* accel, s16 flags, s16 scale,
                          s16 objectId, s16 life, s32 dList); // 0x1E63D0
 f32 Math_SinF(f32 angle);                                    // 0x1F5AC8
+f32 Math_CosF(f32 angle);                                    // 0x1F5AAC
 // A copy of SubS_HasReachedPoint's shape, EnScopenuts_HasReachedPoint in mm (one of five; run-3 log).
 s32 FUN_003883d4(struct Actor* actor, struct Path* path, s32 pointIndex); // 0x3883D4
 struct Actor* SubS_FindActor(struct PlayState* play, struct Actor* actorListStart, u8 actorCategory,
