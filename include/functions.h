@@ -156,8 +156,12 @@ s32 Cutscene_GetCueChannel(struct PlayState* play, u16 cueType);                
 void Cutscene_ActorTranslateAndYaw(struct Actor* actor, struct PlayState* play, s32 cueChannel); // 0x296A54
 void Actor_PlaySfx(struct Actor* actor, u32 sfxId); // 0x226000: MM3D's sound ids are wider than the N64 game's u16
 void Audio_PlaySfx_AtPos(Vec3f* pos, u32 sfxId);    // 0x226008
-void Actor_PlaySfx_Flagged(struct Actor* actor, u32 sfxId); // 0x3C3268
-void func_80169FDC(struct PlayState* play);                 // 0x227CB4, the void-out respawn
+s32 FUN_005a916c(SkelAnime* skelAnime);             // 0x5A916C, a skeleton update like SkelAnime_Update
+void Math_ApproachZeroF(f32* pValue, f32 scale, f32 maxStep);                                             // 0x548B04
+void Actor_GetScreenPos(struct PlayState* play, struct Actor* actor, s16* posX, s16* posY);               // 0x1D3530
+s32 func_800BE184(struct PlayState* play, struct Actor* actor, f32 xzDist, s16 arg3, s16 arg4, s16 arg5); // 0x37008C
+void Actor_PlaySfx_Flagged(struct Actor* actor, u32 sfxId);                                               // 0x3C3268
+void func_80169FDC(struct PlayState* play); // 0x227CB4, the void-out respawn
 // Where mm calls Animation_Change with an animation that MM3D holds by handle: it reads the animation through the
 // handle and changes to it with ANIMTAPER_NONE.
 void FUN_0048e844(SkelAnime* skelAnime, struct AnimationHeader** animation, f32 playSpeed, f32 startFrame, f32 endFrame,

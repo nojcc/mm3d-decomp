@@ -16,7 +16,8 @@ typedef struct EnKaizoku {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ char unk_1F8[0x8];
     /* 0x200 */ SkelAnime skelAnime;
-    /* 0x288 */ char unk_288[0xB52];
+    /* 0x288 */ char unk_288[0xB50];
+    /* 0xDD8 */ s16 action; // KAIZOKU_ACTION_*
     /* 0xDDA */ s16 combatTimer;
     /* 0xDDC */ s16 lookTimer;
     /* 0xDDE */ s16 iceTimer;
@@ -39,13 +40,22 @@ typedef struct EnKaizoku {
     /* 0x10C0 */ Vec3f leftFootPos;
 } EnKaizoku;
 
-void EnKaizoku_ReactToPlayer(EnKaizoku* self, PlayState* play, s16 arg2); // 0x3B6BCC
-void EnKaizoku_Stunned(EnKaizoku* self, PlayState* play);                 // 0x2C6E60
-void EnKaizoku_SetupReady(EnKaizoku* self);                               // 0x30B2DC
-void EnKaizoku_SetupRollBack(EnKaizoku* self);                            // 0x4135E0
-void EnKaizoku_SetupBlock(EnKaizoku* self);                               // 0x3BB9E4
-void EnKaizoku_SetupCircle(EnKaizoku* self);                              // 0x4FF91C
-void EnKaizoku_SpinAttack(EnKaizoku* self, PlayState* play);              // 0x37D658
+void EnKaizoku_Stunned(EnKaizoku* self, PlayState* play);                // 0x2C6E60
+void EnKaizoku_SetupReady(EnKaizoku* self);                              // 0x30B2DC
+void EnKaizoku_SetupRollBack(EnKaizoku* self);                           // 0x4135E0
+void EnKaizoku_SetupBlock(EnKaizoku* self);                              // 0x3BB9E4
+void EnKaizoku_SetupCircle(EnKaizoku* self);                             // 0x4FF91C
+void EnKaizoku_SetupSpinDodge(EnKaizoku* self, PlayState* play);         // 0x2C2C1C
+void EnKaizoku_SetupJump(EnKaizoku* self);                               // 0x414310
+void EnKaizoku_SetupSlash(EnKaizoku* self);                              // 0x2FF6E8
+s32 EnKaizoku_ReactToPlayer(EnKaizoku* self, PlayState* play, s16 arg2); // 0x3B6BCC
+
+#define KAIZOKU_ACTION_SPIN_DODGE 2
+#define KAIZOKU_ACTION_CIRCLE 3
+#define KAIZOKU_ACTION_JUMP 6
+#define KAIZOKU_ACTION_ROLL_BACK 7
+#define KAIZOKU_ACTION_SLASH 9
+void EnKaizoku_SpinAttack(EnKaizoku* self, PlayState* play); // 0x37D658
 
 #ifdef __cplusplus
 }

@@ -17,7 +17,9 @@ typedef struct EnTrt2 {
     /* 0xF68 */ struct Path* path;
     /* 0xF6C */ char unk_F6C[0x7C];
     /* 0xFE8 */ u16 unk_FE8; // mm's unk_3A8
-    /* 0xFEA */ char unk_FEA[0x8];
+    /* 0xFEA */ char unk_FEA[0x4];
+    /* 0xFEE */ s16 unk_FEE; // mm's unk_3AE
+    /* 0xFF0 */ char unk_FF0[0x2];
     /* 0xFF2 */ s16 unk_FF2; // mm's unk_3B2
     /* 0xFF4 */ char unk_FF4[0x24];
     /* 0x1018 */ u8 unk_1018; // mm's unk_3D8
@@ -32,6 +34,7 @@ typedef enum Trt2Animation {
 
 extern struct AnimationInfo sEnTrt2AnimationInfo[]; // 0x006865EC, mm's sAnimationInfo
 
+void func_80AD3A24(struct EnTrt2* self, PlayState* play);                                    // 0x246DF0
 void EnTrt2_ChangeAnim(SkelAnime* skelAnime, struct AnimationInfo* animInfo, s32 animIndex); // 0x5305B0
 
 #ifdef __cplusplus

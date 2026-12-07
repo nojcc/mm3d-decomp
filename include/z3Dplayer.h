@@ -15,6 +15,7 @@
 
 // The player's look in first person and with an aimed item (Player_UpdateLook).
 #define PLAYER_STATE_FLAGS_1 0x11DB0 // u32
+#define PLAYER_MWA_JUMPSLASH_START 17
 #define PLAYER_STATE1_FIRST_PERSON 0x100000
 #define PLAYER_STATE1_ITEM_AIMED 0x8 // an item is aimed (the bow); clear in the plain look
 #define PLAYER_VIEW_MODE 0x11DF1     // u8, PLAYER_VIEW_* (docs/hud.md "The view icon")
@@ -122,6 +123,8 @@ typedef struct Player {
     /* 0x11E2C */ u16 unk_ACC; // mm's unk_ACC (func_800B7128 reads a halfword)
     /* 0x11E2E */ char unk_11E2E[0x6];
     /* 0x11E34 */ s16 yaw; // what DynaPolyActor_TransformCarriedActor turns with a rotating platform
+    /* 0x11E36 */ char unk_11E36[0x4];
+    /* 0x11E3A */ u8 meleeWeaponAnimation; // PLAYER_MWA_*; mm's is an s8
 } Player;
 
 #endif

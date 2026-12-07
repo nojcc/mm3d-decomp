@@ -55,6 +55,22 @@ static void func_80AD46F8(EnTrt2* self) {
     }
 }
 
+#ifdef NON_MATCHING
+// 18 words off, 1 word short: the game reads skelAnime.endFrame through &skelAnime (add, vldr) and forms &skelAnime
+// again for the call, as EnPoh and EnDekubaba read their play speed; an inline getter does not reproduce it.
+void func_80AD3A24(EnTrt2* self, PlayState* play) {
+    func_80AD46F8(self);
+    if (self->actor.speed > 0.05f) {
+        Math_ApproachF(&self->actor.speed, 0.0f, 0.2f, 1.0f);
+    } else if (FUN_0022dc60(&self->skelAnime, self->skelAnime.endFrame, 2.0f / 3)) {
+        self->unk_FEE = FUN_001f7488(100, 50);
+        EnTrt2_ChangeAnim(&self->skelAnime, sEnTrt2AnimationInfo, TRT2_ANIM_HOVER);
+        self->unk_FF2 = 4;
+    }
+    Actor_MoveWithGravity(&self->actor);
+}
+#endif
+
 void func_80AD3CEC(EnTrt2* self, PlayState* play) {
     u8 talkState = Message_GetState(&play->msgCtx);
 
