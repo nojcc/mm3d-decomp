@@ -824,3 +824,16 @@ run,address,name,outcome,words_off,reason
 7,005737d0,func_808B03C0,match,0,
 7,00323c98,EnKujiya_TurnToOpen,skipped,,MM3D adds a Bombers' Notebook event and FUN_001d24e4(play) behind a NOP whose source call is unknown
 7,004e798c,func_80A5C718,match,0,
+7,005219e4,func_808F3690,match,0,
+7,00570e94,ObjBlockstop_CheckForBlock,match,0,
+7,00586cf0,func_80B81DC8,match,0,
+7,004a790c,ItemBHeart_Update,near_miss,3,"the scales' address for the VLDM in r0 in the game, r1 here"
+7,0049e040,func_80C2590C,match,0,
+7,0033ea20,func_80A3A520,near_miss,2,"the action function's address loaded into r1 in the game, r0 here"
+7,002d2884,EnHonotrap_EyeIdle2,near_miss,3,"yawTowardsPlayer and shape.rot.y loaded into the other registers, as in EnHonotrap_EyeIdle"
+7,005559a0,EnMinideath_Die,match,,
+7,005234f0,func_80C0AB44,skipped,,"inlined func_80C0A740 reads two data tables (D_80C0B0E8, D_80C0B0E4) not yet named in symbols/data.csv"
+7,003dc1ec,EnSob1_LookToShopkeeperFromShelf,match,,
+7,004726fc,func_80893A9C,match,,
+7,00388fcc,func_80BAD130,match,,
+7,002e3200,EnKujiya_TurnToOpen,match,,

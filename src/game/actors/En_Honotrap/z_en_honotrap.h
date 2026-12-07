@@ -31,6 +31,7 @@ void EnHonotrap_EyeIdle2(EnHonotrap* self, PlayState* play);  // 0x2D2884
 void EnHonotrap_EyeIdle(EnHonotrap* self, PlayState* play);   // 0x2AE750
 void EnHonotrap_EyeOpen(EnHonotrap* self, PlayState* play);   // 0x2AE67C
 void EnHonotrap_EyeAttack(EnHonotrap* self, PlayState* play); // 0x2AE648
+void EnHonotrap_EyeOpen2(EnHonotrap* self, PlayState* play);  // 0x2D27C0
 
 #ifdef __cplusplus
 }

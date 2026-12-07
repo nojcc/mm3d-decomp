@@ -11,7 +11,9 @@ extern "C" {
 
 typedef struct EnKujiya {
     /* 0x000 */ Actor actor;
-} EnKujiya; // size = 0x1F8 (at least)
+    /* 0x1F8 */ char unk_1F8[0x4];
+    /* 0x1FC */ s16 timer;
+} EnKujiya;
 
 void EnKujiya_SetupWait(EnKujiya* self); // 0x4CB20C
 

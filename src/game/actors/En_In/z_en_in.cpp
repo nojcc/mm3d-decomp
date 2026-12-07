@@ -29,4 +29,17 @@ void FUN_003b9678(EnIn* self, PlayState* play) {
         Actor_OfferTalkExchangeEquiCylinder(&self->actor, play, 9999.0f, PLAYER_IA_MINUS1);
     }
 }
+void func_808F3690(EnIn* self, PlayState* play) {
+    s16 sp36;
+    Vec3f sp28;
+
+    Math_SmoothStepToF(&self->actor.speed, 1.0f, 0.4f, 1000.0f, 0.0f);
+    sp36 = self->actor.speed * 400.0f;
+    if (SubS_CopyPointFromPath(self->path, self->unk244, &sp28) && SubS_MoveActorToPoint(&self->actor, &sp28, sp36)) {
+        self->unk244++;
+        if (self->unk244 >= self->path->count) {
+            self->unk244 = 0;
+        }
+    }
+}
 }

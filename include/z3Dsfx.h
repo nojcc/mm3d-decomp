@@ -5,6 +5,8 @@
 
 // EnMinideath_Dead's sound, played every frame; the N64 game's passes NA_SE_EN_COMMON_EXTINCT_LEV - SFX_FLAG.
 #define NA_SE_EN_COMMON_EXTINCT_LEV 0x1000688
+// EnKujiya_TurnToOpen's windmill sound; the N64 game's passes NA_SE_EV_WINDMILL_LEVEL - SFX_FLAG.
+#define NA_SE_EV_WINDMILL_LEVEL 0x10002DB
 #define NA_SE_EN_EYEGOLE_ATTACK 0x10004E3
 #define NA_SE_OC_ABYSS 0x10007E6
 #define NA_SE_EV_EARTHQUAKE 0x10002EE // SFX_FLAG folded in

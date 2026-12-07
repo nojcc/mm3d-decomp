@@ -1,6 +1,7 @@
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Suttari/z_en_suttari.c.
- * `this` is `self` in C++ as in zeldaret/oot3d; MM3D's CutsceneManager_Queue takes a second argument. */
+ * `this` is `self` in C++ as in zeldaret/oot3d; MM3D's CutsceneManager_Queue takes a second argument. func_80BAD130
+ * closes the message window with FUN_001d17fc and sets unk3F6 to 30 (mm's 20). */
 #include "game/actors/En_Suttari/z_en_suttari.h"
 #include "game/actors/En_Elf/z_en_elf.h"
 
@@ -172,4 +173,23 @@ void func_80BACD2C(EnSuttari* self, PlayState* play) {
     }
 }
 #endif
+
+void func_80BAD130(EnSuttari* self, PlayState* play) {
+    u8 talkState = Message_GetState(&play->msgCtx);
+
+    if (((talkState == TEXT_STATE_EVENT) || (talkState == TEXT_STATE_DONE)) && Message_ShouldAdvance(play)) {
+        FUN_001d17fc(MessageMgr_Get()->window, 1);
+        if (self->flags1 & 8) {
+            self->actionFunc = func_80BAD004;
+        } else if (self->flags1 & 4) {
+            self->actionFunc = func_80BAD7F8;
+        } else if (self->flags1 & 2) {
+            self->actionFunc = func_80BAD5F8;
+        } else if (self->flags1 & 1) {
+            self->unk3F6 = 30;
+            self->actionFunc = func_80BADF3C;
+        }
+    }
+    Math_SmoothStepToS(&self->actor.shape.rot.y, self->actor.yawTowardsPlayer, 5, 0x1000, 0x100);
+}
 }

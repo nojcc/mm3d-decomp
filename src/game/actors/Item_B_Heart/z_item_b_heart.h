@@ -17,6 +17,8 @@ typedef enum {
 #define BHEART_SCALE_SMALL (0.1f)
 #define BHEART_SCALE_NORMAL (1.0f)
 
+#define BHEART_SCALE_MIN_COLLECTIBLE (0.5f) // baseScale <50% will disable collection
+
 typedef struct ItemBHeart {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ char unk_144[0x20];

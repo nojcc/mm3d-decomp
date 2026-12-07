@@ -15,6 +15,8 @@ extern "C" {
 #define ELFGRP_STATE_4 (1 << 4)
 
 #define ENELFGRP_GET_SWITCH_FLAG_PARAMS(thisx) (((thisx)->params & 0xFE00) >> 9)
+#define ENELFGRP_GET_SWITCHFLAG_ROT(thisx) ((thisx)->home.rot.z)
+#define CS_CMD_ACTOR_CUE_103 103
 
 struct EnElfgrp;
 
@@ -31,6 +33,7 @@ typedef struct EnElfgrp {
 void EnElfgrp_DoNothing(EnElfgrp* self, PlayState* play); // 0x58B968
 void func_80A3A0F4(EnElfgrp* self, PlayState* play);      // 0x340124
 void func_80A3A274(EnElfgrp* self, PlayState* play);      // 0x3B7850
+void func_80A3A4AC(EnElfgrp* self, PlayState* play);      // 0x33212C
 
 #ifdef __cplusplus
 }

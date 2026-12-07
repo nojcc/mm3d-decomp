@@ -4,7 +4,8 @@
  * `this` is `self` in C++ as in zeldaret/oot3d, the parameter is declared as the BgIkanaRotaryroom it is rather than
  * cast from Actor (also in func_80B8198C), the cutscene test reads `csId >= 0` (mm: `> CS_ID_NONE`), and MM3D's
  * CutsceneManager_IsNext and CutsceneManager_Queue take a second argument (include/functions.h). func_80B819DC and
- * func_80B81A64 are static here because MM3D inlines them; its timer starts at 38 in MM3D (25 in mm). */
+ * func_80B81A64 are static here because MM3D inlines them; its timer starts at 38 in MM3D (25 in mm). The quakes' frame
+ * counts are also 1.5 times mm's (func_80B81A80's 23 and func_80B81DC8's 15, 29 and 26). */
 #include "game/actors/Bg_Ikana_Rotaryroom/z_bg_ikana_rotaryroom.h"
 #include "game/actors/Bg_Ikana_Block/z_bg_ikana_block.h"
 
@@ -79,6 +80,26 @@ void func_80B81A80(BgIkanaRotaryroom* self, PlayState* play) {
         Quake_SetSpeed(quakeIndex, 31536);
         Quake_SetPerturbations(quakeIndex, 6, 0, 100, 0);
         Quake_SetDuration(quakeIndex, 22);
+    }
+}
+void func_80B81DC8(Actor* thisx, PlayState* play) {
+    s32 pad;
+    BgIkanaRotaryroom* self = (BgIkanaRotaryroom*)thisx;
+
+    if (self->unk_584 > 15) {
+        Actor_PlaySfx_Flagged(&self->dyna.actor, NA_SE_EV_EARTHQUAKE);
+    }
+    self->unk_584--;
+
+    if (self->unk_584 <= 0) {
+        CutsceneManager_Stop(self->dyna.actor.csId);
+        func_80B818B4(self);
+    } else if (self->unk_584 == 29) {
+        s16 quakeIndex = Quake_Request(GET_ACTIVE_CAM(play), QUAKE_TYPE_3);
+
+        Quake_SetSpeed(quakeIndex, 20000);
+        Quake_SetPerturbations(quakeIndex, 5, 0, 40, 60);
+        Quake_SetDuration(quakeIndex, 26);
     }
 }
 }

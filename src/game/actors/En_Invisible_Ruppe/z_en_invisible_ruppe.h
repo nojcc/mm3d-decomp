@@ -27,6 +27,8 @@ typedef struct EnInvisibleRuppe {
     /* 0x254 */ EnInvisibleRuppeActionFunc actionFunc;
 } EnInvisibleRuppe; // size = 0x258
 
+void func_80C259E8(EnInvisibleRuppe* self, PlayState* play); // 0x47ED80
+
 #ifdef __cplusplus
 }
 #endif
