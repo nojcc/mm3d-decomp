@@ -20,19 +20,28 @@ typedef enum EnHakurockType {
 } EnHakurockType;
 
 typedef enum EnHakurockEffectType {
-    /* 0x0 */ EN_HAKUROCK_EFFECT_TYPE_NONE,
-    /* 0x1 */ EN_HAKUROCK_EFFECT_TYPE_BOULDER_DESTROYED,
-    /* 0x2 */ EN_HAKUROCK_EFFECT_TYPE_FALLING_STALACTITE_DESTROYED,
+    /* 0x0 */ EN_HAKUROCK_EFFECT_TYPE_BOULDER_DESTROYED,
+    /* 0x1 */ EN_HAKUROCK_EFFECT_TYPE_FALLING_STALACTITE_DESTROYED,
+    /* 0x2 */ EN_HAKUROCK_EFFECT_TYPE_STALACTITE_STUCK,
     /* 0x3 */ EN_HAKUROCK_EFFECT_TYPE_STALACTITE_DESTROYED
 } EnHakurockEffectType;
 
+struct EnHakurock;
+
+typedef void (*EnHakurockActionFunc)(struct EnHakurock*, PlayState*);
+
 typedef struct EnHakurock {
     /* 0x000 */ Actor actor;
-} EnHakurock; // size = 0x1F8 (at least)
+    /* 0x1F8 */ EnHakurockActionFunc actionFunc;
+    /* 0x1FC */ s32 timer;
+    /* 0x200 */ ColliderCylinder collider;
+} EnHakurock;
 
 // mm's EnHakurock_SpawnEffect takes (this, type); MM3D's also takes play.
-void EnHakurock_SpawnEffect(EnHakurock* self, s32 type, PlayState* play); // 0x4ACA24
-void EnHakurock_SetupWaitForSignal(EnHakurock* self);                     // 0x30C24C
+void EnHakurock_SpawnEffect(EnHakurock* self, s32 type, PlayState* play);    // 0x4ACA24
+void EnHakurock_SetupWaitForSignal(EnHakurock* self);                        // 0x30C24C
+void EnHakurock_Stalactite_StuckInGround(EnHakurock* self, PlayState* play); // 0x37D2B0
+void EnHakurock_Stalactite_Fall(EnHakurock* self, PlayState* play);          // 0x37D1B4
 
 #ifdef __cplusplus
 }

@@ -196,7 +196,9 @@ typedef struct SkelJoint {
 typedef struct SkelAnime {
     /* 0x00 */ char unk_00[0x34];
     /* 0x34 */ void* model; // what SkelAnime_DrawOpa queues
-    /* 0x38 */ char unk_38[0x44];
+    /* 0x38 */ char unk_38[0x14];
+    /* 0x4C */ float playSpeed; // EnNeoReeba_SetupSink's 2.0f
+    /* 0x50 */ char unk_50[0x2C];
     /* 0x7C */ uint8_t limbCount;
     /* 0x7D */ char unk_7D[0x3];
     /* 0x80 */ SkelJoint* jointTable; // limbCount joints, posed in the update, read by the draw

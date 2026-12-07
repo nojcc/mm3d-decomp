@@ -228,6 +228,7 @@ typedef enum WeekEventRegHorseRaceState {
 #define WEEKEVENTREG_64_40 PACK_WEEKEVENTREG_FLAG(64, 0x40)
 #define WEEKEVENTREG_77_80 PACK_WEEKEVENTREG_FLAG(77, 0x80)
 #define WEEKEVENTREG_81_01 PACK_WEEKEVENTREG_FLAG(81, 0x01)
+#define WEEKEVENTREG_84_20 PACK_WEEKEVENTREG_FLAG(84, 0x20)
 #define GET_PLAYER_FORM (gCommonData.save.playerForm)
 #define CUR_FORM ((gCommonData.save.playerForm == PLAYER_FORM_HUMAN) ? 0 : gCommonData.save.playerForm)
 // From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64save.h.

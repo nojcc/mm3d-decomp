@@ -724,3 +724,7 @@ run,address,name,outcome,words_off,reason
 7,003334b0,EnNiw_SpawnAttackNiw,near_miss,6,FP registers only (yView and zView swap); MM3D's products put the view delta first; timer 15
 7,00430c6c,func_80B7123C,match,,EnRailSkb: two setups inlined; MM3D's red filter; ChangeAnimationByInfo named
 7,00559104,func_80ADF520,near_miss,15,EnTakaraya: MM3D loads &timerCurTimes[MINIGAME_2] whole from the pool; this reaches it from gCommonData plus a register offset
+7,0042e744,EnNeoReeba_ReturnHome,near_miss,4,register scheduling of the inlined SetupSink's 2.0f playSpeed store
+7,002ac0b8,func_8096A1E8,match,,"MM3D clears a byte at skeleton+0x89 after Animation_MorphToLoop, which takes an index"
+7,0037d1b4,EnHakurock_Stalactite_Fall,match,,MM3D breaks a stalactite that bounces off the player; timer 15 set after the position
+7,00531054,EnInvadepohDemo_Cow_FollowPath,match,,cutscene frames x1.5 rounded up (343/421/521 to 515/632/782)

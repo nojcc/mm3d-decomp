@@ -9,7 +9,33 @@
 extern "C" {
 #endif
 
-s32 func_80968E38(s32 arg0); // 0x2F20C4
+struct EnJs;
+
+typedef void (*EnJsActionFunc)(struct EnJs*, PlayState*);
+
+// MM3D's skeleton animations are indices; mm's gMoonChildStandingAnim is the fifth.
+#define ENJS_ANIM_STANDING ((struct AnimationHeader*)4)
+
+// MM3D's skeleton and the byte its standing loop clears, addressed together from the skeleton.
+typedef struct EnJsSkeleton {
+    /* 0x00 */ SkelAnime skelAnime;
+    /* 0x88 */ char unk_88[0x1];
+    /* 0x89 */ u8 unk_89; // cleared when the standing loop starts again (MM3D only)
+} EnJsSkeleton;
+
+typedef struct EnJs {
+    /* 0x000 */ Actor actor;
+    /* 0x1F8 */ char unk_1F8[0x4];
+    /* 0x1FC */ EnJsSkeleton skeleton;
+    /* 0x288 */ char unk_288[0x752];
+    /* 0x9DA */ s16 csIdList[2];
+    /* 0x9DE */ s16 csIdIndex;
+    /* 0x9E0 */ EnJsActionFunc actionFunc;
+} EnJs;
+
+s32 func_80968E38(s32 arg0);                     // 0x2F20C4
+void func_8096A38C(EnJs* self, PlayState* play); // 0x30F9A0
+void func_8096A1E8(EnJs* self, PlayState* play); // 0x2AC0B8
 
 #ifdef __cplusplus
 }
