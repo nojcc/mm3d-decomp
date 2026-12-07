@@ -32,6 +32,7 @@ typedef struct EnBbfall {
 
 void EnBbfall_Emerge(EnBbfall* self, PlayState* play); // 0x270134
 void EnBbfall_Fly(EnBbfall* self, PlayState* play);    // 0x55F5EC
+void EnBbfall_SetupWaitForPlayer(EnBbfall* self);      // 0x30BA08
 
 #ifdef __cplusplus
 }

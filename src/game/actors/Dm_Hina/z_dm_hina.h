@@ -1,0 +1,36 @@
+// A boss remains floating over its pedestal. From zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
+// src/overlays/actors/ovl_Dm_Hina/z_dm_hina.h, as far as the functions in this directory read it.
+#ifndef MM3D_Z_DM_HINA_H
+#define MM3D_Z_DM_HINA_H
+
+#include "global.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+struct DmHina;
+
+typedef void (*DmHinaActionFunc)(struct DmHina*, PlayState*);
+
+typedef struct DmHina {
+    /* 0x000 */ Actor actor;
+    /* 0x1F8 */ DmHinaActionFunc actionFunc;
+    /* 0x1FC */ f32 unk148; // mm's name, after its offset there; likewise below
+    /* 0x200 */ f32 unk14C;
+    /* 0x204 */ f32 unk150;
+    /* 0x208 */ f32 unk154;
+    /* 0x20C */ char unk_20C[0x28];
+    /* 0x234 */ u8 isDrawn;
+    /* 0x235 */ char unk_235[0xB];
+    /* 0x240 */ s32 frameCount; // MM3D's: counts the actor's frames; read where mm reads play->gameplayFrames
+} DmHina;
+
+void func_80A1F470(DmHina* self, PlayState* play); // 0x57D91C
+void func_80A1F56C(DmHina* self, PlayState* play); // 0x25B40C
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif

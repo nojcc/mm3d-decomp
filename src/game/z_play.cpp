@@ -82,6 +82,30 @@ s32 Play_SetCameraAtEyeUp(PlayState* self, s16 camId, Vec3f* at, Vec3f* eye, Vec
     return successfullySet;
 }
 
+s32 Play_SetCameraAtEye(PlayState* self, s16 camId, Vec3f* at, Vec3f* eye) {
+    s32 successfullySet = 0;
+    s16 camIdx = (camId == CAM_ID_NONE) ? self->activeCamId : camId;
+    Camera* camera = self->cameraPtrs[camIdx];
+
+    successfullySet |= Camera_SetViewParam(camera, CAM_VIEW_AT, at);
+    successfullySet <<= 1;
+    successfullySet |= Camera_SetViewParam(camera, CAM_VIEW_EYE, eye);
+
+    camera->dist = Math3D_Vec3f_DistXYZ(at, eye);
+
+    if (camera->focalActor != NULL) {
+        camera->focalActorAtOffset.x = at->x - camera->focalActor->world.pos.x;
+        camera->focalActorAtOffset.y = at->y - camera->focalActor->world.pos.y;
+        camera->focalActorAtOffset.z = at->z - camera->focalActor->world.pos.z;
+    } else {
+        camera->focalActorAtOffset.x = camera->focalActorAtOffset.y = camera->focalActorAtOffset.z = 0.0f;
+    }
+
+    camera->atLerpStepScale = 0.01f;
+
+    return successfullySet;
+}
+
 s32 Play_SetCameraFov(PlayState* self, s16 camId, f32 fov) {
     s32 successfullySet = Camera_SetViewParam(self->cameraPtrs[camId], CAM_VIEW_FOV, &fov) & 1;
 

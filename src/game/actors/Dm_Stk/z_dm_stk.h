@@ -20,6 +20,7 @@ typedef struct DmStk {
 } DmStk;
 
 void DmStk_ClockTower_Idle(DmStk* self, PlayState* play); // 0x3BE310
+void DmStk_DoNothing(DmStk* self, PlayState* play);       // 0x2AC1B0
 
 #ifdef __cplusplus
 }

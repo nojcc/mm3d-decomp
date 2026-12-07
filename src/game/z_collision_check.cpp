@@ -10,7 +10,10 @@
  * copies are FUN_<address>, with mm's Collider_ResetCylinderAT and Collider_ResetCylinderOC as candidates.
  * The reset helpers' statements follow the game's stores, which armcc keeps in source order: MM3D's AT and OC
  * helpers clear the flags before the pointers, where mm clears the pointers first, and Collider_ResetACElement
- * clears its pointers before hitPos and the flags, where mm clears them last. */
+ * clears its pointers before hitPos and the flags, where mm clears them last. CollisionCheck_SetATvsAC sets the
+ * AT element's flag, atHitElem and atHit in that order (mm's: atHit, the flag, atHitElem) and the AC element's
+ * flag before acHit and acHitElem (mm's: last); CollisionCheck_GetDamageAndEffectOnElementAC declares its flags
+ * and index in the damage table branch, and sDamageMultipliers is placed at its address (symbols/data.csv). */
 #include "global.h"
 
 extern "C" {
@@ -651,5 +654,109 @@ s32 Collider_QuadSetNearestAC(PlayState* play, ColliderQuad* quad, Vec3f* hitPos
     } else {
         return 0;
     }
+}
+
+static f32 sDamageMultipliers[] = {
+    0.0f, 1.0f, 2.0f, 0.5f, 0.25f, 3.0f, 4.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f,
+};
+
+static s32 CollisionCheck_GetElementATDamage(Collider* atCol, ColliderElement* atElem, Collider* acCol,
+                                             ColliderElement* acElem) {
+    if ((atCol->actor != NULL) && (atCol->actor->id == ACTOR_EN_BOM) && (acCol->actor != NULL) &&
+        (acCol->actor->id == ACTOR_PLAYER)) {
+        return 8;
+    }
+    return atElem->atDmgInfo.damage;
+}
+
+static f32 CollisionCheck_GetDamageAndEffectOnElementAC(Collider* atCol, ColliderElement* atElem, Collider* acCol,
+                                                        ColliderElement* acElem, u32* effect) {
+    f32 damage;
+
+    *effect = 0;
+    damage = CollisionCheck_GetElementATDamage(atCol, atElem, acCol, acElem);
+
+    if (acCol->actor->colChkInfo.damageTable != NULL) {
+        u32 dmgFlags = atElem->atDmgInfo.dmgFlags;
+        s32 i;
+
+        for (i = 0; i < ARRAY_COUNT(acCol->actor->colChkInfo.damageTable->table); i++) {
+            if (dmgFlags == 1) {
+                break;
+            }
+            dmgFlags >>= 1;
+        }
+
+        damage *= sDamageMultipliers[acCol->actor->colChkInfo.damageTable->table[i] & 0xF];
+        *effect = (acCol->actor->colChkInfo.damageTable->table[i] >> 4) & 0xF;
+    }
+    return damage;
+}
+
+static f32 CollisionCheck_ApplyElementATDefense(f32 damage, ColliderElement* acElem) {
+    f32 finalDamage = damage - acElem->acDmgInfo.defense;
+
+    return finalDamage;
+}
+
+static void CollisionCheck_SetBounce(Collider* at, Collider* ac) {
+    at->atFlags |= AT_BOUNCED;
+    ac->acFlags |= AC_BOUNCED;
+}
+
+s32 CollisionCheck_SetATvsAC(PlayState* play, Collider* atCol, ColliderElement* atElem, Vec3f* atPos, Collider* acCol,
+                             ColliderElement* acElem, Vec3f* acPos, Vec3f* hitPos) {
+    f32 damage;
+    u32 effect;
+
+    if (CollisionCheck_GetElementATDamage(atCol, atElem, acCol, acElem) != 0) {
+        damage = CollisionCheck_GetDamageAndEffectOnElementAC(atCol, atElem, acCol, acElem, &effect);
+        if (damage < 1.0f) {
+            if (effect == 0) {
+                return 0;
+            }
+        } else if ((CollisionCheck_ApplyElementATDefense(damage, acElem) < 1.0f) && (effect == 0)) {
+            return 0;
+        }
+    }
+    if ((acCol->acFlags & AC_HARD) && (atCol->actor != NULL) && (acCol->actor != NULL)) {
+        CollisionCheck_SetBounce(atCol, acCol);
+    }
+    if (!(acElem->acElemFlags & ACELEM_NO_AT_INFO)) {
+        atCol->atFlags |= AT_HIT;
+        atCol->at = acCol->actor;
+        atElem->atElemFlags |= ATELEM_HIT;
+        atElem->atHitElem = acElem;
+        atElem->atHit = acCol;
+        if (!(atElem->acElemFlags & ACELEM_HIT)) {
+            atElem->acDmgInfo.hitPos.x = hitPos->x;
+            atElem->acDmgInfo.hitPos.y = hitPos->y;
+            atElem->acDmgInfo.hitPos.z = hitPos->z;
+        }
+        if (atCol->actor != NULL) {
+            atCol->actor->colChkInfo.atHitEffect = acElem->acDmgInfo.effect;
+        }
+    }
+    if (!(atElem->ocElemFlags & OCELEM_UNK2)) {
+        acCol->acFlags |= AC_HIT;
+        acCol->ac = atCol->actor;
+        acElem->acElemFlags |= ACELEM_HIT;
+        acElem->acHit = atCol;
+        acElem->acHitElem = atElem;
+        if (acCol->actor != NULL) {
+            acCol->actor->colChkInfo.acHitEffect = atElem->atDmgInfo.effect;
+        }
+        acElem->acDmgInfo.hitPos.x = hitPos->x;
+        acElem->acDmgInfo.hitPos.y = hitPos->y;
+        acElem->acDmgInfo.hitPos.z = hitPos->z;
+    }
+    if (!(atElem->atElemFlags & ATELEM_AT_HITMARK) && (acCol->colMaterial != COL_MATERIAL_METAL) &&
+        (acCol->colMaterial != COL_MATERIAL_WOOD) && (acCol->colMaterial != COL_MATERIAL_HARD)) {
+        acElem->acElemFlags |= ACELEM_DRAW_HITMARK;
+    } else {
+        CollisionCheck_HitEffects(play, atCol, atElem, acCol, acElem, hitPos);
+        atElem->atElemFlags |= ATELEM_DREW_HITMARK;
+    }
+    return 1;
 }
 }

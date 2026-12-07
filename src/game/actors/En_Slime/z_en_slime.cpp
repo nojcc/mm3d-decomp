@@ -3,6 +3,8 @@
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Slime/z_en_slime.c.
  * Function body as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's: the colour filter is
  * opaque red at 160 for 21 frames (mm's 255, translucent, 20), the timer is 30 (mm's 20) and set after the speed.
+ * EnSlime_IceBlockThaw's colour filter runs 15 frames (mm's 10), and its EnSlime_SetupIdle (static: MM3D inlines
+ * it) sets the speed, then a timer of 40 (mm's 25), then the action.
  * sBubblePrimColor and sBubbleEnvColor are placed at their addresses (symbols/data.csv); mm's sBubbleAccel is
  * sEnSlimeBubbleAccel, in another data area. */
 #include "game/actors/En_Slime/z_en_slime.h"
@@ -60,5 +62,32 @@ void EnSlime_SetupDamaged(EnSlime* self, PlayState* play, s32 arg2) {
         Actor_PlaySfx(&self->actor, NA_SE_EN_SLIME_DAMAGE);
     }
     self->actionFunc = EnSlime_Damaged;
+}
+
+static void EnSlime_SetupIdle(EnSlime* self) {
+    self->actor.speed = 0.0f;
+    self->timer = 40;
+    self->actionFunc = EnSlime_Idle;
+}
+
+void EnSlime_IceBlockThaw(EnSlime* self, PlayState* play) {
+    s32 iceBlockTimerAdj;
+
+    self->actor.colorFilterTimer = 15;
+    if ((self->actor.child != NULL) && (self->actor.child->update != NULL)) {
+        iceBlockTimerAdj = (0.1f - self->actor.child->scale.y) * 10.0f * 255.0f;
+        self->iceBlockTimer = CLAMP(iceBlockTimerAdj, 0, ICE_BLOCK_UNUSED);
+    } else {
+        self->actor.child = NULL;
+        iceBlockTimerAdj = self->iceBlockTimer + 10;
+        self->iceBlockTimer = CLAMP_MAX(iceBlockTimerAdj, ICE_BLOCK_UNUSED);
+    }
+
+    if (self->iceBlockTimer == ICE_BLOCK_UNUSED) {
+        self->collider.base.acFlags |= AC_ON;
+        self->actor.flags |= ACTOR_FLAG_ATTENTION_ENABLED;
+        self->actor.flags &= ~ACTOR_FLAG_UPDATE_CULLING_DISABLED;
+        EnSlime_SetupIdle(self);
+    }
 }
 }

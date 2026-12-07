@@ -81,10 +81,10 @@ stale.
 |---|---|---|
 | named | 45 | 3942 |
 | internal | 47 | 4390 |
-| unknown | 156 | 14214 |
-| **all Thumb** | **248** | **22546** |
+| unknown | 158 | 14238 |
+| **all Thumb** | **250** | **22570** |
 
-Confirmed library (named and internal): **92 of 248** Thumb functions, 8332 of 22546 code bytes. Still unknown: **156**.
+Confirmed library (named and internal): **92 of 250** Thumb functions, 8332 of 22570 code bytes. Still unknown: **158**.
 
 ### ARM functions
 
@@ -355,6 +355,8 @@ Confirmed library (named and internal): **92 of 248** Thumb functions, 8332 of 2
 | `0x003033e0` | 28 | 3 Thumb game | Locale implementation dtor: frees the name, the facet array and the category-name strings. |
 | `0x003033fc` | 136 | 2 Thumb game, 1 Thumb runtime | One-time locale init: builds the classic (C) implementation with category names and a second one, and sets the global locale pointer. |
 | `0x00303b80` | 20 | 1 Thumb game | Copy ctor of the 8-byte catalog-table element (catd, locale): copies catd and assigns the locale. |
+| `0x00303c48` | 10 | 2 Thumb game |  |
+| `0x00303c52` | 14 | 1 Thumb game |  |
 | `0x00303ce0` | 128 | 3 Thumb game | `std::string::_C_get_rep`: Allocates a refcounted string rep (12-byte header {refs, capacity, size}) for (capacity, size); raises error 8 length_error if too large. |
 | `0x00303f38` | 12 | 3 Thumb game | `std::char_traits<char>::copy`: Calls memcpy and returns the destination; used by string construct/replace. |
 | `0x00303f44` | 72 | 4 Thumb game | `std::string::_C_unlink`: Unless it is the null rep, decrements the rep refcount at data-12 and frees the rep (size+14) via deallocate when it drops to zero. |

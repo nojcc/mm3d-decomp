@@ -1,18 +1,106 @@
 /* armcc 5.04 b82 matched TU. */
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Gb2/z_en_gb2.c.
- * Function bodies unchanged but for `this`, which is `self` in C++ as in zeldaret/oot3d, and the talk range,
- * which is 400.0f in MM3D (300.0f in mm). */
+ * Function bodies as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's edits: func_80B10B5C
+ * offers talk within 700 where mm's offers it within 300, and on the auto-accepted talk sets csIdIndex before it
+ * clears unk_26C's 0x20 (mm's clears it first); func_80B11268 stores csIdList[0] before csIdIndex (mm's sets
+ * csIdIndex first). */
 #include "game/actors/En_Gb2/z_en_gb2.h"
 
 extern "C" {
 
-void func_80B109DC(EnGb2* self, PlayState* play) {
-    if (Actor_TalkOfferAccepted(&self->actor, &play->state)) {
-        Message_StartTextbox(play, self->textId, &self->actor);
-        self->actionFunc = func_80B10634;
+static s32 EnGb2_MustTalkManually(EnGb2* self, PlayState* play) {
+    switch (Player_GetMask(play)) {
+        case PLAYER_MASK_GIBDO:
+            self->unk_26C |= 4;
+            self->textId = 0x14E6;
+            return false;
+
+        case PLAYER_MASK_GARO:
+            self->unk_26C |= 8;
+            self->textId = 0x14E6;
+            return false;
+
+        case PLAYER_MASK_CAPTAIN:
+            if (!CHECK_WEEKEVENTREG(WEEKEVENTREG_TALKED_TO_CANYON_GUARD_WITH_CAPTAINS_HAT)) {
+                self->textId = 0x14EB;
+                return false;
+            } else {
+                self->textId = 0x14EE;
+                return true;
+            }
+
+        default:
+            if (!CHECK_WEEKEVENTREG(WEEKEVENTREG_TALKED_TO_CANYON_GUARD_WITH_NO_MASK)) {
+                self->textId = 0x14EF;
+                return false;
+            } else {
+                self->textId = 0x14F4;
+                return true;
+            }
+    }
+}
+
+void func_80B10B5C(EnGb2* self, PlayState* play) {
+    if (Player_GetMask(play) != self->unk_28C) {
+        self->unk_28C = Player_GetMask(play);
+        self->unk_26C &= ~0x80;
+        self->unk_26C &= ~0x20;
+        self->unk_26C &= ~0x40;
+    }
+
+    if (EnGb2_MustTalkManually(self, play)) {
+        self->unk_26C &= ~0x20;
+        if (Actor_TalkOfferAccepted(&self->actor, &play->state) && (self->unk_26C & 0x40)) {
+            if ((self->textId == 0x14EE) || (self->textId == 0x14F4)) {
+                self->unk_26C |= 2;
+            }
+            Message_StartTextbox(play, self->textId, &self->actor);
+            self->csIdIndex = 1;
+            self->unk_26C &= ~0x40;
+            self->actionFunc = func_80B10DAC;
+        } else if ((self->actor.xzDistToPlayer < 700.0f) && self->actor.isLockedOn) {
+            self->unk_26C |= 0x40;
+            Actor_OfferTalk(&self->actor, play, 700.0f);
+        }
     } else {
-        Actor_OfferTalkExchangeEquiCylinder(&self->actor, play, 400.0f, PLAYER_IA_MINUS1);
+        self->unk_26C &= ~0x40;
+        if (Actor_TalkOfferAccepted(&self->actor, &play->state) && (self->unk_26C & 0x20)) {
+            self->actor.flags &= ~ACTOR_FLAG_TALK_OFFER_AUTO_ACCEPTED;
+            Message_StartTextbox(play, self->textId, &self->actor);
+            if (self->textId == 0x14EB) {
+                SET_WEEKEVENTREG(WEEKEVENTREG_TALKED_TO_CANYON_GUARD_WITH_CAPTAINS_HAT);
+            } else if (self->textId == 0x14EF) {
+                SET_WEEKEVENTREG(WEEKEVENTREG_TALKED_TO_CANYON_GUARD_WITH_NO_MASK);
+            }
+            self->csIdIndex = 0;
+            self->unk_26C &= ~0x20;
+            self->unk_26C |= 0x80;
+            self->actionFunc = func_80B10DAC;
+        } else if (self->actor.xzDistToPlayer < 700.0f) {
+            if (!(self->unk_26C & 0x80)) {
+                self->actor.flags |= ACTOR_FLAG_TALK_OFFER_AUTO_ACCEPTED;
+                self->unk_26C |= 0x20;
+                Actor_OfferTalk(&self->actor, play, 700.0f);
+            }
+        }
+    }
+}
+
+void func_80B11268(EnGb2* self, PlayState* play) {
+    if (play->roomNum == 1) {
+        self->csIdList[0] = self->actor.csId;
+        self->csIdIndex = 0;
+        if (Flags_GetClear(play, 2) && Flags_GetClear(play, 3) && Flags_GetClear(play, 4) && Flags_GetClear(play, 5)) {
+            self->unk_28A = 0xFF;
+            self->unk_26C &= ~0x100;
+            self->actor.flags |= ACTOR_FLAG_ATTENTION_ENABLED;
+            self->actor.draw = EnGb2_Draw;
+            self->textId = 0x14F9;
+            self->actionFunc = func_80B11048;
+        } else {
+            self->actionFunc = func_80B111AC;
+        }
     }
 }
 }

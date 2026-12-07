@@ -37,7 +37,9 @@ typedef struct EnSob1 {
     /* 0xCAE */ char unk_CAE[0x2];
     /* 0xCB0 */ s16 lookToShelfCsId;
     /* 0xCB2 */ s16 lookToShopkeeperCsId;
-    /* 0xCB4 */ char unk_CB4[0xC];
+    /* 0xCB4 */ char unk_CB4[0x4];
+    /* 0xCB8 */ f32 shopItemSelectedTween;
+    /* 0xCBC */ char unk_CBC[0x4];
     /* 0xCC0 */ u16 welcomeTextId;
     /* 0xCC2 */ char unk_CC2[0x16];
     /* 0xCD8 */ s16 shopType;
@@ -61,6 +63,9 @@ extern u16 sFacingShopkeeperTextIds[]; // 0x00683830
 
 void EnSob1_FaceShopkeeper(EnSob1* self, PlayState* play); // 0x3B4ECC
 void EnSob1_EndInteraction(PlayState* play, EnSob1* self); // 0x3DC29C
+
+void EnSob1_PositionSelectedItem(EnSob1* self);                              // 0x3B57BC
+void EnSob1_SetupStartShopping(PlayState* play, EnSob1* self, u8 skipHello); // 0x3DE088
 
 #ifdef __cplusplus
 }

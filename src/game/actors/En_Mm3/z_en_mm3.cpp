@@ -1,7 +1,8 @@
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Mm3/z_en_mm3.c.
  * Function bodies unchanged but for `this`, which is `self` in C++ as in zeldaret/oot3d; func_80A6F2C8 inlines
- * func_80A6F22C and func_80A6F9C8, static here. */
+ * func_80A6F22C, static here, and func_80A6F9C8, which MM3D also has out of line for func_80A6FEEC
+ * (z_en_mm3_2.cpp). */
 #include "game/actors/En_Mm3/z_en_mm3.h"
 
 extern "C" {
@@ -16,7 +17,7 @@ static s32 func_80A6F22C(EnMm3* self) {
     return false;
 }
 
-static void func_80A6F9C8(EnMm3* self) {
+void func_80A6F9C8(EnMm3* self) {
     self->actionFunc = func_80A6F9DC;
 }
 

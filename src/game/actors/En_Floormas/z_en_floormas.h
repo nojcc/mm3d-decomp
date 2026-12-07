@@ -1,0 +1,47 @@
+// The Floormaster. From zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
+// src/overlays/actors/ovl_En_Floormas/z_en_floormas.h, as far as the functions in this directory read it.
+#ifndef MM3D_Z_EN_FLOORMAS_H
+#define MM3D_Z_EN_FLOORMAS_H
+
+#include "global.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+struct EnFloormas;
+
+typedef void (*EnFloormasActionFunc)(struct EnFloormas*, PlayState*);
+
+typedef enum EnFloormasParam {
+    /* 0x00 */ ENFLOORMAS_GET_7FFF_0,
+    /* 0x10 */ ENFLOORMAS_GET_7FFF_10 = 0x10,
+    /* 0x20 */ ENFLOORMAS_GET_7FFF_20 = 0x20,
+    /* 0x40 */ ENFLOORMAS_GET_7FFF_40 = 0x40
+} EnFloormasParam;
+
+#define ENFLOORMAS_BODYPART_MAX 11
+
+typedef struct EnFloormas {
+    /* 0x000 */ Actor actor;
+    /* 0x1F8 */ SkelAnime skelAnime;
+    /* 0x280 */ char unk_280[0x4];
+    /* 0x284 */ EnFloormasActionFunc actionFunc;
+    /* 0x288 */ char unk_288[0x5BC];
+    /* 0x844 */ f32 drawDmgEffAlpha;
+    /* 0x848 */ f32 drawDmgEffScale;
+    /* 0x84C */ f32 drawDmgEffFrozenSteamScale;
+    /* 0x850 */ Vec3f bodyPartsPos[ENFLOORMAS_BODYPART_MAX];
+    /* 0x8D4 */ ColliderCylinder collider;
+} EnFloormas;
+
+void func_808D1740(EnFloormas* self);                  // 0x334C38
+void func_808D2AA8(EnFloormas* self, PlayState* play); // 0x2511D4
+void func_808D2AF4(EnFloormas* self, PlayState* play); // 0x27ADB0
+void func_808D24F0(EnFloormas* self, PlayState* play); // 0x27E8B0
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif

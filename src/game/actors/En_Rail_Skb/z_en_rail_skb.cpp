@@ -3,7 +3,10 @@
  * src/overlays/actors/ovl_En_Rail_Skb/z_en_rail_skb.c. Function bodies unchanged but for `this`, which is `self` in C++
  * as in zeldaret/oot3d. func_80B712FC and func_80B71488 are static: MM3D inlines them into func_80B7123C, whose color
  * filter is MM3D's own (intensity 160 for 21 frames, where mm has 255 for 8). The shadow fades in by 13 a frame up to
- * 242, mm's 20 up to 235. func_80B71A08 is static: MM3D inlines it. */
+ * 242, mm's 20 up to 235. func_80B71A08 is static: MM3D inlines it. func_80B71354 is static: MM3D inlines it into
+ * func_80B70FF8, and it is MM3D's own: it plays no NA_SE_EN_STALKID_ATTACK, changes to animation 15 when actionFunc
+ * is FUN_004a3690 (an action function mm does not have) and to ENRAILSKB_ANIM_2 otherwise, and clears unk_1000.
+ * func_80B70FF8 waits for unk_3F2 to pass 8 where mm waits for it to reach 6 (20 fps to 30 fps). */
 #include "game/actors/En_Rail_Skb/z_en_rail_skb.h"
 
 extern "C" {
@@ -160,5 +163,31 @@ void FUN_004e3b8c(EnRailSkb* self) {
         Actor_ChangeAnimationByInfo(&self->skelAnime, &sEnRailSkbAnimationInfo, ENRAILSKB_ANIM_0);
     }
     self->actionFunc = func_80B716A8;
+}
+
+static void func_80B71354(EnRailSkb* self) {
+    if (self->actionFunc != FUN_004a3690) {
+        Actor_ChangeAnimationByInfo(&self->skelAnime, &sEnRailSkbAnimationInfo, ENRAILSKB_ANIM_2);
+    } else {
+        Actor_ChangeAnimationByInfo(&self->skelAnime, &sEnRailSkbAnimationInfo, 15);
+    }
+    self->unk_1000 = 0;
+    self->actionFunc = func_80B713A4;
+}
+
+void func_80B70FF8(EnRailSkb* self, PlayState* play) {
+    s16 temp_v0 = self->actor.yawTowardsPlayer - self->actor.shape.rot.y;
+
+    if (self->actor.xzDistToPlayer < 65.0f) {
+        if ((ABS_ALT(temp_v0) < 0x2AAA) && (self->unk_3F2 > 8)) {
+            func_80B71354(self);
+        }
+    }
+
+    if (self->unk_3F2 <= 8) {
+        self->unk_3F2++;
+    }
+
+    Math_SmoothStepToS(&self->actor.shape.rot.y, self->actor.world.rot.y, 1, 0x71C, 0xB6);
 }
 }

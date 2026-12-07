@@ -31,7 +31,9 @@ typedef struct EnPp {
     } actionVar;
     /* 0xE64 */ char unk_E64[0x4];
     /* 0xE68 */ f32 animEndFrame;
-    /* 0xE6C */ char unk_E6C[0x116];
+    /* 0xE6C */ char unk_E6C[0x7C];
+    /* 0xEE8 */ Vec3f targetPos;
+    /* 0xEF4 */ char unk_EF4[0x8E];
     /* 0xF82 */ s16 drawDmgEffTimer;
     /* 0xF84 */ s16 drawDmgEffType;
     /* 0xF86 */ char unk_F86[0x12];
@@ -43,11 +45,19 @@ typedef struct EnPp {
 #define EN_PP_ACTION_IDLE 0
 #define EN_PP_ACTION_CHARGE 1
 #define EN_PP_ANIM_LAND 9
+#define EN_PP_GET_TYPE(thisx) ((thisx)->params)
+#define EN_PP_TYPE_UNMASKED 2
+#define EN_PP_ACTION_DEAD 9
+#define EN_PP_ACTION_SPAWN_BODY_PARTS 11
+#define EN_PP_ACTION_DONE_SPAWNING_BODY_PARTS 12
 
 void EnPp_ChangeAnim(EnPp* self, s32 animIndex); // 0x2F746C
 void EnPp_Charge(EnPp* self, PlayState* play);   // 0x54095C
 void EnPp_Idle(EnPp* self, PlayState* play);     // 0x574330
 void EnPp_PointlessPosCheck(EnPp* self);         // 0x3E9180
+
+void EnPp_SpawnDust(EnPp* self, PlayState* play); // 0x2C2A80
+void EnPp_Dead(EnPp* self, PlayState* play);      // 0x550E48
 
 #ifdef __cplusplus
 }

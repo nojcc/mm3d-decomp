@@ -15,9 +15,15 @@ typedef enum ShopItem {
 } ShopItem;
 
 // mm's itemParams is at 0x1C2.
+struct EnGirlA;
+
+typedef void (*EnGirlARestockFunc)(PlayState*, struct EnGirlA*);
+
 typedef struct EnGirlA {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x7A];
+    /* 0x1F8 */ char unk_1F8[0x60];
+    /* 0x258 */ EnGirlARestockFunc restockFunc;
+    /* 0x25C */ char unk_25C[0x16];
     /* 0x272 */ s16 itemParams;
 } EnGirlA;
 

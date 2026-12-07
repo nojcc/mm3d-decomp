@@ -83,7 +83,8 @@ void CollisionCheck_AC_SphereVsQuad(PlayState* play, CollisionCheckContext* colC
 
         Math_Vec3f_Copy(&atPos, &atSph->dim.worldSphere.center);
         FUN_004f040c(acQuad, &acPos);
-        FUN_004f8bd8(play, &atSph->base, &atSph->elem, &atPos, &acQuad->base, &acQuad->elem, &acPos, &hitPos);
+        CollisionCheck_SetATvsAC(play, &atSph->base, &atSph->elem, &atPos, &acQuad->base, &acQuad->elem, &acPos,
+                                 &hitPos);
     }
 }
 
@@ -114,7 +115,8 @@ void CollisionCheck_AC_QuadVsSphere(PlayState* play, CollisionCheckContext* colC
 
             Math_Vec3f_Copy(&acPos, &acSph->dim.worldSphere.center);
             FUN_004f040c(atQuad, &atPos);
-            FUN_004f8bd8(play, &atQuad->base, &atQuad->elem, &atPos, &acSph->base, &acSph->elem, &acPos, &hitPos);
+            CollisionCheck_SetATvsAC(play, &atQuad->base, &atQuad->elem, &atPos, &acSph->base, &acSph->elem, &acPos,
+                                     &hitPos);
         }
     }
 }

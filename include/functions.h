@@ -231,6 +231,8 @@ f32 Math_SinF(f32 angle);                      // 0x1F5AC8
 f32 Math_CosF(f32 angle);                      // 0x1F5AAC
 // A copy of SubS_HasReachedPoint's shape, EnScopenuts_HasReachedPoint in mm (one of five; run-3 log).
 s32 FUN_003883d4(struct Actor* actor, struct Path* path, s32 pointIndex); // 0x3883D4
+// The same code, EnSellnuts_HasReachedPoint in mm.
+s32 FUN_00388524(struct Actor* actor, struct Path* path, s32 pointIndex); // 0x388524
 struct Actor* SubS_FindActor(struct PlayState* play, struct Actor* actorListStart, u8 actorCategory,
                              s16 actorId);                        // 0x2EDBB8
 s32 DynaPolyActor_IsPlayerAbove(struct DynaPolyActor* dynaActor); // 0x4EC7CC
@@ -296,16 +298,16 @@ s32 Math3D_CylVsCylOverlap(Cylinderf* ca, Cylinderf* cb, f32* overlapSize);     
 s32 Math3D_SphVsCylOverlap(Spheref* sph, Cylinderf* cyl, f32* overlapSize);                      // 0x486E40
 s32 Math3D_SphVsSphOverlap(Spheref* sphereA, Spheref* sphereB, f32* overlapSize);                // 0x4E5274
 s32 Collider_QuadSetNearestAC(struct PlayState* play, struct ColliderQuad* quad, Vec3f* hitPos); // 0x44FC5C
-// Where mm calls Math3D_TriNorm, Math3D_TriVsSphIntersect, CollisionCheck_QuadAvgPoint and CollisionCheck_SetATvsAC
+// Where mm calls Math3D_TriNorm, Math3D_TriVsSphIntersect and CollisionCheck_QuadAvgPoint
 // (CollisionCheck_AC_QuadVsSphere).
 void FUN_003dae00(TriNorm* tri, Vec3f* va, Vec3f* vb, Vec3f* vc);       // 0x3DAE00
 s32 FUN_0023c818(Spheref* sphere, TriNorm* tri, Vec3f* intersectPoint); // 0x23C818
 void FUN_004f040c(struct ColliderQuad* quad, Vec3f* avgPoint);          // 0x4F040C
-void FUN_004f8bd8(struct PlayState* play, Collider* atCol, ColliderElement* atElem, Vec3f* atPos, Collider* acCol,
-                  ColliderElement* acElem, Vec3f* acPos, Vec3f* hitPos);    // 0x4F8BD8
-s32 Collider_InitCylinder(struct PlayState* play, ColliderCylinder* cyl);   // 0x296978
-s32 Collider_DestroyJntSph(struct PlayState* play, ColliderJntSph* jntSph); // 0x203404
-s32 Collider_InitJntSph(struct PlayState* play, ColliderJntSph* collider);  // 0x20D5C8
+s32 CollisionCheck_SetATvsAC(struct PlayState* play, Collider* atCol, ColliderElement* atElem, Vec3f* atPos,
+                             Collider* acCol, ColliderElement* acElem, Vec3f* acPos, Vec3f* hitPos); // 0x4F8BD8
+s32 Collider_InitCylinder(struct PlayState* play, ColliderCylinder* cyl);                            // 0x296978
+s32 Collider_DestroyJntSph(struct PlayState* play, ColliderJntSph* jntSph);                          // 0x203404
+s32 Collider_InitJntSph(struct PlayState* play, ColliderJntSph* collider);                           // 0x20D5C8
 s32 Collider_SetJntSph(struct PlayState* play, ColliderJntSph* collider, struct Actor* actor,
                        struct ColliderJntSphInit* src, ColliderJntSphElement* elements); // 0x212A3C
 s32 Collider_DestroyCylinder(struct PlayState* play, ColliderCylinder* cyl);             // 0x2969E4
@@ -385,7 +387,13 @@ void FUN_005e7cdc(void* material, s32 index, f32 r, f32 g, f32 b, f32 a); // 0x5
 void EffectSsIceSmoke_Spawn(struct PlayState* play, Vec3f* pos, Vec3f* velocity, Vec3f* accel, s16 scale); // 0x4B5EA4
 void Audio_MuteSeqPlayerBgmSub(s8 isMuted);                                                                // 0x487048
 // A copy of FUN_004ab850: the skeleton's current frame, wrapped forward by 0x58 when negative (MM3D only).
-f32 FUN_004d19ec(SkelAnime* skelAnime);                                                         // 0x4D19EC
+f32 FUN_004d19ec(SkelAnime* skelAnime); // 0x4D19EC
+// MM3D's animation change for the scrubs: the 0x10-byte entry's change (0x26F484), then a flag on the
+// skeleton for one entry.
+void FUN_00315444(SkelAnime* skelAnime, AnimationInfoS* animationInfo, s32 animIndex);          // 0x315444
+void Environment_StartTime(void);                                                               // 0x33004C
+void Actor_PlaySeq_FlaggedKamaroDance(struct Actor* actor);                                     // 0x4C6F38
+void Environment_LerpAmbientColor(struct PlayState* play, Color_RGB8* to, f32 lerp);            // 0x1F4E2C
 void Scene_SetExitFade(struct PlayState* play);                                                 // 0x22A5E8
 s32 Play_SetCameraAtEyeUp(struct PlayState* play, s16 camId, Vec3f* at, Vec3f* eye, Vec3f* up); // 0x4A758C
 s32 Player_UpdateOverrideInput(struct PlayState* play, struct PlayerOverrideInputEntry* entry,

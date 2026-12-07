@@ -22,9 +22,14 @@ typedef struct EnMaYts {
     /* 0xF2C */ s16 eyeTexIndex;
     /* 0xF2E */ s16 unk_F2E; // mm's unk_32C
     /* 0xF30 */ s16 mouthTexIndex;
+    /* 0xF32 */ char unk_F32[0x8];
+    /* 0xF3A */ u16 textId;
 } EnMaYts;
 
-void EnMaYts_StartDialogue(EnMaYts* self, PlayState* play); // 0x42D420
+#define BOMBERS_NOTEBOOK_EVENT_MET_ROMANI 5
+
+void EnMaYts_StartDialogue(EnMaYts* self, PlayState* play);   // 0x42D420
+void EnMaYts_DialogueHandler(EnMaYts* self, PlayState* play); // 0x39EE1C
 
 #ifdef __cplusplus
 }

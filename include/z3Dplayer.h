@@ -86,6 +86,7 @@ typedef struct PlayerOverrideInputEntry {
 #define PLAYER_STATE1_20 (1 << 5)
 #define PLAYER_STATE1_DEAD (1 << 7)
 #define PLAYER_STATE1_200 (1 << 9)
+#define PLAYER_STATE1_400 (1 << 10)
 #define PLAYER_STATE1_200000 (1 << 21)
 #define PLAYER_STATE1_800000 (1 << 23)
 #define PLAYER_STATE1_8000000 (1 << 27)

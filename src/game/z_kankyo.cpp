@@ -3,7 +3,8 @@
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/code/z_kankyo.c.
  * Function bodies unchanged except that CURRENT_TIME and the timeSpeedOffset read drop mm's `(void)0,`, and that the
  * light colors are PlayState's own fields where mm reads play->envCtx; Environment_LerpRGB8 is static because MM3D
- * inlines it. */
+ * inlines it. MM3D's Environment_LerpAmbientColor also lerps PlayState's unk_8803, a color of its own, into
+ * unk_87C6. */
 #include "global.h"
 
 extern "C" {
@@ -50,6 +51,11 @@ static void Environment_LerpRGB8(u8* from, Color_RGB8* to, f32 lerp, s16* dst) {
     dst[0] = result.r - from[0];
     dst[1] = result.g - from[1];
     dst[2] = result.b - from[2];
+}
+
+void Environment_LerpAmbientColor(PlayState* play, Color_RGB8* to, f32 lerp) {
+    Environment_LerpRGB8(play->ambientColor, to, lerp, play->adjAmbientColor);
+    Environment_LerpRGB8(play->unk_8803, to, lerp, play->unk_87C6);
 }
 
 void Environment_LerpDiffuseColor(PlayState* play, Color_RGB8* to, f32 lerp) {

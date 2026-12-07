@@ -1,0 +1,57 @@
+// The Cuccos that attack the player. From zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
+// src/overlays/actors/ovl_En_Attack_Niw/z_en_attack_niw.h, as far as the functions in this directory read it.
+#ifndef MM3D_Z_EN_ATTACK_NIW_H
+#define MM3D_Z_EN_ATTACK_NIW_H
+
+#include "global.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+struct EnAttackNiw;
+
+typedef void (*EnAttackNiwActionFunc)(struct EnAttackNiw*, PlayState*);
+
+#define NIW_ANIM_PECKING_AND_WAVING 2
+#define NIW_ANIM_PECKING_SLOW_FORFLAPPING 5
+
+// MM3D's offsets; mm's fields from actionFunc on sit 0x3E4 further on.
+typedef struct EnAttackNiw {
+    /* 0x000 */ Actor actor;
+    /* 0x1F8 */ char unk_1F8[0x434];
+    /* 0x62C */ EnAttackNiwActionFunc actionFunc;
+    /* 0x630 */ s16 unkTimer24C;
+    /* 0x632 */ s16 unusedTimer24E;
+    /* 0x634 */ s16 unkTimer250;
+    /* 0x636 */ s16 hopTimer;
+    /* 0x638 */ s16 randomAngleChangeTimer;
+    /* 0x63A */ s16 crySfxTimer;
+    /* 0x63C */ s16 flutterSfxTimer;
+    /* 0x63E */ s16 unkTimer25A;
+    /* 0x640 */ f32 targetBodyRotY;
+    /* 0x644 */ f32 targetRightWingRotZ;
+    /* 0x648 */ f32 targetLeftWingRotZ;
+    /* 0x64C */ f32 unusedRotations[2];
+    /* 0x654 */ f32 targetRightWingRotY;
+    /* 0x658 */ f32 targetRightWingRotX;
+    /* 0x65C */ f32 targetLeftWingRotY;
+    /* 0x660 */ f32 targetLeftWingRotX;
+    /* 0x664 */ char unk_664[0x48];
+    /* 0x6AC */ f32 targetRotX;
+    /* 0x6B0 */ f32 targetRotY;
+    /* 0x6B4 */ char unk_6B4[0x4];
+    /* 0x6B8 */ f32 rotStep;
+    /* 0x6BC */ f32 targetXZSpeed;
+    /* 0x6C0 */ f32 targetHeight;
+} EnAttackNiw;
+
+void EnAttackNiw_AnimateWingHead(EnAttackNiw* self, PlayState* play, s16 animIndex); // 0x3C09F4
+void EnAttackNiw_FlyAway(EnAttackNiw* self, PlayState* play);                        // 0x27C5E4
+void EnAttackNiw_AimAtPlayer(EnAttackNiw* self, PlayState* play);                    // 0x3E8EF4
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif

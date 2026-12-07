@@ -32,6 +32,7 @@
 #define ITEM_MASK_DEKU 0x32
 #define ITEM_MASK_FIERCE_DEITY 0x35
 #define ITEM_MASK_BUNNY 0x39
+#define ITEM_MASK_KAMARO 0x43
 #define ITEM_NONE 0xFF
 #define SLOT_OCARINA 0 // SaveData.items
 #define SLOT_BOW 1
@@ -136,6 +137,7 @@ typedef struct EnItem00 {
 #define GI_HEART_CONTAINER 0x0D
 #define GI_DEKU_STICKS_1 0x19
 #define GI_MAGIC_BEANS 0x35
+#define GI_MASK_KAMARO 0x89
 #define GI_MASK_BREMEN 0x8C
 #define GI_MILK 0x92
 #define GI_MAX 0xBB // MM3D's count

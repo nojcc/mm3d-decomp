@@ -1,7 +1,10 @@
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Scopenuts/z_en_scopenuts.c.
  * `this` is `self` in C++ as in zeldaret/oot3d; func_80BCC448 and func_80BCAD64 are static here because MM3D inlines
- * them. Case 1 of func_80BCAD64 stores x and z before y in MM3D. */
+ * them. Case 1 of func_80BCAD64 stores x and z before y in MM3D. func_80BCAF0C (static, inlined) takes play and
+ * queues the Bombers' Notebook events 0x98 and 0x99 when the Heart Piece was given; func_80BCB6D0 closes the
+ * message window with FUN_001d17fc, changes the animation with FUN_00315444 and the index it has just set,
+ * returns after that change, and sets unk_328 before the text id on a cancel. */
 #include "game/actors/En_Scopenuts/z_en_scopenuts.h"
 
 extern "C" {
@@ -171,4 +174,91 @@ void func_80BCB078(EnScopenuts* self, PlayState* play) {
     Actor_MoveWithoutGravity(&self->actor);
 }
 #endif
+
+static u16 func_80BCAF0C(EnScopenuts* self, PlayState* play) {
+    switch (self->unk_33C) {
+        case 0x0:
+            if (CHECK_WEEKEVENTREG(WEEKEVENTREG_RECEIVED_BUSINESS_SCRUB_HEART_PIECE)) {
+                self->unk_328 |= 1;
+                Message_BombersNotebookQueueEvent(play, 0x98, 0x1638);
+                Message_BombersNotebookQueueEvent(play, 0x99, 0x1638);
+                return 0x1638;
+            }
+            return 0x162F;
+
+        case 0x162F:
+            return 0x1630;
+
+        case 0x1630:
+            return 0x1631;
+
+        case 0x1631:
+            self->unk_358 = 150;
+            return 0x1632;
+
+        case 0x1633:
+            self->unk_358 = 100;
+            return 0x1634;
+
+        default:
+            return 0;
+    }
+}
+
+void func_80BCB6D0(EnScopenuts* self, PlayState* play) {
+    u8 talkState = Message_GetState(&play->msgCtx);
+
+    if (talkState == TEXT_STATE_EVENT) {
+        if (Message_ShouldAdvance(play)) {
+            if (self->unk_328 & 1) {
+                self->unk_328 &= ~1;
+                FUN_001d17fc(MessageMgr_Get()->window, 1);
+                self->actor.flags &= ~ACTOR_FLAG_ATTENTION_ENABLED;
+                self->unk_328 &= ~4;
+                self->animIndex = 8;
+                FUN_00315444(&self->skelAnime, sEnAkindonutsAnimationInfo, self->animIndex);
+                self->actionFunc = func_80BCBA00;
+                return;
+            } else {
+                self->unk_33C = func_80BCAF0C(self, play);
+                Message_StartTextbox(play, self->unk_33C, &self->actor);
+            }
+        }
+    } else if (talkState == TEXT_STATE_CHOICE) {
+        if (Message_ShouldAdvance(play)) {
+            switch (Message_GetChoiceIndex()) {
+                case 0:
+                    if (gCommonData.save.rupees < self->unk_358) {
+                        Audio_PlaySfx(NA_SE_SY_ERROR);
+                        self->unk_33C = 0x1636;
+                        self->unk_328 |= 1;
+                        Message_StartTextbox(play, self->unk_33C, &self->actor);
+                    } else {
+                        Audio_PlaySfx_MessageDecide();
+                        FUN_001d17fc(MessageMgr_Get()->window, 1);
+                        Rupees_ChangeBy(-self->unk_358);
+                        self->actionFunc = func_80BCB90C;
+                    }
+                    break;
+
+                case 1:
+                    Audio_PlaySfx_MessageCancel();
+                    if (self->unk_358 == 150) {
+                        self->unk_33C = 0x1633;
+                    } else {
+                        self->unk_328 |= 1;
+                        self->unk_33C = 0x1635;
+                    }
+                    Message_StartTextbox(play, self->unk_33C, &self->actor);
+                    break;
+
+                default:
+                    break;
+            }
+        }
+    } else if (talkState == TEXT_STATE_DONE) {
+        Actor_OfferTalkExchangeEquiCylinder(&self->actor, play, 400.0f, PLAYER_IA_MINUS1);
+        self->actionFunc = func_80BCB980;
+    }
+}
 }

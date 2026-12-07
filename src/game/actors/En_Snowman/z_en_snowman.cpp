@@ -7,7 +7,7 @@
  * FUN_004cfac0(skel, frame, 2/3), and its EnSnowman_SetupThrowSnowball (static: MM3D inlines it) throws at frames 17
  * and 14.5 (mm's 21 and 16). EnSnowman_Melt fades both skeletons' models (FUN_001e4d54, FUN_005e7cdc) as the timer
  * runs down, its smoke steps are for 30 frames a second (from 57, 1/18 and 2/3 of mm's scale step), and scale.z copies
- * scale.x. */
+ * scale.x. EnSnowman_SetupCombine gives the combine 600 frames (mm's 400, scaled to 30 frames a second). */
 #include "game/actors/En_Snowman/z_en_snowman.h"
 
 extern "C" {
@@ -121,5 +121,29 @@ void EnSnowman_Melt(EnSnowman* self, PlayState* play) {
     self->actor.scale.y = self->work.timer * (0.0002f * 2 / 3) * self->eenoScale;
     self->actor.scale.x = (self->eenoScale * (1.4f * 0.01f)) - (0.4f * self->actor.scale.y);
     self->actor.scale.z = self->actor.scale.x;
+}
+
+void EnSnowman_SetupCombine(EnSnowman* self, PlayState* play, Vec3f* combinePos) {
+    if (self->actor.colChkInfo.health == 0) {
+        self->combineState = 2;
+    } else {
+        self->actor.flags |= ACTOR_FLAG_UPDATE_CULLING_DISABLED;
+        Math_Vec3f_Copy(&self->combinePos, combinePos);
+        self->combineState = 1;
+
+        if (self->actionFunc != EnSnowman_Submerge) {
+            self->combineTimer = 600;
+            self->fwork.targetScaleDuringCombine = 0.01f;
+        }
+
+        if (self->actor.draw == EnSnowman_DrawSnowPile) {
+            self->actor.speed = 3.0f;
+            self->actionFunc = EnSnowman_Combine;
+        } else {
+            self->isHoldingSnowball = false;
+            self->actor.speed = 0.0f;
+            EnSnowman_SetupSubmerge(self, play);
+        }
+    }
 }
 }

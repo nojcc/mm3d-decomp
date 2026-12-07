@@ -39,6 +39,8 @@ typedef struct EnRailSkb {
     /* 0xFF6 */ s16 unk_3FE;
     /* 0xFF8 */ char unk_FF8[0x2];
     /* 0xFFA */ u8 unk_402;
+    /* 0xFFB */ char unk_FFB[0x5];
+    /* 0x1000 */ s32 unk_1000; // MM3D's own; func_80B71354 clears it
 } EnRailSkb;
 
 // mm's sAnimationInfo in z_en_rail_skb.c.
@@ -57,6 +59,8 @@ void func_80B7114C(EnRailSkb* self, PlayState* play);           // 0x3D4340
 void func_80B715AC(EnRailSkb* self, PlayState* play);           // 0x400A60
 void func_80B71EA8(EnRailSkb* self, PlayState* play);           // 0x3D4444
 void EnRailSkb_Draw(Actor* thisx, PlayState* play);             // 0x48126C
+void func_80B713A4(EnRailSkb* self, PlayState* play);           // 0x3D41D4
+void FUN_004a3690(EnRailSkb* self, PlayState* play);            // an action function mm does not have
 
 #ifdef __cplusplus
 }
