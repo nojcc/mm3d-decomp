@@ -13,6 +13,8 @@ struct EnDekubaba;
 
 typedef void (*EnDekubabaActionFunc)(struct EnDekubaba*, PlayState*);
 
+#define DEKUBABA_BIG 1
+
 #define DEKUBABA_HIT_STUN_NUT 2
 #define DEKUBABA_HIT_STUN_ELECTRIC 3
 
@@ -32,14 +34,20 @@ typedef struct EnDekubaba {
     /* 0x424 */ ColliderJntSph collider;
 } EnDekubaba;
 
-extern struct AnimationHeader* gDekuBabaPauseChompAnim; // 0x0067309C, a handle
+// En_Karebaba holds its own handle to the same animation (gDekuBabaFastChompAnim).
+extern struct AnimationHeader* gEnDekubabaFastChompAnim; // 0x00673098, a handle
+extern struct AnimationHeader* gDekuBabaPauseChompAnim;  // 0x0067309C, a handle
 
-void EnDekubaba_Retract(EnDekubaba* self, PlayState* play); // 0x33AFC8
-void EnDekubaba_SetupWait(EnDekubaba* self);                // 0x30BFA0
-void EnDekubaba_Hit(EnDekubaba* self, PlayState* play);     // 0x279940
-void EnDekubaba_SetupHit(EnDekubaba* self, s32 hitType);    // 0x37B5F0
-void EnDekubaba_Lunge(EnDekubaba* self, PlayState* play);   // 0x273D60
-void EnDekubaba_UpdateHeadPosition(EnDekubaba* self);       // 0x46ABB0
+void EnDekubaba_Retract(EnDekubaba* self, PlayState* play);      // 0x33AFC8
+void EnDekubaba_SetupWait(EnDekubaba* self);                     // 0x30BFA0
+void EnDekubaba_Hit(EnDekubaba* self, PlayState* play);          // 0x279940
+void EnDekubaba_SetupHit(EnDekubaba* self, s32 hitType);         // 0x37B5F0
+void EnDekubaba_Lunge(EnDekubaba* self, PlayState* play);        // 0x273D60
+void EnDekubaba_PullBack(EnDekubaba* self, PlayState* play);     // 0x27BA48
+void EnDekubaba_SetupPrepareLunge(EnDekubaba* self);             // 0x48FFEC
+void EnDekubaba_PrepareLunge(EnDekubaba* self, PlayState* play); // 0x3BB1F0
+void EnDekubaba_DecideLunge(EnDekubaba* self, PlayState* play);  // 0x27F5E0
+void EnDekubaba_UpdateHeadPosition(EnDekubaba* self);            // 0x46ABB0
 
 #ifdef __cplusplus
 }

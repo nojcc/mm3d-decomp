@@ -744,3 +744,16 @@ run,address,name,outcome,words_off,reason
 7,002b1564,EnInvadepohDemo_Ufo_FollowPath,match,,ufoRotZ at 0xEC8
 7,002786b8,EnBigpo_CheckHealth,match,,"inlined SetupWarpOut (timer 48, speed first) and SetupDeath"
 7,003bb1f0,EnDekubaba_PrepareLunge,match,,mm body; SetupLunge inlined
+7,0046abb0,EnDekubaba_UpdateHeadPosition,match,,mm body
+7,00273d60,EnDekubaba_Lunge,near_miss,18,handles and dust colors addressed from one data-section base
+7,0027f5e0,EnDekubaba_DecideLunge,near_miss,11,"timer-to-frames float regs; data-base handle load; MM3D scales angles 2/3, bounds 1.5x"
+7,0048ffec,EnDekubaba_SetupPrepareLunge,skipped,,game saves r4/lr and goes through skel base with no call; plain stores give 11 of 14 off
+7,00335e74,EnDekubaba_DeadStickDrop,match,,mm body
+7,004823c8,func_80B71954,match,,mm body; func_80B71A08 inlined
+7,00400a60,func_80B715AC,match,,shadow alpha step 13 to 242
+7,003d4444,func_80B71EA8,match,,shadow alpha step 13 to 242
+7,00430d5c,func_80B710E4,match,,colorFilterTimer at 0x11E; func_80B70FA0 inlined
+7,00364a58,func_80B714D8,match,,func_80B7151C inlined with MM3D's appear sound and animation
+7,004a36f8,func_80B71DF0,match,,mm body
+7,0045d368,FUN_0045d368,match,,"mm's func_80B70FA0 out of line; func_80B710E4 inlines it"
+7,004e3b8c,FUN_004e3b8c,match,,"paired with func_80B70FA0; it is func_80B71650 (unk_3FE, the two action functions swapped)"

@@ -150,6 +150,8 @@ s32 FUN_00240c08(SkelAnime* skelAnime, struct AnimationHeader* animation); // 0x
 void Animation_MorphToPlayOnce(SkelAnime* skelAnime, struct AnimationHeader** animation,
                                f32 morphFrames);                                   // 0x513CCC, by handle
 void Animation_PlayOnce(SkelAnime* skelAnime, struct AnimationHeader** animation); // 0x50AE30, by handle
+void Animation_PlayLoopSetSpeed(SkelAnime* skelAnime, struct AnimationHeader** animation,
+                                f32 playSpeed); // 0x516DD4, by handle
 // MM3D's animations are usually indices into the skeleton's animation list passed as the animation: 257 of
 // Animation_MorphToLoop's 297 callers pass a small constant.
 void Animation_MorphToLoop(SkelAnime* skelAnime, struct AnimationHeader* animation, f32 morphFrames); // 0x516A0C
@@ -258,22 +260,24 @@ s32 FUN_002130a4(struct PlayState* play, CollisionCheckContext* colChkCtx,
 s32 CollisionCheck_SetAT(struct PlayState* play, CollisionCheckContext* colChkCtx, Collider* collider); // 0x2201E8
 void CollisionCheck_SetOCvsOC(struct PlayState* play, Collider* leftCol, ColliderElement* leftElem, Vec3f* leftPos,
                               Collider* rightCol, ColliderElement* rightElem, Vec3f* rightPos,
-                              f32 overlapSize);                                                      // 0x4E91AC
-s32 BgCheck_SphVsFirstWall(CollisionContext* colCtx, Vec3f* center, f32 radius);                     // 0x4DE290
-void Actor_UpdatePos(struct Actor* actor);                                                           // 0x1FBCC8
-void Math_ApproachF(f32* pValue, f32 target, f32 scale, f32 maxStep);                                // 0x548B70
-void Inventory_ChangeAmmo(s16 item, s16 ammoChange);                                                 // 0x20E684
-void Rupees_ChangeBy(s16 rupeeChange);                                                               // 0x2C157C
-s32 Inventory_HasEmptyBottle(void);                                                                  // 0x3335F4
-s32 Math_ScaledStepToS(s16* pValue, s16 target, s16 step);                                           // 0x22E13C
-s32 Player_IsFacingActor(struct Actor* actor, s16 maxAngleDiff, struct PlayState* play);             // 0x5085D4
-bool Play_InCsMode(struct PlayState* play);                                                          // 0x1E0EF8
-s32 Player_SetCsActionWithHaltedActors(struct PlayState* play, struct Actor* csActor, u8 csAction);  // 0x20420C
-s32 Player_SetCsAction(struct PlayState* play, struct Actor* csActor, u8 csAction);                  // 0x46F51C
-f32 Actor_WorldDistXZToActor(struct Actor* actorA, struct Actor* actorB);                            // 0x236F4C
-s16 Actor_WorldYawTowardActor(struct Actor* actorA, struct Actor* actorB);                           // 0x231078
-f32 Actor_WorldDistXYZToActor(struct Actor* actorA, struct Actor* actorB);                           // 0x4E0BB0
-void* Actor_FindSharedMemoryEntry(struct PlayState* play, s16 id);                                   // 0x44C7E0
+                              f32 overlapSize);                                                     // 0x4E91AC
+s32 BgCheck_SphVsFirstWall(CollisionContext* colCtx, Vec3f* center, f32 radius);                    // 0x4DE290
+void Actor_UpdatePos(struct Actor* actor);                                                          // 0x1FBCC8
+void Math_ApproachF(f32* pValue, f32 target, f32 scale, f32 maxStep);                               // 0x548B70
+void Inventory_ChangeAmmo(s16 item, s16 ammoChange);                                                // 0x20E684
+void Rupees_ChangeBy(s16 rupeeChange);                                                              // 0x2C157C
+s32 Inventory_HasEmptyBottle(void);                                                                 // 0x3335F4
+s32 Math_ScaledStepToS(s16* pValue, s16 target, s16 step);                                          // 0x22E13C
+s32 Player_IsFacingActor(struct Actor* actor, s16 maxAngleDiff, struct PlayState* play);            // 0x5085D4
+bool Play_InCsMode(struct PlayState* play);                                                         // 0x1E0EF8
+s32 Player_SetCsActionWithHaltedActors(struct PlayState* play, struct Actor* csActor, u8 csAction); // 0x20420C
+s32 Player_SetCsAction(struct PlayState* play, struct Actor* csActor, u8 csAction);                 // 0x46F51C
+f32 Actor_WorldDistXZToActor(struct Actor* actorA, struct Actor* actorB);                           // 0x236F4C
+s16 Actor_WorldYawTowardActor(struct Actor* actorA, struct Actor* actorB);                          // 0x231078
+f32 Actor_WorldDistXYZToActor(struct Actor* actorA, struct Actor* actorB);                          // 0x4E0BB0
+void* Actor_FindSharedMemoryEntry(struct PlayState* play, s16 id);                                  // 0x44C7E0
+void func_800B0DE0(struct PlayState* play, Vec3f* pos, Vec3f* velocity, Vec3f* accel, Color_RGBA8* primColor,
+                   Color_RGBA8* envColor, s16 scale, s16 scaleStep);                                 // 0x49A218
 void func_800B8C20(struct Actor* actorA, struct Actor* actorB, struct PlayState* play);              // 0x3C3210
 void Actor_KillAllWithMissingObject(struct PlayState* play, struct ActorContext* actorCtx);          // 0x4E0AD4
 s32 Actor_OtherIsTargeted(struct PlayState* play, struct Actor* actor);                              // 0x3F09D0

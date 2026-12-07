@@ -1,4 +1,5 @@
-// Sound effect ids, as MM3D's calls pass them; the names are the N64 game's for the same call.
+// Sound effect ids, as MM3D's calls pass them; the names are the N64 game's for the same call. An enemy sound's id is
+// the N64 game's enemy-bank id + 0xFFCC68 (NA_SE_EN_STALKID_ATTACK: 0x3831 there, 0x1000499 here).
 #ifndef MM3D_Z3DSFX_H
 #define MM3D_Z3DSFX_H
 
@@ -21,6 +22,12 @@
 #define NA_SE_EV_COW_CRY 0x1000335
 #define NA_SE_EN_PIRATE_ATTACK 0x1000600
 #define NA_SE_EN_PO_DISAPPEAR 0x10004DC
+#define NA_SE_EN_DEKU_MOUTH 0x10004C4
+#define NA_SE_EN_DEKU_ATTACK 0x10004C5
+#define NA_SE_EN_MIZUBABA1_MOUTH 0x10004C8
+#define NA_SE_EN_MIZUBABA1_ATTACK 0x10004C9
+#define NA_SE_EN_STALKID_ATTACK 0x1000499
+#define NA_SE_EN_STALKID_APPEAR 0x10005EE
 #define NA_SE_EN_STALKID_DAMAGE 0x100049A
 #define NA_SE_EN_STALKID_DEAD 0x100049B
 #define NA_SE_EN_PO_ROLL 0x1000556
