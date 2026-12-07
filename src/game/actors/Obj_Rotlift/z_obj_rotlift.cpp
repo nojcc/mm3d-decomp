@@ -8,7 +8,8 @@
 extern "C" {
 
 #ifdef NON_MATCHING
-// 3 words off: the game loads shape.rot.y with ldrsh where this has ldrh.
+// 1 word off: the game loads shape.rot.y with ldrsh where this has ldrh. MM3D tests params < 0 first (mm tests
+// params >= 0), which sets the two speeds in the game's order.
 static void ObjRotlift_MoveDekuFlowers(ObjRotlift* self) {
     DynaPolyActor** dekuFlower = self->dekuFlowers;
     DynaPolyActor* curDekuFlower;
@@ -42,10 +43,10 @@ void ObjRotlift_Update(Actor* thisx, PlayState* play) {
         ObjRotlift_MoveDekuFlowers(self);
     }
 
-    if (self->dyna.actor.params >= 0) {
-        angVelocity = -133;
-    } else {
+    if (self->dyna.actor.params < 0) {
         angVelocity = 133;
+    } else {
+        angVelocity = -133;
     }
 
     angShift = angVelocity;
