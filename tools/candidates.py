@@ -42,9 +42,11 @@ PLACED_RATIO. Over every run's attempts before the checks were added, the two un
 pairings a skip later called mislabeled (another function, or another copy) and 7 of the 278
 that matched. The shape alone (immediates and offsets masked) says little about a short
 function; two agreeing calls say more than its constants, which MM3D changes (its frame counts). The list is
-ranked: blocked rows last, then found first, exact before the rest, then by expected bytes per
-attempt, the function's size times its size band's match rate (band_rates: every run's attempts in
-config/us/match_attempts.csv, each function by its last outcome), then by ratio. Nothing from the game goes in
+ranked: blocked rows last; above them, rows already tried (a near miss, then a skip, gate or block as the
+function's last logged outcome) below every untried row; then found first, exact before the rest, then by expected
+bytes per attempt, the function's size times its size band's match rate (band_rates: every run's attempts in
+config/us/match_attempts.csv, each function by its last outcome, recomputed at every rank), then by ratio. The
+`attempt` column gives the last logged outcome (run, outcome, words off). Nothing from the game goes in
 the CSV: addresses, sizes, names and scores only.
 
 Reads: tools_cache/mm (a zeldaret/mm checkout, git clone https://github.com/zeldaret/mm),
@@ -303,6 +305,18 @@ def band_rates(sizes):
     return out
 
 
+TRIED_ORDER = {"near_miss": 1, "skipped": 2, "gate": 2, "blocked": 2}
+
+
+def last_attempts():
+    """{address: (run, outcome, words off)}: each function's last row in config/us/match_attempts.csv."""
+    out = {}
+    with open(os.path.join(ROOT, "config", "us", "match_attempts.csv")) as f:
+        for r in csv.DictReader(f):
+            out[int(r["address"], 16)] = (r["run"], r["outcome"], r["words_off"])
+    return out
+
+
 def matched_names():
     with open(os.path.join(ROOT, "progress", "report.json")) as f:
         rep = json.load(f)
@@ -459,7 +473,12 @@ def cmd_rank(args):
             )
         elif g["name"] or a in files:
             rows.append((a in blocked, True, True, b, 0, a, g, label, "", "", "", 0, "", False))
-    rows.sort(key=lambda r: r[:6])
+    tried = last_attempts()
+
+    def level(a):
+        return TRIED_ORDER.get(tried[a][1], 0) if a in tried else 0
+
+    rows.sort(key=lambda r: (r[0], level(r[5])) + r[1:6])
     with open(CSV_OUT, "w") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(
@@ -476,6 +495,7 @@ def cmd_rank(args):
                 "counterpart_size",
                 "evidence",
                 "blocked",
+                "attempt",
             ]
         )
         for i, r in enumerate(rows, 1):
@@ -494,6 +514,7 @@ def cmd_rank(args):
                     size or "",
                     evid,
                     "compiler: " + " ".join(p for p in float_copies.PATTERNS if p in blocked[a]) if blk else "",
+                    " ".join(x for x in ("run " + tried[a][0],) + tried[a][1:] if x) if a in tried else "",
                 ]
             )
     top = collections.Counter(r[7] for r in rows[:50])
@@ -503,6 +524,11 @@ def cmd_rank(args):
             ", ".join("%s %d" % (label, top[label]) for label in BAND_ORDER if top[label]),
             sum(r[6]["size"] for r in rows[:50]),
         )
+    )
+    lv = collections.Counter(level(r[5]) for r in rows if not r[0] and r[-1])
+    print(
+        "candidates: found and not blocked: %d untried, %d near misses, %d skipped (gate, block) ranked below them"
+        % (lv[0], lv[1], lv[2])
     )
     nfound = sum(1 for r in rows if r[-1])
     nexact = sum(1 for r in rows if not r[2])

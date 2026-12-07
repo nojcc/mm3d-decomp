@@ -174,8 +174,10 @@ stubs for what the N64 build generates from the ROM) and every C++ file of zelda
 MM3D's compiler and flags, then pairs each unmatched `game` function with its closest compiled
 function and records the evidence: the instruction-shape score, an exact byte match (relocated
 words aside), named callees both call, shared literal-pool constants, the same name, or a location
-string naming the same file. Found pairings come first, exact ones first among them, then the
-256 B to 1 KB band. A pairing found with mm's headers but not exact usually needs MM3D's struct
+string naming the same file. Rows the compiler blocks come last, and above them the functions already
+tried (a logged near miss, then a skip) come after every untried row; the `attempt` column gives the last
+logged outcome. Found pairings come first, exact ones first among them, then by expected bytes per
+attempt (size times the size band's match rate in `config/us/match_attempts.csv`, recomputed at every rank). A pairing found with mm's headers but not exact usually needs MM3D's struct
 layout (the `Actor` fields differ) before it compiles to the game's bytes.
 
 ```bash
