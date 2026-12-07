@@ -1,0 +1,62 @@
+// Jim, the Bombers' leader. From zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
+// src/overlays/actors/ovl_En_Bomjima/z_en_bomjima.h; its fields at MM3D's offsets, 0x8DC past mm's from unk_288 on.
+#ifndef MM3D_Z_EN_BOMJIMA_H
+#define MM3D_Z_EN_BOMJIMA_H
+
+#include "global.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+struct EnBomjima;
+
+typedef void (*EnBomjimaActionFunc)(struct EnBomjima*, PlayState*);
+
+typedef enum EnBomjimaAnimation {
+    /* -1 */ ENBOMJIMA_ANIM_NONE = -1,
+    /*  5 */ ENBOMJIMA_ANIM_WALK = 5,
+    /*  6 */ ENBOMJIMA_ANIM_SURPRISE = 6,
+    /* 15 */ ENBOMJIMA_ANIM_JUMP = 15,
+    /* 18 */ ENBOMJIMA_ANIM_RUN = 18
+} EnBomjimaAnimation;
+
+typedef struct EnBomjima {
+    /* 0x000 */ Actor actor;
+    /* 0x1F8 */ SkelAnime skelAnime;
+    /* 0x280 */ char unk_280[0x6F0];
+    /* 0x970 */ EnBomjimaActionFunc actionFunc;
+    /* 0x974 */ char unk_974[0x1F0];
+    /* 0xB64 */ s16 unk_288; // mm's names, after their offsets there
+    /* 0xB66 */ s16 unk_28A;
+    /* 0xB68 */ char unk_B68[0x2];
+    /* 0xB6A */ s16 unk_28E;
+    /* 0xB6C */ s16 unk_290;
+    /* 0xB6E */ char unk_B6E[0x2];
+    /* 0xB70 */ s16 unk_294;
+    /* 0xB72 */ char unk_B72[0x4];
+    /* 0xB76 */ s16 unk_29A;
+    /* 0xB78 */ char unk_B78[0x22];
+    /* 0xB9A */ s16 unk_2BE;
+    /* 0xB9C */ s16 unk_2C0;
+    /* 0xB9E */ s16 unk_2C2;
+    /* 0xBA0 */ s16 cutsceneTimer;
+    /* 0xBA2 */ s16 unk_2C6;
+    /* 0xBA4 */ char unk_BA4[0x18];
+    /* 0xBBC */ s16 unk_2E0; // the blink's frame
+    /* 0xBBE */ s16 unk_2E2; // frames to the next blink
+    /* 0xBC0 */ char unk_BC0[0x8];
+    /* 0xBC8 */ s32 animIndex; // ENBOMJIMA_ANIM_*
+    /* 0xBCC */ char unk_BCC[0x6];
+    /* 0xBD2 */ u8 unk_BD2; // MM3D's: set, the update gives the actor a gravity of -3 when off the ground
+    /* 0xBD3 */ u8 unk_BD3; // MM3D's: set once the update has checked the ground
+    /* 0xBD4 */ ColliderCylinder collider;
+} EnBomjima;
+
+void EnBomjima_Update(Actor* thisx, PlayState* play); // 0x453844
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif

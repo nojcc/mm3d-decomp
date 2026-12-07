@@ -132,7 +132,9 @@ typedef struct CommonData {
     /* 0x0352C */ uint8_t swimInvert;       // the Swimming Controls option: 1 inverts up and down
     /* 0x0352D */ uint8_t freeCameraInvert; // the Free Camera option: CAMERA_INVERT_*
     /* 0x0352E */ uint8_t volume;           // the Adjust Volume option: VOLUME_*, applied by Audio_SetVolumeSetting
-    /* 0x0352F */ char unk_0352F[0x100ED];
+    /* 0x0352F */ char unk_0352F[0x16F];
+    /* 0x0369E */ uint16_t nextCutsceneIndex; // the N64 game's gSaveContext.nextCutsceneIndex (DmTag)
+    /* 0x036A0 */ char unk_036A0[0xFF7C];
     /* 0x1361C */ int32_t setup; // 1 on the title screen, 0 in play
     /* 0x13620 */ char unk_13620[0x4];
     /* 0x13624 */ int32_t respawnFlag; // n > 0: the next scene load starts from respawn[n - 1], then it is 0
@@ -145,6 +147,8 @@ typedef struct CommonData {
     /* 0x1374E */ uint16_t hudVisibilityTimer;
     /* 0x13750 */ char unk_13750[0xD];
     /* 0x1375D */ uint8_t cutsceneTrigger; // the N64 game's gSaveContext.cutsceneTrigger (Cutscene_IsPlaying)
+    /* 0x1375E */ char unk_1375E[0x5];
+    /* 0x13763 */ uint8_t nextTransitionType; // the N64 game's gSaveContext.nextTransitionType (DmTag)
 } CommonData;
 
 // Writes a built file to save<n>.bin as a job; SaveFile_UpdateWrite frees the job once done.

@@ -251,6 +251,8 @@ struct AnimationHeader;
 #define ACTOR_FLAG_CAN_PRESS_SWITCHES (1 << 26)
 // MM3D's actor ids, as far as the C compares them (func_800BC444); mm's names, MM3D's numbers.
 #define ACTOR_EN_BOM 0x9
+#define ACTOR_EN_AN 0x192 // mm's 0x202 (DmTag's search)
+#define ACTOR_EN_AH 0x1E2 // mm's 0x253
 #define ACTOR_EN_BOMBF 0x27
 #define ACTOR_EN_BOM_CHU 0x4F
 
@@ -293,6 +295,7 @@ typedef struct DynaPolyActor {
 #define ACTORCAT_BG 1
 #define ACTORCAT_PLAYER 2
 #define ACTORCAT_EXPLOSIVES 3
+#define ACTORCAT_NPC 4
 #define ACTORCAT_PROP 6
 
 // Actor.attentionRangeType: how far away the actor can be targeted or talked to; from zeldaret/mm (CC0-1.0),
