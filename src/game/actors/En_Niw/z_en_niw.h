@@ -11,6 +11,9 @@ extern "C" {
 
 struct EnNiw;
 
+#define ACTOR_EN_ATTACK_NIW 0x79 // mm's 0xAA
+#define ATTACK_NIW_REGULAR 0     // spawned by EnNiw
+
 typedef void (*EnNiwActionFunc)(struct EnNiw*, PlayState*);
 
 typedef enum NiwAnimationIndex {
@@ -28,14 +31,19 @@ typedef struct EnNiw {
     /* 0x1F8 */ char unk_1F8[0x484];
     /* 0x67C */ EnNiwActionFunc actionFunc;
     /* 0x680 */ char unk_680[0x6];
-    /* 0x686 */ s16 cuccoStormTimer; // delay between stages of summoning the storm
+    /* 0x686 */ union {
+        s16 attackNiwSpawnTimer; // delay between re-attempting to spawn more attack_niw
+        s16 cuccoStormTimer;     // delay between stages of summoning the storm
+    };
     /* 0x688 */ char unk_688[0x36];
     /* 0x6BE */ s16 niwState;
-    /* 0x6C0 */ char unk_6C0[0xC];
+    /* 0x6C0 */ s16 attackNiwCount;
+    /* 0x6C2 */ char unk_6C2[0xA];
     /* 0x6CC */ s16 nextAnimIndex;
 } EnNiw;
 
-void EnNiw_Upset(EnNiw* self, PlayState* play); // 0x4ADAC8
+void EnNiw_Upset(EnNiw* self, PlayState* play);          // 0x4ADAC8
+void EnNiw_SpawnAttackNiw(EnNiw* self, PlayState* play); // 0x3334B0
 
 #ifdef __cplusplus
 }

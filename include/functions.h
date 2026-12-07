@@ -159,7 +159,8 @@ void SubS_SetOfferMode(u16* flags, u16 offerMode, u16 mask);                   /
 #define HAHEN_OBJECT_DEFAULT -1
 // MM3D's last argument is -1 where mm passes a NULL display list.
 // Where mm calls Animation_PlayLoop: MM3D passes the animation's index in the skeleton's list.
-void FUN_00512ba4(SkelAnime* skelAnime, s32 animIndex); // 0x512BA4
+void Actor_ChangeAnimationByInfo(SkelAnime* skelAnime, struct AnimationInfo* animationInfo, s32 animIndex); // 0x388C04
+void FUN_00512ba4(SkelAnime* skelAnime, s32 animIndex);                                                     // 0x512BA4
 void Actor_SetColorFilter(struct Actor* actor, u32 colorFlag, u16 colorIntensityMax, u16 bufFlag,
                           u16 duration);                                    // 0x51E384
 void Enemy_StartFinishingBlow(struct PlayState* play, struct Actor* actor); // 0x389A88
@@ -250,6 +251,7 @@ void Rupees_ChangeBy(s16 rupeeChange);                                          
 s32 Inventory_HasEmptyBottle(void);                                                                  // 0x3335F4
 s32 Math_ScaledStepToS(s16* pValue, s16 target, s16 step);                                           // 0x22E13C
 s32 Player_IsFacingActor(struct Actor* actor, s16 maxAngleDiff, struct PlayState* play);             // 0x5085D4
+bool Play_InCsMode(struct PlayState* play);                                                          // 0x1E0EF8
 s32 Player_SetCsActionWithHaltedActors(struct PlayState* play, struct Actor* csActor, u8 csAction);  // 0x20420C
 s32 Player_SetCsAction(struct PlayState* play, struct Actor* csActor, u8 csAction);                  // 0x46F51C
 f32 Actor_WorldDistXZToActor(struct Actor* actorA, struct Actor* actorB);                            // 0x236F4C

@@ -720,3 +720,7 @@ run,address,name,outcome,words_off,reason
 7,00334d88,EnBigpo_SpinningDown,match,,UpdateSpin inlined
 7,0037c988,func_809AD084,match,,EnEncount3: D_809AD810 in PlayState at 0xCE04; the range test is an early return (ordered bgt)
 7,00384714,func_80BA3230,match,,ObjNozoki: SetupAction inlined; curSpawn at 0xC858
+7,00363724,EnNeoReeba_Sink,match,,unchanged from mm
+7,003334b0,EnNiw_SpawnAttackNiw,near_miss,6,FP registers only (yView and zView swap); MM3D's products put the view delta first; timer 15
+7,00430c6c,func_80B7123C,match,,EnRailSkb: two setups inlined; MM3D's red filter; ChangeAnimationByInfo named
+7,00559104,func_80ADF520,near_miss,15,EnTakaraya: MM3D loads &timerCurTimes[MINIGAME_2] whole from the pool; this reaches it from gCommonData plus a register offset

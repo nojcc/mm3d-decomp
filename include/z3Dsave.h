@@ -117,6 +117,15 @@ typedef struct RespawnData {
 #define VOLUME_NORMAL 1
 #define VOLUME_HIGHER 2
 
+// The timers the HUD shows (Interface_StartTimer); from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64save.h,
+// as far as it is used.
+#define TIMER_ID_MINIGAME_2 4
+#define TIMER_ID_MAX 7
+
+#define TIMER_STATE_OFF 0
+#define TIMER_STATE_STOP 5
+#define TIMER_STATE_6 6
+
 typedef struct CommonData {
     /* 0x00000 */ char unk_00000[0x8]; // start and scene
     /* 0x00008 */ SaveData save;
@@ -133,7 +142,11 @@ typedef struct CommonData {
     /* 0x0352C */ uint8_t swimInvert;       // the Swimming Controls option: 1 inverts up and down
     /* 0x0352D */ uint8_t freeCameraInvert; // the Free Camera option: CAMERA_INVERT_*
     /* 0x0352E */ uint8_t volume;           // the Adjust Volume option: VOLUME_*, applied by Audio_SetVolumeSetting
-    /* 0x0352F */ char unk_0352F[0x16F];
+    /* 0x0352F */ char unk_0352F[0x11];
+    /* 0x03540 */ uint8_t timerStates[TIMER_ID_MAX]; // TIMER_STATE_*, by TIMER_ID_*; mm's are u16
+    /* 0x03547 */ char unk_03547[0x9];
+    /* 0x03550 */ int64_t timerCurTimes[TIMER_ID_MAX]; // by TIMER_ID_*
+    /* 0x03588 */ char unk_03588[0x116];
     /* 0x0369E */ uint16_t nextCutsceneIndex; // the N64 game's gSaveContext.nextCutsceneIndex (DmTag)
     /* 0x036A0 */ char unk_036A0[0xFF7C];
     /* 0x1361C */ int32_t setup; // 1 on the title screen, 0 in play
@@ -164,10 +177,6 @@ typedef struct SaveWriter {
 
 #define SAVE_WRITER_IDLE 0
 #define SAVE_WRITER_WRITING 2
-
-// The timers the HUD shows (Interface_StartTimer); from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64save.h,
-// as far as it is used.
-#define TIMER_ID_MINIGAME_2 4
 
 // The state of the Gorman horse race, as weekEventReg 92 holds it; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
 // include/z64save.h.
