@@ -330,6 +330,7 @@ typedef struct DynaPolyActor {
 #define ACTORCAT_PLAYER 2
 #define ACTORCAT_EXPLOSIVES 3
 #define ACTORCAT_NPC 4
+#define ACTORCAT_ENEMY 5
 #define ACTORCAT_PROP 6
 #define ACTORCAT_ITEMACTION 7
 #define ACTORCAT_MISC 8

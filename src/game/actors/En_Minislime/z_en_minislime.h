@@ -38,7 +38,8 @@ typedef struct EnMinislime {
     /* 0x1F8 */ EnMinislimeActionFunc actionFunc;
     /* 0x1FC */ u8 frozenAlpha;
     /* 0x1FD */ u8 id; // 0-14, each of the 15 minislimes gets a unique number
-    /* 0x1FE */ char unk_1FE[0x16];
+    /* 0x1FE */ s16 throwTimer;
+    /* 0x200 */ char unk_200[0x14];
     /* 0x214 */ ColliderCylinder collider;
 } EnMinislime;
 

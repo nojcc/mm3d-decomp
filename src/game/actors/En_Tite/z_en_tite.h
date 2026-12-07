@@ -25,6 +25,8 @@ typedef struct EnTite {
 void func_80893A9C(EnTite* self, PlayState* play); // 0x4726FC
 void func_80893ED4(EnTite* self);                  // 0x30B750
 void func_808945EC(EnTite* self);                  // 0x44410C
+void func_80894024(EnTite* self, PlayState* play); // 0x337C20
+void func_8089408C(EnTite* self, PlayState* play); // 0x2FDDF0
 
 #ifdef __cplusplus
 }

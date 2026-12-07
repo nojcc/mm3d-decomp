@@ -31,7 +31,9 @@ typedef enum TextState {
 } TextState;
 
 typedef struct MessageContext {
-    /* 0x000 */ char unk_000[0x346];
+    /* 0x000 */ char unk_000[0x33F];
+    /* 0x33F */ u8 stateTimer; // mm's msgCtx.stateTimer (EnTrt_TryToGiveRedPotion)
+    /* 0x340 */ char unk_340[0x6];
     /* 0x346 */ u16 ocarinaMode;    // OCARINA_MODE_*
     /* 0x348 */ u16 ocarinaAction;  // OcarinaSongActionId
     /* 0x34A */ u16 lastPlayedSong; // OCARINA_SONG_*
@@ -142,6 +144,9 @@ extern "C" {
 #endif
 
 MessageMgr* MessageMgr_Get(void); // 0x1C4FC8
+// Sets the window's mode (mm's msgCtx.msgMode); MSGMODE_TEXT_CLOSING (0x43) closes it instead. 5 callers.
+void FUN_001ccdc4(MessageWindow* window, struct MessageContext* msgCtx, s32 msgMode); // 0x1CCDC4
+#define MSGMODE_TEXT_CLOSING 0x43
 
 // mm's play->msgCtx.currentTextId: the window's message id, read as the u16 mm keeps. The game's own
 // getter: 245 of the 268 word loads of window->textId after MessageMgr_Get, in 115 functions, narrow it

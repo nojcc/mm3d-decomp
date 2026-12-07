@@ -43,4 +43,35 @@ void EnTrt_NodOff(EnTrt* self) {
         self->blinkTimer = 6;
     }
 }
+#ifdef NON_MATCHING
+// 3 words off: MM3D computes &play->msgCtx into r0 for Message_GetState and copies it to r7, where this computes it
+// in r7 (with &play->msgCtx in place of the local, r7 and r8 swap and it is 5 off). MM3D closes the text through the
+// message window (FUN_001ccdc4) where mm sets msgCtx.msgMode, and its text id is 0x972 where mm's is 0x83C.
+void EnTrt_TryToGiveRedPotion(EnTrt* self, PlayState* play) {
+    MessageContext* msgCtx = &play->msgCtx;
+
+    if ((Message_GetState(msgCtx) == TEXT_STATE_EVENT) && Message_ShouldAdvance(play)) {
+        if (self->textId == 0x972) {
+            if (Inventory_HasEmptyBottle()) {
+                if (self->cutsceneState == ENTRT_CUTSCENESTATE_PLAYING) {
+                    CutsceneManager_Stop(self->csId);
+                    self->cutsceneState = ENTRT_CUTSCENESTATE_STOPPED;
+                }
+                FUN_001ccdc4(MessageMgr_Get()->window, msgCtx, MSGMODE_TEXT_CLOSING);
+                play->msgCtx.stateTimer = 4;
+                self->actionFunc = EnTrt_GiveRedPotionForKoume;
+            } else {
+                self->prevTextId = self->textId;
+                self->textId = 0x88E;
+                SET_WEEKEVENTREG(WEEKEVENTREG_FAILED_RECEIVED_RED_POTION_FOR_KOUME_SHOP);
+                Message_StartTextbox(play, self->textId, &self->actor);
+                self->actionFunc = EnTrt_EndConversation;
+            }
+        } else {
+            self->textId = 0x972;
+            Message_StartTextbox(play, self->textId, &self->actor);
+        }
+    }
+}
+#endif
 }
