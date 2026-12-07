@@ -199,6 +199,7 @@ typedef enum ColliderShape {
 } ColliderShape;
 
 // From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64collision_check.h.
+#define COL_MATERIAL_HIT0 0
 #define COL_MATERIAL_NONE 10
 #define COL_MATERIAL_HARD 12
 

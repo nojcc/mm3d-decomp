@@ -124,6 +124,49 @@ s32 Camera_ChangeSetting(Camera* camera, s16 setting) {
     return settingChangeSuccessful;
 }
 
+#ifdef NON_MATCHING
+// Camera_ChangeActorCsCamIndex: 1 word off. MM3D loads sGlobalCamDataSettingsPtr 8 bytes from this file's data base
+// (0x667848), which an extern can't reproduce.
+extern s16* sGlobalCamDataSettingsPtr; // 0x00667850
+
+static s16 Camera_GetBgCamOrActorCsCamSetting(Camera* camera, u32 camDataId) {
+    if (camDataId & CAM_DATA_IS_BG) {
+        return BgCheck_GetBgCamSettingImpl(&camera->play->colCtx, camDataId & ~CAM_DATA_IS_BG, BGCHECK_SCENE);
+    } else {
+        return Play_GetActorCsCamSetting(camera->play, camDataId);
+    }
+}
+
+s32 Camera_ChangeActorCsCamIndex(Camera* camera, s32 bgCamIndex) {
+    s16 setting;
+
+    if ((bgCamIndex == -1) || (bgCamIndex == camera->bgCamIndex)) {
+        camera->behaviorFlags |= CAM_BEHAVIOR_BGCAM_2;
+        return -1;
+    }
+
+    if (bgCamIndex < 0) {
+        setting = sGlobalCamDataSettingsPtr[bgCamIndex];
+    } else if (!(camera->behaviorFlags & CAM_BEHAVIOR_BGCAM_2)) {
+        setting = Camera_GetBgCamOrActorCsCamSetting(camera, bgCamIndex);
+    } else {
+        return -1;
+    }
+
+    camera->behaviorFlags |= CAM_BEHAVIOR_BGCAM_2;
+
+    // Sets camera setting based on bg/scene data
+    if ((Camera_ChangeSettingFlags(camera, setting, CAM_CHANGE_SETTING_2 | CAM_CHANGE_SETTING_0) >= 0) ||
+        (sCameraSettings[camera->setting].flags & 0x80000000)) {
+        camera->bgCamIndex = bgCamIndex;
+        camera->behaviorFlags |= CAM_BEHAVIOR_BGCAM_1;
+        Camera_ResetActionFuncState(camera, camera->mode);
+    }
+
+    return bgCamIndex | 0x80000000;
+}
+#endif
+
 s32 Camera_AddQuake(Camera* camera, s32 arg1, s32 y, s32 countdown) {
     s16 quakeIndex = Quake_Request(camera, QUAKE_TYPE_3);
 

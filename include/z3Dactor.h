@@ -230,6 +230,16 @@ struct AnimationHeader;
 
 // Actor.flags bits, the N64 game's names.
 // Actor.bgCheckFlags bits, the N64 game's names.
+// Actor damage-effect draw types; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64actor.h, as far as used.
+// Actor_SetColorFilter's colorFlag and bufFlag; MM3D's color flags are mm's shifted 8 bits up.
+#define COLORFILTER_COLORFLAG_GRAY 0x800000
+#define COLORFILTER_COLORFLAG_RED 0x400000
+#define COLORFILTER_BUFFLAG_OPA 0x0000
+
+#define ACTOR_DRAW_DMGEFF_FIRE 0
+#define ACTOR_DRAW_DMGEFF_FROZEN_NO_SFX 10
+#define ACTOR_DRAW_DMGEFF_FROZEN_SFX 11
+
 #define BGCHECKFLAG_GROUND (1 << 0)       // standing on the ground
 #define BGCHECKFLAG_GROUND_TOUCH (1 << 1) // landed this frame
 #define BGCHECKFLAG_WALL (1 << 3)         // touching a wall
@@ -245,7 +255,9 @@ struct AnimationHeader;
 #define ACTOR_FLAG_HOSTILE (1 << 2)
 #define ACTOR_FLAG_FRIENDLY (1 << 3)
 #define ACTOR_FLAG_UPDATE_CULLING_DISABLED (1 << 4) // updates even when off screen
-#define ACTOR_FLAG_TALK (1 << 8)                    // talking
+#define ACTOR_FLAG_HOOKSHOT_PULLS_PLAYER (1 << 10)
+#define ACTOR_FLAG_HOOKSHOT_ATTACHED (1 << 13)
+#define ACTOR_FLAG_TALK (1 << 8) // talking
 #define ACTOR_FLAG_TALK_OFFER_AUTO_ACCEPTED (1 << 16)
 #define ACTOR_FLAG_CAN_PRESS_HEAVY_SWITCHES (1 << 17)
 #define ACTOR_FLAG_TALK_WITH_C_UP (1 << 18) // Tatl's C-up hint
@@ -259,6 +271,8 @@ struct AnimationHeader;
 #define ACTOR_EN_BOM_CHU 0x4F
 #define ACTOR_EN_ITEM00 0xE
 #define ACTOR_EN_ELF 0x10
+#define ACTOR_EN_SW 0x40       // mm's 0x50
+#define ACTOR_EN_MKK 0xFF      // mm's 0x164
 #define ACTOR_EN_ELFORG 0x145  // mm's 0x1B0
 #define ACTOR_OBJ_KINOKO 0x1CA // mm's 0x23B
 

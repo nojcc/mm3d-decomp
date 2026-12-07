@@ -28,9 +28,9 @@ typedef struct Camera {
     /* 0x156 */ int16_t setting; // an index of sCameraSettings
     /* 0x158 */ int16_t mode;    // an index of the setting's cameraModes
     /* 0x15A */ char unk_15A[0x2];
-    /* 0x15C */ int16_t bgCamIndex; // the scene's camera data in use, or -1
-    /* 0x15E */ char unk_15E[0x2];
-    /* 0x160 */ int16_t stateFlags; // CAM_STATE_*
+    /* 0x15C */ int16_t bgCamIndex;    // the scene's camera data in use, or -1
+    /* 0x15E */ int16_t behaviorFlags; // CAM_BEHAVIOR_*
+    /* 0x160 */ int16_t stateFlags;    // CAM_STATE_*
     /* 0x162 */ char unk_162[0xC];
     /* 0x16E */ int16_t roll; // Play_SetCameraRoll's
     /* 0x170 */ char unk_170[0x2];
@@ -55,7 +55,7 @@ typedef struct {
 
 typedef struct {
     /* 0x00 */ uint32_t validModes; // bit n: mode n is allowed (Camera_CheckValidMode)
-    /* 0x04 */ char unk_04[0x4];
+    /* 0x04 */ uint32_t flags;
     /* 0x08 */ CameraMode* cameraModes;
 } CameraSetting; // size = 0xC
 
@@ -66,6 +66,15 @@ typedef struct {
 #define CAM_STATE_4 (1 << 4)
 #define CAM_STATE_DISABLE_MODE_CHANGE (1 << 5)
 #define CAM_STATE_10 (1 << 10) // the bg surface does not change the setting
+
+// Camera.behaviorFlags bits and Camera_ChangeSettingFlags' flags, the N64 game's names.
+#define CAM_BEHAVIOR_BGCAM_1 (1 << 2)
+#define CAM_BEHAVIOR_BGCAM_2 (1 << 6)
+#define CAM_CHANGE_SETTING_0 (1 << 0)
+#define CAM_CHANGE_SETTING_2 (1 << 2)
+
+// A camera data index with this bit is the scene's bg camera data, else an actor cutscene camera's.
+#define CAM_DATA_IS_BG 0x1000
 
 extern CameraSetting sCameraSettings[]; // 0x00667894
 
