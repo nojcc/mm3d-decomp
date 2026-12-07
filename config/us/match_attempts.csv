@@ -912,3 +912,14 @@ run,address,name,outcome,words_off,reason
 7,002a8458,EnFirefly_Rebound,near_miss,16,"play speed stored through &skelAnime (1 word short); fly-away 225 (mm 150), MM3D adds a morph"
 7,004728b8,EnRz_ActorShadowFunc,near_miss,2,"shadowPos base in r1 vs r0, as EnYb"
 7,00529d3c,SubS_UpdateFidgetTables,near_miss,6,rounding constant in s1 vs s0
+7,00488a28,ObjRotlift_Update,near_miss,3,rot.y loaded ldrh vs ldrsh
+7,003bc968,EnKnight_DetachHead,skipped,,"head instance stored at play+0xD87C, unnamed OnFrame variant and ApproachZeroF"
+7,0044aa5c,EnSnowman_SpawnCircularDustEffect,match,,
+7,002be210,Camera_BgCheckInfo,skipped,,24 words off: the normal comes back through a hidden return slot in the argument area and the hit position is copied word by word
+7,002d93b8,DmNb_Init,skipped,,MM3D inlines the object bank lookup and a different skeleton init; DmNb_ChangeAnim reshaped
+7,003f4880,func_80BEF9F0,match,,
+7,0056baf8,func_80B2CAA4,near_miss,16,"one word short: zero kept in r1 and copied to r0, as func_80B2D2C0"
+7,0037ed24,EnPametfrog_JumpOnSnapper,near_miss,8,angle and Snapper pointer registers swapped
+7,00251ab0,EnMinideath_SwarmLeader,near_miss,5,target.y copied via s0 where game uses r0
+7,0055b190,EnPp_Jump,skipped,,a nop after the end-frame check (FUN_0022dc60) that C does not produce
+7,00383008,func_80BD7ED8,near_miss,13,play and target yaw in r5/r6 swapped

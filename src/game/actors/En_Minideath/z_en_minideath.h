@@ -43,10 +43,12 @@ typedef struct EnMinideath {
     /* 0x280 */ ColliderJntSph collider;
 } EnMinideath;
 
-void EnMinideath_Scatter(EnMinideath* self, PlayState* play); // 0x27C1CC
-void EnMinideath_Return(EnMinideath* self, PlayState* play);  // 0x27EC24
-void EnMinideath_Intro2(EnMinideath* self, PlayState* play);  // 0x3BD3EC
-void EnMinideath_Intro3(EnMinideath* self, PlayState* play);  // 0x2FBF08
+void EnMinideath_Scatter(EnMinideath* self, PlayState* play);       // 0x27C1CC
+void EnMinideath_SwarmFollower(EnMinideath* self, PlayState* play); // 0x27449C
+void EnMinideath_CrowdParent(EnMinideath* self, PlayState* play);   // 0x53C498
+void EnMinideath_Return(EnMinideath* self, PlayState* play);        // 0x27EC24
+void EnMinideath_Intro2(EnMinideath* self, PlayState* play);        // 0x3BD3EC
+void EnMinideath_Intro3(EnMinideath* self, PlayState* play);        // 0x2FBF08
 
 #ifdef __cplusplus
 }

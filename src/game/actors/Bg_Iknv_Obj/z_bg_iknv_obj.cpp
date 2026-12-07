@@ -7,7 +7,8 @@
 extern "C" {
 
 #ifdef NON_MATCHING
-// 3 words off: the game loads func_80BD7F4C into r2 and the week event base into r0 before it stores the action, where
+// func_80BD7ED8 13 words off: play and the target yaw are in r5 and r6 the other way round. func_80BD7FDC 3 words off:
+// the game loads func_80BD7F4C into r2 and the week event base into r0 before it stores the action, where
 // this loads the action into r0 and the base after the store.
 static s32 func_80BD7E0C(BgIknvObj* self, s16 targetRotation, PlayState* play) {
     self->dyna.actor.shape.yOffset = 0.0f;
@@ -23,6 +24,14 @@ static s32 func_80BD7E0C(BgIknvObj* self, s16 targetRotation, PlayState* play) {
     }
     Actor_PlaySfx(&self->dyna.actor, NA_SE_EV_STONEDOOR_STOP);
     return true;
+}
+
+void func_80BD7ED8(BgIknvObj* self, PlayState* play) {
+    if (func_80BD7E0C(self, self->dyna.actor.home.rot.y, play)) {
+        self->actionFunc = BgIknvObj_UpdateSakonDoor;
+        CLEAR_WEEKEVENTREG(WEEKEVENTREG_51_10);
+    }
+    FUN_002130a4(play, &play->colChkCtx, &self->collider.base);
 }
 
 void func_80BD7FDC(BgIknvObj* self, PlayState* play) {
