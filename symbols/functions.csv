@@ -183,6 +183,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 001f1068,DynaPoly_IsBgIdBgActor,,,
 001f1090,LightContext_RemoveLight,,,
 001f2c0c,Player_GetHeight,,,
+001f2cf4,Actor_SpawnFloorDustRing,,,
 001f3b4c,func_001F3D5C,,,
 001f3b68,CutsceneManager_GetCurrentCsId,,,
 001f4000,BgCheck_PosInStaticBoundingBox,,,
@@ -260,6 +261,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0021fd54,EffectSsBubble_Spawn,,,
 002201e8,CollisionCheck_SetAT,,,
 002202dc,Message_BombersNotebookQueueEvent,,,
+0022053c,Actor_Spawn,,,
 00220574,SurfaceType_GetData,,,
 0022166c,EffectSs_Spawn,,,
 0022189c,SurfaceType_GetFloorType,,,
@@ -299,6 +301,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 002364b4,func_800B7128,,,
 002364f4,Math_Vec3f_Pitch,,,
 002367bc,FUN_002367bc,,SurfaceType_IsIgnoredByEntities,byte match with this counterpart; ambiguous: 2 game functions share its code shape
+00236f4c,Actor_WorldDistXZToActor,,,
 00236f58,Math_Vec3f_DistXZ,,,
 00237868,CollisionCheck_SpawnShieldParticles,,,
 00237e98,Math_ApproachS,,,
@@ -308,6 +311,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0023b670,Math3D_LineSegMakePerpLineSeg,,,
 0023b7e0,func_800BFDEC,,,
 0023c450,EffectSsBlast_SpawnWhiteShockwave,,,
+0023c5a0,func_800A6780,,,
 0023c7e8,Flags_GetCollectible,,,
 0023e748,func_800A640C,,,
 00241d68,EnGirlA_CanBuyPotionBlue,,,
@@ -335,8 +339,11 @@ vaddr,name,mangled,candidate,candidate_evidence
 00260c28,FUN_00260c28,,EnBigokuta_ValidatePictograph,"byte match with this counterpart; ambiguous: 2 zeldaret functions and 2 game functions share its code shape, and its only evidence was a call to Snap_ValidatePictograph, named but not placed, so not itself a checked claim"
 00260f6c,Quake_CallbackType5,,,
 0026142c,Actor_FindNearby,,,
+00266950,EnJg_GoronShrineTalk,,,
+002669ec,EnJg_GoronShrineIdle,,,
 0026978c,Math3D_CosOut,,,
 0026b228,Math_Atan2F_XY,,,
+0026b888,func_8096FAAC,,,
 0026bc1c,EnNwc_ChangeState,,,
 0026e0c4,OLib_Vec3fDistXZ,,,
 0026ee08,func_8097E384,,,
@@ -433,6 +440,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 002d8f58,Collider_SetCylinderType1,,,
 002d8ff4,Collider_SetCylinder,,,
 002e41c8,EnMaruta_InPositionWhole,,,
+002e4434,func_80A6F9DC,,,
 002e9df0,BgUmajump_StopCutscene,,,
 002ea114,EnFz_Damaged,,,
 002ea84c,Math3D_Dist2D,,,
@@ -449,6 +457,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 002fbc38,func_809AC970,,,
 00300bdc,EnMinislime_SetupGrowAndShrink,,,
 003020c4,__aeabi_idivmod,,,
+00305f44,EnBaguo_Idle,,,
 00309d74,EnDemoheishi_SetupIdle,,,
 0030b324,func_808AFF9C,,,
 0030b750,func_80893ED4,,,
@@ -573,6 +582,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0038df50,EffectSsEnFire_SpawnVec3f,,,
 0038e978,ElfMsg2_Init,,,
 0039907c,func_80AD0288,,,
+003a0010,func_80A6F2C8,,,
 003a1618,EnNnh_WaitForDialogue,,,
 003a93b0,EnTest5_Init,,,
 003b053c,Environment_GetTimeSpeed,,,
@@ -608,6 +618,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 003c3238,Actor_IsSmallChest,,,
 003c3268,Actor_PlaySfx_Flagged,,,
 003c336c,ActorShadow_DrawHorse,,,
+003c3384,Actor_OfferTalkNearColChkInfoCylinder,,,
 003c3c4c,Actor_SetFocus,,,
 003c3c8c,Actor_IsTargeted,,,
 003c93d0,EffectSsExtra_Spawn,,,
@@ -645,6 +656,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 003fc66c,FUN_003fc66c,,EnHitTag_Destroy,"byte match with this counterpart; ambiguous: 151 zeldaret functions and 5 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 003fe31c,EnMFire1_Init,,,
 003fe360,FUN_003fe360,,EnMFire1_Destroy,"byte match with this counterpart; ambiguous: 151 zeldaret functions and 5 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
+003fe370,EnMaYto_PostMilkRunWaitDialogueEnd,,,
 00403c98,EnTanron6_Init,,,
 004065dc,EnMaYto_TryFindRomani,,,
 004098e0,ObjHgdoor_StopCs,,,
@@ -800,6 +812,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 004b1598,func_800B4AEC,,,
 004b1700,Actor_PlaySfx_FlaggedTimer,,,
 004b5ea4,EffectSsIceSmoke_Spawn,,,
+004bd4c8,Play_SetCameraAtEye,,,
 004bf0d0,ObjMakekinsuta_Init,,,
 004c0b7c,Schedule_Nop,,,
 004c0b84,Schedule_CheckTimeRangeL,,,
@@ -821,6 +834,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 004c6fe4,FUN_004c6fe4,,ActorShadow_DrawWhiteCircle,"byte match with this counterpart; ambiguous: 1 zeldaret functions and 2 game functions share its code shape, and its only evidence was a call to ActorShadow_Draw, named but not placed, so not itself a checked claim"
 004c8694,CollisionCheck_HitEffects,,,
 004cb20c,EnKujiya_SetupWait,,,
+004cb70c,EnMaYto_AfterMilkRunDialogueHandler,,,
 004cb860,EnMaYto_KeepLookingForRomani,,,
 004cbde8,EnMaYto_HasSpokenToPlayer,,,
 004cbe60,EnMaYts_SetupStartDialogue,,,
@@ -836,6 +850,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 004d1810,Item_CanDropBigFairy,,,
 004d3234,MsgEvent_CheckWeekEventReg,,,
 004d3390,SubS_ActorPathing_SetNextPoint,,,
+004d41e0,func_80C11338,,,
 004d42d4,FUN_004d42d4,,Flags_UnsetTreasure,"byte match with this counterpart; ambiguous: 2 zeldaret functions and 1 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 004d642c,CollisionCheck_SetInfo,,,
 004d6454,CollisionCheck_SetInfo2,,,
@@ -874,6 +889,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 004e91ac,CollisionCheck_SetOCvsOC,,,
 004e9810,FUN_004e9810,,DynaPoly_EnableCollision,"byte match with this counterpart; ambiguous: 3 zeldaret functions and 1 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 004e983c,FUN_004e983c,,DynaPoly_DisableFloorCollision,"byte match with this counterpart; ambiguous: 3 zeldaret functions and 3 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
+004ea754,EnMaYto_AfterMilkRunInit,,,
 004ec7cc,DynaPolyActor_IsPlayerAbove,,,
 004ec7dc,FUN_004ec7dc,,DynaPolyActor_IsPlayerOnTop,"byte match with this counterpart; ambiguous: 5 zeldaret functions and 5 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 004ec940,func_8099FD7C,,,

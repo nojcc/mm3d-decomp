@@ -32,6 +32,7 @@ typedef struct EnBaguo {
 } EnBaguo;
 
 void EnBaguo_EmergeFromUnderground(EnBaguo* self, PlayState* play); // 0x56C7B0
+void EnBaguo_Idle(EnBaguo* self, PlayState* play);                  // 0x305F44
 void EnBaguo_DrawBody(Actor* thisx, PlayState* play);               // 0x3F5698
 
 #ifdef __cplusplus

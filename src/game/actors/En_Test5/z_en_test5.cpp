@@ -30,4 +30,32 @@ void EnTest5_Init(EnTest5* self, PlayState* play2) {
 
     EnTest5_SetupAction(self, EnTest5_HandleBottleAction);
 }
+
+#ifdef NON_MATCHING
+// 13 words off: MM3D holds 0.0f in s0 and the coordinates in s1 for the bounds tests, and loads xzDistToPlayer and
+// playerHeightRel separately where this loads them with one VLDM.
+void EnTest5_HandleBottleAction(EnTest5* self, PlayState* play) {
+    Player* player;
+    Vec3f playerPosRelativeToWater;
+
+    if (Actor_HasParent(&self->actor, play)) {
+        self->actor.parent = NULL;
+        return;
+    }
+
+    player = GET_PLAYER(play);
+
+    if ((player->interactRangeActor == NULL) || (player->getItemId != GI_MAX)) {
+        Math_Vec3f_DistXYZAndStoreDiff(&self->minPos, &player->actor.world.pos, &playerPosRelativeToWater);
+
+        // Make sure that the player is within the bounds of the water and deep enough to grab some
+        if ((playerPosRelativeToWater.x >= 0.0f) && (playerPosRelativeToWater.x <= self->xLength) &&
+            (playerPosRelativeToWater.z >= 0.0f) && (playerPosRelativeToWater.z <= self->zLength) &&
+            (fabsf(playerPosRelativeToWater.y) < 100.0f) && (player->actor.depthInWater > 12.0f)) {
+            Actor_OfferGetItem(&self->actor, play, GI_MAX, self->actor.xzDistToPlayer,
+                               fabsf(self->actor.playerHeightRel));
+        }
+    }
+}
+#endif
 }
