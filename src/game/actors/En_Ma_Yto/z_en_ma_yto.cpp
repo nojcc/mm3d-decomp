@@ -36,4 +36,46 @@ s32 EnMaYto_HasSpokenToPlayer(void) {
     }
     return false;
 }
+
+static void EnMaYto_SetFaceExpression(EnMaYto* self, s16 overrideEyeTexIndex, s16 mouthIndex) {
+    self->overrideEyeTexIndex = overrideEyeTexIndex;
+    self->mouthTexIndex = mouthIndex;
+}
+
+static void EnMaYto_SetupPostMilkRunWaitDialogueEnd(EnMaYto* self) {
+    self->actionFunc = EnMaYto_PostMilkRunWaitDialogueEnd;
+}
+
+static void EnMaYto_SetupAfterMilkRunDialogueHandler(EnMaYto* self) {
+    self->actionFunc = EnMaYto_AfterMilkRunDialogueHandler;
+}
+
+// MM3D queues a notebook event of its own, 0x112 with the text 0x33C0, before the failed run's textbox.
+void EnMaYto_AfterMilkRunInit(EnMaYto* self, PlayState* play) {
+    self->actor.flags |= ACTOR_FLAG_TALK_OFFER_AUTO_ACCEPTED;
+
+    if (Actor_TalkOfferAccepted(&self->actor, &play->state)) {
+        self->actor.flags &= ~ACTOR_FLAG_TALK_OFFER_AUTO_ACCEPTED;
+
+        if (CHECK_WEEKEVENTREG(WEEKEVENTREG_ESCORTED_CREMIA)) {
+            Message_StartTextbox(play, 0x33C1, &self->actor);
+            self->textId = 0x33C1;
+        } else {
+            // Failed milk minigame
+            EnMaYto_SetFaceExpression(self, 5, 2);
+            Message_BombersNotebookQueueEvent(play, 0x112, 0x33C0);
+            Message_StartTextbox(play, 0x33C0, &self->actor);
+            self->textId = 0x33C0;
+            SET_WEEKEVENTREG(WEEKEVENTREG_14_01);
+            self->unk310 = 4;
+            EnMaYto_SetupPostMilkRunWaitDialogueEnd(self);
+            Message_BombersNotebookQueueEvent(play, BOMBERS_NOTEBOOK_EVENT_MET_CREMIA, -1);
+            return;
+        }
+
+        EnMaYto_SetupAfterMilkRunDialogueHandler(self);
+    } else {
+        Actor_OfferTalk(&self->actor, play, 200.0f);
+    }
+}
 }

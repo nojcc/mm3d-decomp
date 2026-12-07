@@ -8,6 +8,7 @@
 #define NA_SE_EV_FLAME_IGNITION 0x1000278
 #define NA_SE_EV_BOMBERS_WALK 0x1000382
 #define NA_SE_EV_BOMBERS_LAND 0x1000383
+#define NA_SE_EV_BUTTERFRY_TO_FAIRY 0x100033D
 // EnElfgrp's fairy group, played every frame; the N64 game's 0x2988 with SFX_FLAG off.
 #define NA_SE_SY_SPIRAL_DASH 0x10007C5
 #define NA_SE_EV_KID_HORSE_NEIGH 0x100029A

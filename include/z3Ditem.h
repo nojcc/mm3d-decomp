@@ -120,9 +120,11 @@ typedef void (*EnItem00ActionFunc)(struct EnItem00*, struct PlayState*);
 typedef struct EnItem00 {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ EnItem00ActionFunc actionFunc;
-    /* 0x1FC */ char unk_1FC[0x68];
-    /* 0x264 */ s8 unk1A4; // the N64 game's name, after its offset there
-} EnItem00;                // size = 0x268 (at least)
+    /* 0x1FC */ char unk_1FC[0xA];
+    /* 0x206 */ s16 unk152; // the N64 game's names, after their offsets there
+    /* 0x208 */ char unk_208[0x5C];
+    /* 0x264 */ s8 unk1A4;
+} EnItem00; // size = 0x268 (at least)
 
 // What an actor gives (Actor_OfferGetItem); from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64item.h, as far
 // as it is used.
@@ -131,5 +133,6 @@ typedef struct EnItem00 {
 #define GI_RUPEE_BLUE 0x02
 #define GI_MAGIC_BEANS 0x35
 #define GI_MILK 0x92
+#define GI_MAX 0xBB // MM3D's count
 
 #endif

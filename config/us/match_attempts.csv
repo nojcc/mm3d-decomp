@@ -688,3 +688,11 @@ run,address,name,outcome,words_off,reason
 7,0053b530,EnCrow_FlyIdle,blocked,,core-copy: parent world.pos.x/z to home.pos through r1 (parent base)
 7,0054f770,EnDragon_Dead,skipped,,"MM3D keeps the dead-python count in PlayState, drops the rot.z step and the gameplayFrames test; BREG unmapped"
 7,0033afc8,EnDekubaba_Retract,near_miss,133,&stemSectionAngle[0] kept in r3 across the branches; timer read as 2/3 rounded
+7,00238174,Item_DropCollectible,near_miss,107,register allocation: play spilled where MM3D spills param20000
+7,0056c7b0,EnBaguo_EmergeFromUnderground,match,,MM3D timing: 0x1518 turn and timer 60 scaled to 0xE10 and 90
+7,002669ec,EnJg_GoronShrineIdle,match,,EnJg_GetStartingConversationTextId inlined
+7,004ea754,EnMaYto_AfterMilkRunInit,match,,setups and SetFaceExpression inlined; MM3D notebook event 0x112 with text 0x33C0
+7,003a0010,func_80A6F2C8,match,,func_80A6F22C and func_80A6F9C8 inlined
+7,0026b888,func_8096FAAC,match,,subcam approach; Play_SetCameraAtEye named
+7,0058b47c,EnTest5_HandleBottleAction,near_miss,13,VFP register choice in the bounds tests; xzDist and playerHeightRel loaded by one VLDM
+7,004d41e0,func_80C11338,match,,item-list loop unrolled by armcc; table placed as data

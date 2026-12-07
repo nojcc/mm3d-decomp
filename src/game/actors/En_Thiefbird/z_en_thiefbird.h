@@ -12,7 +12,11 @@ extern "C" {
 typedef struct EnThiefbird {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
+    /* 0x280 */ char unk_280[0x864];
+    /* 0xAE4 */ struct EnItem00* unk_3EC; // mm's name, after its offset there
 } EnThiefbird;
+
+void func_80C11338(EnThiefbird* self, PlayState* play); // 0x4D41E0
 
 #ifdef __cplusplus
 }

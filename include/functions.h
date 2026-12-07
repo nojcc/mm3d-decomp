@@ -230,6 +230,7 @@ s32 Math_ScaledStepToS(s16* pValue, s16 target, s16 step);                      
 s32 Player_IsFacingActor(struct Actor* actor, s16 maxAngleDiff, struct PlayState* play);             // 0x5085D4
 s32 Player_SetCsActionWithHaltedActors(struct PlayState* play, struct Actor* csActor, u8 csAction);  // 0x20420C
 s32 Player_SetCsAction(struct PlayState* play, struct Actor* csActor, u8 csAction);                  // 0x46F51C
+f32 Actor_WorldDistXZToActor(struct Actor* actorA, struct Actor* actorB);                            // 0x236F4C
 f32 Actor_WorldDistXYZToActor(struct Actor* actorA, struct Actor* actorB);                           // 0x4E0BB0
 void* Actor_FindSharedMemoryEntry(struct PlayState* play, s16 id);                                   // 0x44C7E0
 void func_800B8C20(struct Actor* actorA, struct Actor* actorB, struct PlayState* play);              // 0x3C3210
@@ -303,6 +304,14 @@ s8 SubS_GetObjectSlot(s16 objectId, struct PlayState* play);          // 0x2BFEE
 void DynaPolyActor_SetActorOnTop(struct DynaPolyActor* dynaActor);    // 0x1F066C
 void DynaPolyActor_SetSwitchPressed(struct DynaPolyActor* dynaActor); // 0x1F067C
 // mm's, with one more argument at the end (MM3D passes 1 from ObjMure2's spawn).
+// mm's Actor_Spawn, with a last argument MM3D adds (1 from Item_DropCollectible).
+s32 Play_SetCameraAtEye(struct PlayState* play, s16 camId, Vec3f* at, Vec3f* eye);       // 0x4BD4C8
+s32 Play_SetCameraFov(struct PlayState* play, s16 camId, f32 fov);                       // 0x4CDAD8
+void Actor_OfferTalkNearColChkInfoCylinder(struct Actor* actor, struct PlayState* play); // 0x3C3384
+void Actor_SpawnFloorDustRing(struct PlayState* play, struct Actor* actor, Vec3f* posXZ, f32 radius, s32 countMinusOne,
+                              f32 randAccelWeight, s16 scale, s16 scaleStep, u8 useLighting); // 0x1F2CF4
+struct Actor* Actor_Spawn(struct ActorContext* actorCtx, struct PlayState* play, s16 actorId, f32 posX, f32 posY,
+                          f32 posZ, s16 rotX, s16 rotY, s16 rotZ, s32 params, s32 arg10); // 0x22053C
 struct Actor* Actor_SpawnAsChildAndCutscene(struct ActorContext* actorCtx, struct PlayState* play, s16 index, f32 x,
                                             f32 y, f32 z, s16 rotX, s16 rotY, s16 rotZ, s32 params, u32 csId,
                                             u32 halfDaysBits, struct Actor* parent, s32 arg13); // 0x1F49B8

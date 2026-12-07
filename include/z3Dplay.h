@@ -98,7 +98,9 @@ typedef struct PlayState {
     /* 0xC260 */ int8_t roomNum; // the room in play
     /* 0xC261 */ char unk_C261[0x1FF];
     /* 0xC460 */ int16_t playerCsIds[PLAYER_CS_ID_MAX]; // CutsceneEntry indices, by PlayerCsId
-    /* 0xC474 */ char unk_C474[0x74];
+    /* 0xC474 */ char unk_C474[0x48];
+    /* 0xC4BC */ u32 gameplayFrames; // EnBaguo_EmergeFromUnderground's % 8
+    /* 0xC4C0 */ char unk_C4C0[0x28];
     /* 0xC4E8 */ u16* setupExitList;         // the scene setup's exits, entrances indexed by an actor's exit number
     /* 0xC4EC */ struct Path* setupPathList; // the scene setup's paths (SubS_GetAdditionalPath)
     /* 0xC4F0 */ char unk_C4F0[0x10];

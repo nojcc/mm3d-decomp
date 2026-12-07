@@ -20,6 +20,24 @@ void EnBaguo_UndergroundIdle(EnBaguo* self, PlayState* play) {
     self->actor.shape.rot.y = self->actor.world.rot.y;
 }
 
+// MM3D's turn of 0xE10 a frame and timer of 90 are mm's 0x1518 and 60 scaled for 30 frames a second.
+void EnBaguo_EmergeFromUnderground(EnBaguo* self, PlayState* play) {
+    self->actor.world.rot.y += 0xE10;
+    self->actor.shape.rot.y = self->actor.world.rot.y;
+    if ((play->gameplayFrames % 8) == 0) {
+        Actor_SpawnFloorDustRing(play, &self->actor, &self->actor.world.pos, self->actor.shape.shadowScale - 20.0f, 10,
+                                 8.0f, 500, 10, true);
+    }
+    Math_ApproachF(&self->actor.shape.shadowScale, 50.0f, 0.3f, 5.0f);
+    Math_ApproachF(&self->actor.shape.yOffset, 2700.0f, 100.0f, 500.0f);
+    if (self->actor.shape.yOffset > 2650.0f) {
+        self->action = NEJIRON_ACTION_ACTIVE;
+        self->actor.shape.yOffset = 2700.0f;
+        self->timer = 90;
+        self->actionFunc = EnBaguo_Idle;
+    }
+}
+
 // MM3D's frame count: past 38 where mm has 26 and up.
 void EnBaguo_PostDetonation(EnBaguo* self, PlayState* play) {
     if (self->timer == 0) {

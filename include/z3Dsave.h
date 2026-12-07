@@ -42,10 +42,10 @@ typedef struct SaveData {
     /* 0x0022 */ char unk_0022[0x1];
     /* 0x0023 */ uint8_t eventInf[8]; // the N64 game's gSaveContext.eventInf, "event_inf" (MsgEvent_SetEventInf)
     /* 0x002B */ char unk_002B[0x107];
-    /* 0x0132 */ uint16_t healthCapacity; // 0x10 a heart
-    /* 0x0134 */ uint16_t health;
-    /* 0x0136 */ char unk_0136[0x1];
-    /* 0x0137 */ uint8_t magic; // 0x30 fills the single meter
+    /* 0x0132 */ int16_t healthCapacity; // 0x10 a heart
+    /* 0x0134 */ int16_t health;
+    /* 0x0136 */ uint8_t magicLevel; // mm's playerData.magicLevel (Item_DropCollectible)
+    /* 0x0137 */ uint8_t magic;      // 0x30 fills the single meter
     /* 0x0138 */ int16_t rupees;
     /* 0x013A */ char unk_013A[0x4];
     /* 0x013E */ uint8_t magicAcquired;       // the meter is drawn
@@ -90,6 +90,7 @@ typedef struct SaveData {
 // Song of Time is the seventh. The Goron Lullaby's intro has its own bit.
 #define QUEST_SONG_FIRST 6
 #define QUEST_SONG_COUNT 12
+#define QUEST_SONG_LULLABY 7
 #define QUEST_SONG_LULLABY_INTRO 24
 #define QUEST_BOMBERS_NOTEBOOK 18
 #define WEEK_EVENT_REGION_MAPS 0x23 // weekEventReg byte: bit n owns region n's map, the Map screen's loupe (docs/ui.md)
@@ -196,6 +197,9 @@ typedef enum WeekEventRegHorseRaceState {
 #define WEEKEVENTREG_13_04 PACK_WEEKEVENTREG_FLAG(13, 0x04)
 #define WEEKEVENTREG_13_08 PACK_WEEKEVENTREG_FLAG(13, 0x08)
 #define WEEKEVENTREG_13_10 PACK_WEEKEVENTREG_FLAG(13, 0x10)
+#define WEEKEVENTREG_14_01 PACK_WEEKEVENTREG_FLAG(14, 0x01)
+#define WEEKEVENTREG_24_10 PACK_WEEKEVENTREG_FLAG(24, 0x10)
+#define WEEKEVENTREG_24_20 PACK_WEEKEVENTREG_FLAG(24, 0x20)
 #define WEEKEVENTREG_28_40 PACK_WEEKEVENTREG_FLAG(28, 0x40)
 #define WEEKEVENTREG_28_80 PACK_WEEKEVENTREG_FLAG(28, 0x80)
 #define WEEKEVENTREG_38_08 PACK_WEEKEVENTREG_FLAG(38, 0x08)
@@ -210,6 +214,7 @@ typedef enum WeekEventRegHorseRaceState {
 #define WEEKEVENTREG_PLAYED_WIND_FISH_AS_DEKU PACK_WEEKEVENTREG_FLAG(56, 0x20)
 #define WEEKEVENTREG_PLAYED_WIND_FISH_AS_ZORA PACK_WEEKEVENTREG_FLAG(56, 0x40)
 #define WEEKEVENTREG_PLAYED_WIND_FISH_AS_GORON PACK_WEEKEVENTREG_FLAG(56, 0x80)
+#define WEEKEVENTREG_77_80 PACK_WEEKEVENTREG_FLAG(77, 0x80)
 #define WEEKEVENTREG_81_01 PACK_WEEKEVENTREG_FLAG(81, 0x01)
 #define GET_PLAYER_FORM (gCommonData.save.playerForm)
 #define CUR_FORM ((gCommonData.save.playerForm == PLAYER_FORM_HUMAN) ? 0 : gCommonData.save.playerForm)

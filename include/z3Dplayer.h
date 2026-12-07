@@ -89,7 +89,9 @@ typedef struct Player {
     /* 0x1FF */ uint8_t transformation; // PLAYER_FORM_*
     /* 0x200 */ char unk_200[0x6E4];
     /* 0x8E4 */ Actor* heldActor;
-    /* 0x8E8 */ char unk_8E8[0x38];
+    /* 0x8E8 */ char unk_8E8[0x34];
+    /* 0x91C */ s16 getItemId; // GI_*; GI_MAX while a bottle is held out (EnTest5_HandleBottleAction)
+    /* 0x91E */ char unk_91E[0x2];
     /* 0x920 */ Actor* interactRangeActor;
     /* 0x924 */ char unk_924[0x8];
     /* 0x92C */ u8 csAction; // PLAYER_CSACTION_*
