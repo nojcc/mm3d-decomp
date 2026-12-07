@@ -91,6 +91,7 @@ typedef struct SaveData {
 #define QUEST_SONG_FIRST 6
 #define QUEST_SONG_COUNT 12
 #define QUEST_SONG_LULLABY 7
+#define QUEST_SONG_SOARING 15
 #define QUEST_SONG_LULLABY_INTRO 24
 #define QUEST_BOMBERS_NOTEBOOK 18
 #define WEEK_EVENT_REGION_MAPS 0x23 // weekEventReg byte: bit n owns region n's map, the Map screen's loupe (docs/ui.md)

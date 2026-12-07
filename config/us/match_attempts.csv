@@ -803,3 +803,15 @@ run,address,name,outcome,words_off,reason
 7,00429ca0,EnKakasi_Update,near_miss,12,thisx and play take r6 and r5 the other way round
 7,002c3364,func_80C127F4,match,0,
 7,0055566c,EnKarebaba_Dying,near_miss,42,register allocation in the dust loop and the float zero; one word short
+7,004710d8,func_80A1DE84,near_miss,17,"r5, r6 and r7 allocated in another order (direction, target, 0.01f)"
+7,00314ee4,func_809385A8,match,0,
+7,0033aee4,BgCraceMovebg_ClosingDoor_Close,match,0,
+7,005676d0,func_80A97C4C,skipped,,"MM3D animation-change call with other indices and transition fields (play 0xC52E..0xC535, save 0xFA763) not yet mapped"
+7,003a182c,EnOssan_Init,near_miss,17,thisx and this in separate registers; two words short
+7,0028a824,func_80BACD2C,near_miss,23,compiler core-copy: unk_B24 copied into world.pos float by float through core registers
+7,00586c00,func_80B81A80,match,0,
+7,002ea27c,func_80B10240,skipped,,"wrong unit header: its fields (actionFunc 0x694, unk_268 0x6F0, unk_280 0x708) agree with func_80B10A48, not with the matched func_80B109DC's EnGb2 (actionFunc 0x47C), which looks mis-paired"
+7,004ecebc,EnToto_HandleTalk_SetupMayorsResidence,match,0,
+7,002d8340,EnBaba_Idle,match,0,
+7,002ae67c,EnHonotrap_EyeOpen,match,0,
+7,00287630,EnTimeTag_SoaringEngraving_Wait,match,0,

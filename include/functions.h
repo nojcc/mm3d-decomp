@@ -91,6 +91,10 @@ f32 Math_Vec3f_DistXYZ(Vec3f* a, Vec3f* b);
 f32 Math_Vec3f_DistXYZAndStoreDiff(Vec3f* a, Vec3f* b, Vec3f* dest);
 f32 FUN_0044a750(Vec3f* a, Vec3f* b);
 s16 Rand_S16Offset(s16 base, s16 range);
+// MM3D's Rand_S16Offset on N64 frame counts: base and range scaled by 1.5 (20 to 30 frames a second) and rounded.
+s16 FUN_001f7488(s16 base, s16 range); // 0x1F7488
+// The same for per-frame steps: base and range scaled by 2/3 and rounded away from zero.
+s16 FUN_00376320(s16 base, s16 range); // 0x376320
 void FUN_00371554(u8* ptr, InitChainEntry* ichain);
 void FUN_00371568(u8* ptr, InitChainEntry* ichain);
 void FUN_003b6144(u8* ptr, InitChainEntry* ichain);
@@ -141,6 +145,7 @@ s32 Cutscene_IsCueInChannel(struct PlayState* play, u16 cueType);               
 s32 Cutscene_GetCueChannel(struct PlayState* play, u16 cueType);                              // 0x2B4EA8
 void Actor_PlaySfx(struct Actor* actor, u32 sfxId); // 0x226000: MM3D's sound ids are wider than the N64 game's u16
 void Actor_PlaySfx_Flagged(struct Actor* actor, u32 sfxId); // 0x3C3268
+void func_80169FDC(struct PlayState* play);                 // 0x227CB4, the void-out respawn
 // Where mm calls Animation_Change with an animation that MM3D holds by handle: it reads the animation through the
 // handle and changes to it with ANIMTAPER_NONE.
 void FUN_0048e844(SkelAnime* skelAnime, struct AnimationHeader** animation, f32 playSpeed, f32 startFrame, f32 endFrame,
@@ -374,7 +379,8 @@ void FUN_004e9810(struct PlayState* play, struct DynaCollisionContext* dyna,
                   s32 bgId);                                                  // 0x4E9810, mm's DynaPoly_EnableCollision
 void DynaPolyActor_Init(struct DynaPolyActor* dynaActor, s32 transformFlags); // 0x547B50
 void DynaPolyActor_LoadMesh(struct PlayState* play, struct DynaPolyActor* dynaActor,
-                            struct CollisionHeader* meshHeader);      // 0x2466E4
+                            struct CollisionHeader* meshHeader); // 0x2466E4
+#define OBJECT_SLOT_NONE -1
 s32 Object_GetSlot(struct ObjectContext* objectCtx, s16 objectId);    // 0x1F55CC: MM3D returns a word
 s32 Object_IsLoaded(struct ObjectContext* objectCtx, s32 slot);       // 0x1DF798
 s8 SubS_IsObjectLoaded(s8 objectSlot, struct PlayState* play);        // 0x3DD978

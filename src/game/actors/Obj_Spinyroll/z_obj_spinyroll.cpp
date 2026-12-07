@@ -51,4 +51,35 @@ void FUN_003eb880(ObjSpinyroll* self) {
     self->unk_4DC = D_80A1F20C[self->unk_4A8];
     self->dyna.actor.speed = 0.0f;
 }
+#ifdef NON_MATCHING
+// 17 words off: r5, r6 and r7 hold the direction, the target point and 0.01f in another order.
+static void func_80A1DD18(ObjSpinyroll* self) {
+    f32 temp_f0;
+    Vec3f* sp20 = &self->unk_4AC[self->unk_4A8 ^ 1];
+
+    Math_Vec3f_Diff(sp20, &self->dyna.actor.world.pos, &self->unk_4C4);
+
+    temp_f0 = Math3D_Vec3fMagnitude(&self->unk_4C4);
+    if (temp_f0 < 0.01f) {
+        Math_Vec3f_Diff(sp20, &self->unk_4AC[self->unk_4A8], &self->unk_4C4);
+
+        temp_f0 = Math3D_Vec3fMagnitude(&self->unk_4C4);
+        if (temp_f0 < 0.01f) {
+            Math_Vec3f_Copy(&self->unk_4C4, &gZeroVec3f);
+            return;
+        }
+    }
+    Math_Vec3f_Scale(&self->unk_4C4, 1.0f / temp_f0);
+}
+
+static void func_80A1DE10(ObjSpinyroll* self) {
+    self->dyna.actor.world.rot.y = Math_Vec3f_Yaw(&self->dyna.actor.world.pos, &self->unk_4AC[self->unk_4A8 ^ 1]);
+}
+
+void func_80A1DE84(ObjSpinyroll* self) {
+    self->unk_4A8 ^= 1;
+    func_80A1DE10(self);
+    func_80A1DD18(self);
+}
+#endif
 }

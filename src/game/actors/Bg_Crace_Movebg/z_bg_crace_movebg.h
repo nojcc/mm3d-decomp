@@ -20,9 +20,15 @@ typedef struct BgCraceMovebg {
     /* 0x20C */ BgCraceMovebgActionFunc actionFunc;
     /* 0x210 */ f32 doorHeight;
     /* 0x214 */ f32 targetDoorHeight;
+    /* 0x218 */ char unk_218[0x8];
+    /* 0x220 */ s32 stateFlags;
 } BgCraceMovebg;
 
-void BgCraceMovebg_OpeningDoor_Open(BgCraceMovebg* self, PlayState* play); // 0x2523C8
+#define BG_CRACE_MOVEBG_FLAG_PLAYER_IS_BEYOND_DOOR (1 << 1)
+
+void BgCraceMovebg_OpeningDoor_Open(BgCraceMovebg* self, PlayState* play);                      // 0x2523C8
+void BgCraceMovebg_ClosingDoor_CheckIfPlayerIsBeyondDoor(BgCraceMovebg* self, PlayState* play); // 0x4DED60
+void BgCraceMovebg_ClosingDoor_DoNothing(BgCraceMovebg* self, PlayState* play);                 // 0x24F668
 
 #ifdef __cplusplus
 }

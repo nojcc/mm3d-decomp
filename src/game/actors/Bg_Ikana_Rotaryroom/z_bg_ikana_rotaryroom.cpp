@@ -49,4 +49,36 @@ void func_80B819F0(BgIkanaRotaryroom* self, PlayState* play) {
         CutsceneManager_Queue(self->dyna.actor.csId, 1);
     }
 }
+static void func_80B81B84(BgIkanaRotaryroom* self) {
+    self->unk_584 = 0x3001;
+    self->unk_200 = func_80B81BA0;
+}
+
+void func_80B81A80(BgIkanaRotaryroom* self, PlayState* play) {
+    s32 pad;
+    s32 i;
+    BgIkanaRotaryroomStruct1* ptr;
+
+    Actor_PlaySfx_Flagged(&self->dyna.actor, NA_SE_EV_EARTHQUAKE);
+    self->unk_584--;
+
+    if (self->unk_584 <= 0) {
+        func_80B80894(self, play);
+
+        for (i = 0; i < ARRAY_COUNT(self->unk_2D0); i++) {
+            ptr = &self->unk_2D0[i];
+            if (ptr->unk_00 != NULL) {
+                ((EnTorch2*)ptr->unk_00)->state = 3;
+            }
+        }
+
+        func_80B81B84(self);
+    } else if (self->unk_584 == 23) {
+        s16 quakeIndex = Quake_Request(GET_ACTIVE_CAM(play), QUAKE_TYPE_3);
+
+        Quake_SetSpeed(quakeIndex, 31536);
+        Quake_SetPerturbations(quakeIndex, 6, 0, 100, 0);
+        Quake_SetDuration(quakeIndex, 22);
+    }
+}
 }

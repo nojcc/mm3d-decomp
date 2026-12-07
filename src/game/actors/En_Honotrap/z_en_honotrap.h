@@ -13,7 +13,9 @@ struct EnHonotrap;
 
 typedef void (*EnHonotrapActionFunc)(struct EnHonotrap*, PlayState*);
 
+#define HONOTRAP_EYE_OPEN 0
 #define HONOTRAP_EYE_SHUT 3
+#define HONOTRAP_TYPE_FLAME_MOVE 1
 
 typedef struct EnHonotrap {
     /* 0x000 */ Actor actor;
@@ -24,10 +26,11 @@ typedef struct EnHonotrap {
     /* 0x2D8 */ s16 unk2D8; // mm's unk224
 } EnHonotrap;
 
-void EnHonotrap_SetupEyeIdle2(EnHonotrap* self);             // 0x3ECCF4
-void EnHonotrap_EyeIdle2(EnHonotrap* self, PlayState* play); // 0x2D2884
-void EnHonotrap_EyeIdle(EnHonotrap* self, PlayState* play);  // 0x2AE750
-void EnHonotrap_EyeOpen(EnHonotrap* self, PlayState* play);  // 0x2AE67C
+void EnHonotrap_SetupEyeIdle2(EnHonotrap* self);              // 0x3ECCF4
+void EnHonotrap_EyeIdle2(EnHonotrap* self, PlayState* play);  // 0x2D2884
+void EnHonotrap_EyeIdle(EnHonotrap* self, PlayState* play);   // 0x2AE750
+void EnHonotrap_EyeOpen(EnHonotrap* self, PlayState* play);   // 0x2AE67C
+void EnHonotrap_EyeAttack(EnHonotrap* self, PlayState* play); // 0x2AE648
 
 #ifdef __cplusplus
 }

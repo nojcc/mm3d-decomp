@@ -148,4 +148,28 @@ void func_80BAAB78(EnSuttari* self, PlayState* play) {
     Message_StartTextbox(play, self->textId, &self->actor);
 }
 #endif
+#ifdef NON_MATCHING
+// 23 words off: the game copies unk_B24 into world.pos a float at a time through core registers (ldr/str),
+// which this compiler does not do (CONTRIBUTING, the core-copy gap).
+void func_80BACD2C(EnSuttari* self, PlayState* play) {
+    Player* player = GET_PLAYER(play);
+
+    self->unk3F2 = self->headRot.y;
+    if ((player->transformation == PLAYER_FORM_HUMAN) || (player->transformation == PLAYER_FORM_DEKU)) {
+        self->actionFunc = func_80BACA14;
+    }
+    if ((self->actor.playerHeightRel < 60.0f) && (self->actor.xzDistToPlayer < 500.0f)) {
+        self->actionFunc = func_80BACBB0;
+        Math_ApproachF(&self->actor.speed, 5.0f * 2 / 3, 0.2f, 0.1f);
+    } else {
+        Math_SmoothStepToS(&self->actor.world.rot.y, self->actor.yawTowardsPlayer, 4, 0x3E8, 1);
+        self->actor.shape.rot.y = self->actor.world.rot.y;
+    }
+    self->unk_B30 = true;
+    if (!(self->actor.bgCheckFlags & BGCHECKFLAG_GROUND)) {
+        self->actor.world.pos = self->unk_B24;
+        self->actionFunc = func_80BACE4C;
+    }
+}
+#endif
 }

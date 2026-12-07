@@ -21,13 +21,22 @@ typedef struct EnSuttari {
     /* 0x96C */ u16 flags1;
     /* 0x96E */ u16 flags2;
     /* 0x970 */ u16 textId;
-    /* 0x972 */ char unk_972[0x1AC];
+    /* 0x972 */ char unk_972[0x32];
+    /* 0x9A4 */ Vec3s headRot;
+    /* 0x9AA */ char unk_9AA[0x110];
+    /* 0xABA */ s16 unk3F2; // mm's name, after its offset there
+    /* 0xABC */ char unk_ABC[0x62];
     /* 0xB1E */ s16 csIdList[2];
     /* 0xB22 */ s16 csIdIndex;
+    /* 0xB24 */ Vec3f unk_B24; // MM3D's: where func_80BACD2C puts the Bomb Shop thief back off a ledge
+    /* 0xB30 */ u8 unk_B30;    // MM3D's: set where mm moves the actor with gravity
 } EnSuttari;
 
 void func_80BAAB78(EnSuttari* self, PlayState* play); // 0x4198F8
 void func_80BADD0C(EnSuttari* self, PlayState* play); // 0x3EE34C
+void func_80BACA14(EnSuttari* self, PlayState* play); // 0x2B1718
+void func_80BACBB0(EnSuttari* self, PlayState* play); // 0x317478
+void func_80BACE4C(EnSuttari* self, PlayState* play); // 0x2B16B8
 
 #ifdef __cplusplus
 }

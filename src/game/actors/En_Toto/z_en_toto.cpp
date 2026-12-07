@@ -144,4 +144,28 @@ s32 EnToto_SetupTalk_InitWindFishOcarinaStaff(EnToto* self, PlayState* play) {
     Message_DisplayOcarinaStaff(play, sOcarinaActionWindFishPrompts[CUR_FORM]);
     return false;
 }
+s32 EnToto_HandleTalk_SetupMayorsResidence(EnToto* self, PlayState* play) {
+    Player* player;
+
+    if (EnToto_HandleTalk_Event(self, play)) {
+        player = GET_PLAYER(play);
+        FUN_00515538(&self->skelAnime, ENTOTO_ANIM_TALK_SITTING, -4.0f);
+        if (player->transformation == PLAYER_FORM_ZORA) {
+            if (!Flags_GetSwitch(play, ENTOTO_GET_ZORA_SPOKEN_FLAG(&self->actor))) {
+                Flags_SetSwitch(play, ENTOTO_GET_ZORA_SPOKEN_FLAG(&self->actor));
+                return 1;
+            } else {
+                return 3;
+            }
+        } else {
+            if (!Flags_GetSwitch(play, ENTOTO_GET_OTHER_SPOKEN_FLAG(&self->actor))) {
+                Flags_SetSwitch(play, ENTOTO_GET_OTHER_SPOKEN_FLAG(&self->actor));
+                return 4;
+            } else {
+                return 7;
+            }
+        }
+    }
+    return 0;
+}
 }
