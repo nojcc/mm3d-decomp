@@ -137,7 +137,8 @@ struct CutsceneEntry* CutsceneManager_GetCutsceneEntry(s16 csId);               
 s32 Cutscene_IsCueInChannel(struct PlayState* play, u16 cueType);                             // 0x296ADC
 s32 Cutscene_GetCueChannel(struct PlayState* play, u16 cueType);                              // 0x2B4EA8
 void Actor_PlaySfx(struct Actor* actor, u32 sfxId); // 0x226000: MM3D's sound ids are wider than the N64 game's u16
-void Actor_PlaySfx_Flagged(struct Actor* actor, u32 sfxId); // 0x3C3268
+void Actor_PlaySfx_Flagged(struct Actor* actor, u32 sfxId);                                               // 0x3C3268
+void Animation_MorphToPlayOnce(SkelAnime* skelAnime, struct AnimationHeader* animation, f32 morphFrames); // 0x513CCC
 void Animation_ChangeImpl(SkelAnime* skelAnime, struct AnimationHeader* animation, f32 playSpeed, f32 startFrame,
                           f32 endFrame, u8 mode, f32 morphFrames, s8 taper);     // 0x48E850
 void Actor_WorldToActorCoords(struct Actor* actor, Vec3f* offset, Vec3f* point); // 0x514CFC
@@ -147,6 +148,14 @@ void Audio_PlayObjSoundBgm(Vec3f* pos, s8 seqId);                              /
 void SubS_SetOfferMode(u16* flags, u16 offerMode, u16 mask);                   // 0x388800
 #define HAHEN_OBJECT_DEFAULT -1
 // MM3D's last argument is -1 where mm passes a NULL display list.
+// Where mm calls Animation_PlayLoop: MM3D passes the animation's index in the skeleton's list.
+void FUN_00512ba4(SkelAnime* skelAnime, s32 animIndex); // 0x512BA4
+void Actor_SetColorFilter(struct Actor* actor, u32 colorFlag, u16 colorIntensityMax, u16 bufFlag,
+                          u16 duration);                                    // 0x51E384
+void Enemy_StartFinishingBlow(struct PlayState* play, struct Actor* actor); // 0x389A88
+void func_800BE504(struct Actor* actor, ColliderCylinder* cyl);             // 0x4AB810
+void Actor_SpawnIceEffects(struct PlayState* play, struct Actor* actor, Vec3f bodyPartsPos[], s32 bodyPartsCount,
+                           s32 effectsPerBodyPart, f32 scale, f32 scaleRange); // 0x3F0720
 void EffectSsKirakira_SpawnSmall(struct PlayState* play, Vec3f* pos, Vec3f* velocity, Vec3f* accel,
                                  Color_RGBA8* primColor, Color_RGBA8* envColor); // 0x23FE9C
 void EffectSsHahen_SpawnBurst(struct PlayState* play, Vec3f* pos, f32 burstScale, s16 flags, s16 scale,
@@ -274,6 +283,9 @@ void Effect_Destroy(struct PlayState* play, s32 index);                         
 void Effect_DestroyAll(struct PlayState* play);                                                 // 0x14E6A4
 s32 View_ClearDistortion(View* view);                                                           // 0x17230C
 void Distortion_Init(struct PlayState* play);                                                   // 0x1380C8
+u16 BgCheck_GetBgCamSettingImpl(CollisionContext* colCtx, u32 bgCamIndex, s32 bgId);            // 0x1779E8
+u16 Play_GetActorCsCamSetting(struct PlayState* play, s32 csCamDataIndex);                      // 0x17792C
+s32 Camera_ResetActionFuncState(Camera* camera, s32 mode);                                      // 0x1DBB74
 s16 Camera_ChangeSettingFlags(Camera* camera, s16 setting, s16 flags);                          // 0x1DBA18
 s32 Camera_ChangeSetting(Camera* camera, s16 setting);                                          // 0x22A364
 void Magic_Reset(struct PlayState* play);                                                       // 0x1EAAC8
