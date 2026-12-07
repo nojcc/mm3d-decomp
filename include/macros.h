@@ -28,6 +28,7 @@
 #define CLOCK_TIME(hr, min) (s32)(((hr) * 60 + (min)) * 0x10000 / (24 * 60))
 #define CHECK_FLAG_ALL(flags, mask) (((flags) & (mask)) == (mask))
 #define BINANG_ADD(a, b) ((s16)(a + b))
+#define TRUNCF_BINANG(f) (s16)(s32)(f)
 #define BINANG_SUB(a, b) ((s16)(a - b))
 #define DOTXYZ(vec1, vec2) ((vec1.x) * (vec2.x) + (vec1.y) * (vec2.y) + (vec1.z) * (vec2.z))
 #define SQXYZ(vec) ((vec).x * (vec).x + (vec).y * (vec).y + (vec).z * (vec).z)

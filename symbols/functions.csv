@@ -153,6 +153,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 001e0f24,FUN_001e0f24,,BgCheck_EntityRaycastFloor3,"byte match with this counterpart; ambiguous: 3 zeldaret functions and 2 game functions share its code shape, and its only evidence was a call to BgCheck_RaycastFloorImpl, named but not placed, so not itself a checked claim"
 001e11ac,UiWidget_SetVisible,,,
 001e124c,Message_DisplayOcarinaStaff,,,
+001e4378,CutsceneManager_GetCurrentSubCamId,,,
 001e4fdc,func_800E0348,,,
 001e5db4,Actor_UpdateBgCheckInfo,,,
 001e71c0,Player_InCsMode,,,
@@ -530,6 +531,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00371568,FUN_00371568,,IChain_Apply_s8,"byte match with this counterpart; ambiguous: 2 zeldaret functions and 2 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 0037157c,EnToto_HandleTalk_SoundCheck_WaitForPromptTextbox,,,
 00373b8c,func_80A3A484,,,
+00373bb4,func_80C224D8,,,
 00376250,Text_GetFaceReaction,,,
 00376e60,FUN_00376e60,,EnDinofos_ChooseAction,"named by guess as EnDinofos_ChooseAction; MM3D's is 0x46B040 (Actor_OtherIsTargeted and the head-yaw facing test, the candidate list's pairing at ratio 0.83)"
 00377090,SubS_AngleDiffLessEqual,,,
@@ -701,6 +703,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00451b10,EffectSsBlast_SpawnWhiteCustomScale,,,
 00451e78,EffectSsSibuki_Update,,,
 004521c4,EnAob01_Race_StartCutscene,,,
+00453844,EnBomjima_Update,,,
 0045a06c,EnHg_SetupChasePlayer,,,
 0045a250,FUN_0045a250,,EnHitTag_Update,"byte match with this counterpart; ambiguous: 95 zeldaret functions and 89 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 0045be98,EnMinislime_Init,,,
@@ -817,6 +820,8 @@ vaddr,name,mangled,candidate,candidate_evidence
 004cdad8,Play_SetCameraFov,,,
 004cdba4,EnMaYto_ChooseAction,,,
 004cf02c,ObjMoonStone_Update,,,
+004cfab0,FUN_004cfab0,,,
+004cfac0,FUN_004cfac0,,,
 004cfac4,BgCheck_EntityRaycastFloor2,,,
 004cfb08,CutsceneHandler_StartScript,,,
 004cfbbc,EnToto_HandleTalk_Event,,,
@@ -1064,4 +1069,5 @@ vaddr,name,mangled,candidate,candidate_evidence
 00607760,MessagePrinter_InstantOn,,,
 00607838,MessagePrinter_Delay,,,
 00613e68,Play_ClockStopped,,,
+0061ba68,Camera_SetTargetActor,,,
 0061c164,Camera_AddQuake,,,

@@ -109,9 +109,10 @@ void* Lib_MemSet(void* buffer, s32 value, size_t size);
 s16 Math_SmoothStepToS(s16* pValue, s16 target, s16 scale, s16 step, s16 minStep); // 0x2303C0
 void Math_ApproachS(s16* pValue, s16 target, s16 scale, s16 maxStep);              // 0x237E98
 VecGeo OLib_Vec3fToVecGeo(Vec3f* vec);
-s16 CutsceneManager_GetAdditionalCsId(s16 csId); // 0x43ECA8
-s16 CutsceneManager_GetCurrentCsId(void);        // 0x1F3B68
-s16 CutsceneManager_Stop(s16 csId);              // 0x20E804
+s16 CutsceneManager_GetAdditionalCsId(s16 csId);  // 0x43ECA8
+s16 CutsceneManager_GetCurrentCsId(void);         // 0x1F3B68
+s16 CutsceneManager_Stop(s16 csId);               // 0x20E804
+s16 CutsceneManager_GetCurrentSubCamId(s16 csId); // 0x1E4378
 // MM3D's Queue and IsNext take a second argument the N64 game's don't: the actors pass 1 to Queue and 0 to IsNext.
 void CutsceneManager_Queue(s16 csId, s32 arg1);                       // 0x20EBE8
 s16 CutsceneManager_IsNext(s16 csId, s32 arg1);                       // 0x21E8EC
@@ -144,7 +145,9 @@ void Actor_UpdateBgCheckInfo(struct PlayState* play, struct Actor* actor, f32 wa
                              f32 ceilingCheckHeight, u32 updBgCheckInfoFlags); // 0x1E5DB4
 void Audio_PlayObjSoundBgm(Vec3f* pos, s8 seqId);                              // 0x3B0F84
 void SubS_SetOfferMode(u16* flags, u16 offerMode, u16 mask);                   // 0x388800
-s32 DynaPolyActor_IsPlayerAbove(struct DynaPolyActor* dynaActor);              // 0x4EC7CC
+struct Actor* SubS_FindActor(struct PlayState* play, struct Actor* actorListStart, u8 actorCategory,
+                             s16 actorId);                        // 0x2EDBB8
+s32 DynaPolyActor_IsPlayerAbove(struct DynaPolyActor* dynaActor); // 0x4EC7CC
 void Item_DropCollectibleRandom(struct PlayState* play, struct Actor* fromActor, Vec3f* spawnPos,
                                 s16 params);                                      // 0x299E88
 s32 SubS_StartCutscene(struct Actor* actor, s16 nextCsId, s16 curCsId, s32 type); // 0x4AC814
@@ -178,6 +181,12 @@ struct Actor* Item_DropCollectible(struct PlayState* play, Vec3f* spawnPos, u32 
 s32 func_800A8150(s32 index);                                                            // 0x418D08
 s32 Actor_HasParent(struct Actor* actor, struct PlayState* play);                        // 0x389A78
 s32 SkelAnime_Update(SkelAnime* skelAnime);                                              // 0x4E7918
+// A second copy of SkelAnime_Update's body (0x4E7918), an inline function of its own: most actors' skeletons are
+// updated through this one (595 calls, to 0x4E7918's 396).
+s32 FUN_004cfab0(SkelAnime* skelAnime); // 0x4CFAB0
+// One branch into 0x22DC60 past its first instruction; where mm calls Animation_OnFrame (639 calls). The third
+// argument is 2/3 at the calls read so far: MM3D's 30 frames a second against the N64 game's 20.
+s32 FUN_004cfac0(SkelAnime* skelAnime, f32 frame, f32 arg2); // 0x4CFAC0
 u8 func_001F3D5C(u8 item);                  // 0x1F3B4C: mm's INV_CONTENT(item), the item in item's inventory slot
 s32 Player_GetMask(struct PlayState* play); // 0x24B230
 s32 Actor_ChangeFocus(struct Actor* actor1, struct PlayState* play, struct Actor* actor2); // 0x389B20
@@ -234,8 +243,9 @@ static inline f32 Math_CosS(s16 angle) {
 static inline f32 Math_SinS(s16 angle) {
     return Math_SinU(angle);
 }
-Camera* Play_GetCamera(struct PlayState* play, s16 camId); // 0x21312C
-s16 Camera_GetInputDirYaw(Camera* camera);                 // 0x233164
+Camera* Play_GetCamera(struct PlayState* play, s16 camId);       // 0x21312C
+void Camera_SetTargetActor(Camera* camera, struct Actor* actor); // 0x61BA68
+s16 Camera_GetInputDirYaw(Camera* camera);                       // 0x233164
 f32 BgCheck_EntityRaycastFloor5_2(struct PlayState* play, CollisionContext* colCtx, CollisionPoly** outPoly, s32* bgId,
                                   struct Actor* actor, Vec3f* pos);                             // 0x22201C
 s32 SurfaceType_GetFloorType(CollisionContext* colCtx, CollisionPoly* poly, s32 bgId);          // 0x22189C

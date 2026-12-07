@@ -21,11 +21,14 @@ typedef struct DmTag {
     /* 0x23E */ char unk_23E[0x2];
     /* 0x240 */ MsgScript* msgScript;
     /* 0x244 */ s32 msgScriptPos;
-    /* 0x248 */ char unk_248[0x10];
+    /* 0x248 */ char unk_248[0xC];
+    /* 0x254 */ s16 unk_1A4; // mm's name, after its offset there: the step of func_80C224D8's cutscene
+    /* 0x256 */ char unk_256[0x2];
     /* 0x258 */ MsgScriptCallback msgScriptCallback;
 } DmTag;
 
 void func_80C229AC(DmTag* self, PlayState* play); // 0x52FD5C
+s32 func_80C224D8(Actor* thisx, PlayState* play); // 0x373BB4
 
 #ifdef __cplusplus
 }

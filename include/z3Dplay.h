@@ -17,6 +17,13 @@
 // PlayState.transitionTrigger's request for a scene transition; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
 // include/z64transition.h.
 #define TRANS_TRIGGER_START 20
+#define TRANS_TYPE_FADE_BLACK 2
+#define TRANS_TYPE_FADE_BLACK_SLOW 6
+
+// An entrance: the scene's entrance group and the spawn in it; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
+// include/z64scene.h, with the scenes MM3D's C names.
+#define ENTR_SCENE_STOCK_POT_INN 0x5E
+#define ENTRANCE(scene, spawn) ((((ENTR_SCENE_##scene) & 0x7F) << 9) | (((spawn) & 0x1F) << 4))
 
 // A screen fill faded in or out (docs/frame.md "Fades"), OoT3D's layout.
 typedef struct {
@@ -100,7 +107,10 @@ typedef struct PlayState {
     /* 0xC529 */ int8_t transitionTrigger; // TRANS_TRIGGER_START (20) requests a scene transition
     /* 0xC52A */ char unk_C52A[0x4];
     /* 0xC52E */ int16_t nextEntrance;
-    /* 0xC530 */ char unk_C530[0x8];
+    /* 0xC530 */ char unk_C530[0x4];
+    /* 0xC534 */ u8 transitionType; // TRANS_TYPE_*
+    /* 0xC535 */ u8 unk_C535;       // MM3D's: cleared with each transitionType DmTag sets; not in mm
+    /* 0xC536 */ char unk_C536[0x2];
     /* 0xC538 */ CollisionCheckContext colChkCtx;
     /* 0xC7D4 */ char unk_C7D4[0x86];
     /* 0xC85A */ uint8_t transitionMode; // Play_Draw draws transitionCtx in 3 and 0xB
