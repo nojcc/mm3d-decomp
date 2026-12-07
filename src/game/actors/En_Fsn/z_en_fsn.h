@@ -1,0 +1,47 @@
+// The Curiosity Shop man. From zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
+// src/overlays/actors/ovl_En_Fsn/z_en_fsn.h, as far as the functions in this directory read it.
+#ifndef MM3D_Z_EN_FSN_H
+#define MM3D_Z_EN_FSN_H
+
+#include "global.h"
+#include "game/actors/En_GirlA/z_en_girla.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+struct EnFsn;
+
+typedef void (*EnFsnActionFunc)(struct EnFsn*, PlayState*);
+
+typedef enum EnFsnCutsceneState {
+    /* 0 */ ENFSN_CUTSCENESTATE_STOPPED,
+    /* 1 */ ENFSN_CUTSCENESTATE_WAITING,
+    /* 2 */ ENFSN_CUTSCENESTATE_PLAYING
+} EnFsnCutsceneState;
+
+// MM3D's offsets; mm's fields from cutsceneState on sit 0x710 further on.
+typedef struct EnFsn {
+    /* 0x000 */ Actor actor;
+    /* 0x1F8 */ char unk_1F8[0xE4];
+    /* 0x2DC */ EnFsnActionFunc actionFunc;
+    /* 0x2E0 */ char unk_2E0[0x798];
+    /* 0xA78 */ s16 cutsceneState;
+    /* 0xA7A */ s16 csId;
+    /* 0xA7C */ s16 lookToShopkeeperCsId;
+    /* 0xA7E */ s16 lookToShelfCsId;
+    /* 0xA80 */ char unk_A80[0x9];
+    /* 0xA89 */ u8 cursorIndex;
+    /* 0xA8A */ char unk_A8A[0x16];
+    /* 0xAA0 */ EnGirlA* items[3];
+} EnFsn;
+
+void EnFsn_UpdateCursorPos(EnFsn* self, PlayState* play); // 0x3DA870
+void EnFsn_BrowseShelf(EnFsn* self, PlayState* play);     // 0x4256EC
+void EnFsn_LookToShelf(EnFsn* self, PlayState* play);     // 0x355D88
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif

@@ -27,9 +27,10 @@ typedef struct ActorShape {
 } ActorShape; // size = 0x30
 
 // An actor's damage table: one byte per kind of hit. From zeldaret/oot3d (CC0-1.0), commit 3a4fc4f9f997,
-// include/z3Dactor.hpp.
+// include/z3Dactor.hpp. MM3D's entries are signed: CollisionCheck_SetATvsAC takes the effect
+// as (entry >> 4) & 0xF of a signed byte (lsl #24, lsr #28).
 typedef struct DamageTable {
-    uint8_t table[32];
+    int8_t table[32];
 } DamageTable; // size = 0x20
 
 // One damage table entry; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64actor.h.
@@ -243,6 +244,17 @@ typedef struct AnimationInfo {
     /* 0x14 */ f32 morphFrames;
 } AnimationInfo; // size = 0x18
 
+// The short form of AnimationInfo, for SubS_ChangeAnimationByInfoS and FUN_00315444; from zeldaret/mm (CC0-1.0),
+// commit c632c7afa7c1, include/z64animation.h.
+typedef struct AnimationInfoS {
+    /* 0x00 */ struct AnimationHeader* animation;
+    /* 0x04 */ f32 playSpeed;
+    /* 0x08 */ s16 startFrame;
+    /* 0x0A */ s16 endFrame;
+    /* 0x0C */ u8 mode;
+    /* 0x0E */ s16 morphFrames;
+} AnimationInfoS; // size = 0x10
+
 // The calls that queue a skeleton's model (r1 the SkelAnime), from the start of SkelAnime_DrawOpa
 // and of SkelAnime_DrawOpaEx, which takes one more word from its caller.
 #define SKELANIME_DRAW_OPA_QUEUE_CALL 0x48
@@ -269,6 +281,7 @@ typedef struct AnimationInfo {
 #define BGCHECKFLAG_GROUND_TOUCH (1 << 1) // landed this frame
 #define BGCHECKFLAG_WALL (1 << 3)         // touching a wall
 #define BGCHECKFLAG_WATER (1 << 5)        // in water
+#define BGCHECKFLAG_WATER_TOUCH (1 << 6)  // entered water this frame
 
 // Actor.dropFlag values, the N64 game's names.
 #define DROPFLAG_NONE (0)
@@ -283,6 +296,7 @@ typedef struct AnimationInfo {
 #define ACTOR_FLAG_UPDATE_CULLING_DISABLED (1 << 4) // updates even when off screen
 #define ACTOR_FLAG_DRAW_CULLING_DISABLED (1 << 5)   // draws even when off screen
 #define ACTOR_FLAG_REACT_TO_LENS (1 << 7)
+#define ACTOR_FLAG_HOOKSHOT_PULLS_ACTOR (1 << 9)
 #define ACTOR_FLAG_HOOKSHOT_PULLS_PLAYER (1 << 10)
 #define ACTOR_FLAG_HOOKSHOT_ATTACHED (1 << 13)
 #define ACTOR_FLAG_TALK (1 << 8) // talking
@@ -293,6 +307,7 @@ typedef struct AnimationInfo {
 #define ACTOR_FLAG_CAN_PRESS_SWITCHES (1 << 26)
 // MM3D's actor ids, as far as the C compares them (func_800BC444); mm's names, MM3D's numbers.
 #define ACTOR_EN_BOM 0x9
+#define ACTOR_EN_FU_KAGO 0x148  // MM3D's id (BgFuMizu's search)
 #define ACTOR_OBJ_OSHIHIKI 0x54 // mm's 0x7A
 #define ACTOR_EN_HONOTRAP 0x61  // mm's 0x8C
 #define ACTOR_EN_OSSAN 0xD4     // mm's 0x2A (EnBaba_FindBombShopkeeper)
@@ -312,9 +327,13 @@ typedef struct AnimationInfo {
 #define ACTOR_EN_ELFORG 0x145   // mm's 0x1B0
 #define ACTOR_OBJ_KINOKO 0x1CA  // mm's 0x23B
 #define ACTOR_OBJ_ICE_POLY 0x63 // mm's 0x8E
+#define ACTOR_EN_BIGPO 0x197    // mm's 0x208
+#define ACTOR_EN_BSB 0x21E      // mm's 0x28F
+#define ACTOR_EN_SKB 0xA0       // mm's 0xED
 
 // Actor.audioFlags; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64actor.h.
 #define ACTOR_AUDIO_FLAG_SFX_TIMER (1 << 4)
+#define ACTOR_AUDIO_FLAG_SEQ_KAMARO_DANCE (1 << 5)
 #define ACTOR_AUDIO_FLAG_SFX_ALL 0x1F
 #define ACTOR_FLAG_LOCK_ON_DISABLED (1 << 27) // cannot be locked onto
 

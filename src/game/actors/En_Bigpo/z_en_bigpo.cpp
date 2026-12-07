@@ -4,9 +4,13 @@
  * zeldaret/oot3d, and MM3D's idleTimer of 23 where mm's is 15. EnBigpo_SetupFireRevealed, EnBigpo_UpdateSpin,
  * EnBigpo_SetupSpinDown, EnBigpo_SetupWarpOut (idleTimer 48 where mm's is 32, speed cleared first) and
  * EnBigpo_SetupDeath, EnBigpo_InitHiddenFire, EnBigpo_SetupRevealedFireIdle (idleTimer 15000 where mm's is 10000) and
- * EnBigpo_SetupSpawnCutscene are static here because MM3D inlines them; SkelAnime_Update is MM3D's inline copy. The
+ * EnBigpo_SetupSpawnCutscene, EnBigpo_SetupWarpIn (angularVelocity 0x1555 where mm's is 0x2000, the animation as an
+ * index (FUN_00512ba4), and the distance times the sine and cosine where mm multiplies them by the distance) and
+ * EnBigpo_ChangeToFireCounting are static here because MM3D inlines them; SkelAnime_Update is MM3D's inline copy. The
  * hidden and revealed fire functions keep mm's order: their action functions refer to each other in a cycle, and in
- * another order armcc calls EnBigpo_SetupFireRevealed from EnBigpo_WaitingForDampe instead of inlining it. */
+ * another order armcc calls EnBigpo_SetupFireRevealed from EnBigpo_WaitingForDampe instead of inlining it.
+ * EnBigpo_SelectRandomFireLocations clears the chosen fire's ATTENTION_ENABLED flag before it sets its unk20C (mm's
+ * sets unk20C first). */
 #include "game/actors/En_Bigpo/z_en_bigpo.h"
 
 extern "C" {
@@ -209,5 +213,87 @@ void EnBigpo_ScoopSoulIdle(EnBigpo* self, PlayState* play) {
         Actor_OfferGetItem(&self->actor, play, GI_MAX, 35.0f, 60.0f);
         self->actor.world.pos.y = (Math_SinF(self->idleTimer * (M_PIf / 30)) * 5.0f) + self->savedHeight;
     }
+}
+
+static void EnBigpo_SetupWarpIn(EnBigpo* self, PlayState* play) {
+    Player* player = GET_PLAYER(play);
+    f32 distance = CLAMP_MIN(self->actor.xzDistToPlayer, 200.0f);
+    s16 randomYaw = ((s32)Rand_Next() >> 0x14) + self->actor.yawTowardsPlayer;
+
+    Actor_PlaySfx(&self->actor, NA_SE_EN_STALKIDS_APPEAR);
+    FUN_00512ba4(&self->skelAnime, EN_BIGPO_ANIM_AWAKEN_STRETCH);
+    self->angularVelocity = 0x1555;
+    self->actor.world.pos.x = (distance * Math_SinS(randomYaw)) + player->actor.world.pos.x;
+    self->actor.world.pos.z = (distance * Math_CosS(randomYaw)) + player->actor.world.pos.z;
+    self->actionFunc = EnBigpo_WarpingIn;
+}
+
+static void EnBigpo_ChangeToFireCounting(EnBigpo* self) {
+    self->actionFunc = EnBigpo_FireCounting;
+}
+
+void EnBigpo_SelectRandomFireLocations(EnBigpo* self, PlayState* play) {
+    Actor* enemyPtr;
+    EnBigpo* randomFirePo;
+    s32 fireIndex;
+    s32 randomIndex;
+    s32 fireCount = 0;
+
+    for (enemyPtr = GET_FIRST_ENEMY(play); enemyPtr != NULL; enemyPtr = enemyPtr->next) {
+        if ((enemyPtr->id == ACTOR_EN_BIGPO) && (enemyPtr->params == BIG_POE_TYPE_POSSIBLE_FIRE)) {
+            fireCount++;
+        }
+    }
+
+    if (fireCount < ARRAY_COUNT(self->fires)) {
+        self->actor.draw = EnBigpo_DrawMainBigpo;
+        Actor_SetScale(&self->actor, 0.014f);
+        EnBigpo_SetupWarpIn(self, play);
+        Math_Vec3f_Copy(&self->actor.world.pos, &self->actor.home.pos);
+        self->actor.world.pos.y += 100.0f;
+        return;
+    }
+
+    for (fireIndex = 0; fireIndex < ARRAY_COUNT(self->fires); fireIndex++, fireCount--) {
+        enemyPtr = GET_FIRST_ENEMY(play);
+        randomIndex = ((s32)Rand_ZeroFloat(fireCount)) % fireCount;
+
+        while (enemyPtr != NULL) {
+            if ((enemyPtr->id == ACTOR_EN_BIGPO) && (enemyPtr->params == BIG_POE_TYPE_POSSIBLE_FIRE)) {
+                if (randomIndex == 0) {
+                    randomFirePo = (EnBigpo*)enemyPtr;
+                    randomFirePo->actor.params = BIG_POE_TYPE_CHOSEN_FIRE;
+                    Math_Vec3f_Copy(&self->fires[fireIndex].pos, &randomFirePo->actor.world.pos);
+                    randomFirePo->actor.parent = (Actor*)self;
+                    randomFirePo->actor.update = EnBigpo_UpdateFire;
+                    Actor_ChangeCategory(play, &play->actorCtx, &randomFirePo->actor, ACTORCAT_PROP);
+                    randomFirePo->actor.flags &= ~ACTOR_FLAG_ATTENTION_ENABLED;
+                    randomFirePo->unk20C = fireIndex;
+                    Actor_SetScale(&randomFirePo->actor, 0);
+
+                    if (self->actor.child == NULL) {
+                        self->actor.child = &randomFirePo->actor;
+                    } else {
+                        randomFirePo->actor.child = self->actor.child;
+                        self->actor.child = &randomFirePo->actor;
+                    }
+                    break;
+                }
+
+                randomIndex--;
+            }
+            enemyPtr = enemyPtr->next;
+        }
+    }
+
+    for (enemyPtr = GET_FIRST_ENEMY(play); enemyPtr != NULL; enemyPtr = enemyPtr->next) {
+        if ((enemyPtr->id == ACTOR_EN_BIGPO) && (enemyPtr->params == BIG_POE_TYPE_POSSIBLE_FIRE)) {
+            randomFirePo = (EnBigpo*)enemyPtr;
+            randomFirePo->actionFunc = EnBigpo_Die;
+            randomFirePo->actor.update = EnBigpo_UpdateFire;
+        }
+    }
+
+    EnBigpo_ChangeToFireCounting(self);
 }
 }

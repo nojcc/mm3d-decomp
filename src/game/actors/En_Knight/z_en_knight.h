@@ -1,0 +1,56 @@
+// Igos du Ikana and his lackeys. From zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
+// src/overlays/actors/ovl_En_Knight/z_en_knight.h, as far as the functions in this directory read it.
+#ifndef MM3D_Z_EN_KNIGHT_H
+#define MM3D_Z_EN_KNIGHT_H
+
+#include "global.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+struct EnKnight;
+
+typedef void (*EnKnightActionFunc)(struct EnKnight*, PlayState*);
+
+typedef struct EnKnight {
+    /* 0x000 */ Actor actor;
+    /* 0x1F8 */ u16 curtainsLightRayAngle;
+    /* 0x1FA */ s16 randTimer;
+    /* 0x1FC */ s16 timers[3];
+    /* 0x202 */ u8 subAction; // after timers, where mm has it before them
+    /* 0x203 */ char unk_203[0x1F];
+    /* 0x222 */ s16 yawToPlayer;
+    /* 0x224 */ char unk_224[0x12];
+    /* 0x236 */ s16 neckYawTarget;
+    /* 0x238 */ char unk_238[0xA];
+    /* 0x242 */ u8 canRetreat;
+    /* 0x243 */ char unk_243[0x1];
+    /* 0x244 */ SkelAnime skelAnime;
+    /* 0x2CC */ char unk_2CC[0x4];
+    /* 0x2D0 */ f32 animEndFrame;
+    /* 0x2D4 */ char unk_2D4[0xDF0];
+    /* 0x10C4 */ u8 unk_10C4; // MM3D's: chooses between two sets of animations
+} EnKnight;
+
+// mm's sub-actions of EnKnight_BreathAttack (z_en_knight.c).
+#define KNIGHT_SUB_ACTION_BREATH_ATTACK_0 0
+#define KNIGHT_SUB_ACTION_BREATH_ATTACK_1 1
+#define KNIGHT_SUB_ACTION_BREATH_ATTACK_2 2
+
+// mm's gKnightIgosBreathAttackAnim and gKnightIgosBreathAttackStopAnim, as indices, and the same in the set unk_10C4
+// chooses.
+#define KNIGHT_ANIM_IGOS_BREATH_ATTACK ((struct AnimationHeader*)74)
+#define KNIGHT_ANIM_IGOS_BREATH_ATTACK_STOP ((struct AnimationHeader*)88)
+#define KNIGHT_ANIM_IGOS_BREATH_ATTACK_10C4 ((struct AnimationHeader*)19)
+#define KNIGHT_ANIM_IGOS_BREATH_ATTACK_STOP_10C4 ((struct AnimationHeader*)33)
+
+void EnKnight_BreathAttack(EnKnight* self, PlayState* play);                        // 0x37D9E4
+void EnKnight_SpawnBreathEffects(EnKnight* self, PlayState* play, s16 pitchOffset); // 0x2F4E10
+void EnKnight_SetupWait(EnKnight* self, PlayState* play);                           // 0x30ADE0
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif

@@ -31,7 +31,9 @@ typedef enum TextState {
 } TextState;
 
 typedef struct MessageContext {
-    /* 0x000 */ char unk_000[0x33F];
+    /* 0x000 */ char unk_000[0x23E];
+    /* 0x23E */ u8 msgMode; // read where mm reads msgCtx.msgMode (EnBomBowlMan's func_809C5738); MSGMODE_NONE
+    /* 0x23F */ char unk_23F[0x100];
     /* 0x33F */ u8 stateTimer; // mm's msgCtx.stateTimer (EnTrt_TryToGiveRedPotion)
     /* 0x340 */ char unk_340[0x6];
     /* 0x346 */ u16 ocarinaMode;    // OCARINA_MODE_*
@@ -39,10 +41,14 @@ typedef struct MessageContext {
     /* 0x34A */ u16 lastPlayedSong; // OCARINA_SONG_*
     /* 0x34C */ char unk_34C[0x3C];
     /* 0x388 */ s32 firstChoicePrice; // a shop item's price (EnGirlA's CanBuy functions)
-    /* 0x38C */ char unk_38C[0x29C];
+    /* 0x38C */ char unk_38C[0x41];
+    /* 0x3CD */ u8 bombersNotebookEventQueueCount; // read where mm reads it (func_809C5738)
+    /* 0x3CE */ char unk_3CE[0x25A];
 } MessageContext; // size = 0x628: unverified. Matched code checks only firstChoicePrice's word at 0x388 and
                   // PlayState's aButtonDoAction at 0x864A; whether the two bytes at PlayState 0x8648 end this
                   // struct or start PlayState's next field is not known.
+
+#define MSGMODE_NONE 0 // MessageContext.msgMode: no message
 
 // MessageContext.ocarinaMode; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64ocarina.h, as far as
 // it is used.

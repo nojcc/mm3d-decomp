@@ -14,12 +14,21 @@ struct EnBigpo;
 typedef void (*EnBigpoActionFunc)(struct EnBigpo*, PlayState*);
 
 typedef enum EnBigpoType {
+    /* 2 */ BIG_POE_TYPE_POSSIBLE_FIRE = 2,
     /* 3 */ BIG_POE_TYPE_CHOSEN_FIRE = 3,
     /* 4 */ BIG_POE_TYPE_REVEALED_FIRE = 4,
     /* 5 */ BIG_POE_TYPE_UNK5 = 5
 } EnBigpoType;
 
 #define EN_BIGPO_ANIM_FLOAT ((struct AnimationHeader*)3) // mm's gBigPoeFloatAnim, an index
+#define EN_BIGPO_ANIM_AWAKEN_STRETCH 5                   // mm's gBigPoeAwakenStretchAnim, an index
+
+#define NA_SE_EN_STALKIDS_APPEAR 0x10004DB
+
+typedef struct EnBigpoFireEffect {
+    /* 0x00 */ Vec3f pos;
+    /* 0x0C */ char unk_0C[0x1C]; // mm's light and info
+} EnBigpoFireEffect;              // size = 0x28
 
 typedef struct EnBigpo {
     /* 0x000 */ Actor actor;
@@ -32,12 +41,15 @@ typedef struct EnBigpo {
     /* 0x7D2 */ s16 idleTimer;
     /* 0x7D4 */ s16 unk208;
     /* 0x7D6 */ s16 angularVelocity;
-    /* 0x7D8 */ char unk_7D8[0x6];
+    /* 0x7D8 */ s16 unk20C;
+    /* 0x7DA */ char unk_7DA[0x4];
     /* 0x7DE */ s16 hoverHeightCycleTimer;
     /* 0x7E0 */ char unk_7E0[0x4];
     /* 0x7E4 */ f32 savedHeight;
     /* 0x7E8 */ char unk_7E8[0xBC];
     /* 0x8A4 */ ColliderCylinder collider;
+    /* 0x8FC */ char unk_8FC[0x44];
+    /* 0x940 */ EnBigpoFireEffect fires[3];
 } EnBigpo;
 
 void EnBigpo_RevealedFire(Actor* thisx, PlayState* play);         // 0x500F4C
@@ -57,6 +69,10 @@ void EnBigpo_CheckHealth(EnBigpo* self, PlayState* play);         // 0x2786B8
 void EnBigpo_RevealedFireIdle(EnBigpo* self, PlayState* play);    // 0x4EEC94
 void EnBigpo_WaitingForDampe(EnBigpo* self, PlayState* play);     // 0x46D0C0
 void EnBigpo_WaitCutsceneQueue(EnBigpo* self, PlayState* play);   // 0x3E620C
+void EnBigpo_DrawMainBigpo(Actor* thisx, PlayState* play);        // 0x3F62AC
+void EnBigpo_WarpingIn(EnBigpo* self, PlayState* play);           // 0x26FFA4
+void EnBigpo_UpdateFire(Actor* thisx, PlayState* play);           // 0x500FD4
+void EnBigpo_Die(EnBigpo* self, PlayState* play);                 // 0x4AEF8C
 
 #ifdef __cplusplus
 }

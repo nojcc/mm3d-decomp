@@ -4,7 +4,9 @@
  * Function body as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and the player, which is read as
  * the Actor it is rather than through GET_PLAYER's cast to Player; EnSob1_SetupAction is static here because MM3D
  * inlines it. MM3D's CutsceneManager_Queue and CutsceneManager_IsNext take a second argument (1 and 0). FUN_003b4df4 is
- * mm's EnSob1_LookToShelf; three game functions share its code, so the name waits for evidence. */
+ * mm's EnSob1_LookToShelf; three game functions share its code, so the name waits for evidence.
+ * EnSob1_ResetItemPosition is static: MM3D inlines it into EnSob1_ContinueShopping, which reads the player through
+ * GET_PLAYER as mm does. */
 #include "game/actors/En_Sob1/z_en_sob1.h"
 
 extern "C" {
@@ -91,6 +93,27 @@ void EnSob1_ItemPurchased(EnSob1* self, PlayState* play) {
         Message_ContinueTextbox(play, 0x647);
     } else {
         Actor_OfferTalkExchangeEquiCylinder(&self->actor, play, 400.0f, PLAYER_IA_MINUS1);
+    }
+}
+
+static void EnSob1_ResetItemPosition(EnSob1* self) {
+    self->shopItemSelectedTween = 0.0f;
+    EnSob1_PositionSelectedItem(self);
+}
+
+void EnSob1_ContinueShopping(EnSob1* self, PlayState* play) {
+    Player* player = GET_PLAYER(play);
+    EnGirlA* item;
+
+    if ((Message_GetState(&play->msgCtx) == TEXT_STATE_EVENT) && Message_ShouldAdvance(play)) {
+        EnSob1_ResetItemPosition(self);
+        item = self->items[self->cursorIndex];
+        item->restockFunc(play, item);
+        player->actor.shape.rot.y += 0x8000;
+        player->stateFlags2 |= PLAYER_STATE2_20000000;
+        Message_StartTextbox(play, self->welcomeTextId, &self->actor);
+        EnSob1_SetupStartShopping(play, self, true);
+        Actor_OfferTalkExchangeEquiCylinder(&self->actor, play, 200.0f, PLAYER_IA_MINUS1);
     }
 }
 }

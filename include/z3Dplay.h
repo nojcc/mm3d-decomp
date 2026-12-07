@@ -122,7 +122,9 @@ typedef struct PlayState {
     /* 0x87D2 */ int16_t adjLight2Color[3];  // mm's envCtx.adjLightSettings.light2Color
     /* 0x87D8 */ char unk_87D8[0x27];
     /* 0x87FF */ uint8_t lightSettingOverride; // mm's envCtx.lightSettingOverride
-    /* 0x8800 */ char unk_8800[0x9];
+    /* 0x8800 */ uint8_t ambientColor[3];      // mm's envCtx.lightSettings.ambientColor
+    /* 0x8803 */ uint8_t unk_8803[3];          // MM3D's: Environment_LerpAmbientColor lerps it into unk_87C6
+    /* 0x8806 */ char unk_8806[0x3];
     /* 0x8809 */ uint8_t light1Color[3]; // mm's envCtx.lightSettings.light1Color
     /* 0x880C */ char unk_880C[0x3];
     /* 0x880F */ uint8_t light2Color[3]; // mm's envCtx.lightSettings.light2Color
@@ -183,6 +185,7 @@ typedef struct PlayState {
 
 // From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64play.h.
 #define GET_PLAYER(play) ((Player*)(play)->actorCtx.actorLists[ACTORCAT_PLAYER].head)
+#define GET_FIRST_ENEMY(play) ((Actor*)(play)->actorCtx.actorLists[ACTORCAT_ENEMY].head)
 #define GET_ACTIVE_CAM(play) ((play)->cameraPtrs[(play)->activeCamId])
 
 // Play_Main's call of Play_Draw (docs/frame.md), from the function's start.

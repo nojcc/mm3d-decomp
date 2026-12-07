@@ -1,4 +1,4 @@
-// The Ghost Hut’s keeper. From zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
+// The Ghost Hut's keeper. From zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
 // src/overlays/actors/ovl_En_Gb2/z_en_gb2.h, as far as the functions in this directory read it.
 #ifndef MM3D_Z_EN_GB2_H
 #define MM3D_Z_EN_GB2_H
@@ -9,19 +9,32 @@
 extern "C" {
 #endif
 
+#define WEEKEVENTREG_TALKED_TO_CANYON_GUARD_WITH_NO_MASK PACK_WEEKEVENTREG_FLAG(80, 0x20)
+#define WEEKEVENTREG_TALKED_TO_CANYON_GUARD_WITH_CAPTAINS_HAT PACK_WEEKEVENTREG_FLAG(80, 0x40)
+
 struct EnGb2;
 
 typedef void (*EnGb2ActionFunc)(struct EnGb2*, PlayState*);
 
 typedef struct EnGb2 {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x284];
-    /* 0x47C */ EnGb2ActionFunc actionFunc;
-    /* 0x480 */ char unk_480[0x858];
-    /* 0xCD8 */ u16 textId;
+    /* 0x1F8 */ char unk_1F8[0x49C];
+    /* 0x694 */ EnGb2ActionFunc actionFunc;
+    /* 0x698 */ char unk_698[0x5C];
+    /* 0x6F4 */ u16 unk_26C;
+    /* 0x6F6 */ u16 textId;
+    /* 0x6F8 */ char unk_6F8[0x12];
+    /* 0x70A */ s16 csIdList[3];
+    /* 0x710 */ s16 unk_288;
+    /* 0x712 */ u8 unk_28A;
+    /* 0x714 */ s32 unk_28C;
+    /* 0x718 */ s16 csIdIndex;
 } EnGb2;
 
-void func_80B10634(EnGb2* self, PlayState* play); // 0x29ADF0
+void EnGb2_Draw(Actor* thisx, PlayState* play);   // 0x39922C
+void func_80B10DAC(EnGb2* self, PlayState* play); // 0x546A4C
+void func_80B11048(EnGb2* self, PlayState* play); // 0x2B7D6C
+void func_80B111AC(EnGb2* self, PlayState* play); // 0x2B7DF0
 
 #ifdef __cplusplus
 }

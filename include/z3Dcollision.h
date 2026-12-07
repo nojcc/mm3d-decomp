@@ -204,6 +204,8 @@ typedef enum ColliderShape {
 #define COL_MATERIAL_METAL 9
 #define COL_MATERIAL_NONE 10
 #define COL_MATERIAL_HIT2 2
+#define COL_MATERIAL_HIT6 6
+#define COL_MATERIAL_WOOD 11
 #define COL_MATERIAL_HARD 12
 
 #define AT_NONE 0
@@ -261,6 +263,9 @@ typedef enum ColliderShape {
 #define OCELEM_ON (1 << 0)  // can have OC collisions
 #define OCELEM_HIT (1 << 1) // had an OC collision
 
+#define ATELEM_AT_HITMARK (1 << 5)   // a hitmark and hit effects even on a hard surface
+#define ACELEM_NO_AT_INFO (1 << 3)   // the AT collider learns nothing of the hit
+#define OCELEM_UNK2 (1 << 2)         // the AC collider learns nothing of the hit
 #define ATELEM_DREW_HITMARK (1 << 6) // Already drew hitmark for this frame
 #define ACELEM_DRAW_HITMARK (1 << 7) // Draw hitmark for AC collision this frame.
 

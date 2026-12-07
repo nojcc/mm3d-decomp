@@ -1,7 +1,8 @@
 /* armcc 5.04 b82 matched TU. */
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0), commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69,
  * src/overlays/actors/ovl_En_Honotrap/z_en_honotrap.c. Function body as mm's but for `this`, which is `self` in C++ as
- * in zeldaret/oot3d, and MM3D's timer of 120 where mm's is 80. */
+ * in zeldaret/oot3d, and MM3D's timer of 120 where mm's is 80. EnHonotrap_EyeOpen and EnHonotrap_EyeOpen2 also set
+ * the actor's colorFilterTimer to 60 each frame, which mm's do not. */
 #include "game/actors/En_Honotrap/z_en_honotrap.h"
 
 extern "C" {
@@ -75,4 +76,26 @@ void EnHonotrap_EyeIdle2(EnHonotrap* self, PlayState* play) {
     }
 }
 #endif
+
+static void EnHonotrap_SetupEyeAttack2(EnHonotrap* self);
+
+void EnHonotrap_EyeOpen2(EnHonotrap* self, PlayState* play) {
+    s32 pad;
+
+    self->eyeState--;
+    self->actor.colorFilterTimer = 60;
+    if (self->eyeState <= HONOTRAP_EYE_OPEN) {
+        Actor_SpawnAsChild(
+            &play->actorCtx, &self->actor, play, ACTOR_EN_HONOTRAP,
+            (Math_SinS(self->actor.shape.rot.y) * 12.0f) + self->actor.home.pos.x, self->actor.home.pos.y,
+            (Math_CosS(self->actor.shape.rot.y) * 12.0f) + self->actor.home.pos.z, self->actor.home.rot.x,
+            self->actor.home.rot.y, self->actor.home.rot.z, HONOTRAP_TYPE_FLAME_GROUP);
+        EnHonotrap_SetupEyeAttack2(self);
+    }
+}
+
+static void EnHonotrap_SetupEyeAttack2(EnHonotrap* self) {
+    self->actionFunc = EnHonotrap_EyeAttack2;
+    self->eyeState = HONOTRAP_EYE_OPEN;
+}
 }

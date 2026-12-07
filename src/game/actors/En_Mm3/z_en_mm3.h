@@ -26,6 +26,15 @@ typedef struct EnMm3 {
 
 void func_80A6F2C8(EnMm3* self, PlayState* play); // 0x3A0010
 void func_80A6F9DC(EnMm3* self, PlayState* play); // 0x2E4434
+void func_80A6FEEC(EnMm3* self, PlayState* play); // 0x362B98
+// z_en_mm3.cpp's func_80A6F2C8 inlines it; func_80A6FEEC calls it out of line.
+void func_80A6F9C8(EnMm3* self); // 0x3FE41C
+
+// MM3D's Bombers' Notebook event ids: MET_POSTMAN is mm's; mm's 0x2B RECEIVED_POSTMAN_HP is 10 higher in MM3D, as
+// z_en_test3.h's RECEIVED_PENDANT_OF_MEMORIES is; 69 is an event of MM3D's own, past mm's last.
+#define BOMBERS_NOTEBOOK_EVENT_MET_POSTMAN 11
+#define BOMBERS_NOTEBOOK_EVENT_RECEIVED_POSTMAN_HP 53
+#define BOMBERS_NOTEBOOK_EVENT_69 69
 
 #ifdef __cplusplus
 }

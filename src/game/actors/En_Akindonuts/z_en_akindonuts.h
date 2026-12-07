@@ -37,10 +37,6 @@ typedef struct EnAkindonuts {
     /* 0xE12 */ s16 unk_362;
 } EnAkindonuts;
 
-// MM3D's animation change for the scrubs: Actor_ChangeAnimationByInfo, then a flag on the skeleton for one entry.
-void FUN_00315444(SkelAnime* skelAnime, struct AnimationInfo* animationInfo, s32 animIndex); // 0x315444
-extern struct AnimationInfo sEnAkindonutsAnimationInfo[]; // 0x00682DB0, mm's sAnimationInfo
-
 void func_80BEFAF0(EnAkindonuts* self, PlayState* play);
 
 #ifdef __cplusplus

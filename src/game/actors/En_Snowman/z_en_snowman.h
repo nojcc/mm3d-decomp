@@ -27,18 +27,23 @@ typedef struct EnSnowman {
     /* 0x7C4 */ EnSnowmanActionFunc actionFunc;
     /* 0x7C8 */ char unk_7C8[0x4];
     /* 0x7CC */ u8 isHoldingSnowball;
-    /* 0x7CD */ char unk_7CD[0x3];
+    /* 0x7CD */ u8 combineState;
+    /* 0x7CE */ char unk_7CE[0x2];
     /* 0x7D0 */ union {
         s16 timer;
         s16 snowballsToThrowBeforeIdling;
     } work;
-    /* 0x7D2 */ char unk_7D2[0x6];
+    /* 0x7D2 */ char unk_7D2[0x2];
+    /* 0x7D4 */ s16 combineTimer;
+    /* 0x7D6 */ char unk_7D6[0x2];
     /* 0x7D8 */ f32 eenoScale;
     /* 0x7DC */ union {
         f32 frameToStartHoldingSnowball;
         f32 frameToThrowSnowball;
+        f32 targetScaleDuringCombine;
     } fwork;
-    /* 0x7E0 */ char unk_7E0[0x18];
+    /* 0x7E0 */ char unk_7E0[0xC];
+    /* 0x7EC */ Vec3f combinePos;
     /* 0x7F8 */ Vec3f snowballPos;
 } EnSnowman;
 
@@ -52,6 +57,10 @@ void EnSnowman_ThrowSnowball(EnSnowman* self, PlayState* play); // 0x2732DC
 void EnSnowman_SetupSplitDoNothing(EnSnowman* self);            // 0x336400
 void EnSnowman_ReadySnowball(EnSnowman* self, PlayState* play); // 0x3BAE94
 void EnSnowman_Melt(EnSnowman* self, PlayState* play);          // 0x55D9DC
+void EnSnowman_Submerge(EnSnowman* self, PlayState* play);      // 0x55A088
+void EnSnowman_DrawSnowPile(Actor* thisx, PlayState* play);     // 0x4DAB48
+void EnSnowman_Combine(EnSnowman* self, PlayState* play);       // 0x335108
+void EnSnowman_SetupSubmerge(EnSnowman* self, PlayState* play); // 0x2FD350
 
 #ifdef __cplusplus
 }

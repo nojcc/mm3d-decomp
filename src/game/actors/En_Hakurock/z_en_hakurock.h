@@ -4,6 +4,7 @@
 #define MM3D_Z_EN_HAKUROCK_H
 
 #include "global.h"
+#include "game/actors/Boss_Hakugin/z_boss_hakugin.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -40,8 +41,11 @@ typedef struct EnHakurock {
 // mm's EnHakurock_SpawnEffect takes (this, type); MM3D's also takes play.
 void EnHakurock_SpawnEffect(EnHakurock* self, s32 type, PlayState* play);    // 0x4ACA24
 void EnHakurock_SetupWaitForSignal(EnHakurock* self);                        // 0x30C24C
+void EnHakurock_Boulder_Move(EnHakurock* self, PlayState* play);             // 0x305404
 void EnHakurock_Stalactite_StuckInGround(EnHakurock* self, PlayState* play); // 0x37D2B0
 void EnHakurock_Stalactite_Fall(EnHakurock* self, PlayState* play);          // 0x37D1B4
+// mm's EnHakurock_AddRockEffect takes (parent, pos, type); MM3D's takes three more.
+void EnHakurock_AddRockEffect(BossHakugin* parent, Vec3f* pos, s32 type, s32 arg3, f32 arg4, s32 arg5); // 0x4FEAD0
 
 #ifdef __cplusplus
 }

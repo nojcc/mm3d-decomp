@@ -15,18 +15,25 @@ typedef void (*EnScopenutsActionFunc)(struct EnScopenuts*, PlayState*);
 
 typedef struct EnScopenuts {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0xB84];
+    /* 0x1F8 */ SkelAnime skelAnime;
+    /* 0x280 */ char unk_280[0xAFC];
     /* 0xD7C */ EnScopenutsActionFunc actionFunc;
-    /* 0xD80 */ char unk_D80[0x60];
+    /* 0xD80 */ char unk_D80[0x58];
+    /* 0xDD8 */ u16 unk_328;
+    /* 0xDDA */ char unk_DDA[0x6];
     /* 0xDE0 */ Path* path;
     /* 0xDE4 */ s32 unk_334; // mm's names, after their offsets there
     /* 0xDE8 */ s16 csId;
-    /* 0xDEA */ char unk_DEA[0x4];
+    /* 0xDEA */ char unk_DEA[0x2];
+    /* 0xDEC */ u16 unk_33C;
     /* 0xDEE */ s16 unk_33E;
     /* 0xDF0 */ s16 unk_340;
-    /* 0xDF2 */ char unk_DF2[0xA];
+    /* 0xDF2 */ char unk_DF2[0x6];
+    /* 0xDF8 */ s32 animIndex;
     /* 0xDFC */ s16 unk_34C;
-    /* 0xDFE */ char unk_DFE[0x1E];
+    /* 0xDFE */ char unk_DFE[0xA];
+    /* 0xE08 */ s16 unk_358;
+    /* 0xE0A */ char unk_E0A[0x12];
     /* 0xE1C */ s16 unk_36C;
     /* 0xE1E */ s16 unk_36E;
 } EnScopenuts;
@@ -34,6 +41,9 @@ typedef struct EnScopenuts {
 void func_80BCBFFC(EnScopenuts* self, PlayState* play); // 0x32F6F8
 void func_80BCC288(EnScopenuts* self, PlayState* play); // 0x3705EC
 void func_80BCB1C8(EnScopenuts* self, PlayState* play); // 0x2EBC74
+void func_80BCBA00(EnScopenuts* self, PlayState* play); // 0x32F42C
+void func_80BCB90C(EnScopenuts* self, PlayState* play); // 0x3DCCDC
+void func_80BCB980(EnScopenuts* self, PlayState* play); // 0x40C9A8
 
 #ifdef __cplusplus
 }
