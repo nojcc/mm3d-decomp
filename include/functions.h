@@ -425,9 +425,10 @@ void FUN_00606b1c(struct MessageWindow* window, s32 arg1); // 0x606B1C
 void SubS_ChangeAnimationBySpeedInfo(SkelAnime* skelAnime, AnimationSpeedInfo* animationInfo, s32 nextAnimIndex,
                                      s32* curAnimIndex); // 0x2A2A54
 // MM3D's: a test of the message window's state (+0x3DC); EnToto's spotlight check adds it.
-s32 FUN_001df924(struct MessageWindow* window);                                                 // 0x1DF924
-f32 OLib_Vec3fDist(Vec3f* a, Vec3f* b);                                                         // 0x1BF4A8
-void Scene_SetExitFade(struct PlayState* play);                                                 // 0x22A5E8
+s32 FUN_001df924(struct MessageWindow* window);               // 0x1DF924
+f32 OLib_Vec3fDist(Vec3f* a, Vec3f* b);                       // 0x1BF4A8
+struct Vec3f* FUN_0022323c(struct Player* player, s32 index); // 0x22323C: &player->bodyPartsPos[index]
+void Scene_SetExitFade(struct PlayState* play);               // 0x22A5E8
 s32 Play_SetCameraAtEyeUp(struct PlayState* play, s16 camId, Vec3f* at, Vec3f* eye, Vec3f* up); // 0x4A758C
 s32 Player_UpdateOverrideInput(struct PlayState* play, struct PlayerOverrideInputEntry* entry,
                                f32 distXZRange);                               // 0x449F4C

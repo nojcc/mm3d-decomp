@@ -4,6 +4,7 @@
  * in zeldaret/oot3d, and MM3D's third argument (-1) of Message_BombersNotebookQueueEvent; MM3D inlines every call of
  * EnMaYts_SetFaceExpression and armlink removed it (symbols/removed.csv). EnMaYts_SetupDialogueHandler is static: MM3D
  * inlines it.
+ * EnMaYts_ChooseNextDialogue is static: MM3D inlines it in EnMaYts_DialogueHandler.
  */
 #include "game/actors/En_Ma_Yts/z_en_ma_yts.h"
 
@@ -78,6 +79,83 @@ void EnMaYts_StartDialogue(EnMaYts* self, PlayState* play) {
         EnMaYts_SetupDialogueHandler(self);
     } else if (ABS_ALT(sp26) < 0x4000) {
         Actor_OfferTalk(&self->actor, play, 120.0f);
+    }
+}
+
+static void EnMaYts_ChooseNextDialogue(EnMaYts* self, PlayState* play) {
+    if (Message_ShouldAdvance(play)) {
+        switch (self->textId) {
+            case 0x335F:
+                EnMaYts_SetFaceExpression(self, 0, 2);
+                Message_StartTextbox(play, 0x3360, &self->actor);
+                self->textId = 0x3360;
+                break;
+
+            case 0x3360:
+                EnMaYts_SetFaceExpression(self, 4, 3);
+                Message_StartTextbox(play, 0x3361, &self->actor);
+                self->textId = 0x3361;
+                Message_BombersNotebookQueueEvent(play, BOMBERS_NOTEBOOK_EVENT_MET_ROMANI, -1);
+                break;
+
+            case 0x3363:
+                EnMaYts_SetFaceExpression(self, 1, 1);
+                Message_StartTextbox(play, 0x3364, &self->actor);
+                self->textId = 0x3364;
+                break;
+
+            case 0x3364:
+                EnMaYts_SetFaceExpression(self, 4, 2);
+                Message_StartTextbox(play, 0x3365, &self->actor);
+                self->textId = 0x3365;
+                Message_BombersNotebookQueueEvent(play, BOMBERS_NOTEBOOK_EVENT_MET_ROMANI, -1);
+                break;
+
+            case 0x3367:
+                EnMaYts_SetFaceExpression(self, 4, 3);
+                Message_StartTextbox(play, 0x3368, &self->actor);
+                self->textId = 0x3368;
+                Message_BombersNotebookQueueEvent(play, BOMBERS_NOTEBOOK_EVENT_MET_ROMANI, -1);
+                break;
+
+            case 0x3369:
+                EnMaYts_SetFaceExpression(self, 0, 0);
+                Message_StartTextbox(play, 0x336A, &self->actor);
+                self->textId = 0x336A;
+                break;
+
+            case 0x336A:
+                EnMaYts_SetFaceExpression(self, 3, 3);
+                Message_StartTextbox(play, 0x336B, &self->actor);
+                self->textId = 0x336B;
+                Message_BombersNotebookQueueEvent(play, BOMBERS_NOTEBOOK_EVENT_MET_ROMANI, -1);
+                break;
+
+            default:
+                break;
+        }
+    }
+}
+
+void EnMaYts_DialogueHandler(EnMaYts* self, PlayState* play) {
+    switch (Message_GetState(&play->msgCtx)) {
+        case TEXT_STATE_EVENT:
+            EnMaYts_ChooseNextDialogue(self, play);
+            break;
+
+        case TEXT_STATE_DONE:
+            if (Message_ShouldAdvance(play)) {
+                EnMaYts_SetupStartDialogue(self);
+            }
+            break;
+
+        case TEXT_STATE_NONE:
+        case TEXT_STATE_NEXT:
+        case TEXT_STATE_CLOSING:
+        case TEXT_STATE_FADING:
+        case TEXT_STATE_CHOICE:
+        default:
+            break;
     }
 }
 }

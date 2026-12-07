@@ -5,7 +5,11 @@
  * static (MM3D inlines it), unk_2B4 steps by unk_2B2 times 2/3 rounded (STEP_30FPS), the timers are 60 and 15 (mm's
  * 40
  * and 10), the turn on an OC hit is 0x1555 (0x2000 times 2/3) while the turn on an AT hit stays 0x2000, and\n *
- * func_800B3030 takes an extra argument (11). */
+ * func_800B3030 takes an extra argument (11).
+ * func_80897520, with func_80897390 and func_80897648 (static: MM3D inlines them). MM3D's there: no writes of the
+ * sphere collider's acFlags (mm sets and clears AC_ON), Link within 700 units (mm's 740), and unk_2B0 timers of 24
+ * and 12 (mm's 16 and 8).
+ */
 #include "game/actors/En_Peehat/z_en_peehat.h"
 
 extern "C" {
@@ -72,6 +76,61 @@ void func_80897A94(EnPeehat* self, PlayState* play) {
             self->actor.world.rot.y += 0x1555;
         }
         self->unk_2B0 = 15;
+    }
+}
+
+static void func_80897390(EnPeehat* self, PlayState* play) {
+    s32 i;
+    s16 phi_s2 = BINANG_ROT180(self->actor.yawTowardsPlayer);
+    Actor* actor;
+
+    self->colliderCylinder.base.acFlags &= ~AC_HIT;
+
+    for (i = 3 - self->unk_2AC; i > 0; i--) {
+        actor = Actor_SpawnAsChild(&play->actorCtx, &self->actor, play, ACTOR_EN_PEEHAT, self->actor.world.pos.x,
+                                   self->actor.world.pos.y + 50.0f, self->actor.world.pos.z, 0, phi_s2, 0, 1);
+        phi_s2 += 0x5555;
+
+        if (actor != NULL) {
+            (self->unk_2AC)++;
+        }
+    }
+
+    self->unk_2B0 = 12;
+    Actor_PlaySfx(&self->actor, NA_SE_EN_PIHAT_DAMAGE);
+}
+
+static void func_80897648(EnPeehat* self) {
+    if (self->actionFunc != func_80898454) {
+        FUN_0046bf8c(&self->skelAnime, OBJECT_PH_ANIM_0009C4, 0.0f, 3.0f,
+                     FUN_00240c0c(&self->skelAnime, OBJECT_PH_ANIM_0009C4), ANIMMODE_ONCE, 0.0f);
+    }
+    self->unk_2B0 = 24;
+    Actor_PlaySfx(&self->actor, NA_SE_EN_PIHAT_UP);
+    self->actionFunc = func_808976DC;
+}
+
+void func_80897520(EnPeehat* self, PlayState* play) {
+    if (!gCommonData.save.isNight) {
+        self->actor.flags |= ACTOR_FLAG_ATTENTION_ENABLED;
+        if (self->actor.xzDistToPlayer < 700.0f) {
+            func_80897648(self);
+        } else {
+            Math_StepToF(&self->actor.shape.yOffset, -1000.0f, 10.0f);
+        }
+    } else {
+        self->actor.flags &= ~ACTOR_FLAG_ATTENTION_ENABLED;
+        Math_StepToF(&self->actor.shape.yOffset, -1000.0f, 50.0f);
+        if (self->unk_2B0 != 0) {
+            self->unk_2B0--;
+            if (self->unk_2B0 & 4) {
+                Math_StepToF(&self->unk_2C4, 0.205f, 0.235f);
+            } else {
+                Math_StepToF(&self->unk_2C4, 0.0f, 0.005f);
+            }
+        } else if (self->colliderCylinder.base.acFlags & AC_HIT) {
+            func_80897390(self, play);
+        }
     }
 }
 }
