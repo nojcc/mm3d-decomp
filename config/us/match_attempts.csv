@@ -728,3 +728,8 @@ run,address,name,outcome,words_off,reason
 7,002ac0b8,func_8096A1E8,match,,"MM3D clears a byte at skeleton+0x89 after Animation_MorphToLoop, which takes an index"
 7,0037d1b4,EnHakurock_Stalactite_Fall,match,,MM3D breaks a stalactite that bounces off the player; timer 15 set after the position
 7,00531054,EnInvadepohDemo_Cow_FollowPath,match,,cutscene frames x1.5 rounded up (343/421/521 to 515/632/782)
+7,0033a3b8,EnEncount1_SpawnActor,match,,MM3D compares spawnActiveMax <= spawnActiveCount (operand order); actor tables extern
+7,0037d658,EnKaizoku_SpinAttack,near_miss,67,"game addresses curFrame/playSpeed from skeleton+0x3C (one extra add shifts the pool); MM3D frames 18.6/27/30, timers x1.5"
+7,001eba60,DynaPolyActor_TransformCarriedActor,match,,early returns return wasUpdated (still false); RotY helper inlined
+7,001f14ec,DynaPolyActor_UpdateCarriedActorPos,match,,transforms world.pos in place (no temp copy); MM3D's MtxF is 3x4
+7,00500898,CollisionCheck_AC_QuadVsSphere,near_miss,5,"register order in the shared-flags test and SetATvsAC args; MM3D keeps Collider_QuadSetNearestAC out of line (own TU), triangles on the stack"

@@ -83,11 +83,21 @@ typedef struct WaterBox {
     /* 0x8 */ s16 zLength;
 } WaterBox;
 
+// From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64bgcheck.h.
+typedef struct ScaleRotPos {
+    /* 0x00 */ Vec3f scale;
+    /* 0x0C */ Vec3s rot;
+    /* 0x14 */ Vec3f pos;
+} ScaleRotPos; // size = 0x20
+
 // A DynaPolyActor's collision in the scene's DynaCollisionContext; the N64 game's layout as far as it is known.
 typedef struct BgActor {
     /* 0x00 */ struct Actor* actor;
     /* 0x04 */ struct CollisionHeader* colHeader;
-    /* 0x08 */ char unk_08[0x64];
+    /* 0x08 */ char unk_08[0xC];
+    /* 0x14 */ ScaleRotPos prevTransform;
+    /* 0x34 */ ScaleRotPos curTransform;
+    /* 0x54 */ char unk_54[0x18];
 } BgActor; // size = 0x6C
 
 typedef struct DynaCollisionContext {
