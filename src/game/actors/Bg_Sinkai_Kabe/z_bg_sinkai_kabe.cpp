@@ -1,7 +1,8 @@
 /* armcc 5.04 b82 matched TU. */
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_Bg_Sinkai_Kabe/z_bg_sinkai_kabe.c.
- * Function body as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's: the collision
+ * Function bodies as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d (BgSinkaiKabe_WaitForPlayer
+ * has no other change), and MM3D's in BgSinkaiKabe_Init: the collision
  * header comes from the actor's object by index (FUN_00334434), where mm names gPinnacleRockPythonDenCol, and mm's
  * file-level sCurrentPythonIndex is PlayState's unk_CD70 in MM3D. Actor_SpawnAsChildAndCutscene takes MM3D's
  * extra last argument (1). mm's pads, for IDO's stack, are left out. */
@@ -81,4 +82,30 @@ void BgSinkaiKabe_Init(Actor* thisx, PlayState* play) {
     self->actionFunc = BgSinkaiKabe_WaitForPlayer;
 }
 #endif
+
+void BgSinkaiKabe_WaitForPlayer(BgSinkaiKabe* self, PlayState* play) {
+    if (self->deepPython != NULL) {
+        if (self->deepPython->update != NULL) {
+            EnDragon* dragon = (EnDragon*)self->deepPython;
+
+            if (dragon->action == DEEP_PYTHON_ACTION_IDLE) {
+                Player* player = GET_PLAYER(play);
+
+                if ((self->dyna.actor.xzDistToPlayer < 500.0f) ||
+                    ((ABS_ALT(BINANG_SUB(self->dyna.actor.yawTowardsPlayer, self->dyna.actor.world.rot.y)) < 0x2000) &&
+                     (self->dyna.actor.xzDistToPlayer < 700.0f))) {
+                    if (fabsf(self->dyna.actor.world.pos.y - player->actor.world.pos.y) < 400.0f) {
+                        dragon->action = DEEP_PYTHON_ACTION_EXTEND;
+                    }
+                }
+            }
+        } else {
+            self->deepPython = NULL;
+        }
+    }
+
+    if (self->deepPython == NULL) {
+        Actor_Kill(&self->dyna.actor);
+    }
+}
 }

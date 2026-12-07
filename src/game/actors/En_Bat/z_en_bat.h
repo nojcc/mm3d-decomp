@@ -22,7 +22,9 @@ typedef struct EnBat {
     /* 0x200 */ s16 timer;
     /* 0x202 */ s16 pitchTarget;
     /* 0x204 */ s16 yawTarget;
-    /* 0x206 */ char unk_206[0x32];
+    /* 0x206 */ char unk_206[0xA];
+    /* 0x210 */ f32 drawDmgEffAlpha;
+    /* 0x214 */ char unk_214[0x24];
     /* 0x238 */ ColliderSphere collider;
     /* 0x2A0 */ SkelAnime skelAnime; // MM3D's; mm's bat has no skeleton
 } EnBat;

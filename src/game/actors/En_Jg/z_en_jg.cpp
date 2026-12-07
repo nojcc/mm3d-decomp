@@ -1,8 +1,8 @@
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Jg/z_en_jg.c.
  * Function bodies unchanged but for `this`, which is `self` in C++ as in zeldaret/oot3d; EnJg_GoronShrineIdle inlines
- * EnJg_GetStartingConversationTextId, static here. EnJg_GetNextTextId queues the cutscene with MM3D's second argument,
- * 1. */
+ * EnJg_GetStartingConversationTextId, static here. EnJg_GetNextTextId and EnJg_SetupGoronShrineCheer queue the
+ * cutscene with MM3D's second argument, 1. */
 #include "game/actors/En_Jg/z_en_jg.h"
 
 extern "C" {
@@ -180,6 +180,39 @@ s32 EnJg_GetNextTextId(EnJg* self) {
 
         default:
             return 0;
+    }
+}
+
+void EnJg_SetupGoronShrineCheer(EnJg* self) {
+    CutsceneManager_Stop(self->csId);
+    if (self->focusedShrineGoronParam == 10) {
+        if (CutsceneManager_GetCurrentCsId() == CS_ID_GLOBAL_TALK) {
+            self->actionFunc = EnJg_GoronShrineTalk;
+        } else {
+            self->csId = CS_ID_GLOBAL_TALK;
+        }
+    } else {
+        self->csId = CutsceneManager_GetAdditionalCsId(self->csId);
+        if (CutsceneManager_GetCurrentCsId() == CS_ID_GLOBAL_TALK) {
+            CutsceneManager_Stop(CS_ID_GLOBAL_TALK);
+        }
+    }
+
+    CutsceneManager_Queue(self->csId, 1);
+    self->actionFunc = EnJg_GoronShrineCheer;
+
+    switch (self->textId) {
+        case 0xDD0:
+        case 0xDD2:
+        case 0xDD3:
+        case 0xDD4:
+        case 0xDD6:
+            self->flags |= FLAG_SHRINE_GORON_ARMS_RAISED;
+            break;
+
+        default:
+            self->flags &= ~FLAG_SHRINE_GORON_ARMS_RAISED;
+            break;
     }
 }
 }

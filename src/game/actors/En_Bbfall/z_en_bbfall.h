@@ -22,13 +22,19 @@ typedef struct EnBbfall {
     /* 0x561 */ u8 isBgCheckCollisionEnabled;
     /* 0x562 */ char unk_562[0x2];
     /* 0x564 */ s16 timer;
-    /* 0x566 */ char unk_566[0x13E];
+    /* 0x566 */ char unk_566[0x2];
+    /* 0x568 */ f32 flameScaleY;
+    /* 0x56C */ f32 flameScaleX;
+    /* 0x570 */ char unk_570[0x134];
     /* 0x6A4 */ ColliderJntSph collider;
 } EnBbfall;
 
 #define NA_SE_EN_BUBLEFALL_APPEAR 0x1000685
 #define NA_SE_EN_BUBLE_MOUTH 0x1000531    // SFX_FLAG folded in
 #define NA_SE_EN_BUBLEFALL_FIRE 0x1000537 // SFX_FLAG folded in, as mm's call subtracts it
+
+// MM3D's conversion of a step per frame at 20 frames a second to one at 30, rounded away from zero.
+#define STEP_30FPS(x) (((x) > 0) ? (s32)((x) * 2.0f / 3.0f + 0.5f) : (s32)((x) * 2.0f / 3.0f - 0.5f))
 
 void EnBbfall_Emerge(EnBbfall* self, PlayState* play); // 0x270134
 void EnBbfall_Fly(EnBbfall* self, PlayState* play);    // 0x55F5EC

@@ -19,7 +19,7 @@ typedef struct EnWiz {
     /* 0x0280 */ char unk_280[0x18B0];
     /* 0x1B30 */ EnWizActionFunc actionFunc;
     /* 0x1B34 */ s16 action;
-    /* 0x1B36 */ char unk_1B36[0x2];
+    /* 0x1B36 */ s16 timer;
     /* 0x1B38 */ s16 introCutsceneTimer;
     /* 0x1B3A */ s16 fightState;
     /* 0x1B3C */ char unk_1B3C[0x2];
@@ -49,6 +49,9 @@ typedef struct EnWiz {
 #define EN_WIZ_FIGHT_STATE_FIRST_PHASE 0
 #define EN_WIZ_FIGHT_STATE_SECOND_PHASE_GHOSTS_COPY_WIZROBE 2
 #define EN_WIZ_ACTION_DAMAGED 4
+#define EN_WIZ_ACTION_DISAPPEAR 3
+#define EN_WIZ_ANIM_IDLE 0
+#define NA_SE_EN_WIZ_DISAPPEAR 0x10004DF // SFX_FLAG folded in
 #define EN_WIZ_INTRO_CS_DISAPPEAR 6
 #define EN_WIZ_INTRO_CS_END 7
 #define EN_WIZ_ANIM_WIND_UP 3

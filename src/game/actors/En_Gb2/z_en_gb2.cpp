@@ -4,7 +4,8 @@
  * Function bodies as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's edits: func_80B10B5C
  * offers talk within 700 where mm's offers it within 300, and on the auto-accepted talk sets csIdIndex before it
  * clears unk_26C's 0x20 (mm's clears it first); func_80B11268 stores csIdList[0] before csIdIndex (mm's sets
- * csIdIndex first). */
+ * csIdIndex first); func_80B0FEBC offers talk within 700 (mm's 300) and, after it ends the ocarina for the Song of
+ * Healing, calls the MM3D-only FUN_001d8a2c(0). */
 #include "game/actors/En_Gb2/z_en_gb2.h"
 
 extern "C" {
@@ -101,6 +102,23 @@ void func_80B11268(EnGb2* self, PlayState* play) {
         } else {
             self->actionFunc = func_80B111AC;
         }
+    }
+}
+
+void func_80B0FEBC(EnGb2* self, PlayState* play) {
+    if ((play->msgCtx.ocarinaMode == OCARINA_MODE_EVENT) && (play->msgCtx.lastPlayedSong == OCARINA_SONG_HEALING)) {
+        play->msgCtx.ocarinaMode = OCARINA_MODE_END;
+        FUN_001d8a2c(0);
+        SET_EVENTINF(EVENTINF_47);
+        self->textId = 0x14D1;
+        self->unk_288 = 10;
+    }
+
+    if (Actor_TalkOfferAccepted(&self->actor, &play->state)) {
+        Message_StartTextbox(play, self->textId, &self->actor);
+        self->actionFunc = func_80B0FFA8;
+    } else if ((self->actor.xzDistToPlayer < 700.0f) || self->actor.isLockedOn) {
+        Actor_OfferTalkNearColChkInfoCylinder(&self->actor, play);
     }
 }
 }

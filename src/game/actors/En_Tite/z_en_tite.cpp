@@ -2,7 +2,10 @@
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Tite/z_en_tite.c.
  * Function bodies unchanged but for `this`, which is `self` in C++ as in zeldaret/oot3d.
- * func_80893ADC, func_80893B10 and func_80893B70 are static: MM3D inlines them. */
+ * func_80893ADC, func_80893B10 and func_80893B70 are static: MM3D inlines them, as it does func_80893A18,
+ * func_80893A34 and func_808956FC, static too. func_80895738 sets unk_2BC to 150 on landing (mm's 100, 20 to 30
+ * frames a second), turns by 2/3 of mm's step a frame, and func_808956FC sets the upward velocity before clearing
+ * BGCHECKFLAG_GROUND, where mm clears it first. */
 #include "game/actors/En_Tite/z_en_tite.h"
 
 extern "C" {
@@ -70,5 +73,67 @@ void func_8089484C(EnTite* self) {
         Actor_PlaySfx(&self->actor, NA_SE_EN_TEKU_JUMP);
     }
     self->actionFunc = func_80894910;
+}
+
+static s32 func_80893A34(EnTite* self, PlayState* play) {
+    if ((self->actor.params == ENTITE_MINUS_2) && (self->actor.bgCheckFlags & BGCHECKFLAG_GROUND) &&
+        (SurfaceType_GetFloorType(&play->colCtx, self->actor.floorPoly, self->actor.floorBgId) == FLOOR_TYPE_5)) {
+        return true;
+    }
+    return false;
+}
+
+static void func_80893A18(EnTite* self) {
+    self->collider.base.colMaterial = COL_MATERIAL_HIT6;
+    self->collider.base.acFlags &= ~AC_HARD;
+}
+
+static void func_808956FC(EnTite* self) {
+    self->unk_2BC = -1;
+    self->actor.velocity.y = 7.5f;
+    self->actor.bgCheckFlags &= ~BGCHECKFLAG_GROUND;
+    func_80893A18(self);
+}
+
+void func_80895738(EnTite* self, PlayState* play) {
+    func_80893BCC(self, play);
+    if (self->collider.base.atFlags & AT_HIT) {
+        self->collider.base.atFlags &= ~AT_HIT;
+        self->actor.world.rot.y = BINANG_ROT180(self->actor.yawTowardsPlayer);
+        if (self->collider.base.atFlags & AT_BOUNCED) {
+            func_808956FC(self);
+        }
+    } else if (self->actor.bgCheckFlags & BGCHECKFLAG_WALL) {
+        self->actor.world.rot.y = BINANG_SUB((self->actor.wallYaw * 2) - self->actor.world.rot.y, 0x8000);
+    }
+
+    if (self->unk_2BC == -1) {
+        Math_StepToF(&self->actor.speed, 0.0f, 0.3f);
+        if (self->actor.bgCheckFlags & BGCHECKFLAG_GROUND) {
+            self->actor.world.rot.y = self->actor.shape.rot.y;
+            func_80893ED4(self);
+            self->unk_2BC = 150;
+        }
+    } else if (self->unk_2BC > 0) {
+        self->unk_2BC--;
+        Math_StepToF(&self->actor.speed, 10.0f, 0.3f);
+        self->actor.flags |= ACTOR_FLAG_SFX_FOR_PLAYER_BODY_HIT;
+        CollisionCheck_SetAT(play, &play->colChkCtx, &self->collider.base);
+        if (!func_80893A34(self, play)) {
+            self->unk_2BC = 0;
+        }
+    } else if ((self->unk_2BC == 0) && Math_StepToF(&self->actor.speed, 0.0f, 0.3f)) {
+        self->actor.world.rot.y = self->actor.shape.rot.y;
+        func_80893A18(self);
+        if ((Player_GetMask(play) == PLAYER_MASK_STONE) || (self->actor.xzDistToPlayer > 450.0f) ||
+            (self->actor.playerHeightRel > 80.0f)) {
+            func_80893ED4(self);
+        } else if (!Actor_IsFacingPlayer(&self->actor, 0x2328)) {
+            func_808945EC(self);
+        } else {
+            func_80893A9C(self, play);
+        }
+    }
+    self->actor.shape.rot.y += TRUNCF_BINANG(self->actor.speed * 768.0f * 2.0f / 3.0f);
 }
 }

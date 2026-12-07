@@ -9,12 +9,22 @@
 extern "C" {
 #endif
 
+struct EnRz;
+
+typedef void (*EnRzActionFunc)(struct EnRz*, PlayState*);
+
 typedef struct EnRz {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x844];
+    /* 0x1F8 */ char unk_1F8[0x7E4];
+    /* 0x9DC */ ColliderCylinder collider;
+    /* 0xA34 */ char unk_A34[0x4];
+    /* 0xA38 */ s16 eyeIndex;
+    /* 0xA3A */ s16 blinkTimer;
     /* 0xA3C */ Vec3f shadowPos;
     /* 0xA48 */ char unk_A48[0x2];
     /* 0xA4A */ u16 animIndex;
+    /* 0xA4C */ char unk_A4C[0xC];
+    /* 0xA58 */ EnRzActionFunc actionFunc;
 } EnRz;
 
 #define EN_RZ_ANIM_LINK_DANCE 10

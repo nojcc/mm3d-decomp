@@ -1,6 +1,8 @@
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Rz/z_en_rz.c.
- * Function body as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d. */
+ * Function bodies as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's: EnRz_Update's
+ * blink uses MM3D's frame-scaled Rand_S16Offset (FUN_001f7488, same arguments) and tests `eyeIndex >= 3` (cmp #3,
+ * where mm's `> 2` gives cmp #2); CollisionCheck_SetOC is FUN_002130a4. */
 #include "game/actors/En_Rz/z_en_rz.h"
 
 extern "C" {
@@ -31,4 +33,24 @@ void EnRz_ActorShadowFunc(Actor* thisx, Lights* mapper, PlayState* play) {
     self->actor.scale.x = 0.01f;
 }
 #endif
+
+void EnRz_Update(Actor* thisx, PlayState* play) {
+    EnRz* self = (EnRz*)thisx;
+
+    Collider_UpdateCylinder(&self->actor, &self->collider);
+    FUN_002130a4(play, &play->colChkCtx, &self->collider.base);
+    Actor_MoveWithGravity(&self->actor);
+    Actor_UpdateBgCheckInfo(play, &self->actor, 40.0f, 25.0f, 40.0f, UPDBGCHECKINFO_FLAG_1 | UPDBGCHECKINFO_FLAG_4);
+
+    self->actionFunc(self, play);
+
+    if (DECR(self->blinkTimer) == 0) {
+        self->blinkTimer = FUN_001f7488(60, 60);
+    }
+
+    self->eyeIndex = self->blinkTimer;
+    if (self->eyeIndex >= 3) {
+        self->eyeIndex = 0;
+    }
+}
 }

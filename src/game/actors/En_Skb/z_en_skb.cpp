@@ -1,0 +1,29 @@
+/* armcc 5.04 b82 matched TU. */
+/* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
+ * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Skb/z_en_skb.c.
+ * Function body unchanged but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's edits: the
+ * end-of-animation check is FUN_004cfac0(skel, endFrame, 2/3) where mm's is Animation_OnFrame(skel, endFrame),
+ * and gravity is set before shape.rot.x (mm's sets shape.rot.x first). */
+#include "game/actors/En_Skb/z_en_skb.h"
+
+extern "C" {
+
+void func_80995818(EnSkb* self, PlayState* play) {
+    s32 i;
+
+    Math_ApproachF(&self->actor.shape.shadowScale, 25.0f, 1.0f, 2.5f);
+    Math_SmoothStepToS(&self->actor.shape.rot.x, 0, 0x10, 0x7D0, 0x64);
+    if (FUN_004cfac0(&self->skelAnime, self->skelAnime.endFrame, 2.0f / 3)) {
+        self->actor.gravity = -2.0f;
+        self->actor.shape.rot.x = 0;
+        func_80995A30(self);
+    }
+
+    if (self->actor.bgCheckFlags & BGCHECKFLAG_GROUND_TOUCH) {
+        self->actor.speed = 0.0f;
+        for (i = 0; i < 10; i++) {
+            func_809947B0(play, self, &self->actor.world.pos);
+        }
+    }
+}
+}

@@ -12,6 +12,9 @@ extern "C" {
 #define WEEKEVENTREG_TALKED_TO_CANYON_GUARD_WITH_NO_MASK PACK_WEEKEVENTREG_FLAG(80, 0x20)
 #define WEEKEVENTREG_TALKED_TO_CANYON_GUARD_WITH_CAPTAINS_HAT PACK_WEEKEVENTREG_FLAG(80, 0x40)
 
+#define EVENTINF_47 0x47
+#define SET_EVENTINF(flag) (gCommonData.save.eventInf[(flag) >> 4] |= (1 << ((flag) & 0xF)))
+
 struct EnGb2;
 
 typedef void (*EnGb2ActionFunc)(struct EnGb2*, PlayState*);
@@ -20,7 +23,8 @@ typedef struct EnGb2 {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ char unk_1F8[0x49C];
     /* 0x694 */ EnGb2ActionFunc actionFunc;
-    /* 0x698 */ char unk_698[0x5C];
+    /* 0x698 */ ColliderCylinder collider;
+    /* 0x6F0 */ Actor* unk_268;
     /* 0x6F4 */ u16 unk_26C;
     /* 0x6F6 */ u16 textId;
     /* 0x6F8 */ char unk_6F8[0x12];
@@ -32,6 +36,7 @@ typedef struct EnGb2 {
 } EnGb2;
 
 void EnGb2_Draw(Actor* thisx, PlayState* play);   // 0x39922C
+void func_80B0FFA8(EnGb2* self, PlayState* play); // 0x546B18
 void func_80B10DAC(EnGb2* self, PlayState* play); // 0x546A4C
 void func_80B11048(EnGb2* self, PlayState* play); // 0x2B7D6C
 void func_80B111AC(EnGb2* self, PlayState* play); // 0x2B7DF0

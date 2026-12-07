@@ -2,15 +2,18 @@
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Pp/z_en_pp.c.
  * Function body as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's frame count: the
- * ice holds its sound for 90 frames (mm's 60). EnPp_SetupCharge and EnPp_SetupIdle are static because MM3D inlines
- * them. EnPp_Jump: mm ends the jump when curFrame (read before SkelAnime_Update) reaches animEndFrame; MM3D asks
+ * ice holds its sound for 90 frames (mm's 60). EnPp_SetupIdle is static because MM3D inlines it.
+ * EnPp_SetupCharge is not: MM3D inlines it too, but EnPp_Bounced (z_en_pp_2.cpp) calls its out-of-line copy.
+ * EnPp_Jump: mm ends the jump when curFrame (read before SkelAnime_Update) reaches animEndFrame; MM3D asks
  * FUN_0022dc60 (Animation_OnFrame with its 2/3 step) whether animEndFrame is this frame, so curFrame is not read.
- * EnPp_Dead spawns its dust every 5 frames (mm's 3). */
+ * EnPp_Dead spawns its dust every 5 frames (mm's 3). EnPp_Fragment_Move: the body fragment's type is 13 (mm's 8;
+ * MM3D numbers the limbs differently), and mm's `world.pos.y < (waterSurface + 5.0f)` is written
+ * `(waterSurface + 5.0f) > world.pos.y`. */
 #include "game/actors/En_Pp/z_en_pp.h"
 
 extern "C" {
 
-static void EnPp_SetupCharge(EnPp* self) {
+void EnPp_SetupCharge(EnPp* self) {
     self->secondaryTimer = self->timer = 0;
     self->actionVar.isCharging = false;
     EnPp_ChangeAnim(self, EN_PP_ANIM_TURN_TO_FACE_PLAYER);
@@ -129,6 +132,54 @@ void EnPp_Dead(EnPp* self, PlayState* play) {
             Item_DropCollectibleRandom(play, NULL, &self->actor.world.pos, 0xE0);
         }
 
+        Actor_Kill(&self->actor);
+    }
+}
+
+void EnPp_Fragment_Move(EnPp* self, PlayState* play) {
+    Vec3f splashPos;
+    WaterBox* waterBox;
+    f32 waterSurface;
+    s32 i;
+
+    SkelAnime_Update(&self->skelAnime);
+
+    // Updates the positions of the blue flames for this fragment. The body fragment has 10 flames, while all other
+    // fragments only have a single flame.
+    if (EN_PP_GET_TYPE(&self->actor) == EN_PP_TYPE_FRAGMENT_BODY) {
+        self->fragmentFlameCount = ARRAY_COUNT(self->fragmentFlamesPos);
+        for (i = 0; i < ARRAY_COUNT(self->fragmentFlamesPos); i++) {
+            Math_Vec3f_Copy(&self->fragmentFlamesPos[i], &self->fragmentPos);
+            self->fragmentFlamesPos[i].x += Math_SinS(0xCCC * i) * 15.0f;
+            self->fragmentFlamesPos[i].y += -5.0f;
+            self->fragmentFlamesPos[i].z += Math_CosS(0xCCC * i) * 15.0f;
+        }
+    } else {
+        Math_Vec3f_Copy(&self->fragmentFlamesPos[0], &self->fragmentPos);
+        self->fragmentFlameCount = 1;
+        self->actor.shape.rot.x += self->fragmentAngularVelocity.x;
+        self->actor.shape.rot.z += self->fragmentAngularVelocity.z;
+    }
+
+    if (BgCheck_GetWaterSurfaceNoBgIdAlt(play, &play->colCtx, self->actor.world.pos.x, self->actor.world.pos.z,
+                                         &waterSurface, &waterBox) &&
+        ((waterSurface + 5.0f) > self->actor.world.pos.y)) {
+        self->timer = 0;
+        if (EN_PP_GET_TYPE(&self->actor) == EN_PP_TYPE_FRAGMENT_BODY) {
+            for (i = 0; i < 6; i++) {
+                Math_Vec3f_Copy(&splashPos, &self->actor.world.pos);
+                splashPos.x += Rand_CenteredFloat(10 + (5 * i));
+                splashPos.z += Rand_CenteredFloat(40 + (5 * i));
+                EffectSsGSplash_Spawn(play, &splashPos, NULL, NULL, 0, (Rand_ZeroOne() * 100.0f) + 400.0f);
+            }
+        } else {
+            EffectSsGSplash_Spawn(play, &self->actor.world.pos, NULL, NULL, 0, 400);
+        }
+
+        SoundSource_PlaySfxAtFixedWorldPos(play, &self->actor.world.pos, 50, NA_SE_EV_BOMB_DROP_WATER);
+    }
+
+    if ((self->timer == 0) || (self->actor.bgCheckFlags & BGCHECKFLAG_GROUND)) {
         Actor_Kill(&self->actor);
     }
 }

@@ -80,4 +80,24 @@ void EnWiz_Dance(EnWiz* self, PlayState* play) {
         EnWiz_SetupWindUp(self);
     }
 }
+
+void EnWiz_SetupDisappear(EnWiz* self) {
+    if (self->action != EN_WIZ_ACTION_DAMAGED) {
+        self->angularVelocity = 0x2710;
+        self->timer = 0;
+        EnWiz_ChangeAnim(self, EN_WIZ_ANIM_IDLE, false);
+        self->action = EN_WIZ_ACTION_DISAPPEAR;
+    } else {
+        self->angularVelocity = 0x2710;
+        self->actor.world.rot.y += self->angularVelocity;
+    }
+
+    self->targetPlatformLightAlpha = 0;
+    self->actor.flags |= ACTOR_FLAG_LOCK_ON_DISABLED;
+    Actor_PlaySfx(&self->actor, NA_SE_EN_WIZ_DISAPPEAR);
+    Math_SmoothStepToS(&self->angularVelocity, 0x1388, 0x64, 0x3E8, 0x3E8);
+    self->actor.world.rot.y += self->angularVelocity;
+    self->actor.flags &= ~ACTOR_FLAG_ATTENTION_ENABLED;
+    self->actionFunc = EnWiz_Disappear;
+}
 }

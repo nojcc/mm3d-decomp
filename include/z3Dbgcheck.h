@@ -13,8 +13,11 @@ struct Actor;
 #define SS_NULL 0xFFFF
 
 // A floor's kind (SurfaceType_GetFloorType); named as in the N64 game.
+#define FLOOR_TYPE_2 2
+#define FLOOR_TYPE_3 3
 #define FLOOR_TYPE_5 5
 #define FLOOR_TYPE_8 8
+#define FLOOR_TYPE_9 9
 // A wall type's flags (sWallFlags, SurfaceType_GetWallFlags)
 #define WALL_FLAG_0 (1 << 0)
 #define WALL_FLAG_1 (1 << 1)

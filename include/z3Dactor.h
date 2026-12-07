@@ -304,6 +304,7 @@ typedef struct AnimationInfoS {
 #define ACTOR_FLAG_CAN_PRESS_HEAVY_SWITCHES (1 << 17)
 #define ACTOR_FLAG_TALK_WITH_C_UP (1 << 18) // Tatl's C-up hint
 #define ACTOR_FLAG_FREEZE_EXCEPTION (1 << 20)
+#define ACTOR_FLAG_SFX_FOR_PLAYER_BODY_HIT (1 << 24)
 #define ACTOR_FLAG_CAN_PRESS_SWITCHES (1 << 26)
 // MM3D's actor ids, as far as the C compares them (func_800BC444); mm's names, MM3D's numbers.
 #define ACTOR_EN_BOM 0x9
@@ -327,6 +328,7 @@ typedef struct AnimationInfoS {
 #define ACTOR_EN_ELFORG 0x145   // mm's 0x1B0
 #define ACTOR_OBJ_KINOKO 0x1CA  // mm's 0x23B
 #define ACTOR_OBJ_ICE_POLY 0x63 // mm's 0x8E
+#define ACTOR_EN_RACEDOG 0x17E  // mm's 0x1EE
 #define ACTOR_EN_BIGPO 0x197    // mm's 0x208
 #define ACTOR_EN_BSB 0x21E      // mm's 0x28F
 #define ACTOR_EN_SKB 0xA0       // mm's 0xED

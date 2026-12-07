@@ -32,6 +32,8 @@
 #define ITEM_MASK_DEKU 0x32
 #define ITEM_MASK_FIERCE_DEITY 0x35
 #define ITEM_MASK_BUNNY 0x39
+#define ITEM_SKULL_TOKEN 0x6E
+#define ITEM_MASK_COUPLE 0x3F
 #define ITEM_MASK_KAMARO 0x43
 #define ITEM_NONE 0xFF
 #define SLOT_OCARINA 0 // SaveData.items
