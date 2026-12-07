@@ -2,8 +2,9 @@
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/code/z_camera.c.
  * Function bodies unchanged but for Camera_AddQuake's y, an s32 in MM3D (it is narrowed at the call), and
- * Camera_ScaledStepToCeilF, which in MM3D first limits stepScale to 1.0f. Camera_fabsf and Camera_SetStateFlag are
- * static: MM3D inlines them and has no copy of its own. */
+ * Camera_ScaledStepToCeilF, which in MM3D first limits stepScale to 1.0f, and Camera_CalcDefaultPitch, which in MM3D
+ * takes a fifth argument that, when set, steps the pitch as if it were decreasing. Camera_fabsf and Camera_SetStateFlag
+ * are static: MM3D inlines them and has no copy of its own. */
 #include "global.h"
 
 extern "C" {
@@ -67,6 +68,37 @@ s16 Camera_SetFinishedFlag(Camera* camera) {
         return camera->camId;
     }
 }
+
+#ifdef NON_MATCHING
+// 26 words off: armcc inlines Camera_ScaledStepToCeilS, which the game calls (a tail call), even with this
+// function defined first.
+s16 Camera_CalcDefaultPitch(Camera* camera, s16 pitch, s16 flatSurfacePitchTarget, s16 slopePitchAdj, s32 arg4) {
+    f32 attenuation;
+    f32 pitchStepScale;
+    f32 t;
+    s16 slopePitchAdjAttenuated;
+    s16 pitchMag = ABS(pitch);
+    s16 pitchTarget;
+
+    // if slopePitchAdj is positive, then it is attenuated by a factor of Math_CosS(slopePitchAdj)
+    slopePitchAdjAttenuated =
+        (slopePitchAdj > 0) ? TRUNCF_BINANG(Math_CosS(slopePitchAdj) * slopePitchAdj) : slopePitchAdj;
+    pitchTarget = flatSurfacePitchTarget - slopePitchAdjAttenuated;
+
+    if (arg4 || (ABS(pitchTarget) < pitchMag)) {
+        // pitch is decreasing
+        pitchStepScale = (1.0f / camera->pitchUpdateRateInv) * 3.0f;
+    } else {
+        // pitch is increasing
+        t = pitchMag * (1.0f / DEG_TO_BINANG(79.655f));
+        attenuation =
+            Camera_QuadraticAttenuation(0.8f, 1.0f - t); // attenuation starts above pitch = 0xB54 (16 degrees)
+        pitchStepScale = (1.0f / camera->pitchUpdateRateInv) * attenuation;
+    }
+
+    return Camera_ScaledStepToCeilS(pitchTarget, pitch, pitchStepScale, 5);
+}
+#endif
 
 s16 Camera_ScaledStepToCeilS(s16 target, s16 cur, f32 stepScale, s16 minDiff) {
     s16 diff = target - cur;

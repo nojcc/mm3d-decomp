@@ -23,10 +23,14 @@ typedef struct EnKaizoku {
     /* 0xDDE */ s16 iceTimer;
     /* 0xDE0 */ s16 drawDmgEffTimer;
     /* 0xDE2 */ s16 drawDmgEffType;
-    /* 0xDE4 */ char unk_DE4[0x14];
+    /* 0xDE4 */ char unk_DE4[0xC];
+    /* 0xDF0 */ s16 textIdOffset;
+    /* 0xDF2 */ s16 textType;
+    /* 0xDF4 */ char unk_DF4[0x4];
     /* 0xDF8 */ s16 spinAttackState;
     /* 0xDFA */ s16 swordState;
-    /* 0xDFC */ char unk_DFC[0x4];
+    /* 0xDFC */ s16 exitIndex;
+    /* 0xDFE */ s16 csId;
     /* 0xE00 */ u8 animationsDisabled;
     /* 0xE01 */ char unk_E01[0x3];
     /* 0xE04 */ f32 animEndFrame;
@@ -38,6 +42,13 @@ typedef struct EnKaizoku {
     /* 0xFD4 */ char unk_FD4[0xE0];
     /* 0x10B4 */ Vec3f rightFootPos;
     /* 0x10C0 */ Vec3f leftFootPos;
+    /* 0x10CC */ s32 cutsceneTimer;
+    /* 0x10D0 */ s16 cutsceneState;
+    /* 0x10D2 */ s16 subCamId;
+    /* 0x10D4 */ char unk_10D4[0x4];
+    /* 0x10D8 */ Vec3f subCamEye;
+    /* 0x10E4 */ Vec3f subCamAt;
+    /* 0x10F0 */ Vec3f subCamUp;
 } EnKaizoku;
 
 void EnKaizoku_Stunned(EnKaizoku* self, PlayState* play);                // 0x2C6E60
@@ -55,6 +66,22 @@ s32 EnKaizoku_ReactToPlayer(EnKaizoku* self, PlayState* play, s16 arg2); // 0x3B
 #define KAIZOKU_ACTION_JUMP 6
 #define KAIZOKU_ACTION_ROLL_BACK 7
 #define KAIZOKU_ACTION_SLASH 9
+#define KAIZOKU_ACTION_SCENE_FADE 16
+
+#define KAIZOKU_ANIM_LOWER_WEAPONS 14
+#define KAIZOKU_ANIM_15 15 // MM3D's; mm has no animation between the lowered weapons and the sword swing here
+#define KAIZOKU_ANIM_DEMONSTRATIVE_SWORD_SWING 19
+
+#define KAIZOKU_TALK_PLAYER_DEFEAT 3
+
+#define SUB_CAM_ID_DONE 0
+
+#define NA_SE_EN_LAST2_SHOUT 0x1000621 // SFX_FLAG folded in
+
+extern u16 sKaizokuTextIds[]; // 0x0067B2D4
+
+void EnKaizoku_ChangeAnim(EnKaizoku* self, s32 animIndex);   // 0x2F6234
+void EnKaizoku_PlayerLoss(EnKaizoku* self, PlayState* play); // 0x2C6A14
 void EnKaizoku_SpinAttack(EnKaizoku* self, PlayState* play); // 0x37D658
 
 #ifdef __cplusplus

@@ -36,6 +36,7 @@ extern "C" {
 
 extern struct AnimationHeader** sAnimationHeaders[]; // 0x00679174, by type then ENHORSE_ANIM_*
 
+void EnHorse_ResolveCollision(EnHorse* self, PlayState* play, CollisionPoly* colPoly);            // 0x4D8DB0
 void EnHorse_StartMovingAnimation(EnHorse* self, u8 animIndex, f32 morphFrames, f32 startFrames); // 0x515CB8
 
 #ifdef __cplusplus

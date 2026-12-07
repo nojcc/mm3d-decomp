@@ -17,7 +17,9 @@ typedef struct EnSuttari {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ char unk_1F8[0x4];
     /* 0x1FC */ EnSuttariActionFunc actionFunc;
-    /* 0x200 */ char unk_200[0x76C];
+    /* 0x200 */ char unk_200[0x4];
+    /* 0x204 */ SkelAnime skelAnime;
+    /* 0x28C */ char unk_28C[0x6E0];
     /* 0x96C */ u16 flags1;
     /* 0x96E */ u16 flags2;
     /* 0x970 */ u16 textId;
@@ -27,13 +29,22 @@ typedef struct EnSuttari {
     /* 0xABA */ s16 unk3F2; // mm's name, after its offset there
     /* 0xABC */ char unk_ABC[0x2];
     /* 0xABE */ s16 unk3F6; // mm's name, after its offset there
-    /* 0xAC0 */ char unk_AC0[0x5E];
+    /* 0xAC0 */ char unk_AC0[0x58];
+    /* 0xB18 */ s32 animIndex;
+    /* 0xB1C */ char unk_B1C[0x2];
     /* 0xB1E */ s16 csIdList[2];
     /* 0xB22 */ s16 csIdIndex;
     /* 0xB24 */ Vec3f unk_B24; // MM3D's: where func_80BACD2C puts the Bomb Shop thief back off a ledge
     /* 0xB30 */ u8 unk_B30;    // MM3D's: set where mm moves the actor with gravity
 } EnSuttari;
 
+#define SUTTARI_ANIM_1 1
+#define SUTTARI_ANIM_7 7
+#define SUTTARI_ANIM_8 8
+
+extern AnimationInfo sEnSuttariAnimationInfo[]; // 0x00683FD0, mm's sAnimationInfo
+
+void func_80BADA9C(EnSuttari* self, PlayState* play); // 0x389094
 void func_80BAAB78(EnSuttari* self, PlayState* play); // 0x4198F8
 void func_80BADD0C(EnSuttari* self, PlayState* play); // 0x3EE34C
 void func_80BACA14(EnSuttari* self, PlayState* play); // 0x2B1718

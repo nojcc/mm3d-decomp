@@ -37,4 +37,28 @@ void EnHorse_StartMovingAnimation(EnHorse* self, u8 animIndex, f32 morphFrames, 
     }
 }
 #endif
+
+#ifdef NON_MATCHING
+// 19 words off.
+void EnHorse_ResolveCollision(EnHorse* self, PlayState* play, CollisionPoly* colPoly) {
+    f32 dist;
+    f32 nx;
+    f32 ny;
+    f32 nz;
+    f32 offset;
+
+    nx = COLPOLY_GET_NORMAL(colPoly->normal.x);
+    ny = COLPOLY_GET_NORMAL(colPoly->normal.y);
+    nz = COLPOLY_GET_NORMAL(colPoly->normal.z);
+
+    if (!(Math_CosS(BINANG_ROT180(self->actor.world.rot.y - Math_Atan2S(colPoly->normal.x, colPoly->normal.z))) <
+          0.7071f)) { // cos(45 degrees)
+        dist = Math3D_DistPlaneToPos(nx, ny, nz, colPoly->dist, &self->actor.world.pos);
+        offset = (1.0f / sqrtf(SQ(nx) + SQ(nz)));
+        offset = (30.0f - dist) * offset;
+        self->actor.world.pos.x += offset * nx;
+        self->actor.world.pos.z += offset * nz;
+    }
+}
+#endif
 }

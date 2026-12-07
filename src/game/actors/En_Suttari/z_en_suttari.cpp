@@ -1,7 +1,9 @@
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Suttari/z_en_suttari.c.
  * `this` is `self` in C++ as in zeldaret/oot3d; MM3D's CutsceneManager_Queue takes a second argument. func_80BAD130
- * closes the message window with FUN_001d17fc and sets unk3F6 to 30 (mm's 20). */
+ * closes the message window with FUN_001d17fc and sets unk3F6 to 30 (mm's 20). In func_80BADA9C and its inlined
+ * func_80BAA9B4, mm's curFrame == endFrame tests are FUN_0022dc60(skel, endFrame, 2/3) with endFrame an s32 from
+ * FUN_00240c08, and the animation changes call the second copy of Actor_ChangeAnimationByInfo. */
 #include "game/actors/En_Suttari/z_en_suttari.h"
 #include "game/actors/En_Elf/z_en_elf.h"
 
@@ -191,5 +193,88 @@ void func_80BAD130(EnSuttari* self, PlayState* play) {
         }
     }
     Math_SmoothStepToS(&self->actor.shape.rot.y, self->actor.yawTowardsPlayer, 5, 0x1000, 0x100);
+}
+
+static void func_80BAA9B4(EnSuttari* self) {
+    s32 endFrame = FUN_00240c08(&self->skelAnime, sEnSuttariAnimationInfo[self->animIndex].animation);
+
+    switch (self->textId) {
+        case 0x1454:
+        case 0x1455:
+        case 0x1456:
+        case 0x1457:
+        case 0x1458:
+        case 0x1459:
+        case 0x145A:
+        case 0x145B:
+            if ((self->animIndex != SUTTARI_ANIM_8) && FUN_0022dc60(&self->skelAnime, endFrame, 2.0f / 3)) {
+                self->animIndex = SUTTARI_ANIM_8;
+                Actor_ChangeAnimationByInfo2(&self->skelAnime, sEnSuttariAnimationInfo, self->animIndex);
+            }
+            break;
+
+        default:
+            if ((self->animIndex != SUTTARI_ANIM_1) && FUN_0022dc60(&self->skelAnime, endFrame, 2.0f / 3)) {
+                self->animIndex = SUTTARI_ANIM_1;
+                Actor_ChangeAnimationByInfo2(&self->skelAnime, sEnSuttariAnimationInfo, self->animIndex);
+            }
+            break;
+    }
+}
+
+void func_80BADA9C(EnSuttari* self, PlayState* play) {
+    u8 talkstate = Message_GetState(&play->msgCtx);
+    s32 endFrame = FUN_00240c08(&self->skelAnime, sEnSuttariAnimationInfo[self->animIndex].animation);
+
+    if (self->flags1 & 1) {
+        self->unk3F2 = self->headRot.y;
+        func_80BAA9B4(self);
+    } else if ((self->animIndex == SUTTARI_ANIM_7) && FUN_0022dc60(&self->skelAnime, endFrame, 2.0f / 3)) {
+        self->animIndex = SUTTARI_ANIM_1;
+        Actor_ChangeAnimationByInfo2(&self->skelAnime, sEnSuttariAnimationInfo, self->animIndex);
+    }
+    if (talkstate == TEXT_STATE_EVENT) {
+        if (Message_ShouldAdvance(play)) {
+            if (self->flags1 & 0x400) {
+                if (self->textId == 0x29EE) {
+                    CutsceneManager_Stop(self->csIdList[self->csIdIndex]);
+                }
+                self->flags1 &= ~0x400;
+                if (self->flags2 & 1) {
+                    ((EnElf*)GET_PLAYER(play)->tatlActor)->unk_264 |= 0x10;
+                    self->flags2 &= ~1;
+                }
+                FUN_001d17fc(MessageMgr_Get()->window, 1);
+                self->textId = 0;
+                if (self->flags1 & 1) {
+                    self->actionFunc = func_80BACA14;
+                } else {
+                    self->actionFunc = func_80BAD7F8;
+                }
+                return;
+            }
+            func_80BAAB78(self, play);
+        }
+    } else if ((talkstate == TEXT_STATE_CHOICE) && Message_ShouldAdvance(play)) {
+        switch (Message_GetChoiceIndex()) {
+            case 0:
+                Audio_PlaySfx_MessageDecide();
+                self->flags1 |= 0x800;
+                func_80BAAB78(self, play);
+                break;
+
+            case 1:
+                Audio_PlaySfx_MessageCancel();
+                func_80BAAB78(self, play);
+                break;
+
+            default:
+                break;
+        }
+    }
+    if (!(self->flags1 & 4)) {
+        Math_SmoothStepToS(&self->actor.shape.rot.y, self->actor.yawTowardsPlayer, 5, 0x1000, 0x100);
+        self->actor.world.rot.y = self->actor.shape.rot.y;
+    }
 }
 }

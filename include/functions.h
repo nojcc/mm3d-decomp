@@ -157,8 +157,11 @@ void Cutscene_ActorTranslateAndYaw(struct Actor* actor, struct PlayState* play, 
 void Actor_PlaySfx(struct Actor* actor, u32 sfxId); // 0x226000: MM3D's sound ids are wider than the N64 game's u16
 void Audio_PlaySfx_AtPos(Vec3f* pos, u32 sfxId);    // 0x226008
 s32 FUN_005a916c(SkelAnime* skelAnime);             // 0x5A916C, a skeleton update like SkelAnime_Update
-void Math_ApproachZeroF(f32* pValue, f32 scale, f32 maxStep);                                             // 0x548B04
-void Actor_GetScreenPos(struct PlayState* play, struct Actor* actor, s16* posX, s16* posY);               // 0x1D3530
+void Math_ApproachZeroF(f32* pValue, f32 scale, f32 maxStep);                                               // 0x548B04
+void Actor_GetScreenPos(struct PlayState* play, struct Actor* actor, s16* posX, s16* posY);                 // 0x1D3530
+void Actor_GetClosestPosOnPath(Vec3s* points, s32 numPoints, Vec3f* srcPos, Vec3f* dstPos, s32 isPathLoop); // 0x4DD77C
+s32 SurfaceType_GetConveyorSpeed(CollisionContext* colCtx, CollisionPoly* poly, s32 bgId); // 0x1E0F6C, a ConveyorSpeed
+f32 Math3D_DistPlaneToPos(f32 nx, f32 ny, f32 nz, f32 originDist, Vec3f* p);               // 0x1ECC64
 s32 func_800BE184(struct PlayState* play, struct Actor* actor, f32 xzDist, s16 arg3, s16 arg4, s16 arg5); // 0x37008C
 void Actor_PlaySfx_Flagged(struct Actor* actor, u32 sfxId);                                               // 0x3C3268
 void func_80169FDC(struct PlayState* play); // 0x227CB4, the void-out respawn
@@ -171,6 +174,8 @@ void FUN_0046bf8c(SkelAnime* skelAnime, struct AnimationHeader* animation, f32 p
                   u8 mode, f32 morphFrames); // 0x46BF8C
 // Where mm calls Animation_GetLastFrame; MM3D passes the skeleton too.
 s32 FUN_00240c08(SkelAnime* skelAnime, struct AnimationHeader* animation); // 0x240C08
+// The same body: FUN_00240c08 is one nop that runs into it, and some callers branch here.
+s32 FUN_00240c0c(SkelAnime* skelAnime, struct AnimationHeader* animation); // 0x240C0C
 void Animation_MorphToPlayOnce(SkelAnime* skelAnime, struct AnimationHeader** animation,
                                f32 morphFrames);                                   // 0x513CCC, by handle
 void Animation_PlayOnce(SkelAnime* skelAnime, struct AnimationHeader** animation); // 0x50AE30, by handle
@@ -199,7 +204,9 @@ void SubS_SetOfferMode(u16* flags, u16 offerMode, u16 mask);                   /
 // MM3D's last argument is -1 where mm passes a NULL display list.
 // Where mm calls Animation_PlayLoop: MM3D passes the animation's index in the skeleton's list.
 void Actor_ChangeAnimationByInfo(SkelAnime* skelAnime, struct AnimationInfo* animationInfo, s32 animIndex); // 0x388C04
-void FUN_00512ba4(SkelAnime* skelAnime, s32 animIndex);                                                     // 0x512BA4
+// A second copy of Actor_ChangeAnimationByInfo; most of MM3D's actors call this one.
+void Actor_ChangeAnimationByInfo2(SkelAnime* skelAnime, struct AnimationInfo* animationInfo, s32 animIndex); // 0x2F4A40
+void FUN_00512ba4(SkelAnime* skelAnime, s32 animIndex);                                                      // 0x512BA4
 void Actor_SetColorFilter(struct Actor* actor, u32 colorFlag, u16 colorIntensityMax, u16 bufFlag,
                           u16 duration);                                    // 0x51E384
 void Enemy_StartFinishingBlow(struct PlayState* play, struct Actor* actor); // 0x389A88
@@ -293,10 +300,13 @@ void FUN_003dae00(TriNorm* tri, Vec3f* va, Vec3f* vb, Vec3f* vc);       // 0x3DA
 s32 FUN_0023c818(Spheref* sphere, TriNorm* tri, Vec3f* intersectPoint); // 0x23C818
 void FUN_004f040c(struct ColliderQuad* quad, Vec3f* avgPoint);          // 0x4F040C
 void FUN_004f8bd8(struct PlayState* play, Collider* atCol, ColliderElement* atElem, Vec3f* atPos, Collider* acCol,
-                  ColliderElement* acElem, Vec3f* acPos, Vec3f* hitPos);     // 0x4F8BD8
-s32 Collider_InitCylinder(struct PlayState* play, ColliderCylinder* cyl);    // 0x296978
-s32 Collider_DestroyJntSph(struct PlayState* play, ColliderJntSph* jntSph);  // 0x203404
-s32 Collider_DestroyCylinder(struct PlayState* play, ColliderCylinder* cyl); // 0x2969E4
+                  ColliderElement* acElem, Vec3f* acPos, Vec3f* hitPos);    // 0x4F8BD8
+s32 Collider_InitCylinder(struct PlayState* play, ColliderCylinder* cyl);   // 0x296978
+s32 Collider_DestroyJntSph(struct PlayState* play, ColliderJntSph* jntSph); // 0x203404
+s32 Collider_InitJntSph(struct PlayState* play, ColliderJntSph* collider);  // 0x20D5C8
+s32 Collider_SetJntSph(struct PlayState* play, ColliderJntSph* collider, struct Actor* actor,
+                       struct ColliderJntSphInit* src, ColliderJntSphElement* elements); // 0x212A3C
+s32 Collider_DestroyCylinder(struct PlayState* play, ColliderCylinder* cyl);             // 0x2969E4
 s32 Collider_SetCylinder(struct PlayState* play, ColliderCylinder* cyl, struct Actor* actor,
                          ColliderCylinderInit* src);                              // 0x2D8FF4
 void Collider_UpdateCylinder(struct Actor* actor, ColliderCylinder* cyl);         // 0x2183FC
@@ -348,9 +358,17 @@ static inline f32 Math_CosS(s16 angle) {
 static inline f32 Math_SinS(s16 angle) {
     return Math_SinU(angle);
 }
-Camera* Play_GetCamera(struct PlayState* play, s16 camId);       // 0x21312C
-void Camera_SetTargetActor(Camera* camera, struct Actor* actor); // 0x61BA68
-s16 Camera_GetInputDirYaw(Camera* camera);                       // 0x233164
+Camera* Play_GetCamera(struct PlayState* play, s16 camId); // 0x21312C
+void func_800B3030(struct PlayState* play, Vec3f* pos, Vec3f* velocity, Vec3f* accel, s16 scale, s16 scaleStep,
+                   s32 colorIndex, s32 arg7);   // 0x4E1994: mm's, with one more argument
+void Scene_SetExitFade(struct PlayState* play); // 0x22A5E8
+s32 Play_SetCameraAtEyeUp(struct PlayState* play, s16 camId, Vec3f* at, Vec3f* eye, Vec3f* up); // 0x4A758C
+s32 Player_UpdateOverrideInput(struct PlayState* play, struct PlayerOverrideInputEntry* entry,
+                               f32 distXZRange);                               // 0x449F4C
+void Camera_SetTargetActor(Camera* camera, struct Actor* actor);               // 0x61BA68
+s16 Camera_GetInputDirYaw(Camera* camera);                                     // 0x233164
+f32 Camera_QuadraticAttenuation(f32 xRange, f32 x);                            // 0x531154
+s16 Camera_ScaledStepToCeilS(s16 target, s16 cur, f32 stepScale, s16 minDiff); // 0x19103C
 f32 BgCheck_EntityRaycastFloor5_2(struct PlayState* play, CollisionContext* colCtx, CollisionPoly** outPoly, s32* bgId,
                                   struct Actor* actor, Vec3f* pos);                    // 0x22201C
 s32 SurfaceType_GetFloorType(CollisionContext* colCtx, CollisionPoly* poly, s32 bgId); // 0x22189C
