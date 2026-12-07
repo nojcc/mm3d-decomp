@@ -1,8 +1,9 @@
 /* armcc 5.04 b82 matched TU. */
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Am/z_en_am.c.
- * Function bodies unchanged but for `this`, which is `self` in C++ as in zeldaret/oot3d, and func_808B0640's timer of
- * 60 (40 in mm). */
+ * Function bodies unchanged but for `this`, which is `self` in C++ as in zeldaret/oot3d, func_808B0640's timer of
+ * 60 (40 in mm). func_808B0358, which
+ * MM3D calls out of line from func_808B066C, is in z_en_am_2.cpp. */
 #include "game/actors/En_Am/z_en_am.h"
 
 extern "C" {

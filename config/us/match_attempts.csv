@@ -923,3 +923,7 @@ run,address,name,outcome,words_off,reason
 7,00251ab0,EnMinideath_SwarmLeader,near_miss,5,target.y copied via s0 where game uses r0
 7,0055b190,EnPp_Jump,skipped,,a nop after the end-frame check (FUN_0022dc60) that C does not produce
 7,00383008,func_80BD7ED8,near_miss,13,play and target yaw in r5/r6 swapped
+7,00277794,func_808B07A8,match,,
+7,0030cb94,func_808B0358,match,,out-of-line copy of the setup func_808B07A8 inlines
+7,003eecdc,EnSyatekiOkuta_Hide,skipped,,"a nop after the end-frame check (FUN_004cfac0), as EnPp_Jump"
+7,0031123c,func_80A227C0,skipped,,helpers inlined into a different shape (a push-force check first) and two stray nops

@@ -129,6 +129,8 @@ open the repository folder after `python3 compile.py --setup`.
   | `EnPp_StunnedOrFrozen` | ice 60 | 90 |
   | `func_80B84F20` (BgDblueWaterfall) | 58 frames and up, alpha steps 5 | past 86, steps 3 |
   | `EffZoraband_MikauFadeOut` | alpha steps 25 | steps 17 |
+  | `ObjRotlift_Update` | turns 200 a frame | 133 |
+  | `func_808B0358` (EnAm) | hop speed 6, explodeTimer 3 | 4, 5 |
 
   It is about 1.5, not exactly: rounding differs (26 to 38, not 39), and a count that is not a
   duration does not follow it (`EnTrt_NodOff`'s 3 is 6 in MM3D, and the eye index it tests
