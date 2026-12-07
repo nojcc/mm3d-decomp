@@ -12,7 +12,7 @@ rank marks it blocked by the compiler and ranks it below the rest; tools/probes/
 A **core-register float copy** is an LDR from [Rn, #imm] whose register is then stored (STR) within the next nine
 instructions with no branch between, where the same function also reads [Rn, #imm] with VLDR, so the field is a
 float, or (actor_field_copies) where both fields are f32 fields of Actor reached through the function's first
-argument, so the Actor's layout types them. A **pure VFP copy** is a VLDR whose register is stored (VSTR) with no VFP instruction reading it first.
+argument (or one of them and a stack slot), so the Actor's layout types them. A **pure VFP copy** is a VLDR whose register is stored (VSTR) with no VFP instruction reading it first.
 """
 
 import struct
@@ -94,8 +94,9 @@ def _writes_r0(w):
 
 def actor_field_copies(ws):
     """LDRs of an f32 field of the function's actor (ACTOR_F32, off the first argument) whose register is stored
-    to another of its f32 fields within the next nine instructions with no branch between: a float copied through
-    a core register, typed by the Actor's layout where no VLDR in the function reads the field."""
+    to another of its f32 fields, or to the stack (a local Vec3f), within the next nine instructions with no branch
+    between: a float copied through a core register, typed by the Actor's layout where no VLDR in the function reads
+    the field."""
     saved = _arg0_bases(ws)
     r0, n = True, 0
     for i, w in enumerate(ws):
@@ -106,7 +107,9 @@ def actor_field_copies(ws):
                 y = _ldst(v)
                 vb = (v >> 16) & 15
                 if y and y[0] == "s" and y[1] == x[1]:
-                    if (v >> 23) & 1 and (v & 0xFFF) in ACTOR_F32 and (v & 0xFFF) != (w & 0xFFF) and vb in saved:
+                    if (v >> 23) & 1 and (
+                        vb == 13 or ((v & 0xFFF) in ACTOR_F32 and (v & 0xFFF) != (w & 0xFFF) and vb in saved)
+                    ):
                         n += 1
                     break
                 if (v >> 25) & 7 == 5:
