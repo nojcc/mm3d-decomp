@@ -60,4 +60,20 @@ void EnDinofos_Recoil(EnDinofos* self, PlayState* play) {
         EnDinofos_ChooseAction(self, play);
     }
 }
+void EnDinofos_JumpSlash(EnDinofos* self, PlayState* play) {
+    SkelAnime_Update(&self->skelAnime);
+    self->attackTimer++;
+    Math_ScaledStepToS(&self->actor.shape.rot.y, self->actor.yawTowardsPlayer, 0x1800);
+
+    if ((self->actor.velocity.y < 0.0f) && (self->skelAnime.animation == EN_DINOFOS_ANIM_JUMP)) {
+        self->knifeCollider.base.atFlags |= AT_ON;
+        self->bodyAndFireCollider.base.acFlags |= AC_ON;
+        FUN_0046bf8c(&self->skelAnime, EN_DINOFOS_ANIM_ATTACK, 1.0f, 7.0f, 13.0f, ANIMMODE_ONCE, -2.0f);
+    }
+
+    if (self->actor.bgCheckFlags & BGCHECKFLAG_GROUND) {
+        self->knifeCollider.base.atFlags &= ~AT_ON;
+        EnDinofos_SetupLand(self);
+    }
+}
 }

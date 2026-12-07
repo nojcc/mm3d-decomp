@@ -12,4 +12,28 @@ void EnHonotrap_SetupEyeIdle2(EnHonotrap* self) {
     self->unk2D8 = 0;
     self->actionFunc = EnHonotrap_EyeIdle2;
 }
+#ifdef NON_MATCHING
+// EnHonotrap_EyeIdle is 3 words off: MM3D loads yawTowardsPlayer into r2 and shape.rot.y into r1 for the angle, where
+// this loads them the other way round. Its timers are 1.5 times mm's: 300, 45 and a 60-frame red filter.
+static void EnHonotrap_SetupEyeOpen(EnHonotrap* self) {
+    self->actionFunc = EnHonotrap_EyeOpen;
+    Actor_SetColorFilter(&self->actor, COLORFILTER_COLORFLAG_RED, 255, COLORFILTER_BUFFLAG_OPA, 60);
+    self->timer = 45;
+    Actor_PlaySfx(&self->actor, NA_SE_EV_RED_EYE);
+}
+
+void EnHonotrap_EyeIdle(EnHonotrap* self, PlayState* play) {
+    if (self->actor.child != NULL) {
+        self->timer = 300;
+    } else if ((self->timer <= 0) && (self->actor.xzDistToPlayer < 750.0f)) {
+        if ((self->actor.playerHeightRel < 0.0f) && (self->actor.playerHeightRel > -700.0f)) {
+            s16 angle = self->actor.yawTowardsPlayer - self->actor.shape.rot.y;
+
+            if ((angle > -0x4000) && (angle < 0x4000)) {
+                EnHonotrap_SetupEyeOpen(self);
+            }
+        }
+    }
+}
+#endif
 }

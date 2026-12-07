@@ -61,6 +61,7 @@ def _ldst(w):
 # The f32 fields of Actor (include/z3Dactor.h): home, world and focus positions, scale, velocity, speed, gravity,
 # terminalVelocity, floorHeight, depthInWater, the three player distances, projectedPos and projectedW, the three
 # culling floats and prevPos.
+ACTOR_SIZE = 0x1F8  # MM3D's Actor; an actor's own fields follow it
 ACTOR_F32 = frozenset(
     [0x08, 0x0C, 0x10, 0x24, 0x28, 0x2C, 0x3C, 0x40, 0x44]
     + list(range(0x58, 0x7C, 4))
@@ -111,8 +112,11 @@ def actor_field_copies(ws):
                 vb = (v >> 16) & 15
                 if y and y[0] == "s" and y[1] == x[1]:
                     to_own = (v & 0xFFF) in ACTOR_F32 and (vb in saved or (vb == 0 and r0))
+                    # a field of the actor's own struct past the Actor, such as EnBigpo's savedHeight (0x7E4) that
+                    # EnBigpo_SetupIdleFlying copies world.pos.y to: past VLDR's reach, so nothing VLDRs it there
+                    to_sub = (v & 0xFFF) >= ACTOR_SIZE and vb in saved
                     if (v >> 23) & 1 and (
-                        (own and (vb == 13 or (to_own and (v & 0xFFF) != (w & 0xFFF) and vb in saved)))
+                        (own and (vb == 13 or to_sub or (to_own and (v & 0xFFF) != (w & 0xFFF) and vb in saved)))
                         or (not own and to_own and vb != base)
                     ):
                         n += 1

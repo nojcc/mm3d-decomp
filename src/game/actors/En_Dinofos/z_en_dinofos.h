@@ -20,6 +20,7 @@ typedef struct EnDinofos {
     /* 0xAAE */ s16 headRotY;
     /* 0xAB0 */ union { // multi-use timer
         s16 timer1;
+        s16 attackTimer;
         s16 actionTimer;
     };
     /* 0xAB2 */ union { // second multi-use timer
@@ -28,9 +29,17 @@ typedef struct EnDinofos {
     };
     /* 0xAB4 */ char unk_AB4[0xD0];
     /* 0xB84 */ ColliderJntSph bodyAndFireCollider;
+    /* 0xBA4 */ char unk_BA4[0x2D0];
+    /* 0xE74 */ ColliderQuad knifeCollider;
 } EnDinofos;
 
+// mm's gDinolfosJumpAnim and gDinolfosAttackAnim, indices
+#define EN_DINOFOS_ANIM_JUMP ((struct AnimationHeader*)5)
+#define EN_DINOFOS_ANIM_ATTACK ((struct AnimationHeader*)6)
+
 void EnDinofos_ChooseAction(EnDinofos* self, PlayState* play); // 0x46B040
+void EnDinofos_JumpSlash(EnDinofos* self, PlayState* play);    // 0x2A6B8C
+void EnDinofos_SetupLand(EnDinofos* self);                     // 0x300434
 
 #ifdef __cplusplus
 }

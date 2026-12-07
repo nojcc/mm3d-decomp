@@ -198,7 +198,9 @@ typedef struct SkelJoint {
 typedef struct SkelAnime {
     /* 0x00 */ char unk_00[0x34];
     /* 0x34 */ void* model; // what SkelAnime_DrawOpa queues
-    /* 0x38 */ char unk_38[0x10];
+    /* 0x38 */ char unk_38[0x4];
+    /* 0x3C */ struct AnimationHeader* animation; // the playing animation, an index for most (EnDinofos_JumpSlash)
+    /* 0x40 */ char unk_40[0x8];
     /* 0x48 */ float curFrame;
     /* 0x4C */ float playSpeed; // EnNeoReeba_SetupSink's 2.0f
     /* 0x50 */ char unk_50[0x2C];
