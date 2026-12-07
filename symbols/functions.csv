@@ -162,6 +162,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 001e43a0,FUN_001e43a0,,,
 001e4fdc,func_800E0348,,,
 001e5db4,Actor_UpdateBgCheckInfo,,,
+001e63d0,EffectSsHahen_Spawn,,,
 001e71c0,Player_InCsMode,,,
 001e7480,Actor_DeactivateLens,,,
 001e81c0,FUN_001e81c0,,SurfaceType_CheckWallFlag1,"byte match with this counterpart; ambiguous: 0 zeldaret functions and 2 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
@@ -299,6 +300,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0022c2f4,Math_Vec3f_DistXYZ,,,
 0022c328,Math_Vec3f_DistXYZAndStoreDiff,,,
 0022c8b8,Actor_SpawnAsChild,,,
+0022c90c,EffectSsKirakira_SpawnDispersed,,,
 0022ca20,BgCheck_SphVsFirstPolyImpl,,,
 0022ccd4,BgCheck_EntityRaycastFloor5,,,
 0022cde0,Rand_CenteredFloat,,,
@@ -924,6 +926,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 004b1700,Actor_PlaySfx_FlaggedTimer,,,
 004b5ea4,EffectSsIceSmoke_Spawn,,,
 004bd4c8,Play_SetCameraAtEye,,,
+004be168,ObjBigicicle_Update,,,
 004bf0d0,ObjMakekinsuta_Init,,,
 004c0b7c,Schedule_Nop,,,
 004c0b84,Schedule_CheckTimeRangeL,,,

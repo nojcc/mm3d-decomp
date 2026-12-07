@@ -164,6 +164,7 @@ void Actor_UpdateBgCheckInfo(struct PlayState* play, struct Actor* actor, f32 wa
 void Audio_PlayObjSoundBgm(Vec3f* pos, s8 seqId);                              // 0x3B0F84
 void SubS_SetOfferMode(u16* flags, u16 offerMode, u16 mask);                   // 0x388800
 #define HAHEN_OBJECT_DEFAULT -1
+#define HAHEN_XLU (1 << 1)
 // MM3D's last argument is -1 where mm passes a NULL display list.
 // Where mm calls Animation_PlayLoop: MM3D passes the animation's index in the skeleton's list.
 void Actor_ChangeAnimationByInfo(SkelAnime* skelAnime, struct AnimationInfo* animationInfo, s32 animIndex); // 0x388C04
@@ -174,11 +175,16 @@ void Enemy_StartFinishingBlow(struct PlayState* play, struct Actor* actor); // 0
 void func_800BE504(struct Actor* actor, ColliderCylinder* cyl);             // 0x4AB810
 void Actor_SpawnIceEffects(struct PlayState* play, struct Actor* actor, Vec3f bodyPartsPos[], s32 bodyPartsCount,
                            s32 effectsPerBodyPart, f32 scale, f32 scaleRange); // 0x3F0720
+void EffectSsKirakira_SpawnDispersed(struct PlayState* play, Vec3f* pos, Vec3f* velocity, Vec3f* accel,
+                                     Color_RGBA8* primColor, Color_RGBA8* envColor, s16 scale, s32 life); // 0x22C90C
 void EffectSsKirakira_SpawnSmall(struct PlayState* play, Vec3f* pos, Vec3f* velocity, Vec3f* accel,
                                  Color_RGBA8* primColor, Color_RGBA8* envColor); // 0x23FE9C
 void EffectSsHahen_SpawnBurst(struct PlayState* play, Vec3f* pos, f32 burstScale, s16 flags, s16 scale,
                               s16 randScaleRange, s16 count, s16 objectId, s16 life, s32 dList); // 0x1EBEB0
-f32 Math_SinF(f32 angle);                                                                        // 0x1F5AC8
+// MM3D passes a model index where mm passes a display list.
+void EffectSsHahen_Spawn(struct PlayState* play, Vec3f* pos, Vec3f* velocity, Vec3f* accel, s16 flags, s16 scale,
+                         s16 objectId, s16 life, s32 dList); // 0x1E63D0
+f32 Math_SinF(f32 angle);                                    // 0x1F5AC8
 // A copy of SubS_HasReachedPoint's shape, EnScopenuts_HasReachedPoint in mm (one of five; run-3 log).
 s32 FUN_003883d4(struct Actor* actor, struct Path* path, s32 pointIndex); // 0x3883D4
 struct Actor* SubS_FindActor(struct PlayState* play, struct Actor* actorListStart, u8 actorCategory,
