@@ -22,6 +22,10 @@ void FUN_0036fed4(EnOssan* self, PlayState* play) {
         Message_ContinueTextbox(play, self->items[self->cursorIndex]->actor.textId);
     }
 }
+static void EnOssan_SetupAction(EnOssan* self, EnOssanActionFunc action) {
+    self->actionFunc = action;
+}
+
 #ifdef NON_MATCHING
 // 17 words off: the game keeps thisx and this in two registers, and the save data base in r6.
 static void EnOssan_CheckValidSpawn(EnOssan* self) {
@@ -53,10 +57,6 @@ static void EnOssan_CheckValidSpawn(EnOssan* self) {
     }
 }
 
-static void EnOssan_SetupAction(EnOssan* self, EnOssanActionFunc action) {
-    self->actionFunc = action;
-}
-
 void EnOssan_Init(Actor* thisx, PlayState* play) {
     EnOssan* self = (EnOssan*)thisx;
     s16 objectId;
@@ -77,4 +77,28 @@ void EnOssan_Init(Actor* thisx, PlayState* play) {
     EnOssan_SetupAction(self, EnOssan_InitShop);
 }
 #endif
+
+void EnOssan_ItemPurchased(EnOssan* self, PlayState* play) {
+    Player* player = GET_PLAYER(play);
+
+    if (self->cutsceneState == ENOSSAN_CUTSCENESTATE_STOPPED) {
+        if (CutsceneManager_IsNext(self->csId, 0)) {
+            CutsceneManager_StartWithPlayerCsAndSetFlag(self->csId, &self->actor);
+            player->stateFlags2 |= PLAYER_STATE2_20000000;
+            EnOssan_SetupAction(self, EnOssan_ContinueShopping);
+            self->cutsceneState = ENOSSAN_CUTSCENESTATE_PLAYING;
+        } else {
+            if (CutsceneManager_GetCurrentCsId() == CS_ID_GLOBAL_TALK) {
+                CutsceneManager_Stop(CS_ID_GLOBAL_TALK);
+            }
+            self->csId = self->lookToShopkeeperCsId;
+            CutsceneManager_Queue(self->csId, 1);
+        }
+    }
+    if (Actor_TalkOfferAccepted(&self->actor, &play->state)) {
+        Message_ContinueTextbox(play, 0x642);
+    } else {
+        Actor_OfferTalkExchangeEquiCylinder(&self->actor, play, 400.0f, PLAYER_IA_MINUS1);
+    }
+}
 }

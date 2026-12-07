@@ -13,6 +13,12 @@ static void EnDg_PlaySfxGrowl(EnDg* self, f32 frame) {
     }
 }
 
+static void EnDg_PlaySfxAngryBark(EnDg* self, f32 frame) {
+    if (FUN_0022dc60(&self->skelAnime, frame, 2.0f / 3)) {
+        Actor_PlaySfx(&self->actor, NA_SE_EV_SMALL_DOG_ANG_BARK);
+    }
+}
+
 void EnDg_SlowlyBackUpBeforeAttacking(EnDg* self, PlayState* play) {
     if (self->actor.xzDistToPlayer > 72.0f) {
         EnDg_ChangeAnim(&self->skelAnime, sEnDgAnimationInfo, DOG_ANIM_JUMP_ATTACK);
@@ -31,5 +37,18 @@ void EnDg_SlowlyBackUpBeforeAttacking(EnDg* self, PlayState* play) {
     Actor_MoveWithGravity(&self->actor);
     EnDg_PlaySfxWalk(self);
     EnDg_PlaySfxGrowl(self, 4.0f);
+}
+
+void EnDg_BarkAtGoron(EnDg* self, PlayState* play) {
+    Math_ApproachS(&self->actor.shape.rot.y, self->actor.yawTowardsPlayer, 4, 0xC00);
+    self->actor.world.rot.y = self->actor.shape.rot.y;
+    if (self->actor.xzDistToPlayer < 250.0f) {
+        EnDg_ChangeAnim(&self->skelAnime, sEnDgAnimationInfo, DOG_ANIM_WALK_BACKWARDS);
+        self->timer = 75;
+        self->actionFunc = EnDg_BackAwayFromGoron;
+    }
+
+    EnDg_PlaySfxAngryBark(self, 13.0f);
+    EnDg_PlaySfxAngryBark(self, 19.0f);
 }
 }

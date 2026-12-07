@@ -33,6 +33,7 @@ typedef struct EnScopenuts {
 
 void func_80BCBFFC(EnScopenuts* self, PlayState* play); // 0x32F6F8
 void func_80BCC288(EnScopenuts* self, PlayState* play); // 0x3705EC
+void func_80BCB1C8(EnScopenuts* self, PlayState* play); // 0x2EBC74
 
 #ifdef __cplusplus
 }

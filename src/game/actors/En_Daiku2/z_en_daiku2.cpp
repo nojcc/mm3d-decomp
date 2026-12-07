@@ -28,4 +28,36 @@ s32 func_80BE64C0(EnDaiku2* self, PlayState* play) {
 
     return false;
 }
+
+void func_80BE6BC0(EnDaiku2* self, PlayState* play) {
+    Math_SmoothStepToS(&self->actor.world.rot.y, self->actor.yawTowardsPlayer, 1, 0xBB8, 0);
+    if ((Message_GetState(&play->msgCtx) == TEXT_STATE_EVENT) && Message_ShouldAdvance(play)) {
+        s32 day = gCommonData.save.day - 1;
+
+        Message_CloseTextbox(play);
+
+        if (self->unk_288 == 2) {
+            self->actionFunc = func_80BE6D40;
+        } else if (self->unk_288 == 3) {
+            self->actionFunc = func_80BE6EF0;
+        } else if ((self->unk_28A == 0) || (self->unk_28A == 2)) {
+            self->unk_28A++;
+            Message_ContinueTextbox(play, sEnDaiku2TextIds[self->unk_28A]);
+        } else {
+            switch (day) {
+                case 0:
+                    SET_WEEKEVENTREG(WEEKEVENTREG_64_02);
+                    break;
+
+                case 1:
+                    SET_WEEKEVENTREG(WEEKEVENTREG_64_04);
+                    break;
+
+                default:
+                    break;
+            }
+            func_80BE65B4(self, play);
+        }
+    }
+}
 }
