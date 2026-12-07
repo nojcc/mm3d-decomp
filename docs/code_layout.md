@@ -9,7 +9,7 @@
 | | |
 |---|---|
 | `.text` | `0x00100000`-`0x0061d000` (5361664 bytes) |
-| Functions | 17511 (17263 ARM, 248 Thumb), 5361532 bytes |
+| Functions | 17512 (17264 ARM, 248 Thumb), 5361532 bytes |
 | Source files named by location strings | 106 |
 | Files with an anchored function | 106 |
 
@@ -30,7 +30,7 @@ end buckets addresses only to help plan where to look.
 |---|---|---|---|---|
 | anchored | loads a location string naming the file | 155 | 0.89% | 108636 |
 | helper | called by anchored functions of exactly one file (ARM calls only) | 437 | 2.50% | 87156 |
-| unknown | no evidence | 16919 | 96.62% | 5165740 |
+| unknown | no evidence | 16920 | 96.62% | 5165740 |
 
 Callers of anchored functions are not counted: shared code such as the archive reader is
 called from everywhere, and would be credited to whichever file happened to call it.
@@ -101,7 +101,7 @@ called from everywhere, and would be credited to whichever file happened to call
 | `0x003a0000`-`0x003b0000` | 109 | 1 | `z_en_test3.cpp` (1) |
 | `0x003b0000`-`0x003c0000` | 244 | 1 | `z_obj_chan.cpp` (1) |
 | `0x003c0000`-`0x003d0000` | 220 | 3 | `z_dm_char01.cpp` (1), `z_eff_spark.cpp` (1), `z_en_bbfall.cpp` (1) |
-| `0x003d0000`-`0x00420000` | 934 | 0 | none |
+| `0x003d0000`-`0x00420000` | 935 | 0 | none |
 | `0x00420000`-`0x00430000` | 164 | 1 | `z_en_honotrap.cpp` (1) |
 | `0x00430000`-`0x00440000` | 210 | 2 | `z_oceff_storm.cpp` (1), `z_sram.cpp` (1) |
 | `0x00440000`-`0x00450000` | 168 | 1 | `z_actor.cpp` (1) |

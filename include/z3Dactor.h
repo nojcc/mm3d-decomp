@@ -203,7 +203,9 @@ typedef struct SkelAnime {
     /* 0x40 */ char unk_40[0x8];
     /* 0x48 */ float curFrame;
     /* 0x4C */ float playSpeed; // EnNeoReeba_SetupSink's 2.0f
-    /* 0x50 */ char unk_50[0x2C];
+    /* 0x50 */ char unk_50[0x4];
+    /* 0x54 */ float endFrame; // the frame EnSyatekiOkuta_Hide asks FUN_004cfac0 about, as mm reads skelAnime.endFrame
+    /* 0x58 */ char unk_58[0x24];
     /* 0x7C */ uint8_t limbCount;
     /* 0x7D */ char unk_7D[0x3];
     /* 0x80 */ SkelJoint* jointTable; // limbCount joints, posed in the update, read by the draw
