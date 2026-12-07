@@ -246,6 +246,38 @@ void CollisionCheck_OC_SphereVsCyl(PlayState* play, CollisionCheckContext* colCh
     CollisionCheck_OC_CylVsSphere(play, colChkCtx, rightCol, leftCol);
 }
 
+static void CollisionCheck_OC_JntSphVsSphere(PlayState* play, CollisionCheckContext* colChkCtx, Collider* leftCol,
+                                             Collider* rightCol) {
+    ColliderJntSph* leftJntSph = (ColliderJntSph*)leftCol;
+    ColliderSphere* rightSph = (ColliderSphere*)rightCol;
+    ColliderJntSphElement* leftJntSphElem;
+    f32 overlapSize;
+
+    if ((leftJntSph->count > 0) && (leftJntSph->elements != NULL) && (leftJntSph->base.ocFlags1 & OCELEM_ON) &&
+        (rightSph->base.ocFlags1 & OCELEM_ON) && (rightSph->elem.ocElemFlags & OCELEM_ON)) {
+
+        for (leftJntSphElem = leftJntSph->elements; leftJntSphElem < &leftJntSph->elements[leftJntSph->count];
+             leftJntSphElem++) {
+            if (!(leftJntSphElem->base.ocElemFlags & OCELEM_ON)) {
+                continue;
+            }
+            if (Math3D_SphVsSphOverlap(&leftJntSphElem->dim.worldSphere, &rightSph->dim.worldSphere, &overlapSize)) {
+                Vec3f leftPos;
+                Vec3f rightPos;
+
+                Math_Vec3f_Copy(&leftPos, &leftJntSphElem->dim.worldSphere.center);
+                Math_Vec3f_Copy(&rightPos, &rightSph->dim.worldSphere.center);
+                CollisionCheck_SetOCvsOC(play, &leftJntSph->base, &leftJntSphElem->base, &leftPos, &rightSph->base,
+                                         &rightSph->elem, &rightPos, overlapSize);
+            }
+        }
+    }
+}
+
+void FUN_00500bb0(PlayState* play, CollisionCheckContext* colChkCtx, Collider* leftCol, Collider* rightCol) {
+    CollisionCheck_OC_JntSphVsSphere(play, colChkCtx, rightCol, leftCol);
+}
+
 static s32 CollisionCheck_SkipOC(Collider* col) {
     if (!(col->ocFlags1 & OCELEM_ON)) {
         return 1;

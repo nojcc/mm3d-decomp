@@ -875,3 +875,29 @@ run,address,name,outcome,words_off,reason
 7,003f0c50,func_80B40160,match,0,
 7,004464a8,func_808A0F88,match,0,
 7,0032efd8,EnOssan_ItemPurchased,match,0,
+7,002848e0,ObjLightSwitch_Enabled,near_miss,3,"action stored before the setup function in the flip branch; hits 15 (mm 10), frames 19 (mm 13)"
+7,003bdd54,ObjLightSwitch_SetupDisabled,match,0,dims for 30 frames (mm 20); waking face 2
+7,00314c24,ObjSwitch_LargeFloorSwitchUp,match,0,
+7,00447a28,ObjSwitch_LargeFloorSwitchPushDownInit,match,0,
+7,00494840,func_80A3C6CC,match,0,
+7,00500bb0,CollisionCheck_OC_SphereVsJntSph,match,0,JntSphVsSphere inlined
+7,004a758c,Play_SetCameraAtEyeUp,match,0,
+7,002bf97c,SubS_ActorPathing_Update,near_miss,5,flags and prevFlags in r1/r0 swapped; flags stored a step later
+7,0047298c,EnYb_ActorShadowFunc,near_miss,2,this+0x800 in r1 where the game keeps this+0xA00 in r0
+7,0051cff0,func_80BF2BD4,match,0,timer 30 (mm 20)
+7,002d1d6c,func_80B84F20,match,0,"frames >86 and <75 (mm >=58, <50), alpha steps 3 (mm 5); MM3D adds the fountain sound"
+7,00243728,func_80B3556C,match,0,window close via FUN_001d17fc; lens flag cleared first
+7,00336820,EnDragon_SetupGrab,skipped,,MM3D drops EnDragon_ChangeAnim and stores 0xD3 to an unknown PlayState byte at 0xCCB8
+7,00381d1c,func_80BFC214,skipped,,inlines EnRz_UpdateSkelAnime (a virtual skeleton call) and func_80BFBFAC's cutscene and text logic; deferred for time
+7,00381d1c,func_80BFC214,skipped,,x
+7,001f4eec,Environment_LerpDiffuseColor,match,0,
+7,004e46c8,func_80169AFC,match,0,
+7,0058cfec,EffZoraband_MikauFadeOut,match,0,alpha step 17 (mm 25)
+7,0058bdd0,DmOpstage_HandleCutscene,match,0,
+7,0043e528,EnIshi_SpawnDustSmallRock,match,0,
+7,0048c1c4,EnIshi_SpawnDustBoulder,match,0,
+7,004d617c,BgKeikokuSaku_Update,match,0,home + BREG operand order
+7,00546a4c,func_80B10DAC,skipped,,"wrong pairing: actionFunc at 0x694 and cutscene list at 0x70A, where EnGb2's matched func_80B109DC has actionFunc at 0x47C"
+7,004ac814,SubS_StartCutscene,match,0,
+7,0038050c,func_80C0201C,match,0,ABS where mm has ABS_ALT
+7,00566504,EnPp_StunnedOrFrozen,match,0,ice sound held 90 frames (mm 60)
