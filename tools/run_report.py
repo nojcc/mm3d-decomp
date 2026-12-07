@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""The day report: what was matched, and every attempt to match a function, for one day of work.
+"""The run report: what was matched, and every attempt to match a function, for one run.
 
-    python3 tools/day_report.py --day N --base COMMIT [--end COMMIT]
+    python3 tools/run_report.py --run N --base COMMIT [--end COMMIT]
 
 Matched functions are the C functions in src/ units of progress/report.json (at --end, by default
 the working tree) whose address (symbols/functions.csv at the same commit) the base commit's report does not
@@ -11,16 +11,16 @@ the base) are left out of the attempts. Every placed C function scores 100%
 in objdiff and fills its piece (tools/checks/placed_match.py, compile.py). Each is credited to the
 project its file's provenance header names.
 
-Attempts are config/us/match_attempts.csv, one row per attempt: day, address, name, outcome
+Attempts are config/us/match_attempts.csv, one row per attempt: run, address, name, outcome
 (match, near_miss, gate, blocked, skipped), words_off (tools/words_off.py, for near misses) and
-reason. Day 1 logged only what did not land; its matches come from the report. From day 2 every
+reason. Run 1 logged only what did not land; its matches come from the report. From run 2 every
 attempt is logged as it is made, matches included, and the report checks that the logged matches
 are exactly the functions the report gained. Sizes come from config/us/functions.csv.
 
-From day 3 a function can be tried more than once in a day (a near miss re-run after a header change, a skip
+From run 3 a function can be tried more than once in a run (a near miss re-run after a header change, a skip
 re-run once the call it lacked was declared); its last row is its outcome, and the band table counts functions,
 each once, by that outcome. The report also gives the candidates config/us/candidates.csv found a counterpart for
-that no day's log has tried, and every near miss still open over all days (its last row a near_miss), with its
+that no run's log has tried, and every near miss still open over all runs (its last row a near_miss), with its
 words off.
 """
 
@@ -88,9 +88,9 @@ def load_report(commit):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--day", type=int, required=True)
-    ap.add_argument("--base", required=True, help="the last commit before the day's work")
-    ap.add_argument("--end", default=None, help="the day's last commit (default: the working tree)")
+    ap.add_argument("--run", type=int, required=True)
+    ap.add_argument("--base", required=True, help="the last commit before the run's work")
+    ap.add_argument("--end", default=None, help="the run's last commit (default: the working tree)")
     args = ap.parse_args()
     now, before = c_functions(load_report(args.end)), c_functions(load_report(args.base))
     addr_now, addr_before = symbol_addresses(args.end), symbol_addresses(args.base)
@@ -100,12 +100,12 @@ def main():
 
     sizes = {int(r["address"], 16): int(r["size"]) for r in csv.DictReader(open(ROOT / "config/us/functions.csv"))}
     all_rows = list(csv.DictReader(open(ROOT / "config/us/match_attempts.csv")))
-    log = [r for r in all_rows if int(r["day"]) == args.day]
-    if args.day >= 3:
+    log = [r for r in all_rows if int(r["run"]) == args.run]
+    if args.run >= 3:
         last = {}
         for r in log:
             last[r["address"]] = r
-        print("attempt rows on day %d: %d, for %d functions" % (args.day, len(log), len(last)))
+        print("attempt rows in run %d: %d, for %d functions" % (args.run, len(log), len(last)))
         log = list(last.values())
     base_addrs = {a for a in placed_before if isinstance(a, int)}
     renames = [r for r in log if r["outcome"] == "match" and int(r["address"], 16) in base_addrs]
@@ -113,7 +113,7 @@ def main():
     logged_matches = [r for r in log if r["outcome"] == "match"]
     fails = [r for r in log if r["outcome"] != "match"]
 
-    print("day %d: base %s, end %s" % (args.day, args.base, args.end or "working tree"))
+    print("run %d: base %s, end %s" % (args.run, args.base, args.end or "working tree"))
     print("C functions: %d at base, %d at end" % (len(before), len(now)))
     print("matched: %d functions, %d bytes" % (len(new), sum(v[0] for v in new.values())))
     print("renamed, placed at base under another name: %d (%d log rows)" % (len(renamed), len(renames)))
@@ -132,7 +132,7 @@ def main():
     for (unit, name), (size, pct) in low:
         print("  %s %s %d B %.2f%%" % (unit, name, size, pct))
 
-    if args.day >= 2:
+    if args.run >= 2:
         names_new = {name for (_, name) in new}
         names_log = {r["name"] for r in logged_matches}
         if names_new != names_log:
@@ -148,9 +148,9 @@ def main():
     for size, _ in new.values():
         b = band(size)
         mat[b] = mat.get(b, 0) + 1
-        if args.day < 2:
+        if args.run < 2:
             att[b] = att.get(b, 0) + 1
-    for r in log if args.day >= 2 else fails:
+    for r in log if args.run >= 2 else fails:
         b = band(sizes[int(r["address"], 16)])
         att[b] = att.get(b, 0) + 1
     for _, _, name in BANDS:
@@ -171,7 +171,7 @@ def main():
     cands = [r for r in csv.DictReader(open(ROOT / "config/us/candidates.csv")) if r["found"] == "1"]
     untried = [r for r in cands if r["address"] not in tried and int(r["address"], 16) not in placed]
     print(
-        "\ncandidates with a counterpart: %d; tried on some day: %d; untried: %d"
+        "\ncandidates with a counterpart: %d; tried in some run: %d; untried: %d"
         % (len(cands), sum(1 for r in cands if r["address"] in tried), len(untried))
     )
 
@@ -181,11 +181,11 @@ def main():
     open_nm = sorted(
         (r for r in final.values() if r["outcome"] == "near_miss"), key=lambda r: (int(r["words_off"] or 0), r["name"])
     )
-    print("\nnear misses still open, all days: %d" % len(open_nm))
+    print("\nnear misses still open, all runs: %d" % len(open_nm))
     for r in open_nm:
         print(
-            "  day %s %s %-44s %5d B %4s words off  %s"
-            % (r["day"], r["address"], r["name"], sizes[int(r["address"], 16)], r["words_off"], r["reason"])
+            "  run %s %s %-44s %5d B %4s words off  %s"
+            % (r["run"], r["address"], r["name"], sizes[int(r["address"], 16)], r["words_off"], r["reason"])
         )
     return 0
 
