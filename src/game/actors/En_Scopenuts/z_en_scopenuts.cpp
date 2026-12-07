@@ -1,0 +1,135 @@
+/* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
+ * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Scopenuts/z_en_scopenuts.c.
+ * `this` is `self` in C++ as in zeldaret/oot3d; func_80BCC448 and func_80BCAD64 are static here because MM3D inlines
+ * them. Case 1 of func_80BCAD64 stores x and z before y in MM3D. */
+#include "game/actors/En_Scopenuts/z_en_scopenuts.h"
+
+extern "C" {
+
+#ifdef NON_MATCHING
+// func_80BCBFFC with func_80BCC448 and func_80BCAD64, which it inlines: 44 words off. MM3D holds unk_334 in r10 for
+// the path index (eight registers pushed, 16 bytes of stack), copies speed to velocity.y through a core register, and
+// negates sp38.x after the unk_340 store.
+static void func_80BCAD64(EnScopenuts* self, s16 arg1) {
+    f32 sp24 = Math_CosS(self->actor.world.rot.x) * self->actor.speed;
+
+    switch (arg1) {
+        case 1:
+            self->actor.velocity.x = 0.0f;
+            self->actor.velocity.z = 0.0f;
+            self->actor.velocity.y = self->actor.speed;
+            break;
+
+        case 2:
+            self->actor.velocity.x = Math_SinS(self->actor.world.rot.y) * self->actor.speed;
+            self->actor.velocity.y = 0.0f;
+            self->actor.velocity.z = Math_CosS(self->actor.world.rot.y) * self->actor.speed;
+            break;
+
+        case 3:
+            self->actor.velocity.x = 0.0f;
+            self->actor.velocity.y = 0.0f;
+            self->actor.velocity.z = 0.0f;
+            break;
+
+        default:
+            self->actor.velocity.x = Math_SinS(self->actor.world.rot.y) * sp24;
+            self->actor.velocity.y = Math_SinS(self->actor.world.rot.x) * self->actor.speed;
+            self->actor.velocity.z = Math_CosS(self->actor.world.rot.y) * sp24;
+            break;
+    }
+    Actor_UpdatePos(&self->actor);
+}
+
+// MM3D's path points are not segmented, so there is no Lib_SegmentedToVirtual.
+static f32 func_80BCC448(Path* path, s32 arg1, Vec3f* arg2, Vec3s* arg3) {
+    Vec3s* points;
+    Vec3f sp20;
+
+    if (path != NULL) {
+        points = &path->points[arg1];
+        sp20.x = points[0].x;
+        sp20.y = points[0].y;
+        sp20.z = points[0].z;
+    }
+
+    arg3->y = Math_Vec3f_Yaw(arg2, &sp20);
+    arg3->x = Math_Vec3f_Pitch(arg2, &sp20);
+
+    return sp20.y - arg2->y;
+}
+
+// unk_34C, a step per N64 frame, is scaled by 2/3 and rounded for 30 frames a second.
+void func_80BCBFFC(EnScopenuts* self, PlayState* play) {
+    Vec3s sp38;
+    f32 sp34;
+    s16 sp32 = 0;
+
+    self->actor.velocity.y = 0.0f;
+    self->actor.gravity = 0.0f;
+
+    if (self->path != NULL) {
+        sp34 = func_80BCC448(self->path, self->unk_334, &self->actor.world.pos, &sp38);
+        if (self->actor.bgCheckFlags & BGCHECKFLAG_WALL) {
+            sp38.y = self->actor.wallYaw;
+        }
+
+        if (self->unk_334 < 6) {
+            Math_SmoothStepToS(&self->actor.world.rot.y, sp38.y, 10, 0x12C, 0);
+        } else {
+            Math_SmoothStepToS(&self->actor.world.rot.y, sp38.y, 10, 0x5DC, 0);
+        }
+
+        self->actor.shape.rot.y = self->actor.world.rot.y;
+        self->unk_33E = 0x1000;
+        self->unk_340 +=
+            (s32)((self->unk_34C > 0) ? (self->unk_34C * 2.0f / 3.0f + 0.5f) : (self->unk_34C * 2.0f / 3.0f - 0.5f));
+        self->actor.world.rot.x = -sp38.x;
+
+        if (FUN_003883d4(&self->actor, self->path, self->unk_334)) {
+            sp32 = 1;
+        }
+
+        if (sp34 < 10.0f) {
+            if (sp32 == 1) {
+                sp32 = 3;
+            } else {
+                sp32 = 2;
+            }
+        }
+
+        if (sp32 == 3) {
+            if (self->unk_334 >= (self->path->count - 1)) {
+                CutsceneManager_Stop(self->csId);
+                CLEAR_WEEKEVENTREG(WEEKEVENTREG_52_40);
+                self->actionFunc = func_80BCC288;
+            } else {
+                self->unk_334++;
+            }
+        }
+    } else if (self->actor.playerHeightRel > 500.0f) {
+        CutsceneManager_Stop(self->csId);
+        self->actionFunc = func_80BCC288;
+    }
+
+    Math_ApproachF(&self->actor.speed, 1.0f, 0.2f, 1.0f);
+    func_80BCAD64(self, sp32);
+
+    if (self->unk_36C == 2) {
+        if (CutsceneManager_IsNext(self->csId, 0)) {
+            CutsceneManager_StartWithPlayerCs(self->csId, &self->actor);
+            self->unk_36C = 3;
+        } else {
+            CutsceneManager_Queue(self->csId, 1);
+            return;
+        }
+    } else if ((self->unk_36C == 1) && (self->unk_36E == 20)) {
+        CutsceneManager_Stop(self->csId);
+        self->csId = CutsceneManager_GetAdditionalCsId(self->csId);
+        CutsceneManager_Queue(self->csId, 1);
+        self->unk_36C = 2;
+    }
+    self->unk_36E++;
+}
+#endif
+}

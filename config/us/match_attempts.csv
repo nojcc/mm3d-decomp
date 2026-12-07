@@ -681,3 +681,10 @@ run,address,name,outcome,words_off,reason
 7,0016e69c,Camera_UpdateWater,skipped,,"Camera's paramData and the read-only setting values a camera function reads (mm's CAM_DATA) are not laid out for MM3D (Camera is 0x198 bytes, its fields mostly unknown)"
 7,003df6cc,Camera_Demo3,skipped,,"Camera's paramData and the read-only setting values a camera function reads (mm's CAM_DATA) are not laid out for MM3D (Camera is 0x198 bytes, its fields mostly unknown)"
 7,0033aa2c,EnGrasshopper_Fly,blocked,,"core-copy: world.pos.y copied to a stack Vec3f through a core register (ldr/str), which float_copies.py did not count (an Actor field to the stack)"
+7,0032f6f8,func_80BCBFFC,near_miss,44,"inlined helpers; r10 holds the path index, speed copied through a core register"
+7,004198f8,func_80BAAB78,near_miss,47,switch tail folding in the second switch
+7,003b8cb8,func_80B9C5E8,blocked,,"core-copy: unk_19C to player pushedSpeed through r0 (Player base, not the first argument)"
+7,0047c71c,EnEncount3_Update,skipped,,3 of 7 callees unnamed; Player bodyFlameTimers and BREG unmapped
+7,0053b530,EnCrow_FlyIdle,blocked,,core-copy: parent world.pos.x/z to home.pos through r1 (parent base)
+7,0054f770,EnDragon_Dead,skipped,,"MM3D keeps the dead-python count in PlayState, drops the rot.z step and the gameplayFrames test; BREG unmapped"
+7,0033afc8,EnDekubaba_Retract,near_miss,133,&stemSectionAngle[0] kept in r3 across the branches; timer read as 2/3 rounded

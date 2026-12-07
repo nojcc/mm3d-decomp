@@ -145,6 +145,13 @@ void Actor_UpdateBgCheckInfo(struct PlayState* play, struct Actor* actor, f32 wa
                              f32 ceilingCheckHeight, u32 updBgCheckInfoFlags); // 0x1E5DB4
 void Audio_PlayObjSoundBgm(Vec3f* pos, s8 seqId);                              // 0x3B0F84
 void SubS_SetOfferMode(u16* flags, u16 offerMode, u16 mask);                   // 0x388800
+#define HAHEN_OBJECT_DEFAULT -1
+// MM3D's last argument is -1 where mm passes a NULL display list.
+void EffectSsHahen_SpawnBurst(struct PlayState* play, Vec3f* pos, f32 burstScale, s16 flags, s16 scale,
+                              s16 randScaleRange, s16 count, s16 objectId, s16 life, s32 dList); // 0x1EBEB0
+f32 Math_SinF(f32 angle);                                                                        // 0x1F5AC8
+// A copy of SubS_HasReachedPoint's shape, EnScopenuts_HasReachedPoint in mm (one of five; run-3 log).
+s32 FUN_003883d4(struct Actor* actor, struct Path* path, s32 pointIndex); // 0x3883D4
 struct Actor* SubS_FindActor(struct PlayState* play, struct Actor* actorListStart, u8 actorCategory,
                              s16 actorId);                        // 0x2EDBB8
 s32 DynaPolyActor_IsPlayerAbove(struct DynaPolyActor* dynaActor); // 0x4EC7CC

@@ -145,7 +145,7 @@ typedef struct Actor {
     /* 0x080 */ struct CollisionPoly* floorPoly; // the floor below the actor
     /* 0x084 */ uint8_t wallBgId;
     /* 0x085 */ uint8_t floorBgId;
-    /* 0x086 */ char unk_086[0x2];
+    /* 0x086 */ int16_t wallYaw;   // the wall's facing, set with BGCHECKFLAG_WALL
     /* 0x088 */ float floorHeight; // the floor's y below the actor
     /* 0x08C */ float depthInWater;
     /* 0x090 */ char unk_090[0x4];
@@ -231,6 +231,7 @@ struct AnimationHeader;
 // Actor.flags bits, the N64 game's names.
 // Actor.bgCheckFlags bits, the N64 game's names.
 #define BGCHECKFLAG_GROUND (1 << 0) // standing on the ground
+#define BGCHECKFLAG_WALL (1 << 3)   // touching a wall
 #define BGCHECKFLAG_WATER (1 << 5)  // in water
 
 // Actor.dropFlag values, the N64 game's names.
