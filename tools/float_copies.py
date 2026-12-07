@@ -12,7 +12,8 @@ rank marks it blocked by the compiler and ranks it below the rest; tools/probes/
 A **core-register float copy** is an LDR from [Rn, #imm] whose register is then stored (STR) within the next nine
 instructions with no branch between, where the same function also reads [Rn, #imm] with VLDR, so the field is a
 float, or (actor_field_copies) where both fields are f32 fields of Actor reached through the function's first
-argument (or one of them and a stack slot), so the Actor's layout types them. A **pure VFP copy** is a VLDR whose register is stored (VSTR) with no VFP instruction reading it first.
+argument (or one of them and a stack slot), or loaded off another Actor and stored to a field of the function's own, so
+the Actor's layout types them. A **pure VFP copy** is a VLDR whose register is stored (VSTR) with no VFP instruction reading it first.
 """
 
 import struct
@@ -93,22 +94,26 @@ def _writes_r0(w):
 
 
 def actor_field_copies(ws):
-    """LDRs of an f32 field of the function's actor (ACTOR_F32, off the first argument) whose register is stored
-    to another of its f32 fields, or to the stack (a local Vec3f), within the next nine instructions with no branch
-    between: a float copied through a core register, typed by the Actor's layout where no VLDR in the function reads
-    the field."""
+    """LDRs of an f32 field of an Actor (ACTOR_F32) whose register is stored to another f32 field of the function's
+    actor (off the first argument), or to the stack (a local Vec3f) when the load was off the function's actor too,
+    within the next nine instructions with no branch between: a float copied through a core register, typed by the
+    Actor's layout where no VLDR in the function reads the field. The load may be off another actor, such as the
+    parent whose world.pos EnCrow_FlyIdle copies to its home.pos."""
     saved = _arg0_bases(ws)
     r0, n = True, 0
     for i, w in enumerate(ws):
         x = _ldst(w)
         base = (w >> 16) & 15
-        if x and x[0] == "l" and (w >> 23) & 1 and (w & 0xFFF) in ACTOR_F32 and (base in saved or (base == 0 and r0)):
+        if x and x[0] == "l" and (w >> 23) & 1 and (w & 0xFFF) in ACTOR_F32 and base != 15:
+            own = base in saved or (base == 0 and r0)
             for v in ws[i + 1 : i + 10]:
                 y = _ldst(v)
                 vb = (v >> 16) & 15
                 if y and y[0] == "s" and y[1] == x[1]:
+                    to_own = (v & 0xFFF) in ACTOR_F32 and (vb in saved or (vb == 0 and r0))
                     if (v >> 23) & 1 and (
-                        vb == 13 or ((v & 0xFFF) in ACTOR_F32 and (v & 0xFFF) != (w & 0xFFF) and vb in saved)
+                        (own and (vb == 13 or (to_own and (v & 0xFFF) != (w & 0xFFF) and vb in saved)))
+                        or (not own and to_own and vb != base)
                     ):
                         n += 1
                     break
