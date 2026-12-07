@@ -27,7 +27,8 @@ typedef struct EnJs {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ char unk_1F8[0x4];
     /* 0x1FC */ EnJsSkeleton skeleton;
-    /* 0x288 */ char unk_288[0x752];
+    /* 0x288 */ ColliderCylinder collider;
+    /* 0x2E0 */ char unk_2E0[0x6FA];
     /* 0x9DA */ s16 csIdList[2];
     /* 0x9DE */ s16 csIdIndex;
     /* 0x9E0 */ EnJsActionFunc actionFunc;

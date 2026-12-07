@@ -66,4 +66,32 @@ void func_8096A1E8(EnJs* self, PlayState* play) {
         Actor_OfferTalkExchange(&self->actor, play, 1000.0f, 1000.0f, PLAYER_IA_MINUS1);
     }
 }
+
+#ifdef NON_MATCHING
+// 10 words off: MM3D loads csIdIndex into a register of its own for each csIdList[csIdIndex] read; here it reuses the
+// argument register, which moves the address arithmetic.
+void EnJs_Update(Actor* thisx, PlayState* play) {
+    s32 pad;
+    EnJs* self = (EnJs*)thisx;
+
+    Collider_UpdateCylinder(&self->actor, &self->collider);
+    FUN_002130a4(play, &play->colChkCtx, &self->collider.base);
+
+    Actor_MoveWithGravity(&self->actor);
+    Actor_UpdateBgCheckInfo(play, &self->actor, 40.0f, 25.0f, 40.0f, UPDBGCHECKINFO_FLAG_1 | UPDBGCHECKINFO_FLAG_4);
+
+    self->actionFunc(self, play);
+
+    if ((self->csIdIndex != -1) && (CutsceneManager_GetCurrentCsId() != self->csIdList[self->csIdIndex])) {
+        if (CutsceneManager_GetCurrentCsId() == CS_ID_GLOBAL_TALK) {
+            CutsceneManager_Stop(CS_ID_GLOBAL_TALK);
+            CutsceneManager_Queue(self->csIdList[self->csIdIndex], 1);
+        } else if (CutsceneManager_IsNext(self->csIdList[self->csIdIndex], 0)) {
+            CutsceneManager_Start(self->csIdList[self->csIdIndex], &self->actor);
+        } else {
+            CutsceneManager_Queue(self->csIdList[self->csIdIndex], 1);
+        }
+    }
+}
+#endif
 }

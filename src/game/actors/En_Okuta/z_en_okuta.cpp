@@ -95,4 +95,59 @@ void EnOkuta_Float(EnOkuta* self, PlayState* play) {
         }
     }
 }
+
+#ifdef NON_MATCHING
+// 17 words off: MM3D keeps 30.0f in s17 and moves it to s16 for the bubbles, keeps self in r4 through the bubble loop
+// and multiplies the scale by 0.5f and 0.01f apart; here self is copied to r6 and the two constants swap registers.
+static void EnOkuta_SpawnBubbles(EnOkuta* self, PlayState* play) {
+    s32 i;
+
+    for (i = 0; i < 10; i++) {
+        EffectSsBubble_Spawn(play, &self->actor.world.pos, -10.0f, 10.0f, 30.0f, 0.25f);
+    }
+}
+
+static void EnOkuta_SpawnSplash(EnOkuta* self, PlayState* play) {
+    EffectSsGSplash_Spawn(play, &self->actor.home.pos, NULL, NULL, 0, 1300);
+}
+
+void EnOkuta_Hide(EnOkuta* self, PlayState* play) {
+    Math_ApproachF(&self->actor.world.pos.y, self->actor.home.pos.y, 0.5f, 30.0f);
+
+    if (FUN_004cfab0(&self->skelAnime)) {
+        Actor_PlaySfx(&self->actor, NA_SE_EN_COMMON_WATER_MID);
+        EnOkuta_SpawnBubbles(self, play);
+        EnOkuta_SetupWaitToAppear(self);
+    } else {
+        f32 curFrame = FUN_004ab850(&self->skelAnime);
+
+        if (curFrame >= 4.0f) {
+            f32 scale = (6.0f - curFrame) * 0.5f;
+
+            Actor_SetScale(&self->actor, scale * 0.01f);
+        }
+    }
+
+    if (FUN_004cfac0(&self->skelAnime, 2.0f, 2.0f / 3)) {
+        Actor_PlaySfx(&self->actor, NA_SE_EN_DAIOCTA_SINK);
+    }
+
+    if (FUN_004cfac0(&self->skelAnime, 4.0f, 2.0f / 3)) {
+        EnOkuta_SpawnSplash(self, play);
+    }
+}
+#endif
+
+void EnOkuta_FrozenInIceBlock(EnOkuta* self, PlayState* play) {
+    self->actor.colorFilterTimer = 15;
+
+    if ((self->actor.child == NULL) || (self->actor.child->update == NULL)) {
+        self->actor.flags |= ACTOR_FLAG_ATTENTION_ENABLED;
+
+        if (Math_StepToF(&self->actor.world.pos.y, self->actor.home.pos.y, 10.0f)) {
+            self->actor.flags &= ~ACTOR_FLAG_UPDATE_CULLING_DISABLED;
+            EnOkuta_SetupFloat(self);
+        }
+    }
+}
 }
