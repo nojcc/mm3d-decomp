@@ -1,7 +1,8 @@
 /* armcc 5.04 b82 matched TU. */
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Am/z_en_am.c.
- * Function bodies unchanged but for `this`, which is `self` in C++ as in zeldaret/oot3d. */
+ * Function bodies unchanged but for `this`, which is `self` in C++ as in zeldaret/oot3d, and func_808B0640's timer of
+ * 60 (40 in mm). */
 #include "game/actors/En_Am/z_en_am.h"
 
 extern "C" {
@@ -27,6 +28,32 @@ void func_808B066C(EnAm* self, PlayState* play) {
             Actor_PlaySfx(&self->actor, NA_SE_EN_AMOS_VOICE);
             func_808B0358(self);
         }
+    }
+}
+static void func_808B0640(EnAm* self) {
+    self->explodeTimer = 60;
+    self->actor.world.rot.y = self->actor.shape.rot.y;
+    self->speed = 0.0f;
+    self->actionFunc = func_808B066C;
+}
+
+static void func_808B0460(EnAm* self) {
+    self->actor.world.rot.y = self->actor.shape.rot.y;
+    self->speed = 0.0f;
+    self->armosYaw = FUN_004e81c4(&self->actor, &self->actor.home.pos);
+    self->actionFunc = func_808B04A8;
+}
+
+void func_808B03C0(EnAm* self, PlayState* play) {
+    self->armosYaw = self->actor.yawTowardsPlayer;
+    func_808B0208(self, play);
+    if (self->actor.bgCheckFlags & BGCHECKFLAG_GROUND_TOUCH) {
+        self->explodeTimer--;
+    }
+    if (self->explodeTimer == 0) {
+        func_808B0640(self);
+    } else if ((self->returnHomeTimer == 0) || FUN_00503b04(&self->actor, &self->actor.home.pos) > 240.0f) {
+        func_808B0460(self);
     }
 }
 }

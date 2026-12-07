@@ -11,4 +11,19 @@ void func_80A5DC70(EnKusa2* self) {
     self->actor.draw = func_80A5EA48;
     self->unk_28A = 120;
 }
+void func_80A5C718(EnKusa2UnkBssSubStruct* arg0) {
+    Math_ScaledStepToS(&arg0->unk_20, arg0->unk_22, 0x4B0);
+
+    if ((arg0->unk_1C > 0.0f) && (Rand_ZeroOne() < 0.05f)) {
+        arg0->unk_1C = -arg0->unk_1C;
+    }
+
+    arg0->unk_0C.x = Math_SinS(arg0->unk_22) * arg0->unk_18;
+    arg0->unk_0C.y += arg0->unk_1C;
+    arg0->unk_0C.z = Math_CosS(arg0->unk_22) * arg0->unk_18;
+
+    arg0->unk_00.x += arg0->unk_0C.x;
+    arg0->unk_00.y += arg0->unk_0C.y;
+    arg0->unk_00.z += arg0->unk_0C.z;
+}
 }

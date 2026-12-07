@@ -815,3 +815,12 @@ run,address,name,outcome,words_off,reason
 7,002d8340,EnBaba_Idle,match,0,
 7,002ae67c,EnHonotrap_EyeOpen,match,0,
 7,00287630,EnTimeTag_SoaringEngraving_Wait,match,0,
+7,00247e38,EnZod_UpdateAnimation,match,0,
+7,003bedb4,func_80A3A398,match,0,
+7,002ed1a4,func_80AD3EF0,match,0,
+7,002a4d90,EnMinideath_Death1,near_miss,4,VCMPE operand order in both height compares
+7,00512f9c,func_80B83518,near_miss,3,"the decremented timer lands in r1 in the game, r0 here"
+7,004cd478,EnWeatherTag_Update,skipped,,"unmapped PlayState fields (actorCtx.flags 0x20B5, msgCtx.msgMode 0x825E, csCtx.state 0x268C) and an MM3D-only store of the time to gCommonData+0x36A2"
+7,005737d0,func_808B03C0,match,0,
+7,00323c98,EnKujiya_TurnToOpen,skipped,,MM3D adds a Bombers' Notebook event and FUN_001d24e4(play) behind a NOP whose source call is unknown
+7,004e798c,func_80A5C718,match,0,

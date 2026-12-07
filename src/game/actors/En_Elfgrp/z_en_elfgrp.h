@@ -9,7 +9,12 @@
 extern "C" {
 #endif
 
+#define ELFGRP_STATE_1 (1 << 1)
+#define ELFGRP_STATE_2 (1 << 2)
 #define ELFGRP_STATE_3 (1 << 3)
+#define ELFGRP_STATE_4 (1 << 4)
+
+#define ENELFGRP_GET_SWITCH_FLAG_PARAMS(thisx) (((thisx)->params & 0xFE00) >> 9)
 
 struct EnElfgrp;
 
@@ -25,6 +30,7 @@ typedef struct EnElfgrp {
 
 void EnElfgrp_DoNothing(EnElfgrp* self, PlayState* play); // 0x58B968
 void func_80A3A0F4(EnElfgrp* self, PlayState* play);      // 0x340124
+void func_80A3A274(EnElfgrp* self, PlayState* play);      // 0x3B7850
 
 #ifdef __cplusplus
 }

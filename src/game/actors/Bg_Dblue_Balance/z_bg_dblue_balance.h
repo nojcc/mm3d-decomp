@@ -9,13 +9,25 @@
 extern "C" {
 #endif
 
+struct BgDblueBalance;
+
+typedef void (*BgDblueBalanceActionFunc)(struct BgDblueBalance*, PlayState*);
+
+#define BGDBLUEBALANCE_GET_SWITCH_FLAG(thisx) ((thisx)->params & 0x7F)
+
 #define BGDBLUEBALANCE_GET_SWITCH_FLAG(thisx) ((thisx)->params & 0x7F)
 
 typedef struct BgDblueBalance {
     /* 0x000 */ DynaPolyActor dyna;
-    /* 0x20C */ char unk_20C[0x1C];
+    /* 0x20C */ char unk_20C[0xC];
+    /* 0x218 */ BgDblueBalanceActionFunc actionFunc;
+    /* 0x21C */ s32 isSwitchFlagSet2;
+    /* 0x220 */ s32 isSwitchFlagSet;
+    /* 0x224 */ char unk_224[0x4];
     /* 0x228 */ s16 unk_228; // mm's unk_178
-    /* 0x22A */ char unk_22A[0x6];
+    /* 0x22A */ char unk_22A[0x4];
+    /* 0x22E */ s8 unk_17E; // mm's names, after their offsets there
+    /* 0x22F */ s8 unk_17F;
     /* 0x230 */ s8 isSwitchPressed;
     /* 0x231 */ s8 isHeavySwitchPressed;
 } BgDblueBalance;
