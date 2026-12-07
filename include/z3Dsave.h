@@ -127,6 +127,9 @@ typedef struct RespawnData {
 #define TIMER_STATE_STOP 5
 #define TIMER_STATE_6 6
 
+// CommonData.sunsSongState; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64save.h.
+#define SUNSSONG_INACTIVE 0
+
 typedef struct CommonData {
     /* 0x00000 */ char unk_00000[0x8]; // start and scene
     /* 0x00008 */ SaveData save;
@@ -147,7 +150,9 @@ typedef struct CommonData {
     /* 0x03540 */ uint8_t timerStates[TIMER_ID_MAX]; // TIMER_STATE_*, by TIMER_ID_*; mm's are u16
     /* 0x03547 */ char unk_03547[0x9];
     /* 0x03550 */ int64_t timerCurTimes[TIMER_ID_MAX]; // by TIMER_ID_*
-    /* 0x03588 */ char unk_03588[0x116];
+    /* 0x03588 */ char unk_03588[0x10C];
+    /* 0x03694 */ uint16_t sunsSongState; // SUNSSONG_*: the N64 game's gSaveContext.sunsSongState
+    /* 0x03696 */ char unk_03696[0x8];
     /* 0x0369E */ uint16_t nextCutsceneIndex; // the N64 game's gSaveContext.nextCutsceneIndex (DmTag)
     /* 0x036A0 */ char unk_036A0[0xFF7C];
     /* 0x1361C */ int32_t setup; // 1 on the title screen, 0 in play
@@ -232,6 +237,7 @@ typedef enum WeekEventRegHorseRaceState {
 #define WEEKEVENTREG_PLAYED_WIND_FISH_AS_ZORA PACK_WEEKEVENTREG_FLAG(56, 0x40)
 #define WEEKEVENTREG_PLAYED_WIND_FISH_AS_GORON PACK_WEEKEVENTREG_FLAG(56, 0x80)
 #define WEEKEVENTREG_CAN_USE_CURIOSITY_SHOP_PEEPHOLE PACK_WEEKEVENTREG_FLAG(64, 0x20)
+#define WEEKEVENTREG_51_10 PACK_WEEKEVENTREG_FLAG(51, 0x10)
 #define WEEKEVENTREG_64_02 PACK_WEEKEVENTREG_FLAG(64, 0x02)
 #define WEEKEVENTREG_64_04 PACK_WEEKEVENTREG_FLAG(64, 0x04)
 #define WEEKEVENTREG_64_40 PACK_WEEKEVENTREG_FLAG(64, 0x40)

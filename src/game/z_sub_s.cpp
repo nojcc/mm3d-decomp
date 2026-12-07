@@ -322,4 +322,20 @@ Actor* SubS_FindNearestActor(Actor* actor, PlayState* play, u8 actorCategory, s1
 
     return closestActor;
 }
+#ifdef NON_MATCHING
+// 6 words off: the rounding's 0.5 is accumulated in s1 where the game uses s0. MM3D counts gameplayFrames at 30 a
+// second and scales them back to the N64's 20 for the fidget angles.
+s32 SubS_UpdateFidgetTables(PlayState* play, s16* fidgetTableY, s16* fidgetTableZ, s32 tableLen) {
+    u32 frames = play->gameplayFrames;
+    s32 n64Frames = (frames > 0) ? (s32)(frames * 2.0f / 3.0f + 0.5f) : (s32)(frames * 2.0f / 3.0f - 0.5f);
+    s32 i;
+
+    for (i = 0; i < tableLen; i++) {
+        fidgetTableY[i] = (i * 50 + 0x814) * n64Frames;
+        fidgetTableZ[i] = (i * 50 + 0x940) * n64Frames;
+    }
+
+    return true;
+}
+#endif
 }

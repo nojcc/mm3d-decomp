@@ -901,3 +901,14 @@ run,address,name,outcome,words_off,reason
 7,004ac814,SubS_StartCutscene,match,0,
 7,0038050c,func_80C0201C,match,0,ABS where mm has ABS_ALT
 7,00566504,EnPp_StunnedOrFrozen,match,0,ice sound held 90 frames (mm 60)
+7,002ab764,EnSth_PanicIdle,match,0,
+7,002a6eac,Boss01_JumpLand,skipped,,MM3D replaces mm's shouldPerformFallingSlash test with a byte at 0x200 compared to 4; no Boss01 unit
+7,0052e054,func_809541B8,match,0,MM3D adds a health check
+7,0033e618,func_809C5310,match,0,
+7,002cdc84,func_808DCBF8,skipped,,"reads the snow amount, frame counter and sandstorm state from PlayState fields not yet placed, and a global (D_801F4E30); deferred for time"
+7,004bb8d8,EnRd_SetupStunned,match,0,sun stun 900 (mm 600); filters 383 and 60 (mm 255 and 40)
+7,0034251c,func_80BD7FDC,near_miss,3,the action and week event base are loaded in another order around the store
+7,004d62b4,BgOpenShutter_Update,near_miss,2,action stored between the 0.0f load and the fall speed store
+7,002a8458,EnFirefly_Rebound,near_miss,16,"play speed stored through &skelAnime (1 word short); fly-away 225 (mm 150), MM3D adds a morph"
+7,004728b8,EnRz_ActorShadowFunc,near_miss,2,"shadowPos base in r1 vs r0, as EnYb"
+7,00529d3c,SubS_UpdateFidgetTables,near_miss,6,rounding constant in s1 vs s0
