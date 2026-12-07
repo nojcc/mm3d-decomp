@@ -19,18 +19,26 @@ typedef enum EnBigpoType {
 
 typedef struct EnBigpo {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0xA0];
+    /* 0x1F8 */ SkelAnime skelAnime;
+    /* 0x280 */ char unk_280[0x18];
     /* 0x298 */ Color_RGBA8 mainColor;
     /* 0x29C */ char unk_29C[0x530];
     /* 0x7CC */ EnBigpoActionFunc actionFunc;
     /* 0x7D0 */ char unk_7D0[0x2];
     /* 0x7D2 */ s16 idleTimer;
+    /* 0x7D4 */ s16 unk208;
+    /* 0x7D6 */ s16 angularVelocity;
+    /* 0x7D8 */ char unk_7D8[0xCC];
+    /* 0x8A4 */ ColliderCylinder collider;
 } EnBigpo;
 
 void EnBigpo_RevealedFire(Actor* thisx, PlayState* play);         // 0x500F4C
 void EnBigpo_RevealedFireGrowing(EnBigpo* self, PlayState* play); // 0x4AEF04
 
-void EnBigpo_AdjustPoAlpha(EnBigpo* self, s32 alphaDiff); // 0x2AF040
+void EnBigpo_AdjustPoAlpha(EnBigpo* self, s32 alphaDiff);  // 0x2AF040
+void EnBigpo_SetupIdleFlying(EnBigpo* self);               // 0x2C2EF8
+void EnBigpo_SpinAttack(EnBigpo* self, PlayState* play);   // 0x271E98
+void EnBigpo_SpinningDown(EnBigpo* self, PlayState* play); // 0x334D88
 
 #ifdef __cplusplus
 }

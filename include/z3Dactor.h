@@ -234,11 +234,13 @@ struct AnimationHeader;
 // Actor_SetColorFilter's colorFlag and bufFlag; MM3D's color flags are mm's shifted 8 bits up.
 #define COLORFILTER_COLORFLAG_GRAY 0x800000
 #define COLORFILTER_COLORFLAG_RED 0x400000
+#define COLORFILTER_COLORFLAG_BLUE 0x000000
 #define COLORFILTER_BUFFLAG_OPA 0x0000
 
 #define ACTOR_DRAW_DMGEFF_FIRE 0
 #define ACTOR_DRAW_DMGEFF_FROZEN_NO_SFX 10
 #define ACTOR_DRAW_DMGEFF_FROZEN_SFX 11
+#define ACTOR_DRAW_DMGEFF_ELECTRIC_SPARKS_LARGE 32
 
 #define BGCHECKFLAG_GROUND (1 << 0)       // standing on the ground
 #define BGCHECKFLAG_GROUND_TOUCH (1 << 1) // landed this frame
@@ -274,6 +276,7 @@ struct AnimationHeader;
 #define ACTOR_EN_SW 0x40        // mm's 0x50
 #define ACTOR_EN_MKK 0xFF       // mm's 0x164
 #define ACTOR_EN_CLEAR_TAG 0x73 // mm's 0xA2
+#define ACTOR_EN_TEST3 0xF4     // mm's 0x1A1
 #define ACTOR_OBJ_OSHIHIKI 0x54 // mm's 0x7A
 #define ACTOR_EN_ELFORG 0x145   // mm's 0x1B0
 #define ACTOR_OBJ_KINOKO 0x1CA  // mm's 0x23B

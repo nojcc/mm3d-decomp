@@ -114,13 +114,17 @@ typedef struct PlayState {
     /* 0xC535 */ u8 unk_C535;       // MM3D's: cleared with each transitionType DmTag sets; not in mm
     /* 0xC536 */ char unk_C536[0x2];
     /* 0xC538 */ CollisionCheckContext colChkCtx;
-    /* 0xC7D4 */ char unk_C7D4[0x86];
+    /* 0xC7D4 */ char unk_C7D4[0x84];
+    /* 0xC858 */ u8 curSpawn;
+    /* 0xC859 */ char unk_C859[0x1];
     /* 0xC85A */ uint8_t transitionMode; // Play_Draw draws transitionCtx in 3 and 0xB
     /* 0xC85B */ char unk_C85B[0x5];
     /* 0xC860 */ TransitionContext transitionCtx;
     /* 0xCA98 */ char unk_CA98[0x14];
     /* 0xCAAC */ TransitionFade transitionFadeFlash; // drawn by TransitionFade_Draw after the transition
-    /* 0xCAB8 */ char unk_CAB8[0x374];
+    /* 0xCAB8 */ char unk_CAB8[0x34C];
+    /* 0xCE04 */ s32 unk_CE04; // where MM3D keeps EnEncount3's file-level D_809AD810, a Garo is out
+    /* 0xCE08 */ char unk_CE08[0x24];
     /* 0xCE2C */ f32 unk_CE2C; // where MM3D keeps ObjNozoki's file-level D_80BA36B8, the distance its cart has gone
 } PlayState;
 
