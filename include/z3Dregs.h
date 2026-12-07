@@ -28,6 +28,7 @@ extern RegEditor* gRegEditor; // 0x0066889C
 #define MREG(r) BASE_REG(5, r)
 #define KREG(r) BASE_REG(13, r)
 #define sREG(r) BASE_REG(16, r)
+#define BREG(r) BASE_REG(25, r)
 
 #define R_TIME_SPEED REG(15)
 #define R_RUN_SPEED_LIMIT REG(45)

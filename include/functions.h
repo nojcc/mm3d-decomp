@@ -137,8 +137,18 @@ struct CutsceneEntry* CutsceneManager_GetCutsceneEntry(s16 csId);               
 s32 Cutscene_IsCueInChannel(struct PlayState* play, u16 cueType);                             // 0x296ADC
 s32 Cutscene_GetCueChannel(struct PlayState* play, u16 cueType);                              // 0x2B4EA8
 void Actor_PlaySfx(struct Actor* actor, u32 sfxId); // 0x226000: MM3D's sound ids are wider than the N64 game's u16
-void Actor_PlaySfx_Flagged(struct Actor* actor, u32 sfxId);                                               // 0x3C3268
-void Animation_MorphToPlayOnce(SkelAnime* skelAnime, struct AnimationHeader* animation, f32 morphFrames); // 0x513CCC
+void Actor_PlaySfx_Flagged(struct Actor* actor, u32 sfxId); // 0x3C3268
+// Where mm calls Animation_Change with an animation that MM3D holds by handle: it reads the animation through the
+// handle and changes to it with ANIMTAPER_NONE.
+void FUN_0048e844(SkelAnime* skelAnime, struct AnimationHeader** animation, f32 playSpeed, f32 startFrame, f32 endFrame,
+                  u8 mode, f32 morphFrames); // 0x48E844
+// mm's Animation_Change (z_skelanime.cpp).
+void FUN_0046bf8c(SkelAnime* skelAnime, struct AnimationHeader* animation, f32 playSpeed, f32 startFrame, f32 endFrame,
+                  u8 mode, f32 morphFrames); // 0x46BF8C
+// Where mm calls Animation_GetLastFrame; MM3D passes the skeleton too.
+s32 FUN_00240c08(SkelAnime* skelAnime, struct AnimationHeader* animation); // 0x240C08
+void Animation_MorphToPlayOnce(SkelAnime* skelAnime, struct AnimationHeader** animation,
+                               f32 morphFrames); // 0x513CCC, by handle
 void Animation_ChangeImpl(SkelAnime* skelAnime, struct AnimationHeader* animation, f32 playSpeed, f32 startFrame,
                           f32 endFrame, u8 mode, f32 morphFrames, s8 taper);     // 0x48E850
 void Actor_WorldToActorCoords(struct Actor* actor, Vec3f* offset, Vec3f* point); // 0x514CFC
@@ -180,6 +190,7 @@ s32 Actor_OfferTalkExchangeEquiCylinder(struct Actor* actor, struct PlayState* p
 u8 Message_GetState(struct MessageContext* msgCtx);                                                          // 0x1C4E10
 s32 Message_ShouldAdvance(struct PlayState* play);                                                           // 0x1AD990
 f32 Rand_ZeroFloat(f32 scale);                                                                               // 0x218418
+s32 Actor_OfferGetItemNearby(struct Actor* actor, struct PlayState* play, s32 getItemId);                    // 0x494F20
 s32 Actor_OfferGetItem(struct Actor* actor, struct PlayState* play, s32 getItemId, f32 xzRange, f32 yRange); // 0x4B13E8
 // mm's CollisionCheck_SpawnShieldParticles takes (play, v); MM3D's also takes a third argument, 8 from EnFz_Damaged.
 void CollisionCheck_SpawnShieldParticles(struct PlayState* play, Vec3f* v, s32 arg2);                      // 0x237868
@@ -330,6 +341,9 @@ void Actor_SpawnFloorDustRing(struct PlayState* play, struct Actor* actor, Vec3f
                               f32 randAccelWeight, s16 scale, s16 scaleStep, u8 useLighting); // 0x1F2CF4
 struct Actor* Actor_Spawn(struct ActorContext* actorCtx, struct PlayState* play, s16 actorId, f32 posX, f32 posY,
                           f32 posZ, s16 rotX, s16 rotY, s16 rotZ, s32 params, s32 arg10); // 0x22053C
+struct Actor* Actor_SpawnAsChild(struct ActorContext* actorCtx, struct Actor* parent, struct PlayState* play,
+                                 s16 actorId, f32 posX, f32 posY, f32 posZ, s16 rotX, s16 rotY, s16 rotZ,
+                                 s32 params); // 0x22C8B8
 struct Actor* Actor_SpawnAsChildAndCutscene(struct ActorContext* actorCtx, struct PlayState* play, s16 index, f32 x,
                                             f32 y, f32 z, s16 rotX, s16 rotY, s16 rotZ, s32 params, u32 csId,
                                             u32 halfDaysBits, struct Actor* parent, s32 arg13); // 0x1F49B8

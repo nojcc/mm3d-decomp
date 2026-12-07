@@ -11,4 +11,30 @@ void EnHorse_RandomOffset(Vec3f* src, f32 dist, Vec3f* dst) {
     dst->y = (((2.0f * dist) * Rand_ZeroOne()) + src->y) - dist;
     dst->z = (((2.0f * dist) * Rand_ZeroOne()) + src->z) - dist;
 }
+
+#ifdef NON_MATCHING
+// EnHorse_StartMovingAnimation: 3 words off, the literal pool's order only (MM3D puts 1.5f before sAnimationHeaders,
+// which is likely this file's own data in MM3D). MM3D's animIndex is a byte, it also moves on a ninth animation, and it
+// plays these at 1.5 times mm's speed.
+void EnHorse_StartMovingAnimation(EnHorse* self, u8 animIndex, f32 morphFrames, f32 startFrames) {
+    self->action = ENHORSE_ACTION_FOLLOW_PLAYER;
+    self->stateFlags &= ~ENHORSE_TURNING_TO_PLAYER;
+
+    if ((animIndex != ENHORSE_ANIM_TROT) && (animIndex != ENHORSE_ANIM_GALLOP) && (animIndex != ENHORSE_ANIM_9) &&
+        (animIndex != ENHORSE_ANIM_WALK)) {
+        animIndex = ENHORSE_ANIM_WALK;
+    }
+
+    if (self->animIndex != animIndex) {
+        self->animIndex = animIndex;
+        FUN_0046bf8c(&self->skelAnime, sAnimationHeaders[self->type][self->animIndex], 1.5f, startFrames,
+                     FUN_00240c08(&self->skelAnime, sAnimationHeaders[self->type][self->animIndex]), ANIMMODE_ONCE,
+                     morphFrames);
+    } else {
+        FUN_0046bf8c(&self->skelAnime, sAnimationHeaders[self->type][self->animIndex], 1.5f, startFrames,
+                     FUN_00240c08(&self->skelAnime, sAnimationHeaders[self->type][self->animIndex]), ANIMMODE_ONCE,
+                     0.0f);
+    }
+}
+#endif
 }
