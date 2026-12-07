@@ -1,7 +1,9 @@
 /* armcc 5.04 b82 matched TU. */
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Trt2/z_en_trt2.c.
- * Function bodies unchanged but for `this`, which is `self` in C++ as in zeldaret/oot3d. */
+ * Function bodies unchanged but for `this`, which is `self` in C++ as in zeldaret/oot3d, and two of MM3D's: the message
+ * window closes with FUN_001d17fc, and func_80AD46F8 (static: MM3D inlines it) stops the bobbing between its heights,
+ * comparing as `pos.y > home.y + 60.0f` where mm writes `home.y + 60.0f < pos.y`. */
 #include "game/actors/En_Trt2/z_en_trt2.h"
 
 extern "C" {
@@ -40,6 +42,30 @@ void func_80AD3EF0(EnTrt2* self, PlayState* play) {
     } else if ((talkState == TEXT_STATE_EVENT) && Message_ShouldAdvance(play)) {
         FUN_001d17fc(MessageMgr_Get()->window, 1);
         self->unk_FF2 = 12;
+    }
+}
+
+static void func_80AD46F8(EnTrt2* self) {
+    if (self->actor.world.pos.y > (self->actor.home.pos.y + 60.0f)) {
+        self->actor.velocity.y = -0.2f;
+    } else if (self->actor.world.pos.y <= (self->actor.home.pos.y + 50.0f)) {
+        self->actor.velocity.y = 0.2f;
+    } else {
+        self->actor.velocity.y = 0.0f;
+    }
+}
+
+void func_80AD3CEC(EnTrt2* self, PlayState* play) {
+    u8 talkState = Message_GetState(&play->msgCtx);
+
+    func_80AD46F8(self);
+    if (self->unk_1018) {
+        Message_StartTextbox(play, self->unk_FE8, &self->actor);
+        self->unk_1018 = false;
+    } else if ((talkState == TEXT_STATE_EVENT) && Message_ShouldAdvance(play)) {
+        FUN_001d17fc(MessageMgr_Get()->window, 1);
+        EnTrt2_ChangeAnim(&self->skelAnime, sEnTrt2AnimationInfo, TRT2_ANIM_HOVER);
+        self->unk_FF2 = 4;
     }
 }
 }

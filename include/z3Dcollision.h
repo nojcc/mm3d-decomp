@@ -240,6 +240,7 @@ typedef enum ColliderShape {
 #define OC2_TYPE_2 OC1_TYPE_2
 
 #define ELEM_MATERIAL_UNK0 0
+#define ELEM_MATERIAL_UNK1 1
 #define ELEM_MATERIAL_UNK2 2
 #define ELEM_MATERIAL_UNK4 4
 

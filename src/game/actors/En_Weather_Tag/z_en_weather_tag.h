@@ -21,6 +21,8 @@ typedef struct EnWeatherTag {
 
 void EnWeatherTag_DoNothing(EnWeatherTag* self, PlayState* play); // 0x51C2D4
 
+extern f32 D_801F4E74; // 0x006886A4, mm's, which func_80966BF4 steps toward 0
+
 #ifdef __cplusplus
 }
 #endif

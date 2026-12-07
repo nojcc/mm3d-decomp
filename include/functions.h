@@ -307,10 +307,12 @@ s16 Actor_WorldYawTowardActor(struct Actor* actorA, struct Actor* actorB);      
 f32 Actor_WorldDistXYZToActor(struct Actor* actorA, struct Actor* actorB);                          // 0x4E0BB0
 void* Actor_FindSharedMemoryEntry(struct PlayState* play, s16 id);                                  // 0x44C7E0
 void func_800B0DE0(struct PlayState* play, Vec3f* pos, Vec3f* velocity, Vec3f* accel, Color_RGBA8* primColor,
-                   Color_RGBA8* envColor, s16 scale, s16 scaleStep);                                 // 0x49A218
-void func_800B8C20(struct Actor* actorA, struct Actor* actorB, struct PlayState* play);              // 0x3C3210
-void Actor_KillAllWithMissingObject(struct PlayState* play, struct ActorContext* actorCtx);          // 0x4E0AD4
-s32 Actor_OtherIsTargeted(struct PlayState* play, struct Actor* actor);                              // 0x3F09D0
+                   Color_RGBA8* envColor, s16 scale, s16 scaleStep);                        // 0x49A218
+void func_800B8C20(struct Actor* actorA, struct Actor* actorB, struct PlayState* play);     // 0x3C3210
+void Actor_KillAllWithMissingObject(struct PlayState* play, struct ActorContext* actorCtx); // 0x4E0AD4
+s32 Actor_OtherIsTargeted(struct PlayState* play, struct Actor* actor);                     // 0x3F09D0
+struct Actor* Actor_FindNearby(struct PlayState* play, struct Actor* inActor, s16 actorId, u8 actorCategory,
+                               f32 distance);                                                        // 0x26142C
 s32 Player_InCsMode(struct PlayState* play);                                                         // 0x1E71C0
 void Actor_GetProjectedPos(struct PlayState* play, Vec3f* worldPos, Vec3f* projectedPos, f32* invW); // 0x1BFE30
 u32 SurfaceType_GetData(CollisionContext* colCtx, CollisionPoly* poly, s32 bgId, s32 dataIdx);       // 0x220574

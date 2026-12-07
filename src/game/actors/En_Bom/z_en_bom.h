@@ -16,6 +16,8 @@ typedef struct EnBom {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ char unk_1F8[0xC8];
     /* 0x2C0 */ s16 timer;
+    /* 0x2C2 */ char unk_2C2[0x7];
+    /* 0x2C9 */ u8 isPowderKeg;
 } EnBom;
 
 #ifdef __cplusplus

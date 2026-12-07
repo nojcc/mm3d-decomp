@@ -9,6 +9,11 @@
 extern "C" {
 #endif
 
+// The shop items, an EnGirlA's params, as far as they are named here.
+typedef enum ShopItem {
+    /* 0x02 */ SI_POTION_BLUE = 2
+} ShopItem;
+
 // mm's itemParams is at 0x1C2.
 typedef struct EnGirlA {
     /* 0x000 */ Actor actor;

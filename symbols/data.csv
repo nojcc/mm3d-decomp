@@ -31,6 +31,7 @@ vaddr,name,unit
 0067309c,gDekuBabaPauseChompAnim,
 006730a4,sDustPrimColor,
 006730a8,sDustEnvColor,
+006733e8,sEnDgAnimationInfo,
 0067573c,sEnEncount1ActorIds,
 00675744,sEnEncount1ActorParams,
 00678f9c,sCylinderInit,src/game/actors/En_Hit_Tag/z_en_hit_tag
@@ -45,6 +46,8 @@ vaddr,name,unit
 0067d3e0,sDamageTable,src/game/actors/En_Minislime/z_en_minislime
 0067d7e8,sReactionTextIds,src/game/z_face_reaction
 0067f044,sCylinderInit,src/game/actors/En_M_Fire1/z_en_m_fire1
+0067f844,sEnOssanObjectIds,
+0067f848,sEnOssanInitChain,
 0067f944,gOctorokShootAnim,
 0067f948,gOctorokDieAnim,
 0067f94c,gOctorokHideAnim,
@@ -57,7 +60,9 @@ vaddr,name,unit
 006863b0,sSoundCheckSpeakData,
 00686404,sSpotlightList,
 00686448,sTalkStateSetupFuncs,
+006865ec,sEnTrt2AnimationInfo,
 006885a4,sInitChain,src/game/actors/Item_B_Heart/z_item_b_heart
+006886a4,D_801F4E74,
 006890a0,sIChainHandlers,
 00689fe4,D_80AE9894,src/game/actors/Obj_Bigicicle/z_obj_bigicicle
 00689fe8,D_80AE9898,src/game/actors/Obj_Bigicicle/z_obj_bigicicle
@@ -84,5 +89,3 @@ vaddr,name,unit
 007ab994,D_80AE987C,
 007aeb58,sQuakeRequests,src/game/z_quake
 007aebd8,sDistortionRequest,src/game/z_quake
-0067f844,sEnOssanObjectIds,
-0067f848,sEnOssanInitChain,

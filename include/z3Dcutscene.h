@@ -103,6 +103,7 @@ extern CutsceneCamera sCutsceneCameraInfo; // 0x0078A8A4
 #define CS_CMD_PLAYER_CUE 200
 #define CS_CMD_ACTOR_CUE_201 201
 #define CS_CMD_ACTOR_CUE_EXTRA_FIRST 450
+#define CS_CMD_ACTOR_CUE_567 567
 #define CS_CMD_ACTOR_CUE_EXTRA_COUNT 150
 #define CS_CMD_ACTOR_CUE_483 483
 // Lists of 12-byte entries; every other list holds 8-byte entries.

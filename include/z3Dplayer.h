@@ -79,6 +79,7 @@ typedef enum PlayerMask {
 #define PLAYER_STATE1_8000000 (1 << 27)
 #define PLAYER_STATE1_10000000 (1 << 28)
 #define PLAYER_STATE2_10 (1 << 4)
+#define PLAYER_STATE2_20000000 (1 << 29)
 #define PLAYER_STATE3_1000 (1 << 12)
 #define PLAYER_STATE3_HOSTILE_LOCK_ON (1 << 31)
 
