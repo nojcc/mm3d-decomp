@@ -22,6 +22,7 @@
 
 // An entrance: the scene's entrance group and the spawn in it; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
 // include/z64scene.h, with the scenes MM3D's C names.
+#define ENTR_SCENE_CURIOSITY_SHOP 0x07
 #define ENTR_SCENE_STOCK_POT_INN 0x5E
 #define ENTRANCE(scene, spawn) ((((ENTR_SCENE_##scene) & 0x7F) << 9) | (((spawn) & 0x1F) << 4))
 
@@ -124,7 +125,9 @@ typedef struct PlayState {
     /* 0xCAAC */ TransitionFade transitionFadeFlash; // drawn by TransitionFade_Draw after the transition
     /* 0xCAB8 */ char unk_CAB8[0x34C];
     /* 0xCE04 */ s32 unk_CE04; // where MM3D keeps EnEncount3's file-level D_809AD810, a Garo is out
-    /* 0xCE08 */ char unk_CE08[0x24];
+    /* 0xCE08 */ char unk_CE08[0x1C];
+    /* 0xCE24 */ s32 unk_CE24; // where MM3D keeps ObjNozoki's file-level D_80BA36B0, the wall has closed once
+    /* 0xCE28 */ char unk_CE28[0x4];
     /* 0xCE2C */ f32 unk_CE2C; // where MM3D keeps ObjNozoki's file-level D_80BA36B8, the distance its cart has gone
 } PlayState;
 

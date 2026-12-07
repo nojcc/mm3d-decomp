@@ -3,27 +3,21 @@
  * src/overlays/actors/ovl_En_Bigpo/z_en_bigpo.c. Function bodies unchanged but for `this`, which is `self` in C++ as in
  * zeldaret/oot3d, and MM3D's idleTimer of 23 where mm's is 15. EnBigpo_SetupFireRevealed, EnBigpo_UpdateSpin,
  * EnBigpo_SetupSpinDown, EnBigpo_SetupWarpOut (idleTimer 48 where mm's is 32, speed cleared first) and
- * EnBigpo_SetupDeath are static here because MM3D inlines them; SkelAnime_Update is MM3D's inline copy. */
+ * EnBigpo_SetupDeath, EnBigpo_InitHiddenFire, EnBigpo_SetupRevealedFireIdle (idleTimer 15000 where mm's is 10000) and
+ * EnBigpo_SetupSpawnCutscene are static here because MM3D inlines them; SkelAnime_Update is MM3D's inline copy. The
+ * hidden and revealed fire functions keep mm's order: their action functions refer to each other in a cycle, and in
+ * another order armcc calls EnBigpo_SetupFireRevealed from EnBigpo_WaitingForDampe instead of inlining it. */
 #include "game/actors/En_Bigpo/z_en_bigpo.h"
 
 extern "C" {
+
+static void EnBigpo_SetupFireRevealed(EnBigpo* self);
+static void EnBigpo_SetupRevealedFireIdle(EnBigpo* self);
 
 void FUN_00380010(EnBigpo* self, PlayState* play) {
     EnBigpo_AdjustPoAlpha(self, -13);
     if (self->mainColor.a == 0) { // fully invisible
         Actor_Kill(&self->actor);
-    }
-}
-
-static void EnBigpo_SetupFireRevealed(EnBigpo* self) {
-    self->actor.draw = EnBigpo_RevealedFire;
-    self->idleTimer = 23;
-    self->actionFunc = EnBigpo_RevealedFireGrowing;
-}
-
-void EnBigpo_WaitingForDampe(EnBigpo* self, PlayState* play) {
-    if (self->actor.params == BIG_POE_TYPE_REVEALED_FIRE) {
-        EnBigpo_SetupFireRevealed(self);
     }
 }
 
@@ -102,6 +96,75 @@ void EnBigpo_CheckHealth(EnBigpo* self, PlayState* play) {
         } else {
             EnBigpo_SetupWarpOut(self);
         }
+    }
+}
+
+static void EnBigpo_SetupSpawnCutscene(EnBigpo* self) {
+    CutsceneManager_Queue(self->actor.csId, 1);
+    self->actionFunc = EnBigpo_WaitCutsceneQueue;
+}
+
+void EnBigpo_FireCounting(EnBigpo* self, PlayState* play) {
+    EnBigpo* firePo;
+    s32 activatedFireCount = 0;
+
+    for (firePo = (EnBigpo*)self->actor.child; firePo; firePo = (EnBigpo*)firePo->actor.child) {
+        if ((firePo->actor.params == BIG_POE_TYPE_REVEALED_FIRE) && (firePo->actionFunc == EnBigpo_RevealedFireIdle)) {
+            activatedFireCount++;
+        }
+    }
+
+    if (activatedFireCount == 3) { // all fires found
+        EnBigpo_SetupSpawnCutscene(self);
+    }
+}
+
+static void EnBigpo_InitHiddenFire(EnBigpo* self) {
+    self->actor.draw = NULL;
+    self->actionFunc = EnBigpo_WaitingForDampe;
+}
+
+void EnBigpo_WaitingForDampe(EnBigpo* self, PlayState* play) {
+    if (self->actor.params == BIG_POE_TYPE_REVEALED_FIRE) {
+        EnBigpo_SetupFireRevealed(self);
+    }
+}
+
+static void EnBigpo_SetupFireRevealed(EnBigpo* self) {
+    self->actor.draw = EnBigpo_RevealedFire;
+    self->idleTimer = 23;
+    self->actionFunc = EnBigpo_RevealedFireGrowing;
+}
+
+void EnBigpo_RevealedFireGrowing(EnBigpo* self, PlayState* play) {
+    if (Math_StepToF(&self->actor.scale.x, 0.01f, 0.0005f)) {
+        self->idleTimer--;
+        if (self->idleTimer == 0) {
+            EnBigpo_SetupRevealedFireIdle(self);
+        }
+    }
+    self->actor.scale.z = self->actor.scale.x;
+    self->actor.scale.y = ((0.01f - self->actor.scale.x) * 0.5f) + 0.01f;
+}
+
+static void EnBigpo_SetupRevealedFireIdle(EnBigpo* self) {
+    self->idleTimer = 15000; // 8 minutes until the fire leaves, mm's 10000 at 30 frames a second
+    self->actionFunc = EnBigpo_RevealedFireIdle;
+}
+
+void EnBigpo_RevealedFireIdle(EnBigpo* self, PlayState* play) {
+    if (self->idleTimer > 0) {
+        if (self->idleTimer == 0) {
+            //! @bug: unreachable code
+            self->actor.params = BIG_POE_TYPE_UNK5;
+        }
+    } else {
+        if (Math_StepToF(&self->actor.scale.x, 0.0f, 0.001f)) {
+            self->actor.params = BIG_POE_TYPE_CHOSEN_FIRE;
+            EnBigpo_InitHiddenFire(self);
+        }
+        self->actor.scale.z = self->actor.scale.x;
+        self->actor.scale.y = ((0.01f - self->actor.scale.x) * 0.5f) + 0.01f;
     }
 }
 }

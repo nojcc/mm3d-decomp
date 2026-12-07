@@ -1,8 +1,8 @@
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_Obj_Nozoki/z_obj_nozoki.c.
  * `this` is `self` in C++ as in zeldaret/oot3d. MM3D reads mm's file-level D_80BA36B8 from PlayState, and its timer of
- * 105 is mm's 70 scaled for 30 frames a second, as func_80BA3044's 30 is mm's 20; func_80BA3044 also plays a sound
- * once as the wall slides home. ObjNozoki_SetupAction is static: MM3D inlines it. */
+ * 105 is mm's 70 scaled for 30 frames a second, as func_80BA3044's 30 is mm's 20 and func_80BA2BA4's 120 mm's 80;
+ * func_80BA3044 also plays a sound once as the wall slides home. ObjNozoki_SetupAction is static: MM3D inlines it. */
 #include "game/actors/Obj_Nozoki/z_obj_nozoki.h"
 
 extern "C" {
@@ -89,4 +89,47 @@ void func_80BA3230(ObjNozoki* self, PlayState* play) {
         }
     }
 }
+
+void func_80BA2BA4(ObjNozoki* self, PlayState* play) {
+    if (!Flags_GetSwitch(play, OBJNOZOKI_GET_SWITCH_FLAG1(&self->dyna.actor))) {
+        self->dyna.actor.shape.rot.x = -0x1F40;
+        self->unk_15E = 120;
+    } else if (DECR(self->unk_15E) == 0) {
+        ObjNozoki_SetupAction(self, func_80BA2C94);
+    }
+}
+
+void func_80BA3344(ObjNozoki* self, PlayState* play) {
+    if ((play->curSpawn == 3) && !CHECK_WEEKEVENTREG(WEEKEVENTREG_64_40)) {
+        if (Actor_TextboxIsClosing(&self->dyna.actor, play)) {
+            SET_WEEKEVENTREG(WEEKEVENTREG_64_40);
+            self->dyna.actor.flags &= ~ACTOR_FLAG_TALK_OFFER_AUTO_ACCEPTED;
+            ObjNozoki_SetupAction(self, func_80BA3230);
+        }
+    } else if ((self->dyna.actor.textId == 0) || Actor_TextboxIsClosing(&self->dyna.actor, play)) {
+        play->nextEntrance = ENTRANCE(CURIOSITY_SHOP, 2);
+        play->transitionTrigger = TRANS_TRIGGER_START;
+    }
+}
+
+#ifdef NON_MATCHING
+// 3 words off: MM3D copies wallPosY to world.pos.y through a core register (ldr/str, just before the call), where
+// this goes through s0.
+void func_80BA2AB4(ObjNozoki* self, PlayState* play) {
+    self->dyna.actor.velocity.y = 30.0f;
+
+    if (Math_StepToF(&self->wallPosY, self->dyna.actor.home.pos.y, 30.0f) && (play->unk_CE24 == 0)) {
+        ObjNozoki_SetupAction(self, func_80BA27C4);
+        play->unk_CE24 = 1;
+    }
+
+    if (!(play->actorCtx.flags & ACTORCTX_FLAG_5)) {
+        if (!(OBJNOZOKI_GET_200(&self->dyna.actor)) &&
+            Flags_GetSwitch(play, OBJNOZOKI_GET_SWITCH_FLAG1(&self->dyna.actor))) {
+            self->dyna.actor.world.pos.y = self->wallPosY;
+            func_80BA2790(self);
+        }
+    }
+}
+#endif
 }

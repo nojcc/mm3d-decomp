@@ -15,6 +15,13 @@ typedef void (*EnOkutaActionFunc)(struct EnOkuta*, PlayState*);
 
 #define EN_OKUTA_BODYPART_MAX 10
 
+#define EN_OKUTA_GET_TYPE(thisx) ((thisx)->params)
+
+typedef enum EnOkutaType {
+    /* 0 */ EN_OKUTA_TYPE_RED_OCTOROK,
+    /* 1 */ EN_OKUTA_TYPE_BLUE_OCTOROK
+} EnOkutaType;
+
 typedef struct EnOkuta {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
@@ -32,10 +39,16 @@ typedef struct EnOkuta {
     /* 0x940 */ ColliderCylinder collider;
 } EnOkuta;
 
-extern struct AnimationHeader* gOctorokHitAnim; // 0x0067F958, a handle
+extern struct AnimationHeader* gOctorokHideAnim;  // 0x0067F94C, a handle
+extern struct AnimationHeader* gOctorokFloatAnim; // 0x0067F950, a handle
+extern struct AnimationHeader* gOctorokHitAnim;   // 0x0067F958, a handle
 
-void EnOkuta_Damaged(EnOkuta* self, PlayState* play); // 0x2788EC
-void EnOkuta_Frozen(EnOkuta* self, PlayState* play);  // 0x565214
+void EnOkuta_Damaged(EnOkuta* self, PlayState* play);    // 0x2788EC
+void EnOkuta_Frozen(EnOkuta* self, PlayState* play);     // 0x565214
+void EnOkuta_Shoot(EnOkuta* self, PlayState* play);      // 0x2723A4
+void EnOkuta_Float(EnOkuta* self, PlayState* play);      // 0x251450
+void EnOkuta_Hide(EnOkuta* self, PlayState* play);       // 0x33E6DC
+void EnOkuta_SetupShoot(EnOkuta* self, PlayState* play); // 0x37991C
 
 #ifdef __cplusplus
 }

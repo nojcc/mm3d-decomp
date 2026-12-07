@@ -10,6 +10,7 @@ extern "C" {
 #endif
 
 #define OBJNOZOKI_GET_SWITCH_FLAG1(thisx) ((thisx)->params & 0x7F)
+#define OBJNOZOKI_GET_200(thisx) ((thisx)->params & 0x200)
 
 struct ObjNozoki;
 
@@ -22,7 +23,8 @@ typedef struct ObjNozoki {
     /* 0x20E */ s8 unk_15E;
     /* 0x20F */ s8 csId;
     /* 0x210 */ ObjNozokiActionFunc actionFunc;
-    /* 0x214 */ char unk_214[0x8];
+    /* 0x214 */ char unk_214[0x4];
+    /* 0x218 */ f32 wallPosY;      // MM3D's own: the closing wall's height, given to world.pos.y when it gives way
     /* 0x21C */ s8 slideSfxPlayed; // MM3D's own: the wall's sliding sound plays once per slide home
 } ObjNozoki;
 
@@ -30,6 +32,9 @@ void func_80BA3044(ObjNozoki* self, PlayState* play); // 0x57B1C0
 void func_80BA3230(ObjNozoki* self, PlayState* play); // 0x384714
 void func_80BA3344(ObjNozoki* self, PlayState* play); // 0x384664
 void func_80BA311C(ObjNozoki* self, PlayState* play); // 0x25A670
+void func_80BA2C94(ObjNozoki* self, PlayState* play); // 0x310050
+void func_80BA27C4(ObjNozoki* self, PlayState* play); // 0x310A60
+void func_80BA2790(ObjNozoki* self);                  // 0x28A9B0
 
 #ifdef __cplusplus
 }

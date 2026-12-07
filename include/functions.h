@@ -150,6 +150,7 @@ s32 FUN_00240c08(SkelAnime* skelAnime, struct AnimationHeader* animation); // 0x
 void Animation_MorphToPlayOnce(SkelAnime* skelAnime, struct AnimationHeader** animation,
                                f32 morphFrames);                                   // 0x513CCC, by handle
 void Animation_PlayOnce(SkelAnime* skelAnime, struct AnimationHeader** animation); // 0x50AE30, by handle
+void Animation_PlayLoop(SkelAnime* skelAnime, struct AnimationHeader** animation); // 0x50E8A8, by handle
 void Animation_PlayLoopSetSpeed(SkelAnime* skelAnime, struct AnimationHeader** animation,
                                 f32 playSpeed); // 0x516DD4, by handle
 // MM3D's animations are usually indices into the skeleton's animation list passed as the animation: 257 of
