@@ -11,9 +11,40 @@ extern "C" {
 
 #define SUB_CAM_ID_DONE 0
 
+struct EnKakasi;
+
+typedef void (*EnKakasiActionFunc)(struct EnKakasi*, PlayState*);
+
+typedef enum EnKakasiAnimation {
+    /* 0 */ ENKAKASI_ANIM_ARMS_CROSSED_ROCKING, // arms crossed and rocking back and forth
+    /* 1 */ ENKAKASI_ANIM_SIDEWAYS_SHAKING,
+    /* 2 */ ENKAKASI_ANIM_HOPPING_REGULAR,    // bounce bounce bounce (repeat)
+    /* 3 */ ENKAKASI_ANIM_SPIN_REACH_OFFER,   // spin and then reaching toward player
+    /* 4 */ ENKAKASI_ANIM_TWIRL,              // slower cinimatic twirl
+    /* 5 */ ENKAKASI_ANIM_ARMS_CROSSED_STILL, // arms crossed but still, also some noise sfx
+    /* 6 */ ENKAKASI_ANIM_WAVE,               // "wave" short sideways shake, stops early, partial? unused?
+    /* 7 */ ENKAKASI_ANIM_SLOWROLL,           // partial bounch, ends looking left, OFFER anim takes over
+    /* 8 */ ENKAKASI_ANIM_IDLE,               // slow stretching wiggle, ends in regular position
+    /* 9 */ ENKAKASI_ANIM_MAX
+} EnKakasiAnimation;
+
 typedef struct EnKakasi {
-    /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x130];
+    /* 0x000 */ Actor actor;       // mm's picto.actor
+    /* 0x1F8 */ char unk_1F8[0x4]; // mm's picto.validationFunc
+    /* 0x1FC */ EnKakasiActionFunc actionFunc;
+    /* 0x200 */ SkelAnime skelAnime;
+    /* 0x288 */ char unk_288[0x6];
+    /* 0x28E */ s16 postTeachTimer;
+    /* 0x290 */ s16 aboveGroundStatus;
+    /* 0x292 */ s16 unkState196;
+    /* 0x294 */ char unk_294[0x8];
+    /* 0x29C */ s32 animIndex;
+    /* 0x2A0 */ char unk_2A0[0x14];
+    /* 0x2B4 */ f32 unkHeight;
+    /* 0x2B8 */ Vec3f unk1BC; // set by post limbdraw func for one limb
+    /* 0x2C4 */ char unk_2C4[0x60];
+    /* 0x324 */ s16 unk204;
+    /* 0x326 */ char unk_326[0x2];
     /* 0x328 */ s16 subCamId;
     /* 0x32C */ f32 subCamFov;
     /* 0x330 */ f32 subCamFovNext;
@@ -22,9 +53,12 @@ typedef struct EnKakasi {
     /* 0x34C */ Vec3f unk22C; // mm's name, after its offset there
     /* 0x358 */ Vec3f subCamEyeNext;
     /* 0x364 */ Vec3f subCamAtNext;
+    /* 0x370 */ f32 songSummonDist;
+    /* 0x374 */ ColliderCylinder collider;
 } EnKakasi;
 
 void func_8096FAAC(EnKakasi* self, PlayState* play); // 0x26B888
+void EnKakasi_Update(Actor* thisx, PlayState* play); // 0x429CA0
 
 #ifdef __cplusplus
 }

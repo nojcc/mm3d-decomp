@@ -14,6 +14,8 @@ struct EnKarebaba;
 
 typedef void (*EnKarebabaActionFunc)(struct EnKarebaba*, PlayState*);
 
+#define KAREBABA_BODYPART_MAX 4
+
 typedef struct EnKarebaba {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
@@ -22,7 +24,9 @@ typedef struct EnKarebaba {
     /* 0x3D4 */ u8 drawDmgEffType;
     /* 0x3D6 */ s16 timer;
     /* 0x3D8 */ f32 drawDmgEffAlpha;
-    /* 0x3DC */ char unk_3DC[0x3C];
+    /* 0x3DC */ char unk_3DC[0x8];
+    /* 0x3E4 */ Vec3f bodyPartsPos[KAREBABA_BODYPART_MAX];
+    /* 0x414 */ char unk_414[0x4];
     /* 0x418 */ ColliderCylinder attackCollider;
     /* 0x470 */ ColliderCylinder hurtCollider;
 } EnKarebaba;
@@ -35,6 +39,7 @@ void EnKarebaba_Regrow(EnKarebaba* self, PlayState* play);       // 0x2A8170
 void EnKarebaba_SetupIdle(EnKarebaba* self);                     // 0x30C2A0
 
 #define ENKAREBABA_1 1
+#define KAREBABA_MINI 2
 
 #ifdef __cplusplus
 }
