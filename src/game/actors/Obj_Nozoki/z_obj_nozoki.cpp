@@ -2,7 +2,7 @@
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_Obj_Nozoki/z_obj_nozoki.c.
  * `this` is `self` in C++ as in zeldaret/oot3d. MM3D reads mm's file-level D_80BA36B8 from PlayState, and its timer of
  * 105 is mm's 70 scaled for 30 frames a second, as func_80BA3044's 30 is mm's 20; func_80BA3044 also plays a sound
- * once as the wall slides home. */
+ * once as the wall slides home. ObjNozoki_SetupAction is static: MM3D inlines it. */
 #include "game/actors/Obj_Nozoki/z_obj_nozoki.h"
 
 extern "C" {
@@ -55,6 +55,38 @@ void func_80BA311C(ObjNozoki* self, PlayState* play) {
         }
     } else {
         Math_StepToF(&self->dyna.actor.world.pos.y, self->dyna.actor.home.pos.y, 4.0f);
+    }
+}
+
+static void ObjNozoki_SetupAction(ObjNozoki* self, ObjNozokiActionFunc actionFunc) {
+    self->actionFunc = actionFunc;
+}
+
+void func_80BA3230(ObjNozoki* self, PlayState* play) {
+    if (CHECK_WEEKEVENTREG(WEEKEVENTREG_CAN_USE_CURIOSITY_SHOP_PEEPHOLE)) {
+        Actor* npc = play->actorCtx.actorLists[ACTORCAT_NPC].head;
+        Actor* test3 = SubS_FindActor(play, npc, ACTORCAT_NPC, ACTOR_EN_TEST3);
+
+        if ((test3 != NULL) && (test3->draw != NULL)) {
+            if ((play->curSpawn == 3) && !CHECK_WEEKEVENTREG(WEEKEVENTREG_64_40)) {
+                self->dyna.actor.flags |=
+                    (ACTOR_FLAG_ATTENTION_ENABLED | ACTOR_FLAG_FRIENDLY | ACTOR_FLAG_TALK_OFFER_AUTO_ACCEPTED);
+                self->dyna.actor.textId = 0x297A;
+            } else {
+                self->dyna.actor.flags |= (ACTOR_FLAG_ATTENTION_ENABLED | ACTOR_FLAG_FRIENDLY);
+                if (CHECK_WEEKEVENTREG(WEEKEVENTREG_64_40)) {
+                    self->dyna.actor.textId = 0;
+                } else {
+                    self->dyna.actor.textId = 0x2979;
+                }
+            }
+
+            if (Actor_TalkOfferAccepted(&self->dyna.actor, &play->state)) {
+                ObjNozoki_SetupAction(self, func_80BA3344);
+            } else {
+                Actor_OfferTalk(&self->dyna.actor, play, 50.0f);
+            }
+        }
     }
 }
 }

@@ -715,3 +715,8 @@ run,address,name,outcome,words_off,reason
 7,005789c4,func_80A25BBC,skipped,,"MM3D calls FUN_0048e104 (func_80A25238), which this TU defines and armcc inlines in either order; 28 words off"
 7,004ced94,ObjMakeoshihiki_Init,near_miss,12,scheduling only in the prologue (self/play copies and the play offset register)
 7,00515cb8,EnHorse_StartMovingAnimation,near_miss,3,literal pool order only (1.5f before sAnimationHeaders); MM3D's u8 animIndex and a fourth moving animation
+7,0037b5f0,EnDekubaba_SetupHit,match,,"stun 63 frames (mm's 42), spark alpha 3.0f (mm's 2.0f), MM3D's red filter"
+7,00271e98,EnBigpo_SpinAttack,match,,UpdateSpin and SetupSpinDown inlined
+7,00334d88,EnBigpo_SpinningDown,match,,UpdateSpin inlined
+7,0037c988,func_809AD084,match,,EnEncount3: D_809AD810 in PlayState at 0xCE04; the range test is an early return (ordered bgt)
+7,00384714,func_80BA3230,match,,ObjNozoki: SetupAction inlined; curSpawn at 0xC858

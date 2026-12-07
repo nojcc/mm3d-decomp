@@ -1,7 +1,8 @@
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Dekubaba/z_en_dekubaba.c.
  * `this` is `self` in C++ as in zeldaret/oot3d. MM3D's timer counts 30 frames a second, so the head's arc reads it
- * scaled by 2/3 and rounded to mm's count. */
+ * scaled by 2/3 and rounded to mm's count; EnDekubaba_SetupHit's stun lasts 63 frames, mm's 42, and its other color
+ * filter and its spark alpha (3.0f, mm's 2.0f) are MM3D's own. */
 #include "game/actors/En_Dekubaba/z_en_dekubaba.h"
 
 extern "C" {
@@ -67,4 +68,23 @@ void EnDekubaba_Retract(EnDekubaba* self, PlayState* play) {
     }
 }
 #endif
+
+void EnDekubaba_SetupHit(EnDekubaba* self, s32 hitType) {
+    Animation_MorphToPlayOnce(&self->skelAnime, &gDekuBabaPauseChompAnim, -5.0f);
+    self->timer = hitType;
+    self->collider.base.acFlags &= ~AC_ON;
+    Actor_SetScale(&self->actor, self->size * 0.01f);
+
+    if (hitType == DEKUBABA_HIT_STUN_NUT) {
+        Actor_SetColorFilter(&self->actor, COLORFILTER_COLORFLAG_BLUE, 155, COLORFILTER_BUFFLAG_OPA, 63);
+    } else if (hitType == DEKUBABA_HIT_STUN_ELECTRIC) {
+        Actor_SetColorFilter(&self->actor, COLORFILTER_COLORFLAG_BLUE, 155, COLORFILTER_BUFFLAG_OPA, 63);
+        self->drawDmgEffType = ACTOR_DRAW_DMGEFF_ELECTRIC_SPARKS_LARGE;
+        self->drawDmgEffScale = 0.75f;
+        self->drawDmgEffAlpha = 3.0f;
+    } else {
+        Actor_SetColorFilter(&self->actor, COLORFILTER_COLORFLAG_RED, 160, COLORFILTER_BUFFLAG_OPA, 21);
+    }
+    self->actionFunc = EnDekubaba_Hit;
+}
 }

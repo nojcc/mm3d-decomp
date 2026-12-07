@@ -1,8 +1,8 @@
 /* armcc 5.04 b82 matched TU. */
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0), commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69,
  * src/overlays/actors/ovl_En_Bigpo/z_en_bigpo.c. Function bodies unchanged but for `this`, which is `self` in C++ as in
- * zeldaret/oot3d, and MM3D's idleTimer of 23 where mm's is 15. EnBigpo_SetupFireRevealed is static here because MM3D
- * inlines it. */
+ * zeldaret/oot3d, and MM3D's idleTimer of 23 where mm's is 15. EnBigpo_SetupFireRevealed, EnBigpo_UpdateSpin and
+ * EnBigpo_SetupSpinDown are static here because MM3D inlines them; SkelAnime_Update is MM3D's inline copy. */
 #include "game/actors/En_Bigpo/z_en_bigpo.h"
 
 extern "C" {
@@ -24,5 +24,52 @@ void EnBigpo_WaitingForDampe(EnBigpo* self, PlayState* play) {
     if (self->actor.params == BIG_POE_TYPE_REVEALED_FIRE) {
         EnBigpo_SetupFireRevealed(self);
     }
+}
+
+static void EnBigpo_UpdateSpin(EnBigpo* self) {
+    s16 oldYaw = self->actor.shape.rot.y;
+
+    self->actor.shape.rot.y += self->angularVelocity;
+    if ((oldYaw < 0) && (self->actor.shape.rot.y > 0)) {
+        Actor_PlaySfx(&self->actor, NA_SE_EN_PO_ROLL); // spinning sfx during spin attack
+    }
+}
+
+static void EnBigpo_SetupSpinDown(EnBigpo* self) {
+    self->collider.base.atFlags &= ~AT_ON;
+    self->actionFunc = EnBigpo_SpinningDown;
+}
+
+void EnBigpo_SpinAttack(EnBigpo* self, PlayState* play) {
+    Player* player = GET_PLAYER(play);
+    s16 yawDiff;
+
+    FUN_004cfab0(&self->skelAnime);
+    Math_StepToF(&self->actor.speed, 10.0f, 1.0f);
+    Math_SmoothStepToF(&self->actor.world.pos.y, player->actor.world.pos.y, 0.3f, 7.5f, 1.0f);
+    EnBigpo_UpdateSpin(self);
+    yawDiff = self->actor.yawTowardsPlayer - self->actor.world.rot.y;
+    // because acFlags AC_HARD and COL_MATERIAL_METAL, if we hit it means we contacted as attack
+    if ((self->collider.base.atFlags & AT_HIT) ||
+        ((ABS_ALT(yawDiff) > 0x4000) && (self->actor.xzDistToPlayer > 50.0f))) {
+        // hit the player OR the poe has missed and flew past player
+        EnBigpo_SetupSpinDown(self);
+    }
+}
+
+void EnBigpo_SpinningDown(EnBigpo* self, PlayState* play) {
+    Player* player = GET_PLAYER(play);
+
+    FUN_004cfab0(&self->skelAnime);
+    Math_SmoothStepToF(&self->actor.world.pos.y, player->actor.world.pos.y + 100.0f, 0.3f, 5.0f, 1.0f);
+    Math_StepToF(&self->actor.speed, 0.0f, 0.2f);
+    if (Math_ScaledStepToS(&self->angularVelocity, 0, 0x200)) {
+        // spin down complete, re-allow hittable
+        self->collider.base.colMaterial = COL_MATERIAL_HIT3;
+        self->collider.base.acFlags &= ~AC_HARD;
+        self->collider.elem.acDmgInfo.dmgFlags |= 0x8000;
+        EnBigpo_SetupIdleFlying(self);
+    }
+    EnBigpo_UpdateSpin(self);
 }
 }
