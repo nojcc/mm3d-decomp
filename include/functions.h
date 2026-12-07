@@ -121,10 +121,11 @@ s16 CutsceneManager_GetCurrentCsId(void);                                    // 
 s16 CutsceneManager_Stop(s16 csId);                                          // 0x20E804
 s16 CutsceneManager_GetCurrentSubCamId(s16 csId);                            // 0x1E4378
 // MM3D's Queue and IsNext take a second argument the N64 game's don't: the actors pass 1 to Queue and 0 to IsNext.
-void CutsceneManager_Queue(s16 csId, s32 arg1);                       // 0x20EBE8
-s16 CutsceneManager_IsNext(s16 csId, s32 arg1);                       // 0x21E8EC
-s16 CutsceneManager_Start(s16 csId, struct Actor* actor);             // 0x203150
-s16 CutsceneManager_StartWithPlayerCs(s16 csId, struct Actor* actor); // 0x15E880
+void CutsceneManager_Queue(s16 csId, s32 arg1);                                 // 0x20EBE8
+s16 CutsceneManager_IsNext(s16 csId, s32 arg1);                                 // 0x21E8EC
+s16 CutsceneManager_StartWithPlayerCsAndSetFlag(s16 csId, struct Actor* actor); // 0x3C257C
+s16 CutsceneManager_Start(s16 csId, struct Actor* actor);                       // 0x203150
+s16 CutsceneManager_StartWithPlayerCs(s16 csId, struct Actor* actor);           // 0x15E880
 f32 Math3D_Dist1DSq(f32 a, f32 b);
 f32 Math3D_Vec3fMagnitudeSq(Vec3f* vec);
 s32 BgCheck_GetWaterSurfaceNoBgIdAlt(struct PlayState* play, CollisionContext* colCtx, f32 x, f32 z, f32* ySurface,
@@ -165,6 +166,7 @@ void Animation_PlayLoopSetSpeed(SkelAnime* skelAnime, struct AnimationHeader** a
 // Animation_MorphToLoop's 297 callers pass a small constant.
 void Animation_MorphToLoop(SkelAnime* skelAnime, struct AnimationHeader* animation, f32 morphFrames); // 0x516A0C
 // Animation_MorphToPlayOnce by index, as Animation_MorphToLoop takes it.
+void FUN_0050f550(SkelAnime* skelAnime, struct AnimationHeader* animation); // 0x50F550, Animation_PlayOnce by index
 void FUN_00515538(SkelAnime* skelAnime, struct AnimationHeader* animation, f32 morphFrames); // 0x515538
 // Animation_MorphToLoop by handle: Animation_Change at 1.0f from frame 0, looping.
 void FUN_005153c0(SkelAnime* skelAnime, struct AnimationHeader** animation, f32 morphFrames); // 0x5153C0
@@ -212,6 +214,7 @@ s32 SubS_StartCutscene(struct Actor* actor, s16 nextCsId, s16 curCsId, s32 type)
 void Message_DisplayOcarinaStaff(struct PlayState* play, u16 ocarinaAction);      // 0x1E124C
 s8 SubS_GetObjectSlot(s16 objectId, struct PlayState* play);                      // 0x2BFEE0
 s32 SubS_CopyPointFromPath(struct Path* path, s32 pointIndex, Vec3f* dst);        // 0x411C50
+s32 SubS_MoveActorToPoint(struct Actor* actor, Vec3f* point, s16 rotStep);        // 0x2D35A0
 s32 Actor_TalkOfferAccepted(struct Actor* actor, struct GameState* gameState);    // 0x34827C
 s32 Actor_OfferTalk(struct Actor* actor, struct PlayState* play, f32 radius);     // 0x500220
 s32 Actor_OfferTalkExchange(struct Actor* actor, struct PlayState* play, f32 xzRange, f32 yRange,

@@ -57,4 +57,33 @@ void FUN_004e30f0(Actor* thisx, PlayState* play) {
 
     Collider_DestroyCylinder(play, &self->collider);
 }
+void func_80C2590C(EnInvisibleRuppe* self, PlayState* play) {
+    if (self->collider.base.ocFlags1 & OC1_HIT) {
+        switch (INVISIBLERUPPE_GET_3(&self->actor)) {
+            case 0:
+                Audio_PlaySfx(NA_SE_SY_GET_RUPY);
+                Item_DropCollectible(play, &self->actor.world.pos, 0x8000 | ITEM00_RUPEE_GREEN);
+                break;
+
+            case 1:
+                Audio_PlaySfx(NA_SE_SY_GET_RUPY);
+                Item_DropCollectible(play, &self->actor.world.pos, 0x8000 | ITEM00_RUPEE_BLUE);
+                break;
+
+            case 2:
+                Audio_PlaySfx(NA_SE_SY_GET_RUPY);
+                Item_DropCollectible(play, &self->actor.world.pos, 0x8000 | ITEM00_RUPEE_RED);
+                break;
+
+            default:
+                break;
+        }
+
+        if (self->switchFlag >= 0) {
+            Flags_SetSwitch(play, self->switchFlag);
+        }
+
+        self->actionFunc = func_80C259E8;
+    }
+}
 }

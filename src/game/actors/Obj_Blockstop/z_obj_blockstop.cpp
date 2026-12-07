@@ -13,4 +13,21 @@ void ObjBlockstop_Init(ObjBlockstop* self, PlayState* play) {
     }
     self->actionFunc = ObjBlockstop_CheckForBlock;
 }
+void ObjBlockstop_CheckForBlock(ObjBlockstop* self, PlayState* play) {
+    Actor* prop = play->actorCtx.actorLists[ACTORCAT_PROP].head;
+
+    while (prop != NULL) {
+        if ((prop->id == ACTOR_OBJ_OSHIHIKI) && (fabsf(prop->world.pos.x - self->actor.world.pos.x) < 20.0f) &&
+            (fabsf(prop->world.pos.z - self->actor.world.pos.z) < 20.0f) &&
+            (fabsf(prop->world.pos.y - self->actor.world.pos.y) < 20.0f)) {
+
+            s32 params = OBJOSHIHIKI_GET_F(prop);
+            if (params < 3) {
+                CutsceneManager_Queue(self->actor.csId, 1);
+                self->actionFunc = ObjBlockstop_TryPlayCutscene;
+            }
+        }
+        prop = prop->next;
+    }
+}
 }

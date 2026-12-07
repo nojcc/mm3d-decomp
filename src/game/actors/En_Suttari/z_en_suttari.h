@@ -25,7 +25,9 @@ typedef struct EnSuttari {
     /* 0x9A4 */ Vec3s headRot;
     /* 0x9AA */ char unk_9AA[0x110];
     /* 0xABA */ s16 unk3F2; // mm's name, after its offset there
-    /* 0xABC */ char unk_ABC[0x62];
+    /* 0xABC */ char unk_ABC[0x2];
+    /* 0xABE */ s16 unk3F6; // mm's name, after its offset there
+    /* 0xAC0 */ char unk_AC0[0x5E];
     /* 0xB1E */ s16 csIdList[2];
     /* 0xB22 */ s16 csIdIndex;
     /* 0xB24 */ Vec3f unk_B24; // MM3D's: where func_80BACD2C puts the Bomb Shop thief back off a ledge
@@ -37,6 +39,10 @@ void func_80BADD0C(EnSuttari* self, PlayState* play); // 0x3EE34C
 void func_80BACA14(EnSuttari* self, PlayState* play); // 0x2B1718
 void func_80BACBB0(EnSuttari* self, PlayState* play); // 0x317478
 void func_80BACE4C(EnSuttari* self, PlayState* play); // 0x2B16B8
+void func_80BAD004(EnSuttari* self, PlayState* play); // 0x347190
+void func_80BAD5F8(EnSuttari* self, PlayState* play); // 0x3C25E0
+void func_80BAD7F8(EnSuttari* self, PlayState* play); // 0x3EDF30
+void func_80BADF3C(EnSuttari* self, PlayState* play); // 0x317214
 
 #ifdef __cplusplus
 }

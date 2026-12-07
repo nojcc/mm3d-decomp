@@ -112,4 +112,31 @@ void EnMinideath_Death1(EnMinideath* self, PlayState* play) {
     }
 }
 #endif
+
+static void EnMinideath_SetupDead(EnMinideath* self) {
+    self->actionFunc = EnMinideath_Dead;
+}
+
+void EnMinideath_Die(EnMinideath* self, PlayState* play) {
+    MiniDeathEffect* effect;
+    s32 i;
+    s32 stepsComplete = 0;
+
+    Math_StepToF(&self->actor.speed, 0.0f, 0.2f);
+    Math_ScaledStepToS(&self->actor.shape.rot.x, self->moveDirection.x, 0x480);
+    Actor_PlaySfx_Flagged(&self->actor, NA_SE_EN_COMMON_EXTINCT_LEV);
+
+    if (self->actor.bgCheckFlags & BGCHECKFLAG_GROUND) {
+        self->actor.speed = 0.0f;
+
+        for (effect = self->effects, i = 0; i < MINIDEATH_NUM_EFFECTS; i++, effect++) {
+            if (Math_StepToF(&effect->vel.y, 0.0f, 7.0f)) {
+                stepsComplete++;
+            }
+        }
+        if (stepsComplete == MINIDEATH_NUM_EFFECTS) {
+            EnMinideath_SetupDead(self);
+        }
+    }
+}
 }

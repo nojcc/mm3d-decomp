@@ -53,4 +53,26 @@ void EnHonotrap_EyeOpen(EnHonotrap* self, PlayState* play) {
             self->actor.home.rot.y, self->actor.home.rot.z, HONOTRAP_TYPE_FLAME_MOVE);
     }
 }
+#ifdef NON_MATCHING
+// EnHonotrap_EyeIdle2 is 3 words off as EnHonotrap_EyeIdle is: yawTowardsPlayer and shape.rot.y load into r2 and r1 in
+// the game. Its red filter and timer last 60 frames (40 in mm).
+static void EnHonotrap_SetupEyeOpen2(EnHonotrap* self) {
+    Actor_PlaySfx(&self->actor, NA_SE_EV_RED_EYE);
+    Actor_SetColorFilter(&self->actor, COLORFILTER_COLORFLAG_RED, 255, COLORFILTER_BUFFLAG_OPA, 60);
+    self->timer = 60;
+    self->actionFunc = EnHonotrap_EyeOpen2;
+}
+
+void EnHonotrap_EyeIdle2(EnHonotrap* self, PlayState* play) {
+    if ((self->timer <= 0) && (self->actor.xzDistToPlayer < 120.0f)) {
+        if ((self->actor.playerHeightRel < 0.0f) && (self->actor.playerHeightRel > -700.0f)) {
+            s16 angle = self->actor.yawTowardsPlayer - self->actor.shape.rot.y;
+
+            if ((angle > -0x4000) && (angle < 0x4000)) {
+                EnHonotrap_SetupEyeOpen2(self);
+            }
+        }
+    }
+}
+#endif
 }

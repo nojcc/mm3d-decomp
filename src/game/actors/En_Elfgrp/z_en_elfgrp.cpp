@@ -53,4 +53,26 @@ void func_80A3A398(EnElfgrp* self, PlayState* play) {
         CutsceneManager_Queue(self->actor.csId, 1);
     }
 }
+#ifdef NON_MATCHING
+// 2 words off: the game loads func_80A3A4AC into r1 for its store, r0 here.
+void func_80A3A520(EnElfgrp* self, PlayState* play) {
+    if (Cutscene_IsCueInChannel(play, CS_CMD_ACTOR_CUE_103)) {
+        self->actionFunc = EnElfgrp_DoNothing;
+    } else if (CutsceneManager_IsNext(self->actor.csId, 0)) {
+        CutsceneManager_StartWithPlayerCs(self->actor.csId, &self->actor);
+        self->actionFunc = func_80A3A4AC;
+        Flags_SetSwitch(play, ENELFGRP_GET_SWITCH_FLAG_PARAMS(&self->actor));
+
+        if (self->stateFlags & ELFGRP_STATE_1) {
+            Item_Give(play, ITEM_MASK_GREAT_FAIRY);
+        }
+
+        if (ENELFGRP_GET_SWITCHFLAG_ROT(&self->actor) != 0) {
+            Flags_SetSwitch(play, ENELFGRP_GET_SWITCHFLAG_ROT(&self->actor));
+        }
+    } else if (self->actor.xzDistToPlayer < 350.0f) {
+        CutsceneManager_Queue(self->actor.csId, 1);
+    }
+}
+#endif
 }

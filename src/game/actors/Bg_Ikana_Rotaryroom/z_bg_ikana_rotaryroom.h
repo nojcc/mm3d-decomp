@@ -41,6 +41,7 @@ void func_80B81A80(BgIkanaRotaryroom* self, PlayState* play); // 0x586C00
 void func_80B819F0(BgIkanaRotaryroom* self, PlayState* play); // 0x341BC0
 void func_80B80894(BgIkanaRotaryroom* self, PlayState* play); // 0x4D0DE0
 void func_80B81BA0(BgIkanaRotaryroom* self, PlayState* play); // 0x541EA4
+void func_80B818B4(BgIkanaRotaryroom* self);                  // 0x311B34
 
 #ifdef __cplusplus
 }
