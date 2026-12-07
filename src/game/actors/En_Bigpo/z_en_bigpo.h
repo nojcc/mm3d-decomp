@@ -35,10 +35,13 @@ typedef struct EnBigpo {
 void EnBigpo_RevealedFire(Actor* thisx, PlayState* play);         // 0x500F4C
 void EnBigpo_RevealedFireGrowing(EnBigpo* self, PlayState* play); // 0x4AEF04
 
-void EnBigpo_AdjustPoAlpha(EnBigpo* self, s32 alphaDiff);  // 0x2AF040
-void EnBigpo_SetupIdleFlying(EnBigpo* self);               // 0x2C2EF8
-void EnBigpo_SpinAttack(EnBigpo* self, PlayState* play);   // 0x271E98
-void EnBigpo_SpinningDown(EnBigpo* self, PlayState* play); // 0x334D88
+void EnBigpo_AdjustPoAlpha(EnBigpo* self, s32 alphaDiff);   // 0x2AF040
+void EnBigpo_SetupIdleFlying(EnBigpo* self);                // 0x2C2EF8
+void EnBigpo_SpinAttack(EnBigpo* self, PlayState* play);    // 0x271E98
+void EnBigpo_SpinningDown(EnBigpo* self, PlayState* play);  // 0x334D88
+void EnBigpo_WarpingOut(EnBigpo* self, PlayState* play);    // 0x2FA160
+void EnBigpo_BurnAwayDeath(EnBigpo* self, PlayState* play); // 0x54ECA0
+void EnBigpo_CheckHealth(EnBigpo* self, PlayState* play);   // 0x2786B8
 
 #ifdef __cplusplus
 }

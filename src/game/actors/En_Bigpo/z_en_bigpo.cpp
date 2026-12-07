@@ -1,8 +1,9 @@
 /* armcc 5.04 b82 matched TU. */
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0), commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69,
  * src/overlays/actors/ovl_En_Bigpo/z_en_bigpo.c. Function bodies unchanged but for `this`, which is `self` in C++ as in
- * zeldaret/oot3d, and MM3D's idleTimer of 23 where mm's is 15. EnBigpo_SetupFireRevealed, EnBigpo_UpdateSpin and
- * EnBigpo_SetupSpinDown are static here because MM3D inlines them; SkelAnime_Update is MM3D's inline copy. */
+ * zeldaret/oot3d, and MM3D's idleTimer of 23 where mm's is 15. EnBigpo_SetupFireRevealed, EnBigpo_UpdateSpin,
+ * EnBigpo_SetupSpinDown, EnBigpo_SetupWarpOut (idleTimer 48 where mm's is 32, speed cleared first) and
+ * EnBigpo_SetupDeath are static here because MM3D inlines them; SkelAnime_Update is MM3D's inline copy. */
 #include "game/actors/En_Bigpo/z_en_bigpo.h"
 
 extern "C" {
@@ -71,5 +72,36 @@ void EnBigpo_SpinningDown(EnBigpo* self, PlayState* play) {
         EnBigpo_SetupIdleFlying(self);
     }
     EnBigpo_UpdateSpin(self);
+}
+
+static void EnBigpo_SetupWarpOut(EnBigpo* self) {
+    self->actor.speed = 0.0f;
+    self->collider.base.acFlags &= ~AC_ON;
+    self->collider.base.ocFlags1 &= ~OC1_ON;
+    self->angularVelocity = 0x2000;
+    self->idleTimer = 48;
+    self->actor.flags &= ~ACTOR_FLAG_ATTENTION_ENABLED;
+    Actor_PlaySfx(&self->actor, NA_SE_EN_PO_DISAPPEAR);
+    self->actionFunc = EnBigpo_WarpingOut;
+}
+
+static void EnBigpo_SetupDeath(EnBigpo* self) {
+    self->idleTimer = 0;
+    self->actor.speed = 0.0f;
+    self->actor.world.rot.y = self->actor.shape.rot.y;
+    self->actor.hintId = TATL_HINT_ID_NONE;
+    self->collider.base.ocFlags1 &= ~OC1_ON;
+    self->actionFunc = EnBigpo_BurnAwayDeath;
+}
+
+void EnBigpo_CheckHealth(EnBigpo* self, PlayState* play) {
+    Math_StepToF(&self->actor.speed, 0.0f, 0.5f);
+    if (FUN_004cfab0(&self->skelAnime)) {
+        if (self->actor.colChkInfo.health == 0) {
+            EnBigpo_SetupDeath(self);
+        } else {
+            EnBigpo_SetupWarpOut(self);
+        }
+    }
 }
 }
