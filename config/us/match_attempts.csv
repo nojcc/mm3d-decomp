@@ -710,3 +710,8 @@ run,address,name,outcome,words_off,reason
 7,00347f0c,func_80927818,near_miss,15,ObjTsubo: registers only (play and the actor context rotate); MM3D's chest flag is 6 bits and Actor_Spawn takes its extra argument
 7,002f93c8,EnKame_SetupDead,match,,MM3D plays the death animation by index and sets its own color filter (160 for 21 frames)
 7,00565214,EnOkuta_Frozen,match,,Thaw and SetupDamaged inlined; MM3D's color filter 160 for 21 frames
+7,00335ed0,EnKarebaba_DeadItemDrop,match,,ResetColliders and SetupDead inlined; timer 300 is mm's 200; MM3D's animation-handle change call at 0x48E844
+7,0054cae8,func_80AFE25C,match,,"EnColMan: BREG reads, Actor_Spawn's extra argument; EnBom timer at 0x2C0"
+7,005789c4,func_80A25BBC,skipped,,"MM3D calls FUN_0048e104 (func_80A25238), which this TU defines and armcc inlines in either order; 28 words off"
+7,004ced94,ObjMakeoshihiki_Init,near_miss,12,scheduling only in the prologue (self/play copies and the play offset register)
+7,00515cb8,EnHorse_StartMovingAnimation,near_miss,3,literal pool order only (1.5f before sAnimationHeaders); MM3D's u8 animIndex and a fourth moving animation

@@ -32,7 +32,7 @@ typedef struct EnOkuta {
     /* 0x940 */ ColliderCylinder collider;
 } EnOkuta;
 
-extern struct AnimationHeader gOctorokHitAnim; // 0x0067F958
+extern struct AnimationHeader* gOctorokHitAnim; // 0x0067F958, a handle
 
 void EnOkuta_Damaged(EnOkuta* self, PlayState* play); // 0x2788EC
 void EnOkuta_Frozen(EnOkuta* self, PlayState* play);  // 0x565214

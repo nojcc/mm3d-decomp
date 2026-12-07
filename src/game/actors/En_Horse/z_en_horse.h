@@ -8,10 +8,38 @@
 #define ACTOR_EN_HORSE 0xD
 
 #define ENHORSE_ACTION_INACTIVE 1
+#define ENHORSE_ACTION_FOLLOW_PLAYER 3
+
+#define ENHORSE_TURNING_TO_PLAYER (1 << 15)
+
+#define ENHORSE_ANIM_WALK 4
+#define ENHORSE_ANIM_TROT 5
+#define ENHORSE_ANIM_GALLOP 7 // mm's 6
+#define ENHORSE_ANIM_9 9      // MM3D's own moving animation
 
 typedef struct EnHorse {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ u8 action; // ENHORSE_ACTION_*: a byte here, where mm's is an s32
+    /* 0x1F9 */ char unk_1F9[0xB];
+    /* 0x204 */ u8 type; // HORSE_TYPE_*, the index of sAnimationHeaders
+    /* 0x205 */ char unk_205[0x13];
+    /* 0x218 */ SkelAnime skelAnime; // mm's skin.skelAnime
+    /* 0x2A0 */ char unk_2A0[0xC98];
+    /* 0xF38 */ u32 stateFlags; // ENHORSE_*
+    /* 0xF3C */ char unk_F3C[0x20];
+    /* 0xF5C */ u8 animIndex; // ENHORSE_ANIM_*
 } EnHorse;
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+extern struct AnimationHeader** sAnimationHeaders[]; // 0x00679174, by type then ENHORSE_ANIM_*
+
+void EnHorse_StartMovingAnimation(EnHorse* self, u8 animIndex, f32 morphFrames, f32 startFrames); // 0x515CB8
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif

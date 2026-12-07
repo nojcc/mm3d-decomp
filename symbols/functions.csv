@@ -293,6 +293,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0022a4c8,Actor_Kill,,,
 0022c2f4,Math_Vec3f_DistXYZ,,,
 0022c328,Math_Vec3f_DistXYZAndStoreDiff,,,
+0022c8b8,Actor_SpawnAsChild,,,
 0022ca20,BgCheck_SphVsFirstPolyImpl,,,
 0022ccd4,BgCheck_EntityRaycastFloor5,,,
 0022cde0,Rand_CenteredFloat,,,
@@ -323,6 +324,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0023e748,func_800A640C,,,
 0023fe9c,EffectSsKirakira_SpawnSmall,,,
 0023fed8,func_800A6650,,,
+00240c08,FUN_00240c08,,,
 00241d68,EnGirlA_CanBuyPotionBlue,,,
 00243f7c,EnHg_ChasePlayerWait,,,
 002457c4,FUN_002457c4,,EnGirlA_CanBuyFairy,"byte match with this counterpart; ambiguous: 0 zeldaret functions and 3 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
@@ -524,6 +526,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00333eb4,FUN_00333eb4,,Path_GetByIndex,"byte match with this counterpart; ambiguous: 2 zeldaret functions and 1 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 00333ecc,Actor_SetDropFlagJntSph,,,
 00335a94,func_80A72BA4,,,
+00335ed0,EnKarebaba_DeadItemDrop,,,
 003371d8,FUN_003371d8,,func_809AC68C,"byte match with this counterpart; ambiguous: 2 zeldaret functions and 1 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 00337328,func_809CE234,,,
 0033afc8,EnDekubaba_Retract,,,
@@ -626,6 +629,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 003b9678,FUN_003b9678,,func_808F3AD4,"byte match with this counterpart; ambiguous: 0 zeldaret functions and 3 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 003b9c3c,func_800CB950,,,
 003b9d84,func_003B9C2C,,,
+003bcf28,EnKarebaba_Dead,,,
 003be310,DmStk_ClockTower_Idle,,,
 003c0118,func_80BD5894,,,
 003c06c8,func_80B98BF4,,,
@@ -798,6 +802,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0048b520,EnToto_SetupTalk_NextMessage,,,
 0048e104,FUN_0048e104,,func_80A25238,"byte match with this counterpart; ambiguous: 2 zeldaret functions and 1 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 0048e7ac,func_0048E654,,,
+0048e844,FUN_0048e844,,,
 0048e850,Animation_ChangeImpl,,,
 0048ecdc,func_80B98348,,,
 00490720,func_80997FF0,,,
@@ -805,6 +810,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00492218,MsgEvent_AwaitTextEnd,,,
 0049226c,MsgEvent_ContinueText,,,
 00494d2c,Flags_SetSwitch,,,
+00494f20,Actor_OfferGetItemNearby,,,
 004953d0,BgF40Block_Update,,,
 0049957c,DynaPoly_DeleteBgActor,,,
 004995f0,CollisionHeader_GetVirtual,,,
@@ -869,6 +875,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 004cca20,func_80B723F8,,,
 004cdad8,Play_SetCameraFov,,,
 004cdba4,EnMaYto_ChooseAction,,,
+004ced94,ObjMakeoshihiki_Init,,,
 004cf02c,ObjMoonStone_Update,,,
 004cfab0,FUN_004cfab0,,,
 004cfac0,FUN_004cfac0,,,
@@ -987,6 +994,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 005143d4,Math3D_PointDistSqToLine2D,,,
 00514cfc,Actor_WorldToActorCoords,,,
 005154b0,func_80B80358,,,
+00515cb8,EnHorse_StartMovingAnimation,,,
 0051689c,Math3D_PointDistSqToLine2DImpl,,,
 00516a0c,Animation_MorphToLoop,,,
 0051731c,BgHakaTomb_DoNothing,,,
@@ -1026,6 +1034,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00549b54,Snap_CheckFlag,,,
 0054b1c0,func_80998334,,,
 0054b2d8,SubS_GetAdditionalPath,,,
+0054cae8,func_80AFE25C,,,
 0054e850,EnKame_Dead,,,
 0054ec58,EnBaguo_PostDetonation,,,
 00555048,EnWallmas_Die,,,

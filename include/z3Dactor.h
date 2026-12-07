@@ -271,10 +271,12 @@ struct AnimationHeader;
 #define ACTOR_EN_BOM_CHU 0x4F
 #define ACTOR_EN_ITEM00 0xE
 #define ACTOR_EN_ELF 0x10
-#define ACTOR_EN_SW 0x40       // mm's 0x50
-#define ACTOR_EN_MKK 0xFF      // mm's 0x164
-#define ACTOR_EN_ELFORG 0x145  // mm's 0x1B0
-#define ACTOR_OBJ_KINOKO 0x1CA // mm's 0x23B
+#define ACTOR_EN_SW 0x40        // mm's 0x50
+#define ACTOR_EN_MKK 0xFF       // mm's 0x164
+#define ACTOR_EN_CLEAR_TAG 0x73 // mm's 0xA2
+#define ACTOR_OBJ_OSHIHIKI 0x54 // mm's 0x7A
+#define ACTOR_EN_ELFORG 0x145   // mm's 0x1B0
+#define ACTOR_OBJ_KINOKO 0x1CA  // mm's 0x23B
 
 // Actor.audioFlags; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64actor.h.
 #define ACTOR_AUDIO_FLAG_SFX_TIMER (1 << 4)

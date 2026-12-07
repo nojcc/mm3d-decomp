@@ -131,6 +131,7 @@ typedef struct EnItem00 {
 #define GI_NONE 0x00
 #define GI_RUPEE_GREEN 0x01
 #define GI_RUPEE_BLUE 0x02
+#define GI_DEKU_STICKS_1 0x19
 #define GI_MAGIC_BEANS 0x35
 #define GI_MILK 0x92
 #define GI_MAX 0xBB // MM3D's count
