@@ -147,6 +147,8 @@ void Audio_PlayObjSoundBgm(Vec3f* pos, s8 seqId);                              /
 void SubS_SetOfferMode(u16* flags, u16 offerMode, u16 mask);                   // 0x388800
 #define HAHEN_OBJECT_DEFAULT -1
 // MM3D's last argument is -1 where mm passes a NULL display list.
+void EffectSsKirakira_SpawnSmall(struct PlayState* play, Vec3f* pos, Vec3f* velocity, Vec3f* accel,
+                                 Color_RGBA8* primColor, Color_RGBA8* envColor); // 0x23FE9C
 void EffectSsHahen_SpawnBurst(struct PlayState* play, Vec3f* pos, f32 burstScale, s16 flags, s16 scale,
                               s16 randScaleRange, s16 count, s16 objectId, s16 life, s32 dList); // 0x1EBEB0
 f32 Math_SinF(f32 angle);                                                                        // 0x1F5AC8
@@ -333,6 +335,7 @@ static inline void bzero(void* s, size_t n) {
     memset(s, 0, n);
 }
 void Math_Vec3f_Copy(Vec3f* dest, Vec3f* src);
+f32 Math_Vec3f_StepToXZ(Vec3f* start, Vec3f* target, f32 speed); // 0x1EBE4C
 void Math_Vec3s_ToVec3f(Vec3f* dest, Vec3s* src);
 f32 Math3D_Vec3fDistSq(Vec3f* a, Vec3f* b); // 0x1CF034
 

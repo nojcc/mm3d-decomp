@@ -1,10 +1,40 @@
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_Obj_Nozoki/z_obj_nozoki.c.
  * `this` is `self` in C++ as in zeldaret/oot3d. MM3D reads mm's file-level D_80BA36B8 from PlayState, and its timer of
- * 105 is mm's 70 scaled for 30 frames a second. */
+ * 105 is mm's 70 scaled for 30 frames a second, as func_80BA3044's 30 is mm's 20; func_80BA3044 also plays a sound
+ * once as the wall slides home. */
 #include "game/actors/Obj_Nozoki/z_obj_nozoki.h"
 
 extern "C" {
+
+void func_80BA3044(ObjNozoki* self, PlayState* play) {
+    Vec3f* target = &self->dyna.actor.focus.pos;
+    s32 toHome = false;
+
+    if (self->unk_15D == 0) {
+        if (play->actorCtx.flags & ACTORCTX_FLAG_6) {
+            self->unk_15D = 1;
+            self->unk_15E = 30;
+            Math_Vec3f_Copy(&self->dyna.actor.world.pos, target);
+        } else if (!(play->actorCtx.flags & ACTORCTX_FLAG_5) &&
+                   Flags_GetSwitch(play, OBJNOZOKI_GET_SWITCH_FLAG1(&self->dyna.actor))) {
+            target = &self->dyna.actor.home.pos;
+            toHome = true;
+        }
+    } else if (DECR(self->unk_15E) == 0) {
+        target = &self->dyna.actor.home.pos;
+        toHome = true;
+    }
+
+    Math_Vec3f_StepToXZ(&self->dyna.actor.world.pos, target, 8.0f);
+
+    if (!toHome) {
+        self->slideSfxPlayed = false;
+    } else if (!self->slideSfxPlayed) {
+        Actor_PlaySfx(&self->dyna.actor, NA_SE_EV_IKANA_BLOCK_SWITCH);
+        self->slideSfxPlayed = true;
+    }
+}
 
 void func_80BA311C(ObjNozoki* self, PlayState* play) {
     if (self->unk_15D == 0) {

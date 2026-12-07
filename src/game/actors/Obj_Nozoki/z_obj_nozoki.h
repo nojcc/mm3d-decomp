@@ -17,8 +17,11 @@ typedef struct ObjNozoki {
     /* 0x20D */ u8 unk_15D;
     /* 0x20E */ s8 unk_15E;
     /* 0x20F */ s8 csId;
+    /* 0x210 */ char unk_210[0xC];
+    /* 0x21C */ s8 slideSfxPlayed; // MM3D's own: the wall's sliding sound plays once per slide home
 } ObjNozoki;
 
+void func_80BA3044(ObjNozoki* self, PlayState* play); // 0x57B1C0
 void func_80BA311C(ObjNozoki* self, PlayState* play); // 0x25A670
 
 #ifdef __cplusplus

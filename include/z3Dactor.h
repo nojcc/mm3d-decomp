@@ -230,9 +230,10 @@ struct AnimationHeader;
 
 // Actor.flags bits, the N64 game's names.
 // Actor.bgCheckFlags bits, the N64 game's names.
-#define BGCHECKFLAG_GROUND (1 << 0) // standing on the ground
-#define BGCHECKFLAG_WALL (1 << 3)   // touching a wall
-#define BGCHECKFLAG_WATER (1 << 5)  // in water
+#define BGCHECKFLAG_GROUND (1 << 0)       // standing on the ground
+#define BGCHECKFLAG_GROUND_TOUCH (1 << 1) // landed this frame
+#define BGCHECKFLAG_WALL (1 << 3)         // touching a wall
+#define BGCHECKFLAG_WATER (1 << 5)        // in water
 
 // Actor.dropFlag values, the N64 game's names.
 #define DROPFLAG_NONE (0)
@@ -412,6 +413,7 @@ typedef struct ActorContextSceneFlags {
 // ActorContext.flags; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64actor.h, as far as it is used.
 #define ACTORCTX_FLAG_0 (1 << 0)
 #define ACTORCTX_FLAG_5 (1 << 5)
+#define ACTORCTX_FLAG_6 (1 << 6)
 
 // An actor's entry in ActorContext's shared memory; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
 // include/z64actor.h.

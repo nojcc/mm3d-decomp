@@ -30,6 +30,42 @@ bool Item_CanDropBigFairy(PlayState* play, s32 index, s32 collectibleFlag) {
 
 void func_800A640C(EnItem00* self, PlayState* play);
 
+#ifdef NON_MATCHING
+// func_800A6650: 9 words off, 2 instructions long. MM3D defines the effect colors and vectors in this file and loads
+// each pair's second address, taking the first as an offset from it; they are extern here because the colors (0x67A6AC)
+// sit 0x27C bytes before D_801AE194 with this file's other data between, and the vectors are .bss that the file's
+// static initialiser (0x6199B8) fills with mm's { 0.0f, 0.1f, 0.0f } and { 0.0f, 0.01f, 0.0f }.
+extern Color_RGBA8 sEffectPrimColor;
+extern Color_RGBA8 sEffectEnvColor;
+extern Vec3f sEffectVelocity;
+extern Vec3f sEffectAccel;
+
+void func_800A6650(EnItem00* self, PlayState* play) {
+    s32 pad;
+    Vec3f pos;
+
+    if (self->actor.params <= ITEM00_RUPEE_RED) {
+        self->actor.shape.rot.y += 0x280;
+    }
+
+    if ((play->gameplayFrames & 1) != 0) {
+        pos.x = self->actor.world.pos.x + Rand_CenteredFloat(10.0f);
+        pos.y = self->actor.world.pos.y + Rand_CenteredFloat(10.0f);
+        pos.z = self->actor.world.pos.z + Rand_CenteredFloat(10.0f);
+        EffectSsKirakira_SpawnSmall(play, &pos, &sEffectVelocity, &sEffectAccel, &sEffectPrimColor, &sEffectEnvColor);
+    }
+
+    if (self->actor.bgCheckFlags & (BGCHECKFLAG_GROUND | BGCHECKFLAG_GROUND_TOUCH)) {
+        if (self->actor.velocity.y > -2.0f) {
+            self->actionFunc = func_800A640C;
+        } else {
+            self->actor.velocity.y *= -0.8f;
+            self->actor.bgCheckFlags &= ~BGCHECKFLAG_GROUND;
+        }
+    }
+}
+#endif
+
 void EnItem00_WaitForHeartObject(EnItem00* self, PlayState* play) {
     s32 objectSlot = Object_GetSlot(&play->objectCtx, OBJECT_GI_HEARTS);
 

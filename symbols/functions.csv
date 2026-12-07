@@ -167,6 +167,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 001e8738,FUN_001e8738,,DynaPoly_SetPlayerOnTop,"byte match with this counterpart; ambiguous: 2 zeldaret functions and 2 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 001eaac8,Magic_Reset,,,
 001ebc9c,Math3D_UDistPlaneToPos,,,
+001ebe4c,Math_Vec3f_StepToXZ,,,
 001ebeb0,EffectSsHahen_SpawnBurst,,,
 001ebfd8,Math3D_TriChkPointParaXIntersect,,,
 001ec150,FUN_001ec150,,SurfaceType_CheckWallFlag2,"byte match with this counterpart; ambiguous: 0 zeldaret functions and 2 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
@@ -316,6 +317,8 @@ vaddr,name,mangled,candidate,candidate_evidence
 0023c5a0,func_800A6780,,,
 0023c7e8,Flags_GetCollectible,,,
 0023e748,func_800A640C,,,
+0023fe9c,EffectSsKirakira_SpawnSmall,,,
+0023fed8,func_800A6650,,,
 00241d68,EnGirlA_CanBuyPotionBlue,,,
 00243f7c,EnHg_ChasePlayerWait,,,
 002457c4,FUN_002457c4,,EnGirlA_CanBuyFairy,"byte match with this counterpart; ambiguous: 0 zeldaret functions and 3 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
@@ -1022,6 +1025,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 005756c0,func_80BBB2C4,,,
 005780e4,FUN_005780e4,,func_80C0AC90,"byte match with this counterpart; ambiguous: 2 zeldaret functions and 2 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 0057a3d8,ObjSwprize_DoNothing,,,
+0057b1c0,func_80BA3044,,,
 0057bd68,EnCow_GiveMilkWait,,,
 0057c3c0,func_8096EF98,,,
 00581564,func_80C25654,,,
