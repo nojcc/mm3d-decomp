@@ -12,7 +12,13 @@ extern "C" {
 #define ENAKINDONUTS_GET_3(thisx) ((thisx)->params & 3)
 
 #define ENAKINDONUTS_3_2 2
+#define ENAKINDONUTS_ANIM_2 2
+#define ENAKINDONUTS_ANIM_3 3
+#define ENAKINDONUTS_ANIM_4 4
 #define ENAKINDONUTS_ANIM_10 10
+#define ENAKINDONUTS_ANIM_16 16
+#define ENAKINDONUTS_ANIM_17 17
+#define ENAKINDONUTS_ANIM_18 18
 
 struct EnAkindonuts;
 
@@ -23,11 +29,13 @@ typedef struct EnAkindonuts {
     /* 0x1F8 */ SkelAnime skelAnime;
     /* 0x280 */ char unk_280[0xAFC];
     /* 0xD7C */ EnAkindonutsActionFunc actionFunc;
-    /* 0xD80 */ char unk_D80[0x5C];
+    /* 0xD80 */ char unk_D80[0x4];
+    /* 0xD84 */ ColliderCylinder collider;
     /* 0xDDC */ u16 unk_32C; // mm's name, after its offset there; likewise below
     /* 0xDDE */ char unk_DDE[0xA];
     /* 0xDE8 */ s16 animIndex;
-    /* 0xDEA */ char unk_DEA[0x12];
+    /* 0xDEA */ s16 unk_33A;
+    /* 0xDEC */ char unk_DEC[0x10];
     /* 0xDFC */ f32 unk_34C;
     /* 0xE00 */ char unk_E00[0x2];
     /* 0xE02 */ s16 unk_352;
@@ -38,6 +46,7 @@ typedef struct EnAkindonuts {
 } EnAkindonuts;
 
 void func_80BEFAF0(EnAkindonuts* self, PlayState* play);
+void func_80BEEDC0(EnAkindonuts* self, PlayState* play); // 0x3F43DC
 
 #ifdef __cplusplus
 }

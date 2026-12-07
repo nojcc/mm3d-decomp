@@ -30,7 +30,7 @@ typedef struct EnOssan {
     /* 0x5B0 */ s16 lookToShopkeeperCsId;
     /* 0x5B2 */ s16 lookToLeftShelfCsId;
     /* 0x5B4 */ s16 lookToRightShelfCsId;
-    /* 0x5B6 */ char unk_5B6[0x2];
+    /* 0x5B6 */ s16 lookToShopKeeperFromShelfCsId;
     /* 0x5B8 */ s16 csId;
     /* 0x5BA */ s16 cutsceneState;
     /* 0x5BC */ char unk_5BC[0x632];
@@ -46,6 +46,7 @@ void EnOssan_BrowseLeftShelf(EnOssan* self, PlayState* play);  // 0x3DC338
 void EnOssan_BrowseRightShelf(EnOssan* self, PlayState* play); // 0x40C20C
 void FUN_002eb468(EnOssan* self, PlayState* play);             // 0x2EB468
 void FUN_0032eb84(EnOssan* self, PlayState* play);             // 0x32EB84
+void EnOssan_StartShopping(PlayState* play, EnOssan* self);    // 0x3B6BA0
 
 #define ENOSSAN_CUTSCENESTATE_STOPPED 0
 #define ENOSSAN_CUTSCENESTATE_WAITING 1

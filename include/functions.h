@@ -394,6 +394,13 @@ void FUN_00315444(SkelAnime* skelAnime, AnimationInfoS* animationInfo, s32 animI
 void Environment_StartTime(void);                                                               // 0x33004C
 void Actor_PlaySeq_FlaggedKamaroDance(struct Actor* actor);                                     // 0x4C6F38
 void Environment_LerpAmbientColor(struct PlayState* play, Color_RGB8* to, f32 lerp);            // 0x1F4E2C
+s32 SurfaceType_IsWallDamage(CollisionContext* colCtx, CollisionPoly* poly, s32 bgId);          // 0x227BD8
+s32 SubS_ArePlayerAndActorFacing(struct PlayState* play, struct Actor* actor, void* data);      // 0x46B838
+s16 Inventory_GetSkullTokenCount(s16 sceneId);                                                  // 0x1DBEF8
+void Audio_PlayFanfare(u32 seqId, s32 arg1);                                                    // 0x21E10C
+void FUN_001d8a2c(s32 arg0);                                                                    // 0x1D8A2C
+s16 CutsceneManager_GetCutsceneCustomValue(s16 csId);                                           // 0x3B9058
+s16 CutsceneManager_GetLength(s16 csId);                                                        // 0x411C14
 void Scene_SetExitFade(struct PlayState* play);                                                 // 0x22A5E8
 s32 Play_SetCameraAtEyeUp(struct PlayState* play, s16 camId, Vec3f* at, Vec3f* eye, Vec3f* up); // 0x4A758C
 s32 Player_UpdateOverrideInput(struct PlayState* play, struct PlayerOverrideInputEntry* entry,

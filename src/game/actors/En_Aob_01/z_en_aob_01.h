@@ -5,6 +5,8 @@
 
 #include "global.h"
 
+#include "game/actors/En_Racedog/z_en_racedog.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -16,7 +18,9 @@ typedef void (*EnAob01ActionFunc)(struct EnAob01*, PlayState*);
 typedef struct EnAob01 {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ EnAob01ActionFunc actionFunc;
-    /* 0x1FC */ char unk_1FC[0xB58];
+    /* 0x1FC */ char unk_1FC[0xB1C];
+    /* 0xD18 */ Actor* dogToFollow;
+    /* 0xD1C */ char unk_D1C[0x38];
     /* 0xD54 */ s16 csId;
 } EnAob01;
 

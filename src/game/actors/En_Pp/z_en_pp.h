@@ -31,9 +31,13 @@ typedef struct EnPp {
     } actionVar;
     /* 0xE64 */ char unk_E64[0x4];
     /* 0xE68 */ f32 animEndFrame;
-    /* 0xE6C */ char unk_E6C[0x7C];
+    /* 0xE6C */ f32 chargeAndBounceSpeed;
+    /* 0xE70 */ char unk_E70[0x78];
     /* 0xEE8 */ Vec3f targetPos;
-    /* 0xEF4 */ char unk_EF4[0x8E];
+    /* 0xEF4 */ Vec3f fragmentPos;
+    /* 0xF00 */ s32 fragmentFlameCount;
+    /* 0xF04 */ Vec3f fragmentFlamesPos[10];
+    /* 0xF7C */ Vec3s fragmentAngularVelocity;
     /* 0xF82 */ s16 drawDmgEffTimer;
     /* 0xF84 */ s16 drawDmgEffType;
     /* 0xF86 */ char unk_F86[0x12];
@@ -46,6 +50,7 @@ typedef struct EnPp {
 #define EN_PP_ACTION_CHARGE 1
 #define EN_PP_ANIM_LAND 9
 #define EN_PP_GET_TYPE(thisx) ((thisx)->params)
+#define EN_PP_TYPE_FRAGMENT_BODY 13 // MM3D's limb numbering (mm's 8, HIPLOOP_LIMB_BODY + EN_PP_TYPE_FRAGMENT_BASE)
 #define EN_PP_TYPE_UNMASKED 2
 #define EN_PP_ACTION_DEAD 9
 #define EN_PP_ACTION_SPAWN_BODY_PARTS 11
@@ -53,8 +58,10 @@ typedef struct EnPp {
 
 void EnPp_ChangeAnim(EnPp* self, s32 animIndex); // 0x2F746C
 void EnPp_Charge(EnPp* self, PlayState* play);   // 0x54095C
+void EnPp_SetupCharge(EnPp* self);               // 0x2C7864: inlined in z_en_pp.cpp, called in z_en_pp_2.cpp
+void EnPp_Bounced(EnPp* self, PlayState* play);  // 0x3BD0E0
 void EnPp_Idle(EnPp* self, PlayState* play);     // 0x574330
-void EnPp_PointlessPosCheck(EnPp* self);         // 0x3E9180
+s32 EnPp_PointlessPosCheck(EnPp* self);          // 0x3E9180
 
 void EnPp_SpawnDust(EnPp* self, PlayState* play); // 0x2C2A80
 void EnPp_Dead(EnPp* self, PlayState* play);      // 0x550E48

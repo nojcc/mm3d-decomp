@@ -1,7 +1,8 @@
 /* armcc 5.04 b82 matched TU. */
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0), commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69,
- * src/code/z_sub_s.c. Function bodies unchanged; ActorPathing is in include/z3Dsubs.h. SubS_GetDistSqAndOrientPoints is
- * static: MM3D inlines it into SubS_MoveActorToPoint. */
+ * src/code/z_sub_s.c. Function bodies unchanged but for SubS_ArePlayerAndActorFacing's inner comparison, which MM3D
+ * writes the other way round (`(s16)playerYawRange > playerYaw`). ActorPathing is in include/z3Dsubs.h.
+ * SubS_GetDistSqAndOrientPoints is static: MM3D inlines it into SubS_MoveActorToPoint. */
 #include "global.h"
 
 extern "C" {
@@ -338,4 +339,23 @@ s32 SubS_UpdateFidgetTables(PlayState* play, s16* fidgetTableY, s16* fidgetTable
     return true;
 }
 #endif
+
+s32 SubS_ArePlayerAndActorFacing(PlayState* play, Actor* actor, void* data) {
+    Player* player = GET_PLAYER(play);
+    Vec3s* yawRanges = (Vec3s*)data;
+    s16 playerYaw = ABS(BINANG_SUB(Actor_WorldYawTowardActor(&player->actor, actor), player->actor.shape.rot.y));
+    s16 actorYaw = ABS(BINANG_SUB(actor->yawTowardsPlayer, actor->shape.rot.y));
+    s32 areFacing = false;
+    s32 actorYawRange = ABS(yawRanges->y);
+    s32 playerYawRange;
+
+    if (actorYaw < (s16)actorYawRange) {
+        playerYawRange = ABS(yawRanges->x);
+        if ((s16)playerYawRange > playerYaw) {
+            areFacing = true;
+        }
+    }
+
+    return areFacing;
+}
 }

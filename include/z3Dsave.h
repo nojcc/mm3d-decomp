@@ -134,7 +134,7 @@ typedef struct CommonData {
     /* 0x00000 */ char unk_00000[0x8]; // start and scene
     /* 0x00008 */ SaveData save;
     /* 0x01A90 */ char unk_01A90[0x1A88];
-    /* 0x03518 */ uint32_t entrance;       // the scene's entrance in play; on load, where the file starts
+    /* 0x03518 */ int32_t entrance;        // the scene's entrance in play; on load, where the file starts
     /* 0x0351C */ uint16_t statueEntrance; // where a statue save loads (docs/save.md)
     /* 0x0351E */ uint8_t statueSave;      // the file was saved at a statue: its load resumes the cycle
     /* 0x0351F */ uint8_t targetHold;      // the L-Targeting option: 1 Hold, 0 Switch (docs/ui.md "Options")

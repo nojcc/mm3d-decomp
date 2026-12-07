@@ -5,7 +5,10 @@
  * EnBbfall_EnableColliders are static: MM3D inlines them. EnBbfall_SetupEmerge sets the upward velocity right after the
  * gravity, where mm sets it after the collider flags. EnBbfall_PlaySfx and EnBbfall_SetupFly are static too (MM3D
  * inlines them), and EnBbfall_PlaySfx's Animation_OnFrame is FUN_004cfac0(skel, frame, 2/3). EnBbfall_SinkIntoLava
- * sets the timer to 15 where mm's is 10 (20 fps to 30 fps) and calls EnBbfall_SetupWaitForPlayer out of line. */
+ * sets the timer to 15 where mm's is 10 (20 fps to 30 fps) and calls EnBbfall_SetupWaitForPlayer out of line.
+ * EnBbfall_Fly steps the flame's width to 0.8 (mm's 1.0), and on a bounce turns toward its home when the player is
+ * 500 units away or more (MM3D's own test) or else by a random step scaled to 30 frames a second (STEP_30FPS);
+ * EnBbfall_CheckForWall, EnBbfall_IsTouchingLava and EnBbfall_SetupSinkIntoLava are static (MM3D inlines them). */
 #include "game/actors/En_Bbfall/z_en_bbfall.h"
 
 extern "C" {
@@ -75,5 +78,62 @@ void EnBbfall_SinkIntoLava(EnBbfall* self, PlayState* play) {
     } else {
         EnBbfall_PlaySfx(self);
     }
+}
+
+static void EnBbfall_CheckForWall(EnBbfall* self) {
+    s16 yawDiff;
+
+    if (self->actor.bgCheckFlags & BGCHECKFLAG_WALL) {
+        yawDiff = self->actor.shape.rot.y - self->actor.wallYaw;
+
+        if (ABS_ALT(yawDiff) > 0x4000) {
+            self->actor.shape.rot.y = ((self->actor.wallYaw * 2) - self->actor.shape.rot.y) - 0x8000;
+        }
+
+        self->actor.bgCheckFlags &= ~BGCHECKFLAG_WALL;
+    }
+}
+
+static s32 EnBbfall_IsTouchingLava(EnBbfall* self, PlayState* play) {
+    if (!SurfaceType_IsWallDamage(&play->colCtx, self->actor.floorPoly, self->actor.floorBgId)) {
+        s32 floorType = SurfaceType_GetFloorType(&play->colCtx, self->actor.floorPoly, self->actor.floorBgId);
+
+        if ((floorType == FLOOR_TYPE_2) || (floorType == FLOOR_TYPE_3) || (floorType == FLOOR_TYPE_9)) {
+            return true;
+        }
+    }
+
+    return false;
+}
+
+static void EnBbfall_SetupSinkIntoLava(EnBbfall* self) {
+    self->isBgCheckCollisionEnabled = false;
+    self->collider.base.acFlags &= ~AC_ON;
+    self->actionFunc = EnBbfall_SinkIntoLava;
+}
+
+void EnBbfall_Fly(EnBbfall* self, PlayState* play) {
+    FUN_004cfab0(&self->skelAnime);
+    Math_StepToF(&self->flameScaleY, 0.8f, 0.1f);
+    Math_StepToF(&self->flameScaleX, 0.8f, 0.1f);
+    EnBbfall_CheckForWall(self);
+    if (self->actor.bgCheckFlags & BGCHECKFLAG_GROUND) {
+        if (EnBbfall_IsTouchingLava(self, play)) {
+            EnBbfall_SetupSinkIntoLava(self);
+        } else {
+            self->actor.velocity.y *= -1.2f;
+            self->actor.velocity.y = CLAMP(self->actor.velocity.y, 8.0f, 12.0f);
+            if (self->actor.xyzDistToPlayerSq >= SQ(500.0f)) {
+                self->actor.shape.rot.y = Math_Vec3f_Yaw(&self->actor.world.pos, &self->actor.home.pos);
+            } else {
+                self->actor.shape.rot.y += (s16)STEP_30FPS(Rand_CenteredFloat(0x12000));
+            }
+        }
+
+        self->actor.bgCheckFlags &= ~BGCHECKFLAG_GROUND;
+    }
+
+    self->actor.world.rot.y = self->actor.shape.rot.y;
+    EnBbfall_PlaySfx(self);
 }
 }

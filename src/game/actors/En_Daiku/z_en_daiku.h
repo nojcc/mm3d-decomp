@@ -43,6 +43,8 @@ typedef struct EnDaiku {
 #define ENDAIKU_PARAM_FF_2 2
 #define ENDAIKU_PARAM_FF_3 3
 
+#define ENDAIKU_ANIM_0 0
+#define ENDAIKU_ANIM_6 6
 #define ENDAIKU_ANIM_7 7
 #define ENDAIKU_ANIM_8 8
 

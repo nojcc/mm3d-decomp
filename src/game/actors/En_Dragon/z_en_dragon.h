@@ -15,10 +15,16 @@ typedef struct EnDragon {
     /* 0x840 */ s32 pythonIndex;
     /* 0x844 */ char unk_844[0xC];
     /* 0x850 */ Vec3f burrowEntrancePos;
-    /* 0x85C */ char unk_85C[0x54];
+    /* 0x85C */ char unk_85C[0x4E];
+    /* 0x8AA */ s16 action;
+    /* 0x8AC */ char unk_8AC[0x4];
     /* 0x8B0 */ s16 grabCsId;
     /* 0x8B2 */ s16 deathCsId;
 } EnDragon;
+
+// EnDragon.action, mm's DeepPythonAction.
+#define DEEP_PYTHON_ACTION_IDLE 0
+#define DEEP_PYTHON_ACTION_EXTEND 1
 
 #ifdef __cplusplus
 }

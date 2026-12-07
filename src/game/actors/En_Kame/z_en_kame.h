@@ -15,6 +15,13 @@ typedef void (*EnKameActionFunc)(struct EnKame*, PlayState*);
 
 // MM3D's animation indices for the Snapper's skeleton, where mm passes the animation itself.
 #define ENKAME_ANIM_DEATH 3
+
+// EnKame.eyeIndex (mm's, in z_en_kame.c).
+#define EN_KAME_EYE_OPEN 0
+#define EN_KAME_EYE_HALF_CLOSING 1
+#define EN_KAME_EYE_CLOSED 2
+#define EN_KAME_EYE_HALF_OPENING 3
+#define EN_KAME_EYE_MAX 4
 #define ENKAME_ANIM_WALK ((struct AnimationHeader*)0) // mm's gSnapperWalkAnim, an index
 
 typedef struct EnKame {
@@ -22,14 +29,18 @@ typedef struct EnKame {
     /* 0x1F8 */ SkelAnime snapperSkelAnime;
     /* 0x280 */ char unk_280[0xA20];
     /* 0xCA0 */ EnKameActionFunc actionFunc;
-    /* 0xCA4 */ char unk_CA4[0x2];
+    /* 0xCA4 */ u8 eyeIndex;
+    /* 0xCA5 */ u8 drawDmgEffType;
     /* 0xCA6 */ s16 timer;
-    /* 0xCA8 */ char unk_CA8[0x4];
+    /* 0xCA8 */ s16 voiceTimer;
+    /* 0xCAA */ char unk_CAA[0x2];
     /* 0xCAC */ s16 targetRotY;
     /* 0xCAE */ s16 angularVelocityY;
     /* 0xCB0 */ char unk_CB0[0x4];
     /* 0xCB4 */ f32 spikesScale;
-    /* 0xCB8 */ char unk_CB8[0xC];
+    /* 0xCB8 */ f32 drawDmgEffAlpha;
+    /* 0xCBC */ f32 drawDmgEffScale;
+    /* 0xCC0 */ f32 drawDmgEffFrozenSteamScale;
     /* 0xCC4 */ Vec3f targetPos;
     /* 0xCD0 */ char unk_CD0[0x78];
     /* 0xD48 */ ColliderCylinder collider;
@@ -43,6 +54,7 @@ void EnKame_Walk(EnKame* self, PlayState* play);              // 0x55F1E4
 void EnKame_PrepareToAttack(EnKame* self, PlayState* play);   // 0x3BAA94
 void EnKame_SetupWalk(EnKame* self);                          // 0x303B94
 void EnKame_SetupPrepareToAttack(EnKame* self);               // 0x48FE70
+void EnKame_UpdateDamage(EnKame* self, PlayState* play);      // 0x3FD36C
 
 #ifdef __cplusplus
 }

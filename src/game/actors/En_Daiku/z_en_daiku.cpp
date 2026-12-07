@@ -1,7 +1,8 @@
 /* armcc 5.04 b82 matched TU. */
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Daiku/z_en_daiku.c.
- * Function body as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's: mm's
+ * Function bodies as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d (func_80943820 has no other
+ * change), and MM3D's in func_809438F8: mm's
  * curFrame == endFrame is FUN_0022dc60(skel, animEndFrame, 2/3) (so mm's curFrame local is gone), the distance test
  * compares squares (mm's sqrtf(...) < 4.0f), and the talk offer needs the player to face the carpenter, within a range
  * and angle from sTalkRanges and sTalkAngles by type (100.0f and 10384.0f otherwise), where mm offers talk at 100.
@@ -95,5 +96,33 @@ void func_809438F8(EnDaiku* self, PlayState* play) {
         }
         Actor_OfferTalk(&self->actor, play, talkRange);
     }
+}
+
+void func_80943820(EnDaiku* self) {
+    s32 day = gCommonData.save.day - 1;
+
+    switch (self->unk_278) {
+        case 0:
+        case 1:
+            EnDaiku_ChangeAnim(self, ENDAIKU_ANIM_0);
+            break;
+
+        case 2:
+            EnDaiku_ChangeAnim(self, ENDAIKU_ANIM_7);
+            break;
+
+        case 3:
+            EnDaiku_ChangeAnim(self, ENDAIKU_ANIM_6);
+            break;
+
+        default:
+            break;
+    }
+
+    self->unk_28C = (day * 4) + self->unk_278;
+    self->actor.textId = sEnDaikuTextIds[self->unk_28C];
+    self->unk_280 = self->actor.shape.rot.y;
+    self->unk_28A = 0;
+    self->actionFunc = func_809438F8;
 }
 }

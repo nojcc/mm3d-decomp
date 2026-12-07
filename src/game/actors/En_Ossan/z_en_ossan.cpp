@@ -154,4 +154,28 @@ void FUN_0032eb84(EnOssan* self, PlayState* play) {
         }
     }
 }
+
+void EnOssan_LookToShopkeeperFromShelf(EnOssan* self, PlayState* play) {
+    if (self->cutsceneState == ENOSSAN_CUTSCENESTATE_PLAYING) {
+        CutsceneManager_Stop(self->csId);
+        self->cutsceneState = ENOSSAN_CUTSCENESTATE_STOPPED;
+    }
+    if (self->cutsceneState == ENOSSAN_CUTSCENESTATE_STOPPED) {
+        if (CutsceneManager_GetCurrentCsId() == CS_ID_GLOBAL_TALK) {
+            CutsceneManager_Stop(CS_ID_GLOBAL_TALK);
+        }
+        self->csId = self->lookToShopKeeperFromShelfCsId;
+        CutsceneManager_Queue(self->csId, 1);
+        self->cutsceneState = ENOSSAN_CUTSCENESTATE_WAITING;
+    } else if (self->cutsceneState == ENOSSAN_CUTSCENESTATE_WAITING) {
+        if (CutsceneManager_IsNext(self->csId, 0)) {
+            CutsceneManager_StartWithPlayerCsAndSetFlag(self->csId, &self->actor);
+            self->cutsceneState = ENOSSAN_CUTSCENESTATE_PLAYING;
+            EnOssan_UpdateCursorPos(play, self);
+            EnOssan_StartShopping(play, self);
+        } else {
+            CutsceneManager_Queue(self->csId, 1);
+        }
+    }
+}
 }
