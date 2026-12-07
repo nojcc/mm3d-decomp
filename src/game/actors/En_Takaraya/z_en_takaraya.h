@@ -1,0 +1,37 @@
+// The Treasure Chest Shop's owner. From zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
+// src/overlays/actors/ovl_En_Takaraya/z_en_takaraya.h, as far as it is used.
+#ifndef MM3D_Z_EN_TAKARAYA_H
+#define MM3D_Z_EN_TAKARAYA_H
+
+#include "global.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+struct EnTakaraya;
+
+typedef void (*EnTakarayaActionFunc)(struct EnTakaraya*, PlayState*);
+
+#define TAKARAYA_GET_TREASURE_FLAG(thisx) (1 << (thisx)->params)
+
+typedef struct EnTakaraya {
+    /* 0x000 */ Actor actor;
+    /* 0x1F8 */ SkelAnime skelAnime;
+    /* 0x280 */ char unk_280[0xB4C];
+    /* 0xDCC */ EnTakarayaActionFunc actionFunc;
+    /* 0xDD0 */ u8 eyeTexIndex;
+    /* 0xDD1 */ u8 unk2AD;
+    /* 0xDD2 */ s16 timer;
+    /* 0xDD4 */ s16 formSwitchFlag;
+    /* 0xDD6 */ s16 switchFlag;
+} EnTakaraya;
+
+void func_80ADF654(EnTakaraya* self, PlayState* play); // 0x539504
+void func_80ADF520(EnTakaraya* self, PlayState* play); // 0x559104
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif
