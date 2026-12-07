@@ -702,3 +702,5 @@ run,address,name,outcome,words_off,reason
 7,002cf850,func_80ACBDFC,match,,MM3D timing 3.25 and 1000 scaled by 2/3; MM3D's own waiting action inlined
 7,00381e14,FUN_00381e14,match,,MM3D-only ObjAqua action found while porting func_80ACBDFC
 7,002eab70,func_80B3C39C,match,,yaw range written with 0x5555 bounds; setups inlined
+7,0057b1c0,func_80BA3044,match,,ObjNozoki: MM3D plays a sound once as the wall slides home (s8 flag at 0x21C); timer 30 is mm's 20
+7,0023fed8,func_800A6650,near_miss,9,EnItem00: MM3D addresses each effect data pair from its second member; the colors sit 0x27C bytes before D_801AE194 so they can't share this file's .data
