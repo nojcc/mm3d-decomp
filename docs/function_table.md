@@ -25,7 +25,7 @@ places C by it, objdiff's targets are cut by it, and the progress denominator is
 | fall-through pieces | a piece that runs into the next (no branch, return or other write of `pc` at its end) is part of it: Ghidra started the function at its `push` when armcc scheduled loads before it, or cut it at a 64 KB boundary | 623 merged |
 | functions after a return | an instruction after an unconditional return or branch that nothing reaches (no branch anywhere, no table, no load) starts a function Ghidra missed: one reached only through a pointer | 230 split off |
 | Thumb library | the Thumb runtime library ([`runtime_library.md`](./runtime_library.md)): an entry on each veneer's target (`add ip, pc, #n; bx ip`, and the long `ldr pc, [pc, #-4]` kind, each its own ARM piece), on each Thumb `BL`/`BLX`, ARM `BLX` or address-take (`adr`+1, `ldr`+`add rD, pc`) target and each `push {.., lr}` after a return that starts like a function, and on each pointer with the Thumb bit that follows a return or starts with a `push`; a Thumb entry nothing reaches, in the middle of a routine, merged back | 114 added, 4 merged |
-| kinds | NOP or zero pieces nobody branches to are `pad`; a piece that is never code is `data` | 26 pad, 2 data |
+| kinds | NOP or zero pieces nobody branches to are `pad`; a piece that is never code is `data` | 27 pad, 2 data |
 
 The fall-through rule keeps an entry apart when a `BL` calls it, when it is named, when a NOP
 pads it (functions are aligned; armcc chains a tail into the next function after a
@@ -45,7 +45,7 @@ of all 289 functions compiled so far: OoT3D's matched C, the N64 game's `z_lib.c
 
 ## Today
 
-16724 pieces: 16448 ARM and 248 Thumb functions (5,315,130 bytes of code), 26 padding pieces
+16725 pieces: 16448 ARM and 248 Thumb functions (5,315,126 bytes of code), 27 padding pieces
 and 2 data pieces (`0x10009C`, `0x5F87E0`).
 
 ## Rows and the report's function count
@@ -57,7 +57,7 @@ prints the sum:
 
 ```bash
 python3 tools/checks/text_coverage.py
-# text_coverage: 16724 rows in config/us/functions.csv = 16696 func (the report's 16696 functions) + 26 pad + 2 data
+# text_coverage: 16725 rows in config/us/functions.csv = 16696 func (the report's 16696 functions) + 27 pad + 2 data
 ```
 
 The file has one more line than it has rows: its header.

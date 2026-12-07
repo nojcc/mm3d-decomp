@@ -38,6 +38,8 @@ void EnDekubaba_Retract(EnDekubaba* self, PlayState* play); // 0x33AFC8
 void EnDekubaba_SetupWait(EnDekubaba* self);                // 0x30BFA0
 void EnDekubaba_Hit(EnDekubaba* self, PlayState* play);     // 0x279940
 void EnDekubaba_SetupHit(EnDekubaba* self, s32 hitType);    // 0x37B5F0
+void EnDekubaba_Lunge(EnDekubaba* self, PlayState* play);   // 0x273D60
+void EnDekubaba_UpdateHeadPosition(EnDekubaba* self);       // 0x46ABB0
 
 #ifdef __cplusplus
 }

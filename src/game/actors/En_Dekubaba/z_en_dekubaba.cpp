@@ -69,6 +69,32 @@ void EnDekubaba_Retract(EnDekubaba* self, PlayState* play) {
 }
 #endif
 
+static void EnDekubaba_SetupLunge(EnDekubaba* self) {
+    Animation_PlayOnce(&self->skelAnime, &gDekuBabaPauseChompAnim);
+    self->timer = 0;
+    self->actionFunc = EnDekubaba_Lunge;
+}
+
+void EnDekubaba_PrepareLunge(EnDekubaba* self, PlayState* play) {
+    Player* player = GET_PLAYER(play);
+
+    if (self->timer != 0) {
+        self->timer--;
+    }
+
+    Math_SmoothStepToS(&self->actor.shape.rot.x, 0x1800, 2, 0xE38, 0x71C);
+    Math_ApproachS(&self->actor.shape.rot.y, Math_Vec3f_Yaw(&self->actor.home.pos, &player->actor.world.pos), 2, 0xE38);
+    Math_ScaledStepToS(self->stemSectionAngle, 0xAAA, 0x444);
+    Math_ScaledStepToS(&self->stemSectionAngle[1], -0x4718, 0x888);
+    Math_ScaledStepToS(&self->stemSectionAngle[2], -0x6AA4, 0x888);
+
+    if (self->timer == 0) {
+        EnDekubaba_SetupLunge(self);
+    }
+
+    EnDekubaba_UpdateHeadPosition(self);
+}
+
 void EnDekubaba_SetupHit(EnDekubaba* self, s32 hitType) {
     Animation_MorphToPlayOnce(&self->skelAnime, &gDekuBabaPauseChompAnim, -5.0f);
     self->timer = hitType;

@@ -148,7 +148,8 @@ void FUN_0046bf8c(SkelAnime* skelAnime, struct AnimationHeader* animation, f32 p
 // Where mm calls Animation_GetLastFrame; MM3D passes the skeleton too.
 s32 FUN_00240c08(SkelAnime* skelAnime, struct AnimationHeader* animation); // 0x240C08
 void Animation_MorphToPlayOnce(SkelAnime* skelAnime, struct AnimationHeader** animation,
-                               f32 morphFrames); // 0x513CCC, by handle
+                               f32 morphFrames);                                   // 0x513CCC, by handle
+void Animation_PlayOnce(SkelAnime* skelAnime, struct AnimationHeader** animation); // 0x50AE30, by handle
 // MM3D's animations are usually indices into the skeleton's animation list passed as the animation: 257 of
 // Animation_MorphToLoop's 297 callers pass a small constant.
 void Animation_MorphToLoop(SkelAnime* skelAnime, struct AnimationHeader* animation, f32 morphFrames); // 0x516A0C
