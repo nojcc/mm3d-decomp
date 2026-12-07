@@ -159,6 +159,8 @@ void Animation_PlayLoopSetSpeed(SkelAnime* skelAnime, struct AnimationHeader** a
 // MM3D's animations are usually indices into the skeleton's animation list passed as the animation: 257 of
 // Animation_MorphToLoop's 297 callers pass a small constant.
 void Animation_MorphToLoop(SkelAnime* skelAnime, struct AnimationHeader* animation, f32 morphFrames); // 0x516A0C
+// Animation_MorphToPlayOnce by index, as Animation_MorphToLoop takes it.
+void FUN_00515538(SkelAnime* skelAnime, struct AnimationHeader* animation, f32 morphFrames); // 0x515538
 // Animation_MorphToLoop by handle: Animation_Change at 1.0f from frame 0, looping.
 void FUN_005153c0(SkelAnime* skelAnime, struct AnimationHeader** animation, f32 morphFrames); // 0x5153C0
 void Animation_ChangeImpl(SkelAnime* skelAnime, struct AnimationHeader* animation, f32 playSpeed, f32 startFrame,
@@ -263,8 +265,10 @@ s32 Collider_InitCylinder(struct PlayState* play, ColliderCylinder* cyl);    // 
 s32 Collider_DestroyJntSph(struct PlayState* play, ColliderJntSph* jntSph);  // 0x203404
 s32 Collider_DestroyCylinder(struct PlayState* play, ColliderCylinder* cyl); // 0x2969E4
 s32 Collider_SetCylinder(struct PlayState* play, ColliderCylinder* cyl, struct Actor* actor,
-                         ColliderCylinderInit* src);                      // 0x2D8FF4
-void Collider_UpdateCylinder(struct Actor* actor, ColliderCylinder* cyl); // 0x2183FC
+                         ColliderCylinderInit* src);                              // 0x2D8FF4
+void Collider_UpdateCylinder(struct Actor* actor, ColliderCylinder* cyl);         // 0x2183FC
+s32 CutsceneFlags_Get(struct PlayState* play, s16 flag);                          // 0x2F374C
+void Actor_SetClosestSecretDistance(struct Actor* actor, struct PlayState* play); // 0x44C7B8
 s32 Collider_InitAndSetCylinder(struct PlayState* play, ColliderCylinder* cyl, struct Actor* actor,
                                 ColliderCylinderInit* src);                                             // 0x20D5EC
 s32 CollisionCheck_SetAC(struct PlayState* play, CollisionCheckContext* colChkCtx, Collider* collider); // 0x212BCC

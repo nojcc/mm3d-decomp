@@ -794,3 +794,9 @@ run,address,name,outcome,words_off,reason
 7,00337c20,func_80894024,match,,
 7,00274670,EnMinislime_GekkoThrow,match,,
 7,003bd3ec,EnMinideath_Intro2,match,,
+7,002cc1ec,DoorAna_WaitClosed,match,,"Collider_DestroyCylinder's call is the linker-inlined mov r0, #1"
+7,004e5e0c,ObjMakeoshihiki_Update,match,,
+7,0033c728,func_8089484C,match,,
+7,002ae750,EnHonotrap_EyeIdle,near_miss,3,yawTowardsPlayer and shape.rot.y load into r2 and r1 the other way round
+7,002a6b8c,EnDinofos_JumpSlash,match,,
+7,003bc884,EnBigpo_LanternFalling,skipped,,"compiler: inlined EnBigpo_SpawnScoopSoul copies world.pos.y to savedHeight (0x7E4) through a core register, which the core-copy detector misses past vldr's 1020-byte reach"

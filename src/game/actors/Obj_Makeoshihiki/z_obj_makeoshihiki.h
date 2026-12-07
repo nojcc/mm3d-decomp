@@ -19,7 +19,8 @@ typedef struct ObjMakeoshihiki {
     /* 0x1FC */ s32 pathCount;
 } ObjMakeoshihiki;
 
-void ObjMakeoshihiki_Init(Actor* thisx, PlayState* play); // 0x4CED94
+void ObjMakeoshihiki_Init(Actor* thisx, PlayState* play);   // 0x4CED94
+void ObjMakeoshihiki_Update(Actor* thisx, PlayState* play); // 0x4E5E0C
 
 #ifdef __cplusplus
 }

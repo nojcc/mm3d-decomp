@@ -26,6 +26,8 @@ typedef struct EnHonotrap {
 
 void EnHonotrap_SetupEyeIdle2(EnHonotrap* self);             // 0x3ECCF4
 void EnHonotrap_EyeIdle2(EnHonotrap* self, PlayState* play); // 0x2D2884
+void EnHonotrap_EyeIdle(EnHonotrap* self, PlayState* play);  // 0x2AE750
+void EnHonotrap_EyeOpen(EnHonotrap* self, PlayState* play);  // 0x2AE67C
 
 #ifdef __cplusplus
 }
