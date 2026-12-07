@@ -1395,3 +1395,33 @@ run,address,name,outcome,words_off,reason
 8,002c7864,EnPp_SetupCharge,match,0,out-of-line copy matched when made non-static for EnPp_Bounced's second unit (z_en_pp_2.cpp)
 8,0030b750,func_80893ED4,match,0,out-of-line copy matched when made non-static for func_80894E0C's third unit (z_en_tite_3.cpp)
 8,003fe41c,func_80A6F9C8,match,0,out-of-line copy matched when made non-static for func_80A6FEEC's second unit (z_en_mm3_2.cpp)
+8,0058b820,DmChar06_HandleCutscene,match,0,mm's body unchanged
+8,004d80b8,EffectSsFhgFlash_Update,match,0,"30 fps rotation step (Rand_ZeroOne re-evaluated by the step macro), body part through FUN_0022323c, 17.0f body-part range, life < 150 and alpha -= 33, rParams < FHGFLASH_SHOCK_GOHT_MAX"
+8,002dcd5c,EnEstone_Update,near_miss,4,"scheduling only: mov r0 before the Collider_UpdateCylinder / CollisionCheck_SetAT argument setup; 30 fps steps (x2/3) on rot, effect rot/pos/velocity; effect size 0x3C"
+8,004da660,EnMaYto_DinnerWait,near_miss,18,"register permutation only (gCommonData base, ACTOR_EN_MA_YTS literal, self+0xE00 and zero rotate r5-r8); helper order and condition forms tried"
+8,0057e0cc,func_808DC18C,near_miss,69,float register allocation / load order of view.at - view.eye; Grezzo constants -200/-520/3800/4155 and sp1C = y / magnitude multiplied by 120 at each use
+8,004711bc,func_80A1E2D8,near_miss,28,list's counterpart is wrong: 0x4711BC is func_80A1E2D8 with func_80A1E074 and func_80A1DA50 inlined; only stack slot layout differs (spC8/spBC/spB0/sp98/sp1C); declaration orders tried
+8,002f335c,ObjKibako_AirBreak,near_miss,39,game copies play from its stack slot to sp+0x48 and allocates self/i/zero/phi one register higher; rest identical; play2 copy made it worse
+8,004675a4,ObjSwitch_Update,near_miss,53,"known blocker: game copies self into r8 and a second register for the inlined ObjSwitch_FloorSwitchSnapPlayerToSwitchEdge; Grezzo: colMaterial 10 for none, SetAC only when unk_320 == 0 or Flags_GetSwitch(play, unk_320)"
+8,0058db28,func_80ACAD88,skipped,,"compiler: core-copy (inlined func_80ACAB10 copies player world.pos into point through ldr/str); also a Grezzo cutscene tail calling unidentified FUN_001b2468(0x622094, play) with sfx at frames 300/600"
+8,004de2fc,func_80B78764,skipped,,compiler: core-copy (banditPosition = sp30 copied one word at a time through r1; armcc emits ldm/stm); game also keeps the 0 return in r9 and has two linker nops after the broken-pot sfx
+8,003b5240,EnPst_FollowSchedule,match,0,
+8,0056d620,func_80897520,match,0,
+8,0057dea0,func_80AB1FDC,near_miss,37,register allocation: vldmia merges world.pos.y/z loads (game loads them separately into s2/s1) and r0/r1 swap in the unk_21C/unk_218 path tests
+8,003705f0,func_80ADC8C4,near_miss,7,register allocation: r6/r7 swap of skelAnime and the animation table in the inlined FUN_00315444-style change; animIndex store placed after the speed stores (game's order)
+8,0047a74c,EnDekubaba_Update,near_miss,48,known blocker: game copies this into r5 for the inlined EnDekubaba_SetupRecover and writes skelAnime.playSpeed through a skelAnime+0x1F8 base (vstr [r0+0x4C]); the rest is register fallout (DeadStickDrop pointer in r5 vs r7)
+8,0039ee1c,EnMaYts_DialogueHandler,match,0,list named EnMaYts_ChooseNextDialogue; the function at 0x39EE1C is EnMaYts_DialogueHandler with ChooseNextDialogue (static) and SetFaceExpression inlined
+8,005300f0,func_80A87FD0,match,0,
+8,00390ee4,EnBee_Update,near_miss,79,known blockers: game copies this (r5->r4) and play (r7->fp) for the inlined EnBee_UpdateDamage; its dying-state test booleanises the first two actionFunc compares (moveq/movne/orrs) which natural || does not give (a bitwise | gets 66 off; not kept as unnatural). MM3D's UpdateDamage skips dying states
+8,0045a4ac,EnJgameTsn_Init,skipped,,structural: MM3D model init (0x222064/0x609e60 extra calls)
+8,003835c0,func_80B427C8,near_miss,12,register allocation: r7/r8 swap of the actor+0x100 base and textId in the switch (plus one ldrh/orr order in case 0xC30); MM3D adds a second SkelAnime_Update after the loop-morph changes and the zubora textId copy
+8,0047dbd4,EnGuruguru_Update,near_miss,40,dead load of save.isNight before the 200.0f bgm call keeps gSaveContext in r7; yaw subtraction operand registers swapped
+8,0055b6d4,EnKaizoku_Slash,near_miss,,matched 0 off in a helper worktree but not integrated before the run stopped; integrate first next run
+8,003f71d4,EnBomjima_Init,skipped,,structural: SkelAnime_InitFlex replaced by inline object lookup and unknown helpers 0x1F59F0/0x4C3B88/0x609E60
+8,004be2ec,ObjBoat_UpdateCutscene,near_miss,,matched 0 off in a helper worktree but not integrated before the run stopped; integrate first next run
+8,0048bf98,EnIshi_SpawnDebrisBoulder,near_miss,17,VFP register numbering of hoisted constants only
+8,00309b48,func_80AC0AC8,skipped,,structural: function-local static D_80AC10D0 guarded by __cxa_guard
+8,0039417c,EnCow_Update,near_miss,12,Math_Vec3f_Yaw result moved to r1 before subtracting shape.rot.y (one extra mov)
+8,00329e5c,EnSth_Init,near_miss,,matched 0 off in a helper worktree but not integrated before the run stopped; integrate first next run
+8,00584a50,EnYb_Talk,near_miss,,matched 0 off in a helper worktree but not integrated before the run stopped; integrate first next run
+8,00276078,EnJso2_Slash,near_miss,,matched 0 off in a helper worktree but not integrated before the run stopped; integrate first next run

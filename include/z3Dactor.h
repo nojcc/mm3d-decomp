@@ -343,6 +343,7 @@ typedef struct AnimationSpeedInfo {
 #define ACTOR_DEMO_KANKYO 0x3A  // MM3D's id (ShotSun_TriggerFairy)
 #define ACTOR_OBJ_NOZOKI 0x1C2  // MM3D's id (EnTest3_HandleTalk_LookAtPeephole)
 #define ACTOR_EN_BSB 0x21E      // mm's 0x28F
+#define ACTOR_EN_PEEHAT 0x13    // mm's 0x14 (func_80897390's larvae)
 #define ACTOR_EN_SKB 0xA0       // mm's 0xED
 
 // Actor.audioFlags; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64actor.h.

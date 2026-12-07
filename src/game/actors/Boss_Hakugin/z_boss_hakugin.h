@@ -27,10 +27,23 @@ typedef struct GohtRockEffect {
 
 #define GOHT_ROCK_EFFECT_COUNT 90 // mm's 180
 
+typedef struct GohtMalfunctionEffect {
+    /* 0x00 */ Vec3f pos;
+    /* 0x0C */ char unk_0C[0x8];
+} GohtMalfunctionEffect; // size = 0x14
+
+#define GOHT_MALFUNCTION_NUM_TYPES 5
+#define GOHT_MALFUNCTION_EFFECTS_PER_TYPE 15
+
 typedef struct BossHakugin {
     /* 0x0000 */ Actor actor;
-    /* 0x01F8 */ char unk_1F8[0x1504];
+    /* 0x1F8 */ char unk_1F8[0x99];
+    /* 0x291 */ u8 malfunctionEffectIndex;
+    /* 0x292 */ char unk_292[0x146A];
     /* 0x16FC */ GohtRockEffect rockEffects[GOHT_ROCK_EFFECT_COUNT]; // mm's at 0x9F8
+    /* 0x27DC */ char unk_27DC[0xB40];
+    /* 0x331C */ GohtMalfunctionEffect malfunctionEffects[GOHT_MALFUNCTION_NUM_TYPES]
+                                                         [GOHT_MALFUNCTION_EFFECTS_PER_TYPE];
 } BossHakugin;
 
 // MM3D only: called by EnHakurock_AddRockEffect with its new effect and the two arguments MM3D adds to it.
