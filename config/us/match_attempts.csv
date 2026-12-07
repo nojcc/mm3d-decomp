@@ -757,3 +757,13 @@ run,address,name,outcome,words_off,reason
 7,004a36f8,func_80B71DF0,match,,mm body
 7,0045d368,FUN_0045d368,match,,"mm's func_80B70FA0 out of line; func_80B710E4 inlines it"
 7,004e3b8c,FUN_004e3b8c,match,,"paired with func_80B70FA0; it is func_80B71650 (unk_3FE, the two action functions swapped)"
+7,003104e0,func_80BA2BA4,match,,"timer 120, mm's 80"
+7,00384664,func_80BA3344,match,,mm body
+7,002587a4,func_80BA2AB4,near_miss,3,float copy via core regs in game; D_80BA36B0 in PlayState 0xCE24; MM3D's own wallPosY
+7,004eec94,EnBigpo_RevealedFireIdle,match,,InitHiddenFire inlined
+7,004aef04,EnBigpo_RevealedFireGrowing,match,,"idle timer 15000, mm's 10000"
+7,003367bc,EnBigpo_FireCounting,match,,SetupSpawnCutscene inlined
+7,0027e0ac,func_80AE9180,match,,shake scale 0.02f * (2.0f / 3)
+7,00570df8,func_80AE8FD4,match,,"shake timer 75, mm's 50"
+7,003372e0,EnOkuta_SetupFloat,match,,"timer 12, mm's 8"
+7,00251450,EnOkuta_Float,match,,mm body; GetFloatHeight and SetupHide inlined

@@ -27,6 +27,10 @@ typedef struct ObjBigicicle {
 
 void func_80AE939C(ObjBigicicle* self, PlayState* play); // 0x24D0E8
 void func_80AE9258(ObjBigicicle* self, PlayState* play); // 0x55701C
+void func_80AE9180(ObjBigicicle* self, PlayState* play); // 0x27E0AC
+void func_80AE8FD4(ObjBigicicle* self, PlayState* play); // 0x570DF8
+void func_80AE9090(ObjBigicicle* self, PlayState* play); // 0x3E7BCC
+void func_80AE8DE4(ObjBigicicle* self, PlayState* play); // 0x4DE52C
 
 #ifdef __cplusplus
 }

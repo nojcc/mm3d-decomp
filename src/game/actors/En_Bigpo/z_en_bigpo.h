@@ -14,7 +14,9 @@ struct EnBigpo;
 typedef void (*EnBigpoActionFunc)(struct EnBigpo*, PlayState*);
 
 typedef enum EnBigpoType {
-    /* 4 */ BIG_POE_TYPE_REVEALED_FIRE = 4
+    /* 3 */ BIG_POE_TYPE_CHOSEN_FIRE = 3,
+    /* 4 */ BIG_POE_TYPE_REVEALED_FIRE = 4,
+    /* 5 */ BIG_POE_TYPE_UNK5 = 5
 } EnBigpoType;
 
 typedef struct EnBigpo {
@@ -35,13 +37,16 @@ typedef struct EnBigpo {
 void EnBigpo_RevealedFire(Actor* thisx, PlayState* play);         // 0x500F4C
 void EnBigpo_RevealedFireGrowing(EnBigpo* self, PlayState* play); // 0x4AEF04
 
-void EnBigpo_AdjustPoAlpha(EnBigpo* self, s32 alphaDiff);   // 0x2AF040
-void EnBigpo_SetupIdleFlying(EnBigpo* self);                // 0x2C2EF8
-void EnBigpo_SpinAttack(EnBigpo* self, PlayState* play);    // 0x271E98
-void EnBigpo_SpinningDown(EnBigpo* self, PlayState* play);  // 0x334D88
-void EnBigpo_WarpingOut(EnBigpo* self, PlayState* play);    // 0x2FA160
-void EnBigpo_BurnAwayDeath(EnBigpo* self, PlayState* play); // 0x54ECA0
-void EnBigpo_CheckHealth(EnBigpo* self, PlayState* play);   // 0x2786B8
+void EnBigpo_AdjustPoAlpha(EnBigpo* self, s32 alphaDiff);       // 0x2AF040
+void EnBigpo_SetupIdleFlying(EnBigpo* self);                    // 0x2C2EF8
+void EnBigpo_SpinAttack(EnBigpo* self, PlayState* play);        // 0x271E98
+void EnBigpo_SpinningDown(EnBigpo* self, PlayState* play);      // 0x334D88
+void EnBigpo_WarpingOut(EnBigpo* self, PlayState* play);        // 0x2FA160
+void EnBigpo_BurnAwayDeath(EnBigpo* self, PlayState* play);     // 0x54ECA0
+void EnBigpo_CheckHealth(EnBigpo* self, PlayState* play);       // 0x2786B8
+void EnBigpo_RevealedFireIdle(EnBigpo* self, PlayState* play);  // 0x4EEC94
+void EnBigpo_WaitingForDampe(EnBigpo* self, PlayState* play);   // 0x46D0C0
+void EnBigpo_WaitCutsceneQueue(EnBigpo* self, PlayState* play); // 0x3E620C
 
 #ifdef __cplusplus
 }
