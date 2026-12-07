@@ -30,8 +30,11 @@ typedef struct EnPoh {
 } EnPoh;
 
 #define NA_SE_EN_STALKIDS_APPEAR 0x10004DB
+#define NA_SE_EN_PO_FLY 0x10004D9 // SFX_FLAG folded in
 
 void func_80B2CB60(EnPoh* self);                  // 0x2C2E58
+void func_80B2C9B8(EnPoh* self, PlayState* play); // 0x2D34F4
+void func_80B2CD64(EnPoh* self, PlayState* play); // 0x24E768
 void func_80B2DB44(EnPoh* self, PlayState* play); // 0x27B388
 void func_80B2D300(EnPoh* self, PlayState* play); // 0x55409C
 

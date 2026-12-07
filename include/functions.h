@@ -342,10 +342,14 @@ Camera* Play_GetCamera(struct PlayState* play, s16 camId);       // 0x21312C
 void Camera_SetTargetActor(Camera* camera, struct Actor* actor); // 0x61BA68
 s16 Camera_GetInputDirYaw(Camera* camera);                       // 0x233164
 f32 BgCheck_EntityRaycastFloor5_2(struct PlayState* play, CollisionContext* colCtx, CollisionPoly** outPoly, s32* bgId,
-                                  struct Actor* actor, Vec3f* pos);                             // 0x22201C
-s32 SurfaceType_GetFloorType(CollisionContext* colCtx, CollisionPoly* poly, s32 bgId);          // 0x22189C
-s32 Camera_SetViewParam(Camera* camera, s32 viewFlag, void* param);                             // 0x21B4A4
-s32 Camera_ChangeStatus(Camera* camera, s16 status);                                            // 0x181E20
+                                  struct Actor* actor, Vec3f* pos);                    // 0x22201C
+s32 SurfaceType_GetFloorType(CollisionContext* colCtx, CollisionPoly* poly, s32 bgId); // 0x22189C
+s32 BgCheck_CameraLineTest1(CollisionContext* colCtx, Vec3f* posA, Vec3f* posB, Vec3f* posResult,
+                            CollisionPoly** outPoly, s32 checkWall, s32 checkFloor, s32 checkCeil, s32 checkOneFace,
+                            s32* bgId);                             // 0x1C003C
+Vec3f* OLib_Vec3fDistNormalize(Vec3f* dest, Vec3f* a, Vec3f* b);    // 0x3F04F4, as in zeldaret/oot
+s32 Camera_SetViewParam(Camera* camera, s32 viewFlag, void* param); // 0x21B4A4
+s32 Camera_ChangeStatus(Camera* camera, s16 status);                // 0x181E20
 void Camera_Init(Camera* camera, View* view, CollisionContext* colCtx, struct PlayState* play); // 0x16B388
 void func_0014E060(struct PlayState* play);                                                     // 0x14DF18
 void* Effect_GetByIndex(s32 index);                                                             // 0x2174D4

@@ -22,7 +22,8 @@ typedef struct BgIknvObj {
 
 #define NA_SE_EV_STONEDOOR_OPEN_S 0x1000399 // SFX_FLAG folded in
 
-void func_80BD7F4C(BgIknvObj* self, PlayState* play); // 0x445864
+void func_80BD7F4C(BgIknvObj* self, PlayState* play);             // 0x445864
+void BgIknvObj_UpdateSakonDoor(BgIknvObj* self, PlayState* play); // 0x25AD90
 
 #ifdef __cplusplus
 }

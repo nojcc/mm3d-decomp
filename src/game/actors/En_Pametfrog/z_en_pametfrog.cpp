@@ -44,4 +44,35 @@ void EnPametfrog_LandOnSnapper(EnPametfrog* self, PlayState* play) {
     }
 }
 #endif
+
+#ifdef NON_MATCHING
+// EnPametfrog_JumpOnSnapper, with EnPametfrog_SetupLandOnSnapper inlined: 8 words off, from the registers of the
+// sine's angle and the Snapper, which the game loads first. MM3D's arc is (9 - timer) * 0xAAA where mm's is
+// (6 - timer) * 0x1000, its frames and steps scaled to 30 a second.
+static void EnPametfrog_SetupLandOnSnapper(EnPametfrog* self) {
+    FUN_0050f550(&self->skelAnime, GEKKO_ANIM_FULL_FIST_PUMP);
+    self->unk_281 = 0;
+    self->actor.shape.rot.y = self->actor.child->shape.rot.y;
+    self->actor.params = GEKKO_ON_SNAPPER;
+    self->actionFunc = EnPametfrog_LandOnSnapper;
+}
+
+void EnPametfrog_JumpOnSnapper(EnPametfrog* self, PlayState* play) {
+    f32 lerp;
+    EnBigpamet* bigpamet;
+
+    SkelAnime_Update(&self->skelAnime);
+    self->timer--;
+    if (self->timer == 0) {
+        EnPametfrog_SetupLandOnSnapper(self);
+    } else {
+        bigpamet = (EnBigpamet*)self->actor.child;
+        lerp = 1.0f / self->timer;
+        self->actor.world.pos.x -= (self->actor.world.pos.x - bigpamet->actor.world.pos.x) * lerp;
+        self->actor.world.pos.z -= (self->actor.world.pos.z - bigpamet->actor.world.pos.z) * lerp;
+        self->actor.world.pos.y =
+            Math_SinS((9 - self->timer) * 0xAAA) * 65.0f + ((EnBigpamet*)self->actor.child)->unk_2AC;
+    }
+}
+#endif
 }

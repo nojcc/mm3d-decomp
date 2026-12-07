@@ -7,6 +7,17 @@
 
 struct PlayState;
 
+struct CollisionPoly;
+
+// What a camera line test hit: from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64camera.h.
+typedef struct CameraCollision {
+    /* 0x00 */ Vec3f pos;
+    /* 0x0C */ Vec3f norm;
+    /* 0x18 */ struct CollisionPoly* poly;
+    /* 0x1C */ char unk_1C[0x8];
+    /* 0x24 */ int32_t bgId;
+} CameraCollision; // size = 0x28
+
 // A camera (docs/camera.md). Camera_Follow reads the eye back from eyeNext every update, so a turn
 // of eyeNext around at is kept.
 typedef struct Camera {

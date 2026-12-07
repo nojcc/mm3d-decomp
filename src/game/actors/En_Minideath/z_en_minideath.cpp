@@ -139,4 +139,29 @@ void EnMinideath_Die(EnMinideath* self, PlayState* play) {
         }
     }
 }
+
+#ifdef NON_MATCHING
+// EnMinideath_SwarmLeader, with EnMinideath_SetupCrowdParent inlined: 5 words off, from the target's y, which the
+// game copies through r0 after loading the step's 5.0f where this goes through s0. MM3D sets the speed first.
+static void EnMinideath_SetupCrowdParent(EnMinideath* self) {
+    self->actor.speed = 0.0f;
+    self->actor.shape.rot.x = 0;
+    self->actionFunc = EnMinideath_CrowdParent;
+}
+
+void EnMinideath_SwarmLeader(EnMinideath* self, PlayState* play) {
+    Vec3f target;
+
+    if (self->timer > 0) {
+        self->timer--;
+    }
+    target.x = (Math_SinS(self->actor.parent->shape.rot.y) * 20.0f) + self->actor.parent->focus.pos.x;
+    target.z = (Math_CosS(self->actor.parent->shape.rot.y) * 20.0f) + self->actor.parent->focus.pos.z;
+    target.y = self->actor.parent->focus.pos.y;
+    Math_Vec3f_StepTo(&self->actor.world.pos, &target, 5.0f);
+    if (self->timer == 0 && ((EnMinideath*)self->actor.child)->actionFunc != EnMinideath_SwarmFollower) {
+        EnMinideath_SetupCrowdParent(self);
+    }
+}
+#endif
 }

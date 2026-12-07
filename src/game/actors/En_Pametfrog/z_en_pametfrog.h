@@ -22,21 +22,32 @@ typedef struct EnPametfrog {
     /* 0xB0C */ EnPametfrogActionFunc actionFunc;
     /* 0xB10 */ char unk_B10[0x4];
     /* 0xB14 */ s16 csId;
-    /* 0xB16 */ char unk_B16[0x8];
+    /* 0xB16 */ char unk_B16[0x4];
+    /* 0xB1A */ s16 timer;
+    /* 0xB1C */ char unk_B1C[0x2];
     /* 0xB1E */ s16 subCamId;
 } EnPametfrog;
+
+// The Snapper, as far as the Gekko reads it.
+typedef struct EnBigpamet {
+    /* 0x000 */ Actor actor;
+    /* 0x1F8 */ char unk_1F8[0xAE4];
+    /* 0xCDC */ f32 unk_2AC; // mm's name, after its offset there
+} EnBigpamet;
 
 typedef enum EnPametfrogParam {
     /* 3 */ GEKKO_ON_SNAPPER = 3
 } EnPametfrogParam;
 
 // MM3D's animations are indices (FUN_0050f550).
+#define GEKKO_ANIM_FULL_FIST_PUMP ((struct AnimationHeader*)3)   // mm's gGekkoFullFistPumpAnim
 #define GEKKO_ANIM_STANDING_IDLE ((struct AnimationHeader*)16)   // mm's gGekkoStandingIdleAnim
 #define GEKKO_ANIM_LAND_ON_SNAPPER ((struct AnimationHeader*)20) // mm's gGekkoLandOnSnapperAnim
 #define GEKKO_ANIM_WIGGLE ((struct AnimationHeader*)21)          // mm's gGekkoWiggleAnim
 
 #define SUB_CAM_ID_DONE 0
 
+void EnPametfrog_LandOnSnapper(EnPametfrog* self, PlayState* play);     // 0x33B3E0
 void EnPametfrog_RearOnSnapperRise(EnPametfrog* self, PlayState* play); // 0x305258
 void EnPametfrog_RearOnSnapper(EnPametfrog* self, PlayState* play);     // 0x3052D0
 void EnPametfrog_RearOnSnapperWave(EnPametfrog* self, PlayState* play); // 0x53F11C
