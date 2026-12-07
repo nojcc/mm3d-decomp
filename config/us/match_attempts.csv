@@ -777,3 +777,12 @@ run,address,name,outcome,words_off,reason
 7,002788ec,EnOkuta_Damaged,match,,"SetupDie inlined, flags cleared before timer"
 7,0037991c,EnOkuta_SetupShoot,match,,own unit: EnOkuta_Float calls it out of line
 7,002ca434,EnOkuta_Appear,match,,mm body
+7,0037e7d0,EnDekubaba_Sway,near_miss,25,"playSpeed stored through the skelAnime base with a nop, as SetupPrepareLunge"
+7,002a8524,EnDekubaba_Recover,near_miss,4,inlined SetupDecideLunge reads its handle from the unit section base
+7,0027edd8,EnOkuta_Spin,near_miss,13,hit handle read from the unit handle table base (+24) and a second literal for its address
+7,0056442c,EnBigpo_ScoopSoulIdle,match,,
+7,002c2ef8,EnBigpo_SetupIdleFlying,near_miss,11,savedHeight copied through a core register where armcc uses s0
+7,003bac3c,EnBigpo_SpinningUp,match,,
+7,0026ffa4,EnBigpo_WarpingIn,skipped,,"inlines EnBigpo_SetupIdleFlying, whose savedHeight core-register copy is not reproduced, while EnBigpo_SpinningDown calls it out of line"
+7,004de52c,func_80AE8DE4,near_miss,9,pos.x and pos.z copied through core registers where armcc uses s0
+7,002aab00,func_80BBBD5C,skipped,,"inlined func_80BBB414 leaves nop pairs after its animation calls and after the cue check, which plain C does not produce"

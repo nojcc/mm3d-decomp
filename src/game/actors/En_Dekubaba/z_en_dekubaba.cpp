@@ -69,6 +69,81 @@ void EnDekubaba_Retract(EnDekubaba* self, PlayState* play) {
 }
 #endif
 
+#ifdef NON_MATCHING
+// EnDekubaba_Sway is 25 words off: MM3D sets the skeleton's playSpeed through &skelAnime (add r0, r4, #0x1F8, then
+// vstr at +0x4C) with a nop after the action load in the lunge branch, where this stores at self + 0x244 directly.
+// EnDekubaba_SetupPrepareLunge itself does the same and is 11 of 14 words off. EnDekubaba_Recover is 4 words off:
+// the handle comes from the unit's section base (base + 4), as in EnDekubaba_Lunge below.
+void EnDekubaba_SetupPrepareLunge(EnDekubaba* self) {
+    self->timer = 12;
+    self->skelAnime.playSpeed = 0.0f;
+    self->actionFunc = EnDekubaba_PrepareLunge;
+}
+
+static void EnDekubaba_SetupRecover(EnDekubaba* self) {
+    self->skelAnime.playSpeed = -1.0f;
+    self->timer = 14;
+    self->collider.base.acFlags |= AC_ON;
+    self->actionFunc = EnDekubaba_Recover;
+}
+
+void EnDekubaba_Sway(EnDekubaba* self, PlayState* play) {
+    s16 angleToVertical;
+
+    SkelAnime_Update(&self->skelAnime);
+    Math_ScaledStepToS(&self->actor.shape.rot.x, self->stemSectionAngle[0], 0x71C);
+    Math_ScaledStepToS(self->stemSectionAngle, self->stemSectionAngle[1], 0x71C);
+    Math_ScaledStepToS(&self->stemSectionAngle[1], self->stemSectionAngle[2], 0x71C);
+    if (Math_ScaledStepToS(&self->stemSectionAngle[2], self->targetSwayAngle, 0x71C)) {
+        self->targetSwayAngle = -0x4000 - (s32)((self->targetSwayAngle + 0x4000) * 0.8f);
+    }
+
+    angleToVertical = self->targetSwayAngle + 0x4000;
+
+    if (ABS_ALT(angleToVertical) < 0x100) {
+        self->collider.base.acFlags |= AC_ON;
+        if (self->actor.xzDistToPlayer < (80.0f * self->size)) {
+            EnDekubaba_SetupPrepareLunge(self);
+        } else {
+            EnDekubaba_SetupRecover(self);
+        }
+    }
+    EnDekubaba_UpdateHeadPosition(self);
+}
+
+static void EnDekubaba_SetupDecideLunge(EnDekubaba* self) {
+    self->timer = FUN_00240c08(&self->skelAnime, gEnDekubabaFastChompAnim) * 2 * 3.0f / 2.0f + 0.5f;
+    FUN_005153c0(&self->skelAnime, &gEnDekubabaFastChompAnim, -3.0f);
+    self->actionFunc = EnDekubaba_DecideLunge;
+}
+
+void EnDekubaba_Recover(EnDekubaba* self, PlayState* play) {
+    s32 anyStepsDone;
+
+    SkelAnime_Update(&self->skelAnime);
+
+    if (self->timer > 12) {
+        anyStepsDone = Math_SmoothStepToS(&self->actor.shape.rot.x, 0x1800, 1, 0x11C6, 0x71C);
+        anyStepsDone |= Math_SmoothStepToS(&self->stemSectionAngle[0], -0x1555, 1, 0xAAA, 0x71C);
+        anyStepsDone |= Math_SmoothStepToS(&self->stemSectionAngle[1], -0x38E3, 1, 0xE38, 0x71C);
+        anyStepsDone |= Math_SmoothStepToS(&self->stemSectionAngle[2], -0x5C71, 1, 0x11C6, 0x71C);
+        if (!anyStepsDone) {
+            self->timer = 12;
+        }
+    } else {
+        if (self->timer != 0) {
+            self->timer--;
+        }
+
+        if (self->timer == 0) {
+            EnDekubaba_SetupDecideLunge(self);
+        }
+    }
+
+    EnDekubaba_UpdateHeadPosition(self);
+}
+#endif
+
 static void EnDekubaba_SetupLunge(EnDekubaba* self) {
     Animation_PlayOnce(&self->skelAnime, &gDekuBabaPauseChompAnim);
     self->timer = 0;

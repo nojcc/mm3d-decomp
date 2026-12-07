@@ -48,6 +48,8 @@ void EnDekubaba_SetupPrepareLunge(EnDekubaba* self);             // 0x48FFEC
 void EnDekubaba_PrepareLunge(EnDekubaba* self, PlayState* play); // 0x3BB1F0
 void EnDekubaba_DecideLunge(EnDekubaba* self, PlayState* play);  // 0x27F5E0
 void EnDekubaba_UpdateHeadPosition(EnDekubaba* self);            // 0x46ABB0
+void EnDekubaba_Sway(EnDekubaba* self, PlayState* play);         // 0x37E7D0
+void EnDekubaba_Recover(EnDekubaba* self, PlayState* play);      // 0x2A8524
 
 #ifdef __cplusplus
 }
