@@ -26,6 +26,7 @@ import argparse
 import itertools
 import os
 import re
+import struct
 import subprocess
 import sys
 import tempfile
@@ -230,12 +231,14 @@ def sites():
     ld = open(ROOT / "build" / "us" / "code.ld").read()
     units = {int(a, 16): o for a, o in re.findall(r"\.c_([0-9a-f]{8}) 0x[0-9a-f]+ : \{ (\S+)\(i\.", ld)}
     placed = set(units)
-    vfp, core, core_fns = [0, 0], [0, 0], set()
+    vfp, core, actor, core_fns = [0, 0], [0, 0], [0, 0], set()
     for a, c in fs:
         n_core, n_vfp = float_copies.scan(img, a, c)
+        n_actor = float_copies.actor_field_copies(struct.unpack_from("<%dI" % (c // 4), img, a - 0x100000))
         core[a in placed] += n_core
         vfp[a in placed] += n_vfp
-        if n_core and a not in placed:
+        actor[a in placed] += n_actor
+        if (n_core or n_actor) and a not in placed:
             core_fns.add(a)
 
     def stem(path):
@@ -254,6 +257,7 @@ def sites():
     both = sorted(placed_stems & site_stems)
     print("sites: %d ARM functions, %d placed from C" % (len(fs), len(placed)))
     print("  float fields copied through a core register (ldr/str): %d in unmatched, %d in placed" % tuple(core))
+    print("  Actor f32 fields copied through a core register:       %d in unmatched, %d in placed" % tuple(actor))
     print("  pure float copies through VFP (vldr/vstr):             %d in unmatched, %d in placed" % tuple(vfp))
     print(
         "  functions with a core-register float copy: %d, %d of them with a source file (candidate or location string)"

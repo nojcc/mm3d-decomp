@@ -11,7 +11,8 @@ rank marks it blocked by the compiler and ranks it below the rest; tools/probes/
 
 A **core-register float copy** is an LDR from [Rn, #imm] whose register is then stored (STR) within the next nine
 instructions with no branch between, where the same function also reads [Rn, #imm] with VLDR, so the field is a
-float. A **pure VFP copy** is a VLDR whose register is stored (VSTR) with no VFP instruction reading it first.
+float, or (actor_field_copies) where both fields are f32 fields of Actor reached through the function's first
+argument, so the Actor's layout types them. A **pure VFP copy** is a VLDR whose register is stored (VSTR) with no VFP instruction reading it first.
 """
 
 import struct
@@ -54,6 +55,65 @@ def _ldst(w):
         if (w >> 16) & 15 != 15:
             return ("l" if (w >> 20) & 1 else "s"), (w >> 12) & 15
     return None
+
+
+# The f32 fields of Actor (include/z3Dactor.h): home, world and focus positions, scale, velocity, speed, gravity,
+# terminalVelocity, floorHeight, depthInWater, the three player distances, projectedPos and projectedW, the three
+# culling floats and prevPos.
+ACTOR_F32 = frozenset(
+    [0x08, 0x0C, 0x10, 0x24, 0x28, 0x2C, 0x3C, 0x40, 0x44]
+    + list(range(0x58, 0x7C, 4))
+    + [0x88, 0x8C, 0x98, 0x9C, 0xA0]
+    + list(range(0xF0, 0x118, 4))
+)
+
+
+def _arg0_bases(ws):
+    """The registers holding the function's first argument: r0 until something writes it, and each callee-saved
+    register a MOV copies r0 into before the first call. In an actor's functions the first argument is the actor."""
+    saved = set()
+    for w in ws:
+        if (w >> 25) & 7 == 5:
+            break
+        if w & 0xFFFF0FFF == 0xE1A00000 and 4 <= (w >> 12) & 15 <= 11:  # MOV rd, r0
+            saved.add((w >> 12) & 15)
+    return saved
+
+
+def _writes_r0(w):
+    """Whether an instruction may write r0: a call, a load into r0, or a data-processing instruction with Rd r0."""
+    if (w >> 25) & 7 == 5:
+        return True
+    if (w >> 26) & 3 == 1:
+        return (w >> 20) & 1 and (w >> 12) & 15 == 0
+    if (w >> 26) & 3 == 0 and not (w >> 4) & 0x9 == 0x9:
+        op = (w >> 21) & 15
+        return op not in (8, 9, 10, 11) and (w >> 12) & 15 == 0
+    return (w >> 25) & 7 == 4 and (w >> 20) & 1 and w & 1  # LDM into r0
+
+
+def actor_field_copies(ws):
+    """LDRs of an f32 field of the function's actor (ACTOR_F32, off the first argument) whose register is stored
+    to another of its f32 fields within the next nine instructions with no branch between: a float copied through
+    a core register, typed by the Actor's layout where no VLDR in the function reads the field."""
+    saved = _arg0_bases(ws)
+    r0, n = True, 0
+    for i, w in enumerate(ws):
+        x = _ldst(w)
+        base = (w >> 16) & 15
+        if x and x[0] == "l" and (w >> 23) & 1 and (w & 0xFFF) in ACTOR_F32 and (base in saved or (base == 0 and r0)):
+            for v in ws[i + 1 : i + 10]:
+                y = _ldst(v)
+                vb = (v >> 16) & 15
+                if y and y[0] == "s" and y[1] == x[1]:
+                    if (v >> 23) & 1 and (v & 0xFFF) in ACTOR_F32 and (v & 0xFFF) != (w & 0xFFF) and vb in saved:
+                        n += 1
+                    break
+                if (v >> 25) & 7 == 5:
+                    break
+        if r0 and _writes_r0(w):
+            r0 = False
+    return n
 
 
 def scan(img, addr, code_size):
@@ -170,7 +230,11 @@ PATTERNS = ("core-copy", "struct-vfp", "int-vfp")
 def patterns(img, addr, code_size):
     """{pattern: sites} for the ARM function at addr with code_size bytes of code, patterns with no site left out."""
     ws = struct.unpack_from("<%dI" % (code_size // 4), img, addr - BASE)
-    out = {"core-copy": scan(img, addr, code_size)[0], "struct-vfp": struct_copies(ws), "int-vfp": int_vfp_copies(ws)}
+    out = {
+        "core-copy": max(scan(img, addr, code_size)[0], actor_field_copies(ws)),
+        "struct-vfp": struct_copies(ws),
+        "int-vfp": int_vfp_copies(ws),
+    }
     return {k: v for k, v in out.items() if v}
 
 
@@ -188,7 +252,7 @@ def core_copy_functions(img, functions):
     """{address: core-register float copies} for every (address, code size) given that has at least one."""
     out = {}
     for a, c in functions:
-        n = scan(img, a, c)[0]
+        n = max(scan(img, a, c)[0], actor_field_copies(struct.unpack_from("<%dI" % (c // 4), img, a - BASE)))
         if n:
             out[a] = n
     return out
