@@ -95,6 +95,154 @@ void EnDekubaba_PrepareLunge(EnDekubaba* self, PlayState* play) {
     EnDekubaba_UpdateHeadPosition(self);
 }
 
+void EnDekubaba_DeadStickDrop(EnDekubaba* self, PlayState* play) {
+    if (self->timer != 0) {
+        self->timer--;
+    }
+
+    if (Actor_HasParent(&self->actor, play) || (self->timer == 0)) {
+        Actor_Kill(&self->actor);
+        return;
+    }
+
+    Actor_OfferGetItemNearby(&self->actor, play, GI_DEKU_STICKS_1);
+}
+
+#ifdef NON_MATCHING
+// 18 words off: MM3D's unit holds the animation handles and the dust colors in its own data and reaches them from
+// one section base (the handle at base + 8, the primary color at the environment color - 4), where these externs take
+// a literal each, which also moves every literal after them.
+extern Color_RGBA8 sDustPrimColor; // mm's EnDekubaba_Lunge statics
+extern Color_RGBA8 sDustEnvColor;
+
+static void EnDekubaba_SetupPullBack(EnDekubaba* self) {
+    FUN_0048e844(&self->skelAnime, &gDekuBabaPauseChompAnim, 1.0f, 15.0f,
+                 FUN_00240c08(&self->skelAnime, gDekuBabaPauseChompAnim), ANIMMODE_ONCE, -3.0f);
+    self->timer = 0;
+    self->actionFunc = EnDekubaba_PullBack;
+}
+
+void EnDekubaba_Lunge(EnDekubaba* self, PlayState* play) {
+    s32 allStepsDone;
+    s16 curFrame10;
+    Vec3f velocity;
+
+    FUN_004cfab0(&self->skelAnime);
+
+    if (self->timer == 0) {
+        if (FUN_004cfac0(&self->skelAnime, 1.0f, 2.0f / 3)) {
+            if (self->actor.params == DEKUBABA_BIG) {
+                Actor_PlaySfx(&self->actor, NA_SE_EN_DEKU_ATTACK);
+            } else {
+                Actor_PlaySfx(&self->actor, NA_SE_EN_MIZUBABA1_ATTACK);
+            }
+        }
+
+        Math_ScaledStepToS(&self->actor.shape.rot.x, 0, 0x222);
+
+        curFrame10 = (s32)(FUN_004ab850(&self->skelAnime) * 10.0f);
+
+        allStepsDone = true;
+        allStepsDone &= Math_ScaledStepToS(&self->stemSectionAngle[0], -0xE38, curFrame10 + 0x38E);
+        allStepsDone &= Math_ScaledStepToS(&self->stemSectionAngle[1], -0xE38, curFrame10 + 0x71C);
+        allStepsDone &= Math_ScaledStepToS(&self->stemSectionAngle[2], -0xE38, curFrame10 + 0xE38);
+        if (allStepsDone) {
+            Animation_PlayLoopSetSpeed(&self->skelAnime, &gEnDekubabaFastChompAnim, 4.0f);
+            velocity.x = Math_SinS(self->actor.shape.rot.y) * 5.0f;
+            velocity.y = 0.0f;
+            velocity.z = Math_CosS(self->actor.shape.rot.y) * 5.0f;
+            func_800B0DE0(play, &self->actor.world.pos, &velocity, &gZeroVec3f, &sDustPrimColor, &sDustEnvColor, 1,
+                          (s32)(self->size * 100.0f));
+            self->timer = 1;
+        }
+    } else if (self->timer >= 17) {
+        EnDekubaba_SetupPullBack(self);
+    } else {
+        self->timer++;
+
+        if ((self->timer >= 6) && !Actor_IsFacingPlayer(&self->actor, 0x16C)) {
+            Math_ApproachS(&self->actor.shape.rot.y, self->actor.yawTowardsPlayer, 0xF, 0x71C);
+        }
+
+        if (FUN_004cfac0(&self->skelAnime, 0.0f, 2.0f / 3) || FUN_004cfac0(&self->skelAnime, 12.0f, 2.0f / 3)) {
+            if (self->actor.params == DEKUBABA_BIG) {
+                Actor_PlaySfx(&self->actor, NA_SE_EN_DEKU_MOUTH);
+            } else {
+                Actor_PlaySfx(&self->actor, NA_SE_EN_MIZUBABA1_MOUTH);
+            }
+        }
+    }
+
+    EnDekubaba_UpdateHeadPosition(self);
+}
+// EnDekubaba_DecideLunge is 11 words off: the same handle load, and the timer's conversion to mm's frames
+// allocates its float registers in another order (the product lands in s2, not s0).
+static inline s32 EnDekubaba_TimerFrames(s32 timer) {
+    return (timer > 0) ? (timer * 2.0f / 3.0f + 0.5f) : (timer * 2.0f / 3.0f - 0.5f);
+}
+
+static void EnDekubaba_SetupRetract(EnDekubaba* self) {
+    s32 i;
+
+    FUN_0048e844(&self->skelAnime, &gEnDekubabaFastChompAnim, -1.5f,
+                 FUN_00240c08(&self->skelAnime, gEnDekubabaFastChompAnim), 0.0f, ANIMMODE_ONCE, -3.0f);
+
+    self->timer = 23;
+
+    for (i = 2; i < 7; i++) {
+        self->collider.elements[i].base.ocElemFlags &= ~OCELEM_ON;
+    }
+
+    self->actionFunc = EnDekubaba_Retract;
+}
+
+void EnDekubaba_DecideLunge(EnDekubaba* self, PlayState* play) {
+    Player* player = GET_PLAYER(play);
+
+    FUN_004cfab0(&self->skelAnime);
+    if (FUN_004cfac0(&self->skelAnime, 0.0f, 2.0f / 3) || FUN_004cfac0(&self->skelAnime, 12.0f, 2.0f / 3)) {
+        if (self->actor.params == DEKUBABA_BIG) {
+            Actor_PlaySfx(&self->actor, NA_SE_EN_DEKU_MOUTH);
+        } else {
+            Actor_PlaySfx(&self->actor, NA_SE_EN_MIZUBABA1_MOUTH);
+        }
+    }
+
+    if (self->timer != 0) {
+        self->timer--;
+    }
+
+    Math_ApproachS(&self->actor.shape.rot.y, Math_Vec3f_Yaw(&self->actor.home.pos, &player->actor.world.pos), 2,
+                   (EnDekubaba_TimerFrames(self->timer) % 5) * 0x222);
+
+    if (self->timer < 15) {
+        self->stemSectionAngle[0] += 0xF3;
+        self->stemSectionAngle[1] += 0xF3;
+        self->stemSectionAngle[2] += 0x79;
+        self->actor.shape.rot.x += 0x16C;
+    } else if (self->timer < 30) {
+        self->stemSectionAngle[0] -= 0xF3;
+        self->stemSectionAngle[1] += 0xB6;
+        self->actor.shape.rot.x += 0xF3;
+    } else if (self->timer < 45) {
+        self->stemSectionAngle[1] -= 0xB6;
+        self->actor.shape.rot.x -= 0x79;
+    } else {
+        self->stemSectionAngle[1] -= 0x79;
+        self->stemSectionAngle[2] += 0x79;
+        self->actor.shape.rot.x -= 0xF3;
+    }
+
+    EnDekubaba_UpdateHeadPosition(self);
+
+    if ((240.0f * self->size) < Math_Vec3f_DistXZ(&self->actor.home.pos, &player->actor.world.pos)) {
+        EnDekubaba_SetupRetract(self);
+    } else if ((self->timer == 0) || (self->actor.xzDistToPlayer < (80.0f * self->size))) {
+        EnDekubaba_SetupPrepareLunge(self);
+    }
+}
+#endif
+
 void EnDekubaba_SetupHit(EnDekubaba* self, s32 hitType) {
     Animation_MorphToPlayOnce(&self->skelAnime, &gDekuBabaPauseChompAnim, -5.0f);
     self->timer = hitType;

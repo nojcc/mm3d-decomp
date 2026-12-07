@@ -13,7 +13,11 @@ struct EnRailSkb;
 
 typedef void (*EnRailSkbActionFunc)(struct EnRailSkb*, PlayState*);
 
+#define ENRAILSKB_ANIM_0 0
+#define ENRAILSKB_ANIM_1 1
+#define ENRAILSKB_ANIM_2 2
 #define ENRAILSKB_ANIM_3 3
+#define ENRAILSKB_ANIM_11 11
 
 typedef struct EnRailSkb {
     /* 0x000 */ Actor actor;
@@ -21,7 +25,8 @@ typedef struct EnRailSkb {
     /* 0x2BC */ SkelAnime skelAnime;
     /* 0x344 */ char unk_344[0x4];
     /* 0x348 */ EnRailSkbActionFunc actionFunc;
-    /* 0x34C */ char unk_34C[0xB4];
+    /* 0x34C */ DynaPolyActor* unk_22C; // mm's ObjHakaisi*
+    /* 0x350 */ char unk_350[0xB0];
     /* 0x400 */ s32 unk_2E0; // mm's names, after their offsets there
     /* 0x404 */ s32 unk_2E4;
     /* 0x408 */ s32 unk_2E8;
@@ -30,16 +35,28 @@ typedef struct EnRailSkb {
     /* 0x414 */ char unk_414[0xBD4];
     /* 0xFE8 */ s16 drawDmgEffTimer;
     /* 0xFEA */ s16 unk_3F2;
-    /* 0xFEC */ char unk_FEC[0xE];
+    /* 0xFEC */ char unk_FEC[0xA];
+    /* 0xFF6 */ s16 unk_3FE;
+    /* 0xFF8 */ char unk_FF8[0x2];
     /* 0xFFA */ u8 unk_402;
 } EnRailSkb;
 
 // mm's sAnimationInfo in z_en_rail_skb.c.
 extern struct AnimationInfo sEnRailSkbAnimationInfo; // 0x0068221C
 
-void func_80B71314(EnRailSkb* self, PlayState* play); // 0x3D4320
-void func_80B714D8(EnRailSkb* self, PlayState* play); // 0x364A58
-void func_80B7123C(EnRailSkb* self, PlayState* play); // 0x430C6C
+void func_80B71314(EnRailSkb* self, PlayState* play);           // 0x3D4320
+void func_80B714D8(EnRailSkb* self, PlayState* play);           // 0x364A58
+void func_80B7123C(EnRailSkb* self, PlayState* play);           // 0x430C6C
+void FUN_0045d368(EnRailSkb* self);                             // mm's func_80B70FA0; the game has two copies
+void FUN_004e3b8c(EnRailSkb* self);                             // the other
+void func_80B72430(EnRailSkb* self, PlayState* play, s32 arg2); // 0x4E3A40
+void func_80B71A58(EnRailSkb* self, PlayState* play);           // 0x4CCA4C
+void func_80B716A8(EnRailSkb* self, PlayState* play);           // 0x48222C
+void func_80B70FF8(EnRailSkb* self, PlayState* play);           // 0x364AF0
+void func_80B7114C(EnRailSkb* self, PlayState* play);           // 0x3D4340
+void func_80B715AC(EnRailSkb* self, PlayState* play);           // 0x400A60
+void func_80B71EA8(EnRailSkb* self, PlayState* play);           // 0x3D4444
+void EnRailSkb_Draw(Actor* thisx, PlayState* play);             // 0x48126C
 
 #ifdef __cplusplus
 }

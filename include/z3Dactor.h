@@ -165,7 +165,9 @@ typedef struct Actor {
     /* 0x118 */ u8 isLockedOn; // Actor_OtherIsTargeted
     /* 0x119 */ char unk_119[0x1];
     /* 0x11A */ uint16_t textId; // the message a check or a talk opens
-    /* 0x11C */ char unk_11C[0xA];
+    /* 0x11C */ char unk_11C[0x2];
+    /* 0x11E */ uint16_t colorFilterTimer; // the N64 game's +0x10E
+    /* 0x120 */ char unk_120[0x6];
     /* 0x126 */ uint8_t dropFlag;     // DROPFLAG_*: what Item_DropCollectibleRandom drops; the N64 game's +0x11E
     /* 0x127 */ uint8_t hintId;       // TATL_HINT_ID_*; the N64 game's +0x11F
     /* 0x128 */ struct Actor* parent; // set if spawned as a child
