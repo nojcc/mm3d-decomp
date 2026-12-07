@@ -3,7 +3,8 @@
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Bbfall/z_en_bbfall.c.
  * Function body as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d. EnBbfall_SetupEmerge and
  * EnBbfall_EnableColliders are static: MM3D inlines them. EnBbfall_SetupEmerge sets the upward velocity right after the
- * gravity, where mm sets it after the collider flags. */
+ * gravity, where mm sets it after the collider flags. EnBbfall_PlaySfx and EnBbfall_SetupFly are static too (MM3D
+ * inlines them), and EnBbfall_PlaySfx's Animation_OnFrame is FUN_004cfac0(skel, frame, 2/3). */
 #include "game/actors/En_Bbfall/z_en_bbfall.h"
 
 extern "C" {
@@ -35,4 +36,33 @@ void EnBbfall_WaitForPlayer(EnBbfall* self, PlayState* play) {
         EnBbfall_SetupEmerge(self);
     }
 }
+
+#ifdef NON_MATCHING
+// 11 words off.
+static void EnBbfall_PlaySfx(EnBbfall* self) {
+    if (FUN_004cfac0(&self->skelAnime, 0.0f, 2.0f / 3) || FUN_004cfac0(&self->skelAnime, 5.0f, 2.0f / 3)) {
+        Actor_PlaySfx(&self->actor, NA_SE_EN_BUBLE_MOUTH);
+    }
+
+    Actor_PlaySfx_Flagged(&self->actor, NA_SE_EN_BUBLEFALL_FIRE);
+}
+
+static void EnBbfall_SetupFly(EnBbfall* self) {
+    self->flameOpacity = 255;
+    self->isBgCheckCollisionEnabled = true;
+    self->actor.bgCheckFlags &= ~BGCHECKFLAG_GROUND;
+    self->actor.speed = 5.0f;
+    self->actor.gravity = -1.0f;
+    self->actionFunc = EnBbfall_Fly;
+}
+
+void EnBbfall_Emerge(EnBbfall* self, PlayState* play) {
+    FUN_004cfab0(&self->skelAnime);
+    if (self->actor.home.pos.y < self->actor.world.pos.y) {
+        EnBbfall_SetupFly(self);
+    }
+
+    EnBbfall_PlaySfx(self);
+}
+#endif
 }

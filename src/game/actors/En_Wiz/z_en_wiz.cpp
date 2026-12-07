@@ -1,7 +1,9 @@
 /* armcc 5.04 b82 matched TU. */
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Wiz/z_en_wiz.c.
- * Function bodies unchanged but for `this`, which is `self` in C++ as in zeldaret/oot3d. */
+ * Function bodies unchanged but for `this`, which is `self` in C++ as in zeldaret/oot3d, and in EnWiz_Dance MM3D's: the
+ * end-of-animation check is FUN_0022dc60(skel, animEndFrame, 2/3), and mm's two `>= 3` tests are written `> 2`.
+ * EnWiz_SetupWindUp is static (MM3D inlines it). */
 #include "game/actors/En_Wiz/z_en_wiz.h"
 
 extern "C" {
@@ -41,6 +43,41 @@ void EnWiz_Disappear(EnWiz* self, PlayState* play) {
             self->actor.flags |= ACTOR_FLAG_ATTENTION_ENABLED;
             self->actionFunc = EnWiz_SetupAppear;
         }
+    }
+}
+
+static void EnWiz_SetupWindUp(EnWiz* self) {
+    EnWiz_ChangeAnim(self, EN_WIZ_ANIM_WIND_UP, false);
+    self->animLoopCounter = 0;
+    self->actionFunc = EnWiz_WindUp;
+}
+
+void EnWiz_Dance(EnWiz* self, PlayState* play) {
+    s32 i;
+
+    Math_SmoothStepToS(&self->alpha, 255, 1, 5, 0);
+    Math_ApproachF(&self->scale, 0.015f, 0.05f, 0.001f);
+    Actor_PlaySfx(&self->actor, NA_SE_EN_WIZ_RUN);
+    self->actor.world.rot.y += self->angularVelocity;
+    if (self->fightState > EN_WIZ_FIGHT_STATE_SECOND_PHASE_GHOSTS_COPY_WIZROBE) {
+        EnWiz_MoveGhosts(self);
+    } else {
+        for (i = 0; i < self->platformCount; i++) {
+            self->ghostRot[i].y += self->angularVelocity;
+        }
+    }
+
+    Math_SmoothStepToS(&self->angularVelocity, 0x1388, 0x64, 0x3E8, 0x3E8);
+    Math_SmoothStepToS(&self->platformLightAlpha, self->targetPlatformLightAlpha, 20, 50, 10);
+    if (FUN_0022dc60(&self->skelAnime, self->animEndFrame, 2.0f / 3)) {
+        if (self->animLoopCounter < 10) {
+            self->animLoopCounter++;
+        }
+    }
+
+    if ((self->animLoopCounter > 2) && !self->hasActiveProjectile) {
+        self->targetPlatformLightAlpha = 0;
+        EnWiz_SetupWindUp(self);
     }
 }
 }

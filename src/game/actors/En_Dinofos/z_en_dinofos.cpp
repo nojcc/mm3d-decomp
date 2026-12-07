@@ -3,7 +3,8 @@
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Dinofos/z_en_dinofos.c.
  * Function bodies unchanged but for `this`, which is `self` in C++ as in zeldaret/oot3d;
  * EnDinofos_IsFacingPlayer is static here because MM3D inlines it, and subtracts the sum of
- * the head and body yaw where mm subtracts each in turn (both inlined copies in the game do). */
+ * the head and body yaw where mm subtracts each in turn (both inlined copies in the game do).
+ * EnDinofos_SetupStartBreatheFire is static (MM3D inlines it); its Animation_MorphToPlayOnce is FUN_00515538. */
 #include "game/actors/En_Dinofos/z_en_dinofos.h"
 
 extern "C" {
@@ -76,4 +77,27 @@ void EnDinofos_JumpSlash(EnDinofos* self, PlayState* play) {
         EnDinofos_SetupLand(self);
     }
 }
+
+#ifdef NON_MATCHING
+// 3 words off: in the inlined EnDinofos_IsFacingPlayer the game loads the actor field into r1 and the\nconstant into
+// r2; ours swaps them.
+static void EnDinofos_SetupStartBreatheFire(EnDinofos* self) {
+    FUN_00515538(&self->skelAnime, EN_DINOFOS_ANIM_FIRE_START, -5.0f);
+    self->bodyAndFireCollider.base.acFlags |= AC_ON;
+    self->actor.speed = 0.0f;
+    self->actor.world.rot.y = self->actor.shape.rot.y;
+    self->actionFunc = EnDinofos_StartBreatheFire;
+}
+
+void EnDinofos_Land(EnDinofos* self, PlayState* play) {
+    if (SkelAnime_Update(&self->skelAnime)) {
+        if ((self->isJumpingBackward == true) && (self->actor.xzDistToPlayer < 280.0f) &&
+            EnDinofos_IsFacingPlayer(self) && (Rand_ZeroOne() < 0.6f)) {
+            EnDinofos_SetupStartBreatheFire(self);
+        } else {
+            EnDinofos_ChooseAction(self, play);
+        }
+    }
+}
+#endif
 }

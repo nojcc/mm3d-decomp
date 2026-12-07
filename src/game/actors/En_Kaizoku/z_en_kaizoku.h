@@ -12,11 +12,16 @@ extern "C" {
 
 #define KAIZOKU_BODYPART_MAX 15
 
+struct EnKaizoku;
+
+typedef void (*EnKaizokuActionFunc)(struct EnKaizoku*, PlayState*);
+
 typedef struct EnKaizoku {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ char unk_1F8[0x8];
     /* 0x200 */ SkelAnime skelAnime;
-    /* 0x288 */ char unk_288[0xB50];
+    /* 0x288 */ char unk_288[0xB4C];
+    /* 0xDD4 */ EnKaizokuActionFunc actionFunc;
     /* 0xDD8 */ s16 action; // KAIZOKU_ACTION_*
     /* 0xDDA */ s16 combatTimer;
     /* 0xDDC */ s16 lookTimer;
@@ -66,8 +71,10 @@ s32 EnKaizoku_ReactToPlayer(EnKaizoku* self, PlayState* play, s16 arg2); // 0x3B
 #define KAIZOKU_ACTION_JUMP 6
 #define KAIZOKU_ACTION_ROLL_BACK 7
 #define KAIZOKU_ACTION_SLASH 9
+#define KAIZOKU_ACTION_SPIN_ATTACK 11
 #define KAIZOKU_ACTION_SCENE_FADE 16
 
+#define KAIZOKU_ANIM_SPIN_ATTACK 10
 #define KAIZOKU_ANIM_LOWER_WEAPONS 14
 #define KAIZOKU_ANIM_15 15 // MM3D's; mm has no animation between the lowered weapons and the sword swing here
 #define KAIZOKU_ANIM_DEMONSTRATIVE_SWORD_SWING 19
@@ -76,7 +83,8 @@ s32 EnKaizoku_ReactToPlayer(EnKaizoku* self, PlayState* play, s16 arg2); // 0x3B
 
 #define SUB_CAM_ID_DONE 0
 
-#define NA_SE_EN_LAST2_SHOUT 0x1000621 // SFX_FLAG folded in
+#define NA_SE_EN_LAST2_SHOUT 0x1000621   // SFX_FLAG folded in
+#define NA_SE_EN_PIRATE_BREATH 0x100061F // SFX_FLAG folded in
 
 extern u16 sKaizokuTextIds[]; // 0x0067B2D4
 

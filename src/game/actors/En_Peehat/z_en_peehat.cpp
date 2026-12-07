@@ -3,7 +3,8 @@
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Peehat/z_en_peehat.c.
  * Function body as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's: func_808982E0 is\n *
  * static (MM3D inlines it), unk_2B4 steps by unk_2B2 times 2/3 rounded (STEP_30FPS), the timers are 60 and 15 (mm's
- * 40\n * and 10), the turn on an OC hit is 0x1555 (0x2000 times 2/3) while the turn on an AT hit stays 0x2000, and\n *
+ * 40
+ * and 10), the turn on an OC hit is 0x1555 (0x2000 times 2/3) while the turn on an AT hit stays 0x2000, and\n *
  * func_800B3030 takes an extra argument (11). */
 #include "game/actors/En_Peehat/z_en_peehat.h"
 

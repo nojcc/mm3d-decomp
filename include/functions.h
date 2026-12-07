@@ -360,8 +360,9 @@ static inline f32 Math_SinS(s16 angle) {
 }
 Camera* Play_GetCamera(struct PlayState* play, s16 camId); // 0x21312C
 void func_800B3030(struct PlayState* play, Vec3f* pos, Vec3f* velocity, Vec3f* accel, s16 scale, s16 scaleStep,
-                   s32 colorIndex, s32 arg7);   // 0x4E1994: mm's, with one more argument
-void Scene_SetExitFade(struct PlayState* play); // 0x22A5E8
+                   s32 colorIndex, s32 arg7);        // 0x4E1994: mm's, with one more argument
+f32 Math3D_Dist2DSq(f32 x0, f32 y0, f32 x1, f32 y1); // 0x435BFC
+void Scene_SetExitFade(struct PlayState* play);      // 0x22A5E8
 s32 Play_SetCameraAtEyeUp(struct PlayState* play, s16 camId, Vec3f* at, Vec3f* eye, Vec3f* up); // 0x4A758C
 s32 Player_UpdateOverrideInput(struct PlayState* play, struct PlayerOverrideInputEntry* entry,
                                f32 distXZRange);                               // 0x449F4C
@@ -394,6 +395,7 @@ u16 BgCheck_GetBgCamSettingImpl(CollisionContext* colCtx, u32 bgCamIndex, s32 bg
 u16 Play_GetActorCsCamSetting(struct PlayState* play, s32 csCamDataIndex);                      // 0x17792C
 s32 Camera_ResetActionFuncState(Camera* camera, s32 mode);                                      // 0x1DBB74
 s16 Camera_ChangeSettingFlags(Camera* camera, s16 setting, s16 flags);                          // 0x1DBA18
+s32 Camera_ChangeActorCsCamIndex(Camera* camera, s32 bgCamIndex);                               // 0x181CFC
 s32 Camera_ChangeSetting(Camera* camera, s16 setting);                                          // 0x22A364
 void Magic_Reset(struct PlayState* play);                                                       // 0x1EAAC8
 s32 Actor_TextboxIsClosing(struct Actor* actor, struct PlayState* play);                        // 0x41A454

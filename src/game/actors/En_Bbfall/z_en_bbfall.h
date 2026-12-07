@@ -15,17 +15,23 @@ typedef void (*EnBbfallActionFunc)(struct EnBbfall*, PlayState*);
 
 typedef struct EnBbfall {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x364];
+    /* 0x1F8 */ SkelAnime skelAnime;
+    /* 0x280 */ char unk_280[0x2DC];
     /* 0x55C */ EnBbfallActionFunc actionFunc;
-    /* 0x560 */ char unk_560[0x4];
+    /* 0x560 */ u8 flameOpacity;
+    /* 0x561 */ u8 isBgCheckCollisionEnabled;
+    /* 0x562 */ char unk_562[0x2];
     /* 0x564 */ s16 timer;
     /* 0x566 */ char unk_566[0x13E];
     /* 0x6A4 */ ColliderJntSph collider;
 } EnBbfall;
 
 #define NA_SE_EN_BUBLEFALL_APPEAR 0x1000685
+#define NA_SE_EN_BUBLE_MOUTH 0x1000531    // SFX_FLAG folded in
+#define NA_SE_EN_BUBLEFALL_FIRE 0x1000537 // SFX_FLAG folded in, as mm's call subtracts it
 
 void EnBbfall_Emerge(EnBbfall* self, PlayState* play); // 0x270134
+void EnBbfall_Fly(EnBbfall* self, PlayState* play);    // 0x55F5EC
 
 #ifdef __cplusplus
 }

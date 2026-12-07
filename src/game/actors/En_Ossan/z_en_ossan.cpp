@@ -1,7 +1,10 @@
 /* armcc 5.04 b82 matched TU. */
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Ossan/z_en_ossan.c.
- * Function bodies unchanged but for `this`, which is `self` in C++ as in zeldaret/oot3d. */
+ * Function bodies unchanged but for `this`, which is `self` in C++ as in zeldaret/oot3d, and these MM3D differences:
+ * CutsceneManager_IsNext and CutsceneManager_Queue take a second argument (0 and 1), and FUN_002eb468 and
+ * FUN_0032eb84 (mm's EnOssan_LookToLeftShelf and EnOssan_LookToRightShelf; three game functions share their code, so
+ * the names wait for evidence) do not clear stickAccumX. */
 #include "game/actors/En_Ossan/z_en_ossan.h"
 
 extern "C" {
@@ -99,6 +102,56 @@ void EnOssan_ItemPurchased(EnOssan* self, PlayState* play) {
         Message_ContinueTextbox(play, 0x642);
     } else {
         Actor_OfferTalkExchangeEquiCylinder(&self->actor, play, 400.0f, PLAYER_IA_MINUS1);
+    }
+}
+
+void FUN_002eb468(EnOssan* self, PlayState* play) {
+    if (self->cutsceneState == ENOSSAN_CUTSCENESTATE_PLAYING) {
+        CutsceneManager_Stop(self->csId);
+        self->cutsceneState = ENOSSAN_CUTSCENESTATE_STOPPED;
+    }
+    if (self->cutsceneState == ENOSSAN_CUTSCENESTATE_STOPPED) {
+        if (CutsceneManager_GetCurrentCsId() == CS_ID_GLOBAL_TALK) {
+            CutsceneManager_Stop(CS_ID_GLOBAL_TALK);
+        }
+        self->csId = self->lookToLeftShelfCsId;
+        CutsceneManager_Queue(self->csId, 1);
+        self->cutsceneState = ENOSSAN_CUTSCENESTATE_WAITING;
+    } else if (self->cutsceneState == ENOSSAN_CUTSCENESTATE_WAITING) {
+        if (CutsceneManager_IsNext(self->csId, 0)) {
+            CutsceneManager_StartWithPlayerCsAndSetFlag(self->csId, &self->actor);
+            self->cutsceneState = ENOSSAN_CUTSCENESTATE_PLAYING;
+            EnOssan_UpdateCursorPos(play, self);
+            EnOssan_SetupAction(self, EnOssan_BrowseLeftShelf);
+            Message_ContinueTextbox(play, self->items[self->cursorIndex]->actor.textId);
+        } else {
+            CutsceneManager_Queue(self->csId, 1);
+        }
+    }
+}
+
+void FUN_0032eb84(EnOssan* self, PlayState* play) {
+    if (self->cutsceneState == ENOSSAN_CUTSCENESTATE_PLAYING) {
+        CutsceneManager_Stop(self->csId);
+        self->cutsceneState = ENOSSAN_CUTSCENESTATE_STOPPED;
+    }
+    if (self->cutsceneState == ENOSSAN_CUTSCENESTATE_STOPPED) {
+        if (CutsceneManager_GetCurrentCsId() == CS_ID_GLOBAL_TALK) {
+            CutsceneManager_Stop(CS_ID_GLOBAL_TALK);
+        }
+        self->csId = self->lookToRightShelfCsId;
+        CutsceneManager_Queue(self->csId, 1);
+        self->cutsceneState = ENOSSAN_CUTSCENESTATE_WAITING;
+    } else if (self->cutsceneState == ENOSSAN_CUTSCENESTATE_WAITING) {
+        if (CutsceneManager_IsNext(self->csId, 0)) {
+            CutsceneManager_StartWithPlayerCsAndSetFlag(self->csId, &self->actor);
+            self->cutsceneState = ENOSSAN_CUTSCENESTATE_PLAYING;
+            EnOssan_UpdateCursorPos(play, self);
+            EnOssan_SetupAction(self, EnOssan_BrowseRightShelf);
+            Message_ContinueTextbox(play, self->items[self->cursorIndex]->actor.textId);
+        } else {
+            CutsceneManager_Queue(self->csId, 1);
+        }
     }
 }
 }
