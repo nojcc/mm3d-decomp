@@ -138,7 +138,9 @@ typedef struct PlayState {
     /* 0xC860 */ TransitionContext transitionCtx;
     /* 0xCA98 */ char unk_CA98[0x14];
     /* 0xCAAC */ TransitionFade transitionFadeFlash; // drawn by TransitionFade_Draw after the transition
-    /* 0xCAB8 */ char unk_CAB8[0x34C];
+    /* 0xCAB8 */ char unk_CAB8[0x2B8];
+    /* 0xCD70 */ s32 unk_CD70; // where MM3D keeps BgSinkaiKabe's file-level sCurrentPythonIndex, the next Deep Python's
+    /* 0xCD74 */ char unk_CD74[0x90];
     /* 0xCE04 */ s32 unk_CE04; // where MM3D keeps EnEncount3's file-level D_809AD810, a Garo is out
     /* 0xCE08 */ char unk_CE08[0x1C];
     /* 0xCE24 */ s32 unk_CE24; // where MM3D keeps ObjNozoki's file-level D_80BA36B0, the wall has closed once
