@@ -3,7 +3,10 @@
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/code/sys_math3d.c.
  * Function bodies unchanged; IS_ZERO's threshold is MM3D's (include/macros.h). Math3D_PointOnDirectedLine
  * and Math3D_Plane are static here: MM3D inlines them into their callers and has no copy of its own.
- * Math3D_TriChkPointParaXIntersect: mm passes detMax 300.0f to Math3D_TriChkPointParaXImpl; MM3D passes 10.0f.
+ * Math3D_TriChkPointParaXIntersect, Math3D_TriChkPointParaYIntersectDist, Math3D_TriChkPointParaZIntersect and
+ * the three Math3D_TriChkLineSegPara*Intersect: mm passes detMax 300.0f to the Para*Impl check; MM3D passes 10.0f.
+ * Math3D_TriChkLineSegParaXIntersect and Math3D_TriChkLineSegParaZIntersect keep their plane position on the stack,
+ * not in mm's function static.
  * Math3D_UDistPlaneToPos keeps the distance in a variable before fabsf (with the call as fabsf's argument the
  * result lands in s1, not s0). */
 #include "global.h"
@@ -255,6 +258,137 @@ s32 Math3D_TriChkPointParaXIntersect(Vec3f* v0, Vec3f* v1, Vec3f* v2, f32 nx, f3
         return true;
     }
 
+    return false;
+}
+
+s32 Math3D_TriChkLineSegParaYIntersect(Vec3f* v0, Vec3f* v1, Vec3f* v2, f32 nx, f32 ny, f32 nz, f32 originDist, f32 z,
+                                       f32 x, f32* yIntersect, f32 y0, f32 y1) {
+    f32 pointADist;
+    f32 pointBDist;
+    Vec3f planePos;
+
+    if (IS_ZERO(ny)) {
+        return false;
+    }
+
+    planePos.x = x;
+    planePos.y = y0;
+    planePos.z = z;
+
+    pointADist = Math3D_PlaneF(nx, ny, nz, originDist, &planePos);
+    planePos.y = y1;
+    pointBDist = Math3D_PlaneF(nx, ny, nz, originDist, &planePos);
+
+    if (((pointADist > 0.0f) && (pointBDist > 0.0f)) || ((pointADist < 0.0f) && (pointBDist < 0.0f))) {
+        return false;
+    }
+
+    if (Math3D_TriChkPointParaYImpl(v0, v1, v2, z, x, 10.0f, 1.0f, ny)) {
+        *yIntersect = (((-nx * x) - (nz * z)) - originDist) / ny;
+        return true;
+    }
+
+    return false;
+}
+
+s32 Math3D_TriChkLineSegParaXIntersect(Vec3f* v0, Vec3f* v1, Vec3f* v2, f32 nx, f32 ny, f32 nz, f32 originDist, f32 y,
+                                       f32 z, f32* xIntersect, f32 x0, f32 x1) {
+    Vec3f planePos;
+    f32 pointADist;
+    f32 pointBDist;
+
+    if (IS_ZERO(nx)) {
+        return false;
+    }
+
+    planePos.x = x0;
+    planePos.y = y;
+    planePos.z = z;
+    pointADist = Math3D_PlaneF(nx, ny, nz, originDist, &planePos);
+
+    planePos.x = x1;
+    pointBDist = Math3D_PlaneF(nx, ny, nz, originDist, &planePos);
+
+    if (((pointADist > 0.0f) && (pointBDist > 0.0f)) || ((pointADist < 0.0f) && (pointBDist < 0.0f))) {
+        return false;
+    }
+
+    if (Math3D_TriChkPointParaXImpl(v0, v1, v2, y, z, 10.0f, 1.0f, nx)) {
+        *xIntersect = (((-ny * y) - (nz * z)) - originDist) / nx;
+        return true;
+    }
+    return false;
+}
+
+s32 Math3D_TriChkPointParaYIntersectDist(Vec3f* v0, Vec3f* v1, Vec3f* v2, f32 nx, f32 ny, f32 nz, f32 originDist, f32 z,
+                                         f32 x, f32* yIntersect, f32 chkDist) {
+    if (IS_ZERO(ny)) {
+        return false;
+    }
+
+    if (Math3D_TriChkPointParaYImpl(v0, v1, v2, z, x, 10.0f, chkDist, ny)) {
+        *yIntersect = (((-nx * x) - (nz * z)) - originDist) / ny;
+        return true;
+    }
+
+    return false;
+}
+
+s32 Math3D_TriChkPointParaYIntersectInsideTri(Vec3f* v0, Vec3f* v1, Vec3f* v2, f32 nx, f32 ny, f32 nz, f32 originDist,
+                                              f32 z, f32 x, f32* yIntersect, f32 chkDist) {
+    if (IS_ZERO(ny)) {
+        return false;
+    }
+
+    if (Math3D_TriChkPointParaYImpl(v0, v1, v2, z, x, 0.0f, chkDist, ny)) {
+        *yIntersect = (((-nx * x) - (nz * z)) - originDist) / ny;
+        return true;
+    }
+
+    return false;
+}
+
+s32 Math3D_TriChkPointParaZIntersect(Vec3f* v0, Vec3f* v1, Vec3f* v2, f32 nx, f32 ny, f32 nz, f32 originDist, f32 x,
+                                     f32 y, f32* zIntersect) {
+    if (IS_ZERO(nz)) {
+        return false;
+    }
+
+    if (Math3D_TriChkPointParaZImpl(v0, v1, v2, x, y, 10.0f, 1.0f, nz)) {
+        *zIntersect = (((-nx * x) - (ny * y)) - originDist) / nz;
+        return true;
+    }
+
+    return false;
+}
+
+s32 Math3D_TriChkLineSegParaZIntersect(Vec3f* v0, Vec3f* v1, Vec3f* v2, f32 nx, f32 ny, f32 nz, f32 originDist, f32 x,
+                                       f32 y, f32* zIntersect, f32 z0, f32 z1) {
+    Vec3f planePos;
+    f32 pointADist;
+    f32 pointBDist;
+
+    if (IS_ZERO(nz)) {
+        return false;
+    }
+
+    planePos.x = x;
+    planePos.y = y;
+    planePos.z = z0;
+    pointADist = Math3D_PlaneF(nx, ny, nz, originDist, &planePos);
+
+    planePos.z = z1;
+    pointBDist = Math3D_PlaneF(nx, ny, nz, originDist, &planePos);
+
+    if (((pointADist > 0.0f) && (pointBDist > 0.0f)) || ((pointADist < 0.0f) && (pointBDist < 0.0f))) {
+        // points on the line segment are on the same side of the plane
+        return false;
+    }
+
+    if (Math3D_TriChkPointParaZImpl(v0, v1, v2, x, y, 10.0f, 1.0f, nz)) {
+        *zIntersect = (((-nx * x) - (ny * y)) - originDist) / nz;
+        return true;
+    }
     return false;
 }
 

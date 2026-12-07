@@ -24,7 +24,8 @@ typedef struct EnKarebaba {
     /* 0x3D4 */ u8 drawDmgEffType;
     /* 0x3D6 */ s16 timer;
     /* 0x3D8 */ f32 drawDmgEffAlpha;
-    /* 0x3DC */ char unk_3DC[0x8];
+    /* 0x3DC */ f32 drawDmgEffScale;
+    /* 0x3E0 */ f32 drawDmgEffFrozenSteamScale;
     /* 0x3E4 */ Vec3f bodyPartsPos[KAREBABA_BODYPART_MAX];
     /* 0x414 */ char unk_414[0x4];
     /* 0x418 */ ColliderCylinder attackCollider;
@@ -37,9 +38,23 @@ void EnKarebaba_Dead(EnKarebaba* self, PlayState* play);         // 0x3BCF28
 void EnKarebaba_DeadItemDrop(EnKarebaba* self, PlayState* play); // 0x335ED0
 void EnKarebaba_Regrow(EnKarebaba* self, PlayState* play);       // 0x2A8170
 void EnKarebaba_SetupIdle(EnKarebaba* self);                     // 0x30C2A0
+void EnKarebaba_Dying(EnKarebaba* self, PlayState* play);        // 0x55566C
+void EnKarebaba_ShrinkDie(EnKarebaba* self, PlayState* play);    // 0x33B58C
+void EnKarebaba_Retract(EnKarebaba* self, PlayState* play);      // 0x27EB44
+void EnKarebaba_Spin(EnKarebaba* self, PlayState* play);         // 0x27EFC0
+void EnKarebaba_Upright(EnKarebaba* self, PlayState* play);      // 0x2A9EBC
 
 #define ENKAREBABA_1 1
 #define KAREBABA_MINI 2
+
+#define KAREBABA_DMGEFF_FIRE 2
+#define KAREBABA_DMGEFF_ICE 3
+#define KAREBABA_DMGEFF_LIGHT 4
+#define KAREBABA_DMGEFF_ELECTRIC 5
+
+// En_Clear_Tag's params (mm's z_en_clear_tag.h).
+#define CLEAR_TAG_PARAMS(type) (type)
+#define CLEAR_TAG_SMALL_LIGHT_RAYS 3
 
 #ifdef __cplusplus
 }

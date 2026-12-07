@@ -56,6 +56,104 @@ void EnKarebaba_Regrow(EnKarebaba* self, PlayState* play) {
     }
 }
 #ifdef NON_MATCHING
+// 1 word off: MM3D reads gDekuBabaFastChompAnim's handle as the second word of the file's handle block, from the
+// block's start (0x67BCBC, the skeleton handle EnKarebaba_Init reads), so the handles are this file's statics. Here the
+// handle is extern until EnKarebaba_Init and its data are in this file.
+static void EnKarebaba_SetDamageEffects(EnKarebaba* self, PlayState* play) {
+    if (self->actor.colChkInfo.damageEffect == KAREBABA_DMGEFF_FIRE) {
+        self->drawDmgEffScale = 0.75f;
+        self->drawDmgEffAlpha = 3.0f;
+        self->drawDmgEffType = ACTOR_DRAW_DMGEFF_FIRE;
+    } else if (self->actor.colChkInfo.damageEffect == KAREBABA_DMGEFF_LIGHT) {
+        self->drawDmgEffScale = 0.75f;
+        self->drawDmgEffAlpha = 3.0f;
+        self->drawDmgEffType = ACTOR_DRAW_DMGEFF_LIGHT_ORBS;
+
+        Actor_Spawn(&play->actorCtx, play, ACTOR_EN_CLEAR_TAG, self->hurtCollider.elem.acDmgInfo.hitPos.x,
+                    self->hurtCollider.elem.acDmgInfo.hitPos.y, self->hurtCollider.elem.acDmgInfo.hitPos.z, 0, 0, 0,
+                    CLEAR_TAG_PARAMS(CLEAR_TAG_SMALL_LIGHT_RAYS), 1);
+    } else if (self->actor.colChkInfo.damageEffect == KAREBABA_DMGEFF_ICE) {
+        self->drawDmgEffScale = 0.75f;
+        self->drawDmgEffAlpha = 1.0f;
+        self->drawDmgEffFrozenSteamScale = 1.125f;
+        self->drawDmgEffType = ACTOR_DRAW_DMGEFF_FROZEN_NO_SFX;
+    } else if (self->actor.colChkInfo.damageEffect == KAREBABA_DMGEFF_ELECTRIC) {
+        self->drawDmgEffScale = 0.75f;
+        self->drawDmgEffAlpha = 3.0f;
+        self->drawDmgEffType = ACTOR_DRAW_DMGEFF_ELECTRIC_SPARKS_MEDIUM;
+    }
+    Actor_SetColorFilter(&self->actor, 0x400000, 160, 0, 21);
+}
+
+static void EnKarebaba_SetupDying(EnKarebaba* self) {
+    if (self->drawDmgEffType != ACTOR_DRAW_DMGEFF_FROZEN_NO_SFX) {
+        self->timer = 0;
+        self->actor.gravity = -0.8f;
+        self->actor.velocity.y = 4.0f;
+        self->actor.world.rot.y = BINANG_ROT180(self->actor.shape.rot.y);
+        self->actor.speed = 3.0f;
+    } else {
+        self->timer = 5;
+    }
+
+    Actor_PlaySfx(&self->actor, 0x10004CA);
+    self->actor.flags |= (ACTOR_FLAG_UPDATE_CULLING_DISABLED | ACTOR_FLAG_DRAW_CULLING_DISABLED);
+    self->actionFunc = EnKarebaba_Dying;
+}
+
+static void EnKarebaba_SetupShrinkDie(EnKarebaba* self) {
+    Actor_PlaySfx(&self->actor, 0x10004CA);
+    self->actor.flags |= (ACTOR_FLAG_UPDATE_CULLING_DISABLED | ACTOR_FLAG_DRAW_CULLING_DISABLED);
+    self->actor.flags &= ~ACTOR_FLAG_ATTENTION_ENABLED;
+    if (self->drawDmgEffType == ACTOR_DRAW_DMGEFF_FROZEN_NO_SFX) {
+        self->timer = 5;
+    }
+    self->actionFunc = EnKarebaba_ShrinkDie;
+}
+
+static void EnKarebaba_SetupRetract(EnKarebaba* self) {
+    FUN_0048e844(&self->skelAnime, &gDekuBabaFastChompAnim, -3.0f,
+                 FUN_00240c08(&self->skelAnime, gDekuBabaFastChompAnim), 0.0f, ANIMMODE_ONCE, -3.0f);
+    EnKarebaba_ResetColliders(self);
+    self->actionFunc = EnKarebaba_Retract;
+}
+
+static void EnKarebaba_SetupSpin(EnKarebaba* self) {
+    self->timer = 60;
+    self->actionFunc = EnKarebaba_Spin;
+}
+
+void EnKarebaba_Upright(EnKarebaba* self, PlayState* play) {
+    Player* player = GET_PLAYER(play);
+
+    FUN_004cfab0(&self->skelAnime);
+
+    if (self->timer != 0) {
+        self->timer--;
+    }
+
+    if (FUN_004cfac0(&self->skelAnime, 0.0f, 2.0f / 3.0f) || FUN_004cfac0(&self->skelAnime, 12.0f, 2.0f / 3.0f)) {
+        Actor_PlaySfx(&self->actor, 0x10004C8);
+    }
+
+    if (self->hurtCollider.base.acFlags & AC_HIT) {
+        EnKarebaba_SetDamageEffects(self, play);
+        if (self->actor.params == ENKAREBABA_1) {
+            EnKarebaba_SetupDying(self);
+        } else {
+            EnKarebaba_SetupShrinkDie(self);
+        }
+        Enemy_StartFinishingBlow(play, &self->actor);
+    } else if (Math_Vec3f_DistXZ(&self->actor.home.pos, &player->actor.world.pos) > 240.0f) {
+        EnKarebaba_SetupRetract(self);
+    } else if ((self->timer == 0) && (self->actor.params == ENKAREBABA_1)) {
+        EnKarebaba_SetupSpin(self);
+    }
+}
+
+#endif
+
+#ifdef NON_MATCHING
 // The scratch registers for the dust loop's counts and the float zero differ.
 static void EnKarebaba_SpawnIceEffects(EnKarebaba* self, PlayState* play) {
     s32 bodyPartsCount;

@@ -80,6 +80,10 @@ s16 Math_Vec3f_Pitch(Vec3f* a, Vec3f* b);
 void Math_Vec3s_Copy(Vec3s* dest, Vec3s* src);
 void FUN_001ee1dc(Vec3f* l, Vec3f* r, Vec3f* dest);
 void Math_Vec3f_Diff(Vec3f* l, Vec3f* r, Vec3f* dest);
+s32 Math3D_TriChkPointParaYImpl(Vec3f* v0, Vec3f* v1, Vec3f* v2, f32 z, f32 x, f32 detMax, f32 chkDist,
+                                f32 ny); // 0x20A45C
+s32 Math3D_TriChkPointParaZImpl(Vec3f* v0, Vec3f* v1, Vec3f* v2, f32 x, f32 y, f32 detMax, f32 chkDist,
+                                f32 nz); // 0x21810C
 s32 Math3D_TriChkPointParaXImpl(Vec3f* v0, Vec3f* v1, Vec3f* v2, f32 y, f32 z, f32 detMax, f32 chkDist,
                                 f32 nx); // 0x217E80
 s32 Math3D_TriLineIntersect(Vec3f* v0, Vec3f* v1, Vec3f* v2, f32 nx, f32 ny, f32 nz, f32 originDist, Vec3f* linePointA,
@@ -393,6 +397,8 @@ void FUN_0022452c(MtxF* mf, Vec3f* src, Vec3f* dest);                           
 u32 DynaPolyActor_TransformCarriedActor(CollisionContext* colCtx, s32 bgId, struct Actor* carriedActor); // 0x1EBA60
 void FUN_001afc80(struct DynaPolyActor* dynaActor);                                                      // 0x1AFC80
 void CollisionHeader_GetVirtual(void* colHeader, struct CollisionHeader** dest);                         // 0x4995F0
+// The collision header at index in the actor's object, where mm passes the object's header (BgSinkaiKabe_Init).
+void* FUN_00334434(struct Actor* actor, struct PlayState* play, s32 index); // 0x334434
 s32 DynaPoly_SetBgActor(struct PlayState* play, struct DynaCollisionContext* dyna, struct Actor* actor,
                         struct CollisionHeader* colHeader); // 0x451440
 void FUN_004d66a0(struct PlayState* play, struct DynaCollisionContext* dyna,

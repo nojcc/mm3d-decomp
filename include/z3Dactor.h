@@ -250,6 +250,8 @@ struct AnimationHeader;
 #define ACTOR_DRAW_DMGEFF_FIRE 0
 #define ACTOR_DRAW_DMGEFF_FROZEN_NO_SFX 10
 #define ACTOR_DRAW_DMGEFF_FROZEN_SFX 11
+#define ACTOR_DRAW_DMGEFF_LIGHT_ORBS 20
+#define ACTOR_DRAW_DMGEFF_ELECTRIC_SPARKS_MEDIUM 31
 #define ACTOR_DRAW_DMGEFF_ELECTRIC_SPARKS_LARGE 32
 
 #define BGCHECKFLAG_GROUND (1 << 0)       // standing on the ground
@@ -283,6 +285,8 @@ struct AnimationHeader;
 #define ACTOR_EN_HONOTRAP 0x61  // mm's 0x8C
 #define ACTOR_EN_OSSAN 0xD4     // mm's 0x2A (EnBaba_FindBombShopkeeper)
 #define ACTOR_EN_AN 0x192       // mm's 0x202 (DmTag's search)
+#define ACTOR_EN_OT 0x194       // mm's 0x205 (BgSinkaiKabe_Init's seahorse)
+#define ACTOR_EN_DRAGON 0x195   // mm's 0x206 (BgSinkaiKabe_Init's Deep Python)
 #define ACTOR_EN_AH 0x1E2       // mm's 0x253
 #define ACTOR_EN_BOMBF 0x27
 #define ACTOR_EN_BOM_CHU 0x4F
