@@ -26,13 +26,22 @@ typedef struct EnOssan {
     /* 0x4E0 */ EnGirlA* items[8];
     /* 0x500 */ char unk_500[0x2E];
     /* 0x52E */ u8 cursorIndex;
-    /* 0x52F */ char unk_52F[0x6BF];
+    /* 0x52F */ char unk_52F[0x81];
+    /* 0x5B0 */ s16 lookToShopkeeperCsId;
+    /* 0x5B2 */ char unk_5B2[0x6];
+    /* 0x5B8 */ s16 csId;
+    /* 0x5BA */ s16 cutsceneState;
+    /* 0x5BC */ char unk_5BC[0x632];
     /* 0xBEE */ s16 blinkTimer;
     /* 0xBF0 */ EnOssanBlinkFunc blinkFunc;
 } EnOssan;
 
-void EnOssan_Blink(EnOssan* self);                     // 0x29A8C0
-void EnOssan_InitShop(EnOssan* self, PlayState* play); // 0x246720
+void EnOssan_Blink(EnOssan* self);                             // 0x29A8C0
+void EnOssan_InitShop(EnOssan* self, PlayState* play);         // 0x246720
+void EnOssan_ContinueShopping(EnOssan* self, PlayState* play); // 0x468540
+
+#define ENOSSAN_CUTSCENESTATE_STOPPED 0
+#define ENOSSAN_CUTSCENESTATE_PLAYING 2
 
 #define ENOSSAN_CURIOSITY_SHOP_MAN 0
 #define ENOSSAN_PART_TIME_WORKER 1

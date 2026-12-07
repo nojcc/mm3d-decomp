@@ -68,4 +68,64 @@ void func_80AD3CEC(EnTrt2* self, PlayState* play) {
         self->unk_FF2 = 4;
     }
 }
+
+#ifdef NON_MATCHING
+// func_80AD417C with func_80AD349C and func_80AD3DA4, which it inlines: 10 words off, unk_FE8 and 0x84B loaded into
+// r2 and r1 the other way round. MM3D closes the window with FUN_001d17fc and still sets msgCtx.stateTimer to 4.
+static void func_80AD349C(EnTrt2* self) {
+    if (CHECK_WEEKEVENTREG(WEEKEVENTREG_FAILED_RECEIVED_RED_POTION_FOR_KOUME_WOODS) &&
+        !CHECK_WEEKEVENTREG(WEEKEVENTREG_RECEIVED_RED_POTION_FOR_KOUME)) {
+        self->unk_FE8 = 0x88F;
+    } else if (self->unk_FE8 == 0) {
+        self->unk_FE8 = 0x84B;
+    } else if (CHECK_WEEKEVENTREG(WEEKEVENTREG_TALKED_KOUME_INJURED)) {
+        self->unk_FE8 = 0x838;
+    } else if (CHECK_WEEKEVENTREG(WEEKEVENTREG_TALKED_KOUME_KIOSK_EMPTY)) {
+        self->unk_FE8 = 0x84D;
+    } else {
+        self->unk_FE8 = 0x849;
+    }
+}
+
+static void func_80AD3DA4(EnTrt2* self, PlayState* play) {
+    self->actor.velocity.y = 0.0f;
+    Message_StartTextbox(play, self->unk_FE8, &self->actor);
+
+    if (self->unk_FE8 == 0x838) {
+        self->unk_FF2 = 11;
+        return;
+    } else if (self->unk_FE8 == 0x88F) {
+        if (Inventory_HasEmptyBottle()) {
+            self->unk_FF2 = 11;
+        } else {
+            self->unk_FF2 = 10;
+        }
+    } else {
+        self->unk_FF2 = 10;
+    }
+}
+
+void func_80AD417C(EnTrt2* self, PlayState* play) {
+    if ((Message_GetState(&play->msgCtx) == TEXT_STATE_EVENT) && Message_ShouldAdvance(play)) {
+        if (self->unk_FE8 == 0x84B) {
+            func_80AD349C(self);
+            func_80AD3DA4(self, play);
+        } else {
+            FUN_001d17fc(MessageMgr_Get()->window, 1);
+            play->msgCtx.stateTimer = 4;
+            if (self->unk_FE8 == 0x84C) {
+                EnTrt2_ChangeAnim(&self->skelAnime, sEnTrt2AnimationInfo, TRT2_ANIM_HOVER);
+                self->path = FUN_00333eb4(play, ENTRT2_GET_PATH_INDEX(&self->actor), ENTRT2_PATH_INDEX_NONE);
+                self->unk_FF2 = 18;
+            } else if (self->unk_FE8 == 0x88F) {
+                self->unk_FE8 = 0x88E;
+                Message_StartTextbox(play, self->unk_FE8, &self->actor);
+            } else {
+                self->actor.textId = 0;
+                self->unk_FF2 = 15;
+            }
+        }
+    }
+}
+#endif
 }

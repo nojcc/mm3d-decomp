@@ -1,0 +1,42 @@
+// The Poe. From zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
+// src/overlays/actors/ovl_En_Poh/z_en_poh.h, as far as the functions in this directory read it.
+#ifndef MM3D_Z_EN_POH_H
+#define MM3D_Z_EN_POH_H
+
+#include "global.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+struct EnPoh;
+
+typedef void (*EnPohActionFunc)(struct EnPoh*, PlayState*);
+
+typedef struct EnPoh {
+    /* 0x000 */ Actor actor;
+    /* 0x1F8 */ SkelAnime skelAnime;
+    /* 0x280 */ char unk_280[0x1];
+    /* 0x281 */ u8 unk_281; // MM3D's own, cleared as the Poe flees
+    /* 0x282 */ char unk_282[0xA];
+    /* 0x28C */ EnPohActionFunc actionFunc;
+    /* 0x290 */ char unk_290[0x2];
+    /* 0x292 */ s16 unk_18E; // mm's name, after its offset there
+    /* 0x294 */ s16 unk_190; // mm's name, after its offset there
+    /* 0x296 */ char unk_296[0x5];
+    /* 0x29B */ u8 unk_197; // mm's name, after its offset there
+    /* 0x29C */ char unk_29C[0x518];
+    /* 0x7B4 */ ColliderCylinder colliderCylinder;
+} EnPoh;
+
+#define NA_SE_EN_STALKIDS_APPEAR 0x10004DB
+
+void func_80B2CB60(EnPoh* self);                  // 0x2C2E58
+void func_80B2DB44(EnPoh* self, PlayState* play); // 0x27B388
+void func_80B2D300(EnPoh* self, PlayState* play); // 0x55409C
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif

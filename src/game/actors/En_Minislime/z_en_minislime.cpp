@@ -8,9 +8,15 @@
 extern "C" {
 
 void EnMinislime_Disappear(EnMinislime* self, PlayState* play);
-void EnMinislime_GekkoThrow(EnMinislime* self, PlayState* play); // 0x274670
-void EnMinislime_Fall(EnMinislime* self, PlayState* play);       // 0x556CE4
-void EnMinislime_SetupGrowAndShrink(EnMinislime* self);          // 0x300BDC
+void EnMinislime_GekkoThrow(EnMinislime* self, PlayState* play);    // 0x274670
+void EnMinislime_Fall(EnMinislime* self, PlayState* play);          // 0x556CE4
+void EnMinislime_SetupGrowAndShrink(EnMinislime* self);             // 0x300BDC
+void EnMinislime_Bounce(EnMinislime* self, PlayState* play);        // 0x55AFF4
+void EnMinislime_MoveToGekko(EnMinislime* self, PlayState* play);   // 0x3BB2F4
+void EnMinislime_Idle(EnMinislime* self, PlayState* play);          // 0x5610CC
+void EnMinislime_GrowAndShrink(EnMinislime* self, PlayState* play); // 0x55D094
+
+#define NA_SE_EN_SLIME_JUMP1 0x1000541
 
 static ColliderCylinderInit sCylinderInit = {
     {
@@ -140,4 +146,60 @@ void EnMinislime_GekkoThrow(EnMinislime* self, PlayState* play) {
         EnMinislime_SetupGrowAndShrink(self);
     }
 }
+
+#ifdef NON_MATCHING
+// EnMinislime_GrowAndShrink with the three setups it inlines: 1 word short, from EnMinislime_SetupBounce's compare with
+// EnMinislime_GrowAndShrink, whose address this forms pc-relative (sub r1, pc) where the game loads it from the pool.
+// MM3D's timings: the timer divides by 9 (mm's 6), the angle steps by pi / 4.5 (mm's pi / 3), the scale amplitudes are
+// 2/3 of mm's, and the bounce, idle and range values 1.5 times.
+static void EnMinislime_SetupMoveToGekko(EnMinislime* self);
+static void EnMinislime_SetupBounce(EnMinislime* self);
+static void EnMinislime_SetupIdle(EnMinislime* self);
+
+void EnMinislime_GrowAndShrink(EnMinislime* self, PlayState* play) {
+    f32 scaleFactor;
+
+    self->growShrinkTimer--;
+    scaleFactor = (self->growShrinkTimer / 9) + 1.0f;
+    self->actor.scale.z = self->actor.scale.x =
+        (((scaleFactor * (2.0f / 45.0f)) * Math_CosF(self->growShrinkTimer * (M_PIf / 4.5f))) + 1.5f) * 0.1f;
+    self->actor.scale.y =
+        (((scaleFactor * (0.05f / 1.5f)) * Math_SinF(self->growShrinkTimer * (M_PIf / 4.5f))) + 0.75f) * 0.1f;
+    if (self->actor.params == MINISLIME_SETUP_GEKKO_THROW) {
+        EnMinislime_SetupMoveToGekko(self);
+    } else if ((self->actor.xzDistToPlayer < 150.0f) && (self->growShrinkTimer < 57)) {
+        EnMinislime_SetupBounce(self);
+    } else if (self->growShrinkTimer == 0) {
+        EnMinislime_SetupIdle(self);
+    }
+}
+
+static void EnMinislime_SetupMoveToGekko(EnMinislime* self) {
+    self->actor.speed = 0.0f;
+    self->actor.gravity = 0.0f;
+    self->actor.velocity.y = 0.0f;
+    self->collider.base.acFlags &= ~AC_ON;
+    self->collider.base.ocFlags1 &= ~OC1_ON;
+    if (CHECK_FLAG_ALL(self->actor.flags, ACTOR_FLAG_HOOKSHOT_ATTACHED)) {
+        self->actor.flags &= ~ACTOR_FLAG_HOOKSHOT_ATTACHED;
+    }
+
+    self->actionFunc = EnMinislime_MoveToGekko;
+}
+
+static void EnMinislime_SetupBounce(EnMinislime* self) {
+    self->actor.speed = 0.0f;
+    self->bounceTimer = (self->actionFunc == EnMinislime_GrowAndShrink) ? 1 : 6;
+    Actor_PlaySfx(&self->actor, NA_SE_EN_SLIME_JUMP1);
+    self->actionFunc = EnMinislime_Bounce;
+}
+
+static void EnMinislime_SetupIdle(EnMinislime* self) {
+    self->idleTimer = 30;
+    self->collider.base.atFlags |= AT_ON;
+    self->collider.base.acFlags |= AC_ON;
+    self->actor.params = MINISLIME_IDLE;
+    self->actionFunc = EnMinislime_Idle;
+}
+#endif
 }

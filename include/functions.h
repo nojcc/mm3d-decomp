@@ -145,6 +145,7 @@ struct CutsceneEntry* CutsceneManager_GetCutsceneEntry(s16 csId);               
 s32 Cutscene_IsCueInChannel(struct PlayState* play, u16 cueType);                             // 0x296ADC
 s32 Cutscene_GetCueChannel(struct PlayState* play, u16 cueType);                              // 0x2B4EA8
 void Actor_PlaySfx(struct Actor* actor, u32 sfxId); // 0x226000: MM3D's sound ids are wider than the N64 game's u16
+void Audio_PlaySfx_AtPos(Vec3f* pos, u32 sfxId);    // 0x226008
 void Actor_PlaySfx_Flagged(struct Actor* actor, u32 sfxId); // 0x3C3268
 void func_80169FDC(struct PlayState* play);                 // 0x227CB4, the void-out respawn
 // Where mm calls Animation_Change with an animation that MM3D holds by handle: it reads the animation through the
@@ -236,6 +237,7 @@ void Interface_StartTimer(s16 timerId, s16 seconds);                            
 void Actor_ChangeCategory(struct PlayState* play, struct ActorContext* actorCtx, struct Actor* actor,
                           u8 actorCategory);                                             // 0x211524
 void Actor_MoveWithGravity(struct Actor* actor);                                         // 0x212988
+void Actor_MoveWithoutGravity(struct Actor* actor);                                      // 0x494F34
 void AudioOcarina_SetInstrument(u8 ocarinaInstrumentId);                                 // 0x1DF230
 void AudioOcarina_SetPlaybackSong(s8 songIndexPlusOne, u8 playbackState);                // 0x1CEF54
 f32 Math_SmoothStepToF(f32* pValue, f32 target, f32 fraction, f32 step, f32 minStep);    // 0x222FD8
@@ -253,7 +255,9 @@ s32 FUN_004cfac0(SkelAnime* skelAnime, f32 frame, f32 arg2); // 0x4CFAC0
 // The same function from its first instruction, a NOP the function table keeps as a piece of its own.
 s32 FUN_0022dc60(SkelAnime* skelAnime, f32 frame, f32 arg2); // 0x22DC60
 // The skeleton's current frame, wrapped forward by 0x58 when negative (MM3D only); where mm reads skelAnime.curFrame.
-f32 FUN_004ab850(SkelAnime* skelAnime);     // 0x4AB850
+f32 FUN_004ab850(SkelAnime* skelAnime); // 0x4AB850
+// Sets the skeleton's play speed; MM3D calls it where mm stores skelAnime.playSpeed (func_80B2D140).
+void FUN_004f7144(SkelAnime* skelAnime, f32 playSpeed); // 0x4F7144
 u8 func_001F3D5C(u8 item);                  // 0x1F3B4C: mm's INV_CONTENT(item), the item in item's inventory slot
 s32 Player_GetMask(struct PlayState* play); // 0x24B230
 s32 Actor_ChangeFocus(struct Actor* actor1, struct PlayState* play, struct Actor* actor2); // 0x389B20

@@ -853,3 +853,25 @@ run,address,name,outcome,words_off,reason
 7,0056d2ec,EnBbfall_WaitForPlayer,match,,
 7,0046c708,func_80BE64C0,match,,
 7,00317f6c,func_80C081C8,match,,
+7,00381b94,BgKin2Picture_Wait,skipped,,"MM3D adds a call to 0x512ADC on the hit triangle (element 0 or 1 by its AC hit flags) and passes (40, 40) to FUN_001f7488 where mm has Rand_S16Offset(40, 80); no unit yet"
+7,0030ace0,EnGrasshopper_Bank,near_miss,6,0xBB8 and &targetBankRot in r9 and r8 the other way round
+7,0038340c,EnAni_FallToGround,near_miss,7,flags cleared through r1 rather than r0; &skelAnime formed in another slot
+7,0038ecc0,func_8092DF9C,skipped,,wrong pairing: the game function is ElfMsg_Init with func_8092DF9C inlined (it ends in Actor_ProcessInitChain and the init stores)
+7,0025317c,func_80B2D140,near_miss,9,"the play speed is read as a float through &skelAnime (add, vldr, vmov); this loads its bits with one ldr"
+7,004384d8,ObjHsStump_Init,skipped,,needs the init chain placed and MM3D's mesh load (func_003B9C2C) identified
+7,002ed5cc,EnTrt_IdleSleeping,skipped,,"MM3D reworks the sleep timers: it picks between a half-awake and a sleeping animation by animIndex, sets the timer from a scaled random float sum and plays the snore only while asleep; the mm body covers the first half only"
+7,0029c8c0,EnBaba_HandleConversation,skipped,,"MM3D adds Bombers' Notebook events (61 and 74, three-argument queue) in the blast mask paths and an inventory check through func_001F3D5C; deferred for time"
+7,0046b040,EnDinofos_ChooseAction,skipped,,"inlines eight setup functions (slash, circle, jump, walk, turn, idle) with MM3D's animation and speed changes; deferred for time"
+7,00246ee0,func_80AD417C,near_miss,10,unk_FE8 and 0x84B in r2 and r1 the other way round
+7,002ba520,func_80BCB078,near_miss,3,the last compare takes its operands the other way round
+7,0055d094,EnMinislime_GrowAndShrink,near_miss,7,own address formed pc-relative where the game loads it from the pool (1 word short)
+7,004e74a0,func_80B81010,skipped,,needs BgIkanaRotaryroomStruct2 (not yet laid out at MM3D's offsets) and mm's fake temp_s2 chain; deferred for time
+7,002b1718,func_80BACA14,skipped,,inlines func_80BAB434 and func_80BABA90 (head and path updates) with MM3D's animation call 0x2F4A40; deferred for time
+7,0054615c,EnDg_BarkAtGoron,match,0,"timer 75 (mm 50, 1.5x)"
+7,00568360,func_80BE6BC0,match,0,
+7,0054f688,EnGrasshopper_Dead,match,0,ice timer 3 (mm 2); end frame via Animation_OnFrame
+7,00277f04,func_80B2D07C,near_miss,17,0 kept in r6 across branches; flee timer 300 (mm 200)
+7,00318230,ObjTokeidai_Clock_Init,skipped,,"inlines the clock-hour and sun/moon panel macros over MM3D's own time field; no unit yet, deferred for time"
+7,003f0c50,func_80B40160,match,0,
+7,004464a8,func_808A0F88,match,0,
+7,0032efd8,EnOssan_ItemPurchased,match,0,
