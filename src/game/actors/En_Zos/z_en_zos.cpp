@@ -72,4 +72,28 @@ void func_80BBC070(EnZos* self, PlayState* play) {
             break;
     }
 }
+
+#ifdef NON_MATCHING
+// 2 words off: MM3D saves thisx to r4 before play to r5; here the two moves come the other way round.
+void EnZos_Update(Actor* thisx, PlayState* play) {
+    s32 pad;
+    EnZos* self = (EnZos*)thisx;
+
+    Actor_MoveWithGravity(&self->actor);
+    Collider_UpdateCylinder(&self->actor, &self->collider);
+    FUN_002130a4(play, &play->colChkCtx, &self->collider.base);
+    Actor_UpdateBgCheckInfo(play, &self->actor, 10.0f, 10.0f, 30.0f, UPDBGCHECKINFO_FLAG_4);
+
+    self->actionFunc(self, play);
+
+    if (DECR(self->blinkTimer) == 0) {
+        self->blinkTimer = Rand_S16Offset(60, 60);
+    }
+
+    self->eyeIndex = self->blinkTimer;
+    if (self->eyeIndex >= 3) {
+        self->eyeIndex = 0;
+    }
+}
+#endif
 }

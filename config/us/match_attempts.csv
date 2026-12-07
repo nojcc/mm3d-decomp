@@ -769,3 +769,8 @@ run,address,name,outcome,words_off,reason
 7,00251450,EnOkuta_Float,match,,mm body; GetFloatHeight and SetupHide inlined
 7,004be168,ObjBigicicle_Update,near_miss,2,one move scheduled differently before the first SetAC; colors as unit data reached from the section base
 7,0024d0e8,func_80AE939C,match,,mm body; model index 0 for the display list
+7,0033e6dc,EnOkuta_Hide,near_miss,17,float register order for the bubble constants; self copied to r6 for the inlined SpawnBubbles
+7,0053ea90,EnOkuta_FrozenInIceBlock,match,,"colorFilterTimer 15, mm's 10; SetupFloat inlined"
+7,003ad764,EnZos_Update,near_miss,2,prologue: the two argument moves swapped
+7,00360f20,EnJs_Update,near_miss,10,registers for the csIdList[csIdIndex] reads
+7,00424f4c,EnEncount1_Init,match,,store order: distance before time and drop id; distance before total in the path branch

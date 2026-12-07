@@ -35,7 +35,11 @@ typedef struct EnZos {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ char unk_1F8[0x4];
     /* 0x1FC */ SkelAnime skelAnime;
-    /* 0x284 */ char unk_284[0x942];
+    /* 0x284 */ char unk_284[0x8E0];
+    /* 0xB64 */ ColliderCylinder collider;
+    /* 0xBBC */ s16 eyeIndex;
+    /* 0xBBE */ s16 blinkTimer;
+    /* 0xBC0 */ char unk_BC0[0x6];
     /* 0xBC6 */ u16 unk_2B6;
     /* 0xBC8 */ s16 animIndex;
     /* 0xBCA */ char unk_BCA[0x6];

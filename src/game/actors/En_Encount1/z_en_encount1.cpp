@@ -1,7 +1,8 @@
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Encount1/z_en_encount1.c.
  * Function body as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and the active-count
- * comparisons, which MM3D writes with the maximum first. sActorIds and sActorParams
+ * comparisons, which MM3D writes with the maximum first; EnEncount1_Init sets the spawn distance earlier than mm
+ * does. sActorIds and sActorParams
  * are extern: this file does not define the rest of the actor's data. */
 #include "game/actors/En_Encount1/z_en_encount1.h"
 
@@ -95,5 +96,36 @@ void EnEncount1_SpawnActor(EnEncount1* self, PlayState* play) {
             self->timer = 1;
         }
     }
+}
+
+void EnEncount1_Init(Actor* thisx, PlayState* play) {
+    EnEncount1* self = (EnEncount1*)thisx;
+
+    if (self->actor.params <= 0) {
+        Actor_Kill(&self->actor);
+        return;
+    }
+
+    self->type = ENENCOUNT1_GET_TYPE(&self->actor);
+    self->spawnActiveMax = ENENCOUNT1_GET_SPAWN_ACTIVE_MAX(&self->actor);
+    self->spawnTotalMax = ENENCOUNT1_GET_SPAWN_TOTAL_MAX(&self->actor);
+    self->spawnDistanceMax = (ENENCOUNT1_GET_SPAWN_DISTANCE_MAX(&self->actor) * 40.0f) + 120.0f;
+    self->spawnTimeMin = ENENCOUNT1_GET_SPAWN_TIME_MIN(&self->actor);
+    self->spawnDropTable = ENENCOUNT1_GET_SPAWN_DROP_ID(&self->actor);
+
+    if (self->spawnTotalMax >= ENENCOUNT1_SPAWNS_TOTAL_MAX_INFINITE) {
+        self->spawnTotalMax = -1;
+    }
+    if (ENENCOUNT1_GET_SPAWN_DISTANCE_MAX(&self->actor) < 0) {
+        self->spawnDistanceMax = -1.0f;
+    }
+    if (self->type == EN_ENCOUNT1_SKULLFISH_PATHING) {
+        self->pathIndex = ENENCOUNT1_GET_PATH_INDEX(&self->actor);
+        self->path = FUN_00333eb4(play, self->pathIndex, ENENCOUNT1_PATH_INDEX_NONE);
+        self->spawnDistanceMax = -1.0f;
+        self->spawnTotalMax = -1;
+    }
+    self->actor.flags &= ~ACTOR_FLAG_ATTENTION_ENABLED;
+    self->actionFunc = EnEncount1_SpawnActor;
 }
 }

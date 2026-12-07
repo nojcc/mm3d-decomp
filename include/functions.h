@@ -109,10 +109,12 @@ void* Lib_MemSet(void* buffer, s32 value, size_t size);
 s16 Math_SmoothStepToS(s16* pValue, s16 target, s16 scale, s16 step, s16 minStep); // 0x2303C0
 void Math_ApproachS(s16* pValue, s16 target, s16 scale, s16 maxStep);              // 0x237E98
 VecGeo OLib_Vec3fToVecGeo(Vec3f* vec);
-s16 CutsceneManager_GetAdditionalCsId(s16 csId);  // 0x43ECA8
-s16 CutsceneManager_GetCurrentCsId(void);         // 0x1F3B68
-s16 CutsceneManager_Stop(s16 csId);               // 0x20E804
-s16 CutsceneManager_GetCurrentSubCamId(s16 csId); // 0x1E4378
+s16 CutsceneManager_GetAdditionalCsId(s16 csId); // 0x43ECA8
+// mm's SubS_GetPathByIndex or Path_GetByIndex (the two share its code, z_path.cpp).
+struct Path* FUN_00333eb4(struct PlayState* play, s16 index, s16 indexNone); // 0x333EB4
+s16 CutsceneManager_GetCurrentCsId(void);                                    // 0x1F3B68
+s16 CutsceneManager_Stop(s16 csId);                                          // 0x20E804
+s16 CutsceneManager_GetCurrentSubCamId(s16 csId);                            // 0x1E4378
 // MM3D's Queue and IsNext take a second argument the N64 game's don't: the actors pass 1 to Queue and 0 to IsNext.
 void CutsceneManager_Queue(s16 csId, s32 arg1);                       // 0x20EBE8
 s16 CutsceneManager_IsNext(s16 csId, s32 arg1);                       // 0x21E8EC
@@ -371,6 +373,8 @@ void DynaPolyActor_SetSwitchPressed(struct DynaPolyActor* dynaActor); // 0x1F067
 // mm's Actor_Spawn, with a last argument MM3D adds (1 from Item_DropCollectible).
 s32 Play_SetCameraAtEye(struct PlayState* play, s16 camId, Vec3f* at, Vec3f* eye); // 0x4BD4C8
 s32 Play_SetCameraFov(struct PlayState* play, s16 camId, f32 fov);                 // 0x4CDAD8
+void EffectSsGSplash_Spawn(struct PlayState* play, Vec3f* pos, Color_RGBA8* primColor, Color_RGBA8* envColor, s16 type,
+                           s16 scale); // 0x1DE0EC
 void EffectSsBubble_Spawn(struct PlayState* play, Vec3f* pos, f32 yPosOffset, f32 yPosRandScale, f32 xzPosRandScale,
                           f32 scale);                                                    // 0x21FD54
 void Actor_OfferTalkNearColChkInfoCylinder(struct Actor* actor, struct PlayState* play); // 0x3C3384

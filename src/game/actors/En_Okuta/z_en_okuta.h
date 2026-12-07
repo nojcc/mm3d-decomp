@@ -49,6 +49,7 @@ void EnOkuta_Shoot(EnOkuta* self, PlayState* play);      // 0x2723A4
 void EnOkuta_Float(EnOkuta* self, PlayState* play);      // 0x251450
 void EnOkuta_Hide(EnOkuta* self, PlayState* play);       // 0x33E6DC
 void EnOkuta_SetupShoot(EnOkuta* self, PlayState* play); // 0x37991C
+void EnOkuta_SetupWaitToAppear(EnOkuta* self);           // 0x30B910
 
 #ifdef __cplusplus
 }
