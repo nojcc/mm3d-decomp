@@ -113,6 +113,21 @@ open the repository folder after `python3 compile.py --setup`.
 - Add the prototype to `include/functions.h`, and any structure fields it reads to
   its subsystem's `include/z3D<subsystem>.h` with their offsets.
 - If the C comes from zeldaret, add the credit comment ([`docs/STYLE.md`](./docs/STYLE.md)).
+- Porting from zeldaret/mm, check the timing first. The N64 game runs at 20 frames a second
+  and MM3D at 30, so a frame count in mm's C is about 1.5 times as many frames in MM3D, and a
+  per-frame step about two thirds as large. When a port differs from the game only in a
+  constant, scale mm's first:
+
+  | Function | mm | MM3D |
+  |---|---|---|
+  | `EnTrt_NodOff` | timer 20 | 30 |
+  | `EnBaguo_PostDetonation` | 26 frames and up | past 38 |
+  | `OceffSpot_GrowCylinder` | steps 0.05 a frame, waits 60 | steps 1/30, waits 90 |
+  | `EnSyatekiDekunuts_WaitToStart` | waits 20 | waits 30 |
+
+  It is about 1.5, not exactly: rounding differs (26 to 38, not 39), and a count that is not a
+  duration does not follow it (`EnTrt_NodOff`'s 3 is 6 in MM3D, and the eye index it tests
+  against is 3 where mm's is 2).
 
 ### Step 3. Match it
 
