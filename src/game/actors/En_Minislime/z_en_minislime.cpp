@@ -8,6 +8,8 @@
 extern "C" {
 
 void EnMinislime_Disappear(EnMinislime* self, PlayState* play);
+void EnMinislime_GekkoThrow(EnMinislime* self, PlayState* play); // 0x274670
+void EnMinislime_Fall(EnMinislime* self, PlayState* play);       // 0x556CE4
 
 static ColliderCylinderInit sCylinderInit = {
     {
@@ -98,5 +100,27 @@ void EnMinislime_MoveToBigslime(EnMinislime* self, PlayState* play) {
         self->actor.speed = 0.0f;
         Actor_SetScale(&self->actor, 0.0f);
     }
+}
+
+void EnMinislime_SetupFall(EnMinislime* self, PlayState* play) {
+    Player* player = GET_PLAYER(play);
+    s16 yaw;
+
+    self->collider.base.atFlags |= AT_ON;
+    self->collider.base.acFlags |= AC_ON;
+    self->collider.base.ocFlags1 |= OC1_ON;
+    self->actor.speed = 0.0f;
+    self->actor.gravity = -2.0f;
+    if (self->actionFunc != EnMinislime_GekkoThrow) {
+        self->actor.scale.x = 0.095f;
+        self->actor.scale.z = 0.095f;
+        self->actor.scale.y = 0.10700001f;
+        if (Actor_WorldDistXZToActor(&self->actor, &player->actor) < 225.0f) {
+            yaw = Actor_WorldYawTowardActor(&player->actor, &self->actor);
+            self->actor.world.pos.x = Math_SinS(yaw) * 225.0f + player->actor.world.pos.x;
+            self->actor.world.pos.z = Math_CosS(yaw) * 225.0f + player->actor.world.pos.z;
+        }
+    }
+    self->actionFunc = EnMinislime_Fall;
 }
 }

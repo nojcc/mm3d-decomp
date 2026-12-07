@@ -231,6 +231,7 @@ s32 Player_IsFacingActor(struct Actor* actor, s16 maxAngleDiff, struct PlayState
 s32 Player_SetCsActionWithHaltedActors(struct PlayState* play, struct Actor* csActor, u8 csAction);  // 0x20420C
 s32 Player_SetCsAction(struct PlayState* play, struct Actor* csActor, u8 csAction);                  // 0x46F51C
 f32 Actor_WorldDistXZToActor(struct Actor* actorA, struct Actor* actorB);                            // 0x236F4C
+s16 Actor_WorldYawTowardActor(struct Actor* actorA, struct Actor* actorB);                           // 0x231078
 f32 Actor_WorldDistXYZToActor(struct Actor* actorA, struct Actor* actorB);                           // 0x4E0BB0
 void* Actor_FindSharedMemoryEntry(struct PlayState* play, s16 id);                                   // 0x44C7E0
 void func_800B8C20(struct Actor* actorA, struct Actor* actorB, struct PlayState* play);              // 0x3C3210
@@ -283,6 +284,7 @@ VecSph OLib_Vec3fToVecSph(Vec3f* vec);                                          
 void Audio_PlaySfx(u32 sfxId);                                                   // 0x2004D4
 void Actor_Noop(struct Actor* actor, struct PlayState* play);                    // 0x2D8F54
 f32 Rand_ZeroOne(void);                                                          // 0x20A6E8
+u32 Rand_Next(void);                                                             // 0x14F414
 f32 Rand_CenteredFloat(f32 scale);                                               // 0x22CDE0
 s32 DynaPoly_IsBgIdBgActor(s32 bgId);                                            // 0x1F1068
 struct DynaPolyActor* DynaPoly_GetActor(CollisionContext* colCtx, s32 bgId);     // 0x222284
@@ -305,8 +307,10 @@ void DynaPolyActor_SetActorOnTop(struct DynaPolyActor* dynaActor);    // 0x1F066
 void DynaPolyActor_SetSwitchPressed(struct DynaPolyActor* dynaActor); // 0x1F067C
 // mm's, with one more argument at the end (MM3D passes 1 from ObjMure2's spawn).
 // mm's Actor_Spawn, with a last argument MM3D adds (1 from Item_DropCollectible).
-s32 Play_SetCameraAtEye(struct PlayState* play, s16 camId, Vec3f* at, Vec3f* eye);       // 0x4BD4C8
-s32 Play_SetCameraFov(struct PlayState* play, s16 camId, f32 fov);                       // 0x4CDAD8
+s32 Play_SetCameraAtEye(struct PlayState* play, s16 camId, Vec3f* at, Vec3f* eye); // 0x4BD4C8
+s32 Play_SetCameraFov(struct PlayState* play, s16 camId, f32 fov);                 // 0x4CDAD8
+void EffectSsBubble_Spawn(struct PlayState* play, Vec3f* pos, f32 yPosOffset, f32 yPosRandScale, f32 xzPosRandScale,
+                          f32 scale);                                                    // 0x21FD54
 void Actor_OfferTalkNearColChkInfoCylinder(struct Actor* actor, struct PlayState* play); // 0x3C3384
 void Actor_SpawnFloorDustRing(struct PlayState* play, struct Actor* actor, Vec3f* posXZ, f32 radius, s32 countMinusOne,
                               f32 randAccelWeight, s16 scale, s16 scaleStep, u8 useLighting); // 0x1F2CF4
