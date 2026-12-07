@@ -124,6 +124,11 @@ open the repository folder after `python3 compile.py --setup`.
   | `EnBaguo_PostDetonation` | 26 frames and up | past 38 |
   | `OceffSpot_GrowCylinder` | steps 0.05 a frame, waits 60 | steps 1/30, waits 90 |
   | `EnSyatekiDekunuts_WaitToStart` | waits 20 | waits 30 |
+  | `EnRd_SetupStunned` | stunned 600 | 900 |
+  | `EnFirefly_Rebound` | flies off 150 | 225 |
+  | `EnPp_StunnedOrFrozen` | ice 60 | 90 |
+  | `func_80B84F20` (BgDblueWaterfall) | 58 frames and up, alpha steps 5 | past 86, steps 3 |
+  | `EffZoraband_MikauFadeOut` | alpha steps 25 | steps 17 |
 
   It is about 1.5, not exactly: rounding differs (26 to 38, not 39), and a count that is not a
   duration does not follow it (`EnTrt_NodOff`'s 3 is 6 in MM3D, and the eye index it tests
