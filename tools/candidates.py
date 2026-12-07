@@ -30,10 +30,21 @@ pairing, each column of the CSV:
              struct-vfp, int-vfp): register-class choices armcc 5.04 b82 never makes, so the function
              cannot match (docs/compiler.md, "Pure float copies"); empty otherwise
 
+  imms       how many of the immediates of MOV, MVN, CMP, CMN and the logical operations agree, of
+             the larger side's count: the constants the instruction shape drops
+  placed     the counterpart is already placed at another MM3D address (a match under its name)
+
 A counterpart counts as found when the name agrees, or the ratio is at least FOUND_RATIO, or
-it is at least WEAK_RATIO with two more agreeing calls, constants or the file. The list is
-ranked: blocked rows last, then found first, exact before the rest, then the 256 B to 1 KB band (God Hand's best bytes per attempt), then 1 KB
-to 4 KB, then 64 to 256 B, then the rest; by ratio within a band. Nothing from the game goes in
+it is at least WEAK_RATIO with two more agreeing calls, constants or the file. Two things undo
+a find that is neither exact nor by name: fewer than half the immediates agreeing below a ratio
+of IMM_RATIO with at most one agreeing call, and a counterpart already placed elsewhere below
+PLACED_RATIO. Over every run's attempts before the checks were added, the two undid 15 of the 38
+pairings a skip later called mislabeled (another function, or another copy) and 7 of the 278
+that matched. The shape alone (immediates and offsets masked) says little about a short
+function; two agreeing calls say more than its constants, which MM3D changes (its frame counts). The list is
+ranked: blocked rows last, then found first, exact before the rest, then by expected bytes per
+attempt, the function's size times its size band's match rate (band_rates: every run's attempts in
+config/us/match_attempts.csv, each function by its last outcome), then by ratio. Nothing from the game goes in
 the CSV: addresses, sizes, names and scores only.
 
 Reads: tools_cache/mm (a zeldaret/mm checkout, git clone https://github.com/zeldaret/mm),
@@ -44,6 +55,7 @@ Usage:
   tools/docker-build.sh python3 tools/candidates.py compile [-j N]
   python3 tools/candidates.py rank
   python3 tools/candidates.py show ADDRESS        the pairing and the counterpart's source
+  python3 tools/candidates.py diff COMMIT [-v]    pairings found or not, and counterparts, against COMMIT's list
 
 Exit codes: 0 done, 1 nothing compiled, 77 no code.bin, compiler or checkout.
 """
@@ -78,6 +90,8 @@ FOUND_RATIO = 0.70
 WEAK_RATIO = 0.55
 MIN_SIZE = 32
 SHINGLE = 4
+IMM_RATIO = 0.95
+PLACED_RATIO = 0.90
 MAX_DF = 400
 
 
@@ -229,6 +243,22 @@ def is_exact(code, a, raw, masked):
     return True
 
 
+IMM_OPS = {0x0: "and", 0x8: "tst", 0x9: "teq", 0xA: "cmp", 0xB: "cmp", 0xC: "orr", 0xD: "mov", 0xE: "bic", 0xF: "mvn"}
+
+
+def immediates(words):
+    """The immediates of a function's MOV, MVN, CMP, CMN, AND, ORR, BIC, TST and TEQ: the constants
+    near_match.norm drops with the offsets. ADD and SUB are left out, their immediates being
+    offsets as often as constants. A struct layout does not change these."""
+    out = collections.Counter()
+    for w in words:
+        op = (w >> 21) & 0xF
+        if (w >> 26) & 3 == 0 and (w >> 25) & 1 and op in IMM_OPS:
+            rot, v = ((w >> 8) & 0xF) * 2, w & 0xFF
+            out[(IMM_OPS[op], ((v >> rot) | (v << (32 - rot))) & 0xFFFFFFFF)] += 1
+    return out
+
+
 def shingles(words):
     return {tuple(words[i : i + SHINGLE]) for i in range(len(words) - SHINGLE + 1)}
 
@@ -241,6 +271,36 @@ def band(size):
     if 64 <= size < 256:
         return 2, "64-256"
     return 3, ">4K" if size > 4096 else "<64"
+
+
+BAND_ORDER = ["<64", "64-256", "256-1K", "1K-4K", ">4K"]
+PRIOR_WEIGHT = 2
+
+
+def band_rates(sizes):
+    """{band label: (rate, matches, attempts)} from config/us/match_attempts.csv: each function's last
+    outcome, by the size band of its code. A band's rate is drawn toward the rate of the band below
+    it by PRIOR_WEIGHT attempts' worth, so a band little tried is neither 0 nor 1 on one result."""
+    last = {}
+    path = os.path.join(ROOT, "config", "us", "match_attempts.csv")
+    with open(path) as f:
+        for r in csv.DictReader(f):
+            last[int(r["address"], 16)] = r["outcome"]
+    n, m = collections.Counter(), collections.Counter()
+    for a, o in last.items():
+        if a in sizes:
+            label = band(sizes[a])[1]
+            n[label] += 1
+            m[label] += o == "match"
+    out, prior = {}, None
+    for label in BAND_ORDER:
+        if prior is None:
+            rate = m[label] / n[label] if n[label] else 0.5
+        else:
+            rate = (m[label] + PRIOR_WEIGHT * prior) / (n[label] + PRIOR_WEIGHT)
+        out[label] = (rate, m[label], n[label])
+        prior = rate
+    return out
 
 
 def matched_names():
@@ -283,7 +343,12 @@ def game_side(code):
                     callees.add(names[t])
         consts = {w for w in pool if w not in (0, 1, 0xFFFFFFFF) and not (BASE <= w < 0x800000)}
         funcs[a] = dict(
-            size=4 * n, words=[near_match.norm(w) for w in raw[:n]], consts=consts, callees=callees, name=names.get(a)
+            size=4 * n,
+            words=[near_match.norm(w) for w in raw[:n]],
+            imms=immediates(raw[:n]),
+            consts=consts,
+            callees=callees,
+            name=names.get(a),
         )
     files = collections.defaultdict(set)
     with open(os.path.join(ROOT, "config", "us", "source_attribution.csv")) as f:
@@ -305,6 +370,7 @@ def cmd_rank(args):
     with open(cb, "rb") as f:
         code = f.read()
     funcs, files = game_side(code)
+    placed = matched_names()
     blocked = float_copies.blocked_functions(code, [(a, g["size"]) for a, g in funcs.items()])
     index = collections.defaultdict(list)
     for a, g in funcs.items():
@@ -338,14 +404,26 @@ def cmd_rank(args):
                     consts=len(consts & g["consts"]),
                     file=any(stem(f) == stem(rel) for f in files.get(a, ())),
                 )
+                ci = immediates(raw[: size // 4])
+                ev["imms"] = (sum((ci & g["imms"]).values()), max(sum(ci.values()), sum(g["imms"].values())))
+                ev["placed"] = name in placed
                 extra = len(ev["calls"]) + min(ev["consts"], 3) + 2 * ev["file"]
                 found = ev["exact"] or ev["name"] or r >= FOUND_RATIO or (r >= WEAK_RATIO and extra >= 2)
+                if not (ev["exact"] or ev["name"]) and (
+                    (ev["imms"][1] and 2 * ev["imms"][0] < ev["imms"][1] and r < IMM_RATIO and len(ev["calls"]) < 2)
+                    or (ev["placed"] and r < PLACED_RATIO)
+                ):
+                    found = False
                 score = (found, ev["exact"], r + 0.03 * extra)
                 if a not in best or score > best[a][0]:
                     best[a] = (score, project, rel, name, size, ev)
+    import callgraph
+
+    rates = band_rates({r["address"]: r["code"] for r in callgraph.load_table()})
     rows = []
     for a, g in funcs.items():
-        b, label = band(g["size"])
+        label = band(g["size"])[1]
+        b = -rates[label][0] * g["size"]
         if a in best:
             (found, exact, sc), project, rel, name, size, ev = best[a]
             evid = ["exact" if exact else "ratio %.2f" % ev["ratio"]]
@@ -357,6 +435,10 @@ def cmd_rank(args):
                 evid.append("%d shared constants" % ev["consts"])
             if ev["file"]:
                 evid.append("location string names %s" % stem(rel))
+            if ev["imms"][1]:
+                evid.append("immediates %d of %d" % ev["imms"])
+            if ev["placed"]:
+                evid.append("counterpart placed elsewhere")
             rows.append(
                 (
                     a in blocked,
@@ -414,10 +496,21 @@ def cmd_rank(args):
                     "compiler: " + " ".join(p for p in float_copies.PATTERNS if p in blocked[a]) if blk else "",
                 ]
             )
+    top = collections.Counter(r[7] for r in rows[:50])
+    print(
+        "candidates: top 50 by band: %s; %d bytes"
+        % (
+            ", ".join("%s %d" % (label, top[label]) for label in BAND_ORDER if top[label]),
+            sum(r[6]["size"] for r in rows[:50]),
+        )
+    )
     nfound = sum(1 for r in rows if r[-1])
     nexact = sum(1 for r in rows if not r[2])
     by_band = collections.Counter(r[7] for r in rows if r[-1])
     nblk = [r for r in rows if r[0]]
+    for label in BAND_ORDER:
+        rate, m, n = rates[label]
+        print("candidates: band %-6s %3d of %3d attempted functions matched; rate %.2f" % (label, m, n, rate))
     for p in float_copies.PATTERNS + (None,):
         sel = [r for r in nblk if p is None or p in blocked[r[5]]]
         allf = [a for a in blocked if p is None or p in blocked[a]]
@@ -470,6 +563,64 @@ def cmd_show(args):
     return 1
 
 
+def cmd_diff(args):
+    """How the pairings of config/us/candidates.csv differ from its version at a commit, over the
+    addresses both list: found to not found and back, and a different counterpart."""
+    old = {
+        r["address"]: r
+        for r in csv.DictReader(
+            subprocess.run(
+                ["git", "show", "%s:config/us/candidates.csv" % args.commit],
+                cwd=ROOT,
+                capture_output=True,
+                text=True,
+                check=True,
+            ).stdout.splitlines()
+        )
+    }
+    with open(CSV_OUT) as f:
+        new = {r["address"]: r for r in csv.DictReader(f)}
+    both = [a for a in new if a in old]
+    dropped = [a for a in both if old[a]["found"] == "1" and new[a]["found"] == "0"]
+    gained = [a for a in both if old[a]["found"] == "0" and new[a]["found"] == "1"]
+    changed = [
+        a
+        for a in both
+        if new[a]["found"] == "1"
+        and old[a]["found"] == "1"
+        and (old[a]["project"], old[a]["file"], old[a]["counterpart"])
+        != (new[a]["project"], new[a]["file"], new[a]["counterpart"])
+    ]
+    for label, sel in (
+        ("found, now not found", dropped),
+        ("not found, now found", gained),
+        ("found, another counterpart", changed),
+    ):
+        print(
+            "candidates diff %s: %-28s %4d rows, %7d bytes"
+            % (args.commit, label, len(sel), sum(int(new[a]["size"]) for a in sel))
+        )
+        if args.verbose:
+            for a in sel:
+                print(
+                    "  %s %5s %-40s %s"
+                    % (a, new[a]["size"], new[a]["counterpart"] or old[a]["counterpart"], new[a]["evidence"])
+                )
+    print(
+        "candidates diff %s: found %d, now %d (%d addresses in both lists, %d only at %s, %d only now)"
+        % (
+            args.commit,
+            sum(r["found"] == "1" for r in old.values()),
+            sum(r["found"] == "1" for r in new.values()),
+            len(both),
+            len(old) - len(both),
+            args.commit,
+            len(new) - len(both),
+        )
+    )
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -478,8 +629,11 @@ def main():
     sub.add_parser("rank")
     s = sub.add_parser("show")
     s.add_argument("address")
+    d = sub.add_parser("diff")
+    d.add_argument("commit")
+    d.add_argument("-v", "--verbose", action="store_true")
     args = ap.parse_args()
-    return dict(compile=cmd_compile, rank=cmd_rank, show=cmd_show)[args.cmd](args)
+    return dict(compile=cmd_compile, rank=cmd_rank, show=cmd_show, diff=cmd_diff)[args.cmd](args)
 
 
 if __name__ == "__main__":
