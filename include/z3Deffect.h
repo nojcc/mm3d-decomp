@@ -31,7 +31,11 @@ typedef struct EffectSs {
     /* 0x5C */ s16 life; // -1: the entry is free
     /* 0x5E */ u8 priority;
     /* 0x5F */ u8 type;
-} EffectSs; // size = 0x60
+    // MM3D's: EffectSsEnIce_Init stores FUN_00231cb0's result in unk_68 and 1 in unk_6C.
+    /* 0x60 */ char unk_60[0x8];
+    /* 0x68 */ s32 unk_68;
+    /* 0x6C */ s32 unk_6C;
+} EffectSs; // size = 0x70 (at least; mm's is 0x60)
 
 typedef enum EffectSsType {
     /* 0x00 */ EFFECT_SS_DUST,

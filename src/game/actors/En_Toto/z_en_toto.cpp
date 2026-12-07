@@ -7,7 +7,10 @@
  * - EnToto_SetupTalk_NextMessage's notebook event takes a third argument (-1).
  * EnToto_HandleTalk_Closing, EnToto_TurnTowardsPlayer, EnToto_HandleTalk_AfterChoice's call in
  * EnToto_SetupTalk_NextMessage and EnToto_RunTalkStateSetupFunc are inlined by MM3D; the tables are extern until their
- * data is placed. */
+ * data is placed. EnToto_HandleTalk_SoundCheck_WaitForPlayerToEnterSpotlight inlines EnToto_TurnTowardsPlayer,
+ * EnToto_CheckIfPlayerInSpotlight (static) and EnToto_HandleTalk_StartCutscene, waits 15 frames in a wrong spotlight
+ * (mm's 10; 30 fps), and adds a message test, `FUN_001df924(window) || window->textId != 0x1889`: after the right
+ * spotlight's distance test, and around the wrong-spotlight loop (timer = 0 still runs when it fails). */
 #include "game/actors/En_Toto/z_en_toto.h"
 
 extern "C" {
@@ -178,6 +181,63 @@ s32 EnToto_HandleTalk_SetupMayorsResidence(EnToto* self, PlayState* play) {
             } else {
                 return 7;
             }
+        }
+    }
+    return 0;
+}
+
+static s32 EnToto_CheckIfPlayerInSpotlight(EnTotoSpotlight* spotlight, Player* player) {
+    Vec3f pos;
+
+    Math_Vec3s_ToVec3f(&pos, &spotlight->pos);
+    if (Math_Vec3f_DistXZ(&player->actor.world.pos, &pos) < 10.0f) {
+        return true;
+    }
+    return false;
+}
+
+s32 EnToto_HandleTalk_SoundCheck_WaitForPlayerToEnterSpotlight(EnToto* self, PlayState* play) {
+    Player* player = GET_PLAYER(play);
+    EnTotoSpotlight* targetSpotlight;
+    s32 i;
+
+    EnToto_TurnTowardsPlayer(self);
+
+    // Player leaves the stage area
+    if (player->actor.world.pos.z > -270.0f) {
+        if (self->spotlights != NULL) {
+            Actor_Kill(self->spotlights);
+        }
+        self->shouldCancelSoundCheck = true;
+        return self->speakData->arg;
+    }
+    if (player->actor.bgCheckFlags & BGCHECKFLAG_GROUND) {
+        targetSpotlight = &sSpotlightList[GET_PLAYER_FORM - 1];
+
+        // Player is in correct spotlight
+        if (EnToto_CheckIfPlayerInSpotlight(targetSpotlight, player) &&
+            (FUN_001df924(MessageMgr_Get()->window) || (MessageMgr_Get()->window->textId != 0x1889))) {
+            Math_Vec3s_ToVec3f(&player->actor.world.pos, &targetSpotlight->pos);
+            player->actor.shape.rot.y = 0;
+            player->yaw = 0;
+            return EnToto_HandleTalk_StartCutscene(self, play);
+        }
+        if (!ENTOTO_HELPED_GORMAN) {
+            if (FUN_001df924(MessageMgr_Get()->window) || (MessageMgr_Get()->window->textId != 0x1889)) {
+                for (i = 0; i < ARRAY_COUNT(sSpotlightList); i++) {
+                    // Player is in incorrect spotlight
+                    if (EnToto_CheckIfPlayerInSpotlight(&sSpotlightList[i], player)) {
+                        if (self->timer < 15) {
+                            self->timer++;
+                            if (self->timer >= 15) {
+                                Message_StartTextbox(play, sSpotlightList[GET_PLAYER_FORM - 1].wrongLightTextId, NULL);
+                            }
+                        }
+                        return 0;
+                    }
+                }
+            }
+            self->timer = 0;
         }
     }
     return 0;

@@ -4,7 +4,9 @@
  * Function bodies unchanged but for `this`, which is `self` in C++ as in zeldaret/oot3d, and these MM3D differences:
  * CutsceneManager_IsNext and CutsceneManager_Queue take a second argument (0 and 1), and FUN_002eb468 and
  * FUN_0032eb84 (mm's EnOssan_LookToLeftShelf and EnOssan_LookToRightShelf; three game functions share their code, so
- * the names wait for evidence) do not clear stickAccumX. */
+ * the names wait for evidence) do not clear stickAccumX. EnOssan_SetupItemPurchased closes the message window with
+ * MM3D's FUN_001d17fc(MessageMgr_Get()->window, 1) where mm sets msgMode to MSGMODE_TEXT_CLOSING and stateTimer
+ * to 4. */
 #include "game/actors/En_Ossan/z_en_ossan.h"
 
 extern "C" {
@@ -176,6 +178,21 @@ void EnOssan_LookToShopkeeperFromShelf(EnOssan* self, PlayState* play) {
         } else {
             CutsceneManager_Queue(self->csId, 1);
         }
+    }
+}
+
+void EnOssan_SetupItemPurchased(EnOssan* self, PlayState* play) {
+    if ((Message_GetState(&play->msgCtx) == TEXT_STATE_DONE) && Message_ShouldAdvance(play)) {
+        FUN_001d17fc(MessageMgr_Get()->window, 1);
+        EnOssan_SetupAction(self, EnOssan_ItemPurchased);
+        if (self->cutsceneState == ENOSSAN_CUTSCENESTATE_STOPPED) {
+            if (CutsceneManager_GetCurrentCsId() == CS_ID_GLOBAL_TALK) {
+                CutsceneManager_Stop(CS_ID_GLOBAL_TALK);
+            }
+            self->csId = self->lookToShopkeeperCsId;
+            CutsceneManager_Queue(self->csId, 1);
+        }
+        Actor_OfferTalkExchangeEquiCylinder(&self->actor, play, 400.0f, PLAYER_IA_MINUS1);
     }
 }
 }

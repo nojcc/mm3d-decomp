@@ -67,6 +67,7 @@ void EnKaizoku_SetupJump(EnKaizoku* self);                               // 0x41
 void EnKaizoku_SetupSlash(EnKaizoku* self);                              // 0x2FF6E8
 s32 EnKaizoku_ReactToPlayer(EnKaizoku* self, PlayState* play, s16 arg2); // 0x3B6BCC
 
+#define KAIZOKU_ACTION_HIDDEN 0
 #define KAIZOKU_ACTION_SPIN_DODGE 2
 #define KAIZOKU_ACTION_CIRCLE 3
 #define KAIZOKU_ACTION_JUMP 6

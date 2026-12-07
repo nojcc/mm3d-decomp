@@ -38,6 +38,7 @@ typedef struct EnGb2 {
 void EnGb2_Draw(Actor* thisx, PlayState* play);   // 0x39922C
 void func_80B0FFA8(EnGb2* self, PlayState* play); // 0x546B18
 void func_80B10DAC(EnGb2* self, PlayState* play); // 0x546A4C
+void func_80B10634(EnGb2* self, PlayState* play); // 0x546E04
 void func_80B11048(EnGb2* self, PlayState* play); // 0x2B7D6C
 void func_80B111AC(EnGb2* self, PlayState* play); // 0x2B7DF0
 

@@ -8,7 +8,8 @@
  *   with text 0x12B0 (func_80B9849C);
  * - func_80B98AD0 also sets or clears bit 0x80 of unk_D84 with WEEKEVENTREG_41_20;
  * - func_80B97110 (static: MM3D inlines it) assigns each text id in its branch, where mm assigns a default
- *   first and overrides it; func_80B991E4 tests the text id with a switch, where mm compares a copy.
+ *   first and overrides it; func_80B991E4 tests the text id with a switch, where mm compares a copy;
+ * - func_80B97D6C's Animation_OnFrame tests are FUN_004cfac0 with MM3D's third argument, 2.0f / 3.
  * func_80B98BF4 does not match yet (NON_MATCHING). */
 #include "game/actors/En_Zot/z_en_zot.h"
 
@@ -266,6 +267,20 @@ void func_80B98F94(EnZot* self, PlayState* play) {
                 self->actionFunc = func_80B990A4;
                 break;
         }
+    }
+}
+
+void func_80B97D6C(EnZot* self, PlayState* play) {
+    if (func_80B96E5C(self)) {
+        self->actionFunc = func_80B97CC8;
+        self->actor.speed = 0.0f;
+        EnZot_ChangeAnim(self, ENZOT_ANIM_0, ANIMMODE_LOOP);
+    } else {
+        self->actor.speed = 8.0f;
+    }
+
+    if (FUN_004cfac0(&self->skelAnime, 0.0f, 2.0f / 3) || FUN_004cfac0(&self->skelAnime, 5.0f, 2.0f / 3)) {
+        Actor_PlaySfx(&self->actor, NA_SE_EV_ZORA_WALK);
     }
 }
 }

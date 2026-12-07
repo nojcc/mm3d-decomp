@@ -5,7 +5,9 @@
  * and Animation_OnFrame are FUN_004cfab0 and FUN_004cfac0 (with a 2/3 frame step), Animation_MorphToPlayOnce and
  * Animation_GetLastFrame are MM3D's by-index FUN_00515538 and FUN_00240c08; the animations are indices, each from
  * one of two sets that unk_10C4 chooses; the neck sway's multiplication has its operands the other way round; and
- * the wait after the attack, timers[2], is mm's 150 to 300 frames times 1.5, rounded (20 to 30 frames a second). */
+ * the wait after the attack, timers[2], is mm's 150 to 300 frames times 1.5, rounded (20 to 30 frames a second).
+ * EnKnight_SetupApproachPlayer is static (MM3D inlines it into EnKnight_TurnToPlayer) and stores speed before
+ * actionFunc, where mm stores actionFunc first. */
 #include "game/actors/En_Knight/z_en_knight.h"
 
 extern "C" {
@@ -73,6 +75,41 @@ void EnKnight_BreathAttack(EnKnight* self, PlayState* play) {
             break;
     }
 
+    self->canRetreat = true;
+}
+
+static void EnKnight_SetupApproachPlayer(EnKnight* self, PlayState* play) {
+    AnimationHeader* anim = KNIGHT_ANIM_SLOW_WALK_SHIELDING;
+
+    if (self->unk_10C4) {
+        anim = KNIGHT_ANIM_SLOW_WALK_SHIELDING_10C4;
+    }
+    Animation_MorphToLoop(&self->skelAnime, anim, -5.0f);
+    self->actor.speed = 0.0f;
+    self->actionFunc = EnKnight_ApproachPlayer;
+}
+
+void EnKnight_TurnToPlayer(EnKnight* self, PlayState* play) {
+    s16 yawDiff;
+
+    FUN_004cfab0(&self->skelAnime);
+
+    yawDiff = self->yawToPlayer - self->actor.shape.rot.y;
+    if (yawDiff > 0x3800) {
+        self->neckYawTarget = 0x3800;
+    } else if (yawDiff < -0x3800) {
+        self->neckYawTarget = -0x3800;
+    } else {
+        self->neckYawTarget = yawDiff;
+    }
+
+    if (self->timers[0] == 0) {
+        EnKnight_SetupApproachPlayer(self, play);
+    }
+
+    Math_ApproachZeroF(&self->actor.speed, 1.0f, 1.0f);
+    self->neckRotationMaxStep = 0x3000;
+    self->neckRotationStepScale = 2;
     self->canRetreat = true;
 }
 }

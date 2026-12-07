@@ -13,7 +13,9 @@ struct ObjBigicicle;
 
 typedef void (*ObjBigicicleActionFunc)(struct ObjBigicicle*, PlayState*);
 
+#define OBJBIGICLE_GET_SWITCH_FLAG_MASK(thisx) ((thisx)->params & 0xFF)
 #define OBJBIGICLE_GET_SWITCH_FLAG(thisx) ((thisx)->params)
+#define OBJBIGICLE_GET_FF00(thisx) (((thisx)->params >> 8) & 0xFF)
 
 typedef struct ObjBigicicle {
     /* 0x000 */ Actor actor;
@@ -23,7 +25,8 @@ typedef struct ObjBigicicle {
     /* 0x1FE */ s16 unk_14A;
     /* 0x200 */ ColliderCylinder collider1;
     /* 0x258 */ ColliderCylinder collider2;
-} ObjBigicicle; // size = 0x2B0
+    /* 0x2B0 */ void* models[4]; // MM3D's: func_003B9C2C's models
+} ObjBigicicle;                  // size = 0x2C0
 
 void func_80AE939C(ObjBigicicle* self, PlayState* play); // 0x24D0E8
 void func_80AE9258(ObjBigicicle* self, PlayState* play); // 0x55701C

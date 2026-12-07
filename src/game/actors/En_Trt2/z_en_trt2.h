@@ -23,6 +23,7 @@ typedef struct EnTrt2 {
     /* 0xFF2 */ s16 unk_FF2; // mm's unk_3B2
     /* 0xFF4 */ char unk_FF4[0x24];
     /* 0x1018 */ u8 unk_1018; // mm's unk_3D8
+    /* 0x1019 */ u8 unk_1019; // mm's unk_3D9
 } EnTrt2;
 
 #define ENTRT2_GET_PATH_INDEX(thisx) (((thisx)->params & 0xFC00) >> 0xA)

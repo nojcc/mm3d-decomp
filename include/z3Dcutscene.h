@@ -35,6 +35,9 @@ typedef struct CutsceneContext {
     /* 0x06C */ char unk_06C[0x1F4];
     /* 0x260 */ void* script;
     /* 0x264 */ uint8_t state; // CutsceneState: CS_STATE_RUN (2) while a script runs
+    /* 0x265 */ char unk_265[0x3];
+    /* 0x268 */ uint16_t scriptIndex; // the N64 game's csCtx.scriptIndex (EnHg_Wait)
+    /* 0x26A */ char unk_26A[0x2];
 } CutsceneContext;
 
 // A cutscene script (.jdb), stored in its scene's _info.zsi. Its commands follow the header.

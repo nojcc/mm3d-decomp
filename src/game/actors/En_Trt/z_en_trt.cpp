@@ -138,4 +138,66 @@ void EnTrt_GivenRedPotionForKoume(EnTrt* self, PlayState* play) {
     }
 }
 #endif
+
+void EnTrt_LookToShopkeeperFromShelf(EnTrt* self, PlayState* play) {
+    if (self->cutsceneState == ENTRT_CUTSCENESTATE_PLAYING) {
+        CutsceneManager_Stop(self->csId);
+        self->cutsceneState = ENTRT_CUTSCENESTATE_STOPPED;
+    }
+    if (self->cutsceneState == ENTRT_CUTSCENESTATE_STOPPED) {
+        if (CutsceneManager_GetCurrentCsId() == CS_ID_GLOBAL_TALK) {
+            CutsceneManager_Stop(CS_ID_GLOBAL_TALK);
+        }
+        self->csId = self->lookToShopkeeperCsId;
+        CutsceneManager_Queue(self->csId, 1);
+        self->cutsceneState = ENTRT_CUTSCENESTATE_WAITING;
+    } else if (self->cutsceneState == ENTRT_CUTSCENESTATE_WAITING) {
+        if (CutsceneManager_IsNext(self->csId, 0)) {
+            CutsceneManager_StartWithPlayerCsAndSetFlag(self->csId, &self->actor);
+            self->cutsceneState = ENTRT_CUTSCENESTATE_PLAYING;
+            EnTrt_StartShopping(play, self);
+        } else {
+            CutsceneManager_Queue(self->csId, 1);
+        }
+    }
+}
+
+void EnTrt_TryToGiveRedPotionAfterSurprised(EnTrt* self, PlayState* play) {
+    u8 talkState = Message_GetState(&play->msgCtx);
+
+    self->blinkFunc = EnTrt_Blink;
+    if ((talkState == TEXT_STATE_DONE) && Message_ShouldAdvance(play)) {
+        if (Inventory_HasEmptyBottle() || !CHECK_WEEKEVENTREG(WEEKEVENTREG_RECEIVED_KOTAKE_BOTTLE)) {
+            if (self->cutsceneState == ENTRT_CUTSCENESTATE_PLAYING) {
+                CutsceneManager_Stop(self->csId);
+                self->cutsceneState = ENTRT_CUTSCENESTATE_STOPPED;
+            }
+            self->actionFunc = EnTrt_GiveRedPotionForKoume;
+        } else {
+            self->prevTextId = self->textId;
+            self->textId = 0x88E;
+            SET_WEEKEVENTREG(WEEKEVENTREG_FAILED_RECEIVED_RED_POTION_FOR_KOUME_SHOP);
+            Message_StartTextbox(play, self->textId, &self->actor);
+            self->actionFunc = EnTrt_EndConversation;
+        }
+    }
+}
+
+void EnTrt_GiveRedPotionForKoume(EnTrt* self, PlayState* play) {
+    Player* player = GET_PLAYER(play);
+
+    if (Actor_HasParent(&self->actor, play)) {
+        self->actor.parent = NULL;
+        if (!CHECK_WEEKEVENTREG(WEEKEVENTREG_RECEIVED_KOTAKE_BOTTLE)) {
+            SET_WEEKEVENTREG(WEEKEVENTREG_RECEIVED_KOTAKE_BOTTLE);
+        }
+        SET_WEEKEVENTREG(WEEKEVENTREG_RECEIVED_RED_POTION_FOR_KOUME);
+        player->stateFlags2 &= ~PLAYER_STATE2_20000000;
+        self->actionFunc = EnTrt_GivenRedPotionForKoume;
+    } else if (CHECK_WEEKEVENTREG(WEEKEVENTREG_RECEIVED_KOTAKE_BOTTLE)) {
+        Actor_OfferGetItem(&self->actor, play, GI_POTION_RED, 300.0f, 300.0f);
+    } else {
+        Actor_OfferGetItem(&self->actor, play, GI_POTION_RED_BOTTLE, 300.0f, 300.0f);
+    }
+}
 }

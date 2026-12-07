@@ -2,7 +2,8 @@
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Dg/z_en_dg.c.
  * Function body as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d; EnDg_PlaySfxGrowl is static
- * because MM3D inlines it, and MM3D's Animation_OnFrame is FUN_0022dc60 with its 2/3 step. */
+ * because MM3D inlines it, and MM3D's Animation_OnFrame is FUN_0022dc60 with its 2/3 step. EnDg_RunAfterAttacking
+ * resets attackTimer to 30, mm's 20 times 1.5 (20 to 30 frames a second). */
 #include "game/actors/En_Dg/z_en_dg.h"
 
 extern "C" {
@@ -50,5 +51,18 @@ void EnDg_BarkAtGoron(EnDg* self, PlayState* play) {
 
     EnDg_PlaySfxAngryBark(self, 13.0f);
     EnDg_PlaySfxAngryBark(self, 19.0f);
+}
+
+void EnDg_RunAfterAttacking(EnDg* self, PlayState* play) {
+    self->dogFlags &= ~DOG_FLAG_BOUNCED;
+    Math_ApproachF(&self->actor.speed, 3.5f, 0.1f, 0.5f);
+    Actor_MoveWithGravity(&self->actor);
+    if (DECR(self->attackTimer) == 0) {
+        self->attackTimer = 30;
+        self->actionFunc = EnDg_ApproachPlayerToAttack;
+    }
+
+    EnDg_PlaySfxWalk(self);
+    EnDg_PlaySfxAngryBark(self, 3.0f);
 }
 }

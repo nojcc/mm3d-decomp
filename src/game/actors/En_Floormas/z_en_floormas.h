@@ -22,12 +22,18 @@ typedef enum EnFloormasParam {
 
 #define ENFLOORMAS_BODYPART_MAX 11
 
+// mm's gWallmasterJumpAnim, as an index.
+#define FLOORMAS_ANIM_JUMP ((struct AnimationHeader*)2)
+
 typedef struct EnFloormas {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
     /* 0x280 */ char unk_280[0x4];
     /* 0x284 */ EnFloormasActionFunc actionFunc;
-    /* 0x288 */ char unk_288[0x5BC];
+    /* 0x288 */ char unk_288[0x2];
+    /* 0x28A */ s16 unk_18E; // mm's names, after their offsets there
+    /* 0x28C */ s16 unk_190;
+    /* 0x28E */ char unk_28E[0x5B6];
     /* 0x844 */ f32 drawDmgEffAlpha;
     /* 0x848 */ f32 drawDmgEffScale;
     /* 0x84C */ f32 drawDmgEffFrozenSteamScale;
@@ -39,6 +45,8 @@ void func_808D1740(EnFloormas* self);                  // 0x334C38
 void func_808D2AA8(EnFloormas* self, PlayState* play); // 0x2511D4
 void func_808D2AF4(EnFloormas* self, PlayState* play); // 0x27ADB0
 void func_808D24F0(EnFloormas* self, PlayState* play); // 0x27E8B0
+void func_808D2040(EnFloormas* self, PlayState* play); // 0x55ADA0
+void func_808D22C8(EnFloormas* self, PlayState* play); // 0x24E25C
 
 #ifdef __cplusplus
 }

@@ -5,7 +5,7 @@
  * func_80893ADC, func_80893B10 and func_80893B70 are static: MM3D inlines them, as it does func_80893A18,
  * func_80893A34 and func_808956FC, static too. func_80895738 sets unk_2BC to 150 on landing (mm's 100, 20 to 30
  * frames a second), turns by 2/3 of mm's step a frame, and func_808956FC sets the upward velocity before clearing
- * BGCHECKFLAG_GROUND, where mm clears it first. */
+ * BGCHECKFLAG_GROUND, where mm clears it first. func_80894910 declares sp34 in the block that uses it. */
 #include "game/actors/En_Tite/z_en_tite.h"
 
 extern "C" {
@@ -135,5 +135,50 @@ void func_80895738(EnTite* self, PlayState* play) {
         }
     }
     self->actor.shape.rot.y += TRUNCF_BINANG(self->actor.speed * 768.0f * 2.0f / 3.0f);
+}
+
+void func_80894910(EnTite* self, PlayState* play) {
+    Math_SmoothStepToF(&self->actor.speed, 0.0f, 0.1f, 1.0f, 0.0f);
+    SkelAnime_Update(&self->skelAnime);
+    if (self->actor.bgCheckFlags & BGCHECKFLAG_WATER_TOUCH) {
+        Actor_PlaySfx(&self->actor, NA_SE_EN_TEKU_LAND_WATER);
+
+        if (func_80893ADC(self)) {
+            Vec3f sp34;
+
+            Math_Vec3f_Copy(&sp34, &self->actor.world.pos);
+            sp34.y += self->actor.depthInWater;
+            self->actor.velocity.y *= 0.75f;
+            EffectSsGRipple_Spawn(play, &sp34, 0, 500, 0);
+        }
+    } else {
+        func_80893BCC(self, play);
+    }
+
+    if (((self->actor.bgCheckFlags & BGCHECKFLAG_GROUND) ||
+         (func_80893ADC(self) && (self->actor.depthInWater > 0.0f))) &&
+        (self->actor.velocity.y <= 0.0f)) {
+        self->actor.speed = 0.0f;
+        Math_ScaledStepToS(&self->actor.shape.rot.y, self->actor.yawTowardsPlayer, 0xFA0);
+        self->actor.world.rot.y = self->actor.shape.rot.y;
+
+        if (func_80893ADC(self)) {
+            self->actor.gravity = 0.0f;
+            if (!func_80893B10(self)) {
+                return;
+            }
+        }
+
+        if ((Player_GetMask(play) == PLAYER_MASK_STONE) || (self->actor.xzDistToPlayer > 450.0f) ||
+            (self->actor.playerHeightRel > 80.0f)) {
+            func_80893ED4(self);
+        } else if ((self->actor.xzDistToPlayer <= 180.0f) && (self->actor.playerHeightRel <= 80.0f)) {
+            func_808945EC(self);
+        } else {
+            func_8089484C(self);
+        }
+    } else {
+        Math_ScaledStepToS(&self->actor.shape.rot.y, self->actor.yawTowardsPlayer, 0x3E8);
+    }
 }
 }

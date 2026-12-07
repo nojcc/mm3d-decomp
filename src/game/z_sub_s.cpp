@@ -2,7 +2,9 @@
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0), commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69,
  * src/code/z_sub_s.c. Function bodies unchanged but for SubS_ArePlayerAndActorFacing's inner comparison, which MM3D
  * writes the other way round (`(s16)playerYawRange > playerYaw`). ActorPathing is in include/z3Dsubs.h.
- * SubS_GetDistSqAndOrientPoints is static: MM3D inlines it into SubS_MoveActorToPoint. */
+ * SubS_GetDistSqAndOrientPoints is static: MM3D inlines it into SubS_MoveActorToPoint. SubS_ChangeAnimationBySpeedInfo
+ * calls Animation_GetLastFrame as MM3D's FUN_00240c08(skelAnime, animation), the skeleton first, and Animation_Change
+ * as FUN_0046bf8c. */
 #include "global.h"
 
 extern "C" {
@@ -357,5 +359,34 @@ s32 SubS_ArePlayerAndActorFacing(PlayState* play, Actor* actor, void* data) {
     }
 
     return areFacing;
+}
+
+void SubS_ChangeAnimationBySpeedInfo(SkelAnime* skelAnime, AnimationSpeedInfo* animationInfo, s32 nextAnimIndex,
+                                     s32* curAnimIndex) {
+    AnimationSpeedInfo* animation = &animationInfo[nextAnimIndex];
+    f32 startFrame = skelAnime->curFrame;
+    f32 endFrame;
+    f32 morphFrames;
+
+    if ((*curAnimIndex < 0) || (nextAnimIndex == *curAnimIndex)) {
+        morphFrames = 0.0f;
+        if (*curAnimIndex < 0) {
+            startFrame = 0.0f;
+        }
+    } else {
+        morphFrames = animation->morphFrames;
+        if (nextAnimIndex != *curAnimIndex) {
+            startFrame = 0.0f;
+        }
+    }
+    if (animation->playSpeed >= 0.0f) {
+        endFrame = FUN_00240c08(skelAnime, animation->animation);
+    } else {
+        startFrame = FUN_00240c08(skelAnime, animation->animation);
+        endFrame = 0.0f;
+    }
+    FUN_0046bf8c(skelAnime, animation->animation, animation->playSpeed, startFrame, endFrame, animation->mode,
+                 morphFrames);
+    *curAnimIndex = nextAnimIndex;
 }
 }

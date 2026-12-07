@@ -23,13 +23,18 @@ typedef struct EnKnight {
     /* 0x222 */ s16 yawToPlayer;
     /* 0x224 */ char unk_224[0x12];
     /* 0x236 */ s16 neckYawTarget;
-    /* 0x238 */ char unk_238[0xA];
+    /* 0x238 */ char unk_238[0x4];
+    /* 0x23C */ s16 neckRotationMaxStep;
+    /* 0x23E */ s16 neckRotationStepScale;
+    /* 0x240 */ char unk_240[0x2];
     /* 0x242 */ u8 canRetreat;
     /* 0x243 */ char unk_243[0x1];
     /* 0x244 */ SkelAnime skelAnime;
     /* 0x2CC */ char unk_2CC[0x4];
     /* 0x2D0 */ f32 animEndFrame;
-    /* 0x2D4 */ char unk_2D4[0xDF0];
+    /* 0x2D4 */ char unk_2D4[0xDE8];
+    /* 0x10BC */ EnKnightActionFunc actionFunc;
+    /* 0x10C0 */ char unk_10C0[0x4];
     /* 0x10C4 */ u8 unk_10C4; // MM3D's: chooses between two sets of animations
 } EnKnight;
 
@@ -45,9 +50,15 @@ typedef struct EnKnight {
 #define KNIGHT_ANIM_IGOS_BREATH_ATTACK_10C4 ((struct AnimationHeader*)19)
 #define KNIGHT_ANIM_IGOS_BREATH_ATTACK_STOP_10C4 ((struct AnimationHeader*)33)
 
+// mm's gKnightSlowWalkShieldingAnim, as an index, and the same in the set unk_10C4 chooses.
+#define KNIGHT_ANIM_SLOW_WALK_SHIELDING ((struct AnimationHeader*)64)
+#define KNIGHT_ANIM_SLOW_WALK_SHIELDING_10C4 ((struct AnimationHeader*)9)
+
 void EnKnight_BreathAttack(EnKnight* self, PlayState* play);                        // 0x37D9E4
 void EnKnight_SpawnBreathEffects(EnKnight* self, PlayState* play, s16 pitchOffset); // 0x2F4E10
 void EnKnight_SetupWait(EnKnight* self, PlayState* play);                           // 0x30ADE0
+void EnKnight_TurnToPlayer(EnKnight* self, PlayState* play);                        // 0x33B4D4
+void EnKnight_ApproachPlayer(EnKnight* self, PlayState* play);                      // 0x53F638
 
 #ifdef __cplusplus
 }

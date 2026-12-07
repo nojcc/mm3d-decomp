@@ -5,7 +5,13 @@
  * EnHorse_RandomOffset's multiplications' operands, which is MM3D's, and MM3D's func_80884604: it plays the gallop
  * sound every 17 frames where mm's does every 11 (20 fps to 30 fps), and func_8087C1C0, static because MM3D inlines
  * it, plays it at the horse's world.pos where mm's plays it at its projectedPos. MM3D's animations are indices, and
- * Animation_GetLastFrame is FUN_00240c08, which takes the skeleton too. */
+ * Animation_GetLastFrame is FUN_00240c08, which takes the skeleton too. FUN_0032ce50 is one of MM3D's two copies
+ * of func_8088424C (the other is 0x2696D4, at 1.5); it plays the animation at 4.0 (mm 1.0).
+ * func_8088424C is 0x2696D4: the horse's cutscene function table (mm's D_8088911C, 0x679338) has it in mm's
+ * func_8088424C slot, index 6. MM3D's plays its animation at 1.5 where mm's plays it at 1.0.
+ * EnHorse_PlayerCanMove reads play->csCtx.state through MM3D's out-of-line accessor FUN_0023d63c, and MM3D's
+ * ENHORSE_ACTION_HBA is 20 (mm's 19).
+ */
 #include "game/actors/En_Horse/z_en_horse.h"
 
 extern "C" {
@@ -84,5 +90,39 @@ void func_80884604(EnHorse* self, PlayState* play, CsCmdActorCue* cue) {
     if (((s32)self->curFrame % 17) == 0) {
         func_8087C1C0(self);
     }
+}
+
+void FUN_0032ce50(EnHorse* self, PlayState* play, CsCmdActorCue* cue) {
+    Cutscene_ActorTranslateAndYaw(&self->actor, play, self->cueChannel);
+    if (SkelAnime_Update(&self->skelAnime)) {
+        FUN_0046bf8c(&self->skelAnime, sAnimationHeaders[self->type][self->animIndex], 4.0f, 0.0f,
+                     FUN_00240c08(&self->skelAnime, sAnimationHeaders[self->type][self->animIndex]), ANIMMODE_ONCE,
+                     0.0f);
+        func_8087C1C0(self);
+    }
+}
+
+void func_8088424C(EnHorse* self, PlayState* play, CsCmdActorCue* cue) {
+    Cutscene_ActorTranslateAndYaw(&self->actor, play, self->cueChannel);
+    if (SkelAnime_Update(&self->skelAnime)) {
+        FUN_0046bf8c(&self->skelAnime, sAnimationHeaders[self->type][self->animIndex], 1.5f, 0.0f,
+                     FUN_00240c08(&self->skelAnime, sAnimationHeaders[self->type][self->animIndex]), ANIMMODE_ONCE,
+                     0.0f);
+        func_8087C1C0(self);
+    }
+}
+
+s32 EnHorse_PlayerCanMove(EnHorse* self, PlayState* play) {
+    Player* player = GET_PLAYER(play);
+
+    if ((player->stateFlags1 & PLAYER_STATE1_1) || (func_800B7128(GET_PLAYER(play)) == true) ||
+        (player->stateFlags1 & PLAYER_STATE1_FIRST_PERSON) ||
+        (((self->stateFlags & ENHORSE_FLAG_19) || (self->stateFlags & ENHORSE_FLAG_29)) && !self->inRace) ||
+        (self->action == ENHORSE_ACTION_HBA) || (player->actor.flags & ACTOR_FLAG_TALK) ||
+        (FUN_0023d63c(play) != CS_STATE_IDLE) || (CutsceneManager_GetCurrentCsId() != CS_ID_NONE) ||
+        (player->stateFlags1 & PLAYER_STATE1_20) || (player->csAction != PLAYER_CSACTION_NONE)) {
+        return false;
+    }
+    return true;
 }
 }

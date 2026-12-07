@@ -18,9 +18,14 @@ typedef struct EnDg {
     /* 0x1F8 */ EnDgActionFunc actionFunc;
     /* 0x1FC */ char unk_1FC[0x4];
     /* 0x200 */ SkelAnime skelAnime;
-    /* 0x288 */ char unk_288[0x546];
+    /* 0x288 */ char unk_288[0x544];
+    /* 0x7CC */ u16 dogFlags;
     /* 0x7CE */ s16 timer;
+    /* 0x7D0 */ char unk_7D0[0xA];
+    /* 0x7DA */ s16 attackTimer;
 } EnDg;
+
+#define DOG_FLAG_BOUNCED (1 << 3)
 
 // The dog's animations, indices into sEnDgAnimationInfo; MM3D's table has one more entry before the jump attack
 // than mm's (14 there).
@@ -35,6 +40,7 @@ void EnDg_ChangeAnim(SkelAnime* skelAnime, struct AnimationInfoS* animationInfo,
 void EnDg_PlaySfxWalk(EnDg* self);                                                               // 0x2F3114
 void EnDg_JumpAttack(EnDg* self, PlayState* play);                                               // 0x242494
 void EnDg_BackAwayFromGoron(EnDg* self, PlayState* play);                                        // 0x31DFFC
+void EnDg_ApproachPlayerToAttack(EnDg* self, PlayState* play);                                   // 0x265F20
 
 #ifdef __cplusplus
 }

@@ -15,6 +15,7 @@ extern u16 sATan2Tbl[];  // sys_math_atan.c's arctangent table
 // mm's sAnimationInfo of z_en_akindonuts.c; the Akindonuts, Sellnuts and Scopenuts code all read this one
 // table.
 extern AnimationInfoS sEnAkindonutsAnimationInfo[]; // 0x00682DB0
+extern s16 gDungeonBossWarpSceneId;                 // 0x006688AA, the boss room the player left by a blue warp
 
 #ifdef __cplusplus
 }

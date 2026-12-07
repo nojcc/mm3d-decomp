@@ -67,9 +67,13 @@ typedef struct SaveData {
     /* 0x11BC */ char unk_11BC[0x2C];
     /* 0x11E8 */ uint32_t scenesVisible[SCENES_VISIBLE_WORDS]; // a scene's map in play and on the Map screen: bit
                                                                // sceneNum % 32 of word sceneNum / 32 (Tingle's maps)
-    /* 0x1204 */ char unk_1204[0x44];
+    /* 0x1204 */ char unk_1204[0x10];
+    /* 0x1214 */ uint32_t unk_EA8[2]; // mm's saveInfo.unk_EA8: [0] has a byte for each boss remains, by temple
+    /* 0x121C */ char unk_121C[0x2C];
     /* 0x1248 */ uint8_t weekEventReg[100]; // flag n is byte n / 8, bit n % 8
-    /* 0x12AC */ char unk_12AC[0x238];
+    /* 0x12AC */ char unk_12AC[0xC6];
+    /* 0x1372 */ int8_t bombersCaughtNum; // the Bombers caught in the hide-and-seek (mm's saveInfo.bombersCaughtNum)
+    /* 0x1373 */ char unk_1373[0x171];
     /* 0x14E4 */ ScheduleEventState scheduleEvents[64]; // by ScheduleEvent
     /* 0x17E4 */ char unk_17E4[0xC0];
     /* 0x18A4 */ uint16_t scheduleSteps[122]; // by ScheduleStep: SCHEDULE_STEP_*
@@ -155,11 +159,13 @@ typedef struct CommonData {
     /* 0x03696 */ char unk_03696[0x8];
     /* 0x0369E */ uint16_t nextCutsceneIndex; // the N64 game's gSaveContext.nextCutsceneIndex (DmTag)
     /* 0x036A0 */ char unk_036A0[0xFF7C];
-    /* 0x1361C */ int32_t setup; // 1 on the title screen, 0 in play
-    /* 0x13620 */ char unk_13620[0x4];
+    /* 0x1361C */ int32_t setup;       // 1 on the title screen, 0 in play
+    /* 0x13620 */ int32_t sceneLayer;  // the N64 game's gSaveContext.sceneLayer
     /* 0x13624 */ int32_t respawnFlag; // n > 0: the next scene load starts from respawn[n - 1], then it is 0
     /* 0x13628 */ RespawnData respawn[RESPAWN_COUNT];
-    /* 0x13728 */ char unk_13728[0x18];
+    /* 0x13728 */ char unk_13728[0x10];
+    /* 0x13738 */ uint32_t seqId;          // the N64 game's gSaveContext.seqId (a u8)
+    /* 0x1373C */ uint32_t ambienceId;     // the N64 game's gSaveContext.ambienceId (a u8)
     /* 0x13740 */ uint8_t buttonStatus[9]; // by EQUIP_BUTTON_*: BUTTON_ENABLED or BUTTON_DISABLED, set every frame
     /* 0x13749 */ char unk_13749[0x1];
     /* 0x1374A */ uint16_t nextHudVisibility; // set for a frame when the HUD is asked to change
@@ -259,6 +265,13 @@ typedef enum WeekEventRegHorseRaceState {
 #define WEEKEVENTREG_77_80 PACK_WEEKEVENTREG_FLAG(77, 0x80)
 #define WEEKEVENTREG_81_01 PACK_WEEKEVENTREG_FLAG(81, 0x01)
 #define WEEKEVENTREG_84_20 PACK_WEEKEVENTREG_FLAG(84, 0x20)
+#define WEEKEVENTREG_DEFENDED_AGAINST_ALIENS PACK_WEEKEVENTREG_FLAG(22, 0x01)
+#define WEEKEVENTREG_CLEARED_GREAT_BAY_TEMPLE PACK_WEEKEVENTREG_FLAG(55, 0x80)
+#define WEEKEVENTREG_CLEARED_STONE_TOWER_TEMPLE PACK_WEEKEVENTREG_FLAG(52, 0x20)
+#define WEEKEVENTREG_CLEARED_SNOWHEAD_TEMPLE PACK_WEEKEVENTREG_FLAG(33, 0x80)
+#define WEEKEVENTREG_ENTERED_WOODFALL_TEMPLE_PRISON PACK_WEEKEVENTREG_FLAG(7, 0x80)
+#define WEEKEVENTREG_12_40 PACK_WEEKEVENTREG_FLAG(12, 0x40)
+#define WEEKEVENTREG_17_04 PACK_WEEKEVENTREG_FLAG(17, 0x04)
 #define WEEKEVENTREG_83_04 PACK_WEEKEVENTREG_FLAG(83, 0x04)
 #define WEEKEVENTREG_84_80 PACK_WEEKEVENTREG_FLAG(84, 0x80)
 #define WEEKEVENTREG_65_80 PACK_WEEKEVENTREG_FLAG(65, 0x80)

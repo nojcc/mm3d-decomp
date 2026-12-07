@@ -13,6 +13,7 @@ extern "C" {
 struct EnTrt;
 
 typedef void (*EnTrtActionFunc)(struct EnTrt*, PlayState*);
+typedef void (*EnTrtBlinkFunc)(struct EnTrt*);
 
 typedef enum EnTrtCutsceneState {
     /* 0 */ ENTRT_CUTSCENESTATE_STOPPED,
@@ -32,7 +33,8 @@ typedef struct EnTrt {
     /* 0x0F91 */ char unk_F91[0x89];
     /* 0x101A */ s16 blinkTimer;
     /* 0x101C */ s16 eyeTexIndex;
-    /* 0x101E */ char unk_101E[0x6];
+    /* 0x101E */ char unk_101E[0x2];
+    /* 0x1020 */ EnTrtBlinkFunc blinkFunc;
     /* 0x1024 */ s16 csId;
     /* 0x1026 */ char unk_1026[0x24];
     /* 0x104A */ u16 textId;
@@ -48,14 +50,19 @@ typedef struct EnTrt {
 
 #define WEEKEVENTREG_FAILED_RECEIVED_RED_POTION_FOR_KOUME_SHOP PACK_WEEKEVENTREG_FLAG(85, 0x08)
 
-void EnTrt_EndInteraction(PlayState* play, EnTrt* self);        // 0x2ED4EC
-void EnTrt_UpdateCursorPos(PlayState* play, EnTrt* self);       // 0x3DD494
-void EnTrt_BrowseShelf(EnTrt* self, PlayState* play);           // 0x3B5E94
-void EnTrt_ContinueShopping(EnTrt* self, PlayState* play);      // 0x40CEA4
-void EnTrt_ItemGiven(EnTrt* self, PlayState* play);             // 0x2BB654
-void EnTrt_TryToGiveRedPotion(EnTrt* self, PlayState* play);    // 0x43AC6C
-void EnTrt_GiveRedPotionForKoume(EnTrt* self, PlayState* play); // 0x2ED2EC
-void EnTrt_EndConversation(EnTrt* self, PlayState* play);       // 0x29BC54
+void EnTrt_EndInteraction(PlayState* play, EnTrt* self);         // 0x2ED4EC
+void EnTrt_UpdateCursorPos(PlayState* play, EnTrt* self);        // 0x3DD494
+void EnTrt_BrowseShelf(EnTrt* self, PlayState* play);            // 0x3B5E94
+void EnTrt_ContinueShopping(EnTrt* self, PlayState* play);       // 0x40CEA4
+void EnTrt_ItemGiven(EnTrt* self, PlayState* play);              // 0x2BB654
+void EnTrt_TryToGiveRedPotion(EnTrt* self, PlayState* play);     // 0x43AC6C
+void EnTrt_GiveRedPotionForKoume(EnTrt* self, PlayState* play);  // 0x2ED2EC
+void EnTrt_EndConversation(EnTrt* self, PlayState* play);        // 0x29BC54
+void EnTrt_Blink(EnTrt* self);                                   // 0x52FF3C
+void EnTrt_GivenRedPotionForKoume(EnTrt* self, PlayState* play); // 0x29BB70
+
+void EnTrt_StartShopping(PlayState* play, EnTrt* self);             // 0x331B80
+void EnTrt_LookToShopkeeperFromShelf(EnTrt* self, PlayState* play); // 0x20EB34
 
 #ifdef __cplusplus
 }

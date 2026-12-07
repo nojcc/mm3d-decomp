@@ -255,6 +255,15 @@ typedef struct AnimationInfoS {
     /* 0x0E */ s16 morphFrames;
 } AnimationInfoS; // size = 0x10
 
+// An animation table entry for SubS_ChangeAnimationBySpeedInfo; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
+// include/z64animation.h.
+typedef struct AnimationSpeedInfo {
+    /* 0x0 */ struct AnimationHeader* animation;
+    /* 0x4 */ f32 playSpeed;
+    /* 0x8 */ u8 mode;
+    /* 0xC */ f32 morphFrames;
+} AnimationSpeedInfo; // size = 0x10
+
 // The calls that queue a skeleton's model (r1 the SkelAnime), from the start of SkelAnime_DrawOpa
 // and of SkelAnime_DrawOpaEx, which takes one more word from its caller.
 #define SKELANIME_DRAW_OPA_QUEUE_CALL 0x48
@@ -330,6 +339,9 @@ typedef struct AnimationInfoS {
 #define ACTOR_OBJ_ICE_POLY 0x63 // mm's 0x8E
 #define ACTOR_EN_RACEDOG 0x17E  // mm's 0x1EE
 #define ACTOR_EN_BIGPO 0x197    // mm's 0x208
+#define ACTOR_EN_MA_YTS 0x1AE   // MM3D's id (func_80B90E50)
+#define ACTOR_DEMO_KANKYO 0x3A  // MM3D's id (ShotSun_TriggerFairy)
+#define ACTOR_OBJ_NOZOKI 0x1C2  // MM3D's id (EnTest3_HandleTalk_LookAtPeephole)
 #define ACTOR_EN_BSB 0x21E      // mm's 0x28F
 #define ACTOR_EN_SKB 0xA0       // mm's 0xED
 

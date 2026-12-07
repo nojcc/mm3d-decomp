@@ -1,7 +1,9 @@
 /* armcc 5.04 b82 matched TU. */
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_Obj_Bean/z_obj_bean.c.
- * Function bodies unchanged but for `this`, which is `self` in C++ as in zeldaret/oot3d. */
+ * Function bodies unchanged but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's in func_80938780:
+ * `csId >= 0` for mm's `csId > CS_ID_NONE`, unk_1B4 54 and (in func_80938AA4) unk_1B2 45 (mm's 36 and 30, scaled
+ * for 30 frames a second), and CutsceneManager_IsNext and CutsceneManager_Queue take MM3D's second argument. */
 #include "game/actors/Obj_Bean/z_obj_bean.h"
 
 extern "C" {
@@ -56,6 +58,32 @@ void func_809385A8(ObjBean* self, PlayState* play) {
     if (self->unk_1AE < 0) {
         func_80937C30(self);
         func_80937FB0(self);
+    }
+}
+
+static void func_80937130(ObjBean* self) {
+    self->unk_1AC = self->unk_1AE = self->unk_1B0 = 0;
+    Actor_SetScale(&self->dyna.actor, 0.0f);
+}
+
+static void func_80938AA4(ObjBean* self) {
+    self->dyna.actor.flags |= ACTOR_FLAG_UPDATE_CULLING_DISABLED;
+    self->dyna.actor.draw = func_80938E00;
+    self->unk_1B2 = 45;
+    self->actionFunc = func_80938AD8;
+}
+
+void func_80938780(ObjBean* self, PlayState* play) {
+    if (CutsceneManager_IsNext(self->dyna.actor.csId, 0)) {
+        CutsceneManager_StartWithPlayerCs(self->dyna.actor.csId, &self->dyna.actor);
+        if (self->dyna.actor.csId >= 0) {
+            Player_SetCsActionWithHaltedActors(play, &self->dyna.actor, PLAYER_CSACTION_1);
+        }
+        self->unk_1B4 = 54;
+        func_80937130(self);
+        func_80938AA4(self);
+    } else {
+        CutsceneManager_Queue(self->dyna.actor.csId, 1);
     }
 }
 }

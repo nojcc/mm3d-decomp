@@ -139,6 +139,8 @@ f32 Math3D_Dist1DSq(f32 a, f32 b);
 f32 Math3D_Vec3fMagnitudeSq(Vec3f* vec);
 s32 BgCheck_GetWaterSurfaceNoBgIdAlt(struct PlayState* play, CollisionContext* colCtx, f32 x, f32 z, f32* ySurface,
                                      WaterBox** outWaterBox); // 0x1ECC48
+s32 BgCheck_GetWaterSurfaceNoBgId(struct PlayState* play, CollisionContext* colCtx, f32 x, f32 z, f32* ySurface,
+                                  WaterBox** outWaterBox); // 0x4ECEA0
 f32 BgCheck_RaycastFloorImpl(struct PlayState* play, CollisionContext* colCtx, u16 xpFlags, CollisionPoly** outPoly,
                              s32* outBgId, Vec3f* pos, struct Actor* actor, u32 arg7, f32 checkDist,
                              s32 arg9); // 0x227ECC
@@ -164,6 +166,7 @@ s32 SurfaceType_GetConveyorSpeed(CollisionContext* colCtx, CollisionPoly* poly, 
 f32 Math3D_DistPlaneToPos(f32 nx, f32 ny, f32 nz, f32 originDist, Vec3f* p);               // 0x1ECC64
 s32 func_800BE184(struct PlayState* play, struct Actor* actor, f32 xzDist, s16 arg3, s16 arg4, s16 arg5); // 0x37008C
 void Actor_PlaySfx_Flagged(struct Actor* actor, u32 sfxId);                                               // 0x3C3268
+void func_800B8D50(struct PlayState* play, struct Actor* actor, f32 arg2, s16 arg3, f32 arg4, u32 arg5);  // 0x503AC8
 void func_80169FDC(struct PlayState* play); // 0x227CB4, the void-out respawn
 // Where mm calls Animation_Change with an animation that MM3D holds by handle: it reads the animation through the
 // handle and changes to it with ANIMTAPER_NONE.
@@ -388,19 +391,42 @@ void EffectSsIceSmoke_Spawn(struct PlayState* play, Vec3f* pos, Vec3f* velocity,
 void Audio_MuteSeqPlayerBgmSub(s8 isMuted);                                                                // 0x487048
 // A copy of FUN_004ab850: the skeleton's current frame, wrapped forward by 0x58 when negative (MM3D only).
 f32 FUN_004d19ec(SkelAnime* skelAnime); // 0x4D19EC
+s32 Collider_SetSphere(struct PlayState* play, ColliderSphere* sphere, struct Actor* actor,
+                       ColliderSphereInit* src); // 0x2B4C70
 // MM3D's animation change for the scrubs: the 0x10-byte entry's change (0x26F484), then a flag on the
 // skeleton for one entry.
-void FUN_00315444(SkelAnime* skelAnime, AnimationInfoS* animationInfo, s32 animIndex);          // 0x315444
-void Environment_StartTime(void);                                                               // 0x33004C
-void Actor_PlaySeq_FlaggedKamaroDance(struct Actor* actor);                                     // 0x4C6F38
-void Environment_LerpAmbientColor(struct PlayState* play, Color_RGB8* to, f32 lerp);            // 0x1F4E2C
-s32 SurfaceType_IsWallDamage(CollisionContext* colCtx, CollisionPoly* poly, s32 bgId);          // 0x227BD8
-s32 SubS_ArePlayerAndActorFacing(struct PlayState* play, struct Actor* actor, void* data);      // 0x46B838
-s16 Inventory_GetSkullTokenCount(s16 sceneId);                                                  // 0x1DBEF8
-void Audio_PlayFanfare(u32 seqId, s32 arg1);                                                    // 0x21E10C
-void FUN_001d8a2c(s32 arg0);                                                                    // 0x1D8A2C
-s16 CutsceneManager_GetCutsceneCustomValue(s16 csId);                                           // 0x3B9058
-s16 CutsceneManager_GetLength(s16 csId);                                                        // 0x411C14
+void FUN_00315444(SkelAnime* skelAnime, AnimationInfoS* animationInfo, s32 animIndex);      // 0x315444
+void Environment_StartTime(void);                                                           // 0x33004C
+void Actor_PlaySeq_FlaggedKamaroDance(struct Actor* actor);                                 // 0x4C6F38
+void Environment_LerpAmbientColor(struct PlayState* play, Color_RGB8* to, f32 lerp);        // 0x1F4E2C
+s32 SurfaceType_IsWallDamage(CollisionContext* colCtx, CollisionPoly* poly, s32 bgId);      // 0x227BD8
+s32 SubS_ArePlayerAndActorFacing(struct PlayState* play, struct Actor* actor, void* data);  // 0x46B838
+s16 Inventory_GetSkullTokenCount(s16 sceneId);                                              // 0x1DBEF8
+void Audio_PlayFanfare(u32 seqId, s32 arg1);                                                // 0x21E10C
+void FUN_001d8a2c(s32 arg0);                                                                // 0x1D8A2C
+s16 CutsceneManager_GetCutsceneCustomValue(s16 csId);                                       // 0x3B9058
+s16 CutsceneManager_GetLength(s16 csId);                                                    // 0x411C14
+s32 Collider_InitSphere(struct PlayState* play, ColliderSphere* sphere);                    // 0x2658AC
+void FUN_004d06c0(struct PlayState* play);                                                  // 0x4D06C0
+s32 FUN_00231cb0(struct PlayState* play, s32 arg1, s32 arg2, s32 arg3, s32 arg4);           // 0x231CB0, MM3D's
+void DynaPoly_DeleteBgActor(struct PlayState* play, DynaCollisionContext* dyna, s32 bgId);  // 0x49957C
+s32 func_800B7128(struct Player* player);                                                   // 0x2364B4
+u8 FUN_0023d63c(struct PlayState* play);                                                    // 0x23D63C
+u16 Entrance_CreateFromSpawn(s32 spawn);                                                    // 0x3DCA94
+u32 SurfaceType_GetSceneExitIndex(CollisionContext* colCtx, CollisionPoly* poly, s32 bgId); // 0x222228
+// MM3D's: func_003B9C2C's form that takes the object slot; EnTest2_Update keeps the model it makes.
+void* FUN_004ee478(struct Actor* actor, struct PlayState* play, s32 objectSlot, s32 index, s32 arg4); // 0x4EE478
+// Called where mm calls Audio_MuteAllSeqExceptSystemAndOcarina (EnWarpTag_GrottoReturn); not confirmed as it.
+void FUN_001ea718(u16 duration); // 0x1EA718
+// MM3D's PlayerAnimation_PlayOnceSetSpeed: the player's skeleton first, then play and an animation index.
+void FUN_00228fcc(SkelAnime* skelAnime, struct PlayState* play, s32 animIndex, f32 playSpeed); // 0x228FCC
+// Where mm sets msgCtx.msgMode to MSGMODE_PAUSED (EnTest3_HandleTalk_LookAtPeephole).
+void FUN_00606b1c(struct MessageWindow* window, s32 arg1); // 0x606B1C
+void SubS_ChangeAnimationBySpeedInfo(SkelAnime* skelAnime, AnimationSpeedInfo* animationInfo, s32 nextAnimIndex,
+                                     s32* curAnimIndex); // 0x2A2A54
+// MM3D's: a test of the message window's state (+0x3DC); EnToto's spotlight check adds it.
+s32 FUN_001df924(struct MessageWindow* window);                                                 // 0x1DF924
+f32 OLib_Vec3fDist(Vec3f* a, Vec3f* b);                                                         // 0x1BF4A8
 void Scene_SetExitFade(struct PlayState* play);                                                 // 0x22A5E8
 s32 Play_SetCameraAtEyeUp(struct PlayState* play, s16 camId, Vec3f* at, Vec3f* eye, Vec3f* up); // 0x4A758C
 s32 Player_UpdateOverrideInput(struct PlayState* play, struct PlayerOverrideInputEntry* entry,
@@ -412,6 +438,9 @@ s16 Camera_ScaledStepToCeilS(s16 target, s16 cur, f32 stepScale, s16 minDiff); /
 f32 BgCheck_EntityRaycastFloor5_2(struct PlayState* play, CollisionContext* colCtx, CollisionPoly** outPoly, s32* bgId,
                                   struct Actor* actor, Vec3f* pos);                    // 0x22201C
 s32 SurfaceType_GetFloorType(CollisionContext* colCtx, CollisionPoly* poly, s32 bgId); // 0x22189C
+s32 BgCheck_EntityLineTest1(CollisionContext* colCtx, Vec3f* posA, Vec3f* posB, Vec3f* posResult,
+                            CollisionPoly** outPoly, s32 checkWall, s32 checkFloor, s32 checkCeil, s32 checkOneFace,
+                            s32* bgId); // 0x231C2C
 s32 BgCheck_CameraLineTest1(CollisionContext* colCtx, Vec3f* posA, Vec3f* posB, Vec3f* posResult,
                             CollisionPoly** outPoly, s32 checkWall, s32 checkFloor, s32 checkCeil, s32 checkOneFace,
                             s32* bgId);                             // 0x1C003C

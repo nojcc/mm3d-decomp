@@ -14,10 +14,15 @@ struct EnWarptag;
 typedef struct EnWarptag {
     /* 0x000 */ DynaPolyActor dyna;
     /* 0x20C */ char unk_20C[0x2];
-    /* 0x20E */ s16 unkValue15E;
+    /* 0x20E */ union {
+        s16 unkValue15E; // mm's union at its 0x15E
+        s16 grottoExitDelay;
+    };
 } EnWarptag;
 
 #define NA_SE_PL_WARP_PLATE 0x10001A8 // MM3D's id
+
+#define WARPTAG_GET_EXIT_INDEX(thisx) ((thisx)->params & 0x3F)
 
 void EnWarpTag_RespawnPlayer(EnWarptag* self, PlayState* play); // 0x574FD4
 

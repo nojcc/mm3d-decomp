@@ -214,12 +214,14 @@ typedef enum ColliderShape {
 #define AT_BOUNCED (1 << 2)     // had an AT collision with an AC_HARD collider
 #define AT_TYPE_PLAYER (1 << 3) // has player-aligned damage
 #define AT_TYPE_ENEMY (1 << 4)  // has enemy-aligned damage
+#define AT_TYPE_OTHER (1 << 5)  // has damage aligned with neither
 
 #define AC_NONE 0
 #define AC_ON (1 << 0)                // can have AC collisions
 #define AC_HIT (1 << 1)               // had an AC collision
 #define AC_HARD (1 << 2)              // AT colliders bounce off it
 #define AC_TYPE_PLAYER AT_TYPE_PLAYER // takes player-aligned damage
+#define AC_TYPE_OTHER AT_TYPE_OTHER   // takes damage aligned with neither
 #define SAC_ON (1 << 0)               // CollisionCheck_SetAT, SetAC and SetOC refuse new colliders
 #define AC_NO_DAMAGE (1 << 6)         // does not take damage
 #define AC_BOUNCED (1 << 7)           // an AT collider bounced off it
@@ -246,6 +248,7 @@ typedef enum ColliderShape {
 #define ELEM_MATERIAL_UNK1 1
 #define ELEM_MATERIAL_UNK2 2
 #define ELEM_MATERIAL_UNK4 4
+#define ELEM_MATERIAL_UNK5 5
 
 #define ATELEM_NONE 0
 #define ATELEM_ON (1 << 0)      // can have AT collisions

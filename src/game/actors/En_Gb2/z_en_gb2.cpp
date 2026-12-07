@@ -5,7 +5,9 @@
  * offers talk within 700 where mm's offers it within 300, and on the auto-accepted talk sets csIdIndex before it
  * clears unk_26C's 0x20 (mm's clears it first); func_80B11268 stores csIdList[0] before csIdIndex (mm's sets
  * csIdIndex first); func_80B0FEBC offers talk within 700 (mm's 300) and, after it ends the ocarina for the Song of
- * Healing, calls the MM3D-only FUN_001d8a2c(0). */
+ * Healing, calls the MM3D-only FUN_001d8a2c(0); func_80B10584 tests distance and offers talk at 700 (mm's 300), and
+ * for text 0x14E0 or 0x14E1 adds the MM3D-only Message_BombersNotebookQueueEvent(play, 0x12E, textId) after it sets
+ * actionFunc. */
 #include "game/actors/En_Gb2/z_en_gb2.h"
 
 extern "C" {
@@ -119,6 +121,20 @@ void func_80B0FEBC(EnGb2* self, PlayState* play) {
         self->actionFunc = func_80B0FFA8;
     } else if ((self->actor.xzDistToPlayer < 700.0f) || self->actor.isLockedOn) {
         Actor_OfferTalkNearColChkInfoCylinder(&self->actor, play);
+    }
+}
+
+void func_80B10584(EnGb2* self, PlayState* play) {
+    if (Actor_TalkOfferAccepted(&self->actor, &play->state)) {
+        Message_StartTextbox(play, self->textId, &self->actor);
+        self->actor.flags &= ~ACTOR_FLAG_TALK_OFFER_AUTO_ACCEPTED;
+        self->actionFunc = func_80B10634;
+        if ((self->textId == 0x14E0) || (self->textId == 0x14E1)) {
+            Message_BombersNotebookQueueEvent(play, 0x12E, self->textId);
+        }
+    } else if (self->actor.xzDistToPlayer < 700.0f) {
+        self->actor.flags |= ACTOR_FLAG_TALK_OFFER_AUTO_ACCEPTED;
+        Actor_OfferTalk(&self->actor, play, 700.0f);
     }
 }
 }

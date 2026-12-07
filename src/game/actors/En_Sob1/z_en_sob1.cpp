@@ -6,7 +6,10 @@
  * inlines it. MM3D's CutsceneManager_Queue and CutsceneManager_IsNext take a second argument (1 and 0). FUN_003b4df4 is
  * mm's EnSob1_LookToShelf; three game functions share its code, so the name waits for evidence.
  * EnSob1_ResetItemPosition is static: MM3D inlines it into EnSob1_ContinueShopping, which reads the player through
- * GET_PLAYER as mm does. */
+ * GET_PLAYER as mm does.
+ * EnSob1_SetupItemPurchased: mm's `msgMode = MSGMODE_TEXT_CLOSING; stateTimer = 4;` is
+ * FUN_001d17fc(MessageMgr_Get()->window, 1), and CutsceneManager_Queue takes MM3D's second argument.
+ */
 #include "game/actors/En_Sob1/z_en_sob1.h"
 
 extern "C" {
@@ -114,6 +117,21 @@ void EnSob1_ContinueShopping(EnSob1* self, PlayState* play) {
         Message_StartTextbox(play, self->welcomeTextId, &self->actor);
         EnSob1_SetupStartShopping(play, self, true);
         Actor_OfferTalkExchangeEquiCylinder(&self->actor, play, 200.0f, PLAYER_IA_MINUS1);
+    }
+}
+
+void EnSob1_SetupItemPurchased(EnSob1* self, PlayState* play) {
+    if ((Message_GetState(&play->msgCtx) == TEXT_STATE_DONE) && Message_ShouldAdvance(play)) {
+        FUN_001d17fc(MessageMgr_Get()->window, 1);
+        EnSob1_SetupAction(self, EnSob1_ItemPurchased);
+        if (self->cutsceneState == ENSOB1_CUTSCENESTATE_STOPPED) {
+            if (CutsceneManager_GetCurrentCsId() == CS_ID_GLOBAL_TALK) {
+                CutsceneManager_Stop(CS_ID_GLOBAL_TALK);
+            }
+            self->csId = self->lookToShopkeeperCsId;
+            CutsceneManager_Queue(self->csId, 1);
+        }
+        Actor_OfferTalkExchangeEquiCylinder(&self->actor, play, 400.0f, PLAYER_IA_MINUS1);
     }
 }
 }
