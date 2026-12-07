@@ -927,3 +927,6 @@ run,address,name,outcome,words_off,reason
 7,0030cb94,func_808B0358,match,,out-of-line copy of the setup func_808B07A8 inlines
 7,003eecdc,EnSyatekiOkuta_Hide,skipped,,"a nop after the end-frame check (FUN_004cfac0), as EnPp_Jump"
 7,0031123c,func_80A227C0,skipped,,helpers inlined into a different shape (a push-force check first) and two stray nops
+8,0055b190,EnPp_Jump,match,0,the nop after FUN_0022dc60's check is b82's own (run 7's skip was wrong); MM3D asks FUN_0022dc60 for animEndFrame where mm compares curFrame
+8,003eecdc,EnSyatekiOkuta_Hide,match,0,the nop after FUN_004cfac0's check is b82's own (run 7's skip was wrong); MM3D asks FUN_004cfac0 for skelAnime.endFrame
+8,003eedb0,EnSyatekiOkuta_DoNothing,match,0,split off EnSyatekiOkuta_Hide's piece; named by Hide's literal pool

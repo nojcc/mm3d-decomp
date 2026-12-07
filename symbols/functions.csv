@@ -867,6 +867,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 003e6b38,ObjWturn_AwaitInversion,,,
 003e7bcc,func_80AE9090,,,
 003e7cbc,ObjBlockstop_TryPlayCutscene,,,
+003e9180,EnPp_PointlessPosCheck,,,
 003eac9c,func_80B98728,,,
 003eb1fc,func_80B15F88,,,
 003eb880,FUN_003eb880,,func_80A1EAAC,"byte match with this counterpart; ambiguous: the game has a second copy for another actor; this one uses ObjSpinyroll's offsets (0x59A, 0x568)"
@@ -882,6 +883,8 @@ vaddr,name,mangled,candidate,candidate_evidence
 003ede58,func_80B02D58,,,
 003edf30,func_80BAD7F8,,,
 003ee34c,func_80BADD0C,,,
+003eecdc,EnSyatekiOkuta_Hide,
+003eedb0,EnSyatekiOkuta_DoNothing,
 003f04f4,OLib_Vec3fDistNormalize,,,
 003f0720,Actor_SpawnIceEffects,,,
 003f09d0,Actor_OtherIsTargeted,,,
@@ -1291,6 +1294,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0051689c,Math3D_PointDistSqToLine2DImpl,,,
 00516a0c,Animation_MorphToLoop,,,
 00516dd4,Animation_PlayLoopSetSpeed,,,
+00516e28,FUN_00516e28,
 0051719c,FUN_0051719c,,,
 0051731c,BgHakaTomb_DoNothing,,,
 00517744,FUN_00517744,,Math_ApproachF,mm's code without the test that the value differs from the target (the candidate list's pairing at ratio 1.00)
@@ -1366,6 +1370,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 005589f0,func_809AC6C0,,,
 00559104,func_80ADF520,,,
 0055aff4,EnMinislime_Bounce,,,
+0055b190,EnPp_Jump,,,
 0055c2bc,func_80894454,,,
 0055d094,EnMinislime_GrowAndShrink,,,
 00560a08,func_80BE60D0,,,
@@ -1386,6 +1391,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00570e94,ObjBlockstop_CheckForBlock,,,
 00570f50,func_80973CD8,,,
 005737d0,func_808B03C0,,,
+00574330,EnPp_Idle,,,
 005756c0,func_80BBB2C4,,,
 005780e4,FUN_005780e4,,func_80C0AC90,"byte match with this counterpart; ambiguous: 2 zeldaret functions and 2 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 0057a3d8,ObjSwprize_DoNothing,,,

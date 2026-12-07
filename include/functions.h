@@ -175,6 +175,8 @@ void Animation_MorphToLoop(SkelAnime* skelAnime, struct AnimationHeader* animati
 // Animation_MorphToPlayOnce by index, as Animation_MorphToLoop takes it.
 void FUN_0050f550(SkelAnime* skelAnime, struct AnimationHeader* animation); // 0x50F550, Animation_PlayOnce by index
 void FUN_00515538(SkelAnime* skelAnime, struct AnimationHeader* animation, f32 morphFrames); // 0x515538
+// Animation_PlayOnceSetSpeed by index: Animation_Change from frame 0 to the last frame, once, at playSpeed.
+void FUN_00516e28(SkelAnime* skelAnime, struct AnimationHeader* animation, f32 playSpeed); // 0x516E28
 // Animation_MorphToLoop by handle: Animation_Change at 1.0f from frame 0, looping.
 void FUN_005153c0(SkelAnime* skelAnime, struct AnimationHeader** animation, f32 morphFrames); // 0x5153C0
 void Animation_ChangeImpl(SkelAnime* skelAnime, struct AnimationHeader* animation, f32 playSpeed, f32 startFrame,

@@ -177,6 +177,16 @@ python3 tools/flag_probe.py --armcc tools_cache/armcc/4.1/b1454/bin/armcc.exe
 python3 tools/probes/float_copy.py --sites      # the game's float copies, placed and not
 ```
 
+## A NOP between a compare and its branch
+
+b82 itself puts a `nop` between a compare and the conditional branch that reads it in some functions, as in
+`bl FUN_004cfac0; cmp r0, #0; nop; beq`. 89 such sites sit in 54 placed functions, among them every end-frame
+check (FUN_0022dc60 or FUN_004cfac0) in placed C: EnOkuta_Float, EnOkuta_Appear, EnDg_SlowlyBackUpBeforeAttacking,
+EnDg_BarkAtGoron and EnGrasshopper_Dead. It is not a sign of a different compiler, and a function is not blocked by
+it: EnPp_Jump and EnSyatekiOkuta_Hide, skipped for it once, match from plain C. What makes b82 emit it is not
+settled. In probes it follows an earlier VFP compare that ends in a branch (`vmrs` then `bcs`), but 45 placed
+functions have it with no VFP compare at all.
+
 ## C++
 
 The game is C++ (`--cpp`), and its methods compile like its functions. A probe

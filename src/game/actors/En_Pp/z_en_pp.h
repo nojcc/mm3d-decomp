@@ -15,17 +15,23 @@ typedef void (*EnPpActionFunc)(struct EnPp*, PlayState*);
 
 typedef struct EnPp {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0xC58];
+    /* 0x1F8 */ SkelAnime skelAnime;
+    /* 0x280 */ char unk_280[0xBD0];
     /* 0xE50 */ EnPpActionFunc actionFunc;
-    /* 0xE54 */ char unk_E54[0x4];
+    /* 0xE54 */ s16 chargesInStraightLines; // If false, the Hiploop will instead charge directly at the player.
+    /* 0xE56 */ char unk_E56[0x2];
     /* 0xE58 */ s16 action;
     /* 0xE5A */ s16 timer;
     /* 0xE5C */ s16 secondaryTimer;
-    /* 0xE5E */ char unk_E5E[0x4];
+    /* 0xE5E */ char unk_E5E[0x2];
+    /* 0xE60 */ s16 targetRotY;
     /* 0xE62 */ union {
         s16 isCharging;
+        s16 hasLandedFromJump;
     } actionVar;
-    /* 0xE64 */ char unk_E64[0x11E];
+    /* 0xE64 */ char unk_E64[0x4];
+    /* 0xE68 */ f32 animEndFrame;
+    /* 0xE6C */ char unk_E6C[0x116];
     /* 0xF82 */ s16 drawDmgEffTimer;
     /* 0xF84 */ s16 drawDmgEffType;
     /* 0xF86 */ char unk_F86[0x12];
@@ -34,10 +40,14 @@ typedef struct EnPp {
 
 #define EN_PP_BODYPART_MAX 11
 #define EN_PP_ANIM_TURN_TO_FACE_PLAYER 7
+#define EN_PP_ACTION_IDLE 0
 #define EN_PP_ACTION_CHARGE 1
+#define EN_PP_ANIM_LAND 9
 
 void EnPp_ChangeAnim(EnPp* self, s32 animIndex); // 0x2F746C
 void EnPp_Charge(EnPp* self, PlayState* play);   // 0x54095C
+void EnPp_Idle(EnPp* self, PlayState* play);     // 0x574330
+void EnPp_PointlessPosCheck(EnPp* self);         // 0x3E9180
 
 #ifdef __cplusplus
 }
