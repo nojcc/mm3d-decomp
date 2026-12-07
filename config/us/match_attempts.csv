@@ -837,3 +837,19 @@ run,address,name,outcome,words_off,reason
 7,004726fc,func_80893A9C,match,,
 7,00388fcc,func_80BAD130,match,,
 7,002e3200,EnKujiya_TurnToOpen,match,,
+7,002bb31c,EnTrt_LookToShelf,match,,
+7,00577bfc,ObjWarpstone_PlayOpeningCutscene,skipped,,"MM3D's version differs in shape: it starts a textbox, calls 0x21A300 on three linked objects and drops the first branch's Math_StepToF; no ObjWarpstone unit yet"
+7,00526d38,EnInsect_Drown,near_miss,4,"rot.y's sum in r2 rather than r1, clamp constant load scheduled before the store"
+7,002e4f88,EnMs_Init,skipped,,"needs the init chain and cylinder init data placed and MM3D's skeleton init (0x222064, with a flag set at 0x20) identified"
+7,0029bb70,EnTrt_GivenRedPotionForKoume,near_miss,8,"NULL player's stateFlags2 address loaded from the pool in the game, built as 0x11000+0xDB4 here"
+7,0026aa18,func_80AD3CEC,match,,
+7,004913c8,func_80966BF4,match,,
+7,002869a8,func_80A1EC38,skipped,,"inlines func_80A1E6D4 and func_80A1EA10, which read a data table at 0x286A88's target not yet named; calls func_80A1DE84, itself a near miss"
+7,002dc49c,EnDg_SlowlyBackUpBeforeAttacking,match,,
+7,002d24d0,ObjSwitch_LargeFloorSwitchDown,skipped,,MM3D adds a collision disable (FUN_004d66a0) behind an unknown byte at 0x322 before mm's body; no ObjSwitch unit yet
+7,003dd3ac,TGSw_Die,match,,
+7,0033b3e0,EnPametfrog_LandOnSnapper,near_miss,19,the zero for subCamId and unk_281 is kept in r7 across the calls; the game sets it again for each store
+7,004e5a48,ObjKendoKanban_Update,match,,
+7,0056d2ec,EnBbfall_WaitForPlayer,match,,
+7,0046c708,func_80BE64C0,match,,
+7,00317f6c,func_80C081C8,match,,

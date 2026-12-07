@@ -94,7 +94,12 @@ typedef struct PlayState {
     /* 0x8668 */ int16_t minigamePoints; // mm's interfaceCtx.minigamePoints (EffectSsExtra_Update)
     /* 0x866A */ char unk_866A[0x8];
     /* 0x8672 */ int16_t aButtonAlpha; // PlayActionIcon_Update fades the A button toward it; not run
-    /* 0x8674 */ char unk_8674[0xDC4];
+    /* 0x8674 */ char unk_8674[0x92];
+    /* 0x8706 */ uint8_t changeLightNextConfig; // mm's envCtx.changeLightNextConfig (func_80966BF4)
+    /* 0x8707 */ uint8_t changeLightEnabled;    // mm's envCtx.changeLightEnabled
+    /* 0x8708 */ uint16_t changeLightTimer;     // mm's envCtx.changeLightTimer
+    /* 0x870A */ uint16_t changeDuration;       // mm's envCtx.changeDuration
+    /* 0x870C */ char unk_870C[0xD2C];
     /* 0x9438 */ ObjectContext objectCtx; // SubS_GetObjectSlot passes it to Object_GetSlot
     /* 0x943C */ char unk_943C[0x2E24];
     /* 0xC260 */ int8_t roomNum; // the room in play

@@ -11,11 +11,23 @@ extern "C" {
 
 typedef struct EnTrt2 {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0xDF0];
+    /* 0x1F8 */ char unk_1F8[0xC];
+    /* 0x204 */ SkelAnime skelAnime;
+    /* 0x28C */ char unk_28C[0xD5C];
     /* 0xFE8 */ u16 unk_FE8; // mm's unk_3A8
     /* 0xFEA */ char unk_FEA[0x8];
     /* 0xFF2 */ s16 unk_FF2; // mm's unk_3B2
+    /* 0xFF4 */ char unk_FF4[0x24];
+    /* 0x1018 */ u8 unk_1018; // mm's unk_3D8
 } EnTrt2;
+
+typedef enum Trt2Animation {
+    /* 6 */ TRT2_ANIM_HOVER = 6
+} Trt2Animation;
+
+extern struct AnimationInfo sEnTrt2AnimationInfo[]; // 0x006865EC, mm's sAnimationInfo
+
+void EnTrt2_ChangeAnim(SkelAnime* skelAnime, struct AnimationInfo* animInfo, s32 animIndex); // 0x5305B0
 
 #ifdef __cplusplus
 }

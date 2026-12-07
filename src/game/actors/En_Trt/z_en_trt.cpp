@@ -1,7 +1,8 @@
 /* armcc 5.04 b82 matched TU. */
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Trt/z_en_trt.c.
- * Function bodies unchanged but for `this`, which is `self` in C++ as in zeldaret/oot3d. */
+ * Function bodies unchanged but for `this`, which is `self` in C++ as in zeldaret/oot3d. EnTrt_GetItemTextId is static:
+ * MM3D inlines it. MM3D's CutsceneManager_Queue and CutsceneManager_IsNext take a second argument (1 and 0). */
 #include "game/actors/En_Trt/z_en_trt.h"
 
 extern "C" {
@@ -71,6 +72,69 @@ void EnTrt_TryToGiveRedPotion(EnTrt* self, PlayState* play) {
             self->textId = 0x972;
             Message_StartTextbox(play, self->textId, &self->actor);
         }
+    }
+}
+#endif
+
+static u16 EnTrt_GetItemTextId(EnTrt* self) {
+    EnGirlA* item = self->items[self->cursorIndex];
+
+    if ((item->actor.params == SI_POTION_BLUE) && !(self->flags & ENTRT_GIVEN_MUSHROOM)) {
+        return 0x880;
+    }
+    return item->actor.textId;
+}
+
+void EnTrt_LookToShelf(EnTrt* self, PlayState* play) {
+    if (self->cutsceneState == ENTRT_CUTSCENESTATE_PLAYING) {
+        CutsceneManager_Stop(self->csId);
+        self->cutsceneState = ENTRT_CUTSCENESTATE_STOPPED;
+    }
+    if (self->cutsceneState == ENTRT_CUTSCENESTATE_STOPPED) {
+        if (CutsceneManager_GetCurrentCsId() == CS_ID_GLOBAL_TALK) {
+            CutsceneManager_Stop(CS_ID_GLOBAL_TALK);
+        }
+        self->csId = self->lookToShelfCsId;
+        CutsceneManager_Queue(self->csId, 1);
+        self->cutsceneState = ENTRT_CUTSCENESTATE_WAITING;
+    } else if (self->cutsceneState == ENTRT_CUTSCENESTATE_WAITING) {
+        if (CutsceneManager_IsNext(self->csId, 0)) {
+            CutsceneManager_StartWithPlayerCsAndSetFlag(self->csId, &self->actor);
+            self->cutsceneState = ENTRT_CUTSCENESTATE_PLAYING;
+            EnTrt_UpdateCursorPos(play, self);
+            self->actionFunc = EnTrt_BrowseShelf;
+            Message_ContinueTextbox(play, EnTrt_GetItemTextId(self));
+        } else {
+            CutsceneManager_Queue(self->csId, 1);
+        }
+    }
+}
+
+#ifdef NON_MATCHING
+// 1 word short: the game loads the NULL player's &stateFlags2 (0x11DB4) from the literal pool where this builds it as
+// 0x11000 plus 0xDB4 in the load and store.
+void EnTrt_GivenRedPotionForKoume(EnTrt* self, PlayState* play) {
+    //! @bug: player is set to NULL not PLAYER
+    Player* player = NULL;
+
+    if ((Message_GetState(&play->msgCtx) == TEXT_STATE_DONE) && Message_ShouldAdvance(play)) {
+        if (self->cutsceneState == ENTRT_CUTSCENESTATE_STOPPED) {
+            if (CutsceneManager_IsNext(self->csId, 0)) {
+                CutsceneManager_StartWithPlayerCsAndSetFlag(self->csId, &self->actor);
+                player->stateFlags2 |= PLAYER_STATE2_20000000;
+                //! @bug: EnTrt_ContinueShopping gets overwritten by EnTrt_ItemGiven
+                self->actionFunc = EnTrt_ContinueShopping;
+                self->cutsceneState = ENTRT_CUTSCENESTATE_PLAYING;
+            } else {
+                if (CutsceneManager_GetCurrentCsId() == CS_ID_GLOBAL_TALK) {
+                    CutsceneManager_Stop(CS_ID_GLOBAL_TALK);
+                }
+                self->csId = self->lookToShopkeeperCsId;
+                CutsceneManager_Queue(self->csId, 1);
+            }
+        }
+        Actor_OfferTalkExchangeEquiCylinder(&self->actor, play, 400.0f, PLAYER_IA_MINUS1);
+        self->actionFunc = EnTrt_ItemGiven;
     }
 }
 #endif

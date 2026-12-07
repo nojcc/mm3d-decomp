@@ -4,6 +4,7 @@
 #define MM3D_Z_EN_TRT_H
 
 #include "global.h"
+#include "game/actors/En_GirlA/z_en_girla.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -24,8 +25,11 @@ typedef struct EnTrt {
     /* 0x0000 */ Actor actor;
     /* 0x01F8 */ EnTrtActionFunc actionFunc;
     /* 0x01FC */ char unk_1FC[0xD7C];
-    /* 0x0F78 */ u16 cutsceneState;
-    /* 0x0F7A */ char unk_F7A[0xA0];
+    /* 0x0F78 */ s16 cutsceneState;
+    /* 0x0F7A */ char unk_F7A[0xA];
+    /* 0x0F84 */ EnGirlA* items[3];
+    /* 0x0F90 */ u8 cursorIndex;
+    /* 0x0F91 */ char unk_F91[0x89];
     /* 0x101A */ s16 blinkTimer;
     /* 0x101C */ s16 eyeTexIndex;
     /* 0x101E */ char unk_101E[0x6];
@@ -33,11 +37,22 @@ typedef struct EnTrt {
     /* 0x1026 */ char unk_1026[0x24];
     /* 0x104A */ u16 textId;
     /* 0x104C */ u16 prevTextId;
+    /* 0x104E */ char unk_104E[0x4];
+    /* 0x1052 */ s16 lookToShelfCsId;
+    /* 0x1054 */ s16 lookToShopkeeperCsId;
+    /* 0x1056 */ char unk_1056[0x1C];
+    /* 0x1072 */ u16 flags;
 } EnTrt;
+
+#define ENTRT_GIVEN_MUSHROOM (1 << 1)
 
 #define WEEKEVENTREG_FAILED_RECEIVED_RED_POTION_FOR_KOUME_SHOP PACK_WEEKEVENTREG_FLAG(85, 0x08)
 
 void EnTrt_EndInteraction(PlayState* play, EnTrt* self);        // 0x2ED4EC
+void EnTrt_UpdateCursorPos(PlayState* play, EnTrt* self);       // 0x3DD494
+void EnTrt_BrowseShelf(EnTrt* self, PlayState* play);           // 0x3B5E94
+void EnTrt_ContinueShopping(EnTrt* self, PlayState* play);      // 0x40CEA4
+void EnTrt_ItemGiven(EnTrt* self, PlayState* play);             // 0x2BB654
 void EnTrt_TryToGiveRedPotion(EnTrt* self, PlayState* play);    // 0x43AC6C
 void EnTrt_GiveRedPotionForKoume(EnTrt* self, PlayState* play); // 0x2ED2EC
 void EnTrt_EndConversation(EnTrt* self, PlayState* play);       // 0x29BC54
