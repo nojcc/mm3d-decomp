@@ -10,9 +10,9 @@ rank marks it blocked by the compiler and ranks it below the rest; tools/probes/
                arrives in s0-s15, so an argument read from the caller's stack is an integer or a pointer.
 
 A **core-register float copy** is an LDR from [Rn, #imm] whose register is then stored (STR) within the next nine
-instructions with no branch between, where the same function also reads [Rn, #imm] with VLDR, so the field is a
-float, or (actor_field_copies) where both fields are f32 fields of Actor reached through the function's first
-argument (or one of them and a stack slot), or loaded off another Actor and stored to a field of the function's own, so
+instructions with no branch and no other write to the register between, where the same function also reads
+[Rn, #imm] with VLDR, so the field is a float, or (actor_field_copies) where both fields are f32 fields of Actor
+reached through the function's first argument (or one of them and a stack slot), or loaded off another Actor and stored to a field of the function's own, so
 the Actor's layout types them. A **pure VFP copy** is a VLDR whose register is stored (VSTR) with no VFP instruction reading it first.
 """
 
@@ -82,6 +82,33 @@ def _arg0_bases(ws):
     return saved
 
 
+def _overwrites(w, r):
+    """Whether an instruction other than a store may write core register r: a load into it (LDR, LDRH, LDRB,
+    LDM), a data-processing or multiply instruction with r as its destination, or a VMOV or MRC into it. A
+    loaded field is not copied when its register is overwritten before the store, as when EnLookNuts_RunToPlayer
+    compares xzDistToPlayer in r0 and then stores a 0 from r0."""
+    cond = w >> 28
+    if cond == 15:
+        return False
+    op = (w >> 25) & 7
+    if op in (0, 1):
+        if op == 0 and (w >> 4) & 0xF == 9 and not (w >> 23) & 3:  # MUL, MLA
+            return (w >> 16) & 15 == r
+        if op == 0 and (w >> 7) & 1 and (w >> 4) & 1:  # LDRH, LDRSH, LDRSB, LDRD
+            return bool((w >> 20) & 1) and (w >> 12) & 15 == r
+        dp = (w >> 21) & 15
+        if 8 <= dp <= 11:  # TST, TEQ, CMP, CMN (or MRS, MSR, BX)
+            return (w >> 20) & 1 == 0 and dp in (8, 10) and (w >> 12) & 15 == r  # MRS
+        return (w >> 12) & 15 == r
+    if op in (2, 3):
+        return bool((w >> 20) & 1) and (w >> 12) & 15 == r
+    if op == 4:
+        return bool((w >> 20) & 1) and bool((w >> r) & 1)
+    if op == 7 and (w >> 24) & 1 == 0 and (w >> 4) & 1 and (w >> 20) & 1:  # VMOV core <- single, MRC
+        return (w >> 12) & 15 == r
+    return False
+
+
 def _writes_r0(w):
     """Whether an instruction may write r0: a call, a load into r0, or a data-processing instruction with Rd r0."""
     if (w >> 25) & 7 == 5:
@@ -115,7 +142,7 @@ def actor_field_copies(ws):
                     if (v >> 23) & 1 and (v & 0xFFF) in ACTOR_F32 and (v >> 16) & 15 in saved:
                         n += 1
                     break
-                if (v >> 25) & 7 == 5 or (y and y[0] == "l" and y[1] == x[1]):
+                if (v >> 25) & 7 == 5 or _overwrites(v, x[1]):
                     break
         if x and x[0] == "l" and (w >> 23) & 1 and (w & 0xFFF) in ACTOR_F32 and base != 15:
             own = base in saved or (base == 0 and r0)
@@ -133,7 +160,7 @@ def actor_field_copies(ws):
                     ):
                         n += 1
                     break
-                if (v >> 25) & 7 == 5:
+                if (v >> 25) & 7 == 5 or _overwrites(v, x[1]):
                     break
         if r0 and _writes_r0(w):
             r0 = False
@@ -167,7 +194,7 @@ def scan(img, addr, code_size):
                 if y and y[0] == "s" and y[1] == x[1]:
                     core += 1
                     break
-                if (v >> 25) & 7 == 5:
+                if (v >> 25) & 7 == 5 or _overwrites(v, x[1]):
                     break
     return core, vfp
 

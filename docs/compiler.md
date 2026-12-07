@@ -162,7 +162,7 @@ register, or spills it when none is free. Near misses for this reason: `EffectSs
 **Finding them.** `tools/float_copies.py` detects all three patterns: `core-copy` (a float field through
 a core register: a field the function also reads with VLDR, or one of the Actor's f32 fields reached
 through its first argument and stored to another or to the stack, so a copy with no float use in the
-function, home.pos.y to world.pos.y or world.pos.y to a local Vec3f, is found too), `struct-vfp` (a VLDMIA of two or more single registers stored by a VSTMIA of the same
+function, home.pos.y to world.pos.y or world.pos.y to a local Vec3f, is found too; the register must reach the store unchanged, so a field only compared before its register is reused is not a copy), `struct-vfp` (a VLDMIA of two or more single registers stored by a VSTMIA of the same
 registers within six instructions) and `int-vfp` (a VLDR from the caller's stack, past the frame the
 prologue built, whose register is only stored afterwards: under the hard-float calling convention a float
 argument arrives in s0-s15, so a stack argument is an integer or a pointer). None of the three occurs in
