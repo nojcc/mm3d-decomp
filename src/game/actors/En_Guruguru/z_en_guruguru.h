@@ -1,0 +1,38 @@
+// Guru-Guru, the music box man. From zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
+// src/overlays/actors/ovl_En_Guruguru/z_en_guruguru.h, as far as the functions in this directory read it.
+#ifndef MM3D_Z_EN_GURUGURU_H
+#define MM3D_Z_EN_GURUGURU_H
+
+#include "global.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+struct EnGuruguru;
+
+typedef void (*EnGuruguruActionFunc)(struct EnGuruguru*, PlayState*);
+
+// MM3D's offsets.
+typedef struct EnGuruguru {
+    /* 0x000 */ Actor actor;
+    /* 0x1F8 */ SkelAnime skelAnime;
+    /* 0x280 */ char unk_280[0x7A4];
+    /* 0xA24 */ EnGuruguruActionFunc actionFunc;
+    /* 0xA28 */ char unk_A28[0x1C];
+    /* 0xA44 */ s16 unk268; // mm's name, after its offset there
+    /* 0xA46 */ char unk_A46[0xA];
+    /* 0xA50 */ s16 textIdIndex;
+    /* 0xA52 */ char unk_A52[0x5A];
+    /* 0xAAC */ s16 unk_AAC; // MM3D's: the text id just offered
+    /* 0xAAE */ s16 unk_AAE; // MM3D's: the text index just offered
+} EnGuruguru;
+
+void func_80BC7520(EnGuruguru* self, PlayState* play); // 0x443C00
+void func_80BC7440(EnGuruguru* self, PlayState* play); // 0x2C4498
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif

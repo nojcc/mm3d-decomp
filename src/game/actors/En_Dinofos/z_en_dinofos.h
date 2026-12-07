@@ -34,11 +34,16 @@ typedef struct EnDinofos {
         s16 timer2;
         s16 idleTimer;
     };
-    /* 0xAB4 */ char unk_AB4[0xD0];
+    /* 0xAB4 */ char unk_AB4[0xB8];
+    /* 0xB6C */ Vec3f jawPos; // mm's bodyPartsPos[DINOFOS_BODYPART_JAW]
+    /* 0xB78 */ char unk_B78[0xC];
     /* 0xB84 */ ColliderJntSph bodyAndFireCollider;
-    /* 0xBA4 */ char unk_BA4[0x2D0];
+    /* 0xBA4 */ ColliderJntSphElement bodyAndFireColliderElements[9];
     /* 0xE74 */ ColliderQuad knifeCollider;
 } EnDinofos;
+
+#define DINOFOS_COLLIDER_FIRE_START_INDEX 6
+#define NA_SE_EN_DODO_J_FIRE 0x100046A // MM3D's id, flag folded in
 
 // mm's gDinolfosJumpAnim and gDinolfosAttackAnim, indices
 #define EN_DINOFOS_ANIM_JUMP ((struct AnimationHeader*)5)
@@ -50,6 +55,9 @@ void EnDinofos_JumpSlash(EnDinofos* self, PlayState* play);        // 0x2A6B8C
 void EnDinofos_SetupLand(EnDinofos* self);                         // 0x300434
 void EnDinofos_StartBreatheFire(EnDinofos* self, PlayState* play); // 0x33704C
 void EnDinofos_Land(EnDinofos* self, PlayState* play);             // 0x55C1E4
+
+void EnDinofos_EndBreatheFire(EnDinofos* self, PlayState* play); // 0x2C2DF4
+void EnDinofos_BreatheFire(EnDinofos* self, PlayState* play);    // 0x5583D0
 
 #ifdef __cplusplus
 }

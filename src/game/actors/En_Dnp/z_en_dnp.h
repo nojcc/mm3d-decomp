@@ -13,6 +13,8 @@ typedef struct EnDnp {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ char unk_1F8[0xD14];
     /* 0xF0C */ u16 unk_F0C; // mm's unk_322
+    /* 0xF0E */ char unk_F0E[0x8];
+    /* 0xF16 */ s16 unk_F16; // mm's unk_32E
 } EnDnp;
 
 #ifdef __cplusplus

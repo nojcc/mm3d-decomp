@@ -1,0 +1,43 @@
+// The Shellblade. From zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
+// src/overlays/actors/ovl_En_Sb/z_en_sb.h, as far as the functions in this directory read it.
+#ifndef MM3D_Z_EN_SB_H
+#define MM3D_Z_EN_SB_H
+
+#include "global.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+struct EnSb;
+
+typedef void (*EnSbActionFunc)(struct EnSb*, PlayState*);
+
+// MM3D's offsets.
+typedef struct EnSb {
+    /* 0x000 */ Actor actor;
+    /* 0x1F8 */ char unk_1F8[0x4];
+    /* 0x1FC */ SkelAnime skelAnime;
+    /* 0x284 */ char unk_284[0x210];
+    /* 0x494 */ EnSbActionFunc actionFunc;
+    /* 0x498 */ char unk_498[0x5A];
+    /* 0x4F2 */ s16 state; // SHELLBLADE_*
+} EnSb;
+
+#define SHELLBLADE_OPEN 0
+#define SHELLBLADE_BOUNCE 4
+
+// The animations, by index: mm's object_sb_Anim_000194 and object_sb_Anim_0000B4.
+#define SB_ANIM_OPEN ((struct AnimationHeader*)1)
+#define SB_ANIM_BOUNCE ((struct AnimationHeader*)4)
+
+void EnSb_Open(EnSb* self, PlayState* play);   // 0x51E1D8
+void EnSb_Bounce(EnSb* self, PlayState* play); // 0x26A3C8
+void EnSb_Idle(EnSb* self, PlayState* play);   // 0x51E2B4
+void EnSb_Lunge(EnSb* self, PlayState* play);  // 0x26A2F8
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif

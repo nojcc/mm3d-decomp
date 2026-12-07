@@ -9,11 +9,23 @@
 extern "C" {
 #endif
 
+struct EnMinifrog;
+
+typedef void (*EnMinifrogActionFunc)(struct EnMinifrog*, PlayState*);
+
 typedef struct EnMinifrog {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0xAA0];
+    /* 0x1F8 */ char unk_1F8[0xA9C];
+    /* 0xC94 */ EnMinifrogActionFunc actionFunc;
     /* 0xC98 */ struct EnMinifrog* frog;
+    /* 0xC9C */ s16 frogIndex;
+    /* 0xC9E */ s16 jumpState;
+    /* 0xCA0 */ s16 timer;
+    /* 0xCA2 */ u16 flags; // 0x400 is MM3D's own
 } EnMinifrog;
+
+void EnMinifrog_Jump(EnMinifrog* self);                              // 0x248030
+void EnMinifrog_YellowFrogDialog(EnMinifrog* self, PlayState* play); // 0x383B18
 
 #ifdef __cplusplus
 }

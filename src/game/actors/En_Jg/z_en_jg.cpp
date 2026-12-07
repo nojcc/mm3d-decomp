@@ -1,7 +1,8 @@
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Jg/z_en_jg.c.
  * Function bodies unchanged but for `this`, which is `self` in C++ as in zeldaret/oot3d; EnJg_GoronShrineIdle inlines
- * EnJg_GetStartingConversationTextId, static here. */
+ * EnJg_GetStartingConversationTextId, static here. EnJg_GetNextTextId queues the cutscene with MM3D's second argument,
+ * 1. */
 #include "game/actors/En_Jg/z_en_jg.h"
 
 extern "C" {
@@ -54,6 +55,131 @@ void EnJg_GoronShrineIdle(EnJg* self, PlayState* play) {
     } else if ((self->actor.xzDistToPlayer < 100.0f) || self->actor.isLockedOn) {
         Actor_OfferTalkNearColChkInfoCylinder(&self->actor, play);
         self->textId = EnJg_GetStartingConversationTextId(self, play);
+    }
+}
+
+s32 EnJg_GetNextTextId(EnJg* self) {
+    switch (self->textId) {
+        case 0xDAC:       // What was I doing?
+            return 0xDAD; // I must hurry!
+
+        case 0xDAE:       // Do you have business with the Elder?
+            return 0xDB0; // It's this cold snap
+
+        case 0xDB0:       // It's this cold snap
+            return 0xDB3; // As Elder, I must do something
+
+        case 0xDB3:       // As Elder, I must do something
+            return 0xDB4; // This is our problem (first)
+
+        case 0xDB6:       // "Hunh???"
+            return 0xDB7; // You're Darmani!
+
+        case 0xDB7:       // You're Darmani!
+            return 0xDBA; // I've been made a fool of!
+
+        case 0xDBA:       // I've been made a fool of!
+            return 0xDBB; // If I can see past the illusion, you'll vanish
+
+        case 0xDBB:       // If I can see past the illusion, you'll vanish
+        case 0xDBC:       // Following me won't do you any good
+            return 0xDC6; // I am counting on you
+
+        case 0xDCB:       // Welcome to spring
+            return 0xDCC; // We're holding the Goron Races
+
+        case 0xDDE:       // Come back after entering the race
+            return 0xDDF; // My son is waiting for you
+
+        case 0xDDF:       // My son is waiting for you
+            return 0xDE0; // Go beyond Twin Islands Cave
+
+        case 0xDCD:       // I've been waiting impatiently for you
+            return 0xDCE; // I heard you sealed the blizzard
+
+        case 0xDCE:       // I heard you sealed the blizzard
+            return 0xDCF; // Spring has come thanks to you
+
+        case 0xDCF: // Spring has come thanks to you
+            self->focusedShrineGoronParam = 3;
+            if (CutsceneManager_GetCurrentCsId() == CS_ID_GLOBAL_TALK) {
+                CutsceneManager_Stop(CS_ID_GLOBAL_TALK);
+            }
+            CutsceneManager_Queue(self->csId, 1);
+            self->actionFunc = EnJg_GoronShrineCheer;
+            return 0xDD0; // The greatest Goron hero of all?
+
+        case 0xDD0: // The greatest Goron hero of all?
+            EnJg_SetupGoronShrineCheer(self);
+            return 0xDD1; // "Darmani!"
+
+        case 0xDD1: // "Darmani!"
+            switch (self->focusedShrineGoronParam) {
+                case 3:
+                    self->focusedShrineGoronParam = 4;
+                    EnJg_SetupGoronShrineCheer(self);
+                    return 0xDD2; // The immortal Goron?
+
+                case 4:
+                    self->focusedShrineGoronParam = 5;
+                    EnJg_SetupGoronShrineCheer(self);
+                    return 0xDD3; // The star we wish upon?
+
+                case 5:
+                    self->focusedShrineGoronParam = 6;
+                    EnJg_SetupGoronShrineCheer(self);
+                    return 0xDD4; // "Darmani, greatest of Gorons!"
+
+                default:
+                    return 0xDD4; // "Darmani, greatest of Gorons!"
+            }
+            break;
+
+        case 0xDD2: // The immortal Goron?
+            EnJg_SetupGoronShrineCheer(self);
+            return 0xDD1; // "Darmani!"
+
+        case 0xDD3: // The star we wish upon?
+            EnJg_SetupGoronShrineCheer(self);
+            return 0xDD1; // "Darmani!"
+
+        case 0xDD4: // "Darmani, greatest of Gorons!"
+            EnJg_SetupGoronShrineCheer(self);
+            return 0xDD5; // "Greatest of Gorons!"
+
+        case 0xDD5: // "Greatest of Gorons!"
+            self->focusedShrineGoronParam = 7;
+            EnJg_SetupGoronShrineCheer(self);
+            return 0xDD6; // Darmani, greatest in the world!
+
+        case 0xDD6: // Darmani, greatest in the world!
+            EnJg_SetupGoronShrineCheer(self);
+            return 0xDD7; // "Greatest in the world!"
+
+        case 0xDD7: // "Greatest in the world!"
+            self->focusedShrineGoronParam = 10;
+            EnJg_SetupGoronShrineCheer(self);
+            self->flags &= ~FLAG_SHRINE_GORON_ARMS_RAISED;
+            return 0xDD8; // My son went to see the races
+
+        case 0xDD8:       // My son went to see the races
+            return 0xDD9; // I yield to a younger one
+
+        case 0xDD9:       // I yield to a younger one
+            return 0xDDA; // A Goron who takes care of all
+
+        case 0xDDA:       // A Goron who takes care of all
+            return 0xDDB; // The chosen one, Darmani!
+
+        case 0xDDB:       // The chosen one, Darmani!
+            return 0xDDC; // Everyone would accept you
+
+        case 0xDDC: // Everyone would accept you
+            SET_WEEKEVENTREG(WEEKEVENTREG_77_80);
+            return 0xDDD; // Think it over slowly
+
+        default:
+            return 0;
     }
 }
 }

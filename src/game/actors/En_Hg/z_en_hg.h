@@ -9,9 +9,52 @@
 extern "C" {
 #endif
 
+struct EnHg;
+
+typedef void (*EnHgActionFunc)(struct EnHg*, PlayState*);
+
 typedef struct EnHg {
     /* 0x000 */ Actor actor;
-} EnHg; // size = 0x1F8 (at least)
+    /* 0x1F8 */ char unk_1F8[0x58]; // collider
+    /* 0x250 */ SkelAnime skelAnime;
+    /* 0x2D8 */ char unk_2D8[0x8];
+    /* 0x2E0 */ EnHgActionFunc actionFunc;
+    /* 0x2E4 */ char unk_2E4[0x30];
+    /* 0x314 */ s32 csIdIndex;
+    /* 0x318 */ s32 animIndex;
+    /* 0x31C */ char unk_31C[0x75C];
+    /* 0xA78 */ u16 csIdList[4];
+} EnHg;
+
+typedef enum EnHgCsIndex {
+    /* 0 */ HG_CS_FIRST_ENCOUNTER,
+    /* 1 */ HG_CS_GET_MASK,
+    /* 2 */ HG_CS_SUBSEQUENT_ENCOUNTER,
+    /* 3 */ HG_CS_SONG_OF_HEALING
+} EnHgCsIndex;
+
+typedef enum EnHgAnimation {
+    /* 0 */ HG_ANIM_IDLE,
+    /* 1 */ HG_ANIM_LURCH_FORWARD,
+    /* 2 */ HG_ANIM_RECOIL,
+    /* 3 */ HG_ANIM_LEAN_FORWARD,
+    /* 4 */ HG_ANIM_REACH_FORWARD,
+    /* 5 */ HG_ANIM_CURL_UP,
+    /* 6 */ HG_ANIM_CROUCHED_PANIC,
+    /* 7 */ HG_ANIM_PANIC,
+    /* 8 */ HG_ANIM_MAX
+} EnHgAnimation;
+
+#define CS_CMD_ACTOR_CUE_484 484
+#define NA_SE_EN_HALF_REDEAD_TRANS 0x1000723           // MM3D's id
+#define NA_SE_EN_HALF_REDEAD_LOOP_FLAGGED 0x1000720    // MM3D's NA_SE_EN_HALF_REDEAD_LOOP - SFX_FLAG
+#define NA_SE_EN_HALF_REDEAD_SCREAME_FLAGGED 0x1000722 // MM3D's NA_SE_EN_HALF_REDEAD_SCREAME - SFX_FLAG
+#define WEEKEVENTREG_75_20 PACK_WEEKEVENTREG_FLAG(75, 0x20)
+
+extern AnimationInfo sEnHgAnimationInfo[]; // 0x00678A38, mm's sAnimationInfo
+
+void EnHg_Wait(EnHg* self, PlayState* play);           // 0x243FC0
+void EnHg_HandleCutscene(EnHg* self, PlayState* play); // 0x243CAC
 
 void EnHg_SetupChasePlayer(EnHg* self); // 0x45A06C
 

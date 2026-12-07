@@ -39,7 +39,8 @@ typedef struct EnKaizoku {
     /* 0xE00 */ u8 animationsDisabled;
     /* 0xE01 */ char unk_E01[0x3];
     /* 0xE04 */ f32 animEndFrame;
-    /* 0xE08 */ char unk_E08[0x30];
+    /* 0xE08 */ f32 circlingRate;
+    /* 0xE0C */ char unk_E0C[0x2C];
     /* 0xE38 */ Vec3f bodyPartsPos[KAIZOKU_BODYPART_MAX];
     /* 0xEEC */ char unk_EEC[0x10];
     /* 0xEFC */ ColliderCylinder bodyCollider; // MM3D's cylinder is 0xC bytes larger, so what follows is 0xC later
@@ -91,6 +92,10 @@ extern u16 sKaizokuTextIds[]; // 0x0067B2D4
 void EnKaizoku_ChangeAnim(EnKaizoku* self, s32 animIndex);   // 0x2F6234
 void EnKaizoku_PlayerLoss(EnKaizoku* self, PlayState* play); // 0x2C6A14
 void EnKaizoku_SpinAttack(EnKaizoku* self, PlayState* play); // 0x37D658
+
+#define KAIZOKU_ANIM_SIDESTEP 3
+
+void EnKaizoku_SpinDodge(EnKaizoku* self, PlayState* play); // 0x53ADAC
 
 #ifdef __cplusplus
 }

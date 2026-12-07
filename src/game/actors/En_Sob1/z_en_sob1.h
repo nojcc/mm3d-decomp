@@ -10,6 +10,12 @@
 extern "C" {
 #endif
 
+// MM3D reads only isEnabled, at mm's offset.
+typedef struct StickDirectionPrompt {
+    /* 0x00 */ char unk_00[0x34];
+    /* 0x34 */ s32 isEnabled;
+} StickDirectionPrompt; // size = 0x38
+
 struct EnSob1;
 
 typedef void (*EnSob1ActionFunc)(struct EnSob1*, PlayState*);
@@ -22,12 +28,19 @@ typedef struct EnSob1 {
     /* 0xBF4 */ EnGirlA* items[3]; // on the shelf as 2 1 0
     /* 0xC00 */ char unk_C00[0x2E];
     /* 0xC2E */ u8 cursorIndex;
-    /* 0xC2F */ char unk_C2F[0x7B];
+    /* 0xC2F */ char unk_C2F[0x1];
+    /* 0xC30 */ StickDirectionPrompt stickLeftPrompt;
+    /* 0xC68 */ StickDirectionPrompt stickRightPrompt;
+    /* 0xCA0 */ char unk_CA0[0xA];
     /* 0xCAA */ s16 cutsceneState;
     /* 0xCAC */ s16 csId;
     /* 0xCAE */ char unk_CAE[0x2];
     /* 0xCB0 */ s16 lookToShelfCsId;
     /* 0xCB2 */ s16 lookToShopkeeperCsId;
+    /* 0xCB4 */ char unk_CB4[0xC];
+    /* 0xCC0 */ u16 welcomeTextId;
+    /* 0xCC2 */ char unk_CC2[0x16];
+    /* 0xCD8 */ s16 shopType;
 } EnSob1;
 
 typedef enum EnSob1CutsceneState {
@@ -43,6 +56,11 @@ void EnSob1_ItemPurchased(EnSob1* self, PlayState* play);    // 0x3B5160
 void EnSob1_UpdateCursorPos(PlayState* play, EnSob1* self);  // 0x48A688
 void EnSob1_BrowseShelf(EnSob1* self, PlayState* play);      // 0x46817C
 void FUN_003b4df4(EnSob1* self, PlayState* play);            // 0x3B4DF4
+
+extern u16 sFacingShopkeeperTextIds[]; // 0x00683830
+
+void EnSob1_FaceShopkeeper(EnSob1* self, PlayState* play); // 0x3B4ECC
+void EnSob1_EndInteraction(PlayState* play, EnSob1* self); // 0x3DC29C
 
 #ifdef __cplusplus
 }

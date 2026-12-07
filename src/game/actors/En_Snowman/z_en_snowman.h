@@ -9,11 +9,49 @@
 extern "C" {
 #endif
 
+struct EnSnowman;
+
+typedef void (*EnSnowmanActionFunc)(struct EnSnowman*, PlayState*);
+
+#define EN_SNOWMAN_GET_TYPE(thisx) ((thisx)->params)
+
+#define EN_SNOWMAN_TYPE_LARGE 1
+#define EN_SNOWMAN_TYPE_SPLIT 2
+
 typedef struct EnSnowman {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x5E0];
+    /* 0x1F8 */ SkelAnime skelAnime;
+    /* 0x280 */ char unk_280[0x4];
+    /* 0x284 */ SkelAnime snowPileSkelAnime;
+    /* 0x30C */ char unk_30C[0x4B8];
+    /* 0x7C4 */ EnSnowmanActionFunc actionFunc;
+    /* 0x7C8 */ char unk_7C8[0x4];
+    /* 0x7CC */ u8 isHoldingSnowball;
+    /* 0x7CD */ char unk_7CD[0x3];
+    /* 0x7D0 */ union {
+        s16 timer;
+        s16 snowballsToThrowBeforeIdling;
+    } work;
+    /* 0x7D2 */ char unk_7D2[0x6];
     /* 0x7D8 */ f32 eenoScale;
+    /* 0x7DC */ union {
+        f32 frameToStartHoldingSnowball;
+        f32 frameToThrowSnowball;
+    } fwork;
+    /* 0x7E0 */ char unk_7E0[0x18];
+    /* 0x7F8 */ Vec3f snowballPos;
 } EnSnowman;
+
+#define NA_SE_EN_YMAJIN_HOLD_SNOW 0x10005AC // MM3D's id
+#define NA_SE_EN_YMAJIN_MINI_HOLD 0x10005CF // MM3D's id
+
+extern struct AnimationHeader* gEenoLargeSnowballThrowAnim; // 0x006250F0, a handle
+extern struct AnimationHeader* gEenoThrowAnim;              // 0x006250F8, a handle
+
+void EnSnowman_ThrowSnowball(EnSnowman* self, PlayState* play); // 0x2732DC
+void EnSnowman_SetupSplitDoNothing(EnSnowman* self);            // 0x336400
+void EnSnowman_ReadySnowball(EnSnowman* self, PlayState* play); // 0x3BAE94
+void EnSnowman_Melt(EnSnowman* self, PlayState* play);          // 0x55D9DC
 
 #ifdef __cplusplus
 }

@@ -165,7 +165,7 @@ typedef struct Actor {
     /* 0x118 */ u8 isLockedOn; // Actor_OtherIsTargeted
     /* 0x119 */ char unk_119[0x1];
     /* 0x11A */ uint16_t textId; // the message a check or a talk opens
-    /* 0x11C */ char unk_11C[0x2];
+    /* 0x11C */ s16 freezeTimer;
     /* 0x11E */ uint16_t colorFilterTimer; // the N64 game's +0x10E
     /* 0x120 */ char unk_120[0x6];
     /* 0x126 */ uint8_t dropFlag;     // DROPFLAG_*: what Item_DropCollectibleRandom drops; the N64 game's +0x11E
@@ -453,6 +453,25 @@ struct AnimPlayerList {
 // Model_Update's call of its material animation's update through the player's vtable (r0 the
 // player at the model's +0x98, r1 the method: AnimPlayer_Update for an AnimPlayer), from its start.
 #define MODEL_UPDATE_MATERIAL_CALL 0x58
+
+// The animation at a model's +0x94, which Model_Update (0x223EDC) updates through its vtable's +0xC before the
+// AnimPlayer at +0x98 (docs/frame.md "Material animations"). A C++ class with the vtable pointer at +0x00; its methods
+// are not read yet.
+struct ModelAnim94 {
+    virtual void vfunc_00();
+    virtual void vfunc_04();
+    virtual void vfunc_08();
+    virtual void vfunc_0C(); // [3] its update, from Model_Update
+    virtual void vfunc_10();
+    virtual void vfunc_14();
+    virtual void vfunc_18(float frame); // [6] func_80BCEC6C (EffKamejimaWave) passes 0.0f: probably a set-frame
+};
+
+// A model, as far as the actors in src/ read it.
+struct Model {
+    /* 0x00 */ char unk_00[0x94];
+    /* 0x94 */ ModelAnim94* unk_94;
+};
 
 // The current scene's flags (docs/oot3d_shared.md "Scene flags"); the N64 game's ActorContextSceneFlags, as
 // far as the Flags_* functions show it.

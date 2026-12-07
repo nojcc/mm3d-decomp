@@ -1,0 +1,35 @@
+// The Snapper, the shell the Gekko rides. From zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
+// src/overlays/actors/ovl_En_Bigpamet/z_en_bigpamet.h, as far as the functions in this directory read it.
+#ifndef MM3D_Z_EN_BIGPAMET_H
+#define MM3D_Z_EN_BIGPAMET_H
+
+#include "global.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+struct EnBigpamet;
+
+typedef void (*EnBigpametActionFunc)(struct EnBigpamet*, PlayState*);
+
+typedef struct EnBigpamet {
+    /* 0x000 */ Actor actor;
+    /* 0x1F8 */ SkelAnime snapperSkelAnime;
+    /* 0x280 */ char unk_280[0xA48];
+    /* 0xCC8 */ EnBigpametActionFunc actionFunc;
+    /* 0xCCC */ char unk_CCC[0x8];
+    /* 0xCD4 */ f32 unk_CD4; // mm's unk_2A4
+    /* 0xCD8 */ f32 unk_CD8; // mm's unk_2A8
+} EnBigpamet;
+
+#define NA_SE_EN_PAMET_CUTTER_ON 0x1000593 // SFX_FLAG folded in
+
+void func_80A2866C(EnBigpamet* self, PlayState* play); // 0x305ED4
+void func_80A2966C(Actor* thisx, PlayState* play);     // 0x4F4000
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif

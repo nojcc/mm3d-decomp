@@ -2,7 +2,9 @@
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Poh/z_en_poh.c.
  * Function body as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's skeleton calls
  * (FUN_004cfab0, FUN_004cfac0, FUN_00512ba4, FUN_004ab850 and FUN_004f7144), its scaled Rand_S16Offset (FUN_001f7488)
- * and its play speed, 1.5 where mm's is 1. */
+ * and its play speed, 1.5 where mm's is 1. func_80B2CF28 turns while unk_18E is past 13 and lunges at 13 where
+ * mm's turns from 10 and lunges at 9, sets unk_18E back to 35 where mm's sets 0x17, and sets the play speed to 3
+ * (FUN_004f7144) where mm's sets 2. */
 #include "game/actors/En_Poh/z_en_poh.h"
 
 extern "C" {
@@ -161,4 +163,25 @@ void func_80B2DB44(EnPoh* self, PlayState* play) {
     Actor_PlaySfx_Flagged(&self->actor, NA_SE_EN_PO_AWAY);
 }
 #endif
+
+void func_80B2CF28(EnPoh* self, PlayState* play) {
+    FUN_004cfab0(&self->skelAnime);
+    if (FUN_004cfac0(&self->skelAnime, 0.0f, 2.0f / 3)) {
+        Actor_PlaySfx(&self->actor, NA_SE_EN_PO_KANTERA);
+        if (self->unk_18E != 0) {
+            self->unk_18E--;
+        }
+    }
+
+    func_80B2C9B8(self, play);
+    if (self->unk_18E > 13) {
+        Math_ScaledStepToS(&self->actor.world.rot.y, self->actor.yawTowardsPlayer, 0xAAA);
+    } else if (self->unk_18E == 13) {
+        self->actor.speed = 5.0f;
+        FUN_004f7144(&self->skelAnime, 3.0f);
+    } else if (self->unk_18E == 0) {
+        func_80B2CB60(self);
+        self->unk_18E = 35;
+    }
+}
 }
