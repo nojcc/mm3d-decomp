@@ -185,6 +185,7 @@ void Item_DropCollectibleRandom(struct PlayState* play, struct Actor* fromActor,
 s32 SubS_StartCutscene(struct Actor* actor, s16 nextCsId, s16 curCsId, s32 type); // 0x4AC814
 void Message_DisplayOcarinaStaff(struct PlayState* play, u16 ocarinaAction);      // 0x1E124C
 s8 SubS_GetObjectSlot(s16 objectId, struct PlayState* play);                      // 0x2BFEE0
+s32 SubS_CopyPointFromPath(struct Path* path, s32 pointIndex, Vec3f* dst);        // 0x411C50
 s32 Actor_TalkOfferAccepted(struct Actor* actor, struct GameState* gameState);    // 0x34827C
 s32 Actor_OfferTalk(struct Actor* actor, struct PlayState* play, f32 radius);     // 0x500220
 s32 Actor_OfferTalkExchange(struct Actor* actor, struct PlayState* play, f32 xzRange, f32 yRange,
@@ -220,6 +221,8 @@ s32 FUN_004cfab0(SkelAnime* skelAnime); // 0x4CFAB0
 // One branch into 0x22DC60 past its first instruction; where mm calls Animation_OnFrame (639 calls). The third
 // argument is 2/3 at the calls read so far: MM3D's 30 frames a second against the N64 game's 20.
 s32 FUN_004cfac0(SkelAnime* skelAnime, f32 frame, f32 arg2); // 0x4CFAC0
+// The skeleton's current frame, wrapped forward by 0x58 when negative (MM3D only); where mm reads skelAnime.curFrame.
+f32 FUN_004ab850(SkelAnime* skelAnime);     // 0x4AB850
 u8 func_001F3D5C(u8 item);                  // 0x1F3B4C: mm's INV_CONTENT(item), the item in item's inventory slot
 s32 Player_GetMask(struct PlayState* play); // 0x24B230
 s32 Actor_ChangeFocus(struct Actor* actor1, struct PlayState* play, struct Actor* actor2); // 0x389B20
@@ -228,9 +231,17 @@ void Audio_PlaySfx_MessageCancel(void);                                         
 s32 Inventory_GetAmmo(s32 item);                                                           // 0x224CE8
 void Message_BombersNotebookQueueEvent(struct PlayState* play, u16 event, s32 arg2);       // 0x2202DC
 void CollisionCheck_HitEffects(struct PlayState* play, Collider* at, ColliderElement* atElem, Collider* ac,
-                               ColliderElement* acElem, Vec3f* hitPos);      // 0x4C8694
-s32 Math3D_CylVsCylOverlap(Cylinderf* ca, Cylinderf* cb, f32* overlapSize);  // 0x436330
-s32 Math3D_SphVsCylOverlap(Spheref* sph, Cylinderf* cyl, f32* overlapSize);  // 0x486E40
+                               ColliderElement* acElem, Vec3f* hitPos);                          // 0x4C8694
+s32 Math3D_CylVsCylOverlap(Cylinderf* ca, Cylinderf* cb, f32* overlapSize);                      // 0x436330
+s32 Math3D_SphVsCylOverlap(Spheref* sph, Cylinderf* cyl, f32* overlapSize);                      // 0x486E40
+s32 Collider_QuadSetNearestAC(struct PlayState* play, struct ColliderQuad* quad, Vec3f* hitPos); // 0x44FC5C
+// Where mm calls Math3D_TriNorm, Math3D_TriVsSphIntersect, CollisionCheck_QuadAvgPoint and CollisionCheck_SetATvsAC
+// (CollisionCheck_AC_QuadVsSphere).
+void FUN_003dae00(TriNorm* tri, Vec3f* va, Vec3f* vb, Vec3f* vc);       // 0x3DAE00
+s32 FUN_0023c818(Spheref* sphere, TriNorm* tri, Vec3f* intersectPoint); // 0x23C818
+void FUN_004f040c(struct ColliderQuad* quad, Vec3f* avgPoint);          // 0x4F040C
+void FUN_004f8bd8(struct PlayState* play, Collider* atCol, ColliderElement* atElem, Vec3f* atPos, Collider* acCol,
+                  ColliderElement* acElem, Vec3f* acPos, Vec3f* hitPos);     // 0x4F8BD8
 s32 Collider_InitCylinder(struct PlayState* play, ColliderCylinder* cyl);    // 0x296978
 s32 Collider_DestroyJntSph(struct PlayState* play, ColliderJntSph* jntSph);  // 0x203404
 s32 Collider_DestroyCylinder(struct PlayState* play, ColliderCylinder* cyl); // 0x2969E4
@@ -309,17 +320,25 @@ s32 Actor_TextboxIsClosing(struct Actor* actor, struct PlayState* play);        
 void Message_ContinueTextbox(struct PlayState* play, u16 textId);                               // 0x1CEC1C
 void Message_StartTextbox(struct PlayState* play, u16 textId, struct Actor* actor);             // 0x21B8EC
 void EffectSs_Spawn(struct PlayState* play, s32 type, s32 priority, void* initParams);          // 0x22166C
-s16 Math_Atan2S_XY(f32 x, f32 y);                                                // 0x1BEEE0, runs on into Math_Atan2S
-VecSph OLib_Vec3fToVecSph(Vec3f* vec);                                           // 0x1C84DC
-void Audio_PlaySfx(u32 sfxId);                                                   // 0x2004D4
-void Actor_Noop(struct Actor* actor, struct PlayState* play);                    // 0x2D8F54
-f32 Rand_ZeroOne(void);                                                          // 0x20A6E8
-u32 Rand_Next(void);                                                             // 0x14F414
-f32 Rand_CenteredFloat(f32 scale);                                               // 0x22CDE0
-s32 DynaPoly_IsBgIdBgActor(s32 bgId);                                            // 0x1F1068
-struct DynaPolyActor* DynaPoly_GetActor(CollisionContext* colCtx, s32 bgId);     // 0x222284
-void FUN_001afc80(struct DynaPolyActor* dynaActor);                              // 0x1AFC80
-void CollisionHeader_GetVirtual(void* colHeader, struct CollisionHeader** dest); // 0x4995F0
+s16 Math_Atan2S_XY(f32 x, f32 y);                                            // 0x1BEEE0, runs on into Math_Atan2S
+VecSph OLib_Vec3fToVecSph(Vec3f* vec);                                       // 0x1C84DC
+void Audio_PlaySfx(u32 sfxId);                                               // 0x2004D4
+void Actor_Noop(struct Actor* actor, struct PlayState* play);                // 0x2D8F54
+f32 Rand_ZeroOne(void);                                                      // 0x20A6E8
+u32 Rand_Next(void);                                                         // 0x14F414
+f32 Rand_CenteredFloat(f32 scale);                                           // 0x22CDE0
+s32 DynaPoly_IsBgIdBgActor(s32 bgId);                                        // 0x1F1068
+struct DynaPolyActor* DynaPoly_GetActor(CollisionContext* colCtx, s32 bgId); // 0x222284
+void DynaPolyActor_UpdateCarriedActorPos(CollisionContext* colCtx, s32 bgId, struct Actor* carriedActor); // 0x1F14EC
+// Where mm calls SkinMatrix_SetScaleRotateYRPTranslate, SkinMatrix_Invert and SkinMatrix_Vec3fMtxFMultXYZ
+// (DynaPolyActor_UpdateCarriedActorPos).
+void FUN_001e43a0(MtxF* mf, f32 scaleX, f32 scaleY, f32 scaleZ, s16 rotX, s16 rotY, s16 rotZ, f32 x, f32 y,
+                  f32 z);                                                                                // 0x1E43A0
+s32 FUN_001f5684(MtxF* src, MtxF* dest);                                                                 // 0x1F5684
+void FUN_0022452c(MtxF* mf, Vec3f* src, Vec3f* dest);                                                    // 0x22452C
+u32 DynaPolyActor_TransformCarriedActor(CollisionContext* colCtx, s32 bgId, struct Actor* carriedActor); // 0x1EBA60
+void FUN_001afc80(struct DynaPolyActor* dynaActor);                                                      // 0x1AFC80
+void CollisionHeader_GetVirtual(void* colHeader, struct CollisionHeader** dest);                         // 0x4995F0
 s32 DynaPoly_SetBgActor(struct PlayState* play, struct DynaCollisionContext* dyna, struct Actor* actor,
                         struct CollisionHeader* colHeader); // 0x451440
 void FUN_004d66a0(struct PlayState* play, struct DynaCollisionContext* dyna,

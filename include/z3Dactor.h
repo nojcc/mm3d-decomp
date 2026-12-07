@@ -196,7 +196,8 @@ typedef struct SkelJoint {
 typedef struct SkelAnime {
     /* 0x00 */ char unk_00[0x34];
     /* 0x34 */ void* model; // what SkelAnime_DrawOpa queues
-    /* 0x38 */ char unk_38[0x14];
+    /* 0x38 */ char unk_38[0x10];
+    /* 0x48 */ float curFrame;
     /* 0x4C */ float playSpeed; // EnNeoReeba_SetupSink's 2.0f
     /* 0x50 */ char unk_50[0x2C];
     /* 0x7C */ uint8_t limbCount;
@@ -292,6 +293,9 @@ struct AnimationHeader;
 
 // An actor with dynamic collision (a platform, a block); the N64 game's DynaPolyActor, laid out as
 // DynaPolyActor_Init writes it.
+#define DYNA_TRANSFORM_POS (1 << 0)   // DynaPolyActor.transformFlags: carried actors move with it
+#define DYNA_TRANSFORM_ROT_Y (1 << 1) // and turn with it
+
 typedef struct DynaPolyActor {
     /* 0x000 */ struct Actor actor;
     /* 0x1F8 */ s32 bgId;
@@ -300,7 +304,7 @@ typedef struct DynaPolyActor {
     /* 0x204 */ s16 yRotation;
     /* 0x206 */ u8 interactFlags; // DYNA_INTERACT_*
     /* 0x207 */ char unk_207[0x1];
-    /* 0x208 */ u32 transformFlags; // DynaPolyActor_Init's second argument
+    /* 0x208 */ u32 transformFlags; // DynaPolyActor_Init's second argument: DYNA_TRANSFORM_*
 } DynaPolyActor;                    // size = 0x20C
 
 // What is on or above a DynaPolyActor; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64actor.h.

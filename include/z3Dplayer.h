@@ -114,6 +114,8 @@ typedef struct Player {
     /* 0x11DEC */ f32 closestSecretDistSq;
     /* 0x11DF0 */ char unk_11DF0[0x3C];
     /* 0x11E2C */ u16 unk_ACC; // mm's unk_ACC (func_800B7128 reads a halfword)
+    /* 0x11E2E */ char unk_11E2E[0x6];
+    /* 0x11E34 */ s16 yaw; // what DynaPolyActor_TransformCarriedActor turns with a rotating platform
 } Player;
 
 #endif

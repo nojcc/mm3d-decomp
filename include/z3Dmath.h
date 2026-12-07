@@ -88,6 +88,11 @@ typedef struct VecGeo {
 // zeldaret/mm (CC0-1.0), include/z64math.h: VecSph and VecGeo are one struct.
 typedef VecGeo VecSph;
 
+// mm's MtxF, which is 4x4 there; MM3D's has three rows (DynaPolyActor_UpdateCarriedActorPos's 0x30-byte locals).
+typedef struct MtxF {
+    /* 0x00 */ f32 mf[3][4];
+} MtxF; // size = 0x30
+
 // From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64math.h.
 #define VEC3F_LERPIMPDST(dst, v0, v1, t)                \
     {                                                   \
