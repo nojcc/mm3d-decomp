@@ -74,14 +74,18 @@ typedef struct PlayerOverrideInputEntry {
 // A cutscene action the player is put in (Player_SetCsActionWithHaltedActors); from zeldaret/mm (CC0-1.0),
 // commit c632c7afa7c1, include/z64player.h, as far as it is used.
 #define PLAYER_CSACTION_NONE 0
+#define PLAYER_CSACTION_NEG1 -1 // Kafei's: any negative number works
 #define PLAYER_CSACTION_4 4
 #define PLAYER_CSACTION_5 5
 #define PLAYER_CSACTION_END 6
 #define PLAYER_CSACTION_19 19
 #define PLAYER_CSACTION_WAIT 7
 #define PLAYER_CSACTION_68 68
+#define PLAYER_CSACTION_1 1
+#define PLAYER_CSACTION_96 96
 
 // From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64player.h.
+#define PLAYER_STATE1_1 (1 << 0)
 #define PLAYER_STATE1_2 (1 << 1)
 #define PLAYER_STATE1_20 (1 << 5)
 #define PLAYER_STATE1_DEAD (1 << 7)
@@ -92,6 +96,7 @@ typedef struct PlayerOverrideInputEntry {
 #define PLAYER_STATE1_8000000 (1 << 27)
 #define PLAYER_STATE1_10000000 (1 << 28)
 #define PLAYER_STATE2_10 (1 << 4)
+#define PLAYER_STATE2_40000 (1 << 18)
 #define PLAYER_STATE2_20000000 (1 << 29)
 #define PLAYER_STATE3_1000 (1 << 12)
 #define PLAYER_STATE3_HOSTILE_LOCK_ON (1 << 31)
@@ -102,7 +107,9 @@ typedef struct Player {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ char unk_1F8[0x7];
     /* 0x1FF */ uint8_t transformation; // PLAYER_FORM_*
-    /* 0x200 */ char unk_200[0x6E4];
+    /* 0x200 */ char unk_200[0x134];
+    /* 0x334 */ SkelAnime skelAnime;
+    /* 0x3BC */ char unk_3BC[0x528];
     /* 0x8E4 */ Actor* heldActor;
     /* 0x8E8 */ char unk_8E8[0x2C];
     /* 0x914 */ s8 doorType; // PLAYER_DOORTYPE_*
@@ -135,6 +142,9 @@ typedef struct Player {
     /* 0x11E34 */ s16 yaw; // what DynaPolyActor_TransformCarriedActor turns with a rotating platform
     /* 0x11E36 */ char unk_11E36[0x4];
     /* 0x11E3A */ u8 meleeWeaponAnimation; // PLAYER_MWA_*; mm's is an s8
+    /* 0x11E3B */ char unk_11E3B[0x221];
+    /* 0x1205C */ s8 invincibilityTimer;
+    /* 0x1205D */ char unk_1205D[0x3];
 } Player;
 
 #endif

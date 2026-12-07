@@ -47,13 +47,16 @@ typedef struct EnToto {
     /* 0x972 */ char unk_972[0x5B];
     /* 0x9CD */ u8 timer;
     /* 0x9CE */ s8 csId;
-    /* 0x9CF */ char unk_9CF[0x5];
+    /* 0x9CF */ char unk_9CF[0x3];
+    /* 0x9D2 */ u8 shouldCancelSoundCheck;
+    /* 0x9D3 */ char unk_9D3[0x1];
     /* 0x9D4 */ EnTotoSpeakData* speakData;
     /* 0x9D8 */ PlayerOverrideInputEntry overrideInputEntry;
+    /* 0x9E0 */ Actor* spotlights;
 } EnToto;
 
 extern EnTotoSpeakData sSoundCheckSpeakData[];
-extern EnTotoSpotlight sSpotlightList[];
+extern EnTotoSpotlight sSpotlightList[4];
 extern u16 sOcarinaActionWindFishPrompts[];
 extern EnTotoTalkFunc sTalkStateSetupFuncs[];
 

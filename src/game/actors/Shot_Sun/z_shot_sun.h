@@ -21,9 +21,12 @@ typedef struct ShotSun {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ ColliderCylinder collider;
     /* 0x250 */ ShotSunActionFunc actionFunc;
+    /* 0x254 */ Vec3s hitboxPos;
+    /* 0x25A */ s16 timer;
 } ShotSun;
 
 void ShotSun_TriggerFairy(ShotSun* self, PlayState* play); // 0x345028
+void ShotSun_SpawnFairy(ShotSun* self, PlayState* play);   // 0x2AAFAC
 
 #ifdef __cplusplus
 }

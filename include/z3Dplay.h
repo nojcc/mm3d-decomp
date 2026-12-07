@@ -18,7 +18,10 @@
 // include/z64transition.h.
 #define TRANS_TRIGGER_START 20
 #define TRANS_TYPE_FADE_BLACK 2
+#define TRANS_TYPE_FADE_WHITE 3
 #define TRANS_TYPE_FADE_BLACK_SLOW 6
+#define LENS_MODE_SHOW_ACTORS 0 // PlayState.lensMode: the room's lens-hidden actors show without the Lens
+#define TRANS_TYPE_86 86
 
 // An entrance: the scene's entrance group and the spawn in it; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
 // include/z64scene.h, with the scenes MM3D's C names.
@@ -69,9 +72,19 @@ typedef struct GameState {
     /* 0x00 */ char unk_00[0x30];
 } GameState; // size = 0x30 (at least)
 
-// The loaded objects; MM3D's layout is not known, only where PlayState keeps it.
+// A loaded object; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64object.h, MM3D's size.
+typedef struct ObjectEntry {
+    /* 0x00 */ s16 id; // negative while it loads
+    /* 0x02 */ char unk_02[0x2];
+    /* 0x04 */ void* segment;
+    /* 0x08 */ char unk_08[0xA4];
+} ObjectEntry; // size = 0xAC
+
+// The loaded objects, as far as Object_GetSlot reads them; MM3D has no spaceStart and spaceEnd ahead of numEntries.
 typedef struct ObjectContext {
-    /* 0x0 */ char unk_0[0x4];
+    /* 0x0 */ u8 numEntries;
+    /* 0x1 */ char unk_1[0x3];
+    /* 0x4 */ ObjectEntry slots[1]; // the array runs on; MM3D's slot count is not known
 } ObjectContext;
 
 typedef struct PlayState {
@@ -98,7 +111,7 @@ typedef struct PlayState {
     /* 0x23A8 */ u8 isOverrideInputOn; // mm's actorCtx.isOverrideInputOn
     /* 0x23A9 */ char unk_23A9[0x7F];
     /* 0x2428 */ CutsceneContext csCtx;
-    /* 0x2690 */ char unk_2690[0x155C];
+    /* 0x2694 */ char unk_2694[0x1558];
     /* 0x3BEC */ SaveWriter saveWriter; // a statue's save (docs/save.md)
     /* 0x3C00 */ char unk_3C00[0x4420];
     /* 0x8020 */ MessageContext msgCtx;
@@ -130,9 +143,14 @@ typedef struct PlayState {
     /* 0x880F */ uint8_t light2Color[3]; // mm's envCtx.lightSettings.light2Color
     /* 0x8812 */ char unk_8812[0xC26];
     /* 0x9438 */ ObjectContext objectCtx; // SubS_GetObjectSlot passes it to Object_GetSlot
-    /* 0x943C */ char unk_943C[0x2E24];
+    /* 0x94E8 */ char unk_94E8[0x2D78];
     /* 0xC260 */ int8_t roomNum; // the room in play
-    /* 0xC261 */ char unk_C261[0x1FF];
+    /* 0xC261 */ char unk_C261[0x4];
+    /* 0xC265 */ u8 lensMode; // mm's roomCtx.curRoom.lensMode: LENS_MODE_*
+    /* 0xC266 */ char unk_C266[0x1D6];
+    /* 0xC43C */ s32 (*grabPlayer)(struct PlayState* play, struct Player* player, s32 arg2); // MM3D's third argument
+    /* 0xC440 */ s32 (*tryPlayerCsAction)(struct PlayState* play, struct Player* player, s32 csAction); // Player's
+    /* 0xC444 */ char unk_C444[0x1C];
     /* 0xC460 */ int16_t playerCsIds[PLAYER_CS_ID_MAX]; // CutsceneEntry indices, by PlayerCsId
     /* 0xC474 */ char unk_C474[0x48];
     /* 0xC4BC */ u32 gameplayFrames; // EnBaguo_EmergeFromUnderground's % 8
@@ -167,7 +185,9 @@ typedef struct PlayState {
     /* 0xCAAC */ TransitionFade transitionFadeFlash; // drawn by TransitionFade_Draw after the transition
     /* 0xCAB8 */ char unk_CAB8[0x2B8];
     /* 0xCD70 */ s32 unk_CD70; // where MM3D keeps BgSinkaiKabe's file-level sCurrentPythonIndex, the next Deep Python's
-    /* 0xCD74 */ char unk_CD74[0x6A];
+    /* 0xCD74 */ char unk_CD74[0x58];
+    /* 0xCDCC */ s32 unk_CDCC; // where MM3D keeps EnGuardNuts's file-level D_80ABBE20, the guards' shared state
+    /* 0xCDD0 */ char unk_CDD0[0xE];
     /* 0xCDDE */ s16 unk_CDDE; // where MM3D keeps EffKamejimaWave's file-level sVtxAlpha, the wave's alpha
     /* 0xCDE0 */ char unk_CDE0[0xC];
     /* 0xCDEC */ s16 unk_CDEC; // where MM3D keeps EnDinofos's file-level count of Dinolfos breathing fire

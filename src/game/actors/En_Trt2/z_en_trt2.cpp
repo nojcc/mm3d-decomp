@@ -3,7 +3,9 @@
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Trt2/z_en_trt2.c.
  * Function bodies unchanged but for `this`, which is `self` in C++ as in zeldaret/oot3d, and two of MM3D's: the message
  * window closes with FUN_001d17fc, and func_80AD46F8 (static: MM3D inlines it) stops the bobbing between its heights,
- * comparing as `pos.y > home.y + 60.0f` where mm writes `home.y + 60.0f < pos.y`. */
+ * comparing as `pos.y > home.y + 60.0f` where mm writes `home.y + 60.0f < pos.y`. func_80AD4B08 (static: MM3D
+ * inlines it in func_80AD381C) returns from inside its if, where mm assigns a local in an if/else: armcc puts a
+ * nop after the compare and loads the 0 late for mm's form. */
 #include "game/actors/En_Trt2/z_en_trt2.h"
 
 extern "C" {
@@ -144,4 +146,27 @@ void func_80AD417C(EnTrt2* self, PlayState* play) {
     }
 }
 #endif
+
+static s32 func_80AD4B08(PlayState* play) {
+    Player* player = GET_PLAYER(play);
+
+    if (SurfaceType_GetSceneExitIndex(&play->colCtx, player->actor.floorPoly, player->actor.floorBgId) == 0x15) {
+        return true;
+    }
+    return false;
+}
+
+void func_80AD381C(EnTrt2* self, PlayState* play) {
+    if ((CURRENT_DAY == 2) || (CURRENT_DAY == 3)) {
+        if (func_80AD4B08(play) == 1) {
+            self->actor.world.pos.y -= 50.0f;
+            self->unk_1019 = 0;
+            self->unk_FF2 = 0;
+            self->actor.flags &= ~ACTOR_FLAG_ATTENTION_ENABLED;
+            self->actor.flags |= ACTOR_FLAG_UPDATE_CULLING_DISABLED;
+        }
+    } else {
+        Actor_Kill(&self->actor);
+    }
+}
 }

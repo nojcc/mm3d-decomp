@@ -9,8 +9,11 @@
 
 #define ENHORSE_ACTION_INACTIVE 1
 #define ENHORSE_ACTION_FOLLOW_PLAYER 3
+#define ENHORSE_ACTION_HBA 20 // mm's 19
 
 #define ENHORSE_TURNING_TO_PLAYER (1 << 15)
+#define ENHORSE_FLAG_19 (1 << 19)
+#define ENHORSE_FLAG_29 (1 << 29)
 
 #define ENHORSE_ANIM_WALK 4
 #define ENHORSE_ANIM_TROT 5
@@ -37,7 +40,9 @@ typedef struct EnHorse {
     /* 0xF5C */ u8 animIndex; // ENHORSE_ANIM_*
     /* 0xF5D */ char unk_F5D[0x3];
     /* 0xF60 */ f32 curFrame;
-    /* 0xF64 */ char unk_F64[0x214];
+    /* 0xF64 */ char unk_F64[0x1A4];
+    /* 0x1108 */ s32 inRace;
+    /* 0x110C */ char unk_110C[0x6C];
     /* 0x1178 */ s32 cueChannel;
 } EnHorse;
 
@@ -49,6 +54,9 @@ extern struct AnimationHeader** sAnimationHeaders[]; // 0x00679174, by type then
 
 void EnHorse_ResolveCollision(EnHorse* self, PlayState* play, CollisionPoly* colPoly);            // 0x4D8DB0
 void EnHorse_StartMovingAnimation(EnHorse* self, u8 animIndex, f32 morphFrames, f32 startFrames); // 0x515CB8
+s32 EnHorse_PlayerCanMove(EnHorse* self, PlayState* play);                                        // 0x3CEE44
+void func_8088424C(EnHorse* self, PlayState* play, CsCmdActorCue* cue);                           // 0x2696D4
+void FUN_0032ce50(EnHorse* self, PlayState* play, CsCmdActorCue* cue); // 0x32CE50, a copy of func_8088424C
 
 #ifdef __cplusplus
 }

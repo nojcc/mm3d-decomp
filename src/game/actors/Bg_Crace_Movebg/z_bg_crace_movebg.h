@@ -10,6 +10,7 @@ extern "C" {
 #endif
 
 #define BG_CRACE_MOVEBG_GET_SWITCH_FLAG(thisx) (((thisx)->params >> 4) & 0x7F)
+#define BG_CRACE_MOVEBG_GET_CLOSE_WAIT_TIMER(thisx) (((thisx)->params >> 0xB) & 0x1F)
 
 struct BgCraceMovebg;
 
@@ -22,13 +23,16 @@ typedef struct BgCraceMovebg {
     /* 0x214 */ f32 targetDoorHeight;
     /* 0x218 */ char unk_218[0x8];
     /* 0x220 */ s32 stateFlags;
+    /* 0x224 */ s32 closeWaitTimer;
 } BgCraceMovebg;
 
+#define BG_CRACE_MOVEBG_FLAG_BUTLER_IS_BEYOND_DOOR (1 << 0)
 #define BG_CRACE_MOVEBG_FLAG_PLAYER_IS_BEYOND_DOOR (1 << 1)
 
 void BgCraceMovebg_OpeningDoor_Open(BgCraceMovebg* self, PlayState* play);                      // 0x2523C8
 void BgCraceMovebg_ClosingDoor_CheckIfPlayerIsBeyondDoor(BgCraceMovebg* self, PlayState* play); // 0x4DED60
 void BgCraceMovebg_ClosingDoor_DoNothing(BgCraceMovebg* self, PlayState* play);                 // 0x24F668
+void BgCraceMovebg_ClosingDoor_WaitToClose(BgCraceMovebg* self, PlayState* play);               // 0x37B2BC
 
 #ifdef __cplusplus
 }

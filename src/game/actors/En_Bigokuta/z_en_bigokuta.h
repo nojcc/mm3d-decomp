@@ -9,9 +9,27 @@
 extern "C" {
 #endif
 
+struct EnBigokuta;
+
+typedef void (*EnBigokutaActionFunc)(struct EnBigokuta*, PlayState*);
+
 typedef struct EnBigokuta {
-    /* 0x000 */ Actor actor;
-} EnBigokuta; // size = 0x1F8 (at least)
+    /* 0x000 */ Actor actor; // mm's picto.actor
+    /* 0x1F8 */ char unk_1F8[0x4];
+    /* 0x1FC */ SkelAnime skelAnime;
+    /* 0x284 */ char unk_284[0x7BC];
+    /* 0xA40 */ EnBigokutaActionFunc actionFunc;
+    /* 0xA44 */ char unk_A44[0x2];
+    /* 0xA46 */ s16 timer;
+    /* 0xA48 */ char unk_A48[0x10];
+    /* 0xA58 */ Vec3f playerPos;
+    /* 0xA64 */ Vec3f playerHoldPos;
+} EnBigokuta; // size = 0xA70 (at least)
+
+extern struct AnimationHeader* gBigOctoIdleAnim; // 0x00670EE0, a handle
+
+void EnBigokuta_SetupIdle(EnBigokuta* self);                     // 0x30BEF8
+void EnBigokuta_SuckInPlayer(EnBigokuta* self, PlayState* play); // 0x24DE40
 
 #ifdef __cplusplus
 }

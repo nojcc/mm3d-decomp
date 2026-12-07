@@ -17,11 +17,18 @@ typedef struct EnSGoro {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ char unk_1F8[0x284];
     /* 0x47C */ EnSGoroActionFunc actionFunc;
-    /* 0x480 */ char unk_480[0x858];
+    /* 0x480 */ char unk_480[0x58];
+    /* 0x4D8 */ u16 actionFlags;
+    /* 0x4DA */ char unk_4DA[0x7FE];
     /* 0xCD8 */ u16 textId;
 } EnSGoro;
 
-void EnSGoro_ShopGoron_Talk(EnSGoro* self, PlayState* play); // 0x29ADF0
+#define EN_S_GORO_ACTIONFLAG_ENGAGED (1 << 4)
+#define EN_S_GORO_ACTIONFLAG_LASTMESSAGE (1 << 5)
+
+void EnSGoro_ShopGoron_Talk(EnSGoro* self, PlayState* play);         // 0x29ADF0
+u16 EnSGoro_ShrineGoron_NextTextId(EnSGoro* self, PlayState* play);  // 0x4688F0
+void EnSGoro_SpringShrineGoron_Idle(EnSGoro* self, PlayState* play); // 0x29B14C
 
 #ifdef __cplusplus
 }

@@ -13,13 +13,17 @@ struct BgDblueBalance;
 
 typedef void (*BgDblueBalanceActionFunc)(struct BgDblueBalance*, PlayState*);
 
+#define BGDBLUEBALANCE_GET_300(thisx) (((thisx)->params >> 8) & 3)
+
 #define BGDBLUEBALANCE_GET_SWITCH_FLAG(thisx) ((thisx)->params & 0x7F)
 
 #define BGDBLUEBALANCE_GET_SWITCH_FLAG(thisx) ((thisx)->params & 0x7F)
 
 typedef struct BgDblueBalance {
     /* 0x000 */ DynaPolyActor dyna;
-    /* 0x20C */ char unk_20C[0xC];
+    /* 0x20C */ struct BgDblueBalance* unk_15C; // mm's names, after their offsets there
+    /* 0x210 */ struct BgDblueBalance* unk_160;
+    /* 0x214 */ struct BgDblueBalance* unk_164;
     /* 0x218 */ BgDblueBalanceActionFunc actionFunc;
     /* 0x21C */ s32 isSwitchFlagSet2;
     /* 0x220 */ s32 isSwitchFlagSet;
@@ -30,6 +34,10 @@ typedef struct BgDblueBalance {
     /* 0x22F */ s8 unk_17F;
     /* 0x230 */ s8 isSwitchPressed;
     /* 0x231 */ s8 isHeavySwitchPressed;
+    /* 0x232 */ char unk_232[0xAA];
+    /* 0x2DC */ void* unk_2DC; // MM3D's models, func_003B9C2C's
+    /* 0x2E0 */ void* unk_2E0;
+    /* 0x2E4 */ void* unk_2E4[8]; // type 3's
 } BgDblueBalance;
 
 void func_80B833A8(BgDblueBalance* self); // 0x4C500C

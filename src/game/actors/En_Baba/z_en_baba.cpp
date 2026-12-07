@@ -2,7 +2,9 @@
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Baba/z_en_baba.c.
  * Function bodies unchanged but for `this`, which is `self` in C++ as in zeldaret/oot3d, and EnBaba_Idle's talk range,
- * which is 110.0f in MM3D (100.0f in mm). */
+ * which is 110.0f in MM3D (100.0f in mm). EnBaba_MoveForward (static: MM3D inlines it) increments the waypoint
+ * in its end test, `++self->waypoint >= self->path->count`, where mm increments it first: the game compares the
+ * sign-extended value it has just stored. */
 #include "game/actors/En_Baba/z_en_baba.h"
 
 extern "C" {
@@ -42,6 +44,28 @@ void EnBaba_Idle(EnBaba* self, PlayState* play) {
             }
             Actor_OfferTalk(&self->actor, play, 110.0f);
         }
+    }
+}
+
+static s32 EnBaba_MoveForward(EnBaba* self, f32 speedTarget) {
+    s16 rotStep;
+    s32 reachedEnd = false;
+    Vec3f point;
+
+    Math_SmoothStepToF(&self->actor.speed, speedTarget, 0.4f, 1000.0f, 0.0f);
+    rotStep = self->actor.speed * 400.0f;
+    if (SubS_CopyPointFromPath(self->path, self->waypoint, &point) &&
+        SubS_MoveActorToPoint(&self->actor, &point, rotStep)) {
+        if (++self->waypoint >= self->path->count) {
+            reachedEnd = true;
+        }
+    }
+    return reachedEnd;
+}
+
+void EnBaba_Walk(EnBaba* self, PlayState* play) {
+    if (EnBaba_MoveForward(self, 1.0f)) {
+        self->waypoint = 0;
     }
 }
 }

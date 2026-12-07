@@ -20,9 +20,10 @@ typedef struct ObjBean {
     /* 0x210 */ char unk_210[0x58];
     /* 0x268 */ s16 unk_1AC; // mm's names, after their offsets there
     /* 0x26A */ s16 unk_1AE;
-    /* 0x26C */ char unk_26C[0x2];
+    /* 0x26C */ s16 unk_1B0;
     /* 0x26E */ s16 unk_1B2;
-    /* 0x270 */ char unk_270[0x38];
+    /* 0x270 */ s8 unk_1B4;
+    /* 0x271 */ char unk_271[0x37];
     /* 0x2A8 */ ObjBeanUnkFunc unk_1E8;
     /* 0x2AC */ s16 unk_1EC;
     /* 0x2AE */ char unk_2AE[0x2];
@@ -43,6 +44,8 @@ void func_80938780(ObjBean* self, PlayState* play); // 0x4C51A8
 void func_80938444(ObjBean* self, PlayState* play); // 0x314DCC
 void func_80937CA0(ObjBean* self);                  // 0x260638
 void func_80937FB0(ObjBean* self);                  // 0x4B0110
+void func_80938AD8(ObjBean* self, PlayState* play); // 0x492830
+void func_80938E00(Actor* thisx, PlayState* play);  // 0x407D00
 
 #ifdef __cplusplus
 }

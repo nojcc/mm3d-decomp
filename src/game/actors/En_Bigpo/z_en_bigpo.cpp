@@ -10,7 +10,10 @@
  * hidden and revealed fire functions keep mm's order: their action functions refer to each other in a cycle, and in
  * another order armcc calls EnBigpo_SetupFireRevealed from EnBigpo_WaitingForDampe instead of inlining it.
  * EnBigpo_SelectRandomFireLocations clears the chosen fire's ATTENTION_ENABLED flag before it sets its unk20C (mm's
- * sets unk20C first). */
+ * sets unk20C first). EnBigpo_IdleFlying's hover cycle wraps at 60 with a sine step of M_PIf / 30 (mm's 40 and / 20),
+ * and its random turn is scaled to 30 fps with STEP_30FPS (the macro calls Rand_Next and Rand_ZeroOne twice, as the
+ * game does); its inlined EnBigpo_SetupSpinUp sets only angularVelocity, speed (before actionFunc, mm's after) and
+ * actionFunc: MM3D's does not change the collider. */
 #include "game/actors/En_Bigpo/z_en_bigpo.h"
 
 extern "C" {
@@ -295,5 +298,38 @@ void EnBigpo_SelectRandomFireLocations(EnBigpo* self, PlayState* play) {
     }
 
     EnBigpo_ChangeToFireCounting(self);
+}
+
+static void EnBigpo_SetupSpinUp(EnBigpo* self) {
+    self->angularVelocity = 0x800;
+    self->actor.speed = 0.0f;
+    self->actionFunc = EnBigpo_SpinningUp;
+}
+
+void EnBigpo_IdleFlying(EnBigpo* self, PlayState* play) {
+    Player* player = GET_PLAYER(play);
+
+    FUN_004cfab0(&self->skelAnime);
+    DECR(self->idleTimer);
+
+    // flight position calculations
+    self->hoverHeightCycleTimer = (self->hoverHeightCycleTimer == 0) ? 60 : (self->hoverHeightCycleTimer - 1);
+    Math_StepToF(&self->savedHeight, player->actor.world.pos.y + 100.0f, 1.5f);
+    self->actor.world.pos.y = (Math_SinF(self->hoverHeightCycleTimer * (M_PIf / 30)) * 10.0f) + self->savedHeight;
+    Math_StepToF(&self->actor.speed, 3.0f, 0.2f);
+    Actor_PlaySfx_Flagged(&self->actor, NA_SE_EN_PO_FLY);
+    if (FUN_00503b04(&self->actor, &self->actor.home.pos) > 300.0f) {
+        self->unk208 = FUN_004e81c4(&self->actor, &self->actor.home.pos);
+    }
+
+    if (Math_ScaledStepToS(&self->actor.shape.rot.y, self->unk208, 0x200) && (Rand_ZeroOne() < 0.075f)) {
+        self->unk208 += (s16)STEP_30FPS((s32)(((Rand_Next() >> 0x14) + 0x1000) * ((Rand_ZeroOne() < 0.5f) ? -1 : 1)));
+    }
+    self->actor.world.rot.y = self->actor.shape.rot.y;
+
+    if (self->idleTimer == 0) {
+        // poe's break is done, time to attack
+        EnBigpo_SetupSpinUp(self);
+    }
 }
 }

@@ -1,10 +1,13 @@
 /* armcc 5.04 b82 matched TU. */
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Warp_Tag/z_en_warp_tag.c.
- * Function body as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's: CutsceneManager_IsNext
- * and CutsceneManager_Queue take a second argument (0 and 1), mm's CLAMP_MIN(distance, 0.0f) is written as an if, the
- * respawn block's locals are declared in the block, and gCommonData.entrance and the player params are passed straight
- * to Play_SetRespawnData. */
+ * Function bodies as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's:
+ * CutsceneManager_IsNext and CutsceneManager_Queue take a second argument (0 and 1), mm's CLAMP_MIN(distance, 0.0f) is
+ * written as an if, the respawn block's locals are declared in the block, and gCommonData.entrance and the player
+ * params are passed straight to Play_SetRespawnData. EnWarpTag_GrottoReturn has the same two arguments, waits until
+ * grottoExitDelay reaches 15 (mm's 10, scaled for 30 fps), plays no NA_SE_OC_SECRET_HOLE_OUT, mutes with
+ * FUN_001ea718(8) where mm calls Audio_MuteAllSeqExceptSystemAndOcarina(5), and sets the word-sized seqId and
+ * ambienceId to 0xFF. */
 #include "game/actors/En_Warp_Tag/z_en_warp_tag.h"
 
 extern "C" {
@@ -84,6 +87,25 @@ void EnWarpTag_RespawnPlayer(EnWarptag* self, PlayState* play) {
             new15E = 0;
         }
         Play_SetMotionBlurAlpha(new15E * (1 / 25.0f));
+    }
+}
+
+void EnWarpTag_GrottoReturn(EnWarptag* self, PlayState* play) {
+    if (CutsceneManager_GetCurrentCsId() != self->dyna.actor.csId) {
+        if (CutsceneManager_IsNext(self->dyna.actor.csId, 0)) {
+            CutsceneManager_StartWithPlayerCs(self->dyna.actor.csId, &self->dyna.actor);
+        } else {
+            CutsceneManager_Queue(self->dyna.actor.csId, 1);
+        }
+    }
+
+    if (self->grottoExitDelay++ == 15) {
+        play->nextEntrance = play->setupExitList[WARPTAG_GET_EXIT_INDEX(&self->dyna.actor)];
+        Scene_SetExitFade(play);
+        play->transitionTrigger = TRANS_TRIGGER_START;
+        FUN_001ea718(8);
+        gCommonData.seqId = 0xFF;
+        gCommonData.ambienceId = 0xFF;
     }
 }
 }

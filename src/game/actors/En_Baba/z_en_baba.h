@@ -18,7 +18,10 @@ typedef struct EnBaba {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ EnSob1* bombShopkeeper; // an EnSob1 that inits itself as ACTOR_EN_OSSAN
     /* 0x1FC */ EnBabaActionFunc actionFunc;
-    /* 0x200 */ char unk_200[0x7DA];
+    /* 0x200 */ char unk_200[0x69C];
+    /* 0x89C */ struct Path* path;
+    /* 0x8A0 */ s16 waypoint;
+    /* 0x8A2 */ char unk_8A2[0x138];
     /* 0x9DA */ u16 stateFlags;
 } EnBaba;
 

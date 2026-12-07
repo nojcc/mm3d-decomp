@@ -3,7 +3,8 @@
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Mkk/z_en_mkk.c.
  * Function body as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's: func_80A4E100 sets
  * primColorSelect to 4 (mm's 3), and func_80A4E190's timer is scaled to 30 frames a second, the mm value
- * (Rand_ZeroOne() * 20.0f + 10) times 3.0f / 2.0f, rounded. func_80A4E190 is static (MM3D inlines it). */
+ * (Rand_ZeroOne() * 20.0f + 10) times 3.0f / 2.0f, rounded. func_80A4E190 is static (MM3D inlines it), as is
+ * func_80A4E0CC (inlined in func_80A4EE48, which is otherwise mm's). */
 #include "game/actors/En_Mkk/z_en_mkk.h"
 
 extern "C" {
@@ -34,6 +35,27 @@ void func_80A4E100(EnMkk* self, PlayState* play) {
         func_80A4E190(self);
     } else {
         self->alpha = newAlpha;
+    }
+}
+
+static void func_80A4E0CC(EnMkk* self) {
+    self->alpha = 0;
+    self->unk_14B |= 3;
+    self->actor.flags &= ~ACTOR_FLAG_ATTENTION_ENABLED;
+    self->actionFunc = func_80A4E100;
+}
+
+void func_80A4EE48(EnMkk* self, PlayState* play) {
+    if (self->unk_14E > 0) {
+        self->unk_14E--;
+        if (self->unk_14E == 0) {
+            self->actor.flags &= ~ACTOR_FLAG_UPDATE_CULLING_DISABLED;
+        }
+    } else if ((self->actor.xzDistToPlayer < self->unk_178) && (Player_GetMask(play) != PLAYER_MASK_STONE)) {
+        self->actor.update = EnMkk_Update;
+        self->actor.draw = EnMkk_Draw;
+        self->actor.flags &= ~ACTOR_FLAG_UPDATE_CULLING_DISABLED;
+        func_80A4E0CC(self);
     }
 }
 }

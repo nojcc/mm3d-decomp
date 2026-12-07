@@ -24,6 +24,10 @@ typedef enum EnBigpoType {
 #define EN_BIGPO_ANIM_AWAKEN_STRETCH 5                   // mm's gBigPoeAwakenStretchAnim, an index
 
 #define NA_SE_EN_STALKIDS_APPEAR 0x10004DB
+#define NA_SE_EN_PO_FLY 0x10004D9 // SFX_FLAG folded in
+
+// A step scaled from mm's 20 frames a second to MM3D's 30, rounded half away from zero.
+#define STEP_30FPS(x) (((x) > 0) ? (s32)((x) * 2.0f / 3.0f + 0.5f) : (s32)((x) * 2.0f / 3.0f - 0.5f))
 
 typedef struct EnBigpoFireEffect {
     /* 0x00 */ Vec3f pos;

@@ -48,7 +48,7 @@ static bool func_800B7118(Player* player) {
     return player->stateFlags1 & PLAYER_STATE1_ITEM_AIMED;
 }
 
-bool func_800B7128(Player* player) {
+s32 func_800B7128(Player* player) {
     return func_800B7118(player) && (player->unk_ACC != 0);
 }
 

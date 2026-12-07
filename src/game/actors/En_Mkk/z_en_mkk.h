@@ -24,12 +24,15 @@ typedef struct EnMkk {
     /* 0x5B7 */ u8 unk_14B;
     /* 0x5B8 */ u8 unk_14C;
     /* 0x5BA */ s16 unk_14E;
-    /* 0x5BC */ char unk_5BC[0x2C];
+    /* 0x5BC */ char unk_5BC[0x28];
+    /* 0x5E4 */ f32 unk_178;
     /* 0x5E8 */ ColliderSphere collider;
 } EnMkk;
 
 void func_80A4E1F0(EnMkk* self, PlayState* play); // 0x56BAB0
 void func_80A4E100(EnMkk* self, PlayState* play); // 0x26FC90
+void EnMkk_Update(Actor* thisx, PlayState* play); // 0x39F9DC
+void EnMkk_Draw(Actor* thisx, PlayState* play);   // 0x39F8B4
 
 #ifdef __cplusplus
 }

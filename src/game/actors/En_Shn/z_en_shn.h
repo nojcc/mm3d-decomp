@@ -9,13 +9,26 @@
 extern "C" {
 #endif
 
+struct EnShn;
+
+typedef void (*EnShnActionFunc)(struct EnShn*, PlayState*);
+
 typedef struct EnShn {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x8F0];
+    /* 0x1F8 */ EnShnActionFunc actionFunc;
+    /* 0x1FC */ char unk_1FC[0x8EC];
     /* 0xAE8 */ u16 unk_1D8; // mm's name, after its offset there; likewise below
-    /* 0xAEA */ char unk_AEA[0x2E];
+    /* 0xAEA */ char unk_AEA[0x2];
+    /* 0xAEC */ MsgScript* msgScript;
+    /* 0xAF0 */ s32 msgScriptPos;
+    /* 0xAF4 */ Player* shnPlayerRef;
+    /* 0xAF8 */ char unk_AF8[0x16];
+    /* 0xB0E */ s16 unk_2BE;
+    /* 0xB10 */ char unk_B10[0x8];
     /* 0xB18 */ s16 unk_2C8;
-    /* 0xB1A */ char unk_B1A[0x22];
+    /* 0xB1A */ char unk_B1A[0xE];
+    /* 0xB28 */ MsgScriptCallback msgScriptCallback;
+    /* 0xB2C */ char unk_B2C[0x10];
     /* 0xB3C */ s32 unk_2EC;
 } EnShn;
 

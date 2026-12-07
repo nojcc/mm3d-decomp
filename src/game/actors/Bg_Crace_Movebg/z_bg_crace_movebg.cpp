@@ -1,7 +1,9 @@
 /* armcc 5.04 b82 matched TU. */
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_Bg_Crace_Movebg/z_bg_crace_movebg.c.
- * Function bodies unchanged but for `this`, which is `self` in C++ as in zeldaret/oot3d. */
+ * Function bodies unchanged but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's in
+ * BgCraceMovebg_ClosingDoor_SetupWaitToClose: closeWaitTimer is the params' wait times 10 scaled by 3 / 2 for 30
+ * frames a second and rounded, `(s32)(wait * 10 * 3.0f / 2.0f + 0.5f)` (mm's `wait * 10`). */
 #include "game/actors/Bg_Crace_Movebg/z_bg_crace_movebg.h"
 
 extern "C" {
@@ -38,6 +40,30 @@ void BgCraceMovebg_ClosingDoor_Close(BgCraceMovebg* self, PlayState* play) {
         BgCraceMovebg_ClosingDoor_SetupDoNothing(self, play);
     } else {
         Actor_PlaySfx_Flagged(&self->dyna.actor, NA_SE_EV_STONEDOOR_CLOSE_S);
+    }
+}
+
+static void BgCraceMovebg_ClosingDoor_SetupWaitToClose(BgCraceMovebg* self, PlayState* play) {
+    self->closeWaitTimer = (s32)(BG_CRACE_MOVEBG_GET_CLOSE_WAIT_TIMER(&self->dyna.actor) * 10 * 3.0f / 2.0f + 0.5f);
+    self->targetDoorHeight = 180.0f;
+    self->doorHeight = 180.0f;
+    self->actionFunc = BgCraceMovebg_ClosingDoor_WaitToClose;
+}
+
+static void BgCraceMovebg_ClosingDoor_SetupClose(BgCraceMovebg* self, PlayState* play) {
+    self->actionFunc = BgCraceMovebg_ClosingDoor_Close;
+}
+
+void BgCraceMovebg_ClosingDoor_Idle(BgCraceMovebg* self, PlayState* play) {
+    self->dyna.actor.world.pos.y = self->dyna.actor.home.pos.y + self->doorHeight;
+    BgCraceMovebg_ClosingDoor_CheckIfPlayerIsBeyondDoor(self, play);
+
+    if (self->stateFlags & BG_CRACE_MOVEBG_FLAG_BUTLER_IS_BEYOND_DOOR) {
+        BgCraceMovebg_ClosingDoor_SetupWaitToClose(self, play);
+    }
+
+    if (Flags_GetSwitch(play, BG_CRACE_MOVEBG_GET_SWITCH_FLAG(&self->dyna.actor))) {
+        BgCraceMovebg_ClosingDoor_SetupClose(self, play);
     }
 }
 }

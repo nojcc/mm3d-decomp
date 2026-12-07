@@ -31,6 +31,13 @@ struct CollisionHeader* FUN_0060a6f8(void* object, s32 index); // 0x60A6F8: an o
 void func_80BD6274(BgHakaBombwall* self, PlayState* play);     // 0x5837B4
 void BgHakaBombwall_Init(Actor* thisx, PlayState* play);       // 0x4C81F4
 
+// The actor of the profile at 0x65CE8C (id 0x1E7, object_haka_obj): its Init, the init chain and cylinder it reads,
+// and the action function it sets.
+extern InitChainEntry D_0065CEEC[];
+extern ColliderCylinderInit D_0065CEB4;
+void FUN_004c7c94(Actor* thisx, PlayState* play);         // 0x4C7C94, mm's BgHakaBombwall_Init
+void FUN_00583730(BgHakaBombwall* self, PlayState* play); // 0x583730
+
 #ifdef __cplusplus
 }
 #endif

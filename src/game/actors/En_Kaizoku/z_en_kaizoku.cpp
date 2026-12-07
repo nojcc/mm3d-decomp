@@ -5,7 +5,10 @@
  * of its own (the function returns true after it), and mm's FAKE label is gone. EnKaizoku_PlayerLoss splits mm's case 1
  * in two: one state plays animation 15 and the shout, the next plays the sword swing and starts the textbox.
  * EnKaizoku_SetupSpinDodge has no `this->skelAnime.playSpeed = 1.0f;`, its combatTimer is 9 (mm's 6, scaled for 30
- * frames a second), and it sets circlingRate before action. */
+ * frames a second), and it sets circlingRate before action.
+ * EnKaizoku_SetupPlayerLoss sets combatTimer to 45 (mm's 30, scaled for 30 frames a second) and clears actor.speed
+ * right after it (mm clears it last); CutsceneManager_IsNext and CutsceneManager_Queue take MM3D's second argument.
+ */
 #include "game/actors/En_Kaizoku/z_en_kaizoku.h"
 
 extern "C" {
@@ -316,5 +319,26 @@ void EnKaizoku_SetupSpinDodge(EnKaizoku* self, PlayState* play) {
     self->circlingRate = 0.0f;
     self->action = KAIZOKU_ACTION_SPIN_DODGE;
     self->actionFunc = EnKaizoku_SpinDodge;
+}
+
+void EnKaizoku_SetupPlayerLoss(EnKaizoku* self, PlayState* play) {
+    if (self->subCamId == SUB_CAM_ID_DONE) {
+        if (!CutsceneManager_IsNext(self->csId, 0)) {
+            CutsceneManager_Queue(self->csId, 1);
+            return;
+        }
+        CutsceneManager_StartWithPlayerCs(self->csId, &self->actor);
+    }
+
+    Player_SetCsActionWithHaltedActors(play, &self->actor, PLAYER_CSACTION_96);
+    self->subCamId = CutsceneManager_GetCurrentSubCamId(self->actor.csId);
+    self->combatTimer = 45;
+    self->actor.speed = 0.0f;
+    self->actor.flags &= ~ACTOR_FLAG_ATTENTION_ENABLED;
+    self->cutsceneTimer = 0;
+    self->cutsceneState = 0;
+    self->animationsDisabled = false;
+    self->action = KAIZOKU_ACTION_HIDDEN;
+    self->actionFunc = EnKaizoku_PlayerLoss;
 }
 }
