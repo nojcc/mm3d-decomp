@@ -8,8 +8,8 @@
  * src/code/z_actor.c: FUN_004e81bc and the Flags_* functions (the switch and collectible flags too); FUN_004d42d4 has
  * no N64 counterpart and is written like Flags_UnsetClear; Actor_GetSlopeDirection, Actor_WorldDistXYZToActor,
  * Actor_ActorAIsFacingActorB, Actor_ActorAIsFacingAndNearActorB and Actor_TestFloorInDirection, unchanged
- * (Actor_WorldYawTowardActor is static: MM3D inlines it and has no copy of its own); Player_IsFacingActor reads the
- * player as the head of the player category's list, where the N64 game's GET_PLAYER casts it to Player*.
+ * (Actor_WorldYawTowardActor too: MM3D inlines it into these and keeps a copy for actors); Player_IsFacingActor reads
+ * the player as the head of the player category's list, where the N64 game's GET_PLAYER casts it to Player*.
  * Actor_FindSharedMemoryEntry, Player_SetCsAction, Player_SetCsActionWithHaltedActors, Actor_TextboxIsClosing,
  * func_800B8C20, Actor_KillAllWithMissingObject and Actor_OtherIsTargeted are unchanged; ActorListEntry's first is head
  * here. Also from mm's z_actor.c, unchanged: Actor_IsTargeted, Actor_SetClosestSecretDistance,
@@ -195,7 +195,7 @@ void Actor_GetSlopeDirection(CollisionPoly* floorPoly, Vec3f* slopeNormal, s16* 
     *downwardSlopeYaw = Math_Atan2S_XY(slopeNormal->z, slopeNormal->x);
 }
 
-static s16 Actor_WorldYawTowardActor(Actor* actorA, Actor* actorB) {
+s16 Actor_WorldYawTowardActor(Actor* actorA, Actor* actorB) {
     return Math_Vec3f_Yaw(&actorA->world.pos, &actorB->world.pos);
 }
 

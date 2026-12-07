@@ -78,6 +78,7 @@ typedef enum PlayerMask {
 #define PLAYER_STATE1_800000 (1 << 23)
 #define PLAYER_STATE1_8000000 (1 << 27)
 #define PLAYER_STATE1_10000000 (1 << 28)
+#define PLAYER_STATE2_10 (1 << 4)
 #define PLAYER_STATE3_1000 (1 << 12)
 #define PLAYER_STATE3_HOSTILE_LOCK_ON (1 << 31)
 
@@ -105,7 +106,7 @@ typedef struct Player {
     /* 0xDFC */ Actor* focusActor; // the actor locked on to
     /* 0xE00 */ char unk_E00[0x10FB0];
     /* 0x11DB0 */ u32 stateFlags1; // PLAYER_STATE1_*
-    /* 0x11DB4 */ char unk_11DB4[0x4];
+    /* 0x11DB4 */ u32 stateFlags2; // PLAYER_STATE2_*
     /* 0x11DB8 */ u32 stateFlags3; // PLAYER_STATE3_*
     /* 0x11DBC */ char unk_11DBC[0xC];
     /* 0x11DC8 */ Actor* tatlActor;

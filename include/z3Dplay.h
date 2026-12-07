@@ -120,6 +120,8 @@ typedef struct PlayState {
     /* 0xC860 */ TransitionContext transitionCtx;
     /* 0xCA98 */ char unk_CA98[0x14];
     /* 0xCAAC */ TransitionFade transitionFadeFlash; // drawn by TransitionFade_Draw after the transition
+    /* 0xCAB8 */ char unk_CAB8[0x374];
+    /* 0xCE2C */ f32 unk_CE2C; // where MM3D keeps ObjNozoki's file-level D_80BA36B8, the distance its cart has gone
 } PlayState;
 
 // From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64play.h.
