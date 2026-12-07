@@ -16,7 +16,6 @@ extern "C" {
 
 #define ENELFGRP_GET_SWITCH_FLAG_PARAMS(thisx) (((thisx)->params & 0xFE00) >> 9)
 #define ENELFGRP_GET_SWITCHFLAG_ROT(thisx) ((thisx)->home.rot.z)
-#define CS_CMD_ACTOR_CUE_103 103
 
 struct EnElfgrp;
 

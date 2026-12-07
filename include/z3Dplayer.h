@@ -83,6 +83,7 @@ typedef struct PlayerOverrideInputEntry {
 
 // From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64player.h.
 #define PLAYER_STATE1_2 (1 << 1)
+#define PLAYER_STATE1_20 (1 << 5)
 #define PLAYER_STATE1_DEAD (1 << 7)
 #define PLAYER_STATE1_200 (1 << 9)
 #define PLAYER_STATE1_200000 (1 << 21)

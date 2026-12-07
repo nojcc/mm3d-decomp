@@ -186,7 +186,9 @@ void Animation_PlayLoopSetSpeed(SkelAnime* skelAnime, struct AnimationHeader** a
 // Animation_MorphToLoop's 297 callers pass a small constant.
 void Animation_MorphToLoop(SkelAnime* skelAnime, struct AnimationHeader* animation, f32 morphFrames); // 0x516A0C
 // Animation_MorphToPlayOnce by index, as Animation_MorphToLoop takes it.
-void FUN_0050f550(SkelAnime* skelAnime, struct AnimationHeader* animation); // 0x50F550, Animation_PlayOnce by index
+void EffectSsDFire_Spawn(struct PlayState* play, Vec3f* pos, Vec3f* velocity, Vec3f* accel, s16 scale, s16 scaleStep,
+                         s16 alpha, s16 alphaStep, s16 fadeDelay, s32 life); // 0x4208DC
+void FUN_0050f550(SkelAnime* skelAnime, struct AnimationHeader* animation);  // 0x50F550, Animation_PlayOnce by index
 void FUN_00515538(SkelAnime* skelAnime, struct AnimationHeader* animation, f32 morphFrames); // 0x515538
 // Animation_PlayOnceSetSpeed by index: Animation_Change from frame 0 to the last frame, once, at playSpeed.
 void FUN_00516e28(SkelAnime* skelAnime, struct AnimationHeader* animation, f32 playSpeed); // 0x516E28
@@ -287,7 +289,7 @@ s32 Actor_ChangeFocus(struct Actor* actor1, struct PlayState* play, struct Actor
 void Audio_PlaySfx_MessageDecide(void);                                                    // 0x1AEE34
 void Audio_PlaySfx_MessageCancel(void);                                                    // 0x1AE298
 s32 Inventory_GetAmmo(s32 item);                                                           // 0x224CE8
-void Message_BombersNotebookQueueEvent(struct PlayState* play, u16 event, s32 arg2);       // 0x2202DC
+void Message_BombersNotebookQueueEvent(struct PlayState* play, u16 event, s16 arg2);       // 0x2202DC
 void CollisionCheck_HitEffects(struct PlayState* play, Collider* at, ColliderElement* atElem, Collider* ac,
                                ColliderElement* acElem, Vec3f* hitPos);                          // 0x4C8694
 s32 Math3D_CylVsCylOverlap(Cylinderf* ca, Cylinderf* cb, f32* overlapSize);                      // 0x436330
@@ -360,9 +362,31 @@ static inline f32 Math_SinS(s16 angle) {
 }
 Camera* Play_GetCamera(struct PlayState* play, s16 camId); // 0x21312C
 void func_800B3030(struct PlayState* play, Vec3f* pos, Vec3f* velocity, Vec3f* accel, s16 scale, s16 scaleStep,
-                   s32 colorIndex, s32 arg7);        // 0x4E1994: mm's, with one more argument
-f32 Math3D_Dist2DSq(f32 x0, f32 y0, f32 x1, f32 y1); // 0x435BFC
-void Scene_SetExitFade(struct PlayState* play);      // 0x22A5E8
+                   s32 colorIndex, s32 arg7);          // 0x4E1994: mm's, with one more argument
+f32 Math3D_Dist2DSq(f32 x0, f32 y0, f32 x1, f32 y1);   // 0x435BFC
+void Player_PlaySfx(struct Player* player, u32 sfxId); // 0x1D2144
+void Play_EnableMotionBlur(u32 alpha);                 // 0x1AFA94
+void Play_DisableMotionBlur(void);                     // 0x1BFE14
+void Play_SetMotionBlurAlpha(u32 alpha);               // 0x1B184C
+s32 Math_StepToS(s16* pValue, s16 target, s16 step);   // 0x1FC440
+void Play_SetRespawnData(struct PlayState* play, s32 respawnMode, u16 entrance, s32 roomIndex, s32 playerParams,
+                         Vec3f* pos,
+                         s16 yaw);                                                 // 0x486C6C
+void func_80169EFC(struct PlayState* play);                                        // 0x230CD4
+void Math3D_RotateXZPlane(Vec3f* pointOnPlane, s32 angle, f32* a, f32* c, f32* d); // 0x435C10, s32 angle in MM3D
+void Horse_RotateToPoint(struct Actor* actor, Vec3f* pos, s16 turnAmount);         // 0x411F6C
+void FUN_00512adc(struct PlayState* play, ColliderElement* elem, s32 arg2); // 0x512ADC, MM3D's: called after a hit
+void FUN_0043f6ec(struct Actor* actor, SkelAnime* skelAnime, AnimationInfo* animationInfo,
+                  s32 animIndex);             // 0x43F6EC, MM3D's Actor_ChangeAnimationByInfo with the actor first
+void Audio_PlaySfx_2(u32 sfxId);              // 0x1E997C
+void* FUN_001f26c8(void* model);              // 0x1F26C8: a model's material (its +0xA0 object's vtable +0x24)
+void FUN_001e4d54(void* material, s32 index); // 0x1E4D54: sets bit index of the material's byte +4
+void FUN_005e7cdc(void* material, s32 index, f32 r, f32 g, f32 b, f32 a); // 0x5E7CDC: sets the material's colour index
+void EffectSsIceSmoke_Spawn(struct PlayState* play, Vec3f* pos, Vec3f* velocity, Vec3f* accel, s16 scale); // 0x4B5EA4
+void Audio_MuteSeqPlayerBgmSub(s8 isMuted);                                                                // 0x487048
+// A copy of FUN_004ab850: the skeleton's current frame, wrapped forward by 0x58 when negative (MM3D only).
+f32 FUN_004d19ec(SkelAnime* skelAnime);                                                         // 0x4D19EC
+void Scene_SetExitFade(struct PlayState* play);                                                 // 0x22A5E8
 s32 Play_SetCameraAtEyeUp(struct PlayState* play, s16 camId, Vec3f* at, Vec3f* eye, Vec3f* up); // 0x4A758C
 s32 Player_UpdateOverrideInput(struct PlayState* play, struct PlayerOverrideInputEntry* entry,
                                f32 distXZRange);                               // 0x449F4C
@@ -443,6 +467,9 @@ void DynaPolyActor_SetSwitchPressed(struct DynaPolyActor* dynaActor); // 0x1F067
 // mm's Actor_Spawn, with a last argument MM3D adds (1 from Item_DropCollectible).
 s32 Play_SetCameraAtEye(struct PlayState* play, s16 camId, Vec3f* at, Vec3f* eye); // 0x4BD4C8
 s32 Play_SetCameraFov(struct PlayState* play, s16 camId, f32 fov);                 // 0x4CDAD8
+void EffectSsDtBubble_SpawnCustomColor(struct PlayState* play, Vec3f* pos, Vec3f* velocity, Vec3f* accel,
+                                       Color_RGBA8* primColor, Color_RGBA8* envColor, s16 scale, s16 life,
+                                       s16 randXZ); // 0x500D04
 void EffectSsGSplash_Spawn(struct PlayState* play, Vec3f* pos, Color_RGBA8* primColor, Color_RGBA8* envColor, s16 type,
                            s16 scale); // 0x1DE0EC
 void EffectSsBubble_Spawn(struct PlayState* play, Vec3f* pos, f32 yPosOffset, f32 yPosRandScale, f32 xzPosRandScale,

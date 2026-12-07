@@ -53,6 +53,18 @@ typedef struct {
 
 // The state every game mode starts with; the N64 game's GameState, as far as known. MM3D passes &play->state where the
 // N64 game does (Actor_TalkOfferAccepted).
+typedef struct ActorEntry {
+    /* 0x0 */ s16 id;
+    /* 0x2 */ Vec3s pos;
+    /* 0x8 */ Vec3s rot;
+    /* 0xE */ s16 params;
+} ActorEntry; // size = 0x10
+
+typedef struct EntranceEntry {
+    /* 0x0 */ u8 spawn;
+    /* 0x1 */ u8 room;
+} EntranceEntry;
+
 typedef struct GameState {
     /* 0x00 */ char unk_00[0x30];
 } GameState; // size = 0x30 (at least)
@@ -108,7 +120,9 @@ typedef struct PlayState {
     /* 0x87C6 */ int16_t unk_87C6[3];        // MM3D's: func_809638F8 (EnFu) fades it with the other two
     /* 0x87CC */ int16_t adjLight1Color[3];  // mm's envCtx.adjLightSettings.light1Color
     /* 0x87D2 */ int16_t adjLight2Color[3];  // mm's envCtx.adjLightSettings.light2Color
-    /* 0x87D8 */ char unk_87D8[0x31];
+    /* 0x87D8 */ char unk_87D8[0x27];
+    /* 0x87FF */ uint8_t lightSettingOverride; // mm's envCtx.lightSettingOverride
+    /* 0x8800 */ char unk_8800[0x9];
     /* 0x8809 */ uint8_t light1Color[3]; // mm's envCtx.lightSettings.light1Color
     /* 0x880C */ char unk_880C[0x3];
     /* 0x880F */ uint8_t light2Color[3]; // mm's envCtx.lightSettings.light2Color
@@ -122,7 +136,10 @@ typedef struct PlayState {
     /* 0xC4BC */ u32 gameplayFrames; // EnBaguo_EmergeFromUnderground's % 8
     /* 0xC4C0 */ char unk_C4C0[0x9];
     /* 0xC4C9 */ u8 haltAllActors;
-    /* 0xC4CA */ char unk_C4CA[0x1E];
+    /* 0xC4CA */ char unk_C4CA[0xE];
+    /* 0xC4D8 */ struct ActorEntry* linkActorEntry;
+    /* 0xC4DC */ char unk_C4DC[0x8];
+    /* 0xC4E4 */ struct EntranceEntry* setupEntranceList;
     /* 0xC4E8 */ u16* setupExitList;         // the scene setup's exits, entrances indexed by an actor's exit number
     /* 0xC4EC */ struct Path* setupPathList; // the scene setup's paths (SubS_GetAdditionalPath)
     /* 0xC4F0 */ char unk_C4F0[0x10];
@@ -148,9 +165,15 @@ typedef struct PlayState {
     /* 0xCAAC */ TransitionFade transitionFadeFlash; // drawn by TransitionFade_Draw after the transition
     /* 0xCAB8 */ char unk_CAB8[0x2B8];
     /* 0xCD70 */ s32 unk_CD70; // where MM3D keeps BgSinkaiKabe's file-level sCurrentPythonIndex, the next Deep Python's
-    /* 0xCD74 */ char unk_CD74[0x90];
+    /* 0xCD74 */ char unk_CD74[0x6A];
+    /* 0xCDDE */ s16 unk_CDDE; // where MM3D keeps EffKamejimaWave's file-level sVtxAlpha, the wave's alpha
+    /* 0xCDE0 */ char unk_CDE0[0xC];
+    /* 0xCDEC */ s16 unk_CDEC; // where MM3D keeps EnDinofos's file-level count of Dinolfos breathing fire
+    /* 0xCDEE */ char unk_CDEE[0x16];
     /* 0xCE04 */ s32 unk_CE04; // where MM3D keeps EnEncount3's file-level D_809AD810, a Garo is out
-    /* 0xCE08 */ char unk_CE08[0x1C];
+    /* 0xCE08 */ char unk_CE08[0x2];
+    /* 0xCE0A */ s16 unk_CE0A[2]; // where MM3D keeps BgDblueMovebg's file-level sCsIdList, its cutscene ids
+    /* 0xCE0E */ char unk_CE0E[0x16];
     /* 0xCE24 */ s32 unk_CE24; // where MM3D keeps ObjNozoki's file-level D_80BA36B0, the wall has closed once
     /* 0xCE28 */ char unk_CE28[0x4];
     /* 0xCE2C */ f32 unk_CE2C; // where MM3D keeps ObjNozoki's file-level D_80BA36B8, the distance its cart has gone

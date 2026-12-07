@@ -32,6 +32,7 @@ typedef struct EnPoh {
 } EnPoh;
 
 #define NA_SE_EN_STALKIDS_APPEAR 0x10004DB
+#define NA_SE_EN_PO_KANTERA 0x10004D8
 #define NA_SE_EN_PO_FLY 0x10004D9  // SFX_FLAG folded in
 #define NA_SE_EN_PO_AWAY 0x10004DA // SFX_FLAG folded in
 

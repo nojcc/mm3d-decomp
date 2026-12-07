@@ -19,11 +19,16 @@ typedef struct EnBomjimb {
     /* 0xB60 */ EnBomjimbActionFunc actionFunc;
     /* 0xB64 */ char unk_B64[0x8];
     /* 0xB6C */ s16 unk_290; // mm's name, after its offset there
-    /* 0xB6E */ char unk_B6E[0x38];
+    /* 0xB6E */ char unk_B6E[0x2E];
+    /* 0xB9C */ s16 unk_2C0; // likewise
+    /* 0xB9E */ char unk_B9E[0x6];
+    /* 0xBA4 */ s16 unk_2C8; // likewise
     /* 0xBA6 */ s16 unk_2CA; // likewise
 } EnBomjimb;
 
 void func_80C02A14(EnBomjimb* self, PlayState* play); // 0x568CFC
+void func_80C01494(EnBomjimb* self);                  // 0x30BDF8
+void func_80C01FD4(EnBomjimb* self);                  // 0x508428
 
 #ifdef __cplusplus
 }

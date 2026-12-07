@@ -1,7 +1,11 @@
 /* armcc 5.04 b82 matched TU. */
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Horse/z_en_horse.c.
- * Function body unchanged but for the order of the multiplications' operands, which is MM3D's. */
+ * Function bodies unchanged but for `this`, which is `self` in C++ as in zeldaret/oot3d, the order of
+ * EnHorse_RandomOffset's multiplications' operands, which is MM3D's, and MM3D's func_80884604: it plays the gallop
+ * sound every 17 frames where mm's does every 11 (20 fps to 30 fps), and func_8087C1C0, static because MM3D inlines
+ * it, plays it at the horse's world.pos where mm's plays it at its projectedPos. MM3D's animations are indices, and
+ * Animation_GetLastFrame is FUN_00240c08, which takes the skeleton too. */
 #include "game/actors/En_Horse/z_en_horse.h"
 
 extern "C" {
@@ -61,4 +65,24 @@ void EnHorse_ResolveCollision(EnHorse* self, PlayState* play, CollisionPoly* col
     }
 }
 #endif
+
+static void func_8087C1C0(EnHorse* self) {
+    if (self->type == HORSE_TYPE_2) {
+        Audio_PlaySfx_AtPos(&self->actor.world.pos, NA_SE_EV_KID_HORSE_RUN);
+    } else {
+        Audio_PlaySfx_AtPos(&self->actor.world.pos, NA_SE_EV_HORSE_RUN);
+    }
+}
+
+void func_80884604(EnHorse* self, PlayState* play, CsCmdActorCue* cue) {
+    Cutscene_ActorTranslateAndYaw(&self->actor, play, self->cueChannel);
+    if (SkelAnime_Update(&self->skelAnime)) {
+        FUN_0046bf8c(&self->skelAnime, ENHORSE_ANIM_LINK_CHILD_00BDE0, 1.0f, 0.0f,
+                     FUN_00240c08(&self->skelAnime, ENHORSE_ANIM_LINK_CHILD_00BDE0), ANIMMODE_ONCE, 0.0f);
+    }
+
+    if (((s32)self->curFrame % 17) == 0) {
+        func_8087C1C0(self);
+    }
+}
 }

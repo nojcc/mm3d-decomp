@@ -5,7 +5,8 @@
  * EnGrasshopper_Bank waits 150 frames after banking (mm's 100), and EnGrasshopper_Dead's ice
  * lasts under 3 frames (mm's 2), over 8 body parts (mm's 12), and it waits for the end frame with MM3D's
  * Animation_OnFrame, FUN_0022dc60. EnGrasshopper_SetupFall is static because MM3D inlines it, and sets the action
- * after the speeds. */
+ * after the speeds. EnGrasshopper_ApproachPlayer writes mm's tailTipPos.y < waterSurface the other way round, and
+ * EnGrasshopper_LowerTail is static (MM3D inlines it). */
 #include "game/actors/En_Grasshopper/z_en_grasshopper.h"
 
 extern "C" {
@@ -63,6 +64,53 @@ void EnGrasshopper_Dead(EnGrasshopper* self, PlayState* play) {
     if (FUN_0022dc60(&self->skelAnime, self->animEndFrame, 2.0f / 3)) {
         self->actor.flags &= ~ACTOR_FLAG_UPDATE_CULLING_DISABLED;
         EnGrasshopper_SetupFall(self);
+    }
+}
+
+static void EnGrasshopper_LowerTail(EnGrasshopper* self) {
+    EnGrasshopper_ChangeAnim(self, DRAGONFLY_ANIM_LOWER_TAIL);
+    self->action = DRAGONFLY_ACTION_DECIDE_ACTION;
+    self->decision = DRAGONFLY_DECISION_ATTACK;
+    self->actionFunc = EnGrasshopper_DecideAction;
+}
+
+void EnGrasshopper_ApproachPlayer(EnGrasshopper* self, PlayState* play) {
+    Player* player = GET_PLAYER(play);
+    WaterBox* waterBox;
+    Vec3f splashPos;
+
+    Actor_PlaySfx(&self->actor, NA_SE_EN_BATTA_FLY);
+    self->bobPhase += 0xAF0;
+    self->targetApproachPos.y = (Math_SinS(self->bobPhase) * 10.0f) + (player->actor.world.pos.y + 120.0f);
+
+    Math_SmoothStepToS(&self->actor.world.rot.z, 0, 5, 0x3E8, 5);
+    Math_SmoothStepToS(&self->actor.world.rot.y, self->actor.shape.rot.y, 0xA, 0xFA0, 0xA);
+    Math_SmoothStepToS(&self->actor.shape.rot.y, self->actor.yawTowardsPlayer, 0xA, 0xFA0, 0xA);
+    Math_ApproachF(&self->actor.world.pos.x, self->targetApproachPos.x, 0.3f, self->approachSpeed);
+    Math_ApproachF(&self->actor.world.pos.y, self->targetApproachPos.y, 0.1f, self->approachSpeed);
+    Math_ApproachF(&self->actor.world.pos.z, self->targetApproachPos.z, 0.3f, self->approachSpeed);
+    Math_ApproachF(&self->approachSpeed, 7.0f, 0.3f, 1.0f);
+
+    if (BgCheck_GetWaterSurfaceNoBgIdAlt(play, &play->colCtx, self->tailTipPos.x, self->tailTipPos.z,
+                                         &self->waterSurface, &waterBox)) {
+        if (self->waterSurface > self->tailTipPos.y) {
+            if ((self->splashCount < 3) || !(play->gameplayFrames % 8)) {
+                self->splashCount++;
+                Math_Vec3f_Copy(&splashPos, &self->tailTipPos);
+                splashPos.x += Rand_CenteredFloat(20.0f);
+                splashPos.z += Rand_CenteredFloat(20.0f);
+                EffectSsGSplash_Spawn(play, &splashPos, NULL, NULL, 0, (((s32)Rand_ZeroOne() * 100) + 400));
+                SoundSource_PlaySfxAtFixedWorldPos(play, &self->actor.world.pos, 50, NA_SE_EV_BOMB_DROP_WATER);
+            }
+        } else {
+            self->splashCount = 0;
+        }
+    }
+
+    if ((self->timer == 0) || ((fabsf(self->targetApproachPos.x - self->actor.world.pos.x) <= 10.0f) &&
+                               (fabsf(self->targetApproachPos.y - self->actor.world.pos.y) <= 20.0f) &&
+                               (fabsf(self->targetApproachPos.z - self->actor.world.pos.z) <= 10.0f))) {
+        EnGrasshopper_LowerTail(self);
     }
 }
 }

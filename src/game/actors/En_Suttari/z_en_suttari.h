@@ -19,11 +19,14 @@ typedef struct EnSuttari {
     /* 0x1FC */ EnSuttariActionFunc actionFunc;
     /* 0x200 */ char unk_200[0x4];
     /* 0x204 */ SkelAnime skelAnime;
-    /* 0x28C */ char unk_28C[0x6E0];
+    /* 0x28C */ char unk_28C[0x688];
+    /* 0x914 */ ColliderCylinder collider;
     /* 0x96C */ u16 flags1;
     /* 0x96E */ u16 flags2;
     /* 0x970 */ u16 textId;
-    /* 0x972 */ char unk_972[0x32];
+    /* 0x972 */ char unk_972[0x2];
+    /* 0x974 */ Path* paths[2];
+    /* 0x97C */ char unk_97C[0x28];
     /* 0x9A4 */ Vec3s headRot;
     /* 0x9AA */ char unk_9AA[0x110];
     /* 0xABA */ s16 unk3F2; // mm's name, after its offset there
@@ -45,6 +48,12 @@ typedef struct EnSuttari {
 extern AnimationInfo sEnSuttariAnimationInfo[]; // 0x00683FD0, mm's sAnimationInfo
 
 void func_80BADA9C(EnSuttari* self, PlayState* play); // 0x389094
+#define WEEKEVENTREG_SAKON_DEAD PACK_WEEKEVENTREG_FLAG(79, 0x40)
+#define ENSUTTARI_GET_PATH_INDEX(thisx) (((thisx)->params & 0x7E00) >> 9)
+#define ENSUTTARI_PATH_INDEX_NONE 0x3F
+
+void EnSuttari_Init(Actor* thisx, PlayState* play);   // 0x402B64
+void func_80BAC6E8(EnSuttari* self, PlayState* play); // 0x2B18C4
 void func_80BAAB78(EnSuttari* self, PlayState* play); // 0x4198F8
 void func_80BADD0C(EnSuttari* self, PlayState* play); // 0x3EE34C
 void func_80BACA14(EnSuttari* self, PlayState* play); // 0x2B1718

@@ -3,7 +3,9 @@
  * `this` is `self` in C++ as in zeldaret/oot3d. EnKaizoku_Stunned's 90 is mm's 60 scaled for 30 frames a second, and it
  * sets the hookshot flag before it clears the damage effect. EnKaizoku_ReactToPlayer's slash case has no `return true`
  * of its own (the function returns true after it), and mm's FAKE label is gone. EnKaizoku_PlayerLoss splits mm's case 1
- * in two: one state plays animation 15 and the shout, the next plays the sword swing and starts the textbox. */
+ * in two: one state plays animation 15 and the shout, the next plays the sword swing and starts the textbox.
+ * EnKaizoku_SetupSpinDodge has no `this->skelAnime.playSpeed = 1.0f;`, its combatTimer is 9 (mm's 6, scaled for 30
+ * frames a second), and it sets circlingRate before action. */
 #include "game/actors/En_Kaizoku/z_en_kaizoku.h"
 
 extern "C" {
@@ -294,4 +296,25 @@ void EnKaizoku_RollBack(EnKaizoku* self, PlayState* play) {
     }
 }
 #endif
+
+void EnKaizoku_SetupSpinDodge(EnKaizoku* self, PlayState* play) {
+    Player* player = GET_PLAYER(play);
+
+    EnKaizoku_ChangeAnim(self, KAIZOKU_ANIM_SIDESTEP);
+    if (Math_SinS(player->actor.shape.rot.y - self->actor.shape.rot.y) > 0.0f) {
+        self->actor.speed = -10.0f;
+    } else if (Math_SinS(player->actor.shape.rot.y - self->actor.shape.rot.y) < 0.0f) {
+        self->actor.speed = 10.0f;
+    } else if (Rand_ZeroOne() > 0.5f) {
+        self->actor.speed = 10.0f;
+    } else {
+        self->actor.speed = -10.0f;
+    }
+
+    self->actor.world.rot.y = self->actor.shape.rot.y;
+    self->combatTimer = 9;
+    self->circlingRate = 0.0f;
+    self->action = KAIZOKU_ACTION_SPIN_DODGE;
+    self->actionFunc = EnKaizoku_SpinDodge;
+}
 }

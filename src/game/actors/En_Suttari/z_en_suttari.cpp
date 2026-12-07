@@ -3,7 +3,10 @@
  * `this` is `self` in C++ as in zeldaret/oot3d; MM3D's CutsceneManager_Queue takes a second argument. func_80BAD130
  * closes the message window with FUN_001d17fc and sets unk3F6 to 30 (mm's 20). In func_80BADA9C and its inlined
  * func_80BAA9B4, mm's curFrame == endFrame tests are FUN_0022dc60(skel, endFrame, 2/3) with endFrame an s32 from
- * FUN_00240c08, and the animation changes call the second copy of Actor_ChangeAnimationByInfo. */
+ * FUN_00240c08, and the animation changes call the second copy of Actor_ChangeAnimationByInfo. EnSuttari_Init clears
+ * the attention flag through its Actor parameter (thisx->flags; mm's this->actor.flags) and sets gravity before
+ * actionFunc (mm sets actionFunc first); EnSuttari_GetPaths is static (MM3D inlines it), and the three statics are
+ * placed at their addresses (symbols/data.csv), sColChkInfoInit2 before sDamageTable as in mm. */
 #include "game/actors/En_Suttari/z_en_suttari.h"
 #include "game/actors/En_Elf/z_en_elf.h"
 
@@ -276,5 +279,88 @@ void func_80BADA9C(EnSuttari* self, PlayState* play) {
         Math_SmoothStepToS(&self->actor.shape.rot.y, self->actor.yawTowardsPlayer, 5, 0x1000, 0x100);
         self->actor.world.rot.y = self->actor.shape.rot.y;
     }
+}
+
+static ColliderCylinderInit sCylinderInit = {
+    {
+        COL_MATERIAL_NONE,
+        AT_NONE,
+        AC_ON | AC_TYPE_PLAYER,
+        OC1_ON | OC1_TYPE_ALL,
+        OC2_TYPE_1,
+        COLSHAPE_CYLINDER,
+    },
+    {
+        ELEM_MATERIAL_UNK1,
+        { 0x00000000, 0x00, 0x00 },
+        { 0xF7CFFFFF, 0x00, 0x00 },
+        ATELEM_NONE | ATELEM_SFX_NORMAL,
+        ACELEM_ON,
+        OCELEM_ON,
+    },
+    { 18, 64, 0, { 0, 0, 0 } },
+};
+
+static CollisionCheckInfoInit2 sColChkInfoInit2 = {
+    0, 18, 64, 0, MASS_IMMOVABLE,
+};
+
+static DamageTable sDamageTable = {
+    /* Deku Nut       */ DMG_ENTRY(1, 0x0),
+    /* Deku Stick     */ DMG_ENTRY(1, 0x0),
+    /* Horse trample  */ DMG_ENTRY(1, 0x0),
+    /* Explosives     */ DMG_ENTRY(1, 0xE),
+    /* Zora boomerang */ DMG_ENTRY(1, 0xE),
+    /* Normal arrow   */ DMG_ENTRY(1, 0xE),
+    /* UNK_DMG_0x06   */ DMG_ENTRY(1, 0x0),
+    /* Hookshot       */ DMG_ENTRY(1, 0xE),
+    /* Goron punch    */ DMG_ENTRY(1, 0xF),
+    /* Sword          */ DMG_ENTRY(1, 0xF),
+    /* Goron pound    */ DMG_ENTRY(1, 0x0),
+    /* Fire arrow     */ DMG_ENTRY(1, 0xE),
+    /* Ice arrow      */ DMG_ENTRY(1, 0xE),
+    /* Light arrow    */ DMG_ENTRY(1, 0xE),
+    /* Goron spikes   */ DMG_ENTRY(1, 0x0),
+    /* Deku spin      */ DMG_ENTRY(1, 0x0),
+    /* Deku bubble    */ DMG_ENTRY(1, 0x0),
+    /* Deku launch    */ DMG_ENTRY(1, 0x0),
+    /* UNK_DMG_0x12   */ DMG_ENTRY(1, 0x0),
+    /* Zora barrier   */ DMG_ENTRY(1, 0x0),
+    /* Normal shield  */ DMG_ENTRY(1, 0x0),
+    /* Light ray      */ DMG_ENTRY(1, 0x0),
+    /* Thrown object  */ DMG_ENTRY(1, 0x0),
+    /* Zora punch     */ DMG_ENTRY(1, 0xF),
+    /* Spin attack    */ DMG_ENTRY(1, 0xF),
+    /* Sword beam     */ DMG_ENTRY(1, 0xE),
+    /* Normal Roll    */ DMG_ENTRY(1, 0x0),
+    /* UNK_DMG_0x1B   */ DMG_ENTRY(1, 0x0),
+    /* UNK_DMG_0x1C   */ DMG_ENTRY(1, 0x0),
+    /* Unblockable    */ DMG_ENTRY(1, 0x0),
+    /* UNK_DMG_0x1E   */ DMG_ENTRY(1, 0x0),
+    /* Powder Keg     */ DMG_ENTRY(1, 0xE),
+};
+
+static void EnSuttari_GetPaths(EnSuttari* self, PlayState* play) {
+    self->paths[0] = FUN_00333eb4(play, ENSUTTARI_GET_PATH_INDEX(&self->actor), ENSUTTARI_PATH_INDEX_NONE);
+    //! @bug: the additional path shouldn't use `ENSUTTARI_PATH_INDEX_NONE`, but `ADDITIONAL_PATH_INDEX_NONE`
+    self->paths[1] = FUN_00333eb4(play, self->paths[0]->additionalPathIndex, ENSUTTARI_PATH_INDEX_NONE);
+}
+
+void EnSuttari_Init(Actor* thisx, PlayState* play) {
+    EnSuttari* self = (EnSuttari*)thisx;
+    s32 pad;
+
+    if (CHECK_WEEKEVENTREG(WEEKEVENTREG_SAKON_DEAD)) {
+        Actor_Kill(&self->actor);
+        return;
+    }
+    Collider_InitCylinder(play, &self->collider);
+    Collider_InitAndSetCylinder(play, &self->collider, &self->actor, &sCylinderInit);
+    CollisionCheck_SetInfo2(&self->actor.colChkInfo, &sDamageTable, &sColChkInfoInit2);
+    thisx->flags &= ~ACTOR_FLAG_ATTENTION_ENABLED;
+    EnSuttari_GetPaths(self, play);
+    Actor_SetScale(&self->actor, 0.01f);
+    self->actor.gravity = -4.0f;
+    self->actionFunc = func_80BAC6E8;
 }
 }

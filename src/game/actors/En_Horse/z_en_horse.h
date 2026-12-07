@@ -17,6 +17,13 @@
 #define ENHORSE_ANIM_GALLOP 7 // mm's 6
 #define ENHORSE_ANIM_9 9      // MM3D's own moving animation
 
+#define HORSE_TYPE_2 2
+
+#define NA_SE_EV_HORSE_RUN 0x100025A
+#define NA_SE_EV_KID_HORSE_RUN 0x1000299
+
+#define ENHORSE_ANIM_LINK_CHILD_00BDE0 ((struct AnimationHeader*)21) // mm's object_horse_link_child_Anim_00BDE0
+
 typedef struct EnHorse {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ u8 action; // ENHORSE_ACTION_*: a byte here, where mm's is an s32
@@ -28,6 +35,10 @@ typedef struct EnHorse {
     /* 0xF38 */ u32 stateFlags; // ENHORSE_*
     /* 0xF3C */ char unk_F3C[0x20];
     /* 0xF5C */ u8 animIndex; // ENHORSE_ANIM_*
+    /* 0xF5D */ char unk_F5D[0x3];
+    /* 0xF60 */ f32 curFrame;
+    /* 0xF64 */ char unk_F64[0x214];
+    /* 0x1178 */ s32 cueChannel;
 } EnHorse;
 
 #ifdef __cplusplus

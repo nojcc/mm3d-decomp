@@ -100,4 +100,71 @@ void EnDinofos_Land(EnDinofos* self, PlayState* play) {
     }
 }
 #endif
+
+static void EnDinofos_SetupEndBreatheFire(EnDinofos* self, PlayState* play) {
+    FUN_0050f550(&self->skelAnime, (struct AnimationHeader*)4);
+    self->bodyAndFireCollider.base.atFlags &= ~AT_ON;
+    if ((play->sceneNum == SCENE_MITURIN) || (play->sceneNum == SCENE_HAKUGIN) || (play->sceneNum == SCENE_RANDOM) ||
+        (play->sceneNum == SCENE_LAST_LINK)) {
+        play->unk_CDEC--;
+        if (play->unk_CDEC <= 0) {
+            play->lightSettingOverride = 0xFF;
+            play->unk_CDEC = 0;
+        }
+    }
+    self->actionFunc = EnDinofos_EndBreatheFire;
+}
+
+void EnDinofos_BreatheFire(EnDinofos* self, PlayState* play) {
+    s16 fireRotY = ((s32)Rand_CenteredFloat(0x1000) + self->actor.shape.rot.y) + self->headRotY;
+    Vec3f velocity;
+    Vec3f accel;
+    ColliderJntSphElementDim* dim;
+    s32 i;
+    s32 end;
+    f32 sin;
+    f32 cos;
+    s32 dimAlphaStep;
+
+    SkelAnime_Update(&self->skelAnime);
+    Math_ScaledStepToS(&self->actor.shape.rot.y, self->actor.yawTowardsPlayer, 0x800);
+    sin = Math_SinS(fireRotY);
+    cos = Math_CosS(fireRotY);
+
+    dimAlphaStep = 15 - self->attackTimer;
+    dimAlphaStep = CLAMP_MIN(dimAlphaStep, 0);
+
+    velocity.x = 11.0f * sin;
+    velocity.y = Rand_CenteredFloat(2.0f) + -5.4f;
+    velocity.z = 11.0f * cos;
+    accel.x = 0.9f * sin;
+    accel.y = Rand_CenteredFloat(0.6f) + 1.4f;
+    accel.z = 0.9f * cos;
+    Actor_PlaySfx_Flagged(&self->actor, NA_SE_EN_DODO_J_FIRE);
+    EffectSsDFire_Spawn(play, &self->jawPos, &velocity, &accel, 30, 22, 255 - (dimAlphaStep * 20), 20, 3, 8);
+
+    end = DINOFOS_COLLIDER_FIRE_START_INDEX;
+    for (i = ARRAY_COUNT(self->bodyAndFireColliderElements) - DINOFOS_COLLIDER_FIRE_START_INDEX; i > 0; i--) {
+        if (self->attackTimer < (45 + -(i * 2))) {
+            end = i + DINOFOS_COLLIDER_FIRE_START_INDEX;
+            break;
+        }
+    }
+
+    for (i = DINOFOS_COLLIDER_FIRE_START_INDEX; i < end; i++) {
+        dim = &self->bodyAndFireCollider.elements[i].dim;
+        fireRotY =
+            (s32)(Math_CosF((self->attackTimer + ((i - 5) << 1)) * (M_PIf / 30)) * 0x2C00) + self->actor.shape.rot.y;
+
+        dim->worldSphere.center.x = self->jawPos.x + dim->modelSphere.center.z * Math_SinS(fireRotY);
+        dim->worldSphere.center.y = self->jawPos.y + dim->modelSphere.center.y;
+        dim->worldSphere.center.z = self->jawPos.z + dim->modelSphere.center.z * Math_CosS(fireRotY);
+    }
+
+    if (self->attackTimer != 0) {
+        self->attackTimer--;
+    } else {
+        EnDinofos_SetupEndBreatheFire(self, play);
+    }
+}
 }
