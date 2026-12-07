@@ -191,8 +191,10 @@ void EffectSsHahen_SpawnBurst(struct PlayState* play, Vec3f* pos, f32 burstScale
 // MM3D passes a model index where mm passes a display list.
 void EffectSsHahen_Spawn(struct PlayState* play, Vec3f* pos, Vec3f* velocity, Vec3f* accel, s16 flags, s16 scale,
                          s16 objectId, s16 life, s32 dList); // 0x1E63D0
-f32 Math_SinF(f32 angle);                                    // 0x1F5AC8
-f32 Math_CosF(f32 angle);                                    // 0x1F5AAC
+void func_800B1210(struct PlayState* play, Vec3f* pos, Vec3f* velocity, Vec3f* accel, s16 scale,
+                   s16 scaleStep); // 0x22C228, a dust spawn
+f32 Math_SinF(f32 angle);          // 0x1F5AC8
+f32 Math_CosF(f32 angle);          // 0x1F5AAC
 // A copy of SubS_HasReachedPoint's shape, EnScopenuts_HasReachedPoint in mm (one of five; run-3 log).
 s32 FUN_003883d4(struct Actor* actor, struct Path* path, s32 pointIndex); // 0x3883D4
 struct Actor* SubS_FindActor(struct PlayState* play, struct Actor* actorListStart, u8 actorCategory,
@@ -239,6 +241,8 @@ s32 FUN_004cfab0(SkelAnime* skelAnime); // 0x4CFAB0
 // One branch into 0x22DC60 past its first instruction; where mm calls Animation_OnFrame (639 calls). The third
 // argument is 2/3 at the calls read so far: MM3D's 30 frames a second against the N64 game's 20.
 s32 FUN_004cfac0(SkelAnime* skelAnime, f32 frame, f32 arg2); // 0x4CFAC0
+// The same function from its first instruction, a NOP the function table keeps as a piece of its own.
+s32 FUN_0022dc60(SkelAnime* skelAnime, f32 frame, f32 arg2); // 0x22DC60
 // The skeleton's current frame, wrapped forward by 0x58 when negative (MM3D only); where mm reads skelAnime.curFrame.
 f32 FUN_004ab850(SkelAnime* skelAnime);     // 0x4AB850
 u8 func_001F3D5C(u8 item);                  // 0x1F3B4C: mm's INV_CONTENT(item), the item in item's inventory slot

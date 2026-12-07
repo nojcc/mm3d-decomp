@@ -800,3 +800,6 @@ run,address,name,outcome,words_off,reason
 7,002ae750,EnHonotrap_EyeIdle,near_miss,3,yawTowardsPlayer and shape.rot.y load into r2 and r1 the other way round
 7,002a6b8c,EnDinofos_JumpSlash,match,,
 7,003bc884,EnBigpo_LanternFalling,skipped,,"compiler: inlined EnBigpo_SpawnScoopSoul copies world.pos.y to savedHeight (0x7E4) through a core register, which the core-copy detector misses past vldr's 1020-byte reach"
+7,00429ca0,EnKakasi_Update,near_miss,12,thisx and play take r6 and r5 the other way round
+7,002c3364,func_80C127F4,match,0,
+7,0055566c,EnKarebaba_Dying,near_miss,42,register allocation in the dust loop and the float zero; one word short

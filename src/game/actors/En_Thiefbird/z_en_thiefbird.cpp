@@ -51,4 +51,70 @@ void func_80C126D8(EnThiefbird* self, PlayState* play) {
         Actor_Kill(&self->actor);
     }
 }
+void func_80C127F4(EnThiefbird* self, PlayState* play) {
+    Player* player = GET_PLAYER(play);
+    s16 temp_v0;
+    f32 temp_f0;
+
+    SkelAnime_Update(&self->skelAnime);
+    if ((self->unk_3EC != NULL) && ((self->unk_3EC->actor.update == NULL) || (self->unk_3EC->unk152 == 0) ||
+                                    (Actor_WorldDistXZToActor(&player->actor, &self->unk_3EC->actor) <= 10.0f))) {
+        self->unk_3EC = NULL;
+    }
+
+    if (self->unk_190 == -0x3800) {
+        if (Math_ScaledStepToS(&self->unk_194, self->unk_190, 0xE00)) {
+            self->unk_190 = 0;
+        }
+    } else {
+        Math_ScaledStepToS(&self->unk_194, 0, 0x200);
+    }
+
+    if (self->unk_3EC == NULL) {
+        func_80C11338(self, play);
+    }
+
+    if (self->unk_3EC != NULL) {
+        if (self->actor.bgCheckFlags & BGCHECKFLAG_WALL) {
+            Math_SmoothStepToS(&self->actor.shape.rot.y, self->actor.wallYaw, 3, 0x2000, 0x100);
+        } else {
+            Math_SmoothStepToS(&self->actor.shape.rot.y, Actor_WorldYawTowardActor(&self->actor, &self->unk_3EC->actor),
+                               3, 0x2000, 0x100);
+        }
+        temp_v0 = Math_Vec3f_Pitch(&self->bodyPartsPos[EN_THIEFBIRD_BODYPART_9], &self->unk_3EC->actor.world.pos);
+        temp_v0 = CLAMP(temp_v0, -0x3000, 0x3000);
+        Math_SmoothStepToS(&self->actor.shape.rot.x, temp_v0, 4, 0x800, 0x80);
+        temp_f0 = FUN_004f8534(&self->unk_3EC->actor, &self->bodyPartsPos[EN_THIEFBIRD_BODYPART_9]);
+        self->actor.speed = (0.02f * (2.0f / 3) * temp_f0) + 2.0f * 2 / 3;
+        self->actor.speed = CLAMP_MAX(self->actor.speed, 4.0f * 2 / 3);
+        if ((self->unk_3EC->actor.speed <= 0.0f) && (temp_f0 < 40.0f)) {
+            s32 i;
+
+            self->unk_3EC->unk152 = 0;
+            for (i = 0; i < ARRAY_COUNT(D_80C13664); i++) {
+                if (D_80C13664[i] == self->unk_3EC->actor.params) {
+                    self->unk_196[i]++;
+                    break;
+                }
+            }
+            self->unk_3EC = NULL;
+            self->unk_194 = 0x100;
+            self->unk_190 = -0x3800;
+        }
+    } else {
+        self->actor.speed = 4.0f * 2 / 3;
+        if (self->actor.bgCheckFlags & BGCHECKFLAG_WALL) {
+            Math_SmoothStepToS(&self->actor.shape.rot.y, self->actor.wallYaw, 6, 0x1000, 0x100);
+        } else {
+            Math_SmoothStepToS(&self->actor.shape.rot.y, (s16)(self->actor.yawTowardsPlayer + 0x8000), 6, 0x1000,
+                               0x100);
+        }
+
+        Math_SmoothStepToS(&self->actor.shape.rot.x, -0x800, 4, 0x800, 0x80);
+        if (self->unk_194 == 0) {
+            self->actor.flags &= ~ACTOR_FLAG_UPDATE_CULLING_DISABLED;
+            func_80C11538(self);
+        }
+    }
+}
 }
