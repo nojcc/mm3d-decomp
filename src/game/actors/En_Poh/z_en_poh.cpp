@@ -94,4 +94,71 @@ void func_80B2CAA4(EnPoh* self, PlayState* play) {
     }
 }
 #endif
+#ifdef NON_MATCHING
+// 1 word off: the game loads world.rot.y with ldrsh and adds the rounded step as an int; an s16 cast here sign-extends
+// the step (sxtah), and an int cast or an int local moves the float registers or loads rot.y with ldrh.
+void func_80B2D7D4(EnPoh* self, PlayState* play) {
+    if (self->unk_18C != 0) {
+        self->unk_18C--;
+    }
+
+    self->actor.world.rot.y +=
+        (s16)((self->unk_192 > 0) ? (self->unk_192 * 2.0f / 3.0f + 0.5f) : (self->unk_192 * 2.0f / 3.0f - 0.5f));
+
+    if (self->unk_18C < 24) {
+        Math_ScaledStepToS(&self->unk_192, 0, 0x200);
+    }
+
+    func_80B2C9B8(self, play);
+    self->unk_197 = self->unk_18C * (255.0f / 48.0f);
+    if (self->unk_18C == 0) {
+        self->unk_190 = FUN_001f7488(100, 50);
+        self->colliderCylinder.elem.acDmgInfo.dmgFlags = 0x40001;
+        func_80B2CB60(self);
+    }
+}
+
+#endif
+
+#ifdef NON_MATCHING
+// 4 words off: the same rounded step as func_80B2D7D4; with the int cast the float registers of the rounding swap.
+void func_80B2D980(EnPoh* self, PlayState* play) {
+    self->unk_18C++;
+    self->actor.world.rot.y -=
+        (s32)((self->unk_192 > 0) ? (self->unk_192 * 2.0f / 3.0f + 0.5f) : (self->unk_192 * 2.0f / 3.0f - 0.5f));
+    if (self->unk_18C >= 24) {
+        Math_ScaledStepToS(&self->unk_192, 0, 0x200);
+    }
+
+    func_80B2C9B8(self, play);
+    self->unk_197 = self->unk_18C * (255.0f / 48.0f);
+    if (self->unk_18C == 48) {
+        self->unk_190 = FUN_001f7488(700, 300);
+        self->unk_18C = 0;
+        self->colliderCylinder.elem.acDmgInfo.dmgFlags = ~0x8340001;
+        func_80B2CB60(self);
+    }
+}
+#endif
+
+#ifdef NON_MATCHING
+// 13 words off: the game computes self + 0x200 once at the start for unk_18E; here it is formed after the call to
+// func_80B2C9B8, which moves play into r5.
+void func_80B2DB44(EnPoh* self, PlayState* play) {
+    f32 sp24;
+
+    FUN_004cfab0(&self->skelAnime);
+    sp24 = Math_SinS(self->unk_18D * 0x800) * 3.0f;
+    self->actor.world.pos.x -= sp24 * Math_CosS(self->actor.shape.rot.y);
+    self->actor.world.pos.z += sp24 * Math_SinS(self->actor.shape.rot.y);
+    Math_ScaledStepToS(&self->actor.world.rot.y, BINANG_ROT180(self->actor.yawTowardsPlayer), 0x71C);
+    func_80B2C9B8(self, play);
+    self->unk_18E--;
+    if ((self->unk_18E == 0) || (self->actor.xzDistToPlayer > 250.0f)) {
+        self->actor.world.rot.y = self->actor.shape.rot.y;
+        func_80B2CB60(self);
+    }
+    Actor_PlaySfx_Flagged(&self->actor, NA_SE_EN_PO_AWAY);
+}
+#endif
 }

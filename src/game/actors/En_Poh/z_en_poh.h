@@ -20,19 +20,25 @@ typedef struct EnPoh {
     /* 0x281 */ u8 unk_281; // MM3D's own, cleared as the Poe flees
     /* 0x282 */ char unk_282[0xA];
     /* 0x28C */ EnPohActionFunc actionFunc;
-    /* 0x290 */ char unk_290[0x2];
+    /* 0x290 */ s8 unk_18C;  // mm's name, after its offset there
+    /* 0x291 */ u8 unk_18D;  // mm's name, after its offset there
     /* 0x292 */ s16 unk_18E; // mm's name, after its offset there
     /* 0x294 */ s16 unk_190; // mm's name, after its offset there
-    /* 0x296 */ char unk_296[0x5];
+    /* 0x296 */ s16 unk_192; // mm's name, after its offset there
+    /* 0x298 */ char unk_298[0x3];
     /* 0x29B */ u8 unk_197; // mm's name, after its offset there
     /* 0x29C */ char unk_29C[0x518];
     /* 0x7B4 */ ColliderCylinder colliderCylinder;
 } EnPoh;
 
 #define NA_SE_EN_STALKIDS_APPEAR 0x10004DB
-#define NA_SE_EN_PO_FLY 0x10004D9 // SFX_FLAG folded in
+#define NA_SE_EN_PO_FLY 0x10004D9  // SFX_FLAG folded in
+#define NA_SE_EN_PO_AWAY 0x10004DA // SFX_FLAG folded in
 
 void func_80B2CB60(EnPoh* self);                  // 0x2C2E58
+void func_80B2D7D4(EnPoh* self, PlayState* play); // 0x2FA074
+void func_80B2D980(EnPoh* self, PlayState* play); // 0x26FD64
+void func_80B2DB44(EnPoh* self, PlayState* play); // 0x27B388
 void func_80B2C9B8(EnPoh* self, PlayState* play); // 0x2D34F4
 void func_80B2CD64(EnPoh* self, PlayState* play); // 0x24E768
 void func_80B2DB44(EnPoh* self, PlayState* play); // 0x27B388

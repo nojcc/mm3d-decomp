@@ -1,7 +1,8 @@
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Kaizoku/z_en_kaizoku.c.
  * `this` is `self` in C++ as in zeldaret/oot3d. EnKaizoku_Stunned's 90 is mm's 60 scaled for 30 frames a second, and it
- * sets the hookshot flag before it clears the damage effect. */
+ * sets the hookshot flag before it clears the damage effect. EnKaizoku_ReactToPlayer's slash case has no `return true`
+ * of its own (the function returns true after it), and mm's FAKE label is gone. */
 #include "game/actors/En_Kaizoku/z_en_kaizoku.h"
 
 extern "C" {
@@ -112,4 +113,86 @@ void EnKaizoku_SpinAttack(EnKaizoku* self, PlayState* play) {
     }
 }
 #endif
+s32 EnKaizoku_ReactToPlayer(EnKaizoku* self, PlayState* play, s16 arg2) {
+    Player* player = GET_PLAYER(play);
+    s16 angleToWall = ABS_ALT(self->actor.wallYaw - self->actor.shape.rot.y);
+    s16 angleToPlayer = ABS_ALT(self->actor.yawTowardsPlayer - self->actor.shape.rot.y);
+    Actor* explosiveActor;
+
+    if (func_800BE184(play, &self->actor, 100.0f, 0x2710, 0x4000, self->actor.shape.rot.y)) {
+        if (player->meleeWeaponAnimation == PLAYER_MWA_JUMPSLASH_START) {
+            if (self->action != KAIZOKU_ACTION_SPIN_DODGE) {
+                EnKaizoku_SetupSpinDodge(self, play);
+            }
+            return true;
+        } else {
+            EnKaizoku_SetupBlock(self);
+            return true;
+        }
+    } else if (func_800BE184(play, &self->actor, 100.0f, 0x5DC0, 0x2AA8, self->actor.shape.rot.y)) {
+        self->actor.shape.rot.y = self->actor.world.rot.y = self->actor.yawTowardsPlayer;
+        if ((self->actor.bgCheckFlags & BGCHECKFLAG_WALL) && (ABS_ALT(angleToWall) < 0x2EE0) &&
+            (self->actor.xzDistToPlayer < 90.0f)) {
+            if (self->action != KAIZOKU_ACTION_JUMP) {
+                EnKaizoku_SetupJump(self);
+            }
+            return true;
+        } else if (player->meleeWeaponAnimation == PLAYER_MWA_JUMPSLASH_START) {
+            if (self->action != KAIZOKU_ACTION_SPIN_DODGE) {
+                EnKaizoku_SetupSpinDodge(self, play);
+            }
+        } else if (self->actor.xzDistToPlayer < BREG(11) + 180.0f) {
+            EnKaizoku_SetupBlock(self);
+        } else if (self->action != KAIZOKU_ACTION_ROLL_BACK) {
+            EnKaizoku_SetupRollBack(self);
+        }
+        return true;
+    }
+
+    explosiveActor = Actor_FindNearby(play, &self->actor, -1, ACTORCAT_EXPLOSIVES, 80.0f);
+    if (explosiveActor != NULL) {
+        self->actor.shape.rot.y = self->actor.world.rot.y = self->actor.yawTowardsPlayer;
+
+        if (((self->actor.bgCheckFlags & BGCHECKFLAG_WALL) && (angleToWall < 0x2EE0)) ||
+            (explosiveActor->id == ACTOR_EN_BOM_CHU)) {
+            if ((explosiveActor->id == ACTOR_EN_BOM_CHU) &&
+                (Actor_WorldDistXYZToActor(&self->actor, explosiveActor) < 80.0f) &&
+                (BINANG_ADD(self->actor.shape.rot.y - explosiveActor->world.rot.y, 0x8000) < 0x4000)) {
+                if (self->action != KAIZOKU_ACTION_JUMP) {
+                    EnKaizoku_SetupJump(self);
+                }
+            } else {
+                EnKaizoku_SetupBlock(self);
+            }
+
+            return true;
+        }
+
+        if (self->action != KAIZOKU_ACTION_ROLL_BACK) {
+            EnKaizoku_SetupRollBack(self);
+        }
+        return true;
+    }
+
+    if (arg2) {
+        s16 yawDiff;
+
+        if (angleToPlayer >= 0x2710) {
+            EnKaizoku_SetupBlock(self);
+        } else {
+            yawDiff = player->actor.shape.rot.y - self->actor.shape.rot.y;
+            if ((self->actor.xzDistToPlayer <= 65.0f) && !Actor_OtherIsTargeted(play, &self->actor) &&
+                (ABS_ALT(yawDiff) < 0x5000)) {
+                if (self->action != KAIZOKU_ACTION_SLASH) {
+                    EnKaizoku_SetupSlash(self);
+                }
+            } else if (self->action != KAIZOKU_ACTION_CIRCLE) {
+                EnKaizoku_SetupCircle(self);
+            }
+        }
+        return true;
+    }
+
+    return false;
+}
 }
