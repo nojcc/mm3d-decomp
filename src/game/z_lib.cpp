@@ -7,7 +7,8 @@
  * From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/code/z_lib.c, bodies
  * unchanged: Math_Vec3f_Pitch and every function after it in this file, except FUN_003b6144,
- * which stores through s16 (MM3D sign-extends the value there and not in FUN_003b615c).
+ * which stores through s16 (MM3D sign-extends the value there and not in FUN_003b615c), and Math_Vec3f_StepTo, whose
+ * speed MM3D scales by 2/3 for 30 frames a second.
  * Lib_SegmentedToVirtual: mm returns SEGMENTED_TO_K0(ptr); MM3D has no segments and returns ptr. The game has no
  * call to it: armlink inlined each one as a NOP, and the build does the same (symbols/removed.csv). */
 #include "global.h"
@@ -123,6 +124,31 @@ f32 Math_Vec3f_DistXYZAndStoreDiff(Vec3f* a, Vec3f* b, Vec3f* dest) {
     Math_Vec3f_Diff(b, a, dest);
     return sqrtf(SQ(dest->x) + SQ(dest->y) + SQ(dest->z));
 }
+
+#ifdef NON_MATCHING
+// 28 words off.
+f32 Math_Vec3f_StepTo(Vec3f* start, Vec3f* target, f32 speed) {
+    Vec3f diff;
+    f32 f2;
+    f32 f0;
+
+    speed = speed * 2.0f / 3.0f;
+    Math_Vec3f_Diff(target, start, &diff);
+    f0 = Math3D_Vec3fMagnitude(&diff);
+    if (speed < f0) {
+        f2 = speed / f0;
+        f0 -= speed;
+        start->x += f2 * diff.x;
+        start->y += f2 * diff.y;
+        start->z += f2 * diff.z;
+    } else {
+        Math_Vec3f_Copy(start, target);
+        f0 = 0.0f;
+    }
+
+    return f0;
+}
+#endif
 
 // mm's Math_ApproachF without its `*pValue != target` test (functions.csv's candidate): it steps by the
 // clamped difference every time.

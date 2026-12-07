@@ -3,7 +3,8 @@
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Sob1/z_en_sob1.c.
  * Function body as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and the player, which is read as
  * the Actor it is rather than through GET_PLAYER's cast to Player; EnSob1_SetupAction is static here because MM3D
- * inlines it. MM3D's CutsceneManager_Queue and CutsceneManager_IsNext take a second argument (1 and 0). */
+ * inlines it. MM3D's CutsceneManager_Queue and CutsceneManager_IsNext take a second argument (1 and 0). FUN_003b4df4 is
+ * mm's EnSob1_LookToShelf; three game functions share its code, so the name waits for evidence. */
 #include "game/actors/En_Sob1/z_en_sob1.h"
 
 extern "C" {
@@ -18,6 +19,31 @@ void EnSob1_SetupWalk(EnSob1* self, PlayState* play) {
     if ((player->world.pos.x >= 0.0f) && (player->world.pos.x <= 390.0f) && (player->world.pos.z >= 72.0f) &&
         (player->world.pos.z <= 365.0f)) {
         EnSob1_SetupAction(self, EnSob1_Walk);
+    }
+}
+
+void FUN_003b4df4(EnSob1* self, PlayState* play) {
+    if (self->cutsceneState == ENSOB1_CUTSCENESTATE_PLAYING) {
+        CutsceneManager_Stop(self->csId);
+        self->cutsceneState = ENSOB1_CUTSCENESTATE_STOPPED;
+    }
+    if (self->cutsceneState == ENSOB1_CUTSCENESTATE_STOPPED) {
+        if (CutsceneManager_GetCurrentCsId() == CS_ID_GLOBAL_TALK) {
+            CutsceneManager_Stop(CS_ID_GLOBAL_TALK);
+        }
+        self->csId = self->lookToShelfCsId;
+        CutsceneManager_Queue(self->csId, 1);
+        self->cutsceneState = ENSOB1_CUTSCENESTATE_WAITING;
+    } else if (self->cutsceneState == ENSOB1_CUTSCENESTATE_WAITING) {
+        if (CutsceneManager_IsNext(self->csId, 0)) {
+            CutsceneManager_StartWithPlayerCsAndSetFlag(self->csId, &self->actor);
+            self->cutsceneState = ENSOB1_CUTSCENESTATE_PLAYING;
+            EnSob1_UpdateCursorPos(play, self);
+            EnSob1_SetupAction(self, EnSob1_BrowseShelf);
+            Message_ContinueTextbox(play, self->items[self->cursorIndex]->actor.textId);
+        } else {
+            CutsceneManager_Queue(self->csId, 1);
+        }
     }
 }
 

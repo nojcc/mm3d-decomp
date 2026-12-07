@@ -15,24 +15,30 @@ typedef void (*EnWizActionFunc)(struct EnWiz*, PlayState*);
 
 typedef struct EnWiz {
     /* 0x0000 */ Actor actor;
-    /* 0x01F8 */ char unk_1F8[0x1B30 - 0x1F8];
+    /* 0x01F8 */ SkelAnime skelAnime;
+    /* 0x0280 */ char unk_280[0x18B0];
     /* 0x1B30 */ EnWizActionFunc actionFunc;
     /* 0x1B34 */ s16 action;
     /* 0x1B36 */ char unk_1B36[0x2];
     /* 0x1B38 */ s16 introCutsceneTimer;
     /* 0x1B3A */ s16 fightState;
-    /* 0x1B3C */ char unk_1B3C[0x8];
+    /* 0x1B3C */ char unk_1B3C[0x2];
+    /* 0x1B3E */ s16 hasActiveProjectile;
+    /* 0x1B40 */ char unk_1B40[0x4];
     /* 0x1B44 */ s16 angularVelocity;
     /* 0x1B46 */ s16 alpha;
     /* 0x1B48 */ s16 platformLightAlpha;
     /* 0x1B4A */ s16 targetPlatformLightAlpha;
     /* 0x1B4C */ char unk_1B4C[0x3];
     /* 0x1B4F */ u8 introCutsceneState;
-    /* 0x1B50 */ char unk_1B50[0x8];
+    /* 0x1B50 */ char unk_1B50[0x4];
+    /* 0x1B54 */ f32 animEndFrame;
     /* 0x1B58 */ f32 scale;
     /* 0x1B5C */ char unk_1B5C[0x18];
     /* 0x1B74 */ Vec3f staffTargetFlameScale;
-    /* 0x1B80 */ char unk_1B80[0x58];
+    /* 0x1B80 */ char unk_1B80[0x50];
+    /* 0x1BD0 */ s16 animLoopCounter;
+    /* 0x1BD2 */ char unk_1BD2[0x6];
     /* 0x1BD8 */ ColliderJntSph ghostColliders;
     /* 0x1BF8 */ char unk_1BF8[0x1F70 - 0x1BF8];
     /* 0x1F70 */ s32 platformCount;
@@ -41,12 +47,20 @@ typedef struct EnWiz {
 } EnWiz;
 
 #define EN_WIZ_FIGHT_STATE_FIRST_PHASE 0
+#define EN_WIZ_FIGHT_STATE_SECOND_PHASE_GHOSTS_COPY_WIZROBE 2
 #define EN_WIZ_ACTION_DAMAGED 4
 #define EN_WIZ_INTRO_CS_DISAPPEAR 6
 #define EN_WIZ_INTRO_CS_END 7
+#define EN_WIZ_ANIM_WIND_UP 3
 
-void EnWiz_SetupAppear(EnWiz* self, PlayState* play); // 0x33E12C
-void EnWiz_Disappear(EnWiz* self, PlayState* play);   // 0x554448
+#define NA_SE_EN_WIZ_RUN 0x100050D // SFX_FLAG folded in
+
+void EnWiz_SetupAppear(EnWiz* self, PlayState* play);                   // 0x33E12C
+void EnWiz_Disappear(EnWiz* self, PlayState* play);                     // 0x554448
+void EnWiz_Dance(EnWiz* self, PlayState* play);                         // 0x56BE54
+void EnWiz_ChangeAnim(EnWiz* self, s32 animIndex, s32 updateGhostAnim); // 0x2F6428
+void EnWiz_MoveGhosts(EnWiz* self);                                     // 0x37F364
+void EnWiz_WindUp(EnWiz* self, PlayState* play);                        // 0x379FB4
 
 #ifdef __cplusplus
 }

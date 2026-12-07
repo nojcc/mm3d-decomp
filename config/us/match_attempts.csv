@@ -1058,3 +1058,20 @@ run,address,name,outcome,words_off,reason
 8,00325d60,EnNiw_Init,skipped,,"SkelAnime_InitFlex is replaced by an inlined MM3D skeleton setup not seen in placed C: the object at actor+0x1E looked up in play's object table (< 36 slots, stride 0xAC), FUN_001f59f0(obj+0x10, 0, 1), FUN_004c3b88 with ten arguments, then a 20-entry loop of func_003B9C2C(self, play, 1, 1) into 0x62C; also EnNiw_SetupIdle inlined (Animation_Change by index 1)"
 8,004015b4,EnRd_Stunned,near_miss,87,"MM3D's recovery skips EnRd_SetupDamage and runs EnRd_Damage's ending at once (parent ? WalkToParent : dist >= 150 ? WalkToHome : WalkToPlayer, then unk_3F1 = -1), all inlined; EnRd_UpdateParentForOtherRedeads and EnRd_SetupDead inlined (death anim index 11, deathTimer 450, mm 300); Sun's Song threshold and filter 383 (mm 255); the helpers must be defined after EnRd_Stunned (as in mm's file order) for setParent to stay a register tested in the loop, as the game has it (94 off when defined first); remaining: the 0 stored to 0x281 before each Animation_Change shares the function's zero register where the game sets a fresh mov r1,#0, which renames r5-r7 throughout"
 8,003c0f40,func_80B34314,near_miss,66,"func_80B34078 (MM3D's: also runs while animIndex is the new 13, the unk_284 countdown switches animation 2 to 13, and 13 shares case 2) and func_80B33E8C inlined; remaining: self and self+0xA00 trade callee-saved registers (r4/r6) and the scratch registers follow; an Actor* thisx = &self->actor used for Actor_TalkOfferAccepted alone gives 18 off and thisx for every actor access 48, but neither is mm's code, so not kept"
+8,002ddce0,func_80963350,match,,
+8,0053b060,EnBat_FlyIdle,match,,
+8,0056be54,EnWiz_Dance,match,,
+8,00281900,func_80BE6EF0,match,,in z_en_daiku2_2.cpp: MM3D calls func_80BE64C0 out of line
+8,0056c8ac,func_809438F8,match,,
+8,002eb468,EnOssan_LookToLeftShelf,match,,
+8,0032eb84,EnOssan_LookToRightShelf,match,,
+8,003b4df4,EnSob1_LookToShelf,match,,
+8,0055c1e4,EnDinofos_Land,near_miss,3,inlined IsFacingPlayer: field and constant in swapped registers
+8,002f7c38,EnKaizoku_RollBack,near_miss,7,register allocation
+8,00270134,EnBbfall_Emerge,near_miss,11,register allocation and scheduling
+8,0026be74,Math_Vec3f_StepTo,near_miss,28,one word short; float scheduling
+8,004e0fe4,BgHakuginElvpole_Init,near_miss,13,play in r6 where the game has r5; colHeader zeroed later
+8,00259d40,func_80BA1F80,near_miss,20,one word long; register allocation
+8,002ac6c8,BgIkanaMirror_Wait,near_miss,19,zero register and >= 1 test differ; unit held back
+8,003c0c08,BgIkanaMirror_EmitLight,near_miss,20,"game inlines SetupWait after the pop, ours tail-calls it, so the static has no address; unit held back"
+8,002fc9a8,func_808CCB50,skipped,,"blocked: the curFrame and playSpeed stores go through &skelAnime, the pattern no natural C has reproduced (EnPoh, EnTrt2)"

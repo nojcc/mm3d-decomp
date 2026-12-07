@@ -266,4 +266,32 @@ void EnKaizoku_PlayerLoss(EnKaizoku* self, PlayState* play) {
         Play_SetCameraAtEyeUp(play, self->subCamId, &self->subCamAt, &self->subCamEye, &self->subCamUp);
     }
 }
+
+#ifdef NON_MATCHING
+// 7 words off.
+static void EnKaizoku_SetupSpinAttack(EnKaizoku* self) {
+    EnKaizoku_ChangeAnim(self, KAIZOKU_ANIM_SPIN_ATTACK);
+    self->swordCollider.base.atFlags &= ~(AT_BOUNCED | AT_HIT);
+    self->spinAttackState = 0;
+    self->action = KAIZOKU_ACTION_SPIN_ATTACK;
+    self->actionFunc = EnKaizoku_SpinAttack;
+    self->actor.speed = 0.0f;
+}
+
+void EnKaizoku_RollBack(EnKaizoku* self, PlayState* play) {
+    f32 curFrame = FUN_004ab850(&self->skelAnime);
+
+    self->animationsDisabled = false;
+    if (curFrame >= self->animEndFrame) {
+        if ((self->actor.xzDistToPlayer < 170.0f) && (self->actor.xzDistToPlayer > 140.0f) && (Rand_ZeroOne() < 0.2f)) {
+            EnKaizoku_SetupSpinAttack(self);
+        } else {
+            EnKaizoku_SetupBlock(self);
+        }
+    }
+    if (!(play->frames & 0x5F)) {
+        Actor_PlaySfx(&self->actor, NA_SE_EN_PIRATE_BREATH);
+    }
+}
+#endif
 }

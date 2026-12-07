@@ -82,7 +82,9 @@ typedef struct PlayState {
     /* 0x0A7A */ char unk_0A7A[0x36];
     /* 0x0AB0 */ CollisionContext colCtx; // Camera_GetFloorYLayer
     /* 0x20B0 */ ActorContext actorCtx;
-    /* 0x238C */ char unk_238C[0x9C];
+    /* 0x238C */ char unk_238C[0x1C];
+    /* 0x23A8 */ u8 isOverrideInputOn; // mm's actorCtx.isOverrideInputOn
+    /* 0x23A9 */ char unk_23A9[0x7F];
     /* 0x2428 */ CutsceneContext csCtx;
     /* 0x2690 */ char unk_2690[0x155C];
     /* 0x3BEC */ SaveWriter saveWriter; // a statue's save (docs/save.md)
@@ -94,14 +96,18 @@ typedef struct PlayState {
     /* 0x8668 */ int16_t minigamePoints; // mm's interfaceCtx.minigamePoints (EffectSsExtra_Update)
     /* 0x866A */ char unk_866A[0x8];
     /* 0x8672 */ int16_t aButtonAlpha; // PlayActionIcon_Update fades the A button toward it; not run
-    /* 0x8674 */ char unk_8674[0x92];
+    /* 0x8674 */ char unk_8674[0x22];
+    /* 0x8696 */ u16 perfectLettersOn; // mm's interfaceCtx.perfectLettersOn
+    /* 0x8698 */ char unk_8698[0x6E];
     /* 0x8706 */ uint8_t changeLightNextConfig; // mm's envCtx.changeLightNextConfig (func_80966BF4)
     /* 0x8707 */ uint8_t changeLightEnabled;    // mm's envCtx.changeLightEnabled
     /* 0x8708 */ uint16_t changeLightTimer;     // mm's envCtx.changeLightTimer
     /* 0x870A */ uint16_t changeDuration;       // mm's envCtx.changeDuration
-    /* 0x870C */ char unk_870C[0xC0];
-    /* 0x87CC */ int16_t adjLight1Color[3]; // mm's envCtx.adjLightSettings.light1Color
-    /* 0x87D2 */ int16_t adjLight2Color[3]; // mm's envCtx.adjLightSettings.light2Color
+    /* 0x870C */ char unk_870C[0xB4];
+    /* 0x87C0 */ int16_t adjAmbientColor[3]; // mm's envCtx.adjLightSettings.ambientColor
+    /* 0x87C6 */ int16_t unk_87C6[3];        // MM3D's: func_809638F8 (EnFu) fades it with the other two
+    /* 0x87CC */ int16_t adjLight1Color[3];  // mm's envCtx.adjLightSettings.light1Color
+    /* 0x87D2 */ int16_t adjLight2Color[3];  // mm's envCtx.adjLightSettings.light2Color
     /* 0x87D8 */ char unk_87D8[0x31];
     /* 0x8809 */ uint8_t light1Color[3]; // mm's envCtx.lightSettings.light1Color
     /* 0x880C */ char unk_880C[0x3];
@@ -125,7 +131,9 @@ typedef struct PlayState {
     /* 0xC529 */ int8_t transitionTrigger; // TRANS_TRIGGER_START (20) requests a scene transition
     /* 0xC52A */ char unk_C52A[0x4];
     /* 0xC52E */ uint16_t nextEntrance;
-    /* 0xC530 */ char unk_C530[0x4];
+    /* 0xC530 */ char unk_C530[0x2];
+    /* 0xC532 */ u8 unk_C532;       // mm's unk_1887D
+    /* 0xC533 */ u8 unk_C533;       // mm's unk_1887E
     /* 0xC534 */ u8 transitionType; // TRANS_TYPE_*
     /* 0xC535 */ u8 unk_C535;       // MM3D's: cleared with each transitionType DmTag sets; not in mm
     /* 0xC536 */ char unk_C536[0x2];
@@ -146,6 +154,8 @@ typedef struct PlayState {
     /* 0xCE24 */ s32 unk_CE24; // where MM3D keeps ObjNozoki's file-level D_80BA36B0, the wall has closed once
     /* 0xCE28 */ char unk_CE28[0x4];
     /* 0xCE2C */ f32 unk_CE2C; // where MM3D keeps ObjNozoki's file-level D_80BA36B8, the distance its cart has gone
+    /* 0xCE30 */ char unk_CE30[0x90];
+    /* 0xCEC0 */ s32 unk_CEC0; // where MM3D keeps EnBat's file-level sNumberAttacking, the bats diving at the player
 } PlayState;
 
 // From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64play.h.
