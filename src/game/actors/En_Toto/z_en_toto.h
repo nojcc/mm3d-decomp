@@ -29,6 +29,9 @@ typedef s32 (*EnTotoTalkFunc)(struct EnToto*, PlayState*);
 #define ENTOTO_HELPED_GORMAN \
     (CHECK_WEEKEVENTREG(WEEKEVENTREG_HELPED_GORMAN_DAY_1) || CHECK_WEEKEVENTREG(WEEKEVENTREG_HELPED_GORMAN_DAY_2))
 
+#define ENTOTO_GET_ZORA_SPOKEN_FLAG(thisx) ((thisx)->params & 0x7F)
+#define ENTOTO_GET_OTHER_SPOKEN_FLAG(thisx) (((thisx)->params >> 7) & 0x7F)
+#define ENTOTO_ANIM_TALK_SITTING ((struct AnimationHeader*)5) // mm's gTotoTalkSittingAnim, by index
 #define ENTOTO_TALK_NEXT_MESSAGE 4
 #define ENTOTO_TALK_MOVE_PLAYER_TO_STAGE 6
 #define ENTOTO_SPEAKDATA_SOUND_CHECK_REPLAY 0
@@ -37,7 +40,9 @@ typedef s32 (*EnTotoTalkFunc)(struct EnToto*, PlayState*);
 
 typedef struct EnToto {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x778];
+    /* 0x1F8 */ char unk_1F8[0x4];
+    /* 0x1FC */ SkelAnime skelAnime;
+    /* 0x284 */ char unk_284[0x6EC];
     /* 0x970 */ s16 faceChangeFace; // mm's faceChange.face
     /* 0x972 */ char unk_972[0x5B];
     /* 0x9CD */ u8 timer;

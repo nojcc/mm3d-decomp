@@ -6,6 +6,10 @@
 // EnMinideath_Dead's sound, played every frame; the N64 game's passes NA_SE_EN_COMMON_EXTINCT_LEV - SFX_FLAG.
 #define NA_SE_EN_COMMON_EXTINCT_LEV 0x1000688
 #define NA_SE_EN_EYEGOLE_ATTACK 0x10004E3
+#define NA_SE_OC_ABYSS 0x10007E6
+#define NA_SE_EV_EARTHQUAKE 0x10002EE // SFX_FLAG folded in
+#define NA_SE_EV_STONEDOOR_STOP 0x10002E9
+#define NA_SE_EV_STONEDOOR_CLOSE_S 0x1000419 // SFX_FLAG folded in
 // EffectSsEnFire_SpawnVec3f's ignition sound; the N64 game's 0x2822.
 #define NA_SE_EV_FLAME_IGNITION 0x1000278
 #define NA_SE_EV_BOMBERS_WALK 0x1000382

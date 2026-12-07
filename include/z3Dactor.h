@@ -275,8 +275,10 @@ struct AnimationHeader;
 #define ACTOR_FLAG_CAN_PRESS_SWITCHES (1 << 26)
 // MM3D's actor ids, as far as the C compares them (func_800BC444); mm's names, MM3D's numbers.
 #define ACTOR_EN_BOM 0x9
-#define ACTOR_EN_AN 0x192 // mm's 0x202 (DmTag's search)
-#define ACTOR_EN_AH 0x1E2 // mm's 0x253
+#define ACTOR_EN_HONOTRAP 0x61 // mm's 0x8C
+#define ACTOR_EN_OSSAN 0xD4    // mm's 0x2A (EnBaba_FindBombShopkeeper)
+#define ACTOR_EN_AN 0x192      // mm's 0x202 (DmTag's search)
+#define ACTOR_EN_AH 0x1E2      // mm's 0x253
 #define ACTOR_EN_BOMBF 0x27
 #define ACTOR_EN_BOM_CHU 0x4F
 #define ACTOR_EN_ITEM00 0xE

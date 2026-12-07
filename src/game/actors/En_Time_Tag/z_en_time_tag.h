@@ -21,6 +21,8 @@ typedef struct EnTimeTag {
 void EnTimeTag_SoaringEngraving_Wait(EnTimeTag* self, PlayState* play);    // 0x287630
 void EnTimeTag_SoaringEngraving_GetSong(EnTimeTag* self, PlayState* play); // 0x343DBC
 
+#define TIMETAG_SOARING_GET_SWITCH_FLAG(thisx) ((thisx)->params & 0x7F)
+
 #ifdef __cplusplus
 }
 #endif

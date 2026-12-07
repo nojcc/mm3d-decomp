@@ -36,4 +36,21 @@ void EnHonotrap_EyeIdle(EnHonotrap* self, PlayState* play) {
     }
 }
 #endif
+static void EnHonotrap_SetupEyeAttack(EnHonotrap* self) {
+    self->actionFunc = EnHonotrap_EyeAttack;
+    self->eyeState = HONOTRAP_EYE_OPEN;
+}
+
+void EnHonotrap_EyeOpen(EnHonotrap* self, PlayState* play) {
+    self->eyeState--;
+    self->actor.colorFilterTimer = 60;
+    if (self->eyeState <= HONOTRAP_EYE_OPEN) {
+        EnHonotrap_SetupEyeAttack(self);
+        Actor_SpawnAsChild(
+            &play->actorCtx, &self->actor, play, ACTOR_EN_HONOTRAP,
+            (Math_SinS(self->actor.shape.rot.y) * 12.0f) + self->actor.home.pos.x, self->actor.home.pos.y - 10.0f,
+            (Math_CosS(self->actor.shape.rot.y) * 12.0f) + self->actor.home.pos.z, self->actor.home.rot.x,
+            self->actor.home.rot.y, self->actor.home.rot.z, HONOTRAP_TYPE_FLAME_MOVE);
+    }
+}
 }

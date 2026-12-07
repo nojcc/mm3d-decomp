@@ -35,4 +35,27 @@ void func_809383D0(ObjBean* self, PlayState* play) {
         func_80938408(self);
     }
 }
+static void func_80937C30(ObjBean* self) {
+    self->unk_1E8 = func_80937CA0;
+    self->unk_1EC = FUN_001f7488(12, 40);
+    self->unk_1F0 = FUN_001f7488(200, 400);
+    self->unk_1F2 = 20;
+    self->unk_1F6 = FUN_00376320(100, 800);
+    self->unk_1F8 = 20;
+}
+
+void func_809385A8(ObjBean* self, PlayState* play) {
+    s32 pad;
+    s16 sp22;
+
+    self->unk_1AC += 10667;
+    self->unk_1AE -= 133;
+    sp22 = 6372.0f - (Math_SinS(self->unk_1AC) * self->unk_1AE);
+    self->dyna.actor.scale.y = Math_SinS(sp22) * 0.17434467f;
+    self->dyna.actor.scale.x = self->dyna.actor.scale.z = Math_CosS(sp22) * 0.12207746f;
+    if (self->unk_1AE < 0) {
+        func_80937C30(self);
+        func_80937FB0(self);
+    }
+}
 }

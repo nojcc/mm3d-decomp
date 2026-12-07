@@ -12,14 +12,27 @@ extern "C" {
 struct ObjBean;
 
 typedef void (*ObjBeanActionFunc)(struct ObjBean*, PlayState*);
+typedef void (*ObjBeanUnkFunc)(struct ObjBean*);
 
 typedef struct ObjBean {
     /* 0x000 */ DynaPolyActor dyna;
     /* 0x20C */ ObjBeanActionFunc actionFunc;
-    /* 0x210 */ char unk_210[0x5E];
-    /* 0x26E */ s16 unk_1B2; // mm's unk_1B2
-    /* 0x270 */ char unk_270[0x4E];
-    /* 0x2BE */ u8 unk_1FE; // mm's unk_1FE
+    /* 0x210 */ char unk_210[0x58];
+    /* 0x268 */ s16 unk_1AC; // mm's names, after their offsets there
+    /* 0x26A */ s16 unk_1AE;
+    /* 0x26C */ char unk_26C[0x2];
+    /* 0x26E */ s16 unk_1B2;
+    /* 0x270 */ char unk_270[0x38];
+    /* 0x2A8 */ ObjBeanUnkFunc unk_1E8;
+    /* 0x2AC */ s16 unk_1EC;
+    /* 0x2AE */ char unk_2AE[0x2];
+    /* 0x2B0 */ s16 unk_1F0;
+    /* 0x2B2 */ s16 unk_1F2;
+    /* 0x2B4 */ char unk_2B4[0x2];
+    /* 0x2B6 */ s16 unk_1F6;
+    /* 0x2B8 */ s16 unk_1F8;
+    /* 0x2BA */ char unk_2BA[0x4];
+    /* 0x2BE */ u8 unk_1FE;
     /* 0x2BF */ char unk_2BF[0x1];
     /* 0x2C0 */ u8 unk_200; // mm's unk_200
 } ObjBean;                  // size = 0x2C1 (at least)
@@ -28,6 +41,8 @@ void func_80936F24(ObjBean* self);                  // 0x4C2A80
 void func_80938804(ObjBean* self);                  // 0x3C15FC
 void func_80938780(ObjBean* self, PlayState* play); // 0x4C51A8
 void func_80938444(ObjBean* self, PlayState* play); // 0x314DCC
+void func_80937CA0(ObjBean* self);                  // 0x260638
+void func_80937FB0(ObjBean* self);                  // 0x4B0110
 
 #ifdef __cplusplus
 }

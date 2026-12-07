@@ -25,4 +25,18 @@ void FUN_00384ffc(EnTimeTag* self, PlayState* play) {
         self->actionFunc = EnTimeTag_SoaringEngraving_Wait;
     }
 }
+void EnTimeTag_SoaringEngraving_Wait(EnTimeTag* self, PlayState* play) {
+    if (Actor_TalkOfferAccepted(&self->actor, &play->state)) {
+        if (self->actor.textId == 0) {
+            self->actionFunc = EnTimeTag_SoaringEngraving_StartCutscene;
+        } else {
+            self->actionFunc = FUN_00384ffc;
+        }
+    } else if ((self->actor.xzDistToPlayer < 100.0f) && Player_IsFacingActor(&self->actor, 0x3000, play) &&
+               (Flags_GetSwitch(play, TIMETAG_SOARING_GET_SWITCH_FLAG(&self->actor)) ||
+                CHECK_QUEST_ITEM(QUEST_SONG_SOARING))) {
+        self->actor.flags |= ACTOR_FLAG_ATTENTION_ENABLED;
+        Actor_OfferTalk(&self->actor, play, 110.0f);
+    }
+}
 }

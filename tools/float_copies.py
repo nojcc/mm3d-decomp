@@ -105,6 +105,18 @@ def actor_field_copies(ws):
     for i, w in enumerate(ws):
         x = _ldst(w)
         base = (w >> 16) & 15
+        # the other way: a field of the actor's own struct past the Actor, loaded off the function's actor and stored
+        # to one of the Actor's f32 fields on it, such as the position EnSuttari's func_80BACD2C puts back in
+        # world.pos
+        if x and x[0] == "l" and (w >> 23) & 1 and (w & 0xFFF) >= ACTOR_SIZE and base in saved:
+            for v in ws[i + 1 : i + 10]:
+                y = _ldst(v)
+                if y and y[0] == "s" and y[1] == x[1]:
+                    if (v >> 23) & 1 and (v & 0xFFF) in ACTOR_F32 and (v >> 16) & 15 in saved:
+                        n += 1
+                    break
+                if (v >> 25) & 7 == 5 or (y and y[0] == "l" and y[1] == x[1]):
+                    break
         if x and x[0] == "l" and (w >> 23) & 1 and (w & 0xFFF) in ACTOR_F32 and base != 15:
             own = base in saved or (base == 0 and r0)
             for v in ws[i + 1 : i + 10]:

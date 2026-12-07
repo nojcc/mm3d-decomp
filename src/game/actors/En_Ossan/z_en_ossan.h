@@ -20,7 +20,9 @@ typedef struct EnOssan {
     /* 0x1F8 */ char unk_1F8[0x27C];
     /* 0x474 */ EnOssanActionFunc actionFunc;
     /* 0x478 */ EnOssanActionFunc prevActionFunc; // Used to restore back to correct browsing function
-    /* 0x47C */ char unk_47C[0x64];
+    /* 0x47C */ char unk_47C[0x5A];
+    /* 0x4D6 */ s8 objectSlot;
+    /* 0x4D7 */ char unk_4D7[0x9];
     /* 0x4E0 */ EnGirlA* items[8];
     /* 0x500 */ char unk_500[0x2E];
     /* 0x52E */ u8 cursorIndex;
@@ -29,7 +31,14 @@ typedef struct EnOssan {
     /* 0xBF0 */ EnOssanBlinkFunc blinkFunc;
 } EnOssan;
 
-void EnOssan_Blink(EnOssan* self); // 0x29A8C0
+void EnOssan_Blink(EnOssan* self);                     // 0x29A8C0
+void EnOssan_InitShop(EnOssan* self, PlayState* play); // 0x246720
+
+#define ENOSSAN_CURIOSITY_SHOP_MAN 0
+#define ENOSSAN_PART_TIME_WORKER 1
+
+extern s16 sEnOssanObjectIds[];            // 0x0067F844, mm's sObjectIds
+extern InitChainEntry sEnOssanInitChain[]; // 0x0067F848, mm's sInitChain
 
 #ifdef __cplusplus
 }
