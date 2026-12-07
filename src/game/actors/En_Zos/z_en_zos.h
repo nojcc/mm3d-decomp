@@ -13,13 +13,42 @@ struct EnZos;
 
 typedef void (*EnZosActionFunc)(struct EnZos*, PlayState*);
 
+typedef enum EnZosAnimation {
+    /* -1 */ EN_ZOS_ANIM_NONE = -1,
+    /*  0 */ EN_ZOS_ANIM_LEAN_ON_KEYBOARD,
+    /*  1 */ EN_ZOS_ANIM_LEAN_ON_KEYBOARD_AND_SIGH,
+    /*  2 */ EN_ZOS_ANIM_HANDS_ON_HIPS,
+    /*  3 */ EN_ZOS_ANIM_TALK_FOOT_TAP,
+    /*  4 */ EN_ZOS_ANIM_TALK_LOOK_DOWN,
+    /*  5 */ EN_ZOS_ANIM_TALK_ARMS_OUT,
+    /*  6 */ EN_ZOS_ANIM_TALK_HANDS_ON_HIPS,
+    /*  7 */ EN_ZOS_ANIM_PLAY_RIGHT,
+    /*  8 */ EN_ZOS_ANIM_PLAY_LEFT,
+    /*  9 */ EN_ZOS_ANIM_INSPIRED,
+    /* 10 */ EN_ZOS_ANIM_SLOW_PLAY,
+    /* 11 */ EN_ZOS_ANIM_PLAY_RIGHT_SHORTENED,
+    /* 12 */ EN_ZOS_ANIM_PLAY_LEFT_SHORTENED,
+    /* 13 */ EN_ZOS_ANIM_MAX
+} EnZosAnimation;
+
 typedef struct EnZos {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x9D8];
+    /* 0x1F8 */ char unk_1F8[0x4];
+    /* 0x1FC */ SkelAnime skelAnime;
+    /* 0x284 */ char unk_284[0x942];
+    /* 0xBC6 */ u16 unk_2B6;
+    /* 0xBC8 */ s16 animIndex;
+    /* 0xBCA */ char unk_BCA[0x6];
     /* 0xBD0 */ EnZosActionFunc actionFunc;
 } EnZos;
 
 void func_80BBB8AC(EnZos* self, PlayState* play); // 0x282384
+// mm's EnZos_ChangeAnim(this, animIndex, animMode) with two more arguments in MM3D: whether to skip the animation
+// already playing, and the morph frames (mm's -5.0f).
+void EnZos_ChangeAnim(EnZos* self, s16 animIndex, u8 animMode, s32 skipIfPlaying, f32 morphFrames); // 0x3EDD14
+void func_80BBC14C(EnZos* self, PlayState* play);                                                   // 0x5195F4
+void func_80BBC070(EnZos* self, PlayState* play);                                                   // 0x282B58
+s32 func_80BBAFFC(EnZos* self, PlayState* play);                                                    // 0x3306A4
 
 #ifdef __cplusplus
 }
