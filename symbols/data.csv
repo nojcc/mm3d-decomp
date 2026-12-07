@@ -31,6 +31,8 @@ vaddr,name,unit
 0067309c,gDekuBabaPauseChompAnim,
 006730a4,sDustPrimColor,
 006730a8,sDustEnvColor,
+0067573c,sEnEncount1ActorIds,
+00675744,sEnEncount1ActorParams,
 00678f9c,sCylinderInit,src/game/actors/En_Hit_Tag/z_en_hit_tag
 00679174,sAnimationHeaders,
 0067a540,sCylinderInit,src/game/actors/En_Invisible_Ruppe/z_en_invisible_ruppe
@@ -55,6 +57,8 @@ vaddr,name,unit
 00686448,sTalkStateSetupFuncs,
 006885a4,sInitChain,src/game/actors/Item_B_Heart/z_item_b_heart
 006890a0,sIChainHandlers,
+00689fe4,D_80AE9894,src/game/actors/Obj_Bigicicle/z_obj_bigicicle
+00689fe8,D_80AE9898,src/game/actors/Obj_Bigicicle/z_obj_bigicicle
 0068ad2c,sOpenFlag,src/game/actors/Obj_Hgdoor/z_obj_hgdoor
 0068ad50,sFocusHeights,src/game/actors/Obj_Hsblock/z_obj_hsblock
 0068ae60,D_80B9DC70,src/game/actors/Obj_Hunsui/z_obj_hunsui
@@ -75,7 +79,6 @@ vaddr,name,unit
 0079a9e0,sEffectVelocity,
 0079a9ec,sEffectAccel,
 0079c6ec,sLightsBuffer,src/game/z_lights
+007ab994,D_80AE987C,
 007aeb58,sQuakeRequests,src/game/z_quake
 007aebd8,sDistortionRequest,src/game/z_quake
-0067573c,sEnEncount1ActorIds,
-00675744,sEnEncount1ActorParams,

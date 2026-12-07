@@ -111,7 +111,9 @@ void EnDekubaba_DeadStickDrop(EnDekubaba* self, PlayState* play) {
 #ifdef NON_MATCHING
 // 18 words off: MM3D's unit holds the animation handles and the dust colors in its own data and reaches them from
 // one section base (the handle at base + 8, the primary color at the environment color - 4), where these externs take
-// a literal each, which also moves every literal after them.
+// a literal each, which also moves every literal after them. Defining them here does not help: armcc gives data no
+// function here reads (the word at 0x673094 and sInitChain, for EnDekubaba_Init) sections of their own, so the
+// section the handles share starts at 0x673098, not 0x673094.
 extern Color_RGBA8 sDustPrimColor; // mm's EnDekubaba_Lunge statics
 extern Color_RGBA8 sDustEnvColor;
 

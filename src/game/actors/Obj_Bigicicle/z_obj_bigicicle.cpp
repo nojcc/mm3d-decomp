@@ -7,6 +7,11 @@
 
 extern "C" {
 
+extern Vec3f D_80AE987C; // mm's { 0.0f, -1.0f, 0.0f }, in MM3D's .bss
+
+Color_RGBA8 D_80AE9894 = { 250, 250, 250, 255 };
+Color_RGBA8 D_80AE9898 = { 180, 180, 180, 255 };
+
 void func_80AE9258(ObjBigicicle* self, PlayState* play) {
     Actor* itemAction;
     f32 temp_f0;
@@ -70,4 +75,55 @@ void func_80AE9180(ObjBigicicle* self, PlayState* play) {
         self->actionFunc = func_80AE8FD4;
     }
 }
+
+void func_80AE939C(ObjBigicicle* self, PlayState* play) {
+    s32 i;
+    Vec3f sp98;
+    Vec3f sp8C;
+    f32 temp_f20 = self->actor.scale.x * (50.0f / 3.0f);
+
+    for (i = 0; i < 20; i++) {
+        sp8C.x = Rand_CenteredFloat(15.0f);
+        sp8C.y = Rand_ZeroFloat(7.0f) + 3.0f;
+        sp8C.z = Rand_CenteredFloat(15.0f);
+
+        sp98.x = self->actor.world.pos.x + (sp8C.x * 5.0f * temp_f20);
+        sp98.y = self->actor.world.pos.y + (sp8C.y * 7.0f * temp_f20);
+        sp98.z = self->actor.world.pos.z + (sp8C.z * 5.0f * temp_f20);
+
+        EffectSsHahen_Spawn(play, &sp98, &sp8C, &D_80AE987C, HAHEN_XLU, (Rand_ZeroFloat(30.0f) + 40.0f) * temp_f20,
+                            OBJECT_BIGICICLE, 30, 0);
+    }
+
+    SoundSource_PlaySfxAtFixedWorldPos(play, &self->actor.world.pos, 40, NA_SE_EV_GLASSBROKEN_IMPACT);
+    CutsceneManager_Stop(self->actor.csId);
+    Actor_Kill(&self->actor);
+}
+
+#ifdef NON_MATCHING
+// 2 words off: MM3D moves play into r0 for the first CollisionCheck_SetAC before it copies &play->colChkCtx to r6.
+void ObjBigicicle_Update(Actor* thisx, PlayState* play) {
+    s32 pad;
+    ObjBigicicle* self = (ObjBigicicle*)thisx;
+    Vec3f sp44;
+
+    self->actionFunc(self, play);
+
+    if (Rand_ZeroOne() < 0.05f) {
+        sp44.x = (((215.0f + Rand_ZeroFloat(65.0f)) * ((Rand_ZeroOne() < 0.5f) ? -1 : 1)) * self->actor.scale.x) +
+                 self->actor.world.pos.x;
+        sp44.y = ((((Rand_ZeroFloat(1400.0f) + -150.0f) - 2100.0f) + self->actor.shape.yOffset) * self->actor.scale.y) +
+                 self->actor.world.pos.y;
+        sp44.z = (((215.0f + Rand_ZeroFloat(65.0f)) * ((Rand_ZeroOne() < 0.5f) ? -1 : 1)) * self->actor.scale.z) +
+                 self->actor.world.pos.z;
+
+        EffectSsKirakira_SpawnDispersed(play, &sp44, &gZeroVec3f, &gZeroVec3f, &D_80AE9894, &D_80AE9898, 2000, 5);
+    }
+
+    CollisionCheck_SetAC(play, &play->colChkCtx, &self->collider1.base);
+    CollisionCheck_SetAC(play, &play->colChkCtx, &self->collider2.base);
+    FUN_002130a4(play, &play->colChkCtx, &self->collider1.base);
+    FUN_002130a4(play, &play->colChkCtx, &self->collider2.base);
+}
+#endif
 }
