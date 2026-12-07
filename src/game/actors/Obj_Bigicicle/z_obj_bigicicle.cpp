@@ -44,6 +44,37 @@ void func_80AE9258(ObjBigicicle* self, PlayState* play) {
     }
 }
 
+#ifdef NON_MATCHING
+// 9 words off: MM3D copies world.pos.x and .z for the sound's position through core registers (ldr/str), where this
+// goes through s0 (vldr/vstr); a struct copy is 32 off. MM3D's chunks carry no display list (0 for mm's
+// object_bigicicle_DL_0009B0) and its sound is NA_SE_EV_ICE_PIECE.
+void func_80AE8DE4(ObjBigicicle* self, PlayState* play) {
+    s32 i;
+    Vec3f sp98;
+    Vec3f sp8C;
+    f32 temp_f20 = self->actor.scale.x * (50.0f / 3.0f);
+
+    for (i = 0; i < 10; i++) {
+        sp98.x = (Rand_CenteredFloat(4.0f) * temp_f20) + self->actor.world.pos.x;
+        sp98.y = ((Rand_ZeroFloat(20.0f) - 35.0f) * temp_f20) + self->actor.world.pos.y;
+        sp98.z = (Rand_CenteredFloat(4.0f) * temp_f20) + self->actor.world.pos.z;
+
+        sp8C.x = Rand_CenteredFloat(13.0f);
+        sp8C.y = Rand_ZeroFloat(2.0f);
+        sp8C.z = Rand_CenteredFloat(13.0f);
+
+        EffectSsHahen_Spawn(play, &sp98, &sp8C, &D_80AE987C, HAHEN_XLU, (Rand_ZeroFloat(20.0f) + 30.0f) * temp_f20,
+                            OBJECT_BIGICICLE, 40, 0);
+    }
+
+    sp98.x = self->actor.world.pos.x;
+    sp98.y = self->actor.world.pos.y - (25.0f * temp_f20);
+    sp98.z = self->actor.world.pos.z;
+
+    SoundSource_PlaySfxAtFixedWorldPos(play, &sp98, 40, NA_SE_EV_ICE_PIECE);
+}
+#endif
+
 void func_80AE8FD4(ObjBigicicle* self, PlayState* play) {
     if ((self->collider1.base.acFlags & AC_HIT) ||
         ((self->collider2.base.acFlags & AC_HIT) && (self->collider2.elem.acHitElem->atDmgInfo.dmgFlags & 0x3820))) {

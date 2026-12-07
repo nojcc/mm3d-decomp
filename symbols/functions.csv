@@ -387,6 +387,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0027e0ac,func_80AE9180,,,
 0027ec24,EnMinideath_Return,,,
 0027ed8c,EnDinofos_TurnToPlayer,,,
+0027edd8,EnOkuta_Spin,,,
 0027f4a8,BgCtowerRot_CorridorRotate,,,
 0027f5e0,EnDekubaba_DecideLunge,,,
 00282384,func_80BBB8AC,,,
@@ -424,6 +425,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 002a3120,MainScreen_DrawMinimap,,,
 002a3204,Actor_ContinueText,,,
 002a786c,func_8099807C,,,
+002a8524,EnDekubaba_Recover,,,
 002ab040,func_80B41C54,,,
 002ac0b8,func_8096A1E8,,,
 002ac29c,ShotSun_UpdateForOcarina,,,
@@ -634,7 +636,9 @@ vaddr,name,mangled,candidate,candidate_evidence
 0037d1b4,EnHakurock_Stalactite_Fall,,,
 0037d2b0,EnHakurock_Stalactite_StuckInGround,,,
 0037d658,EnKaizoku_SpinAttack,,,
+0037e7d0,EnDekubaba_Sway,,,
 00380010,FUN_00380010,,EnBigpo_ScoopSoulFadingAway,"byte match with this counterpart; ambiguous: 2 zeldaret functions and 1 game functions share its code shape, and its only evidence was a call to EnBigpo_AdjustPoAlpha, named but not placed, so not itself a checked claim"
+0038003c,EnBigpo_ScoopSoulFadingAway,,,
 00381524,func_80B41CBC,,,
 00382300,FUN_00382300,,func_80B9FDDC,"byte match with this counterpart; ambiguous: 2 zeldaret functions and 2 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 003831ac,func_80B9849C,,,
@@ -687,6 +691,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 003b9678,FUN_003b9678,,func_808F3AD4,"byte match with this counterpart; ambiguous: 0 zeldaret functions and 3 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 003b9c3c,func_800CB950,,,
 003b9d84,func_003B9C2C,,,
+003bac3c,EnBigpo_SpinningUp,,,
 003bb1f0,EnDekubaba_PrepareLunge,,,
 003bb9e4,EnKaizoku_SetupBlock,,,
 003bcf28,EnKarebaba_Dead,,,
@@ -1126,6 +1131,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00537ea0,EnMttag_ShowCantWinMessage,,,
 00539090,func_80999A8C,,,
 00539504,func_80ADF654,,,
+0053b8c8,EnBigpo_IdleFlying,,,
 0053c498,EnMinideath_CrowdParent,,,
 0053ea90,EnOkuta_FrozenInIceBlock,,,
 00540f8c,func_80B23894,,,
@@ -1153,6 +1159,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00559104,func_80ADF520,,,
 0055c2bc,func_80894454,,,
 00560a08,func_80BE60D0,,,
+0056442c,EnBigpo_ScoopSoulIdle,,,
 00565214,EnOkuta_Frozen,,,
 005662e0,EnMinislime_Disappear,,,
 005681b4,FUN_005681b4,,EnDemoheishi_Talk,"byte match with this counterpart; ambiguous: 2 zeldaret functions and 1 game functions share its code shape, and its only evidence was a call to EnDemoheishi_SetupIdle, named but not placed, so not itself a checked claim"

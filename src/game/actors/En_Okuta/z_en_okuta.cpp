@@ -200,4 +200,28 @@ void EnOkuta_Appear(EnOkuta* self, PlayState* play) {
         EnOkuta_SpawnSplash(self, play);
     }
 }
+#ifdef NON_MATCHING
+// 13 words off: MM3D reads the hit animation's handle for its last frame from the unit's handle table base (0x67F940
+// + 24) and keeps a second literal for its address, where the extern handle shares one literal; the literals after it
+// shift by a word.
+void EnOkuta_Spin(EnOkuta* self, PlayState* play) {
+    self->timer--;
+    Math_ScaledStepToS(&self->actor.shape.rot.x, 0, 0x400);
+
+    if (FUN_004cfab0(&self->skelAnime)) {
+        FUN_0048e844(&self->skelAnime, &gOctorokHitAnim, 1.0f, 0.0f,
+                     FUN_00240c08(&self->skelAnime, gOctorokHitAnim) - 3.0f, ANIMMODE_ONCE, -3.0f);
+    }
+
+    if (self->timer < 15) {
+        self->actor.shape.rot.y += (s16)(Math_SinF(self->timer * (M_PIf / 30.0f)) * 2.0f / 3.0f * 0x2000);
+    } else {
+        self->actor.shape.rot.y += 0x2000 * 2.0f / 3.0f;
+    }
+
+    if (self->timer == 0) {
+        EnOkuta_SetupFloat(self);
+    }
+}
+#endif
 }

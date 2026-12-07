@@ -35,6 +35,28 @@ static void EnBigpo_SetupSpinDown(EnBigpo* self) {
     self->actionFunc = EnBigpo_SpinningDown;
 }
 
+static void EnBigpo_SetupSpinAttack(EnBigpo* self) {
+    // set flying direction at player (not spinning direction)
+    self->actor.world.rot.y = self->actor.yawTowardsPlayer;
+    self->actionFunc = EnBigpo_SpinAttack;
+}
+
+// MM3D spins up by 0x155 a frame (mm's 0x200 at 20 fps) and makes the collider metal once the spin passes 0xD55,
+// which mm does in EnBigpo_SetupSpinUp.
+void EnBigpo_SpinningUp(EnBigpo* self, PlayState* play) {
+    FUN_004cfab0(&self->skelAnime);
+    self->angularVelocity += 0x155;
+    EnBigpo_UpdateSpin(self);
+    if (self->angularVelocity >= 0xD55) {
+        self->collider.base.colMaterial = COL_MATERIAL_METAL;
+        self->collider.base.acFlags |= AC_HARD;
+        self->collider.base.atFlags |= AT_ON;
+    }
+    if (self->angularVelocity >= 0x2800) {
+        EnBigpo_SetupSpinAttack(self);
+    }
+}
+
 void EnBigpo_SpinAttack(EnBigpo* self, PlayState* play) {
     Player* player = GET_PLAYER(play);
     s16 yawDiff;
@@ -165,6 +187,27 @@ void EnBigpo_RevealedFireIdle(EnBigpo* self, PlayState* play) {
         }
         self->actor.scale.z = self->actor.scale.x;
         self->actor.scale.y = ((0.01f - self->actor.scale.x) * 0.5f) + 0.01f;
+    }
+}
+static void EnBigpo_SetupScoopSoulLeaving(EnBigpo* self) {
+    self->actor.flags &= ~(ACTOR_FLAG_ATTENTION_ENABLED | ACTOR_FLAG_TALK_OFFER_AUTO_ACCEPTED);
+    self->actionFunc = EnBigpo_ScoopSoulFadingAway;
+}
+
+void EnBigpo_ScoopSoulIdle(EnBigpo* self, PlayState* play) {
+    DECR(self->idleTimer);
+    if (Actor_HasParent(&self->actor, play)) {
+        Actor_Kill(&self->actor);
+        return;
+    }
+
+    if (self->idleTimer == 0) {
+        // took too long, soul is leaving
+        Actor_PlaySfx(&self->actor, NA_SE_EN_PO_LAUGH);
+        EnBigpo_SetupScoopSoulLeaving(self);
+    } else {
+        Actor_OfferGetItem(&self->actor, play, GI_MAX, 35.0f, 60.0f);
+        self->actor.world.pos.y = (Math_SinF(self->idleTimer * (M_PIf / 30)) * 5.0f) + self->savedHeight;
     }
 }
 }

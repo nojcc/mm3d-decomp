@@ -19,6 +19,8 @@ typedef enum EnBigpoType {
     /* 5 */ BIG_POE_TYPE_UNK5 = 5
 } EnBigpoType;
 
+#define EN_BIGPO_ANIM_FLOAT ((struct AnimationHeader*)3) // mm's gBigPoeFloatAnim, an index
+
 typedef struct EnBigpo {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
@@ -30,23 +32,31 @@ typedef struct EnBigpo {
     /* 0x7D2 */ s16 idleTimer;
     /* 0x7D4 */ s16 unk208;
     /* 0x7D6 */ s16 angularVelocity;
-    /* 0x7D8 */ char unk_7D8[0xCC];
+    /* 0x7D8 */ char unk_7D8[0x6];
+    /* 0x7DE */ s16 hoverHeightCycleTimer;
+    /* 0x7E0 */ char unk_7E0[0x4];
+    /* 0x7E4 */ f32 savedHeight;
+    /* 0x7E8 */ char unk_7E8[0xBC];
     /* 0x8A4 */ ColliderCylinder collider;
 } EnBigpo;
 
 void EnBigpo_RevealedFire(Actor* thisx, PlayState* play);         // 0x500F4C
 void EnBigpo_RevealedFireGrowing(EnBigpo* self, PlayState* play); // 0x4AEF04
 
-void EnBigpo_AdjustPoAlpha(EnBigpo* self, s32 alphaDiff);       // 0x2AF040
-void EnBigpo_SetupIdleFlying(EnBigpo* self);                    // 0x2C2EF8
-void EnBigpo_SpinAttack(EnBigpo* self, PlayState* play);        // 0x271E98
-void EnBigpo_SpinningDown(EnBigpo* self, PlayState* play);      // 0x334D88
-void EnBigpo_WarpingOut(EnBigpo* self, PlayState* play);        // 0x2FA160
-void EnBigpo_BurnAwayDeath(EnBigpo* self, PlayState* play);     // 0x54ECA0
-void EnBigpo_CheckHealth(EnBigpo* self, PlayState* play);       // 0x2786B8
-void EnBigpo_RevealedFireIdle(EnBigpo* self, PlayState* play);  // 0x4EEC94
-void EnBigpo_WaitingForDampe(EnBigpo* self, PlayState* play);   // 0x46D0C0
-void EnBigpo_WaitCutsceneQueue(EnBigpo* self, PlayState* play); // 0x3E620C
+void EnBigpo_AdjustPoAlpha(EnBigpo* self, s32 alphaDiff);         // 0x2AF040
+void EnBigpo_SetupIdleFlying(EnBigpo* self);                      // 0x2C2EF8
+void EnBigpo_IdleFlying(EnBigpo* self, PlayState* play);          // 0x53B8C8
+void EnBigpo_SpinningUp(EnBigpo* self, PlayState* play);          // 0x3BAC3C
+void EnBigpo_SpinAttack(EnBigpo* self, PlayState* play);          // 0x271E98
+void EnBigpo_SpinningDown(EnBigpo* self, PlayState* play);        // 0x334D88
+void EnBigpo_WarpingOut(EnBigpo* self, PlayState* play);          // 0x2FA160
+void EnBigpo_BurnAwayDeath(EnBigpo* self, PlayState* play);       // 0x54ECA0
+void EnBigpo_ScoopSoulIdle(EnBigpo* self, PlayState* play);       // 0x56442C
+void EnBigpo_ScoopSoulFadingAway(EnBigpo* self, PlayState* play); // 0x38003C
+void EnBigpo_CheckHealth(EnBigpo* self, PlayState* play);         // 0x2786B8
+void EnBigpo_RevealedFireIdle(EnBigpo* self, PlayState* play);    // 0x4EEC94
+void EnBigpo_WaitingForDampe(EnBigpo* self, PlayState* play);     // 0x46D0C0
+void EnBigpo_WaitCutsceneQueue(EnBigpo* self, PlayState* play);   // 0x3E620C
 
 #ifdef __cplusplus
 }
