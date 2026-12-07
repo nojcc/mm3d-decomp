@@ -99,7 +99,14 @@ typedef struct PlayState {
     /* 0x8707 */ uint8_t changeLightEnabled;    // mm's envCtx.changeLightEnabled
     /* 0x8708 */ uint16_t changeLightTimer;     // mm's envCtx.changeLightTimer
     /* 0x870A */ uint16_t changeDuration;       // mm's envCtx.changeDuration
-    /* 0x870C */ char unk_870C[0xD2C];
+    /* 0x870C */ char unk_870C[0xC0];
+    /* 0x87CC */ int16_t adjLight1Color[3]; // mm's envCtx.adjLightSettings.light1Color
+    /* 0x87D2 */ int16_t adjLight2Color[3]; // mm's envCtx.adjLightSettings.light2Color
+    /* 0x87D8 */ char unk_87D8[0x31];
+    /* 0x8809 */ uint8_t light1Color[3]; // mm's envCtx.lightSettings.light1Color
+    /* 0x880C */ char unk_880C[0x3];
+    /* 0x880F */ uint8_t light2Color[3]; // mm's envCtx.lightSettings.light2Color
+    /* 0x8812 */ char unk_8812[0xC26];
     /* 0x9438 */ ObjectContext objectCtx; // SubS_GetObjectSlot passes it to Object_GetSlot
     /* 0x943C */ char unk_943C[0x2E24];
     /* 0xC260 */ int8_t roomNum; // the room in play

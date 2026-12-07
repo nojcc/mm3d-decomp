@@ -22,7 +22,12 @@ typedef struct Camera {
     /* 0x0A0 */ struct PlayState* play;
     /* 0x0A4 */ struct Actor* focalActor; // what the camera follows, most often the player
     /* 0x0A8 */ PosRot focalActorPosRot;
-    /* 0x0BC */ char unk_0BC[0x5C];
+    /* 0x0BC */ char unk_0BC[0x34];
+    /* 0x0F0 */ float dist; // from the eye to the at
+    /* 0x0F4 */ char unk_0F4[0x4];
+    /* 0x0F8 */ Vec3f focalActorAtOffset;
+    /* 0x104 */ char unk_104[0x10];
+    /* 0x114 */ float atLerpStepScale;
     /* 0x118 */ float focalActorFloorHeight;
     /* 0x11C */ char unk_11C[0x3A];
     /* 0x156 */ int16_t setting; // an index of sCameraSettings
@@ -31,11 +36,13 @@ typedef struct Camera {
     /* 0x15C */ int16_t bgCamIndex;    // the scene's camera data in use, or -1
     /* 0x15E */ int16_t behaviorFlags; // CAM_BEHAVIOR_*
     /* 0x160 */ int16_t stateFlags;    // CAM_STATE_*
-    /* 0x162 */ char unk_162[0xC];
+    /* 0x162 */ int16_t childCamId;
+    /* 0x164 */ char unk_164[0xA];
     /* 0x16E */ int16_t roll; // Play_SetCameraRoll's
     /* 0x170 */ char unk_170[0x2];
     /* 0x172 */ int16_t animState; // the camera function's step
-    /* 0x174 */ char unk_174[0x4];
+    /* 0x174 */ char unk_174[0x2];
+    /* 0x176 */ int16_t doorTimer2;
     /* 0x178 */ int16_t camId; // its index in PlayState.cameraPtrs
     /* 0x17A */ char unk_17A[0x1E];
 } Camera; // size = 0x198
@@ -101,6 +108,9 @@ typedef struct View {
 #define CAM_SET_DUNGEON0 0x11
 
 // Camera_SetViewParam's flags and Camera_ChangeStatus's statuses, the N64 game's names.
+#define CAM_VIEW_AT (1 << 0)
+#define CAM_VIEW_EYE (1 << 1)
+#define CAM_VIEW_UP (1 << 2)
 #define CAM_VIEW_FOV (1 << 5)
 #define CAM_STATUS_ACTIVE 7
 #define CAM_STATUS_INACTIVE 0x100

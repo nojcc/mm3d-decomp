@@ -265,6 +265,7 @@ struct AnimationHeader;
 #define ACTOR_FLAG_FRIENDLY (1 << 3)
 #define ACTOR_FLAG_UPDATE_CULLING_DISABLED (1 << 4) // updates even when off screen
 #define ACTOR_FLAG_DRAW_CULLING_DISABLED (1 << 5)   // draws even when off screen
+#define ACTOR_FLAG_REACT_TO_LENS (1 << 7)
 #define ACTOR_FLAG_HOOKSHOT_PULLS_PLAYER (1 << 10)
 #define ACTOR_FLAG_HOOKSHOT_ATTACHED (1 << 13)
 #define ACTOR_FLAG_TALK (1 << 8) // talking

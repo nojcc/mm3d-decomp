@@ -56,6 +56,32 @@ void Play_GetScreenPos(PlayState* self, Vec3f* worldPos, Vec3f* screenPos) {
     screenPos->y = (SCREEN_HEIGHT / 2) - (screenPos->y * invW * (SCREEN_HEIGHT / 2));
 }
 
+s32 Play_SetCameraAtEyeUp(PlayState* self, s16 camId, Vec3f* at, Vec3f* eye, Vec3f* up) {
+    s32 successfullySet = 0;
+    s16 camIdx = (camId == CAM_ID_NONE) ? self->activeCamId : camId;
+    Camera* camera = self->cameraPtrs[camIdx];
+
+    successfullySet |= Camera_SetViewParam(camera, CAM_VIEW_AT, at);
+    successfullySet <<= 1;
+    successfullySet |= Camera_SetViewParam(camera, CAM_VIEW_EYE, eye);
+    successfullySet <<= 1;
+    successfullySet |= Camera_SetViewParam(camera, CAM_VIEW_UP, up);
+
+    camera->dist = Math3D_Vec3f_DistXYZ(at, eye);
+
+    if (camera->focalActor != NULL) {
+        camera->focalActorAtOffset.x = at->x - camera->focalActor->world.pos.x;
+        camera->focalActorAtOffset.y = at->y - camera->focalActor->world.pos.y;
+        camera->focalActorAtOffset.z = at->z - camera->focalActor->world.pos.z;
+    } else {
+        camera->focalActorAtOffset.x = camera->focalActorAtOffset.y = camera->focalActorAtOffset.z = 0.0f;
+    }
+
+    camera->atLerpStepScale = 0.01f;
+
+    return successfullySet;
+}
+
 s32 Play_SetCameraFov(PlayState* self, s16 camId, f32 fov) {
     s32 successfullySet = Camera_SetViewParam(self->cameraPtrs[camId], CAM_VIEW_FOV, &fov) & 1;
 
@@ -90,6 +116,24 @@ void Play_ClearCamera(PlayState* self, s16 camId) {
     if (self->cameraPtrs[camIdx] != NULL) {
         Camera_ChangeStatus(self->cameraPtrs[camIdx], CAM_STATUS_INACTIVE);
         self->cameraPtrs[camIdx] = NULL;
+    }
+}
+
+void func_80169AFC(PlayState* self, s16 camId, s16 timer) {
+    s16 camIdx = (camId == CAM_ID_NONE) ? self->activeCamId : camId;
+    s16 i;
+
+    Play_ClearCamera(self, camIdx);
+
+    for (i = CAM_ID_SUB_FIRST; i < CAMERA_COUNT; i++) {
+        if (self->cameraPtrs[i] != NULL) {
+            Play_ClearCamera(self, i);
+        }
+    }
+
+    if (timer <= 0) {
+        Play_ChangeCameraStatus(self, CAM_ID_MAIN, CAM_STATUS_ACTIVE);
+        self->cameraPtrs[CAM_ID_MAIN]->childCamId = self->cameraPtrs[CAM_ID_MAIN]->doorTimer2 = 0;
     }
 }
 

@@ -1,7 +1,9 @@
 /* armcc 5.04 b82 matched TU. */
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/code/z_kankyo.c.
- * Function bodies unchanged except that CURRENT_TIME and the timeSpeedOffset read drop mm's `(void)0,`. */
+ * Function bodies unchanged except that CURRENT_TIME and the timeSpeedOffset read drop mm's `(void)0,`, and that the
+ * light colors are PlayState's own fields where mm reads play->envCtx; Environment_LerpRGB8 is static because MM3D
+ * inlines it. */
 #include "global.h"
 
 extern "C" {
@@ -38,5 +40,20 @@ u8 Environment_IsFinalHours(PlayState* play) {
     }
 
     return ret;
+}
+
+static void Environment_LerpRGB8(u8* from, Color_RGB8* to, f32 lerp, s16* dst) {
+    Color_RGB8 result;
+
+    Color_RGB8_Lerp((Color_RGB8*)from, to, lerp, &result);
+
+    dst[0] = result.r - from[0];
+    dst[1] = result.g - from[1];
+    dst[2] = result.b - from[2];
+}
+
+void Environment_LerpDiffuseColor(PlayState* play, Color_RGB8* to, f32 lerp) {
+    Environment_LerpRGB8(play->light1Color, to, lerp, play->adjLight1Color);
+    Environment_LerpRGB8(play->light2Color, to, lerp, play->adjLight2Color);
 }
 }

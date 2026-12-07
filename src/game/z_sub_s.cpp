@@ -22,6 +22,80 @@ s32 SubS_AngleDiffLessEqual(s16 angleA, s16 threshold, s16 angleB) {
     return (ABS_ALT(BINANG_SUB(angleB, angleA)) <= threshold) ? true : false;
 }
 
+s32 SubS_StartCutscene(Actor* actor, s16 nextCsId, s16 curCsId, s32 type) {
+    s32 isStarted = false;
+
+    if ((curCsId != CS_ID_NONE) && (CutsceneManager_GetCurrentCsId() == curCsId)) {
+        CutsceneManager_Stop(curCsId);
+        CutsceneManager_Queue(nextCsId, 1);
+    } else if (CutsceneManager_IsNext(nextCsId, 0)) {
+        switch (type) {
+            case SUBS_CUTSCENE_WITH_PLAYER:
+                CutsceneManager_StartWithPlayerCs(nextCsId, actor);
+                break;
+
+            case SUBS_CUTSCENE_NORMAL:
+                CutsceneManager_Start(nextCsId, actor);
+                break;
+
+            case SUBS_CUTSCENE_WITH_PLAYER_SET_FLAG:
+                CutsceneManager_StartWithPlayerCsAndSetFlag(nextCsId, actor);
+                break;
+
+            default:
+                break;
+        }
+        isStarted = true;
+    } else {
+        CutsceneManager_Queue(nextCsId, 1);
+    }
+
+    return isStarted;
+}
+
+#ifdef NON_MATCHING
+// 5 words off: the cleared flags and prevFlags are in r1 and r0 the other way round, and the flags are stored a step
+// later.
+s32 SubS_ActorPathing_Update(PlayState* play, ActorPathing* actorPath, ActorPathingComputeFunc computePointInfoFunc,
+                             ActorPathingUpdateFunc updateActorInfoFunc, ActorPathingUpdateFunc moveFunc,
+                             ActorPathingUpdateFunc setNextPointFunc) {
+    s32 shouldSetNextPoint;
+    s32 reupdate;
+
+    actorPath->computePointInfoFunc = computePointInfoFunc;
+    actorPath->updateActorInfoFunc = updateActorInfoFunc;
+    actorPath->moveFunc = moveFunc;
+    actorPath->setNextPointFunc = setNextPointFunc;
+    actorPath->flags &= ~ACTOR_PATHING_REACHED_TEMPORARY;
+    reupdate = false;
+    if (actorPath->flags & ACTOR_PATHING_MOVE_BACKWARDS) {
+        if (!(actorPath->prevFlags & ACTOR_PATHING_MOVE_BACKWARDS)) {
+            actorPath->curPointIndex--;
+        }
+    } else if (actorPath->prevFlags & ACTOR_PATHING_MOVE_BACKWARDS) {
+        actorPath->curPointIndex++;
+    }
+    do {
+        shouldSetNextPoint = false;
+        if (actorPath->computePointInfoFunc != NULL) {
+            actorPath->computePointInfoFunc(play, actorPath);
+        }
+        if (actorPath->updateActorInfoFunc != NULL) {
+            shouldSetNextPoint = actorPath->updateActorInfoFunc(play, actorPath);
+        }
+        if (shouldSetNextPoint) {
+            if (actorPath->setNextPointFunc != NULL) {
+                reupdate = actorPath->setNextPointFunc(play, actorPath);
+            }
+        } else if (actorPath->moveFunc != NULL) {
+            reupdate = actorPath->moveFunc(play, actorPath);
+        }
+    } while (reupdate);
+    actorPath->prevFlags = actorPath->flags;
+    return false;
+}
+#endif
+
 void SubS_ActorPathing_ComputePointInfo(PlayState* play, ActorPathing* actorPath) {
     Vec3f diff;
 

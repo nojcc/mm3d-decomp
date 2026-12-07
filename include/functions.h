@@ -41,6 +41,9 @@ void func_0048E654(void** model);                     // 0x48E7AC
 void Actor_SetFocus(struct Actor* actor, f32 height); // 0x3C3C4C
 void ActorShape_Init(ActorShape* shape, f32 yOffset, ActorShadowFunc shadowDraw, f32 shadowScale);
 void ActorShadow_Draw(struct Actor* actor, struct Lights* lights, struct PlayState* play, s32 arg3, Color_RGBA8* color);
+void func_800BBFB0(struct PlayState* play, Vec3f* position, f32 arg2, s32 arg3, s16 arg4, s16 scaleStep,
+                   u8 arg6);                                            // 0x2BEE08
+void func_800B4AEC(struct PlayState* play, struct Actor* actor, f32 y); // 0x4B1598: finds the floor below
 void ActorShadow_DrawCircle(struct Actor* actor, struct Lights* lights, struct PlayState* play); // 0x203890
 void FUN_004c6fe4(struct Actor* actor, struct Lights* lights, struct PlayState* play);
 void ActorShadow_DrawHorse(struct Actor* actor, struct Lights* lights, struct PlayState* play);
@@ -88,6 +91,8 @@ void FUN_0020cb54(Vec3f* a, Vec3f* b, f32 scale, Vec3f* dest);
 void Math_Vec3f_AddRand(Vec3f* orig, f32 scale, Vec3f* dest);
 void Math_Vec3f_DistXYZAndStoreNormDiff(Vec3f* a, Vec3f* b, f32 scale, Vec3f* dest);
 f32 Math_Vec3f_DistXYZ(Vec3f* a, Vec3f* b);
+// A NOP that runs on into Math_Vec3f_DistXYZ, which computes the same.
+f32 Math3D_Vec3f_DistXYZ(Vec3f* a, Vec3f* b); // 0x22C2F0
 f32 Math_Vec3f_DistXYZAndStoreDiff(Vec3f* a, Vec3f* b, Vec3f* dest);
 f32 FUN_0044a750(Vec3f* a, Vec3f* b);
 s16 Rand_S16Offset(s16 base, s16 range);
@@ -140,10 +145,11 @@ s32 BgCheck_CheckCeilingImpl(CollisionContext* colCtx, u16 xpFlags, f32* outY, V
                              CollisionPoly** outPoly, s32* outBgId, struct Actor* actor); // 0x1D35A4
 s32 BgCheck_CheckLineAgainstSSList(StaticLineTest* arg0);                                 // 0x1D2A84
 s32 BgCheck_SphVsFirstPolyImpl(CollisionContext* colCtx, u16 xpFlags, CollisionPoly** outPoly, s32* outBgId,
-                               Vec3f* center, f32 radius, struct Actor* actor, u16 bciFlags); // 0x22CA20
-struct CutsceneEntry* CutsceneManager_GetCutsceneEntry(s16 csId);                             // 0x20F804
-s32 Cutscene_IsCueInChannel(struct PlayState* play, u16 cueType);                             // 0x296ADC
-s32 Cutscene_GetCueChannel(struct PlayState* play, u16 cueType);                              // 0x2B4EA8
+                               Vec3f* center, f32 radius, struct Actor* actor, u16 bciFlags);    // 0x22CA20
+struct CutsceneEntry* CutsceneManager_GetCutsceneEntry(s16 csId);                                // 0x20F804
+s32 Cutscene_IsCueInChannel(struct PlayState* play, u16 cueType);                                // 0x296ADC
+s32 Cutscene_GetCueChannel(struct PlayState* play, u16 cueType);                                 // 0x2B4EA8
+void Cutscene_ActorTranslateAndYaw(struct Actor* actor, struct PlayState* play, s32 cueChannel); // 0x296A54
 void Actor_PlaySfx(struct Actor* actor, u32 sfxId); // 0x226000: MM3D's sound ids are wider than the N64 game's u16
 void Audio_PlaySfx_AtPos(Vec3f* pos, u32 sfxId);    // 0x226008
 void Actor_PlaySfx_Flagged(struct Actor* actor, u32 sfxId); // 0x3C3268
@@ -418,7 +424,9 @@ struct Actor* Actor_SpawnAsChildAndCutscene(struct ActorContext* actorCtx, struc
                                             u32 halfDaysBits, struct Actor* parent, s32 arg13); // 0x1F49B8
 void DynaPolyActor_SetHeavySwitchPressed(struct DynaPolyActor* dynaActor);                      // 0x1F0728
 s32 DynaPolyActor_IsSwitchPressed(struct DynaPolyActor* dynaActor);                             // 0x486EF4
-s32 DynaPolyActor_IsHeavySwitchPressed(struct DynaPolyActor* dynaActor);                        // 0x4A7FFC
+// DynaPolyActor_IsPlayerOnTop, as ObjSwitch_SetFloorSwitchSnapPlayerState calls it.
+s32 FUN_004ec7dc(struct DynaPolyActor* dynaActor);                       // 0x4EC7DC
+s32 DynaPolyActor_IsHeavySwitchPressed(struct DynaPolyActor* dynaActor); // 0x4A7FFC
 
 // The C library. armcc compiles memset(p, 0, n) to a call of __aeabi_memclr (0x16E4E0) and
 // __sqrtf to one VSQRT (and __fabsf to one VABS); sqrtf, fabsf and bzero are the N64 game's names for them.
