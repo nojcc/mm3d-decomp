@@ -930,3 +930,21 @@ run,address,name,outcome,words_off,reason
 8,0055b190,EnPp_Jump,match,0,the nop after FUN_0022dc60's check is b82's own (run 7's skip was wrong); MM3D asks FUN_0022dc60 for animEndFrame where mm compares curFrame
 8,003eecdc,EnSyatekiOkuta_Hide,match,0,the nop after FUN_004cfac0's check is b82's own (run 7's skip was wrong); MM3D asks FUN_004cfac0 for skelAnime.endFrame
 8,003eedb0,EnSyatekiOkuta_DoNothing,match,0,split off EnSyatekiOkuta_Hide's piece; named by Hide's literal pool
+8,00488a28,ObjRotlift_Update,near_miss,1,near-miss pass: MM3D tests params < 0 first (3 -> 1 off); shape.rot.y still loaded ldrh where the game has ldrsh
+8,00181cfc,Camera_ChangeActorCsCamIndex,near_miss,1,"near-miss pass: unchanged; sGlobalCamDataSettingsPtr is at +8 of z_camera's .data, after two zeroed 4-byte objects no game function reads through that base, so no C places it there"
+8,002ae750,EnHonotrap_EyeIdle,near_miss,3,"near-miss pass: unchanged; mm's form, BINANG_SUB, rot - yaw and the swapped test all leave yawTowardsPlayer and shape.rot.y in the other registers"
+8,002d2884,EnHonotrap_EyeIdle2,near_miss,3,"near-miss pass: unchanged; the same register swap as EnHonotrap_EyeIdle, whose forms do not fix it"
+8,002ba520,func_80BCB078,near_miss,3,"near-miss pass: unchanged; the reversed and swapped compares make the compiler load path and the index with two LDRs, not the game's LDM (7-10 off)"
+8,002587a4,func_80BA2AB4,blocked,3,"near-miss pass: the detector blocks it (core-copy: a float copied through a core register), which its 3 words off are"
+8,00515cb8,EnHorse_StartMovingAnimation,near_miss,3,"near-miss pass: unchanged; the pool order (1.5f before sAnimationHeaders) stays, and swapping the branches is 41 off"
+8,0047298c,EnYb_ActorShadowFunc,near_miss,2,near-miss pass: unchanged; mm's form already; the this+0x800 base lands in r0 where the game uses r1
+8,004728b8,EnRz_ActorShadowFunc,near_miss,2,near-miss pass: unchanged; mm's form already; the same base register as EnYb_ActorShadowFunc
+8,004d62b4,BgOpenShutter_Update,near_miss,2,near-miss pass: unchanged; mm's form already; the action store is scheduled after the fall speed store in the game
+8,003ad764,EnZos_Update,near_miss,2,near-miss pass: unchanged; mm's form already; the prologue's two argument moves are swapped
+8,004be168,ObjBigicicle_Update,near_miss,2,near-miss pass: unchanged; mm's form already; one move scheduled before the first SetAC
+8,0033ea20,func_80A3A520,near_miss,2,near-miss pass: unchanged; mm's form already; the action function's address goes to r1 in the game
+8,0043ac6c,EnTrt_TryToGiveRedPotion,near_miss,3,near-miss pass: unchanged; mm's form without the msgCtx local is 5 off
+8,00512f9c,func_80B83518,near_miss,3,near-miss pass: unchanged; mm's Actor* signature with a downcast gives the same 3; the decremented timer lands in r1 in the game
+8,004a790c,ItemBHeart_Update,near_miss,3,near-miss pass: unchanged; mm's form already; the scales' base for the VLDM is r0 in the game
+8,002848e0,ObjLightSwitch_Enabled,near_miss,3,near-miss pass: unchanged; SetAction is mm's order; colorShiftTimer >= 19 is 11 off
+8,0034251c,func_80BD7FDC,near_miss,3,near-miss pass: unchanged; the action and week event base are loaded in the other order around the store
