@@ -1,0 +1,32 @@
+/* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
+ * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Invadepoh_Demo/z_en_invadepoh_demo.c.
+ * `this` is `self` in C++ as in zeldaret/oot3d. MM3D's cutscene frames are the N64 game's times 1.5, rounded up. */
+#include "game/actors/En_Invadepoh_Demo/z_en_invadepoh_demo.h"
+
+extern "C" {
+
+void EnInvadepohDemo_Cow_FollowPath(EnInvadepohDemo* self, PlayState* play) {
+    Path* path = &play->setupPathList[self->pathIndex];
+    s32 pathCount = path->count;
+    Vec3s* points = (Vec3s*)Lib_SegmentedToVirtual(path->points);
+    Vec3f point;
+
+    if (pathCount != 0) {
+        if (((self->cueId == EN_INVADEPOH_DEMO_COW_CUEID_FOLLOW_PATH_1) && (play->csCtx.curFrame == 515)) ||
+            ((self->cueId == EN_INVADEPOH_DEMO_COW_CUEID_FOLLOW_PATH_2) && (play->csCtx.curFrame == 632)) ||
+            ((self->cueId == EN_INVADEPOH_DEMO_COW_CUEID_FOLLOW_PATH_3) && (play->csCtx.curFrame == 782))) {
+            Actor_PlaySfx(&self->actor, NA_SE_EV_COW_CRY);
+        }
+
+        Math_Vec3s_ToVec3f(&point, &points[self->pointIndex]);
+        if (Math_Vec3f_StepTo(&self->actor.world.pos, &point, self->speed) < self->speed) {
+            self->pointIndex++;
+            if (self->pointIndex >= pathCount) {
+                Actor_Kill(&self->actor);
+            }
+        } else {
+            EnInvadepohDemo_Cow_UpdateCommon(self, play);
+        }
+    }
+}
+}

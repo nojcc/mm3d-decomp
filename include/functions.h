@@ -149,6 +149,9 @@ void FUN_0046bf8c(SkelAnime* skelAnime, struct AnimationHeader* animation, f32 p
 s32 FUN_00240c08(SkelAnime* skelAnime, struct AnimationHeader* animation); // 0x240C08
 void Animation_MorphToPlayOnce(SkelAnime* skelAnime, struct AnimationHeader** animation,
                                f32 morphFrames); // 0x513CCC, by handle
+// MM3D's animations are usually indices into the skeleton's animation list passed as the animation: 257 of
+// Animation_MorphToLoop's 297 callers pass a small constant.
+void Animation_MorphToLoop(SkelAnime* skelAnime, struct AnimationHeader* animation, f32 morphFrames); // 0x516A0C
 void Animation_ChangeImpl(SkelAnime* skelAnime, struct AnimationHeader* animation, f32 playSpeed, f32 startFrame,
                           f32 endFrame, u8 mode, f32 morphFrames, s8 taper);     // 0x48E850
 void Actor_WorldToActorCoords(struct Actor* actor, Vec3f* offset, Vec3f* point); // 0x514CFC
@@ -364,6 +367,7 @@ static inline void bzero(void* s, size_t n) {
 }
 void Math_Vec3f_Copy(Vec3f* dest, Vec3f* src);
 f32 Math_Vec3f_StepToXZ(Vec3f* start, Vec3f* target, f32 speed); // 0x1EBE4C
+f32 Math_Vec3f_StepTo(Vec3f* start, Vec3f* target, f32 speed);   // 0x26BE74
 void Math_Vec3s_ToVec3f(Vec3f* dest, Vec3s* src);
 f32 Math3D_Vec3fDistSq(Vec3f* a, Vec3f* b); // 0x1CF034
 
