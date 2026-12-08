@@ -12,7 +12,19 @@
  * PlayerAnimation_PlayOnceSetSpeed with gPlayerAnim_al_yareyare). EnTest3_HandleTalk_LookAtPeephole: csId is an s8
  * (mm's s16), ACTOR_OBJ_NOZOKI is MM3D's id, CutsceneManager_Queue takes MM3D's second argument 1, and mm's
  * `play->msgCtx.msgMode = MSGMODE_PAUSED` is FUN_00606b1c(MessageMgr_Get()->window, 1). EnTest3_HandleTalk_Event is
- * static (inlined there). */
+ * inlined there and kept out of line.
+ * EnTest3_SetupTalk_CutsceneCheck uses the same MM3D ids and calls (ACTOR_BG_IKNV_OBJ, CutsceneManager_Queue's 1,
+ * FUN_00606b1c for MSGMODE_PAUSED). EnTest3_MoveTowardNextPoint takes MM3D's fourth argument, the schedule's
+ * output (or NULL): when Kafei is already at the path's first point and the result is
+ * KAFEI_SCH_WALKING_TO_BRIDAL_DRESS, MM3D turns him along the path (player.yaw, then shape, world and home rot.y),
+ * zeroes sKafeiControlStickMagnitude, copies world.rot.y to sKafeiControlStickAngle and returns true (mm has none
+ * of this); those two file statics are PlayState fields in MM3D (0xCD48, 0xCD4C).
+ * EnTest3_ProcessSchedule_FindMailCarrier passes it NULL; EnTest3_FindNearbyActor and EnTest3_EndCsAction are
+ * static (MM3D inlines them). EnTest3_Action_FollowSchedule scales the time speed to 30 fps
+ * (`(s32)(speed * 3.0f / 2.0f + 0.5f)`, mm's `speed`), drops mm's `(void)0,`, and clears MM3D's unk_12CF9 before
+ * it runs the new result's processSchFunc. sScheduledActions and sKafeiScheduledResultData are defined here; MM3D's
+ * sKafeiScheduledResultData has 21 entries (mm's last, KAFEI_SCH_21, is not there).
+ */
 #include "game/actors/En_Test3/z_en_test3.h"
 
 extern "C" {
@@ -76,7 +88,7 @@ s32 EnTest3_SetupTalk_NextMessage(EnTest3* self, PlayState* play) {
     return false;
 }
 
-static s32 EnTest3_HandleTalk_Event(EnTest3* self, PlayState* play) {
+s32 EnTest3_HandleTalk_Event(EnTest3* self, PlayState* play) {
     if ((Message_GetState(&play->msgCtx) == TEXT_STATE_EVENT) && Message_ShouldAdvance(play)) {
         if (self->speakData->textId == 0x145F) {
             CutsceneManager_Stop(self->csId);
@@ -100,5 +112,186 @@ s32 EnTest3_HandleTalk_LookAtPeephole(EnTest3* self, PlayState* play) {
         return true;
     }
     return false;
+}
+
+s32 EnTest3_SetupTalk_CutsceneCheck(EnTest3* self, PlayState* play) {
+    if (self->speakData->textId == 0x145F) {
+        Actor* hideoutDoor = SubS_FindActor(play, NULL, ACTORCAT_BG, ACTOR_BG_IKNV_OBJ);
+
+        if (hideoutDoor != NULL) {
+            self->player.focusActor = hideoutDoor;
+        }
+    }
+    if (self->speakData->argument != 0) {
+        CutsceneManager_Stop(CS_ID_GLOBAL_TALK);
+        CutsceneManager_Queue(self->csId, 1);
+        FUN_00606b1c(MessageMgr_Get()->window, 1);
+    }
+    return false;
+}
+
+s32 EnTest3_MoveTowardNextPoint(EnTest3* self, PlayState* play, EnTest3ScheduleResultData* schResultData,
+                                ScheduleOutput* scheduleOutput) {
+    s32 limit;
+    Path* path;
+    Vec3s* curPathPoint;
+    Vec3s* nextPathPoint;
+    Vec3f curPathPos;
+    Vec3f nextPathPos;
+
+    limit = ABS_ALT(schResultData->pathIndexAndDirection) - 1;
+
+    if (limit >= 0) {
+        path = SubS_GetAdditionalPath(play, KAFEI_GET_PATH_INDEX(&self->player.actor), limit);
+
+        curPathPoint = (Vec3s*)Lib_SegmentedToVirtual(path->points);
+        if (schResultData->pathIndexAndDirection > 0) {
+            nextPathPoint = curPathPoint + 1;
+        } else {
+            curPathPoint += path->count - 1;
+            nextPathPoint = curPathPoint - 1;
+        }
+        Math_Vec3s_ToVec3f(&curPathPos, curPathPoint);
+        Math_Vec3s_ToVec3f(&nextPathPos, nextPathPoint);
+        if (Math_Vec3f_DistXZ(&self->player.actor.world.pos, &curPathPos) > 10.0f) {
+            Math_Vec3f_Copy(&self->player.actor.world.pos, &curPathPos);
+            Math_Vec3f_Copy(&self->player.actor.home.pos, &curPathPos);
+            Math_Vec3f_Copy(&self->player.actor.prevPos, &curPathPos);
+            self->player.yaw = Math_Vec3f_Yaw(&self->player.actor.world.pos, &nextPathPos);
+            if (schResultData->pathIndexAndDirection < 0) {
+                self->player.yaw += 0x8000;
+            }
+            self->player.actor.shape.rot.y = self->player.yaw;
+            return true;
+        }
+        if ((scheduleOutput != NULL) && (scheduleOutput->result == KAFEI_SCH_WALKING_TO_BRIDAL_DRESS)) {
+            self->player.yaw = Math_Vec3f_Yaw(&curPathPos, &nextPathPos);
+            if (schResultData->pathIndexAndDirection < 0) {
+                self->player.yaw += 0x8000;
+            }
+            self->player.actor.shape.rot.y = self->player.actor.world.rot.y = self->player.actor.home.rot.y =
+                self->player.yaw;
+            play->kafeiControlStickMagnitude = 0.0f;
+            play->kafeiControlStickAngle = self->player.actor.world.rot.y;
+            return true;
+        }
+    }
+    return false;
+}
+
+static Actor* EnTest3_FindNearbyActor(PlayState* play, EnTest3* self, s32 actorId, s32 category, f32 radiusXZ,
+                                      f32 distY) {
+    Actor* actor = play->actorCtx.actorLists[category].head;
+
+    while (actor != NULL) {
+        if (actorId == actor->id) {
+            f32 dy = self->player.actor.world.pos.y - actor->world.pos.y;
+
+            if ((fabsf(dy) < distY) && (Actor_WorldDistXZToActor(&self->player.actor, actor) < radiusXZ)) {
+                return actor;
+            }
+        }
+        actor = actor->next;
+    }
+    return NULL;
+}
+
+s32 EnTest3_ProcessSchedule_FindMailCarrier(EnTest3* self, PlayState* play, EnTest3ScheduleResultData* schResultData,
+                                            ScheduleOutput* scheduleOutput) {
+    Actor* postActor;
+
+    EnTest3_MoveTowardNextPoint(self, play, schResultData, NULL);
+    if (((postActor = EnTest3_FindNearbyActor(play, self, ACTOR_EN_PST, ACTORCAT_PROP, 100.0f, 20.0f)) != NULL) ||
+        ((postActor = EnTest3_FindNearbyActor(play, self, ACTOR_EN_PM, ACTORCAT_NPC, 100.0f, 20.0f)) != NULL)) {
+        self->player.actor.home.rot.y = Actor_WorldYawTowardActor(&self->player.actor, postActor);
+    }
+    play->tryPlayerCsAction(play, &self->player, PLAYER_CSACTION_97);
+    return true;
+}
+
+static void EnTest3_EndCsAction(EnTest3* self, PlayState* play) {
+    if (self->player.csAction != PLAYER_CSACTION_NONE) {
+        play->tryPlayerCsAction(play, &self->player, PLAYER_CSACTION_END);
+    }
+}
+
+static EnTest3ScheduledAction sScheduledActions[] = {
+    // KAFEI_SCH_ACTION_STOP_DRAWING
+    { EnTest3_ProcessSchedule_StopDrawing, EnTest3_HandleSchedule_StopDrawing },
+    // KAFEI_SCH_ACTION_COMPUTE_WAYPOINT
+    { EnTest3_ProcessSchedule_ComputeWaypoint, EnTest3_HandleSchedule_MoveToWaypoint },
+    // KAFEI_SCH_ACTION_CAN_TALK
+    { EnTest3_ProcessSchedule_CanTalk, EnTest3_HandleSchedule_CanTalk },
+    // KAFEI_SCH_ACTION_FIND_MAIL_CARRIER
+    { EnTest3_ProcessSchedule_FindMailCarrier, EnTest3_HandleSchedule_TurnToMailCarrier },
+    // KAFEI_SCH_ACTION_BELL_RUNG
+    { EnTest3_ProcessSchedule_BellRung, EnTest3_HandleSchedule_BellRung },
+    // KAFEI_SCH_ACTION_SAKON_HIDEOUT
+    { EnTest3_ProcessSchedule_SakonHideout, EnTest3_HandleSchedule_SakonHideout },
+    // KAFEI_SCH_ACTION_RUN_TO_TOWN_CS
+    { EnTest3_ProcessSchedule_RunToTownCs, EnTest3_HandleSchedule_RunToTownCs },
+    // KAFEI_SCH_ACTION_COUPLE_CS
+    { EnTest3_ProcessSchedule_CouplesMaskCs, EnTest3_HandleSchedule_CouplesMaskCs },
+};
+
+static EnTest3ScheduleResultData sKafeiScheduledResultData[] = {
+    { KAFEI_SCH_ACTION_STOP_DRAWING, 0, 0 },       // KAFEI_SCH_NONE
+    { KAFEI_SCH_ACTION_FIND_MAIL_CARRIER, -2, 0 }, // KAFEI_SCH_HANDLING_LETTER
+    { KAFEI_SCH_ACTION_CAN_TALK, -1, 0 },          // KAFEI_SCH_2
+    { KAFEI_SCH_ACTION_CAN_TALK, -1, 1 },          // KAFEI_SCH_MEETING_LINK_IN_CURIOSITY_SHOP
+    { KAFEI_SCH_ACTION_CAN_TALK, -1, 2 },          // KAFEI_SCH_WAITING_AT_CURIOSITY_SHOP
+    { KAFEI_SCH_ACTION_CAN_TALK, 1, 3 },           // KAFEI_SCH_WAITING_OUTSIDE_SAKONS_HIDEOUT
+    { KAFEI_SCH_ACTION_CAN_TALK, -2, 4 },          // KAFEI_SCH_COULDNT_KEEP_PROMISE
+    { KAFEI_SCH_ACTION_SAKON_HIDEOUT, 1, 0 },      // KAFEI_SCH_INSIDE_SAKONS_HIDEOUT
+    { KAFEI_SCH_ACTION_COUPLE_CS, -1, 0 },         // KAFEI_SCH_BECOMING_A_COUPLE
+    { KAFEI_SCH_ACTION_RUN_TO_TOWN_CS, 2, 0 },     // KAFEI_SCH_RUNNING_TO_TOWN
+    { KAFEI_SCH_ACTION_BELL_RUNG, 4, 0 },          // KAFEI_SCH_HEARD_BELL_RING
+    { KAFEI_SCH_ACTION_COMPUTE_WAYPOINT, 1, 0 },   // KAFEI_SCH_ENTERING_CLOCK_TOWN_EAST
+    { KAFEI_SCH_ACTION_COMPUTE_WAYPOINT, 1, 0 },   // KAFEI_SCH_RETURNING_TO_CURIOSITY_SHOP_DAY_2
+    { KAFEI_SCH_ACTION_COMPUTE_WAYPOINT, 2, 0 },   // KAFEI_SCH_GOING_TO_POSTBOX
+    { KAFEI_SCH_ACTION_COMPUTE_WAYPOINT, 1, 0 },   // KAFEI_SCH_RETURNING_TO_LAUNDRY_POOL
+    { KAFEI_SCH_ACTION_COMPUTE_WAYPOINT, 1, 0 },   // KAFEI_SCH_RETURNING_TO_CURIOSITY_SHOP_DAY_1
+    { KAFEI_SCH_ACTION_COMPUTE_WAYPOINT, 2, 0 },   // KAFEI_SCH_RUNNING_TO_POSTMAN
+    { KAFEI_SCH_ACTION_COMPUTE_WAYPOINT, 3, 0 },   // KAFEI_SCH_RUNNING_BACK_TO_DOOR_WITH_LETTER
+    { KAFEI_SCH_ACTION_COMPUTE_WAYPOINT, 1, 0 },   // KAFEI_SCH_ENTERING_STOCK_POT_INN
+    { KAFEI_SCH_ACTION_COMPUTE_WAYPOINT, 2, 0 },   // KAFEI_SCH_WALKING_TO_BRIDAL_DRESS
+    { KAFEI_SCH_ACTION_COMPUTE_WAYPOINT, 1, 0 },   // KAFEI_SCH_ENTERING_SAKONS_HIDEOUT
+};
+
+void EnTest3_Action_FollowSchedule(EnTest3* self, PlayState* play) {
+    EnTest3ScheduleResultData* schResultData;
+    ScheduleOutput scheduleOutput;
+
+    self->timeSpeed =
+        ((self->scheduleResult == KAFEI_SCH_ENTERING_SAKONS_HIDEOUT) ||
+         (self->scheduleResult == KAFEI_SCH_HEARD_BELL_RING) || (self->scheduleResult == KAFEI_SCH_RUNNING_TO_TOWN))
+            ? 3
+        : Play_InCsMode(play) ? 0
+                              : (s32)((R_TIME_SPEED + gCommonData.save.timeSpeedOffset) * 3.0f / 2.0f + 0.5f);
+
+    if (Schedule_RunScript(play, sEnTest3ScheduleScript, &scheduleOutput)) {
+        if (self->scheduleResult != scheduleOutput.result) {
+            schResultData = &sKafeiScheduledResultData[scheduleOutput.result];
+            EnTest3_EndCsAction(self, play);
+            if (schResultData->schActionIndex != KAFEI_SCH_ACTION_BELL_RUNG) {
+                CLEAR_WEEKEVENTREG(WEEKEVENTREG_HIT_LAUNDRY_POOL_BELL);
+            }
+            self->unk_12CF9 = 0;
+            if (!sScheduledActions[schResultData->schActionIndex].processSchFunc(self, play, schResultData,
+                                                                                 &scheduleOutput)) {
+                return;
+            }
+            if (scheduleOutput.result == 6) {
+                self->player.actor.home.rot.y = 0x7FFF;
+                self->player.stateFlags2 |= PLAYER_STATE2_40000;
+                play->tryPlayerCsAction(play, &self->player, PLAYER_CSACTION_NEG1);
+            }
+        }
+    } else {
+        scheduleOutput.result = 0;
+    }
+    self->scheduleResult = scheduleOutput.result;
+    schResultData = &sKafeiScheduledResultData[self->scheduleResult];
+    sScheduledActions[schResultData->schActionIndex].handleSchFunc(self, play);
 }
 }

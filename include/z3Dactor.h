@@ -362,6 +362,9 @@ typedef struct AnimationSpeedInfo {
 #define ACTOR_EN_ESTONE 0x124   // mm's 0x18E (EnEgol_Slam)
 #define ACTOR_EN_PEEHAT 0x13    // mm's 0x14 (func_80897390's larvae)
 #define ACTOR_EN_SKB 0xA0       // mm's 0xED
+#define ACTOR_EN_PST 0x182      // mm's 0x1F2 (EnTest3_ProcessSchedule_FindMailCarrier)
+#define ACTOR_EN_PM 0x166       // mm's 0x1D5
+#define ACTOR_BG_IKNV_OBJ 0x1EB // mm's 0x25C (EnTest3_SetupTalk_CutsceneCheck)
 
 // Actor.audioFlags; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64actor.h.
 #define ACTOR_AUDIO_FLAG_SFX_TIMER (1 << 4)

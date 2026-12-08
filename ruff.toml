@@ -1,6 +1,8 @@
 # Python lint and format settings (ruff). tools/check.py runs both; CI and the git hooks run it.
 line-length = 120
 target-version = "py38"
+# Agent worktrees (.claude/worktrees) are other checkouts of this repo, not its code.
+extend-exclude = [".claude"]
 
 [lint]
 # pycodestyle errors and warnings, pyflakes, import order, bugbear.

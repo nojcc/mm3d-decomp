@@ -526,6 +526,7 @@ void* FUN_00124cc8(void);                                                       
 void FUN_005e6aec(void* arg0, Color_RGBAf* color);                                                    // 0x5E6AEC
 s32 FUN_00224424(SkelAnime* skelAnime, struct AnimationHeader* animation);                            // 0x224424
 void FUN_0032d7dc(void);                                                                              // 0x32D7DC
+struct Path* SubS_GetAdditionalPath(struct PlayState* play, u8 pathIndex, s32 limit);                 // 0x54B2D8
 void Scene_SetExitFade(struct PlayState* play);                                                       // 0x22A5E8
 s32 Play_SetCameraAtEyeUp(struct PlayState* play, s16 camId, Vec3f* at, Vec3f* eye, Vec3f* up);       // 0x4A758C
 s32 Player_UpdateOverrideInput(struct PlayState* play, struct PlayerOverrideInputEntry* entry,
