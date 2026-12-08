@@ -3,7 +3,8 @@
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_Bg_Ikana_Shutter/z_bg_ikana_shutter.c.
  * Function bodies unchanged but for `this`, which is `self` in C++ as in zeldaret/oot3d, and the second argument
  * MM3D's CutsceneManager_IsNext and CutsceneManager_Queue take (include/functions.h); func_80BD58F0 and
- * func_80BD5BC4 are static here because MM3D inlines them. */
+ * func_80BD5BC4 are static here because MM3D inlines them, as is func_80BD5B44 into func_80BD5B04.
+ * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6). */
 #include "game/actors/Bg_Ikana_Shutter/z_bg_ikana_shutter.h"
 
 extern "C" {
@@ -39,11 +40,9 @@ static void func_80BD5BC4(BgIkanaShutter* self) {
     self->actionFunc = func_80BD5BD8;
 }
 
-#ifdef NON_MATCHING
-// 3 words off: the game copies home.pos.y to world.pos.y through a core register (docs/compiler.md).
 static void func_80BD5B44(BgIkanaShutter* self) {
     self->actionFunc = func_80BD5B60;
-    self->dyna.actor.world.pos.y = self->dyna.actor.home.pos.y;
+    CopyF32(&self->dyna.actor.world.pos.y, &self->dyna.actor.home.pos.y);
 }
 
 void func_80BD5B04(BgIkanaShutter* self, PlayState* play) {
@@ -51,7 +50,6 @@ void func_80BD5B04(BgIkanaShutter* self, PlayState* play) {
         func_80BD5B44(self);
     }
 }
-#endif
 
 void func_80BD5B60(BgIkanaShutter* self, PlayState* play) {
     if (CutsceneManager_IsNext(self->dyna.actor.csId, 0)) {

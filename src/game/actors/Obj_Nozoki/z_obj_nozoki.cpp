@@ -2,7 +2,8 @@
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_Obj_Nozoki/z_obj_nozoki.c.
  * `this` is `self` in C++ as in zeldaret/oot3d. MM3D reads mm's file-level D_80BA36B8 from PlayState, and its timer of
  * 105 is mm's 70 scaled for 30 frames a second, as func_80BA3044's 30 is mm's 20 and func_80BA2BA4's 120 mm's 80;
- * func_80BA3044 also plays a sound once as the wall slides home. ObjNozoki_SetupAction is static: MM3D inlines it. */
+ * func_80BA3044 also plays a sound once as the wall slides home. ObjNozoki_SetupAction is static: MM3D inlines it.
+ * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6). */
 #include "game/actors/Obj_Nozoki/z_obj_nozoki.h"
 
 extern "C" {
@@ -112,9 +113,6 @@ void func_80BA3344(ObjNozoki* self, PlayState* play) {
     }
 }
 
-#ifdef NON_MATCHING
-// 3 words off: MM3D copies wallPosY to world.pos.y through a core register (ldr/str, just before the call), where
-// this goes through s0.
 void func_80BA2AB4(ObjNozoki* self, PlayState* play) {
     self->dyna.actor.velocity.y = 30.0f;
 
@@ -126,10 +124,9 @@ void func_80BA2AB4(ObjNozoki* self, PlayState* play) {
     if (!(play->actorCtx.flags & ACTORCTX_FLAG_5)) {
         if (!(OBJNOZOKI_GET_200(&self->dyna.actor)) &&
             Flags_GetSwitch(play, OBJNOZOKI_GET_SWITCH_FLAG1(&self->dyna.actor))) {
-            self->dyna.actor.world.pos.y = self->wallPosY;
+            CopyF32(&self->dyna.actor.world.pos.y, &self->wallPosY);
             func_80BA2790(self);
         }
     }
 }
-#endif
 }

@@ -521,6 +521,7 @@ typedef struct ActorContextSceneFlags {
 
 // ActorContext.flags; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64actor.h, as far as it is used.
 #define ACTORCTX_FLAG_0 (1 << 0)
+#define ACTORCTX_FLAG_TELESCOPE_ON (1 << 1)
 #define ACTORCTX_FLAG_5 (1 << 5)
 #define ACTORCTX_FLAG_6 (1 << 6)
 

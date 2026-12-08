@@ -19,6 +19,8 @@
 #define NA_SE_EV_EARTHQUAKE 0x10002EE // SFX_FLAG folded in
 #define NA_SE_EV_STONEDOOR_STOP 0x10002E9
 #define NA_SE_EV_STONEDOOR_CLOSE_S 0x1000419 // SFX_FLAG folded in
+// func_80938444's growing sound (ObjBean); the N64 game's passes NA_SE_PL_PLANT_GROW_UP - SFX_FLAG.
+#define NA_SE_PL_PLANT_GROW_UP 0x10000C7
 // EffectSsEnFire_SpawnVec3f's ignition sound; the N64 game's 0x2822.
 #define NA_SE_EV_FLAME_IGNITION 0x1000278
 #define NA_SE_EV_BOMBERS_WALK 0x1000382

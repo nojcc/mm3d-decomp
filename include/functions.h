@@ -428,6 +428,8 @@ void SubS_ChangeAnimationBySpeedInfo(SkelAnime* skelAnime, AnimationSpeedInfo* a
 s32 FUN_001df924(struct MessageWindow* window);               // 0x1DF924
 f32 OLib_Vec3fDist(Vec3f* a, Vec3f* b);                       // 0x1BF4A8
 struct Vec3f* FUN_0022323c(struct Player* player, s32 index); // 0x22323C: &player->bodyPartsPos[index]
+void FUN_004c3660(void* blure);                               // 0x4C3660 (MM3D only: on a blure effect)
+void FUN_00226120(MtxF* mtx, s32 mode, f32 rad);              // 0x226120 (Matrix_RotateY on a matrix of the caller's)
 void Scene_SetExitFade(struct PlayState* play);               // 0x22A5E8
 s32 Play_SetCameraAtEyeUp(struct PlayState* play, s16 camId, Vec3f* at, Vec3f* eye, Vec3f* up); // 0x4A758C
 s32 Player_UpdateOverrideInput(struct PlayState* play, struct PlayerOverrideInputEntry* entry,
@@ -544,6 +546,13 @@ float sinf(float x); // 0x22A19C, which armcc links as __hardfp_sinf
 #define fabsf __fabsf
 static inline void bzero(void* s, size_t n) {
     memset(s, 0, n);
+}
+void* memcpy(void* dst, const void* src, size_t n);
+// A float copied as its four bytes: armcc moves it through a core register (ldr/str). Used only where the
+// game's bytes copy a float that way; plain assignment everywhere else (CONTRIBUTING section 6, the float-copy
+// exception).
+static inline void CopyF32(f32* dst, const f32* src) {
+    memcpy(dst, src, sizeof(f32));
 }
 void Math_Vec3f_Copy(Vec3f* dest, Vec3f* src);
 f32 Math_Vec3f_StepToXZ(Vec3f* start, Vec3f* target, f32 speed); // 0x1EBE4C

@@ -28,6 +28,9 @@ typedef struct EnYb {
 
 void EnYb_SetupLeaving(EnYb* self, PlayState* play); // 0x523114
 void EnYb_Talk(EnYb* self, PlayState* play);         // 0x584A50
+void EnYb_ReceiveMask(EnYb* self, PlayState* play);  // 0x57BCA4
+void EnYb_Idle(EnYb* self, PlayState* play);         // 0x587940
+void EnYb_Disappear(EnYb* self, PlayState* play);    // 0x283A70
 
 #define BOMBERS_NOTEBOOK_EVENT_MET_KAMARO 15
 #define BOMBERS_NOTEBOOK_EVENT_RECEIVED_KAMAROS_MASK 62 // MM3D's number

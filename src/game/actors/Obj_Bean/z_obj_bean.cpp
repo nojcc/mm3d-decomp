@@ -3,7 +3,9 @@
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_Obj_Bean/z_obj_bean.c.
  * Function bodies unchanged but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's in func_80938780:
  * `csId >= 0` for mm's `csId > CS_ID_NONE`, unk_1B4 54 and (in func_80938AA4) unk_1B2 45 (mm's 36 and 30, scaled
- * for 30 frames a second), and CutsceneManager_IsNext and CutsceneManager_Queue take MM3D's second argument. */
+ * for 30 frames a second), and CutsceneManager_IsNext and CutsceneManager_Queue take MM3D's second argument.
+ * func_809384E8 is static: MM3D inlines it into func_80938444.
+ * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6). */
 #include "game/actors/Obj_Bean/z_obj_bean.h"
 
 extern "C" {
@@ -85,5 +87,29 @@ void func_80938780(ObjBean* self, PlayState* play) {
     } else {
         CutsceneManager_Queue(self->dyna.actor.csId, 1);
     }
+}
+
+void func_80938504(ObjBean* self, PlayState* play);
+
+static void func_809384E8(ObjBean* self) {
+    self->unk_1AC = 0x33E9;
+    self->actionFunc = func_80938504;
+}
+
+void func_80938444(ObjBean* self, PlayState* play) {
+    s32 pad;
+    s32 sp20 = Math_StepToF(&self->dyna.actor.scale.y, 0.16672663f, 0.01f) & 1;
+
+    sp20 &= Math_StepToF(&self->dyna.actor.scale.x, 0.03569199f, 0.00113f);
+
+    CopyF32(&self->dyna.actor.scale.z, &self->dyna.actor.scale.x);
+    if (sp20) {
+        if (self->unk_1B2 <= 0) {
+            func_809384E8(self);
+        }
+    } else {
+        self->unk_1B2 = 1;
+    }
+    Actor_PlaySfx_Flagged(&self->dyna.actor, NA_SE_PL_PLANT_GROW_UP);
 }
 }

@@ -67,7 +67,9 @@ typedef struct SaveData {
     /* 0x11BC */ char unk_11BC[0x2C];
     /* 0x11E8 */ uint32_t scenesVisible[SCENES_VISIBLE_WORDS]; // a scene's map in play and on the Map screen: bit
                                                                // sceneNum % 32 of word sceneNum / 32 (Tingle's maps)
-    /* 0x1204 */ char unk_1204[0x10];
+    /* 0x1204 */ char unk_1204[0x4];
+    /* 0x1208 */ int32_t skullTokenCount; // mm's saveInfo.skullTokenCount: Swamp's tokens high half, Oceanside's low
+    /* 0x120C */ char unk_120C[0x8];
     /* 0x1214 */ uint32_t unk_EA8[2]; // mm's saveInfo.unk_EA8: [0] has a byte for each boss remains, by temple
     /* 0x121C */ char unk_121C[0x2C];
     /* 0x1248 */ uint8_t weekEventReg[100]; // flag n is byte n / 8, bit n % 8
@@ -280,6 +282,10 @@ typedef enum WeekEventRegHorseRaceState {
 #define WEEKEVENTREG_PROMISED_TO_HELP_WITH_ALIENS PACK_WEEKEVENTREG_FLAG(21, 0x20)
 #define WEEKEVENTREG_59_01 PACK_WEEKEVENTREG_FLAG(59, 0x01)
 #define WEEKEVENTREG_CLOCK_TOWER_OPENED PACK_WEEKEVENTREG_FLAG(8, 0x40)
+#define WEEKEVENTREG_82_04 PACK_WEEKEVENTREG_FLAG(82, 0x04)
+#define WEEKEVENTREG_OCEANSIDE_SPIDER_HOUSE_COLLECTED_REWARD PACK_WEEKEVENTREG_FLAG(13, 0x80)
+#define WEEKEVENTREG_TALKED_SWAMP_SPIDER_HOUSE_MAN PACK_WEEKEVENTREG_FLAG(34, 0x08)
+#define WEEKEVENTREG_RECEIVED_MASK_OF_TRUTH PACK_WEEKEVENTREG_FLAG(34, 0x40)
 #define GET_PLAYER_FORM (gCommonData.save.playerForm)
 #define CUR_FORM ((gCommonData.save.playerForm == PLAYER_FORM_HUMAN) ? 0 : gCommonData.save.playerForm)
 // From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64save.h.

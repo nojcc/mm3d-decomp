@@ -6,6 +6,8 @@
 
 #define OBJECT_MSMO 0x16 // the Moon's Mask
 #define OBJECT_GI_HEARTS 0x96
+#define OBJECT_AHG 0xD9
+#define OBJECT_STH 0xE3
 #define OBJECT_BIGICICLE 0x1AD
 
 #endif

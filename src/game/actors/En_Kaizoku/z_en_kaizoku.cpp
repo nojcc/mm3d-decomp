@@ -8,6 +8,9 @@
  * frames a second), and it sets circlingRate before action.
  * EnKaizoku_SetupPlayerLoss sets combatTimer to 45 (mm's 30, scaled for 30 frames a second) and clears actor.speed
  * right after it (mm clears it last); CutsceneManager_IsNext and CutsceneManager_Queue take MM3D's second argument.
+ * EnKaizoku_Slash takes `PlayState* play` directly (no play2 alias), asks FUN_004cfac0 about frames 2 and 9 (mm's
+ * Animation_OnFrame at 1 and 6), calls the MM3D-only FUN_004c3660 on the sword's blure effect before the attack
+ * sound, and sets lookTimer to 30 (mm's 20, scaled for 30 frames a second).
  */
 #include "game/actors/En_Kaizoku/z_en_kaizoku.h"
 
@@ -340,5 +343,63 @@ void EnKaizoku_SetupPlayerLoss(EnKaizoku* self, PlayState* play) {
     self->animationsDisabled = false;
     self->action = KAIZOKU_ACTION_HIDDEN;
     self->actionFunc = EnKaizoku_PlayerLoss;
+}
+
+void EnKaizoku_Slash(EnKaizoku* self, PlayState* play) {
+    f32 curFrame;
+    s16 rotYDelta;
+    s16 rotYDelta2;
+    Player* player = GET_PLAYER(play);
+
+    curFrame = FUN_004ab850(&self->skelAnime);
+    rotYDelta = ABS_ALT(player->actor.shape.rot.y - self->actor.shape.rot.y);
+    rotYDelta2 = ABS_ALT(self->actor.yawTowardsPlayer - self->actor.shape.rot.y);
+    self->actor.speed = 0.0f;
+
+    if (FUN_004cfac0(&self->skelAnime, 2.0f, 2.0f / 3)) {
+        FUN_004c3660(Effect_GetByIndex(self->blureIndex));
+        Actor_PlaySfx(&self->actor, 0x1000600);
+        self->swordState = 1;
+    } else if (FUN_004cfac0(&self->skelAnime, 9.0f, 2.0f / 3)) {
+        self->swordState = -1;
+    }
+
+    if (self->swordCollider.base.atFlags & AT_BOUNCED) {
+        self->swordState = -1;
+        self->swordCollider.base.atFlags &= ~(AT_BOUNCED | AT_HIT);
+        EnKaizoku_SetupRollBack(self);
+        return;
+    }
+
+    self->animationsDisabled = false;
+    if (curFrame >= self->animEndFrame) {
+        if (!Actor_IsFacingPlayer(&self->actor, 0x1554)) {
+            EnKaizoku_SetupReady(self);
+
+            if (rotYDelta2 > 0x4000) {
+                self->lookTimer = 30;
+            }
+        } else {
+            if ((Rand_ZeroOne() > 0.7f) || (self->actor.xzDistToPlayer >= 120.0f)) {
+                EnKaizoku_SetupReady(self);
+                return;
+            }
+
+            self->actor.world.rot.y = self->actor.yawTowardsPlayer;
+
+            if (BREG(12) * 0.1f + 0.01f * 40.0f < Rand_ZeroOne()) {
+                EnKaizoku_SetupBlock(self);
+            } else if (rotYDelta <= 0x2710) {
+                if (rotYDelta2 > 0x4000) {
+                    self->actor.world.rot.y = self->actor.yawTowardsPlayer;
+                    EnKaizoku_SetupCircle(self);
+                } else {
+                    EnKaizoku_ReactToPlayer(self, play, true);
+                }
+            } else {
+                EnKaizoku_SetupCircle(self);
+            }
+        }
+    }
 }
 }

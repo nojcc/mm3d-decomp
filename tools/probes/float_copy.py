@@ -5,6 +5,8 @@
     tools/docker-build.sh python3 tools/probes/float_copy.py --combos   also every pair and triple of the
                                                                         single options that changed the probe
     tools/docker-build.sh python3 tools/probes/float_copy.py --sites    only count the game's float copies
+    tools/docker-build.sh python3 tools/probes/float_copy.py --split    per source file, the game's core-register
+                                                                        and VFP float copies
     tools/docker-build.sh python3 tools/probes/float_copy.py --builds   the probe under every armcc build in
                                                                         tools_cache/armcc, with the build's flags
 
@@ -281,6 +283,73 @@ def sites():
     return 0
 
 
+def split():
+    """Per source file, the game's two ways of copying a float: functions with a core-register float copy
+    (core-copy, as tools/float_copies.py finds it) and functions with a pure VFP copy (vldr/vstr, nothing reading
+    the register first). A function's file is its unit's when placed, else its found counterpart's or a location
+    string's (as --sites). Nothing is compiled and nothing from code.bin is printed."""
+    import csv
+
+    sys.path.insert(0, str(ROOT / "tools"))
+    import float_copies
+
+    img = open(ROOT / "orig" / "us" / "code.bin", "rb").read()
+    rows = csv.DictReader(open(ROOT / "config" / "us" / "functions.csv"))
+    fs = [(int(r["address"], 16), int(r["code"])) for r in rows if r["thumb"] == "0" and r["kind"] == "func"]
+    ld = open(ROOT / "build" / "us" / "code.ld").read()
+    units = {int(a, 16): o for a, o in re.findall(r"\.c_([0-9a-f]{8}) 0x[0-9a-f]+ : \{ (\S+)\(i\.", ld)}
+
+    def stem(path):
+        s = os.path.splitext(os.path.basename(path))[0]
+        return s[2:] if s.startswith("z_") else s
+
+    files = {a: {stem(o)} for a, o in units.items()}
+    for r in csv.DictReader(open(ROOT / "config" / "us" / "candidates.csv")):
+        a = int(r["address"], 16)
+        if r["found"] == "1" and r["file"] and a not in units:
+            files.setdefault(a, set()).add(stem(r["file"]))
+    for r in csv.DictReader(open(ROOT / "config" / "us" / "source_attribution.csv")):
+        a = int(r["function"], 16)
+        if a not in units:
+            files.setdefault(a, set()).add(stem(r["file"]))
+    core, vfp = set(), set()
+    for a, c in fs:
+        n_core, n_vfp = float_copies.scan(img, a, c)
+        n_actor = float_copies.actor_field_copies(struct.unpack_from("<%dI" % (c // 4), img, a - 0x100000))
+        if n_core or n_actor:
+            core.add(a)
+        if n_vfp:
+            vfp.add(a)
+    one = {a: next(iter(f)) for a, f in files.items() if len(f) == 1}
+    per = {}
+    for a, f in one.items():
+        k = per.setdefault(f, [0, 0, 0])
+        k[0] += a in core and a not in vfp
+        k[1] += a in vfp and a not in core
+        k[2] += a in core and a in vfp
+    kinds = {f: (k[0] > 0 or k[2] > 0, k[1] > 0 or k[2] > 0) for f, k in per.items()}
+    print(
+        "split: functions with a core-register float copy %d, with a pure VFP copy %d, with both %d"
+        % (len(core), len(vfp), len(core & vfp))
+    )
+    print(
+        "  attributed to one source file: %d core-copy, %d pure-VFP, %d both"
+        % tuple(
+            sum(1 for a in one if t(a))
+            for t in (
+                lambda a: a in core and a not in vfp,
+                lambda a: a in vfp and a not in core,
+                lambda a: a in core and a in vfp,
+            )
+        )
+    )
+    print("  source files with any float-copy function: %d" % sum(1 for f in kinds if any(kinds[f])))
+    print("    only core-register copies:  %d" % sum(1 for f in kinds if kinds[f] == (True, False)))
+    print("    only pure VFP copies:       %d" % sum(1 for f in kinds if kinds[f] == (False, True)))
+    print("    both kinds:                 %d" % sum(1 for f in kinds if kinds[f] == (True, True)))
+    return 0
+
+
 def builds():
     found = sorted((ROOT / "tools_cache" / "armcc").glob("*/*/bin/armcc.exe"))
     with tempfile.TemporaryDirectory() as tmp:
@@ -304,7 +373,10 @@ def main():
     ap.add_argument("--combos", action="store_true", help="also pairs and triples of the options that changed it")
     ap.add_argument("--builds", action="store_true", help="the probe under every armcc build in tools_cache/armcc")
     ap.add_argument("--sites", action="store_true", help="only count the game's float copies (needs the build)")
+    ap.add_argument("--split", action="store_true", help="per source file, core-register vs VFP float copies")
     args = ap.parse_args()
+    if args.split:
+        return split()
     if args.sites:
         return sites()
     if args.builds:
