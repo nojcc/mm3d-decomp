@@ -135,8 +135,8 @@ typedef struct Actor {
     /* 0x039 */ u8 audioFlags; // ACTOR_AUDIO_FLAG_*
     /* 0x03A */ char unk_03A[0x2];
     /* 0x03C */ PosRot focus;
-    /* 0x050 */ u32 sfxId; // Actor_PlaySfx_FlaggedTimer's channel data; mm's is a u16
-    /* 0x054 */ char unk_054[0x4];
+    /* 0x050 */ u32 sfxId;             // Actor_PlaySfx_FlaggedTimer's channel data; mm's is a u16
+    /* 0x054 */ f32 lockOnArrowOffset; // EnInvadepohDemo_Alien_Init's init chain
     /* 0x058 */ Vec3f scale;
     /* 0x064 */ Vec3f velocity;
     /* 0x070 */ float speed;
@@ -317,6 +317,7 @@ typedef struct AnimationSpeedInfo {
 #define ACTOR_FLAG_HOOKSHOT_PULLS_ACTOR (1 << 9)
 #define ACTOR_FLAG_HOOKSHOT_PULLS_PLAYER (1 << 10)
 #define ACTOR_FLAG_HOOKSHOT_ATTACHED (1 << 13)
+#define ACTOR_FLAG_IGNORE_QUAKE (1 << 12)
 #define ACTOR_FLAG_TALK (1 << 8) // talking
 #define ACTOR_FLAG_TALK_OFFER_AUTO_ACCEPTED (1 << 16)
 #define ACTOR_FLAG_CAN_PRESS_HEAVY_SWITCHES (1 << 17)
@@ -325,6 +326,7 @@ typedef struct AnimationSpeedInfo {
 #define ACTOR_FLAG_SFX_FOR_PLAYER_BODY_HIT (1 << 24)
 #define ACTOR_FLAG_UPDATE_DURING_OCARINA (1 << 25)
 #define ACTOR_FLAG_CAN_PRESS_SWITCHES (1 << 26)
+#define ACTOR_FLAG_MINIMAP_ICON_ENABLED (1 << 31)
 // MM3D's actor ids, as far as the C compares them (func_800BC444); mm's names, MM3D's numbers.
 #define ACTOR_EN_MARUTA 0x188 // mm's 0x1F8 (EnKendoJs_SpawnLog)
 #define ACTOR_EN_BOM 0x9

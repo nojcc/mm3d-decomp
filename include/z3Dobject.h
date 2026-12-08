@@ -14,5 +14,6 @@
 #define OBJECT_BOMBIWA 0x12A
 #define OBJECT_BIGICICLE 0x1AD
 #define OBJECT_SECOM_OBJ 0x23C
+#define OBJECT_UCH 0x23E
 
 #endif

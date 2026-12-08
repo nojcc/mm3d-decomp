@@ -31,15 +31,17 @@ typedef struct EnInvadepohDemo {
     /* 0x208 */ s32 cueId;
     /* 0x20C */ s32 pathIndex;
     /* 0x210 */ s32 pointIndex;
-    /* 0x214 */ char unk_214[0x10];
+    /* 0x214 */ s32 objectSlot;
+    /* 0x218 */ char unk_218[0xC];
     /* 0x224 */ SkelAnime skelAnime;
     /* 0x2AC */ char unk_2AC[0xC1C];
     /* 0xEC8 */ s16 ufoRotZ;
 } EnInvadepohDemo;
 
-void EnInvadepohDemo_Cow_UpdateCommon(EnInvadepohDemo* self, PlayState* play); // 0x248398
-void EnInvadepohDemo_Cow_FollowPath(EnInvadepohDemo* self, PlayState* play);   // 0x531054
-void EnInvadepohDemo_Ufo_FollowPath(EnInvadepohDemo* self, PlayState* play);   // 0x2B1564
+void EnInvadepohDemo_Cow_UpdateCommon(EnInvadepohDemo* self, PlayState* play);    // 0x248398
+void EnInvadepohDemo_Cow_FollowPath(EnInvadepohDemo* self, PlayState* play);      // 0x531054
+void EnInvadepohDemo_Ufo_FollowPath(EnInvadepohDemo* self, PlayState* play);      // 0x2B1564
+void EnInvadepohDemo_Alien_WaitForObject(EnInvadepohDemo* self, PlayState* play); // 0x2F2AA8
 // mm's EnInvadepohDemo_Alien_FollowPath and EnInvadepohDemo_Romani_FollowPath, which have the same code.
 void FUN_0033060c(EnInvadepohDemo* self, PlayState* play); // 0x33060C
 void FUN_00529e58(EnInvadepohDemo* self, PlayState* play); // 0x529E58

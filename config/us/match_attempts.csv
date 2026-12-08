@@ -1810,7 +1810,7 @@ run,address,name,outcome,words_off,reason
 9,00246a54,EnOssan_Blink,match,0,the list's counterpart is right (EnOssan's eye fields are 0x4D8/0x4DA/0x4DC); test written `>= 3` (mm: `> 2`)
 9,0029a8c0,EnSob1_Blink,match,0,"listed (and named in symbols) as EnOssan_Blink, but it reads EnSob1's eye fields (0xBEC/0xBEE/0xBF0, items at 0xBF4) and its pool names 0x2B9DDC (FUN_002b9ddc, now EnSob1_WaitForBlink); test written `>= 3`"
 9,00269b14,EnOssan_WaitForBlink,match,0,not on the list: EnOssan_Blink's blinkFunc target (EnOssan_InitShop stores it too)
-9,0040c4c4,EnOssan_Idle,match,0,"the function starts at 0x0040C4C0 (300 bytes): config/us/functions.csv split its push into a 4-byte piece; matched at 0x40C4C0. MM3D offers talk within 200.0f, x in [-50, 50], z in [-91, -50]"
+9,0040c4c0,EnOssan_Idle,match,0,"the function starts at 0x0040C4C0 (300 bytes): config/us/functions.csv split its push into a 4-byte piece; matched at 0x40C4C0. MM3D offers talk within 200.0f, x in [-50, 50], z in [-91, -50]"
 9,00398828,FUN_00398828,match,0,"listed as EnOssan_CannotBuy; it reads EnFsn's actionFunc 0x2DC, cursorIndex 0xA89 and items 0xAA0"
 9,003dc190,FUN_003dc190,match,0,"listed as EnOssan_CannotBuy; it reads EnSob1's actionFunc 0x284, cursorIndex 0xC2E and items 0xBF4"
 9,0032eb28,EnOssan_BuyItemWithFanfare,match,0,
@@ -2056,3 +2056,28 @@ run,address,name,outcome,words_off,reason
 9,0027a590,EnPp_Damaged,match,0,dust every 5 frames (mm's 3)
 9,002f746c,EnPp_ChangeAnim,match,0,sEnPpAnimations/sEnPpAnimationModes at 0x006815AC/0x006815D4; FUN_00240c08 and FUN_0046bf8c
 9,002c2a80,EnPp_SpawnDust,match,0,accel.x = accel.z = 0.0f (mm's two statements); dust colours are the unit's .data at 0x00681504
+9,0027e400,func_80B5CB0C,match,0,func_80B5CE6C inlined (static); new unit En_Ot
+9,003ecf64,EnOt_ActorPathing_UpdateActorInfo,near_miss,31,"Grezzo computes both step values before the three Math_SmoothStepToS calls (mm reuses sp2C; written with mm's sp30); remaining diff is stack layout: game frame 32 with the two Vec3f at sp+4/sp+16, armcc 48 with them at sp+24/sp+8, plus the register allocation that follows"
+9,00528a74,EnInsect_WalkOnWater,skipped,,not attempted: out of time (run started 15:51 with a 16:25 stop)
+9,0042e980,func_80B5DB6C,skipped,,not attempted: out of time
+9,0037eb2c,func_80B5BFB8,skipped,,not attempted: out of time
+9,0041c274,CutsceneHandler_StartManual,match,0,mm's Cutscene_StepTimer inlined (static); ShrinkWindow_Letterbox_SetSizeTarget(32) is FUN_001ddf9c(0) in MM3D; timer is CutsceneContext 0x26C
+9,004cfb08,CutsceneHandler_StartScript,match,0,mm's CutsceneHandler_RunScript and Cutscene_StepTimer inlined (static); cutsceneIndex is SaveData 0x14; same letterbox edit
+9,0014d474,Cutscene_HandleEntranceTriggers,skipped,,"time limit; counterpart confirmed but Grezzo added a branch (scene 8 with entrance 9 starts csId 3 when a play byte at 0x1FF is clear) and the save/scene fields it reads (0x61C/0x620/0x624/0x735 of gCommonData, scriptList spawnFlags at +7) are unmapped"
+9,00174040,Cutscene_SetupScripted,skipped,,time limit; not attempted
+9,0045afe0,EnLookNuts_Init,skipped,,time limit; not attempted (candidate ratio 0.45)
+9,0054a054,EnInvadepohDemo_SelectCueAction,skipped,,structural: Grezzo added a UFO-type block ahead of the cue read (unnamed 0x1B2468 vs CutsceneManager_GetCurrentCsId
+9,00518314,EnInvadepohDemo_Cow_Init,near_miss,9,self and play swap r4/r5 (game: self r4 play r5); otherwise as Alien_Init with Grezzo's objectSlot < 0
+9,003770b0,EnInvadepohDemo_Cow_Init,skipped,,wrong counterpart: another actor (s8 objectSlot at 0xF04 stored after sxtb; field 0x140 set; spawns actor 0x190 params 0x30; no actionFunc store)
+9,00530318,EnInvadepohDemo_Alien_Init,match,0,Grezzo's objectSlot < 0 for mm's <= OBJECT_SLOT_NONE
+9,0046baec,EnInvadepohDemo_Alien_Init,skipped,,wrong counterpart: another actor (s8 objectSlot at 0xF04 stored after sxtb; field 0x140 set; no actionFunc store); same actor as 0x003770b0
+9,003f7d24,EnDaiku_Update,near_miss,13,"instruction scheduling only: game loads actionFunc before mov r0 r4, and places mov r0 r4 after the shape.rot.y load/cullingVolumeDistance store (3 swapped pairs; rest are relocations). Grezzo edits: gravity -3.0f when moving, BgCheck only when moving or type 3 then gravity/velocity.y zeroed on ground, cullingVolumeDistance 1200.0f, cullingVolumeScale 50.0f after SetOC; needs ColliderCylinder collider at 0xAF0"
+9,0056810c,func_80943BDC,skipped,,the original has NOPs between compares and branches that the compiler does not emit
+9,0030dbf4,EnBombers2_Walking,skipped,,the original has NOPs between compares and branches that the compiler does not emit
+9,0056f0a0,EnBombers2_AwaitTalk,skipped,,the original has NOPs between compares and branches that the compiler does not emit
+9,0030bf40,EnBombers2_SetupAwaitTalk,skipped,,the original has NOPs (nop; nop; b) after the else-branch call that the compiler does not emit
+9,00585434,func_80BAF7CC,near_miss,18,constant 0x121F (the choice text id and the 0x121E/0x1226 reply) hoisted into r6 by armcc and compared directly; the game compares textId + 225 with 0x1300 and loads 0x121F from the pool at its use; otherwise identical
+9,00589684,EnZod_PlayDrumsSequence,near_miss,16,this copied into a second register (r6) for the inlined EnZod_HandleRoomConversation/EnZod_PlayerIsFacingTijo; game passes &actor.world.pos (no projectedPos copy) to Audio_PlaySequenceAtPos 0x18D7E8 and uses if/else text-id picks; only the register copy differs
+9,002837a8,EnZod_SetupRehearse,near_miss,2,"actionFunc literal loaded into r1 in the game, r0 by armcc (ldr/str after EnZod_ChangeAnim); CutsceneManager_Queue(csId, 1) and FUN_0015d050(0x1000064) for SEQCMD_PLAY_SEQUENCE"
+9,00259400,func_80BAFE34,match,0,"Grezzo: fogNear steps 133/20 (x2/3), clamp > 1000 to 1000 (mm 999), reset to 0 (mm -1)"
+9,00282fbc,func_80BAFB84,match,0,inlined func_80BAFA44 picks 0x1252/0x1251 in an if/else (mm sets 0x1251 then overrides)
