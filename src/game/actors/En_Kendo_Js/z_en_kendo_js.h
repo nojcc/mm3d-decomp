@@ -10,6 +10,7 @@ extern "C" {
 #endif
 
 #define WEEKEVENTREG_RECEIVED_SWORDSMANS_SCHOOL_HEART_PIECE PACK_WEEKEVENTREG_FLAG(63, 0x20)
+#define ACTOR_EN_KENDO_JS 0x17F // MM3D's id for the N64 game's ACTOR_EN_KENDO_JS (0x1EF)
 
 struct EnKendoJs;
 
@@ -25,6 +26,8 @@ typedef struct EnKendoJs {
     /* 0x76C */ s16 curTextId;
     /* 0x76E */ char unk_76E[0x2];
     /* 0x770 */ s16 numLogs;
+    /* 0x772 */ char unk_772[0x4];
+    /* 0x776 */ u8 isPlayerLockedOn;
 } EnKendoJs;
 
 void EnKendoJs_SetupMessageStateHandler(EnKendoJs* self, PlayState* play); // 0x4B9468

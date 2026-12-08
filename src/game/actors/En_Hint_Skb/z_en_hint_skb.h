@@ -9,11 +9,59 @@
 extern "C" {
 #endif
 
+struct EnHintSkb;
+
+typedef void (*EnHintSkbActionFunc)(struct EnHintSkb*, PlayState*);
+
+// mm's StalchildHintAnimation, sAnimationInfo's indices. MM3D's table has an entry 17 where mm has none
+// (func_80C2077C changes to it where mm changes to STALCHILD_HINT_ANIM_STAND_UP_MORPH_8) and an entry 15
+// (func_80C2016C's attack from func_80C200B8).
+#define STALCHILD_HINT_ANIM_WALK 0
+#define STALCHILD_HINT_ANIM_ATTACK 2
+#define STALCHILD_HINT_ANIM_STAGGER_MORPH_4 3
+#define STALCHILD_HINT_ANIM_COLLAPSE 4
+#define STALCHILD_HINT_ANIM_STAND_UP_MORPH_8 8
+#define STALCHILD_HINT_ANIM_SALUTE 11
+
+// The skeleton's index of gStalchildSitLaughAnim, which skelAnime.animation holds where mm holds the animation.
+#define STALCHILD_ANIM_SIT_LAUGH ((struct AnimationHeader*)15)
+
 typedef struct EnHintSkb {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0xDE4];
+    /* 0x1F8 */ ColliderJntSph collider;
+    /* 0x218 */ char unk_218[0xA0];
+    /* 0x2B8 */ SkelAnime skelAnime;
+    /* 0x340 */ char unk_340[0x4];
+    /* 0x344 */ EnHintSkbActionFunc actionFunc;
+    /* 0x348 */ char unk_348[0xA8];
+    /* 0x3F0 */ f32 drawDmgEffAlpha;
+    /* 0x3F4 */ f32 drawDmgEffScale;
+    /* 0x3F8 */ char unk_3F8[0xBD8];
+    /* 0xFD0 */ s16 unk_3DC; // mm's names, after their offsets there
+    /* 0xFD2 */ char unk_FD2[0x2];
+    /* 0xFD4 */ s16 unk_3E0;
+    /* 0xFD6 */ s16 drawDmgEffTimer;
+    /* 0xFD8 */ char unk_FD8[0x2];
+    /* 0xFDA */ u16 unk_3E6;
     /* 0xFDC */ u8 unk_FDC; // mm's unk_3E8
+    /* 0xFDD */ char unk_FDD[0x7];
+    /* 0xFE4 */ s32 unk_FE4; // MM3D's own: func_80C2016C clears it as it starts the attack
 } EnHintSkb;
+
+// mm's sAnimationInfo in z_en_hint_skb.c.
+extern AnimationInfo sEnHintSkbAnimationInfo[]; // 0x00678DB4
+
+void func_80C1FE20(EnHintSkb* self, PlayState* play); // 0x35CF38
+void func_80C1FE80(EnHintSkb* self, PlayState* play); // 0x35CF3C
+void func_80C1FF88(EnHintSkb* self, PlayState* play); // 0x3CF53C
+void func_80C200B8(EnHintSkb* self, PlayState* play); // 0x49DDD0
+void func_80C2016C(EnHintSkb* self, PlayState* play); // 0x4280C0
+void func_80C204F0(EnHintSkb* self, PlayState* play); // 0x35CEFC
+void func_80C20334(EnHintSkb* self, PlayState* play); // 0x3CF698
+void func_80C20590(EnHintSkb* self, PlayState* play); // 0x3CF900
+void func_80C2077C(EnHintSkb* self, PlayState* play); // 0x47E9EC
+void func_80C208D0(EnHintSkb* self, PlayState* play); // 0x3FC070
+void func_80C21468(EnHintSkb* self, PlayState* play); // 0x4E9E94
 
 #ifdef __cplusplus
 }

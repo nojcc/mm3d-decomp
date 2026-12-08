@@ -61,6 +61,7 @@ void ObjOshihiki_Init(Actor* thisx, PlayState* play);                           
 void ObjOshihiki_Update(Actor* thisx, PlayState* play);                                  // 0x4A9D48
 void ObjOshihiki_OnScene(ObjOshihiki* self, PlayState* play);                            // 0x3152EC
 void ObjOshihiki_SetupOnActor(ObjOshihiki* self, PlayState* play);                       // 0x4186BC
+void ObjOshihiki_OnActor(ObjOshihiki* self, PlayState* play);                            // 0x314FF0
 void ObjOshihiki_SetupOnScene(ObjOshihiki* self, PlayState* play);                       // 0x4186FC
 void ObjOshihiki_SetGround(ObjOshihiki* self, PlayState* play);                          // 0x4C2C18
 s32 ObjOshihiki_CheckWall(PlayState* play, s16 angle, f32 direction, ObjOshihiki* self); // 0x28F694

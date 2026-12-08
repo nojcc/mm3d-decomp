@@ -4,7 +4,12 @@
  * them. Case 1 of func_80BCAD64 stores x and z before y in MM3D. func_80BCAF0C (static, inlined) takes play and
  * queues the Bombers' Notebook events 0x98 and 0x99 when the Heart Piece was given; func_80BCB6D0 closes the
  * message window with FUN_001d17fc, changes the animation with FUN_00315444 and the index it has just set,
- * returns after that change, and sets unk_328 before the text id on a cancel. */
+ * returns after that change, and sets unk_328 before the text id on a cancel.
+ * func_80BCABF0 is static because MM3D inlines it. func_80BCBC60 computes sp24 before stepping unk_340 (mm after),
+ * steps unk_340 by unk_34C scaled by 2 / 3 and rounded, spawns its dust every 6 frames where mm's every 4
+ * (`unk_370 % 6`, mm's `unk_370 & 3`, for 30 frames a second) and calls FUN_0049a2e8, mm's func_800B14D4.
+ * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6).
+ */
 #include "game/actors/En_Scopenuts/z_en_scopenuts.h"
 
 extern "C" {
@@ -259,6 +264,38 @@ void func_80BCB6D0(EnScopenuts* self, PlayState* play) {
     } else if (talkState == TEXT_STATE_DONE) {
         Actor_OfferTalkExchangeEquiCylinder(&self->actor, play, 400.0f, PLAYER_IA_MINUS1);
         self->actionFunc = func_80BCB980;
+    }
+}
+
+static s16 func_80BCABF0(Path* path) {
+    Vec3s* points = (Vec3s*)Lib_SegmentedToVirtual(path->points);
+    Vec3f sp28;
+    Vec3f sp1C;
+
+    Math_Vec3s_ToVec3f(&sp28, &points[0]);
+    Math_Vec3s_ToVec3f(&sp1C, &points[1]);
+    return Math_Vec3f_Yaw(&sp28, &sp1C);
+}
+
+void func_80BCBC60(EnScopenuts* self, PlayState* play) {
+    f32 sp24 = self->unk_32C - self->actor.world.pos.y;
+    Vec3f sp18;
+
+    self->unk_340 +=
+        (s32)((self->unk_34C > 0) ? (self->unk_34C * 2.0f / 3.0f + 0.5f) : (self->unk_34C * 2.0f / 3.0f - 0.5f));
+
+    if (!(self->unk_370 % 6)) {
+        CopyF32(&sp18.x, &self->actor.world.pos.x);
+        sp18.y = self->unk_32C;
+        CopyF32(&sp18.z, &self->actor.world.pos.z);
+        FUN_0049a2e8(play, 20.0f, &sp18);
+    }
+
+    if (sp24 > 5.0f) {
+        self->actor.velocity.y = 0.0f;
+        self->actor.gravity = 0.0f;
+        self->unk_372 = func_80BCABF0(self->path);
+        self->actionFunc = func_80BCBD28;
     }
 }
 }

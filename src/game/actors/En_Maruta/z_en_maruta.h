@@ -16,11 +16,22 @@ typedef void (*EnMarutaActionFunc)(struct EnMaruta*, PlayState*);
 typedef struct EnMaruta {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ EnMarutaActionFunc actionFunc;
-    /* 0x1FC */ char unk_1FC[0xE2];
+    /* 0x1FC */ ColliderCylinder collider;
+    /* 0x254 */ Vec3f recoilSpinAxis;
+    /* 0x260 */ Vec3f* relativeHitboxPoints;
+    /* 0x264 */ Vec3f hitboxPoints[8];
+    /* 0x2C4 */ Vec3f centerPos;
+    /* 0x2D0 */ s32 shape;
+    /* 0x2D4 */ s32 lowestPointIndex;
+    /* 0x2D8 */ s16 recoilSpinAngle;
+    /* 0x2DA */ s16 recoilSpinRate;
+    /* 0x2DC */ s16 endingBounces;
     /* 0x2DE */ s16 timer;
+    /* 0x2E0 */ s16 isRetracting;
 } EnMaruta;
 
 void EnMaruta_InPositionWhole(EnMaruta* self, PlayState* play); // 0x2E41C8
+void EnMaruta_RetractWhole(EnMaruta* self, PlayState* play);    // 0x362930
 
 #ifdef __cplusplus
 }

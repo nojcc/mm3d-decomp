@@ -32,21 +32,32 @@ typedef struct EnAkindonuts {
     /* 0xD80 */ char unk_D80[0x4];
     /* 0xD84 */ ColliderCylinder collider;
     /* 0xDDC */ u16 unk_32C; // mm's name, after its offset there; likewise below
-    /* 0xDDE */ char unk_DDE[0xA];
+    /* 0xDDE */ char unk_DDE[0x2];
+    /* 0xDE0 */ Path* path;
+    /* 0xDE4 */ char unk_DE4[0x4];
     /* 0xDE8 */ s16 animIndex;
     /* 0xDEA */ s16 unk_33A;
-    /* 0xDEC */ char unk_DEC[0x10];
+    /* 0xDEC */ u16 unk_33C;
+    /* 0xDEE */ char unk_DEE[0xE];
     /* 0xDFC */ f32 unk_34C;
     /* 0xE00 */ char unk_E00[0x2];
     /* 0xE02 */ s16 unk_352;
     /* 0xE04 */ char unk_E04[0x2];
     /* 0xE06 */ s16 unk_356;
-    /* 0xE08 */ char unk_E08[0xA];
+    /* 0xE08 */ f32 unk_358;
+    /* 0xE0C */ s16 unk_35C;
+    /* 0xE0E */ char unk_E0E[0x4];
     /* 0xE12 */ s16 unk_362;
+    /* 0xE14 */ s16 unk_364;
+    /* 0xE16 */ s8 unk_366;
+    /* 0xE17 */ char unk_E17[0x1];
+    /* 0xE18 */ s16 unk_368;
 } EnAkindonuts;
 
 void func_80BEFAF0(EnAkindonuts* self, PlayState* play);
 void func_80BEEDC0(EnAkindonuts* self, PlayState* play); // 0x3F43DC
+void func_80BEF83C(EnAkindonuts* self, PlayState* play); // 0x3C9B88
+void func_80BEF360(EnAkindonuts* self, PlayState* play); // 0x4776E0
 
 #ifdef __cplusplus
 }

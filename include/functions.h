@@ -315,7 +315,7 @@ s32 Player_GetMask(struct PlayState* play); // 0x24B230
 s32 Actor_ChangeFocus(struct Actor* actor1, struct PlayState* play, struct Actor* actor2); // 0x389B20
 void Audio_PlaySfx_MessageDecide(void);                                                    // 0x1AEE34
 void Audio_PlaySfx_MessageCancel(void);                                                    // 0x1AE298
-s32 Inventory_GetAmmo(s32 item);                                                           // 0x224CE8
+u8 Inventory_GetAmmo(s32 item);                                                            // 0x224CE8
 void Message_BombersNotebookQueueEvent(struct PlayState* play, u16 event, s16 arg2);       // 0x2202DC
 void CollisionCheck_HitEffects(struct PlayState* play, Collider* at, ColliderElement* atElem, Collider* ac,
                                ColliderElement* acElem, Vec3f* hitPos);                          // 0x4C8694
@@ -476,10 +476,12 @@ void FUN_003f3338(struct PlayState* play, Vec3f* pos, Vec3f* velocity, Vec3f* ar
                   s32 arg14); // 0x3F3338 (MM3D's leaf fragment spawner, EnKusa_SpawnFragments)
 void FUN_0038e438(struct PlayState* play, Vec3f* pos, Vec3f* velocity, Vec3f* arg3, s16 gravity, s16 arg5, s16 arg6,
                   s16 arg7, s16 arg8, s16 scale, s16 arg10, s16 arg11, s32 life, s16 colorIdx, s32 arg14,
-                  s32 arg15);                   // 0x38E438 (MM3D's bush fragment spawner, EnKusa_SpawnFragments)
-void FUN_004d196c(void* owner, ...);            // 0x4D196C: frees each model slot (void**) up to NULL
-void FUN_0061c1bc(Camera* camera, s32 set);     // 0x61C1BC: sets or clears the camera's +0x144 bit 4
-void Scene_SetExitFade(struct PlayState* play); // 0x22A5E8
+                  s32 arg15);               // 0x38E438 (MM3D's bush fragment spawner, EnKusa_SpawnFragments)
+void FUN_004d196c(void* owner, ...);        // 0x4D196C: frees each model slot (void**) up to NULL
+void FUN_0061c1bc(Camera* camera, s32 set); // 0x61C1BC: sets or clears the camera's +0x144 bit 4
+void FUN_0049a2e8(struct PlayState* play, f32 scale, Vec3f* pos);                               // 0x49A2E8
+s32 FUN_001bee4c(void);                                                                         // 0x1BEE4C
+void Scene_SetExitFade(struct PlayState* play);                                                 // 0x22A5E8
 s32 Play_SetCameraAtEyeUp(struct PlayState* play, s16 camId, Vec3f* at, Vec3f* eye, Vec3f* up); // 0x4A758C
 s32 Player_UpdateOverrideInput(struct PlayState* play, struct PlayerOverrideInputEntry* entry,
                                f32 distXZRange);                               // 0x449F4C

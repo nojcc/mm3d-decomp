@@ -358,6 +358,7 @@ typedef struct AnimationSpeedInfo {
 #define ACTOR_AUDIO_FLAG_SFX_ALL 0x1F
 #define ACTOR_FLAG_LOCK_ON_DISABLED (1 << 27) // cannot be locked onto
 
+#define TATL_HINT_ID_STALCHILD 0x55
 #define TATL_HINT_ID_NONE 0xFF
 
 // An actor with dynamic collision (a platform, a block); the N64 game's DynaPolyActor, laid out as
