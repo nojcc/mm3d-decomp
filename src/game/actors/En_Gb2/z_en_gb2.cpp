@@ -7,7 +7,8 @@
  * csIdIndex first); func_80B0FEBC offers talk within 700 (mm's 300) and, after it ends the ocarina for the Song of
  * Healing, calls the MM3D-only FUN_001d8a2c(0); func_80B10584 tests distance and offers talk at 700 (mm's 300), and
  * for text 0x14E0 or 0x14E1 adds the MM3D-only Message_BombersNotebookQueueEvent(play, 0x12E, textId) after it sets
- * actionFunc. */
+ * actionFunc; func_80B109DC offers talk within 700 (mm's 300); func_80B11048 tests distance against 700 (mm's 300)
+ * and still offers talk at 200. */
 #include "game/actors/En_Gb2/z_en_gb2.h"
 
 extern "C" {
@@ -135,6 +136,40 @@ void func_80B10584(EnGb2* self, PlayState* play) {
     } else if (self->actor.xzDistToPlayer < 700.0f) {
         self->actor.flags |= ACTOR_FLAG_TALK_OFFER_AUTO_ACCEPTED;
         Actor_OfferTalk(&self->actor, play, 700.0f);
+    }
+}
+
+void func_80B10868(EnGb2* self, PlayState* play) {
+    if (CutsceneManager_GetCurrentCsId() != self->csIdList[2]) {
+        if (CutsceneManager_IsNext(self->csIdList[self->csIdIndex], 0)) {
+            self->actionFunc = func_80B10A48;
+            CutsceneManager_StartWithPlayerCsAndSetFlag(self->csIdList[self->csIdIndex], &self->actor);
+        } else {
+            CutsceneManager_Queue(self->csIdList[self->csIdIndex], 1);
+        }
+    } else {
+        self->csIdIndex = 1;
+        CutsceneManager_Queue(self->csIdList[self->csIdIndex], 1);
+    }
+}
+
+void func_80B109DC(EnGb2* self, PlayState* play) {
+    if (Actor_TalkOfferAccepted(&self->actor, &play->state)) {
+        Message_StartTextbox(play, self->textId, &self->actor);
+        self->actionFunc = func_80B10634;
+    } else {
+        Actor_OfferTalkExchangeEquiCylinder(&self->actor, play, 700.0f, PLAYER_IA_MINUS1);
+    }
+}
+
+void func_80B11048(EnGb2* self, PlayState* play) {
+    if (Actor_TalkOfferAccepted(&self->actor, &play->state)) {
+        self->actor.flags &= ~ACTOR_FLAG_TALK_OFFER_AUTO_ACCEPTED;
+        Message_StartTextbox(play, self->textId, &self->actor);
+        self->actionFunc = func_80B10DAC;
+    } else if (self->actor.xzDistToPlayer < 700.0f) {
+        self->actor.flags |= ACTOR_FLAG_TALK_OFFER_AUTO_ACCEPTED;
+        Actor_OfferTalk(&self->actor, play, 200.0f);
     }
 }
 }

@@ -6,9 +6,17 @@
  * 40
  * and 10), the turn on an OC hit is 0x1555 (0x2000 times 2/3) while the turn on an AT hit stays 0x2000, and\n *
  * func_800B3030 takes an extra argument (11).
- * func_80897520, with func_80897390 and func_80897648 (static: MM3D inlines them). MM3D's there: no writes of the
+ * func_80897520, with func_80897390 (static: MM3D inlines it) and func_80897648 (inlined there too, and out of
+ * line at 0x30CB14, where func_80898454 calls it). MM3D's there: no writes of the
  * sphere collider's acFlags (mm sets and clears AC_ON), Link within 700 units (mm's 740), and unk_2B0 timers of 24
  * and 12 (mm's 16 and 8).
+ * func_80897864: as mm's.
+ * func_80897D48, with func_80897498 (static: MM3D inlines it): unk_2B4 steps by STEP_30FPS(unk_2B2) (mm adds
+ * unk_2B2).
+ * func_80898454, with func_808971DC and func_808984E0 (static: MM3D inlines them). MM3D's func_808984E0 sets speed
+ * before unk_2B2 and unk_2B0 and clears unk_2C4 before the sphere's AC_ON (mm: unk_2B2, unk_2B0, speed; AC_ON,
+ * unk_2C4); its unk_2B0 is 27 and its color filter 160 for 21 frames (mm's 14, and 255 for 14).
+ * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6).
  */
 #include "game/actors/En_Peehat/z_en_peehat.h"
 
@@ -100,7 +108,7 @@ static void func_80897390(EnPeehat* self, PlayState* play) {
     Actor_PlaySfx(&self->actor, NA_SE_EN_PIHAT_DAMAGE);
 }
 
-static void func_80897648(EnPeehat* self) {
+void func_80897648(EnPeehat* self) {
     if (self->actionFunc != func_80898454) {
         FUN_0046bf8c(&self->skelAnime, OBJECT_PH_ANIM_0009C4, 0.0f, 3.0f,
                      FUN_00240c0c(&self->skelAnime, OBJECT_PH_ANIM_0009C4), ANIMMODE_ONCE, 0.0f);
@@ -130,6 +138,92 @@ void func_80897520(EnPeehat* self, PlayState* play) {
             }
         } else if (self->colliderCylinder.base.acFlags & AC_HIT) {
             func_80897390(self, play);
+        }
+    }
+}
+
+void func_80897864(EnPeehat* self) {
+    FUN_00512ba4(&self->skelAnime, OBJECT_PH_ANIM_0005C4);
+    self->unk_2B8 = 0.0f;
+    if (self->actionFunc == func_80898338) {
+        self->unk_2AD = -self->unk_2AD;
+    } else {
+        self->unk_2AD = (Rand_ZeroOne() < 0.5f) ? 1 : -1;
+    }
+    self->colliderTris.base.atFlags |= AT_ON;
+    self->actionFunc = func_80897910;
+}
+
+static void func_80897498(EnPeehat* self) {
+    FUN_0046bf8c(&self->skelAnime, OBJECT_PH_ANIM_0009C4, 0.0f, 3.0f,
+                 FUN_00240c0c(&self->skelAnime, OBJECT_PH_ANIM_0009C4), ANIMMODE_ONCE, 0.0f);
+    self->unk_2B0 = 0;
+    self->unk_2AD = 1;
+    self->colliderCylinder.base.acFlags &= ~AC_HIT;
+    self->actionFunc = func_80897520;
+}
+
+void func_80897D48(EnPeehat* self, PlayState* play) {
+    Vec3f sp34;
+
+    Math_StepToF(&self->actor.shape.yOffset, -1000.0f, 50.0f);
+    Math_StepToF(&self->actor.speed, 0.0f, 1.0f);
+    Math_ScaledStepToS(&self->actor.shape.rot.x, 0, 0x32);
+
+    if (FUN_004cfab0(&self->skelAnime)) {
+        func_80897498(self);
+        CopyF32(&self->actor.world.pos.y, &self->actor.floorHeight);
+        Actor_PlaySfx(&self->actor, NA_SE_EN_PIHAT_LAND);
+    } else if (self->actor.world.pos.y > self->actor.floorHeight) {
+        Math_SmoothStepToF(&self->actor.world.pos.y, self->actor.floorHeight, 0.3f, 3.5f, 0.25f);
+        if ((self->actor.world.pos.y - self->actor.floorHeight) < 60.0f) {
+            Math_Vec3f_Copy(&sp34, &self->actor.world.pos);
+            CopyF32(&sp34.y, &self->actor.floorHeight);
+            func_800BBFB0(play, &sp34, 80.0f, 1, 150, 100, 1);
+            func_80897258(play, self, &sp34, 75.0f, 2.0f);
+        }
+    }
+    Math_ScaledStepToS(&self->unk_2B2, 0, 0x64);
+    self->unk_2B4 += STEP_30FPS(self->unk_2B2);
+}
+
+static void func_808971DC(EnPeehat* self, PlayState* play) {
+    if (self->drawDmgEffType == ACTOR_DRAW_DMGEFF_FROZEN_NO_SFX) {
+        self->drawDmgEffType = ACTOR_DRAW_DMGEFF_FIRE;
+        self->colliderSphere.base.colMaterial = COL_MATERIAL_HIT6;
+        self->drawDmgEffAlpha = 0.0f;
+        Actor_SpawnIceEffects(play, &self->actor, self->bodyPartsPos, PEEHAT_BODYPART_MAX, 2, 0.5f, 0.35f);
+    }
+}
+
+static void func_808984E0(EnPeehat* self) {
+    FUN_00515538(&self->skelAnime, OBJECT_PH_ANIM_000844, -4.0f);
+    Actor_PlaySfx(&self->actor, NA_SE_EN_PIHAT_DAMAGE);
+    self->actor.speed = 10.0f;
+    self->unk_2B2 = 0xFA0;
+    self->unk_2B0 = 27;
+    Actor_SetColorFilter(&self->actor, COLORFILTER_COLORFLAG_RED, 160, COLORFILTER_BUFFLAG_OPA, 21);
+    self->unk_2C4 = 0.0f;
+    self->colliderSphere.base.acFlags &= ~AC_ON;
+    if (self->actor.colChkInfo.health == 0) {
+        self->actor.velocity.y = 6.0f;
+    }
+    self->actionFunc = func_80898594;
+}
+
+void func_80898454(EnPeehat* self, PlayState* play) {
+    if (self->unk_2B0 != 0) {
+        self->unk_2B0--;
+    }
+
+    Math_StepToF(&self->actor.world.pos.y, self->actor.floorHeight, 8.0f);
+
+    if (self->unk_2B0 == 0) {
+        func_808971DC(self, play);
+        if (self->actor.colChkInfo.health == 0) {
+            func_808984E0(self);
+        } else {
+            func_80897648(self);
         }
     }
 }

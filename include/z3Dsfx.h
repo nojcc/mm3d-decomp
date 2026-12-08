@@ -104,6 +104,12 @@
 #define NA_SE_EN_WOLFOS_APPEAR 0x10004A4
 #define NA_SE_IT_BIG_BOMB_EXPLOSION 0x1000243
 #define NA_SE_PL_PULL_UP_PLANT 0x100006A
+#define NA_SE_EV_PLANT_BROKEN 0x10002A4
+#define NA_SE_EV_LINK_WARP 0x100044F
+#define NA_SE_EV_BOSS_WARP_HOLE 0x100040E
+#define NA_SE_EV_HANKO 0x10003E9  // EnOssan_Hello's stamp; the N64 game's 0x2993
+#define NA_SE_SY_CURSOR 0x1000775 // the shop cursor's move; the N64 game's 0x4809.
+#define NA_SE_SY_DECIDE 0x1000774 // a shop item chosen; the N64 game's 0x4808.
 
 // The sequence an object's sound plays in (Audio_PlayObjSoundBgm); from zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
 // include/tables/sequence_table.h.

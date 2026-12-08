@@ -11,7 +11,9 @@ extern "C" {
 
 #define ENFZ_GET_APPEAR_TYPE(thisx) ((thisx)->params & 0x4000)
 
+#define FZ_STATE_HIDDEN 0
 #define FZ_STATE_FULLSIZE 1
+#define FZ_STATE_CHANGING 2
 
 struct EnFz;
 
@@ -20,7 +22,8 @@ typedef void (*EnFzActionFunc)(struct EnFz*, PlayState*);
 typedef struct EnFz {
     /* 0x0000 */ Actor actor;
     /* 0x01F8 */ EnFzActionFunc actionFunc;
-    /* 0x01FC */ char unk_1FC[0x14F4];
+    /* 0x01FC */ char unk_1FC[0x14F0];
+    /* 0x16EC */ f32 speedXZ;
     /* 0x16F0 */ u32 envAlpha;
     /* 0x16F4 */ s16 wizrobeFlag;
     /* 0x16F6 */ s16 internalClock;
@@ -34,10 +37,16 @@ typedef struct EnFz {
     /* 0x1702 */ s16 unkBD2;
     /* 0x1704 */ s16 unkBD4;
     /* 0x1706 */ u8 state;
+    /* 0x1707 */ u8 drawBody;
+    /* 0x1708 */ u8 isDying;
 } EnFz;
 
 void EnFz_IdleStationary(EnFz* self, PlayState* play); // 0x24553C
 void EnFz_AimForSkate(EnFz* self, PlayState* play);    // 0x5467EC
+void EnFz_Die(EnFz* self, PlayState* play);            // 0x52D2AC
+void EnFz_SetupDie(EnFz* self, PlayState* play);       // 0x31A37C
+void EnFz_Disappear(EnFz* self, PlayState* play);      // 0x51AF98
+void EnFz_SetupWait(EnFz* self);                       // 0x2D8EC4
 
 #ifdef __cplusplus
 }

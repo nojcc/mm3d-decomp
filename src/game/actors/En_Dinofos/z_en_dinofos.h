@@ -11,6 +11,22 @@ extern "C" {
 
 #define DINOFOS_COLLIDER_FIRE_START_INDEX 6
 
+typedef enum EnDinofosBodyPart {
+    /*  0 */ DINOFOS_BODYPART_LEFT_UPPER_LEG,
+    /*  1 */ DINOFOS_BODYPART_LEFT_CLAWS,
+    /*  2 */ DINOFOS_BODYPART_RIGHT_UPPER_LEG,
+    /*  3 */ DINOFOS_BODYPART_RIGHT_CLAWS,
+    /*  4 */ DINOFOS_BODYPART_UPPER_BODY,
+    /*  5 */ DINOFOS_BODYPART_LEFT_FOREARM,
+    /*  6 */ DINOFOS_BODYPART_LEFT_HAND,
+    /*  7 */ DINOFOS_BODYPART_RIGHT_FOREARM,
+    /*  8 */ DINOFOS_BODYPART_RIGHT_HAND,
+    /*  9 */ DINOFOS_BODYPART_HEAD,
+    /* 10 */ DINOFOS_BODYPART_JAW,
+    /* 11 */ DINOFOS_BODYPART_LOWER_TAIL,
+    /* 12 */ DINOFOS_BODYPART_MAX
+} EnDinofosBodyPart;
+
 struct EnDinofos;
 
 typedef void (*EnDinofosActionFunc)(struct EnDinofos*, PlayState*);
@@ -20,34 +36,52 @@ typedef struct EnDinofos {
     /* 0x1F8 */ SkelAnime skelAnime;
     /* 0x280 */ char unk_280[0x824];
     /* 0xAA4 */ EnDinofosActionFunc actionFunc;
-    /* 0xAA8 */ char unk_AA8[0x3];
+    /* 0xAA8 */ u8 envColorAlpha;
+    /* 0xAA9 */ u8 eyeTexIndex;
+    /* 0xAAA */ u8 drawDmgEffType;
     /* 0xAAB */ u8 isDodgingGoronPound;
     /* 0xAAC */ s16 targetRotY;
     /* 0xAAE */ s16 headRotY;
     /* 0xAB0 */ union { // multi-use timer
         s16 timer1;
+        s16 cutsceneTimer;
         s16 attackTimer;
         s16 actionTimer;
+        s16 stunTimer;
         s16 isJumpingBackward;
     };
     /* 0xAB2 */ union { // second multi-use timer
         s16 timer2;
         s16 idleTimer;
     };
-    /* 0xAB4 */ char unk_AB4[0xB8];
-    /* 0xB6C */ Vec3f jawPos; // mm's bodyPartsPos[DINOFOS_BODYPART_JAW]
-    /* 0xB78 */ char unk_B78[0xC];
+    /* 0xAB4 */ char unk_AB4[0x4];
+    /* 0xAB8 */ s16 subCamId;
+    /* 0xABA */ Vec3s subCamRot;
+    /* 0xAC0 */ s32 effectIndex;
+    /* 0xAC4 */ f32 circlingRate;
+    /* 0xAC8 */ f32 subCamAtStep;
+    /* 0xACC */ f32 subCamEyeStep;
+    /* 0xAD0 */ f32 drawDmgEffAlpha;
+    /* 0xAD4 */ f32 drawDmgEffScale;
+    /* 0xAD8 */ f32 drawDmgEffFrozenSteamScale;
+    /* 0xADC */ Vec3f subCamEye;
+    /* 0xAE8 */ Vec3f subCamAt;
+    /* 0xAF4 */ Vec3f bodyPartsPos[DINOFOS_BODYPART_MAX];
     /* 0xB84 */ ColliderJntSph bodyAndFireCollider;
     /* 0xBA4 */ ColliderJntSphElement bodyAndFireColliderElements[9];
     /* 0xE74 */ ColliderQuad knifeCollider;
 } EnDinofos;
 
 #define DINOFOS_COLLIDER_FIRE_START_INDEX 6
-#define NA_SE_EN_DODO_J_FIRE 0x100046A // MM3D's id, flag folded in
+#define NA_SE_EN_RIZA_DEAD 0x1000495     // MM3D's id
+#define NA_SE_EN_GERUDOFT_DOWN 0x10004E2 // MM3D's id
+#define NA_SE_EN_DODO_J_FIRE 0x100046A   // MM3D's id, flag folded in
 
 // mm's gDinolfosJumpAnim and gDinolfosAttackAnim, indices
 #define EN_DINOFOS_ANIM_JUMP ((struct AnimationHeader*)5)
 #define EN_DINOFOS_ANIM_ATTACK ((struct AnimationHeader*)6)
+#define EN_DINOFOS_ANIM_IDLE ((struct AnimationHeader*)7)       // mm's gDinolfosIdleAnim
+#define EN_DINOFOS_ANIM_DIE ((struct AnimationHeader*)9)        // mm's gDinolfosDieAnim
 #define EN_DINOFOS_ANIM_FIRE_START ((struct AnimationHeader*)2) // mm's gDinolfosFireStartAnim
 
 void EnDinofos_ChooseAction(EnDinofos* self, PlayState* play);     // 0x46B040
@@ -56,8 +90,13 @@ void EnDinofos_SetupLand(EnDinofos* self);                         // 0x300434
 void EnDinofos_StartBreatheFire(EnDinofos* self, PlayState* play); // 0x33704C
 void EnDinofos_Land(EnDinofos* self, PlayState* play);             // 0x55C1E4
 
-void EnDinofos_EndBreatheFire(EnDinofos* self, PlayState* play); // 0x2C2DF4
-void EnDinofos_BreatheFire(EnDinofos* self, PlayState* play);    // 0x5583D0
+void EnDinofos_EndBreatheFire(EnDinofos* self, PlayState* play);          // 0x2C2DF4
+void EnDinofos_BreatheFire(EnDinofos* self, PlayState* play);             // 0x5583D0
+void EnDinofos_IntroCutsceneBeforeFall(EnDinofos* self, PlayState* play); // 0x444564
+void EnDinofos_SetupIdle(EnDinofos* self);                                // 0x30AE60
+void EnDinofos_Die(EnDinofos* self, PlayState* play);                     // 0x5538D8
+void EnDinofos_PlayCutscene(EnDinofos* self, PlayState* play);            // 0x3E5E04
+void EnDinofos_Stunned(EnDinofos* self, PlayState* play);                 // 0x5648A0
 
 #ifdef __cplusplus
 }

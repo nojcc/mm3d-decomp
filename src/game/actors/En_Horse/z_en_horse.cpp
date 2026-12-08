@@ -11,8 +11,12 @@
  * func_8088424C slot, index 6. MM3D's plays its animation at 1.5 where mm's plays it at 1.0.
  * EnHorse_PlayerCanMove reads play->csCtx.state through MM3D's out-of-line accessor FUN_0023d63c, and MM3D's
  * ENHORSE_ACTION_HBA is 20 (mm's 19).
+ * func_80884A40 plays the animations it changes to at 1.0 for ENHORSE_ANIM_WHINNY and 2.0 otherwise (mm's 2.0 for
+ * both), from a playSpeed it sets before choosing how to change, and tests the trot, gallop or idle it wants against
+ * the animation with one conditional expression (mm's temp_v0); MM3D's ENHORSE_ANIM_GALLOP is 7 (mm's 6).
  */
 #include "game/actors/En_Horse/z_en_horse.h"
+#include "game/actors/Obj_Um/z_obj_um.h"
 
 extern "C" {
 
@@ -124,5 +128,50 @@ s32 EnHorse_PlayerCanMove(EnHorse* self, PlayState* play) {
         return false;
     }
     return true;
+}
+
+void func_80884A40(EnHorse* self, PlayState* play) {
+    s32 sp44[] = { ENHORSE_ANIM_TROT, ENHORSE_ANIM_GALLOP, ENHORSE_ANIM_IDLE };
+    s32 sp40;
+    f32 playSpeed;
+
+    sp40 = sp44[self->unk_538] != ((self->animIndex == ENHORSE_ANIM_WHINNY) ? ENHORSE_ANIM_IDLE : self->animIndex);
+
+    if (SkelAnime_Update(&self->skelAnime) || sp40) {
+        self->animIndex = sp44[self->unk_538];
+        if ((self->animIndex == ENHORSE_ANIM_IDLE) && (Rand_ZeroOne() < 0.5f)) {
+            self->animIndex = ENHORSE_ANIM_WHINNY;
+        }
+
+        playSpeed = 2.0f;
+        if (self->animIndex == ENHORSE_ANIM_WHINNY) {
+            playSpeed = 1.0f;
+        }
+        if (sp40) {
+            if (self->animIndex == ENHORSE_ANIM_IDLE) {
+                FUN_00515538(&self->skelAnime, sAnimationHeaders[self->type][self->animIndex], -3.0f);
+            } else {
+                FUN_0046bf8c(&self->skelAnime, sAnimationHeaders[self->type][self->animIndex], playSpeed, 0.0f,
+                             FUN_00240c08(&self->skelAnime, sAnimationHeaders[self->type][self->animIndex]),
+                             ANIMMODE_ONCE, -3.0f);
+            }
+        } else if (self->animIndex == ENHORSE_ANIM_IDLE) {
+            FUN_0050f550(&self->skelAnime, sAnimationHeaders[self->type][self->animIndex]);
+        } else {
+            FUN_0046bf8c(&self->skelAnime, sAnimationHeaders[self->type][self->animIndex], playSpeed, 0.0f,
+                         FUN_00240c08(&self->skelAnime, sAnimationHeaders[self->type][self->animIndex]), ANIMMODE_ONCE,
+                         0.0f);
+        }
+
+        if ((self->unk_538 == OBJ_UM_ANIM_TROT) || (self->unk_538 == OBJ_UM_ANIM_GALLOP)) {
+            Actor_PlaySfx(&self->actor, NA_SE_EV_HORSE_RUN);
+        } else if (self->unk_538 == OBJ_UM_ANIM_IDLE) {
+            if (self->animIndex == ENHORSE_ANIM_IDLE) {
+                EnHorse_IdleAnimSounds(self, play);
+            } else if (self->animIndex == ENHORSE_ANIM_WHINNY) {
+                Actor_PlaySfx(&self->actor, NA_SE_EV_HORSE_GROAN);
+            }
+        }
+    }
 }
 }

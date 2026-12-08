@@ -25,12 +25,15 @@ typedef enum EnTrtCutsceneState {
 typedef struct EnTrt {
     /* 0x0000 */ Actor actor;
     /* 0x01F8 */ EnTrtActionFunc actionFunc;
-    /* 0x01FC */ char unk_1FC[0xD7C];
+    /* 0x01FC */ EnTrtActionFunc prevActionFunc;
+    /* 0x0200 */ char unk_200[0xD78];
     /* 0x0F78 */ s16 cutsceneState;
     /* 0x0F7A */ char unk_F7A[0xA];
     /* 0x0F84 */ EnGirlA* items[3];
     /* 0x0F90 */ u8 cursorIndex;
-    /* 0x0F91 */ char unk_F91[0x89];
+    /* 0x0F91 */ char unk_F91[0x73];
+    /* 0x1004 */ f32 shopItemSelectedTween;
+    /* 0x1008 */ char unk_1008[0x12];
     /* 0x101A */ s16 blinkTimer;
     /* 0x101C */ s16 eyeTexIndex;
     /* 0x101E */ char unk_101E[0x2];
@@ -60,9 +63,11 @@ void EnTrt_GiveRedPotionForKoume(EnTrt* self, PlayState* play);  // 0x2ED2EC
 void EnTrt_EndConversation(EnTrt* self, PlayState* play);        // 0x29BC54
 void EnTrt_Blink(EnTrt* self);                                   // 0x52FF3C
 void EnTrt_GivenRedPotionForKoume(EnTrt* self, PlayState* play); // 0x29BB70
+void FUN_002470f0(EnTrt* self, PlayState* play);                 // 0x2470F0
 
 void EnTrt_StartShopping(PlayState* play, EnTrt* self);             // 0x331B80
 void EnTrt_LookToShopkeeperFromShelf(EnTrt* self, PlayState* play); // 0x20EB34
+void EnTrt_PositionSelectedItem(EnTrt* self);                       // 0x3B563C
 
 #ifdef __cplusplus
 }

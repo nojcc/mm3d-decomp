@@ -1,6 +1,7 @@
 vaddr,name,unit
 00624430,sTalkRanges,src/game/actors/En_Daiku/z_en_daiku
 00624440,sTalkAngles,src/game/actors/En_Daiku/z_en_daiku
+00624ad4,.constdata,src/game/actors/En_Horse/z_en_horse
 006250e4,gEenoEmergeAnim,
 006250e8,gEenoIdleAnim,
 006250ec,gEenoLargeSnowballCreateAnim,
@@ -26,6 +27,7 @@ vaddr,name,unit
 0065dbb8,sBgHakaBombwallCylinderInit,
 0065dc00,sBgHakaBombwallInitChain,
 0065e020,sBgLotusInitChain,
+0065e108,sBgOpenShutterInitChain,
 00667850,sGlobalCamDataSettingsPtr,
 00667894,sCameraSettings,
 0066870c,sOCResetFuncs,
@@ -34,6 +36,7 @@ vaddr,name,unit
 00668844,sOCLineCheckFuncs,
 0066889c,gRegEditor,
 006688aa,gDungeonBossWarpSceneId,
+0066aa90,D_808BC000,
 0066aab0,sEffectInfoTable,
 0066abf4,sPrimColor,src/game/z_effect_soft_sprite_old_init
 0066abf8,sEnvColor,src/game/z_effect_soft_sprite_old_init
@@ -69,6 +72,18 @@ vaddr,name,unit
 0067aefc,sIsPlayerLockedOn,src/game/actors/En_Jso/z_en_jso
 0067b2d4,sKaizokuTextIds,
 0067bcc0,gDekuBabaFastChompAnim,
+0067c334,D_80936CD8,src/game/actors/En_Kusa/z_en_kusa
+0067c336,D_80936CDA,src/game/actors/En_Kusa/z_en_kusa
+0067c338,D_80936CDC,src/game/actors/En_Kusa/z_en_kusa
+0067c33a,D_80936CDE,src/game/actors/En_Kusa/z_en_kusa
+0067c33c,D_80936CE0,src/game/actors/En_Kusa/z_en_kusa
+0067c340,kusaGameplayFrames,src/game/actors/En_Kusa/z_en_kusa
+0067c344,sObjectIds,src/game/actors/En_Kusa/z_en_kusa
+0067c34c,sColChkInfoInit,src/game/actors/En_Kusa/z_en_kusa
+0067c354,sCylinderInit,src/game/actors/En_Kusa/z_en_kusa
+0067c38c,sUnitDirections,src/game/actors/En_Kusa/z_en_kusa
+0067c3bc,sFragmentScales,src/game/actors/En_Kusa/z_en_kusa
+0067c3cc,sInitChain,src/game/actors/En_Kusa/z_en_kusa
 0067c414,D_80A5EAF4,src/game/actors/En_Kusa2/z_en_kusa2
 0067c41a,D_80A5EAFC,src/game/actors/En_Kusa2/z_en_kusa2
 0067c420,D_80A5EB04,src/game/actors/En_Kusa2/z_en_kusa2
@@ -79,6 +94,7 @@ vaddr,name,unit
 0067f044,sCylinderInit,src/game/actors/En_M_Fire1/z_en_m_fire1
 0067f844,sEnOssanObjectIds,
 0067f848,sEnOssanInitChain,
+0067f850,sEnOssanAnimationInfoList,
 0067f944,gOctorokShootAnim,
 0067f948,gOctorokDieAnim,
 0067f94c,gOctorokHideAnim,

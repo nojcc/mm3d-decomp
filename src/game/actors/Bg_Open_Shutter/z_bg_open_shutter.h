@@ -19,6 +19,7 @@ typedef struct BgOpenShutter {
     /* 0x000 */ SlidingDoorActor slidingDoor;
     /* 0x210 */ BgOpenShutterActionFunc actionFunc;
     /* 0x214 */ s32 unk_164; // mm's name, after its offset there
+    /* 0x218 */ void* model; // FUN_001f4fec's
 } BgOpenShutter;
 
 typedef enum BgOpenShutterDoorState {
@@ -28,6 +29,8 @@ typedef enum BgOpenShutterDoorState {
 
 #define NA_SE_EV_SLIDE_DOOR_OPEN 0x100026A
 #define NA_SE_EV_SLIDE_DOOR_CLOSE 0x1000272
+
+extern InitChainEntry sBgOpenShutterInitChain[]; // 0x0065E108, mm's sInitChain
 
 void func_80ACAD88(BgOpenShutter* self, PlayState* play); // 0x58DB28
 void func_80ACAE5C(BgOpenShutter* self, PlayState* play); // 0x57D490

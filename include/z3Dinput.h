@@ -4,7 +4,7 @@
 
 #include "types.h"
 
-// PlayState.buttonsHeld: the HID module's debug bit, which no 3DS button sets.
+// Input.buttonsHeld: the HID module's debug bit, which no 3DS button sets.
 #define PAD_DEBUG 0x1000
 // The item buttons the pad has, and with them the ocarina's five notes from low to high: L, R, Y,
 // X, A (docs/ocarina.md).
@@ -27,6 +27,22 @@
 #define TOUCH_BUTTON_I 0x1
 #define TOUCH_BUTTON_II 0x2
 #define TOUCH_BUTTON_OCARINA 0x8
+
+// The game state's pad input (GameState.input, play + 0x28; Play_Main keeps these 0x6C bytes aside around Play_Draw,
+// docs/ui.md); mm's Input, as far as known.
+typedef struct Input {
+    /* 0x00 */ char unk_00[0x8];
+    /* 0x08 */ uint32_t buttonsHeld;    // pad bits; bit 12 passes through from the pad
+    /* 0x0C */ uint32_t buttonsPressed; // pressed this frame; bit 3 is Start
+    /* 0x10 */ char unk_10[0x54];
+    /* 0x64 */ uint32_t buttonsPressed2; // the notebook's list reads it ORed with buttonsPressed (docs/ui.md)
+    /* 0x68 */ char unk_68[0x4];
+} Input; // size = 0x6C
+
+// From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/controller.h and include/z64game.h.
+#define CHECK_BTN_ALL(state, combo) (~((state) | ~(combo)) == 0)
+#define CHECK_BTN_ANY(state, combo) (((state) & (combo)) != 0)
+#define CONTROLLER1(gameState) (&(gameState)->input[0])
 
 // The game's view of the gyroscope (docs/motion.md). Angles are degrees since the last reset.
 typedef struct MotionState {

@@ -4,7 +4,17 @@
  * Function bodies unchanged but for `this`, which is `self` in C++ as in zeldaret/oot3d;
  * EnDinofos_IsFacingPlayer is static here because MM3D inlines it, and subtracts the sum of
  * the head and body yaw where mm subtracts each in turn (both inlined copies in the game do).
- * EnDinofos_SetupStartBreatheFire is static (MM3D inlines it); its Animation_MorphToPlayOnce is FUN_00515538. */
+ * EnDinofos_SetupStartBreatheFire is static (MM3D inlines it); its Animation_MorphToPlayOnce is FUN_00515538.
+ * EnDinofos_ThawIfFrozen, EnDinofos_SetupDie, EnDinofos_SetupPlayCutscene, EnDinofos_EndCutscene and
+ * EnDinofos_SetupIntroCutsceneBeforeFall are static (MM3D inlines them). MM3D's differences from mm:
+ * EnDinofos_SetupIdle's actionTimer is mm's Rand_ZeroFloat(20.0f) + 40 times 3.0f / 2.0f, rounded, and idleTimer
+ * 45 (mm's 30), for 30 frames a second. EnDinofos_SetupDie sets world.rot.y before speed (mm the other way round).
+ * EnDinofos_Die asks FUN_0022dc60 (MM3D's Animation_OnFrame, with its 2/3 step) about frame 20.0f (mm's 26.0f),
+ * and adds a test after mm's: on frame 19.0f, with depthInWater between 0.0f and 10.0f (exclusive), it plays sound
+ * 0x100025E. EnDinofos_SetupIntroCutsceneBeforeFall's cutsceneTimer is 30 (mm's 20) and its steps are the
+ * distances times 1.0f / 30 (mm's 0.05f). EnDinofos_PlayCutscene's subCamEye is declared in the block that uses it.
+ * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6).
+ */
 #include "game/actors/En_Dinofos/z_en_dinofos.h"
 
 extern "C" {
@@ -78,9 +88,6 @@ void EnDinofos_JumpSlash(EnDinofos* self, PlayState* play) {
     }
 }
 
-#ifdef NON_MATCHING
-// 3 words off: in the inlined EnDinofos_IsFacingPlayer the game loads the actor field into r1 and the\nconstant into
-// r2; ours swaps them.
 static void EnDinofos_SetupStartBreatheFire(EnDinofos* self) {
     FUN_00515538(&self->skelAnime, EN_DINOFOS_ANIM_FIRE_START, -5.0f);
     self->bodyAndFireCollider.base.acFlags |= AC_ON;
@@ -89,6 +96,9 @@ static void EnDinofos_SetupStartBreatheFire(EnDinofos* self) {
     self->actionFunc = EnDinofos_StartBreatheFire;
 }
 
+#ifdef NON_MATCHING
+// 3 words off: in the inlined EnDinofos_IsFacingPlayer the game loads the actor field into r1 and the\nconstant into
+// r2; ours swaps them.
 void EnDinofos_Land(EnDinofos* self, PlayState* play) {
     if (SkelAnime_Update(&self->skelAnime)) {
         if ((self->isJumpingBackward == true) && (self->actor.xzDistToPlayer < 280.0f) &&
@@ -141,7 +151,8 @@ void EnDinofos_BreatheFire(EnDinofos* self, PlayState* play) {
     accel.y = Rand_CenteredFloat(0.6f) + 1.4f;
     accel.z = 0.9f * cos;
     Actor_PlaySfx_Flagged(&self->actor, NA_SE_EN_DODO_J_FIRE);
-    EffectSsDFire_Spawn(play, &self->jawPos, &velocity, &accel, 30, 22, 255 - (dimAlphaStep * 20), 20, 3, 8);
+    EffectSsDFire_Spawn(play, &self->bodyPartsPos[DINOFOS_BODYPART_JAW], &velocity, &accel, 30, 22,
+                        255 - (dimAlphaStep * 20), 20, 3, 8);
 
     end = DINOFOS_COLLIDER_FIRE_START_INDEX;
     for (i = ARRAY_COUNT(self->bodyAndFireColliderElements) - DINOFOS_COLLIDER_FIRE_START_INDEX; i > 0; i--) {
@@ -156,9 +167,11 @@ void EnDinofos_BreatheFire(EnDinofos* self, PlayState* play) {
         fireRotY =
             (s32)(Math_CosF((self->attackTimer + ((i - 5) << 1)) * (M_PIf / 30)) * 0x2C00) + self->actor.shape.rot.y;
 
-        dim->worldSphere.center.x = self->jawPos.x + dim->modelSphere.center.z * Math_SinS(fireRotY);
-        dim->worldSphere.center.y = self->jawPos.y + dim->modelSphere.center.y;
-        dim->worldSphere.center.z = self->jawPos.z + dim->modelSphere.center.z * Math_CosS(fireRotY);
+        dim->worldSphere.center.x =
+            self->bodyPartsPos[DINOFOS_BODYPART_JAW].x + dim->modelSphere.center.z * Math_SinS(fireRotY);
+        dim->worldSphere.center.y = self->bodyPartsPos[DINOFOS_BODYPART_JAW].y + dim->modelSphere.center.y;
+        dim->worldSphere.center.z =
+            self->bodyPartsPos[DINOFOS_BODYPART_JAW].z + dim->modelSphere.center.z * Math_CosS(fireRotY);
     }
 
     if (self->attackTimer != 0) {
@@ -167,4 +180,152 @@ void EnDinofos_BreatheFire(EnDinofos* self, PlayState* play) {
         EnDinofos_SetupEndBreatheFire(self, play);
     }
 }
+
+void EnDinofos_SetupIdle(EnDinofos* self) {
+    Animation_MorphToLoop(&self->skelAnime, EN_DINOFOS_ANIM_IDLE, -4.0f);
+    self->actionTimer = ((s32)Rand_ZeroFloat(20.0f) + 40) * 3.0f / 2.0f + 0.5f;
+    self->idleTimer = 45;
+    self->actor.speed = 0.0f;
+    self->actor.world.rot.y = self->actor.shape.rot.y;
+    EnDinofos_EnableBumperCollision(self);
+    self->actionFunc = EnDinofos_Idle;
+}
+
+static void EnDinofos_ThawIfFrozen(EnDinofos* self, PlayState* play) {
+    if (self->drawDmgEffType == ACTOR_DRAW_DMGEFF_FROZEN_NO_SFX) {
+        self->drawDmgEffType = ACTOR_DRAW_DMGEFF_FIRE;
+        self->bodyAndFireCollider.base.colMaterial = COL_MATERIAL_HIT0;
+        self->drawDmgEffAlpha = 0.0f;
+        Actor_SpawnIceEffects(play, &self->actor, self->bodyPartsPos, DINOFOS_BODYPART_MAX, 2, 0.3f, 0.2f);
+        self->actor.flags |= ACTOR_FLAG_HOOKSHOT_PULLS_PLAYER;
+    }
+}
+
+static void EnDinofos_SetupDie(EnDinofos* self) {
+    FUN_0050f550(&self->skelAnime, EN_DINOFOS_ANIM_DIE);
+    self->actor.flags &= ~ACTOR_FLAG_ATTENTION_ENABLED;
+    Actor_PlaySfx(&self->actor, NA_SE_EN_RIZA_DEAD);
+    self->actor.world.rot.y = self->actor.shape.rot.y;
+    self->actor.speed = 0.0f;
+    self->actionFunc = EnDinofos_Die;
+}
+
+static void EnDinofos_SetupPlayCutscene(EnDinofos* self) {
+    CutsceneManager_Queue(self->actor.csId, 1);
+    self->actionFunc = EnDinofos_PlayCutscene;
+}
+
+void EnDinofos_Stunned(EnDinofos* self, PlayState* play) {
+    if (self->stunTimer != 0) {
+        self->stunTimer--;
+    }
+
+    if (self->stunTimer == 0) {
+        EnDinofos_ThawIfFrozen(self, play);
+        if (self->actor.colChkInfo.health == 0) {
+            if (self->actor.csId == CS_ID_NONE) {
+                EnDinofos_SetupDie(self);
+            } else {
+                EnDinofos_SetupPlayCutscene(self);
+            }
+        } else if (EnDinofos_IsFacingPlayer(self) && (self->actor.xzDistToPlayer < 100.0f)) {
+            EnDinofos_SetupStartBreatheFire(self);
+        } else {
+            EnDinofos_ChooseAction(self, play);
+        }
+    }
+}
+
+static void EnDinofos_EndCutscene(EnDinofos* self, PlayState* play) {
+    if (self->subCamId != SUB_CAM_ID_DONE) {
+        Camera* subCam = Play_GetCamera(play, self->subCamId);
+
+        Play_SetCameraAtEye(play, CAM_ID_MAIN, &subCam->at, &subCam->eye);
+        self->subCamId = SUB_CAM_ID_DONE;
+        CutsceneManager_Stop(self->actor.csId);
+        if (self->actor.colChkInfo.health == 0) {
+            Player_SetCsAction(play, &self->actor, PLAYER_CSACTION_END);
+        }
+    }
+}
+
+void EnDinofos_Die(EnDinofos* self, PlayState* play) {
+    if (SkelAnime_Update(&self->skelAnime)) {
+        s32 envColorAlpha = self->envColorAlpha - 10;
+
+        if (self->actor.category == ACTORCAT_ENEMY) {
+            Actor_ChangeCategory(play, &play->actorCtx, &self->actor, ACTORCAT_PROP);
+            EnDinofos_EndCutscene(self, play);
+        }
+
+        if (envColorAlpha <= 0) {
+            Actor_Kill(&self->actor);
+            self->envColorAlpha = 0;
+        } else {
+            self->envColorAlpha = envColorAlpha;
+        }
+
+        if (self->drawDmgEffAlpha > 0.0f) {
+            self->drawDmgEffAlpha = self->envColorAlpha * (1.0f / 255.0f);
+        }
+
+        self->actor.shape.shadowAlpha = self->envColorAlpha;
+    } else if (FUN_0022dc60(&self->skelAnime, 20.0f, 2.0f / 3)) {
+        Actor_PlaySfx(&self->actor, NA_SE_EN_GERUDOFT_DOWN);
+    }
+
+    if (FUN_0022dc60(&self->skelAnime, 19.0f, 2.0f / 3) && (self->actor.depthInWater > 0.0f) &&
+        (self->actor.depthInWater < 10.0f)) {
+        Actor_PlaySfx(&self->actor, 0x100025E); // MM3D only; the sound is not identified
+    }
+}
+
+#ifdef NON_MATCHING
+// 1 word off: the game stores subCamAt.z (a core-register copy) through self + 0x800, ours through self.
+static void EnDinofos_SetupIntroCutsceneBeforeFall(EnDinofos* self, PlayState* play) {
+    Camera* subCam = Play_GetCamera(play, self->subCamId);
+    Player* player = GET_PLAYER(play);
+    Vec3f diffToPlayer;
+
+    FUN_0046bf8c(&self->skelAnime, EN_DINOFOS_ANIM_JUMP, 1.0f, FUN_00240c08(&self->skelAnime, EN_DINOFOS_ANIM_JUMP),
+                 FUN_00240c08(&self->skelAnime, EN_DINOFOS_ANIM_JUMP), ANIMMODE_ONCE, 0.0f);
+    func_800BE33C(&subCam->eye, &subCam->at, &self->subCamRot, true);
+    Math_Vec3f_Diff(&self->actor.world.pos, &player->actor.world.pos, &diffToPlayer);
+    self->subCamEye.x = player->actor.world.pos.x + (0.4f * diffToPlayer.x);
+    self->subCamEye.y = player->actor.world.pos.y + 5.0f;
+    self->subCamEye.z = player->actor.world.pos.z + (0.4f * diffToPlayer.z);
+    CopyF32(&self->subCamAt.x, &self->actor.world.pos.x);
+    self->subCamAt.y = self->actor.focus.pos.y - 400.0f;
+    CopyF32(&self->subCamAt.z, &self->actor.world.pos.z);
+    self->subCamEyeStep = Math_Vec3f_DistXYZ(&subCam->eye, &self->subCamEye) * (1.0f / 30);
+    self->subCamAtStep = Math_Vec3f_DistXYZ(&subCam->at, &self->subCamAt) * (1.0f / 30);
+    self->cutsceneTimer = 30;
+    self->actionFunc = EnDinofos_IntroCutsceneBeforeFall;
+}
+
+void EnDinofos_PlayCutscene(EnDinofos* self, PlayState* play) {
+    if (CutsceneManager_IsNext(self->actor.csId, 0)) {
+        if (self->actor.colChkInfo.health == 0) {
+            CutsceneManager_Start(self->actor.csId, &self->actor);
+            Player_SetCsAction(play, &self->actor, PLAYER_CSACTION_WAIT);
+        } else {
+            CutsceneManager_StartWithPlayerCs(self->actor.csId, &self->actor);
+        }
+        self->subCamId = CutsceneManager_GetCurrentSubCamId(self->actor.csId);
+        if (self->actor.colChkInfo.health == 0) {
+            Vec3f subCamEye;
+
+            subCamEye.x = (Math_SinS(self->actor.shape.rot.y) * 150.0f) + self->actor.focus.pos.x;
+            CopyF32(&subCamEye.y, &self->actor.focus.pos.y);
+            subCamEye.z = (Math_CosS(self->actor.shape.rot.y) * 150.0f) + self->actor.focus.pos.z;
+            Play_SetCameraAtEye(play, self->subCamId, &self->actor.focus.pos, &subCamEye);
+            EnDinofos_SetupDie(self);
+        } else {
+            EnDinofos_SetupIntroCutsceneBeforeFall(self, play);
+        }
+    } else {
+        CutsceneManager_Queue(self->actor.csId, 1);
+    }
+}
+#endif
 }

@@ -15,6 +15,8 @@
 #define ENHORSE_FLAG_19 (1 << 19)
 #define ENHORSE_FLAG_29 (1 << 29)
 
+#define ENHORSE_ANIM_IDLE 0
+#define ENHORSE_ANIM_WHINNY 1
 #define ENHORSE_ANIM_WALK 4
 #define ENHORSE_ANIM_TROT 5
 #define ENHORSE_ANIM_GALLOP 7 // mm's 6
@@ -24,6 +26,7 @@
 
 #define NA_SE_EV_HORSE_RUN 0x100025A
 #define NA_SE_EV_KID_HORSE_RUN 0x1000299
+#define NA_SE_EV_HORSE_GROAN 0x100026C
 
 #define ENHORSE_ANIM_LINK_CHILD_00BDE0 ((struct AnimationHeader*)21) // mm's object_horse_link_child_Anim_00BDE0
 
@@ -44,6 +47,8 @@ typedef struct EnHorse {
     /* 0x1108 */ s32 inRace;
     /* 0x110C */ char unk_110C[0x6C];
     /* 0x1178 */ s32 cueChannel;
+    /* 0x117C */ char unk_117C[0x4];
+    /* 0x1180 */ s32 unk_538; // OBJ_UM_ANIM_*: the animation Obj_Um's cart asks of the horse pulling it
 } EnHorse;
 
 #ifdef __cplusplus
@@ -57,6 +62,8 @@ void EnHorse_StartMovingAnimation(EnHorse* self, u8 animIndex, f32 morphFrames, 
 s32 EnHorse_PlayerCanMove(EnHorse* self, PlayState* play);                                        // 0x3CEE44
 void func_8088424C(EnHorse* self, PlayState* play, CsCmdActorCue* cue);                           // 0x2696D4
 void FUN_0032ce50(EnHorse* self, PlayState* play, CsCmdActorCue* cue); // 0x32CE50, a copy of func_8088424C
+void EnHorse_IdleAnimSounds(EnHorse* self, PlayState* play);           // 0x4E2758
+void func_80884A40(EnHorse* self, PlayState* play);                    // 0x4B8630
 
 #ifdef __cplusplus
 }

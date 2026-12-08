@@ -14,6 +14,12 @@ typedef enum ShopItem {
     /* 0x02 */ SI_POTION_BLUE = 2
 } ShopItem;
 
+// MM3D reads only isEnabled, at mm's offset.
+typedef struct StickDirectionPrompt {
+    /* 0x00 */ char unk_00[0x34];
+    /* 0x34 */ s32 isEnabled;
+} StickDirectionPrompt; // size = 0x38
+
 // mm's itemParams is at 0x1C2.
 struct EnGirlA;
 
@@ -21,7 +27,11 @@ typedef void (*EnGirlARestockFunc)(PlayState*, struct EnGirlA*);
 
 typedef struct EnGirlA {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x60];
+    /* 0x1F8 */ char unk_1F8[0x50];
+    /* 0x248 */ u16 choiceTextId;
+    /* 0x24A */ char unk_24A[0x6];
+    /* 0x250 */ s16 isOutOfStock;
+    /* 0x252 */ char unk_252[0x6];
     /* 0x258 */ EnGirlARestockFunc restockFunc;
     /* 0x25C */ char unk_25C[0x16];
     /* 0x272 */ s16 itemParams;

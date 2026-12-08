@@ -161,6 +161,7 @@ s32 BgCheck_SphVsFirstPolyImpl(CollisionContext* colCtx, u16 xpFlags, CollisionP
                                Vec3f* center, f32 radius, struct Actor* actor, u16 bciFlags);    // 0x22CA20
 struct CutsceneEntry* CutsceneManager_GetCutsceneEntry(s16 csId);                                // 0x20F804
 s32 Cutscene_IsCueInChannel(struct PlayState* play, u16 cueType);                                // 0x296ADC
+struct Actor* Item_DropCollectible2(struct PlayState* play, Vec3f* spawnPos, u32 params);        // 0x5478D4
 s32 Cutscene_GetCueChannel(struct PlayState* play, u16 cueType);                                 // 0x2B4EA8
 void Cutscene_ActorTranslateAndYaw(struct Actor* actor, struct PlayState* play, s32 cueChannel); // 0x296A54
 void Actor_PlaySfx(struct Actor* actor, u32 sfxId); // 0x226000: MM3D's sound ids are wider than the N64 game's u16
@@ -227,6 +228,7 @@ void Actor_SetColorFilter(struct Actor* actor, u32 colorFlag, u16 colorIntensity
                           u16 duration);                                    // 0x51E384
 void Enemy_StartFinishingBlow(struct PlayState* play, struct Actor* actor); // 0x389A88
 void func_800BE504(struct Actor* actor, ColliderCylinder* cyl);             // 0x4AB810
+void func_800BE33C(Vec3f* arg0, Vec3f* arg1, Vec3s* dst, s32 arg3);         // 0x4B0F28
 void Actor_SpawnIceEffects(struct PlayState* play, struct Actor* actor, Vec3f bodyPartsPos[], s32 bodyPartsCount,
                            s32 effectsPerBodyPart, f32 scale, f32 scaleRange); // 0x3F0720
 void EffectSsKirakira_SpawnDispersed(struct PlayState* play, Vec3f* pos, Vec3f* velocity, Vec3f* accel,
@@ -413,6 +415,8 @@ void Audio_MuteSeqPlayerBgmSub(s8 isMuted);                                     
 f32 FUN_004d19ec(SkelAnime* skelAnime); // 0x4D19EC
 s32 Collider_SetSphere(struct PlayState* play, ColliderSphere* sphere, struct Actor* actor,
                        ColliderSphereInit* src); // 0x2B4C70
+s32 SubS_ChangeAnimationByInfoS(SkelAnime* skelAnime, AnimationInfoS* animationInfo,
+                                s32 animIndex); // 0x26F484
 // MM3D's animation change for the scrubs: the 0x10-byte entry's change (0x26F484), then a flag on the
 // skeleton for one entry.
 void FUN_00315444(SkelAnime* skelAnime, AnimationInfoS* animationInfo, s32 animIndex);      // 0x315444
@@ -465,7 +469,17 @@ struct CollisionHeader* FUN_0060a6f8(void* object, s32 index);   // 0x60A6F8: an
 void FUN_001f4fec(struct Actor* actor, struct PlayState* play, void** arg2, s32 arg3,
                   s32 arg4); // 0x1F4FEC (MM3D only: ObjOshihiki_Init hands it the block's unk_210)
 
-void Scene_SetExitFade(struct PlayState* play);                                                 // 0x22A5E8
+void FUN_001b654c(void* arg0, s32 arg1);  // 0x1B654C (MM3D only; EnKusa_Init passes 0)
+s32 FUN_00406344(struct PlayState* play); // 0x406344 (MM3D only: 3 once every 30 frames, else 1)
+void FUN_003f3338(struct PlayState* play, Vec3f* pos, Vec3f* velocity, Vec3f* arg3, s16 gravity, s16 arg5, s16 arg6,
+                  s16 arg7, s16 arg8, s16 scale, s16 arg10, s16 arg11, s32 life, s16 colorIdx,
+                  s32 arg14); // 0x3F3338 (MM3D's leaf fragment spawner, EnKusa_SpawnFragments)
+void FUN_0038e438(struct PlayState* play, Vec3f* pos, Vec3f* velocity, Vec3f* arg3, s16 gravity, s16 arg5, s16 arg6,
+                  s16 arg7, s16 arg8, s16 scale, s16 arg10, s16 arg11, s32 life, s16 colorIdx, s32 arg14,
+                  s32 arg15);                   // 0x38E438 (MM3D's bush fragment spawner, EnKusa_SpawnFragments)
+void FUN_004d196c(void* owner, ...);            // 0x4D196C: frees each model slot (void**) up to NULL
+void FUN_0061c1bc(Camera* camera, s32 set);     // 0x61C1BC: sets or clears the camera's +0x144 bit 4
+void Scene_SetExitFade(struct PlayState* play); // 0x22A5E8
 s32 Play_SetCameraAtEyeUp(struct PlayState* play, s16 camId, Vec3f* at, Vec3f* eye, Vec3f* up); // 0x4A758C
 s32 Player_UpdateOverrideInput(struct PlayState* play, struct PlayerOverrideInputEntry* entry,
                                f32 distXZRange);                               // 0x449F4C
@@ -594,6 +608,9 @@ f32 Math_Vec3f_StepToXZ(Vec3f* start, Vec3f* target, f32 speed); // 0x1EBE4C
 f32 Math_Vec3f_StepTo(Vec3f* start, Vec3f* target, f32 speed);   // 0x26BE74
 void Math_Vec3s_ToVec3f(Vec3f* dest, Vec3s* src);
 f32 Math3D_Vec3fDistSq(Vec3f* a, Vec3f* b); // 0x1CF034
+
+// MM3D only: func_808B921C's warp waits while it returns nonzero.
+s32 FUN_002f4990(void); // 0x2F4990
 
 #ifdef __cplusplus
 }

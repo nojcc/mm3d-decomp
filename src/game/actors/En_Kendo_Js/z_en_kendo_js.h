@@ -11,13 +11,25 @@ extern "C" {
 
 #define WEEKEVENTREG_RECEIVED_SWORDSMANS_SCHOOL_HEART_PIECE PACK_WEEKEVENTREG_FLAG(63, 0x20)
 
+struct EnKendoJs;
+
+typedef void (*EnKendoJsActionFunc)(struct EnKendoJs*, PlayState*);
+
 typedef struct EnKendoJs {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x574];
+    /* 0x1F8 */ char unk_1F8[0xE4];
+    /* 0x2DC */ EnKendoJsActionFunc actionFunc;
+    /* 0x2E0 */ char unk_2E0[0x478];
+    /* 0x758 */ Vec3s* pathPoints;
+    /* 0x75C */ char unk_75C[0x10];
     /* 0x76C */ s16 curTextId;
+    /* 0x76E */ char unk_76E[0x2];
+    /* 0x770 */ s16 numLogs;
 } EnKendoJs;
 
 void EnKendoJs_SetupMessageStateHandler(EnKendoJs* self, PlayState* play); // 0x4B9468
+void EnKendoJs_HandleMessageState(EnKendoJs* self, PlayState* play);       // 0x3FDA84
+void EnKendoJs_SpawnLog(EnKendoJs* self, PlayState* play, s32 position);   // 0x49E9A8
 
 #ifdef __cplusplus
 }

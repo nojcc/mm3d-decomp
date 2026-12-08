@@ -3,6 +3,7 @@
 #define MM3D_Z3DPLAY_H
 
 #include "types.h"
+#include "z3Dinput.h"
 #include "z3Dsave.h"
 #include "z3Dcutscene.h"
 #include "z3Dactor.h"
@@ -69,8 +70,9 @@ typedef struct EntranceEntry {
 } EntranceEntry;
 
 typedef struct GameState {
-    /* 0x00 */ char unk_00[0x30];
-} GameState; // size = 0x30 (at least)
+    /* 0x00 */ char unk_00[0x28];
+    /* 0x28 */ Input input[1]; // the pad's; mm has four
+} GameState;                   // size = 0x94 (at least)
 
 // A loaded object; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64object.h, MM3D's size.
 typedef struct ObjectEntry {
@@ -89,11 +91,7 @@ typedef struct ObjectContext {
 
 typedef struct PlayState {
     /* 0x0000 */ GameState state;
-    /* 0x0030 */ uint32_t buttonsHeld;    // pad bits; bit 12 passes through from the pad
-    /* 0x0034 */ uint32_t buttonsPressed; // pressed this frame; bit 3 is Start
-    /* 0x0038 */ char unk_0038[0x54];
-    /* 0x008C */ uint32_t buttonsPressed2; // the notebook's list reads it ORed with buttonsPressed (docs/ui.md)
-    /* 0x0090 */ char unk_0090[0xA8];
+    /* 0x0094 */ char unk_0094[0xA4];
     /* 0x0138 */ uint32_t frames; // the game state's ticks (counted by 0x106740), from 0 again in a new scene
     /* 0x013C */ char unk_013C[0xC];
     /* 0x0148 */ int16_t sceneNum;
@@ -145,7 +143,9 @@ typedef struct PlayState {
     /* 0x9438 */ ObjectContext objectCtx; // SubS_GetObjectSlot passes it to Object_GetSlot
     /* 0x94E8 */ char unk_94E8[0x2D78];
     /* 0xC260 */ int8_t roomNum; // the room in play
-    /* 0xC261 */ char unk_C261[0x4];
+    /* 0xC261 */ char unk_C261[0x2];
+    /* 0xC263 */ u8 roomType; // mm's roomCtx.curRoom.type: ROOM_TYPE_* (EnKusa_Update)
+    /* 0xC264 */ char unk_C264[0x1];
     /* 0xC265 */ u8 lensMode; // mm's roomCtx.curRoom.lensMode: LENS_MODE_*
     /* 0xC266 */ char unk_C266[0x1D6];
     /* 0xC43C */ s32 (*grabPlayer)(struct PlayState* play, struct Player* player, s32 arg2); // MM3D's third argument
@@ -185,7 +185,14 @@ typedef struct PlayState {
     /* 0xCAAC */ TransitionFade transitionFadeFlash; // drawn by TransitionFade_Draw after the transition
     /* 0xCAB8 */ char unk_CAB8[0x2B8];
     /* 0xCD70 */ s32 unk_CD70; // where MM3D keeps BgSinkaiKabe's file-level sCurrentPythonIndex, the next Deep Python's
-    /* 0xCD74 */ char unk_CD74[0x58];
+    /* 0xCD74 */ char unk_CD74[0x18];
+    /* 0xCD8C */ s16 rotSpeedXtarget; // where MM3D keeps EnKusa's file-level rotSpeedXtarget
+    /* 0xCD8E */ s16 rotSpeedX;       // where MM3D keeps EnKusa's file-level rotSpeedX
+    /* 0xCD90 */ s16 rotSpeedYtarget; // where MM3D keeps EnKusa's file-level rotSpeedYtarget
+    /* 0xCD92 */ s16 rotSpeedY;       // where MM3D keeps EnKusa's file-level rotSpeedY
+    /* 0xCD94 */ s16 D_809366B0;      // where MM3D keeps EnKusa's file-level D_809366B0, the bushes' count
+    /* 0xCD96 */ u8 D_809366B4;       // where MM3D keeps EnKusa's file-level D_809366B4, sway not yet set
+    /* 0xCD97 */ char unk_CD97[0x35];
     /* 0xCDCC */ s32 unk_CDCC; // where MM3D keeps EnGuardNuts's file-level D_80ABBE20, the guards' shared state
     /* 0xCDD0 */ char unk_CDD0[0xE];
     /* 0xCDDE */ s16 unk_CDDE; // where MM3D keeps EffKamejimaWave's file-level sVtxAlpha, the wave's alpha
@@ -201,6 +208,10 @@ typedef struct PlayState {
     /* 0xCE2C */ f32 unk_CE2C; // where MM3D keeps ObjNozoki's file-level D_80BA36B8, the distance its cart has gone
     /* 0xCE30 */ char unk_CE30[0x90];
     /* 0xCEC0 */ s32 unk_CEC0; // where MM3D keeps EnBat's file-level sNumberAttacking, the bats diving at the player
+    /* 0xCEC4 */ char unk_CEC4[0x2194];
+    /* 0xF058 */ s32 unk_F058; // where MM3D keeps ObjSkateblock's file-level D_80A22A10, the blocks the player is on
+    /* 0xF05C */ char unk_F05C[0x8];
+    /* 0xF064 */ s32 unk_F064; // where MM3D keeps EnBal's file-level sGetItemPending, a map is being given
 } PlayState;
 
 // From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64play.h.
