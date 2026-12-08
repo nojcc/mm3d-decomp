@@ -95,5 +95,6 @@
 // The sequence an object's sound plays in (Audio_PlayObjSoundBgm); from zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
 // include/tables/sequence_table.h.
 #define NA_BGM_GENERAL_SFX 0
+#define NA_BGM_MINI_BOSS 0x1000038 // the N64 game's 0x38
 
 #endif

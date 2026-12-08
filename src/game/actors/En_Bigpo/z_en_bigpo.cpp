@@ -13,7 +13,17 @@
  * sets unk20C first). EnBigpo_IdleFlying's hover cycle wraps at 60 with a sine step of M_PIf / 30 (mm's 40 and / 20),
  * and its random turn is scaled to 30 fps with STEP_30FPS (the macro calls Rand_Next and Rand_ZeroOne twice, as the
  * game does); its inlined EnBigpo_SetupSpinUp sets only angularVelocity, speed (before actionFunc, mm's after) and
- * actionFunc: MM3D's does not change the collider. */
+ * actionFunc: MM3D's does not change the collider.
+ * EnBigpo_SpawnCutsceneStage2, EnBigpo_SpawnCutsceneStage6 and EnBigpo_WarpingOut, with
+ * EnBigpo_RotateSpawnCutsceneFires, EnBigpo_LowerCutsceneSubCamera, EnBigpo_SpawnCutsceneStage3 and
+ * EnBigpo_SpawnCutsceneStage7 static (MM3D inlines them): the fires' offsets multiply the radius by the sine and
+ * cosine (mm the sine and cosine by the radius); stage 3 sets fireRadius and velocity.y before angularVelocity and
+ * actionFunc and plays EN_BIGPO_SFX_FIRES_GATHER at the Big Poe (mm plays none); stage 6 reads the alpha before it
+ * turns the Big Poe, steps it by 7 with thresholds 60, 120 and 255 (mm's 10, 90, 180 and 255), lowers velocity.y by
+ * 0.25f * 2 / 3 before angularVelocity by 0x55 (mm's 0x80, after), and draws with drawColor (0x880); stage 7's
+ * idleTimer is 23 (mm's 15) and it starts the mini-boss music with FUN_0043f6b4, which takes play;
+ * EnBigpo_WarpingOut slows the spin below 24 (mm's 16) and fades by 255 / 48 a frame (mm's 255 / 32).
+ */
 #include "game/actors/En_Bigpo/z_en_bigpo.h"
 
 extern "C" {
@@ -330,6 +340,116 @@ void EnBigpo_IdleFlying(EnBigpo* self, PlayState* play) {
     if (self->idleTimer == 0) {
         // poe's break is done, time to attack
         EnBigpo_SetupSpinUp(self);
+    }
+}
+
+static void EnBigpo_RotateSpawnCutsceneFires(EnBigpo* self) {
+    EnBigpoFireEffect* firePtr;
+    s32 i;
+
+    for (i = 0; i < ARRAY_COUNT(self->fires); i++) {
+        firePtr = &self->fires[i];
+        firePtr->pos.x = (self->fireRadius * Math_SinS(self->actor.shape.rot.y)) + self->actor.world.pos.x;
+        firePtr->pos.z = (self->fireRadius * Math_CosS(self->actor.shape.rot.y)) + self->actor.world.pos.z;
+        self->actor.shape.rot.y += 0x5555;
+    }
+}
+
+/*
+ * Lowers the position/eye of the camera during the Big Poe spawn cutscene
+ */
+static void EnBigpo_LowerCutsceneSubCamera(EnBigpo* self, PlayState* play) {
+    Camera* subCam;
+
+    if (self->subCamId != SUB_CAM_ID_DONE) {
+        subCam = Play_GetCamera(play, self->subCamId);
+        subCam->eye.y -= self->actor.velocity.y;
+        if (self->actor.velocity.y > 0.0f) {
+            subCam->eye.x -= 1.5f * Math_SinS(self->actor.yawTowardsPlayer);
+            subCam->eye.z -= 1.5f * Math_CosS(self->actor.yawTowardsPlayer);
+        }
+        Play_SetCameraAtEye(play, self->subCamId, &self->actor.focus.pos, &subCam->eye);
+    }
+}
+
+/*
+ * stage 3: switch to fires rotating
+ */
+static void EnBigpo_SpawnCutsceneStage3(EnBigpo* self) {
+    self->fireRadius = 200.0f;
+    self->actor.velocity.y = 0.0f;
+    self->angularVelocity = 0x1000;
+    self->actionFunc = EnBigpo_SpawnCutsceneStage4;
+    Audio_PlaySfx_AtPos(&self->actor.world.pos, EN_BIGPO_SFX_FIRES_GATHER);
+}
+
+/*
+ * stage 2: fires are growing to full size
+ */
+void EnBigpo_SpawnCutsceneStage2(EnBigpo* self, PlayState* play) {
+    if (Math_StepToF(&self->actor.scale.x, 0.01f, 0.001f)) {
+        EnBigpo_SpawnCutsceneStage3(self);
+    }
+    self->actor.scale.z = self->actor.scale.x;
+    self->actor.scale.y = ((0.01f - self->actor.scale.x) * 0.5f) + 0.01f;
+}
+
+/*
+ * stage 7:  big poe now fully visible
+ */
+static void EnBigpo_SpawnCutsceneStage7(EnBigpo* self, PlayState* play) {
+    self->idleTimer = 23;
+    if (self->storePrevBgm == false) {
+        FUN_0043f6b4(play, NA_BGM_MINI_BOSS);
+        self->storePrevBgm = true;
+    }
+    self->actionFunc = EnBigpo_SpawnCutsceneStage8;
+}
+
+/*
+ * stage 6:  big poe becoming more visible in the flames
+ *           and flames dissapearing
+ */
+void EnBigpo_SpawnCutsceneStage6(EnBigpo* self, PlayState* play) {
+    s32 i;
+    s32 alphaPlus; // color alpha + 7
+
+    FUN_004cfab0(&self->skelAnime);
+    alphaPlus = self->drawColor.a + 7; // decrease transparency
+    self->actor.shape.rot.y += self->angularVelocity;
+    EnBigpo_RotateSpawnCutsceneFires(self);
+    if (alphaPlus >= 60) {
+        self->actor.velocity.y -= 0.25f * 2.0f / 3.0f;
+        self->angularVelocity -= 0x55;
+        if (alphaPlus >= 120) {
+            Math_ScaledStepToS(&self->actor.world.rot.y, 0, 0x180);
+        }
+    }
+    self->actor.world.pos.y += self->actor.velocity.y;
+
+    for (i = 0; i < ARRAY_COUNT(self->fires); i++) {
+        self->fires[i].pos.y += self->actor.velocity.y;
+    }
+
+    EnBigpo_LowerCutsceneSubCamera(self, play);
+    if (alphaPlus >= 255) {
+        self->drawColor.a = 255; // fully visible
+        EnBigpo_SpawnCutsceneStage7(self, play);
+    } else {
+        self->drawColor.a = alphaPlus;
+    }
+}
+
+void EnBigpo_WarpingOut(EnBigpo* self, PlayState* play) {
+    DECR(self->idleTimer);
+    self->actor.shape.rot.y += self->angularVelocity;
+    if (self->idleTimer < 24) {
+        Math_ScaledStepToS(&self->angularVelocity, 0, 0x200);
+    }
+    self->drawColor.a = self->idleTimer * (255.0f / 48.0f);
+    if (self->idleTimer == 0) {
+        self->drawColor.a = 0; // fully invisible
+        EnBigpo_SetupWarpIn(self, play);
     }
 }
 }

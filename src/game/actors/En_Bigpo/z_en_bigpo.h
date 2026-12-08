@@ -24,7 +24,8 @@ typedef enum EnBigpoType {
 #define EN_BIGPO_ANIM_AWAKEN_STRETCH 5                   // mm's gBigPoeAwakenStretchAnim, an index
 
 #define NA_SE_EN_STALKIDS_APPEAR 0x10004DB
-#define NA_SE_EN_PO_FLY 0x10004D9 // SFX_FLAG folded in
+#define NA_SE_EN_PO_FLY 0x10004D9           // SFX_FLAG folded in
+#define EN_BIGPO_SFX_FIRES_GATHER 0x1000769 // MM3D's, as the fires start circling (stage 3); mm plays none there
 
 // A step scaled from mm's 20 frames a second to MM3D's 30, rounded half away from zero.
 #define STEP_30FPS(x) (((x) > 0) ? (s32)((x) * 2.0f / 3.0f + 0.5f) : (s32)((x) * 2.0f / 3.0f - 0.5f))
@@ -41,16 +42,20 @@ typedef struct EnBigpo {
     /* 0x298 */ Color_RGBA8 mainColor;
     /* 0x29C */ char unk_29C[0x530];
     /* 0x7CC */ EnBigpoActionFunc actionFunc;
-    /* 0x7D0 */ char unk_7D0[0x2];
+    /* 0x7D0 */ u8 storePrevBgm;
+    /* 0x7D1 */ char unk_7D1[0x1];
     /* 0x7D2 */ s16 idleTimer;
     /* 0x7D4 */ s16 unk208;
     /* 0x7D6 */ s16 angularVelocity;
     /* 0x7D8 */ s16 unk20C;
-    /* 0x7DA */ char unk_7DA[0x4];
+    /* 0x7DA */ s16 subCamId;
+    /* 0x7DC */ s16 switchFlag;
     /* 0x7DE */ s16 hoverHeightCycleTimer;
-    /* 0x7E0 */ char unk_7E0[0x4];
+    /* 0x7E0 */ f32 fireRadius; // distance from center during conjunction cutscene
     /* 0x7E4 */ f32 savedHeight;
-    /* 0x7E8 */ char unk_7E8[0xBC];
+    /* 0x7E8 */ char unk_7E8[0x98];
+    /* 0x880 */ Color_RGBA8 drawColor; // mm's mainColor, as DrawMainBigpo draws it (AdjustPoAlpha's is at 0x298)
+    /* 0x884 */ char unk_884[0x20];
     /* 0x8A4 */ ColliderCylinder collider;
     /* 0x8FC */ char unk_8FC[0x44];
     /* 0x940 */ EnBigpoFireEffect fires[3];
@@ -77,6 +82,11 @@ void EnBigpo_DrawMainBigpo(Actor* thisx, PlayState* play);        // 0x3F62AC
 void EnBigpo_WarpingIn(EnBigpo* self, PlayState* play);           // 0x26FFA4
 void EnBigpo_UpdateFire(Actor* thisx, PlayState* play);           // 0x500FD4
 void EnBigpo_Die(EnBigpo* self, PlayState* play);                 // 0x4AEF8C
+void EnBigpo_SpawnCutsceneStage2(EnBigpo* self, PlayState* play); // 0x37CD40
+void EnBigpo_SpawnCutsceneStage4(EnBigpo* self, PlayState* play); // 0x2FBC6C
+void EnBigpo_SpawnCutsceneStage6(EnBigpo* self, PlayState* play); // 0x3BD1F8
+void EnBigpo_SpawnCutsceneStage8(EnBigpo* self, PlayState* play); // 0x490DFC
+void EnBigpo_DrawCircleFlames(Actor* thisx, PlayState* play);     // 0x4B669C
 
 #ifdef __cplusplus
 }

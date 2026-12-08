@@ -88,6 +88,9 @@ s32 Math3D_TriChkPointParaXImpl(Vec3f* v0, Vec3f* v1, Vec3f* v2, f32 y, f32 z, f
                                 f32 nx); // 0x217E80
 s32 Math3D_TriLineIntersect(Vec3f* v0, Vec3f* v1, Vec3f* v2, f32 nx, f32 ny, f32 nz, f32 originDist, Vec3f* linePointA,
                             Vec3f* linePointB, Vec3f* intersect, s32 fromFront);
+// Where mm calls Math3D_LineSegVsPlane (Math3D_TriLineIntersect).
+s32 FUN_001d8ce4(f32 nx, f32 ny, f32 nz, f32 originDist, Vec3f* linePointA, Vec3f* linePointB, Vec3f* intersect,
+                 s32 fromFront); // 0x1D8CE4
 void Math_Vec3f_Scale(Vec3f* vec, f32 scale);
 void Math_Vec3f_ScaleAndStore(Vec3f* vec, f32 scale, Vec3f* dest);
 void Math_Vec3f_Lerp(Vec3f* a, Vec3f* b, f32 t, Vec3f* dest);
@@ -164,9 +167,12 @@ void Actor_GetScreenPos(struct PlayState* play, struct Actor* actor, s16* posX, 
 void Actor_GetClosestPosOnPath(Vec3s* points, s32 numPoints, Vec3f* srcPos, Vec3f* dstPos, s32 isPathLoop); // 0x4DD77C
 s32 SurfaceType_GetConveyorSpeed(CollisionContext* colCtx, CollisionPoly* poly, s32 bgId); // 0x1E0F6C, a ConveyorSpeed
 f32 Math3D_DistPlaneToPos(f32 nx, f32 ny, f32 nz, f32 originDist, Vec3f* p);               // 0x1ECC64
+f32 Math3D_PlaneF(f32 nx, f32 ny, f32 nz, f32 originDist, Vec3f* pos);                     // 0x32D754
+f32 Math3D_Dist1D(f32 a, f32 b);                                                           // 0x3B0A78
 s32 func_800BE184(struct PlayState* play, struct Actor* actor, f32 xzDist, s16 arg3, s16 arg4, s16 arg5); // 0x37008C
 void Actor_PlaySfx_Flagged(struct Actor* actor, u32 sfxId);                                               // 0x3C3268
 void func_800B8D50(struct PlayState* play, struct Actor* actor, f32 arg2, s16 arg3, f32 arg4, u32 arg5);  // 0x503AC8
+void func_800B8D98(struct PlayState* play, struct Actor* actor, f32 arg2, s16 arg3, f32 arg4);            // 0x4EFDBC
 void func_80169FDC(struct PlayState* play); // 0x227CB4, the void-out respawn
 // Where mm calls Animation_Change with an animation that MM3D holds by handle: it reads the animation through the
 // handle and changes to it with ANIMTAPER_NONE.
@@ -430,6 +436,8 @@ f32 OLib_Vec3fDist(Vec3f* a, Vec3f* b);                       // 0x1BF4A8
 struct Vec3f* FUN_0022323c(struct Player* player, s32 index); // 0x22323C: &player->bodyPartsPos[index]
 void FUN_004c3660(void* blure);                               // 0x4C3660 (MM3D only: on a blure effect)
 void FUN_00226120(MtxF* mtx, s32 mode, f32 rad);              // 0x226120 (Matrix_RotateY on a matrix of the caller's)
+void FUN_00224540(Vec3f* dest, MtxF* mtx, Vec3f* src);        // 0x224540 (Matrix_MultVec3f on a matrix of the caller's)
+void FUN_0043f6b4(struct PlayState* play, u32 seqId);         // 0x43F6B4
 void Scene_SetExitFade(struct PlayState* play);               // 0x22A5E8
 s32 Play_SetCameraAtEyeUp(struct PlayState* play, s16 camId, Vec3f* at, Vec3f* eye, Vec3f* up); // 0x4A758C
 s32 Player_UpdateOverrideInput(struct PlayState* play, struct PlayerOverrideInputEntry* entry,
