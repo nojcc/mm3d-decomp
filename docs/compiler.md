@@ -141,7 +141,23 @@ of 497 on the placed C would replace b82.
 **Stock 5.04 builds do not start under wibo.** The unmodified `armcc.exe` of 5.04 b27, 5.04 update 1 (b49)
 and 5.04 update 2 (b82) all stop at `wibo: call reached missing import PathRemoveFileSpecA from shlwapi`,
 right after `GetModuleFileNameA`, under wibo 1.2.0. The archive's b82 differs from the stock b82 in 7 bytes
-and never reaches that call. So b27 and b49, the builds whose library 1.0 links, cannot be tested here.
+and never reaches that call. A b27 `armcc.exe` changed in the same 7 places runs (`--vsn`: armcc [5040027]).
+
+**5.04 b27 against today's C.** Version 1.0 links the 5.04 b27 or update 1 (b49) library, 1.1 the b82 one,
+so b27 was tested with the build's flags and unchanged C:
+
+- The probe gives vldr, vldr, vldr, as b82 does. The 10 candidates blocked only by a float copy and the 37
+  near misses 1 to 3 words off below come out word for word as with b82: none matches.
+- `flag_probe.py --armcc` finds 4 of 929 placed functions that differ: `EnTrt_Goodbye`, `func_80B9765C`,
+  `func_80B991E4` (2 words each) and `MsgEvent_CheckDay` (21).
+- The first three are among the functions 1.1 changed. Against 1.0's code at their 1.0 addresses, b27's
+  output is 0 words off and b82's 2; against 1.1, b82's is 0 and b27's 2. The 1.0 to 1.1 change in them is
+  the compiler change, b27 (or a build like it) to b82, from the same C.
+- `MsgEvent_CheckDay` is the same in 1.0 and 1.1, and b82 matches both; b27 is 15 words off both. So 1.0's
+  compiler is not b27 exactly. Update 1 (b49) fits what is known so far, if it already makes b82's choice
+  there; a modified b49 would settle it.
+
+The float copies are not explained by any 5.04 build tested: b27 and b82 both keep a copied float in VFP.
 
 **4.1 b1049 against today's C.** Recompiled with the build's flags, unchanged C, measured with
 `tools/words_off.py` (the b1049 used is decomp.me's `platforms/n3ds/armcc_41_1049` image, byte-identical to
