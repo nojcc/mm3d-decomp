@@ -23,7 +23,18 @@ typedef struct ObjBean {
     /* 0x26C */ s16 unk_1B0;
     /* 0x26E */ s16 unk_1B2;
     /* 0x270 */ s8 unk_1B4;
-    /* 0x271 */ char unk_271[0x37];
+    /* 0x271 */ char unk_271[0x7];
+    /* 0x278 */ Vec3f unk_1BC;
+    /* 0x284 */ f32 unk_1C8;
+    /* 0x288 */ f32 unk_1CC;
+    /* 0x28C */ f32 unk_1D0;
+    /* 0x290 */ Vec3s* pathPoints;
+    /* 0x294 */ s16 unk_1D8;
+    /* 0x296 */ s16 unk_1DA;
+    /* 0x298 */ s16 unk_1DC;
+    /* 0x29A */ char unk_29A[0xC];
+    /* 0x2A6 */ u8 unk_1E4; // mm's s32
+    /* 0x2A7 */ char unk_2A7[0x1];
     /* 0x2A8 */ ObjBeanUnkFunc unk_1E8;
     /* 0x2AC */ s16 unk_1EC;
     /* 0x2AE */ char unk_2AE[0x2];
@@ -38,6 +49,8 @@ typedef struct ObjBean {
     /* 0x2C0 */ u8 unk_200; // mm's unk_200
 } ObjBean;                  // size = 0x2C1 (at least)
 
+#define OBJBEAN_GET_PATH_INDEX(thisx) (((thisx)->params >> 8) & 0x3F)
+
 void func_80936F24(ObjBean* self);                  // 0x4C2A80
 void func_80938804(ObjBean* self);                  // 0x3C15FC
 void func_80938780(ObjBean* self, PlayState* play); // 0x4C51A8
@@ -46,6 +59,9 @@ void func_80937CA0(ObjBean* self);                  // 0x260638
 void func_80937FB0(ObjBean* self);                  // 0x4B0110
 void func_80938AD8(ObjBean* self, PlayState* play); // 0x492830
 void func_80938E00(Actor* thisx, PlayState* play);  // 0x407D00
+void func_80938834(ObjBean* self, PlayState* play); // 0x2AE15C
+void func_80938A5C(ObjBean* self, PlayState* play); // 0x41855C
+void func_80938298(ObjBean* self, PlayState* play); // 0x418628
 
 #ifdef __cplusplus
 }

@@ -62,8 +62,11 @@
 #define EQUIP_TYPE_SWORD 0
 #define EQUIP_TYPE_SHIELD 1
 #define EQUIP_VALUE_SHIELD_NONE 0
+#define EQUIP_VALUE_SHIELD_HERO 1
+// MM3D reads the mask first, where mm reads the equipment first: func_808FA4F4 (En_Rr) matches only so (FUN_002b8a4c,
+// En_GirlA, matches either way).
 #define GET_CUR_EQUIP_VALUE(equip) \
-    ((gCommonData.save.equipment.swordShield & gEquipMasks[equip]) >> gEquipShifts[equip])
+    ((gEquipMasks[equip] & gCommonData.save.equipment.swordShield) >> gEquipShifts[equip])
 #define GET_CUR_UPG_VALUE(upg) ((gCommonData.save.upgrades & gUpgradeMasks[upg]) >> gUpgradeShifts[upg])
 
 #define UPGRADE_LEVELS 4

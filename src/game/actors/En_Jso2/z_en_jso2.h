@@ -22,11 +22,14 @@ typedef struct EnJso2 {
     /* 0x65A4 */ EnJso2ActionFunc actionFunc;
     /* 0x65A8 */ char unk_65A8[0x8];
     /* 0x65B0 */ s16 action;
-    /* 0x65B2 */ char unk_65B2[0x4];
+    /* 0x65B2 */ s16 circlingAngle;
+    /* 0x65B4 */ s16 circlingAngularVelocity;
     /* 0x65B6 */ s16 attackMovementTimer;
-    /* 0x65B8 */ char unk_65B8[0x4];
+    /* 0x65B8 */ char unk_65B8[0x2];
+    /* 0x65BA */ s16 attackTimer;
     /* 0x65BC */ s16 timer;
-    /* 0x65BE */ char unk_65BE[0xE];
+    /* 0x65BE */ char unk_65BE[0xA];
+    /* 0x65C8 */ s32 type;
     /* 0x65CC */ s16 drawDmgEffAlpha;
     /* 0x65CE */ s16 drawDmgEffType;
     /* 0x65D0 */ char unk_65D0[0x30];
@@ -38,31 +41,66 @@ typedef struct EnJso2 {
     /* 0x669D */ u8 slashHitSomething;
     /* 0x669E */ char unk_669E[0x2];
     /* 0x66A0 */ f32 animEndFrame;
-    /* 0x66A4 */ char unk_66A4[0x4EB0];
+    /* 0x66A4 */ f32 scale;
+    /* 0x66A8 */ char unk_66A8[0x4EAC];
     /* 0xB554 */ Vec3f knockbackVelocity;
     /* 0xB560 */ char unk_B560[0x90];
     /* 0xB5F0 */ ColliderCylinder bodyCollider;
     /* 0xB648 */ ColliderQuad rightSwordCollider;
     /* 0xB6C8 */ ColliderQuad leftSwordCollider;
+    /* 0xB748 */ char unk_B748[0x4];
+    /* 0xB74C */ s16 cutsceneTimer;
+    /* 0xB74E */ s16 cutsceneState; // mm's union with appearState
+    /* 0xB750 */ s16 subCamId;
+    /* 0xB752 */ char unk_B752[0x2];
+    /* 0xB754 */ f32 subCamFov;
+    /* 0xB758 */ f32 subCamFovNext;
 } EnJso2;
 
+#define EN_JSO2_ACTION_SPIN_BEFORE_ATTACK 5
 #define EN_JSO2_ACTION_DASH_ATTACK 6
+#define EN_JSO2_ACTION_SLASH 7
+#define EN_JSO2_ACTION_SPIN_ATTACK 8
 #define EN_JSO2_ACTION_WAIT_AFTER_SLASH 9
 #define EN_JSO2_ACTION_JUMP_BACK 12
+#define EN_JSO2_ACTION_BLOW_UP 14
+#define EN_JSO2_ACTION_FALL_FROM_TELEPORT 16
 
+#define EN_JSO2_ANIM_DASH_ATTACK 0
+#define EN_JSO2_ANIM_SLASH_START 1
 #define EN_JSO2_ANIM_SLASH_LOOP 2
 #define EN_JSO2_ANIM_JUMP_BACK 3
 #define EN_JSO2_ANIM_LOOK_AROUND 12
+#define EN_JSO2_ANIM_SPIN_ATTACK 14
+#define EN_JSO2_COLLAPSE 19 // mm's name
+
+#define EN_JSO2_TYPE_LIGHT_ARROW_ROOM 0
+
+#define EN_JSO2_DEATH_CS_STATE_STARTED 0
 
 #define NA_SE_EN_ANSATSUSYA_ENTRY 0x100047A  // SFX_FLAG folded in
 #define NA_SE_EN_ANSATSUSYA_DASH_2 0x1000626 // SFX_FLAG folded in
+#define NA_SE_EN_ANSATSUSYA_MOVING 0x1000625 // SFX_FLAG folded in
+#define NA_SE_EN_ANSATSUSYA_CRYING 0x1000628 // SFX_FLAG folded in
+#define NA_SE_EN_ANSATSUSYA_SKIP 0x1000629   // SFX_FLAG folded in
+#define NA_SE_EN_ANSATSUSYA_FALL 0x100062C   // SFX_FLAG folded in
 
-void EnJso2_DashAttack(EnJso2* self, PlayState* play);       // 0x55775C
-void EnJso2_SpinBeforeAttack(EnJso2* self, PlayState* play); // 0x2A7064
-void EnJso2_ChangeAnim(EnJso2* self, s32 animIndex);         // 0x2F7708
-void EnJso2_JumpBack(EnJso2* self, PlayState* play);         // 0x54C304
-void EnJso2_Stunned(EnJso2* self, PlayState* play);          // 0x566718
-void EnJso2_WaitAfterSlash(EnJso2* self, PlayState* play);   // 0x37B0A4
+void EnJso2_DashAttack(EnJso2* self, PlayState* play);        // 0x55775C
+void EnJso2_SpinBeforeAttack(EnJso2* self, PlayState* play);  // 0x2A7064
+void EnJso2_ChangeAnim(EnJso2* self, s32 animIndex);          // 0x2F7708
+void EnJso2_JumpBack(EnJso2* self, PlayState* play);          // 0x54C304
+void EnJso2_Stunned(EnJso2* self, PlayState* play);           // 0x566718
+void EnJso2_WaitAfterSlash(EnJso2* self, PlayState* play);    // 0x37B0A4
+void EnJso2_SetupCirclePlayer(EnJso2* self, PlayState* play); // 0x30CDC8
+void EnJso2_CirclePlayer(EnJso2* self, PlayState* play);      // 0x574DA0
+void EnJso2_Teleport(EnJso2* self, PlayState* play);          // 0x2A5B94
+void EnJso2_FallFromTeleport(EnJso2* self, PlayState* play);  // 0x2C2950
+void EnJso2_Slash(EnJso2* self, PlayState* play);             // 0x276078
+void EnJso2_SpinAttack(EnJso2* self, PlayState* play);        // 0x37EE00
+void EnJso2_Damaged(EnJso2* self, PlayState* play);           // 0x27AD18
+void EnJso2_Dead(EnJso2* self, PlayState* play);              // 0x37C4FC
+void EnJso2_DeathCutscene(EnJso2* self, PlayState* play);     // 0x2F8A50
+void EnJso2_BlowUp(EnJso2* self, PlayState* play);            // 0x551F3C
 
 #ifdef __cplusplus
 }

@@ -11,6 +11,10 @@ extern "C" {
 
 #define OBJNOZOKI_GET_SWITCH_FLAG1(thisx) ((thisx)->params & 0x7F)
 #define OBJNOZOKI_GET_200(thisx) ((thisx)->params & 0x200)
+#define OBJNOZOKI_GET_180(thisx) (((thisx)->params >> 7) & 3)
+#define OBJNOZOKI_GET_400(thisx) ((thisx)->params & 0x400)
+
+#define OBJNOZOKI_400 0x400
 
 struct ObjNozoki;
 
@@ -35,6 +39,10 @@ void func_80BA311C(ObjNozoki* self, PlayState* play); // 0x25A670
 void func_80BA2C94(ObjNozoki* self, PlayState* play); // 0x310050
 void func_80BA27C4(ObjNozoki* self, PlayState* play); // 0x310A60
 void func_80BA2790(ObjNozoki* self);                  // 0x28A9B0
+void ObjNozoki_Init(Actor* thisx, PlayState* play);   // 0x40A4D4
+void func_80BA2514(ObjNozoki* self, PlayState* play); // 0x2CDF1C
+void func_80BA28DC(ObjNozoki* self, PlayState* play); // 0x57CFF8
+void func_80BA2AB4(ObjNozoki* self, PlayState* play); // 0x2587A4
 
 #ifdef __cplusplus
 }

@@ -29,6 +29,18 @@
 #define ENTR_SCENE_CURIOSITY_SHOP 0x07
 #define ENTR_SCENE_STOCK_POT_INN 0x5E
 #define ENTR_SCENE_GORON_RACETRACK 0x68
+#define ENTR_SCENE_IKANA_CANYON 0x10
+#define ENTR_SCENE_GREAT_BAY_COAST 0x34
+#define ENTR_SCENE_ZORA_CAPE 0x35
+#define ENTR_SCENE_SNOWHEAD 0x59
+#define ENTR_SCENE_MOUNTAIN_VILLAGE_WINTER 0x4D
+#define ENTR_SCENE_MOUNTAIN_VILLAGE_SPRING 0x57
+#define ENTR_SCENE_SOUTH_CLOCK_TOWN 0x6C
+#define ENTR_SCENE_MILK_ROAD 0x1F
+#define ENTR_SCENE_WOODFALL 0x43
+#define ENTR_SCENE_SOUTHERN_SWAMP_POISONED 0x42
+#define ENTR_SCENE_SOUTHERN_SWAMP_CLEARED 0x06
+#define ENTR_SCENE_STONE_TOWER 0x55
 #define ENTRANCE(scene, spawn) ((((ENTR_SCENE_##scene) & 0x7F) << 9) | (((spawn) & 0x1F) << 4))
 
 // A screen fill faded in or out (docs/frame.md "Fades"), OoT3D's layout.
@@ -141,7 +153,9 @@ typedef struct PlayState {
     /* 0x8809 */ uint8_t light1Color[3]; // mm's envCtx.lightSettings.light1Color
     /* 0x880C */ char unk_880C[0x3];
     /* 0x880F */ uint8_t light2Color[3]; // mm's envCtx.lightSettings.light2Color
-    /* 0x8812 */ char unk_8812[0xC26];
+    /* 0x8812 */ char unk_8812[0x127];
+    /* 0x8939 */ u8 unk_8939; // MM3D's: EnTest7_WarpCsPart5 clears it after Play_DisableMotionBlur
+    /* 0x893A */ char unk_893A[0xAFE];
     /* 0x9438 */ ObjectContext objectCtx; // SubS_GetObjectSlot passes it to Object_GetSlot
     /* 0x94E8 */ char unk_94E8[0x2D78];
     /* 0xC260 */ int8_t roomNum; // the room in play
@@ -157,7 +171,8 @@ typedef struct PlayState {
     /* 0xC474 */ f32 viewProjectionMtxF[4][4]; // mm's viewProjectionMtxF, 4x4 here (FUN_0019048c reads all of it)
     /* 0xC4B4 */ char unk_C4B4[0x8];
     /* 0xC4BC */ u32 gameplayFrames; // EnBaguo_EmergeFromUnderground's % 8
-    /* 0xC4C0 */ char unk_C4C0[0x9];
+    /* 0xC4C0 */ char unk_C4C0[0x8];
+    /* 0xC4C8 */ u8 soaringCsOrSoTCsPlaying; // mm's: the Song of Soaring or Song of Time cutscene is playing
     /* 0xC4C9 */ u8 haltAllActors;
     /* 0xC4CA */ char unk_C4CA[0xE];
     /* 0xC4D8 */ struct ActorEntry* linkActorEntry;
@@ -171,7 +186,8 @@ typedef struct PlayState {
     /* 0xC529 */ int8_t transitionTrigger; // TRANS_TRIGGER_START (20) requests a scene transition
     /* 0xC52A */ char unk_C52A[0x4];
     /* 0xC52E */ uint16_t nextEntrance;
-    /* 0xC530 */ char unk_C530[0x2];
+    /* 0xC530 */ char unk_C530[0x1];
+    /* 0xC531 */ s8 bButtonAmmoPlusOne;
     /* 0xC532 */ u8 unk_C532;       // mm's unk_1887D
     /* 0xC533 */ u8 unk_C533;       // mm's unk_1887E
     /* 0xC534 */ u8 transitionType; // TRANS_TYPE_*
@@ -207,7 +223,7 @@ typedef struct PlayState {
     /* 0xCE0A */ s16 unk_CE0A[2]; // where MM3D keeps BgDblueMovebg's file-level sCsIdList, its cutscene ids
     /* 0xCE0E */ char unk_CE0E[0x16];
     /* 0xCE24 */ s32 unk_CE24; // where MM3D keeps ObjNozoki's file-level D_80BA36B0, the wall has closed once
-    /* 0xCE28 */ char unk_CE28[0x4];
+    /* 0xCE28 */ s32 unk_CE28; // where MM3D keeps ObjNozoki's file-level D_80BA36B4, its cutscene has started
     /* 0xCE2C */ f32 unk_CE2C; // where MM3D keeps ObjNozoki's file-level D_80BA36B8, the distance its cart has gone
     /* 0xCE30 */ char unk_CE30[0x14];
     /* 0xCE44 */ s32 unk_CE44; // where MM3D keeps EnFish2's file-level D_80B2B2E0

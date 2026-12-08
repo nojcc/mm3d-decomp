@@ -7,7 +7,10 @@
  * one of two sets that unk_10C4 chooses; the neck sway's multiplication has its operands the other way round; and
  * the wait after the attack, timers[2], is mm's 150 to 300 frames times 1.5, rounded (20 to 30 frames a second).
  * EnKnight_SetupApproachPlayer is static (MM3D inlines it into EnKnight_TurnToPlayer) and stores speed before
- * actionFunc, where mm stores actionFunc first. */
+ * actionFunc, where mm stores actionFunc first.
+ * EnKnight_Strafe turns while timers[0] < 23 (mm's 15, times 1.5), and EnKnight_SetupTurnToPlayer, static because
+ * MM3D inlines it there, sets timers[0] to 15 (mm's 10, times 1.5).
+ */
 #include "game/actors/En_Knight/z_en_knight.h"
 
 extern "C" {
@@ -111,5 +114,32 @@ void EnKnight_TurnToPlayer(EnKnight* self, PlayState* play) {
     self->neckRotationMaxStep = 0x3000;
     self->neckRotationStepScale = 2;
     self->canRetreat = true;
+}
+
+static void EnKnight_SetupTurnToPlayer(EnKnight* self, PlayState* play) {
+    self->actionFunc = EnKnight_TurnToPlayer;
+    self->timers[0] = 15;
+}
+
+void EnKnight_Strafe(EnKnight* self, PlayState* play) {
+    s16 yawDiff;
+
+    FUN_004cfab0(&self->skelAnime);
+
+    Math_ApproachZeroF(&self->actor.speed, 1.0f, 1.0f);
+    if (self->timers[0] < 23) {
+        Math_ApproachS(&self->actor.world.rot.y, self->strafeTarget, 2, self->strafeMaxStep);
+        Math_ApproachS(&self->strafeMaxStep, 0x800, 1, 0x200);
+    }
+
+    yawDiff = self->yawToPlayer - self->actor.shape.rot.y;
+    if (ABS_ALT(yawDiff) < 0x6000) {
+        EnKnight_SetupTurnToPlayer(self, play);
+    } else if (self->timers[0] == 0) {
+        EnKnight_SetupWait(self, play);
+    }
+
+    self->neckRotationMaxStep = 0x3000;
+    self->neckRotationStepScale = 2;
 }
 }

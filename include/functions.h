@@ -13,6 +13,8 @@ void Actor_Kill(struct Actor* actor);
 struct Actor* Actor_Find(struct ActorContext* actorCtx, s32 actorId, s32 actorCategory);
 s32 Actor_IsFacingAndNearPlayer(struct Actor* actor, f32 range, s16 maxAngle);
 void Actor_SetScale(struct Actor* actor, f32 scale);
+// MM3D's has nothing to do (no segment table); armlink inlines every call to a NOP (docs/build_pipeline.md).
+void Actor_SetObjectDependency(struct PlayState* play, struct Actor* actor);
 f32 FUN_00503b04(struct Actor* actor, Vec3f* point);
 u8 Actor_ApplyDamage(struct Actor* actor);
 s32 Actor_IsFacingPlayer(struct Actor* actor, s16 angle);
@@ -36,6 +38,9 @@ void Flags_SetCollectible(struct PlayState* play, s32 flag);
 // MM3D's: an actor's model from its object, (actor, play, 0 or 1, 1); Init stores what it returns. Mm has no
 // counterpart.
 void* func_003B9C2C(struct Actor* actor, struct PlayState* play, s32 arg2, s32 arg3); // 0x3B9D84
+// MM3D's: an actor's skeleton (mm's SkelAnime_InitFlex); EnDs2n_Init passes zeros for the rest.
+void FUN_00222064(struct Actor* actor, struct PlayState* play, SkelAnime* skelAnime, s32 arg3, s32 arg4, s32 arg5,
+                  s32 arg6, s32 arg7); // 0x222064
 // MM3D's: frees the model func_003B9C2C made and clears the pointer; Destroy calls it. Mm has no counterpart.
 void func_0048E654(void** model);                     // 0x48E7AC
 void Actor_SetFocus(struct Actor* actor, f32 height); // 0x3C3C4C
@@ -224,10 +229,15 @@ void Actor_ChangeAnimationByInfo(SkelAnime* skelAnime, struct AnimationInfo* ani
 // A second copy of Actor_ChangeAnimationByInfo; most of MM3D's actors call this one.
 void Actor_ChangeAnimationByInfo2(SkelAnime* skelAnime, struct AnimationInfo* animationInfo, s32 animIndex); // 0x2F4A40
 void FUN_00512ba4(SkelAnime* skelAnime, s32 animIndex);                                                      // 0x512BA4
+// Returns skelAnime->animation, as one instruction: the linker puts that instruction at every call (EnToto_SoundCheck).
+struct AnimationHeader* FUN_00610858(SkelAnime* skelAnime); // 0x610858
+s16 FaceChange_UpdateBlinkingNonHuman(FaceChange* faceChange, s16 blinkIntervalBase, s16 blinkIntervalRandRange,
+                                      s16 blinkDuration); // 0x213C54
 void Actor_SetColorFilter(struct Actor* actor, u32 colorFlag, u16 colorIntensityMax, u16 bufFlag,
                           u16 duration);                                    // 0x51E384
 void Enemy_StartFinishingBlow(struct PlayState* play, struct Actor* actor); // 0x389A88
 void func_800BE504(struct Actor* actor, ColliderCylinder* cyl);             // 0x4AB810
+void FUN_0048aee8(struct Actor* actor, ColliderCylinder* cyl);              // 0x48AEE8
 void func_800BE33C(Vec3f* arg0, Vec3f* arg1, Vec3s* dst, s32 arg3);         // 0x4B0F28
 void Actor_SpawnIceEffects(struct PlayState* play, struct Actor* actor, Vec3f bodyPartsPos[], s32 bodyPartsCount,
                            s32 effectsPerBodyPart, f32 scale, f32 scaleRange); // 0x3F0720
@@ -314,6 +324,7 @@ f32 FUN_004ab850(SkelAnime* skelAnime); // 0x4AB850
 void FUN_004f7144(SkelAnime* skelAnime, f32 playSpeed); // 0x4F7144
 u8 func_001F3D5C(u8 item);                  // 0x1F3B4C: mm's INV_CONTENT(item), the item in item's inventory slot
 s32 Player_GetMask(struct PlayState* play); // 0x24B230
+u8 Inventory_DeleteEquipment(struct PlayState* play, s16 equipment);                       // 0x31A850
 s32 Actor_ChangeFocus(struct Actor* actor1, struct PlayState* play, struct Actor* actor2); // 0x389B20
 void Audio_PlaySfx_MessageDecide(void);                                                    // 0x1AEE34
 void Audio_PlaySfx_MessageCancel(void);                                                    // 0x1AE298
@@ -460,6 +471,7 @@ void FUN_004c3660(void* blure);                               // 0x4C3660 (MM3D 
 void FUN_00226120(MtxF* mtx, s32 mode, f32 rad);              // 0x226120 (Matrix_RotateY on a matrix of the caller's)
 void FUN_00224540(Vec3f* dest, MtxF* mtx, Vec3f* src);        // 0x224540 (Matrix_MultVec3f on a matrix of the caller's)
 void FUN_0043f6b4(struct PlayState* play, u32 seqId);         // 0x43F6B4
+void FUN_0015d050(u32 seqId);                                 // 0x15D050
 void Actor_RequestQuakeAndRumble(struct Actor* actor, struct PlayState* play, s16 quakeY,
                                  s16 quakeDuration); // 0x3F08B0: MM3D's has no rumble
 // The pushable block's callees (ObjOshihiki_Init, _SetGround and _CheckWall).
@@ -489,6 +501,10 @@ void FUN_0019048c(f32 mf[4][4], Vec3f* src, Vec3f* xyzDest, f32* wDest); // 0x19
 s32 FUN_00190d48(PlayState* play, Vec3f* projectedPos, f32 distance, f32 scale, f32 downward, f32 w); // 0x190D48
 void FUN_005dfd80(void* arg0);                                                                        // 0x5DFD80
 f32 Math_Atan2F_XY(f32 x, f32 y);                                                                     // 0x26B228
+void FUN_003b0f04(u8 targetVolume, u8 volumeFadeTimer);                                               // 0x3B0F04
+void func_80169F78(struct PlayState* play);                                                           // 0x190940
+void* FUN_00124cc8(void);                                                                             // 0x124CC8
+void FUN_005e6aec(void* arg0, Color_RGBAf* color);                                                    // 0x5E6AEC
 void Scene_SetExitFade(struct PlayState* play);                                                       // 0x22A5E8
 s32 Play_SetCameraAtEyeUp(struct PlayState* play, s16 camId, Vec3f* at, Vec3f* eye, Vec3f* up);       // 0x4A758C
 s32 Player_UpdateOverrideInput(struct PlayState* play, struct PlayerOverrideInputEntry* entry,

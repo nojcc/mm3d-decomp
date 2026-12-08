@@ -7,7 +7,11 @@
  * shape.rot.z in unk_360 and, when it is not 0, gives colliders1's two elements AT effect 12, before rot.x and rot.z
  * are set; and it then stores the actor model func_003B9C2C makes. sCylinderInit1 and sCylinderInit2 are this
  * file's data, placed at their addresses (symbols/data.csv); sCylinderInit1's AC damage flags are MM3D's
- * 0xF3CFF3FF (mm 0xF7CFF7FF). */
+ * 0xF3CFF3FF (mm 0xF7CFF7FF).
+ * ObjIcePoly_Destroy then frees the model with func_0048E654 (MM3D only); its Collider_DestroyCylinder calls are the
+ * game's `mov r0, #1` (armlink's --inline). FUN_00381e64 is MM3D's: the action func_80931EEC ends in, which waits for
+ * the player to leave the states 0x300006C0 of stateFlags1 before it kills the actor (as ObjAqua's FUN_00381e14).
+ */
 #include "game/actors/Obj_Ice_Poly/z_obj_ice_poly.h"
 
 extern "C" {
@@ -103,5 +107,24 @@ void ObjIcePoly_Init(Actor* thisx, PlayState* play) {
     }
 
     self->actionFunc = func_80931A38;
+}
+
+void ObjIcePoly_Destroy(Actor* thisx, PlayState* play) {
+    ObjIcePoly* self = (ObjIcePoly*)thisx;
+    s32 i;
+
+    for (i = 0; i < ARRAY_COUNT(self->colliders1); i++) {
+        Collider_DestroyCylinder(play, &self->colliders1[i]);
+        Collider_DestroyCylinder(play, &self->colliders2[i]);
+    }
+    func_0048E654(&self->model);
+}
+
+void FUN_00381e64(ObjIcePoly* self, PlayState* play) {
+    Player* player = GET_PLAYER(play);
+
+    if (!(player->stateFlags1 & 0x300006C0)) {
+        Actor_Kill(&self->actor);
+    }
 }
 }

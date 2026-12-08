@@ -3,7 +3,10 @@
  * `this` is `self` in C++ as in zeldaret/oot3d. MM3D reads mm's file-level D_80BA36B8 from PlayState, and its timer of
  * 105 is mm's 70 scaled for 30 frames a second, as func_80BA3044's 30 is mm's 20 and func_80BA2BA4's 120 mm's 80;
  * func_80BA3044 also plays a sound once as the wall slides home. ObjNozoki_SetupAction is static: MM3D inlines it.
- * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6). */
+ * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6).
+ * ObjNozoki_Init (under NON_MATCHING) is mm's. func_80BA2790, func_80BA27C4 and func_80BA28DC are in
+ * z_obj_nozoki_2.cpp: func_80BA2AB4 calls func_80BA2790 out of line, func_80BA27C4 inlines it.
+ */
 #include "game/actors/Obj_Nozoki/z_obj_nozoki.h"
 
 extern "C" {
@@ -129,4 +132,33 @@ void func_80BA2AB4(ObjNozoki* self, PlayState* play) {
         }
     }
 }
+
+static InitChainEntry sInitChain[] = {
+    ICHAIN_VEC3F(scale, 1, ICHAIN_CONTINUE),
+    ICHAIN_U8(attentionRangeType, ATTENTION_RANGE_0, ICHAIN_STOP),
+};
+
+#ifdef NON_MATCHING
+// 3 words off: in the SCENE_AYASHIISHOP branch the game loads func_80BA3230 into r0 and 4 into r1; armcc swaps them.
+void ObjNozoki_Init(Actor* thisx, PlayState* play) {
+    ObjNozoki* self = (ObjNozoki*)thisx;
+
+    Actor_ProcessInitChain(&self->dyna.actor, sInitChain);
+    self->dyna.actor.shape.rot.x = 0;
+    self->dyna.actor.shape.rot.z = 0;
+    self->csId = self->dyna.actor.csId;
+
+    if (play->sceneNum == SCENE_AYASHIISHOP) {
+        self->unk_15C = 4;
+        ObjNozoki_SetupAction(self, func_80BA3230);
+        self->dyna.actor.colChkInfo.cylRadius = -40;
+    } else {
+        self->unk_15C = OBJNOZOKI_GET_180(&self->dyna.actor);
+        if (self->unk_15C == 0) {
+            DynaPolyActor_Init(&self->dyna, 0);
+        }
+        ObjNozoki_SetupAction(self, func_80BA2514);
+    }
+}
+#endif
 }

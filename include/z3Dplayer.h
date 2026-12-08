@@ -108,6 +108,10 @@ typedef struct PlayerOverrideInputEntry {
 #define PLAYER_STATE3_1000000 (1 << 24)
 #define PLAYER_STATE3_HOSTILE_LOCK_ON (1 << 31)
 
+// From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64player.h: RespawnData.playerParams.
+#define PLAYER_START_MODE_OWL 6
+#define PLAYER_PARAMS(startBgCamIndex, initMode) ((startBgCamIndex & 0xFF) | ((initMode & 0xF) << 8))
+
 // The player actor, as far as it is known; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64player.h.
 // The offsets are MM3D's, from the functions that read each field.
 typedef struct Player {
@@ -147,11 +151,16 @@ typedef struct Player {
     /* 0x11DEC */ f32 closestSecretDistSq;
     /* 0x11DF0 */ char unk_11DF0[0x3C];
     /* 0x11E2C */ u16 unk_ACC; // mm's unk_ACC (func_800B7128 reads a halfword)
-    /* 0x11E2E */ char unk_11E2E[0x6];
+    /* 0x11E2E */ char unk_11E2E[0x2];
+    /* 0x11E30 */ f32 speedXZ;
     /* 0x11E34 */ s16 yaw; // what DynaPolyActor_TransformCarriedActor turns with a rotating platform
     /* 0x11E36 */ char unk_11E36[0x4];
     /* 0x11E3A */ u8 meleeWeaponAnimation; // PLAYER_MWA_*; mm's is an s8
-    /* 0x11E3B */ char unk_11E3B[0x13];
+    /* 0x11E3B */ char unk_11E3B[0x11];
+    /* 0x11E4C */ union {
+        s8 actionVar1;
+    } av1; // mm's av1 (EnToto_SoundCheck)
+    /* 0x11E4D */ char unk_11E4D[0x1];
     /* 0x11E4E */ union {
         s16 actionVar2;
     } av2; // mm's av2 (BossHakugin_Throw)

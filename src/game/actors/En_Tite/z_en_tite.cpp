@@ -5,7 +5,10 @@
  * func_80893ADC, func_80893B10 and func_80893B70 are static: MM3D inlines them, as it does func_80893A18,
  * func_80893A34 and func_808956FC, static too. func_80895738 sets unk_2BC to 150 on landing (mm's 100, 20 to 30
  * frames a second), turns by 2/3 of mm's step a frame, and func_808956FC sets the upward velocity before clearing
- * BGCHECKFLAG_GROUND, where mm clears it first. func_80894910 declares sp34 in the block that uses it. */
+ * BGCHECKFLAG_GROUND, where mm clears it first. func_80894910 declares sp34 in the block that uses it.
+ * func_80894414, func_8089452C and func_80894B2C are static: MM3D inlines them into func_808942B4. func_80894B2C
+ * plays animation 3 (ENTITE_ANIM_3) with FUN_00515538 and a 4-frame morph where mm loops object_tite_Anim_0012E4
+ * (func_80894BC8, z_en_tite_4.cpp, loops it once that ends), and calls FUN_0048aee8, mm's func_800BE568. */
 #include "game/actors/En_Tite/z_en_tite.h"
 
 extern "C" {
@@ -179,6 +182,64 @@ void func_80894910(EnTite* self, PlayState* play) {
         }
     } else {
         Math_ScaledStepToS(&self->actor.shape.rot.y, self->actor.yawTowardsPlayer, 0x3E8);
+    }
+}
+
+static void func_80894414(EnTite* self) {
+    FUN_0050f550(&self->skelAnime, ENTITE_ANIM_00069C);
+    self->actionFunc = func_80894454;
+}
+
+static void func_8089452C(EnTite* self, PlayState* play) {
+    Vec3f sp2C;
+
+    Math_Vec3f_Copy(&sp2C, &self->actor.world.pos);
+    sp2C.y += self->actor.depthInWater;
+    self->actor.velocity.y *= 0.75f;
+    EffectSsGRipple_Spawn(play, &sp2C, 0, 500, 0);
+    Actor_PlaySfx(&self->actor, NA_SE_EN_TEKU_LAND_WATER);
+    self->actionFunc = func_808945B4;
+}
+
+static void func_80894B2C(EnTite* self) {
+    FUN_00515538(&self->skelAnime, ENTITE_ANIM_3, 4.0f);
+    self->actor.speed = -6.0f;
+    self->actor.gravity = -1.0f;
+    if (self->collider.base.ac != NULL) {
+        FUN_0048aee8(&self->actor, &self->collider);
+    } else {
+        self->actor.world.rot.y = BINANG_ROT180(self->actor.yawTowardsPlayer);
+    }
+    self->actor.world.rot.y += 0x8000;
+    self->actionFunc = func_80894BC8;
+}
+
+void func_808942B4(EnTite* self, PlayState* play) {
+    SkelAnime_Update(&self->skelAnime);
+    if (((self->actor.bgCheckFlags & BGCHECKFLAG_GROUND) ||
+         (func_80893ADC(self) && (self->actor.depthInWater > 0.0f))) &&
+        (self->actor.velocity.y <= 0.0f)) {
+        self->actor.speed = 0.0f;
+        self->collider.base.atFlags &= ~AT_HIT;
+        if (!func_80893ADC(self)) {
+            func_80893BCC(self, play);
+            func_80894414(self);
+        } else {
+            self->actor.gravity = 0.0f;
+            if (self->actor.velocity.y < -8.0f) {
+                func_8089452C(self, play);
+            } else {
+                self->actor.velocity.y = 0.0f;
+                Actor_PlaySfx(&self->actor, NA_SE_EN_TEKU_LAND_WATER2);
+                func_80894414(self);
+            }
+        }
+    } else if (!(self->collider.base.atFlags & AT_HIT)) {
+        self->actor.flags |= ACTOR_FLAG_SFX_FOR_PLAYER_BODY_HIT;
+        CollisionCheck_SetAT(play, &play->colChkCtx, &self->collider.base);
+    } else {
+        self->collider.base.atFlags &= ~AT_HIT;
+        func_80894B2C(self);
     }
 }
 }

@@ -5,50 +5,13 @@
  * CollisionPoly_GetVertices and has no copy of its own. BgCheck_PosInStaticBoundingBox writes its minimum tests as
  * `bound > pos` (mm: `pos < bound`), the order MM3D compares them in. SurfaceType_IsIgnoredByProjectiles, FUN_002367bc
  * and SurfaceType_IsFloorConveyor return the flag test directly (FUN_002367bc is mm's SurfaceType_IsIgnoredByEntities;
- * the game has two copies of its code); mm keeps it in a u32 first, which compiles to ANDS. */
+ * the game has two copies of its code); mm keeps it in a u32 first, which compiles to ANDS.
+ * SurfaceType_GetData inlines BgCheck_GetCollisionHeader, as MM3D does; the surface-type getters that call it out of
+ * line are in z_bgcheck_2.cpp.
+ */
 #include "global.h"
 
 extern "C" {
-
-// From zeldaret/mm's z_bgcheck.c: each wall type's flags, and each surface material's sound.
-extern u32 sWallFlags[32];         // 0x0065C33C
-extern u16 sSurfaceSfxOffsets[16]; // 0x0065C3BC
-
-static s32 SurfaceType_GetWallType(CollisionContext* colCtx, CollisionPoly* poly, s32 bgId) {
-    return SurfaceType_GetData(colCtx, poly, bgId, 0) >> 21 & 0x1F;
-}
-
-s32 SurfaceType_GetWallFlags(CollisionContext* colCtx, CollisionPoly* poly, s32 bgId) {
-    return sWallFlags[SurfaceType_GetWallType(colCtx, poly, bgId)];
-}
-
-s32 SurfaceType_CheckWallFlag0(CollisionContext* colCtx, CollisionPoly* poly, s32 bgId) {
-    return (SurfaceType_GetWallFlags(colCtx, poly, bgId) & WALL_FLAG_0) ? true : false;
-}
-
-// mm's SurfaceType_CheckWallFlag1 (functions.csv's candidate)
-s32 FUN_001e81c0(CollisionContext* colCtx, CollisionPoly* poly, s32 bgId) {
-    return (SurfaceType_GetWallFlags(colCtx, poly, bgId) & WALL_FLAG_1) ? true : false;
-}
-
-// mm's SurfaceType_CheckWallFlag2 (functions.csv's candidate)
-s32 FUN_001ec150(CollisionContext* colCtx, CollisionPoly* poly, s32 bgId) {
-    return (SurfaceType_GetWallFlags(colCtx, poly, bgId) & WALL_FLAG_2) ? true : false;
-}
-
-static s32 SurfaceType_GetMaterial(CollisionContext* colCtx, CollisionPoly* poly, s32 bgId) {
-    return SurfaceType_GetData(colCtx, poly, bgId, 1) & 0xF;
-}
-
-u16 SurfaceType_GetSfxOffset(CollisionContext* colCtx, CollisionPoly* poly, s32 bgId) {
-    s32 surfaceMaterial = SurfaceType_GetMaterial(colCtx, poly, bgId);
-
-    if ((surfaceMaterial < 0) || (surfaceMaterial >= ARRAY_COUNT(sSurfaceSfxOffsets))) {
-        return SURFACE_SFX_OFFSET_DIRT;
-    }
-
-    return sSurfaceSfxOffsets[surfaceMaterial];
-}
 
 static void BgCheck_Vec3sToVec3f(Vec3s* src, Vec3f* dest) {
     dest->x = src->x;
@@ -222,16 +185,6 @@ s32 BgCheck_SphVsFirstWall(CollisionContext* colCtx, Vec3f* center, f32 radius) 
                                       BGCHECK_IGNORE_FLOOR | BGCHECK_IGNORE_CEILING);
 }
 
-u32 SurfaceType_GetConveyorDirection(CollisionContext* colCtx, CollisionPoly* poly, s32 bgId) {
-    u32 data;
-
-    data = SurfaceType_GetData(colCtx, poly, bgId, 1) >> 21;
-    if (colCtx->flags & 1) {
-        data += 0x20;
-    }
-    return data & 0x3F;
-}
-
 s32 BgCheck_PosInStaticBoundingBox(CollisionContext* colCtx, Vec3f* pos) {
     if (((colCtx->minBounds.x - BGCHECK_SUBDIV_OVERLAP) > pos->x) ||
         ((colCtx->maxBounds.x + BGCHECK_SUBDIV_OVERLAP) < pos->x) ||
@@ -365,5 +318,20 @@ void DynaPoly_EnableFloorCollision(PlayState* play, DynaCollisionContext* dyna, 
         dyna->bgActorFlags[bgId] &= ~BGACTOR_FLOOR_COLLISION_DISABLED;
         dyna->bitFlag |= DYNAPOLY_INVALIDATE_LOOKUP;
     }
+}
+
+u32 SurfaceType_GetData(CollisionContext* colCtx, CollisionPoly* poly, s32 bgId, s32 dataIdx) {
+    CollisionHeader* colHeader;
+    SurfaceType* surfaceTypes;
+
+    colHeader = BgCheck_GetCollisionHeader(colCtx, bgId);
+    if ((colHeader == NULL) || (poly == NULL)) {
+        return 0;
+    }
+    surfaceTypes = colHeader->surfaceTypeList;
+    if (surfaceTypes == NULL) {
+        return 0;
+    }
+    return surfaceTypes[poly->type].data[dataIdx];
 }
 }

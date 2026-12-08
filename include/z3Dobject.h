@@ -5,6 +5,7 @@
 #define MM3D_Z3DOBJECT_H
 
 #define GAMEPLAY_FIELD_KEEP 0x2
+#define GAMEPLAY_DANGEON_KEEP 0x3
 #define OBJECT_MSMO 0x16 // the Moon's Mask
 #define OBJECT_GI_HEARTS 0x96
 #define OBJECT_AHG 0xD9
@@ -12,5 +13,6 @@
 #define OBJECT_KUSA 0xF8
 #define OBJECT_BOMBIWA 0x12A
 #define OBJECT_BIGICICLE 0x1AD
+#define OBJECT_SECOM_OBJ 0x23C
 
 #endif

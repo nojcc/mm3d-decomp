@@ -14,6 +14,7 @@ struct ActorPathing;
 // steps through a list of them 8 bytes at a time and reads points at +4.
 #define ADDITIONAL_PATH_INDEX_NONE 0xFF // Path.additionalPathIndex: no next path
 #define PATH_INDEX_NONE -1              // an actor's path index: no path
+#define SUBS_TIME_PATHING_ORDER 3       // mm's: the order of SubS_TimePathing's spline
 
 typedef struct Path {
     /* 0x0 */ u8 count;

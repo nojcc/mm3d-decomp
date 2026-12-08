@@ -23,12 +23,24 @@ struct EnDns;
 typedef void (*EnDnsActionFunc)(struct EnDns*, PlayState*);
 
 typedef enum EnDnsAnimation {
-    /*  2 */ EN_DNS_ANIM_WALK = 2
+    /* -1 */ EN_DNS_ANIM_NONE = -1,
+    /*  0 */ EN_DNS_ANIM_IDLE,
+    /*  1 */ EN_DNS_ANIM_IDLE_MORPH,
+    /*  2 */ EN_DNS_ANIM_WALK,
+    /*  3 */ EN_DNS_ANIM_WALK_MORPH,
+    /*  4 */ EN_DNS_ANIM_SURPRISE_START,
+    /*  5 */ EN_DNS_ANIM_SURPRISE_LOOP,
+    /*  6 */ EN_DNS_ANIM_RUN_START,
+    /*  7 */ EN_DNS_ANIM_RUN_LOOP,
+    /*  8 */ EN_DNS_ANIM_DANCE,
+    /*  9 */ EN_DNS_ANIM_FLIP,
+    /* 10 */ EN_DNS_ANIM_MAX
 } EnDnsAnimation;
 
 typedef struct EnDns {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x6F8];
+    /* 0x1F8 */ SkelAnime skelAnime;
+    /* 0x280 */ char unk_280[0x670];
     /* 0x8F0 */ EnDnsActionFunc actionFunc;
     /* 0x8F4 */ char unk_8F4[0x76];
     /* 0x96A */ u16 unk_2C6;
@@ -42,7 +54,10 @@ typedef struct EnDns {
     /* 0x990 */ f32 unk_2EC;
     /* 0x994 */ char unk_994[0x4];
     /* 0x998 */ MsgScriptCallback msgScriptCallback;
+    /* 0x99C */ s32 animIndex;
 } EnDns;
+
+extern AnimationInfoS sEnDnsAnimationInfo[]; // 0x00674374, mm's sAnimationInfo
 
 s32 EnDns_ChangeAnim(EnDns* self, s32 animIndex);        // 0x2B4FA4
 s32 func_8092CE38(EnDns* self);                          // 0x2F2CA4

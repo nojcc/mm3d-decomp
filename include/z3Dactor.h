@@ -215,6 +215,12 @@ typedef struct SkelAnime {
     /* 0x84 */ SkelJoint* unk_84;     // a second joint table
 } SkelAnime;                          // size = 0x88 (at least)
 
+// An NPC's face and blink timer; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/face_change.h.
+typedef struct FaceChange {
+    /* 0x0 */ s16 face;
+    /* 0x2 */ s16 timer;
+} FaceChange; // size = 0x4
+
 // How an animation plays (Animation_ChangeImpl); from zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
 // include/z64animation.h.
 typedef enum AnimationMode {
@@ -321,6 +327,7 @@ typedef struct AnimationSpeedInfo {
 // MM3D's actor ids, as far as the C compares them (func_800BC444); mm's names, MM3D's numbers.
 #define ACTOR_EN_MARUTA 0x188 // mm's 0x1F8 (EnKendoJs_SpawnLog)
 #define ACTOR_EN_BOM 0x9
+#define ACTOR_EN_HORSE 0xD      // func_80938AD8's search (ObjBean)
 #define ACTOR_EN_FU_KAGO 0x148  // MM3D's id (BgFuMizu's search)
 #define ACTOR_OBJ_OSHIHIKI 0x54 // mm's 0x7A
 #define ACTOR_EN_HONOTRAP 0x61  // mm's 0x8C
@@ -534,9 +541,11 @@ typedef struct ActorContextSceneFlags {
 // ActorContext.flags; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64actor.h, as far as it is used.
 #define ACTORCTX_FLAG_0 (1 << 0)
 #define ACTORCTX_FLAG_3 (1 << 3)
+#define ACTORCTX_FLAG_4 (1 << 4)
 #define ACTORCTX_FLAG_TELESCOPE_ON (1 << 1)
 #define ACTORCTX_FLAG_5 (1 << 5)
 #define ACTORCTX_FLAG_6 (1 << 6)
+#define ACTORCTX_FLAG_7 (1 << 7)
 
 // An actor's entry in ActorContext's shared memory; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
 // include/z64actor.h.

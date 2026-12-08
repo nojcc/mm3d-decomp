@@ -1,7 +1,12 @@
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Ani/z_en_ani.c.
- * Function body as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's animation, an index
- * through mm's Animation_Change (FUN_0046bf8c). */
+ * Function bodies as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's animation, an index
+ * through mm's Animation_Change (FUN_0046bf8c), and Animation_GetLastFrame, which takes the skeleton too
+ * (FUN_00240c08).
+ * EnAni_LoseBalance sets velocity.y first (mm sets it after terminalVelocity and gravity), and for 30 frames a
+ * second its terminalVelocity is -13.333333f (mm's -20.0f) and its velocity.z -2.6666667f (mm's -4.0f); gravity
+ * stays -5.0f.
+ */
 #include "game/actors/En_Ani/z_en_ani.h"
 
 extern "C" {
@@ -34,4 +39,28 @@ void EnAni_FallToGround(EnAni* self, PlayState* play) {
     self->actor.world.rot.y = self->actor.shape.rot.y;
 }
 #endif
+
+void EnAni_FallOverInPain(EnAni* self, PlayState* play) {
+    if (FUN_004cfab0(&self->skelAnime)) {
+        self->blinkFunc = EnAni_WaitForEyeOpen;
+        self->actionFunc = EnAni_IdleInPain;
+        FUN_0046bf8c(&self->skelAnime, ANI_ANIM_HOLDING_FOOT_WRITHING_IN_PAIN, 1.0f, 0.0f,
+                     FUN_00240c08(&self->skelAnime, ANI_ANIM_HOLDING_FOOT_WRITHING_IN_PAIN), ANIMMODE_LOOP, 0.0f);
+    }
+}
+
+void EnAni_LoseBalance(EnAni* self, PlayState* play) {
+    s32 pad;
+
+    if (FUN_004cfab0(&self->skelAnime)) {
+        self->actor.velocity.y = 0.0f;
+        self->actor.terminalVelocity = -13.333333f;
+        self->actor.gravity = -5.0f;
+        self->actor.velocity.z = -2.6666667f;
+        // frame count : 0.0f, only first frame, rest is handled in next action func
+        FUN_0046bf8c(&self->skelAnime, ANI_ANIM_LANDING_THEN_STANDING_UP, 0.0f, 0.0f, 0.0f, ANIMMODE_ONCE, 5.0f);
+        self->actionFunc = EnAni_FallToGround;
+        SET_EVENTINF(EVENTINF_14);
+    }
+}
 }

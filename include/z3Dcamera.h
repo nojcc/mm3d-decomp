@@ -39,7 +39,8 @@ typedef struct Camera {
     /* 0x0F0 */ float dist; // from the eye to the at
     /* 0x0F4 */ char unk_0F4[0x4];
     /* 0x0F8 */ Vec3f focalActorAtOffset;
-    /* 0x104 */ char unk_104[0x10];
+    /* 0x104 */ char unk_104[0xC];
+    /* 0x110 */ float fov;
     /* 0x114 */ float atLerpStepScale;
     /* 0x118 */ float focalActorFloorHeight;
     /* 0x11C */ char unk_11C[0x3A];
@@ -120,6 +121,7 @@ typedef struct View {
 // A camera setting (Camera_ChangeSetting); from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64camera.h,
 // as far as it is used.
 #define CAM_SET_DUNGEON0 0x11
+#define CAM_SET_BOAT_CRUISE 0x2F // Koume's boat cruise
 
 // Camera_SetViewParam's flags and Camera_ChangeStatus's statuses, the N64 game's names.
 #define CAM_VIEW_AT (1 << 0)

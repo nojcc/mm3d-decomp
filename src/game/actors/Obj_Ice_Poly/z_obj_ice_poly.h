@@ -32,8 +32,10 @@ typedef struct ObjIcePoly {
 
 #define WEEKEVENTREG_CLEARED_SNOWHEAD_TEMPLE PACK_WEEKEVENTREG_FLAG(33, 0x80)
 
-void ObjIcePoly_Init(Actor* thisx, PlayState* play);   // 0x465C6C
-void func_80931A38(ObjIcePoly* self, PlayState* play); // 0x570634
+void ObjIcePoly_Init(Actor* thisx, PlayState* play);    // 0x465C6C
+void func_80931A38(ObjIcePoly* self, PlayState* play);  // 0x570634
+void ObjIcePoly_Destroy(Actor* thisx, PlayState* play); // 0x465EBC
+void FUN_00381e64(ObjIcePoly* self, PlayState* play);   // 0x381E64
 
 #ifdef __cplusplus
 }

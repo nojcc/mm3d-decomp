@@ -58,6 +58,10 @@ def load_names(path):
 def defines(source, name):
     """True if the source file defines (not just declares) the function; a C++ function by its
     qualified name (Class::Method)."""
+    if name.startswith("__ARM_common_"):
+        # armcc's own out-of-line helpers (e.g. __ARM_common_memclr4_8 for memset(p, 0, 8)): the unit's C emits
+        # them without naming them, so a matched one counts as defined by the unit that emits it
+        return True
     name = symbols.demangle(name) or name
     with open(source) as f:
         text = f.read()

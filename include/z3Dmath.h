@@ -111,6 +111,9 @@ typedef struct MtxF {
     (void)0
 
 // From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64math.h.
+#define LERPIMP_ALT(v0, v1, t) (((v1) - (v0)) * (t) + (v0))
+
+// From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64math.h.
 #define M_PIf 3.14159265358979323846f
 #define BINANG_TO_RAD(binang) ((f32)(binang) * (M_PIf / 0x8000))
 #define RAD_TO_BINANG(radians) TRUNCF_BINANG((radians) * (0x8000 / M_PIf))

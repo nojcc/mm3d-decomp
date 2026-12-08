@@ -44,6 +44,14 @@ typedef struct EnTite {
 #define ENTITE_ANIM_00083C ((struct AnimationHeader*)4) // mm's object_tite_Anim_00083C, an index
 #define ENTITE_ANIM_000C70 ((struct AnimationHeader*)2) // mm's object_tite_Anim_000C70, an index
 #define ENTITE_ANIM_0012E4 ((struct AnimationHeader*)0) // mm's object_tite_Anim_0012E4, an index
+#define ENTITE_ANIM_0004F8 ((struct AnimationHeader*)6) // mm's object_tite_Anim_0004F8, an index
+#define ENTITE_ANIM_00069C ((struct AnimationHeader*)5) // mm's object_tite_Anim_00069C, an index
+#define ENTITE_ANIM_000A14 1                            // mm's object_tite_Anim_000A14, the index FUN_00512ba4 takes
+// The animation func_80894B2C plays (FUN_00515538, a 4-frame morph) where mm loops object_tite_Anim_0012E4.
+#define ENTITE_ANIM_3 ((struct AnimationHeader*)3)
+
+// mm's D_80896B44, the dust's acceleration; MM3D keeps it in .bss (initialised at run time).
+extern Vec3f D_80896B44; // 0x79B9E4
 
 void func_80893A9C(EnTite* self, PlayState* play); // 0x4726FC
 void func_80893ED4(EnTite* self);                  // 0x30B750
@@ -58,6 +66,11 @@ void func_80895020(EnTite* self, PlayState* play); // 0x2F94BC
 void func_80895640(EnTite* self, PlayState* play); // 0x252B04
 void func_80893F30(EnTite* self, PlayState* play); // 0x56C4A0
 void func_80894E0C(EnTite* self, PlayState* play); // 0x564F88
+void func_808942B4(EnTite* self, PlayState* play); // 0x55A59C
+void func_80894BC8(EnTite* self, PlayState* play); // 0x2784B8
+void func_808945B4(EnTite* self, PlayState* play); // 0x2513DC
+void func_80894638(EnTite* self, PlayState* play); // 0x33BA04
+void func_80895E28(EnTite* self, PlayState* play); // 0x2C7974
 
 #ifdef __cplusplus
 }
