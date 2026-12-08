@@ -30,6 +30,7 @@ typedef struct BgDyYoseizo {
 // Indices of sBgDyYoseizoAnimations; MM3D's table is longer than mm's.
 #define GREATFAIRY_ANIM_START_GIVING_UPGRADE 0
 #define GREATFAIRY_ANIM_LAYING_DOWN 4
+#define GREATFAIRY_ANIM_SHOWING_ITEM 5
 #define GREATFAIRY_ANIM_SPIN_LAY_DOWN 9 // mm's 2
 
 #define NA_SE_VO_FR_SMILE_0 0x1000852
@@ -40,6 +41,8 @@ extern struct AnimationHeader* sBgDyYoseizoAnimations[]; // 0x0065CB80, mm's sAn
 
 void func_80A0B500(BgDyYoseizo* self, PlayState* play); // 0x332688
 void func_80A0AE1C(BgDyYoseizo* self, PlayState* play); // 0x26DED8
+void func_80A0B078(BgDyYoseizo* self, PlayState* play); // 0x2BE480
+void func_80A0B184(BgDyYoseizo* self, PlayState* play); // 0x3327B8
 
 #ifdef __cplusplus
 }

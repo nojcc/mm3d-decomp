@@ -21,11 +21,26 @@ typedef struct EnSlime {
     /* 0x1FE */ char unk_1FE[0x2];
     /* 0x200 */ s16 timer;
     /* 0x202 */ s16 idleRotY;
-    /* 0x204 */ char unk_204[0x4];
+    /* 0x204 */ char unk_204[0x2];
+    /* 0x206 */ s16 reviveTime;
     /* 0x208 */ Vec3f wobbleRot;
-    /* 0x214 */ char unk_214[0x5C];
+    /* 0x214 */ char unk_214[0x4];
+    /* 0x218 */ f32 drawDmgEffAlpha;
+    /* 0x21C */ char unk_21C[0x8];
+    /* 0x224 */ f32 distLimit;
+    /* 0x228 */ char unk_228[0x48];
     /* 0x270 */ ColliderCylinder collider;
+    /* 0x2C8 */ char unk_2C8[0xC];
+    /* 0x2D4 */ void* unk_2D4; // MM3D's; EnSlime_Dead passes it to FUN_005dfd80 when set
 } EnSlime;
+
+typedef enum EnSlimeType {
+    /* 0 */ EN_SLIME_TYPE_BLUE,
+    /* 1 */ EN_SLIME_TYPE_GREEN,
+    /* 2 */ EN_SLIME_TYPE_YELLOW,
+    /* 3 */ EN_SLIME_TYPE_RED,
+    /* 4 */ EN_SLIME_TYPE_MAX
+} EnSlimeType;
 
 #define ICE_BLOCK_UNUSED 0xFF
 
@@ -33,6 +48,7 @@ typedef struct EnSlime {
 #define EN_SLIME_EYETEX_HALF 1
 #define EN_SLIME_EYETEX_MAX 4
 
+#define NA_SE_EN_SLIME_JUMP 0x1000521   // MM3D's id
 #define NA_SE_EN_SLIME_DAMAGE 0x1000522 // MM3D's id
 #define NA_SE_EN_SLIME_DEAD 0x1000526   // MM3D's id
 
@@ -43,6 +59,14 @@ void EnSlime_SetupDamaged(EnSlime* self, PlayState* play, s32 arg2); // 0x37B344
 void EnSlime_Idle(EnSlime* self, PlayState* play);                   // 0x56CDD4
 void EnSlime_TurnToPlayer(EnSlime* self, PlayState* play);           // 0x337CE0
 void EnSlime_MoveInDirection(EnSlime* self, PlayState* play);        // 0x55F398
+void EnSlime_SetupIdle(EnSlime* self);                               // 0x30B950
+void EnSlime_SetupTurnToPlayer(EnSlime* self);                       // 0x443D44
+void EnSlime_MoveToHome(EnSlime* self, PlayState* play);             // 0x27E5B0
+void EnSlime_Jump(EnSlime* self, PlayState* play);                   // 0x55A7B8
+void EnSlime_Land(EnSlime* self, PlayState* play);                   // 0x55C454
+void EnSlime_ReactToBluntHit(EnSlime* self, PlayState* play);        // 0x2A7E98
+void EnSlime_Dead(EnSlime* self, PlayState* play);                   // 0x54F454
+void EnSlime_WaitForRevive(EnSlime* self, PlayState* play);          // 0x3BD03C
 
 #ifdef __cplusplus
 }

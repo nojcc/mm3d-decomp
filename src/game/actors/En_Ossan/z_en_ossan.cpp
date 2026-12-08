@@ -15,20 +15,13 @@
  * EnOssan_ContinueShopping does not set the A button's action (mm's Interface_SetAButtonDoAction(play,
  * DO_ACTION_DECIDE)), reads the answer with Message_GetChoiceIndex() (mm's play->msgCtx.choiceIndex) and offers
  * talk within 200.0f where mm has 100.0f.
+ * EnOssan_Blink tests `eyeTexIndexTemp >= 3` where mm has `> 2`. EnOssan_TalkToShopkeeper calls
+ * EnOssan_StartShopping (z_en_ossan_2.cpp) out of line. EnOssan_Idle offers talk within 200.0f (mm: 100.0f) to a
+ * player with x in [-50, 50] and z in [-91, -50] (mm: [-40, 40] and [-91, -60]).
  */
 #include "game/actors/En_Ossan/z_en_ossan.h"
 
 extern "C" {
-
-void FUN_002b9ddc(EnOssan* self) {
-    s16 decr = self->blinkTimer - 1;
-
-    if (decr != 0) {
-        self->blinkTimer = decr;
-    } else {
-        self->blinkFunc = EnOssan_Blink;
-    }
-}
 
 void FUN_0036fed4(EnOssan* self, PlayState* play) {
     if ((Message_GetState(&play->msgCtx) == TEXT_STATE_EVENT) && Message_ShouldAdvance(play)) {
@@ -350,6 +343,83 @@ void EnOssan_ContinueShopping(EnOssan* self, PlayState* play) {
         Message_StartTextbox(play, self->textId, &self->actor);
         EnOssan_SetupStartShopping(play, self, true);
         Actor_OfferTalkExchangeEquiCylinder(&self->actor, play, 200.0f, PLAYER_IA_MINUS1);
+    }
+}
+
+void EnOssan_Blink(EnOssan* self) {
+    s16 decr = self->blinkTimer - 1;
+    s16 eyeTexIndexTemp;
+
+    if (decr != 0) {
+        self->blinkTimer = decr;
+        return;
+    }
+    eyeTexIndexTemp = self->eyeTexIndex + 1;
+    if (eyeTexIndexTemp >= 3) {
+        self->eyeTexIndex = 0;
+        self->blinkTimer = (s32)(Rand_ZeroOne() * 60.0f) + 20;
+        self->blinkFunc = EnOssan_WaitForBlink;
+    } else {
+        self->eyeTexIndex = eyeTexIndexTemp;
+        self->blinkTimer = 1;
+    }
+}
+
+void EnOssan_WaitForBlink(EnOssan* self) {
+    s16 decr = self->blinkTimer - 1;
+
+    if (decr != 0) {
+        self->blinkTimer = decr;
+    } else {
+        self->blinkFunc = EnOssan_Blink;
+    }
+}
+
+void EnOssan_TalkToShopkeeper(EnOssan* self, PlayState* play) {
+    AnimationInfoS* animationInfo = sEnOssanAnimationInfoList[self->actor.params];
+
+    if ((Message_GetState(&play->msgCtx) == TEXT_STATE_EVENT) && Message_ShouldAdvance(play)) {
+        if ((self->animIndex == ANI_ANIM_APOLOGY_LOOP) && (self->actor.params == ENOSSAN_PART_TIME_WORKER)) {
+            self->animIndex = ANI_ANIM_STANDING_NORMAL_LOOP_2;
+            SubS_ChangeAnimationByInfoS(&self->skelAnime, animationInfo, ANI_ANIM_STANDING_NORMAL_LOOP_2);
+        }
+        EnOssan_StartShopping(play, self);
+    }
+}
+
+void EnOssan_BuyItemWithFanfare(EnOssan* self, PlayState* play) {
+    if (Actor_HasParent(&self->actor, play)) {
+        self->actor.parent = NULL;
+        EnOssan_SetupAction(self, EnOssan_SetupItemPurchased);
+    } else {
+        Actor_OfferGetItem(&self->actor, play, self->items[self->cursorIndex]->getItemId, 300.0f, 300.0f);
+    }
+}
+
+void EnOssan_Idle(EnOssan* self, PlayState* play) {
+    Player* player = GET_PLAYER(play);
+
+    SubS_UpdateFidgetTables(play, self->fidgetTableY, self->fidgetTableZ, ENOSSAN_LIMB_MAX);
+    if (Actor_TalkOfferAccepted(&self->actor, &play->state)) {
+        player->stateFlags2 |= PLAYER_STATE2_20000000;
+        EnOssan_SetupAction(self, EnOssan_BeginInteraction);
+        if (self->cutsceneState == ENOSSAN_CUTSCENESTATE_STOPPED) {
+            if (CutsceneManager_GetCurrentCsId() == CS_ID_GLOBAL_TALK) {
+                CutsceneManager_Stop(CS_ID_GLOBAL_TALK);
+            }
+            self->csId = self->lookToShopkeeperCsId;
+            CutsceneManager_Queue(self->csId, 1);
+            self->cutsceneState = ENOSSAN_CUTSCENESTATE_WAITING;
+        }
+    } else {
+        if ((self->actor.xzDistToPlayer < 100.0f) && (player->actor.world.pos.x >= -50.0f) &&
+            (player->actor.world.pos.x <= 50.0f) && (player->actor.world.pos.z >= -91.0f) &&
+            (player->actor.world.pos.z <= -50.0f)) {
+            Actor_OfferTalk(&self->actor, play, 200.0f);
+        }
+        if (self->actor.params == ENOSSAN_PART_TIME_WORKER) {
+            Math_SmoothStepToS(&self->partTimerHeadRot.y, 0x1F40, 3, 0x7D0, 0);
+        }
     }
 }
 }

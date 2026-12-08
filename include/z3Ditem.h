@@ -4,6 +4,7 @@
 
 #include "types.h"
 #include "z3Dactor.h"
+#include "z3Dcollision.h"
 
 // Item buttons, in this order in both arrays (docs/items.md).
 #define EQUIP_BUTTON_B 0
@@ -125,9 +126,14 @@ typedef void (*EnItem00ActionFunc)(struct EnItem00*, struct PlayState*);
 typedef struct EnItem00 {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ EnItem00ActionFunc actionFunc;
-    /* 0x1FC */ char unk_1FC[0xA];
+    /* 0x1FC */ s16 collectibleFlag;
+    /* 0x1FE */ s16 getItemId;
+    /* 0x200 */ s16 unk14C;
+    /* 0x202 */ s16 unk14E;
+    /* 0x204 */ char unk_204[0x2];
     /* 0x206 */ s16 unk152; // the N64 game's names, after their offsets there
-    /* 0x208 */ char unk_208[0x5C];
+    /* 0x208 */ f32 unk154;
+    /* 0x20C */ ColliderCylinder collider;
     /* 0x264 */ s8 unk1A4;
 } EnItem00; // size = 0x268 (at least)
 

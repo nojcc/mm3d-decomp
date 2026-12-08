@@ -12,6 +12,9 @@ extern "C" {
 
 struct EnOssan;
 
+// mm's MAX(FSN_LIMB_MAX + 1, ANI_LIMB_MAX)
+#define ENOSSAN_LIMB_MAX 17
+
 typedef void (*EnOssanActionFunc)(struct EnOssan*, PlayState*);
 typedef void (*EnOssanBlinkFunc)(struct EnOssan*);
 
@@ -24,7 +27,10 @@ typedef struct EnOssan {
     /* 0x47C */ char unk_47C[0x58];
     /* 0x4D4 */ s16 delayTimer;
     /* 0x4D6 */ s8 objectSlot;
-    /* 0x4D7 */ char unk_4D7[0x9];
+    /* 0x4D7 */ char unk_4D7[0x1];
+    /* 0x4D8 */ s16 eyeTexIndex;
+    /* 0x4DA */ s16 blinkTimer;
+    /* 0x4DC */ EnOssanBlinkFunc blinkFunc;
     /* 0x4E0 */ EnGirlA* items[8];
     /* 0x500 */ s32 stickAccumX;
     /* 0x504 */ s32 stickAccumY;
@@ -45,16 +51,17 @@ typedef struct EnOssan {
     /* 0x5BA */ s16 cutsceneState;
     /* 0x5BC */ u16 textId;
     /* 0x5BE */ Vec3s headRot;
-    /* 0x5C4 */ char unk_5C4[0x62A];
-    /* 0xBEE */ s16 blinkTimer;
-    /* 0xBF0 */ EnOssanBlinkFunc blinkFunc;
-    /* 0xBF4 */ char unk_BF4[0x104];
+    /* 0x5C4 */ char unk_5C4[0x6];
+    /* 0x5CA */ s16 fidgetTableY[ENOSSAN_LIMB_MAX];
+    /* 0x5EC */ s16 fidgetTableZ[ENOSSAN_LIMB_MAX];
+    /* 0x60E */ char unk_60E[0x6EA];
     /* 0xCF8 */ s16 animIndex;
     /* 0xCFA */ Vec3s partTimerHeadRot;
     /* 0xD00 */ u16 flags;
 } EnOssan;
 
-void EnOssan_Blink(EnOssan* self);                             // 0x29A8C0
+void EnOssan_Blink(EnOssan* self);                             // 0x246A54
+void EnOssan_WaitForBlink(EnOssan* self);                      // 0x269B14
 void EnOssan_InitShop(EnOssan* self, PlayState* play);         // 0x246720
 void EnOssan_ContinueShopping(EnOssan* self, PlayState* play); // 0x468540
 void EnOssan_UpdateCursorPos(PlayState* play, EnOssan* self);  // 0x43A360
@@ -65,6 +72,7 @@ void FUN_0032eb84(EnOssan* self, PlayState* play);             // 0x32EB84
 void EnOssan_StartShopping(PlayState* play, EnOssan* self);    // 0x3B6BA0
 
 void EnOssan_EndInteraction(PlayState* play, EnOssan* self);                   // 0x36FFEC
+void EnOssan_BeginInteraction(EnOssan* self, PlayState* play);                 // 0x43A40C
 void EnOssan_FaceShopkeeper(EnOssan* self, PlayState* play);                   // 0x32EC5C
 void EnOssan_PositionSelectedItem(EnOssan* self);                              // 0x3B571C
 void EnOssan_SetupStartShopping(PlayState* play, EnOssan* self, u8 skipHello); // 0x3737A0

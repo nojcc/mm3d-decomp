@@ -111,6 +111,8 @@
 #define NA_SE_SY_CURSOR 0x1000775 // the shop cursor's move; the N64 game's 0x4809.
 #define NA_SE_SY_DECIDE 0x1000774 // a shop item chosen; the N64 game's 0x4808.
 #define NA_SE_SY_FOUND 0x1000798
+#define NA_SE_EN_KOTAKE_FLY 0x10006FF // Kotake's flight, every frame; the N64 game's passes it - SFX_FLAG
+#define NA_SE_EN_KOTAKE_ROLL 0x10006FE
 
 // The sequence an object's sound plays in (Audio_PlayObjSoundBgm); from zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
 // include/tables/sequence_table.h.

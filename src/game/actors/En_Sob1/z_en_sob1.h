@@ -20,6 +20,7 @@ typedef struct EnSob1XZRange {
 struct EnSob1;
 
 typedef void (*EnSob1ActionFunc)(struct EnSob1*, PlayState*);
+typedef void (*EnSob1BlinkFunc)(struct EnSob1*);
 
 typedef struct EnSob1 {
     /* 0x000 */ Actor actor;
@@ -30,7 +31,10 @@ typedef struct EnSob1 {
     /* 0x2F0 */ s16 delayTimer;
     /* 0x2F2 */ char unk_2F2[0x6];
     /* 0x2F8 */ s16 headRotTarget;
-    /* 0x2FA */ char unk_2FA[0x8FA];
+    /* 0x2FA */ char unk_2FA[0x8F2];
+    /* 0xBEC */ s16 eyeTexIndex;
+    /* 0xBEE */ s16 blinkTimer;
+    /* 0xBF0 */ EnSob1BlinkFunc blinkFunc;
     /* 0xBF4 */ EnGirlA* items[3]; // on the shelf as 2 1 0
     /* 0xC00 */ s32 stickAccumX;
     /* 0xC04 */ char unk_C04[0x4];
@@ -78,6 +82,7 @@ void EnSob1_ItemPurchased(EnSob1* self, PlayState* play);    // 0x3B5160
 void EnSob1_UpdateCursorPos(PlayState* play, EnSob1* self);  // 0x48A688
 void EnSob1_BrowseShelf(EnSob1* self, PlayState* play);      // 0x46817C
 void FUN_003b4df4(EnSob1* self, PlayState* play);            // 0x3B4DF4
+void EnSob1_Blink(EnSob1* self);                             // 0x29A8C0
 
 extern u16 sFacingShopkeeperTextIds[]; // 0x00683830
 

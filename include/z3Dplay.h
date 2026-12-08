@@ -121,7 +121,9 @@ typedef struct PlayState {
     /* 0x8672 */ int16_t aButtonAlpha; // PlayActionIcon_Update fades the A button toward it; not run
     /* 0x8674 */ char unk_8674[0x22];
     /* 0x8696 */ u16 perfectLettersOn; // mm's interfaceCtx.perfectLettersOn
-    /* 0x8698 */ char unk_8698[0x6E];
+    /* 0x8698 */ char unk_8698[0x14];
+    /* 0x86AC */ u16 gameOverState; // mm's gameOverCtx.state, where EnItem00_Update reads it (read, not run)
+    /* 0x86AE */ char unk_86AE[0x58];
     /* 0x8706 */ uint8_t changeLightNextConfig; // mm's envCtx.changeLightNextConfig (func_80966BF4)
     /* 0x8707 */ uint8_t changeLightEnabled;    // mm's envCtx.changeLightEnabled
     /* 0x8708 */ uint16_t changeLightTimer;     // mm's envCtx.changeLightTimer
@@ -152,7 +154,8 @@ typedef struct PlayState {
     /* 0xC440 */ s32 (*tryPlayerCsAction)(struct PlayState* play, struct Player* player, s32 csAction); // Player's
     /* 0xC444 */ char unk_C444[0x1C];
     /* 0xC460 */ int16_t playerCsIds[PLAYER_CS_ID_MAX]; // CutsceneEntry indices, by PlayerCsId
-    /* 0xC474 */ char unk_C474[0x48];
+    /* 0xC474 */ f32 viewProjectionMtxF[4][4]; // mm's viewProjectionMtxF, 4x4 here (FUN_0019048c reads all of it)
+    /* 0xC4B4 */ char unk_C4B4[0x8];
     /* 0xC4BC */ u32 gameplayFrames; // EnBaguo_EmergeFromUnderground's % 8
     /* 0xC4C0 */ char unk_C4C0[0x9];
     /* 0xC4C9 */ u8 haltAllActors;

@@ -343,6 +343,7 @@ typedef struct AnimationSpeedInfo {
 #define ACTOR_OBJ_KINOKO 0x1CA  // mm's 0x23B
 #define ACTOR_OBJ_ICE_POLY 0x63 // mm's 0x8E
 #define ACTOR_EN_RACEDOG 0x17E  // mm's 0x1EE
+#define ACTOR_EN_FSN 0x157      // mm's 0x1C4 (EnSuttari_GetActorById)
 #define ACTOR_EN_BIGPO 0x197    // mm's 0x208
 #define ACTOR_EN_MA_YTS 0x1AE   // MM3D's id (func_80B90E50)
 #define ACTOR_DEMO_KANKYO 0x3A  // MM3D's id (ShotSun_TriggerFairy)

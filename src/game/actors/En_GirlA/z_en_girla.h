@@ -29,7 +29,8 @@ typedef struct EnGirlA {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ char unk_1F8[0x50];
     /* 0x248 */ u16 choiceTextId;
-    /* 0x24A */ char unk_24A[0x6];
+    /* 0x24A */ char unk_24A[0x2];
+    /* 0x24C */ s32 getItemId;
     /* 0x250 */ s16 isOutOfStock;
     /* 0x252 */ char unk_252[0x6];
     /* 0x258 */ EnGirlARestockFunc restockFunc;

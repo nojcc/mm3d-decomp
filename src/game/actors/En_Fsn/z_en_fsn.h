@@ -25,7 +25,8 @@ typedef struct EnFsn {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ char unk_1F8[0xE4];
     /* 0x2DC */ EnFsnActionFunc actionFunc;
-    /* 0x2E0 */ char unk_2E0[0x798];
+    /* 0x2E0 */ EnFsnActionFunc prevActionFunc; // Used to return to correct browsing function
+    /* 0x2E4 */ char unk_2E4[0x794];
     /* 0xA78 */ s16 cutsceneState;
     /* 0xA7A */ s16 csId;
     /* 0xA7C */ s16 lookToShopkeeperCsId;

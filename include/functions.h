@@ -253,6 +253,8 @@ f32 Math_CosF(f32 angle);                      // 0x1F5AAC
 s32 FUN_003883d4(struct Actor* actor, struct Path* path, s32 pointIndex); // 0x3883D4
 // The same code, EnSellnuts_HasReachedPoint in mm.
 s32 FUN_00388524(struct Actor* actor, struct Path* path, s32 pointIndex); // 0x388524
+// The same code, EnTrt2_HasReachedPoint in mm (EnTrt2's path-following functions call it).
+s32 FUN_00388674(struct Actor* actor, struct Path* path, s32 pointIndex); // 0x388674
 struct Actor* SubS_FindActor(struct PlayState* play, struct Actor* actorListStart, u8 actorCategory,
                              s16 actorId);                        // 0x2EDBB8
 s32 DynaPolyActor_IsPlayerAbove(struct DynaPolyActor* dynaActor); // 0x4EC7CC
@@ -417,6 +419,8 @@ s32 Collider_SetSphere(struct PlayState* play, ColliderSphere* sphere, struct Ac
                        ColliderSphereInit* src); // 0x2B4C70
 s32 SubS_ChangeAnimationByInfoS(SkelAnime* skelAnime, AnimationInfoS* animationInfo,
                                 s32 animIndex); // 0x26F484
+s32 SubS_UpdateFidgetTables(struct PlayState* play, s16* fidgetTableY, s16* fidgetTableZ,
+                            s32 tableLen); // 0x529D3C
 // MM3D's animation change for the scrubs: the 0x10-byte entry's change (0x26F484), then a flag on the
 // skeleton for one entry.
 void FUN_00315444(SkelAnime* skelAnime, AnimationInfoS* animationInfo, s32 animIndex);      // 0x315444
@@ -479,10 +483,14 @@ void FUN_0038e438(struct PlayState* play, Vec3f* pos, Vec3f* velocity, Vec3f* ar
                   s32 arg15);               // 0x38E438 (MM3D's bush fragment spawner, EnKusa_SpawnFragments)
 void FUN_004d196c(void* owner, ...);        // 0x4D196C: frees each model slot (void**) up to NULL
 void FUN_0061c1bc(Camera* camera, s32 set); // 0x61C1BC: sets or clears the camera's +0x144 bit 4
-void FUN_0049a2e8(struct PlayState* play, f32 scale, Vec3f* pos);                               // 0x49A2E8
-s32 FUN_001bee4c(void);                                                                         // 0x1BEE4C
-void Scene_SetExitFade(struct PlayState* play);                                                 // 0x22A5E8
-s32 Play_SetCameraAtEyeUp(struct PlayState* play, s16 camId, Vec3f* at, Vec3f* eye, Vec3f* up); // 0x4A758C
+void FUN_0049a2e8(struct PlayState* play, f32 scale, Vec3f* pos);        // 0x49A2E8
+s32 FUN_001bee4c(void);                                                  // 0x1BEE4C
+void FUN_0019048c(f32 mf[4][4], Vec3f* src, Vec3f* xyzDest, f32* wDest); // 0x19048C (mm's SkinMatrix_Vec3fMtxFMultXYZW)
+s32 FUN_00190d48(PlayState* play, Vec3f* projectedPos, f32 distance, f32 scale, f32 downward, f32 w); // 0x190D48
+void FUN_005dfd80(void* arg0);                                                                        // 0x5DFD80
+f32 Math_Atan2F_XY(f32 x, f32 y);                                                                     // 0x26B228
+void Scene_SetExitFade(struct PlayState* play);                                                       // 0x22A5E8
+s32 Play_SetCameraAtEyeUp(struct PlayState* play, s16 camId, Vec3f* at, Vec3f* eye, Vec3f* up);       // 0x4A758C
 s32 Player_UpdateOverrideInput(struct PlayState* play, struct PlayerOverrideInputEntry* entry,
                                f32 distXZRange);                               // 0x449F4C
 void Camera_SetTargetActor(Camera* camera, struct Actor* actor);               // 0x61BA68

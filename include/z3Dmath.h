@@ -113,6 +113,7 @@ typedef struct MtxF {
 // From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64math.h.
 #define M_PIf 3.14159265358979323846f
 #define BINANG_TO_RAD(binang) ((f32)(binang) * (M_PIf / 0x8000))
+#define RAD_TO_BINANG(radians) TRUNCF_BINANG((radians) * (0x8000 / M_PIf))
 #define DEG_TO_RAD(degrees) ((degrees) * (M_PIf / 180.0f))
 
 #endif
