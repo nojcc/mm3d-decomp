@@ -314,6 +314,7 @@ typedef struct AnimationSpeedInfo {
 #define ACTOR_FLAG_TALK_WITH_C_UP (1 << 18) // Tatl's C-up hint
 #define ACTOR_FLAG_FREEZE_EXCEPTION (1 << 20)
 #define ACTOR_FLAG_SFX_FOR_PLAYER_BODY_HIT (1 << 24)
+#define ACTOR_FLAG_UPDATE_DURING_OCARINA (1 << 25)
 #define ACTOR_FLAG_CAN_PRESS_SWITCHES (1 << 26)
 // MM3D's actor ids, as far as the C compares them (func_800BC444); mm's names, MM3D's numbers.
 #define ACTOR_EN_BOM 0x9
@@ -343,6 +344,7 @@ typedef struct AnimationSpeedInfo {
 #define ACTOR_DEMO_KANKYO 0x3A  // MM3D's id (ShotSun_TriggerFairy)
 #define ACTOR_OBJ_NOZOKI 0x1C2  // MM3D's id (EnTest3_HandleTalk_LookAtPeephole)
 #define ACTOR_EN_BSB 0x21E      // mm's 0x28F
+#define ACTOR_EN_ESTONE 0x124   // mm's 0x18E (EnEgol_Slam)
 #define ACTOR_EN_PEEHAT 0x13    // mm's 0x14 (func_80897390's larvae)
 #define ACTOR_EN_SKB 0xA0       // mm's 0xED
 
@@ -521,6 +523,7 @@ typedef struct ActorContextSceneFlags {
 
 // ActorContext.flags; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64actor.h, as far as it is used.
 #define ACTORCTX_FLAG_0 (1 << 0)
+#define ACTORCTX_FLAG_3 (1 << 3)
 #define ACTORCTX_FLAG_TELESCOPE_ON (1 << 1)
 #define ACTORCTX_FLAG_5 (1 << 5)
 #define ACTORCTX_FLAG_6 (1 << 6)

@@ -8,7 +8,14 @@
  * func_808D08D0 is 60, mm 40: 20 to 30 frames a second), passes grabPlayer a third argument, 0, and then calls
  * FUN_004d06c0; func_808D217C's animation is an index through FUN_0046bf8c (Animation_Change), and it clears
  * speed and velocity.y before the attention flag. D_808D3900 is this file's data, placed at its address
- * (symbols/data.csv). */
+ * (symbols/data.csv).
+ * func_808D1458 inlines func_808D161C, func_808D1B44 func_808D0C14, func_808D0F80 func_808D1380 (and through it
+ * func_808D08D0), func_808D1D6C func_808D1FD4 and func_808D2484, and func_808D1F7C func_808D2A20; all static. MM3D's:
+ * func_808D161C sets unk_18E to 38 (mm 25) and func_808D1B44 sets unk_194 to 75 (mm 50), 20 to 30 frames a second;
+ * func_808D1458 turns rot.x by 213 (mm 0x140) and raises world.pos.y by 10 * 2 / 3 a frame (mm 10); animations are
+ * indices: func_808D0C14's through FUN_00515538 (Animation_MorphToPlayOnce), func_808D1380's, func_808D1FD4's and
+ * func_808D2484's through FUN_0046bf8c (Animation_Change), with FUN_00240c0c for Animation_GetLastFrame.
+ * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6). */
 #include "game/actors/En_Floormas/z_en_floormas.h"
 
 extern "C" {
@@ -127,5 +134,125 @@ void func_808D2040(EnFloormas* self, PlayState* play) {
         FUN_004d06c0(play);
         func_808D217C(self, player);
     }
+}
+
+static void func_808D161C(EnFloormas* self) {
+    self->unk_18E = 38;
+    self->actor.gravity = -0.15f;
+    self->actor.speed = 0.5f;
+    self->actionFunc = func_808D1650;
+}
+
+void func_808D1458(EnFloormas* self, PlayState* play) {
+    if (FUN_004cfab0(&self->skelAnime)) {
+        func_808D161C(self);
+    }
+
+    self->actor.shape.rot.x += 213;
+    self->actor.world.pos.y += 10.0f * 2 / 3;
+    Math_ApproachS(&self->actor.shape.rot.y, self->actor.yawTowardsPlayer, 3, 0xAAA);
+    Math_StepToS(&self->unk_192, 1200, 100);
+}
+
+static void func_808D0C14(EnFloormas* self) {
+    FUN_00515538(&self->skelAnime, FLOORMAS_ANIM_STAND_UP, -3.0f);
+    self->actionFunc = func_808D0C58;
+}
+
+void func_808D1B44(EnFloormas* self, PlayState* play) {
+    if (self->actor.bgCheckFlags & BGCHECKFLAG_GROUND) {
+        if (FUN_004cfab0(&self->skelAnime)) {
+            self->actor.flags |= ACTOR_FLAG_ATTENTION_ENABLED;
+            self->unk_194 = 75;
+            func_808D0C14(self);
+        }
+        Math_StepToF(&self->actor.speed, 0.0f, 1.0f);
+    }
+    if (self->actor.bgCheckFlags & BGCHECKFLAG_GROUND_TOUCH) {
+        Actor_PlaySfx(&self->actor, NA_SE_EN_FLOORMASTER_SM_LAND);
+    }
+}
+
+static void func_808D1380(EnFloormas* self, PlayState* play) {
+    FUN_0046bf8c(&self->skelAnime, FLOORMAS_ANIM_HOVER, 3.0f, 0.0f, FUN_00240c0c(&self->skelAnime, FLOORMAS_ANIM_HOVER),
+                 ANIMMODE_ONCE, -3.0f);
+    self->actor.speed = 0.0f;
+    self->actor.gravity = 0.0f;
+    func_808D08D0(self);
+    Actor_SpawnFloorDustRing(play, &self->actor, &self->actor.world.pos, 15.0f, 6, 20.0f, 300, 100, true);
+    Actor_PlaySfx(&self->actor, NA_SE_EN_FLOORMASTER_ATTACK);
+    self->actionFunc = func_808D1458;
+}
+
+void func_808D0F80(EnFloormas* self, PlayState* play) {
+    FUN_004cfab0(&self->skelAnime);
+    if (FUN_004cfac0(&self->skelAnime, 0.0f, 2.0f / 3) || FUN_004cfac0(&self->skelAnime, 12.0f, 2.0f / 3) ||
+        FUN_004cfac0(&self->skelAnime, 24.0f, 2.0f / 3) || FUN_004cfac0(&self->skelAnime, 36.0f, 2.0f / 3)) {
+        Actor_PlaySfx(&self->actor, NA_SE_EN_FALL_WALK);
+    }
+
+    Math_ApproachS(&self->actor.shape.rot.y, self->actor.yawTowardsPlayer, 3, 0x71C);
+    if ((self->actor.xzDistToPlayer < 280.0f) && Actor_IsFacingPlayer(&self->actor, 0x2000) &&
+        !(self->actor.bgCheckFlags & BGCHECKFLAG_WALL)) {
+        func_808D1380(self, play);
+    } else if (self->actor.xzDistToPlayer > 400.0f) {
+        func_808D0CE4(self);
+    }
+}
+
+static void func_808D1FD4(EnFloormas* self) {
+    FUN_0046bf8c(&self->skelAnime, FLOORMAS_ANIM_JUMP, 2.0f, 0.0f, 41.0f, ANIMMODE_ONCE, 0.0f);
+    self->actor.speed = 0.0f;
+    self->actionFunc = func_808D2040;
+}
+
+static void func_808D2484(EnFloormas* self) {
+    FUN_0046bf8c(&self->skelAnime, FLOORMAS_ANIM_JUMP, 2.0f, 0.0f, 41.0f, ANIMMODE_ONCE, 0.0f);
+    self->actor.speed = 0.0f;
+    self->actionFunc = func_808D24F0;
+}
+
+void func_808D1D6C(EnFloormas* self, PlayState* play) {
+    Actor* sp2C;
+    s32 flags;
+
+    FUN_004cfab0(&self->skelAnime);
+    if (FUN_004cfac0(&self->skelAnime, 0.0f, 2.0f / 3) || FUN_004cfac0(&self->skelAnime, 18.0f, 2.0f / 3)) {
+        Actor_PlaySfx(&self->actor, NA_SE_EN_FLOORMASTER_SM_WALK);
+    }
+
+    flags = self->actor.bgCheckFlags & BGCHECKFLAG_WALL;
+    if (flags) {
+        self->unk_190 = self->actor.wallYaw;
+        func_808D108C(self);
+    } else if (self->actor.params == ENFLOORMAS_GET_7FFF_20) {
+        if (self->actor.parent->params == ENFLOORMAS_GET_7FFF_40) {
+            sp2C = self->actor.parent;
+        } else if (self->actor.child->params == ENFLOORMAS_GET_7FFF_40) {
+            sp2C = self->actor.child;
+        } else {
+            self->actor.params = ENFLOORMAS_GET_7FFF_10;
+            return;
+        }
+
+        Math_ScaledStepToS(&self->actor.shape.rot.y, Actor_WorldYawTowardActor(&self->actor, sp2C), 0x38E);
+
+        if (Actor_WorldDistXZToActor(&self->actor, sp2C) < 80.0f) {
+            func_808D2484(self);
+        }
+    } else {
+        Math_ApproachS(&self->actor.shape.rot.y, self->actor.yawTowardsPlayer, 3, 0x71C);
+        if (self->actor.xzDistToPlayer < 80.0f) {
+            func_808D1FD4(self);
+        }
+    }
+}
+
+void func_808D1F7C(EnFloormas* self, PlayState* play) {
+    if (Math_StepToF(&self->actor.scale.x, 0.0f, 0.0015f)) {
+        func_808D2A20(self);
+    }
+    CopyF32(&self->actor.scale.z, &self->actor.scale.x);
+    CopyF32(&self->actor.scale.y, &self->actor.scale.x);
 }
 }

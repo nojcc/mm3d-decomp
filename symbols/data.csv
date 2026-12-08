@@ -12,6 +12,7 @@ vaddr,name,unit
 00626d4c,gEquipMasks,
 00626d5c,gUpgradeMasks,
 00626d7c,gEquipShifts,
+00656ba4,gZeroVec3s,
 00656baa,sATan2Tbl,
 006573fc,gWhiteColor,
 006574fc,gAttentionRanges,
@@ -53,6 +54,8 @@ vaddr,name,unit
 00675744,sEnEncount1ActorParams,
 00675cfc,D_808D3900,src/game/actors/En_Floormas/z_en_floormas
 00675f14,D_80964C24,src/game/actors/En_Fu/z_en_fu
+0067844c,sEnGrasshopperAnimations,
+00678470,sEnGrasshopperAnimationModes,
 00678628,sEnGuardNutsTextIds,
 00678f9c,sCylinderInit,src/game/actors/En_Hit_Tag/z_en_hit_tag
 00679174,sAnimationHeaders,
@@ -66,6 +69,9 @@ vaddr,name,unit
 0067aefc,sIsPlayerLockedOn,src/game/actors/En_Jso/z_en_jso
 0067b2d4,sKaizokuTextIds,
 0067bcc0,gDekuBabaFastChompAnim,
+0067c414,D_80A5EAF4,src/game/actors/En_Kusa2/z_en_kusa2
+0067c41a,D_80A5EAFC,src/game/actors/En_Kusa2/z_en_kusa2
+0067c420,D_80A5EB04,src/game/actors/En_Kusa2/z_en_kusa2
 0067d3a0,sColChkInfoInit,src/game/actors/En_Minislime/z_en_minislime
 0067d3a8,sCylinderInit,src/game/actors/En_Minislime/z_en_minislime
 0067d3e0,sDamageTable,src/game/actors/En_Minislime/z_en_minislime
@@ -89,6 +95,7 @@ vaddr,name,unit
 00683cd8,sEnSthCylinderInit,
 00683fd0,sEnSuttariAnimationInfo,
 006848c0,sEnSyatekiOkutaAnimationInfo,
+00684a0c,D_00684A0C,
 006854b8,sDamageTable,src/game/actors/En_Tanron6/z_en_tanron6
 006855c4,sEnTest2ObjectIds,
 00685830,sNpcSpeakData,
@@ -107,6 +114,13 @@ vaddr,name,unit
 00689fec,sInitChain,src/game/actors/Obj_Bigicicle/z_obj_bigicicle
 00689ff4,sCylinderInit1,src/game/actors/Obj_Bigicicle/z_obj_bigicicle
 0068a02c,sCylinderInit2,src/game/actors/Obj_Bigicicle/z_obj_bigicicle
+0068a0d4,sCylinderInit1,src/game/actors/Obj_Bombiwa/z_obj_bombiwa
+0068a10c,sCylinderInit2,src/game/actors/Obj_Bombiwa/z_obj_bombiwa
+0068a144,sColChkInfoInit,src/game/actors/Obj_Bombiwa/z_obj_bombiwa
+0068a14c,D_8093A998,src/game/actors/Obj_Bombiwa/z_obj_bombiwa
+0068a16c,sInitChain,src/game/actors/Obj_Bombiwa/z_obj_bombiwa
+0068a17c,D_8093A9D0,src/game/actors/Obj_Bombiwa/z_obj_bombiwa
+0068a18c,D_8093A9E0,src/game/actors/Obj_Bombiwa/z_obj_bombiwa
 0068a9e8,sObjGrassCylinderInit,
 0068ad2c,sOpenFlag,src/game/actors/Obj_Hgdoor/z_obj_hgdoor
 0068ad50,sFocusHeights,src/game/actors/Obj_Hsblock/z_obj_hsblock
@@ -119,6 +133,12 @@ vaddr,name,unit
 0068b888,sDeactivationRangesSq,src/game/actors/Obj_Mure2/z_obj_mure2
 0068b8fc,sRupeeCounts,src/game/actors/Obj_Mure3/z_obj_mure3
 0068b904,sInitChain,src/game/actors/Obj_Mure3/z_obj_mure3
+0068b9d0,D_80918940,src/game/actors/Obj_Oshihiki/z_obj_oshihiki
+0068b9d8,sColCheckPoints,src/game/actors/Obj_Oshihiki/z_obj_oshihiki
+0068ba14,sScales,src/game/actors/Obj_Oshihiki/z_obj_oshihiki
+0068ba2c,sInitChain,src/game/actors/Obj_Oshihiki/z_obj_oshihiki
+0068ba38,sFaceVtx,src/game/actors/Obj_Oshihiki/z_obj_oshihiki
+0068ba68,sFaceDirection,src/game/actors/Obj_Oshihiki/z_obj_oshihiki
 0068bab8,sObjPurifyInfo,
 0068bf18,sObjSnowball2JntSphInit,
 0068bf38,sObjSnowball2InitChain,

@@ -9,12 +9,17 @@
 extern "C" {
 #endif
 
+#define SG_GAME_STATE_RUNNING 1 // the shooting game is in progress
+
 typedef struct EnSyatekiMan {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ char unk_1F8[0x94];
     /* 0x28C */ s32 octorokFlags;
-    /* 0x290 */ char unk_290[0x824];
+    /* 0x290 */ char unk_290[0x822];
+    /* 0xAB2 */ s16 shootingGameState;
     /* 0xAB4 */ s16 octorokState;
+    /* 0xAB6 */ char unk_AB6[0x8];
+    /* 0xABE */ s16 wolfosFlags;
 } EnSyatekiMan;
 
 // The Octoroks' state in the Town Shooting Gallery. MM3D's SG_OCTO_STATE_INITIAL is mm's 70 times 1.5 (20 to 30

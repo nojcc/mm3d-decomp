@@ -25,6 +25,8 @@ struct Actor;
 
 // A surface's footstep sound for an unknown material (SurfaceType_GetSfxOffset)
 #define SURFACE_SFX_OFFSET_DIRT 0
+#define SURFACE_SFX_OFFSET_SAND 1
+#define SURFACE_SFX_OFFSET_WATER_SHALLOW 4
 
 #define BGCHECK_Y_MIN -32000.0f // what a floor raycast that hits nothing returns
 

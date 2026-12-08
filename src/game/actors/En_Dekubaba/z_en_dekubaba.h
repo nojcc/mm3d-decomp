@@ -50,6 +50,7 @@ void EnDekubaba_DecideLunge(EnDekubaba* self, PlayState* play);  // 0x27F5E0
 void EnDekubaba_UpdateHeadPosition(EnDekubaba* self);            // 0x46ABB0
 void EnDekubaba_Sway(EnDekubaba* self, PlayState* play);         // 0x37E7D0
 void EnDekubaba_Recover(EnDekubaba* self, PlayState* play);      // 0x2A8524
+void EnDekubaba_ShrinkDie(EnDekubaba* self, PlayState* play);    // 0x2FBA08
 
 #ifdef __cplusplus
 }

@@ -24,6 +24,10 @@ typedef enum EnFloormasParam {
 
 // mm's gWallmasterJumpAnim, as an index.
 #define FLOORMAS_ANIM_JUMP ((struct AnimationHeader*)2)
+// mm's gWallmasterHoverAnim, as an index.
+#define FLOORMAS_ANIM_HOVER ((struct AnimationHeader*)9)
+// mm's gWallmasterStandUpAnim, as an index.
+#define FLOORMAS_ANIM_STAND_UP ((struct AnimationHeader*)11)
 
 typedef struct EnFloormas {
     /* 0x000 */ Actor actor;
@@ -33,7 +37,9 @@ typedef struct EnFloormas {
     /* 0x288 */ char unk_288[0x2];
     /* 0x28A */ s16 unk_18E; // mm's names, after their offsets there
     /* 0x28C */ s16 unk_190;
-    /* 0x28E */ char unk_28E[0x5B6];
+    /* 0x28E */ s16 unk_192;
+    /* 0x290 */ s16 unk_194;
+    /* 0x292 */ char unk_292[0x5B2];
     /* 0x844 */ f32 drawDmgEffAlpha;
     /* 0x848 */ f32 drawDmgEffScale;
     /* 0x84C */ f32 drawDmgEffFrozenSteamScale;
@@ -47,6 +53,13 @@ void func_808D2AF4(EnFloormas* self, PlayState* play); // 0x27ADB0
 void func_808D24F0(EnFloormas* self, PlayState* play); // 0x27E8B0
 void func_808D2040(EnFloormas* self, PlayState* play); // 0x55ADA0
 void func_808D22C8(EnFloormas* self, PlayState* play); // 0x24E25C
+void func_808D0F80(EnFloormas* self, PlayState* play); // 0x24F134
+void func_808D0F14(EnFloormas* self, PlayState* play); // 0x2C6870
+void func_808D0C58(EnFloormas* self, PlayState* play); // 0x33A884
+void func_808D1458(EnFloormas* self, PlayState* play); // 0x2525C8
+void func_808D1650(EnFloormas* self, PlayState* play); // 0x2742D8
+void func_808D0CE4(EnFloormas* self);                  // 0x303C60
+void func_808D108C(EnFloormas* self);                  // 0x30AB4C
 
 #ifdef __cplusplus
 }

@@ -160,7 +160,9 @@ typedef struct CommonData {
     /* 0x03694 */ uint16_t sunsSongState; // SUNSSONG_*: the N64 game's gSaveContext.sunsSongState
     /* 0x03696 */ char unk_03696[0x8];
     /* 0x0369E */ uint16_t nextCutsceneIndex; // the N64 game's gSaveContext.nextCutsceneIndex (DmTag)
-    /* 0x036A0 */ char unk_036A0[0xFF7C];
+    /* 0x036A0 */ char unk_036A0[0x4];
+    /* 0x036A4 */ uint8_t masksGivenOnMoon[27]; // mm's gSaveContext.masksGivenOnMoon, 3 bytes a child
+    /* 0x036BF */ char unk_036BF[0xFF5D];
     /* 0x1361C */ int32_t setup;       // 1 on the title screen, 0 in play
     /* 0x13620 */ int32_t sceneLayer;  // the N64 game's gSaveContext.sceneLayer
     /* 0x13624 */ int32_t respawnFlag; // n > 0: the next scene load starts from respawn[n - 1], then it is 0
@@ -217,6 +219,7 @@ typedef enum WeekEventRegHorseRaceState {
 #define SET_WEEKEVENTREG(flag) (WEEKEVENTREG((flag) >> 8) = GET_WEEKEVENTREG((flag) >> 8) | ((flag) & 0xFF))
 #define CLEAR_WEEKEVENTREG(flag) (WEEKEVENTREG((flag) >> 8) = GET_WEEKEVENTREG((flag) >> 8) & (u8) ~((flag) & 0xFF))
 #define WEEKEVENTREG_38_40 PACK_WEEKEVENTREG_FLAG(38, 0x40)
+#define WEEKEVENTREG_08_80 PACK_WEEKEVENTREG_FLAG(8, 0x80)
 #define WEEKEVENTREG_KAFEI_ENTRUSTED_LINK PACK_WEEKEVENTREG_FLAG(51, 0x08)
 #define WEEKEVENTREG_12_01 PACK_WEEKEVENTREG_FLAG(12, 0x01)
 #define WEEKEVENTREG_12_02 PACK_WEEKEVENTREG_FLAG(12, 0x02)
@@ -237,6 +240,7 @@ typedef enum WeekEventRegHorseRaceState {
 #define WEEKEVENTREG_24_20 PACK_WEEKEVENTREG_FLAG(24, 0x20)
 #define WEEKEVENTREG_28_40 PACK_WEEKEVENTREG_FLAG(28, 0x40)
 #define WEEKEVENTREG_28_80 PACK_WEEKEVENTREG_FLAG(28, 0x80)
+#define WEEKEVENTREG_29_20 PACK_WEEKEVENTREG_FLAG(29, 0x20)
 #define WEEKEVENTREG_38_08 PACK_WEEKEVENTREG_FLAG(38, 0x08)
 #define WEEKEVENTREG_41_20 PACK_WEEKEVENTREG_FLAG(41, 0x20)
 #define WEEKEVENTREG_HELPED_GORMAN_DAY_1 PACK_WEEKEVENTREG_FLAG(50, 0x01)

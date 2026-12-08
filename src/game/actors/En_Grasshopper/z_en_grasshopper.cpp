@@ -6,7 +6,9 @@
  * lasts under 3 frames (mm's 2), over 8 body parts (mm's 12), and it waits for the end frame with MM3D's
  * Animation_OnFrame, FUN_0022dc60. EnGrasshopper_SetupFall is static because MM3D inlines it, and sets the action
  * after the speeds. EnGrasshopper_ApproachPlayer writes mm's tailTipPos.y < waterSurface the other way round, and
- * EnGrasshopper_LowerTail is static (MM3D inlines it). */
+ * EnGrasshopper_LowerTail is static (MM3D inlines it).
+ * EnGrasshopper_RaiseTail is static (MM3D inlines it). EnGrasshopper_ChangeAnim is in z_en_grasshopper_2.cpp.
+ */
 #include "game/actors/En_Grasshopper/z_en_grasshopper.h"
 
 extern "C" {
@@ -111,6 +113,33 @@ void EnGrasshopper_ApproachPlayer(EnGrasshopper* self, PlayState* play) {
                                (fabsf(self->targetApproachPos.y - self->actor.world.pos.y) <= 20.0f) &&
                                (fabsf(self->targetApproachPos.z - self->actor.world.pos.z) <= 10.0f))) {
         EnGrasshopper_LowerTail(self);
+    }
+}
+
+static void EnGrasshopper_RaiseTail(EnGrasshopper* self) {
+    EnGrasshopper_ChangeAnim(self, DRAGONFLY_ANIM_RAISE_TAIL);
+    if (self->decision != DRAGONFLY_DECISION_ROAM_IN_CIRCLES) {
+        self->decision = DRAGONFLY_DECISION_FLY;
+    }
+
+    self->action = DRAGONFLY_ACTION_DECIDE_ACTION;
+    self->actionFunc = EnGrasshopper_DecideAction;
+}
+
+void EnGrasshopper_WaitAfterAttack(EnGrasshopper* self, PlayState* play) {
+    self->bobPhase += 0xAF0;
+    self->targetPosY = (Math_SinS(self->bobPhase) * 10.0f) + self->baseFlyHeight;
+    Math_ApproachF(&self->actor.world.pos.y, self->targetPosY, 0.1f, 10.0f);
+    if (self->waitTimer == 0) {
+        self->collider.elements[0].base.atElemFlags |= (ATELEM_ON | ATELEM_SFX_WOOD);
+        EnGrasshopper_RaiseTail(self);
+    }
+}
+
+void EnGrasshopper_Damaged(EnGrasshopper* self, PlayState* play) {
+    Math_SmoothStepToS(&self->actor.world.rot.z, 0, 5, 0x3E8, 5);
+    if (self->actor.colorFilterTimer == 0) {
+        EnGrasshopper_RaiseTail(self);
     }
 }
 }

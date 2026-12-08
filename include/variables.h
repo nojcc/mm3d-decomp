@@ -11,6 +11,7 @@ extern "C" {
 
 extern Color_RGBA8 gWhiteColor;
 extern Vec3f gZeroVec3f; // 0x0076F51C
+extern Vec3s gZeroVec3s; // 0x00656BA4
 extern u16 sATan2Tbl[];  // sys_math_atan.c's arctangent table
 // mm's sAnimationInfo of z_en_akindonuts.c; the Akindonuts, Sellnuts and Scopenuts code all read this one
 // table.

@@ -256,6 +256,7 @@ typedef enum ColliderShape {
 #define ATELEM_NEAREST (1 << 2) // only the nearest AC collision counts
 #define ATELEM_SFX_NORMAL (0 << 3)
 #define ATELEM_SFX_HARD (1 << 3) // always the hard deflection sound
+#define ATELEM_SFX_WOOD (2 << 3)
 #define ATELEM_SFX_NONE (3 << 3) // no hit sound
 #define ACELEM_NONE 0
 #define ACELEM_ON (1 << 0)       // can have AC collisions

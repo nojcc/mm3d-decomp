@@ -38,7 +38,9 @@ typedef struct EnGrasshopper {
     /* 0xC62 */ char unk_C62[0xA];
     /* 0xC6C */ f32 animEndFrame;
     /* 0xC70 */ f32 approachSpeed;
-    /* 0xC74 */ char unk_C74[0x1C];
+    /* 0xC74 */ f32 baseFlyHeight;
+    /* 0xC78 */ f32 targetPosY;
+    /* 0xC7C */ char unk_C7C[0x14];
     /* 0xC90 */ s16 bobPhase;
     /* 0xC92 */ char unk_C92[0x26];
     /* 0xCB8 */ Vec3f targetApproachPos;
@@ -47,6 +49,7 @@ typedef struct EnGrasshopper {
     /* 0xDF0 */ f32 waterSurface;
     /* 0xDF4 */ char unk_DF4[0xC];
     /* 0xE00 */ Vec3s targetBankRot;
+    /* 0xE08 */ ColliderJntSph collider;
 } EnGrasshopper;
 
 typedef enum EnGrasshopperAction {
@@ -56,12 +59,20 @@ typedef enum EnGrasshopperAction {
 } EnGrasshopperAction;
 
 typedef enum EnGrasshopperAnimation {
-    /* 1 */ DRAGONFLY_ANIM_LOWER_TAIL = 1,
-    /* 7 */ DRAGONFLY_ANIM_FALL = 7
+    /* 0 */ DRAGONFLY_ANIM_RAISE_TAIL,
+    /* 1 */ DRAGONFLY_ANIM_LOWER_TAIL,
+    /* 2 */ DRAGONFLY_ANIM_FLY,
+    /* 3 */ DRAGONFLY_ANIM_ATTACK,
+    /* 4 */ DRAGONFLY_ANIM_HOVER,
+    /* 5 */ DRAGONFLY_ANIM_DAMAGE,
+    /* 6 */ DRAGONFLY_ANIM_DEAD,
+    /* 7 */ DRAGONFLY_ANIM_FALL
 } EnGrasshopperAnimation;
 
 typedef enum EnGrasshopperDecision {
-    /* 0 */ DRAGONFLY_DECISION_ATTACK
+    /* 0 */ DRAGONFLY_DECISION_ATTACK,
+    /* 1 */ DRAGONFLY_DECISION_FLY,
+    /* 2 */ DRAGONFLY_DECISION_ROAM_IN_CIRCLES // never used in the final game (mm's note)
 } EnGrasshopperDecision;
 
 typedef enum EnGrasshopperBankState {
@@ -72,11 +83,17 @@ typedef enum EnGrasshopperBankState {
 #define NA_SE_EN_BATTA_FLY 0x1000508       // SFX_FLAG folded in
 #define NA_SE_EV_BOMB_DROP_WATER 0x100026D // MM3D's id
 
-void EnGrasshopper_RoamInCircles(EnGrasshopper* self, PlayState* play);  // 0x37E490
-void EnGrasshopper_ChangeAnim(EnGrasshopper* self, s32 animIndex);       // 0x2F6704
-void EnGrasshopper_Fall(EnGrasshopper* self, PlayState* play);           // 0x2C2368
-void EnGrasshopper_DecideAction(EnGrasshopper* self, PlayState* play);   // 0x4ADB1C
-void EnGrasshopper_ApproachPlayer(EnGrasshopper* self, PlayState* play); // 0x3E52D4
+// mm's sAnimations and sAnimationModes, by DRAGONFLY_ANIM_*.
+extern struct AnimationHeader* sEnGrasshopperAnimations[]; // 0x0067844C, mm's sAnimations; the animations by index
+extern u8 sEnGrasshopperAnimationModes[];                  // 0x00678470, mm's sAnimationModes
+
+void EnGrasshopper_RoamInCircles(EnGrasshopper* self, PlayState* play);   // 0x37E490
+void EnGrasshopper_ChangeAnim(EnGrasshopper* self, s32 animIndex);        // 0x2F6704
+void EnGrasshopper_Fall(EnGrasshopper* self, PlayState* play);            // 0x2C2368
+void EnGrasshopper_DecideAction(EnGrasshopper* self, PlayState* play);    // 0x4ADB1C
+void EnGrasshopper_ApproachPlayer(EnGrasshopper* self, PlayState* play);  // 0x3E52D4
+void EnGrasshopper_WaitAfterAttack(EnGrasshopper* self, PlayState* play); // 0x37A0D0
+void EnGrasshopper_Damaged(EnGrasshopper* self, PlayState* play);         // 0x278B18
 
 #ifdef __cplusplus
 }

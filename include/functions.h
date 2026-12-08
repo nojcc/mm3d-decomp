@@ -62,6 +62,8 @@ void* Lib_SegmentedToVirtual(void* ptr); // MM3D's returns ptr; armlink inlines 
 f32 BgCheck_EntityRaycastFloor5(CollisionContext* colCtx, CollisionPoly** outPoly, s32* outBgId, struct Actor* actor,
                                 Vec3f* pos);
 f32 BgCheck_CameraRaycastFloor2(CollisionContext* colCtx, CollisionPoly** outPoly, s32* bgId, Vec3f* pos);
+// The shape of mm's BgCheck_EntityRaycastFloor1 (ambiguous: symbols/functions.csv's candidate column).
+f32 FUN_004c0d6c(CollisionContext* colCtx, CollisionPoly** outPoly, Vec3f* pos); // 0x4C0D6C
 s32 BgCheck_EntityCheckCeiling(CollisionContext* colCtx, f32* outY, Vec3f* pos, f32 checkHeight,
                                CollisionPoly** outPoly, s32* outBgId, struct Actor* actor);
 
@@ -144,6 +146,8 @@ s32 BgCheck_GetWaterSurfaceNoBgIdAlt(struct PlayState* play, CollisionContext* c
                                      WaterBox** outWaterBox); // 0x1ECC48
 s32 BgCheck_GetWaterSurfaceNoBgId(struct PlayState* play, CollisionContext* colCtx, f32 x, f32 z, f32* ySurface,
                                   WaterBox** outWaterBox); // 0x4ECEA0
+s32 BgCheck_GetWaterSurface(struct PlayState* play, CollisionContext* colCtx, f32 x, f32 z, f32* outWaterSurface,
+                            WaterBox** outWaterBox, s32* outBgId); // 0x17771C
 f32 BgCheck_RaycastFloorImpl(struct PlayState* play, CollisionContext* colCtx, u16 xpFlags, CollisionPoly** outPoly,
                              s32* outBgId, Vec3f* pos, struct Actor* actor, u32 arg7, f32 checkDist,
                              s32 arg9); // 0x227ECC
@@ -161,6 +165,7 @@ s32 Cutscene_GetCueChannel(struct PlayState* play, u16 cueType);                
 void Cutscene_ActorTranslateAndYaw(struct Actor* actor, struct PlayState* play, s32 cueChannel); // 0x296A54
 void Actor_PlaySfx(struct Actor* actor, u32 sfxId); // 0x226000: MM3D's sound ids are wider than the N64 game's u16
 void Audio_PlaySfx_AtPos(Vec3f* pos, u32 sfxId);    // 0x226008
+void AudioSfx_StopById(u32 sfxId);                  // 0x1E11E8
 s32 FUN_005a916c(SkelAnime* skelAnime);             // 0x5A916C, a skeleton update like SkelAnime_Update
 void Math_ApproachZeroF(f32* pValue, f32 scale, f32 maxStep);                                               // 0x548B04
 void Actor_GetScreenPos(struct PlayState* play, struct Actor* actor, s16* posX, s16* posY);                 // 0x1D3530
@@ -233,6 +238,10 @@ void EffectSsHahen_SpawnBurst(struct PlayState* play, Vec3f* pos, f32 burstScale
 // MM3D passes a model index where mm passes a display list.
 void EffectSsHahen_Spawn(struct PlayState* play, Vec3f* pos, Vec3f* velocity, Vec3f* accel, s16 flags, s16 scale,
                          s16 objectId, s16 life, s32 dList); // 0x1E63D0
+// MM3D's dList is an index into the object's display lists, as EffectSsHahen's.
+void EffectSsKakera_Spawn(struct PlayState* play, Vec3f* pos, Vec3f* velocity, Vec3f* arg3, s16 gravity, s16 arg5,
+                          s16 arg6, s16 arg7, s16 arg8, s16 scale, s16 arg10, s16 arg11, s32 life, s16 colorIdx,
+                          s16 objectId, s32 dList); // 0x38E438
 void func_800B1210(struct PlayState* play, Vec3f* pos, Vec3f* velocity, Vec3f* accel, s16 scale,
                    s16 scaleStep);             // 0x22C228, a dust spawn
 u8 Item_Give(struct PlayState* play, u8 item); // 0x2339F8
@@ -281,10 +290,15 @@ s32 Math_StepToF(f32* pValue, f32 target, f32 step);                            
 struct Actor* Item_DropCollectible(struct PlayState* play, Vec3f* spawnPos, u32 params); // 0x238174
 s32 func_800A8150(s32 index);                                                            // 0x418D08
 s32 Actor_HasParent(struct Actor* actor, struct PlayState* play);                        // 0x389A78
+void Actor_OfferCarry(struct Actor* actor, struct PlayState* play);                      // 0x3F090C
+s32 Actor_HasNoParent(struct Actor* actor, struct PlayState* play);                      // 0x44C7A4
 s32 SkelAnime_Update(SkelAnime* skelAnime);                                              // 0x4E7918
 // A second copy of SkelAnime_Update's body (0x4E7918), an inline function of its own: most actors' skeletons are
 // updated through this one (595 calls, to 0x4E7918's 396).
 s32 FUN_004cfab0(SkelAnime* skelAnime); // 0x4CFAB0
+// MM3D's: frees a skeleton's joint tables (+0x80, +0x84, when the byte at +0x8A is set) and its model (+0x34);
+// Destroy calls it on the actor's skeleton (267 calls). Mm has no counterpart.
+void FUN_001fd148(SkelAnime* skelAnime); // 0x1FD148
 // One branch into 0x22DC60 past its first instruction; where mm calls Animation_OnFrame (639 calls). The third
 // argument is 2/3 at the calls read so far: MM3D's 30 frames a second against the N64 game's 20.
 s32 FUN_004cfac0(SkelAnime* skelAnime, f32 frame, f32 arg2); // 0x4CFAC0
@@ -438,7 +452,20 @@ void FUN_004c3660(void* blure);                               // 0x4C3660 (MM3D 
 void FUN_00226120(MtxF* mtx, s32 mode, f32 rad);              // 0x226120 (Matrix_RotateY on a matrix of the caller's)
 void FUN_00224540(Vec3f* dest, MtxF* mtx, Vec3f* src);        // 0x224540 (Matrix_MultVec3f on a matrix of the caller's)
 void FUN_0043f6b4(struct PlayState* play, u32 seqId);         // 0x43F6B4
-void Scene_SetExitFade(struct PlayState* play);               // 0x22A5E8
+void Actor_RequestQuakeAndRumble(struct Actor* actor, struct PlayState* play, s16 quakeY,
+                                 s16 quakeDuration); // 0x3F08B0: MM3D's has no rumble
+// The pushable block's callees (ObjOshihiki_Init, _SetGround and _CheckWall).
+s32 BgCheck_EntityLineTest3(CollisionContext* colCtx, Vec3f* posA, Vec3f* posB, Vec3f* posResult,
+                            CollisionPoly** outPoly, s32 checkWall, s32 checkFloor, s32 checkCeil, s32 checkOneFace,
+                            s32* bgId, struct Actor* actor, f32 checkDist); // 0x516990
+f32 BgCheck_EntityRaycastFloor6(CollisionContext* colCtx, CollisionPoly** outPoly, s32* bgId, struct Actor* actor,
+                                Vec3f* pos, f32 chkDist);        // 0x50AF0C
+void* FUN_0048e800(struct Actor* actor, struct PlayState* play); // 0x48E800: the actor's object, by objectSlot
+struct CollisionHeader* FUN_0060a6f8(void* object, s32 index);   // 0x60A6F8: an object's collision header
+void FUN_001f4fec(struct Actor* actor, struct PlayState* play, void** arg2, s32 arg3,
+                  s32 arg4); // 0x1F4FEC (MM3D only: ObjOshihiki_Init hands it the block's unk_210)
+
+void Scene_SetExitFade(struct PlayState* play);                                                 // 0x22A5E8
 s32 Play_SetCameraAtEyeUp(struct PlayState* play, s16 camId, Vec3f* at, Vec3f* eye, Vec3f* up); // 0x4A758C
 s32 Player_UpdateOverrideInput(struct PlayState* play, struct PlayerOverrideInputEntry* entry,
                                f32 distXZRange);                               // 0x449F4C

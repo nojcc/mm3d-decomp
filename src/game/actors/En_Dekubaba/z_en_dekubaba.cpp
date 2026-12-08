@@ -2,7 +2,11 @@
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Dekubaba/z_en_dekubaba.c.
  * `this` is `self` in C++ as in zeldaret/oot3d. MM3D's timer counts 30 frames a second, so the head's arc reads it
  * scaled by 2/3 and rounded to mm's count; EnDekubaba_SetupHit's stun lasts 63 frames, mm's 42, and its other color
- * filter and its spark alpha (3.0f, mm's 2.0f) are MM3D's own. */
+ * filter and its spark alpha (3.0f, mm's 2.0f) are MM3D's own.
+ * EnDekubaba_ShrinkDie turns by 0x12F5 a frame (mm's 0x1C70 scaled by 2/3) and passes -1 for
+ * EffectSsHahen_SpawnBurst's display list (mm's NULL).
+ * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6).
+ */
 #include "game/actors/En_Dekubaba/z_en_dekubaba.h"
 
 extern "C" {
@@ -337,5 +341,31 @@ void EnDekubaba_SetupHit(EnDekubaba* self, s32 hitType) {
         Actor_SetColorFilter(&self->actor, COLORFILTER_COLORFLAG_RED, 160, COLORFILTER_BUFFLAG_OPA, 21);
     }
     self->actionFunc = EnDekubaba_Hit;
+}
+
+void EnDekubaba_ShrinkDie(EnDekubaba* self, PlayState* play) {
+    Math_StepToF(&self->actor.world.pos.y, self->actor.home.pos.y, self->size * 5.0f);
+
+    if (Math_StepToF(&self->actor.scale.x, self->size * 0.1f * 0.01f, self->size * 0.1f * 0.01f)) {
+        func_800B1210(play, &self->actor.home.pos, &gZeroVec3f, &gZeroVec3f, (s32)(self->size * 500.0f),
+                      (s32)(self->size * 100.0f));
+
+        if (!self->actor.dropFlag) {
+            Item_DropCollectible(play, &self->actor.world.pos, ITEM00_DEKU_NUTS_1);
+            if (self->actor.params == DEKUBABA_BIG) {
+                Item_DropCollectible(play, &self->actor.world.pos, ITEM00_DEKU_NUTS_1);
+                Item_DropCollectible(play, &self->actor.world.pos, ITEM00_DEKU_NUTS_1);
+            }
+        } else {
+            Item_DropCollectibleRandom(play, &self->actor, &self->actor.world.pos, 0x30);
+        }
+        Actor_Kill(&self->actor);
+    }
+
+    CopyF32(&self->actor.scale.z, &self->actor.scale.x);
+    CopyF32(&self->actor.scale.y, &self->actor.scale.z);
+    self->actor.shape.rot.z += 0x12F5;
+    EffectSsHahen_SpawnBurst(play, &self->actor.home.pos, self->size * 3.0f, 0, (s32)(self->size * 12.0f),
+                             (s32)(self->size * 5.0f), 1, HAHEN_OBJECT_DEFAULT, 10, -1);
 }
 }

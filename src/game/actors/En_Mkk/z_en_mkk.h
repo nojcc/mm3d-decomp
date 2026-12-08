@@ -24,15 +24,26 @@ typedef struct EnMkk {
     /* 0x5B7 */ u8 unk_14B;
     /* 0x5B8 */ u8 unk_14C;
     /* 0x5BA */ s16 unk_14E;
-    /* 0x5BC */ char unk_5BC[0x28];
+    /* 0x5BC */ s16 unk_150;
+    /* 0x5BE */ s16 unk_152;
+    /* 0x5C0 */ Vec3f unk_154;
+    /* 0x5CC */ Vec3f unk_160;
+    /* 0x5D8 */ Vec3f unk_16C;
     /* 0x5E4 */ f32 unk_178;
     /* 0x5E8 */ ColliderSphere collider;
 } EnMkk;
 
-void func_80A4E1F0(EnMkk* self, PlayState* play); // 0x56BAB0
-void func_80A4E100(EnMkk* self, PlayState* play); // 0x26FC90
-void EnMkk_Update(Actor* thisx, PlayState* play); // 0x39F9DC
-void EnMkk_Draw(Actor* thisx, PlayState* play);   // 0x39F8B4
+void func_80A4E190(EnMkk* self);                   // 0x30B670
+void func_80A4E1F0(EnMkk* self, PlayState* play);  // 0x56BAB0
+void func_80A4E2E8(EnMkk* self, PlayState* play);  // 0x55ED84
+void func_80A4E60C(EnMkk* self, PlayState* play);  // 0x27172C
+void func_80A4EDF0(EnMkk* self);                   // 0x46C4B0
+void func_80A4EE48(EnMkk* self, PlayState* play);  // 0x379764
+void func_80A4EF74(EnMkk* self, PlayState* play);  // 0x53934C
+void func_80A4F16C(Actor* thisx, PlayState* play); // 0x45BFF4
+void func_80A4E100(EnMkk* self, PlayState* play);  // 0x26FC90
+void EnMkk_Update(Actor* thisx, PlayState* play);  // 0x39F9DC
+void EnMkk_Draw(Actor* thisx, PlayState* play);    // 0x39F8B4
 
 #ifdef __cplusplus
 }

@@ -25,14 +25,27 @@ typedef void (*EnKusa2ActionFunc)(struct EnKusa2*, PlayState*);
 
 typedef struct EnKusa2 {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x58];
+    /* 0x1F8 */ ColliderCylinder collider;
     /* 0x250 */ EnKusa2ActionFunc actionFunc;
-    /* 0x254 */ char unk_254[0x36];
+    /* 0x254 */ char unk_254[0x2A];
+    /* 0x27E */ s8 unk_27E; // mm's unk_1BE
+    /* 0x27F */ char unk_27F[0x1];
+    /* 0x280 */ struct EnKusa2* unk_280; // mm's unk_1C0
+    /* 0x284 */ char unk_284[0x4];
+    /* 0x288 */ s16 unk_288; // mm's unk_1C8
     /* 0x28A */ s16 unk_28A; // mm's unk_1CA
+    /* 0x28C */ s16 unk_28C; // mm's unk_1CC
+    /* 0x28E */ char unk_28E[0x1];
+    /* 0x28F */ u8 unk_28F; // mm's unk_1CF
+    /* 0x290 */ s8 unk_290; // mm's unk_1D0
+    /* 0x291 */ s8 unk_291; // mm's unk_1D1
 } EnKusa2;
 
 void func_80A5DC98(EnKusa2* self, PlayState* play); // 0x312BC8
 void func_80A5EA48(Actor* thisx, PlayState* play);  // 0x4F555C
+s32 func_80A5BFD8(EnKusa2* self, PlayState* play);  // 0x48EE0C
+void func_80A5D9C8(EnKusa2* self, PlayState* play); // 0x344C08
+void func_80A5E9B4(Actor* thisx, PlayState* play);  // 0x4F9DE4
 
 #ifdef __cplusplus
 }

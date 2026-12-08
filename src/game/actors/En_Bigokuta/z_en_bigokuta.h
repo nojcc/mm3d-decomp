@@ -28,8 +28,10 @@ typedef struct EnBigokuta {
 
 extern struct AnimationHeader* gBigOctoIdleAnim; // 0x00670EE0, a handle
 
-void EnBigokuta_SetupIdle(EnBigokuta* self);                     // 0x30BEF8
-void EnBigokuta_SuckInPlayer(EnBigokuta* self, PlayState* play); // 0x24DE40
+void EnBigokuta_SetupIdle(EnBigokuta* self);                         // 0x30BEF8
+void EnBigokuta_SuckInPlayer(EnBigokuta* self, PlayState* play);     // 0x24DE40
+void EnBigokuta_UpdateOrSetupCam(EnBigokuta* self, PlayState* play); // 0x43C2E0
+void EnBigokuta_HoldPlayer(EnBigokuta* self, PlayState* play);       // 0x255DB8
 
 #ifdef __cplusplus
 }
