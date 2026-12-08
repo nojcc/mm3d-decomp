@@ -21,7 +21,7 @@ typedef struct EnPoh {
     /* 0x282 */ char unk_282[0xA];
     /* 0x28C */ EnPohActionFunc actionFunc;
     /* 0x290 */ s8 unk_18C;  // mm's name, after its offset there
-    /* 0x291 */ u8 unk_18D;  // mm's name, after its offset there
+    /* 0x291 */ s8 unk_18D;  // mm's name, after its offset there; an s8 in MM3D (func_80B2C9B8 reads it with ldrsb)
     /* 0x292 */ s16 unk_18E; // mm's name, after its offset there
     /* 0x294 */ s16 unk_190; // mm's name, after its offset there
     /* 0x296 */ s16 unk_192; // mm's name, after its offset there

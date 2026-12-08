@@ -8,7 +8,15 @@
  * Math3D_TriChkLineSegParaXIntersect and Math3D_TriChkLineSegParaZIntersect keep their plane position on the stack,
  * not in mm's function static.
  * Math3D_UDistPlaneToPos keeps the distance in a variable before fabsf (with the call as fabsf's argument the
- * result lands in s1, not s0). */
+ * result lands in s1, not s0).
+ * Math3D_TriChkPointParaX, Math3D_TriChkPointParaY and Math3D_TriChkPointParaZ are static here: MM3D inlines them
+ * into Math3D_TriLineIntersect; they pass detMax 10.0f to the Para*Impl check where mm passes 300.0f.
+ * Math3D_TriLineIntersect calls FUN_001d8ce4 where mm calls Math3D_LineSegVsPlane, and copies linePointB to
+ * intersect one float at a time through core registers (mm: a struct copy).
+ * Math3D_GetSphVsTriIntersectPoint: the sphere is MM3D's Spheref (mm: Sphere16); mm's two function statics are
+ * locals; it calls Math_Vec3f_DistXYZ where mm calls Math3D_Vec3f_DistXYZ, and copies the sphere's center and the
+ * result one float at a time through core registers.
+ * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6). */
 #include "global.h"
 
 extern "C" {
@@ -543,5 +551,76 @@ s32 Math3D_TriVsTriIntersect(TriNorm* ta, TriNorm* tb, Vec3f* intersect) {
         return true;
     }
     return false;
+}
+
+static s32 Math3D_TriChkPointParaY(Vec3f* v0, Vec3f* v1, Vec3f* v2, f32 ny, f32 z, f32 x) {
+    if (IS_ZERO(ny)) {
+        return false;
+    }
+    if (Math3D_TriChkPointParaYImpl(v0, v1, v2, z, x, 10.0f, 1.0f, ny)) {
+        return true;
+    }
+    return false;
+}
+static s32 Math3D_TriChkPointParaX(Vec3f* v0, Vec3f* v1, Vec3f* v2, f32 nx, f32 y, f32 z) {
+    if (IS_ZERO(nx)) {
+        return false;
+    }
+    if (Math3D_TriChkPointParaXImpl(v0, v1, v2, y, z, 10.0f, 1.0f, nx)) {
+        return true;
+    }
+    return false;
+}
+static s32 Math3D_TriChkPointParaZ(Vec3f* v0, Vec3f* v1, Vec3f* v2, f32 nx, f32 y, f32 z) {
+    if (IS_ZERO(nx)) {
+        return false;
+    }
+    if (Math3D_TriChkPointParaZImpl(v0, v1, v2, y, z, 10.0f, 1.0f, nx)) {
+        return true;
+    }
+    return false;
+}
+
+s32 Math3D_TriLineIntersect(Vec3f* v0, Vec3f* v1, Vec3f* v2, f32 nx, f32 ny, f32 nz, f32 originDist, Vec3f* linePointA,
+                            Vec3f* linePointB, Vec3f* intersect, s32 fromFront) {
+
+    if (!FUN_001d8ce4(nx, ny, nz, originDist, linePointA, linePointB, intersect, fromFront)) {
+        return false;
+    }
+
+    if (((nx == 0.0f) || Math3D_TriChkPointParaX(v0, v1, v2, nx, intersect->y, intersect->z)) &&
+        ((ny == 0.0f) || Math3D_TriChkPointParaY(v0, v1, v2, ny, intersect->z, intersect->x)) &&
+        ((nz == 0.0f) || Math3D_TriChkPointParaZ(v0, v1, v2, nz, intersect->x, intersect->y))) {
+        return true;
+    }
+
+    CopyF32(&intersect->x, &linePointB->x);
+    CopyF32(&intersect->y, &linePointB->y);
+    CopyF32(&intersect->z, &linePointB->z);
+    return false;
+}
+
+void Math3D_GetSphVsTriIntersectPoint(Spheref* sphere, TriNorm* tri, Vec3f* intersectPoint) {
+    Vec3f sV0V1Center;
+    Vec3f sSphereCenter;
+    f32 dist;
+    f32 splitRatio;
+
+    sV0V1Center.x = (tri->vtx[0].x + tri->vtx[1].x) * 0.5f;
+    sV0V1Center.y = (tri->vtx[0].y + tri->vtx[1].y) * 0.5f;
+    sV0V1Center.z = (tri->vtx[0].z + tri->vtx[1].z) * 0.5f;
+    CopyF32(&sSphereCenter.x, &sphere->center.x);
+    CopyF32(&sSphereCenter.y, &sphere->center.y);
+    CopyF32(&sSphereCenter.z, &sphere->center.z);
+    dist = Math_Vec3f_DistXYZ(&sV0V1Center, &sSphereCenter);
+    // Distance from the sphere's center to the center of the line formed from v0->v1
+    if (IS_ZERO(dist)) {
+        CopyF32(&intersectPoint->x, &sSphereCenter.x);
+        CopyF32(&intersectPoint->y, &sSphereCenter.y);
+        CopyF32(&intersectPoint->z, &sSphereCenter.z);
+        return;
+    }
+    splitRatio = sphere->radius / dist;
+    Math3D_LineSplitRatio(&sSphereCenter, &sV0V1Center, splitRatio, intersectPoint);
 }
 }

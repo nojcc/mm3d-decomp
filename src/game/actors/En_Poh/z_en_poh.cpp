@@ -4,7 +4,8 @@
  * (FUN_004cfab0, FUN_004cfac0, FUN_00512ba4, FUN_004ab850 and FUN_004f7144), its scaled Rand_S16Offset (FUN_001f7488)
  * and its play speed, 1.5 where mm's is 1. func_80B2CF28 turns while unk_18E is past 13 and lunges at 13 where
  * mm's turns from 10 and lunges at 9, sets unk_18E back to 35 where mm's sets 0x17, and sets the play speed to 3
- * (FUN_004f7144) where mm's sets 2. */
+ * (FUN_004f7144) where mm's sets 2. func_80B2C9B8 bobs at 2/3 of mm's angle step per frame (unk_18D * 2.0f / 3.0f
+ * * 0x800 where mm's has unk_18D * 0x800) and restarts unk_18D at 48 where mm's restarts it at 32. */
 #include "game/actors/En_Poh/z_en_poh.h"
 
 extern "C" {
@@ -182,6 +183,20 @@ void func_80B2CF28(EnPoh* self, PlayState* play) {
     } else if (self->unk_18E == 0) {
         func_80B2CB60(self);
         self->unk_18E = 35;
+    }
+}
+
+void func_80B2C9B8(EnPoh* self, PlayState* play) {
+    Player* player = GET_PLAYER(play);
+
+    Math_StepToF(&self->actor.world.pos.y, player->actor.world.pos.y, 1.0f);
+    self->actor.world.pos.y += 2.5f * Math_SinS(self->unk_18D * 2.0f / 3.0f * 0x800);
+    if (self->unk_18D != 0) {
+        self->unk_18D--;
+    }
+
+    if (!self->unk_18D) {
+        self->unk_18D = 48;
     }
 }
 }
