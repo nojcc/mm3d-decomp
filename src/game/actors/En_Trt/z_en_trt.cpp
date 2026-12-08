@@ -2,7 +2,9 @@
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Trt/z_en_trt.c.
  * Function bodies unchanged but for `this`, which is `self` in C++ as in zeldaret/oot3d. EnTrt_GetItemTextId is static:
- * MM3D inlines it. MM3D's CutsceneManager_Queue and CutsceneManager_IsNext take a second argument (1 and 0). */
+ * MM3D inlines it. MM3D's CutsceneManager_Queue and CutsceneManager_IsNext take a second argument (1 and 0).
+ * EnTrt_ResetItemPosition is static: MM3D inlines it into EnTrt_CanBuy.
+ */
 #include "game/actors/En_Trt/z_en_trt.h"
 
 extern "C" {
@@ -198,6 +200,30 @@ void EnTrt_GiveRedPotionForKoume(EnTrt* self, PlayState* play) {
         Actor_OfferGetItem(&self->actor, play, GI_POTION_RED, 300.0f, 300.0f);
     } else {
         Actor_OfferGetItem(&self->actor, play, GI_POTION_RED_BOTTLE, 300.0f, 300.0f);
+    }
+}
+
+static void EnTrt_ResetItemPosition(EnTrt* self) {
+    self->shopItemSelectedTween = 0.0f;
+    EnTrt_PositionSelectedItem(self);
+}
+
+void EnTrt_CanBuy(EnTrt* self, PlayState* play) {
+    EnGirlA* item;
+
+    if ((Message_GetState(&play->msgCtx) == TEXT_STATE_EVENT) && Message_ShouldAdvance(play)) {
+        self->shopItemSelectedTween = 0.0f;
+        EnTrt_ResetItemPosition(self);
+        item = self->items[self->cursorIndex];
+        item->restockFunc(play, item);
+        self->actionFunc = self->prevActionFunc;
+        Message_ContinueTextbox(play, EnTrt_GetItemTextId(self));
+    }
+}
+
+void FUN_002470f0(EnTrt* self, PlayState* play) {
+    if ((Message_GetState(&play->msgCtx) == TEXT_STATE_EVENT) && Message_ShouldAdvance(play)) {
+        EnTrt_EndInteraction(play, self);
     }
 }
 }

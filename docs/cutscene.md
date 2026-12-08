@@ -62,7 +62,8 @@ A command is `CsCmdHeader` (u32 id, s32 count) and `count` entries:
 - `Message_CloseTextbox()` (0x1EF018) closes the open box.
 
 ## Play state
-- `PlayState.buttonsPressed` (+0x34) holds the buttons pressed this frame; bit 3 is Start.
+- `Input.buttonsPressed` (play + 0x34, `CONTROLLER1(&play->state)->buttonsPressed`) holds the buttons
+  pressed this frame; bit 3 is Start.
 - `PlayState.transitionTrigger` (+0xC529) is 20 when a scene transition is requested.
 - `gCommonData` (0x7751D8): `setup` (+0x1361C) is 1 on the title screen, whose demo is a play-state
   cutscene, and 0 in play (Project Restoration's `common_data.h` name).

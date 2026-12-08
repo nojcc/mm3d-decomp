@@ -144,6 +144,12 @@ typedef struct EnItem00 {
 #define GI_MASK_KAMARO 0x89
 #define GI_MASK_BREMEN 0x8C
 #define GI_MILK 0x92
+#define GI_TINGLE_MAP_CLOCK_TOWN 0xB4
+#define GI_TINGLE_MAP_WOODFALL 0xB5
+#define GI_TINGLE_MAP_SNOWHEAD 0xB6
+#define GI_TINGLE_MAP_ROMANI_RANCH 0xB7
+#define GI_TINGLE_MAP_GREAT_BAY 0xB8
+#define GI_TINGLE_MAP_STONE_TOWER 0xB9
 #define GI_MAX 0xBB // MM3D's count
 
 #endif

@@ -4,7 +4,9 @@
  * Function bodies unchanged but for `this`, which is `self` in C++ as in zeldaret/oot3d.
  * func_8098F364 and func_8098F438 are static: MM3D inlines them. func_8098F598 is external, as in mm; MM3D has no copy,
  * because armlink removed it once ObjMure3_Init inlined it (symbols/removed.csv). The file's data is placed at its
- * addresses (symbols/data.csv). */
+ * addresses (symbols/data.csv).
+ * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6).
+ */
 #include "game/actors/Obj_Mure3/z_obj_mure3.h"
 
 extern "C" {
@@ -76,5 +78,71 @@ void ObjMure3_Init(Actor* thisx, PlayState* play) {
 
 void func_8098F598(ObjMure3* self) {
     self->actionFunc = func_8098F5AC;
+}
+
+void func_8098F040(ObjMure3* self, PlayState* play) {
+    s32 i;
+    Vec3f spawnPos;
+
+    Math_Vec3f_Copy(&spawnPos, &self->actor.world.pos);
+    for (i = 0; i < 5; i++, spawnPos.y += 20.0f) {
+        if (!((self->unk164 >> i) & 1)) {
+            self->unk148[i] = (EnItem00*)Item_DropCollectible2(play, &spawnPos, 0x10001);
+            if (self->unk148[i] != NULL) {
+                self->unk148[i]->actor.room = self->actor.room;
+            }
+        }
+    }
+}
+
+void func_8098F110(ObjMure3* self, PlayState* play) {
+    s32 i;
+    Vec3f spawnPos;
+    f32 sin = Math_SinS(self->actor.world.rot.y);
+    f32 cos = Math_CosS(self->actor.world.rot.y);
+    f32 dist;
+
+    CopyF32(&spawnPos.y, &self->actor.world.pos.y);
+
+    for (i = 0, dist = -40.0f; i < 5; i++, dist += 20.0f) {
+        if (!((self->unk164 >> i) & 1)) {
+            spawnPos.x = self->actor.world.pos.x + (sin * dist);
+            spawnPos.z = self->actor.world.pos.z + (cos * dist);
+            self->unk148[i] = (EnItem00*)Item_DropCollectible2(play, &spawnPos, 0x4000);
+            if (self->unk148[i] != NULL) {
+                self->unk148[i]->actor.room = self->actor.room;
+            }
+        }
+    }
+}
+
+void func_8098F220(ObjMure3* self, PlayState* play) {
+    s16 yRot;
+    Vec3f spawnPos;
+    s32 i;
+
+    CopyF32(&spawnPos.y, &self->actor.world.pos.y);
+    yRot = self->actor.world.rot.y;
+
+    for (i = 0; i < 6; i++) {
+        if (!((self->unk164 >> i) & 1)) {
+            spawnPos.x = (Math_SinS(yRot) * 40.0f) + self->actor.world.pos.x;
+            spawnPos.z = (Math_CosS(yRot) * 40.0f) + self->actor.world.pos.z;
+            self->unk148[i] = (EnItem00*)Item_DropCollectible2(play, &spawnPos, 0x4000);
+            if (self->unk148[i] != NULL) {
+                self->unk148[i]->actor.room = self->actor.room;
+            }
+        }
+        yRot += 0x2AAA;
+    }
+
+    if (!((self->unk164 >> 6) & 1)) {
+        CopyF32(&spawnPos.x, &self->actor.world.pos.x);
+        CopyF32(&spawnPos.z, &self->actor.world.pos.z);
+        self->unk160 = Item_DropCollectible2(play, &spawnPos, 0x4002);
+        if (self->unk160 != NULL) {
+            self->unk160->room = self->actor.room;
+        }
+    }
 }
 }

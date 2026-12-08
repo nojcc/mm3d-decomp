@@ -10,11 +10,12 @@
 extern "C" {
 #endif
 
-// MM3D reads only isEnabled, at mm's offset.
-typedef struct StickDirectionPrompt {
-    /* 0x00 */ char unk_00[0x34];
-    /* 0x34 */ s32 isEnabled;
-} StickDirectionPrompt; // size = 0x38
+typedef struct EnSob1XZRange {
+    /* 0x0 */ f32 xMin;
+    /* 0x4 */ f32 xMax;
+    /* 0x8 */ f32 zMin;
+    /* 0xC */ f32 zMax;
+} EnSob1XZRange; // size = 0x10
 
 struct EnSob1;
 
@@ -24,9 +25,18 @@ typedef struct EnSob1 {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ char unk_1F8[0x8C];
     /* 0x284 */ EnSob1ActionFunc actionFunc;
-    /* 0x288 */ char unk_288[0x96C];
+    /* 0x288 */ EnSob1ActionFunc prevActionFunc; // the browsing function to go back to
+    /* 0x28C */ char unk_28C[0x64];
+    /* 0x2F0 */ s16 delayTimer;
+    /* 0x2F2 */ char unk_2F2[0x6];
+    /* 0x2F8 */ s16 headRotTarget;
+    /* 0x2FA */ char unk_2FA[0x8FA];
     /* 0xBF4 */ EnGirlA* items[3]; // on the shelf as 2 1 0
-    /* 0xC00 */ char unk_C00[0x2E];
+    /* 0xC00 */ s32 stickAccumX;
+    /* 0xC04 */ char unk_C04[0x4];
+    /* 0xC08 */ u8 unk_C08; // MM3D's: the cursor moves left or right only while it is set
+    /* 0xC09 */ char unk_C09[0x24];
+    /* 0xC2D */ u8 drawCursor;
     /* 0xC2E */ u8 cursorIndex;
     /* 0xC2F */ char unk_C2F[0x1];
     /* 0xC30 */ StickDirectionPrompt stickLeftPrompt;
@@ -34,14 +44,17 @@ typedef struct EnSob1 {
     /* 0xCA0 */ char unk_CA0[0xA];
     /* 0xCAA */ s16 cutsceneState;
     /* 0xCAC */ s16 csId;
-    /* 0xCAE */ char unk_CAE[0x2];
+    /* 0xCAE */ s16 lookFowardCsId;
     /* 0xCB0 */ s16 lookToShelfCsId;
     /* 0xCB2 */ s16 lookToShopkeeperCsId;
     /* 0xCB4 */ char unk_CB4[0x4];
     /* 0xCB8 */ f32 shopItemSelectedTween;
     /* 0xCBC */ char unk_CBC[0x4];
     /* 0xCC0 */ u16 welcomeTextId;
-    /* 0xCC2 */ char unk_CC2[0x16];
+    /* 0xCC2 */ char unk_CC2[0x4];
+    /* 0xCC6 */ s8 wasTalkedToWhileWalking; // a u8 in mm; EnSob1_Idle matches with an s8
+    /* 0xCC7 */ char unk_CC7[0x1];
+    /* 0xCC8 */ EnSob1XZRange posXZRange;
     /* 0xCD8 */ s16 shopType;
 } EnSob1;
 
@@ -50,6 +63,13 @@ typedef enum EnSob1CutsceneState {
     /* 1 */ ENSOB1_CUTSCENESTATE_WAITING,
     /* 2 */ ENSOB1_CUTSCENESTATE_PLAYING
 } EnSob1CutsceneState;
+
+typedef enum EnSob1ShopType {
+    /* 0 */ ZORA_SHOP,
+    /* 1 */ GORON_SHOP,
+    /* 2 */ BOMB_SHOP,
+    /* 3 */ GORON_SHOP_SPRING
+} EnSob1ShopType;
 
 void EnSob1_Walk(EnSob1* self, PlayState* play);             // 0x2EAD1C
 void EnSob1_StartShopping(PlayState* play, EnSob1* self);    // 0x40E484
@@ -66,6 +86,9 @@ void EnSob1_EndInteraction(PlayState* play, EnSob1* self); // 0x3DC29C
 
 void EnSob1_PositionSelectedItem(EnSob1* self);                              // 0x3B57BC
 void EnSob1_SetupStartShopping(PlayState* play, EnSob1* self, u8 skipHello); // 0x3DE088
+u16 EnSob1_GetWelcome(EnSob1* self, PlayState* play);                        // 0x4C5288
+void EnSob1_SelectItem(EnSob1* self, PlayState* play);                       // 0x36F610
+void EnSob1_BombShopkeeper_EndInteraction(EnSob1* self, PlayState* play);    // 0x46A8A0
 
 #ifdef __cplusplus
 }

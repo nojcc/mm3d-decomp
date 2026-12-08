@@ -6,7 +6,16 @@
  * FUN_0032eb84 (mm's EnOssan_LookToLeftShelf and EnOssan_LookToRightShelf; three game functions share their code, so
  * the names wait for evidence) do not clear stickAccumX. EnOssan_SetupItemPurchased closes the message window with
  * MM3D's FUN_001d17fc(MessageMgr_Get()->window, 1) where mm sets msgMode to MSGMODE_TEXT_CLOSING and stateTimer
- * to 4. */
+ * to 4.
+ * FUN_002eb540 is mm's EnOssan_CanBuy; two game functions share its code, so the name waits for evidence.
+ * FUN_002eb540, EnOssan_CursorUpDown and EnOssan_ContinueShopping: EnOssan_TestEndInteraction and
+ * EnOssan_ResetItemPosition are static because MM3D inlines them. EnOssan_TestEndInteraction reads B in the
+ * game state's input with CHECK_BTN_ANY where mm has CHECK_BTN_ALL (the same test for one button).
+ * EnOssan_CursorUpDown stores a found cursorIndex in an if/else-if chain where mm returns after storing it.
+ * EnOssan_ContinueShopping does not set the A button's action (mm's Interface_SetAButtonDoAction(play,
+ * DO_ACTION_DECIDE)), reads the answer with Message_GetChoiceIndex() (mm's play->msgCtx.choiceIndex) and offers
+ * talk within 200.0f where mm has 100.0f.
+ */
 #include "game/actors/En_Ossan/z_en_ossan.h"
 
 extern "C" {
@@ -193,6 +202,154 @@ void EnOssan_SetupItemPurchased(EnOssan* self, PlayState* play) {
             CutsceneManager_Queue(self->csId, 1);
         }
         Actor_OfferTalkExchangeEquiCylinder(&self->actor, play, 400.0f, PLAYER_IA_MINUS1);
+    }
+}
+
+static s32 EnOssan_TestEndInteraction(EnOssan* self, PlayState* play, Input* input) {
+    if (CHECK_BTN_ANY(input->buttonsPressed, PAD_B)) {
+        EnOssan_EndInteraction(play, self);
+        return true;
+    }
+    return false;
+}
+
+static void EnOssan_ResetItemPosition(EnOssan* self) {
+    self->shopItemSelectedTween = 0.0f;
+    EnOssan_PositionSelectedItem(self);
+}
+
+void FUN_002eb540(EnOssan* self, PlayState* play) {
+    EnGirlA* item;
+
+    if ((Message_GetState(&play->msgCtx) == TEXT_STATE_EVENT) && Message_ShouldAdvance(play)) {
+        self->shopItemSelectedTween = 0.0f;
+        EnOssan_ResetItemPosition(self);
+        item = self->items[self->cursorIndex];
+        item->restockFunc(play, item);
+        self->actionFunc = self->prevActionFunc;
+        Message_ContinueTextbox(play, self->items[self->cursorIndex]->actor.textId);
+    }
+}
+
+void EnOssan_CursorUpDown(EnOssan* self) {
+    u8 curTemp = self->cursorIndex;
+    u8 curScanTemp;
+
+    if (self->stickAccumY < 0) {
+        curTemp &= (u8)~1;
+        if (self->items[curTemp] != NULL) {
+            self->cursorIndex = curTemp;
+        } else if (curTemp < 4) {
+            // cursorIndex on right shelf
+            curScanTemp = curTemp + 2;
+            if (curScanTemp >= 4) {
+                curScanTemp = 0;
+            }
+            while (curScanTemp != curTemp) {
+                if (self->items[curScanTemp] != NULL) {
+                    self->cursorIndex = curScanTemp;
+                    return;
+                }
+                curScanTemp += 2;
+                if (curScanTemp >= 4) {
+                    curScanTemp = 0;
+                }
+            }
+        } else {
+            // cursorIndex on left shelf
+            curScanTemp = curTemp + 2;
+            if (curScanTemp >= 8) {
+                curScanTemp = 4;
+            }
+            while (curScanTemp != curTemp) {
+                if (self->items[curScanTemp] != NULL) {
+                    self->cursorIndex = curScanTemp;
+                    return;
+                }
+                curScanTemp += 2;
+                if (curScanTemp >= 8) {
+                    curScanTemp = 4;
+                }
+            }
+        }
+    } else if (self->stickAccumY > 0) {
+        curTemp |= 1;
+        if (self->items[curTemp] != NULL) {
+            self->cursorIndex = curTemp;
+        } else if (curTemp < 4) {
+            // cursorIndex on right shelf
+            curScanTemp = curTemp + 2;
+            if (curScanTemp >= 4) {
+                curScanTemp = 1;
+            }
+            while (curScanTemp != curTemp) {
+                if (self->items[curScanTemp] != NULL) {
+                    self->cursorIndex = curScanTemp;
+                    return;
+                }
+                curScanTemp += 2;
+                if (curScanTemp >= 4) {
+                    curScanTemp = 1;
+                }
+            }
+        } else {
+            // cursorIndex on left shelf
+            curScanTemp = curTemp + 2;
+            if (curScanTemp >= 8) {
+                curScanTemp = 5;
+            }
+            while (curScanTemp != curTemp) {
+                if (self->items[curScanTemp] != NULL) {
+                    self->cursorIndex = curScanTemp;
+                    return;
+                }
+                curScanTemp += 2;
+                if (curScanTemp >= 8) {
+                    curScanTemp = 5;
+                }
+            }
+        }
+    }
+}
+
+void EnOssan_ContinueShopping(EnOssan* self, PlayState* play) {
+    u8 talkState = Message_GetState(&play->msgCtx);
+    Player* player = GET_PLAYER(play);
+    EnGirlA* item;
+
+    if (talkState == TEXT_STATE_CHOICE) {
+        if (Message_ShouldAdvance(play)) {
+            EnOssan_ResetItemPosition(self);
+            item = self->items[self->cursorIndex];
+            item->restockFunc(play, item);
+            if (!EnOssan_TestEndInteraction(self, play, CONTROLLER1(&play->state))) {
+                switch (Message_GetChoiceIndex()) {
+                    case 0:
+                        Audio_PlaySfx_MessageDecide();
+                        player->actor.shape.rot.y = BINANG_ROT180(player->actor.shape.rot.y);
+                        player->stateFlags2 |= PLAYER_STATE2_20000000;
+                        Message_StartTextbox(play, self->textId, &self->actor);
+                        EnOssan_SetupStartShopping(play, self, true);
+                        Actor_OfferTalkExchangeEquiCylinder(&self->actor, play, 200.0f, PLAYER_IA_MINUS1);
+                        break;
+
+                    case 1:
+                    default:
+                        Audio_PlaySfx_MessageCancel();
+                        EnOssan_EndInteraction(play, self);
+                        break;
+                }
+            }
+        }
+    } else if ((talkState == TEXT_STATE_EVENT) && Message_ShouldAdvance(play)) {
+        EnOssan_ResetItemPosition(self);
+        item = self->items[self->cursorIndex];
+        item->restockFunc(play, item);
+        player->actor.shape.rot.y = BINANG_ROT180(player->actor.shape.rot.y);
+        player->stateFlags2 |= PLAYER_STATE2_20000000;
+        Message_StartTextbox(play, self->textId, &self->actor);
+        EnOssan_SetupStartShopping(play, self, true);
+        Actor_OfferTalkExchangeEquiCylinder(&self->actor, play, 200.0f, PLAYER_IA_MINUS1);
     }
 }
 }

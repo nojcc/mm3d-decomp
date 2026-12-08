@@ -5,7 +5,12 @@
  * it. Bodies as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's: EnSob1_StartShopping
  * does not set the A button's action (mm's Interface_SetAButtonDoAction(play, DO_ACTION_DECIDE)), EnSob1_Hello's
  * advance test has no EnSob1_TestEndInteraction term, and CutsceneManager_Queue and CutsceneManager_IsNext take a
- * second argument (1 and 0). EnSob1_SetupAction is static because MM3D inlines it. */
+ * second argument (1 and 0). EnSob1_SetupAction is static because MM3D inlines it.
+ * EnSob1_SetupStartShopping and EnSob1_Idle: MM3D's SetupStartShopping does not set the A button's action (mm's
+ * Interface_SetAButtonDoAction(play, DO_ACTION_NEXT)) and inlines EnSob1_StartShopping; Idle inlines
+ * SetupStartShopping, does not turn the Bomb Shop clerk's head to -0x2000 as mm does for ENSOB1_GET_SHOPTYPE ==
+ * BOMB_SHOP, and passes CutsceneManager_Queue MM3D's second argument.
+ */
 #include "game/actors/En_Sob1/z_en_sob1.h"
 
 extern "C" {
@@ -37,6 +42,45 @@ void EnSob1_Hello(EnSob1* self, PlayState* play) {
             EnSob1_EndInteraction(play, self);
         } else {
             EnSob1_StartShopping(play, self);
+        }
+    }
+}
+
+void EnSob1_SetupStartShopping(PlayState* play, EnSob1* self, u8 skipHello) {
+    if (!skipHello) {
+        EnSob1_SetupAction(self, EnSob1_Hello);
+    } else {
+        EnSob1_StartShopping(play, self);
+    }
+}
+
+void EnSob1_Idle(EnSob1* self, PlayState* play) {
+    Player* player = GET_PLAYER(play);
+
+    self->headRotTarget = self->actor.yawTowardsPlayer - self->actor.shape.rot.y;
+    if (Actor_TalkOfferAccepted(&self->actor, &play->state)) {
+        if (self->cutsceneState == ENSOB1_CUTSCENESTATE_STOPPED) {
+            if (CutsceneManager_GetCurrentCsId() == CS_ID_GLOBAL_TALK) {
+                CutsceneManager_Stop(CS_ID_GLOBAL_TALK);
+            }
+            self->csId = self->lookFowardCsId;
+            CutsceneManager_Queue(self->csId, 1);
+            self->cutsceneState = ENSOB1_CUTSCENESTATE_WAITING;
+        }
+        player->stateFlags2 |= PLAYER_STATE2_20000000;
+        self->welcomeTextId = EnSob1_GetWelcome(self, play);
+        Message_StartTextbox(play, self->welcomeTextId, &self->actor);
+        EnSob1_SetupStartShopping(play, self, false);
+    } else {
+        if ((player->actor.world.pos.x >= self->posXZRange.xMin &&
+             player->actor.world.pos.x <= self->posXZRange.xMax) &&
+            (player->actor.world.pos.z >= self->posXZRange.zMin &&
+             player->actor.world.pos.z <= self->posXZRange.zMax)) {
+            Actor_OfferTalk(&self->actor, play, 400.0f);
+        }
+        if (self->wasTalkedToWhileWalking == true) {
+            self->wasTalkedToWhileWalking = false;
+            EnSob1_SetupStartShopping(play, self, false);
         }
     }
 }

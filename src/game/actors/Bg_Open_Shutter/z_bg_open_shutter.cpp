@@ -1,6 +1,9 @@
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_Bg_Open_Shutter/z_bg_open_shutter.c.
- * Function body as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d. */
+ * Function body as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's edits:
+ * BgOpenShutter_Init makes the actor's model with FUN_001f4fec(actor, play, &model, 0, NULL) after
+ * DynaPolyActor_Init, and its mesh is FUN_00334434(actor, play, 0) where mm's is
+ * &object_open_obj_Colheader_001640. */
 #include "game/actors/Bg_Open_Shutter/z_bg_open_shutter.h"
 
 extern "C" {
@@ -32,4 +35,15 @@ void BgOpenShutter_Update(Actor* thisx, PlayState* play2) {
     self->actionFunc(self, play);
 }
 #endif
+
+void BgOpenShutter_Init(Actor* thisx, PlayState* play) {
+    BgOpenShutter* self = (BgOpenShutter*)thisx;
+
+    Actor_ProcessInitChain(&self->slidingDoor.dyna.actor, sBgOpenShutterInitChain);
+    DynaPolyActor_Init(&self->slidingDoor.dyna, DYNA_TRANSFORM_POS);
+    FUN_001f4fec(&self->slidingDoor.dyna.actor, play, &self->model, 0, NULL);
+    DynaPolyActor_LoadMesh(play, &self->slidingDoor.dyna,
+                           (CollisionHeader*)FUN_00334434(&self->slidingDoor.dyna.actor, play, 0));
+    self->actionFunc = func_80ACAD88;
+}
 }

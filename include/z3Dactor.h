@@ -179,7 +179,9 @@ typedef struct Actor {
     /* 0x13C */ char unk_13C[0x4];
     /* 0x140 */ ActorFunc update; // Actor_Kill clears update and draw
     /* 0x144 */ ActorFunc draw;
-    /* 0x148 */ char unk_148[0xB0];
+    /* 0x148 */ char unk_148[0x34];
+    /* 0x17C */ void* unk_17C; // MM3D's; EnKusa_Init passes it to FUN_001b654c
+    /* 0x180 */ char unk_180[0x78];
 } Actor; // size = 0x1F8
 
 // One actor category's list (docs/actors.md).
@@ -317,6 +319,7 @@ typedef struct AnimationSpeedInfo {
 #define ACTOR_FLAG_UPDATE_DURING_OCARINA (1 << 25)
 #define ACTOR_FLAG_CAN_PRESS_SWITCHES (1 << 26)
 // MM3D's actor ids, as far as the C compares them (func_800BC444); mm's names, MM3D's numbers.
+#define ACTOR_EN_MARUTA 0x188 // mm's 0x1F8 (EnKendoJs_SpawnLog)
 #define ACTOR_EN_BOM 0x9
 #define ACTOR_EN_FU_KAGO 0x148  // MM3D's id (BgFuMizu's search)
 #define ACTOR_OBJ_OSHIHIKI 0x54 // mm's 0x7A
@@ -329,6 +332,7 @@ typedef struct AnimationSpeedInfo {
 #define ACTOR_EN_BOMBF 0x27
 #define ACTOR_EN_BOM_CHU 0x4F
 #define ACTOR_EN_ITEM00 0xE
+#define ACTOR_DM_HINA 0xDC // mm's 0x140 (func_808B9B30)
 #define ACTOR_EN_ELF 0x10
 #define ACTOR_EN_SW 0x40        // mm's 0x50
 #define ACTOR_EN_MKK 0xFF       // mm's 0x164
@@ -385,8 +389,12 @@ typedef struct DynaPolyActor {
 #define UPDBGCHECKINFO_FLAG_4 (1 << 2) // check floor and water
 #define UPDBGCHECKINFO_FLAG_8 (1 << 3)
 #define UPDBGCHECKINFO_FLAG_10 (1 << 4)
+#define UPDBGCHECKINFO_FLAG_40 (1 << 6)
+#define UPDBGCHECKINFO_FLAG_80 (1 << 7)
 
 #define ACTOR_PLAYER 0 // the player's actor id
+
+#define ROOM_TYPE_NORMAL 0 // mm's RoomType: a room whose bushes sway (EnKusa_Update)
 
 #define ACTORCAT_BG 1
 #define ACTORCAT_PLAYER 2

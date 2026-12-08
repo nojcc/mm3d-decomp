@@ -17,25 +17,41 @@ typedef void (*EnOssanBlinkFunc)(struct EnOssan*);
 
 typedef struct EnOssan {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x27C];
+    /* 0x1F8 */ SkelAnime skelAnime;
+    /* 0x280 */ char unk_280[0x1F4];
     /* 0x474 */ EnOssanActionFunc actionFunc;
     /* 0x478 */ EnOssanActionFunc prevActionFunc; // Used to restore back to correct browsing function
-    /* 0x47C */ char unk_47C[0x5A];
+    /* 0x47C */ char unk_47C[0x58];
+    /* 0x4D4 */ s16 delayTimer;
     /* 0x4D6 */ s8 objectSlot;
     /* 0x4D7 */ char unk_4D7[0x9];
     /* 0x4E0 */ EnGirlA* items[8];
-    /* 0x500 */ char unk_500[0x2E];
+    /* 0x500 */ s32 stickAccumX;
+    /* 0x504 */ s32 stickAccumY;
+    /* 0x508 */ u8 moveHorizontal;
+    /* 0x509 */ char unk_509[0x24];
+    /* 0x52D */ u8 drawCursor;
     /* 0x52E */ u8 cursorIndex;
-    /* 0x52F */ char unk_52F[0x81];
+    /* 0x52F */ char unk_52F[0x1];
+    /* 0x530 */ StickDirectionPrompt stickLeftPrompt;
+    /* 0x568 */ StickDirectionPrompt stickRightPrompt;
+    /* 0x5A0 */ char unk_5A0[0xC];
+    /* 0x5AC */ f32 shopItemSelectedTween;
     /* 0x5B0 */ s16 lookToShopkeeperCsId;
     /* 0x5B2 */ s16 lookToLeftShelfCsId;
     /* 0x5B4 */ s16 lookToRightShelfCsId;
     /* 0x5B6 */ s16 lookToShopKeeperFromShelfCsId;
     /* 0x5B8 */ s16 csId;
     /* 0x5BA */ s16 cutsceneState;
-    /* 0x5BC */ char unk_5BC[0x632];
+    /* 0x5BC */ u16 textId;
+    /* 0x5BE */ Vec3s headRot;
+    /* 0x5C4 */ char unk_5C4[0x62A];
     /* 0xBEE */ s16 blinkTimer;
     /* 0xBF0 */ EnOssanBlinkFunc blinkFunc;
+    /* 0xBF4 */ char unk_BF4[0x104];
+    /* 0xCF8 */ s16 animIndex;
+    /* 0xCFA */ Vec3s partTimerHeadRot;
+    /* 0xD00 */ u16 flags;
 } EnOssan;
 
 void EnOssan_Blink(EnOssan* self);                             // 0x29A8C0
@@ -48,6 +64,12 @@ void FUN_002eb468(EnOssan* self, PlayState* play);             // 0x2EB468
 void FUN_0032eb84(EnOssan* self, PlayState* play);             // 0x32EB84
 void EnOssan_StartShopping(PlayState* play, EnOssan* self);    // 0x3B6BA0
 
+void EnOssan_EndInteraction(PlayState* play, EnOssan* self);                   // 0x36FFEC
+void EnOssan_FaceShopkeeper(EnOssan* self, PlayState* play);                   // 0x32EC5C
+void EnOssan_PositionSelectedItem(EnOssan* self);                              // 0x3B571C
+void EnOssan_SetupStartShopping(PlayState* play, EnOssan* self, u8 skipHello); // 0x3737A0
+void EnOssan_CursorUpDown(EnOssan* self);                                      // 0x32E9C8
+
 #define ENOSSAN_CUTSCENESTATE_STOPPED 0
 #define ENOSSAN_CUTSCENESTATE_WAITING 1
 #define ENOSSAN_CUTSCENESTATE_PLAYING 2
@@ -55,8 +77,17 @@ void EnOssan_StartShopping(PlayState* play, EnOssan* self);    // 0x3B6BA0
 #define ENOSSAN_CURIOSITY_SHOP_MAN 0
 #define ENOSSAN_PART_TIME_WORKER 1
 
-extern s16 sEnOssanObjectIds[];            // 0x0067F844, mm's sObjectIds
-extern InitChainEntry sEnOssanInitChain[]; // 0x0067F848, mm's sInitChain
+#define LOOKED_AT_PLAYER (1 << 0)
+#define END_INTERACTION (1 << 1)
+
+// The animations EnOssan_Hello names, indices into the tables of mm's sAnimationInfoList.
+#define ANI_ANIM_STANDING_NORMAL_LOOP_2 1
+#define ANI_ANIM_APOLOGY_LOOP 9
+#define FSN_ANIM_SLAM_COUNTER_LOOP 11
+
+extern s16 sEnOssanObjectIds[];                     // 0x0067F844, mm's sObjectIds
+extern InitChainEntry sEnOssanInitChain[];          // 0x0067F848, mm's sInitChain
+extern AnimationInfoS* sEnOssanAnimationInfoList[]; // 0x0067F850, mm's sAnimationInfoList
 
 #ifdef __cplusplus
 }

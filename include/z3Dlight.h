@@ -13,8 +13,22 @@ typedef struct LightDirectional {
     /* 0x3 */ u8 color[3];
 } LightDirectional; // size = 0x6
 
-// MM3D keeps params at 0x4 (Lights_DirectionalSetInfo); mm's union also holds a point light, not used here.
+// A point light as MM3D's Lights_PointNoGlowSetInfo (0x1E9A04) writes it: the position is floats (mm's s16), and
+// a byte at 0x10 takes the function's last argument, which mm does not have.
+typedef struct LightPoint {
+    /* 0x00 */ f32 x;
+    /* 0x04 */ f32 y;
+    /* 0x08 */ f32 z;
+    /* 0x0C */ u8 color[3];
+    /* 0x0F */ char unk_0F[0x1];
+    /* 0x10 */ u8 unk_10;
+    /* 0x11 */ char unk_11[0x1];
+    /* 0x12 */ s16 radius;
+} LightPoint; // size = 0x14
+
+// MM3D keeps params at 0x4 (Lights_DirectionalSetInfo).
 typedef union LightParams {
+    LightPoint point;
     LightDirectional dir;
 } LightParams;
 
@@ -22,7 +36,16 @@ typedef struct LightInfo {
     /* 0x0 */ u8 type;
     /* 0x1 */ char unk_1[0x3];
     /* 0x4 */ LightParams params;
-} LightInfo;
+} LightInfo; // size = 0x18
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+void Lights_PointNoGlowSetInfo(LightInfo* info, f32 x, f32 y, f32 z, u8 r, u8 g, u8 b, s16 radius,
+                               u8 unk_10); // 0x1E9A04
+#ifdef __cplusplus
+}
+#endif
 
 typedef struct LightNode {
     /* 0x0 */ struct LightInfo* info;

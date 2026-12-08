@@ -33,6 +33,7 @@ typedef enum ObjUmPathState {
 
 #define OBJ_UM_ANIM_TROT 0
 #define OBJ_UM_ANIM_GALLOP 1
+#define OBJ_UM_ANIM_IDLE 2
 
 #define OBJ_UM_FLAG_0004 (1 << 2)
 #define OBJ_UM_FLAG_0010 (1 << 4)

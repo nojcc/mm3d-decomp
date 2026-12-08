@@ -28,8 +28,9 @@ Written there with the slot in `buttonSlots[1][EQUIP_BUTTON_Y]`, the chord page 
 patch, Y draws and aims it in South Clock Town (z3d-mods run `mm-ch20`), and a save at the owl
 statue keeps all three.
 
-`PlayState.buttonsHeld` (+0x30) is the pad's held buttons and `buttonsPressed` (+0x34) the ones
-pressed this frame. Bit 12, which no 3DS button sets, arrives there unchanged.
+The game state's input (`Input`, `CONTROLLER1(&play->state)`, play + 0x28) has the pad's held
+buttons in `buttonsHeld` (play + 0x30) and the ones pressed this frame in `buttonsPressed`
+(play + 0x34). Bit 12, which no 3DS button sets, arrives there unchanged.
 
 `Actor_UpdateAll` (0x1744E4) walks the twelve actor categories of the actor context
 (`PlayState` + 0x20B0) once a frame, called from the play update at 0x15F4FC.

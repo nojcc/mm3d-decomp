@@ -252,6 +252,11 @@ def data_section(obj, s, syms, unit_names):
         addrs = unit_names.get((unit, y["name"]), [])
         if k < len(addrs):
             bases.setdefault(addrs[k] - y["value"], []).append(y["name"])
+    if not objs:
+        # A section with no object symbols, such as the .constdata a local array's initializer gets:
+        # symbols/data.csv names it by the section's own name (.constdata) for this unit.
+        for a in unit_names.get((unit, s["name"]), [])[:1]:
+            bases[a] = [s["name"]]
     where = "%s: %s (%d bytes)" % (obj.relative_to(ROOT), s["name"], s["size"])
     if not bases:
         raise BuildError(
