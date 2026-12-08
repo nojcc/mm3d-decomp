@@ -3,10 +3,12 @@
 MM3D was compiled with **ARM Compiler 5.04, build 82** (`armcc`), not the RVCT
 4.0 build 821 that Ocarina of Time 3D uses.
 
-**Status: confirmed for code without pure float copies** (2026-12-05; the limit found 2026-12-06): armcc 5.04
-build 82 with `-O3 -Otime`. Where the game copies a float without doing arithmetic on it, it copies through
-integer registers, and 5.04 b82 does not, under any option ("Pure float copies" below). Two things settle the
-rest:
+**Status: settled for 1.1** (2026-12-07): armcc 5.04 build 82 with `-O3 -Otime`. Version 1.0 was built by
+an earlier 5.04 build: its library is b27's or update 1's (b49), and three functions 1.1 changed match 1.0's
+bytes with b27 and 1.1's with b82 from the same C ("5.04 b27 against today's C" below). Where the game copies a
+float without doing arithmetic on it, it often copies through integer registers, which no 5.04 build tested
+does from plain C; that copy is written with `CopyF32` ("Pure float copies", "The CopyF32 rule" below). Two
+things settle the rest:
 
 - `tools/flag_probe.py` recompiled all 283 matched C functions under each flag combination. With
   `-O3 -Otime`, 0 differ from `code.bin`; every other combination leaves 126 or more different
@@ -126,17 +128,9 @@ VFP, or `--fpu=SoftVFP`, where the arithmetic leaves VFP too.
 The game's float copies are what RVCT 4.1 from build 713 on does. The rest of the game is what 5.04 b82 does,
 and no 4.1 build comes close.
 
-**The leading explanation: a different 5.x build.** ARM Compiler 5 grew out of RVCT 4.1, so a 5.x build
-earlier than 5.04 b82, or another 5.04 build, may still copy floats through core registers while generating
-everything else as b82 does. No build on hand can test this. To check, compile `float_copy.cpp` and the
-placed C (`flag_probe.py --armcc`):
-
-- ARM Compiler 5.01, 5.02 and 5.03, any build;
-- 5.04 builds other than b82;
-- 5.05 and 5.06, the less likely since they come after b82.
-
-None of these is in the `decompme/compilers` archive. A build that gives ldr, ldr, vldr on the probe and 0
-of 497 on the placed C would replace b82.
+**A different 5.x build does not explain them.** The 5.04 build 1.0's library points to, b27, copies floats
+through VFP as b82 does (below). 5.04 update 1 (b49) is untested; it would have to differ from both b27 and b82
+in exactly this, so the project takes the copies as written in the source instead ("The CopyF32 rule").
 
 **Stock 5.04 builds do not start under wibo.** The unmodified `armcc.exe` of 5.04 b27, 5.04 update 1 (b49)
 and 5.04 update 2 (b82) all stop at `wibo: call reached missing import PathRemoveFileSpecA from shlwapi`,
@@ -174,12 +168,34 @@ The other blocked candidates were `EnGrasshopper_Fall`, `EnJso2_Appear`, `func_8
 `EnJcMato_Update`. b1049 fixes a pure float copy where nothing else differs, as in `EnWallmas_Die`, but
 changes register allocation and scheduling almost everywhere else, so it is no replacement for b82.
 
-**What it means for matching.** Plain C with b82 never gives these copies, so a function with a pure float
-copy cannot match. `float_copy.py --sites` counts them in the game: 1,893 copies of a float field through
-a core register outside the placed C, and 0 inside it. They sit in 525 functions. 23 of the 162 source files
-with a placed function also have one of those functions. That is a lower bound: only 142 of the 525 have a
-known file, from a counterpart or a location string. Such functions stay near misses. No unions,
-integer-typed fields, `memcpy` or other workarounds stand in for them.
+**What it means for matching.** Plain C with b82 never gives these copies. `float_copy.py --sites` counts
+them in the game: 1,858 copies of a float field through a core register, in 1,029 functions; 340 pure copies
+through VFP, in 167 functions; 52 functions have both.
+
+**The CopyF32 rule.** A copy the game makes through a core register is written
+`CopyF32(&dst, &src)` (`include/functions.h`: `memcpy(dst, src, sizeof(f32))`), which b82 compiles to the
+game's `ldr`/`str`; every other float copy stays a plain assignment (CONTRIBUTING section 6). It was chosen
+from five helpers tried on `float_copy.cpp`:
+
+| Helper | Probe (game: int, int, vfp) |
+|---|---|
+| `CopyF32`, an inline `memcpy` of 4 bytes | **int, int, vfp** |
+| a macro copying through `u32` | **int, int, vfp** |
+| a Vec3f copy through a 12-byte `memcpy` | vfp, none, vfp (LDM/STM) |
+| a Vec3f `operator=` through `u32` words | vfp, int, vfp |
+| a Vec3f copy constructor, member-wise | vfp, vfp, vfp |
+
+Used for every float copy in a file, the helper matched 6 of 20 candidates blocked by core-copy, in 20 files,
+and broke 11 of 928 placed functions (17 with the macro): the game is not consistent within a file, nor
+within a function (52 functions copy both ways). So `CopyF32` goes only where the game's bytes copy through a
+core register.
+
+**Per source file.** `float_copy.py --split` sorts the functions with a known source file (a placed unit, a
+found counterpart or a location string): 328 have only core-register copies, 17 only pure VFP copies, 10
+both. Of the 180 files they come from, 167 have only core-register copies, 3 only VFP copies and 10 both
+kinds. Most files copy one way, but not all: whether a file-level habit (a helper or macro Grezzo's code used
+in some files) explains the split is open, since only 355 of the 1,144 functions with a float copy have a
+known file.
 
 **Whole float structs.** The same split shows in struct assignment. Where the core registers left free
 would not hold the struct, the game copies a `Cylinderf` or `Spheref` with VLDM/VSTM. b82 copies it with
@@ -201,16 +217,17 @@ through its first argument and stored to another or to the stack, so a copy with
 function, home.pos.y to world.pos.y or world.pos.y to a local Vec3f, is found too; the register must reach the store unchanged, so a field only compared before its register is reused is not a copy), `struct-vfp` (a VLDMIA of two or more single registers stored by a VSTMIA of the same
 registers within six instructions) and `int-vfp` (a VLDR from the caller's stack, past the frame the
 prologue built, whose register is only stored afterwards: under the hard-float calling convention a float
-argument arrives in s0-s15, so a stack argument is an integer or a pointer). None of the three occurs in
-any placed function. `tools/candidates.py rank` marks a candidate with any of them blocked by the
-compiler and names the patterns in its `blocked` column; `float_copy.py --sites` counts the functions
-with each.
+argument arrives in s0-s15, so a stack argument is an integer or a pointer). `tools/candidates.py rank`
+marks a candidate with `struct-vfp` or `int-vfp` blocked by the compiler and names the patterns in its
+`blocked` column; `core-copy` no longer blocks (`CopyF32`), but the column still names it so the copy sites
+are easy to find. `float_copy.py --sites` counts the functions with each.
 
 ```bash
 python3 tools/probes/float_copy.py --combos     # the game, the build's flags, the option sweep
 python3 tools/probes/float_copy.py --builds     # the probe under every build in tools_cache/armcc
 python3 tools/flag_probe.py --armcc tools_cache/armcc/4.1/b1454/bin/armcc.exe
 python3 tools/probes/float_copy.py --sites      # the game's float copies, placed and not
+python3 tools/probes/float_copy.py --split      # the same, per source file
 ```
 
 ## A NOP between a compare and its branch

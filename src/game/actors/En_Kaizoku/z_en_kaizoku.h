@@ -42,7 +42,8 @@ typedef struct EnKaizoku {
     /* 0xE08 */ f32 circlingRate;
     /* 0xE0C */ char unk_E0C[0x2C];
     /* 0xE38 */ Vec3f bodyPartsPos[KAIZOKU_BODYPART_MAX];
-    /* 0xEEC */ char unk_EEC[0x10];
+    /* 0xEEC */ char unk_EEC[0xC];
+    /* 0xEF8 */ s32 blureIndex;
     /* 0xEFC */ ColliderCylinder bodyCollider; // MM3D's cylinder is 0xC bytes larger, so what follows is 0xC later
     /* 0xF54 */ ColliderQuad swordCollider;
     /* 0xFD4 */ char unk_FD4[0xE0];

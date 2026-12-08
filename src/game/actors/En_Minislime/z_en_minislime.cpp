@@ -2,7 +2,8 @@
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0), commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69,
  * src/overlays/actors/ovl_En_Minislime/z_en_minislime.c. Function body as mm's but for `this`, which is `self` in C++
  * as in zeldaret/oot3d, and the id read through thisx where mm reads this->actor.params. EnMinislime_SetupDisappear is
- * static: MM3D inlines it. The file's data is placed at its addresses (symbols/data.csv). */
+ * static: MM3D inlines it. The file's data is placed at its addresses (symbols/data.csv).
+ * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6). */
 #include "game/actors/En_Minislime/z_en_minislime.h"
 
 extern "C" {
@@ -142,6 +143,15 @@ void EnMinislime_GekkoThrow(EnMinislime* self, PlayState* play) {
         self->throwTimer = 15;
     }
 
+    if (self->actor.bgCheckFlags & BGCHECKFLAG_GROUND) {
+        EnMinislime_SetupGrowAndShrink(self);
+    }
+}
+
+void EnMinislime_Fall(EnMinislime* self, PlayState* play) {
+    Math_StepToF(&self->actor.scale.x, 0.17999999f, 0.003f);
+    Math_StepToF(&self->actor.scale.y, 0.05f, 0.003f);
+    CopyF32(&self->actor.scale.z, &self->actor.scale.x);
     if (self->actor.bgCheckFlags & BGCHECKFLAG_GROUND) {
         EnMinislime_SetupGrowAndShrink(self);
     }

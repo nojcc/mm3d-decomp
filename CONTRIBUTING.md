@@ -235,6 +235,19 @@ A function can be named before anyone writes it in C, if the evidence holds:
      whether the form has a reason other than codegen; a Grezzo edit has one (the game does
      something different), a steer does not. A function that matches only by steering is
      committed under `#ifdef NON_MATCHING` with its clean form, or not at all.
+   - **The float-copy exception: `CopyF32`.** Where the game's bytes copy a float through a
+     core register (`ldr`/`str`, the `core-copy` pattern of `tools/float_copies.py`), write that
+     copy as `CopyF32(&dst, &src)` (`include/functions.h`); a Vec3f copied that way is three
+     `CopyF32`, one per float. Everywhere else a float is copied by plain assignment. The game
+     copies floats both ways: 1,029 functions copy one through core registers, 115 only through
+     VFP, and 52 do both. No armcc 5.04 build reproduces the core-register copy from plain C
+     (b82, which matches everything else, and b27 copy through VFP; RVCT 4.1 copies through core
+     registers but changes most other code), and a helper used throughout a file breaks placed
+     functions that copy through VFP (`.plans/COPY_HELPER_REPORT.md` locally;
+     [`docs/compiler.md`](./docs/compiler.md#pure-float-copies)). So placement follows the game's
+     bytes, site by site: never apply `CopyF32` file-wide or where the game copies through VFP.
+     It covers only the core-copy pattern; `struct-vfp` and `int-vfp` stay compiler gaps. Each
+     file that uses `CopyF32` says so in its header comment.
    - **`NON_MATCHING` C is context, and follows this rule too.** The build compiles every file
      with `NON_MATCHING` defined and places only the functions that match. A function under
      `#ifdef NON_MATCHING` is compiled with its file, so the statics it uses stay in the file's

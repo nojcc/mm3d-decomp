@@ -26,9 +26,11 @@ pairing, each column of the CSV:
   file       the MM3D function loads a location string naming a source file (Grezzo's
              z_xxx.cpp) whose stem the counterpart's file shares
 
-  blocked    "compiler: " and the patterns tools/float_copies.py finds in the MM3D function (core-copy,
-             struct-vfp, int-vfp): register-class choices armcc 5.04 b82 never makes, so the function
-             cannot match (docs/compiler.md, "Pure float copies"); empty otherwise
+  blocked    "compiler: " and the patterns tools/float_copies.py finds in the MM3D function (struct-vfp,
+             int-vfp, and core-copy alongside them): register-class choices armcc 5.04 b82 never makes, so
+             the function cannot match (docs/compiler.md, "Pure float copies"); "CopyF32: core-copy" when
+             core-copy is the only one, which does not block (the copies are written with CopyF32,
+             CONTRIBUTING section 6); empty otherwise
 
   imms       how many of the immediates of MOV, MVN, CMP, CMN and the logical operations agree, of
              the larger side's count: the constants the instruction shape drops
@@ -305,6 +307,16 @@ def band_rates(sizes):
     return out
 
 
+BLOCKING = ("struct-vfp", "int-vfp")
+
+
+def blocked_label(found):
+    """The blocked column: the patterns when one of them blocks, else the core-copy note, else empty."""
+    if any(k in found for k in BLOCKING):
+        return "compiler: " + " ".join(p for p in float_copies.PATTERNS if p in found)
+    return "CopyF32: core-copy" if "core-copy" in found else ""
+
+
 TRIED_ORDER = {"near_miss": 1, "skipped": 2, "gate": 2, "blocked": 2}
 
 
@@ -385,7 +397,9 @@ def cmd_rank(args):
         code = f.read()
     funcs, files = game_side(code)
     placed = matched_names()
-    blocked = float_copies.blocked_functions(code, [(a, g["size"]) for a, g in funcs.items()])
+    patterns = float_copies.blocked_functions(code, [(a, g["size"]) for a, g in funcs.items()])
+    # core-copy is written with CopyF32 (CONTRIBUTING section 6); only struct-vfp and int-vfp block a function
+    blocked = {a: p for a, p in patterns.items() if any(k in p for k in BLOCKING)}
     index = collections.defaultdict(list)
     for a, g in funcs.items():
         g["sh"] = shingles(g["words"])
@@ -513,7 +527,7 @@ def cmd_rank(args):
                     name,
                     size or "",
                     evid,
-                    "compiler: " + " ".join(p for p in float_copies.PATTERNS if p in blocked[a]) if blk else "",
+                    blocked_label(patterns.get(a, {})),
                     " ".join(x for x in ("run " + tried[a][0],) + tried[a][1:] if x) if a in tried else "",
                 ]
             )
@@ -537,7 +551,7 @@ def cmd_rank(args):
     for label in BAND_ORDER:
         rate, m, n = rates[label]
         print("candidates: band %-6s %3d of %3d attempted functions matched; rate %.2f" % (label, m, n, rate))
-    for p in float_copies.PATTERNS + (None,):
+    for p in BLOCKING + (None,):
         sel = [r for r in nblk if p is None or p in blocked[r[5]]]
         allf = [a for a in blocked if p is None or p in blocked[a]]
         print(
@@ -553,6 +567,11 @@ def cmd_rank(args):
                 sum(funcs[a]["size"] for a in allf),
             )
         )
+    cc = [a for a, q in patterns.items() if "core-copy" in q]
+    print(
+        "candidates: core-copy  %4d unmatched game functions, %7d bytes (CopyF32; not blocking); %d rows with a found "
+        "counterpart" % (len(cc), sum(funcs[a]["size"] for a in cc), sum(1 for r in rows if r[-1] and r[5] in cc))
+    )
     print(
         "candidates: blocked game code is %d of %d unmatched bytes (%.1f%%)"
         % (

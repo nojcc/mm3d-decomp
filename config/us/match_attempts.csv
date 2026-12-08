@@ -1425,3 +1425,15 @@ run,address,name,outcome,words_off,reason
 8,00329e5c,EnSth_Init,near_miss,,matched 0 off in a helper worktree but not integrated before the run stopped; integrate first next run
 8,00584a50,EnYb_Talk,near_miss,,matched 0 off in a helper worktree but not integrated before the run stopped; integrate first next run
 8,00276078,EnJso2_Slash,near_miss,,matched 0 off in a helper worktree but not integrated before the run stopped; integrate first next run
+9,0055b6d4,EnKaizoku_Slash,match,0,"run 8 helper match integrated: no play2 alias, FUN_004cfac0 at frames 2 and 9 with 2/3 step, FUN_004c3660 on the blure, lookTimer 30"
+9,004be2ec,ObjBoat_UpdateCutscene,match,0,"run 8 helper match integrated: steps x2/3, Actor_PlaySfx_Flagged(thisx)"
+9,00329e5c,EnSth_Init,match,0,"run 8 helper match integrated: no mask-of-truth slot, culling 1200/60/100, thisx for flags"
+9,00584a50,EnYb_Talk,match,0,run 8 helper match integrated: EnYb_ReceiveMask defined after Talk so it is inlined; no Player_GetMask branch
+9,00276078,EnJso2_Slash,match,0,run 8 helper match integrated: local MtxF via FUN_00226120 and an inline Matrix_MultVecZ; timers x1.5
+9,00566718,EnJso2_Stunned,match,0,"matches once EnJso2_SetupJumpBack is written in the game's store order (speed and velocity.y first), the fix EnJso2_Slash needed; leaves NON_MATCHING"
+9,002587a4,func_80BA2AB4,match,0,uses CopyF32 (1 site: world.pos.y = wallPosY); otherwise the NON_MATCHING body unchanged
+9,00555048,EnWallmas_Die,match,0,uses CopyF32 (2 sites: scale.z and scale.y from scale.x); mm's body
+9,002d1084,func_80BD5B04,match,0,"uses CopyF32 (1 site, in the inlined func_80BD5B44: world.pos.y = home.pos.y)"
+9,00556ce4,EnMinislime_Fall,match,0,uses CopyF32 (1 site: scale.z = scale.x); mm's body with MM3D's 0.17999999f target
+9,0058bf84,EnHitTag_WaitForHit,match,0,uses CopyF32 (3 sites: mm's dropLocation = world.pos as three float copies)
+9,00314dcc,func_80938444,match,0,uses CopyF32 (1 site: scale.z = scale.x); func_809384E8 inlined; sound 0x10000C7

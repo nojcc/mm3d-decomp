@@ -2,7 +2,10 @@
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Hit_Tag/z_en_hit_tag.c.
  * Function bodies unchanged but for `this`, which is `self` in C++ as in zeldaret/oot3d. sCylinderInit is placed at
- * its address (symbols/data.csv). */
+ * its address (symbols/data.csv).
+ * mm's `dropLocation = this->actor.world.pos;` is written as three CopyF32: the game copies each float in
+ * turn through a core register.
+ * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6). */
 #include "game/actors/En_Hit_Tag/z_en_hit_tag.h"
 
 extern "C" {
@@ -51,5 +54,29 @@ void FUN_003fc66c(Actor* thisx, PlayState* play) {
 void FUN_0045a250(Actor* thisx, PlayState* play) {
     EnHitTag* self = (EnHitTag*)thisx;
     self->actionFunc(self, play);
+}
+
+void EnHitTag_WaitForHit(EnHitTag* self, PlayState* play) {
+    Vec3f dropLocation;
+    s32 i;
+
+    if (self->collider.base.acFlags & AC_HIT) {
+        Audio_PlaySfx(NA_SE_SY_GET_RUPY);
+        Actor_Kill(&self->actor);
+        CopyF32(&dropLocation.x, &self->actor.world.pos.x);
+        CopyF32(&dropLocation.y, &self->actor.world.pos.y);
+        CopyF32(&dropLocation.z, &self->actor.world.pos.z);
+        if ((self->actor.params & 0xF) == 5) {
+            for (i = 0; i < 5; i++) {
+                Item_DropCollectible(play, &dropLocation, ITEM00_RUPEE_BLUE);
+            }
+        } else {
+            for (i = 0; i < 3; i++) {
+                Item_DropCollectible(play, &dropLocation, ITEM00_RUPEE_GREEN);
+            }
+        }
+    } else {
+        CollisionCheck_SetAC(play, &play->colChkCtx, &self->collider.base);
+    }
 }
 }

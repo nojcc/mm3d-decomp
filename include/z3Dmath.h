@@ -93,6 +93,8 @@ typedef struct MtxF {
     /* 0x00 */ f32 mf[3][4];
 } MtxF; // size = 0x30
 
+#define MTXMODE_NEW 0 // mm's: a matrix function's mode that starts from the identity
+
 // From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64math.h.
 #define VEC3F_LERPIMPDST(dst, v0, v1, t)                \
     {                                                   \
