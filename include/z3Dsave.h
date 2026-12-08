@@ -71,7 +71,9 @@ typedef struct SaveData {
     /* 0x1208 */ int32_t skullTokenCount; // mm's saveInfo.skullTokenCount: Swamp's tokens high half, Oceanside's low
     /* 0x120C */ char unk_120C[0x8];
     /* 0x1214 */ uint32_t unk_EA8[2]; // mm's saveInfo.unk_EA8: [0] has a byte for each boss remains, by temple
-    /* 0x121C */ char unk_121C[0x2C];
+    /* 0x121C */ char unk_121C[0xC];
+    /* 0x1228 */ uint32_t highScores[7]; // mm's saveInfo.highScores; the bank's balance (EnGinkoMan_Stamp)
+    /* 0x1244 */ char unk_1244[0x4];
     /* 0x1248 */ uint8_t weekEventReg[100]; // flag n is byte n / 8, bit n % 8
     /* 0x12AC */ char unk_12AC[0xC6];
     /* 0x1372 */ int8_t bombersCaughtNum; // the Bombers caught in the hide-and-seek (mm's saveInfo.bombersCaughtNum)
@@ -114,6 +116,8 @@ typedef struct RespawnData {
 } RespawnData; // size = 0x20
 
 #define RESPAWN_COUNT 8
+#define RESPAWN_MODE_TOP 2
+#define AMBIENCE_ID_DISABLED 0xFF
 
 // The camera options' choices, in the order the Options screen steps through them.
 #define CAMERA_INVERT_NONE 0
@@ -210,6 +214,11 @@ typedef enum WeekEventRegHorseRaceState {
 #define CURRENT_TIME (gCommonData.save.time)
 #define CURRENT_DAY (gCommonData.save.day % 5)
 
+// SaveData.highScores; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64save.h.
+#define HS_BANK_RUPEES 0
+#define HIGH_SCORE(type) (gCommonData.save.highScores[(type)])
+#define HS_GET_BANK_RUPEES() (HIGH_SCORE(HS_BANK_RUPEES) & 0xFFFF)
+
 // SaveData.weekEventReg's flags, packed as (byte << 8) | mask, and the player's form; from zeldaret/mm (CC0-1.0),
 // commit c632c7afa7c1, include/z64save.h, without the `(void)0,` they read through.
 #define PACK_WEEKEVENTREG_FLAG(index, mask) (((index) << 8) | (mask))
@@ -304,6 +313,7 @@ typedef enum WeekEventRegHorseRaceState {
 #define WEEKEVENTREG_OCEANSIDE_SPIDER_HOUSE_COLLECTED_REWARD PACK_WEEKEVENTREG_FLAG(13, 0x80)
 #define WEEKEVENTREG_TALKED_SWAMP_SPIDER_HOUSE_MAN PACK_WEEKEVENTREG_FLAG(34, 0x08)
 #define WEEKEVENTREG_RECEIVED_MASK_OF_TRUTH PACK_WEEKEVENTREG_FLAG(34, 0x40)
+#define WEEKEVENTREG_90_40 PACK_WEEKEVENTREG_FLAG(90, 0x40)
 #define GET_PLAYER_FORM (gCommonData.save.playerForm)
 #define CUR_FORM ((gCommonData.save.playerForm == PLAYER_FORM_HUMAN) ? 0 : gCommonData.save.playerForm)
 // From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64save.h.

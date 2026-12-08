@@ -22,19 +22,35 @@ typedef struct EnSb {
     /* 0x494 */ EnSbActionFunc actionFunc;
     /* 0x498 */ char unk_498[0x5A];
     /* 0x4F2 */ s16 state; // SHELLBLADE_*
+    /* 0x4F4 */ char unk_4F4[0x2];
+    /* 0x4F6 */ s16 attackTimer;
+    /* 0x4F8 */ s16 vulnerableTimer;
+    /* 0x4FA */ s16 yawAngle;
+    /* 0x4FC */ s16 bounceCounter;
 } EnSb;
 
 #define SHELLBLADE_OPEN 0
+#define SHELLBLADE_WAIT_CLOSED 1
+#define SHELLBLADE_WAIT_OPEN 2
+#define SHELLBLADE_LUNGE 3
 #define SHELLBLADE_BOUNCE 4
 
-// The animations, by index: mm's object_sb_Anim_000194 and object_sb_Anim_0000B4.
+// The animations, by index: mm's object_sb_Anim_002C8C, object_sb_Anim_000194, object_sb_Anim_00004C,
+// object_sb_Anim_000124 and object_sb_Anim_0000B4.
+#define SB_ANIM_WAIT_OPEN ((struct AnimationHeader*)0)
 #define SB_ANIM_OPEN ((struct AnimationHeader*)1)
+#define SB_ANIM_WAIT_CLOSED ((struct AnimationHeader*)2)
+#define SB_ANIM_LUNGE ((struct AnimationHeader*)3)
 #define SB_ANIM_BOUNCE ((struct AnimationHeader*)4)
 
-void EnSb_Open(EnSb* self, PlayState* play);   // 0x51E1D8
-void EnSb_Bounce(EnSb* self, PlayState* play); // 0x26A3C8
-void EnSb_Idle(EnSb* self, PlayState* play);   // 0x51E2B4
-void EnSb_Lunge(EnSb* self, PlayState* play);  // 0x26A2F8
+void EnSb_Open(EnSb* self, PlayState* play);       // 0x51E1D8
+void EnSb_Bounce(EnSb* self, PlayState* play);     // 0x26A3C8
+void EnSb_Idle(EnSb* self, PlayState* play);       // 0x51E2B4
+void EnSb_Lunge(EnSb* self, PlayState* play);      // 0x26A2F8
+void EnSb_WaitOpen(EnSb* self, PlayState* play);   // 0x2BA04C
+void EnSb_TurnAround(EnSb* self, PlayState* play); // 0x548244
+void EnSb_SetupWaitClosed(EnSb* self);             // 0x265848
+void EnSb_SetupLunge(EnSb* self);                  // 0x31A2F8
 
 #ifdef __cplusplus
 }

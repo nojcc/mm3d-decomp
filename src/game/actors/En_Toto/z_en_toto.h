@@ -25,6 +25,7 @@ typedef struct EnTotoSpotlight {
 struct EnToto;
 
 typedef s32 (*EnTotoTalkFunc)(struct EnToto*, PlayState*);
+typedef void (*EnTotoActionFunc)(struct EnToto*, PlayState*);
 
 #define ENTOTO_HELPED_GORMAN \
     (CHECK_WEEKEVENTREG(WEEKEVENTREG_HELPED_GORMAN_DAY_1) || CHECK_WEEKEVENTREG(WEEKEVENTREG_HELPED_GORMAN_DAY_2))
@@ -32,24 +33,32 @@ typedef s32 (*EnTotoTalkFunc)(struct EnToto*, PlayState*);
 #define ENTOTO_GET_ZORA_SPOKEN_FLAG(thisx) ((thisx)->params & 0x7F)
 #define ENTOTO_GET_OTHER_SPOKEN_FLAG(thisx) (((thisx)->params >> 7) & 0x7F)
 #define ENTOTO_ANIM_TALK_SITTING ((struct AnimationHeader*)5) // mm's gTotoTalkSittingAnim, by index
+#define ENTOTO_ANIM_WAVE_HELLO ((struct AnimationHeader*)0)   // mm's gTotoWaveHelloAnim, by index
 #define ENTOTO_TALK_NEXT_MESSAGE 4
 #define ENTOTO_TALK_MOVE_PLAYER_TO_STAGE 6
 #define ENTOTO_SPEAKDATA_SOUND_CHECK_REPLAY 0
 #define ENTOTO_SPEAKDATA_WIND_FISH_PROMPT 13
 #define BOMBERS_NOTEBOOK_EVENT_MET_TOTO 9
+#define BOMBERS_NOTEBOOK_EVENT_MET_GORMAN 10
+#define BOMBERS_NOTEBOOK_EVENT_RECEIVED_CIRCUS_LEADERS_MASK 58
+// MM3D's: EnToto_SoundCheck queues it after BOMBERS_NOTEBOOK_EVENT_RECEIVED_CIRCUS_LEADERS_MASK; mm has no such call.
+#define BOMBERS_NOTEBOOK_EVENT_52 82
 
 typedef struct EnToto {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ char unk_1F8[0x4];
     /* 0x1FC */ SkelAnime skelAnime;
     /* 0x284 */ char unk_284[0x6EC];
-    /* 0x970 */ s16 faceChangeFace; // mm's faceChange.face
-    /* 0x972 */ char unk_972[0x5B];
+    /* 0x970 */ FaceChange faceChange;
+    /* 0x974 */ char unk_974[0x58];
+    /* 0x9CC */ u8 actionFuncIndex;
     /* 0x9CD */ u8 timer;
     /* 0x9CE */ s8 csId;
-    /* 0x9CF */ char unk_9CF[0x3];
+    /* 0x9CF */ char unk_9CF[0x1];
+    /* 0x9D0 */ u8 animIndex;
+    /* 0x9D1 */ char unk_9D1[0x1];
     /* 0x9D2 */ u8 shouldCancelSoundCheck;
-    /* 0x9D3 */ char unk_9D3[0x1];
+    /* 0x9D3 */ u8 shouldPlaySoundCheckCompleteCutscene;
     /* 0x9D4 */ EnTotoSpeakData* speakData;
     /* 0x9D8 */ PlayerOverrideInputEntry overrideInputEntry;
     /* 0x9E0 */ Actor* spotlights;
@@ -59,6 +68,9 @@ extern EnTotoSpeakData sSoundCheckSpeakData[];
 extern EnTotoSpotlight sSpotlightList[4];
 extern u16 sOcarinaActionWindFishPrompts[];
 extern EnTotoTalkFunc sTalkStateSetupFuncs[];
+extern EnTotoTalkFunc sTalkStateHandlerFuncs[];
+extern EnTotoActionFunc sActionSetupFuncs[];
+extern struct AnimationHeader* sTalkSittingAnimations[];
 
 #ifdef __cplusplus
 }

@@ -11,3 +11,4 @@ DynaPoly_EnableCeilingCollision,"unused: no function in the game clears BGACTOR_
 DynaPoly_EnableFloorCollision,"unused: no function in the game clears BGACTOR_FLOOR_COLLISION_DISABLED (no ldrh/bic #0x20 pair on bgActorFlags), so armlink removed it"
 EnMaYts_SetFaceExpression,"inlined into every caller: near_match finds no copy (best 0.57 at 0x26B0E8), so armlink removed it"
 EnPamera_ChangeAnim,"MM3D's helper (the name is ours), inlined into func_80BD8964 (0x3D3B50), which matches only with it external; tools/near_match.py finds no copy (best 0.67 at 0x5E7D24)"
+Actor_SetObjectDependency,"one instruction (bx lr): MM3D's sets no segment, and armlink's --inline puts a NOP in place of every call (ObjPzlblock_Update at 0x502FB4, after r0 = play and r1 = the actor), so no call to it is left; a copy, if kept, cannot be told apart from the image's other bx-lr-only functions"

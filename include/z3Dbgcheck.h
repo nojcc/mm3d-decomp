@@ -91,6 +91,17 @@ typedef struct WaterBox {
     /* 0x8 */ s16 zLength;
 } WaterBox;
 
+// A surface type's two data words (SurfaceType_GetData)
+typedef struct SurfaceType {
+    /* 0x0 */ u32 data[2];
+} SurfaceType; // size = 0x8
+
+// A mesh's collision. MM3D's layout differs from the N64 game's; only the fields its matched functions read.
+typedef struct CollisionHeader {
+    /* 0x00 */ char unk_00[0x20];
+    /* 0x20 */ SurfaceType* surfaceTypeList; // the N64 game's is at 0x1C (SurfaceType_GetData)
+} CollisionHeader;
+
 // From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64bgcheck.h.
 typedef struct ScaleRotPos {
     /* 0x00 */ Vec3f scale;

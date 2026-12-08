@@ -19,7 +19,8 @@
  * with MM3D's constants: Actor_PlaySfx_FlaggedTimer's thresholds are 60 and 150 (mm: 40 and 100),
  * Player_GetRunSpeedLimit's first speed is 8.0f (mm: 15.0f), Player_GetHeight's Zora height is 74.0f (mm: 68.0f);
  * Actor_SetClosestSecretDistance compares the player's distance with the actor's, where mm compares the actor's with
- * the player's. Actor_FindNearby and func_800BC444 do not match yet (NON_MATCHING). */
+ * the player's. Actor_FindNearby and func_800BC444 do not match yet (NON_MATCHING). Actor_SetObjectDependency is
+ * empty in MM3D (mm sets segment 6 to the actor's object): ObjPzlblock_Update's call to it is a NOP in the game. */
 #include "global.h"
 #include "game/actors/En_Box/z_en_box.h"
 
@@ -601,5 +602,8 @@ s32 Attention_ShouldReleaseLockOn(Actor* actor, Player* player, s32 ignoreLeash)
     }
 
     return false;
+}
+
+void Actor_SetObjectDependency(PlayState* play, Actor* actor) {
 }
 }

@@ -1,0 +1,46 @@
+/* armcc 5.04 b82 matched TU. */
+/* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
+ * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Ginko_Man/z_en_ginko_man.c.
+ * Function bodies as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's in
+ * EnGinkoMan_Stamp: mm's Animation_OnFrame(&skelAnime, 10.0f) and Animation_OnFrame(&skelAnime, endFrame) are
+ * FUN_0022dc60 and FUN_004cfac0 with a step of 2.0f / 3 (the frame, 10.0f, is not scaled), and
+ * Actor_ChangeAnimationByInfo is MM3D's second copy, Actor_ChangeAnimationByInfo2.
+ * EnGinkoMan_SetupDialogue is out of line in EnGinkoMan_Stamp (0x4CAD20) and is not defined here: the function table
+ * has no entry of its own for it (config/us/functions.csv counts it in the piece at 0x4CAC04). */
+#include "game/actors/En_Ginko_Man/z_en_ginko_man.h"
+
+extern "C" {
+
+void EnGinkoMan_Stamp(EnGinkoMan* self, PlayState* play) {
+    if ((self->curTextId == 0x464) && FUN_0022dc60(&self->skelAnime, 10.0f, 2.0f / 3)) {
+        Actor_PlaySfx(&self->actor, NA_SE_EV_HANKO); // "stamp"
+    }
+
+    if (FUN_004cfac0(&self->skelAnime, self->skelAnime.endFrame, 2.0f / 3)) {
+        switch (self->curTextId) {
+            case 0x464:
+                Actor_ChangeAnimationByInfo2(&self->skelAnime, sEnGinkoManAnimationInfo, GINKO_ANIM_SITTING);
+                Message_StartTextbox(play, 0x465, &self->actor);
+                self->curTextId = 0x465;
+                break;
+
+            case 0x469:
+                Actor_ChangeAnimationByInfo2(&self->skelAnime, sEnGinkoManAnimationInfo, GINKO_ANIM_SITTING);
+                play->msgCtx.rupeesTotal = HS_GET_BANK_RUPEES();
+                if ((CURRENT_DAY == 3) && (gCommonData.save.isNight == true)) {
+                    Message_StartTextbox(play, 0x46C, &self->actor);
+                    self->curTextId = 0x46C;
+                } else {
+                    Message_StartTextbox(play, 0x46A, &self->actor);
+                    self->curTextId = 0x46A;
+                }
+                break;
+
+            default:
+                break;
+        }
+
+        EnGinkoMan_SetupDialogue(self);
+    }
+}
+}

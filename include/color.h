@@ -13,4 +13,9 @@ typedef struct Color_RGB8 {
     uint8_t r, g, b;
 } Color_RGB8; // size = 0x3
 
+// MM3D's: four floats, the colour FUN_005e6aec copies (EnTest7_WarpCsPart5's black).
+typedef struct Color_RGBAf {
+    f32 r, g, b, a;
+} Color_RGBAf; // size = 0x10
+
 #endif

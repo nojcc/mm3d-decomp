@@ -5,7 +5,7 @@
  * func_80893ADC, func_80893E54 and func_808955E4 are static: MM3D inlines them. func_80893ED4 is defined here too:
  * MM3D inlines it into func_80894E0C and keeps its out-of-line copy, which z_en_tite.cpp's func_80894454 calls. Bodies
  * as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and func_80893ED4's Rand_S16Offset, which is
- * FUN_001f7488. */
+ * FUN_001f7488. func_80895640, mm's, inlines func_80893ED4 too. */
 #include "game/actors/En_Tite/z_en_tite.h"
 
 extern "C" {
@@ -76,6 +76,17 @@ void func_80894E0C(EnTite* self, PlayState* play) {
         } else {
             func_8089484C(self);
         }
+    }
+}
+
+void func_80895640(EnTite* self, PlayState* play) {
+    Math_ScaledStepToS(&self->actor.shape.rot.z, 0, 0xFA0);
+    SkelAnime_Update(&self->skelAnime);
+    if (self->actor.bgCheckFlags & BGCHECKFLAG_GROUND) {
+        self->collider.base.acFlags |= AC_ON;
+        self->actor.shape.yOffset = 0.0f;
+        func_80893BCC(self, play);
+        func_80893ED4(self);
     }
 }
 }

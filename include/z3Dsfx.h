@@ -113,10 +113,20 @@
 #define NA_SE_SY_FOUND 0x1000798
 #define NA_SE_EN_KOTAKE_FLY 0x10006FF // Kotake's flight, every frame; the N64 game's passes it - SFX_FLAG
 #define NA_SE_EN_KOTAKE_ROLL 0x10006FE
+#define NA_SE_IT_SWORD_SWING_HARD 0x10001FF
+#define NA_SE_PL_WARP_WING_ROLL_2 0x10001C5 // the N64 game's passes NA_SE_PL_WARP_WING_ROLL_2 - SFX_FLAG
+#define NA_SE_EN_LIKE_WALK 0x10005F8
+#define NA_SE_EN_SUISEN_THROW 0x10005FC
+#define NA_SE_PL_PLANT_GROW_BIG 0x10000CD // func_80938AD8's (ObjBean)
+#define NA_SE_EV_SLIDE_DOOR_OPEN 0x100026A
+#define NA_SE_EV_SLIDE_DOOR_CLOSE 0x1000272
+#define NA_SE_SY_SECOM_WARNING 0x10007CB
 
 // The sequence an object's sound plays in (Audio_PlayObjSoundBgm); from zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
 // include/tables/sequence_table.h.
 #define NA_BGM_GENERAL_SFX 0
 #define NA_BGM_MINI_BOSS 0x1000038 // the N64 game's 0x38
+#define NA_BGM_ENEMY 0x100001A     // the N64 game's 0x1A
+#define NA_BGM_DISABLED 0xFFFF
 
 #endif

@@ -120,6 +120,7 @@ extern CutsceneCamera sCutsceneCameraInfo; // 0x0078A8A4
 #define CS_CMD_ACTOR_CUE_567 567
 #define CS_CMD_ACTOR_CUE_EXTRA_COUNT 150
 #define CS_CMD_ACTOR_CUE_483 483
+#define CS_CMD_ACTOR_CUE_500 500
 // Lists of 12-byte entries; every other list holds 8-byte entries.
 #define CS_CMD_TRANSITION_GENERAL 155
 #define CS_CMD_FADE_OUT_SEQ 156

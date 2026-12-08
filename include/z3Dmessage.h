@@ -41,7 +41,9 @@ typedef struct MessageContext {
     /* 0x34A */ u16 lastPlayedSong; // OCARINA_SONG_*
     /* 0x34C */ char unk_34C[0x3C];
     /* 0x388 */ s32 firstChoicePrice; // a shop item's price (EnGirlA's CanBuy functions)
-    /* 0x38C */ char unk_38C[0x41];
+    /* 0x38C */ char unk_38C[0xC];
+    /* 0x398 */ s32 rupeesTotal; // mm's msgCtx.rupeesTotal: the bank's balance (EnGinkoMan_Stamp)
+    /* 0x39C */ char unk_39C[0x31];
     /* 0x3CD */ u8 bombersNotebookEventQueueCount; // read where mm reads it (func_809C5738)
     /* 0x3CE */ char unk_3CE[0x25A];
 } MessageContext; // size = 0x628: unverified. Matched code checks only firstChoicePrice's word at 0x388 and

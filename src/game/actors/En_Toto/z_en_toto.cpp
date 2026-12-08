@@ -10,7 +10,12 @@
  * data is placed. EnToto_HandleTalk_SoundCheck_WaitForPlayerToEnterSpotlight inlines EnToto_TurnTowardsPlayer,
  * EnToto_CheckIfPlayerInSpotlight (static) and EnToto_HandleTalk_StartCutscene, waits 15 frames in a wrong spotlight
  * (mm's 10; 30 fps), and adds a message test, `FUN_001df924(window) || window->textId != 0x1889`: after the right
- * spotlight's distance test, and around the wrong-spotlight loop (timer = 0 still runs when it fails). */
+ * spotlight's distance test, and around the wrong-spotlight loop (timer = 0 still runs when it fails).
+ * EnToto_SoundCheck inlines EnToto_UpdateAnimation, EnToto_RunTalkStateHandlerFunc and EnToto_SetMainAction (static).
+ * Its EnToto_UpdateAnimation reads the animation with FUN_00610858 (mm reads skelAnime.animation), loops animation 7
+ * when the wave is the animation that ended (mm plays nothing), and reads the text id with Message_GetCurrentTextId;
+ * it queues a notebook event of MM3D's own (BOMBERS_NOTEBOOK_EVENT_52) after the Circus Leader's Mask's, and the
+ * notebook events take a third argument (-1). */
 #include "game/actors/En_Toto/z_en_toto.h"
 
 extern "C" {
@@ -64,7 +69,7 @@ void EnToto_SetupSoundCheck(EnToto* self, PlayState* play) {
                                            : &sSoundCheckSpeakData[ENTOTO_SPEAKDATA_SOUND_CHECK_REPLAY];
     EnToto_RunTalkStateSetupFunc(self, play);
     play->actorCtx.flags |= ACTORCTX_FLAG_5;
-    self->faceChangeFace = 0;
+    self->faceChange.face = 0;
 }
 
 s32 EnToto_HandleTalk_Event(EnToto* self, PlayState* play) {
@@ -241,5 +246,66 @@ s32 EnToto_HandleTalk_SoundCheck_WaitForPlayerToEnterSpotlight(EnToto* self, Pla
         }
     }
     return 0;
+}
+
+static void EnToto_SetMainAction(EnToto* self, PlayState* play, s32 index) {
+    self->shouldPlaySoundCheckCompleteCutscene = false;
+    self->actionFuncIndex = index;
+    sActionSetupFuncs[self->actionFuncIndex](self, play);
+}
+
+static void EnToto_UpdateAnimation(EnToto* self, PlayState* play) {
+    if (SkelAnime_Update(&self->skelAnime) && (self->actionFuncIndex == 1)) {
+        if (FUN_00610858(&self->skelAnime) != ENTOTO_ANIM_WAVE_HELLO) {
+            if ((Message_GetCurrentTextId() != 0x2A98) && (Message_GetCurrentTextId() != 0x2A99)) {
+                if ((self->animIndex & 1) || (Rand_ZeroOne() > 0.5f)) {
+                    self->animIndex = (self->animIndex + 1) & 3;
+                }
+            }
+            FUN_0050f550(&self->skelAnime, sTalkSittingAnimations[self->animIndex]);
+        } else {
+            FUN_00512ba4(&self->skelAnime, 7);
+        }
+    }
+    FaceChange_UpdateBlinkingNonHuman(&self->faceChange, 20, 80, 3);
+}
+
+static s32 EnToto_RunTalkStateHandlerFunc(EnToto* self, PlayState* play) {
+    s32 nextOffset = sTalkStateHandlerFuncs[self->speakData->talkActionIndex](self, play);
+
+    if (nextOffset != 0) {
+        self->speakData += nextOffset;
+        return EnToto_RunTalkStateSetupFunc(self, play);
+    }
+    return false;
+}
+
+void EnToto_SoundCheck(EnToto* self, PlayState* play) {
+    Player* player;
+
+    EnToto_UpdateAnimation(self, play);
+    if (!self->shouldPlaySoundCheckCompleteCutscene) {
+        if (!EnToto_RunTalkStateHandlerFunc(self, play)) {
+            return;
+        }
+        if ((self->speakData->arg != 0) && ENTOTO_HELPED_GORMAN) {
+            self->shouldPlaySoundCheckCompleteCutscene = true;
+            return;
+        }
+    } else {
+        player = GET_PLAYER(play);
+        if ((player->stateFlags1 & PLAYER_STATE1_400) && (player->av1.actionVar1 != 0)) {
+            Message_BombersNotebookQueueEvent(play, BOMBERS_NOTEBOOK_EVENT_RECEIVED_CIRCUS_LEADERS_MASK, -1);
+            Message_BombersNotebookQueueEvent(play, BOMBERS_NOTEBOOK_EVENT_52, -1);
+            Message_BombersNotebookQueueEvent(play, BOMBERS_NOTEBOOK_EVENT_MET_TOTO, -1);
+            Message_BombersNotebookQueueEvent(play, BOMBERS_NOTEBOOK_EVENT_MET_GORMAN, -1);
+        } else {
+            return;
+        }
+    }
+
+    EnToto_SetMainAction(self, play, 0);
+    CutsceneManager_Stop(self->csId);
+    play->actorCtx.flags &= ~ACTORCTX_FLAG_5;
 }
 }

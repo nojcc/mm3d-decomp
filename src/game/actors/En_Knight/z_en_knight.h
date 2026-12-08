@@ -19,7 +19,10 @@ typedef struct EnKnight {
     /* 0x1FA */ s16 randTimer;
     /* 0x1FC */ s16 timers[3];
     /* 0x202 */ u8 subAction; // after timers, where mm has it before them
-    /* 0x203 */ char unk_203[0x1F];
+    /* 0x203 */ char unk_203[0x9];
+    /* 0x20C */ s16 strafeTarget;
+    /* 0x20E */ s16 strafeMaxStep;
+    /* 0x210 */ char unk_210[0x12];
     /* 0x222 */ s16 yawToPlayer;
     /* 0x224 */ char unk_224[0x12];
     /* 0x236 */ s16 neckYawTarget;
