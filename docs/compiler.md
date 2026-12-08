@@ -138,6 +138,26 @@ placed C (`flag_probe.py --armcc`):
 None of these is in the `decompme/compilers` archive. A build that gives ldr, ldr, vldr on the probe and 0
 of 497 on the placed C would replace b82.
 
+**Stock 5.04 builds do not start under wibo.** The unmodified `armcc.exe` of 5.04 b27, 5.04 update 1 (b49)
+and 5.04 update 2 (b82) all stop at `wibo: call reached missing import PathRemoveFileSpecA from shlwapi`,
+right after `GetModuleFileNameA`, under wibo 1.2.0. The archive's b82 differs from the stock b82 in 7 bytes
+and never reaches that call. So b27 and b49, the builds whose library 1.0 links, cannot be tested here.
+
+**4.1 b1049 against today's C.** Recompiled with the build's flags, unchanged C, measured with
+`tools/words_off.py` (the b1049 used is decomp.me's `platforms/n3ds/armcc_41_1049` image, byte-identical to
+`tools_cache/armcc/4.1/b1049`):
+
+| Set | Match with b1049 | Same as b82 | Further off than b82 |
+|---|---|---|---|
+| Placed C functions (`flag_probe.py --armcc`) | 401 of 929 | | 528 differ |
+| 10 candidates blocked only by a float copy | 1 (`EnWallmas_Die`, 3 off with b82) | 0 | 9 |
+| 37 near misses 1 to 3 words off | 1 (`EnDinofos_Land`, 3 off with b82) | 5 | 31 |
+
+The other blocked candidates were `EnGrasshopper_Fall`, `EnJso2_Appear`, `func_80BA2AB4`, `func_80BD5B04`,
+`func_80C16BD4`, `EnRaf_Explode`, `EffectSsBubble_Update` (42 off to 25), `EnWdhand_LungeForPlayer` and
+`EnJcMato_Update`. b1049 fixes a pure float copy where nothing else differs, as in `EnWallmas_Die`, but
+changes register allocation and scheduling almost everywhere else, so it is no replacement for b82.
+
 **What it means for matching.** Plain C with b82 never gives these copies, so a function with a pure float
 copy cannot match. `float_copy.py --sites` counts them in the game: 1,893 copies of a float field through
 a core register outside the placed C, and 0 inside it. They sit in 525 functions. 23 of the 162 source files
