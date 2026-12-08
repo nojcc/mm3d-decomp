@@ -1,7 +1,13 @@
 /* armcc 5.04 b82 matched TU. */
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0), commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69,
  * src/code/z_demo.c. Function bodies unchanged; MM3D's CutsceneContext is in include/z3Dcutscene.h, and its
- * sCueTypeList has 16 cue channels where mm's has 10. */
+ * sCueTypeList has 16 cue channels where mm's has 10.
+ * CutsceneHandler_StartManual and CutsceneHandler_StartScript: where mm calls
+ * ShrinkWindow_Letterbox_SetSizeTarget(32) MM3D calls FUN_001ddf9c(0); the HUD and cutscene-flag calls are
+ * FUN_001ad908 and FUN_001b2574 (unnamed, called where mm calls Interface_SetHudVisibility and
+ * Audio_SetCutsceneFlag). CutsceneHandler_RunScript calls Cutscene_ProcessCommands where mm calls
+ * Cutscene_ProcessScript.
+ */
 #include "global.h"
 
 extern "C" {
@@ -54,5 +60,37 @@ s32 Cutscene_IsCueInChannel(PlayState* play, u16 cueType) {
         }
     }
     return false;
+}
+
+static s32 Cutscene_StepTimer(PlayState* play, CutsceneContext* csCtx, f32 target) {
+    return Math_StepToF(&csCtx->timer, target, 0.1f);
+}
+
+void CutsceneHandler_StartManual(PlayState* play, CutsceneContext* csCtx) {
+    FUN_001ad908(1); // HUD_VISIBILITY_NONE
+    FUN_001ddf9c(0);
+
+    if (Cutscene_StepTimer(play, csCtx, 1.0f)) {
+        FUN_001b2574(true);
+        csCtx->state++; // CS_STATE_RUN
+    }
+}
+
+static void CutsceneHandler_RunScript(PlayState* play, CutsceneContext* csCtx) {
+    if (gCommonData.save.cutsceneIndex >= 0xFFF0) {
+        csCtx->curFrame++;
+        Cutscene_ProcessCommands(play, csCtx, play->csCtx.script);
+    }
+}
+
+void CutsceneHandler_StartScript(PlayState* play, CutsceneContext* csCtx) {
+    CutsceneHandler_RunScript(play, csCtx);
+    FUN_001ad908(1); // HUD_VISIBILITY_NONE
+    FUN_001ddf9c(0);
+
+    if (Cutscene_StepTimer(play, csCtx, 1.0f)) {
+        FUN_001b2574(true);
+        csCtx->state++; // CS_STATE_RUN
+    }
 }
 }

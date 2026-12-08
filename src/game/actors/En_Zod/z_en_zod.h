@@ -18,6 +18,11 @@ typedef enum EnZodAnimation {
     /*  4 */ ENZOD_ANIM_PLAYING_ANDANTINO
 } EnZodAnimation;
 
+#define WEEKEVENTREG_78_20 PACK_WEEKEVENTREG_FLAG(78, 0x20)
+#define WEEKEVENTREG_79_01 PACK_WEEKEVENTREG_FLAG(79, 0x01)
+
+#define CS_CMD_ACTOR_CUE_515 515
+
 struct EnZod;
 
 typedef void (*EnZodActionFunc)(struct EnZod*, PlayState*);
@@ -29,13 +34,16 @@ typedef struct EnZod {
     /* 0x284 */ char unk_284[0xA78];
     /* 0xCFC */ s16 curAnimIndex;
     /* 0xCFE */ s16 nextAnimIndex;
-    /* 0xD00 */ char unk_D00[0x40];
+    /* 0xD00 */ char unk_D00[0x3E];
+    /* 0xD3E */ s16 fogNear;
     /* 0xD40 */ EnZodActionFunc actionFunc;
 } EnZod;
 
 void EnZod_ChangeAnim(EnZod* self, s16 nextAnimIndex, u8 animMode); // 0x3EDC3C
 void EnZod_UpdateAnimation(EnZod* self);                            // 0x247E38
 void func_80BAFB84(EnZod* self, PlayState* play);                   // 0x282FBC
+void func_80BAFE34(EnZod* self, PlayState* play);                   // 0x259400
+void func_80BAFF14(EnZod* self, PlayState* play);                   // 0x576A74
 
 #ifdef __cplusplus
 }

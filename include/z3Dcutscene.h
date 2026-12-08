@@ -38,6 +38,7 @@ typedef struct CutsceneContext {
     /* 0x265 */ char unk_265[0x3];
     /* 0x268 */ uint16_t scriptIndex; // the N64 game's csCtx.scriptIndex (EnHg_Wait)
     /* 0x26A */ char unk_26A[0x2];
+    /* 0x26C */ float timer; // stepped to 1.0f by 0.1f while a cutscene starts (Cutscene_StepTimer)
 } CutsceneContext;
 
 // A cutscene script (.jdb), stored in its scene's _info.zsi. Its commands follow the header.

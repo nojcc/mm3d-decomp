@@ -33,8 +33,8 @@ typedef struct SaveData {
     /* 0x0008 */ int32_t timeSpeedOffset; // added to R_TIME_SPEED (Environment_GetTimeSpeed)
     /* 0x000C */ int32_t day;
     /* 0x0010 */ int32_t totalDay;
-    /* 0x0014 */ char unk_0014[0x4];
-    /* 0x0018 */ uint16_t time; // 0x4000 is 6:00, 0xC000 is 18:00
+    /* 0x0014 */ int32_t cutsceneIndex; // mm's gSaveContext.save.cutsceneIndex; 0xFFF0 and up run a script
+    /* 0x0018 */ uint16_t time;         // 0x4000 is 6:00, 0xC000 is 18:00
     /* 0x001A */ char unk_001A[0x4];
     /* 0x001E */ uint8_t playerForm; // PLAYER_FORM_*
     /* 0x001F */ char unk_001F[0x2];

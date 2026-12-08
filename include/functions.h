@@ -129,7 +129,17 @@ void Color_RGBA8_Copy(Color_RGBA8* dst, Color_RGBA8* src);
 void Color_RGB8_Lerp(Color_RGB8* from, Color_RGB8* to, f32 lerp, Color_RGB8* dst);
 void* Lib_MemSet(void* buffer, s32 value, size_t size);
 
+// z_demo.cpp
+void CutsceneHandler_StartManual(struct PlayState* play, struct CutsceneContext* csCtx); // 0x41C274
+void CutsceneHandler_StartScript(struct PlayState* play, struct CutsceneContext* csCtx); // 0x4CFB08
+
 // not decompiled yet
+void Cutscene_ProcessCommands(struct PlayState* play, struct CutsceneContext* csCtx, void* script); // 0x184558
+// Called where mm calls Interface_SetHudVisibility, ShrinkWindow_Letterbox_SetSizeTarget and Audio_SetCutsceneFlag.
+void FUN_001ad908(s32 visibility); // 0x1AD908
+void FUN_001ddf9c(s32 sizeTarget); // 0x1DDF9C
+void FUN_001b2574(s32 flag);       // 0x1B2574
+
 s16 Math_SmoothStepToS(s16* pValue, s16 target, s16 scale, s16 step, s16 minStep); // 0x2303C0
 void Math_ApproachS(s16* pValue, s16 target, s16 scale, s16 maxStep);              // 0x237E98
 VecGeo OLib_Vec3fToVecGeo(Vec3f* vec);

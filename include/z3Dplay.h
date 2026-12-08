@@ -121,7 +121,7 @@ typedef struct PlayState {
     /* 0x23A8 */ u8 isOverrideInputOn; // mm's actorCtx.isOverrideInputOn
     /* 0x23A9 */ char unk_23A9[0x7F];
     /* 0x2428 */ CutsceneContext csCtx;
-    /* 0x2694 */ char unk_2694[0x1558];
+    /* 0x2698 */ char unk_2698[0x1554];
     /* 0x3BEC */ SaveWriter saveWriter; // a statue's save (docs/save.md)
     /* 0x3C00 */ char unk_3C00[0x4420];
     /* 0x8020 */ MessageContext msgCtx;
