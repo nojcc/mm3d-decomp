@@ -9,7 +9,7 @@
 | | |
 |---|---|
 | `.text` | `0x00100000`-`0x0061d000` (5361664 bytes) |
-| Functions | 17514 (17264 ARM, 250 Thumb), 5361532 bytes |
+| Functions | 17514 (17264 ARM, 250 Thumb), 5361528 bytes |
 | Source files named by location strings | 106 |
 | Files with an anchored function | 106 |
 
@@ -30,7 +30,7 @@ end buckets addresses only to help plan where to look.
 |---|---|---|---|---|
 | anchored | loads a location string naming the file | 155 | 0.89% | 108636 |
 | helper | called by anchored functions of exactly one file (ARM calls only) | 437 | 2.50% | 87156 |
-| unknown | no evidence | 16922 | 96.62% | 5165740 |
+| unknown | no evidence | 16922 | 96.62% | 5165736 |
 
 Callers of anchored functions are not counted: shared code such as the archive reader is
 called from everywhere, and would be credited to whichever file happened to call it.

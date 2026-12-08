@@ -1,6 +1,7 @@
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Kakasi/z_en_kakasi.c.
- * Function bodies unchanged but for `this`, which is `self` in C++ as in zeldaret/oot3d. */
+ * Function bodies unchanged but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's extra
+ * CutsceneManager_IsNext and CutsceneManager_Queue arguments in EnKakasi_SetupRiseOutOfGround. */
 #include "game/actors/En_Kakasi/z_en_kakasi.h"
 
 extern "C" {
@@ -88,4 +89,35 @@ void EnKakasi_Update(Actor* thisx, PlayState* play) {
     }
 }
 #endif
+
+void EnKakasi_SetupRiseOutOfGround(EnKakasi* self, PlayState* play) {
+    s32 csIdIndex;
+
+    csIdIndex = 0;
+    if (self->aboveGroundStatus == ENKAKASI_ABOVE_GROUND_TYPE) {
+        csIdIndex = 1;
+    }
+
+    if (CutsceneManager_GetCurrentCsId() == CS_ID_GLOBAL_TALK) {
+        CutsceneManager_Stop(CS_ID_GLOBAL_TALK);
+        CutsceneManager_Queue(self->csIdList[csIdIndex], 1);
+    } else if (!CutsceneManager_IsNext(self->csIdList[csIdIndex], 0)) {
+        CutsceneManager_Queue(self->csIdList[csIdIndex], 1);
+    } else {
+        CutsceneManager_StartWithPlayerCs(self->csIdList[csIdIndex], &self->actor);
+        Actor_PlaySfx(&self->actor, NA_SE_EN_AKINDONUTS_HIDE);
+        self->actor.draw = EnKakasi_Draw;
+        self->unkState196 = 6;
+        self->actionFunc = EnKakasi_RisingOutOfGround;
+    }
+}
+
+void EnKakasi_RisenDialogue(EnKakasi* self, PlayState* play) {
+    Math_SmoothStepToS(&self->actor.shape.rot.y, self->actor.yawTowardsPlayer, 5, 0x3E8, 0);
+
+    if ((Message_GetState(&play->msgCtx) == TEXT_STATE_EVENT) && Message_ShouldAdvance(play)) {
+        Message_CloseTextbox(play);
+        EnKakasi_SetupIdleRisen(self);
+    }
+}
 }

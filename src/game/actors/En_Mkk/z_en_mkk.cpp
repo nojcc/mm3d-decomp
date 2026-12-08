@@ -1,15 +1,19 @@
 /* armcc 5.04 b82 matched TU. */
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Mkk/z_en_mkk.c.
- * Function body as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's: func_80A4E100 sets
- * primColorSelect to 4 (mm's 3), and func_80A4E190's timer is scaled to 30 frames a second, the mm value
- * (Rand_ZeroOne() * 20.0f + 10) times 3.0f / 2.0f, rounded. func_80A4E190 is static (MM3D inlines it), as is
- * func_80A4E0CC (inlined in func_80A4EE48, which is otherwise mm's). */
+ * Function bodies as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's: func_80A4E100 sets
+ * primColorSelect to 4 (mm's 3), func_80A4E190's timer is scaled to 30 frames a second, the mm value
+ * (Rand_ZeroOne() * 20.0f + 10) times 3.0f / 2.0f, rounded, func_80A4E2B8 sets unk_14E to 45 (mm's 30, scaled
+ * likewise), and func_80A4EDF0 sets gravity before draw and update (mm sets it after them).
+ * MM3D inlines func_80A4E190 into func_80A4E100 and also has it out of line (func_80A4E2E8 calls it).
+ * func_80A4E0CC is static (inlined in func_80A4EE48, which is otherwise mm's), as is func_80A4E2B8 (inlined in
+ * func_80A4E1F0; MM3D's out-of-line copy at 0x303B50, which z_en_mkk_2.cpp's func_80A4E60C calls, is not a
+ * function entry of config/us/functions.csv). */
 #include "game/actors/En_Mkk/z_en_mkk.h"
 
 extern "C" {
 
-static void func_80A4E190(EnMkk* self) {
+void func_80A4E190(EnMkk* self) {
     self->unk_14E = ((s32)(Rand_ZeroOne() * 20.0f) + 10) * 3.0f / 2.0f + 0.5f;
     if (self->unk_149 != 0) {
         self->unk_149--;
@@ -57,5 +61,30 @@ void func_80A4EE48(EnMkk* self, PlayState* play) {
         self->actor.flags &= ~ACTOR_FLAG_UPDATE_CULLING_DISABLED;
         func_80A4E0CC(self);
     }
+}
+
+static void func_80A4E2B8(EnMkk* self) {
+    self->unk_14E = 45;
+    self->unk_150 = self->actor.shape.rot.y;
+    self->unk_14B &= ~1;
+    self->actionFunc = func_80A4E2E8;
+}
+
+void func_80A4E1F0(EnMkk* self, PlayState* play) {
+    self->unk_14E--;
+    if (self->unk_14E == 0) {
+        func_80A4E2B8(self);
+    }
+}
+
+void func_80A4EDF0(EnMkk* self) {
+    self->alpha = 0;
+    self->unk_14B |= 3;
+    self->actor.flags &= ~ACTOR_FLAG_ATTENTION_ENABLED;
+    self->actor.gravity = -0.5f;
+    self->actor.draw = NULL;
+    self->actor.update = func_80A4F16C;
+    self->unk_14E = self->unk_152;
+    self->actionFunc = func_80A4EE48;
 }
 }

@@ -9,13 +9,66 @@
 extern "C" {
 #endif
 
+#define WALLMASTER_GET_TYPE(thisx) ((thisx)->params)
+#define WALLMASTER_GET_SWITCH_FLAG(thisx) (((thisx)->params >> 8) & 0xFF)
+#define WALLMASTER_IS_FROZEN(thisx) ((thisx)->params & 0x80)
+
+typedef enum {
+    /* 0 */ WALLMASTER_TYPE_TIMER_ONLY,
+    /* 1 */ WALLMASTER_TYPE_PROXIMITY,
+    /* 2 */ WALLMASTER_TYPE_FLAG
+} WallmasterType;
+
+struct EnWallmas;
+
+typedef void (*EnWallmasActionFunc)(struct EnWallmas*, PlayState*);
+
+#define WALLMASTER_LIMB_MAX 14 // MM3D's skeleton (mm's 25)
+#define WALLMASTER_BODYPART_MAX 11
+
+// mm's animations, as MM3D's indices.
+#define WALLMASTER_ANIM_DAMAGE ((struct AnimationHeader*)0)
+#define WALLMASTER_ANIM_RECOVER_FROM_DAMAGE ((struct AnimationHeader*)1)
+#define WALLMASTER_ANIM_JUMP ((struct AnimationHeader*)2)
+#define WALLMASTER_ANIM_LUNGE ((struct AnimationHeader*)4)
+#define WALLMASTER_ANIM_WALK ((struct AnimationHeader*)7)
+#define WALLMASTER_ANIM_STOP_WALK ((struct AnimationHeader*)8)
+#define WALLMASTER_ANIM_HOVER ((struct AnimationHeader*)9)
+#define WALLMASTER_ANIM_STAND_UP ((struct AnimationHeader*)11)
+#define WALLMASTER_ANIM_JUMP_UP ((struct AnimationHeader*)12) // MM3D's: EnWallmas_SetupReturnToCeiling's (mm's jump)
+
 typedef struct EnWallmas {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x650];
+    /* 0x1F8 */ SkelAnime skelAnime;
+    /* 0x280 */ char unk_280[0x4];
+    /* 0x284 */ void* model; // MM3D's: func_003B9C2C's
+    /* 0x288 */ EnWallmasActionFunc actionFunc;
+    /* 0x28C */ u8 drawDmgEffType;
+    /* 0x28D */ u8 unk_28D; // MM3D's: EnWallmas_Drop clears it as it takes the player
+    /* 0x28E */ char unk_28E[0x2];
+    /* 0x290 */ s16 timer;
+    /* 0x292 */ s16 switchFlag;
+    /* 0x294 */ SkelJoint jointTable[WALLMASTER_LIMB_MAX];
+    /* 0x56C */ SkelJoint morphTable[WALLMASTER_LIMB_MAX];
+    /* 0x844 */ f32 yTarget;
     /* 0x848 */ f32 detectionRadius;
+    /* 0x84C */ f32 drawDmgEffAlpha;
+    /* 0x850 */ f32 drawDmgEffScale;
+    /* 0x854 */ f32 drawDmgEffFrozenSteamScale;
+    /* 0x858 */ Vec3f bodyPartsPos[WALLMASTER_BODYPART_MAX];
+    /* 0x8DC */ ColliderCylinder collider;
 } EnWallmas;
 
-void EnWallmas_TimerInit(EnWallmas* self, PlayState* play); // 0x30BE94
+void EnWallmas_TimerInit(EnWallmas* self, PlayState* play);         // 0x30BE94
+void EnWallmas_TakePlayer(EnWallmas* self, PlayState* play);        // 0x24DC60
+void EnWallmas_WaitForProximity(EnWallmas* self, PlayState* play);  // 0x251188
+void EnWallmas_Damage(EnWallmas* self, PlayState* play);            // 0x279724
+void EnWallmas_Walk(EnWallmas* self, PlayState* play);              // 0x27B644
+void EnWallmas_WaitForSwitchFlag(EnWallmas* self, PlayState* play); // 0x2A8CD8
+void EnWallmas_Drop(EnWallmas* self, PlayState* play);              // 0x5567D4
+void EnWallmas_ReturnToCeiling(EnWallmas* self, PlayState* play);   // 0x55A89C
+void EnWallmas_Land(EnWallmas* self, PlayState* play);              // 0x55E028
+void EnWallmas_WaitToDrop(EnWallmas* self, PlayState* play);        // 0x56EDE0
 
 #ifdef __cplusplus
 }

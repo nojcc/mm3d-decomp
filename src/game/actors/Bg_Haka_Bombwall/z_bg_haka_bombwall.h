@@ -26,10 +26,8 @@ typedef struct BgHakaBombwall {
 extern InitChainEntry sBgHakaBombwallInitChain[];        // 0x0065DC00, mm's sInitChain
 extern ColliderCylinderInit sBgHakaBombwallCylinderInit; // 0x0065DBB8, mm's sCylinderInit
 
-void* FUN_0048e800(Actor* actor, PlayState* play);             // 0x48E800: the actor's object, by objectSlot
-struct CollisionHeader* FUN_0060a6f8(void* object, s32 index); // 0x60A6F8: an object's collision header
-void func_80BD6274(BgHakaBombwall* self, PlayState* play);     // 0x5837B4
-void BgHakaBombwall_Init(Actor* thisx, PlayState* play);       // 0x4C81F4
+void func_80BD6274(BgHakaBombwall* self, PlayState* play); // 0x5837B4
+void BgHakaBombwall_Init(Actor* thisx, PlayState* play);   // 0x4C81F4
 
 // The actor of the profile at 0x65CE8C (id 0x1E7, object_haka_obj): its Init, the init chain and cylinder it reads,
 // and the action function it sets.

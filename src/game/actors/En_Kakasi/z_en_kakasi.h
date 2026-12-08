@@ -10,6 +10,7 @@ extern "C" {
 #endif
 
 #define SUB_CAM_ID_DONE 0
+#define ENKAKASI_ABOVE_GROUND_TYPE 2
 
 struct EnKakasi;
 
@@ -39,7 +40,9 @@ typedef struct EnKakasi {
     /* 0x292 */ s16 unkState196;
     /* 0x294 */ char unk_294[0x8];
     /* 0x29C */ s32 animIndex;
-    /* 0x2A0 */ char unk_2A0[0x14];
+    /* 0x2A0 */ char unk_2A0[0xA];
+    /* 0x2AA */ s16 csIdList[3];
+    /* 0x2B0 */ char unk_2B0[0x4];
     /* 0x2B4 */ f32 unkHeight;
     /* 0x2B8 */ Vec3f unk1BC; // set by post limbdraw func for one limb
     /* 0x2C4 */ char unk_2C4[0x60];
@@ -57,8 +60,11 @@ typedef struct EnKakasi {
     /* 0x374 */ ColliderCylinder collider;
 } EnKakasi;
 
-void func_8096FAAC(EnKakasi* self, PlayState* play); // 0x26B888
-void EnKakasi_Update(Actor* thisx, PlayState* play); // 0x429CA0
+void func_8096FAAC(EnKakasi* self, PlayState* play);              // 0x26B888
+void EnKakasi_RisingOutOfGround(EnKakasi* self, PlayState* play); // 0x3E8D2C
+void EnKakasi_Draw(Actor* thisx, PlayState* play);                // 0x429C5C
+void EnKakasi_Update(Actor* thisx, PlayState* play);              // 0x429CA0
+void EnKakasi_SetupIdleRisen(EnKakasi* self);                     // 0x443FA0
 
 #ifdef __cplusplus
 }

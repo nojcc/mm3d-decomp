@@ -6,7 +6,9 @@
  * the player (BgCheck_EntityLineTest1), play->grabPlayer takes a third argument (0), and FUN_004d06c0 follows a
  * successful grab. EnBigokuta_SetupSuckInPlayer changes to the idle animation through its handle (FUN_0048e844)
  * at frame 19 (mm's 12) and holds the player 99 units out (mm's 66, scaled by 3 / 2); CutsceneManager_Queue takes
- * MM3D's second argument. EnBigokuta_IdleAboveWater does not match yet (NON_MATCHING). */
+ * MM3D's second argument. EnBigokuta_IdleAboveWater does not match yet (NON_MATCHING).
+ * EnBigokuta_SuckInPlayer calls FUN_004d06c0 after its Math_StepToF, counts timer up to 14 (mm's 9) and holds the
+ * player 99 units out (mm's 66); EnBigokuta_SetupHoldPlayer (static: MM3D inlines it) sets timer to 18 (mm's 12). */
 #include "game/actors/En_Bigokuta/z_en_bigokuta.h"
 
 extern "C" {
@@ -65,4 +67,43 @@ void EnBigokuta_IdleAboveWater(EnBigokuta* self, PlayState* play) {
     }
 }
 #endif
+
+static void EnBigokuta_SetupHoldPlayer(EnBigokuta* self) {
+    self->timer = 18;
+    self->actionFunc = EnBigokuta_HoldPlayer;
+}
+
+void EnBigokuta_SuckInPlayer(EnBigokuta* self, PlayState* play) {
+    Player* player = GET_PLAYER(play);
+
+    EnBigokuta_UpdateOrSetupCam(self, play);
+    FUN_004cfab0(&self->skelAnime);
+    Math_StepToF(&self->actor.world.pos.y, self->actor.home.pos.y - 49.5f, 10.0f);
+    FUN_004d06c0(play);
+
+    if (self->timer < 14) {
+        self->timer++;
+    }
+
+    player->av2.actionVar2 = 0;
+    Math_Vec3f_Copy(&player->actor.world.pos, &self->playerPos);
+    if (Math_Vec3f_StepTo(&player->actor.world.pos, &self->playerHoldPos, sqrtf(self->timer) * 5.0f) < 0.1f) {
+        s16 rotY = self->actor.shape.rot.y;
+
+        if (Math_ScaledStepToS(&self->actor.shape.rot.y, self->actor.home.rot.y, 0x800)) {
+            EnBigokuta_SetupHoldPlayer(self);
+        }
+
+        self->playerHoldPos.x = (Math_SinS(self->actor.shape.rot.y) * 99.0f) + self->actor.world.pos.x;
+        self->playerHoldPos.y = (self->actor.home.pos.y - 49.5f) + 42.899998f;
+        self->playerHoldPos.z = (Math_CosS(self->actor.shape.rot.y) * 99.0f) + self->actor.world.pos.z;
+
+        Math_Vec3f_Copy(&player->actor.world.pos, &self->playerHoldPos);
+        Math_Vec3f_Copy(&self->playerPos, &player->actor.world.pos);
+        player->actor.shape.rot.y += BINANG_SUB(self->actor.shape.rot.y, rotY);
+    } else {
+        Math_Vec3f_Copy(&self->playerPos, &player->actor.world.pos);
+        player->actor.velocity.y = 0.0f;
+    }
+}
 }

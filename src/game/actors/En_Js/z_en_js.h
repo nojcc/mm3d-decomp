@@ -16,6 +16,8 @@ typedef void (*EnJsActionFunc)(struct EnJs*, PlayState*);
 // MM3D's skeleton animations are indices; mm's gMoonChildStandingAnim is the fifth.
 #define ENJS_ANIM_STANDING ((struct AnimationHeader*)4)
 
+#define ENJS_GET_TYPE(thisx) ((thisx)->params & 0xF)
+
 // MM3D's skeleton and the byte its standing loop clears, addressed together from the skeleton.
 typedef struct EnJsSkeleton {
     /* 0x00 */ SkelAnime skelAnime;
@@ -35,6 +37,7 @@ typedef struct EnJs {
 } EnJs;
 
 s32 func_80968E38(s32 arg0);                     // 0x2F20C4
+s32 func_809692A8(s32 arg0);                     // 0x521D8C
 void func_8096A38C(EnJs* self, PlayState* play); // 0x30F9A0
 void func_8096A1E8(EnJs* self, PlayState* play); // 0x2AC0B8
 

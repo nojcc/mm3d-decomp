@@ -35,16 +35,85 @@ typedef struct GohtMalfunctionEffect {
 #define GOHT_MALFUNCTION_NUM_TYPES 5
 #define GOHT_MALFUNCTION_EFFECTS_PER_TYPE 15
 
+typedef struct GohtLightningSegment {
+    /* 0x00 */ Vec3f pos;
+    /* 0x0C */ s16 alpha;
+    /* 0x0E */ Vec3s rot;
+    /* 0x14 */ ColliderTris collider;
+    /* 0x34 */ ColliderTrisElement colliderElements[1];
+} GohtLightningSegment; // size = 0x90
+
+#define GOHT_LIGHTNING_SEGMENT_COUNT 20
+
+typedef enum GohtDirection {
+    /* -1 */ GOHT_DIRECTION_COUNTERCLOCKWISE = -1,
+    /*  1 */ GOHT_DIRECTION_CLOCKWISE = 1
+} GohtDirection;
+
+struct BossHakugin;
+
+typedef void (*BossHakuginActionFunc)(struct BossHakugin*, PlayState*);
+
 typedef struct BossHakugin {
     /* 0x0000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x99];
+    /* 0x1F8 */ char unk_1F8[0x4];
+    /* 0x1FC */ SkelAnime skelAnime;
+    /* 0x284 */ char unk_284[0x4];
+    /* 0x288 */ BossHakuginActionFunc actionFunc;
+    /* 0x28C */ u8 lightningHitSomething;
+    /* 0x28D */ u8 preventBoulderSpawnCount;
+    /* 0x28E */ u8 preventStalactiteSpawnCount;
+    /* 0x28F */ char unk_28F[0x2];
     /* 0x291 */ u8 malfunctionEffectIndex;
-    /* 0x292 */ char unk_292[0x146A];
-    /* 0x16FC */ GohtRockEffect rockEffects[GOHT_ROCK_EFFECT_COUNT]; // mm's at 0x9F8
-    /* 0x27DC */ char unk_27DC[0xB40];
+    /* 0x292 */ char unk_292[0xA];
+    /* 0x29C */ s16 timer; // mm's union of nextCutsceneType and timer
+    /* 0x29E */ s16 targetRotY;
+    /* 0x2A0 */ s16 baseRotY;
+    /* 0x2A2 */ char unk_2A2[0x4];
+    /* 0x2A6 */ s16 frontHalfRotZ;
+    /* 0x2A8 */ s16 chargeUpTimer;
+    /* 0x2AA */ char unk_2AA[0x2];
+    /* 0x2AC */ s16 subCamId;
+    /* 0x2AE */ char unk_2AE[0x6];
+    /* 0x2B4 */ s32 direction; // See GohtDirection
+    /* 0x2B8 */ char unk_2B8[0x4];
+    /* 0x2BC */ f32 distToRightWall;
+    /* 0x2C0 */ f32 distToLeftWall;
+    /* 0x2C4 */ char unk_2C4[0x4];
+    /* 0x2C8 */ f32 chargingLightOrbScale;
+    /* 0x2CC */ f32 chargingLightningTranslateZ;
+    /* 0x2D0 */ char unk_2D0[0xBE0];
+    /* 0xEB0 */ Vec3s headRot; // mm's at 0x374
+    /* 0xEB6 */ Vec3s subCamRot;
+    /* 0xEBC */ char unk_EBC[0xC];
+    /* 0xEC8 */ Vec3f subCamEye;
+    /* 0xED4 */ char unk_ED4[0xC0];
+    /* 0xF94 */ Vec3f transformedPlayerPos; // mm's at 0x44C
+    /* 0xFA0 */ char unk_FA0[0x34];
+    /* 0xFD4 */ ColliderJntSph bodyCollider;
+    /* 0xFF4 */ char unk_FF4[0x640];
+    /* 0x1634 */ ColliderCylinder iceCollider; // mm's at 0x964
+    /* 0x168C */ Actor* boulders[8];
+    /* 0x16AC */ Actor* stalactites[20];                                               // mm's 10
+    /* 0x16FC */ GohtRockEffect rockEffects[GOHT_ROCK_EFFECT_COUNT];                   // mm's at 0x9F8
+    /* 0x27DC */ GohtLightningSegment lightningSegments[GOHT_LIGHTNING_SEGMENT_COUNT]; // mm's at 0x2618
     /* 0x331C */ GohtMalfunctionEffect malfunctionEffects[GOHT_MALFUNCTION_NUM_TYPES]
                                                          [GOHT_MALFUNCTION_EFFECTS_PER_TYPE];
-} BossHakugin;
+    /* 0x38F8 */ char unk_38F8[0x98];
+    /* 0x3990 */ u8 unk_3990; // MM3D's: bit 3 lets Goht drop a stalactite (mm's test is health < 20)
+} BossHakugin;                // size = 0x3994 (at least)
+
+#define GOHT_ANIM_STATIONARY ((struct AnimationHeader*)4) // mm's gGohtStationaryAnim, an index
+
+void BossHakugin_Throw(BossHakugin* self, PlayState* play);                                    // 0x24E448
+void BossHakugin_ShootLightning(BossHakugin* self, PlayState* play);                           // 0x2A93D0
+void BossHakugin_SetupRun(BossHakugin* self);                                                  // 0x2C7784
+void BossHakugin_Wait(BossHakugin* self, PlayState* play);                                     // 0x3E9E04
+void BossHakugin_SetupWait(BossHakugin* self, PlayState* play);                                // 0x4AF59C
+void BossHakugin_SpawnSteam(BossHakugin* self, PlayState* play, s32 steamFollowsMeltingIce);   // 0x4DE728
+void BossHakugin_UpdateSubCam(BossHakugin* self, PlayState* play, f32 posStep, s16 angleStep); // 0x4ED1E8
+// MM3D adds arg3: it returns early when angleStep is under arg3 degrees (mm's DEG_TO_RAD(1)).
+void BossHakugin_StepVector(Vec3f* norm, Vec3f* targetNorm, f32 angleStep, f32 arg3); // 0x520524
 
 // MM3D only: called by EnHakurock_AddRockEffect with its new effect and the two arguments MM3D adds to it.
 void FUN_00513d28(BossHakugin* parent, GohtRockEffect* rockEffect, s32 arg2, s32 arg3); // 0x513D28
