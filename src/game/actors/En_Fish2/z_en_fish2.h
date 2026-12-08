@@ -1,0 +1,65 @@
+// The Marine Research Lab's big fish. From zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
+// src/overlays/actors/ovl_En_Fish2/z_en_fish2.h, as far as the functions in this directory read it.
+#ifndef MM3D_Z_EN_FISH2_H
+#define MM3D_Z_EN_FISH2_H
+
+#include "global.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+struct EnFish2;
+
+typedef void (*EnFish2ActionFunc)(struct EnFish2*, PlayState*);
+
+typedef struct EnFish2 {
+    /* 0x000 */ Actor actor;
+    /* 0x1F8 */ SkelAnime skelAnime;
+    /* 0x280 */ char unk_280[0x95C]; // jointTable, morphTable
+    /* 0xBDC */ PlayState* play;     // MM3D only: func_80B28478 reads mm's file statics through it
+    /* 0xBE0 */ EnFish2ActionFunc actionFunc;
+    /* 0xBE4 */ s32 animIndex;
+    /* 0xBE8 */ s32 unk_2B0; // mm's names, after their offsets there
+    /* 0xBEC */ s16 unk_2B4;
+    /* 0xBEE */ s16 unk_2B6;
+    /* 0xBF0 */ s16 unk_2B8;
+    /* 0xBF2 */ s16 csIdList[3];
+    /* 0xBF8 */ s32 unk_2C0;
+    /* 0xBFC */ s32 unk_2C4;
+    /* 0xC00 */ u8 unk_2C8;
+    /* 0xC02 */ s16 subCamId;
+    /* 0xC04 */ f32 animEndFrame;
+    /* 0xC08 */ char unk_C08[0x4];
+    /* 0xC0C */ f32 unk_2D4;
+    /* 0xC10 */ f32 unk_2D8;
+    /* 0xC14 */ Vec3f subCamEye;
+    /* 0xC20 */ Vec3f subCamAt;
+    /* 0xC2C */ Vec3f unk_2F4;
+    /* 0xC38 */ Vec3f unk_300;
+    /* 0xC44 */ Vec3f unk_30C;
+    /* 0xC50 */ Vec3f unk_318;
+    /* 0xC5C */ Vec3f unk_324;
+    /* 0xC68 */ f32 unk_330;
+    /* 0xC6C */ f32 unk_334;
+    /* 0xC70 */ f32 unk_338;
+    /* 0xC74 */ f32 unk_33C;
+    /* 0xC78 */ s32 unk_340;
+    /* 0xC7C */ s32 unk_344;
+    /* 0xC80 */ s16 unk_348;
+    /* 0xC82 */ s16 unk_34A;
+    /* 0xC84 */ s16 unk_34C;
+    /* 0xC88 */ Actor* unk_350;
+    /* 0xC8C */ struct EnFish2* unk_354;
+    /* 0xC90 */ ColliderJntSph collider;
+} EnFish2;
+
+void func_80B28B5C(EnFish2* self);                  // 0x309D74
+void func_80B297FC(EnFish2* self, PlayState* play); // 0x2C7C9C
+void func_80B2A23C(EnFish2* self, PlayState* play); // 0x490084
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif

@@ -206,7 +206,14 @@ typedef struct PlayState {
     /* 0xCE24 */ s32 unk_CE24; // where MM3D keeps ObjNozoki's file-level D_80BA36B0, the wall has closed once
     /* 0xCE28 */ char unk_CE28[0x4];
     /* 0xCE2C */ f32 unk_CE2C; // where MM3D keeps ObjNozoki's file-level D_80BA36B8, the distance its cart has gone
-    /* 0xCE30 */ char unk_CE30[0x90];
+    /* 0xCE30 */ char unk_CE30[0x14];
+    /* 0xCE44 */ s32 unk_CE44; // where MM3D keeps EnFish2's file-level D_80B2B2E0
+    /* 0xCE48 */ s32 unk_CE48; // where MM3D keeps EnFish2's file-level D_80B2B2E4
+    /* 0xCE4C */ char unk_CE4C[0x4];
+    /* 0xCE50 */ s32 unk_CE50; // where MM3D keeps EnFish2's file-level D_80B2B2EC
+    /* 0xCE54 */ char unk_CE54[0x4];
+    /* 0xCE58 */ struct Actor* unk_CE58; // where MM3D keeps EnFish2's file-level D_80B2B2F4
+    /* 0xCE5C */ char unk_CE5C[0x64];
     /* 0xCEC0 */ s32 unk_CEC0; // where MM3D keeps EnBat's file-level sNumberAttacking, the bats diving at the player
     /* 0xCEC4 */ char unk_CEC4[0x2194];
     /* 0xF058 */ s32 unk_F058; // where MM3D keeps ObjSkateblock's file-level D_80A22A10, the blocks the player is on

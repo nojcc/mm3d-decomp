@@ -8,6 +8,8 @@
  * (FUN_0060a6f8) where mm loads gameplay_dangeon_keep's; it hands unk_210 to the MM3D-only FUN_001f4fec in place of
  * mm's Lib_SegmentedToVirtual of the material animation, and sets no texture step or colour.
  * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6).
+ * ObjOshihiki_SetupOnActor sets gravity first and zeroes the velocity in one chained assignment, x to z (mm zeroes z, y
+ * and x one at a time, then sets gravity); MM3D also inlines it into ObjOshihiki_Init.
  */
 #include "game/actors/Obj_Oshihiki/z_obj_oshihiki.h"
 
@@ -41,6 +43,13 @@ static void ObjOshihiki_RotateXZ(Vec3f* out, Vec3f* in, f32 sn, f32 cs) {
     out->x = (in->z * sn) + (in->x * cs);
     out->y = in->y;
     out->z = (in->z * cs) - (in->x * sn);
+}
+
+void ObjOshihiki_SetupOnActor(ObjOshihiki* self, PlayState* play) {
+    self->stateFlags |= PUSHBLOCK_SETUP_ON_ACTOR;
+    self->dyna.actor.gravity = -1.0f;
+    self->dyna.actor.velocity.x = self->dyna.actor.velocity.y = self->dyna.actor.velocity.z = 0.0f;
+    self->actionFunc = ObjOshihiki_OnActor;
 }
 
 #ifdef NON_MATCHING

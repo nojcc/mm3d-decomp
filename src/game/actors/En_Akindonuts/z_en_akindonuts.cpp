@@ -7,7 +7,15 @@
  * end of the animation with FUN_0022dc60(skel, endFrame, 2/3), endFrame being FUN_00240c08's s32 (mm keeps the
  * current frame in an s16 and compares), sets shape.shadowDraw to ActorShadow_DrawCircle after the changes to
  * animations 3 and 2 and to NULL after the change to 17, waits Rand_ZeroOne() * 10 frames scaled to 30 a second
- * (* 3 / 2, rounded) and FUN_001f7488(40, 40) where mm's is Rand_S16Offset(40, 40). */
+ * (* 3 / 2, rounded) and FUN_001f7488(40, 40) where mm's is Rand_S16Offset(40, 40).
+ * func_80BECF6C, func_80BED140, func_80BED208, func_80BED27C and func_80BED2FC are static here because MM3D inlines
+ * them. In func_80BED680, func_80BEDB88 and func_80BEE070 MM3D closes the message window with
+ * FUN_001d17fc(MessageMgr_Get()->window, 1) where mm sets msgMode to MSGMODE_TEXT_CLOSING and stateTimer to 4,
+ * reads the inventory through func_001F3D5C where mm has INV_CONTENT, and the ammo through Inventory_GetAmmo where
+ * mm has AMMO. func_80BEF770 sets unk_33A to 75 (mm's 50, scaled by 3 / 2 for 30 frames a second) after velocity.y
+ * and gravity (mm sets it before them), and calls FUN_0049a2e8, mm's func_800B14D4.
+ * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6).
+ */
 #include "game/actors/En_Akindonuts/z_en_akindonuts.h"
 
 extern "C" {
@@ -94,6 +102,337 @@ void func_80BEEB20(EnAkindonuts* self, PlayState* play) {
                 FUN_00315444(&self->skelAnime, sEnAkindonutsAnimationInfo, ENAKINDONUTS_ANIM_18);
             }
         }
+    }
+}
+
+static s16 func_80BECF6C(Path* path) {
+    Vec3s* points = (Vec3s*)Lib_SegmentedToVirtual(path->points);
+    Vec3f sp28;
+    Vec3f sp1C;
+
+    Math_Vec3s_ToVec3f(&sp28, &points[0]);
+    Math_Vec3s_ToVec3f(&sp1C, &points[1]);
+
+    return Math_Vec3f_Yaw(&sp28, &sp1C);
+}
+
+static s32 func_80BED140(PlayState* play) {
+    Player* player = GET_PLAYER(play);
+
+    if (player->transformation == PLAYER_FORM_DEKU) {
+        if (CHECK_WEEKEVENTREG(WEEKEVENTREG_63_08) && !CHECK_WEEKEVENTREG(WEEKEVENTREG_63_10)) {
+            return true;
+        }
+    } else if (player->transformation == PLAYER_FORM_ZORA) {
+        if (!CHECK_WEEKEVENTREG(WEEKEVENTREG_63_08) && CHECK_WEEKEVENTREG(WEEKEVENTREG_63_10)) {
+            return true;
+        }
+    } else if (player->transformation == PLAYER_FORM_GORON) {
+        if (CHECK_WEEKEVENTREG(WEEKEVENTREG_63_08) && CHECK_WEEKEVENTREG(WEEKEVENTREG_63_10)) {
+            return true;
+        }
+    } else if (player->transformation == PLAYER_FORM_HUMAN) {
+        if (!CHECK_WEEKEVENTREG(WEEKEVENTREG_63_08) && !CHECK_WEEKEVENTREG(WEEKEVENTREG_63_10)) {
+            return true;
+        }
+    }
+
+    return false;
+}
+
+static s32 func_80BED208(EnAkindonuts* self) {
+    if ((u32)func_001F3D5C(ITEM_MAGIC_BEANS) != ITEM_MAGIC_BEANS) {
+        return 0;
+    }
+
+    if (gCommonData.save.rupees < 10) {
+        return 1;
+    }
+
+    if (Inventory_GetAmmo(ITEM_MAGIC_BEANS) >= 20) {
+        return 2;
+    }
+
+    self->unk_364 = -10;
+    self->unk_366 = 10;
+    return 3;
+}
+
+static s32 func_80BED27C(EnAkindonuts* self) {
+    if (GET_CUR_UPG_VALUE(UPGRADE_BOMB_BAG) == 3) {
+        return 2;
+    }
+
+    if (GET_CUR_UPG_VALUE(UPGRADE_BOMB_BAG) < 2) {
+        return 0;
+    }
+
+    if (gCommonData.save.rupees < 200) {
+        return 1;
+    }
+
+    self->unk_364 = -200;
+    self->unk_366 = 88;
+    return 3;
+}
+
+static s32 func_80BED2FC(EnAkindonuts* self) {
+    if (!Inventory_HasEmptyBottle()) {
+        return 2;
+    }
+
+    if (gCommonData.save.rupees < 40) {
+        return 1;
+    }
+
+    self->unk_364 = -40;
+    self->unk_366 = 20;
+    return 3;
+}
+
+void func_80BED680(EnAkindonuts* self, PlayState* play) {
+    switch (self->unk_33C) {
+        case 0:
+            if (func_80BED140(play) && !CHECK_WEEKEVENTREG(WEEKEVENTREG_61_40)) {
+                SET_WEEKEVENTREG(WEEKEVENTREG_61_40);
+                self->unk_33C = 0x15F0;
+                break;
+            }
+
+            self->unk_33C = 0x15F2;
+            break;
+
+        case 0x15F0:
+            self->unk_33C = 0x15F1;
+            break;
+
+        case 0x15F1:
+        case 0x15F2:
+            self->unk_33C = 0x15F3;
+            break;
+
+        case 0x15F3:
+            self->unk_33C = 0x15EA;
+            break;
+
+        case 0x15EA:
+            self->unk_32C |= 1;
+            if (self->unk_32C & 8) {
+                self->unk_32C &= ~8;
+
+                switch (func_80BED208(self)) {
+                    case 0:
+                        Audio_PlaySfx(NA_SE_SY_ERROR);
+                        self->unk_33C = 0x15EC;
+                        break;
+
+                    case 1:
+                        Audio_PlaySfx(NA_SE_SY_ERROR);
+                        self->unk_33C = 0x15ED;
+                        break;
+
+                    case 2:
+                        Audio_PlaySfx(NA_SE_SY_ERROR);
+                        self->unk_33C = 0x15EE;
+                        break;
+
+                    case 3:
+                        Audio_PlaySfx_MessageDecide();
+                        self->unk_32C |= 0x40;
+                        self->unk_32C &= ~0x1;
+                        FUN_001d17fc(MessageMgr_Get()->window, 1);
+                        self->unk_33C = 0x15EF;
+                        self->actionFunc = func_80BEF360;
+                        return;
+
+                    default:
+                        break;
+                }
+            } else if (self->unk_32C & 0x10) {
+                self->unk_32C &= ~0x10;
+                self->unk_33C = 0x15EB;
+                break;
+            }
+            break;
+
+        case 0x15EF:
+            self->unk_32C |= 1;
+            break;
+
+        default:
+            break;
+    }
+
+    Message_StartTextbox(play, self->unk_33C, &self->actor);
+}
+
+void func_80BEDB88(EnAkindonuts* self, PlayState* play) {
+    Player* player = GET_PLAYER(play);
+
+    switch (self->unk_33C) {
+        case 0:
+            if ((player->transformation == PLAYER_FORM_DEKU) && !CHECK_WEEKEVENTREG(WEEKEVENTREG_62_02)) {
+                SET_WEEKEVENTREG(WEEKEVENTREG_62_02);
+                self->unk_33C = 0x15F0;
+                break;
+            }
+            self->unk_33C = 0x15F2;
+            break;
+
+        case 0x15F0:
+            self->unk_33C = 0x1605;
+            break;
+
+        case 0x15F2:
+        case 0x1605:
+            self->unk_33C = 0x1606;
+            break;
+
+        case 0x1606:
+            self->unk_33C = 0x15EA;
+            break;
+
+        case 0x15EA:
+            self->unk_32C |= 0x1;
+            if (self->unk_32C & 8) {
+                self->unk_32C &= ~8;
+
+                switch (func_80BED27C(self)) {
+                    case 2:
+                        Audio_PlaySfx(NA_SE_SY_ERROR);
+                        self->unk_33C = 0x1601;
+                        break;
+
+                    case 0:
+                        Audio_PlaySfx(NA_SE_SY_ERROR);
+                        self->unk_33C = 0x1602;
+                        break;
+
+                    case 1:
+                        Audio_PlaySfx(NA_SE_SY_ERROR);
+                        self->unk_33C = 0x1603;
+                        break;
+
+                    case 3:
+                        Audio_PlaySfx_MessageDecide();
+                        self->unk_32C |= 0x40;
+                        self->unk_32C &= ~0x1;
+                        FUN_001d17fc(MessageMgr_Get()->window, 1);
+                        self->unk_33C = 0x15EF;
+                        self->actionFunc = func_80BEF360;
+                        return;
+
+                    default:
+                        break;
+                }
+            } else if (self->unk_32C & 0x10) {
+                self->unk_32C &= ~0x10;
+                self->unk_33C = 0x15EB;
+                break;
+            }
+            break;
+
+        case 0x15EF:
+            self->unk_32C |= 1;
+            break;
+
+        default:
+            break;
+    }
+
+    Message_StartTextbox(play, self->unk_33C, &self->actor);
+}
+
+void func_80BEE070(EnAkindonuts* self, PlayState* play) {
+    Player* player = GET_PLAYER(play);
+
+    switch (self->unk_33C) {
+        case 0:
+            if ((player->transformation == PLAYER_FORM_GORON) && !CHECK_WEEKEVENTREG(WEEKEVENTREG_62_10)) {
+                SET_WEEKEVENTREG(WEEKEVENTREG_62_10);
+                self->unk_33C = 0x1614;
+                break;
+            }
+            self->unk_33C = 0x1616;
+            break;
+
+        case 0x1614:
+            self->unk_33C = 0x1615;
+            break;
+
+        case 0x1615:
+        case 0x1616:
+            self->unk_33C = 0x1617;
+            break;
+
+        case 0x1617:
+            self->unk_33C = 0x1618;
+            break;
+
+        case 0x1618:
+            self->unk_32C |= 0x1;
+            if (self->unk_32C & 0x8) {
+                self->unk_32C &= ~8;
+
+                switch (func_80BED2FC(self)) {
+                    case 2:
+                        Audio_PlaySfx(NA_SE_SY_ERROR);
+                        self->unk_33C = 0x1613;
+                        break;
+
+                    case 1:
+                        Audio_PlaySfx(NA_SE_SY_ERROR);
+                        self->unk_33C = 0x15ED;
+                        break;
+
+                    case 3:
+                        Audio_PlaySfx_MessageDecide();
+                        self->unk_32C |= 0x40;
+                        self->unk_32C &= ~0x1;
+                        FUN_001d17fc(MessageMgr_Get()->window, 1);
+                        self->unk_33C = 0x161A;
+                        self->actionFunc = func_80BEF360;
+                        return;
+
+                    default:
+                        break;
+                }
+            } else if (self->unk_32C & 0x10) {
+                self->unk_32C &= ~0x10;
+                self->unk_33C = 0x1619;
+                break;
+            }
+            break;
+
+        case 0x161A:
+            self->unk_32C |= 1;
+            break;
+
+        default:
+            break;
+    }
+
+    Message_StartTextbox(play, self->unk_33C, &self->actor);
+}
+
+void func_80BEF770(EnAkindonuts* self, PlayState* play) {
+    f32 sp24 = self->unk_358 - self->actor.world.pos.y;
+    Vec3f sp18;
+
+    self->unk_352 += self->unk_362;
+    if (!(self->unk_35C & 3)) {
+        CopyF32(&sp18.x, &self->actor.world.pos.x);
+        sp18.y = self->unk_358;
+        CopyF32(&sp18.z, &self->actor.world.pos.z);
+        FUN_0049a2e8(play, 20.0f, &sp18);
+    }
+
+    if (sp24 > 5.0f) {
+        self->actor.velocity.y = 0.0f;
+        self->actor.gravity = 0.0f;
+        self->unk_33A = 75;
+        self->unk_368 = func_80BECF6C(self->path);
+        self->actionFunc = func_80BEF83C;
     }
 }
 }

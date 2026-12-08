@@ -20,7 +20,8 @@ typedef struct EnScopenuts {
     /* 0xD7C */ EnScopenutsActionFunc actionFunc;
     /* 0xD80 */ char unk_D80[0x58];
     /* 0xDD8 */ u16 unk_328;
-    /* 0xDDA */ char unk_DDA[0x6];
+    /* 0xDDA */ char unk_DDA[0x2];
+    /* 0xDDC */ f32 unk_32C;
     /* 0xDE0 */ Path* path;
     /* 0xDE4 */ s32 unk_334; // mm's names, after their offsets there
     /* 0xDE8 */ s16 csId;
@@ -36,6 +37,8 @@ typedef struct EnScopenuts {
     /* 0xE0A */ char unk_E0A[0x12];
     /* 0xE1C */ s16 unk_36C;
     /* 0xE1E */ s16 unk_36E;
+    /* 0xE20 */ s16 unk_370;
+    /* 0xE22 */ s16 unk_372;
 } EnScopenuts;
 
 void func_80BCBFFC(EnScopenuts* self, PlayState* play); // 0x32F6F8
@@ -44,6 +47,7 @@ void func_80BCB1C8(EnScopenuts* self, PlayState* play); // 0x2EBC74
 void func_80BCBA00(EnScopenuts* self, PlayState* play); // 0x32F42C
 void func_80BCB90C(EnScopenuts* self, PlayState* play); // 0x3DCCDC
 void func_80BCB980(EnScopenuts* self, PlayState* play); // 0x40C9A8
+void func_80BCBD28(EnScopenuts* self, PlayState* play); // 0x2EBDFC
 
 #ifdef __cplusplus
 }

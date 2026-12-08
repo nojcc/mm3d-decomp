@@ -5,7 +5,8 @@
  * cast from Actor (also in func_80B8198C), the cutscene test reads `csId >= 0` (mm: `> CS_ID_NONE`), and MM3D's
  * CutsceneManager_IsNext and CutsceneManager_Queue take a second argument (include/functions.h). func_80B819DC and
  * func_80B81A64 are static here because MM3D inlines them; its timer starts at 38 in MM3D (25 in mm). The quakes' frame
- * counts are also 1.5 times mm's (func_80B81A80's 23 and func_80B81DC8's 15, 29 and 26). */
+ * counts are also 1.5 times mm's (func_80B81A80's 23 and func_80B81DC8's 15, 29 and 26). func_80B818C8 also takes the
+ * BgIkanaRotaryroom rather than casting it from Actor; func_80B81978 is static because MM3D inlines it. */
 #include "game/actors/Bg_Ikana_Rotaryroom/z_bg_ikana_rotaryroom.h"
 #include "game/actors/Bg_Ikana_Block/z_bg_ikana_block.h"
 
@@ -100,6 +101,27 @@ void func_80B81DC8(Actor* thisx, PlayState* play) {
         Quake_SetSpeed(quakeIndex, 20000);
         Quake_SetPerturbations(quakeIndex, 5, 0, 40, 60);
         Quake_SetDuration(quakeIndex, 26);
+    }
+}
+
+static void func_80B81978(BgIkanaRotaryroom* self) {
+    self->unk_200 = func_80B8198C;
+}
+
+void func_80B818C8(BgIkanaRotaryroom* self, PlayState* play) {
+    s32 switchFlag;
+
+    if (self->collider.base.acFlags & AC_HIT) {
+        self->collider.base.acFlags &= ~AC_HIT;
+        switchFlag = BGIKANAROTARYROOM_GET_SWITCH_FLAG_1(&self->dyna.actor);
+        if (Flags_GetSwitch(play, switchFlag)) {
+            Flags_UnsetSwitch(play, switchFlag);
+        } else {
+            Flags_SetSwitch(play, switchFlag);
+        }
+        func_80B81978(self);
+    } else {
+        CollisionCheck_SetAC(play, &play->colChkCtx, &self->collider.base);
     }
 }
 }

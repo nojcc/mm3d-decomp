@@ -110,6 +110,7 @@
 #define NA_SE_EV_HANKO 0x10003E9  // EnOssan_Hello's stamp; the N64 game's 0x2993
 #define NA_SE_SY_CURSOR 0x1000775 // the shop cursor's move; the N64 game's 0x4809.
 #define NA_SE_SY_DECIDE 0x1000774 // a shop item chosen; the N64 game's 0x4808.
+#define NA_SE_SY_FOUND 0x1000798
 
 // The sequence an object's sound plays in (Audio_PlayObjSoundBgm); from zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
 // include/tables/sequence_table.h.
