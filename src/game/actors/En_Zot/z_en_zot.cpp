@@ -283,4 +283,49 @@ void func_80B97D6C(EnZot* self, PlayState* play) {
         Actor_PlaySfx(&self->actor, NA_SE_EV_ZORA_WALK);
     }
 }
+
+void func_80B97E4C(EnZot* self, PlayState* play) {
+    if (self->unk_D84 & 0x40) {
+        EnZot_ChangeAnim(self, ENZOT_ANIM_0, ANIMMODE_LOOP);
+    }
+
+    if (!(self->unk_D84 & 4)) {
+        Math_SmoothStepToS(&self->actor.shape.rot.y, self->actor.yawTowardsPlayer, 2, 0x800, 0x100);
+        self->actor.world.rot.y = self->actor.shape.rot.y;
+    }
+
+    if ((Message_GetState(&play->msgCtx) != TEXT_STATE_EVENT) || !Message_ShouldAdvance(play)) {
+        return;
+    }
+
+    switch (Message_GetCurrentTextId()) {
+        case 0x128C:
+            self->unk_D84 &= ~4;
+            EnZot_ChangeAnim(self, ENZOT_ANIM_6, ANIMMODE_ONCE);
+            Message_ContinueTextbox(play, Message_GetCurrentTextId() + 1);
+            break;
+
+        case 0x128D:
+        case 0x128E:
+        case 0x128F:
+            Message_ContinueTextbox(play, Message_GetCurrentTextId() + 1);
+            break;
+
+        case 0x1290:
+            Message_CloseTextbox(play);
+            self->actionFunc = func_80B97D6C;
+            self->unk_D84 |= 4;
+            EnZot_ChangeAnim(self, ENZOT_ANIM_3, ANIMMODE_LOOP);
+            SET_WEEKEVENTREG(WEEKEVENTREG_38_08);
+            break;
+
+        case 0x128B:
+            Message_CloseTextbox(play);
+            self->actionFunc = func_80B97FD0;
+            break;
+
+        default:
+            break;
+    }
+}
 }

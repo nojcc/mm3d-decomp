@@ -297,6 +297,7 @@ typedef struct AnimationSpeedInfo {
 #define BGCHECKFLAG_GROUND (1 << 0)       // standing on the ground
 #define BGCHECKFLAG_GROUND_TOUCH (1 << 1) // landed this frame
 #define BGCHECKFLAG_WALL (1 << 3)         // touching a wall
+#define BGCHECKFLAG_CEILING (1 << 4)      // touching a ceiling
 #define BGCHECKFLAG_WATER (1 << 5)        // in water
 #define BGCHECKFLAG_WATER_TOUCH (1 << 6)  // entered water this frame
 

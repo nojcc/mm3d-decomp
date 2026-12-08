@@ -1,0 +1,59 @@
+// Mayor Dotour. From zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
+// src/overlays/actors/ovl_En_Dt/z_en_dt.h, as far as the functions in this directory read it.
+#ifndef MM3D_Z_EN_DT_H
+#define MM3D_Z_EN_DT_H
+
+#include "global.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+struct EnDt;
+
+typedef void (*EnDtActionFunc)(struct EnDt*, PlayState*);
+
+#define EN_DT_CUTSCENE_COUNT 11
+
+#define WEEKEVENTREG_RECEIVED_MAYOR_HEART_PIECE PACK_WEEKEVENTREG_FLAG(60, 0x10)
+// MM3D's Bombers' Notebook ids: mm's event and person of these names, and an event of MM3D's own that
+// EnDt_TriggerMeetingNotebookEvent queues between them.
+#define BOMBERS_NOTEBOOK_EVENT_RECEIVED_MAYOR_HP 0x30
+#define BOMBERS_NOTEBOOK_EVENT_42 0x42
+#define BOMBERS_NOTEBOOK_PERSON_MAYOR_DOTOUR 7
+#define GI_HEART_PIECE 0x0C
+
+typedef struct EnDt {
+    /* 0x000 */ Actor actor;
+    /* 0x1F8 */ SkelAnime skelAnime;
+    /* 0x280 */ char unk_280[0x7A4]; // MM3D's skeleton; mm's jointTable and morphTable
+    /* 0xA24 */ EnDtActionFunc actionFunc;
+    /* 0xA28 */ s32 showedCouplesMask; // mm's names, 0x7E8 after their offsets there; likewise below
+    /* 0xA2C */ s16 timer;
+    /* 0xA2E */ s16 animIndex;
+    /* 0xA30 */ s16 disableBlinking;
+    /* 0xA32 */ s16 blinkTimer;
+    /* 0xA34 */ s16 eyeTexIndex;
+    /* 0xA38 */ f32 animEndFrame;
+    /* 0xA3C */ s16 state;
+    /* 0xA3E */ s16 textIdIndex;
+    /* 0xA40 */ s16 csIds[EN_DT_CUTSCENE_COUNT];
+    /* 0xA56 */ s16 csIdIndex;
+    /* 0xA58 */ s16 cutsceneState;
+    /* 0xA5C */ Actor* npcEnMuto;
+    /* 0xA60 */ Actor* npcEnBaisen;
+    /* 0xA64 */ Actor* targetActor;
+    /* 0xA68 */ s32 appearancePhase;
+} EnDt;
+
+void EnDt_UpdateMeetingCutscene(EnDt* self, PlayState* play);       // 0x5677D0
+void EnDt_UpdateAppearance(EnDt* self);                             // 0x46C3F8
+void EnDt_FinishMeetingCutscene(EnDt* self, PlayState* play);       // 0x2C6368
+void EnDt_TriggerMeetingRewardEvent(EnDt* self, PlayState* play);   // 0x2C4310
+void EnDt_TriggerMeetingNotebookEvent(EnDt* self, PlayState* play); // 0x443B7C
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif

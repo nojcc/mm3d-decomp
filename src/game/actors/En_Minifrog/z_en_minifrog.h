@@ -13,9 +13,15 @@ struct EnMinifrog;
 
 typedef void (*EnMinifrogActionFunc)(struct EnMinifrog*, PlayState*);
 
+// MM3D's animations are indices into the skeleton's list: 0 is mm's gFrogJumpAnim; 1, MM3D's own, plays once
+// while jumpState is 3 (EnMinifrog_SetChoirJumpState).
+#define FROG_ANIM_JUMP ((struct AnimationHeader*)0)
+#define FROG_ANIM_1 ((struct AnimationHeader*)1)
+
 typedef struct EnMinifrog {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0xA9C];
+    /* 0x1F8 */ SkelAnime skelAnime;
+    /* 0x280 */ char unk_280[0xA14];
     /* 0xC94 */ EnMinifrogActionFunc actionFunc;
     /* 0xC98 */ struct EnMinifrog* frog;
     /* 0xC9C */ s16 frogIndex;
@@ -24,8 +30,9 @@ typedef struct EnMinifrog {
     /* 0xCA2 */ u16 flags; // 0x400 is MM3D's own
 } EnMinifrog;
 
-void EnMinifrog_Jump(EnMinifrog* self);                              // 0x248030
-void EnMinifrog_YellowFrogDialog(EnMinifrog* self, PlayState* play); // 0x383B18
+void EnMinifrog_Jump(EnMinifrog* self);                                // 0x248030
+void EnMinifrog_YellowFrogDialog(EnMinifrog* self, PlayState* play);   // 0x383B18
+void EnMinifrog_SetupNextFrogChoir(EnMinifrog* self, PlayState* play); // 0x383910
 
 #ifdef __cplusplus
 }

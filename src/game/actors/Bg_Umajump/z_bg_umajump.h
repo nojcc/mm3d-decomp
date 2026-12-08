@@ -16,12 +16,13 @@ typedef void (*BgUmajumpActionFunc)(struct BgUmajump*, PlayState*);
 typedef struct BgUmajump {
     /* 0x000 */ DynaPolyActor dyna;
     /* 0x20C */ BgUmajumpActionFunc actionFunc;
-    /* 0x210 */ char unk_210[0x4];
+    /* 0x210 */ s32 rotationTimer; // mm's union of objectSlot, rotationTimer and pathIndex
     /* 0x214 */ s32 hasSoundPlayed;
     /* 0x218 */ Actor* horse;
 } BgUmajump;
 
 void BgUmajump_PlayCutscene(BgUmajump* self, PlayState* play); // 0x370A98
+void func_80919F30(BgUmajump* self, PlayState* play);          // 0x389D68
 
 #ifdef __cplusplus
 }

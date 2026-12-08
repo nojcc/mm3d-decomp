@@ -2,6 +2,7 @@ vaddr,name,unit
 00624430,sTalkRanges,src/game/actors/En_Daiku/z_en_daiku
 00624440,sTalkAngles,src/game/actors/En_Daiku/z_en_daiku
 00624ad4,.constdata,src/game/actors/En_Horse/z_en_horse
+00624f90,.constdata,src/game/actors/En_Pp/z_en_pp
 006250e4,gEenoEmergeAnim,
 006250e8,gEenoIdleAnim,
 006250ec,gEenoLargeSnowballCreateAnim,
@@ -28,6 +29,8 @@ vaddr,name,unit
 0065dc00,sBgHakaBombwallInitChain,
 0065e020,sBgLotusInitChain,
 0065e108,sBgOpenShutterInitChain,
+006600a9,sDustPrimColor,src/game/actors/Boss_07/z_boss_07
+006600ad,sDustEnvColor,src/game/actors/Boss_07/z_boss_07
 00667850,sGlobalCamDataSettingsPtr,
 00667894,sCameraSettings,
 0066870c,sOCResetFuncs,
@@ -45,6 +48,7 @@ vaddr,name,unit
 0066c26c,D_8097EAE4,src/game/effects/Effect_Ss_Kakera/z_eff_ss_kakera
 0066d09c,sScores,src/game/effects/Effect_Ss_Extra/z_eff_ss_extra
 0066e7e4,sInitChain,src/game/actors/Elf_Msg2/z_elf_msg2
+00670788,sEnBabaAnimationInfo,
 00670ee0,gBigOctoIdleAnim,
 00672b70,sEnDaiAnimationInfo,
 00672d0c,sEnDaikuTextIds,
@@ -56,10 +60,14 @@ vaddr,name,unit
 006733e8,sEnDgAnimationInfo,
 00674374,sEnDnsAnimationInfo,
 00674eb4,sEnDs2nAnimationInfo,
+00674ef4,sTextIds,src/game/actors/En_Dt/z_en_dt
+00674f2c,sCutsceneFocusTargetTable,src/game/actors/En_Dt/z_en_dt
+00674f8c,sStringIdCsIndexTable,src/game/actors/En_Dt/z_en_dt
 0067573c,sEnEncount1ActorIds,
 00675744,sEnEncount1ActorParams,
 00675cfc,D_808D3900,src/game/actors/En_Floormas/z_en_floormas
 00675f14,D_80964C24,src/game/actors/En_Fu/z_en_fu
+00676b20,sEnGg2AnimationInfo,
 00676e5c,sEnGinkoManAnimationInfo,
 0067844c,sEnGrasshopperAnimations,
 00678470,sEnGrasshopperAnimationModes,
@@ -72,6 +80,8 @@ vaddr,name,unit
 006793e4,sEponaAnimations,
 00679434,sHniAnimations,
 0067a540,sCylinderInit,src/game/actors/En_Invisible_Ruppe/z_en_invisible_ruppe
+0067a59a,sEnIshiObjectIds,
+0067a65c,sIshiSmallRockDebrisScales,
 0067a6ac,sEffectPrimColor,
 0067a6b0,sEffectEnvColor,
 0067a930,D_801AE194,src/game/z_en_item00
@@ -81,6 +91,8 @@ vaddr,name,unit
 0067aefc,sIsPlayerLockedOn,src/game/actors/En_Jso/z_en_jso
 0067b2d4,sKaizokuTextIds,
 0067bcc0,gDekuBabaFastChompAnim,
+0067c010,sDustPrimColor,src/game/actors/En_Knight/z_en_knight
+0067c014,sDustEnvColor,src/game/actors/En_Knight/z_en_knight
 0067c334,D_80936CD8,src/game/actors/En_Kusa/z_en_kusa
 0067c336,D_80936CDA,src/game/actors/En_Kusa/z_en_kusa
 0067c338,D_80936CDC,src/game/actors/En_Kusa/z_en_kusa
@@ -96,6 +108,13 @@ vaddr,name,unit
 0067c414,D_80A5EAF4,src/game/actors/En_Kusa2/z_en_kusa2
 0067c41a,D_80A5EAFC,src/game/actors/En_Kusa2/z_en_kusa2
 0067c420,D_80A5EB04,src/game/actors/En_Kusa2/z_en_kusa2
+0067c80c,gDekuPalaceGuardSkel,src/game/actors/En_Look_Nuts/z_en_look_nuts
+0067c810,gDekuPalaceGuardDigAnim,src/game/actors/En_Look_Nuts/z_en_look_nuts
+0067c814,gDekuPalaceGuardWalkAnim,src/game/actors/En_Look_Nuts/z_en_look_nuts
+0067c818,D_0067C818,src/game/actors/En_Look_Nuts/z_en_look_nuts
+0067c81c,D_0067C81C,src/game/actors/En_Look_Nuts/z_en_look_nuts
+0067c820,sCylinderInit,src/game/actors/En_Look_Nuts/z_en_look_nuts
+0067c858,sDamageTable,src/game/actors/En_Look_Nuts/z_en_look_nuts
 0067d3a0,sColChkInfoInit,src/game/actors/En_Minislime/z_en_minislime
 0067d3a8,sCylinderInit,src/game/actors/En_Minislime/z_en_minislime
 0067d3e0,sDamageTable,src/game/actors/En_Minislime/z_en_minislime
@@ -110,6 +129,10 @@ vaddr,name,unit
 0067f950,gOctorokFloatAnim,
 0067f958,gOctorokHitAnim,
 0067ff84,sEnPameraAnimationInfo,
+00681504,sDustPrimColor,src/game/actors/En_Pp/z_en_pp
+00681508,sDustEnvColor,src/game/actors/En_Pp/z_en_pp
+006815ac,sEnPpAnimations,
+006815d4,sEnPpAnimationModes,
 00681be4,sEnPstScheduleScripts,
 0068221c,sEnRailSkbAnimationInfo,
 00682a66,D_8091FAD4,src/game/actors/En_Fish/z_en_fish
@@ -178,6 +201,7 @@ vaddr,name,unit
 0068ba68,sFaceDirection,src/game/actors/Obj_Oshihiki/z_obj_oshihiki
 0068bab8,sObjPurifyInfo,
 0068bbb0,D_809A4060,src/game/actors/Obj_Pzlblock/z_obj_pzlblock
+0068bbf8,sObjRailliftInitChain,
 0068bf18,sObjSnowball2JntSphInit,
 0068bf38,sObjSnowball2InitChain,
 0068c4d0,D_80A1F20C,

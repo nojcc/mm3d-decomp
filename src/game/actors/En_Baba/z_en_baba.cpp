@@ -4,7 +4,11 @@
  * Function bodies unchanged but for `this`, which is `self` in C++ as in zeldaret/oot3d, and EnBaba_Idle's talk range,
  * which is 110.0f in MM3D (100.0f in mm). EnBaba_MoveForward (static: MM3D inlines it) increments the waypoint
  * in its end test, `++self->waypoint >= self->path->count`, where mm increments it first: the game compares the
- * sign-extended value it has just stored. */
+ * sign-extended value it has just stored.
+ * EnBaba_FollowSchedule_Talk changes the animation back to BOMB_SHOP_LADY_ANIM_WALKING_HOLDING_BAG
+ * (Actor_ChangeAnimationByInfo2) before it closes the message window, which MM3D does with
+ * FUN_001d17fc(MessageMgr_Get()->window, 1) where mm sets msgMode to MSGMODE_TEXT_CLOSING and stateTimer to 4.
+ */
 #include "game/actors/En_Baba/z_en_baba.h"
 
 extern "C" {
@@ -67,5 +71,26 @@ void EnBaba_Walk(EnBaba* self, PlayState* play) {
     if (EnBaba_MoveForward(self, 1.0f)) {
         self->waypoint = 0;
     }
+}
+
+void EnBaba_GiveBlastMask(EnBaba* self, PlayState* play) {
+    if (Actor_HasParent(&self->actor, play)) {
+        self->actor.parent = NULL;
+        self->stateFlags |= BOMB_SHOP_LADY_STATE_GAVE_BLAST_MASK;
+        self->actionFunc = EnBaba_GaveBlastMask;
+    } else {
+        Actor_OfferGetItem(&self->actor, play, GI_MASK_BLAST, 300.0f, 300.0f);
+    }
+}
+
+void EnBaba_FollowSchedule_Talk(EnBaba* self, PlayState* play) {
+    u8 talkState = Message_GetState(&play->msgCtx);
+
+    if (((talkState == TEXT_STATE_EVENT) || (talkState == TEXT_STATE_DONE)) && Message_ShouldAdvance(play)) {
+        Actor_ChangeAnimationByInfo2(&self->skelAnime, sEnBabaAnimationInfo, BOMB_SHOP_LADY_ANIM_WALKING_HOLDING_BAG);
+        FUN_001d17fc(MessageMgr_Get()->window, 1);
+        self->actionFunc = EnBaba_FollowSchedule;
+    }
+    Math_SmoothStepToS(&self->actor.shape.rot.y, self->actor.yawTowardsPlayer, 5, 0x1000, 0x100);
 }
 }

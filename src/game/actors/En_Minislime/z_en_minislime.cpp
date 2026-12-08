@@ -3,19 +3,28 @@
  * src/overlays/actors/ovl_En_Minislime/z_en_minislime.c. Function body as mm's but for `this`, which is `self` in C++
  * as in zeldaret/oot3d, and the id read through thisx where mm reads this->actor.params. EnMinislime_SetupDisappear is
  * static: MM3D inlines it. The file's data is placed at its addresses (symbols/data.csv).
+ * EnMinislime_SetupBreakFromBigslime, EnMinislime_SetupDespawn, EnMinislime_SetupDefeatMelt and
+ * EnMinislime_AddIceSmokeEffect are static: MM3D inlines them. MM3D's differences:
+ * - EnMinislime_SetupBreakFromBigslime sets velocity.y from Math_SinS directly, where mm goes through a velY local,
+ *   and clears BGCHECKFLAG_GROUND after setting velocity.y, where mm clears it before;
+ * - EnMinislime_SetupDefeatMelt's meltTimer is Rand_ZeroFloat(38.0f), where mm has 25.0f;
+ * - EnMinislime_DefeatIdle's angle steps by pi / 15 (mm's pi / 10) and its timer restarts at 30 (mm's 20).
  * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6). */
 #include "game/actors/En_Minislime/z_en_minislime.h"
 
 extern "C" {
 
 void EnMinislime_Disappear(EnMinislime* self, PlayState* play);
-void EnMinislime_GekkoThrow(EnMinislime* self, PlayState* play);    // 0x274670
-void EnMinislime_Fall(EnMinislime* self, PlayState* play);          // 0x556CE4
-void EnMinislime_SetupGrowAndShrink(EnMinislime* self);             // 0x300BDC
-void EnMinislime_Bounce(EnMinislime* self, PlayState* play);        // 0x55AFF4
-void EnMinislime_MoveToGekko(EnMinislime* self, PlayState* play);   // 0x3BB2F4
-void EnMinislime_Idle(EnMinislime* self, PlayState* play);          // 0x5610CC
-void EnMinislime_GrowAndShrink(EnMinislime* self, PlayState* play); // 0x55D094
+void EnMinislime_GekkoThrow(EnMinislime* self, PlayState* play);        // 0x274670
+void EnMinislime_Fall(EnMinislime* self, PlayState* play);              // 0x556CE4
+void EnMinislime_SetupGrowAndShrink(EnMinislime* self);                 // 0x300BDC
+void EnMinislime_Bounce(EnMinislime* self, PlayState* play);            // 0x55AFF4
+void EnMinislime_MoveToGekko(EnMinislime* self, PlayState* play);       // 0x3BB2F4
+void EnMinislime_Idle(EnMinislime* self, PlayState* play);              // 0x5610CC
+void EnMinislime_GrowAndShrink(EnMinislime* self, PlayState* play);     // 0x55D094
+void EnMinislime_BreakFromBigslime(EnMinislime* self, PlayState* play); // 0x3067B4
+void EnMinislime_Despawn(EnMinislime* self, PlayState* play);           // 0x27ADB4
+void EnMinislime_DefeatMelt(EnMinislime* self, PlayState* play);        // 0x550BE0
 
 #define NA_SE_EN_SLIME_JUMP1 0x1000541
 
@@ -212,4 +221,76 @@ static void EnMinislime_SetupIdle(EnMinislime* self) {
     self->actionFunc = EnMinislime_Idle;
 }
 #endif
+
+static void EnMinislime_SetupBreakFromBigslime(EnMinislime* self) {
+    self->actor.world.rot.y = Actor_WorldYawTowardActor(self->actor.parent, &self->actor);
+    self->actor.shape.rot.y = self->actor.world.rot.y;
+    self->actor.speed = Math_CosS(self->actor.world.rot.x) * 15.0f;
+    self->actor.velocity.y = Math_SinS(self->actor.world.rot.x) * 15.0f + 2.0f;
+    self->actor.bgCheckFlags &= ~BGCHECKFLAG_GROUND;
+    self->actor.gravity = -1.0f;
+    self->frozenScale = 0.1f;
+    self->actor.world.rot.x = Rand_S16Offset(0x800, 0x800);
+    self->actor.shape.rot.x = (s32)Rand_Next() >> 0x10;
+    self->actor.shape.rot.z = (s32)Rand_Next() >> 0x10;
+    self->actor.scale.x = 0.15f;
+    self->actor.scale.y = 0.075f;
+    self->actor.scale.z = 0.15f;
+    self->frozenAlpha = 200;
+    self->actionFunc = EnMinislime_BreakFromBigslime;
+}
+
+static void EnMinislime_SetupDespawn(EnMinislime* self) {
+    self->actionFunc = EnMinislime_Despawn;
+}
+
+void EnMinislime_Disappear(EnMinislime* self, PlayState* play) {
+    if (self->actor.params == MINISLIME_BREAK_BIGSLIME) {
+        EnMinislime_SetupBreakFromBigslime(self);
+    } else if (self->actor.params == MINISLIME_INIT_FALL) {
+        EnMinislime_SetupFall(self, play);
+    } else if (self->actor.params == MINISLIME_DESPAWN) {
+        EnMinislime_SetupDespawn(self);
+    }
+}
+
+static void EnMinislime_AddIceSmokeEffect(EnMinislime* self, PlayState* play) {
+    Vec3f pos;
+    Vec3f velocity;
+
+    pos.x = (Rand_CenteredFloat(200.0f) * self->actor.scale.x) + self->actor.world.pos.x;
+    pos.y = CLAMP_MIN(self->actor.world.pos.y, GBT_ROOM_5_MIN_Y + 30.0f);
+    pos.z = (Rand_CenteredFloat(200.0f) * self->actor.scale.z) + self->actor.world.pos.z;
+    velocity.x = Rand_CenteredFloat(1.5f);
+    velocity.z = Rand_CenteredFloat(1.5f);
+    velocity.y = 2.0f;
+    EffectSsIceSmoke_Spawn(play, &pos, &velocity, &gZeroVec3f, 500);
+}
+
+static void EnMinislime_SetupDefeatMelt(EnMinislime* self, PlayState* play) {
+    self->actor.gravity = 0.0f;
+    self->actor.velocity.y = -50.0f;
+    self->meltTimer = Rand_ZeroFloat(38.0f);
+    EnMinislime_AddIceSmokeEffect(self, play);
+    self->actor.params = MINISLIME_DISAPPEAR;
+    self->actionFunc = EnMinislime_DefeatMelt;
+}
+
+void EnMinislime_DefeatIdle(EnMinislime* self, PlayState* play) {
+    f32 xzScale;
+
+    self->idleTimer--;
+    xzScale = Math_SinF(self->idleTimer * (M_PIf / 15));
+    Math_StepToF(&self->actor.scale.x, ((0.14f * xzScale) + 1.5f) * 0.1f, 0.010000001f);
+    Math_StepToF(&self->actor.scale.y, ((0.07f * Math_CosF(self->idleTimer * (M_PIf / 15))) + 0.75f) * 0.1f,
+                 0.010000001f);
+    Math_StepToF(&self->actor.scale.z, 0.3f - self->actor.scale.x, 0.010000001f);
+    if (self->idleTimer == 0) {
+        self->idleTimer = 30;
+    }
+
+    if (self->actor.params == MINISLIME_DEFEAT_MELT) {
+        EnMinislime_SetupDefeatMelt(self, play);
+    }
+}
 }

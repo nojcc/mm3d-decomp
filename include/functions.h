@@ -379,7 +379,9 @@ s16 Actor_WorldYawTowardActor(struct Actor* actorA, struct Actor* actorB);      
 f32 Actor_WorldDistXYZToActor(struct Actor* actorA, struct Actor* actorB);                          // 0x4E0BB0
 void* Actor_FindSharedMemoryEntry(struct PlayState* play, s16 id);                                  // 0x44C7E0
 void func_800B0DE0(struct PlayState* play, Vec3f* pos, Vec3f* velocity, Vec3f* accel, Color_RGBA8* primColor,
-                   Color_RGBA8* envColor, s16 scale, s16 scaleStep);                        // 0x49A218
+                   Color_RGBA8* envColor, s16 scale, s16 scaleStep); // 0x49A218
+void func_800B0EB0(struct PlayState* play, Vec3f* pos, Vec3f* velocity, Vec3f* accel, Color_RGBA8* primColor,
+                   Color_RGBA8* envColor, s16 scale, s16 scaleStep, s16 life);              // 0x1F5548
 void func_800B8C20(struct Actor* actorA, struct Actor* actorB, struct PlayState* play);     // 0x3C3210
 void Actor_KillAllWithMissingObject(struct PlayState* play, struct ActorContext* actorCtx); // 0x4E0AD4
 s32 Actor_OtherIsTargeted(struct PlayState* play, struct Actor* actor);                     // 0x3F09D0
@@ -484,6 +486,13 @@ void* FUN_0048e800(struct Actor* actor, struct PlayState* play); // 0x48E800: th
 struct CollisionHeader* FUN_0060a6f8(void* object, s32 index);   // 0x60A6F8: an object's collision header
 void FUN_001f4fec(struct Actor* actor, struct PlayState* play, void** arg2, s32 arg3,
                   s32 arg4); // 0x1F4FEC (MM3D only: ObjOshihiki_Init hands it the block's unk_210)
+// MM3D's SkelAnime_Init by handle, as EnLookNuts_Init calls it: the actor's skeleton and first animation, and its
+// joint and morph tables of limbCount SkelJoints.
+void FUN_004e7848(struct Actor* actor, struct PlayState* play, SkelAnime* skelAnime, void* skeleton,
+                  struct AnimationHeader* animation, SkelJoint* jointTable, SkelJoint* morphTable,
+                  s32 limbCount); // 0x4E7848
+// MM3D only: EnLookNuts_Init hands it a block of the actor after the skeleton's, the skeleton, 0, -1 and -1.
+void FUN_00609e60(void* arg0, SkelAnime* skelAnime, s32 arg2, s32 arg3, s32 arg4); // 0x609E60
 
 void FUN_001b654c(void* arg0, s32 arg1);  // 0x1B654C (MM3D only; EnKusa_Init passes 0)
 s32 FUN_00406344(struct PlayState* play); // 0x406344 (MM3D only: 3 once every 30 frames, else 1)
@@ -505,12 +514,15 @@ void FUN_003b0f04(u8 targetVolume, u8 volumeFadeTimer);                         
 void func_80169F78(struct PlayState* play);                                                           // 0x190940
 void* FUN_00124cc8(void);                                                                             // 0x124CC8
 void FUN_005e6aec(void* arg0, Color_RGBAf* color);                                                    // 0x5E6AEC
+s32 FUN_00224424(SkelAnime* skelAnime, struct AnimationHeader* animation);                            // 0x224424
+void FUN_0032d7dc(void);                                                                              // 0x32D7DC
 void Scene_SetExitFade(struct PlayState* play);                                                       // 0x22A5E8
 s32 Play_SetCameraAtEyeUp(struct PlayState* play, s16 camId, Vec3f* at, Vec3f* eye, Vec3f* up);       // 0x4A758C
 s32 Player_UpdateOverrideInput(struct PlayState* play, struct PlayerOverrideInputEntry* entry,
                                f32 distXZRange);                               // 0x449F4C
 void Camera_SetTargetActor(Camera* camera, struct Actor* actor);               // 0x61BA68
 s16 Camera_GetInputDirYaw(Camera* camera);                                     // 0x233164
+s16 Camera_GetCamDirYaw(Camera* camera);                                       // 0x22DF84
 f32 Camera_QuadraticAttenuation(f32 xRange, f32 x);                            // 0x531154
 s16 Camera_ScaledStepToCeilS(s16 target, s16 cur, f32 stepScale, s16 minDiff); // 0x19103C
 f32 BgCheck_EntityRaycastFloor5_2(struct PlayState* play, CollisionContext* colCtx, CollisionPoly** outPoly, s32* bgId,
@@ -634,6 +646,12 @@ f32 Math_Vec3f_StepToXZ(Vec3f* start, Vec3f* target, f32 speed); // 0x1EBE4C
 f32 Math_Vec3f_StepTo(Vec3f* start, Vec3f* target, f32 speed);   // 0x26BE74
 void Math_Vec3s_ToVec3f(Vec3f* dest, Vec3s* src);
 f32 Math3D_Vec3fDistSq(Vec3f* a, Vec3f* b); // 0x1CF034
+
+// Animation_Change by index: FUN_005a901c with the five floats, then the mode at skelAnime + 0x58. What arg3 and
+// arg5 are is not known; EnBee_SetupFlyIdle passes 0.0f for both where mm passes startFrame 0.0f.
+void FUN_005a9350(SkelAnime* skelAnime, s32 animation, u8 mode, f32 arg3, f32 endFrame, f32 arg5, f32 playSpeed,
+                  f32 morphFrames);                    // 0x5A9350
+s32 FUN_0060a69c(SkelAnime* skelAnime, s32 animation); // 0x60A69C, Animation_GetLastFrame by index
 
 // MM3D only: func_808B921C's warp waits while it returns nonzero.
 s32 FUN_002f4990(void); // 0x2F4990

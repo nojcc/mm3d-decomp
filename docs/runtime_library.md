@@ -80,11 +80,11 @@ stale.
 | Tier | Functions | Code bytes |
 |---|---|---|
 | named | 45 | 3942 |
-| internal | 47 | 4390 |
-| unknown | 158 | 14238 |
-| **all Thumb** | **250** | **22570** |
+| internal | 43 | 3762 |
+| unknown | 163 | 15002 |
+| **all Thumb** | **251** | **22706** |
 
-Confirmed library (named and internal): **92 of 250** Thumb functions, 8332 of 22570 code bytes. Still unknown: **158**.
+Confirmed library (named and internal): **88 of 251** Thumb functions, 7704 of 22706 code bytes. Still unknown: **163**.
 
 ### ARM functions
 
@@ -123,7 +123,7 @@ Confirmed library (named and internal): **92 of 250** Thumb functions, 8332 of 2
 | `0x001000c8` | `mbrtowc` | 9 ARM game, 1 Thumb runtime | (pwc, s, n, ps): feeds bytes to the locale step 0x2ff530, -2 if incomplete, errno 4 (EILSEQ) on bad byte, stores wchar, returns bytes used or 0 for NUL |
 | `0x0010016a` | `mbsinit` | 9 ARM game | Returns 1 if the state pointer is NULL or the state word is zero; shares its 9 ARM callers with mbrtowc and mbrlen |
 | `0x0010017c` | `mbrlen` | 9 ARM game | (s, n, ps): calls mbrtowc(NULL, s, n, ps or the internal state); the internal-state fetch is a weak call stubbed to NOPs |
-| `0x00100240` | `strcat` | 1 ARM game, 1 Thumb runtime | Finds the NUL at the end of dst then copies src byte by byte including its NUL; returns dst |
+| `0x00100240` | `strcat` | 1 ARM game, 1 Thumb game | Finds the NUL at the end of dst then copies src byte by byte including its NUL; returns dst |
 | `0x001002f8` | `__aeabi_vec_dtor_cookie` | 1 Thumb runtime | If the array is non-NULL, reads element size and count from the 8-byte cookie before it and calls __aeabi_vec_dtor; called by __aeabi_vec_delete |
 | `0x0010030c` | `swprintf` | 15 ARM game | (ws, n, fmt, ...): wide printf into a 16-bit buffer bounded at ws+n-1 chars, writes the terminating NUL, returns -1 when the output reached n |
 | `0x00100358` | `strstr` | 2 ARM game | For each haystack position compares against the needle; returns the position when the needle ends, NULL when the haystack ends |
@@ -139,9 +139,9 @@ Confirmed library (named and internal): **92 of 250** Thumb functions, 8332 of 2
 | `0x0010099c` | `wcsncpy` | 1 ARM game | Copies exactly n 16-bit chars, padding with zeros after src's NUL; returns dst |
 | `0x001009b8` | `wcsncmp` | 2 ARM game | Compares up to n 16-bit chars stopping at the first NUL or difference; returns the difference |
 | `0x001009e0` | `__cpp_initialize__aeabi_` | 1 ARM game | Walks a table of 144 self-relative words (0x64aae8 to 0x64ad28) calling each target; RVCT's relative init_array runner for static constructors |
-| `0x00100a04` | `vsnprintf` | 1 Thumb runtime | (buf,size,fmt,va): end=buf+size-1, calls _printf_char_common with the _snputc callback at 0x100a3c (bounded store), then NUL-terminates via _sputc. |
-| `0x00100bb8` | `sscanf` | 1 Thumb runtime | Varargs; sets up a string source (length -1) with _sgetc/_sbackspace callbacks and calls __vfscanf_char then __vfscanf. |
-| `0x00100c04` | `strrchr` | 1 Thumb runtime | Scans a byte string to its NUL remembering the last match of (char)c, NUL included |
+| `0x00100a04` | `vsnprintf` | 1 Thumb game | (buf,size,fmt,va): end=buf+size-1, calls _printf_char_common with the _snputc callback at 0x100a3c (bounded store), then NUL-terminates via _sputc. |
+| `0x00100bb8` | `sscanf` | 1 Thumb game | Varargs; sets up a string source (length -1) with _sgetc/_sbackspace callbacks and calls __vfscanf_char then __vfscanf. |
+| `0x00100c04` | `strrchr` | 1 Thumb game | Scans a byte string to its NUL remembering the last match of (char)c, NUL included |
 | `0x00101434` | `isspace` | 1 Thumb runtime | Returns __rt_ctype_table()[c] & 1 (__ARM_CT_S) |
 | `0x00101724` | `__vfscanf` | 1 Thumb runtime | scanf core: walks the format via callbacks, handles %, *, width, hh/h/l/ll/L/j/z/t, %n, %[ bitmap, and dispatches to the _scanf_* converters. |
 | `0x00101f94` | `fwrite` | 1 Thumb game | (ptr,size,nmemb,FILE): copies size*nmemb bytes into the stream buffer with memcpy, falls back to __flsbuf per byte, returns nmemb. |
@@ -153,7 +153,7 @@ Confirmed library (named and internal): **92 of 250** Thumb functions, 8332 of 2
 | `0x002ff454` | `_printf_int_common` | 1 Thumb game, 3 Thumb runtime | Takes reversed digit buffer, prefix and length: applies precision zero-fill, width padding, emits prefix then digits through the putc callback. |
 | `0x002ff7b0` | `__printf` | 1 Thumb game, 1 Thumb runtime | printf core: flag table, width/precision with '*', h/hh/l/ll/L/j/z/t modifiers, uppercase flag, dispatches each conversion, returns character count. |
 | `0x00300130` | `_sputc` | 1 Thumb game, 2 Thumb runtime | Stores char at *handle and increments the pointer; vsnprintf calls it with 0 to NUL-terminate. |
-| `0x00302688` | `operator new` | 6 Thumb game | Turns size 0 into 1 and loops calling malloc, invoking the current new_handler (or a default) until allocation succeeds. |
+| `0x00302688` | `operator new` | 7 Thumb game | Turns size 0 into 1 and loops calling malloc, invoking the current new_handler (or a default) until allocation succeeds. |
 | `0x003026b0` | `__rw::__rw_throw` | 5 Thumb game | Variadic (id, ...): ids up to 3 go straight to the throw-proc pointer, others build a formatted exception first; used with ids 3, 4, 8, 9, 10. |
 | `0x00302888` | `__aeabi_vec_new_cookie` | 2 Thumb game | Reorders (element_size, count, ctor, dtor) into __cxa_vec_new(count, size, 8, ctor, dtor); 8 is the ARM cookie size. |
 | `0x003028d8` | `__aeabi_vec_delete` | 10 ARM game, 4 Thumb game | Runs the cookie-reading array destructor 0x1002f8 (array, dtor), then frees the returned cookie pointer; called from 10 game sites. |
@@ -200,8 +200,6 @@ Confirmed library (named and internal): **92 of 250** Thumb functions, 8332 of 2
 | `0x00101138` | 232 | 1 Thumb runtime | `_scanf_wctomb`: %s/%[ with wide input: matches chars against a wide charset list, converts each via the wcrtomb helper and stores bytes. |
 | `0x00101220` | 208 | 1 Thumb runtime | `_scanf_wstring`: %ls/%l[ with wide input stores 16-bit chars |
 | `0x0010142c` | 8 | 1 Thumb runtime | Two-instruction wrapper calling std::terminate; its only reference is as the fallback new-handler inside operator new at 0x302688. |
-| `0x00102568` | 368 | 1 Thumb runtime | `__rw::__rw_vfmtwhat`: Reads RWSTDERR (default rwstderr:1), opens the catalog via the messages facet, fetches message id and formats it with the va_list. |
-| `0x00102b90` | 136 | 1 Thumb runtime | Rogue Wave exception what() formatter: catalog text or __rw_errors[id] (23 strings), formatted with args and appended to the existing what. |
 | `0x00102c18` | 20 | 1 Thumb runtime | `__rw::__rw_exception::__rw_exception`: Runs the std::exception ctor, then sets a vtable whose what() returns the +4 string and clears that string pointer. |
 | `0x00103190` | 12 | 1 Thumb runtime | `std::exception::exception`: Only stores a vtable pointer; called first by the Rogue Wave exception ctor. |
 | `0x001033ae` | 14 | 1 Thumb runtime |  |
@@ -211,8 +209,6 @@ Confirmed library (named and internal): **92 of 250** Thumb functions, 8332 of 2
 | `0x002ff530` | 64 | 3 Thumb runtime | Single byte to wide char: uses the locale ctype table, or calls the locale's own mbrtowc hook when the multibyte flag is set; returns 1 or -1. |
 | `0x002ff6a4` | 68 | 1 Thumb runtime | `_deferredlazyseek`: Clears a pending-seek flag, flushes and resyncs the buffer position when the saved position differs; called from __flsbuf. |
 | `0x00301ef0` | 32 | 2 Thumb runtime | Searches a list of 16-bit chars for a wide char, with negate flag (wide %[ set test) |
-| `0x00302798` | 36 | 1 Thumb runtime | `std::locale::locale`: Default ctor: copies the global locale implementation pointer (initialising it first if null) and increments its refcount at +28. |
-| `0x003027d0` | 88 | 2 Thumb runtime | `__rw::__rw_vsnprintf`: Allocating vsnprintf: default 64-byte buffer, calls vsnprintf and grows/retries until the output fits. |
 
 ### Unknown
 
@@ -239,6 +235,7 @@ Confirmed library (named and internal): **92 of 250** Thumb functions, 8332 of 2
 | `0x00102504` | 32 | 1 Thumb game | `catgets`: Takes (catd, set, msg, default string), looks the catd up in the open-catalog table and returns the default string unchanged; a stub catgets. |
 | `0x00102524` | 34 | 1 Thumb game | `catopen`: Stub catalog open: allocates and frees a byte then returns -1; its result is tested against -1 by __rw_cat_open. |
 | `0x00102546` | 34 | 1 Thumb game | `std::allocator<char>::allocate`: Calls operator new and raises Rogue Wave error 3 (bad_alloc) on null; string rep allocator called with size+14. |
+| `0x00102568` | 368 | 1 Thumb game | `__rw::__rw_vfmtwhat`: Reads RWSTDERR (default rwstderr:1), opens the catalog via the messages facet, fetches message id and formats it with the va_list. |
 | `0x001026d8` | 8 | 1 Thumb game | `std::allocator<char>::deallocate`: Thin wrapper over operator delete; called by the string rep release with (rep, size+14, 0). |
 | `0x001026e0` | 4 | 5 data pointers |  |
 | `0x0010277c` | 56 | 1 Thumb game | Linear search of a small table of open catalog descriptors at 0x6b0a28; helper of the catopen/catgets stubs. |
@@ -264,6 +261,7 @@ Confirmed library (named and internal): **92 of 250** Thumb functions, 8332 of 2
 | `0x0010297c` | 200 | 1 Thumb game | ctype_byname mask-table builder: classic table for C or POSIX, else setlocale(LC_CTYPE) and convert C-library ctype bits to 256 masks. |
 | `0x00102a44` | 320 | 1 Thumb game | `std::ctype_byname<char>::ctype_byname`: Builds a mask table via 0x10297c, runs the ctype<char> ctor, sets its own vtable and rebuilds the upper/lower tables. |
 | `0x00102b84` | 12 | 1 data pointer |  |
+| `0x00102b90` | 136 | 1 Thumb runtime | Rogue Wave exception what() formatter: catalog text or __rw_errors[id] (23 strings), formatted with args and appended to the existing what. |
 | `0x00102c2c` | 28 | 1 data pointer |  |
 | `0x00102c48` | 26 | 1 Thumb game | Default ctor of the 8-byte catalog-table element: catd = -1 plus a copy of locale::classic(); used when the table grows. |
 | `0x00102c62` | 12 | 2 Thumb game |  |
@@ -330,11 +328,13 @@ Confirmed library (named and internal): **92 of 250** Thumb functions, 8332 of 2
 | `0x0030254a` | 106 | 1 Thumb game | `_setlocale_r`: (buffer, category mask 1..31, name): NULL name queries; a '*' name decodes the hex encoding back into __rt_locale; otherwise applies the named locale. |
 | `0x003025b4` | 156 | 1 Thumb game | Applies a named locale per category bit, calling _get_lc_ctype/_get_lc_numeric (others linked out as nops) into __rt_locale, then builds the result name. |
 | `0x00302678` | 16 | 2 Thumb game | `std::string::string`: Default ctor: stores the shared null-rep data pointer (0x7cb2cc) into the string. |
-| `0x00302710` | 8 | 6 Thumb game, 5 Thumb runtime | `operator new[]`: Just calls operator new; used as the default array allocator and by many library allocations. |
-| `0x00302718` | 56 | 2 Thumb game, 1 Thumb runtime | `std::string::string`: Construct from C string: strlen, allocate rep, memcpy; null-rep when empty. Overload (const char*, const allocator&). |
-| `0x00302750` | 60 | 1 Thumb game, 1 Thumb runtime | `std::string::string`: Copy ctor: shares the rep by bumping its refcount, or deep-copies when the rep is unshareable (refcount -1). |
-| `0x0030278c` | 12 | 5 Thumb game, 1 Thumb runtime | `std::string::~string`: Calls the rep unlink (refcount drop and free); used as the element destructor in __aeabi_vec_new_cookie calls. |
-| `0x003027bc` | 20 | 1 Thumb game, 1 Thumb runtime | Destroys the locale implementation's string-name array via __aeabi_vec_delete with the string destructor. |
+| `0x00302710` | 8 | 8 Thumb game, 3 Thumb runtime | `operator new[]`: Just calls operator new; used as the default array allocator and by many library allocations. |
+| `0x00302718` | 56 | 3 Thumb game | `std::string::string`: Construct from C string: strlen, allocate rep, memcpy; null-rep when empty. Overload (const char*, const allocator&). |
+| `0x00302750` | 60 | 2 Thumb game | `std::string::string`: Copy ctor: shares the rep by bumping its refcount, or deep-copies when the rep is unshareable (refcount -1). |
+| `0x0030278c` | 12 | 6 Thumb game | `std::string::~string`: Calls the rep unlink (refcount drop and free); used as the element destructor in __aeabi_vec_new_cookie calls. |
+| `0x00302798` | 36 | 1 Thumb game | `std::locale::locale`: Default ctor: copies the global locale implementation pointer (initialising it first if null) and increments its refcount at +28. |
+| `0x003027bc` | 20 | 2 Thumb game | Destroys the locale implementation's string-name array via __aeabi_vec_delete with the string destructor. |
+| `0x003027d0` | 88 | 2 Thumb game | `__rw::__rw_vsnprintf`: Allocating vsnprintf: default 64-byte buffer, calls vsnprintf and grows/retries until the output fits. |
 | `0x0030289c` | 60 | 1 Thumb game | `std::string::operator=`: Assignment from another string: shares the rep (refcount++) after unlinking, or copies via replace when the rep is unshareable. |
 | `0x003028e4` | 20 | 2 Thumb game | `setlocale`: setlocale(category, name) wrapper forwarding to the C library worker with its locale state block. |
 | `0x003029a6` | 58 | 4 Thumb game | `__rw::__rw_setlocale::__rw_setlocale`: RAII: saves a copy of the current setlocale(cat, 0) name, then sets the requested locale name for category cat. |
@@ -353,7 +353,8 @@ Confirmed library (named and internal): **92 of 250** Thumb functions, 8332 of 2
 | `0x003031dc` | 12 | 1 Thumb game | `std::locale::locale`: Copy ctor: copies the implementation pointer and increments its refcount at +28. |
 | `0x003032f8` | 232 | 1 Thumb game | Locale implementation ctor: facet array of n slots, a 6-entry string-name array (vec_new_cookie), copied locale name, refcount. |
 | `0x003033e0` | 28 | 3 Thumb game | Locale implementation dtor: frees the name, the facet array and the category-name strings. |
-| `0x003033fc` | 136 | 2 Thumb game, 1 Thumb runtime | One-time locale init: builds the classic (C) implementation with category names and a second one, and sets the global locale pointer. |
+| `0x003033fc` | 136 | 3 Thumb game | One-time locale init: builds the classic (C) implementation with category names and a second one, and sets the global locale pointer. |
+| `0x00303ac8` | 136 | 1 Thumb game |  |
 | `0x00303b80` | 20 | 1 Thumb game | Copy ctor of the 8-byte catalog-table element (catd, locale): copies catd and assigns the locale. |
 | `0x00303c48` | 10 | 2 Thumb game |  |
 | `0x00303c52` | 14 | 1 Thumb game |  |

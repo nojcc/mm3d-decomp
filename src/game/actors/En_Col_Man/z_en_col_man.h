@@ -13,6 +13,8 @@ struct EnColMan;
 
 typedef void (*EnColManActionFunc)(struct EnColMan*, PlayState*);
 
+#define EN_COL_MAN_HEART_PIECE 0
+#define EN_COL_MAN_RECOVERY_HEART 1
 #define EN_COL_MAN_CUTSCENE_BOMB 3
 
 // From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, src/overlays/actors/ovl_En_Clear_Tag/z_en_clear_tag.h.
@@ -28,7 +30,8 @@ typedef struct EnColMan {
     /* 0x208 */ ColliderCylinder collider;
 } EnColMan;
 
-void func_80AFE25C(EnColMan* self, PlayState* play); // 0x54CAE8
+void func_80AFE25C(EnColMan* self, PlayState* play);                          // 0x54CAE8
+void EnColMan_SetHeartPieceCollectedAndKill(EnColMan* self, PlayState* play); // 0x2C43B4
 
 #ifdef __cplusplus
 }

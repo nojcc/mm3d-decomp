@@ -21,6 +21,8 @@ typedef struct BgSpoutFire {
 } BgSpoutFire;
 
 void func_80A60C94(BgSpoutFire* self, PlayState* play); // 0x570AC4
+void func_80A60CDC(BgSpoutFire* self, PlayState* play); // 0x33720C
+void BgSpoutFire_Draw(Actor* thisx, PlayState* play);   // 0x4B4BA8
 
 #ifdef __cplusplus
 }

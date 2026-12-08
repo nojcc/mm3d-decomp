@@ -28,11 +28,18 @@ typedef struct EnPp {
     /* 0xE62 */ union {
         s16 isCharging;
         s16 hasLandedFromJump;
+        s16 maskDetachState;
     } actionVar;
-    /* 0xE64 */ char unk_E64[0x4];
+    /* 0xE64 */ s16 maskBounceAngularVelocity;
+    /* 0xE66 */ char unk_E66[0x2];
     /* 0xE68 */ f32 animEndFrame;
     /* 0xE6C */ f32 chargeAndBounceSpeed;
-    /* 0xE70 */ char unk_E70[0x78];
+    /* 0xE70 */ char unk_E70[0x30];
+    /* 0xEA0 */ Vec3f backFootPos[2];
+    /* 0xEB8 */ Vec3f maskFlamesBasePos;
+    /* 0xEC4 */ Vec3f maskPos;
+    /* 0xED0 */ Vec3f maskRot;
+    /* 0xEDC */ Vec3f maskVelocity;
     /* 0xEE8 */ Vec3f targetPos;
     /* 0xEF4 */ Vec3f fragmentPos;
     /* 0xF00 */ s32 fragmentFlameCount;
@@ -41,7 +48,18 @@ typedef struct EnPp {
     /* 0xF82 */ s16 drawDmgEffTimer;
     /* 0xF84 */ s16 drawDmgEffType;
     /* 0xF86 */ char unk_F86[0x12];
-    /* 0xF98 */ Vec3f bodyPartsPos[11];
+    /* 0xF98 */ union {
+        Vec3f bodyPartsPos[11];
+        // The masked Hiploop's once its mask has come off (EnPp_Mask_Detach), when it is only the mask and no longer
+        // uses bodyPartsPos.
+        struct {
+            /* 0x0 */ Vec3f unk_0;
+            /* 0xC */ f32 accelY; // mm's maskAccelY
+        } mask;
+    };
+    /* 0x101C */ char unk_101C[0xF4];
+    /* 0x1110 */ s32 animIndex;
+    /* 0x1114 */ Vec3f damagedVelocity;
 } EnPp;
 
 #define EN_PP_BODYPART_MAX 11
@@ -55,6 +73,14 @@ typedef struct EnPp {
 #define EN_PP_ACTION_DEAD 9
 #define EN_PP_ACTION_SPAWN_BODY_PARTS 11
 #define EN_PP_ACTION_DONE_SPAWNING_BODY_PARTS 12
+#define EN_PP_ACTION_BODY_PART_MOVE 13
+#define EN_PP_ANIM_WIND_UP 2
+#define EN_PP_ANIM_DAMAGE 5
+#define EN_PP_ACTION_MASK_DEAD 10
+#define EN_PP_COLLISION_RESULT_ABOUT_TO_RUN_OFF_LEDGE 2
+#define EN_PP_MASK_DETACH_STATE_START 0
+#define EN_PP_MASK_DETACH_STATE_FALL 1
+#define EN_PP_MASK_DETACH_STATE_DIE 2
 
 void EnPp_ChangeAnim(EnPp* self, s32 animIndex); // 0x2F746C
 void EnPp_Charge(EnPp* self, PlayState* play);   // 0x54095C
@@ -63,8 +89,14 @@ void EnPp_Bounced(EnPp* self, PlayState* play);  // 0x3BD0E0
 void EnPp_Idle(EnPp* self, PlayState* play);     // 0x574330
 s32 EnPp_PointlessPosCheck(EnPp* self);          // 0x3E9180
 
-void EnPp_SpawnDust(EnPp* self, PlayState* play); // 0x2C2A80
-void EnPp_Dead(EnPp* self, PlayState* play);      // 0x550E48
+void EnPp_SpawnDust(EnPp* self, PlayState* play);     // 0x2C2A80
+void EnPp_Dead(EnPp* self, PlayState* play);          // 0x550E48
+void EnPp_SetupDead(EnPp* self, PlayState* play);     // 0x2F9608
+s32 EnPp_CheckCollision(EnPp* self, PlayState* play); // 0x334F8C
+
+// mm's sAnimations and sAnimationModes, by EN_PP_ANIM_*.
+extern struct AnimationHeader* sEnPpAnimations[]; // 0x006815AC, mm's sAnimations; the animations by index
+extern u8 sEnPpAnimationModes[];                  // 0x006815D4, mm's sAnimationModes
 
 #ifdef __cplusplus
 }

@@ -145,6 +145,8 @@ typedef struct EnItem00 {
 #define GI_NONE 0x00
 #define GI_RUPEE_GREEN 0x01
 #define GI_RUPEE_BLUE 0x02
+#define GI_RECOVERY_HEART 0x0A
+#define GI_HEART_PIECE 0x0C
 #define GI_HEART_CONTAINER 0x0D
 #define GI_DEKU_STICKS_1 0x19
 #define GI_MAGIC_BEANS 0x35
@@ -152,6 +154,7 @@ typedef struct EnItem00 {
 #define GI_POTION_RED 0x5B
 #define GI_MASK_KAMARO 0x89
 #define GI_MASK_BREMEN 0x8C
+#define GI_MASK_BLAST 0x8D
 #define GI_MILK 0x92
 #define GI_TINGLE_MAP_CLOCK_TOWN 0xB4
 #define GI_TINGLE_MAP_WOODFALL 0xB5

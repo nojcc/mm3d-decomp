@@ -9,6 +9,21 @@
 extern "C" {
 #endif
 
+struct EnIshi;
+
+typedef void (*EnIshiActionFunc)(struct EnIshi*, PlayState*);
+
+// dual objects: this actor can use field_keep or object_ishi
+#define ENISHI_GET_USE_OBJECT(thisx) (((thisx)->params >> 3) & 1)
+
+typedef struct EnIshi {
+    /* 0x000 */ Actor actor;
+    /* 0x1F8 */ ColliderCylinder collider;
+    /* 0x250 */ EnIshiActionFunc actionFunc;
+} EnIshi;
+
+extern s16 sEnIshiObjectIds[];            // 0x0067A59A, mm's sObjectIds
+extern s16 sIshiSmallRockDebrisScales[6]; // 0x0067A65C
 #ifdef __cplusplus
 }
 #endif
