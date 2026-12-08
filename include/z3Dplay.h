@@ -203,7 +203,10 @@ typedef struct PlayState {
     /* 0xC860 */ TransitionContext transitionCtx;
     /* 0xCA98 */ char unk_CA98[0x14];
     /* 0xCAAC */ TransitionFade transitionFadeFlash; // drawn by TransitionFade_Draw after the transition
-    /* 0xCAB8 */ char unk_CAB8[0x2B8];
+    /* 0xCAB8 */ char unk_CAB8[0x290];
+    /* 0xCD48 */ f32 kafeiControlStickMagnitude; // where MM3D keeps EnTest3's file-level sKafeiControlStickMagnitude
+    /* 0xCD4C */ s16 kafeiControlStickAngle;     // where MM3D keeps EnTest3's file-level sKafeiControlStickAngle
+    /* 0xCD4E */ char unk_CD4E[0x22];
     /* 0xCD70 */ s32 unk_CD70; // where MM3D keeps BgSinkaiKabe's file-level sCurrentPythonIndex, the next Deep Python's
     /* 0xCD74 */ char unk_CD74[0x18];
     /* 0xCD8C */ s16 rotSpeedXtarget; // where MM3D keeps EnKusa's file-level rotSpeedXtarget

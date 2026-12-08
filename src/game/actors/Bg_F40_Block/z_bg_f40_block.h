@@ -17,12 +17,20 @@ typedef void (*BgF40BlockActionFunc)(struct BgF40Block*, PlayState*);
 
 typedef struct BgF40Block {
     /* 0x000 */ DynaPolyActor dyna;
-    /* 0x20C */ char unk_20C[0x14];
+    /* 0x20C */ char unk_20C[0x4];
+    /* 0x210 */ s32 unk_160;
+    /* 0x214 */ s32 unk_164;
+    /* 0x218 */ s32 unk_168;
+    /* 0x21C */ char unk_21C[0x4];
     /* 0x220 */ BgF40BlockActionFunc actionFunc;
 } BgF40Block;
 
-void func_80BC4344(BgF40Block* self, PlayState* play); // 0x416EEC
-void func_80BC44F4(BgF40Block* self, PlayState* play); // 0x446394
+void func_80BC4344(BgF40Block* self, PlayState* play);          // 0x416EEC
+void func_80BC44F4(BgF40Block* self, PlayState* play);          // 0x446394
+s32 func_80BC3D08(BgF40Block* self, PlayState* play, s32 arg2); // 0x24AFD8
+void func_80BC41AC(BgF40Block* self, PlayState* play);          // 0x2AC378
+void func_80BC4228(BgF40Block* self, PlayState* play);          // 0x2AC3E0
+void func_80BC43CC(BgF40Block* self, PlayState* play);          // 0x2D0A5C
 
 #ifdef __cplusplus
 }

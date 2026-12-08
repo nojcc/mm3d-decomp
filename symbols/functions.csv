@@ -426,6 +426,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00248398,EnInvadepohDemo_Cow_UpdateCommon,,,
 00248b0c,func_80BD6768,,,
 00248b3c,EnEgol_FootstepEffects,,,
+0024afd8,func_80BC3D08,,,
 0024b230,Player_GetMask,,,
 0024c974,EnEncount2_Popped,,,
 0024cb28,func_808D1B44,,,
@@ -658,6 +659,8 @@ vaddr,name,mangled,candidate,candidate_evidence
 002ac0b8,func_8096A1E8,,,
 002ac1b0,DmStk_DoNothing,,,
 002ac29c,ShotSun_UpdateForOcarina,,,
+002ac378,func_80BC41AC,,,
+002ac3e0,func_80BC4228,,,
 002ac50c,func_80BC4530,,,
 002ac540,EnGakufu_DisplayOnTimer,,,
 002ac574,EnTest7_ArriveCsPart3,,,
@@ -771,10 +774,12 @@ vaddr,name,mangled,candidate,candidate_evidence
 002cf5d0,EnElforg_ClockTownFairyCollected,,,
 002cf850,func_80ACBDFC,,,
 002cf94c,BgKin2Fence_WaitBeforeOpen,,,
+002d0a5c,func_80BC43CC,,,
 002d0b68,FUN_002d0b68,,func_80BC4380,"byte match with this counterpart; ambiguous: 2 zeldaret functions and 2 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 002d1084,func_80BD5B04,,,
 002d10bc,BgIkanaShutter_DoNothing,,,
 002d10c0,func_80A1EAE0,,,
+002d1148,EnTest3_Action_FollowSchedule,,,
 002d1418,EnTsn_Seahorse_RemoveFromFishbowl,,,
 002d1c14,EnCow_TalkEnd,,,
 002d1d6c,func_80B84F20,
@@ -1791,10 +1796,13 @@ vaddr,name,mangled,candidate,candidate_evidence
 004b00d8,MsgEvent_FocusToChild,,,
 004b0110,func_80937FB0,,,
 004b0128,Pictograph_IsOn,,,
+004b0af4,EnTest3_ProcessSchedule_StopDrawing,,,
+004b0afc,EnTest3_ProcessSchedule_ComputeWaypoint,,,
 004b0f28,func_800BE33C,,,
 004b118c,EnSyatekiDekunuts_SetupWaitForSignal,,,
 004b1248,EnSyatekiWf_SetupRun,,,
 004b1294,EnSyatekiWf_WaitToMove,,,
+004b1330,EnTest3_HandleTalk_Event,,,
 004b13b8,Flags_UnsetSwitch,,,
 004b13e8,Actor_OfferGetItem,,,
 004b1598,func_800B4AEC,,,
@@ -1875,6 +1883,8 @@ vaddr,name,mangled,candidate,candidate_evidence
 004d3274,func_809389BC,,,
 004d333c,func_80122F28,
 004d3390,SubS_ActorPathing_SetNextPoint,,,
+004d35bc,EnTest3_HandleSchedule_StopDrawing,,,
+004d35cc,EnTest3_HandleSchedule_MoveToWaypoint,,,
 004d41e0,func_80C11338,,,
 004d42d4,FUN_004d42d4,,Flags_UnsetTreasure,"byte match with this counterpart; ambiguous: 2 zeldaret functions and 1 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 004d617c,BgKeikokuSaku_Update,
@@ -1937,6 +1947,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 004e7d78,FUN_004e7d78,,MsgEvent_CheckDeku,"byte match with this counterpart; ambiguous: 4 zeldaret functions and 4 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 004e7da8,FUN_004e7da8,,MsgEvent_CheckZora,"byte match with this counterpart; ambiguous: 4 zeldaret functions and 4 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 004e7e50,MsgEvent_CheckBeforeTime,,,
+004e7f80,EnTest3_ProcessSchedule_FindMailCarrier,,,
 004e8194,Actor_IsFacingPlayer,,,
 004e81bc,FUN_004e81bc,,Actor_WorldPitchTowardPoint,"byte match with this counterpart; ambiguous: 30 zeldaret functions and 49 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 004e81c4,FUN_004e81c4,,Actor_WorldYawTowardPoint,"byte match with this counterpart; ambiguous: 30 zeldaret functions and 49 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
@@ -1985,6 +1996,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 004f7144,FUN_004f7144,
 004f8260,MsgEvent_CheckCallbackContinue,,,
 004f82a0,MsgEvent_CheckHasSong,,,
+004f82f0,EnTest3_HandleSchedule_TurnToMailCarrier,,,
 004f847c,EnTest3_HandleTalk_LookAtPeephole,,,
 004f8534,FUN_004f8534,,Actor_WorldDistXYZToPoint,"Math_Vec3f_DistXYZ on the actor's world.pos and the point (add r0, r0, #0x24; b Math_Vec3f_DistXYZ), as mm's; ambiguous: Actor_WorldDistXYZToActor has the same shape on another field"
 004f853c,Actor_SetSpeeds,,,
@@ -2002,6 +2014,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 004ff2ac,func_80BFFE48,,,
 004ff91c,EnKaizoku_SetupCircle,,,
 004ffaf4,MsgEvent_CheckCallbackMulti,,,
+004ffb68,EnTest3_HandleSchedule_CanTalk,,,
 005001f0,FUN_005001f0,,Flags_GetAllTreasure,"byte match with this counterpart; ambiguous: 1 zeldaret functions and 4 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 005001fc,FUN_005001fc,,Flags_SetAllTreasure,"byte match with this counterpart; ambiguous: 5 zeldaret functions and 3 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 00500208,Flags_SetClear,,,
@@ -2024,6 +2037,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0050345c,FUN_0050345c,,BgDblueElevator_GetWaterFlowFromCeiling,"byte match with this counterpart; ambiguous: 2 zeldaret functions and 1 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 00503720,func_80BFFF54,,,
 00503a00,MsgEvent_Autotalk,,,
+00503aac,EnTest3_ProcessSchedule_SakonHideout,,,
 00503ab4,FUN_00503ab4,,Flags_GetClearTemp,"byte match with this counterpart; ambiguous: 4 zeldaret functions and 3 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 00503ac8,func_800B8D50,,,
 00503b04,FUN_00503b04,,Actor_WorldDistXZToPoint,"byte match with this counterpart; ambiguous: 30 zeldaret functions and 49 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
@@ -2033,6 +2047,8 @@ vaddr,name,mangled,candidate,candidate_evidence
 0050683c,EnMaYto_BarnStartDialogue,,,
 00508328,func_005081C8,,,
 00508428,FUN_00508428,,,
+005084e4,EnTest3_ProcessSchedule_BellRung,,,
+00508544,EnTest3_SetupTalk_CutsceneCheck,,,
 005085d4,Player_IsFacingActor,,,
 00508644,func_80B8330C,,,
 005089d8,FUN_005089d8,,CollisionCheck_SetCylHitFX,"byte match with this counterpart; ambiguous: 3 zeldaret functions and 3 game functions share its code shape, and its only evidence was a call to CollisionCheck_HitEffects, named but not placed, so not itself a checked claim"
@@ -2042,23 +2058,29 @@ vaddr,name,mangled,candidate,candidate_evidence
 00509174,EffectSs_LerpInv,,,
 0050ae30,Animation_PlayOnce,,,
 0050af0c,BgCheck_EntityRaycastFloor6,,,
+0050b3f0,EnTest3_ProcessSchedule_CouplesMaskCs,,,
+0050b4e8,EnTest3_HandleSchedule_SakonHideout,,,
 0050b708,Flags_GetClear,,,
 0050c2f4,EffectSs_LerpU8,,,
 0050c348,EnHorse_SetFollowAnimation,,,
+0050d344,EnTest3_HandleSchedule_BellRung,,,
 0050d600,CollisionCheck_SetJntSphHitFX,,,
 0050e8a8,Animation_PlayLoop,,,
 0050f550,FUN_0050f550,,,
+0050f5a4,EnTest3_HandleSchedule_CouplesMaskCs,,,
 0050f680,func_80A1E394,,,
 0050f6b0,Actor_ActorAIsFacingAndNearActorB,,,
 005116b0,Actor_IsFacingAndNearPlayer,,,
 00511dec,func_80977F28,,,
 00512808,Math3D_PointRelativeToCubeFaces,,,
 00512ba4,FUN_00512ba4,,,
+00512bf8,EnTest3_ProcessSchedule_RunToTownCs,,,
 00512c1c,func_80A1E334,,,
 00512f9c,func_80B83518,,,
 00513ccc,Animation_MorphToPlayOnce,,,
 00513d28,FUN_00513d28,,,
 005143d4,Math3D_PointDistSqToLine2D,,,
+00514bec,EnTest3_HandleSchedule_RunToTownCs,,,
 00514cfc,Actor_WorldToActorCoords,,,
 00514e50,EnHorse_UpdateHbaAnim,,,
 005154b0,func_80B80358,,,

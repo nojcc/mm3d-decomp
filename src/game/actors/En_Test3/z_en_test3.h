@@ -15,7 +15,7 @@ typedef void (*EnTest3ActionFunc)(struct EnTest3*, PlayState*);
 
 typedef struct EnTest3SpeakData {
     /* 0x0 */ s8 msgAction;
-    /* 0x1 */ s8 unk_1;
+    /* 0x1 */ u8 argument; // used for various purposes, including a timer; 0 means no next message
     /* 0x2 */ u16 textId;
 } EnTest3SpeakData; // size = 0x4
 
@@ -30,7 +30,9 @@ typedef struct EnTest3 {
     /* 0x00000 */ Player player;
     /* 0x12060 */ char unk_12060[0xC58];
     /* 0x12CB8 */ EnTest3SpeakData* speakData;
-    /* 0x12CBC */ char unk_12CBC[0xC];
+    /* 0x12CBC */ char unk_12CBC[0x4];
+    /* 0x12CC0 */ s32 timeSpeed;
+    /* 0x12CC4 */ char unk_12CC4[0x4];
     /* 0x12CC8 */ s8 scheduleResult; // KAFEI_SCH_*
     /* 0x12CC9 */ char unk_12CC9[0x1];
     /* 0x12CCA */ s16 bellTimer;
@@ -38,9 +40,37 @@ typedef struct EnTest3 {
     /* 0x12CCD */ s8 csId; // mm's s16
     /* 0x12CCE */ char unk_12CCE[0x6];
     /* 0x12CD4 */ EnTest3ActionFunc mainActionFunc;
+    /* 0x12CD8 */ char unk_12CD8[0x21];
+    /* 0x12CF9 */ u8 unk_12CF9; // MM3D's: cleared whenever Kafei's schedule result changes
 } EnTest3;
 
+#define KAFEI_GET_PATH_INDEX(thisx) ((thisx)->params & 0x1F)
+
 #define KAFEI_SCH_NONE 0
+#define KAFEI_SCH_RUNNING_TO_TOWN 9
+#define KAFEI_SCH_HEARD_BELL_RING 10
+#define KAFEI_SCH_WALKING_TO_BRIDAL_DRESS 19
+#define KAFEI_SCH_ENTERING_SAKONS_HIDEOUT 20
+
+typedef enum KafeiScheduledActionIndex {
+    /* 0 */ KAFEI_SCH_ACTION_STOP_DRAWING,
+    /* 1 */ KAFEI_SCH_ACTION_COMPUTE_WAYPOINT,
+    /* 2 */ KAFEI_SCH_ACTION_CAN_TALK,
+    /* 3 */ KAFEI_SCH_ACTION_FIND_MAIL_CARRIER,
+    /* 4 */ KAFEI_SCH_ACTION_BELL_RUNG,
+    /* 5 */ KAFEI_SCH_ACTION_SAKON_HIDEOUT,
+    /* 6 */ KAFEI_SCH_ACTION_RUN_TO_TOWN_CS,
+    /* 7 */ KAFEI_SCH_ACTION_COUPLE_CS
+} KafeiScheduledActionIndex;
+
+typedef s32 (*EnTest3ProcessScheduleFunc)(struct EnTest3* self, PlayState* play,
+                                          EnTest3ScheduleResultData* schResultData, ScheduleOutput* scheduleOutput);
+typedef s32 (*EnTest3HandleScheduleFunc)(struct EnTest3* self, PlayState* play);
+
+typedef struct EnTest3ScheduledAction {
+    /* 0x0 */ EnTest3ProcessScheduleFunc processSchFunc;
+    /* 0x4 */ EnTest3HandleScheduleFunc handleSchFunc;
+} EnTest3ScheduledAction; // size = 0x8
 
 // mm's talk action index for the end of a conversation (EnTest3SpeakData.msgAction).
 #define ENTEST3_TALK_END 4
@@ -55,14 +85,40 @@ typedef struct EnTest3 {
 #define BOMBERS_NOTEBOOK_EVENT_MET_KAFEI 2
 #define BOMBERS_NOTEBOOK_EVENT_RECEIVED_PENDANT_OF_MEMORIES 35
 
-extern EnTest3SpeakData sEnTest3SpeakData[]; // 0x006855CC, mm's sSpeakData
-extern EnTest3SpeakData* sNpcSpeakData[];    // 0x00685830, EnTest3_ProcessSchedule_CanTalk's
+extern EnTest3SpeakData sEnTest3SpeakData[];    // 0x006855CC, mm's sSpeakData
+extern EnTest3SpeakData* sNpcSpeakData[];       // 0x00685830, EnTest3_ProcessSchedule_CanTalk's
+extern ScheduleScript sEnTest3ScheduleScript[]; // 0x0068560C, mm's sScheduleScript
 
 void EnTest3_Action_HandleTalk(EnTest3* self, PlayState* play);  // 0x586228
 void EnTest3_Action_GivePendant(EnTest3* self, PlayState* play); // 0x46E854
-// MM3D's takes a fourth argument.
+// MM3D's takes the schedule's output, or NULL.
 s32 EnTest3_MoveTowardNextPoint(EnTest3* self, PlayState* play, EnTest3ScheduleResultData* schResultData,
-                                s32 arg3); // 0x3B9094
+                                ScheduleOutput* scheduleOutput); // 0x3B9094
+// sScheduledActions' functions.
+s32 EnTest3_ProcessSchedule_StopDrawing(EnTest3* self, PlayState* play, EnTest3ScheduleResultData* schResultData,
+                                        ScheduleOutput* scheduleOutput); // 0x4B0AF4
+s32 EnTest3_HandleSchedule_StopDrawing(EnTest3* self, PlayState* play);  // 0x4D35BC
+s32 EnTest3_ProcessSchedule_ComputeWaypoint(EnTest3* self, PlayState* play, EnTest3ScheduleResultData* schResultData,
+                                            ScheduleOutput* scheduleOutput); // 0x4B0AFC
+s32 EnTest3_HandleSchedule_MoveToWaypoint(EnTest3* self, PlayState* play);   // 0x4D35CC
+s32 EnTest3_ProcessSchedule_CanTalk(EnTest3* self, PlayState* play, EnTest3ScheduleResultData* schResultData,
+                                    ScheduleOutput* scheduleOutput); // 0x4EF134
+s32 EnTest3_HandleSchedule_CanTalk(EnTest3* self, PlayState* play);  // 0x4FFB68
+s32 EnTest3_ProcessSchedule_FindMailCarrier(EnTest3* self, PlayState* play, EnTest3ScheduleResultData* schResultData,
+                                            ScheduleOutput* scheduleOutput);  // 0x4E7F80
+s32 EnTest3_HandleSchedule_TurnToMailCarrier(EnTest3* self, PlayState* play); // 0x4F82F0
+s32 EnTest3_ProcessSchedule_BellRung(EnTest3* self, PlayState* play, EnTest3ScheduleResultData* schResultData,
+                                     ScheduleOutput* scheduleOutput); // 0x5084E4
+s32 EnTest3_HandleSchedule_BellRung(EnTest3* self, PlayState* play);  // 0x50D344
+s32 EnTest3_ProcessSchedule_SakonHideout(EnTest3* self, PlayState* play, EnTest3ScheduleResultData* schResultData,
+                                         ScheduleOutput* scheduleOutput); // 0x503AAC
+s32 EnTest3_HandleSchedule_SakonHideout(EnTest3* self, PlayState* play);  // 0x50B4E8
+s32 EnTest3_ProcessSchedule_RunToTownCs(EnTest3* self, PlayState* play, EnTest3ScheduleResultData* schResultData,
+                                        ScheduleOutput* scheduleOutput); // 0x512BF8
+s32 EnTest3_HandleSchedule_RunToTownCs(EnTest3* self, PlayState* play);  // 0x514BEC
+s32 EnTest3_ProcessSchedule_CouplesMaskCs(EnTest3* self, PlayState* play, EnTest3ScheduleResultData* schResultData,
+                                          ScheduleOutput* scheduleOutput); // 0x50B3F0
+s32 EnTest3_HandleSchedule_CouplesMaskCs(EnTest3* self, PlayState* play);  // 0x50F5A4
 
 #ifdef __cplusplus
 }
