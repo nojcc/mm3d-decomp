@@ -15,10 +15,13 @@ typedef void (*EnBomjimaActionFunc)(struct EnBomjima*, PlayState*);
 
 typedef enum EnBomjimaAnimation {
     /* -1 */ ENBOMJIMA_ANIM_NONE = -1,
+    /*  0 */ ENBOMJIMA_ANIM_IDLE = 0,
     /*  5 */ ENBOMJIMA_ANIM_WALK = 5,
     /*  6 */ ENBOMJIMA_ANIM_SURPRISE = 6,
+    /*  8 */ ENBOMJIMA_ANIM_DAZED = 8,
     /* 15 */ ENBOMJIMA_ANIM_JUMP = 15,
-    /* 18 */ ENBOMJIMA_ANIM_RUN = 18
+    /* 18 */ ENBOMJIMA_ANIM_RUN = 18,
+    /* 20 */ ENBOMJIMA_ANIM_20 = 20 // MM3D's, past mm's list
 } EnBomjimaAnimation;
 
 typedef struct EnBomjima {
@@ -36,16 +39,27 @@ typedef struct EnBomjima {
     /* 0xB70 */ s16 unk_294;
     /* 0xB72 */ char unk_B72[0x4];
     /* 0xB76 */ s16 unk_29A;
-    /* 0xB78 */ char unk_B78[0x22];
+    /* 0xB78 */ char unk_B78[0x4];
+    /* 0xB7C */ s16 action; // EN_BOMJIMA_ACTION_*
+    /* 0xB7E */ s16 unk_2A2;
+    /* 0xB80 */ Vec3f unk_2A4;
+    /* 0xB8C */ char unk_B8C[0xC];
+    /* 0xB98 */ s16 unk_2BC;
     /* 0xB9A */ s16 unk_2BE;
     /* 0xB9C */ s16 unk_2C0;
     /* 0xB9E */ s16 unk_2C2;
     /* 0xBA0 */ s16 cutsceneTimer;
     /* 0xBA2 */ s16 unk_2C6;
-    /* 0xBA4 */ char unk_BA4[0x18];
+    /* 0xBA4 */ char unk_BA4[0x4];
+    /* 0xBA8 */ f32 animEndFrame;
+    /* 0xBAC */ char unk_BAC[0x4];
+    /* 0xBB0 */ s16 csIdList[4];
+    /* 0xBB8 */ s16 unk_2DC;
+    /* 0xBBA */ s16 cutsceneEnded;
     /* 0xBBC */ s16 unk_2E0; // the blink's frame
     /* 0xBBE */ s16 unk_2E2; // frames to the next blink
-    /* 0xBC0 */ char unk_BC0[0x8];
+    /* 0xBC0 */ s16 unk_2E4;
+    /* 0xBC2 */ char unk_BC2[0x6];
     /* 0xBC8 */ s32 animIndex; // ENBOMJIMA_ANIM_*
     /* 0xBCC */ char unk_BCC[0x6];
     /* 0xBD2 */ u8 unk_BD2; // MM3D's: set, the update gives the actor a gravity of -3 when off the ground
@@ -53,7 +67,15 @@ typedef struct EnBomjima {
     /* 0xBD4 */ ColliderCylinder collider;
 } EnBomjima;
 
-void EnBomjima_Update(Actor* thisx, PlayState* play); // 0x453844
+void EnBomjima_ChangeAnim(EnBomjima* self, s32 animIndex, f32 playSpeed); // 0x2F6FD8
+void func_80BFF03C(EnBomjima* self, PlayState* play);                     // 0x3E5590
+void func_80BFF174(EnBomjima* self, PlayState* play);                     // 0x4D1D6C
+void func_80BFF9B0(EnBomjima* self, PlayState* play);                     // 0x4D2340
+void func_80BFFB40(EnBomjima* self, PlayState* play);                     // 0x4FF230
+void func_80BFFBC4(EnBomjima* self, PlayState* play);                     // 0x4DFE98
+void func_80BFFE48(EnBomjima* self, PlayState* play);                     // 0x4FF2AC
+void func_80BFFF54(EnBomjima* self, PlayState* play);                     // 0x503720
+void EnBomjima_Update(Actor* thisx, PlayState* play);                     // 0x453844
 
 #ifdef __cplusplus
 }

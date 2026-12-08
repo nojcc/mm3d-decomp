@@ -17,6 +17,7 @@ typedef void (*EnMinislimeActionFunc)(struct EnMinislime*, PlayState*);
 // From zeldaret/mm's z_en_bigslime.h: the Gekko room's top.
 #define GBT_ROOM_5_CENTER_Y -390.0f
 #define GBT_ROOM_5_MAX_Y (GBT_ROOM_5_CENTER_Y + 300.0f)
+#define GBT_ROOM_5_MIN_Y (GBT_ROOM_5_CENTER_Y - 300.0f)
 
 typedef enum {
     /* 0x0 */ MINISLIME_DISAPPEAR, // Either Bigslime is active or Gekko is defeated
@@ -42,9 +43,12 @@ typedef struct EnMinislime {
         s16 bounceTimer;
         s16 growShrinkTimer;
         s16 idleTimer;
+        s16 meltTimer;
         s16 throwTimer;
     };
-    /* 0x200 */ char unk_200[0x14];
+    /* 0x200 */ char unk_200[0x4];
+    /* 0x204 */ f32 frozenScale;
+    /* 0x208 */ char unk_208[0xC];
     /* 0x214 */ ColliderCylinder collider;
 } EnMinislime;
 

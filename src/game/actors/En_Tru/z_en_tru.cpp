@@ -5,7 +5,10 @@
  * (static: MM3D inlines it) faces Link within 0x1700 (mm's 0x1600), and while Koume tries to get up she raises
  * her dust (func_80A86460) at frame 22 of that animation and lies back down at its end (mm raises the dust after
  * the change at its end). Animation_OnFrame is FUN_0022dc60 (MM3D's third argument, 2/3) and Rand_S16Offset is
- * FUN_001f7488. */
+ * FUN_001f7488.
+ * func_80A881E0 raises Koume's dust (func_80A86460) only when EnTru_ChangeAnim changes the animation (mm raises it
+ * unconditionally after the change).
+ */
 #include "game/actors/En_Tru/z_en_tru.h"
 
 extern "C" {
@@ -57,6 +60,38 @@ void func_80A87FD0(EnTru* self, PlayState* play) {
         } else {
             SubS_SetOfferMode(&self->unk_34E, SUBS_OFFER_MODE_NONE, SUBS_OFFER_MODE_MASK);
         }
+    }
+}
+
+void func_80A881E0(EnTru* self, PlayState* play) {
+    Player* player = GET_PLAYER(play);
+
+    if (MsgEvent_RunScript(&self->actor, play, self->msgScript, self->msgScriptCallback, &self->msgScriptPos)) {
+        if (player->transformation != PLAYER_FORM_HUMAN) {
+            self->unk_34E |= 0x80;
+        }
+
+        if (CutsceneManager_GetCurrentCsId() != CS_ID_NONE) {
+            CutsceneManager_Stop(CutsceneManager_GetCurrentCsId());
+        }
+
+        if (!(self->unk_34E & 0x40) && !CHECK_WEEKEVENTREG(WEEKEVENTREG_TALKED_KOUME_INJURED)) {
+            EnTru_ChangeAnim(self, KOUME_ANIM_INJURED_LYING_DOWN);
+        } else if (self->unk_34E & 0x80) {
+            if (EnTru_ChangeAnim(self, KOUME_ANIM_INJURED_LYING_DOWN)) {
+                func_80A86460(self);
+            }
+        } else if (CHECK_WEEKEVENTREG(WEEKEVENTREG_TALKED_KOUME_INJURED)) {
+            EnTru_ChangeAnim(self, KOUME_ANIM_INJURED_HEAD_UP_MORPH);
+        }
+
+        SubS_SetOfferMode(&self->unk_34E, SUBS_OFFER_MODE_NONE, SUBS_OFFER_MODE_MASK);
+        self->unk_34E &= ~(0x1000 | 0x8);
+        self->unk_34E |= 0x10;
+        self->actor.shape.rot.y = self->actor.world.rot.y;
+        self->actor.flags &= ~ACTOR_FLAG_TALK;
+        self->msgScriptPos = 0;
+        self->actionFunc = func_80A87FD0;
     }
 }
 }

@@ -35,7 +35,13 @@ typedef struct EnKnight {
     /* 0x244 */ SkelAnime skelAnime;
     /* 0x2CC */ char unk_2CC[0x4];
     /* 0x2D0 */ f32 animEndFrame;
-    /* 0x2D4 */ char unk_2D4[0xDE8];
+    /* 0x2D4 */ char unk_2D4[0xB4];
+    /* 0x388 */ u8 isHeadless;
+    /* 0x389 */ char unk_389[0x13];
+    /* 0x39C */ f32 animMovementX;
+    /* 0x3A0 */ f32 animMovementZ;
+    /* 0x3A4 */ Vec3f feetPositions[2];
+    /* 0x3BC */ char unk_3BC[0xD00];
     /* 0x10BC */ EnKnightActionFunc actionFunc;
     /* 0x10C0 */ char unk_10C0[0x4];
     /* 0x10C4 */ u8 unk_10C4; // MM3D's: chooses between two sets of animations
@@ -62,6 +68,7 @@ void EnKnight_SpawnBreathEffects(EnKnight* self, PlayState* play, s16 pitchOffse
 void EnKnight_SetupWait(EnKnight* self, PlayState* play);                           // 0x30ADE0
 void EnKnight_TurnToPlayer(EnKnight* self, PlayState* play);                        // 0x33B4D4
 void EnKnight_ApproachPlayer(EnKnight* self, PlayState* play);                      // 0x53F638
+void EnKnight_SpawnDustAtFeet(EnKnight* self, PlayState* play, u8 timerMask);       // 0x537EE8
 
 #ifdef __cplusplus
 }

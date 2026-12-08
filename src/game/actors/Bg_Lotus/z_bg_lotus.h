@@ -26,6 +26,10 @@ typedef struct BgLotus {
 extern InitChainEntry sBgLotusInitChain[]; // 0x0065E020, mm's sInitChain
 
 void func_80AD68DC(BgLotus* self, PlayState* play); // 0x56C5A0
+void func_80AD6A88(BgLotus* self, PlayState* play); // 0x556374
+void func_80AD6B68(BgLotus* self, PlayState* play); // 0x379820
+void BgLotus_Update(Actor* thisx, PlayState* play); // 0x3F1024
+void BgLotus_Draw(Actor* thisx, PlayState* play);   // 0x3F0FE4
 
 #ifdef __cplusplus
 }

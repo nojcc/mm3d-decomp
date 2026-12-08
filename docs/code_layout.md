@@ -9,7 +9,7 @@
 | | |
 |---|---|
 | `.text` | `0x00100000`-`0x0061d000` (5361664 bytes) |
-| Functions | 17514 (17264 ARM, 250 Thumb), 5361528 bytes |
+| Functions | 17517 (17266 ARM, 251 Thumb), 5361528 bytes |
 | Source files named by location strings | 106 |
 | Files with an anchored function | 106 |
 
@@ -28,9 +28,9 @@ end buckets addresses only to help plan where to look.
 
 | Tier | Rule | Functions | Share | Bytes |
 |---|---|---|---|---|
-| anchored | loads a location string naming the file | 155 | 0.89% | 108636 |
-| helper | called by anchored functions of exactly one file (ARM calls only) | 437 | 2.50% | 87156 |
-| unknown | no evidence | 16922 | 96.62% | 5165736 |
+| anchored | loads a location string naming the file | 155 | 0.88% | 108636 |
+| helper | called by anchored functions of exactly one file (ARM calls only) | 437 | 2.49% | 87156 |
+| unknown | no evidence | 16925 | 96.62% | 5165736 |
 
 Callers of anchored functions are not counted: shared code such as the archive reader is
 called from everywhere, and would be credited to whichever file happened to call it.
@@ -89,14 +89,14 @@ called from everywhere, and would be credited to whichever file happened to call
 | `0x00240000`-`0x002d0000` | 1361 | 0 | none |
 | `0x002d0000`-`0x002e0000` | 187 | 2 | `z_en_am.cpp` (1), `z_en_bb.cpp` (1) |
 | `0x002e0000`-`0x002f0000` | 147 | 1 | `z_fireobj.cpp` (1) |
-| `0x002f0000`-`0x00320000` | 610 | 0 | none |
+| `0x002f0000`-`0x00320000` | 612 | 0 | none |
 | `0x00320000`-`0x00330000` | 188 | 2 | `z_en_jso.cpp` (1), `z_en_wiz.cpp` (1) |
 | `0x00330000`-`0x00340000` | 172 | 0 | none |
 | `0x00340000`-`0x00350000` | 159 | 2 | `z_boss_01.cpp` (1), `z_boss_06.cpp` (1) |
 | `0x00350000`-`0x00360000` | 94 | 0 | none |
 | `0x00360000`-`0x00370000` | 126 | 2 | `z_en_jso2.cpp` (1), `z_en_part.cpp` (1) |
 | `0x00370000`-`0x00380000` | 172 | 0 | none |
-| `0x00380000`-`0x00390000` | 223 | 1 | `z_eff_tire_mark.cpp` (1) |
+| `0x00380000`-`0x00390000` | 224 | 1 | `z_eff_tire_mark.cpp` (1) |
 | `0x00390000`-`0x003a0000` | 122 | 3 | `z_en_bigpo.cpp` (1), `z_en_light.cpp` (1), `z_en_mag.cpp` (1) |
 | `0x003a0000`-`0x003b0000` | 109 | 1 | `z_en_test3.cpp` (1) |
 | `0x003b0000`-`0x003c0000` | 244 | 1 | `z_obj_chan.cpp` (1) |

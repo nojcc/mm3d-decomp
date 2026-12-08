@@ -18,12 +18,17 @@ typedef struct EnFirefly {
     /* 0x1F8 */ SkelAnime skelAnime;
     /* 0x280 */ char unk_280[0x4E4];
     /* 0x764 */ EnFireflyActionFunc actionFunc;
-    /* 0x768 */ char unk_768[0x4];
+    /* 0x768 */ u8 auraType;    // KeeseAuraType
+    /* 0x769 */ u8 currentType; // KeeseCurrentType
+    /* 0x76A */ char unk_76A[0x2];
     /* 0x76C */ s16 timer;
     /* 0x76E */ s16 pitchTarget;
+    /* 0x770 */ f32 maxAltitude;
+    /* 0x774 */ f32 drawDmgEffAlpha;
 } EnFirefly;
 
 void EnFirefly_FlyAway(EnFirefly* self, PlayState* play); // 0x27B500
+void EnFirefly_FlyIdle(EnFirefly* self, PlayState* play); // 0x53C030
 
 #ifdef __cplusplus
 }

@@ -166,7 +166,8 @@ typedef struct PlayState {
     /* 0xC266 */ char unk_C266[0x1D6];
     /* 0xC43C */ s32 (*grabPlayer)(struct PlayState* play, struct Player* player, s32 arg2); // MM3D's third argument
     /* 0xC440 */ s32 (*tryPlayerCsAction)(struct PlayState* play, struct Player* player, s32 csAction); // Player's
-    /* 0xC444 */ char unk_C444[0x1C];
+    /* 0xC444 */ char unk_C444[0x18];
+    /* 0xC45C */ void (*setPlayerTalkAnim)(struct PlayState* play, s32 anim, s32 mode); // anim: an index
     /* 0xC460 */ int16_t playerCsIds[PLAYER_CS_ID_MAX]; // CutsceneEntry indices, by PlayerCsId
     /* 0xC474 */ f32 viewProjectionMtxF[4][4]; // mm's viewProjectionMtxF, 4x4 here (FUN_0019048c reads all of it)
     /* 0xC4B4 */ char unk_C4B4[0x8];
@@ -211,7 +212,9 @@ typedef struct PlayState {
     /* 0xCD92 */ s16 rotSpeedY;       // where MM3D keeps EnKusa's file-level rotSpeedY
     /* 0xCD94 */ s16 D_809366B0;      // where MM3D keeps EnKusa's file-level D_809366B0, the bushes' count
     /* 0xCD96 */ u8 D_809366B4;       // where MM3D keeps EnKusa's file-level D_809366B4, sway not yet set
-    /* 0xCD97 */ char unk_CD97[0x35];
+    /* 0xCD97 */ char unk_CD97[0x29];
+    /* 0xCDC0 */ s32 unk_CDC0; // where MM3D keeps EnLookNuts's file-level D_80A6862C, a guard has caught the player
+    /* 0xCDC4 */ char unk_CDC4[0x8];
     /* 0xCDCC */ s32 unk_CDCC; // where MM3D keeps EnGuardNuts's file-level D_80ABBE20, the guards' shared state
     /* 0xCDD0 */ char unk_CDD0[0xE];
     /* 0xCDDE */ s16 unk_CDDE; // where MM3D keeps EffKamejimaWave's file-level sVtxAlpha, the wave's alpha
@@ -234,7 +237,10 @@ typedef struct PlayState {
     /* 0xCE58 */ struct Actor* unk_CE58; // where MM3D keeps EnFish2's file-level D_80B2B2F4
     /* 0xCE5C */ char unk_CE5C[0x64];
     /* 0xCEC0 */ s32 unk_CEC0; // where MM3D keeps EnBat's file-level sNumberAttacking, the bats diving at the player
-    /* 0xCEC4 */ char unk_CEC4[0x2194];
+    /* 0xCEC4 */ char unk_CEC4[0x2160];
+    /* 0xF024 */ s32 D_80C009F0; // where MM3D keeps EnBomjima's file-level D_80C009F0, the Bombers who have lined up
+    /* 0xF028 */ s32 D_80C009F4; // where MM3D keeps EnBomjima's file-level D_80C009F4, the dazed Bomber's stage
+    /* 0xF02C */ char unk_F02C[0x2C];
     /* 0xF058 */ s32 unk_F058; // where MM3D keeps ObjSkateblock's file-level D_80A22A10, the blocks the player is on
     /* 0xF05C */ char unk_F05C[0x8];
     /* 0xF064 */ s32 unk_F064; // where MM3D keeps EnBal's file-level sGetItemPending, a map is being given

@@ -121,6 +121,9 @@
 #define NA_SE_EV_SLIDE_DOOR_OPEN 0x100026A
 #define NA_SE_EV_SLIDE_DOOR_CLOSE 0x1000272
 #define NA_SE_SY_SECOM_WARNING 0x10007CB
+#define NA_SE_EV_HUMAN_BOUND 0x10002EC
+#define NA_SE_EN_HIPLOOP_DEAD 0x10005E6
+#define NA_SE_EN_HIPLOOP_MASC_OFF 0x10005E3
 
 // The sequence an object's sound plays in (Audio_PlayObjSoundBgm); from zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
 // include/tables/sequence_table.h.

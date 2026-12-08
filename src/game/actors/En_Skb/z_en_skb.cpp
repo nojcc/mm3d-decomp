@@ -3,7 +3,9 @@
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Skb/z_en_skb.c.
  * Function bodies unchanged but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's edits: the
  * end-of-animation check is FUN_004cfac0(skel, endFrame, 2/3) where mm's is Animation_OnFrame(skel, endFrame),
- * and gravity is set before shape.rot.x (mm's sets shape.rot.x first). */
+ * and gravity is set before shape.rot.x (mm's sets shape.rot.x first).
+ * FUN_002b72f4 and FUN_003d52b4 are two byte-identical copies of mm's func_80995DC4: 0x2B6FF8 sets the first as
+ * the action, MM3D's func_80994DA8 (0x2EEDC0) the second. */
 #include "game/actors/En_Skb/z_en_skb.h"
 
 extern "C" {
@@ -38,6 +40,18 @@ void func_8099599C(EnSkb* self, PlayState* play) {
 
     if (FUN_004cfac0(&self->skelAnime, self->skelAnime.endFrame, 2.0f / 3)) {
         Actor_Kill(&self->actor);
+    }
+}
+
+void FUN_002b72f4(EnSkb* self, PlayState* play) {
+    if (FUN_004cfac0(&self->skelAnime, self->skelAnime.endFrame, 2.0f / 3)) {
+        func_80994DA8(self, play);
+    }
+}
+
+void FUN_003d52b4(EnSkb* self, PlayState* play) {
+    if (FUN_004cfac0(&self->skelAnime, self->skelAnime.endFrame, 2.0f / 3)) {
+        func_80994DA8(self, play);
     }
 }
 }

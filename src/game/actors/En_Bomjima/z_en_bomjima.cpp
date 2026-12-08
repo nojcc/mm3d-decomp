@@ -1,6 +1,17 @@
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Bomjima/z_en_bomjima.c.
- * `this` is `self` in C++ as in zeldaret/oot3d; func_80BFE524 is static here because MM3D inlines it. */
+ * `this` is `self` in C++ as in zeldaret/oot3d; func_80BFE524, func_80BFE65C and func_80BFF120 are static here
+ * because MM3D inlines them. mm's file-level D_80C009F0 and D_80C009F4 are play->D_80C009F0 and play->D_80C009F4
+ * (MM3D keeps them in PlayState). CutsceneManager_Queue and CutsceneManager_IsNext take MM3D's second argument.
+ * MM3D's differences:
+ * - func_80BFF120: cutsceneTimer 45 (mm's 30, scaled by 3 / 2).
+ * - func_80BFFE48: the second jump (unk_2E4 4) uses MM3D's animation 20 (mm's ENBOMJIMA_ANIM_JUMP), and the
+ *   function sets unk_BD2 at its end.
+ * - func_80BFFF54: unk_290 turns toward unk_2DC only when unk_2E4 is not 4; unk_2C2 is set to 8 (mm's
+ *   Rand_S16Offset(5, 5)); the animation-end tests are FUN_0022dc60 at animEndFrame (mm's curFrame >= animEndFrame);
+ *   animation 20 plays NA_SE_EV_BOMBERS_LAND at frame 16, or NA_SE_EV_HUMAN_BOUND at frame 23 and sets
+ *   D_80C009F4 to 2 (mm's: NA_SE_EV_HUMAN_BOUND at frame 7 of ENBOMJIMA_ANIM_DAZED while D_80C009F4 is 1);
+ *   unk_2C0 is set to 15 (mm's 10). */
 #include "game/actors/En_Bomjima/z_en_bomjima.h"
 
 extern "C" {
@@ -96,4 +107,124 @@ void EnBomjima_Update(Actor* thisx, PlayState* play) {
     FUN_002130a4(play, &play->colChkCtx, &self->collider.base);
 }
 #endif
+
+typedef enum EnBomjimaAction {
+    /* 0 */ EN_BOMJIMA_ACTION_0,
+    /* 1 */ EN_BOMJIMA_ACTION_1,
+    /* 2 */ EN_BOMJIMA_ACTION_2
+} EnBomjimaAction;
+
+static void func_80BFE65C(EnBomjima* self) {
+    self->unk_2BC = 0;
+    self->unk_2C0 = 0;
+    self->unk_2BE = 0;
+    self->unk_2A2 = 0;
+    self->unk_290 = 0;
+    self->unk_29A = 0;
+}
+
+static void func_80BFF120(EnBomjima* self) {
+    func_80BFE65C(self);
+    self->cutsceneTimer = 45;
+    EnBomjima_ChangeAnim(self, ENBOMJIMA_ANIM_SURPRISE, 1.0f);
+    self->cutsceneEnded = false;
+    self->action = EN_BOMJIMA_ACTION_2;
+    self->actionFunc = func_80BFF174;
+}
+
+void func_80BFF03C(EnBomjima* self, PlayState* play) {
+    Player* player = GET_PLAYER(play);
+
+    if (CutsceneManager_GetCurrentCsId() == CS_ID_GLOBAL_TALK) {
+        CutsceneManager_Stop(CS_ID_GLOBAL_TALK);
+        CutsceneManager_Queue(self->csIdList[0], 1);
+    } else if (!CutsceneManager_IsNext(self->csIdList[0], 0)) {
+        CutsceneManager_Queue(self->csIdList[0], 1);
+    } else {
+        player->stateFlags1 &= ~PLAYER_STATE1_20;
+        CLEAR_WEEKEVENTREG(WEEKEVENTREG_83_04);
+        self->actor.world.rot.y = Camera_GetCamDirYaw(GET_ACTIVE_CAM(play));
+        self->unk_2DC = Camera_GetCamDirYaw(GET_ACTIVE_CAM(play));
+        CutsceneManager_StartWithPlayerCs(self->csIdList[0], &self->actor);
+        func_80BFF120(self);
+    }
+}
+
+void func_80BFFB40(EnBomjima* self, PlayState* play) {
+    if ((Message_GetState(&play->msgCtx) == TEXT_STATE_EVENT) && Message_ShouldAdvance(play)) {
+        Message_CloseTextbox(play);
+        EnBomjima_ChangeAnim(self, ENBOMJIMA_ANIM_JUMP, 1.0f);
+        play->D_80C009F0 = 100;
+        self->unk_2DC = 0;
+        self->actionFunc = func_80BFFBC4;
+    }
+}
+
+void func_80BFFE48(EnBomjima* self, PlayState* play) {
+    Math_SmoothStepToS(&self->actor.world.rot.y, self->unk_2DC, 1, 0x1388, 0);
+    Math_ApproachF(&self->actor.world.pos.x, self->unk_2A4.x, 0.3f, 4.0f);
+    Math_ApproachF(&self->actor.world.pos.z, self->unk_2A4.z, 0.3f, 4.0f);
+
+    if (play->D_80C009F0 >= 100) {
+        if (self->unk_2E4 != 4) {
+            EnBomjima_ChangeAnim(self, ENBOMJIMA_ANIM_JUMP, 1.0f);
+            self->unk_2DC = 0;
+            func_80BFE65C(self);
+            self->actionFunc = func_80BFFF54;
+        } else {
+            Math_SmoothStepToS(&self->unk_290, 10000, 1, 0x1388, 0);
+            if (play->D_80C009F0 >= 103) {
+                self->unk_2DC = 0;
+                EnBomjima_ChangeAnim(self, ENBOMJIMA_ANIM_20, 1.0f);
+                func_80BFE65C(self);
+                self->actionFunc = func_80BFFF54;
+            }
+        }
+    }
+    self->unk_BD2 = true;
+}
+
+void func_80BFFF54(EnBomjima* self, PlayState* play) {
+    if (self->unk_2E4 != 4) {
+        Math_SmoothStepToS(&self->unk_290, self->unk_2DC, 1, 0x1388, 0);
+    }
+
+    if ((play->D_80C009F4 != 0) && (self->unk_2C2 == 0)) {
+        self->unk_2C2 = 8;
+    }
+
+    if (self->unk_2C2 == 1) {
+        self->unk_2DC = -10000;
+    }
+
+    if (self->unk_2E4 != 4) {
+        if ((self->animIndex != ENBOMJIMA_ANIM_IDLE) && FUN_0022dc60(&self->skelAnime, self->animEndFrame, 2.0f / 3)) {
+            play->D_80C009F0++;
+            EnBomjima_ChangeAnim(self, ENBOMJIMA_ANIM_IDLE, 1.0f);
+        }
+    } else if ((self->animIndex != ENBOMJIMA_ANIM_DAZED) &&
+               FUN_0022dc60(&self->skelAnime, self->animEndFrame, 2.0f / 3)) {
+        EnBomjima_ChangeAnim(self, ENBOMJIMA_ANIM_DAZED, 1.0f);
+        play->D_80C009F4 = 1;
+    }
+
+    if (self->animIndex == ENBOMJIMA_ANIM_20) {
+        if (FUN_004cfac0(&self->skelAnime, 16.0f, 2.0f / 3)) {
+            Actor_PlaySfx(&self->actor, NA_SE_EV_BOMBERS_LAND);
+        } else if (FUN_004cfac0(&self->skelAnime, 23.0f, 2.0f / 3)) {
+            Actor_PlaySfx(&self->actor, NA_SE_EV_HUMAN_BOUND);
+            play->D_80C009F4 = 2;
+        }
+    }
+
+    if (self->animIndex == ENBOMJIMA_ANIM_DAZED) {
+        if (FUN_0022dc60(&self->skelAnime, self->animEndFrame, 2.0f / 3) && (self->unk_2C0 == 0)) {
+            self->unk_2C0 = 15;
+        }
+
+        if (self->unk_2C0 == 1) {
+            play->D_80C009F0++;
+        }
+    }
+}
 }

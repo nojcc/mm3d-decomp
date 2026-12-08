@@ -10,6 +10,7 @@
  * actionFunc, where mm stores actionFunc first.
  * EnKnight_Strafe turns while timers[0] < 23 (mm's 15, times 1.5), and EnKnight_SetupTurnToPlayer, static because
  * MM3D inlines it there, sets timers[0] to 15 (mm's 10, times 1.5).
+ * EnKnight_SpawnDustAtFeet is mm's.
  */
 #include "game/actors/En_Knight/z_en_knight.h"
 
@@ -141,5 +142,32 @@ void EnKnight_Strafe(EnKnight* self, PlayState* play) {
 
     self->neckRotationMaxStep = 0x3000;
     self->neckRotationStepScale = 2;
+}
+
+static Color_RGBA8 sDustPrimColor = { 60, 50, 20, 255 };
+static Color_RGBA8 sDustEnvColor = { 40, 30, 30, 255 };
+
+void EnKnight_SpawnDustAtFeet(EnKnight* self, PlayState* play, u8 timerMask) {
+    u8 i;
+    Vec3f pos;
+    Vec3f velocity;
+    Vec3f accel;
+
+    if (!(self->randTimer & timerMask) && !self->isHeadless &&
+        ((self->animMovementX > 1.0f) || (self->animMovementZ > 1.0f) || (timerMask == 0) ||
+         (self->actor.speed > 1.0f))) {
+        for (i = 0; i < ARRAY_COUNT(self->feetPositions); i++) {
+            velocity.x = Rand_CenteredFloat(3.0f);
+            velocity.y = Rand_ZeroFloat(1.0f);
+            velocity.z = Rand_CenteredFloat(3.0f);
+            accel.y = -0.1f;
+            accel.x = accel.z = 0.0f;
+            pos.x = self->feetPositions[i].x + Rand_CenteredFloat(10.0f);
+            pos.y = (Rand_ZeroFloat(5.0f) + self->actor.floorHeight) - 5.0f;
+            pos.z = self->feetPositions[i].z + Rand_CenteredFloat(10.0f);
+            func_800B0EB0(play, &pos, &velocity, &accel, &sDustPrimColor, &sDustEnvColor,
+                          Rand_ZeroFloat(80.0f) + 150.0f, 10, Rand_ZeroFloat(5.0f) + 14.0f);
+        }
+    }
 }
 }
