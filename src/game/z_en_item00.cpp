@@ -1,7 +1,10 @@
 /* armcc 5.04 b82 matched TU. */
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0), commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69,
- * src/code/z_en_item00.c. Function bodies unchanged but for `this`, which is `self` in C++. D_801AE194 is this file's
- * data, placed at its address (symbols/data.csv); MM3D's table holds mm's values. */
+ * src/code/z_en_item00.c. Function bodies as mm's but for `this`, which is `self` in C++, and what is noted below.
+ * D_801AE194 is this file's data, placed at its address (symbols/data.csv); MM3D's table holds mm's values.
+ * func_800A640C tests actor.params < ITEM00_RECOVERY_HEART where mm tests <= ITEM00_RUPEE_RED (the same values), and
+ * turns shape.rot.y by 0x280 a frame, mm's 0x3C0 scaled for 30 frames a second.
+ */
 #include "global.h"
 
 extern "C" {
@@ -29,6 +32,7 @@ bool Item_CanDropBigFairy(PlayState* play, s32 index, s32 collectibleFlag) {
 }
 
 void func_800A640C(EnItem00* self, PlayState* play);
+void func_800A6650(EnItem00* self, PlayState* play);
 
 #ifdef NON_MATCHING
 // func_800A6650: 9 words off, 2 instructions long. MM3D defines the effect colors and vectors in this file and loads
@@ -179,4 +183,50 @@ Actor* Item_DropCollectible(PlayState* play, Vec3f* spawnPos, u32 params) {
     return spawnedActor;
 }
 #endif
+
+void func_800A640C(EnItem00* self, PlayState* play) {
+    if ((self->actor.params < ITEM00_RECOVERY_HEART) ||
+        ((self->actor.params == ITEM00_RECOVERY_HEART) && (self->unk152 < 0)) ||
+        (self->actor.params == ITEM00_HEART_PIECE) || (self->actor.params == ITEM00_HEART_CONTAINER)) {
+        self->actor.shape.rot.y += 0x280;
+    } else if ((self->actor.params >= ITEM00_SHIELD_HERO) && (self->actor.params != ITEM00_DEKU_NUTS_10) &&
+               (self->actor.params < ITEM00_BOMBS_0)) {
+        if (self->unk152 == -1) {
+            if (!Math_SmoothStepToS(&self->actor.shape.rot.x, self->actor.world.rot.x - 0x4000, 2, 0xBB8, 0x5DC)) {
+                self->unk152 = -2;
+            }
+        } else if (!Math_SmoothStepToS(&self->actor.shape.rot.x, -0x4000 - self->actor.world.rot.x, 2, 0xBB8, 0x5DC)) {
+            self->unk152 = -1;
+        }
+
+        Math_SmoothStepToS(&self->actor.world.rot.x, 0, 2, 0x9C4, 0x1F4);
+    } else if ((self->actor.params == ITEM00_MAP) || (self->actor.params == ITEM00_COMPASS)) {
+        self->unk152 = -1;
+        self->actor.shape.rot.y += 0x280;
+    }
+
+    if ((self->actor.params == ITEM00_HEART_PIECE) || (self->actor.params == ITEM00_HEART_CONTAINER)) {
+        self->actor.shape.yOffset = (Math_SinS(self->actor.shape.rot.y) * 150.0f) + 850.0f;
+    }
+
+    Math_SmoothStepToF(&self->actor.speed, 0.0f, 1.0f, 0.5f, 0.0f);
+
+    if (self->unk14C == 0) {
+        if ((self->actor.params != ITEM00_SMALL_KEY) && (self->actor.params != ITEM00_HEART_PIECE) &&
+            (self->actor.params != ITEM00_HEART_CONTAINER)) {
+            self->unk14C = -1;
+        }
+    }
+
+    if (self->unk152 == 0) {
+        if ((self->actor.params != ITEM00_SMALL_KEY) && (self->actor.params != ITEM00_HEART_PIECE) &&
+            (self->actor.params != ITEM00_HEART_CONTAINER)) {
+            Actor_Kill(&self->actor);
+        }
+    }
+
+    if ((self->actor.gravity != 0.0f) && !(self->actor.bgCheckFlags & BGCHECKFLAG_GROUND)) {
+        self->actionFunc = func_800A6650;
+    }
+}
 }

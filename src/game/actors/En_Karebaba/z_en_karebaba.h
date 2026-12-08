@@ -27,7 +27,7 @@ typedef struct EnKarebaba {
     /* 0x3DC */ f32 drawDmgEffScale;
     /* 0x3E0 */ f32 drawDmgEffFrozenSteamScale;
     /* 0x3E4 */ Vec3f bodyPartsPos[KAREBABA_BODYPART_MAX];
-    /* 0x414 */ char unk_414[0x4];
+    /* 0x414 */ CollisionPoly* boundFloor;
     /* 0x418 */ ColliderCylinder attackCollider;
     /* 0x470 */ ColliderCylinder hurtCollider;
 } EnKarebaba;
@@ -43,6 +43,7 @@ void EnKarebaba_ShrinkDie(EnKarebaba* self, PlayState* play);    // 0x33B58C
 void EnKarebaba_Retract(EnKarebaba* self, PlayState* play);      // 0x27EB44
 void EnKarebaba_Spin(EnKarebaba* self, PlayState* play);         // 0x27EFC0
 void EnKarebaba_Upright(EnKarebaba* self, PlayState* play);      // 0x2A9EBC
+void EnKarebaba_Grow(EnKarebaba* self, PlayState* play);         // 0x2C838C
 
 #define ENKAREBABA_1 1
 #define KAREBABA_MINI 2

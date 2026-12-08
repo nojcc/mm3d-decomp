@@ -14,11 +14,26 @@
  * func_80884A40 plays the animations it changes to at 1.0 for ENHORSE_ANIM_WHINNY and 2.0 otherwise (mm's 2.0 for
  * both), from a playSpeed it sets before choosing how to change, and tests the trot, gallop or idle it wants against
  * the animation with one conditional expression (mm's temp_v0); MM3D's ENHORSE_ANIM_GALLOP is 7 (mm's 6).
+ * sAnimationHeaders and sPlaybackSpeeds are the file's data (MM3D's sPlaybackSpeeds has 16 entries).
+ * EnHorse_UpdateHbaAnim plays the run sound at the horse's world.pos (mm's projectedPos) and has no Rumble_Request.
  */
 #include "game/actors/En_Horse/z_en_horse.h"
 #include "game/actors/Obj_Um/z_obj_um.h"
 
 extern "C" {
+
+struct AnimationHeader** sAnimationHeaders[] = {
+    NULL,             // HORSE_TYPE_EPONA
+    NULL,             // HORSE_TYPE_HNI
+    sEponaAnimations, // HORSE_TYPE_2
+    sHniAnimations,   // HORSE_TYPE_BANDIT
+    sHniAnimations,   // HORSE_TYPE_DONKEY
+};
+
+f32 sPlaybackSpeeds[] = {
+    2.0f / 3.0f, 2.0f / 3.0f, 3.0f / 3.0f, 3.0f / 3.0f, 3.0f / 3.0f, 3.0f / 3.0f, 3.0f / 3.0f, 3.0f / 3.0f,
+    3.0f / 3.0f, 3.0f / 3.0f, 3.0f / 3.0f, 3.0f / 3.0f, 2.0f / 3.0f, 2.0f / 3.0f, 3.0f / 3.0f, 3.0f / 3.0f,
+};
 
 void EnHorse_RandomOffset(Vec3f* src, f32 dist, Vec3f* dst) {
     dst->x = (((2.0f * dist) * Rand_ZeroOne()) + src->x) - dist;
@@ -172,6 +187,66 @@ void func_80884A40(EnHorse* self, PlayState* play) {
                 Actor_PlaySfx(&self->actor, NA_SE_EV_HORSE_GROAN);
             }
         }
+    }
+}
+
+void EnHorse_UpdateHbaAnim(EnHorse* self) {
+    s32 animChanged = false;
+    f32 animSpeed;
+
+    self->action = ENHORSE_ACTION_HBA;
+    if (self->actor.speed == 0.0f) {
+        if (self->animIndex != ENHORSE_ANIM_IDLE) {
+            animChanged = true;
+        }
+        self->animIndex = ENHORSE_ANIM_IDLE;
+    } else if (self->actor.speed <= 3.0f) {
+        if (self->animIndex != ENHORSE_ANIM_WALK) {
+            animChanged = true;
+        }
+        self->animIndex = ENHORSE_ANIM_WALK;
+    } else if (self->actor.speed <= 6.0f) {
+        if (self->animIndex != ENHORSE_ANIM_TROT) {
+            animChanged = true;
+        }
+        self->animIndex = ENHORSE_ANIM_TROT;
+    } else {
+        if (self->animIndex != ENHORSE_ANIM_GALLOP) {
+            animChanged = true;
+        }
+        self->animIndex = ENHORSE_ANIM_GALLOP;
+    }
+
+    if (self->animIndex == ENHORSE_ANIM_WALK) {
+        animSpeed = self->actor.speed * 0.5f;
+    } else if (self->animIndex == ENHORSE_ANIM_TROT) {
+        animSpeed = self->actor.speed * 0.25f;
+        if (self->type == HORSE_TYPE_2) {
+            Audio_PlaySfx_AtPos(&self->actor.world.pos, NA_SE_EV_KID_HORSE_RUN);
+        } else {
+            Audio_PlaySfx_AtPos(&self->actor.world.pos, NA_SE_EV_HORSE_RUN);
+        }
+    } else if (self->animIndex == ENHORSE_ANIM_GALLOP) {
+        animSpeed = self->actor.speed * 0.2f;
+        if (self->type == HORSE_TYPE_2) {
+            Audio_PlaySfx_AtPos(&self->actor.world.pos, NA_SE_EV_KID_HORSE_RUN);
+        } else {
+            Audio_PlaySfx_AtPos(&self->actor.world.pos, NA_SE_EV_HORSE_RUN);
+        }
+    } else {
+        animSpeed = 1.0f;
+    }
+
+    if (animChanged == true) {
+        FUN_0046bf8c(&self->skelAnime, sAnimationHeaders[self->type][self->animIndex],
+                     sPlaybackSpeeds[self->animIndex] * animSpeed * 1.5f, 0.0f,
+                     FUN_00240c08(&self->skelAnime, sAnimationHeaders[self->type][self->animIndex]), ANIMMODE_ONCE,
+                     -3.0f);
+    } else {
+        FUN_0046bf8c(&self->skelAnime, sAnimationHeaders[self->type][self->animIndex],
+                     sPlaybackSpeeds[self->animIndex] * animSpeed * 1.5f, 0.0f,
+                     FUN_00240c08(&self->skelAnime, sAnimationHeaders[self->type][self->animIndex]), ANIMMODE_ONCE,
+                     0.0f);
     }
 }
 }

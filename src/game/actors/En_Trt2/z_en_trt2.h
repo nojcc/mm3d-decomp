@@ -15,7 +15,8 @@ typedef struct EnTrt2 {
     /* 0x204 */ SkelAnime skelAnime;
     /* 0x28C */ char unk_28C[0xCDC];
     /* 0xF68 */ struct Path* path;
-    /* 0xF6C */ char unk_F6C[0x7C];
+    /* 0xF6C */ s32 unk_F6C; // mm's unk_1E4
+    /* 0xF70 */ char unk_F70[0x78];
     /* 0xFE8 */ u16 unk_FE8; // mm's unk_3A8
     /* 0xFEA */ char unk_FEA[0x4];
     /* 0xFEE */ s16 unk_FEE; // mm's unk_3AE
@@ -24,13 +25,15 @@ typedef struct EnTrt2 {
     /* 0xFF4 */ char unk_FF4[0x24];
     /* 0x1018 */ u8 unk_1018; // mm's unk_3D8
     /* 0x1019 */ u8 unk_1019; // mm's unk_3D9
+    /* 0x101A */ s16 csId;
 } EnTrt2;
 
 #define ENTRT2_GET_PATH_INDEX(thisx) (((thisx)->params & 0xFC00) >> 0xA)
 #define ENTRT2_PATH_INDEX_NONE 0x3F
 
 typedef enum Trt2Animation {
-    /* 6 */ TRT2_ANIM_HOVER = 6
+    /* 6 */ TRT2_ANIM_HOVER = 6,
+    /* 7 */ TRT2_ANIM_FLY_LOOK_AROUND
 } Trt2Animation;
 
 extern struct AnimationInfo sEnTrt2AnimationInfo[]; // 0x006865EC, mm's sAnimationInfo

@@ -4,6 +4,7 @@
 #define MM3D_Z_EN_SUTTARI_H
 
 #include "global.h"
+#include "game/actors/En_Fsn/z_en_fsn.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -15,7 +16,7 @@ typedef void (*EnSuttariActionFunc)(struct EnSuttari*, PlayState*);
 
 typedef struct EnSuttari {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x4];
+    /* 0x1F8 */ EnFsn* enFsn;
     /* 0x1FC */ EnSuttariActionFunc actionFunc;
     /* 0x200 */ char unk_200[0x4];
     /* 0x204 */ SkelAnime skelAnime;
@@ -30,9 +31,17 @@ typedef struct EnSuttari {
     /* 0x9A4 */ Vec3s headRot;
     /* 0x9AA */ char unk_9AA[0x110];
     /* 0xABA */ s16 unk3F2; // mm's name, after its offset there
-    /* 0xABC */ char unk_ABC[0x2];
+    /* 0xABC */ s16 unk3F4; // mm's name, after its offset there
     /* 0xABE */ s16 unk3F6; // mm's name, after its offset there
-    /* 0xAC0 */ char unk_AC0[0x58];
+    /* 0xAC0 */ char unk_AC0[0xC];
+    /* 0xACC */ Path* timePath;
+    /* 0xAD0 */ char unk_AD0[0x20];
+    /* 0xAF0 */ u8 scheduleResult;
+    /* 0xAF1 */ char unk_AF1[0x1];
+    /* 0xAF2 */ s16 timePathTimeSpeed;
+    /* 0xAF4 */ char unk_AF4[0x4];
+    /* 0xAF8 */ s32 unk430; // mm's name, after its offset there
+    /* 0xAFC */ char unk_AFC[0x1C];
     /* 0xB18 */ s32 animIndex;
     /* 0xB1C */ char unk_B1C[0x2];
     /* 0xB1E */ s16 csIdList[2];
@@ -41,11 +50,14 @@ typedef struct EnSuttari {
     /* 0xB30 */ u8 unk_B30;    // MM3D's: set where mm moves the actor with gravity
 } EnSuttari;
 
+#define SUTTARI_ANIM_0 0
 #define SUTTARI_ANIM_1 1
+#define SUTTARI_ANIM_2 2
 #define SUTTARI_ANIM_7 7
 #define SUTTARI_ANIM_8 8
 
-extern AnimationInfo sEnSuttariAnimationInfo[]; // 0x00683FD0, mm's sAnimationInfo
+extern AnimationInfo sEnSuttariAnimationInfo[];   // 0x00683FD0, mm's sAnimationInfo
+extern ScheduleScript sEnSuttariScheduleScript[]; // 0x0068412A, mm's D_80BAE820
 
 void func_80BADA9C(EnSuttari* self, PlayState* play); // 0x389094
 #define WEEKEVENTREG_SAKON_DEAD PACK_WEEKEVENTREG_FLAG(79, 0x40)
@@ -63,6 +75,14 @@ void func_80BAD004(EnSuttari* self, PlayState* play); // 0x347190
 void func_80BAD5F8(EnSuttari* self, PlayState* play); // 0x3C25E0
 void func_80BAD7F8(EnSuttari* self, PlayState* play); // 0x3EDF30
 void func_80BADF3C(EnSuttari* self, PlayState* play); // 0x317214
+void func_80BAD130(EnSuttari* self, PlayState* play); // 0x388FCC
+void func_80BAD230(EnSuttari* self, PlayState* play); // 0x3EE184
+void func_80BAD380(EnSuttari* self, PlayState* play); // 0x2D3D98
+void func_80BADE14(EnSuttari* self, PlayState* play); // 0x2D3D2C
+void func_80BAC2FC(EnSuttari* self, PlayState* play); // 0x471FB0
+
+void func_80BABA90(EnSuttari* self, s32 arg1, u8 arg2);                              // 0x547B78
+s32 func_80BABF64(EnSuttari* self, PlayState* play, ScheduleOutput* scheduleOutput); // 0x419CE4
 
 #ifdef __cplusplus
 }

@@ -62,7 +62,11 @@ vaddr,name,unit
 00678628,sEnGuardNutsTextIds,
 00678db4,sEnHintSkbAnimationInfo,
 00678f9c,sCylinderInit,src/game/actors/En_Hit_Tag/z_en_hit_tag
-00679174,sAnimationHeaders,
+0067914c,sIdleAnimIndices,
+00679174,sAnimationHeaders,src/game/actors/En_Horse/z_en_horse
+00679188,sPlaybackSpeeds,src/game/actors/En_Horse/z_en_horse
+006793e4,sEponaAnimations,
+00679434,sHniAnimations,
 0067a540,sCylinderInit,src/game/actors/En_Invisible_Ruppe/z_en_invisible_ruppe
 0067a6ac,sEffectPrimColor,
 0067a6b0,sEffectEnvColor,
@@ -111,6 +115,7 @@ vaddr,name,unit
 00683cc4,sSthOceanspiderhousePanicText,
 00683cd8,sEnSthCylinderInit,
 00683fd0,sEnSuttariAnimationInfo,
+0068412a,sEnSuttariScheduleScript,
 006848c0,sEnSyatekiOkutaAnimationInfo,
 00684a0c,D_00684A0C,
 006854b8,sDamageTable,src/game/actors/En_Tanron6/z_en_tanron6
@@ -123,6 +128,7 @@ vaddr,name,unit
 00686448,sTalkStateSetupFuncs,
 006865ec,sEnTrt2AnimationInfo,
 00687c14,sCutsceneMgr,
+00688580,gHorsePlayedEponasSong,
 006885a4,sInitChain,src/game/actors/Item_B_Heart/z_item_b_heart
 006886a4,D_801F4E74,
 006890a0,sIChainHandlers,

@@ -17,6 +17,7 @@
 
 #define ENHORSE_ANIM_IDLE 0
 #define ENHORSE_ANIM_WHINNY 1
+#define ENHORSE_ANIM_REARING 3
 #define ENHORSE_ANIM_WALK 4
 #define ENHORSE_ANIM_TROT 5
 #define ENHORSE_ANIM_GALLOP 7 // mm's 6
@@ -27,6 +28,7 @@
 #define NA_SE_EV_HORSE_RUN 0x100025A
 #define NA_SE_EV_KID_HORSE_RUN 0x1000299
 #define NA_SE_EV_HORSE_GROAN 0x100026C
+#define NA_SE_EV_HORSE_NEIGH 0x100025B
 
 #define ENHORSE_ANIM_LINK_CHILD_00BDE0 ((struct AnimationHeader*)21) // mm's object_horse_link_child_Anim_00BDE0
 
@@ -43,7 +45,9 @@ typedef struct EnHorse {
     /* 0xF5C */ u8 animIndex; // ENHORSE_ANIM_*
     /* 0xF5D */ char unk_F5D[0x3];
     /* 0xF60 */ f32 curFrame;
-    /* 0xF64 */ char unk_F64[0x1A4];
+    /* 0xF64 */ char unk_F64[0x3C];
+    /* 0xFA0 */ s16 followTimer;
+    /* 0xFA2 */ char unk_FA2[0x166];
     /* 0x1108 */ s32 inRace;
     /* 0x110C */ char unk_110C[0x6C];
     /* 0x1178 */ s32 cueChannel;
@@ -55,7 +59,12 @@ typedef struct EnHorse {
 extern "C" {
 #endif
 
+extern struct AnimationHeader* sEponaAnimations[];   // 0x006793E4, by ENHORSE_ANIM_*
+extern struct AnimationHeader* sHniAnimations[];     // 0x00679434, by ENHORSE_ANIM_*
 extern struct AnimationHeader** sAnimationHeaders[]; // 0x00679174, by type then ENHORSE_ANIM_*
+extern f32 sPlaybackSpeeds[];                        // 0x00679188, by ENHORSE_ANIM_*
+extern u8 sIdleAnimIndices[];                        // 0x0067914C, ENHORSE_ANIM_* bytes (mm's s32)
+extern s32 gHorsePlayedEponasSong;                   // 0x00688580
 
 void EnHorse_ResolveCollision(EnHorse* self, PlayState* play, CollisionPoly* colPoly);            // 0x4D8DB0
 void EnHorse_StartMovingAnimation(EnHorse* self, u8 animIndex, f32 morphFrames, f32 startFrames); // 0x515CB8
@@ -64,6 +73,11 @@ void func_8088424C(EnHorse* self, PlayState* play, CsCmdActorCue* cue);         
 void FUN_0032ce50(EnHorse* self, PlayState* play, CsCmdActorCue* cue); // 0x32CE50, a copy of func_8088424C
 void EnHorse_IdleAnimSounds(EnHorse* self, PlayState* play);           // 0x4E2758
 void func_80884A40(EnHorse* self, PlayState* play);                    // 0x4B8630
+void EnHorse_Idle(EnHorse* self, PlayState* play);                     // 0x4F4838
+void EnHorse_UpdateHbaAnim(EnHorse* self);                             // 0x514E50
+s32 EnHorse_Spawn(EnHorse* self, PlayState* play);                     // 0x4EA2C0
+void EnHorse_SetFollowAnimation(EnHorse* self, PlayState* play);       // 0x50C348
+void EnHorse_PlayIdleAnimation(EnHorse* self, u8 anim, f32 morphFrames, f32 startFrame); // 0x515DB0
 
 #ifdef __cplusplus
 }

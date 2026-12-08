@@ -2,7 +2,12 @@
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Karebaba/z_en_karebaba.c.
  * `this` is `self` in C++ as in zeldaret/oot3d. EnKarebaba_ResetColliders and EnKarebaba_SetupDead are static: MM3D
  * inlines them into EnKarebaba_DeadItemDrop. EnKarebaba_SetupDead's 300 is mm's 200 scaled for 30 frames a second, and
- * EnKarebaba_Regrow grows over 30 frames, mm's 20. */
+ * EnKarebaba_Regrow grows over 30 frames, mm's 20.
+ * EnKarebaba_Retract turns shape.rot.y by 0x10000 / 15 a frame (mm's 0x10000 / 10, scaled for 30 frames a second).
+ * EnKarebaba_Update declares self before mm's play2 alias (mm has both orders), passes NA_SE_EV_ICE_FREEZE where
+ * mm passes NA_SE_EV_ICE_FREEZE - SFX_FLAG and calls FUN_002130a4 (mm's CollisionCheck_SetOC).
+ * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6).
+ */
 #include "game/actors/En_Karebaba/z_en_karebaba.h"
 
 extern "C" {
@@ -243,4 +248,70 @@ void EnKarebaba_Dying(EnKarebaba* self, PlayState* play) {
     }
 }
 #endif
+
+void EnKarebaba_Retract(EnKarebaba* self, PlayState* play) {
+    FUN_004cfab0(&self->skelAnime);
+
+    if (Math_StepToF(&self->actor.scale.x, 0.005f, 0.0005f) && (self->actor.params == KAREBABA_MINI)) {
+        EnKarebaba_SetupIdle(self);
+    }
+
+    CopyF32(&self->actor.scale.z, &self->actor.scale.x);
+    CopyF32(&self->actor.scale.y, &self->actor.scale.z);
+
+    if ((self->actor.params == ENKAREBABA_1) &&
+        Math_StepToF(&self->actor.world.pos.y, self->actor.home.pos.y + 14.0f, 5.0f)) {
+        EnKarebaba_SetupIdle(self);
+    }
+
+    self->actor.shape.rot.y += 0x10000 / 15;
+    EffectSsHahen_SpawnBurst(play, &self->actor.home.pos, 3.0f, 0, 12, 5, 1, HAHEN_OBJECT_DEFAULT, 10, -1);
+}
+
+void EnKarebaba_Update(Actor* thisx, PlayState* play2) {
+    EnKarebaba* self = (EnKarebaba*)thisx;
+    PlayState* play = play2;
+    f32 max;
+
+    self->actionFunc(self, play);
+
+    if (self->drawDmgEffAlpha > 0.0f) {
+        if (self->drawDmgEffType != ACTOR_DRAW_DMGEFF_FROZEN_NO_SFX) {
+            Math_StepToF(&self->drawDmgEffAlpha, 0.0f, 0.05f);
+            self->drawDmgEffScale = (self->drawDmgEffAlpha + 1.0f) * 0.375f;
+            self->drawDmgEffScale = CLAMP_MAX(self->drawDmgEffScale, 0.75f);
+        } else if (!Math_StepToF(&self->drawDmgEffFrozenSteamScale, 0.75f, 0.75f / 40)) {
+            Actor_PlaySfx_Flagged(&self->actor, NA_SE_EV_ICE_FREEZE);
+        }
+    }
+
+    if (self->actionFunc != EnKarebaba_Dead) {
+        if (self->actionFunc == EnKarebaba_Dying) {
+            Actor_MoveWithGravity(&self->actor);
+            Actor_UpdateBgCheckInfo(play, &self->actor, 10.0f, 15.0f, 10.0f,
+                                    UPDBGCHECKINFO_FLAG_1 | UPDBGCHECKINFO_FLAG_4);
+        } else {
+            Actor_UpdateBgCheckInfo(play, &self->actor, 0.0f, 0.0f, 0.0f, UPDBGCHECKINFO_FLAG_4);
+            if (self->boundFloor == NULL) {
+                self->boundFloor = self->actor.floorPoly;
+            }
+        }
+
+        if ((self->actionFunc != EnKarebaba_Dying) && (self->actionFunc != EnKarebaba_ShrinkDie) &&
+            (self->actionFunc != EnKarebaba_DeadItemDrop)) {
+            if ((self->actionFunc != EnKarebaba_Regrow) && (self->actionFunc != EnKarebaba_Grow)) {
+                CollisionCheck_SetAT(play, &play->colChkCtx, &self->attackCollider.base);
+                CollisionCheck_SetAC(play, &play->colChkCtx, &self->hurtCollider.base);
+            }
+
+            FUN_002130a4(play, &play->colChkCtx, &self->attackCollider.base);
+            Actor_SetFocus(&self->actor, (self->actor.scale.x * 10.0f) / 0.01f);
+
+            max = self->actor.home.pos.y + 40.0f;
+            CopyF32(&self->actor.focus.pos.x, &self->actor.home.pos.x);
+            self->actor.focus.pos.y = CLAMP_MAX(self->actor.focus.pos.y, max);
+            CopyF32(&self->actor.focus.pos.z, &self->actor.home.pos.z);
+        }
+    }
+}
 }

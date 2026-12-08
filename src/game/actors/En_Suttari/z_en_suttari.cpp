@@ -6,7 +6,17 @@
  * FUN_00240c08, and the animation changes call the second copy of Actor_ChangeAnimationByInfo. EnSuttari_Init clears
  * the attention flag through its Actor parameter (thisx->flags; mm's this->actor.flags) and sets gravity before
  * actionFunc (mm sets actionFunc first); EnSuttari_GetPaths is static (MM3D inlines it), and the three statics are
- * placed at their addresses (symbols/data.csv), sColChkInfoInit2 before sDamageTable as in mm. */
+ * placed at their addresses (symbols/data.csv), sColChkInfoInit2 before sDamageTable as in mm.
+ * func_80BAD2B4 closes the message window with FUN_001d17fc where mm sets msgMode and stateTimer, and queues its
+ * cutscene with MM3D's second argument. func_80BAD5F8, func_80BAD7F8 and func_80BADDB4 set unk_B30 where mm calls
+ * Actor_MoveWithGravity; func_80BAD5F8 and func_80BAD7F8 also save world.pos in unk_B24. In func_80BAD5F8 and
+ * func_80BAD7F8 mm's curFrame == endFrame test is FUN_0022dc60(skel, endFrame, 2/3) with endFrame an s32 from
+ * FUN_00240c08, the animation change calls the second copy of Actor_ChangeAnimationByInfo, and
+ * R_TIME_SPEED + timeSpeedOffset drops mm's `(void)0,`. func_80BAB434 (inlined) steps unk3F4 by 0x2AB (mm's 0x400,
+ * scaled by 2 / 3 for 30 frames a second). EnSuttari_GetActorById, func_80BAB374 and func_80BAB434 are static: MM3D
+ * inlines them. mm's D_80BAE820 is sEnSuttariScheduleScript, data at 0x0068412A.
+ * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6).
+ */
 #include "game/actors/En_Suttari/z_en_suttari.h"
 #include "game/actors/En_Elf/z_en_elf.h"
 
@@ -362,5 +372,168 @@ void EnSuttari_Init(Actor* thisx, PlayState* play) {
     Actor_SetScale(&self->actor, 0.01f);
     self->actor.gravity = -4.0f;
     self->actionFunc = func_80BAC6E8;
+}
+
+static Actor* EnSuttari_GetActorById(PlayState* play, s16 actorId) {
+    Actor* actor = play->actorCtx.actorLists[ACTORCAT_NPC].head;
+
+    while (actor != NULL) {
+        if (actor->id == actorId) {
+            return actor;
+        }
+        actor = actor->next;
+    }
+    return NULL;
+}
+
+static void func_80BAB374(EnSuttari* self, PlayState* play) {
+    s16 curFrame = self->skelAnime.curFrame;
+    Vec3f sp38;
+
+    if ((curFrame % 3) == 0) {
+        sp38.x = Rand_CenteredFloat(15.0f) + self->actor.world.pos.x;
+        CopyF32(&sp38.y, &self->actor.world.pos.y);
+        sp38.z = Rand_CenteredFloat(15.0f) + self->actor.world.pos.z;
+        Actor_SpawnFloorDustRing(play, &self->actor, &sp38, 10.0f, 0, 2.0f, 0, 0, false);
+    }
+}
+
+static void func_80BAB434(EnSuttari* self) {
+    self->unk3F2 = Math_SinS(self->unk3F4) * 60.0f * (0x10000 / 360.0f);
+    self->unk3F4 += 0x2AB;
+}
+
+void func_80BAD2B4(EnSuttari* self, PlayState* play) {
+    if ((Message_GetState(&play->msgCtx) == TEXT_STATE_EVENT) && Message_ShouldAdvance(play)) {
+        if (self->textId == 0x2A30) {
+            CutsceneManager_Stop(self->csIdList[0]);
+            CutsceneManager_Queue(self->csIdList[1], 1);
+            self->actionFunc = func_80BAD230;
+        } else {
+            CutsceneManager_Stop(self->csIdList[1]);
+            FUN_001d17fc(MessageMgr_Get()->window, 1);
+            self->flags1 |= 0x40;
+            self->actionFunc = func_80BAD380;
+        }
+    }
+    func_80BAB374(self, play);
+}
+
+#ifdef NON_MATCHING
+// 2 words off: the game sets unk_B30 through r0 (mov r0, #1; strb r0), armcc through r1.
+void func_80BAD5F8(EnSuttari* self, PlayState* play) {
+    ScheduleOutput scheduleOutput;
+    s32 endFrame = FUN_00240c08(&self->skelAnime, sEnSuttariAnimationInfo[self->animIndex].animation);
+
+    if (FUN_0022dc60(&self->skelAnime, endFrame, 2.0f / 3) && (self->animIndex == SUTTARI_ANIM_0) &&
+        (self->flags1 & 0x20)) {
+        self->animIndex = SUTTARI_ANIM_2;
+        Actor_ChangeAnimationByInfo2(&self->skelAnime, sEnSuttariAnimationInfo, self->animIndex);
+    }
+    self->timePathTimeSpeed = R_TIME_SPEED + gCommonData.save.timeSpeedOffset;
+    if (!Schedule_RunScript(play, sEnSuttariScheduleScript, &scheduleOutput) ||
+        ((self->scheduleResult != scheduleOutput.result) && !func_80BABF64(self, play, &scheduleOutput))) {
+        self->actor.flags &= ~ACTOR_FLAG_ATTENTION_ENABLED;
+        scheduleOutput.result = 0;
+    } else {
+        self->actor.flags |= ACTOR_FLAG_ATTENTION_ENABLED;
+    }
+    self->scheduleResult = scheduleOutput.result;
+    func_80BAC2FC(self, play);
+    if ((self->unk430 == 1) && (self->timePath->additionalPathIndex == ADDITIONAL_PATH_INDEX_NONE)) {
+        Actor_Kill(&self->actor);
+        return;
+    }
+    func_80BAB434(self);
+    if ((self->flags1 & 0x20) && (self->unk430 == 0) && (scheduleOutput.result != 7)) {
+        if (Actor_TalkOfferAccepted(&self->actor, &play->state)) {
+            Message_StartTextbox(play, 0x2A02, &self->actor);
+            self->actionFunc = func_80BAD130;
+        } else if ((self->actor.xzDistToPlayer < 100.0f) || self->actor.isLockedOn) {
+            Actor_OfferTalkNearColChkInfoCylinder(&self->actor, play);
+        }
+    }
+    self->unk_B30 = true;
+    CopyF32(&self->unk_B24.x, &self->actor.world.pos.x);
+    CopyF32(&self->unk_B24.y, &self->actor.world.pos.y);
+    CopyF32(&self->unk_B24.z, &self->actor.world.pos.z);
+}
+#endif
+
+#ifdef NON_MATCHING
+// 2 words off: the game sets unk_B30 through r0 (mov r0, #1; strb r0), armcc through r1.
+void func_80BAD7F8(EnSuttari* self, PlayState* play) {
+    ScheduleOutput scheduleOutput;
+    s32 endFrame = FUN_00240c08(&self->skelAnime, sEnSuttariAnimationInfo[self->animIndex].animation);
+
+    if (self->enFsn == NULL) {
+        self->enFsn = (EnFsn*)EnSuttari_GetActorById(play, ACTOR_EN_FSN);
+    } else {
+        if ((self->flags1 & 0x2000) && (self->animIndex == SUTTARI_ANIM_1) &&
+            FUN_0022dc60(&self->skelAnime, endFrame, 2.0f / 3)) {
+            self->animIndex = SUTTARI_ANIM_2;
+            Actor_ChangeAnimationByInfo2(&self->skelAnime, sEnSuttariAnimationInfo, self->animIndex);
+        }
+        self->timePathTimeSpeed = R_TIME_SPEED + gCommonData.save.timeSpeedOffset;
+        if (!Schedule_RunScript(play, sEnSuttariScheduleScript, &scheduleOutput) ||
+            ((self->scheduleResult != scheduleOutput.result) && !func_80BABF64(self, play, &scheduleOutput))) {
+            self->actor.flags &= ~ACTOR_FLAG_ATTENTION_ENABLED;
+            scheduleOutput.result = 0;
+        } else {
+            self->actor.flags |= ACTOR_FLAG_ATTENTION_ENABLED;
+        }
+        self->scheduleResult = scheduleOutput.result;
+        func_80BAC2FC(self, play);
+        if ((self->unk430 == 1) && (self->timePath->additionalPathIndex == ADDITIONAL_PATH_INDEX_NONE)) {
+            Actor_Kill(&self->actor);
+            return;
+        }
+        if ((self->flags1 & 0x20) && (scheduleOutput.result != 9)) {
+            if (Actor_TalkOfferAccepted(&self->actor, &play->state)) {
+                Message_StartTextbox(play, 0x2A02, &self->actor);
+                self->actionFunc = func_80BAD130;
+            } else if ((self->actor.xzDistToPlayer < 100.0f) || self->actor.isLockedOn) {
+                Actor_OfferTalkNearColChkInfoCylinder(&self->actor, play);
+            }
+        }
+        self->unk_B30 = true;
+        CopyF32(&self->unk_B24.x, &self->actor.world.pos.x);
+        CopyF32(&self->unk_B24.y, &self->actor.world.pos.y);
+        CopyF32(&self->unk_B24.z, &self->actor.world.pos.z);
+    }
+}
+#endif
+
+void func_80BADA08(EnSuttari* self, PlayState* play) {
+    if (Actor_TalkOfferAccepted(&self->actor, &play->state)) {
+        self->actor.flags &= ~ACTOR_FLAG_TALK_OFFER_AUTO_ACCEPTED;
+        func_80BAAB78(self, play);
+        SET_WEEKEVENTREG(WEEKEVENTREG_81_04);
+    } else if (self->actor.xzDistToPlayer < 500.0f) {
+        self->actor.flags |= ACTOR_FLAG_TALK_OFFER_AUTO_ACCEPTED;
+        Actor_OfferTalk(&self->actor, play, 500.0f);
+    }
+}
+
+void func_80BADDB4(EnSuttari* self, PlayState* play) {
+    func_80BABA90(self, 1, 1);
+    func_80BAB434(self);
+    if (CHECK_WEEKEVENTREG(WEEKEVENTREG_51_10)) {
+        self->actionFunc = func_80BADE14;
+    }
+    self->unk_B30 = true;
+}
+
+void func_80BADE8C(EnSuttari* self, PlayState* play) {
+    self->unk3F2 = self->headRot.y;
+    Math_SmoothStepToS(&self->actor.shape.rot.y, self->actor.yawTowardsPlayer, 1, 0xBB8, 0);
+    if (Actor_TalkOfferAccepted(&self->actor, &play->state)) {
+        self->actor.flags &= ~ACTOR_FLAG_TALK_OFFER_AUTO_ACCEPTED;
+        Message_StartTextbox(play, 0x2A3A, &self->actor);
+        self->actionFunc = func_80BAD130;
+    } else {
+        self->actor.flags |= ACTOR_FLAG_TALK_OFFER_AUTO_ACCEPTED;
+        Actor_OfferTalk(&self->actor, play, 500.0f);
+    }
 }
 }

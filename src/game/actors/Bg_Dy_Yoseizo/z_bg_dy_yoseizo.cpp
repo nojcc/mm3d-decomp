@@ -8,7 +8,9 @@
  * speed 1 where mm's plays it once from 0 to 46, and clears unk2F8 after unk2F4 where mm's clears it first.
  * BgDyYoseizo_UpdateEyes tests eyeIndex > 2 where mm's tests >= 3, and blinks after 1.5 times mm's wait, rounded.
  * Animations are indices into sBgDyYoseizoAnimations, and Animation_GetLastFrame is FUN_00240c08, which takes the
- * skeleton too. */
+ * skeleton too.
+ * func_80A0B078 and func_80A0B184 inline BgDyYoseizo_Bob and func_80A0AFDC too.
+ */
 #include "game/actors/Bg_Dy_Yoseizo/z_bg_dy_yoseizo.h"
 
 extern "C" {
@@ -71,5 +73,37 @@ void func_80A0B5F0(BgDyYoseizo* self, PlayState* play) {
     }
 
     BgDyYoseizo_UpdateEyes(self);
+}
+
+void func_80A0B078(BgDyYoseizo* self, PlayState* play) {
+    BgDyYoseizo_Bob(self, play);
+    SkelAnime_Update(&self->skelAnime);
+
+    if (Cutscene_IsCueInChannel(play, CS_CMD_ACTOR_CUE_103) &&
+        (play->csCtx.actorCues[Cutscene_GetCueChannel(play, CS_CMD_ACTOR_CUE_103)]->id == 7)) {
+        FUN_0046bf8c(&self->skelAnime, sBgDyYoseizoAnimations[GREATFAIRY_ANIM_LAYING_DOWN], 1.0f, 0.0f,
+                     FUN_00240c08(&self->skelAnime, sBgDyYoseizoAnimations[GREATFAIRY_ANIM_LAYING_DOWN]), ANIMMODE_LOOP,
+                     0.0f);
+        self->actionFunc = func_80A0B184;
+    } else if (Cutscene_IsCueInChannel(play, CS_CMD_ACTOR_CUE_103) &&
+               (play->csCtx.actorCues[Cutscene_GetCueChannel(play, CS_CMD_ACTOR_CUE_103)]->id == 6)) {
+        func_80A0AFDC(self);
+    }
+}
+
+void func_80A0B184(BgDyYoseizo* self, PlayState* play) {
+    BgDyYoseizo_Bob(self, play);
+    SkelAnime_Update(&self->skelAnime);
+
+    if (Cutscene_IsCueInChannel(play, CS_CMD_ACTOR_CUE_103) &&
+        (play->csCtx.actorCues[Cutscene_GetCueChannel(play, CS_CMD_ACTOR_CUE_103)]->id == 8)) {
+        FUN_0046bf8c(&self->skelAnime, sBgDyYoseizoAnimations[GREATFAIRY_ANIM_SHOWING_ITEM], 1.0f, 0.0f,
+                     FUN_00240c08(&self->skelAnime, sBgDyYoseizoAnimations[GREATFAIRY_ANIM_SHOWING_ITEM]),
+                     ANIMMODE_LOOP, 0.0f);
+        self->actionFunc = func_80A0B078;
+    } else if (Cutscene_IsCueInChannel(play, CS_CMD_ACTOR_CUE_103) &&
+               (play->csCtx.actorCues[Cutscene_GetCueChannel(play, CS_CMD_ACTOR_CUE_103)]->id == 6)) {
+        func_80A0AFDC(self);
+    }
 }
 }

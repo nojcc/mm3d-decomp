@@ -18,6 +18,8 @@
  * TEXT_STATE_CHOICE where mm reads msgCtx->textboxEndType for a two- or three-choice box, and otherwise takes A or B
  * (mm: A, B or C-up), as PAD_A and PAD_B, tested with CHECK_BTN_ANY (mm: CHECK_BTN_ALL), as in En_Ossan;
  * CursorLeftRight moves the cursor only while unk_C08 is set.
+ * EnSob1_WaitForBlink, EnSob1_Blink and FUN_003dc190 (mm's EnSob1_CannotBuy) are mm's but for `self`; EnSob1_Blink
+ * tests `eyeTextureIndexTemp >= 3` where mm has `> 2`.
  */
 #include "game/actors/En_Sob1/z_en_sob1.h"
 
@@ -389,6 +391,42 @@ void EnSob1_BrowseShelf(EnSob1* self, PlayState* play) {
                 }
             }
         }
+    }
+}
+
+void EnSob1_WaitForBlink(EnSob1* self) {
+    s16 decr = self->blinkTimer - 1;
+
+    if (decr != 0) {
+        self->blinkTimer = decr;
+    } else {
+        self->blinkFunc = EnSob1_Blink;
+    }
+}
+
+void EnSob1_Blink(EnSob1* self) {
+    s16 decr = self->blinkTimer - 1;
+    s16 eyeTextureIndexTemp;
+
+    if (decr != 0) {
+        self->blinkTimer = decr;
+        return;
+    }
+    eyeTextureIndexTemp = self->eyeTexIndex + 1;
+    if (eyeTextureIndexTemp >= 3) {
+        self->eyeTexIndex = 0;
+        self->blinkTimer = (s32)(Rand_ZeroOne() * 60.0f) + 20;
+        self->blinkFunc = EnSob1_WaitForBlink;
+    } else {
+        self->eyeTexIndex = eyeTextureIndexTemp;
+        self->blinkTimer = 1;
+    }
+}
+
+void FUN_003dc190(EnSob1* self, PlayState* play) {
+    if ((Message_GetState(&play->msgCtx) == TEXT_STATE_EVENT) && Message_ShouldAdvance(play)) {
+        self->actionFunc = self->prevActionFunc;
+        Message_ContinueTextbox(play, self->items[self->cursorIndex]->actor.textId);
     }
 }
 }
