@@ -22,6 +22,13 @@
 #define CLAMP(x, min, max) ((x) < (min) ? (min) : (x) > (max) ? (max) : (x))
 #define CLAMP_MAX(x, max) ((x) > (max) ? (max) : (x))
 #define CLAMP_MIN(x, min) ((x) < (min) ? (min) : (x))
+#define SWAP(type, a, b)  \
+    {                     \
+        type _temp = (a); \
+        (a) = (b);        \
+        (b) = _temp;      \
+    }                     \
+    (void)0
 // From zeldaret/mm (CC0-1.0), include/z64math.h.
 #define ABS_ALT(x) ((x) < 0 ? -(x) : (x))
 // A time of day as the save holds it; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/macros.h.
@@ -32,6 +39,8 @@
 #define TRUNCF_BINANG(f) (s16)(s32)(f)
 #define DEG_TO_BINANG(degrees) TRUNCF_BINANG((degrees) * (0x8000 / 180.0f))
 #define DEG_TO_BINANG_ALT(degrees) TRUNCF_BINANG(((degrees) / 180.0f) * 0x8000)
+#define DEG_TO_BINANG_ALT2(degrees) TRUNCF_BINANG(((degrees) * 0x10000) / 360.0f)
+#define BINANG_TO_DEG(binang) ((f32)(binang) * (180.0f / 0x8000))
 #define DEG_TO_BINANG_ALT3(degrees) ((degrees) * (0x8000 / 180.0f))
 #define BINANG_SUB(a, b) ((s16)(a - b))
 #define BINANG_ROT180(angle) ((s16)(angle + 0x8000))

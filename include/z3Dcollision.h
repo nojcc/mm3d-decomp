@@ -159,6 +159,17 @@ typedef struct ColliderCylinderInitType1 {
     /* 0x20 */ Cylinderf dim;
 } ColliderCylinderInitType1; // size = 0x38
 
+// zeldaret/mm's ColliderQuadDimInit and ColliderQuadInit; En_Jso's sQuadInit (0x67AF70) confirms the layout.
+typedef struct ColliderQuadDimInit {
+    /* 0x00 */ Vec3f quad[4];
+} ColliderQuadDimInit; // size = 0x30
+
+typedef struct ColliderQuadInit {
+    /* 0x00 */ ColliderInit base;
+    /* 0x08 */ ColliderElementInit elem;
+    /* 0x20 */ ColliderQuadDimInit dim;
+} ColliderQuadInit; // size = 0x50
+
 // MM3D's model sphere is a Spheref, where mm's is a Sphere16 (Collider_SetSphere copies 16 bytes).
 typedef struct ColliderJntSphElementDimInit {
     /* 0x00 */ u8 limbIndex;
@@ -214,8 +225,11 @@ typedef enum ColliderShape {
 // From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64collision_check.h.
 #define COL_MATERIAL_HIT0 0
 #define COL_MATERIAL_HIT3 3
+#define COL_MATERIAL_HIT4 4
+#define COL_MATERIAL_HIT5 5
 #define COL_MATERIAL_METAL 9
 #define COL_MATERIAL_NONE 10
+#define COL_MATERIAL_HIT1 1
 #define COL_MATERIAL_HIT2 2
 #define COL_MATERIAL_HIT6 6
 #define COL_MATERIAL_WOOD 11
@@ -271,6 +285,7 @@ typedef enum ColliderShape {
 #define ATELEM_SFX_HARD (1 << 3) // always the hard deflection sound
 #define ATELEM_SFX_WOOD (2 << 3)
 #define ATELEM_SFX_NONE (3 << 3) // no hit sound
+#define ATELEM_UNK7 (1 << 7)
 #define ACELEM_NONE 0
 #define ACELEM_ON (1 << 0)       // can have AC collisions
 #define ACELEM_HIT (1 << 1)      // had an AC collision

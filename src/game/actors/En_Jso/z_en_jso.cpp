@@ -24,8 +24,19 @@
  * Rand_S16Offset is FUN_001f7488.
  * EnJso_SetupSpinBeforeAttack, EnJso_SetupKnockedBack, EnJso_SetupWaitAfterSlash and EnJso_SetupFallDownAndTalk
  * are static: MM3D inlines them (z_en_jso_2.cpp has its own EnJso_SetupFallDownAndTalk for EnJso_Reappear).
+ * The file's whole .data is ported at MM3D's values: the four sword offsets' __cxa_guard words (0x0067AF00, the
+ * offsets themselves function-local statics of EnJso_PostLimbDraw in .bss), sTextIds, sDamageTable, sCylinderInit,
+ * sQuadInit (with MM3D's ATELEM_UNK7), sAnimations (MM3D's animation indices, and a 13th, 0x18) and sAnimationModes
+ * (a 13th, ANIMMODE_LOOP).
+ * EnJso_Guard and EnJso_KnockedBack read curFrame through FUN_004ab850; EnJso_SetupCower waits 45 frames (mm's 30).
+ * EnJso_FallDownAndTalk sets unk_B3F6 on the 8th frame (FUN_0022dc60) where mm waits for the animation's end, and
+ * talks only once unk_B408 is set, outside cutscene mode and with the message window free (FUN_001df924, mm's
+ * msgLength test); it also talks within 120 units of height to a player not in the Fierce Deity form whose
+ * actionVar1 is 1, uses one Player pointer (mm reads GET_PLAYER twice), clears ACTORCTX_FLAG_2, calls
+ * FUN_00231fc8(player, 16) and FUN_0020b9ec(play->unk_CCC4, 0), and sets freezeTimer to 5 (mm's 3).
  */
 #include "game/actors/En_Jso/z_en_jso.h"
+#include "source_locations.h"
 
 extern "C" {
 
@@ -34,6 +45,215 @@ static s32 sIsAttacking = false;
 
 // Seemingly a duplicate of the isPlayerLockedOn instance variable. Its purpose is unknown.
 static s32 sIsPlayerLockedOn = false;
+
+typedef enum EnJsoDamageEffect {
+    /* 0x0 */ EN_JSO_DMGEFF_IMMUNE,        // Deals no damage and has no special effect
+    /* 0x1 */ EN_JSO_DMGEFF_STUN,          // Deals no damage but stuns the Garo
+    /* 0x2 */ EN_JSO_DMGEFF_FIRE,          // Damages and sets the Garo on fire
+    /* 0x3 */ EN_JSO_DMGEFF_FREEZE,        // Damages and surrounds the Garo with ice
+    /* 0x4 */ EN_JSO_DMGEFF_LIGHT_ORB,     // Damages and surrounds the Garo with light orbs
+    /* 0x5 */ EN_JSO_DMGEFF_ELECTRIC_STUN, // Deals no damage but stuns the Garo and surrounds them with electric sparks
+    /* 0xF */ EN_JSO_DMGEFF_NONE = 0xF     // Damages the Garo and has no special effect
+} EnJsoDamageEffect;
+
+static DamageTable sDamageTable = {
+    /* Deku Nut       */ DMG_ENTRY(0, EN_JSO_DMGEFF_STUN),
+    /* Deku Stick     */ DMG_ENTRY(1, EN_JSO_DMGEFF_NONE),
+    /* Horse trample  */ DMG_ENTRY(0, EN_JSO_DMGEFF_IMMUNE),
+    /* Explosives     */ DMG_ENTRY(1, EN_JSO_DMGEFF_NONE),
+    /* Zora boomerang */ DMG_ENTRY(1, EN_JSO_DMGEFF_NONE),
+    /* Normal arrow   */ DMG_ENTRY(1, EN_JSO_DMGEFF_NONE),
+    /* UNK_DMG_0x06   */ DMG_ENTRY(0, EN_JSO_DMGEFF_IMMUNE),
+    /* Hookshot       */ DMG_ENTRY(0, EN_JSO_DMGEFF_STUN),
+    /* Goron punch    */ DMG_ENTRY(1, EN_JSO_DMGEFF_NONE),
+    /* Sword          */ DMG_ENTRY(1, EN_JSO_DMGEFF_NONE),
+    /* Goron pound    */ DMG_ENTRY(1, EN_JSO_DMGEFF_NONE),
+    /* Fire arrow     */ DMG_ENTRY(2, EN_JSO_DMGEFF_FIRE),
+    /* Ice arrow      */ DMG_ENTRY(2, EN_JSO_DMGEFF_FREEZE),
+    /* Light arrow    */ DMG_ENTRY(2, EN_JSO_DMGEFF_LIGHT_ORB),
+    /* Goron spikes   */ DMG_ENTRY(1, EN_JSO_DMGEFF_NONE),
+    /* Deku spin      */ DMG_ENTRY(0, EN_JSO_DMGEFF_STUN),
+    /* Deku bubble    */ DMG_ENTRY(1, EN_JSO_DMGEFF_NONE),
+    /* Deku launch    */ DMG_ENTRY(2, EN_JSO_DMGEFF_NONE),
+    /* UNK_DMG_0x12   */ DMG_ENTRY(0, EN_JSO_DMGEFF_STUN),
+    /* Zora barrier   */ DMG_ENTRY(0, EN_JSO_DMGEFF_ELECTRIC_STUN),
+    /* Normal shield  */ DMG_ENTRY(0, EN_JSO_DMGEFF_IMMUNE),
+    /* Light ray      */ DMG_ENTRY(0, EN_JSO_DMGEFF_IMMUNE),
+    /* Thrown object  */ DMG_ENTRY(1, EN_JSO_DMGEFF_NONE),
+    /* Zora punch     */ DMG_ENTRY(1, EN_JSO_DMGEFF_NONE),
+    /* Spin attack    */ DMG_ENTRY(1, EN_JSO_DMGEFF_NONE),
+    /* Sword beam     */ DMG_ENTRY(0, EN_JSO_DMGEFF_IMMUNE),
+    /* Normal Roll    */ DMG_ENTRY(0, EN_JSO_DMGEFF_IMMUNE),
+    /* UNK_DMG_0x1B   */ DMG_ENTRY(0, EN_JSO_DMGEFF_IMMUNE),
+    /* UNK_DMG_0x1C   */ DMG_ENTRY(0, EN_JSO_DMGEFF_IMMUNE),
+    /* Unblockable    */ DMG_ENTRY(0, EN_JSO_DMGEFF_IMMUNE),
+    /* UNK_DMG_0x1E   */ DMG_ENTRY(0, EN_JSO_DMGEFF_IMMUNE),
+    /* Powder Keg     */ DMG_ENTRY(1, EN_JSO_DMGEFF_NONE),
+};
+
+static ColliderCylinderInit sCylinderInit = {
+    {
+        COL_MATERIAL_NONE,
+        AT_ON | AT_TYPE_ENEMY,
+        AC_ON | AC_HARD | AC_TYPE_PLAYER,
+        OC1_ON | OC1_TYPE_ALL,
+        OC2_TYPE_1,
+        COLSHAPE_CYLINDER,
+    },
+    {
+        ELEM_MATERIAL_UNK0,
+        { 0xF7CFFFFF, 0x08, 0x04 },
+        { 0xF7CFFFFF, 0x00, 0x00 },
+        ATELEM_ON | ATELEM_SFX_NORMAL,
+        ACELEM_ON,
+        OCELEM_ON,
+    },
+    { 22.0f, 55.0f, 0.0f, { 0.0f, 0.0f, 0.0f } },
+};
+
+static ColliderQuadInit sQuadInit = {
+    {
+        COL_MATERIAL_NONE,
+        AT_ON | AT_TYPE_ENEMY,
+        AC_NONE,
+        OC1_NONE,
+        OC2_NONE,
+        COLSHAPE_QUAD,
+    },
+    {
+        ELEM_MATERIAL_UNK0,
+        { 0xF7CFFFFF, 0x04, 0x08 },
+        { 0x00000000, 0x00, 0x00 },
+        ATELEM_ON | ATELEM_SFX_NORMAL | ATELEM_UNK7,
+        ACELEM_NONE,
+        OCELEM_NONE,
+    },
+    { { { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } } },
+};
+
+// These text IDs are the ones common to all Garos, regardless of which hint they provide. This includes their dialogue
+// during their intro cutscene, as well as most of their dialogue when they are defeated.
+static u16 sTextIds[] = {
+    0x1396,
+    0x1397,
+    0x1398,
+    0x1399,
+};
+
+static AnimationHeader* sAnimations[EN_JSO_ANIM_MAX] = {
+    OBJECT_JSO_ANIM_APPEAR,       // EN_JSO_ANIM_APPEAR
+    OBJECT_JSO_ANIM_IDLE,         // EN_JSO_ANIM_IDLE
+    OBJECT_JSO_ANIM_BOUNCE,       // EN_JSO_ANIM_BOUNCE
+    OBJECT_JSO_ANIM_GUARD,        // EN_JSO_ANIM_GUARD
+    OBJECT_JSO_ANIM_DASH_ATTACK,  // EN_JSO_ANIM_DASH_ATTACK
+    OBJECT_JSO_ANIM_SLASH_START,  // EN_JSO_ANIM_SLASH_START
+    OBJECT_JSO_ANIM_SLASH_LOOP,   // EN_JSO_ANIM_SLASH_LOOP
+    OBJECT_JSO_ANIM_KNOCKED_BACK, // EN_JSO_ANIM_KNOCKED_BACK
+    OBJECT_JSO_ANIM_COWER,        // EN_JSO_ANIM_COWER
+    OBJECT_JSO_ANIM_DAMAGED,      // EN_JSO_ANIM_DAMAGED
+    OBJECT_JSO_ANIM_JUMP_BACK,    // EN_JSO_ANIM_JUMP_BACK
+    OBJECT_JSO_ANIM_FALL_DOWN,    // EN_JSO_ANIM_FALL_DOWN
+    OBJECT_JSO_ANIM_18,           // MM3D's 13th
+};
+
+static u8 sAnimationModes[EN_JSO_ANIM_MAX] = {
+    ANIMMODE_ONCE, // EN_JSO_ANIM_APPEAR
+    ANIMMODE_LOOP, // EN_JSO_ANIM_IDLE
+    ANIMMODE_LOOP, // EN_JSO_ANIM_BOUNCE
+    ANIMMODE_ONCE, // EN_JSO_ANIM_GUARD
+    ANIMMODE_ONCE, // EN_JSO_ANIM_DASH_ATTACK
+    ANIMMODE_ONCE, // EN_JSO_ANIM_SLASH_START
+    ANIMMODE_LOOP, // EN_JSO_ANIM_SLASH_LOOP
+    ANIMMODE_ONCE, // EN_JSO_ANIM_KNOCKED_BACK
+    ANIMMODE_LOOP, // EN_JSO_ANIM_COWER
+    ANIMMODE_LOOP, // EN_JSO_ANIM_DAMAGED
+    ANIMMODE_ONCE, // EN_JSO_ANIM_JUMP_BACK
+    ANIMMODE_ONCE, // EN_JSO_ANIM_FALL_DOWN
+    ANIMMODE_LOOP, // MM3D's 13th
+};
+
+#ifdef NON_MATCHING
+// MM3D's model setup: 20 afterimage skeletons, each with a model allocated at z_en_jso.cpp(354), blure inits of
+// 616 bytes with 12-frame elements (mm's 8); EnJso_SetupIntroCutscene inlined. Not attempted for a match.
+void EnJso_Init(Actor* thisx, PlayState* play) {
+    EnJso* self = (EnJso*)thisx;
+    EffectBlureInit1 rightSwordBlureInit;
+    EffectBlureInit1 leftSwordBlureInit;
+    ZARInfo* zarInfo;
+    s32 i;
+
+    self->actor.hintId = 23; // mm's TATL_HINT_ID_GARO
+    self->actor.attentionRangeType = ATTENTION_RANGE_5;
+    self->actor.colChkInfo.mass = 80;
+    self->actor.colChkInfo.health = 3;
+    ActorShape_Init(&self->actor.shape, 0.0f, ActorShadow_DrawCircle, 0.0f);
+    self->actor.colChkInfo.damageTable = &sDamageTable;
+    self->actor.shape.shadowScale = 0.0f;
+    FUN_00222064(&self->actor, play, &self->skelAnime, 0, (s32)OBJECT_JSO_ANIM_APPEAR, (s32)self->jointTable,
+                 (s32)self->morphTable, EN_JSO_LIMB_COUNT);
+
+    zarInfo = Actor_GetObjectZARInfo(&self->actor, play);
+    for (i = 0; i < EN_JSO_AFTERIMAGE_COUNT; i++) {
+        void* model = FUN_001df978(DAT_0072f7f0, 0x59C, LOC_z_en_jso_cpp_354);
+
+        if (model != NULL) {
+            model = FUN_001d7194(model);
+        }
+        self->afterimageModels[i] = model;
+        *(void**)self->afterimageModels[i] = FUN_001da234();
+        FUN_0046bf14(zarInfo, play, &self->afterimageSkelAnime[i].skelAnime, ZARInfo_GetCMBByIndex(zarInfo, 0, 1),
+                     self->afterimageModels[i], OBJECT_JSO_ANIM_APPEAR,
+                     self->afterimageJointTable[(i + 1) % EN_JSO_AFTERIMAGE_COUNT],
+                     self->afterimageMorphTable[(i + 1) % EN_JSO_AFTERIMAGE_COUNT], EN_JSO_LIMB_COUNT);
+    }
+
+    CopyF32(&self->actor.focus.pos.x, &self->actor.world.pos.x);
+    CopyF32(&self->actor.focus.pos.y, &self->actor.world.pos.y);
+    CopyF32(&self->actor.focus.pos.z, &self->actor.world.pos.z);
+    Collider_InitAndSetCylinder(play, &self->bodyCollider, &self->actor, &sCylinderInit);
+    Collider_InitAndSetQuad(play, &self->rightSwordCollider, &self->actor, &sQuadInit);
+    Collider_InitAndSetQuad(play, &self->leftSwordCollider, &self->actor, &sQuadInit);
+
+    rightSwordBlureInit.p1StartColor[0] = leftSwordBlureInit.p1StartColor[0] = rightSwordBlureInit.p1StartColor[1] =
+        leftSwordBlureInit.p1StartColor[1] = rightSwordBlureInit.p1StartColor[2] = leftSwordBlureInit.p1StartColor[2] =
+            rightSwordBlureInit.p1StartColor[3] = leftSwordBlureInit.p1StartColor[3] =
+                rightSwordBlureInit.p2StartColor[0] = leftSwordBlureInit.p2StartColor[0] =
+                    rightSwordBlureInit.p2StartColor[1] = leftSwordBlureInit.p2StartColor[1] =
+                        rightSwordBlureInit.p2StartColor[2] = leftSwordBlureInit.p2StartColor[2] =
+                            rightSwordBlureInit.p1EndColor[0] = leftSwordBlureInit.p1EndColor[0] =
+                                rightSwordBlureInit.p1EndColor[1] = leftSwordBlureInit.p1EndColor[1] =
+                                    rightSwordBlureInit.p1EndColor[2] = leftSwordBlureInit.p1EndColor[2] =
+                                        rightSwordBlureInit.p2EndColor[0] = leftSwordBlureInit.p2EndColor[0] =
+                                            rightSwordBlureInit.p2EndColor[1] = leftSwordBlureInit.p2EndColor[1] =
+                                                rightSwordBlureInit.p2EndColor[2] = leftSwordBlureInit.p2EndColor[2] =
+                                                    255;
+    leftSwordBlureInit.p2StartColor[3] = rightSwordBlureInit.p2StartColor[3] = 64;
+    rightSwordBlureInit.p1EndColor[3] = leftSwordBlureInit.p1EndColor[3] = rightSwordBlureInit.p2EndColor[3] =
+        leftSwordBlureInit.p2EndColor[3] = 0;
+    rightSwordBlureInit.elemDuration = leftSwordBlureInit.elemDuration = 12;
+    rightSwordBlureInit.unkFlag = leftSwordBlureInit.unkFlag = 0;
+    rightSwordBlureInit.calcMode = leftSwordBlureInit.calcMode = 2;
+    rightSwordBlureInit.play = leftSwordBlureInit.play = play;
+    rightSwordBlureInit.unk_264 = leftSwordBlureInit.unk_264 = 11;
+
+    Effect_Add(play, &self->rightSwordBlureIndex, EFFECT_BLURE1, 0, 0, &rightSwordBlureInit);
+    Effect_Add(play, &self->leftSwordBlureIndex, EFFECT_BLURE1, 0, 0, &leftSwordBlureInit);
+
+    self->actor.gravity = -3.0f;
+    self->scale = 0.035f;
+    self->actor.flags |= ACTOR_FLAG_LOCK_ON_DISABLED;
+    self->hintType = EN_JSO_GET_HINT_TYPE(&self->actor);
+    self->introCsType = self->hintType & EN_JSO_INTRO_SCALE_UP;
+
+    // EnJso_SetupIntroCutscene
+    self->csId = ((EnEncount3*)self->actor.parent)->csId;
+    self->swordState = EN_JSO_SWORD_STATE_NONE_DRAWN;
+    self->action = EN_JSO_ACTION_INTRO_CUTSCENE;
+    self->actor.flags |= ACTOR_FLAG_FREEZE_EXCEPTION;
+    self->actionFunc = EnJso_IntroCutscene;
+}
+
+#endif
 
 #ifdef NON_MATCHING
 // 3 words off: the velocity.y > 0.0f test loads velocity.y into s0 and 0.0f into s1, the game the other way round;
@@ -110,8 +330,9 @@ void EnJso_SetupCirclePlayer(EnJso* self, PlayState* play) {
 }
 
 #ifdef NON_MATCHING
-// 3 words off: the game loads 200.0f before it adds circlingAngularVelocity to circlingAngle, armcc after the
-// Math_SinS call.
+// 126 words off: the game inlines EnJso_SetupReappear here, armcc not once EnJso_FallDownAndTalk (its second caller,
+// which the game calls it from out of line too) is in the file; without that caller it is 3 off: the game loads
+// 200.0f before it adds circlingAngularVelocity to circlingAngle, armcc after the Math_SinS call.
 static void EnJso_SetupSpinBeforeAttack(EnJso* self) {
     EnJso_ChangeAnim(self, EN_JSO_ANIM_DASH_ATTACK);
     self->actor.speed = 10.0f;
@@ -174,7 +395,8 @@ void EnJso_CirclePlayer(EnJso* self, PlayState* play) {
 #endif
 
 #ifdef NON_MATCHING
-// 2 words off: the game sets up the FUN_00224540 call's mtx argument before its src, armcc the other way round.
+// 2 words off: the game sets up the FUN_00224540 call's mtx argument (r1) before its src (r2), armcc the other way
+// round.
 static void EnJso_SetupKnockedBack(EnJso* self) {
     EnJso_ChangeAnim(self, EN_JSO_ANIM_KNOCKED_BACK);
     self->actor.speed = 0.0f;
@@ -241,6 +463,21 @@ void EnJso_Slash(EnJso* self, PlayState* play) {
 }
 #endif
 
+#ifdef NON_MATCHING
+// 23 words off (36 words, the game's 27): armcc inlines EnJso_SetupCirclePlayer here, the game calls it.
+void EnJso_WaitAfterSlash(EnJso* self, PlayState* play) {
+    if (self->timer == 0) {
+        self->attackTimer = FUN_001f7488(30, 30);
+        self->bodyCollider.base.colMaterial = COL_MATERIAL_NONE;
+        self->bodyCollider.base.acFlags |= AC_HARD;
+        self->slashHitSomething = false;
+        sIsAttacking = false;
+        self->isAttacking = false;
+        EnJso_SetupCirclePlayer(self, play);
+    }
+}
+#endif
+
 void EnJso_Stunned(EnJso* self, PlayState* play) {
     if (self->drawDmgEffType == ACTOR_DRAW_DMGEFF_FROZEN_SFX) {
         if ((self->drawDmgEffAlpha != 0) && (self->drawDmgEffAlpha < 90)) {
@@ -274,6 +511,46 @@ void EnJso_SetupJumpBack(EnJso* self) {
 
     self->actor.world.rot.y += 0x8000;
     self->actionFunc = EnJso_JumpBack;
+}
+
+void EnJso_Damaged(EnJso* self, PlayState* play) {
+    if (self->actor.velocity.y > 0.0f) {
+        return;
+    }
+
+    if ((self->actor.colorFilterTimer == 0) && (self->actor.bgCheckFlags & BGCHECKFLAG_GROUND)) {
+        EnJso_SetupJumpBack(self);
+    }
+}
+
+void EnJso_Guard(EnJso* self, PlayState* play) {
+    f32 curFrame = FUN_004ab850(&self->skelAnime);
+
+    if (curFrame >= self->animEndFrame) {
+        self->isGuarding = false;
+
+        if (self->isAttacking) {
+            self->isAttacking = false;
+            sIsAttacking = false;
+        }
+
+        EnJso_SetupCirclePlayer(self, play);
+    }
+}
+
+static void EnJso_SetupCower(EnJso* self) {
+    EnJso_ChangeAnim(self, EN_JSO_ANIM_COWER);
+    self->action = EN_JSO_ACTION_COWER;
+    self->timer = 45;
+    self->actionFunc = EnJso_Cower;
+}
+
+void EnJso_KnockedBack(EnJso* self, PlayState* play) {
+    f32 curFrame = FUN_004ab850(&self->skelAnime);
+
+    if (curFrame >= self->animEndFrame) {
+        EnJso_SetupCower(self);
+    }
 }
 
 void EnJso_JumpBack(EnJso* self, PlayState* play) {
@@ -328,4 +605,141 @@ void EnJso_Dead(EnJso* self, PlayState* play) {
         EnJso_SetupFallDownAndTalk(self, play);
     }
 }
+
+void EnJso_FallDownAndTalk(EnJso* self, PlayState* play) {
+    Player* player;
+    f32 yDistToPlayer;
+
+    if (FUN_0022dc60(&self->skelAnime, 8.0f, 2.0f / 3)) {
+        self->unk_B3F6 = true;
+    }
+
+    if (!self->unk_B408 || Play_InCsMode(play) || !FUN_001df924(MessageMgr_Get()->window)) {
+        return;
+    }
+
+    player = GET_PLAYER(play);
+    yDistToPlayer = fabsf(player->actor.world.pos.y - self->actor.world.pos.y);
+    if ((yDistToPlayer < 60.0f) ||
+        ((GET_PLAYER_FORM != PLAYER_FORM_FIERCE_DEITY) && (player->av1.actionVar1 == 1) && (yDistToPlayer < 120.0f))) {
+        self->actor.textId = sTextIds[self->textIndex];
+        Message_StartTextbox(play, self->actor.textId, &self->actor);
+        player->stateFlags1 |= PLAYER_STATE1_10000000;
+        play->actorCtx.flags &= ~ACTORCTX_FLAG_2;
+        FUN_00231fc8(player, 16);
+        FUN_0020b9ec(play->unk_CCC4, 0);
+        player->actor.freezeTimer = 5;
+        self->actor.flags |= ACTOR_FLAG_LOCK_ON_DISABLED;
+        self->actionFunc = EnJso_TellHint;
+    } else {
+        EnJso_SetupReappear(self, play);
+    }
+}
+
+#ifdef NON_MATCHING
+// MM3D's: the sword quads and blure points come from a copy of the limb's matrix (FUN_001fe8a0, FUN_0020bba4 and
+// FUN_00224540) where mm uses the matrix stack, the body parts are the matrix's translation, and MM3D's limb indices
+// (2, 13, 15, 16 and 18 where mm has 12, 14, 16, 17 and 19). The function-local offsets are built on first use. Not
+// attempted for a match.
+void EnJso_PostLimbDraw(PlayState* play, s32 limbIndex, MtxF* mtx, Actor* thisx) {
+    static Vec3fCtor sSwordTipOffset(1600.0f, 0.0f, 0.0f);
+    static Vec3fCtor sSwordBaseOffset(0.0f, 0.0f, 0.0f);
+    static Vec3fCtor sSwordTipQuadOffset(1700.0f, 0.0f, 0.0f);
+    static Vec3fCtor sSwordBaseQuadOffset(0.0f, 0.0f, 0.0f);
+    EnJso* self = (EnJso*)thisx;
+    Vec3f translation;
+    MtxF swordMtx;
+    Vec3f swordTipPos;
+    Vec3f swordBasePos;
+
+    if (limbIndex == EN_JSO_LIMB_LEFT_SWORD) {
+        FUN_001fe8a0(&swordMtx, mtx);
+        if (self->swordState == EN_JSO_SWORD_STATE_KNOCKED_OUT_OF_HANDS) {
+            FUN_004a27b4(&self->actor, play, 15, limbIndex, mtx, 0, self->unk_B404);
+        }
+
+        translation.x = translation.y = translation.z = 0.0f;
+        FUN_0020bba4(&swordMtx, &swordMtx, &translation);
+        Math_Vec3f_Copy(&self->leftSwordCollider.dim.quad[3], &self->leftSwordCollider.dim.quad[1]);
+        Math_Vec3f_Copy(&self->leftSwordCollider.dim.quad[2], &self->leftSwordCollider.dim.quad[0]);
+        FUN_00224540(&self->leftSwordCollider.dim.quad[1], &swordMtx, &sSwordTipQuadOffset);
+        FUN_00224540(&self->leftSwordCollider.dim.quad[0], &swordMtx, &sSwordBaseQuadOffset);
+        Collider_SetQuadVertices(&self->leftSwordCollider, &self->leftSwordCollider.dim.quad[0],
+                                 &self->leftSwordCollider.dim.quad[1], &self->leftSwordCollider.dim.quad[2],
+                                 &self->leftSwordCollider.dim.quad[3]);
+        FUN_00224540(&swordTipPos, &swordMtx, &sSwordTipOffset);
+        FUN_00224540(&swordBasePos, &swordMtx, &sSwordBaseOffset);
+
+        if (((self->action == EN_JSO_ACTION_SLASH) || (self->action == EN_JSO_ACTION_DASH_ATTACK)) &&
+            !self->disableBlure) {
+            FUN_0023004c(Effect_GetByIndex(self->leftSwordBlureIndex), &swordTipPos, &swordBasePos);
+        } else if (self->disableBlure == true) {
+            FUN_0045189c(Effect_GetByIndex(self->leftSwordBlureIndex));
+        }
+    } else if (limbIndex == EN_JSO_LIMB_RIGHT_SWORD) {
+        FUN_001fe8a0(&swordMtx, mtx);
+        if (self->swordState == EN_JSO_SWORD_STATE_KNOCKED_OUT_OF_HANDS) {
+            FUN_004a27b4(&self->actor, play, 15, limbIndex, mtx, 0, self->unk_B404);
+            self->swordState = EN_JSO_SWORD_STATE_NONE_DRAWN;
+        }
+
+        translation.x = translation.y = translation.z = 0.0f;
+        FUN_0020bba4(&swordMtx, &swordMtx, &translation);
+        Math_Vec3f_Copy(&self->rightSwordCollider.dim.quad[3], &self->rightSwordCollider.dim.quad[1]);
+        Math_Vec3f_Copy(&self->rightSwordCollider.dim.quad[2], &self->rightSwordCollider.dim.quad[0]);
+        FUN_00224540(&self->rightSwordCollider.dim.quad[1], &swordMtx, &sSwordTipQuadOffset);
+        FUN_00224540(&self->rightSwordCollider.dim.quad[0], &swordMtx, &sSwordBaseQuadOffset);
+        Collider_SetQuadVertices(&self->rightSwordCollider, &self->rightSwordCollider.dim.quad[0],
+                                 &self->rightSwordCollider.dim.quad[1], &self->rightSwordCollider.dim.quad[2],
+                                 &self->rightSwordCollider.dim.quad[3]);
+        FUN_00224540(&swordTipPos, &swordMtx, &sSwordTipOffset);
+        FUN_00224540(&swordBasePos, &swordMtx, &sSwordBaseOffset);
+
+        if (((self->action == EN_JSO_ACTION_SLASH) || (self->action == EN_JSO_ACTION_DASH_ATTACK)) &&
+            !self->disableBlure) {
+            FUN_0023004c(Effect_GetByIndex(self->rightSwordBlureIndex), &swordTipPos, &swordBasePos);
+        } else if (self->disableBlure == true) {
+            FUN_0045189c(Effect_GetByIndex(self->rightSwordBlureIndex));
+            self->disableBlure = false;
+        }
+    } else if (!((limbIndex == 7) || (limbIndex == 11) || (limbIndex == 8) || (limbIndex == 9) || (limbIndex == 10) ||
+                 (limbIndex == 2) || (limbIndex == 16) || (limbIndex == 18) || (limbIndex == 13) ||
+                 (limbIndex == 15))) {
+        return;
+    }
+
+    CopyF32(&self->bodyPartsPos[self->bodyPartIndex].x, &mtx->mf[0][3]);
+    CopyF32(&self->bodyPartsPos[self->bodyPartIndex].y, &mtx->mf[1][3]);
+    CopyF32(&self->bodyPartsPos[self->bodyPartIndex].z, &mtx->mf[2][3]);
+    self->bodyPartIndex++;
+    if (self->bodyPartIndex >= EN_JSO_BODYPART_MAX) {
+        self->bodyPartIndex = 0;
+    }
+}
+#endif
+
+#ifdef NON_MATCHING
+// 16 words off: the game reads animEndFrame back for the Animation_Change call after the isSlashStart stores
+// (r0 still holding self + 0x1400, the stores' values in r2 and r1); armcc keeps the converted frame in s2.
+void EnJso_ChangeAnim(EnJso* self, s32 animIndex) {
+    f32 morphFrames = -4.0f;
+    f32 playSpeed = 1.0f;
+
+    self->animEndFrame = FUN_00240c0c(&self->skelAnime, sAnimations[animIndex]);
+    if ((animIndex == EN_JSO_ANIM_GUARD) || (animIndex == EN_JSO_ANIM_DAMAGED)) {
+        morphFrames = 0.0f;
+    } else if ((animIndex == EN_JSO_ANIM_KNOCKED_BACK) || (animIndex == EN_JSO_ANIM_JUMP_BACK)) {
+        morphFrames = 0.0f;
+    }
+
+    self->isSlashStart = false;
+    if (animIndex == EN_JSO_ANIM_SLASH_START) {
+        playSpeed = 1.5f;
+        self->isSlashStart = true;
+    }
+
+    FUN_0046bf8c(&self->skelAnime, sAnimations[animIndex], playSpeed, 0.0f, self->animEndFrame,
+                 sAnimationModes[animIndex], morphFrames);
+}
+#endif
 }

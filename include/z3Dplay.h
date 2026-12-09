@@ -11,6 +11,7 @@
 #include "z3Dmessage.h"
 #include "z3Dbgcheck.h"
 #include "z3Dcollision.h"
+#include "z3Dlight.h"
 
 // An entrance is scene << 9 | spawn << 4 | layer; a statue's entrance has layer 0.
 #define ENTRANCE_LAYER_MASK 0xF
@@ -21,8 +22,10 @@
 #define TRANS_TYPE_FADE_BLACK 2
 #define TRANS_TYPE_FADE_WHITE 3
 #define TRANS_TYPE_FADE_BLACK_SLOW 6
+#define TRANS_TYPE_38 38
 #define LENS_MODE_SHOW_ACTORS 0 // PlayState.lensMode: the room's lens-hidden actors show without the Lens
 #define TRANS_TYPE_86 86
+#define TRANS_TYPE_64 64
 
 // An entrance: the scene's entrance group and the spawn in it; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
 // include/z64scene.h, with the scenes MM3D's C names.
@@ -150,7 +153,9 @@ typedef struct PlayState {
     /* 0x05A0 */ Camera subCameras[CAMERA_COUNT - 1];
     /* 0x0A68 */ Camera* cameraPtrs[CAMERA_COUNT]; // the main camera first
     /* 0x0A78 */ int16_t activeCamId;              // the index of the camera the view follows
-    /* 0x0A7A */ char unk_0A7A[0x36];
+    /* 0x0A7A */ char unk_0A7A[0xE];
+    /* 0x0A88 */ LightContext lightCtx; // FUN_001e77c4's second argument
+    /* 0x0AA0 */ char unk_0AA0[0x10];
     /* 0x0AB0 */ CollisionContext colCtx; // Camera_GetFloorYLayer
     /* 0x20B0 */ ActorContext actorCtx;
     /* 0x238C */ char unk_238C[0x1C];
@@ -248,12 +253,19 @@ typedef struct PlayState {
     /* 0xC860 */ TransitionContext transitionCtx;
     /* 0xCA98 */ char unk_CA98[0x14];
     /* 0xCAAC */ TransitionFade transitionFadeFlash; // drawn by TransitionFade_Draw after the transition
-    /* 0xCAB8 */ char unk_CAB8[0x290];
+    /* 0xCAB8 */ char unk_CAB8[0x20C];
+    /* 0xCCC4 */ void* unk_CCC4; // MM3D's: EnJso_FallDownAndTalk hands it to FUN_0020b9ec
+    /* 0xCCC8 */ char unk_CCC8[0x80];
     /* 0xCD48 */ f32 kafeiControlStickMagnitude; // where MM3D keeps EnTest3's file-level sKafeiControlStickMagnitude
     /* 0xCD4C */ s16 kafeiControlStickAngle;     // where MM3D keeps EnTest3's file-level sKafeiControlStickAngle
     /* 0xCD4E */ char unk_CD4E[0x4];
     /* 0xCD52 */ s8 sakonHideoutPhase; // where MM3D keeps EnTest3's file-level sSakonHideoutPhase
-    /* 0xCD53 */ char unk_CD53[0x1D];
+    /* 0xCD53 */ char unk_CD53[0xC];
+    /* 0xCD5F */ u8 grassUnitInitialized;           // where MM3D keeps ObjGrassUnit's file-level sInitialized
+    /* 0xCD60 */ struct ObjGrass* grassManager;     // where MM3D keeps ObjGrassUnit's file-level sGrassManager
+    /* 0xCD64 */ struct ObjGrassCarry* grassCarry0; // where MM3D keeps ObjGrassUnit's file-level sGrassCarry0
+    /* 0xCD68 */ struct ObjGrassCarry* grassCarry1; // where MM3D keeps ObjGrassUnit's file-level sGrassCarry1
+    /* 0xCD6C */ char unk_CD6C[0x4];
     /* 0xCD70 */ s32 unk_CD70; // where MM3D keeps BgSinkaiKabe's file-level sCurrentPythonIndex, the next Deep Python's
     /* 0xCD74 */ char unk_CD74[0x8];
     /* 0xCD7C */ s32 D_809C6100; // where MM3D keeps EnBomBowlMan's file-level D_809C6100
@@ -265,7 +277,13 @@ typedef struct PlayState {
     /* 0xCD92 */ s16 rotSpeedY;       // where MM3D keeps EnKusa's file-level rotSpeedY
     /* 0xCD94 */ s16 D_809366B0;      // where MM3D keeps EnKusa's file-level D_809366B0, the bushes' count
     /* 0xCD96 */ u8 D_809366B4;       // where MM3D keeps EnKusa's file-level D_809366B4, sway not yet set
-    /* 0xCD97 */ char unk_CD97[0x29];
+    /* 0xCD97 */ u8 unk_CD97;         // MM3D's: func_808B90CC (DoorWarp1) sets it as the warp opens
+    /* 0xCD98 */ char unk_CD98[0x10];
+    /* 0xCDA8 */ s16 kibakoRotXTarget; // where MM3D keeps ObjKibako's file-level D_80927380, the thrown crate's spin
+    /* 0xCDAA */ s16 kibakoRotX;       // where MM3D keeps ObjKibako's file-level D_80927384
+    /* 0xCDAC */ s16 kibakoRotYTarget; // where MM3D keeps ObjKibako's file-level D_80927388
+    /* 0xCDAE */ s16 kibakoRotY;       // where MM3D keeps ObjKibako's file-level D_8092738C
+    /* 0xCDB0 */ char unk_CDB0[0x10];
     /* 0xCDC0 */ s32 unk_CDC0; // where MM3D keeps EnLookNuts's file-level D_80A6862C, a guard has caught the player
     /* 0xCDC4 */ char unk_CDC4[0x8];
     /* 0xCDCC */ s32 unk_CDCC; // where MM3D keeps EnGuardNuts's file-level D_80ABBE20, the guards' shared state
@@ -283,7 +301,8 @@ typedef struct PlayState {
     /* 0xCE04 */ s32 unk_CE04; // where MM3D keeps EnEncount3's file-level D_809AD810, a Garo is out
     /* 0xCE08 */ char unk_CE08[0x2];
     /* 0xCE0A */ s16 unk_CE0A[2]; // where MM3D keeps BgDblueMovebg's file-level sCsIdList, its cutscene ids
-    /* 0xCE0E */ char unk_CE0E[0x8];
+    /* 0xCE0E */ char unk_CE0E[0x6];
+    /* 0xCE14 */ s16 unk_CE14; // where MM3D keeps EnInsect's file-level sCaughtCount, the bugs caught this frame
     /* 0xCE16 */ ObjHansuiBssStruct D_80B9DED8; // where MM3D keeps ObjHunsui's file-level D_80B9DED8
     /* 0xCE19 */ char unk_CE19[0xB];
     /* 0xCE24 */ s32 unk_CE24; // where MM3D keeps ObjNozoki's file-level D_80BA36B0, the wall has closed once
@@ -309,6 +328,9 @@ typedef struct PlayState {
     /* 0xF07C */ s32 sCurrentRing; // where MM3D keeps EnTwig's file-level sCurrentRing, the ring to fly through
     /* 0xF080 */ s16 sRingCount;   // and the race's ring count (EnTwig's sRingCount)
     /* 0xF082 */ s16 sRingNotCollected[25]; // and EnTwig's sRingNotCollected
+    /* 0xF0B4 */ char unk_F0B4[0x18];
+    /* 0xF0CC */ struct Actor* D_80B5E884; // where MM3D keeps EnOt's file-level D_80B5E884, the first seahorse
+    /* 0xF0D0 */ struct EnOt* D_80B5E888;  // and EnOt's D_80B5E888, the seahorse waiting to be paired
 } PlayState;
 
 // From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64play.h.

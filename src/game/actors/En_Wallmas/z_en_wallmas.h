@@ -59,6 +59,7 @@ typedef struct EnWallmas {
     /* 0x8DC */ ColliderCylinder collider;
 } EnWallmas;
 
+void EnWallmas_Destroy(Actor* thisx, PlayState* play);              // 0x405B04
 void EnWallmas_TimerInit(EnWallmas* self, PlayState* play);         // 0x30BE94
 void EnWallmas_TakePlayer(EnWallmas* self, PlayState* play);        // 0x24DC60
 void EnWallmas_WaitForProximity(EnWallmas* self, PlayState* play);  // 0x251188

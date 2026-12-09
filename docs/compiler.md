@@ -399,8 +399,9 @@ each, all in engine code; they may be statics of one file's inline functions.
 
 A file-scope object built by a constructor (`static Vec3fCtor sEnSnowmanDustVelocity(0.0f, 1.5f, 0.0f);`)
 has no guard: armcc builds it in a static-constructor function of the file, `__sti___<n>_<file>_<hash>`
-(`__sti___16_z_en_snowman_cpp_2df35dae`; the hash stays the same when the file's contents or directory
-change), in a section `i.__sti___...` like any function, and puts a pointer to it in the file's
+(`__sti___16_z_en_snowman_cpp_b44da2cb`; the hash follows the file's first function, so it changed when `z_en_snowman.cpp` was ported
+whole, and the object compiled without the NON_MATCHING context names the same constructor differently when
+that function is context; compile.py does not count it a context function then), in a section `i.__sti___...` like any function, and puts a pointer to it in the file's
 `.init_array` (one word, relocated `R_ARM_TARGET1`). At start-up `__cpp_initialize__aeabi_` (`0x1009E0`)
 calls every entry of the game's table, 144 self-relative words from `0x64AAE8` to `0x64AD28`, in link order
 (not address order). The game's static constructors sit together from about `0x618A48` to `0x61B800`,
@@ -409,7 +410,7 @@ after its other code.
 `compile.py` places both:
 
 - the `__sti___` function by its name in `symbols/functions.csv`, like any function
-  (`0061a054,__sti___16_z_en_snowman_cpp_2df35dae`);
+  (`0061a054,__sti___16_z_en_snowman_cpp_b44da2cb`);
 - the `.init_array` word at the table entry that points to that function's address, linked with
   `--target1-rel` so that `ld` writes it self-relative as armlink did, and checked like `.data`.
 

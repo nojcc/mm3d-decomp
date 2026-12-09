@@ -17,7 +17,10 @@
  * EnWallmas_SetupDamage's color filter is 160 for 21 frames (mm 255 for 20). EnWallmas_JumpToCeiling (0x33673C)
  * and EnWallmas_Cooldown (0x3BB768) are byte-identical in the game, as in mm; EnWallmas_Walk's literal pool
  * names the first and EnWallmas_Damage's the second.
+ * EnWallmas_Destroy frees the skeleton (FUN_001fd148) and the model (func_0048E654) after mm's body (MM3D only); its
+ * Collider_DestroyCylinder call is the game's `mov r0, #1` (armlink's --inline).
  * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6). */
+#include "game/actors/En_Encount1/z_en_encount1.h"
 #include "game/actors/En_Wallmas/z_en_wallmas.h"
 
 extern "C" {
@@ -319,4 +322,20 @@ void EnWallmas_Drop(EnWallmas* self, PlayState* play) {
     }
 }
 #endif
+
+void EnWallmas_Destroy(Actor* thisx, PlayState* play) {
+    EnWallmas* self = (EnWallmas*)thisx;
+
+    Collider_DestroyCylinder(play, &self->collider);
+
+    if (self->actor.parent != NULL) {
+        EnEncount1* encount1 = (EnEncount1*)self->actor.parent;
+
+        if ((encount1->actor.update != NULL) && (encount1->spawnActiveCount > 0)) {
+            encount1->spawnActiveCount--;
+        }
+    }
+    FUN_001fd148(&self->skelAnime);
+    func_0048E654(&self->model);
+}
 }

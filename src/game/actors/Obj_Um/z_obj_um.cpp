@@ -4,8 +4,22 @@
  * Function body as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's: an empty path returns
  * sp3C (0 there, as mm's 0), the last-point test is pointIndex == count - 1 (mm's pointIndex + 1 == count), and the
  * donkey is read as the Actor it is. ObjUm_RotatePlayerView is static (MM3D inlines it). The Lib_SegmentedToVirtual
- * call is the one word armlink turns into a nop. */
+ * call is the one word armlink turns into a nop.
+ * Also MM3D's: ObjUm_RanchWaitPathFinished (inlined in func_80B7A070) adds 667 to wheelRot (mm's 1000, 2/3 at
+ * 30 fps) and sets gCommonData's nextTransitionType to TRANS_TYPE_64 (mm's TRANS_TYPE_FADE_WHITE) and play->unk_C535
+ * to 0; func_80B7ABE4 likewise adds 667; func_80B7AB78 and func_80B7ABE4 compare lastTime with CURRENT_TIME (mm
+ * compares CURRENT_TIME with lastTime); ObjUm_StartCs also sets OBJ_UM_FLAG_4000 (MM3D only); CutsceneManager_IsNext
+ * and CutsceneManager_Queue take MM3D's second argument; mm's play->msgCtx.currentTextId is
+ * Message_GetCurrentTextId() (include/z3Dmessage.h). ObjUm_ChangeAnim plays MM3D's animation indices, morphs over 6
+ * frames (mm's 3) from the look-back animation to the idle one, and drops mm's fake sUmAnims[0] test; sUmAnims is
+ * placed at its address (symbols/data.csv). ObjUm_SetupAction, ObjUm_RotatePlayer, func_80B79524 and
+ * ObjUm_RanchWaitPathFinished are static (MM3D inlines them). func_80B7A070, func_80B7ABE4 and ObjUm_ChangeAnim are
+ * context (NON_MATCHING); ObjUm_ChangeAnim is 6 words off: the game reaches sUmAnims[3 - animIndex] in the look-back
+ * branch from a second literal, &sUmAnims[3], where armcc folds it into sUmAnims (its two play-speed stores are
+ * FUN_004f7144, which the linker inlines).
+ */
 #include "game/actors/Obj_Um/z_obj_um.h"
+#include "game/actors/En_Horse/z_en_horse.h"
 
 extern "C" {
 
@@ -109,4 +123,229 @@ ObjUmPathState ObjUm_UpdatePath(ObjUm* self, PlayState* play) {
 
     return sp3C;
 }
+
+static void ObjUm_SetupAction(ObjUm* self, ObjUmActionFunc actionFunc) {
+    self->actionFunc = actionFunc;
+}
+
+static void ObjUm_RotatePlayer(ObjUm* self, PlayState* play, s16 angle) {
+    Player* player = GET_PLAYER(play);
+
+    player->actor.shape.rot.y = player->actor.world.rot.y = player->yaw = self->dyna.actor.shape.rot.y + angle;
+}
+
+static void func_80B79524(ObjUm* self) {
+    Actor_Kill(&self->dyna.actor);
+    if (self->donkey != NULL) {
+        Actor_Kill(self->donkey);
+    }
+}
+
+static void ObjUm_RanchWaitPathFinished(ObjUm* self, PlayState* play) {
+    self->wheelRot += 667;
+    self->flags &= ~OBJ_UM_FLAG_WAITING;
+    ObjUm_ChangeAnim(self, play, OBJ_UM_ANIM_TROT);
+
+    switch (ObjUm_UpdatePath(self, play)) {
+        case OBJUM_PATH_STATE_1:
+        case OBJUM_PATH_STATE_FINISH:
+            if (CHECK_WEEKEVENTREG(WEEKEVENTREG_31_80)) {
+                CutsceneManager_Stop(self->dyna.actor.csId);
+                play->nextEntrance = ENTRANCE(MILK_ROAD, 5);
+                play->transitionType = TRANS_TYPE_64;
+                play->unk_C535 = 0;
+                gCommonData.nextTransitionType = TRANS_TYPE_64;
+                play->transitionTrigger = TRANS_TRIGGER_START;
+            } else {
+                func_80B79524(self);
+            }
+            break;
+
+        default:
+            Actor_MoveWithGravity(&self->dyna.actor);
+            break;
+    }
+}
+
+void ObjUm_RanchStartCs(ObjUm* self, PlayState* play) {
+    ObjUm_ChangeAnim(self, play, OBJ_UM_ANIM_IDLE);
+
+    if (CutsceneManager_IsNext(self->dyna.actor.csId, 0)) {
+        CutsceneManager_StartWithPlayerCs(self->dyna.actor.csId, &self->dyna.actor);
+        self->lastTime = CURRENT_TIME;
+        ObjUm_SetupAction(self, func_80B7A0E0);
+    } else {
+        CutsceneManager_Queue(self->dyna.actor.csId, 1);
+    }
+}
+
+#ifdef NON_MATCHING
+// 12 words off: the player and its yaw, and the text id, are in the other registers.
+void func_80B7A070(ObjUm* self, PlayState* play) {
+    ObjUm_RanchWaitPathFinished(self, play);
+    ObjUm_RotatePlayer(self, play, 0);
+
+    switch (Message_GetCurrentTextId()) {
+        case 0x33B6:
+            self->unk_4CC = 1;
+            self->mouthTexIndex = 1;
+            break;
+
+        default:
+            self->unk_4CC = 0;
+            self->mouthTexIndex = 0;
+            break;
+    }
+}
+#endif
+
+void ObjUm_StartCs(ObjUm* self, PlayState* play) {
+    Player* player = GET_PLAYER(play);
+
+    player->stateFlags1 |= PLAYER_STATE1_20;
+    ObjUm_SetPlayerPosition(self, play);
+    ObjUm_RotatePlayer(self, play, 0);
+    self->flags |= OBJ_UM_FLAG_4000 | OBJ_UM_FLAG_0004;
+
+    if (CutsceneManager_IsNext(self->dyna.actor.csId, 0)) {
+        CutsceneManager_StartWithPlayerCs(self->dyna.actor.csId, &self->dyna.actor);
+        self->lastTime = CURRENT_TIME;
+        ObjUm_SetupAction(self, func_80B7ABE4);
+    } else {
+        CutsceneManager_Queue(self->dyna.actor.csId, 1);
+    }
+}
+
+void func_80B7AB78(ObjUm* self, PlayState* play) {
+    ObjUm_ChangeAnim(self, play, OBJ_UM_ANIM_IDLE);
+    if (self->lastTime != CURRENT_TIME) {
+        ObjUm_SetupAction(self, func_80B7ABE4);
+    }
+
+    self->lastTime = CURRENT_TIME;
+    func_80B7A860(self, play);
+}
+
+#ifdef NON_MATCHING
+// 9 words off: the save context's and lastTime's base registers are swapped.
+void func_80B7ABE4(ObjUm* self, PlayState* play) {
+    self->wheelRot += 667;
+
+    ObjUm_ChangeAnim(self, play, OBJ_UM_ANIM_TROT);
+    switch (ObjUm_UpdatePath(self, play)) {
+        case OBJUM_PATH_STATE_FINISH:
+            func_80B79524(self);
+            break;
+
+        default:
+            if (self->lastTime == CURRENT_TIME) {
+                ObjUm_SetupAction(self, func_80B7AB78);
+            }
+
+            self->lastTime = CURRENT_TIME;
+            Actor_MoveWithGravity(&self->dyna.actor);
+            func_80B7A860(self, play);
+            break;
+    }
+}
+#endif
+
+void ObjUm_PostMilkRunStartCs(ObjUm* self, PlayState* play) {
+    Player* player = GET_PLAYER(play);
+
+    player->stateFlags1 |= PLAYER_STATE1_20;
+    ObjUm_SetPlayerPosition(self, play);
+    ObjUm_RotatePlayer(self, play, 0);
+    self->flags |= OBJ_UM_FLAG_0004;
+    ObjUm_ChangeAnim(self, play, OBJ_UM_ANIM_IDLE);
+
+    if (CutsceneManager_IsNext(self->dyna.actor.csId, 0)) {
+        CutsceneManager_StartWithPlayerCs(self->dyna.actor.csId, &self->dyna.actor);
+        ObjUm_SetupAction(self, ObjUm_PostMilkRunWaitPathFinished);
+    } else {
+        CutsceneManager_Queue(self->dyna.actor.csId, 1);
+    }
+}
+
+#ifdef NON_MATCHING
+typedef struct struct_80B7C25C {
+    /* 0x0 */ AnimationHeader* anim;
+    /* 0x4 */ s32 doesMove; // `true` if the animation is intended to be used while the actor is moving
+} struct_80B7C25C;          // size = 0x8
+
+static struct_80B7C25C sUmAnims[] = {
+    { gUmTrotAnim, true },           // OBJ_UM_ANIM_TROT
+    { gUmGallopAnim, true },         // OBJ_UM_ANIM_GALLOP
+    { gUmIdleAnim, false },          // OBJ_UM_ANIM_IDLE
+    { (AnimationHeader*)-1, false }, // OBJ_UM_ANIM_3, mm's NULL
+    { gUmLookBackAnim, false },      // OBJ_UM_ANIM_LOOK_BACK
+};
+
+void ObjUm_ChangeAnim(ObjUm* self, PlayState* play, s32 animIndex) {
+    s32 changeAnim;
+    s32 temp;
+    s32 indexTemp = animIndex;
+    f32 animPlaybackSpeed = 0.0f;
+
+    if (sUmAnims[animIndex].doesMove) {
+        self->flags |= OBJ_UM_FLAG_MOVING;
+    } else {
+        self->flags &= ~OBJ_UM_FLAG_MOVING;
+    }
+
+    if (animIndex == OBJ_UM_ANIM_TROT) {
+        animPlaybackSpeed = self->dyna.actor.speed * 0.25f;
+    } else if (animIndex == OBJ_UM_ANIM_GALLOP) {
+        animPlaybackSpeed = self->dyna.actor.speed * 0.2f;
+    } else if (animIndex == OBJ_UM_ANIM_IDLE) {
+        animPlaybackSpeed = 1.0f;
+    }
+    FUN_004f7144(&self->skelAnime, animPlaybackSpeed);
+
+    if (self->flags & OBJ_UM_FLAG_LOOK_BACK) {
+        FUN_004f7144(&self->skelAnime, 1.0f);
+        animIndex = OBJ_UM_ANIM_MINUS_1;
+    }
+
+    changeAnim = (self->animIndex != animIndex);
+    if (SkelAnime_Update(&self->skelAnime) || changeAnim) {
+        self->animIndex = animIndex;
+
+        if (animIndex != OBJ_UM_ANIM_MINUS_1) {
+            if (self->donkey != NULL) {
+                ((EnHorse*)self->donkey)->unk_538 = animIndex;
+            }
+
+            if (changeAnim) {
+                if ((self->skelAnime.animation == gUmLookBackAnim) && (sUmAnims[animIndex].anim == gUmIdleAnim)) {
+                    FUN_00515538(&self->skelAnime, sUmAnims[animIndex].anim, -6.0f);
+                } else {
+                    FUN_00515538(&self->skelAnime, sUmAnims[animIndex].anim, -3.0f);
+                }
+            } else {
+                FUN_0050f550(&self->skelAnime, sUmAnims[animIndex].anim);
+            }
+        } else {
+            EnHorse* donkey = (EnHorse*)self->donkey;
+
+            if (donkey != NULL) {
+                donkey->unk_538 = indexTemp;
+            }
+
+            if (changeAnim) {
+                temp = 3 - animIndex; // OBJ_UM_ANIM_LOOK_BACK
+                FUN_00515538(&self->skelAnime, sUmAnims[temp].anim, -10.0f);
+            } else {
+                temp = 3 - animIndex; // OBJ_UM_ANIM_LOOK_BACK
+                FUN_0050f550(&self->skelAnime, sUmAnims[temp].anim);
+            }
+        }
+    }
+
+    if ((self->wheelRot / 0x199A) != self->unk_420) {
+        self->unk_420 = self->wheelRot / 0x199A;
+        Actor_PlaySfx(&self->dyna.actor, NA_SE_EV_CART_WHEEL);
+    }
+}
+#endif
 }

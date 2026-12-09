@@ -56,6 +56,26 @@ typedef enum SubSCutsceneType {
 #define ACTOR_PATHING_REACHED_END (ACTOR_PATHING_REACHED_END_PERMANENT | ACTOR_PATHING_REACHED_END_TEMPORARY)
 #define ACTOR_PATHING_REACHED_TEMPORARY (ACTOR_PATHING_REACHED_POINT_TEMPORARY | ACTOR_PATHING_REACHED_END_TEMPORARY)
 
+// How far and how fast SubS_TrackPoint turns a head or torso; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
+// include/z64subs.h.
+typedef struct TrackOptions {
+    /* 0x0 */ u16 rotMax;     // binary angles
+    /* 0x2 */ u16 slowness;   // larger for slower rotation, cannot be 0
+    /* 0x4 */ u16 rotStepMin; // degrees
+    /* 0x6 */ u16 rotStepMax; // degrees
+} TrackOptions;               // size = 0x8
+
+typedef struct TrackOptionsSet {
+    /* 0x00 */ TrackOptions headRotX;
+    /* 0x08 */ TrackOptions headRotY;
+    /* 0x10 */ TrackOptions torsoRotX;
+    /* 0x18 */ TrackOptions torsoRotY;
+} TrackOptionsSet; // size = 0x20
+
+// SubS_FindActorCustom's check of a found actor; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64subs.h.
+typedef s32 (*VerifyFindActorFunc)(struct PlayState* play, struct Actor* actor, struct Actor* otherActor,
+                                   void* verifyData);
+
 typedef void (*ActorPathingComputeFunc)(struct PlayState*, struct ActorPathing*);
 typedef s32 (*ActorPathingUpdateFunc)(struct PlayState*, struct ActorPathing*);
 

@@ -8,6 +8,9 @@
  * func_808AFF9C, which MM3D calls out of line from func_808B0508 (z_en_am.cpp), plays the pushed-back animation
  * (an index, with Animation_GetLastFrame as FUN_00240c08 and Animation_Change as FUN_0046bf8c) on MM3D's second
  * skeleton too, right after the first.
+ * EnAm_ApplyEnemyTexture and func_808B0B4C inline func_808B0358 too. EnAm_ApplyEnemyTexture steps textureBlend by 13
+ * (20 in mm), computing the new value once before the check; when done it sets shape.yOffset first and sets the enemy
+ * collider's dmgFlags to 0xF7CFFFFF (0x81C2C788 in mm); while shaking it stores textureBlend before the position.
  */
 #include "game/actors/En_Am/z_en_am.h"
 
@@ -56,5 +59,37 @@ void func_808AFF9C(EnAm* self) {
     }
     Math_Vec3f_Copy(&self->actor.world.pos, &self->actor.home.pos);
     self->actionFunc = EnAm_RemoveEnemyTexture;
+}
+
+void EnAm_ApplyEnemyTexture(EnAm* self, PlayState* play) {
+    s32 tempTextureBlend = self->textureBlend + 13;
+    f32 cos;
+    u8 pad;
+    f32 rand;
+    f32 sin;
+
+    if (tempTextureBlend >= 255) {
+        self->actor.shape.yOffset = 0.0f;
+        self->textureBlend = 255;
+        self->actor.flags |= ACTOR_FLAG_ATTENTION_ENABLED;
+        self->enemyCollider.elem.acDmgInfo.dmgFlags = 0xF7CFFFFF;
+        self->interactCollider.elem.acDmgInfo.dmgFlags = 0x760D3877;
+        self->enemyCollider.base.atFlags |= AT_ON;
+        func_808B0358(self);
+    } else {
+        rand = Rand_CenteredFloat(10.0f);
+        cos = Math_CosS(self->actor.shape.rot.y) * rand;
+        sin = Math_SinS(self->actor.shape.rot.y) * rand;
+        self->textureBlend = tempTextureBlend;
+        self->actor.world.pos.x = self->actor.home.pos.x + cos;
+        self->actor.world.pos.z = self->actor.home.pos.z + sin;
+    }
+}
+
+void func_808B0B4C(EnAm* self, PlayState* play) {
+    Math_StepToF(&self->actor.speed, 0.0f, 0.5f);
+    if (SkelAnime_Update(&self->skelAnime)) {
+        func_808B0358(self);
+    }
 }
 }

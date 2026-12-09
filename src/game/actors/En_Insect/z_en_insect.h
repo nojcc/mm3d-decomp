@@ -18,8 +18,13 @@ typedef void (*EnInsectActionFunc)(struct EnInsect*, PlayState*);
 #define GAMEPLAY_KEEP_SKEL_0527A0 ((void*)50)                   // mm's gameplay_keep_Skel_0527A0, an index
 #define GAMEPLAY_KEEP_ANIM_05140C ((struct AnimationHeader*)15) // mm's gameplay_keep_Anim_05140C, an index
 
+// MM3D's frame count converted to the N64 game's 20 frames a second, rounded away from zero.
+#define N64_FRAMES(x) (((x) > 0) ? (s32)((x) * 2.0f / 3.0f + 0.5f) : (s32)((x) * 2.0f / 3.0f - 0.5f))
+
 #define INSECT_FLAG_0 (1 << 0)
 #define INSECT_FLAG_IS_SHORT_LIVED (1 << 2)
+#define INSECT_FLAG_UNCATCHABLE (1 << 3)
+#define INSECT_FLAG_SOIL_CLOSE (1 << 5)
 #define INSECT_FLAG_CRAWLING (1 << 8)
 
 typedef struct EnInsect {
@@ -36,21 +41,23 @@ typedef struct EnInsect {
     /* 0x6A4 */ s16 unk_310;
     /* 0x6A6 */ s16 actionTimer;
     /* 0x6A8 */ s16 lifeTimer;
-} EnInsect;
+    /* 0x6AA */ s16 crawlSoundDelay;
+} EnInsect; // size = 0x6AC
 
-struct ColliderJntSphInit;
-
-extern u16 sEnInsectInitInsectFlags[];                // 0x0067EEE4, mm's sInitInsectFlags
-extern struct ColliderJntSphInit sEnInsectJntSphInit; // 0x0067EEEC, mm's sJntSphInit
-extern InitChainEntry sEnInsectInitChain[];           // 0x0067EEFC, mm's sInitChain
-
+void EnInsect_Init(Actor* thisx, PlayState* play);            // 0x3A0318
+void FUN_003a052c(Actor* thisx, PlayState* play);             // 0x3A052C
+void EnInsect_Update(Actor* thisx, PlayState* play);          // 0x3FE468
 void EnInsect_Draw(Actor* thisx, PlayState* play);            // 0x3FE42C
+void FUN_002ae828(EnInsect* self);                            // 0x2AE828
 void FUN_002adce4(EnInsect* self);                            // 0x2ADCE4
 void EnInsect_SetupWalkOnWater(EnInsect* self);               // 0x2AE8B4
 void EnInsect_RunFromPlayer(EnInsect* self, PlayState* play); // 0x5235A4
 void EnInsect_SlowDown(EnInsect* self, PlayState* play);      // 0x527720
 void EnInsect_Crawl(EnInsect* self, PlayState* play);         // 0x5179A8
 void EnInsect_WalkOnWater(EnInsect* self, PlayState* play);   // 0x528A74
+void EnInsect_Caught(EnInsect* self, PlayState* play);        // 0x544D28
+void EnInsect_Dig(EnInsect* self, PlayState* play);           // 0x526B38
+void EnInsect_Drown(EnInsect* self, PlayState* play);         // 0x526D38
 
 #ifdef __cplusplus
 }
