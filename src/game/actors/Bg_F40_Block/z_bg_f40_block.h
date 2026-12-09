@@ -31,6 +31,7 @@ s32 func_80BC3D08(BgF40Block* self, PlayState* play, s32 arg2); // 0x24AFD8
 void func_80BC41AC(BgF40Block* self, PlayState* play);          // 0x2AC378
 void func_80BC4228(BgF40Block* self, PlayState* play);          // 0x2AC3E0
 void func_80BC43CC(BgF40Block* self, PlayState* play);          // 0x2D0A5C
+void func_80BC4448(BgF40Block* self, PlayState* play);          // 0x2D0AC4
 
 #ifdef __cplusplus
 }

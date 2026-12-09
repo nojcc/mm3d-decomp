@@ -10,6 +10,20 @@ typedef struct Vec3f {
     /* 0x8 */ float z;
 } Vec3f; // size = 0xC
 
+#ifdef __cplusplus
+// A Vec3f built by a constructor. MM3D's function-local static vectors are built at run time on first use, behind
+// C++'s guard (__cxa_guard_acquire, 0x303484), where mm's are constant data; armcc does that only for a static
+// with a constructor, so those statics are written `static Vec3fCtor sName(x, y, z);` (docs/compiler.md,
+// Function-local statics). It converts to Vec3f* like a Vec3f.
+struct Vec3fCtor : Vec3f {
+    Vec3fCtor(f32 x_, f32 y_, f32 z_) {
+        x = x_;
+        y = y_;
+        z = z_;
+    }
+};
+#endif
+
 // zeldaret/mm's z64math.h: an x and a z.
 typedef struct Vec2f {
     /* 0x0 */ f32 x;

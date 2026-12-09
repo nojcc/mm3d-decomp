@@ -131,7 +131,8 @@ class Targets:
                 t, link, blx = bt
                 outside = not (addr <= t < end) or (t == addr and link)
                 if outside and blx and t in self.rows:
-                    out.append("\tblx %s" % self.fname(t))
+                    # a call into Thumb code: armcc's object has `bl`, which the link made a `blx` (compile.py)
+                    out.append("\tbl %s" % self.fname(t))
                     continue
                 # a named function is a call target even where the table has no entry for it (one that starts
                 # inside a piece, after a tail branch --branchnop made a NOP: Collider_DestroyCylinder)

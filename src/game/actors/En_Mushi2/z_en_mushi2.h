@@ -25,7 +25,8 @@ typedef struct EnMushi2 {
     /* 0x6BC */ Vec3f unk_328;
     /* 0x6C8 */ char unk_6C8[0x18];
     /* 0x6E0 */ struct ObjBean* unk_34C;
-    /* 0x6E4 */ char unk_6E4[0x8];
+    /* 0x6E4 */ char unk_6E4[0x4];
+    /* 0x6E8 */ f32 unk_354;
     /* 0x6EC */ f32 unk_358;
     /* 0x6F0 */ f32 unk_35C;
     /* 0x6F4 */ f32 unk_360;
@@ -37,6 +38,8 @@ typedef struct EnMushi2 {
 
 void func_80A6A508(Actor* thisx);                    // 0x313B80
 void func_80A6A5C0(EnMushi2* self, PlayState* play); // 0x58ECC8
+void func_80A6A794(EnMushi2* self);                  // 0x3118CC
+void func_80A6A824(EnMushi2* self, PlayState* play); // 0x580ACC
 
 #ifdef __cplusplus
 }

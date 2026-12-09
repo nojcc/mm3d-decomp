@@ -371,6 +371,8 @@ def c_functions(obj_paths, functions, names, unit_names=None, context=None):
         if a[0] == b[0]:
             raise BuildError("%s is defined twice (%s and %s)" % (a[4], a[1], b[1]))
     defined = {p[4] for p in placed + ctx}
+    # a removed function no C here defines (the runtime library's __cxa_guard_release) is called all the same
+    removed |= undefined & REMOVED
     data.sort()
     pieces = sorted(placed + [d for d in data if d[2] != ".bss"])
     for a, b in zip(pieces, pieces[1:]):
@@ -427,22 +429,28 @@ def write_base_and_script(
     lines.append("}")
     # absolute addresses for everything the C refers to
     missing = []
+    thumb = []
     for name in sorted(undefined):
         m = AUTO_NAME.match(name)
         if name in names:
             addr = names[name]
-            if functions.get(addr, (0, False))[1]:
-                addr |= 1  # Thumb
         elif name in data_names:
-            addr = data_names[name]
+            lines.append("%s = 0x%08x;" % (name, data_names[name]))
+            continue
         elif m:
             addr = int(m.group(2), 16)
-            if functions.get(addr, (0, False))[1]:
-                addr |= 1
         else:
             missing.append(name)
             continue
-        lines.append("%s = 0x%08x;" % (name, addr))
+        if functions.get(addr, (0, False))[1]:
+            thumb.append((name, addr))
+        else:
+            lines.append("%s = 0x%08x;" % (name, addr))
+    # A Thumb function is defined in base.s as a Thumb function symbol, so that with --use-blx the link turns the
+    # C's ARM `bl` into the game's `blx` (a linker-script assignment has no type: ld would leave the `bl`).
+    with open(BUILD / "base.s", "a") as f:
+        for name, addr in thumb:
+            f.write("\t.global %s\n\t.thumb_set %s, 0x%08x\n" % (name, name, addr))
     for name in sorted(inlined_only):
         # a one-instruction function the game has no copy of: every call to it is replaced by its instruction
         # after the link (linker_inline), so the call needs only some address in range
@@ -462,7 +470,19 @@ def link():
     run(["arm-none-eabi-as", "-mcpu=mpcore", "-mfpu=vfpv2", "-o", "base.o", "base.s"], cwd=BUILD)
     # --no-check-sections: a NON_MATCHING context function is linked NOLOAD at its address, over the base piece that
     # keeps the original bytes there. c_functions checks that no placed piece overlaps another.
-    run(["arm-none-eabi-ld", "--no-warn-mismatch", "--no-check-sections", "-T", "code.ld", "-o", "code.elf"], cwd=BUILD)
+    run(
+        [
+            "arm-none-eabi-ld",
+            "--no-warn-mismatch",
+            "--no-check-sections",
+            "--use-blx",
+            "-T",
+            "code.ld",
+            "-o",
+            "code.elf",
+        ],
+        cwd=BUILD,
+    )
     run(["arm-none-eabi-objcopy", "-O", "binary", "code.elf", "code.bin"], cwd=BUILD)
 
 
@@ -489,6 +509,12 @@ def branch_nops(placed):
 
 R_ARM_PC24, R_ARM_CALL = 1, 28
 BX_LR = 0xE12FFF1E
+# One-instruction routines of ARM's runtime library that armcc calls and no C here defines, with the instruction
+# armlink's --inline put in place of each call. armcc calls __cxa_guard_release after a function-local static's
+# dynamic initialisation; in the game's single-threaded library it is `bx lr` (__cxa_guard_acquire, 0x303484, sets
+# the guard word itself), so each guarded initialisation ends in `ldr r0, =<guard>` then a NOP
+# (docs/compiler.md, Function-local statics). symbols/removed.csv lists it: the game has no copy.
+LIBRARY_LEAVES = {"__cxa_guard_release": NOP}
 
 
 def leaf_instruction(body):
@@ -511,8 +537,9 @@ def leaf_instruction(body):
 
 def leaf_bodies(objs, functions, names, exclude=frozenset()):
     """name -> instruction for every function armlink would inline: C functions (placed or not) whose compiled
-    code is one instruction, and functions of the original image named in symbols/functions.csv whose code is."""
-    out = {}
+    code is one instruction, functions of the original image named in symbols/functions.csv whose code is, and the
+    runtime library's (LIBRARY_LEAVES)."""
+    out = dict(LIBRARY_LEAVES)
     orig = ORIG.read_bytes()
     for name, addr in names.items():
         if addr in functions and not functions[addr][1] and functions[addr][0] <= 8:

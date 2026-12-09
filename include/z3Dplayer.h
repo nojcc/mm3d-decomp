@@ -65,6 +65,7 @@ typedef enum PlayerMask {
 // commit c632c7afa7c1, include/z64player.h, as far as it is used.
 #define PLAYER_IA_MINUS1 -1
 #define PLAYER_IA_NONE 0
+#define PLAYER_IA_BOTTLE_EMPTY 0x15
 
 // A path Player_UpdateOverrideInput walks the player along.
 typedef struct PlayerOverrideInputEntry {

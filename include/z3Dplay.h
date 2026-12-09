@@ -247,6 +247,10 @@ typedef struct PlayState {
     /* 0xF058 */ s32 unk_F058; // where MM3D keeps ObjSkateblock's file-level D_80A22A10, the blocks the player is on
     /* 0xF05C */ char unk_F05C[0x8];
     /* 0xF064 */ s32 unk_F064; // where MM3D keeps EnBal's file-level sGetItemPending, a map is being given
+    /* 0xF068 */ char unk_F068[0x14];
+    /* 0xF07C */ s32 sCurrentRing; // where MM3D keeps EnTwig's file-level sCurrentRing, the ring to fly through
+    /* 0xF080 */ s16 sRingCount;   // and the race's ring count (EnTwig's sRingCount)
+    /* 0xF082 */ s16 sRingNotCollected[25]; // and EnTwig's sRingNotCollected
 } PlayState;
 
 // From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64play.h.
