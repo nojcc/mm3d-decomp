@@ -15,6 +15,8 @@ typedef void (*EnKameActionFunc)(struct EnKame*, PlayState*);
 
 // MM3D's animation indices for the Snapper's skeleton, where mm passes the animation itself.
 #define ENKAME_ANIM_DEATH 3
+#define ENKAME_ANIM_RETREAT_INTO_SHELL ((struct AnimationHeader*)5)
+#define ENKAME_ANIM_EMERGE_FROM_SHELL ((struct AnimationHeader*)9)
 
 // EnKame.eyeIndex (mm's, in z_en_kame.c).
 #define EN_KAME_EYE_OPEN 0
@@ -31,13 +33,20 @@ typedef struct EnKame {
     /* 0xCA0 */ EnKameActionFunc actionFunc;
     /* 0xCA4 */ u8 eyeIndex;
     /* 0xCA5 */ u8 drawDmgEffType;
-    /* 0xCA6 */ s16 timer;
+    /* 0xCA6 */ union {
+        s16 timer;
+        s16 targetAngularVelocityY;
+        s16 flipType;
+    };
     /* 0xCA8 */ s16 voiceTimer;
     /* 0xCAA */ char unk_CAA[0x2];
     /* 0xCAC */ s16 targetRotY;
     /* 0xCAE */ s16 angularVelocityY;
-    /* 0xCB0 */ char unk_CB0[0x4];
-    /* 0xCB4 */ f32 spikesScale;
+    /* 0xCB0 */ f32 limbScaleXZ;
+    /* 0xCB4 */ union {
+        f32 limbScaleY;  // used the Snapper's regular form (i.e., when it's walking around on its legs)
+        f32 spikesScale; // used for the Snapper's "spiked" form
+    };
     /* 0xCB8 */ f32 drawDmgEffAlpha;
     /* 0xCBC */ f32 drawDmgEffScale;
     /* 0xCC0 */ f32 drawDmgEffFrozenSteamScale;
@@ -46,15 +55,21 @@ typedef struct EnKame {
     /* 0xD48 */ ColliderCylinder collider;
 } EnKame;
 
-void EnKame_Draw(Actor* thisx, PlayState* play);              // 0x3D0D3C
-void EnKame_DrawSpikedSnapper(Actor* thisx, PlayState* play); // 0x4CB1B0
-void EnKame_Dead(EnKame* self, PlayState* play);              // 0x54E850
-void EnKame_SetupDead(EnKame* self, PlayState* play);         // 0x2F93C8
-void EnKame_Walk(EnKame* self, PlayState* play);              // 0x55F1E4
-void EnKame_PrepareToAttack(EnKame* self, PlayState* play);   // 0x3BAA94
-void EnKame_SetupWalk(EnKame* self);                          // 0x303B94
-void EnKame_SetupPrepareToAttack(EnKame* self);               // 0x48FE70
-void EnKame_UpdateDamage(EnKame* self, PlayState* play);      // 0x3FD36C
+void EnKame_Draw(Actor* thisx, PlayState* play);                 // 0x3D0D3C
+void EnKame_DrawSpikedSnapper(Actor* thisx, PlayState* play);    // 0x4CB1B0
+void EnKame_Dead(EnKame* self, PlayState* play);                 // 0x54E850
+void EnKame_SetupDead(EnKame* self, PlayState* play);            // 0x2F93C8
+void EnKame_Walk(EnKame* self, PlayState* play);                 // 0x55F1E4
+void EnKame_PrepareToAttack(EnKame* self, PlayState* play);      // 0x3BAA94
+void EnKame_SetupWalk(EnKame* self);                             // 0x303B94
+void EnKame_SetupPrepareToAttack(EnKame* self);                  // 0x48FE70
+void EnKame_UpdateDamage(EnKame* self, PlayState* play);         // 0x3FD36C
+void EnKame_Idle(EnKame* self, PlayState* play);                 // 0x56C150
+void EnKame_SetupIdle(EnKame* self);                             // 0x30B6EC
+void EnKame_RetreatIntoShell(EnKame* self, PlayState* play);     // 0x2A5CB4
+void EnKame_Attack(EnKame* self, PlayState* play);               // 0x271CA4
+void EnKame_EmergeFromShell(EnKame* self, PlayState* play);      // 0x2C31C0
+void EnKame_ProcessAttackEffects(EnKame* self, PlayState* play); // 0x48EB88
 
 #ifdef __cplusplus
 }

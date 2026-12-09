@@ -5,7 +5,11 @@
  * index too, reads its last frame with FUN_00240c08, and scales the walk timer to 30 fps (x3/2, rounded).
  * EnKame_SetupPrepareToAttack waits 23 frames where mm waits 15, and stores spikesScale before angularVelocityY and
  * the speed before the timer (mm's order is the other way round in both). EnKame_SetAttackSpeed is static: MM3D
- * inlines it. */
+ * inlines it. EnKame_Idle and EnKame_Walk inline EnKame_SetupRetreatIntoShell (static), which plays its animation
+ * by index and stores the speed, the limb scales and then the timer, where mm stores the timer first and the speed
+ * last; EnKame_Idle also inlines EnKame_SetupWalk. Animation_OnFrame is FUN_0022dc60(&skelAnime, frame, 2.0f / 3),
+ * Actor_WorldDistXZToPoint and Actor_WorldYawTowardPoint are FUN_00503b04 and FUN_004e81c4. EnKame_Idle's voice
+ * timer is 60 where mm's is 40 (x3/2); EnKame_Walk's second footstep stays at frame 15, unscaled. */
 #include "game/actors/En_Kame/z_en_kame.h"
 
 extern "C" {
@@ -74,5 +78,62 @@ void EnKame_SetupPrepareToAttack(EnKame* self) {
 
     self->actor.flags |= ACTOR_FLAG_UPDATE_CULLING_DISABLED;
     self->actionFunc = EnKame_PrepareToAttack;
+}
+
+static void EnKame_SetupRetreatIntoShell(EnKame* self) {
+    FUN_00515538(&self->snapperSkelAnime, ENKAME_ANIM_RETREAT_INTO_SHELL, -3.0f);
+    self->actor.speed = 0.0f;
+    self->limbScaleY = 1.0f;
+    self->limbScaleXZ = 1.0f;
+    self->timer = 0;
+
+    if (self->voiceTimer == 0) {
+        Actor_PlaySfx(&self->actor, NA_SE_EN_PAMET_VOICE);
+    }
+
+    self->actionFunc = EnKame_RetreatIntoShell;
+}
+
+void EnKame_Idle(EnKame* self, PlayState* play) {
+    Player* player = GET_PLAYER(play);
+
+    if (FUN_0022dc60(&self->snapperSkelAnime, 10.0f, 2.0f / 3)) {
+        Actor_PlaySfx(&self->actor, NA_SE_EN_PAMET_VOICE);
+        self->voiceTimer = 60;
+    }
+
+    if ((Player_GetMask(play) != PLAYER_MASK_STONE) && !(player->stateFlags1 & PLAYER_STATE1_800000) &&
+        (self->actor.xzDistToPlayer < 240.0f)) {
+        EnKame_SetupRetreatIntoShell(self);
+    } else if (SkelAnime_Update(&self->snapperSkelAnime)) {
+        EnKame_SetupWalk(self);
+    }
+}
+
+void EnKame_Walk(EnKame* self, PlayState* play) {
+    Player* player = GET_PLAYER(play);
+
+    if ((Player_GetMask(play) != PLAYER_MASK_STONE) && !(player->stateFlags1 & PLAYER_STATE1_800000) &&
+        (self->actor.xzDistToPlayer < 240.0f)) {
+        EnKame_SetupRetreatIntoShell(self);
+        return;
+    }
+
+    SkelAnime_Update(&self->snapperSkelAnime);
+
+    if (self->targetRotY != self->actor.shape.rot.y) {
+        Math_ScaledStepToS(&self->actor.shape.rot.y, self->targetRotY, 0x100);
+        self->actor.world.rot.y = self->actor.shape.rot.y;
+    } else if (FUN_00503b04(&self->actor, &self->actor.home.pos) > 40.0f) {
+        self->targetRotY = FUN_004e81c4(&self->actor, &self->actor.home.pos) + ((s32)Rand_Next() >> 0x14);
+    }
+
+    self->timer--;
+    if (self->timer == 0) {
+        EnKame_SetupIdle(self);
+    } else if (FUN_0022dc60(&self->snapperSkelAnime, 0.0f, 2.0f / 3) ||
+               FUN_0022dc60(&self->snapperSkelAnime, 15.0f, 2.0f / 3)) {
+        Actor_PlaySfx(&self->actor, NA_SE_EN_PAMET_WALK);
+    }
 }
 }

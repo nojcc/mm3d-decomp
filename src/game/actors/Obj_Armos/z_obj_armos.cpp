@@ -8,7 +8,9 @@
  * and the animation's last frame and Animation_Change are FUN_00240c08 and FUN_0046bf8c by index, after it (mm
  * reads the last frame first); the two params reads and the four position stores go through the Actor parameter
  * (thisx). func_809A54B4 and func_809A57D8 are static (MM3D inlines them); func_809A54B4 clears unk_266 with one
- * memset (armcc's __ARM_common_memclr4_8) where mm zeroes [1], [2], [3] and [0] in turn. */
+ * memset (armcc's __ARM_common_memclr4_8) where mm zeroes [1], [2], [3] and [0] in turn.
+ * func_809A57F4 is as mm's.
+ */
 #include "game/actors/Obj_Armos/z_obj_armos.h"
 
 extern "C" {
@@ -67,6 +69,13 @@ void ObjArmos_Init(Actor* thisx, PlayState* play) {
         }
     } else {
         func_809A54B4(self);
+    }
+}
+
+void func_809A57F4(ObjArmos* self, PlayState* play) {
+    if (fabsf(self->dyna.pushForce) > 0.1f) {
+        GET_PLAYER(play)->stateFlags2 &= ~PLAYER_STATE2_10;
+        self->dyna.pushForce = 0.0f;
     }
 }
 }

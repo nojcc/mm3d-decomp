@@ -8,6 +8,7 @@
 // PlayState.aButtonDoAction: a word cell of the action sheet, or none (docs/hud.md).
 #define DO_ACTION_NONE 10
 #define DO_ACTION_WORDS 38
+#define DO_ACTION_DECIDE 6 // mm's DO_ACTION_DECIDE, Interface_SetAButtonDoAction's word
 #define BUTTON_ENABLED 0
 #define BUTTON_DISABLED 0xFF
 
