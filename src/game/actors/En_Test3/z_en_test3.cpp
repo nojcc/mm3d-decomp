@@ -294,4 +294,56 @@ void EnTest3_Action_FollowSchedule(EnTest3* self, PlayState* play) {
     schResultData = &sKafeiScheduledResultData[self->scheduleResult];
     sScheduledActions[schResultData->schActionIndex].handleSchFunc(self, play);
 }
+
+#ifdef NON_MATCHING
+// 7 words off unlinked (3 of them the guard's calls, which link to the game's words): in phase 0 the game keeps
+// csId in r2 and loads the speak data's address before it stores csId; armcc b82 uses r0 and orders the two loads the
+// other way.
+static s32 EnTest3_StartCutscene(EnTest3* self, PlayState* play) {
+    if (CutsceneManager_IsNext(self->csId, 0)) {
+        CutsceneManager_StartWithPlayerCs(self->csId, &self->player.actor);
+        return true;
+    }
+    CutsceneManager_Queue(self->csId, 1);
+    return false;
+}
+
+s32 EnTest3_HandleSchedule_SakonHideout(EnTest3* self, PlayState* play) {
+    if (play->sakonHideoutPhase == 0) {
+        if (!Play_InCsMode(play)) {
+            play->sakonHideoutPhase = 1;
+            self->csId = self->player.actor.csId;
+            self->speakData = &sEnTest3SpeakData[9];
+            self->player.actor.textId = self->speakData->textId;
+        }
+    } else if (play->sakonHideoutPhase == 1) {
+        if (self->csId >= 0) {
+            if (EnTest3_StartCutscene(self, play)) {
+                self->csId = CS_ID_NONE;
+                Environment_StopTime();
+            }
+        } else if ((play->actorCtx.flags & ACTORCTX_FLAG_6) || (play->actorCtx.flags & ACTORCTX_FLAG_5)) {
+            self->csId = CutsceneManager_GetAdditionalCsId(self->player.actor.csId);
+            SET_WEEKEVENTREG(WEEKEVENTREG_90_02);
+            if (play->actorCtx.flags & ACTORCTX_FLAG_5) {
+                self->csId = CutsceneManager_GetAdditionalCsId(self->csId);
+            }
+            SeqPlayerMgr::Get().StopSequence(0, 1, 1);
+            play->sakonHideoutPhase = 2;
+        } else {
+            EnTest3_HandleSchedule_CanTalk(self, play);
+        }
+    } else if ((play->sakonHideoutPhase == 2) && EnTest3_StartCutscene(self, play)) {
+        CutsceneManager_SetReturnCamera(CAM_ID_MAIN);
+        Environment_StartTime();
+        self->unk_12CF8 = true;
+        if (play->actorCtx.flags & ACTORCTX_FLAG_6) {
+            SET_WEEKEVENTREG(WEEKEVENTREG_ESCAPED_SAKONS_HIDEOUT);
+            CLEAR_WEEKEVENTREG(WEEKEVENTREG_90_02);
+        }
+        play->sakonHideoutPhase = 3;
+    }
+    return false;
+}
+#endif
 }

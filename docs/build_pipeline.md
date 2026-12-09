@@ -64,8 +64,10 @@ section, `i.<name>`, with its literal pool. Objects go to `build/us/obj/`.
 `compile.py` reads each object's sections and symbols, and for every section that ends up in
 the image:
 
-- it is a function section (`i.*`) holding exactly one function, or one of the file's data
-  sections (`.data`, `.constdata`, `.conststring`, `.bss`; see [Data units](#data-units)). Anything
+- it is a function section (`i.*`) holding exactly one function, one of the file's data
+  sections (`.data`, `.constdata`, `.conststring`, `.bss`; see [Data units](#data-units)), an
+  inline function's static (`.data__ZZ...`, `.bss__ZZ...`; [Shared statics and static
+  constructors](#shared-statics-and-static-constructors)) or the file's `.init_array`. Anything
   else stops the build;
 - a function that `symbols/removed.csv` lists is not placed: armlink removed it from the game
   ([Functions the linker removed](#functions-the-linker-removed));
@@ -158,6 +160,23 @@ sections with two or more objects found in `code.bin`, 85 lie in one block of th
 A file's static section holds only the statics its C uses: armcc drops a static nothing refers
 to. So a static whose offset in the game's section depends on statics only unported functions use
 cannot be placed until those functions are in the file ([`blocked_on_build.md`](./blocked_on_build.md)).
+
+### Shared statics and static constructors
+
+Two more kinds of data section come from C++ ([`compiler.md`](./compiler.md#function-local-statics)):
+
+- **An inline function's static** (a singleton's getter, an identity matrix) has COMDAT sections of its own,
+  `.data__ZZ<mangled name>` and `.bss__ZZ<mangled name>`, in every object that calls the function. Its
+  objects (the guard `_ZGVZ...` and the static `_ZZ...`) are named in `symbols/data.csv` with no unit.
+  `compile.py` places one copy of each group, the one from the object `code.ld` names first, since `ld` keeps
+  the first copy it reads and discards the rest; every copy must agree on the address and size. `.data__ZZ`
+  is checked like `.data`.
+- **A file's static constructor** (`__sti___<n>_<file>_<hash>`, for a file-scope object built by a
+  constructor) is a function like any other, named in `symbols/functions.csv`. The file's `.init_array`
+  holds one pointer to it; `compile.py` places that word at the entry of the game's static-constructor
+  table (`0x64AAE8` to `0x64AD28`, self-relative words) that points to the function, links with
+  `--target1-rel` so `ld` writes it self-relative (armcc relocates it with `R_ARM_TARGET1`), and checks it
+  like `.data`.
 
 ## NON_MATCHING context
 

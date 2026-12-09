@@ -3,14 +3,17 @@
  * src/overlays/actors/ovl_En_Zot/z_en_zot.c. Function bodies unchanged but for `this`, which is `self` in C++ as in
  * zeldaret/oot3d, and these MM3D differences:
  * - mm's play->msgCtx.currentTextId is Message_GetCurrentTextId() (include/z3Dmessage.h);
- * - unk_D80 (mm's unk_2D4) is a u16;
+ * - unk_D80 (mm's unk_2D4) is an s16;
  * - the game queues Bombers' Notebook events: 27 when text 0x1263 closes (func_80B9765C), 210 and 211
  *   with text 0x12B0 (func_80B9849C);
  * - func_80B98AD0 also sets or clears bit 0x80 of unk_D84 with WEEKEVENTREG_41_20;
  * - func_80B97110 (static: MM3D inlines it) assigns each text id in its branch, where mm assigns a default
  *   first and overrides it; func_80B991E4 tests the text id with a switch, where mm compares a copy;
  * - func_80B97D6C's Animation_OnFrame tests are FUN_004cfac0 with MM3D's third argument, 2.0f / 3.
- * func_80B98BF4 does not match yet (NON_MATCHING). */
+ * - func_80B98728 changes the touch screen to gUiScreens[UI_SCREEN_11] through UiScreenMgr::Get().ChangeScreen()
+ *   where mm calls Message_ContinueTextbox(play, 0xFF), tests text 0x1293 with a switch where mm compares it, and
+ *   inlines func_80B9854C (kept out of line).
+ * func_80B98BF4, func_80B9854C and func_80B98728 do not match yet (NON_MATCHING). */
 #include "game/actors/En_Zot/z_en_zot.h"
 
 extern "C" {
@@ -328,4 +331,111 @@ void func_80B97E4C(EnZot* self, PlayState* play) {
             break;
     }
 }
+
+#ifdef NON_MATCHING
+// 20 words off: after Actor_HasParent the game clears parent first, as written; armcc b82 loads the flags and the
+// action function first and clears parent last. func_80B98728 inlines this twice, so it is 23 words off unlinked
+// (3 of them the guard's calls, which link to the game's words).
+void func_80B9854C(EnZot* self, PlayState* play) {
+    func_80B98348(self, play);
+    if (Actor_HasParent(&self->actor, play)) {
+        self->actor.parent = NULL;
+        self->actionFunc = func_80B9849C;
+        self->actor.flags |= ACTOR_FLAG_TALK_OFFER_AUTO_ACCEPTED;
+        Actor_OfferTalkExchange(&self->actor, play, 1000.0f, 1000.0f, PLAYER_IA_MINUS1);
+    } else {
+        Actor_OfferGetItem(&self->actor, play, self->unk_D80, 10000.0f, 50.0f);
+    }
+}
+
+void func_80B98728(EnZot* self, PlayState* play) {
+    func_80B98348(self, play);
+
+    switch (Message_GetState(&play->msgCtx)) {
+        case TEXT_STATE_CHOICE:
+            if (Message_ShouldAdvance(play)) {
+                switch (Message_GetCurrentTextId()) {
+                    case 0x1293:
+                        switch (Message_GetChoiceIndex()) {
+                            case 0:
+                                Audio_PlaySfx_MessageDecide();
+                                Message_ContinueTextbox(play, 0x1294);
+                                break;
+
+                            case 1:
+                                Audio_PlaySfx_MessageCancel();
+                                Message_ContinueTextbox(play, 0x1298);
+                                break;
+                        }
+                        break;
+                }
+            }
+            break;
+
+        case TEXT_STATE_EVENT:
+            if (Message_ShouldAdvance(play)) {
+                switch (Message_GetCurrentTextId()) {
+                    case 0x1291:
+                    case 0x1292:
+                    case 0x1296:
+                    case 0x1298:
+                    case 0x1299:
+                    case 0x129B:
+                    case 0x129D:
+                    case 0x129E:
+                    case 0x12A0:
+                    case 0x12A2:
+                    case 0x12A3:
+                    case 0x12A4:
+                    case 0x12A6:
+                    case 0x12A7:
+                    case 0x12A8:
+                    case 0x12AE:
+                        Message_ContinueTextbox(play, Message_GetCurrentTextId() + 1);
+                        break;
+
+                    case 0x12A9:
+                    case 0x12AA:
+                        UiScreenMgr::Get().ChangeScreen(gUiScreens[UI_SCREEN_11]);
+                        self->actionFunc = func_80B985EC;
+                        break;
+
+                    case 0x1294:
+                        if (CURRENT_DAY == 3) {
+                            Message_ContinueTextbox(play, 0x1296);
+                        } else {
+                            Message_ContinueTextbox(play, 0x1295);
+                        }
+                        break;
+
+                    case 0x12AB:
+                        Message_CloseTextbox(play);
+                        self->actionFunc = func_80B98998;
+                        break;
+
+                    case 0x12AC:
+                        Message_CloseTextbox(play);
+                        self->unk_D80 = 2;
+                        self->actionFunc = func_80B9854C;
+                        func_80B9854C(self, play);
+                        break;
+
+                    case 0x12AF:
+                        Message_CloseTextbox(play);
+                        self->unk_D80 = 4;
+                        self->actionFunc = func_80B9854C;
+                        func_80B9854C(self, play);
+                        break;
+
+                    default:
+                        Message_CloseTextbox(play);
+                        self->actionFunc = func_80B98998;
+                        self->actor.flags &= ~ACTOR_FLAG_TALK_OFFER_AUTO_ACCEPTED;
+                        break;
+                }
+            }
+            break;
+    }
+}
+#endif
 }

@@ -8,6 +8,12 @@
  * a cullingVolumeScale of 60 and cullingVolumeDownward of 100 of its own, and reads two fields through `thisx`.
  * MM3D's Oceanside checks both read WEEKEVENTREG_OCEANSIDE_SPIDER_HOUSE_COLLECTED_REWARD (13, 0x80), where mm's
  * first reads WEEKEVENTREG_OCEANSIDE_SPIDER_HOUSE_BUYER_MOVED_IN (13, 0x20).
+ * The functions after EnSth_Init are mm's too (z_en_sth_2.cpp has the two that call EnSth_ChangeAnim out of
+ * line). sAnimations is sEnSthAnimations, animation indices (bytes), so EnSth_ChangeAnim passes the index to
+ * Animation_GetLastFrame as FUN_00240c08(&skelAnime, index) and Animation_Change as FUN_0046bf8c, and checks
+ * `animIndex > STH_ANIM_NONE` as mm does. FUN_00310554 is mm's EnSth_HandleMoonLookingConversation (it sets
+ * EnSth_MoonLookingIdle; byte-identical to EnSth_HandlePanicConversation but for that literal, so the name waits
+ * for evidence), without mm's `headRot.x = -0x1388` at its end.
  */
 #include "game/actors/En_Sth/z_en_sth.h"
 
@@ -123,6 +129,55 @@ void EnSth_Init(Actor* thisx, PlayState* play) {
         default:
             self->actionFunc = EnSth_DefaultIdle;
             break;
+    }
+}
+
+void EnSth_HandlePanicConversation(EnSth* self, PlayState* play) {
+    FUN_004cfab0(&self->skelAnime);
+
+    if ((Message_GetState(&play->msgCtx) == TEXT_STATE_EVENT) && Message_ShouldAdvance(play)) {
+        self->actionFunc = EnSth_PanicIdle;
+        Message_CloseTextbox(play);
+    }
+}
+
+void EnSth_ChangeAnim(EnSth* self, s16 animIndex) {
+    if ((animIndex > STH_ANIM_NONE) && (animIndex < STH_ANIM_MAX) && (animIndex != self->animIndex)) {
+        FUN_0046bf8c(&self->skelAnime, (struct AnimationHeader*)sEnSthAnimations[animIndex], 1.0f, 0.0f,
+                     FUN_00240c08(&self->skelAnime, (struct AnimationHeader*)sEnSthAnimations[animIndex]),
+                     ANIMMODE_LOOP, -5.0f);
+        self->animIndex = animIndex;
+    }
+}
+
+void FUN_00310554(EnSth* self, PlayState* play) {
+    FUN_004cfab0(&self->skelAnime);
+
+    if ((Message_GetState(&play->msgCtx) == TEXT_STATE_EVENT) && Message_ShouldAdvance(play)) {
+        self->actionFunc = EnSth_MoonLookingIdle;
+        Message_CloseTextbox(play);
+    }
+}
+
+void EnSth_TalkAfterSwampSpiderHouseGiveMask(EnSth* self, PlayState* play) {
+    FUN_004cfab0(&self->skelAnime);
+
+    if (Actor_TalkOfferAccepted(&self->actor, &play->state)) {
+        self->actionFunc = EnSth_HandleSwampSpiderHouseConversation;
+        SET_WEEKEVENTREG(WEEKEVENTREG_RECEIVED_MASK_OF_TRUTH);
+        Message_StartTextbox(play, 0x918, &self->actor); // I've had enough of this, going home
+    } else {
+        Actor_OfferTalkExchange(&self->actor, play, 1000.0f, 1000.0f, PLAYER_IA_MINUS1);
+    }
+}
+
+void EnSth_UpdateOceansideSpiderHouseWaitForTokens(Actor* thisx, PlayState* play) {
+    EnSth* self = (EnSth*)thisx;
+
+    if (Inventory_GetSkullTokenCount(play->sceneNum) >= SPIDER_HOUSE_TOKENS_REQUIRED) {
+        self->actor.update = EnSth_Update;
+        self->actor.draw = EnSth_Draw;
+        self->actor.flags |= ACTOR_FLAG_ATTENTION_ENABLED;
     }
 }
 }

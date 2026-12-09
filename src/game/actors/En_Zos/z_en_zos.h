@@ -47,6 +47,8 @@ typedef struct EnZos {
 } EnZos;
 
 void func_80BBB8AC(EnZos* self, PlayState* play); // 0x282384
+void func_80BBB718(EnZos* self, PlayState* play); // 0x2AA984
+void func_80BBBDE0(EnZos* self, PlayState* play); // 0x519204
 // mm's EnZos_ChangeAnim(this, animIndex, animMode) with two more arguments in MM3D: whether to skip the animation
 // already playing, and the morph frames (mm's -5.0f).
 void EnZos_ChangeAnim(EnZos* self, s16 animIndex, u8 animMode, s32 skipIfPlaying, f32 morphFrames); // 0x3EDD14

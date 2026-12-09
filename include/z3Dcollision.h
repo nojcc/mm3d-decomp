@@ -166,6 +166,19 @@ typedef struct ColliderJntSphElementDimInit {
     /* 0x14 */ s16 scale;
 } ColliderJntSphElementDimInit; // size = 0x18
 
+// A jointed-sphere collider's initial values (Collider_SetJntSph). From zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
+// its ColliderJntSphElementInit and ColliderJntSphInit; Obj_Flowerpot's sJntSphInit (0x68A958) confirms the layout.
+typedef struct ColliderJntSphElementInit {
+    /* 0x00 */ ColliderElementInit base;
+    /* 0x18 */ ColliderJntSphElementDimInit dim;
+} ColliderJntSphElementInit; // size = 0x30
+
+typedef struct ColliderJntSphInit {
+    /* 0x00 */ ColliderInit base;
+    /* 0x08 */ s32 count;
+    /* 0x0C */ ColliderJntSphElementInit* elements;
+} ColliderJntSphInit; // size = 0x10
+
 typedef struct ColliderSphereInit {
     /* 0x00 */ ColliderInit base;
     /* 0x08 */ ColliderElementInit elem;
@@ -277,6 +290,7 @@ typedef enum ColliderShape {
 #define DMG_FIRE_ARROW (1 << 0x0B)
 #define DMG_ICE_ARROW (1 << 0x0C)
 #define DMG_LIGHT_ARROW (1 << 0x0D)
+#define DMG_THROWN_OBJECT (1 << 0x16)
 
 typedef s32 (*ColChkResetFunc)(struct PlayState*, Collider*);
 typedef void (*ColChkApplyFunc)(struct PlayState*, CollisionCheckContext*, Collider*);

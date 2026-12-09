@@ -13,6 +13,18 @@ struct EnTru;
 
 typedef void (*EnTruActionFunc)(struct EnTru*, PlayState*);
 
+// One of Koume's dust and magic particles (mm's EnTruUnkStruct).
+typedef struct EnTruUnkStruct {
+    /* 0x00 */ u8 unk_00;
+    /* 0x01 */ u8 unk_01;
+    /* 0x02 */ u8 unk_02;
+    /* 0x04 */ Vec3f unk_04;
+    /* 0x10 */ Vec3f unk_10;
+    /* 0x1C */ Vec3f unk_1C;
+    /* 0x28 */ f32 unk_28;
+    /* 0x2C */ f32 unk_2C;
+} EnTruUnkStruct; // size = 0x30
+
 typedef struct EnTru {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
@@ -20,15 +32,26 @@ typedef struct EnTru {
     /* 0xF04 */ EnTruActionFunc actionFunc;
     /* 0xF08 */ char unk_F08[0x6C];
     /* 0xF74 */ s32 msgScriptPos;
-    /* 0xF78 */ char unk_F78[0x1E];
+    /* 0xF78 */ char unk_F78[0xC];
+    /* 0xF84 */ Vec3f unk_1F8; // mm's offset
+    /* 0xF90 */ char unk_F90[0x6];
     /* 0xF96 */ u16 unk_34E;
     /* 0xF98 */ char unk_F98[0x4];
     /* 0xF9C */ MsgScript* msgScript;
-    /* 0xFA0 */ char unk_FA0[0xA];
+    /* 0xFA0 */ f32 animPlaySpeed;
+    /* 0xFA4 */ char unk_FA4[0x6];
     /* 0xFAA */ s16 unk_362;
-    /* 0xFAC */ char unk_FAC[0x14];
+    /* 0xFAC */ s16 unk_364;
+    /* 0xFAE */ char unk_FAE[0xA];
+    /* 0xFB8 */ s16 unk_370;
+    /* 0xFBA */ s16 unk_372;
+    /* 0xFBC */ s16 csId;
+    /* 0xFBE */ char unk_FBE[0x2];
     /* 0xFC0 */ MsgScriptCallback msgScriptCallback;
     /* 0xFC4 */ s32 animIndex;
+    /* 0xFC8 */ char unk_FC8[0x10];
+    /* 0xFD8 */ s32 unk_390;
+    /* 0xFDC */ EnTruUnkStruct unk_394[30];
 } EnTru;
 
 typedef enum {
@@ -54,6 +77,11 @@ s32 EnTru_ChangeAnim(EnTru* self, s32 animIndex); // 0x2BB998
 s32 func_80A86460(EnTru* self);                   // 0x347CFC
 void func_80A881E0(EnTru* self, PlayState* play); // 0x52FFAC
 void func_80A87FD0(EnTru* self, PlayState* play); // 0x5300F0
+void func_80A85E2C(EnTruUnkStruct* arg0, Vec3f* arg1, Vec3f* arg2, Vec3f* arg3, f32 arg4, f32 arg5, f32 arg6,
+                   s32 arg7);                     // 0x2B1F74
+s32 func_80A87880(Actor* thisx, PlayState* play); // 0x2D635C
+s32 func_80A87B48(Actor* thisx, PlayState* play); // 0x2D5EE0
+s32 func_80A87DC0(Actor* thisx, PlayState* play); // 0x2D5A10
 
 #ifdef __cplusplus
 }

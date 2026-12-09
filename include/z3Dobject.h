@@ -6,6 +6,7 @@
 
 #define GAMEPLAY_FIELD_KEEP 0x2
 #define GAMEPLAY_DANGEON_KEEP 0x3
+#define OBJECT_OKUTA 0x5 // MM3D's (En_Okuta's profile and EffectSsHahen_SpawnBurst)
 #define OBJECT_MSMO 0x16 // the Moon's Mask
 #define OBJECT_GI_HEARTS 0x96
 #define OBJECT_AHG 0xD9

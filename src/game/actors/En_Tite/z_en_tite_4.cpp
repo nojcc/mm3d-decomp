@@ -6,13 +6,15 @@
  * these sit in a unit of their own. func_80893ADC is static: MM3D inlines it. MM3D inlines func_808945EC into
  * func_80895E28 and keeps its out-of-line copy. Bodies as mm's but for `this`, which is `self` in C++ as in
  * zeldaret/oot3d, and func_80894BC8, which loops object_tite_Anim_0012E4 once the animation func_80894B2C
- * (z_en_tite.cpp) plays ends, and goes on only while that loop plays (mm has neither). */
+ * (z_en_tite.cpp) plays ends, and goes on only while that loop plays (mm has neither). D_80896B44 is built by a
+ * constructor at start-up (Vec3fCtor; the file's static constructor, docs/compiler.md). */
 #include "game/actors/En_Tite/z_en_tite.h"
 
 extern "C" {
 
 static Color_RGBA8 D_80896B3C = { 250, 250, 250, 255 };
 static Color_RGBA8 D_80896B40 = { 180, 180, 180, 255 };
+static Vec3fCtor D_80896B44(0.0f, 0.45f, 0.0f);
 
 static s32 func_80893ADC(EnTite* self) {
     if ((self->actor.params == ENTITE_MINUS_2) && (self->actor.bgCheckFlags & BGCHECKFLAG_WATER)) {

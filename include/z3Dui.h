@@ -21,6 +21,12 @@
 #define UI_SCREEN_MASKS 6
 #define UI_SCREEN_OCARINA 7
 #define UI_SCREEN_COUNT 8
+// gUiScreens[9] (0x6F750C): func_80BEE274 (En_Akindonuts) changes to it where mm opens text 0xFF.
+#define UI_SCREEN_9 9
+// gUiScreens[10] (0x6F772C): the masks screen, which func_80969898 (En_Js) changes to where mm opens text 0xFF.
+#define UI_SCREEN_10 10
+// gUiScreens[11] (0x6F7990): func_80B98728 (En_Zot) changes to it where mm opens text 0xFF.
+#define UI_SCREEN_11 11
 
 // A screen's prompts over the touch screen (vtable 0x63CA20): the window, its buttons, and the
 // black that dims the screen behind it (docs/ui.md "Title and file select").
@@ -118,7 +124,9 @@ typedef struct UiScreenContext {
     /* 0x04 */ void* owner;        // the game's system: the running game state at UI_OWNER_GAME_STATE
     /* 0x08 */ void* activeScreen; // the gUiScreens entry that is up
     /* 0x0C */ void* nextScreen;   // the gUiScreens entry to change to, null once changed
-} UiScreenContext;                 // size = 0x10 (at least)
+    /* 0x10 */ u8 unk_10;          // Game_Loop changes the screen only with both set (docs/ui.md)
+    /* 0x11 */ u8 unk_11;
+} UiScreenContext; // size = 0x12 (at least)
 // The owner's running game state: the play state in play, whose input the screens read.
 #define UI_OWNER_GAME_STATE 0x16C
 // Game_Loop's load of activeScreen before the screen's update (docs/ui.md "The screen step").
@@ -229,8 +237,9 @@ typedef struct OcarinaScreen {
 #define OCARINA_LIST_SONGS 14
 #define OCARINA_SONG_BUTTONS_SIZE 9
 
-extern UiScreenContext gUiScreenContext;  // 0x0072F5BC
-extern void* gUiScreens[UI_SCREEN_COUNT]; // 0x00656B00
+extern UiScreenContext gUiScreenContext; // 0x0072F5BC
+// The table goes on past UI_SCREEN_COUNT: [8] is gOptionsUiScreen, [12] gFileSelectUiScreen, [13] gTitleUiScreen.
+extern void* gUiScreens[]; // 0x00656B00
 // The touch screens of the title (PRESS START) and of file select, outside gUiScreens: activeScreen
 // points at one of them outside play (docs/ui.md).
 extern TitleScreen gTitleUiScreen;           // 0x006F7FBC
@@ -250,5 +259,32 @@ extern ScheduleScreen gScheduleUiScreen; // 0x006F6B44
 
 extern uint8_t gOcarinaSongButtons[][OCARINA_SONG_BUTTONS_SIZE]; // 0x006A2AF6
 extern uint8_t gOcarinaListSongs[OCARINA_LIST_SONGS];            // 0x00620D64
+
+#ifdef __cplusplus
+extern "C" UiScreenContext* UiScreenContext_Get(void); // 0x1B01B4: &gUiScreenContext
+
+// The touch screen's changes, an empty class reached through an inline getter: its static is the game's COMDAT
+// static at 0x6B0A38 (guard 0x6B0A34, 100 sites), whose destructor (0x1DF7D8, `bx lr`) is registered through
+// __aeabi_atexit (docs/compiler.md, Function-local statics).
+class UiScreenMgr {
+  public:
+    // The getter: the static is built on first use (its constructor does nothing) and destroyed at exit.
+    static UiScreenMgr& Get() {
+        static UiScreenMgr sInstance;
+        return sInstance;
+    }
+    UiScreenMgr() {
+    }
+    ~UiScreenMgr(); // 0x1DF7D8
+    // Asks Game_Loop to change to screen (a gUiScreens entry) at its next screen step.
+    void ChangeScreen(void* screen) {
+        UiScreenContext* ctx = UiScreenContext_Get();
+
+        if (ctx->unk_10 && ctx->unk_11) {
+            ctx->nextScreen = screen;
+        }
+    }
+};
+#endif
 
 #endif

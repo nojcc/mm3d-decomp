@@ -62,6 +62,11 @@ def defines(source, name):
         # armcc's own out-of-line helpers (e.g. __ARM_common_memclr4_8 for memset(p, 0, 8)): the unit's C emits
         # them without naming them, so a matched one counts as defined by the unit that emits it
         return True
+    m = re.match(r"__sti___\d+_(\w+)_cpp_[0-9a-f]+$", name)
+    if m:
+        # armcc's dynamic initialiser for the file's statics built by a constructor (docs/compiler.md, "File-scope
+        # dynamic initialisers"): the unit emits it without naming it, and its name carries the file's
+        return os.path.basename(source) == m.group(1) + ".cpp"
     name = symbols.demangle(name) or name
     with open(source) as f:
         text = f.read()

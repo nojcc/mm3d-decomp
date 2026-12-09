@@ -80,4 +80,85 @@ void EnMttag_HandleCantWinChoice(EnMttag* self, PlayState* play) {
     }
 }
 #endif
+#ifdef NON_MATCHING
+// 59 words off: MM3D keeps 0 in r9 and 1 in r8 from the start (armcc b82 materialises 0 in the false-start branch),
+// so the player, the constants and eventInf's base take other registers, and armcc shares play + 0x8000 between the
+// countdown's stores and the minigameState check where MM3D reads it as play[0x868E]. MM3D's countdown starts at 90
+// (mm's 60, for 30 frames a second); its music stops through SeqPlayerMgr::Get() with a 30-frame fade (mm's
+// SEQCMD_STOP_SEQUENCE with 20), and the race music is FUN_0015d050's. The false start's shouldRestartRace is one
+// store of the comparison (mm's if/else assigns true or false).
+static s32 EnMttag_CheckPlayerCheatStatus(Vec3f* pos) {
+    if (!CHECK_EVENTINF(EVENTINF_10)) {
+        if (Math3D_PointInSquare2D(-466.0f, -386.0f, -687.0f, 193.0f, pos->x, pos->z)) {
+            // The race hasn't started yet, but the player is beyond the starting line.
+            return GORON_RACE_CHEAT_FALSE_START;
+        }
+    } else if (Math3D_PointInSquare2D(-1127.0f, -1007.0f, -867.0f, -787.0f, pos->x, pos->z)) {
+        // The player is behind the goal, which normal play cannot reach.
+        return GORON_RACE_CHEAT_TRYING_TO_REACH_GOAL_FROM_BEHIND;
+    }
+    return GORON_RACE_CHEAT_NO_CHEATING;
+}
+
+static s32 EnMttag_AreFourRaceGoronsPresent(EnMttag* self, PlayState* play) {
+    Actor* actor = NULL;
+    s32 i = 0;
+    s32 areGoronsPresent;
+
+    do {
+        actor = SubS_FindActor(play, actor, ACTORCAT_NPC, ACTOR_EN_RG);
+        if (actor != NULL) {
+            self->raceGorons[i] = actor;
+            i++;
+        } else if ((actor == NULL) || (actor->next == NULL)) {
+            break;
+        }
+
+        actor = actor->next;
+    } while (i < ARRAY_COUNT(self->raceGorons));
+
+    if (i < ARRAY_COUNT(self->raceGorons)) {
+        areGoronsPresent = false;
+    } else {
+        areGoronsPresent = true;
+    }
+
+    return areGoronsPresent;
+}
+
+static void EnMttag_ShowFalseStartMessage(EnMttag* self, PlayState* play) {
+    gCommonData.timerStates[TIMER_ID_MINIGAME_2] = TIMER_STATE_OFF;
+    Message_StartTextbox(play, 0xE95, NULL); // An entrant made a false start
+    Player_SetCsActionWithHaltedActors(play, &self->actor, PLAYER_CSACTION_WAIT);
+    SeqPlayerMgr::Get().StopSequence(0, 30, 1);
+    self->actionFunc = EnMttag_PotentiallyRestartRace;
+}
+
+void EnMttag_RaceStart(EnMttag* self, PlayState* play) {
+    Player* player = GET_PLAYER(play);
+    s32 playerCheatStatus;
+
+    if (self->raceInitialized == true) {
+        playerCheatStatus = EnMttag_CheckPlayerCheatStatus(&player->actor.world.pos);
+        if (playerCheatStatus != GORON_RACE_CHEAT_NO_CHEATING) {
+            self->shouldRestartRace = (playerCheatStatus == GORON_RACE_CHEAT_FALSE_START) ? true : false;
+
+            EnMttag_ShowFalseStartMessage(self, play);
+            SET_EVENTINF(EVENTINF_13);
+        } else if (DECR(self->timer) == 90) {
+            Interface_StartTimer(TIMER_ID_MINIGAME_2, 0);
+            play->minigameState = MINIGAME_STATE_COUNTDOWN_SETUP_3;
+            FUN_0015d050(NA_BGM_GORON_RACE_ASYNC);
+            play->timeSeqState = TIMESEQ_REQUEST;
+            player->stateFlags1 &= ~PLAYER_STATE1_20;
+        } else if ((self->timer < 90) && (play->minigameState == MINIGAME_STATE_COUNTDOWN_GO)) {
+            self->timer = 0;
+            SET_EVENTINF(EVENTINF_10);
+            self->actionFunc = EnMttag_Race;
+        }
+    } else if (EnMttag_AreFourRaceGoronsPresent(self, play)) {
+        self->raceInitialized = true;
+    }
+}
+#endif
 }

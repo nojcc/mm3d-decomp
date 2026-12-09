@@ -17,7 +17,8 @@ functions of that shape. An ambiguous name needs one of:
 An address neighbour that is a match from the same file is not enough alone (27% of candidates next to a match
 come from its file, 0.48% by chance), and with any of 1-4 it adds nothing, so it is not counted.
 
-Names that are FUN_<address> make no claim. A renamed function keeps its counterpart in the `candidate` and
+Names that are FUN_<address> make no claim, nor does armcc's name for a unit's static constructor
+(`__sti___<file>`): compile.py places it only where the game's .init_array word points. A renamed function keeps its counterpart in the `candidate` and
 `candidate_evidence` columns of symbols/functions.csv, so the name can be restored when evidence turns up.
 
 Needs the build (build/us/code.ld), your code.bin and the compiled counterparts of tools/candidates.py compile
@@ -152,7 +153,7 @@ def main():
     cand = {}
     for a, unit in sorted(placed.items()):
         name = names.get(a, "FUN_%08x" % a)
-        if AUTO.match(name):
+        if AUTO.match(name) or name.startswith("__sti___"):
             continue
         sh = shape(a)
         cp, game = len(shapes.get(sh, set())), game_shapes[sh]

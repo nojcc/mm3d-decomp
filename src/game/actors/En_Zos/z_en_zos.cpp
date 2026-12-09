@@ -3,7 +3,11 @@
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Zos/z_en_zos.c.
  * Function bodies unchanged but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's
  * EnZos_ChangeAnim and SkelAnime_Update copy. func_80BBAFFC morphs only out of the shortened playing animations
- * (MM3D only). */
+ * (MM3D only).
+ * func_80BBB8AC (NON_MATCHING) changes the touch screen to gUiScreens[UI_SCREEN_9] through
+ * UiScreenMgr::Get().ChangeScreen() where mm calls Message_ContinueTextbox(play, 0xFF), reads the text id as
+ * MessageMgr_Get()->window->textId (mm's msgCtx.currentTextId) and changes animations with -4.0f morph frames.
+ */
 #include "game/actors/En_Zos/z_en_zos.h"
 
 extern "C" {
@@ -93,6 +97,107 @@ void EnZos_Update(Actor* thisx, PlayState* play) {
     self->eyeIndex = self->blinkTimer;
     if (self->eyeIndex >= 3) {
         self->eyeIndex = 0;
+    }
+}
+#endif
+
+#ifdef NON_MATCHING
+// 34 words off unlinked (3 of them the guard's calls, which link to the game's words): after Math_SmoothStepToS the
+// game copies shape.rot.y with LDRH and loads it again with LDRSH for the comparison; armcc b82 compares the value
+// its copy loaded, one word fewer, so every later word moves by one.
+void func_80BBB8AC(EnZos* self, PlayState* play) {
+    s32 pad;
+    Player* player = GET_PLAYER(play);
+
+    FUN_004cfab0(&self->skelAnime);
+
+    if (!(self->unk_2B6 & 0x10)) {
+        Math_SmoothStepToS(&self->actor.shape.rot.y, self->actor.yawTowardsPlayer, 2, 0x1000, 0x200);
+        self->actor.world.rot.y = self->actor.shape.rot.y;
+        if ((self->unk_2B6 & 0x80) && (self->actor.yawTowardsPlayer == self->actor.shape.rot.y)) {
+            EnZos_ChangeAnim(self, EN_ZOS_ANIM_TALK_FOOT_TAP, ANIMMODE_LOOP, true, -4.0f);
+        }
+    }
+
+    if ((Message_GetState(&play->msgCtx) != TEXT_STATE_EVENT) || !Message_ShouldAdvance(play)) {
+        return;
+    }
+
+    switch ((u16)MessageMgr_Get()->window->textId) {
+        case 0x1237:
+            player->exchangeItemAction = PLAYER_IA_NONE;
+            FALLTHROUGH;
+        case 0x1238:
+        case 0x123A:
+        case 0x123B:
+        case 0x123C:
+        case 0x123E:
+        case 0x123F:
+            Message_ContinueTextbox(play, MessageMgr_Get()->window->textId + 1);
+            break;
+
+        case 0x1244:
+            self->unk_2B6 &= ~0x10;
+            EnZos_ChangeAnim(self, EN_ZOS_ANIM_TALK_HANDS_ON_HIPS, ANIMMODE_LOOP, true, -4.0f);
+            Message_ContinueTextbox(play, MessageMgr_Get()->window->textId + 1);
+            break;
+
+        case 0x1232:
+        case 0x1241:
+            player->exchangeItemAction = PLAYER_IA_NONE;
+            FALLTHROUGH;
+        case 0x1239:
+        case 0x1246:
+            EnZos_ChangeAnim(self, EN_ZOS_ANIM_TALK_HANDS_ON_HIPS, ANIMMODE_LOOP, true, -4.0f);
+            Message_ContinueTextbox(play, MessageMgr_Get()->window->textId + 1);
+            break;
+
+        case 0x1233:
+            EnZos_ChangeAnim(self, EN_ZOS_ANIM_TALK_ARMS_OUT, ANIMMODE_LOOP, true, -4.0f);
+            Message_ContinueTextbox(play, MessageMgr_Get()->window->textId + 1);
+            break;
+
+        case 0x1245:
+        case 0x1248:
+            EnZos_ChangeAnim(self, EN_ZOS_ANIM_TALK_FOOT_TAP, ANIMMODE_LOOP, true, -4.0f);
+            Message_ContinueTextbox(play, MessageMgr_Get()->window->textId + 1);
+            break;
+
+        case 0x1231:
+            UiScreenMgr::Get().ChangeScreen(gUiScreens[UI_SCREEN_9]);
+            self->actionFunc = func_80BBB718;
+            break;
+
+        case 0x1243:
+        case 0x1249:
+            EnZos_ChangeAnim(self, EN_ZOS_ANIM_HANDS_ON_HIPS, ANIMMODE_LOOP, true, -4.0f);
+            Message_CloseTextbox(play);
+            self->actionFunc = func_80BBBDE0;
+            self->unk_2B6 |= 1;
+            break;
+
+        case 0x1234:
+        case 0x123D:
+        case 0x1242:
+            EnZos_ChangeAnim(self, EN_ZOS_ANIM_HANDS_ON_HIPS, ANIMMODE_LOOP, true, -4.0f);
+            Actor_TalkOfferAccepted(&self->actor, &play->state);
+            Message_CloseTextbox(play);
+            self->actionFunc = func_80BBBDE0;
+            self->unk_2B6 |= 1;
+            break;
+
+        case 0x1236:
+            EnZos_ChangeAnim(self, EN_ZOS_ANIM_HANDS_ON_HIPS, ANIMMODE_LOOP, true, -4.0f);
+            Message_CloseTextbox(play);
+            self->actionFunc = func_80BBBDE0;
+            self->unk_2B6 |= 1;
+            break;
+
+        default:
+            Message_CloseTextbox(play);
+            self->actionFunc = func_80BBBDE0;
+            self->unk_2B6 |= 1;
+            break;
     }
 }
 #endif

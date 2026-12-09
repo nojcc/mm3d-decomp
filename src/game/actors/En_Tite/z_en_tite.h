@@ -50,9 +50,6 @@ typedef struct EnTite {
 // The animation func_80894B2C plays (FUN_00515538, a 4-frame morph) where mm loops object_tite_Anim_0012E4.
 #define ENTITE_ANIM_3 ((struct AnimationHeader*)3)
 
-// mm's D_80896B44, the dust's acceleration; MM3D keeps it in .bss (initialised at run time).
-extern Vec3f D_80896B44; // 0x79B9E4
-
 void func_80893A9C(EnTite* self, PlayState* play); // 0x4726FC
 void func_80893ED4(EnTite* self);                  // 0x30B750
 void func_808945EC(EnTite* self);                  // 0x44410C

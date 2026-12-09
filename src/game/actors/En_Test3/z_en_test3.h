@@ -40,7 +40,8 @@ typedef struct EnTest3 {
     /* 0x12CCD */ s8 csId; // mm's s16
     /* 0x12CCE */ char unk_12CCE[0x6];
     /* 0x12CD4 */ EnTest3ActionFunc mainActionFunc;
-    /* 0x12CD8 */ char unk_12CD8[0x21];
+    /* 0x12CD8 */ char unk_12CD8[0x20];
+    /* 0x12CF8 */ u8 unk_12CF8; // MM3D's: set where mm jumps the time past Sakon's hideout
     /* 0x12CF9 */ u8 unk_12CF9; // MM3D's: cleared whenever Kafei's schedule result changes
 } EnTest3;
 

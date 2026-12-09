@@ -18,7 +18,8 @@ typedef struct EnSth {
     /* 0x1F8 */ ColliderCylinder collider;
     /* 0x250 */ char unk_250[0x4];
     /* 0x254 */ SkelAnime skelAnime;
-    /* 0x2DC */ char unk_2DC[0x68A];
+    /* 0x2DC */ char unk_2DC[0x684];
+    /* 0x960 */ Vec3s headRot;
     /* 0x966 */ s16 animIndex;
     /* 0x968 */ u16 sthFlags;
     /* 0x96A */ u8 mainObjectSlot;
@@ -31,20 +32,35 @@ typedef struct EnSth {
 
 #define STH_FLAG_DRAW_MASK_OF_TRUTH (1 << 0)
 #define STH_FLAG_OCEANSIDE_SPIDER_HOUSE_GREET (1 << 1)
+#define STH_FLAG_SWAMP_SPIDER_HOUSE_SAVED (1 << 2) // set, but not read
 #define STH_FLAG_DISABLE_HEAD_TRACK (1 << 3)
 
+#define STH_ANIM_NONE -1
+#define STH_ANIM_TALK 2
+#define STH_ANIM_LOOK_AROUND 5
 #define STH_ANIM_MAX 8
 
 #define SPIDER_HOUSE_TOKENS_REQUIRED 30
 
-extern u16 sSthOceanspiderhousePanicText[];     // 0x00683CC4
-extern ColliderCylinderInit sEnSthCylinderInit; // 0x00683CD8, mm's sCylinderInit
+extern u16 sSthOceanspiderhousePanicText[];              // 0x00683CC4
+extern ColliderCylinderInit sEnSthCylinderInit;          // 0x00683CD8, mm's sCylinderInit
+extern u16 sSthFirstOceansideSpiderHouseGreet2TextIds[]; // 0x00683CCA
+extern u16 sSthFirstOceansideSpiderHouseGreet1TextIds[]; // 0x00683CD0
+extern u8 sEnSthAnimations[];                            // 0x00625178, mm's sAnimations: animation indices
 
-void EnSth_HandlePanicConversation(EnSth* self, PlayState* play);  // 0x3BEE88
-void EnSth_DefaultIdle(EnSth* self, PlayState* play);              // 0x58909C
-void EnSth_SwampSpiderHouseIdle(EnSth* self, PlayState* play);     // 0x30F744
-void EnSth_MoonLookingIdle(EnSth* self, PlayState* play);          // 0x57C4F8
-void EnSth_OceansideSpiderHouseIdle(EnSth* self, PlayState* play); // 0x2ABF18
+void EnSth_HandlePanicConversation(EnSth* self, PlayState* play);                  // 0x3BEE88
+void EnSth_DefaultIdle(EnSth* self, PlayState* play);                              // 0x58909C
+void EnSth_SwampSpiderHouseIdle(EnSth* self, PlayState* play);                     // 0x30F744
+void EnSth_MoonLookingIdle(EnSth* self, PlayState* play);                          // 0x57C4F8
+void EnSth_OceansideSpiderHouseIdle(EnSth* self, PlayState* play);                 // 0x2ABF18
+void EnSth_HandleOceansideSpiderHouseConversation(EnSth* self, PlayState* play);   // 0x3BF1FC
+void EnSth_HandleSwampSpiderHouseConversation(EnSth* self, PlayState* play);       // 0x30F454
+void FUN_00310554(EnSth* self, PlayState* play);                                   // 0x310554
+void EnSth_TalkAfterSwampSpiderHouseGiveMask(EnSth* self, PlayState* play);        // 0x2AC038
+void EnSth_ChangeAnim(EnSth* self, s16 animIndex);                                 // 0x3EDB28
+void EnSth_UpdateOceansideSpiderHouseWaitForTokens(Actor* thisx, PlayState* play); // 0x43212C
+void EnSth_Update(Actor* thisx, PlayState* play);                                  // 0x3A81A4
+void EnSth_Draw(Actor* thisx, PlayState* play);                                    // 0x3A80C8
 
 #ifdef __cplusplus
 }
