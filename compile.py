@@ -275,6 +275,23 @@ def data_section(obj, s, syms, unit_names):
     return (addr, obj, s["name"], s["size"], "%s(%s)" % (unit, s["name"]))
 
 
+def armcc_common_once(placed):
+    """armcc's own out-of-line helpers (__ARM_common_*, e.g. __ARM_common_memclr4_8 for memset(p, 0, 8)) are
+    COMDAT groups: every unit that needs one emits it, and the linker keeps the copy of the input it reads first,
+    discarding the rest. ld reads its inputs in the order code.ld first names them, which is address order, so the
+    copy kept and placed is the one from the object with the lowest placed address."""
+    first = {}
+    for p in placed:
+        first[p[1]] = min(first.get(p[1], p[0]), p[0])
+    keep = {}
+    for p in placed:
+        if p[4].startswith("__ARM_common_"):
+            k = keep.get(p[4])
+            if k is None or first[p[1]] < first[k[1]]:
+                keep[p[4]] = p
+    return [p for p in placed if not p[4].startswith("__ARM_common_") or keep[p[4]] is p]
+
+
 def c_functions(obj_paths, functions, names, unit_names=None, context=None):
     """[(address, obj, section name, size, name)] for every C function, checked, and the same for every C data
     section and every context function (compiled, named, never placed)."""
@@ -348,6 +365,7 @@ def c_functions(obj_paths, functions, names, unit_names=None, context=None):
                 y = syms[k]
                 if y["shndx"] == SHN_UNDEF and y["name"] and not y["name"].startswith("Lib$$"):
                     undefined.add(y["name"])
+    placed = armcc_common_once(placed)
     placed.sort()
     for a, b in zip(placed, placed[1:]):
         if a[0] == b[0]:

@@ -16,13 +16,19 @@ typedef void (*ObjSkateblockActionFunc)(struct ObjSkateblock*, PlayState*);
 typedef struct ObjSkateblock {
     /* 0x000 */ DynaPolyActor dyna;
     /* 0x20C */ ObjSkateblockActionFunc actionFunc;
-    /* 0x210 */ char unk_210[0x60];
+    /* 0x210 */ char unk_210[0x4];
+    /* 0x214 */ f32 unk_214; // mm's unk_164
+    /* 0x218 */ char unk_218[0xA];
+    /* 0x222 */ s16 unk_222[4]; // mm's unk_172
+    /* 0x22A */ char unk_22A[0x46];
     /* 0x270 */ u8 unk_270;  // mm's unk_1C0: the block's bit in PlayState.unk_F058
     /* 0x271 */ u8 unk_271;  // mm's unk_1C1
     /* 0x274 */ void* model; // MM3D's: the block's model, freed by FUN_004aa130
 } ObjSkateblock;
 
 void FUN_004aa130(Actor* thisx, PlayState* play);                // 0x4AA130
+void func_80A22308(ObjSkateblock* self);                         // 0x3119E8
+void func_80A22334(ObjSkateblock* self, PlayState* play);        // 0x582DD8
 void ObjSkateblock_Update(ObjSkateblock* self, PlayState* play); // 0x4CF3B4
 
 #ifdef __cplusplus

@@ -1,0 +1,71 @@
+// The Bombers' hideout guard. From zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
+// src/overlays/actors/ovl_En_Bombers2/z_en_bombers2.h, as far as the functions in this directory read it.
+#ifndef MM3D_Z_EN_BOMBERS2_H
+#define MM3D_Z_EN_BOMBERS2_H
+
+#include "global.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+struct EnBombers2;
+
+typedef void (*EnBombers2ActionFunc)(struct EnBombers2*, PlayState*);
+
+typedef struct EnBombers2 {
+    /* 0x000 */ Actor actor;
+    /* 0x1F8 */ char unk_1F8[0x968];
+    /* 0xB60 */ EnBombers2ActionFunc actionFunc;
+    /* 0xB64 */ char unk_B64[0x14];
+    /* 0xB78 */ Vec3f walkTarget;
+    /* 0xB84 */ s32 animPhase;
+    /* 0xB88 */ u8 hasMovedAside;
+    /* 0xB8A */ s16 animIndex;
+    /* 0xB8C */ s16 csId;
+    /* 0xB8E */ s16 unk_2B2;
+    /* 0xB90 */ s16 unk_2B4;
+    /* 0xB92 */ s16 bodyRotTargetAngle;
+    /* 0xB94 */ f32 lastAnimFrame;
+    /* 0xB98 */ s16 eyeIndex;
+    /* 0xB9A */ s16 blinkTimer;
+    /* 0xB9C */ s16 action;
+    /* 0xB9E */ s16 textIdIndex;
+    /* 0xBA0 */ s16 correctDigitSlots[5];
+    /* 0xBAA */ s16 talkState;
+} EnBombers2;
+
+// mm's EnBombers2Action (z_en_bombers2.c).
+typedef enum EnBombers2Action {
+    /*  0 */ ENBOMBERS2_ACTION_WAITING,
+    /*  1 */ ENBOMBERS2_ACTION_TALKING,
+    /*  2 */ ENBOMBERS2_ACTION_WALKING
+} EnBombers2Action;
+
+// mm's EnBombers2Animation (z_en_bombers2.c).
+typedef enum EnBombers2Animation {
+    /* -1 */ ENBOMBERS2_ANIM_NONE = -1,
+    /*  0 */ ENBOMBERS2_ANIM_IDLE,
+    /*  1 */ ENBOMBERS2_ANIM_TALK_HANDS_ON_HIPS,
+    /*  2 */ ENBOMBERS2_ANIM_WALK,
+    /*  3 */ ENBOMBERS2_ANIM_SURPRISE,
+    /*  4 */ ENBOMBERS2_ANIM_TAUNT,
+    /*  5 */ ENBOMBERS2_ANIM_ARM_SWIPE,
+    /*  6 */ ENBOMBERS2_ANIM_SALUTE,
+    /*  7 */ ENBOMBERS2_ANIM_MAX
+} EnBombers2Animation;
+
+#define WEEKEVENTREG_TALKED_TO_BOMBERS_GUARD PACK_WEEKEVENTREG_FLAG(86, 0x02)
+
+extern u16 sEnBombers2TextIds[]; // 0x0067186C, mm's sTextIds
+
+void EnBombers2_ChangeAnim(EnBombers2* self, s32 animIndex, f32 playSpeed); // 0x2F7114
+void EnBombers2_SetupAwaitTalk(EnBombers2* self);                           // 0x30BF40
+void EnBombers2_Talking(EnBombers2* self, PlayState* play);                 // 0x568F44
+void EnBombers2_AwaitTalk(EnBombers2* self, PlayState* play);               // 0x56F0A0
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif

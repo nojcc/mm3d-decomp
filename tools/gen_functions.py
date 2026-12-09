@@ -204,6 +204,18 @@ def merge_fallthrough(code, text_lo, entries, rows, calls):
     for i, a in enumerate(entries):
         if out and i > 0:
             p = out[-1]
+            if (
+                not rows[p]
+                and not p & 3
+                and not rows[a]
+                and a not in named
+                and a - p == 4
+                and (arm_scan.word(code, text_lo, p) & 0xFFFF4000) == 0xE92D4000
+            ):
+                # a lone push {.., lr} is no function: Ghidra cut the function after its first
+                # instruction (a BL that seems to reach the next word is a misread data word)
+                merged += 1
+                continue
             if not rows[p] and not p & 3 and not rows[a] and a not in bl and a not in named:
                 csize = arm_scan.code_size(code, text_lo, p, a - p)
                 ws = [arm_scan.word(code, text_lo, p + 4 * k) for k in range(csize // 4)]
@@ -211,6 +223,34 @@ def merge_fallthrough(code, text_lo, entries, rows, calls):
                 while ws and ws[-1] in (NOP, 0):
                     ws.pop()
                 last = ws[-1] if ws else None
+                if (
+                    last is not None
+                    and (last & 0x0FFFFFFF) == 0x012FFF1E
+                    and (last >> 28) < 0xE
+                    and (arm_scan.word(code, text_lo, a) & 0xFFFF4000) == 0xE92D4000
+                ):
+                    # a conditional return, then the push: armcc's early return before the frame
+                    # (Ghidra started the function at the push). When the piece before holds the end
+                    # of another function too (an unconditional return or branch, then its pool),
+                    # the early return's function starts after that: split there.
+                    pool = arm_scan.pool_words(code, text_lo, p, a - p)
+                    j = max((k for k in range(len(ws) - 1) if k not in pool and leaves(ws[k])), default=None)
+                    if j is not None:
+                        t = j + 1
+                        while t < len(ws) and (t in pool or ws[t] in (NOP, 0)):
+                            t += 1
+                        inner = {
+                            bt[0]
+                            for k in range(t)
+                            if k not in pool
+                            for bt in [arm_scan.branch_target(ws[k], p + 4 * k)]
+                            if bt and not bt[1]
+                        }
+                        if t < len(ws) and p + 4 * t not in inner:
+                            out.append(p + 4 * t)
+                            rows[p + 4 * t] = False
+                    merged += 1
+                    continue
                 # Only an unconditional instruction can be a function's last: a word with another
                 # condition is data (a string's tail, a table). pop {.., lr} then NOP is armcc's
                 # chained tail into the next function (split_merged), not a fall-through.
@@ -320,7 +360,7 @@ def split_after_return(code, text_lo, text_hi, entries, rows, cases, calls):
             bt = arm_scan.branch_target(w, a + 4 * k)
             if bt and a <= bt[0] < end:
                 targets.add(bt[0])
-        for k in range(2, n):
+        for k in range(1, n):
             x, w, prev = a + 4 * k, ws[k], ws[k - 1]
             if (k - 1) in pool and k not in pool and after_returned_pool(ws, pool, k):
                 bt = arm_scan.branch_target(w, x)
@@ -346,7 +386,7 @@ def split_after_return(code, text_lo, text_hi, entries, rows, cases, calls):
                 and x not in targets
                 and x not in cases
                 and x not in calls
-                and not writes_pc(ws[k - 2])
+                and (k < 2 or not writes_pc(ws[k - 2]))
             ):
                 out.append(x)
                 rows[x] = False
@@ -355,7 +395,134 @@ def split_after_return(code, text_lo, text_hi, entries, rows, cases, calls):
     return sorted(out)
 
 
-def thumb_entries(code, text_lo, text_hi, entries, rows, ptrs):
+def split_trailing_nops(code, text_lo, text_hi, entries, rows):
+    """A NOP at the end of an ARM piece, right after an unconditional return or branch or after the
+    function's literal pool, is alignment padding: armcc's symbol never holds it, so it becomes a pad
+    piece of its own and the function's piece is the size of its symbol. (A NOP right after other code
+    is armlink's --branchnop, a `b` to the next function that is part of the function: kept.)"""
+    out, split = list(entries), 0
+    for i, a in enumerate(entries):
+        if rows[a] or a & 3:
+            continue
+        end = entries[i + 1] if i + 1 < len(entries) else text_hi
+        n = (end - a) // 4
+        if n < 3 or (end - a) % 4 or arm_scan.word(code, text_lo, end - 4) != NOP:
+            continue
+        pool = arm_scan.pool_words(code, text_lo, a, end - a)
+        if (n - 1) in pool:
+            continue
+        prev = arm_scan.word(code, text_lo, end - 8)
+        if (n - 2) in pool or leaves(prev):
+            out.append(end - 4)
+            rows[end - 4] = False
+            split += 1
+    print("trailing NOPs: %d split off as padding" % split)
+    return sorted(out)
+
+
+def thumb_leaf(code, text_lo, x, end):
+    """Thumb code at x that is not ARM: its first word has a condition other than "always" (or is a
+    Thumb push {.., lr}), and its halfwords run, without a zero or 0xFFFF halfword, to a Thumb return
+    (bx lr or pop {.., pc}) before end. Returns the address after that return, else None."""
+    w = arm_scan.word(code, text_lo, x)
+    if (w >> 28) == 0xE and not arm_scan.thumb_push(w & 0xFFFF):
+        return None
+    for y in range(x, min(end, x + 64), 2):
+        h = arm_scan.half(code, text_lo, y)
+        if h in (0, 0xFFFF):
+            return None
+        if h == 0x4770 or (h & 0xFF00) == 0xBD00:
+            return y + 2
+    return None
+
+
+def leaf(ws, pool, k):
+    """The code at word k reaches an unconditional bx lr within eight words, with no branch or pool
+    word on the way: a short leaf function (an empty one is a lone bx lr)."""
+    for j in range(k, min(k + 8, len(ws))):
+        if j in pool or ((ws[j] >> 25) & 7) == 5 or (writes_pc(ws[j]) and ws[j] != 0xE12FFF1E):
+            return False
+        if ws[j] == 0xE12FFF1E:
+            return True
+    return False
+
+
+def crosses(code, text_lo, a, x, end, pool):
+    """A B (not BL) in [x, end) lands in [a, x), or one in [a, x) lands in [x, end): the code on both
+    sides of x is one function."""
+    for y in range(a, end, 4):
+        if (y - a) // 4 in pool:
+            continue
+        bt = arm_scan.branch_target(arm_scan.word(code, text_lo, y), y)
+        if not bt or bt[1]:
+            continue
+        if (y >= x and a < bt[0] < x) or (y < x and x <= bt[0] < end):
+            return True
+    return False
+
+
+def split_after_pool(code, text_lo, text_hi, entries, rows, cases, calls, ptrs):
+    """Split off the code that follows an ARM function's end (its last return or tail branch, then its
+    literal pool) inside the same piece, when that code starts a function: a push (stmdb sp!) in its
+    first two words, a named address, the target of a BL, or a short leaf whose address a word holds
+    (an action function's pointer); or Thumb code (a Thumb push {.., lr}, or a Thumb leaf that is no
+    ARM instruction, ending in a Thumb return).
+
+    split_after_return already does this in pieces without a computed jump; this step also covers the
+    pieces it leaves alone (a switch elsewhere in the piece), where only an entry with one of those
+    signs is split. A big function can hold a pool in its middle, after an unconditional branch, so no
+    split is made where a branch joins the code on both sides. A Thumb leaf is split after each Thumb
+    return whose next halfword starts more code, so two leaves in a row are two pieces. A Thumb routine
+    with a frame is one piece up to the next entry: its address is returned in `whole`, which the
+    Thumb library step leaves as it is (the table's row at 0x303AC8 was cut so by hand, and it is
+    kept: the three routines in it that 0x103304 calls are not split)."""
+    with open(os.path.join(REPO, "symbols", "functions.csv")) as f:
+        named = {int(r["vaddr"], 16) for r in csv.DictReader(f)}
+    bl = {t for t, link in calls.items() if link}
+    out, arm, thumb, whole = [], 0, 0, set()
+    for i, a in enumerate(entries):
+        out.append(a)
+        if rows[a] or a & 3:
+            continue
+        end = entries[i + 1] if i + 1 < len(entries) else text_hi
+        n = (end - a) // 4
+        pool = arm_scan.pool_words(code, text_lo, a, end - a)
+        ws = [arm_scan.word(code, text_lo, a + 4 * k) for k in range(n)]
+        for k in range(2, n):
+            x, w = a + 4 * k, ws[k]
+            if not ((k - 1) in pool and k not in pool and after_returned_pool(ws, pool, k)):
+                continue
+            if x in cases or w in (0, NOP):
+                continue
+            pushes = any((ws[j] & 0xFFFF0000) == 0xE92D0000 for j in (k, k + 1) if j < n and j not in pool)
+            if (w >> 28) == 0xE and (pushes or x in named or x in bl or (x in ptrs and leaf(ws, pool, k))):
+                if crosses(code, text_lo, a, x, end, pool):
+                    continue  # a branch joins the code before and after: one function with its pool inside
+                if x not in out:
+                    out.append(x)
+                    rows[x] = False
+                    arm += 1
+                continue
+            y = thumb_leaf(code, text_lo, x, end)
+            if y is None:
+                continue
+            out.append(x)
+            rows[x] = True
+            thumb += 1
+            if arm_scan.thumb_push(arm_scan.half(code, text_lo, x)):
+                whole.add(x)  # a Thumb routine with a frame: left whole, its end is not its first pop
+                break
+            while y < end and thumb_leaf(code, text_lo, y, end):
+                out.append(y)
+                rows[y] = True
+                thumb += 1
+                y = thumb_leaf(code, text_lo, y, end)
+            break
+    print("functions after a literal pool: %d ARM and %d Thumb split off" % (arm, thumb))
+    return sorted(set(out)), whole
+
+
+def thumb_entries(code, text_lo, text_hi, entries, rows, ptrs, whole=frozenset()):
     """Entries of the Thumb runtime library (docs/runtime_library.md).
 
     Ghidra found the library's Thumb routines only where something reached them directly, so a
@@ -420,7 +587,7 @@ def thumb_entries(code, text_lo, text_hi, entries, rows, ptrs):
             if t > x + 8 and arm_scan.thumb_push(half(x + 8)):
                 add_thumb.add(x + 8)
     for a, end in bounds():
-        if not rows[a]:
+        if not rows[a] or a in whole:
             continue
         # a push {.., lr} after a return or branch starts a routine, as split_merged does for ARM;
         # a literal-pool slot that happens to look like one does not
@@ -510,7 +677,9 @@ def main():
     entries = merge_jump_tables(entries, table_words, cases, calls)
     entries = merge_fallthrough(code, text_lo, entries, rows, calls)
     entries = split_after_return(code, text_lo, text_hi, entries, rows, cases, calls)
-    entries = thumb_entries(code, text_lo, text_hi, entries, rows, ptrs)
+    entries, whole = split_after_pool(code, text_lo, text_hi, entries, rows, cases, calls, ptrs)
+    entries = thumb_entries(code, text_lo, text_hi, entries, rows, ptrs, whole)
+    entries = split_trailing_nops(code, text_lo, text_hi, entries, rows)
     out = os.path.join(REPO, "config", "us", "functions.csv")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out, "w", newline="") as f:

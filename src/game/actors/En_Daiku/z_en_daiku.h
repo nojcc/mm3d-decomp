@@ -55,6 +55,7 @@ extern u16 sEnDaikuTextIds[]; // 0x00672D0C, mm's sTextIds
 void EnDaiku_ChangeAnim(EnDaiku* self, s32 animIndex); // 0x2F6578
 void func_80943BDC(EnDaiku* self, PlayState* play);    // 0x56810C
 void func_809438F8(EnDaiku* self, PlayState* play);    // 0x56C8AC
+void func_80943820(EnDaiku* self);                     // 0x30B824
 
 #ifdef __cplusplus
 }
