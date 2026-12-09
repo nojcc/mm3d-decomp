@@ -5,7 +5,8 @@
  * is FUN_004cfab0; mm's file-level D_80ABBE20 is PlayState's unk_CDCC; in the D_80ABBE20 == 1 branch the walk
  * animation is changed only when animIndex is neither WALK nor WALK_2 (mm's: not WALK); and func_80ABB540 (static:
  * MM3D inlines it) changes to GUARD_NUTS_ANIM_WALK_2 (mm's GUARD_NUTS_ANIM_WALK) and sets timer 24 (mm's 16, scaled
- * for 30 fps). */
+ * for 30 fps). EnGuardNuts_Update tests eyeState > 2 (mm >= 3) and checks the walk frames with FUN_004cfac0
+ * (mm's Animation_OnFrame). */
 #include "game/actors/En_Guard_Nuts/z_en_guard_nuts.h"
 
 extern "C" {
@@ -70,4 +71,46 @@ void EnGuardNuts_Wait(EnGuardNuts* self, PlayState* play) {
     }
     Actor_OfferTalk(&self->actor, play, 70.0f);
 }
+
+#ifdef NON_MATCHING
+// 2 words off: in the tail call to FUN_002130a4 the game sets r0 (play) before r1 (&play->colChkCtx); armcc sets r1
+// first. The actor calls take thisx (10 more off with &self->actor: play and the zero swap r6 and r7).
+void EnGuardNuts_Update(Actor* thisx, PlayState* play) {
+    EnGuardNuts* self = (EnGuardNuts*)thisx;
+    s32 pad;
+
+    if (self->blinkTimer == 0) {
+        self->eyeState++;
+        if (self->eyeState > 2) {
+            self->eyeState = 0;
+            self->blinkTimer = TRUNCF_BINANG(Rand_ZeroFloat(60.0f)) + 20;
+        }
+    }
+    if ((self->animIndex == GUARD_NUTS_ANIM_WALK) &&
+        (FUN_004cfac0(&self->skelAnime, 1.0f, 2.0f / 3) || FUN_004cfac0(&self->skelAnime, 5.0f, 2.0f / 3))) {
+        Actor_PlaySfx(thisx, NA_SE_EN_NUTS_WALK);
+    }
+
+    self->actionFunc(self, play);
+    Actor_SetFocus(thisx, 40.0f);
+    Math_SmoothStepToS(&self->headRot.x, self->targetHeadPos.x, 1, 0xBB8, 0);
+    Math_SmoothStepToS(&self->headRot.y, self->targetHeadPos.y, 1, 0xBB8, 0);
+
+    if (self->blinkTimer != 0) {
+        self->blinkTimer--;
+    }
+    if (self->timer != 0) {
+        self->timer--;
+    }
+
+    Actor_MoveWithGravity(thisx);
+    Actor_UpdateBgCheckInfo(play, thisx, 20.0f, 20.0f, 60.0f,
+                            UPDBGCHECKINFO_FLAG_1 | UPDBGCHECKINFO_FLAG_4 | UPDBGCHECKINFO_FLAG_8 |
+                                UPDBGCHECKINFO_FLAG_10);
+    if ((self->state != GUARD_NUTS_BURROWED_STATE) && (self->state != GUARD_NUTS_UNK_STATE)) {
+        Collider_UpdateCylinder(thisx, &self->collider);
+        FUN_002130a4(play, &play->colChkCtx, &self->collider.base);
+    }
+}
+#endif
 }

@@ -23,6 +23,8 @@ typedef struct EnDoor {
         u8 schType;      // ENDOOR_TYPE_SCHEDULE
         u8 frameType;    // ENDOOR_TYPE_FRAMED
     } typeVar;
+    /* 0x1FE */ char unk_1FE[0x1];
+    /* 0x1FF */ s8 openTimer; // where EnPamera's func_80BD9338 sets it
 } EnDoor;
 
 #ifdef __cplusplus

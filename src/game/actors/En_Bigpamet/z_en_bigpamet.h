@@ -18,7 +18,9 @@ typedef struct EnBigpamet {
     /* 0x1F8 */ SkelAnime snapperSkelAnime;
     /* 0x280 */ char unk_280[0xA48];
     /* 0xCC8 */ EnBigpametActionFunc actionFunc;
-    /* 0xCCC */ char unk_CCC[0x8];
+    /* 0xCCC */ char unk_CCC[0x2];
+    /* 0xCCE */ s16 unk_29E; // mm's name, after its offset there
+    /* 0xCD0 */ char unk_CD0[0x4];
     /* 0xCD4 */ f32 unk_CD4; // mm's unk_2A4
     /* 0xCD8 */ f32 unk_CD8; // mm's unk_2A8
 } EnBigpamet;
@@ -27,6 +29,11 @@ typedef struct EnBigpamet {
 
 void func_80A2866C(EnBigpamet* self, PlayState* play); // 0x305ED4
 void func_80A2966C(Actor* thisx, PlayState* play);     // 0x4F4000
+void func_80A27970(EnBigpamet* self, PlayState* play); // 0x4FE624
+void func_80A283A0(EnBigpamet* self, PlayState* play); // 0x443900
+void func_80A282C8(EnBigpamet* self, PlayState* play); // 0x336154
+
+#define GEKKO_INIT_SNAPPER 2 // mm's EnPametfrog state, which the snapper writes to its parent's params
 
 #ifdef __cplusplus
 }

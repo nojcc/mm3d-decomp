@@ -22,13 +22,26 @@ typedef struct EnPamera {
     /* 0xC24 */ EnPameraActionFunc actionFunc;
     /* 0xC28 */ char unk_C28[0x4];
     /* 0xC2C */ Vec3s* pathPoints;
+    /* 0xC30 */ s32 waypointIndex;
+    /* 0xC34 */ char unk_C34[0x18];
+    /* 0xC4C */ s16 unk_310; // mm's names, after their offsets there
+    /* 0xC4E */ char unk_C4E[0x2];
+    /* 0xC50 */ s16 unk_314;
+    /* 0xC52 */ char unk_C52[0xC];
+    /* 0xC5E */ s16 unk_322;
+    /* 0xC60 */ u16 unk_324; // mm's name: the message the dialogue is on
 } EnPamera;
 
 #define PAMELA_ANIM_1 1
 
 extern AnimationInfo sEnPameraAnimationInfo[]; // 0x0067FF84, mm's sAnimationInfo
 
-void func_80BD8B70(EnPamera* self, PlayState* play); // 0x3FFFE4
+void func_80BD8B70(EnPamera* self, PlayState* play);           // 0x3FFFE4
+void func_80BD8A7C(EnPamera* self, PlayState* play);           // 0x3A2F9C
+void func_80BD8DB0(EnPamera* self, PlayState* play);           // 0x4B9D88
+void func_80BD9938(EnPamera* self);                            // 0x4CBF50
+void func_80BD994C(EnPamera* self, PlayState* play);           // 0x42F128
+void EnPamera_HandleDialogue(EnPamera* self, PlayState* play); // 0x3A30B0
 
 #ifdef __cplusplus
 }

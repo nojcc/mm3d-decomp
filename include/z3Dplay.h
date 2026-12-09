@@ -18,7 +18,9 @@
 
 // PlayState.transitionTrigger's request for a scene transition; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
 // include/z64transition.h.
+#define TRANS_TRIGGER_OFF 0
 #define TRANS_TRIGGER_START 20
+#define TRANS_MODE_OFF 0 // PlayState.transitionMode
 #define TRANS_TYPE_FADE_BLACK 2
 #define TRANS_TYPE_FADE_WHITE 3
 #define TRANS_TYPE_FADE_BLACK_SLOW 6
@@ -26,6 +28,7 @@
 #define LENS_MODE_SHOW_ACTORS 0 // PlayState.lensMode: the room's lens-hidden actors show without the Lens
 #define TRANS_TYPE_86 86
 #define TRANS_TYPE_64 64
+#define TRANS_TYPE_70 70
 
 // An entrance: the scene's entrance group and the spawn in it; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
 // include/z64scene.h, with the scenes MM3D's C names.
@@ -140,6 +143,18 @@ typedef struct ObjHansuiBssStruct {
     /* 0x2 */ u8 unk_02;
 } ObjHansuiBssStruct; // size = 0x3
 
+// A transition actor (door) of the scene; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64scene.h.
+typedef struct TransitionActorEntry {
+    /* 0x00 */ struct {
+        s8 room; // Room to switch to
+        s8 bgCamIndex;
+    } sides[2]; // 0 = front, 1 = back
+    /* 0x04 */ s16 id;
+    /* 0x06 */ Vec3s pos;
+    /* 0x0C */ s16 rotY;
+    /* 0x0E */ u16 params;
+} TransitionActorEntry; // size = 0x10
+
 typedef struct PlayState {
     /* 0x0000 */ GameState state;
     /* 0x0094 */ char unk_0094[0xA4];
@@ -190,7 +205,11 @@ typedef struct PlayState {
     /* 0x87C6 */ int16_t unk_87C6[3];        // MM3D's: func_809638F8 (EnFu) fades it with the other two
     /* 0x87CC */ int16_t adjLight1Color[3];  // mm's envCtx.adjLightSettings.light1Color
     /* 0x87D2 */ int16_t adjLight2Color[3];  // mm's envCtx.adjLightSettings.light2Color
-    /* 0x87D8 */ char unk_87D8[0x27];
+    /* 0x87D8 */ char unk_87D8[0x10];
+    /* 0x87E8 */ Vec3s windDirection; // mm's envCtx.windDirection (EnHata_Update)
+    /* 0x87EE */ char unk_87EE[0x2];
+    /* 0x87F0 */ f32 windSpeed; // mm's envCtx.windSpeed (EnHata_Update)
+    /* 0x87F4 */ char unk_87F4[0xB];
     /* 0x87FF */ uint8_t lightSettingOverride; // mm's envCtx.lightSettingOverride
     /* 0x8800 */ uint8_t ambientColor[3];      // mm's envCtx.lightSettings.ambientColor
     /* 0x8803 */ uint8_t unk_8803[3];          // MM3D's: Environment_LerpAmbientColor lerps it into unk_87C6
@@ -212,7 +231,9 @@ typedef struct PlayState {
     /* 0xC265 */ u8 lensMode; // mm's roomCtx.curRoom.lensMode: LENS_MODE_*
     /* 0xC266 */ char unk_C266[0x5E];
     /* 0xC2C4 */ int8_t prevRoomNum; // mm's roomCtx.prevRoom.num, the room left last
-    /* 0xC2C5 */ char unk_C2C5[0x177];
+    /* 0xC2C5 */ char unk_C2C5[0x163];
+    /* 0xC428 */ struct TransitionActorEntry* transitionActorList; // mm's doorCtx.transitionActorList
+    /* 0xC42C */ char unk_C42C[0x10];
     /* 0xC43C */ s32 (*grabPlayer)(struct PlayState* play, struct Player* player, s32 arg2); // MM3D's third argument
     /* 0xC440 */ s32 (*tryPlayerCsAction)(struct PlayState* play, struct Player* player, s32 csAction); // Player's
     /* 0xC444 */ char unk_C444[0x18];
@@ -308,7 +329,9 @@ typedef struct PlayState {
     /* 0xCE24 */ s32 unk_CE24; // where MM3D keeps ObjNozoki's file-level D_80BA36B0, the wall has closed once
     /* 0xCE28 */ s32 unk_CE28; // where MM3D keeps ObjNozoki's file-level D_80BA36B4, its cutscene has started
     /* 0xCE2C */ f32 unk_CE2C; // where MM3D keeps ObjNozoki's file-level D_80BA36B8, the distance its cart has gone
-    /* 0xCE30 */ char unk_CE30[0x14];
+    /* 0xCE30 */ char unk_CE30[0x4];
+    /* 0xCE34 */ s32 unk_CE34; // where MM3D keeps EnMinideath's file-level sNumSwarmHits
+    /* 0xCE38 */ char unk_CE38[0xC];
     /* 0xCE44 */ s32 unk_CE44; // where MM3D keeps EnFish2's file-level D_80B2B2E0
     /* 0xCE48 */ s32 unk_CE48; // where MM3D keeps EnFish2's file-level D_80B2B2E4
     /* 0xCE4C */ char unk_CE4C[0x4];
@@ -317,7 +340,10 @@ typedef struct PlayState {
     /* 0xCE58 */ struct Actor* unk_CE58; // where MM3D keeps EnFish2's file-level D_80B2B2F4
     /* 0xCE5C */ char unk_CE5C[0x64];
     /* 0xCEC0 */ s32 unk_CEC0; // where MM3D keeps EnBat's file-level sNumberAttacking, the bats diving at the player
-    /* 0xCEC4 */ char unk_CEC4[0x2160];
+    /* 0xCEC4 */ char unk_CEC4[0x17C];
+    /* 0xD040 */ struct Actor*
+        sFirstHitBgIkanaDharma; // where MM3D keeps BgIkanaDharma's file-level static of that name
+    /* 0xD044 */ char unk_D044[0x1FE0];
     /* 0xF024 */ s32 D_80C009F0; // where MM3D keeps EnBomjima's file-level D_80C009F0, the Bombers who have lined up
     /* 0xF028 */ s32 D_80C009F4; // where MM3D keeps EnBomjima's file-level D_80C009F4, the dazed Bomber's stage
     /* 0xF02C */ char unk_F02C[0x2C];

@@ -11,14 +11,21 @@ extern "C" {
 
 #define SG_GAME_STATE_RUNNING 1 // the shooting game is in progress
 
+#define SG_PATH_TYPE_GUAY 0
+
 typedef struct EnSyatekiMan {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x94];
+    /* 0x1F8 */ char unk_1F8[0x90];
+    /* 0x288 */ Path* path;
     /* 0x28C */ s32 octorokFlags;
     /* 0x290 */ char unk_290[0x822];
     /* 0xAB2 */ s16 shootingGameState;
-    /* 0xAB4 */ s16 octorokState;
-    /* 0xAB6 */ char unk_AB6[0x8];
+    /* 0xAB4 */ union {
+        s16 guayAppearTimer;
+        s16 octorokState;
+    };
+    /* 0xAB6 */ char unk_AB6[0x6];
+    /* 0xABC */ s16 guayFlags;
     /* 0xABE */ s16 wolfosFlags;
 } EnSyatekiMan;
 

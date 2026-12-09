@@ -31,6 +31,8 @@ typedef struct EnGuardNuts {
     /* 0x840 */ Vec3f guardPos;
     /* 0x84C */ Vec3s headRot;
     /* 0x852 */ Vec3s targetHeadPos;
+    /* 0x858 */ char unk_858[0x4];
+    /* 0x85C */ ColliderCylinder collider;
 } EnGuardNuts;
 
 typedef enum GuardNutsAnimation {
@@ -41,12 +43,15 @@ typedef enum GuardNutsAnimation {
 } GuardNutsAnimation;
 
 #define GUARD_NUTS_TALKING_STATE 1
+#define GUARD_NUTS_BURROWED_STATE 3
+#define GUARD_NUTS_UNK_STATE 4
 
 extern u16 sEnGuardNutsTextIds[]; // 0x00678628, mm's sTextIds
 
 void EnGuardNuts_ChangeAnim(EnGuardNuts* self, s32 animIndex); // 0x2F718C
 void EnGuardNuts_Burrow(EnGuardNuts* self, PlayState* play);   // 0x2FAC94
 void func_80ABB590(EnGuardNuts* self, PlayState* play);        // 0x3E9B2C
+void EnGuardNuts_Update(Actor* thisx, PlayState* play);        // 0x4B7F94
 
 #ifdef __cplusplus
 }

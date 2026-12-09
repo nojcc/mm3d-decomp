@@ -9,7 +9,9 @@
  * pirouetteAngularVelocity at its end is not in it. The inlined EnRd_SetupAttemptPlayerFreeze sets only the
  * action and actionFunc (mm's also changes the animation). The dance setups scale the judder timer to 30 frames a
  * second (`* 3.0f / 2.0f + 0.5f`); both set EN_RD_ACTION_CLAPPING_DANCE and FUN_003656d0, and differ only in the
- * animation (19, 20). FUN_004e04f4 is mm's func_800B715C.
+ * animation (19, 20). FUN_004e04f4 is mm's func_800B715C. EnRd_AttemptPlayerFreeze freezes the player for 90
+ * frames (mm's 60), has no Rumble_Request, and computes the yaw as yawTowardsPlayer less the sum of the three turns;
+ * FUN_002d4b90 is mm's Player_SetAutoLockOnActor. EnRd_SetupWalkToPlayer (inlined there) changes animation 15.
  * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6).
  */
 #include "game/actors/En_Rd/z_en_rd.h"
@@ -86,6 +88,39 @@ static void EnRd_SetupAttemptPlayerFreeze(EnRd* self) {
     self->action = EN_RD_ACTION_ATTEMPTING_PLAYER_STUN;
     self->actionFunc = EnRd_AttemptPlayerFreeze;
 }
+
+#ifdef NON_MATCHING
+// 19 words off: the game clears unk_281 from r1 after loading the skeleton into r0, and stores actionFunc last; armcc
+// clears it from r0, and loads the skeleton and actionFunc around the call. unk_281 is skelAnime + 0x89, which the
+// game's next function (0x4A45C0) stores through the skeleton's address.
+void EnRd_SetupWalkToPlayer(EnRd* self, PlayState* play) {
+    f32 endFrame = FUN_00240c08(&self->skelAnime, (struct AnimationHeader*)EN_RD_ANIM_WALK);
+
+    self->unk_281 = 0;
+    FUN_0046bf8c(&self->skelAnime, (struct AnimationHeader*)EN_RD_ANIM_WALK, 1.0f, 4.0f, endFrame, ANIMMODE_LOOP_INTERP,
+                 -4.0f);
+    self->actor.speed = 0.4f;
+    self->action = EN_RD_ACTION_WALKING_TO_PLAYER_OR_RELEASING_GRAB;
+    self->actionFunc = EnRd_WalkToPlayer;
+}
+#endif
+
+#ifdef NON_MATCHING
+// 19 words off: the inlined EnRd_SetupWalkToPlayer, as there.
+void EnRd_AttemptPlayerFreeze(EnRd* self, PlayState* play) {
+    Player* player = GET_PLAYER(play);
+    s16 yaw = self->actor.yawTowardsPlayer - (self->actor.shape.rot.y + self->headRotY + self->torsoRotY);
+
+    if (ABS_ALT(yaw) < 0x2008) {
+        if (!(self->flags & EN_RD_FLAG_CANNOT_FREEZE_PLAYER)) {
+            player->actor.freezeTimer = 90;
+            FUN_002d4b90(play, &self->actor);
+        }
+        Actor_PlaySfx(&self->actor, NA_SE_EN_REDEAD_AIM);
+        EnRd_SetupWalkToPlayer(self, play);
+    }
+}
+#endif
 
 #ifdef NON_MATCHING
 // 17 words off: the 0 stored into unk_281 and danceEndTimer is kept in r5, where the game sets a register to 0 for

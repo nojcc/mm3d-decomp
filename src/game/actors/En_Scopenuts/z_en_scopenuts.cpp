@@ -267,6 +267,29 @@ void func_80BCB6D0(EnScopenuts* self, PlayState* play) {
     }
 }
 
+#ifdef NON_MATCHING
+// 15 words off, all register allocation in the distance and height tests: the game loads xzDistToPlayer into r0 and
+// the bounds into r1, makes 50 in r2 and -50 in r3; armcc swaps each pair.
+void func_80BCB52C(EnScopenuts* self, PlayState* play) {
+    Math_SmoothStepToS(&self->actor.shape.rot.y, self->actor.yawTowardsPlayer, 3, 0x7D0, 0);
+    self->actor.world.rot.y = self->actor.shape.rot.y;
+    if (Actor_TalkOfferAccepted(&self->actor, &play->state)) {
+        self->unk_33C = func_80BCAF0C(self, play);
+        Message_StartTextbox(play, self->unk_33C, &self->actor);
+        self->actionFunc = func_80BCB6D0;
+    } else if (((self->actor.xzDistToPlayer < 100.0f) &&
+                (((self->actor.playerHeightRel < 50.0f) && (self->actor.playerHeightRel > -50.0f)) ? true : false)) ||
+               self->actor.isLockedOn) {
+        Actor_OfferTalk(&self->actor, play, 100.0f);
+    } else if (!(((self->actor.playerHeightRel < 50.0f) && (self->actor.playerHeightRel > -50.0f)) ? true : false) ||
+               !((self->actor.xzDistToPlayer < 200.0f) ? true : false)) {
+        self->animIndex = 4;
+        FUN_00315444(&self->skelAnime, sEnAkindonutsAnimationInfo, 4);
+        self->actionFunc = func_80BCB230;
+    }
+}
+#endif
+
 static s16 func_80BCABF0(Path* path) {
     Vec3s* points = (Vec3s*)Lib_SegmentedToVirtual(path->points);
     Vec3f sp28;

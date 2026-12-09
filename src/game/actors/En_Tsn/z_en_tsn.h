@@ -17,9 +17,17 @@ typedef struct EnTsn {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ char unk_1F8[0x2D8];
     /* 0x4D0 */ EnTsnActionFunc actionFunc;
+    /* 0x4D4 */ char unk_4D4[0x44];
+    /* 0x518 */ u16 flags;
 } EnTsn;
 
-void EnTsn_Seahorse_Idle(EnTsn* self, PlayState* play); // 0x5843EC
+#define ENTSN_GET_Z(thisx) ((thisx)->home.rot.z)
+
+#define ENTSN_LOOK_AT_PLAYER (1 << 0)
+
+void EnTsn_Seahorse_Idle(EnTsn* self, PlayState* play);  // 0x5843EC
+void EnTsn_Fisherman_Talk(EnTsn* self, PlayState* play); // 0x584D40
+void EnTsn_Fisherman_Idle(EnTsn* self, PlayState* play); // 0x5890A4
 
 #ifdef __cplusplus
 }

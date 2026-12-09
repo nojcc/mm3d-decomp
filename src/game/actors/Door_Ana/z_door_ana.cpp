@@ -3,7 +3,9 @@
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_Door_Ana/z_door_ana.c.
  * Function body as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and the second argument MM3D's
  * CutsceneManager_IsNext and CutsceneManager_Queue take (include/functions.h). DoorAna_SetupAction is static: MM3D
- * inlines it. */
+ * inlines it. DoorAna_WaitOpen: MM3D copies all of world.pos into the grotto respawn (mm sets only pos.y), through
+ * core registers (three CopyF32), and Play_SetupRespawnPoint is 0x226C98.
+ * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6). */
 #include "game/actors/Door_Ana/z_door_ana.h"
 
 extern "C" {
@@ -60,4 +62,57 @@ void DoorAna_WaitClosed(DoorAna* self, PlayState* play) {
 
     Actor_SetClosestSecretDistance(&self->actor, play);
 }
+
+#ifdef NON_MATCHING
+// 27 words off: the game addresses respawn[RESPAWN_MODE_UNK_3] from gCommonData + 0x13400 (pos at +0x288, yaw through
+// a second base at +0x200), where armcc anchors at gCommonData + 0x13600; the registers in the else branch follow.
+void DoorAna_WaitOpen(DoorAna* self, PlayState* play) {
+    Player* player = GET_PLAYER(play);
+    s32 grottoType = DOORANA_GET_TYPE(&self->actor);
+
+    if (Math_StepToF(&self->actor.scale.x, 0.01f, 0.001f)) {
+        if ((self->actor.attentionRangeType != ATTENTION_RANGE_0) && (play->transitionTrigger == TRANS_TRIGGER_OFF) &&
+            (play->transitionMode == TRANS_MODE_OFF) && (player->stateFlags1 & PLAYER_STATE1_80000000) &&
+            (player->av1.actionVar1 == 0)) {
+
+            if (grottoType == DOORANA_TYPE_VISIBLE_SCENE_EXIT) {
+                s32 exitIndex = DOORANA_GET_EXIT_INDEX(&self->actor);
+
+                play->nextEntrance = play->setupExitList[exitIndex];
+            } else {
+                s32 destinationIdx = DOORANA_GET_ENTRANCE(&self->actor);
+
+                Play_SetupRespawnPoint(play, RESPAWN_MODE_UNK_3, PLAYER_PARAMS(0xFF, PLAYER_START_MODE_GROTTO));
+
+                CopyF32(&gCommonData.respawn[RESPAWN_MODE_UNK_3].pos[0], &self->actor.world.pos.x);
+                CopyF32(&gCommonData.respawn[RESPAWN_MODE_UNK_3].pos[1], &self->actor.world.pos.y);
+                CopyF32(&gCommonData.respawn[RESPAWN_MODE_UNK_3].pos[2], &self->actor.world.pos.z);
+                gCommonData.respawn[RESPAWN_MODE_UNK_3].yaw = self->actor.home.rot.y;
+
+                // Stores item and chest flag that ACTOR_EN_TORCH uses for spawning the grotto chest
+                gCommonData.respawn[RESPAWN_MODE_UNK_3].data = DOORANA_GET_ITEMFLAGS(&self->actor);
+
+                if (destinationIdx < 0) {
+                    destinationIdx = DOORANA_GET_EX_ENTRANCE(&self->actor);
+                }
+
+                play->nextEntrance = sDoorAnaEntrances[destinationIdx];
+            }
+
+            DoorAna_SetupAction(self, DoorAna_GrabLink);
+
+        } else if (!Play_InCsMode(play) && !(player->stateFlags1 & (PLAYER_STATE1_8000000 | PLAYER_STATE1_800000)) &&
+                   (self->actor.xzDistToPlayer <= 20.0f) && (self->actor.playerHeightRel >= -50.0f) &&
+                   (self->actor.playerHeightRel <= 15.0f)) {
+            player->stateFlags1 |= PLAYER_STATE1_80000000;
+            self->actor.attentionRangeType = ATTENTION_RANGE_1;
+
+        } else {
+            self->actor.attentionRangeType = ATTENTION_RANGE_0;
+        }
+    }
+
+    Actor_SetScale(&self->actor, self->actor.scale.x);
+}
+#endif
 }

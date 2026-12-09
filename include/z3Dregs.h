@@ -26,6 +26,7 @@ extern RegEditor* gRegEditor; // 0x0066889C
 #define BASE_REG(n, r) (gRegEditor->data[n * REG_PER_GROUP + r])
 #define REG(r) BASE_REG(0, r)
 #define MREG(r) BASE_REG(5, r)
+#define IREG(r) BASE_REG(9, r)
 #define KREG(r) BASE_REG(13, r)
 #define sREG(r) BASE_REG(16, r)
 #define BREG(r) BASE_REG(25, r)

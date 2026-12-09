@@ -3,7 +3,8 @@
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Dg/z_en_dg.c.
  * Function body as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d; EnDg_PlaySfxGrowl is static
  * because MM3D inlines it, and MM3D's Animation_OnFrame is FUN_0022dc60 with its 2/3 step. EnDg_RunAfterAttacking
- * resets attackTimer to 30, mm's 20 times 1.5 (20 to 30 frames a second). */
+ * resets attackTimer to 30, mm's 20 times 1.5 (20 to 30 frames a second). EnDg_StartTextBox (static, inlined into
+ * EnDg_SetupTalk) tests index < ENDG_INDEX_RACETRACK_13 + 1 (mm: <= ENDG_INDEX_RACETRACK_13). */
 #include "game/actors/En_Dg/z_en_dg.h"
 
 extern "C" {
@@ -64,5 +65,54 @@ void EnDg_RunAfterAttacking(EnDg* self, PlayState* play) {
 
     EnDg_PlaySfxWalk(self);
     EnDg_PlaySfxAngryBark(self, 3.0f);
+}
+
+void EnDg_SetupIdleMove(EnDg* self, PlayState* play) {
+    if (!(self->actor.bgCheckFlags & BGCHECKFLAG_WATER)) {
+        if ((self->index == ENDG_INDEX_SWAMP_SPIDER_HOUSE) ||
+            ((self->index == ENDG_INDEX_ROMANI_RANCH) && (play->sceneNum == SCENE_OMOYA))) {
+            EnDg_ChangeAnim(&self->skelAnime, sEnDgAnimationInfo, DOG_ANIM_WALK);
+        } else if (self->index == ENDG_INDEX_ROMANI_RANCH) {
+            EnDg_ChangeAnim(&self->skelAnime, sEnDgAnimationInfo, DOG_ANIM_RUN);
+        } else if (play->sceneNum == SCENE_CLOCKTOWER) {
+            EnDg_ChangeAnim(&self->skelAnime, sEnDgAnimationInfo, DOG_ANIM_RUN);
+        } else if (sRacetrackDogInfo[self->index].textId & 0x11) {
+            EnDg_ChangeAnim(&self->skelAnime, sEnDgAnimationInfo, DOG_ANIM_WALK);
+        } else {
+            EnDg_ChangeAnim(&self->skelAnime, sEnDgAnimationInfo, DOG_ANIM_RUN);
+        }
+
+        self->actionFunc = EnDg_IdleMove;
+    }
+}
+
+static void EnDg_StartTextBox(EnDg* self, PlayState* play) {
+    if (self->index == ENDG_INDEX_SWAMP_SPIDER_HOUSE) {
+        if (CURRENT_DAY == 1) {
+            // Stupid master...
+            Message_StartTextbox(play, 0x91C, NULL);
+        } else {
+            // I miss the ranch...
+            Message_StartTextbox(play, 0x91E, NULL);
+        }
+    } else if ((self->index >= ENDG_INDEX_RACETRACK_0) && (self->index < ENDG_INDEX_RACETRACK_13 + 1)) {
+        Message_StartTextbox(play, sRacetrackDogInfo[self->index].textId, NULL);
+    } else if (self->index == ENDG_INDEX_ROMANI_RANCH) {
+        // I wonder if I can stop practicing...
+        Message_StartTextbox(play, 0x353D, NULL);
+    } else {
+        // Where did that Deku Scrub go?
+        Message_StartTextbox(play, 0x627, NULL);
+    }
+}
+
+void EnDg_SetupTalk(EnDg* self, PlayState* play) {
+    if (Actor_TalkOfferAccepted(&self->actor, &play->state)) {
+        self->actor.flags &= ~ACTOR_FLAG_TALK_OFFER_AUTO_ACCEPTED;
+        EnDg_StartTextBox(self, play);
+        self->actionFunc = EnDg_Talk;
+    } else {
+        Actor_OfferTalk(&self->actor, play, 100.0f);
+    }
 }
 }

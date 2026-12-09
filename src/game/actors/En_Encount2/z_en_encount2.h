@@ -11,6 +11,22 @@ extern "C" {
 
 struct EnEncount2;
 
+#define EN_ENCOUNT2_EFFECT_COUNT 20
+
+#define CLEAR_TAG_PARAMS(type) (type)
+#define CLEAR_TAG_LARGE_EXPLOSION 1
+
+typedef struct EnEncount2Effect {
+    /* 0x00 */ u8 isEnabled;
+    /* 0x04 */ Vec3f pos;
+    /* 0x10 */ u8 unk10[0x4];
+    /* 0x14 */ s16 alpha;
+    /* 0x16 */ s16 alphaFadeDelay; // frame count before alpha fade starts
+    /* 0x18 */ Vec3f velocity;
+    /* 0x24 */ Vec3f accel;
+    /* 0x30 */ f32 scale;
+} EnEncount2Effect; // size = 0x34
+
 typedef void (*EnEncount2ActionFunc)(struct EnEncount2*, PlayState*);
 
 typedef struct EnEncount2 {
@@ -22,9 +38,12 @@ typedef struct EnEncount2 {
     /* 0x218 */ f32 scale;
     /* 0x21C */ f32 oscillationAngle;
     /* 0x220 */ ColliderJntSph collider;
+    /* 0x240 */ ColliderJntSphElement colElement;
+    /* 0x290 */ EnEncount2Effect effects[EN_ENCOUNT2_EFFECT_COUNT];
 } EnEncount2;
 
 void EnEncount2_Popped(EnEncount2* self, PlayState* play); // 0x24C974
+void EnEncount2_Die(EnEncount2* self, PlayState* play);    // 0x2F9A78
 
 #ifdef __cplusplus
 }

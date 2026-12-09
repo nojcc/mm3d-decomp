@@ -11,6 +11,10 @@ extern "C" {
 
 struct EnDekunuts;
 
+#define ENDEKUNUTS_BODYPART_MAX 8
+#define ENDEKUNUTS_GET_FF00_0 0
+#define ENDEKUNUTS_GET_FF00_1 1
+
 typedef void (*EnDekunutsActionFunc)(struct EnDekunuts*, PlayState*);
 
 typedef struct EnDekunuts {
@@ -20,16 +24,33 @@ typedef struct EnDekunuts {
     /* 0x698 */ EnDekunutsActionFunc actionFunc;
     /* 0x69C */ u8 unk_18C; // mm's names, after their offsets there
     /* 0x69D */ u8 unk_18D;
-    /* 0x69E */ char unk_69E[0x2];
+    /* 0x69E */ u8 drawDmgEffType;
+    /* 0x69F */ char unk_69F[0x1];
     /* 0x6A0 */ s16 unk_190; // mm's name, after its offset there
     /* 0x6A2 */ s16 unk_192;
+    /* 0x6A4 */ s16 unk_194; // mm's name, after its offset there
+    /* 0x6A6 */ char unk_6A6[0x2];
+    /* 0x6A8 */ f32 drawDmgEffAlpha;
+    /* 0x6AC */ f32 drawDmgEffScale;
+    /* 0x6B0 */ f32 drawDmgEffFrozenSteamScale;
+    /* 0x6B4 */ Vec3f bodyPartsPos[ENDEKUNUTS_BODYPART_MAX];
+    /* 0x714 */ ColliderCylinder collider;
 } EnDekunuts;
 
 #define DEKU_SCRUB_ANIM_BURROW ((struct AnimationHeader*)2) // mm's gDekuScrubBurrowAnim, an index
+#define DEKU_SCRUB_ANIM_SPIT ((struct AnimationHeader*)0)   // mm's gDekuScrubSpitAnim, an index
+#define DEKU_SCRUB_ANIM_DAMAGE ((struct AnimationHeader*)1) // mm's gDekuScrubDamageAnim, an index
+#define DEKU_SCRUB_ANIM_DAMAGE_LAST_FRAME 21                // mm's Animation_GetLastFrame(&gDekuScrubDamageAnim)
+#define DEKU_SCRUB_ANIM_RUN 9                               // mm's gDekuScrubRunAnim, an index
 #define DEKU_SCRUB_ANIM_PANTING 7                           // mm's gDekuScrubPantingAnim, an index
 
 void func_808BDD54(EnDekunuts* self, PlayState* play); // 0x2FCB90
 void func_808BE22C(EnDekunuts* self, PlayState* play); // 0x563A18
+void func_808BDFB8(EnDekunuts* self, PlayState* play); // 0x27BE70
+void func_808BE358(EnDekunuts* self, PlayState* play); // 0x279BF0
+void func_808BE3FC(EnDekunuts* self, PlayState* play); // 0x565F4C
+void func_808BDA4C(EnDekunuts* self, PlayState* play); // 0x27406C
+void func_808BD8D8(EnDekunuts* self, PlayState* play); // 0x37A170
 
 #ifdef __cplusplus
 }

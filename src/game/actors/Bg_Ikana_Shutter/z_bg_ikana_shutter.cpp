@@ -4,8 +4,10 @@
  * Function bodies unchanged but for `this`, which is `self` in C++ as in zeldaret/oot3d, and the second argument
  * MM3D's CutsceneManager_IsNext and CutsceneManager_Queue take (include/functions.h); func_80BD58F0 and
  * func_80BD5BC4 are static here because MM3D inlines them, as is func_80BD5B44 into func_80BD5B04.
+ * func_80BD5A18 calls func_80BD5828 out of line.
  * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6). */
 #include "game/actors/Bg_Ikana_Shutter/z_bg_ikana_shutter.h"
+#include "z3Dquake.h"
 
 extern "C" {
 
@@ -59,5 +61,22 @@ void func_80BD5B60(BgIkanaShutter* self, PlayState* play) {
         return;
     }
     CutsceneManager_Queue(self->dyna.actor.csId, 1);
+}
+
+void func_80BD5A18(BgIkanaShutter* self, PlayState* play) {
+    s32 pad[2];
+    s16 quakeIndex;
+
+    self->dyna.actor.velocity.y += -5.0f;
+    self->dyna.actor.velocity.y *= 0.978f;
+    self->dyna.actor.world.pos.y += self->dyna.actor.velocity.y;
+    if (self->dyna.actor.world.pos.y <= self->dyna.actor.home.pos.y) {
+        quakeIndex = Quake_Request(GET_ACTIVE_CAM(play), QUAKE_TYPE_3);
+        Quake_SetSpeed(quakeIndex, 21536);
+        Quake_SetPerturbations(quakeIndex, 4, 0, 0, 0);
+        Quake_SetDuration(quakeIndex, 12);
+
+        func_80BD5828(self);
+    }
 }
 }

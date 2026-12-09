@@ -22,18 +22,26 @@ typedef struct EnRailgibud {
     /* 0x2D9 */ u8 unk_2D9; // MM3D's: cleared with the change to the walk
     /* 0x2DA */ char unk_2DA[0x2];
     /* 0x2DC */ EnRailgibudActionFunc actionFunc;
-    /* 0x2E0 */ char unk_2E0[0x7B8];
+    /* 0x2E0 */ char unk_2E0[0xBC];
+    /* 0x39C */ Vec3s* pathPoints;
+    /* 0x3A0 */ s32 currentPoint;
+    /* 0x3A4 */ s32 pathCount;
+    /* 0x3A8 */ char unk_3A8[0x6F0];
     /* 0xA98 */ Vec3s headRot;
     /* 0xA9E */ Vec3s torsoRot;
-    /* 0xAA4 */ char unk_AA4[0x6];
+    /* 0xAA4 */ s16 shouldWalkForward; // only used by the "main" Gibdo
+    /* 0xAA6 */ char unk_AA6[0x4];
     /* 0xAAA */ s16 headShakeTimer; // mm's is in a union of timers
 } EnRailgibud;
 
+#define EN_RAILGIBUD_ANIM_IDLE 9
 #define EN_RAILGIBUD_ANIM_WALK 10
 
 extern AnimationInfo sEnRailgibudAnimationInfo[]; // 0x00681F94, mm's sAnimationInfo
 
 void EnRailgibud_TurnAwayAndShakeHead(EnRailgibud* self, PlayState* play); // 0x3A5148
+void EnRailgibud_AttemptPlayerFreeze(EnRailgibud* self, PlayState* play);  // 0x3A4F68
+void EnRailgibud_WalkInCircles(EnRailgibud* self, PlayState* play);        // 0x482474
 // mm's EnRailgibud_GrabFail; the game has two copies of its code (FUN_00483338, EnTalkGibud's).
 void FUN_0045d990(EnRailgibud* self, PlayState* play); // 0x45D990
 

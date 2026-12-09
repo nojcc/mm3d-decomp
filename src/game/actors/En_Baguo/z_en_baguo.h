@@ -20,6 +20,13 @@ typedef enum {
     /* 3 */ NEJIRON_ACTION_EXPLODING   // The Nejiron has detonated
 } NejironAction;
 
+typedef enum {
+    /* 0 */ NEJIRON_DIRECTION_RIGHT,
+    /* 1 */ NEJIRON_DIRECTION_LEFT
+} NejironRollDirection;
+
+#define NA_SE_EN_BAKUO_VOICE 0x1000563
+
 typedef struct EnBaguo {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ char unk_1F8[0x130];
@@ -27,13 +34,20 @@ typedef struct EnBaguo {
     /* 0x32C */ char unk_32C[0x4];
     /* 0x330 */ s16 timer;
     /* 0x332 */ s16 action;
-    /* 0x334 */ char unk_334[0x24];
+    /* 0x334 */ s16 zRollDirection;
+    /* 0x336 */ char unk_336[0x2];
+    /* 0x338 */ f32 maxDistanceFromHome;
+    /* 0x33C */ u8 bouncedFlag;
+    /* 0x340 */ Vec3f currentRotation;
+    /* 0x34C */ Vec3f targetRotation;
     /* 0x358 */ ColliderJntSph collider;
 } EnBaguo;
 
 void EnBaguo_EmergeFromUnderground(EnBaguo* self, PlayState* play); // 0x56C7B0
 void EnBaguo_Idle(EnBaguo* self, PlayState* play);                  // 0x305F44
 void EnBaguo_DrawBody(Actor* thisx, PlayState* play);               // 0x3F5698
+void EnBaguo_Roll(EnBaguo* self, PlayState* play);                  // 0x3060EC
+void EnBaguo_RetreatUnderground(EnBaguo* self, PlayState* play);    // 0x554928
 
 #ifdef __cplusplus
 }
