@@ -16,6 +16,8 @@
  * the animation with one conditional expression (mm's temp_v0); MM3D's ENHORSE_ANIM_GALLOP is 7 (mm's 6).
  * sAnimationHeaders and sPlaybackSpeeds are the file's data (MM3D's sPlaybackSpeeds has 16 entries).
  * EnHorse_UpdateHbaAnim plays the run sound at the horse's world.pos (mm's projectedPos) and has no Rumble_Request.
+ * func_808843B4 plays the gallop sound every 11 frames as mm's does, through func_8087C1C0 (so at the horse's
+ * world.pos).
  */
 #include "game/actors/En_Horse/z_en_horse.h"
 #include "game/actors/Obj_Um/z_obj_um.h"
@@ -247,6 +249,16 @@ void EnHorse_UpdateHbaAnim(EnHorse* self) {
                      sPlaybackSpeeds[self->animIndex] * animSpeed * 1.5f, 0.0f,
                      FUN_00240c08(&self->skelAnime, sAnimationHeaders[self->type][self->animIndex]), ANIMMODE_ONCE,
                      0.0f);
+    }
+}
+
+void func_808843B4(EnHorse* self, PlayState* play, CsCmdActorCue* cue) {
+    SkelAnime_Update(&self->skelAnime);
+    if (self->curFrame > 42.0f) {
+        if (((s32)self->curFrame % 11) == 0) {
+            func_8087C1C0(self);
+        }
+        Cutscene_ActorTranslateAndYaw(&self->actor, play, self->cueChannel);
     }
 }
 }

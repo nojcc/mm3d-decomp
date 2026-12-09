@@ -81,10 +81,10 @@ stale.
 |---|---|---|
 | named | 45 | 3942 |
 | internal | 43 | 3762 |
-| unknown | 163 | 15002 |
-| **all Thumb** | **251** | **22706** |
+| unknown | 166 | 15082 |
+| **all Thumb** | **254** | **22786** |
 
-Confirmed library (named and internal): **88 of 251** Thumb functions, 7704 of 22706 code bytes. Still unknown: **163**.
+Confirmed library (named and internal): **88 of 254** Thumb functions, 7704 of 22786 code bytes. Still unknown: **166**.
 
 ### ARM functions
 
@@ -332,7 +332,7 @@ Confirmed library (named and internal): **88 of 251** Thumb functions, 7704 of 2
 | `0x00302718` | 56 | 3 Thumb game | `std::string::string`: Construct from C string: strlen, allocate rep, memcpy; null-rep when empty. Overload (const char*, const allocator&). |
 | `0x00302750` | 60 | 2 Thumb game | `std::string::string`: Copy ctor: shares the rep by bumping its refcount, or deep-copies when the rep is unshareable (refcount -1). |
 | `0x0030278c` | 12 | 6 Thumb game | `std::string::~string`: Calls the rep unlink (refcount drop and free); used as the element destructor in __aeabi_vec_new_cookie calls. |
-| `0x00302798` | 36 | 1 Thumb game | `std::locale::locale`: Default ctor: copies the global locale implementation pointer (initialising it first if null) and increments its refcount at +28. |
+| `0x00302798` | 36 | 2 Thumb game | `std::locale::locale`: Default ctor: copies the global locale implementation pointer (initialising it first if null) and increments its refcount at +28. |
 | `0x003027bc` | 20 | 2 Thumb game | Destroys the locale implementation's string-name array via __aeabi_vec_delete with the string destructor. |
 | `0x003027d0` | 88 | 2 Thumb game | `__rw::__rw_vsnprintf`: Allocating vsnprintf: default 64-byte buffer, calls vsnprintf and grows/retries until the output fits. |
 | `0x0030289c` | 60 | 1 Thumb game | `std::string::operator=`: Assignment from another string: shares the rep (refcount++) after unlinking, or copies via replace when the rep is unshareable. |
@@ -351,6 +351,7 @@ Confirmed library (named and internal): **88 of 251** Thumb functions, 7704 of 2
 | `0x003031a4` | 16 | 2 Thumb game, 1 Thumb runtime | `std::ctype<char>::is`: Returns (table[c] & mask) != 0 using the 16-bit mask table at +20 |
 | `0x003031b4` | 40 | 2 Thumb game, 1 data pointer |  |
 | `0x003031dc` | 12 | 1 Thumb game | `std::locale::locale`: Copy ctor: copies the implementation pointer and increments its refcount at +28. |
+| `0x003032e4` | 20 | 1 Thumb game |  |
 | `0x003032f8` | 232 | 1 Thumb game | Locale implementation ctor: facet array of n slots, a 6-entry string-name array (vec_new_cookie), copied locale name, refcount. |
 | `0x003033e0` | 28 | 3 Thumb game | Locale implementation dtor: frees the name, the facet array and the category-name strings. |
 | `0x003033fc` | 136 | 3 Thumb game | One-time locale init: builds the classic (C) implementation with category names and a second one, and sets the global locale pointer. |
@@ -368,6 +369,7 @@ Confirmed library (named and internal): **88 of 251** Thumb functions, 7704 of 2
 | `0x00303fde` | 22 | 2 Thumb game |  |
 | `0x00303ff4` | 28 | 2 Thumb game |  |
 | `0x00304010` | 20 | 4 Thumb game |  |
+| `0x0030445c` | 24 | 2 Thumb game |  |
 | `0x00304474` | 28 | 2 Thumb game | `std::fpos<mbstate_t>::operator+`: Copies the position, adds a streamoff to its offset and copies the result out; called from filebuf seek code. |
 | `0x00304490` | 30 | 2 Thumb game |  |
 | `0x003044ae` | 16 | 2 Thumb game |  |
@@ -377,5 +379,6 @@ Confirmed library (named and internal): **88 of 251** Thumb functions, 7704 of 2
 | `0x0030456c` | 24 | 2 Thumb game |  |
 | `0x00304584` | 30 | 2 Thumb game |  |
 | `0x003045a2` | 42 | 2 Thumb game |  |
+| `0x00304674` | 36 | none found |  |
 
 <!-- end of generated section -->
