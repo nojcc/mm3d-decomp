@@ -28,20 +28,50 @@ typedef struct ObjSwitch {
     /* 0x221 */ s8 nextSwitchFlagState;
     /* 0x222 */ s8 isPlayingCutscene;
     /* 0x224 */ ObjSwitchSetupActionFunc setupFunc;
+    /* 0x228 */ union { // the crystal switches' sphere, the eye and rusty floor switches' triangles
+        ColliderJntSph colliderJntSph;
+        ColliderTris colliderTris;
+    };
+    /* 0x248 */ union {
+        ColliderJntSphElement colliderJntSphElements[1];
+        ColliderTrisElement colliderTrisElements[2];
+    };
+    /* 0x300 */ f32 floorSwitchUpScale;
+    /* 0x304 */ f32 floorSwitchDownScale;
+    /* 0x308 */ char unk_308[0x1A];
+    /* 0x322 */ u8 unk_322; // MM3D's: while set, ObjSwitch_FloorSwitchDown disables the switch's collision each frame
 } ObjSwitch;
+
+typedef enum ObjSwitchType {
+    /* 0 */ OBJSWITCH_TYPE_FLOOR,
+    /* 1 */ OBJSWITCH_TYPE_FLOOR_RUSTY,
+    /* 2 */ OBJSWITCH_TYPE_EYE,
+    /* 3 */ OBJSWITCH_TYPE_CRYSTAL,
+    /* 4 */ OBJSWITCH_TYPE_CRYSTAL_TARGETABLE,
+    /* 5 */ OBJSWITCH_TYPE_FLOOR_LARGE
+} ObjSwitchType;
 
 typedef enum ObjSwitchSubType {
     /* 0 */ OBJSWITCH_SUBTYPE_ONCE,
     /* 1 */ OBJSWITCH_SUBTYPE_TOGGLE,
     /* 2 */ OBJSWITCH_SUBTYPE_RESET,
-    /* 3 */ OBJSWITCH_SUBTYPE_RESET_INVERTED
+    /* 3 */ OBJSWITCH_SUBTYPE_RESET_INVERTED,
+    /* 4 */ OBJSWITCH_SUBTYPE_SYNC
 } ObjSwitchSubType;
 
+#define OBJ_SWITCH_GET_TYPE(thisx) ((thisx)->params & 7)
 #define OBJ_SWITCH_GET_SUBTYPE(thisx) ((thisx)->params >> 4 & 7)
+#define OBJ_SWITCH_GET_SWITCH_FLAG(thisx) ((thisx)->params >> 8 & 0x7F)
 
 void ObjSwitch_SetSwitchFlagState(ObjSwitch* self, PlayState* play, s32 setFlag); // 0x3477E4
 void ObjSwitch_TryPlayCutscene(ObjSwitch* self, PlayState* play);                 // 0x2D22A4
 void ObjSwitch_LargeFloorSwitchPushDown(ObjSwitch* self, PlayState* play);        // 0x345BC4
+void ObjSwitch_FloorSwitchUp(ObjSwitch* self, PlayState* play);                   // 0x288C40
+void ObjSwitch_FloorSwitchPushDownInit(ObjSwitch* self);                          // 0x3C1644
+void ObjSwitch_FloorSwitchPushDown(ObjSwitch* self, PlayState* play);             // 0x2AE5C8
+void ObjSwitch_FloorSwitchDown(ObjSwitch* self, PlayState* play);                 // 0x25FC74
+void ObjSwitch_FloorSwitchRiseUpInit(ObjSwitch* self);                            // 0x386BE8
+void ObjSwitch_FloorSwitchRiseUp(ObjSwitch* self, PlayState* play);               // 0x28900C
 
 #ifdef __cplusplus
 }

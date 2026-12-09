@@ -4,6 +4,10 @@
  * Function bodies unchanged but for `this`, which is `self` in C++ as in zeldaret/oot3d. EnTrt_GetItemTextId is static:
  * MM3D inlines it. MM3D's CutsceneManager_Queue and CutsceneManager_IsNext take a second argument (1 and 0).
  * EnTrt_ResetItemPosition is static: MM3D inlines it into EnTrt_CanBuy.
+ * EnTrt_IdleAwake waits 68 frames (mm's 45) and sets sleepSoundTimer to 15 (mm's 10), scaled for 30 frames a
+ * second, and draws its timer from FUN_001f7488 (mm's Rand_S16Offset) times 3/2, rounded. EnTrt_GetMushroom closes
+ * the message window with FUN_001d17fc where mm sets msgMode to closing and stateTimer to 4;
+ * EnTrt_SetupGetMushroomCutscene is static: MM3D inlines it.
  */
 #include "game/actors/En_Trt/z_en_trt.h"
 
@@ -224,6 +228,114 @@ void EnTrt_CanBuy(EnTrt* self, PlayState* play) {
 void FUN_002470f0(EnTrt* self, PlayState* play) {
     if ((Message_GetState(&play->msgCtx) == TEXT_STATE_EVENT) && Message_ShouldAdvance(play)) {
         EnTrt_EndInteraction(play, self);
+    }
+}
+
+void EnTrt_IdleAwake(EnTrt* self, PlayState* play) {
+    Player* player = GET_PLAYER(play);
+
+    self->flags &= ~ENTRT_FULLY_AWAKE;
+    if ((player->transformation == PLAYER_FORM_HUMAN) || (player->transformation == PLAYER_FORM_FIERCE_DEITY)) {
+        if (Player_GetMask(play) == PLAYER_MASK_SCENTS) {
+            self->textId = 0x890;
+        } else {
+            self->textId = self->prevTextId;
+        }
+    } else {
+        self->textId = 0x850;
+    }
+    if (Actor_TalkOfferAccepted(&self->actor, &play->state)) {
+        if (self->cutsceneState == ENTRT_CUTSCENESTATE_STOPPED) {
+            if (CutsceneManager_GetCurrentCsId() == CS_ID_GLOBAL_TALK) {
+                CutsceneManager_Stop(CS_ID_GLOBAL_TALK);
+            }
+            self->csId = self->lookForwardCutscene;
+            CutsceneManager_Queue(self->csId, 1);
+            self->cutsceneState = ENTRT_CUTSCENESTATE_WAITING;
+        }
+        player->stateFlags2 |= PLAYER_STATE2_20000000;
+        if (player->transformation == PLAYER_FORM_HUMAN) {
+            self->flags |= ENTRT_TALKED;
+        }
+        EnTrt_ChangeAnim(&self->skelAnime, sEnTrtAnimationInfo, TRT_ANIM_SLEEPING);
+        self->blinkFunc = EnTrt_EyesClosed;
+        self->timer = 68;
+        self->actionFunc = EnTrt_BeginInteraction;
+    } else if ((player->actor.world.pos.x >= -50.0f) && (player->actor.world.pos.x <= -25.0f) &&
+               (player->actor.world.pos.z >= -19.0f) && (player->actor.world.pos.z <= 30.0f)) {
+        Actor_OfferTalk(&self->actor, play, 200.0f);
+    }
+    if (DECR(self->timer) == 0) {
+        self->timer = FUN_001f7488(150, 100) * 3.0f / 2.0f + 0.5f;
+        EnTrt_ChangeAnim(&self->skelAnime, sEnTrtAnimationInfo, TRT_ANIM_SLEEPING);
+        self->animIndex = TRT_ANIM_SLEEPING;
+        self->sleepSoundTimer = 15;
+        self->actor.textId = 0;
+        self->actionFunc = EnTrt_IdleSleeping;
+        self->blinkFunc = EnTrt_EyesClosed;
+    }
+}
+
+static void EnTrt_SetupGetMushroomCutscene(EnTrt* self) {
+    if (self->cutsceneState == ENTRT_CUTSCENESTATE_PLAYING) {
+        if (self->csId != self->tmpGetMushroomCsId) {
+            CutsceneManager_Stop(self->csId);
+            if (CutsceneManager_GetCurrentCsId() == CS_ID_GLOBAL_TALK) {
+                CutsceneManager_Stop(CS_ID_GLOBAL_TALK);
+            }
+            self->csId = self->tmpGetMushroomCsId;
+            CutsceneManager_Queue(self->csId, 1);
+            self->cutsceneState = ENTRT_CUTSCENESTATE_WAITING;
+        }
+    }
+    if (self->cutsceneState == ENTRT_CUTSCENESTATE_WAITING) {
+        if (CutsceneManager_IsNext(self->csId, 0)) {
+            CutsceneManager_StartWithPlayerCsAndSetFlag(self->csId, &self->actor);
+            self->cutsceneState = ENTRT_CUTSCENESTATE_PLAYING_SPECIAL;
+        } else {
+            CutsceneManager_Queue(self->csId, 1);
+        }
+    }
+}
+
+void EnTrt_GetMushroom(EnTrt* self, PlayState* play) {
+    u8 talkState = Message_GetState(&play->msgCtx);
+    Player* player = GET_PLAYER(play);
+
+    self->tmpGetMushroomCsId = self->getMushroomCsId;
+    if (self->cutsceneState != ENTRT_CUTSCENESTATE_PLAYING_SPECIAL) {
+        EnTrt_SetupGetMushroomCutscene(self);
+        if (self->cutsceneState == ENTRT_CUTSCENESTATE_PLAYING_SPECIAL) {
+            player->stateFlags2 &= ~PLAYER_STATE2_20000000;
+        }
+    } else if ((talkState == TEXT_STATE_EVENT) && Message_ShouldAdvance(play)) {
+        switch (self->textId) {
+            case 0x883:
+                self->textId = 0x884;
+                Message_StartTextbox(play, self->textId, &self->actor);
+                SET_WEEKEVENTREG(WEEKEVENTREG_GAVE_KOTAKE_MUSHROOM);
+                Player_UpdateBottleHeld(play, GET_PLAYER(play), ITEM_BOTTLE, PLAYER_IA_BOTTLE_EMPTY);
+                break;
+
+            case 0x888:
+                self->textId = 0x889;
+                Message_StartTextbox(play, self->textId, &self->actor);
+                break;
+
+            case 0x889:
+                if (self->cutsceneState == ENTRT_CUTSCENESTATE_PLAYING_SPECIAL) {
+                    CutsceneManager_Stop(self->csId);
+                    self->cutsceneState = ENTRT_CUTSCENESTATE_STOPPED;
+                }
+                FUN_001d17fc(MessageMgr_Get()->window, 1);
+                self->actionFunc = EnTrt_PayForMushroom;
+                break;
+
+            default:
+                self->cutsceneState = ENTRT_CUTSCENESTATE_PLAYING;
+                EnTrt_EndInteraction(play, self);
+                break;
+        }
     }
 }
 }

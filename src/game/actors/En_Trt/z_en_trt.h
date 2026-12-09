@@ -26,7 +26,9 @@ typedef struct EnTrt {
     /* 0x0000 */ Actor actor;
     /* 0x01F8 */ EnTrtActionFunc actionFunc;
     /* 0x01FC */ EnTrtActionFunc prevActionFunc;
-    /* 0x0200 */ char unk_200[0xD78];
+    /* 0x200 */ SkelAnime skelAnime;
+    /* 0x288 */ char unk_288[0xCEE];
+    /* 0xF76 */ s16 sleepSoundTimer;
     /* 0x0F78 */ s16 cutsceneState;
     /* 0x0F7A */ char unk_F7A[0xA];
     /* 0x0F84 */ EnGirlA* items[3];
@@ -39,17 +41,29 @@ typedef struct EnTrt {
     /* 0x101E */ char unk_101E[0x2];
     /* 0x1020 */ EnTrtBlinkFunc blinkFunc;
     /* 0x1024 */ s16 csId;
-    /* 0x1026 */ char unk_1026[0x24];
+    /* 0x1026 */ s16 tmpGetMushroomCsId;
+    /* 0x1028 */ char unk_1028[0x1E];
+    /* 0x1046 */ s16 timer;
+    /* 0x1048 */ s16 animIndex;
     /* 0x104A */ u16 textId;
     /* 0x104C */ u16 prevTextId;
-    /* 0x104E */ char unk_104E[0x4];
+    /* 0x104E */ char unk_104E[0x2];
+    /* 0x1050 */ s16 lookForwardCutscene;
     /* 0x1052 */ s16 lookToShelfCsId;
     /* 0x1054 */ s16 lookToShopkeeperCsId;
-    /* 0x1056 */ char unk_1056[0x1C];
+    /* 0x1056 */ s16 getMushroomCsId;
+    /* 0x1058 */ char unk_1058[0x1A];
     /* 0x1072 */ u16 flags;
 } EnTrt;
 
 #define ENTRT_GIVEN_MUSHROOM (1 << 1)
+#define ENTRT_FULLY_AWAKE (1 << 0)
+#define ENTRT_TALKED (1 << 2)
+
+#define TRT_ANIM_SLEEPING 2 // mm's TrtAnimation
+
+// 0x53053C; only EnTrt's functions call it
+void EnTrt_ChangeAnim(SkelAnime* skelAnime, AnimationInfoS* animationInfo, s32 animIndex);
 
 #define WEEKEVENTREG_FAILED_RECEIVED_RED_POTION_FOR_KOUME_SHOP PACK_WEEKEVENTREG_FLAG(85, 0x08)
 
@@ -68,6 +82,10 @@ void FUN_002470f0(EnTrt* self, PlayState* play);                 // 0x2470F0
 void EnTrt_StartShopping(PlayState* play, EnTrt* self);             // 0x331B80
 void EnTrt_LookToShopkeeperFromShelf(EnTrt* self, PlayState* play); // 0x20EB34
 void EnTrt_PositionSelectedItem(EnTrt* self);                       // 0x3B563C
+void EnTrt_EyesClosed(EnTrt* self);                                 // 0x26B174
+void EnTrt_BeginInteraction(EnTrt* self, PlayState* play);          // 0x247134
+void EnTrt_IdleSleeping(EnTrt* self, PlayState* play);              // 0x2ED5CC
+void EnTrt_PayForMushroom(EnTrt* self, PlayState* play);            // 0x5489F4
 
 #ifdef __cplusplus
 }

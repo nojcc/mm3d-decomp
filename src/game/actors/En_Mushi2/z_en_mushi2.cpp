@@ -7,6 +7,7 @@
  * (inlined) divides sp40 by sp3C into a local, ratio, before its first Rand_ZeroOne call, where mm has `s32 pad2` and
  * the division inside that statement; func_80A69CE0 (inlined) picks unk_366 with a conditional expression, as
  * func_80A69ADC does, where mm has an if/else.
+ * func_80A6A794 draws unk_368 from FUN_001f7488 (mm's Rand_S16Offset).
  */
 #include "game/actors/En_Mushi2/z_en_mushi2.h"
 #include "game/actors/Obj_Bean/z_obj_bean.h"
@@ -76,5 +77,16 @@ void func_80A6A508(Actor* thisx) {
         func_80A69ADC(&self->actor);
     }
     self->actionFunc = func_80A6A5C0;
+}
+
+void func_80A6A794(EnMushi2* self) {
+    if (self->unk_354 < SQ(40.0f)) {
+        self->unk_368 = FUN_001f7488(2, 4);
+    } else {
+        self->unk_368 = FUN_001f7488(5, 10);
+    }
+
+    self->unk_35C = Rand_ZeroOne() * 0.4f;
+    self->actionFunc = func_80A6A824;
 }
 }

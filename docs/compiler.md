@@ -255,6 +255,81 @@ call through a class with no RTTI still leaves a reference to its type info
 (`_ZTI10AnimPlayer`) in the `--vfe` call records; those never reach the image, so the build
 only resolves names that placed code refers to.
 
+## Function-local statics
+
+Many of MM3D's functions build a function-local static on first use, behind C++'s guard, where
+zeldaret/mm has constant data (`static Vec3f sAccel = { 0.0f, 0.3f, 0.0f };`). 1,226 calls in
+the image go to `__cxa_guard_acquire` (`0x303484`), and each guarded block reads:
+
+```
+ldr   r0, =<the unit's .data>      ; the guard word, as the section's base plus an offset
+ldrb  r0, [r0, #<offset>]
+tst   r0, #1
+bne   done
+ldr   r0, =<guard>
+blx   __cxa_guard_acquire          ; Thumb, ARM's runtime library
+cmp   r0, #0
+beq   done
+...                                ; the static's stores, into the unit's .bss
+ldr   r0, =<guard>
+nop                                ; was bl __cxa_guard_release
+done:
+```
+
+5.04 b82 emits exactly this, with the project's flags, for a static whose initialiser is not a
+constant: one built by a constructor, or from a value known only at run time. A constant
+aggregate initialiser of a plain struct is constant data however it is written (a `const f32`
+in it, a cast, a value-initialised `Vec3f()` all fold), so the C form is a constructor:
+`static Vec3fCtor sAccel(0.0f, 0.3f, 0.0f);` (`include/z3Dmath.h`; `Vec3fCtor` is a `Vec3f`
+with a constructor, so `&sAccel` is a `Vec3f*`). Grezzo's own vector type presumably has
+constructors (the SDK's `nn::math::VEC3` does); `Vec3f` cannot get one here without making every
+`Vec3f` aggregate initialiser in the C an error.
+
+What the build needs, all in place:
+
+- **`__cxa_guard_acquire`** is named in `symbols/functions.csv` at `0x303484`, a Thumb function
+  (`config/us/functions.csv`). `compile.py` defines every Thumb function the C calls in `base.s`
+  with `.thumb_set` and links with `--use-blx`, so armcc's `bl` becomes the game's `blx` (to a
+  linker-script address, which has no type, ld leaves a plain `bl`). `tools/targets.py` writes
+  such a call as `bl` in the target object, as armcc's object has it.
+- **`__cxa_guard_release` is a NOP.** The game's library is single-threaded: acquire sets the
+  guard word itself, and release is `bx lr`, which armlink's `--inline` put in place of every
+  call ([`build_pipeline.md`](./build_pipeline.md#linker-inlining)) before `--remove` dropped
+  it. `compile.py` lists it in `LIBRARY_LEAVES` (a one-instruction routine no C defines) and
+  `symbols/removed.csv`. 1,212 of the 1,226 guarded blocks end in that NOP; the other 14 are
+  laid out otherwise, with the NOP still where the release was in those looked at: the block
+  moved out of line behind a `bne`, or a static with nothing to store, where `cmp r0, #0` is
+  followed by `addne r0, <guard>` and the NOP (`Camera_GetPitchAdjFromFloorHeightDiffs`,
+  `0x2BDC48`).
+- **Data.** armcc puts the guard word (`_ZGV<name>`, 4 bytes) in the file's `.data` and the
+  object in its `.bss` (a partly constant one in `.data`). Both are named in `symbols/data.csv`
+  with the unit, like any file static ([`build_pipeline.md`](./build_pipeline.md#data-units)):
+  `_ZGVD_80BF7018` at `0x67FAA4`, `D_80BF7018` at `0x79B6A8` (`func_80BF5EBC`, En_Osk). In one
+  function the guards come in reverse order of the statics (the last one's guard first), before
+  the function's initialised statics; the first function's guards come first.
+
+What still blocks guarded functions:
+
+- **The rest of the unit's `.data`.** A guard at offset +4 or more is reached from the section's
+  base, so the file's earlier `.data` (another function's guard, a colour, an init table) must
+  be in the unit, from C that references it: a matched or `NON_MATCHING` function, or the
+  existing data. `EnInsect_Dig`'s guard is at `0x67EEE8`, +4 from `sInitInsectFlags`, which only
+  `EnInsect_Init` reads.
+- **Statics of inline functions shared across files** (guards from `0x6B08BC` up, the 27 that
+  many units call: message and singleton getters, the identity matrix `Matrix_RotateYS`'s
+  `MTXMODE_NEW` path copies). armcc gives such a static its own COMDAT sections
+  (`.data__ZZ...`, `.bss__ZZ...`) with a global symbol; `compile.py` places only `.data`,
+  `.constdata`, `.bss` and `i.*` sections, and a singleton with a destructor also registers it
+  through `__aeabi_atexit`, which the game NOPs the same way.
+- **A file-scope dynamic initialiser** (`sEnSnowmanDustVelocity`, En_Tite's `D_80896B44`: .bss
+  objects with no guard) runs from the C++ static-constructor table, which `compile.py` does not
+  build; those units declare the object `extern` and name it in `symbols/data.csv`.
+
+```bash
+sh build/work/wo.sh FILE.cpp SYM 0xADDR SIZE   # a guarded function scores 2 words off per static
+                                               # (the blx and the NOP) until it is linked
+```
+
 ## Thumb code and the runtime library
 
 All game code is ARM. The image's 248 Thumb functions sit in two runs, 161 from `0x100048` and

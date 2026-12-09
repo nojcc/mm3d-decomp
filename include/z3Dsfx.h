@@ -124,6 +124,13 @@
 #define NA_SE_EV_HUMAN_BOUND 0x10002EC
 #define NA_SE_EN_HIPLOOP_DEAD 0x10005E6
 #define NA_SE_EN_HIPLOOP_MASC_OFF 0x10005E3
+#define NA_SE_SY_GET_ITEM 0x1000790
+#define NA_SE_EN_DODO_J_TAIL 0x10004C1
+#define NA_SE_EN_DODO_J_DEAD 0x100046C
+#define NA_SE_EN_GERUDOFT_DOWN 0x10004E2
+#define NA_SE_EV_CHICKEN_CRY_M 0x1000269 // EnNiw_Thrown's crow
+#define NA_SE_EV_CLOCK_TOWER_SECOND_HAND 0x100036C
+#define NA_SE_EV_CLOCK_TOWER_FALL 0x1000395
 
 // The sequence an object's sound plays in (Audio_PlayObjSoundBgm); from zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
 // include/tables/sequence_table.h.

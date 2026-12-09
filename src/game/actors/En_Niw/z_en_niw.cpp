@@ -1,7 +1,19 @@
 /* armcc 5.04 b82 matched TU. */
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0), commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69,
- * src/overlays/actors/ovl_En_Niw/z_en_niw.c. Function body as mm's but for `this`, which is `self` in C++ as in
- * zeldaret/oot3d, and MM3D's storm timer of 15 where mm's is 10. */
+ * src/overlays/actors/ovl_En_Niw/z_en_niw.c. Function bodies as mm's but for `this`, which is `self` in C++ as in
+ * zeldaret/oot3d, and MM3D's:
+ * - EnNiw_Trigger: the storm timer of 15 where mm's is 10.
+ * - EnNiw_SetupIdle and EnNiw_SetupRunAway: the animations are indices (NIW_SKELANIM_IDLE 1 and NIW_SKELANIM_RUN_AWAY
+ *   2, where mm passes gNiwIdleAnim to both), Animation_GetLastFrame takes the skeleton (FUN_00240c08) and
+ *   Animation_Change is FUN_0046bf8c; EnNiw_SetupIdle morphs over -3.0f (mm's -10.0f). EnNiw_SetupRunAway sets speed
+ *   before niwState and actionFunc (mm sets it last). EnNiw_SetupRunAway is static (MM3D inlines it);
+ *   EnNiw_SetupIdle is inlined into EnNiw_LandBeforeIdle and called out of line elsewhere.
+ * - EnNiw_UpdateRunning: the timers are x1.5 for 30 fps: hopTimer 5 (mm's 3), runningDirectionTimer 8 (5),
+ *   runAwayTimer 225 (150), yawTimer 105 (70); the running angles are sEnNiwRunningAngles (mm's sRunningAngles).
+ * - EnNiw_Thrown: hoppingTimer 120 (mm's 80), runAwayTimer 150 (100), sfxTimer1 and heldTimer 45 (30), and it offers
+ *   to be carried while hoppingTimer > 8 (mm's 5). On landing it sets velocity.y before sfxTimer1 (mm: after), and
+ *   when picked up it zeroes speed after unk2EC (mm: last).
+ * EnNiw_Swimming is in z_en_niw_2.cpp. */
 #include "game/actors/En_Niw/z_en_niw.h"
 
 extern "C" {
@@ -40,4 +52,107 @@ void EnNiw_SpawnAttackNiw(EnNiw* self, PlayState* play) {
     }
 }
 #endif
+
+void EnNiw_SetupIdle(EnNiw* self) {
+    FUN_0046bf8c(&self->skelAnime, NIW_SKELANIM_IDLE, 1.0f, 0.0f, FUN_00240c08(&self->skelAnime, NIW_SKELANIM_IDLE),
+                 ANIMMODE_LOOP, -3.0f);
+    self->niwState = NIW_STATE_IDLE;
+    self->actionFunc = EnNiw_Idle;
+}
+
+static void EnNiw_SetupRunAway(EnNiw* self) {
+    FUN_0046bf8c(&self->skelAnime, NIW_SKELANIM_RUN_AWAY, 1.0f, 0.0f,
+                 FUN_00240c08(&self->skelAnime, NIW_SKELANIM_RUN_AWAY), ANIMMODE_LOOP, -10.0f);
+    self->isRunningRight = Rand_ZeroFloat(1.99f);
+    self->actor.speed = 4.0f;
+    self->niwState = NIW_STATE_RUNNING;
+    self->actionFunc = EnNiw_RunAway;
+}
+
+void EnNiw_UpdateRunning(EnNiw* self, PlayState* play, s32 isStormCucco) {
+    f32 runningDirection;
+    f32 targetRotY;
+    f32* runningAngles = sEnNiwRunningAngles;
+
+    if (self->hopTimer == 0) {
+        self->hopTimer = 5;
+        if (self->actor.bgCheckFlags & BGCHECKFLAG_GROUND) {
+            self->actor.velocity.y = 3.5f; // hopping up while running away
+        }
+    }
+
+    if (self->runningDirectionTimer == 0) {
+        self->isRunningRight++;
+        self->isRunningRight &= 1;
+        self->runningDirectionTimer = 8;
+    }
+
+    if (!self->isRunningRight) {
+        runningDirection = runningAngles[isStormCucco];
+    } else {
+        runningDirection = -runningAngles[isStormCucco];
+    }
+
+    if ((isStormCucco == true) && ((self->runAwayTimer == 0) || (self->actor.bgCheckFlags & BGCHECKFLAG_WALL))) {
+        self->runAwayTimer = 225;
+        if (self->yawTimer == 0) {
+            self->yawTimer = 105;
+            self->yawTowardsPlayer = self->actor.yawTowardsPlayer;
+        }
+    }
+
+    targetRotY = self->yawTowardsPlayer + runningDirection;
+    Math_SmoothStepToS(&self->actor.world.rot.y, targetRotY, 3, self->unk300, 0);
+    Math_ApproachF(&self->unk300, 3000.0f, 1.0f, 500.0f);
+    EnNiw_AnimateWingHead(self, play, NIW_ANIM_PECKING_SLOW_FORFLAPPING);
+}
+
+void EnNiw_Thrown(EnNiw* self, PlayState* play) {
+    if (self->unk2EC == 0) {
+        if (!(self->actor.bgCheckFlags & BGCHECKFLAG_GROUND)) {
+            // wait until back on floor
+            return;
+        }
+        self->unk2EC = 1;
+        self->hoppingTimer = 120;
+        self->actor.speed = 0.0f;
+        self->actor.velocity.y = 4.0f;
+    } else {
+        if (self->actor.bgCheckFlags & BGCHECKFLAG_GROUND) {
+            self->actor.velocity.y = 4.0f; // vertical hop
+            self->sfxTimer1 = 0;
+            self->unk29E = 1;
+        }
+        if (self->hoppingTimer == 0) {
+            self->runAwayTimer = 150;
+            self->heldTimer = 0;
+            self->unk2EC = 0;
+            EnNiw_SetupRunAway(self);
+            return;
+        }
+    }
+
+    if (Actor_HasParent(&self->actor, play)) {
+        // picked up again before could run off
+        Actor_PlaySfx(&self->actor, NA_SE_EV_CHICKEN_CRY_M); // crow
+        self->sfxTimer1 = 45;
+        self->unk2EC = 0;
+        self->actor.speed = 0.0f;
+        self->heldTimer = 45;
+        self->actor.flags &= ~ACTOR_FLAG_ATTENTION_ENABLED;
+        self->niwState = NIW_STATE_HELD;
+        self->actionFunc = EnNiw_Held;
+    } else {
+        if (self->hoppingTimer > 8) {
+            Actor_OfferCarry(&self->actor, play);
+        }
+        EnNiw_AnimateWingHead(self, play, NIW_ANIM_PECKING_AND_WAVING);
+    }
+}
+
+void EnNiw_LandBeforeIdle(EnNiw* self, PlayState* play) {
+    if (self->actor.bgCheckFlags & BGCHECKFLAG_GROUND) {
+        EnNiw_SetupIdle(self);
+    }
+}
 }

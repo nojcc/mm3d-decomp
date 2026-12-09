@@ -52,6 +52,7 @@ vaddr,name,unit
 00670788,sEnBabaAnimationInfo,
 00670ee0,gBigOctoIdleAnim,
 0067186c,sEnBombers2TextIds,
+0067205c,D_8091D324,
 00672b70,sEnDaiAnimationInfo,
 00672d0c,sEnDaikuTextIds,
 00672dac,sEnDaiku2TextIds,
@@ -81,6 +82,8 @@ vaddr,name,unit
 00679188,sPlaybackSpeeds,src/game/actors/En_Horse/z_en_horse
 006793e4,sEponaAnimations,
 00679434,sHniAnimations,
+00679638,sEnHorseLinkChildAnimations,
+0067965c,sEnHorseLinkChildAnimPlaySpeeds,
 0067a4bc,sAlienInitChain,src/game/actors/En_Invadepoh_Demo/z_en_invadepoh_demo
 0067a540,sCylinderInit,src/game/actors/En_Invisible_Ruppe/z_en_invisible_ruppe
 0067a59a,sEnIshiObjectIds,
@@ -123,6 +126,7 @@ vaddr,name,unit
 0067d3e0,sDamageTable,src/game/actors/En_Minislime/z_en_minislime
 0067d7e8,sReactionTextIds,src/game/z_face_reaction
 0067f044,sCylinderInit,src/game/actors/En_M_Fire1/z_en_m_fire1
+0067f52c,sEnNiwRunningAngles,
 0067f844,sEnOssanObjectIds,
 0067f848,sEnOssanInitChain,
 0067f850,sEnOssanAnimationInfoList,
@@ -131,6 +135,7 @@ vaddr,name,unit
 0067f94c,gOctorokHideAnim,
 0067f950,gOctorokFloatAnim,
 0067f958,gOctorokHitAnim,
+0067faa4,_ZGVD_80BF7018,src/game/actors/En_Osk/z_en_osk
 0067ff84,sEnPameraAnimationInfo,
 00681504,sDustPrimColor,src/game/actors/En_Pp/z_en_pp
 00681508,sDustEnvColor,src/game/actors/En_Pp/z_en_pp
@@ -165,7 +170,13 @@ vaddr,name,unit
 00686490,sTalkStateHandlerFuncs,
 006864d4,sActionSetupFuncs,
 006864e0,sTalkSittingAnimations,
+00686508,sEnTrtAnimationInfo,
 006865ec,sEnTrt2AnimationInfo,
+00686c10,_ZGVD_80AC10D0,src/game/actors/En_Twig/z_en_twig
+00686c14,_ZGVsKiraAccel,src/game/actors/En_Twig/z_en_twig
+00686c18,_ZGVsKiraVel,src/game/actors/En_Twig/z_en_twig
+00686c1c,sColorWhite,src/game/actors/En_Twig/z_en_twig
+00686c20,sColorYellow,src/game/actors/En_Twig/z_en_twig
 00687c14,sCutsceneMgr,
 00688580,gHorsePlayedEponasSong,
 006885a4,sInitChain,src/game/actors/Item_B_Heart/z_item_b_heart
@@ -222,8 +233,12 @@ vaddr,name,unit
 0078aacc,sEffectContext,src/game/z_effect
 0079a9e0,sEffectVelocity,
 0079a9ec,sEffectAccel,
+0079b6a8,D_80BF7018,src/game/actors/En_Osk/z_en_osk
 0079b82c,sEnSnowmanDustVelocity,
 0079b9e4,D_80896B44,
+0079ba68,D_80AC10D0,src/game/actors/En_Twig/z_en_twig
+0079ba74,sKiraVel,src/game/actors/En_Twig/z_en_twig
+0079ba80,sKiraAccel,src/game/actors/En_Twig/z_en_twig
 0079c6ec,sLightsBuffer,src/game/z_lights
 007ab994,D_80AE987C,
 007aeb58,sQuakeRequests,src/game/z_quake

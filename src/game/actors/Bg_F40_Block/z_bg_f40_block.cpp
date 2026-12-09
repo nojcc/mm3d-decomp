@@ -75,4 +75,10 @@ void func_80BC43CC(BgF40Block* self, PlayState* play) {
         self->actionFunc = func_80BC44F4;
     }
 }
+
+void func_80BC44F4(BgF40Block* self, PlayState* play) {
+    if (func_80BC3CA4(self)) {
+        self->actionFunc = func_80BC4448;
+    }
+}
 }

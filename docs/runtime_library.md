@@ -159,7 +159,7 @@ Confirmed library (named and internal): **88 of 254** Thumb functions, 7704 of 2
 | `0x003028d8` | `__aeabi_vec_delete` | 10 ARM game, 4 Thumb game | Runs the cookie-reading array destructor 0x1002f8 (array, dtor), then frees the returned cookie pointer; called from 10 game sites. |
 | `0x00302990` | `fprintf` | 1 Thumb runtime | Variadic (stream, fmt, ...) forwarding to the vfprintf worker 0x2ff1a8; used with stderr by __rw_throw_proc. |
 | `0x00302e78` | `std::ctype<char>::ctype` | 2 Thumb game | Ctor (tab, del, refs): sets vtable, uses the classic mask table when tab is null, builds toupper/tolower maps from the upper(8)/lower(16) masks. |
-| `0x00303484` | `__cxa_guard_acquire` | 745 ARM game, 1 ARM sdk, 2 Thumb game | Returns 1 and sets *guard=1 if the guard is 0, else 0 (single-threaded); brackets 733 ARM static inits and the library's own. |
+| `0x00303484` | `__cxa_guard_acquire` | 746 ARM game, 2 Thumb game | Returns 1 and sets *guard=1 if the guard is 0, else 0 (single-threaded); brackets 733 ARM static inits and the library's own. |
 | `0x00303cd4` | `std::max<unsigned int>` | 2 Thumb game | Returns a reference to the larger of two unsigned values; used in string capacity growth. |
 
 ### Internal: reached only from the library
