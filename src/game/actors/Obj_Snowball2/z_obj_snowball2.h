@@ -13,6 +13,11 @@ struct ObjSnowball2;
 
 typedef void (*ObjSnowball2ActionFunc)(struct ObjSnowball2*, PlayState*);
 
+#define ENOBJSNOWBALL2_GET_3F(thisx) ((thisx)->params & 0x3F)
+#define ENOBJSNOWBALL2_GET_7F00(thisx) (((thisx)->params >> 8) & 0x7F)
+// mm's per-frame step at 30 frames a second: 2 / 3 of it, rounded away from zero.
+#define STEP_30FPS(x) (((x) > 0) ? (s32)((x) * 2.0f / 3.0f + 0.5f) : (s32)((x) * 2.0f / 3.0f - 0.5f))
+
 typedef struct ObjSnowball2 {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ ColliderJntSph collider;
@@ -28,12 +33,15 @@ typedef struct ObjSnowball2 {
     /* 0x278 */ void* model; // func_003B9C2C's
 } ObjSnowball2;
 
-extern InitChainEntry sObjSnowball2InitChain[];           // 0x0068BF38, mm's sInitChain
-extern struct ColliderJntSphInit sObjSnowball2JntSphInit; // 0x0068BF18, mm's sJntSphInit
-
 void func_80B38E20(ObjSnowball2* self);                  // 0x4EF200
-void func_80B39C9C(ObjSnowball2* self, PlayState* play); // 0x582650
+void func_80B38EFC(ObjSnowball2* self, PlayState* play); // 0x49446C
+void func_80B39108(ObjSnowball2* self, PlayState* play); // 0x494184
 void ObjSnowball2_Init(Actor* thisx, PlayState* play);   // 0x488B14
+void func_80B39C9C(ObjSnowball2* self, PlayState* play); // 0x582650
+void func_80B39FA8(ObjSnowball2* self, PlayState* play); // 0x257BC8
+void func_80B3A13C(ObjSnowball2* self, PlayState* play); // 0x578DA0
+void func_80B3A500(ObjSnowball2* self, PlayState* play); // 0x212C54
+void ObjSnowball2_Update(Actor* thisx, PlayState* play); // 0x4BF274
 
 #ifdef __cplusplus
 }

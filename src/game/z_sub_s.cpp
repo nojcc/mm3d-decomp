@@ -4,8 +4,18 @@
  * writes the other way round (`(s16)playerYawRange > playerYaw`). ActorPathing is in include/z3Dsubs.h.
  * SubS_GetDistSqAndOrientPoints is static: MM3D inlines it into SubS_MoveActorToPoint. SubS_ChangeAnimationBySpeedInfo
  * calls Animation_GetLastFrame as MM3D's FUN_00240c08(skelAnime, animation), the skeleton first, and Animation_Change
- * as FUN_0046bf8c. */
+ * as FUN_0046bf8c.
+ * SubS_ChangeAnimationByInfoS calls FUN_00240c08 and FUN_0046bf8c as SubS_ChangeAnimationBySpeedInfo does.
+ * SubS_FindActorCustom tests actorIter for NULL (mm tests actorListStart, which it holds), as SubS_FindActor does.
+ * SubS_UpdateLimb (NON_MATCHING) takes the matrix as a seventh argument and calls FUN_00224540 and FUN_002272ec on it
+ * (mm's Matrix_MultVec3f, Matrix_Get and Matrix_MtxFToYXZRot on the current matrix).
+ * SubS_ComputeTrackPointRot (NON_MATCHING) does not scale the step by gFramerateDivisorHalf, and tests
+ * `prevRotStep > -stepMin` (mm's `-stepMin < prevRotStep`). SubS_TrackPointStep (NON_MATCHING) tests
+ * `(s16)ABS(yaw) <= BINANG_ADD(...)` (mm's `BINANG_ADD(...) >= (s16)ABS(yaw)`), and the same for the pitch.
+ * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6).
+ */
 #include "global.h"
+#include "game/actors/En_Door/z_en_door.h"
 
 extern "C" {
 
@@ -389,4 +399,284 @@ void SubS_ChangeAnimationBySpeedInfo(SkelAnime* skelAnime, AnimationSpeedInfo* a
                  morphFrames);
     *curAnimIndex = nextAnimIndex;
 }
+
+s32 SubS_ChangeAnimationByInfoS(SkelAnime* skelAnime, AnimationInfoS* animationInfo, s32 animIndex) {
+    s32 endFrame;
+    s32 startFrame;
+
+    animationInfo += animIndex;
+    endFrame = animationInfo->endFrame;
+    if (animationInfo->endFrame < 0) {
+        endFrame = FUN_00240c08(skelAnime, animationInfo->animation);
+    }
+    startFrame = animationInfo->startFrame;
+    if ((startFrame >= endFrame) || (startFrame < 0)) {
+        return false;
+    }
+    if (animationInfo->playSpeed < 0.0f) {
+        SWAP(s32, endFrame, startFrame);
+    }
+    FUN_0046bf8c(skelAnime, animationInfo->animation, animationInfo->playSpeed, startFrame, endFrame,
+                 animationInfo->mode, animationInfo->morphFrames);
+    return true;
+}
+
+Actor* SubS_FindActorCustom(PlayState* play, Actor* actor, Actor* actorListStart, u8 actorCategory, s16 actorId,
+                            void* verifyData, VerifyFindActorFunc verifyActorFunc) {
+    Actor* actorIter = actorListStart;
+
+    if (actorIter == NULL) {
+        actorIter = play->actorCtx.actorLists[actorCategory].head;
+    }
+
+    while ((actorIter != NULL) &&
+           ((actorId != actorIter->id) ||
+            ((actorId == actorIter->id) &&
+             ((verifyActorFunc == NULL) ||
+              ((verifyActorFunc != NULL) && !verifyActorFunc(play, actor, actorIter, verifyData)))))) {
+        actorIter = actorIter->next;
+    }
+
+    return actorIter;
+}
+
+EnDoor* SubS_FindScheduleDoor(PlayState* play, s32 schType) {
+    Actor* actor = NULL;
+    EnDoor* door;
+
+    while (true) {
+        actor = SubS_FindActor(play, actor, ACTORCAT_DOOR, ACTOR_EN_DOOR);
+        door = (EnDoor*)actor;
+
+        if (door == NULL) {
+            break;
+        }
+
+        if ((door->doorType == ENDOOR_TYPE_SCHEDULE) && (door->typeVar.schType == (u8)schType)) {
+            break;
+        }
+
+        if (actor->next == NULL) {
+            door = NULL;
+            break;
+        }
+
+        actor = actor->next;
+    }
+
+    return door;
+}
+
+#ifdef NON_MATCHING
+// 6 words off: stepRot and the matrix are in r9 and r10 the other way round, and the `stepRot || overrideRot` test
+// is scheduled before the copy to pos where the game has it after.
+s32 SubS_UpdateLimb(s16 newRotZ, s16 newRotY, Vec3f* pos, Vec3s* rot, s32 stepRot, s32 overrideRot, MtxF* mtx) {
+    Vec3f newPos;
+    Vec3f zeroVec;
+    Vec3s newRot;
+
+    CopyF32(&zeroVec.x, &gZeroVec3f.x);
+    CopyF32(&zeroVec.y, &gZeroVec3f.y);
+    CopyF32(&zeroVec.z, &gZeroVec3f.z);
+    FUN_00224540(&newPos, mtx, &zeroVec);
+    FUN_002272ec(mtx, &newRot, false);
+    CopyF32(&pos->x, &newPos.x);
+    CopyF32(&pos->y, &newPos.y);
+    CopyF32(&pos->z, &newPos.z);
+
+    if (!stepRot && !overrideRot) {
+        rot->x = newRot.x;
+        rot->y = newRot.y;
+        rot->z = newRot.z;
+        return true;
+    }
+
+    if (overrideRot) {
+        newRot.z = newRotZ;
+        newRot.y = newRotY;
+    }
+
+    Math_SmoothStepToS(&rot->x, newRot.x, 3, 0x2AA8, 0xB6);
+    Math_SmoothStepToS(&rot->y, newRot.y, 3, 0x2AA8, 0xB6);
+    Math_SmoothStepToS(&rot->z, newRot.z, 3, 0x2AA8, 0xB6);
+    return true;
+}
+#endif
+
+#ifdef NON_MATCHING
+// 18 words off (with the jump table's relocations): SUBS_OFFER_MODE_GET_ITEM and SUBS_OFFER_MODE_AUTO load
+// playerHeightRel and xzDistToPlayer with one VLDM where the game loads them one at a time, and 1.0f is in s2 (the
+// game's s1).
+s32 SubS_Offer(Actor* actor, PlayState* play, f32 xzRange, f32 yRange, s32 itemId, SubSOfferMode mode) {
+    s32 canAccept = false;
+    s16 screenPosX;
+    s16 screenPosY;
+    f32 xzDistToPlayerTemp;
+
+    Actor_GetScreenPos(play, actor, &screenPosX, &screenPosY);
+
+    switch (mode) {
+        case SUBS_OFFER_MODE_GET_ITEM:
+            yRange = fabsf(actor->playerHeightRel) + 1.0f;
+            xzRange = actor->xzDistToPlayer + 1.0f;
+            canAccept = Actor_OfferGetItem(actor, play, itemId, xzRange, yRange);
+            break;
+
+        case SUBS_OFFER_MODE_NEARBY:
+            if ((fabsf(actor->playerHeightRel) <= yRange) && (actor->xzDistToPlayer <= xzRange)) {
+                canAccept = Actor_OfferTalkExchange(actor, play, xzRange, yRange, itemId);
+            }
+            break;
+
+        case SUBS_OFFER_MODE_ONSCREEN:
+            //! @bug: Both x and y conditionals are always true, || should be an &&
+            if (((screenPosX >= 0) || (screenPosX < SCREEN_WIDTH)) &&
+                ((screenPosY >= 0) || (screenPosY < SCREEN_HEIGHT))) {
+                canAccept = Actor_OfferTalkExchange(actor, play, xzRange, yRange, itemId);
+            }
+            break;
+
+        case SUBS_OFFER_MODE_AUTO:
+            yRange = fabsf(actor->playerHeightRel) + 1.0f;
+            xzRange = actor->xzDistToPlayer + 1.0f;
+            xzDistToPlayerTemp = actor->xzDistToPlayer;
+            actor->xzDistToPlayer = 0.0f;
+            actor->flags |= ACTOR_FLAG_TALK_OFFER_AUTO_ACCEPTED;
+            canAccept = Actor_OfferTalkExchange(actor, play, xzRange, yRange, itemId);
+            actor->xzDistToPlayer = xzDistToPlayerTemp;
+            break;
+
+        case SUBS_OFFER_MODE_AUTO_TARGETED:
+            //! @bug: Both x and y conditionals are always true, || should be an &&
+            if (((screenPosX >= 0) || (screenPosX < SCREEN_WIDTH)) &&
+                ((screenPosY >= 0) || (screenPosY < SCREEN_HEIGHT)) && (fabsf(actor->playerHeightRel) <= yRange) &&
+                (actor->xzDistToPlayer <= xzRange) && actor->isLockedOn) {
+                actor->flags |= ACTOR_FLAG_TALK_OFFER_AUTO_ACCEPTED;
+                canAccept = Actor_OfferTalkExchange(actor, play, xzRange, yRange, itemId);
+            }
+            break;
+
+        case SUBS_OFFER_MODE_AUTO_NEARBY_ONSCREEN:
+            //! @bug: Both x and y conditionals are always true, || should be an &&
+            if (((screenPosX >= 0) || (screenPosX < SCREEN_WIDTH)) &&
+                ((screenPosY >= 0) || (screenPosY < SCREEN_HEIGHT)) && (fabsf(actor->playerHeightRel) <= yRange) &&
+                (actor->xzDistToPlayer <= xzRange)) {
+                actor->flags |= ACTOR_FLAG_TALK_OFFER_AUTO_ACCEPTED;
+                canAccept = Actor_OfferTalkExchange(actor, play, xzRange, yRange, itemId);
+            }
+            break;
+
+        default:
+            break;
+    }
+
+    return canAccept;
+}
+#endif
+
+#ifdef NON_MATCHING
+// 10 words off: prevRot and -rotMax are in ip and r3 the other way round.
+s16 SubS_ComputeTrackPointRot(s16* rot, s16 rotMax, s16 target, f32 slowness, f32 stepMin, f32 stepMax) {
+    s16 prevRot = *rot;
+    f32 step;
+    f32 prevRotStep;
+
+    step = BINANG_TO_DEG(target - *rot);
+    prevRotStep = step;
+    if (step >= 0.0f) {
+        step /= slowness;
+        step = CLAMP(step, stepMin, stepMax);
+        *rot += DEG_TO_BINANG_ALT2(step);
+        if (prevRotStep < stepMin) {
+            *rot = target;
+        }
+        if (rotMax != 0) {
+            *rot = CLAMP(*rot, -rotMax, rotMax);
+        }
+    } else {
+        step = (step / slowness) * -1.0f;
+        step = CLAMP(step, stepMin, stepMax);
+        *rot -= DEG_TO_BINANG_ALT2(step);
+        if (prevRotStep > -stepMin) {
+            *rot = target;
+        }
+        if (rotMax != 0) {
+            *rot = CLAMP(*rot, -rotMax, rotMax);
+        }
+    }
+
+    return prevRot - *rot;
+}
+#endif
+
+#ifdef NON_MATCHING
+// 20 words off: the u16 options are loaded and converted to f32 for each SubS_ComputeTrackPointRot call in another
+// order (the game loads rotStepMax first).
+s32 SubS_TrackPoint(Vec3f* target, Vec3f* focusPos, Vec3s* shapeRot, Vec3s* trackTarget, Vec3s* headRot,
+                    Vec3s* torsoRot, TrackOptionsSet* options) {
+    s16 pitch;
+    s16 yaw;
+    s16 pad;
+    s16 targetY;
+    f32 diffX = target->x - focusPos->x;
+    s16 targetX;
+    f32 diffZ = target->z - focusPos->z;
+
+    yaw = Math_Atan2S_XY(diffZ, diffX);
+    pitch = Math_Atan2S_XY(sqrtf(SQ(diffX) + SQ(diffZ)), target->y - focusPos->y);
+    Math_SmoothStepToS(&trackTarget->x, pitch, 4, 0x2710, 0);
+    Math_SmoothStepToS(&trackTarget->y, yaw, 4, 0x2710, 0);
+
+    targetX =
+        SubS_ComputeTrackPointRot(&headRot->x, options->headRotX.rotMax, trackTarget->x, options->headRotX.slowness,
+                                  options->headRotX.rotStepMin, options->headRotX.rotStepMax);
+    //! @bug: torsoRotX uses headRotX slowness
+    SubS_ComputeTrackPointRot(&torsoRot->x, options->torsoRotX.rotMax, targetX, options->headRotX.slowness,
+                              options->torsoRotX.rotStepMin, options->torsoRotX.rotStepMax);
+
+    targetY = trackTarget->y - shapeRot->y;
+    SubS_ComputeTrackPointRot(&headRot->y, options->headRotY.rotMax, targetY - torsoRot->y, options->headRotY.slowness,
+                              options->headRotY.rotStepMin, options->headRotY.rotStepMax);
+    SubS_ComputeTrackPointRot(&torsoRot->y, options->torsoRotY.rotMax, targetY - headRot->y,
+                              options->torsoRotY.slowness, options->torsoRotY.rotStepMin,
+                              options->torsoRotY.rotStepMax);
+
+    return true;
+}
+#endif
+
+#ifdef NON_MATCHING
+// 9 words off: each clamped head step is stored before `yaw - *headXRotStep` (and the pitch's) is computed for the
+// torso's Math_ApproachS, where the game computes it first.
+s32 SubS_TrackPointStep(Vec3f* worldPos, Vec3f* focusPos, s16 shapeYRot, Vec3f* yawTarget, Vec3f* pitchTarget,
+                        s16* headZRotStep, s16* headXRotStep, s16* torsoZRotStep, s16* torsoXRotStep,
+                        u16 headZRotStepMax, u16 headXRotStepMax, u16 torsoZRotStepMax, u16 torsoXRotStepMax) {
+    s16 yaw = Math_Vec3f_Yaw(worldPos, yawTarget) - shapeYRot;
+    s16 pad;
+    s16 pad2;
+    s16 pitch = Math_Vec3f_Pitch(focusPos, pitchTarget);
+
+    if ((s16)ABS(yaw) <= BINANG_ADD(headXRotStepMax, torsoXRotStepMax)) {
+        Math_ApproachS(headXRotStep, yaw - *torsoXRotStep, 4, 0x2AA8);
+        *headXRotStep = CLAMP(*headXRotStep, -headXRotStepMax, headXRotStepMax);
+        Math_ApproachS(torsoXRotStep, yaw - *headXRotStep, 4, 0x2AA8);
+        *torsoXRotStep = CLAMP(*torsoXRotStep, -torsoXRotStepMax, torsoXRotStepMax);
+    } else {
+        Math_ApproachS(headXRotStep, 0, 4, 0x2AA8);
+        Math_ApproachS(torsoXRotStep, 0, 4, 0x2AA8);
+    }
+
+    if ((s16)ABS(pitch) <= BINANG_ADD(headZRotStepMax, torsoZRotStepMax)) {
+        Math_ApproachS(headZRotStep, pitch - *torsoZRotStep, 4, 0x2AA8);
+        *headZRotStep = CLAMP(*headZRotStep, -headZRotStepMax, headZRotStepMax);
+        Math_ApproachS(torsoZRotStep, pitch - *headZRotStep, 4, 0x2AA8);
+        *torsoZRotStep = CLAMP(*torsoZRotStep, -torsoZRotStepMax, torsoZRotStepMax);
+    } else {
+        Math_ApproachS(headZRotStep, 0, 4, 0x2AA8);
+        Math_ApproachS(torsoZRotStep, 0, 4, 0x2AA8);
+    }
+
+    return true;
+}
+#endif
 }

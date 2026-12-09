@@ -113,7 +113,8 @@ typedef struct MtxF {
     /* 0x00 */ f32 mf[3][4];
 } MtxF; // size = 0x30
 
-#define MTXMODE_NEW 0 // mm's: a matrix function's mode that starts from the identity
+#define MTXMODE_NEW 0   // mm's: a matrix function's mode that starts from the identity
+#define MTXMODE_APPLY 1 // mm's: a matrix function's mode that applies to the matrix
 
 // From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64math.h.
 #define VEC3F_LERPIMPDST(dst, v0, v1, t)                \
@@ -123,6 +124,9 @@ typedef struct MtxF {
         (dst)->z = (v0)->z + (((v1)->z - (v0)->z) * t); \
     }                                                   \
     (void)0
+
+// From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64math.h.
+#define F32_LERPIMP(v0, v1, t) ((f32)(v0) + (((f32)(v1) - (f32)(v0)) * (t)))
 
 // From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64math.h.
 #define LERPIMP_ALT(v0, v1, t) (((v1) - (v0)) * (t) + (v0))

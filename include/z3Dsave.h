@@ -12,6 +12,14 @@ typedef struct EquipmentData {
     /* 0x28 */ uint16_t swordShield;
 } EquipmentData; // size = 0x2A
 
+// mm's PermanentSceneFlags (include/z64save.h), as far as the C reads it; MM3D's entries are 0x20 bytes (mm's
+// 0x1C), indexed by play->sceneNum (EnKgy's func_80B40D00).
+typedef struct PermanentSceneFlags {
+    /* 0x00 */ char unk_00[0x14];
+    /* 0x14 */ uint32_t unk_14; // varies by scene (mm: for dungeons, the floors visited)
+    /* 0x18 */ char unk_18[0x8];
+} PermanentSceneFlags; // size = 0x20
+
 // SaveData.scheduleEvents: an event's state in the notebook (docs/ui.md "The notebook's data").
 typedef struct ScheduleEventState {
     /* 0x00 */ uint8_t unk_00; // cleared by the cycle's reset
@@ -61,7 +69,9 @@ typedef struct SaveData {
     /* 0x01F0 */ uint32_t questItems; // QUEST_*; bit 18: the Bombers' Notebook
     /* 0x01F4 */ uint8_t dungeonItems[10];
     /* 0x01FE */ int8_t dungeonKeys[9]; // by DUNGEON_INDEX_*; -1 none yet
-    /* 0x0207 */ char unk_0207[0xFAD];
+    /* 0x0207 */ char unk_0207[0x41];
+    /* 0x0248 */ PermanentSceneFlags permanentSceneFlags[120]; // by scene; mm's count
+    /* 0x1148 */ char unk_1148[0x6C];
     /* 0x11B4 */ uint32_t pictoFlags0; // PictoValidFlag 0 to 31 (Snap_CheckFlag)
     /* 0x11B8 */ uint32_t pictoFlags1; // PictoValidFlag 32 to 63
     /* 0x11BC */ char unk_11BC[0x2C];
@@ -75,7 +85,9 @@ typedef struct SaveData {
     /* 0x1228 */ uint32_t highScores[7]; // mm's saveInfo.highScores; the bank's balance (EnGinkoMan_Stamp)
     /* 0x1244 */ char unk_1244[0x4];
     /* 0x1248 */ uint8_t weekEventReg[100]; // flag n is byte n / 8, bit n % 8
-    /* 0x12AC */ char unk_12AC[0xC6];
+    /* 0x12AC */ char unk_12AC[0x21];
+    /* 0x12CD */ uint8_t unk_12CD; // MM3D's flags; func_80B5CD40 (EnOt) sets 0x02 after the seahorse's first talk
+    /* 0x12CE */ char unk_12CE[0xA4];
     /* 0x1372 */ int8_t bombersCaughtNum; // the Bombers caught in the hide-and-seek (mm's saveInfo.bombersCaughtNum)
     /* 0x1373 */ char unk_1373[0x171];
     /* 0x14E4 */ ScheduleEventState scheduleEvents[64]; // by ScheduleEvent
@@ -135,6 +147,7 @@ typedef struct RespawnData {
 
 #define TIMER_STATE_OFF 0
 #define TIMER_STATE_STOP 5
+#define SECONDS_TO_TIMER(seconds) ((seconds) * 100)
 #define TIMER_STATE_6 6
 
 // CommonData.sunsSongState; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64save.h.
@@ -230,6 +243,7 @@ typedef enum WeekEventRegHorseRaceState {
 #define WEEKEVENTREG_38_40 PACK_WEEKEVENTREG_FLAG(38, 0x40)
 #define WEEKEVENTREG_08_80 PACK_WEEKEVENTREG_FLAG(8, 0x80)
 #define WEEKEVENTREG_08_01 PACK_WEEKEVENTREG_FLAG(8, 0x01)
+#define WEEKEVENTREG_31_80 PACK_WEEKEVENTREG_FLAG(31, 0x80)
 #define WEEKEVENTREG_22_10 PACK_WEEKEVENTREG_FLAG(22, 0x10)
 #define WEEKEVENTREG_22_20 PACK_WEEKEVENTREG_FLAG(22, 0x20)
 #define WEEKEVENTREG_22_40 PACK_WEEKEVENTREG_FLAG(22, 0x40)
@@ -260,8 +274,11 @@ typedef enum WeekEventRegHorseRaceState {
 #define WEEKEVENTREG_14_01 PACK_WEEKEVENTREG_FLAG(14, 0x01)
 #define WEEKEVENTREG_20_20 PACK_WEEKEVENTREG_FLAG(20, 0x20)
 #define WEEKEVENTREG_23_08 PACK_WEEKEVENTREG_FLAG(23, 0x08)
+#define WEEKEVENTREG_23_10 PACK_WEEKEVENTREG_FLAG(23, 0x10)
 #define WEEKEVENTREG_24_10 PACK_WEEKEVENTREG_FLAG(24, 0x10)
 #define WEEKEVENTREG_24_20 PACK_WEEKEVENTREG_FLAG(24, 0x20)
+#define WEEKEVENTREG_25_04 PACK_WEEKEVENTREG_FLAG(25, 0x04)
+#define WEEKEVENTREG_35_10 PACK_WEEKEVENTREG_FLAG(35, 0x10)
 #define WEEKEVENTREG_28_40 PACK_WEEKEVENTREG_FLAG(28, 0x40)
 #define WEEKEVENTREG_28_80 PACK_WEEKEVENTREG_FLAG(28, 0x80)
 #define WEEKEVENTREG_29_20 PACK_WEEKEVENTREG_FLAG(29, 0x20)
@@ -283,7 +300,12 @@ typedef enum WeekEventRegHorseRaceState {
 #define WEEKEVENTREG_51_10 PACK_WEEKEVENTREG_FLAG(51, 0x10)
 #define WEEKEVENTREG_ESCAPED_SAKONS_HIDEOUT PACK_WEEKEVENTREG_FLAG(51, 0x20)
 #define WEEKEVENTREG_13_01 PACK_WEEKEVENTREG_FLAG(13, 0x01)
+#define WEEKEVENTREG_20_80 PACK_WEEKEVENTREG_FLAG(20, 0x80)
+#define WEEKEVENTREG_21_01 PACK_WEEKEVENTREG_FLAG(21, 0x01)
+#define WEEKEVENTREG_83_02 PACK_WEEKEVENTREG_FLAG(83, 0x02)
 #define WEEKEVENTREG_83_10 PACK_WEEKEVENTREG_FLAG(83, 0x10)
+#define WEEKEVENTREG_73_10 PACK_WEEKEVENTREG_FLAG(73, 0x10)
+#define WEEKEVENTREG_85_02 PACK_WEEKEVENTREG_FLAG(85, 0x02)
 #define WEEKEVENTREG_83_20 PACK_WEEKEVENTREG_FLAG(83, 0x20)
 #define WEEKEVENTREG_83_40 PACK_WEEKEVENTREG_FLAG(83, 0x40)
 #define WEEKEVENTREG_83_80 PACK_WEEKEVENTREG_FLAG(83, 0x80)
@@ -294,6 +316,7 @@ typedef enum WeekEventRegHorseRaceState {
 #define WEEKEVENTREG_61_40 PACK_WEEKEVENTREG_FLAG(61, 0x40)
 #define WEEKEVENTREG_62_02 PACK_WEEKEVENTREG_FLAG(62, 0x02)
 #define WEEKEVENTREG_62_10 PACK_WEEKEVENTREG_FLAG(62, 0x10)
+#define WEEKEVENTREG_KICKOUT_WAIT PACK_WEEKEVENTREG_FLAG(63, 0x01)
 #define WEEKEVENTREG_62_20 PACK_WEEKEVENTREG_FLAG(62, 0x20)
 #define WEEKEVENTREG_62_40 PACK_WEEKEVENTREG_FLAG(62, 0x40)
 #define WEEKEVENTREG_63_08 PACK_WEEKEVENTREG_FLAG(63, 0x08)
@@ -302,6 +325,7 @@ typedef enum WeekEventRegHorseRaceState {
 #define WEEKEVENTREG_64_02 PACK_WEEKEVENTREG_FLAG(64, 0x02)
 #define WEEKEVENTREG_64_04 PACK_WEEKEVENTREG_FLAG(64, 0x04)
 #define WEEKEVENTREG_64_40 PACK_WEEKEVENTREG_FLAG(64, 0x40)
+#define WEEKEVENTREG_84_10 PACK_WEEKEVENTREG_FLAG(84, 0x10)
 #define WEEKEVENTREG_77_80 PACK_WEEKEVENTREG_FLAG(77, 0x80)
 #define WEEKEVENTREG_81_01 PACK_WEEKEVENTREG_FLAG(81, 0x01)
 #define WEEKEVENTREG_81_04 PACK_WEEKEVENTREG_FLAG(81, 0x04)

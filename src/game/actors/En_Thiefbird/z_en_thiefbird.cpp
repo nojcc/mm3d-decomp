@@ -1,7 +1,10 @@
 /* armcc 5.04 b82 matched TU. */
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Thiefbird/z_en_thiefbird.c.
- * Function bodies unchanged but for `this`, which is `self` in C++ as in zeldaret/oot3d. */
+ * Function bodies unchanged but for `this`, which is `self` in C++ as in zeldaret/oot3d.
+ * func_80C124B0 calls Actor_WorldYawTowardPoint, Actor_WorldPitchTowardPoint and Actor_WorldDistXYZToPoint as
+ * FUN_004e81c4, FUN_004e81bc and FUN_004f8534 (their candidates); func_80C126A8 is static (MM3D inlines it).
+ */
 #include "game/actors/En_Thiefbird/z_en_thiefbird.h"
 
 extern "C" {
@@ -115,6 +118,52 @@ void func_80C127F4(EnThiefbird* self, PlayState* play) {
             self->actor.flags &= ~ACTOR_FLAG_UPDATE_CULLING_DISABLED;
             func_80C11538(self);
         }
+    }
+}
+
+static void func_80C126A8(EnThiefbird* self) {
+    self->actor.flags &= ~ACTOR_FLAG_ATTENTION_ENABLED;
+    self->collider.base.acFlags &= ~AC_ON;
+    self->actionFunc = func_80C126D8;
+}
+
+void func_80C124B0(EnThiefbird* self, PlayState* play) {
+    Actor* temp_v0;
+    s16 temp_v1;
+
+    SkelAnime_Update(&self->skelAnime);
+
+    if (self->actor.bgCheckFlags & BGCHECKFLAG_WALL) {
+        self->unk_192 = self->actor.wallYaw;
+    } else {
+        self->unk_192 = FUN_004e81c4(&self->actor, &D_80C13920);
+    }
+
+    Math_SmoothStepToS(&self->actor.shape.rot.y, self->unk_192, 6, 0x1000, 0x100);
+    Math_SmoothStepToS(&self->actor.shape.rot.x, FUN_004e81bc(&self->actor, &D_80C13920), 6, 0x1000, 0x100);
+
+    temp_v0 = func_800BC270(play, &self->actor, 80.0f, 0x138B0);
+    if (temp_v0 != NULL) {
+        temp_v1 = temp_v0->world.rot.x - FUN_004e81bc(temp_v0, &self->actor.focus.pos);
+        if (ABS_ALT(temp_v1) < 0x1800) {
+            if (temp_v1 > 0) {
+                self->unk_3E0 = 25.0f;
+            } else {
+                self->unk_3E0 = -25.0f;
+            }
+        }
+    }
+
+    if (!Math_StepToF(&self->unk_3E0, 0.0f, 5.0f)) {
+        self->actor.world.pos.x +=
+            self->unk_3E0 * Math_SinS(self->actor.shape.rot.x) * Math_SinS(self->actor.shape.rot.y);
+        self->actor.world.pos.y += self->unk_3E0 * Math_CosS(self->actor.shape.rot.x);
+        self->actor.world.pos.x +=
+            self->unk_3E0 * Math_SinS(self->actor.shape.rot.x) * Math_CosS(self->actor.shape.rot.y);
+    }
+
+    if (FUN_004f8534(&self->actor, &D_80C13920) < 1000.0f) {
+        func_80C126A8(self);
     }
 }
 }

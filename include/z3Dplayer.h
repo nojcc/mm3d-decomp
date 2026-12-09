@@ -67,6 +67,7 @@ typedef enum PlayerMask {
 #define PLAYER_IA_MINUS1 -1
 #define PLAYER_IA_NONE 0
 #define PLAYER_IA_BOTTLE_EMPTY 0x15
+#define PLAYER_IA_BOTTLE_GOLD_DUST 0x1B
 
 #define PLAYER_MODELGROUP_DEFAULT 3 // FUN_0020a72c's model group, as mm's func_80A87880 passes it
 
@@ -87,6 +88,7 @@ typedef struct PlayerOverrideInputEntry {
 #define PLAYER_CSACTION_18 18
 #define PLAYER_CSACTION_19 19
 #define PLAYER_CSACTION_WAIT 7
+#define PLAYER_CSACTION_9 9
 #define PLAYER_CSACTION_68 68
 #define PLAYER_CSACTION_1 1
 #define PLAYER_CSACTION_96 96
@@ -111,6 +113,7 @@ typedef struct PlayerOverrideInputEntry {
 #define PLAYER_STATE2_40000 (1 << 18)
 #define PLAYER_STATE2_USING_OCARINA (1 << 27)
 #define PLAYER_STATE2_20000000 (1 << 29)
+#define PLAYER_STATE3_400 (1 << 10)
 #define PLAYER_STATE3_1000 (1 << 12)
 #define PLAYER_STATE3_400000 (1 << 22)
 #define PLAYER_STATE3_1000000 (1 << 24)
@@ -147,7 +150,9 @@ typedef struct Player {
     /* 0x92C */ u8 csAction; // PLAYER_CSACTION_*
     /* 0x92D */ char unk_92D[0x3];
     /* 0x930 */ Actor* csActor;
-    /* 0x934 */ char unk_934[0x1E];
+    /* 0x934 */ char unk_934[0x4];
+    /* 0x938 */ Vec3f unk_3A0; // mm's unk_3A0 (DoorWarp1 sets x and z)
+    /* 0x944 */ char unk_944[0xE];
     /* 0x952 */ union {
         s16 haltActorsDuringCsAction; // Player_SetCsActionWithHaltedActors
     } cv;
@@ -163,7 +168,8 @@ typedef struct Player {
     /* 0x11DC8 */ Actor* tatlActor;
     /* 0x11DCC */ char unk_11DCC[0x3];
     /* 0x11DCF */ u8 exchangeItemAction; // PLAYER_IA_*: the item being shown
-    /* 0x11DD0 */ char unk_11DD0[0x1C];
+    /* 0x11DD0 */ Actor* talkActor;      // mm's talkActor: the actor the player talks to
+    /* 0x11DD4 */ char unk_11DD4[0x18];
     /* 0x11DEC */ f32 closestSecretDistSq;
     /* 0x11DF0 */ char unk_11DF0[0x3C];
     /* 0x11E2C */ u16 unk_ACC; // mm's unk_ACC (func_800B7128 reads a halfword)
@@ -180,7 +186,9 @@ typedef struct Player {
     /* 0x11E4E */ union {
         s16 actionVar2;
     } av2; // mm's av2 (BossHakugin_Throw)
-    /* 0x11E50 */ char unk_11E50[0x76];
+    /* 0x11E50 */ char unk_11E50[0x41];
+    /* 0x11E91 */ u8 unk_B2B; // mm's: EnOt's func_80B5CEC8 sets 29 near the seahorse
+    /* 0x11E92 */ char unk_11E92[0x34];
     /* 0x11EC6 */ u8 textboxBtnCooldownTimer; // mm's is an s8
     /* 0x11EC7 */ char unk_11EC7[0x10D];
     /* 0x11FD4 */ MtxF shieldMf;

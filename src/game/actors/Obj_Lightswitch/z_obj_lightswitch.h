@@ -38,12 +38,15 @@ typedef struct ObjLightswitch {
 
 #define LIGHTSWITCH_TYPE_REGULAR 0
 #define LIGHTSWITCH_TYPE_FLIP 1
+#define LIGHTSWITCH_TYPE_FAKE 3
 
 #define LIGHTSWITCH_GET_TYPE(thisx) (((thisx)->params >> 4) & 0x3)
 #define LIGHTSWITCH_GET_SWITCH_FLAG(thisx) (((thisx)->params >> 8) & 0x7F)
 
 void ObjLightSwitch_Disabled(ObjLightswitch* self, PlayState* play);   // 0x2AA854
 void ObjLightswitch_PlayCinema(ObjLightswitch* self, PlayState* play); // 0x341628
+void ObjLightSwitch_SetupAsleep(ObjLightswitch* self);                 // 0x3BDD38
+void ObjLightSwitch_SetupFade(ObjLightswitch* self);                   // 0x3EA5DC
 
 #ifdef __cplusplus
 }

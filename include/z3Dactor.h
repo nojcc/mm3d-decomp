@@ -320,6 +320,7 @@ typedef struct AnimationSpeedInfo {
 #define MASS_HEAVY 0xFE                             // CollisionCheckInfo.mass: pushed by MASS_IMMOVABLE only
 #define ACTOR_FLAG_UPDATE_CULLING_DISABLED (1 << 4) // updates even when off screen
 #define ACTOR_FLAG_DRAW_CULLING_DISABLED (1 << 5)   // draws even when off screen
+#define ACTOR_FLAG_INSIDE_CULLING_VOLUME (1 << 6)
 #define ACTOR_FLAG_REACT_TO_LENS (1 << 7)
 #define ACTOR_FLAG_HOOKSHOT_PULLS_ACTOR (1 << 9)
 #define ACTOR_FLAG_HOOKSHOT_PULLS_PLAYER (1 << 10)
@@ -339,15 +340,18 @@ typedef struct AnimationSpeedInfo {
 #define ACTOR_EN_MARUTA 0x188 // mm's 0x1F8 (EnKendoJs_SpawnLog)
 #define ACTOR_EN_BOM 0x9
 #define ACTOR_EN_OKUTA 0x8
-#define ACTOR_EN_HORSE 0xD      // func_80938AD8's search (ObjBean)
-#define ACTOR_EN_FU_KAGO 0x148  // MM3D's id (BgFuMizu's search)
-#define ACTOR_OBJ_OSHIHIKI 0x54 // mm's 0x7A
-#define ACTOR_EN_HONOTRAP 0x61  // mm's 0x8C
-#define ACTOR_EN_OSSAN 0xD4     // mm's 0x2A (EnBaba_FindBombShopkeeper)
-#define ACTOR_EN_AN 0x192       // mm's 0x202 (DmTag's search)
-#define ACTOR_EN_OT 0x194       // mm's 0x205 (BgSinkaiKabe_Init's seahorse)
-#define ACTOR_EN_DRAGON 0x195   // mm's 0x206 (BgSinkaiKabe_Init's Deep Python)
-#define ACTOR_EN_AH 0x1E2       // mm's 0x253
+#define ACTOR_EN_HORSE 0xD       // func_80938AD8's search (ObjBean)
+#define ACTOR_EN_FU_KAGO 0x148   // MM3D's id (BgFuMizu's search)
+#define ACTOR_BG_FU_KAITEN 0x143 // MM3D's id (EnFu_Init's search)
+#define ACTOR_EN_FU_MATO 0x147   // MM3D's id (EnFu_Init)
+#define ACTOR_BG_FU_MIZU 0x150   // MM3D's id (EnFu_Init)
+#define ACTOR_OBJ_OSHIHIKI 0x54  // mm's 0x7A
+#define ACTOR_EN_HONOTRAP 0x61   // mm's 0x8C
+#define ACTOR_EN_OSSAN 0xD4      // mm's 0x2A (EnBaba_FindBombShopkeeper)
+#define ACTOR_EN_AN 0x192        // mm's 0x202 (DmTag's search)
+#define ACTOR_EN_OT 0x194        // mm's 0x205 (BgSinkaiKabe_Init's seahorse)
+#define ACTOR_EN_DRAGON 0x195    // mm's 0x206 (BgSinkaiKabe_Init's Deep Python)
+#define ACTOR_EN_AH 0x1E2        // mm's 0x253
 #define ACTOR_EN_BOMBF 0x27
 #define ACTOR_EN_BOM_CHU 0x4F
 #define ACTOR_EN_ITEM00 0xE
@@ -364,6 +368,7 @@ typedef struct AnimationSpeedInfo {
 #define ACTOR_EN_ELFORG 0x145     // mm's 0x1B0
 #define ACTOR_OBJ_KINOKO 0x1CA    // mm's 0x23B
 #define ACTOR_OBJ_ICE_POLY 0x63   // mm's 0x8E
+#define ACTOR_OBJ_ICEBLOCK 0xDF   // mm's 0x143
 #define ACTOR_EN_RACEDOG 0x17E    // mm's 0x1EE
 #define ACTOR_EN_FSN 0x157        // mm's 0x1C4 (EnSuttari_GetActorById)
 #define ACTOR_EN_BIGPO 0x197      // mm's 0x208
@@ -377,6 +382,7 @@ typedef struct AnimationSpeedInfo {
 #define ACTOR_EN_PST 0x182        // mm's 0x1F2 (EnTest3_ProcessSchedule_FindMailCarrier)
 #define ACTOR_EN_SYATEKI_MAN 0xC2 // MM3D's id (EnSyatekiOkuta_AttachToShootingGalleryMan's search)
 #define ACTOR_EN_PM 0x166         // mm's 0x1D5
+#define ACTOR_EN_DOOR 0x5         // SubS_FindScheduleDoor's search
 #define ACTOR_BG_IKNV_OBJ 0x1EB   // mm's 0x25C (EnTest3_SetupTalk_CutsceneCheck)
 
 // Actor.audioFlags; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64actor.h.
@@ -385,6 +391,8 @@ typedef struct AnimationSpeedInfo {
 #define ACTOR_AUDIO_FLAG_SFX_ALL 0x1F
 #define ACTOR_FLAG_LOCK_ON_DISABLED (1 << 27) // cannot be locked onto
 
+#define TATL_HINT_ID_ARMOS 0x13
+#define TATL_HINT_ID_LEEVER 0x47
 #define TATL_HINT_ID_STALCHILD 0x55
 #define TATL_HINT_ID_OCTOROK 0x42
 #define TATL_HINT_ID_REDEAD 0x2A
@@ -435,6 +443,8 @@ typedef struct DynaPolyActor {
 #define ACTORCAT_PROP 6
 #define ACTORCAT_ITEMACTION 7
 #define ACTORCAT_MISC 8
+#define ACTORCAT_BOSS 9
+#define ACTORCAT_DOOR 10
 
 // Actor.attentionRangeType: how far away the actor can be targeted or talked to; from zeldaret/mm (CC0-1.0),
 // commit c632c7afa7c1, include/z64actor.h.
@@ -570,6 +580,7 @@ typedef struct ActorContextSceneFlags {
 #define ACTORCTX_FLAG_3 (1 << 3)
 #define ACTORCTX_FLAG_4 (1 << 4)
 #define ACTORCTX_FLAG_TELESCOPE_ON (1 << 1)
+#define ACTORCTX_FLAG_2 (1 << 2)
 #define ACTORCTX_FLAG_5 (1 << 5)
 #define ACTORCTX_FLAG_6 (1 << 6)
 #define ACTORCTX_FLAG_7 (1 << 7)

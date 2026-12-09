@@ -16,14 +16,6 @@ extern "C" {
 
 #define TOTAL_EFFECT_COUNT SPARK_COUNT + BLURE_COUNT + SHIELD_PARTICLE_COUNT + TIRE_MARK_COUNT
 
-typedef enum EffectType {
-    /* 0 */ EFFECT_SPARK,
-    /* 1 */ EFFECT_BLURE1,
-    /* 2 */ EFFECT_BLURE2,
-    /* 3 */ EFFECT_SHIELD_PARTICLE,
-    /* 4 */ EFFECT_TIRE_MARK
-} EffectType;
-
 // MM3D's sizes, from sEffectInfoTable; the fields (words and floats) are not needed here.
 typedef struct EffectSpark {
     /* 0x000 */ u32 unk_000[0x54C / 4];

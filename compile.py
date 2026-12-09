@@ -230,12 +230,20 @@ def defined_functions(obj):
 
 
 def context_functions(srcs):
-    """object -> the names of its context functions: defined with NON_MATCHING, absent without it."""
-    return {
-        object_path(s): defined_functions(object_path(s)) - defined_functions(plain_path(s))
-        for s in srcs
-        if has_context(s)
-    }
+    """object -> the names of its context functions: defined with NON_MATCHING, absent without it. A file's static
+    constructor is not one when the plain object has one too: armcc names it after the file's first function
+    (__sti___<file>_<hash>), which can be a context function, so the two objects name the same constructor
+    differently."""
+    out = {}
+    for s in srcs:
+        if not has_context(s):
+            continue
+        plain = defined_functions(plain_path(s))
+        ctx = defined_functions(object_path(s)) - plain
+        if any(n.startswith("__sti___") for n in plain):
+            ctx = {n for n in ctx if not n.startswith("__sti___")}
+        out[object_path(s)] = ctx
+    return out
 
 
 # ---- step 2-3: place the C, fill the rest from code.bin

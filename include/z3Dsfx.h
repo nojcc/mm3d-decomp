@@ -14,6 +14,7 @@
 #define NA_SE_EV_TORTOISE_WAKE_UP 0x100032D
 #define NA_SE_EV_MOON_EYE_FLASH 0x10003F2
 #define NA_SE_EV_SMALL_DOG_GROAN 0x1000361
+#define NA_SE_EV_SEAHORSE_OUT_BOTTLE 0x10003A1
 #define NA_SE_EV_SMALL_DOG_ANG_BARK 0x1000366
 #define NA_SE_OC_ABYSS 0x10007E6
 #define NA_SE_EV_EARTHQUAKE 0x10002EE // SFX_FLAG folded in
@@ -92,6 +93,8 @@
 #define NA_SE_EV_ZORA_WALK 0x10003C6
 #define NA_SE_EN_SLIME_DEAD 0x1000526
 #define NA_SE_EV_WALL_BROKEN 0x1000266
+#define NA_SE_EN_STALTURA_BOUND 0x1000651
+#define NA_SE_EN_MUSI_WALK 0x1000658
 #define NA_SE_EN_EYEGOLE_WALK 0x100066E
 #define NA_SE_EN_EYEGOLE_SIT 0x1000670
 #define NA_SE_EV_EXPLOSION 0x1000258
@@ -107,9 +110,11 @@
 #define NA_SE_EV_PLANT_BROKEN 0x10002A4
 #define NA_SE_EV_LINK_WARP 0x100044F
 #define NA_SE_EV_BOSS_WARP_HOLE 0x100040E
-#define NA_SE_EV_HANKO 0x10003E9  // EnOssan_Hello's stamp; the N64 game's 0x2993
-#define NA_SE_SY_CURSOR 0x1000775 // the shop cursor's move; the N64 game's 0x4809.
-#define NA_SE_SY_DECIDE 0x1000774 // a shop item chosen; the N64 game's 0x4808.
+#define NA_SE_EV_WARP_HOLE 0x100027B        // the N64 game's passes NA_SE_EV_WARP_HOLE - SFX_FLAG
+#define NA_SE_EV_WARP_HOLE_ENERGY 0x100040D // the N64 game's passes NA_SE_EV_WARP_HOLE_ENERGY - SFX_FLAG
+#define NA_SE_EV_HANKO 0x10003E9            // EnOssan_Hello's stamp; the N64 game's 0x2993
+#define NA_SE_SY_CURSOR 0x1000775           // the shop cursor's move; the N64 game's 0x4809.
+#define NA_SE_SY_DECIDE 0x1000774           // a shop item chosen; the N64 game's 0x4808.
 #define NA_SE_SY_FOUND 0x1000798
 #define NA_SE_EN_KOTAKE_FLY 0x10006FF // Kotake's flight, every frame; the N64 game's passes it - SFX_FLAG
 #define NA_SE_EN_KOTAKE_ROLL 0x10006FE
@@ -157,6 +162,22 @@
 #define NA_SE_EN_EXTINCT 0x10004E0
 #define NA_SE_EN_BIMOS_ROLL_HEAD 0x10005D8 // SFX_FLAG folded in
 #define NA_SE_EN_BIMOS_AIM 0x10005DB
+#define NA_SE_EV_SMALL_SNOWBALL_BROKEN 0x1000353
+#define NA_SE_PL_PULL_UP_SNOWBALL 0x10001C4
+#define NA_SE_EV_ICE_MELT_LEVEL 0x100039A // the N64 game's passes NA_SE_EV_ICE_MELT_LEVEL - SFX_FLAG
+#define NA_SE_EN_RIVA_DAMAGE 0x10005F0
+#define NA_SE_EN_RIVA_DEAD 0x10005F1
+#define NA_SE_EN_RIVA_MOVE 0x10005F2
+#define NA_SE_EV_ICE_BROKEN 0x1000321
+#define NA_SE_EV_WOODBOX_BREAK 0x1000300
+#define NA_SE_EV_PUT_DOWN_WOODBOX 0x1000301
+#define NA_SE_PL_PULL_UP_WOODBOX 0x1000079
+#define NA_SE_EV_CART_WHEEL 0x10003AE
+#define NA_SE_IT_EXPLOSION_FRAME 0x1000221 // FireArrow_Fly's hit sound
+#define NA_SE_SY_TRE_BOX_APPEAR 0x1000773  // the Skulltula a beehive drops; the N64 game's NA_SE_SY_TRE_BOX_APPEAR
+#define NA_SE_EN_AMOS_WALK 0x10004AC
+#define NA_SE_EN_AMOS_WAVE 0x10004AD
+#define NA_SE_EN_EYEGOLE_DEAD 0x10004AE
 
 // The sequence an object's sound plays in (Audio_PlayObjSoundBgm); from zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
 // include/tables/sequence_table.h.
