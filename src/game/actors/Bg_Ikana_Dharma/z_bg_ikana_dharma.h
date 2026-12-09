@@ -1,0 +1,31 @@
+// The punchable stone totem pieces of the Ikana Castle. From zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
+// src/overlays/actors/ovl_Bg_Ikana_Dharma/z_bg_ikana_dharma.h, as far as the functions in this directory read it.
+#ifndef MM3D_Z_BG_IKANA_DHARMA_H
+#define MM3D_Z_BG_IKANA_DHARMA_H
+
+#include "global.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+struct BgIkanaDharma;
+
+typedef void (*BgIkanaDharmaActionFunc)(struct BgIkanaDharma*, PlayState*);
+
+typedef struct BgIkanaDharma {
+    /* 0x000 */ DynaPolyActor dyna;
+    /* 0x20C */ ColliderCylinder collider;
+    /* 0x264 */ BgIkanaDharmaActionFunc actionFunc;
+    /* 0x268 */ s8 cutsceneFramesRemaining;
+    /* 0x269 */ char unk_269[0x7];
+    /* 0x270 */ u8 unk_270; // MM3D's: set, the last piece sets switch flag 35 as it vanishes
+} BgIkanaDharma;
+
+void BgIkanaDharma_WaitForCutsceneToEnd(BgIkanaDharma* self, PlayState* play); // 0x284310
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif

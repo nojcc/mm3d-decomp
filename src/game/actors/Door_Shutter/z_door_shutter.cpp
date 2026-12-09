@@ -3,7 +3,8 @@
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_Door_Shutter/z_door_shutter.c.
  * Function body as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, Flags_GetClearTemp as
  * FUN_00503ab4, and MM3D's second arguments to CutsceneManager_IsNext and CutsceneManager_Queue;
- * DoorShutter_SetupAction is static because MM3D inlines it. */
+ * DoorShutter_SetupAction is static because MM3D inlines it, as is func_808A0900, whose yaw difference is a local
+ * (`s16 yaw`, as mm's DoorShutter_Draw writes it) where mm's func_808A0900 writes BINANG_SUB inside ABS_ALT. */
 #include "game/actors/Door_Shutter/z_door_shutter.h"
 
 extern "C" {
@@ -39,5 +40,65 @@ void func_808A0F88(DoorShutter* self, PlayState* play) {
         self->slidingDoor.dyna.actor.textId = 0x1801;
         func_80122F28(player);
     }
+}
+
+static s32 func_808A0900(DoorShutter* self, PlayState* play) {
+    TransitionActorEntry* transitionEntry =
+        &play->transitionActorList[DOOR_GET_TRANSITION_ID(&self->slidingDoor.dyna.actor)];
+    s8 frontRoom = transitionEntry->sides[0].room;
+
+    if (frontRoom == transitionEntry->sides[1].room) {
+        s16 yaw = self->slidingDoor.dyna.actor.shape.rot.y - self->slidingDoor.dyna.actor.yawTowardsPlayer;
+
+        if (ABS_ALT(yaw) < 0x4000) {
+            frontRoom = -1;
+        }
+    }
+    return frontRoom == self->slidingDoor.dyna.actor.room;
+}
+
+s32 DoorShutter_SetupDoor(DoorShutter* self, PlayState* play) {
+    ShutterObjectInfo* sp24 = &D_808A2180[self->unk_163];
+    s32 doorType = self->doorType;
+
+    if (doorType != DOORSHUTTER_TYPE_4) {
+        if (func_808A0900(self, play)) {
+            if ((doorType == DOORSHUTTER_TYPE_7) || (doorType == DOORSHUTTER_TYPE_6)) {
+                doorType = DOORSHUTTER_TYPE_1;
+            } else if (doorType == DOORSHUTTER_TYPE_BOSS_DOOR) {
+                doorType = DOORSHUTTER_TYPE_3;
+            } else {
+                doorType = DOORSHUTTER_TYPE_0;
+            }
+        }
+    }
+
+    if (doorType == DOORSHUTTER_TYPE_0) {
+        self->unk_164 = sp24->index1;
+    } else {
+        self->unk_164 = sp24->index2;
+    }
+
+    if (doorType == DOORSHUTTER_TYPE_1) {
+        if (!Flags_GetClear(play, self->slidingDoor.dyna.actor.room)) {
+            DoorShutter_SetupAction(self, func_808A0F88);
+            self->unk_168 = 1.0f;
+            return true;
+        }
+    } else if ((doorType == DOORSHUTTER_TYPE_2) || (doorType == DOORSHUTTER_TYPE_7)) {
+        if (!Flags_GetSwitch(play, DOORSHUTTER_GET_SWITCH_FLAG(&self->slidingDoor.dyna.actor))) {
+            DoorShutter_SetupAction(self, func_808A1548);
+            self->unk_168 = 1.0f;
+            return true;
+        }
+        DoorShutter_SetupAction(self, func_808A1618);
+        return false;
+    } else if (doorType == DOORSHUTTER_TYPE_3) {
+        DoorShutter_SetupAction(self, func_808A1080);
+        self->unk_168 = 1.0f;
+        return false;
+    }
+    DoorShutter_SetupAction(self, func_808A1090);
+    return false;
 }
 }

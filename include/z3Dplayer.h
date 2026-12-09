@@ -108,6 +108,7 @@ typedef struct PlayerOverrideInputEntry {
 #define PLAYER_STATE1_8000000 (1 << 27)
 #define PLAYER_STATE1_10000000 (1 << 28)
 #define PLAYER_STATE1_20000000 (1 << 29)
+#define PLAYER_STATE1_80000000 (1 << 31)
 #define PLAYER_STATE2_10 (1 << 4)
 #define PLAYER_STATE2_80 (1 << 7)
 #define PLAYER_STATE2_40000 (1 << 18)
@@ -120,6 +121,7 @@ typedef struct PlayerOverrideInputEntry {
 #define PLAYER_STATE3_HOSTILE_LOCK_ON (1 << 31)
 
 // From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64player.h: RespawnData.playerParams.
+#define PLAYER_START_MODE_GROTTO 4
 #define PLAYER_START_MODE_OWL 6
 #define PLAYER_PARAMS(startBgCamIndex, initMode) ((startBgCamIndex & 0xFF) | ((initMode & 0xF) << 8))
 

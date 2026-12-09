@@ -5,7 +5,11 @@
  * SkelAnime_Update is FUN_004cfab0, Animation_OnFrame(skel, 0.0f) is FUN_004cfac0(skel, 0.0f, 2/3), and the burrow
  * animation is an index (FUN_00515538). func_808BDC9C and func_808BE1CC are static: MM3D inlines them. In
  * func_808BDFB8 the burrow branch stores speed before mass and flags (mm's: last); func_808BE1CC plays the panting
- * animation by index (FUN_00512ba4), stores speed before unk_190, and sets unk_190 to 5 (mm's 3). */
+ * animation by index (FUN_00512ba4), stores speed before unk_190, and sets unk_190 to 5 (mm's 3). func_808BE3FC
+ * inlines func_808BD3B4, func_808BDCF0, func_808BE294 and func_808BDF60 (static here): func_808BDCF0 sets unk_190 to
+ * 120 (mm's 80) and func_808BDF60 to 3 (mm's 2), both play their animations by index, and func_808BE294's color filter
+ * is 160 strong (mm's 255) for 21 frames (the damage animation's last frame). func_808BD8D8 inlines func_808BDA08
+ * (static here), which plays the spit animation by index (FUN_0050f550). */
 #include "game/actors/En_Dekunuts/z_en_dekunuts.h"
 
 extern "C" {
@@ -27,6 +31,41 @@ void func_808BD7D4(EnDekunuts* self, PlayState* play) {
 
     if ((self->unk_190 == 0) || ((self->actor.xzDistToPlayer < 120.0f) && Player_GetMask(play) != PLAYER_MASK_STONE)) {
         func_808BDC9C(self);
+    }
+}
+
+static void func_808BDA08(EnDekunuts* self) {
+    FUN_0050f550(&self->skelAnime, DEKU_SCRUB_ANIM_SPIT);
+    self->unk_190 = self->unk_194;
+    self->actionFunc = func_808BDA4C;
+}
+
+void func_808BD8D8(EnDekunuts* self, PlayState* play) {
+    FUN_004cfab0(&self->skelAnime);
+    if (FUN_004cfac0(&self->skelAnime, 0.0f, 2.0f / 3)) {
+        if (self->unk_190 != 0) {
+            self->unk_190--;
+        }
+    }
+
+    if (!(self->unk_190 & 0x1000)) {
+        Math_ApproachS(&self->actor.shape.rot.y, self->actor.yawTowardsPlayer, 2, 0xE38);
+    }
+
+    if (self->unk_190 == 0x1000) {
+        if ((self->actor.xzDistToPlayer > 480.0f) ||
+            ((self->actor.params == ENDEKUNUTS_GET_FF00_0) && (self->actor.xzDistToPlayer < 120.0f)) ||
+            (Player_GetMask(play) == PLAYER_MASK_STONE)) {
+            func_808BDC9C(self);
+        } else {
+            func_808BDA08(self);
+        }
+    } else if (self->unk_190 == 0) {
+        if (Player_GetMask(play) == PLAYER_MASK_STONE) {
+            func_808BDC9C(self);
+        } else {
+            func_808BDA08(self);
+        }
     }
 }
 
@@ -86,6 +125,67 @@ void func_808BDFB8(EnDekunuts* self, PlayState* play) {
         func_808BDC9C(self);
     } else if (self->unk_190 == 0) {
         func_808BE1CC(self);
+    }
+}
+
+static void func_808BD3B4(EnDekunuts* self, PlayState* play) {
+    if (self->drawDmgEffType == ACTOR_DRAW_DMGEFF_FROZEN_NO_SFX) {
+        self->drawDmgEffType = ACTOR_DRAW_DMGEFF_FIRE;
+        self->collider.base.colMaterial = COL_MATERIAL_HIT6;
+        self->drawDmgEffAlpha = 0.0f;
+        Actor_SpawnIceEffects(play, &self->actor, self->bodyPartsPos, ENDEKUNUTS_BODYPART_MAX, 2, 0.2f, 0.2f);
+    }
+}
+
+static void func_808BDCF0(EnDekunuts* self) {
+    FUN_00515538(&self->skelAnime, DEKU_SCRUB_ANIM_BURROW, -5.0f);
+    self->collider.base.acFlags &= ~AC_ON;
+    self->unk_190 = 120;
+    Actor_PlaySfx(&self->actor, NA_SE_EN_NUTS_DOWN);
+    self->actionFunc = func_808BDD54;
+}
+
+static void func_808BDF60(EnDekunuts* self) {
+    FUN_00512ba4(&self->skelAnime, DEKU_SCRUB_ANIM_RUN);
+    self->unk_190 = 3;
+    self->unk_18C = 0;
+    self->collider.base.acFlags |= AC_ON;
+    self->actionFunc = func_808BDFB8;
+}
+
+static void func_808BE294(EnDekunuts* self, s32 arg1) {
+    FUN_00515538(&self->skelAnime, DEKU_SCRUB_ANIM_DAMAGE, -3.0f);
+    if (self->actor.params == ENDEKUNUTS_GET_FF00_0) {
+        self->actor.speed = 10.0f;
+        if (arg1) {
+            func_800BE504(&self->actor, &self->collider);
+        }
+    }
+
+    self->actor.world.rot.x = 0;
+    self->collider.base.acFlags &= ~AC_ON;
+    self->actionFunc = func_808BE358;
+    Actor_PlaySfx(&self->actor, NA_SE_EN_NUTS_DAMAGE);
+    Actor_PlaySfx(&self->actor, NA_SE_EN_CUTBODY);
+    Actor_SetColorFilter(&self->actor, COLORFILTER_COLORFLAG_RED, 160, COLORFILTER_BUFFLAG_OPA,
+                         DEKU_SCRUB_ANIM_DAMAGE_LAST_FRAME);
+}
+
+void func_808BE3FC(EnDekunuts* self, PlayState* play) {
+    if (self->unk_190 != 0) {
+        self->unk_190--;
+    }
+
+    if (self->unk_190 == 0) {
+        func_808BD3B4(self, play);
+        if (self->actor.params == ENDEKUNUTS_GET_FF00_1) {
+            func_808BDCF0(self);
+        } else if (self->actor.colChkInfo.health == 0) {
+            func_808BE294(self, false);
+        } else {
+            self->actor.world.rot.y = self->actor.shape.rot.y;
+            func_808BDF60(self);
+        }
     }
 }
 }

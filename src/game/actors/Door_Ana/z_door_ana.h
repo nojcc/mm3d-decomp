@@ -25,11 +25,19 @@ typedef struct DoorAna {
 #define DOORANA_TYPE_HIDDEN_BOMB 0x200
 #define DOORANA_TYPE_VISIBLE_SCENE_EXIT 0x300 // Destination dependent on scene exit list
 
+#define DOORANA_GET_ITEMFLAGS(thisx) ((thisx)->params & 0xFF)
+#define DOORANA_GET_EXIT_INDEX(thisx) ((thisx)->params & 0x1F)
+#define DOORANA_GET_ENTRANCE(thisx) ((((thisx)->params >> 12) & 0x7) - 1)
+#define DOORANA_GET_EX_ENTRANCE(thisx) ((thisx)->home.rot.z + 1)
+
+extern u16 sDoorAnaEntrances[]; // 0x0066A874, mm's sEntrances
+
 #define DOORANA_GET_TYPE(thisx) ((thisx)->params & DOORANA_TYPE_BITMASK)
 #define DOORANA_SET_TYPE(thisx, t) ((thisx)->params = ((thisx)->params & ~DOORANA_TYPE_BITMASK) + (t))
 
 void DoorAna_WaitClosed(DoorAna* self, PlayState* play); // 0x2CC1EC
 void DoorAna_WaitOpen(DoorAna* self, PlayState* play);   // 0x58A998
+void DoorAna_GrabLink(DoorAna* self, PlayState* play);   // 0x30E62C
 
 #ifdef __cplusplus
 }

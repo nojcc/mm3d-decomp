@@ -46,9 +46,12 @@ typedef struct EnRd {
 
 #define EN_RD_ACTION_IDLE 0
 #define EN_RD_ACTION_STUNNED 1
+#define EN_RD_ACTION_WALKING_TO_PLAYER_OR_RELEASING_GRAB 4
 #define EN_RD_ACTION_CROUCHING 6
 #define EN_RD_ACTION_ATTEMPTING_PLAYER_STUN 7
 #define EN_RD_ACTION_CLAPPING_DANCE 15
+
+#define EN_RD_FLAG_CANNOT_FREEZE_PLAYER 0x80
 
 #define EN_RD_GET_TYPE(thisx) ((thisx)->params)
 #define EN_RD_GET_SWITCH_FLAG(this) ((this)->flags & 0x7F)
@@ -62,15 +65,18 @@ typedef struct EnRd {
 #define EN_RD_ANIM_SOBBING 9
 #define EN_RD_ANIM_STAND_UP 13
 #define EN_RD_ANIM_IDLE 14
+#define EN_RD_ANIM_WALK 15
 
 #define EN_RD_DMGEFF_STUN 1
 #define EN_RD_DMGEFF_ZORA_MAGIC 12
 
 #define NA_SE_EN_LIGHT_ARROW_HIT 0x100049E
+#define NA_SE_EN_REDEAD_AIM 0x100054D
 
 void EnRd_Crouch(EnRd* self, PlayState* play);                                       // 0x2E6F40
 void EnRd_AttemptPlayerFreeze(EnRd* self, PlayState* play);                          // 0x328AC4
 void EnRd_Idle(EnRd* self, PlayState* play);                                         // 0x328CB4
+void EnRd_WalkToPlayer(EnRd* self, PlayState* play);                                 // 0x3D44C0
 void FUN_003656d0(EnRd* self, PlayState* play);                                      // 0x3656D0
 void EnRd_WalkToParent(EnRd* self, PlayState* play);                                 // 0x4013C4
 void EnRd_Stunned(EnRd* self, PlayState* play);                                      // 0x4015B4

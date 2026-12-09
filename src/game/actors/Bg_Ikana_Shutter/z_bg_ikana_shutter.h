@@ -22,6 +22,8 @@ void func_80BD5B60(BgIkanaShutter* self, PlayState* play);            // 0x3C0BB
 void BgIkanaShutter_DoNothing(BgIkanaShutter* self, PlayState* play); // 0x2D10BC
 void func_80BD5910(BgIkanaShutter* self, PlayState* play);            // 0x342F70
 void func_80BD5BD8(BgIkanaShutter* self, PlayState* play);            // 0x343698
+void func_80BD5828(BgIkanaShutter* self);                             // 0x3EB3E4
+void func_80BD5A18(BgIkanaShutter* self, PlayState* play);            // 0x384350
 
 #ifdef __cplusplus
 }

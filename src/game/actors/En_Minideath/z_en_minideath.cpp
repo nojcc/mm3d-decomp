@@ -3,7 +3,8 @@
  * src/overlays/actors/ovl_En_Minideath/z_en_minideath.c. Function bodies as mm's but for `this`, which is `self` in C++
  * as in zeldaret/oot3d, and EnMinideath_Scatter's heights, read in place where mm copies them to the locals y and
  * parentY (with the locals the two compares take their operands the other way round). EnMinideath_UpdateCrowdState
- * and EnMinideath_SetupIntro3 are static: MM3D inlines them into EnMinideath_Intro2. */
+ * and EnMinideath_SetupIntro3 are static: MM3D inlines them into EnMinideath_Intro2. EnMinideath_SwarmFollower splits
+ * the bats at number 7 (mm 10) and counts the swarm's hits in PlayState's unk_CE34 (mm's file-level sNumSwarmHits). */
 #include "game/actors/En_Minideath/z_en_minideath.h"
 
 extern "C" {
@@ -78,6 +79,49 @@ static void EnMinideath_SetupIntro3(EnMinideath* self) {
     }
     self->actionFunc = EnMinideath_Intro3;
 }
+
+#ifdef NON_MATCHING
+// 8 words off: the game loads EnMinideath_SwarmFollower's own address from the literal pool, armcc makes it from the pc
+// (sub r2, pc, #180), so the pool is a word short. Grezzo: the bats' halves split at number 7 (mm 10).
+void EnMinideath_SwarmFollower(EnMinideath* self, PlayState* play) {
+    Vec3f targetFocus;
+    s16 yawOffset = 0;
+
+    Math_StepToF(&self->actor.speed, 6.0f, 0.2f);
+    if (self->timer > 0) {
+        self->timer--;
+    }
+
+    if (self->targetActor->id != ACTOR_EN_MINIDEATH) {
+        if (self->timer == 0) {
+            self->targetActor = self->actor.parent;
+        }
+        Math_Vec3f_Copy(&targetFocus, &self->targetActor->focus.pos);
+        if (FUN_004f8534(&self->actor, &targetFocus) > 200.0f) {
+            if (self->number < 7) {
+                yawOffset = -0x1C00;
+            } else {
+                yawOffset = 0x1C00;
+            }
+            targetFocus.y += 50.0f;
+        }
+    } else {
+        if (((EnMinideath*)self->targetActor)->actionFunc != EnMinideath_SwarmFollower) {
+            Math_Vec3f_Copy(&targetFocus, &self->actor.parent->focus.pos);
+        } else {
+            Math_Vec3f_Copy(&targetFocus, &self->targetActor->focus.pos);
+        }
+    }
+    Math_SmoothStepToS(&self->actor.shape.rot.y, FUN_004e81c4(&self->actor, &targetFocus) + yawOffset, 5, 0xC00, 0x80);
+    Math_SmoothStepToS(&self->actor.shape.rot.x, FUN_004e81bc(&self->actor, &targetFocus), 5, 0xC00, 0x80);
+    if ((self->collider.base.atFlags & AT_HIT) && self->timer > 0) {
+        play->unk_CE34++;
+    }
+    if (self->timer == 0 && FUN_004f8534(&self->actor, &self->actor.parent->focus.pos) < 50.0f) {
+        EnMinideath_SetupIntro3(self);
+    }
+}
+#endif
 
 void EnMinideath_Intro2(EnMinideath* self, PlayState* play) {
     FUN_004f8534(&self->actor, &self->actor.parent->focus.pos);

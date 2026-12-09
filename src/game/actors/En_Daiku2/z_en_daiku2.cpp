@@ -60,4 +60,47 @@ void func_80BE6BC0(EnDaiku2* self, PlayState* play) {
         }
     }
 }
+
+#ifdef NON_MATCHING
+// 34 words off: armcc gives the effect loop's eleven field pointers the same registers in a different order (best
+// statement order found, 15 off). MM3D steps unk_28 by 171 and 203 (mm's 0x100 and 0x130, times 2/3) and drops
+// mm's Actor_SetFocus call.
+static void func_80BE7600(EnDaiku2* self, PlayState* play) {
+    s32 i;
+    EnDaiku2Effect* effect = self->effects;
+
+    for (i = 0; i < ARRAY_COUNT(self->effects); i++, effect++) {
+        if (effect->isEnabled) {
+            effect->unk_04.x += effect->unk_10.x;
+            effect->unk_28.x += 171;
+            effect->unk_28.z += 203;
+            effect->unk_04.y += effect->unk_10.y;
+            effect->unk_04.z += effect->unk_10.z;
+            effect->unk_10.y += effect->unk_1C.y;
+            if (effect->unk_34 != 0) {
+                effect->unk_34 -= 1;
+            } else {
+                effect->isEnabled = false;
+            }
+        }
+    }
+}
+
+void EnDaiku2_Update(Actor* thisx, PlayState* play) {
+    EnDaiku2* self = (EnDaiku2*)thisx;
+    s32 pad;
+
+    FUN_004cfab0(&self->skelAnime);
+    self->actionFunc(self, play);
+    self->actor.shape.rot.y = self->actor.world.rot.y;
+    Actor_MoveWithGravity(&self->actor);
+    Math_ApproachF(&self->unk_260, self->unk_264, 0.3f, 2.0f);
+    Actor_UpdateBgCheckInfo(play, &self->actor, 20.0f, 20.0f, 50.0f,
+                            UPDBGCHECKINFO_FLAG_1 | UPDBGCHECKINFO_FLAG_4 | UPDBGCHECKINFO_FLAG_8 |
+                                UPDBGCHECKINFO_FLAG_10);
+    Collider_UpdateCylinder(&self->actor, &self->collider);
+    FUN_002130a4(play, &play->colChkCtx, &self->collider.base);
+    func_80BE7600(self, play);
+}
+#endif
 }

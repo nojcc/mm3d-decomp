@@ -34,6 +34,23 @@ typedef enum {
     /* 0xB */ MINISLIME_GEKKO_THROW
 } MinislimeState;
 
+// EnBigslime, as far as EnMinislime_AddIceShardEffect reads it; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
+// src/overlays/actors/ovl_En_Bigslime/z_en_bigslime.h, at MM3D's offsets.
+#define BIGSLIME_NUM_VTX 162
+
+typedef struct EnBigslimeIceShardEffect {
+    /* 0x00 */ Vec3f pos;
+    /* 0x0C */ Vec3f velocity;
+    /* 0x18 */ s16 isEnabled;
+    /* 0x1A */ Vec3s rot;
+    /* 0x20 */ f32 scale;
+} EnBigslimeIceShardEffect; // size = 0x24
+
+typedef struct EnBigslime {
+    /* 0x0000 */ char unk_0000[0x1348];
+    /* 0x1348 */ EnBigslimeIceShardEffect iceShardEffect[BIGSLIME_NUM_VTX + 150];
+} EnBigslime;
+
 typedef struct EnMinislime {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ EnMinislimeActionFunc actionFunc;
@@ -41,14 +58,16 @@ typedef struct EnMinislime {
     /* 0x1FD */ u8 id; // 0-14, each of the 15 minislimes gets a unique number
     /* 0x1FE */ union {
         s16 bounceTimer;
+        s16 frozenTimer;
         s16 growShrinkTimer;
         s16 idleTimer;
+        s16 knockbackTimer;
         s16 meltTimer;
         s16 throwTimer;
     };
     /* 0x200 */ char unk_200[0x4];
     /* 0x204 */ f32 frozenScale;
-    /* 0x208 */ char unk_208[0xC];
+    /* 0x208 */ Vec3f shakeRefPos;
     /* 0x214 */ ColliderCylinder collider;
 } EnMinislime;
 

@@ -5,16 +5,26 @@
  * also makes its model with func_003B9C2C (4 for the colorful platform, 0 otherwise) and any other platform clears
  * it; the Deku Flower spawned is MM3D's actor 0x11B; and a Deku Flower platform with no switch to wait for starts in
  * FUN_00311314 where mm's starts in ObjRaillift_Move. ObjRaillift_StartCutscene's cutscene timer is 75 (mm's 50,
- * 30 frames a second), and CutsceneManager_Queue and CutsceneManager_IsNext take MM3D's extra argument. */
+ * 30 frames a second), and CutsceneManager_Queue and CutsceneManager_IsNext take MM3D's extra argument. FUN_004ec7dc
+ * and FUN_004e9810 are mm's DynaPolyActor_IsPlayerOnTop and DynaPoly_EnableCollision; ObjRaillift_UpdatePosition is
+ * static: MM3D inlines it. */
 #include "game/actors/Obj_Raillift/z_obj_raillift.h"
 
 extern "C" {
 
-#ifdef NON_MATCHING
 static void ObjRaillift_UpdatePosition(ObjRaillift* self, s32 index) {
     Math_Vec3s_ToVec3f(&self->dyna.actor.world.pos, &self->pathPoints[index]);
 }
 
+void FUN_002d1ccc(ObjRaillift* self, PlayState* play) {
+    if (!FUN_004ec7dc(&self->dyna)) {
+        ObjRaillift_UpdatePosition(self, self->curPoint);
+        FUN_004e9810(play, &play->colCtx.dyna, self->dyna.bgId);
+        self->actionFunc = ObjRaillift_Move;
+    }
+}
+
+#ifdef NON_MATCHING
 // 12 words off: the game loads the spawn's rotations y, x, z and stores them to the stack as {x, y} then {z, params}
 // before loading the position, where this loads x, z, y, stores x then {y, z, params} and loads the position first.
 void ObjRaillift_Init(Actor* thisx, PlayState* play) {

@@ -25,6 +25,8 @@ void EnMinislime_GrowAndShrink(EnMinislime* self, PlayState* play);     // 0x55D
 void EnMinislime_BreakFromBigslime(EnMinislime* self, PlayState* play); // 0x3067B4
 void EnMinislime_Despawn(EnMinislime* self, PlayState* play);           // 0x27ADB4
 void EnMinislime_DefeatMelt(EnMinislime* self, PlayState* play);        // 0x550BE0
+void EnMinislime_IceArrowDamage(EnMinislime* self, PlayState* play);    // 0x53EF6C
+void EnMinislime_Knockback(EnMinislime* self, PlayState* play);         // 0x279E18
 
 #define NA_SE_EN_SLIME_JUMP1 0x1000541
 
@@ -166,6 +168,58 @@ void EnMinislime_Fall(EnMinislime* self, PlayState* play) {
     }
 }
 
+static void EnMinislime_SetupMoveToGekko(EnMinislime* self) {
+    self->actor.speed = 0.0f;
+    self->actor.gravity = 0.0f;
+    self->actor.velocity.y = 0.0f;
+    self->collider.base.acFlags &= ~AC_ON;
+    self->collider.base.ocFlags1 &= ~OC1_ON;
+    if (CHECK_FLAG_ALL(self->actor.flags, ACTOR_FLAG_HOOKSHOT_ATTACHED)) {
+        self->actor.flags &= ~ACTOR_FLAG_HOOKSHOT_ATTACHED;
+    }
+
+    self->actionFunc = EnMinislime_MoveToGekko;
+}
+
+void EnMinislime_Bounce(EnMinislime* self, PlayState* play) {
+    if (self->actor.params == MINISLIME_SETUP_GEKKO_THROW) {
+        EnMinislime_SetupMoveToGekko(self);
+    } else {
+        if (self->bounceTimer > 0) {
+            self->bounceTimer--;
+            if (self->bounceTimer == 0) {
+                self->actor.gravity = -2.0f;
+                self->actor.world.rot.y = self->actor.yawTowardsPlayer;
+                self->actor.speed = 1.0f;
+                self->actor.velocity.y = 12.0f;
+                self->actor.shape.rot.y = self->actor.world.rot.y;
+            }
+            Math_StepToF(&self->actor.scale.x, 0.17999999f, 0.010000001f);
+            Math_StepToF(&self->actor.scale.y, 0.05f, 0.010000001f);
+        } else if (self->actor.velocity.y > 0.0f) {
+            Math_StepToF(&self->actor.scale.x, 0.095f, 0.020000001f);
+            Math_StepToF(&self->actor.scale.y, 0.10700001f, 0.020000001f);
+        } else {
+            Math_StepToF(&self->actor.scale.x, 0.17999999f, 0.003f);
+            Math_StepToF(&self->actor.scale.y, 0.05f, 0.003f);
+            if (self->actor.bgCheckFlags & BGCHECKFLAG_GROUND) {
+                EnMinislime_SetupGrowAndShrink(self);
+                return;
+            }
+        }
+
+        CopyF32(&self->actor.scale.z, &self->actor.scale.x);
+    }
+}
+
+static void EnMinislime_SetupIdle(EnMinislime* self) {
+    self->idleTimer = 30;
+    self->collider.base.atFlags |= AT_ON;
+    self->collider.base.acFlags |= AC_ON;
+    self->actor.params = MINISLIME_IDLE;
+    self->actionFunc = EnMinislime_Idle;
+}
+
 #ifdef NON_MATCHING
 // EnMinislime_GrowAndShrink with the three setups it inlines: 1 word short, from EnMinislime_SetupBounce's compare with
 // EnMinislime_GrowAndShrink, whose address this forms pc-relative (sub r1, pc) where the game loads it from the pool.
@@ -173,7 +227,6 @@ void EnMinislime_Fall(EnMinislime* self, PlayState* play) {
 // 2/3 of mm's, and the bounce, idle and range values 1.5 times.
 static void EnMinislime_SetupMoveToGekko(EnMinislime* self);
 static void EnMinislime_SetupBounce(EnMinislime* self);
-static void EnMinislime_SetupIdle(EnMinislime* self);
 
 void EnMinislime_GrowAndShrink(EnMinislime* self, PlayState* play) {
     f32 scaleFactor;
@@ -193,32 +246,11 @@ void EnMinislime_GrowAndShrink(EnMinislime* self, PlayState* play) {
     }
 }
 
-static void EnMinislime_SetupMoveToGekko(EnMinislime* self) {
-    self->actor.speed = 0.0f;
-    self->actor.gravity = 0.0f;
-    self->actor.velocity.y = 0.0f;
-    self->collider.base.acFlags &= ~AC_ON;
-    self->collider.base.ocFlags1 &= ~OC1_ON;
-    if (CHECK_FLAG_ALL(self->actor.flags, ACTOR_FLAG_HOOKSHOT_ATTACHED)) {
-        self->actor.flags &= ~ACTOR_FLAG_HOOKSHOT_ATTACHED;
-    }
-
-    self->actionFunc = EnMinislime_MoveToGekko;
-}
-
 static void EnMinislime_SetupBounce(EnMinislime* self) {
     self->actor.speed = 0.0f;
     self->bounceTimer = (self->actionFunc == EnMinislime_GrowAndShrink) ? 1 : 6;
     Actor_PlaySfx(&self->actor, NA_SE_EN_SLIME_JUMP1);
     self->actionFunc = EnMinislime_Bounce;
-}
-
-static void EnMinislime_SetupIdle(EnMinislime* self) {
-    self->idleTimer = 30;
-    self->collider.base.atFlags |= AT_ON;
-    self->collider.base.acFlags |= AC_ON;
-    self->actor.params = MINISLIME_IDLE;
-    self->actionFunc = EnMinislime_Idle;
 }
 #endif
 
@@ -293,4 +325,104 @@ void EnMinislime_DefeatIdle(EnMinislime* self, PlayState* play) {
         EnMinislime_SetupDefeatMelt(self, play);
     }
 }
+
+void EnMinislime_AddIceShardEffect(EnMinislime* self) {
+    s32 pad;
+    EnBigslime* bigslime = (EnBigslime*)self->actor.parent;
+    EnBigslimeIceShardEffect* iceShardEffect;
+    s32 i = 10 * self->id + BIGSLIME_NUM_VTX;
+    s32 i_end = i + 10;
+    s16 pitch;
+    s16 yaw = 0;
+
+    for (; i < i_end; i++) {
+        iceShardEffect = &bigslime->iceShardEffect[i];
+        pitch = Rand_S16Offset(0x1000, 0x3000);
+        iceShardEffect->velocity.x = Math_CosS(pitch) * Math_SinS(yaw);
+        iceShardEffect->velocity.y = Math_SinS(pitch);
+        iceShardEffect->velocity.z = Math_CosS(pitch) * Math_CosS(yaw);
+        iceShardEffect->pos.x = self->actor.world.pos.x + (400.0f * self->actor.scale.x) * iceShardEffect->velocity.x;
+        iceShardEffect->pos.y =
+            self->actor.world.pos.y + (((iceShardEffect->velocity.y * 2.0f) - 1.0f) * 400.0f * self->actor.scale.y);
+        iceShardEffect->pos.z = self->actor.world.pos.z + (400.0f * self->actor.scale.z) * iceShardEffect->velocity.z;
+        iceShardEffect->rot.x = (s32)Rand_Next() >> 0x10;
+        iceShardEffect->rot.y = (s32)Rand_Next() >> 0x10;
+        iceShardEffect->rot.z = (s32)Rand_Next() >> 0x10;
+        iceShardEffect->isEnabled = true;
+        Math_Vec3f_ScaleAndStore(&iceShardEffect->velocity, Rand_ZeroFloat(3.0f) + 7.0f, &iceShardEffect->velocity);
+        iceShardEffect->scale = (Rand_ZeroFloat(6.0f) + 2.0f) * 0.001f;
+        yaw += 0x1999;
+    }
+
+    self->frozenAlpha = 0;
+    Actor_PlaySfx(&self->actor, NA_SE_EV_ICE_BROKEN);
+}
+
+#ifdef NON_MATCHING
+// 5 words off: the z shake's VFP registers (the game loads shakeRefPos.z into s0 and the sign into s1, armcc the other
+// way round; operand orders tried). MM3D's: the timer counts from 120 (mm's 80) with the shake from 60 and 30 (mm's 40
+// and 20), the alpha steps by 7 (mm's 10), the shake runs on frames whose timer is a multiple of 3 (mm's: odd ones),
+// and each random offset adds invFrozenTimer as it is drawn.
+void EnMinislime_IceArrowDamage(EnMinislime* self, PlayState* play) {
+    if (self->frozenTimer == 120) {
+        self->frozenAlpha += 7;
+        Actor_PlaySfx_Flagged(&self->actor, NA_SE_EV_ICE_FREEZE);
+        if (self->frozenAlpha >= 200) {
+            self->frozenAlpha = 200;
+            self->frozenTimer--;
+        }
+    } else if (self->frozenTimer > 0) {
+        self->frozenTimer--;
+        if (self->frozenTimer == 60) {
+            Math_Vec3f_Copy(&self->shakeRefPos, &self->actor.world.pos);
+        } else if (self->frozenTimer > 0) {
+            if ((self->frozenTimer < 30) || ((self->frozenTimer < 60) && ((self->frozenTimer % 3) == 0))) {
+                f32 invFrozenTimer = 1.0f / self->frozenTimer;
+                s32 pad;
+                f32 randFloat = Rand_ZeroFloat(invFrozenTimer) + invFrozenTimer;
+                s32 randSign = Rand_ZeroOne() < 0.5f ? -1 : 1;
+
+                self->actor.world.pos.x = randFloat * randSign + self->shakeRefPos.x;
+                randFloat = Rand_ZeroFloat(invFrozenTimer) + invFrozenTimer;
+                randSign = Rand_ZeroOne() < 0.5f ? -1 : 1;
+                self->actor.world.pos.z = randFloat * randSign + self->shakeRefPos.z;
+            }
+        }
+    } else {
+        EnMinislime_AddIceShardEffect(self);
+        EnMinislime_SetupIdle(self);
+        return;
+    }
+
+    if (self->actor.bgCheckFlags & BGCHECKFLAG_GROUND_TOUCH) {
+        EnMinislime_AddIceShardEffect(self);
+        EnMinislime_SetupGrowAndShrink(self);
+    }
+}
+#endif
+
+#ifdef NON_MATCHING
+// 7 words off: the game keeps the square root in s18 and M_PIf / 3 in s19, armcc the other way round. The products
+// are written (0.05f * sqrtFrozenTimer) * Math_CosF(...), the game's operand order (mm: the other way round), which
+// fixes the vmla operands. The timer reaches 24 (mm: 15) before the collider takes hits again.
+void EnMinislime_Knockback(EnMinislime* self, PlayState* play) {
+    f32 sqrtFrozenTimer;
+
+    self->knockbackTimer--;
+    Math_StepToF(&self->actor.speed, 0.0f, 1.0f);
+    sqrtFrozenTimer = sqrtf(self->knockbackTimer);
+    self->actor.scale.x = (((0.05f * sqrtFrozenTimer) * Math_CosF(self->knockbackTimer * (M_PIf / 3))) + 1.0f) * 0.15f;
+    self->actor.scale.z = self->actor.scale.x;
+    if (self->knockbackTimer == 24) {
+        self->collider.base.acFlags |= AC_ON;
+    }
+
+    self->actor.scale.y = (((0.05f * sqrtFrozenTimer) * Math_SinF(self->knockbackTimer * (M_PIf / 3))) + 1.0f) * 0.075f;
+    if (self->actor.params == MINISLIME_SETUP_GEKKO_THROW) {
+        EnMinislime_SetupMoveToGekko(self);
+    } else if (self->knockbackTimer == 0) {
+        EnMinislime_SetupIdle(self);
+    }
+}
+#endif
 }

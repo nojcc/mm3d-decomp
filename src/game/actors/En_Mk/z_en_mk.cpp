@@ -1,0 +1,210 @@
+/* armcc 5.04 b82 matched TU. */
+/* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
+ * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Mk/z_en_mk.c.
+ * Function body as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and mm's
+ * play->msgCtx.currentTextId, which is Message_GetCurrentTextId() (include/z3Dmessage.h). func_80959624 is static:
+ * MM3D inlines it into func_80959774. func_80959D28 turns the home yaw by 0x3415 (mm 0x4E20, scaled by 2/3).
+ */
+#include "game/actors/En_Mk/z_en_mk.h"
+
+extern "C" {
+
+static void func_80959624(EnMk* self, PlayState* play) {
+    u16 textId;
+
+    if (GET_PLAYER_FORM == PLAYER_FORM_ZORA) {
+        if (self->unk_27A & 4) {
+            textId = 0xFB9;
+        } else if (CHECK_WEEKEVENTREG(WEEKEVENTREG_CLEARED_GREAT_BAY_TEMPLE)) {
+            textId = 0xFBC;
+        } else {
+            textId = 0xFBB;
+        }
+    } else {
+        textId = 0xFBA;
+    }
+    Message_StartTextbox(play, textId, &self->actor);
+}
+
+#ifdef NON_MATCHING
+// 2 words off: the game copies shape.rot.y to world.rot.y through r1, armcc through r0. The text ids are a switch
+// because the game tests them as textId - 0xFB9 against 0, 2 and 3 (mm's three compares give three getter calls).
+void func_809596A0(EnMk* self, PlayState* play) {
+    SkelAnime_Update(&self->skelAnime);
+
+    switch (Message_GetCurrentTextId()) {
+        case 0xFB9:
+        case 0xFBB:
+        case 0xFBC:
+            Math_SmoothStepToS(&self->actor.shape.rot.y, self->actor.yawTowardsPlayer, 3, 0x400, 0x80);
+            self->actor.world.rot.y = self->actor.shape.rot.y;
+            break;
+    }
+
+    switch (Message_GetState(&play->msgCtx)) {
+        case TEXT_STATE_EVENT:
+            if (Message_ShouldAdvance(play)) {
+                Message_CloseTextbox(play);
+                self->actionFunc = func_80959774;
+            }
+            break;
+
+        case TEXT_STATE_CLOSING:
+            self->actionFunc = func_80959774;
+            break;
+    }
+}
+#endif
+
+void func_80959774(EnMk* self, PlayState* play) {
+    SkelAnime_Update(&self->skelAnime);
+
+    Math_SmoothStepToS(&self->actor.shape.rot.y, self->actor.home.rot.y, 3, 0x400, 0x80);
+    self->actor.world.rot.y = self->actor.shape.rot.y;
+
+    if (Actor_TalkOfferAccepted(&self->actor, &play->state)) {
+        func_80959624(self, play);
+        self->actionFunc = func_809596A0;
+    } else if ((self->actor.xzDistToPlayer < 120.0f) && Player_IsFacingActor(&self->actor, 0x3000, play)) {
+        Actor_OfferTalk(&self->actor, play, 130.0f);
+    }
+
+    func_8095954C(self, play);
+}
+
+void func_80959A24(EnMk* self, PlayState* play) {
+    SkelAnime_Update(&self->skelAnime);
+    self->unk_27A |= 1;
+
+    switch (Message_GetState(&play->msgCtx)) {
+        case TEXT_STATE_CLOSING:
+            break;
+
+        case TEXT_STATE_EVENT:
+            if (Message_ShouldAdvance(play)) {
+                switch (Message_GetCurrentTextId()) {
+                    case 0xFA1:
+                    case 0xFA3:
+                    case 0xFA4:
+                    case 0xFAA:
+                    case 0xFAE:
+                        Message_ContinueTextbox(play, Message_GetCurrentTextId() + 1);
+                        break;
+
+                    case 0xFA2:
+                        if (CHECK_WEEKEVENTREG(WEEKEVENTREG_CLEARED_GREAT_BAY_TEMPLE)) {
+                            Message_CloseTextbox(play);
+                            self->actionFunc = func_80959E18;
+                        } else {
+                            Message_ContinueTextbox(play, Message_GetCurrentTextId() + 1);
+                        }
+                        break;
+
+                    case 0xFA5:
+                    case 0xFA6:
+                    case 0xFA7:
+                    case 0xFA9:
+                    case 0xFAB:
+                    case 0xFAD:
+                    case 0xFAF:
+                    case 0xFB0:
+                    case 0xFB2:
+                    case 0xFBD:
+                    case 0xFBE:
+                    case 0xFBF:
+                        Message_CloseTextbox(play);
+                        self->actionFunc = func_80959E18;
+                        break;
+
+                    case 0xFA0:
+                        SET_WEEKEVENTREG(WEEKEVENTREG_19_04);
+                        Message_ContinueTextbox(play, 0xFA1);
+                        break;
+
+                    case 0xFA8:
+                        SET_WEEKEVENTREG(WEEKEVENTREG_19_08);
+                        if (CHECK_WEEKEVENTREG(WEEKEVENTREG_CLEARED_GREAT_BAY_TEMPLE)) {
+                            Message_ContinueTextbox(play, 0xFBD);
+                        } else {
+                            Message_ContinueTextbox(play, 0xFA9);
+                        }
+                        break;
+
+                    case 0xFAC:
+                        SET_WEEKEVENTREG(WEEKEVENTREG_19_10);
+                        if (CHECK_WEEKEVENTREG(WEEKEVENTREG_CLEARED_GREAT_BAY_TEMPLE)) {
+                            Message_ContinueTextbox(play, 0xFBE);
+                        } else {
+                            Message_ContinueTextbox(play, 0xFAD);
+                        }
+                        break;
+
+                    case 0xFB1:
+                        SET_WEEKEVENTREG(WEEKEVENTREG_19_20);
+                        Message_CloseTextbox(play);
+                        self->actionFunc = func_80959E18;
+                        break;
+
+                    case 0xFB3:
+                    case 0xFB4:
+                        Message_CloseTextbox(play);
+                        self->actionFunc = func_80959E18;
+                        self->actor.flags &= ~ACTOR_FLAG_TALK_OFFER_AUTO_ACCEPTED;
+                        break;
+
+                    case 0xFB5:
+                        Message_CloseTextbox(play);
+                        self->actionFunc = func_80959E18;
+                        break;
+
+                    default:
+                        Message_CloseTextbox(play);
+                        self->actionFunc = func_80959E18;
+                        break;
+                }
+            }
+            break;
+    }
+}
+
+void func_80959C94(EnMk* self, PlayState* play) {
+    if (Actor_TalkOfferAccepted(&self->actor, &play->state)) {
+        self->actionFunc = func_80959A24;
+        self->unk_27A &= ~2;
+        Message_StartTextbox(play, 0xFB3, &self->actor);
+    } else {
+        self->actor.flags |= ACTOR_FLAG_TALK_OFFER_AUTO_ACCEPTED;
+        Actor_OfferTalkExchange(&self->actor, play, 350.0f, 1000.0f, PLAYER_IA_MINUS1);
+    }
+}
+
+#ifdef NON_MATCHING
+// 25 words off (a two-word shift): the game stores unk_27A after clearing bit 0 and reloads it after home.rot.y to set
+// bit 2, where armcc merges the two into one store (unk_27A as s16 tried). Grezzo: the turn is 0x3415 (mm 0x4E20).
+void func_80959D28(EnMk* self, PlayState* play) {
+    SkelAnime_Update(&self->skelAnime);
+
+    if ((play->csCtx.state == CS_STATE_IDLE) && (self->actor.csId == CS_ID_NONE)) {
+        if (CHECK_WEEKEVENTREG(WEEKEVENTREG_20_40)) {
+            self->unk_27A &= ~1;
+            self->actionFunc = func_80959774;
+            self->actor.home.rot.y += 0x3415;
+            self->unk_27A |= 4;
+        } else {
+            self->actionFunc = func_80959E18;
+        }
+        self->actor.csId = self->csIdList[0];
+    } else {
+        if (self->actor.csId != CS_ID_NONE) {
+            if (CutsceneManager_IsNext(self->actor.csId, 0)) {
+                CutsceneManager_StartWithPlayerCs(self->actor.csId, &self->actor);
+                self->actor.csId = CS_ID_NONE;
+            } else {
+                CutsceneManager_Queue(self->actor.csId, 1);
+            }
+        }
+        func_8095954C(self, play);
+    }
+}
+#endif
+}

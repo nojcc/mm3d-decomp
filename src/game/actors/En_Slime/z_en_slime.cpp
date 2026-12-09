@@ -10,6 +10,7 @@
  * EnSlime_SetupMoveInDirection a timer of 180 (mm's 120). EnSlime_Blink and EnSlime_SetupMoveInDirection are static:
  * MM3D inlines them. EnSlime_SetupIdle and EnSlime_SetupTurnToPlayer are inlined here too, but MM3D also has them out
  * of line (0x30B950, 0x443D44), called from EnSlime_MoveToHome and EnSlime_Land (z_en_slime_2.cpp).
+ * EnSlime_Thaw is static: MM3D inlines it into EnSlime_Stun, which also inlines EnSlime_SetupMoveInDirection.
  * sBubblePrimColor and sBubbleEnvColor are placed at their addresses (symbols/data.csv); mm's sBubbleAccel is
  * sEnSlimeBubbleAccel, in another data area.
  * EnSlime_TurnToPlayer: factorY is an s32 (mm's f32), converted at each use; the scale grows to the timer's 12 (mm's
@@ -325,4 +326,27 @@ void EnSlime_Dead(EnSlime* self, PlayState* play) {
     CopyF32(&self->actor.scale.z, &self->actor.scale.x);
 }
 #endif
+
+static void EnSlime_Thaw(EnSlime* self, PlayState* play) {
+    if (self->drawDmgEffType == ACTOR_DRAW_DMGEFF_FROZEN_NO_SFX) {
+        self->drawDmgEffType = 0; // So it's not triggered again until Freeze has been called again.
+        self->collider.base.colMaterial = COL_MATERIAL_NONE;
+        self->drawDmgEffAlpha = 0.0f;
+        Actor_SpawnIceEffects(play, &self->actor, self->bodyPartsPos, EN_SLIME_BODYPART_MAX, 2, 0.2f, 0.2f);
+        self->actor.flags |= ACTOR_FLAG_HOOKSHOT_PULLS_ACTOR;
+    }
+}
+
+void EnSlime_Stun(EnSlime* self, PlayState* play) {
+    self->timer--;
+    if (self->timer == 0) {
+        EnSlime_Thaw(self, play);
+        if (self->actor.colChkInfo.health == 0) {
+            EnSlime_SetupDamaged(self, play, false);
+        } else {
+            self->actor.world.rot.y = self->actor.shape.rot.y;
+            EnSlime_SetupMoveInDirection(self);
+        }
+    }
+}
 }

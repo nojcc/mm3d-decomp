@@ -4,7 +4,10 @@
  * Function bodies as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's:
  * EnEncount2_Idle's oscillationAngle steps by 1000.0f (mm's 1500.0f, scaled by 2 / 3 for 30 frames a second), and
  * after a hit it calls FUN_00512adc with the collider's first element and whether the hit left the balloon whole
- * (arg2: false when it pops).
+ * (arg2: false when it pops). EnEncount2_Popped spawns the explosion 40.0f above the balloon (mm 60.0f) and waits 45
+ * frames (mm 30), and the inlined EnEncount2_InitEffects scales alphaFadeDelay by 3 / 2 and copies the position
+ * through core registers.
+ * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6).
  */
 #include "game/actors/En_Encount2/z_en_encount2.h"
 
@@ -27,4 +30,56 @@ void EnEncount2_Idle(EnEncount2* self, PlayState* play) {
         FUN_00512adc(play, &self->collider.elements[0].base, arg2);
     }
 }
+
+#ifdef NON_MATCHING
+// 16 words off: VFP registers in the inlined EnEncount2_InitEffects' alphaFadeDelay (the game converts fadeDelay into
+// s0 and loads 0.5f into s1 before the position copy). mm stores alphaFadeDelay before alpha (29 off);
+// EnEncount2_InitEffects after its caller, so armcc does not fold the constant 10 into it, as the game does not.
+static void EnEncount2_InitEffects(EnEncount2* self, Vec3f* pos, s16 fadeDelay);
+
+void EnEncount2_Popped(EnEncount2* self, PlayState* play) {
+    s32 i;
+    Vec3f effPos;
+
+    Math_Vec3f_Copy(&effPos, &self->dyna.actor.world.pos);
+    effPos.y += 40.0f;
+    Actor_Spawn(&play->actorCtx, play, ACTOR_EN_CLEAR_TAG, effPos.x, effPos.y, effPos.z, 255, 255, 200,
+                CLEAR_TAG_PARAMS(CLEAR_TAG_LARGE_EXPLOSION), 1);
+
+    for (i = 0; i < ARRAY_COUNT(self->effects) / 2; ++i) {
+        EnEncount2_InitEffects(self, &effPos, 10);
+    }
+
+    Actor_PlaySfx(&self->dyna.actor, NA_SE_EV_MUJURA_BALLOON_BROKEN);
+    self->deathTimer = 45;
+    self->actionFunc = EnEncount2_Die;
+}
+
+static void EnEncount2_InitEffects(EnEncount2* self, Vec3f* pos, s16 fadeDelay) {
+    s16 i;
+    EnEncount2Effect* effect = self->effects;
+
+    for (i = 0; i < ARRAY_COUNT(self->effects); i++, effect++) {
+        if (!effect->isEnabled) {
+            effect->isEnabled = true;
+            CopyF32(&effect->pos.x, &pos->x);
+            CopyF32(&effect->pos.y, &pos->y);
+            CopyF32(&effect->pos.z, &pos->z);
+            effect->alpha = 255;
+            effect->alphaFadeDelay = fadeDelay * 3.0f / 2.0f + 0.5f;
+
+            effect->accel.x = (Rand_ZeroOne() - 0.5f) * 10.0f;
+            effect->accel.y = (Rand_ZeroOne() - 0.5f) * 10.0f;
+            effect->accel.z = (Rand_ZeroOne() - 0.5f) * 10.0f;
+
+            effect->velocity.x = Rand_ZeroOne() - 0.5f;
+            effect->velocity.y = Rand_ZeroOne() - 0.5f;
+            effect->velocity.z = Rand_ZeroOne() - 0.5f;
+
+            effect->scale = (Rand_ZeroFloat(1.0f) * 0.5f) + 2.0f;
+            return;
+        }
+    }
+}
+#endif
 }

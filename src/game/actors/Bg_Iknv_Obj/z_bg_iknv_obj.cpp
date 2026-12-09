@@ -1,10 +1,108 @@
+/* armcc 5.04 b82 matched TU. */
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_Bg_Iknv_Obj/z_bg_iknv_obj.c.
- * Function body as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and CollisionCheck_SetOC as
- * FUN_002130a4; func_80BD7E0C is static because MM3D inlines it. */
+ * Function body as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's edits: each type's
+ * model is func_003B9C2C(actor, play, 10/7/12, 1) where mm's dList is a display list; the meshes are
+ * FUN_00334434(actor, play, 1/3) where mm's are object_iknv_obj_Colheader_0119D4/_012CA4; the waterwheel also sets
+ * ACTOR_FLAG_DRAW_CULLING_DISABLED. mm's BgIknvObj_DoNothing and BgIknvObj_UpdateRaisedDoor are FUN_0058c25c and
+ * FUN_00288524, bare returns. BgIknvObj_Destroy also frees the model (func_0048E654) for every type and, for Sakon's
+ * door, stops the actor's cutscene if it is playing and clears WEEKEVENTREG_58_80; it is written as a switch whose
+ * Sakon's door case falls through to the raised door's. BgIknvObj_UpdateWaterwheel turns the wheel by 200 a frame
+ * (mm's 0x64) and plays the door sound at cutscene frame 2243 (mm's 1495, for 30 frames a second).
+ * func_80BD7E0C is static because MM3D inlines it.
+ */
 #include "game/actors/Bg_Iknv_Obj/z_bg_iknv_obj.h"
 
 extern "C" {
+
+#ifdef NON_MATCHING
+// 6 words off: for each DynaPoly_SetBgActor the game sets r0 (play) before r1 (&play->colCtx.dyna), armcc after;
+// and the game loads gCommonData's address before the mass store (armcc after). With self for Actor_SetFocus alone,
+// 4 off; with self for every actor field as mm's, 24.
+void BgIknvObj_Init(Actor* thisx, PlayState* play) {
+    s32 pad;
+    BgIknvObj* self = (BgIknvObj*)thisx;
+    CollisionHeader* colHeader = NULL;
+
+    Actor_SetScale(thisx, 0.1f);
+    self->actionFunc = FUN_0058c25c;
+    switch (thisx->params & 0xF) {
+        case IKNV_OBJ_WATERWHEEL:
+            self->model = func_003B9C2C(thisx, play, 10, 1);
+            self->actionFunc = BgIknvObj_UpdateWaterwheel;
+            thisx->flags |= ACTOR_FLAG_FREEZE_EXCEPTION;
+            thisx->flags |= ACTOR_FLAG_UPDATE_CULLING_DISABLED | ACTOR_FLAG_DRAW_CULLING_DISABLED;
+            break;
+
+        case IKNV_OBJ_RAISED_DOOR:
+            self->model = func_003B9C2C(thisx, play, 7, 1);
+            DynaPolyActor_Init(&self->dyna, 0);
+            CollisionHeader_GetVirtual(FUN_00334434(thisx, play, 1), &colHeader);
+            self->dyna.bgId = DynaPoly_SetBgActor(play, &play->colCtx.dyna, thisx, colHeader);
+            self->actionFunc = FUN_00288524;
+            thisx->world.pos.y = thisx->home.pos.y + 120.0f;
+            break;
+
+        case IKNV_OBJ_SAKON_DOOR:
+            self->model = func_003B9C2C(thisx, play, 12, 1);
+            self->actionFunc = BgIknvObj_UpdateSakonDoor;
+            DynaPolyActor_Init(&self->dyna, 0);
+            CollisionHeader_GetVirtual(FUN_00334434(thisx, play, 3), &colHeader);
+            self->dyna.bgId = DynaPoly_SetBgActor(play, &play->colCtx.dyna, thisx, colHeader);
+            Collider_InitAndSetCylinder(play, &self->collider, thisx, &sBgIknvObjCylinderInit);
+            Collider_UpdateCylinder(thisx, &self->collider);
+            thisx->colChkInfo.mass = MASS_IMMOVABLE;
+            CLEAR_WEEKEVENTREG(WEEKEVENTREG_51_10);
+            Actor_SetFocus(thisx, IREG(88));
+            break;
+
+        default:
+            Actor_Kill(thisx);
+            return;
+    }
+}
+#endif
+
+#ifdef NON_MATCHING
+// 3 words off by wo.sh, one of them the Collider_DestroyCylinder call armlink inlines to mov r0, #1: for
+// DynaPoly_DeleteBgActor the game sets r0 (play) before r1 (&play->colCtx.dyna), armcc after. mm's nested ifs, with
+// the model freed on each path: 11 off.
+void BgIknvObj_Destroy(Actor* thisx, PlayState* play) {
+    BgIknvObj* self = (BgIknvObj*)thisx;
+
+    switch (IKNV_OBJ_TYPE(self)) {
+        case IKNV_OBJ_SAKON_DOOR:
+            Collider_DestroyCylinder(play, &self->collider);
+            CLEAR_WEEKEVENTREG(WEEKEVENTREG_51_10);
+            if (CutsceneManager_GetCurrentCsId() == self->dyna.actor.csId) {
+                CutsceneManager_Stop(self->dyna.actor.csId);
+                CLEAR_WEEKEVENTREG(WEEKEVENTREG_58_80);
+            }
+            // fallthrough
+        case IKNV_OBJ_RAISED_DOOR:
+            DynaPoly_DeleteBgActor(play, &play->colCtx.dyna, self->dyna.bgId);
+            break;
+    }
+    func_0048E654(&self->model);
+}
+#endif
+
+#ifdef NON_MATCHING
+// 21 words off, register allocation: the game keeps self in r0 for the rotation and loads gCommonData's address into
+// r1, and swaps r0/r1 in the curFrame compare.
+void BgIknvObj_UpdateWaterwheel(BgIknvObj* self, PlayState* play) {
+    if (CHECK_WEEKEVENTREG(WEEKEVENTREG_IKANA_SPRING_RESTORED)) {
+        self->dyna.actor.shape.rot.z -= 200;
+        Actor_PlaySeq_FlaggedMusicBoxHouse(&self->dyna.actor);
+        Actor_PlaySfx_Flagged(&self->dyna.actor, NA_SE_EV_WOOD_WATER_WHEEL);
+    }
+
+    if ((play->csCtx.state != CS_STATE_IDLE) && (gCommonData.sceneLayer == 1) && (play->csCtx.scriptIndex == 4) &&
+        (play->csCtx.curFrame == 2243)) {
+        Audio_PlaySfx_2(NA_SE_EV_DOOR_UNLOCK);
+    }
+}
+#endif
 
 #ifdef NON_MATCHING
 // func_80BD7ED8 13 words off: play and the target yaw are in r5 and r6 the other way round. func_80BD7FDC 3 words off:

@@ -13,6 +13,18 @@ extern "C" {
 
 struct EnDaiku2;
 
+#define EN_DAIKU2_EFFECT_COUNT 50
+
+typedef struct EnDaiku2Effect {
+    /* 0x00 */ u8 isEnabled;
+    /* 0x04 */ Vec3f unk_04;
+    /* 0x10 */ Vec3f unk_10;
+    /* 0x1C */ Vec3f unk_1C;
+    /* 0x28 */ Vec3s unk_28;
+    /* 0x30 */ f32 unk_30;
+    /* 0x34 */ s16 unk_34;
+} EnDaiku2Effect; // size = 0x38
+
 typedef void (*EnDaiku2ActionFunc)(struct EnDaiku2*, PlayState*);
 
 typedef struct EnDaiku2 {
@@ -34,6 +46,8 @@ typedef struct EnDaiku2 {
     /* 0xBA0 */ f32 animEndFrame;
     /* 0xBA4 */ s16 unk_288; // mm's offset
     /* 0xBA6 */ s16 unk_28A; // mm's offset
+    /* 0xBA8 */ EnDaiku2Effect effects[EN_DAIKU2_EFFECT_COUNT];
+    /* 0x1698 */ ColliderCylinder collider;
 } EnDaiku2;
 
 extern u16 sEnDaiku2TextIds[]; // 0x00672DAC, mm's sTextIds
@@ -52,6 +66,8 @@ void func_80BE71D8(EnDaiku2* self, PlayState* play);     // 0x25170C
 void func_80BE65B4(EnDaiku2* self, PlayState* play);     // 0x30BB20
 void func_80BE6D40(EnDaiku2* self, PlayState* play);     // 0x2A4BFC
 void func_80BE6EF0(EnDaiku2* self, PlayState* play);     // 0x281900
+
+void EnDaiku2_Update(Actor* thisx, PlayState* play); // 0x423B04
 
 #ifdef __cplusplus
 }

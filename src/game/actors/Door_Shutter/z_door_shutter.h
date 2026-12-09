@@ -33,12 +33,36 @@ typedef struct DoorShutter {
 } DoorShutter;
 
 typedef enum DoorShutterType {
-    /* 7 */ DOORSHUTTER_TYPE_7 = 7
+    /* 0 */ DOORSHUTTER_TYPE_0,
+    /* 1 */ DOORSHUTTER_TYPE_1,
+    /* 2 */ DOORSHUTTER_TYPE_2,
+    /* 3 */ DOORSHUTTER_TYPE_3,
+    /* 4 */ DOORSHUTTER_TYPE_4,
+    /* 5 */ DOORSHUTTER_TYPE_BOSS_DOOR,
+    /* 6 */ DOORSHUTTER_TYPE_6,
+    /* 7 */ DOORSHUTTER_TYPE_7
 } DoorShutterType;
 
-s32 func_808A0E28(DoorShutter* self, PlayState* play);  // 0x4E050C
-void func_808A1784(DoorShutter* self, PlayState* play); // 0x3853A8
-void func_80122F28(Player* player);                     // 0x4D333C
+#define DOORSHUTTER_GET_SWITCH_FLAG(thisx) ((thisx)->params & 0x7F)
+#define DOOR_GET_TRANSITION_ID(thisx) ((u16)(thisx)->params >> 10)
+
+typedef struct ShutterObjectInfo {
+    /* 0x0 */ s16 objectId;
+    /* 0x2 */ u8 index1;
+    /* 0x3 */ u8 index2;
+} ShutterObjectInfo; // size = 0x4
+
+extern ShutterObjectInfo D_808A2180[]; // 0x0066A8C4
+
+s32 func_808A0E28(DoorShutter* self, PlayState* play);         // 0x4E050C
+void func_808A1784(DoorShutter* self, PlayState* play);        // 0x3853A8
+void func_808A0F88(DoorShutter* self, PlayState* play);        // 0x4464A8
+void func_808A1080(DoorShutter* self, PlayState* play);        // 0x5417DC
+void func_808A1090(DoorShutter* self, PlayState* play);        // 0x58CE20
+void func_808A1548(DoorShutter* self, PlayState* play);        // 0x385530
+void func_808A1618(DoorShutter* self, PlayState* play);        // 0x491E14
+s32 DoorShutter_SetupDoor(DoorShutter* self, PlayState* play); // 0x318344
+void func_80122F28(Player* player);                            // 0x4D333C
 
 #ifdef __cplusplus
 }

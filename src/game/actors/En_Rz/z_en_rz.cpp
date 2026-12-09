@@ -2,7 +2,8 @@
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Rz/z_en_rz.c.
  * Function bodies as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's: EnRz_Update's
  * blink uses MM3D's frame-scaled Rand_S16Offset (FUN_001f7488, same arguments) and tests `eyeIndex >= 3` (cmp #3,
- * where mm's `> 2` gives cmp #2); CollisionCheck_SetOC is FUN_002130a4. */
+ * where mm's `> 2` gives cmp #2); CollisionCheck_SetOC is FUN_002130a4. EnRz_ChangeAnimLoop is static: MM3D inlines it
+ * into func_80BFBE70, which calls EnRz_ChangeAnim out of line with MM3D's animation indices. */
 #include "game/actors/En_Rz/z_en_rz.h"
 
 extern "C" {
@@ -52,5 +53,48 @@ void EnRz_Update(Actor* thisx, PlayState* play) {
     if (self->eyeIndex >= 3) {
         self->eyeIndex = 0;
     }
+}
+
+static void EnRz_ChangeAnimLoop(PlayState* play, EnRz* self, s16 animIndex) {
+    EnRz_ChangeAnim(play, self, animIndex, ANIMMODE_LOOP, 0.0f);
+}
+
+s32 func_80BFBE70(EnRz* self, PlayState* play) {
+    u16 cueId;
+
+    if ((EN_RZ_GET_SISTER(&self->actor) == EN_RZ_JUDO) && (self->animIndex == EN_RZ_ANIM_APPLAUDING)) {
+        Actor_PlaySfx_Flagged(&self->actor, NA_SE_EV_CLAPPING_2P);
+    }
+
+    if (Cutscene_IsCueInChannel(play, self->cueType)) {
+        Cutscene_ActorTranslateAndYaw(&self->actor, play, Cutscene_GetCueChannel(play, self->cueType));
+        cueId = play->csCtx.actorCues[Cutscene_GetCueChannel(play, self->cueType)]->id;
+        if (self->cueId != cueId) {
+            self->cueId = cueId;
+            switch (self->cueId) {
+                case 1:
+                    EnRz_ChangeAnimLoop(play, self, EN_RZ_ANIM_STANDING);
+                    break;
+
+                case 2:
+                    EnRz_ChangeAnimLoop(play, self, EN_RZ_ANIM_ON_KNEES);
+                    break;
+
+                case 3:
+                    EnRz_ChangeAnimLoop(play, self, EN_RZ_ANIM_APPLAUDING);
+                    break;
+
+                case 4:
+                    EnRz_ChangeAnimLoop(play, self, EN_RZ_ANIM_LINK_DANCE);
+                    break;
+
+                default:
+                    break;
+            }
+        }
+        return true;
+    }
+
+    return false;
 }
 }

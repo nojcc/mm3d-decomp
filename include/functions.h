@@ -43,8 +43,9 @@ void* func_003B9C2C(struct Actor* actor, struct PlayState* play, s32 arg2, s32 a
 void FUN_00222064(struct Actor* actor, struct PlayState* play, SkelAnime* skelAnime, s32 arg3, s32 arg4, s32 arg5,
                   s32 arg6, s32 arg7); // 0x222064
 // MM3D's: frees the model func_003B9C2C made and clears the pointer; Destroy calls it. Mm has no counterpart.
-void func_0048E654(void** model);                     // 0x48E7AC
-void Actor_SetFocus(struct Actor* actor, f32 height); // 0x3C3C4C
+void func_0048E654(void** model);                             // 0x48E7AC
+void Actor_PlaySeq_FlaggedMusicBoxHouse(struct Actor* actor); // 0x4B1588
+void Actor_SetFocus(struct Actor* actor, f32 height);         // 0x3C3C4C
 void ActorShape_Init(ActorShape* shape, f32 yOffset, ActorShadowFunc shadowDraw, f32 shadowScale);
 void ActorShadow_Draw(struct Actor* actor, struct Lights* lights, struct PlayState* play, s32 arg3, Color_RGBA8* color);
 void func_800BBFB0(struct PlayState* play, Vec3f* position, f32 arg2, s32 arg3, s16 arg4, s16 scaleStep,
@@ -259,7 +260,8 @@ void Actor_SpawnIceEffects(struct PlayState* play, struct Actor* actor, Vec3f bo
 void EffectSsKirakira_SpawnDispersed(struct PlayState* play, Vec3f* pos, Vec3f* velocity, Vec3f* accel,
                                      Color_RGBA8* primColor, Color_RGBA8* envColor, s16 scale, s32 life); // 0x22C90C
 void EffectSsKirakira_SpawnSmall(struct PlayState* play, Vec3f* pos, Vec3f* velocity, Vec3f* accel,
-                                 Color_RGBA8* primColor, Color_RGBA8* envColor); // 0x23FE9C
+                                 Color_RGBA8* primColor, Color_RGBA8* envColor);                           // 0x23FE9C
+void EffectSsKirakira_SpawnSmallYellow(struct PlayState* play, Vec3f* pos, Vec3f* velocity, Vec3f* accel); // 0x4E9C04
 void EffectSsHahen_SpawnBurst(struct PlayState* play, Vec3f* pos, f32 burstScale, s16 flags, s16 scale,
                               s16 randScaleRange, s16 count, s16 objectId, s16 life, s32 dList); // 0x1EBEB0
 // MM3D passes a model index where mm passes a display list.
@@ -346,7 +348,10 @@ f32 FUN_004ab850(SkelAnime* skelAnime); // 0x4AB850
 // Sets the skeleton's play speed; MM3D calls it where mm stores skelAnime.playSpeed (func_80B2D140).
 void FUN_004f7144(SkelAnime* skelAnime, f32 playSpeed); // 0x4F7144
 u8 func_001F3D5C(u8 item);                  // 0x1F3B4C: mm's INV_CONTENT(item), the item in item's inventory slot
+u8 Inventory_GetSlotItem(s32 slot);         // 0x200E50: SaveData.items[slot]
 s32 Player_GetMask(struct PlayState* play); // 0x24B230
+// mm's Player_SetAutoLockOnActor, where EnRd_AttemptPlayerFreeze calls it.
+void FUN_002d4b90(struct PlayState* play, struct Actor* actor);                            // 0x2D4B90
 u8 Inventory_DeleteEquipment(struct PlayState* play, s16 equipment);                       // 0x31A850
 s32 Actor_ChangeFocus(struct Actor* actor1, struct PlayState* play, struct Actor* actor2); // 0x389B20
 void Audio_PlaySfx_MessageDecide(void);                                                    // 0x1AEE34
@@ -398,6 +403,7 @@ void Rupees_ChangeBy(s16 rupeeChange);                                          
 s32 Inventory_HasEmptyBottle(void);                                                                 // 0x3335F4
 s32 Math_ScaledStepToS(s16* pValue, s16 target, s16 step);                                          // 0x22E13C
 s32 Player_IsFacingActor(struct Actor* actor, s16 maxAngleDiff, struct PlayState* play);            // 0x5085D4
+void Play_SetupRespawnPoint(struct PlayState* play, s32 respawnMode, s32 playerParams);             // 0x226C98
 bool Play_InCsMode(struct PlayState* play);                                                         // 0x1E0EF8
 s32 Player_SetCsActionWithHaltedActors(struct PlayState* play, struct Actor* csActor, u8 csAction); // 0x20420C
 s32 Player_SetCsAction(struct PlayState* play, struct Actor* csActor, u8 csAction);                 // 0x46F51C
@@ -504,8 +510,10 @@ void* FUN_001f19e8(void);                                     // 0x1F19E8 (MM3D 
 void* FUN_001fd6f4(void* arg0, void* cmb, void* arg2);        // 0x1FD6F4 (MM3D only: makes a model of a CMB manager)
 void* FUN_001f269c(ZARInfo* zarInfo, s32 index);              // 0x1F269C (MM3D only: an archive's animation by index)
 void FUN_00224540(Vec3f* dest, MtxF* mtx, Vec3f* src);        // 0x224540 (Matrix_MultVec3f on a matrix of the caller's)
-void FUN_0043f6b4(struct PlayState* play, u32 seqId);         // 0x43F6B4
-void FUN_0015d050(u32 seqId);                                 // 0x15D050
+void FUN_0022d578(MtxF* mtx, Vec3f* axis, f32 angle); // 0x22D578 (Matrix_RotateAxisF into a matrix of the caller's)
+f32 FUN_0022de58(f32 x);                              // 0x22DE58 (mm's Math_FAcosF where EnBomChu calls it)
+void FUN_0043f6b4(struct PlayState* play, u32 seqId); // 0x43F6B4
+void FUN_0015d050(u32 seqId);                         // 0x15D050
 void Actor_RequestQuakeAndRumble(struct Actor* actor, struct PlayState* play, s16 quakeY,
                                  s16 quakeDuration); // 0x3F08B0: MM3D's has no rumble
 // The pushable block's callees (ObjOshihiki_Init, _SetGround and _CheckWall).

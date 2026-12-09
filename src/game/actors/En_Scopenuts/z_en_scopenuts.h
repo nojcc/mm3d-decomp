@@ -48,6 +48,9 @@ void func_80BCBA00(EnScopenuts* self, PlayState* play); // 0x32F42C
 void func_80BCB90C(EnScopenuts* self, PlayState* play); // 0x3DCCDC
 void func_80BCB980(EnScopenuts* self, PlayState* play); // 0x40C9A8
 void func_80BCBD28(EnScopenuts* self, PlayState* play); // 0x2EBDFC
+void func_80BCB6D0(EnScopenuts* self, PlayState* play); // 0x3DCD60
+void func_80BCB52C(EnScopenuts* self, PlayState* play); // 0x40CA14
+void func_80BCB230(EnScopenuts* self, PlayState* play); // 0x2EC148
 
 #ifdef __cplusplus
 }

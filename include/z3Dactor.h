@@ -291,6 +291,7 @@ typedef struct AnimationSpeedInfo {
 #define COLORFILTER_INTENSITY_FLAG 0x8000
 
 #define ACTOR_DRAW_DMGEFF_FIRE 0
+#define ACTOR_DRAW_DMGEFF_BLUE_FIRE 1
 #define ACTOR_DRAW_DMGEFF_FROZEN_NO_SFX 10
 #define ACTOR_DRAW_DMGEFF_FROZEN_SFX 11
 #define ACTOR_DRAW_DMGEFF_LIGHT_ORBS 20
@@ -340,6 +341,7 @@ typedef struct AnimationSpeedInfo {
 #define ACTOR_EN_MARUTA 0x188 // mm's 0x1F8 (EnKendoJs_SpawnLog)
 #define ACTOR_EN_BOM 0x9
 #define ACTOR_EN_OKUTA 0x8
+#define ACTOR_EN_FISH 0x16       // its profile (0x682AA0)
 #define ACTOR_EN_HORSE 0xD       // func_80938AD8's search (ObjBean)
 #define ACTOR_EN_FU_KAGO 0x148   // MM3D's id (BgFuMizu's search)
 #define ACTOR_BG_FU_KAITEN 0x143 // MM3D's id (EnFu_Init's search)
@@ -355,8 +357,10 @@ typedef struct AnimationSpeedInfo {
 #define ACTOR_EN_BOMBF 0x27
 #define ACTOR_EN_BOM_CHU 0x4F
 #define ACTOR_EN_ITEM00 0xE
-#define ACTOR_DM_HINA 0xDC // mm's 0x140 (func_808B9B30)
-#define ACTOR_EN_RD 0x3C   // EnRd_UpdateParentForOtherRedeads's search
+#define ACTOR_DM_HINA 0xDC      // mm's 0x140 (func_808B9B30)
+#define ACTOR_EN_RD 0x3C        // EnRd_UpdateParentForOtherRedeads's search
+#define ACTOR_EN_MINIDEATH 0x37 // mm's 0x44 (EnMinideath_SwarmFollower)
+#define ACTOR_EN_HGO 0x1E0      // mm's 0x251 (func_80C06D90's search)
 #define ACTOR_EN_ELF 0x10
 #define ACTOR_ITEM_ETCETERA 0x5A  // mm's 0x80
 #define ACTOR_EN_SW 0x40          // mm's 0x50
@@ -364,6 +368,7 @@ typedef struct AnimationSpeedInfo {
 #define ACTOR_EN_CLEAR_TAG 0x73   // mm's 0xA2
 #define ACTOR_BG_INGATE 0x77      // mm's 0xA7 (EnBigokuta_IsNearSwampBoat)
 #define ACTOR_EN_TEST3 0xF4       // mm's 0x1A1
+#define ACTOR_EN_TEST 0x01        // mm's 0x01 (EnFall_MoonsTear_Fall's spawn)
 #define ACTOR_OBJ_OSHIHIKI 0x54   // mm's 0x7A
 #define ACTOR_EN_ELFORG 0x145     // mm's 0x1B0
 #define ACTOR_OBJ_KINOKO 0x1CA    // mm's 0x23B
@@ -593,6 +598,16 @@ typedef struct ActorSharedMemoryEntry {
     /* 0x4 */ void* ptr;
 } ActorSharedMemoryEntry; // size = 0x8
 
+// The player's last impact on the ground; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64actor.h.
+typedef struct PlayerImpact {
+    /* 0x00 */ u8 type; // PLAYER_IMPACT_*
+    /* 0x01 */ u8 timer;
+    /* 0x04 */ f32 dist;
+    /* 0x08 */ Vec3f pos;
+} PlayerImpact; // size = 0x14
+
+#define PLAYER_IMPACT_GORON_GROUND_POUND 0
+
 typedef struct ActorContext {
     /* 0x000 */ char unk_000[0x3];
     /* 0x003 */ uint8_t lensActive; // the Lens of Truth is on
@@ -602,7 +617,9 @@ typedef struct ActorContext {
     /* 0x010 */ ActorListEntry actorLists[ACTORCAT_COUNT];
     /* 0x0A0 */ char unk_0A0[0x1A4];
     /* 0x244 */ ActorContextSceneFlags sceneFlags;
-    /* 0x270 */ char unk_270[0x2C];
+    /* 0x270 */ char unk_270[0x14];
+    /* 0x284 */ PlayerImpact playerImpact;
+    /* 0x298 */ char unk_298[0x4];
     /* 0x29C */ ActorSharedMemoryEntry actorSharedMemory[8]; // Actor_FindSharedMemoryEntry
 } ActorContext;                                              // size = 0x2DC
 

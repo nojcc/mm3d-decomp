@@ -13,12 +13,15 @@ struct EnSlime;
 
 typedef void (*EnSlimeActionFunc)(struct EnSlime*, PlayState*);
 
+#define EN_SLIME_BODYPART_MAX 5
+
 typedef struct EnSlime {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ EnSlimeActionFunc actionFunc;
     /* 0x1FC */ u8 iceBlockTimer;
     /* 0x1FD */ u8 eyeTexIndex;
-    /* 0x1FE */ char unk_1FE[0x2];
+    /* 0x1FE */ u8 drawDmgEffType;
+    /* 0x1FF */ char unk_1FF[0x1];
     /* 0x200 */ s16 timer;
     /* 0x202 */ s16 idleRotY;
     /* 0x204 */ char unk_204[0x2];
@@ -28,7 +31,8 @@ typedef struct EnSlime {
     /* 0x218 */ f32 drawDmgEffAlpha;
     /* 0x21C */ char unk_21C[0x8];
     /* 0x224 */ f32 distLimit;
-    /* 0x228 */ char unk_228[0x48];
+    /* 0x228 */ char unk_228[0xC];
+    /* 0x234 */ Vec3f bodyPartsPos[EN_SLIME_BODYPART_MAX];
     /* 0x270 */ ColliderCylinder collider;
     /* 0x2C8 */ char unk_2C8[0xC];
     /* 0x2D4 */ void* unk_2D4; // MM3D's; EnSlime_Dead passes it to FUN_005dfd80 when set
@@ -67,6 +71,7 @@ void EnSlime_Land(EnSlime* self, PlayState* play);                   // 0x55C454
 void EnSlime_ReactToBluntHit(EnSlime* self, PlayState* play);        // 0x2A7E98
 void EnSlime_Dead(EnSlime* self, PlayState* play);                   // 0x54F454
 void EnSlime_WaitForRevive(EnSlime* self, PlayState* play);          // 0x3BD03C
+void EnSlime_Stun(EnSlime* self, PlayState* play);                   // 0x565308
 
 #ifdef __cplusplus
 }

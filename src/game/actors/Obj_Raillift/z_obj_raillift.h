@@ -51,6 +51,7 @@ extern InitChainEntry sObjRailliftInitChain[]; // 0x0068BBF8, mm's sInitChain
 
 void ObjRaillift_DoNothing(ObjRaillift* self, PlayState* play); // 0x284A54
 void ObjRaillift_Move(ObjRaillift* self, PlayState* play);      // 0x58F364
+void FUN_002d1ccc(ObjRaillift* self, PlayState* play); // mm's ObjRaillift_Teleport; byte-identical to FUN_002d1d1c
 // MM3D's action for Deku Flower platforms with no switch to wait for; it switches to ObjRaillift_Move. Mm has none.
 void FUN_00311314(ObjRaillift* self, PlayState* play);                          // 0x311314
 void ObjRaillift_DrawDekuFlowerPlatform(Actor* thisx, PlayState* play);         // 0x4BF1AC

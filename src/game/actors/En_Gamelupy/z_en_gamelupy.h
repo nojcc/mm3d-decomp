@@ -24,9 +24,16 @@ typedef struct EnGamelupy {
     /* 0x250 */ EnGamelupyActionFunc actionFunc;
     /* 0x254 */ char unk_254[0x4];
     /* 0x258 */ s16* minigameScore; // Pointer to shared memory location with actor EnLiftNuts
+    /* 0x25C */ s16 collectedTimer;
+    /* 0x25E */ s16 sparklesAngle;
+    /* 0x260 */ s16 sparklesAngleStep;
 } EnGamelupy;
 
-void EnGamelupy_Idle(EnGamelupy* self, PlayState* play); // 0x357F10
+extern Color_RGBA8 sEnGamelupyPrimColor; // 0x006763B8, mm's sPrimColor
+extern Color_RGBA8 sEnGamelupyEnvColor;  // 0x006763BC, mm's sEnvColor
+
+void EnGamelupy_Idle(EnGamelupy* self, PlayState* play);      // 0x357F10
+void EnGamelupy_Collected(EnGamelupy* self, PlayState* play); // 0x320BA8
 
 #ifdef __cplusplus
 }
