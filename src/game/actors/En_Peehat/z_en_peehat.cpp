@@ -17,10 +17,54 @@
  * before unk_2B2 and unk_2B0 and clears unk_2C4 before the sphere's AC_ON (mm: unk_2B2, unk_2B0, speed; AC_ON,
  * unk_2C4); its unk_2B0 is 27 and its color filter 160 for 21 frames (mm's 14, and 255 for 14).
  * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6).
+ * EnPeehat_Init builds the skeleton with FUN_004e7848 (skeleton and animation indices 0) where mm calls
+ * SkelAnime_Init, keeps MM3D's model from func_003B9C2C at 0x694, copies floorHeight through a core register
+ * (CopyF32, 1 site), sets each hint id through its Actor parameter (thisx; mm's this->actor), sets the larva's
+ * scale.x and scale.z in two statements (mm chains them) and its velocity.y after its hint id (mm: after its
+ * scale). func_80897A34 is static (MM3D inlines it) and its unk_2B0 is 45 (mm's 30).
  */
 #include "game/actors/En_Peehat/z_en_peehat.h"
 
 extern "C" {
+
+static DamageTable sDamageTable = {
+    /* Deku Nut       */ DMG_ENTRY(0, 0x0),
+    /* Deku Stick     */ DMG_ENTRY(1, 0x0),
+    /* Horse trample  */ DMG_ENTRY(1, 0x0),
+    /* Explosives     */ DMG_ENTRY(1, 0x0),
+    /* Zora boomerang */ DMG_ENTRY(1, 0x0),
+    /* Normal arrow   */ DMG_ENTRY(1, 0x0),
+    /* UNK_DMG_0x06   */ DMG_ENTRY(0, 0x0),
+    /* Hookshot       */ DMG_ENTRY(0, 0x1),
+    /* Goron punch    */ DMG_ENTRY(1, 0x0),
+    /* Sword          */ DMG_ENTRY(1, 0x0),
+    /* Goron pound    */ DMG_ENTRY(1, 0x0),
+    /* Fire arrow     */ DMG_ENTRY(2, 0x2),
+    /* Ice arrow      */ DMG_ENTRY(2, 0x3),
+    /* Light arrow    */ DMG_ENTRY(2, 0x4),
+    /* Goron spikes   */ DMG_ENTRY(1, 0x0),
+    /* Deku spin      */ DMG_ENTRY(1, 0x0),
+    /* Deku bubble    */ DMG_ENTRY(1, 0x0),
+    /* Deku launch    */ DMG_ENTRY(2, 0x0),
+    /* UNK_DMG_0x12   */ DMG_ENTRY(0, 0x0),
+    /* Zora barrier   */ DMG_ENTRY(0, 0x5),
+    /* Normal shield  */ DMG_ENTRY(0, 0x0),
+    /* Light ray      */ DMG_ENTRY(0, 0x0),
+    /* Thrown object  */ DMG_ENTRY(1, 0x0),
+    /* Zora punch     */ DMG_ENTRY(1, 0x0),
+    /* Spin attack    */ DMG_ENTRY(1, 0x0),
+    /* Sword beam     */ DMG_ENTRY(0, 0x0),
+    /* Normal Roll    */ DMG_ENTRY(0, 0x0),
+    /* UNK_DMG_0x1B   */ DMG_ENTRY(0, 0x0),
+    /* UNK_DMG_0x1C   */ DMG_ENTRY(0, 0x0),
+    /* Unblockable    */ DMG_ENTRY(0, 0x0),
+    /* UNK_DMG_0x1E   */ DMG_ENTRY(0, 0x0),
+    /* Powder Keg     */ DMG_ENTRY(1, 0x0),
+};
+
+static CollisionCheckInfoInit2 sColChkInfoInit1 = { 15, 50, 120, -20, MASS_HEAVY };
+
+static CollisionCheckInfoInit2 sColChkInfoInit2 = { 1, 20, 15, -5, 30 };
 
 static void func_808982E0(EnPeehat* self) {
     FUN_00515538(&self->skelAnime, OBJECT_PH_ANIM_000844, -4.0f);
@@ -161,6 +205,54 @@ static void func_80897498(EnPeehat* self) {
     self->unk_2AD = 1;
     self->colliderCylinder.base.acFlags &= ~AC_HIT;
     self->actionFunc = func_80897520;
+}
+
+static void func_80897A34(EnPeehat* self) {
+    FUN_00512ba4(&self->skelAnime, OBJECT_PH_ANIM_0005C4);
+    self->unk_2B0 = 45;
+    self->actor.speed = 5.3f;
+    self->colliderTris.base.atFlags |= AT_ON;
+    self->actionFunc = func_80897A94;
+}
+
+void EnPeehat_Init(Actor* thisx, PlayState* play) {
+    EnPeehat* self = (EnPeehat*)thisx;
+
+    Actor_ProcessInitChain(&self->actor, sEnPeehatInitChain);
+    FUN_004e7848(&self->actor, play, &self->skelAnime, 0, OBJECT_PH_ANIM_0009C4, self->jointTable, self->morphTable,
+                 OBJECT_PH_LIMB_MAX);
+    self->model = func_003B9C2C(&self->actor, play, 1, 1);
+    ActorShape_Init(&self->actor.shape, 0.0f, ActorShadow_DrawCircle, 27.0f);
+    self->unk_2B0 = 0;
+    Math_Vec3f_Copy(&self->actor.focus.pos, &self->actor.world.pos);
+    CopyF32(&self->actor.floorHeight, &self->actor.world.pos.y);
+    Collider_InitAndSetCylinder(play, &self->colliderCylinder, &self->actor, &sEnPeehatCylinderInit);
+    Collider_InitAndSetSphere(play, &self->colliderSphere, &self->actor, &sEnPeehatSphereInit);
+    Collider_InitAndSetTris(play, &self->colliderTris, &self->actor, &sEnPeehatTrisInit, self->colliderTriElements);
+
+    if (self->actor.params == 0) {
+        CollisionCheck_SetInfo2(&self->actor.colChkInfo, &sDamageTable, &sColChkInfoInit1);
+        if (gCommonData.save.isNight) {
+            self->actor.shape.yOffset = -1000.0f;
+        }
+        Actor_SetScale(&self->actor, 0.036f);
+        thisx->hintId = TATL_HINT_ID_PEAHAT;
+        func_80897498(self);
+    } else {
+        CollisionCheck_SetInfo2(&self->actor.colChkInfo, &sDamageTable, &sColChkInfoInit2);
+        self->actor.scale.x = 0.006f;
+        self->actor.scale.z = 0.006f;
+        self->actor.scale.y = 0.003f;
+
+        self->colliderCylinder.dim.radius = 20;
+        self->colliderCylinder.dim.height = 15;
+        self->colliderCylinder.dim.yShift = -5;
+        thisx->hintId = TATL_HINT_ID_PEAHAT_LARVA;
+        self->actor.velocity.y = 6.0f;
+        self->colliderCylinder.base.ocFlags1 &= ~OC1_ON;
+
+        func_80897A34(self);
+    }
 }
 
 void func_80897D48(EnPeehat* self, PlayState* play) {

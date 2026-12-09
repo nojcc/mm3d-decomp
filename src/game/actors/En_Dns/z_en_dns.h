@@ -9,14 +9,19 @@
 extern "C" {
 #endif
 
-#define ENDNS_GET_4000(thisx) ((thisx)->params & 0x4000)
+#define KINGS_CHAMBER_DEKU_GUARD_LIMB_MAX 11
 
+#define ENDNS_GET_4000(thisx) ((thisx)->params & 0x4000)
+#define ENDNS_GET_8000(thisx) ((thisx)->params & 0x8000)
+
+#define WEEKEVENTREG_09_80 PACK_WEEKEVENTREG_FLAG(9, 0x80)
 #define WEEKEVENTREG_23_20 PACK_WEEKEVENTREG_FLAG(23, 0x20)
 
 #define EVENTINF_15 0x15
 #define EVENTINF_16 0x16
 #define CHECK_EVENTINF(flag) (gCommonData.save.eventInf[(flag) >> 4] & (1 << ((flag) & 0xF)))
 #define SET_EVENTINF(flag) (gCommonData.save.eventInf[(flag) >> 4] |= (1 << ((flag) & 0xF)))
+#define CLEAR_EVENTINF(flag) (gCommonData.save.eventInf[(flag) >> 4] &= (u8) ~(1 << ((flag) & 0xF)))
 
 struct EnDns;
 
@@ -40,9 +45,14 @@ typedef enum EnDnsAnimation {
 typedef struct EnDns {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x280 */ char unk_280[0x670];
+    /* 0x280 */ char unk_280[0x4];
+    /* 0x284 */ SkelJoint jointTable[KINGS_CHAMBER_DEKU_GUARD_LIMB_MAX];
+    /* 0x4C0 */ SkelJoint morphTable[KINGS_CHAMBER_DEKU_GUARD_LIMB_MAX];
+    /* 0x6FC */ char faceAnims[0x1F0]; // MM3D's: set up by SkelAnime_SetFaceAnimations from skelAnime
+    /* 0x8EC */ void* model;           // MM3D's: FUN_001f4fec's, the object's model 2
     /* 0x8F0 */ EnDnsActionFunc actionFunc;
-    /* 0x8F4 */ char unk_8F4[0x76];
+    /* 0x8F4 */ ColliderCylinder collider;
+    /* 0x94C */ char unk_94C[0x1E];
     /* 0x96A */ u16 unk_2C6;
     /* 0x96C */ char unk_96C[0x8];
     /* 0x974 */ s16 unk_2D0;
@@ -55,15 +65,19 @@ typedef struct EnDns {
     /* 0x994 */ char unk_994[0x4];
     /* 0x998 */ MsgScriptCallback msgScriptCallback;
     /* 0x99C */ s32 animIndex;
+    /* 0x9A0 */ s32 unk_2FC;
 } EnDns;
 
-extern AnimationInfoS sEnDnsAnimationInfo[]; // 0x00674374, mm's sAnimationInfo
+extern ColliderCylinderInit sEnDnsCylinderInit;      // 0x00674330, mm's sCylinderInit
+extern CollisionCheckInfoInit2 sEnDnsColChkInfoInit; // 0x00674368, mm's sColChkInfoInit
+extern AnimationInfoS sEnDnsAnimationInfo[];         // 0x00674374, mm's sAnimationInfo
 
 s32 EnDns_ChangeAnim(EnDns* self, s32 animIndex);        // 0x2B4FA4
 s32 func_8092CE38(EnDns* self);                          // 0x2F2CA4
 void EnDns_DoNothing(EnDns* self, PlayState* play);      // 0x52CCE8
 void func_8092D330(EnDns* self, PlayState* play);        // 0x52CB54
 s32 func_8092CCEC(struct Actor* thisx, PlayState* play); // 0x26E0EC
+void func_8092D1B8(EnDns* self, PlayState* play);        // 0x52CDFC
 
 #ifdef __cplusplus
 }

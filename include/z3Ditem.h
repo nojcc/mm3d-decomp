@@ -27,6 +27,22 @@
 #define ITEM_POWDER_KEG 0x0C
 #define ITEM_PICTOGRAPH_BOX 0x0D
 #define ITEM_BOTTLE 0x12 // empty
+#define ITEM_POTION_RED 0x13
+#define ITEM_POTION_GREEN 0x14
+#define ITEM_POTION_BLUE 0x15
+#define ITEM_FAIRY 0x16
+#define ITEM_SWORD_KOKIRI 0x4D
+#define ITEM_SWORD_RAZOR 0x4E
+#define ITEM_SWORD_GILDED 0x4F
+#define ITEM_BOMB_BAG_20 0x56
+#define ITEM_BOMB_BAG_30 0x57
+#define ITEM_BOMB_BAG_40 0x58
+#define ITEM_DEKU_NUTS_5 0x8D
+#define ITEM_DEKU_NUTS_10 0x8E
+#define ITEM_BOMBS_5 0x8F
+#define ITEM_BOMBS_10 0x90
+#define ITEM_BOMBS_20 0x91
+#define ITEM_BOMBS_30 0x92
 // The transformation masks, the masks' first four: Deku, Goron, Zora, Fierce Deity.
 #define ITEM_ROOM_KEY 0x2D
 #define ITEM_LETTER_TO_KAFEI 0x2F

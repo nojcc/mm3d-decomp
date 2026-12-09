@@ -9,6 +9,16 @@
 extern "C" {
 #endif
 
+#define OBJECT_CS_LIMB_MAX 17
+#define BOMBER_ANIM_IDLE ((struct AnimationHeader*)18) // mm's gBomberIdleAnim, an index in MM3D
+
+#define ENBOMJIMA_GET_F(thisx) ((thisx)->params & 0xF)
+#define ENBOMJIMA_GET_F0(thisx) (((thisx)->params >> 4) & 0xF)
+
+#define WEEKEVENTREG_73_10 PACK_WEEKEVENTREG_FLAG(73, 0x10)
+#define WEEKEVENTREG_75_40 PACK_WEEKEVENTREG_FLAG(75, 0x40)
+#define WEEKEVENTREG_85_02 PACK_WEEKEVENTREG_FLAG(85, 0x02)
+
 struct EnBomjima;
 
 typedef void (*EnBomjimaActionFunc)(struct EnBomjima*, PlayState*);
@@ -27,10 +37,13 @@ typedef enum EnBomjimaAnimation {
 typedef struct EnBomjima {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x280 */ char unk_280[0x6F0];
+    /* 0x280 */ char unk_280[0x4];
+    /* 0x284 */ SkelJoint jointTable[OBJECT_CS_LIMB_MAX];
+    /* 0x5F8 */ SkelJoint morphTable[OBJECT_CS_LIMB_MAX];
+    /* 0x96C */ ZARInfo* zarInfo; // MM3D's: the object's archive (Actor_GetObjectZARInfo), for the skeleton
     /* 0x970 */ EnBomjimaActionFunc actionFunc;
-    /* 0x974 */ char unk_974[0x1F0];
-    /* 0xB64 */ s16 unk_288; // mm's names, after their offsets there
+    /* 0x974 */ char faceAnims[0x1F0]; // MM3D's: set up by SkelAnime_SetFaceAnimations from skelAnime
+    /* 0xB64 */ s16 unk_288;           // mm's names, after their offsets there
     /* 0xB66 */ s16 unk_28A;
     /* 0xB68 */ char unk_B68[0x2];
     /* 0xB6A */ s16 unk_28E;
@@ -59,7 +72,8 @@ typedef struct EnBomjima {
     /* 0xBBC */ s16 unk_2E0; // the blink's frame
     /* 0xBBE */ s16 unk_2E2; // frames to the next blink
     /* 0xBC0 */ s16 unk_2E4;
-    /* 0xBC2 */ char unk_BC2[0x6];
+    /* 0xBC2 */ s16 unk_2E6;
+    /* 0xBC4 */ char unk_BC4[0x4];
     /* 0xBC8 */ s32 animIndex; // ENBOMJIMA_ANIM_*
     /* 0xBCC */ char unk_BCC[0x6];
     /* 0xBD2 */ u8 unk_BD2; // MM3D's: set, the update gives the actor a gravity of -3 when off the ground
@@ -67,7 +81,11 @@ typedef struct EnBomjima {
     /* 0xBD4 */ ColliderCylinder collider;
 } EnBomjima;
 
+extern ColliderCylinderInit sEnBomjimaCylinderInit; // 0x00671984, mm's sCylinderInit
+
 void EnBomjima_ChangeAnim(EnBomjima* self, s32 animIndex, f32 playSpeed); // 0x2F6FD8
+void func_80BFEA94(EnBomjima* self, PlayState* play);                     // 0x37B208
+void func_80BFFD48(EnBomjima* self, PlayState* play);                     // 0x4D2444
 void func_80BFF03C(EnBomjima* self, PlayState* play);                     // 0x3E5590
 void func_80BFF174(EnBomjima* self, PlayState* play);                     // 0x4D1D6C
 void func_80BFF9B0(EnBomjima* self, PlayState* play);                     // 0x4D2340

@@ -111,7 +111,7 @@ void EnLookNuts_Init(Actor* thisx, PlayState* play) {
     FUN_001f4fec(&self->actor, play, &self->model, D_0067C818, 0);
     FUN_004e7848(&self->actor, play, &self->skelAnime, gDekuPalaceGuardSkel, gDekuPalaceGuardDigAnim, self->jointTable,
                  self->morphTable, DEKU_PALACE_GUARD_LIMB_MAX);
-    FUN_00609e60(self->unk_630, &self->skelAnime, 0, -1, -1);
+    SkelAnime_SetFaceAnimations(self->unk_630, &self->skelAnime, 0, -1, -1);
     self->state = PALACE_GUARD_PATROLLING;
     EnLookNuts_SetupPatrol(self);
 }

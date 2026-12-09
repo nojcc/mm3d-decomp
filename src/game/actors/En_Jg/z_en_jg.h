@@ -13,13 +13,36 @@ struct EnJg;
 
 typedef void (*EnJgActionFunc)(struct EnJg*, PlayState*);
 
+#define GORON_ELDER_LIMB_MAX 29
+
+#define GORON_ELDER_IDLE_ANIM ((struct AnimationHeader*)14) // mm's gGoronElderIdleAnim, an index
+
 #define EN_JG_IS_IN_GORON_SHRINE(thisx) ((thisx)->params & 0x1)
+#define EN_JG_GET_PATH_INDEX(thisx) (((thisx)->params & 0xFC00) >> 10)
+
+#define EN_JG_PATH_INDEX_NONE 0x3F
+
+#define EN_JG_ANIM_IDLE 0
+#define EN_JG_ANIM_SURPRISE_START 4
+
+#define EN_JG_ACTION_SPAWNING 1
+#define EN_JG_ACTION_LULLABY_INTRO_CS 3
 
 typedef struct EnJg {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0xCB4];
+    /* 0x1F8 */ char unk_1F8[0x8];
+    /* 0x200 */ ColliderCylinder collider;
+    /* 0x258 */ SkelAnime skelAnime;
+    /* 0x2E0 */ char unk_2E0[0x4];
+    /* 0x2E4 */ SkelJoint jointTable[GORON_ELDER_LIMB_MAX];
+    /* 0x8C8 */ SkelJoint morphTable[GORON_ELDER_LIMB_MAX];
     /* 0xEAC */ EnJgActionFunc actionFunc;
-    /* 0xEB0 */ char unk_EB0[0x44];
+    /* 0xEB0 */ Path* path;
+    /* 0xEB4 */ char unk_EB4[0x16];
+    /* 0xECA */ s16 animIndex;
+    /* 0xECC */ s16 action;
+    /* 0xECE */ s16 freezeTimer;
+    /* 0xED0 */ char unk_ED0[0x24];
     /* 0xEF4 */ s16 csId;
     /* 0xEF6 */ char unk_EF6[0x2];
     /* 0xEF8 */ u16 flags;
@@ -29,11 +52,18 @@ typedef struct EnJg {
 
 #define FLAG_SHRINE_GORON_ARMS_RAISED (1 << 0)
 
-void EnJg_SetupGoronShrineCheer(EnJg* self);             // 0x334500
-void EnJg_GoronShrineCheer(EnJg* self, PlayState* play); // 0x266820
-s32 EnJg_GetNextTextId(EnJg* self);                      // 0x3B076C
-void EnJg_GoronShrineIdle(EnJg* self, PlayState* play);  // 0x2669EC
-void EnJg_GoronShrineTalk(EnJg* self, PlayState* play);  // 0x266950
+extern ColliderCylinderInit sEnJgCylinderInit;      // 0x0067AC40, mm's sCylinderInit
+extern CollisionCheckInfoInit2 sEnJgColChkInfoInit; // 0x0067AC78, mm's sColChkInfoInit
+extern AnimationInfoS sEnJgAnimationInfo[];         // 0x0067AC84, mm's sAnimationInfo
+extern DamageTable sEnJgDamageTable;                // 0x0079AA58, mm's sDamageTable
+
+void EnJg_SetupGoronShrineCheer(EnJg* self);                       // 0x334500
+void EnJg_GoronShrineCheer(EnJg* self, PlayState* play);           // 0x266820
+s32 EnJg_GetNextTextId(EnJg* self);                                // 0x3B076C
+void EnJg_GoronShrineIdle(EnJg* self, PlayState* play);            // 0x2669EC
+void EnJg_GoronShrineTalk(EnJg* self, PlayState* play);            // 0x266950
+void EnJg_LullabyIntroCutsceneAction(EnJg* self, PlayState* play); // 0x360C44
+void EnJg_Freeze(EnJg* self, PlayState* play);                     // 0x2983E8
 
 #ifdef __cplusplus
 }

@@ -66,6 +66,8 @@ typedef struct EnTest7 {
     /* 0x2F30 */ Vec3f subCamEye;
     /* 0x2F3C */ Vec3f subCamAt;
     /* 0x2F48 */ f32 subCamFov;
+    /* 0x2F4C */ char unk_2F4C[0x28];
+    /* 0x2F74 */ ActorFunc playerDrawFunc;
 } EnTest7;
 
 void EnTest7_AddAndChooseFeather(PlayState* play, OwlWarpFeather* feathers, Vec3f* pos, s32 isPosYRand); // 0x3E1C48

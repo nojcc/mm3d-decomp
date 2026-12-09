@@ -11,7 +11,13 @@
  *   Rand_S16Offset(5, 5)); the animation-end tests are FUN_0022dc60 at animEndFrame (mm's curFrame >= animEndFrame);
  *   animation 20 plays NA_SE_EV_BOMBERS_LAND at frame 16, or NA_SE_EV_HUMAN_BOUND at frame 23 and sets
  *   D_80C009F4 to 2 (mm's: NA_SE_EV_HUMAN_BOUND at frame 7 of ENBOMJIMA_ANIM_DAZED while D_80C009F4 is 1);
- *   unk_2C0 is set to 15 (mm's 10). */
+ *   unk_2C0 is set to 15 (mm's 10).
+ * - EnBomjima_Init builds the skeleton from the object's archive (Actor_GetObjectZARInfo, ZARInfo_GetCMBByIndex
+ *   and FUN_004c3b88, with animation 18, mm's gBomberIdleAnim; the archive is kept at 0x96C) where mm calls
+ *   SkelAnime_InitFlex, sets bit 3 of the actor's unk_020[0] through its Actor parameter, sets up the face
+ *   animations at 0x974, sets attentionRangeType after reading the params (mm sets it before), and, when it does
+ *   not kill the actor, clears unk_BD3. func_80BFFCFC is static: MM3D inlines it.
+ */
 #include "game/actors/En_Bomjima/z_en_bomjima.h"
 
 extern "C" {
@@ -111,7 +117,12 @@ void EnBomjima_Update(Actor* thisx, PlayState* play) {
 typedef enum EnBomjimaAction {
     /* 0 */ EN_BOMJIMA_ACTION_0,
     /* 1 */ EN_BOMJIMA_ACTION_1,
-    /* 2 */ EN_BOMJIMA_ACTION_2
+    /* 2 */ EN_BOMJIMA_ACTION_2,
+    /* 3 */ EN_BOMJIMA_ACTION_3,
+    /* 4 */ EN_BOMJIMA_ACTION_4,
+    /* 5 */ EN_BOMJIMA_ACTION_5,
+    /* 6 */ EN_BOMJIMA_ACTION_6,
+    /* 7 */ EN_BOMJIMA_ACTION_7
 } EnBomjimaAction;
 
 static void func_80BFE65C(EnBomjima* self) {
@@ -130,6 +141,57 @@ static void func_80BFF120(EnBomjima* self) {
     self->cutsceneEnded = false;
     self->action = EN_BOMJIMA_ACTION_2;
     self->actionFunc = func_80BFF174;
+}
+
+static void func_80BFFCFC(EnBomjima* self) {
+    func_80BFE65C(self);
+    EnBomjima_ChangeAnim(self, ENBOMJIMA_ANIM_RUN, 1.0f);
+    self->action = EN_BOMJIMA_ACTION_6;
+    self->actionFunc = func_80BFFD48;
+}
+
+void EnBomjima_Init(Actor* thisx, PlayState* play) {
+    EnBomjima* self = (EnBomjima*)thisx;
+    s32 csId;
+    s32 i;
+
+    self->actor.colChkInfo.mass = MASS_IMMOVABLE;
+    ActorShape_Init(&self->actor.shape, 0.0f, ActorShadow_DrawCircle, 19.0f);
+    self->actor.gravity = -3.0f;
+    self->zarInfo = Actor_GetObjectZARInfo(&self->actor, play);
+    FUN_004c3b88(self->zarInfo, play, &self->skelAnime, ZARInfo_GetCMBByIndex(self->zarInfo, 0, 1), self->actor.unk_17C,
+                 BOMBER_ANIM_IDLE, self->jointTable, self->morphTable, OBJECT_CS_LIMB_MAX);
+    thisx->unk_020[0] |= 8;
+    SkelAnime_SetFaceAnimations(self->faceAnims, &self->skelAnime, 0, 1, -1);
+    Collider_InitAndSetCylinder(play, &self->collider, &self->actor, &sEnBomjimaCylinderInit);
+    CLEAR_WEEKEVENTREG(WEEKEVENTREG_83_04);
+    self->unk_2E6 = ENBOMJIMA_GET_F0(&self->actor);
+    self->unk_2E4 = ENBOMJIMA_GET_F(&self->actor);
+    self->actor.attentionRangeType = ATTENTION_RANGE_0;
+    Actor_SetScale(&self->actor, 0.01f);
+
+    if (self->unk_2E6 == 0) {
+        csId = self->actor.csId;
+        i = 0;
+
+        while (csId != CS_ID_NONE) {
+            // clang-format off
+            self->csIdList[i] = csId; csId = CutsceneManager_GetAdditionalCsId(csId);
+            // clang-format on
+            i++;
+        }
+
+        self->actionFunc = func_80BFEA94;
+    } else if (self->unk_2E6 == 2) {
+        func_80BFFCFC(self);
+    }
+
+    if (CHECK_WEEKEVENTREG(WEEKEVENTREG_75_40) || CHECK_WEEKEVENTREG(WEEKEVENTREG_73_10) ||
+        CHECK_WEEKEVENTREG(WEEKEVENTREG_85_02)) {
+        Actor_Kill(&self->actor);
+        return;
+    }
+    self->unk_BD3 = false;
 }
 
 void func_80BFF03C(EnBomjima* self, PlayState* play) {
