@@ -17,7 +17,6 @@
   --m2: #338ced;
   --m3: #1b64be;
   --m4: #0e3d7e;
-  --track: #cce3fd;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -37,7 +36,6 @@
     --m2: #2370cd;
     --m3: #519ced;
     --m4: #9dc8f7;
-    --track: #0e3d7e;
   }
 }
 
@@ -89,9 +87,6 @@ h1 { margin: 0 0 12px; font-size: clamp(26px, 4vw, 36px); line-height: 1.2; font
 .tile .value { font-size: 26px; font-weight: 600; margin: 4px 0 0; }
 .tile .sub { margin: 0; }
 
-.meter-block { margin-top: 20px; }
-.meter { height: 8px; border-radius: 4px; background: var(--track); margin: 8px 0 6px; overflow: hidden; }
-.meter-fill { height: 100%; min-width: 4px; border-radius: 4px; background: var(--accent); }
 
 .chart-wrap { position: relative; }
 svg.chart, svg.codemap { width: 100%; height: auto; display: block; }
