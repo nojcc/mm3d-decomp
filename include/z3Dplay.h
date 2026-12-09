@@ -86,13 +86,41 @@ typedef struct GameState {
     /* 0x28 */ Input input[1]; // the pad's; mm has four
 } GameState;                   // size = 0x94 (at least)
 
+// One file type of an object's archive; from zeldaret/oot3d (include/z3D.hpp), as ZARInfo_GetCMBByIndex reads it.
+typedef struct ZARFileTypeEntry {
+    /* 0x00 */ u32 numFiles;
+    /* 0x04 */ u32 filesListOffset;
+    /* 0x08 */ u32 typeNameOffset;
+    /* 0x0C */ u32 unk_0C;
+} ZARFileTypeEntry; // size = 0x10
+
+// An object's archive (its models, skeletons and animations by file type); zeldaret/oot3d's ZARInfo, in MM3D's
+// layout as far as ZARInfo_GetCMBByIndex reads it: the type map is longer than oot3d's and the CMB managers it
+// makes on first use are at 0x60.
+typedef struct ZARInfo {
+    /* 0x00 */ char unk_00[0x4];
+    /* 0x04 */ u8* buf; // the archive; the offsets count from here
+    /* 0x08 */ char unk_08[0x4];
+    /* 0x0C */ ZARFileTypeEntry* fileTypes;
+    /* 0x10 */ char unk_10[0x4];
+    /* 0x14 */ u32* fileOffsets;
+    /* 0x18 */ char unk_18[0x4];
+    /* 0x1C */ s32 filetypeMap[17]; // -1 for a type the archive does not have
+    /* 0x60 */ void** cmbManagers;
+    /* 0x64 */ char unk_64[0x38];
+} ZARInfo; // size = 0x9C
+
 // A loaded object; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64object.h, MM3D's size.
 typedef struct ObjectEntry {
     /* 0x00 */ s16 id; // negative while it loads
     /* 0x02 */ char unk_02[0x2];
     /* 0x04 */ void* segment;
-    /* 0x08 */ char unk_08[0xA4];
-} ObjectEntry; // size = 0xAC
+    /* 0x08 */ void* unk_08; // nonzero once the object is loaded (FUN_0048e800)
+    /* 0x0C */ char unk_0C[0x4];
+    /* 0x10 */ ZARInfo zarInfo; // at 0x10 of oot3d's ObjectStatus too
+} ObjectEntry;                  // size = 0xAC
+
+#define OBJECT_SLOT_MAX 36 // MM3D's: FUN_0048e800 takes no slot from 36 on
 
 // The loaded objects, as far as Object_GetSlot reads them; MM3D has no spaceStart and spaceEnd ahead of numEntries.
 typedef struct ObjectContext {
@@ -257,6 +285,23 @@ typedef struct PlayState {
 #define GET_PLAYER(play) ((Player*)(play)->actorCtx.actorLists[ACTORCAT_PLAYER].head)
 #define GET_FIRST_ENEMY(play) ((Actor*)(play)->actorCtx.actorLists[ACTORCAT_ENEMY].head)
 #define GET_ACTIVE_CAM(play) ((play)->cameraPtrs[(play)->activeCamId])
+
+// MM3D's: a slot's loaded object, or NULL for a slot out of range or not loaded.
+static inline ObjectEntry* Object_GetLoadedEntry(PlayState* play, u8 slot) {
+    if (slot >= OBJECT_SLOT_MAX) {
+        return NULL;
+    }
+    if (play->objectCtx.slots[slot].unk_08 == NULL) {
+        return NULL;
+    }
+    return &play->objectCtx.slots[slot];
+}
+
+// MM3D's: the archive of the actor's object, FUN_0048e800 out of line; most actors' Inits inline it before
+// ZARInfo_GetCMBByIndex. A slot that is not loaded gives the archive of a NULL entry, as the game's code does.
+static inline ZARInfo* Actor_GetObjectZARInfo(Actor* actor, PlayState* play) {
+    return &Object_GetLoadedEntry(play, actor->objectSlot)->zarInfo;
+}
 
 // Play_Main's call of Play_Draw (docs/frame.md), from the function's start.
 #define PLAY_MAIN_DRAW_CALL 0x160

@@ -6,10 +6,58 @@
  * EnAni_LoseBalance sets velocity.y first (mm sets it after terminalVelocity and gravity), and for 30 frames a
  * second its terminalVelocity is -13.333333f (mm's -20.0f) and its velocity.z -2.6666667f (mm's -4.0f); gravity
  * stays -5.0f.
+ * EnAni_Init builds the skeleton from the object's archive (Actor_GetObjectZARInfo, ZARInfo_GetCMBByIndex and
+ * FUN_004c3b88; the archive is kept at 0x2A8) where mm calls SkelAnime_InitFlex, plays the animation with
+ * FUN_0050f550 (mm's Animation_PlayOnce), sets up the face animations at 0x950 and sets bit 3 of the actor's
+ * unk_020[0]; it sets the culling flag, and standing its velocity.y, terminalVelocity and gravity, through its Actor
+ * parameter (thisx; mm's this->actor), and standing falls at -16.666666f (mm's -25.0f, for 30 frames a second).
  */
 #include "game/actors/En_Ani/z_en_ani.h"
 
 extern "C" {
+
+void EnAni_Init(Actor* thisx, PlayState* play) {
+    s32 pad;
+    EnAni* self = (EnAni*)thisx;
+
+    Actor_ProcessInitChain(&self->actor, sEnAniInitChain);
+    ActorShape_Init(&self->actor.shape, 0.0f, ActorShadow_DrawCircle, 24.0f);
+    self->zarInfo = Actor_GetObjectZARInfo(&self->actor, play);
+    FUN_004c3b88(self->zarInfo, play, &self->skelAnime, ZARInfo_GetCMBByIndex(self->zarInfo, 0, 1), self->actor.unk_17C,
+                 ANI_ANIM_STANDING_NORMAL, self->jointTable, self->morphTable, ANI_LIMB_MAX);
+    FUN_0050f550(&self->skelAnime, ANI_ANIM_STANDING_NORMAL);
+    SkelAnime_SetFaceAnimations(self->faceAnims, &self->skelAnime, 0, -1, -1);
+    thisx->unk_020[0] |= 8;
+    Collider_InitAndSetCylinder(play, &self->collider1, &self->actor, &sEnAniCylinderInit);
+    Collider_InitAndSetCylinder(play, &self->collider2, &self->actor, &sEnAniCylinderInit);
+    Collider_UpdateCylinder(&self->actor, &self->collider2);
+    self->actor.colChkInfo.mass = MASS_IMMOVABLE;
+    self->stateFlags = ANI_STATE_STANDING;
+    self->unk2EE = 0;
+    self->treeReachTimer = 0;
+    self->blinkFunc = EnAni_DefaultBlink;
+
+    if (ANI_GET_TYPE(thisx) == ANI_TYPE_TREE_HANGING) {
+        FUN_0046bf8c(&self->skelAnime, ANI_ANIM_TREE_HANGING, 1.0f, 0.0f,
+                     FUN_00240c08(&self->skelAnime, ANI_ANIM_TREE_HANGING), ANIMMODE_ONCE, 0.0f);
+        self->actionFunc = EnAni_HangInTree;
+        self->actor.velocity.y = 0.0f;
+        self->actor.terminalVelocity = 0.0f;
+        self->actor.gravity = 0.0f;
+        thisx->flags |= ACTOR_FLAG_UPDATE_CULLING_DISABLED;
+        self->stateFlags |= ANI_STATE_CLIMBING;
+        CLEAR_EVENTINF(EVENTINF_14);
+    } else { // ANI_TYPE_STANDING
+        // ( unused code )
+        // for some reason standing he has a large collider
+        // possibly he was meant to be a blocking npc like bomber
+        self->collider2.dim.radius = 60;
+        self->actionFunc = EnAni_IdleStanding;
+        thisx->velocity.y = -16.666666f;
+        thisx->terminalVelocity = -16.666666f;
+        thisx->gravity = -5.0f;
+    }
+}
 
 #ifdef NON_MATCHING
 // 4 words off: the flags are cleared through r1 rather than r0, and &skelAnime is formed after the action is set. MM3D

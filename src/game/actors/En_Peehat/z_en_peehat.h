@@ -14,11 +14,19 @@ struct EnPeehat;
 typedef void (*EnPeehatActionFunc)(struct EnPeehat*, PlayState*);
 
 #define PEEHAT_BODYPART_MAX 18
+#define OBJECT_PH_LIMB_MAX 10
+
+#define MASS_HEAVY 0xFE
+#define TATL_HINT_ID_PEAHAT 0x48       // MM3D's hint id
+#define TATL_HINT_ID_PEAHAT_LARVA 0x49 // MM3D's hint id
 
 typedef struct EnPeehat {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x280 */ char unk_280[0x418];
+    /* 0x280 */ char unk_280[0x4];
+    /* 0x284 */ SkelJoint jointTable[OBJECT_PH_LIMB_MAX];
+    /* 0x48C */ SkelJoint morphTable[OBJECT_PH_LIMB_MAX];
+    /* 0x694 */ void* model; // MM3D's: func_003B9C2C's
     /* 0x698 */ EnPeehatActionFunc actionFunc;
     /* 0x69C */ u8 unk_2AC;
     /* 0x69D */ s8 unk_2AD;
@@ -40,6 +48,7 @@ typedef struct EnPeehat {
     /* 0x7B4 */ ColliderCylinder colliderCylinder;
     /* 0x80C */ ColliderSphere colliderSphere;
     /* 0x874 */ ColliderTris colliderTris;
+    /* 0x894 */ ColliderTrisElement colliderTriElements[2];
 } EnPeehat;
 
 #define NA_SE_EN_PIHAT_SM_FLY 0x10005EC  // SFX_FLAG folded in
@@ -48,6 +57,13 @@ typedef struct EnPeehat {
 #define NA_SE_EN_PIHAT_UP 0x10005BC      // SFX_FLAG folded in
 #define NA_SE_EN_PIHAT_DAMAGE 0x10005BE  // SFX_FLAG folded in
 #define NA_SE_EN_PIHAT_LAND 0x10005BF    // SFX_FLAG folded in
+
+struct ColliderTrisInit;
+
+extern InitChainEntry sEnPeehatInitChain[];        // 0x006802F8, mm's sInitChain
+extern ColliderCylinderInit sEnPeehatCylinderInit; // 0x00680244, mm's sCylinderInit
+extern ColliderSphereInit sEnPeehatSphereInit;     // 0x0068027C, mm's sSphereInit
+extern struct ColliderTrisInit sEnPeehatTrisInit;  // 0x006802B4, mm's sTrisInit
 
 #define OBJECT_PH_ANIM_000844 ((struct AnimationHeader*)3) // mm's object_ph_Anim_000844, an index
 #define OBJECT_PH_ANIM_0009C4 ((struct AnimationHeader*)0) // mm's object_ph_Anim_0009C4, an index

@@ -38,7 +38,7 @@ typedef struct EnLookNuts {
     /* 0x284 */ SkelJoint jointTable[DEKU_PALACE_GUARD_LIMB_MAX];
     /* 0x458 */ SkelJoint morphTable[DEKU_PALACE_GUARD_LIMB_MAX];
     /* 0x62C */ void* model;         // MM3D's: FUN_001f4fec's
-    /* 0x630 */ char unk_630[0x1F0]; // MM3D's: set up by FUN_00609e60 from skelAnime
+    /* 0x630 */ char unk_630[0x1F0]; // MM3D's: set up by SkelAnime_SetFaceAnimations from skelAnime
     /* 0x820 */ EnLookNutsActionFunc actionFunc;
     /* 0x824 */ Path* path;
     /* 0x828 */ s16 waypointIndex;

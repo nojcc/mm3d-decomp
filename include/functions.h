@@ -38,7 +38,8 @@ void Flags_SetCollectible(struct PlayState* play, s32 flag);
 // MM3D's: an actor's model from its object, (actor, play, 0 or 1, 1); Init stores what it returns. Mm has no
 // counterpart.
 void* func_003B9C2C(struct Actor* actor, struct PlayState* play, s32 arg2, s32 arg3); // 0x3B9D84
-// MM3D's: an actor's skeleton (mm's SkelAnime_InitFlex); EnDs2n_Init passes zeros for the rest.
+// MM3D's: an actor's skeleton (mm's SkelAnime_InitFlex); EnDs2n_Init passes zeros for the rest. Byte-identical to
+// FUN_004e7848 (the skeleton index, then the animation, joint table, morph table and limb count).
 void FUN_00222064(struct Actor* actor, struct PlayState* play, SkelAnime* skelAnime, s32 arg3, s32 arg4, s32 arg5,
                   s32 arg6, s32 arg7); // 0x222064
 // MM3D's: frees the model func_003B9C2C made and clears the pointer; Destroy calls it. Mm has no counterpart.
@@ -496,13 +497,33 @@ void* FUN_0048e800(struct Actor* actor, struct PlayState* play); // 0x48E800: th
 struct CollisionHeader* FUN_0060a6f8(void* object, s32 index);   // 0x60A6F8: an object's collision header
 void FUN_001f4fec(struct Actor* actor, struct PlayState* play, void** arg2, s32 arg3,
                   s32 arg4); // 0x1F4FEC (MM3D only: ObjOshihiki_Init hands it the block's unk_210)
+// MM3D's model and skeleton setup (mm's SkelAnime_Init and SkelAnime_InitFlex). The actor's object's archive comes
+// from Actor_GetObjectZARInfo (include/z3Dplay.h, FUN_0048e800 out of line).
+// The CMB manager of file index of the archive's first type (models and skeletons), made on first use (0x4C bytes,
+// its byte 0x2D set to arg2, 1 at almost every call), or NULL for an index past the type's file count. The name is
+// zeldaret/oot3d's ZARInfo getters' (GetCMABByIndex, GetQDBByIndex: the same count test), for its first pointer
+// array, which oot3d documents as the CMB managers; its callers build a model (0x1FD6F4) or a skeleton from it.
+void* ZARInfo_GetCMBByIndex(ZARInfo* zarInfo, s32 index, u8 arg2); // 0x1F59F0
+// Constructs the skeleton in place (0x22904C, its vtable and cleared fields) and calls its virtual init (slot 3)
+// with the rest; arg4 is the actor's unk_17C at every call. Returns 0. The game has two byte-identical copies.
+s32 FUN_004c3b88(ZARInfo* zarInfo, struct PlayState* play, SkelAnime* skelAnime, void* cmb, void* arg4,
+                 struct AnimationHeader* animation, SkelJoint* jointTable, SkelJoint* morphTable,
+                 s32 limbCount); // 0x4C3B88
+s32 FUN_0046bf14(ZARInfo* zarInfo, struct PlayState* play, SkelAnime* skelAnime, void* cmb, void* arg4,
+                 struct AnimationHeader* animation, SkelJoint* jointTable, SkelJoint* morphTable,
+                 s32 limbCount); // 0x46BF14
 // MM3D's SkelAnime_Init by handle, as EnLookNuts_Init calls it: the actor's skeleton and first animation, and its
-// joint and morph tables of limbCount SkelJoints.
-void FUN_004e7848(struct Actor* actor, struct PlayState* play, SkelAnime* skelAnime, void* skeleton,
-                  struct AnimationHeader* animation, SkelJoint* jointTable, SkelJoint* morphTable,
-                  s32 limbCount); // 0x4E7848
-// MM3D only: EnLookNuts_Init hands it a block of the actor after the skeleton's, the skeleton, 0, -1 and -1.
-void FUN_00609e60(void* arg0, SkelAnime* skelAnime, s32 arg2, s32 arg3, s32 arg4); // 0x609E60
+// joint and morph tables of limbCount SkelJoints; zeldaret/oot3d's FUN_00353c9c (actor, play, skelAnime, cmbIndex,
+// csabIndex, jointTable, morphTable, limbCount). The archive, ZARInfo_GetCMBByIndex(.., skeleton, 1), then
+// FUN_004c3b88's body with the actor's unk_17C; returns 0. Byte-identical to FUN_00222064.
+s32 FUN_004e7848(struct Actor* actor, struct PlayState* play, SkelAnime* skelAnime, void* skeleton,
+                 struct AnimationHeader* animation, SkelJoint* jointTable, SkelJoint* morphTable,
+                 s32 limbCount); // 0x4E7848
+// zeldaret/oot3d's name: its EnKz_Init calls it as (&faceAnims, &skelAnime, 0, -1, -1) after the skeleton init, as
+// MM3D's EnLookNuts_Init and NPC Inits do. faceAnims is MM3D's 0x1F0-byte block (three present flags, then three
+// 0xA4-byte material animations from the skeleton's archive by index; -1 for none).
+void SkelAnime_SetFaceAnimations(void* faceAnims, SkelAnime* skelAnime, s32 index0, s32 index1,
+                                 s32 index2); // 0x609E60
 
 void FUN_001b654c(void* arg0, s32 arg1);  // 0x1B654C (MM3D only; EnKusa_Init passes 0)
 s32 FUN_00406344(struct PlayState* play); // 0x406344 (MM3D only: 3 once every 30 frames, else 1)
@@ -530,8 +551,16 @@ struct Path* SubS_GetAdditionalPath(struct PlayState* play, u8 pathIndex, s32 li
 void FUN_0024a378(Vec3f* point, Vec3f* unitVec, Vec3s* rot, Plane* plane);                            // 0x24A378
 f32 FUN_001e8770(void);                                                                               // 0x1E8770
 void Player_UpdateBottleHeld(struct PlayState* play, struct Player* player, s32 item, s32 action);    // 0x1FB9BC
-void Scene_SetExitFade(struct PlayState* play);                                                       // 0x22A5E8
-s32 Play_SetCameraAtEyeUp(struct PlayState* play, s16 camId, Vec3f* at, Vec3f* eye, Vec3f* up);       // 0x4A758C
+DamageTable* DamageTable_Get(s32 index); // 0x3F19C0: the index-th of 23 tables, NULL past them (EnDns_Init's 0x16)
+s32 Collider_InitAndSetSphere(struct PlayState* play, ColliderSphere* sphere, struct Actor* actor,
+                              ColliderSphereInit* src); // 0x2B4D30
+s32 Collider_InitAndSetTris(struct PlayState* play, ColliderTris* tris, struct Actor* actor,
+                            struct ColliderTrisInit* src, ColliderTrisElement* elements); // 0x3C5C34
+void* FUN_00203a30(
+    struct Actor* actor, struct PlayState* play, s16 objectId, s32 cmbIndex,
+    s32 arg4); // 0x203A30: a model from another object's archive (func_003B9C2C's form taking an object id)
+void Scene_SetExitFade(struct PlayState* play);                                                 // 0x22A5E8
+s32 Play_SetCameraAtEyeUp(struct PlayState* play, s16 camId, Vec3f* at, Vec3f* eye, Vec3f* up); // 0x4A758C
 s32 Player_UpdateOverrideInput(struct PlayState* play, struct PlayerOverrideInputEntry* entry,
                                f32 distXZRange);                               // 0x449F4C
 void Camera_SetTargetActor(Camera* camera, struct Actor* actor);               // 0x61BA68

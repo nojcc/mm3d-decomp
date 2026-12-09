@@ -2,7 +2,13 @@
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Jg/z_en_jg.c.
  * Function bodies unchanged but for `this`, which is `self` in C++ as in zeldaret/oot3d; EnJg_GoronShrineIdle inlines
  * EnJg_GetStartingConversationTextId, static here. EnJg_GetNextTextId and EnJg_SetupGoronShrineCheer queue the
- * cutscene with MM3D's second argument, 1. */
+ * cutscene with MM3D's second argument, 1.
+ * EnJg_Init builds the skeleton from the object's archive (Actor_GetObjectZARInfo, ZARInfo_GetCMBByIndex and
+ * FUN_004c3b88) where mm calls SkelAnime_InitFlex, sets bit 3 of the actor's unk_020[0] through its Actor
+ * parameter (thisx), gets the path with FUN_00333eb4 (mm's SubS_GetPathByIndex), freezes for 1500 frames (mm's
+ * 1000), and in Mountain Village sets the action function before the text id and changes the animation last (mm:
+ * text id, animation, action function).
+ */
 #include "game/actors/En_Jg/z_en_jg.h"
 
 extern "C" {
@@ -213,6 +219,49 @@ void EnJg_SetupGoronShrineCheer(EnJg* self) {
         default:
             self->flags &= ~FLAG_SHRINE_GORON_ARMS_RAISED;
             break;
+    }
+}
+
+void EnJg_Init(Actor* thisx, PlayState* play) {
+    s32 pad;
+    EnJg* self = (EnJg*)thisx;
+    ZARInfo* zarInfo;
+
+    ActorShape_Init(&self->actor.shape, 0.0f, ActorShadow_DrawCircle, 20.0f);
+    zarInfo = Actor_GetObjectZARInfo(&self->actor, play);
+    FUN_004c3b88(zarInfo, play, &self->skelAnime, ZARInfo_GetCMBByIndex(zarInfo, 0, 1), self->actor.unk_17C,
+                 GORON_ELDER_IDLE_ANIM, self->jointTable, self->morphTable, GORON_ELDER_LIMB_MAX);
+    thisx->unk_020[0] |= 8;
+
+    Collider_InitCylinder(play, &self->collider);
+    Collider_SetCylinder(play, &self->collider, &self->actor, &sEnJgCylinderInit);
+    CollisionCheck_SetInfo2(&self->actor.colChkInfo, &sEnJgDamageTable, &sEnJgColChkInfoInit);
+
+    Actor_SetScale(&self->actor, 0.01f);
+
+    if (!EN_JG_IS_IN_GORON_SHRINE(thisx)) {
+        if ((play->sceneNum == SCENE_SPOT00) && (gCommonData.sceneLayer == 7) && (play->csCtx.scriptIndex == 0)) {
+            // This is the elder that appears in the cutscene for learning the full Goron Lullaby.
+            self->animIndex = EN_JG_ANIM_IDLE;
+            self->action = EN_JG_ACTION_LULLABY_INTRO_CS;
+            SubS_ChangeAnimationByInfoS(&self->skelAnime, sEnJgAnimationInfo, self->animIndex);
+            self->actionFunc = EnJg_LullabyIntroCutsceneAction;
+        } else {
+            // This is the elder that appears in Mountain Village or the Path to Goron Village in winter.
+            self->path = FUN_00333eb4(play, EN_JG_GET_PATH_INDEX(thisx), EN_JG_PATH_INDEX_NONE);
+            self->animIndex = EN_JG_ANIM_SURPRISE_START;
+            self->action = EN_JG_ACTION_SPAWNING;
+            self->freezeTimer = 1500;
+            self->actionFunc = EnJg_Freeze;
+            self->textId = 0xDAC; // What was I doing?
+            SubS_ChangeAnimationByInfoS(&self->skelAnime, sEnJgAnimationInfo, self->animIndex);
+        }
+    } else {
+        // This is the elder that appears in Goron Shrine in spring.
+        self->animIndex = EN_JG_ANIM_IDLE;
+        self->csId = self->actor.csId;
+        SubS_ChangeAnimationByInfoS(&self->skelAnime, sEnJgAnimationInfo, self->animIndex);
+        self->actionFunc = EnJg_GoronShrineIdle;
     }
 }
 }

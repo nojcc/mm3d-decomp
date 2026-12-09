@@ -6,7 +6,13 @@
  * func_8092CC68 is static: MM3D inlines it. MM3D inlines func_8092CCEC into func_8092D1B8 too, and keeps an
  * out-of-line copy (0x26E0EC, the msgScriptCallback) that does not match yet: it is NON_MATCHING context here,
  * which func_8092D1B8's match needs.
- * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6). */
+ * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6).
+ * EnDns_Init builds the skeleton from the object's archive (Actor_GetObjectZARInfo, ZARInfo_GetCMBByIndex and
+ * FUN_0046bf14, with no animation) where mm calls SkelAnime_Init, then sets up the face animations at 0x6FC,
+ * makes the object's model 2 at 0x8EC (FUN_001f4fec) and sets bit 3 of the actor's unk_020[0]; it sets
+ * attentionRangeType and gravity through its Actor parameter (thisx; mm's this->actor). func_8092D068 is static:
+ * MM3D inlines it.
+ */
 #include "game/actors/En_Dns/z_en_dns.h"
 
 extern "C" {
@@ -58,6 +64,62 @@ s32 func_8092CCEC(Actor* thisx, PlayState* play) {
     return 1;
 }
 #endif
+
+static s32 func_8092D068(EnDns* self) {
+    s32 ret = false;
+
+    if (ENDNS_GET_8000(&self->actor)) {
+        if (CHECK_WEEKEVENTREG(WEEKEVENTREG_23_20)) {
+            ret = true;
+        }
+    } else if (ENDNS_GET_4000(&self->actor)) {
+        if (CHECK_WEEKEVENTREG(WEEKEVENTREG_09_80) && !CHECK_WEEKEVENTREG(WEEKEVENTREG_23_20)) {
+            ret = true;
+        }
+    } else if (!CHECK_WEEKEVENTREG(WEEKEVENTREG_09_80) && !CHECK_WEEKEVENTREG(WEEKEVENTREG_23_20)) {
+        ret = true;
+    }
+
+    return ret;
+}
+
+void EnDns_Init(Actor* thisx, PlayState* play) {
+    EnDns* self = (EnDns*)thisx;
+    ZARInfo* zarInfo;
+
+    if (!func_8092D068(self)) {
+        Actor_Kill(&self->actor);
+        return;
+    }
+
+    ActorShape_Init(&self->actor.shape, 0.0f, NULL, 18.0f);
+    zarInfo = Actor_GetObjectZARInfo(&self->actor, play);
+    FUN_0046bf14(zarInfo, play, &self->skelAnime, ZARInfo_GetCMBByIndex(zarInfo, 0, 1), self->actor.unk_17C,
+                 (struct AnimationHeader*)-1, self->jointTable, self->morphTable, KINGS_CHAMBER_DEKU_GUARD_LIMB_MAX);
+    SkelAnime_SetFaceAnimations(self->faceAnims, &self->skelAnime, 0, -1, -1);
+    FUN_001f4fec(&self->actor, play, &self->model, 2, 0);
+    thisx->unk_020[0] |= 8;
+    self->animIndex = EN_DNS_ANIM_NONE;
+    EnDns_ChangeAnim(self, EN_DNS_ANIM_WALK);
+    Collider_InitAndSetCylinder(play, &self->collider, &self->actor, &sEnDnsCylinderInit);
+    CollisionCheck_SetInfo2(&self->actor.colChkInfo, DamageTable_Get(0x16), &sEnDnsColChkInfoInit);
+    Actor_SetScale(&self->actor, 0.01f);
+    thisx->attentionRangeType = ATTENTION_RANGE_0;
+    thisx->gravity = -0.8f;
+    self->unk_2D2 = 0;
+    self->unk_2C6 = 0;
+    SubS_SetOfferMode(&self->unk_2C6, SUBS_OFFER_MODE_ONSCREEN, SUBS_OFFER_MODE_MASK);
+    self->unk_2C6 |= (0x40 | 0x10);
+    self->unk_2C6 |= 0x200;
+    if (CHECK_WEEKEVENTREG(WEEKEVENTREG_09_80)) {
+        self->unk_2FC = 1;
+    } else {
+        self->unk_2FC = 0;
+    }
+    self->actionFunc = func_8092D1B8;
+    CLEAR_EVENTINF(EVENTINF_15);
+    CLEAR_EVENTINF(EVENTINF_16);
+}
 
 void func_8092D1B8(EnDns* self, PlayState* play) {
     Player* player = GET_PLAYER(play);

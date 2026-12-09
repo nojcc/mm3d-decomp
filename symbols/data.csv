@@ -49,9 +49,12 @@ vaddr,name,unit
 0066c26c,D_8097EAE4,src/game/effects/Effect_Ss_Kakera/z_eff_ss_kakera
 0066d09c,sScores,src/game/effects/Effect_Ss_Extra/z_eff_ss_extra
 0066e7e4,sInitChain,src/game/actors/Elf_Msg2/z_elf_msg2
+0066fe04,sEnAniInitChain,
+0066fe0c,sEnAniCylinderInit,
 00670788,sEnBabaAnimationInfo,
 00670ee0,gBigOctoIdleAnim,
 0067186c,sEnBombers2TextIds,
+00671984,sEnBomjimaCylinderInit,
 0067205c,D_8091D324,
 00672b70,sEnDaiAnimationInfo,
 00672d0c,sEnDaikuTextIds,
@@ -61,6 +64,8 @@ vaddr,name,unit
 006730a4,sDustPrimColor,
 006730a8,sDustEnvColor,
 006733e8,sEnDgAnimationInfo,
+00674330,sEnDnsCylinderInit,
+00674368,sEnDnsColChkInfoInit,
 00674374,sEnDnsAnimationInfo,
 00674eb4,sEnDs2nAnimationInfo,
 00674ef4,sTextIds,src/game/actors/En_Dt/z_en_dt
@@ -93,6 +98,9 @@ vaddr,name,unit
 0067a930,D_801AE194,src/game/z_en_item00
 0067abb8,sSphereInit,src/game/actors/En_Jc_Mato/z_en_jc_mato
 0067abf0,sDamageTable,src/game/actors/En_Jc_Mato/z_en_jc_mato
+0067ac40,sEnJgCylinderInit,
+0067ac78,sEnJgColChkInfoInit,
+0067ac84,sEnJgAnimationInfo,
 0067aef8,sIsAttacking,src/game/actors/En_Jso/z_en_jso
 0067aefc,sIsPlayerLockedOn,src/game/actors/En_Jso/z_en_jso
 0067b2d4,sKaizokuTextIds,
@@ -125,6 +133,9 @@ vaddr,name,unit
 0067d3a8,sCylinderInit,src/game/actors/En_Minislime/z_en_minislime
 0067d3e0,sDamageTable,src/game/actors/En_Minislime/z_en_minislime
 0067d7e8,sReactionTextIds,src/game/z_face_reaction
+0067eee4,sEnInsectInitInsectFlags,
+0067eeec,sEnInsectJntSphInit,
+0067eefc,sEnInsectInitChain,
 0067f044,sCylinderInit,src/game/actors/En_M_Fire1/z_en_m_fire1
 0067f52c,sEnNiwRunningAngles,
 0067f844,sEnOssanObjectIds,
@@ -137,6 +148,13 @@ vaddr,name,unit
 0067f958,gOctorokHitAnim,
 0067faa4,_ZGVD_80BF7018,src/game/actors/En_Osk/z_en_osk
 0067ff84,sEnPameraAnimationInfo,
+00680244,sEnPeehatCylinderInit,
+0068027c,sEnPeehatSphereInit,
+006802b4,sEnPeehatTrisInit,
+006802c4,sDamageTable,src/game/actors/En_Peehat/z_en_peehat
+006802e4,sColChkInfoInit1,src/game/actors/En_Peehat/z_en_peehat
+006802ee,sColChkInfoInit2,src/game/actors/En_Peehat/z_en_peehat
+006802f8,sEnPeehatInitChain,
 00681504,sDustPrimColor,src/game/actors/En_Pp/z_en_pp
 00681508,sDustEnvColor,src/game/actors/En_Pp/z_en_pp
 006815ac,sEnPpAnimations,
@@ -151,6 +169,7 @@ vaddr,name,unit
 00683cd8,sEnSthCylinderInit,
 00683fd0,sEnSuttariAnimationInfo,
 0068412a,sEnSuttariScheduleScript,
+00684460,sEnSyatekiDekunutsAnimationInfo,
 006848c0,sEnSyatekiOkutaAnimationInfo,
 00684a0c,D_00684A0C,
 006854b8,sDamageTable,src/game/actors/En_Tanron6/z_en_tanron6
@@ -182,6 +201,7 @@ vaddr,name,unit
 006885a4,sInitChain,src/game/actors/Item_B_Heart/z_item_b_heart
 006886a4,D_801F4E74,
 006890a0,sIChainHandlers,
+00689e28,sObjArmosInitChain,
 00689fe4,D_80AE9894,src/game/actors/Obj_Bigicicle/z_obj_bigicicle
 00689fe8,D_80AE9898,src/game/actors/Obj_Bigicicle/z_obj_bigicicle
 00689fec,sInitChain,src/game/actors/Obj_Bigicicle/z_obj_bigicicle
@@ -233,6 +253,7 @@ vaddr,name,unit
 0078aacc,sEffectContext,src/game/z_effect
 0079a9e0,sEffectVelocity,
 0079a9ec,sEffectAccel,
+0079aa58,sEnJgDamageTable,
 0079b6a8,D_80BF7018,src/game/actors/En_Osk/z_en_osk
 0079b82c,sEnSnowmanDustVelocity,
 0079b9e4,D_80896B44,

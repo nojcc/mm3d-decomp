@@ -16,6 +16,9 @@
  * EnTest7_ArriveCsPart1 sets the camera's at to the actor's position without mm's + 40.0f on y, and moves on to
  * EnTest7_ArriveCsPart2 without clearing OWL_WARP_FLAGS_DRAW_LENS_FLARE; its sound is MM3D's 0x10001C5.
  * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6).
+ * EnTest7_ArriveCsPart2 plays the same 0x10001C5 (mm's NA_SE_PL_WARP_WING_ROLL_2 - SFX_FLAG), sets windCapsule.unk_04
+ * to (105 - timer) * 2.0f / 3.0f and moves on after 105 (mm's 70 - timer, after 70), turns the wind capsule by 0x1F40
+ * (mm's 0x2EE0), and above 11 sets yScale from xzScale (mm repeats the expression).
  */
 #include "game/actors/En_Test7/z_en_test7.h"
 
@@ -164,6 +167,40 @@ void EnTest7_ArriveCsPart3(EnTest7* self, PlayState* play) {
         player->stateFlags1 &= ~PLAYER_STATE1_20;
         player->stateFlags1 &= ~PLAYER_STATE1_20000000;
         Actor_Kill(&self->actor);
+    }
+}
+
+void EnTest7_ArriveCsPart2(EnTest7* self, PlayState* play) {
+    Player* player = GET_PLAYER(play);
+    Player* player2 = GET_PLAYER(play);
+    Vec3f featherPos;
+
+    Actor_PlaySfx_Flagged(&self->actor, NA_SE_PL_WARP_WING_ROLL_2);
+
+    CopyF32(&featherPos.x, &self->actor.world.pos.x);
+    CopyF32(&featherPos.y, &self->actor.world.pos.y);
+    CopyF32(&featherPos.z, &self->actor.world.pos.z);
+
+    EnTest7_AddAndChooseFeather(play, self->feathers, &featherPos, true);
+    EnTest7_AddAndChooseFeather(play, self->feathers, &featherPos, true);
+
+    self->windCapsule.unk_04 = (105 - self->timer) * 2.0f / 3.0f;
+    if (self->timer > 105) {
+        self->actionFunc = EnTest7_ArriveCsPart3;
+    }
+
+    if (self->windCapsule.unk_04 > 11.0f) {
+        f32 temp = self->windCapsule.unk_04 - 11.0f;
+
+        self->windCapsule.xzScale = ((-0.35f * temp) / 19.0f) + 0.4f;
+        self->windCapsule.yScale = self->windCapsule.xzScale;
+        self->windCapsule.yaw += 0x1F40;
+    } else {
+        player2->actor.draw = self->playerDrawFunc;
+        self->windCapsule.unk_00 = self->windCapsule.unk_04;
+        self->windCapsule.xzScale = ((self->windCapsule.unk_04 * -0.29999998f) / 11.0f) + 0.7f;
+        self->windCapsule.yScale = ((self->windCapsule.unk_04 * -0.29999998f) / 11.0f) + 0.7f;
+        player->stateFlags2 &= ~PLAYER_STATE2_20000000;
     }
 }
 }
