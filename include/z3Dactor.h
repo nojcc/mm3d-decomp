@@ -343,6 +343,7 @@ typedef struct AnimationSpeedInfo {
 #define ACTOR_EN_BOM_CHU 0x4F
 #define ACTOR_EN_ITEM00 0xE
 #define ACTOR_DM_HINA 0xDC // mm's 0x140 (func_808B9B30)
+#define ACTOR_EN_RD 0x3C   // EnRd_UpdateParentForOtherRedeads's search
 #define ACTOR_EN_ELF 0x10
 #define ACTOR_EN_SW 0x40        // mm's 0x50
 #define ACTOR_EN_MKK 0xFF       // mm's 0x164
@@ -373,6 +374,8 @@ typedef struct AnimationSpeedInfo {
 #define ACTOR_FLAG_LOCK_ON_DISABLED (1 << 27) // cannot be locked onto
 
 #define TATL_HINT_ID_STALCHILD 0x55
+#define TATL_HINT_ID_REDEAD 0x2A
+#define TATL_HINT_ID_GIBDO 0x2D
 #define TATL_HINT_ID_NONE 0xFF
 
 // An actor with dynamic collision (a platform, a block); the N64 game's DynaPolyActor, laid out as

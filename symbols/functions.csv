@@ -854,6 +854,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 002e32b8,EnMa4_DialogueHandler,,,
 002e41c8,EnMaruta_InPositionWhole,,,
 002e4434,func_80A6F9DC,,,
+002e6f40,EnRd_Crouch,,,
 002e9df0,BgUmajump_StopCutscene,,,
 002ea114,EnFz_Damaged,,,
 002ea84c,Math3D_Dist2D,,,
@@ -1044,6 +1045,9 @@ vaddr,name,mangled,candidate,candidate_evidence
 0032226c,func_80B525E0,,,
 00324ac4,EnMaruta_WaitToFlatten,,,
 00326304,EnNnh_Dialogue,,,
+00328940,EnRd_Dead,,,
+00328ac4,EnRd_AttemptPlayerFreeze,,,
+00328cb4,EnRd_Idle,,,
 00329990,func_80995818,,,
 00329e5c,EnSth_Init,,,
 0032ce50,FUN_0032ce50,,func_8088424C,"byte match with this counterpart; ambiguous: 1 zeldaret functions and 2 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
@@ -1189,6 +1193,9 @@ vaddr,name,mangled,candidate,candidate_evidence
 0036473c,EnPoFusen_Pop,,,
 00364a58,func_80B714D8,,,
 00364af0,func_80B70FF8,,,
+00365558,EnRd_Pirouette,,,
+003656d0,FUN_003656d0,,EnRd_ClappingDance,same code as FUN_003d49ac; mm's EnRd_SquattingDance and EnRd_ClappingDance have the same body
+00365918,EnRd_RiseFromCoffin,,,
 00367638,EnRz_Update,,,
 00367d70,func_8099599C,,,
 00367e1c,func_80995A30,,,
@@ -1432,6 +1439,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 003d4320,func_80B71314,,,
 003d4340,func_80B7114C,,,
 003d4444,func_80B71EA8,,,
+003d49ac,FUN_003d49ac,,EnRd_SquattingDance,same code as FUN_003656d0; mm's EnRd_SquattingDance and EnRd_ClappingDance have the same body
 003d52b4,FUN_003d52b4,,func_80995DC4,"byte match with this counterpart; ambiguous: the game has two byte-identical copies (0x2B72F4 and 0x3D52B4), both mm's func_80995DC4 (at the end of the animation, func_80994DA8); 0x2B6FF8 sets 0x2B72F4 as the action and MM3D's func_80994DA8 sets 0x3D52B4, and no placed caller, table or literal pool names either yet"
 003d5cf8,EnTalkGibud_TurnAwayAndShakeHead,,,
 003da870,EnFsn_UpdateCursorPos,,,
@@ -1542,6 +1550,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 003fe42c,EnInsect_Draw,,,
 003fffe4,func_80BD8B70,,,
 00400a60,func_80B715AC,,,
+004013c4,EnRd_WalkToParent,,,
 004015b4,EnRd_Stunned,
 00402b64,EnSuttari_Init,,,
 00403c98,EnTanron6_Init,,,
@@ -1619,6 +1628,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0042e744,EnNeoReeba_ReturnHome,,,
 00430c6c,func_80B7123C,,,
 00430d5c,func_80B710E4,,,
+00430f64,EnRd_SetupIdle,,,
 00435b80,Horse_IsActive,,,
 00435bfc,Math3D_Dist2DSq,,,
 00435c10,Math3D_RotateXZPlane,,,
@@ -1697,6 +1707,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0045bff4,func_80A4F16C,,,
 0045d368,FUN_0045d368,,,
 0045d990,FUN_0045d990,,EnRailgibud_GrabFail,"byte match with this counterpart; ambiguous: mm's EnRailgibud_GrabFail and EnTalkGibud_GrabFail are the same code and the game has two copies (0x45D990, 0x483338); this one is EnRailgibud's by its layout (headRot 0x12 before the timer, as in mm) and the profile before its animation table (0x681F70, id 0x1C4, mm's 0x235), but no placed caller, table or literal pool names it"
+0045db18,EnRd_EndPirouetteWhenPlayerIsClose,,,
 0045e874,EnSnowman_Draw,,,
 004626d4,EnTanron6_Update,,,
 004647a0,ItemBHeart_Init,,,
@@ -1776,6 +1787,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0048126c,EnRailSkb_Draw,,,
 0048222c,func_80B716A8,,,
 004823c8,func_80B71954,,,
+00482660,FUN_00482660,,EnRd_SetupClappingDance,"sets EN_RD_ACTION_CLAPPING_DANCE and FUN_003656d0, as FUN_004bb83c does with another animation"
 00483338,FUN_00483338,,EnTalkGibud_GrabFail,"byte match with this counterpart; ambiguous: mm's EnRailgibud_GrabFail and EnTalkGibud_GrabFail are the same code and the game has two copies (0x45D990, 0x483338); this one is EnTalkGibud's by its layout (headRot 0xC before the timer, as in mm) and the profile before its animation table (0x684F74, id 0x16B, mm's 0x1DA), but no placed caller, table or literal pool names it"
 00486c38,Play_FillScreen,,,
 00486c6c,Play_SetRespawnData,,,
@@ -1840,6 +1852,8 @@ vaddr,name,mangled,candidate,candidate_evidence
 0049e9a8,EnKendoJs_SpawnLog,,,
 004a3690,FUN_004a3690,,,
 004a36f8,func_80B71DF0,,,
+004a4550,EnRd_SetupWalkToPlayer,,,
+004a4688,EnRd_EndClappingOrSquattingDanceWhenPlayerIsClose,,,
 004a5838,EnTest2_Update,,,
 004a758c,Play_SetCameraAtEyeUp,,,
 004a7668,Play_SetCameraRoll,,,
@@ -1896,6 +1910,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 004b8630,func_80884A40,,,
 004b93a4,EnKendoJs_AwaitFinalMessage,,,
 004b9468,EnKendoJs_SetupMessageStateHandler,,,
+004bb83c,FUN_004bb83c,,EnRd_SetupClappingDance,"sets EN_RD_ACTION_CLAPPING_DANCE and FUN_003656d0, as FUN_00482660 does with another animation"
 004bb8d8,EnRd_SetupStunned,
 004bc028,EnSyatekiWf_Draw,,,
 004bd4c8,Play_SetCameraAtEye,,,
@@ -1998,6 +2013,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 004e033c,MsgEvent_NotebookEvent,,,
 004e0360,MsgEvent_CheckSwitchFlag,,,
 004e03a8,MsgEvent_CheckAfterTime,,,
+004e04f4,FUN_004e04f4,,func_800B715C,"returns GET_PLAYER(play)->stateFlags2 & PLAYER_STATE2_8, as mm's does"
 004e050c,func_808A0E28,
 004e0818,EnSyatekiDekunuts_SetupWaitToEmerge,,,
 004e0a98,Actor_ActorAIsFacingActorB,,,

@@ -134,6 +134,8 @@
 #define NA_SE_EN_PAMET_VOICE 0x100055B
 #define NA_SE_EN_PAMET_WALK 0x100055D
 #define NA_SE_EN_PAMET_CUTTER_OFF 0x1000595
+#define NA_SE_EN_RIZA_WALK 0x1000496
+#define NA_SE_EN_REDEAD_CRY 0x100054C
 
 // The sequence an object's sound plays in (Audio_PlayObjSoundBgm); from zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
 // include/tables/sequence_table.h.
