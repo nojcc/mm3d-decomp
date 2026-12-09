@@ -2236,3 +2236,11 @@ run,address,name,outcome,words_off,reason
 10,00580564,func_809A562C,near_miss,34,"func_809A4E00 (ValidateMove at 0x436414 twice) inlined as in the game, but the game copies this into a second register (fp/sl) for the inlined helper (known blocker) and armcc hoists the sfx literal into fp; also the game calls func_809A54B4 out of line (tail call to 0x31193c) while Init inlines it, so it would need a separate unit; 0x436414 (mm DynaPolyActor_ValidateMove) has no symbols row yet"
 10,0048b788,func_809A500C,near_miss,12,"only the two table pointers (D_809A5BB0 at 0x689E18, D_809A5BB8 at 0x689E20) swap ip/r4; needs Grezzo operand order unk_26E + D_809A5BB0[arg1] (16 off with mm order); temp/temp2 merged, case-6 test reversed and tables defined in the TU change nothing; needs fields unk_26E (0x4CA) and unk_270 (0x4CC)"
 10,004d3464,func_809A500C,skipped,,"wrong counterpart: not Obj_Armos but Obj_Pzlblock func_809A35EC (same code, fields at 0x226/0x228 = mm unk_176/unk_178, tables at 0x68BBA0/0x68BBA8); not byte-identical with 0x48B788; not attempted"
+10,0025f8b8,func_8091E2E0,match,0,
+10,00386a6c,func_8091E9A4,near_miss,27,"only difference: this copied into a second register (mov r6, r4) for the inlined func_8091D6C4 (known blocker); the rest is the pool shift from that one word; try kept in e9a4_try.cpp"
+10,00526fdc,func_8091F3BC,near_miss,26,"hoisted skelAnime base for playSpeed (known blocker; FUN_004f7144 call form is not inlined, 29 off); also the game addresses both static Vec3f tables off one literal (add r6, r2, #12) where armcc loads each, and schedules this+0x400 after the mov; frame constants 12->18, 4->6; try in f3bc.cpp with f3bc_h.h"
+10,005917d4,func_8091ED70,skipped,,not attempted: out of time (hard stop)
+10,00259b14,func_80BA21C4,near_miss,13,r0/r1 swapped between the 0x7F constant and params in both SWITCH_FLAG tests (game: mov r0 #127; bics r0 r0 r1 lsr #9); rest matches incl. inlined func_80BA1C00 and func_80BA1C88; reversed comparisons no help
+10,002d1e64,func_80BA1E30,skipped,,not attempted: out of time (hard stop)
+10,00284cb0,func_80BA2048,skipped,,not attempted: out of time (hard stop)
+10,002acd50,func_80BA1CF8,skipped,,not attempted: out of time (hard stop)

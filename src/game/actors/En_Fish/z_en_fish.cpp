@@ -37,4 +37,17 @@ void func_8091E070(EnFish* self) {
     func_8091D660(self);
     self->unkFunc = func_8091E128;
 }
+
+void func_8091E2E0(EnFish* self) {
+    self->actor.gravity = 0.0f;
+    self->actor.terminalVelocity = 0.0f;
+    self->unk_240 = FUN_001f7488(10, 40);
+    self->updBgCheckInfoFlags = 0;
+    self->unk_26E = 400;
+    self->unk_272 = 400;
+    self->unk_268 = 0;
+    self->unk_26C = 0;
+    func_8091D660(self);
+    self->unkFunc = func_8091E34C;
+}
 }
