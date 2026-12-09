@@ -3,8 +3,29 @@
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Js/z_en_js.c.
  * Function bodies unchanged but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's animation
  * indices. EnJsSkeleton_MorphToLoop, func_80969688 and func_809696EC are
- * static: MM3D inlines them into func_8096A1E8. */
+ * static: MM3D inlines them into func_8096A1E8.
+ * func_80969898 changes to the masks screen (EnJs_ChangeToMaskScreen) where mm opens text 0xFF, so cases
+ * 0x2210 to 0x2212 fall through into case 0x220E; it tests text 0x2215 with a switch where mm compares it. Its
+ * func_809695FC (static: MM3D inlines it) also sets play->unk_C85B, plays ENJS_SFX_ENTER_DUNGEON and fades to
+ * white (transitionType 3, unk_C535 0), and pauses the message with FUN_00606b1c(MessageMgr_Get()->window, 1)
+ * where mm sets msgLength 0 and respawnFlag -2. func_8096933C and func_80969494 are static: MM3D inlines them.
+ */
 #include "game/actors/En_Js/z_en_js.h"
+
+// The masks screen (gUiScreens[UI_SCREEN_10]), as far as func_80969898 writes it.
+struct UiScreenMasks {
+    /* 0x000 */ char unk_000[0x263];
+    /* 0x263 */ u8 unk_263; // set before the Moon's children change to the screen
+};
+
+// MM3D's, where mm opens text 0xFF: the masks screen, changed to after its byte 0x263 is set.
+static inline void EnJs_ChangeToMaskScreen(void) {
+    UiScreenMgr& uiScreenMgr = UiScreenMgr::Get();
+    UiScreenMasks* screen = (UiScreenMasks*)gUiScreens[UI_SCREEN_10];
+
+    screen->unk_263 = true;
+    uiScreenMgr.ChangeScreen(screen);
+}
 
 extern "C" {
 
@@ -94,4 +115,134 @@ void EnJs_Update(Actor* thisx, PlayState* play) {
     }
 }
 #endif
+
+static s32 func_8096933C(s32 arg0) {
+    s32 sp1C;
+
+    switch (arg0) {
+        case 1:
+        case 2:
+        case 3:
+        case 4:
+            sp1C = EnJs_GetRemainingMasks();
+            if ((func_80968E38(arg0) + sp1C) < arg0) {
+                return false;
+            } else {
+                return true;
+            }
+
+        case 5:
+        case 6:
+        case 7:
+        case 8:
+            sp1C = EnJs_GetRemainingMasks();
+            if ((func_80968E38(arg0) + sp1C) < (arg0 - 4)) {
+                return false;
+            } else {
+                return true;
+            }
+
+        default:
+            return false;
+    }
+}
+
+static void func_80969494(EnJs* self, PlayState* play) {
+    func_80968A5C(self);
+    Message_CloseTextbox(play);
+    self->actor.flags &= ~ACTOR_FLAG_TALK;
+    self->actionFunc = func_80969B5C;
+}
+
+static s32 func_809695FC(EnJs* self, PlayState* play) {
+    if (ENJS_GET_EXIT_INDEX(&self->actor) == 0x3F) {
+        return false;
+    }
+    play->transitionTrigger = TRANS_TRIGGER_START;
+    play->nextEntrance = play->setupExitList[ENJS_GET_EXIT_INDEX(&self->actor)];
+    play->unk_C85B = true;
+    Audio_PlaySfx(ENJS_SFX_ENTER_DUNGEON);
+    play->transitionType = TRANS_TYPE_FADE_WHITE;
+    play->unk_C535 = 0;
+    self->actionFunc = func_8096971C;
+    FUN_00606b1c(MessageMgr_Get()->window, 1);
+    return true;
+}
+
+void func_80969898(EnJs* self, PlayState* play) {
+    s32 pad;
+    Player* player = GET_PLAYER(play);
+
+    FUN_004cfab0(&self->skeleton.skelAnime);
+    Math_SmoothStepToS(&self->actor.world.rot.y, self->actor.yawTowardsPlayer, 6, 0x1838, 0x64);
+    self->actor.shape.rot.y = self->actor.world.rot.y;
+    switch (Message_GetState(&play->msgCtx)) {
+        case TEXT_STATE_CHOICE:
+            if (Message_ShouldAdvance(play)) {
+                switch (Message_GetCurrentTextId()) {
+                    case 0x2215:
+                        switch (Message_GetChoiceIndex()) {
+                            case 0:
+                                Audio_PlaySfx_MessageDecide();
+                                Message_ContinueTextbox(play, 0x2217);
+                                break;
+
+                            case 1:
+                                Audio_PlaySfx_MessageCancel();
+                                Message_ContinueTextbox(play, 0x2216);
+                                break;
+
+                            default:
+                                break;
+                        }
+                        break;
+                }
+            }
+            break;
+
+        case TEXT_STATE_EVENT:
+            if (Message_ShouldAdvance(play)) {
+                switch (Message_GetCurrentTextId()) {
+                    case 0x220C:
+                        self->unk_2B8 |= 1;
+                        if (!func_8096933C(ENJS_GET_TYPE(&self->actor))) {
+                            Message_ContinueTextbox(play, 0x220F);
+                        } else {
+                            Message_ContinueTextbox(play, 0x220D);
+                        }
+                        break;
+
+                    case 0x220D:
+                    case 0x2213:
+                        Message_ContinueTextbox(play, Message_GetCurrentTextId() + 1);
+                        break;
+
+                    case 0x2210:
+                    case 0x2211:
+                    case 0x2212:
+                        player->exchangeItemAction = PLAYER_IA_NONE;
+                        FALLTHROUGH;
+                    case 0x220E:
+                        EnJs_ChangeToMaskScreen();
+                        self->actionFunc = func_80969748;
+                        break;
+
+                    case 0x2214:
+                    case 0x2217:
+                        if (!func_809695FC(self, play)) {
+                            func_80969494(self, play);
+                        }
+                        break;
+
+                    default:
+                        func_80969494(self, play);
+                        break;
+                }
+            }
+            break;
+
+        default:
+            break;
+    }
+}
 }

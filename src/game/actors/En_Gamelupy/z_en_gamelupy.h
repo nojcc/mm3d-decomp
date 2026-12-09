@@ -15,6 +15,9 @@ typedef void (*EnGamelupyActionFunc)(struct EnGamelupy*, PlayState*);
 
 #define ACTOR_EN_GAMELUPY 0x163
 
+#define ENGAMELUPY_TYPE_GREEN 0
+#define ENGAMELUPY_TYPE_BLUE 1
+
 typedef struct EnGamelupy {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ char unk_1F8[0x58];

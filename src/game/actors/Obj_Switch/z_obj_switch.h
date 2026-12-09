@@ -72,6 +72,23 @@ void ObjSwitch_FloorSwitchPushDown(ObjSwitch* self, PlayState* play);           
 void ObjSwitch_FloorSwitchDown(ObjSwitch* self, PlayState* play);                 // 0x25FC74
 void ObjSwitch_FloorSwitchRiseUpInit(ObjSwitch* self);                            // 0x386BE8
 void ObjSwitch_FloorSwitchRiseUp(ObjSwitch* self, PlayState* play);               // 0x28900C
+void ObjSwitch_FloorSwitchUpInit(ObjSwitch* self);                                // 0x386BB8
+void ObjSwitch_EyeSwitchUnfrozen(ObjSwitch* self, PlayState* play);               // 0x34595C
+void ObjSwitch_EyeSwitchOpenInit(ObjSwitch* self);                                // 0x386BD0
+void ObjSwitch_EyeSwitchOpen(ObjSwitch* self, PlayState* play);                   // 0x288E50
+void ObjSwitch_EyeSwitchClosing(ObjSwitch* self, PlayState* play);                // 0x2D2158
+void ObjSwitch_EyeSwitchClosed(ObjSwitch* self, PlayState* play);                 // 0x25FDD0
+void FUN_003c1634(ObjSwitch* self);                                               // 0x3C1634
+void ObjSwitch_EyeSwitchOpening(ObjSwitch* self, PlayState* play);                // 0x2AE560
+void ObjSwitch_CrystalSwitchOffInit(ObjSwitch* self);                             // 0x3C1624
+void ObjSwitch_CrystalSwitchOff(ObjSwitch* self, PlayState* play);                // 0x2AE404
+void ObjSwitch_CrystalSwitchTurnOn(ObjSwitch* self, PlayState* play);             // 0x3EC90C
+void ObjSwitch_CrystalSwitchOn(ObjSwitch* self, PlayState* play);                 // 0x288F00
+void ObjSwitch_CrystalSwitchTurnOff(ObjSwitch* self, PlayState* play);            // 0x3EC990
+void ObjSwitch_LargeFloorSwitchUpInit(ObjSwitch* self);                           // 0x4185FC
+void ObjSwitch_LargeFloorSwitchUp(ObjSwitch* self, PlayState* play);              // 0x314C24
+void ObjSwitch_LargeFloorSwitchDown(ObjSwitch* self, PlayState* play);            // 0x2D24D0
+void ObjSwitch_LargeFloorSwitchRiseUp(ObjSwitch* self, PlayState* play);          // 0x314D10
 
 #ifdef __cplusplus
 }

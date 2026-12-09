@@ -42,9 +42,13 @@ typedef struct Boss04 {
     /* 0x6CA */ s16 unk_2D6;
     /* 0x6CC */ s16 unk_2D8;
     /* 0x6CE */ s16 unk_2DA;
-    /* 0x6D0 */ char unk_6D0[0x418];
+    /* 0x6D0 */ char unk_6D0[0x4];
+    /* 0x6D4 */ s16 unk_2E0;
+    /* 0x6D6 */ s16 unk_2E2;
+    /* 0x6D8 */ Vec3f unk_2E4[16]; // the eyeballs' places, by EnTanron2's params
+    /* 0x798 */ char unk_798[0x350];
     /* 0xAE8 */ s16 unk_6F4;
-    /* 0xAEA */ char unk_AEA[0x2];
+    /* 0xAEA */ s16 unk_6F6; // the eyeballs left
     /* 0xAEC */ f32 unk_6F8;
     /* 0xAF0 */ f32 unk_6FC;
     /* 0xAF4 */ f32 unk_700;

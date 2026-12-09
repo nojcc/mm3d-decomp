@@ -8,10 +8,11 @@
  * and 14.5 (mm's 21 and 16). EnSnowman_Melt fades both skeletons' models (FUN_001e4d54, FUN_005e7cdc) as the timer
  * runs down, its smoke steps are for 30 frames a second (from 57, 1/18 and 2/3 of mm's scale step), and scale.z copies
  * scale.x. EnSnowman_SetupCombine gives the combine 600 frames (mm's 400, scaled to 30 frames a second).
- * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6).
- * EnSnowman_SetupReadySnowball, EnSnowman_SetupSubmerge, EnSnowman_Emerge, EnSnowman_Idle, EnSnowman_Submerge and
- * EnSnowman_Damaged update the skeleton with FUN_004cfab0 and take Animation_GetLastFrame as FUN_00240c08(skel, index),
- * and EnSnowman_SetupSubmerge's Animation_Change is FUN_0048e844 (the animation by handle).
+ * sEnSnowmanDustVelocity is built by a constructor at start-up (Vec3fCtor; the file's static constructor,
+ * docs/compiler.md). CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING
+ * section 6). EnSnowman_SetupReadySnowball, EnSnowman_SetupSubmerge, EnSnowman_Emerge, EnSnowman_Idle,
+ * EnSnowman_Submerge and EnSnowman_Damaged update the skeleton with FUN_004cfab0 and take Animation_GetLastFrame as
+ * FUN_00240c08(skel, index), and EnSnowman_SetupSubmerge's Animation_Change is FUN_0048e844 (the animation by handle).
  * EnSnowman_SetupReadySnowball and EnSnowman_SetupSubmerge are defined before their callers: MM3D inlines them in
  * EnSnowman_Emerge, EnSnowman_Idle and EnSnowman_Damaged, and calls them out of line elsewhere. EnSnowman_SetupIdle and
  * EnSnowman_SetupDead are static: MM3D inlines them. EnSnowman_SetupIdle idles for 90 frames (mm's 60).
@@ -23,7 +24,7 @@
 
 extern "C" {
 
-extern Vec3f sEnSnowmanDustVelocity;
+static Vec3fCtor sEnSnowmanDustVelocity(0.0f, 1.5f, 0.0f);
 static Color_RGBA8 sEnSnowmanDustPrimColor = { 250, 250, 250, 255 };
 
 static Color_RGBA8 sEnSnowmanDustEnvColor = { 180, 180, 180, 255 };

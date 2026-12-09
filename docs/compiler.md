@@ -315,20 +315,106 @@ What still blocks guarded functions:
   be in the unit, from C that references it: a matched or `NON_MATCHING` function, or the
   existing data. `EnInsect_Dig`'s guard is at `0x67EEE8`, +4 from `sInitInsectFlags`, which only
   `EnInsect_Init` reads.
-- **Statics of inline functions shared across files** (guards from `0x6B08BC` up, the 27 that
-  many units call: message and singleton getters, the identity matrix `Matrix_RotateYS`'s
-  `MTXMODE_NEW` path copies). armcc gives such a static its own COMDAT sections
-  (`.data__ZZ...`, `.bss__ZZ...`) with a global symbol; `compile.py` places only `.data`,
-  `.constdata`, `.bss` and `i.*` sections, and a singleton with a destructor also registers it
-  through `__aeabi_atexit`, which the game NOPs the same way.
-- **A file-scope dynamic initialiser** (`sEnSnowmanDustVelocity`, En_Tite's `D_80896B44`: .bss
-  objects with no guard) runs from the C++ static-constructor table, which `compile.py` does not
-  build; those units declare the object `extern` and name it in `symbols/data.csv`.
+
+Two kinds of static that once blocked guarded functions are built now, each in its own section below:
+statics of inline functions shared across files, and file-scope objects built by a constructor.
 
 ```bash
 sh build/work/wo.sh FILE.cpp SYM 0xADDR SIZE   # a guarded function scores 2 words off per static
                                                # (the blx and the NOP) until it is linked
 ```
+
+### Statics of inline functions shared across files
+
+The guards from `0x6B08BC` to `0x6B0B4C`, at the end of `.data`, belong to statics of inline functions that
+many files call (27 guards; the other guards are each in one file's `.data`). armcc gives such a static
+COMDAT sections of its own, named after its mangled name, with global symbols: `.data__ZZ<...>` holds the
+guard (`_ZGVZ<...>`, 4 bytes) and the object too if it is 4 bytes or less (`_ZZ<...>`), `.bss__ZZ<...>`
+holds a larger object. Every file that calls the inline function has a copy of the group, and the link
+keeps one.
+
+`compile.py` places them like a file's data ([`build_pipeline.md`](./build_pipeline.md#data-units)), with
+these differences:
+
+- the objects are named in `symbols/data.csv` with **no unit** (they belong to no one file), by their
+  mangled names: `006b0a34,_ZGVZN11UiScreenMgr3GetEvE9sInstance,`;
+- a group is placed **once**: GNU `ld`, like armlink, keeps the copy from the object it reads first and
+  discards the others, so `compile.py` names in `code.ld` the copy of the object that `code.ld` names first
+  (the rule it follows for armcc's `__ARM_common_*` helpers), and stops if the copies disagree on address
+  or size;
+- `.data__ZZ` is checked against the game's bytes like `.data`; `.bss__ZZ` is checked for its place only.
+
+A singleton whose class has a destructor registers it at its first use with
+`__aeabi_atexit(&object, destructor, &__dso_handle)`. In the game `__aeabi_atexit` (`0x303498`) is
+`bx lr`, so armlink's `--inline` made every such call a NOP, as it did `__cxa_guard_release`'s; the
+call sites read `ldr r0, =object; ldr r2, =0x100000; ldr r1, =destructor; nop`. Both names are in the
+symbol files (`__aeabi_atexit` in `symbols/functions.csv`; `__dso_handle`, the image's base `0x100000`,
+in `symbols/data.csv`), and the linker inlining ([`build_pipeline.md`](./build_pipeline.md#linker-inlining))
+does the rest.
+
+The C form is a class with a static member function that holds the static, as Grezzo's singletons must
+have been written:
+
+```cpp
+class UiScreenMgr {
+public:
+    static UiScreenMgr& Get() {
+        static UiScreenMgr sInstance;
+        return sInstance;
+    }
+    UiScreenMgr() {
+    }
+    ~UiScreenMgr(); // 0x1DF7D8, `bx lr`
+    ...
+};
+```
+
+The form matters for an empty class: with the empty inline constructor and the getter as a member, b82
+loads the object's address before `__dso_handle` and the destructor, as the game does; a free inline
+getter, or no constructor, loads it last (3 words off in `func_80BEE274`). A class whose constructor is out
+of line (`SeqPlayerMgr`) passes the object to it first either way.
+
+| Guard | Sites (functions) | Object | Constructor, destructor | In the C |
+|---|---|---|---|---|
+| `0x6B0A30` | 16 (16) | `0x7CB2D0` | `0x1CA47C`, `0x1CA5AC` | |
+| `0x6B0A34` | 100 (76) | `0x6B0A38`, an empty class | inline, `0x1DF7D8` | `UiScreenMgr::Get()` (`include/z3Dui.h`): touch-screen changes |
+| `0x6B0A3C` | 137 (109) | `0x7CB49C` | `0x1E0FE8`, `0x1E1030` | `SeqPlayerMgr::Get()` (`include/z3Daudio.h`): where mm issues `SEQCMD_*` |
+| `0x6B0A40` | 62 (36) | `0x7CBE1C` | `0x1E1108`, `0x1E1174` | |
+| `0x6B0A44` | 5 (5) | `0x7CD980` | `0x179C74`, `0x1634E4` | |
+| `0x6B0A48` | 32 (18) | `0x7CDB30` | `0x1D5318`, `0x1D5348` | |
+| `0x6B0A4C` | 39 (32) | `0x6B0A50`, an empty class | inline, `0x150294` | |
+| `0x6B0AB4` | 11 (11) | `0x7CDB98` | none: six floats (two unit vectors) | |
+| `0x6B0ABC` | 59 (56) | `0x7CDBD4` | none: a 3x4 identity matrix | |
+| `0x6B0AC0` | 6 (6) | `0x7CDC04` | none: a 4x4 identity matrix | |
+| `0x6B0AC4` | 10 (9) | `0x7CDC44` | none: a 3x4 identity matrix | |
+| `0x6B0AEC` | 8 (8) | `0x7CDC74` | inline, `0x143760` | |
+| `0x6B0B00` | 77 (76) | `0x7CDC9C` | `0x1694E0`, `0x169534` | |
+| `0x6B0B48` | 25 (23) | `0x7CDD68` | `0x17F6D0`, `0x17F748` | |
+| `0x6B0B4C` | 63 (53) | `0x7CE458` | `0x1F25B8`, `0x1F2674` | |
+
+The other twelve (`0x6B08BC` to `0x6B098C`, `0x6B0AAC`, `0x6B0AB0`, `0x6B0AB8`) have one to three sites
+each, all in engine code; they may be statics of one file's inline functions.
+
+### File-scope dynamic initialisers
+
+A file-scope object built by a constructor (`static Vec3fCtor sEnSnowmanDustVelocity(0.0f, 1.5f, 0.0f);`)
+has no guard: armcc builds it in a static-constructor function of the file, `__sti___<n>_<file>_<hash>`
+(`__sti___16_z_en_snowman_cpp_2df35dae`; the hash stays the same when the file's contents or directory
+change), in a section `i.__sti___...` like any function, and puts a pointer to it in the file's
+`.init_array` (one word, relocated `R_ARM_TARGET1`). At start-up `__cpp_initialize__aeabi_` (`0x1009E0`)
+calls every entry of the game's table, 144 self-relative words from `0x64AAE8` to `0x64AD28`, in link order
+(not address order). The game's static constructors sit together from about `0x618A48` to `0x61B800`,
+after its other code.
+
+`compile.py` places both:
+
+- the `__sti___` function by its name in `symbols/functions.csv`, like any function
+  (`0061a054,__sti___16_z_en_snowman_cpp_2df35dae`);
+- the `.init_array` word at the table entry that points to that function's address, linked with
+  `--target1-rel` so that `ld` writes it self-relative as armlink did, and checked like `.data`.
+
+The object itself is in the unit's `.bss`, named with the unit. `sEnSnowmanDustVelocity` (constructor
+`0x61A054`) and En_Tite's `D_80896B44` (`0x6191D8`, in `z_en_tite_4.cpp`) are defined this way.
 
 ## Thumb code and the runtime library
 

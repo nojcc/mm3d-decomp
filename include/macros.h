@@ -32,6 +32,7 @@
 #define TRUNCF_BINANG(f) (s16)(s32)(f)
 #define DEG_TO_BINANG(degrees) TRUNCF_BINANG((degrees) * (0x8000 / 180.0f))
 #define DEG_TO_BINANG_ALT(degrees) TRUNCF_BINANG(((degrees) / 180.0f) * 0x8000)
+#define DEG_TO_BINANG_ALT3(degrees) ((degrees) * (0x8000 / 180.0f))
 #define BINANG_SUB(a, b) ((s16)(a - b))
 #define BINANG_ROT180(angle) ((s16)(angle + 0x8000))
 #define DOTXYZ(vec1, vec2) ((vec1.x) * (vec2.x) + (vec1.y) * (vec2.y) + (vec1.z) * (vec2.z))

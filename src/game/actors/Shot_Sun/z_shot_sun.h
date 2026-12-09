@@ -25,8 +25,9 @@ typedef struct ShotSun {
     /* 0x25A */ s16 timer;
 } ShotSun;
 
-void ShotSun_TriggerFairy(ShotSun* self, PlayState* play); // 0x345028
-void ShotSun_SpawnFairy(ShotSun* self, PlayState* play);   // 0x2AAFAC
+void ShotSun_TriggerFairy(ShotSun* self, PlayState* play);   // 0x345028
+void ShotSun_SpawnFairy(ShotSun* self, PlayState* play);     // 0x2AAFAC
+void ShotSun_UpdateHyliaSun(ShotSun* self, PlayState* play); // 0x58B574
 
 #ifdef __cplusplus
 }

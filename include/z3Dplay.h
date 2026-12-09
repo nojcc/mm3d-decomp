@@ -129,6 +129,14 @@ typedef struct ObjectContext {
     /* 0x4 */ ObjectEntry slots[1]; // the array runs on; MM3D's slot count is not known
 } ObjectContext;
 
+// zeldaret/mm's z_obj_hunsui.c: which of the two fountain kinds have a spawned ObjHunsui. MM3D keeps it in
+// PlayState (D_80B9DED8).
+typedef struct ObjHansuiBssStruct {
+    /* 0x0 */ u8 unk_00;
+    /* 0x1 */ u8 unk_01;
+    /* 0x2 */ u8 unk_02;
+} ObjHansuiBssStruct; // size = 0x3
+
 typedef struct PlayState {
     /* 0x0000 */ GameState state;
     /* 0x0094 */ char unk_0094[0xA4];
@@ -159,11 +167,15 @@ typedef struct PlayState {
     /* 0x8668 */ int16_t minigamePoints; // mm's interfaceCtx.minigamePoints (EffectSsExtra_Update)
     /* 0x866A */ char unk_866A[0x8];
     /* 0x8672 */ int16_t aButtonAlpha; // PlayActionIcon_Update fades the A button toward it; not run
-    /* 0x8674 */ char unk_8674[0x22];
+    /* 0x8674 */ char unk_8674[0x1A];
+    /* 0x868E */ u8 minigameState; // mm's interfaceCtx.minigameState: MINIGAME_STATE_*
+    /* 0x868F */ char unk_868F[0x7];
     /* 0x8696 */ u16 perfectLettersOn; // mm's interfaceCtx.perfectLettersOn
     /* 0x8698 */ char unk_8698[0x14];
     /* 0x86AC */ u16 gameOverState; // mm's gameOverCtx.state, where EnItem00_Update reads it (read, not run)
-    /* 0x86AE */ char unk_86AE[0x58];
+    /* 0x86AE */ char unk_86AE[0x6];
+    /* 0x86B4 */ Vec3f sunPos; // mm's envCtx.sunPos (ShotSun_UpdateHyliaSun)
+    /* 0x86C0 */ char unk_86C0[0x46];
     /* 0x8706 */ uint8_t changeLightNextConfig; // mm's envCtx.changeLightNextConfig (func_80966BF4)
     /* 0x8707 */ uint8_t changeLightEnabled;    // mm's envCtx.changeLightEnabled
     /* 0x8708 */ uint16_t changeLightTimer;     // mm's envCtx.changeLightTimer
@@ -181,7 +193,9 @@ typedef struct PlayState {
     /* 0x8809 */ uint8_t light1Color[3]; // mm's envCtx.lightSettings.light1Color
     /* 0x880C */ char unk_880C[0x3];
     /* 0x880F */ uint8_t light2Color[3]; // mm's envCtx.lightSettings.light2Color
-    /* 0x8812 */ char unk_8812[0x127];
+    /* 0x8812 */ char unk_8812[0x1A];
+    /* 0x882C */ u8 timeSeqState; // mm's envCtx.timeSeqState: TIMESEQ_*
+    /* 0x882D */ char unk_882D[0x10C];
     /* 0x8939 */ u8 unk_8939; // MM3D's: EnTest7_WarpCsPart5 clears it after Play_DisableMotionBlur
     /* 0x893A */ char unk_893A[0xAFE];
     /* 0x9438 */ ObjectContext objectCtx; // SubS_GetObjectSlot passes it to Object_GetSlot
@@ -191,7 +205,9 @@ typedef struct PlayState {
     /* 0xC263 */ u8 roomType; // mm's roomCtx.curRoom.type: ROOM_TYPE_* (EnKusa_Update)
     /* 0xC264 */ char unk_C264[0x1];
     /* 0xC265 */ u8 lensMode; // mm's roomCtx.curRoom.lensMode: LENS_MODE_*
-    /* 0xC266 */ char unk_C266[0x1D6];
+    /* 0xC266 */ char unk_C266[0x5E];
+    /* 0xC2C4 */ int8_t prevRoomNum; // mm's roomCtx.prevRoom.num, the room left last
+    /* 0xC2C5 */ char unk_C2C5[0x177];
     /* 0xC43C */ s32 (*grabPlayer)(struct PlayState* play, struct Player* player, s32 arg2); // MM3D's third argument
     /* 0xC440 */ s32 (*tryPlayerCsAction)(struct PlayState* play, struct Player* player, s32 csAction); // Player's
     /* 0xC444 */ char unk_C444[0x18];
@@ -227,16 +243,22 @@ typedef struct PlayState {
     /* 0xC858 */ u8 curSpawn;
     /* 0xC859 */ char unk_C859[0x1];
     /* 0xC85A */ uint8_t transitionMode; // Play_Draw draws transitionCtx in 3 and 0xB
-    /* 0xC85B */ char unk_C85B[0x5];
+    /* 0xC85B */ u8 unk_C85B;            // MM3D's: set with the transition func_80969898 (En_Js) starts; not in mm
+    /* 0xC85C */ char unk_C85C[0x4];
     /* 0xC860 */ TransitionContext transitionCtx;
     /* 0xCA98 */ char unk_CA98[0x14];
     /* 0xCAAC */ TransitionFade transitionFadeFlash; // drawn by TransitionFade_Draw after the transition
     /* 0xCAB8 */ char unk_CAB8[0x290];
     /* 0xCD48 */ f32 kafeiControlStickMagnitude; // where MM3D keeps EnTest3's file-level sKafeiControlStickMagnitude
     /* 0xCD4C */ s16 kafeiControlStickAngle;     // where MM3D keeps EnTest3's file-level sKafeiControlStickAngle
-    /* 0xCD4E */ char unk_CD4E[0x22];
+    /* 0xCD4E */ char unk_CD4E[0x4];
+    /* 0xCD52 */ s8 sakonHideoutPhase; // where MM3D keeps EnTest3's file-level sSakonHideoutPhase
+    /* 0xCD53 */ char unk_CD53[0x1D];
     /* 0xCD70 */ s32 unk_CD70; // where MM3D keeps BgSinkaiKabe's file-level sCurrentPythonIndex, the next Deep Python's
-    /* 0xCD74 */ char unk_CD74[0x18];
+    /* 0xCD74 */ char unk_CD74[0x8];
+    /* 0xCD7C */ s32 D_809C6100; // where MM3D keeps EnBomBowlMan's file-level D_809C6100
+    /* 0xCD80 */ s32 D_809C6104; // where MM3D keeps EnBomBowlMan's file-level D_809C6104
+    /* 0xCD84 */ char unk_CD84[0x8];
     /* 0xCD8C */ s16 rotSpeedXtarget; // where MM3D keeps EnKusa's file-level rotSpeedXtarget
     /* 0xCD8E */ s16 rotSpeedX;       // where MM3D keeps EnKusa's file-level rotSpeedX
     /* 0xCD90 */ s16 rotSpeedYtarget; // where MM3D keeps EnKusa's file-level rotSpeedYtarget
@@ -247,7 +269,13 @@ typedef struct PlayState {
     /* 0xCDC0 */ s32 unk_CDC0; // where MM3D keeps EnLookNuts's file-level D_80A6862C, a guard has caught the player
     /* 0xCDC4 */ char unk_CDC4[0x8];
     /* 0xCDCC */ s32 unk_CDCC; // where MM3D keeps EnGuardNuts's file-level D_80ABBE20, the guards' shared state
-    /* 0xCDD0 */ char unk_CDD0[0xE];
+    /* 0xCDD0 */ s16 ishiThrownXRotationVel; // where MM3D keeps EnIshi's file-level sIshiThrownXRotationVel
+    /* 0xCDD2 */ s16 ishiThrownYRotationVel; // where MM3D keeps EnIshi's file-level sIshiThrownYRotationVel
+    /* 0xCDD4 */ s16 D_80A1D3F8; // where MM3D keeps ObjFlowerpot's file-level D_80A1D3F8, the thrown pot's x spin
+    /* 0xCDD6 */ s16 D_80A1D3FC; // where MM3D keeps ObjFlowerpot's file-level D_80A1D3FC, the thrown pot's y spin
+    /* 0xCDD8 */ s16 D_80A1D400; // where MM3D keeps ObjFlowerpot's file-level D_80A1D400, the pots' count
+    /* 0xCDDA */ u8 D_80A1D404;  // where MM3D keeps ObjFlowerpot's file-level D_80A1D404, sway not yet set
+    /* 0xCDDB */ char unk_CDDB[0x3];
     /* 0xCDDE */ s16 unk_CDDE; // where MM3D keeps EffKamejimaWave's file-level sVtxAlpha, the wave's alpha
     /* 0xCDE0 */ char unk_CDE0[0xC];
     /* 0xCDEC */ s16 unk_CDEC; // where MM3D keeps EnDinofos's file-level count of Dinolfos breathing fire
@@ -255,7 +283,9 @@ typedef struct PlayState {
     /* 0xCE04 */ s32 unk_CE04; // where MM3D keeps EnEncount3's file-level D_809AD810, a Garo is out
     /* 0xCE08 */ char unk_CE08[0x2];
     /* 0xCE0A */ s16 unk_CE0A[2]; // where MM3D keeps BgDblueMovebg's file-level sCsIdList, its cutscene ids
-    /* 0xCE0E */ char unk_CE0E[0x16];
+    /* 0xCE0E */ char unk_CE0E[0x8];
+    /* 0xCE16 */ ObjHansuiBssStruct D_80B9DED8; // where MM3D keeps ObjHunsui's file-level D_80B9DED8
+    /* 0xCE19 */ char unk_CE19[0xB];
     /* 0xCE24 */ s32 unk_CE24; // where MM3D keeps ObjNozoki's file-level D_80BA36B0, the wall has closed once
     /* 0xCE28 */ s32 unk_CE28; // where MM3D keeps ObjNozoki's file-level D_80BA36B4, its cutscene has started
     /* 0xCE2C */ f32 unk_CE2C; // where MM3D keeps ObjNozoki's file-level D_80BA36B8, the distance its cart has gone

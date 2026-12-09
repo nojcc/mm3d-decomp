@@ -15,6 +15,8 @@
  * mm has AMMO. func_80BEF770 sets unk_33A to 75 (mm's 50, scaled by 3 / 2 for 30 frames a second) after velocity.y
  * and gravity (mm sets it before them), and calls FUN_0049a2e8, mm's func_800B14D4.
  * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6).
+ * func_80BEE274 opens no message for text 0xFF: it changes the touch screen to gUiScreens[UI_SCREEN_9] through
+ * UiScreenMgr::Get().ChangeScreen() (include/z3Dui.h); its inlined func_80BED35C is mm's.
  */
 #include "game/actors/En_Akindonuts/z_en_akindonuts.h"
 
@@ -433,6 +435,123 @@ void func_80BEF770(EnAkindonuts* self, PlayState* play) {
         self->unk_33A = 75;
         self->unk_368 = func_80BECF6C(self->path);
         self->actionFunc = func_80BEF83C;
+    }
+}
+
+static s32 func_80BED35C(EnAkindonuts* self) {
+    if (!Inventory_HasEmptyBottle()) {
+        return 2;
+    }
+
+    if (gCommonData.save.rupees < 100) {
+        return 1;
+    }
+
+    self->unk_364 = -100;
+    self->unk_366 = 21;
+    return 3;
+}
+
+void func_80BEE274(EnAkindonuts* self, PlayState* play) {
+    Player* player = GET_PLAYER(play);
+
+    switch (self->unk_33C) {
+        case 0:
+            if (player->transformation == PLAYER_FORM_ZORA) {
+                self->unk_33C = 0x161B;
+                break;
+            }
+            self->unk_33C = 0x1624;
+            break;
+
+        case 0x161B:
+            self->unk_33C = 0x161C;
+            break;
+
+        case 0x161C:
+            self->unk_33C = 0x15E2;
+            break;
+
+        case 0x15E2:
+            self->unk_33C = 0xFF;
+            break;
+
+        case 0x1624:
+            if (!CHECK_WEEKEVENTREG(WEEKEVENTREG_62_40)) {
+                SET_WEEKEVENTREG(WEEKEVENTREG_62_40);
+                self->unk_33C = 0x1625;
+                break;
+            }
+            self->unk_33C = 0x1627;
+            break;
+
+        case 0x1625:
+        case 0x1627:
+            self->unk_33C = 0x1626;
+            break;
+
+        case 0x1626:
+            self->unk_33C = 0x15EA;
+            break;
+
+        case 0x15EA:
+            self->unk_32C |= 0x1;
+            if (self->unk_32C & 0x8) {
+                self->unk_32C &= ~8;
+
+                switch (func_80BED35C(self)) {
+                    case 2:
+                        Audio_PlaySfx(NA_SE_SY_ERROR);
+                        self->unk_33C = 0x1613;
+                        break;
+
+                    case 1:
+                        Audio_PlaySfx(NA_SE_SY_ERROR);
+                        self->unk_33C = 0x15ED;
+                        break;
+
+                    case 3:
+                        Audio_PlaySfx_MessageDecide();
+                        self->unk_32C |= 0x40;
+                        self->unk_32C &= ~0x1;
+                        FUN_001d17fc(MessageMgr_Get()->window, 1);
+                        self->unk_33C = 0x1629;
+                        self->actionFunc = func_80BEF360;
+                        return;
+
+                    default:
+                        break;
+                }
+            } else if (self->unk_32C & 0x10) {
+                self->unk_32C &= ~0x10;
+                self->unk_33C = 0x1628;
+                break;
+            }
+            break;
+
+        case 0x1621:
+            self->unk_33C = 0x1622;
+            self->unk_32C |= 1;
+            break;
+
+        case 0x1622:
+            self->unk_33C = 0x1623;
+            SET_WEEKEVENTREG(WEEKEVENTREG_62_20);
+            self->unk_32C |= 0x20;
+            break;
+
+        case 0x1629:
+            self->unk_32C |= 1;
+            break;
+
+        default:
+            break;
+    }
+
+    if (self->unk_33C == 0xFF) {
+        UiScreenMgr::Get().ChangeScreen(gUiScreens[UI_SCREEN_9]);
+    } else {
+        Message_StartTextbox(play, self->unk_33C, &self->actor);
     }
 }
 }

@@ -16,7 +16,8 @@ typedef void (*EnMttagActionFunc)(struct EnMttag*, PlayState*);
 typedef struct EnMttag {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ EnMttagActionFunc actionFunc;
-    /* 0x1FC */ char unk_1FC[0x12];
+    /* 0x1FC */ Actor* raceGorons[4]; // EnRg
+    /* 0x20C */ u16 raceInitialized;
     /* 0x20E */ s16 timer;
     /* 0x210 */ char unk_210[0x8];
     /* 0x218 */ s32 shouldRestartRace;
@@ -35,8 +36,20 @@ void EnMttag_Race(EnMttag* self, PlayState* play);                              
 #define EVENTINF_11 0x11
 #define EVENTINF_12 0x12
 #define EVENTINF_13 0x13
+#define CHECK_EVENTINF(flag) (gCommonData.save.eventInf[(flag) >> 4] & (1 << ((flag) & 0xF)))
 #define SET_EVENTINF(flag) (gCommonData.save.eventInf[(flag) >> 4] |= (1 << ((flag) & 0xF)))
 #define CLEAR_EVENTINF(flag) (gCommonData.save.eventInf[(flag) >> 4] &= (u8) ~(1 << ((flag) & 0xF)))
+
+// From zeldaret/mm (CC0-1.0), commit c632c7afa7c1: z_en_mt_tag.h, include/z64actor.h, include/z64interface.h and
+// include/z64environment.h; the sequence id is MM3D's (FUN_0015d050).
+#define ACTOR_EN_RG 0x206
+#define GORON_RACE_CHEAT_NO_CHEATING 0
+#define GORON_RACE_CHEAT_FALSE_START 1
+#define GORON_RACE_CHEAT_TRYING_TO_REACH_GOAL_FROM_BEHIND 2
+#define MINIGAME_STATE_COUNTDOWN_SETUP_3 1
+#define MINIGAME_STATE_COUNTDOWN_GO 8
+#define TIMESEQ_REQUEST 0xFE
+#define NA_BGM_GORON_RACE_ASYNC 0x1000026 // mm's NA_BGM_GORON_RACE | SEQ_FLAG_ASYNC, as MM3D's FUN_0015d050 takes it
 
 #ifdef __cplusplus
 }

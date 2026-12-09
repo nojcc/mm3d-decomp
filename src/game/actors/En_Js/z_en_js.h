@@ -17,6 +17,10 @@ typedef void (*EnJsActionFunc)(struct EnJs*, PlayState*);
 #define ENJS_ANIM_STANDING ((struct AnimationHeader*)4)
 
 #define ENJS_GET_TYPE(thisx) ((thisx)->params & 0xF)
+#define ENJS_GET_EXIT_INDEX(thisx) (((thisx)->params & 0x3F0) >> 4)
+
+// MM3D's: the sound as a Moon child sends the player into the Moon's dungeons (func_80969898); not in mm.
+#define ENJS_SFX_ENTER_DUNGEON 0x100079F
 
 // MM3D's skeleton and the byte its standing loop clears, addressed together from the skeleton.
 typedef struct EnJsSkeleton {
@@ -30,7 +34,9 @@ typedef struct EnJs {
     /* 0x1F8 */ char unk_1F8[0x4];
     /* 0x1FC */ EnJsSkeleton skeleton;
     /* 0x288 */ ColliderCylinder collider;
-    /* 0x2E0 */ char unk_2E0[0x6FA];
+    /* 0x2E0 */ char unk_2E0[0x6F4];
+    /* 0x9D4 */ u16 unk_2B8;
+    /* 0x9D6 */ char unk_9D6[0x4];
     /* 0x9DA */ s16 csIdList[2];
     /* 0x9DE */ s16 csIdIndex;
     /* 0x9E0 */ EnJsActionFunc actionFunc;
@@ -40,6 +46,12 @@ s32 func_80968E38(s32 arg0);                     // 0x2F20C4
 s32 func_809692A8(s32 arg0);                     // 0x521D8C
 void func_8096A38C(EnJs* self, PlayState* play); // 0x30F9A0
 void func_8096A1E8(EnJs* self, PlayState* play); // 0x2AC0B8
+void func_80968A5C(EnJs* self);                  // 0x2D5770
+s32 EnJs_GetRemainingMasks(void);                // 0x46AA58
+void func_8096971C(EnJs* self, PlayState* play); // 0x5872B8
+void func_80969748(EnJs* self, PlayState* play); // 0x30F19C
+void func_80969898(EnJs* self, PlayState* play); // 0x2ABA5C
+void func_80969B5C(EnJs* self, PlayState* play); // 0x5228F0
 
 #ifdef __cplusplus
 }

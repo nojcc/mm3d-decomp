@@ -81,6 +81,19 @@ DATA_SECTIONS = {
     ".data": (0x64B000, 0x6B1000),
     ".bss": (0x6B1000, 0x7CE934),
 }
+# A static of an inline function used in several files (a singleton getter, an identity matrix) gets COMDAT
+# sections of its own, named after the static's mangled name: .data__ZZ<...> (its guard, and the object if it is
+# small), .bss__ZZ<...> (the object). Every object that uses it has a copy; the link keeps one (docs/compiler.md,
+# Function-local statics).
+COMDAT_DATA = re.compile(r"^(\.data|\.bss|\.constdata)_(_Z.+)$")
+# The C++ static-constructor table: one self-relative word per file with a dynamic initialiser, pointing to the
+# file's __sti___ function, which __cpp_initialize__aeabi_ (0x1009E0) calls at start-up (docs/compiler.md).
+INIT_ARRAY = (0x64AAE8, 0x64AD28)
+
+
+def is_bss(sec):
+    """A zeroed section: a file's .bss, or an inline function's static's .bss__ZZ<...> (COMDAT_DATA)."""
+    return sec == ".bss" or sec.startswith(".bss__Z")
 
 
 def load_removed():
@@ -275,6 +288,84 @@ def data_section(obj, s, syms, unit_names):
     return (addr, obj, s["name"], s["size"], "%s(%s)" % (unit, s["name"]))
 
 
+def comdat_section(obj, s, syms, data_names):
+    """(address, obj, section name, size, label) for a COMDAT data section of an inline function's static
+    (COMDAT_DATA). Its objects (the guard _ZGVZ<...>, the static _ZZ<...>) are global: symbols/data.csv names them
+    with no unit, since every file that uses the inline function has the same section. As in data_section, each
+    named object gives the section's address and they must agree."""
+    kind, group = COMDAT_DATA.match(s["name"]).groups()
+    where = "%s: %s (%d bytes)" % (obj.relative_to(ROOT), s["name"], s["size"])
+    bases = {}
+    for y in syms:
+        if y["shndx"] == s["index"] and y["type"] == 1 and y["name"] in data_names:
+            bases.setdefault(data_names[y["name"]] - y["value"], []).append(y["name"])
+    if len(bases) != 1:
+        objs = ", ".join(y["name"] for y in syms if y["shndx"] == s["index"] and y["type"] == 1)
+        raise BuildError(
+            "%s: %s"
+            % (where, "its objects' addresses disagree" if bases else "name %s in symbols/data.csv (no unit)" % objs)
+        )
+    addr = next(iter(bases))
+    lo, hi = DATA_SECTIONS[kind]
+    if not (lo <= addr and addr + s["size"] <= hi):
+        raise BuildError("%s: at %08x-%08x, outside %08x-%08x" % (where, addr, addr + s["size"], lo, hi))
+    return (addr, obj, s["name"], s["size"], "%s(%s)" % (group, kind))
+
+
+def init_array_section(obj, s, syms, rels, names):
+    """(address, obj, section name, size, label) for a file's .init_array: one word, relocated to the file's
+    static-constructor function (__sti___<file>_<first function>). It goes at the word of the game's table
+    (INIT_ARRAY) that points to that function's address; the link writes it self-relative (--target1-rel), as
+    armlink did, and it is checked like .data."""
+    where = "%s: %s" % (obj.relative_to(ROOT), s["name"])
+    targets_ = [syms[k]["name"] for _o, _t, k in rels.get(s["index"], [])]
+    if s["size"] != 4 or len(targets_) != 1:
+        raise BuildError(
+            "%s: expected one entry, found %d bytes and %d relocations" % (where, s["size"], len(targets_))
+        )
+    fn = names.get(targets_[0])
+    if fn is None:
+        raise BuildError("%s: its static constructor %s is not in symbols/functions.csv" % (where, targets_[0]))
+    orig = ORIG.read_bytes() if ORIG.exists() else b""
+    for a in range(INIT_ARRAY[0], INIT_ARRAY[1], 4) if orig else ():
+        if (a + struct.unpack_from("<I", orig, a - BASE_ADDR)[0]) & 0xFFFFFFFF == fn:
+            return (a, obj, s["name"], 4, "%s(.init_array)" % unit_of(obj))
+    if not orig:  # --objects: no image to look the entry up in; the name was checked
+        return None
+    raise BuildError(
+        "%s: no entry of the game's static-constructor table points to %s (%08x)" % (where, targets_[0], fn)
+    )
+
+
+def comdat_once(comdat, placed, data, ctx):
+    """One copy of each COMDAT group. ld keeps the copy of the object it loads first and discards the others, and it
+    loads objects in the order code.ld first names them: the placed pieces and initialised data in address order,
+    then .bss, then the context functions (write_base_and_script). So the copy placed is the one from the object
+    named first; every copy must agree on its address and size."""
+    first = {}
+    for rank, items in enumerate(
+        (placed + [d for d in data if not is_bss(d[2])], [d for d in data if is_bss(d[2])], ctx)
+    ):
+        for p in items:
+            first[p[1]] = min(first.get(p[1], (rank, p[0])), (rank, p[0]))
+    groups = {}
+    for c in comdat:
+        groups.setdefault(COMDAT_DATA.match(c[2]).group(2), []).append(c)
+    out = []
+    for _group, copies in sorted(groups.items()):
+        objs = {c[1] for c in copies}
+        keep = min(objs, key=lambda o: (first.get(o, (3, 0)), str(o)))
+        for c in copies:
+            same = [d for d in copies if d[2] == c[2]]
+            if len({(d[0], d[3]) for d in same}) != 1:
+                raise BuildError(
+                    "%s: its copies disagree: %s"
+                    % (c[2], "; ".join("%s at %08x (%d bytes)" % (d[1].relative_to(ROOT), d[0], d[3]) for d in same))
+                )
+        out += [c for c in copies if c[1] == keep]
+    return out
+
+
 def armcc_common_once(placed):
     """armcc's own out-of-line helpers (__ARM_common_*, e.g. __ARM_common_memclr4_8 for memset(p, 0, 8)) are
     COMDAT groups: every unit that needs one emits it, and the linker keeps the copy of the input it reads first,
@@ -292,13 +383,15 @@ def armcc_common_once(placed):
     return [p for p in placed if not p[4].startswith("__ARM_common_") or keep[p[4]] is p]
 
 
-def c_functions(obj_paths, functions, names, unit_names=None, context=None):
+def c_functions(obj_paths, functions, names, unit_names=None, context=None, data_names=None):
     """[(address, obj, section name, size, name)] for every C function, checked, and the same for every C data
     section and every context function (compiled, named, never placed)."""
     placed = []
     ctx = []
     context = context or {}
+    data_names = data_names or {}
     data = []
+    comdat = []
     removed = set()
     unit_names = unit_names or {}
     undefined = set()
@@ -309,8 +402,16 @@ def c_functions(obj_paths, functions, names, unit_names=None, context=None):
         for s in e.sections:
             if not (s["flags"] & 2) or DROP_SECTIONS.match(s["name"]) or s["size"] == 0:
                 continue  # not allocated, or never placed
-            if s["name"] in DATA_SECTIONS:
-                data.append(data_section(obj, s, syms, unit_names))
+            if s["name"] in DATA_SECTIONS or COMDAT_DATA.match(s["name"]) or s["name"] == ".init_array":
+                if s["name"] in DATA_SECTIONS:
+                    data.append(data_section(obj, s, syms, unit_names))
+                elif s["name"] == ".init_array":
+                    entry = init_array_section(obj, s, syms, rels, names)
+                    if entry:
+                        data.append(entry)
+                    continue  # its one reference is the file's own static constructor
+                else:
+                    comdat.append(comdat_section(obj, s, syms, data_names))
                 for _off, _type, k in rels.get(s["index"], []):
                     y = syms[k]
                     if y["shndx"] == SHN_UNDEF and y["name"]:
@@ -373,12 +474,13 @@ def c_functions(obj_paths, functions, names, unit_names=None, context=None):
     defined = {p[4] for p in placed + ctx}
     # a removed function no C here defines (the runtime library's __cxa_guard_release) is called all the same
     removed |= undefined & REMOVED
+    data += comdat_once(comdat, placed, data, ctx)
     data.sort()
-    pieces = sorted(placed + [d for d in data if d[2] != ".bss"])
+    pieces = sorted(placed + [d for d in data if not is_bss(d[2])])
     for a, b in zip(pieces, pieces[1:]):
         if a[0] + a[3] > b[0]:
             raise BuildError("%s (%08x-%08x) overlaps %s (%08x)" % (a[4], a[0], a[0] + a[3], b[4], b[0]))
-    bss = [d for d in data if d[2] == ".bss"]
+    bss = [d for d in data if is_bss(d[2])]
     for a, b in zip(bss, bss[1:]):
         if a[0] + a[3] > b[0]:
             raise BuildError("%s (%08x-%08x) overlaps %s (%08x)" % (a[4], a[0], a[0] + a[3], b[4], b[0]))
@@ -392,7 +494,7 @@ def write_base_and_script(
     objcopy writes nothing."""
     pieces = []  # (address, kind, payload)
     cur = BASE_ADDR
-    for addr, obj, sec, size, _name in sorted(placed + [d for d in data if d[2] != ".bss"]):
+    for addr, obj, sec, size, _name in sorted(placed + [d for d in data if not is_bss(d[2])]):
         if addr > cur:
             pieces.append((cur, "base", addr - cur))
         pieces.append((addr, "c", (obj, sec)))
@@ -419,7 +521,7 @@ def write_base_and_script(
             obj, sec = payload
             lines.append("  .c_%08x 0x%08x : { %s(%s) }" % (addr, addr, os.path.relpath(obj, BUILD), sec))
     for addr, obj, sec, _size, _name in data:
-        if sec == ".bss":
+        if is_bss(sec):
             lines.append("  .z_%08x 0x%08x (NOLOAD) : { %s(%s) }" % (addr, addr, os.path.relpath(obj, BUILD), sec))
     for addr, obj, sec, _size, _name in context:
         # NON_MATCHING context: at its address for the references to it, but never written to the image
@@ -476,6 +578,7 @@ def link():
             "--no-warn-mismatch",
             "--no-check-sections",
             "--use-blx",
+            "--target1-rel",  # a .init_array entry is self-relative, as armlink writes R_ARM_TARGET1
             "-T",
             "code.ld",
             "-o",
@@ -610,7 +713,7 @@ def check(placed, data, functions):
         elif built[o : o + size] != orig[o : o + size]:
             bad.append("%s (%08x): bytes differ from the original" % (name, addr))
     for addr, _obj, sec, size, label in data:
-        if sec == ".bss":
+        if is_bss(sec):
             continue  # zeroed at run time: its place was checked when it was placed
         o = addr - BASE_ADDR
         if built[o : o + size] != orig[o : o + size]:
@@ -755,7 +858,9 @@ def main():
     names = symbols.addresses()
     data_names = data_symbols()
     context = context_functions(srcs)
-    placed, data, undefined, removed_refs, ctx = c_functions(objs, functions, names, unit_data_symbols(), context)
+    placed, data, undefined, removed_refs, ctx = c_functions(
+        objs, functions, names, unit_data_symbols(), context, data_names
+    )
     if args.context_deps:
         deps = context_deps(srcs, placed)
         for name, addr, src, reason in deps:
@@ -791,8 +896,8 @@ def main():
         % (
             len(data),
             sum(d[3] for d in data),
-            sum(d[3] for d in data if d[2] != ".bss"),
-            sum(d[3] for d in data if d[2] == ".bss"),
+            sum(d[3] for d in data if not is_bss(d[2])),
+            sum(d[3] for d in data if is_bss(d[2])),
         )
     )
     if not args.no_check:

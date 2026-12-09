@@ -10,6 +10,18 @@
  * its release timers are 1.5 times mm's for 30 fps (3 and 9). CutsceneManager_IsNext and CutsceneManager_Queue take
  * MM3D's second argument. ObjSwitch_FloorSwitchPushDownInit and ObjSwitch_FloorSwitchRiseUpInit are inlined but also
  * stored as setupFunc, so they stay external.
+ * Also the switches' movement and the eye and crystal switches' steps. ObjSwitch_StopCutscene takes the actor
+ * (`&self->dyna.actor`) and casts it, as mm's Actor* functions do, where mm's takes ObjSwitch*;
+ * ObjSwitch_CrystalUpdateTimer, ObjSwitch_PlayFootSwitchSfx, ObjSwitch_PlayDiamondSwitchSfx,
+ * ObjSwitch_FloorSwitchDownInit, ObjSwitch_EyeSwitchClosedInit, ObjSwitch_CrystalSwitchOnInit and
+ * ObjSwitch_LargeFloorSwitchDownInit are static because MM3D inlines them. Grezzo's: the crystal switches' disable
+ * timer is 15 (mm's 10) and the floor switches' release timer 9 (mm's 6), both scaled for 30 frames a second;
+ * ObjSwitch_CrystalSwitchOnInit and ObjSwitch_CrystalSwitchOffInit only set actionFunc (mm's also set the color);
+ * ObjSwitch_FloorSwitchPushDown and ObjSwitch_LargeFloorSwitchPushDown make no Rumble_Request;
+ * ObjSwitch_FloorSwitchDownInit sets the scale before the timer and actionFunc (mm's last). NA_SE_EV_FOOT_SWITCH and
+ * NA_SE_EV_DIAMOND_SWITCH are MM3D's ids. ObjSwitch_FloorSwitchUpInit and ObjSwitch_FloorSwitchDownInit copy
+ * floorSwitchUpScale and floorSwitchDownScale to the scale with CopyF32.
+ * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6).
  */
 #include "game/actors/Obj_Switch/z_obj_switch.h"
 
@@ -171,6 +183,125 @@ void ObjSwitch_FloorSwitchDown(ObjSwitch* self, PlayState* play) {
                 self->floorSwitchReleaseTimer = (play->sceneNum == SCENE_SECOM) ? 3 : 9;
             }
             break;
+    }
+}
+
+static void ObjSwitch_CrystalUpdateTimer(ObjSwitch* self) {
+    self->crystalAnimTimer++;
+}
+
+static void ObjSwitch_StopCutscene(Actor* thisx) {
+    ObjSwitch* self = (ObjSwitch*)thisx;
+
+    if (self->isPlayingCutscene) {
+        CutsceneManager_Stop(self->dyna.actor.csId);
+        self->isPlayingCutscene = false;
+    }
+}
+
+static void ObjSwitch_PlayFootSwitchSfx(ObjSwitch* self) {
+    if (self->sfxTimer <= 0) {
+        Actor_PlaySfx(&self->dyna.actor, NA_SE_EV_FOOT_SWITCH);
+    }
+}
+
+static void ObjSwitch_PlayDiamondSwitchSfx(ObjSwitch* self) {
+    if (self->sfxTimer <= 0) {
+        Actor_PlaySfx(&self->dyna.actor, NA_SE_EV_DIAMOND_SWITCH);
+    }
+}
+
+void ObjSwitch_FloorSwitchUpInit(ObjSwitch* self) {
+    self->actionFunc = ObjSwitch_FloorSwitchUp;
+    CopyF32(&self->dyna.actor.scale.y, &self->floorSwitchUpScale);
+}
+
+static void ObjSwitch_FloorSwitchDownInit(ObjSwitch* self) {
+    CopyF32(&self->dyna.actor.scale.y, &self->floorSwitchDownScale);
+    self->floorSwitchReleaseTimer = 9;
+    self->actionFunc = ObjSwitch_FloorSwitchDown;
+}
+
+void ObjSwitch_FloorSwitchPushDown(ObjSwitch* self, PlayState* play) {
+    self->dyna.actor.scale.y -= 0.0495f;
+    if (self->dyna.actor.scale.y <= self->floorSwitchDownScale) {
+        ObjSwitch_PlayFootSwitchSfx(self);
+        ObjSwitch_StopCutscene(&self->dyna.actor);
+        ObjSwitch_FloorSwitchDownInit(self);
+    }
+}
+
+void ObjSwitch_EyeSwitchOpenInit(ObjSwitch* self) {
+    self->actionFunc = ObjSwitch_EyeSwitchOpen;
+    self->eyeTexIndex = 0;
+}
+
+static void ObjSwitch_EyeSwitchClosedInit(ObjSwitch* self) {
+    self->actionFunc = ObjSwitch_EyeSwitchClosed;
+    self->eyeTexIndex = 3;
+}
+
+void ObjSwitch_EyeSwitchUnfrozen(ObjSwitch* self, PlayState* play) {
+    if (Flags_GetSwitch(play, OBJ_SWITCH_GET_SWITCH_FLAG(&self->dyna.actor))) {
+        ObjSwitch_EyeSwitchClosedInit(self);
+    } else {
+        ObjSwitch_EyeSwitchOpenInit(self);
+    }
+}
+
+void ObjSwitch_EyeSwitchClosing(ObjSwitch* self, PlayState* play) {
+    self->eyeTexIndex++;
+    if (self->eyeTexIndex >= 3) {
+        ObjSwitch_StopCutscene(&self->dyna.actor);
+        ObjSwitch_PlayFootSwitchSfx(self);
+        ObjSwitch_EyeSwitchClosedInit(self);
+    }
+}
+
+void FUN_003c1634(ObjSwitch* self) {
+    self->actionFunc = ObjSwitch_EyeSwitchOpening;
+}
+
+void ObjSwitch_CrystalSwitchOffInit(ObjSwitch* self) {
+    self->actionFunc = ObjSwitch_CrystalSwitchOff;
+}
+
+static void ObjSwitch_CrystalSwitchOnInit(ObjSwitch* self) {
+    self->actionFunc = ObjSwitch_CrystalSwitchOn;
+}
+
+void ObjSwitch_CrystalSwitchTurnOn(ObjSwitch* self, PlayState* play) {
+    s32 switchHit = (self->colliderJntSph.base.acFlags & AC_HIT) != 0;
+    s32 subType = OBJ_SWITCH_GET_SUBTYPE(&self->dyna.actor);
+
+    if (switchHit) {
+        self->disableCrystalSwitchTimer = 15;
+    }
+    ObjSwitch_StopCutscene(&self->dyna.actor);
+    if (subType == OBJSWITCH_SUBTYPE_TOGGLE) {
+        ObjSwitch_CrystalUpdateTimer(self);
+    }
+    ObjSwitch_PlayDiamondSwitchSfx(self);
+    ObjSwitch_CrystalSwitchOnInit(self);
+}
+
+void ObjSwitch_LargeFloorSwitchUpInit(ObjSwitch* self) {
+    self->dyna.actor.scale.y = 0.2475f;
+    self->actionFunc = ObjSwitch_LargeFloorSwitchUp;
+}
+
+static void ObjSwitch_LargeFloorSwitchDownInit(ObjSwitch* self) {
+    self->dyna.actor.scale.y = 33.0f / 2000.0f;
+    self->floorSwitchReleaseTimer = 9;
+    self->actionFunc = ObjSwitch_LargeFloorSwitchDown;
+}
+
+void ObjSwitch_LargeFloorSwitchPushDown(ObjSwitch* self, PlayState* play) {
+    self->dyna.actor.scale.y -= 0.074250005f;
+    if (self->dyna.actor.scale.y <= (33.0f / 2000.0f)) {
+        ObjSwitch_PlayFootSwitchSfx(self);
+        ObjSwitch_StopCutscene(&self->dyna.actor);
+        ObjSwitch_LargeFloorSwitchDownInit(self);
     }
 }
 }

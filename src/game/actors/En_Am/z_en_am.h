@@ -32,9 +32,6 @@ typedef struct EnAm {
     /* 0x834 */ ColliderCylinder interactCollider;
 } EnAm;
 
-// MM3D's Animation_PlayLoopSetSpeed, with an animation index for the header.
-void FUN_0051719c(SkelAnime* skelAnime, struct AnimationHeader* animation, f32 playSpeed); // 0x51719C
-
 #define ARMOS_ANIM_HOP ((struct AnimationHeader*)0) // mm's gArmosHopAnim
 
 #define ARMOS_ANIM_PUSHED_BACK ((struct AnimationHeader*)1) // mm's gArmosPushedBackAnim

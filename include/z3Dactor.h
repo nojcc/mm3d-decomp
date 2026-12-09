@@ -179,9 +179,12 @@ typedef struct Actor {
     /* 0x13C */ char unk_13C[0x4];
     /* 0x140 */ ActorFunc update; // Actor_Kill clears update and draw
     /* 0x144 */ ActorFunc draw;
-    /* 0x148 */ char unk_148[0x34];
+    /* 0x148 */ char unk_148[0x4];
+    /* 0x14C */ MtxF modelMtx; // MM3D's: the actor's model matrix (ObjFlowerpot_Init, EnIshi's draws)
     /* 0x17C */ void* unk_17C; // MM3D's; EnKusa_Init passes it to FUN_001b654c
-    /* 0x180 */ char unk_180[0x78];
+    /* 0x180 */ char unk_180[0x57];
+    /* 0x1D7 */ u8 unk_1D7; // MM3D's: EnBigokuta_Update sets 2 each frame and 1 on an arrow hit
+    /* 0x1D8 */ char unk_1D8[0x20];
 } Actor; // size = 0x1F8
 
 // One actor category's list (docs/actors.md).
@@ -205,8 +208,8 @@ typedef struct SkelAnime {
     /* 0x3C */ struct AnimationHeader* animation; // the playing animation, an index for most (EnDinofos_JumpSlash)
     /* 0x40 */ char unk_40[0x8];
     /* 0x48 */ float curFrame;
-    /* 0x4C */ float playSpeed; // EnNeoReeba_SetupSink's 2.0f
-    /* 0x50 */ char unk_50[0x4];
+    /* 0x4C */ float playSpeed;  // EnNeoReeba_SetupSink's 2.0f
+    /* 0x50 */ float startFrame; // what func_808CC820 (EnVm) sets curFrame back to, as mm's sets it to startFrame
     /* 0x54 */ float endFrame; // the frame EnSyatekiOkuta_Hide asks FUN_004cfac0 about, as mm reads skelAnime.endFrame
     /* 0x58 */ char unk_58[0x24];
     /* 0x7C */ uint8_t limbCount;
@@ -294,6 +297,9 @@ typedef struct AnimationSpeedInfo {
 #define ACTOR_DRAW_DMGEFF_ELECTRIC_SPARKS_MEDIUM 31
 #define ACTOR_DRAW_DMGEFF_ELECTRIC_SPARKS_LARGE 32
 
+// From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64actor.h: a limb with no body part.
+#define BODYPART_NONE -1
+
 #define BGCHECKFLAG_GROUND (1 << 0)       // standing on the ground
 #define BGCHECKFLAG_GROUND_TOUCH (1 << 1) // landed this frame
 #define BGCHECKFLAG_WALL (1 << 3)         // touching a wall
@@ -311,12 +317,14 @@ typedef struct AnimationSpeedInfo {
 #define ACTOR_FLAG_HOSTILE (1 << 2)
 #define ACTOR_FLAG_FRIENDLY (1 << 3)
 #define MASS_IMMOVABLE 0xFF                         // CollisionCheckInfo.mass: never pushed
+#define MASS_HEAVY 0xFE                             // CollisionCheckInfo.mass: pushed by MASS_IMMOVABLE only
 #define ACTOR_FLAG_UPDATE_CULLING_DISABLED (1 << 4) // updates even when off screen
 #define ACTOR_FLAG_DRAW_CULLING_DISABLED (1 << 5)   // draws even when off screen
 #define ACTOR_FLAG_REACT_TO_LENS (1 << 7)
 #define ACTOR_FLAG_HOOKSHOT_PULLS_ACTOR (1 << 9)
 #define ACTOR_FLAG_HOOKSHOT_PULLS_PLAYER (1 << 10)
 #define ACTOR_FLAG_HOOKSHOT_ATTACHED (1 << 13)
+#define ACTOR_FLAG_ATTACHED_TO_ARROW (1 << 15)
 #define ACTOR_FLAG_IGNORE_QUAKE (1 << 12)
 #define ACTOR_FLAG_TALK (1 << 8) // talking
 #define ACTOR_FLAG_TALK_OFFER_AUTO_ACCEPTED (1 << 16)
@@ -330,6 +338,7 @@ typedef struct AnimationSpeedInfo {
 // MM3D's actor ids, as far as the C compares them (func_800BC444); mm's names, MM3D's numbers.
 #define ACTOR_EN_MARUTA 0x188 // mm's 0x1F8 (EnKendoJs_SpawnLog)
 #define ACTOR_EN_BOM 0x9
+#define ACTOR_EN_OKUTA 0x8
 #define ACTOR_EN_HORSE 0xD      // func_80938AD8's search (ObjBean)
 #define ACTOR_EN_FU_KAGO 0x148  // MM3D's id (BgFuMizu's search)
 #define ACTOR_OBJ_OSHIHIKI 0x54 // mm's 0x7A
@@ -345,27 +354,30 @@ typedef struct AnimationSpeedInfo {
 #define ACTOR_DM_HINA 0xDC // mm's 0x140 (func_808B9B30)
 #define ACTOR_EN_RD 0x3C   // EnRd_UpdateParentForOtherRedeads's search
 #define ACTOR_EN_ELF 0x10
-#define ACTOR_EN_SW 0x40        // mm's 0x50
-#define ACTOR_EN_MKK 0xFF       // mm's 0x164
-#define ACTOR_EN_CLEAR_TAG 0x73 // mm's 0xA2
-#define ACTOR_EN_TEST3 0xF4     // mm's 0x1A1
-#define ACTOR_OBJ_OSHIHIKI 0x54 // mm's 0x7A
-#define ACTOR_EN_ELFORG 0x145   // mm's 0x1B0
-#define ACTOR_OBJ_KINOKO 0x1CA  // mm's 0x23B
-#define ACTOR_OBJ_ICE_POLY 0x63 // mm's 0x8E
-#define ACTOR_EN_RACEDOG 0x17E  // mm's 0x1EE
-#define ACTOR_EN_FSN 0x157      // mm's 0x1C4 (EnSuttari_GetActorById)
-#define ACTOR_EN_BIGPO 0x197    // mm's 0x208
-#define ACTOR_EN_MA_YTS 0x1AE   // MM3D's id (func_80B90E50)
-#define ACTOR_DEMO_KANKYO 0x3A  // MM3D's id (ShotSun_TriggerFairy)
-#define ACTOR_OBJ_NOZOKI 0x1C2  // MM3D's id (EnTest3_HandleTalk_LookAtPeephole)
-#define ACTOR_EN_BSB 0x21E      // mm's 0x28F
-#define ACTOR_EN_ESTONE 0x124   // mm's 0x18E (EnEgol_Slam)
-#define ACTOR_EN_PEEHAT 0x13    // mm's 0x14 (func_80897390's larvae)
-#define ACTOR_EN_SKB 0xA0       // mm's 0xED
-#define ACTOR_EN_PST 0x182      // mm's 0x1F2 (EnTest3_ProcessSchedule_FindMailCarrier)
-#define ACTOR_EN_PM 0x166       // mm's 0x1D5
-#define ACTOR_BG_IKNV_OBJ 0x1EB // mm's 0x25C (EnTest3_SetupTalk_CutsceneCheck)
+#define ACTOR_ITEM_ETCETERA 0x5A  // mm's 0x80
+#define ACTOR_EN_SW 0x40          // mm's 0x50
+#define ACTOR_EN_MKK 0xFF         // mm's 0x164
+#define ACTOR_EN_CLEAR_TAG 0x73   // mm's 0xA2
+#define ACTOR_BG_INGATE 0x77      // mm's 0xA7 (EnBigokuta_IsNearSwampBoat)
+#define ACTOR_EN_TEST3 0xF4       // mm's 0x1A1
+#define ACTOR_OBJ_OSHIHIKI 0x54   // mm's 0x7A
+#define ACTOR_EN_ELFORG 0x145     // mm's 0x1B0
+#define ACTOR_OBJ_KINOKO 0x1CA    // mm's 0x23B
+#define ACTOR_OBJ_ICE_POLY 0x63   // mm's 0x8E
+#define ACTOR_EN_RACEDOG 0x17E    // mm's 0x1EE
+#define ACTOR_EN_FSN 0x157        // mm's 0x1C4 (EnSuttari_GetActorById)
+#define ACTOR_EN_BIGPO 0x197      // mm's 0x208
+#define ACTOR_EN_MA_YTS 0x1AE     // MM3D's id (func_80B90E50)
+#define ACTOR_DEMO_KANKYO 0x3A    // MM3D's id (ShotSun_TriggerFairy)
+#define ACTOR_OBJ_NOZOKI 0x1C2    // MM3D's id (EnTest3_HandleTalk_LookAtPeephole)
+#define ACTOR_EN_BSB 0x21E        // mm's 0x28F
+#define ACTOR_EN_ESTONE 0x124     // mm's 0x18E (EnEgol_Slam)
+#define ACTOR_EN_PEEHAT 0x13      // mm's 0x14 (func_80897390's larvae)
+#define ACTOR_EN_SKB 0xA0         // mm's 0xED
+#define ACTOR_EN_PST 0x182        // mm's 0x1F2 (EnTest3_ProcessSchedule_FindMailCarrier)
+#define ACTOR_EN_SYATEKI_MAN 0xC2 // MM3D's id (EnSyatekiOkuta_AttachToShootingGalleryMan's search)
+#define ACTOR_EN_PM 0x166         // mm's 0x1D5
+#define ACTOR_BG_IKNV_OBJ 0x1EB   // mm's 0x25C (EnTest3_SetupTalk_CutsceneCheck)
 
 // Actor.audioFlags; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64actor.h.
 #define ACTOR_AUDIO_FLAG_SFX_TIMER (1 << 4)
@@ -374,6 +386,7 @@ typedef struct AnimationSpeedInfo {
 #define ACTOR_FLAG_LOCK_ON_DISABLED (1 << 27) // cannot be locked onto
 
 #define TATL_HINT_ID_STALCHILD 0x55
+#define TATL_HINT_ID_OCTOROK 0x42
 #define TATL_HINT_ID_REDEAD 0x2A
 #define TATL_HINT_ID_GIBDO 0x2D
 #define TATL_HINT_ID_NONE 0xFF
@@ -482,9 +495,13 @@ struct AnimPlayer {
     // two destructors, not confirmed.
     virtual void vfunc_00();
     virtual void vfunc_04();
-    virtual void Step();     // [2] AnimPlayer_Step (0x5EC308)
-    virtual void Update();   // [3] AnimPlayer_Update (0x223F8C)
-    virtual void vfunc_10(); // [4] 0x229B94: not read yet
+    virtual void Step();                      // [2] AnimPlayer_Step (0x5EC308)
+    virtual void Update();                    // [3] AnimPlayer_Update (0x223F8C)
+    virtual void SetAnim(CmabResource* anim); // [4] 0x229B94: sets anim, the frame to 0 and done to false
+    virtual void vfunc_14();                  // [5] 0 in the vtable
+    virtual void SetModel(void* model);       // [6] 0x5EC410
+    virtual void SetSpeed(float speed);       // [7] 0x5EC400
+    virtual void SetLoop(uint8_t loop);       // [8] 0x5EC450
 
     /* 0x04 */ char unk_04[0x4];
     /* 0x08 */ void* model;
@@ -533,6 +550,7 @@ struct ModelAnim94 {
 struct Model {
     /* 0x00 */ char unk_00[0x94];
     /* 0x94 */ ModelAnim94* unk_94;
+    /* 0x98 */ AnimPlayer* materialAnim; // its material animation (Model_Update steps it)
 };
 
 // The current scene's flags (docs/oot3d_shared.md "Scene flags"); the N64 game's ActorContextSceneFlags, as

@@ -18,7 +18,7 @@ typedef struct EnZot {
     /* 0x1F8 */ char unk_1F8[0x4];
     /* 0x1FC */ SkelAnime skelAnime;
     /* 0x284 */ char unk_284[0xAFC];
-    /* 0xD80 */ u16 unk_D80; // mm's unk_2D4, an s32 there
+    /* 0xD80 */ s16 unk_D80; // mm's unk_2D4, an s32 there
     /* 0xD82 */ char unk_D82[0x2];
     /* 0xD84 */ u16 unk_D84; // mm's unk_2F2
     /* 0xD86 */ char unk_D86[0x2];
@@ -31,6 +31,10 @@ void func_80B97240(EnZot* self, PlayState* play); // 0x28273C
 void func_80B97708(EnZot* self, PlayState* play); // 0x312770
 void func_80B98348(EnZot* self, PlayState* play); // 0x48ECDC
 void func_80B98728(EnZot* self, PlayState* play); // 0x3EAC9C
+void func_80B9854C(EnZot* self, PlayState* play); // 0x3EAC10
+void func_80B985EC(EnZot* self, PlayState* play); // 0x4458D4
+void func_80B98998(EnZot* self, PlayState* play); // 0x2CF974
+void func_80B9849C(EnZot* self, PlayState* play); // 0x3831AC
 void func_80B98AD0(EnZot* self, PlayState* play); // 0x3430C4
 void func_80B98CA8(EnZot* self, PlayState* play); // 0x25B214
 void func_80B992C0(EnZot* self, PlayState* play); // 0x287700

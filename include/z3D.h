@@ -28,6 +28,7 @@
 #include "z3Dsubs.h"
 #include "z3Dcollision.h"
 #include "z3Dsfx.h"
+#include "z3Daudio.h"
 #include "z3Docarina.h"
 #include "z3Dregs.h"
 #include "z3Dsnap.h"

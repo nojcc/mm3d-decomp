@@ -12,6 +12,7 @@
 #define PLAYER_FORM_DEKU 3
 #define PLAYER_FORM_HUMAN 4
 #define PLAYER_BODYPART_WAIST 0 // FUN_0022323c's index, as mm's bodyPartsPos
+#define PLAYER_BODYPART_HEAD 7
 // Player.doorType: the door the player stands at; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64player.h.
 #define PLAYER_DOORTYPE_TALKING -1
 
@@ -67,6 +68,8 @@ typedef enum PlayerMask {
 #define PLAYER_IA_NONE 0
 #define PLAYER_IA_BOTTLE_EMPTY 0x15
 
+#define PLAYER_MODELGROUP_DEFAULT 3 // FUN_0020a72c's model group, as mm's func_80A87880 passes it
+
 // A path Player_UpdateOverrideInput walks the player along.
 typedef struct PlayerOverrideInputEntry {
     /* 0x0 */ s8 numPoints;
@@ -93,6 +96,7 @@ typedef struct PlayerOverrideInputEntry {
 #define PLAYER_STATE1_1 (1 << 0)
 #define PLAYER_STATE1_2 (1 << 1)
 #define PLAYER_STATE1_20 (1 << 5)
+#define PLAYER_STATE1_TALKING (1 << 6)
 #define PLAYER_STATE1_DEAD (1 << 7)
 #define PLAYER_STATE1_200 (1 << 9)
 #define PLAYER_STATE1_400 (1 << 10)
@@ -105,6 +109,7 @@ typedef struct PlayerOverrideInputEntry {
 #define PLAYER_STATE2_10 (1 << 4)
 #define PLAYER_STATE2_80 (1 << 7)
 #define PLAYER_STATE2_40000 (1 << 18)
+#define PLAYER_STATE2_USING_OCARINA (1 << 27)
 #define PLAYER_STATE2_20000000 (1 << 29)
 #define PLAYER_STATE3_1000 (1 << 12)
 #define PLAYER_STATE3_400000 (1 << 22)
@@ -115,11 +120,17 @@ typedef struct PlayerOverrideInputEntry {
 #define PLAYER_START_MODE_OWL 6
 #define PLAYER_PARAMS(startBgCamIndex, initMode) ((startBgCamIndex & 0xFF) | ((initMode & 0xF) << 8))
 
+// From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64player.h: PlayerShield.
+#define PLAYER_SHIELD_NONE 0
+#define PLAYER_SHIELD_HEROS_SHIELD 1
+#define PLAYER_SHIELD_MIRROR_SHIELD 2
+
 // The player actor, as far as it is known; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64player.h.
 // The offsets are MM3D's, from the functions that read each field.
 typedef struct Player {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x7];
+    /* 0x1F8 */ u8 currentShield; // PLAYER_SHIELD_*
+    /* 0x1F9 */ char unk_1F9[0x6];
     /* 0x1FF */ uint8_t transformation; // PLAYER_FORM_*
     /* 0x200 */ char unk_200[0x134];
     /* 0x334 */ SkelAnime skelAnime;
@@ -150,7 +161,9 @@ typedef struct Player {
     /* 0x11DB8 */ u32 stateFlags3; // PLAYER_STATE3_*
     /* 0x11DBC */ char unk_11DBC[0xC];
     /* 0x11DC8 */ Actor* tatlActor;
-    /* 0x11DCC */ char unk_11DCC[0x20];
+    /* 0x11DCC */ char unk_11DCC[0x3];
+    /* 0x11DCF */ u8 exchangeItemAction; // PLAYER_IA_*: the item being shown
+    /* 0x11DD0 */ char unk_11DD0[0x1C];
     /* 0x11DEC */ f32 closestSecretDistSq;
     /* 0x11DF0 */ char unk_11DF0[0x3C];
     /* 0x11E2C */ u16 unk_ACC; // mm's unk_ACC (func_800B7128 reads a halfword)
@@ -169,7 +182,9 @@ typedef struct Player {
     } av2; // mm's av2 (BossHakugin_Throw)
     /* 0x11E50 */ char unk_11E50[0x76];
     /* 0x11EC6 */ u8 textboxBtnCooldownTimer; // mm's is an s8
-    /* 0x11EC7 */ char unk_11EC7[0x195];
+    /* 0x11EC7 */ char unk_11EC7[0x10D];
+    /* 0x11FD4 */ MtxF shieldMf;
+    /* 0x12004 */ char unk_12004[0x58];
     /* 0x1205C */ s8 invincibilityTimer;
     /* 0x1205D */ char unk_1205D[0x3];
 } Player;

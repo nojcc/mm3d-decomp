@@ -136,6 +136,27 @@
 #define NA_SE_EN_PAMET_CUTTER_OFF 0x1000595
 #define NA_SE_EN_RIZA_WALK 0x1000496
 #define NA_SE_EN_REDEAD_CRY 0x100054C
+#define NA_SE_EV_FOOT_SWITCH 0x100026B    // ObjSwitch's floor switches
+#define NA_SE_EV_DIAMOND_SWITCH 0x1000310 // ObjSwitch's crystal switches
+#define NA_SE_EN_B_SLIME_EAT 0x100053C    // func_80BB69FC: an eyeball back at Wart
+#define NA_SE_EN_KOUME_REGAIN 0x1000569
+#define NA_SE_EN_KOUME_DRINK 0x100056A
+#define NA_SE_EN_KOUME_MAGIC 0x100056E
+#define NA_SE_PL_PULL_UP_ROCK 0x100006B
+#define NA_SE_PL_PULL_UP_BIGROCK 0x100006D
+#define NA_SE_EV_POT_BROKEN 0x10002DD
+#define NA_SE_PL_PULL_UP_POT 0x1000070
+#define NA_SE_PL_PUT_DOWN_POT 0x10000DE
+#define NA_SE_EN_OCTAROCK_ROCK 0x1000528
+#define NA_SE_EN_OCTAROCK_DEAD2 0x100052F
+#define NA_SE_EN_NUTS_THROW 0x10004E6
+#define NA_SE_EN_SLIME_SURFACE 0x1000666 // EnOkuta_WaitToRespawn's (MM3D only)
+#define NA_SE_EN_DAIOCTA_REVERSE 0x10004FE
+#define NA_SE_EN_DAIOCTA_DEAD2 0x1000515
+#define NA_SE_EN_KAICHO_CRY 0x100051E
+#define NA_SE_EN_EXTINCT 0x10004E0
+#define NA_SE_EN_BIMOS_ROLL_HEAD 0x10005D8 // SFX_FLAG folded in
+#define NA_SE_EN_BIMOS_AIM 0x10005DB
 
 // The sequence an object's sound plays in (Audio_PlayObjSoundBgm); from zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
 // include/tables/sequence_table.h.
