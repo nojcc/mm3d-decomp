@@ -36,7 +36,6 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 HERE = os.path.dirname(os.path.abspath(__file__))
 VERSION = "us"
 REPORT = "progress/report.json"
-GOAL = 5.0  # percent of code decompiled that a decomp.fun listing asks for
 CELL = 4096  # bytes of .text per square of the code map
 
 DECOMPILED, NAMED, UNNAMED = 2, 1, 0
@@ -343,7 +342,6 @@ def map_svg(cells):
 
 
 def index_body(h, points, cells, repo):
-    goal_share = min(100.0, 100.0 * h["matched_code_percent"] / GOAL)
     rows = "".join(
         '<tr><td>%s</td><td class=num>%s</td><td class=num>%s</td><td><a href="https://github.com/%s/commit/%s">%s</a></td></tr>'
         % (
@@ -388,13 +386,6 @@ def index_body(h, points, cells, repo):
     <div class="tile"><p class="label">Functions decompiled</p><p class="value">%(mf)s</p><p class="sub">of %(tf)s</p></div>
     <div class="tile"><p class="label">Bytes of code decompiled</p><p class="value">%(mc)s</p><p class="sub">of %(tc)s</p></div>
     <div class="tile"><p class="label">Source files</p><p class="value">%(sf)s</p><p class="sub">in <code>src/</code></p></div>
-  </div>
-  <div class="meter-block">
-    <p class="label">Toward a listing on <a href="https://decomp.fun">decomp.fun</a>, which asks for %(goal)s of the code</p>
-    <div class="meter" role="meter" aria-valuemin="0" aria-valuemax="%(goalv)s" aria-valuenow="%(pctv)s" aria-label="Code decompiled toward the %(goal)s listing goal">
-      <div class="meter-fill" style="width:%(gs).2f%%"></div>
-    </div>
-    <p class="sub">%(pct)s of %(goal)s: %(gsp)s of the way there</p>
   </div>
 </section>
 
@@ -447,11 +438,6 @@ def index_body(h, points, cells, repo):
 <script type="application/json" id="site-data">%(data)s</script>
 """ % dict(
         pct=pct(h["matched_code_percent"]),
-        pctv="%.4f" % h["matched_code_percent"],
-        goal=pct(GOAL),
-        goalv="%g" % GOAL,
-        gs=goal_share,
-        gsp=pct(goal_share),
         mf=num(h["matched_functions"]),
         tf=num(h["total_functions"]),
         mc=num(h["matched_code"]),

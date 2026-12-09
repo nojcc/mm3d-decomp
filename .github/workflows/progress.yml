@@ -1,8 +1,8 @@
 name: Upload progress report
 
 # decomp.fun: on every push to main, upload the committed objdiff report as the
-# artifact "<version>_report". Once the repository is listed at https://decomp.fun
-# (https://decomp.fun/submit/), decomp.fun reads the newest such artifact from main.
+# artifact "<version>_report". decomp.fun (https://decomp.fun) reads the newest such
+# artifact from main.
 #
 # The report is generated locally (tools/progress.sh) from the contributor's own
 # code.bin and committed as progress/report.json, so this job builds nothing and
