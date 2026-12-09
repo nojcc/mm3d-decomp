@@ -33,7 +33,9 @@ typedef struct EnTrt {
     /* 0x0F7A */ char unk_F7A[0xA];
     /* 0x0F84 */ EnGirlA* items[3];
     /* 0x0F90 */ u8 cursorIndex;
-    /* 0x0F91 */ char unk_F91[0x73];
+    /* 0xF91 */ char unk_F91[0x3];
+    /* 0xF94 */ StickDirectionPrompt stickLeftPrompt;
+    /* 0xFCC */ StickDirectionPrompt stickRightPrompt;
     /* 0x1004 */ f32 shopItemSelectedTween;
     /* 0x1008 */ char unk_1008[0x12];
     /* 0x101A */ s16 blinkTimer;
@@ -42,7 +44,9 @@ typedef struct EnTrt {
     /* 0x1020 */ EnTrtBlinkFunc blinkFunc;
     /* 0x1024 */ s16 csId;
     /* 0x1026 */ s16 tmpGetMushroomCsId;
-    /* 0x1028 */ char unk_1028[0x1E];
+    /* 0x1028 */ char unk_1028[0x1C];
+    /* 0x1044 */ u8 drawCursor;
+    /* 0x1045 */ char unk_1045[0x1];
     /* 0x1046 */ s16 timer;
     /* 0x1048 */ s16 animIndex;
     /* 0x104A */ u16 textId;
@@ -60,7 +64,18 @@ typedef struct EnTrt {
 #define ENTRT_FULLY_AWAKE (1 << 0)
 #define ENTRT_TALKED (1 << 2)
 
+void EnTrt_Hello(EnTrt* self, PlayState* play);                      // 0x29C230
+void EnTrt_Surprised(EnTrt* self, PlayState* play);                  // 0x29C378
+void EnTrt_FaceShopkeeper(EnTrt* self, PlayState* play);             // 0x2BB40C
+void EnTrt_OpenEyesThenSetToBlink(EnTrt* self);                      // 0x548A60
+void FUN_0026acb0(EnTrt* self, PlayState* play);                     // 0x26ACB0
+void EnTrt_StartRedPotionConversation(EnTrt* self, PlayState* play); // 0x2ED8A4
+void EnTrt_SetupItemGiven(EnTrt* self, PlayState* play);             // 0x2ED3A0
+
 #define TRT_ANIM_SLEEPING 2 // mm's TrtAnimation
+#define TRT_ANIM_WAKE_UP 3  // mm's TrtAnimation
+#define TRT_ANIM_HANDS_ON_COUNTER 5
+#define KOTAKE_ANIM_WAKE_UP ((struct AnimationHeader*)4) // mm's gKotakeWakeUpAnim, an index into the skeleton's
 
 // 0x53053C; only EnTrt's functions call it
 void EnTrt_ChangeAnim(SkelAnime* skelAnime, AnimationInfoS* animationInfo, s32 animIndex);

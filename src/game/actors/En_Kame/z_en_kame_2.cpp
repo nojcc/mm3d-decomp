@@ -6,7 +6,10 @@
  * and Actor_WorldDistXZToPoint are FUN_002130a4 and FUN_00503b04, and the frozen steam's sound is
  * NA_SE_EV_ICE_FREEZE where mm passes NA_SE_EV_ICE_FREEZE - SFX_FLAG. EnKame_Blink and EnKame_SetAttackSpeed
  * are static: MM3D inlines them (z_en_kame.cpp has its own EnKame_SetAttackSpeed for
- * EnKame_SetupPrepareToAttack). */
+ * EnKame_SetupPrepareToAttack). Also EnKame_RetreatIntoShell and EnKame_Attack, which call
+ * EnKame_SetupPrepareToAttack out of line and inline EnKame_SetupEmergeFromShell (static; it plays its animation by
+ * index, FUN_00515538 being Animation_MorphToPlayOnce). EnKame_RetreatIntoShell reads the current frame once through
+ * FUN_004d19ec into a local where mm reads snapperSkelAnime.curFrame in each expression. */
 #include "game/actors/En_Kame/z_en_kame.h"
 
 extern "C" {
@@ -80,5 +83,85 @@ void EnKame_Update(Actor* thisx, PlayState* play) {
             Actor_PlaySfx_Flagged(&self->actor, NA_SE_EV_ICE_FREEZE);
         }
     }
+}
+
+static void EnKame_SetupEmergeFromShell(EnKame* self) {
+    self->actor.draw = EnKame_Draw;
+    FUN_00515538(&self->snapperSkelAnime, ENKAME_ANIM_EMERGE_FROM_SHELL, -3.0f);
+    self->actor.speed = 0.0f;
+    self->limbScaleY = 0.1f;
+    self->limbScaleXZ = 1.0f;
+    self->actor.world.rot.y = self->actor.shape.rot.y;
+    self->actionFunc = EnKame_EmergeFromShell;
+}
+
+void EnKame_RetreatIntoShell(EnKame* self, PlayState* play) {
+    Player* player = GET_PLAYER(play);
+
+    if (SkelAnime_Update(&self->snapperSkelAnime)) {
+        if ((Player_GetMask(play) != PLAYER_MASK_STONE) && !(player->stateFlags1 & PLAYER_STATE1_800000) &&
+            ((self->timer == 0) || (self->actor.xzDistToPlayer < 120.0f))) {
+            EnKame_SetupPrepareToAttack(self);
+        } else {
+            self->timer--;
+            if (self->timer == 0) {
+                EnKame_SetupEmergeFromShell(self);
+            }
+        }
+    } else {
+        f32 curFrame = FUN_004d19ec(&self->snapperSkelAnime);
+
+        if (curFrame > 2.0f) {
+            self->limbScaleY = 1.5f - ((curFrame - 2.0f) * (7.0f / 30));
+            self->limbScaleXZ = 1.5f - ((curFrame - 2.0f) * (1.0f / 12));
+        } else {
+            self->limbScaleY = (0.25f * curFrame) + 1.0f;
+            self->limbScaleXZ = (0.25f * curFrame) + 1.0f;
+        }
+    }
+}
+
+void EnKame_Attack(EnKame* self, PlayState* play) {
+    self->actor.shape.rot.y += self->angularVelocityY;
+    EnKame_ProcessAttackEffects(self, play);
+
+    if (self->targetAngularVelocityY == -1) {
+        s32 absYawToTarget;
+        s16 yawToTarget = FUN_004e81c4(&self->actor, &self->targetPos) - self->actor.world.rot.y;
+
+        absYawToTarget = ABS_ALT(yawToTarget);
+
+        if ((self->actor.bgCheckFlags & BGCHECKFLAG_WALL) || (absYawToTarget > 0x3000) ||
+            (FUN_00503b04(&self->actor, &self->targetPos) < 50.0f)) {
+            s8 pad;
+
+            if (self->targetPos.y < self->actor.home.pos.y) {
+                self->targetAngularVelocityY = 0x300;
+            } else {
+                self->targetAngularVelocityY = 0;
+            }
+        }
+        return;
+    }
+
+    if (Math_ScaledStepToS(&self->angularVelocityY, self->targetAngularVelocityY,
+                           (s32)(self->angularVelocityY * 0.09f) + 45)) {
+        if (self->targetAngularVelocityY == 0) {
+            if (self->spikesScale >= 1.0f) {
+                Actor_PlaySfx(&self->actor, NA_SE_EN_PAMET_CUTTER_OFF);
+            }
+
+            self->spikesScale -= 0.1f;
+            self->collider.base.atFlags &= ~AT_ON;
+            if (self->spikesScale < 0.5f) {
+                self->actor.flags &= ~ACTOR_FLAG_UPDATE_CULLING_DISABLED;
+                EnKame_SetupEmergeFromShell(self);
+            }
+        } else {
+            EnKame_SetupPrepareToAttack(self);
+        }
+    }
+
+    EnKame_SetAttackSpeed(self);
 }
 }

@@ -8,6 +8,12 @@
  * second, and draws its timer from FUN_001f7488 (mm's Rand_S16Offset) times 3/2, rounded. EnTrt_GetMushroom closes
  * the message window with FUN_001d17fc where mm sets msgMode to closing and stateTimer to 4;
  * EnTrt_SetupGetMushroomCutscene is static: MM3D inlines it.
+ * EnTrt_SetupItemGiven also advances on TEXT_STATE_AWAITING_NEXT (mm: TEXT_STATE_DONE only).
+ * EnTrt_SetupStartShopping is static: MM3D inlines it into EnTrt_StartRedPotionConversation and does not set the A
+ * button's action there (mm's Interface_SetAButtonDoAction(play, DO_ACTION_NEXT)); EnTrt_ContinueShopping
+ * (z_en_trt_2.cpp) calls it out of line. EnTrt_StartRedPotionConversation closes the message window with
+ * FUN_001d17fc where mm sets msgMode to closing and stateTimer to 4, waits 45 frames (mm's 30) before the surprise,
+ * and calls FUN_00606b1c(MessageMgr_Get()->window, 1) before returning from that branch (not in mm).
  */
 #include "game/actors/En_Trt/z_en_trt.h"
 
@@ -335,6 +341,74 @@ void EnTrt_GetMushroom(EnTrt* self, PlayState* play) {
                 self->cutsceneState = ENTRT_CUTSCENESTATE_PLAYING;
                 EnTrt_EndInteraction(play, self);
                 break;
+        }
+    }
+}
+
+void EnTrt_SetupItemGiven(EnTrt* self, PlayState* play) {
+    u8 talkState = Message_GetState(&play->msgCtx);
+
+    if (((talkState == TEXT_STATE_AWAITING_NEXT) || (talkState == TEXT_STATE_DONE)) && Message_ShouldAdvance(play)) {
+        self->actionFunc = EnTrt_ItemGiven;
+        if (self->cutsceneState == ENTRT_CUTSCENESTATE_STOPPED) {
+            if (CutsceneManager_GetCurrentCsId() == CS_ID_GLOBAL_TALK) {
+                CutsceneManager_Stop(CS_ID_GLOBAL_TALK);
+            }
+            self->csId = self->lookToShopkeeperCsId;
+            CutsceneManager_Queue(self->csId, 1);
+        }
+        Actor_OfferTalkExchangeEquiCylinder(&self->actor, play, 400.0f, PLAYER_IA_MINUS1);
+    }
+}
+
+static void EnTrt_SetupStartShopping(PlayState* play, EnTrt* self, u8 skipHello) {
+    if (!skipHello) {
+        self->actionFunc = EnTrt_Hello;
+    } else {
+        EnTrt_StartShopping(play, self);
+    }
+}
+
+void EnTrt_StartRedPotionConversation(EnTrt* self, PlayState* play) {
+    if ((Message_GetState(&play->msgCtx) == TEXT_STATE_EVENT) && Message_ShouldAdvance(play)) {
+        if (self->textId == 0x88F) {
+            if (Inventory_HasEmptyBottle() || !CHECK_WEEKEVENTREG(WEEKEVENTREG_RECEIVED_KOTAKE_BOTTLE)) {
+                if (self->cutsceneState == ENTRT_CUTSCENESTATE_PLAYING) {
+                    CutsceneManager_Stop(self->csId);
+                    self->cutsceneState = ENTRT_CUTSCENESTATE_STOPPED;
+                }
+                FUN_001d17fc(MessageMgr_Get()->window, 1);
+                self->actionFunc = EnTrt_GiveRedPotionForKoume;
+            } else {
+                self->prevTextId = self->textId;
+                self->textId = 0x88E;
+                SET_WEEKEVENTREG(WEEKEVENTREG_FAILED_RECEIVED_RED_POTION_FOR_KOUME_SHOP);
+                Message_StartTextbox(play, self->textId, &self->actor);
+                self->actionFunc = EnTrt_EndConversation;
+            }
+        } else {
+            if (CHECK_WEEKEVENTREG(WEEKEVENTREG_SAVED_KOUME)) {
+                self->textId = 0x83D;
+                EnTrt_SetupStartShopping(play, self, 0);
+            } else if (CHECK_WEEKEVENTREG(WEEKEVENTREG_RECEIVED_RED_POTION_FOR_KOUME)) {
+                self->textId = 0x83B;
+                if (Inventory_HasItemInBottle(ITEM_POTION_RED)) {
+                    EnTrt_SetupStartShopping(play, self, false);
+                } else {
+                    self->actionFunc = EnTrt_TryToGiveRedPotion;
+                }
+            } else if (CHECK_WEEKEVENTREG(WEEKEVENTREG_TALKED_KOUME_INJURED)) {
+                self->timer = 45;
+                self->textId = 0x838;
+                self->cutsceneState = ENTRT_CUTSCENESTATE_PLAYING_SPECIAL;
+                self->actionFunc = EnTrt_Surprised;
+                FUN_00606b1c(MessageMgr_Get()->window, 1);
+                return;
+            } else if (CHECK_WEEKEVENTREG(WEEKEVENTREG_TALKED_KOUME_KIOSK_EMPTY)) {
+                self->textId = 0x835;
+                EnTrt_SetupStartShopping(play, self, false);
+            }
+            Message_StartTextbox(play, self->textId, &self->actor);
         }
     }
 }

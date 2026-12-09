@@ -131,6 +131,9 @@
 #define NA_SE_EV_CHICKEN_CRY_M 0x1000269 // EnNiw_Thrown's crow
 #define NA_SE_EV_CLOCK_TOWER_SECOND_HAND 0x100036C
 #define NA_SE_EV_CLOCK_TOWER_FALL 0x1000395
+#define NA_SE_EN_PAMET_VOICE 0x100055B
+#define NA_SE_EN_PAMET_WALK 0x100055D
+#define NA_SE_EN_PAMET_CUTTER_OFF 0x1000595
 
 // The sequence an object's sound plays in (Audio_PlayObjSoundBgm); from zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
 // include/tables/sequence_table.h.
