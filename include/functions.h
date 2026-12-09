@@ -561,6 +561,7 @@ void* FUN_00203a30(
     s32 arg4); // 0x203A30: a model from another object's archive (func_003B9C2C's form taking an object id)
 void Interface_SetAButtonDoAction(struct PlayState* play, u16 action);                          // 0x21FDA4
 s32 Inventory_HasItemInBottle(u8 item);                                                         // 0x1E7858
+s32 FUN_004e04f4(struct PlayState* play);                                                       // 0x4E04F4
 void Scene_SetExitFade(struct PlayState* play);                                                 // 0x22A5E8
 s32 Play_SetCameraAtEyeUp(struct PlayState* play, s16 camId, Vec3f* at, Vec3f* eye, Vec3f* up); // 0x4A758C
 s32 Player_UpdateOverrideInput(struct PlayState* play, struct PlayerOverrideInputEntry* entry,

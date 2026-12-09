@@ -2244,3 +2244,13 @@ run,address,name,outcome,words_off,reason
 10,002d1e64,func_80BA1E30,skipped,,not attempted: out of time (hard stop)
 10,00284cb0,func_80BA2048,skipped,,not attempted: out of time (hard stop)
 10,002acd50,func_80BA1CF8,skipped,,not attempted: out of time (hard stop)
+11,003a64e4,EnRd_Damage,near_miss,48,"GET_PLAYER via pool literal 0x20DC; the 0 stored into unk_281 (three inlined walk setups) kept in r5 where the game sets r1 to 0 each time; inlines EnRd_SetupWalkToPlayer, which EnRd_WalkToParent calls out of line (needs a second unit); not ported"
+11,004013c4,EnRd_WalkToParent,near_miss,28,CopyF32 x3 for parentPos reloads actor.parent after each copy where the game keeps it in r0; zero for unk_281 in inlined EnRd_SetupCrouch kept in r5 (zero re-materialised blocker); NON_MATCHING in z_en_rd.cpp
+11,003656d0,FUN_003656d0,near_miss,35,"list said EnRd_ClappingDance: it is one of mm's two identical dances (Squatting/Clapping; same code as 003d49ac), named FUN_; zero for unk_281 re-materialised in the game, kept in a register by armcc; NON_MATCHING"
+11,003d49ac,FUN_003d49ac,near_miss,35,same code as 003656d0 (other of mm's SquattingDance/ClappingDance); same zero re-materialisation blocker; NON_MATCHING
+11,00328940,EnRd_Dead,match,0,"Grezzo: alpha 120/-3 (mm 180/-5), scale step *2/3, one OnFrame at 29"
+11,00365918,EnRd_RiseFromCoffin,match,0,
+11,00365558,EnRd_Pirouette,match,0,list said EnRd_ClappingDance: it is mm's EnRd_Pirouette (sets EndPirouetteWhenPlayerIsClose 0x45DB18) without mm's trailing turn
+11,00482660,FUN_00482660,near_miss,17,"a dance setup (anim 19, action 15, FUN_003656d0); zero for unk_281/danceEndTimer kept in r5 where the game re-materialises it; NON_MATCHING"
+11,004bb83c,FUN_004bb83c,near_miss,17,same as 00482660 with anim 20; not byte-identical; NON_MATCHING
+11,00430f64,EnRd_SetupIdle,near_miss,11,zero for unk_281 and action kept in r5 where the game re-materialises it; NON_MATCHING

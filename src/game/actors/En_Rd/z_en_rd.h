@@ -15,26 +15,69 @@ typedef void (*EnRdActionFunc)(struct EnRd*, PlayState*);
 
 typedef struct EnRd {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x8C];
+    /* 0x1F8 */ SkelAnime skelAnime;
+    /* 0x280 */ char unk_280[0x1];
+    /* 0x281 */ u8 unk_281; // MM3D's: cleared before each change of animation
+    /* 0x282 */ char unk_282[0x2];
     /* 0x284 */ EnRdActionFunc actionFunc;
     /* 0x288 */ char unk_288[0x806];
-    /* 0xA8E */ s16 stunTimer;
-    /* 0xA90 */ char unk_A90[0x8];
+    /* 0xA8E */ union {
+        s16 animationJudderTimer;
+        s16 stunTimer;
+        s16 deathTimer;
+        s16 coffinRiseForwardAccelTimer;
+    };
+    /* 0xA90 */ s16 headRotY;
+    /* 0xA92 */ s16 torsoRotY;
+    /* 0xA94 */ s16 flags;
+    /* 0xA96 */ s16 alpha;
     /* 0xA98 */ s16 sunsSongStunTimer;
-    /* 0xA9A */ char unk_A9A[0x7];
+    /* 0xA9A */ char unk_A9A[0x2];
+    /* 0xA9C */ s16 danceEndTimer;
+    /* 0xA9E */ char unk_A9E[0x3];
     /* 0xAA1 */ u8 stunnedBySunsSong;
-    /* 0xAA2 */ char unk_AA2[0x6];
+    /* 0xAA2 */ char unk_AA2[0x3];
+    /* 0xAA5 */ u8 isMourning;
+    /* 0xAA6 */ char unk_AA6[0x2];
     /* 0xAA8 */ u8 action;
     /* 0xAA9 */ u8 damageEffect;
+    /* 0xAAA */ s8 unk_3F1; // mm's name; related to player->unk_ADD
 } EnRd;
 
+#define EN_RD_ACTION_IDLE 0
 #define EN_RD_ACTION_STUNNED 1
+#define EN_RD_ACTION_CROUCHING 6
+#define EN_RD_ACTION_ATTEMPTING_PLAYER_STUN 7
+#define EN_RD_ACTION_CLAPPING_DANCE 15
+
+#define EN_RD_GET_TYPE(thisx) ((thisx)->params)
+#define EN_RD_GET_SWITCH_FLAG(this) ((this)->flags & 0x7F)
+
+#define EN_RD_TYPE_GIBDO (-2)
+#define EN_RD_TYPE_DOES_NOT_MOURN_IF_WALKING 0
+#define EN_RD_TYPE_CRYING 2
+
+// MM3D's animations, as indices in the skeleton's list.
+#define EN_RD_ANIM_LOOK_BACK 8
+#define EN_RD_ANIM_SOBBING 9
+#define EN_RD_ANIM_STAND_UP 13
+#define EN_RD_ANIM_IDLE 14
+
 #define EN_RD_DMGEFF_STUN 1
 #define EN_RD_DMGEFF_ZORA_MAGIC 12
 
 #define NA_SE_EN_LIGHT_ARROW_HIT 0x100049E
 
-void EnRd_Stunned(EnRd* self, PlayState* play); // 0x4015B4
+void EnRd_Crouch(EnRd* self, PlayState* play);                                       // 0x2E6F40
+void EnRd_AttemptPlayerFreeze(EnRd* self, PlayState* play);                          // 0x328AC4
+void EnRd_Idle(EnRd* self, PlayState* play);                                         // 0x328CB4
+void FUN_003656d0(EnRd* self, PlayState* play);                                      // 0x3656D0
+void EnRd_WalkToParent(EnRd* self, PlayState* play);                                 // 0x4013C4
+void EnRd_Stunned(EnRd* self, PlayState* play);                                      // 0x4015B4
+void EnRd_SetupIdle(EnRd* self);                                                     // 0x430F64
+void EnRd_EndPirouetteWhenPlayerIsClose(EnRd* self, PlayState* play);                // 0x45DB18
+void EnRd_SetupWalkToPlayer(EnRd* self, PlayState* play);                            // 0x4A4550
+void EnRd_EndClappingOrSquattingDanceWhenPlayerIsClose(EnRd* self, PlayState* play); // 0x4A4688
 
 #ifdef __cplusplus
 }
