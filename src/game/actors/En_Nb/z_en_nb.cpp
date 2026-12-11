@@ -4,7 +4,9 @@
  * Function bodies as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's: func_80BC0800
  * restarts its timer at 30 (mm 20) and clears EN_NB_FLAG_400 with EN_NB_FLAG_100; when the timer runs out it zeroes the
  * head's rotation (mm: on EN_NB_FLAG_100) as it sets EN_NB_FLAG_400, and otherwise clears EN_NB_FLAG_400.
- * func_80BC06C4 is static: MM3D inlines it.
+ * func_80BC06C4 is static: MM3D inlines it. func_80BC0EAC sets its timer to 30 (mm's 20) and stores the
+ * action before clearing the script position; its flags are the halfword at 0x650 (bits 0x20 and 0x400), not
+ * stateFlags at 0xBC0. func_80BC0978 uses those same flags, and its end-frame test is FUN_0022dc60.
  */
 #include "game/actors/En_Nb/z_en_nb.h"
 
@@ -66,4 +68,58 @@ void func_80BC0800(EnNb* self) {
     }
 }
 #endif
+
+#ifdef NON_MATCHING
+// 5 words off: the eventInf base stays in r0, where the game keeps it in r1 and the byte in r0. The two clears fold
+// into one and of 0xF3, and the timer is 30 (mm's 20).
+#define EVENTINF_42 0x42
+#define EVENTINF_43 0x43
+#define CHECK_EVENTINF(flag) (gCommonData.save.eventInf[(flag) >> 4] & (1 << ((flag) & 0xF)))
+#define CLEAR_EVENTINF(flag) (gCommonData.save.eventInf[(flag) >> 4] &= (u8) ~(1 << ((flag) & 0xF)))
+
+void func_80BC0EAC(EnNb* self, PlayState* play) {
+    if (MsgEvent_RunScript(&self->actor, play, self->msgScript, self->msgScriptCallback, &self->msgScriptPos)) {
+        if (CHECK_EVENTINF(EVENTINF_43)) {
+            CLEAR_EVENTINF(EVENTINF_42);
+            CLEAR_EVENTINF(EVENTINF_43);
+        }
+
+        SubS_SetOfferMode(&self->talkFlags, SUBS_OFFER_MODE_ONSCREEN, SUBS_OFFER_MODE_MASK);
+        if (self->scheduleResult != 2) {
+            self->talkFlags &= ~EN_NB_FLAG_20;
+        }
+
+        self->talkFlags |= 0x400;
+        self->actor.child = NULL;
+        self->talkTimer = 30;
+        self->actionFunc = EnNb_FollowSchedule;
+        self->msgScriptPos = 0;
+    }
+}
+#endif
+
+void func_80BC0978(EnNb* self, PlayState* play) {
+    if (self->unk_284 == 0) {
+        EnNb_ChangeAnim(self, EN_NB_ANIM_RELIEVED);
+        self->talkFlags &= ~EN_NB_FLAG_20;
+        self->talkFlags |= 0x400;
+        self->unk_284++;
+    } else if ((self->unk_284 == 1) && FUN_0022dc60(&self->skelAnime, self->skelAnime.endFrame, 2.0f / 3)) {
+        EnNb_ChangeAnim(self, EN_NB_ANIM_TALK_LOOP);
+        self->talkFlags &= ~0x400;
+        self->unk_284++;
+    }
+}
+
+void func_80BC08E0(EnNb* self, PlayState* play) {
+    if (self->unk_284 == 0) {
+        EnNb_ChangeAnim(self, EN_NB_ANIM_TALK_ONCE);
+        self->talkFlags |= 0x400;
+        self->unk_284++;
+    } else if ((self->unk_284 == 1) && FUN_0022dc60(&self->skelAnime, self->skelAnime.endFrame, 2.0f / 3)) {
+        EnNb_ChangeAnim(self, EN_NB_ANIM_1);
+        self->talkFlags &= ~0x400;
+        self->unk_284++;
+    }
+}
 }

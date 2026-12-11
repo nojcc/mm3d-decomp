@@ -191,4 +191,24 @@ void func_80C10984(EnThiefbird* self, s32 arg1) {
         }
     }
 }
+
+void func_80C12378(EnThiefbird* self, PlayState* play) {
+    if (self->unk_18E != 0) {
+        self->unk_18E--;
+    }
+
+    SkelAnime_Update(&self->skelAnime);
+    if (self->actor.bgCheckFlags & BGCHECKFLAG_WALL) {
+        self->unk_192 = self->actor.wallYaw;
+    } else {
+        self->unk_192 = BINANG_ROT180(self->actor.yawTowardsPlayer);
+    }
+
+    Math_SmoothStepToS(&self->actor.shape.rot.y, self->unk_192, 6, 0x1000, 0x100);
+    Math_SmoothStepToS(&self->actor.shape.rot.x, self->unk_190, 5, 0x100, 0x10);
+
+    if (self->unk_18E == 0) {
+        func_80C11538(self);
+    }
+}
 }

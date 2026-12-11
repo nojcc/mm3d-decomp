@@ -7,10 +7,44 @@
  * params are passed straight to Play_SetRespawnData. EnWarpTag_GrottoReturn has the same two arguments, waits until
  * grottoExitDelay reaches 15 (mm's 10, scaled for 30 fps), plays no NA_SE_OC_SECRET_HOLE_OUT, mutes with
  * FUN_001ea718(8) where mm calls Audio_MuteAllSeqExceptSystemAndOcarina(5), and sets the word-sized seqId and
- * ambienceId to 0xFF. */
+ * ambienceId to 0xFF. EnWarptag_Init reads params once; the flag clear and the WaitForPlayer
+ * pointer land in the other order, and the object slot stays in r0. */
 #include "game/actors/En_Warp_Tag/z_en_warp_tag.h"
 
 extern "C" {
+
+#ifdef NON_MATCHING
+// 7 words off, same size. The flag clear uses r0 and the WaitForPlayer pointer is loaded after it; the game loads
+// that pointer into r0 first and clears the flag in r1. The object slot stays in r0; the game sign-extends it into
+// r1 and points r0 at this before the store. params is one load: the two mm macros each read it.
+void EnWarptag_Init(Actor* thisx, PlayState* play) {
+    EnWarptag* self = (EnWarptag*)thisx;
+
+    Actor_ProcessInitChain(&self->dyna.actor, sEnWarptagInitChain);
+    Actor_SetFocus(&self->dyna.actor, 0.0f);
+
+    s16 params = self->dyna.actor.params;
+
+    if ((params & 0x3C0) == WARPTAG_3C0_MAX) {
+        self->dyna.actor.flags &= ~ACTOR_FLAG_ATTENTION_ENABLED;
+
+        if (params < 0) {
+            self->actionFunc = EnWarpTag_WaitForPlayer;
+        } else {
+            s8 slot = Object_GetSlot(&play->objectCtx, GAMEPLAY_DANGEON_KEEP);
+
+            self->dangeonKeepObjectSlot = slot;
+            if (slot < 0) {
+                Actor_Kill(&self->dyna.actor);
+            }
+
+            self->actionFunc = EnWarpTag_CheckDungeonKeepObject;
+        }
+    } else {
+        self->actionFunc = EnWarpTag_Unused809C09A0;
+    }
+}
+#endif
 
 void EnWarpTag_RespawnPlayer(EnWarptag* self, PlayState* play) {
     Player* player = GET_PLAYER(play);

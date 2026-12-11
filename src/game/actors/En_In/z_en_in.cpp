@@ -2,7 +2,10 @@
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_In/z_en_in.c.
  * Function bodies as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and FUN_003b9678's talk radius,
- * which is 9999 in MM3D where the N64 game has 200. */
+ * which is 9999 in MM3D where the N64 game has 200.
+ * func_808F3C40, func_808F3D40 and func_808F3B40 offer milk, the Garo mask and milk. The candidate list names
+ * 0x376EEC and 0x377004 both func_808F3B40; the text ids say 0x376EEC is func_808F3C40 and 0x377004 is
+ * func_808F3B40. 0x376EEC and 0x377004 are FUN_00376eec and FUN_00377004: each shape has another copy. */
 #include "game/actors/En_In/z_en_in.h"
 
 extern "C" {
@@ -40,6 +43,66 @@ void func_808F3690(EnIn* self, PlayState* play) {
         if (self->unk244 >= self->path->count) {
             self->unk244 = 0;
         }
+    }
+}
+
+void func_808F5A94(EnIn* self, PlayState* play) {
+    if (Horse_IsActive(play, &play->actorCtx)) {
+        if (gCommonData.save.day == 3) {
+            func_808F5728(play, self, 7, &self->unkF54);
+        } else {
+            func_808F5728(play, self, 3, &self->unkF54);
+        }
+    } else {
+        if (gCommonData.save.day == 3) {
+            func_808F5728(play, self, 5, &self->unkF54);
+        } else {
+            func_808F5728(play, self, 1, &self->unkF54);
+        }
+    }
+}
+
+// mm's func_808F3C40. Named FUN_00376eec: two game copies share this code shape.
+void FUN_00376eec(EnIn* self, PlayState* play) {
+    u16 textId;
+
+    if (Actor_HasParent(&self->actor, play)) {
+        self->actor.parent = NULL;
+        self->actor.flags |= ACTOR_FLAG_TALK_OFFER_AUTO_ACCEPTED;
+        self->actionFunc = FUN_003b9678;
+        textId = (gCommonData.save.day != 3) ? 0x346A : 0x3492;
+        self->actor.textId = textId;
+    } else {
+        Actor_OfferGetItem(&self->actor, play, GI_MILK, 500.0f, 100.0f);
+    }
+}
+
+void func_808F3D40(EnIn* self, PlayState* play) {
+    u16 textId;
+
+    if (Actor_HasParent(&self->actor, play)) {
+        self->actor.parent = NULL;
+        self->actionFunc = FUN_003b96d0;
+        textId = (gCommonData.save.day != 3) ? 0x347D : 0x34A0;
+        self->actor.textId = textId;
+        self->actor.flags |= ACTOR_FLAG_TALK_OFFER_AUTO_ACCEPTED;
+    } else {
+        Actor_OfferGetItem(&self->actor, play, GI_MASK_GARO, 500.0f, 100.0f);
+    }
+}
+
+// mm's func_808F3B40. Named FUN_00377004: two game copies share this code shape.
+void FUN_00377004(EnIn* self, PlayState* play) {
+    u16 textId;
+
+    if (Actor_HasParent(&self->actor, play)) {
+        self->actor.parent = NULL;
+        self->actor.flags |= ACTOR_FLAG_TALK_OFFER_AUTO_ACCEPTED;
+        self->actionFunc = FUN_003b9728;
+        textId = (gCommonData.save.day != 3) ? 0x3481 : 0x34A4;
+        self->actor.textId = textId;
+    } else {
+        Actor_OfferGetItem(&self->actor, play, GI_MILK, 500.0f, 100.0f);
     }
 }
 }

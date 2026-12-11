@@ -1,10 +1,30 @@
 /* armcc 5.04 b82 matched TU. */
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0), commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69,
  * src/overlays/actors/ovl_En_Gs/z_en_gs.c. Function bodies unchanged but for `this`, which is `self` in C++ as in
- * zeldaret/oot3d. */
+ * zeldaret/oot3d. func_80997D38 also skips the talk offer when the player's actor flags have bit 29 set.
+ */
 #include "game/actors/En_Gs/z_en_gs.h"
 
 extern "C" {
+
+static f32 D_8099A408[] = { 40.0f, 60.0f, 40.0f, 40.0f };
+
+#define ENGS_2 2
+
+void func_80997D38(EnGs* self, PlayState* play) {
+    Player* player = GET_PLAYER(play);
+
+    if ((Message_GetState(&play->msgCtx) == TEXT_STATE_NONE) && !(player->actor.flags & (1 << 29))) {
+        if (self->actor.xzDistToPlayer <= D_8099A408[self->actor.params]) {
+            SubS_OfferTalkExchangeFacing(&self->actor, play, D_8099A408[self->actor.params],
+                                         D_8099A408[self->actor.params], PLAYER_IA_NONE, 0x2000, 0x2000);
+        }
+    }
+
+    if (self->actor.params != ENGS_2) {
+        Actor_OfferOcarinaInteraction(&self->actor, play, 100.0f, 100.0f);
+    }
+}
 
 static void func_80998040(EnGs* self, PlayState* play) {
     Message_DisplayOcarinaStaff(play, OCARINA_ACTION_FREE_PLAY);

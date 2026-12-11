@@ -23,6 +23,7 @@ typedef struct ObjHariko {
 } ObjHariko;
 
 void ObjHariko_BobHead(ObjHariko* self, PlayState* play); // 0x465950
+void ObjHariko_Wait(ObjHariko* self, PlayState* play);    // 0x32DC28
 
 #ifdef __cplusplus
 }

@@ -17,7 +17,9 @@ typedef struct EnZot {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ char unk_1F8[0x4];
     /* 0x1FC */ SkelAnime skelAnime;
-    /* 0x284 */ char unk_284[0xAFC];
+    /* 0x284 */ char unk_284[0xAE0];
+    /* 0xD64 */ Actor* unk_2D8[5]; // mm's unk_2D8
+    /* 0xD78 */ char unk_D78[0x8];
     /* 0xD80 */ s16 unk_D80; // mm's unk_2D4, an s32 there
     /* 0xD82 */ char unk_D82[0x2];
     /* 0xD84 */ u16 unk_D84; // mm's unk_2F2

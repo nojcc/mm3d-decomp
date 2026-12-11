@@ -31,7 +31,8 @@ typedef struct EnThiefbird {
     /* 0x1F8 */ SkelAnime skelAnime;
     /* 0x280 */ char unk_280[0x6A4];
     /* 0x924 */ EnThiefbirdActionFunc actionFunc;
-    /* 0x928 */ char unk_928[0x4];
+    /* 0x928 */ char unk_928[0x2];
+    /* 0x92A */ s16 unk_18E;
     /* 0x92C */ s16 unk_190;
     /* 0x92E */ s16 unk_192;
     /* 0x930 */ s16 unk_194;
@@ -47,6 +48,7 @@ typedef struct EnThiefbird {
 } EnThiefbird;
 
 void func_80C11338(EnThiefbird* self, PlayState* play); // 0x4D41E0
+void func_80C12378(EnThiefbird* self, PlayState* play); // 0x33C698
 void func_80C11538(EnThiefbird* self);                  // 0x2C3118
 void func_80C126D8(EnThiefbird* self, PlayState* play); // 0x2FA344
 void func_80C10984(EnThiefbird* self, s32 arg1);        // 0x4725A0

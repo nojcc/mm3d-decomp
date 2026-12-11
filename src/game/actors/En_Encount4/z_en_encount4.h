@@ -34,6 +34,7 @@ typedef struct EnEncount4 {
 } EnEncount4;
 
 void func_809C464C(EnEncount4* self, PlayState* play); // 0x2F9AB4
+void func_809C4078(EnEncount4* self, PlayState* play); // 0x37A394
 void func_809C4598(EnEncount4* self, PlayState* play); // 0x56F578
 
 #ifdef __cplusplus

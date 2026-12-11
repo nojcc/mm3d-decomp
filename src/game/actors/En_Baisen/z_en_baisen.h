@@ -9,11 +9,19 @@
 extern "C" {
 #endif
 
+struct EnBaisen;
+
+typedef void (*EnBaisenActionFunc)(struct EnBaisen*, PlayState*);
+
 typedef struct EnBaisen {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x71C];
+    /* 0x1F8 */ char unk_1F8[0x70C];
+    /* 0x904 */ EnBaisenActionFunc actionFunc;
+    /* 0x908 */ char unk_908[0xC];
     /* 0x914 */ s32 animIndex; // mm's 0x288
-    /* 0x918 */ char unk_918[0x12];
+    /* 0x918 */ s32 paramCopy;
+    /* 0x91C */ char unk_91C[0xC];
+    /* 0x928 */ s16 unk29C; // mm's name, after its offset there
     /* 0x92A */ s16 unk29E; // mm's names, after their offsets there
     /* 0x92C */ s16 textIdIndex;
     /* 0x92E */ char unk_92E[0x2];
@@ -23,11 +31,13 @@ typedef struct EnBaisen {
 
 #define ENBAISEN_ANIM_0 0
 #define ENBAISEN_ANIM_1 1
+#define ENBAISEN_ANIM_2 2
 
 extern u16 sEnBaisenTextIds[]; // 0x006709B0, mm's sTextIds
 
 void EnBaisen_ChangeAnim(EnBaisen* self, s32 animIndex); // 0x2F6778
 void func_80BE87FC(EnBaisen* self);                      // 0x30B978
+void func_80BE887C(EnBaisen* self, PlayState* play);     // 0x56D1BC
 void func_80BE8AAC(EnBaisen* self, PlayState* play);     // 0x2C6CF4
 
 #ifdef __cplusplus

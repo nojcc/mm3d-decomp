@@ -18,7 +18,13 @@ typedef struct BgKeikokuSaku {
     /* 0x20C */ BgKeikokuSakuActionFunc actionFunc;
     /* 0x210 */ s16 switchFlag;
     /* 0x212 */ s16 timer;
+    /* 0x214 */ void* model; // FUN_001f4fec's
 } BgKeikokuSaku;
+
+#define BGKEIKOKUSAKU_GET_SWITCH_FLAG(thisx) ((thisx)->params & 0x7F)
+
+void BgKeikokuSaku_Init(Actor* thisx, PlayState* play);   // 0x4B46B4
+void func_80A5389C(BgKeikokuSaku* self, PlayState* play); // 0x571FBC, mm's name
 
 #ifdef __cplusplus
 }

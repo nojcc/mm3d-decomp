@@ -20,15 +20,17 @@ typedef struct EnCrow {
     /* 0x5C4 */ EnCrowActionFunc actionFunc;
     /* 0x5C8 */ char unk_5C8[0x2];
     /* 0x5CA */ s16 timer;
-    /* 0x5CC */ char unk_5CC[0x4];
+    /* 0x5CC */ s16 pitchTarget;
+    /* 0x5CE */ s16 yawTarget;
     /* 0x5D0 */ ColliderJntSph collider;
 } EnCrow;
 
 #define GUAY_TYPE_NORMAL 0
 
-void EnCrow_Draw(Actor* thisx, PlayState* play);    // 0x3CC8CC
-void EnCrow_FlyIdle(EnCrow* self, PlayState* play); // 0x53B530
-void EnCrow_Respawn(EnCrow* self, PlayState* play); // 0x2C78A4
+void EnCrow_Draw(Actor* thisx, PlayState* play);     // 0x3CC8CC
+void EnCrow_FlyIdle(EnCrow* self, PlayState* play);  // 0x53B530
+void EnCrow_Respawn(EnCrow* self, PlayState* play);  // 0x2C78A4
+void EnCrow_TurnAway(EnCrow* self, PlayState* play); // 0x27B46C
 
 #ifdef __cplusplus
 }

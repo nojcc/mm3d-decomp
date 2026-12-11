@@ -17,12 +17,13 @@ typedef void (*EnGamelupyActionFunc)(struct EnGamelupy*, PlayState*);
 
 #define ENGAMELUPY_TYPE_GREEN 0
 #define ENGAMELUPY_TYPE_BLUE 1
+#define ENGAMELUPY_POINTS 50
 
 typedef struct EnGamelupy {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x58];
+    /* 0x1F8 */ ColliderCylinder collider;
     /* 0x250 */ EnGamelupyActionFunc actionFunc;
-    /* 0x254 */ char unk_254[0x4];
+    /* 0x254 */ s32 type;
     /* 0x258 */ s16* minigameScore; // Pointer to shared memory location with actor EnLiftNuts
     /* 0x25C */ s16 collectedTimer;
     /* 0x25E */ s16 sparklesAngle;

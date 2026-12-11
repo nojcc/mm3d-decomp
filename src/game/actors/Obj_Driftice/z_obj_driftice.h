@@ -9,13 +9,26 @@
 extern "C" {
 #endif
 
+struct ObjDriftice;
+
+typedef void (*ObjDrifticeActionFunc)(struct ObjDriftice*, PlayState*);
+
 typedef struct ObjDriftice {
     /* 0x000 */ DynaPolyActor dyna;
-    /* 0x20C */ char unk_20C[0xF0];
+    /* 0x20C */ ObjDrifticeActionFunc actionFunc;
+    /* 0x210 */ char unk_210[0x10];
+    /* 0x220 */ char unk_220[0xD4]; // mm's unk_170; func_80A66E30's first argument
+    /* 0x2F4 */ s16 unk_244;        // mm's name
+    /* 0x2F6 */ char unk_2F6[0x2];
+    /* 0x2F8 */ s32 unk_248; // mm's name
     /* 0x2FC */ s32 unk_2FC; // mm's unk_24C
 } ObjDriftice;
 
-void func_80A671CC(ObjDriftice* self); // 0x313D94
+#define OBJDRIFTICE_GET_ROT(thisx) ((thisx)->home.rot.x & 3)
+
+void func_80A671CC(ObjDriftice* self);                  // 0x313D94
+void func_80A66E30(char* arg0, ObjDriftice* self);      // 0x3E0FA0
+void ObjDriftice_Update(Actor* thisx, PlayState* play); // 0x4A8510
 
 #ifdef __cplusplus
 }

@@ -20,6 +20,7 @@ typedef struct BgHakaTomb {
 } BgHakaTomb;
 
 void BgHakaTomb_DoNothing(BgHakaTomb* self, PlayState* play); // 0x51731C
+void func_80BD6768(BgHakaTomb* self, PlayState* play);        // 0x248B0C
 
 #ifdef __cplusplus
 }

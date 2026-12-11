@@ -39,6 +39,7 @@ extern InitChainEntry sObjTaruInitChain[];        // 0x0068C890, mm's sInitChain
 extern ColliderCylinderInit sObjTaruCylinderInit; // 0x0068C858, mm's sCylinderInit
 
 void ObjTaru_Init(Actor* thisx, PlayState* play);   // 0x3B384C
+void ObjTaru_Update(Actor* thisx, PlayState* play); // 0x40B1E0
 void func_80B9C07C(ObjTaru* self, PlayState* play); // 0x528D50
 
 #ifdef __cplusplus

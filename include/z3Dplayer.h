@@ -67,6 +67,9 @@ typedef enum PlayerMask {
 // commit c632c7afa7c1, include/z64player.h, as far as it is used.
 #define PLAYER_IA_MINUS1 -1
 #define PLAYER_IA_NONE 0
+// mm's PLAYER_IA_LETTER_TO_KAFEI (0x2D) and PLAYER_IA_LETTER_MAMA (0x33), two higher.
+#define PLAYER_IA_LETTER_TO_KAFEI 0x2F
+#define PLAYER_IA_LETTER_MAMA 0x35
 // MM3D's item action numbers for the masks (mm's PLAYER_IA_MASK_MIN, PLAYER_IA_MASK_GIANT,
 // PLAYER_IA_MASK_TRANSFORMATION_MIN and PLAYER_IA_MASK_MAX); the item is the action less 6 (mm 4).
 #define PLAYER_IA_MASK_MIN 60
@@ -96,6 +99,9 @@ typedef struct PlayerOverrideInputEntry {
 #define PLAYER_CSACTION_19 19
 #define PLAYER_CSACTION_21 21
 #define PLAYER_CSACTION_WAIT 7
+#define PLAYER_CSACTION_15 15
+#define PLAYER_CSACTION_81 0x51
+#define PLAYER_CSACTION_84 84
 #define PLAYER_CSACTION_9 9
 #define PLAYER_CSACTION_68 68
 #define PLAYER_CSACTION_1 1

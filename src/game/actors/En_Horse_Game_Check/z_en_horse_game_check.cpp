@@ -4,6 +4,8 @@
  * Function bodies as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's func_808F96E4: the
  * collision header is the object's first (FUN_00334434), and with no matrix stack it rotates the floor matrix with
  * FUN_00226120 and scales it in place where mm uses Matrix_Put, Matrix_RotateYS, Matrix_Scale and Matrix_Get.
+ * func_808F987C loads its collision through FUN_00334434(actor, play, 0) and makes the model with
+ * FUN_001f4fec(actor, play, &model, -1, NULL).
  */
 #include "game/actors/En_Horse_Game_Check/z_en_horse_game_check.h"
 
@@ -48,6 +50,24 @@ s32 func_808F96E4(EnHorseGameCheck* self, PlayState* play) {
 
     FUN_002272ec(&sp38, &self->dyna.actor.shape.rot, true);
     self->dyna.actor.world.rot = self->dyna.actor.shape.rot;
+    return true;
+}
+#endif
+
+#ifdef NON_MATCHING
+// 14 words off: the game loads the return value 1 into r7 before Actor_ProcessInitChain and keeps it there.
+s32 func_808F987C(EnHorseGameCheck* self, PlayState* play) {
+    CollisionHeader* colHeader = NULL;
+
+    Actor_ProcessInitChain(&self->dyna.actor, sEnHorseGameCheckInitChain);
+    self->dyna.actor.scale.z = 1.0f;
+    self->dyna.actor.scale.y = 1.0f;
+    self->dyna.actor.scale.x = 1.0f;
+    DynaPolyActor_Init(&self->dyna, 0);
+    CollisionHeader_GetVirtual(FUN_00334434(&self->dyna.actor, play, 0), &colHeader);
+    self->dyna.bgId = DynaPoly_SetBgActor(play, &play->colCtx.dyna, &self->dyna.actor, colHeader);
+    self->unk_15C = ENHORSEGAMECHECK_FF_8;
+    FUN_001f4fec(&self->dyna.actor, play, &self->model, -1, NULL);
     return true;
 }
 #endif

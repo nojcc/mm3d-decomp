@@ -3,7 +3,8 @@
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_Bg_Crace_Movebg/z_bg_crace_movebg.c.
  * Function bodies unchanged but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's in
  * BgCraceMovebg_ClosingDoor_SetupWaitToClose: closeWaitTimer is the params' wait times 10 scaled by 3 / 2 for 30
- * frames a second and rounded, `(s32)(wait * 10 * 3.0f / 2.0f + 0.5f)` (mm's `wait * 10`). */
+ * frames a second and rounded, `(s32)(wait * 10 * 3.0f / 2.0f + 0.5f)` (mm's `wait * 10`).
+ * BgCraceMovebg_Destroy frees the model with func_0048E654 after mm's body. */
 #include "game/actors/Bg_Crace_Movebg/z_bg_crace_movebg.h"
 
 extern "C" {
@@ -65,5 +66,25 @@ void BgCraceMovebg_ClosingDoor_Idle(BgCraceMovebg* self, PlayState* play) {
     if (Flags_GetSwitch(play, BG_CRACE_MOVEBG_GET_SWITCH_FLAG(&self->dyna.actor))) {
         BgCraceMovebg_ClosingDoor_SetupClose(self, play);
     }
+}
+
+void BgCraceMovebg_Destroy(Actor* thisx, PlayState* play) {
+    BgCraceMovebg* self = (BgCraceMovebg*)thisx;
+
+    DynaPoly_DeleteBgActor(play, &play->colCtx.dyna, self->dyna.bgId);
+    if (!(self->stateFlags & BG_CRACE_MOVEBG_FLAG_ALREADY_LOADED)) {
+        switch (BG_CRACE_MOVEBG_GET_TYPE(&self->dyna.actor)) {
+            case BG_CRACE_MOVEBG_TYPE_CLOSING:
+            case BG_CRACE_MOVEBG_TYPE_UNUSED_CLOSING:
+                Flags_UnsetSwitch(play, BG_CRACE_MOVEBG_GET_SWITCH_FLAG(thisx));
+                Flags_UnsetSwitch(play, BG_CRACE_MOVEBG_GET_SWITCH_FLAG(thisx) + 1);
+                break;
+
+            case BG_CRACE_MOVEBG_TYPE_OPENING:
+                Flags_UnsetSwitch(play, BG_CRACE_MOVEBG_GET_SWITCH_FLAG(thisx));
+                break;
+        }
+    }
+    func_0048E654(&self->model);
 }
 }

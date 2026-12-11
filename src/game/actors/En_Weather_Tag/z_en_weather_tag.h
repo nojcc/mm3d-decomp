@@ -15,7 +15,8 @@ typedef void (*EnWeatherTagActionFunc)(struct EnWeatherTag*, PlayState*);
 
 typedef struct EnWeatherTag {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x30C];
+    /* 0x1F8 */ EnWeatherTagActionFunc unk_1F8; // func_80967060's next action; actionFunc is at 0x504
+    /* 0x1FC */ char unk_1FC[0x308];
     /* 0x504 */ EnWeatherTagActionFunc actionFunc;
 } EnWeatherTag;
 

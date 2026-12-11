@@ -63,6 +63,7 @@ void EnKaizoku_SetupReady(EnKaizoku* self);                              // 0x30
 void EnKaizoku_SetupRollBack(EnKaizoku* self);                           // 0x4135E0
 void EnKaizoku_SetupBlock(EnKaizoku* self);                              // 0x3BB9E4
 void EnKaizoku_SetupCircle(EnKaizoku* self);                             // 0x4FF91C
+void EnKaizoku_Circle(EnKaizoku* self, PlayState* play);                 // 0x30AEFC
 void EnKaizoku_SetupSpinDodge(EnKaizoku* self, PlayState* play);         // 0x2C2C1C
 void EnKaizoku_SetupJump(EnKaizoku* self);                               // 0x414310
 void EnKaizoku_SetupSlash(EnKaizoku* self);                              // 0x2FF6E8
@@ -75,6 +76,7 @@ s32 EnKaizoku_ReactToPlayer(EnKaizoku* self, PlayState* play, s16 arg2); // 0x3B
 #define KAIZOKU_ACTION_ROLL_BACK 7
 #define KAIZOKU_ACTION_SLASH 9
 #define KAIZOKU_ACTION_SPIN_ATTACK 11
+#define KAIZOKU_ACTION_STUNNED 13
 #define KAIZOKU_ACTION_SCENE_FADE 16
 
 #define KAIZOKU_ANIM_SPIN_ATTACK 10

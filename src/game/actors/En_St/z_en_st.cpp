@@ -5,10 +5,35 @@
  * effect timers are 1.5 times mm's (the random ones rounded, x * 3.0f / 2.0f + 0.5f; the frozen one 120, mm's 80);
  * func_808A52A8's dust velocity is (0, 0.7, 2) (mm (0, 1, 4)) and its scale and step 60 and 30 (mm 100 and 40).
  * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6).
+ * EnSt_Init: when params & 0x3F is 0x3F and params & 0x7E00 is set, the switch is
+ * ((params >> 9) & 0x3F) + 0x3F; mm uses params & 0x3F only. The object is GAMEPLAY_KEEP.
  */
 #include "game/actors/En_St/z_en_st.h"
 
 extern "C" {
+
+#ifdef NON_MATCHING
+// 15 words off, two short. The (params & 0x3F) == 0x3F path is predicated (lslne, add with lsr); the game
+// branches through a separate lsl, lsr and add, and keeps params in r0. The object slot stays in r0.
+void EnSt_Init(Actor* thisx, PlayState* play) {
+    EnSt* self = (EnSt*)thisx;
+    s32 flag;
+    s16 params;
+
+    self->objectSlot = Object_GetSlot(&play->objectCtx, GAMEPLAY_KEEP);
+    params = self->actor.params;
+    if (((params & 0x3F) == 0x3F) && (params & 0x7E00)) {
+        flag = ((params >> 9) & 0x3F) + 0x3F;
+    } else {
+        flag = params & 0x3F;
+    }
+    if (((flag != 0x3F) && Flags_GetSwitch(play, flag)) || (self->objectSlot < 0)) {
+        Actor_Kill(&self->actor);
+        return;
+    }
+    self->actionFunc = func_808A6A78;
+}
+#endif
 
 #ifdef NON_MATCHING
 // 25 words off: the float constants' registers (the game keeps 0.5f in s18 and 10.0f in s16, armcc the other way

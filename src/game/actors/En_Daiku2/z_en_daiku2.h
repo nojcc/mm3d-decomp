@@ -52,7 +52,9 @@ typedef struct EnDaiku2 {
 
 extern u16 sEnDaiku2TextIds[]; // 0x00672DAC, mm's sTextIds
 
+#define ENDAIKU2_ANIM_0 0
 #define ENDAIKU2_ANIM_2 2
+#define ENDAIKU2_ANIM_5 5
 #define ENDAIKU2_ANIM_3 3
 #define ENDAIKU2_ANIM_9 9
 #define ENDAIKU2_ANIM_10 10

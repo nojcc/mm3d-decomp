@@ -15,6 +15,7 @@
  * (z_en_trt_2.cpp) calls it out of line. EnTrt_StartRedPotionConversation closes the message window with
  * FUN_001d17fc where mm sets msgMode to closing and stateTimer to 4, waits 45 frames (mm's 30) before the surprise,
  * and calls FUN_00606b1c(MessageMgr_Get()->window, 1) before returning from that branch (not in mm).
+ * EnTrt_ItemGiven sets text 0x83A for 0x838, 0x88E, 0x88F and 0x972 (mm: 0x838, 0x83C, 0x88E, 0x88F).
  */
 #include "game/actors/En_Trt/z_en_trt.h"
 
@@ -151,6 +152,50 @@ void EnTrt_GivenRedPotionForKoume(EnTrt* self, PlayState* play) {
     }
 }
 #endif
+
+void EnTrt_ItemGiven(EnTrt* self, PlayState* play) {
+    Player* player = GET_PLAYER(play);
+
+    if (self->cutsceneState == ENTRT_CUTSCENESTATE_STOPPED) {
+        if (CutsceneManager_IsNext(self->csId, 0)) {
+            CutsceneManager_StartWithPlayerCsAndSetFlag(self->csId, &self->actor);
+            player->stateFlags2 |= PLAYER_STATE2_20000000;
+            self->actionFunc = EnTrt_ContinueShopping;
+            self->cutsceneState = ENTRT_CUTSCENESTATE_PLAYING;
+        } else {
+            if (CutsceneManager_GetCurrentCsId() == CS_ID_GLOBAL_TALK) {
+                CutsceneManager_Stop(CS_ID_GLOBAL_TALK);
+            }
+            self->csId = self->lookToShopkeeperCsId;
+            CutsceneManager_Queue(self->csId, 1);
+        }
+    }
+    if (Actor_TalkOfferAccepted(&self->actor, &play->state)) {
+        switch (self->textId) {
+            case 0x889:
+                self->textId = 0x88A;
+                break;
+
+            case 0x881:
+                self->textId = 0x88C;
+                break;
+
+            case 0x838:
+            case 0x88E:
+            case 0x88F:
+            case 0x972:
+                self->textId = 0x83A;
+                break;
+
+            default:
+                self->textId = 0x849;
+                break;
+        }
+        Message_ContinueTextbox(play, self->textId);
+    } else {
+        Actor_OfferTalkExchangeEquiCylinder(&self->actor, play, 400.0f, PLAYER_IA_MINUS1);
+    }
+}
 
 void EnTrt_LookToShopkeeperFromShelf(EnTrt* self, PlayState* play) {
     if (self->cutsceneState == ENTRT_CUTSCENESTATE_PLAYING) {

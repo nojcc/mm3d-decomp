@@ -2,7 +2,7 @@
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Mm3/z_en_mm3.c.
  * Function bodies unchanged but for `this`, which is `self` in C++ as in zeldaret/oot3d; func_80A6F2C8 inlines
  * func_80A6F22C, static here, and func_80A6F9C8, which MM3D also has out of line for func_80A6FEEC
- * (z_en_mm3_2.cpp).
+ * (z_en_mm3_2.cpp). EnMm3_Update's skeleton update is FUN_004cfab0 and its oc set is FUN_002130a4.
  * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6). */
 #include "game/actors/En_Mm3/z_en_mm3.h"
 
@@ -36,6 +36,22 @@ void func_80A6F2C8(EnMm3* self, PlayState* play) {
     Math_SmoothStepToS(&self->torsoRot.x, 0, 5, 0x1000, 0x100);
     Math_SmoothStepToS(&self->torsoRot.y, 0, 5, 0x1000, 0x100);
 }
+
+#ifdef NON_MATCHING
+// compiler: Vec3f passed by value. 16 words off, eight short: the game copies focus.pos through core registers
+// onto the stack and passes that pointer; armcc vldmia's it into s0-s2.
+void EnMm3_Update(Actor* thisx, PlayState* play) {
+    EnMm3* self = (EnMm3*)thisx;
+
+    self->actionFunc(self, play);
+    FUN_004cfab0(&self->skelAnime);
+    if (self->unk_2B0 & 1) {
+        Actor_TrackPlayer(play, &self->actor, &self->headRot, &self->torsoRot, self->actor.focus.pos);
+    }
+    Collider_UpdateCylinder(&self->actor, &self->collider);
+    FUN_002130a4(play, &play->colChkCtx, &self->collider.base);
+}
+#endif
 
 #ifdef NON_MATCHING
 // EnMm3_Init, with func_80A6F270 inlined: 12 words off, all register numbering in the stores after

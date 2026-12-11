@@ -70,9 +70,14 @@ typedef struct EnKnight {
 #define KNIGHT_ANIM_SLOW_WALK_SHIELDING ((struct AnimationHeader*)64)
 #define KNIGHT_ANIM_SLOW_WALK_SHIELDING_10C4 ((struct AnimationHeader*)9)
 
+// mm's gKnightIdleAnim, as an index, and the same in the set unk_10C4 chooses.
+#define KNIGHT_ANIM_IDLE ((struct AnimationHeader*)63)
+#define KNIGHT_ANIM_IDLE_10C4 ((struct AnimationHeader*)8)
+
 void EnKnight_BreathAttack(EnKnight* self, PlayState* play);                        // 0x37D9E4
 void EnKnight_SpawnBreathEffects(EnKnight* self, PlayState* play, s16 pitchOffset); // 0x2F4E10
 void EnKnight_SetupWait(EnKnight* self, PlayState* play);                           // 0x30ADE0
+void EnKnight_Wait(EnKnight* self, PlayState* play);                                // 0x56ADF0
 void EnKnight_TurnToPlayer(EnKnight* self, PlayState* play);                        // 0x33B4D4
 void EnKnight_ApproachPlayer(EnKnight* self, PlayState* play);                      // 0x53F638
 void EnKnight_SpawnDustAtFeet(EnKnight* self, PlayState* play, u8 timerMask);       // 0x537EE8

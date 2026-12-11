@@ -57,6 +57,7 @@ extern AnimationInfo sEnHgAnimationInfo[]; // 0x00678A38, mm's sAnimationInfo
 
 void EnHg_Wait(EnHg* self, PlayState* play);           // 0x243FC0
 void EnHg_HandleCutscene(EnHg* self, PlayState* play); // 0x243CAC
+void EnHg_PlayCutscene(EnHg* self, PlayState* play);   // 0x35CE68
 
 void EnHg_SetupChasePlayer(EnHg* self);             // 0x45A06C
 void EnHg_ChasePlayer(EnHg* self, PlayState* play); // 0x35CD58

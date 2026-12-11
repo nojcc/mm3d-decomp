@@ -13,9 +13,14 @@ struct BgNumaHana;
 
 typedef void (*BgNumaHanaActionFunc)(struct BgNumaHana*, PlayState*);
 
+#define BG_NUMA_HANA_SWITCH_FLAG(thisx) (((thisx)->params >> 8) & 0x7F)
+#define FIRE_STATE_NOT_LIT 3
+
 typedef struct BgNumaHana {
     /* 0x000 */ DynaPolyActor dyna;
-    /* 0x20C */ char unk_20C[0x100];
+    /* 0x20C */ char unk_20C[0x24];
+    /* 0x230 */ u8 fireState; // mm's fire.state
+    /* 0x231 */ char unk_231[0xDB];
     /* 0x30C */ BgNumaHanaActionFunc actionFunc;
     /* 0x310 */ char unk_310[0xF0];
     /* 0x400 */ s16 petalRotZ;
@@ -32,9 +37,11 @@ typedef struct BgNumaHana {
 
 #define NA_SE_EV_FLOWER_ROLLING 0x100034F // SFX_FLAG folded in
 
-void BgNumaHana_UpdatePetalPosRots(BgNumaHana* self);           // 0x4EDCB0
-void BgNumaHana_RaiseFlower(BgNumaHana* self, PlayState* play); // 0x57EDE0
-void BgNumaHana_OpenedIdle(BgNumaHana* self, PlayState* play);  // 0x57EF60
+void BgNumaHana_UnfoldInnerPetals(BgNumaHana* self, PlayState* play); // 0x57EB78
+void BgNumaHana_ClosedIdle(BgNumaHana* self, PlayState* play);        // 0x58CC50
+void BgNumaHana_UpdatePetalPosRots(BgNumaHana* self);                 // 0x4EDCB0
+void BgNumaHana_RaiseFlower(BgNumaHana* self, PlayState* play);       // 0x57EDE0
+void BgNumaHana_OpenedIdle(BgNumaHana* self, PlayState* play);        // 0x57EF60
 
 #ifdef __cplusplus
 }

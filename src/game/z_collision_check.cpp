@@ -13,7 +13,8 @@
  * clears its pointers before hitPos and the flags, where mm clears them last. CollisionCheck_SetATvsAC sets the
  * AT element's flag, atHitElem and atHit in that order (mm's: atHit, the flag, atHitElem) and the AC element's
  * flag before acHit and acHitElem (mm's: last); CollisionCheck_GetDamageAndEffectOnElementAC declares its flags
- * and index in the damage table branch, and sDamageMultipliers is placed at its address (symbols/data.csv). */
+ * and index in the damage table branch, and sDamageMultipliers is placed at its address (symbols/data.csv).
+ * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6). */
 #include "global.h"
 
 extern "C" {
@@ -778,5 +779,22 @@ void CollisionCheck_OC_SphereVsSphere(PlayState* play, CollisionCheckContext* co
                                      &rightPos, overlapSize);
         }
     }
+}
+
+void Collider_SetTrisVertices(ColliderTris* tris, s32 elemIndex, Vec3f* a, Vec3f* b, Vec3f* c) {
+    ColliderTrisElement* trisElem = &tris->elements[elemIndex];
+    f32 nx;
+    f32 ny;
+    f32 nz;
+    f32 originDist;
+
+    Math_Vec3f_Copy(&trisElem->dim.vtx[0], a);
+    Math_Vec3f_Copy(&trisElem->dim.vtx[1], b);
+    Math_Vec3f_Copy(&trisElem->dim.vtx[2], c);
+    Math3D_DefPlane(a, b, c, &nx, &ny, &nz, &originDist);
+    CopyF32(&trisElem->dim.plane.normal.x, &nx);
+    CopyF32(&trisElem->dim.plane.normal.y, &ny);
+    CopyF32(&trisElem->dim.plane.normal.z, &nz);
+    CopyF32(&trisElem->dim.plane.originDist, &originDist);
 }
 }

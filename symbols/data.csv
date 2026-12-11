@@ -37,6 +37,7 @@ vaddr,name,unit
 0065cb80,sBgDyYoseizoAnimations,
 0065ceb4,D_0065CEB4,
 0065ceec,D_0065CEEC,
+0065cf1c,sBgHakaCurtainInitChain,
 0065cf74,D_80ABCFAC,src/game/actors/Bg_Hakugin_Bombwall/z_bg_hakugin_bombwall
 0065cf78,D_80ABCFB0,src/game/actors/Bg_Hakugin_Bombwall/z_bg_hakugin_bombwall
 0065cf7c,_ZGVD_80ABD034,src/game/actors/Bg_Hakugin_Bombwall/z_bg_hakugin_bombwall
@@ -71,6 +72,8 @@ vaddr,name,unit
 00667850,sGlobalCamDataSettingsPtr,
 00667894,sCameraSettings,
 0066868c,sDamageMultipliers,src/game/z_collision_check
+006686e4,sATResetFuncs,
+006686f8,sACResetFuncs,
 0066870c,sOCResetFuncs,
 006687cc,sOCVsFuncs,
 00668830,sApplyDamageFuncs,
@@ -80,6 +83,9 @@ vaddr,name,unit
 0066a874,sDoorAnaEntrances,
 0066a8c4,D_808A2180,
 0066a9f8,sSpiralInfoTable,
+0066aa28,sDoorSpiralObjectInfo,
+0066aa44,sDoorSpiralSceneInfo,
+0066aa60,sDoorSpiralInitChain,
 0066aa90,D_808BC000,src/game/actors/Door_Warp1/z_door_warp1
 0066aa94,_ZGVsAccel,src/game/actors/Door_Warp1/z_door_warp1
 0066aa98,_ZGVsVelocity,src/game/actors/Door_Warp1/z_door_warp1
@@ -89,6 +95,7 @@ vaddr,name,unit
 0066abf8,sEnvColor,src/game/z_effect_soft_sprite_old_init
 0066abfc,sPrimColor,src/game/z_effect_soft_sprite_old_init
 0066ac00,sEnvColor,src/game/z_effect_soft_sprite_old_init
+0066ac08,sEnIceFlyingColors,
 0066c26c,D_8097EAE4,src/game/effects/Effect_Ss_Kakera/z_eff_ss_kakera
 0066d09c,sScores,src/game/effects/Effect_Ss_Extra/z_eff_ss_extra
 0066e7e4,sInitChain,src/game/actors/Elf_Msg2/z_elf_msg2
@@ -112,6 +119,7 @@ vaddr,name,unit
 00670300,sEnAttackNiwInitChain,
 00670788,sEnBabaAnimationInfo,
 006709b0,sEnBaisenTextIds,
+00670cb4,sEnBbColChkInfoInit,
 00670ed4,gBigOctoSkel,src/game/actors/En_Bigokuta/z_en_bigokuta
 00670ed8,gBigOctoRiseOutOfWaterAnim,src/game/actors/En_Bigokuta/z_en_bigokuta
 00670edc,gBigOctoDeathAnim,src/game/actors/En_Bigokuta/z_en_bigokuta
@@ -141,6 +149,8 @@ vaddr,name,unit
 00672b70,sEnDaiAnimationInfo,
 00672d0c,sEnDaikuTextIds,
 00672dac,sEnDaiku2TextIds,
+00672df4,sEnDaiku2Animations,
+00672e20,sEnDaiku2AnimationModes,
 00673098,gEnDekubabaFastChompAnim,
 0067309c,gDekuBabaPauseChompAnim,
 006730a4,sDustPrimColor,
@@ -164,6 +174,8 @@ vaddr,name,unit
 00675638,sEnElfbubCylinderInit,
 0067573c,sEnEncount1ActorIds,
 00675744,sEnEncount1ActorParams,
+00675c18,sEnFish2AnimationModes,
+00675c58,sEnFish2Animations,
 00675cfc,D_808D3900,src/game/actors/En_Floormas/z_en_floormas
 00675f14,D_80964C24,src/game/actors/En_Fu/z_en_fu
 00675f18,_ZGVD_80964C34,src/game/actors/En_Fu/z_en_fu
@@ -179,6 +191,7 @@ vaddr,name,unit
 0067839c,D_80942DFC,
 0067844c,sEnGrasshopperAnimations,
 00678470,sEnGrasshopperAnimationModes,
+006785b0,D_8099A408,src/game/actors/En_Gs/z_en_gs
 00678628,sEnGuardNutsTextIds,
 00678684,textIDs,src/game/actors/En_Guruguru/z_en_guruguru
 00678784,D_80B23AA0,
@@ -193,6 +206,7 @@ vaddr,name,unit
 00679188,sPlaybackSpeeds,src/game/actors/En_Horse/z_en_horse
 006793e4,sEponaAnimations,
 00679434,sHniAnimations,
+00679528,sEnHorseGameCheckInitChain,
 00679620,sEnHorseLinkChildInitChain,
 00679628,sEnHorseLinkChildColChkInfoInit,
 00679638,sEnHorseLinkChildAnimations,
@@ -314,6 +328,7 @@ vaddr,name,unit
 0067f454,sDamageAnimXZScales,src/game/actors/En_Neo_Reeba/z_en_neo_reeba
 0067f480,sDamageAnimYScales,src/game/actors/En_Neo_Reeba/z_en_neo_reeba
 0067f52c,sEnNiwRunningAngles,
+0067f59c,sEnNnhCylinderInit,
 0067f844,sEnOssanObjectIds,
 0067f848,sEnOssanInitChain,
 0067f850,sEnOssanAnimationInfoList,
@@ -363,9 +378,13 @@ vaddr,name,unit
 0068221c,sEnRailSkbAnimationInfo,
 00682a60,D_8091FACC,src/game/actors/En_Fish/z_en_fish
 00682a66,D_8091FAD4,src/game/actors/En_Fish/z_en_fish
+00682d4c,sEnSellnutsTextIds,
 00682db0,sEnAkindonutsAnimationInfo,
+006832b4,sEnSiSphereInit,
+006832ec,sEnSiColChkInfoInit,
 006835c8,sBubblePrimColor,src/game/actors/En_Slime/z_en_slime
 006835cc,sBubbleEnvColor,src/game/actors/En_Slime/z_en_slime
+006835d0,sColChkInfoInit,src/game/actors/En_Slime/z_en_slime
 006836a8,sEnSnowmanDustPrimColor,src/game/actors/En_Snowman/z_en_snowman
 006836ac,sEnSnowmanDustEnvColor,src/game/actors/En_Snowman/z_en_snowman
 006836b0,_ZGVsAccel,src/game/actors/En_Snowman/z_en_snowman
@@ -432,10 +451,13 @@ vaddr,name,unit
 006864e0,sTalkSittingAnimations,
 00686508,sEnTrtAnimationInfo,
 006865ec,sEnTrt2AnimationInfo,
+006866f0,sEnTrt2Actions,
 00686764,_ZGVD_80A8B250,src/game/actors/En_Tru/z_en_tru
 00686768,_ZGVD_80A8B3F0,src/game/actors/En_Tru/z_en_tru
 0068676c,_ZGVD_80A8B3E4,src/game/actors/En_Tru/z_en_tru
 00686770,_ZGVD_80A8B3D8,src/game/actors/En_Tru/z_en_tru
+00686b88,sEnTuboTrapCylinderInit,
+00686bc0,sEnTuboTrapInitChain,
 00686c10,_ZGVD_80AC10D0,src/game/actors/En_Twig/z_en_twig
 00686c14,_ZGVsKiraAccel,src/game/actors/En_Twig/z_en_twig
 00686c18,_ZGVsKiraVel,src/game/actors/En_Twig/z_en_twig
@@ -444,6 +466,7 @@ vaddr,name,unit
 00686c70,sDmAhAnimationInfo,
 00686cd8,sPrimColor,src/game/actors/En_Vm/z_en_vm
 00686cdc,sEnvColor,src/game/actors/En_Vm/z_en_vm
+00686e48,sEnWarptagInitChain,
 00687754,sEnRuCylinderInit,
 0068778c,sEnRuColChkInfoInit,
 00687798,sEnRuAnimationInfo,
@@ -452,6 +475,8 @@ vaddr,name,unit
 006885a4,sInitChain,src/game/actors/Item_B_Heart/z_item_b_heart
 006886a4,D_801F4E74,
 006890a0,sIChainHandlers,
+00689b08,sMsgScriptCmdHandlers,
+00689be4,sMsgScriptCmdSizes,
 00689e28,sObjArmosInitChain,
 00689fe4,D_80AE9894,src/game/actors/Obj_Bigicicle/z_obj_bigicicle
 00689fe8,D_80AE9898,src/game/actors/Obj_Bigicicle/z_obj_bigicicle

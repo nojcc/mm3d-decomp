@@ -42,7 +42,9 @@ typedef struct EnZos {
     /* 0xBC0 */ char unk_BC0[0x6];
     /* 0xBC6 */ u16 unk_2B6;
     /* 0xBC8 */ s16 animIndex;
-    /* 0xBCA */ char unk_BCA[0x6];
+    /* 0xBCA */ char unk_BCA[0x2];
+    /* 0xBCC */ s16 unk_2BC; // mm's name
+    /* 0xBCE */ char unk_BCE[0x2];
     /* 0xBD0 */ EnZosActionFunc actionFunc;
 } EnZos;
 
@@ -55,6 +57,8 @@ void EnZos_ChangeAnim(EnZos* self, s16 animIndex, u8 animMode, s32 skipIfPlaying
 void func_80BBC14C(EnZos* self, PlayState* play);                                                   // 0x5195F4
 void func_80BBC070(EnZos* self, PlayState* play);                                                   // 0x282B58
 s32 func_80BBAFFC(EnZos* self, PlayState* play);                                                    // 0x3306A4
+void func_80BBC298(EnZos* self, PlayState* play);                                                   // 0x259498
+void func_80BBC37C(EnZos* self, PlayState* play);                                                   // 0x576AD4
 
 #ifdef __cplusplus
 }

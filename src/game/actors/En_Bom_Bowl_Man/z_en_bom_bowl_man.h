@@ -68,6 +68,7 @@ void func_809C5598(EnBomBowlMan* self, PlayState* play);                        
 void func_809C59F0(EnBomBowlMan* self, PlayState* play);                        // 0x2C456C
 void func_809C5AA4(EnBomBowlMan* self, PlayState* play);                        // 0x443C58
 void func_809C5BF4(EnBomBowlMan* self, PlayState* play);                        // 0x4AED1C
+void func_809C5B1C(EnBomBowlMan* self, PlayState* play);                        // 0x4EEB68
 
 #ifdef __cplusplus
 }

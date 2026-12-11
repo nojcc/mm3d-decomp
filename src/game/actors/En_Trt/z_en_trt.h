@@ -70,6 +70,7 @@ typedef struct EnTrt {
 void EnTrt_Hello(EnTrt* self, PlayState* play);                      // 0x29C230
 void EnTrt_Surprised(EnTrt* self, PlayState* play);                  // 0x29C378
 void EnTrt_FaceShopkeeper(EnTrt* self, PlayState* play);             // 0x2BB40C
+void EnTrt_CannotBuy(EnTrt* self, PlayState* play);                  // 0x2ED448
 void EnTrt_TalkToShopkeeper(EnTrt* self, PlayState* play);           // 0x26AFF8
 void EnTrt_LookToShelf(EnTrt* self, PlayState* play);                // 0x2BB31C
 void EnTrt_OpenEyesThenSetToBlink(EnTrt* self);                      // 0x548A60

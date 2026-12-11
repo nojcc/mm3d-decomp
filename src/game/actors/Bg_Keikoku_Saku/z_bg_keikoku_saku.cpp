@@ -2,10 +2,28 @@
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_Bg_Keikoku_Saku/z_bg_keikoku_saku.c.
  * Function body as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and the home position added
- * before the BREG offset, the other way round from mm. */
+ * before the BREG offset, the other way round from mm. BgKeikokuSaku_Init makes the model with
+ * FUN_001f4fec(actor, play, &model, 0, NULL) and loads the collision through FUN_00334434(actor, play, 0)
+ * into CollisionHeader_GetVirtual. */
 #include "game/actors/Bg_Keikoku_Saku/z_bg_keikoku_saku.h"
 
 extern "C" {
+
+void BgKeikokuSaku_Init(Actor* thisx, PlayState* play) {
+    BgKeikokuSaku* self = (BgKeikokuSaku*)thisx;
+    CollisionHeader* colHeader = NULL;
+
+    DynaPolyActor_Init(&self->dyna, 0);
+    FUN_001f4fec(&self->dyna.actor, play, &self->model, 0, NULL);
+    CollisionHeader_GetVirtual(FUN_00334434(&self->dyna.actor, play, 0), &colHeader);
+    self->dyna.bgId = DynaPoly_SetBgActor(play, &play->colCtx.dyna, &self->dyna.actor, colHeader);
+    self->switchFlag = BGKEIKOKUSAKU_GET_SWITCH_FLAG(thisx);
+    if (Flags_GetSwitch(play, self->switchFlag)) {
+        self->dyna.actor.world.pos.z = 2659.0f;
+    } else {
+        self->actionFunc = func_80A5389C;
+    }
+}
 
 void BgKeikokuSaku_Update(Actor* thisx, PlayState* play) {
     BgKeikokuSaku* self = (BgKeikokuSaku*)thisx;

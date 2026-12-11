@@ -8,7 +8,7 @@
  * func_809C5598, func_809C59F0 and func_809C5BF4 are mm's too; func_809C59A4 is static because MM3D inlines it.
  * func_809C5BF4 reads the current frame through FUN_004d19ec, compares unk_2F4 with D_809C6100 - 1 where mm
  * compares D_809C6100 with unk_2F4 + 1, and tests D_809C6100 >= 6 where mm tests > 5. mm's file-level
- * D_809C6100 and D_809C6104 are PlayState's.
+ * D_809C6100 and D_809C6104 are PlayState's. func_809C5B1C inlines func_809C5BA0.
  * func_809C5408 (NON_MATCHING) compares the squared distance with SQ(4.0f) where mm compares its sqrtf with 4.0f;
  * func_809C5524 is static (MM3D inlines it).
  */
@@ -232,6 +232,24 @@ void func_809C5BF4(EnBomBowlMan* self, PlayState* play) {
                 Camera_SetTargetActor(subCam, &self->unk_2DC[idx]->actor);
             }
         }
+    }
+}
+
+void func_809C5B1C(EnBomBowlMan* self, PlayState* play) {
+    if (CutsceneManager_GetCurrentCsId() == CS_ID_GLOBAL_TALK) {
+        CutsceneManager_Stop(CS_ID_GLOBAL_TALK);
+        CutsceneManager_Queue(self->csIdList[3], 1);
+    } else if (!CutsceneManager_IsNext(self->csIdList[3], 0)) {
+        CutsceneManager_Queue(self->csIdList[3], 1);
+    } else {
+        CutsceneManager_StartWithPlayerCs(self->csIdList[3], &self->actor);
+        if (self->unk_2F4 != 0) {
+            EnBomBowlMan_ChangeAnim(self, ENBOMBOWLMAN_ANIM_IDLE, 1.0f);
+        } else {
+            self->animIndex = ENBOMBOWLMAN_ANIM_IDLE;
+        }
+        self->unk_29C = 2;
+        self->actionFunc = func_809C5BF4;
     }
 }
 }

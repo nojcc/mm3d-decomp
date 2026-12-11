@@ -9,7 +9,9 @@
  * (symbols/removed.csv). func_80BD8DB0 stops 30 units short of waypoint 0, its last (mm: 10 at every waypoint), falls
  * by two thirds of its gravity a frame, and sets the door's openTimer to -74 (mm -50); func_80BD84F0, func_80BD8A38
  * and func_80BD9338 are static: MM3D inlines them into it. EnPamera_HandleDialogue is in z_en_pamera_2.cpp: it calls
- * func_80BD9938 out of line. func_80BD93CC and func_80BD9A9C are static: MM3D inlines them into func_80BD994C. */
+ * func_80BD9938 out of line. func_80BD93CC and func_80BD9A9C are static: MM3D inlines them into func_80BD994C.
+ * func_80BD8F60 asks FUN_0022dc60 about endFrame at two thirds, and inlines func_80BD8D80 with the gravity
+ * stored after the action (mm: before). */
 #include "game/actors/En_Pamera/z_en_pamera.h"
 #include "game/actors/En_Door/z_en_door.h"
 
@@ -134,4 +136,26 @@ void func_80BD994C(EnPamera* self, PlayState* play) {
         Actor_OfferTalk(&self->actor, play, 100.0f);
     }
 }
+
+#ifdef NON_MATCHING
+// 4 words off, same size: the base for the two halfword stores stays in r2 where the game keeps it in r1,
+// and the zero stays in r1 where the game uses r0.
+static void func_80BD8D80(EnPamera* self) {
+    if (self->waypointIndex > 0) {
+        self->waypointIndex--;
+    }
+    self->actionFunc = func_80BD8DB0;
+    self->actor.gravity = -2.0f;
+}
+
+void func_80BD8F60(EnPamera* self, PlayState* play) {
+    Math_SmoothStepToS(&self->actor.shape.rot.y, self->actor.yawTowardsPlayer, 0xA, 0x3000, 0x1000);
+    if (FUN_0022dc60(&self->skelAnime, self->skelAnime.endFrame, 2.0f / 3.0f)) {
+        EnPamera_ChangeAnim(self, PAMELA_ANIM_2);
+        self->actor.speed = 3.0f;
+        func_80BD93CC(self, 0, 0);
+        func_80BD8D80(self);
+    }
+}
+#endif
 }

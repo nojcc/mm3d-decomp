@@ -335,6 +335,8 @@ typedef void (*ColChkApplyFunc)(struct PlayState*, CollisionCheckContext*, Colli
 typedef void (*ColChkVsFunc)(struct PlayState*, CollisionCheckContext*, Collider*, Collider*);
 typedef s32 (*ColChkLineFunc)(struct PlayState*, CollisionCheckContext*, Collider*, Vec3f*, Vec3f*);
 
+extern ColChkResetFunc sATResetFuncs[COLSHAPE_MAX];         // 0x006686E4
+extern ColChkResetFunc sACResetFuncs[COLSHAPE_MAX];         // 0x006686F8
 extern ColChkResetFunc sOCResetFuncs[COLSHAPE_MAX];         // 0x0066870C
 extern ColChkVsFunc sOCVsFuncs[COLSHAPE_MAX][COLSHAPE_MAX]; // 0x006687CC
 extern ColChkApplyFunc sApplyDamageFuncs[COLSHAPE_MAX];     // 0x00668830

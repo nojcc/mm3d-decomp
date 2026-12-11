@@ -2,7 +2,7 @@
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0), commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69,
  * src/code/z_msgevent.c. Function bodies unchanged, except that gSaveContext is gCommonData, and: - MsgEvent_CheckItem:
  * MM3D reads the inventory through func_001F3D5C where mm has the INV_CONTENT macro. - MsgEvent_CheckBeforeTime: mm
- * tests `time >= now`; MM3D tests `now <= time`. */
+ * tests `time >= now`; MM3D tests `now <= time`. MsgEvent_RunScript drops mm's empty sREG(95) debug checks. */
 #include "global.h"
 
 extern "C" {
@@ -489,4 +489,41 @@ s32 MsgEvent_AwaitTextDone(Actor* actor, PlayState* play, u8** script, MsgScript
     }
     return false;
 }
+
+typedef s32 (*MsgScriptCmdHandler)(Actor* actor, PlayState* play, u8** script, MsgScriptCallback callback,
+                                   s32* endScript);
+
+extern MsgScriptCmdHandler sMsgScriptCmdHandlers[55]; // 0x689B08
+extern u8 sMsgScriptCmdSizes[55];                     // 0x689BE4
+
+#ifdef NON_MATCHING
+// 3 words off: the handler table is its own address, where the game subtracts 0xDC from the size table, and
+// &scriptDone is taken later than the game takes it.
+s32 MsgEvent_RunScript(Actor* actor, PlayState* play, MsgScript* script, MsgScriptCallback callback, s32* pos) {
+    u8* start = script;
+    s32 scriptDone = false;
+    s32 cmdLen = 0;
+    u8 cmdId;
+    s32 stop;
+
+    script += *pos;
+    do {
+        script += cmdLen;
+        cmdId = *script;
+        if (cmdId < ARRAY_COUNT(sMsgScriptCmdSizes)) {
+            cmdLen = sMsgScriptCmdSizes[cmdId];
+        } else {
+            cmdLen = -1;
+        }
+        stop = sMsgScriptCmdHandlers[cmdId](actor, play, &script, callback, &scriptDone);
+    } while (!stop);
+
+    if (!scriptDone) {
+        *pos = script - start;
+    } else {
+        *pos = 0;
+    }
+    return scriptDone;
+}
+#endif
 }

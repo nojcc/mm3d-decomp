@@ -9,11 +9,25 @@
 extern "C" {
 #endif
 
+struct EnFamos;
+
+typedef void (*EnFamosActionFunc)(struct EnFamos*, PlayState*);
+
 typedef struct EnFamos {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x2FE];
+    /* 0x1F8 */ char unk_1F8[0x2F4];
+    /* 0x4EC */ EnFamosActionFunc actionFunc;
+    /* 0x4F0 */ char unk_4F0[0x4];
+    /* 0x4F4 */ s16 stateTimer;
     /* 0x4F6 */ s16 debrisTimer; // also counts frames until despawning bom after death
+    /* 0x4F8 */ char unk_4F8[0x14];
+    /* 0x50C */ Vec3f targetDest;
+    /* 0x518 */ char unk_518[0x68];
+    /* 0x580 */ u8 collider2AtFlags; // mm's collider2.base.atFlags
 } EnFamos;
+
+void EnFamos_DeathExplosion(EnFamos* self, PlayState* play); // 0x2A419C
+void EnFamos_DeathSlam(EnFamos* self, PlayState* play);      // 0x24F66C
 
 #ifdef __cplusplus
 }

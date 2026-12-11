@@ -67,6 +67,7 @@ void func_80877500(EnDodongo* self, PlayState* play); // 0x560324
 void func_8087784C(EnDodongo* self, PlayState* play); // 0x55868C
 void func_80878424(EnDodongo* self, PlayState* play); // 0x272EE8
 void func_80876B08(EnDodongo* self, PlayState* play); // 0x46B570
+void func_80877424(EnDodongo* self, PlayState* play); // 0x56EBCC
 void func_808785B0(EnDodongo* self, PlayState* play); // 0x5657E4
 void func_808787B0(EnDodongo* self, PlayState* play); // 0x554E58
 

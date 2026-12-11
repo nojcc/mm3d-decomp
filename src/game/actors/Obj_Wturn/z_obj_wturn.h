@@ -21,9 +21,12 @@ typedef void (*ObjWturnActionFunc)(struct ObjWturn*, PlayState*);
 typedef struct ObjWturn {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ ObjWturnActionFunc actionFunc;
+    /* 0x1FC */ s16 subCamId;
+    /* 0x1FE */ s16 fallingFrame;
 } ObjWturn;
 
 void ObjWturn_AwaitInversion(ObjWturn* self, PlayState* play); // 0x3E6B38
+void ObjWturn_FallingCs(ObjWturn* self, PlayState* play);      // 0x304ADC
 
 #ifdef __cplusplus
 }

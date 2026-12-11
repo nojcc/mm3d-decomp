@@ -8,6 +8,8 @@
  * (static). func_80A27970 (NON_MATCHING) builds mm's D_80A2977C as a function-local static, and the splash takes
  * its y from floorHeight (mm: depthInWater + world.pos.y, the height it compares with). func_80A27DD8
  * (NON_MATCHING) multiplies the dust's y offset as radius * sine (mm: sine * radius).
+ * func_80A28D0C updates with FUN_004cfab0 and inlines func_80A28D80; its spin is 0x555 and 0xAAB
+ * (mm's 0x800 and 0x1000, times 2/3, rounded).
  * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6). */
 #include "game/actors/En_Bigpamet/z_en_bigpamet.h"
 
@@ -123,4 +125,25 @@ void func_80A27DD8(EnBigpamet* self, PlayState* play) {
     }
 }
 #endif
+
+static void func_80A28D80(EnBigpamet* self) {
+    self->actor.draw = func_80A2966C;
+    self->actor.speed = 0.0f;
+    self->actor.shape.rot.x = 0;
+    self->actor.shape.rot.z = 0;
+    self->unk_CD8 = 0.0f;
+    self->collider.base.acFlags |= AC_ON;
+    self->actionFunc = func_80A28DC0;
+}
+
+void func_80A28D0C(EnBigpamet* self, PlayState* play) {
+    FUN_004cfab0(&self->snapperSkelAnime);
+    if (self->actor.bgCheckFlags & BGCHECKFLAG_GROUND) {
+        Actor_PlaySfx(&self->actor, NA_SE_EN_HIPLOOP_LAND);
+        func_80A27FE8(self, play);
+        func_80A28D80(self);
+    }
+    self->actor.shape.rot.x += 0x555;
+    self->actor.shape.rot.z += 0xAAB;
+}
 }

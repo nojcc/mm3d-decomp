@@ -16,6 +16,7 @@ typedef void (*EnTimeTagActionFunc)(struct EnTimeTag*, PlayState*);
 typedef struct EnTimeTag {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ EnTimeTagActionFunc actionFunc;
+    /* 0x1FC */ s32 timer; // MM3D's kick-out delay; the transition waits until it passes 30
 } EnTimeTag;
 
 void EnTimeTag_SoaringEngraving_Wait(EnTimeTag* self, PlayState* play);    // 0x287630
@@ -24,6 +25,10 @@ void EnTimeTag_SoaringEngraving_GetSong(EnTimeTag* self, PlayState* play); // 0x
 void EnTimeTag_Diary_Wait(EnTimeTag* self, PlayState* play);                  // 0x25B0F4
 void EnTimeTag_Diary_TeachEvanSongSnippets(EnTimeTag* self, PlayState* play); // 0x3EB2E0
 
+void EnTimeTag_RooftopOath_DoNothing(EnTimeTag* self, PlayState* play); // 0x57CFF4
+void EnTimeTag_RooftopOath_Cutscene(EnTimeTag* self, PlayState* play);  // 0x259FB8
+
+void EnTimeTag_KickOut_DoNothing(EnTimeTag* self, PlayState* play);      // 0x581008
 void EnTimeTag_KickOut_Transition(EnTimeTag* self, PlayState* play);     // 0x586938
 void EnTimeTag_KickOut_WaitForTime(EnTimeTag* self, PlayState* play);    // 0x58C640
 void EnTimeTag_KickOut_WaitForTrigger(EnTimeTag* self, PlayState* play); // 0x25F4A4
@@ -35,6 +40,9 @@ void EnTimeTag_KickOut_WaitForTrigger(EnTimeTag* self, PlayState* play); // 0x25
 #define TIMETAG_KICKOUT_HOUR(thisx) ((thisx)->home.rot.x)
 #define TIMETAG_KICKOUT_MINUTE(thisx) ((thisx)->home.rot.y)
 #define TIMETAG_KICKOUT_GET_TEXT(thisx) (((thisx)->params >> 5) & 0xFF)
+#define TIMETAG_GET_TYPE(thisx) (((thisx)->params & 0xE000) >> 0xD)
+#define TIMETAG_KICKOUT_GET_EXIT_INDEX(thisx) ((thisx)->params & 0x1F)
+#define TIMETAG_KICKOUT_DOOR 0
 
 typedef enum {
     /* 0 */ TIMETAG_DIARY_SONG_EVAN_PART1,

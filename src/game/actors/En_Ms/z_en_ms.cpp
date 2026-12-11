@@ -2,7 +2,9 @@
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Ms/z_en_ms.c.
  * Function body as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and the actor's parent, which MM3D
- * clears once the talk starts. */
+ * clears once the talk starts. EnMs_Wait reads the beans with Inventory_GetSlotItem(ITEM_MAGIC_BEANS) (the slot
+ * index is the item id, 0x0A) and, once the talk is accepted, calls FUN_00169074 and FUN_00169118(base, 0, 4, 1)
+ * before the action change. */
 #include "game/actors/En_Ms/z_en_ms.h"
 
 extern "C" {
@@ -76,6 +78,23 @@ void EnMs_Talk(EnMs* self, PlayState* play) {
 
         default:
             break;
+    }
+}
+
+void EnMs_Wait(EnMs* self, PlayState* play) {
+    s16 yawDiff = self->actor.yawTowardsPlayer - self->actor.shape.rot.y;
+
+    if (Inventory_GetSlotItem(ITEM_MAGIC_BEANS) == ITEM_NONE) {
+        self->actor.textId = 0x92E;
+    } else {
+        self->actor.textId = 0x932;
+    }
+
+    if (Actor_TalkOfferAccepted(&self->actor, &play->state)) {
+        FUN_00169118(FUN_00169074(), 0, 4, 1);
+        self->actionFunc = EnMs_Talk;
+    } else if ((self->actor.xzDistToPlayer < 90.0f) && (ABS_ALT(yawDiff) < 0x2000)) {
+        Actor_OfferTalk(&self->actor, play, 90.0f);
     }
 }
 }

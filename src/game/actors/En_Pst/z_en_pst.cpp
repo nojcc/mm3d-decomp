@@ -6,7 +6,8 @@
  * sEnPstScheduleScripts, data at 0x00681BE4.
  * EnPst_Talk inlines EnPst_HandleLetterDay1 and EnPst_HandleLetterDay2 (static). MM3D's there: when the script run
  * is D_00681AA4 it calls FUN_0059c4f0 with the player and the actor's id, and it clears bit 0x40 of stateFlags after
- * setting actionFunc. */
+ * setting actionFunc. EnPst_ChooseBehaviour reads the item with FUN_0046870c(play, 0) and no message-state
+ * switch (mm tests TEXT_STATE_CHOICE, TEXT_STATE_EVENT and TEXT_STATE_PAUSE_MENU). */
 #include "game/actors/En_Pst/z_en_pst.h"
 
 extern "C" {
@@ -130,5 +131,38 @@ void EnPst_Talk(EnPst* self, PlayState* play) {
         self->actionFunc = EnPst_FollowSchedule;
         self->stateFlags &= ~0x40;
     }
+}
+
+s32 EnPst_ChooseBehaviour(Actor* thisx, PlayState* play) {
+    EnPst* self = (EnPst*)thisx;
+    s32 scriptBranch = 0;
+
+    switch (self->behaviour) {
+        case POSTBOX_BEHAVIOUR_WAIT_FOR_ITEM: {
+            s32 itemAction = FUN_0046870c(play, 0);
+
+            if ((itemAction == PLAYER_IA_LETTER_TO_KAFEI) || (itemAction == PLAYER_IA_LETTER_MAMA)) {
+                self->exchangeItemAction = itemAction;
+                self->behaviour++;
+                scriptBranch = 1;
+            } else if (itemAction < 0) {
+                self->behaviour++;
+                scriptBranch = 3;
+            } else if (itemAction != PLAYER_IA_NONE) {
+                self->behaviour++;
+                scriptBranch = 2;
+            }
+        } break;
+
+        case POSTBOX_BEHAVIOUR_TAKE_ITEM:
+            if (self->exchangeItemAction == PLAYER_IA_LETTER_TO_KAFEI) {
+                scriptBranch = 1;
+            }
+            break;
+
+        default:
+            break;
+    }
+    return scriptBranch;
 }
 }

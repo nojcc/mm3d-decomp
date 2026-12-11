@@ -9,6 +9,11 @@
 extern "C" {
 #endif
 
+struct EnTrt2;
+
+typedef void (*EnTrt2UnkFunc)(struct EnTrt2*);
+typedef void (*EnTrt2ActionFunc)(struct EnTrt2*, PlayState*);
+
 typedef struct EnTrt2 {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ char unk_1F8[0xC];
@@ -22,7 +27,10 @@ typedef struct EnTrt2 {
     /* 0xFEE */ s16 unk_FEE; // mm's unk_3AE
     /* 0xFF0 */ char unk_FF0[0x2];
     /* 0xFF2 */ s16 unk_FF2; // mm's unk_3B2
-    /* 0xFF4 */ char unk_FF4[0x24];
+    /* 0xFF4 */ char unk_FF4[0x8];
+    /* 0xFFC */ EnTrt2UnkFunc unk_3BC; // mm's name
+    /* 0x1000 */ s16 unk_3C0;          // mm's name
+    /* 0x1002 */ char unk_1002[0x16];
     /* 0x1018 */ u8 unk_1018; // mm's unk_3D8
     /* 0x1019 */ u8 unk_1019; // mm's unk_3D9
     /* 0x101A */ s16 csId;
@@ -33,12 +41,15 @@ typedef struct EnTrt2 {
 
 typedef enum Trt2Animation {
     /* 6 */ TRT2_ANIM_HOVER = 6,
-    /* 7 */ TRT2_ANIM_FLY_LOOK_AROUND
+    /* 7 */ TRT2_ANIM_FLY_LOOK_AROUND,
+    /* 9 */ TRT2_ANIM_FLY = 9
 } Trt2Animation;
 
 extern struct AnimationInfo sEnTrt2AnimationInfo[]; // 0x006865EC, mm's sAnimationInfo
+extern EnTrt2ActionFunc sEnTrt2Actions[];           // 0x006866F0, mm's D_80AD5910
 
 void func_80AD3A24(struct EnTrt2* self, PlayState* play);                                    // 0x246DF0
+void func_80AD3BE4(struct EnTrt2* self, PlayState* play);                                    // 0x548630
 void EnTrt2_ChangeAnim(SkelAnime* skelAnime, struct AnimationInfo* animInfo, s32 animIndex); // 0x5305B0
 
 #ifdef __cplusplus
