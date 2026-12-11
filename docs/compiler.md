@@ -255,6 +255,26 @@ call through a class with no RTTI still leaves a reference to its type info
 (`_ZTI10AnimPlayer`) in the `--vfe` call records; those never reach the image, so the build
 only resolves names that placed code refers to.
 
+### Vec3f by value
+
+`Actor_TrackPlayer` (`0x54AA94`) takes the focus position by value, but none of its 34 callers
+passes it in s0-s2, where armcc puts a plain `Vec3f` (as `FUN_001f0738`'s callers do): each copies
+it to its own stack through core registers and passes the copy's address. That is how armcc passes
+a class with a destructor (the C++ ABI for the ARM architecture). A probe gives the three forms:
+
+| Parameter type | Call |
+|---|---|
+| plain `Vec3f` | `vldmia` into s0-s2 |
+| a class with a destructor | a stack copy by `ldm`/`stm`, its address passed |
+| the same, its constructor copying with `CopyF32` | a stack copy by `ldr`/`str` pairs, as the game |
+
+So the parameter is `Vec3fArg` (`include/functions.h`): a `Vec3f` with a destructor, built from a
+`Vec3f` with `CopyF32`. armcc b82 stops with an internal fault on any function with a class
+parameter declared `extern "C"`, so the game's own declaration had C++ linkage; ours is declared
+after the `extern "C"` block and placed by its mangled name. `EnMm3_Update` went from 16 words off,
+eight short, to 12 off at the game's length; the other near misses for this reason (`EnRecepgirl_Update`,
+`EnSth_Update` and others) have no C in the tree yet.
+
 ## Function-local statics
 
 Many of MM3D's functions build a function-local static on first use, behind C++'s guard, where

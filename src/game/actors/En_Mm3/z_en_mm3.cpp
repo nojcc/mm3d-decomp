@@ -38,8 +38,9 @@ void func_80A6F2C8(EnMm3* self, PlayState* play) {
 }
 
 #ifdef NON_MATCHING
-// compiler: Vec3f passed by value. 16 words off, eight short: the game copies focus.pos through core registers
-// onto the stack and passes that pointer; armcc vldmia's it into s0-s2.
+// 12 words off, the game's length: focus.pos goes to Actor_TrackPlayer as the game passes it (Vec3fArg, a copy
+// on the stack through core registers, by address); left: register choice around the call (the game loads
+// x into r0 and z into r1, armcc both into r1) and the prologue's mov order.
 void EnMm3_Update(Actor* thisx, PlayState* play) {
     EnMm3* self = (EnMm3*)thisx;
 
