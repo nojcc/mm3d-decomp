@@ -16,9 +16,15 @@ typedef void (*BgHakaCurtainActionFunc)(struct BgHakaCurtain*, PlayState*);
 typedef struct BgHakaCurtain {
     /* 0x000 */ DynaPolyActor dyna;
     /* 0x20C */ BgHakaCurtainActionFunc actionFunc;
+    /* 0x210 */ void* model; // func_003B9C2C's
 } BgHakaCurtain;
 
+void BgHakaCurtain_Init(Actor* thisx, PlayState* play);   // 0x4B2C74
+void func_80B6DCAC(BgHakaCurtain* self, PlayState* play); // 0x58DAF8
+void FUN_00583480(BgHakaCurtain* self, PlayState* play);  // 0x583480
 void func_80B6DD00(BgHakaCurtain* self, PlayState* play); // 0x340C0C
+void func_80B6DD9C(BgHakaCurtain* self, PlayState* play); // 0x523428
+void BgHakaCurtain_Update(Actor* thisx, PlayState* play); // 0x4D4BB4
 
 #ifdef __cplusplus
 }

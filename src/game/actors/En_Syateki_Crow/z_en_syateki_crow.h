@@ -34,6 +34,8 @@ typedef struct EnSyatekiCrow {
 } EnSyatekiCrow;
 
 #define SG_GUAY_GET_INDEX(thisx) (((thisx)->params & 0xFF00) >> 8)
+#define SG_GUAY_GET_WAIT_MOD(thisx) ((thisx)->params & 0xF)
+#define SG_GUAY_GET_SPEED_MOD(thisx) (((thisx)->params & 0xF0) >> 4)
 
 #define SG_GUAY_LIMB_COUNT 8
 

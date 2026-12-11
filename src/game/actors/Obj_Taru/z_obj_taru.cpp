@@ -6,6 +6,7 @@
  * func_003B9C2C(actor, play, 0 or 2, 1), sets bit 3 of the actor's unk_020[0] for the breakable barricade, and takes
  * its meshes from FUN_00334434(actor, play, 1 or 0) where mm's loads object_taru_Colheader_001CB0 and _000FC8; unk_1AD
  * is a halfword. The big-fairy branch writes the flags through thisx, as mm's reads the params through it.
+ * ObjTaru_Update's idle timer is 12 (mm 8, x3/2) and its random wait is FUN_001f7488(40, 40).
  */
 #include "game/actors/Obj_Taru/z_obj_taru.h"
 
@@ -60,4 +61,36 @@ void ObjTaru_Init(Actor* thisx, PlayState* play) {
     }
     self->actionFunc = func_80B9C07C;
 }
+
+#ifdef NON_MATCHING
+// 17 words off: the game keeps this in r0 through the sound call and holds unk_1AC in r1; armcc reloads this.
+#define NA_SE_EN_STALGOLD_ROLL 0x1000642
+
+void ObjTaru_Update(Actor* thisx, PlayState* play) {
+    ObjTaru* self = (ObjTaru*)thisx;
+
+    if (!OBJ_TARU_GET_80(thisx)) {
+        if (self->unk_1AC != 0) {
+            play->actorCtx.flags |= ACTORCTX_FLAG_3;
+        }
+        if (self->unk_1AD >= 0) {
+            switch (self->unk_1AD) {
+                case 0:
+                    Actor_PlaySfx(&self->dyna.actor, NA_SE_EN_STALGOLD_ROLL);
+                    if (Rand_ZeroOne() < 0.1f) {
+                        self->unk_1AD = FUN_001f7488(40, 40);
+                    } else {
+                        self->unk_1AD = 12;
+                    }
+                    break;
+
+                default:
+                    self->unk_1AD--;
+                    break;
+            }
+        }
+    }
+    self->actionFunc(self, play);
+}
+#endif
 }

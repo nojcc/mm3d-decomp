@@ -640,6 +640,7 @@ typedef struct PlayerImpact {
 } PlayerImpact; // size = 0x14
 
 #define PLAYER_IMPACT_GORON_GROUND_POUND 0
+#define PLAYER_IMPACT_BONK 2
 
 typedef struct ActorContext {
     /* 0x000 */ char unk_000[0x3];

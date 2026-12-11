@@ -37,8 +37,9 @@ typedef void (*EnTotoActionFunc)(struct EnToto*, PlayState*);
 
 #define ENTOTO_GET_ZORA_SPOKEN_FLAG(thisx) ((thisx)->params & 0x7F)
 #define ENTOTO_GET_OTHER_SPOKEN_FLAG(thisx) (((thisx)->params >> 7) & 0x7F)
-#define ENTOTO_ANIM_TALK_SITTING ((struct AnimationHeader*)5) // mm's gTotoTalkSittingAnim, by index
-#define ENTOTO_ANIM_WAVE_HELLO ((struct AnimationHeader*)0)   // mm's gTotoWaveHelloAnim, by index
+#define ENTOTO_ANIM_TALK_SITTING ((struct AnimationHeader*)5)  // mm's gTotoTalkSittingAnim, by index
+#define ENTOTO_ANIM_WAVE_HELLO ((struct AnimationHeader*)0)    // mm's gTotoWaveHelloAnim, by index
+#define ENTOTO_ANIM_TALK_STANDING ((struct AnimationHeader*)8) // mm's gTotoTalkStandingAnim, by index
 #define ENTOTO_TALK_NEXT_MESSAGE 4
 #define ENTOTO_TALK_MOVE_PLAYER_TO_STAGE 6
 #define ENTOTO_SPEAKDATA_SOUND_CHECK_REPLAY 0

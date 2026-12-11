@@ -5,7 +5,8 @@
  * MM3D's CutsceneManager_IsNext and CutsceneManager_Queue take (include/functions.h). EnTimeTag_Diary_Cutscene
  * (NON_MATCHING) reads mm's msgCtx.currentTextId with Message_GetCurrentTextId. EnTimeTag_KickOut_WaitForTime adds a
  * check before the kick-out: text 6 does nothing once weekEventReg 86 & 1 is set, or at 15:00 on day 3; mm's
- * Play_InCsMode test is nested under it. */
+ * Play_InCsMode test is nested under it. EnTimeTag_RooftopOath_Cutscene turns the moon-crash timer off and, with all
+ * four remains, sets week-event flag 25/0x02. */
 #include "game/actors/En_Time_Tag/z_en_time_tag.h"
 
 extern "C" {
@@ -137,6 +138,20 @@ void EnTimeTag_KickOut_WaitForTime(EnTimeTag* self, PlayState* play) {
             Message_StartTextbox(play, 0x1883 + TIMETAG_KICKOUT_GET_TEXT(&self->actor), NULL);
             self->actionFunc = EnTimeTag_KickOut_Transition;
         }
+    }
+}
+
+void EnTimeTag_RooftopOath_Cutscene(EnTimeTag* self, PlayState* play) {
+    if (CutsceneManager_IsNext(self->actor.csId, 0)) {
+        CutsceneManager_StartWithPlayerCs(self->actor.csId, &self->actor);
+        self->actionFunc = EnTimeTag_RooftopOath_DoNothing;
+        gCommonData.timerStates[TIMER_ID_MOON_CRASH] = TIMER_STATE_OFF;
+        if (CHECK_QUEST_ITEM(QUEST_REMAINS_ODOLWA) && CHECK_QUEST_ITEM(QUEST_REMAINS_GOHT) &&
+            CHECK_QUEST_ITEM(QUEST_REMAINS_GYORG) && CHECK_QUEST_ITEM(QUEST_REMAINS_TWINMOLD)) {
+            SET_WEEKEVENTREG(WEEKEVENTREG_25_02);
+        }
+    } else {
+        CutsceneManager_Queue(self->actor.csId, 1);
     }
 }
 }

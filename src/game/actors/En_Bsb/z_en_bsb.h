@@ -45,6 +45,8 @@ typedef struct EnBsb {
     /* 0xC14 */ f32 drawDmgEffScale;
     /* 0xC18 */ f32 drawDmgEffFrozenSteamScale;
     /* 0xC1C */ Vec3f bodyPartsPos[ENBSB_BODYPART_MAX];
+    /* 0xCE8 */ char unk_CE8[0xD8E];
+    /* 0x1A76 */ s16 subCamId;
 } EnBsb;
 
 // mm's EnBsb_ChangeAnim, with its -2.0f morph frames passed in.
@@ -55,6 +57,7 @@ void func_80C0E178(EnBsb* self);                                    // 0x37C824
 void func_80C0C86C(EnBsb* self);                                    // 0x46C5A0
 void func_80C0D27C(EnBsb* self, PlayState* play);                   // 0x2C6F5C
 s32 func_80C0E9CC(EnBsb* self, PlayState* play);                    // 0x2CCE2C
+void func_80C0D9B4(EnBsb* self, PlayState* play);                   // 0x250E38
 
 #define NA_SE_EN_KITA_BREAK 0x1000712     // SFX_FLAG folded in
 #define NA_SE_SY_PIECE_OF_HEART 0x1000773 // MM3D's id

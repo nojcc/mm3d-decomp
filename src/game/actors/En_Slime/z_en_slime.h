@@ -71,6 +71,8 @@ void EnSlime_Land(EnSlime* self, PlayState* play);                   // 0x55C454
 void EnSlime_ReactToBluntHit(EnSlime* self, PlayState* play);        // 0x2A7E98
 void EnSlime_Dead(EnSlime* self, PlayState* play);                   // 0x54F454
 void EnSlime_WaitForRevive(EnSlime* self, PlayState* play);          // 0x3BD03C
+void EnSlime_Draw(Actor* thisx, PlayState* play);                    // 0x401998
+void EnSlime_Revive(EnSlime* self, PlayState* play);                 // 0x2A8674
 void EnSlime_Stun(EnSlime* self, PlayState* play);                   // 0x565308
 
 #ifdef __cplusplus

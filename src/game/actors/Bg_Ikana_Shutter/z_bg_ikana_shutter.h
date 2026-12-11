@@ -28,6 +28,7 @@ void func_80BD5910(BgIkanaShutter* self, PlayState* play);            // 0x342F7
 void func_80BD5BD8(BgIkanaShutter* self, PlayState* play);            // 0x343698
 void func_80BD5A18(BgIkanaShutter* self, PlayState* play);            // 0x384350
 void func_80BD5844(BgIkanaShutter* self, PlayState* play);            // 0x2D08D0
+void func_80BD5894(BgIkanaShutter* self, PlayState* play);            // 0x3C0118
 void func_80BD59C4(BgIkanaShutter* self, PlayState* play);            // 0x2D0960
 void func_80BD5B04(BgIkanaShutter* self, PlayState* play);            // 0x2D1084
 void BgIkanaShutter_Init(Actor* thisx, PlayState* play);              // 0x4C7E9C

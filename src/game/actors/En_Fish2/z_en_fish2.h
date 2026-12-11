@@ -16,7 +16,9 @@ typedef void (*EnFish2ActionFunc)(struct EnFish2*, PlayState*);
 typedef struct EnFish2 {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x280 */ char unk_280[0x95C]; // jointTable, morphTable
+    /* 0x280 */ char unk_280[0x1];
+    /* 0x281 */ u8 unk_281;          // EnFish2_ChangeAnim sets this when the animation index is 4
+    /* 0x282 */ char unk_282[0x95A]; // jointTable, morphTable
     /* 0xBDC */ PlayState* play;     // MM3D only: func_80B28478 reads mm's file statics through it
     /* 0xBE0 */ EnFish2ActionFunc actionFunc;
     /* 0xBE4 */ s32 animIndex;
@@ -54,7 +56,9 @@ typedef struct EnFish2 {
     /* 0xC90 */ ColliderJntSph collider;
 } EnFish2;
 
-#define FISH2_ANIM_0 0                                 // mm's EnFish2Animation
+#define FISH2_ANIM_0 0 // mm's EnFish2Animation
+#define FISH2_ANIM_2 2
+#define FISH2_ANIM_3 3
 void func_80B28B5C(EnFish2* self);                     // 0x309D74
 void EnFish2_ChangeAnim(EnFish2* self, s32 animIndex); // 0x2F6608
 void func_80B28C14(EnFish2* self, PlayState* play);    // 0x566C9C

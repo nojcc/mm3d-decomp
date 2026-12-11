@@ -18,11 +18,16 @@ typedef struct BgFireWall {
     /* 0x1F8 */ BgFireWallActionFunc actionFunc;
     /* 0x1FC */ char unk_1FC[0x2];
     /* 0x1FE */ s16 timer;
-    /* 0x200 */ char unk_200[0xC];
+    /* 0x200 */ s16 unk_14C; // mm's name, after its offset there
+    /* 0x202 */ char unk_202[0xA];
     /* 0x20C */ f32 unk_20C; // mm's unk_158
+    /* 0x210 */ f32 unk_15C; // mm's name, after its offset there
+    /* 0x214 */ f32 unk_160; // mm's name, after its offset there
 } BgFireWall;
 
+void func_809AC638(BgFireWall* self, PlayState* play); // 0x56FF08
 void func_809AC6C0(BgFireWall* self, PlayState* play); // 0x5589F0
+void BgFireWall_Draw(Actor* thisx, PlayState* play);   // 0x4953F8
 
 #ifdef __cplusplus
 }

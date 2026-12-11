@@ -4,6 +4,7 @@
 #define MM3D_Z_EN_NB_H
 
 #include "global.h"
+#include "z3Dmsgevent.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -14,10 +15,35 @@ extern "C" {
 #define EN_NB_FLAG_100 0x80
 #define EN_NB_FLAG_400 0x200
 
+#define EN_NB_ANIM_1 1
+#define EN_NB_ANIM_TALK_ONCE 2
+#define EN_NB_ANIM_TALK_LOOP 3
+#define EN_NB_ANIM_RELIEVED 5
+
+struct EnNb;
+
+typedef void (*EnNbActionFunc)(struct EnNb*, PlayState*);
+
 // MM3D's offsets.
 typedef struct EnNb {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x998];
+    /* 0x1F8 */ char unk_1F8[4];
+    /* 0x1FC */ SkelAnime skelAnime;
+    /* 0x284 */ char unk_284pad[4];
+    /* 0x288 */ EnNbActionFunc actionFunc;
+    /* 0x28C */ char unk_28C[0x5C];
+    /* 0x2E8 */ u8 scheduleResult;
+    /* 0x2E9 */ char unk_2E9[0x3];
+    /* 0x2EC */ MsgScript* msgScript;
+    /* 0x2F0 */ s32 msgScriptPos;
+    /* 0x2F4 */ char unk_2F4[0x35C];
+    /* 0x650 */ u16 talkFlags; // func_80BC0EAC's flags, where mm uses stateFlags (bits 0x20 and 0x400)
+    /* 0x652 */ char unk_652[0x1C];
+    /* 0x66E */ s16 talkTimer; // func_80BC0EAC's timer, where mm uses unk_282
+    /* 0x670 */ s16 unk_284;
+    /* 0x672 */ char unk_672[2];
+    /* 0x674 */ MsgScriptCallback msgScriptCallback;
+    /* 0x678 */ char unk_678[0x518];
     /* 0xB90 */ Actor* unk_1E8;
     /* 0xB94 */ char unk_B94[0x2C];
     /* 0xBC0 */ u16 stateFlags;
@@ -28,7 +54,12 @@ typedef struct EnNb {
     /* 0xBDE */ s16 unk_282;
 } EnNb;
 
-void func_80BC0800(EnNb* self); // 0x2D3324
+void func_80BC0800(EnNb* self);                        // 0x2D3324
+void func_80BC0EAC(EnNb* self, PlayState* play);       // 0x51DB80
+void EnNb_FollowSchedule(EnNb* self, PlayState* play); // 0x36F238
+s32 EnNb_ChangeAnim(EnNb* self, s32 animIndex);        // 0x29A3C0
+void func_80BC0978(EnNb* self, PlayState* play);       // 0x389404
+void func_80BC08E0(EnNb* self, PlayState* play);       // 0x389378
 
 #ifdef __cplusplus
 }

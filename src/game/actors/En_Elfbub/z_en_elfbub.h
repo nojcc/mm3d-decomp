@@ -27,7 +27,7 @@ typedef struct EnElfbub {
     /* 0x250 */ s16 zRot;
     /* 0x252 */ s16 zRotDelta;
     /* 0x254 */ s16 oscillationAngle;
-    /* 0x256 */ char unk_256[0x2];
+    /* 0x256 */ s16 popTimer;
     /* 0x258 */ f32 xScale;
     /* 0x25C */ char unk_25C[0x4];
     /* 0x260 */ EnElfbubActionFunc actionFunc;
@@ -38,6 +38,7 @@ extern ColliderCylinderInit sEnElfbubCylinderInit; // 0x00675638, mm's sCylinder
 
 void EnElfbub_Init(Actor* thisx, PlayState* play);   // 0x3CD554
 void EnElfbub_Idle(EnElfbub* self, PlayState* play); // 0x58B8CC
+void EnElfbub_Pop(EnElfbub* self, PlayState* play);  // 0x30EA88
 
 #ifdef __cplusplus
 }

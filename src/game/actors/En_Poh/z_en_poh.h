@@ -47,6 +47,7 @@ void func_80B2D7D4(EnPoh* self, PlayState* play); // 0x2FA074
 void func_80B2D980(EnPoh* self, PlayState* play); // 0x26FD64
 void func_80B2DB44(EnPoh* self, PlayState* play); // 0x27B388
 void func_80B2C9B8(EnPoh* self, PlayState* play); // 0x2D34F4
+void func_80B2D6EC(EnPoh* self, PlayState* play); // 0x2A82A0
 void func_80B2CD64(EnPoh* self, PlayState* play); // 0x24E768
 void func_80B2DB44(EnPoh* self, PlayState* play); // 0x27B388
 void func_80B2D300(EnPoh* self, PlayState* play); // 0x55409C

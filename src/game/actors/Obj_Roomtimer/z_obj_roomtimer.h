@@ -19,6 +19,7 @@ typedef struct ObjRoomtimer {
 } ObjRoomtimer;
 
 void func_80973D3C(ObjRoomtimer* self, PlayState* play); // 0x24F49C
+void func_80973DE0(ObjRoomtimer* self, PlayState* play); // 0x3E7D20
 
 #ifdef __cplusplus
 }

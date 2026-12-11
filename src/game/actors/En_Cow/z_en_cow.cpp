@@ -26,4 +26,31 @@ void EnCow_GiveMilkWait(EnCow* self, PlayState* play) {
         Actor_OfferGetItem(&self->actor, play, GI_MILK, 10000.0f, 100.0f);
     }
 }
+
+void EnCow_GiveMilk(EnCow* self, PlayState* play) {
+    if ((Message_GetState(&play->msgCtx) == TEXT_STATE_EVENT) && Message_ShouldAdvance(play)) {
+        self->actor.flags &= ~ACTOR_FLAG_TALK_OFFER_AUTO_ACCEPTED;
+        Message_CloseTextbox(play);
+        self->actionFunc = EnCow_GiveMilkWait;
+        Actor_OfferGetItem(&self->actor, play, GI_MILK, 10000.0f, 100.0f);
+    }
+}
+
+void EnCow_Talk(EnCow* self, PlayState* play) {
+    if (Actor_TalkOfferAccepted(&self->actor, &play->state)) {
+        if (self->actor.textId == 0x32C8) { // Text to give milk after playing Epona's Song.
+            self->actionFunc = EnCow_CheckForEmptyBottle;
+        } else if (self->actor.textId == 0x32C9) { // Text to give milk.
+            self->actionFunc = EnCow_GiveMilk;
+        } else {
+            self->actionFunc = EnCow_TalkEnd;
+        }
+    } else {
+        self->actor.flags |= ACTOR_FLAG_TALK_OFFER_AUTO_ACCEPTED;
+        Actor_OfferTalk(&self->actor, play, 170.0f);
+        self->actor.textId = 0x32C8; //! @bug textId is reset to this no matter the intial value
+    }
+
+    EnCow_UpdateAnimation(self, play);
+}
 }

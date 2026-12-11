@@ -1,7 +1,9 @@
 /* armcc 5.04 b82 matched TU. */
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0), commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69,
  * src/overlays/actors/ovl_En_Famos/z_en_famos.c. Function bodies unchanged but for `this`, which is `self` in C++ as in
- * zeldaret/oot3d. */
+ * zeldaret/oot3d. EnFamos_DeathSlam is NON_MATCHING: it inlines the death explosion setup (timer 25, mm's 17;
+ * color filter 160 for 6 frames, mm's 255 for 4), and armcc saves this in r4 at entry where the game
+ * keeps it in r0 until the color-filter call. */
 #include "game/actors/En_Famos/z_en_famos.h"
 
 extern "C" {
@@ -17,4 +19,24 @@ void EnFamos_DeathFade(EnFamos* self, PlayState* play) {
         Actor_Kill(&self->actor);
     }
 }
+
+#ifdef NON_MATCHING
+// armcc copies this into r4 at entry. The game keeps it in r0 until Actor_SetColorFilter.
+void EnFamos_DeathSlam(EnFamos* self, PlayState* play) {
+    if (self->stateTimer == 25) {
+        self->collider2AtFlags &= ~AT_ON;
+    }
+
+    if (self->stateTimer == 0) {
+        self->actor.world.rot.x = 0x4000;
+        Actor_SetColorFilter(&self->actor, COLORFILTER_COLORFLAG_RED, 160, COLORFILTER_BUFFLAG_OPA, 6);
+        self->stateTimer = 25;
+        Math_Vec3f_Copy(&self->targetDest, &self->actor.world.pos);
+        self->actor.flags |= ACTOR_FLAG_UPDATE_CULLING_DISABLED;
+        self->actionFunc = EnFamos_DeathExplosion;
+    } else {
+        self->stateTimer--;
+    }
+}
+#endif
 }

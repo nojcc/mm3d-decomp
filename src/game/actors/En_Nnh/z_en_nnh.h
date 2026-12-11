@@ -17,10 +17,15 @@ typedef struct EnNnh {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ ColliderCylinder collider;
     /* 0x250 */ EnNnhActionFunc actionFunc;
+    /* 0x254 */ void* model;
 } EnNnh;
 
-void EnNnh_SetupWaitForDialogue(EnNnh* self);      // 0x4804A4
-void EnNnh_Dialogue(EnNnh* self, PlayState* play); // 0x326304
+extern ColliderCylinderInit sEnNnhCylinderInit; // 0x0067F59C, mm's sCylinderInit
+
+void EnNnh_Init(Actor* thisx, PlayState* play);           // 0x32623C
+void EnNnh_WaitForDialogue(EnNnh* self, PlayState* play); // 0x3A1618
+void EnNnh_SetupWaitForDialogue(EnNnh* self);             // 0x4804A4
+void EnNnh_Dialogue(EnNnh* self, PlayState* play);        // 0x326304
 
 #ifdef __cplusplus
 }

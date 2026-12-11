@@ -9,10 +9,26 @@
 extern "C" {
 #endif
 
+struct EnTuboTrap;
+
+typedef void (*EnTuboTrapActionFunc)(struct EnTuboTrap*, PlayState*);
+
 typedef struct EnTuboTrap {
     /* 0x000 */ Actor actor;
+    /* 0x1F8 */ EnTuboTrapActionFunc actionFunc;
+    /* 0x1FC */ f32 targetHeight;
+    /* 0x200 */ char unk_200[0xC];
+    /* 0x20C */ ColliderCylinder collider;
+    /* 0x264 */ void* model;
 } EnTuboTrap;
 
+extern ColliderCylinderInit sEnTuboTrapCylinderInit; // 0x00686B88, mm's sCylinderInit
+extern InitChainEntry sEnTuboTrapInitChain[];        // 0x00686BC0, mm's sInitChain
+
+void EnTuboTrap_Idle(EnTuboTrap* self, PlayState* play);               // 0x5702DC
+void EnTuboTrap_Levitate(EnTuboTrap* self, PlayState* play);           // 0x27F564
+void EnTuboTrap_FlyAtPlayer(EnTuboTrap* self, PlayState* play);        // 0x275204
+void EnTuboTrap_Init(Actor* thisx, PlayState* play);                   // 0x4636F8
 void EnTuboTrap_SpawnEffectsOnLand(EnTuboTrap* self, PlayState* play); // 0x2BEF20
 
 #ifdef __cplusplus

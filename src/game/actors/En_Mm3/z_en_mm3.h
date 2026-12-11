@@ -43,7 +43,8 @@ extern ColliderCylinderInit sEnMm3CylinderInit;      // 0x0067D5A8, mm's sCylind
 extern CollisionCheckInfoInit2 sEnMm3ColChkInfoInit; // 0x0067D5E0, mm's sColChkInfoInit
 extern struct AnimationInfo sEnMm3AnimationInfo[];   // 0x0067D5EC, mm's sAnimationInfo
 
-void EnMm3_Init(Actor* thisx, PlayState* play); // 0x324ED8
+void EnMm3_Init(Actor* thisx, PlayState* play);   // 0x324ED8
+void EnMm3_Update(Actor* thisx, PlayState* play); // 0x39FF7C
 
 void func_80A6F2C8(EnMm3* self, PlayState* play); // 0x3A0010
 void func_80A6F9DC(EnMm3* self, PlayState* play); // 0x2E4434

@@ -5,7 +5,9 @@
  * EnRat_Revive sets the play speed through FUN_00503620 (a one-store setter the game calls), checks its frames with
  * FUN_0022dc60(&skelAnime, frame, 2.0f / 3) (mm's Animation_OnFrame), rises 666.6667f a frame as mm's does, and
  * waits 225 frames (mm's 150). It inlines EnRat_SetupIdle (static), which plays the run animation by index with
- * FUN_00512ba4 and sets the speed to 2.0f * 2 / 3. */
+ * FUN_00512ba4 and sets the speed to 2.0f * 2 / 3. EnRat_Explode's bomb spawn takes MM3D's extra argument 1.
+ */
+#include "game/actors/En_Bom/z_en_bom.h"
 #include "game/actors/En_Rat/z_en_rat.h"
 
 extern "C" {
@@ -38,6 +40,23 @@ void EnRat_Revive(EnRat* self, PlayState* play) {
             EnRat_SetupIdle(self);
         }
     }
+}
+
+void EnRat_Explode(EnRat* self, PlayState* play) {
+    EnBom* bomb =
+        (EnBom*)Actor_Spawn(&play->actorCtx, play, ACTOR_EN_BOM, self->actor.world.pos.x, self->actor.world.pos.y,
+                            self->actor.world.pos.z, BOMB_EXPLOSIVE_TYPE_BOMB, 0, 0, BOMB_TYPE_BODY, 1);
+
+    if (bomb != NULL) {
+        bomb->timer = 0;
+    }
+
+    if (EN_RAT_GET_TYPE(&self->actor) == EN_RAT_TYPE_OVERWORLD) {
+        Item_DropCollectibleRandom(play, &self->actor, &self->actor.world.pos, 0x100);
+    }
+
+    self->actor.speed = 0.0f;
+    self->actionFunc = EnRat_PostDetonation;
 }
 
 } // extern "C"

@@ -9,7 +9,8 @@
  * by index and stores the speed, the limb scales and then the timer, where mm stores the timer first and the speed
  * last; EnKame_Idle also inlines EnKame_SetupWalk. Animation_OnFrame is FUN_0022dc60(&skelAnime, frame, 2.0f / 3),
  * Actor_WorldDistXZToPoint and Actor_WorldYawTowardPoint are FUN_00503b04 and FUN_004e81c4. EnKame_Idle's voice
- * timer is 60 where mm's is 40 (x3/2); EnKame_Walk's second footstep stays at frame 15, unscaled. */
+ * timer is 60 where mm's is 40 (x3/2); EnKame_Walk's second footstep stays at frame 15, unscaled.
+ * EnKame_Struggle inlines EnKame_SetupFlipUpright (static) and plays its animations by index. */
 #include "game/actors/En_Kame/z_en_kame.h"
 
 extern "C" {
@@ -157,6 +158,28 @@ void EnKame_ProcessAttackEffects(EnKame* self, PlayState* play) {
 
     if (self->angularVelocityY > 0x1200) {
         Actor_PlaySfx_Flagged(&self->actor, NA_SE_EN_PAMET_ROLL);
+    }
+}
+
+static void EnKame_SetupFlipUpright(EnKame* self) {
+    FUN_00515538(&self->snapperSkelAnime, ENKAME_ANIM_FLIP_UPRIGHT, -3.0f);
+    Actor_PlaySfx(&self->actor, NA_SE_EN_PAMET_WAKEUP);
+    self->actionFunc = EnKame_FlipUpright;
+}
+
+void EnKame_Struggle(EnKame* self, PlayState* play) {
+    if (self->timer > 0) {
+        self->timer--;
+        if (SkelAnime_Update(&self->snapperSkelAnime)) {
+            if (Rand_ZeroOne() > 0.5f) {
+                FUN_0050f550(&self->snapperSkelAnime, ENKAME_ANIM_WIGGLE_LEGS);
+            } else {
+                FUN_0050f550(&self->snapperSkelAnime, ENKAME_ANIM_FAIL_TO_FLIP);
+                Actor_PlaySfx(&self->actor, NA_SE_EN_PAMET_ROAR);
+            }
+        }
+    } else {
+        EnKame_SetupFlipUpright(self);
     }
 }
 }

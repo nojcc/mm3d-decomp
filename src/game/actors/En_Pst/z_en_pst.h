@@ -23,9 +23,11 @@ typedef struct EnPst {
     /* 0x3B4 */ MsgScript* msgScript;
     /* 0x3B8 */ s32 msgScriptPos;
     /* 0x3BC */ u16 stateFlags;
-    /* 0x3BE */ char unk_3BE[0x6];
+    /* 0x3BE */ char unk_3BE[0x4];
+    /* 0x3C2 */ s16 behaviour;
     /* 0x3C4 */ MsgScriptCallback msgScriptCallback;
-    /* 0x3C8 */ char unk_3C8[0x8];
+    /* 0x3C8 */ char unk_3C8[0x4];
+    /* 0x3CC */ s32 exchangeItemAction;
     /* 0x3D0 */ s32 isLetterToKafeiDeposited;
 } EnPst;
 
@@ -43,6 +45,11 @@ typedef enum PostboxParam {
     /* 4 */ POSTBOX_SOUTH_LOWER_CLOCKTOWN
 } PostboxParam;
 
+typedef enum {
+    /* 0 */ POSTBOX_BEHAVIOUR_WAIT_FOR_ITEM,
+    /* 1 */ POSTBOX_BEHAVIOUR_TAKE_ITEM
+} PostboxBehaviour;
+
 #define WEEKEVENTREG_DEPOSITED_LETTER_TO_KAFEI_SOUTH_UPPER_CLOCKTOWN PACK_WEEKEVENTREG_FLAG(27, 0x02)
 #define WEEKEVENTREG_DEPOSITED_LETTER_TO_KAFEI_NORTH_CLOCKTOWN PACK_WEEKEVENTREG_FLAG(27, 0x04)
 #define WEEKEVENTREG_DEPOSITED_LETTER_TO_KAFEI_EAST_UPPER_CLOCKTOWN PACK_WEEKEVENTREG_FLAG(27, 0x08)
@@ -59,8 +66,9 @@ typedef enum PostboxParam {
 extern ScheduleScript* sEnPstScheduleScripts[]; // 0x00681BE4, mm's sScheduleScripts
 extern MsgScript D_00681AA4[];                  // 0x00681AA4: one of mm's msg scripts (which one is not known)
 
-void EnPst_FollowSchedule(EnPst* self, PlayState* play); // 0x3B5240
-void EnPst_Talk(EnPst* self, PlayState* play);           // 0x52F0A0
+s32 EnPst_ChooseBehaviour(Actor* thisx, PlayState* play); // 0x2968D8
+void EnPst_FollowSchedule(EnPst* self, PlayState* play);  // 0x3B5240
+void EnPst_Talk(EnPst* self, PlayState* play);            // 0x52F0A0
 // MM3D only: clears the player's s16 at 0x12AEA when it holds actorId.
 void FUN_0059c4f0(Player* player, s16 actorId); // 0x59C4F0
 

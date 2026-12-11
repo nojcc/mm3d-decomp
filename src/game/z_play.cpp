@@ -3,7 +3,9 @@
  * src/code/z_play.c. Function bodies unchanged but for `this`, which is `self` in C++ as in zeldaret/oot3d; MM3D's
  * SCREEN_WIDTH and SCREEN_HEIGHT are its own (include/z3Dgfx.h); Play_SetCameraFov's empty `if (1) {}` is left out;
  * Play_CreateSubCamera's NUM_CAMS is CAMERA_COUNT here (include/z3Dcamera.h). sPlayerCsIdToCsCamId is placed at its
- * address (symbols/data.csv). */
+ * address (symbols/data.csv). func_80169EFC keeps the void-respawn flags, and for SCENE_SECOM sets nextEntrance to
+ * 0x2060 and respawnFlag to -7 (mm's ENTRANCE(IKANA_CANYON, 6) and the same -7, in the function before this one).
+ * It sets nextTransitionType for the four LAST scenes, and it does not call mm's func_80169ECC. */
 #include "global.h"
 
 extern "C" {
@@ -262,4 +264,27 @@ void Play_AssignPlayerCsIdsFromScene(PlayState* self, s32 spawnCsId) {
         }
     }
 }
+
+#ifdef NON_MATCHING
+// 24 words off, same size: the copied flag words stay in r6 and the 1 in r4, where the game reuses r5 for each
+// copied word and keeps the 1 in ip.
+void func_80169EFC(PlayState* self) {
+    gCommonData.respawn[RESPAWN_MODE_DOWN].tempSwitchFlags = self->actorCtx.sceneFlags.switches[2];
+    gCommonData.respawn[RESPAWN_MODE_DOWN].unk_18 = self->actorCtx.sceneFlags.collectible[1];
+    gCommonData.respawn[RESPAWN_MODE_DOWN].tempCollectFlags = self->actorCtx.sceneFlags.collectible[2];
+    self->nextEntrance = gCommonData.respawn[RESPAWN_MODE_DOWN].entrance;
+    gCommonData.respawnFlag = 1;
+    if (self->sceneNum == SCENE_SECOM) {
+        self->nextEntrance = 0x2060;
+        gCommonData.respawnFlag = -7;
+    }
+    self->transitionTrigger = TRANS_TRIGGER_START;
+    self->transitionType = TRANS_TYPE_FADE_BLACK;
+    self->unk_C535 = 0;
+    if ((self->sceneNum == SCENE_LAST_LINK) || (self->sceneNum == SCENE_LAST_ZORA) ||
+        (self->sceneNum == SCENE_LAST_GORON) || (self->sceneNum == SCENE_LAST_DEKU)) {
+        gCommonData.nextTransitionType = TRANS_TYPE_FADE_BLACK;
+    }
+}
+#endif
 }

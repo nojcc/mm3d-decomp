@@ -4,7 +4,9 @@
  * Function bodies as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, the third argument MM3D's
  * func_80B236C8 takes, and MM3D's func_80B22C80: it takes the actor too, walks 198 particles (mm's 400), gives each new
  * one the actor's unk_2794 (then counts that on mod 3), and its inlined func_80B22C2C sets the timer to
- * (60 - Rand_ZeroFloat(10.0f)) * 3 / 2, rounded (mm's Rand_ZeroFloat(20.0f) + 60). */
+ * (60 - Rand_ZeroFloat(10.0f)) * 3 / 2, rounded (mm's Rand_ZeroFloat(20.0f) + 60).
+ * func_80B23934 passes 1 to func_80B236C8, waits until cutscene frame 2475 (mm's 1650) and 915 (mm's 610),
+ * and compares gCommonData.entrance with 0x5410 (mm's ENTRANCE(TERMINA_FIELD, 1)). */
 #include "game/actors/En_Hanabi/z_en_hanabi.h"
 
 extern "C" {
@@ -47,5 +49,19 @@ s32 func_80B22C80(Vec3f* arg0, EnHanabiStruct* arg1, f32 arg2, EnHanabi* self) {
     self->unk_2794++;
     self->unk_2794 %= 3;
     return temp_s6;
+}
+
+void func_80B23934(EnHanabi* self, PlayState* play) {
+    if ((gCommonData.entrance == 0x5410) && (gCommonData.sceneLayer == 7)) {
+        if (play->csCtx.curFrame > 2475) {
+            func_80B236C8(self, play, 1);
+            Actor_PlaySfx_FlaggedCentered2(&self->actor, NA_SE_EV_FIREWORKS_LAUNCH);
+        }
+    }
+
+    if ((play->sceneNum == SCENE_00KEIKOKU) && (gCommonData.sceneLayer == 7) && (play->csCtx.scriptIndex == 0) &&
+        (play->csCtx.curFrame == 915)) {
+        Actor_PlaySfx(&self->actor, NA_SE_EV_KYOJIN_GROAN);
+    }
 }
 }

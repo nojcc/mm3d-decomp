@@ -25,7 +25,8 @@ typedef struct EnYb {
     /* 0xA40 */ s16 alpha;
     /* 0xA42 */ s16 csIdList[2];
     /* 0xA46 */ s16 csIdIndex;
-    /* 0xA48 */ char unk_A48[0x4];
+    /* 0xA48 */ s16 teachingCutsceneTimer;
+    /* 0xA4A */ char unk_A4A[0x2];
     /* 0xA4C */ EnYbActionFunc actionFunc;
     /* 0xA50 */ u8 unk_A50; // MM3D's: Tatl comments once the ocarina ends (EnYb_Update)
 } EnYb;
@@ -39,7 +40,9 @@ void EnYb_Disappear(EnYb* self, PlayState* play);    // 0x283A70
 #define BOMBERS_NOTEBOOK_EVENT_MET_KAMARO 15
 #define BOMBERS_NOTEBOOK_EVENT_RECEIVED_KAMAROS_MASK 62 // MM3D's number
 
-void EnYb_Update(EnYb* self, PlayState* play); // 0x36B1E4
+void EnYb_Update(EnYb* self, PlayState* play);              // 0x36B1E4
+void EnYb_TeachingDance(EnYb* self, PlayState* play);       // 0x33FE90
+void EnYb_TeachingDanceFinish(EnYb* self, PlayState* play); // 0x2852EC
 
 #ifdef __cplusplus
 }

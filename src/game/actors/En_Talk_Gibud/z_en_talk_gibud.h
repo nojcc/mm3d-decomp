@@ -28,11 +28,13 @@ typedef struct EnTalkGibud {
     /* 0xAA6 */ s16 headShakeTimer; // mm's is in a union of timers
 } EnTalkGibud;
 
+#define EN_TALK_GIBUD_ANIM_IDLE 9
 #define EN_TALK_GIBUD_ANIM_WALK 10
 
 extern AnimationInfo sEnTalkGibudAnimationInfo[]; // 0x00684F90, mm's sAnimationInfo
 
 void EnTalkGibud_TurnAwayAndShakeHead(EnTalkGibud* self, PlayState* play); // 0x3D5CF8
+void EnTalkGibud_AttemptPlayerFreeze(EnTalkGibud* self, PlayState* play);  // 0x3D5B2C
 // mm's EnTalkGibud_GrabFail; the game has two copies of its code (FUN_0045d990, EnRailgibud's).
 void FUN_00483338(EnTalkGibud* self, PlayState* play); // 0x483338
 

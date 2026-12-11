@@ -9,9 +9,17 @@
 extern "C" {
 #endif
 
+struct TGSw;
+
+typedef void (*TGSwActionFunc)(struct TGSw*, PlayState*);
+
 typedef struct TGSw {
     /* 0x000 */ Actor actor;
+    /* 0x1F8 */ TGSwActionFunc actionFunc;
 } TGSw;
+
+void TGSw_Die(TGSw* self, PlayState* play);  // 0x3DD3AC
+void TGSw_Idle(TGSw* self, PlayState* play); // 0x246B38
 
 #define TGSW_GET_FC(thisx) ((((thisx)->params & 0xFC) >> 2) & 0xFF)
 // EnSw's same field of its params (mm's z_en_sw.h).

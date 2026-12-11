@@ -132,12 +132,15 @@ typedef struct RespawnData {
     /* 0x0C */ int16_t yaw;
     /* 0x0E */ int16_t playerParams; // 0x0DFF at South Clock Town's owl statue
     /* 0x10 */ uint16_t entrance;
-    /* 0x12 */ uint8_t room; // the room the scene loads first
-    /* 0x13 */ uint8_t data; // DoorAna_WaitOpen's grotto chest item and flag, for ACTOR_EN_TORCH
-    /* 0x14 */ char unk_14[0xC];
-} RespawnData; // size = 0x20
+    /* 0x12 */ uint8_t room;              // the room the scene loads first
+    /* 0x13 */ uint8_t data;              // DoorAna_WaitOpen's grotto chest item and flag, for ACTOR_EN_TORCH
+    /* 0x14 */ uint32_t tempSwitchFlags;  // the scene's switches[2], kept across a void respawn
+    /* 0x18 */ uint32_t unk_18;           // the scene's collectible[1]
+    /* 0x1C */ uint32_t tempCollectFlags; // the scene's collectible[2]
+} RespawnData;                            // size = 0x20
 
 #define RESPAWN_COUNT 8
+#define RESPAWN_MODE_DOWN 0
 #define RESPAWN_MODE_TOP 2
 #define RESPAWN_MODE_UNK_3 3
 #define AMBIENCE_ID_DISABLED 0xFF
@@ -153,6 +156,7 @@ typedef struct RespawnData {
 
 // The timers the HUD shows (Interface_StartTimer); from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64save.h,
 // as far as it is used.
+#define TIMER_ID_MOON_CRASH 3
 #define TIMER_ID_MINIGAME_2 4
 #define TIMER_ID_MAX 7
 
@@ -295,6 +299,7 @@ typedef enum WeekEventRegHorseRaceState {
 #define WEEKEVENTREG_23_10 PACK_WEEKEVENTREG_FLAG(23, 0x10)
 #define WEEKEVENTREG_24_10 PACK_WEEKEVENTREG_FLAG(24, 0x10)
 #define WEEKEVENTREG_24_20 PACK_WEEKEVENTREG_FLAG(24, 0x20)
+#define WEEKEVENTREG_25_02 PACK_WEEKEVENTREG_FLAG(25, 0x02)
 #define WEEKEVENTREG_25_04 PACK_WEEKEVENTREG_FLAG(25, 0x04)
 #define WEEKEVENTREG_TALKED_FISHERMAN_AS_ZORA PACK_WEEKEVENTREG_FLAG(25, 0x80)
 #define WEEKEVENTREG_TALKED_FISHERMAN_AS_HUMAN PACK_WEEKEVENTREG_FLAG(26, 0x01)
@@ -353,6 +358,7 @@ typedef enum WeekEventRegHorseRaceState {
 #define WEEKEVENTREG_74_20 PACK_WEEKEVENTREG_FLAG(74, 0x20)
 #define WEEKEVENTREG_74_80 PACK_WEEKEVENTREG_FLAG(74, 0x80)
 #define WEEKEVENTREG_77_80 PACK_WEEKEVENTREG_FLAG(77, 0x80)
+#define WEEKEVENTREG_RECEIVED_POSTMAN_COUNTING_GAME_HEART_PIECE PACK_WEEKEVENTREG_FLAG(77, 0x01)
 #define WEEKEVENTREG_81_01 PACK_WEEKEVENTREG_FLAG(81, 0x01)
 #define WEEKEVENTREG_81_04 PACK_WEEKEVENTREG_FLAG(81, 0x04)
 #define WEEKEVENTREG_84_20 PACK_WEEKEVENTREG_FLAG(84, 0x20)
@@ -368,6 +374,7 @@ typedef enum WeekEventRegHorseRaceState {
 #define WEEKEVENTREG_ENTERED_WOODFALL_TEMPLE_PRISON PACK_WEEKEVENTREG_FLAG(7, 0x80)
 #define WEEKEVENTREG_12_40 PACK_WEEKEVENTREG_FLAG(12, 0x40)
 #define WEEKEVENTREG_17_04 PACK_WEEKEVENTREG_FLAG(17, 0x04)
+#define WEEKEVENTREG_RECEIVED_LAND_TITLE_DEED PACK_WEEKEVENTREG_FLAG(17, 0x80)
 #define WEEKEVENTREG_83_04 PACK_WEEKEVENTREG_FLAG(83, 0x04)
 #define WEEKEVENTREG_84_80 PACK_WEEKEVENTREG_FLAG(84, 0x80)
 #define WEEKEVENTREG_65_80 PACK_WEEKEVENTREG_FLAG(65, 0x80)
@@ -384,6 +391,7 @@ typedef enum WeekEventRegHorseRaceState {
 #define WEEKEVENTREG_34_10 PACK_WEEKEVENTREG_FLAG(34, 0x10)
 #define WEEKEVENTREG_34_20 PACK_WEEKEVENTREG_FLAG(34, 0x20)
 #define WEEKEVENTREG_90_40 PACK_WEEKEVENTREG_FLAG(90, 0x40)
+#define WEEKEVENTREG_100_02 PACK_WEEKEVENTREG_FLAG(100, 0x02)
 #define GET_PLAYER_FORM (gCommonData.save.playerForm)
 #define CUR_FORM ((gCommonData.save.playerForm == PLAYER_FORM_HUMAN) ? 0 : gCommonData.save.playerForm)
 // From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64save.h.

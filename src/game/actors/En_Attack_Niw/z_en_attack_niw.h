@@ -44,7 +44,8 @@ typedef struct EnAttackNiw {
     /* 0x658 */ f32 targetRightWingRotX;
     /* 0x65C */ f32 targetLeftWingRotY;
     /* 0x660 */ f32 targetLeftWingRotX;
-    /* 0x664 */ char unk_664[0x6];
+    /* 0x664 */ f32 targetHeadRotZ;
+    /* 0x668 */ char unk_668[0x2];
     /* 0x66A */ s16 clearRotYToggleTimer;
     /* 0x66C */ char unk_66C[0x2];
     /* 0x66E */ s16 unkToggle28A;

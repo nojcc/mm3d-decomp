@@ -4,7 +4,9 @@
  * Function body as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's: the token turns by
  * 0x25F a frame (mm's 0x38E; 20 fps to 30 fps), and Audio_PlayFanfare takes MM3D's sequence ids and a second
  * argument: (0x1000022, 1) where mm plays NA_BGM_GET_ITEM | 0x900, (0x1000039, 1) for NA_BGM_GET_SMALL_ITEM.
- * Flags_SetTreasure is FUN_004c6ea0. EnSi_GiveToken is static: MM3D inlines it. */
+ * Flags_SetTreasure is FUN_004c6ea0. EnSi_GiveToken is static: MM3D inlines it. EnSi_Init's damage table
+ * is the bytes after sEnSiColChkInfoInit, and it stores FUN_00504ce8(actor.unk_17C, play, 0x56, 0) and the
+ * same call with 1. */
 #include "game/actors/En_Si/z_en_si.h"
 
 extern "C" {
@@ -34,5 +36,17 @@ void EnSi_Wait(EnSi* self, PlayState* play) {
         return;
     }
     self->actor.shape.rot.y += 0x25F;
+}
+
+void EnSi_Init(Actor* thisx, PlayState* play) {
+    EnSi* self = (EnSi*)thisx;
+
+    Collider_InitSphere(play, &self->collider);
+    Collider_SetSphere(play, &self->collider, &self->actor, &sEnSiSphereInit);
+    CollisionCheck_SetInfo2(&self->actor.colChkInfo, (DamageTable*)(&sEnSiColChkInfoInit + 1), &sEnSiColChkInfoInit);
+    Actor_SetScale(&self->actor, 0.25f);
+    self->actionFunc = EnSi_Wait;
+    self->unk_264 = FUN_00504ce8(self->actor.unk_17C, play, 0x56, 0);
+    self->unk_268 = FUN_00504ce8(self->actor.unk_17C, play, 0x56, 1);
 }
 }

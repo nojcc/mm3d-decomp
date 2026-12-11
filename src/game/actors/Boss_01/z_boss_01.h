@@ -12,7 +12,19 @@ extern "C" {
 typedef struct Boss01 {
     /* 0x0000 */ Actor actor;
     /* 0x01F8 */ s16 frameCounter;
-    /* 0x01FA */ char unk_01FA[0x16A];
+    /* 0x01FA */ char unk_01FA[0x8];
+    /* 0x0202 */ s16 timers[3];
+    /* 0x0208 */ char unk_0208[0x4];
+    /* 0x020C */ f32 animMorphFrames2;
+    /* 0x0210 */ char unk_0210[0xC];
+    /* 0x021C */ SkelAnime skelAnime;
+    /* 0x02A4 */ char unk_02A4[0x1];
+    /* 0x02A5 */ u8 unk_2A5;
+    /* 0x02A6 */ char unk_02A6[0xA2];
+    /* 0x0348 */ f32 animEndFrame;
+    /* 0x034C */ char unk_034C[0xF];
+    /* 0x035B */ u8 canGuardOrEvade;
+    /* 0x035C */ char unk_035C[0x8];
     /* 0x0364 */ f32 additionalVelocityX;
     /* 0x0368 */ f32 additionalVelocityZ;
     /* 0x036C */ char unk_036C[0x1044];
@@ -45,6 +57,10 @@ typedef struct OdolwaEffect {
 extern Color_RGBA8 sBoss01DustPrimColor; // 0x0065E438, mm's sDustPrimColor
 extern Color_RGBA8 sBoss01DustEnvColor;  // 0x0065E43C, mm's sDustEnvColor
 
+void Boss01_Damaged(Boss01* self, PlayState* play);                                    // 0x53E9F0
+void Boss01_Dazed(Boss01* self, PlayState* play);                                      // 0x27E030
+void Boss01_SetupWait(Boss01* self, PlayState* play, s32 waitType);                    // 0x30C4F0
+void Boss01_SetupJump(Boss01* self, PlayState* play, s32 arg2);                        // 0x2FDFBC
 void Boss01_SpawnDustAtFeet(Boss01* self, PlayState* play, u8 dustSpawnFrameMask);     // 0x53808C
 void Boss01_SpawnEffectFallingBlock(OdolwaEffect* effect, Vec3f* pos, s16 isFragment); // 0x2BD970
 

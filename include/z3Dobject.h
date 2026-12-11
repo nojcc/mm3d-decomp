@@ -4,6 +4,7 @@
 #ifndef MM3D_Z3DOBJECT_H
 #define MM3D_Z3DOBJECT_H
 
+#define GAMEPLAY_KEEP 0x1
 #define GAMEPLAY_FIELD_KEEP 0x2
 #define GAMEPLAY_DANGEON_KEEP 0x3
 #define OBJECT_OKUTA 0x5 // MM3D's (En_Okuta's profile and EffectSsHahen_SpawnBurst)

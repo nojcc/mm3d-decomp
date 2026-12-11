@@ -4,7 +4,8 @@
  * Function bodies unchanged but for `this`, which is `self` in C++ as in zeldaret/oot3d, and the second argument
  * MM3D's CutsceneManager_IsNext and CutsceneManager_Queue take (include/functions.h); func_80BD58F0 and
  * func_80BD5BC4 are static here because MM3D inlines them, as is func_80BD5B44 into func_80BD5B04.
- * func_80BD5A18 calls func_80BD5828 out of line.
+ * func_80BD5A18 calls func_80BD5828 out of line. func_80BD5910 inlines func_80BD599C and, until the
+ * shutter arrives, plays NA_SE_EV_WALL_SLIDE; the N64 game is silent there.
  * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6). */
 #include "game/actors/Bg_Ikana_Shutter/z_bg_ikana_shutter.h"
 #include "z3Dquake.h"
@@ -30,6 +31,21 @@ void func_80BD5BD8(BgIkanaShutter* self, PlayState* play) {
 static void func_80BD58F0(BgIkanaShutter* self) {
     self->dyna.actor.velocity.y = 0.6f;
     self->actionFunc = func_80BD5910;
+}
+
+static void func_80BD599C(BgIkanaShutter* self) {
+    self->actionFunc = func_80BD59C4;
+    self->dyna.actor.world.pos.y = self->dyna.actor.home.pos.y + 220.0f;
+}
+
+void func_80BD5910(BgIkanaShutter* self, PlayState* play) {
+    Math_StepToF(&self->dyna.actor.velocity.y, 4.0f, 0.5f);
+    if (Math_SmoothStepToF(&self->dyna.actor.world.pos.y, self->dyna.actor.home.pos.y + 220.0f, 0.5f,
+                           self->dyna.actor.velocity.y, 1.0f) < 0.5f) {
+        func_80BD599C(self);
+    } else {
+        Actor_PlaySfx_Flagged(&self->dyna.actor, NA_SE_EV_WALL_SLIDE);
+    }
 }
 
 void func_80BD5894(BgIkanaShutter* self, PlayState* play) {

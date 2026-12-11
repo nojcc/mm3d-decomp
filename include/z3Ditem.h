@@ -170,8 +170,10 @@ typedef struct EnItem00 {
 #define GI_RECOVERY_HEART 0x0A
 #define GI_HEART_PIECE 0x0C
 #define GI_REMAINS_ODOLWA 0x55
+#define GI_MASK_GARO 0x81
 #define GI_MASK_ROMANI 0x82
 #define GI_HEART_CONTAINER 0x0D
+#define GI_DEED_LAND 0x97
 #define GI_DEKU_STICKS_1 0x19
 #define GI_MAGIC_BEANS 0x35
 #define GI_BOMBERS_NOTEBOOK 0x50
@@ -187,6 +189,7 @@ typedef struct EnItem00 {
 #define GI_TINGLE_MAP_ROMANI_RANCH 0xB7
 #define GI_TINGLE_MAP_GREAT_BAY 0xB8
 #define GI_TINGLE_MAP_STONE_TOWER 0xB9
-#define GI_MAX 0xBB // MM3D's count
+#define GI_RUPEE_PURPLE 0xBA // MM3D's id; mm's is 0x05
+#define GI_MAX 0xBB          // MM3D's count
 
 #endif

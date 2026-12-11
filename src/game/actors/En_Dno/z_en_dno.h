@@ -30,7 +30,9 @@ typedef struct EnDno {
     /* 0xE3A */ char unk_E3A[0x2];
     /* 0xE3C */ f32 unk_454;
     /* 0xE40 */ s32 getItemId;
-    /* 0xE44 */ char unk_E44[0xC];
+    /* 0xE44 */ char unk_E44[0x4];
+    /* 0xE48 */ Actor* unk_460; // mm's name, after its offset there
+    /* 0xE4C */ char unk_E4C[0x4];
     /* 0xE50 */ u8 cueId;
 } EnDno;
 
@@ -39,14 +41,20 @@ typedef struct EnDno {
 #define EN_DNO_GET_RACE_STARTED_SWITCH_FLAG(thisx) (((thisx)->params >> 7) & 0x7F)
 
 #define EN_DNO_ANIM_START_RACE_START 0
+#define EN_DNO_ANIM_PRAYER_LOOP 6
 #define EN_DNO_ANIM_CLOSE_PARASOL 7
 #define EN_DNO_ANIM_IDLE 13
+
+#define QUEST_SONG_SONATA 0x06
+#define WEEKEVENTREG_27_01 PACK_WEEKEVENTREG_FLAG(27, 0x01)
 #define EN_DNO_ANIM_IDLE_WITH_CANDLE 14
 #define EN_DNO_ANIM_SHOCK_START 17
 #define EN_DNO_ANIM_SHOCK_LOOP 18
 
 extern AnimationSpeedInfo sEnDnoAnimationSpeedInfo[]; // 0x00673C98, mm's sAnimationSpeedInfo
 
+void func_80A71B68(EnDno* self, PlayState* play);                                 // 0x4F7FB0
+void func_80A71C3C(EnDno* self, PlayState* play);                                 // 0x4C451C
 void func_80A72438(EnDno* self, PlayState* play);                                 // 0x4C44C8
 void func_80A72598(EnDno* self, PlayState* play);                                 // 0x4AEC38
 void func_80A732C8(EnDno* self, PlayState* play);                                 // 0x559204

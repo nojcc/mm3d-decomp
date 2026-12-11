@@ -9,7 +9,8 @@
  * EnKame_SetupPrepareToAttack). Also EnKame_RetreatIntoShell and EnKame_Attack, which call
  * EnKame_SetupPrepareToAttack out of line and inline EnKame_SetupEmergeFromShell (static; it plays its animation by
  * index, FUN_00515538 being Animation_MorphToPlayOnce). EnKame_RetreatIntoShell reads the current frame once through
- * FUN_004d19ec into a local where mm reads snapperSkelAnime.curFrame in each expression. */
+ * FUN_004d19ec into a local where mm reads snapperSkelAnime.curFrame in each expression. EnKame_EmergeFromShell
+ * reads the frame the same way and calls EnKame_SetupWalk out of line. */
 #include "game/actors/En_Kame/z_en_kame.h"
 
 extern "C" {
@@ -163,5 +164,21 @@ void EnKame_Attack(EnKame* self, PlayState* play) {
     }
 
     EnKame_SetAttackSpeed(self);
+}
+
+void EnKame_EmergeFromShell(EnKame* self, PlayState* play) {
+    if (SkelAnime_Update(&self->snapperSkelAnime)) {
+        EnKame_SetupWalk(self);
+    } else {
+        f32 curFrame = FUN_004d19ec(&self->snapperSkelAnime);
+
+        if (curFrame > 7.0f) {
+            self->limbScaleY = 1.5f - ((curFrame - 7.0f) * (1.0f / 6));
+            self->limbScaleXZ = 1.5f - ((curFrame - 7.0f) * (1.0f / 6));
+        } else {
+            self->limbScaleY = (0.2f * curFrame) + 0.1f;
+            self->limbScaleXZ = ((1.0f / 14) * curFrame) + 1.0f;
+        }
+    }
 }
 }

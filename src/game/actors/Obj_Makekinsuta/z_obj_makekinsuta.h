@@ -19,6 +19,9 @@ typedef struct ObjMakekinsuta {
     /* 0x1F8 */ s8 unk144;
 } ObjMakekinsuta; // size = 0x1FC
 
+void func_8099FD7C(Actor* thisx, PlayState* play);         // 0x4EC940
+void ObjMakekinsuta_Update(Actor* thisx, PlayState* play); // 0x4EC8A4
+
 #ifdef __cplusplus
 }
 #endif

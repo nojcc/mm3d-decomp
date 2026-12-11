@@ -20,11 +20,15 @@ typedef enum EnNwcState {
 
 typedef struct EnNwc {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x522];
+    /* 0x1F8 */ char unk_1F8[0x51C];
+    /* 0x714 */ s16 stateTimer;
+    /* 0x716 */ s16 fallingRotY; // mm's union at its 0x256
+    /* 0x718 */ s16 randomRot;
     /* 0x71A */ s16 state; // EnNwcState
 } EnNwc;
 
 void EnNwc_ChangeState(EnNwc* self, s16 newState); // 0x26BC1C
+void EnNwc_Turn(EnNwc* self, PlayState* play);     // 0x286B44
 
 #ifdef __cplusplus
 }

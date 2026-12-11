@@ -2,7 +2,8 @@
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Elfbub/z_en_elfbub.c.
  * Function body as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's edit: EnElfbub_Init
  * makes the bubble's model with FUN_001f4fec(actor, play, &model, 0, NULL) after spawning the fairy; it is
- * NON_MATCHING.
+ * NON_MATCHING. EnElfbub_Idle sets popTimer to 9 (mm's 6, one and a half times as long) and
+ * calls FUN_002130a4 where mm calls CollisionCheck_SetOC.
  */
 #include "game/actors/En_Elfbub/z_en_elfbub.h"
 
@@ -46,4 +47,19 @@ void EnElfbub_Init(Actor* thisx, PlayState* play) {
     self->actor.flags &= ~ACTOR_FLAG_ATTENTION_ENABLED;
 }
 #endif
+
+void EnElfbub_Idle(EnElfbub* self, PlayState* play) {
+    self->zRot += self->zRotDelta;
+    self->actor.world.pos.y += Math_SinS(self->oscillationAngle);
+    self->oscillationAngle += 0x200;
+
+    if ((self->collider.base.acFlags & AC_HIT) || (self->collider.base.ocFlags1 & OC1_HIT)) {
+        self->actionFunc = EnElfbub_Pop;
+        self->popTimer = 9;
+        return;
+    }
+
+    CollisionCheck_SetAC(play, &play->colChkCtx, &self->collider.base);
+    FUN_002130a4(play, &play->colChkCtx, &self->collider.base);
+}
 }

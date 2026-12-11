@@ -25,7 +25,8 @@
  * inlines it there).
  * EnSlime_Dead (under NON_MATCHING) computes each bubble speed before its sign and multiplies it by the sign
  * (mm: sign * (...)); its EnSlime_SetupWaitForRevive (static: MM3D inlines it) passes MM3D's unk_2D4 to FUN_005dfd80
- * when it is set.
+ * when it is set. EnSlime_WaitForRevive inlines EnSlime_SetupRevive and, when unk_2D4 is set, passes it to
+ * FUN_005dfc9c. sColChkInfoInit is { 1, 22, 35, 60 }, placed after the bubble colours.
  * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6).
  */
 #include "game/actors/En_Slime/z_en_slime.h"
@@ -34,6 +35,7 @@ extern "C" {
 
 static Color_RGBA8 sBubblePrimColor = { 255, 255, 255, 255 };
 static Color_RGBA8 sBubbleEnvColor = { 150, 150, 150, 0 };
+static CollisionCheckInfoInit sColChkInfoInit = { 1, 22, 35, 60 };
 
 void EnSlime_SetupDamaged(EnSlime* self, PlayState* play, s32 arg2) {
     s32 i;
@@ -381,6 +383,30 @@ void EnSlime_Damaged(EnSlime* self, PlayState* play) {
             SoundSource_PlaySfxAtFixedWorldPos(play, &self->actor.world.pos, 40, NA_SE_EN_SLIME_BREAK);
             EnSlime_SetupDead(self);
         }
+    }
+}
+
+static void EnSlime_SetupRevive(EnSlime* self) {
+    self->actor.draw = EnSlime_Draw;
+    self->actor.colChkInfo.health = sColChkInfoInit.health;
+    self->iceBlockTimer = ICE_BLOCK_UNUSED;
+    Math_Vec3f_Copy(&self->actor.world.pos, &self->actor.home.pos);
+    self->timer = 0;
+    self->actor.colorFilterTimer = 0;
+    self->actor.home.rot.y = self->actor.yawTowardsPlayer;
+    Actor_PlaySfx(&self->actor, NA_SE_EN_SLIME_SURFACE);
+    self->actor.gravity = -2.0f;
+    if (self->unk_2D4 != NULL) {
+        FUN_005dfc9c(self->unk_2D4);
+    }
+    self->actionFunc = EnSlime_Revive;
+}
+
+void EnSlime_WaitForRevive(EnSlime* self, PlayState* play) {
+    if (self->timer == 0) {
+        EnSlime_SetupRevive(self);
+    } else {
+        self->timer--;
     }
 }
 }

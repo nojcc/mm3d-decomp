@@ -48,6 +48,7 @@ typedef struct EnFloormas {
 } EnFloormas;
 
 void func_808D1740(EnFloormas* self);                  // 0x334C38
+void func_808D17EC(EnFloormas* self, PlayState* play); // 0x24BF5C
 void func_808D2AA8(EnFloormas* self, PlayState* play); // 0x2511D4
 void func_808D2AF4(EnFloormas* self, PlayState* play); // 0x27ADB0
 void func_808D24F0(EnFloormas* self, PlayState* play); // 0x27E8B0

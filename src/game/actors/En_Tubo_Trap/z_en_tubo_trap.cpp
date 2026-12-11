@@ -3,6 +3,7 @@
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Tubo_Trap/z_en_tubo_trap.c.
  * Function body as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's EffectSsKakera_Spawn,
  * which takes display list 13 of gameplay_dangeon_keep by index where mm passes gameplay_dangeon_keep_DL_018090.
+ * EnTuboTrap_Init then makes its model with FUN_001f4fec, index 14.
  */
 #include "game/actors/En_Tubo_Trap/z_en_tubo_trap.h"
 
@@ -52,4 +53,17 @@ void EnTuboTrap_SpawnEffectsOnLand(EnTuboTrap* self, PlayState* play) {
     func_800BBFB0(play, actorPos, 30.0f, 4, 0x14, 0x32, 0);
 }
 #endif
+
+void EnTuboTrap_Init(Actor* thisx, PlayState* play) {
+    EnTuboTrap* self = (EnTuboTrap*)thisx;
+
+    Actor_ProcessInitChain(&self->actor, sEnTuboTrapInitChain);
+    self->actor.shape.rot.z = 0;
+    self->actor.world.rot.z = 0;
+    ActorShape_Init(&self->actor.shape, 0.0f, ActorShadow_DrawCircle, 1.8f);
+    Collider_InitCylinder(play, &self->collider);
+    Collider_SetCylinder(play, &self->collider, &self->actor, &sEnTuboTrapCylinderInit);
+    self->actionFunc = EnTuboTrap_Idle;
+    FUN_001f4fec(&self->actor, play, &self->model, 14, NULL);
+}
 }

@@ -3,7 +3,9 @@
  * src/overlays/actors/ovl_En_Minislime/z_en_minislime.c: EnMinislime_MoveToGekko, which calls EnMinislime_SetupFall
  * out of line where z_en_minislime.cpp's EnMinislime_Disappear inlines it. Body as mm's but for `this`, which is
  * `self` in C++ as in zeldaret/oot3d, and MM3D's: EnMinislime_SetupGekkoThrow is static (MM3D inlines it), stores
- * velocity.y before speed and gravity, and its throwTimer is 15 (mm 10). */
+ * velocity.y before speed and gravity, and its throwTimer is 15 (mm 10). EnMinislime_SetupGrowAndShrink lives
+ * here so the main unit's callers keep calling it out of line; its growShrinkTimer is 63 (mm 42, x3/2) and its
+ * jump sound is NA_SE_EN_SLIME_JUMP2. It stores speed before the rotations (chosen because it matches). */
 #include "game/actors/En_Minislime/z_en_minislime.h"
 
 extern "C" {
@@ -40,4 +42,26 @@ void EnMinislime_MoveToGekko(EnMinislime* self, PlayState* play) {
     }
 }
 #endif
+
+#define NA_SE_EN_SLIME_JUMP2 0x1000542
+
+void EnMinislime_GrowAndShrink(EnMinislime* self, PlayState* play);
+
+void EnMinislime_SetupGrowAndShrink(EnMinislime* self) {
+    self->collider.base.ocFlags1 |= OC1_ON;
+    self->collider.base.acFlags |= AC_ON;
+    self->collider.base.atFlags |= AT_ON;
+    self->actor.speed = 0.0f;
+    self->actor.shape.rot.x = 0;
+    self->actor.shape.rot.y = 0;
+    self->actor.shape.rot.z = 0;
+    self->actor.world.rot.x = 0;
+    Math_Vec3f_Copy(&self->actor.home.pos, &self->actor.world.pos);
+    self->growShrinkTimer = 63;
+    self->actor.scale.x = 0.19f;
+    self->actor.scale.y = 0.044999998f;
+    self->actor.scale.z = 0.19f;
+    Actor_PlaySfx(&self->actor, NA_SE_EN_SLIME_JUMP2);
+    self->actionFunc = EnMinislime_GrowAndShrink;
+}
 }

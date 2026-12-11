@@ -108,6 +108,7 @@ extern CutsceneCamera sCutsceneCameraInfo; // 0x0078A8A4
 #define CS_CMD_ACTOR_CUE_201 201
 #define CS_CMD_ACTOR_CUE_EXTRA_FIRST 450
 #define CS_CMD_ACTOR_CUE_463 463
+#define CS_CMD_ACTOR_CUE_469 469
 #define CS_CMD_ACTOR_CUE_103 103
 #define CS_CMD_ACTOR_CUE_115 115
 #define CS_CMD_ACTOR_CUE_120 120
@@ -122,6 +123,7 @@ extern CutsceneCamera sCutsceneCameraInfo; // 0x0078A8A4
 #define CS_CMD_ACTOR_CUE_527 527
 #define CS_CMD_ACTOR_CUE_532 532
 #define CS_CMD_ACTOR_CUE_511 511
+#define CS_CMD_ACTOR_CUE_515 515
 #define CS_CMD_ACTOR_CUE_556 556
 #define CS_CMD_ACTOR_CUE_564 564
 #define CS_CMD_ACTOR_CUE_567 567

@@ -5,7 +5,8 @@
  * leaves for func_80ADC580 when the scrub's cutscene (unk_366 3) has ended, steps unk_344 by unk_364 scaled by 2/3
  * and rounded for 30 frames a second, waits for unk_368 to reach 28 (mm's 20), checks the path point with
  * FUN_00388524 (mm's EnSellnuts_HasReachedPoint), and passes CutsceneManager_IsNext and CutsceneManager_Queue a
- * second argument (0 and 1). func_80ADCFE8 is static because MM3D inlines it. */
+ * second argument (0 and 1). func_80ADCFE8 is static because MM3D inlines it. func_80ADC6D0 closes the
+ * window with FUN_001d17fc(MessageMgr_Get()->window, 1) where mm sets msgMode to closing and stateTimer to 4. */
 #include "game/actors/En_Sellnuts/z_en_sellnuts.h"
 
 extern "C" {
@@ -81,4 +82,26 @@ void func_80ADC37C(EnSellnuts* self, PlayState* play) {
 
     self->unk_368++;
 }
+
+#ifdef NON_MATCHING
+// 2 words off, same size: the text-id lookup reloads unk_33A, where the game zero-extends the register it just stored.
+void func_80ADC6D0(EnSellnuts* self, PlayState* play) {
+    Player* player = GET_PLAYER(play);
+
+    if ((Message_GetState(&play->msgCtx) == TEXT_STATE_EVENT) && Message_ShouldAdvance(play)) {
+        FUN_001d17fc(MessageMgr_Get()->window, 1);
+        if (player->transformation == PLAYER_FORM_DEKU) {
+            if (gCommonData.save.day == 3) {
+                self->unk_33A = 2;
+            } else {
+                self->unk_33A = 1;
+            }
+        } else {
+            self->unk_33A = 0;
+        }
+        self->unk_340 = sEnSellnutsTextIds[self->unk_33A];
+        self->actionFunc = func_80ADB544;
+    }
+}
+#endif
 }

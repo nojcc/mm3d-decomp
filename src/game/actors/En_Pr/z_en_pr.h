@@ -15,11 +15,16 @@ typedef void (*EnPrActionFunc)(struct EnPr*, PlayState*);
 
 typedef struct EnPr {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x434];
+    /* 0x1F8 */ SkelAnime skelAnime;
+    /* 0x280 */ char unk_280[0x3AC];
     /* 0x62C */ EnPrActionFunc actionFunc;
     /* 0x630 */ char unk_630[0x2];
     /* 0x632 */ s16 unk_206;
-    /* 0x634 */ char unk_634[0x24];
+    /* 0x634 */ char unk_634[0x6];
+    /* 0x63A */ s16 unk_20E;
+    /* 0x63C */ char unk_63C[0xC];
+    /* 0x648 */ s32 animIndex;
+    /* 0x64C */ char unk_64C[0xC];
     /* 0x658 */ s16 unk_22C;
     /* 0x65A */ char unk_65A[0x7A];
     /* 0x6D4 */ f32 unk_2B4;
@@ -31,9 +36,14 @@ typedef struct EnPr {
 } EnPr;
 
 s32 func_80A324E0(EnPr* self, PlayState* play);  // 0x2A3D6C
-void func_80A325E4(EnPr* self);                  // 0x542350
+s32 func_80A325E4(EnPr* self);                   // 0x542350
 void func_80A32A40(EnPr* self, PlayState* play); // 0x37C614
 void func_80A3289C(EnPr* self, PlayState* play); // 0x2C36C0
+void func_80A32984(EnPr* self, PlayState* play); // 0x3BB69C
+void EnPr_ChangeAnim(EnPr* self, s32 animIndex); // 0x2F750C
+void func_80A32B20(EnPr* self, PlayState* play); // 0x3062A0
+
+#define ENPR_ANIM_0 0
 
 #ifdef __cplusplus
 }

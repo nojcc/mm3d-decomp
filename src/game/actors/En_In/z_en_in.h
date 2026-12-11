@@ -25,8 +25,14 @@ typedef struct EnIn {
     /* 0xF78 */ s32 unkF78; // mm's unk4B0
 } EnIn;
 
-void func_808F5A94(EnIn* self, PlayState* play); // 0x26F210
-void func_808F5A34(EnIn* self, PlayState* play); // 0x521D4C
+s32 func_808F5728(PlayState* play, struct EnIn* self, s32 textIndex, s32* state); // 0x3B9780
+void func_808F5A94(EnIn* self, PlayState* play);                                  // 0x26F210
+void func_808F5A34(EnIn* self, PlayState* play);                                  // 0x521D4C
+void FUN_003b96d0(EnIn* self, PlayState* play);                                   // 0x3B96D0, mm's func_808F3CD4
+void FUN_003b9728(EnIn* self, PlayState* play);                                   // 0x3B9728, mm's func_808F3AD4
+void FUN_00376eec(EnIn* self, PlayState* play);                                   // 0x376EEC, mm's func_808F3C40
+void func_808F3D40(EnIn* self, PlayState* play);                                  // 0x376F78
+void FUN_00377004(EnIn* self, PlayState* play);                                   // 0x377004, mm's func_808F3B40
 
 #ifdef __cplusplus
 }

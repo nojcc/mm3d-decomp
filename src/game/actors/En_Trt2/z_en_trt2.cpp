@@ -11,7 +11,8 @@
  * the next path with FUN_00333eb4 (mm's SubS_GetPathByIndex) and pass CutsceneManager_IsNext and
  * CutsceneManager_Queue MM3D's extra argument. func_80AD3530 times its look-around with FUN_001f7488, MM3D's
  * frame-scaled Rand_S16Offset, where mm calls Rand_S16Offset(20, 20). Kotake's sounds have SFX_FLAG folded in.
- * func_80AD3C94 inlines func_80AD4A78 (static). func_80AD4298 is at 0x371470.
+ * func_80AD3C94 inlines func_80AD4A78 (static). func_80AD4298 is at 0x371470. func_80AD4FE4 calls
+ * SkelAnime_Update and skips the ground check in SCENE_20SICHITAI, as mm does.
  * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6).
  */
 #include "game/actors/En_Trt2/z_en_trt2.h"
@@ -342,6 +343,47 @@ void func_80AD4298(EnTrt2* self, PlayState* play) {
             CutsceneManager_Stop(CS_ID_GLOBAL_TALK);
         }
         CutsceneManager_Queue(self->csId, 1);
+    }
+}
+
+void func_80AD4FE4(EnTrt2* self, PlayState* play) {
+    self->unk_3BC(self);
+    sEnTrt2Actions[self->unk_FF2](self, play);
+    Actor_MoveWithGravity(&self->actor);
+
+    if (play->sceneNum != SCENE_20SICHITAI) {
+        Actor_UpdateBgCheckInfo(play, &self->actor, 26.0f, 10.0f, 0.0f, UPDBGCHECKINFO_FLAG_1 | UPDBGCHECKINFO_FLAG_4);
+    }
+
+    Actor_SetFocus(&self->actor, 90.0f);
+    SkelAnime_Update(&self->skelAnime);
+}
+
+void func_80AD3FF4(EnTrt2* self, PlayState* play) {
+    if (Actor_HasParent(&self->actor, play)) {
+        if (!CHECK_WEEKEVENTREG(WEEKEVENTREG_RECEIVED_KOTAKE_BOTTLE)) {
+            SET_WEEKEVENTREG(WEEKEVENTREG_RECEIVED_KOTAKE_BOTTLE);
+        }
+        SET_WEEKEVENTREG(WEEKEVENTREG_RECEIVED_RED_POTION_FOR_KOUME);
+        self->actor.parent = NULL;
+        self->unk_FF2 = 14;
+    } else if (CHECK_WEEKEVENTREG(WEEKEVENTREG_RECEIVED_KOTAKE_BOTTLE)) {
+        Actor_OfferGetItem(&self->actor, play, GI_POTION_RED, 300.0f, 300.0f);
+    } else {
+        Actor_OfferGetItem(&self->actor, play, GI_POTION_RED_BOTTLE, 300.0f, 300.0f);
+    }
+}
+
+void func_80AD3BE4(EnTrt2* self, PlayState* play) {
+    s16 yawDiff = self->actor.yawTowardsPlayer - self->actor.shape.rot.y;
+
+    Math_ScaledStepToS(&self->unk_3C0, yawDiff, 0x190);
+    Math_SmoothStepToS(&self->unk_3C0, yawDiff, 4, 0x2710, 0);
+    self->actor.world.rot.y += self->unk_3C0;
+    self->actor.shape.rot.y = self->actor.world.rot.y;
+    if (self->actor.world.pos.y < 5.0f) {
+        EnTrt2_ChangeAnim(&self->skelAnime, sEnTrt2AnimationInfo, TRT2_ANIM_FLY);
+        self->unk_FF2 = 9;
     }
 }
 }

@@ -16,11 +16,16 @@ typedef struct EnHorseGameCheck {
     /* 0x20C */ u8 unk_15C; // mm's names, after their offsets there; mm's s32
     /* 0x20D */ char unk_20D[0x3];
     /* 0x210 */ s32 unk_160;
+    /* 0x214 */ void* model; // FUN_001f4fec's
 } EnHorseGameCheck;
 
 #define ENHORSEGAMECHECK_FF_7 7
+#define ENHORSEGAMECHECK_FF_8 8
+
+extern InitChainEntry sEnHorseGameCheckInitChain[]; // 0x00679528
 
 s32 func_808F96E4(EnHorseGameCheck* self, PlayState* play); // 0x4B8158
+s32 func_808F987C(EnHorseGameCheck* self, PlayState* play); // 0x39AB04
 
 #ifdef __cplusplus
 }

@@ -70,7 +70,9 @@ typedef struct ObjTokeidai {
 void ObjTokeidai_RotateOnMinuteChange(ObjTokeidai* self, s32 playSfx);               // 0x2AD130
 void ObjTokeidai_TowerOpening_DropCounterweight(ObjTokeidai* self, PlayState* play); // 0x283CF8
 void ObjTokeidai_TowerOpening_FinishRaise(ObjTokeidai* self, PlayState* play);       // 0x283C48
+void ObjTokeidai_TowerOpening_RaiseTower(ObjTokeidai* self, PlayState* play);        // 0x283BB4
 void ObjTokeidai_RotateOnHourChange(ObjTokeidai* self, PlayState* play);             // 0x34349C
+void ObjTokeidai_DoNothing(ObjTokeidai* self, PlayState* play);                      // 0x58DA28
 
 #ifdef __cplusplus
 }

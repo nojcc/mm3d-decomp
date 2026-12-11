@@ -14,6 +14,8 @@ struct EnRat;
 typedef void (*EnRatActionFunc)(struct EnRat*, PlayState*);
 
 #define EN_RAT_ANIM_RUN 1 // MM3D's index of gRealBombchuRunAnim
+#define EN_RAT_GET_TYPE(thisx) ((thisx)->params)
+#define EN_RAT_TYPE_OVERWORLD 1
 
 typedef struct EnRat {
     /* 0x000 */ Actor actor;
@@ -30,9 +32,11 @@ typedef struct EnRat {
     /* 0x68C */ f32 revivePosY;
 } EnRat;
 
-void EnRat_Draw(Actor* thisx, PlayState* play);  // 0x3A525C
-void EnRat_Idle(EnRat* self, PlayState* play);   // 0x55F098
-void EnRat_Revive(EnRat* self, PlayState* play); // 0x26FE54
+void EnRat_Draw(Actor* thisx, PlayState* play);          // 0x3A525C
+void EnRat_Idle(EnRat* self, PlayState* play);           // 0x55F098
+void EnRat_Revive(EnRat* self, PlayState* play);         // 0x26FE54
+void EnRat_PostDetonation(EnRat* self, PlayState* play); // 0x2A567C
+void EnRat_Explode(EnRat* self, PlayState* play);        // 0x3BBF58
 
 #ifdef __cplusplus
 }

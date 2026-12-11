@@ -9,6 +9,7 @@
 extern "C" {
 #endif
 
+#define BG_CRACE_MOVEBG_GET_TYPE(thisx) ((thisx)->params & 0xF)
 #define BG_CRACE_MOVEBG_GET_SWITCH_FLAG(thisx) (((thisx)->params >> 4) & 0x7F)
 #define BG_CRACE_MOVEBG_GET_CLOSE_WAIT_TIMER(thisx) (((thisx)->params >> 0xB) & 0x1F)
 
@@ -24,11 +25,19 @@ typedef struct BgCraceMovebg {
     /* 0x218 */ char unk_218[0x8];
     /* 0x220 */ s32 stateFlags;
     /* 0x224 */ s32 closeWaitTimer;
+    /* 0x228 */ char unk_228[0x1C];
+    /* 0x244 */ void* model;
 } BgCraceMovebg;
+
+#define BG_CRACE_MOVEBG_TYPE_CLOSING 0
+#define BG_CRACE_MOVEBG_TYPE_OPENING 1
+#define BG_CRACE_MOVEBG_TYPE_UNUSED_CLOSING 2
 
 #define BG_CRACE_MOVEBG_FLAG_BUTLER_IS_BEYOND_DOOR (1 << 0)
 #define BG_CRACE_MOVEBG_FLAG_PLAYER_IS_BEYOND_DOOR (1 << 1)
+#define BG_CRACE_MOVEBG_FLAG_ALREADY_LOADED (1 << 3)
 
+void BgCraceMovebg_Destroy(Actor* thisx, PlayState* play);                                      // 0x4B1A88
 void BgCraceMovebg_OpeningDoor_Open(BgCraceMovebg* self, PlayState* play);                      // 0x2523C8
 void BgCraceMovebg_ClosingDoor_CheckIfPlayerIsBeyondDoor(BgCraceMovebg* self, PlayState* play); // 0x4DED60
 void BgCraceMovebg_ClosingDoor_DoNothing(BgCraceMovebg* self, PlayState* play);                 // 0x24F668

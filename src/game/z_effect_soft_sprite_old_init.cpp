@@ -322,4 +322,42 @@ void EffectSsDeadDd_Spawn(PlayState* play, Vec3f* pos, Vec3f* velocity, Vec3f* a
     EffectSs_Spawn(play, EFFECT_SS_DEAD_DD, 120, &initParams);
 }
 #endif
+
+// func_800B2B44 inlines EffectSsEnIce_SpawnFlying. The flying colors live at 0x0066AC08.
+// 15 words off, one short: the color base stays in r5 and the frame is 60 bytes, where the game keeps the base in
+// r8 and allocates 64. The candidate names this func_800B2B44; the body is EffectSsEnIce_SpawnFlying.
+#ifdef NON_MATCHING
+#define NA_SE_PL_FREEZE_S 0x1000075
+
+typedef struct EffectSsEnIceInitParams {
+    /* 0x00 */ Actor* actor;
+    /* 0x04 */ Vec3f pos;
+    /* 0x10 */ f32 scale;
+    /* 0x14 */ Vec3f velocity;
+    /* 0x20 */ Vec3f accel;
+    /* 0x2C */ Color_RGBA8 primColor;
+    /* 0x30 */ Color_RGBA8 envColor;
+    /* 0x34 */ s32 life;
+    /* 0x38 */ s16 type;
+} EffectSsEnIceInitParams;
+
+extern Color_RGBA8 sEnIceFlyingColors[2]; // 0x0066AC08, prim { 150, 150, 150, 250 } then env
+
+void func_800B2B44(PlayState* play, Actor* actor, Vec3f* pos, f32 scale) {
+    EffectSsEnIceInitParams initParams;
+
+    Color_RGBA8* primColor = sEnIceFlyingColors;
+
+    initParams.actor = actor;
+    Math_Vec3f_Copy(&initParams.pos, pos);
+    Color_RGBA8_Copy(&initParams.primColor, primColor);
+    Color_RGBA8_Copy(&initParams.envColor, primColor + 1);
+    initParams.scale = scale;
+    initParams.type = 0;
+    if (actor != NULL) {
+        Actor_PlaySfx(actor, NA_SE_PL_FREEZE_S);
+    }
+    EffectSs_Spawn(play, EFFECT_SS_EN_ICE, 80, &initParams);
+}
+#endif
 }

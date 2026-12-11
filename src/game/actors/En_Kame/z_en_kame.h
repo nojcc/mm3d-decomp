@@ -17,6 +17,9 @@ typedef void (*EnKameActionFunc)(struct EnKame*, PlayState*);
 #define ENKAME_ANIM_DEATH 3
 #define ENKAME_ANIM_RETREAT_INTO_SHELL ((struct AnimationHeader*)5)
 #define ENKAME_ANIM_EMERGE_FROM_SHELL ((struct AnimationHeader*)9)
+#define ENKAME_ANIM_FLIP_UPRIGHT ((struct AnimationHeader*)6) // mm's gSnapperFlipUprightAnim
+#define ENKAME_ANIM_WIGGLE_LEGS ((struct AnimationHeader*)7)  // mm's gSnapperWiggleLegsAnim
+#define ENKAME_ANIM_FAIL_TO_FLIP ((struct AnimationHeader*)8) // mm's gSnapperFailToFlipUprightAnim
 
 // EnKame.eyeIndex (mm's, in z_en_kame.c).
 #define EN_KAME_EYE_OPEN 0
@@ -69,6 +72,8 @@ void EnKame_SetupIdle(EnKame* self);                             // 0x30B6EC
 void EnKame_RetreatIntoShell(EnKame* self, PlayState* play);     // 0x2A5CB4
 void EnKame_Attack(EnKame* self, PlayState* play);               // 0x271CA4
 void EnKame_EmergeFromShell(EnKame* self, PlayState* play);      // 0x2C31C0
+void EnKame_Struggle(EnKame* self, PlayState* play);             // 0x2C8604
+void EnKame_FlipUpright(EnKame* self, PlayState* play);          // 0x27E49C
 void EnKame_ProcessAttackEffects(EnKame* self, PlayState* play); // 0x48EB88
 
 #ifdef __cplusplus

@@ -4,7 +4,8 @@
  * Function body as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's: BgNumaHana_RaiseFlower
  * inlines BgNumaHana_UpdateSettleRotation and BgNumaHana_SetupOpenedIdle (static here), and the settle angle steps by
  * 0x21DB a frame (mm 0x32C8, 20 fps to 30 fps). DynaPoly_EnableCollision and DynaPoly_DisableCollision are
- * FUN_004e9810 and FUN_004d66a0. */
+ * FUN_004e9810 and FUN_004d66a0. BgNumaHana_ClosedIdle inlines BgNumaHana_SetupUnfoldInnerPetals and passes 0 and 1
+ * to CutsceneManager_IsNext and CutsceneManager_Queue. */
 #include "game/actors/Bg_Numa_Hana/z_bg_numa_hana.h"
 
 extern "C" {
@@ -58,4 +59,19 @@ void BgNumaHana_RaiseFlower(BgNumaHana* self, PlayState* play) {
     Actor_PlaySfx_Flagged(&self->dyna.actor, NA_SE_EV_FLOWER_ROLLING);
 }
 #endif
+
+void BgNumaHana_ClosedIdle(BgNumaHana* self, PlayState* play) {
+    if (self->fireState != FIRE_STATE_NOT_LIT) {
+        Actor_PlaySfx(&self->dyna.actor, NA_SE_EV_FLAME_IGNITION);
+        if (CutsceneManager_IsNext(self->dyna.actor.csId, 0)) {
+            CutsceneManager_StartWithPlayerCs(self->dyna.actor.csId, &self->dyna.actor);
+            SET_WEEKEVENTREG(WEEKEVENTREG_12_01);
+            Flags_SetSwitch(play, BG_NUMA_HANA_SWITCH_FLAG(&self->dyna.actor));
+            self->actionFunc = BgNumaHana_UnfoldInnerPetals;
+            self->transitionTimer = 0;
+        } else {
+            CutsceneManager_Queue(self->dyna.actor.csId, 1);
+        }
+    }
+}
 }
