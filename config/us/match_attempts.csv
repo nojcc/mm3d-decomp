@@ -3160,5 +3160,5 @@ run,address,name,outcome,words_off,reason
 14,0026ab00,func_80AD3AE4,match,0,mm body; unk_FF2 is mm's unk_3B2
 14,0027e030,Boss01_Dazed,match,0,the skeleton update is FUN_004cfab0; the weakened sound has SFX_FLAG folded in
 14,0027f564,EnTuboTrap_Levitate,match,0,"the spin is 0xD05, mm's 0x1388 times 2/3"
-14,0022cdfc,Math_StepToF,match,0,step is multiplied by 2 then by 1/3; one expression folds
+14,0022cdfc,Math_StepToF,match,0,"step = step * 2.0f / 3.0f (the fast floating-point mode builds the division as a multiply by 1/3, after the multiply by 2); step *= 2.0f / 3.0f folds to one constant (7 off)"
 14,004994c4,DoorShutter_Update,skipped,,the player is read through a pooled base and the action is called; left at the stop
