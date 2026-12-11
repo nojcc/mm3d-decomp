@@ -47,6 +47,7 @@
 #define ENTR_SCENE_SOUTHERN_SWAMP_POISONED 0x42
 #define ENTR_SCENE_SOUTHERN_SWAMP_CLEARED 0x06
 #define ENTR_SCENE_STONE_TOWER 0x55
+#define ENTR_SCENE_TOURIST_INFORMATION 0x54
 #define ENTRANCE(scene, spawn) ((((ENTR_SCENE_##scene) & 0x7F) << 9) | (((spawn) & 0x1F) << 4))
 
 // A screen fill faded in or out (docs/frame.md "Fades"), OoT3D's layout.
@@ -143,6 +144,14 @@ typedef struct ObjHansuiBssStruct {
     /* 0x2 */ u8 unk_02;
 } ObjHansuiBssStruct; // size = 0x3
 
+// zeldaret/mm's z_en_dg.h: a racetrack dog's colour, index and text. MM3D keeps EnDg's file-level
+// sSelectedRacetrackDogInfo in PlayState.
+typedef struct RacetrackDogInfo {
+    /* 0x0 */ s16 color;  // The dog's color, which is used as an index into sBaseSpeeds
+    /* 0x2 */ s16 index;  // The dog's index within sDogInfo
+    /* 0x4 */ s16 textId; // The ID of the text to display when the dog is picked up
+} RacetrackDogInfo;
+
 // A transition actor (door) of the scene; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64scene.h.
 typedef struct TransitionActorEntry {
     /* 0x00 */ struct {
@@ -175,7 +184,9 @@ typedef struct PlayState {
     /* 0x20B0 */ ActorContext actorCtx;
     /* 0x238C */ char unk_238C[0x1C];
     /* 0x23A8 */ u8 isOverrideInputOn; // mm's actorCtx.isOverrideInputOn
-    /* 0x23A9 */ char unk_23A9[0x7F];
+    /* 0x23A9 */ char unk_23A9[0x3];
+    /* 0x23AC */ Input overrideInput; // mm's actorCtx.overrideInput
+    /* 0x2418 */ char unk_2418[0x10];
     /* 0x2428 */ CutsceneContext csCtx;
     /* 0x2698 */ char unk_2698[0x1554];
     /* 0x3BEC */ SaveWriter saveWriter; // a statue's save (docs/save.md)
@@ -205,7 +216,9 @@ typedef struct PlayState {
     /* 0x87C6 */ int16_t unk_87C6[3];        // MM3D's: func_809638F8 (EnFu) fades it with the other two
     /* 0x87CC */ int16_t adjLight1Color[3];  // mm's envCtx.adjLightSettings.light1Color
     /* 0x87D2 */ int16_t adjLight2Color[3];  // mm's envCtx.adjLightSettings.light2Color
-    /* 0x87D8 */ char unk_87D8[0x10];
+    /* 0x87D8 */ int16_t adjFogColor[3];     // mm's envCtx.adjLightSettings.fogColor
+    /* 0x87DE */ int16_t adjFogNear;         // mm's envCtx.adjLightSettings.fogNear
+    /* 0x87E0 */ char unk_87E0[0x8];
     /* 0x87E8 */ Vec3s windDirection; // mm's envCtx.windDirection (EnHata_Update)
     /* 0x87EE */ char unk_87EE[0x2];
     /* 0x87F0 */ f32 windSpeed; // mm's envCtx.windSpeed (EnHata_Update)
@@ -291,7 +304,9 @@ typedef struct PlayState {
     /* 0xCD74 */ char unk_CD74[0x8];
     /* 0xCD7C */ s32 D_809C6100; // where MM3D keeps EnBomBowlMan's file-level D_809C6100
     /* 0xCD80 */ s32 D_809C6104; // where MM3D keeps EnBomBowlMan's file-level D_809C6104
-    /* 0xCD84 */ char unk_CD84[0x8];
+    /* 0xCD84 */ char unk_CD84[0x1];
+    /* 0xCD85 */ u8 sIsAnyDogHeld; // where MM3D keeps EnDg's file-level sIsAnyDogHeld
+    /* 0xCD86 */ char unk_CD86[0x6];
     /* 0xCD8C */ s16 rotSpeedXtarget; // where MM3D keeps EnKusa's file-level rotSpeedXtarget
     /* 0xCD8E */ s16 rotSpeedX;       // where MM3D keeps EnKusa's file-level rotSpeedX
     /* 0xCD90 */ s16 rotSpeedYtarget; // where MM3D keeps EnKusa's file-level rotSpeedYtarget
@@ -343,7 +358,9 @@ typedef struct PlayState {
     /* 0xCEC4 */ char unk_CEC4[0x17C];
     /* 0xD040 */ struct Actor*
         sFirstHitBgIkanaDharma; // where MM3D keeps BgIkanaDharma's file-level static of that name
-    /* 0xD044 */ char unk_D044[0x1FE0];
+    /* 0xD044 */ char unk_D044[0x82C];
+    /* 0xD870 */ struct EnKnight* sIgosInstance; // where MM3D keeps Boss06's file-level sIgosInstance
+    /* 0xD874 */ char unk_D874[0x17B0];
     /* 0xF024 */ s32 D_80C009F0; // where MM3D keeps EnBomjima's file-level D_80C009F0, the Bombers who have lined up
     /* 0xF028 */ s32 D_80C009F4; // where MM3D keeps EnBomjima's file-level D_80C009F4, the dazed Bomber's stage
     /* 0xF02C */ char unk_F02C[0x2C];
@@ -353,10 +370,16 @@ typedef struct PlayState {
     /* 0xF068 */ char unk_F068[0x14];
     /* 0xF07C */ s32 sCurrentRing; // where MM3D keeps EnTwig's file-level sCurrentRing, the ring to fly through
     /* 0xF080 */ s16 sRingCount;   // and the race's ring count (EnTwig's sRingCount)
-    /* 0xF082 */ s16 sRingNotCollected[25]; // and EnTwig's sRingNotCollected
-    /* 0xF0B4 */ char unk_F0B4[0x18];
+    /* 0xF082 */ s16 sRingNotCollected[25];                     // and EnTwig's sRingNotCollected
+    /* 0xF0B4 */ struct BgIcefloe* sIcefloeSpawnedInstances[3]; // where MM3D keeps BgIcefloe's sSpawnedInstances
+    /* 0xF0C0 */ s8 sIcefloeNumberSpawned;                      // and its numberSpawned
+    /* 0xF0C1 */ char unk_F0C1[0x1];
+    /* 0xF0C2 */ RacetrackDogInfo sSelectedRacetrackDogInfo; // where MM3D keeps EnDg's file-level one
+    /* 0xF0C8 */ char unk_F0C8[0x4];
     /* 0xF0CC */ struct Actor* D_80B5E884; // where MM3D keeps EnOt's file-level D_80B5E884, the first seahorse
     /* 0xF0D0 */ struct EnOt* D_80B5E888;  // and EnOt's D_80B5E888, the seahorse waiting to be paired
+    /* 0xF0D4 */ char unk_F0D4[0x1F18];
+    /* 0x10FEC */ u16 sMa4CueId; // where MM3D keeps EnMa4's file-level sCueId
 } PlayState;
 
 // From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64play.h.

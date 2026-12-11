@@ -16,6 +16,16 @@ struct EnThiefbird;
 
 typedef void (*EnThiefbirdActionFunc)(struct EnThiefbird*, PlayState*);
 
+typedef struct EnThiefbirdUnkStruct {
+    /* 0x00 */ Vec3f unk_00;
+    /* 0x0C */ Vec3f unk_0C;
+    /* 0x18 */ f32 unk_18;
+    /* 0x1C */ s16 unk_1C;
+    /* 0x1E */ s16 unk_1E;
+    /* 0x20 */ s16 unk_20;
+    /* 0x22 */ s16 unk_22;
+} EnThiefbirdUnkStruct; // size = 0x24
+
 typedef struct EnThiefbird {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
@@ -33,11 +43,13 @@ typedef struct EnThiefbird {
     /* 0xAD4 */ char unk_AD4[0xC];
     /* 0xAE0 */ f32 unk_3E0;
     /* 0xAE4 */ struct EnItem00* unk_3EC; // mm's name, after its offset there
+    /* 0xAE8 */ EnThiefbirdUnkStruct unk_3F0[6];
 } EnThiefbird;
 
 void func_80C11338(EnThiefbird* self, PlayState* play); // 0x4D41E0
 void func_80C11538(EnThiefbird* self);                  // 0x2C3118
 void func_80C126D8(EnThiefbird* self, PlayState* play); // 0x2FA344
+void func_80C10984(EnThiefbird* self, s32 arg1);        // 0x4725A0
 
 extern Vec3f D_80C13920; // 0x0079B9CC, mm's file static (the point the bird flies off to)
 

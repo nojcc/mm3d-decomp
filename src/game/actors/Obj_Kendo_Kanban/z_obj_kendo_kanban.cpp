@@ -26,6 +26,50 @@ static void ObjKendoKanban_UpdateCollision(ObjKendoKanban* self, PlayState* play
     }
 }
 
+#ifdef NON_MATCHING
+// ObjKendoKanban_Settled, with ObjKendoKanban_IsPlayerOnTop inlined: 16 words off, register allocation only (the game
+// keeps 3 * i in r5 and saves r4 and r5). MM3D tests the cross product against 0 (mm compares its two products).
+static s32 ObjKendoKanban_IsPlayerOnTop(ObjKendoKanban* self, PlayState* play) {
+    Player* player = GET_PLAYER(play);
+    s32 i;
+    s32 j;
+    Vec2f playerToCornerA;
+    Vec2f playerToCornerB;
+    s32 priorDir = OBJKENDOKANBAN_DIR_UNDETERMINED;
+
+    for (i = 0; i < ARRAY_COUNT(self->cornerPos); i++) {
+        j = (i != 3) ? (i + 1) : 0;
+
+        playerToCornerA.z = self->cornerPos[i].z - player->actor.world.pos.z;
+        playerToCornerA.x = self->cornerPos[i].x - player->actor.world.pos.x;
+        playerToCornerB.z = self->cornerPos[j].z - player->actor.world.pos.z;
+        playerToCornerB.x = self->cornerPos[j].x - player->actor.world.pos.x;
+        if (((playerToCornerA.z * playerToCornerB.x) - (playerToCornerA.x * playerToCornerB.z)) > 0.0f) {
+            if (priorDir == OBJKENDOKANBAN_DIR_UNDETERMINED) {
+                priorDir = OBJKENDOKANBAN_DIR_UP;
+            } else if (priorDir != OBJKENDOKANBAN_DIR_UP) {
+                return false;
+            }
+        } else {
+            if (priorDir == OBJKENDOKANBAN_DIR_UNDETERMINED) {
+                priorDir = OBJKENDOKANBAN_DIR_DOWN;
+            } else if (priorDir != OBJKENDOKANBAN_DIR_DOWN) {
+                return false;
+            }
+        }
+    }
+    return true;
+}
+
+void ObjKendoKanban_Settled(ObjKendoKanban* self, PlayState* play) {
+    Player* player = GET_PLAYER(play);
+
+    if (ObjKendoKanban_IsPlayerOnTop(self, play) == true) {
+        player->unk_AC0 = 700.0f;
+    }
+}
+#endif
+
 void ObjKendoKanban_Update(Actor* thisx, PlayState* play) {
     ObjKendoKanban* self = (ObjKendoKanban*)thisx;
 

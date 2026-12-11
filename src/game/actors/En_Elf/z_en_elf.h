@@ -7,7 +7,9 @@
 
 typedef struct EnElf {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x3F8];
+    /* 0x1F8 */ char unk_1F8[0x3C4];
+    /* 0x5BC */ Actor* elfMsg;
+    /* 0x5C0 */ char unk_5C0[0x30];
     /* 0x5F0 */ u16 unk_264;
 } EnElf;
 

@@ -10,12 +10,13 @@
  * speed and velocity.y before the attention flag. D_808D3900 is this file's data, placed at its address
  * (symbols/data.csv).
  * func_808D1458 inlines func_808D161C, func_808D1B44 func_808D0C14, func_808D0F80 func_808D1380 (and through it
- * func_808D08D0), func_808D1D6C func_808D1FD4 and func_808D2484, and func_808D1F7C func_808D2A20; all static. MM3D's:
- * func_808D161C sets unk_18E to 38 (mm 25) and func_808D1B44 sets unk_194 to 75 (mm 50), 20 to 30 frames a second;
- * func_808D1458 turns rot.x by 213 (mm 0x140) and raises world.pos.y by 10 * 2 / 3 a frame (mm 10); animations are
- * indices: func_808D0C14's through FUN_00515538 (Animation_MorphToPlayOnce), func_808D1380's, func_808D1FD4's and
- * func_808D2484's through FUN_0046bf8c (Animation_Change), with FUN_00240c0c for Animation_GetLastFrame.
- * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6). */
+ * func_808D08D0), func_808D0B50 func_808D1380 and func_808D0C14, func_808D1D6C func_808D1FD4 and func_808D2484, and
+ * func_808D1F7C func_808D2A20; all static. MM3D's: func_808D161C sets unk_18E to 38 (mm 25) and func_808D1B44 sets
+ * unk_194 to 75 (mm 50), 20 to 30 frames a second; func_808D1458 turns rot.x by 213 (mm 0x140) and raises world.pos.y
+ * by 10 * 2 / 3 a frame (mm 10); animations are indices: func_808D0C14's through FUN_00515538
+ * (Animation_MorphToPlayOnce), func_808D1380's, func_808D1FD4's and func_808D2484's through FUN_0046bf8c
+ * (Animation_Change), with FUN_00240c0c for Animation_GetLastFrame. CopyF32 copies a float where the game's bytes copy
+ * it through a core register (CONTRIBUTING section 6). */
 #include "game/actors/En_Floormas/z_en_floormas.h"
 
 extern "C" {
@@ -197,6 +198,19 @@ void func_808D0F80(EnFloormas* self, PlayState* play) {
         func_808D1380(self, play);
     } else if (self->actor.xzDistToPlayer > 400.0f) {
         func_808D0CE4(self);
+    }
+}
+
+void func_808D0B50(EnFloormas* self, PlayState* play) {
+    if (FUN_004cfab0(&self->skelAnime)) {
+        if ((self->actor.xzDistToPlayer < 400.0f) && !Actor_IsFacingPlayer(&self->actor, 0x4000)) {
+            self->unk_190 = self->actor.yawTowardsPlayer;
+            func_808D108C(self);
+        } else if ((self->actor.xzDistToPlayer < 280.0f) && Actor_IsFacingPlayer(&self->actor, 0x2000)) {
+            func_808D1380(self, play);
+        } else {
+            func_808D0C14(self);
+        }
     }
 }
 

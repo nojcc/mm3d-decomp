@@ -30,4 +30,54 @@ void EnMa4_EndEponasSongCs(EnMa4* self, PlayState* play) {
         Actor_OfferTalkExchangeEquiCylinder(&self->actor, play, 200.0f, PLAYER_IA_MINUS1);
     }
 }
+
+#ifdef NON_MATCHING
+// 9 words off: the game forms sCueId's address (play + 0x10FEC) once in r6 and reads it at offset 0; armcc adds
+// 0x10F00 and reads it at +0xEC. The cue id is compared first (chosen because it matches).
+static void EnMa4_SetupEndEponasSongCs(EnMa4* self) {
+    self->actionFunc = EnMa4_EndEponasSongCs;
+}
+
+void EnMa4_EponasSongCs(EnMa4* self, PlayState* play) {
+    if (Cutscene_IsCueInChannel(play, CS_CMD_ACTOR_CUE_120)) {
+        s32 cueChannel = Cutscene_GetCueChannel(play, CS_CMD_ACTOR_CUE_120);
+
+        if (play->csCtx.curFrame == play->csCtx.actorCues[cueChannel]->startFrame) {
+            if (play->csCtx.actorCues[cueChannel]->id != play->sMa4CueId) {
+                play->sMa4CueId = play->csCtx.actorCues[cueChannel]->id;
+                self->animTimer = 0;
+
+                switch (play->csCtx.actorCues[cueChannel]->id) {
+                    case 1:
+                        self->hasBow = true;
+                        EnMa4_ChangeAnim(self, ENMA4_ANIM_1);
+                        break;
+
+                    case 2:
+                        self->hasBow = false;
+                        EnMa4_ChangeAnim(self, ENMA4_ANIM_4);
+                        break;
+
+                    default:
+                        break;
+                }
+            }
+        }
+
+        Cutscene_ActorTranslateAndYaw(&self->actor, play, cueChannel);
+        if ((play->sMa4CueId == 2) && (self->animTimer == 0) &&
+            FUN_004cfac0(&self->skelAnime, self->skelAnime.endFrame, 2.0f / 3)) {
+            EnMa4_ChangeAnim(self, ENMA4_ANIM_7);
+        }
+    } else {
+        Player* player = GET_PLAYER(play);
+
+        player->stateFlags1 |= PLAYER_STATE1_20;
+        Actor_OfferTalkExchangeEquiCylinder(&self->actor, play, 200.0f, PLAYER_IA_MINUS1);
+        play->sMa4CueId = 99;
+        self->hasBow = true;
+        EnMa4_SetupEndEponasSongCs(self);
+    }
+}
+#endif
 }

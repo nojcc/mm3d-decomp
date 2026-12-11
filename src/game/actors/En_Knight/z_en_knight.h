@@ -19,7 +19,9 @@ typedef struct EnKnight {
     /* 0x1FA */ s16 randTimer;
     /* 0x1FC */ s16 timers[3];
     /* 0x202 */ u8 subAction; // after timers, where mm has it before them
-    /* 0x203 */ char unk_203[0x9];
+    /* 0x203 */ char unk_203[0x3];
+    /* 0x206 */ u8 closeCurtainAction;
+    /* 0x207 */ char unk_207[0x5];
     /* 0x20C */ s16 strafeTarget;
     /* 0x20E */ s16 strafeMaxStep;
     /* 0x210 */ char unk_210[0x12];
@@ -46,6 +48,11 @@ typedef struct EnKnight {
     /* 0x10C0 */ char unk_10C0[0x4];
     /* 0x10C4 */ u8 unk_10C4; // MM3D's: chooses between two sets of animations
 } EnKnight;
+
+// mm's KnightCloseCurtainAction (z_en_knight.h).
+#define KNIGHT_CLOSE_CURTAIN_ACTION_0 0
+#define KNIGHT_CLOSE_CURTAIN_ACTION_1 1
+#define KNIGHT_CLOSE_CURTAIN_ACTION_2 2
 
 // mm's sub-actions of EnKnight_BreathAttack (z_en_knight.c).
 #define KNIGHT_SUB_ACTION_BREATH_ATTACK_0 0

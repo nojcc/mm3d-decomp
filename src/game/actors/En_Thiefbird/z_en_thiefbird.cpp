@@ -4,6 +4,7 @@
  * Function bodies unchanged but for `this`, which is `self` in C++ as in zeldaret/oot3d.
  * func_80C124B0 calls Actor_WorldYawTowardPoint, Actor_WorldPitchTowardPoint and Actor_WorldDistXYZToPoint as
  * FUN_004e81c4, FUN_004e81bc and FUN_004f8534 (their candidates); func_80C126A8 is static (MM3D inlines it).
+ * func_80C10984 scales each feather's lifetime by 3/2, rounded, for 30 frames a second.
  */
 #include "game/actors/En_Thiefbird/z_en_thiefbird.h"
 
@@ -164,6 +165,30 @@ void func_80C124B0(EnThiefbird* self, PlayState* play) {
 
     if (FUN_004f8534(&self->actor, &D_80C13920) < 1000.0f) {
         func_80C126A8(self);
+    }
+}
+
+void func_80C10984(EnThiefbird* self, s32 arg1) {
+    s32 i;
+    EnThiefbirdUnkStruct* ptr = &self->unk_3F0[0];
+
+    for (i = 0; i < ARRAY_COUNT(self->unk_3F0); i++, ptr++) {
+        if (ptr->unk_22 == 0) {
+            ptr->unk_22 = ((s32)Rand_ZeroFloat(20.0f) + 40) * 3.0f / 2.0f + 0.5f;
+            ptr->unk_00.x = Rand_CenteredFloat(30.0f) + self->actor.focus.pos.x;
+            ptr->unk_00.y = Rand_CenteredFloat(30.0f) + self->actor.focus.pos.y;
+            ptr->unk_00.z = Rand_CenteredFloat(30.0f) + self->actor.focus.pos.z;
+            ptr->unk_0C.x = Rand_CenteredFloat(5.0f);
+            ptr->unk_0C.y = Rand_ZeroOne() + 2.0f;
+            ptr->unk_0C.z = Rand_CenteredFloat(5.0f);
+            ptr->unk_1C = Rand_ZeroFloat(1000.0f);
+            ptr->unk_18 = (Rand_ZeroFloat(20.0f) + 40.0f) * 0.0001f;
+            ptr->unk_1E = (s32)Rand_Next() >> 0x10;
+            arg1--;
+            if (arg1 == 0) {
+                break;
+            }
+        }
     }
 }
 }

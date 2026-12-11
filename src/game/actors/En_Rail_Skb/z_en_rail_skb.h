@@ -18,10 +18,12 @@ typedef void (*EnRailSkbActionFunc)(struct EnRailSkb*, PlayState*);
 #define ENRAILSKB_ANIM_2 2
 #define ENRAILSKB_ANIM_3 3
 #define ENRAILSKB_ANIM_11 11
+#define ENRAILSKB_ANIM_12 12
 
 typedef struct EnRailSkb {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0xC4];
+    /* 0x1F8 */ ColliderCylinder collider;
+    /* 0x250 */ char unk_250[0x6C];
     /* 0x2BC */ SkelAnime skelAnime;
     /* 0x344 */ char unk_344[0x4];
     /* 0x348 */ EnRailSkbActionFunc actionFunc;
@@ -35,9 +37,11 @@ typedef struct EnRailSkb {
     /* 0x414 */ char unk_414[0xBD4];
     /* 0xFE8 */ s16 drawDmgEffTimer;
     /* 0xFEA */ s16 unk_3F2;
-    /* 0xFEC */ char unk_FEC[0xA];
+    /* 0xFEC */ char unk_FEC[0x4];
+    /* 0xFF0 */ s16 unk_3F8;
+    /* 0xFF2 */ char unk_FF2[0x4];
     /* 0xFF6 */ s16 unk_3FE;
-    /* 0xFF8 */ char unk_FF8[0x2];
+    /* 0xFF8 */ u16 unk_400;
     /* 0xFFA */ u8 unk_402;
     /* 0xFFB */ char unk_FFB[0x5];
     /* 0x1000 */ s32 unk_1000; // MM3D's own; func_80B71354 clears it
@@ -60,7 +64,10 @@ void func_80B715AC(EnRailSkb* self, PlayState* play);           // 0x400A60
 void func_80B71EA8(EnRailSkb* self, PlayState* play);           // 0x3D4444
 void EnRailSkb_Draw(Actor* thisx, PlayState* play);             // 0x48126C
 void func_80B713A4(EnRailSkb* self, PlayState* play);           // 0x3D41D4
-void FUN_004a3690(EnRailSkb* self, PlayState* play);            // an action function mm does not have
+void func_80B717E0(EnRailSkb* self, PlayState* play);           // 0x400AE8
+
+typedef void (*EnRailSkbUnkFunc)(EnRailSkb*);
+void FUN_004a3690(EnRailSkb* self, PlayState* play); // an action function mm does not have
 
 #ifdef __cplusplus
 }

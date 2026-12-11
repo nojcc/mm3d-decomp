@@ -196,6 +196,24 @@ typedef struct ColliderSphereInit {
     /* 0x20 */ ColliderJntSphElementDimInit dim;
 } ColliderSphereInit; // size = 0x38
 
+// A triangles collider's initial values (Collider_SetTris). From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, its
+// ColliderTrisElementDimInit, ColliderTrisElementInit and ColliderTrisInit; En_Peehat's sTrisInit (0x6802B4) and
+// BgKin2Picture_Init's 60-byte element stride confirm the layout.
+typedef struct ColliderTrisElementDimInit {
+    /* 0x00 */ Vec3f vtx[3];
+} ColliderTrisElementDimInit; // size = 0x24
+
+typedef struct ColliderTrisElementInit {
+    /* 0x00 */ ColliderElementInit base;
+    /* 0x18 */ ColliderTrisElementDimInit dim;
+} ColliderTrisElementInit; // size = 0x3C
+
+typedef struct ColliderTrisInit {
+    /* 0x00 */ ColliderInit base;
+    /* 0x08 */ s32 count;
+    /* 0x0C */ struct ColliderTrisElementInit* elements;
+} ColliderTrisInit; // size = 0x10
+
 typedef struct OcLine {
     /* 0x00 */ Linef line;
     /* 0x18 */ u16 ocFlags;
@@ -302,9 +320,14 @@ typedef enum ColliderShape {
 #define ACELEM_DRAW_HITMARK (1 << 7) // Draw hitmark for AC collision this frame.
 
 // What an AT collider's damage is (atDmgInfo.dmgFlags), the N64 game's names.
+#define DMG_DEKU_NUT (1 << 0x00)
+#define DMG_ZORA_BOOMERANG (1 << 0x04)
+#define DMG_NORMAL_ARROW (1 << 0x05)
+#define DMG_HOOKSHOT (1 << 0x07)
 #define DMG_FIRE_ARROW (1 << 0x0B)
 #define DMG_ICE_ARROW (1 << 0x0C)
 #define DMG_LIGHT_ARROW (1 << 0x0D)
+#define DMG_DEKU_BUBBLE (1 << 0x10)
 #define DMG_THROWN_OBJECT (1 << 0x16)
 
 typedef s32 (*ColChkResetFunc)(struct PlayState*, Collider*);
@@ -316,5 +339,10 @@ extern ColChkResetFunc sOCResetFuncs[COLSHAPE_MAX];         // 0x0066870C
 extern ColChkVsFunc sOCVsFuncs[COLSHAPE_MAX][COLSHAPE_MAX]; // 0x006687CC
 extern ColChkApplyFunc sApplyDamageFuncs[COLSHAPE_MAX];     // 0x00668830
 extern ColChkLineFunc sOCLineCheckFuncs[COLSHAPE_MAX];      // 0x00668844
+
+// mm's SurfaceMaterial values (FUN_00237588, mm's SurfaceType_GetMaterial), as far as they are used.
+#define SURFACE_MATERIAL_DIRT 0
+#define SURFACE_MATERIAL_SAND 1
+#define SURFACE_MATERIAL_SNOW 14
 
 #endif

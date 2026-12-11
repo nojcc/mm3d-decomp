@@ -8,7 +8,7 @@
  * (STALCHILD_ANIM_SIT_LAUGH, 15) where mm holds the animation.
  * func_80C1FF30 (inlined into func_80C2016C) changes to sAnimationInfo entry 15 where the action was func_80C200B8 and
  * to STALCHILD_HINT_ANIM_ATTACK otherwise (mm always to STALCHILD_HINT_ANIM_ATTACK), and clears MM3D's unk_FE4.
- * func_80C20590 sets the red colour filter with intensity 160 for 21 frames (mm's 255 and 8).
+ * func_80C20590 and func_80C2069C set the red colour filter with intensity 160 for 21 frames (mm's 255 and 8).
  * func_80C2077C starts with the mask test mm's func_80C20D64 makes for it: without the Captain's Hat the Stalchild
  * turns hostile again (flags, hintId TATL_HINT_ID_STALCHILD, textId 0) and sits or walks, and the function returns. It
  * pauses the message with FUN_00606b1c(MessageMgr_Get()->window, 1) (mm's msgMode = MSGMODE_PAUSED) and changes to
@@ -126,6 +126,24 @@ void func_80C20590(EnHintSkb* self, PlayState* play) {
         }
     } else if (self->drawDmgEffTimer == 1) {
         func_80C21468(self, play);
+    }
+}
+
+void func_80C2069C(EnHintSkb* self, PlayState* play) {
+    if (self->drawDmgEffTimer == 0) {
+        self->drawDmgEffTimer = 0;
+        self->drawDmgEffScale = 0.0f;
+        self->drawDmgEffAlpha = 0.0f;
+        if (self->actor.colChkInfo.health != 0) {
+            Actor_SetColorFilter(&self->actor, COLORFILTER_COLORFLAG_RED, 160, COLORFILTER_BUFFLAG_OPA, 21);
+            Actor_ChangeAnimationByInfo(&self->skelAnime, sEnHintSkbAnimationInfo, STALCHILD_HINT_ANIM_STAGGER_MORPH_4);
+            Actor_PlaySfx(&self->actor, NA_SE_EN_STALKID_DAMAGE);
+            self->unk_FDC |= 1;
+            func_80C20274(self);
+        } else {
+            SoundSource_PlaySfxAtFixedWorldPos(play, &self->actor.world.pos, 40, NA_SE_EN_STALKID_DEAD);
+            func_80C20484(self);
+        }
     }
 }
 

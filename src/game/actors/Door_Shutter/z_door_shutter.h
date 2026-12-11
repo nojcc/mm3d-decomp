@@ -63,6 +63,11 @@ void func_808A1548(DoorShutter* self, PlayState* play);        // 0x385530
 void func_808A1618(DoorShutter* self, PlayState* play);        // 0x491E14
 s32 DoorShutter_SetupDoor(DoorShutter* self, PlayState* play); // 0x318344
 void func_80122F28(Player* player);                            // 0x4D333C
+s32 func_800F22C4(s16 csId, struct Actor* actor);              // 0x43AE00
+void Audio_RestorePrevBgm(PlayState* play);                    // 0x412618
+
+#define NA_SE_EV_METALDOOR_CLOSE 0x10002B0 // SFX_FLAG folded in
+#define NA_SE_EV_METALDOOR_OPEN 0x10002AF  // SFX_FLAG folded in
 
 #ifdef __cplusplus
 }

@@ -12,6 +12,8 @@
  *   FUN_004e81bc (mm's Actor_WorldPitchTowardPoint).
  * - EnFirefly_Stunned: colorFilterTimer 60 (mm's 40), drawDmgEffAlpha 3.0f (mm's 2.0f), and it morphs to the first
  *   animation (-2 frames) before EnFirefly_SetupFlyIdle, which MM3D inlines there.
+ * - EnFirefly_DisturbDiveAttack (NON_MATCHING): dives until the timer drops below 65 (mm's 40); the pitch from
+ *   FUN_004e81bc; it inlines EnFirefly_SetupFlyIdle.
  * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6). */
 #include "game/actors/En_Firefly/z_en_firefly.h"
 
@@ -90,6 +92,34 @@ void EnFirefly_DiveAttack(EnFirefly* self, PlayState* play) {
         EnFirefly_SetupFlyAway(self);
     }
 }
+
+#ifdef NON_MATCHING
+// EnFirefly_DisturbDiveAttack: the game loads 20.0f into s0 and the player's y into s1 for preyPos.y; armcc swaps them.
+void EnFirefly_DisturbDiveAttack(EnFirefly* self, PlayState* play) {
+    Player* player = GET_PLAYER(play);
+    Vec3f preyPos;
+
+    SkelAnime_Update(&self->skelAnime);
+
+    if (self->timer != 0) {
+        self->timer--;
+    }
+    if (self->timer < 65) {
+        Math_ScaledStepToS(&self->actor.shape.rot.x, -0xAAC, 0x100);
+    } else {
+        CopyF32(&preyPos.x, &player->actor.world.pos.x);
+        preyPos.y = player->actor.world.pos.y + 20.0f;
+        CopyF32(&preyPos.z, &player->actor.world.pos.z);
+        Math_ScaledStepToS(&self->actor.shape.rot.x, FUN_004e81bc(&self->actor, &preyPos) + 0x1554, 0x100);
+        Math_ScaledStepToS(&self->actor.shape.rot.y, self->actor.yawTowardsPlayer, 0x300);
+    }
+
+    if (self->timer == 0) {
+        EnFirefly_SetupFlyIdle(self);
+    }
+}
+
+#endif
 
 void EnFirefly_Rebound(EnFirefly* self, PlayState* play) {
     SkelAnime_Update(&self->skelAnime);

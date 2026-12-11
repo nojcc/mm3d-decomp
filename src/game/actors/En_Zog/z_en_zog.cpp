@@ -13,6 +13,9 @@
  *   sets the active camera's eye to (-426, 98, 4746) and at to (-356, 110, 4793), starts animation 6 (unk_302 1,
  *   unk_2FC and unk_2FE 2) and clears unk_CA0; its Animation_OnFrame tests are FUN_004cfac0 with MM3D's third
  *   argument, 2.0f / 3, and its last sound is one Actor_PlaySfx call with the id chosen by depthInWater.
+ * - func_80B9451C sets MM3D's unk_CE8 when the Song of Healing is played in a form other than Link's, and the
+ *   inlined func_80B943EC plays NA_SE_SY_TRE_BOX_APPEAR with Audio_PlaySfx where mm calls Actor_PlaySfx;
+ *   func_80B93BA8 and func_80B943EC are static (MM3D inlines them).
  * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6).
  * func_80B93310, func_80B94D0C and func_80B94A00 do not match yet (NON_MATCHING). */
 #include "game/actors/En_Zog/z_en_zog.h"
@@ -84,6 +87,55 @@ void func_80B94470(EnZog* self, PlayState* play) {
     func_80B93A48(self, play);
 }
 
+static void func_80B93B44(EnZog* self) {
+    if (!(self->unk_30A & 4)) {
+        if (self->csIdIndex != -1) {
+            CutsceneManager_Stop(self->csIdList[self->csIdIndex]);
+        }
+    }
+    self->csIdIndex = -1;
+    self->unk_30A &= ~4;
+}
+
+static void func_80B93BA8(EnZog* self, s16 csIdIndex) {
+    func_80B93B44(self);
+    self->csIdIndex = csIdIndex;
+    self->unk_30A |= 4;
+}
+
+static void func_80B943EC(EnZog* self, PlayState* play) {
+    Player* player = GET_PLAYER(play);
+
+    if (self->unk_30A & 0x10) {
+        if (!(player->stateFlags2 & PLAYER_STATE2_USING_OCARINA)) {
+            self->unk_30A &= ~0x10;
+        }
+    } else if ((player->stateFlags2 & PLAYER_STATE2_USING_OCARINA) && (self->actor.xzDistToPlayer < 120.0f)) {
+        self->unk_30A |= 0x10;
+        Audio_PlaySfx(NA_SE_SY_TRE_BOX_APPEAR);
+    }
+}
+
+void func_80B9451C(EnZog* self, PlayState* play) {
+    if (Actor_TalkOfferAccepted(&self->actor, &play->state)) {
+        self->unk_300 = 2;
+        self->actionFunc = func_80B94470;
+    } else if ((play->msgCtx.ocarinaMode == OCARINA_MODE_EVENT) && (self->actor.xzDistToPlayer < 120.0f)) {
+        if (play->msgCtx.lastPlayedSong == OCARINA_SONG_HEALING) {
+            if (GET_PLAYER_FORM == PLAYER_FORM_HUMAN) {
+                func_80B93BA8(self, 2);
+                self->actionFunc = func_80B943C0;
+                self->actor.shape.shadowDraw = NULL;
+            } else {
+                self->unk_CE8 = true;
+            }
+        }
+    } else if (self->actor.xzDistToPlayer < 120.0f) {
+        Actor_OfferTalk(&self->actor, play, 150.0f);
+    }
+    func_80B943EC(self, play);
+}
+
 #ifdef NON_MATCHING
 // 9 off: the game stores shadowAlpha with two conditional STRBs; armcc selects the value and stores it once.
 void func_80B93310(Actor* thisx, Lights* mapper, PlayState* play) {
@@ -135,16 +187,6 @@ static void func_80B93D2C(EnZog* self, PlayState* play) {
     if ((play->gameplayFrames % 16) == 0) {
         EffectSsGRipple_Spawn(play, &sp28, 150, 500, 0);
     }
-}
-
-static void func_80B93B44(EnZog* self) {
-    if (!(self->unk_30A & 4)) {
-        if (self->csIdIndex != -1) {
-            CutsceneManager_Stop(self->csIdList[self->csIdIndex]);
-        }
-    }
-    self->csIdIndex = -1;
-    self->unk_30A &= ~4;
 }
 
 // 4 off: in the inlined func_80B93D2C, armcc puts 2.0f and world.pos.y in each other's VFP registers.

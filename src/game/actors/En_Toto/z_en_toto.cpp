@@ -15,7 +15,10 @@
  * Its EnToto_UpdateAnimation reads the animation with FUN_00610858 (mm reads skelAnime.animation), loops animation 7
  * when the wave is the animation that ended (mm plays nothing), and reads the text id with Message_GetCurrentTextId;
  * it queues a notebook event of MM3D's own (BOMBERS_NOTEBOOK_EVENT_52) after the Circus Leader's Mask's, and the
- * notebook events take a third argument (-1). */
+ * notebook events take a third argument (-1). EnToto_SetupTalk_InitWindFishPlayback (NON_MATCHING) also sets MM3D's
+ * unk_BD8, a second mask of the forms played (zora 1, human 2, goron 4, deku 8), tests
+ * windFishFormsPlayed & sSpotlightIndexToForm[i] (mm: the other way round), inlines
+ * EnToto_SetupTalk_StartAdditionalCutscene, and passes Actor_Spawn MM3D's last argument (1). */
 #include "game/actors/En_Toto/z_en_toto.h"
 
 extern "C" {
@@ -161,6 +164,47 @@ s32 EnToto_SetupTalk_StartAdditionalCutscene(EnToto* self, PlayState* play) {
     return false;
 }
 
+#ifdef NON_MATCHING
+// The game reaches sSpotlightList from sSpotlightIndexToForm's literal (+0xDC), its neighbour in the file's data, which
+// needs the data from C (4 words off); the rest is as built.
+s32 EnToto_SetupTalk_InitWindFishPlayback(EnToto* self, PlayState* play) {
+    Vec3f spawnPos;
+    s32 i;
+
+    self->windFishFormsPlayed = 0;
+    self->unk_BD8 = 0;
+    if (CHECK_WEEKEVENTREG(WEEKEVENTREG_PLAYED_WIND_FISH_AS_HUMAN)) {
+        self->windFishFormsPlayed += WIND_FISH_PLAYED_HUMAN;
+        self->unk_BD8 |= 2;
+    }
+    if (CHECK_WEEKEVENTREG(WEEKEVENTREG_PLAYED_WIND_FISH_AS_DEKU)) {
+        self->windFishFormsPlayed += WIND_FISH_PLAYED_DEKU;
+        self->unk_BD8 |= 8;
+    }
+    if (CHECK_WEEKEVENTREG(WEEKEVENTREG_PLAYED_WIND_FISH_AS_ZORA)) {
+        self->windFishFormsPlayed += WIND_FISH_PLAYED_ZORA;
+        self->unk_BD8 |= 1;
+    }
+    if (CHECK_WEEKEVENTREG(WEEKEVENTREG_PLAYED_WIND_FISH_AS_GORON)) {
+        self->windFishFormsPlayed += WIND_FISH_PLAYED_GORON;
+        self->unk_BD8 |= 4;
+    }
+    for (i = 0; i < ARRAY_COUNT(sSpotlightList); i++) {
+        if ((GET_PLAYER_FORM != (i + 1)) && (self->windFishFormsPlayed & sSpotlightIndexToForm[i])) {
+            Math_Vec3s_ToVec3f(&spawnPos, &sSpotlightList[i].pos);
+
+            Actor_Spawn(&play->actorCtx, play, ACTOR_PLAYER, spawnPos.x, spawnPos.y, spawnPos.z, i + 2, 0, 0,
+                        PLAYER_PARAMS(0xFF, PLAYER_START_MODE_F) | 0xFFFFF000, 1);
+        }
+    }
+    EnToto_SetupTalk_StartAdditionalCutscene(self, play);
+    if (ENTOTO_HELPED_GORMAN) {
+        EnToto_SetupTalk_StartAdditionalCutscene(self, play);
+    }
+    return false;
+}
+#endif
+
 s32 EnToto_SetupTalk_InitWindFishOcarinaStaff(EnToto* self, PlayState* play) {
     Player_SetCsActionWithHaltedActors(play, NULL, PLAYER_CSACTION_68);
     Message_DisplayOcarinaStaff(play, sOcarinaActionWindFishPrompts[CUR_FORM]);
@@ -278,6 +322,16 @@ static s32 EnToto_RunTalkStateHandlerFunc(EnToto* self, PlayState* play) {
         return EnToto_RunTalkStateSetupFunc(self, play);
     }
     return false;
+}
+
+void EnToto_Talk(EnToto* self, PlayState* play) {
+    EnToto_UpdateAnimation(self, play);
+    EnToto_TurnTowardsPlayer(self);
+    if (Actor_TextboxIsClosing(&self->actor, play)) {
+        EnToto_SetMainAction(self, play, self->speakData->arg);
+    } else {
+        EnToto_RunTalkStateHandlerFunc(self, play);
+    }
 }
 
 void EnToto_SoundCheck(EnToto* self, PlayState* play) {

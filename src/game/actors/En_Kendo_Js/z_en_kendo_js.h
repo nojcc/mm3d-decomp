@@ -30,9 +30,10 @@ typedef struct EnKendoJs {
     /* 0x776 */ u8 isPlayerLockedOn;
 } EnKendoJs;
 
-void EnKendoJs_SetupMessageStateHandler(EnKendoJs* self, PlayState* play); // 0x4B9468
-void EnKendoJs_HandleMessageState(EnKendoJs* self, PlayState* play);       // 0x3FDA84
-void EnKendoJs_SpawnLog(EnKendoJs* self, PlayState* play, s32 position);   // 0x49E9A8
+void EnKendoJs_SetupMessageStateHandler(EnKendoJs* self, PlayState* play);      // 0x4B9468
+void EnKendoJs_HandleMessageState(EnKendoJs* self, PlayState* play);            // 0x3FDA84
+void EnKendoJs_SpawnLog(EnKendoJs* self, PlayState* play, s32 position);        // 0x49E9A8
+void EnKendoJs_MovePlayerToStartNoviceCourse(EnKendoJs* self, PlayState* play); // 0x50DD60
 
 #ifdef __cplusplus
 }

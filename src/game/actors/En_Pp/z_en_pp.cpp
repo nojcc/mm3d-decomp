@@ -20,6 +20,7 @@
  * maskAccelY * 2/3, rot.z by 0x2000 * 2 / 3, the position by velocity * 2/3, where mm adds them whole); the flames'
  * y copies floorHeight with CopyF32; falling, it sets the velocity before it advances maskDetachState (mm advances
  * it first).
+ * EnPp_CheckCollision: mm's function-local sLedgeCheckAngles is an extern here (z_en_pp.h).
  * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6).
  */
 #include "game/actors/En_Pp/z_en_pp.h"
@@ -386,5 +387,39 @@ void EnPp_Mask_Detach(EnPp* self, PlayState* play) {
         self->maskPos.y += self->maskVelocity.y * (2.0f / 3);
         self->maskPos.z += self->maskVelocity.z * (2.0f / 3);
     }
+}
+
+s32 EnPp_CheckCollision(EnPp* self, PlayState* play) {
+    s16 angle;
+    s32 i;
+
+    angle = self->actor.world.rot.y;
+    if (self->action == EN_PP_ACTION_DAMAGED) {
+        angle = self->targetRotY;
+    }
+
+    Math_Vec3f_Copy(&self->wallCheckPos, &self->actor.world.pos);
+    for (i = 0; i < ARRAY_COUNT(self->ledgeCheckPos); i++) {
+        Math_Vec3f_Copy(&self->ledgeCheckPos[i], &self->actor.world.pos);
+        self->ledgeCheckPos[i].x += Math_SinS(sLedgeCheckAngles[i] + angle) * 70.0f;
+        self->ledgeCheckPos[i].y = self->actor.floorHeight - 10.0f;
+        self->ledgeCheckPos[i].z += Math_CosS(sLedgeCheckAngles[i] + angle) * 70.0f;
+        if (!BgCheck_SphVsFirstPoly(&play->colCtx, &self->ledgeCheckPos[i], 20.0f)) {
+            return EN_PP_COLLISION_RESULT_ABOUT_TO_RUN_OFF_LEDGE;
+        }
+    }
+
+    self->wallCheckPos.x += Math_SinS(angle) * 40.0f;
+    self->wallCheckPos.y = self->actor.world.pos.y + 20.0f;
+    if (self->chargesInStraightLines) {
+        self->wallCheckPos.y += 20.0f;
+    }
+
+    self->wallCheckPos.z += Math_CosS(angle) * 40.0f;
+    if (BgCheck_SphVsFirstWall(&play->colCtx, &self->wallCheckPos, 10.0f)) {
+        return EN_PP_COLLISION_RESULT_ABOUT_TO_RUN_INTO_WALL;
+    }
+
+    return EN_PP_COLLISION_RESULT_OK;
 }
 }

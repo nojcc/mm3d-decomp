@@ -13,6 +13,9 @@
  * and adds a test after mm's: on frame 19.0f, with depthInWater between 0.0f and 10.0f (exclusive), it plays sound
  * 0x100025E. EnDinofos_SetupIntroCutsceneBeforeFall's cutsceneTimer is 30 (mm's 20) and its steps are the
  * distances times 1.0f / 30 (mm's 0.05f). EnDinofos_PlayCutscene's subCamEye is declared in the block that uses it.
+ * EnDinofos_Slash's frame checks are FUN_0022dc60 (2/3 step) and it reads curFrame through FUN_004d19ec; its
+ * EffectBlure_AddSpace is FUN_0045189c. EnDinofos_IntroCutsceneYell plays MM3D's 0x1000762 (mm's
+ * NA_SE_EN_RIZA_ATTACK) and inlines EnDinofos_EndCutscene and EnDinofos_SetupIdle.
  * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6).
  */
 #include "game/actors/En_Dinofos/z_en_dinofos.h"
@@ -246,6 +249,39 @@ static void EnDinofos_EndCutscene(EnDinofos* self, PlayState* play) {
         if (self->actor.colChkInfo.health == 0) {
             Player_SetCsAction(play, &self->actor, PLAYER_CSACTION_END);
         }
+    }
+}
+
+void EnDinofos_Slash(EnDinofos* self, PlayState* play) {
+    self->attackTimer++;
+    Math_ScaledStepToS(&self->actor.shape.rot.y, self->actor.yawTowardsPlayer, 0x800);
+    self->actor.world.rot.y = self->actor.shape.rot.y;
+    if (SkelAnime_Update(&self->skelAnime)) {
+        FUN_0045189c(Effect_GetByIndex(self->effectIndex));
+        self->knifeCollider.base.atFlags &= ~AT_ON;
+        EnDinofos_ChooseAction(self, play);
+    } else if (FUN_0022dc60(&self->skelAnime, 7.0f, 2.0f / 3)) {
+        self->knifeCollider.base.atFlags |= AT_ON;
+        EnDinofos_EnableBumperCollision(self);
+    } else if (FUN_0022dc60(&self->skelAnime, 13.0f, 2.0f / 3)) {
+        self->knifeCollider.base.atFlags &= ~AT_ON;
+    } else if (FUN_0022dc60(&self->skelAnime, 11.0f, 2.0f / 3)) {
+        Actor_PlaySfx(&self->actor, NA_SE_EN_RIZA_ATTACK);
+    } else if (FUN_004d19ec(&self->skelAnime) < 7.0f) {
+        EnDinofos_Dodge(self, play);
+    }
+}
+
+void EnDinofos_IntroCutsceneYell(EnDinofos* self, PlayState* play) {
+    if (FUN_0022dc60(&self->skelAnime, 2.0f, 2.0f / 3)) {
+        Actor_PlaySfx(&self->actor, NA_SE_EN_RIZA_YELL);
+    }
+
+    if (SkelAnime_Update(&self->skelAnime)) {
+        EnDinofos_EndCutscene(self, play);
+        self->actor.flags &= ~ACTOR_FLAG_FREEZE_EXCEPTION;
+        self->actor.csId = CS_ID_NONE;
+        EnDinofos_SetupIdle(self);
     }
 }
 

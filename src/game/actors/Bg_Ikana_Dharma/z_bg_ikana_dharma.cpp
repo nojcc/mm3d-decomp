@@ -4,6 +4,8 @@
  * Function bodies as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's: the file-level
  * sFirstHitBgIkanaDharma lives in PlayState; BgIkanaDharma_SpawnEffects is static (MM3D inlines it); and before
  * BgIkanaDharma_WaitForCutsceneToEnd kills the piece it sets switch flag 35 if unk_270 is set (not in mm).
+ * BgIkanaDharma_Update (NON_MATCHING) is mm's.
+ * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6).
  */
 #include "game/actors/Bg_Ikana_Dharma/z_bg_ikana_dharma.h"
 
@@ -65,6 +67,52 @@ void BgIkanaDharma_WaitForCutsceneToEnd(BgIkanaDharma* self, PlayState* play) {
     self->dyna.actor.scale.x = self->dyna.actor.scale.y * 3.0f;
     self->dyna.actor.scale.z = self->dyna.actor.scale.y * 3.0f;
     BgIkanaDharma_SpawnEffects(self, play);
+}
+#endif
+
+#ifdef NON_MATCHING
+// 2 words off: the game copies thisx to r4 before play to r5, armcc the other way round.
+void BgIkanaDharma_Update(Actor* thisx, PlayState* play) {
+    BgIkanaDharma* self = (BgIkanaDharma*)thisx;
+
+    self->actionFunc(self, play);
+    if (self->actionFunc == BgIkanaDharma_WaitForHit) {
+        DynaPolyActor* actorBelow;
+        s32 pad[2];
+
+        func_800B4AEC(play, &self->dyna.actor, 30.0f);
+        actorBelow = DynaPoly_GetActor(&play->colCtx, self->dyna.actor.floorBgId);
+        if (actorBelow == NULL) {
+            Actor_MoveWithGravity(&self->dyna.actor);
+            Actor_UpdateBgCheckInfo(play, &self->dyna.actor, 0.0f, 0.0f, 0.0f, UPDBGCHECKINFO_FLAG_4);
+            if (self->dyna.actor.bgCheckFlags & BGCHECKFLAG_GROUND_TOUCH) {
+                s16 quakeIndex = Quake_Request(GET_ACTIVE_CAM(play), QUAKE_TYPE_3);
+
+                Quake_SetSpeed(quakeIndex, 21536);
+                Quake_SetPerturbations(quakeIndex, 4, 0, 0, 0);
+                Quake_SetDuration(quakeIndex, 12);
+
+                Actor_PlaySfx(&self->dyna.actor, NA_SE_EV_BLOCK_BOUND);
+            }
+        } else {
+            if (actorBelow->actor.id == ACTOR_BG_IKANA_DHARMA) {
+                self->dyna.actor.world.pos.y = actorBelow->actor.world.pos.y + 60.0f;
+            } else {
+                CopyF32(&self->dyna.actor.world.pos.y, &self->dyna.actor.floorHeight);
+            }
+
+            self->dyna.actor.velocity.y = 0.0f;
+        }
+    } else {
+        f32 wallCheckRadius = self->dyna.actor.scale.x * 300.0f;
+        wallCheckRadius = CLAMP_MIN(wallCheckRadius, 2.0f);
+
+        Actor_MoveWithGravity(&self->dyna.actor);
+        Actor_UpdateBgCheckInfo(play, &self->dyna.actor, 20.0f, wallCheckRadius, 0.0f,
+                                UPDBGCHECKINFO_FLAG_1 | UPDBGCHECKINFO_FLAG_4);
+    }
+
+    Actor_SetFocus(&self->dyna.actor, 40.0f);
 }
 #endif
 }

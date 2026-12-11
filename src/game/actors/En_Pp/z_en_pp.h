@@ -34,7 +34,8 @@ typedef struct EnPp {
     /* 0xE66 */ char unk_E66[0x2];
     /* 0xE68 */ f32 animEndFrame;
     /* 0xE6C */ f32 chargeAndBounceSpeed;
-    /* 0xE70 */ char unk_E70[0x30];
+    /* 0xE70 */ Vec3f ledgeCheckPos[3];
+    /* 0xE94 */ Vec3f wallCheckPos;
     /* 0xEA0 */ Vec3f backFootPos[2];
     /* 0xEB8 */ Vec3f maskFlamesBasePos;
     /* 0xEC4 */ Vec3f maskPos;
@@ -78,6 +79,9 @@ typedef struct EnPp {
 #define EN_PP_ANIM_DAMAGE 5
 #define EN_PP_ACTION_MASK_DEAD 10
 #define EN_PP_COLLISION_RESULT_ABOUT_TO_RUN_OFF_LEDGE 2
+#define EN_PP_COLLISION_RESULT_OK 0
+#define EN_PP_COLLISION_RESULT_ABOUT_TO_RUN_INTO_WALL 1
+#define EN_PP_ACTION_DAMAGED 8
 #define EN_PP_MASK_DETACH_STATE_START 0
 #define EN_PP_MASK_DETACH_STATE_FALL 1
 #define EN_PP_MASK_DETACH_STATE_DIE 2
@@ -93,6 +97,8 @@ void EnPp_SpawnDust(EnPp* self, PlayState* play);     // 0x2C2A80
 void EnPp_Dead(EnPp* self, PlayState* play);          // 0x550E48
 void EnPp_SetupDead(EnPp* self, PlayState* play);     // 0x2F9608
 s32 EnPp_CheckCollision(EnPp* self, PlayState* play); // 0x334F8C
+
+extern s16 sLedgeCheckAngles[3]; // 0x00681514: EnPp_CheckCollision's
 
 // mm's sAnimations and sAnimationModes, by EN_PP_ANIM_*.
 extern struct AnimationHeader* sEnPpAnimations[]; // 0x006815AC, mm's sAnimations; the animations by index

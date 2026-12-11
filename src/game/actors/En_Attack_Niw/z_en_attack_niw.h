@@ -13,13 +13,20 @@ struct EnAttackNiw;
 
 typedef void (*EnAttackNiwActionFunc)(struct EnAttackNiw*, PlayState*);
 
+#define NIW_ANIM_STILL 0
+#define NIW_ANIM_HEAD_PECKING 1
 #define NIW_ANIM_PECKING_AND_WAVING 2
+#define NIW_ANIM_PECKING_AND_FORFLAPPING 3
+#define NIW_ANIM_FREEZE 4
 #define NIW_ANIM_PECKING_SLOW_FORFLAPPING 5
 
 // MM3D's offsets; mm's fields from actionFunc on sit 0x3E4 further on.
 typedef struct EnAttackNiw {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x434];
+    /* 0x1F8 */ SkelAnime skelAnime;
+    /* 0x280 */ char unk_280[0x4];
+    /* 0x284 */ char jointTable[0x1D4];
+    /* 0x458 */ char morphTable[0x1D4];
     /* 0x62C */ EnAttackNiwActionFunc actionFunc;
     /* 0x630 */ s16 unkTimer24C;
     /* 0x632 */ s16 unusedTimer24E;
@@ -37,7 +44,13 @@ typedef struct EnAttackNiw {
     /* 0x658 */ f32 targetRightWingRotX;
     /* 0x65C */ f32 targetLeftWingRotY;
     /* 0x660 */ f32 targetLeftWingRotX;
-    /* 0x664 */ char unk_664[0x48];
+    /* 0x664 */ char unk_664[0x6];
+    /* 0x66A */ s16 clearRotYToggleTimer;
+    /* 0x66C */ char unk_66C[0x2];
+    /* 0x66E */ s16 unkToggle28A;
+    /* 0x670 */ char unk_670[0x4];
+    /* 0x674 */ Vec3f randomTargetCenterOffset;
+    /* 0x680 */ char unk_680[0x2C];
     /* 0x6AC */ f32 targetRotX;
     /* 0x6B0 */ f32 targetRotY;
     /* 0x6B4 */ char unk_6B4[0x4];
@@ -49,6 +62,12 @@ typedef struct EnAttackNiw {
 void EnAttackNiw_AnimateWingHead(EnAttackNiw* self, PlayState* play, s16 animIndex); // 0x3C09F4
 void EnAttackNiw_FlyAway(EnAttackNiw* self, PlayState* play);                        // 0x27C5E4
 void EnAttackNiw_AimAtPlayer(EnAttackNiw* self, PlayState* play);                    // 0x3E8EF4
+void EnAttackNiw_EnterViewFromOffscreen(EnAttackNiw* self, PlayState* play);         // 0x3E7DFC
+void EnAttackNiw_Init(Actor* thisx, PlayState* play);                                // 0x477C7C
+
+#define ATTACK_NIW_REGULAR 0
+
+extern InitChainEntry sEnAttackNiwInitChain[]; // 0x00670300
 
 #ifdef __cplusplus
 }

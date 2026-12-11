@@ -5,7 +5,9 @@
  * and its play speed, 1.5 where mm's is 1. func_80B2CF28 turns while unk_18E is past 13 and lunges at 13 where
  * mm's turns from 10 and lunges at 9, sets unk_18E back to 35 where mm's sets 0x17, and sets the play speed to 3
  * (FUN_004f7144) where mm's sets 2. func_80B2C9B8 bobs at 2/3 of mm's angle step per frame (unk_18D * 2.0f / 3.0f
- * * 0x800 where mm's has unk_18D * 0x800) and restarts unk_18D at 48 where mm's restarts it at 32. */
+ * * 0x800 where mm's has unk_18D * 0x800) and restarts unk_18D at 48 where mm's restarts it at 32; func_80B2E230 bobs
+ * and restarts the same way, offers MM3D's GI_MAX (0xBB), gives the light MM3D's last argument (8), and its inlined
+ * func_80B2E3B0 stops the cry at world.pos (mm: projectedPos) and moves on to FUN_00380010 (mm's func_80B2E3F8). */
 #include "game/actors/En_Poh/z_en_poh.h"
 
 extern "C" {
@@ -198,5 +200,85 @@ void func_80B2C9B8(EnPoh* self, PlayState* play) {
     if (!self->unk_18D) {
         self->unk_18D = 48;
     }
+}
+
+#ifdef NON_MATCHING
+// 2 words off: in the inlined func_80B2CEC8 the game loads speed's 0.0f into s0 (free after the 1.5f play speed);
+// armcc loads it into s1. MM3D's func_80B2CEC8 sets the play speed to 1.5 and unk_281, and unk_18E to 18 (mm's 12).
+static void func_80B2CEC8(EnPoh* self) {
+    Animation_MorphToLoop(&self->skelAnime, (struct AnimationHeader*)3, -6.0f);
+    self->skelAnime.playSpeed = 1.5f;
+    self->unk_281 = 1;
+    self->unk_18E = 18;
+    self->actor.speed = 0.0f;
+    Actor_PlaySfx(&self->actor, NA_SE_EN_PO_LAUGH);
+    self->actionFunc = func_80B2CF28;
+}
+
+void func_80B2CD64(EnPoh* self, PlayState* play) {
+    Player* player = GET_PLAYER(play);
+    s16 yawDiff;
+
+    FUN_004cfab0(&self->skelAnime);
+    if (self->unk_18E != 0) {
+        self->unk_18E--;
+    }
+
+    yawDiff = self->actor.yawTowardsPlayer - player->actor.shape.rot.y;
+    if (yawDiff > 0x3000) {
+        Math_ScaledStepToS(&self->actor.world.rot.y, self->actor.yawTowardsPlayer + 0x3000, 0x71C);
+    } else if (yawDiff < -0x3000) {
+        Math_ScaledStepToS(&self->actor.world.rot.y, self->actor.yawTowardsPlayer - 0x3000, 0x71C);
+    } else {
+        Math_ScaledStepToS(&self->actor.world.rot.y, self->actor.yawTowardsPlayer, 0x71C);
+    }
+
+    func_80B2C9B8(self, play);
+
+    if (self->actor.xzDistToPlayer > 280.0f) {
+        func_80B2CB60(self);
+    } else if ((self->unk_18E == 0) && (self->actor.xzDistToPlayer < 140.0f) &&
+               !Player_IsFacingActor(&self->actor, 0x2AAA, play)) {
+        func_80B2CEC8(self);
+    }
+
+    if (self->unk_197 == 255) {
+        Actor_PlaySfx_Flagged(&self->actor, NA_SE_EN_PO_FLY);
+    }
+}
+#endif
+
+static void func_80B2E3B0(EnPoh* self) {
+    AudioSfx_StopByPosAndId(&self->actor.world.pos, NA_SE_EN_PO_BIG_CRY);
+    Actor_PlaySfx(&self->actor, NA_SE_EN_PO_LAUGH);
+    self->actionFunc = FUN_00380010;
+}
+
+void func_80B2E230(EnPoh* self, PlayState* play) {
+
+    if (Actor_HasParent(&self->actor, play)) {
+        Actor_Kill(&self->actor);
+        return;
+    }
+
+    self->unk_18E--;
+    if (self->unk_18E == 0) {
+        func_80B2E3B0(self);
+        return;
+    }
+
+    Actor_OfferGetItem(&self->actor, play, GI_MAX, 35.0f, 60.0f);
+    self->actor.world.pos.y = (Math_SinS(self->unk_18D * 2.0f / 3.0f * 0x800) * 5.0f) + self->actor.home.pos.y;
+    if (self->unk_18D) {
+        self->unk_18D--;
+    }
+
+    if (self->unk_18D == 0) {
+        self->unk_18D = 48;
+    }
+
+    Actor_SetFocus(&self->actor, -10.0f);
+    Lights_PointNoGlowSetInfo(&self->lightInfo, self->actor.world.pos.x, self->actor.world.pos.y,
+                              self->actor.world.pos.z, 100, 0, 150, self->unk_197 * (40.0f / 51.0f), 8);
 }
 }

@@ -71,6 +71,10 @@ typedef struct EnMinislime {
     /* 0x214 */ ColliderCylinder collider;
 } EnMinislime;
 
+void EnMinislime_GekkoThrow(EnMinislime* self, PlayState* play);  // 0x274670
+void EnMinislime_MoveToGekko(EnMinislime* self, PlayState* play); // 0x3BB2F4
+void EnMinislime_SetupFall(EnMinislime* self, PlayState* play);   // 0x2FAE28
+
 #ifdef __cplusplus
 }
 #endif

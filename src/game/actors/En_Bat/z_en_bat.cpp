@@ -7,7 +7,9 @@
  * `home.y + 100 < world.y` is written `world.y > home.y + 100`, and the dive setup sets the speed first. In
  * EnBat_Stunned and EnBat_SetupFlyIdle, scaled for 30 fps: the idle timer is 150 (mm's 100), the color filter 60
  * frames (mm's 40) and drawDmgEffAlpha 3.0f (mm's 2.0f). EnBat_StepAnimation, EnBat_SetupDiveAttack and
- * EnBat_SetupFlyIdle are static (MM3D inlines them). */
+ * EnBat_SetupFlyIdle are static (MM3D inlines them). EnBat_Die counts the timer down and updates the skeleton where
+ * mm sets colorFilterTimer to 40 and spins the bat while it falls (unless frozen), and passes func_800B3030 MM3D's
+ * last argument 11. */
 #include "game/actors/En_Bat/z_en_bat.h"
 
 extern "C" {
@@ -89,6 +91,43 @@ void EnBat_Stunned(EnBat* self, PlayState* play) {
         self->actor.colorFilterTimer = 60;
         if (self->drawDmgEffAlpha > 0.0f) {
             self->drawDmgEffAlpha = 3.0f;
+        }
+    }
+}
+
+void EnBat_Die(EnBat* self, PlayState* play) {
+    Math_StepToF(&self->actor.speed, 0.0f, 0.5f);
+    DECR(self->timer);
+    SkelAnime_Update(&self->skelAnime);
+
+    if (!(self->actor.flags & ACTOR_FLAG_ATTACHED_TO_ARROW)) {
+        if ((self->actor.bgCheckFlags & BGCHECKFLAG_GROUND) || (self->actor.floorHeight == BGCHECK_Y_MIN)) {
+            if (self->drawDmgEffType == ACTOR_DRAW_DMGEFF_FROZEN_NO_SFX) {
+                Actor_SpawnIceEffects(play, &self->actor, self->bodyPartsPos, BAD_BAT_BODYPART_MAX, 2, 0.2f, 0.2f);
+            }
+
+            func_800B3030(play, &self->actor.world.pos, &gZeroVec3f, &gZeroVec3f, 100, 0, 0, 11);
+            SoundSource_PlaySfxAtFixedWorldPos(play, &self->actor.world.pos, 11, NA_SE_EN_EXTINCT);
+            Actor_Kill(&self->actor);
+
+            if (self->actor.room == -1) {
+                Actor* enemy = NULL;
+
+                // Search for other EnBats. If find none, set switch flag.
+                do {
+                    enemy = SubS_FindActor(play, enemy, ACTORCAT_ENEMY, ACTOR_EN_BAT);
+                    if (enemy != NULL) {
+                        if (enemy != &self->actor) {
+                            break;
+                        }
+                        enemy = enemy->next;
+                    }
+                } while (enemy != NULL);
+
+                if (enemy == NULL) {
+                    Flags_SetSwitch(play, self->switchFlag);
+                }
+            }
         }
     }
 }

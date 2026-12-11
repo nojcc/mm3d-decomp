@@ -44,7 +44,17 @@ typedef struct EnDekunuts {
 #define DEKU_SCRUB_ANIM_RUN 9                               // mm's gDekuScrubRunAnim, an index
 #define DEKU_SCRUB_ANIM_PANTING 7                           // mm's gDekuScrubPantingAnim, an index
 
+#define ACTOR_OBJ_ETCETERA_MM3D 0x11B // MM3D's id of the Deku Flower
+#define DEKU_FLOWER_TYPE_PINK_WITH_INITIAL_BOUNCE 1
+#define DEKU_FLOWER_PARAMS(type) (((type) << 7) & 0xFF80)
+#define OBJECT_DEKUNUTS_MM3D 0x40       // MM3D's id
+#define DEKU_SCRUB_FLOWER_FRAGMENT_DL 3 // mm's gDekuScrubFlowerFragmentDL, an index
+
+extern Color_RGBA8 D_808BEF90; // 0x0067325C, func_808BE4D4's prim color
+extern Color_RGBA8 D_808BEF94; // 0x00673260, func_808BE4D4's env color
+
 void func_808BDD54(EnDekunuts* self, PlayState* play); // 0x2FCB90
+void func_808BE4D4(EnDekunuts* self, PlayState* play); // 0x555400
 void func_808BE22C(EnDekunuts* self, PlayState* play); // 0x563A18
 void func_808BDFB8(EnDekunuts* self, PlayState* play); // 0x27BE70
 void func_808BE358(EnDekunuts* self, PlayState* play); // 0x279BF0

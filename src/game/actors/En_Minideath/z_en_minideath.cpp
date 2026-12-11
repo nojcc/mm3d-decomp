@@ -4,8 +4,11 @@
  * as in zeldaret/oot3d, and EnMinideath_Scatter's heights, read in place where mm copies them to the locals y and
  * parentY (with the locals the two compares take their operands the other way round). EnMinideath_UpdateCrowdState
  * and EnMinideath_SetupIntro3 are static: MM3D inlines them into EnMinideath_Intro2. EnMinideath_SwarmFollower splits
- * the bats at number 7 (mm 10) and counts the swarm's hits in PlayState's unk_CE34 (mm's file-level sNumSwarmHits). */
+ * the bats at number 7 (mm 10) and counts the swarm's hits in PlayState's unk_CE34 (mm's file-level sNumSwarmHits).
+ * EnMinideath_Intro1 places bats 5 and 10 (mm 6 and 12) and multiplies coreVelocity by the sine and cosine (mm the
+ * other way round); EnMinideath_SetupIntro2 is static: MM3D inlines it. */
 #include "game/actors/En_Minideath/z_en_minideath.h"
+#include "game/actors/En_Death/z_en_death.h"
 
 extern "C" {
 
@@ -132,6 +135,54 @@ void EnMinideath_Intro2(EnMinideath* self, PlayState* play) {
         EnMinideath_SetupIntro3(self);
     }
 }
+
+static void EnMinideath_SetupIntro2(EnMinideath* self) {
+    self->actor.params = MINIDEATH_ACTION_CONTINUE;
+    self->actionFunc = EnMinideath_Intro2;
+    self->actor.speed = 5.0f;
+}
+
+void EnMinideath_Intro1(EnMinideath* self, PlayState* play) {
+    EnDeath* parent;
+    Vec3f sp38;
+    s32 phi_v0;
+    s16 angle;
+
+    Math_StepToF(&self->actor.speed, 15.0f, 0.5f);
+
+    if (self->actor.child == NULL) {
+        phi_v0 = 0;
+        angle = 0;
+    } else if (self->number == 5) {
+        phi_v0 = 1;
+        angle = 0x5555;
+    } else if (self->number == 10) {
+        phi_v0 = 2;
+        angle = -0x5556;
+    } else {
+        phi_v0 = -1;
+        Math_Vec3f_Copy(&sp38, &self->actor.child->world.pos);
+        angle = 0;
+    }
+
+    if (phi_v0 != -1) {
+        parent = (EnDeath*)self->actor.parent;
+
+        angle += parent->coreRotation;
+        sp38.x = self->actor.parent->world.pos.x + parent->coreVelocity * Math_SinS(angle);
+        sp38.z = self->actor.parent->world.pos.z + parent->coreVelocity * Math_CosS(angle);
+        sp38.y = self->actor.parent->world.pos.y + phi_v0 * 20;
+    }
+    Math_SmoothStepToS(&self->actor.shape.rot.y, FUN_004e81c4(&self->actor, &sp38), 2, 0x1000, 0x100);
+    if (self->actor.parent->scale.z > 0.0f) {
+        sp38.y = self->actor.parent->world.pos.y + self->initialHeightDiffFromParent;
+    }
+    Math_SmoothStepToS(&self->actor.shape.rot.x, FUN_004e81bc(&self->actor, &sp38), 2, 0x1000, 0x100);
+    if (self->actor.params == MINIDEATH_ACTION_INTRO_2) {
+        EnMinideath_SetupIntro2(self);
+    }
+}
+
 #ifdef NON_MATCHING
 // 4 words off: the game compares y with parentY + 50.0f and parentY + 200.0f the other way round (VCMPE operands).
 void EnMinideath_Death1(EnMinideath* self, PlayState* play) {

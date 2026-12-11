@@ -756,7 +756,7 @@ run,address,name,outcome,words_off,reason
 7,00430d5c,func_80B710E4,match,,colorFilterTimer at 0x11E; func_80B70FA0 inlined
 7,00364a58,func_80B714D8,match,,func_80B7151C inlined with MM3D's appear sound and animation
 7,004a36f8,func_80B71DF0,match,,mm body
-7,0045d368,FUN_0045d368,match,,"mm's func_80B70FA0 out of line; func_80B710E4 inlines it"
+7,0045d368,FUN_0045d368,match,,mm's func_80B70FA0 out of line; func_80B710E4 inlines it
 7,004e3b8c,FUN_004e3b8c,match,,"paired with func_80B70FA0; it is func_80B71650 (unk_3FE, the two action functions swapped)"
 7,003104e0,func_80BA2BA4,match,,"timer 120, mm's 80"
 7,00384664,func_80BA3344,match,,mm body
@@ -2706,12 +2706,12 @@ run,address,name,outcome,words_off,reason
 12,00466498,ObjKibako_Update,near_miss,2,"the game loads 370.0f before projectedPos.z; reversed comparisons (370.0f > z, -10.0f < z) give the same 2, swapped terms and thisx-> fields are worse"
 12,003a1d00,EnOkuta_Destroy,near_miss,3,"the game stores NULL to unk_998 from r1 (as 0x3A7DC4 does; 0x4CF2D0 uses r0); a returning FUN_005db6dc, a local for the manager and if (ptr) give the same"
 12,00256c50,func_808B96B0,near_miss,3,"the game loads func_808B977C into r0 before storing unk_331 from r1; not a FUN_004f7144 call (r0 holds the action, not a call argument); no natural form tried moves it"
-12,00578ab8,func_80A1CEF4,skipped,,"not retried: run 11's register-order diff (r0 set after the other arguments in the inlined func_80A1B994); no untried natural form"
-12,004b9a78,EnOkuta_Projectile_Update,skipped,,"not retried: run 11's diff (play moved into r0 after &colChkCtx is copied to r6); no untried natural form"
+12,00578ab8,func_80A1CEF4,skipped,,not retried: run 11's register-order diff (r0 set after the other arguments in the inlined func_80A1B994); no untried natural form
+12,004b9a78,EnOkuta_Projectile_Update,skipped,,not retried: run 11's diff (play moved into r0 after &colChkCtx is copied to r6); no untried natural form
 12,00557520,EnJso_DashAttack,skipped,,"not retried: FUN_00224540's r1/r2 setup order, the same blocker as EnJso_Slash and func_80ABBFC0"
-12,00275808,EnJso_Slash,skipped,,"not retried: FUN_00224540's r1/r2 setup order (see EnJso_DashAttack)"
-12,002a6f88,EnJso_SpinBeforeAttack,skipped,,"not retried: s0/s1 swapped in the velocity.y > 0 test; four condition forms tried in runs 8 and 11"
-12,002cf2ac,func_80A25994,skipped,,"not retried: 30.0f and the height in swapped VFP registers; no untried natural form"
+12,00275808,EnJso_Slash,skipped,,not retried: FUN_00224540's r1/r2 setup order (see EnJso_DashAttack)
+12,002a6f88,EnJso_SpinBeforeAttack,skipped,,not retried: s0/s1 swapped in the velocity.y > 0 test; four condition forms tried in runs 8 and 11
+12,002cf2ac,func_80A25994,skipped,,not retried: 30.0f and the height in swapped VFP registers; no untried natural form
 12,0033c938,func_80895AC0,skipped,,"not retried: smulbb operand order only; orders, *=, casts tried in run 11"
 12,00444170,func_80895A10,skipped,,"not retried: the smulbb takes rand first in the game, the -1/1 first here; run 11 tried both orders, s32 rand, ?: and if forms; no new form"
 12,0060b5fc,func_80961D10,skipped,,"wrong counterpart: the function compares 16-bit path characters ('/' and '.') at [r0+8], not EnFu's collider test; real counterpart not found"
@@ -2723,7 +2723,7 @@ run,address,name,outcome,words_off,reason
 12,00519c78,func_8091E658,skipped,,"known blocker: playSpeed stored through a hoisted skelAnime base (add r1, r4, #0x2A4; vstr [r1, #16]); also converts play->frames to N64 frames for the & 0x40 test"
 12,003866f8,func_8091EAF0,near_miss,72,"uses CopyF32 (5 sites); mm's body with func_8091DA14/func_8091D944, func_8091EF30 and func_8091ECF4 inlined; MM3D: <= 90 (mm 60), 23/15 (mm 15/10), 300 (mm 200), unk_24C cleared after the animation change; left: register allocation (play in r9, frames in r6), vcvt .s32 vs .u32 for the frame bits, the negative unk_270 branch; NON_MATCHING in z_en_fish.cpp"
 12,0027ab60,func_80894024,skipped,,"wrong counterpart: updates a skeleton, counts a timer at +0x9AC8 (sfx every 24 frames) and writes floats at +0x35F4..+0x3E0C, far past En_Tite's struct; real counterpart not found"
-12,002e5374,EnOt_Init,skipped,,"over 2 KB and builds the skeleton's model through virtual calls (blx r2): structural"
+12,002e5374,EnOt_Init,skipped,,over 2 KB and builds the skeleton's model through virtual calls (blx r2): structural
 12,002df7e4,func_80962340,skipped,,"wrong counterpart: a Message_GetState switch over text ids (jump tables, Message_StartTextbox per id), not func_80962340's talk offer; real counterpart not found"
 12,00328ac4,EnRd_AttemptPlayerFreeze,near_miss,19,"freezeTimer 90 (mm 60), no Rumble_Request, yaw as yawTowardsPlayer - (rot.y + headRotY + torsoRotY) (mm's subtraction chain is 23 off), FUN_002d4b90 for Player_SetAutoLockOnActor, EnRd_SetupWalkToPlayer inlined; left: that setup's scheduling; NON_MATCHING in z_en_rd.cpp"
 12,004a4550,EnRd_SetupWalkToPlayer,near_miss,19,"not on the list (it is out of line at 0x4A4550 and inlined in EnRd_AttemptPlayerFreeze); unk_281 = 0 then animation 15 (1.0, 4.0, last frame, LOOP_INTERP, -4.0), speed 0.4; the game clears unk_281 from r1 after loading the skeleton into r0 and stores actionFunc last; a local end frame, inline argument, and an inline change-animation helper tried; NON_MATCHING in z_en_rd.cpp"
@@ -2731,98 +2731,297 @@ run,address,name,outcome,words_off,reason
 12,0046f874,EnBomChu_UpdateFloorPoly,near_miss,4,"new unit En_Bom_Chu; MM3D sets unk_2A4 when normal.y < 0 (if/else form, the one-line forms give the other flag test) and rotates in a stack matrix (FUN_0022d578, FUN_00224540); left: the matrix calls' argument setup order (as EnFu's limb draw); NON_MATCHING"
 12,0046f69c,EnRat_UpdateFloorPoly,skipped,,"same routine as EnBomChu_UpdateFloorPoly with the same stack-matrix argument order blocker (FUN_0022d578, FUN_00224540)"
 12,0027449c,EnMinideath_SwarmFollower,near_miss,8,"Grezzo: number < 7 (mm 10); sNumSwarmHits at play+0xCE34; ACTOR_EN_MINIDEATH 0x37; left: the game loads the function's own address from the pool where armcc uses sub r2, pc (shifts the pool); NON_MATCHING in z_en_minideath.cpp"
-12,00444c88,EnSyatekiMan_Swamp_Idle,skipped,,"known blocker: GET_PLAYER through the pool literal 0x20DC; the unit has no .cpp yet (needs sAnimationInfo)"
-12,002bef20,EnTuboTrap_SpawnEffectsOnLand,near_miss,33,"new unit En_Tubo_Trap; MM3D passes display list 13 by index; left: play copied to a stack slot for the loop (known blocker family) and the loop registers rotated; declaration orders tried; NON_MATCHING"
+12,00444c88,EnSyatekiMan_Swamp_Idle,skipped,,known blocker: GET_PLAYER through the pool literal 0x20DC; the unit has no .cpp yet (needs sAnimationInfo)
+12,002bef20,EnTuboTrap_SpawnEffectsOnLand,near_miss,33,new unit En_Tubo_Trap; MM3D passes display list 13 by index; left: play copied to a stack slot for the loop (known blocker family) and the loop registers rotated; declaration orders tried; NON_MATCHING
 12,004b9d88,func_80BD8DB0,match,0,"Grezzo: 30.0f threshold at waypoint 0 (local dist set before the step: dist = 10.0f; if (waypointIndex == 0) dist = 30.0f;), gravity * (2.0f / 3.0f), openTimer -74; func_80BD84F0/func_80BD8A38/func_80BD9338 static inlined; ternary and initialised forms tried (19 and 11 off)"
 12,00482474,EnRailgibud_WalkInCircles,near_miss,54,"SetupAttemptPlayerFreeze inlined (clears unk_2D9, ChangeAnimationByInfo2 9); left: the game copies home = world as 4 words + 2 halfwords where armcc uses LDM/STM (split copies and CopyF32 tried), and r5/r6 vs r6/r7; NON_MATCHING"
-12,0058485c,func_80959A24,match,0,"new unit En_Mk; mm body unchanged but for Message_GetCurrentTextId()"
-12,0038581c,func_80959C94,match,0,"En_Mk; mm body unchanged"
+12,0058485c,func_80959A24,match,0,new unit En_Mk; mm body unchanged but for Message_GetCurrentTextId()
+12,0038581c,func_80959C94,match,0,En_Mk; mm body unchanged
 12,0025f36c,func_80959774,match,0,"En_Mk; mm body unchanged, func_80959624 static inlined"
 12,0025e650,func_809596A0,near_miss,2,"En_Mk; the game tests textId - 0xFB9 against 0/2/3 once, so the three ids are written as a switch (chosen because it is closer; mm's || form is 21 off with three getter calls, a u16 local 11 off); left: shape.rot.y copied through r1 (armcc r0); NON_MATCHING"
 12,002ac1b8,func_80959D28,near_miss,25,"En_Mk; Grezzo turn 0x3415 (mm 0x4E20); left: the game stores unk_27A after the bit-0 clear and reloads it after home.rot.y, armcc merges the two (s16 tried); two-word shift; NON_MATCHING"
-12,00362a88,EnMk_Update,skipped,,"compiler: Vec3f return (Actor_TrackPlayer's focus Vec3f passed by value through a stack temp)"
-12,0058eafc,func_809A48AC,near_miss,31,"new unit Obj_Toge; Grezzo turn 4000 (mm 0x1770); func_809A4804 inlined; left: the game hoists self + 0x200 into r6 on entry for unk_1B4/unk_1B0 (hoisted-base blocker family) and play in r7; NON_MATCHING"
-12,0056d84c,EnWdhand_Idle,skipped,,"known blocker: GET_PLAYER through the pool literal 0x20DC"
+12,00362a88,EnMk_Update,skipped,,compiler: Vec3f return (Actor_TrackPlayer's focus Vec3f passed by value through a stack temp)
+12,0058eafc,func_809A48AC,near_miss,31,new unit Obj_Toge; Grezzo turn 4000 (mm 0x1770); func_809A4804 inlined; left: the game hoists self + 0x200 into r6 on entry for unk_1B4/unk_1B0 (hoisted-base blocker family) and play in r7; NON_MATCHING
+12,0056d84c,EnWdhand_Idle,skipped,,known blocker: GET_PLAYER through the pool literal 0x20DC
 12,002d3324,func_80BC0800,near_miss,13,"new unit En_Nb; MM3D: timer 30, EN_NB_FLAG_400 cleared with EN_NB_FLAG_100, head zeroed when the timer runs out (else clears EN_NB_FLAG_400), flag values 0x20/0x80/0x200; func_80BC06C4 inlined; left: one extra mov before the yaw subtraction (register order); NON_MATCHING"
 12,00305f44,EnBaguo_Idle,match,0,"Grezzo: timer 57 (mm 38), targetRotation.z set before zRollDirection (mm after)"
 12,003060ec,EnBaguo_Roll,match,0,"Grezzo: idle timer 150 (mm 100), speed stored before actionFunc in the idle branch and the inlined EnBaguo_SetupRetreatUnderground (mm after), every bounce flips the roll (first -7 * 2/3 with bouncedFlag set, later -4 * 2/3)"
-12,00554928,EnBaguo_RetreatUnderground,match,0,"Grezzo: turn 3600 a frame (mm 0x1518)"
+12,00554928,EnBaguo_RetreatUnderground,match,0,Grezzo: turn 3600 a frame (mm 0x1518)
 12,004a9ed0,ObjDanpeilift_Update,near_miss,3,"new unit Obj_Danpeilift, named FUN_004a9ed0 (byte-identical copy at 0x4ce054); mm body unchanged, child x/z by CopyF32 (2 sites); left: the z copy loads value/child into r0/r1, armcc r1/r0; NON_MATCHING"
-12,004ce054,ObjDanpeilift_Update,skipped,,"second byte-identical copy of FUN_004a9ed0 (near miss 3)"
+12,004ce054,ObjDanpeilift_Update,skipped,,second byte-identical copy of FUN_004a9ed0 (near miss 3)
 12,003cf0d4,EnHata_Update,near_miss,43,"new unit En_Hata (windDirection/windSpeed added to PlayState at 0x87E8/0x87F0); constants as mm, unk_2A4 copy is 3 CopyF32; left: hoisted skelAnime base for playSpeed (FUN_004f7144 33 off) and vmla vs vmul+vadd for the y wind term; NON_MATCHING"
 12,0041b024,BgIknvObj_Init,near_miss,6,"new unit Bg_Iknv_Obj; models by func_003B9C2C (10/7/12), meshes FUN_00334434 (1/3), waterwheel adds DRAW_CULLING_DISABLED, DoNothing/UpdateRaisedDoor are bare-return lookalikes (FUN_0058c25c/FUN_00288524); actor fields through thisx (self as mm: 24 off); left: DynaPoly_SetBgActor r0/r1 setup order and gCommonData literal vs mass store; NON_MATCHING"
 12,0040ca14,func_80BCB52C,near_miss,15,"in En_Scopenuts with func_80BCAF0C (static, inlined); anim by FUN_00315444 (mm SubS_ChangeAnimationByInfoS) index 4; left: r0/r1 and r2/r3 swapped in the xzDist/height tests; NON_MATCHING"
 12,0040a2c4,func_80C06CD8,match,0,"new unit Obj_Mu_Pict (z_obj_mu_pict_2.cpp, as MM3D inlines func_80C06B5C into Init only); func_80C06E88 static inlined; csId >= 0 where mm's > CS_ID_NONE"
 12,00488670,func_80C06C68,match,0,"z_obj_mu_pict_2.cpp; func_80C06CC4 inlined; MM3D IsNext(csId, 0)/Queue(csId, 1)"
-12,004886b4,func_80C06B70,match,0,"z_obj_mu_pict_2.cpp; func_80C06DC8/C54/CC4 inlined; csId < 0 where mm's <= CS_ID_NONE"
-12,004e5f9c,func_80C06B5C,match,0,"z_obj_mu_pict.cpp; not on the list: the out-of-line copy func_80C06CD8 calls (Init inlines it)"
+12,004886b4,func_80C06B70,match,0,z_obj_mu_pict_2.cpp; func_80C06DC8/C54/CC4 inlined; csId < 0 where mm's <= CS_ID_NONE
+12,004e5f9c,func_80C06B5C,match,0,z_obj_mu_pict.cpp; not on the list: the out-of-line copy func_80C06CD8 calls (Init inlines it)
 12,00438a04,ObjMuPict_Init,near_miss,9,"func_80C06D90 static inlined, func_80C06B5C inlined, focus copy 3 CopyF32, EnHgo id 0x1E0; left: r0/r1/r2 allocation around the inlined actionFunc store (helper order and Vec3f assignment tried); NON_MATCHING"
 12,0058abcc,EnGiant_PerformCutsceneActions,near_miss,2,"new unit En_Giant; IsImprisoned and UpdateAlpha inlined, alpha steps 8/5 (mm 12/8), TERMINA_FIELD test type < 4 (mm <= 3); left: 90.0f literal loaded before curFrame (game) vs after; NON_MATCHING"
-12,00434730,func_80A5A534,match,0,"new unit En_Water_Effect; constants as mm; unk_DC4 > 23 where mm >= 24"
+12,00434730,func_80A5A534,match,0,new unit En_Water_Effect; constants as mm; unk_DC4 > 23 where mm >= 24
 12,003fab94,EnGiant_Update,near_miss,4,"En_Giant; Rand_S16Offset is FUN_001f7488 (60, 60); left: prologue mov r4,r0 before the actionFunc load (armcc after); NON_MATCHING"
 12,004a8380,ObjDanpeilift_Init,match,0,"Obj_Danpeilift; mesh FUN_00334434(actor, play, 0), model func_003B9C2C(actor, play, 0, 1) before the bgId check, DoNothing is bare-return FUN_00284a58; UpdatePosition inlined; wo.sh 1 word: the linker-inlined Lib_SegmentedToVirtual"
 12,002d1d1c,FUN_002d1d1c,match,0,"named FUN_: byte-identical to its twin, mm's ObjDanpeilift_Teleport; Obj_Danpeilift; candidate list pairs it with 0x2d1ccc, which is ObjRaillift_Teleport (its literal is ObjRaillift_Move); UpdatePosition inlined"
 12,002d1ccc,FUN_002d1ccc,match,0,"named FUN_: byte-identical to its twin, mm's ObjRaillift_Teleport; listed as ObjDanpeilift_Teleport; the literal is ObjRaillift_Move (0x58F364), so it goes in Obj_Raillift; ObjRaillift_UpdatePosition moved out of the NON_MATCHING block (static, inlined)"
 12,0058f850,ObjDanpeilift_Move,near_miss,42,"Obj_Danpeilift; pos += velocity * 2/3, waitTimer 15 (mm 10), DisableCollision FUN_004d66a0; isTeleporting first (mm order 93); left: constant load order in the slow-down branch, vldmia/vstmia position add (compiler: struct-vfp), teleport compare registers; NON_MATCHING"
-12,0041b1fc,BgIknvObj_Destroy,near_miss,3,"Bg_Iknv_Obj; MM3D frees the model on every path and for Sakon door stops its cutscene and clears WEEKEVENTREG_58_80; switch with fall-through (mm nested ifs: 11 off); left: r0/r1 setup order for DynaPoly_DeleteBgActor (1 of the 3 is the linker-inlined Collider_DestroyCylinder); NON_MATCHING"
+12,0041b1fc,BgIknvObj_Destroy,near_miss,3,Bg_Iknv_Obj; MM3D frees the model on every path and for Sakon door stops its cutscene and clears WEEKEVENTREG_58_80; switch with fall-through (mm nested ifs: 11 off); left: r0/r1 setup order for DynaPoly_DeleteBgActor (1 of the 3 is the linker-inlined Collider_DestroyCylinder); NON_MATCHING
 12,00287dbc,BgIknvObj_UpdateWaterwheel,near_miss,21,"Bg_Iknv_Obj; rot.z -= 200 (mm 0x64), curFrame 2243 (mm 1495); left: register allocation (self in r0 vs r5, literal in r1, r0/r1 in the curFrame compare); NON_MATCHING"
 12,002b4104,func_80A599E8,near_miss,22,"En_Water_Effect; 25 effects (mm 50), third type unk_2C.y 0.003f (mm 0.0018f), vector copies 9 CopyF32; left: the game reloads the zero vector for each copy, armcc forwards it into an stm (struct assignment 26 off); NON_MATCHING"
 12,0035c86c,EnHata_Init,skipped,,"structural: MM3D loads the skeleton through the object archive (ZARInfo_GetCMBByIndex, FUN_0046bf14/FUN_0046bf8c) and sets extra flags"
 12,003c4248,BgLadder_Init,near_miss,2,"Bg_Ladder ported (model func_003B9C2C + mesh FUN_00334434 per size); left: FUN_004d66a0 arg order (mov r0 before add r1); flags/draw via thisx (8 off via self), s32 size; NON_MATCHING"
 12,0056d10c,BgLadder_Wait,match,0,"Bg_Ladder; CutsceneManager_Queue(csId, 1)"
 12,003e6a08,BgLadder_StartCutscene,match,0,"Bg_Ladder; IsNext(csId, 0), Queue(csId, 1), sfx 0x10003ED"
-12,002700d0,BgLadder_FadeIn,match,0,"Bg_Ladder; FUN_004e9810 is DynaPoly_EnableCollision"
+12,002700d0,BgLadder_FadeIn,match,0,Bg_Ladder; FUN_004e9810 is DynaPoly_EnableCollision
 12,002cd81c,DmZl_HandleCutscene,skipped,,"structural: Grezzo anim-change helper inlined twice (anim 72 sets an unknown SkelAnime byte at +0x89 and scales playSpeed by 1.5), switch reshaped; unknown fields"
 12,0033df60,EnDeath_IntroCutscenePart2,skipped,,"inlined SetupIntroCutscenePart3 writes SkelAnime +0x89 (the Grezzo Animation_Change wrapper byte, past the tree SkelAnime size 0x88) and needs the 0x96xx-byte EnDeath layout; not attempted this run"
-12,0033362c,func_809033F0,skipped,,"En_Fishing (not in tree); pos copy mixes vldr/vstr and ldr/str (compiler: struct-vfp) and the game uses vmla; fixed count 30/scale 1.0 path differs"
+12,0033362c,func_809033F0,skipped,,En_Fishing (not in tree); pos copy mixes vldr/vstr and ldr/str (compiler: struct-vfp) and the game uses vmla; fixed count 30/scale 1.0 path differs
 12,005890a4,EnTsn_Fisherman_Idle,match,0,"En_Tsn; Grezzo: talk range 70 (mm 150/160), facing 0x4000 plus a yaw-diff check, SetupTalk inlined with an added hookshot text 0x1075 (WEEKEVENTREG 26 0x02)"
 12,0027adb8,func_80C0E1C0,skipped,,"En_Bsb not in tree (0xCxx-byte struct); curFrame < 30.0f compared through the float bits in a core register, Actor_Spawn with the position in s0-s2 (vldmia)"
-12,0058a998,DoorAna_WaitOpen,near_miss,27,"Door_Ana; MM3D copies all of world.pos to respawn[3] (3 CopyF32); left: the game anchors respawn[3] at gCommonData+0x13400 (armcc +0x13600) and the else-branch registers follow; ptr/memcpy forms 31 off; NON_MATCHING"
+12,0058a998,DoorAna_WaitOpen,near_miss,27,Door_Ana; MM3D copies all of world.pos to respawn[3] (3 CopyF32); left: the game anchors respawn[3] at gCommonData+0x13400 (armcc +0x13600) and the else-branch registers follow; ptr/memcpy forms 31 off; NON_MATCHING
 12,003a30b0,EnPamera_HandleDialogue,match,0,"En_Pamera, second unit z_en_pamera_2.cpp (calls func_80BD9938 out of line); inlined func_80BD9C70 also clears play->unk_C535"
-12,004cbf50,func_80BD9938,match,0,"En_Pamera; sets actionFunc to func_80BD994C"
-12,003ac824,EnZob_Update,skipped,,"compiler: Vec3f return (Actor_TrackPlayer 0x54AA94 takes focus.pos by value; the game passes a pointer to a core-register stack copy)"
+12,004cbf50,func_80BD9938,match,0,En_Pamera; sets actionFunc to func_80BD994C
+12,003ac824,EnZob_Update,skipped,,compiler: Vec3f return (Actor_TrackPlayer 0x54AA94 takes focus.pos by value; the game passes a pointer to a core-register stack copy)
 12,0024c974,EnEncount2_Popped,near_miss,16,"En_Encount2; Grezzo: +40.0f (mm 60), deathTimer 45, fadeDelay x3/2 rounded, pos via 3 CopyF32; left: VFP register choice in the fadeDelay math; helper defined after caller (else armcc folds 10), alpha stored before alphaFadeDelay (mm order 29 off); NON_MATCHING"
 12,00416d0c,EnFall_MoonsTear_Fall,near_miss,45,"En_Fall; Grezzo: no falling-sound else branch, Initialize plays 0x10003DC; left: this kept in r4 and r5 for the inlined EnFall_MoonsTear_Initialize (known blocker), registers shift; NON_MATCHING"
-12,004b7f94,EnGuardNuts_Update,near_miss,2,"En_Guard_Nuts; Grezzo: eyeState > 2; left: tail-call arg order (mov r0 play before add r1); actor calls through thisx (12 off via self); NON_MATCHING"
+12,004b7f94,EnGuardNuts_Update,near_miss,2,En_Guard_Nuts; Grezzo: eyeState > 2; left: tail-call arg order (mov r0 play before add r1); actor calls through thisx (12 off via self); NON_MATCHING
 12,0055aff4,EnMinislime_Bounce,match,0,"uses CopyF32 (1 sites); En_Minislime; scale.z copied through a core register; EnMinislime_SetupMoveToGekko (static, inlined) moved out of the NON_MATCHING block"
-12,004c3edc,EnMinislime_AddIceShardEffect,match,0,"En_Minislime; body as mm; EnBigslime declared in the minislime header as far as it reads it (iceShardEffect at 0x1348)"
+12,004c3edc,EnMinislime_AddIceShardEffect,match,0,En_Minislime; body as mm; EnBigslime declared in the minislime header as far as it reads it (iceShardEffect at 0x1348)
 12,003bd4b0,func_80A95FE8,skipped,,"writes SkelAnime +0x89 (0x289) before SubS_ChangeAnimationBySpeedInfo, past the tree SkelAnime size 0x88; same blocker as DmZl_HandleCutscene"
-12,00318344,DoorShutter_SetupDoor,match,0,"Door_Shutter; inlined func_808A0900 with the yaw difference in an s16 local (as mm writes it in DoorShutter_Draw; mm func_808A0900 inline BINANG_SUB form is 21 off); PlayState.transitionActorList at 0xC428"
-12,00423b04,EnDaiku2_Update,near_miss,34,"En_Daiku2; inlined func_80BE7600 effect loop: field-pointer registers permuted (statement-order search best 15 off); unk_28 steps 171/203; no Actor_SetFocus"
+12,00318344,DoorShutter_SetupDoor,match,0,Door_Shutter; inlined func_808A0900 with the yaw difference in an s16 local (as mm writes it in DoorShutter_Draw; mm func_808A0900 inline BINANG_SUB form is 21 off); PlayState.transitionActorList at 0xC428
+12,00423b04,EnDaiku2_Update,near_miss,34,En_Daiku2; inlined func_80BE7600 effect loop: field-pointer registers permuted (statement-order search best 15 off); unk_28 steps 171/203; no Actor_SetFocus
 12,004bbe48,EnSyatekiCrow_Init,near_miss,23,"En_Syateki_Crow; FUN_00222064 skeleton, CopyF32 radius, > 0x7F, deathTimer 30; left: path-loop registers, stm of skeleton stack args, radius copy load order"
-12,00565f4c,func_808BE3FC,match,0,"En_Dekunuts; inlines func_808BD3B4/func_808BDCF0/func_808BE294/func_808BDF60 (static); timers 120 and 3 (x1.5); animations by index; color filter 160 for 21 frames"
+12,00565f4c,func_808BE3FC,match,0,En_Dekunuts; inlines func_808BD3B4/func_808BDCF0/func_808BE294/func_808BDF60 (static); timers 120 and 3 (x1.5); animations by index; color filter 160 for 21 frames
 12,002c78a4,EnCrow_Respawn,near_miss,15,"new unit En_Crow; inlined EnCrow_SetupFlyIdle (timer 150), CopyF32 x2 for scale; known blocker: hoisted skelAnime base for playSpeed (FUN_004f7144 call 8 off but a real bl; playSpeed-first order 13)"
 12,00320ba8,EnGamelupy_Collected,near_miss,53,"En_Gamelupy; inlined SpawnSparkles; > 45, 0x29B, rounded 2/3 angle step; left: game stores timer before the position copy and reloads timer and pos.y after (struct assignment worse)"
 12,0053808c,Boss01_SpawnDustAtFeet,near_miss,14,"new unit Boss_01, mm body unchanged; only the colors differ: game reaches sDustPrimColor as sDustEnvColor - 4 (statics of z_boss_01 .data, unplaceable until all its data is C)"
-12,00430dc0,EnRailgibud_WalkToHome,skipped,,"known blocker: GET_PLAYER through the pool literal 0x20DC"
+12,00430dc0,EnRailgibud_WalkToHome,skipped,,known blocker: GET_PLAYER through the pool literal 0x20DC
 12,0053ef6c,EnMinislime_IceArrowDamage,near_miss,5,"En_Minislime; timers 120/60/30, alpha +7, shake when frozenTimer % 3 == 0 (Grezzo inverted, mm: % 2 != 0), randFloat = Rand_ZeroFloat(inv) + inv; left: z-shake VFP registers swapped; SetupIdle moved out of NON_MATCHING"
-12,0030ea88,EnElfbub_Pop,skipped,,"needs all of En_Elfbub .data from C: colors reached as sEnvColor - 4 and sAccel a guarded function-local static (Vec3fCtor); MM3D steps zRotDelta by 667"
+12,0030ea88,EnElfbub_Pop,skipped,,needs all of En_Elfbub .data from C: colors reached as sEnvColor - 4 and sAccel a guarded function-local static (Vec3fCtor); MM3D steps zRotDelta by 667
 12,002bacdc,BgTobira01_Action,near_miss,12,"new unit Bg_Tobira01 (PlayerImpact added to ActorContext at 0x284); IsNext/Queue extra args, CLAMP 0..90, 10/9 step, timer 270; left: game vmul+vadd where armcc fuses vmla (one word; rest is branch offsets)"
-12,004770a0,EffectSsDtBubble_Init,skipped,,"MM3D adds a loop over four models calling 0x21A1D4 (unknown) and reaches sEnvColors as sPrimColors + 16 (needs the unit .data from C); life x1.5 rounded"
+12,004770a0,EffectSsDtBubble_Init,skipped,,MM3D adds a loop over four models calling 0x21A1D4 (unknown) and reaches sEnvColors as sPrimColors + 16 (needs the unit .data from C); life x1.5 rounded
 12,00284310,BgIkanaDharma_WaitForCutsceneToEnd,near_miss,34,"new unit Bg_Ikana_Dharma; sFirstHitBgIkanaDharma in PlayState (0xD040), inlined SpawnEffects, MM3D Flags_SetSwitch(play, 35) when unk_270; left: game reloads scale.x/y after the scale stores (armcc forwards), unk_270 via this+0x200"
 12,002f4aa0,func_808A576C,near_miss,25,"new unit En_St; timers x1.5 (x * 3.0f / 2.0f + 0.5f, frozen 120); left: VFP constant registers and 0x1555 from the pool (armcc derives it from the % 12 reciprocal); the second candidate at 002f4c60 is another actor copy (drawDmgEffType at 0x82E, extra frozen case)"
 12,003b384c,ObjTaru_Init,match,0,"new unit Obj_Taru; func_80B9B6E0 inlined (static, 6-bit chest flag as Obj_Tsubo); func_003B9C2C models, FUN_00334434 meshes, actor unk_020 |= 8, unk_1AD s16; flags written through thisx (chosen because it matches: self->dyna.actor form 6 off, review)"
-12,00464c90,ObjDriftice_Init,skipped,,"needs Obj_Driftice .data from C: sInitChain reached as D_80A67620 - 4"
+12,00464c90,ObjDriftice_Init,skipped,,needs Obj_Driftice .data from C: sInitChain reached as D_80A67620 - 4
 12,00427c88,EnDemoheishi_Update,skipped,,"structurally different: MM3D kills the actor on an unknown global state (literal 0x427E14 +0x14 == 3, +0xC set) when its 0x91C field is set, and copies focus from a field at 0x990 where mm calls Actor_SetFocus"
 12,0039d25c,EnKitan_Init,skipped,,"structural: MM3D inlines the skeleton setup from the object slot (object table walk, 0x9430 base) where mm calls SkelAnime_InitFlex"
 12,0037a170,func_808BD8D8,match,0,"En_Dekunuts; inlines func_808BDA08 (static, spit anim by index via FUN_0050f550) and func_808BDC9C; FUN_004cfab0/FUN_004cfac0; unk_194 at 0x6A4"
-12,0057a148,EnFall_Moon_PerformDefaultActions,match,0,"En_Fall; mm body; AdjustScaleAndPosition out of line"
+12,0057a148,EnFall_Moon_PerformDefaultActions,match,0,En_Fall; mm body; AdjustScaleAndPosition out of line
 12,0041aebc,BgIcicle_Update,near_miss,2,"new unit Bg_Icicle; inlined UpdateAttacked; only the tail-call vpop vs mov r0,play order differs"
 12,0039b22c,EnHgo_Talk,match,0,"new unit En_Hgo; mm body, SetupDialogueHandler static and inlined"
 12,0042f128,func_80BD994C,match,0,"En_Pamera; mm body, func_80BD93CC and func_80BD9A9C static and inlined; unk_310/314/322 fields"
 12,00384350,func_80BD5A18,match,0,"new unit Bg_Ikana_Shutter; mm body, func_80BD5828 out of line"
-12,00336154,func_80A282C8,match,0,"En_Bigpamet; Grezzo: unk_29E > 23 (mm >= 16); func_80A28378 static and inlined"
-12,00279e18,EnMinislime_Knockback,near_miss,7,"En_Minislime; s18/s19 swap between sqrt and M_PIf/3; timer 24 (mm 15); operands (0.05*sqrt)*cos"
+12,00336154,func_80A282C8,match,0,En_Bigpamet; Grezzo: unk_29E > 23 (mm >= 16); func_80A28378 static and inlined
+12,00279e18,EnMinislime_Knockback,near_miss,7,En_Minislime; s18/s19 swap between sqrt and M_PIf/3; timer 24 (mm 15); operands (0.05*sqrt)*cos
 12,0027e758,EnWdhand_ReturnToIdle,match,0,"new unit En_Wdhand; Grezzo: 30-frame limb steps, M_PIf/60, timer 120; GetLimbXRotation static and inlined"
-12,0024c52c,EnBb_Down,match,0,"new unit En_Bb; Grezzo: bounce -0.8 (mm -0.7); CheckForWall static and inlined"
-12,0026fb50,EnBb_Revive,match,0,"En_Bb; mm body; collider at 0x604"
+12,0024c52c,EnBb_Down,match,0,new unit En_Bb; Grezzo: bounce -0.8 (mm -0.7); CheckForWall static and inlined
+12,0026fb50,EnBb_Revive,match,0,En_Bb; mm body; collider at 0x604
 12,003c2bf0,EnSyatekiCrow_WaitForSignal,match,0,"En_Syateki_Crow; mm body, SetupWaitToMove static and inlined; actionFunc at 0x2B4"
 12,0030bc7c,EnWdhand_SetupIdle,match,0,"En_Wdhand; Grezzo: timer 120, globalLimbScaleFactor stored before actionFunc; anim index 3"
-12,0029cc68,func_80A35510,match,0,"new unit Obj_Bell; mm body"
+12,0029cc68,func_80A35510,match,0,new unit Obj_Bell; mm body
 12,00565308,EnSlime_Stun,match,0,"En_Slime; mm body, Thaw static and inlined; drawDmgEffType 0x1FE, bodyPartsPos 0x234"
 12,00519164,func_80C17008,match,0,"new unit Demo_Syoten; Grezzo: unk_3E6 starts -14 (mm -10), limit < 23 (mm 15)"
 12,00518e14,func_80C16DD4,near_miss,8,"Demo_Syoten; Grezzo -8/60; game sets r0=this before the case-2 stores, armcc after"
 12,0054a280,func_80BFBE70,match,0,"En_Rz; mm body, ChangeAnimLoop static and inlined; cueType/cueId 0xA4E/0xA50"
-12,003843f4,func_80BFC728,skipped,,"structural: inlined EnRz_UpdateSkelAnime makes a virtual call through the skeleton (blx [skel+0x20])"
+12,003843f4,func_80BFC728,skipped,,structural: inlined EnRz_UpdateSkelAnime makes a virtual call through the skeleton (blx [skel+0x20])
 12,002f306c,EnDg_SetupIdleMove,match,0,"En_Dg; mm body; index 0x7D2, sRacetrackDogInfo extern (data row)"
-12,002dc368,EnDg_SetupTalk,match,0,"En_Dg; StartTextBox static and inlined; index < RACETRACK_13 + 1 (mm <=) chosen because the game compares < 14"
+12,002dc368,EnDg_SetupTalk,match,0,En_Dg; StartTextBox static and inlined; index < RACETRACK_13 + 1 (mm <=) chosen because the game compares < 14
+13,0049a9d8,EffectSsGSpk_SpawnFuse,skipped,,"its colors are +12/+16 of a .constdata block at 0x623384 shared with EffectSsKirakira_SpawnSmallYellow, FUN_003f3588 (+0) and FUN_0050d164 (a 40-byte struct at +0x1C, copied with VLDM): the block needs all four in C first"
+13,0026142c,Actor_FindNearby,match,0,"mm body unchanged, in a second unit z_actor_2.cpp: the game calls Actor_WorldDistXYZToActor, which z_actor.cpp inlines"
+13,003e9b2c,func_80ABB590,near_miss,1,"tried Message_GetState returning s32 (the game's body returns int constants unnarrowed): it fixes this compare but breaks the placed func_809543D4 (Bg_Ingate, 436 bytes for 432), so the u8 declaration stays"
+13,00488a28,ObjRotlift_Update,near_miss,1,"shape.rot.y still ldrh (game ldrsh); tried mm's thisx->params/this->rot.y split (3 off), thisx for both (2), self for both (11), x = x + angShift (1)"
+13,0045afe0,EnLookNuts_Init,near_miss,25,"MM3D adds spawnIndex = csId when csId != -1 and the player is 160..310 high (float range compared as ints), switchFlag >= 0, unk_020 |= 8; GET_PLAYER's 0x20DC pool literal reproduces, but the game hoists it before the flags update (params block in r1, armcc r0); NON_MATCHING"
+13,00271848,EnWiz_Attack,match,0,"second unit z_en_wiz_2.cpp (calls EnWiz_SetupDisappear out of line; in z_en_wiz.cpp it would be the only caller and inline it); FUN_004cfac0/FUN_0022dc60 frame checks, timer 5 (mm 3), curFrame read in place, > 2 (mm >= 3); shouldStartTimer 0x1B4E, type 0x1F7A, ACTOR_EN_WIZ_FIRE 0xFA"
+13,0042cfa0,EnMaYto_Update,near_miss,8,"listed as func_80B90C78, but 0x42CFA0 is EnMaYto_Update with UpdateCollision, func_80B90C78 and UpdateEyes inlined; blink 150 (mm 100), trackingMode as if/else (ternary 22 off), trackPos by 3 CopyF32; left: self copied to r6 (prologue order, y/z stores via self+0x400): known blocker; NON_MATCHING"
+13,002d9090,DmAh_Init,near_miss,4,"new unit Dm_Ah; skeleton via Actor_GetObjectZARInfo/ZARInfo_GetCMBByIndex/FUN_004c3b88 (animation -1), face animations at 0x950 before ChangeAnim, ChangeAnim and FindAnjuActor inlined, sAnimationInfo extern at 0x686C70; left: register choice in the inlined Object_GetLoadedEntry; NON_MATCHING"
+13,0058ce20,func_808A1090,skipped,,structural: needs the Player door fields (doorType/doorDirection/doorActor/doorTimer) mapped and inlines func_808A0E28; ratio 0.47
+13,004dac08,EnDemoheishi_Update,skipped,,structural: MM3D drops SkelAnime_Update and returns early on a week event flag and a player state flag before focus and collision; focus copied from a field; no unit yet
+13,005564b8,EnDeath_DeathCutscenePart4,skipped,,guarded function-local static sSparkleAccel in En_Death .data needs the boss file's earlier data from C; no unit; large boss file
+13,002d9608,EnAh_Init,near_miss,23,"scratch only (no unit): skeleton via Actor_GetObjectZARInfo/FUN_004c3b88/face animations, FindActor inlined (comparison reversed), ChangeAnim out of line at 0x28f87c; left: slot lookup and FUN_004c3b88 stack-argument order are scheduled differently (same as DmAh_Init); suggests an unknown Grezzo helper"
+13,004382e8,ObjHamishi_Init,skipped,,known blocker: this and play copied into r6/r7 for the inlined func_809A0F20 and again for func_809A13A0; no unit
+13,001ad620,CutsceneCamera_UpdateSplines,skipped,,structural: MM3D adds calls (0x1c10f0/0x1c1104 chosen by an entry-count test) in the spline header setup; no cutscene_camera unit or CutsceneCamera struct
+13,005758a8,func_80BEBF78,near_miss,8,"scratch only (no Eff_Lastday unit): alpha step 9 (mm 5); left: the game reaches csCtx.actorCues through a pool literal 0x246C (armcc adds 0x2000 then 0x46C, as in matched Demo_Syoten func_80C17008) and holds the home.rot.z 1 in r1"
+13,004b00f0,FUN_004b00f0,match,0,"named FUN_ (mm's ObjSwitch_CrystalSwitchTurnOnInit): ambiguous with no independent evidence; mm body; stored as setupFunc and inlined in ObjSwitch_CrystalSwitchOff; C name FUN_004b00f0 (name_evidence: 53 byte-identical copies, no independent evidence)"
+13,004b0100,FUN_004b0100,match,0,"named FUN_ (mm's ObjSwitch_CrystalSwitchTurnOffInit): ambiguous with no independent evidence; mm body; stored as setupFunc and inlined in ObjSwitch_CrystalSwitchOn; C name FUN_004b0100 (name_evidence: 53 byte-identical copies, no independent evidence)"
+13,00288f00,ObjSwitch_CrystalSwitchOn,near_miss,22,"Grezzo's color.r fade by 16 and resets to 0 before each turn, timer 15; left: canActivate/color/play in r2/r3/ip where armcc uses r1/r2/r3; conditional-expression fade 17 off but less natural for the paired Off; NON_MATCHING"
+13,002ae404,ObjSwitch_CrystalSwitchOff,near_miss,15,"Grezzo's color.r fade by 16 up to 255 and resets to 255 before each turn, timer 15; left: r1/r2 swap of color and switchHit; NON_MATCHING"
+13,003c0834,EnNiw_AnimateWingHead,near_miss,7,"compiler: struct-vfp (WAVING case stores targetLimbRots[7],[8] with one VSTMIA; every statement order 6-7 off); MM3D ends after the switch, timers x1.5, random timer *3.0f/2.0f+0.5f; NON_MATCHING"
+13,003c09f4,EnAttackNiw_AnimateWingHead,near_miss,7,"compiler: struct-vfp (WAVING case stores the left wing Y and X with one VSTMIA); MM3D ends after the switch, timers x1.5, random timer *3.0f/2.0f unrounded; NON_MATCHING"
+13,00287a68,func_80B70230,match,0,new unit Bg_Kin2_Shelf; mm body; GET_PLAYER's 0x20DC literal reproduced; D_80B70750 extern
+13,0031198c,func_80B700A8,match,0,mm body; second unit z_bg_kin2_shelf_2.cpp (called out of line by func_80B70230/func_80B704B4)
+13,00287c20,func_80B704B4,near_miss,2,step scaled by 2.0f / 3.0f (x*2 then *1/3); left: the multiply-add accumulates into the other copy of 0.022f; operand orders tried; NON_MATCHING
+13,0048dbd4,func_80A97114,near_miss,65,"scratch only: MM3D adds text 0x1321 to the TALK group (then faces the brother), stores a byte at 0x289 before each animation change, brother's bow is index 14; the game has no sp20 (both paths jump into one copy of the brother-face code) and a different switch tree; would need an invented helper or goto"
+13,00322584,EnHgo_Init,match,0,"skeleton via Actor_GetObjectZARInfo/FUN_004c3b88 (anim 8), FUN_0021aa14(skelAnime.model, 2), face animations, unk_020[0] |= 8; SetupTalk/SetupDoNothing inlined; form chosen because it matches: draw store as self->actor.draw (mm thisx->draw; thisx form 4 off)"
+13,003223d4,EnHorseLinkChild_Init,near_miss,24,"FUN_004e7848 (anim 2, 25 limbs), FUN_0050f550, focus copy 3 CopyF32, SetupLonLonIdle inlined; left: game addresses sJntSphInit/sColChkInfoInit relative to the sAnimations literal (needs the file's data from C) and one r0/r1 swap; NON_MATCHING"
+13,002f4c60,func_808A576C,skipped,,"another actor's copy of func_808A576C (drawDmgEffType at 0x82E, frozen 120); same 0x1555 pool and VFP constant-register gap as En_St's 002f4aa0 (run 12, 25 off); owner unknown"
+13,00342db8,EnTimeTag_Diary_Cutscene,near_miss,15,mm body with Message_GetCurrentTextId and MM3D's IsNext/Queue arguments; left: register allocation of the text id switch and the csId compare; reversed compare and local textId tried; NON_MATCHING
+13,004fe624,func_80A27970,near_miss,33,uses CopyF32 (1 site); guarded static D_80A2977C; splash y is floorHeight in MM3D; left: the x sum held in s0 behind an extra vmov (operand orders tried); NON_MATCHING
+13,004aba80,EnToto_SetupTalk_InitWindFishPlayback,near_miss,4,"mm body plus MM3D's unk_BD8 mask; & operands reversed (Grezzo); left: sSpotlightList reached from sSpotlightIndexToForm's literal, needs En_Toto data from C; NON_MATCHING"
+13,002a3d6c,func_80A324E0,match,0,mm body; floor comparison reversed (Grezzo); new unit En_Pr
+13,00296cec,EnDg_RunAwayFromGoron,match,0,mm body with FUN_0022dc60 for Animation_OnFrame
+13,0031de5c,EnDg_ApproachPlayer,match,0,mm body without the velocity.y = 0 store (MM3D sets only gravity); EnDg_PlaySfxBark inlined (static)
+13,002f2ed0,EnDg_TryPickUp,near_miss,38,mm body; statics in PlayState; dog info copied field by field; MM3D's unk_7E4; left: sIsAnyDogHeld store through pool literal 0xCD85 (known play-literal blocker); NON_MATCHING
+13,0058c2fc,func_809A2FF8,match,0,"uses CopyF32 (3 sites); listed as func_809A2EA0, which it inlines with func_809A2E08 and DoorSpiral_SetupAction; func_809A2E08 keeps mm's signature but y is CopyF32 so arg2 (always 0.0f) is unused - form chosen because it matches; new unit Door_Spiral"
+13,0022b650,EffectSsIcePiece_SpawnBurst,skipped,,guarded sAccel at .data +0x20 from 0x66ABE4: the dust colors and MM3D-only statics before the placed colors are not from C (blocker logged in run 3)
+13,0056c2fc,EnMuto_Idle,match,0,mm body; EnMuto_SetupDialogue inlined (static); new En_Muto cpp
+13,002775f0,EnKaizoku_Damaged,skipped,,"structurally different: FUN_0052f978 in place of EnKaizoku_DodgeRanged, a new test of this+0x1124 against a Player byte before ReactToPlayer, fabsf velocities, gameplayFrames % 12"
+13,0057d6e0,func_80AFD668,skipped,,"structurally different: MM3D adds scene/room tests (scenes 27 and 73) that skip the Tatl message, and a tail storing two new fields in those scenes"
+13,00379aa4,func_80C0CB3C,match,0,mm body; EnBsb_ChangeAnim takes the morph frames (-2.0f); func_80C0CCCC inlined (static); new unit En_Bsb
+13,0052fb4c,func_80BE1348,skipped,,"structurally different or wrong counterpart: after MsgEvent_RunScript the game switches on a field at 0x2E4 and changes animation, which mm's func_80BE1348 does not"
+13,0042141c,EnDemoheishi_Update,skipped,,"structurally different: MM3D adds an Actor_Kill behind a save-context test (a field at 0x918 set, +0x14 == 3 and +0xC set) before the action function; no unit yet"
+13,003b7850,func_80A3A274,near_miss,36,"mm body; inlines SetFountainFairiesCount and SummonStrayFairies; MM3D's STRAY_FAIRY_TOTAL is 20; left: registers and scheduling in the inlined SetFountainFairiesCount, 2 words longer; NON_MATCHING"
+13,0036b1e4,EnYb_Update,near_miss,26,"mm body plus MM3D's Tatl line after the ocarina (unk_A50, Player tatlTextId 0xE44F); left: r5/r6 allocation and the this+0xA00 base hoist; NON_MATCHING"
+13,0048222c,func_80B716A8,near_miss,35,mm body after the not-Captain half of func_80B72880 (moved here by MM3D); inlines four helpers; left: armcc keeps 1 in a register where the game rematerialises it (blocker family); NON_MATCHING
+13,002cdae8,DmChar09_HandleCutscene,match,0,"mm body; cue-id comparison reversed (Grezzo); id test written > 1 (mm >= 2), form chosen because it matches (>= 2 fuses the test with case 5, 14 off)"
+13,00420acc,EffectSsGSpk_Init,skipped,,"MM3D replaces gfx with model setup on the effect's model at +0x60 (0x21A1D4 copies 8 floats to model+0x32C, 0x20AF68 sets a colour /255); unnamed model API not in the tree - structural"
+13,002e9670,EnRu_Init,match,0,"new unit En_Ru; MM3D skeleton via Actor_GetObjectZARInfo/FUN_004c3b88, unk_020[0] |= 8, gravity before actionFunc; EnRu_ChangeAnim inlined (static) with MM3D's index table layout; FUN_00240c08/0c redeclared s16 (callee sign-extends, mm's Animation_GetLastFrame is s16)"
+13,00590068,func_80A3D038,near_miss,12,second unit z_obj_vspinyroll_2.cpp beside its inlined helpers; MM3D scales func_80A3C700's step and 0.05f margin by 2/3 (* 2.0f / 3.0f); left: func_80A3C700's result in r7 not sl (registers only); NON_MATCHING
+13,00270208,BgIcefloe_Grow,match,0,"sIceBlockAccel as function-local static Vec3fCtor (guard +4 after sInitChain, placed via NON_MATCHING BgIcefloe_Init); func_80AC4C18 inlined, timer = params * 3.0f / 2.0f + 0.5f (30 fps)"
+13,003f0d38,BgIcefloe_Init,near_miss,30,"ported for sInitChain (needed before Grow's guard); MM3D model/collision from archive, statics in PlayState 0xF0B4/0xF0C0, timer 30; left: scheduling, ldrd vs ldm, play-literal store (blocker); NON_MATCHING"
+13,0033b868,func_8099177C,near_miss,15,"listed as EnKaizoku_Pivot; real function at EnKaizoku_Pivot's candidate address; new unit En_Wf; turn step x2/3 (mm step macro), playSpeed via FUN_004f7144, FUN_004cfab0, clamps without mm's phi_f12 temp; left: VFP register allocation; NON_MATCHING"
+13,004d5bcc,BgIkanaDharma_Update,near_miss,2,uses CopyF32 (1 site); mm body; left: prologue copies thisx before play (registers r4/r5 order); NON_MATCHING
+13,002cce2c,func_80C0E9CC,match,0,mm body; cue-id comparison reversed (Grezzo); EnBsb_ChangeAnim takes -2.0f; func_80C0E178 out of line
+13,004c2a80,func_80936F24,match,0,"mm body with angle steps x2/3 (0x79, 0xA7, 0x43); second unit z_obj_bean_2.cpp (func_80938958 calls it out of line)"
+13,002bd970,Boss01_SpawnEffectFallingBlock,near_miss,32,"uses CopyF32 (6 sites); mm body, fragment base scale 8.0f*0.001f (mm 3.2f); OdolwaEffect fields +2 from timer; left: copy temp r0 vs r2/r1 and s16/s17 swapped (registers); NON_MATCHING"
+13,00472f0c,BgCtowerRot_Init,near_miss,8,"MM3D model via FUN_001f4fec from a local index table, meshes via FUN_00334434; table declared after DynaPolyActor_Init (C++ mid-block declaration, form chosen because it matches: at the top 37 off); left: scheduling of pos.x/pos.z/timer stores; NON_MATCHING"
+13,004b8158,func_808F96E4,near_miss,17,"new En_Horse_Game_Check unit; MM3D works on the MtxF directly (FUN_00226120, an inlined scale); game holds return 1 in r7 from the prologue and stores floorPoly before unk_15C"
+13,002dfc34,EnIg_Init,near_miss,6,"register choice only, in the inlined Actor_GetObjectZARInfo (stride 43 in r2 vs r1, pool load order); MM3D: FUN_004c3b88 skeleton, SkelAnime_SetFaceAnimations, out-of-line EnIg_ChangeAnim (0x299DB8)"
+13,0036c608,EnNb_FollowSchedule,skipped,,"structural: MM3D drops EVENTINF_43, picks the shadow by an unidentified gSaveContext+0x2D4 bit 0x20, and inlines a three-case func_80BBFF90 (actors 0x21F/0x1F2 by SubS_FindActor, keep 0x574) with GET_PLAYER through the 0x20DC literal (known blocker)"
+13,00466260,ObjJgGakki_Init,near_miss,14,"register allocation r4/r5 only (play and this swapped); new Obj_Jg_Gakki unit; MM3D: FUN_0046bf14 skeleton, FUN_00240c08 last frame after it, FUN_0046bf8c for Animation_Change"
+13,002a4bfc,func_80BE6D40,match,0,mm body; sqrtf(d) < 4 as d < SQ(4); func_80BE61D0 and func_80BE6EB0 static (inlined)
+13,00585998,EnToto_Talk,match,0,mm body; the 1 word is the linker-inlined FUN_00610858 (as EnToto_SoundCheck); helpers inlined
+13,00559204,func_80A732C8,near_miss,28,"known blocker: skelAnime.endFrame read through a hoisted skelAnime base (add r0, r4, #0x1FC), which also swaps r7/r8; MM3D: FUN_004cfac0 for Animation_OnFrame, FUN_004ab850 for curFrame"
+13,003708f0,func_80ADC5A4,skipped,,structural: MM3D adds unnamed player calls (0x231FC8 on params & 1 at entry; tail calls 0x59C4F0 and 0x59C0C0 in place of the stateFlags1 PLAYER_STATE1_20 updates' neighbours) and clears unk_338 bit 0x10; func_80ADB08C inlined
+13,003e2a24,func_80B22C80,match,0,"MM3D adds the actor as an argument (unk_2794 copied to each particle's unk_2C, then ++ and %= 3: two statements, the s16 truncation between them), 198 particles, timer (60 - Rand(10)) * 3/2 + 0.5 in the inlined func_80B22C2C"
+13,00488348,ObjKendoKanban_Settled,near_miss,16,"register allocation only (game keeps 3*i in r5, push {r4,r5}); MM3D tests A.z*B.x - A.x*B.z > 0 (mm: A.x*B.z < A.z*B.x); IsPlayerOnTop inlined; player unk_AC0 at 0x11E1C"
+13,00498ce0,func_800BC270,near_miss,24,"one float move in the inlined func_800BC1B4's distance test (bound in s1 vs s0), which shifts the literal pool; MM3D ids ARMS_HOOK 0x32, EN_BOOM 0x1E; Actor_GetArrowDmgFlags inlined; player unk_D57 at 0x12050"
+13,0045f6d0,EnTalkGibud_WalkToHome,skipped,,known blocker: the inlined EnTalkGibud_PlayerInRangeWithCorrectState reads GET_PLAYER through the pool literal 0x20DC; MM3D steps 300 (mm 0x1C2) and speed 0.2*2/3
+13,00265f20,EnDg_ApproachPlayerToAttack,skipped,,"known blocker: GET_PLAYER through the pool literal 0x20DC (ldr r0, =0x20DC; ldr r5, [r0, r1]) at entry"
+13,0027f318,EnMinideath_Intro1,match,0,MM3D bat numbers 5/10 (mm 6/12); coreVelocity * Math_SinS/CosS (operands commuted); SetupIntro2 static (inlined); new minimal En_Death header
+13,0051ae08,DmAn_HandleCouplesMaskCs,skipped,,compiler: struct-vfp (the csAnimIndex initializer is copied with vldmia/vstmia s0-s7); no Dm_An unit yet
+13,003f0720,Actor_SpawnIceEffects,skipped,,"function-local static (sAccel/sVelocity Vec3fCtor, __cxa_guard) in z_actor: the guard needs z_actor's .data from C, and z_actor is not to be ported whole this run"
+13,0041953c,EnBomChu_UpdateFloorPoly,skipped,,"wrong counterpart: EnBomChu_UpdateFloorPoly is 0x46F874; this is a copy with no Explode calls (NULL floor and zero magnitude return false), axes at 0x76C/0x778/0x784, called only from unnamed 0x26A530 (likely En_Rat's, which has no unit)"
+13,00387410,func_80897258,near_miss,17,"known blocker: play copied into a second register (mov r6, r5) after the two function-local statics' guards; uses CopyF32 for floorHeight; MM3D dList -1"
+13,00172414,Actor_Delete,skipped,,"structural for now: inlines Actor_RemoveFromCategory and Actor_FreeOverlay through six unnamed callees (0x1FEDB8, 0x18EFDC, 0x18B1B8, 0x1F2C90, 0x191238, 0x1DACE8) and ActorContext/overlay fields not in include/"
+13,003ed784,func_80B3415C,match,0,"new En_Kbt cpp; MM3D adds ENKBT_ANIM_13 to the leave-playing tests of cases 0, 6-9; the 1 word wo.sh counts is the armlink nop for the final tail call (EnKbt_ChangeAnim follows at 0x3ED910)"
+13,00335fc8,func_809985B8,skipped,,"known blocker: GET_PLAYER through the pool literal 0x20DC; MM3D also replaces Matrix_RotateYS/MultVecZ with FUN_00226120 on a local MtxF and an inline column multiply, and inlines func_80998704"
+13,0045d1dc,EnRacedog_Update,near_miss,58,"uses CopyF32 (6 sites) in the tree form; game keeps floorRot.x in s16 where armcc zeroes the aggregate as an integer (r6), and copies prevRot through the &curRot kept from Math_ApproachF; a Vec3fCtor local gives 38 (not taken: Vec3fCtor is for statics)"
+13,003853a8,func_808A1784,near_miss,10,self copied into r1 at entry for func_800F22C4 (armcc moves it before the call); unk_168 and 1.0f in swapped VFP registers for the inlined func_808A1478's comparison
+13,00562cdc,Boss06_CloseCurtain,match,0,"new unit Boss_06; sIgosInstance in PlayState (0xD870), Boss06_SetupCurtainClosed inlined"
+13,0056f5fc,func_808D0B50,match,0,as mm's; inlines func_808D1380 and func_808D0C14
+13,004b47b8,BgKin2Picture_Init,near_miss,46,game frame 16 bytes larger (all stack offsets shift); world.pos loaded with one vldmia; flag as lsl24/lsr26 without armcc's sign test; new unit Bg_Kin2_Picture
+13,0052f0a0,EnPst_Talk,match,0,"inlines HandleLetterDay1/2; MM3D adds FUN_0059c4f0(GET_PLAYER, id) for script D_00681AA4 and clears stateFlags 0x40"
+13,005510dc,func_80A32F48,skipped,,"structurally different from mm: MM3D adds an animation-end check and anim change, a second height test storing a field, uses Math_SinU and drops the rot.z SmoothStepToS; no unit"
+13,00324ed8,EnMm3_Init,near_miss,12,register numbering in the stores after Actor_UpdateBgCheckInfo; floorHeight copy (CopyF32) moved before parent = NULL where the game has it; plain assignment 14 off
+13,0031e220,EnDnh_Init,match,0,new unit En_Dnh; skeleton from the object's archive (FUN_0046bf14) and SetFaceAnimations; gCommonData.entrance
+13,0026ba98,Camera_CalcAtForScreen,match,0,form chosen because it matches: Vec3f* at = &camera->at local (as mm's sibling Camera_CalcAt functions); clamp of atTarget.y with reversed comparison; Camera fields yOffsetUpdateRate 0xE0 and xzOffsetUpdateRate 0xE4
+13,00542414,EnPr2_HandleYaw,match,0,as mm's
+13,00522c18,EnFall2_HandleCutscene,match,0,"new unit En_Fall2; MM3D drops Keyframe_UpdateFlex and func_80C1B724, uses FUN_003f1b20 for Cutscene_ActorTranslateAndYaw, steps 0.05, 1/45 and 0.02/45"
+13,0043ef24,BgIcicle_Break,near_miss,38,"game holds 8.0f in s22 and a per-pass copy in s16 (Rand_CenteredFloat arg and velocity.y accumulator), one more VFP register saved; guarded sAccel (Vec3fCtor); MM3D loops j < 5"
+13,004ed360,func_80B84348,near_miss,14,this/arg8 registers swapped (r5/r6) and arg2 - arg3 computed at entry in the game; declaration order and operand order tried
+13,0055d858,func_80AC4D2C,near_miss,27,MM3D clears a field at +0x254 of an unidentified actor pointer at +0x218 before Actor_Kill; the rest matches with frame-scaled timers
+13,00418b18,EnDno_ActorPathing_UpdateActorInfo,near_miss,2,rotToCurPoint.x and world.rot.x loaded in swapped order; MM3D computes both step amounts before the calls
+13,0037f364,EnWiz_MoveGhosts,near_miss,23,register rotation r6-r8 and s1/s2 only; declaration and statement orders tried
+13,004db948,EnMaYto_InitFaceExpression,near_miss,11,zero kept in ip and copied to r1/r2 where the game reuses r2 (zero-register blocker); helper order tried
+13,002f6428,EnWiz_ChangeAnim,skipped,,"structural: MM3D loops over 10 ghost skeletons (stride 0x8C, element type unknown) indexing the tables by the loop counter; mm changes one ghostSkelAnime"
+13,0024e768,func_80B2CD64,near_miss,2,0.0f for speed loaded into s1 where the game reuses s0; FUN_004f7144 setter and helper order tried
+13,002b9848,EnMs_Talk,match,0,"mm's body with MM3D's choice and ammo getters (Message_GetChoiceIndex, Inventory_GetAmmo)"
+13,00396960,EnDno_Update,near_miss,11,r7/r8 swapped and one move order before the actionFunc call; declaration order and helper placement tried
+13,002e4044,EnMaYts_EndCreditsHandler,near_miss,2,curFrame/startFrame loaded into swapped registers; comparison orders tried (mm order 12 off)
+13,0057ede0,BgNumaHana_RaiseFlower,near_miss,18,new unit Bg_Numa_Hana; r5/r7 swapped and actionFunc literal register; helper placement and store order tried
+13,005642ac,func_80B2E230,match,0,"MM3D bob step x2/3 and 48, GI_MAX 0xBB, light's extra argument 8, sfx stop at world.pos (u32 sfx id)"
+13,00555400,func_808BE4D4,near_miss,18,"the two local colors are one .data base (env, env-4) in the game; externs here until the unit's data is in C; would use CopyF32 (2 sites)"
+13,00278b8c,EnBbfall_Damage,match,0,MM3D's own skeleton update first; inlined SetupDown with timer 300 and Grezzo's store order (chosen from the game's bytes)
+13,001910b8,Actor_Init,skipped,,"MM3D's takes a third argument, calls unidentified FUN_00300304(actor+0x180, 0x50) and FUN_0018ce7c, and sets unknown fields 0x20/0x1D0/0x1D4/0x1EC"
+13,00336914,func_80ADF338,match,0,"frames x1.5 (38, 1/38, 218); timer > 38 and sp2C * Math_SinS operand order as the game's bytes have them"
+13,003819fc,BgKin2Fence_HandleMaskCode,near_miss,29,colours reached from sEyeSparkleSpawnPositions' literal (unit .data not from C); registers shift with the extra literals
+13,002659ac,func_808A52A8,near_miss,19,"colors one .data base (env, env-4) in the game, externs here; VFP constant registers differ; would use CopyF32 (1 site)"
+13,0056f23c,EnDekubaba_Wait,near_miss,3,anim handle loaded as unit .data base 0x673094 + 4 (unit data not from C); would use CopyF32 (2 sites)
+13,002f980c,EnPr2_SetupDie,skipped,,inlined EnPr2_ChangeAnim reads its animation tables off one unit .data base (base+8/+24/-128/-125); needs En_Pr2's data from C
+13,002aa984,func_80BBB718,skipped,,three linker-inlined NOPs (calls to unknown empty functions) and no Message_GetState check (MM3D's FUN_0046870c); structure differs
+13,0042011c,EffectSsBubble_Init,skipped,,"MM3D model setup after mm's body (FUN_0021a1d4 and FUN_0020af68 on two models, stack struct via vstmia); structural"
+13,00334f8c,EnPp_CheckCollision,match,0,mm's body; sLedgeCheckAngles (function-local static in mm) as an extern
+13,004a4688,EnRd_EndClappingOrSquattingDanceWhenPlayerIsClose,near_miss,16,"known blocker: zero re-materialised before each store (unk_281, danceEndTimer); timer 15 (mm 10)"
+13,00289d00,EnKnight_SpawnDust,skipped,,sPrimColor reached as sEnvColor - 4 (one unit .data base; En_Knight's data not in C); MM3D passes a Vec3f* where mm reads the player
+13,00499d4c,EffectSsEnIce_UpdateFlying,match,0,life 14 (mm 9); colorFilterParams u32 & 0xC00000; life = 8 moved after accel.y/velocity.y (form chosen because it matches)
+13,0035417c,EnCrow_Init,skipped,,sDamageTable reached as sColChkInfoInit + 24 (one unit .data base; En_Crow's data not in C)
+13,0051812c,func_80941FA4,near_miss,6,"new unit En_Goroiwa; pool order of D_80942DFC and 0.5f, fabsf operand register; unk_1CC 75 (mm 50)"
+13,00538230,Boss03_SpawnDust,skipped,,sGyorgDustPrimColor reached as sGyorgDustEnvColor - 4 (one .data base; Boss_03 has no unit); float compared as an integer
+13,003bb2f4,EnMinislime_MoveToGekko,near_miss,10,"VFP register numbering in inlined SetupGekkoThrow; store order velocity.y, speed, gravity as the game's; throwTimer 15"
+13,00477c7c,EnAttackNiw_Init,near_miss,7,"registers for the unk_020 byte and params (r2/r1 vs r1/r0); MM3D skeleton, unk_020 bit 3, final Animation_Change"
+13,0030f19c,func_80969748,near_miss,23,"self/itemAction registers swapped (r5/r4 vs r4/r5); moved to z_en_js_2.cpp (calls func_809692A8 out of line); else-if < NONE, <= MASK_GIANT chosen to match"
+13,0054623c,EnDg_SitNextToPlayer,skipped,,"structurally MM3D's: extra animIndex tests (4 -> anim 6; frame vs endFrame and anim 11 gate the approach), two NOPs after a call"
+13,00553a6c,EnBb_Dead,match,0,gravity * 2/3; timer 300 (mm 200); rot.x = 0 after pos.y += 50 (form chosen because it matches)
+13,002d3868,EnGakufu_ProcessNotes,near_miss,45,"unrolled fill loop register use differs (game pushes r9-sl); count compared signed, no FAKE if(1)"
+13,0058c640,EnTimeTag_KickOut_WaitForTime,match,0,"mm body plus a Grezzo early return for text 6 (weekEventReg 86 & 1, or 15:00 day 3)"
+13,00425280,EnEncount3_Init,skipped,,virtual calls through a model (CMAB set via vtable at +0x98): structural
+13,001fc1a0,Play_GetFloorSurfaceImpl,near_miss,1,uses CopyF32 (3 sites); compare reads s0 instead of saved s16; yy store moved to mm's dropped wz slot
+13,0050dd60,EnKendoJs_MovePlayerToStartNoviceCourse,near_miss,43,"compiler: Vec3f return (by-value targetPos of inlined MovePlayerToPos copied with ldrd/strd, 16-byte frame)"
+13,002bb40c,EnTrt_FaceShopkeeper,match,0,MM3D drops SetAButtonDoAction; local Input* input (as En_Sob1) chosen because it matches
+13,00316ddc,EnFall_Moon_AdjustScaleAndPosition,near_miss,22,uses CopyF32 (3 sites); known blocker: this copied to r0 for case-3 pos.y store (vfp regs swap)
+13,00582bd8,func_80B7F0D0,skipped,,functions.csv cuts it in two: it starts at 00582b50 (136-byte row) and runs through this row; needs a table fix at review
+13,004f4244,EnHorseLinkChild_WaitForPlayer,match,0,"inlined SetupGreetPlayer stores speed before animIndex (chosen because it matches, as SetupActionFunc4)"
+13,0049feec,EnMa4_EponasSongCs,near_miss,9,sCueId (in PlayState at 0x10FEC) address formed whole in the game; armcc splits offset
+13,0058091c,func_80B7F290,near_miss,2,func_80B7EDC4 inlined: the game loads unk_220 before world.pos.y in its return; placed under NON_MATCHING in z_bg_ikana_block_2.cpp
+13,002a1b00,func_8095954C,skipped,,"inlined MM3D EnMk_ChangeAnim copies a 5-entry local table from unit .rodata (0x624dd4, ldm/stm); unit data not in C"
+13,00406744,MirRay2_Update,skipped,,known blocker in the bytes: thisx and this held in two registers (r5/r4); no Mir_Ray2 unit yet
+13,003c9264,EffectSsDust_Init,skipped,,"structural: MM3D adds a flag-8 update choice, alpha 0->255 and a 6-model loop (0x21a1d4); no unit"
+13,002fac94,EnGuardNuts_Burrow,near_miss,16,"uses CopyF32 (1 site); SpawnBurst stack args set up with strd pairs in the game, stm in armcc"
+13,00309d74,func_80B28B5C,match,0,store order as the game's (chosen because it matches); MM3D's f32 radius set through mm's s16 value ((s16) cast)
+13,00424a00,EnFall_Fireball_Update,near_miss,34,register order differs (play/zero/cue/base); case 2 reloads fireballAlpha after += 3
+13,00378d78,MirRay_CheckInFrustum,near_miss,39,"VFP register allocation differs throughout (pointx/y/z kept in s19/s16/s18); no Mir_Ray unit, not placed (scratch build/work/c13/mirray.cpp)"
+13,00380f28,EnSyatekiMan_Swamp_MovePlayerAndExplainRules,skipped,,"no unit; inlined MovePlayerToPos takes a Vec3f by value (compiler: Vec3f return, as EnKendoJs) plus MM3D stick scaling and player yaw stores"
+13,003e6890,func_80983704,skipped,,"no unit; inlined func_80983634 builds a guarded function-local static audio object (__cxa_guard 0x6b0a3c, object 0x7cb49c) for SEQCMD_STOP_SEQUENCE"
+13,002789b4,EnSlime_Damaged,match,0,"timer % 8 (mm 5) written !(timer % 8) (chosen because it matches; == 0 gives tst); SetupDead static, inlined"
+13,002e3e80,EnMaYto_WarmFuzzyFeelingCs,near_miss,26,register allocation (sCueId/play/cueChannel in r5/r6/r7) and endFrame read through a hoisted &skelAnime.animation base; MM3D adds cue 10 (anim 24); NON_MATCHING
+13,002c6cf4,func_80BE8AAC,near_miss,16,"MM3D save flag unk_12AC & 2 swaps the speaker parity (inlined EnBaisen_IsOwnTurn) and the limit to 11; heishiPointer store block order differs; new unit, NON_MATCHING"
+13,0052d05c,EnDrs_Setup,near_miss,6,object-slot index register (r0/r2 vs r1) and -1 animation arg scheduling; slot test written >= 0 (matches the game's cmp #0/blt); NON_MATCHING
+13,003b2a94,ObjDemo_Init,skipped,,"inlines func_80983634, whose SeqPlayerMgr function-local static is __cxa_guard-guarded (same blocker as func_80983704)"
+13,0025de60,ArrowIce_Hit,near_miss,14,scale held in s2 (game s0) and the alpha store scheduled after the timer > 8 test; alpha written (timer - 8) * 35; not placed (no Arrow_Ice unit; scratch c13/arrowice.cpp)
+13,0025e1a8,ArrowLight_Hit,near_miss,14,byte-identical to ArrowIce_Hit (0x25de60) but for the Actor_Kill branch; same 14-word gap; not placed (no Arrow_Light unit)
+13,003db9c4,ObjGhaka_Init,near_miss,40,"play/zero registers swapped (r5/r6), bgId stored via r1, spawn stack args ordered differently; inlines func_80B3C2C4 (MM3D's extra arg 1, id 0x18E); NON_MATCHING in z_obj_ghaka_2.cpp"
+13,004095fc,func_80B3C260,match,0,out-of-line copy of the helper ObjGhaka_Init inlines; body as mm's; in new unit z_obj_ghaka_2.cpp (in z_obj_ghaka.cpp it knocks func_80B3C39C 14 off)
+13,004aa1a0,ObjSnowball_Update,near_miss,22,"register allocation (home.rot.y in r0, play left in r1) and per-branch flag stores; MM3D clears shadowDraw while unk_2D6 is set; NON_MATCHING"
+13,003fe1bc,EnLight_Update,skipped,,"structurally different: MM3D replaces Rand_ZeroOne()*0.5+0.5 with a smoothed random (0x486DC0) kept at 0x220 and passes an extra 8 to the light setter (0x213A04, symbol name LightContext_SetFog looks wrong); no unit"
+13,004f714c,func_80A27DD8,near_miss,24,VFP callee-saved register allocation and play in r6 vs r7; y offset written temp_fs0 * sin (game's operand order); NON_MATCHING
+13,00427f60,func_80C2069C,match,0,"body as mm's with func_80C20590's MM3D colour filter (160, 21); inlined func_80C20274 and func_80C20484"
+13,0032dac8,func_80B3C624,near_miss,25,halfDaysBits read in each branch of inlined func_80B3C2C4 (armcc hoists it); step result kept as s8 to give the game's sxtb (mm u8); NON_MATCHING
+13,003bc470,EnDeath_BlockProjectile,skipped,,"counterpart wrong: after the float and the scythe roll sfx it counts a timer at 0x95D0 to 15, smooth-steps the yaw and tests collider AC flags at 0x9D58/0x9E40 before calling 0x2C2F8C; En_Death has no .cpp yet (0x9xxx-byte struct)"
+13,0029c378,EnTrt_Surprised,match,0,"MM3D: timer 45 (mm 30) after the surprise; the hands-on-counter timer is FUN_001f7488(40, 20) * 3 / 2 rounded (as EnTrt_IdleAwake); CutsceneManager calls take MM3D's extra argument"
+13,004725a0,func_80C10984,match,0,MM3D scales unk_22 (lifetime) by 3/2 rounded for 30 fps; unk_3F0[6] added to the header
+13,003cd554,EnElfbub_Init,near_miss,20,"temporaries in r1 vs r0 and store scheduling around the call setups; MM3D makes the model with FUN_001f4fec after the spawn; new unit En_Elfbub, NON_MATCHING"
+13,004c7e9c,BgIkanaShutter_Init,match,0,"uses CopyF32 (2 sites); new unit z_bg_ikana_shutter_2.cpp (inlines func_80BD5828, which func_80BD5A18 calls out of line); MM3D model func_003B9C2C(20,1) and mesh FUN_00334434(3)"
+13,003bace0,EnDeath_SwingAttack,skipped,,"no En_Death unit; struct fields past 0x9500 unmapped (scythe screen pos etc.), header work beyond the time box"
+13,00278790,EnDeath_Damaged,skipped,,no En_Death unit; same as EnDeath_SwingAttack
+13,003cf53c,func_80C1FF88,near_miss,19,"hoisted skelAnime base (skelAnime+0x3C in r5 for curFrame/endFrame); new unit z_en_hint_skb_2.cpp (calls func_80C1FF30/func_80C1FE30 out of line), NON_MATCHING"
+13,0050d344,EnTest3_HandleSchedule_BellRung,near_miss,13,second cond built in its own register from 0 in the game; else-if for mm's early return chosen because closer (21 off with mm's form); NON_MATCHING
+13,003c0364,func_80B9451C,match,0,MM3D sets unk_CE8 in a mask; inlined func_80B943EC uses Audio_PlaySfx; func_80B93B44 moved out of the NON_MATCHING block
+13,00266564,func_80B3AFB0,match,0,MM3D facing test replaces mm's >50 distance; player/yawDiff locals in an else block chosen because they match (game computes the angle before the distance test)
+13,003805d0,func_809C5408,near_miss,8,VFP register swap in the squared-distance test (sqrtf < 4 as < SQ(4.0f)); NON_MATCHING
+13,0054dd68,EnBat_Die,match,0,MM3D: DECR(timer) + SkelAnime_Update instead of colorFilterTimer/spin; bodyPartsPos[3] mapped
+13,0046d14c,EnWiz_StartIntroCutscene,near_miss,5,GET_PLAYER via pool literal 0x20DC scheduled earlier by armcc (known blocker); inlined EnWiz_SetupAppear as static copy in z_en_wiz_2.cpp; NON_MATCHING
+13,0033ff30,func_80BFC078,skipped,,inlined EnRz_UpdateSkelAnime makes a virtual call through the skeleton (blx [skel vtable+0x20]); structural per rules
+13,002a2ea4,EnFall_RisingDebris_InitializeEffect,near_miss,35,register swap self/debrisEffects (r5/r6) and VFP temporaries; MM3D 25 effects of 0x28; NON_MATCHING
+13,001dba18,Camera_ChangeSettingFlags,near_miss,29,"priority compare in the game is (flags<<28) unsigned, as if a 4-bit bitfield; armcc masks with 0xF; NON_MATCHING; Camera_ChangeModeFlags name at 0x18B1C0 from the call site only"
+13,0047c48c,EnEncount2_Update,near_miss,37,compiler: struct-vfp (VLDM grouping of effect pos in inlined UpdateEffects); NON_MATCHING
+13,003449f4,EnTsn_Object_ItemExchange,skipped,,"restructured by MM3D: FUN_0046870c(play,2) without message-state check, new minus branch resetting fisherman anim (0x515538) and a trailing call 0x2202dc(play,0x128) on textId 0x1078; beyond time box"
+13,002b3220,func_80BF17BC,match,0,func_80BF16C8/func_80BF1744 inlined as statics; MM3D cutscene manager extra args
+13,00414dc8,EnDinofos_IntroCutsceneYell,match,0,inlines EnDinofos_EndCutscene and EnDinofos_SetupIdle; FUN_0022dc60 for Animation_OnFrame; sfx 0x1000762
+13,0027077c,EnDinofos_Slash,match,0,"FUN_0022dc60 frame checks, FUN_004d19ec curFrame, FUN_0045189c for EffectBlure_AddSpace"
+13,002faa74,EnBb_SetupDead,match,0,timer 23; statement order of speed/timer and gravity/velocity.y taken from the game's store order (Grezzo's)
+13,004cb70c,EnMaYto_AfterMilkRunDialogueHandler,match,0,"inlines ChooseNextDialogue, SetFaceExpression and PostMilkRunGiveReward; func_001F3D5C for INV_CONTENT"
+13,0045bb78,EnMaYto_PostMilkRunGiveReward,match,0,out-of-line copy of the function the dialogue handler inlines; func_001F3D5C for INV_CONTENT
+13,003fa720,EnFuKago_Init,near_miss,4,"known blocker: NPC list head through pool literal 0x20F4, plus SetBgActor arg order; new unit En_Fu_Kago"
+13,003c802c,DmHina_Update,near_miss,4,"listed as func_80A1F75C, which it inlines; r0/r2 allocation in the prologue and light loop; case 0 order follows the game's stores"
+13,002c6f5c,func_80C0D27C,match,0,"thaw threshold 90 (mm 60, x3/2)"
+13,004b1778,BgBotihasira_Update,near_miss,2,"scheduling; matches only with thisx passed to Collider_UpdateCylinder (an alias, not allowed); new unit Bg_Botihasira"
+13,002c36c0,func_80A3289C,near_miss,6,"float compare orientation (vcmpe radius,dist; ble) not reproducible"
+13,00543394,func_80A2CF7C,near_miss,6,VFP register allocation in the x/z range tests; new unit Elf_Msg3; y test reversed (Grezzo)
+13,005434e4,func_80A2CF7C,skipped,,"not Elf_Msg3's: a look-alike of it (the hint text comes from csId's bit 4 and params' low byte), likely another Elf_Msg file; same VFP allocation as 0x543394"
+13,00253b3c,EnFirefly_DisturbDiveAttack,near_miss,2,VFP operand registers for preyPos.y; CopyF32 x/z; threshold 65
+13,0038ea0c,ElfMsg3_Init,near_miss,9,listed as ElfMsg5_Init; is Elf_Msg3's (sets func_80A2CF7C); play/0x7F swap r6 and r7
+13,0048eb88,EnKame_ProcessAttackEffects,match,0,function-local static sVelocity (Vec3fCtor) with guard and colours placed in En_Kame's .data
+13,0026fe54,EnRat_Revive,match,0,"new unit En_Rat; inlines EnRat_SetupIdle; playSpeed via the called setter FUN_00503620; timer 225, speed 2*2/3"
+13,00283fd8,EnFall_StoppedClosedMouthMoon_PerformCutsceneActions,near_miss,2,"NULL draw stored from r1 in the game, r0 by armcc; frames x1.5, Audio_PlaySfx_2"
+13,004065dc,EnMaYto_TryFindRomani,near_miss,12,register allocation (play+0x2000 base vs weekEventReg byte); inlines SearchRomani twice
+13,002ab538,func_80C0AD64,skipped,,run stopped while reading it; no C written

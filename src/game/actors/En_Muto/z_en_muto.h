@@ -9,11 +9,28 @@
 extern "C" {
 #endif
 
+struct EnMuto;
+
+typedef void (*EnMutoActionFunc)(struct EnMuto*, PlayState*);
+
 typedef struct EnMuto {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x948];
+    /* 0x1F8 */ char unk_1F8[0x914];
+    /* 0xB0C */ EnMutoActionFunc actionFunc;
+    /* 0xB10 */ char unk_B10[0x20];
+    /* 0xB30 */ s16 isInDialogue;
+    /* 0xB32 */ s16 textIdIndex;
+    /* 0xB34 */ s16 yawTowardsTarget;
+    /* 0xB38 */ s32 isInMayorsRoom;
+    /* 0xB3C */ s32 shouldSetHeadRotation;
     /* 0xB40 */ Actor* targetActor; // mm's 0x288; EnDt_FinishMeetingCutscene sets it
+    /* 0xB44 */ s32 cutsceneState;
 } EnMuto;
+
+extern u16 sTextIds[]; // 0x0067EFD0
+
+void EnMuto_InDialogue(EnMuto* self, PlayState* play); // 0x567E54
+void EnMuto_Idle(EnMuto* self, PlayState* play);       // 0x56C2FC
 
 #ifdef __cplusplus
 }

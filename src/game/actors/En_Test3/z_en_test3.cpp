@@ -24,6 +24,8 @@
  * (`(s32)(speed * 3.0f / 2.0f + 0.5f)`, mm's `speed`), drops mm's `(void)0,`, and clears MM3D's unk_12CF9 before
  * it runs the new result's processSchFunc. sScheduledActions and sKafeiScheduledResultData are defined here; MM3D's
  * sKafeiScheduledResultData has 21 entries (mm's last, KAFEI_SCH_21, is not there).
+ * EnTest3_HandleSchedule_BellRung (NON_MATCHING) sets the schedule output's result to KAFEI_SCH_NONE, sets the timer
+ * to -59 when Kafei turns back (mm's -40) and starts PLAYER_CSACTION_21 at 135 (mm's 90).
  */
 #include "game/actors/En_Test3/z_en_test3.h"
 
@@ -342,6 +344,47 @@ s32 EnTest3_HandleSchedule_SakonHideout(EnTest3* self, PlayState* play) {
             CLEAR_WEEKEVENTREG(WEEKEVENTREG_90_02);
         }
         play->sakonHideoutPhase = 3;
+    }
+    return false;
+}
+#endif
+
+#ifdef NON_MATCHING
+// 13 words off: the game keeps MoveToWaypoint's result in r1 and builds the second cond in r7 from 0, as if it were a
+// variable of its own; armcc reuses one register. The else-if for mm's return after ComputeWaypoint is closer (21
+// words off with mm's form).
+s32 EnTest3_HandleSchedule_BellRung(EnTest3* self, PlayState* play) {
+    s32 pad;
+    Player* player = GET_PLAYER(play);
+    u32 cond;
+    EnTest3ScheduleResultData backToDoor;
+    ScheduleOutput scheduleOutput;
+
+    if (player->stateFlags1 & PLAYER_STATE1_TALKING) {
+        return false;
+    }
+    cond = EnTest3_HandleSchedule_MoveToWaypoint(self, play);
+    if (self->bellTimer > 0) {
+        self->bellTimer--;
+        cond = cond && (self->player.actor.xzDistToPlayer < 200.0f);
+        if (cond || self->bellTimer <= 0) {
+            EnTest3_EndCsAction(self, play);
+            backToDoor.pathIndexAndDirection = 5;
+            scheduleOutput.result = KAFEI_SCH_NONE;
+            scheduleOutput.time0 = (u16)SCRIPT_TIME_NOW;
+            scheduleOutput.time1 = (u16)(scheduleOutput.time0 + (cond ? 80 : 140));
+
+            EnTest3_ProcessSchedule_ComputeWaypoint(self, play, &backToDoor, &scheduleOutput);
+            self->bellTimer = -59;
+        } else if (self->bellTimer == 135) {
+            play->tryPlayerCsAction(play, &self->player, PLAYER_CSACTION_21);
+        }
+    } else {
+        self->bellTimer++;
+        if (self->bellTimer == 0) {
+            CLEAR_WEEKEVENTREG(WEEKEVENTREG_HIT_LAUNDRY_POOL_BELL);
+            self->scheduleResult = KAFEI_SCH_NONE;
+        }
     }
     return false;
 }

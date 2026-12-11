@@ -2,11 +2,44 @@
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_Bg_Icicle/z_bg_icicle.c.
  * Function body as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d. BgIcicle_UpdateAttacked is
- * static and inlined into BgIcicle_Update; BgIcicle_Break stays out of line.
+ * static and inlined into BgIcicle_Update; BgIcicle_Break stays out of line. MM3D's BgIcicle_Break builds sAccel with a
+ * constructor (a guarded function-local static) and spawns 5 pieces per row (mm 10).
  */
 #include "game/actors/Bg_Icicle/z_bg_icicle.h"
 
 extern "C" {
+
+#ifdef NON_MATCHING
+// 38 words off: the game keeps 8.0f in s22 and copies it into s16 each pass, using s16 both for Rand_CenteredFloat's
+// argument and to accumulate velocity.y (armcc: one register for 8.0f, velocity.y built in s0), so one more VFP
+// register is saved and the constants load into other registers; the guard's release NOP counts until linked.
+void BgIcicle_Break(BgIcicle* self, PlayState* play, f32 arg2) {
+    static Vec3fCtor sAccel(0.0f, -1.0f, 0.0f);
+    static Color_RGBA8 sPrimColor = { 170, 255, 255, 255 };
+    static Color_RGBA8 sEnvColor = { 0, 50, 100, 255 };
+    Vec3f velocity;
+    Vec3f pos;
+    s32 j;
+    s32 i;
+
+    SoundSource_PlaySfxAtFixedWorldPos(play, &self->dyna.actor.world.pos, 30, NA_SE_EV_ICE_BROKEN);
+
+    for (i = 0; i < 2; i++) {
+        for (j = 0; j < 5; j++) {
+            pos.x = self->dyna.actor.world.pos.x + Rand_CenteredFloat(8.0f);
+            pos.y = self->dyna.actor.world.pos.y + (Rand_ZeroOne() * arg2) + (i * arg2);
+            pos.z = self->dyna.actor.world.pos.z + Rand_CenteredFloat(8.0f);
+
+            velocity.x = Rand_CenteredFloat(7.0f);
+            velocity.z = Rand_CenteredFloat(7.0f);
+            velocity.y = (Rand_ZeroOne() * 4.0f) + 8.0f;
+
+            EffectSsEnIce_Spawn(play, &pos, (Rand_ZeroOne() * 0.2f) + 0.1f, &velocity, &sAccel, &sPrimColor, &sEnvColor,
+                                30);
+        }
+    }
+}
+#endif
 
 #ifdef NON_MATCHING
 static void BgIcicle_UpdateAttacked(BgIcicle* self, PlayState* play) {

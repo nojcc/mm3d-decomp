@@ -8,7 +8,11 @@
  * sets the timer to 15 where mm's is 10 (20 fps to 30 fps) and calls EnBbfall_SetupWaitForPlayer out of line.
  * EnBbfall_Fly steps the flame's width to 0.8 (mm's 1.0), and on a bounce turns toward its home when the player is
  * 500 units away or more (MM3D's own test) or else by a random step scaled to 30 frames a second (STEP_30FPS);
- * EnBbfall_CheckForWall, EnBbfall_IsTouchingLava and EnBbfall_SetupSinkIntoLava are static (MM3D inlines them). */
+ * EnBbfall_CheckForWall, EnBbfall_IsTouchingLava and EnBbfall_SetupSinkIntoLava are static (MM3D inlines them).
+ * EnBbfall_Damage first updates the skeleton itself (MM3D's own: the damage animation, index 2, morphs back to flying
+ * once it ends) and inlines EnBbfall_SetupDown (static here), which plays the flying animation by index, sets the
+ * timer to 300 (mm's 200) and stores speed, timer, gravity and the flame's scale before the flame's opacity and acFlags
+ * (mm: opacity and acFlags right after the timer). */
 #include "game/actors/En_Bbfall/z_en_bbfall.h"
 
 extern "C" {
@@ -135,5 +139,39 @@ void EnBbfall_Fly(EnBbfall* self, PlayState* play) {
 
     self->actor.world.rot.y = self->actor.shape.rot.y;
     EnBbfall_PlaySfx(self);
+}
+
+static void EnBbfall_SetupDown(EnBbfall* self) {
+    FUN_00512ba4(&self->skelAnime, 0);
+    self->collider.base.atFlags |= AT_ON;
+    self->actor.speed = 2.0f;
+    self->timer = 300;
+    self->actor.gravity = -2.0f;
+    self->flameScaleY = 0.0f;
+    self->flameScaleX = 0.0f;
+    self->flameOpacity = 0;
+    self->collider.base.acFlags |= AC_ON;
+    Actor_PlaySfx(&self->actor, NA_SE_EN_BUBLE_DOWN);
+    self->actor.world.rot.y = self->actor.shape.rot.y;
+    self->actionFunc = EnBbfall_Down;
+}
+
+void EnBbfall_Damage(EnBbfall* self, PlayState* play) {
+    if (self->skelAnime.animation == BUBBLE_ANIM_DAMAGE) {
+        if (FUN_004cfab0(&self->skelAnime)) {
+            Animation_MorphToLoop(&self->skelAnime, BUBBLE_ANIM_FLYING, -2.0f);
+        }
+    } else if (self->skelAnime.animation == BUBBLE_ANIM_FLYING) {
+        FUN_004cfab0(&self->skelAnime);
+    }
+
+    Math_SmoothStepToF(&self->actor.speed, 0.0f, 1.0f, 0.5f, 0.0f);
+    if ((self->actor.bgCheckFlags & BGCHECKFLAG_GROUND) && (self->actor.speed < 0.1f)) {
+        if (EnBbfall_IsTouchingLava(self, play)) {
+            EnBbfall_SetupSinkIntoLava(self);
+        } else {
+            EnBbfall_SetupDown(self);
+        }
+    }
 }
 }

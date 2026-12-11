@@ -6,7 +6,8 @@
  * after a hit it calls FUN_00512adc with the collider's first element and whether the hit left the balloon whole
  * (arg2: false when it pops). EnEncount2_Popped spawns the explosion 40.0f above the balloon (mm 60.0f) and waits 45
  * frames (mm 30), and the inlined EnEncount2_InitEffects scales alphaFadeDelay by 3 / 2 and copies the position
- * through core registers.
+ * through core registers. EnEncount2_Update (NON_MATCHING) runs the CollisionCheck_SetOC copy FUN_002130a4, and its
+ * inlined EnEncount2_UpdateEffects scales the steps by 2 / 3 and fades the alpha by 7 (mm's 10).
  * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6).
  */
 #include "game/actors/En_Encount2/z_en_encount2.h"
@@ -79,6 +80,55 @@ static void EnEncount2_InitEffects(EnEncount2* self, Vec3f* pos, s16 fadeDelay) 
             effect->scale = (Rand_ZeroFloat(1.0f) * 0.5f) + 2.0f;
             return;
         }
+    }
+}
+#endif
+
+#ifdef NON_MATCHING
+// EnEncount2_Update: 37 words off (compiler: struct-vfp). In the inlined EnEncount2_UpdateEffects the game loads
+// pos.y and pos.z with one VLDM and pos.x on its own; armcc loads all three with one VLDM, and the registers differ.
+static void EnEncount2_UpdateEffects(EnEncount2* self, PlayState* play) {
+    s32 i;
+    EnEncount2Effect* effect = self->effects;
+
+    for (i = 0; i < ARRAY_COUNT(self->effects); i++, effect++) {
+        if (effect->isEnabled) {
+            effect->pos.x += effect->velocity.x * (2.0f / 3);
+            effect->pos.y += effect->velocity.y * (2.0f / 3);
+            effect->pos.z += effect->velocity.z * (2.0f / 3);
+            effect->velocity.x += effect->accel.x * (2.0f / 3);
+            effect->velocity.y += effect->accel.y * (2.0f / 3);
+            effect->velocity.z += effect->accel.z * (2.0f / 3);
+
+            if (effect->alphaFadeDelay != 0) {
+                effect->alphaFadeDelay--;
+            } else {
+                effect->alpha -= 7;
+                if (effect->alpha < 7) {
+                    effect->isEnabled = 0;
+                }
+            }
+        }
+    }
+}
+
+void EnEncount2_Update(Actor* thisx, PlayState* play) {
+    EnEncount2* self = (EnEncount2*)thisx;
+    s32 pad;
+
+    DECR(self->deathTimer);
+
+    self->dyna.actor.shape.rot.y = self->dyna.actor.world.rot.y;
+    Actor_SetFocus(&self->dyna.actor, 30.0f);
+    Actor_SetScale(&self->dyna.actor, self->scale);
+    self->actionFunc(self, play);
+    Actor_MoveWithGravity(&self->dyna.actor);
+    EnEncount2_UpdateEffects(self, play);
+
+    if (!self->isPopped) {
+        Collider_UpdateSpheresElement(&self->collider, 0, &self->dyna.actor);
+        CollisionCheck_SetAC(play, &play->colChkCtx, &self->collider.base);
+        FUN_002130a4(play, &play->colChkCtx, &self->collider.base);
     }
 }
 #endif

@@ -2,7 +2,9 @@
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_St/z_en_st.c.
  * Function body as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's: func_808A576C's
- * effect timers are 1.5 times mm's (the random ones rounded, x * 3.0f / 2.0f + 0.5f; the frozen one 120, mm's 80).
+ * effect timers are 1.5 times mm's (the random ones rounded, x * 3.0f / 2.0f + 0.5f; the frozen one 120, mm's 80);
+ * func_808A52A8's dust velocity is (0, 0.7, 2) (mm (0, 1, 4)) and its scale and step 60 and 30 (mm 100 and 40).
+ * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6).
  */
 #include "game/actors/En_St/z_en_st.h"
 
@@ -36,6 +38,43 @@ s32 func_808A576C(EnSt* self) {
 
     self->unk_31A = 1;
     return false;
+}
+#endif
+
+#ifdef NON_MATCHING
+// 19 words off: the game reaches sPrimColor as sEnvColor - 4 (function statics, one literal), which needs the unit's
+// .data from C; and armcc gives the float constants other VFP registers.
+void func_808A52A8(EnSt* self, PlayState* play) {
+    s32 pad;
+    Vec3f velocity;
+    Vec3f accel;
+    Vec3f pos;
+    Vec3f sp94;
+    s32 i;
+    s16 temp_s0 = (Rand_ZeroOne() - 0.5f) * 0x10000;
+    s32 rand;
+
+    CopyF32(&pos.y, &self->actor.floorHeight);
+
+    for (i = 0; i < 8; i++, temp_s0 += 0x1FFE) {
+        rand = (Rand_ZeroOne() * 4.0f) + 8.0f;
+
+        sp94.x = 0.0f;
+        sp94.y = (Rand_ZeroOne() * 0.2f) + 0.1f;
+        sp94.z = Rand_ZeroOne() + 1.0f;
+
+        Lib_Vec3f_TranslateAndRotateY(&gZeroVec3f, temp_s0, &sp94, &accel);
+
+        sp94.x = 0.0f;
+        sp94.y = 0.7f;
+        sp94.z = 2.0f;
+
+        Lib_Vec3f_TranslateAndRotateY(&gZeroVec3f, temp_s0, &sp94, &velocity);
+
+        pos.x = self->actor.world.pos.x + (2.0f * velocity.x);
+        pos.z = self->actor.world.pos.z + (2.0f * velocity.z);
+        func_800B0EB0(play, &pos, &velocity, &accel, &D_808A6E5C, &D_808A6E60, 60, 30, rand);
+    }
 }
 #endif
 }

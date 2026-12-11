@@ -6,6 +6,9 @@
  *   where mm compares curFrame with endFrame (an s16 there, an f32 here); the last frame comes from FUN_00240c08,
  *   which takes the skeleton, the animations are indices, and the changes go through Actor_ChangeAnimationByInfo2;
  * - CutsceneManager_IsNext and CutsceneManager_Queue take a second argument (0 and 1).
+ * - func_80B3AFB0 offers to talk when the player, within 100.0f, faces the Goron (yawDiff < 0x4000), where mm needs
+ *   the player between 50.0f and 100.0f, and offers with Actor_OfferTalk(100.0f) where mm calls
+ *   Actor_OfferTalkNearColChkInfoCylinder.
  * func_80B3B7E4 is static because MM3D inlines it. FUN_003cea40 is mm's func_80B3B5D4. */
 #include "game/actors/En_Gg2/z_en_gg2.h"
 
@@ -63,6 +66,22 @@ void func_80B3AE60(EnGg2* self, PlayState* play) {
                 Actor_ChangeAnimationByInfo2(&self->skelAnime, sEnGg2AnimationInfo, ENGG2_ANIM_0);
                 self->actionFunc = func_80B3AFB0;
                 break;
+        }
+    }
+}
+
+void func_80B3AFB0(EnGg2* self, PlayState* play) {
+    if (Actor_TalkOfferAccepted(&self->actor, &play->state)) {
+        self->unk_2F0 = 1;
+        self->actionFunc = func_80B3AE60;
+    } else {
+        Player* player = GET_PLAYER(play);
+        s16 yawDiff = ABS_ALT((s16)(self->actor.yawTowardsPlayer - player->actor.shape.rot.y - 0x8000));
+
+        if ((self->actor.xzDistToPlayer < 100.0f) && (yawDiff < 0x4000) &&
+            CHECK_FLAG_ALL(self->actor.flags, ACTOR_FLAG_REACT_TO_LENS)) {
+            Actor_OfferTalk(&self->actor, play, 100.0f);
+            self->actor.textId = 0xCE4;
         }
     }
 }

@@ -21,7 +21,25 @@ typedef struct EnTimeTag {
 void EnTimeTag_SoaringEngraving_Wait(EnTimeTag* self, PlayState* play);    // 0x287630
 void EnTimeTag_SoaringEngraving_GetSong(EnTimeTag* self, PlayState* play); // 0x343DBC
 
+void EnTimeTag_Diary_Wait(EnTimeTag* self, PlayState* play);                  // 0x25B0F4
+void EnTimeTag_Diary_TeachEvanSongSnippets(EnTimeTag* self, PlayState* play); // 0x3EB2E0
+
+void EnTimeTag_KickOut_Transition(EnTimeTag* self, PlayState* play);     // 0x586938
+void EnTimeTag_KickOut_WaitForTime(EnTimeTag* self, PlayState* play);    // 0x58C640
+void EnTimeTag_KickOut_WaitForTrigger(EnTimeTag* self, PlayState* play); // 0x25F4A4
+
 #define TIMETAG_SOARING_GET_SWITCH_FLAG(thisx) ((thisx)->params & 0x7F)
+#define TIMETAG_DIARY_TIMER(thisx) ((thisx)->home.rot.x)
+#define TIMETAG_DIARY_SONG(thisx) ((thisx)->home.rot.z)
+
+#define TIMETAG_KICKOUT_HOUR(thisx) ((thisx)->home.rot.x)
+#define TIMETAG_KICKOUT_MINUTE(thisx) ((thisx)->home.rot.y)
+#define TIMETAG_KICKOUT_GET_TEXT(thisx) (((thisx)->params >> 5) & 0xFF)
+
+typedef enum {
+    /* 0 */ TIMETAG_DIARY_SONG_EVAN_PART1,
+    /* 1 */ TIMETAG_DIARY_SONG_EVAN_PART2
+} TimeTagDiarySong;
 
 #ifdef __cplusplus
 }

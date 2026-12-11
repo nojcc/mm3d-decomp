@@ -110,13 +110,19 @@ extern CutsceneCamera sCutsceneCameraInfo; // 0x0078A8A4
 #define CS_CMD_ACTOR_CUE_463 463
 #define CS_CMD_ACTOR_CUE_103 103
 #define CS_CMD_ACTOR_CUE_115 115
+#define CS_CMD_ACTOR_CUE_120 120
+#define CS_CMD_ACTOR_CUE_450 450
 #define CS_CMD_ACTOR_CUE_116 116
 #define CS_CMD_ACTOR_CUE_124 124
+#define CS_CMD_ACTOR_CUE_503 503
+#define CS_CMD_ACTOR_CUE_475 475
 #define CS_CMD_ACTOR_CUE_504 504
 #define CS_CMD_ACTOR_CUE_480 480
 #define CS_CMD_ACTOR_CUE_133 133
 #define CS_CMD_ACTOR_CUE_527 527
+#define CS_CMD_ACTOR_CUE_532 532
 #define CS_CMD_ACTOR_CUE_511 511
+#define CS_CMD_ACTOR_CUE_556 556
 #define CS_CMD_ACTOR_CUE_564 564
 #define CS_CMD_ACTOR_CUE_567 567
 #define CS_CMD_ACTOR_CUE_569 569
@@ -146,7 +152,8 @@ extern CutsceneCamera sCutsceneCameraInfo; // 0x0078A8A4
 // cutscene, an index into the scene's CutsceneEntry list.
 typedef enum CutsceneId {
     /* -1 */ CS_ID_NONE = -1,
-    /* 0x7C */ CS_ID_GLOBAL_TALK = 0x7C
+    /* 0x7C */ CS_ID_GLOBAL_TALK = 0x7C,
+    /* 0x7D */ CS_ID_GLOBAL_DOOR
 } CutsceneId;
 
 // A scene's cutscene entry; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64cutscene.h.

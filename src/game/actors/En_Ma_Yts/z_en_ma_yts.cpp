@@ -158,4 +158,56 @@ void EnMaYts_DialogueHandler(EnMaYts* self, PlayState* play) {
             break;
     }
 }
+
+#ifdef NON_MATCHING
+// 2 words off: the game loads csCtx.curFrame into r3 and the cue's startFrame into r2; armcc swaps them (with the
+// comparison written mm's way round, 12 off). MM3D compares both tests the other way round, plays animation 22 for
+// cue 3 (mm: ENMATYS_ANIM_12), checks the end frame with FUN_004cfac0 and keeps the cue id as a u16.
+void EnMaYts_EndCreditsHandler(EnMaYts* self, PlayState* play) {
+    if (Cutscene_IsCueInChannel(play, CS_CMD_ACTOR_CUE_120)) {
+        s32 cueChannel = Cutscene_GetCueChannel(play, CS_CMD_ACTOR_CUE_120);
+
+        if (play->csCtx.actorCues[cueChannel]->startFrame == play->csCtx.curFrame) {
+            if (play->csCtx.actorCues[cueChannel]->id != sEnMaYtsCueId) {
+                sEnMaYtsCueId = play->csCtx.actorCues[cueChannel]->id;
+                self->endCreditsFlag = 0;
+                switch (play->csCtx.actorCues[cueChannel]->id) {
+                    case 1:
+                        self->hasBow = true;
+                        EnMaYts_ChangeAnim(self, ENMATYS_ANIM_0);
+                        break;
+
+                    case 2:
+                        self->hasBow = false;
+                        EnMaYts_ChangeAnim(self, ENMATYS_ANIM_2);
+                        break;
+
+                    case 3:
+                        self->hasBow = true;
+                        EnMaYts_ChangeAnim(self, ENMATYS_ANIM_22);
+                        break;
+
+                    case 4:
+                        self->hasBow = true;
+                        EnMaYts_ChangeAnim(self, ENMATYS_ANIM_20);
+                        break;
+
+                    default:
+                        break;
+                }
+            }
+        }
+
+        Cutscene_ActorTranslateAndYaw(&self->actor, play, cueChannel);
+        if ((sEnMaYtsCueId == 2) && (self->endCreditsFlag == 0) &&
+            FUN_004cfac0(&self->skelAnime, self->skelAnime.endFrame, 2.0f / 3)) {
+            self->endCreditsFlag++;
+            EnMaYts_ChangeAnim(self, ENMATYS_ANIM_5);
+        }
+    } else {
+        sEnMaYtsCueId = 99;
+        self->hasBow = true;
+    }
+}
+#endif
 }

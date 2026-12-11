@@ -9,6 +9,10 @@
  *   En_Ossan.
  * - EnTrt_ContinueShopping does not set the A button's action (mm's Interface_SetAButtonDoAction(play,
  *   DO_ACTION_DECIDE)) and reads the answer with Message_GetChoiceIndex() (mm's play->msgCtx.choiceIndex).
+ * - EnTrt_FaceShopkeeper holds CONTROLLER1 in a local `input`, as En_Sob1 does, and neither it nor the inlined
+ *   EnTrt_SetupTalkToShopkeeper sets the A button's action (mm's Interface_SetAButtonDoAction(play,
+ *   DO_ACTION_DECIDE)); EnTrt_FacingShopkeeperDialogResult, EnTrt_SetupTalkToShopkeeper and
+ *   EnTrt_SetCursorIndexFromNeutral are static (MM3D inlines them).
  */
 #include "game/actors/En_Trt/z_en_trt.h"
 
@@ -64,6 +68,73 @@ void EnTrt_ContinueShopping(EnTrt* self, PlayState* play) {
             item = self->items[self->cursorIndex];
             item->restockFunc(play, item);
             EnTrt_EndInteraction(play, self);
+        }
+    }
+}
+
+static void EnTrt_SetupTalkToShopkeeper(PlayState* play, EnTrt* self) {
+    self->actionFunc = EnTrt_TalkToShopkeeper;
+    Message_ContinueTextbox(play, self->talkOptionTextId);
+    self->stickLeftPrompt.isEnabled = false;
+    self->stickRightPrompt.isEnabled = false;
+}
+
+static s32 EnTrt_FacingShopkeeperDialogResult(EnTrt* self, PlayState* play) {
+    switch (Message_GetChoiceIndex()) {
+        case 0:
+            Audio_PlaySfx_MessageDecide();
+            EnTrt_SetupTalkToShopkeeper(play, self);
+            return true;
+
+        case 1:
+            Audio_PlaySfx_MessageCancel();
+            EnTrt_EndInteraction(play, self);
+            return true;
+
+        default:
+            return false;
+    }
+}
+
+static u8 EnTrt_SetCursorIndexFromNeutral(EnTrt* self, u8 shelfOffset) {
+    if (self->items[shelfOffset] != NULL) {
+        return shelfOffset;
+    }
+    return CURSOR_INVALID;
+}
+
+void EnTrt_FaceShopkeeper(EnTrt* self, PlayState* play) {
+    u8 talkState = Message_GetState(&play->msgCtx);
+    Input* input = CONTROLLER1(&play->state);
+    u8 cursorIndex;
+
+    if (self->cutsceneState == ENTRT_CUTSCENESTATE_WAITING) {
+        if (CutsceneManager_IsNext(self->csId, 0)) {
+            CutsceneManager_StartWithPlayerCsAndSetFlag(self->csId, &self->actor);
+            self->cutsceneState = ENTRT_CUTSCENESTATE_PLAYING;
+        } else {
+            CutsceneManager_Queue(self->csId, 1);
+        }
+    }
+    if (self->cutsceneState == ENTRT_CUTSCENESTATE_STOPPED) {
+        if (CutsceneManager_GetCurrentCsId() == CS_ID_GLOBAL_TALK) {
+            CutsceneManager_Stop(CS_ID_GLOBAL_TALK);
+        }
+        self->csId = self->lookForwardCutscene;
+        CutsceneManager_Queue(self->csId, 1);
+        self->cutsceneState = ENTRT_CUTSCENESTATE_WAITING;
+    } else if (talkState == TEXT_STATE_CHOICE) {
+        if (!EnTrt_TestEndInteraction(self, play, input)) {
+            if ((!Message_ShouldAdvance(play) || !EnTrt_FacingShopkeeperDialogResult(self, play)) &&
+                (self->stickAccumX > 0)) {
+                cursorIndex = EnTrt_SetCursorIndexFromNeutral(self, 2);
+                if (cursorIndex != CURSOR_INVALID) {
+                    self->cursorIndex = cursorIndex;
+                    self->actionFunc = EnTrt_LookToShelf;
+                    self->stickRightPrompt.isEnabled = false;
+                    Audio_PlaySfx(NA_SE_SY_CURSOR);
+                }
+            }
         }
     }
 }

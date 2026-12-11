@@ -15,11 +15,9 @@
 extern "C" {
 
 void EnMinislime_Disappear(EnMinislime* self, PlayState* play);
-void EnMinislime_GekkoThrow(EnMinislime* self, PlayState* play);        // 0x274670
 void EnMinislime_Fall(EnMinislime* self, PlayState* play);              // 0x556CE4
 void EnMinislime_SetupGrowAndShrink(EnMinislime* self);                 // 0x300BDC
 void EnMinislime_Bounce(EnMinislime* self, PlayState* play);            // 0x55AFF4
-void EnMinislime_MoveToGekko(EnMinislime* self, PlayState* play);       // 0x3BB2F4
 void EnMinislime_Idle(EnMinislime* self, PlayState* play);              // 0x5610CC
 void EnMinislime_GrowAndShrink(EnMinislime* self, PlayState* play);     // 0x55D094
 void EnMinislime_BreakFromBigslime(EnMinislime* self, PlayState* play); // 0x3067B4

@@ -58,12 +58,8 @@ typedef struct EnPeehat {
 #define NA_SE_EN_PIHAT_DAMAGE 0x10005BE  // SFX_FLAG folded in
 #define NA_SE_EN_PIHAT_LAND 0x10005BF    // SFX_FLAG folded in
 
-struct ColliderTrisInit;
-
-extern InitChainEntry sEnPeehatInitChain[];        // 0x006802F8, mm's sInitChain
-extern ColliderCylinderInit sEnPeehatCylinderInit; // 0x00680244, mm's sCylinderInit
-extern ColliderSphereInit sEnPeehatSphereInit;     // 0x0068027C, mm's sSphereInit
-extern struct ColliderTrisInit sEnPeehatTrisInit;  // 0x006802B4, mm's sTrisInit
+extern InitChainEntry sEnPeehatInitChain[];                         // 0x006802F8, mm's sInitChain
+extern struct ColliderTrisElementInit sEnPeehatTrisElementsInit[2]; // 0x00680344, mm's sTrisElementsInit
 
 #define OBJECT_PH_ANIM_000844 ((struct AnimationHeader*)3) // mm's object_ph_Anim_000844, an index
 #define OBJECT_PH_ANIM_0009C4 ((struct AnimationHeader*)0) // mm's object_ph_Anim_0009C4, an index

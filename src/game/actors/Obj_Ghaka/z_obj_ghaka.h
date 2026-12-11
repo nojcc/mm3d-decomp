@@ -16,12 +16,20 @@ typedef void (*ObjGhakaActionFunc)(struct ObjGhaka*, PlayState*);
 typedef struct ObjGhaka {
     /* 0x000 */ DynaPolyActor dyna;
     /* 0x20C */ ObjGhakaActionFunc actionFunc;
+    /* 0x210 */ char unk_210[0x8];
+    /* 0x218 */ s16 unk_168; // mm's name, after its offset there
+    /* 0x21A */ char unk_21A[0x2];
+    /* 0x21C */ void* model; // MM3D's
 } ObjGhaka;
+
+extern InitChainEntry sObjGhakaInitChain[]; // 0x0068A9C0, mm's D_80B3C96C
+extern Vec3f D_80B3C960;                    // 0x007ABB84
 
 void func_80B3C39C(ObjGhaka* self, PlayState* play); // 0x2EAB70
 void func_80B3C4E0(ObjGhaka* self, PlayState* play); // 0x2EAA88
 void func_80B3C624(ObjGhaka* self, PlayState* play); // 0x32DAC8
 void func_80B3C260(ObjGhaka* self);                  // 0x4095FC
+void ObjGhaka_Init(Actor* thisx, PlayState* play);   // 0x3DB9C4
 
 #ifdef __cplusplus
 }

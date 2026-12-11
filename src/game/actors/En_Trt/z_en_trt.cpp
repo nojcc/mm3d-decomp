@@ -5,7 +5,8 @@
  * MM3D inlines it. MM3D's CutsceneManager_Queue and CutsceneManager_IsNext take a second argument (1 and 0).
  * EnTrt_ResetItemPosition is static: MM3D inlines it into EnTrt_CanBuy.
  * EnTrt_IdleAwake waits 68 frames (mm's 45) and sets sleepSoundTimer to 15 (mm's 10), scaled for 30 frames a
- * second, and draws its timer from FUN_001f7488 (mm's Rand_S16Offset) times 3/2, rounded. EnTrt_GetMushroom closes
+ * second, and draws its timer from FUN_001f7488 (mm's Rand_S16Offset) times 3/2, rounded, as EnTrt_Surprised does,
+ * which also waits 45 frames (mm's 30) after the surprise. EnTrt_GetMushroom closes
  * the message window with FUN_001d17fc where mm sets msgMode to closing and stateTimer to 4;
  * EnTrt_SetupGetMushroomCutscene is static: MM3D inlines it.
  * EnTrt_SetupItemGiven also advances on TEXT_STATE_AWAITING_NEXT (mm: TEXT_STATE_DONE only).
@@ -410,6 +411,32 @@ void EnTrt_StartRedPotionConversation(EnTrt* self, PlayState* play) {
             }
             Message_StartTextbox(play, self->textId, &self->actor);
         }
+    }
+}
+
+void EnTrt_Surprised(EnTrt* self, PlayState* play) {
+    if (self->cutsceneState == ENTRT_CUTSCENESTATE_WAITING) {
+        if (CutsceneManager_IsNext(self->csId, 0)) {
+            CutsceneManager_StartWithPlayerCsAndSetFlag(self->csId, &self->actor);
+            self->cutsceneState = ENTRT_CUTSCENESTATE_PLAYING_SPECIAL;
+        } else {
+            CutsceneManager_Queue(self->csId, 1);
+        }
+    } else if (self->cutsceneState == ENTRT_CUTSCENESTATE_PLAYING_SPECIAL) {
+        if (DECR(self->timer) == 0) {
+            EnTrt_ChangeAnim(&self->skelAnime, sEnTrtAnimationInfo, TRT_ANIM_SURPRISED);
+            self->animIndex = TRT_ANIM_SURPRISED;
+            self->blinkFunc = EnTrt_OpenEyes2;
+            Actor_PlaySfx(&self->actor, NA_SE_EN_KOTAKE_SURPRISED);
+            self->timer = 45;
+            self->cutsceneState = ENTRT_CUTSCENESTATE_PLAYING;
+        }
+    } else if (DECR(self->timer) == 0) {
+        self->timer = FUN_001f7488(40, 20) * 3.0f / 2.0f + 0.5f;
+        EnTrt_ChangeAnim(&self->skelAnime, sEnTrtAnimationInfo, TRT_ANIM_HANDS_ON_COUNTER);
+        Message_StartTextbox(play, self->textId, &self->actor);
+        self->animIndex = TRT_ANIM_HANDS_ON_COUNTER;
+        self->actionFunc = EnTrt_TryToGiveRedPotionAfterSurprised;
     }
 }
 }

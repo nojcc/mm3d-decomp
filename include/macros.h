@@ -34,6 +34,7 @@
 // A time of day as the save holds it; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/macros.h.
 #define CLOCK_TIME(hr, min) (s32)(((hr) * 60 + (min)) * 0x10000 / (24 * 60))
 #define TIME_TO_HOURS_F(time) ((time) * (24.0f / 0x10000))
+#define TIME_TO_MINUTES_F(time) ((time) * ((24.0f * 60.0f) / 0x10000))
 #define CHECK_FLAG_ALL(flags, mask) (((flags) & (mask)) == (mask))
 #define BINANG_ADD(a, b) ((s16)(a + b))
 #define TRUNCF_BINANG(f) (s16)(s32)(f)

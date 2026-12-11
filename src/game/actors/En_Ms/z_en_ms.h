@@ -20,6 +20,7 @@ typedef struct EnMs {
 } EnMs;
 
 void EnMs_Talk(EnMs* self, PlayState* play); // 0x2B9848
+void EnMs_Wait(EnMs* self, PlayState* play); // 0x29A2C0
 
 #ifdef __cplusplus
 }

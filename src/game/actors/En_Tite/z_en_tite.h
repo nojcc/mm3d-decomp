@@ -31,10 +31,6 @@ typedef enum EnTiteBodyPart {
 #define ENTITE_BODYPART_MAX 9
 #define MASS_HEAVY 0xFE
 #define TATL_HINT_ID_BLUE_TEKTITE 0x46
-// mm's SurfaceMaterial values func_80893BCC tests.
-#define SURFACE_MATERIAL_DIRT 0
-#define SURFACE_MATERIAL_SAND 1
-#define SURFACE_MATERIAL_SNOW 14
 #define OBJECT_TITE_LIMB_MAX 10 // MM3D's skeleton has 10 limbs (mm's 25)
 #define BODYPART_NONE -1
 

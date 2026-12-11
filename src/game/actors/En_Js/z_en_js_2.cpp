@@ -8,7 +8,13 @@
  *   the game's `mov r0, #1` (armlink's --inline).
  * - func_80969400 is static: MM3D inlines it into EnJs_Destroy. It indexes its masksGivenOnMoon pointer where mm
  *   indexes gSaveContext.masksGivenOnMoon again, and clears the child's three bytes in one chained assignment (the
- *   game stores them last to first). */
+ *   game stores them last to first).
+ * - func_80969748 is here for the same reason (it calls func_809692A8 out of line). It reads the item action with
+ *   FUN_0046870c(play, 1) and no Message_GetState test first (mm tests TEXT_STATE_PAUSE_MENU), inlines
+ *   EnJs_TakeMask (static), unequips item itemAction - 6 (mm 4; MM3D numbers the items differently), and tests the
+ *   first mask range with itemAction <= PLAYER_IA_MASK_GIANT where mm has < PLAYER_IA_MASK_TRANSFORMATION_MIN; its
+ *   last test is an else of itemAction > PLAYER_IA_NONE, written itemAction < PLAYER_IA_NONE (mm a separate
+ *   itemAction <= PLAYER_IA_MINUS1). */
 #include "game/actors/En_Js/z_en_js.h"
 
 extern "C" {
@@ -52,4 +58,72 @@ void EnJs_Destroy(Actor* thisx, PlayState* play) {
     }
     FUN_001fd148(&self->skeleton.skelAnime);
 }
+
+#ifdef NON_MATCHING
+// func_80969748, with EnJs_TakeMask inlined: 23 words off, all of them self and itemAction swapped (the game keeps self
+// in r4 and itemAction in r5).
+static void EnJs_TakeMask(s32 itemActions, s32 childType) {
+    u8* masksGivenOnMoon = gCommonData.masksGivenOnMoon;
+    s32 temp = 0;
+
+    if ((childType >= 0) && (childType < 9)) {
+        itemActions -= PLAYER_IA_MASK_MIN;
+        childType *= 3;
+        if (itemActions < 8) {
+            masksGivenOnMoon[childType] |= 1 << itemActions;
+            masksGivenOnMoon[temp] |= 1 << itemActions;
+            return;
+        }
+
+        itemActions -= 8;
+        childType++;
+        temp++;
+        if (itemActions < 8) {
+            masksGivenOnMoon[childType] |= 1 << itemActions;
+            masksGivenOnMoon[temp] |= 1 << itemActions;
+            return;
+        }
+
+        itemActions -= 8;
+        childType++;
+        temp++;
+        if (itemActions < 6) {
+            masksGivenOnMoon[childType] |= 1 << itemActions;
+            masksGivenOnMoon[temp] |= 1 << itemActions;
+        }
+    }
+}
+
+void func_80969748(EnJs* self, PlayState* play) {
+    s32 itemAction;
+    Player* player = GET_PLAYER(play);
+
+    FUN_004cfab0(&self->skeleton.skelAnime);
+    Math_SmoothStepToS(&self->actor.world.rot.y, self->actor.yawTowardsPlayer, 6, 0x1838, 0x64);
+    self->actor.shape.rot.y = self->actor.world.rot.y;
+    itemAction = FUN_0046870c(play, 1);
+
+    if (itemAction != PLAYER_IA_NONE) {
+        self->actionFunc = func_80969898;
+    }
+    if (itemAction > PLAYER_IA_NONE) {
+        Message_CloseTextbox(play);
+        if ((itemAction >= PLAYER_IA_MASK_MIN) && (itemAction <= PLAYER_IA_MASK_GIANT)) {
+            EnJs_TakeMask(itemAction, ENJS_GET_TYPE(&self->actor));
+            Inventory_UnequipItem(itemAction - 6);
+            if (!func_809692A8(ENJS_GET_TYPE(&self->actor))) {
+                player->actor.textId = 0x2212;
+            } else {
+                player->actor.textId = 0x2213;
+            }
+        } else if ((itemAction >= PLAYER_IA_MASK_TRANSFORMATION_MIN) && (itemAction <= PLAYER_IA_MASK_MAX)) {
+            player->actor.textId = 0x2211;
+        } else {
+            player->actor.textId = 0x2210;
+        }
+    } else if (itemAction < PLAYER_IA_NONE) {
+        Message_ContinueTextbox(play, 0x2216);
+    }
+}
+#endif
 }

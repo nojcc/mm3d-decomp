@@ -9,6 +9,8 @@
  * func_809C5BF4 reads the current frame through FUN_004d19ec, compares unk_2F4 with D_809C6100 - 1 where mm
  * compares D_809C6100 with unk_2F4 + 1, and tests D_809C6100 >= 6 where mm tests > 5. mm's file-level
  * D_809C6100 and D_809C6104 are PlayState's.
+ * func_809C5408 (NON_MATCHING) compares the squared distance with SQ(4.0f) where mm compares its sqrtf with 4.0f;
+ * func_809C5524 is static (MM3D inlines it).
  */
 #include "game/actors/En_Bom_Bowl_Man/z_en_bom_bowl_man.h"
 
@@ -22,6 +24,35 @@ static void func_809C53A4(EnBomBowlMan* self) {
     self->unk_29C = 3;
     self->actionFunc = func_809C5408;
 }
+
+#ifdef NON_MATCHING
+// 8 words off: in the distance test armcc swaps the VFP registers of x - 1350.0f and z + 1800.0f.
+static void func_809C5524(EnBomBowlMan* self, PlayState* play) {
+    self->actor.textId = 0x730;
+    if (!CHECK_WEEKEVENTREG(WEEKEVENTREG_85_02)) {
+        self->actor.textId = 0x72F;
+    }
+    EnBomBowlMan_ChangeAnim(self, ENBOMBOWLMAN_ANIM_TALK_HANDS_ON_HIPS, 1.0f);
+    Message_StartTextbox(play, self->actor.textId, &self->actor);
+    self->actionFunc = func_809C5598;
+}
+
+void func_809C5408(EnBomBowlMan* self, PlayState* play) {
+    s32 pad[2];
+    Player* player = GET_PLAYER(play);
+
+    Math_SmoothStepToS(&self->actor.world.rot.y, Math_Vec3f_Yaw(&self->actor.world.pos, &player->actor.world.pos), 1,
+                       0x1388, 0);
+    Math_SmoothStepToS(&player->actor.shape.rot.y, Math_Vec3f_Yaw(&player->actor.world.pos, &self->actor.world.pos), 1,
+                       0x1388, 0);
+    player->actor.world.rot.y = player->actor.shape.rot.y;
+    Math_ApproachF(&self->actor.world.pos.x, 1350.0f, 0.3f, 2.0f);
+    Math_ApproachF(&self->actor.world.pos.z, -1800.0f, 0.3f, 2.0f);
+    if ((SQ(self->actor.world.pos.x - 1350.0f) + SQ(self->actor.world.pos.z + 1800.0f)) < SQ(4.0f)) {
+        func_809C5524(self, play);
+    }
+}
+#endif
 
 void func_809C5310(EnBomBowlMan* self, PlayState* play) {
     Player* player = GET_PLAYER(play);

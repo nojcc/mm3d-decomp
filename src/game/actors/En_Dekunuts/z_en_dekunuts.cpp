@@ -9,7 +9,8 @@
  * inlines func_808BD3B4, func_808BDCF0, func_808BE294 and func_808BDF60 (static here): func_808BDCF0 sets unk_190 to
  * 120 (mm's 80) and func_808BDF60 to 3 (mm's 2), both play their animations by index, and func_808BE294's color filter
  * is 160 strong (mm's 255) for 21 frames (the damage animation's last frame). func_808BD8D8 inlines func_808BDA08
- * (static here), which plays the spit animation by index (FUN_0050f550). */
+ * (static here), which plays the spit animation by index (FUN_0050f550).
+ * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6). */
 #include "game/actors/En_Dekunuts/z_en_dekunuts.h"
 
 extern "C" {
@@ -188,4 +189,31 @@ void func_808BE3FC(EnDekunuts* self, PlayState* play) {
         }
     }
 }
+
+#ifdef NON_MATCHING
+// 18 words off: the game reaches mm's two function-local colors as one address (env, prim at env - 4) in the unit's
+// .data, which this file doesn't place yet (they are externs here), and orders the y + 18 load around that. MM3D
+// spawns the flower with its own id and Actor_Spawn's last argument (1), and passes model indices to the bursts.
+void func_808BE4D4(EnDekunuts* self, PlayState* play) {
+    s32 pad;
+    Vec3f sp40;
+
+    if (FUN_004cfab0(&self->skelAnime)) {
+        CopyF32(&sp40.x, &self->actor.world.pos.x);
+        sp40.y = self->actor.world.pos.y + 18.0f;
+        CopyF32(&sp40.z, &self->actor.world.pos.z);
+        EffectSsDeadDb_Spawn(play, &sp40, &gZeroVec3f, &gZeroVec3f, &D_808BEF90, &D_808BEF94, 200, 0, 13);
+        SoundSource_PlaySfxAtFixedWorldPos(play, &self->actor.world.pos, 11, NA_SE_EN_EXTINCT);
+        sp40.y = self->actor.world.pos.y + 10.0f;
+        EffectSsHahen_SpawnBurst(play, &sp40, 3.0f, 0, 12, 3, 15, HAHEN_OBJECT_DEFAULT, 10, -1);
+        Item_DropCollectibleRandom(play, &self->actor, &self->actor.world.pos, 0xE0);
+        Actor_Spawn(&play->actorCtx, play, ACTOR_OBJ_ETCETERA_MM3D, self->actor.home.pos.x, self->actor.home.pos.y,
+                    self->actor.home.pos.z, 0, self->actor.home.rot.y, 0,
+                    DEKU_FLOWER_PARAMS(DEKU_FLOWER_TYPE_PINK_WITH_INITIAL_BOUNCE), 1);
+        EffectSsHahen_SpawnBurst(play, &self->actor.home.pos, 6.0f, 0, 6, 2, 15, OBJECT_DEKUNUTS_MM3D, 10,
+                                 DEKU_SCRUB_FLOWER_FRAGMENT_DL);
+        Actor_Kill(&self->actor);
+    }
+}
+#endif
 }

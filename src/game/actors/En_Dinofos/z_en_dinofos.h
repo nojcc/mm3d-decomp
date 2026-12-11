@@ -73,7 +73,9 @@ typedef struct EnDinofos {
 } EnDinofos;
 
 #define DINOFOS_COLLIDER_FIRE_START_INDEX 6
-#define NA_SE_EN_RIZA_DEAD 0x1000495     // MM3D's id
+#define NA_SE_EN_RIZA_DEAD 0x1000495 // MM3D's id
+#define NA_SE_EN_RIZA_ATTACK 0x1000492
+#define NA_SE_EN_RIZA_YELL 0x1000762     // MM3D's: EnDinofos_IntroCutsceneYell's, where mm plays NA_SE_EN_RIZA_ATTACK
 #define NA_SE_EN_GERUDOFT_DOWN 0x10004E2 // MM3D's id
 #define NA_SE_EN_DODO_J_FIRE 0x100046A   // MM3D's id, flag folded in
 
@@ -97,6 +99,7 @@ void EnDinofos_SetupIdle(EnDinofos* self);                                // 0x3
 void EnDinofos_Die(EnDinofos* self, PlayState* play);                     // 0x5538D8
 void EnDinofos_PlayCutscene(EnDinofos* self, PlayState* play);            // 0x3E5E04
 void EnDinofos_Stunned(EnDinofos* self, PlayState* play);                 // 0x5648A0
+void EnDinofos_Dodge(EnDinofos* self, PlayState* play);                   // 0x40FA80
 
 #ifdef __cplusplus
 }

@@ -98,4 +98,31 @@ void EnPr2_Attack(EnPr2* self, PlayState* play) {
         }
     }
 }
+
+void EnPr2_HandleYaw(EnPr2* self, s16 targetYRot) {
+    s16 yawDiff = targetYRot - self->actor.world.rot.y;
+
+    if (yawDiff > 10000) {
+        yawDiff = 10000;
+    } else if (yawDiff < -10000) {
+        yawDiff = -10000;
+    }
+
+    Math_ApproachF(&self->actor.world.pos.y, self->waypointPos.y, 0.3f, 5.0f);
+
+    if (fabsf(self->actor.world.pos.y - self->waypointPos.y) > 10.0f) {
+        Math_SmoothStepToS(&self->actor.world.rot.x,
+                           Math_Vec3f_Pitch(&self->actor.world.pos, &self->waypointPos) * 0.3f, 20, 0x1388, 0x1F4);
+    } else {
+        Math_SmoothStepToS(&self->actor.world.rot.x, 0, 20, 0x1388, 0x1F4);
+    }
+
+    if (fabsf(self->actor.world.rot.y - targetYRot) < 30.0f) {
+        Math_ApproachZeroF(&self->slowLimbYaw, 0.5f, 20.0f);
+    } else {
+        Math_ApproachF(&self->slowLimbYaw, yawDiff, 0.5f, 3000.0f);
+    }
+
+    Math_SmoothStepToS(&self->actor.world.rot.y, targetYRot, 1, 0x7D0, 300);
+}
 }

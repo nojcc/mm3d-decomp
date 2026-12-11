@@ -16,11 +16,42 @@ typedef void (*EnDnoActionFunc)(struct EnDno*, PlayState*);
 typedef struct EnDno {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ EnDnoActionFunc actionFunc;
-    /* 0x1FC */ char unk_1FC[0xC44];
+    /* 0x1FC */ SkelAnime skelAnime;
+    /* 0x284 */ char unk_284[0x4];
+    /* 0x288 */ ColliderCylinder collider;
+    /* 0x2E0 */ char unk_2E0[0xA98];
+    /* 0xD78 */ s32 animIndex;
+    /* 0xD7C */ char unk_D7C[0x80];
+    /* 0xDFC */ u16 unk_3B0; // mm's names, after their offsets there
+    /* 0xDFE */ char unk_DFE[0x36];
+    /* 0xE34 */ s8 unk_44E;
+    /* 0xE35 */ char unk_E35[0x3];
+    /* 0xE38 */ s16 unk_452;
+    /* 0xE3A */ char unk_E3A[0x2];
+    /* 0xE3C */ f32 unk_454;
     /* 0xE40 */ s32 getItemId;
+    /* 0xE44 */ char unk_E44[0xC];
+    /* 0xE50 */ u8 cueId;
 } EnDno;
 
-void func_80A72598(EnDno* self, PlayState* play); // 0x4AEC38
+#define NA_SE_EV_CLOSE_AMBRELLA 0x10003B4
+
+#define EN_DNO_GET_RACE_STARTED_SWITCH_FLAG(thisx) (((thisx)->params >> 7) & 0x7F)
+
+#define EN_DNO_ANIM_START_RACE_START 0
+#define EN_DNO_ANIM_CLOSE_PARASOL 7
+#define EN_DNO_ANIM_IDLE 13
+#define EN_DNO_ANIM_IDLE_WITH_CANDLE 14
+#define EN_DNO_ANIM_SHOCK_START 17
+#define EN_DNO_ANIM_SHOCK_LOOP 18
+
+extern AnimationSpeedInfo sEnDnoAnimationSpeedInfo[]; // 0x00673C98, mm's sAnimationSpeedInfo
+
+void func_80A72438(EnDno* self, PlayState* play);                                 // 0x4C44C8
+void func_80A72598(EnDno* self, PlayState* play);                                 // 0x4AEC38
+void func_80A732C8(EnDno* self, PlayState* play);                                 // 0x559204
+s32 EnDno_ActorPathing_UpdateActorInfo(PlayState* play, ActorPathing* actorPath); // 0x418B18
+void EnDno_Update(Actor* thisx, PlayState* play);                                 // 0x396960
 
 #ifdef __cplusplus
 }

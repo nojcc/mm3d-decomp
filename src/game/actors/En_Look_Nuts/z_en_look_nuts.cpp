@@ -11,8 +11,9 @@
  * (shape.rot.y = world.rot.y) and only moves on once he also faces the player (world.rot.y == yawTowardsPlayer) or
  * eventTimer runs out; its EnLookNuts_SetupSendPlayerToSpawn (static: MM3D inlines it) plays D_0067C81C looping (mm:
  * gDekuPalaceGuardWalkAnim once). EnLookNuts_Init is context: it keeps the handles together in the file's data, as the
- * game reads them from the first one's address. It lacks MM3D's spawnIndex override (from a field of the actor, when
- * the scene's value is in a range).
+ * game reads them from the first one's address. In EnLookNuts_Init MM3D takes spawnIndex from the actor's csId byte
+ * when it is set and the player stands between 160 and 310 high, tests switchFlag >= 0 (mm: > SWITCH_FLAG_NONE) and
+ * sets bit 3 of unk_020 after the face animations.
  */
 #include "game/actors/En_Look_Nuts/z_en_look_nuts.h"
 
@@ -80,8 +81,8 @@ static DamageTable sDamageTable = {
 };
 
 #ifdef NON_MATCHING
-// Context: keeps the handles together in the file's data. Not matched: MM3D's spawnIndex override is missing, and the
-// game inlines EnLookNuts_SetupPatrol here.
+// 25 words off: the game loads the 0x20DC literal for GET_PLAYER before the flags update, so the params block below
+// uses r1 where this uses r0. Also context: it keeps the handles together in the file's data.
 void EnLookNuts_Init(Actor* thisx, PlayState* play) {
     EnLookNuts* self = (EnLookNuts*)thisx;
 
@@ -95,11 +96,19 @@ void EnLookNuts_Init(Actor* thisx, PlayState* play) {
     self->pathIndex = LOOKNUTS_GET_PATH_INDEX(&self->actor);
     self->switchFlag = LOOKNUTS_GET_SWITCH_FLAG(&self->actor);
     self->spawnIndex = LOOKNUTS_GET_SPAWN_INDEX(&self->actor);
+    {
+        Player* player = GET_PLAYER(play);
+
+        if ((self->actor.csId != CS_ID_NONE) && (player != NULL) && (player->actor.world.pos.y >= 160.0f) &&
+            (player->actor.world.pos.y < 310.0f)) {
+            self->spawnIndex = self->actor.csId;
+        }
+    }
 
     if (self->switchFlag == LOOKNUTS_SWITCH_FLAG_NONE) {
         self->switchFlag = SWITCH_FLAG_NONE;
     }
-    if ((self->switchFlag > SWITCH_FLAG_NONE) && Flags_GetSwitch(play, self->switchFlag)) {
+    if ((self->switchFlag >= 0) && Flags_GetSwitch(play, self->switchFlag)) {
         Actor_Kill(&self->actor);
         return;
     }
@@ -112,6 +121,7 @@ void EnLookNuts_Init(Actor* thisx, PlayState* play) {
     FUN_004e7848(&self->actor, play, &self->skelAnime, gDekuPalaceGuardSkel, gDekuPalaceGuardDigAnim, self->jointTable,
                  self->morphTable, DEKU_PALACE_GUARD_LIMB_MAX);
     SkelAnime_SetFaceAnimations(self->unk_630, &self->skelAnime, 0, -1, -1);
+    self->actor.unk_020[0] |= 8;
     self->state = PALACE_GUARD_PATROLLING;
     EnLookNuts_SetupPatrol(self);
 }

@@ -167,8 +167,9 @@ typedef struct Actor {
     /* 0x119 */ char unk_119[0x1];
     /* 0x11A */ uint16_t textId; // the message a check or a talk opens
     /* 0x11C */ s16 freezeTimer;
-    /* 0x11E */ uint16_t colorFilterTimer; // the N64 game's +0x10E
-    /* 0x120 */ char unk_120[0x6];
+    /* 0x11E */ uint16_t colorFilterTimer;  // the N64 game's +0x10E
+    /* 0x120 */ uint32_t colorFilterParams; // the N64 game's +0x110 (u16); its 0xC000 is 0xC00000 here
+    /* 0x124 */ char unk_124[0x2];
     /* 0x126 */ uint8_t dropFlag;     // DROPFLAG_*: what Item_DropCollectibleRandom drops; the N64 game's +0x11E
     /* 0x127 */ uint8_t hintId;       // TATL_HINT_ID_*; the N64 game's +0x11F
     /* 0x128 */ struct Actor* parent; // set if spawned as a child
@@ -217,6 +218,28 @@ typedef struct SkelAnime {
     /* 0x80 */ SkelJoint* jointTable; // limbCount joints, posed in the update, read by the draw
     /* 0x84 */ SkelJoint* unk_84;     // a second joint table
 } SkelAnime;                          // size = 0x88 (at least)
+
+// From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64actor.h.
+typedef enum NpcTrackingMode {
+    /* 0 */ NPC_TRACKING_PLAYER_AUTO_TURN,
+    /* 1 */ NPC_TRACKING_NONE,
+    /* 2 */ NPC_TRACKING_HEAD_AND_TORSO,
+    /* 3 */ NPC_TRACKING_HEAD,
+    /* 4 */ NPC_TRACKING_FULL_BODY
+} NpcTrackingMode;
+
+// From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64actor.h; the same layout in MM3D (EnMaYto_Update).
+typedef struct NpcInteractInfo {
+    /* 0x00 */ s16 talkState;
+    /* 0x02 */ s16 trackingMode;
+    /* 0x04 */ s16 autoTurnTimer;
+    /* 0x06 */ s16 autoTurnState;
+    /* 0x08 */ Vec3s headRot;
+    /* 0x0E */ Vec3s torsoRot;
+    /* 0x14 */ f32 yOffset;
+    /* 0x18 */ Vec3f trackPos;
+    /* 0x24 */ char unk_24[0x4];
+} NpcInteractInfo; // size = 0x28
 
 // An NPC's face and blink timer; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/face_change.h.
 typedef struct FaceChange {
@@ -362,15 +385,23 @@ typedef struct AnimationSpeedInfo {
 #define ACTOR_EN_MINIDEATH 0x37 // mm's 0x44 (EnMinideath_SwarmFollower)
 #define ACTOR_EN_HGO 0x1E0      // mm's 0x251 (func_80C06D90's search)
 #define ACTOR_EN_ELF 0x10
-#define ACTOR_ITEM_ETCETERA 0x5A  // mm's 0x80
-#define ACTOR_EN_SW 0x40          // mm's 0x50
-#define ACTOR_EN_MKK 0xFF         // mm's 0x164
-#define ACTOR_EN_CLEAR_TAG 0x73   // mm's 0xA2
-#define ACTOR_BG_INGATE 0x77      // mm's 0xA7 (EnBigokuta_IsNearSwampBoat)
-#define ACTOR_EN_TEST3 0xF4       // mm's 0x1A1
-#define ACTOR_EN_TEST 0x01        // mm's 0x01 (EnFall_MoonsTear_Fall's spawn)
-#define ACTOR_OBJ_OSHIHIKI 0x54   // mm's 0x7A
-#define ACTOR_EN_ELFORG 0x145     // mm's 0x1B0
+#define ACTOR_EN_ARROW 0xF
+#define ACTOR_EN_BOOM 0x1E       // mm's 0x20 (func_800BC270)
+#define ACTOR_ARMS_HOOK 0x32     // mm's 0x3D (func_800BC270)
+#define ACTOR_ITEM_ETCETERA 0x5A // mm's 0x80
+#define ACTOR_EN_SW 0x40         // mm's 0x50
+#define ACTOR_EN_MKK 0xFF        // mm's 0x164
+#define ACTOR_EN_BAT 0xF6        // mm's 0x15B
+#define ACTOR_EN_FU 0x80         // mm's 0x0B5
+#define ACTOR_EN_CLEAR_TAG 0x73  // mm's 0xA2
+#define ACTOR_BG_GORON_OYU 0x18E // MM3D's id (ObjGhaka_Init)
+#define ACTOR_BG_INGATE 0x77     // mm's 0xA7 (EnBigokuta_IsNearSwampBoat)
+#define ACTOR_EN_TEST3 0xF4      // mm's 0x1A1
+#define ACTOR_EN_TEST 0x01       // mm's 0x01 (EnFall_MoonsTear_Fall's spawn)
+#define ACTOR_OBJ_OSHIHIKI 0x54  // mm's 0x7A
+#define ACTOR_EN_ELFORG 0x145    // mm's 0x1B0
+#define ACTOR_EN_RAIL_SKB 0x1A1
+#define ACTOR_BG_IKANA_DHARMA 0x202
 #define ACTOR_OBJ_KINOKO 0x1CA    // mm's 0x23B
 #define ACTOR_OBJ_ICE_POLY 0x63   // mm's 0x8E
 #define ACTOR_OBJ_ICEBLOCK 0xDF   // mm's 0x143
@@ -397,6 +428,7 @@ typedef struct AnimationSpeedInfo {
 #define ACTOR_FLAG_LOCK_ON_DISABLED (1 << 27) // cannot be locked onto
 
 #define TATL_HINT_ID_ARMOS 0x13
+#define TATL_HINT_ID_IGOS_DU_IKANA 0x16
 #define TATL_HINT_ID_LEEVER 0x47
 #define TATL_HINT_ID_STALCHILD 0x55
 #define TATL_HINT_ID_OCTOROK 0x42
@@ -450,6 +482,7 @@ typedef struct DynaPolyActor {
 #define ACTORCAT_MISC 8
 #define ACTORCAT_BOSS 9
 #define ACTORCAT_DOOR 10
+#define ACTORCAT_CHEST 11
 
 // Actor.attentionRangeType: how far away the actor can be targeted or talked to; from zeldaret/mm (CC0-1.0),
 // commit c632c7afa7c1, include/z64actor.h.
