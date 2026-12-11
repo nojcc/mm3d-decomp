@@ -346,6 +346,7 @@ regenerate them yourself after changing the function table, the symbols or
 | Run every check | `tools/docker-build.sh python3 tools/check.py` |
 | Format everything | `tools/docker-build.sh python3 tools/check.py --fix --quick` |
 | Find near matches for some C | `tools/docker-build.sh python3 tools/near_match.py <file.c>` |
+| Why open functions are still open, and shared near-miss causes | `python3 tools/attempt_causes.py [--groups]` |
 | Regenerate the source-location files and code layout | `python3 tools/source_locations.py && python3 tools/code_layout.py` |
 | Regenerate the runtime-library page and the progress categories | `python3 tools/runtime_library.py && python3 tools/progress_categories.py` |
 

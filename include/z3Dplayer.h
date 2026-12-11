@@ -201,7 +201,7 @@ typedef struct Player {
     /* 0x11E30 */ f32 speedXZ;
     /* 0x11E34 */ s16 yaw; // what DynaPolyActor_TransformCarriedActor turns with a rotating platform
     /* 0x11E36 */ char unk_11E36[0x4];
-    /* 0x11E3A */ u8 meleeWeaponAnimation; // PLAYER_MWA_*; mm's is an s8
+    /* 0x11E3A */ s8 meleeWeaponAnimation; // PLAYER_MWA_*; the game reads it signed (LDRSB), as mm declares it
     /* 0x11E3B */ char unk_11E3B[0x11];
     /* 0x11E4C */ union {
         s8 actionVar1;

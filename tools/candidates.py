@@ -35,14 +35,17 @@ pairing, each column of the CSV:
   imms       how many of the immediates of MOV, MVN, CMP, CMN and the logical operations agree, of
              the larger side's count: the constants the instruction shape drops
   placed     the counterpart is already placed at another MM3D address (a match under its name)
+  fits       another unmatched game function fits the counterpart better (its address)
 
 A counterpart counts as found when the name agrees, or the ratio is at least FOUND_RATIO, or
-it is at least WEAK_RATIO with two more agreeing calls, constants or the file. Two things undo
+it is at least WEAK_RATIO with two more agreeing calls, constants or the file. Three things undo
 a find that is neither exact nor by name: fewer than half the immediates agreeing below a ratio
-of IMM_RATIO with at most one agreeing call, and a counterpart already placed elsewhere below
-PLACED_RATIO. Over every run's attempts before the checks were added, the two undid 15 of the 38
-pairings a skip later called mislabeled (another function, or another copy) and 7 of the 278
-that matched. The shape alone (immediates and offsets masked) says little about a short
+of IMM_RATIO with at most one agreeing call; a counterpart already placed elsewhere below
+PLACED_RATIO; and another unmatched game function fitting the same counterpart better (a counterpart
+is one function; `fits`). Over every run's attempts before the first two were added, they undid 15 of
+the 38 pairings a skip later called mislabeled (another function, or another copy) and 7 of the 278
+that matched. Over runs 1 to 14, the third undid 22 of the 66 wrong pairings the first two let
+through, and 15 of the 1,090 pairings that matched, scored as they stood before the match. The shape alone (immediates and offsets masked) says little about a short
 function; two agreeing calls say more than its constants, which MM3D changes (its frame counts). The list is
 ranked: blocked rows last; above them, rows already tried (a near miss, then a skip, gate or block as the
 function's last logged outcome) below every untried row; then found first, exact before the rest, then by expected
@@ -407,6 +410,7 @@ def cmd_rank(args):
             index[s].append(a)
     index = {s: v for s, v in index.items() if len(v) <= MAX_DF}
     best = {}
+    owner = {}
     ncomp = 0
     for project, rel, _p in sources():
         for name, size, raw, words, masked, consts, callees in compiled(project, rel):
@@ -443,8 +447,18 @@ def cmd_rank(args):
                 ):
                     found = False
                 score = (found, ev["exact"], r + 0.03 * extra)
+                key = (project, rel, name)
+                if key not in owner or score[2] > owner[key][0]:
+                    owner[key] = (score[2], a)
                 if a not in best or score > best[a][0]:
                     best[a] = (score, project, rel, name, size, ev)
+    # One counterpart, one function: a find neither exact nor by name is undone when another unmatched game
+    # function fits the same counterpart better.
+    for a, ((found, exact, sc), project, rel, name, size, ev) in list(best.items()):
+        other = owner[(project, rel, name)][1]
+        ev["fits"] = other if other != a else None
+        if found and other != a and not (exact or ev["name"]):
+            best[a] = ((False, exact, sc), project, rel, name, size, ev)
     import callgraph
 
     rates = band_rates({r["address"]: r["code"] for r in callgraph.load_table()})
@@ -467,6 +481,8 @@ def cmd_rank(args):
                 evid.append("immediates %d of %d" % ev["imms"])
             if ev["placed"]:
                 evid.append("counterpart placed elsewhere")
+            if ev["fits"]:
+                evid.append("counterpart fits %08x better" % ev["fits"])
             rows.append(
                 (
                     a in blocked,

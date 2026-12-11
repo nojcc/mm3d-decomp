@@ -46,8 +46,6 @@ void FUN_00222064(struct Actor* actor, struct PlayState* play, SkelAnime* skelAn
 void func_0048E654(void** model);                             // 0x48E7AC
 void Actor_PlaySeq_FlaggedMusicBoxHouse(struct Actor* actor); // 0x4B1588
 void Actor_SetFocus(struct Actor* actor, f32 height);         // 0x3C3C4C
-s32 Actor_TrackPlayer(struct PlayState* play, struct Actor* actor, Vec3s* headRot, Vec3s* torsoRot,
-                      Vec3f focusPos); // 0x54AA94
 void ActorShape_Init(ActorShape* shape, f32 yOffset, ActorShadowFunc shadowDraw, f32 shadowScale);
 void ActorShadow_Draw(struct Actor* actor, struct Lights* lights, struct PlayState* play, s32 arg3, Color_RGBA8* color);
 void func_800BBFB0(struct PlayState* play, Vec3f* position, f32 arg2, s32 arg3, s16 arg4, s16 scaleStep,
@@ -920,6 +918,24 @@ void FUN_0043f288(struct PlayState* play, struct Actor* actor, MtxF* mtx, Vec3f 
 
 #ifdef __cplusplus
 }
+
+// A Vec3f passed by value the way the game passes one to Actor_TrackPlayer: every caller (34 call sites) copies
+// it to its stack through core registers and passes the copy's address. armcc passes a class with a destructor
+// that way (the C++ ABI for the ARM architecture), where a plain Vec3f goes in s0-s2; a function taking a class
+// parameter needs C++ linkage, as armcc b82 stops with an internal fault on one declared extern "C"
+// (docs/compiler.md, Vec3f by value).
+struct Vec3fArg : Vec3f {
+    Vec3fArg(const Vec3f& v) {
+        CopyF32(&x, &v.x);
+        CopyF32(&y, &v.y);
+        CopyF32(&z, &v.z);
+    }
+    ~Vec3fArg() {
+    }
+};
+
+s32 Actor_TrackPlayer(struct PlayState* play, struct Actor* actor, Vec3s* headRot, Vec3s* torsoRot,
+                      Vec3fArg focusPos); // 0x54AA94
 #endif
 
 #endif
