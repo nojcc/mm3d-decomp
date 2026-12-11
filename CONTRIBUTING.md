@@ -136,6 +136,12 @@ open the repository folder after `python3 compile.py --setup`.
   duration does not follow it (`EnTrt_NodOff`'s 3 is 6 in MM3D, and the eye index it tests
   against is 3 where mm's is 2).
 
+  Where the game scales a float at run time (two multiplies, by 2.0f and then by 1/3,
+  `0x3EAAAAAB`), write it as one expression, `x * 2.0f / 3.0f` (as `Math_StepToF` does). The
+  fast floating-point mode turns `/ 3.0f` into a multiply by 1/3, giving the game's two
+  multiplies. Grouping `2.0f / 3.0f`, as in `x *= 2.0f / 3.0f`, folds to one constant and
+  does not match.
+
 ### Step 3. Match it
 
 ```bash
