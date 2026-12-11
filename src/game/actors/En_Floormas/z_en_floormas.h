@@ -60,6 +60,7 @@ void func_808D1458(EnFloormas* self, PlayState* play); // 0x2525C8
 void func_808D1650(EnFloormas* self, PlayState* play); // 0x2742D8
 void func_808D0CE4(EnFloormas* self);                  // 0x303C60
 void func_808D108C(EnFloormas* self);                  // 0x30AB4C
+void func_808D0B50(EnFloormas* self, PlayState* play); // 0x56F5FC
 
 #ifdef __cplusplus
 }

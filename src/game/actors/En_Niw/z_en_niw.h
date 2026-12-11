@@ -50,7 +50,8 @@ typedef struct EnNiw {
     /* 0x1F8 */ SkelAnime skelAnime;
     /* 0x280 */ char unk_280[0x3FC];
     /* 0x67C */ EnNiwActionFunc actionFunc;
-    /* 0x680 */ char unk_680[0x4];
+    /* 0x680 */ s16 unkTimer24C;
+    /* 0x682 */ s16 unkTimer24E;
     /* 0x684 */ union {
         s16 hopTimer;        // every 3 frames while running/idling
         s16 swimRippleTimer; // how often swimming cucco spawns ripples
@@ -71,7 +72,9 @@ typedef struct EnNiw {
     /* 0x6BC */ char unk_6BC[0x2];
     /* 0x6BE */ s16 niwState;
     /* 0x6C0 */ s16 attackNiwCount;
-    /* 0x6C2 */ char unk_6C2[0x6];
+    /* 0x6C2 */ s16 unk292;
+    /* 0x6C4 */ char unk_6C4[0x2];
+    /* 0x6C6 */ s16 unkToggle296;
     /* 0x6C8 */ s16 unk298;
     /* 0x6CA */ s16 isRunningRight; // toggle (direction cucco is turning while running)
     /* 0x6CC */ s16 nextAnimIndex;

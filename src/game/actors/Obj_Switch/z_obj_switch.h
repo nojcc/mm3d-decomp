@@ -85,10 +85,12 @@ void ObjSwitch_CrystalSwitchOff(ObjSwitch* self, PlayState* play);              
 void ObjSwitch_CrystalSwitchTurnOn(ObjSwitch* self, PlayState* play);             // 0x3EC90C
 void ObjSwitch_CrystalSwitchOn(ObjSwitch* self, PlayState* play);                 // 0x288F00
 void ObjSwitch_CrystalSwitchTurnOff(ObjSwitch* self, PlayState* play);            // 0x3EC990
-void ObjSwitch_LargeFloorSwitchUpInit(ObjSwitch* self);                           // 0x4185FC
-void ObjSwitch_LargeFloorSwitchUp(ObjSwitch* self, PlayState* play);              // 0x314C24
-void ObjSwitch_LargeFloorSwitchDown(ObjSwitch* self, PlayState* play);            // 0x2D24D0
-void ObjSwitch_LargeFloorSwitchRiseUp(ObjSwitch* self, PlayState* play);          // 0x314D10
+void FUN_004b00f0(ObjSwitch* self);                     // 0x4B00F0 (mm's ObjSwitch_CrystalSwitchTurnOnInit)
+void FUN_004b0100(ObjSwitch* self);                     // 0x4B0100 (mm's ObjSwitch_CrystalSwitchTurnOffInit)
+void ObjSwitch_LargeFloorSwitchUpInit(ObjSwitch* self); // 0x4185FC
+void ObjSwitch_LargeFloorSwitchUp(ObjSwitch* self, PlayState* play);     // 0x314C24
+void ObjSwitch_LargeFloorSwitchDown(ObjSwitch* self, PlayState* play);   // 0x2D24D0
+void ObjSwitch_LargeFloorSwitchRiseUp(ObjSwitch* self, PlayState* play); // 0x314D10
 
 #ifdef __cplusplus
 }

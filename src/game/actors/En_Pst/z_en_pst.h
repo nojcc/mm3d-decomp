@@ -15,10 +15,18 @@ typedef void (*EnPstActionFunc)(struct EnPst*, PlayState*);
 
 typedef struct EnPst {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x1B8];
+    /* 0x1F8 */ char unk_1F8[0x15C];
+    /* 0x354 */ EnPstActionFunc actionFunc;
+    /* 0x358 */ char unk_358[0x58];
     /* 0x3B0 */ u8 scheduleResult;
-    /* 0x3B1 */ char unk_3B1[0xB];
+    /* 0x3B1 */ char unk_3B1[0x3];
+    /* 0x3B4 */ MsgScript* msgScript;
+    /* 0x3B8 */ s32 msgScriptPos;
     /* 0x3BC */ u16 stateFlags;
+    /* 0x3BE */ char unk_3BE[0x6];
+    /* 0x3C4 */ MsgScriptCallback msgScriptCallback;
+    /* 0x3C8 */ char unk_3C8[0x8];
+    /* 0x3D0 */ s32 isLetterToKafeiDeposited;
 } EnPst;
 
 typedef enum {
@@ -27,9 +35,34 @@ typedef enum {
     /* 2 */ POSTBOX_SCH_CHECKED_BY_POSTMAN
 } PostboxScheduleResult;
 
+typedef enum PostboxParam {
+    /* 0 */ POSTBOX_SOUTH_UPPER_CLOCKTOWN,
+    /* 1 */ POSTBOX_NORTH_CLOCKTOWN,
+    /* 2 */ POSTBOX_EAST_UPPER_CLOCKTOWN,
+    /* 3 */ POSTBOX_EAST_LOWER_CLOCKTOWN,
+    /* 4 */ POSTBOX_SOUTH_LOWER_CLOCKTOWN
+} PostboxParam;
+
+#define WEEKEVENTREG_DEPOSITED_LETTER_TO_KAFEI_SOUTH_UPPER_CLOCKTOWN PACK_WEEKEVENTREG_FLAG(27, 0x02)
+#define WEEKEVENTREG_DEPOSITED_LETTER_TO_KAFEI_NORTH_CLOCKTOWN PACK_WEEKEVENTREG_FLAG(27, 0x04)
+#define WEEKEVENTREG_DEPOSITED_LETTER_TO_KAFEI_EAST_UPPER_CLOCKTOWN PACK_WEEKEVENTREG_FLAG(27, 0x08)
+#define WEEKEVENTREG_DEPOSITED_LETTER_TO_KAFEI_EAST_LOWER_CLOCKTOWN PACK_WEEKEVENTREG_FLAG(27, 0x10)
+#define WEEKEVENTREG_DEPOSITED_LETTER_TO_KAFEI_SOUTH_LOWER_CLOCKTOWN PACK_WEEKEVENTREG_FLAG(27, 0x20)
+#define WEEKEVENTREG_POSTMAN_CHECKED_SOUTH_UPPER_CLOCKTOWN PACK_WEEKEVENTREG_FLAG(27, 0x40)
+#define WEEKEVENTREG_POSTMAN_CHECKED_NORTH_CLOCKTOWN PACK_WEEKEVENTREG_FLAG(27, 0x80)
+#define WEEKEVENTREG_POSTMAN_CHECKED_EAST_UPPER_CLOCKTOWN PACK_WEEKEVENTREG_FLAG(28, 0x01)
+#define WEEKEVENTREG_POSTMAN_CHECKED_EAST_LOWER_CLOCKTOWN PACK_WEEKEVENTREG_FLAG(28, 0x02)
+#define WEEKEVENTREG_POSTMAN_CHECKED_SOUTH_LOWER_CLOCKTOWN PACK_WEEKEVENTREG_FLAG(28, 0x04)
+#define WEEKEVENTREG_LETTER_TO_KAFEI_SENT_IN_TIME PACK_WEEKEVENTREG_FLAG(91, 0x04)
+#define WEEKEVENTREG_LETTER_TO_KAFEI_SENT_LATE PACK_WEEKEVENTREG_FLAG(91, 0x08)
+
 extern ScheduleScript* sEnPstScheduleScripts[]; // 0x00681BE4, mm's sScheduleScripts
+extern MsgScript D_00681AA4[];                  // 0x00681AA4: one of mm's msg scripts (which one is not known)
 
 void EnPst_FollowSchedule(EnPst* self, PlayState* play); // 0x3B5240
+void EnPst_Talk(EnPst* self, PlayState* play);           // 0x52F0A0
+// MM3D only: clears the player's s16 at 0x12AEA when it holds actorId.
+void FUN_0059c4f0(Player* player, s16 actorId); // 0x59C4F0
 
 #ifdef __cplusplus
 }

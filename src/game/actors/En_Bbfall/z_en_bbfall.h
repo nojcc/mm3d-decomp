@@ -32,6 +32,10 @@ typedef struct EnBbfall {
 #define NA_SE_EN_BUBLEFALL_APPEAR 0x1000685
 #define NA_SE_EN_BUBLE_MOUTH 0x1000531    // SFX_FLAG folded in
 #define NA_SE_EN_BUBLEFALL_FIRE 0x1000537 // SFX_FLAG folded in, as mm's call subtracts it
+#define NA_SE_EN_BUBLE_DOWN 0x1000535
+
+#define BUBBLE_ANIM_FLYING ((struct AnimationHeader*)0) // mm's gBubbleFlyingAnim, an index
+#define BUBBLE_ANIM_DAMAGE ((struct AnimationHeader*)2) // an index
 
 // MM3D's conversion of a step per frame at 20 frames a second to one at 30, rounded away from zero.
 #define STEP_30FPS(x) (((x) > 0) ? (s32)((x) * 2.0f / 3.0f + 0.5f) : (s32)((x) * 2.0f / 3.0f - 0.5f))
@@ -39,6 +43,8 @@ typedef struct EnBbfall {
 void EnBbfall_Emerge(EnBbfall* self, PlayState* play); // 0x270134
 void EnBbfall_Fly(EnBbfall* self, PlayState* play);    // 0x55F5EC
 void EnBbfall_SetupWaitForPlayer(EnBbfall* self);      // 0x30BA08
+void EnBbfall_Down(EnBbfall* self, PlayState* play);   // 0x24C6B4
+void EnBbfall_Damage(EnBbfall* self, PlayState* play); // 0x278B8C
 
 #ifdef __cplusplus
 }

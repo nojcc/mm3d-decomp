@@ -3,7 +3,10 @@
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/effects/ovl_Effect_Ss_En_Ice/z_eff_ss_en_ice.c and
  * its header. Function body as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's: a
  * flying piece lives 15 frames (mm 10) and a normal one its life times 1.5, rounded (20 to 30 frames a second), and
- * after either branch Init stores FUN_00231cb0(play, 0, 1, 48, -1) in the effect's unk_68 and 1 in its unk_6C. */
+ * after either branch Init stores FUN_00231cb0(play, 0, 1, 48, -1) in the effect's unk_68 and 1 in its unk_6C.
+ * EffectSsEnIce_UpdateFlying tests life against 14 (mm 9), tests colorFilterParams & 0xC00000 (MM3D's field is a u32;
+ * mm's u16 & 0xC000), sums with FUN_001ee1dc (Math_Vec3f_Sum), and with no actor sets life to 8 after accel.y and
+ * velocity.y (mm before them). */
 #include "global.h"
 
 extern "C" {
@@ -100,5 +103,32 @@ u32 EffectSsEnIce_Init(PlayState* play, u32 index, EffectSs* self, void* initPar
     self->unk_68 = FUN_00231cb0(play, 0, 1, 48, -1);
     self->unk_6C = 1;
     return 1;
+}
+
+void EffectSsEnIce_UpdateFlying(PlayState* play, u32 index, EffectSs* self) {
+    s16 rand;
+
+    if ((self->actor != NULL) && (self->actor->update != NULL)) {
+        if ((self->life >= 14) && (self->actor->colorFilterTimer != 0) &&
+            !(self->actor->colorFilterParams & 0xC00000)) {
+            FUN_001ee1dc(&self->actor->world.pos, &self->vec, &self->pos);
+            self->life++;
+        } else if (self->life == 14) {
+            self->accel.x = Math_SinS(Math_Vec3f_Yaw(&self->actor->world.pos, &self->pos)) * (Rand_ZeroOne() + 1.0f);
+            self->accel.z = Math_CosS(Math_Vec3f_Yaw(&self->actor->world.pos, &self->pos)) * (Rand_ZeroOne() + 1.0f);
+            self->accel.y = -1.5f;
+            self->velocity.y = 5.0f;
+        }
+    } else {
+        self->actor = NULL;
+        if (self->life >= 14) {
+            rand = Rand_CenteredFloat(0xFFFF);
+            self->accel.x = Math_SinS(rand) * (Rand_ZeroOne() + 1.0f);
+            self->accel.z = Math_CosS(rand) * (Rand_ZeroOne() + 1.0f);
+            self->accel.y = -1.5f;
+            self->velocity.y = 5.0f;
+            self->life = 8;
+        }
+    }
 }
 }

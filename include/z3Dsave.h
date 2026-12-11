@@ -85,11 +85,14 @@ typedef struct SaveData {
     /* 0x1228 */ uint32_t highScores[7]; // mm's saveInfo.highScores; the bank's balance (EnGinkoMan_Stamp)
     /* 0x1244 */ char unk_1244[0x4];
     /* 0x1248 */ uint8_t weekEventReg[100]; // flag n is byte n / 8, bit n % 8
-    /* 0x12AC */ char unk_12AC[0x21];
+    /* 0x12AC */ uint8_t unk_12AC;          // MM3D's flags; func_80BE8AAC (EnBaisen) tests 0x02 to change its dialogue
+    /* 0x12AD */ char unk_12AD[0x20];
     /* 0x12CD */ uint8_t unk_12CD; // MM3D's flags; func_80B5CD40 (EnOt) sets 0x02 after the seahorse's first talk
     /* 0x12CE */ char unk_12CE[0xA4];
     /* 0x1372 */ int8_t bombersCaughtNum; // the Bombers caught in the hide-and-seek (mm's saveInfo.bombersCaughtNum)
-    /* 0x1373 */ char unk_1373[0x171];
+    /* 0x1373 */ char unk_1373[0x16];
+    /* 0x1389 */ uint8_t spiderHouseMaskOrder[6]; // mm's saveInfo.spiderHouseMaskOrder: the fence's mask code
+    /* 0x138F */ char unk_138F[0x155];
     /* 0x14E4 */ ScheduleEventState scheduleEvents[64]; // by ScheduleEvent
     /* 0x17E4 */ char unk_17E4[0xC0];
     /* 0x18A4 */ uint16_t scheduleSteps[122]; // by ScheduleStep: SCHEDULE_STEP_*
@@ -287,6 +290,7 @@ typedef enum WeekEventRegHorseRaceState {
 #define WEEKEVENTREG_19_20 PACK_WEEKEVENTREG_FLAG(19, 0x20)
 #define WEEKEVENTREG_20_20 PACK_WEEKEVENTREG_FLAG(20, 0x20)
 #define WEEKEVENTREG_20_40 PACK_WEEKEVENTREG_FLAG(20, 0x40)
+#define WEEKEVENTREG_23_04 PACK_WEEKEVENTREG_FLAG(23, 0x04)
 #define WEEKEVENTREG_23_08 PACK_WEEKEVENTREG_FLAG(23, 0x08)
 #define WEEKEVENTREG_23_10 PACK_WEEKEVENTREG_FLAG(23, 0x10)
 #define WEEKEVENTREG_24_10 PACK_WEEKEVENTREG_FLAG(24, 0x10)
@@ -335,6 +339,8 @@ typedef enum WeekEventRegHorseRaceState {
 #define WEEKEVENTREG_62_02 PACK_WEEKEVENTREG_FLAG(62, 0x02)
 #define WEEKEVENTREG_62_10 PACK_WEEKEVENTREG_FLAG(62, 0x10)
 #define WEEKEVENTREG_KICKOUT_WAIT PACK_WEEKEVENTREG_FLAG(63, 0x01)
+#define WEEKEVENTREG_86_01 PACK_WEEKEVENTREG_FLAG(86, 0x01)
+#define WEEKEVENTREG_KICKOUT_TIME_PASSED PACK_WEEKEVENTREG_FLAG(63, 0x02)
 #define WEEKEVENTREG_62_20 PACK_WEEKEVENTREG_FLAG(62, 0x20)
 #define WEEKEVENTREG_62_40 PACK_WEEKEVENTREG_FLAG(62, 0x40)
 #define WEEKEVENTREG_63_08 PACK_WEEKEVENTREG_FLAG(63, 0x08)
@@ -355,6 +361,7 @@ typedef enum WeekEventRegHorseRaceState {
 #define WEEKEVENTREG_90_02 PACK_WEEKEVENTREG_FLAG(90, 0x02)
 #define WEEKEVENTREG_CLEARED_GREAT_BAY_TEMPLE PACK_WEEKEVENTREG_FLAG(55, 0x80)
 #define WEEKEVENTREG_CLEARED_STONE_TOWER_TEMPLE PACK_WEEKEVENTREG_FLAG(52, 0x20)
+#define WEEKEVENTREG_RECEIVED_ROOM_KEY PACK_WEEKEVENTREG_FLAG(75, 0x10)
 #define WEEKEVENTREG_75_20 PACK_WEEKEVENTREG_FLAG(75, 0x20)
 #define WEEKEVENTREG_58_80 PACK_WEEKEVENTREG_FLAG(58, 0x80)
 #define WEEKEVENTREG_CLEARED_SNOWHEAD_TEMPLE PACK_WEEKEVENTREG_FLAG(33, 0x80)
@@ -385,5 +392,7 @@ typedef enum WeekEventRegHorseRaceState {
 extern CommonData gCommonData; // 0x007751D8
 
 #define WEEKEVENTREG_GATEKEEPER_OPENED_GORON_SHRINE PACK_WEEKEVENTREG_FLAG(88, 0x40)
+#define WEEKEVENTREG_ATTENDED_MAYOR_MEETING PACK_WEEKEVENTREG_FLAG(60, 0x08)
+#define WEEKEVENTREG_88_08 PACK_WEEKEVENTREG_FLAG(88, 0x08)
 
 #endif

@@ -25,6 +25,8 @@ typedef void (*EnHintSkbActionFunc)(struct EnHintSkb*, PlayState*);
 
 // The skeleton's index of gStalchildSitLaughAnim, which skelAnime.animation holds where mm holds the animation.
 #define STALCHILD_ANIM_SIT_LAUGH ((struct AnimationHeader*)15)
+// The skeleton's index of gStalchildAttackAnim (func_80C2003C).
+#define STALCHILD_ANIM_ATTACK ((struct AnimationHeader*)3)
 
 typedef struct EnHintSkb {
     /* 0x000 */ Actor actor;
@@ -59,6 +61,7 @@ void func_80C2016C(EnHintSkb* self, PlayState* play); // 0x4280C0
 void func_80C204F0(EnHintSkb* self, PlayState* play); // 0x35CEFC
 void func_80C20334(EnHintSkb* self, PlayState* play); // 0x3CF698
 void func_80C20590(EnHintSkb* self, PlayState* play); // 0x3CF900
+void func_80C2069C(EnHintSkb* self, PlayState* play); // 0x427F60
 void func_80C2077C(EnHintSkb* self, PlayState* play); // 0x47E9EC
 void func_80C208D0(EnHintSkb* self, PlayState* play); // 0x3FC070
 void func_80C21468(EnHintSkb* self, PlayState* play); // 0x4E9E94

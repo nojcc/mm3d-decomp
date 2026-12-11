@@ -25,6 +25,7 @@ typedef struct EnGg2 {
     /* 0xCA4 */ s16 csId;
     /* 0xCA6 */ char unk_CA6[0x8];
     /* 0xCAE */ s16 animIndex;
+    /* 0xCB0 */ u8 unk_2F0;
 } EnGg2;
 
 typedef enum EnGg2Animation {

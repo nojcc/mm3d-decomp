@@ -47,6 +47,7 @@ typedef struct EnRd {
 #define EN_RD_ACTION_IDLE 0
 #define EN_RD_ACTION_STUNNED 1
 #define EN_RD_ACTION_WALKING_TO_PLAYER_OR_RELEASING_GRAB 4
+#define EN_RD_ACTION_STANDING_UP 5
 #define EN_RD_ACTION_CROUCHING 6
 #define EN_RD_ACTION_ATTEMPTING_PLAYER_STUN 7
 #define EN_RD_ACTION_CLAPPING_DANCE 15
@@ -84,6 +85,7 @@ void EnRd_SetupIdle(EnRd* self);                                                
 void EnRd_EndPirouetteWhenPlayerIsClose(EnRd* self, PlayState* play);                // 0x45DB18
 void EnRd_SetupWalkToPlayer(EnRd* self, PlayState* play);                            // 0x4A4550
 void EnRd_EndClappingOrSquattingDanceWhenPlayerIsClose(EnRd* self, PlayState* play); // 0x4A4688
+void EnRd_StandUp(EnRd* self, PlayState* play);                                      // 0x36587C
 
 #ifdef __cplusplus
 }

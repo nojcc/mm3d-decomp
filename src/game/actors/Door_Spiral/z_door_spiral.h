@@ -1,0 +1,46 @@
+// A spiral staircase. From zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
+// src/overlays/actors/ovl_Door_Spiral/z_door_spiral.h, as far as the functions in this directory read it.
+#ifndef MM3D_Z_DOOR_SPIRAL_H
+#define MM3D_Z_DOOR_SPIRAL_H
+
+#include "global.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+struct DoorSpiral;
+
+typedef void (*DoorSpiralActionFunc)(struct DoorSpiral*, PlayState*);
+
+#define DOOR_GET_TRANSITION_ID(thisx) ((u16)(thisx)->params >> 10)
+
+typedef struct DoorSpiral {
+    /* 0x000 */ Actor actor;
+    /* 0x1F8 */ u8 shouldClimb;
+    /* 0x1F9 */ u8 type;
+    /* 0x1FA */ u8 direction;
+    /* 0x1FB */ u8 unk147;
+    /* 0x1FC */ u8 unk148;
+    /* 0x1FD */ s8 objectSlot;
+    /* 0x1FE */ s16 unk14A;
+    /* 0x200 */ DoorSpiralActionFunc actionFunc;
+} DoorSpiral;
+
+// mm's SpiralInfo; MM3D's entry is 6 bytes, with unk_0B and unk_0C at 0x4 and 0x5.
+typedef struct SpiralInfo {
+    /* 0x0 */ char unk_00[0x4];
+    /* 0x4 */ u8 unk_0B;
+    /* 0x5 */ u8 unk_0C;
+} SpiralInfo; // size = 0x6
+
+extern SpiralInfo sSpiralInfoTable[]; // 0x0066A9F8
+
+void func_809A2FF8(DoorSpiral* self, PlayState* play); // 0x58C2FC
+void func_809A3098(DoorSpiral* self, PlayState* play); // 0x57D20C
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif

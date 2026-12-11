@@ -27,6 +27,11 @@ struct EnToto;
 typedef s32 (*EnTotoTalkFunc)(struct EnToto*, PlayState*);
 typedef void (*EnTotoActionFunc)(struct EnToto*, PlayState*);
 
+#define WIND_FISH_PLAYED_HUMAN (1 << 0)
+#define WIND_FISH_PLAYED_DEKU (1 << 1)
+#define WIND_FISH_PLAYED_ZORA (1 << 2)
+#define WIND_FISH_PLAYED_GORON (1 << 3)
+
 #define ENTOTO_HELPED_GORMAN \
     (CHECK_WEEKEVENTREG(WEEKEVENTREG_HELPED_GORMAN_DAY_1) || CHECK_WEEKEVENTREG(WEEKEVENTREG_HELPED_GORMAN_DAY_2))
 
@@ -54,7 +59,7 @@ typedef struct EnToto {
     /* 0x9CC */ u8 actionFuncIndex;
     /* 0x9CD */ u8 timer;
     /* 0x9CE */ s8 csId;
-    /* 0x9CF */ char unk_9CF[0x1];
+    /* 0x9CF */ u8 windFishFormsPlayed;
     /* 0x9D0 */ u8 animIndex;
     /* 0x9D1 */ char unk_9D1[0x1];
     /* 0x9D2 */ u8 shouldCancelSoundCheck;
@@ -62,15 +67,20 @@ typedef struct EnToto {
     /* 0x9D4 */ EnTotoSpeakData* speakData;
     /* 0x9D8 */ PlayerOverrideInputEntry overrideInputEntry;
     /* 0x9E0 */ Actor* spotlights;
+    /* 0x9E4 */ char unk_9E4[0x1F4];
+    /* 0xBD8 */ u32 unk_BD8; // MM3D's: set with windFishFormsPlayed, in another bit order
 } EnToto;
 
 extern EnTotoSpeakData sSoundCheckSpeakData[];
 extern EnTotoSpotlight sSpotlightList[4];
+extern u8 sSpotlightIndexToForm[4];
 extern u16 sOcarinaActionWindFishPrompts[];
 extern EnTotoTalkFunc sTalkStateSetupFuncs[];
 extern EnTotoTalkFunc sTalkStateHandlerFuncs[];
 extern EnTotoActionFunc sActionSetupFuncs[];
 extern struct AnimationHeader* sTalkSittingAnimations[];
+
+s32 EnToto_SetupTalk_InitWindFishPlayback(EnToto* self, PlayState* play); // 0x4ABA80
 
 #ifdef __cplusplus
 }

@@ -15,6 +15,7 @@
 #define PLAYER_BODYPART_HEAD 7
 // Player.doorType: the door the player stands at; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64player.h.
 #define PLAYER_DOORTYPE_TALKING -1
+#define PLAYER_DOORTYPE_STAIRCASE 4
 
 // The player's look in first person and with an aimed item (Player_UpdateLook).
 #define PLAYER_STATE_FLAGS_1 0x11DB0 // u32
@@ -66,6 +67,12 @@ typedef enum PlayerMask {
 // commit c632c7afa7c1, include/z64player.h, as far as it is used.
 #define PLAYER_IA_MINUS1 -1
 #define PLAYER_IA_NONE 0
+// MM3D's item action numbers for the masks (mm's PLAYER_IA_MASK_MIN, PLAYER_IA_MASK_GIANT,
+// PLAYER_IA_MASK_TRANSFORMATION_MIN and PLAYER_IA_MASK_MAX); the item is the action less 6 (mm 4).
+#define PLAYER_IA_MASK_MIN 60
+#define PLAYER_IA_MASK_GIANT 79
+#define PLAYER_IA_MASK_TRANSFORMATION_MIN 80
+#define PLAYER_IA_MASK_MAX 83
 #define PLAYER_IA_BOTTLE_EMPTY 0x15
 #define PLAYER_IA_BOTTLE_GOLD_DUST 0x1B
 
@@ -87,6 +94,7 @@ typedef struct PlayerOverrideInputEntry {
 #define PLAYER_CSACTION_END 6
 #define PLAYER_CSACTION_18 18
 #define PLAYER_CSACTION_19 19
+#define PLAYER_CSACTION_21 21
 #define PLAYER_CSACTION_WAIT 7
 #define PLAYER_CSACTION_9 9
 #define PLAYER_CSACTION_68 68
@@ -116,13 +124,16 @@ typedef struct PlayerOverrideInputEntry {
 #define PLAYER_STATE2_20000000 (1 << 29)
 #define PLAYER_STATE3_400 (1 << 10)
 #define PLAYER_STATE3_1000 (1 << 12)
+#define PLAYER_STATE3_80000 (1 << 19)
 #define PLAYER_STATE3_400000 (1 << 22)
 #define PLAYER_STATE3_1000000 (1 << 24)
+#define PLAYER_STATE3_20000000 (1 << 29)
 #define PLAYER_STATE3_HOSTILE_LOCK_ON (1 << 31)
 
 // From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64player.h: RespawnData.playerParams.
 #define PLAYER_START_MODE_GROTTO 4
 #define PLAYER_START_MODE_OWL 6
+#define PLAYER_START_MODE_F 15
 #define PLAYER_PARAMS(startBgCamIndex, initMode) ((startBgCamIndex & 0xFF) | ((initMode & 0xF) << 8))
 
 // From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64player.h: PlayerShield.
@@ -143,7 +154,9 @@ typedef struct Player {
     /* 0x8E4 */ Actor* heldActor;
     /* 0x8E8 */ char unk_8E8[0x2C];
     /* 0x914 */ s8 doorType; // PLAYER_DOORTYPE_*
-    /* 0x915 */ char unk_915[0x3];
+    /* 0x915 */ s8 doorDirection;
+    /* 0x916 */ char unk_916[0x1];
+    /* 0x917 */ s8 doorNext; // used with spiral staircase
     /* 0x918 */ Actor* doorActor;
     /* 0x91C */ s16 getItemId; // GI_*; GI_MAX while a bottle is held out (EnTest5_HandleBottleAction)
     /* 0x91E */ char unk_91E[0x2];
@@ -168,12 +181,15 @@ typedef struct Player {
     /* 0x11DB8 */ u32 stateFlags3; // PLAYER_STATE3_*
     /* 0x11DBC */ char unk_11DBC[0xC];
     /* 0x11DC8 */ Actor* tatlActor;
-    /* 0x11DCC */ char unk_11DCC[0x3];
+    /* 0x11DCC */ s16 tatlTextId;
+    /* 0x11DCE */ s8 unk_11DCE; // MM3D's: a cutscene id set with tatlTextId (CS_ID_GLOBAL_TALK when unset; EnYb_Update)
     /* 0x11DCF */ u8 exchangeItemAction; // PLAYER_IA_*: the item being shown
     /* 0x11DD0 */ Actor* talkActor;      // mm's talkActor: the actor the player talks to
     /* 0x11DD4 */ char unk_11DD4[0x18];
     /* 0x11DEC */ f32 closestSecretDistSq;
-    /* 0x11DF0 */ char unk_11DF0[0x3C];
+    /* 0x11DF0 */ char unk_11DF0[0x2C];
+    /* 0x11E1C */ f32 unk_AC0; // mm's name (ObjKendoKanban_Settled sets it)
+    /* 0x11E20 */ char unk_11E20[0xC];
     /* 0x11E2C */ u16 unk_ACC; // mm's unk_ACC (func_800B7128 reads a halfword)
     /* 0x11E2E */ char unk_11E2E[0x2];
     /* 0x11E30 */ f32 speedXZ;
@@ -194,7 +210,9 @@ typedef struct Player {
     /* 0x11EC6 */ u8 textboxBtnCooldownTimer; // mm's is an s8
     /* 0x11EC7 */ char unk_11EC7[0x10D];
     /* 0x11FD4 */ MtxF shieldMf;
-    /* 0x12004 */ char unk_12004[0x58];
+    /* 0x12004 */ char unk_12004[0x4C];
+    /* 0x12050 */ u8 unk_D57; // mm's (func_800BC270)
+    /* 0x12051 */ char unk_12051[0xB];
     /* 0x1205C */ s8 invincibilityTimer;
     /* 0x1205D */ char unk_1205D[0x3];
 } Player;

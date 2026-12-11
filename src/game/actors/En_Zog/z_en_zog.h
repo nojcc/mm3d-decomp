@@ -48,6 +48,7 @@ typedef struct EnZog {
     /* 0xCDE */ s16 unk_322;
     /* 0xCE0 */ s16 unk_324;
     /* 0xCE4 */ EnZogActionFunc actionFunc;
+    /* 0xCE8 */ u8 unk_CE8; // not in mm; func_80B9451C sets it when the Song of Healing is played in a mask
 } EnZog;
 
 void func_80B93310(Actor* thisx, struct Lights* mapper, PlayState* play); // 0x49507C
@@ -58,6 +59,7 @@ void func_80B94D0C(EnZog* self, PlayState* play);                         // 0x5
 
 void func_80B93A48(EnZog* self, PlayState* play); // 0x2EEBDC
 void func_80B9451C(EnZog* self, PlayState* play); // 0x3C0364
+void func_80B943C0(EnZog* self, PlayState* play); // 0x3EB494
 void func_80B94E34(EnZog* self, PlayState* play); // 0x57D9DC
 void func_80B948A8(EnZog* self, PlayState* play); // 0x2ACF2C
 

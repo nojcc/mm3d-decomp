@@ -10,16 +10,40 @@ extern "C" {
 #endif
 
 // MM3D's offsets.
+typedef struct {
+    /* 0x00 */ u8 modelIndex;
+    /* 0x04 */ Vec3f pos;
+    /* 0x10 */ Vec3f velocity;
+    /* 0x1C */ Vec3s rot;
+    /* 0x22 */ char unk_22[0x6]; // MM3D's effect is 0x28 bytes (mm's 0x24)
+} EnFallDebrisEffect;            // size = 0x28
+
+#define EN_FALL_DEBRIS_EFFECT_COUNT 25 // mm's 50
+
+extern EnFallDebrisEffect debrisEffects[EN_FALL_DEBRIS_EFFECT_COUNT]; // 0x79A23C
+
 typedef struct EnFall {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ s16 dayStartTime;
     /* 0x1FA */ s16 currentDay;
-    /* 0x1FC */ char unk_1FC[0x4];
+    /* 0x1FC */ u16 flags;
+    /* 0x1FE */ char unk_1FE[0x2];
     /* 0x200 */ f32 scale;
-    /* 0x204 */ f32 eyeGlowIntensity;
-    /* 0x208 */ char unk_208[0x8];
+    /* 0x204 */ union {
+        f32 eyeGlowIntensity;
+        f32 fireballIntensity;
+    };
+    /* 0x208 */ union {
+        s32 fireballAlpha;
+        s32 activeDebrisEffectCount;
+    };
+    /* 0x20C */ char unk_20C[0x4];
     /* 0x210 */ void (*actionFunc)(struct EnFall*, PlayState*);
 } EnFall;
+
+#define FLAG_FIRE_BALL_INTENSIFIES (1 << 0)
+#define EN_FALL_TYPE(thisx) (((thisx)->params & 0xF80) >> 7)
+#define EN_FALL_TYPE_LODMOON_INVERTED_STONE_TOWER 12 // mm's EnFallType
 
 #define CLEAR_TAG_PARAMS(type) (type)
 #define CLEAR_TAG_LARGE_EXPLOSION 1
@@ -32,6 +56,9 @@ void EnFall_MoonsTear_Fall(struct EnFall* self, PlayState* play); // 0x416D0C
 void EnFall_Moon_Draw(Actor* thisx, PlayState* play);             // 0x3CE4AC
 void EnFall_Moon_AdjustScaleAndPosition(struct EnFall* self, PlayState* play); // 0x316DDC
 void EnFall_Moon_PerformDefaultActions(struct EnFall* self, PlayState* play);  // 0x57A148
+void EnFall_Fireball_Draw(Actor* thisx, PlayState* play);                      // 0x4248FC
+void EnFall_Fireball_Update(Actor* thisx, PlayState* play);                    // 0x424A00
+s32 EnFall_RisingDebris_InitializeEffect(struct EnFall* self);                 // 0x2A2EA4
 
 #ifdef __cplusplus
 }

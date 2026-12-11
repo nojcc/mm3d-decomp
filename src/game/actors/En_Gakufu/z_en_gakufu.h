@@ -15,7 +15,8 @@ typedef void (*EnGakufuActionFunc)(struct EnGakufu*, PlayState*);
 
 typedef struct EnGakufu {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0xC];
+    /* 0x1F8 */ s32 songIndex;
+    /* 0x1FC */ u8 buttonIndex[8];
     /* 0x204 */ EnGakufuActionFunc actionFunc;
 } EnGakufu;
 

@@ -21,6 +21,8 @@
  * EnSlime_ReactToBluntHit wobbles in steps of 2pi/8 (mm's 2pi/5), sets the XZ scale while the timer is at most 46
  * (mm's below 30), turns AC_ON back on at 24 (mm's 15), and writes each scale term (0.08f * timerFactor) * cos where
  * mm writes cos * (...); its EnSlime_SetupMoveToHome (static: MM3D inlines it) sets a timer of 36 (mm's 24).
+ * EnSlime_Damaged wobbles every 8 frames (mm's 5), tested as !(timer % 8); EnSlime_SetupDead is static (MM3D
+ * inlines it there).
  * EnSlime_Dead (under NON_MATCHING) computes each bubble speed before its sign and multiplies it by the sign
  * (mm: sign * (...)); its EnSlime_SetupWaitForRevive (static: MM3D inlines it) passes MM3D's unk_2D4 to FUN_005dfd80
  * when it is set.
@@ -346,6 +348,38 @@ void EnSlime_Stun(EnSlime* self, PlayState* play) {
         } else {
             self->actor.world.rot.y = self->actor.shape.rot.y;
             EnSlime_SetupMoveInDirection(self);
+        }
+    }
+}
+
+static void EnSlime_SetupDead(EnSlime* self) {
+    self->collider.base.acFlags &= ~AC_ON;
+    if (self->actor.velocity.y > 0.0f) {
+        self->actor.velocity.y = 0.0f;
+    }
+    Actor_SetScale(&self->actor, 0.01f);
+    self->actor.speed = 0.0f;
+    self->actionFunc = EnSlime_Dead;
+}
+
+void EnSlime_Damaged(EnSlime* self, PlayState* play) {
+    self->timer--;
+    Math_StepToF(&self->actor.speed, 0.0f, 1.0f);
+    if (!(self->timer % 8)) {
+        self->wobbleRot.x = Rand_ZeroOne() * (M_PIf * 2);
+        self->wobbleRot.z = Rand_ZeroOne() * (M_PIf * 2);
+    }
+    if (self->timer == 0) {
+        if (self->actor.colChkInfo.health != 0) {
+            self->collider.base.acFlags |= AC_ON;
+            if ((self->actor.xzDistToPlayer < 280.0f) && (Player_GetMask(play) != PLAYER_MASK_STONE)) {
+                EnSlime_SetupTurnToPlayer(self);
+            } else {
+                EnSlime_SetupIdle(self);
+            }
+        } else {
+            SoundSource_PlaySfxAtFixedWorldPos(play, &self->actor.world.pos, 40, NA_SE_EN_SLIME_BREAK);
+            EnSlime_SetupDead(self);
         }
     }
 }

@@ -8,6 +8,9 @@
 
 extern "C" {
 
+// Not in the header: z_en_wiz_2.cpp has a static copy, which EnWiz_StartIntroCutscene inlines.
+void EnWiz_SetupAppear(EnWiz* self, PlayState* play); // 0x33E12C
+
 void EnWiz_Disappear(EnWiz* self, PlayState* play) {
     s32 i;
 
@@ -100,4 +103,44 @@ void EnWiz_SetupDisappear(EnWiz* self) {
     self->actor.flags &= ~ACTOR_FLAG_ATTENTION_ENABLED;
     self->actionFunc = EnWiz_Disappear;
 }
+
+#ifdef NON_MATCHING
+// 23 words off: the same code, but armcc rotates r6-r8 (the sound count, &ghostPos[i] and the platform slot) and
+// s1/s2 against the game's. MM3D compares the squared distance with 900 (mm: sqrtf with 30) and folds the decrement
+// into the test.
+void EnWiz_MoveGhosts(EnWiz* self) {
+    s32 i;
+    s32 ghostNextPlatformIndex;
+    s32 playSfx = false;
+
+    for (i = 0; i < self->platformCount; i++) {
+        if (self->ghostPos[i].x != 0.0f && self->ghostPos[i].z != 0.0f) {
+            f32 diffX;
+            f32 diffZ;
+
+            ghostNextPlatformIndex = self->ghostNextPlatformIndex[i];
+            diffX = self->platforms[ghostNextPlatformIndex]->world.pos.x - self->ghostPos[i].x;
+            diffZ = self->platforms[ghostNextPlatformIndex]->world.pos.z - self->ghostPos[i].z;
+            playSfx++;
+
+            if (SQ(diffX) + SQ(diffZ) < SQ(30.0f)) {
+                if (--self->ghostNextPlatformIndex[i] < 0) {
+                    self->ghostNextPlatformIndex[i] = self->platformCount - 1;
+                }
+            }
+
+            ghostNextPlatformIndex = self->ghostNextPlatformIndex[i];
+            Math_ApproachF(&self->ghostPos[i].x, self->platforms[ghostNextPlatformIndex]->world.pos.x, 0.3f, 30.0f);
+            Math_ApproachF(&self->ghostPos[i].y, self->platforms[ghostNextPlatformIndex]->world.pos.y, 0.3f, 30.0f);
+            Math_ApproachF(&self->ghostPos[i].z, self->platforms[ghostNextPlatformIndex]->world.pos.z, 0.3f, 30.0f);
+            self->ghostRot[i].y =
+                Math_Vec3f_Yaw(&self->ghostPos[i], &self->platforms[ghostNextPlatformIndex]->world.pos);
+        }
+    }
+
+    if (playSfx) {
+        Actor_PlaySfx(&self->actor, NA_SE_EN_WIZ_RUN);
+    }
+}
+#endif
 }

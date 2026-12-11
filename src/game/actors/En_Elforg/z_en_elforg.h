@@ -9,6 +9,11 @@
 extern "C" {
 #endif
 
+#define STRAY_FAIRY_TYPE(thisx) ((thisx)->params & 0xF)
+#define STRAY_FAIRY_TYPE_FAIRY_FOUNTAIN 1
+#define STRAY_FAIRY_TYPE_RETURNING_TO_FOUNTAIN 8
+#define STRAY_FAIRY_FLAG_MOVES_QUICKLY_TO_HOME (1 << 0)
+
 struct EnElforg;
 
 typedef void (*EnElforgActionFunc)(struct EnElforg*, PlayState*);
@@ -19,7 +24,8 @@ typedef struct EnElforg {
     /* 0x280 */ char unk_280[0x394]; // the rest of skelAnime and mm's jointTable
     /* 0x614 */ ColliderCylinder collider;
     /* 0x66C */ Actor* enemy; // the enemy holding the fairy (EnElforg_SetupTrappedByEnemy)
-    /* 0x670 */ char unk_670[0x8];
+    /* 0x670 */ u16 strayFairyFlags;
+    /* 0x672 */ char unk_672[0x6];
     /* 0x678 */ s32 timer;
     /* 0x67C */ s32 secondaryTimer;
     /* 0x680 */ char unk_680[0x8];

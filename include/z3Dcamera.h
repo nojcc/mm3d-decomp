@@ -35,7 +35,10 @@ typedef struct Camera {
     /* 0x0A8 */ PosRot focalActorPosRot;
     /* 0x0BC */ char unk_0BC[0x1C];
     /* 0x0D8 */ float pitchUpdateRateInv; // mm's at 0xC4
-    /* 0x0DC */ char unk_0DC[0x14];
+    /* 0x0DC */ char unk_0DC[0x4];
+    /* 0x0E0 */ float yOffsetUpdateRate;
+    /* 0x0E4 */ float xzOffsetUpdateRate;
+    /* 0x0E8 */ char unk_0E8[0x8];
     /* 0x0F0 */ float dist; // from the eye to the at
     /* 0x0F4 */ char unk_0F4[0x4];
     /* 0x0F8 */ Vec3f focalActorAtOffset;
@@ -51,14 +54,17 @@ typedef struct Camera {
     /* 0x15E */ int16_t behaviorFlags; // CAM_BEHAVIOR_*
     /* 0x160 */ int16_t stateFlags;    // CAM_STATE_*
     /* 0x162 */ int16_t childCamId;
-    /* 0x164 */ char unk_164[0xA];
+    /* 0x164 */ char unk_164[0x4];
+    /* 0x168 */ int16_t prevSetting;
+    /* 0x16A */ char unk_16A[0x4];
     /* 0x16E */ int16_t roll; // Play_SetCameraRoll's
     /* 0x170 */ char unk_170[0x2];
     /* 0x172 */ int16_t animState; // the camera function's step
     /* 0x174 */ char unk_174[0x2];
     /* 0x176 */ int16_t doorTimer2;
     /* 0x178 */ int16_t camId; // its index in PlayState.cameraPtrs
-    /* 0x17A */ char unk_17A[0x1E];
+    /* 0x17A */ int16_t prevBgCamDataId;
+    /* 0x17C */ char unk_17C[0x1C];
 } Camera; // size = 0x198
 
 // Indices into sCameraFunctions (0x667D38), in the N64 order.
@@ -87,12 +93,20 @@ typedef struct {
 #define CAM_STATE_4 (1 << 4)
 #define CAM_STATE_DISABLE_MODE_CHANGE (1 << 5)
 #define CAM_STATE_10 (1 << 10) // the bg surface does not change the setting
+#define CAM_STATE_12 (1 << 12)
 
 // Camera.behaviorFlags bits and Camera_ChangeSettingFlags' flags, the N64 game's names.
 #define CAM_BEHAVIOR_BGCAM_1 (1 << 2)
 #define CAM_BEHAVIOR_BGCAM_2 (1 << 6)
+#define CAM_BEHAVIOR_SETTING_USE_PRIORITY (1 << 0)
+#define CAM_BEHAVIOR_SETTING_2 (1 << 4)
 #define CAM_CHANGE_SETTING_0 (1 << 0)
+#define CAM_CHANGE_SETTING_1 (1 << 1)
 #define CAM_CHANGE_SETTING_2 (1 << 2)
+#define CAM_CHANGE_SETTING_3 (1 << 3)
+
+#define CAM_SET_NONE 0
+#define CAM_SET_MAX 99 // MM3D's; mm's is 0x5B
 
 // A camera data index with this bit is the scene's bg camera data, else an actor cutscene camera's.
 #define CAM_DATA_IS_BG 0x1000

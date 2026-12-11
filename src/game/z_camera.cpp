@@ -4,7 +4,10 @@
  * Function bodies unchanged but for Camera_AddQuake's y, an s32 in MM3D (it is narrowed at the call), and
  * Camera_ScaledStepToCeilF, which in MM3D first limits stepScale to 1.0f, and Camera_CalcDefaultPitch, which in MM3D
  * takes a fifth argument that, when set, steps the pitch as if it were decreasing. Camera_fabsf and Camera_SetStateFlag
- * are static: MM3D inlines them and has no copy of its own. */
+ * are static: MM3D inlines them and has no copy of its own. Camera_CalcAtForScreen keeps &camera->at in a local `at`,
+ * as mm's other Camera_CalcAt functions do, and clamps atTarget.y with the comparison reversed (Grezzo's: greater
+ * than the floor height plus 10, keep it). Camera_ChangeSettingFlags (NON_MATCHING) rejects settings >= 99, MM3D's
+ * CAM_SET_MAX; func_800DF498 and Camera_UnsetStateFlag are static (MM3D inlines them). */
 #include "global.h"
 
 extern "C" {
@@ -147,6 +150,82 @@ s32 Camera_CheckValidMode(Camera* camera, s16 mode) {
     }
 }
 
+#ifdef NON_MATCHING
+// Camera_ChangeSettingFlags: 29 words off. The game compares the settings' priorities as (flags << 28), as if they
+// were a 4-bit field, where armcc masks them with 0xF; the registers that follow differ.
+static s16 Camera_UnsetStateFlag(Camera* camera, s16 flags) {
+    camera->stateFlags &= ~flags;
+    return camera->stateFlags;
+}
+
+static s32 func_800DF498(Camera* camera) {
+    Camera_SetStateFlag(camera, CAM_STATE_3 | CAM_STATE_2); // CAM_STATE_3 is set only immediately to be unset
+    Camera_UnsetStateFlag(camera, CAM_STATE_12 | CAM_STATE_3);
+    return true;
+}
+
+s16 Camera_ChangeSettingFlags(Camera* camera, s16 setting, s16 flags) {
+    // Reject settings change based on priority
+    if ((camera->behaviorFlags & CAM_BEHAVIOR_SETTING_USE_PRIORITY) &&
+        ((sCameraSettings[camera->setting].flags & 0xF) >= (sCameraSettings[setting].flags & 0xF))) {
+        camera->behaviorFlags |= CAM_BEHAVIOR_SETTING_2;
+        if (!(flags & CAM_CHANGE_SETTING_1)) {
+            camera->behaviorFlags |= CAM_BEHAVIOR_SETTING_USE_PRIORITY;
+        }
+        return -2;
+    }
+
+    // Reject settings change based on NONE setting
+    if (setting == CAM_SET_NONE) {
+        return 0;
+    }
+
+    // Reject settings change based on an invalid setting
+    if (setting >= CAM_SET_MAX) {
+        return -99;
+    }
+
+    // Reject settings change based on setting already set (and flags)
+    if ((setting == camera->setting) && !(flags & CAM_CHANGE_SETTING_0)) {
+        camera->behaviorFlags |= CAM_BEHAVIOR_SETTING_2;
+        if (!(flags & CAM_CHANGE_SETTING_1)) {
+            camera->behaviorFlags |= CAM_BEHAVIOR_SETTING_USE_PRIORITY;
+        }
+        return -1;
+    }
+
+    camera->behaviorFlags |= CAM_BEHAVIOR_SETTING_2;
+
+    if (!(flags & CAM_CHANGE_SETTING_1)) {
+        camera->behaviorFlags |= CAM_BEHAVIOR_SETTING_USE_PRIORITY;
+    }
+
+    func_800DF498(camera);
+
+    if (!(sCameraSettings[camera->setting].flags & 0x40000000)) {
+        camera->prevSetting = camera->setting;
+    }
+
+    if (flags & CAM_CHANGE_SETTING_3) {
+        camera->bgCamIndex = camera->prevBgCamDataId;
+        camera->prevBgCamDataId = -1;
+    } else if (!(flags & CAM_CHANGE_SETTING_2)) {
+        if (!(sCameraSettings[camera->setting].flags & 0x40000000)) {
+            camera->prevBgCamDataId = camera->bgCamIndex;
+        }
+        camera->bgCamIndex = -1;
+    }
+
+    camera->setting = setting;
+
+    if (Camera_ChangeModeFlags(camera, camera->mode, true) >= 0) {
+        Camera_ResetActionFuncState(camera, camera->mode);
+    }
+
+    return setting;
+}
+#endif
+
 s32 Camera_ChangeSetting(Camera* camera, s16 setting) {
     s32 settingChangeSuccessful = Camera_ChangeSettingFlags(camera, setting, 0);
 
@@ -210,5 +289,53 @@ s32 Camera_AddQuake(Camera* camera, s32 arg1, s32 y, s32 countdown) {
     Quake_SetPerturbations(quakeIndex, y, 0, 0, 0);
     Quake_SetDuration(quakeIndex, countdown);
     return true;
+}
+
+s32 Camera_CalcAtForScreen(Camera* camera, VecGeo* eyeAtDir, f32 yOffset, f32* focalActorPosY, f32 deltaYMax) {
+    f32 deltaY;
+    Vec3f focalActorAtOffsetTarget;
+    Vec3f atTarget;
+    s32 pad;
+    f32 clampedDeltaY;
+    f32 clampedAbsScreenY;
+    s16 absScreenPosY;
+    s16 screenPosY;
+    Vec3f* at = &camera->at;
+    PosRot* focalActorPosRot = &camera->focalActorPosRot;
+    f32 focalActorHeight = Camera_GetFocalActorHeight(camera);
+
+    focalActorAtOffsetTarget.y = focalActorHeight + yOffset;
+    focalActorAtOffsetTarget.x = 0.0f;
+    focalActorAtOffsetTarget.z = 0.0f;
+
+    Actor_GetScreenPos(camera->play, camera->focalActor, &absScreenPosY, &screenPosY);
+    screenPosY -= SCREEN_HEIGHT / 2;
+    absScreenPosY = ABS(screenPosY);
+
+    // result unused
+    clampedAbsScreenY = OLib_ClampMaxDist(absScreenPosY / (f32)(SCREEN_HEIGHT / 2), 1.0f);
+
+    deltaY = focalActorPosRot->pos.y - *focalActorPosY;
+    clampedDeltaY = OLib_ClampMaxDist(deltaY, deltaYMax);
+
+    if (absScreenPosY > (SCREEN_HEIGHT / 4)) {
+        absScreenPosY = SCREEN_HEIGHT / 4;
+    }
+
+    clampedAbsScreenY = OLib_ClampMaxDist(absScreenPosY / (f32)(SCREEN_HEIGHT / 4), 1.0f);
+
+    focalActorAtOffsetTarget.y -= clampedDeltaY * clampedAbsScreenY * clampedAbsScreenY;
+    Camera_ScaledStepToCeilVec3f(&focalActorAtOffsetTarget, &camera->focalActorAtOffset, camera->xzOffsetUpdateRate,
+                                 camera->yOffsetUpdateRate, 0.1f);
+
+    atTarget.x = focalActorPosRot->pos.x + camera->focalActorAtOffset.x;
+    atTarget.y = focalActorPosRot->pos.y + camera->focalActorAtOffset.y;
+    atTarget.z = focalActorPosRot->pos.z + camera->focalActorAtOffset.z;
+    atTarget.y =
+        (atTarget.y > camera->focalActorFloorHeight + 10.0f) ? atTarget.y : camera->focalActorFloorHeight + 10.0f;
+
+    Camera_ScaledStepToCeilVec3f(&atTarget, at, camera->atLerpStepScale, camera->atLerpStepScale, 0.1f);
+
+    return 1;
 }
 }

@@ -26,7 +26,9 @@ typedef struct DmHina {
     /* 0x208 */ f32 unk154;
     /* 0x20C */ f32 unk158;
     /* 0x210 */ f32 unk15C;
-    /* 0x214 */ char unk_214[0x20];
+    /* 0x214 */ char unk_214[0x1E];
+    /* 0x232 */ u8 unk17E;
+    /* 0x233 */ u8 unk17F;
     /* 0x234 */ u8 isDrawn;
     /* 0x235 */ char unk_235[0xB];
     /* 0x240 */ s32 frameCount; // MM3D's: counts the actor's frames; read where mm reads play->gameplayFrames
@@ -34,6 +36,7 @@ typedef struct DmHina {
 
 void func_80A1F470(DmHina* self, PlayState* play); // 0x57D91C
 void func_80A1F56C(DmHina* self, PlayState* play); // 0x25B40C
+void DmHina_Update(Actor* thisx, PlayState* play); // 0x3C802C
 
 #ifdef __cplusplus
 }

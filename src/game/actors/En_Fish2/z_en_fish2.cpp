@@ -8,7 +8,9 @@
  * and 15 and set unk_2B4 to 30 (mm: 200, 10 and 20, frame counts x1.5 for 30 fps); func_80B2A23C raises the
  * camera by 95 and 75 (mm: 90 and 70). FUN_005681b4 (mm's func_80B2913C; placed earlier in an En_Demo_heishi unit
  * for EnDemoheishi_Talk, which has the same code) calls 0x309D74, mm's func_80B28B5C, so it is placed here; that
- * callee is not placed, so the name stays FUN_. */
+ * callee is not placed, so the name stays FUN_. func_80B28B5C clears unk_2B4 and unk_2B6, unk_2C4, unk_334,
+ * unk_348 and unk_34C, sets unk_34A and then unk_2C8 (mm: unk_2B4, unk_348, unk_2C4, unk_2C8, unk_334, then the
+ * copies), and its collider's radius is a float, set from mm's s16 value. */
 #include "game/actors/En_Fish2/z_en_fish2.h"
 
 extern "C" {
@@ -148,5 +150,22 @@ void func_80B2A23C(EnFish2* self, PlayState* play) {
         CutsceneManager_Stop(self->csIdList[0]);
         Actor_Kill(&self->actor);
     }
+}
+
+void func_80B28B5C(EnFish2* self) {
+    EnFish2_ChangeAnim(self, FISH2_ANIM_0);
+    self->unk_2B4 = 0;
+    self->unk_2B6 = self->unk_2B4;
+    self->unk_2C4 = 0;
+    self->unk_334 = BGCHECK_Y_MIN;
+    self->unk_348 = 0;
+    self->unk_34C = self->unk_348;
+    self->unk_34A = self->actor.world.rot.y;
+    self->unk_2C8 = 0;
+    self->collider.elements[1].dim.modelSphere.radius = (s16)((s32)((self->unk_330 - 0.01f) * 1000.0f) + 5);
+    if (self->collider.elements[1].dim.modelSphere.radius > 15) {
+        self->collider.elements[1].dim.modelSphere.radius = 15;
+    }
+    self->actionFunc = func_80B28C14;
 }
 }

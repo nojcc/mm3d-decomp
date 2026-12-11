@@ -4,6 +4,8 @@
 #ifndef MM3D_Z3DOCARINA_H
 #define MM3D_Z3DOCARINA_H
 
+#include "types.h"
+
 typedef enum OcarinaSongId {
     /*  0 */ OCARINA_SONG_SONATA,
     /*  1 */ OCARINA_SONG_GORON_LULLABY,
@@ -141,5 +143,14 @@ typedef enum OcarinaInstrumentId {
     /* 15 */ OCARINA_INSTRUMENT_BABY_SINGING,
     /* 16 */ OCARINA_INSTRUMENT_AMPLIFIED_GUITAR // Related to WEEKEVENTREG_41_20
 } OcarinaInstrumentId;
+
+// From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/audio/effects.h.
+#define OCARINA_BTN_INVALID 0xFF
+
+typedef struct OcarinaStaff {
+    /* 0x0 */ u8 buttonIndex;
+    /* 0x1 */ u8 state; // original name: "status"
+    /* 0x2 */ u8 pos;   // original name: "locate"
+} OcarinaStaff;         // size = 0x3
 
 #endif

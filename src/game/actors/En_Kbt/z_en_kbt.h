@@ -9,9 +9,35 @@
 extern "C" {
 #endif
 
+// MM3D's offsets.
 typedef struct EnKbt {
     /* 0x000 */ Actor actor;
-} EnKbt; // size = 0x1F8 (at least)
+    /* 0x1F8 */ char unk_1F8[0x898];
+    /* 0xA90 */ u16 unk_27C; // mm's names, after their offsets there
+    /* 0xA92 */ char unk_A92[0x1];
+    /* 0xA93 */ u8 unk_27F;
+    /* 0xA94 */ s16 animIndex;
+    /* 0xA96 */ s16 unk_282;
+    /* 0xA98 */ s16 unk_284;
+} EnKbt;
+
+#define ENKBT_ANIM_0 0
+#define ENKBT_ANIM_1 1
+#define ENKBT_ANIM_2 2
+#define ENKBT_ANIM_3 3
+#define ENKBT_ANIM_4 4
+#define ENKBT_ANIM_5 5
+#define ENKBT_ANIM_6 6
+#define ENKBT_ANIM_7 7
+#define ENKBT_ANIM_8 8
+#define ENKBT_ANIM_9 9
+#define ENKBT_ANIM_10 10
+#define ENKBT_ANIM_11 11
+#define ENKBT_ANIM_12 12
+#define ENKBT_ANIM_13 13 // MM3D's
+
+void func_80B3415C(EnKbt* self);                   // 0x3ED784
+void EnKbt_ChangeAnim(EnKbt* self, s32 animIndex); // 0x3ED910
 
 #ifdef __cplusplus
 }

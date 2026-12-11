@@ -27,7 +27,8 @@ typedef struct EnPoh {
     /* 0x296 */ s16 unk_192; // mm's name, after its offset there
     /* 0x298 */ char unk_298[0x3];
     /* 0x29B */ u8 unk_197; // mm's name, after its offset there
-    /* 0x29C */ char unk_29C[0x518];
+    /* 0x29C */ char unk_29C[0x500];
+    /* 0x79C */ LightInfo lightInfo;
     /* 0x7B4 */ ColliderCylinder colliderCylinder;
 } EnPoh;
 
@@ -35,8 +36,13 @@ typedef struct EnPoh {
 #define NA_SE_EN_PO_KANTERA 0x10004D8
 #define NA_SE_EN_PO_FLY 0x10004D9  // SFX_FLAG folded in
 #define NA_SE_EN_PO_AWAY 0x10004DA // SFX_FLAG folded in
+#define NA_SE_EN_PO_LAUGH 0x1000554
+#define NA_SE_EN_PO_BIG_CRY 0x1000650 // SFX_FLAG folded in
 
 void func_80B2CB60(EnPoh* self);                  // 0x2C2E58
+void func_80B2E230(EnPoh* self, PlayState* play); // 0x5642AC
+// mm's func_80B2E3F8; byte-identical to mm's EnBigpo_ScoopSoulFadingAway.
+void FUN_00380010(EnPoh* self, PlayState* play);  // 0x380010
 void func_80B2D7D4(EnPoh* self, PlayState* play); // 0x2FA074
 void func_80B2D980(EnPoh* self, PlayState* play); // 0x26FD64
 void func_80B2DB44(EnPoh* self, PlayState* play); // 0x27B388

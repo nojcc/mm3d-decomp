@@ -1,0 +1,66 @@
+// Captain Keeta. From zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
+// src/overlays/actors/ovl_En_Bsb/z_en_bsb.h, as far as the functions in this directory read it.
+#ifndef MM3D_Z_EN_BSB_H
+#define MM3D_Z_EN_BSB_H
+
+#include "global.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+struct EnBsb;
+
+typedef void (*EnBsbActionFunc)(struct EnBsb*, PlayState*);
+
+#define ENBSB_BODYPART_MAX 17
+
+#define ENBSB_ANIM_13 13
+#define ENBSB_ANIM_14 14
+#define ENBSB_ANIM_15 15
+#define ENBSB_ANIM_16 16
+#define ENBSB_ANIM_17 17
+#define ENBSB_ANIM_18 18
+#define ENBSB_ANIM_19 19
+#define ENBSB_ANIM_22 22
+#define ENBSB_ANIM_23 23
+
+typedef struct EnBsb {
+    /* 0x000 */ Actor actor;
+    /* 0x1F8 */ char unk_1F8[0x978];
+    /* 0xB70 */ EnBsbActionFunc actionFunc;
+    /* 0xB74 */ char unk_B74[0xC];
+    /* 0xB80 */ s16 unk_0294;
+    /* 0xB82 */ s16 cueId;
+    /* 0xB84 */ char unk_B84[0x1C];
+    /* 0xBA0 */ s16 unk_02B4; // mm's name
+    /* 0xBA2 */ char unk_BA2[0x4];
+    /* 0xBA6 */ s16 switchFlag2;
+    /* 0xBA8 */ char unk_BA8[0x1C];
+    /* 0xBC4 */ s32 animIndex;
+    /* 0xBC8 */ char unk_BC8[0x46];
+    /* 0xC0E */ s16 drawDmgEffTimer;
+    /* 0xC10 */ s16 drawDmgEffType;
+    /* 0xC12 */ char unk_C12[0x2];
+    /* 0xC14 */ f32 drawDmgEffScale;
+    /* 0xC18 */ f32 drawDmgEffFrozenSteamScale;
+    /* 0xC1C */ Vec3f bodyPartsPos[ENBSB_BODYPART_MAX];
+} EnBsb;
+
+// mm's EnBsb_ChangeAnim, with its -2.0f morph frames passed in.
+void EnBsb_ChangeAnim(EnBsb* self, s32 animIndex, f32 morphFrames); // 0x2F62FC
+void func_80C0CB3C(EnBsb* self, PlayState* play);                   // 0x379AA4
+void func_80C0CD04(EnBsb* self, PlayState* play);                   // 0x46C508
+void func_80C0E178(EnBsb* self);                                    // 0x37C824
+void func_80C0C86C(EnBsb* self);                                    // 0x46C5A0
+void func_80C0D27C(EnBsb* self, PlayState* play);                   // 0x2C6F5C
+s32 func_80C0E9CC(EnBsb* self, PlayState* play);                    // 0x2CCE2C
+
+#define NA_SE_EN_KITA_BREAK 0x1000712     // SFX_FLAG folded in
+#define NA_SE_SY_PIECE_OF_HEART 0x1000773 // MM3D's id
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif

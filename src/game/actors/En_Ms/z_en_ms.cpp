@@ -28,4 +28,54 @@ void EnMs_Sell(EnMs* self, PlayState* play) {
         Actor_OfferGetItem(&self->actor, play, GI_MAGIC_BEANS, self->actor.xzDistToPlayer, self->actor.playerHeightRel);
     }
 }
+
+void EnMs_Talk(EnMs* self, PlayState* play) {
+    switch (Message_GetState(&play->msgCtx)) {
+        case TEXT_STATE_DONE:
+            if (Message_ShouldAdvance(play)) {
+                self->actionFunc = EnMs_Wait;
+            }
+            break;
+
+        case TEXT_STATE_EVENT:
+            if (Message_ShouldAdvance(play)) {
+                Message_CloseTextbox(play);
+                Actor_OfferGetItem(&self->actor, play, GI_MAGIC_BEANS, self->actor.xzDistToPlayer,
+                                   self->actor.playerHeightRel);
+                self->actionFunc = EnMs_Sell;
+            }
+            break;
+
+        case TEXT_STATE_CHOICE:
+            if (Message_ShouldAdvance(play)) {
+                switch (Message_GetChoiceIndex()) {
+                    case 0: // yes
+                        Message_CloseTextbox(play);
+                        if (gCommonData.save.rupees < 10) {
+                            Audio_PlaySfx(NA_SE_SY_ERROR);
+                            Message_ContinueTextbox(play, 0x935);
+                        } else if (Inventory_GetAmmo(ITEM_MAGIC_BEANS) >= 20) {
+                            Audio_PlaySfx(NA_SE_SY_ERROR);
+                            Message_ContinueTextbox(play, 0x937);
+                        } else {
+                            Audio_PlaySfx_MessageDecide();
+                            Actor_OfferGetItem(&self->actor, play, GI_MAGIC_BEANS, 90.0f, 10.0f);
+                            Rupees_ChangeBy(-10);
+                            self->actionFunc = EnMs_Sell;
+                        }
+                        break;
+
+                    case 1: // no
+                    default:
+                        Audio_PlaySfx_MessageCancel();
+                        Message_ContinueTextbox(play, 0x934);
+                        break;
+                }
+            }
+            break;
+
+        default:
+            break;
+    }
+}
 }

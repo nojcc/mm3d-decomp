@@ -16,20 +16,41 @@ typedef void (*EnMaYtoActionFunc)(struct EnMaYto*, PlayState*);
 
 typedef struct EnMaYto {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x284];
+    /* 0x1F8 */ char unk_1F8[0x4];
+    /* 0x1FC */ SkelAnime skelAnime;
+    /* 0x284 */ char unk_284[0x1F8];
     /* 0x47C */ EnMaYtoActionFunc actionFunc;
-    /* 0x480 */ char unk_480[0x9DA];
+    /* 0x480 */ ColliderCylinder collider;
+    /* 0x4D8 */ NpcInteractInfo interactInfo;
+    /* 0x500 */ char unk_500[0x958];
+    /* 0xE58 */ s16 type;
     /* 0xE5A */ s16 unk310; // mm's names, after their offsets there
     /* 0xE5C */ char unk_E5C[0x2];
     /* 0xE5E */ s16 overrideEyeTexIndex;
     /* 0xE60 */ s16 mouthTexIndex;
-    /* 0xE62 */ char unk_E62[0x4];
+    /* 0xE62 */ s16 eyeTexIndex;
+    /* 0xE64 */ s16 blinkTimer;
     /* 0xE66 */ s16 unk31E;
-    /* 0xE68 */ char unk_E68[0x2];
+    /* 0xE68 */ s16 unk320;
     /* 0xE6A */ u16 textId;
 } EnMaYto;
 
+typedef enum EnMaYtoType {
+    /* 0 */ MA_YTO_TYPE_DEFAULT, // Strokes cow on day 1
+    /* 1 */ MA_YTO_TYPE_BARN,
+    /* 2 */ MA_YTO_TYPE_DINNER,
+    /* 3 */ MA_YTO_TYPE_AFTERMILKRUN, // After Milk Run minigame
+    /* 4 */ MA_YTO_TYPE_4
+} EnMaYtoType;
+
 #define BOMBERS_NOTEBOOK_EVENT_MET_CREMIA 6
+
+#define CREMIA_ANIM_0 0
+#define CREMIA_ANIM_18 18
+#define CREMIA_ANIM_20 20
+#define CREMIA_ANIM_22 22
+#define CREMIA_ANIM_24 24                                  // MM3D only
+#define CREMIA_ANIM_HUG_START ((struct AnimationHeader*)1) // an index; mm's gCremiaHugStartAnim
 
 s32 EnMaYto_TryFindRomani(EnMaYto* self, PlayState* play); // 0x4065DC
 void EnMaYto_DinnerWait(EnMaYto* self, PlayState* play);   // 0x4DA660
@@ -41,6 +62,12 @@ void EnMaYto_DinnerStartDialogue(EnMaYto* self, PlayState* play);         // 0x4
 void EnMaYto_AfterMilkRunInit(EnMaYto* self, PlayState* play);            // 0x4EA754
 void EnMaYto_AfterMilkRunDialogueHandler(EnMaYto* self, PlayState* play); // 0x4CB70C
 void EnMaYto_PostMilkRunWaitDialogueEnd(EnMaYto* self, PlayState* play);  // 0x3FE370
+void EnMaYto_PostMilkRunGiveReward(EnMaYto* self, PlayState* play);       // 0x45BB78
+void EnMaYto_PostMilkRunExplainReward(EnMaYto* self, PlayState* play);    // 0x4B9958
+void EnMaYto_WarmFuzzyFeelingCs(EnMaYto* self, PlayState* play);          // 0x2E3E80
+void EnMaYto_ChangeAnim(EnMaYto* self, s32 animIndex);                    // 0x32D604
+
+extern u16 sEnMaYtoCueId; // 0x0067CF14, mm's sCueId
 
 #ifdef __cplusplus
 }

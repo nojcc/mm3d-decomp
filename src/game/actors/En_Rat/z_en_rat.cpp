@@ -1,0 +1,43 @@
+/* armcc 5.04 b82 matched TU. */
+/* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
+ * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Rat/z_en_rat.c.
+ * Function body as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's 30 fps edits:
+ * EnRat_Revive sets the play speed through FUN_00503620 (a one-store setter the game calls), checks its frames with
+ * FUN_0022dc60(&skelAnime, frame, 2.0f / 3) (mm's Animation_OnFrame), rises 666.6667f a frame as mm's does, and
+ * waits 225 frames (mm's 150). It inlines EnRat_SetupIdle (static), which plays the run animation by index with
+ * FUN_00512ba4 and sets the speed to 2.0f * 2 / 3. */
+#include "game/actors/En_Rat/z_en_rat.h"
+
+extern "C" {
+
+static void EnRat_SetupIdle(EnRat* self) {
+    FUN_00512ba4(&self->skelAnime, EN_RAT_ANIM_RUN);
+    self->animLoopCounter = 5;
+    self->actor.speed = 2.0f * 2 / 3;
+    self->actionFunc = EnRat_Idle;
+}
+
+void EnRat_Revive(EnRat* self, PlayState* play) {
+    if (self->timer > 0) {
+        self->timer--;
+        if (self->timer == 0) {
+            self->actor.flags |= ACTOR_FLAG_ATTENTION_ENABLED;
+            self->actor.draw = EnRat_Draw;
+            FUN_00503620(&self->skelAnime, 1.0f);
+        }
+    } else {
+        Math_StepToF(&self->revivePosY, 0.0f, 666.6667f);
+        if (FUN_0022dc60(&self->skelAnime, 2.0f, 2.0f / 3)) {
+            func_800B1210(play, &self->actor.world.pos, &self->axisUp, &gZeroVec3f, 600, 100);
+            self->actor.shape.shadowDraw = ActorShadow_DrawCircle;
+        }
+
+        if (FUN_0022dc60(&self->skelAnime, 0.0f, 2.0f / 3)) {
+            self->actor.flags &= ~ACTOR_FLAG_UPDATE_CULLING_DISABLED;
+            self->timer = 225;
+            EnRat_SetupIdle(self);
+        }
+    }
+}
+
+} // extern "C"

@@ -368,4 +368,43 @@ void EnDekubaba_ShrinkDie(EnDekubaba* self, PlayState* play) {
     EffectSsHahen_SpawnBurst(play, &self->actor.home.pos, self->size * 3.0f, 0, (s32)(self->size * 12.0f),
                              (s32)(self->size * 5.0f), 1, HAHEN_OBJECT_DEFAULT, 10, -1);
 }
+
+#ifdef NON_MATCHING
+// EnDekubaba_Wait, with EnDekubaba_SetupGrow inlined: 3 words off. The game loads gEnDekubabaFastChompAnim as the
+// unit's .data base (0x673094) + 4, which needs the unit's data from C; the extern is its own literal. MM3D's grow
+// timer is 23 frames (mm 15).
+static void EnDekubaba_SetupGrow(EnDekubaba* self) {
+    s32 i;
+
+    FUN_0048e844(&self->skelAnime, &gEnDekubabaFastChompAnim,
+                 FUN_00240c08(&self->skelAnime, gEnDekubabaFastChompAnim) * (1.0f / 15), 0.0f,
+                 FUN_00240c08(&self->skelAnime, gEnDekubabaFastChompAnim), ANIMMODE_ONCE, 0.0f);
+
+    self->timer = 23;
+
+    for (i = 2; i < 7; i++) {
+        self->collider.elements[i].base.ocElemFlags |= OCELEM_ON;
+    }
+
+    self->collider.base.colMaterial = COL_MATERIAL_HIT6;
+    self->collider.base.acFlags &= ~AC_HARD;
+    Actor_PlaySfx(&self->actor, NA_SE_EN_DEKU_WAKEUP);
+    self->actionFunc = EnDekubaba_Grow;
+}
+
+void EnDekubaba_Wait(EnDekubaba* self, PlayState* play) {
+    if (self->timer != 0) {
+        self->timer--;
+    }
+
+    CopyF32(&self->actor.world.pos.x, &self->actor.home.pos.x);
+    CopyF32(&self->actor.world.pos.z, &self->actor.home.pos.z);
+    self->actor.world.pos.y = self->actor.home.pos.y + 14.0f * self->size;
+
+    if ((self->timer == 0) && (self->actor.xzDistToPlayer < (200.0f * self->size)) &&
+        (fabsf(self->actor.playerHeightRel) < (30.0f * self->size))) {
+        EnDekubaba_SetupGrow(self);
+    }
+}
+#endif
 }

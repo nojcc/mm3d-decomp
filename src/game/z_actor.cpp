@@ -13,13 +13,14 @@
  * Actor_FindSharedMemoryEntry, Player_SetCsAction, Player_SetCsActionWithHaltedActors, Actor_TextboxIsClosing,
  * func_800B8C20, Actor_KillAllWithMissingObject and Actor_OtherIsTargeted are unchanged; ActorListEntry's first is head
  * here. Also from mm's z_actor.c, unchanged: Actor_IsTargeted, Actor_SetClosestSecretDistance,
- * Actor_UpdateVelocityWithoutGravity, Actor_SetDropFlagJntSph, Actor_FindNearby, Actor_RequestQuake, func_800BC444
+ * Actor_UpdateVelocityWithoutGravity, Actor_SetDropFlagJntSph, Actor_RequestQuake, func_800BC444
  * (func_800BC1B4 static: MM3D inlines it), func_800B7128 (func_800B7118 static, inlined) and
  * Attention_ShouldReleaseLockOn (Attention_ActorIsInRange static, inlined);
  * with MM3D's constants: Actor_PlaySfx_FlaggedTimer's thresholds are 60 and 150 (mm: 40 and 100),
  * Player_GetRunSpeedLimit's first speed is 8.0f (mm: 15.0f), Player_GetHeight's Zora height is 74.0f (mm: 68.0f);
  * Actor_SetClosestSecretDistance compares the player's distance with the actor's, where mm compares the actor's with
- * the player's. Actor_FindNearby and func_800BC444 do not match yet (NON_MATCHING). Actor_SetObjectDependency is
+ * the player's. func_800BC444 does not match yet (NON_MATCHING). Actor_FindNearby is in z_actor_2.cpp: the game
+ * calls Actor_WorldDistXYZToActor from it, which this file inlines. Actor_SetObjectDependency is
  * empty in MM3D (mm sets segment 6 to the actor's object): ObjPzlblock_Update's call to it is a NOP in the game. */
 #include "global.h"
 #include "game/actors/En_Box/z_en_box.h"
@@ -476,28 +477,6 @@ void Actor_SetDropFlagJntSph(Actor* actor, ColliderJntSph* jntSph) {
     }
 }
 
-#ifdef NON_MATCHING
-// 2 words off: the game calls Actor_WorldDistXYZToActor, which this file inlines.
-Actor* Actor_FindNearby(PlayState* play, Actor* inActor, s16 actorId, u8 actorCategory, f32 distance) {
-    Actor* actor = play->actorCtx.actorLists[actorCategory].head;
-
-    while (actor != NULL) {
-        if ((actor == inActor) || ((actorId != -1) && (actorId != actor->id))) {
-            actor = actor->next;
-            continue;
-        }
-
-        if (Actor_WorldDistXYZToActor(inActor, actor) <= distance) {
-            return actor;
-        }
-
-        actor = actor->next;
-    }
-
-    return NULL;
-}
-#endif
-
 f32 Player_GetHeight(Player* player) {
     f32 extraHeight;
 
@@ -545,7 +524,9 @@ void Actor_RequestQuake(PlayState* play, s16 y, s16 duration) {
 }
 
 #ifdef NON_MATCHING
-// func_800BC444's context: MM3D inlines it there.
+// func_800BC444's and func_800BC270's context: MM3D inlines it there, and Actor_GetArrowDmgFlags in func_800BC270.
+// func_800BC270 is 24 words off: one float move, as the game builds the distance bound in s1 and compares the
+// distance in s0 with it (here the distance moves to s1 and the bound takes s0), which shifts its literal pool.
 static s32 func_800BC1B4(Actor* actor, Actor* projectile, f32 distance, f32 speed) {
     if ((speed > 0.0f) && (Actor_WorldDistXYZToActor(projectile, actor) < ((speed * 2.5f) + distance))) {
         s16 temp_v1 = BINANG_SUB(Actor_WorldYawTowardActor(projectile, actor), projectile->world.rot.y);
@@ -556,6 +537,56 @@ static s32 func_800BC1B4(Actor* actor, Actor* projectile, f32 distance, f32 spee
     }
 
     return false;
+}
+
+extern u32 sArrowDmgFlags[9]; // 0x006576E0
+
+static u32 Actor_GetArrowDmgFlags(s32 params) {
+    if ((params < 0) || (params >= ARRAY_COUNT(sArrowDmgFlags))) {
+        return 0;
+    }
+
+    return sArrowDmgFlags[params];
+}
+
+Actor* func_800BC270(PlayState* play, Actor* actor, f32 distance, u32 dmgFlags) {
+    Actor* itemAction = play->actorCtx.actorLists[ACTORCAT_ITEMACTION].head;
+
+    while (itemAction != NULL) {
+        if (((itemAction->id == ACTOR_ARMS_HOOK) && (dmgFlags & DMG_HOOKSHOT)) ||
+            ((itemAction->id == ACTOR_EN_BOOM) && (dmgFlags & DMG_ZORA_BOOMERANG)) ||
+            ((itemAction->id == ACTOR_EN_ARROW) && (Actor_GetArrowDmgFlags(itemAction->params) & dmgFlags))) {
+            f32 speed;
+
+            if ((itemAction->speed <= 0.0f) && (GET_PLAYER(play)->unk_D57 != 0)) {
+                if (itemAction->id == ACTOR_ARMS_HOOK) {
+                    speed = 20.0f;
+                } else if (itemAction->id == ACTOR_EN_BOOM) {
+                    speed = 12.0f;
+                } else {
+                    u32 arrowDmgFlags = Actor_GetArrowDmgFlags(itemAction->params);
+
+                    if (arrowDmgFlags == DMG_DEKU_NUT) {
+                        speed = 80.0f;
+                    } else if (arrowDmgFlags == DMG_DEKU_BUBBLE) {
+                        speed = 60.0f;
+                    } else {
+                        speed = 150.0f;
+                    }
+                }
+            } else {
+                speed = itemAction->speed;
+            }
+
+            if (func_800BC1B4(actor, itemAction, distance, speed)) {
+                break;
+            }
+        }
+
+        itemAction = itemAction->next;
+    }
+
+    return itemAction;
 }
 #endif
 

@@ -1,0 +1,41 @@
+// The Real Bombchu. From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, src/overlays/actors/ovl_En_Rat/z_en_rat.h, as far
+// as the functions in this directory read it.
+#ifndef MM3D_Z_EN_RAT_H
+#define MM3D_Z_EN_RAT_H
+
+#include "global.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+struct EnRat;
+
+typedef void (*EnRatActionFunc)(struct EnRat*, PlayState*);
+
+#define EN_RAT_ANIM_RUN 1 // MM3D's index of gRealBombchuRunAnim
+
+typedef struct EnRat {
+    /* 0x000 */ Actor actor;
+    /* 0x1F8 */ SkelAnime skelAnime;
+    /* 0x280 */ char unk_280[0x3B0];
+    /* 0x630 */ EnRatActionFunc actionFunc;
+    /* 0x634 */ u8 hasLostTrackOfPlayer;
+    /* 0x635 */ u8 shouldRotateOntoSurfaces;
+    /* 0x636 */ s16 animLoopCounter;
+    /* 0x638 */ s16 timer;
+    /* 0x63A */ char unk_63A[0xE];
+    /* 0x648 */ Vec3f axisUp;
+    /* 0x654 */ char unk_654[0x38];
+    /* 0x68C */ f32 revivePosY;
+} EnRat;
+
+void EnRat_Draw(Actor* thisx, PlayState* play);  // 0x3A525C
+void EnRat_Idle(EnRat* self, PlayState* play);   // 0x55F098
+void EnRat_Revive(EnRat* self, PlayState* play); // 0x26FE54
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif

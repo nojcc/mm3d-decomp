@@ -6,6 +6,9 @@
  * EnYb_UpdateAnimation and EnYb_EnableProximityMusic are static: MM3D inlines them.
  * EnYb_Talk has no Player_GetMask(play) == PLAYER_MASK_KAMARO test: MM3D goes straight to the mask's inventory
  * slot. EnYb_ReceiveMask is defined after EnYb_Talk so that armcc inlines it there, as the game does.
+ * EnYb_Update (NON_MATCHING) adds MM3D's Tatl line: when unk_A50 is set, the ocarina has ended and no cutscene runs,
+ * it sets Player's tatlTextId (0xE44F) and its cutscene byte (CS_ID_GLOBAL_TALK if unset), then clears unk_A50; MM3D's
+ * CutsceneManager_IsNext and CutsceneManager_Queue take a second argument (0 and 1).
  */
 #include "game/actors/En_Yb/z_en_yb.h"
 
@@ -120,4 +123,45 @@ void EnYb_ReceiveMask(EnYb* self, PlayState* play) {
     }
     EnYb_EnableProximityMusic(self);
 }
+
+#ifdef NON_MATCHING
+// 26 words off, registers only: the game keeps play in r6 and the collider in r5 and takes this + 0xA00 (for the
+// cutscene ids) before the unk_A50 test; armcc swaps r5 and r6 and takes the base after the Tatl block.
+void EnYb_Update(EnYb* self, PlayState* play) {
+    if (CHECK_FLAG_ALL(self->actor.flags, ACTOR_FLAG_ATTENTION_ENABLED)) {
+        Collider_UpdateCylinder(&self->actor, &self->collider);
+        FUN_002130a4(play, &play->colChkCtx, &self->collider.base);
+    }
+    if (CHECK_FLAG_ALL(self->actor.flags, ACTOR_FLAG_ATTENTION_ENABLED)) {
+        Actor_MoveWithGravity(&self->actor);
+        Actor_UpdateBgCheckInfo(play, &self->actor, 40.0f, 25.0f, 40.0f, UPDBGCHECKINFO_FLAG_1 | UPDBGCHECKINFO_FLAG_4);
+    }
+
+    self->actionFunc(self, play);
+
+    if (self->unk_A50 && (play->msgCtx.ocarinaMode == OCARINA_MODE_END) &&
+        (CutsceneManager_GetCurrentCsId() == CS_ID_NONE)) {
+        Player* player = GET_PLAYER(play);
+
+        if (player->unk_11DCE == 0) {
+            player->unk_11DCE = CS_ID_GLOBAL_TALK;
+        }
+        player->tatlTextId = -0x1BB1;
+        self->unk_A50 = false;
+    }
+
+    if ((self->csIdIndex != -1) && (CutsceneManager_GetCurrentCsId() != self->csIdList[self->csIdIndex])) {
+        if (CutsceneManager_GetCurrentCsId() == CS_ID_GLOBAL_TALK) {
+            CutsceneManager_Stop(CS_ID_GLOBAL_TALK);
+            CutsceneManager_Queue(self->csIdList[self->csIdIndex], 1);
+        } else if (CutsceneManager_IsNext(self->csIdList[self->csIdIndex], 0)) {
+            if (self->csIdIndex == 0) {
+                CutsceneManager_StartWithPlayerCs(self->csIdList[self->csIdIndex], &self->actor);
+            }
+        } else {
+            CutsceneManager_Queue(self->csIdList[self->csIdIndex], 1);
+        }
+    }
+}
+#endif
 }

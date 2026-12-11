@@ -32,7 +32,7 @@ typedef struct ObjVspinyroll {
     /* 0x20C */ ColliderCylinder collider;
     /* 0x264 */ ObjVspinyrollStruct3 unk_1A8; // mm's names, after their offsets there
     /* 0x44C */ ObjVspinyrollActionFunc actionFunc;
-    /* 0x450 */ char unk_450[0x4];
+    /* 0x450 */ f32 unk_394;      // mm's name, after its offset there
     /* 0x454 */ s32 unk_398;      // mm's name, after its offset there
     /* 0x458 */ Vec3f unk_39C[2]; // likewise
     /* 0x470 */ Vec3f unk_3B4;    // likewise
@@ -48,6 +48,8 @@ extern s16 D_80A3D478[]; // 0x0068CE4C
 s32 func_80A3CB94(ObjVspinyroll* self, PlayState* play, s32 arg2); // 0x49491C
 void func_80A3C6CC(ObjVspinyroll* self);                           // 0x494840
 void func_80A3CF4C(ObjVspinyroll* self, PlayState* play);          // 0x3C142C
+void func_80A3D0FC(ObjVspinyroll* self, PlayState* play);          // 0x286A8C
+void func_80A3D038(ObjVspinyroll* self, PlayState* play);          // 0x590068
 
 #ifdef __cplusplus
 }

@@ -1,0 +1,32 @@
+// Wolfos. From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, src/overlays/actors/ovl_En_Wf/z_en_wf.h, as far as the
+// functions in this directory read it.
+#ifndef MM3D_Z_EN_WF_H
+#define MM3D_Z_EN_WF_H
+
+#include "global.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+// MM3D's offsets.
+typedef struct EnWf {
+    /* 0x000 */ Actor actor;
+    /* 0x1F8 */ SkelAnime skelAnime;
+    /* 0x280 */ char unk_280[0xA8E];
+    /* 0xD0E */ u16 unk_2A2; // mm's name, after its offset there
+} EnWf;
+
+#define NA_SE_EN_WOLFOS_CRY 0x10004A6 // SFX_FLAG folded in
+
+s32 func_8099408C(PlayState* play, EnWf* self);           // 0x52F9FC
+s32 func_80990948(PlayState* play, EnWf* self, s16 arg2); // 0x519FDC
+void func_80991948(EnWf* self);                           // 0x3038A4
+void func_80991438(EnWf* self);                           // 0x3BC160
+void func_8099177C(EnWf* self, PlayState* play);          // 0x33B868
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif

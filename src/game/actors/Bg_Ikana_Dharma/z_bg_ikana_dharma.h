@@ -23,6 +23,8 @@ typedef struct BgIkanaDharma {
 } BgIkanaDharma;
 
 void BgIkanaDharma_WaitForCutsceneToEnd(BgIkanaDharma* self, PlayState* play); // 0x284310
+void BgIkanaDharma_WaitForHit(BgIkanaDharma* self, PlayState* play);           // 0x583484
+void BgIkanaDharma_Update(Actor* thisx, PlayState* play);                      // 0x4D5BCC
 
 #ifdef __cplusplus
 }

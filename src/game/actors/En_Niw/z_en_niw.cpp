@@ -13,6 +13,8 @@
  * - EnNiw_Thrown: hoppingTimer 120 (mm's 80), runAwayTimer 150 (100), sfxTimer1 and heldTimer 45 (30), and it offers
  *   to be carried while hoppingTimer > 8 (mm's 5). On landing it sets velocity.y before sfxTimer1 (mm: after), and
  *   when picked up it zeroes speed after unk2EC (mm: last).
+ * - EnNiw_AnimateWingHead (NON_MATCHING): the timers are x1.5 (5, 3, 8; the random one Rand_ZeroFloat(30.0f) times
+ *   3.0f / 2.0f, rounded) and it ends after the switch; mm's tempOne is dropped.
  * EnNiw_Swimming is in z_en_niw_2.cpp. */
 #include "game/actors/En_Niw/z_en_niw.h"
 
@@ -155,4 +157,92 @@ void EnNiw_LandBeforeIdle(EnNiw* self, PlayState* play) {
         EnNiw_SetupIdle(self);
     }
 }
+
+#ifdef NON_MATCHING
+// 7 words off, compiler: struct-vfp: in NIW_ANIM_PECKING_AND_WAVING the game stores targetLimbRots[7] and [8] with one
+// VSTMIA after [5] and [6]; armcc stores the four one by one (any order of the four statements is 6 or 7 off). MM3D's
+// ends after the switch (mm's Math_ApproachF calls are not in it) and its timers are x1.5.
+void EnNiw_AnimateWingHead(EnNiw* self, PlayState* play, s16 animIndex) {
+    if (self->unkTimer24C == 0) {
+        // targetLimbRots[0] is bodyRotY
+        if (animIndex == NIW_ANIM_STILL) {
+            self->targetLimbRots[0] = 0.0f;
+        } else {
+            self->targetLimbRots[0] = -10000.0f;
+        }
+
+        self->unk292 += 1;
+        self->unkTimer24C = 5;
+        if ((self->unk292 % 2) == 0) {
+            self->targetLimbRots[0] = 0.0f;
+            if (animIndex == NIW_ANIM_STILL) {
+                self->unkTimer24C = (s32)(Rand_ZeroFloat(30.0f) * 3.0f / 2.0f + 0.5f);
+            }
+        }
+    }
+
+    if (self->unkTimer24E == 0) {
+        self->unkToggle296++;
+        self->unkToggle296 &= 1;
+
+        switch (animIndex) {
+            case NIW_ANIM_STILL:
+                self->targetLimbRots[2] = 0.0f; // both wingRotZ
+                self->targetLimbRots[1] = 0.0f;
+                break;
+
+            case NIW_ANIM_HEAD_PECKING:
+                self->unkTimer24E = 5;
+                self->targetLimbRots[2] = 7000.0f; // both wingRotZ
+                self->targetLimbRots[1] = 7000.0f;
+                if (self->unkToggle296 == 0) {
+                    self->targetLimbRots[2] = 0.0f; // both wingRotZ
+                    self->targetLimbRots[1] = 0.0f;
+                }
+                break;
+
+            case NIW_ANIM_PECKING_AND_WAVING:
+                self->unkTimer24E = 3;
+                self->targetLimbRots[2] = -10000.0f; // both wingRotZ
+                self->targetLimbRots[1] = -10000.0f;
+                self->targetLimbRots[7] = 25000.0f; // both wingRotY
+                self->targetLimbRots[5] = 25000.0f;
+                self->targetLimbRots[8] = 6000.0f; // both wingRotX
+                self->targetLimbRots[6] = 6000.0f;
+                if (self->unkToggle296 == 0) {
+                    self->targetLimbRots[7] = 8000.0f; // both wingRotY
+                    self->targetLimbRots[5] = 8000.0f;
+                }
+                break;
+
+            case NIW_ANIM_PECKING_AND_FORFLAPPING:
+                self->unkTimer24E = 3;
+                self->targetLimbRots[5] = 10000.0f; // both wingRotY
+                self->targetLimbRots[7] = 10000.0f;
+                if (self->unkToggle296 == 0) {
+                    self->targetLimbRots[5] = 3000.0f; // both wingRotY
+                    self->targetLimbRots[7] = 3000.0f;
+                }
+                break;
+
+            case NIW_ANIM_FREEZE:
+                self->unkTimer24C = 8;
+                break;
+
+            case NIW_ANIM_PECKING_SLOW_FORFLAPPING:
+                self->unkTimer24E = 8;
+                self->targetLimbRots[5] = 14000.0f; // both wingRotY
+                self->targetLimbRots[7] = 14000.0f;
+                if (self->unkToggle296 == 0) {
+                    self->targetLimbRots[5] = 10000.0f; // both wingRotY
+                    self->targetLimbRots[7] = 10000.0f;
+                }
+                break;
+
+            default:
+                break;
+        }
+    }
+}
+#endif
 }

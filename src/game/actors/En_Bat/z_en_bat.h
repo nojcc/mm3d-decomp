@@ -13,6 +13,8 @@ struct EnBat;
 
 typedef void (*EnBatActionFunc)(struct EnBat*, PlayState*);
 
+#define BAD_BAT_BODYPART_MAX 3
+
 typedef struct EnBat {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ EnBatActionFunc actionFunc;
@@ -24,7 +26,7 @@ typedef struct EnBat {
     /* 0x204 */ s16 yawTarget;
     /* 0x206 */ char unk_206[0xA];
     /* 0x210 */ f32 drawDmgEffAlpha;
-    /* 0x214 */ char unk_214[0x24];
+    /* 0x214 */ Vec3f bodyPartsPos[BAD_BAT_BODYPART_MAX];
     /* 0x238 */ ColliderSphere collider;
     /* 0x2A0 */ SkelAnime skelAnime; // MM3D's; mm's bat has no skeleton
 } EnBat;

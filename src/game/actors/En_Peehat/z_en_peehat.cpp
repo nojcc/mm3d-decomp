@@ -27,6 +27,59 @@
 
 extern "C" {
 
+static ColliderCylinderInit sCylinderInit = {
+    {
+        COL_MATERIAL_WOOD,
+        AT_NONE,
+        AC_ON | AC_TYPE_PLAYER,
+        OC1_ON | OC1_TYPE_ALL,
+        OC2_TYPE_1,
+        COLSHAPE_CYLINDER,
+    },
+    {
+        ELEM_MATERIAL_UNK0,
+        { 0x00000000, 0x00, 0x00 },
+        { 0xF7CFFFFF, 0x00, 0x00 },
+        ATELEM_NONE | ATELEM_SFX_NORMAL,
+        ACELEM_ON | ACELEM_HOOKABLE,
+        OCELEM_ON,
+    },
+    { 50, 120, -20, { 0, 0, 0 } },
+};
+
+static ColliderSphereInit sSphereInit = {
+    {
+        COL_MATERIAL_HIT6,
+        AT_NONE,
+        AC_ON | AC_TYPE_PLAYER,
+        OC1_ON | OC1_TYPE_ALL,
+        OC2_TYPE_1,
+        COLSHAPE_SPHERE,
+    },
+    {
+        ELEM_MATERIAL_UNK0,
+        { 0x00000000, 0x00, 0x00 },
+        { 0xF7CFFFFF, 0x00, 0x00 },
+        ATELEM_NONE | ATELEM_SFX_NORMAL,
+        ACELEM_ON,
+        OCELEM_ON,
+    },
+    { 0, { { 0, 0, 0 }, 40 }, 100 },
+};
+
+static ColliderTrisInit sTrisInit = {
+    {
+        COL_MATERIAL_METAL,
+        AT_NONE | AT_TYPE_ENEMY,
+        AC_ON | AC_HARD | AC_TYPE_PLAYER,
+        OC1_NONE,
+        OC2_TYPE_1,
+        COLSHAPE_TRIS,
+    },
+    2,
+    sEnPeehatTrisElementsInit,
+};
+
 static DamageTable sDamageTable = {
     /* Deku Nut       */ DMG_ENTRY(0, 0x0),
     /* Deku Stick     */ DMG_ENTRY(1, 0x0),
@@ -65,6 +118,30 @@ static DamageTable sDamageTable = {
 static CollisionCheckInfoInit2 sColChkInfoInit1 = { 15, 50, 120, -20, MASS_HEAVY };
 
 static CollisionCheckInfoInit2 sColChkInfoInit2 = { 1, 20, 15, -5, 30 };
+
+#ifdef NON_MATCHING
+// 17 words off: the game holds play in r5 and copies it to r6 after the statics are set up (the known play-copy
+// blocker), with the guards' base in r6 and self in r7 until then. MM3D passes EffectSsHahen_Spawn a display list
+// index of -1 (mm's NULL).
+void func_80897258(PlayState* play, EnPeehat* self, Vec3f* arg2, f32 arg3, f32 arg4) {
+    static Vec3fCtor D_80899558(0.0f, 8.0f, 0.0f);
+    static Vec3fCtor D_80899564(0.0f, -1.5f, 0.0f);
+    Vec3f sp44;
+    s16 sp42 = (s32)Rand_Next() >> 0x10;
+    s32 temp_v1;
+
+    CopyF32(&sp44.y, &self->actor.floorHeight);
+    sp44.x = (Math_SinS(sp42) * arg3) + arg2->x;
+    sp44.z = (Math_CosS(sp42) * arg3) + arg2->z;
+
+    D_80899564.x = Rand_CenteredFloat(1.05f);
+    D_80899564.z = Rand_CenteredFloat(1.05f);
+    D_80899558.y = Rand_CenteredFloat(4.0f) + 8.0f;
+
+    EffectSsHahen_Spawn(play, &sp44, &D_80899558, &D_80899564, 0, (Rand_ZeroFloat(5.0f) + 12.0f) * arg4,
+                        HAHEN_OBJECT_DEFAULT, 10, -1);
+}
+#endif
 
 static void func_808982E0(EnPeehat* self) {
     FUN_00515538(&self->skelAnime, OBJECT_PH_ANIM_000844, -4.0f);
@@ -226,9 +303,9 @@ void EnPeehat_Init(Actor* thisx, PlayState* play) {
     self->unk_2B0 = 0;
     Math_Vec3f_Copy(&self->actor.focus.pos, &self->actor.world.pos);
     CopyF32(&self->actor.floorHeight, &self->actor.world.pos.y);
-    Collider_InitAndSetCylinder(play, &self->colliderCylinder, &self->actor, &sEnPeehatCylinderInit);
-    Collider_InitAndSetSphere(play, &self->colliderSphere, &self->actor, &sEnPeehatSphereInit);
-    Collider_InitAndSetTris(play, &self->colliderTris, &self->actor, &sEnPeehatTrisInit, self->colliderTriElements);
+    Collider_InitAndSetCylinder(play, &self->colliderCylinder, &self->actor, &sCylinderInit);
+    Collider_InitAndSetSphere(play, &self->colliderSphere, &self->actor, &sSphereInit);
+    Collider_InitAndSetTris(play, &self->colliderTris, &self->actor, &sTrisInit, self->colliderTriElements);
 
     if (self->actor.params == 0) {
         CollisionCheck_SetInfo2(&self->actor.colChkInfo, &sDamageTable, &sColChkInfoInit1);

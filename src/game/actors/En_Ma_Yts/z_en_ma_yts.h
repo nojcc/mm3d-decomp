@@ -13,23 +13,48 @@ struct EnMaYts;
 
 typedef void (*EnMaYtsActionFunc)(struct EnMaYts*, PlayState*);
 
+#define EN_MA_YTS_GET_TYPE(thisx) (((thisx)->params & 0xF000) >> 12)
+
+typedef enum EnMaYtsType {
+    /* 0 */ MA_YTS_TYPE_BARN,
+    /* 1 */ MA_YTS_TYPE_SITTING,
+    /* 2 */ MA_YTS_TYPE_SLEEPING,
+    /* 3 */ MA_YTS_TYPE_ENDCREDITS
+} EnMaYtsType;
+
 typedef struct EnMaYts {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x284];
+    /* 0x1F8 */ char unk_1F8[0x4];
+    /* 0x1FC */ SkelAnime skelAnime;
+    /* 0x284 */ char unk_284[0x1F8];
     /* 0x47C */ EnMaYtsActionFunc actionFunc;
     /* 0x480 */ char unk_480[0xAAA];
     /* 0xF2A */ s16 overrideEyeTexIndex; // If non-zero, then this index will be used instead of eyeTexIndex
     /* 0xF2C */ s16 eyeTexIndex;
     /* 0xF2E */ s16 unk_F2E; // mm's unk_32C
     /* 0xF30 */ s16 mouthTexIndex;
-    /* 0xF32 */ char unk_F32[0x8];
+    /* 0xF32 */ char unk_F32[0x4];
+    /* 0xF36 */ s16 endCreditsFlag;
+    /* 0xF38 */ s16 hasBow;
     /* 0xF3A */ u16 textId;
 } EnMaYts;
 
 #define BOMBERS_NOTEBOOK_EVENT_MET_ROMANI 5
 
-void EnMaYts_StartDialogue(EnMaYts* self, PlayState* play);   // 0x42D420
-void EnMaYts_DialogueHandler(EnMaYts* self, PlayState* play); // 0x39EE1C
+#define ENMATYS_ANIM_0 0
+#define ENMATYS_ANIM_2 2
+#define ENMATYS_ANIM_5 5
+#define ENMATYS_ANIM_20 20
+#define ENMATYS_ANIM_22 22 // MM3D's index where mm's EnMaYts_EndCreditsHandler has ENMATYS_ANIM_12
+
+#define CS_CMD_ACTOR_CUE_120 120
+
+extern u16 sEnMaYtsCueId; // 0x0067D0A8, mm's sCueId (an s16 there)
+
+void EnMaYts_StartDialogue(EnMaYts* self, PlayState* play);     // 0x42D420
+void EnMaYts_DialogueHandler(EnMaYts* self, PlayState* play);   // 0x39EE1C
+void EnMaYts_ChangeAnim(EnMaYts* self, s32 animIndex);          // 0x334A14
+void EnMaYts_EndCreditsHandler(EnMaYts* self, PlayState* play); // 0x2E4044
 
 #ifdef __cplusplus
 }

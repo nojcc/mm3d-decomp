@@ -14,6 +14,7 @@ struct EnMinideath;
 typedef void (*EnMinideathActionFunc)(struct EnMinideath*, PlayState*);
 
 #define MINIDEATH_ACTION_CONTINUE 0
+#define MINIDEATH_ACTION_INTRO_2 8
 #define MINIDEATH_ACTION_INTRO_3 9
 
 #define MINIDEATH_NUM_EFFECTS 3
@@ -47,6 +48,7 @@ void EnMinideath_Scatter(EnMinideath* self, PlayState* play);       // 0x27C1CC
 void EnMinideath_SwarmFollower(EnMinideath* self, PlayState* play); // 0x27449C
 void EnMinideath_CrowdParent(EnMinideath* self, PlayState* play);   // 0x53C498
 void EnMinideath_Return(EnMinideath* self, PlayState* play);        // 0x27EC24
+void EnMinideath_Intro1(EnMinideath* self, PlayState* play);        // 0x27F318
 void EnMinideath_Intro2(EnMinideath* self, PlayState* play);        // 0x3BD3EC
 void EnMinideath_Intro3(EnMinideath* self, PlayState* play);        // 0x2FBF08
 

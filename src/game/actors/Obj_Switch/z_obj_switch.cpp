@@ -21,6 +21,12 @@
  * ObjSwitch_FloorSwitchDownInit sets the scale before the timer and actionFunc (mm's last). NA_SE_EV_FOOT_SWITCH and
  * NA_SE_EV_DIAMOND_SWITCH are MM3D's ids. ObjSwitch_FloorSwitchUpInit and ObjSwitch_FloorSwitchDownInit copy
  * floorSwitchUpScale and floorSwitchDownScale to the scale with CopyF32.
+ * FUN_004b00f0 and FUN_004b0100 (mm's ObjSwitch_CrystalSwitchTurnOnInit and ObjSwitch_CrystalSwitchTurnOffInit) only
+ * set actionFunc; named FUN_ because the game has byte-identical copies and name_evidence found no evidence for the
+ * mm names. Grezzo's
+ * ObjSwitch_CrystalSwitchOff and ObjSwitch_CrystalSwitchOn fade the color's red byte by 16 a frame (up to 255 or
+ * down to 0) and set it to its end value wherever they start a turn; their disable timer is 15. They do not match yet
+ * (NON_MATCHING).
  * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6).
  */
 #include "game/actors/Obj_Switch/z_obj_switch.h"
@@ -284,6 +290,95 @@ void ObjSwitch_CrystalSwitchTurnOn(ObjSwitch* self, PlayState* play) {
     ObjSwitch_PlayDiamondSwitchSfx(self);
     ObjSwitch_CrystalSwitchOnInit(self);
 }
+
+void FUN_004b00f0(ObjSwitch* self) {
+    self->actionFunc = ObjSwitch_CrystalSwitchTurnOn;
+}
+
+void FUN_004b0100(ObjSwitch* self) {
+    self->actionFunc = ObjSwitch_CrystalSwitchTurnOff;
+}
+
+#ifdef NON_MATCHING
+// 15 words off: the same code, but the game holds the color in r1 and switchHit in r2 (then the TryPlayCutscene
+// pointer and true in r2 and r3); armcc swaps them. The fade as a conditional expression, or after the timer, is
+// further off.
+void ObjSwitch_CrystalSwitchOff(ObjSwitch* self, PlayState* play) {
+    s32 switchHit = (self->colliderJntSph.base.acFlags & AC_HIT) != 0;
+    s32 canActivate = switchHit && !(self->collisionFlags & AC_HIT) && (self->disableCrystalSwitchTimer <= 0);
+
+    if (self->color.r < 255 - 16) {
+        self->color.r += 16;
+    } else {
+        self->color.r = 255;
+    }
+    if (switchHit) {
+        self->disableCrystalSwitchTimer = 15;
+    }
+    switch (OBJ_SWITCH_GET_SUBTYPE(&self->dyna.actor)) {
+        case OBJSWITCH_SUBTYPE_ONCE:
+            if (canActivate) {
+                self->color.r = 255;
+                ObjSwitch_TryPlayCutsceneInit(self, play, FUN_004b00f0, true);
+            }
+            break;
+
+        case OBJSWITCH_SUBTYPE_SYNC:
+            if (canActivate) {
+                self->color.r = 255;
+                ObjSwitch_TryPlayCutsceneInit(self, play, FUN_004b00f0, true);
+
+            } else if (Flags_GetSwitch(play, OBJ_SWITCH_GET_SWITCH_FLAG(&self->dyna.actor))) {
+                self->color.r = 255;
+                self->disableCrystalSwitchTimer = 15;
+                FUN_004b00f0(self);
+            }
+            break;
+
+        case OBJSWITCH_SUBTYPE_TOGGLE:
+            if (canActivate) {
+                self->color.r = 255;
+                ObjSwitch_TryPlayCutsceneInit(self, play, FUN_004b00f0, true);
+            }
+            ObjSwitch_CrystalUpdateTimer(self);
+            break;
+    }
+}
+
+// 22 words off: as ObjSwitch_CrystalSwitchOff, the game holds canActivate in r2, the color in r3 and play in ip;
+// armcc holds them in r1, r2 and r3.
+void ObjSwitch_CrystalSwitchOn(ObjSwitch* self, PlayState* play) {
+    s32 switchHit = (self->colliderJntSph.base.acFlags & AC_HIT) != 0;
+    s32 canActivate = switchHit && !(self->collisionFlags & AC_HIT) && (self->disableCrystalSwitchTimer <= 0);
+
+    if (self->color.r > 16) {
+        self->color.r -= 16;
+    } else {
+        self->color.r = 0;
+    }
+    if (switchHit) {
+        self->disableCrystalSwitchTimer = 15;
+    }
+    switch (OBJ_SWITCH_GET_SUBTYPE(&self->dyna.actor)) {
+        case OBJSWITCH_SUBTYPE_ONCE:
+        case OBJSWITCH_SUBTYPE_SYNC:
+            if (!Flags_GetSwitch(play, OBJ_SWITCH_GET_SWITCH_FLAG(&self->dyna.actor))) {
+                self->color.r = 0;
+                self->disableCrystalSwitchTimer = 15;
+                FUN_004b0100(self);
+            }
+            break;
+
+        case OBJSWITCH_SUBTYPE_TOGGLE:
+            if (canActivate) {
+                self->color.r = 0;
+                ObjSwitch_TryPlayCutsceneInit(self, play, FUN_004b0100, false);
+            }
+            break;
+    }
+    ObjSwitch_CrystalUpdateTimer(self);
+}
+#endif
 
 void ObjSwitch_LargeFloorSwitchUpInit(ObjSwitch* self) {
     self->dyna.actor.scale.y = 0.2475f;

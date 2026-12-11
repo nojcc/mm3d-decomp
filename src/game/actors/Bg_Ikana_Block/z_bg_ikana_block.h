@@ -17,12 +17,15 @@ typedef struct BgIkanaBlock {
     /* 0x000 */ DynaPolyActor dyna;
     /* 0x20C */ char unk_20C[0x4];
     /* 0x210 */ BgIkanaBlockActionFunc actionFunc;
-    /* 0x214 */ char unk_214[0x10];
+    /* 0x214 */ f32* unk_214;  // mm's unk_164
+    /* 0x218 */ f32 unk_218;   // mm's unk_168
+    /* 0x21C */ f32 unk_21C;   // mm's unk_16C
+    /* 0x220 */ f32 unk_220;   // mm's unk_170
     /* 0x224 */ Vec3s unk_224; // mm's unk_174
     /* 0x22A */ char unk_22A[0x1];
     /* 0x22B */ s8 unk_22B; // mm's unk_17B
     /* 0x22C */ u8 unk_22C; // mm's unk_17C
-    /* 0x22D */ char unk_22D[0x1];
+    /* 0x22D */ s8 unk_22D; // mm's unk_17D
     /* 0x22E */ u8 unk_22E; // mm's unk_17E
     /* 0x22F */ s8 unk_22F; // mm's unk_17F
 } BgIkanaBlock;
@@ -30,6 +33,10 @@ typedef struct BgIkanaBlock {
 void func_80B7F0D0(BgIkanaBlock* self, PlayState* play); // 0x582B50
 void func_80B7ED54(BgIkanaBlock* self);                  // 0x4C2FF8
 void BgIkanaBlock_Update(Actor* thisx, PlayState* play); // 0x4C7DB8
+void func_80B7F0A4(BgIkanaBlock* self);                  // 0x3119C0
+void func_80B7F290(BgIkanaBlock* self, PlayState* play); // 0x58091C
+void func_80B7F398(BgIkanaBlock* self, PlayState* play); // 0x579320
+s32 func_80B7EB94(BgIkanaBlock* self, PlayState* play);  // 0x4FED54
 
 #ifdef __cplusplus
 }

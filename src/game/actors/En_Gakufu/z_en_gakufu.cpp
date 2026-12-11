@@ -12,4 +12,38 @@ void EnGakufu_WaitForTimer(EnGakufu* self, PlayState* play) {
         self->actionFunc = EnGakufu_DisplayOnTimer;
     }
 }
+
+#ifdef NON_MATCHING
+// 45 words off: the game's unrolled fill loop keeps more addresses live (r9 and sl too) and takes the empty-song path
+// with movle; armcc's frame is two registers smaller. MM3D compares the button count signed (mm through a u8 cast)
+// and has no `if (1) {}`.
+void EnGakufu_ProcessNotes(EnGakufu* self) {
+    OcarinaStaff* playbackStaff;
+    u8* ocarinaSongButtons;
+    s32 songNumButtons;
+    s32 i;
+    s32 songIndex;
+
+    AudioOcarina_TerminaWallGenerateNotes();
+    AudioOcarina_SetInstrument(OCARINA_INSTRUMENT_DEFAULT);
+    AudioOcarina_StartDefault((1 << self->songIndex) | 0x80000000);
+    playbackStaff = AudioOcarina_GetPlaybackStaff();
+    playbackStaff->pos = 0;
+    playbackStaff->state = 0xFF;
+    AudioOcarina_SetInstrument(OCARINA_INSTRUMENT_OFF);
+
+    songIndex = self->songIndex;
+    ocarinaSongButtons = gOcarinaSongButtons[songIndex];
+
+    songNumButtons = gOcarinaSongButtons[self->songIndex][0];
+
+    for (i = 0; i < songNumButtons; i++) {
+        self->buttonIndex[i] = ocarinaSongButtons[1 + i];
+    }
+
+    for (; i < ARRAY_COUNT(self->buttonIndex); i++) {
+        self->buttonIndex[i] = OCARINA_BTN_INVALID;
+    }
+}
+#endif
 }

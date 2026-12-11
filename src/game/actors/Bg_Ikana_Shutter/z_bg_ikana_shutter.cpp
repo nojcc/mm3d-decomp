@@ -11,6 +11,9 @@
 
 extern "C" {
 
+// Not in the header: z_bg_ikana_shutter_2.cpp has a static copy, which BgIkanaShutter_Init inlines.
+void func_80BD5828(BgIkanaShutter* self); // 0x3EB3E4
+
 static void BgIkanaShutter_SetupDoNothing(BgIkanaShutter* self) {
     self->actionFunc = BgIkanaShutter_DoNothing;
     self->dyna.actor.world.pos.y = self->dyna.actor.home.pos.y + -220.0f;

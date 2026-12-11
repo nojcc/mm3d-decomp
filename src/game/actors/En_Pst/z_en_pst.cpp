@@ -3,7 +3,10 @@
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Pst/z_en_pst.c.
  * Function bodies as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d. EnPst_ProcessScheduleOutput,
  * EnPst_SetOfferItemModeOnScreen and EnPst_HandleSchedule are static: MM3D inlines them. mm's sScheduleScripts is
- * sEnPstScheduleScripts, data at 0x00681BE4. */
+ * sEnPstScheduleScripts, data at 0x00681BE4.
+ * EnPst_Talk inlines EnPst_HandleLetterDay1 and EnPst_HandleLetterDay2 (static). MM3D's there: when the script run
+ * is D_00681AA4 it calls FUN_0059c4f0 with the player and the actor's id, and it clears bit 0x40 of stateFlags after
+ * setting actionFunc. */
 #include "game/actors/En_Pst/z_en_pst.h"
 
 extern "C" {
@@ -52,5 +55,80 @@ void EnPst_FollowSchedule(EnPst* self, PlayState* play) {
     }
     self->scheduleResult = scheduleOutput.result;
     EnPst_HandleSchedule(self, play);
+}
+
+static s32 EnPst_HandleLetterDay1(EnPst* self) {
+    switch (self->actor.params) {
+        case POSTBOX_SOUTH_UPPER_CLOCKTOWN:
+            return CHECK_WEEKEVENTREG(WEEKEVENTREG_DEPOSITED_LETTER_TO_KAFEI_SOUTH_UPPER_CLOCKTOWN);
+
+        case POSTBOX_NORTH_CLOCKTOWN:
+            return CHECK_WEEKEVENTREG(WEEKEVENTREG_DEPOSITED_LETTER_TO_KAFEI_NORTH_CLOCKTOWN);
+
+        case POSTBOX_EAST_UPPER_CLOCKTOWN:
+            return CHECK_WEEKEVENTREG(WEEKEVENTREG_DEPOSITED_LETTER_TO_KAFEI_EAST_UPPER_CLOCKTOWN);
+
+        case POSTBOX_EAST_LOWER_CLOCKTOWN:
+            return CHECK_WEEKEVENTREG(WEEKEVENTREG_DEPOSITED_LETTER_TO_KAFEI_EAST_LOWER_CLOCKTOWN);
+
+        case POSTBOX_SOUTH_LOWER_CLOCKTOWN:
+            return CHECK_WEEKEVENTREG(WEEKEVENTREG_DEPOSITED_LETTER_TO_KAFEI_SOUTH_LOWER_CLOCKTOWN);
+
+        default:
+            return false;
+    }
+}
+
+static s32 EnPst_HandleLetterDay2(EnPst* self) {
+    switch (self->actor.params) {
+        case POSTBOX_SOUTH_UPPER_CLOCKTOWN:
+            return CHECK_WEEKEVENTREG(WEEKEVENTREG_POSTMAN_CHECKED_SOUTH_UPPER_CLOCKTOWN);
+
+        case POSTBOX_NORTH_CLOCKTOWN:
+            return CHECK_WEEKEVENTREG(WEEKEVENTREG_POSTMAN_CHECKED_NORTH_CLOCKTOWN);
+
+        case POSTBOX_EAST_UPPER_CLOCKTOWN:
+            return CHECK_WEEKEVENTREG(WEEKEVENTREG_POSTMAN_CHECKED_EAST_UPPER_CLOCKTOWN);
+
+        case POSTBOX_EAST_LOWER_CLOCKTOWN:
+            return CHECK_WEEKEVENTREG(WEEKEVENTREG_POSTMAN_CHECKED_EAST_LOWER_CLOCKTOWN);
+
+        case POSTBOX_SOUTH_LOWER_CLOCKTOWN:
+            return CHECK_WEEKEVENTREG(WEEKEVENTREG_POSTMAN_CHECKED_SOUTH_LOWER_CLOCKTOWN);
+
+        default:
+            return false;
+    }
+}
+
+void EnPst_Talk(EnPst* self, PlayState* play) {
+    if (MsgEvent_RunScript(&self->actor, play, self->msgScript, self->msgScriptCallback, &self->msgScriptPos)) {
+        if (self->msgScript == D_00681AA4) {
+            FUN_0059c4f0(GET_PLAYER(play), self->actor.id);
+        }
+        if (EnPst_HandleLetterDay1(self) != self->isLetterToKafeiDeposited) {
+            switch (gCommonData.save.day) {
+                case 1:
+                    SET_WEEKEVENTREG(WEEKEVENTREG_LETTER_TO_KAFEI_SENT_IN_TIME);
+                    break;
+
+                case 2:
+                    if (EnPst_HandleLetterDay2(self)) {
+                        SET_WEEKEVENTREG(WEEKEVENTREG_LETTER_TO_KAFEI_SENT_LATE);
+                    } else {
+                        SET_WEEKEVENTREG(WEEKEVENTREG_LETTER_TO_KAFEI_SENT_IN_TIME);
+                    }
+                    break;
+
+                default:
+                    SET_WEEKEVENTREG(WEEKEVENTREG_LETTER_TO_KAFEI_SENT_LATE);
+                    break;
+            }
+        }
+        SubS_SetOfferMode(&self->stateFlags, SUBS_OFFER_MODE_ONSCREEN, SUBS_OFFER_MODE_MASK);
+        self->msgScriptPos = 0;
+        self->actionFunc = EnPst_FollowSchedule;
+        self->stateFlags &= ~0x40;
+    }
 }
 }

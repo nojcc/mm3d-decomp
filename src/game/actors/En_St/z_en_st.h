@@ -25,7 +25,11 @@ typedef struct EnSt {
     /* 0x900 */ Vec3f bodyPartsPos[ENST_BODYPART_MAX];
 } EnSt;
 
-s32 func_808A576C(EnSt* self); // 0x2F4AA0
+s32 func_808A576C(EnSt* self);                   // 0x2F4AA0
+void func_808A52A8(EnSt* self, PlayState* play); // 0x2659AC
+
+extern Color_RGBA8 D_808A6E5C; // 0x0068426C: func_808A52A8's sPrimColor
+extern Color_RGBA8 D_808A6E60; // 0x00684270: func_808A52A8's sEnvColor
 
 #ifdef __cplusplus
 }

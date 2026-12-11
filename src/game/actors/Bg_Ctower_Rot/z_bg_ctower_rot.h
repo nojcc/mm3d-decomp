@@ -24,12 +24,16 @@ typedef struct BgCtowerRot {
     /* 0x20C */ BgCtowerRotActionFunc actionFunc;
     /* 0x210 */ f32 unk160; // mm's name, after its offset there
     /* 0x214 */ f32 timer;
+    /* 0x218 */ void* model; // MM3D's: the door's or corridor's model (FUN_001f4fec)
 } BgCtowerRot;
 
 #define NA_SE_EV_STONEDOOR_STOP 0x10002E9
 #define NA_SE_EV_STONE_STATUE_OPEN 0x1000274 // without SFX_FLAG, as mm's call takes it out
 
-void BgCtowerRot_DoorDoNothing(BgCtowerRot* self, PlayState* play); // 0x570AC0
+void BgCtowerRot_DoorDoNothing(BgCtowerRot* self, PlayState* play);  // 0x570AC0
+void BgCtowerRot_CorridorRotate(BgCtowerRot* self, PlayState* play); // 0x27F4A8
+void BgCtowerRot_DoorIdle(BgCtowerRot* self, PlayState* play);       // 0x304A74
+void BgCtowerRot_Init(Actor* thisx, PlayState* play);                // 0x472F0C
 
 #ifdef __cplusplus
 }

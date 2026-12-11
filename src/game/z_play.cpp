@@ -42,6 +42,33 @@ s16 Play_GetOriginalSceneId(s16 sceneId) {
     return sceneId;
 }
 
+#ifdef NON_MATCHING
+// 1 word off: the game compares floorHeight from s16 after saving it there; armcc compares s0. MM3D's matrix has three
+// rows, so mm's w-row stores are gone, and yy is stored fifth, where mm's wz store was (chosen because it matches).
+f32 Play_GetFloorSurfaceImpl(PlayState* self, MtxF* mtx, CollisionPoly** poly, s32* bgId, Vec3f* pos) {
+    f32 floorHeight = FUN_001e0f24(&self->colCtx, poly, bgId, pos);
+
+    if (floorHeight > BGCHECK_Y_MIN) {
+        func_800C0094(*poly, pos->x, floorHeight, pos->z, mtx);
+    } else {
+        mtx->mf[0][1] = 0.0f;
+        mtx->mf[2][0] = 0.0f;
+        mtx->mf[1][0] = 0.0f;
+        mtx->mf[0][0] = 0.0f;
+        mtx->mf[1][1] = 1.0f;
+        mtx->mf[0][2] = 0.0f;
+        mtx->mf[2][2] = 0.0f;
+        mtx->mf[1][2] = 0.0f;
+        mtx->mf[2][1] = 0.0f;
+        CopyF32(&mtx->mf[0][3], &pos->x);
+        CopyF32(&mtx->mf[1][3], &pos->y);
+        CopyF32(&mtx->mf[2][3], &pos->z);
+    }
+
+    return floorHeight;
+}
+#endif
+
 bool Play_InCsMode(PlayState* self) {
     return (self->csCtx.state != CS_STATE_IDLE) || Player_InCsMode(self);
 }

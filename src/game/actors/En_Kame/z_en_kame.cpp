@@ -136,4 +136,27 @@ void EnKame_Walk(EnKame* self, PlayState* play) {
         Actor_PlaySfx(&self->actor, NA_SE_EN_PAMET_WALK);
     }
 }
+
+void EnKame_ProcessAttackEffects(EnKame* self, PlayState* play) {
+    static Vec3fCtor sVelocity(0.0f, 0.75f, 0.0f);
+    static Color_RGBA8 sSnowPrimColor = { 250, 250, 250, 255 };
+    static Color_RGBA8 sSnowEnvColor = { 180, 180, 180, 255 };
+
+    if ((self->actor.bgCheckFlags & BGCHECKFLAG_GROUND) && (self->actor.speed >= 3.0f)) {
+        if ((play->gameplayFrames % 2) == 0) {
+            s32 surfaceMaterial = FUN_00237588(&play->colCtx, self->actor.floorPoly, self->actor.floorBgId);
+
+            if ((surfaceMaterial == SURFACE_MATERIAL_DIRT) || (surfaceMaterial == SURFACE_MATERIAL_SAND)) {
+                func_800B1210(play, &self->actor.world.pos, &sVelocity, &gZeroVec3f, 550, 100);
+            } else if (surfaceMaterial == SURFACE_MATERIAL_SNOW) {
+                func_800B0DE0(play, &self->actor.world.pos, &sVelocity, &gZeroVec3f, &sSnowPrimColor, &sSnowEnvColor,
+                              550, 100);
+            }
+        }
+    }
+
+    if (self->angularVelocityY > 0x1200) {
+        Actor_PlaySfx_Flagged(&self->actor, NA_SE_EN_PAMET_ROLL);
+    }
+}
 }

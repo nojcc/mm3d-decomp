@@ -18,16 +18,23 @@ typedef struct EnDg {
     /* 0x1F8 */ EnDgActionFunc actionFunc;
     /* 0x1FC */ char unk_1FC[0x4];
     /* 0x200 */ SkelAnime skelAnime;
-    /* 0x288 */ char unk_288[0x544];
+    /* 0x288 */ char unk_288[0x4E4];
+    /* 0x76C */ ColliderCylinder collider;
+    /* 0x7C4 */ char unk_7C4[0x8];
     /* 0x7CC */ u16 dogFlags;
     /* 0x7CE */ s16 timer;
     /* 0x7D0 */ char unk_7D0[0x2];
     /* 0x7D2 */ s16 index;
     /* 0x7D4 */ char unk_7D4[0x6];
     /* 0x7DA */ s16 attackTimer;
+    /* 0x7DC */ s16 grabState;
+    /* 0x7DE */ char unk_7DE[0x6];
+    /* 0x7E4 */ u8 unk_7E4; // MM3D's: set to 1 when the dog is picked up
 } EnDg;
 
+#define DOG_FLAG_HELD (1 << 0)
 #define DOG_FLAG_BOUNCED (1 << 3)
+#define DOG_FLAG_FOLLOWING_BREMEN_MASK (1 << 5)
 
 // The dog's animations, indices into sEnDgAnimationInfo; MM3D's table has one more entry before the jump attack
 // than mm's (14 there).
@@ -38,12 +45,6 @@ typedef enum EnDgAnimation {
 
 extern struct AnimationInfoS sEnDgAnimationInfo[]; // 0x006733E8, mm's sAnimationInfo
 
-typedef struct RacetrackDogInfo {
-    /* 0x0 */ s16 color;  // The dog's color, which is used as an index into sBaseSpeeds
-    /* 0x2 */ s16 index;  // The dog's index within sDogInfo
-    /* 0x4 */ s16 textId; // The ID of the text to display when the dog is picked up
-} RacetrackDogInfo;
-
 extern RacetrackDogInfo sRacetrackDogInfo[]; // 0x00673350
 
 #define ENDG_INDEX_RACETRACK_0 0
@@ -53,6 +54,10 @@ extern RacetrackDogInfo sRacetrackDogInfo[]; // 0x00673350
 
 #define DOG_ANIM_WALK 1
 #define DOG_ANIM_RUN 2
+#define DOG_ANIM_BARK 3
+#define DOG_ANIM_SIT_DOWN 4
+
+#define DOG_GRAB_STATE_HELD 1
 
 void EnDg_ChangeAnim(SkelAnime* skelAnime, struct AnimationInfoS* animationInfo, s32 animIndex); // 0x530494
 void EnDg_IdleMove(EnDg* self, PlayState* play);                                                 // 0x242B6C
@@ -63,6 +68,12 @@ void EnDg_PlaySfxWalk(EnDg* self);                                              
 void EnDg_JumpAttack(EnDg* self, PlayState* play);                                               // 0x242494
 void EnDg_BackAwayFromGoron(EnDg* self, PlayState* play);                                        // 0x31DFFC
 void EnDg_ApproachPlayerToAttack(EnDg* self, PlayState* play);                                   // 0x265F20
+void EnDg_RunAwayFromGoron(EnDg* self, PlayState* play);                                         // 0x296CEC
+void EnDg_ApproachPlayer(EnDg* self, PlayState* play);                                           // 0x31DE5C
+void EnDg_SitNextToPlayer(EnDg* self, PlayState* play);                                          // 0x54623C
+void EnDg_CheckForBremenMaskMarch(EnDg* self, PlayState* play);                                  // 0x37490C
+void EnDg_Held(EnDg* self, PlayState* play);                                                     // 0x296E94
+void EnDg_TryPickUp(EnDg* self, PlayState* play);                                                // 0x2F2ED0
 
 #ifdef __cplusplus
 }
