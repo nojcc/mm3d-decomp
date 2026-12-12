@@ -26,6 +26,7 @@ typedef struct ObjWturn {
 } ObjWturn;
 
 void ObjWturn_AwaitInversion(ObjWturn* self, PlayState* play); // 0x3E6B38
+void ObjWturn_InversionCs(ObjWturn* self, PlayState* play);    // 0x27EF2C
 void ObjWturn_FallingCs(ObjWturn* self, PlayState* play);      // 0x304ADC
 
 #ifdef __cplusplus

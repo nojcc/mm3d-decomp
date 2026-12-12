@@ -30,7 +30,8 @@ typedef void (*EnJgActionFunc)(struct EnJg*, PlayState*);
 
 typedef struct EnJg {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x8];
+    /* 0x1F8 */ Actor* shrineGoron; // mm's shrineGoron
+    /* 0x1FC */ char unk_1FC[0x4];
     /* 0x200 */ ColliderCylinder collider;
     /* 0x258 */ SkelAnime skelAnime;
     /* 0x2E0 */ char unk_2E0[0x4];
@@ -38,11 +39,16 @@ typedef struct EnJg {
     /* 0x8C8 */ SkelJoint morphTable[GORON_ELDER_LIMB_MAX];
     /* 0xEAC */ EnJgActionFunc actionFunc;
     /* 0xEB0 */ Path* path;
-    /* 0xEB4 */ char unk_EB4[0x16];
+    /* 0xEB4 */ char unk_EB4[0x8];
+    /* 0xEBC */ Vec3s headRot;
+    /* 0xEC2 */ Vec3s torsoRot;
+    /* 0xEC8 */ char unk_EC8[0x2];
     /* 0xECA */ s16 animIndex;
     /* 0xECC */ s16 action;
     /* 0xECE */ s16 freezeTimer;
-    /* 0xED0 */ char unk_ED0[0x24];
+    /* 0xED0 */ Vec3f breathPos;
+    /* 0xEDC */ Vec3f breathVelocity;
+    /* 0xEE8 */ Vec3f breathAccel;
     /* 0xEF4 */ s16 csId;
     /* 0xEF6 */ char unk_EF6[0x2];
     /* 0xEF8 */ u16 flags;
@@ -64,6 +70,9 @@ void EnJg_GoronShrineIdle(EnJg* self, PlayState* play);            // 0x2669EC
 void EnJg_GoronShrineTalk(EnJg* self, PlayState* play);            // 0x266950
 void EnJg_LullabyIntroCutsceneAction(EnJg* self, PlayState* play); // 0x360C44
 void EnJg_Freeze(EnJg* self, PlayState* play);                     // 0x2983E8
+void EnJg_FrozenIdle(EnJg* self, PlayState* play);                 // 0x39C398
+void FUN_0039c330(EnJg* self, PlayState* play);                    // 0x39C330
+void EnJg_Update(Actor* thisx, PlayState* play);                   // 0x360AD4
 
 #ifdef __cplusplus
 }

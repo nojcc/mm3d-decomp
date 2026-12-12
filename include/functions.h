@@ -161,6 +161,7 @@ s16 CutsceneManager_StartWithPlayerCsAndSetFlag(s16 csId, struct Actor* actor); 
 s16 CutsceneManager_Start(s16 csId, struct Actor* actor);                       // 0x203150
 s16 CutsceneManager_StartWithPlayerCs(s16 csId, struct Actor* actor);           // 0x15E880
 s16 CutsceneManager_GetCutsceneScriptIndex(s16 csId);                           // 0x15E9B0
+s16 CutsceneManager_FindEntranceCsId(void);                                     // 0x175B10
 f32 Math3D_Dist1DSq(f32 a, f32 b);
 f32 Math3D_Vec3fMagnitudeSq(Vec3f* vec);
 s32 BgCheck_GetWaterSurfaceNoBgIdAlt(struct PlayState* play, CollisionContext* colCtx, f32 x, f32 z, f32* ySurface,
@@ -189,13 +190,15 @@ void Actor_PlaySfx(struct Actor* actor, u32 sfxId); // 0x226000: MM3D's sound id
 void Actor_PlaySfx_FlaggedCentered2(struct Actor* actor, u32 sfxId); // 0x472804
 void Audio_PlaySfx_AtPos(Vec3f* pos, u32 sfxId);                     // 0x226008
 void AudioSfx_StopById(u32 sfxId);                                   // 0x1E11E8
-s32 FUN_005a916c(SkelAnime* skelAnime);                       // 0x5A916C, a skeleton update like SkelAnime_Update
-void Math_ApproachZeroF(f32* pValue, f32 scale, f32 maxStep); // 0x548B04
+s32 FUN_005a916c(SkelAnime* skelAnime, struct PlayState* play); // 0x5A916C, a skeleton update like SkelAnime_Update
+void Math_ApproachZeroF(f32* pValue, f32 scale, f32 maxStep);   // 0x548B04
 void Actor_GetScreenPos(struct PlayState* play, struct Actor* actor, s16* posX, s16* posY); // 0x1D3530
 f32 OLib_ClampMaxDist(f32 val, f32 max);                                                    // 0x19107C
 f32 Camera_GetFocalActorHeight(struct Camera* camera);                                      // 0x171D20
+void Camera_SetFocalActor(struct Camera* camera, struct Actor* actor);                      // 0x61B9B0
 void Camera_ScaledStepToCeilVec3f(Vec3f* target, Vec3f* cur, f32 xzStepScale, f32 yStepScale,
                                   f32 minDiff);                                                             // 0x26EBDC
+s32 Camera_BgCheck(struct Camera* camera, Vec3f* from, Vec3f* to);                                          // 0x2BDE90
 void Actor_GetClosestPosOnPath(Vec3s* points, s32 numPoints, Vec3f* srcPos, Vec3f* dstPos, s32 isPathLoop); // 0x4DD77C
 s32 SurfaceType_GetConveyorSpeed(CollisionContext* colCtx, CollisionPoly* poly, s32 bgId); // 0x1E0F6C, a ConveyorSpeed
 f32 Math3D_DistPlaneToPos(f32 nx, f32 ny, f32 nz, f32 originDist, Vec3f* p);               // 0x1ECC64
@@ -316,6 +319,7 @@ s32 Message_ShouldAdvance(struct PlayState* play);                              
 f32 Rand_ZeroFloat(f32 scale);                                                                               // 0x218418
 s32 Actor_OfferGetItemNearby(struct Actor* actor, struct PlayState* play, s32 getItemId);                    // 0x494F20
 s32 Actor_OfferGetItem(struct Actor* actor, struct PlayState* play, s32 getItemId, f32 xzRange, f32 yRange); // 0x4B13E8
+s32 Player_GetExplosiveHeld(struct Player* player);                                                          // 0x1D42B4
 // mm's CollisionCheck_SpawnShieldParticles takes (play, v); MM3D's also takes a third argument, 8 from EnFz_Damaged.
 void CollisionCheck_SpawnShieldParticles(struct PlayState* play, Vec3f* v, s32 arg2);                      // 0x237868
 void SoundSource_PlaySfxAtFixedWorldPos(struct PlayState* play, Vec3f* worldPos, u32 duration, u32 sfxId); // 0x23AE54
@@ -507,14 +511,18 @@ s32 SubS_UpdateFidgetTables(struct PlayState* play, s16* fidgetTableY, s16* fidg
                             s32 tableLen); // 0x529D3C
 // MM3D's animation change for the scrubs: the 0x10-byte entry's change (0x26F484), then a flag on the
 // skeleton for one entry.
-void FUN_00315444(SkelAnime* skelAnime, AnimationInfoS* animationInfo, s32 animIndex);      // 0x315444
-void Environment_StartTime(void);                                                           // 0x33004C
-void Actor_PlaySeq_FlaggedKamaroDance(struct Actor* actor);                                 // 0x4C6F38
-void Environment_LerpAmbientColor(struct PlayState* play, Color_RGB8* to, f32 lerp);        // 0x1F4E2C
-s32 SurfaceType_IsWallDamage(CollisionContext* colCtx, CollisionPoly* poly, s32 bgId);      // 0x227BD8
-s32 SubS_ArePlayerAndActorFacing(struct PlayState* play, struct Actor* actor, void* data);  // 0x46B838
-s16 Inventory_GetSkullTokenCount(s16 sceneId);                                              // 0x1DBEF8
-void Audio_PlayFanfare(u32 seqId, s32 arg1);                                                // 0x21E10C
+void FUN_00315444(SkelAnime* skelAnime, AnimationInfoS* animationInfo, s32 animIndex);     // 0x315444
+void Environment_StartTime(void);                                                          // 0x33004C
+void Environment_NewDay(struct EnvironmentContext* envCtx);                                // 0x412CA8
+void Actor_PlaySeq_FlaggedKamaroDance(struct Actor* actor);                                // 0x4C6F38
+void Environment_LerpAmbientColor(struct PlayState* play, Color_RGB8* to, f32 lerp);       // 0x1F4E2C
+s32 SurfaceType_IsWallDamage(CollisionContext* colCtx, CollisionPoly* poly, s32 bgId);     // 0x227BD8
+s32 SubS_ArePlayerAndActorFacing(struct PlayState* play, struct Actor* actor, void* data); // 0x46B838
+s16 Inventory_GetSkullTokenCount(s16 sceneId);                                             // 0x1DBEF8
+void Audio_PlayFanfare(u32 seqId, s32 arg1);                                               // 0x21E10C
+void Audio_PlaySubBgm(u32 seqId);                                                          // 0x4073D8
+// mm's Audio_IsSequencePlaying takes a u8 sequence id. This call passes the full word.
+s32 Audio_IsSequencePlaying(u32 seqId);                                                     // 0x1F0320
 void FUN_001d8a2c(s32 arg0);                                                                // 0x1D8A2C
 s16 CutsceneManager_GetCutsceneCustomValue(s16 csId);                                       // 0x3B9058
 s16 CutsceneManager_GetLength(s16 csId);                                                    // 0x411C14
@@ -850,6 +858,8 @@ void EffectSsBubble_Spawn(struct PlayState* play, Vec3f* pos, f32 yPosOffset, f3
 void Actor_OfferTalkNearColChkInfoCylinder(struct Actor* actor, struct PlayState* play); // 0x3C3384
 void Actor_SpawnFloorDustRing(struct PlayState* play, struct Actor* actor, Vec3f* posXZ, f32 radius, s32 countMinusOne,
                               f32 randAccelWeight, s16 scale, s16 scaleStep, u8 useLighting); // 0x1F2CF4
+struct Actor* Actor_SpawnEntry(struct ActorContext* actorCtx, struct ActorEntry* actorEntry, struct PlayState* play,
+                               s32 arg3); // 0x15DA78
 struct Actor* Actor_Spawn(struct ActorContext* actorCtx, struct PlayState* play, s16 actorId, f32 posX, f32 posY,
                           f32 posZ, s16 rotX, s16 rotY, s16 rotZ, s32 params, s32 arg10); // 0x22053C
 struct Actor* Actor_SpawnAsChild(struct ActorContext* actorCtx, struct Actor* parent, struct PlayState* play,
@@ -915,6 +925,7 @@ ZARInfo* FUN_004ee530(struct Actor* actor, struct PlayState* play, s32 count, vo
 // mm's Actor_DrawDamageEffects, with the actor's matrix after the actor.
 void FUN_0043f288(struct PlayState* play, struct Actor* actor, MtxF* mtx, Vec3f bodyPartsPos[], s16 bodyPartsCount,
                   f32 effectScale, f32 frozenSteamScale, f32 effectAlpha, u8 type); // 0x43F288
+void Sram_IncrementDay(void);                                                       // 0x138C50
 
 #ifdef __cplusplus
 }

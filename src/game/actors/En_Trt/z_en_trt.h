@@ -73,6 +73,7 @@ void EnTrt_FaceShopkeeper(EnTrt* self, PlayState* play);             // 0x2BB40C
 void EnTrt_CannotBuy(EnTrt* self, PlayState* play);                  // 0x2ED448
 void EnTrt_TalkToShopkeeper(EnTrt* self, PlayState* play);           // 0x26AFF8
 void EnTrt_LookToShelf(EnTrt* self, PlayState* play);                // 0x2BB31C
+void EnTrt_OpenThenCloseEyes(EnTrt* self);                           // 0x26B104
 void EnTrt_OpenEyesThenSetToBlink(EnTrt* self);                      // 0x548A60
 void EnTrt_OpenEyes2(EnTrt* self);                                   // 0x26B0E8
 void FUN_0026acb0(EnTrt* self, PlayState* play);                     // 0x26ACB0
@@ -98,6 +99,7 @@ void EnTrt_ItemGiven(EnTrt* self, PlayState* play);              // 0x2BB654
 void EnTrt_TryToGiveRedPotion(EnTrt* self, PlayState* play);     // 0x43AC6C
 void EnTrt_GiveRedPotionForKoume(EnTrt* self, PlayState* play);  // 0x2ED2EC
 void EnTrt_EndConversation(EnTrt* self, PlayState* play);        // 0x29BC54
+void EnTrt_ShopkeeperGone(EnTrt* self, PlayState* play);         // 0x26AB7C
 void EnTrt_Blink(EnTrt* self);                                   // 0x52FF3C
 void EnTrt_GivenRedPotionForKoume(EnTrt* self, PlayState* play); // 0x29BB70
 void FUN_002470f0(EnTrt* self, PlayState* play);                 // 0x2470F0

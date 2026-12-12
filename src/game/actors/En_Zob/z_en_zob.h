@@ -45,6 +45,7 @@ void func_80BA0CF4(EnZob* self, PlayState* play); // 0x576A18
 void func_80BA005C(EnZob* self, PlayState* play); // 0x25E9AC
 void func_80B9FF20(EnZob* self, PlayState* play); // 0x28822C
 void func_80B9FF80(EnZob* self, PlayState* play); // 0x57A01C
+void FUN_0030ea58(EnZob* self, PlayState* play);  // 0x30EA58, mm's func_80B9FE1C
 void func_80B9FE5C(EnZob* self, PlayState* play); // 0x259A08
 // mm's EnZob_ChangeAnim(this, animIndex, animMode) with the morph frames (mm's -5.0f) as a fourth argument.
 void EnZob_ChangeAnim(EnZob* self, s16 animIndex, u8 animMode, f32 morphFrames); // 0x3EDB98

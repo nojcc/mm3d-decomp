@@ -4,7 +4,10 @@
  * Function bodies unchanged except that CURRENT_TIME and the timeSpeedOffset read drop mm's `(void)0,`, and that the
  * light colors are PlayState's own fields where mm reads play->envCtx; Environment_LerpRGB8 is static because MM3D
  * inlines it. MM3D's Environment_LerpAmbientColor also lerps PlayState's unk_8803, a color of its own, into
- * unk_87C6. */
+ * unk_87C6. Environment_NewDay reads sInitSkyboxConfig as byte +0x12 of this file's .data (sKankyoData, 0x688648);
+ * skyboxConfig is at EnvironmentContext +0x1A and lightConfig at +0x55. The skybox clamp is `> SKYBOX_CONFIG_27`
+ * (mm's `>= SKYBOX_CONFIG_MAX` encodes as cmp #28), and day 1 is its own switch case (mm groups it with the default);
+ * both are the game's bytes. */
 #include "global.h"
 
 extern "C" {
@@ -61,5 +64,71 @@ void Environment_LerpAmbientColor(PlayState* play, Color_RGB8* to, f32 lerp) {
 void Environment_LerpDiffuseColor(PlayState* play, Color_RGB8* to, f32 lerp) {
     Environment_LerpRGB8(play->light1Color, to, lerp, play->adjLight1Color);
     Environment_LerpRGB8(play->light2Color, to, lerp, play->adjLight2Color);
+}
+
+void Environment_NewDay(EnvironmentContext* envCtx) {
+    u8 dayOffset = 0;
+
+    if (gCommonData.save.day != 0) {
+        dayOffset = gCommonData.save.day - 1;
+    }
+
+    envCtx->skyboxConfig = dayOffset + (sKankyoData.initSkyboxConfig * 3);
+    envCtx->changeSkyboxNextConfig = envCtx->skyboxConfig;
+
+    if (sKankyoData.initSkyboxConfig == SKYBOX_CONFIG_4) {
+        envCtx->skyboxConfig = SKYBOX_CONFIG_14;
+        envCtx->changeSkyboxNextConfig = envCtx->skyboxConfig;
+    } else if (sKankyoData.initSkyboxConfig == SKYBOX_CONFIG_5) {
+        envCtx->skyboxConfig = SKYBOX_CONFIG_16;
+        envCtx->changeSkyboxNextConfig = envCtx->skyboxConfig;
+    } else if (sKankyoData.initSkyboxConfig == SKYBOX_CONFIG_6) {
+        envCtx->skyboxConfig = SKYBOX_CONFIG_17;
+        envCtx->changeSkyboxNextConfig = envCtx->skyboxConfig;
+    } else if (sKankyoData.initSkyboxConfig == SKYBOX_CONFIG_7) {
+        envCtx->skyboxConfig = SKYBOX_CONFIG_18 + dayOffset;
+        envCtx->changeSkyboxNextConfig = envCtx->skyboxConfig;
+    } else if (sKankyoData.initSkyboxConfig == SKYBOX_CONFIG_8) {
+        envCtx->skyboxConfig = SKYBOX_CONFIG_21 + dayOffset;
+        envCtx->changeSkyboxNextConfig = envCtx->skyboxConfig;
+    } else if (sKankyoData.initSkyboxConfig == SKYBOX_CONFIG_9) {
+        envCtx->skyboxConfig = SKYBOX_CONFIG_24;
+        envCtx->changeSkyboxNextConfig = envCtx->skyboxConfig;
+    } else if (sKankyoData.initSkyboxConfig == SKYBOX_CONFIG_10) {
+        envCtx->skyboxConfig = SKYBOX_CONFIG_25 + dayOffset;
+        envCtx->changeSkyboxNextConfig = envCtx->skyboxConfig;
+    }
+
+    if (dayOffset >= 3) {
+        envCtx->skyboxConfig = SKYBOX_CONFIG_13;
+        envCtx->changeSkyboxNextConfig = SKYBOX_CONFIG_13;
+    }
+
+    if (envCtx->skyboxConfig > SKYBOX_CONFIG_27) {
+        envCtx->skyboxConfig = SKYBOX_CONFIG_0;
+        envCtx->changeSkyboxNextConfig = SKYBOX_CONFIG_0;
+    }
+
+    switch (gCommonData.save.day) {
+        case 1:
+            envCtx->lightConfig = 0;
+            envCtx->changeLightNextConfig = 0;
+            break;
+
+        case 2:
+            envCtx->lightConfig = 3;
+            envCtx->changeLightNextConfig = 3;
+            break;
+
+        case 3:
+            envCtx->lightConfig = 4;
+            envCtx->changeLightNextConfig = 4;
+            break;
+
+        default:
+            envCtx->lightConfig = 0;
+            envCtx->changeLightNextConfig = 0;
+            break;
+    }
 }
 }

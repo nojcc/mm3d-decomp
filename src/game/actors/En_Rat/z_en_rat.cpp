@@ -6,6 +6,7 @@
  * FUN_0022dc60(&skelAnime, frame, 2.0f / 3) (mm's Animation_OnFrame), rises 666.6667f a frame as mm's does, and
  * waits 225 frames (mm's 150). It inlines EnRat_SetupIdle (static), which plays the run animation by index with
  * FUN_00512ba4 and sets the speed to 2.0f * 2 / 3. EnRat_Explode's bomb spawn takes MM3D's extra argument 1.
+ * EnRat_Idle walks at that same speed, asks FUN_0022dc60 about frame 0, and inlines EnRat_SetupSpottedPlayer.
  */
 #include "game/actors/En_Bom/z_en_bom.h"
 #include "game/actors/En_Rat/z_en_rat.h"
@@ -57,6 +58,36 @@ void EnRat_Explode(EnRat* self, PlayState* play) {
 
     self->actor.speed = 0.0f;
     self->actionFunc = EnRat_PostDetonation;
+}
+
+static void EnRat_SetupSpottedPlayer(EnRat* self) {
+    self->actor.flags |= ACTOR_FLAG_UPDATE_CULLING_DISABLED;
+    Animation_MorphToLoop(&self->skelAnime, EN_RAT_ANIM_SPOTTED, -5.0f);
+    self->actor.speed = 0.0f;
+    self->animLoopCounter = 3;
+    self->actionFunc = EnRat_SpottedPlayer;
+}
+
+void EnRat_Idle(EnRat* self, PlayState* play) {
+    Player* player = GET_PLAYER(play);
+
+    self->actor.speed = 2.0f * 2 / 3;
+    if (FUN_0022dc60(&self->skelAnime, 0.0f, 2.0f / 3)) {
+        Actor_PlaySfx(&self->actor, NA_SE_EN_BOMCHU_WALK);
+        if (self->animLoopCounter != 0) {
+            self->animLoopCounter--;
+        }
+    }
+
+    if ((self->animLoopCounter == 0) && (Rand_ZeroOne() < 0.05f)) {
+        Actor_PlaySfx(&self->actor, NA_SE_EN_BOMCHU_VOICE);
+        self->animLoopCounter = 5;
+    }
+
+    if (!(player->stateFlags3 & PLAYER_STATE3_100) && (self->actor.xzDistToPlayer < self->attackRange) &&
+        (Player_GetMask(play) != PLAYER_MASK_STONE) && Actor_IsFacingPlayer(&self->actor, 0x3800)) {
+        EnRat_SetupSpottedPlayer(self);
+    }
 }
 
 } // extern "C"

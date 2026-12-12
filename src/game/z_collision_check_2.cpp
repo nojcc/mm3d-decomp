@@ -3,7 +3,7 @@
  * second unit, near 0x500000, apart from Collider_QuadSetNearestAC, which it calls rather than inlines
  * (z_collision_check.cpp). The element tests are static: MM3D inlines them. CollisionCheck_AC_QuadVsSphere keeps
  * its two triangles on the stack where mm uses file-scope ones. MM3D's sphere centers are Vec3f, so they are copied
- * where mm converts a Vec3s. */
+ * where mm converts a Vec3s. CollisionCheck_OC_JntSphVsJntSph copies both element centers the same way. */
 #include "global.h"
 
 extern "C" {
@@ -30,6 +30,42 @@ void FUN_00500ad4(PlayState* play, CollisionCheckContext* colChkCtx, Collider* l
                 Math_Vec3f_Copy(&rightPos, &rightSph->dim.worldSphere.center);
                 CollisionCheck_SetOCvsOC(play, &leftJntSph->base, &leftJntSphElem->base, &leftPos, &rightSph->base,
                                          &rightSph->elem, &rightPos, overlapSize);
+            }
+        }
+    }
+}
+
+void CollisionCheck_OC_JntSphVsJntSph(PlayState* play, CollisionCheckContext* colChkCtx, Collider* leftCol,
+                                      Collider* rightCol) {
+    ColliderJntSph* leftJntSph = (ColliderJntSph*)leftCol;
+    ColliderJntSph* rightJntSph = (ColliderJntSph*)rightCol;
+    ColliderJntSphElement* leftJntSphElem;
+    ColliderJntSphElement* rightJntSphElem;
+    f32 overlapSize;
+
+    if ((leftJntSph->count > 0) && (leftJntSph->elements != NULL) && (rightJntSph->count > 0) &&
+        (rightJntSph->elements != NULL) && (leftJntSph->base.ocFlags1 & OCELEM_ON) &&
+        (rightJntSph->base.ocFlags1 & OCELEM_ON)) {
+        for (leftJntSphElem = leftJntSph->elements; leftJntSphElem < &leftJntSph->elements[leftJntSph->count];
+             leftJntSphElem++) {
+            if (!(leftJntSphElem->base.ocElemFlags & OCELEM_ON)) {
+                continue;
+            }
+            for (rightJntSphElem = rightJntSph->elements; rightJntSphElem < &rightJntSph->elements[rightJntSph->count];
+                 rightJntSphElem++) {
+                if (!(rightJntSphElem->base.ocElemFlags & OCELEM_ON)) {
+                    continue;
+                }
+                if (Math3D_SphVsSphOverlap(&leftJntSphElem->dim.worldSphere, &rightJntSphElem->dim.worldSphere,
+                                           &overlapSize)) {
+                    Vec3f leftPos;
+                    Vec3f rightPos;
+
+                    Math_Vec3f_Copy(&leftPos, &leftJntSphElem->dim.worldSphere.center);
+                    Math_Vec3f_Copy(&rightPos, &rightJntSphElem->dim.worldSphere.center);
+                    CollisionCheck_SetOCvsOC(play, &leftJntSph->base, &leftJntSphElem->base, &leftPos,
+                                             &rightJntSph->base, &rightJntSphElem->base, &rightPos, overlapSize);
+                }
             }
         }
     }

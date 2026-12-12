@@ -36,6 +36,7 @@
 #include "z3Dquake.h"
 #include "z3Dtransition.h"
 #include "z3Dlight.h"
+#include "z3Denvironment.h"
 #include "z3Deff_tire_mark.h"
 
 #endif

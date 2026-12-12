@@ -17,14 +17,17 @@ typedef struct BgDyYoseizo {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ BgDyYoseizoActionFunc actionFunc;
     /* 0x1FC */ SkelAnime skelAnime;
-    /* 0x284 */ char unk_284[0xB0C];
-    /* 0xD90 */ f32 unk2EC; // mm's name, after its offset there
-    /* 0xD94 */ f32 unk2F0; // likewise
-    /* 0xD98 */ f32 unk2F4; // likewise
-    /* 0xD9C */ s16 unk2F8; // likewise
+    /* 0x284 */ char unk_284[0xB08];
+    /* 0xD8C */ Actor* beam; // mm's EnDyExtra* beam
+    /* 0xD90 */ f32 unk2EC;  // mm's name, after its offset there
+    /* 0xD94 */ f32 unk2F0;  // likewise
+    /* 0xD98 */ f32 unk2F4;  // likewise
+    /* 0xD9C */ s16 unk2F8;  // likewise
     /* 0xD9E */ s16 eyeIndex;
     /* 0xDA0 */ s16 mouthIndex;
     /* 0xDA2 */ s16 blinkTimer;
+    /* 0xDA4 */ s16 timer;
+    /* 0xDA6 */ u16 unk302;
 } BgDyYoseizo;
 
 // Indices of sBgDyYoseizoAnimations; MM3D's table is longer than mm's.
@@ -39,10 +42,12 @@ typedef struct BgDyYoseizo {
 
 extern struct AnimationHeader* sBgDyYoseizoAnimations[]; // 0x0065CB80, mm's sAnimations; the animations by index
 
-void func_80A0B500(BgDyYoseizo* self, PlayState* play); // 0x332688
-void func_80A0AE1C(BgDyYoseizo* self, PlayState* play); // 0x26DED8
-void func_80A0B078(BgDyYoseizo* self, PlayState* play); // 0x2BE480
-void func_80A0B184(BgDyYoseizo* self, PlayState* play); // 0x3327B8
+void func_80A0B35C(BgDyYoseizo* self, PlayState* play);           // 0x26DD20
+void func_80A0B500(BgDyYoseizo* self, PlayState* play);           // 0x332688
+void func_80A0AE1C(BgDyYoseizo* self, PlayState* play);           // 0x26DED8
+void func_80A0B078(BgDyYoseizo* self, PlayState* play);           // 0x2BE480
+void func_80A0B184(BgDyYoseizo* self, PlayState* play);           // 0x3327B8
+void BgDyYoseizo_TrainPlayer(BgDyYoseizo* self, PlayState* play); // 0x259640
 
 #ifdef __cplusplus
 }

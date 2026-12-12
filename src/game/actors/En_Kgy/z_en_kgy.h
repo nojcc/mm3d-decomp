@@ -43,7 +43,8 @@ typedef struct EnKgy {
     /* 0xAB0 */ EnKbt* zubora;
     /* 0xAB4 */ char unk_AB4[0x4];
     /* 0xAB8 */ Vec3f unk_2A8;
-    /* 0xAC4 */ char unk_AC4[0x1E];
+    /* 0xAC4 */ char unk_AC4[0x18];
+    /* 0xADC */ Vec3s headRot;
     /* 0xAE2 */ s16 animIndex;
     /* 0xAE4 */ s16 csIdList[6];
     /* 0xAF0 */ s16 csIdIndex;
@@ -73,6 +74,7 @@ void func_80B427C8(EnKgy* self, PlayState* play);                               
 void func_80B4296C(EnKgy* self, PlayState* play);                                // 0x3837E8
 void func_80B42A8C(EnKgy* self, PlayState* play);                                // 0x2CFCE8
 void func_80B42D28(EnKgy* self, PlayState* play);                                // 0x2D06F4
+void EnKgy_Update(Actor* thisx, PlayState* play);                                // 0x39D194
 
 #ifdef __cplusplus
 }

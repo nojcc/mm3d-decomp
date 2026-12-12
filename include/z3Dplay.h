@@ -47,6 +47,7 @@
 #define ENTR_SCENE_SOUTHERN_SWAMP_POISONED 0x42
 #define ENTR_SCENE_SOUTHERN_SWAMP_CLEARED 0x06
 #define ENTR_SCENE_STONE_TOWER 0x55
+#define ENTR_SCENE_STONE_TOWER_INVERTED 0x56
 #define ENTR_SCENE_TOURIST_INFORMATION 0x54
 #define ENTRANCE(scene, spawn) ((((ENTR_SCENE_##scene) & 0x7F) << 9) | (((spawn) & 0x1F) << 4))
 
@@ -188,7 +189,7 @@ typedef struct PlayState {
     /* 0x23AC */ Input overrideInput; // mm's actorCtx.overrideInput
     /* 0x2418 */ char unk_2418[0x10];
     /* 0x2428 */ CutsceneContext csCtx;
-    /* 0x2698 */ char unk_2698[0x1554];
+    /* 0x269C */ char unk_269C[0x1550];
     /* 0x3BEC */ SaveWriter saveWriter; // a statue's save (docs/save.md)
     /* 0x3C00 */ char unk_3C00[0x4420];
     /* 0x8020 */ MessageContext msgCtx;
@@ -232,7 +233,9 @@ typedef struct PlayState {
     /* 0x880F */ uint8_t light2Color[3]; // mm's envCtx.lightSettings.light2Color
     /* 0x8812 */ char unk_8812[0x1A];
     /* 0x882C */ u8 timeSeqState; // mm's envCtx.timeSeqState: TIMESEQ_*
-    /* 0x882D */ char unk_882D[0x10C];
+    /* 0x882D */ char unk_882D[0x5];
+    /* 0x8832 */ u8 sandstormState; // mm's envCtx.sandstormState
+    /* 0x8833 */ char unk_8833[0x106];
     /* 0x8939 */ u8 unk_8939; // MM3D's: EnTest7_WarpCsPart5 clears it after Play_DisableMotionBlur
     /* 0x893A */ char unk_893A[0xAFE];
     /* 0x9438 */ ObjectContext objectCtx; // SubS_GetObjectSlot passes it to Object_GetSlot
@@ -244,7 +247,9 @@ typedef struct PlayState {
     /* 0xC265 */ u8 lensMode; // mm's roomCtx.curRoom.lensMode: LENS_MODE_*
     /* 0xC266 */ char unk_C266[0x5E];
     /* 0xC2C4 */ int8_t prevRoomNum; // mm's roomCtx.prevRoom.num, the room left last
-    /* 0xC2C5 */ char unk_C2C5[0x163];
+    /* 0xC2C5 */ char unk_C2C5[0x6B];
+    /* 0xC330 */ s32 roomCtxStatus; // mm's roomCtx.status: 0 once a room change has finished
+    /* 0xC334 */ char unk_C334[0xF4];
     /* 0xC428 */ struct TransitionActorEntry* transitionActorList; // mm's doorCtx.transitionActorList
     /* 0xC42C */ char unk_C42C[0x10];
     /* 0xC43C */ s32 (*grabPlayer)(struct PlayState* play, struct Player* player, s32 arg2); // MM3D's third argument
@@ -268,7 +273,8 @@ typedef struct PlayState {
     /* 0xC500 */ s32 cutsceneFlags[10]; // words in MM3D (CutsceneFlags_UnsetAll stores words); mm's are u16[20]
     /* 0xC528 */ char unk_C528[0x1];
     /* 0xC529 */ int8_t transitionTrigger; // TRANS_TRIGGER_START (20) requests a scene transition
-    /* 0xC52A */ char unk_C52A[0x4];
+    /* 0xC52A */ char unk_C52A[0x2];
+    /* 0xC52C */ s16 bgCoverAlpha; // mm's bgCoverAlpha
     /* 0xC52E */ uint16_t nextEntrance;
     /* 0xC530 */ char unk_C530[0x1];
     /* 0xC531 */ s8 bButtonAmmoPlusOne;
@@ -360,7 +366,9 @@ typedef struct PlayState {
         sFirstHitBgIkanaDharma; // where MM3D keeps BgIkanaDharma's file-level static of that name
     /* 0xD044 */ char unk_D044[0x82C];
     /* 0xD870 */ struct EnKnight* sIgosInstance; // where MM3D keeps Boss06's file-level sIgosInstance
-    /* 0xD874 */ char unk_D874[0x17B0];
+    /* 0xD874 */ char unk_D874[0x178A];
+    /* 0xEFFE */ s16 sOdolwaBugCount; // where MM3D keeps Boss01's file-level sOdolwaBugCount
+    /* 0xF000 */ char unk_F000[0x24];
     /* 0xF024 */ s32 D_80C009F0; // where MM3D keeps EnBomjima's file-level D_80C009F0, the Bombers who have lined up
     /* 0xF028 */ s32 D_80C009F4; // where MM3D keeps EnBomjima's file-level D_80C009F4, the dazed Bomber's stage
     /* 0xF02C */ char unk_F02C[0x2C];

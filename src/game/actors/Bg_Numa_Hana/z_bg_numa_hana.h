@@ -35,9 +35,12 @@ typedef struct BgNumaHana {
     /* 0x416 */ s16 transitionTimer;
 } BgNumaHana;
 
+#define NA_SE_EV_FLOWERPETAL_MOVE 0x100034D // SFX_FLAG folded in
+#define NA_SE_EV_FLOWERPETAL_STOP 0x100034E
 #define NA_SE_EV_FLOWER_ROLLING 0x100034F // SFX_FLAG folded in
 
 void BgNumaHana_UnfoldInnerPetals(BgNumaHana* self, PlayState* play); // 0x57EB78
+void BgNumaHana_UnfoldOuterPetals(BgNumaHana* self, PlayState* play); // 0x57EC9C
 void BgNumaHana_ClosedIdle(BgNumaHana* self, PlayState* play);        // 0x58CC50
 void BgNumaHana_UpdatePetalPosRots(BgNumaHana* self);                 // 0x4EDCB0
 void BgNumaHana_RaiseFlower(BgNumaHana* self, PlayState* play);       // 0x57EDE0

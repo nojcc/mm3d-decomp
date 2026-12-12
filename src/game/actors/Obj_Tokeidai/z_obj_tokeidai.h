@@ -73,6 +73,8 @@ void ObjTokeidai_TowerOpening_FinishRaise(ObjTokeidai* self, PlayState* play);  
 void ObjTokeidai_TowerOpening_RaiseTower(ObjTokeidai* self, PlayState* play);        // 0x283BB4
 void ObjTokeidai_RotateOnHourChange(ObjTokeidai* self, PlayState* play);             // 0x34349C
 void ObjTokeidai_DoNothing(ObjTokeidai* self, PlayState* play);                      // 0x58DA28
+void ObjTokeidai_TowerClock_OpenedIdle(ObjTokeidai* self, PlayState* play);          // 0x3EA574
+void ObjTokeidai_TowerClock_SlideOff(ObjTokeidai* self, PlayState* play);            // 0x4154FC
 
 #ifdef __cplusplus
 }

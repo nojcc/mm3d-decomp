@@ -5,6 +5,10 @@
 
 // EnMinideath_Dead's sound, played every frame; the N64 game's passes NA_SE_EN_COMMON_EXTINCT_LEV - SFX_FLAG.
 #define NA_SE_EN_COMMON_EXTINCT_LEV 0x1000688
+// func_80A32EA4's death cry; the N64 game's NA_SE_EN_BUBLEWALK_DEAD is 0x3978.
+#define NA_SE_EN_BUBLEWALK_DEAD 0x10005E0
+// Boss01_Run's footfall. The N64 id is 0x380C; the usual +0xFFCC68 would be 0x1000474, and the call passes this.
+#define NA_SE_EN_MIBOSS_GND1_OLD 0x1000999
 // EnKujiya_TurnToOpen's windmill sound; the N64 game's passes NA_SE_EV_WINDMILL_LEVEL - SFX_FLAG.
 #define NA_SE_EV_WINDMILL_LEVEL 0x10002DB
 // func_80BD5910's shutter, every frame until it arrives; the N64 game is silent there.
@@ -95,6 +99,7 @@
 #define NA_SE_EN_STALKID_APPEAR 0x10005EE
 #define NA_SE_EN_STALKID_DAMAGE 0x100049A
 #define NA_SE_EN_STALKID_DEAD 0x100049B
+#define NA_SE_EN_STALKIDS_DAMAGE 0x1000589 // mm's name; the game's id
 #define NA_SE_EN_PO_LAUGH 0x1000554
 #define NA_SE_EN_TEKU_JUMP 0x10004D4
 #define NA_SE_EN_TEKU_JUMP_WATER 0x10004F6
@@ -153,6 +158,7 @@
 #define NA_SE_EN_KOTAKE_ROLL 0x10006FE
 #define NA_SE_EN_KOTAKE_SURPRISED 0x1000663
 #define NA_SE_IT_SWORD_SWING_HARD 0x10001FF
+#define NA_SE_IT_SWORD_STRIKE 0x10001F8
 #define NA_SE_PL_WARP_WING_ROLL_2 0x10001C5 // the N64 game's passes NA_SE_PL_WARP_WING_ROLL_2 - SFX_FLAG
 #define NA_SE_EN_LIKE_WALK 0x10005F8
 #define NA_SE_EN_SUISEN_THROW 0x10005FC
@@ -188,6 +194,8 @@
 // EnFall_StoppedClosedMouthMoon_PerformCutsceneActions's sound; the N64 game's passes NA_SE_EV_FALL_POWER - SFX_FLAG.
 #define NA_SE_EV_FALL_POWER 0x10003F4
 #define NA_SE_EN_PAMET_CUTTER_OFF 0x1000595
+#define NA_SE_EN_BOMCHU_WALK 0x1000490
+#define NA_SE_EN_BOMCHU_VOICE 0x10004BC
 #define NA_SE_EN_RIZA_WALK 0x1000496
 #define NA_SE_EN_REDEAD_CRY 0x100054C
 #define NA_SE_EV_FOOT_SWITCH 0x100026B    // ObjSwitch's floor switches
@@ -231,8 +239,9 @@
 // The sequence an object's sound plays in (Audio_PlayObjSoundBgm); from zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
 // include/tables/sequence_table.h.
 #define NA_BGM_GENERAL_SFX 0
-#define NA_BGM_MINI_BOSS 0x1000038 // the N64 game's 0x38
-#define NA_BGM_ENEMY 0x100001A     // the N64 game's 0x1A
+#define NA_BGM_SARIAS_SONG 0x100003E // the N64 game's NA_BGM_SARIAS_SONG
+#define NA_BGM_MINI_BOSS 0x1000038   // the N64 game's 0x38
+#define NA_BGM_ENEMY 0x100001A       // the N64 game's 0x1A
 #define NA_BGM_DISABLED 0xFFFF
 
 #endif

@@ -1,0 +1,35 @@
+// Sharp the elder. From zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
+// src/overlays/actors/ovl_En_Po_Composer/z_en_po_composer.h, as far as EnPoComposer_StartCutscene reads it.
+#ifndef MM3D_Z_EN_PO_COMPOSER_H
+#define MM3D_Z_EN_PO_COMPOSER_H
+
+#include "global.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+struct EnPoComposer;
+
+typedef void (*EnPoComposerActionFunc)(struct EnPoComposer*, PlayState*);
+
+#define SHARP_CS_MAX 4
+
+typedef struct EnPoComposer {
+    /* 0x000 */ Actor actor;
+    /* 0x1F8 */ char unk_1F8[0x158];
+    /* 0x350 */ EnPoComposerActionFunc actionFunc;
+    /* 0x354 */ char unk_354[0x50];
+    /* 0x3A4 */ s32 sharpCsNum;
+    /* 0x3A8 */ char unk_3A8[0x6E8];
+    /* 0xA90 */ s16 csIds[SHARP_CS_MAX];
+} EnPoComposer;
+
+void EnPoComposer_StartCutscene(EnPoComposer* self, PlayState* play);   // 0x4E3958
+void EnPoComposer_StartedCutscene(EnPoComposer* self, PlayState* play); // 0x430224
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif

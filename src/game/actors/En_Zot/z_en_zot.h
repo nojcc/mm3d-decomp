@@ -17,11 +17,17 @@ typedef struct EnZot {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ char unk_1F8[0x4];
     /* 0x1FC */ SkelAnime skelAnime;
-    /* 0x284 */ char unk_284[0xAE0];
+    /* 0x284 */ char unk_284[0x4];
+    /* 0x288 */ ColliderCylinder collider;
+    /* 0x2E0 */ char unk_2E0[0xA78];
+    /* 0xD58 */ Vec3s headRot;
+    /* 0xD5E */ Vec3s torsoRot;
     /* 0xD64 */ Actor* unk_2D8[5]; // mm's unk_2D8
-    /* 0xD78 */ char unk_D78[0x8];
-    /* 0xD80 */ s16 unk_D80; // mm's unk_2D4, an s32 there
-    /* 0xD82 */ char unk_D82[0x2];
+    /* 0xD78 */ s16 unk_D78;       // mm's unk_2EC
+    /* 0xD7A */ s16 unk_D7A;       // mm's unk_2EE
+    /* 0xD7C */ Path* path;        // mm's path
+    /* 0xD80 */ s16 unk_D80;       // mm's unk_2D4, an s32 there
+    /* 0xD82 */ s16 animIndex;
     /* 0xD84 */ u16 unk_D84; // mm's unk_2F2
     /* 0xD86 */ char unk_D86[0x2];
     /* 0xD88 */ EnZotActionFunc actionFunc;
@@ -49,6 +55,7 @@ void func_80B990A4(EnZot* self, PlayState* play);               // 0x288064
 void func_80B97B5C(EnZot* self, PlayState* play);               // 0x284A5C
 s32 func_80B96E5C(EnZot* self);                                 // 0x2A2714
 void EnZot_ChangeAnim(EnZot* self, s16 animIndex, u8 animMode); // 0x3EDDEC
+void EnZot_Update(Actor* thisx, PlayState* play);               // 0x3AD8CC
 
 typedef enum EnZotAnimation {
     /* 0 */ ENZOT_ANIM_0,

@@ -57,6 +57,7 @@ void FUN_0045d368(EnRailSkb* self);                             // mm's func_80B
 void FUN_004e3b8c(EnRailSkb* self);                             // the other
 void func_80B72430(EnRailSkb* self, PlayState* play, s32 arg2); // 0x4E3A40
 void func_80B71A58(EnRailSkb* self, PlayState* play);           // 0x4CCA4C
+void func_80B71BB8(EnRailSkb* self, PlayState* play);           // 0x481F74
 void func_80B716A8(EnRailSkb* self, PlayState* play);           // 0x48222C
 void func_80B70FF8(EnRailSkb* self, PlayState* play);           // 0x364AF0
 void func_80B7114C(EnRailSkb* self, PlayState* play);           // 0x3D4340

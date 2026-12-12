@@ -31,9 +31,10 @@ typedef struct EnWdhand {
     /* 0x580 */ f32 globalLimbScaleFactor;
 } EnWdhand;
 
-void EnWdhand_SetupIdle(EnWdhand* self);                     // 0x30BC7C
-void EnWdhand_ReturnToIdle(EnWdhand* self, PlayState* play); // 0x27E758
-void EnWdhand_Idle(EnWdhand* self, PlayState* play);         // 0x56D84C
+void EnWdhand_FailedToGrabPlayer(EnWdhand* self, PlayState* play); // 0x24F5F0
+void EnWdhand_SetupIdle(EnWdhand* self);                           // 0x30BC7C
+void EnWdhand_ReturnToIdle(EnWdhand* self, PlayState* play);       // 0x27E758
+void EnWdhand_Idle(EnWdhand* self, PlayState* play);               // 0x56D84C
 
 #ifdef __cplusplus
 }

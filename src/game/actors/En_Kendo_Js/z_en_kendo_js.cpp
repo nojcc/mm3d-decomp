@@ -2,7 +2,8 @@
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Kendo_Js/z_en_kendo_js.c.
  * Function body unchanged but for `this`, which is `self` in C++ as in zeldaret/oot3d, and the play state MM3D's
- * EnKendoJs_SetupMessageStateHandler takes (mm's takes the actor alone). */
+ * EnKendoJs_SetupMessageStateHandler takes (mm's takes the actor alone). EnKendoJs_Update's skeleton update is
+ * FUN_004cfab0, and its training-area clamp pushes the player to actor.z + 80 when the param byte is not 1. */
 #include "game/actors/En_Kendo_Js/z_en_kendo_js.h"
 
 extern "C" {
@@ -27,6 +28,28 @@ void EnKendoJs_AwaitFinalMessage(EnKendoJs* self, PlayState* play) {
         Actor_OfferTalkExchangeEquiCylinder(&self->actor, play, 1000.0f, PLAYER_IA_MINUS1);
     }
 }
+
+#ifdef NON_MATCHING
+// 10 words off, one short. The prologue saves play before this, the param test is a cmp of the loaded byte
+// with no and #255, the boundary add loads actor.z into s0, and GET_PLAYER stays inside the branch.
+void EnKendoJs_Update(EnKendoJs* self, PlayState* play) {
+    self->actionFunc(self, play);
+    FUN_004cfab0(&self->skelAnime);
+    Actor_TrackPlayer(play, &self->actor, &self->headRot, &self->torsoRot, self->actor.focus.pos);
+    Collider_UpdateCylinder(&self->actor, &self->collider);
+    FUN_002130a4(play, &play->colChkCtx, &self->collider.base);
+
+    f32 boundary = self->actor.world.pos.z + 80.0f;
+
+    if ((self->actor.params & 0xFF) != 1) {
+        Player* player = GET_PLAYER(play);
+
+        if (player->actor.world.pos.z <= boundary) {
+            player->actor.world.pos.z = boundary;
+        }
+    }
+}
+#endif
 
 #ifdef NON_MATCHING
 // 43 words off, compiler: Vec3f return. The game copies startPos for the by-value targetPos with ldrd/strd into a

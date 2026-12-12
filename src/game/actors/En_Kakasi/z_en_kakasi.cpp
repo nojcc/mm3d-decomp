@@ -1,7 +1,8 @@
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Kakasi/z_en_kakasi.c.
  * Function bodies unchanged but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's extra
- * CutsceneManager_IsNext and CutsceneManager_Queue arguments in EnKakasi_SetupRiseOutOfGround. */
+ * CutsceneManager_IsNext and CutsceneManager_Queue arguments in EnKakasi_SetupRiseOutOfGround.
+ * EnKakasi_DancingRemark takes the same extra argument, and its night and day-3 paths inline the two setups. */
 #include "game/actors/En_Kakasi/z_en_kakasi.h"
 
 extern "C" {
@@ -120,4 +121,60 @@ void EnKakasi_RisenDialogue(EnKakasi* self, PlayState* play) {
         EnKakasi_SetupIdleRisen(self);
     }
 }
+
+void EnKakasi_IdleRisen(EnKakasi* self, PlayState* play) {
+    Math_SmoothStepToS(&self->actor.shape.rot.y, self->actor.yawTowardsPlayer, 5, 0x3E8, 0);
+    if (Actor_TalkOfferAccepted(&self->actor, &play->state)) {
+        self->actionFunc = EnKakasi_RisenDialogue;
+    } else {
+        Actor_OfferTalk(&self->actor, play, 70.0f);
+    }
+}
+
+#ifdef NON_MATCHING
+// 29 words off, one long. The save pointer and the day are loaded before the cutscene calls and kept in
+// r7 and r6; armcc reloads them afterwards, which changes the push and the sub-camera store.
+static void EnKakasi_SetupDigAway(EnKakasi* self) {
+    if (self->animIndex != ENKAKASI_ANIM_SIDEWAYS_SHAKING) {
+        EnKakasi_ChangeAnim(self, ENKAKASI_ANIM_SIDEWAYS_SHAKING);
+    }
+    self->subCamFovNext = 60.0f;
+    self->subCamFov = 60.0f;
+    self->unk_28C = 0;
+    self->unk_2A0 = 0;
+    Math_Vec3f_Copy(&self->unk22C, &self->actor.home.pos);
+    self->unkState196 = 4;
+    self->actionFunc = EnKakasi_DiggingAway;
+}
+
+static void EnKakasi_SetupDanceNightAway(EnKakasi* self) {
+    Audio_PlaySubBgm(NA_BGM_SARIAS_SONG);
+    self->unk_28C = 0;
+    self->unk_2A0 = 0;
+    self->subCamFov = 0.0f;
+    self->subCamFovNext = 60.0f;
+    EnKakasi_ChangeAnim(self, ENKAKASI_ANIM_TWIRL);
+    Math_Vec3f_Copy(&self->unk22C, &self->actor.home.pos);
+    Play_EnableMotionBlur(180);
+    self->actionFunc = EnKakasi_DancingNightAway;
+}
+
+void EnKakasi_DancingRemark(EnKakasi* self, PlayState* play) {
+    self->unkState196 = 3;
+    if (CutsceneManager_GetCurrentCsId() == CS_ID_GLOBAL_TALK) {
+        CutsceneManager_Stop(CS_ID_GLOBAL_TALK);
+        CutsceneManager_Queue(self->csIdList[0], 1);
+    } else if (!CutsceneManager_IsNext(self->csIdList[0], 0)) {
+        CutsceneManager_Queue(self->csIdList[0], 1);
+    } else {
+        CutsceneManager_StartWithPlayerCs(self->csIdList[0], &self->actor);
+        self->subCamId = CutsceneManager_GetCurrentSubCamId(self->actor.csId);
+        if ((gCommonData.save.day == 3) && gCommonData.save.isNight) {
+            EnKakasi_SetupDigAway(self);
+        } else {
+            EnKakasi_SetupDanceNightAway(self);
+        }
+    }
+}
+#endif
 }

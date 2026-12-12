@@ -50,4 +50,44 @@ s32 func_800F22C4(s16 csId, Actor* actor) {
     }
     return 3;
 }
+
+#ifdef NON_MATCHING
+// 52 words off, two long. customValue's offset is hoisted into a callee-saved register, so the prologue saves r8
+// and play is reached as base+4 then +0x94; the game adds 0x88 and loads +0x10.
+// The scene's cutscene count and list, then the gap up to sCutsceneMgr. FindEntranceCsId addresses all three
+// from this one base (0x687B8C); sCutsceneMgr stays its own symbol for the functions that name it.
+typedef struct {
+    /* 0x00 */ s16 count;
+    /* 0x02 */ s16 unk_02;
+    /* 0x04 */ CutsceneEntry* list;
+    /* 0x08 */ char unk_08[0x80];
+    /* 0x88 */ CutsceneManager mgr;
+} SceneCutsceneInfo;
+
+extern SceneCutsceneInfo sSceneCutsceneInfo; // 0x00687B8C
+
+s16 CutsceneManager_FindEntranceCsId(void) {
+    s32 csId;
+
+    for (csId = 0; csId < sSceneCutsceneInfo.count; csId++) {
+        if (sSceneCutsceneInfo.list[csId].scriptIndex != -1) {
+            PlayState* play = sSceneCutsceneInfo.mgr.play;
+
+            if ((sSceneCutsceneInfo.list[csId].scriptIndex < play->csCtx.scriptListCount) &&
+                (play->curSpawn == play->csCtx.scriptList[sSceneCutsceneInfo.list[csId].scriptIndex].spawn)) {
+                return csId;
+            }
+        }
+    }
+
+    for (csId = 0; csId < sSceneCutsceneInfo.count; csId++) {
+        if ((sSceneCutsceneInfo.list[csId].customValue >= 100) &&
+            (sSceneCutsceneInfo.list[csId].customValue == (sSceneCutsceneInfo.mgr.play->curSpawn + 100))) {
+            return csId;
+        }
+    }
+
+    return -1;
+}
+#endif
 }

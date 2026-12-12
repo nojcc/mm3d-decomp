@@ -27,13 +27,15 @@ typedef struct Camera {
     /* 0x018 */ char unk_018[0x38];
     /* 0x050 */ Vec3f at;
     /* 0x05C */ Vec3f eye; // after collision
-    /* 0x068 */ char unk_068[0xC];
+    /* 0x068 */ Vec3f up;
     /* 0x074 */ Vec3f eyeNext; // before collision
     /* 0x080 */ char unk_080[0x20];
     /* 0x0A0 */ struct PlayState* play;
     /* 0x0A4 */ struct Actor* focalActor; // what the camera follows, most often the player
     /* 0x0A8 */ PosRot focalActorPosRot;
-    /* 0x0BC */ char unk_0BC[0x1C];
+    /* 0x0BC */ struct Actor* target;
+    /* 0x0C0 */ PosRot targetPosRot;
+    /* 0x0D4 */ char unk_0D4[0x4];
     /* 0x0D8 */ float pitchUpdateRateInv; // mm's at 0xC4
     /* 0x0DC */ char unk_0DC[0x4];
     /* 0x0E0 */ float yOffsetUpdateRate;
@@ -57,8 +59,8 @@ typedef struct Camera {
     /* 0x164 */ char unk_164[0x4];
     /* 0x168 */ int16_t prevSetting;
     /* 0x16A */ char unk_16A[0x4];
-    /* 0x16E */ int16_t roll; // Play_SetCameraRoll's
-    /* 0x170 */ char unk_170[0x2];
+    /* 0x16E */ int16_t roll;      // Play_SetCameraRoll's
+    /* 0x170 */ int16_t viewFlags; // CAM_VIEW_*
     /* 0x172 */ int16_t animState; // the camera function's step
     /* 0x174 */ char unk_174[0x2];
     /* 0x176 */ int16_t doorTimer2;
@@ -85,6 +87,18 @@ typedef struct {
     /* 0x04 */ uint32_t flags;
     /* 0x08 */ CameraMode* cameraModes;
 } CameraSetting; // size = 0xC
+
+// Camera.viewFlags bits, the N64 game's names. Camera_SetViewParam clears AT, TARGET and TARGET_POS together.
+#define CAM_VIEW_AT (1 << 0)
+#define CAM_VIEW_EYE (1 << 1)
+#define CAM_VIEW_UP (1 << 2)
+#define CAM_VIEW_TARGET (1 << 3)
+#define CAM_VIEW_TARGET_POS (1 << 4)
+#define CAM_VIEW_FOV (1 << 5)
+#define CAM_VIEW_ROLL (1 << 6)
+
+// (s16)(degrees * (0xFFFF / 360) + 0.5). The scale is one pool constant.
+#define CAM_DEG_TO_BINANG(degrees) (int16_t)((degrees) * ((float)0xFFFF / 360) + 0.5f)
 
 // Camera.stateFlags bits, the N64 game's names.
 #define CAM_STATE_CHECK_WATER (1 << 1)

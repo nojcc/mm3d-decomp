@@ -3,6 +3,7 @@
  * src/overlays/actors/ovl_En_Maruta/z_en_maruta.c. `this` is `self` in C++ as in zeldaret/oot3d. MM3D's difference:
  * EnMaruta_InPositionWhole is mm's EnMaruta_SittingWhole without its turn toward the player (mm turns the log by
  * 0x2AAA when the player is more than 0x1555 to either side). EnMaruta_StartRetracting is static: MM3D inlines it.
+ * EnMaruta_RetractWhole scales the gravity step and the position step by (2.0f / 3.0f).
  */
 #include "game/actors/En_Maruta/z_en_maruta.h"
 #include "game/actors/En_Kendo_Js/z_en_kendo_js.h"
@@ -56,6 +57,20 @@ void EnMaruta_InPositionWhole(EnMaruta* self, PlayState* play) {
         EnKendoJs* kendoJs = (EnKendoJs*)self->actor.parent;
 
         kendoJs->isPlayerLockedOn = self->actor.isLockedOn;
+    }
+}
+
+void EnMaruta_RetractWhole(EnMaruta* self, PlayState* play) {
+    if ((self->actor.floorHeight - 630.0f) < self->actor.world.pos.y) {
+        self->actor.velocity.y += self->actor.gravity * (2.0f / 3.0f);
+        self->actor.world.pos.y += self->actor.velocity.y * (2.0f / 3.0f);
+    } else {
+        if ((self->actor.parent != NULL) && (self->actor.parent->id == ACTOR_EN_KENDO_JS)) {
+            EnKendoJs* kendoJs = (EnKendoJs*)self->actor.parent;
+
+            kendoJs->numLogs--;
+        }
+        Actor_Kill(&self->actor);
     }
 }
 }

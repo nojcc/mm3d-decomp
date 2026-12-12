@@ -29,6 +29,9 @@ typedef struct BgIcicle {
     /* 0x214 */ ColliderCylinder collider;
 } BgIcicle;
 
+#define NA_SE_EV_ICE_SWING 0x100032A // MM3D's id; the name is mm's
+
+void BgIcicle_Fall(BgIcicle* self, PlayState* play);            // 0x5566C0
 void BgIcicle_Break(BgIcicle* self, PlayState* play, f32 arg2); // 0x43EF24
 void BgIcicle_Regrow(BgIcicle* self, PlayState* play);          // 0x2A8130
 void BgIcicle_Update(Actor* thisx, PlayState* play);            // 0x41AEBC

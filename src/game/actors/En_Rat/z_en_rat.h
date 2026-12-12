@@ -13,7 +13,8 @@ struct EnRat;
 
 typedef void (*EnRatActionFunc)(struct EnRat*, PlayState*);
 
-#define EN_RAT_ANIM_RUN 1 // MM3D's index of gRealBombchuRunAnim
+#define EN_RAT_ANIM_SPOTTED ((struct AnimationHeader*)0) // the spotted animation, an index
+#define EN_RAT_ANIM_RUN 1                                // MM3D's index of gRealBombchuRunAnim
 #define EN_RAT_GET_TYPE(thisx) ((thisx)->params)
 #define EN_RAT_TYPE_OVERWORLD 1
 
@@ -28,12 +29,16 @@ typedef struct EnRat {
     /* 0x638 */ s16 timer;
     /* 0x63A */ char unk_63A[0xE];
     /* 0x648 */ Vec3f axisUp;
-    /* 0x654 */ char unk_654[0x38];
+    /* 0x654 */ char unk_654[0x34];
+    /* 0x688 */ f32 attackRange;
     /* 0x68C */ f32 revivePosY;
 } EnRat;
 
+s32 EnRat_IsOnCollisionPoly(PlayState* play, Vec3f* posA, Vec3f* posB, Vec3f* posResult, CollisionPoly** poly,
+                            s32* bgId);                  // 0x269B3C
 void EnRat_Draw(Actor* thisx, PlayState* play);          // 0x3A525C
 void EnRat_Idle(EnRat* self, PlayState* play);           // 0x55F098
+void EnRat_SpottedPlayer(EnRat* self, PlayState* play);  // 0x5581B4
 void EnRat_Revive(EnRat* self, PlayState* play);         // 0x26FE54
 void EnRat_PostDetonation(EnRat* self, PlayState* play); // 0x2A567C
 void EnRat_Explode(EnRat* self, PlayState* play);        // 0x3BBF58

@@ -39,9 +39,12 @@ typedef struct EnZov {
     /* 0x200 */ SkelAnime skelAnime;
     /* 0x288 */ char unk_288[0xAE4];
     /* 0xD6C */ Vec3f unk_D6C; // MM3D's own: the head pictograph's position, where mm passes actor.focus.pos
-    /* 0xD78 */ char unk_D78[0x5A];
+    /* 0xD78 */ ColliderCylinder collider;
+    /* 0xDD0 */ s16 unk_DD0; // mm's unk_2EC
     /* 0xDD2 */ s16 unk_2EE; // mm's name, after its offset there
-    /* 0xDD4 */ char unk_DD4[0x18];
+    /* 0xDD4 */ Vec3s headRot;
+    /* 0xDDA */ Vec3s torsoRot;
+    /* 0xDE0 */ char unk_DE0[0xC];
     /* 0xDEC */ Vec3f unk_308; // mm's name, after its offset there; likewise below
     /* 0xDF8 */ Vec3f unk_314;
     /* 0xE04 */ u16 unk_320;
@@ -60,6 +63,7 @@ void EnZov_ChangeAnim(EnZov* self, s16 animIndex, u8 animMode, f32 morphFrames);
 void func_80BD1BF0(EnZov* self, PlayState* play);                                // 0x576B30
 void func_80BD187C(EnZov* self, PlayState* play);                                // 0x585834
 void func_80BD1C84(EnZov* self, PlayState* play);                                // 0x5897F0
+void EnZov_Update(Actor* thisx, PlayState* play);                                // 0x3ADC50
 
 #ifdef __cplusplus
 }

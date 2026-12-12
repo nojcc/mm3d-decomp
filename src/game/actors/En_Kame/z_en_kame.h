@@ -75,6 +75,7 @@ void EnKame_EmergeFromShell(EnKame* self, PlayState* play);      // 0x2C31C0
 void EnKame_Struggle(EnKame* self, PlayState* play);             // 0x2C8604
 void EnKame_FlipUpright(EnKame* self, PlayState* play);          // 0x27E49C
 void EnKame_ProcessAttackEffects(EnKame* self, PlayState* play); // 0x48EB88
+void EnKame_BurstIntoFlames(EnKame* self, PlayState* play);      // 0x250A08
 
 #ifdef __cplusplus
 }

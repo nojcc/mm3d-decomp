@@ -65,6 +65,7 @@ void EnDg_Talk(EnDg* self, PlayState* play);                                    
 void EnDg_SetupTalk(EnDg* self, PlayState* play);                                                // 0x2DC368
 void EnDg_SetupIdleMove(EnDg* self, PlayState* play);                                            // 0x2F306C
 void EnDg_PlaySfxWalk(EnDg* self);                                                               // 0x2F3114
+void EnDg_Fall(EnDg* self, PlayState* play);                                                     // 0x24241C
 void EnDg_JumpAttack(EnDg* self, PlayState* play);                                               // 0x242494
 void EnDg_BackAwayFromGoron(EnDg* self, PlayState* play);                                        // 0x31DFFC
 void EnDg_ApproachPlayerToAttack(EnDg* self, PlayState* play);                                   // 0x265F20

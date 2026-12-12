@@ -34,7 +34,8 @@ typedef struct EnJso2 {
     /* 0x65CE */ s16 drawDmgEffType;
     /* 0x65D0 */ char unk_65D0[0x30];
     /* 0x6600 */ Vec3f bodyPartsPos[EN_JSO2_BODYPART_MAX];
-    /* 0x6690 */ char unk_6690[0x4];
+    /* 0x6690 */ char unk_6690[0x2];
+    /* 0x6692 */ s16 alpha;
     /* 0x6694 */ u8 disableBlure;
     /* 0x6695 */ char unk_6695[0x7];
     /* 0x669C */ u8 isTeleporting;
@@ -85,6 +86,7 @@ typedef struct EnJso2 {
 #define NA_SE_EN_ANSATSUSYA_SKIP 0x1000629   // SFX_FLAG folded in
 #define NA_SE_EN_ANSATSUSYA_FALL 0x100062C   // SFX_FLAG folded in
 
+void EnJso2_FadeAway(EnJso2* self, PlayState* play);          // 0x335C94
 void EnJso2_DashAttack(EnJso2* self, PlayState* play);        // 0x55775C
 void EnJso2_SpinBeforeAttack(EnJso2* self, PlayState* play);  // 0x2A7064
 void EnJso2_ChangeAnim(EnJso2* self, s32 animIndex);          // 0x2F7708

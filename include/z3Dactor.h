@@ -330,6 +330,7 @@ typedef struct AnimationSpeedInfo {
 #define BGCHECKFLAG_CEILING (1 << 4)      // touching a ceiling
 #define BGCHECKFLAG_WATER (1 << 5)        // in water
 #define BGCHECKFLAG_WATER_TOUCH (1 << 6)  // entered water this frame
+#define BGCHECKFLAG_PLAYER_400 (1 << 10)  // the player is the thing to shadow; func_800B4AEC runs first
 
 // Actor.dropFlag values, the N64 game's names.
 #define DROPFLAG_NONE (0)
@@ -359,6 +360,7 @@ typedef struct AnimationSpeedInfo {
 #define ACTOR_FLAG_SFX_FOR_PLAYER_BODY_HIT (1 << 24)
 #define ACTOR_FLAG_UPDATE_DURING_OCARINA (1 << 25)
 #define ACTOR_FLAG_CAN_PRESS_SWITCHES (1 << 26)
+#define ACTOR_FLAG_OCARINA_INTERACTION (1 << 29) // an ocarina interaction is already offered
 #define ACTOR_FLAG_MINIMAP_ICON_ENABLED (1 << 31)
 // MM3D's actor ids, as far as the C compares them (func_800BC444); mm's names, MM3D's numbers.
 #define ACTOR_EN_MARUTA 0x188 // mm's 0x1F8 (EnKendoJs_SpawnLog)

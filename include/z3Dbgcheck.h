@@ -22,6 +22,8 @@ struct Actor;
 #define WALL_FLAG_0 (1 << 0)
 #define WALL_FLAG_1 (1 << 1)
 #define WALL_FLAG_2 (1 << 2)
+#define WALL_FLAG_4 (1 << 4)
+#define WALL_FLAG_5 (1 << 5)
 
 // A surface's footstep sound for an unknown material (SurfaceType_GetSfxOffset)
 #define SURFACE_SFX_OFFSET_DIRT 0

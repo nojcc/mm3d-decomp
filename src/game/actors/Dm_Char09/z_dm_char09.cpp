@@ -2,9 +2,9 @@
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_Dm_Char09/z_dm_char09.c.
  * Function body as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's: the skeleton updates
- * through FUN_005a916c, and func_80AB24BC (static: MM3D inlines it) steps its angles by mm's 0xBB8 and 0x1388 times 2/3
- * (30 frames a second). DmChar09_HandleCutscene compares the cue's id with cueId the other way round and tests
- * the id with `> 1` where mm has `>= 2`. */
+ * through FUN_005a916c, which takes the play state, and func_80AB24BC (static: MM3D inlines it) steps its angles by
+ * mm's 0xBB8 and 0x1388 times 2/3 (30 frames a second). DmChar09_HandleCutscene compares the cue's id with cueId the
+ * other way round and tests the id with `> 1` where mm has `>= 2`. */
 #include "game/actors/Dm_Char09/z_dm_char09.h"
 
 extern "C" {
@@ -20,7 +20,7 @@ static void func_80AB24BC(DmChar09* self, PlayState* play) {
 void DmChar09_Update(Actor* thisx, PlayState* play) {
     DmChar09* self = (DmChar09*)thisx;
 
-    FUN_005a916c(&self->skelAnime);
+    FUN_005a916c(&self->skelAnime, play);
     self->actionFunc(self, play);
     DmChar09_HandleCutscene(self, play);
     func_80AB24BC(self, play);

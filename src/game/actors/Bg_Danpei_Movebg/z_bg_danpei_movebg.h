@@ -14,6 +14,7 @@ struct BgDanpeiMovebg;
 typedef void (*BgDanpeiMovebgActionFunc)(struct BgDanpeiMovebg*, PlayState*);
 
 #define DANPEI_MOVEBG_FLAG_1 (1 << 0)
+#define DANPEI_MOVEBG_FLAG_2 (1 << 1)
 #define DANPEI_MOVEBG_FLAG_4 (1 << 2)
 #define DANPEI_MOVEBG_FLAG_8 (1 << 3)
 #define DANPEI_MOVEBG_FLAG_10 (1 << 4)
@@ -26,8 +27,11 @@ typedef struct BgDanpeiMovebg {
     /* 0x27E */ u16 prevFlags;
 } BgDanpeiMovebg;
 
+void func_80AF70FC(BgDanpeiMovebg* self, PlayState* play); // 0x300C80
+void func_80AF71FC(BgDanpeiMovebg* self, PlayState* play); // 0x338B84
 void func_80AF72F8(BgDanpeiMovebg* self, PlayState* play); // 0x338DD8
 void func_80AF7354(BgDanpeiMovebg* self, PlayState* play); // 0x338CA8
+void func_80AF746C(BgDanpeiMovebg* self, PlayState* play); // 0x338E60
 
 #ifdef __cplusplus
 }

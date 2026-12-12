@@ -15,7 +15,8 @@ typedef void (*EnBombers2ActionFunc)(struct EnBombers2*, PlayState*);
 
 typedef struct EnBombers2 {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x968];
+    /* 0x1F8 */ SkelAnime skelAnime;
+    /* 0x280 */ char unk_280[0x8E0];
     /* 0xB60 */ EnBombers2ActionFunc actionFunc;
     /* 0xB64 */ char unk_B64[0x14];
     /* 0xB78 */ Vec3f walkTarget;
@@ -57,7 +58,9 @@ typedef enum EnBombers2Animation {
 
 #define WEEKEVENTREG_TALKED_TO_BOMBERS_GUARD PACK_WEEKEVENTREG_FLAG(86, 0x02)
 
-extern u16 sEnBombers2TextIds[]; // 0x0067186C, mm's sTextIds
+extern u8 sEnBombers2Anims[];     // 0x006241A4, mm's sAnimations, indices
+extern u8 sEnBombers2AnimModes[]; // 0x00671864, mm's sAnimationModes
+extern u16 sEnBombers2TextIds[];  // 0x0067186C, mm's sTextIds
 
 void EnBombers2_ChangeAnim(EnBombers2* self, s32 animIndex, f32 playSpeed); // 0x2F7114
 void EnBombers2_SetupAwaitTalk(EnBombers2* self);                           // 0x30BF40

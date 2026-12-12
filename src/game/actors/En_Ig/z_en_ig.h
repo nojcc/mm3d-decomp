@@ -12,6 +12,7 @@ extern "C" {
 struct EnIg;
 
 #define OBJECT_DAI_LIMB_MAX 21
+#define ENIG_GET_PATH_INDEX(thisx) ((thisx)->params & 0xFF)
 
 typedef enum EnIgAnimation {
     /* -1 */ ENIG_ANIM_NONE = -1,
@@ -25,7 +26,9 @@ typedef struct EnIg {
     /* 0x1F8 */ ZARInfo* zarInfo;
     /* 0x1FC */ SkelAnime skelAnime;
     /* 0x284 */ char unk_284[0x4];
-    /* 0x288 */ char faceAnims[0x1F0]; // MM3D's: set up by SkelAnime_SetFaceAnimations from skelAnime
+    /* 0x288 */ char faceAnims[0x60]; // MM3D's: set up by SkelAnime_SetFaceAnimations from skelAnime
+    /* 0x2E8 */ Path* timePath;
+    /* 0x2EC */ char unk_2EC[0x18C];
     /* 0x478 */ char unk_478[0xC];
     /* 0x484 */ EnIgActionFunc actionFunc;
     /* 0x488 */ char unk_488[0x44];

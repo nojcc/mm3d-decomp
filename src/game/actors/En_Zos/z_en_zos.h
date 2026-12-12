@@ -42,7 +42,7 @@ typedef struct EnZos {
     /* 0xBC0 */ char unk_BC0[0x6];
     /* 0xBC6 */ u16 unk_2B6;
     /* 0xBC8 */ s16 animIndex;
-    /* 0xBCA */ char unk_BCA[0x2];
+    /* 0xBCA */ s16 cueId;
     /* 0xBCC */ s16 unk_2BC; // mm's name
     /* 0xBCE */ char unk_BCE[0x2];
     /* 0xBD0 */ EnZosActionFunc actionFunc;
@@ -59,6 +59,14 @@ void func_80BBC070(EnZos* self, PlayState* play);                               
 s32 func_80BBAFFC(EnZos* self, PlayState* play);                                                    // 0x3306A4
 void func_80BBC298(EnZos* self, PlayState* play);                                                   // 0x259498
 void func_80BBC37C(EnZos* self, PlayState* play);                                                   // 0x576AD4
+void func_80BBB4CC(EnZos* self, PlayState* play);                                                   // 0x282190
+void func_80BBB354(EnZos* self, PlayState* play);                                                   // 0x2822B8
+void func_80BBB2C4(EnZos* self, PlayState* play);                                                   // 0x5756C0
+void func_80BBB574(EnZos* self, PlayState* play);                                                   // 0x2AAC08
+void func_80BBBB84(EnZos* self, PlayState* play);                                                   // 0x2CB2A0
+
+#define WEEKEVENTREG_RECEIVED_EVAN_HEART_PIECE PACK_WEEKEVENTREG_FLAG(39, 0x20)
+#define WEEKEVENTREG_41_10 PACK_WEEKEVENTREG_FLAG(41, 0x10)
 
 #ifdef __cplusplus
 }

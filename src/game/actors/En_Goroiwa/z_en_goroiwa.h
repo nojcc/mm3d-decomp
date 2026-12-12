@@ -13,6 +13,14 @@ struct EnGoroiwa;
 
 typedef void (*EnGoroiwaActionFunc)(struct EnGoroiwa*, PlayState*);
 
+#define ENGOROIWA_GET_300(thisx) (((thisx)->params >> 8) & 3)
+
+typedef enum EnGoroiwa300 {
+    /* 0 */ ENGOROIWA_300_0,
+    /* 1 */ ENGOROIWA_300_1,
+    /* 3 */ ENGOROIWA_300_3 = 3
+} EnGoroiwa300;
+
 typedef struct EnGoroiwa {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ ColliderJntSph collider;
@@ -22,9 +30,11 @@ typedef struct EnGoroiwa {
     /* 0x290 */ s16 unk_1CC;
     /* 0x292 */ char unk_292[0x2];
     /* 0x294 */ Vec3s* pathPoints;
-    /* 0x298 */ char unk_298[0x4];
+    /* 0x298 */ s16 unk_1D4; // mm's name
+    /* 0x29A */ s16 unk_1D6; // mm's name
     /* 0x29C */ s16 unk_1D8;
-    /* 0x29E */ char unk_29E[0xA];
+    /* 0x29E */ s16 unk_1DA; // mm's name
+    /* 0x2A0 */ char unk_2A0[0x8];
     /* 0x2A8 */ s8 unk_1E4;
     /* 0x2A9 */ u8 unk_1E5;
 } EnGoroiwa;
@@ -33,6 +43,7 @@ typedef struct EnGoroiwa {
 
 extern f32 D_80942DFC[]; // 0x0067839C
 
+s32 func_8093F498(EnGoroiwa* self);                   // 0x4197C8
 s32 func_8094156C(EnGoroiwa* self, PlayState* play);  // 0x2B81BC
 void func_8093FC00(EnGoroiwa* self);                  // 0x2AF724
 void func_809419D0(EnGoroiwa* self);                  // 0x2AE8FC

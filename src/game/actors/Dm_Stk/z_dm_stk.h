@@ -19,9 +19,11 @@ typedef struct DmStk {
     /* 0xC4C */ DmStkActionFunc actionFunc;
 } DmStk;
 
-void DmStk_ClockTower_Idle(DmStk* self, PlayState* play);        // 0x3BE310
-void DmStk_StartTelescopeCutscene(DmStk* self, PlayState* play); // 0x381660
-void DmStk_DoNothing(DmStk* self, PlayState* play);              // 0x2AC1B0
+void DmStk_ClockTower_StartDropOcarinaCutscene(DmStk* self, PlayState* play);        // 0x4457F8
+void DmStk_ClockTower_WaitForDropOcarinaCutsceneToEnd(DmStk* self, PlayState* play); // 0x46E3C8
+void DmStk_ClockTower_Idle(DmStk* self, PlayState* play);                            // 0x3BE310
+void DmStk_StartTelescopeCutscene(DmStk* self, PlayState* play);                     // 0x381660
+void DmStk_DoNothing(DmStk* self, PlayState* play);                                  // 0x2AC1B0
 
 #ifdef __cplusplus
 }

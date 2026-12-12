@@ -48,9 +48,10 @@ typedef struct EnWiz {
     /* 0x1F70 */ s32 platformCount;
     /* 0x1F74 */ char unk_1F74[0x6];
     /* 0x1F7A */ s16 type;
-    /* 0x1F7C */ char unk_1F7C[0x2];
+    /* 0x1F7C */ s16 switchFlag;
     /* 0x1F7E */ s16 subCamId;
-    /* 0x1F80 */ char unk_1F80[0x2036 - 0x1F80];
+    /* 0x1F80 */ char unk_1F80[0xA2];
+    /* 0x2022 */ s16 ghostAlpha[10];
     /* 0x2036 */ s16 ghostNextPlatformIndex[10];
     /* 0x204A */ char unk_204A[0x2];
     /* 0x204C */ Vec3f ghostPos[10];
@@ -60,6 +61,7 @@ typedef struct EnWiz {
 #define EN_WIZ_FIGHT_STATE_FIRST_PHASE 0
 #define EN_WIZ_FIGHT_STATE_SECOND_PHASE_GHOSTS_COPY_WIZROBE 2
 #define EN_WIZ_ACTION_DAMAGED 4
+#define EN_WIZ_ACTION_BURST_INTO_FLAMES 6
 #define EN_WIZ_ACTION_DISAPPEAR 3
 #define EN_WIZ_ANIM_IDLE 0
 #define NA_SE_EN_WIZ_DISAPPEAR 0x10004DF // SFX_FLAG folded in
@@ -86,6 +88,7 @@ void EnWiz_WindUp(EnWiz* self, PlayState* play);                        // 0x379
 void EnWiz_SetupDisappear(EnWiz* self);                                 // 0x2FABC8
 void EnWiz_Attack(EnWiz* self, PlayState* play);                        // 0x271848
 void EnWiz_SelectPlatform(EnWiz* self, PlayState* play);                // 0x289FD4
+void EnWiz_Dead(EnWiz* self, PlayState* play);                          // 0x54E614
 void EnWiz_Appear(EnWiz* self, PlayState* play);                        // 0x25326C
 void EnWiz_StartIntroCutscene(EnWiz* self, PlayState* play);            // 0x46D14C
 

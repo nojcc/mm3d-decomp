@@ -34,6 +34,7 @@ typedef struct EnRecepgirl {
 void EnRecepgirl_SetupWait(EnRecepgirl* self);             // 0x30C31C
 void EnRecepgirl_Wait(EnRecepgirl* self, PlayState* play); // 0x5701B8
 void EnRecepgirl_Talk(EnRecepgirl* self, PlayState* play); // 0x569734
+void EnRecepgirl_Update(Actor* thisx, PlayState* play);    // 0x4A47B4
 
 #ifdef __cplusplus
 }

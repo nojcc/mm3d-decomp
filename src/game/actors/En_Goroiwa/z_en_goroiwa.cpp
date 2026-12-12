@@ -2,7 +2,8 @@
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Goroiwa/z_en_goroiwa.c.
  * Function body as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's: func_80941FA4
- * inlines func_8093F5EC (static here) and sets unk_1CC to 75 (mm 50, 20 fps to 30 fps). */
+ * inlines func_8093F5EC (static here) and sets unk_1CC to 75 (mm 50, 20 fps to 30 fps).
+ * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6). */
 #include "game/actors/En_Goroiwa/z_en_goroiwa.h"
 
 extern "C" {
@@ -47,6 +48,39 @@ void func_80941FA4(EnGoroiwa* self, PlayState* play) {
             self->actor.speed = 0.0f;
         }
     }
+}
+#endif
+
+#ifdef NON_MATCHING
+// 25 words off, same length. The three position adds are scheduled together (y and z stored with vstmia), and the
+// flag or is interleaved with the word copies of the reached point. The step and the 1.0f test are mm's.
+s32 func_8093F498(EnGoroiwa* self) {
+    f32 magnitude;
+    Vec3f point;
+    Vec3s* waypoint = &self->pathPoints[self->unk_1D8];
+
+    point.x = waypoint->x;
+    point.y = waypoint->y;
+    point.z = waypoint->z;
+
+    Math_StepToF(&self->actor.speed, D_80942DFC[self->unk_1E4], 0.3f);
+    Math_Vec3f_Diff(&point, &self->actor.world.pos, &self->actor.velocity);
+
+    magnitude = Math3D_Vec3fMagnitude(&self->actor.velocity);
+    if ((self->actor.speed + 1.0f) < magnitude) {
+        Math_Vec3f_Scale(&self->actor.velocity, self->actor.speed / magnitude);
+        self->actor.world.pos.x += self->actor.velocity.x;
+        self->actor.world.pos.y += self->actor.velocity.y;
+        self->actor.world.pos.z += self->actor.velocity.z;
+        self->unk_1E5 &= ~0x40;
+        return false;
+    }
+
+    CopyF32(&self->actor.world.pos.x, &point.x);
+    CopyF32(&self->actor.world.pos.y, &point.y);
+    CopyF32(&self->actor.world.pos.z, &point.z);
+    self->unk_1E5 |= 0x40;
+    return true;
 }
 #endif
 }

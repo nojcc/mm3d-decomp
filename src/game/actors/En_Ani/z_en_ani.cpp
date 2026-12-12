@@ -97,6 +97,14 @@ void EnAni_FallOverInPain(EnAni* self, PlayState* play) {
     }
 }
 
+void EnAni_LandOnFoot(EnAni* self, PlayState* play) {
+    if (FUN_004cfab0(&self->skelAnime)) {
+        self->actionFunc = EnAni_FallOverInPain;
+        FUN_0046bf8c(&self->skelAnime, ANI_ANIM_FALL_OVER_HOLDING_FOOT, 1.0f, 0.0f,
+                     FUN_00240c08(&self->skelAnime, ANI_ANIM_FALL_OVER_HOLDING_FOOT), ANIMMODE_ONCE, 0.0f);
+    }
+}
+
 void EnAni_LoseBalance(EnAni* self, PlayState* play) {
     s32 pad;
 

@@ -39,8 +39,10 @@ typedef struct EnAni {
 } EnAni;
 
 #define ANI_STATE_STANDING (0)
+#define ANI_STATE_UNK (1 << 0)
 #define ANI_STATE_WRITHING (1 << 1)
 #define ANI_STATE_CLIMBING (1 << 2)
+#define ANI_STATE_FALLING (1 << 3)
 
 typedef enum AniType {
     /* 1 */ ANI_TYPE_TREE_HANGING = 1
@@ -49,6 +51,7 @@ typedef enum AniType {
 #define ANI_GET_TYPE(thisx) ((thisx)->params & 0xFF)
 
 // MM3D's animations are indices.
+#define ANI_ANIM_FALL_OVER_HOLDING_FOOT ((struct AnimationHeader*)2)        // mm's gAniFallOverHoldingFootAnim
 #define ANI_ANIM_LANDING_THEN_STANDING_UP ((struct AnimationHeader*)8)      // mm's gAniLandingThenStandingUpAnim
 #define ANI_ANIM_HOLDING_FOOT_WRITHING_IN_PAIN ((struct AnimationHeader*)3) // mm's gAniHoldingFootWrithingInPainAnim
 #define ANI_ANIM_TREE_HANGING ((struct AnimationHeader*)5)                  // mm's gAniTreeHangingAnim
@@ -70,6 +73,7 @@ void EnAni_WaitForEyeOpen(EnAni* self);                // 0x2BF768
 void EnAni_DefaultBlink(EnAni* self);                  // 0x3335A0
 void EnAni_HangInTree(EnAni* self, PlayState* play);   // 0x2851CC
 void EnAni_IdleStanding(EnAni* self, PlayState* play); // 0x57C1B0
+void EnAni_Update(Actor* thisx, PlayState* play);      // 0x38F394
 
 #ifdef __cplusplus
 }

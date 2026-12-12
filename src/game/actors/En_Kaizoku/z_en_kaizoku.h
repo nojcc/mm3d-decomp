@@ -42,7 +42,7 @@ typedef struct EnKaizoku {
     /* 0xE08 */ f32 circlingRate;
     /* 0xE0C */ char unk_E0C[0x2C];
     /* 0xE38 */ Vec3f bodyPartsPos[KAIZOKU_BODYPART_MAX];
-    /* 0xEEC */ char unk_EEC[0xC];
+    /* 0xEEC */ Vec3f velocity;
     /* 0xEF8 */ s32 blureIndex;
     /* 0xEFC */ ColliderCylinder bodyCollider; // MM3D's cylinder is 0xC bytes larger, so what follows is 0xC later
     /* 0xF54 */ ColliderQuad swordCollider;
@@ -63,25 +63,38 @@ void EnKaizoku_SetupReady(EnKaizoku* self);                              // 0x30
 void EnKaizoku_SetupRollBack(EnKaizoku* self);                           // 0x4135E0
 void EnKaizoku_SetupBlock(EnKaizoku* self);                              // 0x3BB9E4
 void EnKaizoku_SetupCircle(EnKaizoku* self);                             // 0x4FF91C
+void EnKaizoku_Advance(EnKaizoku* self, PlayState* play);                // 0x2A5EF0
+void EnKaizoku_Pivot(EnKaizoku* self, PlayState* play);                  // 0x33B744
 void EnKaizoku_Circle(EnKaizoku* self, PlayState* play);                 // 0x30AEFC
 void EnKaizoku_SetupSpinDodge(EnKaizoku* self, PlayState* play);         // 0x2C2C1C
+void EnKaizoku_RollBack(EnKaizoku* self, PlayState* play);               // 0x2F7C38
+void EnKaizoku_Jump(EnKaizoku* self, PlayState* play);                   // 0x2FE07C
 void EnKaizoku_SetupJump(EnKaizoku* self);                               // 0x414310
 void EnKaizoku_SetupSlash(EnKaizoku* self);                              // 0x2FF6E8
 s32 EnKaizoku_ReactToPlayer(EnKaizoku* self, PlayState* play, s16 arg2); // 0x3B6BCC
+s32 EnKaizoku_DodgeRanged(EnKaizoku* self, PlayState* play);             // 0x52F978
+void EnKaizoku_Block(EnKaizoku* self, PlayState* play);                  // 0x2A47A0
+void EnKaizoku_Slash(EnKaizoku* self, PlayState* play);
 
 #define KAIZOKU_ACTION_HIDDEN 0
 #define KAIZOKU_ACTION_SPIN_DODGE 2
 #define KAIZOKU_ACTION_CIRCLE 3
+#define KAIZOKU_ACTION_ADVANCE 4
 #define KAIZOKU_ACTION_JUMP 6
+#define KAIZOKU_ACTION_BLOCK 12
 #define KAIZOKU_ACTION_ROLL_BACK 7
 #define KAIZOKU_ACTION_SLASH 9
 #define KAIZOKU_ACTION_SPIN_ATTACK 11
 #define KAIZOKU_ACTION_STUNNED 13
+#define KAIZOKU_ACTION_KNOCK_DOWN 15
 #define KAIZOKU_ACTION_SCENE_FADE 16
 
+#define KAIZOKU_ANIM_BLOCK 7
+#define KAIZOKU_ANIM_FLIP 8
 #define KAIZOKU_ANIM_SPIN_ATTACK 10
 #define KAIZOKU_ANIM_LOWER_WEAPONS 14
 #define KAIZOKU_ANIM_15 15 // MM3D's; mm has no animation between the lowered weapons and the sword swing here
+#define KAIZOKU_ANIM_DEFEAT 16
 #define KAIZOKU_ANIM_DEMONSTRATIVE_SWORD_SWING 19
 
 #define KAIZOKU_TALK_PLAYER_DEFEAT 3
@@ -90,13 +103,16 @@ s32 EnKaizoku_ReactToPlayer(EnKaizoku* self, PlayState* play, s16 arg2); // 0x3B
 
 #define NA_SE_EN_LAST2_SHOUT 0x1000621   // SFX_FLAG folded in
 #define NA_SE_EN_PIRATE_BREATH 0x100061F // SFX_FLAG folded in
+#define NA_SE_EN_PIRATE_DEAD 0x1000602
 
 extern u16 sKaizokuTextIds[]; // 0x0067B2D4
 
-void EnKaizoku_ChangeAnim(EnKaizoku* self, s32 animIndex);   // 0x2F6234
-void EnKaizoku_PlayerLoss(EnKaizoku* self, PlayState* play); // 0x2C6A14
-void EnKaizoku_SpinAttack(EnKaizoku* self, PlayState* play); // 0x37D658
+void EnKaizoku_ChangeAnim(EnKaizoku* self, s32 animIndex);        // 0x2F6234
+void EnKaizoku_DefeatKnockdown(EnKaizoku* self, PlayState* play); // 0x54D764
+void EnKaizoku_PlayerLoss(EnKaizoku* self, PlayState* play);      // 0x2C6A14
+void EnKaizoku_SpinAttack(EnKaizoku* self, PlayState* play);      // 0x37D658
 
+#define KAIZOKU_ANIM_WALK 4
 #define KAIZOKU_ANIM_SIDESTEP 3
 
 void EnKaizoku_SpinDodge(EnKaizoku* self, PlayState* play); // 0x53ADAC

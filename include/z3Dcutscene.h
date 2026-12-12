@@ -27,8 +27,15 @@ typedef enum CutsceneState {
     /* 4 */ CS_STATE_RUN_UNSTOPPABLE
 } CutsceneState;
 
+typedef struct CsScriptEntry {
+    /* 0x0 */ char unk_00[0x6];
+    /* 0x6 */ s8 spawn;
+    /* 0x7 */ char unk_07[0x1];
+} CsScriptEntry; // size = 0x8
+
 typedef struct CutsceneContext {
-    /* 0x000 */ char unk_000[0x20];
+    /* 0x000 */ u8 scriptListCount;
+    /* 0x001 */ char unk_001[0x1F];
     /* 0x020 */ uint16_t curFrame;
     /* 0x022 */ char unk_022[0x22];
     /* 0x044 */ CsCmdActorCue* actorCues[10]; // one per cue channel; the count is the N64 game's
@@ -39,6 +46,7 @@ typedef struct CutsceneContext {
     /* 0x268 */ uint16_t scriptIndex; // the N64 game's csCtx.scriptIndex (EnHg_Wait)
     /* 0x26A */ char unk_26A[0x2];
     /* 0x26C */ float timer; // stepped to 1.0f by 0.1f while a cutscene starts (Cutscene_StepTimer)
+    /* 0x270 */ CsScriptEntry* scriptList;
 } CutsceneContext;
 
 // A cutscene script (.jdb), stored in its scene's _info.zsi. Its commands follow the header.
@@ -110,6 +118,8 @@ extern CutsceneCamera sCutsceneCameraInfo; // 0x0078A8A4
 #define CS_CMD_ACTOR_CUE_463 463
 #define CS_CMD_ACTOR_CUE_469 469
 #define CS_CMD_ACTOR_CUE_103 103
+#define CS_CMD_ACTOR_CUE_104 104
+#define CS_CMD_ACTOR_CUE_132 132
 #define CS_CMD_ACTOR_CUE_115 115
 #define CS_CMD_ACTOR_CUE_120 120
 #define CS_CMD_ACTOR_CUE_450 450
@@ -131,6 +141,7 @@ extern CutsceneCamera sCutsceneCameraInfo; // 0x0078A8A4
 #define CS_CMD_ACTOR_CUE_EXTRA_COUNT 150
 #define CS_CMD_ACTOR_CUE_483 483
 #define CS_CMD_ACTOR_CUE_500 500
+#define CS_CMD_ACTOR_CUE_501 501
 #define CS_CMD_ACTOR_CUE_517 517
 // Lists of 12-byte entries; every other list holds 8-byte entries.
 #define CS_CMD_TRANSITION_GENERAL 155

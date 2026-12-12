@@ -1,6 +1,7 @@
 vaddr,name,unit
 00100000,__dso_handle,
 00621f70,.constdata,src/game/actors/Bg_Ctower_Rot/z_bg_ctower_rot
+006241a4,sEnBombers2Anims,
 00624430,sTalkRanges,src/game/actors/En_Daiku/z_en_daiku
 00624440,sTalkAngles,src/game/actors/En_Daiku/z_en_daiku
 00624800,sEnFuKagoModelIndices,
@@ -80,8 +81,14 @@ vaddr,name,unit
 00668844,sOCLineCheckFuncs,
 0066889c,gRegEditor,
 006688aa,gDungeonBossWarpSceneId,
+00668938,sDemoGetitemObjectIds,
+0066893c,sDemoGetitemDrawIds,
+00668940,sDemoGetitemCueTypes,
+00668c0c,D_808E1490,
+0066a774,sAnimationInfo,
 0066a874,sDoorAnaEntrances,
 0066a8c4,D_808A2180,
+0066a8f4,D_808A21B0,
 0066a9f8,sSpiralInfoTable,
 0066aa28,sDoorSpiralObjectInfo,
 0066aa44,sDoorSpiralSceneInfo,
@@ -114,6 +121,7 @@ vaddr,name,unit
 0066ef80,D_808B1128,src/game/actors/En_Am/z_en_am
 0066efbc,D_808B1164,src/game/actors/En_Am/z_en_am
 0066efd4,D_808B117C,src/game/actors/En_Am/z_en_am
+0066f4bc,D_80BF3318,
 0066fe04,sEnAniInitChain,
 0066fe0c,sEnAniCylinderInit,
 00670300,sEnAttackNiwInitChain,
@@ -141,10 +149,12 @@ vaddr,name,unit
 006714f0,sCylinderInit,src/game/actors/En_Bjt/z_en_bjt
 00671528,sColChkInfoInit,src/game/actors/En_Bjt/z_en_bjt
 00671534,sAnimationInfo,src/game/actors/En_Bjt/z_en_bjt
+00671864,sEnBombers2AnimModes,
 0067186c,sEnBombers2TextIds,
 00671984,sEnBomjimaCylinderInit,
 00671ac8,D_809C6198,
 00671ad0,D_809C618C,
+00671b18,sEnBomBowlManAnims,
 0067205c,D_8091D324,
 00672b70,sEnDaiAnimationInfo,
 00672d0c,sEnDaikuTextIds,
@@ -171,6 +181,7 @@ vaddr,name,unit
 00674ef4,sTextIds,src/game/actors/En_Dt/z_en_dt
 00674f2c,sCutsceneFocusTargetTable,src/game/actors/En_Dt/z_en_dt
 00674f8c,sStringIdCsIndexTable,src/game/actors/En_Dt/z_en_dt
+006752b0,sEnEgolAnims,
 00675638,sEnElfbubCylinderInit,
 0067573c,sEnEncount1ActorIds,
 00675744,sEnEncount1ActorParams,
@@ -201,8 +212,10 @@ vaddr,name,unit
 00678bf8,sEnHgoColChkInfoInit,
 00678db4,sEnHintSkbAnimationInfo,
 00678f9c,sCylinderInit,src/game/actors/En_Hit_Tag/z_en_hit_tag
+00678ff4,sEnHollActionFuncs,
+00679120,sEnHorseCsParams,
 0067914c,sIdleAnimIndices,
-00679174,sAnimationHeaders,src/game/actors/En_Horse/z_en_horse
+00679174,sAnimationHeaders,
 00679188,sPlaybackSpeeds,src/game/actors/En_Horse/z_en_horse
 006793e4,sEponaAnimations,
 00679434,sHniAnimations,
@@ -302,6 +315,7 @@ vaddr,name,unit
 0067c81c,D_0067C81C,src/game/actors/En_Look_Nuts/z_en_look_nuts
 0067c820,sCylinderInit,src/game/actors/En_Look_Nuts/z_en_look_nuts
 0067c858,sDamageTable,src/game/actors/En_Look_Nuts/z_en_look_nuts
+0067ca54,sShapesAfterMeleeWeaponAnimations,
 0067cf14,sEnMaYtoCueId,
 0067d0a8,sEnMaYtsCueId,
 0067d3a0,sColChkInfoInit,src/game/actors/En_Minislime/z_en_minislime
@@ -327,6 +341,7 @@ vaddr,name,unit
 0067f41c,sCylinderInit,src/game/actors/En_Neo_Reeba/z_en_neo_reeba
 0067f454,sDamageAnimXZScales,src/game/actors/En_Neo_Reeba/z_en_neo_reeba
 0067f480,sDamageAnimYScales,src/game/actors/En_Neo_Reeba/z_en_neo_reeba
+0067f4cc,sNimotsuCylinderInit,
 0067f52c,sEnNiwRunningAngles,
 0067f59c,sEnNnhCylinderInit,
 0067f844,sEnOssanObjectIds,
@@ -371,6 +386,7 @@ vaddr,name,unit
 00681514,sLedgeCheckAngles,
 006815ac,sEnPpAnimations,
 006815d4,sEnPpAnimationModes,
+00681690,D_80A338C0,
 00681aa4,D_00681AA4,
 00681be4,sEnPstScheduleScripts,
 00681d54,sSelectedDogInfo,
@@ -422,6 +438,8 @@ vaddr,name,unit
 00684888,sCylinderInit,src/game/actors/En_Syateki_Okuta/z_en_syateki_okuta
 006848c0,sAnimationInfo,src/game/actors/En_Syateki_Okuta/z_en_syateki_okuta
 00684a0c,D_00684A0C,
+00684f28,D_80ADFB2C,
+00684f46,D_80ADFB50,
 00684f90,sEnTalkGibudAnimationInfo,
 006854b8,sDamageTable,src/game/actors/En_Tanron6/z_en_tanron6
 006855c4,sEnTest2ObjectIds,
@@ -470,9 +488,12 @@ vaddr,name,unit
 00687754,sEnRuCylinderInit,
 0068778c,sEnRuColChkInfoInit,
 00687798,sEnRuAnimationInfo,
+00687b8c,sSceneCutsceneInfo,
 00687c14,sCutsceneMgr,
 00688580,gHorsePlayedEponasSong,
 006885a4,sInitChain,src/game/actors/Item_B_Heart/z_item_b_heart
+00688648,sKankyoData,
+00688659,D_801F4E30,
 006886a4,D_801F4E74,
 006890a0,sIChainHandlers,
 00689b08,sMsgScriptCmdHandlers,
@@ -565,6 +586,8 @@ vaddr,name,unit
 0068c900,D_809A4CDC,
 0068ccf4,sUmAnims,src/game/actors/Obj_Um/z_obj_um
 0068ce4c,D_80A3D478,
+0068d0a0,_ZGVsSubCamUp,src/game/actors/Obj_Wturn/z_obj_wturn_3
+0068d55c,D_0068D55C,
 0068d588,sPlayerCsIdToCsCamId,src/game/z_play
 006926b0,sQuakeUnused,src/game/z_quake
 006a0084,sScheduleCmdHandlers,src/game/z_schedule
@@ -635,6 +658,7 @@ vaddr,name,unit
 007abb84,D_80B3C960,
 007abc68,sIceSmokeAccel,src/game/actors/Obj_HsStump/z_obj_hsstump
 007abd10,D_80B3A92C,src/game/actors/Obj_Snowball2/z_obj_snowball2
+007abd64,sSubCamUp,src/game/actors/Obj_Wturn/z_obj_wturn_3
 007aeb58,sQuakeRequests,src/game/z_quake
 007aebd8,sDistortionRequest,src/game/z_quake
 007cb49c,_ZZN12SeqPlayerMgr3GetEvE9sInstance,

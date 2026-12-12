@@ -15,7 +15,8 @@ typedef void (*EnFamosActionFunc)(struct EnFamos*, PlayState*);
 
 typedef struct EnFamos {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x2F4];
+    /* 0x1F8 */ SkelAnime skelAnime;
+    /* 0x280 */ char unk_280[0x26C];
     /* 0x4EC */ EnFamosActionFunc actionFunc;
     /* 0x4F0 */ char unk_4F0[0x4];
     /* 0x4F4 */ s16 stateTimer;
@@ -26,6 +27,8 @@ typedef struct EnFamos {
     /* 0x580 */ u8 collider2AtFlags; // mm's collider2.base.atFlags
 } EnFamos;
 
+void EnFamos_FinishAttack(EnFamos* self, PlayState* play);   // 0x55C3F0
+void EnFamos_AttackRebound(EnFamos* self, PlayState* play);  // 0x522094
 void EnFamos_DeathExplosion(EnFamos* self, PlayState* play); // 0x2A419C
 void EnFamos_DeathSlam(EnFamos* self, PlayState* play);      // 0x24F66C
 

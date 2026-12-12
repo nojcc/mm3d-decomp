@@ -184,8 +184,8 @@ def main():
     print("\nnear misses still open, all runs: %d" % len(open_nm))
     for r in open_nm:
         print(
-            "  run %s %s %-44s %5d B %4s words off  %s"
-            % (r["run"], r["address"], r["name"], sizes[int(r["address"], 16)], r["words_off"], r["reason"])
+            "  run %s %s %-44s %5s B %4s words off  %s"
+            % (r["run"], r["address"], r["name"], sizes.get(int(r["address"], 16), "?"), r["words_off"], r["reason"])
         )
     return 0
 

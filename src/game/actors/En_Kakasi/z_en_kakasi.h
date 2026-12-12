@@ -34,13 +34,16 @@ typedef struct EnKakasi {
     /* 0x1F8 */ char unk_1F8[0x4]; // mm's picto.validationFunc
     /* 0x1FC */ EnKakasiActionFunc actionFunc;
     /* 0x200 */ SkelAnime skelAnime;
-    /* 0x288 */ char unk_288[0x6];
+    /* 0x288 */ char unk_288[0x4];
+    /* 0x28C */ s16 unk_28C;
     /* 0x28E */ s16 postTeachTimer;
     /* 0x290 */ s16 aboveGroundStatus;
     /* 0x292 */ s16 unkState196;
     /* 0x294 */ char unk_294[0x8];
     /* 0x29C */ s32 animIndex;
-    /* 0x2A0 */ char unk_2A0[0xA];
+    /* 0x2A0 */ s32 unk_2A0;
+    /* 0x2A4 */ s32 unkState1A8; // mm's name
+    /* 0x2A8 */ char unk_2A8[0x2];
     /* 0x2AA */ s16 csIdList[3];
     /* 0x2B0 */ char unk_2B0[0x4];
     /* 0x2B4 */ f32 unkHeight;
@@ -65,6 +68,14 @@ void EnKakasi_RisingOutOfGround(EnKakasi* self, PlayState* play); // 0x3E8D2C
 void EnKakasi_Draw(Actor* thisx, PlayState* play);                // 0x429C5C
 void EnKakasi_Update(Actor* thisx, PlayState* play);              // 0x429CA0
 void EnKakasi_SetupIdleRisen(EnKakasi* self);                     // 0x443FA0
+void EnKakasi_IdleRisen(EnKakasi* self, PlayState* play);         // 0x33ADF4
+void EnKakasi_RisenDialogue(EnKakasi* self, PlayState* play);     // 0x46CDDC
+void EnKakasi_ChangeAnim(EnKakasi* self, s32 animIndex);          // 0x2F6EB4
+void EnKakasi_DiggingAway(EnKakasi* self, PlayState* play);       // 0x37B914
+void EnKakasi_DancingNightAway(EnKakasi* self, PlayState* play);  // 0x4AE264
+void EnKakasi_DancingRemark(EnKakasi* self, PlayState* play);     // 0x46C874
+void EnKakasi_OcarinaRemark(EnKakasi* self, PlayState* play);     // 0x4D254C
+void EnKakasi_TeachingSong(EnKakasi* self, PlayState* play);      // 0x4FF3F4
 
 #ifdef __cplusplus
 }

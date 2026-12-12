@@ -39,4 +39,21 @@ void EnFamos_DeathSlam(EnFamos* self, PlayState* play) {
     }
 }
 #endif
+
+static void EnFamos_SetupAttackRebound(EnFamos* self) {
+    self->actor.world.rot.x = 0x4000;
+    self->actionFunc = EnFamos_AttackRebound;
+    self->actor.speed = 0.0f;
+}
+
+void EnFamos_FinishAttack(EnFamos* self, PlayState* play) {
+    if (self->stateTimer == 0) {
+        self->collider2AtFlags &= ~AT_ON;
+    }
+
+    self->stateTimer--;
+    if (FUN_004cfab0(&self->skelAnime)) {
+        EnFamos_SetupAttackRebound(self);
+    }
+}
 }

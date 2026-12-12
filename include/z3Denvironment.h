@@ -1,0 +1,65 @@
+// Environment (z_kankyo.cpp). From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64environment.h, as far as
+// it is used. MM3D's skyboxConfig is at +0x1A (mm: +0x17) and lightConfig at +0x55 (mm: +0x1F).
+#ifndef MM3D_Z3DENVIRONMENT_H
+#define MM3D_Z3DENVIRONMENT_H
+
+#include "types.h"
+
+typedef enum SkyboxConfig {
+    /* 0x00 */ SKYBOX_CONFIG_0,
+    /* 0x01 */ SKYBOX_CONFIG_1,
+    /* 0x02 */ SKYBOX_CONFIG_2,
+    /* 0x03 */ SKYBOX_CONFIG_3,
+    /* 0x04 */ SKYBOX_CONFIG_4,
+    /* 0x05 */ SKYBOX_CONFIG_5,
+    /* 0x06 */ SKYBOX_CONFIG_6,
+    /* 0x07 */ SKYBOX_CONFIG_7,
+    /* 0x08 */ SKYBOX_CONFIG_8,
+    /* 0x09 */ SKYBOX_CONFIG_9,
+    /* 0x0A */ SKYBOX_CONFIG_10,
+    /* 0x0B */ SKYBOX_CONFIG_11,
+    /* 0x0C */ SKYBOX_CONFIG_12,
+    /* 0x0D */ SKYBOX_CONFIG_13,
+    /* 0x0E */ SKYBOX_CONFIG_14,
+    /* 0x0F */ SKYBOX_CONFIG_15,
+    /* 0x10 */ SKYBOX_CONFIG_16,
+    /* 0x11 */ SKYBOX_CONFIG_17,
+    /* 0x12 */ SKYBOX_CONFIG_18,
+    /* 0x13 */ SKYBOX_CONFIG_19,
+    /* 0x14 */ SKYBOX_CONFIG_20,
+    /* 0x15 */ SKYBOX_CONFIG_21,
+    /* 0x16 */ SKYBOX_CONFIG_22,
+    /* 0x17 */ SKYBOX_CONFIG_23,
+    /* 0x18 */ SKYBOX_CONFIG_24,
+    /* 0x19 */ SKYBOX_CONFIG_25,
+    /* 0x1A */ SKYBOX_CONFIG_26,
+    /* 0x1B */ SKYBOX_CONFIG_27,
+    /* 0x1C */ SKYBOX_CONFIG_MAX
+} SkyboxConfig;
+
+typedef struct EnvironmentContext {
+    /* 0x00 */ char unk_00[0x1A];
+    /* 0x1A */ u8 skyboxConfig;
+    /* 0x1B */ u8 changeSkyboxNextConfig;
+    /* 0x1C */ char unk_1C[0x39];
+    /* 0x55 */ u8 lightConfig;
+    /* 0x56 */ u8 changeLightNextConfig;
+} EnvironmentContext;
+
+// z_kankyo's .data. sInitSkyboxConfig is the byte at +0x12; sTimeJump is the u16 at +0x14.
+typedef struct {
+    /* 0x00 */ char unk_00[0x12];
+    /* 0x12 */ u8 initSkyboxConfig;
+} KankyoStaticData;
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+extern KankyoStaticData sKankyoData; // 0x688648
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif

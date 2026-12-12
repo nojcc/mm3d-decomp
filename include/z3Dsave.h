@@ -88,9 +88,12 @@ typedef struct SaveData {
     /* 0x12AC */ uint8_t unk_12AC;          // MM3D's flags; func_80BE8AAC (EnBaisen) tests 0x02 to change its dialogue
     /* 0x12AD */ char unk_12AD[0x20];
     /* 0x12CD */ uint8_t unk_12CD; // MM3D's flags; func_80B5CD40 (EnOt) sets 0x02 after the seahorse's first talk
-    /* 0x12CE */ char unk_12CE[0xA4];
+    /* 0x12CE */ char unk_12CE[0x3];
+    /* 0x12D1 */ u8 unk_12D1; // bit 2: EnTrt_ShopkeeperGone's text id 0x84A, and EnTrt_Hello's text id 0x835
+    /* 0x12D2 */ char unk_12D2[0xA0];
     /* 0x1372 */ int8_t bombersCaughtNum; // the Bombers caught in the hide-and-seek (mm's saveInfo.bombersCaughtNum)
-    /* 0x1373 */ char unk_1373[0x16];
+    /* 0x1373 */ uint8_t bombersCaughtOrder[5]; // mm's saveInfo.bombersCaughtOrder; Sram_IncrementDay clears it
+    /* 0x1378 */ char unk_1378[0x11];
     /* 0x1389 */ uint8_t spiderHouseMaskOrder[6]; // mm's saveInfo.spiderHouseMaskOrder: the fence's mask code
     /* 0x138F */ char unk_138F[0x155];
     /* 0x14E4 */ ScheduleEventState scheduleEvents[64]; // by ScheduleEvent
@@ -190,7 +193,9 @@ typedef struct CommonData {
     /* 0x03550 */ int64_t timerCurTimes[TIMER_ID_MAX]; // by TIMER_ID_*
     /* 0x03588 */ char unk_03588[0x10C];
     /* 0x03694 */ uint16_t sunsSongState; // SUNSSONG_*: the N64 game's gSaveContext.sunsSongState
-    /* 0x03696 */ char unk_03696[0x8];
+    /* 0x03696 */ char unk_03696[0x2];
+    /* 0x03698 */ uint16_t minigameScore; // mm's gSaveContext.minigameScore
+    /* 0x0369A */ char unk_0369A[0x4];
     /* 0x0369E */ uint16_t nextCutsceneIndex; // the N64 game's gSaveContext.nextCutsceneIndex (DmTag)
     /* 0x036A0 */ char unk_036A0[0x4];
     /* 0x036A4 */ uint8_t masksGivenOnMoon[27]; // mm's gSaveContext.masksGivenOnMoon, 3 bytes a child
@@ -384,6 +389,8 @@ typedef enum WeekEventRegHorseRaceState {
 #define WEEKEVENTREG_59_01 PACK_WEEKEVENTREG_FLAG(59, 0x01)
 #define WEEKEVENTREG_CLOCK_TOWER_OPENED PACK_WEEKEVENTREG_FLAG(8, 0x40)
 #define WEEKEVENTREG_82_04 PACK_WEEKEVENTREG_FLAG(82, 0x04)
+// EnJgameTsn_GiveReward sets this once the jumping game's heart piece has been given.
+#define WEEKEVENTREG_RECEIVED_FISHERMANS_JUMPING_GAME_HEART_PIECE PACK_WEEKEVENTREG_FLAG(82, 0x10)
 #define WEEKEVENTREG_OCEANSIDE_SPIDER_HOUSE_COLLECTED_REWARD PACK_WEEKEVENTREG_FLAG(13, 0x80)
 #define WEEKEVENTREG_TALKED_SWAMP_SPIDER_HOUSE_MAN PACK_WEEKEVENTREG_FLAG(34, 0x08)
 #define WEEKEVENTREG_RECEIVED_MASK_OF_TRUTH PACK_WEEKEVENTREG_FLAG(34, 0x40)

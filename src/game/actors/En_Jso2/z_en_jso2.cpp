@@ -327,4 +327,13 @@ void EnJso2_Dead(EnJso2* self, PlayState* play) {
         }
     }
 }
+
+void EnJso2_FadeAway(EnJso2* self, PlayState* play) {
+    Math_SmoothStepToS(&self->alpha, 0, 1, 15, 50);
+    Math_ApproachZeroF(&self->actor.shape.shadowScale, 0.3f, 3.0f);
+
+    if (self->alpha < 2) {
+        Actor_Kill(&self->actor);
+    }
+}
 }
