@@ -41,7 +41,7 @@ typedef struct EnNb {
     /* 0x652 */ char unk_652[0x1C];
     /* 0x66E */ s16 talkTimer; // func_80BC0EAC's timer, where mm uses unk_282
     /* 0x670 */ s16 unk_284;
-    /* 0x672 */ char unk_672[2];
+    /* 0x672 */ s16 behaviour; // mm's behaviour
     /* 0x674 */ MsgScriptCallback msgScriptCallback;
     /* 0x678 */ char unk_678[0x518];
     /* 0xB90 */ Actor* unk_1E8;
@@ -60,6 +60,20 @@ void EnNb_FollowSchedule(EnNb* self, PlayState* play); // 0x36F238
 s32 EnNb_ChangeAnim(EnNb* self, s32 animIndex);        // 0x29A3C0
 void func_80BC0978(EnNb* self, PlayState* play);       // 0x389404
 void func_80BC08E0(EnNb* self, PlayState* play);       // 0x389378
+s32 func_80BC00AC(Actor* thisx, PlayState* play);      // 0x2B3378
+
+typedef enum EnNbBehaviour {
+    /* 0 */ ENNB_BEHAVIOUR_0,
+    /* 1 */ ENNB_BEHAVIOUR_1,
+    /* 2 */ ENNB_BEHAVIOUR_2,
+    /* 3 */ ENNB_BEHAVIOUR_3,
+    /* 4 */ ENNB_BEHAVIOUR_4,
+    /* 5 */ ENNB_BEHAVIOUR_5,
+    /* 6 */ ENNB_BEHAVIOUR_6,
+    /* 7 */ ENNB_BEHAVIOUR_7,
+    /* 8 */ ENNB_BEHAVIOUR_8,
+    /* 9 */ ENNB_BEHAVIOUR_9
+} EnNbBehaviour;
 
 #ifdef __cplusplus
 }

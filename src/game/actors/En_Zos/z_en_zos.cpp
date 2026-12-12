@@ -4,6 +4,7 @@
  * Function bodies unchanged but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's
  * EnZos_ChangeAnim and SkelAnime_Update copy. func_80BBAFFC morphs only out of the shortened playing animations
  * (MM3D only).
+ * func_80BBBB84's ChangeAnim calls pass true and -5.0f (mm's ChangeAnim takes the index and the mode).
  * func_80BBB8AC (NON_MATCHING) changes the touch screen to gUiScreens[UI_SCREEN_9] through
  * UiScreenMgr::Get().ChangeScreen() where mm calls Message_ContinueTextbox(play, 0xFF), reads the text id as
  * MessageMgr_Get()->window->textId (mm's msgCtx.currentTextId) and changes animations with -4.0f morph frames.
@@ -201,4 +202,28 @@ void func_80BBB8AC(EnZos* self, PlayState* play) {
     }
 }
 #endif
+
+void func_80BBBB84(EnZos* self, PlayState* play) {
+    if (Actor_TalkOfferAccepted(&self->actor, &play->state)) {
+        self->actor.flags &= ~ACTOR_FLAG_TALK_OFFER_AUTO_ACCEPTED;
+        if (GET_PLAYER_FORM == PLAYER_FORM_ZORA) {
+            Message_StartTextbox(play, 0x1248, &self->actor);
+            self->actionFunc = func_80BBB8AC;
+            EnZos_ChangeAnim(self, EN_ZOS_ANIM_TALK_HANDS_ON_HIPS, ANIMMODE_LOOP, true, -5.0f);
+            self->unk_2B6 |= 2;
+        } else if (CHECK_WEEKEVENTREG(WEEKEVENTREG_41_10)) {
+            Message_StartTextbox(play, 0x124A, &self->actor);
+            self->actionFunc = func_80BBB8AC;
+            EnZos_ChangeAnim(self, EN_ZOS_ANIM_TALK_HANDS_ON_HIPS, ANIMMODE_LOOP, true, -5.0f);
+        } else {
+            SET_WEEKEVENTREG(WEEKEVENTREG_41_10);
+            Message_StartTextbox(play, 0x124B, &self->actor);
+            self->actionFunc = func_80BBB574;
+            EnZos_ChangeAnim(self, EN_ZOS_ANIM_INSPIRED, ANIMMODE_ONCE, true, -5.0f);
+            self->unk_2B6 |= 0x10;
+        }
+    } else {
+        Actor_OfferTalk(&self->actor, play, 300.0f);
+    }
+}
 }

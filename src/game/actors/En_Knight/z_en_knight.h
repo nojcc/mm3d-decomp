@@ -31,7 +31,8 @@ typedef struct EnKnight {
     /* 0x238 */ char unk_238[0x4];
     /* 0x23C */ s16 neckRotationMaxStep;
     /* 0x23E */ s16 neckRotationStepScale;
-    /* 0x240 */ char unk_240[0x2];
+    /* 0x240 */ u8 swordColliderActive;
+    /* 0x241 */ char unk_241[0x1];
     /* 0x242 */ u8 canRetreat;
     /* 0x243 */ char unk_243[0x1];
     /* 0x244 */ SkelAnime skelAnime;
@@ -47,6 +48,14 @@ typedef struct EnKnight {
     /* 0x10BC */ EnKnightActionFunc actionFunc;
     /* 0x10C0 */ char unk_10C0[0x4];
     /* 0x10C4 */ u8 unk_10C4; // MM3D's: chooses between two sets of animations
+    /* 0x10C5 */ char unk_10C5[0x27];
+    /* 0x10EC */ f32 blureAlpha;
+    /* 0x10F0 */ Vec3f blureTranslation;
+    /* 0x10FC */ Vec3f blureRotation;
+    /* 0x1108 */ char unk_1108[0x2C6];
+    /* 0x13CE */ s16 subCamId;
+    /* 0x13D0 */ char unk_13D0[0x34];
+    /* 0x1404 */ u32 attackSfx;
 } EnKnight;
 
 // mm's KnightCloseCurtainAction (z_en_knight.h).
@@ -81,6 +90,8 @@ void EnKnight_Wait(EnKnight* self, PlayState* play);                            
 void EnKnight_TurnToPlayer(EnKnight* self, PlayState* play);                        // 0x33B4D4
 void EnKnight_ApproachPlayer(EnKnight* self, PlayState* play);                      // 0x53F638
 void EnKnight_SpawnDustAtFeet(EnKnight* self, PlayState* play, u8 timerMask);       // 0x537EE8
+void EnKnight_SetupJumpAttack(EnKnight* self, PlayState* play);                     // 0x414384
+void EnKnight_JumpAttack(EnKnight* self, PlayState* play);                          // 0x2FE358
 
 #ifdef __cplusplus
 }

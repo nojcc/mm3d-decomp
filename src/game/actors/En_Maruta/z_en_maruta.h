@@ -30,8 +30,13 @@ typedef struct EnMaruta {
     /* 0x2E0 */ s16 isRetracting;
 } EnMaruta;
 
-void EnMaruta_InPositionWhole(EnMaruta* self, PlayState* play); // 0x2E41C8
-void EnMaruta_RetractWhole(EnMaruta* self, PlayState* play);    // 0x362930
+void EnMaruta_InPositionWhole(EnMaruta* self, PlayState* play);     // 0x2E41C8
+void EnMaruta_RetractWhole(EnMaruta* self, PlayState* play);        // 0x362930
+void EnMaruta_RiseThroughFloor(EnMaruta* self, PlayState* play);    // 0x3628E4
+void EnMaruta_RetractAfterCut(EnMaruta* self, PlayState* play);     // 0x2B6F90
+void EnMaruta_Flatten(EnMaruta* self, PlayState* play);             // 0x3629A8
+void EnMaruta_SetupRecoilAfterCut(EnMaruta* self, PlayState* play); // 0x42DACC
+void EnMaruta_Update(Actor* self, PlayState* play);                 // 0x42D828
 
 #ifdef __cplusplus
 }

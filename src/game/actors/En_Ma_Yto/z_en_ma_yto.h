@@ -25,7 +25,7 @@ typedef struct EnMaYto {
     /* 0x500 */ char unk_500[0x958];
     /* 0xE58 */ s16 type;
     /* 0xE5A */ s16 unk310; // mm's names, after their offsets there
-    /* 0xE5C */ char unk_E5C[0x2];
+    /* 0xE5C */ s16 animIndex;
     /* 0xE5E */ s16 overrideEyeTexIndex;
     /* 0xE60 */ s16 mouthTexIndex;
     /* 0xE62 */ s16 eyeTexIndex;
@@ -44,8 +44,12 @@ typedef enum EnMaYtoType {
 } EnMaYtoType;
 
 #define BOMBERS_NOTEBOOK_EVENT_MET_CREMIA 6
+#define BOMBERS_NOTEBOOK_EVENT_ESCORTED_CREMIA 0x29       // MM3D's number; mm's is 0x1F
+#define BOMBERS_NOTEBOOK_EVENT_RECEIVED_ROMANIS_MASK 0x2A // MM3D's number; mm's is 0x20
 
 #define CREMIA_ANIM_0 0
+#define CREMIA_ANIM_1 1
+#define CREMIA_ANIM_11 11
 #define CREMIA_ANIM_18 18
 #define CREMIA_ANIM_20 20
 #define CREMIA_ANIM_22 22
@@ -66,6 +70,9 @@ void EnMaYto_PostMilkRunGiveReward(EnMaYto* self, PlayState* play);       // 0x4
 void EnMaYto_PostMilkRunExplainReward(EnMaYto* self, PlayState* play);    // 0x4B9958
 void EnMaYto_WarmFuzzyFeelingCs(EnMaYto* self, PlayState* play);          // 0x2E3E80
 void EnMaYto_ChangeAnim(EnMaYto* self, s32 animIndex);                    // 0x32D604
+void EnMaYto_SetupDefaultWait(EnMaYto* self);                             // 0x4F5684
+void EnMaYto_BeginWarmFuzzyFeelingCs(EnMaYto* self, PlayState* play);     // 0x42D170
+void EnMaYto_DefaultWait(EnMaYto* self, PlayState* play);                 // 0x4B9620
 
 extern u16 sEnMaYtoCueId; // 0x0067CF14, mm's sCueId
 

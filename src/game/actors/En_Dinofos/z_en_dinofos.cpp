@@ -16,6 +16,10 @@
  * EnDinofos_Slash's frame checks are FUN_0022dc60 (2/3 step) and it reads curFrame through FUN_004d19ec; its
  * EffectBlure_AddSpace is FUN_0045189c. EnDinofos_IntroCutsceneYell plays MM3D's 0x1000762 (mm's
  * NA_SE_EN_RIZA_ATTACK) and inlines EnDinofos_EndCutscene and EnDinofos_SetupIdle.
+ * EnDinofos_Walk's footfalls are FUN_0022dc60 (frame, 2/3). EnDinofos_Dodge returns whether it dodged.
+ * EnDinofos_SetupCircleAroundPlayer's sidestep timer is mm's (s32)Rand_ZeroFloat(10.0f) + 5 times 3.0f / 2.0f,
+ * rounded, the sidestep change is FUN_0046bf8c of animation index 12, and the dodge branch sets playSpeed
+ * through FUN_004f7144.
  * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6).
  */
 #include "game/actors/En_Dinofos/z_en_dinofos.h"
@@ -364,4 +368,72 @@ void EnDinofos_PlayCutscene(EnDinofos* self, PlayState* play) {
     }
 }
 #endif
+
+void EnDinofos_SetupCircleAroundPlayer(EnDinofos* self, PlayState* play) {
+    Player* player = GET_PLAYER(play);
+
+    if (self->actionFunc != EnDinofos_CircleAroundPlayer) {
+        s16 rotY = player->actor.shape.rot.y - self->actor.shape.rot.y;
+
+        if (ABS_ALT(rotY) > 0x7800) {
+            if (Rand_ZeroOne() < 0.5f) {
+                self->actor.speed = 6.0f;
+            } else {
+                self->actor.speed = -6.0f;
+            }
+        } else if (rotY >= 0) {
+            self->actor.speed = 6.0f;
+        } else {
+            self->actor.speed = -6.0f;
+        }
+
+        if (self->actionFunc == EnDinofos_DodgeProjectile) {
+            FUN_004f7144(&self->skelAnime, self->actor.speed * (1.0f / 6.0f));
+        } else {
+            FUN_0046bf8c(&self->skelAnime, EN_DINOFOS_ANIM_SIDESTEP, self->actor.speed * (1.0f / 6.0f), 0.0f, 0.0f,
+                         ANIMMODE_LOOP, -4.0f);
+        }
+
+        self->actor.world.rot.y = BINANG_ADD(self->actor.shape.rot.y, 0x4000);
+        self->circlingRate = 0.0f;
+        self->sidestepTimer = ((s32)Rand_ZeroFloat(10.0f) + 5) * 3.0f / 2.0f + 0.5f;
+    }
+
+    self->actionFunc = EnDinofos_CircleAroundPlayer;
+}
+
+void EnDinofos_Walk(EnDinofos* self, PlayState* play) {
+    f32 targetDist;
+
+    SkelAnime_Update(&self->skelAnime);
+    if (!EnDinofos_Dodge(self, play)) {
+        if (Actor_OtherIsTargeted(play, &self->actor)) {
+            targetDist = 170.0f;
+        } else {
+            targetDist = 70.0f;
+        }
+
+        Math_ScaledStepToS(&self->actor.shape.rot.y, self->actor.yawTowardsPlayer, 0x100);
+        self->actor.world.rot.y = self->actor.shape.rot.y;
+        if (self->actor.xzDistToPlayer <= targetDist) {
+            Math_StepToF(&self->actor.speed, -7.0f, 0.5f);
+        } else {
+            Math_StepToF(&self->actor.speed, 7.0f, 0.5f);
+        }
+
+        if (self->actor.xzDistToPlayer < 80.0f) {
+            self->walkTimer = 0;
+        }
+
+        if (self->walkTimer != 0) {
+            self->walkTimer--;
+        } else {
+            EnDinofos_ChooseAction(self, play);
+        }
+
+        if (FUN_0022dc60(&self->skelAnime, 0.0f, 2.0f / 3) || FUN_0022dc60(&self->skelAnime, 6.0f, 2.0f / 3)) {
+            Actor_PlaySfx(&self->actor, NA_SE_EN_RIZA_WALK);
+        }
+    }
+}
 }

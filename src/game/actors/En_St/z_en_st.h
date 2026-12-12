@@ -19,13 +19,16 @@ typedef struct EnSt {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ char unk_1F8[0x508];
     /* 0x700 */ EnStActionFunc actionFunc;
-    /* 0x704 */ char unk_704[0x2];
+    /* 0x704 */ u16 unk_18C; // mm's name
     /* 0x706 */ u8 drawDmgEffType;
     /* 0x707 */ char unk_707[0x161];
     /* 0x868 */ s8 objectSlot;
     /* 0x869 */ char unk_869[0x1B];
     /* 0x884 */ f32 drawDmgEffFrozenSteamScales[ENST_BODYPART_MAX];
-    /* 0x8B4 */ char unk_8B4[0xE];
+    /* 0x8B4 */ char unk_8B4[0x2];
+    /* 0x8B6 */ s16 unk_30E; // mm's name
+    /* 0x8B8 */ s16 unk_310; // mm's name
+    /* 0x8BA */ char unk_8BA[0x8];
     /* 0x8C2 */ s16 unk_31A; // mm's names, after their offsets there
     /* 0x8C4 */ s16 unk_31C[ENST_BODYPART_MAX];
     /* 0x8DC */ s16 unk_334[ENST_BODYPART_MAX];
@@ -34,6 +37,7 @@ typedef struct EnSt {
 } EnSt;
 
 s32 func_808A576C(EnSt* self);                   // 0x2F4AA0
+void func_808A5CCC(EnSt* self);                  // 0x260A88
 void func_808A52A8(EnSt* self, PlayState* play); // 0x2659AC
 void EnSt_Init(Actor* thisx, PlayState* play);   // 0x2E81FC
 void func_808A6A78(EnSt* self, PlayState* play); // 0x51EBEC

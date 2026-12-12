@@ -19,7 +19,13 @@
 
 // The player's look in first person and with an aimed item (Player_UpdateLook).
 #define PLAYER_STATE_FLAGS_1 0x11DB0 // u32
+#define PLAYER_MWA_RIGHT_SLASH_1H 4
+#define PLAYER_MWA_RIGHT_COMBO_1H 6
+#define PLAYER_MWA_STAB_1H 12
 #define PLAYER_MWA_JUMPSLASH_START 17
+#define PLAYER_MWA_JUMPSLASH_FINISH 20
+#define PLAYER_MWA_SPIN_ATTACK_1H 33 // MM3D's index; mm's is 30
+#define PLAYER_MWA_BIG_SPIN_1H 35
 #define PLAYER_STATE1_FIRST_PERSON 0x100000
 #define PLAYER_STATE1_ITEM_AIMED 0x8 // an item is aimed (the bow); clear in the plain look
 #define PLAYER_VIEW_MODE 0x11DF1     // u8, PLAYER_VIEW_* (docs/hud.md "The view icon")
@@ -104,9 +110,11 @@ typedef struct PlayerOverrideInputEntry {
 #define PLAYER_CSACTION_84 84
 #define PLAYER_CSACTION_9 9
 #define PLAYER_CSACTION_68 68
+#define PLAYER_CSACTION_69 69
 #define PLAYER_CSACTION_1 1
 #define PLAYER_CSACTION_96 96
 #define PLAYER_CSACTION_97 97
+#define PLAYER_CSACTION_123 123
 
 // From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64player.h.
 #define PLAYER_STATE1_1 (1 << 0)
@@ -114,6 +122,12 @@ typedef struct PlayerOverrideInputEntry {
 #define PLAYER_STATE1_20 (1 << 5)
 #define PLAYER_STATE1_TALKING (1 << 6)
 #define PLAYER_STATE1_DEAD (1 << 7)
+#define PLAYER_STATE1_CARRYING_ACTOR (1 << 11)
+#define PLAYER_STATE1_CHARGING_SPIN_ATTACK (1 << 12)
+#define PLAYER_STATE1_2000 (1 << 13)
+#define PLAYER_STATE1_4000 (1 << 14)
+#define PLAYER_STATE1_40000 (1 << 18)
+#define PLAYER_STATE1_80000 (1 << 19)
 #define PLAYER_STATE1_200 (1 << 9)
 #define PLAYER_STATE1_400 (1 << 10)
 #define PLAYER_STATE1_100000 (1 << 20)
@@ -128,6 +142,7 @@ typedef struct PlayerOverrideInputEntry {
 #define PLAYER_STATE2_40000 (1 << 18)
 #define PLAYER_STATE2_USING_OCARINA (1 << 27)
 #define PLAYER_STATE2_20000000 (1 << 29)
+#define PLAYER_STATE3_100 (1 << 8)
 #define PLAYER_STATE3_400 (1 << 10)
 #define PLAYER_STATE3_1000 (1 << 12)
 #define PLAYER_STATE3_80000 (1 << 19)
@@ -164,8 +179,8 @@ typedef struct Player {
     /* 0x916 */ char unk_916[0x1];
     /* 0x917 */ s8 doorNext; // used with spiral staircase
     /* 0x918 */ Actor* doorActor;
-    /* 0x91C */ s16 getItemId; // GI_*; GI_MAX while a bottle is held out (EnTest5_HandleBottleAction)
-    /* 0x91E */ char unk_91E[0x2];
+    /* 0x91C */ s16 getItemId;        // GI_*; GI_MAX while a bottle is held out (EnTest5_HandleBottleAction)
+    /* 0x91E */ u16 getItemDirection; // the yaw the offered item was accepted at; the offer reads it with ldrh
     /* 0x920 */ Actor* interactRangeActor;
     /* 0x924 */ char unk_924[0x8];
     /* 0x92C */ u8 csAction; // PLAYER_CSACTION_*
@@ -191,7 +206,10 @@ typedef struct Player {
     /* 0x11DCE */ s8 unk_11DCE; // MM3D's: a cutscene id set with tatlTextId (CS_ID_GLOBAL_TALK when unset; EnYb_Update)
     /* 0x11DCF */ u8 exchangeItemAction; // PLAYER_IA_*: the item being shown
     /* 0x11DD0 */ Actor* talkActor;      // mm's talkActor: the actor the player talks to
-    /* 0x11DD4 */ char unk_11DD4[0x18];
+    /* 0x11DD4 */ char unk_11DD4[0x4];
+    /* 0x11DD8 */ Actor* ocarinaInteractionActor;
+    /* 0x11DDC */ f32 ocarinaInteractionDistance;
+    /* 0x11DE0 */ char unk_11DE0[0xC];
     /* 0x11DEC */ f32 closestSecretDistSq;
     /* 0x11DF0 */ char unk_11DF0[0x2C];
     /* 0x11E1C */ f32 unk_AC0; // mm's name (ObjKendoKanban_Settled sets it)
@@ -202,7 +220,8 @@ typedef struct Player {
     /* 0x11E34 */ s16 yaw; // what DynaPolyActor_TransformCarriedActor turns with a rotating platform
     /* 0x11E36 */ char unk_11E36[0x4];
     /* 0x11E3A */ s8 meleeWeaponAnimation; // PLAYER_MWA_*; the game reads it signed (LDRSB), as mm declares it
-    /* 0x11E3B */ char unk_11E3B[0x11];
+    /* 0x11E3B */ s8 meleeWeaponState;
+    /* 0x11E3C */ char unk_11E3C[0x10];
     /* 0x11E4C */ union {
         s8 actionVar1;
     } av1; // mm's av1 (EnToto_SoundCheck)
@@ -210,7 +229,9 @@ typedef struct Player {
     /* 0x11E4E */ union {
         s16 actionVar2;
     } av2; // mm's av2 (BossHakugin_Throw)
-    /* 0x11E50 */ char unk_11E50[0x41];
+    /* 0x11E50 */ char unk_11E50[0x1C];
+    /* 0x11E6C */ f32 unk_B08; // mm's name; the great fairy's training compares it with 0.85f
+    /* 0x11E70 */ char unk_11E70[0x21];
     /* 0x11E91 */ u8 unk_B2B; // mm's: EnOt's func_80B5CEC8 sets 29 near the seahorse
     /* 0x11E92 */ char unk_11E92[0x34];
     /* 0x11EC6 */ u8 textboxBtnCooldownTimer; // mm's is an s8

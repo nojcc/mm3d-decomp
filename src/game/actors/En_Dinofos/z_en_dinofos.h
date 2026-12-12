@@ -53,6 +53,8 @@ typedef struct EnDinofos {
     /* 0xAB2 */ union { // second multi-use timer
         s16 timer2;
         s16 idleTimer;
+        s16 sidestepTimer;
+        s16 walkTimer;
     };
     /* 0xAB4 */ char unk_AB4[0x4];
     /* 0xAB8 */ s16 subCamId;
@@ -85,7 +87,9 @@ typedef struct EnDinofos {
 #define EN_DINOFOS_ANIM_IDLE ((struct AnimationHeader*)7)       // mm's gDinolfosIdleAnim
 #define EN_DINOFOS_ANIM_DIE ((struct AnimationHeader*)9)        // mm's gDinolfosDieAnim
 #define EN_DINOFOS_ANIM_FIRE_START ((struct AnimationHeader*)2) // mm's gDinolfosFireStartAnim
+#define EN_DINOFOS_ANIM_SIDESTEP ((struct AnimationHeader*)12)  // mm's gDinolfosSidestepAnim
 
+void EnDinofos_Damaged(EnDinofos* self, PlayState* play);          // 0x2774C4
 void EnDinofos_ChooseAction(EnDinofos* self, PlayState* play);     // 0x46B040
 void EnDinofos_JumpSlash(EnDinofos* self, PlayState* play);        // 0x2A6B8C
 void EnDinofos_SetupLand(EnDinofos* self);                         // 0x300434
@@ -99,7 +103,11 @@ void EnDinofos_SetupIdle(EnDinofos* self);                                // 0x3
 void EnDinofos_Die(EnDinofos* self, PlayState* play);                     // 0x5538D8
 void EnDinofos_PlayCutscene(EnDinofos* self, PlayState* play);            // 0x3E5E04
 void EnDinofos_Stunned(EnDinofos* self, PlayState* play);                 // 0x5648A0
-void EnDinofos_Dodge(EnDinofos* self, PlayState* play);                   // 0x40FA80
+s32 EnDinofos_Dodge(EnDinofos* self, PlayState* play);                    // 0x40FA80
+void EnDinofos_Walk(EnDinofos* self, PlayState* play);                    // 0x55E32C
+void EnDinofos_CircleAroundPlayer(EnDinofos* self, PlayState* play);      // 0x305A0C
+void EnDinofos_DodgeProjectile(EnDinofos* self, PlayState* play);         // 0x334E74
+void EnDinofos_SetupCircleAroundPlayer(EnDinofos* self, PlayState* play); // 0x414B7C
 
 #ifdef __cplusplus
 }

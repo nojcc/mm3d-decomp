@@ -9,26 +9,49 @@
 extern "C" {
 #endif
 
+struct Boss01;
+
+typedef void (*Boss01ActionFunc)(struct Boss01*, PlayState*);
+
 typedef struct Boss01 {
     /* 0x0000 */ Actor actor;
     /* 0x01F8 */ s16 frameCounter;
-    /* 0x01FA */ char unk_01FA[0x8];
+    /* 0x01FA */ char unk_01FA[0x6];
+    /* 0x0200 */ u8 shouldPerformFallingSlash; // mm's union; the falling slash is state 4
+    /* 0x0201 */ char unk_0201[0x1];
     /* 0x0202 */ s16 timers[3];
-    /* 0x0208 */ char unk_0208[0x4];
+    /* 0x0208 */ f32 animMorphFrames1;
     /* 0x020C */ f32 animMorphFrames2;
-    /* 0x0210 */ char unk_0210[0xC];
+    /* 0x0210 */ char unk_0210[0x5];
+    /* 0x0215 */ u8 landedFromJump;
+    /* 0x0216 */ char unk_0216[0x1];
+    /* 0x0217 */ u8 lookAtPlayer;
+    /* 0x0218 */ char unk_0218[0x4];
     /* 0x021C */ SkelAnime skelAnime;
     /* 0x02A4 */ char unk_02A4[0x1];
     /* 0x02A5 */ u8 unk_2A5;
     /* 0x02A6 */ char unk_02A6[0xA2];
     /* 0x0348 */ f32 animEndFrame;
-    /* 0x034C */ char unk_034C[0xF];
+    /* 0x034C */ f32 prevJumpVelocityY;
+    /* 0x0350 */ f32 runTargetPosAngularVelocityY;
+    /* 0x0354 */ f32 runTargetPosRotY;
+    /* 0x0358 */ u8 swordAndShieldCollisionEnabled;
+    /* 0x0359 */ u8 unk_359;
+    /* 0x035A */ u8 swordState;
     /* 0x035B */ u8 canGuardOrEvade;
-    /* 0x035C */ char unk_035C[0x8];
+    /* 0x035C */ char unk_035C[0x6];
+    /* 0x0362 */ u8 afterimageSpawnFrameMask;
+    /* 0x0363 */ char unk_0363[0x1];
     /* 0x0364 */ f32 additionalVelocityX;
     /* 0x0368 */ f32 additionalVelocityZ;
     /* 0x036C */ char unk_036C[0x1044];
     /* 0x13B0 */ Vec3f feetPos[2];
+    /* 0x13C8 */ char unk_13C8[0xC];
+    /* 0x13D4 */ Boss01ActionFunc actionFunc;
+    /* 0x13D8 */ Boss01ActionFunc prevActionFunc;
+    /* 0x13DC */ char unk_13DC[0x844];
+    /* 0x1C20 */ f32 bugDrawDmgEffScale;
+    /* 0x1C24 */ f32 bugDrawDmgEffAlpha;
 } Boss01;
 
 #define ODOLWA_EFFECT_COUNT 100
@@ -63,6 +86,10 @@ void Boss01_SetupWait(Boss01* self, PlayState* play, s32 waitType);             
 void Boss01_SetupJump(Boss01* self, PlayState* play, s32 arg2);                        // 0x2FDFBC
 void Boss01_SpawnDustAtFeet(Boss01* self, PlayState* play, u8 dustSpawnFrameMask);     // 0x53808C
 void Boss01_SpawnEffectFallingBlock(OdolwaEffect* effect, Vec3f* pos, s16 isFragment); // 0x2BD970
+void Boss01_Run(Boss01* self, PlayState* play);                                        // 0x540E10
+void Boss01_Jump(Boss01* self, PlayState* play);                                       // 0x55B26C
+void Boss01_JumpLand(Boss01* self, PlayState* play);                                   // 0x2A6EAC
+void Boss01_Bug_Dead(Boss01* self, PlayState* play);                                   // 0x2C1DE8
 
 #ifdef __cplusplus
 }

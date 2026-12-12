@@ -15,12 +15,15 @@ typedef void (*EnSellnutsActionFunc)(struct EnSellnuts*, PlayState*);
 
 typedef struct EnSellnuts {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0xB84];
+    /* 0x1F8 */ SkelAnime skelAnime;
+    /* 0x280 */ char unk_280[0xAFC];
     /* 0xD7C */ EnSellnutsActionFunc actionFunc;
-    /* 0xD80 */ char unk_D80[0x60];
+    /* 0xD80 */ ColliderCylinder collider;
+    /* 0xDD8 */ s16 unk_328; // mm's name
+    /* 0xDDA */ char unk_DDA[0x6];
     /* 0xDE0 */ Path* path;
     /* 0xDE4 */ s32 unk_334; // mm's names, after their offsets there
-    /* 0xDE8 */ char unk_DE8[0x2];
+    /* 0xDE8 */ u16 unk_338; // mm's name
     /* 0xDEA */ s16 unk_33A; // mm's name
     /* 0xDEC */ s16 csId;
     /* 0xDEE */ char unk_DEE[0x2];

@@ -28,6 +28,8 @@ typedef enum EnFloormasParam {
 #define FLOORMAS_ANIM_HOVER ((struct AnimationHeader*)9)
 // mm's gWallmasterStandUpAnim, as an index.
 #define FLOORMAS_ANIM_STAND_UP ((struct AnimationHeader*)11)
+// mm's gWallmasterWalkAnim, as an index.
+#define FLOORMAS_ANIM_WALK ((struct AnimationHeader*)7)
 
 typedef struct EnFloormas {
     /* 0x000 */ Actor actor;
@@ -61,6 +63,8 @@ void func_808D1458(EnFloormas* self, PlayState* play); // 0x2525C8
 void func_808D1650(EnFloormas* self, PlayState* play); // 0x2742D8
 void func_808D0CE4(EnFloormas* self);                  // 0x303C60
 void func_808D108C(EnFloormas* self);                  // 0x30AB4C
+void func_808D1C1C(EnFloormas* self, PlayState* play); // 0x27C0A4
+void func_808D1D6C(EnFloormas* self, PlayState* play); // 0x37A510
 void func_808D0B50(EnFloormas* self, PlayState* play); // 0x56F5FC
 
 #ifdef __cplusplus

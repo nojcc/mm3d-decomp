@@ -138,6 +138,31 @@ void func_80BD994C(EnPamera* self, PlayState* play) {
 }
 
 #ifdef NON_MATCHING
+// 13 words off, same length. The path pointer and the waypoint are one ldm, path pointer first; the game loads the
+// waypoint, then the pointer with a writeback. Copying the waypoint into a local went to 17 and one short.
+// The fall is gravity times 2/3, as in func_80BD8DB0. Reaching the last point calls func_80BD8CCC.
+void func_80BD8B70(EnPamera* self, PlayState* play) {
+    Vec3f vec;
+    s16 yaw;
+
+    vec.x = self->pathPoints[self->waypointIndex].x;
+    vec.y = self->pathPoints[self->waypointIndex].y;
+    vec.z = self->pathPoints[self->waypointIndex].z;
+    yaw = Math_Vec3f_Yaw(&self->actor.world.pos, &vec);
+    if (Math_Vec3f_StepToXZ(&self->actor.world.pos, &vec, self->actor.speed) > 10.0f) {
+        Math_SmoothStepToS(&self->actor.shape.rot.y, yaw, 0xA, 0x3000, 0x100);
+        self->actor.world.rot.y = self->actor.shape.rot.y;
+    } else if (self->waypointIndex < (self->pathCount - 1)) {
+        self->waypointIndex++;
+    } else {
+        func_80BD8CCC(self);
+    }
+    Actor_UpdateBgCheckInfo(play, &self->actor, 0.0f, 0.0f, 0.0f, UPDBGCHECKINFO_FLAG_4);
+    self->actor.world.pos.y += self->actor.gravity * (2.0f / 3.0f);
+}
+#endif
+
+#ifdef NON_MATCHING
 // 4 words off, same size: the base for the two halfword stores stays in r2 where the game keeps it in r1,
 // and the zero stays in r1 where the game uses r0.
 static void func_80BD8D80(EnPamera* self) {

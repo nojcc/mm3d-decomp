@@ -151,4 +151,13 @@ void ObjTokeidai_RotateOnHourChange(ObjTokeidai* self, PlayState* play) {
         }
     }
 }
+
+void ObjTokeidai_TowerClock_OpenedIdle(ObjTokeidai* self, PlayState* play) {
+    if (Cutscene_IsCueInChannel(play, CS_CMD_ACTOR_CUE_132) &&
+        (play->csCtx.actorCues[Cutscene_GetCueChannel(play, CS_CMD_ACTOR_CUE_132)]->id == 1)) {
+        self->actionFunc = ObjTokeidai_TowerClock_SlideOff;
+        self->slidingClockFaceAngle = 0;
+        self->aerialClockFaceSpeed = -0xD;
+    }
+}
 }

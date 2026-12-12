@@ -4,6 +4,8 @@
  * Function body as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d. BgIcicle_UpdateAttacked is
  * static and inlined into BgIcicle_Update; BgIcicle_Break stays out of line. MM3D's BgIcicle_Break builds sAccel with a
  * constructor (a guarded function-local static) and spawns 5 pieces per row (mm 10).
+ * BgIcicle_Shiver plays the swing every 6 frames (mm's 4, for 30 fps) and the sound is 0x100032A.
+ * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6).
  */
 #include "game/actors/Bg_Icicle/z_bg_icicle.h"
 
@@ -86,6 +88,40 @@ void BgIcicle_Update(Actor* thisx, PlayState* play) {
     if (self->actionFunc != BgIcicle_Regrow) {
         Collider_UpdateCylinder(&self->dyna.actor, &self->collider);
         CollisionCheck_SetAC(play, &play->colChkCtx, &self->collider.base);
+    }
+}
+#endif
+
+#ifdef NON_MATCHING
+// 22 words off, four long. 0.5 is reloaded after the second Rand_ZeroOne and the (0.5 * rand + 0.5) is a second
+// vmla; the game keeps 0.5 in s16 across that call and builds the offset in s17 before it. The swing is every 6
+// frames, mm's 4.
+void BgIcicle_Shiver(BgIcicle* self, PlayState* play) {
+    s32 randSign;
+    f32 rand;
+
+    if (self->shiverTimer != 0) {
+        self->shiverTimer--;
+    }
+
+    if (!(self->shiverTimer % 6)) {
+        Actor_PlaySfx(&self->dyna.actor, NA_SE_EV_ICE_SWING);
+    }
+
+    if (self->shiverTimer == 0) {
+        CopyF32(&self->dyna.actor.world.pos.x, &self->dyna.actor.home.pos.x);
+        CopyF32(&self->dyna.actor.world.pos.z, &self->dyna.actor.home.pos.z);
+
+        CollisionCheck_SetAT(play, &play->colChkCtx, &self->collider.base);
+        FUN_004d66a0(play, &play->colCtx.dyna, self->dyna.bgId);
+        self->actionFunc = BgIcicle_Fall;
+    } else {
+        rand = Rand_ZeroOne();
+        randSign = (Rand_ZeroOne() < 0.5f) ? -1 : 1;
+        self->dyna.actor.world.pos.x = (randSign * ((0.5f * rand) + 0.5f)) + self->dyna.actor.home.pos.x;
+        rand = Rand_ZeroOne();
+        randSign = (Rand_ZeroOne() < 0.5f) ? -1 : 1;
+        self->dyna.actor.world.pos.z = (randSign * ((0.5f * rand) + 0.5f)) + self->dyna.actor.home.pos.z;
     }
 }
 #endif

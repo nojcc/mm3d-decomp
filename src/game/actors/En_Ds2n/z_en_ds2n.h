@@ -20,7 +20,9 @@ typedef struct EnDs2n {
     /* 0x250 */ SkelAnime skelAnime;
     /* 0x2D8 */ char unk_2D8[0x4];
     /* 0x2DC */ EnDs2nActionFunc actionFunc;
-    /* 0x2E0 */ char unk_2E0[0x94];
+    /* 0x2E0 */ char unk_2E0[0x88];
+    /* 0x368 */ Vec3s headRot;
+    /* 0x36E */ Vec3s torsoRot;
     /* 0x374 */ s16 blinkState;
     /* 0x376 */ s16 blinkTimer;
 } EnDs2n;
@@ -32,7 +34,8 @@ typedef enum EnDs2nAnimation {
 
 extern AnimationInfo sEnDs2nAnimationInfo[]; // 0x00674EB4, mm's sAnimationInfo
 
-void EnDs2n_Idle(EnDs2n* self, PlayState* play); // 0x529D24
+void EnDs2n_Idle(EnDs2n* self, PlayState* play);   // 0x529D24
+void EnDs2n_Update(Actor* thisx, PlayState* play); // 0x3CD47C
 
 #ifdef __cplusplus
 }

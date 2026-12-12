@@ -25,7 +25,10 @@ typedef struct EnBbfall {
     /* 0x566 */ char unk_566[0x2];
     /* 0x568 */ f32 flameScaleY;
     /* 0x56C */ f32 flameScaleX;
-    /* 0x570 */ char unk_570[0x134];
+    /* 0x570 */ char unk_570[0x54];
+    /* 0x5C4 */ Vec3f bodyPartsPos[5];
+    /* 0x600 */ Vec3f bodyPartsVelocity[5];
+    /* 0x63C */ char unk_63C[0x68];
     /* 0x6A4 */ ColliderJntSph collider;
 } EnBbfall;
 
@@ -33,6 +36,8 @@ typedef struct EnBbfall {
 #define NA_SE_EN_BUBLE_MOUTH 0x1000531    // SFX_FLAG folded in
 #define NA_SE_EN_BUBLEFALL_FIRE 0x1000537 // SFX_FLAG folded in, as mm's call subtracts it
 #define NA_SE_EN_BUBLE_DOWN 0x1000535
+
+#define BUBBLE_BODYPART_MAX 5
 
 #define BUBBLE_ANIM_FLYING ((struct AnimationHeader*)0) // mm's gBubbleFlyingAnim, an index
 #define BUBBLE_ANIM_DAMAGE ((struct AnimationHeader*)2) // an index
@@ -45,6 +50,7 @@ void EnBbfall_Fly(EnBbfall* self, PlayState* play);    // 0x55F5EC
 void EnBbfall_SetupWaitForPlayer(EnBbfall* self);      // 0x30BA08
 void EnBbfall_Down(EnBbfall* self, PlayState* play);   // 0x24C6B4
 void EnBbfall_Damage(EnBbfall* self, PlayState* play); // 0x278B8C
+void EnBbfall_Dead(EnBbfall* self, PlayState* play);   // 0x554D30
 
 #ifdef __cplusplus
 }

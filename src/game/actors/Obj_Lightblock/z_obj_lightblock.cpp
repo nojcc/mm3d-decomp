@@ -1,0 +1,37 @@
+/* armcc 5.04 b82. NON_MATCHING: see the function. */
+/* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
+ * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_Obj_Lightblock/z_obj_lightblock.c.
+ * ObjLightblock_Wait. `this` is `self`. A light arrow and the cutscene both take 12 hits, mm's 8, and
+ * CutsceneManager_Queue's second argument is 1. The cutscene setup is the action store. */
+#include "game/actors/Obj_Lightblock/z_obj_lightblock.h"
+
+extern "C" {
+
+#ifdef NON_MATCHING
+// 10 words off, two short. The light-arrow test is predicated (ldrbeq/movne/addeq); the game branches.
+// A light arrow and the cutscene both take 12 hits, mm's 8, and CutsceneManager_Queue's second argument is 1.
+void ObjLightblock_Wait(ObjLightblock* self, PlayState* play) {
+    if (self->collider.base.acFlags & AC_HIT) {
+        self->collider.base.acFlags &= ~AC_HIT;
+        // light arrows
+        if (self->collider.elem.acHitElem->atDmgInfo.dmgFlags & (1 << 13)) {
+            self->collisionCounter = 12;
+        }
+        // light ray
+        else {
+            self->collisionCounter++;
+        }
+
+        if (self->collisionCounter >= 12) {
+            CutsceneManager_Queue(self->dyna.actor.csId, 1);
+            self->actionFunc = ObjLightblock_PlayCutscene;
+            return;
+        }
+    } else {
+        self->collisionCounter = 0;
+    }
+
+    CollisionCheck_SetAC(play, &play->colChkCtx, &self->collider.base);
+}
+#endif
+}

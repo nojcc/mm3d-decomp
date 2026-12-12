@@ -288,4 +288,18 @@ void EnMaYto_WarmFuzzyFeelingCs(EnMaYto* self, PlayState* play) {
     }
 }
 #endif
+
+void EnMaYto_SetupDefaultWait(EnMaYto* self) {
+    if (self->actor.shape.rot.y == self->actor.home.rot.y) {
+        self->animIndex = CREMIA_ANIM_11;
+        EnMaYto_ChangeAnim(self, CREMIA_ANIM_11);
+    } else {
+        self->animIndex = CREMIA_ANIM_1;
+        EnMaYto_ChangeAnim(self, CREMIA_ANIM_1);
+    }
+
+    EnMaYto_InitFaceExpression(self);
+    self->unk31E = 2;
+    self->actionFunc = EnMaYto_DefaultWait;
+}
 }

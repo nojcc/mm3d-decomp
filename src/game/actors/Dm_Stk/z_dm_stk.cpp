@@ -37,4 +37,18 @@ void DmStk_StartTelescopeCutscene(DmStk* self, PlayState* play) {
         CutsceneManager_Queue(csId, 1);
     }
 }
+
+void DmStk_ClockTower_StartDropOcarinaCutscene(DmStk* self, PlayState* play) {
+    if (CutsceneManager_IsNext(10, 0)) {
+        Actor_PlaySfx(&self->actor, NA_SE_EN_STALKIDS_DAMAGE);
+        CutsceneManager_Start(10, &self->actor);
+        self->actionFunc = DmStk_ClockTower_WaitForDropOcarinaCutsceneToEnd;
+        self->actor.shape.rot.x = 0;
+        self->actor.world.rot.x = self->actor.shape.rot.x;
+        self->actor.shape.rot.y = self->actor.shape.rot.x;
+        self->actor.world.rot.y = self->actor.shape.rot.x;
+    } else {
+        CutsceneManager_Queue(10, 1);
+    }
+}
 }

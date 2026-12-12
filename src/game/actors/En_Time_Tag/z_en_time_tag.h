@@ -23,6 +23,7 @@ void EnTimeTag_SoaringEngraving_Wait(EnTimeTag* self, PlayState* play);    // 0x
 void EnTimeTag_SoaringEngraving_GetSong(EnTimeTag* self, PlayState* play); // 0x343DBC
 
 void EnTimeTag_Diary_Wait(EnTimeTag* self, PlayState* play);                  // 0x25B0F4
+void EnTimeTag_Diary_Cutscene(EnTimeTag* self, PlayState* play);              // 0x342DB8
 void EnTimeTag_Diary_TeachEvanSongSnippets(EnTimeTag* self, PlayState* play); // 0x3EB2E0
 
 void EnTimeTag_RooftopOath_DoNothing(EnTimeTag* self, PlayState* play); // 0x57CFF4
@@ -36,6 +37,7 @@ void EnTimeTag_KickOut_WaitForTrigger(EnTimeTag* self, PlayState* play); // 0x25
 #define TIMETAG_SOARING_GET_SWITCH_FLAG(thisx) ((thisx)->params & 0x7F)
 #define TIMETAG_DIARY_TIMER(thisx) ((thisx)->home.rot.x)
 #define TIMETAG_DIARY_SONG(thisx) ((thisx)->home.rot.z)
+#define TIMETAG_DIARY_GET_TYPE(thisx) ((thisx)->params & 0x7F)
 
 #define TIMETAG_KICKOUT_HOUR(thisx) ((thisx)->home.rot.x)
 #define TIMETAG_KICKOUT_MINUTE(thisx) ((thisx)->home.rot.y)
@@ -43,6 +45,11 @@ void EnTimeTag_KickOut_WaitForTrigger(EnTimeTag* self, PlayState* play); // 0x25
 #define TIMETAG_GET_TYPE(thisx) (((thisx)->params & 0xE000) >> 0xD)
 #define TIMETAG_KICKOUT_GET_EXIT_INDEX(thisx) ((thisx)->params & 0x1F)
 #define TIMETAG_KICKOUT_DOOR 0
+
+typedef enum {
+    /* 0 */ TIMETAG_DIARY_MIKAU,
+    /* 1 */ TIMETAG_DIARY_LULU
+} TimeTagDiaryType;
 
 typedef enum {
     /* 0 */ TIMETAG_DIARY_SONG_EVAN_PART1,

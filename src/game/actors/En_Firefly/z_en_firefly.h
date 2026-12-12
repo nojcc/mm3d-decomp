@@ -27,6 +27,7 @@ typedef struct EnFirefly {
     /* 0x774 */ f32 drawDmgEffAlpha;
 } EnFirefly;
 
+void EnFirefly_SetupFlyIdle(EnFirefly* self);             // 0x2C307C
 void EnFirefly_FlyAway(EnFirefly* self, PlayState* play); // 0x27B500
 void EnFirefly_FlyIdle(EnFirefly* self, PlayState* play); // 0x53C030
 

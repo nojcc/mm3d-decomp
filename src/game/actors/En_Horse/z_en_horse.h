@@ -11,6 +11,7 @@
 #define ENHORSE_ACTION_FOLLOW_PLAYER 3
 #define ENHORSE_ACTION_HBA 20 // mm's 19
 
+#define ENHORSE_LAND2_SOUND (1 << 11)
 #define ENHORSE_TURNING_TO_PLAYER (1 << 15)
 #define ENHORSE_FLAG_19 (1 << 19)
 #define ENHORSE_FLAG_29 (1 << 29)
@@ -47,9 +48,12 @@ typedef struct EnHorse {
     /* 0xF60 */ f32 curFrame;
     /* 0xF64 */ char unk_F64[0x3C];
     /* 0xFA0 */ s16 followTimer;
-    /* 0xFA2 */ char unk_FA2[0x166];
+    /* 0xFA2 */ char unk_FA2[0x162];
+    /* 0x1104 */ u16 cutsceneFlags;
+    /* 0x1106 */ char unk_1106[0x2];
     /* 0x1108 */ s32 inRace;
-    /* 0x110C */ char unk_110C[0x6C];
+    /* 0x110C */ Actor* rider;
+    /* 0x1110 */ char unk_1110[0x68];
     /* 0x1178 */ s32 cueChannel;
     /* 0x117C */ char unk_117C[0x4];
     /* 0x1180 */ s32 unk_538; // OBJ_UM_ANIM_*: the animation Obj_Um's cart asks of the horse pulling it
@@ -73,6 +77,8 @@ void func_8088424C(EnHorse* self, PlayState* play, CsCmdActorCue* cue);         
 void func_808843B4(EnHorse* self, PlayState* play, CsCmdActorCue* cue);                           // 0x3DAB20
 void FUN_0032ce50(EnHorse* self, PlayState* play, CsCmdActorCue* cue); // 0x32CE50, a copy of func_8088424C
 void EnHorse_IdleAnimSounds(EnHorse* self, PlayState* play);           // 0x4E2758
+void EnHorse_PlayWalkingSound(EnHorse* self);                          // 0x45A258
+void EnHorse_UpdateIngoHorseAnim(EnHorse* self);                       // 0x5091AC
 void func_80884A40(EnHorse* self, PlayState* play);                    // 0x4B8630
 void EnHorse_Idle(EnHorse* self, PlayState* play);                     // 0x4F4838
 void EnHorse_UpdateHbaAnim(EnHorse* self);                             // 0x514E50
