@@ -27,7 +27,8 @@ typedef struct EnSuttari {
     /* 0x970 */ u16 textId;
     /* 0x972 */ char unk_972[0x2];
     /* 0x974 */ Path* paths[2];
-    /* 0x97C */ char unk_97C[0x28];
+    /* 0x97C */ s32 unk1F4[2]; // mm's name
+    /* 0x984 */ char unk_984[0x20];
     /* 0x9A4 */ Vec3s headRot;
     /* 0x9AA */ char unk_9AA[0x110];
     /* 0xABA */ s16 unk3F2; // mm's name, after its offset there

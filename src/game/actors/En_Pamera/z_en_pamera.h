@@ -24,27 +24,36 @@ typedef struct EnPamera {
     /* 0xC2C */ Vec3s* pathPoints;
     /* 0xC30 */ s32 waypointIndex;
     /* 0xC34 */ s32 pathCount;
-    /* 0xC38 */ char unk_C38[0x14];
+    /* 0xC38 */ s32 additionalPathIndex;
+    /* 0xC3C */ char unk_C3C[0x10];
     /* 0xC4C */ s16 unk_310; // mm's names, after their offsets there
     /* 0xC4E */ char unk_C4E[0x2];
     /* 0xC50 */ s16 unk_314;
-    /* 0xC52 */ char unk_C52[0xC];
+    /* 0xC52 */ char unk_C52[0x6];
+    /* 0xC58 */ s16 hideInisdeTimer; // mm's spelling
+    /* 0xC5A */ s16 unk_31E;         // mm's name, after its offset there
+    /* 0xC5C */ char unk_C5C[0x2];
     /* 0xC5E */ s16 unk_322;
     /* 0xC60 */ u16 unk_324; // mm's name: the message the dialogue is on
 } EnPamera;
 
+#define PAMELA_ANIM_0 0
 #define PAMELA_ANIM_1 1
 #define PAMELA_ANIM_2 2
+#define PAMELA_ANIM_10 10
 
 extern AnimationInfo sEnPameraAnimationInfo[]; // 0x0067FF84, mm's sAnimationInfo
 
 void func_80BD8B70(EnPamera* self, PlayState* play);           // 0x3FFFE4
 void func_80BD8CCC(EnPamera* self);                            // 0x4EAA5C
+void func_80BD8758(EnPamera* self, PlayState* play);           // 0x3FFD04
 void func_80BD8A7C(EnPamera* self, PlayState* play);           // 0x3A2F9C
 void func_80BD8DB0(EnPamera* self, PlayState* play);           // 0x4B9D88
 void func_80BD9938(EnPamera* self);                            // 0x4CBF50
 void func_80BD994C(EnPamera* self, PlayState* play);           // 0x42F128
 void EnPamera_HandleDialogue(EnPamera* self, PlayState* play); // 0x3A30B0
+void func_80BDA1C8(EnPamera* self, PlayState* play);           // 0x4A22A8
+void func_80BD8D1C(EnPamera* self, PlayState* play);           // 0x4A23BC
 void func_80BD8F60(EnPamera* self, PlayState* play);           // 0x3D3C14
 
 #ifdef __cplusplus

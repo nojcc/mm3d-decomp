@@ -57,6 +57,7 @@ extern u16 sEnDaiku2TextIds[]; // 0x00672DAC, mm's sTextIds
 #define ENDAIKU2_ANIM_5 5
 #define ENDAIKU2_ANIM_3 3
 #define ENDAIKU2_ANIM_9 9
+#define ENDAIKU2_ANIM_8 8
 #define ENDAIKU2_ANIM_10 10
 
 #define PATH_INDEX_NONE -1
@@ -67,6 +68,7 @@ void func_80BE6BC0(EnDaiku2* self, PlayState* play);     // 0x566360
 void func_80BE6CFC(EnDaiku2* self);                      // 0x3BBD18
 void func_80BE71D8(EnDaiku2* self, PlayState* play);     // 0x25170C
 void func_80BE65B4(EnDaiku2* self, PlayState* play);     // 0x30BB20
+void func_80BE66E4(EnDaiku2* self, PlayState* play);     // 0x2F6830
 void func_80BE6D40(EnDaiku2* self, PlayState* play);     // 0x2A4BFC
 void func_80BE6EF0(EnDaiku2* self, PlayState* play);     // 0x281900
 

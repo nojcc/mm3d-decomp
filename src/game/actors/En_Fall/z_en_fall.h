@@ -32,16 +32,20 @@ typedef struct EnFall {
     /* 0x204 */ union {
         f32 eyeGlowIntensity;
         f32 fireballIntensity;
+        f32 fireRingAlpha;
     };
     /* 0x208 */ union {
         s32 fireballAlpha;
         s32 activeDebrisEffectCount;
     };
-    /* 0x20C */ char unk_20C[0x4];
+    /* 0x20C */ s16 fireWallYScale;
+    /* 0x20E */ char unk_20E[0x2];
     /* 0x210 */ void (*actionFunc)(struct EnFall*, PlayState*);
 } EnFall;
 
 #define FLAG_FIRE_BALL_INTENSIFIES (1 << 0)
+#define FLAG_FIRE_RING_APPEARS (1 << 1)
+#define NA_SE_IT_DM_RING_EXPLOSION 0x1000229
 #define EN_FALL_TYPE(thisx) (((thisx)->params & 0xF80) >> 7)
 #define EN_FALL_TYPE_LODMOON_INVERTED_STONE_TOWER 12 // mm's EnFallType
 
@@ -58,6 +62,7 @@ void EnFall_Moon_AdjustScaleAndPosition(struct EnFall* self, PlayState* play); /
 void EnFall_Moon_PerformDefaultActions(struct EnFall* self, PlayState* play);  // 0x57A148
 void EnFall_Fireball_Draw(Actor* thisx, PlayState* play);                      // 0x4248FC
 void EnFall_Fireball_Update(Actor* thisx, PlayState* play);                    // 0x424A00
+void EnFall_FireRing_Update(Actor* thisx, PlayState* play);                    // 0x457254
 s32 EnFall_RisingDebris_InitializeEffect(struct EnFall* self);                 // 0x2A2EA4
 
 #ifdef __cplusplus

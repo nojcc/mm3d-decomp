@@ -65,7 +65,8 @@ typedef struct EnMinislime {
         s16 meltTimer;
         s16 throwTimer;
     };
-    /* 0x200 */ char unk_200[0x4];
+    /* 0x200 */ s16 attackTimer;
+    /* 0x202 */ char unk_202[0x2];
     /* 0x204 */ f32 frozenScale;
     /* 0x208 */ Vec3f shakeRefPos;
     /* 0x214 */ ColliderCylinder collider;

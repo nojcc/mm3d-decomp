@@ -33,14 +33,16 @@ typedef struct EnGrasshopper {
     /* 0xC58 */ char unk_C58[0x2];
     /* 0xC5A */ s16 splashCount;
     /* 0xC5C */ s16 action;
-    /* 0xC5E */ char unk_C5E[0x2];
+    /* 0xC5E */ s16 index;
     /* 0xC60 */ s16 bankState;
-    /* 0xC62 */ char unk_C62[0xA];
+    /* 0xC62 */ char unk_C62[0x6];
+    /* 0xC68 */ f32 angularVelocity;
     /* 0xC6C */ f32 animEndFrame;
     /* 0xC70 */ f32 approachSpeed;
     /* 0xC74 */ f32 baseFlyHeight;
     /* 0xC78 */ f32 targetPosY;
-    /* 0xC7C */ char unk_C7C[0x14];
+    /* 0xC7C */ Vec3s targetRot;
+    /* 0xC82 */ char unk_C82[0xE];
     /* 0xC90 */ s16 bobPhase;
     /* 0xC92 */ char unk_C92[0x26];
     /* 0xCB8 */ Vec3f targetApproachPos;
@@ -87,6 +89,7 @@ typedef enum EnGrasshopperBankState {
 extern struct AnimationHeader* sEnGrasshopperAnimations[]; // 0x0067844C, mm's sAnimations; the animations by index
 extern u8 sEnGrasshopperAnimationModes[];                  // 0x00678470, mm's sAnimationModes
 
+void EnGrasshopper_Bounced(EnGrasshopper* self, PlayState* play);         // 0x46CE40
 void EnGrasshopper_RoamInCircles(EnGrasshopper* self, PlayState* play);   // 0x37E490
 void EnGrasshopper_ChangeAnim(EnGrasshopper* self, s32 animIndex);        // 0x2F6704
 void EnGrasshopper_Fall(EnGrasshopper* self, PlayState* play);            // 0x2C2368

@@ -105,4 +105,39 @@ void FUN_00377004(EnIn* self, PlayState* play) {
         Actor_OfferGetItem(&self->actor, play, GI_MILK, 500.0f, 100.0f);
     }
 }
+
+#define NA_SE_VO_IN_LOST 0x100084E
+#define NA_SE_VO_IN_JOY0 0x1000875
+
+#ifdef NON_MATCHING
+// 9 words off, one long. The voice counter's else tests < 3, so armcc compares with 3; the game's one compare with 2
+// covers the increment, the voices and the return. Also checks week-event 132 bit 2 or Madame Aroma's drink.
+void func_808F5C98(EnIn* self, PlayState* play) {
+    if (self->unkF78 == WEEKEVENTREG_HORSE_RACE_STATE_END) {
+        self->actionFunc = func_808F5B58;
+    }
+    if (((Player_GetMask(play) == PLAYER_MASK_CIRCUS_LEADER) && CHECK_WEEKEVENTREG(WEEKEVENTREG_63_40)) ||
+        CHECK_WEEKEVENTREG(WEEKEVENTREG_56_08)) {
+        if (gCommonData.save.day != 3) {
+            func_808F5728(play, self, 2, &self->unkF54);
+        } else {
+            func_808F5728(play, self, 6, &self->unkF54);
+        }
+    }
+    if (((Player_GetMask(play) == PLAYER_MASK_CIRCUS_LEADER) && CHECK_WEEKEVENTREG(WEEKEVENTREG_132_02)) ||
+        Inventory_HasItemInBottle(ITEM_OBABA_DRINK)) {
+        self->actionFunc = func_808F5B58;
+    }
+    if (self->unkF70 == 2) {
+        if (self->unkF78 == WEEKEVENTREG_HORSE_RACE_STATE_2) {
+            Actor_PlaySfx(&self->actor, NA_SE_VO_IN_LOST);
+        } else {
+            Actor_PlaySfx(&self->actor, NA_SE_VO_IN_JOY0);
+        }
+        self->unkF70 = 3;
+    } else if (self->unkF70 < 3) {
+        self->unkF70++;
+    }
+}
+#endif
 }

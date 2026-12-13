@@ -42,6 +42,8 @@ typedef struct EnZod {
 void EnZod_ChangeAnim(EnZod* self, s16 nextAnimIndex, u8 animMode); // 0x3EDC3C
 void EnZod_UpdateAnimation(EnZod* self);                            // 0x247E38
 void func_80BAFB84(EnZod* self, PlayState* play);                   // 0x282FBC
+void EnZod_SetupRehearse(EnZod* self, PlayState* play);             // 0x2837A8
+void func_80BAFDB4(EnZod* self, PlayState* play);                   // 0x2838A0
 void func_80BAFE34(EnZod* self, PlayState* play);                   // 0x259400
 void func_80BAFF14(EnZod* self, PlayState* play);                   // 0x576A74
 

@@ -48,10 +48,13 @@ void func_80B98CA8(EnZot* self, PlayState* play); // 0x25B214
 void func_80B992C0(EnZot* self, PlayState* play); // 0x287700
 void func_80B97E4C(EnZot* self, PlayState* play); // 0x3851C4
 void func_80B97CC8(EnZot* self, PlayState* play); // 0x3446E8
+void func_80B97C40(EnZot* self, PlayState* play); // 0x4467E4
 
 void func_80B96D4C(EnZot* self);                                // 0x3B77D0
 void func_80B973BC(EnZot* self, PlayState* play);               // 0x4474F8
 void func_80B990A4(EnZot* self, PlayState* play);               // 0x288064
+void func_80B979DC(EnZot* self, PlayState* play);               // 0x30F154
+void func_80B97A44(EnZot* self, PlayState* play);               // 0x38253C
 void func_80B97B5C(EnZot* self, PlayState* play);               // 0x284A5C
 s32 func_80B96E5C(EnZot* self);                                 // 0x2A2714
 void EnZot_ChangeAnim(EnZot* self, s16 animIndex, u8 animMode); // 0x3EDDEC

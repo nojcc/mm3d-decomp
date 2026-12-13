@@ -61,6 +61,7 @@ void func_80B71BB8(EnRailSkb* self, PlayState* play);           // 0x481F74
 void func_80B716A8(EnRailSkb* self, PlayState* play);           // 0x48222C
 void func_80B70FF8(EnRailSkb* self, PlayState* play);           // 0x364AF0
 void func_80B7114C(EnRailSkb* self, PlayState* play);           // 0x3D4340
+void func_80B726B4(EnRailSkb* self, PlayState* play);           // 0x4EAAA8
 void func_80B715AC(EnRailSkb* self, PlayState* play);           // 0x400A60
 void func_80B71EA8(EnRailSkb* self, PlayState* play);           // 0x3D4444
 void EnRailSkb_Draw(Actor* thisx, PlayState* play);             // 0x48126C

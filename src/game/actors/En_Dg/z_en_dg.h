@@ -25,7 +25,9 @@ typedef struct EnDg {
     /* 0x7CE */ s16 timer;
     /* 0x7D0 */ char unk_7D0[0x2];
     /* 0x7D2 */ s16 index;
-    /* 0x7D4 */ char unk_7D4[0x6];
+    /* 0x7D4 */ char unk_7D4[0x2];
+    /* 0x7D6 */ s16 sitAfterThrowTimer;
+    /* 0x7D8 */ char unk_7D8[0x2];
     /* 0x7DA */ s16 attackTimer;
     /* 0x7DC */ s16 grabState;
     /* 0x7DE */ char unk_7DE[0x6];
@@ -34,6 +36,7 @@ typedef struct EnDg {
 
 #define DOG_FLAG_HELD (1 << 0)
 #define DOG_FLAG_BOUNCED (1 << 3)
+#define DOG_FLAG_THROWN (1 << 4)
 #define DOG_FLAG_FOLLOWING_BREMEN_MASK (1 << 5)
 
 // The dog's animations, indices into sEnDgAnimationInfo; MM3D's table has one more entry before the jump attack
@@ -56,7 +59,9 @@ extern RacetrackDogInfo sRacetrackDogInfo[]; // 0x00673350
 #define DOG_ANIM_RUN 2
 #define DOG_ANIM_BARK 3
 #define DOG_ANIM_SIT_DOWN 4
+#define DOG_ANIM_LYING_DOWN_START 6
 
+#define DOG_GRAB_STATE_NONE 0
 #define DOG_GRAB_STATE_HELD 1
 
 void EnDg_ChangeAnim(SkelAnime* skelAnime, struct AnimationInfoS* animationInfo, s32 animIndex); // 0x530494
@@ -65,6 +70,7 @@ void EnDg_Talk(EnDg* self, PlayState* play);                                    
 void EnDg_SetupTalk(EnDg* self, PlayState* play);                                                // 0x2DC368
 void EnDg_SetupIdleMove(EnDg* self, PlayState* play);                                            // 0x2F306C
 void EnDg_PlaySfxWalk(EnDg* self);                                                               // 0x2F3114
+void EnDg_IdleBark(EnDg* self, PlayState* play);                                                 // 0x242314
 void EnDg_Fall(EnDg* self, PlayState* play);                                                     // 0x24241C
 void EnDg_JumpAttack(EnDg* self, PlayState* play);                                               // 0x242494
 void EnDg_BackAwayFromGoron(EnDg* self, PlayState* play);                                        // 0x31DFFC
@@ -75,6 +81,7 @@ void EnDg_SitNextToPlayer(EnDg* self, PlayState* play);                         
 void EnDg_CheckForBremenMaskMarch(EnDg* self, PlayState* play);                                  // 0x37490C
 void EnDg_Held(EnDg* self, PlayState* play);                                                     // 0x296E94
 void EnDg_TryPickUp(EnDg* self, PlayState* play);                                                // 0x2F2ED0
+void EnDg_Thrown(EnDg* self, PlayState* play);                                                   // 0x2660B0
 
 #ifdef __cplusplus
 }

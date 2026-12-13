@@ -16,15 +16,29 @@ typedef void (*EnAzActionFunc)(struct EnAz*, PlayState*);
 typedef struct EnAz {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ EnAzActionFunc actionFunc;
-    /* 0x1FC */ char unk_1FC[0x9EC];
+    /* 0x1FC */ char unk_1FC[0x4];
+    /* 0x200 */ SkelAnime skelAnime;
+    /* 0x288 */ char unk_288[0x8EC];
+    /* 0xB74 */ ActorPathing unk_300; // mm's unk_300
+    /* 0xBE0 */ char unk_BE0[0x8];
     /* 0xBE8 */ u16 unk_374; // mm's name
-    /* 0xBEA */ char unk_BEA[0x5A];
+    /* 0xBEA */ char unk_BEA[0x28];
+    /* 0xC12 */ s16 unk_39E; // mm's unk_39E
+    /* 0xC14 */ char unk_C14[0x4];
+    /* 0xC18 */ f32 unk_3A4; // mm's unk_3A4
+    /* 0xC1C */ char unk_C1C[0x28];
     /* 0xC44 */ s16 csId; // mm's csIdList[0]
 } EnAz;
+
+void func_80A982E0(PlayState* play, ActorPathing* actorPath);                    // 0x289E78
+s32 func_80A95B34(PlayState* play, ActorPathing* actorPath);                     // 0x4B0140
+s32 SubS_ActorPathing_MoveWithGravity(PlayState* play, ActorPathing* actorPath); // 0x5451D4
+void func_80A95FE8(EnAz* self, PlayState* play);                                 // 0x3BD4B0
 
 void EnAz_Draw(Actor* thisx, PlayState* play);   // 0x3528FC
 void func_80A97C4C(EnAz* self, PlayState* play); // 0x5676D0
 void func_80A95CEC(EnAz* self, PlayState* play); // 0x557F18
+void func_80A95E88(EnAz* self, PlayState* play); // 0x30C6FC
 
 #ifdef __cplusplus
 }

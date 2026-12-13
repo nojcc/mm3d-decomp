@@ -19,6 +19,8 @@ typedef struct EnDyExtra {
     /* 0x1FC */ s16 unk_1FC;
     /* 0x1FE */ s16 trigger;
     /* 0x200 */ s16 timer;
+    /* 0x202 */ char unk_202[0x2];
+    /* 0x204 */ f32 alphaScale;
 } EnDyExtra;
 
 void EnDyExtra_WaitForTrigger(EnDyExtra* self, PlayState* play); // 0x56F448

@@ -9,13 +9,19 @@
 extern "C" {
 #endif
 
+#define SG_GAME_STATE_NONE 0
 #define SG_GAME_STATE_RUNNING 1 // the shooting game is in progress
 
 #define SG_PATH_TYPE_GUAY 0
 
+struct PlayState;
+
+typedef void (*EnSyatekiManActionFunc)(struct EnSyatekiMan*, struct PlayState*);
+
 typedef struct EnSyatekiMan {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x90];
+    /* 0x1F8 */ char unk_1F8[0x8C];
+    /* 0x284 */ EnSyatekiManActionFunc actionFunc;
     /* 0x288 */ Path* path;
     /* 0x28C */ s32 octorokFlags;
     /* 0x290 */ char unk_290[0x822];
@@ -27,6 +33,10 @@ typedef struct EnSyatekiMan {
     /* 0xAB6 */ char unk_AB6[0x6];
     /* 0xABC */ s16 guayFlags;
     /* 0xABE */ s16 wolfosFlags;
+    /* 0xAC0 */ char unk_AC0[0x8];
+    /* 0xAC8 */ s16 score;
+    /* 0xACA */ char unk_ACA[0x2];
+    /* 0xACC */ s16 prevTextId;
 } EnSyatekiMan;
 
 // The Octoroks' state in the Town Shooting Gallery. MM3D's SG_OCTO_STATE_INITIAL is mm's 70 times 1.5 (20 to 30
@@ -34,6 +44,9 @@ typedef struct EnSyatekiMan {
 typedef enum ShootingGalleryOctorokState {
     /* 105 */ SG_OCTO_STATE_INITIAL = 105 // mm's 70
 } ShootingGalleryOctorokState;
+
+void EnSyatekiMan_Swamp_GiveReward(struct EnSyatekiMan* self, struct PlayState* play); // 0x4914B0
+void EnSyatekiMan_Swamp_Talk(struct EnSyatekiMan* self, struct PlayState* play);       // 0x30DDF4
 
 #ifdef __cplusplus
 }

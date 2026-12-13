@@ -49,6 +49,7 @@ typedef struct EnDinofos {
         s16 actionTimer;
         s16 stunTimer;
         s16 isJumpingBackward;
+        s16 jumpType;
     };
     /* 0xAB2 */ union { // second multi-use timer
         s16 timer2;
@@ -75,7 +76,14 @@ typedef struct EnDinofos {
 } EnDinofos;
 
 #define DINOFOS_COLLIDER_FIRE_START_INDEX 6
+#define NA_SE_EN_RIZA_CRY 0x1000491
 #define NA_SE_EN_RIZA_DEAD 0x1000495 // MM3D's id
+#define NA_SE_EN_RIZA_JUMP 0x1000497
+
+#define DINOFOS_JUMP_TYPE_FORWARD 0
+#define DINOFOS_JUMP_TYPE_IN_PLACE 1
+#define DINOFOS_JUMP_TYPE_BACKWARD 2
+#define DINOFOS_JUMP_TYPE_SLASH 3
 #define NA_SE_EN_RIZA_ATTACK 0x1000492
 #define NA_SE_EN_RIZA_YELL 0x1000762     // MM3D's: EnDinofos_IntroCutsceneYell's, where mm plays NA_SE_EN_RIZA_ATTACK
 #define NA_SE_EN_GERUDOFT_DOWN 0x10004E2 // MM3D's id
@@ -98,6 +106,7 @@ void EnDinofos_Land(EnDinofos* self, PlayState* play);             // 0x55C1E4
 
 void EnDinofos_EndBreatheFire(EnDinofos* self, PlayState* play);          // 0x2C2DF4
 void EnDinofos_BreatheFire(EnDinofos* self, PlayState* play);             // 0x5583D0
+void EnDinofos_IntroCutsceneFall(EnDinofos* self, PlayState* play);       // 0x4441F8
 void EnDinofos_IntroCutsceneBeforeFall(EnDinofos* self, PlayState* play); // 0x444564
 void EnDinofos_SetupIdle(EnDinofos* self);                                // 0x30AE60
 void EnDinofos_Die(EnDinofos* self, PlayState* play);                     // 0x5538D8
@@ -108,6 +117,8 @@ void EnDinofos_Walk(EnDinofos* self, PlayState* play);                    // 0x5
 void EnDinofos_CircleAroundPlayer(EnDinofos* self, PlayState* play);      // 0x305A0C
 void EnDinofos_DodgeProjectile(EnDinofos* self, PlayState* play);         // 0x334E74
 void EnDinofos_SetupCircleAroundPlayer(EnDinofos* self, PlayState* play); // 0x414B7C
+void EnDinofos_Jump(EnDinofos* self, PlayState* play);                    // 0x55A4F0
+void EnDinofos_ChooseJump(EnDinofos* self, PlayState* play);              // 0x337B04
 
 #ifdef __cplusplus
 }

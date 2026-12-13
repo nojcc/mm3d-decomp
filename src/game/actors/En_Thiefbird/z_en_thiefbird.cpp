@@ -5,6 +5,8 @@
  * func_80C124B0 calls Actor_WorldYawTowardPoint, Actor_WorldPitchTowardPoint and Actor_WorldDistXYZToPoint as
  * FUN_004e81c4, FUN_004e81bc and FUN_004f8534 (their candidates); func_80C126A8 is static (MM3D inlines it).
  * func_80C10984 scales each feather's lifetime by 3/2, rounded, for 30 frames a second.
+ * func_80C11DF0 waits for the animation to finish and for unk_18E to reach 15, then counts it down and
+ * kills the bird at 0. func_800B3030's last argument is 11.
  */
 #include "game/actors/En_Thiefbird/z_en_thiefbird.h"
 
@@ -211,4 +213,32 @@ void func_80C12378(EnThiefbird* self, PlayState* play) {
         func_80C11538(self);
     }
 }
+
+#ifdef NON_MATCHING
+// 3 words off, the same length. The zero for the effect call is materialized in r6 and the loop index copies it;
+// armcc does that the other way around.
+void func_80C11DF0(EnThiefbird* self, PlayState* play) {
+    s32 i;
+    s32 j;
+
+    if (SkelAnime_Update(&self->skelAnime)) {
+        if (self->unk_18E == 15) {
+            for (i = 0; i < EN_THIEFBIRD_BODYPART_MAX; i++) {
+                func_800B3030(play, &self->bodyPartsPos[i], &gZeroVec3f, &gZeroVec3f, 0x8C, 0, 0, 11);
+            }
+            SoundSource_PlaySfxAtFixedWorldPos(play, &self->actor.world.pos, 11, NA_SE_EN_EXTINCT);
+            Item_DropCollectible(play, &self->actor.world.pos, ITEM00_RUPEE_HUGE);
+            for (i = 0; i < ARRAY_COUNT(D_80C13664); i++) {
+                for (j = 0; j < self->unk_196[i]; j++) {
+                    Item_DropCollectible(play, &self->actor.world.pos, D_80C13664[i]);
+                }
+            }
+        }
+        self->unk_18E--;
+        if (self->unk_18E == 0) {
+            Actor_Kill(&self->actor);
+        }
+    }
+}
+#endif
 }

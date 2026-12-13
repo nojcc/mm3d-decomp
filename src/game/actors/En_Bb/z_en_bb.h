@@ -16,7 +16,10 @@ typedef void (*EnBbActionFunc)(struct EnBb*, PlayState*);
 #define BUBBLE_BODYPART_MAX 5
 #define BB_BODY_PART_DRAW_STATUS_ALIVE 0
 #define BB_BODY_PART_DRAW_STATUS_DEAD 1
+#define NA_SE_EN_BUBLE_DOWN 0x1000535
 #define NA_SE_EN_BUBLE_DEAD 0x1000536
+#define BUBBLE_ANIM_FLYING ((struct AnimationHeader*)0) // mm's gBubbleFlyingAnim, an index
+#define BUBBLE_ANIM_DAMAGE ((struct AnimationHeader*)2) // an index
 
 // MM3D's offsets.
 typedef struct EnBb {
@@ -41,6 +44,7 @@ typedef struct EnBb {
 
 void EnBb_SetupFlyIdle(EnBb* self);                   // 0x30349C
 void EnBb_Down(EnBb* self, PlayState* play);          // 0x24C52C
+void EnBb_Damage(EnBb* self, PlayState* play);        // 0x277870
 void EnBb_Revive(EnBb* self, PlayState* play);        // 0x26FB50
 void EnBb_WaitForRevive(EnBb* self, PlayState* play); // 0x379630
 void EnBb_Dead(EnBb* self, PlayState* play);          // 0x553A6C

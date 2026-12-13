@@ -10,7 +10,8 @@
  * and reads it with a static Matrix_MultVecZ of its own; it sets disableBlure before it clears speed.
  * EnJso2_SetupWaitAfterSlash's timers are 30 and 60 (mm's 20 and 40, scaled for 30 frames a second).
  * EnJso2_SetupJumpBack and EnJso2_SetupWaitAfterSlash are static: MM3D inlines them.
- * EnJso2_CirclePlayer copies world.pos.y to targetPos.y with CopyF32.
+ * EnJso2_CirclePlayer copies world.pos.y to targetPos.y with CopyF32. The orbit radius is one local, used for x and z,
+ * which loads 200.0f before circlingAngle is stepped.
  * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6).
  * EnJso2_CirclePlayer steps the skeleton at 30 frames a second through FUN_004cfab0 and FUN_004cfac0 and clears speed
  * before the spin setup; EnJso2_SetupSpinBeforeAttack sets speed and velocity.y right after the animation (mm sets them
@@ -143,9 +144,6 @@ void EnJso2_Slash(EnJso2* self, PlayState* play) {
     }
 }
 
-#ifdef NON_MATCHING
-// 3 words off: the game loads 200.0f before it adds circlingAngularVelocity to circlingAngle, armcc after the
-// Math_SinS call (as in EnJso_CirclePlayer).
 static void EnJso2_SetupSpinBeforeAttack(EnJso2* self) {
     EnJso2_ChangeAnim(self, EN_JSO2_ANIM_DASH_ATTACK);
     self->actor.speed = 10.0f;
@@ -192,13 +190,15 @@ void EnJso2_CirclePlayer(EnJso2* self, PlayState* play) {
 
     Math_SmoothStepToS(&self->actor.shape.rot.y, self->actor.yawTowardsPlayer, 0xA, 0xFA0, 0x14);
     Math_ApproachF(&self->actor.speed, 5.0f, 0.3f, 2.0f);
+    // The same radius is used for x and z, so 200.0f is loaded before the angle add.
+    f32 radius = 200.0f;
+
     self->circlingAngle += self->circlingAngularVelocity;
-    targetPos.x = (Math_SinS(self->circlingAngle) * 200.0f) + player->actor.world.pos.x;
+    targetPos.x = (Math_SinS(self->circlingAngle) * radius) + player->actor.world.pos.x;
     CopyF32(&targetPos.y, &self->actor.world.pos.y);
-    targetPos.z = (Math_CosS(self->circlingAngle) * 200.0f) + player->actor.world.pos.z;
+    targetPos.z = (Math_CosS(self->circlingAngle) * radius) + player->actor.world.pos.z;
     Math_SmoothStepToS(&self->actor.world.rot.y, Math_Vec3f_Yaw(&self->actor.world.pos, &targetPos), 0xA, 0xFA0, 0x14);
 }
-#endif
 
 static void EnJso2_SetupFallFromTeleport(EnJso2* self, PlayState* play) {
     Player* player = GET_PLAYER(play);

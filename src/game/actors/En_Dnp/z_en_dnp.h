@@ -9,11 +9,17 @@
 extern "C" {
 #endif
 
+typedef void (*EnDnpActionFunc)(struct EnDnp*, struct PlayState*);
+
 typedef struct EnDnp {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0xD14];
+    /* 0x1F8 */ char unk_1F8[0x8C];
+    /* 0x284 */ EnDnpActionFunc actionFunc;
+    /* 0x288 */ char unk_288[0xC84];
     /* 0xF0C */ u16 unk_F0C; // mm's unk_322
-    /* 0xF0E */ char unk_F0E[0x8];
+    /* 0xF0E */ char unk_F0E[0x2];
+    /* 0xF10 */ s32 msgScriptPos;
+    /* 0xF14 */ char unk_F14[0x2];
     /* 0xF16 */ s16 unk_F16; // mm's unk_32E
 } EnDnp;
 

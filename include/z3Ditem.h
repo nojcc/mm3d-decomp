@@ -34,6 +34,7 @@
 #define ITEM_POTION_BLUE 0x15
 #define ITEM_REMAINS_ODOLWA 0x5D
 #define ITEM_FAIRY 0x16
+#define ITEM_OBABA_DRINK 0x27 // Madame Aroma's drink, in a bottle
 #define ITEM_SWORD_KOKIRI 0x4D
 #define ITEM_SWORD_RAZOR 0x4E
 #define ITEM_SWORD_GILDED 0x4F
@@ -166,6 +167,7 @@ typedef struct EnItem00 {
 #define GI_NONE 0x00
 #define GI_RUPEE_GREEN 0x01
 #define GI_RUPEE_BLUE 0x02
+#define GI_RUPEE_RED 0x04 // EnTrt_PayForMushroom's offer
 #define GI_RUPEE_HUGE 0x07
 #define GI_RECOVERY_HEART 0x0A
 #define GI_HEART_PIECE 0x0C

@@ -40,6 +40,7 @@ typedef struct EnRailgibud {
 extern AnimationInfo sEnRailgibudAnimationInfo[]; // 0x00681F94, mm's sAnimationInfo
 
 void EnRailgibud_TurnAwayAndShakeHead(EnRailgibud* self, PlayState* play); // 0x3A5148
+void EnRailgibud_WalkToHome(EnRailgibud* self, PlayState* play);           // 0x430DC0
 void EnRailgibud_AttemptPlayerFreeze(EnRailgibud* self, PlayState* play);  // 0x3A4F68
 void EnRailgibud_WalkInCircles(EnRailgibud* self, PlayState* play);        // 0x482474
 // mm's EnRailgibud_GrabFail; the game has two copies of its code (FUN_00483338, EnTalkGibud's).

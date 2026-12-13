@@ -16,6 +16,7 @@ typedef void (*ObjRoomtimerActionFunc)(struct ObjRoomtimer*, PlayState*);
 typedef struct ObjRoomtimer {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ ObjRoomtimerActionFunc actionFunc;
+    /* 0x1FC */ s32 switchFlag;
 } ObjRoomtimer;
 
 void func_80973D3C(ObjRoomtimer* self, PlayState* play); // 0x24F49C

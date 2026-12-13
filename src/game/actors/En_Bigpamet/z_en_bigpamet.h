@@ -29,6 +29,9 @@ typedef struct EnBigpamet {
 
 #define NA_SE_EN_PAMET_CUTTER_ON 0x1000593 // SFX_FLAG folded in
 
+void func_80A28A98(EnBigpamet* self, PlayState* play); // 0x2C3264
+void func_80A28E40(EnBigpamet* self);                  // 0x444010
+void func_80A2844C(EnBigpamet* self, PlayState* play); // 0x560A0C
 void func_80A2855C(EnBigpamet* self, PlayState* play); // 0x2A5E20
 void func_80A2866C(EnBigpamet* self, PlayState* play); // 0x305ED4
 void func_80A2966C(Actor* thisx, PlayState* play);     // 0x4F4000
@@ -39,8 +42,12 @@ void func_80A27DD8(EnBigpamet* self, PlayState* play); // 0x4F714C
 void func_80A27FE8(EnBigpamet* self, PlayState* play); // 0x40D424
 void func_80A28D0C(EnBigpamet* self, PlayState* play); // 0x279834
 void func_80A28DC0(EnBigpamet* self, PlayState* play); // 0x37F4E8
+void func_80A28EE8(EnBigpamet* self, PlayState* play); // 0x550748
 
 #define GEKKO_INIT_SNAPPER 2 // mm's EnPametfrog state, which the snapper writes to its parent's params
+#define GEKKO_ON_SNAPPER 3
+#define GEKKO_RETURN_TO_SNAPPER 7
+#define GEKKO_JUMP_ON_SNAPPER 8
 
 #ifdef __cplusplus
 }

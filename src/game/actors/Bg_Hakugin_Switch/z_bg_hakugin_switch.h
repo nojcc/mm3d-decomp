@@ -47,6 +47,7 @@ extern BgHakuginSwitchStruct D_80B1688C[];
 void func_80B15B74(BgHakuginSwitch* self, PlayState* play); // 0x383FA0
 void func_80B15F88(BgHakuginSwitch* self, PlayState* play); // 0x3EB1FC
 void func_80B16244(BgHakuginSwitch* self, PlayState* play); // 0x4468B0
+void FUN_0044692c(BgHakuginSwitch* self, PlayState* play);  // 0x44692C, mm's func_80B163C4
 void func_80B16520(BgHakuginSwitch* self, PlayState* play); // 0x3C0E44
 
 #ifdef __cplusplus

@@ -6,7 +6,8 @@
  * FUN_0022dc60 and FUN_004cfac0 with a step of 2.0f / 3 (the frame, 10.0f, is not scaled), and
  * Actor_ChangeAnimationByInfo is MM3D's second copy, Actor_ChangeAnimationByInfo2.
  * EnGinkoMan_SetupDialogue is out of line in EnGinkoMan_Stamp (0x4CAD20) and is not defined here: the function table
- * has no entry of its own for it (config/us/functions.csv counts it in the piece at 0x4CAC04). */
+ * has no entry of its own for it (config/us/functions.csv counts it in the piece at 0x4CAC04).
+ * EnGinkoMan_BankAward2 is mm's. */
 #include "game/actors/En_Ginko_Man/z_en_ginko_man.h"
 
 extern "C" {
@@ -41,6 +42,31 @@ void EnGinkoMan_Stamp(EnGinkoMan* self, PlayState* play) {
         }
 
         EnGinkoMan_SetupDialogue(self);
+    }
+}
+
+void EnGinkoMan_BankAward2(EnGinkoMan* self, PlayState* play) {
+    if (Actor_TalkOfferAccepted(&self->actor, &play->state)) {
+        if (!CHECK_WEEKEVENTREG(WEEKEVENTREG_RECEIVED_BANK_WALLET_UPGRADE) && (self->curTextId == 0x45B)) {
+            SET_WEEKEVENTREG(WEEKEVENTREG_RECEIVED_BANK_WALLET_UPGRADE);
+            Message_StartTextbox(play, 0x47A, &self->actor);
+            self->curTextId = 0x47A;
+        } else {
+            Actor_ChangeAnimationByInfo2(&self->skelAnime, sEnGinkoManAnimationInfo, GINKO_ANIM_SITTING);
+            Message_StartTextbox(play, 0x47B, &self->actor);
+            self->curTextId = 0x47B;
+        }
+
+        EnGinkoMan_SetupDialogue(self);
+    } else if (self->curTextId == 0x45D) {
+        if ((Message_GetState(&play->msgCtx) == TEXT_STATE_DONE) && Message_ShouldAdvance(play)) {
+            if (!CHECK_WEEKEVENTREG(WEEKEVENTREG_RECEIVED_BANK_HEART_PIECE)) {
+                SET_WEEKEVENTREG(WEEKEVENTREG_RECEIVED_BANK_HEART_PIECE);
+            }
+            EnGinkoMan_SetupIdle(self);
+        }
+    } else {
+        Actor_OfferTalkExchangeEquiCylinder(&self->actor, play, 500.0f, PLAYER_IA_MINUS1);
     }
 }
 }

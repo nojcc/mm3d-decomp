@@ -6,7 +6,7 @@
  * func_80C1FE0C, func_80C1FE30, func_80C1FF30, func_80C21414, func_80C20484, func_80C20274 and func_80C208BC are
  * static: MM3D inlines them. skelAnime.animation holds the skeleton's index of gStalchildSitLaughAnim
  * (STALCHILD_ANIM_SIT_LAUGH, 15) where mm holds the animation.
- * func_80C1FF30 (inlined into func_80C2016C) changes to sAnimationInfo entry 15 where the action was func_80C200B8 and
+ * func_80C1FF30 (inlined into func_80C2016C) changes to sAnimationInfo entry 15 where the action was FUN_0049ddd0 and
  * to STALCHILD_HINT_ANIM_ATTACK otherwise (mm always to STALCHILD_HINT_ANIM_ATTACK), and clears MM3D's unk_FE4.
  * func_80C20590 and func_80C2069C set the red colour filter with intensity 160 for 21 frames (mm's 255 and 8).
  * func_80C2077C starts with the mask test mm's func_80C20D64 makes for it: without the Captain's Hat the Stalchild
@@ -40,7 +40,7 @@ static void func_80C1FE30(EnHintSkb* self) {
 static void func_80C1FF30(EnHintSkb* self) {
     self->collider.base.atFlags &= ~AT_BOUNCED;
     self->actor.speed = 0.0f;
-    if (self->actionFunc != func_80C200B8) {
+    if (self->actionFunc != FUN_0049ddd0) {
         Actor_ChangeAnimationByInfo(&self->skelAnime, sEnHintSkbAnimationInfo, STALCHILD_HINT_ANIM_ATTACK);
     } else {
         Actor_ChangeAnimationByInfo(&self->skelAnime, sEnHintSkbAnimationInfo, 15);

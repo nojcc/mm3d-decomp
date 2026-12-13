@@ -25,6 +25,7 @@ extern "C" {
 #define STRAY_FAIRY_TOTAL 20
 #define STRAY_FAIRY_SCATTERED_TOTAL 15
 
+#define ENELFGRP_GET_TYPE(thisx) ((thisx)->params & 0xF)
 #define ENELFGRP_GET_SWITCH_FLAG_PARAMS(thisx) (((thisx)->params & 0xFE00) >> 9)
 #define ENELFGRP_GET_SWITCHFLAG_ROT(thisx) ((thisx)->home.rot.z)
 
@@ -44,6 +45,7 @@ typedef struct EnElfgrp {
 } EnElfgrp;
 
 void EnElfgrp_DoNothing(EnElfgrp* self, PlayState* play);                                   // 0x58B968
+void func_80A3A0AC(EnElfgrp* self, PlayState* play);                                        // 0x2CC500
 void func_80A3A0F4(EnElfgrp* self, PlayState* play);                                        // 0x340124
 void func_80A3A274(EnElfgrp* self, PlayState* play);                                        // 0x3B7850
 void func_80A3A210(EnElfgrp* self, PlayState* play);                                        // 0x3E0694

@@ -72,6 +72,8 @@ typedef struct EnWiz {
 #define EN_WIZ_INTRO_CS_DISAPPEAR 6
 #define EN_WIZ_INTRO_CS_END 7
 #define EN_WIZ_ANIM_WIND_UP 3
+#define EN_WIZ_ANIM_ATTACK 4
+#define EN_WIZ_ACTION_ATTACK 8
 
 #define NA_SE_EN_WIZ_RUN 0x100050D    // SFX_FLAG folded in
 #define NA_SE_EN_WIZ_ATTACK 0x1000510 // SFX_FLAG folded in

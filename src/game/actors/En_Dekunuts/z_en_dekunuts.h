@@ -40,6 +40,7 @@ typedef struct EnDekunuts {
 #define DEKU_SCRUB_ANIM_BURROW ((struct AnimationHeader*)2) // mm's gDekuScrubBurrowAnim, an index
 #define DEKU_SCRUB_ANIM_SPIT ((struct AnimationHeader*)0)   // mm's gDekuScrubSpitAnim, an index
 #define DEKU_SCRUB_ANIM_DAMAGE ((struct AnimationHeader*)1) // mm's gDekuScrubDamageAnim, an index
+#define DEKU_SCRUB_ANIM_DIE ((struct AnimationHeader*)3)    // mm's gDekuScrubDieAnim, an index
 #define DEKU_SCRUB_ANIM_DAMAGE_LAST_FRAME 21                // mm's Animation_GetLastFrame(&gDekuScrubDamageAnim)
 #define DEKU_SCRUB_ANIM_RUN 9                               // mm's gDekuScrubRunAnim, an index
 #define DEKU_SCRUB_ANIM_PANTING 7                           // mm's gDekuScrubPantingAnim, an index
@@ -53,6 +54,7 @@ typedef struct EnDekunuts {
 extern Color_RGBA8 D_808BEF90; // 0x0067325C, func_808BE4D4's prim color
 extern Color_RGBA8 D_808BEF94; // 0x00673260, func_808BE4D4's env color
 
+void func_808BDEF8(EnDekunuts* self, PlayState* play); // 0x55AD20
 void func_808BDD54(EnDekunuts* self, PlayState* play); // 0x2FCB90
 void func_808BE4D4(EnDekunuts* self, PlayState* play); // 0x555400
 void func_808BE22C(EnDekunuts* self, PlayState* play); // 0x563A18

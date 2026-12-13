@@ -2,7 +2,9 @@
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Kakasi/z_en_kakasi.c.
  * Function bodies unchanged but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's extra
  * CutsceneManager_IsNext and CutsceneManager_Queue arguments in EnKakasi_SetupRiseOutOfGround.
- * EnKakasi_DancingRemark takes the same extra argument, and its night and day-3 paths inline the two setups. */
+ * EnKakasi_DancingRemark takes the same extra argument, and its night and day-3 paths inline the two setups.
+ * EnKakasi_PostSongLearnTwirl tests the twirl's last frame with FUN_0022dc60 at 2/3 speed, sets the
+ * twirl's play speed to 2, and inlines the dialogue setup, which calls FUN_001d8a2c(0). */
 #include "game/actors/En_Kakasi/z_en_kakasi.h"
 
 extern "C" {
@@ -177,4 +179,55 @@ void EnKakasi_DancingRemark(EnKakasi* self, PlayState* play) {
     }
 }
 #endif
+
+// The end of the twirl is FUN_0022dc60 of animEndFrame at 2/3 speed, and the dialogue setup is inlined.
+// Its ocarina mode is cleared through FUN_001d8a2c(0), which mm does not call.
+static void EnKakasi_SetupPostSongLearnDialogue(EnKakasi* self, PlayState* play) {
+    CutsceneManager_Stop(self->csIdList[0]);
+    play->msgCtx.ocarinaMode = OCARINA_MODE_END;
+    FUN_001d8a2c(0);
+    self->unk_28C = 0;
+    self->unk_2A0 = 0;
+    EnKakasi_ChangeAnim(self, ENKAKASI_ANIM_HOPPING_REGULAR);
+    self->subCamId = SUB_CAM_ID_DONE;
+    self->subCamFov = 0.0f;
+    self->subCamFovNext = 60.0f;
+    self->talkState = TEXT_STATE_EVENT;
+    self->unkState1A8 = 1;
+    self->actionFunc = EnKakasi_PostSongLearnDialogue;
+}
+
+void EnKakasi_PostSongLearnTwirl(EnKakasi* self, PlayState* play) {
+    if ((self->postTeachTimer == 0) && (self->animIndex != ENKAKASI_ANIM_TWIRL)) {
+        EnKakasi_ChangeAnim(self, ENKAKASI_ANIM_TWIRL);
+        self->skelAnime.playSpeed = 2.0f;
+    }
+    if ((self->postTeachTimer == 0) && (self->animIndex == ENKAKASI_ANIM_TWIRL) &&
+        FUN_0022dc60(&self->skelAnime, self->animEndFrame, 2.0f / 3)) {
+        EnKakasi_SetupPostSongLearnDialogue(self, play);
+    }
+}
+
+// The risen setup is inlined, and the offset is cleared before the text id. mm calls
+// EnKakasi_SetupIdleRisen, which sets the text id first.
+void EnKakasi_RisingOutOfGround(EnKakasi* self, PlayState* play) {
+    self->actor.shape.rot.y += 0x3000;
+
+    if (self->animIndex != ENKAKASI_ANIM_SIDEWAYS_SHAKING) {
+        EnKakasi_ChangeAnim(self, ENKAKASI_ANIM_SIDEWAYS_SHAKING);
+    }
+    if (self->actor.shape.yOffset < -10.0f) {
+        if ((play->gameplayFrames % 8) == 0) {
+            Actor_SpawnFloorDustRing(play, &self->actor, &self->actor.world.pos, self->actor.shape.shadowScale - 20.0f,
+                                     10, 8.0f, 500, 10, true);
+            Actor_PlaySfx(&self->actor, NA_SE_EN_AKINDONUTS_HIDE);
+        }
+        Math_ApproachF(&self->actor.shape.yOffset, 0.0f, 0.5f, 200.0f);
+    } else {
+        self->actor.shape.yOffset = 0.0f;
+        self->actor.textId = 0x164D;
+        self->unkState196 = 7;
+        self->actionFunc = EnKakasi_IdleRisen;
+    }
+}
 }

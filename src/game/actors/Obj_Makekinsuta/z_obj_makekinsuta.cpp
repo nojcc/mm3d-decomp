@@ -5,7 +5,8 @@
  * MM3D inlines it. The chest flag is bits 2-7 of the Skulltula's params where mm's is bits 2-9 (0xFC, not
  * 0x3FC), as MM3D's bytes are. sInitChain is placed at its address (symbols/data.csv).
  * ObjMakekinsuta_Update queues the cutscene with MM3D's second argument 1, and its idle timer is 12
- * (mm's 8) or FUN_001f7488(0x28, 0x28). */
+ * (mm's 8) or FUN_001f7488(0x28, 0x28). ObjMakekinsuta_Destroy (NON_MATCHING) is 2 words off:
+ * the game moves play into r0 before it saves play. */
 #include "game/actors/Obj_Makekinsuta/z_obj_makekinsuta.h"
 
 extern "C" {
@@ -37,6 +38,16 @@ void ObjMakekinsuta_Init(Actor* thisx, PlayState* play) {
         Actor_Kill(&self->actor);
     }
 }
+
+#ifdef NON_MATCHING
+void ObjMakekinsuta_Destroy(Actor* thisx, PlayState* play) {
+    ObjMakekinsuta* self = (ObjMakekinsuta*)thisx;
+
+    if (func_8099FA40(self, play)) {
+        Flags_UnsetSwitch(play, OBJMAKEKINSUTA_GET_SWITCH_FLAG(thisx));
+    }
+}
+#endif
 
 #define NA_SE_EN_STALGOLD_ROLL 0x1000642
 

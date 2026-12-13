@@ -15,7 +15,7 @@ typedef void (*EnHintSkbActionFunc)(struct EnHintSkb*, PlayState*);
 
 // mm's StalchildHintAnimation, sAnimationInfo's indices. MM3D's table has an entry 17 where mm has none
 // (func_80C2077C changes to it where mm changes to STALCHILD_HINT_ANIM_STAND_UP_MORPH_8) and an entry 15
-// (func_80C2016C's attack from func_80C200B8).
+// (func_80C2016C's attack from FUN_0049ddd0).
 #define STALCHILD_HINT_ANIM_WALK 0
 #define STALCHILD_HINT_ANIM_ATTACK 2
 #define STALCHILD_HINT_ANIM_STAGGER_MORPH_4 3
@@ -56,7 +56,7 @@ extern AnimationInfo sEnHintSkbAnimationInfo[]; // 0x00678DB4
 void func_80C1FE20(EnHintSkb* self, PlayState* play); // 0x35CF38
 void func_80C1FE80(EnHintSkb* self, PlayState* play); // 0x35CF3C
 void func_80C1FF88(EnHintSkb* self, PlayState* play); // 0x3CF53C
-void func_80C200B8(EnHintSkb* self, PlayState* play); // 0x49DDD0
+void FUN_0049ddd0(EnHintSkb* self, PlayState* play);  // 0x49DDD0
 void func_80C2016C(EnHintSkb* self, PlayState* play); // 0x4280C0
 void func_80C204F0(EnHintSkb* self, PlayState* play); // 0x35CEFC
 void func_80C20334(EnHintSkb* self, PlayState* play); // 0x3CF698

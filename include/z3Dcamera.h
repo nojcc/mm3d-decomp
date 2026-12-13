@@ -48,7 +48,8 @@ typedef struct Camera {
     /* 0x110 */ float fov;
     /* 0x114 */ float atLerpStepScale;
     /* 0x118 */ float focalActorFloorHeight;
-    /* 0x11C */ char unk_11C[0x3A];
+    /* 0x11C */ Vec3f floorNorm;
+    /* 0x128 */ char unk_128[0x2E];
     /* 0x156 */ int16_t setting; // an index of sCameraSettings
     /* 0x158 */ int16_t mode;    // an index of the setting's cameraModes
     /* 0x15A */ char unk_15A[0x2];
@@ -156,6 +157,7 @@ typedef struct View {
 #define CAM_VIEW_EYE (1 << 1)
 #define CAM_VIEW_UP (1 << 2)
 #define CAM_VIEW_FOV (1 << 5)
+#define CAM_STATUS_WAIT 1
 #define CAM_STATUS_ACTIVE 7
 #define CAM_STATUS_INACTIVE 0x100
 

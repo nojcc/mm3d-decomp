@@ -33,12 +33,15 @@ vaddr,name,unit
 0065c33c,sWallFlags,
 0065c3bc,sSurfaceSfxOffsets,
 0065c790,sInitChain,src/game/actors/Bg_Ctower_Rot/z_bg_ctower_rot
+0065c8ac,sBgDblueElevatorData,
+0065c930,D_80A2B96C,
 0065c938,D_80A2B870,src/game/actors/Bg_Dblue_Movebg/z_bg_dblue_movebg
 0065ca94,D_80B853A4,src/game/actors/Bg_Dblue_Waterfall/z_bg_dblue_waterfall
 0065cb80,sBgDyYoseizoAnimations,
 0065ceb4,D_0065CEB4,
 0065ceec,D_0065CEEC,
 0065cf1c,sBgHakaCurtainInitChain,
+0065cf4c,sBgHakaTombInitChain,
 0065cf74,D_80ABCFAC,src/game/actors/Bg_Hakugin_Bombwall/z_bg_hakugin_bombwall
 0065cf78,D_80ABCFB0,src/game/actors/Bg_Hakugin_Bombwall/z_bg_hakugin_bombwall
 0065cf7c,_ZGVD_80ABD034,src/game/actors/Bg_Hakugin_Bombwall/z_bg_hakugin_bombwall
@@ -52,7 +55,12 @@ vaddr,name,unit
 0065d228,_ZGVsAccel,src/game/actors/Bg_Icicle/z_bg_icicle
 0065d22c,sPrimColor,src/game/actors/Bg_Icicle/z_bg_icicle
 0065d230,sEnvColor,src/game/actors/Bg_Icicle/z_bg_icicle
+0065d2f4,sBgIkanaBombwallCylinder1,
+0065d32c,sBgIkanaBombwallCylinder2,
+0065d364,sBgIkanaBombwallInitChain,
 0065d8cc,sBgIkanaShutterInitChain,
+0065d908,sBgIkninsideCylinderInit,
+0065d940,sBgIkninsideCylinderInit2,
 0065d9ec,sBgIknvObjCylinderInit,
 0065dbb8,sBgHakaBombwallCylinderInit,
 0065dc00,sBgHakaBombwallInitChain,
@@ -98,6 +106,8 @@ vaddr,name,unit
 0066aa98,_ZGVsVelocity,src/game/actors/Door_Warp1/z_door_warp1
 0066aa9c,D_808BC004,src/game/actors/Door_Warp1/z_door_warp1
 0066aab0,sEffectInfoTable,
+0066abe4,sDustBrownPrim,src/game/z_effect_soft_sprite_old_init_3
+0066abe8,sDustBrownEnv,src/game/z_effect_soft_sprite_old_init_3
 0066abf4,sPrimColor,src/game/z_effect_soft_sprite_old_init
 0066abf8,sEnvColor,src/game/z_effect_soft_sprite_old_init
 0066abfc,sPrimColor,src/game/z_effect_soft_sprite_old_init
@@ -107,6 +117,10 @@ vaddr,name,unit
 0066d09c,sScores,src/game/effects/Effect_Ss_Extra/z_eff_ss_extra
 0066e7e4,sInitChain,src/game/actors/Elf_Msg2/z_elf_msg2
 0066e80c,sInitChain,src/game/actors/Elf_Msg3/z_elf_msg3
+0066e8d0,D_80BD3DE8,
+0066e8d5,D_80BD3DF0,
+0066e92a,D_80BD3DF8,
+0066e939,D_80BD3E08,
 0066eec0,_ZGVsAccel,src/game/actors/En_Am/z_en_am
 0066eec4,_ZGVsVelocity,src/game/actors/En_Am/z_en_am
 0066eec8,sPrimColor,src/game/actors/En_Am/z_en_am
@@ -128,6 +142,7 @@ vaddr,name,unit
 00670788,sEnBabaAnimationInfo,
 006709b0,sEnBaisenTextIds,
 00670cb4,sEnBbColChkInfoInit,
+00670df8,sEnBbfallColChkInfoInit,
 00670ed4,gBigOctoSkel,src/game/actors/En_Bigokuta/z_en_bigokuta
 00670ed8,gBigOctoRiseOutOfWaterAnim,src/game/actors/En_Bigokuta/z_en_bigokuta
 00670edc,gBigOctoDeathAnim,src/game/actors/En_Bigokuta/z_en_bigokuta
@@ -143,6 +158,8 @@ vaddr,name,unit
 00670f80,sLimbToBodyParts,src/game/actors/En_Bigokuta/z_en_bigokuta
 00670f94,D_80AC45D0,src/game/actors/En_Bigokuta/z_en_bigokuta
 00671010,_ZGVD_80A2977C,src/game/actors/En_Bigpamet/z_en_bigpamet
+00671014,D_80A29788,src/game/actors/En_Bigpamet/z_en_bigpamet_3
+00671018,D_80A2978C,src/game/actors/En_Bigpamet/z_en_bigpamet_3
 0067145c,_ZGVsColliderBasePos,src/game/actors/En_Bjt/z_en_bjt
 00671460,sScheduleScript,src/game/actors/En_Bjt/z_en_bjt
 00671472,sMsgScript,src/game/actors/En_Bjt/z_en_bjt
@@ -152,6 +169,8 @@ vaddr,name,unit
 00671864,sEnBombers2AnimModes,
 0067186c,sEnBombers2TextIds,
 00671984,sEnBomjimaCylinderInit,
+006719bc,D_80C00A54,
+006719d6,D_80C00A70,
 00671ac8,D_809C6198,
 00671ad0,D_809C618C,
 00671b18,sEnBomBowlManAnims,
@@ -169,8 +188,12 @@ vaddr,name,unit
 00673260,D_808BEF94,
 00673350,sRacetrackDogInfo,
 006733e8,sEnDgAnimationInfo,
+006737cc,D_80A51384,
+006737d2,D_80A51250,
+00673904,D_80A5138C,
 00673994,sEnDnhAnimationInfo,
 00673c98,sEnDnoAnimationSpeedInfo,
+00674044,sDnpMsgScript,
 00674330,sEnDnsCylinderInit,
 00674368,sEnDnsColChkInfoInit,
 00674374,sEnDnsAnimationInfo,
@@ -203,7 +226,8 @@ vaddr,name,unit
 0067844c,sEnGrasshopperAnimations,
 00678470,sEnGrasshopperAnimationModes,
 006785b0,D_8099A408,src/game/actors/En_Gs/z_en_gs
-00678628,sEnGuardNutsTextIds,
+00678628,sEnGuardNutsTextIds,src/game/actors/En_Guard_Nuts/z_en_guard_nuts
+0067863c,D_80ABBE38,src/game/actors/En_Guard_Nuts/z_en_guard_nuts
 00678684,textIDs,src/game/actors/En_Guruguru/z_en_guruguru
 00678784,D_80B23AA0,
 00678a38,sEnHgAnimationInfo,
@@ -321,6 +345,8 @@ vaddr,name,unit
 0067d3a0,sColChkInfoInit,src/game/actors/En_Minislime/z_en_minislime
 0067d3a8,sCylinderInit,src/game/actors/En_Minislime/z_en_minislime
 0067d3e0,sDamageTable,src/game/actors/En_Minislime/z_en_minislime
+0067d520,sEnMmInitChain,
+0067d528,sEnMmCylinderInit,
 0067d5a8,sEnMm3CylinderInit,
 0067d5e0,sEnMm3ColChkInfoInit,
 0067d5ec,sEnMm3AnimationInfo,
@@ -394,7 +420,9 @@ vaddr,name,unit
 0068221c,sEnRailSkbAnimationInfo,
 00682a60,D_8091FACC,src/game/actors/En_Fish/z_en_fish
 00682a66,D_8091FAD4,src/game/actors/En_Fish/z_en_fish
+00682c9c,sRupeeInfo,
 00682d4c,sEnSellnutsTextIds,
+00682d64,sEnSellnutsExchangeTextIds,
 00682db0,sEnAkindonutsAnimationInfo,
 006832b4,sEnSiSphereInit,
 006832ec,sEnSiColChkInfoInit,
@@ -459,10 +487,12 @@ vaddr,name,unit
 00685fac,sInitChain,src/game/actors/En_Tite/z_en_tite_4
 00685fbc,sLimbToBodyParts1,src/game/actors/En_Tite/z_en_tite_4
 00685fc6,sLimbToBodyParts2,src/game/actors/En_Tite/z_en_tite_4
+00686298,sEnTorchChestContents,
 00686328,sSpotlightIndexToForm,
 00686334,sOcarinaActionWindFishPrompts,
 006863b0,sSoundCheckSpeakData,
 00686404,sSpotlightList,
+00686434,sPlayerOverrideInputPosList,
 00686448,sTalkStateSetupFuncs,
 00686490,sTalkStateHandlerFuncs,
 006864d4,sActionSetupFuncs,
@@ -474,6 +504,8 @@ vaddr,name,unit
 00686768,_ZGVD_80A8B3F0,src/game/actors/En_Tru/z_en_tru
 0068676c,_ZGVD_80A8B3E4,src/game/actors/En_Tru/z_en_tru
 00686770,_ZGVD_80A8B3D8,src/game/actors/En_Tru/z_en_tru
+00686a18,sEnTruMtAnimationInfo,
+00686b80,sTransformationHeight,
 00686b88,sEnTuboTrapCylinderInit,
 00686bc0,sEnTuboTrapInitChain,
 00686c10,_ZGVD_80AC10D0,src/game/actors/En_Twig/z_en_twig
@@ -481,6 +513,7 @@ vaddr,name,unit
 00686c18,_ZGVsKiraVel,src/game/actors/En_Twig/z_en_twig
 00686c1c,sColorWhite,src/game/actors/En_Twig/z_en_twig
 00686c20,sColorYellow,src/game/actors/En_Twig/z_en_twig
+00668cc4,sDmAhCsAnimationInfo,
 00686c70,sDmAhAnimationInfo,
 00686cd8,sPrimColor,src/game/actors/En_Vm/z_en_vm
 00686cdc,sEnvColor,src/game/actors/En_Vm/z_en_vm
@@ -489,6 +522,7 @@ vaddr,name,unit
 0068778c,sEnRuColChkInfoInit,
 00687798,sEnRuAnimationInfo,
 00687b8c,sSceneCutsceneInfo,
+00687b94,sGlobalCutsceneEntries,
 00687c14,sCutsceneMgr,
 00688580,gHorsePlayedEponasSong,
 006885a4,sInitChain,src/game/actors/Item_B_Heart/z_item_b_heart

@@ -13,6 +13,7 @@ struct EnBomjimb;
 
 typedef void (*EnBomjimbActionFunc)(struct EnBomjimb*, PlayState*);
 
+#define ENBOMJIMB_ANIM_RUN 19
 #define ENBOMJIMB_ANIM_SIT 9
 #define ENBOMJIMB_ANIM_TAUNT 15
 #define ENBOMJIMB_ANIM_CAUGHT 21
@@ -42,7 +43,9 @@ typedef struct EnBomjimb {
     /* 0xBA4 */ s16 unk_2C8; // likewise
     /* 0xBA6 */ s16 unk_2CA; // likewise
     /* 0xBA8 */ s16 unk_2CC; // likewise
-    /* 0xBAA */ char unk_BAA[0xE];
+    /* 0xBAA */ char unk_BAA[0x8];
+    /* 0xBB2 */ s16 unk_2D6; // mm's name, after its offset there
+    /* 0xBB4 */ char unk_BB4[0x4];
     /* 0xBB8 */ s32 animIndex; // ENBOMJIMB_ANIM_*
     /* 0xBBC */ u8 unk_2E0;    // likewise
     /* 0xBBD */ char unk_BBD[0x7];
@@ -57,6 +60,11 @@ void FUN_00508428(EnBomjimb* self);                   // 0x508428
 void func_80C0201C(EnBomjimb* self, PlayState* play); // 0x38050C
 void func_80C02DAC(EnBomjimb* self, PlayState* play); // 0x575588
 
+s32 func_80C012FC(EnBomjimb* self, PlayState* play);                      // 0x317890
+s32 func_80C013B4(EnBomjimb* self);                                       // 0x2C0BD8
+s32 func_80C013F0(EnBomjimb* self, PlayState* play);                      // 0x3F05F8
+void func_80C0217C(EnBomjimb* self, PlayState* play);                     // 0x557110
+void func_80C02570(EnBomjimb* self, PlayState* play);                     // 0x2FAF50
 void EnBomjimb_ChangeAnim(EnBomjimb* self, s32 animIndex, f32 playSpeed); // 0x2F7078
 void func_80C02704(EnBomjimb* self, PlayState* play);                     // 0x278F40
 

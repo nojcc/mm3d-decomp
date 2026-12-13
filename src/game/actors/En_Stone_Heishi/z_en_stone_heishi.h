@@ -1,0 +1,38 @@
+// Shiro, the Stone Tower soldier. From zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
+// src/overlays/actors/ovl_En_Stone_heishi/z_en_stone_heishi.h, as far as func_80BC9E50 reads it.
+#ifndef MM3D_Z_EN_STONE_HEISHI_H
+#define MM3D_Z_EN_STONE_HEISHI_H
+
+#include "global.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+struct EnStoneheishi;
+
+typedef void (*EnStoneheishiActionFunc)(struct EnStoneheishi*, PlayState*);
+
+typedef struct EnStoneheishi {
+    /* 0x000 */ Actor actor;
+    /* 0x1F8 */ char unk_1F8[0x4];
+    /* 0x1FC */ SkelAnime skelAnime;
+    /* 0x284 */ char unk_284[0x684];
+    /* 0x908 */ EnStoneheishiActionFunc actionFunc;
+    /* 0x90C */ char unk_90C[0xC];
+    /* 0x918 */ s32 animIndex;
+    /* 0x91C */ char unk_91C[0x8];
+    /* 0x924 */ s16 action;
+} EnStoneheishi;
+
+#define EN_STONE_ACTION_1 1
+
+void EnStoneheishi_ChangeAnim(EnStoneheishi* self, s32 animIndex); // 0x2F73C4
+void func_80BC9680(EnStoneheishi* self, PlayState* play);          // 0x569C14
+void func_80BC9E50(EnStoneheishi* self, PlayState* play);          // 0x443CB8
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif

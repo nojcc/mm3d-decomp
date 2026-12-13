@@ -21,9 +21,17 @@ typedef struct EnIn {
     /* 0x55C */ s16 unk244; // mm's name, after its offset there
     /* 0x55E */ char unk_55E[0x9F6];
     /* 0xF54 */ s32 unkF54; // mm's unk48C
-    /* 0xF58 */ char unk_F58[0x20];
+    /* 0xF58 */ char unk_F58[0x14];
+    /* 0xF6C */ struct EnIn* unk4A4; // mm's unk4A4
+    /* 0xF70 */ s32 unkF70;          // mm's unk4A8
+    /* 0xF74 */ char unk_F74[0x4];
     /* 0xF78 */ s32 unkF78; // mm's unk4B0
 } EnIn;
+
+#define WEEKEVENTREG_56_08 PACK_WEEKEVENTREG_FLAG(56, 0x08)
+#define WEEKEVENTREG_57_01 PACK_WEEKEVENTREG_FLAG(57, 0x01)
+#define WEEKEVENTREG_63_40 PACK_WEEKEVENTREG_FLAG(63, 0x40)
+#define WEEKEVENTREG_132_02 PACK_WEEKEVENTREG_FLAG(132, 0x02) // MM3D's: the circus-leader mask also checks this
 
 s32 func_808F5728(PlayState* play, struct EnIn* self, s32 textIndex, s32* state); // 0x3B9780
 void func_808F5A94(EnIn* self, PlayState* play);                                  // 0x26F210
@@ -33,6 +41,9 @@ void FUN_003b9728(EnIn* self, PlayState* play);                                 
 void FUN_00376eec(EnIn* self, PlayState* play);                                   // 0x376EEC, mm's func_808F3C40
 void func_808F3D40(EnIn* self, PlayState* play);                                  // 0x376F78
 void FUN_00377004(EnIn* self, PlayState* play);                                   // 0x377004, mm's func_808F3B40
+void func_808F5B58(EnIn* self, PlayState* play);                                  // 0x2F47B0
+void func_808F5C98(EnIn* self, PlayState* play);                                  // 0x4ACBE0
+s32 func_808F4270(PlayState* play, EnIn* self, s32 arg2, MessageContext* msgCtx, s32 arg4); // 0x46A92C
 
 #ifdef __cplusplus
 }

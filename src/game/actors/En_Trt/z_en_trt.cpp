@@ -223,7 +223,7 @@ void EnTrt_LookToShopkeeperFromShelf(EnTrt* self, PlayState* play) {
 void EnTrt_TryToGiveRedPotionAfterSurprised(EnTrt* self, PlayState* play) {
     u8 talkState = Message_GetState(&play->msgCtx);
 
-    self->blinkFunc = EnTrt_Blink;
+    self->blinkFunc = FUN_0052ff3c;
     if ((talkState == TEXT_STATE_DONE) && Message_ShouldAdvance(play)) {
         if (Inventory_HasEmptyBottle() || !CHECK_WEEKEVENTREG(WEEKEVENTREG_RECEIVED_KOTAKE_BOTTLE)) {
             if (self->cutsceneState == ENTRT_CUTSCENESTATE_PLAYING) {

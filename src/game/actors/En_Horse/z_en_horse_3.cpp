@@ -44,6 +44,31 @@ void FUN_00246040(EnHorse* self, PlayState* play, CsCmdActorCue* cue) {
     }
 }
 
+// The same body at 0x464668. The calls are the same; only the branch offsets differ.
+void FUN_00464668(EnHorse* self, PlayState* play, CsCmdActorCue* cue) {
+    self->actor.speed = 0.0f;
+    if (self->curFrame > 25.0f) {
+        if (!(self->stateFlags & ENHORSE_LAND2_SOUND)) {
+            self->stateFlags |= ENHORSE_LAND2_SOUND;
+            Audio_PlaySfx_AtPos(&self->actor.world.pos, NA_SE_EV_KID_HORSE_LAND2);
+        }
+    }
+
+    if (SkelAnime_Update(&self->skelAnime)) {
+        self->animIndex = ENHORSE_ANIM_IDLE;
+        if (!(self->cutsceneFlags & 4)) {
+            self->cutsceneFlags |= 4;
+            FUN_0046bf8c(&self->skelAnime, sAnimationHeaders[self->type][self->animIndex], 1.0f, 0.0f,
+                         FUN_00240c08(&self->skelAnime, sAnimationHeaders[self->type][self->animIndex]), ANIMMODE_ONCE,
+                         -3.0f);
+        } else {
+            FUN_0046bf8c(&self->skelAnime, sAnimationHeaders[self->type][self->animIndex], 1.0f, 0.0f,
+                         FUN_00240c08(&self->skelAnime, sAnimationHeaders[self->type][self->animIndex]), ANIMMODE_LOOP,
+                         0.0f);
+        }
+    }
+}
+
 #ifdef NON_MATCHING
 // 17 words off, same size. The turn rate is loaded through r0 where the game uses r2, the stopped horse's
 // position copies use r0 where the game uses r1, and the animation table is in r2 where the game keeps it in r1.

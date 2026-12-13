@@ -29,7 +29,9 @@ typedef struct EnRat {
     /* 0x638 */ s16 timer;
     /* 0x63A */ char unk_63A[0xE];
     /* 0x648 */ Vec3f axisUp;
-    /* 0x654 */ char unk_654[0x34];
+    /* 0x654 */ char unk_654[0x18];
+    /* 0x66C */ Vec3f sparkOffsets[2];
+    /* 0x684 */ char unk_684[0x4];
     /* 0x688 */ f32 attackRange;
     /* 0x68C */ f32 revivePosY;
 } EnRat;
@@ -39,8 +41,10 @@ s32 EnRat_IsOnCollisionPoly(PlayState* play, Vec3f* posA, Vec3f* posB, Vec3f* po
 void EnRat_Draw(Actor* thisx, PlayState* play);          // 0x3A525C
 void EnRat_Idle(EnRat* self, PlayState* play);           // 0x55F098
 void EnRat_SpottedPlayer(EnRat* self, PlayState* play);  // 0x5581B4
+void EnRat_ChasePlayer(EnRat* self, PlayState* play);    // 0x24E8E8
 void EnRat_Revive(EnRat* self, PlayState* play);         // 0x26FE54
 void EnRat_PostDetonation(EnRat* self, PlayState* play); // 0x2A567C
+void EnRat_Bounced(EnRat* self, PlayState* play);        // 0x2A7E28
 void EnRat_Explode(EnRat* self, PlayState* play);        // 0x3BBF58
 
 #ifdef __cplusplus

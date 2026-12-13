@@ -651,7 +651,10 @@ typedef struct ActorContext {
     /* 0x005 */ uint8_t flags; // ACTORCTX_FLAG_*
     /* 0x006 */ char unk_006[0xA];
     /* 0x010 */ ActorListEntry actorLists[ACTORCAT_COUNT];
-    /* 0x0A0 */ char unk_0A0[0x1A4];
+    /* 0x0A0 */ char unk_0A0[0xB8];
+    /* 0x158 */ Actor* tatlHoverActor; // mm's actorCtx.attention.tatlHoverActor
+    /* 0x15C */ Actor* reticleActor;   // mm's actorCtx.attention.reticleActor
+    /* 0x160 */ char unk_160[0xE4];
     /* 0x244 */ ActorContextSceneFlags sceneFlags;
     /* 0x270 */ char unk_270[0x14];
     /* 0x284 */ PlayerImpact playerImpact;
