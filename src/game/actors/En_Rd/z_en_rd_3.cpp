@@ -9,18 +9,18 @@
 extern "C" {
 
 static void EnRd_SetupTurnAwayAndShakeHead(EnRd* self) {
-    s32 endFrame = FUN_00240c08(&self->skelAnime, (struct AnimationHeader*)EN_RD_ANIM_WALK);
+    s32 endFrame = FUN_00240c08(&self->skeleton.skelAnime, (struct AnimationHeader*)EN_RD_ANIM_WALK);
 
-    self->unk_281 = 0;
-    FUN_0046bf8c(&self->skelAnime, (struct AnimationHeader*)EN_RD_ANIM_WALK, 0.5f, 0.0f, endFrame, ANIMMODE_LOOP_INTERP,
-                 -4.0f);
+    self->skeleton.unk_89 = 0;
+    FUN_0046bf8c(&self->skeleton.skelAnime, (struct AnimationHeader*)EN_RD_ANIM_WALK, 0.5f, 0.0f, endFrame,
+                 ANIMMODE_LOOP_INTERP, -4.0f);
     self->action = EN_RD_ACTION_TURNING_AWAY_AND_SHAKING_HEAD;
     self->headShakeTimer = 0;
     self->actionFunc = EnRd_TurnAwayAndShakeHead;
 }
 
 #ifdef NON_MATCHING
-// 12 off, one short. The turn-away setup reuses the smooth-step zero for unk_281, where the game
+// 12 off, one short. The turn-away setup reuses the smooth-step zero for skeleton.unk_89, where the game
 // materialises a fresh zero.
 void EnRd_GrabFail(EnRd* self, PlayState* play) {
     if (self->actor.speed < 0.0f) {
@@ -29,7 +29,7 @@ void EnRd_GrabFail(EnRd* self, PlayState* play) {
     self->actor.world.rot.y = self->actor.yawTowardsPlayer;
     Math_SmoothStepToS(&self->headRotY, 0, 1, 0x12C, 0);
     Math_SmoothStepToS(&self->torsoRotY, 0, 1, 0x12C, 0);
-    if (FUN_004cfab0(&self->skelAnime)) {
+    if (FUN_004cfab0(&self->skeleton.skelAnime)) {
         self->actor.world.rot.y = self->actor.shape.rot.y;
         EnRd_SetupTurnAwayAndShakeHead(self);
     }

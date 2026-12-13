@@ -498,7 +498,8 @@ typedef enum AttentionRangeType {
     /* 6 */ ATTENTION_RANGE_6,
     /* 7 */ ATTENTION_RANGE_7,
     /* 8 */ ATTENTION_RANGE_8,
-    /* 9 */ ATTENTION_RANGE_9
+    /* 9 */ ATTENTION_RANGE_9,
+    /* 10 */ ATTENTION_RANGE_10
 } AttentionRangeType;
 
 // An attention range: from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, src/code/z_actor.c.

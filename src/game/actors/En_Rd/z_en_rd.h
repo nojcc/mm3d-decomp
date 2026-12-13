@@ -13,12 +13,18 @@ struct EnRd;
 
 typedef void (*EnRdActionFunc)(struct EnRd*, PlayState*);
 
+// MM3D's skeleton and the byte it clears before each change of animation (the actor's 0x281), which the game
+// can address from the skeleton.
+typedef struct EnRdSkeleton {
+    /* 0x00 */ SkelAnime skelAnime;
+    /* 0x88 */ char unk_88[0x1];
+    /* 0x89 */ u8 unk_89;
+    /* 0x8A */ char unk_8A[0x2];
+} EnRdSkeleton;
+
 typedef struct EnRd {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x280 */ char unk_280[0x1];
-    /* 0x281 */ u8 unk_281; // MM3D's: cleared before each change of animation
-    /* 0x282 */ char unk_282[0x2];
+    /* 0x1F8 */ EnRdSkeleton skeleton;
     /* 0x284 */ EnRdActionFunc actionFunc;
     /* 0x288 */ char unk_288[0x804];
     /* 0xA8C */ s16 headShakeTimer;
@@ -92,7 +98,6 @@ void EnRd_WalkToParent(EnRd* self, PlayState* play);                            
 void EnRd_Stunned(EnRd* self, PlayState* play);                                      // 0x4015B4
 void EnRd_SetupIdle(EnRd* self);                                                     // 0x430F64
 void EnRd_EndPirouetteWhenPlayerIsClose(EnRd* self, PlayState* play);                // 0x45DB18
-void EnRd_SetupWalkToPlayer(EnRd* self, PlayState* play);                            // 0x4A4550
 void EnRd_EndClappingOrSquattingDanceWhenPlayerIsClose(EnRd* self, PlayState* play); // 0x4A4688
 void EnRd_StandUp(EnRd* self, PlayState* play);                                      // 0x36587C
 
