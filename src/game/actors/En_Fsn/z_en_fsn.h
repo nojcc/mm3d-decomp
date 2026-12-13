@@ -35,7 +35,13 @@ typedef struct EnFsn {
     /* 0xA89 */ u8 cursorIndex;
     /* 0xA8A */ char unk_A8A[0x16];
     /* 0xAA0 */ EnGirlA* items[3];
+    /* 0xAAC */ char unk_AAC[0xB2];
+    /* 0xB5E */ u16 flags;
 } EnFsn;
+
+#define ENFSN_OFFER_FINAL_PRICE (1 << 6)
+#define ENFSN_ANGRY (1 << 8)
+#define ENFSN_CALM_DOWN (1 << 9)
 
 void EnFsn_UpdateCursorPos(EnFsn* self, PlayState* play); // 0x3DA870
 void EnFsn_BrowseShelf(EnFsn* self, PlayState* play);     // 0x4256EC

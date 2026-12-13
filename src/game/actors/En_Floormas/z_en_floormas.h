@@ -22,6 +22,8 @@ typedef enum EnFloormasParam {
 
 #define ENFLOORMAS_BODYPART_MAX 11
 
+// mm's gFloormasterTurnAnim, as an index.
+#define FLOORMAS_ANIM_TURN ((struct AnimationHeader*)3)
 // mm's gWallmasterJumpAnim, as an index.
 #define FLOORMAS_ANIM_JUMP ((struct AnimationHeader*)2)
 // mm's gWallmasterHoverAnim, as an index.
@@ -30,6 +32,8 @@ typedef enum EnFloormasParam {
 #define FLOORMAS_ANIM_STAND_UP ((struct AnimationHeader*)11)
 // mm's gWallmasterWalkAnim, as an index.
 #define FLOORMAS_ANIM_WALK ((struct AnimationHeader*)7)
+// The index func_808D1BCC plays. mm's uses the walk anim.
+#define FLOORMAS_ANIM_8 ((struct AnimationHeader*)8)
 
 typedef struct EnFloormas {
     /* 0x000 */ Actor actor;
@@ -56,6 +60,7 @@ void func_808D2AF4(EnFloormas* self, PlayState* play); // 0x27ADB0
 void func_808D24F0(EnFloormas* self, PlayState* play); // 0x27E8B0
 void func_808D2040(EnFloormas* self, PlayState* play); // 0x55ADA0
 void func_808D22C8(EnFloormas* self, PlayState* play); // 0x24E25C
+void func_808D0D70(EnFloormas* self, PlayState* play); // 0x560A78
 void func_808D0F80(EnFloormas* self, PlayState* play); // 0x24F134
 void func_808D0F14(EnFloormas* self, PlayState* play); // 0x2C6870
 void func_808D0C58(EnFloormas* self, PlayState* play); // 0x33A884
@@ -63,6 +68,7 @@ void func_808D1458(EnFloormas* self, PlayState* play); // 0x2525C8
 void func_808D1650(EnFloormas* self, PlayState* play); // 0x2742D8
 void func_808D0CE4(EnFloormas* self);                  // 0x303C60
 void func_808D108C(EnFloormas* self);                  // 0x30AB4C
+void func_808D11BC(EnFloormas* self, PlayState* play); // 0x56A984
 void func_808D1C1C(EnFloormas* self, PlayState* play); // 0x27C0A4
 void func_808D1D6C(EnFloormas* self, PlayState* play); // 0x37A510
 void func_808D0B50(EnFloormas* self, PlayState* play); // 0x56F5FC

@@ -22,8 +22,12 @@ typedef struct BgIkanaDharma {
     /* 0x270 */ u8 unk_270; // MM3D's: set, the last piece sets switch flag 35 as it vanishes
 } BgIkanaDharma;
 
+#define BGIKANADHARMA_GET_SWITCH_FLAG(thisx) ((((thisx)->params) >> 8) & 0x7F)
+#define NA_SE_EV_DARUMA_VANISH 0x1000413
+
 void BgIkanaDharma_WaitForCutsceneToEnd(BgIkanaDharma* self, PlayState* play); // 0x284310
 void BgIkanaDharma_WaitForHit(BgIkanaDharma* self, PlayState* play);           // 0x583484
+void BgIkanaDharma_StartCutscene(BgIkanaDharma* self, PlayState* play);        // 0x340C50
 void BgIkanaDharma_Update(Actor* thisx, PlayState* play);                      // 0x4D5BCC
 
 #ifdef __cplusplus

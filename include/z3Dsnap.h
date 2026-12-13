@@ -35,6 +35,8 @@ typedef enum PictoValidFlag {
 extern "C" {
 #endif
 
+u32 Snap_CheckFlag(s32 flag); // 0x549B54
+
 s32 Snap_ValidatePictograph(struct PlayState* play, struct Actor* actor, s32 flag, Vec3f* pos, Vec3s* rot,
                             f32 distanceMin, f32 distanceMax, s16 angleRange); // 0x545608
 

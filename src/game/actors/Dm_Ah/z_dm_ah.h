@@ -27,17 +27,30 @@ typedef struct DmAh {
     /* 0x92E */ char unk_92E[0x2];
     /* 0x930 */ Actor* unk_930; // mm's unk_280: Anju, from DmAh_FindAnjuActor
     /* 0x934 */ char unk_934[0x10];
-    /* 0x944 */ s32 animIndex;
-    /* 0x948 */ char unk_948[0x8];
+    /* 0x944 */ char unk_944[0xC];
     /* 0x950 */ char faceAnims[0x1F0]; // SkelAnime_SetFaceAnimations
+    /* 0xB40 */ char unk_B40[0x154];
+    /* 0xC94 */ DmAhActionFunc unk_C94;
+    /* 0xC98 */ char unk_C98[0x3C];
+    /* 0xCD4 */ s16 unk_CD4; // mm's unk_286, the blink timer
+    /* 0xCD6 */ s16 unk_CD6; // mm's unk_284, the eye index
+    /* 0xCD8 */ char unk_CD8[0x40];
+    /* 0xD18 */ u8 cueId;
+    /* 0xD19 */ char unk_D19[0x3];
+    /* 0xD1C */ s32 animIndex;
+    /* 0xD20 */ s32 prevAnimIndex;
+    /* 0xD24 */ s32 isCutscenePlaying;
 } DmAh;
 
 #define ACTOR_DM_AN 0x22D // MM3D's id (DmAh_Init's search)
 
-extern AnimationInfoS sDmAhAnimationInfo[]; // 0x00686C70, mm's sAnimationInfo; not from C yet
+extern AnimationInfoS sDmAhAnimationInfo[];   // 0x00686C70, mm's sAnimationInfo; not from C yet
+extern AnimationInfoS sDmAhCsAnimationInfo[]; // 0x00668CC4, the table FUN_0051a74c passes
 
-void FUN_0051a454(DmAh* self, PlayState* play); // mm's DmAh_DoNothing; an empty function, one of many alike
-void FUN_0051a588(DmAh* self, PlayState* play); // mm's DmAh_HandleCutscene
+void func_80C1D458(DmAh* self, PlayState* play); // 0x38F2D0
+void FUN_0051a454(DmAh* self, PlayState* play);  // mm's DmAh_DoNothing; an empty function, one of many alike
+void FUN_0051a588(DmAh* self, PlayState* play);  // mm's DmAh_HandleCutscene
+void FUN_0051a74c(DmAh* self, PlayState* play);  // 0x51A74C, mm's DmAh_HandleCutscene
 
 #ifdef __cplusplus
 }

@@ -42,10 +42,15 @@ typedef enum EnDnhAnimation {
 #define CHECK_EVENTINF(flag) (gCommonData.save.eventInf[(flag) >> 4] & (1 << ((flag) & 0xF)))
 
 extern AnimationInfoS sEnDnhAnimationInfo[]; // 0x00673994, mm's sAnimationInfo
+extern MsgScript D_80A51384[];               // 0x006737CC, mm's script for unk198 == 1
+extern MsgScript D_80A5138C[];               // 0x00673904, mm's script for unk198 == 2
+extern MsgScript D_80A51250[];               // 0x006737D2, mm's default script
 
 void EnDnh_Init(Actor* thisx, PlayState* play);     // 0x31E220
 void EnDnh_DoNothing(EnDnh* self, PlayState* play); // 0x52BE3C
+void func_80A50F38(EnDnh* self, PlayState* play);   // 0x52BDDC, mm's name
 s32 func_80A50D40(Actor* thisx, PlayState* play);   // 0x5315F4
+void EnDnh_Update(Actor* thisx, PlayState* play);   // 0x3964D8
 
 #ifdef __cplusplus
 }

@@ -17,16 +17,34 @@ typedef void (*BgDblueMovebgActionFunc)(struct BgDblueMovebg*, PlayState*);
 typedef struct BgDblueMovebg {
     /* 0x000 */ DynaPolyActor dyna;
     /* 0x20C */ BgDblueMovebgActionFunc actionFunc;
-    /* 0x210 */ char unk_210[0x24];
+    /* 0x210 */ char unk_210[0x4];
+    /* 0x214 */ void* opaDList;
+    /* 0x218 */ char unk_218[0x4];
+    /* 0x21C */ void* unk_21C; // room 0 copies this into opaDList; mm loads the gear-shaft display list
+    /* 0x220 */ char unk_220[0x4];
+    /* 0x224 */ s8 unk_170;
+    /* 0x225 */ s8 unk_171;
+    /* 0x226 */ char unk_226[0x6];
+    /* 0x22C */ s32 unk_178;
+    /* 0x230 */ char unk_230[0x2];
+    /* 0x232 */ s16 unk_17E;
     /* 0x234 */ s16 unk_180; // mm's name, after its offset there
     /* 0x236 */ char unk_236[0x34];
     /* 0x26A */ s16 csIdList[2];
-    /* 0x26E */ char unk_26E[0x16];
+    /* 0x26E */ char unk_26E[0x2];
+    /* 0x270 */ s32 unk_1BC;
+    /* 0x274 */ s32 switchFlag;
+    /* 0x278 */ char unk_278[0x8];
+    /* 0x280 */ s16 unk_1CC;
+    /* 0x282 */ s16 unk_1CE;
     /* 0x284 */ s16 unk_1D0; // mm's name, after its offset there
 } BgDblueMovebg;
 
-void func_80A2A714(BgDblueMovebg* self, PlayState* play); // 0x30559C
-void func_80A2AAB8(BgDblueMovebg* self, PlayState* play); // 0x3054C4
+s32 FUN_00411550(PlayState* play, s32 switchFlagBase, s32 arg2); // 0x411550
+void func_80A2A1E0(BgDblueMovebg* self, PlayState* play);        // 0x252BA0
+void func_80A2A688(BgDblueMovebg* self, PlayState* play);        // 0x2A8B58
+void func_80A2A714(BgDblueMovebg* self, PlayState* play);        // 0x30559C
+void func_80A2AAB8(BgDblueMovebg* self, PlayState* play);        // 0x3054C4
 
 #ifdef __cplusplus
 }

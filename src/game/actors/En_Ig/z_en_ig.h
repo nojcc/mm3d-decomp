@@ -47,7 +47,8 @@ typedef struct EnIg {
     /* 0xE8C */ u16 unk_3D0; // likewise
     /* 0xE8E */ char unk_E8E[0x1C];
     /* 0xEAA */ s16 unk_3EE; // mm's name, after its offset there
-    /* 0xEAC */ char unk_EAC[0x6];
+    /* 0xEAC */ char unk_EAC[0x4];
+    /* 0xEB0 */ s16 unk_3F4; // mm's name, after its offset there
     /* 0xEB2 */ s16 unk_3F6; // mm's name, after its offset there
     /* 0xEB4 */ MsgScriptCallback msgScriptCallback;
     /* 0xEB8 */ s32 animIndex;

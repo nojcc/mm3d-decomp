@@ -15,6 +15,8 @@ extern "C" {
 #define ENAKINDONUTS_ANIM_2 2
 #define ENAKINDONUTS_ANIM_3 3
 #define ENAKINDONUTS_ANIM_4 4
+#define ENAKINDONUTS_ANIM_5 5
+#define ENAKINDONUTS_ANIM_6 6
 #define ENAKINDONUTS_ANIM_10 10
 #define ENAKINDONUTS_ANIM_16 16
 #define ENAKINDONUTS_ANIM_17 17
@@ -23,13 +25,14 @@ extern "C" {
 struct EnAkindonuts;
 
 typedef void (*EnAkindonutsActionFunc)(struct EnAkindonuts*, PlayState*);
+typedef void (*EnAkindonutsUnkFunc)(struct EnAkindonuts*, PlayState*);
 
 typedef struct EnAkindonuts {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
     /* 0x280 */ char unk_280[0xAFC];
     /* 0xD7C */ EnAkindonutsActionFunc actionFunc;
-    /* 0xD80 */ char unk_D80[0x4];
+    /* 0xD80 */ EnAkindonutsUnkFunc unk_2DC; // mm's name, a function pointer
     /* 0xD84 */ ColliderCylinder collider;
     /* 0xDDC */ u16 unk_32C; // mm's name, after its offset there; likewise below
     /* 0xDDE */ char unk_DDE[0x2];
@@ -58,6 +61,10 @@ void func_80BEFAF0(EnAkindonuts* self, PlayState* play);
 void func_80BEEDC0(EnAkindonuts* self, PlayState* play); // 0x3F43DC
 void func_80BEF83C(EnAkindonuts* self, PlayState* play); // 0x3C9B88
 void func_80BEF360(EnAkindonuts* self, PlayState* play); // 0x4776E0
+void func_80BEEFA8(EnAkindonuts* self, PlayState* play); // 0x477930
+void func_80BEEE10(EnAkindonuts* self, PlayState* play); // 0x49B118
+void func_80BEEB20(EnAkindonuts* self, PlayState* play); // 0x3C9D3C
+void func_80BEF20C(EnAkindonuts* self, PlayState* play); // 0x4520A8
 
 #ifdef __cplusplus
 }

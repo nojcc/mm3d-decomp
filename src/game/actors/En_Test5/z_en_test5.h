@@ -21,7 +21,10 @@ typedef struct EnTest5 {
     /* 0x20C */ EnTest5ActionFunc actionFunc;
 } EnTest5;
 
+#define ENTEST5_IS_HOT_SPRING(thisx) ((thisx)->params != 0)
+
 void EnTest5_HandleBottleAction(EnTest5* self, PlayState* play); // 0x58B47C
+void EnTest5_Update(EnTest5* self, PlayState* play);             // 0x4047C4
 
 #ifdef __cplusplus
 }

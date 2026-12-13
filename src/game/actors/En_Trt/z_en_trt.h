@@ -100,7 +100,7 @@ void EnTrt_TryToGiveRedPotion(EnTrt* self, PlayState* play);     // 0x43AC6C
 void EnTrt_GiveRedPotionForKoume(EnTrt* self, PlayState* play);  // 0x2ED2EC
 void EnTrt_EndConversation(EnTrt* self, PlayState* play);        // 0x29BC54
 void EnTrt_ShopkeeperGone(EnTrt* self, PlayState* play);         // 0x26AB7C
-void EnTrt_Blink(EnTrt* self);                                   // 0x52FF3C
+void FUN_0052ff3c(EnTrt* self);                                  // 0x52FF3C, mm's EnTrt_Blink
 void EnTrt_GivenRedPotionForKoume(EnTrt* self, PlayState* play); // 0x29BB70
 void FUN_002470f0(EnTrt* self, PlayState* play);                 // 0x2470F0
 

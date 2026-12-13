@@ -37,13 +37,14 @@ typedef struct ObjBean {
     /* 0x2A7 */ char unk_2A7[0x1];
     /* 0x2A8 */ ObjBeanUnkFunc unk_1E8;
     /* 0x2AC */ s16 unk_1EC;
-    /* 0x2AE */ char unk_2AE[0x2];
+    /* 0x2AE */ s16 unk_1EE;
     /* 0x2B0 */ s16 unk_1F0;
     /* 0x2B2 */ s16 unk_1F2;
-    /* 0x2B4 */ char unk_2B4[0x2];
+    /* 0x2B4 */ s16 unk_1F4;
     /* 0x2B6 */ s16 unk_1F6;
     /* 0x2B8 */ s16 unk_1F8;
-    /* 0x2BA */ char unk_2BA[0x4];
+    /* 0x2BA */ s16 unk_1FA;
+    /* 0x2BC */ s16 unk_1FC;
     /* 0x2BE */ u8 unk_1FE;
     /* 0x2BF */ char unk_2BF[0x1];
     /* 0x2C0 */ u8 unk_200; // mm's unk_200
@@ -56,6 +57,7 @@ void func_80938804(ObjBean* self);                  // 0x3C15FC
 void func_80938780(ObjBean* self, PlayState* play); // 0x4C51A8
 void func_80938444(ObjBean* self, PlayState* play); // 0x314DCC
 void func_80937CA0(ObjBean* self);                  // 0x260638
+void func_80937D54(ObjBean* self);                  // 0x2AEC04
 void func_80937FB0(ObjBean* self);                  // 0x4B0110
 void func_80938AD8(ObjBean* self, PlayState* play); // 0x492830
 void func_80938E00(Actor* thisx, PlayState* play);  // 0x407D00

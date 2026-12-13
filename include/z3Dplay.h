@@ -165,6 +165,16 @@ typedef struct TransitionActorEntry {
     /* 0x0E */ u16 params;
 } TransitionActorEntry; // size = 0x10
 
+typedef struct SoundSource {
+    /* 0x00 */ u8 countdown;
+    /* 0x01 */ u8 playSfxEachFrame;
+    /* 0x02 */ u8 unk_02[2];
+    /* 0x04 */ u32 sfxId;
+    /* 0x08 */ Vec3f projectedPos;
+} SoundSource; // size = 0x14
+
+#define SOUND_SOURCE_COUNT 16
+
 typedef struct PlayState {
     /* 0x0000 */ GameState state;
     /* 0x0094 */ char unk_0094[0xA4];
@@ -189,7 +199,9 @@ typedef struct PlayState {
     /* 0x23AC */ Input overrideInput; // mm's actorCtx.overrideInput
     /* 0x2418 */ char unk_2418[0x10];
     /* 0x2428 */ CutsceneContext csCtx;
-    /* 0x269C */ char unk_269C[0x1550];
+    /* 0x269C */ char unk_269C[0x4];
+    /* 0x26A0 */ SoundSource soundSources[SOUND_SOURCE_COUNT];
+    /* 0x27E0 */ char unk_27E0[0x140C];
     /* 0x3BEC */ SaveWriter saveWriter; // a statue's save (docs/save.md)
     /* 0x3C00 */ char unk_3C00[0x4420];
     /* 0x8020 */ MessageContext msgCtx;
@@ -269,7 +281,8 @@ typedef struct PlayState {
     /* 0xC4E4 */ struct EntranceEntry* setupEntranceList;
     /* 0xC4E8 */ u16* setupExitList;         // the scene setup's exits, entrances indexed by an actor's exit number
     /* 0xC4EC */ struct Path* setupPathList; // the scene setup's paths (SubS_GetAdditionalPath)
-    /* 0xC4F0 */ char unk_C4F0[0x10];
+    /* 0xC4F0 */ char unk_C4F0[0xC];
+    /* 0xC4FC */ void* specialEffects;  // mm's play->specialEffects
     /* 0xC500 */ s32 cutsceneFlags[10]; // words in MM3D (CutsceneFlags_UnsetAll stores words); mm's are u16[20]
     /* 0xC528 */ char unk_C528[0x1];
     /* 0xC529 */ int8_t transitionTrigger; // TRANS_TRIGGER_START (20) requests a scene transition
@@ -300,7 +313,9 @@ typedef struct PlayState {
     /* 0xCD4C */ s16 kafeiControlStickAngle;     // where MM3D keeps EnTest3's file-level sKafeiControlStickAngle
     /* 0xCD4E */ char unk_CD4E[0x4];
     /* 0xCD52 */ s8 sakonHideoutPhase; // where MM3D keeps EnTest3's file-level sSakonHideoutPhase
-    /* 0xCD53 */ char unk_CD53[0xC];
+    /* 0xCD53 */ char unk_CD53[0x3];
+    /* 0xCD56 */ u8 D_8089F3E0; // where MM3D keeps EnViewer's file-level D_8089F3E0, how many viewers have spawned
+    /* 0xCD57 */ char unk_CD57[0x8];
     /* 0xCD5F */ u8 grassUnitInitialized;           // where MM3D keeps ObjGrassUnit's file-level sInitialized
     /* 0xCD60 */ struct ObjGrass* grassManager;     // where MM3D keeps ObjGrassUnit's file-level sGrassManager
     /* 0xCD64 */ struct ObjGrassCarry* grassCarry0; // where MM3D keeps ObjGrassUnit's file-level sGrassCarry0
@@ -341,7 +356,8 @@ typedef struct PlayState {
     /* 0xCDEC */ s16 unk_CDEC; // where MM3D keeps EnDinofos's file-level count of Dinolfos breathing fire
     /* 0xCDEE */ char unk_CDEE[0x16];
     /* 0xCE04 */ s32 unk_CE04; // where MM3D keeps EnEncount3's file-level D_809AD810, a Garo is out
-    /* 0xCE08 */ char unk_CE08[0x2];
+    /* 0xCE08 */ u8 unk_CE08;
+    /* 0xCE09 */ u8 unk_CE09;     // where MM3D keeps BgDblueMovebg's file-level D_80A2BBF4.unk_01
     /* 0xCE0A */ s16 unk_CE0A[2]; // where MM3D keeps BgDblueMovebg's file-level sCsIdList, its cutscene ids
     /* 0xCE0E */ char unk_CE0E[0x6];
     /* 0xCE14 */ s16 unk_CE14; // where MM3D keeps EnInsect's file-level sCaughtCount, the bugs caught this frame
@@ -366,9 +382,12 @@ typedef struct PlayState {
         sFirstHitBgIkanaDharma; // where MM3D keeps BgIkanaDharma's file-level static of that name
     /* 0xD044 */ char unk_D044[0x82C];
     /* 0xD870 */ struct EnKnight* sIgosInstance; // where MM3D keeps Boss06's file-level sIgosInstance
-    /* 0xD874 */ char unk_D874[0x178A];
+    /* 0xD874 */ char unk_D874[0x8];
+    /* 0xD87C */ struct EnKnight* sIgosHeadInstance; // where MM3D keeps Boss06's file-level sIgosHeadInstance
+    /* 0xD880 */ char unk_D880[0x177E];
     /* 0xEFFE */ s16 sOdolwaBugCount; // where MM3D keeps Boss01's file-level sOdolwaBugCount
-    /* 0xF000 */ char unk_F000[0x24];
+    /* 0xF000 */ char unk_F000[0x20];
+    /* 0xF020 */ s32 sEnLiftNutsMinigameState; // EnLiftNuts's file-level sMinigameState
     /* 0xF024 */ s32 D_80C009F0; // where MM3D keeps EnBomjima's file-level D_80C009F0, the Bombers who have lined up
     /* 0xF028 */ s32 D_80C009F4; // where MM3D keeps EnBomjima's file-level D_80C009F4, the dazed Bomber's stage
     /* 0xF02C */ char unk_F02C[0x2C];

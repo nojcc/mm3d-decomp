@@ -74,6 +74,7 @@ typedef struct EnToto {
     /* 0xBD8 */ u32 unk_BD8; // MM3D's: set with windFishFormsPlayed, in another bit order
 } EnToto;
 
+extern Vec3s sPlayerOverrideInputPosList[3]; // 0x00686434
 extern EnTotoSpeakData sSoundCheckSpeakData[];
 extern EnTotoSpotlight sSpotlightList[4];
 extern u8 sSpotlightIndexToForm[4];
@@ -84,6 +85,7 @@ extern EnTotoActionFunc sActionSetupFuncs[];
 extern struct AnimationHeader* sTalkSittingAnimations[];
 
 s32 EnToto_SetupTalk_InitWindFishPlayback(EnToto* self, PlayState* play); // 0x4ABA80
+s32 EnToto_SetupTalk_InitSoundCheck(EnToto* self, PlayState* play);       // 0x3DD878
 
 #ifdef __cplusplus
 }

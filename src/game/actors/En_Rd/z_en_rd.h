@@ -20,7 +20,8 @@ typedef struct EnRd {
     /* 0x281 */ u8 unk_281; // MM3D's: cleared before each change of animation
     /* 0x282 */ char unk_282[0x2];
     /* 0x284 */ EnRdActionFunc actionFunc;
-    /* 0x288 */ char unk_288[0x806];
+    /* 0x288 */ char unk_288[0x804];
+    /* 0xA8C */ s16 headShakeTimer;
     /* 0xA8E */ union {
         s16 animationJudderTimer;
         s16 stunTimer;
@@ -33,7 +34,10 @@ typedef struct EnRd {
     /* 0xA96 */ s16 alpha;
     /* 0xA98 */ s16 sunsSongStunTimer;
     /* 0xA9A */ char unk_A9A[0x2];
-    /* 0xA9C */ s16 danceEndTimer;
+    /* 0xA9C */ union {
+        s16 danceEndTimer;
+        s16 pirouetteAngularVelocity;
+    };
     /* 0xA9E */ char unk_A9E[0x3];
     /* 0xAA1 */ u8 stunnedBySunsSong;
     /* 0xAA2 */ char unk_AA2[0x3];
@@ -46,10 +50,12 @@ typedef struct EnRd {
 
 #define EN_RD_ACTION_IDLE 0
 #define EN_RD_ACTION_STUNNED 1
+#define EN_RD_ACTION_WALKING_TO_HOME 2
 #define EN_RD_ACTION_WALKING_TO_PLAYER_OR_RELEASING_GRAB 4
 #define EN_RD_ACTION_STANDING_UP 5
 #define EN_RD_ACTION_CROUCHING 6
 #define EN_RD_ACTION_ATTEMPTING_PLAYER_STUN 7
+#define EN_RD_ACTION_TURNING_AWAY_AND_SHAKING_HEAD 9
 #define EN_RD_ACTION_CLAPPING_DANCE 15
 
 #define EN_RD_FLAG_CANNOT_FREEZE_PLAYER 0x80
@@ -76,6 +82,9 @@ typedef struct EnRd {
 
 void EnRd_Crouch(EnRd* self, PlayState* play);                                       // 0x2E6F40
 void EnRd_AttemptPlayerFreeze(EnRd* self, PlayState* play);                          // 0x328AC4
+void EnRd_TurnAwayAndShakeHead(EnRd* self, PlayState* play);                         // 0x328BAC
+void EnRd_GrabFail(EnRd* self, PlayState* play);                                     // 0x401894
+void EnRd_WalkToHome(EnRd* self, PlayState* play);                                   // 0x3A66D8
 void EnRd_Idle(EnRd* self, PlayState* play);                                         // 0x328CB4
 void EnRd_WalkToPlayer(EnRd* self, PlayState* play);                                 // 0x3D44C0
 void FUN_003656d0(EnRd* self, PlayState* play);                                      // 0x3656D0

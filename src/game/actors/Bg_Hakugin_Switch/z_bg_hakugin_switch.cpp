@@ -12,6 +12,8 @@
  *   func_80B16400) and enables it again when released (func_80B16520), with FUN_004d66a0 and FUN_004e9810,
  *   mm's DynaPoly_DisableCollision and DynaPoly_EnableCollision.
  * func_80B15A68, func_80B15E78 and func_80B160DC do not match yet (NON_MATCHING).
+ * FUN_0044692c is mm's func_80B163C4: the press sound, unk_1C0 cleared, then func_80B16400. The sound is
+ * NA_SE_EV_STONE_SWITCH_ON.
  * func_80B15790, func_80B157C4, func_80B15F3C, func_80B16180 and func_80B16494 are static
  * here because MM3D inlines them. */
 #include "game/actors/Bg_Hakugin_Switch/z_bg_hakugin_switch.h"
@@ -184,5 +186,11 @@ void func_80B165E0(BgHakuginSwitch* self, PlayState* play) {
     if (Math_StepToF(&self->dyna.actor.world.pos.y, self->dyna.actor.home.pos.y, 6.0f)) {
         func_80B16244(self, play);
     }
+}
+
+void FUN_0044692c(BgHakuginSwitch* self, PlayState* play) {
+    func_80B15790(self, NA_SE_EV_STONE_SWITCH_ON);
+    self->unk_1C0 = 0;
+    self->actionFunc = func_80B16400;
 }
 }

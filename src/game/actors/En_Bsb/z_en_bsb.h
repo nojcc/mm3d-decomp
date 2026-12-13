@@ -15,6 +15,7 @@ typedef void (*EnBsbActionFunc)(struct EnBsb*, PlayState*);
 
 #define ENBSB_BODYPART_MAX 17
 
+#define ENBSB_ANIM_4 4
 #define ENBSB_ANIM_13 13
 #define ENBSB_ANIM_14 14
 #define ENBSB_ANIM_15 15
@@ -27,18 +28,27 @@ typedef void (*EnBsbActionFunc)(struct EnBsb*, PlayState*);
 
 typedef struct EnBsb {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x978];
+    /* 0x1F8 */ SkelAnime skelAnime;
+    /* 0x280 */ char unk_280[0x8F0];
     /* 0xB70 */ EnBsbActionFunc actionFunc;
     /* 0xB74 */ char unk_B74[0xC];
     /* 0xB80 */ s16 unk_0294;
     /* 0xB82 */ s16 cueId;
-    /* 0xB84 */ char unk_B84[0x1C];
+    /* 0xB84 */ char unk_B84[0xC];
+    /* 0xB90 */ s32 unk_02A4;
+    /* 0xB94 */ char unk_B94[0xC];
     /* 0xBA0 */ s16 unk_02B4; // mm's name
-    /* 0xBA2 */ char unk_BA2[0x4];
+    /* 0xBA2 */ char unk_BA2[0x2];
+    /* 0xBA4 */ s16 switchFlag1;
     /* 0xBA6 */ s16 switchFlag2;
-    /* 0xBA8 */ char unk_BA8[0x1C];
+    /* 0xBA8 */ char unk_BA8[0x8];
+    /* 0xBB0 */ f32 animEndFrame;
+    /* 0xBB4 */ char unk_BB4[0x4];
+    /* 0xBB8 */ s16 csId;
+    /* 0xBBA */ char unk_BBA[0xA];
     /* 0xBC4 */ s32 animIndex;
-    /* 0xBC8 */ char unk_BC8[0x46];
+    /* 0xBC8 */ s32 unk_02DC; // mm's name; stored as a word
+    /* 0xBCC */ char unk_BCC[0x42];
     /* 0xC0E */ s16 drawDmgEffTimer;
     /* 0xC10 */ s16 drawDmgEffType;
     /* 0xC12 */ char unk_C12[0x2];
@@ -51,10 +61,14 @@ typedef struct EnBsb {
 
 // mm's EnBsb_ChangeAnim, with its -2.0f morph frames passed in.
 void EnBsb_ChangeAnim(EnBsb* self, s32 animIndex, f32 morphFrames); // 0x2F62FC
+void func_80C0B31C(PlayState* play, EnBsb* self, Vec3f* pos);       // 0x374A88
+void func_80C0C238(EnBsb* self, PlayState* play);                   // 0x37CC34
+void func_80C0C364(EnBsb* self, PlayState* play);                   // 0x3E5BC0
 void func_80C0CB3C(EnBsb* self, PlayState* play);                   // 0x379AA4
 void func_80C0CD04(EnBsb* self, PlayState* play);                   // 0x46C508
 void func_80C0E178(EnBsb* self);                                    // 0x37C824
 void func_80C0C86C(EnBsb* self);                                    // 0x46C5A0
+void func_80C0C8EC(EnBsb* self, PlayState* play);                   // 0x379C44
 void func_80C0D27C(EnBsb* self, PlayState* play);                   // 0x2C6F5C
 s32 func_80C0E9CC(EnBsb* self, PlayState* play);                    // 0x2CCE2C
 void func_80C0D9B4(EnBsb* self, PlayState* play);                   // 0x250E38

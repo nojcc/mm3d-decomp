@@ -1,9 +1,9 @@
 /* armcc 5.04 b82 matched TU. */
-/* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
- * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Mm/z_en_mm.c.
- * Function bodies as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and the flag the N64 game keeps
- * in gSaveContext.unk_1014, which is in MM3D's SaveData (include/z3Dsave.h); EnMm_SetupAction is static here because
- * MM3D inlines it. */
+/* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0), commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69,
+ * src/overlays/actors/ovl_En_Mm/z_en_mm.c.
+ * EnMm_SetupAction is static: MM3D inlines it. gSaveContext.unk_1014 is
+ * gCommonData.save.stoneSetFlag. After the shadow, MM3D stores the model func_003B9C2C makes (index 0x53).
+ * EnMm_Init does not match yet (NON_MATCHING). */
 #include "game/actors/En_Mm/z_en_mm.h"
 
 extern "C" {
@@ -19,4 +19,33 @@ void func_80965BBC(EnMm* self) {
         gCommonData.save.stoneSetFlag = 1;
     }
 }
+
+#ifdef NON_MATCHING
+// 3 off, same length. csId > CS_ID_NONE is cmn #1 and ldrgt; the game compares with cmp #0 and ldrge.
+void EnMm_Init(Actor* thisx, PlayState* play) {
+    EnMm* self = (EnMm*)thisx;
+    EnMmActionFunc action;
+
+    if ((self->actor.params >= 0) && (!CHECK_WEEKEVENTREG(WEEKEVENTREG_37_10) ||
+                                      CHECK_WEEKEVENTREG(WEEKEVENTREG_37_08) || (gCommonData.save.stoneSetFlag != 0))) {
+        Actor_Kill(&self->actor);
+        return;
+    }
+    Actor_ProcessInitChain(&self->actor, sEnMmInitChain);
+    ActorShape_Init(&self->actor.shape, 50.0f, ActorShadow_DrawCircle, 1.2f);
+    self->model = func_003B9C2C(&self->actor, play, 0x53, 1);
+    Collider_InitCylinder(play, &self->collider);
+    Collider_SetCylinder(play, &self->collider, &self->actor, &sEnMmCylinderInit);
+    if (self->actor.parent != NULL) {
+        func_80965BBC(self);
+        return;
+    }
+    if (self->actor.csId > CS_ID_NONE) {
+        action = func_80965D3C;
+    } else {
+        action = func_80965DB4;
+    }
+    EnMm_SetupAction(self, action);
+}
+#endif
 }

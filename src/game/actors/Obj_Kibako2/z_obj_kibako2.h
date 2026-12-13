@@ -9,6 +9,14 @@
 extern "C" {
 #endif
 
+#define KIBAKO2_COLLECTIBLE_ID(thisx) ((thisx)->params & 0x3F)
+#define KIBAKO2_COLLECTIBLE_FLAG(thisx) (((thisx)->params >> 0x8) & 0x7F)
+#define KIBAKO2_SKULLTULA_SPAWN_PARAM(thisx) ((((thisx)->params & 0x1F) << 2) | 0xFF01)
+#define KIBAKO2_CONTENTS(thisx) (((thisx)->params >> 0xF) & 1)
+
+#define OBJKIBAKO2_CONTENTS_COLLECTIBLE 0
+#define OBJKIBAKO2_CONTENTS_SKULLTULA 1
+
 struct ObjKibako2;
 
 typedef void (*ObjKibako2ActionFunc)(struct ObjKibako2*, PlayState*);
@@ -21,7 +29,8 @@ typedef struct ObjKibako2 {
     /* 0x269 */ s8 skulltulaNoiseTimer;
 } ObjKibako2;
 
-void ObjKibako2_Update(Actor* thisx, PlayState* play); // 0x488500
+void ObjKibako2_Update(Actor* thisx, PlayState* play);   // 0x488500
+void ObjKibako2_Kill(ObjKibako2* self, PlayState* play); // 0x526A20
 
 #ifdef __cplusplus
 }

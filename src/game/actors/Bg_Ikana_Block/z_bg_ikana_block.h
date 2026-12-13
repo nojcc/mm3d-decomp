@@ -30,6 +30,8 @@ typedef struct BgIkanaBlock {
     /* 0x22F */ s8 unk_22F; // mm's unk_17F
 } BgIkanaBlock;
 
+void func_80B7F564(Actor* thisx, PlayState* play);       // 0x4C7D90
+void func_80B7F034(BgIkanaBlock* self, PlayState* play); // 0x3BF064
 void func_80B7F0D0(BgIkanaBlock* self, PlayState* play); // 0x582B50
 void func_80B7ED54(BgIkanaBlock* self);                  // 0x4C2FF8
 void BgIkanaBlock_Update(Actor* thisx, PlayState* play); // 0x4C7DB8

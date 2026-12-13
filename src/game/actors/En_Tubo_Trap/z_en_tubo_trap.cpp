@@ -66,4 +66,37 @@ void EnTuboTrap_Init(Actor* thisx, PlayState* play) {
     self->actionFunc = EnTuboTrap_Idle;
     FUN_001f4fec(&self->actor, play, &self->model, 14, NULL);
 }
+
+#ifdef NON_MATCHING
+// 24 off, two words short (65 vs 67). The -10.0f shadow case is predicated (movcc/strcc) where the
+// game has its own block, and the two NULL stores are not shared.
+void EnTuboTrap_Update(Actor* thisx, PlayState* play) {
+    EnTuboTrap* self = (EnTuboTrap*)thisx;
+
+    self->actionFunc(self, play);
+    Actor_MoveWithGravity(&self->actor);
+    Actor_UpdateBgCheckInfo(play, &self->actor, 12.0f, 10.0f, 20.0f,
+                            UPDBGCHECKINFO_FLAG_1 | UPDBGCHECKINFO_FLAG_2 | UPDBGCHECKINFO_FLAG_4 |
+                                UPDBGCHECKINFO_FLAG_8 | UPDBGCHECKINFO_FLAG_10);
+    Actor_SetFocus(&self->actor, 0.0f);
+
+    if (self->actor.projectedPos.z < 811.0f) {
+        if (self->actor.projectedPos.z > 300.0f) {
+            self->actor.shape.shadowAlpha = (u8)((811 - (s32)self->actor.projectedPos.z) >> 1);
+            self->actor.shape.shadowDraw = ActorShadow_DrawCircle;
+        } else if (self->actor.projectedPos.z > -10.0f) {
+            self->actor.shape.shadowAlpha = 255;
+            self->actor.shape.shadowDraw = ActorShadow_DrawCircle;
+        } else {
+            self->actor.shape.shadowDraw = NULL;
+        }
+    } else {
+        self->actor.shape.shadowDraw = NULL;
+    }
+
+    Collider_UpdateCylinder(&self->actor, &self->collider);
+    CollisionCheck_SetAC(play, &play->colChkCtx, &self->collider.base);
+    CollisionCheck_SetAT(play, &play->colChkCtx, &self->collider.base);
+}
+#endif
 }

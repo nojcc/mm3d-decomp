@@ -22,6 +22,7 @@ typedef struct EnSkb {
 void func_80995A30(EnSkb* self);                                // 0x367E1C
 void func_809947B0(PlayState* play, EnSkb* self, Vec3f* inPos); // 0x374DF4
 void func_80994DA8(EnSkb* self, PlayState* play);               // 0x2EEDC0
+void func_809960AC(EnSkb* self, PlayState* play);               // 0x2B7124
 
 #ifdef __cplusplus
 }

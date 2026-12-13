@@ -73,6 +73,7 @@ extern s32 gHorsePlayedEponasSong;                   // 0x00688580
 void EnHorse_ResolveCollision(EnHorse* self, PlayState* play, CollisionPoly* colPoly);            // 0x4D8DB0
 void EnHorse_StartMovingAnimation(EnHorse* self, u8 animIndex, f32 morphFrames, f32 startFrames); // 0x515CB8
 s32 EnHorse_PlayerCanMove(EnHorse* self, PlayState* play);                                        // 0x3CEE44
+void func_80883CB0(EnHorse* self, PlayState* play, CsCmdActorCue* cue);                           // 0x299D04
 void func_8088424C(EnHorse* self, PlayState* play, CsCmdActorCue* cue);                           // 0x2696D4
 void func_808843B4(EnHorse* self, PlayState* play, CsCmdActorCue* cue);                           // 0x3DAB20
 void FUN_0032ce50(EnHorse* self, PlayState* play, CsCmdActorCue* cue); // 0x32CE50, a copy of func_8088424C

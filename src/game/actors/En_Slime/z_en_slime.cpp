@@ -3,6 +3,8 @@
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Slime/z_en_slime.c.
  * Function body as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's: the colour filter is
  * opaque red at 160 for 21 frames (mm's 255, translucent, 20), the timer is 30 (mm's 20) and set after the speed.
+ * EnSlime_IceBlock holds the colour filter for 15 frames (mm's 10) and steps the ice timer down by 5.
+ * Its thaw setup is inlined: gravity -2, an opaque grey filter for 15 frames (mm's translucent, 10).
  * EnSlime_IceBlockThaw's colour filter runs 15 frames (mm's 10), and its EnSlime_SetupIdle (MM3D inlines it
  * here) sets the speed, then a timer of 40 (mm's 25), then the action. EnSlime_Idle wobbles in steps of 2pi/8 (mm's
  * 2pi/5) and squashes below a timer of 38 (mm's 24), with each scale term written (0.13f * timerFactor) * sin where
@@ -92,6 +94,32 @@ void EnSlime_SetupIdle(EnSlime* self) {
     self->timer = 40;
     self->actionFunc = EnSlime_Idle;
 }
+
+#ifdef NON_MATCHING
+// 27 off, one long. The ice timer's clamp is two predicated stores in the game; armcc picks the value and stores
+// it once. The filter is 15 frames (mm's 10) and the thaw setup is inlined.
+void EnSlime_IceBlockThaw(EnSlime* self, PlayState* play);
+
+static void EnSlime_SetupIceBlockThaw(EnSlime* self) {
+    self->actor.colorFilterTimer = 0;
+    self->actor.gravity = -2.0f;
+    Actor_SetColorFilter(&self->actor, COLORFILTER_COLORFLAG_GRAY, COLORFILTER_INTENSITY_FLAG | 255,
+                         COLORFILTER_BUFFLAG_OPA, 15);
+    self->actionFunc = EnSlime_IceBlockThaw;
+}
+
+void EnSlime_IceBlock(EnSlime* self, PlayState* play) {
+    if (self->iceBlockTimer == 0) {
+        if ((self->actor.child == NULL) || (self->actor.child->update == NULL) ||
+            !(self->actor.child->scale.y >= 0.1f)) {
+            EnSlime_SetupIceBlockThaw(self);
+        }
+    } else {
+        self->actor.colorFilterTimer = 15;
+        self->iceBlockTimer = CLAMP_MIN(self->iceBlockTimer - 5, 0);
+    }
+}
+#endif
 
 void EnSlime_IceBlockThaw(EnSlime* self, PlayState* play) {
     s32 iceBlockTimerAdj;

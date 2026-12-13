@@ -21,7 +21,9 @@ typedef struct EnKnight {
     /* 0x202 */ u8 subAction; // after timers, where mm has it before them
     /* 0x203 */ char unk_203[0x3];
     /* 0x206 */ u8 closeCurtainAction;
-    /* 0x207 */ char unk_207[0x5];
+    /* 0x207 */ char unk_207[0x1];
+    /* 0x208 */ s16 invincibilityTimer;
+    /* 0x20A */ char unk_20A[0x2];
     /* 0x20C */ s16 strafeTarget;
     /* 0x20E */ s16 strafeMaxStep;
     /* 0x210 */ char unk_210[0x12];
@@ -63,6 +65,11 @@ typedef struct EnKnight {
 #define KNIGHT_CLOSE_CURTAIN_ACTION_1 1
 #define KNIGHT_CLOSE_CURTAIN_ACTION_2 2
 
+// mm's sub-actions of EnKnight_FlyingHeadDone.
+#define KNIGHT_SUB_ACTION_FLYING_HEAD_DONE_0 0
+#define KNIGHT_SUB_ACTION_FLYING_HEAD_DONE_1 1
+#define KNIGHT_SUB_ACTION_FLYING_HEAD_DONE_2 2
+
 // mm's sub-actions of EnKnight_BreathAttack (z_en_knight.c).
 #define KNIGHT_SUB_ACTION_BREATH_ATTACK_0 0
 #define KNIGHT_SUB_ACTION_BREATH_ATTACK_1 1
@@ -92,6 +99,7 @@ void EnKnight_ApproachPlayer(EnKnight* self, PlayState* play);                  
 void EnKnight_SpawnDustAtFeet(EnKnight* self, PlayState* play, u8 timerMask);       // 0x537EE8
 void EnKnight_SetupJumpAttack(EnKnight* self, PlayState* play);                     // 0x414384
 void EnKnight_JumpAttack(EnKnight* self, PlayState* play);                          // 0x2FE358
+void EnKnight_FlyingHeadDone(EnKnight* self, PlayState* play);                      // 0x37DC58
 
 #ifdef __cplusplus
 }

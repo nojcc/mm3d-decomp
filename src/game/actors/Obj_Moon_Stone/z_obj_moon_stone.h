@@ -19,7 +19,10 @@ typedef struct ObjMoonStone {
     /* 0x250 */ ObjMoonStoneActionFunc actionFunc;
 } ObjMoonStone; // size = 0x254 (at least)
 
-void func_80C0662C(ObjMoonStone* self); // 0x4FE3F0
+void func_80C0662C(ObjMoonStone* self);                  // 0x4FE3F0
+void ObjMoonStone_Draw(Actor* thisx, PlayState* play);   // 0x4CEF9C
+void func_80C06870(ObjMoonStone* self, PlayState* play); // 0x4E5EF4
+void func_80C06768(ObjMoonStone* self, PlayState* play); // 0x4A9988
 
 #ifdef __cplusplus
 }

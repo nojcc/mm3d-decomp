@@ -3096,19 +3096,19 @@ run,address,name,outcome,words_off,reason
 14,00548630,func_80AD3BE4,match,0,mm body
 14,0034fd50,func_800B2B44,near_miss,15,"inlines EffectSsEnIce_SpawnFlying; color base stays in r5 and the frame is 60 bytes, the game uses r8 and 64. counterpart was SpawnFlying"
 14,004eeb68,func_809C5B1C,match,0,"inlines func_809C5BA0; IsNext 0, Queue 1"
-14,00259368,FUN_00259368,match,0,"named FUN_ (mm's func_80BA0C14): ambiguous with no independent evidence; steps 133 and 20; clamp above 1000 to 1000; stores 0 where mm stores -1"
+14,00259368,FUN_00259368,match,0,named FUN_ (mm's func_80BA0C14): ambiguous with no independent evidence; steps 133 and 20; clamp above 1000 to 1000; stores 0 where mm stores -1
 14,00259498,func_80BBC298,match,0,steps 133 and 20; clamp above 1000 to 1000; stores 0 where mm stores -1
 14,004d4bb4,BgHakaCurtain_Update,near_miss,2,"inlines func_80B6DD80; armcc stores the action before velocity.y, the game stores velocity.y first"
 14,002d08d0,func_80BD5844,match,0,uses CopyF32 (1 site); inlines the switch check and func_80BD5878
 14,00376eec,FUN_00376eec,match,0,"named FUN_ (mm's func_808F3C40): ambiguous with no independent evidence; mm body; candidate named this func_808F3B40, the text ids are func_808F3C40"
 14,00376f78,func_808F3D40,match,0,mm body; GI_MASK_GARO is 0x81
-14,00377004,FUN_00377004,match,0,"named FUN_ (mm's func_808F3B40): ambiguous with no independent evidence; mm body"
+14,00377004,FUN_00377004,match,0,named FUN_ (mm's func_808F3B40): ambiguous with no independent evidence; mm body
 14,0024f66c,EnFamos_DeathSlam,near_miss,16,inlines the explosion setup; timer 25 and color 160 for 6 frames; this is saved in r4 at entry
 14,00389378,func_80BC08E0,match,0,mm body; flags are talkFlags bit 0x400; end frame is FUN_0022dc60; anims 2 then 1
 14,00557f18,func_80A95CEC,match,0,draw is set before the yaws; func_80A97C0C inlines to the action store
 14,0024f49c,func_80973D3C,near_miss,17,timer store is predicated and both timer reads share one base; the game branches and uses two bases
 14,00355f28,EnTrt_EndConversation,skipped,,"not EnTrt_EndConversation: event or done advances into a Bombers-notebook check and FUN_001d17fc, otherwise an unnamed tail call at 0x2ea084"
-14,004d40f4,EnSyatekiCrow_WaitToMove,match,0,"wait is (mod*30)+30; timer is on the left of the compare so it matches the bytes; own unit because it reschedules EnSyatekiCrow_Fly"
+14,004d40f4,EnSyatekiCrow_WaitToMove,match,0,wait is (mod*30)+30; timer is on the left of the compare so it matches the bytes; own unit because it reschedules EnSyatekiCrow_Fly
 14,00379630,EnBb_WaitForRevive,near_miss,8,"inlines SetupRevive; anim index 1 and both flame scales 0.8; this is saved in r4 at entry, the game adds the timer base before the push"
 14,002f6d44,EnDaiku2_ChangeAnim,match,0,mm body; last frame is FUN_00240c08 and the change is FUN_0046bf8c
 14,0025f4a4,EnTimeTag_KickOut_WaitForTrigger,match,0,"nested week-event checks, a single && is one bit test; returns when the open window already has the text"
@@ -3306,7 +3306,7 @@ run,address,name,outcome,words_off,reason
 15,00337978,EnWiz_SetupSmallFlame,match,0,"the timer is FUN_001f7488(50, 50), mm's Rand_S16Offset(50, 50)"
 15,00488410,ObjKepnKoya_Init,skipped,,"it calls func_003B9C2C and FUN_00334434 around the dyna init, before the mesh load"
 15,0056f448,EnDyExtra_WaitForTrigger,match,0,"once triggered the timer is 75, mm's 50"
-15,003826d4,FUN_003826d4,match,0,"named FUN_ (mm's func_80AAB644): ambiguous with no independent evidence; cue 136's start position is copied into offset when its id is 4"
+15,003826d4,FUN_003826d4,match,0,named FUN_ (mm's func_80AAB644): ambiguous with no independent evidence; cue 136's start position is copied into offset when its id is 4
 15,003fec0c,EnNimotsu_Init,match,0,"gravity is stored before the timer, which starts at 15, mm's 10; it builds the model with FUN_001f4fec and sets bit 3 of actor.unk_020"
 15,0045a714,EnJgameTsn_GiveReward,match,0,"the heart piece is GI_HEART_PIECE and, once the week-event flag is set, the prize is GI_RUPEE_PURPLE; the after-reward setup is the action store"
 15,00589b7c,func_80BDD79C,match,0,"the counter test is > 5, mm's >= 6, and the water line is pos.y + depth + -180"
@@ -3359,7 +3359,7 @@ run,address,name,outcome,words_off,reason
 15,0044c5a4,Camera_Unique6,skipped,,"sCameraInterfaceFlags is the z_camera data block 0x667848 + 0xC, which an extern stores directly; placing that block needs the unit's statics (runs 7-9)"
 15,0021b4a4,Camera_SetViewParam,near_miss,13,"uses CopyF32 (14 sites); copying eye from eyeNext forwards the y still in s0 and the z still in r2, so the function is 3 words short"
 15,0047281c,Actor_OfferOcarinaInteractionNearby,near_miss,35,"uses CopyF32 (1 site); GET_PLAYER is the pool literal 0x20DC where the game adds 0x2000, and the height test compares the float bits where the game uses vabs and vcmpe"
-15,00246040,FUN_00246040,match,0,"named FUN_ (mm's EnHorse_CsRearing): ambiguous with no independent evidence; the land sound is 0x1000281 at world.pos; the type test is gone; the last frame is FUN_00240c08 and the change is FUN_0046bf8c"
+15,00246040,FUN_00246040,match,0,named FUN_ (mm's EnHorse_CsRearing): ambiguous with no independent evidence; the land sound is 0x1000281 at world.pos; the type test is gone; the last frame is FUN_00240c08 and the change is FUN_0046bf8c
 15,002f181c,Camera_CalcAtForNormal1,near_miss,12,"uses CopyF32 (2 sites); &camera->at is recomputed at the second step where the game keeps it in r6, and the frame is 36 bytes where the game's is 40"
 15,00435a4c,EnHorse_CsMoveToPoint,near_miss,17,"uses CopyF32 (3 sites); the turn rate is loaded through r0 where the game uses r2, the position copies use r0 where the game uses r1, and the animation table is in r2 where the game keeps it in r1"
 15,004c6f48,Actor_OfferOcarinaInteraction,near_miss,19,uses CopyF32 (1 site); the player comes back in r4 and the actor stays in r5; the game keeps the player in r5 and the actor in r4
@@ -3374,3 +3374,301 @@ run,address,name,outcome,words_off,reason
 15,003c987c,ElfMsg5_Init,skipped,,"func_80AFD990 is inlined: the function starts with a switch-flag test on the params, before the init chain"
 15,00355a08,EnFall_Init,skipped,,"before the scale switch the game stores a halfword at 0x1FC, a float at 0x204, a word at 0x214 and a byte at 0x20E; mm's init does not"
 15,005755a0,BgIcicle_Shiver,near_miss,22,uses CopyF32 (2 sites); 0.5 is reloaded after the second Rand_ZeroOne and the offset is a second vmla; the game keeps 0.5 in s16 across that call
+16,002f7358,EnBomBowlMan_ChangeAnim,near_miss,1,"same length. The mode byte is ldrb r2, [r0, r1] and the game has ldrb r2, [r1, r0], with the index already in r0 and the modes base in r1. A u8 mode taken from animIndex is 21 off"
+16,002f76a8,EnEgol_ChangeAnim,near_miss,1,"same length. The mode byte is ldrb r2, [r0, r1] and the game has ldrb r2, [r1, r0], with the index already in r0 and the modes base in r1. A u8 mode taken from animIndex is 22 off"
+16,00488a28,ObjRotlift_Update,near_miss,1,shape.rot.y is still ldrh where the game has ldrsh in the truncating add. Adding the s32 velocity directly is still that ldrh; an s32 local for the rotation is 4 off
+16,001fc1a0,Play_GetFloorSurfaceImpl,near_miss,1,"uses CopyF32 (3 sites). The compare is vmov r0, s0 where the game has vmov r0, s16 after the same vmov.f32 s16, s0. A second height local is copy-propagated and stays 1 off"
+16,00515cb8,EnHorse_StartMovingAnimation,match,0,"the shared 1.5f is a local used by both branches, which puts 1.5f in the pool before sAnimationHeaders; animIndex is a byte, animation 9 moves too, and the speeds are 1.5 times mm's"
+16,0026b104,EnTrt_OpenThenCloseEyes,match,0,"the frame is read once into a local, which loads the 40.0f constant before curFrame"
+16,0026b228,Math_Atan2F_XY,near_miss,3,"copying x before y matches, the swap starting from s0, but the copies only order the swap, so the direct call stays"
+16,00409f54,ObjKibako_Destroy,near_miss,3,"an alias of self sets r0 before the model address and leaves only the Collider_DestroyCylinder call, which the linker would inline; the alias is there to move registers, so the direct call stays"
+16,0058abcc,EnGiant_PerformCutsceneActions,near_miss,2,"a local for curFrame is 0 off, the 90.0f loading before the frame, but the local is used once only to order that load, so mm's compare stays"
+16,00466498,ObjKibako_Update,near_miss,2,"a local for projectedPos.z, which the shadow tests three times, is 14 off; reversed compares were already the same 2"
+16,003dd014,func_80ADC6D0,near_miss,2,"an s32 for the text index just stored, used for unk_33A and the table, is 21 off; the reload of unk_33A stays"
+16,00588f40,EnMm2_WaitForRead,near_miss,2,"60.0f > xzDistToPlayer is still 2 off, the compare staying in r2 where the game uses r1"
+16,003e9b2c,func_80ABB590,near_miss,1,"the second Message_GetState compare is bls where the game has ble. An s32 cast stays bls. An s8 cast is ble but replaces the nop with sxtb, 2 off. Talk anims, timer 24 and head bob 3 are in the function now"
+16,002fa074,func_80B2D7D4,match,0,"the rounded 2/3 step is an s32 on each arm, so the add to world.rot.y is add; an s16 step is sxtah"
+16,003e5e04,EnDinofos_PlayCutscene,near_miss,1,"the remaining store of subCamAt.z is off the hoisted self+0x800 base. A pointer to subCamAt would be self+0xAE8, a different base"
+16,00574da0,EnJso2_CirclePlayer,match,0,"the orbit radius is one local used for x and z, which loads 200.0f before circlingAngle is stepped"
+16,0053e9f0,Boss01_Damaged,near_miss,2,"reading the action timer before the zero store is 17 off. The zero for unk_2A5 stays in r0, where the game keeps it in r2"
+16,005745c4,EnJso_CirclePlayer,near_miss,126,"the shared 200.0f radius matches EnJso2_CirclePlayer, but this one is 126 off in z_en_jso.cpp: SetupReappear stays out of line once FallDownAndTalk is a second caller. A unit with its own inlined copy is 66 off"
+16,002e4044,EnMaYts_EndCreditsHandler,near_miss,2,"a cue pointer, used for every field of that cue, is 47 off. curFrame and startFrame stay in the swapped registers; mm's compare order is 12 off"
+16,0058091c,func_80B7F290,near_miss,2,unk_220 and world.pos.y stay in this order with the addends swapped too; the return still loads world.pos.y first
+16,00418b18,EnDno_ActorPathing_UpdateActorInfo,near_miss,2,ABS of the rotations the other way round is 11 off. rotToCurPoint.x and world.rot.x stay loaded in the other order
+16,00181cfc,Camera_ChangeActorCsCamIndex,near_miss,1,"same data-base load as runs 7 and 8: sGlobalCamDataSettingsPtr is 8 bytes off z_camera's data, and an extern loads it directly"
+16,00203150,CutsceneManager_Start,near_miss,1,"the game loads sSceneCutsceneList from the data base 0x687B8C; an extern loads the symbol directly, as with the camera settings pointer"
+16,00344b4c,func_809A477C,near_miss,1,"ldrb of unk_1B4 stays at r0+0x278. u8, s8, bool and a compare with 0 were already tried; none hoists this+0x200"
+16,0045a258,EnHorse_PlayWalkingSound,near_miss,1,"folding the early return into the if matches and the early-return forms are 1 or 2 off, bgt or bcc for the game's bhi. The fold is the only match and it exists to change the branch"
+16,004adb1c,EnGrasshopper_DecideAction,near_miss,1,uses CopyF32 (1 site). SetupAttack stores baseFlyHeight off the hoisted self+0xC00; armcc stores it at self+0xC74
+16,003ad764,EnZos_Update,near_miss,2,"the prologue still saves the two arguments in the other order, as in runs 7 and 8. mm's body is already what is written"
+16,0042d828,EnMaruta_Update,near_miss,3,"the prologue still writes play before self, and the floor test is blt where the game uses bcc. Same length, as in run 15"
+16,003cd47c,EnDs2n_Update,near_miss,2,"mov r4, r0 is still scheduled before mov r5, r1. The Vec3fArg copy and the blink already match"
+16,004b7f94,EnGuardNuts_Update,near_miss,2,the tail call still sets r1 before r0. Passing thisx was already tried; &self->actor is 10 more off
+16,00287c20,func_80B704B4,near_miss,2,a local for the 0.022f used on both sides of the add is 8 off. The multiply-add still accumulates into the other copy
+16,00283fd8,EnFall_StoppedClosedMouthMoon_PerformCutsceneActions,near_miss,2,"one local for the cue channel, which the case reads twice, is 13 off and three words short. The NULL draw stays stored from r0"
+16,0033ea20,func_80A3A520,near_miss,2,"the action is still stored from r0. mm's body, already tried in runs 7 and 8, leaves the address in r1 in the game"
+16,00347190,func_80BAD004,near_miss,2,unk_B30's true is still stored from r1. The three CopyF32 position copies match
+16,002b99c8,MsgEvent_RunScript,near_miss,3,taking the address of scriptDone before the loop is 15 off. The handler table is still its own load; the game subtracts 0xDC from the size table
+16,00253b3c,EnFirefly_DisturbDiveAttack,near_miss,2,writing preyPos.y as 20.0f + the player's y is 4 off. The add still loads the player's y into s0 and 20.0f into s1
+16,0024e768,func_80B2CD64,near_miss,2,speed's 0.0f still loads into s1. The 1.5f play speed frees s0 in the game; FUN_004f7144 and helper order were already tried
+16,002a7064,EnJso2_SpinBeforeAttack,near_miss,3,velocity.y and 0.0f stay in the other VFP registers. Six compare forms were already tried; the dash setup's store order matches
+16,00385530,func_808A1548,near_miss,3,1.0f - arg2 stays in s0 and unk_168 in s1. Reversing the compare and comparing with 0.0f were already off
+16,004d4bb4,BgHakaCurtain_Update,near_miss,2,"velocity.y and the action still store action first, in either source order"
+16,004d62b4,BgOpenShutter_Update,near_miss,2,"the fall speed and the action still store the action between the 0.0f load and the store, either statement first"
+16,0041aebc,BgIcicle_Update,near_miss,2,the tail call still pops after setting r0 to play; the game pops and then moves play into r0
+16,004728b8,EnRz_ActorShadowFunc,near_miss,2,"shadowPos's base is still the other register from EnYb, as in runs 7 and 8"
+16,0047298c,EnYb_ActorShadowFunc,near_miss,2,"the this+0x800 base is still the other register from the game, as in runs 7 and 8"
+16,0046cf44,EnBigpo_FlameCircleCutscene,near_miss,1,"the magnitude compare still reads s0. The game reads the saved copy in s16, and a second local of the same float is copy-propagated"
+16,002c2368,EnGrasshopper_Fall,near_miss,3,the landing branch matches. firePos.y is still a conditional ldreq/ldrne into one store; that is not a plain CopyF32
+16,0056f23c,EnDekubaba_Wait,near_miss,3,the anim handle is still the unit data base plus 4. The table is not this file's C data
+16,00581598,func_80BD66AC,near_miss,3,play stays in r5. The game keeps it in r6
+16,00512f9c,func_80B83518,near_miss,3,the decremented timer kept in an s16 and tested from there is 11 off and one word short. It still wants to land in r0
+16,002ae750,EnHonotrap_EyeIdle,near_miss,3,"yawTowardsPlayer and shape.rot.y still load into the other registers. The angle local, rot minus yaw, and the swapped test were already tried"
+16,002d2884,EnHonotrap_EyeIdle2,near_miss,3,the same yaw and shape.rot.y register swap as EnHonotrap_EyeIdle
+16,004a790c,ItemBHeart_Update,near_miss,3,the scales' address for the VLDM is still r1. The game uses r0. mm's body is already written
+16,0055c1e4,EnDinofos_Land,near_miss,3,"a facing test written as 0x3000 > the angle, in its own copy so the shared helper stays, is still 3 off. The field and the constant stay in the other registers"
+16,0043ac6c,EnTrt_TryToGiveRedPotion,near_miss,3,msgCtx is already a local and it is still computed in r0 and copied to r7. Without the local the function is 5 off
+16,002ba520,func_80BCB078,near_miss,3,the last compare is still count-2 <= unk_334. Reversing it loses the game's LDM of the path and is 7 or more off
+16,0025e650,func_809596A0,near_miss,2,shape.rot.y is still copied to world.rot.y through r0. The game uses r1. The text ids already match as a switch
+16,00340b3c,ObjLightblock_PlayCutscene,near_miss,2,"mm's form is 2 off, the table base in r2 where the game uses r3. An Actor alias in the inlined spawn is 0 off and exists only to move registers"
+16,003f1060,BgUmajump_Init,near_miss,2,flags |= UPDATE_CULLING_DISABLED still uses r1. Reading the flags through self instead of thisx is 0 off and is an alias chosen to move registers
+16,003c4248,BgLadder_Init,near_miss,2,FUN_004d66a0 still sets the mesh address before play. The game sets play first
+16,003c25e0,func_80BAD5F8,near_miss,2,uses CopyF32 (3 sites). unk_B30's true is still stored from r1. The game uses r0
+16,003edf30,func_80BAD7F8,near_miss,2,"uses CopyF32 (3 sites). unk_B30's true is still stored from r1, as in func_80BAD5F8"
+16,00383910,EnMinifrog_SetupNextFrogChoir,near_miss,2,the inlined jumpState = 3 still goes through r1. The game uses r0
+16,00344fb0,func_80868AFC,near_miss,2,the game copies this into r1 before the csId load. armcc copies it from r4 after. Scheduling only
+16,004b1778,BgBotihasira_Update,near_miss,2,the action is still loaded before self is saved. The game saves self first
+16,004be168,ObjBigicicle_Update,near_miss,2,the first CollisionCheck_SetAC still copies the collision context before play is in r0. The game moves play first
+16,004d5bcc,BgIkanaDharma_Update,near_miss,2,the prologue still saves the two arguments in the other order
+16,00256c50,func_808B96B0,near_miss,3,the next action is still stored after unk_331. The game loads the action into r0 and stores unk_331 from r1
+16,0027f4a8,BgCtowerRot_CorridorRotate,near_miss,3,"register allocation, already tried under the revised rule and by the permuter. The zeros it found alias play"
+16,003a1d00,EnOkuta_Destroy,near_miss,3,"NULL is still stored to unk_998 from r0. A returning free, a local for the manager, and if (ptr) give the same"
+16,0040a4d4,ObjNozoki_Init,near_miss,3,r0 and r1 stay swapped between func_80BA3230 and the constant 4. All six orders of that branch were tried
+16,0034251c,func_80BD7FDC,near_miss,3,writing the week event before the action is 4 off. The game still loads the action into r2 and the week-event base into r0 before the store
+16,004caa24,EnEndingHero_Update,near_miss,2,"mm's form is 2 off, the argument moves before the action call. Calling the action with thisx is 0 off and is a cast chosen to move registers"
+16,00453d58,EnBomjimb_Update,near_miss,2,CollisionCheck_SetAC with a second name for play is 0 off and is an alias chosen to move registers. The argument moves stay swapped
+16,00541c94,BgF40Switch_Unpress,near_miss,2,the only form that matches aliases self. mm's body stays 2 off
+16,00368dec,EnTalk_Init,near_miss,3,the forms that match cast thisx in place of self or add a redundant != 0U. mm's body stays off
+16,004d42ec,Actor_OnScreen,near_miss,2,mm's form is 16 off. Naming the x and y products leaves a 20-byte frame where the game's is 16
+16,002b7df0,func_80B111AC,near_miss,3,uses CopyF32 (3 sites). With them the degree multiply's registers swap. Plain assignment puts the copies through VFP
+16,00340088,EnElforg_TrappedByEnemy,near_miss,3,"30.0f and the enemy's y stay in the other VFP registers. y + 30, 30 + y, a chained assignment and a separate += were already tried"
+16,002be648,func_80A0B75C,near_miss,3,uses CopyF32 (1 site). 26.666666f and home.pos.y stay in the other VFP registers. The constant on either side was already tried
+16,0055ed84,func_80A4E2E8,near_miss,3,uses CopyF32 (2 sites). 15.0f and the y stay in the other VFP registers. Plain assignment copies x through VFP
+16,0054e3e8,func_80A4E72C,near_miss,3,uses CopyF32 (2 sites). The same 15.0f VFP swap as func_80A4E2E8. The colour tables also sit after data this file does not define
+16,0027d010,EnPp_Roar,near_miss,2,the 1 stored to hasDoneFirstRoar is still built in r0. The game builds it in r1
+16,002830e0,func_80BD1F1C,near_miss,2,shape.rot.y is still copied to world.rot.y through r0. A reversed compare and helper order were already 2 or 3 off
+16,002837a8,EnZod_SetupRehearse,near_miss,2,the action function is still loaded into r0. The game loads it into r1
+16,002c194c,EnKnight_JumpBackwards,near_miss,2,"mm's statement order puts the breath-attack stores right and rotates r9, sl and fp, 13 off. The inlined stores stay swapped"
+16,00312770,func_80B97708,near_miss,2,FUN_0044a018 still gets self before play. The game sets play first
+16,003f7544,EnBomjimb_Init,near_miss,2,unk_2C8 is still computed in r0. The game computes it in r1. The model setup already matches
+16,00418628,func_80938298,near_miss,2,the 3 stored to unk_1E4 is still in r0. The game uses r1
+16,0044e1d8,func_8091A5A0,near_miss,2,DynaPoly_DeleteBgActor still gets the collision context before play
+16,004a4ebc,EnScopenuts_Update,near_miss,2,the prologue still moves play into r5 before self into r4
+16,004a966c,ObjMilkBin_Update,near_miss,2,play is still moved into r0 before the collision context is taken for CollisionCheck_SetAC
+16,004b6270,EnAkindonuts_Update,near_miss,2,the prologue still moves play into r5 before self into r4. thisx for Actor_SetFocus was already the same 2
+16,004cca4c,func_80B71A58,near_miss,2,the hoisted 15 and the timer-base add stay swapped. The health test is already health > unk_2E8
+16,0027f8e0,EnPametfrog_RunToSnapper,near_miss,3,the zero for unk_281 is still made in r2 after the timer offset. The game makes it in r0 first
+16,002aaeb0,func_80868B74,near_miss,3,uses CopyF32 (1 site). unk_1A0 + 1 is still computed into r0 after the vsubne. Writing the increment before the if is 6 off
+16,00579460,func_80A2264C,near_miss,3,the argument moves before func_80A21548 stay in the other order. Operand order and helper placement were already tried
+16,004a9ed0,ObjDanpeilift_Update,near_miss,3,uses CopyF32 (2 sites). The z copy still loads the value and the child the other way round
+16,004e064c,func_80A216D4,near_miss,3,"mov r1, #0x204 for the yRotation load is still the first instruction. The game does it after the base is in r1"
+16,00518554,func_809ECF58,near_miss,3,uses CopyF32 (5 sites). floorHeight + 2.0f still puts 2.0f in s1. Plain x and z assignments copy those through VFP
+16,00523428,func_80B6DD9C,near_miss,3,the move of self into r0 for the tail sfx is still after the compare. The game hoists it. The reversed end compare already matches
+16,0041b1fc,BgIknvObj_Destroy,near_miss,3,DynaPoly_DeleteBgActor still gets its arguments in the other order. The switch with fall-through already matches the frees
+16,0044692c,FUN_0044692c,match,0,"named FUN_ (mm's func_80B163C4): ambiguous with no independent evidence; mm's press setup: the sound, unk_1C0 cleared, then func_80B16400. The helper stays inlined beside its other callers"
+16,004bf14c,ObjMakekinsuta_Destroy,near_miss,2,play is still saved before it is moved into r0. The game moves play into r0 first. The inlined chest-flag test matches
+16,002a2714,func_80B96E5C,near_miss,7,"multiplying by 2/3 on the left is still 7 off. The speed square and 2/3 stay in the other VFP registers, and the min step stays in r2"
+16,0058564c,func_80B94D0C,near_miss,4,writing the bob as a sum with y on the right is still 4 off. 2.0f stays in s2 and world.pos.y in s3; the game has 2.0f in s3 and the y in s2
+16,002a9c80,EnBigokuta_IdleAboveWater,match,0,"the 40 added to both ends of the line test is one local, so it loads before the position copies. Pool constants match, including gBigOctoIdleAnim at data+0xc"
+16,002d81ac,func_8091DD48,near_miss,4,5.0f multiplied on the left is still 4 off. 5.0f and 2.0f stay in the other VFP registers
+16,0050b304,EnKakasi_PostSongLearnTwirl,match,0,"the twirl ends on FUN_0022dc60 of animEndFrame at 2/3, play speed 2, and the inlined dialogue setup calls FUN_001d8a2c(0). Pool matches, including the action at 0x4add3c"
+16,0055085c,EnDyExtra_Fall,match,0,"the fade is 0.02f * 2.0f / 3.0f, written ungrouped so it is the game's 0x3C5A740D. The grouped product is one ulp off"
+16,0053eb30,EnSlime_IceBlock,near_miss,27,one long. The timer clamp is two predicated byte stores in the game; CLAMP_MIN picks the value and stores it once. The 15-frame filter and the inlined thaw setup are in the function
+16,00362e30,EnMs_Update,near_miss,2,"the prologue moves play into r5 before self into r4. The focus, the arrow offset, the scale, the skeleton step and the cylinder test match"
+16,00382754,func_80AAB644,skipped,,"the matched copy FUN_003826d4 stores the flag at 0x28A and the position at 0x28C. This copy stores them at 0x28E and 0x290, so it is not that struct"
+16,00305258,EnPametfrog_RearOnSnapperRise,near_miss,7,timer * 0x888 becomes shifts and a mask; the game multiplies the halfwords. A single-use s16 of the product is 0 off and only exists to stop that reduction
+16,00464668,FUN_00464668,match,0,named FUN_ (mm's EnHorse_CsRearing): ambiguous with no independent evidence; byte match with FUN_00246040
+16,00335ae4,EnBombers_Sitting,match,0,also eases headRotX; mm eases only headRotZ
+16,004a347c,func_80B2E8E0,near_miss,19,"the unk_190 increment addresses the field through r1, so the action pointer stays in r0 and the second compare does not reload it; the two random colours swap r0 and r1"
+16,003e8d2c,EnKakasi_RisingOutOfGround,match,0,the risen setup is inlined and the offset is cleared before the text id; mm sets the text id first
+16,00443cb8,func_80BC9E50,match,0,steps the skeleton with FUN_004cfab0; anim 10 restarts as anim 0; no Bombers notebook queue
+16,0048fd50,EnStopheishi_UpdateHeadNormal,near_miss,47,"the angle difference is loaded signed and the absolute value is a predicated subtract; the game loads the halfwords unsigned, sign-extends, then negates. The plain subtract is 36 off for the same reason"
+16,0037dc58,EnKnight_FlyingHeadDone,near_miss,4,the play speed is stored before the sub-action; the 2 and the 60 are in r1 and r0 where the game uses r2 and r1
+16,00337b04,EnDinofos_ChooseJump,match,0,inlines the jump setups; the slash sets the speeds before clearing the ground flag; the frame test is FUN_0022dc60 at 2/3
+16,00414f24,EnGuardNuts_Unburrow,near_miss,19,"the fragment call stores 3 and 15 with one strd; the game stores them separately. The yaw, the floor CopyF32 and the inlined wait setup match"
+16,0037febc,func_80B2E180,match,0,"uses CopyF32 (1 site). The rise is 2/3 of mm's 2; the handoff is inlined, unk_18E is 300 and unk_18D is 48"
+16,004cac04,EnGinkoMan_BankAward2,match,0,mm's body; the wallet flag is weekEventReg 10 and the heart piece is 59
+16,00334e74,EnDinofos_DodgeProjectile,near_miss,19,"playSpeed store uses the combined skelAnime offset; the game hoists the base. FUN_004f7144 stays a call, 1 off, and the game inlined the store"
+16,0051a74c,FUN_0051a74c,match,0,named FUN_ (mm's DmAh_HandleCutscene): ambiguous with no independent evidence; mm's body; the cue command is 0x232 and the animation table is at 0x668CC4. ChangeAnim is inlined
+16,002a833c,EnKame_Flip,match,0,"the upside-down timer is 300, mm's 200. The struggle setup stores the speed before the collider flags. Walk and struggle are inlined"
+16,004a9988,func_80C06768,near_miss,8,"the parent, draw and action stores are scheduled around the notebook call setup; the game finishes the three stores first"
+16,00583484,BgIkanaDharma_WaitForHit,near_miss,8,"the hit flag is cleared through r1 where the game uses r2, the cylinder call sets its pointer before the actor, and the pushed-away yaw half-difference is one shift. s16 angles were 18 off"
+16,00244268,EnJg_AlternateTalkOrWalkInPlace,match,0,"mm's, with the surprise start advancing through FUN_0022dc60 of the last frame at 2/3 and the text close as FUN_001d17fc of the message window"
+16,00500560,CollisionCheck_AC_SphereVsCylinder,near_miss,5,"the shared-flags test loads the AT flags into r0 where the game uses r1, and SetATvsAC computes hitPos before the AC element"
+16,002660b0,EnDg_Thrown,near_miss,19,"play stays in r7 and the player in r6; the game keeps play in r6. The landing, animation 11 and the sit timer match"
+16,00586228,EnTest3_Action_HandleTalk,skipped,,the talk effect and the next state are inlined indirect calls; mm calls EnTest3_TalkTriggersAction and EnTest3_NextTalkStateTriggersCutscene
+16,004520a8,func_80BEF20C,near_miss,9,"play stays in r7 and the talk state in r8; the game keeps play in r8. The animation changes, the 2/3 frame test and the text close match"
+16,00379fb4,EnWiz_WindUp,near_miss,2,"animLoopCounter >= 2 is cmp #2 and blt; the game compares with 1 and ble. The ghosts, the 2/3 frame test and the inlined attack setup match"
+16,004dfe98,func_80BFFBC4,match,0,"the hands-on-hips change is FUN_0022dc60 of animEndFrame at 2/3, the dazed timer is 8, and the transition clears unk_C535"
+16,0025a25c,func_80BDD6BC,skipped,,the surface animation is inlined and its index is a byte loaded from unnamed data at 0x3E4F74
+16,00526a20,ObjKibako2_Kill,near_miss,26,"inlined contents spawn; the game keeps the crate in a second register, compares the drop id with 0, and takes the skulltula flag from the low byte"
+16,003964d8,EnDnh_Update,near_miss,26,"inlined talk and blink; the actor stays in r5 and the 0x400 base in r4, and the script pointer comes back in r0"
+16,00526908,func_80B9C174,skipped,,"same inlined contents spawn as ObjKibako2_Kill, which is 26 off for the second register, the drop compare and the flag extract; the skulltula velocity is 12 and the speed is 2"
+16,00564714,func_80A66278,skipped,,"the facing test calls Actor_WorldYawTowardActor three times, once for the sign and again in each branch, and the player is loaded through a pool literal"
+16,00520524,BossHakugin_StepVector,near_miss,18,the fourth argument scales the one-degree cutoff; norm stays in r4 and the target in r5
+16,0030c6fc,func_80A95E88,near_miss,28,curFrame < playSpeed is a direct compare where the game subtracts; the locked-on stores follow mm's order
+16,003d7780,EnViewer_Init,near_miss,4,param 0 shifts the signed params where the game shifts the reloaded halfword
+16,00555a54,func_80C11DF0,near_miss,3,the effect's last argument is 11; the zero is materialized in r6 and the loop index copies it
+16,004acbe0,func_808F5C98,near_miss,9,"the voice counter's else tests < 3, so the compare is with 3; the game uses one compare with 2"
+16,0038253c,func_80B97A44,match,0,mm's currentTextId is Message_GetCurrentTextId; the dense text-id switch is the game's jump table; unk_2F2 is unk_D84
+16,003b8900,func_809036BC,near_miss,57,"always the 20-particle 0.3f splash; world.pos copy is ldm/stm, the game vldrs each component and fuses the *3"
+16,00277870,EnBb_Damage,match,0,"damage and flying anims update here; SetupDown is inlined with FUN_00512ba4 index 0 and timer 210; stores are speed, timer, gravity, flame scales, then AC"
+16,0030ba08,EnBbfall_SetupWaitForPlayer,match,0,"attack loop is FUN_00512ba4 index 1; both flame scales are 0.8; zeroes stored speed, colorFilterTimer, gravity, the bg flag, then velocity.y"
+16,005306f8,EnTruMt_ChangeAnim,match,0,"last frame is FUN_00240c08 of the skeleton, the change is FUN_0046bf8c, and the table has 17 entries"
+16,0051a458,func_80BD3768,match,0,GetMsgScript is inlined; the day is gCommonData.save.day; unk_2F4 is 30
+16,005566c0,BgIcicle_Fall,match,0,DynaPoly_EnableCollision is FUN_004e9810
+16,0050c6c4,EnLiftNuts_MovePlayerToActor,match,0,"stick magnitudes are 10, 85 and 90, each times 2/3; isOverrideInputOn and overrideInput are PlayState fields"
+16,002bdb08,Camera_CalcAtDefault,near_miss,20,"at, eyeAtDir and floorNorm are not in the game's registers; the offset x is stored apart from y and z"
+16,00331a5c,Actor_TrackPoint,near_miss,22,actor and torsoRot are saved in the other registers
+16,00550748,func_80A28EE8,match,0,uses CopyF32 (2 sites). scale.y and scale.z are copied from scale.x; the two fade colours are defined in this unit
+16,0022c90c,EffectSsKirakira_SpawnDispersed,near_miss,32,"compiler: int-vfp. life stays in a core register; the game keeps it in s17, and the two negated divisions do not fold into a multiply by -2"
+16,003a2f9c,func_80BD8A7C,near_miss,16,play is saved in r7 and the zero in r6; pathIndex > -1 is cmn/ble where the game compares with 0
+16,0027e49c,EnKame_FlipUpright,near_miss,6,the this+0xC00 base of the timer is computed in r0 after the frame product; the game computes it in r1 first
+16,002fca7c,func_809674C8,skipped,,"GET_PLAYER is the pool literal 0x20DC, and the weather mode is a call whose argument is 6 only when the day is 3"
+16,004a22a8,func_80BDA1C8,near_miss,15,the animation index 10 is materialised in r1 and copied to r2; the game materialises it in r2
+16,003a5148,EnRailgibud_TurnAwayAndShakeHead,near_miss,31,"saves r6 and r7 and reuses that zero; the game materialises the zero with mov r0, #0"
+16,0049a2e8,FUN_0049a2e8,near_miss,37,"named FUN_ (mm's func_800B14D4): the position copy is ldm/stm where the game uses ldr/str, so the velocity and accel sit elsewhere on the stack"
+16,002577e0,EnBom_WaitForRelease,skipped,,"starts with Math_ApproachF, which mm does not, and a byte at this+0xA55 selects an extra setup before the release"
+16,00425c64,func_80ACE51C,match,0,speed is 2.0f * 2.0f / 3.0f; the path points are Vec3s
+16,0025b4c0,func_80A1F63C,near_miss,4,"the rise test holds world.pos.y and unk158+240 in the other registers, so the branch is bcs where the game's is ble"
+16,00260638,func_80937CA0,match,0,func_80937B54 and func_80937CE4 are inlined; the wait is FUN_001f7488 and the angle draws are FUN_00376320
+16,0039c398,EnJg_FrozenIdle,near_miss,35,the talk-accepted path returns on its own where this shares the action store with the walk path
+16,0030bb20,func_80BE65B4,near_miss,3,the pool is gCommonData then 1.0f; the game puts 1.0f first
+16,003ee34c,func_80BADD0C,match,0,func_80BAAA94 is inlined; IsNext takes 0 and Queue takes 1; the animation change is Actor_ChangeAnimationByInfo2
+16,002e4e3c,EnMm_Init,near_miss,3,csId > CS_ID_NONE is cmn #1 and ldrgt; the game compares with cmp #0 and ldrge
+16,002b7124,func_809960AC,match,0,speed step is 0.05f * 2.0f / 3.0f; the end-of-animation check is FUN_004cfac0
+16,00592704,Boss01_RandZeroOne,skipped,,the three seeds are loaded from one base at 0x66009C plus 0x54; that object is not a symbol yet
+16,004047c4,EnTest5_Update,near_miss,23,the locals sit at different stack slots and the floor test compares the other way
+16,0035cd58,EnHg_ChasePlayer,near_miss,19,the curFrame range tests are a biased subtract; the game cmpgts the float bits of each bound
+16,00457254,EnFall_FireRing_Update,near_miss,20,"play is held in r6 where the game uses r5, and the scale.x load is hoisted above the alpha clamp"
+16,004a6770,EnTuboTrap_Update,near_miss,24,the -10 shadow case is predicated and the two NULL stores are not shared
+16,004f9f04,EnLiftNuts_StartGame,match,0,sMinigameState is PlayState at 0xF020; SET_EVENTINF(EVENTINF_34) is eventInf[3] bit 0x10; speed stays 2.0f
+16,0046a92c,func_808F4270,near_miss,21,"the price test lacks the game's cmnne against -1, and the fee is held in r9 where the game uses r7"
+16,0044fd00,EffectSsSibuki_SpawnBurst,near_miss,16,"KREG(19) is its own pool offset 0x9FA where the game adds 0x900 then loads at 0xFA, and 0.0f sits after 1.99f"
+16,00531154,Camera_QuadraticAttenuation,near_miss,20,"x is held in s3 where the game uses s2, so the range test is bgt where the game is bcc"
+16,0027c5e4,EnAttackNiw_FlyAway,match,0,"IsOnScreen is inlined; the X test is the 3DS screen form, and targetRotX and rotStep are floats narrowed at the smooth step"
+16,00289e78,func_80A982E0,match,0,unk_3A4 is the f32 at actor+0xC18; the path point is a Vec3s widened to float
+16,00222fd8,Math_SmoothStepToF,near_miss,34,"fraction, step and minStep are scaled by 2/3 and a gap under 1e-5 takes the whole distance; the small-step stores differ and the function is two short"
+16,00252ba0,func_80A2A1E0,match,0,"waits are 60 and 23 frames; the display list updates only after a room change, from the pointer at 0x21C; D_80A2BBF4.unk_01 is PlayState unk_CE09; the angle step stays 12"
+16,0037cc34,func_80C0C238,match,0,"no func_80C0BC30; IsNext takes 0 and Queue takes 1; dust on even gameplayFrames; the anim end is FUN_0022dc60 of animEndFrame at 2/3, and the setup is inlined as ChangeAnim(25, 0.0f) then func_80C0C364"
+16,00340124,func_80A3A0F4,match,0,the timer tests are 15 where mm has 10; Actor_Spawn's last argument is 1 and the actor id is 0x39; the fairy sound already includes SFX_FLAG; y stays plus 30
+16,00577cf8,func_80BDD350,near_miss,18,"the counter test is > 5 as in func_80BDD79C; the game hoists a base at skelAnime+0x3C for playSpeed and this uses the offset from the actor, one short"
+16,004458d4,func_80B985EC,near_miss,14,"item action is FUN_0046870c(play, 2); an incomplete Lulu picture queues notebook events 0xD2 and 0xD3; the player is in r5 where the game uses r4, and the cancel test compares against -1 again"
+16,00259a08,func_80B9FE5C,skipped,,"the ocarina and text-state branches call MessageMgr_Get and FUN_00606b1c and then stop a cutscene, where mm sets msgLength and calls func_80B9FC70"
+16,004914b0,EnSyatekiMan_Swamp_GiveReward,match,0,the text id is queued as notebook event 0x15 after the text starts
+16,0030ab4c,func_808D108C,near_miss,42,"the turn is index 3, morph is FUN_00515538 and the reverse play is FUN_0046bf8c from the last frame; playSpeed is stored from the actor where the game recomputes a skeleton base, and the angle multiplies are interleaved, four short"
+16,0049b118,func_80BEEE10,match,0,the animation change is FUN_00315444; the height and distance tests are the plain comparisons
+16,005581b4,EnRat_SpottedPlayer,match,0,the frame tests are FUN_0022dc60 at 2/3; the chase setup and spark offsets are inlined; the run speed is 6.1 scaled by 2/3 and the run animation is index 1
+16,003105a8,func_80A9CD14,match,0,the rise is clamped to 40 scaled by 2/3; the height test is unk_16C >= unk_168 where mm has unk_168 <= unk_16C; the quake has no rumble and lasts 30 frames
+16,00242314,EnDg_IdleBark,match,0,"the bark is FUN_0022dc60 at 2/3; off the ground it becomes EnDg_Fall only while the action is EnDg_IdleMove; the next wait is FUN_001f7488(60, 60)"
+16,0054e748,EnFirefly_Fall,skipped,,"it updates the skeleton first, steps the pitch toward 0 and adds 0xFAB to the yaw, spawns ice only for damage type 10, and inlines the die as a play-once of animation 2; mm sets the color filter to 40 and pitches toward 0x6800"
+16,00320a30,func_80ACE718,near_miss,4,the dust y acceleration is 2 scaled by 2/3 and func_800B3030's last argument is 11; the accel pointer is in ip where the game uses r0
+16,00444564,EnDinofos_IntroCutsceneBeforeFall,match,0,the fall setup is inlined; gravity stays -2 and the eye offset stays 86 and 6; the cry is 0x1000491
+16,00328bac,EnRd_TurnAwayAndShakeHead,near_miss,23,the walk-home test is 90 where mm has 60 and the amplitude still divides by 60; the timer store and the zero written to unk_281 are in different registers
+16,0037ee00,EnJso2_SpinAttack,match,0,the yaw step is 0x1770 scaled by 2/3; the jump-back setup is inlined and sets the speed and the vertical velocity before it reverses the yaw
+16,0045db18,EnRd_EndPirouetteWhenPlayerIsClose,near_miss,30,the look-back change clears unk_281 and tails into FUN_0046bf8c; the velocity and the zero written to unk_281 are in different registers
+16,00299d04,func_80883CB0,match,0,"the idle animation is index 0 of sAnimationHeaders[type]; the change is FUN_0046bf8c from the last frame, kept as an s32"
+16,00190600,Camera_UpdateInterface,skipped,,"the letterbox size is one loaded word for two flag values and 0 otherwise, where mm's switch stores 26, 27, or 32"
+16,00227b54,Room_FinishRoomChange,skipped,,"it returns when the pointer at room+0x74 is null, and the previous-room clear is not in the bytes"
+16,0037008c,func_800BE184,near_miss,23,"the player, the yaw and the two angle differences are in different registers"
+16,0046ce40,EnGrasshopper_Bounced,match,0,"the fly sound is 0x1000508; the action is stored before the two zeros, which is the bytes' order where mm stores the timer first"
+16,0027ec24,EnMinideath_Return,near_miss,5,the speed factor is held in s0 where the game holds it in s1 and preloads 6.0; the intro setup is inlined
+16,003d4340,func_80B7114C,match,0,the color filter is intensity 160 for 21 frames; the two setups are inlined and a timer of 1 tails into func_80B726B4
+16,0033fca4,func_80BFC36C,skipped,,"the skeleton update branches at frame 9 into a virtual call, and the accepted path starts a cutscene and queues a notebook event, where mm sets a week-event bit and picks an action"
+16,004d4424,BgDblueElevator_Init,near_miss,9,"the prologue saves play before the actor, so the index is built in r1 where the game builds it in r0; from the init chain on the bytes match. The model is FUN_001f4fec index 0, the mesh is FUN_00334434 index 0, and the wait is 90 frames"
+16,002851cc,EnAni_HangInTree,match,0,the skeleton update is FUN_004cfab0; the hanging animations are indices 6 and 5 via FUN_0050f550; losing balance is FUN_0046bf8c of index 1 and the last frame is kept as an s32
+16,0044dbe0,BgIkninside_Init,near_miss,22,"one short: the switch flag is one logical shift by 9 where the game shifts left 16 and back, and play and the zero are in swapped registers; the model is FUN_001f4fec index 12 and there is a second cylinder"
+16,004187c8,EnTest6_StartCutscene,skipped,,"the mode test compares params with 24, 25 and 26, and the other path plays a sound and stops another, where mm switches on the ocarina mode and only resets the day"
+16,00401894,EnRd_GrabFail,near_miss,12,"one short: the turn-away setup reuses the smooth-step zero for unk_281 where the game materialises a fresh zero; the setup also clears unk_281, which mm's does not"
+16,00514bec,EnTest3_HandleSchedule_RunToTownCs,skipped,,"the phase is a byte of play at 0xCD53, and the waiting path inlines the cutscene start as StartWithPlayerCs, where mm uses a file static and EnTest3_StartCutscene"
+16,0033a884,func_808D0C58,near_miss,23,"two short: playSpeed is a predicated store at the actor offset where the game branches and recomputes a skeleton base; the small walk is index 8 and the next wait is FUN_001f7488(2, 4)"
+16,003bbfe8,EnBomChu_Explode,skipped,,"it returns early when the byte at 0x2A5 is set, and the spawn's actor id is 9 with a params pair built from the byte at 0x2A4, where mm always spawns a bomb"
+16,00564e84,EnKame_Stunned,match,0,"the thaw and the struggle setup are inlined, and the struggle stores the speed before the collider flags; a dead snapper tails into EnKame_SetupDead with a null play"
+16,00354bc8,EnRacedog_RaceStart,skipped,,"after the animation change it sets a skeleton byte from whether the animation index is 3, which mm's ChangeAnim does not; the wait is FUN_001f7488(50, 50)"
+16,003a2224,EnOsn_Update,near_miss,33,"two short: this stays in r4 where the game also keeps it in r5, and play is in r5 where the game uses r6; the collider position is three CopyF32 and the focus is Vec3fArg"
+16,002faf50,func_80C02570,match,0,"the run animation is index 19 at play speed 2.0, and the three early returns are calls"
+16,004d2340,func_80BFF9B0,match,0,"D_80C009F0 is a field of play, the talk animation is index 3, and the text ids come from D_80C00A54 and D_80C00A70"
+16,002aec04,func_80937D54,near_miss,5,the 6372 subtraction holds the constant in s2 where the game holds it in s1; the shake starts at 21 and both draws are FUN_00376320
+16,0025160c,EnWiz_SmallFlame,match,0,"the timer test is 15, the fading flame does not approach its scale, the ice sound radius is 75, and both sounds already include SFX_FLAG"
+16,002fbf08,EnMinideath_Intro3,match,0,the crowd setup is inlined and stores the speed before the rotation
+16,003dd878,EnToto_SetupTalk_InitSoundCheck,near_miss,18,one short: GET_PLAYER is the add form where the game loads the player through the pool literal 0x20DC; the spotlight is actor 0x12F with the extra argument 1
+16,004d5a18,BgIkanaBombwall_Init,near_miss,23,"play is in r7 where the game keeps it in r5, and the tile bit is in r5 where the game keeps it in r6; the mesh is FUN_00334434 and each branch loads a model before its action"
+16,003e9180,EnPp_PointlessPosCheck,near_miss,20,"the closing distance is a square root compared with 2, where the game compares the sum of squares with 4 and predicates the two stores"
+16,003bf064,func_80B7F034,near_miss,17,"one short: this stays in r4 where the game also keeps it in r6, and 40 is in s1 where the game preloads it in s0; the x and z of the raycast are CopyF32"
+16,0025019c,EnPametfrog_DefeatGekko,near_miss,62,"one short: play and this are saved before the timer test, where the game saves them once the timer reaches zero, and the stack frame is 8 bytes larger; there is no color-filter timer and the wait is 30"
+16,005702dc,EnTuboTrap_Idle,near_miss,11,the actor's y and the player's y are in swapped float registers in both compares; the origin is three CopyF32 and the rise by form is sTransformationHeight
+16,004204b8,EffectSsDeadDb_Init,skipped,,"after the three copies it scales a value and loops four times through a table, where mm stores the draw and the update"
+16,002c3264,func_80A28A98,match,0,"the walk is FUN_00512ba4 of index 0 at speed 2/3, stored before the action, the yaw and params 1; the frame is FUN_004d19ec and the other path tails into func_80A284E4"
+16,004c9ef0,EffectSsDFire_Update,near_miss,17,"self stays in r4 from the entry, where the game keeps it in r2 until the object check; the texture index wraps at 16, both steps are the 30fps step, and the object is 10"
+16,00514cfc,Actor_WorldToActorCoords,match,0,the sine and cosine are Math_SinS and Math_CosS
+16,00213988,FaceChange_UpdateBlinking,match,0,"the interval is FUN_001f7488; the half-open face is timer <= 1, since timer < 2 compared against 2"
+16,00288ad4,func_80BD4F2C,near_miss,9,"one short: the null check is predicated and the distance compare has its operands swapped; the setup matches, Queue's second argument is 1, and the distance is 75 squared"
+16,005837b4,BgKin2Bombwall_Wait,skipped,,"the hit test is the same shape as func_80BD4F2C, which the compiler predicates and whose distance compare it swaps"
+16,0028536c,func_80BA215C,near_miss,20,"one short: the text id is negated after the null check, where the game negates it first; there is no distance check, the text id is negated, and Queue's second argument is 0"
+16,0046c5a0,func_80C0C86C,match,0,"the speed is stored first, the morph is -2, the wait is FUN_001f7488(0, 30), and unk_02DC is the word 1"
+16,0025b444,func_80A1F5AC,match,0,"the timer is unk17C, the manual cutscene is Cutscene_StartManual, and the main camera waits while the sub camera is active"
+16,0058a648,func_80BDE090,match,0,"the range is 40, the facing angle is 0x3000, and the offer radius is 120"
+16,0055ad20,func_808BDEF8,match,0,"the skeleton update is FUN_004cfab0, unk_18D is 5, and the run setup is inlined with animation 9 and unk_190 at 3"
+16,002a8228,func_80ADF730,near_miss,4,"the flag clear writebacks its base, so the action is stored from that adjusted base; the skeleton update is FUN_004cfab0 and accepting the offer stores func_80ADF7CC"
+16,0040c5ec,func_80BD6A8C,match,0,"the amounts are the s16 table sRupeeInfo, and the get sound already includes SFX_FLAG"
+16,0020e804,CutsceneManager_Stop,near_miss,19,"one short: the id test compares with -1 where the game tests the sign, and a scene entry is loaded from sSceneCutsceneInfo where the game subtracts 0x88 from the manager"
+16,00385328,func_80BFC608,skipped,,"when the animation index is 9 or more it calls through the skeleton's function pointer, where mm calls PlayerAnimation_Update"
+16,0053067c,EnFg_ChangeAnim,skipped,,"the last frame of a negative count is FUN_00240c08 of a byte in the entry, and the change is FUN_0046bf8c"
+16,003842cc,EnTimeTag_Diary_AfterOcarina,match,0,Evan's second snippet also queues notebook events 0xD4 and 0xD5 with the text id
+16,003c3190,Actor_PlaySfx_SurfaceBomb,skipped,,"it waits on a halfword at actor+0x1EC, plays both sounds at world.pos, and then stores 6; mm plays them at projectedPos with no wait"
+16,004e9b8c,EffectSsGSplash_Update,match,0,"uses CopyF32 (3 sites); the second splash is spawned at the same position, and the life test is 10"
+16,00491a1c,FUN_00491a1c,match,0,named FUN_ (mm's func_80AACE5C): ambiguous with no independent evidence; the cue is 518 and the start position is copied from the cue
+16,004c4cec,FUN_004c4cec,match,0,named FUN_ (mm's func_80AACD68): ambiguous with no independent evidence; the cue is 473 and the start position is copied from the cue
+16,0052c32c,func_80B3D3F8,match,0,"the offer mask is 7, and the script is sDnpMsgScript"
+16,003ee184,func_80BAD230,match,0,"IsNext takes 0, Queue takes 1, and the chase music is FUN_0015d050 of 0x1000003"
+16,00338e60,func_80AF746C,match,0,"the on-top checks are inlined, and a backwards path stores func_80AF7354"
+16,002eed4c,FUN_002eed4c,match,0,"named FUN_ (mm's func_80BF1A60): ambiguous with no independent evidence; the frame test is FUN_004cfac0 of the end frame and 2/3, and the animations are 4 then 5"
+16,00503b0c,BgDblueBalance_Update,near_miss,3,"play is moved into r0 after the switch mask, where the game moves it first; the rise is 2 toward 253 and the fall is 4"
+16,00279bf0,func_808BE358,match,0,"the skeleton update is FUN_004cfab0, and the die setup is inlined at animation 3 with the dead sound"
+16,0044d8b8,BgHakaTomb_Init,match,0,"the model is func_003B9C2C index 1, the mesh is FUN_00334434 index 1, and the setup is inlined"
+16,0022e13c,Math_ScaledStepToS,match,0,"gFramerateDivisorHalf is the constant 1, kept in mm's local so the scale is not folded"
+16,0053053c,EnTrt_ChangeAnim,skipped,,"the last frame is FUN_00240c08 and the change is FUN_0046bf8c, then it stores whether the animation index is 1 at skel+0x89; byte-identical with EnTrt2_ChangeAnim"
+16,005305b0,EnTrt2_ChangeAnim,skipped,,"byte-identical with EnTrt_ChangeAnim: the last frame is FUN_00240c08, the change is FUN_0046bf8c, and it stores whether the animation index is 1 at skel+0x89"
+16,0044c854,Actor_AddSharedMemoryEntry,match,0,"a null pointer is allocated with FUN_001df978 from DAT_0072f7f0, recording z_actor.cpp:4312"
+16,004e2140,EnHorseLinkChild_ActionFunc0,match,0,the setup is inlined: the animation is FUN_0050f550 of the table entry and the play speed is FUN_00503620
+16,00303c60,func_808D0CE4,near_miss,14,"two short: the play-speed store is predicated, where the game branches and rebuilds the skeleton base"
+16,002e63e8,EnPp_Destroy,skipped,,the colliders sit over the fragment fields; the game also frees the skeleton with FUN_001fd148 and a model with FUN_00208e4c
+16,001d3530,Actor_GetScreenPos,near_miss,2,"the stack frame is 20 bytes, where the game's is 16; the screen is 400 by 240"
+16,0052c444,func_80A52FB8,match,0,"the offer mask is 7, and the script pointer is the actor's"
+16,003e7d20,func_80973DE0,match,0,"IsNext takes 0 and Queue takes 1, and the switch is the word at 0x1FC"
+16,002a7e28,EnRat_Bounced,match,0,"the timer resets to 45, and the bounce ends on the ground, a wall or the ceiling"
+16,003a9f18,EnTorch_Init,match,0,"the chest item is respawn mode 3 read as a signed byte, and the spawn's last argument is 1"
+16,0052ff3c,FUN_0052ff3c,match,0,"named FUN_ (mm's EnTrt_Blink): ambiguous with no independent evidence; the open-eye wait is 30, the half-closed frame waits 2, and the eye index test is >= 3"
+16,0040cbe8,func_80ADBCE4,match,0,"the body is mm's func_80ADBC60; the offer is 400 and PLAYER_IA_MINUS1, and the text index is loaded unsigned"
+16,00583838,BgDblueElevator_Pause,near_miss,4,"the wait stores the action through r1 before the timer, where the game stores the timer first and reuses r0"
+16,004cb0c4,EnJgameTsn_AfterReward,match,0,"the text is 0x10A4, the talk setup is EnJgameTsn_SetupTalk, and the talk queues bombers notebook event 0x1D"
+16,0038f2d0,func_80C1D458,match,0,"the action call and the skeleton update are in this function, the blink timer is FUN_001f7488 of 30 and 30, and the eye index wraps at 3"
+16,004a23bc,func_80BD8D1C,near_miss,11,"one long: the animation index is materialised in r0 and copied to r2, where the game materialises it in r2"
+16,003d6d08,EnTorch2_Destroy,skipped,,"the shell slot is 8 bytes past ActorContext, the collider destroy is dead setup plus mov r0 #1, and the tail frees a model at actor+0x254"
+16,00443890,EnBombers_SetupSitting,match,0,"the sit animation is EnBombers_ChangeAnim of index 6 at 1, the X target is cleared, and the mass is MASS_IMMOVABLE"
+16,00560a0c,func_80A2844C,match,0,"the skeleton update is SkelAnime_Update, the turn is Math_ScaledStepToS by 0x400, and standing on the snapper tails to func_80A28E40"
+16,002a8b58,func_80A2A688,match,0,"the platform sinks 60 at 2 a frame, and the cutscene stop is predicated"
+16,003e7d90,EnNiw_CuccoStorm,match,0,"the storm starts at speed 3, hopTimer is mm's generalTimer1, and the running update is called with true"
+16,004cb134,EnJgameTsn_ExplainRules,match,0,"IsNext takes 0 and Queue takes 1; the else tails into EnJgameTsn_SetupTalk, and armlink's branchnop makes that branch mov r0, r0"
+16,0040c9a8,func_80BCB980,match,0,"the text is 0x1637, bit 0 of unk_328 is set, and the offer distance is 400"
+16,005489f4,EnTrt_PayForMushroom,match,0,"the bottle is emptied with Player_UpdateBottleHeld, and the offer is GI_RUPEE_RED at 300"
+16,003067b4,EnMinislime_BreakFromBigslime,match,0,"the attack timer is 60, and the grow setup is the tail"
+16,0049ddd0,FUN_0049ddd0,match,0,"named FUN_ (mm's func_80C200B8): ambiguous with no independent evidence; the end frame is FUN_004cfac0 of the frame and 2/3, and facing within 0x11C7 and closer than 60 continues at func_80C1FF30"
+16,003cfa74,FUN_003cfa74,match,0,"named FUN_ (mm's func_80C200B8): same body as FUN_0049ddd0, the branch offsets differ; the end frame is FUN_004cfac0 of the frame and 2/3"
+16,002d3d2c,func_80BADE14,match,0,"the walk speed approaches 4, and unk_B30 is set where mm moves the actor with gravity"
+16,0039dec0,EnLiftNuts_Move,match,0,"the y step is gravity times the constant 2/3, and reaching the waypoint stores EnLiftNuts_MovePlayerToActor"
+16,00173d20,SoundSource_UpdateAll,match,0,there is no projection; a finished source calls AudioSfx_StopByPos and a live one plays at its projected position
+16,00445724,func_80BD5134,near_miss,8,"the csId test is >= 0, the game's cmp #0; the prologue moves this to r4 before the params load, so the tile bit and the timer are in r0 where the game keeps them in r1"
+16,004ef85c,EnSyatekiDekunuts_BonusLookAround,near_miss,8,"two long: the burrow setup, the state test and the timer cap of 17 match; the minigame timer is gCommonData plus an offset where the game loads the address of timerCurTimes[MINIGAME_1] from the pool"
+16,002838a0,func_80BAFDB4,match,0,"IsNext takes 0 and Queue takes 1, and the halted-actor action is 0x91 where mm passes PLAYER_CSACTION_68"
+16,004467e4,func_80B97C40,match,0,"the body is mm's: turn toward the player, and a TEXT_STATE_EVENT advance closes the text and continues at func_80B97CC8"

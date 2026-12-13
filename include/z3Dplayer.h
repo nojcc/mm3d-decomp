@@ -110,6 +110,7 @@ typedef struct PlayerOverrideInputEntry {
 #define PLAYER_CSACTION_84 84
 #define PLAYER_CSACTION_9 9
 #define PLAYER_CSACTION_68 68
+#define PLAYER_CSACTION_145 0x91 // func_80BAFDB4; mm passes PLAYER_CSACTION_68
 #define PLAYER_CSACTION_69 69
 #define PLAYER_CSACTION_1 1
 #define PLAYER_CSACTION_96 96
@@ -143,6 +144,7 @@ typedef struct PlayerOverrideInputEntry {
 #define PLAYER_STATE2_USING_OCARINA (1 << 27)
 #define PLAYER_STATE2_20000000 (1 << 29)
 #define PLAYER_STATE3_100 (1 << 8)
+#define PLAYER_STATE3_200 (1 << 9)
 #define PLAYER_STATE3_400 (1 << 10)
 #define PLAYER_STATE3_1000 (1 << 12)
 #define PLAYER_STATE3_80000 (1 << 19)

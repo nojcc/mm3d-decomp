@@ -11,6 +11,9 @@
  * EnKnight_Strafe turns while timers[0] < 23 (mm's 15, times 1.5), and EnKnight_SetupTurnToPlayer, static because
  * MM3D inlines it there, sets timers[0] to 15 (mm's 10, times 1.5).
  * EnKnight_SpawnDustAtFeet is mm's.
+ * EnKnight_FlyingHeadDone holds the invincibility for 8 frames (mm's 5) and the headless pause for 60 (mm's 40).
+ * It reattaches the head at frame 51 (mm's 34) and starts the wait at frame 23 (mm's 15). The head actor lives on
+ * PlayState, and timers[2] is mm's 100 to 250 frames times 1.5, rounded.
  */
 #include "game/actors/En_Knight/z_en_knight.h"
 
@@ -170,4 +173,41 @@ void EnKnight_SpawnDustAtFeet(EnKnight* self, PlayState* play, u8 timerMask) {
         }
     }
 }
+
+#ifdef NON_MATCHING
+// 4 off. The play speed is stored before the sub-action. The 2 and the 60 are in r1 and r0; the game uses r2 and r1.
+void EnKnight_FlyingHeadDone(EnKnight* self, PlayState* play) {
+    Player* player = GET_PLAYER(play);
+
+    self->invincibilityTimer = 8;
+    FUN_004cfab0(&self->skelAnime);
+    Math_ApproachZeroF(&self->actor.speed, 1.0f, 1.0f);
+
+    switch (self->subAction) {
+        case KNIGHT_SUB_ACTION_FLYING_HEAD_DONE_1:
+            self->skelAnime.playSpeed = 1.0f;
+            self->subAction = KNIGHT_SUB_ACTION_FLYING_HEAD_DONE_2;
+            self->timers[0] = 60;
+        case KNIGHT_SUB_ACTION_FLYING_HEAD_DONE_2:
+            if (self->timers[0] == 51) {
+                self->isHeadless = false;
+                Actor_Kill(&play->sIgosHeadInstance->actor);
+                play->sIgosHeadInstance = NULL;
+                self->actor.flags |= ACTOR_FLAG_ATTENTION_ENABLED;
+                player->focusActor = &self->actor;
+                play->actorCtx.tatlHoverActor = &self->actor;
+                play->actorCtx.reticleActor = &self->actor;
+            }
+
+            if (self->timers[0] == 23) {
+                EnKnight_SetupWait(self, play);
+                self->timers[2] = (Rand_ZeroFloat(100.0f) + 150.0f) * 3.0f / 2.0f + 0.5f;
+            }
+            break;
+
+        case KNIGHT_SUB_ACTION_FLYING_HEAD_DONE_0:
+            break;
+    }
+}
+#endif
 }

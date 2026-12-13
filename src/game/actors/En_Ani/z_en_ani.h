@@ -54,7 +54,9 @@ typedef enum AniType {
 #define ANI_ANIM_FALL_OVER_HOLDING_FOOT ((struct AnimationHeader*)2)        // mm's gAniFallOverHoldingFootAnim
 #define ANI_ANIM_LANDING_THEN_STANDING_UP ((struct AnimationHeader*)8)      // mm's gAniLandingThenStandingUpAnim
 #define ANI_ANIM_HOLDING_FOOT_WRITHING_IN_PAIN ((struct AnimationHeader*)3) // mm's gAniHoldingFootWrithingInPainAnim
+#define ANI_ANIM_TREE_HANG_LOSING_BALANCE ((struct AnimationHeader*)1)      // mm's gAniTreeHangLosingBalanceAnim
 #define ANI_ANIM_TREE_HANGING ((struct AnimationHeader*)5)                  // mm's gAniTreeHangingAnim
+#define ANI_ANIM_TREE_HANGING_REACH ((struct AnimationHeader*)6)            // mm's gAniTreeHangingReachAnim
 #define ANI_ANIM_STANDING_NORMAL ((struct AnimationHeader*)11)              // mm's gAniStandingNormalAnim
 
 #define NA_SE_IT_HAMMER_HIT 0x10001F1
@@ -72,6 +74,7 @@ void EnAni_IdleInPain(EnAni* self, PlayState* play);   // 0x3BF578
 void EnAni_WaitForEyeOpen(EnAni* self);                // 0x2BF768
 void EnAni_DefaultBlink(EnAni* self);                  // 0x3335A0
 void EnAni_HangInTree(EnAni* self, PlayState* play);   // 0x2851CC
+void EnAni_LoseBalance(EnAni* self, PlayState* play);  // 0x46E3F8
 void EnAni_IdleStanding(EnAni* self, PlayState* play); // 0x57C1B0
 void EnAni_Update(Actor* thisx, PlayState* play);      // 0x38F394
 

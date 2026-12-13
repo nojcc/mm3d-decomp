@@ -6,10 +6,15 @@
  * animation is changed only when animIndex is neither WALK nor WALK_2 (mm's: not WALK); and func_80ABB540 (static:
  * MM3D inlines it) changes to GUARD_NUTS_ANIM_WALK_2 (mm's GUARD_NUTS_ANIM_WALK) and sets timer 24 (mm's 16, scaled
  * for 30 fps). EnGuardNuts_Update tests eyeState > 2 (mm >= 3) and checks the walk frames with FUN_004cfac0
- * (mm's Animation_OnFrame). */
+ * (mm's Animation_OnFrame). func_80ABB590 is the talk action: WALK above text index 7 and WALK_2 below,
+ * timer 24 on advance and 3 on the head bob (mm's 16 and 2). */
 #include "game/actors/En_Guard_Nuts/z_en_guard_nuts.h"
 
 extern "C" {
+
+// The text ids and the response table are adjacent. func_80ABB590's text-id load is the response table minus 20.
+u16 sEnGuardNutsTextIds[] = { 0x0824, 0x0825, 0x0826, 0x082D, 0x0827, 0x0828, 0x0829, 0x082A, 0x082B, 0x082C };
+s16 D_80ABBE38[] = { 0, 0, 2, 1, 0, 0, 2, 0, 0, 2 };
 
 static void func_80ABB540(EnGuardNuts* self) {
     EnGuardNuts_ChangeAnim(self, GUARD_NUTS_ANIM_WALK_2);
@@ -73,6 +78,77 @@ void EnGuardNuts_Wait(EnGuardNuts* self, PlayState* play) {
 }
 
 #ifdef NON_MATCHING
+// 1 word off: the second Message_GetState compare is bls, the game's is ble. An s8 cast makes it ble and
+// replaces the nop with sxtb. MM3D walks with WALK when guardTextIndex >= 7 and WALK_2 otherwise, sets the
+// advance timer to 24 and the head bob to 3, and continues while the text state is past CLOSING.
+void func_80ABB590(EnGuardNuts* self, PlayState* play) {
+    s16 yaw = self->actor.yawTowardsPlayer;
+
+    if (play->unk_CDCC == 1) {
+        yaw = (self->actor.home.rot.y + 0x8000);
+    }
+    if (fabsf((self->actor.shape.rot.y - yaw)) < 100.0f) {
+        self->actor.shape.rot.y = yaw;
+        if (self->guardTextIndex >= 7) {
+            if (self->animIndex != GUARD_NUTS_ANIM_WALK) {
+                EnGuardNuts_ChangeAnim(self, GUARD_NUTS_ANIM_WALK);
+            }
+        } else if (self->animIndex != GUARD_NUTS_ANIM_WALK_2) {
+            EnGuardNuts_ChangeAnim(self, GUARD_NUTS_ANIM_WALK_2);
+        }
+        FUN_004cfab0(&self->skelAnime);
+    } else {
+        if (self->animIndex != GUARD_NUTS_ANIM_WALK) {
+            EnGuardNuts_ChangeAnim(self, GUARD_NUTS_ANIM_WALK);
+        }
+        FUN_004cfab0(&self->skelAnime);
+        Math_SmoothStepToS(&self->actor.shape.rot.y, yaw, 1, 0xBB8, 0);
+    }
+    if (Message_GetState(&play->msgCtx) == TEXT_STATE_EVENT) {
+        self->targetHeadPos.y = 0;
+        self->targetHeadPos.x = 0;
+        if ((self->guardTextIndex == 3) && (self->animIndex == GUARD_NUTS_ANIM_WAIT_HEAD_TILT)) {
+            EnGuardNuts_ChangeAnim(self, GUARD_NUTS_ANIM_WAIT_HEAD_TILT);
+        }
+        if (Message_ShouldAdvance(play)) {
+            if (D_80ABBE38[self->guardTextIndex] != 1) {
+                if (D_80ABBE38[self->guardTextIndex] == 2) {
+                    Message_CloseTextbox(play);
+                    play->unk_CDCC = 2;
+                    SET_WEEKEVENTREG(WEEKEVENTREG_12_40);
+                    EnGuardNuts_Burrow(self, play);
+                } else {
+                    self->guardTextIndex++;
+                    Message_StartTextbox(play, sEnGuardNutsTextIds[self->guardTextIndex], &self->actor);
+                    if (D_80ABBE38[self->guardTextIndex] == 2) {
+                        play->unk_CDCC = 1;
+                    }
+                    self->timer = 24;
+                }
+            } else if (self->guardTextIndex != 3) {
+                self->targetHeadPos.x = 0;
+                self->targetHeadPos.y = self->targetHeadPos.x;
+                Message_CloseTextbox(play);
+                self->state = GUARD_NUTS_UNK_STATE;
+                self->actionFunc = EnGuardNuts_Unburrow;
+            } else {
+                Message_CloseTextbox(play);
+                EnGuardNuts_SetupWait(self);
+            }
+        }
+    } else if ((Message_GetState(&play->msgCtx) > TEXT_STATE_CLOSING) && (play->unk_CDCC == 0)) {
+        if ((self->guardTextIndex == 0) || (self->guardTextIndex == 3) || (self->guardTextIndex >= 7)) {
+            if (self->timer == 0) {
+                self->timer = 3;
+                self->targetHeadPos.y ^= 0x2000;
+            }
+        } else if (self->timer == 0) {
+            self->timer = 3;
+            self->targetHeadPos.x ^= 0x2000;
+        }
+    }
+}
+
 // 2 words off: in the tail call to FUN_002130a4 the game sets r0 (play) before r1 (&play->colChkCtx); armcc sets r1
 // first. The actor calls take thisx (10 more off with &self->actor: play and the zero swap r6 and r7).
 void EnGuardNuts_Update(Actor* thisx, PlayState* play) {

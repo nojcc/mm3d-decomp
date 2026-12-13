@@ -27,7 +27,11 @@ typedef struct EnPoh {
     /* 0x296 */ s16 unk_192; // mm's name, after its offset there
     /* 0x298 */ char unk_298[0x3];
     /* 0x29B */ u8 unk_197; // mm's name, after its offset there
-    /* 0x29C */ char unk_29C[0x500];
+    /* 0x29C */ u8 unk_198;
+    /* 0x29D */ u8 unk_199;
+    /* 0x29E */ u8 unk_19A;
+    /* 0x29F */ u8 unk_19B;
+    /* 0x2A0 */ char unk_2A0[0x4FC];
     /* 0x79C */ LightInfo lightInfo;
     /* 0x7B4 */ ColliderCylinder colliderCylinder;
 } EnPoh;
@@ -51,6 +55,10 @@ void func_80B2D6EC(EnPoh* self, PlayState* play); // 0x2A82A0
 void func_80B2CD64(EnPoh* self, PlayState* play); // 0x24E768
 void func_80B2DB44(EnPoh* self, PlayState* play); // 0x27B388
 void func_80B2D300(EnPoh* self, PlayState* play); // 0x55409C
+void func_80B2D140(EnPoh* self, PlayState* play); // 0x25317C
+void func_80B2DD2C(EnPoh* self, PlayState* play); // 0x3BC750
+void func_80B2E8E0(EnPoh* self, PlayState* play); // 0x4A347C
+void func_80B2E180(EnPoh* self, PlayState* play); // 0x37FEBC
 
 #ifdef __cplusplus
 }

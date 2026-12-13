@@ -17,6 +17,9 @@
  * EffectBlure_AddSpace is FUN_0045189c. EnDinofos_IntroCutsceneYell plays MM3D's 0x1000762 (mm's
  * NA_SE_EN_RIZA_ATTACK) and inlines EnDinofos_EndCutscene and EnDinofos_SetupIdle.
  * EnDinofos_Walk's footfalls are FUN_0022dc60 (frame, 2/3). EnDinofos_Dodge returns whether it dodged.
+ * EnDinofos_DodgeProjectile keeps mm's 0xBB8 and 2.0f steps; its footfalls are FUN_0022dc60 at frames 0 and 5.
+ * EnDinofos_ChooseJump inlines the jump setups. The slash sets the speed and the vertical speed before it
+ * clears the ground flag; mm clears the flag first. The frame test is FUN_0022dc60 at 2/3.
  * EnDinofos_SetupCircleAroundPlayer's sidestep timer is mm's (s32)Rand_ZeroFloat(10.0f) + 5 times 3.0f / 2.0f,
  * rounded, the sidestep change is FUN_0046bf8c of animation index 12, and the dodge branch sets playSpeed
  * through FUN_004f7144.
@@ -104,7 +107,7 @@ static void EnDinofos_SetupStartBreatheFire(EnDinofos* self) {
 }
 
 #ifdef NON_MATCHING
-// 3 words off: in the inlined EnDinofos_IsFacingPlayer the game loads the actor field into r1 and the\nconstant into
+// 3 words off: in the inlined EnDinofos_IsFacingPlayer the game loads the actor field into r1 and the constant into
 // r2; ours swaps them.
 void EnDinofos_Land(EnDinofos* self, PlayState* play) {
     if (SkelAnime_Update(&self->skelAnime)) {
@@ -433,6 +436,69 @@ void EnDinofos_Walk(EnDinofos* self, PlayState* play) {
 
         if (FUN_0022dc60(&self->skelAnime, 0.0f, 2.0f / 3) || FUN_0022dc60(&self->skelAnime, 6.0f, 2.0f / 3)) {
             Actor_PlaySfx(&self->actor, NA_SE_EN_RIZA_WALK);
+        }
+    }
+}
+
+#ifdef NON_MATCHING
+// 19 off, one short. The playSpeed store uses the combined skelAnime offset; the game hoists the base and stores
+// through it. FUN_004f7144 stays a call (1 off) and the game inlined the store.
+void EnDinofos_DodgeProjectile(EnDinofos* self, PlayState* play) {
+    Math_ScaledStepToS(&self->actor.shape.rot.y, self->actor.yawTowardsPlayer, 0xBB8);
+    Math_StepToF(&self->actor.speed, 0.0f, 2.0f);
+    self->skelAnime.playSpeed =
+        (1.0f + fabsf(self->actor.speed * (1.0f / 15.0f))) * ((self->actor.speed >= 0.0f) ? 1.0f : -1.0f);
+    self->actor.world.rot.y = BINANG_ADD(self->actor.shape.rot.y, 0x4000);
+    SkelAnime_Update(&self->skelAnime);
+    if (self->sidestepTimer != 0) {
+        self->sidestepTimer--;
+    } else {
+        EnDinofos_ChooseAction(self, play);
+    }
+    if (FUN_0022dc60(&self->skelAnime, 0.0f, 2.0f / 3) || FUN_0022dc60(&self->skelAnime, 5.0f, 2.0f / 3)) {
+        Actor_PlaySfx(&self->actor, NA_SE_EN_RIZA_WALK);
+    }
+}
+#endif
+
+// Inlined into EnDinofos_ChooseJump.
+static void EnDinofos_SetupJump(EnDinofos* self) {
+    if (self->jumpType == DINOFOS_JUMP_TYPE_BACKWARD) {
+        self->actor.speed = -10.0f;
+        self->actor.velocity.y = 9.0f;
+        self->bodyAndFireCollider.base.acFlags |= AC_ON;
+    } else {
+        self->actor.velocity.y = 12.5f;
+        if (self->jumpType == DINOFOS_JUMP_TYPE_FORWARD) {
+            self->actor.speed = 4.5f;
+        }
+    }
+
+    self->actor.bgCheckFlags &= ~BGCHECKFLAG_GROUND;
+    Actor_PlaySfx(&self->actor, NA_SE_EN_RIZA_JUMP);
+    self->actionFunc = EnDinofos_Jump;
+}
+
+// Inlined into EnDinofos_ChooseJump.
+static void EnDinofos_SetupJumpSlash(EnDinofos* self) {
+    self->actor.speed = 8.0f;
+    self->actor.velocity.y = 16.0f;
+    self->actor.bgCheckFlags &= ~BGCHECKFLAG_GROUND;
+    Actor_PlaySfx(&self->actor, NA_SE_EN_RIZA_JUMP);
+    self->attackTimer = 0;
+    self->timer2 = -1;
+    self->actionFunc = EnDinofos_JumpSlash;
+}
+
+void EnDinofos_ChooseJump(EnDinofos* self, PlayState* play) {
+    Math_ScaledStepToS(&self->actor.shape.rot.y, self->actor.yawTowardsPlayer, 0x1000);
+    self->actor.world.rot.y = self->actor.shape.rot.y;
+    SkelAnime_Update(&self->skelAnime);
+    if (FUN_0022dc60(&self->skelAnime, 1.0f, 2.0f / 3)) {
+        if (self->jumpType == DINOFOS_JUMP_TYPE_SLASH) {
+            EnDinofos_SetupJumpSlash(self);
+        } else {
+            EnDinofos_SetupJump(self);
         }
     }
 }

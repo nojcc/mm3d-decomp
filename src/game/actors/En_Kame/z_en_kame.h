@@ -42,7 +42,7 @@ typedef struct EnKame {
         s16 flipType;
     };
     /* 0xCA8 */ s16 voiceTimer;
-    /* 0xCAA */ char unk_CAA[0x2];
+    /* 0xCAA */ s16 stunTimer;
     /* 0xCAC */ s16 targetRotY;
     /* 0xCAE */ s16 angularVelocityY;
     /* 0xCB0 */ f32 limbScaleXZ;
@@ -54,7 +54,7 @@ typedef struct EnKame {
     /* 0xCBC */ f32 drawDmgEffScale;
     /* 0xCC0 */ f32 drawDmgEffFrozenSteamScale;
     /* 0xCC4 */ Vec3f targetPos;
-    /* 0xCD0 */ char unk_CD0[0x78];
+    /* 0xCD0 */ Vec3f bodyPartsPos[10];
     /* 0xD48 */ ColliderCylinder collider;
 } EnKame;
 
@@ -73,6 +73,8 @@ void EnKame_RetreatIntoShell(EnKame* self, PlayState* play);     // 0x2A5CB4
 void EnKame_Attack(EnKame* self, PlayState* play);               // 0x271CA4
 void EnKame_EmergeFromShell(EnKame* self, PlayState* play);      // 0x2C31C0
 void EnKame_Struggle(EnKame* self, PlayState* play);             // 0x2C8604
+void EnKame_Stunned(EnKame* self, PlayState* play);              // 0x564E84
+void EnKame_Flip(EnKame* self, PlayState* play);                 // 0x2A833C
 void EnKame_FlipUpright(EnKame* self, PlayState* play);          // 0x27E49C
 void EnKame_ProcessAttackEffects(EnKame* self, PlayState* play); // 0x48EB88
 void EnKame_BurstIntoFlames(EnKame* self, PlayState* play);      // 0x250A08

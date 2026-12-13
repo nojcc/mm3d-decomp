@@ -52,6 +52,8 @@ typedef enum EnPametfrogParam {
 
 #define SUB_CAM_ID_DONE 0
 
+void EnPametfrog_DefeatGekko(EnPametfrog* self, PlayState* play);       // 0x25019C
+void EnPametfrog_DefeatSnapper(EnPametfrog* self, PlayState* play);     // 0x250624
 void EnPametfrog_LandOnSnapper(EnPametfrog* self, PlayState* play);     // 0x33B3E0
 void EnPametfrog_RearOnSnapperRise(EnPametfrog* self, PlayState* play); // 0x305258
 void EnPametfrog_RearOnSnapper(EnPametfrog* self, PlayState* play);     // 0x3052D0

@@ -135,6 +135,7 @@ void Color_RGB8_Lerp(Color_RGB8* from, Color_RGB8* to, f32 lerp, Color_RGB8* dst
 void* Lib_MemSet(void* buffer, s32 value, size_t size);
 
 // z_demo.cpp
+void Cutscene_StartManual(struct PlayState* play, struct CutsceneContext* csCtx);        // 0x31AA5C
 void CutsceneHandler_StartManual(struct PlayState* play, struct CutsceneContext* csCtx); // 0x41C274
 void CutsceneHandler_StartScript(struct PlayState* play, struct CutsceneContext* csCtx); // 0x4CFB08
 
@@ -195,6 +196,7 @@ void Math_ApproachZeroF(f32* pValue, f32 scale, f32 maxStep);   // 0x548B04
 void Actor_GetScreenPos(struct PlayState* play, struct Actor* actor, s16* posX, s16* posY); // 0x1D3530
 f32 OLib_ClampMaxDist(f32 val, f32 max);                                                    // 0x19107C
 f32 Camera_GetFocalActorHeight(struct Camera* camera);                                      // 0x171D20
+f32 Camera_CalcSlopeYAdj(Vec3f* floorNorm, s16 playerYRot, s16 eyeAtYaw, f32 maxYAdj);      // 0x3B6AA4
 void Camera_SetFocalActor(struct Camera* camera, struct Actor* actor);                      // 0x61B9B0
 void Camera_ScaledStepToCeilVec3f(Vec3f* target, Vec3f* cur, f32 xzStepScale, f32 yStepScale,
                                   f32 minDiff);                                                             // 0x26EBDC
@@ -257,6 +259,8 @@ void Actor_ChangeAnimationByInfo2(SkelAnime* skelAnime, struct AnimationInfo* an
 void FUN_00512ba4(SkelAnime* skelAnime, s32 animIndex);                                                      // 0x512BA4
 // Returns skelAnime->animation, as one instruction: the linker puts that instruction at every call (EnToto_SoundCheck).
 struct AnimationHeader* FUN_00610858(SkelAnime* skelAnime); // 0x610858
+s16 FaceChange_UpdateBlinking(FaceChange* faceChange, s16 blinkIntervalBase, s16 blinkIntervalRandRange,
+                              s16 blinkDuration); // 0x213988
 s16 FaceChange_UpdateBlinkingNonHuman(FaceChange* faceChange, s16 blinkIntervalBase, s16 blinkIntervalRandRange,
                                       s16 blinkDuration); // 0x213C54
 void Actor_SetColorFilter(struct Actor* actor, u32 colorFlag, u16 colorIntensityMax, u16 bufFlag,
@@ -385,12 +389,13 @@ void Audio_PlaySfx_MessageCancel(void);                                         
 u8 Inventory_GetAmmo(s32 item);                                                            // 0x224CE8
 void Message_BombersNotebookQueueEvent(struct PlayState* play, u16 event, s16 arg2);       // 0x2202DC
 void CollisionCheck_HitEffects(struct PlayState* play, Collider* at, ColliderElement* atElem, Collider* ac,
-                               ColliderElement* acElem, Vec3f* hitPos);                            // 0x4C8694
-s32 Math3D_CylVsCylOverlap(Cylinderf* ca, Cylinderf* cb, f32* overlapSize);                        // 0x436330
-s32 Math3D_SphVsCylOverlap(Spheref* sph, Cylinderf* cyl, f32* overlapSize);                        // 0x486E40
-s32 Math3D_SphVsSphOverlap(Spheref* sphereA, Spheref* sphereB, f32* overlapSize);                  // 0x4E5274
-void Math3D_DefPlane(Vec3f* va, Vec3f* vb, Vec3f* vc, f32* nx, f32* ny, f32* nz, f32* originDist); // 0x269810
-s32 Collider_QuadSetNearestAC(struct PlayState* play, struct ColliderQuad* quad, Vec3f* hitPos);   // 0x44FC5C
+                               ColliderElement* acElem, Vec3f* hitPos);                                // 0x4C8694
+s32 Math3D_CylVsCylOverlap(Cylinderf* ca, Cylinderf* cb, f32* overlapSize);                            // 0x436330
+s32 Math3D_SphVsCylOverlap(Spheref* sph, Cylinderf* cyl, f32* overlapSize);                            // 0x486E40
+s32 Math3D_SphVsCylOverlapCenterDist(Spheref* sph, Cylinderf* cyl, f32* overlapSize, f32* centerDist); // 0x4CDE7C
+s32 Math3D_SphVsSphOverlap(Spheref* sphereA, Spheref* sphereB, f32* overlapSize);                      // 0x4E5274
+void Math3D_DefPlane(Vec3f* va, Vec3f* vb, Vec3f* vc, f32* nx, f32* ny, f32* nz, f32* originDist);     // 0x269810
+s32 Collider_QuadSetNearestAC(struct PlayState* play, struct ColliderQuad* quad, Vec3f* hitPos);       // 0x44FC5C
 // Where mm calls Math3D_TriNorm, Math3D_TriVsSphIntersect and CollisionCheck_QuadAvgPoint
 // (CollisionCheck_AC_QuadVsSphere).
 void FUN_003dae00(TriNorm* tri, Vec3f* va, Vec3f* vb, Vec3f* vc);       // 0x3DAE00
@@ -472,7 +477,9 @@ static inline f32 Math_CosS(s16 angle) {
 static inline f32 Math_SinS(s16 angle) {
     return Math_SinU(angle);
 }
-Camera* Play_GetCamera(struct PlayState* play, s16 camId); // 0x21312C
+Camera* Play_GetCamera(struct PlayState* play, s16 camId);                  // 0x21312C
+s16 Play_CreateSubCamera(struct PlayState* play);                           // 0x175828
+s32 Play_ChangeCameraStatus(struct PlayState* play, s16 camId, s16 status); // 0x181DFC
 void func_800B3030(struct PlayState* play, Vec3f* pos, Vec3f* velocity, Vec3f* accel, s16 scale, s16 scaleStep,
                    s32 colorIndex, s32 arg7);                        // 0x4E1994: mm's, with one more argument
 f32 Math3D_Dist2DSq(f32 x0, f32 y0, f32 x1, f32 y1);                 // 0x435BFC
@@ -713,7 +720,9 @@ s32 SubS_TrackPointStep(Vec3f* worldPos, Vec3f* focusPos, s16 shapeYRot, Vec3f* 
 void Scene_SetExitFade(struct PlayState* play);                                                 // 0x22A5E8
 s32 Play_SetCameraAtEyeUp(struct PlayState* play, s16 camId, Vec3f* at, Vec3f* eye, Vec3f* up); // 0x4A758C
 s32 Player_UpdateOverrideInput(struct PlayState* play, struct PlayerOverrideInputEntry* entry,
-                               f32 distXZRange);                               // 0x449F4C
+                               f32 distXZRange); // 0x449F4C
+void Player_InitOverrideInput(struct PlayState* play, struct PlayerOverrideInputEntry* entry, u32 numPoints,
+                              Vec3s* endPosList);                              // 0x418B00
 void Camera_SetTargetActor(Camera* camera, struct Actor* actor);               // 0x61BA68
 s16 Camera_GetInputDirYaw(Camera* camera);                                     // 0x233164
 void func_800E0348(Camera* camera);                                            // 0x1E4FDC

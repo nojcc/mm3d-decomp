@@ -25,7 +25,8 @@ typedef struct EnBbfall {
     /* 0x566 */ char unk_566[0x2];
     /* 0x568 */ f32 flameScaleY;
     /* 0x56C */ f32 flameScaleX;
-    /* 0x570 */ char unk_570[0x54];
+    /* 0x570 */ char unk_570[0xC];
+    /* 0x57C */ Vec3f flamePos[6];
     /* 0x5C4 */ Vec3f bodyPartsPos[5];
     /* 0x600 */ Vec3f bodyPartsVelocity[5];
     /* 0x63C */ char unk_63C[0x68];
@@ -40,17 +41,21 @@ typedef struct EnBbfall {
 #define BUBBLE_BODYPART_MAX 5
 
 #define BUBBLE_ANIM_FLYING ((struct AnimationHeader*)0) // mm's gBubbleFlyingAnim, an index
+#define BUBBLE_ANIM_ATTACK ((struct AnimationHeader*)1) // mm's gBubbleAttackAnim, an index
 #define BUBBLE_ANIM_DAMAGE ((struct AnimationHeader*)2) // an index
 
 // MM3D's conversion of a step per frame at 20 frames a second to one at 30, rounded away from zero.
 #define STEP_30FPS(x) (((x) > 0) ? (s32)((x) * 2.0f / 3.0f + 0.5f) : (s32)((x) * 2.0f / 3.0f - 0.5f))
 
-void EnBbfall_Emerge(EnBbfall* self, PlayState* play); // 0x270134
-void EnBbfall_Fly(EnBbfall* self, PlayState* play);    // 0x55F5EC
-void EnBbfall_SetupWaitForPlayer(EnBbfall* self);      // 0x30BA08
-void EnBbfall_Down(EnBbfall* self, PlayState* play);   // 0x24C6B4
-void EnBbfall_Damage(EnBbfall* self, PlayState* play); // 0x278B8C
-void EnBbfall_Dead(EnBbfall* self, PlayState* play);   // 0x554D30
+extern CollisionCheckInfoInit sEnBbfallColChkInfoInit; // 0x00670DF8
+
+void EnBbfall_Emerge(EnBbfall* self, PlayState* play);        // 0x270134
+void EnBbfall_Fly(EnBbfall* self, PlayState* play);           // 0x55F5EC
+void EnBbfall_SetupWaitForPlayer(EnBbfall* self);             // 0x30BA08
+void EnBbfall_WaitForPlayer(EnBbfall* self, PlayState* play); // 0x56D2EC
+void EnBbfall_Down(EnBbfall* self, PlayState* play);          // 0x24C6B4
+void EnBbfall_Damage(EnBbfall* self, PlayState* play);        // 0x278B8C
+void EnBbfall_Dead(EnBbfall* self, PlayState* play);          // 0x554D30
 
 #ifdef __cplusplus
 }

@@ -52,6 +52,7 @@ void func_80C12378(EnThiefbird* self, PlayState* play); // 0x33C698
 void func_80C11538(EnThiefbird* self);                  // 0x2C3118
 void func_80C126D8(EnThiefbird* self, PlayState* play); // 0x2FA344
 void func_80C10984(EnThiefbird* self, s32 arg1);        // 0x4725A0
+void func_80C11DF0(EnThiefbird* self, PlayState* play); // 0x555A54
 
 extern Vec3f D_80C13920; // 0x0079B9CC, mm's file static (the point the bird flies off to)
 

@@ -22,6 +22,7 @@ typedef struct EnTimeTag {
 void EnTimeTag_SoaringEngraving_Wait(EnTimeTag* self, PlayState* play);    // 0x287630
 void EnTimeTag_SoaringEngraving_GetSong(EnTimeTag* self, PlayState* play); // 0x343DBC
 
+void EnTimeTag_Diary_AfterOcarina(EnTimeTag* self, PlayState* play);          // 0x3842CC
 void EnTimeTag_Diary_Wait(EnTimeTag* self, PlayState* play);                  // 0x25B0F4
 void EnTimeTag_Diary_Cutscene(EnTimeTag* self, PlayState* play);              // 0x342DB8
 void EnTimeTag_Diary_TeachEvanSongSnippets(EnTimeTag* self, PlayState* play); // 0x3EB2E0

@@ -42,7 +42,9 @@ typedef enum GuardNutsAnimation {
     /* 3 */ GUARD_NUTS_ANIM_WALK_2
 } GuardNutsAnimation;
 
+#define GUARD_NUTS_WAIT_STATE 0
 #define GUARD_NUTS_TALKING_STATE 1
+#define WEEKEVENTREG_23_20 PACK_WEEKEVENTREG_FLAG(23, 0x20)
 #define GUARD_NUTS_BURROWED_STATE 3
 #define GUARD_NUTS_UNK_STATE 4
 
@@ -50,9 +52,12 @@ extern u16 sEnGuardNutsTextIds[]; // 0x00678628, mm's sTextIds
 
 void EnGuardNuts_ChangeAnim(EnGuardNuts* self, s32 animIndex);      // 0x2F718C
 void EnGuardNuts_Burrow(EnGuardNuts* self, PlayState* play);        // 0x2FAC94
+void EnGuardNuts_SetupWait(EnGuardNuts* self);                      // 0x30C368
+void EnGuardNuts_Unburrow(EnGuardNuts* self, PlayState* play);      // 0x414F24
 void EnGuardNuts_SetupUnburrow(EnGuardNuts* self, PlayState* play); // 0x555B78
 void func_80ABB590(EnGuardNuts* self, PlayState* play);             // 0x3E9B2C
 void EnGuardNuts_Update(Actor* thisx, PlayState* play);             // 0x4B7F94
+void EnGuardNuts_Wait(EnGuardNuts* self, PlayState* play);          // 0x570B44
 
 #ifdef __cplusplus
 }

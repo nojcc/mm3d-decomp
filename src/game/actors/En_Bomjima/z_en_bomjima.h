@@ -15,8 +15,20 @@ extern "C" {
 #define ENBOMJIMA_GET_F(thisx) ((thisx)->params & 0xF)
 #define ENBOMJIMA_GET_F0(thisx) (((thisx)->params >> 4) & 0xF)
 
+#define WEEKEVENTREG_11_01 PACK_WEEKEVENTREG_FLAG(11, 0x01)
+#define WEEKEVENTREG_11_02 PACK_WEEKEVENTREG_FLAG(11, 0x02)
+#define WEEKEVENTREG_11_04 PACK_WEEKEVENTREG_FLAG(11, 0x04)
+#define WEEKEVENTREG_11_08 PACK_WEEKEVENTREG_FLAG(11, 0x08)
+#define WEEKEVENTREG_11_10 PACK_WEEKEVENTREG_FLAG(11, 0x10)
 #define WEEKEVENTREG_73_10 PACK_WEEKEVENTREG_FLAG(73, 0x10)
 #define WEEKEVENTREG_75_40 PACK_WEEKEVENTREG_FLAG(75, 0x40)
+#define WEEKEVENTREG_76_01 PACK_WEEKEVENTREG_FLAG(76, 0x01)
+#define WEEKEVENTREG_76_02 PACK_WEEKEVENTREG_FLAG(76, 0x02)
+#define WEEKEVENTREG_76_04 PACK_WEEKEVENTREG_FLAG(76, 0x04)
+#define WEEKEVENTREG_76_08 PACK_WEEKEVENTREG_FLAG(76, 0x08)
+#define WEEKEVENTREG_76_10 PACK_WEEKEVENTREG_FLAG(76, 0x10)
+#define WEEKEVENTREG_77_02 PACK_WEEKEVENTREG_FLAG(77, 0x02)
+#define WEEKEVENTREG_85_01 PACK_WEEKEVENTREG_FLAG(85, 0x01)
 #define WEEKEVENTREG_85_02 PACK_WEEKEVENTREG_FLAG(85, 0x02)
 
 struct EnBomjima;
@@ -26,6 +38,8 @@ typedef void (*EnBomjimaActionFunc)(struct EnBomjima*, PlayState*);
 typedef enum EnBomjimaAnimation {
     /* -1 */ ENBOMJIMA_ANIM_NONE = -1,
     /*  0 */ ENBOMJIMA_ANIM_IDLE = 0,
+    /*  1 */ ENBOMJIMA_ANIM_HANDS_ON_HIPS = 1,
+    /*  3 */ ENBOMJIMA_ANIM_TALK_HANDS_ON_HIPS = 3,
     /*  5 */ ENBOMJIMA_ANIM_WALK = 5,
     /*  6 */ ENBOMJIMA_ANIM_SURPRISE = 6,
     /*  8 */ ENBOMJIMA_ANIM_DAZED = 8,
@@ -63,7 +77,8 @@ typedef struct EnBomjima {
     /* 0xB9E */ s16 unk_2C2;
     /* 0xBA0 */ s16 cutsceneTimer;
     /* 0xBA2 */ s16 unk_2C6;
-    /* 0xBA4 */ char unk_BA4[0x4];
+    /* 0xBA4 */ s16 unk_2C8; // mm's name, after its offset there
+    /* 0xBA6 */ char unk_BA6[0x2];
     /* 0xBA8 */ f32 animEndFrame;
     /* 0xBAC */ char unk_BAC[0x4];
     /* 0xBB0 */ s16 csIdList[4];
@@ -82,6 +97,8 @@ typedef struct EnBomjima {
 } EnBomjima;
 
 extern ColliderCylinderInit sEnBomjimaCylinderInit; // 0x00671984, mm's sCylinderInit
+extern u16 D_80C00A54[];                            // 0x006719BC
+extern u16 D_80C00A70[];                            // 0x006719D6
 
 void EnBomjima_ChangeAnim(EnBomjima* self, s32 animIndex, f32 playSpeed); // 0x2F6FD8
 void func_80BFEA94(EnBomjima* self, PlayState* play);                     // 0x37B208

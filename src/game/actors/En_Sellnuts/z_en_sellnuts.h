@@ -36,11 +36,13 @@ typedef struct EnSellnuts {
     /* 0xE18 */ s16 unk_368;
 } EnSellnuts;
 
-extern u16 sEnSellnutsTextIds[]; // 0x00682D4C, mm's D_80ADD910
+extern u16 sEnSellnutsTextIds[];         // 0x00682D4C, mm's D_80ADD910
+extern u16 sEnSellnutsExchangeTextIds[]; // 0x00682D64, mm's D_80ADD930
 
 void func_80ADC6D0(EnSellnuts* self, PlayState* play); // 0x3DD014
 void func_80ADB544(EnSellnuts* self, PlayState* play); // 0x3DD0C0
 void func_80ADC580(EnSellnuts* self, PlayState* play); // 0x32FC34
+void func_80ADB0D8(EnSellnuts* self, PlayState* play); // 0x4692A4
 void func_80ADBCE4(EnSellnuts* self, PlayState* play); // 0x40CBE8
 
 #ifdef __cplusplus

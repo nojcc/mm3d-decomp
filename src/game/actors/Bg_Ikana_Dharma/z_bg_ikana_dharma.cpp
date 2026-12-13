@@ -115,4 +115,38 @@ void BgIkanaDharma_Update(Actor* thisx, PlayState* play) {
     Actor_SetFocus(&self->dyna.actor, 40.0f);
 }
 #endif
+
+#ifdef NON_MATCHING
+// 8 off. The hit flag is cleared through r1 where the game uses r2, the cylinder call sets its pointer before the
+// actor, and the pushed-away yaw's half-difference is one shift. s16 angles were 18 off.
+void BgIkanaDharma_WaitForHit(BgIkanaDharma* self, PlayState* play) {
+    s32 wasHit = (self->collider.base.acFlags & AC_HIT) != 0;
+    Player* player = GET_PLAYER(play);
+    s32 angle1;
+    s32 angle2;
+
+    if (wasHit) {
+        self->collider.base.acFlags &= ~AC_HIT;
+    }
+
+    if (wasHit && (play->sFirstHitBgIkanaDharma == NULL)) {
+        play->sFirstHitBgIkanaDharma = &self->dyna.actor;
+        Flags_SetSwitch(play, BGIKANADHARMA_GET_SWITCH_FLAG(&self->dyna.actor));
+        angle1 = BINANG_ADD(self->dyna.actor.yawTowardsPlayer, 0x8000);
+        angle2 = BINANG_SUB(player->actor.shape.rot.y, angle1) >> 1;
+        self->dyna.actor.world.rot.y = angle1 + angle2 + 0xF000;
+        self->dyna.actor.speed = 20.0f;
+        Actor_PlaySfx(&self->dyna.actor, NA_SE_EV_DARUMA_VANISH);
+        CutsceneManager_Queue(self->dyna.actor.csId, 1);
+        self->actionFunc = BgIkanaDharma_StartCutscene;
+    } else if (CHECK_FLAG_ALL(self->dyna.actor.flags, ACTOR_FLAG_INSIDE_CULLING_VOLUME) &&
+               (play->sFirstHitBgIkanaDharma == NULL) && (self->dyna.actor.xzDistToPlayer < 420.0f)) {
+        angle1 = ABS_ALT(BINANG_SUB(self->dyna.actor.yawTowardsPlayer, player->actor.shape.rot.y));
+        if (angle1 > 0x4000) {
+            Collider_UpdateCylinder(&self->dyna.actor, &self->collider);
+            CollisionCheck_SetAC(play, &play->colChkCtx, &self->collider.base);
+        }
+    }
+}
+#endif
 }

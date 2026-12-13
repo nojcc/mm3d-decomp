@@ -29,12 +29,16 @@ typedef struct BgDblueBalance {
     /* 0x220 */ s32 isSwitchFlagSet;
     /* 0x224 */ char unk_224[0x4];
     /* 0x228 */ s16 unk_228; // mm's unk_178
-    /* 0x22A */ char unk_22A[0x4];
+    /* 0x22A */ s16 unk_17A;
+    /* 0x22C */ char unk_22C[0x1];
+    /* 0x22D */ s8 unk_17D;
     /* 0x22E */ s8 unk_17E; // mm's names, after their offsets there
     /* 0x22F */ s8 unk_17F;
     /* 0x230 */ s8 isSwitchPressed;
     /* 0x231 */ s8 isHeavySwitchPressed;
-    /* 0x232 */ char unk_232[0xAA];
+    /* 0x232 */ char unk_232[0x1];
+    /* 0x233 */ u8 unk_183;
+    /* 0x234 */ char unk_234[0xA8];
     /* 0x2DC */ void* unk_2DC; // MM3D's models, func_003B9C2C's
     /* 0x2E0 */ void* unk_2E0;
     /* 0x2E4 */ void* unk_2E4[8]; // type 3's

@@ -17,6 +17,8 @@ typedef struct BgHakaTomb {
     /* 0x000 */ DynaPolyActor dyna;
     /* 0x20C */ BgHakaTombActionFunc actionFunc;
     /* 0x210 */ s16 csIdList[1];
+    /* 0x212 */ char unk_212[0x2];
+    /* 0x214 */ void* model; // MM3D's: func_003B9C2C's model
 } BgHakaTomb;
 
 void BgHakaTomb_DoNothing(BgHakaTomb* self, PlayState* play); // 0x51731C
