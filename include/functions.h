@@ -408,7 +408,9 @@ s32 Collider_DestroyJntSph(struct PlayState* play, ColliderJntSph* jntSph);     
 s32 Collider_InitJntSph(struct PlayState* play, ColliderJntSph* collider);                           // 0x20D5C8
 s32 Collider_SetJntSph(struct PlayState* play, ColliderJntSph* collider, struct Actor* actor,
                        struct ColliderJntSphInit* src, ColliderJntSphElement* elements); // 0x212A3C
-s32 Collider_DestroyCylinder(struct PlayState* play, ColliderCylinder* cyl);             // 0x2969E4
+s32 Collider_InitAndSetJntSph(struct PlayState* play, ColliderJntSph* jntSph, struct Actor* actor,
+                              struct ColliderJntSphInit* src, ColliderJntSphElement* elements); // 0x41B978
+s32 Collider_DestroyCylinder(struct PlayState* play, ColliderCylinder* cyl);                    // 0x2969E4
 s32 Collider_SetCylinder(struct PlayState* play, ColliderCylinder* cyl, struct Actor* actor,
                          ColliderCylinderInit* src);                              // 0x2D8FF4
 void Collider_UpdateCylinder(struct Actor* actor, ColliderCylinder* cyl);         // 0x2183FC
@@ -566,9 +568,13 @@ void* FUN_001fd6f4(void* arg0, void* cmb, void* arg2); // 0x1FD6F4 (MM3D only: m
 void* FUN_001f269c(ZARInfo* zarInfo, s32 index);       // 0x1F269C (MM3D only: an archive's animation by index)
 void FUN_00224540(Vec3f* dest, MtxF* mtx, Vec3f* src); // 0x224540 (Matrix_MultVec3f on a matrix of the caller's)
 void FUN_0022d578(MtxF* mtx, Vec3f* axis, f32 angle);  // 0x22D578 (Matrix_RotateAxisF into a matrix of the caller's)
-f32 FUN_0022de58(f32 x);                               // 0x22DE58 (mm's Math_FAcosF where EnBomChu calls it)
-void FUN_0043f6b4(struct PlayState* play, u32 seqId);  // 0x43F6B4
-void FUN_0015d050(u32 seqId);                          // 0x15D050
+// nn::math's table-based functions, in 128ths of pi: Atan2FIdx, CosFIdx and SinFIdx (En_Pametfrog).
+f32 FUN_001ee31c(f32 y, f32 x);                       // 0x1EE31C
+f32 FUN_0022d688(f32 idx);                            // 0x22D688
+f32 FUN_001ee2a0(f32 idx);                            // 0x1EE2A0
+f32 FUN_0022de58(f32 x);                              // 0x22DE58 (mm's Math_FAcosF where EnBomChu calls it)
+void FUN_0043f6b4(struct PlayState* play, u32 seqId); // 0x43F6B4
+void FUN_0015d050(u32 seqId);                         // 0x15D050
 void Actor_RequestQuakeAndRumble(struct Actor* actor, struct PlayState* play, s16 quakeY,
                                  s16 quakeDuration); // 0x3F08B0: MM3D's has no rumble
 // The pushable block's callees (ObjOshihiki_Init, _SetGround and _CheckWall).
