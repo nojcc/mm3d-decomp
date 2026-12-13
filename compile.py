@@ -27,7 +27,10 @@ CLI:
     python3 compile.py --objects     # compile the C and check its names (no code.bin needed)
     python3 compile.py --context-deps  # list placed functions whose match needs the NON_MATCHING context
     python3 compile.py --setup       # build, then write the objdiff targets and objdiff.json
-    python3 compile.py --clean
+    python3 compile.py --clean     # remove build/us; the next build compiles every file
+
+Builds are incremental: an object is recompiled only when its source or a header it includes has changed
+(docs/build_pipeline.md, Compile).
 
 On a Mac (or anywhere without wibo), the script re-runs itself inside the
 mm3d-build Docker image (tools/docker-build.sh).
@@ -36,12 +39,14 @@ mm3d-build Docker image (tools/docker-build.sh).
 import argparse
 import csv
 import hashlib
+import json
 import os
 import re
 import shutil
 import struct
 import subprocess
 import sys
+import threading
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -199,25 +204,88 @@ def plain_path(src):
     return object_path(src, "plain") if has_context(src) else object_path(src)
 
 
-def compile_one(job):
-    src, variant = job
-    obj = object_path(src, variant)
-    obj.parent.mkdir(parents=True, exist_ok=True)
+def compile_cmd(src, obj, variant):
     cmd = ["wibo", str(ARMCC), "-c", *CFLAGS]
     if variant == "context":
         cmd.append("-DNON_MATCHING")
     for inc in INCLUDES:
         cmd += ["-I", str(ROOT / inc)]
-    cmd += [str(src), "-o", str(obj)]
-    run(cmd, cwd=ROOT)
-    return obj
+    return cmd + [str(src), "-o", str(obj)]
+
+
+# Incremental builds. Each object has a stamp beside it (<object>.stamp, JSON): the command that built it and the
+# SHA-1 of every file the compile read (the source and each header armcc's --depend lists). An object is rebuilt
+# when its stamp is missing, the command differs, or any of those files is gone or has other contents. Contents,
+# not times: git, the git-off rename and Docker's file sharing all move times without changing a byte.
+_hashes = {}
+_hash_lock = threading.Lock()
+
+
+def file_hash(path):
+    with _hash_lock:
+        h = _hashes.get(path)
+    if h is None:
+        try:
+            h = hashlib.sha1(Path(path).read_bytes()).hexdigest()
+        except OSError:
+            h = ""
+        with _hash_lock:
+            _hashes[path] = h
+    return h
+
+
+def stamp_path(obj):
+    return obj.with_name(obj.name + ".stamp")
+
+
+def up_to_date(obj, cmd):
+    try:
+        stamp = json.loads(stamp_path(obj).read_text())
+    except (OSError, ValueError):
+        return False
+    if not obj.exists() or stamp.get("cmd") != cmd or not stamp.get("deps"):
+        return False
+    return all(h and file_hash(p) == h for p, h in stamp["deps"].items())
+
+
+def read_depend(d_path, src):
+    """The files a compile read, from armcc's --depend output (one `object: file` line each, unix_escaped)."""
+    deps = []
+    for line in d_path.read_text().splitlines():
+        _, sep, path = line.partition(": ")
+        if sep:
+            deps.append(path.strip().replace("\\ ", " "))
+    return deps or [str(src)]
+
+
+def compile_one(job):
+    """Compile one source (job: (src, variant)); return True if it was compiled, False if its object was current."""
+    src, variant = job
+    obj = object_path(src, variant)
+    cmd = compile_cmd(src, obj, variant)
+    if up_to_date(obj, cmd):
+        return False
+    obj.parent.mkdir(parents=True, exist_ok=True)
+    stamp_path(obj).unlink(missing_ok=True)
+    src_hash = hashlib.sha1(
+        src.read_bytes()
+    ).hexdigest()  # before the compile: an edit made during it rebuilds next time
+    d_path = obj.with_name(obj.name + ".d")
+    run(cmd + ["--depend=%s" % d_path, "--depend_format=unix_escaped"], cwd=ROOT)
+    deps = {p: file_hash(p) for p in read_depend(d_path, src)}
+    deps[str(src)] = src_hash
+    d_path.unlink(missing_ok=True)
+    stamp_path(obj).write_text(json.dumps({"cmd": cmd, "deps": deps}, indent=0))
+    return True
 
 
 def compile_all(srcs):
+    """Compile every source, skipping objects that are current (up_to_date); returns the context objects and the
+    number of compiles run."""
     jobs = [(s, "context") for s in srcs] + [(s, "plain") for s in srcs if has_context(s)]
     with ThreadPoolExecutor(max_workers=max(1, (os.cpu_count() or 2) - 1)) as ex:
-        list(ex.map(compile_one, jobs))
-    return [object_path(s) for s in srcs]
+        compiled = sum(ex.map(compile_one, jobs))
+    return [object_path(s) for s in srcs], compiled, len(jobs)
 
 
 def defined_functions(obj):
@@ -860,8 +928,11 @@ def main():
 
     BUILD.mkdir(parents=True, exist_ok=True)
     srcs = sources()
-    objs = compile_all(srcs)
-    print("compiled %d source files (%d with NON_MATCHING context)" % (len(srcs), sum(map(has_context, srcs))))
+    objs, compiled, jobs = compile_all(srcs)
+    print(
+        "compiled %d source files (%d with NON_MATCHING context): %d of %d objects rebuilt, the rest current"
+        % (len(srcs), sum(map(has_context, srcs)), compiled, jobs)
+    )
     functions = load_functions()
     names = symbols.addresses()
     data_names = data_symbols()

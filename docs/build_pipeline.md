@@ -59,6 +59,16 @@ under [wibo](https://github.com/decompals/wibo), with the flags in `compile.py` 
 explained in [`compiler.md`](./compiler.md)). `--split_sections` puts each function in its own
 section, `i.<name>`, with its literal pool. Objects go to `build/us/obj/`.
 
+The compile is incremental. Beside each object is a stamp (`<object>.stamp`) holding the command
+that built it and the SHA-1 of every file armcc read for it: the source, and each header its
+`--depend` output lists. A build recompiles an object only when its stamp is missing, the command
+differs, or one of those files is gone or has other contents. It compares contents rather than
+times, so git checkouts, renaming `.git` and Docker's file sharing don't force rebuilds. An edit to
+one actor file recompiles that file alone, and a change to a header every file includes
+(`global.h` and what it pulls in) recompiles everything. `--depend` changes only the object's
+`.comment` section (armcc's record of its command line), which never reaches the image. For a
+build from nothing, run `python3 compile.py --clean` first.
+
 ### 2. Find each C function's address
 
 `compile.py` reads each object's sections and symbols, and for every section that ends up in
@@ -283,6 +293,9 @@ checkout at `/src`.
   SDK functions go in units of their own (`asm/runtime/`, `asm/sdk/`), so the `game` category,
   which the site and badge show, counts only Grezzo's code.
 - **`objdiff.json`**, committed, lists the units.
+
+A target whose assembly text is unchanged since the last `--setup`, with its object present, is
+not assembled again; the others are assembled in parallel.
 
 `tools/progress.sh` runs `--setup`, then `objdiff-cli report generate`, and writes
 `progress/report.json`. Contributors commit that report with their C.
