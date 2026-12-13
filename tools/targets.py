@@ -23,6 +23,7 @@ kind) are left out, so they count neither way.
 import csv
 import json
 import os
+from concurrent.futures import ThreadPoolExecutor
 
 import arm_scan
 
@@ -171,8 +172,10 @@ class Targets:
         return "game"
 
     def write(self, c_units, build_dir, assemble):
-        """Write and assemble each unit's target; return objdiff.json's unit list."""
+        """Write and assemble each unit's target; return objdiff.json's unit list. A target whose assembly text is
+        the same as last time, with its object present, is left as it is; the rest are assembled in parallel."""
         out = []
+        pending = []
         for name, src, base_obj, addrs in self.units(c_units):
             s_path = os.path.join(build_dir, "target", name + ".s")
             o_path = s_path[:-2] + ".o"
@@ -183,9 +186,18 @@ class Targets:
             ]
             for a in addrs:
                 lines += self.function_asm(a)
-            with open(s_path, "w") as f:
-                f.write("\n".join(lines) + "\n")
-            assemble(s_path, o_path)
+            text = "\n".join(lines) + "\n"
+            try:
+                with open(s_path) as f:
+                    same = f.read() == text
+            except OSError:
+                same = False
+            if not (same and os.path.exists(o_path)):
+                if os.path.exists(o_path):
+                    os.remove(o_path)
+                with open(s_path, "w") as f:
+                    f.write(text)
+                pending.append((s_path, o_path))
             unit = {"name": name, "target_path": os.path.relpath(o_path, self.root)}
             if base_obj:
                 unit["base_path"] = os.path.relpath(base_obj, self.root)
@@ -194,6 +206,8 @@ class Targets:
                 meta["source_path"] = os.path.relpath(src, self.root)
             unit["metadata"] = meta
             out.append(unit)
+        with ThreadPoolExecutor(max_workers=max(1, (os.cpu_count() or 2) - 1)) as ex:
+            list(ex.map(lambda so: assemble(*so), pending))
         return out
 
 
