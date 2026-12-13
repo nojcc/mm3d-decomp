@@ -47,6 +47,8 @@ def elf_function(path, name):
     cand = [s for s in syms if s[0] == name] or [s for s in syms if pat.search(s[0]) and (s[3] & 0xF) == 2]
     if not cand:
         sys.exit("%s: no symbol %s" % (path, name))
+    if len(cand) > 1 and cand[0][0] != name:
+        sys.exit("%s: %s is ambiguous: %s" % (path, name, ", ".join(sorted(s[0] for s in cand))))
     _, val, size, _, shndx = cand[0]
     sec = secs[shndx]
     code = d[sec[4] + val : sec[4] + val + size]
