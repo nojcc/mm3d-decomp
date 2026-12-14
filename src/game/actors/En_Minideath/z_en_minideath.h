@@ -14,6 +14,7 @@ struct EnMinideath;
 typedef void (*EnMinideathActionFunc)(struct EnMinideath*, PlayState*);
 
 #define MINIDEATH_ACTION_CONTINUE 0
+#define MINIDEATH_ACTION_INTRO_1 7
 #define MINIDEATH_ACTION_INTRO_2 8
 #define MINIDEATH_ACTION_INTRO_3 9
 
@@ -51,6 +52,7 @@ void EnMinideath_Return(EnMinideath* self, PlayState* play);        // 0x27EC24
 void EnMinideath_Intro1(EnMinideath* self, PlayState* play);        // 0x27F318
 void EnMinideath_Intro2(EnMinideath* self, PlayState* play);        // 0x3BD3EC
 void EnMinideath_Intro3(EnMinideath* self, PlayState* play);        // 0x2FBF08
+void EnMinideath_PreBattle(EnMinideath* self, PlayState* play);     // 0x306760
 
 #ifdef __cplusplus
 }

@@ -105,6 +105,9 @@ typedef struct BossHakugin {
 
 #define GOHT_ANIM_STATIONARY ((struct AnimationHeader*)4) // mm's gGohtStationaryAnim, an index
 
+void BossHakugin_FrozenBeforeFight(BossHakugin* self, PlayState* play);                        // 0x2C420C
+void BossHakugin_CutsceneStart(BossHakugin* self, PlayState* play);                            // 0x3E71FC
+void BossHakugin_SetupCutsceneStart(BossHakugin* self);                                        // 0x4AE76C
 void BossHakugin_Throw(BossHakugin* self, PlayState* play);                                    // 0x24E448
 void BossHakugin_ShootLightning(BossHakugin* self, PlayState* play);                           // 0x2A93D0
 void BossHakugin_SetupRun(BossHakugin* self);                                                  // 0x2C7784

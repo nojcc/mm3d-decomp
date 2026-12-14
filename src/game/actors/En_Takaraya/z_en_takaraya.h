@@ -18,7 +18,8 @@ typedef void (*EnTakarayaActionFunc)(struct EnTakaraya*, PlayState*);
 typedef struct EnTakaraya {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x280 */ char unk_280[0xB4C];
+    /* 0x280 */ char unk_280[0x95C];
+    /* 0xBDC */ char unk_BDC[0x1F0];
     /* 0xDCC */ EnTakarayaActionFunc actionFunc;
     /* 0xDD0 */ u8 eyeTexIndex;
     /* 0xDD1 */ u8 unk2AD;
@@ -34,6 +35,7 @@ void func_80ADF654(EnTakaraya* self, PlayState* play);   // 0x539504
 void func_80ADF520(EnTakaraya* self, PlayState* play);   // 0x559104
 void func_80ADF338(EnTakaraya* self, PlayState* play);   // 0x336914
 void func_80ADF7CC(EnTakaraya* self, PlayState* play);   // 0x3BCE00
+void EnTakaraya_Destroy(Actor* thisx, PlayState* play);  // 0x4323C8
 
 #ifdef __cplusplus
 }

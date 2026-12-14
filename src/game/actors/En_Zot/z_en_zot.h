@@ -19,7 +19,9 @@ typedef struct EnZot {
     /* 0x1FC */ SkelAnime skelAnime;
     /* 0x284 */ char unk_284[0x4];
     /* 0x288 */ ColliderCylinder collider;
-    /* 0x2E0 */ char unk_2E0[0xA78];
+    /* 0x2E0 */ char unk_2E0[0x888];
+    /* 0xB68 */ u8 unk_B68; // the three slots FUN_001fdb54 frees
+    /* 0xB69 */ char unk_B69[0x1EF];
     /* 0xD58 */ Vec3s headRot;
     /* 0xD5E */ Vec3s torsoRot;
     /* 0xD64 */ Actor* unk_2D8[5]; // mm's unk_2D8
@@ -59,6 +61,7 @@ void func_80B97B5C(EnZot* self, PlayState* play);               // 0x284A5C
 s32 func_80B96E5C(EnZot* self);                                 // 0x2A2714
 void EnZot_ChangeAnim(EnZot* self, s16 animIndex, u8 animMode); // 0x3EDDEC
 void EnZot_Update(Actor* thisx, PlayState* play);               // 0x3AD8CC
+void EnZot_Destroy(Actor* thisx, PlayState* play);              // 0x32C7F4
 
 typedef enum EnZotAnimation {
     /* 0 */ ENZOT_ANIM_0,

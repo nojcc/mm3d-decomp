@@ -39,7 +39,9 @@ typedef struct MessageContext {
     /* 0x346 */ u16 ocarinaMode;    // OCARINA_MODE_*
     /* 0x348 */ u16 ocarinaAction;  // OcarinaSongActionId
     /* 0x34A */ u16 lastPlayedSong; // OCARINA_SONG_*
-    /* 0x34C */ char unk_34C[0x3C];
+    /* 0x34C */ char unk_34C[0x16];
+    /* 0x362 */ s16 blockSunsSong; // mm's msgCtx.blockSunsSong
+    /* 0x364 */ char unk_364[0x24];
     /* 0x388 */ s32 firstChoicePrice; // a shop item's price (EnGirlA's CanBuy functions)
     /* 0x38C */ char unk_38C[0xC];
     /* 0x398 */ s32 rupeesTotal; // mm's msgCtx.rupeesTotal: the bank's balance (EnGinkoMan_Stamp)
@@ -136,7 +138,9 @@ typedef enum FaceReactionSet {
 
 // The message window (gMessageObject) and MessageMgr_Get's manager, as far as the C reads them.
 typedef struct MessageWindow {
-    /* 0x000 */ char unk_000[MESSAGE_WINDOW_TEXT_ID];
+    /* 0x000 */ char unk_000[0x3DC];
+    /* 0x3DC */ s32 msgLength; // mm's msgCtx.msgLength, read as a word (func_8096B174)
+    /* 0x3E0 */ char unk_3E0[0x14];
     /* 0x3F4 */ s32 textId; // MessageWindow_SetText's id (it stores a word): mm's msgCtx.currentTextId
     /* 0x3F8 */ char unk_3F8[0x38];
     /* 0x430 */ s32 choiceIndex; // mm's msgCtx.choiceIndex; MessageWindow_SetText stores a word

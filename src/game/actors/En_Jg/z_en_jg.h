@@ -26,8 +26,10 @@ typedef void (*EnJgActionFunc)(struct EnJg*, PlayState*);
 #define EN_JG_ANIM_WALK 1
 #define EN_JG_ANIM_SURPRISE_START 4
 #define EN_JG_ANIM_SURPRISE_LOOP 5
+#define EN_JG_ANIM_FROZEN_START 7
 #define EN_JG_ANIM_FROZEN_LOOP 8
 
+#define EN_JG_ACTION_FIRST_THAW 0
 #define EN_JG_ACTION_SPAWNING 1
 #define EN_JG_ACTION_LULLABY_INTRO_CS 3
 
@@ -66,21 +68,25 @@ extern ColliderCylinderInit sEnJgCylinderInit;      // 0x0067AC40, mm's sCylinde
 extern CollisionCheckInfoInit2 sEnJgColChkInfoInit; // 0x0067AC78, mm's sColChkInfoInit
 extern AnimationInfoS sEnJgAnimationInfo[];         // 0x0067AC84, mm's sAnimationInfo
 extern DamageTable sEnJgDamageTable;                // 0x0079AA58, mm's sDamageTable
+extern Vec3f sEnJgSfxPos;                           // 0x0079AA78, mm's sSfxPos
 
-void EnJg_SetupGoronShrineCheer(EnJg* self);                                       // 0x334500
-void EnJg_GoronShrineCheer(EnJg* self, PlayState* play);                           // 0x266820
-s32 EnJg_GetNextTextId(EnJg* self);                                                // 0x3B076C
-void EnJg_GoronShrineIdle(EnJg* self, PlayState* play);                            // 0x2669EC
-void EnJg_GoronShrineTalk(EnJg* self, PlayState* play);                            // 0x266950
-void EnJg_LullabyIntroCutsceneAction(EnJg* self, PlayState* play);                 // 0x360C44
-void EnJg_Freeze(EnJg* self, PlayState* play);                                     // 0x2983E8
-void EnJg_FrozenIdle(EnJg* self, PlayState* play);                                 // 0x39C398
-void FUN_0039c330(EnJg* self, PlayState* play);                                    // 0x39C330
-void EnJg_Update(Actor* thisx, PlayState* play);                                   // 0x360AD4
-void EnJg_AlternateTalkOrWalkInPlace(EnJg* self, PlayState* play);                 // 0x244268
-void EnJg_Walk(EnJg* self, PlayState* play);                                       // 0x3227F4
-void EnJg_Idle(EnJg* self, PlayState* play);                                       // 0x246178
+void EnJg_SetupGoronShrineCheer(EnJg* self);                       // 0x334500
+void EnJg_GoronShrineCheer(EnJg* self, PlayState* play);           // 0x266820
+s32 EnJg_GetNextTextId(EnJg* self);                                // 0x3B076C
+void EnJg_GoronShrineIdle(EnJg* self, PlayState* play);            // 0x2669EC
+void EnJg_GoronShrineTalk(EnJg* self, PlayState* play);            // 0x266950
+void FUN_00322794(EnJg* self, PlayState* play);                    // 0x322794 mm's EnJg_TeachLullabyIntro
+void EnJg_LullabyIntroCutsceneAction(EnJg* self, PlayState* play); // 0x360C44
+void EnJg_Freeze(EnJg* self, PlayState* play);                     // 0x2983E8
+void EnJg_FrozenIdle(EnJg* self, PlayState* play);                 // 0x39C398
+void FUN_0039c330(EnJg* self, PlayState* play);                    // 0x39C330
+void EnJg_Update(Actor* thisx, PlayState* play);                   // 0x360AD4
+void EnJg_AlternateTalkOrWalkInPlace(EnJg* self, PlayState* play); // 0x244268
+void EnJg_Walk(EnJg* self, PlayState* play);                       // 0x3227F4
+void EnJg_SetupWalk(EnJg* self, PlayState* play);                  // 0x2E0AF4
+void EnJg_Idle(EnJg* self, PlayState* play);                       // 0x246178
 void EnJg_CheckIfTalkingToPlayerAndHandleFreezeTimer(EnJg* self, PlayState* play); // 0x24617C
+void FUN_00322a4c(EnJg* self, PlayState* play);                                    // 0x322A4C, mm's EnJg_SetupTalk
 
 #ifdef __cplusplus
 }

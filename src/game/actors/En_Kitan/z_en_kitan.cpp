@@ -3,7 +3,9 @@
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Kitan/z_en_kitan.c.
  * EnKitan_TalkAfterGivingPrize. `this` is `self`. The skeleton update is FUN_004cfab0, the chuckle animation is
  * index 0, and once the talk is accepted it calls FUN_0059c4f0 with the player and the actor's id.
- * EnKitan_Appear. The skeleton update is FUN_004cfab0, and once it has finished scaling the timer is 900, mm's 600. */
+ * EnKitan_Appear. The skeleton update is FUN_004cfab0, and once it has finished scaling the timer is 900, mm's 600.
+ * EnKitan_WaitForPrizeTextboxClosed does not match (NON_MATCHING): the flag and the action store are scheduled apart.
+ * EnKitan_Leave. The skeleton update is FUN_004cfab0, and the scale shrinks by 0.7. */
 #include "game/actors/En_Kitan/z_en_kitan.h"
 
 extern "C" {
@@ -43,6 +45,20 @@ void EnKitan_TalkAfterGivingPrize(EnKitan* self, PlayState* play) {
 }
 #endif
 
+#ifdef NON_MATCHING
+// 8 off, same length. The action pointer is stored before the flag, and -1 is materialised at the tail
+// call. The game ors the flags first and sets up 1000.0f and -1 before either store.
+void EnKitan_WaitForPrizeTextboxClosed(EnKitan* self, PlayState* play) {
+    FUN_004cfab0(&self->skelAnime);
+
+    if (Actor_TextboxIsClosing(&self->actor, play)) {
+        self->actor.flags |= ACTOR_FLAG_TALK_OFFER_AUTO_ACCEPTED;
+        self->actionFunc = EnKitan_TalkAfterGivingPrize;
+        Actor_OfferTalkExchange(&self->actor, play, 1000.0f, 1000.0f, PLAYER_IA_MINUS1);
+    }
+}
+#endif
+
 void EnKitan_Appear(EnKitan* self, PlayState* play) {
     FUN_004cfab0(&self->skelAnime);
 
@@ -55,6 +71,18 @@ void EnKitan_Appear(EnKitan* self, PlayState* play) {
         self->actionFunc = EnKitan_WaitForPlayer;
         self->actor.flags |= ACTOR_FLAG_ATTENTION_ENABLED;
         self->timer = 900;
+    }
+}
+
+void EnKitan_Leave(EnKitan* self, PlayState* play) {
+    FUN_004cfab0(&self->skelAnime);
+
+    if (self->timer > 0) {
+        self->timer--;
+        self->actor.scale.x *= 0.7f;
+        Actor_SetScale(&self->actor, self->actor.scale.x);
+    } else {
+        Actor_Kill(&self->actor);
     }
 }
 }

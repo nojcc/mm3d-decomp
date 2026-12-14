@@ -26,7 +26,9 @@ typedef struct EnHanabiStruct {
 
 typedef struct EnHanabi {
     /* 0x0000 */ Actor actor;
-    /* 0x01F8 */ char unk_01F8[0x258C];
+    /* 0x01F8 */ char unk_01F8[0x4];
+    /* 0x01FC */ EnHanabiStruct particles[198];
+    /* 0x271C */ char unk_271C[0x68];
     /* 0x2784 */ EnHanabiActionFunc actionFunc;
     /* 0x2788 */ char unk_2788[0xC];
     /* 0x2794 */ s16 unk_2794; // MM3D's: given to each new particle, then counted on mod 3

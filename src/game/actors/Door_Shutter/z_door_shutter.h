@@ -62,6 +62,7 @@ void func_808A1090(DoorShutter* self, PlayState* play);        // 0x58CE20
 void func_808A1548(DoorShutter* self, PlayState* play);        // 0x385530
 void func_808A1618(DoorShutter* self, PlayState* play);        // 0x491E14
 s32 DoorShutter_SetupDoor(DoorShutter* self, PlayState* play); // 0x318344
+void func_808A1C50(DoorShutter* self, PlayState* play);        // 0x30E6F0
 void func_80122F28(Player* player);                            // 0x4D333C
 s32 func_800F22C4(s16 csId, struct Actor* actor);              // 0x43AE00
 void Audio_RestorePrevBgm(PlayState* play);                    // 0x412618

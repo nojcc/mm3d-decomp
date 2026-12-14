@@ -1,7 +1,8 @@
 /* armcc 5.04 b82. NON_MATCHING: see the function. */
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Torch2/z_en_torch2.c.
- * EnTorch2_Update. `this` is `self`. The oc set is FUN_002130a4. */
+ * EnTorch2_Update. `this` is `self`. The oc set is FUN_002130a4. EnTorch2_UpdateDeath fades alpha by 8
+ * and then falls at gravity -1. */
 #include "game/actors/En_Torch2/z_en_torch2.h"
 
 extern "C" {
@@ -52,4 +53,16 @@ void EnTorch2_Update(Actor* thisx, PlayState* play) {
     }
 }
 #endif
+
+void EnTorch2_UpdateDeath(Actor* thisx, PlayState* play) {
+    EnTorch2* self = (EnTorch2*)thisx;
+
+    if (Math_StepToS(&self->alpha, 0, 8)) {
+        Actor_Kill(&self->actor);
+        return;
+    }
+
+    self->actor.gravity = -1.0f;
+    Actor_MoveWithGravity(&self->actor);
+}
 }

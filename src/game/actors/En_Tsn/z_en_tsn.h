@@ -24,8 +24,10 @@ typedef struct EnTsn {
 #define ENTSN_GET_Z(thisx) ((thisx)->home.rot.z)
 
 #define ENTSN_LOOK_AT_PLAYER (1 << 0)
+#define ENTSN_CS_QUEUED (1 << 2)
 
 void EnTsn_Seahorse_Idle(EnTsn* self, PlayState* play);  // 0x5843EC
+void EnTsn_Seahorse_Talk(EnTsn* self, PlayState* play);  // 0x311BCC
 void EnTsn_Fisherman_Talk(EnTsn* self, PlayState* play); // 0x584D40
 void EnTsn_Fisherman_Idle(EnTsn* self, PlayState* play); // 0x5890A4
 

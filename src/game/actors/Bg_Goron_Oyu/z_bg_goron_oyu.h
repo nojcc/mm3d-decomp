@@ -30,6 +30,8 @@ typedef struct BgGoronOyu {
 extern Vec3f D_80B40780; // 0x0076F624, func_80B40160's static sound position
 
 void func_80B400C8(BgGoronOyu* self, PlayState* play); // 0x389B54
+void func_80B40100(BgGoronOyu* self, PlayState* play); // 0x4B2C2C
+void func_80B40160(BgGoronOyu* self, PlayState* play); // 0x3F0C50
 
 #ifdef __cplusplus
 }

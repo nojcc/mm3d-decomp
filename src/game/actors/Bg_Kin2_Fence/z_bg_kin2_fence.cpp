@@ -29,6 +29,25 @@ void BgKin2Fence_WaitBeforeOpen(BgKin2Fence* self, PlayState* play) {
     }
 }
 
+#define BG_KIN2_FENCE_GET_SWITCH_FLAG(actor) ((actor)->params & 0x7F)
+
+// The wait is 14 frames scaled by 3/2.
+static void BgKin2Fence_SetupWaitBeforeOpen(BgKin2Fence* self) {
+    self->waitBeforeOpenTimer = 14 * 3 / 2;
+    self->actionFunc = BgKin2Fence_WaitBeforeOpen;
+}
+
+// IsNext takes 0 and Queue takes 1.
+void BgKin2Fence_PlayOpenCutscene(BgKin2Fence* self, PlayState* play) {
+    if (CutsceneManager_IsNext(self->dyna.actor.csId, 0)) {
+        CutsceneManager_StartWithPlayerCs(self->dyna.actor.csId, &self->dyna.actor);
+        Flags_SetSwitch(play, BG_KIN2_FENCE_GET_SWITCH_FLAG(&self->dyna.actor));
+        BgKin2Fence_SetupWaitBeforeOpen(self);
+        return;
+    }
+    CutsceneManager_Queue(self->dyna.actor.csId, 1);
+}
+
 #ifdef NON_MATCHING
 // BgKin2Fence_HandleMaskCode, with CheckHitMask, SpawnEyeSparkles and SetupPlayOpenCutscene inlined: 29 words off. The
 // game reaches the colours (sPrimColor and sEnvColor, function statics) as sEyeSparkleSpawnPositions - 24 and - 20,

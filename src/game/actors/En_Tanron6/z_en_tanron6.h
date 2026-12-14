@@ -19,6 +19,8 @@ typedef struct EnTanron6 {
     /* 0x2B0 */ EnTanron6ActionFunc actionFunc;
 } EnTanron6;
 
+void EnTanron6_Update(Actor* thisx, PlayState* play); // 0x4626D4
+
 #ifdef __cplusplus
 }
 #endif

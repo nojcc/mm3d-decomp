@@ -63,6 +63,8 @@ void func_80B28B5C(EnFish2* self);                     // 0x309D74
 void EnFish2_ChangeAnim(EnFish2* self, s32 animIndex); // 0x2F6608
 void func_80B28C14(EnFish2* self, PlayState* play);    // 0x566C9C
 void func_80B297FC(EnFish2* self, PlayState* play);    // 0x2C7C9C
+void func_80B2A01C(EnFish2* self, PlayState* play);    // 0x490024
+void func_80B2A094(EnFish2* self, PlayState* play);    // 0x3BBDC4
 void func_80B2A23C(EnFish2* self, PlayState* play);    // 0x490084
 
 #ifdef __cplusplus

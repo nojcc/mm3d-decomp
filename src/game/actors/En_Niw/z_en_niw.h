@@ -108,6 +108,7 @@ void EnNiw_Held(EnNiw* self, PlayState* play);                            // 0x2
 void EnNiw_Thrown(EnNiw* self, PlayState* play);                          // 0x413A0C
 void EnNiw_Swimming(EnNiw* self, PlayState* play);                        // 0x33E858
 void EnNiw_CuccoStorm(EnNiw* self, PlayState* play);                      // 0x3E7D90
+void EnNiw_SetupCuccoStorm(EnNiw* self, PlayState* play);                 // 0x33E240
 void EnNiw_RunAway(EnNiw* self, PlayState* play);                         // 0x2A8A20
 void EnNiw_LandBeforeIdle(EnNiw* self, PlayState* play);                  // 0x44395C
 

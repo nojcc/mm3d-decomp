@@ -23,10 +23,14 @@ typedef struct EnFamos {
     /* 0x4F6 */ s16 debrisTimer; // also counts frames until despawning bom after death
     /* 0x4F8 */ char unk_4F8[0x14];
     /* 0x50C */ Vec3f targetDest;
-    /* 0x518 */ char unk_518[0x68];
+    /* 0x518 */ char unk_518[0x10];
+    /* 0x528 */ u8 collider1AtFlags; // mm's collider1.base.atFlags
+    /* 0x529 */ char unk_529[0x57];
     /* 0x580 */ u8 collider2AtFlags; // mm's collider2.base.atFlags
 } EnFamos;
 
+void EnFamos_Attack(EnFamos* self, PlayState* play);         // 0x272010
+void EnFamos_AttackAim(EnFamos* self, PlayState* play);      // 0x3BAE3C
 void EnFamos_FinishAttack(EnFamos* self, PlayState* play);   // 0x55C3F0
 void EnFamos_AttackRebound(EnFamos* self, PlayState* play);  // 0x522094
 void EnFamos_DeathExplosion(EnFamos* self, PlayState* play); // 0x2A419C

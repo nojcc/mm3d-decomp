@@ -43,14 +43,15 @@ typedef struct EnSb {
 #define SB_ANIM_LUNGE ((struct AnimationHeader*)3)
 #define SB_ANIM_BOUNCE ((struct AnimationHeader*)4)
 
-void EnSb_Open(EnSb* self, PlayState* play);       // 0x51E1D8
-void EnSb_Bounce(EnSb* self, PlayState* play);     // 0x26A3C8
-void EnSb_Idle(EnSb* self, PlayState* play);       // 0x51E2B4
-void EnSb_Lunge(EnSb* self, PlayState* play);      // 0x26A2F8
-void EnSb_WaitOpen(EnSb* self, PlayState* play);   // 0x2BA04C
-void EnSb_TurnAround(EnSb* self, PlayState* play); // 0x548244
-void EnSb_SetupWaitClosed(EnSb* self);             // 0x265848
-void EnSb_SetupLunge(EnSb* self);                  // 0x31A2F8
+void EnSb_ReturnToIdle(EnSb* self, PlayState* play); // 0x2BA0D4
+void EnSb_Open(EnSb* self, PlayState* play);         // 0x51E1D8
+void EnSb_Bounce(EnSb* self, PlayState* play);       // 0x26A3C8
+void EnSb_Idle(EnSb* self, PlayState* play);         // 0x51E2B4
+void EnSb_Lunge(EnSb* self, PlayState* play);        // 0x26A2F8
+void EnSb_WaitOpen(EnSb* self, PlayState* play);     // 0x2BA04C
+void EnSb_TurnAround(EnSb* self, PlayState* play);   // 0x548244
+void EnSb_SetupWaitClosed(EnSb* self);               // 0x265848
+void EnSb_SetupLunge(EnSb* self);                    // 0x31A2F8
 
 #ifdef __cplusplus
 }

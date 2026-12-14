@@ -183,7 +183,7 @@ typedef struct PlayState {
     /* 0x0148 */ int16_t sceneNum;
     /* 0x014A */ char unk_014A[0xAE];
     /* 0x01F8 */ View view; // the eye is where the frame is drawn from (docs/actors.md)
-    /* 0x0244 */ char unk_0244[0x1C4];
+    /* 0x02A0 */ char unk_02A0[0x168];
     /* 0x0408 */ Camera mainCamera;
     /* 0x05A0 */ Camera subCameras[CAMERA_COUNT - 1];
     /* 0x0A68 */ Camera* cameraPtrs[CAMERA_COUNT]; // the main camera first
@@ -235,7 +235,9 @@ typedef struct PlayState {
     /* 0x87E8 */ Vec3s windDirection; // mm's envCtx.windDirection (EnHata_Update)
     /* 0x87EE */ char unk_87EE[0x2];
     /* 0x87F0 */ f32 windSpeed; // mm's envCtx.windSpeed (EnHata_Update)
-    /* 0x87F4 */ char unk_87F4[0xB];
+    /* 0x87F4 */ char unk_87F4[0x9];
+    /* 0x87FD */ uint8_t lightSetting;         // mm's envCtx.lightSetting
+    /* 0x87FE */ uint8_t prevLightSetting;     // mm's envCtx.prevLightSetting
     /* 0x87FF */ uint8_t lightSettingOverride; // mm's envCtx.lightSettingOverride
     /* 0x8800 */ uint8_t ambientColor[3];      // mm's envCtx.lightSettings.ambientColor
     /* 0x8803 */ uint8_t unk_8803[3];          // MM3D's: Environment_LerpAmbientColor lerps it into unk_87C6
@@ -243,7 +245,11 @@ typedef struct PlayState {
     /* 0x8809 */ uint8_t light1Color[3]; // mm's envCtx.lightSettings.light1Color
     /* 0x880C */ char unk_880C[0x3];
     /* 0x880F */ uint8_t light2Color[3]; // mm's envCtx.lightSettings.light2Color
-    /* 0x8812 */ char unk_8812[0x1A];
+    /* 0x8812 */ uint8_t fogColor[3];    // mm's envCtx.lightSettings.fogColor
+    /* 0x8815 */ char unk_8815[0xF];
+    /* 0x8824 */ f32 lightBlend;             // mm's envCtx.lightBlend
+    /* 0x8828 */ uint8_t lightBlendOverride; // mm's envCtx.lightBlendOverride
+    /* 0x8829 */ char unk_8829[0x3];
     /* 0x882C */ u8 timeSeqState; // mm's envCtx.timeSeqState: TIMESEQ_*
     /* 0x882D */ char unk_882D[0x5];
     /* 0x8832 */ u8 sandstormState; // mm's envCtx.sandstormState
@@ -315,7 +321,8 @@ typedef struct PlayState {
     /* 0xCD52 */ s8 sakonHideoutPhase; // where MM3D keeps EnTest3's file-level sSakonHideoutPhase
     /* 0xCD53 */ char unk_CD53[0x3];
     /* 0xCD56 */ u8 D_8089F3E0; // where MM3D keeps EnViewer's file-level D_8089F3E0, how many viewers have spawned
-    /* 0xCD57 */ char unk_CD57[0x8];
+    /* 0xCD57 */ u8 D_8089F3E4; // where MM3D keeps EnViewer's file-level D_8089F3E4, viewers updated this frame
+    /* 0xCD58 */ char unk_CD58[0x7];
     /* 0xCD5F */ u8 grassUnitInitialized;           // where MM3D keeps ObjGrassUnit's file-level sInitialized
     /* 0xCD60 */ struct ObjGrass* grassManager;     // where MM3D keeps ObjGrassUnit's file-level sGrassManager
     /* 0xCD64 */ struct ObjGrassCarry* grassCarry0; // where MM3D keeps ObjGrassUnit's file-level sGrassCarry0
@@ -381,9 +388,10 @@ typedef struct PlayState {
     /* 0xD040 */ struct Actor*
         sFirstHitBgIkanaDharma; // where MM3D keeps BgIkanaDharma's file-level static of that name
     /* 0xD044 */ char unk_D044[0x82C];
-    /* 0xD870 */ struct EnKnight* sIgosInstance; // where MM3D keeps Boss06's file-level sIgosInstance
-    /* 0xD874 */ char unk_D874[0x8];
-    /* 0xD87C */ struct EnKnight* sIgosHeadInstance; // where MM3D keeps Boss06's file-level sIgosHeadInstance
+    /* 0xD870 */ struct EnKnight* sIgosInstance;       // where MM3D keeps Boss06's file-level sIgosInstance
+    /* 0xD874 */ struct EnKnight* sThinKnightInstance; // where MM3D keeps Boss06's file-level sThinKnightInstance
+    /* 0xD878 */ struct EnKnight* sWideKnightInstance; // where MM3D keeps Boss06's file-level sWideKnightInstance
+    /* 0xD87C */ struct EnKnight* sIgosHeadInstance;   // where MM3D keeps Boss06's file-level sIgosHeadInstance
     /* 0xD880 */ char unk_D880[0x177E];
     /* 0xEFFE */ s16 sOdolwaBugCount; // where MM3D keeps Boss01's file-level sOdolwaBugCount
     /* 0xF000 */ char unk_F000[0x20];

@@ -24,7 +24,8 @@ typedef struct BgDblueMovebg {
     /* 0x220 */ char unk_220[0x4];
     /* 0x224 */ s8 unk_170;
     /* 0x225 */ s8 unk_171;
-    /* 0x226 */ char unk_226[0x6];
+    /* 0x226 */ u16 unk_172; // mm's name
+    /* 0x228 */ char unk_228[0x4];
     /* 0x22C */ s32 unk_178;
     /* 0x230 */ char unk_230[0x2];
     /* 0x232 */ s16 unk_17E;
@@ -38,6 +39,9 @@ typedef struct BgDblueMovebg {
     /* 0x280 */ s16 unk_1CC;
     /* 0x282 */ s16 unk_1CE;
     /* 0x284 */ s16 unk_1D0; // mm's name, after its offset there
+    /* 0x286 */ s16 csId;
+    /* 0x288 */ char unk_288[0x1E0];
+    /* 0x468 */ u8 unk_468;
 } BgDblueMovebg;
 
 s32 FUN_00411550(PlayState* play, s32 switchFlagBase, s32 arg2); // 0x411550
@@ -45,6 +49,7 @@ void func_80A2A1E0(BgDblueMovebg* self, PlayState* play);        // 0x252BA0
 void func_80A2A688(BgDblueMovebg* self, PlayState* play);        // 0x2A8B58
 void func_80A2A714(BgDblueMovebg* self, PlayState* play);        // 0x30559C
 void func_80A2AAB8(BgDblueMovebg* self, PlayState* play);        // 0x3054C4
+void BgDblueMovebg_Update(Actor* thisx, PlayState* play);        // 0x4D4B20
 
 #ifdef __cplusplus
 }

@@ -11,6 +11,7 @@
  * FUN_0050f550 (mm's Animation_PlayOnce), sets up the face animations at 0x950 and sets bit 3 of the actor's
  * unk_020[0]; it sets the culling flag, and standing its velocity.y, terminalVelocity and gravity, through its Actor
  * parameter (thisx; mm's this->actor), and standing falls at -16.666666f (mm's -25.0f, for 30 frames a second).
+ * EnAni_DefaultBlink's new blink is FUN_001f7488, the frame-scaled Rand_S16Offset.
  */
 #include "game/actors/En_Ani/z_en_ani.h"
 
@@ -117,6 +118,16 @@ void EnAni_LoseBalance(EnAni* self, PlayState* play) {
         FUN_0046bf8c(&self->skelAnime, ANI_ANIM_LANDING_THEN_STANDING_UP, 0.0f, 0.0f, 0.0f, ANIMMODE_ONCE, 5.0f);
         self->actionFunc = EnAni_FallToGround;
         SET_EVENTINF(EVENTINF_14);
+    }
+}
+
+void EnAni_DefaultBlink(EnAni* self) {
+    if (DECR(self->blinkTimer) == 0) {
+        self->blinkTimer = FUN_001f7488(60, 60);
+    }
+    self->eyeState = self->blinkTimer;
+    if (self->eyeState >= 3) {
+        self->eyeState = 0;
     }
 }
 }

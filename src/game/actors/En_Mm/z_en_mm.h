@@ -28,6 +28,7 @@ void func_8096611C(EnMm* self, PlayState* play); // 0x2576E4
 void func_80965D3C(EnMm* self, PlayState* play); // 0x340488
 void func_80965DB4(EnMm* self, PlayState* play); // 0x587610
 void EnMm_Init(Actor* thisx, PlayState* play);   // 0x2E4E3C
+void EnMm_Update(Actor* thisx, PlayState* play); // 0x362D9C
 
 #ifdef __cplusplus
 }

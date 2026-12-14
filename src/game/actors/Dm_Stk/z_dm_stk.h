@@ -13,11 +13,29 @@ struct DmStk;
 
 typedef void (*DmStkActionFunc)(struct DmStk*, PlayState*);
 
+#define SK_ANIM_CALL_DOWN_MOON_LOOP 33     // mm's SK_ANIM_CALL_DOWN_MOON_LOOP
+#define SK_ANIM_FLOATING_ARMS_CROSSED 0x26 // mm's SK_ANIM_FLOATING_ARMS_CROSSED
+#define SK_HAND_TYPE_HOLDING_OCARINA 3     // mm's SK_HAND_TYPE_HOLDING_OCARINA
+
 typedef struct DmStk {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0xA54];
+    /* 0x1F8 */ SkelAnime skelAnime;
+    /* 0x280 */ char unk_280[0x9CC];
     /* 0xC4C */ DmStkActionFunc actionFunc;
+    /* 0xC50 */ char unk_C50[0x58];
+    /* 0xCA8 */ s16 animIndex;
+    /* 0xCAA */ char unk_CAA[0x4B];
+    /* 0xCF5 */ u8 handType;
 } DmStk;
+
+extern AnimationInfo sDmStkAnimationInfo[]; // 0x00669FE4, mm's sAnimationInfo
+
+void DmStk_ChangeAnim(DmStk* self, PlayState* play, SkelAnime* skelAnime, AnimationInfo* animInfo,
+                      u16 animIndex);                                                  // 0x5303BC
+void DmStk_ClockTower_IdleWithOcarina(DmStk* self, PlayState* play);                   // 0x3818AC
+void DmStk_ClockTower_WaitForIntroCutsceneVersion1ToEnd(DmStk* self, PlayState* play); // 0x3C02EC
+void DmStk_ClockTower_WaitForIntroCutsceneVersion2ToEnd(DmStk* self, PlayState* play); // 0x384800
+void FUN_0034307c(DmStk* self, PlayState* play); // 0x34307C, mm's DmStk_ClockTower_StartIntroCutsceneVersion2
 
 void DmStk_ClockTower_StartDropOcarinaCutscene(DmStk* self, PlayState* play);        // 0x4457F8
 void DmStk_ClockTower_WaitForDropOcarinaCutsceneToEnd(DmStk* self, PlayState* play); // 0x46E3C8

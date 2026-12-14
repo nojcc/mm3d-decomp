@@ -27,6 +27,7 @@ void EnTimeTag_Diary_Wait(EnTimeTag* self, PlayState* play);                  //
 void EnTimeTag_Diary_Cutscene(EnTimeTag* self, PlayState* play);              // 0x342DB8
 void EnTimeTag_Diary_TeachEvanSongSnippets(EnTimeTag* self, PlayState* play); // 0x3EB2E0
 
+void EnTimeTag_RooftopOath_Wait(EnTimeTag* self, PlayState* play);      // 0x2AC2F8
 void EnTimeTag_RooftopOath_DoNothing(EnTimeTag* self, PlayState* play); // 0x57CFF4
 void EnTimeTag_RooftopOath_Cutscene(EnTimeTag* self, PlayState* play);  // 0x259FB8
 

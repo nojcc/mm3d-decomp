@@ -3,6 +3,7 @@
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_Bg_Ctower_Rot/z_bg_ctower_rot.c.
  * Function body as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's order of the
  * products: BgCtowerRot_DoorClose multiplies timer by the sine and cosine where mm multiplies them by timer.
+ * BgCtowerRot_DoorIdle passes 1 as CutsceneManager_Queue's second argument.
  * BgCtowerRot_Init (NON_MATCHING) makes the model with FUN_001f4fec from a local table of model indices (mm's sDLists),
  * declared after DynaPolyActor_Init where the game builds it, and loads the meshes with FUN_00334434 (indices 0, 2
  * and 3) where mm passes the collision headers. */
@@ -28,6 +29,18 @@ void BgCtowerRot_DoorClose(BgCtowerRot* self, PlayState* play) {
         self->dyna.actor.home.pos.x + (self->timer * Math_SinS(self->dyna.actor.world.rot.y));
     self->dyna.actor.world.pos.z =
         self->dyna.actor.home.pos.z + (self->timer * Math_CosS(self->dyna.actor.world.rot.y));
+}
+
+void BgCtowerRot_DoorIdle(BgCtowerRot* self, PlayState* play) {
+    Player* player = GET_PLAYER(play);
+    Vec3f offset;
+
+    Actor_WorldToActorCoords(&self->dyna.actor, &offset, &player->actor.world.pos);
+    if (offset.z > 30.0f) {
+        self->unk160 = 0.0f;
+        CutsceneManager_Queue(self->dyna.actor.csId, 1);
+        self->actionFunc = BgCtowerRot_SetupDoorClose;
+    }
 }
 
 #ifdef NON_MATCHING

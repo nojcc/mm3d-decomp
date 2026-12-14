@@ -27,6 +27,7 @@ typedef struct ObjMure3 {
 void func_8098F598(ObjMure3* self);
 void func_8098F5AC(ObjMure3* self, PlayState* play); // 0x2D2148
 void func_8098F5D0(ObjMure3* self);                  // 0x288FFC
+void func_8098F5E4(ObjMure3* self, PlayState* play); // 0x519C0C
 
 #ifdef __cplusplus
 }

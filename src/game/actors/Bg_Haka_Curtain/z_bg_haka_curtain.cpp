@@ -29,7 +29,7 @@ void BgHakaCurtain_Init(Actor* thisx, PlayState* play) {
 }
 
 static void func_80B6DCEC(BgHakaCurtain* self) {
-    self->actionFunc = func_80B6DD00;
+    self->actionFunc = FUN_00340c0c;
 }
 
 void func_80B6DCAC(BgHakaCurtain* self, PlayState* play) {

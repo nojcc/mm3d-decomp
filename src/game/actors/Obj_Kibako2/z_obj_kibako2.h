@@ -23,13 +23,16 @@ typedef void (*ObjKibako2ActionFunc)(struct ObjKibako2*, PlayState*);
 
 typedef struct ObjKibako2 {
     /* 0x000 */ DynaPolyActor dyna;
-    /* 0x20C */ char unk_20C[0x58];
+    /* 0x20C */ char unk_20C[0xC];
+    /* 0x218 */ void* model;
+    /* 0x21C */ char unk_21C[0x48];
     /* 0x264 */ ObjKibako2ActionFunc actionFunc;
     /* 0x268 */ u8 unk_1AC;
     /* 0x269 */ s8 skulltulaNoiseTimer;
 } ObjKibako2;
 
 void ObjKibako2_Update(Actor* thisx, PlayState* play);   // 0x488500
+void ObjKibako2_Draw(Actor* thisx, PlayState* play);     // 0x4B1B1C
 void ObjKibako2_Kill(ObjKibako2* self, PlayState* play); // 0x526A20
 
 #ifdef __cplusplus

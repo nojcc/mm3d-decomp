@@ -13,10 +13,16 @@ struct EnIn;
 
 typedef void (*EnInActionFunc)(struct EnIn*, PlayState*);
 
+#define ENIN_PATH_INDEX_NONE 0x3F
+#define ENIN_GET_PATH_INDEX(thisx) ((((u32)(thisx)->params) >> 9) & ENIN_PATH_INDEX_NONE)
+#define ENIN_ANIM_9 9
+
 typedef struct EnIn {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ EnInActionFunc actionFunc;
-    /* 0x1FC */ char unk_1FC[0x35C];
+    /* 0x1FC */ char unk_1FC[0x4];
+    /* 0x200 */ SkelAnime skelAnime;
+    /* 0x288 */ char unk_288[0x2D0];
     /* 0x558 */ Path* path;
     /* 0x55C */ s16 unk244; // mm's name, after its offset there
     /* 0x55E */ char unk_55E[0x9F6];
@@ -33,6 +39,10 @@ typedef struct EnIn {
 #define WEEKEVENTREG_63_40 PACK_WEEKEVENTREG_FLAG(63, 0x40)
 #define WEEKEVENTREG_132_02 PACK_WEEKEVENTREG_FLAG(132, 0x02) // MM3D's: the circus-leader mask also checks this
 
+void EnIn_ChangeAnim(SkelAnime* skelAnime, s32 animIndex);                        // 0x53067C
+void EnIn_DoNothing(EnIn* self, PlayState* play);                                 // 0x5219E0
+void func_808F3690(EnIn* self, PlayState* play);                                  // 0x5219E4
+void FUN_00521a94(EnIn* self, PlayState* play);                                   // 0x521A94, mm's func_808F3618
 s32 func_808F5728(PlayState* play, struct EnIn* self, s32 textIndex, s32* state); // 0x3B9780
 void func_808F5A94(EnIn* self, PlayState* play);                                  // 0x26F210
 void func_808F5A34(EnIn* self, PlayState* play);                                  // 0x521D4C

@@ -22,6 +22,7 @@ typedef struct BgIkninSusceil {
 } BgIkninSusceil;
 
 void func_80C0ACE8(BgIkninSusceil* self, PlayState* play); // 0x3416A4
+void func_80C0AD64(BgIkninSusceil* self, PlayState* play); // 0x2AB538
 
 #ifdef __cplusplus
 }

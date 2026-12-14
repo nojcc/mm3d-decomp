@@ -27,7 +27,8 @@ typedef void (*EnKameActionFunc)(struct EnKame*, PlayState*);
 #define EN_KAME_EYE_CLOSED 2
 #define EN_KAME_EYE_HALF_OPENING 3
 #define EN_KAME_EYE_MAX 4
-#define ENKAME_ANIM_WALK ((struct AnimationHeader*)0) // mm's gSnapperWalkAnim, an index
+#define ENKAME_ANIM_WALK ((struct AnimationHeader*)0)  // mm's gSnapperWalkAnim, an index
+#define ENKAME_ANIM_IDLE ((struct AnimationHeader*)12) // mm's gSnapperIdleAnim, an index
 
 typedef struct EnKame {
     /* 0x000 */ Actor actor;
@@ -58,6 +59,7 @@ typedef struct EnKame {
     /* 0xD48 */ ColliderCylinder collider;
 } EnKame;
 
+void EnKame_Damaged(EnKame* self, PlayState* play);              // 0x278458
 void EnKame_Draw(Actor* thisx, PlayState* play);                 // 0x3D0D3C
 void EnKame_DrawSpikedSnapper(Actor* thisx, PlayState* play);    // 0x4CB1B0
 void EnKame_Dead(EnKame* self, PlayState* play);                 // 0x54E850

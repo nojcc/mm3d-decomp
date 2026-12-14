@@ -26,7 +26,9 @@ typedef struct EnGoroiwa {
     /* 0x1F8 */ ColliderJntSph collider;
     /* 0x218 */ ColliderJntSphElement colliderElements[1];
     /* 0x268 */ EnGoroiwaActionFunc actionFunc;
-    /* 0x26C */ char unk_26C[0x24];
+    /* 0x26C */ char unk_26C[0x20];
+    /* 0x28C */ s16 unk_1C8; // mm's name
+    /* 0x28E */ char unk_28E[0x2];
     /* 0x290 */ s16 unk_1CC;
     /* 0x292 */ char unk_292[0x2];
     /* 0x294 */ Vec3s* pathPoints;

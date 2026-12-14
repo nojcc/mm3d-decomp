@@ -33,6 +33,7 @@ typedef struct BgIcicle {
 
 void BgIcicle_Fall(BgIcicle* self, PlayState* play);            // 0x5566C0
 void BgIcicle_Break(BgIcicle* self, PlayState* play, f32 arg2); // 0x43EF24
+void BgIcicle_Wait(BgIcicle* self, PlayState* play);            // 0x2FAF1C
 void BgIcicle_Regrow(BgIcicle* self, PlayState* play);          // 0x2A8130
 void BgIcicle_Update(Actor* thisx, PlayState* play);            // 0x41AEBC
 

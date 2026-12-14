@@ -37,6 +37,7 @@ typedef struct EnElfbub {
 extern ColliderCylinderInit sEnElfbubCylinderInit; // 0x00675638, mm's sCylinderInit
 
 void EnElfbub_Init(Actor* thisx, PlayState* play);   // 0x3CD554
+void EnElfbub_Update(Actor* thisx, PlayState* play); // 0x424CA0
 void EnElfbub_Idle(EnElfbub* self, PlayState* play); // 0x58B8CC
 void EnElfbub_Pop(EnElfbub* self, PlayState* play);  // 0x30EA88
 

@@ -111,6 +111,10 @@ void func_80BFFBC4(EnBomjima* self, PlayState* play);                     // 0x4
 void func_80BFFE48(EnBomjima* self, PlayState* play);                     // 0x4FF2AC
 void func_80BFFF54(EnBomjima* self, PlayState* play);                     // 0x503720
 void EnBomjima_Update(Actor* thisx, PlayState* play);                     // 0x453844
+void func_80BFEB1C(EnBomjima* self);                                      // 0x4ADCF0
+void func_80BFEB64(EnBomjima* self, PlayState* play);                     // 0x3E5698
+void func_80C00234(EnBomjima* self);                                      // 0x30A17C
+void func_80C00284(EnBomjima* self, PlayState* play);                     // 0x568880
 
 #ifdef __cplusplus
 }

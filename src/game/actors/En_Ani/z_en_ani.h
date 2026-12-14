@@ -72,6 +72,7 @@ void EnAni_LandOnFoot(EnAni* self, PlayState* play);   // 0x415C34
 void EnAni_FallToGround(EnAni* self, PlayState* play); // 0x38340C
 void EnAni_IdleInPain(EnAni* self, PlayState* play);   // 0x3BF578
 void EnAni_WaitForEyeOpen(EnAni* self);                // 0x2BF768
+void EnAni_WaitForEyeClose(EnAni* self);               // 0x410238
 void EnAni_DefaultBlink(EnAni* self);                  // 0x3335A0
 void EnAni_HangInTree(EnAni* self, PlayState* play);   // 0x2851CC
 void EnAni_LoseBalance(EnAni* self, PlayState* play);  // 0x46E3F8

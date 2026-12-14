@@ -68,11 +68,16 @@ typedef struct ObjTokeidai {
 } ObjTokeidai; // size = 0x244
 
 void ObjTokeidai_RotateOnMinuteChange(ObjTokeidai* self, s32 playSfx);               // 0x2AD130
+void ObjTokeidai_WallClock_Idle(ObjTokeidai* self, PlayState* play);                 // 0x2D0E34
 void ObjTokeidai_TowerOpening_DropCounterweight(ObjTokeidai* self, PlayState* play); // 0x283CF8
 void ObjTokeidai_TowerOpening_FinishRaise(ObjTokeidai* self, PlayState* play);       // 0x283C48
 void ObjTokeidai_TowerOpening_RaiseTower(ObjTokeidai* self, PlayState* play);        // 0x283BB4
+void ObjTokeidai_TowerOpening_Start(ObjTokeidai* self, PlayState* play);             // 0x30E750
 void ObjTokeidai_RotateOnHourChange(ObjTokeidai* self, PlayState* play);             // 0x34349C
 void ObjTokeidai_DoNothing(ObjTokeidai* self, PlayState* play);                      // 0x58DA28
+void ObjTokeidai_Counterweight_Collapse(ObjTokeidai* self, PlayState* play);         // 0x3EA538
+void ObjTokeidai_TerminaFieldWalls_Collapse(ObjTokeidai* self, PlayState* play);     // 0x38164C
+void ObjTokeidai_TerminaFieldWalls_Idle(ObjTokeidai* self, PlayState* play);         // 0x33EFFC
 void ObjTokeidai_TowerClock_OpenedIdle(ObjTokeidai* self, PlayState* play);          // 0x3EA574
 void ObjTokeidai_TowerClock_SlideOff(ObjTokeidai* self, PlayState* play);            // 0x4154FC
 

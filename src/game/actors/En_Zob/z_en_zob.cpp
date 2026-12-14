@@ -4,6 +4,7 @@
  * zeldaret/oot3d. func_80B9FD24 calls MM3D's EnZob_ChangeAnim, which takes mm's -5.0f morph frames as an argument.
  * func_80BA0C14 adds 133 and 20 (mm's 200 and 30, times 2/3), clamps above 1000 to 1000 (mm: above 999
  * to 999), and stores 0 where mm stores -1. It is FUN_00259368: three copies share its shape.
+ * FUN_00576a18 sets its action to that function when cue 515's id is 2.
  */
 #include "game/actors/En_Zob/z_en_zob.h"
 
@@ -61,12 +62,20 @@ void FUN_00259368(EnZob* self, PlayState* play) {
 
     if (Cutscene_IsCueInChannel(play, CS_CMD_ACTOR_CUE_515)) {
         if (play->csCtx.actorCues[Cutscene_GetCueChannel(play, CS_CMD_ACTOR_CUE_515)]->id == 1) {
-            self->actionFunc = func_80BA0CF4;
+            self->actionFunc = FUN_00576a18;
             self->unk_312 = 0;
         }
     } else {
-        self->actionFunc = func_80BA0CF4;
+        self->actionFunc = FUN_00576a18;
         self->unk_312 = 0;
+    }
+}
+
+void FUN_00576a18(EnZob* self, PlayState* play) {
+    func_80B9F86C(self);
+    if (Cutscene_IsCueInChannel(play, CS_CMD_ACTOR_CUE_515) &&
+        (play->csCtx.actorCues[Cutscene_GetCueChannel(play, CS_CMD_ACTOR_CUE_515)]->id == 2)) {
+        self->actionFunc = FUN_00259368;
     }
 }
 }

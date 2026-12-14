@@ -37,7 +37,8 @@ typedef struct BgHakuginPost {
 void func_80A9CD00(BgHakuginPost* self);                  // 0x416EC0
 void func_80A9CD14(BgHakuginPost* self, PlayState* play); // 0x3105A8
 void func_80A9CE00(BgHakuginPost* self);                  // 0x2AC360
-void func_80A9D260(BgHakuginPost* self, PlayState* play); // 0x46E244
+void FUN_0046e244(BgHakuginPost* self, PlayState* play);  // 0x46E244, mm's func_80A9D260
+void FUN_0046e1fc(BgHakuginPost* self, PlayState* play);  // 0x46E1FC, mm's func_80A9D434
 void func_80A9CCA0(BgHakuginPost* self, PlayState* play); // 0x54182C
 
 #ifdef __cplusplus

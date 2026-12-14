@@ -43,7 +43,8 @@ typedef struct EnKgy {
     /* 0xAB0 */ EnKbt* zubora;
     /* 0xAB4 */ char unk_AB4[0x4];
     /* 0xAB8 */ Vec3f unk_2A8;
-    /* 0xAC4 */ char unk_AC4[0x18];
+    /* 0xAC4 */ Vec3f unk_2B4;
+    /* 0xAD0 */ char unk_AD0[0xC];
     /* 0xADC */ Vec3s headRot;
     /* 0xAE2 */ s16 animIndex;
     /* 0xAE4 */ s16 csIdList[6];

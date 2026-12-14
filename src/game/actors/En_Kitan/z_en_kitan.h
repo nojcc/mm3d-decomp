@@ -23,11 +23,13 @@ typedef struct EnKitan {
     /* 0xB04 */ EnKitanActionFunc actionFunc;
 } EnKitan;
 
-void EnKitan_Appear(EnKitan* self, PlayState* play);               // 0x2D12F0
-void EnKitan_WaitForPlayer(EnKitan* self, PlayState* play);        // 0x58ADB0
-void EnKitan_Update(EnKitan* self, PlayState* play);               // 0x3FDF68
-void EnKitan_TalkAfterGivingPrize(EnKitan* self, PlayState* play); // 0x5231DC
-void EnKitan_Talk(EnKitan* self, PlayState* play);                 // 0x585B3C
+void EnKitan_Appear(EnKitan* self, PlayState* play);                    // 0x2D12F0
+void EnKitan_WaitForPlayer(EnKitan* self, PlayState* play);             // 0x58ADB0
+void EnKitan_Update(EnKitan* self, PlayState* play);                    // 0x3FDF68
+void EnKitan_TalkAfterGivingPrize(EnKitan* self, PlayState* play);      // 0x5231DC
+void EnKitan_WaitForPrizeTextboxClosed(EnKitan* self, PlayState* play); // 0x285608
+void EnKitan_Talk(EnKitan* self, PlayState* play);                      // 0x585B3C
+void EnKitan_Leave(EnKitan* self, PlayState* play);                     // 0x25B0A0
 
 #ifdef __cplusplus
 }

@@ -23,6 +23,8 @@ typedef struct EnDnp {
     /* 0xF16 */ s16 unk_F16; // mm's unk_32E
 } EnDnp;
 
+void func_80B3D558(EnDnp* self, PlayState* play); // 0x52C2E0
+
 #ifdef __cplusplus
 }
 #endif

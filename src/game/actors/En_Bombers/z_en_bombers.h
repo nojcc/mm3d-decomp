@@ -15,14 +15,19 @@ typedef void (*EnBombersActionFunc)(struct EnBombers*, PlayState*);
 
 typedef struct EnBombers {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x970];
+    /* 0x1F8 */ SkelAnime skelAnime;
+    /* 0x280 */ u8 unk_280;
+    /* 0x281 */ u8 unk_281; // set from playSpeed > 1 in EnBombers_ChangeAnim
+    /* 0x282 */ char unk_282[0x8E6];
     /* 0xB68 */ EnBombersActionFunc actionFunc;
     /* 0xB6C */ s16 headRotZ;
     /* 0xB6E */ s16 headRotX;
     /* 0xB70 */ char unk_B70[0x2];
     /* 0xB72 */ s16 headRotTargetZ;
     /* 0xB74 */ s16 headRotTargetX;
-    /* 0xB76 */ char unk_B76[0x36];
+    /* 0xB76 */ char unk_B76[0x26];
+    /* 0xB9C */ f32 animEndFrame;
+    /* 0xBA0 */ char unk_BA0[0xC];
     /* 0xBAC */ s16 action;
     /* 0xBAE */ char unk_BAE[0x2];
     /* 0xBB0 */ s32 animIndex;

@@ -58,6 +58,7 @@ typedef struct EnJso2 {
     /* 0xB758 */ f32 subCamFovNext;
 } EnJso2;
 
+#define EN_JSO2_ACTION_CIRCLE_PLAYER 3
 #define EN_JSO2_ACTION_SPIN_BEFORE_ATTACK 5
 #define EN_JSO2_ACTION_DASH_ATTACK 6
 #define EN_JSO2_ACTION_SLASH 7
@@ -67,6 +68,7 @@ typedef struct EnJso2 {
 #define EN_JSO2_ACTION_BLOW_UP 14
 #define EN_JSO2_ACTION_FALL_FROM_TELEPORT 16
 
+#define EN_JSO2_ANIM_BOUNCE 8
 #define EN_JSO2_ANIM_DASH_ATTACK 0
 #define EN_JSO2_ANIM_SLASH_START 1
 #define EN_JSO2_ANIM_SLASH_LOOP 2

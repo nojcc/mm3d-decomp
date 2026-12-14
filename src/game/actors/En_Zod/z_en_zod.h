@@ -15,7 +15,8 @@ typedef enum EnZodAnimation {
     /*  1 */ ENZOD_ANIM_READY_TO_PLAY,
     /*  2 */ ENZOD_ANIM_ARMS_FOLDED,
     /*  3 */ ENZOD_ANIM_PLAYING_LENTO,
-    /*  4 */ ENZOD_ANIM_PLAYING_ANDANTINO
+    /*  4 */ ENZOD_ANIM_PLAYING_ANDANTINO,
+    /*  5 */ ENZOD_ANIM_MAX
 } EnZodAnimation;
 
 #define WEEKEVENTREG_78_20 PACK_WEEKEVENTREG_FLAG(78, 0x20)

@@ -1,0 +1,20 @@
+/* armcc 5.04 b82 matched TU. */
+/* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0), commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69,
+ * src/overlays/actors/ovl_Obj_Fireshield/z_obj_fireshield.c.
+ * func_80A4CC54. `this` is `self`. The two flag words are the adjacent tables at 0x7AB9D8. */
+#include "game/actors/Obj_Fireshield/z_obj_fireshield.h"
+
+extern "C" {
+
+s32 D_80A4D884[] = { 0, 0, 0, 0 };
+s32 D_80A4D894[] = { 0, 0, 0, 0 };
+
+void func_80A4CC54(ObjFireshield* self) {
+    s32 flags = OBJFIRESHIELD_GET_FLAGS(&self->actor);
+    s32 bit = 1 << (flags & 0x1F);
+
+    self->actionFunc = func_80A4CCBC;
+    D_80A4D884[(flags & ~0x1F) >> 5] |= bit;
+    D_80A4D894[(flags & ~0x1F) >> 5] |= bit;
+}
+}

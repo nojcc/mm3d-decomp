@@ -57,6 +57,7 @@ void func_80A71B68(EnDno* self, PlayState* play);                               
 void func_80A71C3C(EnDno* self, PlayState* play);                                 // 0x4C451C
 void func_80A72438(EnDno* self, PlayState* play);                                 // 0x4C44C8
 void func_80A72598(EnDno* self, PlayState* play);                                 // 0x4AEC38
+void func_80A725E0(EnDno* self, PlayState* play);                                 // 0x3E9DF4
 void func_80A732C8(EnDno* self, PlayState* play);                                 // 0x559204
 s32 EnDno_ActorPathing_UpdateActorInfo(PlayState* play, ActorPathing* actorPath); // 0x418B18
 void EnDno_Update(Actor* thisx, PlayState* play);                                 // 0x396960

@@ -9,6 +9,8 @@
 extern "C" {
 #endif
 
+#define ACTOR_EN_MA4 0x139 // MM3D's id for the N64 game's ACTOR_EN_MA4 (0x1A4)
+
 struct EnMa4;
 
 typedef void (*EnMa4ActionFunc)(struct EnMa4*, PlayState*);
@@ -21,7 +23,8 @@ typedef struct EnMa4 {
     /* 0x47C */ EnMa4ActionFunc actionFunc;
     /* 0x480 */ char unk_480[0xABA];
     /* 0xF3A */ s16 type;
-    /* 0xF3C */ char unk_F3C[0x6];
+    /* 0xF3C */ char unk_F3C[0x4];
+    /* 0xF40 */ s16 poppedBalloonCounter;
     /* 0xF42 */ s16 hasBow;
     /* 0xF44 */ s16 animTimer;
     /* 0xF46 */ u16 textId;
@@ -34,10 +37,11 @@ typedef struct EnMa4 {
 #define ENMA4_ANIM_7 7
 #define ENMA4_ANIM_15 15
 
-void EnMa4_ChangeAnim(EnMa4* self, s32 animIndex);        // 0x2A2E50
-void EnMa4_DialogueHandler(EnMa4* self, PlayState* play); // 0x2E32B8
-void EnMa4_EndEponasSongCs(EnMa4* self, PlayState* play); // 0x4E3400
-void EnMa4_EponasSongCs(EnMa4* self, PlayState* play);    // 0x49FEEC
+void EnMa4_ChangeAnim(EnMa4* self, s32 animIndex);          // 0x2A2E50
+void EnMa4_DialogueHandler(EnMa4* self, PlayState* play);   // 0x2E32B8
+void EnMa4_EndEponasSongCs(EnMa4* self, PlayState* play);   // 0x4E3400
+void EnMa4_BeginEponasSongCs(EnMa4* self, PlayState* play); // 0x4F5614
+void EnMa4_EponasSongCs(EnMa4* self, PlayState* play);      // 0x49FEEC
 
 #ifdef __cplusplus
 }

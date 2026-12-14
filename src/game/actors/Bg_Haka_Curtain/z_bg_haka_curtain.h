@@ -22,7 +22,8 @@ typedef struct BgHakaCurtain {
 void BgHakaCurtain_Init(Actor* thisx, PlayState* play);   // 0x4B2C74
 void func_80B6DCAC(BgHakaCurtain* self, PlayState* play); // 0x58DAF8
 void FUN_00583480(BgHakaCurtain* self, PlayState* play);  // 0x583480
-void func_80B6DD00(BgHakaCurtain* self, PlayState* play); // 0x340C0C
+void FUN_00340c0c(BgHakaCurtain* self, PlayState* play);  // 0x340C0C, mm's func_80B6DD00
+void func_80B6DD5C(BgHakaCurtain* self, PlayState* play); // 0x30E9E0
 void func_80B6DD9C(BgHakaCurtain* self, PlayState* play); // 0x523428
 void BgHakaCurtain_Update(Actor* thisx, PlayState* play); // 0x4D4BB4
 

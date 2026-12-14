@@ -139,7 +139,12 @@ typedef struct View {
     /* 0x28 */ Vec3f eye;
     /* 0x34 */ Vec3f at;
     /* 0x40 */ Vec3f up;
-} View; // size = 0x4C (at least)
+    /* 0x4C */ char unk_4C[0x28];
+    /* 0x74 */ Vec3f distortionOrientation;
+    /* 0x80 */ Vec3f distortionScale;
+    /* 0x8C */ char unk_8C[0x18];
+    /* 0xA4 */ float distortionSpeed;
+} View; // size = 0xA8 (at least)
 
 #define CAMERA_COUNT 4
 #define CAM_ID_MAIN 0      // the index of the main camera
