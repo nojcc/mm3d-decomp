@@ -383,8 +383,8 @@ def index_body(h, points, cells, repo):
   <p class="hero-figure">%(pct)s</p>
   <p class="hero-caption">of the game's code is decompiled</p>%(apart)s
   <div class="tiles">
-    <div class="tile"><p class="label">Functions decompiled</p><p class="value">%(mf)s</p><p class="sub">of %(tf)s</p></div>
     <div class="tile"><p class="label">Bytes of code decompiled</p><p class="value">%(mc)s</p><p class="sub">of %(tc)s</p></div>
+    <div class="tile"><p class="label">Functions decompiled</p><p class="value">%(mf)s</p><p class="sub">of %(tf)s</p></div>
     <div class="tile"><p class="label">Source files</p><p class="value">%(sf)s</p><p class="sub">in <code>src/</code></p></div>
   </div>
 </section>

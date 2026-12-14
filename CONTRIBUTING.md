@@ -114,6 +114,11 @@ open the repository folder after `python3 compile.py --setup`.
   or write it as `FUN_<address>`.
 - Add the prototype to `include/functions.h`, and any structure fields it reads to
   its subsystem's `include/z3D<subsystem>.h` with their offsets.
+- `src/game/unsorted/` holds placeholder matches written from byte shapes: small `FUN_`
+  functions whose source file and class are unknown, grouped by shape. When a function's real
+  source file or class is ported, move the function there, and replace its raw offset casts
+  (`*(u32*)((char*)self + 8)`) with named fields, `unk_<offset>` where the name is unknown
+  ([`docs/STYLE.md`](./docs/STYLE.md)).
 - If the C comes from zeldaret, add the credit comment ([`docs/STYLE.md`](./docs/STYLE.md)).
 - Porting from zeldaret/mm, check the timing first. The N64 game runs at 20 frames a second
   and MM3D at 30, so a frame count in mm's C is about 1.5 times as many frames in MM3D, and a
