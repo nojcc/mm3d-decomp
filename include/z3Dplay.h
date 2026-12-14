@@ -115,7 +115,11 @@ typedef struct ZARInfo {
     /* 0x18 */ char unk_18[0x4];
     /* 0x1C */ s32 filetypeMap[17]; // -1 for a type the archive does not have
     /* 0x60 */ void** cmbManagers;
-    /* 0x64 */ char unk_64[0x38];
+    /* 0x64 */ char unk_64[0x10];
+    /* 0x74 */ CollisionHeader** colHeaders; // what FUN_0060a6f8 returns, indexed; oot3d's unk_5C at MM3D's offset
+    /* 0x78 */ char unk_78[0x14];
+    /* 0x8C */ void** qdbPtrs; // oot3d's qdbPtrs, at MM3D's offset
+    /* 0x90 */ char unk_90[0xC];
 } ZARInfo; // size = 0x9C
 
 // A loaded object; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64object.h, MM3D's size.

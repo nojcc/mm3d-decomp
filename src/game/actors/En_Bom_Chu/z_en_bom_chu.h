@@ -15,10 +15,16 @@ typedef struct EnBomChu {
     /* 0x200 */ Vec3f axisForwards;
     /* 0x20C */ Vec3f axisUp;
     /* 0x218 */ Vec3f axisLeft;
-    /* 0x224 */ char unk_224[0x80];
+    /* 0x224 */ char unk_224[0x10];
+    /* 0x234 */ s32 blure1Index;
+    /* 0x238 */ s32 blure2Index;
+    /* 0x23C */ ColliderSphere collider;
     /* 0x2A4 */ u8 unk_2A4; // MM3D's: set when the floor faces down (EnBomChu_UpdateFloorPoly)
+    /* 0x2A5 */ char unk_2A5[0x3];
+    /* 0x2A8 */ void* model; // MM3D's: freed by FUN_004d196c
 } EnBomChu;
 
+void EnBomChu_Destroy(Actor* thisx, PlayState* play);                                           // 0x3F6C18
 void EnBomChu_Explode(EnBomChu* self, PlayState* play);                                         // 0x3BBFE8
 s32 EnBomChu_UpdateFloorPoly(EnBomChu* self, struct CollisionPoly* floorPoly, PlayState* play); // 0x46F874
 

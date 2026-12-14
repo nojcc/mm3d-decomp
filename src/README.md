@@ -13,6 +13,12 @@ the game never names the file, use the N64 game's or OoT3D's name for the same c
 (`z_lib.cpp`, `z_collision_check.cpp`). Where neither does, use a placeholder named after
 the code (`anim_player.cpp`) and say so in the file's header comment.
 
+Small functions whose source file is unknown, and that share their shape with many others (an
+empty function, a constant return, one load or store, a tail call), go in `src/game/unsorted/`,
+one file per shape (`empty_and_const.cpp`, `field_stores.cpp`), all named `FUN_<address>`. Those
+files say nothing about where the code came from: when a function's real file is ported, move the
+function into it.
+
 An actor's file and its own header go in `src/game/actors/<Name>/`, as OoT3D places them
 (`src/game/actors/En_Maruta/z_en_maruta.cpp` and `.h`). The header holds the actor's struct,
 as far as the functions in the file read it. N64 C's `this` is `self` in C++, as in OoT3D.

@@ -80,36 +80,20 @@ stale.
 | Tier | Functions | Code bytes |
 |---|---|---|
 | named | 45 | 3942 |
-| internal | 43 | 3762 |
-| unknown | 166 | 15082 |
+| internal | 12 | 1240 |
+| unknown | 197 | 17604 |
 | **all Thumb** | **254** | **22786** |
 
-Confirmed library (named and internal): **88 of 254** Thumb functions, 7704 of 22786 code bytes. Still unknown: **166**.
+Confirmed library (named and internal): **57 of 254** Thumb functions, 5182 of 22786 code bytes. Still unknown: **197**.
 
 ### ARM functions
 
-**19** ARM functions, 364 code bytes, are in `runtime`: only the runtime reaches them. Of the 29 ARM functions that only Thumb code reaches, 5 are `runtime`, 1 `sdk` and 23 stay `game` (a Thumb function that reaches them is not confirmed library).
+**3** ARM functions, 72 code bytes, are in `runtime`: only the runtime reaches them. Of the 29 ARM functions that only Thumb code reaches, 1 are `runtime`, 1 `sdk` and 27 stay `game` (a Thumb function that reaches them is not confirmed library).
 
 | Address | Code bytes | Reached from |
 |---|---|---|
-| `0x0010013c` | 8 | 1 ARM runtime |
-| `0x001001a0` | 8 | 1 ARM runtime |
-| `0x001003c0` | 8 | 1 ARM runtime |
-| `0x0010049c` | 8 | 1 ARM runtime |
-| `0x00100924` | 8 | 1 ARM runtime |
-| `0x00100b08` | 8 | 1 ARM runtime |
-| `0x00100b40` | 8 | 1 ARM runtime |
-| `0x00103e08` | 192 | 1 Thumb runtime |
-| `0x002413cc` | 8 | 1 Thumb runtime |
-| `0x002ff580` | 8 | 1 Thumb runtime |
-| `0x002ff588` | 8 | 1 Thumb runtime |
 | `0x00300da8` | 4 | 1 Thumb runtime |
 | `0x0038e940` | 4 | 1 ARM runtime |
-| `0x0038e950` | 4 | 1 ARM runtime |
-| `0x0038e958` | 4 | 1 ARM runtime |
-| `0x0038e960` | 4 | 1 ARM runtime |
-| `0x0038e968` | 4 | 1 ARM runtime |
-| `0x0038e970` | 4 | 1 ARM runtime |
 | `0x0061cf74` | 64 | 1 ARM runtime |
 
 ### Named
@@ -118,8 +102,8 @@ Confirmed library (named and internal): **88 of 254** Thumb functions, 7704 of 2
 |---|---|---|---|
 | `0x00100048` | `srand` | 1 ARM game | Fills a 55-word additive-generator table from the seed with LCG multiplier 69069 and sets two lag pointers 24 apart; game boot calls it with the svc 0x28 tick. 0x100074 = srand(1) |
 | `0x00100084` | `printf` | 1 ARM game | Varargs wrapper passing format and stdout (FILE at 0x7cb1e8) with a va_list to _printf_char_file (0x2ff1a8) |
-| `0x001000a0` | `ferror` | 1 Thumb runtime | Returns the stream's error flag bit 0x80; called by _printf_char_file after printing to decide whether to return EOF |
-| `0x001000a8` | `fputc` | 1 Thumb runtime | Stores a byte at the buffer pointer if count > 0, else calls the buffer-flush routine 0x2ff264; it is the output callback _printf_char_file hands to the printf core |
+| `0x001000a0` | `ferror` | 1 Thumb game | Returns the stream's error flag bit 0x80; called by _printf_char_file after printing to decide whether to return EOF |
+| `0x001000a8` | `fputc` | 1 Thumb game | Stores a byte at the buffer pointer if count > 0, else calls the buffer-flush routine 0x2ff264; it is the output callback _printf_char_file hands to the printf core |
 | `0x001000c8` | `mbrtowc` | 9 ARM game, 1 Thumb runtime | (pwc, s, n, ps): feeds bytes to the locale step 0x2ff530, -2 if incomplete, errno 4 (EILSEQ) on bad byte, stores wchar, returns bytes used or 0 for NUL |
 | `0x0010016a` | `mbsinit` | 9 ARM game | Returns 1 if the state pointer is NULL or the state word is zero; shares its 9 ARM callers with mbrtowc and mbrlen |
 | `0x0010017c` | `mbrlen` | 9 ARM game | (s, n, ps): calls mbrtowc(NULL, s, n, ps or the internal state); the internal-state fetch is a weak call stubbed to NOPs |
@@ -142,16 +126,16 @@ Confirmed library (named and internal): **88 of 254** Thumb functions, 7704 of 2
 | `0x00100a04` | `vsnprintf` | 1 Thumb game | (buf,size,fmt,va): end=buf+size-1, calls _printf_char_common with the _snputc callback at 0x100a3c (bounded store), then NUL-terminates via _sputc. |
 | `0x00100bb8` | `sscanf` | 1 Thumb game | Varargs; sets up a string source (length -1) with _sgetc/_sbackspace callbacks and calls __vfscanf_char then __vfscanf. |
 | `0x00100c04` | `strrchr` | 1 Thumb game | Scans a byte string to its NUL remembering the last match of (char)c, NUL included |
-| `0x00101434` | `isspace` | 1 Thumb runtime | Returns __rt_ctype_table()[c] & 1 (__ARM_CT_S) |
-| `0x00101724` | `__vfscanf` | 1 Thumb runtime | scanf core: walks the format via callbacks, handles %, *, width, hh/h/l/ll/L/j/z/t, %n, %[ bitmap, and dispatches to the _scanf_* converters. |
+| `0x00101434` | `isspace` | 1 Thumb game | Returns __rt_ctype_table()[c] & 1 (__ARM_CT_S) |
+| `0x00101724` | `__vfscanf` | 1 Thumb game | scanf core: walks the format via callbacks, handles %, *, width, hh/h/l/ll/L/j/z/t, %n, %[ bitmap, and dispatches to the _scanf_* converters. |
 | `0x00101f94` | `fwrite` | 1 Thumb game | (ptr,size,nmemb,FILE): copies size*nmemb bytes into the stream buffer with memcpy, falls back to __flsbuf per byte, returns nmemb. |
 | `0x001026e4` | `__rw::__rw_throw_proc` | 1 data pointer | Default handler stored in the throw-proc pointer: prints Exception: %s. to stderr, or exception/unexpected/bad_alloc text by id, then aborts. |
 | `0x0010319c` | `__cxa_vec_new2` | 1 Thumb runtime | Args (count, size, padding, ctor, dtor, alloc, dealloc); allocates count*size+padding, writes ARM cookie {size, count} at -8 and runs ctor per element. |
 | `0x00103248` | `__cxa_vec_new` | 1 Thumb runtime | Forwards (count, size, padding, ctor, dtor) to __cxa_vec_new2 with default allocation and the delete function. |
-| `0x002ff1d0` | `_printf_pre_padding` | 3 Thumb game, 5 Thumb runtime | Unless left-justify flag set, emits width count of '0' (zero-pad flag) or ' ' through the putc callback, counting output. |
-| `0x002ff1fc` | `_printf_post_padding` | 3 Thumb game, 5 Thumb runtime | If left-justify flag set, emits width count spaces through the putc callback, counting output. |
-| `0x002ff454` | `_printf_int_common` | 1 Thumb game, 3 Thumb runtime | Takes reversed digit buffer, prefix and length: applies precision zero-fill, width padding, emits prefix then digits through the putc callback. |
-| `0x002ff7b0` | `__printf` | 1 Thumb game, 1 Thumb runtime | printf core: flag table, width/precision with '*', h/hh/l/ll/L/j/z/t modifiers, uppercase flag, dispatches each conversion, returns character count. |
+| `0x002ff1d0` | `_printf_pre_padding` | 7 Thumb game, 1 Thumb runtime | Unless left-justify flag set, emits width count of '0' (zero-pad flag) or ' ' through the putc callback, counting output. |
+| `0x002ff1fc` | `_printf_post_padding` | 7 Thumb game, 1 Thumb runtime | If left-justify flag set, emits width count spaces through the putc callback, counting output. |
+| `0x002ff454` | `_printf_int_common` | 4 Thumb game | Takes reversed digit buffer, prefix and length: applies precision zero-fill, width padding, emits prefix then digits through the putc callback. |
+| `0x002ff7b0` | `__printf` | 2 Thumb game | printf core: flag table, width/precision with '*', h/hh/l/ll/L/j/z/t modifiers, uppercase flag, dispatches each conversion, returns character count. |
 | `0x00300130` | `_sputc` | 1 Thumb game, 2 Thumb runtime | Stores char at *handle and increments the pointer; vsnprintf calls it with 0 to NUL-terminate. |
 | `0x00302688` | `operator new` | 7 Thumb game | Turns size 0 into 1 and loops calling malloc, invoking the current new_handler (or a default) until allocation succeeds. |
 | `0x003026b0` | `__rw::__rw_throw` | 5 Thumb game | Variadic (id, ...): ids up to 3 go straight to the throw-proc pointer, others build a formatted exception first; used with ids 3, 4, 8, 9, 10. |
@@ -166,66 +150,60 @@ Confirmed library (named and internal): **88 of 254** Thumb functions, 7704 of 2
 
 | Address | Code bytes | Reached from | Role (probable name, not counted) |
 |---|---|---|---|
-| `0x00100144` | 38 | 1 ARM runtime | `_printf_charcount`: %n: stores the count of characters written so far through the argument pointer; reached through an ARM veneer. |
-| `0x0010021c` | 10 | 1 ARM runtime | printf hex conversion of a long long, sharing the hex digit loop. |
-| `0x00100226` | 26 | 1 ARM runtime | printf hex conversion of a pointer; reached through an ARM veneer. |
-| `0x001003c8` | 22 | 2 Thumb runtime | `_printf_cs_common`: Outputs a %c/%s string via the wide (0x10083c) or narrow (0x100438) string writer by the state's wide flag; entries 0x1003de (%c) and 0x1003ee (%s) |
-| `0x001003de` | 16 | 1 ARM runtime | `_printf_char`: %c: emits one character with padding; reached through an ARM veneer. |
-| `0x001003ee` | 20 | 1 ARM runtime | `_printf_string`: %s: emits a byte string limited by precision, with padding. |
-| `0x00100402` | 38 | 1 Thumb runtime | `_printf_wchar_common`: Wide twin of _printf_char_common (0x2ff22a): builds the printf state with wide flag 1 and the 16-bit format fetcher at 0x1003f8, calls the core 0x2ff7b0 |
 | `0x00100428` | 16 | 1 Thumb runtime | `_snputwc`: swprintf's output callback: stores a 16-bit char and advances the pointer only while it is below the end pointer; the name is a guess |
-| `0x00100438` | 82 | 1 Thumb runtime | `_printf_str`: Writes a byte string to the printf state: length limited by precision (flag 0x20), pre-padding, per-char output callback, post-padding |
-| `0x001004a4` | 108 | 1 ARM runtime | `_printf_int_dec`: Decimal conversion: divides by 10 via __rt_udiv10, sign prefixes - + and space; reached through an ARM veneer. |
-| `0x001006dc` | 168 | 1 Thumb runtime | `_strtoul`: Unsigned conversion core: 0x/0X prefix, base auto-detect 8/10/16, 16-bit halves for overflow (errno 2, returns -1), sets endptr |
-| `0x0010083c` | 144 | 1 Thumb runtime | `_printf_mbtowc`: In wide printf, a byte string is converted to wide with the locale mbrtowc step (0x2ff530), padded, and each wide char sent to the callback |
-| `0x001008cc` | 88 | 1 Thumb runtime | `_printf_wstr`: Wide twin of _printf_str: 16-bit string limited by precision, pre-padding, output, post-padding |
-| `0x0010092c` | 112 | 1 ARM runtime | 64-bit decimal conversion for printf, dividing with _ll_udiv10; reached through an ARM veneer. |
-| `0x00100a4c` | 188 | 1 Thumb runtime | `_printf_wctomb`: Prints a 16-bit wide string for %ls: converts each wchar via the locale wcrtomb helper, honours precision, pre/post padding, emits bytes through the putc callback. |
-| `0x00100b10` | 22 | 2 Thumb runtime | `_printf_lcs_common`: Picks the wide or narrow %lc/%ls writer by a state flag; extra entries at 0x100b26 (%lc, stores wchar+NUL) and 0x100b36 (%ls, precision -1) branch into it. |
-| `0x00100b26` | 16 | 1 ARM runtime | printf %lc entry (wide character), reached through an ARM veneer. |
-| `0x00100b36` | 10 | 1 ARM runtime | printf %ls entry (wide string). |
-| `0x00100b48` | 68 | 2 Thumb runtime | `_printf_longlong_oct`: Builds octal digits (&7 +'0') of a 64-bit value, '#' flag adds a '0' prefix, then calls _printf_int_common. |
-| `0x00100b8c` | 24 | 1 ARM runtime | `_printf_int_oct`: Fetches an int from va_list, truncates with _printf_truncate_unsigned, calls the octal formatter; entry 0x100ba4 is the 64-bit va_arg variant (_printf_ll_oct). |
-| `0x00100ba4` | 20 | 1 ARM runtime | printf octal conversion of a long long. |
-| `0x00100bf8` | 12 | 1 Thumb runtime | Calls __rt_raise(12 = SIGPVFN, pure virtual function called, arg); reached from a tiny stub at 0x103240 that is likely __cxa_pure_virtual. |
 | `0x00100c26` | 2 | 1 Thumb runtime |  |
 | `0x00100c28` | 330 | 1 Thumb runtime | `_scanf_longlong`: scanf integer conversion into a 64-bit accumulator (__aeabi_lmul by base), handles sign and 0x/0 prefixes, stores 64-bit result. |
 | `0x00100d72` | 330 | 1 Thumb runtime | `_scanf_int`: Same shape as the 64-bit one but with a 32-bit accumulator; stores to char/short/int according to hh/h flags. |
 | `0x00100ebc` | 232 | 1 Thumb runtime | `_scanf_string`: %s/%c/%[ conversion, narrow input to narrow output: skips spaces unless %c/%[, tests a 256-bit charset bitmap, stores bytes and NUL. |
-| `0x00100fa4` | 12 | 1 Thumb runtime | __vfscanf's format-reading callback. |
-| `0x00100fb0` | 36 | 1 Thumb runtime | `__vfscanf_char`: Installs the narrow format reader (0x100fa4) and isspace (0x101434) into the scanf state, clears wide mode, calls __vfscanf. |
 | `0x00100fd4` | 32 | 1 Thumb runtime | `_sgetc`: sscanf's input callback: reads the next byte of the string source. |
 | `0x00100ff4` | 36 | 1 Thumb runtime | `_sbackspace`: sscanf's push-back callback: steps the string source back one byte. |
-| `0x00101018` | 288 | 1 Thumb runtime | `_scanf_mbtowc`: %ls/%l[ with narrow input: converts each byte via the locale mbrtowc helper and stores 16-bit wide chars plus terminator. |
-| `0x00101138` | 232 | 1 Thumb runtime | `_scanf_wctomb`: %s/%[ with wide input: matches chars against a wide charset list, converts each via the wcrtomb helper and stores bytes. |
 | `0x00101220` | 208 | 1 Thumb runtime | `_scanf_wstring`: %ls/%l[ with wide input stores 16-bit chars |
 | `0x0010142c` | 8 | 1 Thumb runtime | Two-instruction wrapper calling std::terminate; its only reference is as the fallback new-handler inside operator new at 0x302688. |
 | `0x00102c18` | 20 | 1 Thumb runtime | `__rw::__rw_exception::__rw_exception`: Runs the std::exception ctor, then sets a vtable whose what() returns the +4 string and clears that string pointer. |
 | `0x00103190` | 12 | 1 Thumb runtime | `std::exception::exception`: Only stores a vtable pointer; called first by the Rogue Wave exception ctor. |
 | `0x001033ae` | 14 | 1 Thumb runtime |  |
-| `0x002ff1a8` | 40 | 2 Thumb runtime | `_printf_char_file`: Calls _printf_char_common with the fputc-style callback 0x1000a8, then returns -1 if ferror (0x1000a0) reports an error. |
-| `0x002ff264` | 496 | 2 Thumb runtime | `__flsbuf`: Writes one char to a FILE when its buffer is full or unbuffered: allocates the buffer, handles line buffering on newline, flushes via _writebuf. |
-| `0x002ff504` | 22 | 1 Thumb runtime | `_printf_truncate_signed`: Sign-extends the value to 8 or 16 bits according to the hh / h printf flags. |
-| `0x002ff530` | 64 | 3 Thumb runtime | Single byte to wide char: uses the locale ctype table, or calls the locale's own mbrtowc hook when the multibyte flag is set; returns 1 or -1. |
-| `0x002ff6a4` | 68 | 1 Thumb runtime | `_deferredlazyseek`: Clears a pending-seek flag, flushes and resyncs the buffer position when the saved position differs; called from __flsbuf. |
-| `0x00301ef0` | 32 | 2 Thumb runtime | Searches a list of 16-bit chars for a wide char, with negate flag (wide %[ set test) |
 
 ### Unknown
 
 | Address | Code bytes | Reached from | Role (probable name, not counted) |
 |---|---|---|---|
-| `0x001001a8` | 88 | 1 Thumb game, 2 Thumb runtime | `_printf_longlong_hex`: Hex printf conversion of a 64-bit value using digit table "0123456789ABCDEF@0X", 0x/0X prefix for #, then the int-common routine; holds hex int/ll/%p entries |
-| `0x00100200` | 28 | 1 ARM runtime, 3 data pointers | printf hex conversion of an int (agent reading; exact RVCT name not pinned). |
+| `0x00100144` | 38 | 1 ARM game | `_printf_charcount`: %n: stores the count of characters written so far through the argument pointer; reached through an ARM veneer. |
+| `0x001001a8` | 88 | 3 Thumb game | `_printf_longlong_hex`: Hex printf conversion of a 64-bit value using digit table "0123456789ABCDEF@0X", 0x/0X prefix for #, then the int-common routine; holds hex int/ll/%p entries |
+| `0x00100200` | 28 | 1 ARM game, 3 data pointers | printf hex conversion of an int (agent reading; exact RVCT name not pinned). |
+| `0x0010021c` | 10 | 1 ARM game | printf hex conversion of a long long, sharing the hex digit loop. |
+| `0x00100226` | 26 | 1 ARM game | printf hex conversion of a pointer; reached through an ARM veneer. |
 | `0x00100260` | 68 | 1 ARM game, 1 Thumb game | `__ARM_exceptions_buffer_init`: Allocates a 0x88-byte emergency exception buffer with an in-use byte; adjacent entries allocate (size <= 128, returns buf+8) and free it |
 | `0x001002a4` | 6 | 1 Thumb game | Default terminate handler that __cxa_get_globals stores at +8: calls abort. |
 | `0x001002aa` | 78 | 1 Thumb game | `__cxa_get_globals`: Lazily allocates a 32-byte per-thread C++ EH globals block (terminate handler at +8 defaults to abort, emergency buffer at +28); std::terminate reads it |
+| `0x001003c8` | 22 | 2 Thumb game | `_printf_cs_common`: Outputs a %c/%s string via the wide (0x10083c) or narrow (0x100438) string writer by the state's wide flag; entries 0x1003de (%c) and 0x1003ee (%s) |
+| `0x001003de` | 16 | 1 ARM game | `_printf_char`: %c: emits one character with padding; reached through an ARM veneer. |
+| `0x001003ee` | 20 | 1 ARM game | `_printf_string`: %s: emits a byte string limited by precision, with padding. |
+| `0x00100402` | 38 | 1 Thumb runtime | `_printf_wchar_common`: Wide twin of _printf_char_common (0x2ff22a): builds the printf state with wide flag 1 and the 16-bit format fetcher at 0x1003f8, calls the core 0x2ff7b0 |
+| `0x00100438` | 82 | 1 Thumb game | `_printf_str`: Writes a byte string to the printf state: length limited by precision (flag 0x20), pre-padding, per-char output callback, post-padding |
+| `0x001004a4` | 108 | 1 ARM game | `_printf_int_dec`: Decimal conversion: divides by 10 via __rt_udiv10, sign prefixes - + and space; reached through an ARM veneer. |
 | `0x00100510` | 28 | 1 ARM game | `atoi`: Saves errno, calls strtol(s, NULL, 10), restores errno; atoi and atol are identical on ARM |
 | `0x00100540` | 108 | 1 ARM game |  |
 | `0x00100654` | 10 | none found |  |
 | `0x0010065e` | 14 | 10 ARM game | `__set_errno`: Stores its argument into errno via the errno-address routine 0x2ff570; called from 9 ARM sites |
+| `0x001006dc` | 168 | 1 Thumb runtime | `_strtoul`: Unsigned conversion core: 0x/0X prefix, base auto-detect 8/10/16, 16-bit halves for overflow (errno 2, returns -1), sets endptr |
 | `0x00100800` | 60 | 1 ARM game | `snprintf`: (buf, n, fmt, ...) forwarding to vsnprintf; called from game code. |
+| `0x0010083c` | 144 | 1 Thumb game | `_printf_mbtowc`: In wide printf, a byte string is converted to wide with the locale mbrtowc step (0x2ff530), padded, and each wide char sent to the callback |
+| `0x001008cc` | 88 | 1 Thumb game | `_printf_wstr`: Wide twin of _printf_str: 16-bit string limited by precision, pre-padding, output, post-padding |
+| `0x0010092c` | 112 | 1 ARM game | 64-bit decimal conversion for printf, dividing with _ll_udiv10; reached through an ARM veneer. |
 | `0x00100a3c` | 16 | 1 Thumb game, 1 Thumb runtime | `_snputc`: vsnprintf's output callback: stores the character only while the bounded end is not reached. |
+| `0x00100a4c` | 188 | 1 Thumb game | `_printf_wctomb`: Prints a 16-bit wide string for %ls: converts each wchar via the locale wcrtomb helper, honours precision, pre/post padding, emits bytes through the putc callback. |
+| `0x00100b10` | 22 | 2 Thumb game | `_printf_lcs_common`: Picks the wide or narrow %lc/%ls writer by a state flag; extra entries at 0x100b26 (%lc, stores wchar+NUL) and 0x100b36 (%ls, precision -1) branch into it. |
+| `0x00100b26` | 16 | 1 ARM game | printf %lc entry (wide character), reached through an ARM veneer. |
+| `0x00100b36` | 10 | 1 ARM game | printf %ls entry (wide string). |
+| `0x00100b48` | 68 | 2 Thumb game | `_printf_longlong_oct`: Builds octal digits (&7 +'0') of a 64-bit value, '#' flag adds a '0' prefix, then calls _printf_int_common. |
+| `0x00100b8c` | 24 | 1 ARM game | `_printf_int_oct`: Fetches an int from va_list, truncates with _printf_truncate_unsigned, calls the octal formatter; entry 0x100ba4 is the 64-bit va_arg variant (_printf_ll_oct). |
+| `0x00100ba4` | 20 | 1 ARM game | printf octal conversion of a long long. |
+| `0x00100bf8` | 12 | 1 Thumb runtime | Calls __rt_raise(12 = SIGPVFN, pure virtual function called, arg); reached from a tiny stub at 0x103240 that is likely __cxa_pure_virtual. |
 | `0x00100c1c` | 10 | 1 Thumb game | Wide string copy: passes n*2 bytes to an ARM memcpy. |
+| `0x00100fa4` | 12 | 1 Thumb game | __vfscanf's format-reading callback. |
+| `0x00100fb0` | 36 | 1 Thumb runtime | `__vfscanf_char`: Installs the narrow format reader (0x100fa4) and isspace (0x101434) into the scanf state, clears wide mode, calls __vfscanf. |
+| `0x00101018` | 288 | 1 Thumb runtime | `_scanf_mbtowc`: %ls/%l[ with narrow input: converts each byte via the locale mbrtowc helper and stores 16-bit wide chars plus terminator. |
+| `0x00101138` | 232 | 1 Thumb runtime | `_scanf_wctomb`: %s/%[ with wide input: matches chars against a wide charset list, converts each via the wcrtomb helper and stores bytes. |
 | `0x001012f0` | 316 | none found | `_initio`: Opens stdin, stdout and stderr through freopen at startup. |
 | `0x00101450` | 724 | 1 ARM game | `_printf_fp_hex_real`: %a formatter: hexadecimal floating point. |
 | `0x00101abc` | 532 | 1 Thumb game | Converts a sign plus 0xFF-terminated decimal digit buffer and exponent to a double using _btod_etento and extended mul/div; sets errno ERANGE on overflow. |
@@ -306,18 +284,24 @@ Confirmed library (named and internal): **88 of 254** Thumb functions, 7704 of 2
 | `0x00103df6` | 2 | 1 data pointer |  |
 | `0x00103df8` | 6 | 1 data pointer |  |
 | `0x00103dfe` | 10 | 1 Thumb game |  |
-| `0x002ff22a` | 38 | 1 Thumb game, 3 Thumb runtime | `_printf_char_common`: Builds the __printf state (putc callback, handle, narrow format reader 0x2ff220) and calls __printf; shared by sprintf, vsnprintf and file printf. |
-| `0x002ff51a` | 22 | 1 Thumb game, 2 Thumb runtime | `_printf_truncate_unsigned`: Zero-extends the value to 8 or 16 bits according to the hh / h printf flags. |
-| `0x002ff5f8` | 20 | 1 Thumb game, 1 Thumb runtime | `_seterr`: Marks a FILE as errored: sets the error flag bit 0x80, clears a mode bit and zeroes the buffer count and pointer. |
-| `0x002ff60c` | 76 | 1 Thumb game, 2 Thumb runtime | `_writebuf`: Writes a FILE buffer to the device: optional seek first (0x15b4b4), then the write call (0x15b4bc); on failure marks the stream errored. |
-| `0x002ff658` | 76 | 1 Thumb game, 1 Thumb runtime | `_fflush`: Flushes pending output of a FILE through _writebuf and resets the buffer pointers; used by fclose and the read/write switch. |
+| `0x002ff1a8` | 40 | 2 Thumb runtime | `_printf_char_file`: Calls _printf_char_common with the fputc-style callback 0x1000a8, then returns -1 if ferror (0x1000a0) reports an error. |
+| `0x002ff22a` | 38 | 2 Thumb game, 2 Thumb runtime | `_printf_char_common`: Builds the __printf state (putc callback, handle, narrow format reader 0x2ff220) and calls __printf; shared by sprintf, vsnprintf and file printf. |
+| `0x002ff264` | 496 | 2 Thumb runtime | `__flsbuf`: Writes one char to a FILE when its buffer is full or unbuffered: allocates the buffer, handles line buffering on newline, flushes via _writebuf. |
+| `0x002ff504` | 22 | 1 Thumb game | `_printf_truncate_signed`: Sign-extends the value to 8 or 16 bits according to the hh / h printf flags. |
+| `0x002ff51a` | 22 | 3 Thumb game | `_printf_truncate_unsigned`: Zero-extends the value to 8 or 16 bits according to the hh / h printf flags. |
+| `0x002ff530` | 64 | 2 Thumb game, 1 Thumb runtime | Single byte to wide char: uses the locale ctype table, or calls the locale's own mbrtowc hook when the multibyte flag is set; returns 1 or -1. |
+| `0x002ff5f8` | 20 | 2 Thumb game | `_seterr`: Marks a FILE as errored: sets the error flag bit 0x80, clears a mode bit and zeroes the buffer count and pointer. |
+| `0x002ff60c` | 76 | 2 Thumb game, 1 Thumb runtime | `_writebuf`: Writes a FILE buffer to the device: optional seek first (0x15b4b4), then the write call (0x15b4bc); on failure marks the stream errored. |
+| `0x002ff658` | 76 | 2 Thumb game | `_fflush`: Flushes pending output of a FILE through _writebuf and resets the buffer pointers; used by fclose and the read/write switch. |
+| `0x002ff6a4` | 68 | 1 Thumb game | `_deferredlazyseek`: Clears a pending-seek flag, flushes and resyncs the buffer position when the saved position differs; called from __flsbuf. |
 | `0x0030000c` | 16 | 1 Thumb game, 1 Thumb runtime | `_is_digit`: Returns 1 if c-'0' < 10 else 0; used by __printf and scanf float parsing. |
-| `0x00300048` | 68 | 1 Thumb game, 2 Thumb runtime | Wide char to single byte: uses the locale ctype table for c<256, or calls the locale's own wcrtomb hook when multibyte; returns 1 or -1. |
-| `0x0030013a` | 30 | 1 Thumb game, 3 Thumb runtime | `_chval`: Digit value of a character (0-9, A-Z/a-z as 10+) returning -1 if not below the base; used by the scanf integer converters. |
+| `0x00300048` | 68 | 3 Thumb game | Wide char to single byte: uses the locale ctype table for c<256, or calls the locale's own wcrtomb hook when multibyte; returns 1 or -1. |
+| `0x0030013a` | 30 | 2 Thumb game, 2 Thumb runtime | `_chval`: Digit value of a character (0-9, A-Z/a-z as 10+) returning -1 if not below the base; used by the scanf integer converters. |
 | `0x00300364` | 208 | 2 Thumb game | `_btod_etento`: Computes 10^n in extended (12-byte) precision from tables, splitting n by 55, multiplying via _btod_emul and dividing for negative n. |
 | `0x0030056c` | 136 | 2 Thumb game | `_printf_fp_infnan`: Prints INF/inf/NAN/nan (uppercase by flag) with optional sign char and width padding; used by the %e/%f/%g and %a formatters. |
 | `0x003007aa` | 406 | 1 Thumb game | `_fp_digits`: Generates up to 17 decimal digits of a double plus decimal exponent using _btod_etento and extended mul/div |
 | `0x00300940` | 632 | 1 ARM game | `_printf_fp_dec_real`: %e/%f/%g formatter built on the digit generator 0x3007aa. |
+| `0x00301ef0` | 32 | 1 Thumb game, 1 Thumb runtime | Searches a list of 16-bit chars for a wide char, with negate flag (wide %[ set test) |
 | `0x00301f10` | 148 | 2 Thumb game | `freopen`: (name, mode, stream): parses the mode, closes and reopens the stream. |
 | `0x00301fa4` | 84 | none found | `fopen`: Finds or allocates an 84-byte FILE with malloc and calls freopen on it. |
 | `0x00301ff8` | 12 | 1 Thumb game |  |

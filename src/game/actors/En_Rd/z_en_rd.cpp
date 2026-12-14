@@ -14,6 +14,7 @@
  * FUN_002d4b90 is mm's Player_SetAutoLockOnActor. EnRd_SetupWalkToPlayer (inlined there) changes animation 15;
  * it is static here, so its out-of-line copy at 0x4A4550 (a near miss) is not built. MM3D clears unk_281 through
  * the skeleton (EnRdSkeleton, whose byte 0x89 it is), with EnRdSkeleton_ClearUnk89.
+ * EnRd_Crouch's skeleton update is FUN_004cfab0.
  * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6).
  */
 #include "game/actors/En_Rd/z_en_rd.h"
@@ -287,6 +288,12 @@ void EnRd_RiseFromCoffin(EnRd* self, PlayState* play) {
     }
 }
 
+void FUN_002e6f40(EnRd* self, PlayState* play) {
+    if (FUN_004cfab0(&self->skeleton.skelAnime)) {
+        EnRd_SetupIdle(self);
+    }
+}
+
 #ifdef NON_MATCHING
 // 28 words off: after each CopyF32 into parentPos the parent is loaded again, where the game keeps it in r0, and the
 // 0 stored into skeleton.unk_89 in the inlined EnRd_SetupCrouch is kept in r5, where the game sets r1 to 0 for it.
@@ -296,7 +303,7 @@ static void EnRd_SetupCrouch(EnRd* self) {
                  FUN_00240c08(&self->skeleton.skelAnime, (struct AnimationHeader*)EN_RD_ANIM_STAND_UP), 0.0f,
                  ANIMMODE_ONCE, -4.0f);
     self->action = EN_RD_ACTION_CROUCHING;
-    self->actionFunc = EnRd_Crouch;
+    self->actionFunc = FUN_002e6f40;
 }
 
 void EnRd_WalkToParent(EnRd* self, PlayState* play) {

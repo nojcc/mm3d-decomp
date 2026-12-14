@@ -99,9 +99,14 @@ typedef struct SurfaceType {
 } SurfaceType; // size = 0x8
 
 // A mesh's collision. MM3D's layout differs from the N64 game's; only the fields its matched functions read.
+// vtxList and polyList are 8 bytes later than the N64 header (CollisionHeader_GetVirtual).
 typedef struct CollisionHeader {
-    /* 0x00 */ char unk_00[0x20];
+    /* 0x00 */ char unk_00[0x18];
+    /* 0x18 */ Vec3s* vtxList;
+    /* 0x1C */ CollisionPoly* polyList;
     /* 0x20 */ SurfaceType* surfaceTypeList; // the N64 game's is at 0x1C (SurfaceType_GetData)
+    /* 0x24 */ void* bgCamList;              // mm's BgCamInfo*
+    /* 0x28 */ WaterBox* waterBoxes;
 } CollisionHeader;
 
 // From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64bgcheck.h.

@@ -1,0 +1,44 @@
+/* armcc 5.04 b82 matched TU. */
+/* From zeldaret/oot3d (https://github.com/zeldaret/oot3d, CC0-1.0), src/game/zar.cpp.
+ * FUN_001987e0, oot3d's ZARInfo::GetQDBByIndex. Nine game copies share the count-test shape, so the name is FUN_.
+ * MM3D's type map is longer than oot3d's, so the QDB slot is filetypeMap[12] (offset 0x4C); oot3d's is
+ * filetypeMap[6]. qdbPtrs is at 0x8C. */
+#include "global.h"
+
+extern "C" {
+
+void* FUN_001987e0(ZARInfo* zarInfo, s32 index) {
+    void* ret = NULL;
+    u32 numFiles;
+
+    if (zarInfo->filetypeMap[12] == -1) {
+        numFiles = 0;
+    } else {
+        numFiles = zarInfo->fileTypes[zarInfo->filetypeMap[12]].numFiles;
+    }
+
+    if (numFiles > index) {
+        ret = zarInfo->qdbPtrs[index];
+    }
+    return ret;
+}
+
+// oot3d's ZARInfo::FUN_003532c0. MM3D's type map puts this slot at filetypeMap[5] (offset 0x30); oot3d's is
+// filetypeMap[4]. The pointer array is colHeaders at 0x74. Callers pass the archive and use the result as a
+// collision header.
+CollisionHeader* FUN_0060a6f8(void* object, s32 index) {
+    ZARInfo* zarInfo = (ZARInfo*)object;
+    u32 numFiles;
+
+    if (zarInfo->filetypeMap[5] == -1) {
+        numFiles = 0;
+    } else {
+        numFiles = zarInfo->fileTypes[zarInfo->filetypeMap[5]].numFiles;
+    }
+
+    if (numFiles > index) {
+        return zarInfo->colHeaders[index];
+    }
+    return NULL;
+}
+}

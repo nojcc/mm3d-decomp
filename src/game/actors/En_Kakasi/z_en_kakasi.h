@@ -68,6 +68,7 @@ void EnKakasi_RisingOutOfGround(EnKakasi* self, PlayState* play);     // 0x3E8D2
 void EnKakasi_Draw(Actor* thisx, PlayState* play);                    // 0x429C5C
 void EnKakasi_Update(Actor* thisx, PlayState* play);                  // 0x429CA0
 void EnKakasi_SetupIdleRisen(EnKakasi* self);                         // 0x443FA0
+s32 FUN_00260e40(PlayState* play, Actor* thisx);                      // 0x260E40 mm's EnKakasi_ValidatePictograph
 void EnKakasi_IdleRisen(EnKakasi* self, PlayState* play);             // 0x33ADF4
 void EnKakasi_RisenDialogue(EnKakasi* self, PlayState* play);         // 0x46CDDC
 void EnKakasi_ChangeAnim(EnKakasi* self, s32 animIndex);              // 0x2F6EB4

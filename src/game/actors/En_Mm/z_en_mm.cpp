@@ -20,12 +20,12 @@ void func_80965BBC(EnMm* self) {
     }
 }
 
-s32 Collider_ResetCylinderAC(PlayState* play, Collider* col); // 0x20F690
+s32 FUN_0020f690(PlayState* play, Collider* col); // 0x20F690, mm's Collider_ResetCylinderAC
 
 void EnMm_Update(Actor* thisx, PlayState* play) {
     EnMm* self = (EnMm*)thisx;
 
-    Collider_ResetCylinderAC(play, &self->collider.base);
+    FUN_0020f690(play, &self->collider.base);
     self->actionFunc(self, play);
     Actor_UpdateBgCheckInfo(play, &self->actor, 20.0f, 10.0f, 20.0f,
                             UPDBGCHECKINFO_FLAG_1 | UPDBGCHECKINFO_FLAG_2 | UPDBGCHECKINFO_FLAG_4 |

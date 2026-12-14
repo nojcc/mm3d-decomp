@@ -26,6 +26,8 @@ typedef struct EnFuKago {
 } EnFuKago;
 
 void func_80ACF9A8(EnFuKago* self, PlayState* play); // 0x3209A0
+void func_80AD0288(EnFuKago* self, PlayState* play); // 0x39907C
+void EnFuKago_Update(Actor* thisx, PlayState* play); // 0x4581D4
 void EnFuKago_Init(Actor* thisx, PlayState* play);   // 0x3FA720
 
 extern s32 sEnFuKagoModelIndices[6];           // 0x624800

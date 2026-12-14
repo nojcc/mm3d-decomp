@@ -62,7 +62,7 @@ void func_808D2040(EnFloormas* self, PlayState* play); // 0x55ADA0
 void func_808D22C8(EnFloormas* self, PlayState* play); // 0x24E25C
 void func_808D0D70(EnFloormas* self, PlayState* play); // 0x560A78
 void func_808D0F80(EnFloormas* self, PlayState* play); // 0x24F134
-void func_808D0F14(EnFloormas* self, PlayState* play); // 0x2C6870
+void FUN_002c6870(EnFloormas* self, PlayState* play);  // 0x2C6870, mm's func_808D0F14
 void func_808D0C58(EnFloormas* self, PlayState* play); // 0x33A884
 void func_808D1458(EnFloormas* self, PlayState* play); // 0x2525C8
 void func_808D1650(EnFloormas* self, PlayState* play); // 0x2742D8

@@ -9,7 +9,7 @@ extern "C" {
 
 void BgIcicle_Regrow(BgIcicle* self, PlayState* play) {
     if (Math_StepToF(&self->dyna.actor.world.pos.y, self->dyna.actor.home.pos.y, 1.0f)) {
-        self->actionFunc = BgIcicle_Wait;
+        self->actionFunc = FUN_002faf1c;
         self->dyna.actor.velocity.y = 0.0f;
     }
 }
