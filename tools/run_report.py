@@ -97,7 +97,8 @@ def main():
     ap.add_argument("--base", required=True, help="the last commit before the run's work")
     ap.add_argument("--end", default=None, help="the run's last commit (default: the working tree)")
     args = ap.parse_args()
-    now, before = c_functions(load_report(args.end)), c_functions(load_report(args.base))
+    report_now, report_before = load_report(args.end), load_report(args.base)
+    now, before = c_functions(report_now), c_functions(report_before)
     addr_now, addr_before = symbol_addresses(args.end), symbol_addresses(args.base)
     placed_before = {addr_before.get(name, name) for (_, name) in before}
     new = {k: v for k, v in now.items() if addr_now.get(k[1], k[1]) not in placed_before}
@@ -119,8 +120,15 @@ def main():
     fails = [r for r in log if r["outcome"] != "match"]
 
     print("run %d: base %s, end %s" % (args.run, args.base, args.end or "working tree"))
-    print("C functions: %d at base, %d at end" % (len(before), len(now)))
-    print("matched: %d functions, %d bytes" % (len(new), sum(v[0] for v in new.values())))
+    # code bytes lead, the function count follows: the share of code is the project's progress figure
+    for label, r in (("base", report_before), ("end", report_now)):
+        m = r["measures"]
+        code, done = int(m.get("total_code", 0)), int(m.get("matched_code", 0))
+        print(
+            "%-5s %d of %d bytes of code (%.4f%%), %d C functions"
+            % (label + ":", done, code, 100.0 * done / code if code else 0, len(before if label == "base" else now))
+        )
+    print("matched: %d bytes, in %d functions" % (sum(v[0] for v in new.values()), len(new)))
     print("renamed, placed at base under another name: %d (%d log rows)" % (len(renamed), len(renames)))
     by_src = {}
     for (unit, name), (size, _) in new.items():
@@ -129,9 +137,9 @@ def main():
         by_src[s] = (n + 1, b + size)
     for s in ("mm", "oot3d", "scratch"):
         n, b = by_src.pop(s, (0, 0))
-        print("  from %-8s %3d functions, %6d bytes" % (s, n, b))
+        print("  from %-8s %6d bytes, %4d functions" % (s, b, n))
     for s in sorted(by_src):
-        print("  from %-8s %3d functions, %6d bytes" % (s, by_src[s][0], by_src[s][1]))
+        print("  from %-8s %6d bytes, %4d functions" % (s, by_src[s][1], by_src[s][0]))
     low = sorted((k, v) for k, v in now.items() if v[1] < 100.0)
     print("C functions objdiff scores below 100%%: %d" % len(low))
     for (unit, name), (size, pct) in low:

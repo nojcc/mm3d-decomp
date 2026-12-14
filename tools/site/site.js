@@ -56,9 +56,9 @@
       cross.setAttribute("x2", pts[best][0]);
       cross.setAttribute("visibility", "visible");
       var t = tip(wrap, [
-        { text: h.percent },
-        { text: h.functions + " functions", key: true },
-        { text: h.bytes + " bytes" },
+        { text: h.percent, key: true },
+        { text: h.bytes + " bytes of code" },
+        { text: h.functions + " functions" },
         { text: h.date, note: "UTC" }
       ]);
       place(wrap, t, pts[best][0] * sx, pts[best][1] * sx);
