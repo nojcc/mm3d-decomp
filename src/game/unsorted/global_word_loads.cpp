@@ -8,7 +8,6 @@ extern char D_00656B8C;
 extern char D_0066AB3C;
 extern char D_00687DDC;
 extern char D_0068FAFC;
-extern char D_006A3A48;
 extern char D_006A3DF8;
 extern char D_006A403C;
 extern char D_006A404C;
@@ -17,7 +16,7 @@ extern char D_006B0818;
 extern char D_007C2754;
 
 uint32_t FUN_00105e44(void) {
-    return *(uint32_t*)(&D_006A3A48 + 24);
+    return D_006A3A48.unk_18;
 }
 
 uint32_t FUN_00114328(void) {
@@ -25,7 +24,7 @@ uint32_t FUN_00114328(void) {
 }
 
 uint32_t FUN_001156f4(void) {
-    return *(uint32_t*)(&D_006A3A48 + 12);
+    return D_006A3A48.unk_0C;
 }
 
 uint32_t FUN_00123750(void) {
@@ -41,7 +40,7 @@ uint32_t FUN_0013f458(void) {
 }
 
 uint32_t FUN_00140640(void) {
-    return *(uint32_t*)(&D_006A3A48 + 8);
+    return D_006A3A48.unk_08;
 }
 
 uint32_t FUN_00154254(void) {
@@ -69,19 +68,19 @@ uint32_t FUN_001d2088(void) {
 }
 
 uint32_t FUN_001d6f7c(void) {
-    return *(uint32_t*)(&D_006A3A48 + 4);
+    return D_006A3A48.unk_04;
 }
 
 void* FUN_001da234(void) {
-    return *(void**)(&D_006A3A48 + 20);
+    return D_006A3A48.unk_14;
 }
 
 uint32_t FUN_001df8b8(void) {
-    return *(uint32_t*)(&D_006A3A48 + 36);
+    return D_006A3A48.unk_24;
 }
 
 void* FUN_001f19e8(void) {
-    return *(void**)(&D_006A3A48 + 32);
+    return D_006A3A48.unk_20;
 }
 
 uint32_t FUN_001fc258(void) {

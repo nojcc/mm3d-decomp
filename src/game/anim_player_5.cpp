@@ -5,10 +5,8 @@
 
 extern "C" {
 
-extern void* D_006A3A48;
-
 void* FUN_001ccdb4(void) {
-    return D_006A3A48;
+    return D_006A3A48.unk_00;
 }
 
 void FUN_0022de10(void** out, void** located, s32 index) {
