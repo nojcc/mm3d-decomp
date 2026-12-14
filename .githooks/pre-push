@@ -3,7 +3,8 @@
 # of them pass. Installed by tools/install_hooks.sh.
 #
 # A push whose changed files are all outside the game build (no_build_path below) skips the
-# four checks that rebuild or re-derive from it: objects, build, locations and report-fresh.
+# checks that rebuild or re-derive from it: objects, context, build, matched, names, locations
+# and report-fresh.
 # Everything else, the leak guards included, still runs. A path not on that list, or a push
 # whose base the remote does not have here, runs every check.
 set -eu
@@ -49,7 +50,7 @@ if ! docker info >/dev/null 2>&1; then
     exit 1
 fi
 if [ "$GAME_CHANGE" = 0 ]; then
-    echo "pre-push: no file the game build reads changed; skipping objects, context, build, names, locations and report-fresh." >&2
-    exec "$ROOT/tools/docker-build.sh" python3 tools/check.py --skip objects,context,build,names,locations,report-fresh
+    echo "pre-push: no file the game build reads changed; skipping objects, context, build, matched, names, locations and report-fresh." >&2
+    exec "$ROOT/tools/docker-build.sh" python3 tools/check.py --skip objects,context,build,matched,names,locations,report-fresh
 fi
 "$ROOT/tools/docker-build.sh" python3 tools/check.py

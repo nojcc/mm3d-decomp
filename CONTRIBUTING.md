@@ -174,8 +174,8 @@ In the same commit:
 - the evidence: for C from zeldaret, a row in [`docs/oot3d_shared.md`](./docs/oot3d_shared.md)
   (address, and what the match shows, such as a struct offset); otherwise the subsystem's
   doc under `docs/`;
-- the regenerated report: `tools/progress.sh`, then commit `progress/report.json` and
-  `objdiff.json`.
+- the regenerated report: `tools/progress.sh`, then commit `progress/report.json`,
+  `objdiff.json` and `config/us/matched.csv` (the pre-commit hook rewrites and stages the last).
 
 ---
 
@@ -312,14 +312,20 @@ tools/docker-build.sh python3 tools/check.py --fix --quick  # format C and Pytho
 | `site` | the project site and badge build |
 | `objects` | `src/` compiles and every function names a real entry, also with `-DNON_MATCHING` |
 | `build` | the full build and its md5 (needs your `code.bin`) |
+| `matched` | every function matched at the last commit (`config/us/matched.csv`) is still placed by the build; any that is lost is named, with its file (needs your `code.bin`) |
 | `game-bytes` | no tracked file holds bytes of your `code.bin` |
 | `locations` | the source-location symbols, the code layout, the runtime-library page and the progress categories are current (needs your `code.bin`) |
 | `report-fresh` | the committed progress report is what `tools/progress.sh` makes |
 
 **The git hooks** (`sh tools/install_hooks.sh`) run the formatting and lint checks before each
-commit and every check before each push; a push stops if one fails or if you have uncommitted
+commit and every check before each push. Before each commit the hook also compares the latest
+build with `config/us/matched.csv` as committed: a function matched at HEAD and no longer placed
+stops the commit, and is named. Otherwise the hook rewrites the list from the build and stages it.
+Run `tools/progress.sh` before committing, so the build is current. To remove a matched function
+on purpose, commit with `MATCHED_ALLOW_LOST=<address>` and say why. During a run, without git:
+`python3 tools/checks/matched_kept.py`. A push stops if a check fails or if you have uncommitted
 changes (the checks would not be checking what you push). They need Docker running.
-`git push --no-verify` skips them, but CI runs the same checks, less the four that need the game,
+`git push --no-verify` skips them, but CI runs the same checks, less the ones that need the game,
 on every pull request, and a pull request cannot merge until they pass.
 
 **What CI does not check.** `build`, `game-bytes`, `locations` and `report-fresh` need your

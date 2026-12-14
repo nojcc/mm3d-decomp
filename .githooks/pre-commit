@@ -1,11 +1,29 @@
 #!/bin/sh
-# pre-commit: formatting and lint (tools/check.py --quick), in the build image.
-# Installed by tools/install_hooks.sh. Fix what it reports with:
+# pre-commit: no matched function lost, then formatting and lint (tools/check.py --quick), in the
+# build image. Installed by tools/install_hooks.sh. Fix formatting and lint with:
 #   tools/docker-build.sh python3 tools/check.py --fix --quick
+#
+# config/us/matched.csv lists every function the build places. Here it is compared with HEAD's
+# copy: if a function matched at HEAD is no longer placed by the latest build (build/us/code.ld),
+# the commit stops and names it. Otherwise the list is rewritten from the build and staged, so
+# each commit carries the list of functions matched at that commit. Run tools/progress.sh first.
+# To remove a matched function on purpose, give its address (say why in the commit message):
+#   MATCHED_ALLOW_LOST=0x2851cc git commit ...
 set -eu
 ROOT=$(git rev-parse --show-toplevel)
 if ! docker info >/dev/null 2>&1; then
     echo "pre-commit: Docker is not running; the checks run in the build image. Start Docker and retry." >&2
     exit 1
+fi
+if [ -f "$ROOT/build/us/code.ld" ]; then
+    BASE="$ROOT/build/matched_head.csv"
+    git show HEAD:config/us/matched.csv >"$BASE" 2>/dev/null || : >"$BASE"
+    if ! python3 "$ROOT/tools/checks/matched_kept.py" --base "$BASE" --write --allow-lost "${MATCHED_ALLOW_LOST:-}"; then
+        echo "pre-commit: a function matched at HEAD is lost; see above." >&2
+        exit 1
+    fi
+    git add "$ROOT/config/us/matched.csv"
+else
+    echo "pre-commit: no build/us/code.ld, so config/us/matched.csv is not checked or rewritten." >&2
 fi
 exec "$ROOT/tools/docker-build.sh" python3 tools/check.py --quick
