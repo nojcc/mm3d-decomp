@@ -119,6 +119,7 @@ open the repository folder after `python3 compile.py --setup`.
   source file or class is ported, move the function there, and replace its raw offset casts
   (`*(u32*)((char*)self + 8)`) with named fields, `unk_<offset>` where the name is unknown
   ([`docs/STYLE.md`](./docs/STYLE.md)).
+  Adding to them follows rule 7 of [section 6](#6-rules): no bulk generation.
 - If the C comes from zeldaret, add the credit comment ([`docs/STYLE.md`](./docs/STYLE.md)).
 - Porting from zeldaret/mm, check the timing first. The N64 game runs at 20 frames a second
   and MM3D at 30, so a frame count in mm's C is about 1.5 times as many frames in MM3D, and a
@@ -278,6 +279,12 @@ A function can be named before anyone writes it in C, if the evidence holds:
      from C are checked against the game but are not part of the progress figure.
    - A function written from scratch (no zeldaret counterpart) follows the same rule: plain
      C that a programmer would have written, no codegen tricks.
+7. **No bulk generation.** Every function is written or ported on its own, from its own code.
+   Writing one body per byte shape and applying it across many addresses, by script or by hand,
+   is not accepted, unless it is explicitly allowed for a named set of functions. The
+   placeholder matches already in `src/game/unsorted/` were written that way; when a function's
+   real source file or class is ported, it moves there with named fields
+   ([Step 2](#step-2-write-it)).
 
 ---
 
