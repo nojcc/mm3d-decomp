@@ -17,13 +17,17 @@ Checks, in order:
   game-data     the leak guard (tools/checks/ci_no_game_data.sh) on the changes since
                 $DIFF_BASE, by default the upstream branch or origin/main
   report        report_lint.py, text_coverage.py and placed_match.py (every placed C function
-                scores 100% in objdiff) on the committed report
+                scores 100% in objdiff) on the committed report, and matched_kept.py --count
+                (config/us/matched.csv lists as many functions as the report)
   site          the project site and badge build (tools/site/build.py)
   objects       compile.py --objects: src/ compiles, with and without -DNON_MATCHING, and every
                 function names a real entry (needs the compiler)
   context       compile.py --context-deps: lists the placed functions whose match depends on
                 the NON_MATCHING context (inlining or data); a list, it does not fail
   build         compile.py: the full build and its md5 (needs your code.bin)
+  matched       tools/checks/matched_kept.py: every function matched at HEAD (config/us/matched.csv
+                as committed) is still placed by the build, by address; it names any that is lost
+                and the file it was in (needs the build)
   names         tools/checks/name_evidence.py: a matched name whose code shape is ambiguous has
                 independent evidence, or is FUN_<address> (CONTRIBUTING section 6, rule 1; needs the
                 build and tools/candidates.py compile's counterparts)
@@ -32,15 +36,16 @@ Checks, in order:
                 progress_categories.py, each with --check: the location symbols, attribution,
                 layout and runtime-library pages and the progress categories are current
                 (needs your code.bin)
-  report-fresh  tools/progress.sh regenerates the report; it must equal the committed one, and its
-                matched code must be exactly the placed C functions' (code_progress.py)
+  report-fresh  tools/progress.sh regenerates the report; it and config/us/matched.csv must equal the
+                committed ones, and its matched code must be exactly the placed C functions'
+                (code_progress.py)
 
 The tools are pinned in docker/requirements.txt, and their versions are checked: a
 different clang-format or ruff formats differently. Run it in the build image
 (tools/docker-build.sh python3 tools/check.py), as the hooks do, or after
 pip install -r docker/requirements.txt, as CI does.
 
-A check whose input is legitimately absent is skipped and says so: the four that need
+A check whose input is legitimately absent is skipped and says so: the five that need
 your code.bin skip without one (CI never has it). Everything else that cannot run is a
 failure, so a missing tool or compiler cannot pass silently.
 
@@ -172,7 +177,8 @@ def report(fix):
     a = run([sys.executable, "tools/checks/report_lint.py"])
     b = run([sys.executable, "tools/checks/text_coverage.py"])
     m = run([sys.executable, "tools/checks/placed_match.py"])
-    return a.splitlines()[-1] + "; " + b.splitlines()[-1] + "; " + m.splitlines()[-1]
+    k = run([sys.executable, "tools/checks/matched_kept.py", "--count"])
+    return "; ".join(x.splitlines()[-1] for x in (a, b, m, k))
 
 
 def site(fix):
@@ -196,6 +202,25 @@ def have_game():
 def build(fix):
     have_game()
     return run([sys.executable, "compile.py"]).splitlines()[-1]
+
+
+def matched(fix):
+    have_game()
+    head = subprocess.run(["git", "show", "HEAD:config/us/matched.csv"], cwd=ROOT, capture_output=True, text=True)
+    if head.returncode != 0:
+        raise Skip("config/us/matched.csv is not committed yet")
+    base = os.path.join(ROOT, "build", "matched_head.csv")
+    with open(base, "w") as f:
+        f.write(head.stdout)
+    r = subprocess.run(
+        [sys.executable, "tools/checks/matched_kept.py", "--base", base], cwd=ROOT, capture_output=True, text=True
+    )
+    out = (r.stdout + r.stderr).strip()
+    if r.returncode == 77:
+        raise Skip(out.splitlines()[-1])
+    if r.returncode != 0:
+        raise Fail(out)
+    return out.splitlines()[-1]
 
 
 def names(fix):
@@ -228,11 +253,13 @@ def locations(fix):
 def report_fresh(fix):
     have_game()
     run(["sh", "tools/progress.sh"])
-    r = subprocess.run(["git", "diff", "--quiet", "--", "progress/report.json", "objdiff.json"], cwd=ROOT)
+    run([sys.executable, "tools/checks/matched_kept.py", "--write"])
+    fresh = ["progress/report.json", "objdiff.json", "config/us/matched.csv"]
+    r = subprocess.run(["git", "diff", "--quiet", "--", *fresh], cwd=ROOT)
     if r.returncode != 0:
         raise Fail(
-            "tools/progress.sh changed progress/report.json or objdiff.json: the committed report is "
-            "stale. Commit the regenerated files."
+            "tools/progress.sh changed progress/report.json, objdiff.json or config/us/matched.csv: the "
+            "committed files are stale. Commit the regenerated files."
         )
     return "the committed report is current; " + run([sys.executable, "tools/checks/code_progress.py"]).splitlines()[-1]
 
@@ -249,6 +276,7 @@ CHECKS = [
     ("objects", objects, False),
     ("context", context, False),
     ("build", build, False),
+    ("matched", matched, False),
     ("names", names, False),
     ("game-bytes", game_bytes, False),
     ("locations", locations, False),

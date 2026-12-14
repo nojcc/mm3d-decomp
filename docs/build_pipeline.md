@@ -310,15 +310,18 @@ layout, runtime library, progress categories) and a fresh progress report compar
 committed one. [`CONTRIBUTING.md`](../CONTRIBUTING.md#checks) lists them.
 
 - **Git hooks** (`.githooks/`, installed by `sh tools/install_hooks.sh`): pre-commit runs the
-  formatting and lint checks, pre-push runs all of them in the build image, on a clean tree. A
+  formatting and lint checks, and `tools/checks/matched_kept.py` against HEAD's
+  `config/us/matched.csv` (a function matched at HEAD that the latest build no longer places stops
+  the commit; otherwise the list is rewritten from `build/us/code.ld` and staged). Pre-push runs
+  all of them in the build image, on a clean tree. A
   push that changes only files the game build does not read (`docs/` but for the three generated
   pages, `tools/site/`, `.github/`, `.githooks/`, `tests/`, `README.md`, `CONTRIBUTING.md`,
-  `LICENSE`, `.gitignore`) skips `objects`, `build`, `locations` and `report-fresh`; the rest,
+  `LICENSE`, `.gitignore`) skips `objects`, `context`, `build`, `matched`, `names`, `locations` and `report-fresh`; the rest,
   the leak guards included, still run. Any other file, or a base the remote does not have here,
   runs every check.
 - **CI** (`.github/workflows/pr.yml`) never sees the game. On every pull request and push it
-  installs the pinned tools and runs `tools/check.py`, where the four checks that need the game
-  (`build`, `game-bytes`, `locations`, `report-fresh`) skip; a second job downloads the compiler
+  installs the pinned tools and runs `tools/check.py`, where the five checks that need the game
+  (`build`, `matched`, `game-bytes`, `locations`, `report-fresh`) skip; a second job downloads the compiler
   and runs the `objects` check.
 - **Not checked in CI:** the staleness checks of the runtime-library page
   (`tools/runtime_library.py --check`) and the progress categories
