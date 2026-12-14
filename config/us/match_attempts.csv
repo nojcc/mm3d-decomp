@@ -3992,3 +3992,10 @@ run,address,name,outcome,words_off,reason
 17,0048ff38,EnGamelupy_SetupCollected,skipped,,it calls FUN_0050f550 on the collider and stores the action at 0x4EC; the collected timer and the action at 0x250 are untouched
 17,003d44c0,EnRd_WalkToPlayer,skipped,,the player is loaded through the pool offset 0x20DC
 17,00110e70,GameAlloc_Cleanup,match,0,"each block is freed with FUN_001dace8 from DAT_0072f7f0, and the loop tests next against the base"
+17,00223f8c,AnimPlayer_Update,match,0,"from the m2c pilot after run 17: Grezzo's code, no zeldaret counterpart; the class read through its vtable at 0x63BF20 (docs/grezzo_classes.md); slot 2 of each target applies the frame to the model"
+17,005ec400,FUN_005ec400,match,0,"from the m2c pilot after run 17: AnimPlayer vtable slot 7, stores speed; FUN_ until the vtable is placed (an ambiguous 8-byte shape)"
+17,005ec408,FUN_005ec408,match,0,"from the m2c pilot after run 17: AnimPlayer vtable slot 11, stores group; FUN_ until the vtable is placed"
+17,005ec410,FUN_005ec410,match,0,"from the m2c pilot after run 17: AnimPlayer vtable slot 6, stores model; FUN_ until the vtable is placed"
+17,005ec444,FUN_005ec444,match,0,"from the m2c pilot after run 17: AnimPlayer vtable slot 9, sets paused; FUN_ until the vtable is placed"
+17,005ec450,FUN_005ec450,match,0,"from the m2c pilot after run 17: AnimPlayer vtable slot 8, stores loop; FUN_ until the vtable is placed"
+17,005ec458,FUN_005ec458,match,0,"from the m2c pilot after run 17: AnimPlayer vtable slot 10, clears paused; FUN_ until the vtable is placed"

@@ -30,6 +30,8 @@ by evidence.
   ([zeldaret/oot3d](https://github.com/zeldaret/oot3d)). Both are decompiled, under CC0. A
   function they have in C is often the same code here, sometimes over a different struct
   layout. Most matches so far started that way ([`docs/oot3d_shared.md`](./docs/oot3d_shared.md)).
+  Grezzo's own C++, with no counterpart in either, is worked from its classes' vtables
+  ([`docs/grezzo_classes.md`](./docs/grezzo_classes.md)).
 - **Names** follow the zeldaret projects. Where a name comes from, and the conventions for
   files, headers and symbols, are in [`docs/STYLE.md`](./docs/STYLE.md).
 
