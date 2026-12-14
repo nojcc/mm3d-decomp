@@ -536,23 +536,46 @@ typedef struct CmabResource {
     /* 0x4 */ CmabHeader* file;
 } CmabResource;
 
-// A material animation playing on a model (docs/frame.md "Material animations"). A C++ class: its
-// vtable is at 0x63BF20, five entries with no RTTI before them, and the vtable pointer is at +0x00.
-// AnimPlayer_Step adds `speed` to `frame`, wraps it at the animation's frame count when `loop` is
-// set and holds it at the end otherwise; AnimPlayer_Update steps it when `autoStep` is set, then
-// applies the frame to each target.
-struct AnimPlayer {
-    // 0x63BF20 [0] 0x1EE430, [1] 0x5EC464: each stores a vtable and walks `targets`; probably the
-    // two destructors, not confirmed.
+// What an AnimPlayer applies its frame to: AnimPlayer::Update calls slot 2 of each target with the
+// model and the frame (docs/grezzo_classes.md). The other two slots are not read yet.
+struct AnimTarget {
     virtual void vfunc_00();
     virtual void vfunc_04();
-    virtual void Step();                      // [2] AnimPlayer_Step (0x5EC308)
-    virtual void Update();                    // [3] AnimPlayer_Update (0x223F8C)
+    virtual void Apply(void* model, float frame); // [2]
+};
+
+// A material animation playing on a model (docs/frame.md "Material animations"; the class is worked
+// through in docs/grezzo_classes.md). A C++ class with the vtable pointer at +0x00. Its vtable is
+// 0x63BF18-0x63BF74: two header words (no RTTI) and 21 slots from 0x63BF20, three of them 0 (virtuals
+// armlink removed, --vfe). AnimPlayer::Step adds `speed` to `frame`, wraps it at the animation's frame
+// count when `loop` is set and holds it at the end otherwise; AnimPlayer::Update steps it when
+// `autoStep` is set, then applies the frame to each target. Nothing here defines slot 0, so no file
+// emits the vtable yet.
+struct AnimPlayer {
+    // [0] 0x1EE430 and [1] 0x5EC464: each stores the vtable and walks `targets`; the complete and
+    // deleting destructors, declared as such when the vtable is placed.
+    virtual void vfunc_00();
+    virtual void vfunc_04();
+    virtual void Step();                      // [2] 0x5EC308
+    virtual void Update();                    // [3] 0x223F8C
     virtual void SetAnim(CmabResource* anim); // [4] 0x229B94: sets anim, the frame to 0 and done to false
     virtual void vfunc_14();                  // [5] 0 in the vtable
-    virtual void SetModel(void* model);       // [6] 0x5EC410
-    virtual void SetSpeed(float speed);       // [7] 0x5EC400
-    virtual void SetLoop(uint8_t loop);       // [8] 0x5EC450
+    virtual void FUN_005ec410(void* model);   // [6] stores `model` (SetModel, named once the vtable is placed)
+    virtual void FUN_005ec400(float speed);   // [7] stores `speed`, which Step adds to the frame (SetSpeed)
+    virtual void FUN_005ec450(uint8_t loop);  // [8] stores `loop` (SetLoop)
+    virtual void FUN_005ec444();              // [9] sets `paused` (Pause)
+    virtual void FUN_005ec458();              // [10] clears `paused` (Resume)
+    virtual void FUN_005ec408(uint8_t group); // [11] stores `group` (SetGroup)
+    virtual uint8_t vfunc_30();               // [12] 0x610A44: returns `group`
+    virtual int vfunc_34();                   // [13] 0x610A18: whether `group`'s bit is set in the word at 0x6A3A18;
+                                              // Step skips its step while it is nonzero
+    virtual float vfunc_38();                 // [14] 0x610A4C: returns `frame`
+    virtual void vfunc_3C(float frame);       // [15] 0x22401C: takes a frame in s0
+    virtual void vfunc_40();                  // [16] 0x6109CC, not read yet
+    virtual char vfunc_44();                  // [17] 0x6109C4: returns `done`, loaded signed
+    virtual void vfunc_48();                  // [18] 0 in the vtable
+    virtual CmabResource* vfunc_4C();         // [19] 0x6109BC: returns `anim`
+    virtual void vfunc_50();                  // [20] 0 in the vtable
 
     /* 0x04 */ char unk_04[0x4];
     /* 0x08 */ void* model;
@@ -565,7 +588,7 @@ struct AnimPlayer {
     /* 0x1B */ uint8_t autoStep;
     /* 0x1C */ uint8_t group;
     /* 0x1D */ char unk_1D[0x3];
-    /* 0x20 */ void* targets[32];
+    /* 0x20 */ AnimTarget* targets[32];
     /* 0xA0 */ int32_t targetCount;
 }; // size = 0xA4
 

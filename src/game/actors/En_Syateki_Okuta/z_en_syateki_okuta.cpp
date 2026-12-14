@@ -102,12 +102,12 @@ void EnSyatekiOkuta_Init(Actor* thisx, PlayState* play) {
     FUN_001f4fec(&self->actor, play, &self->circleModel, circleModel, &self->crossModel, crossModel, NULL);
     anim = ZARInfo_GetCMABByIndex(zarInfo, circleAnim);
     self->circleModel->materialAnim->SetAnim(anim);
-    self->circleModel->materialAnim->SetSpeed(1.0f);
-    self->circleModel->materialAnim->SetLoop(false);
+    self->circleModel->materialAnim->FUN_005ec400(1.0f);
+    self->circleModel->materialAnim->FUN_005ec450(false);
     anim = ZARInfo_GetCMABByIndex(zarInfo, crossAnim);
     self->crossModel->materialAnim->SetAnim(anim);
-    self->crossModel->materialAnim->SetSpeed(1.0f);
-    self->crossModel->materialAnim->SetLoop(false);
+    self->crossModel->materialAnim->FUN_005ec400(1.0f);
+    self->crossModel->materialAnim->FUN_005ec450(false);
     Collider_InitCylinder(play, &self->collider);
     Collider_SetCylinder(play, &self->collider, &self->actor, &sCylinderInit);
 

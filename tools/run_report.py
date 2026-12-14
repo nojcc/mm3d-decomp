@@ -77,7 +77,12 @@ def symbol_addresses(commit):
         text = open(ROOT / "symbols" / "functions.csv").read()
     else:
         text = subprocess.check_output(["git", "show", commit + ":symbols/functions.csv"], cwd=ROOT).decode()
-    return {r["name"]: int(r["vaddr"], 16) for r in csv.DictReader(text.splitlines())}
+    out = {}
+    for r in csv.DictReader(text.splitlines()):
+        out[r["name"]] = int(r["vaddr"], 16)
+        if r.get("mangled"):
+            out[r["mangled"]] = int(r["vaddr"], 16)  # the report names a C++ function by armcc's symbol
+    return out
 
 
 def load_report(commit):
@@ -133,12 +138,14 @@ def main():
         print("  %s %s %d B %.2f%%" % (unit, name, size, pct))
 
     if args.run >= 2:
-        names_new = {name for (_, name) in new}
-        names_log = {r["name"] for r in logged_matches}
+        # by address where the symbol table has one, so a C++ method (mangled in the report) meets its log row
+        names_new = {addr_now.get(name, name) for (_, name) in new}
+        names_log = {int(r["address"], 16) for r in logged_matches}
         if names_new != names_log:
+            show = lambda xs: sorted("%08x" % x if isinstance(x, int) else x for x in xs)  # noqa: E731
             print(
                 "LOG MISMATCH: matched but not logged: %s; logged but not matched: %s"
-                % (sorted(names_new - names_log), sorted(names_log - names_new))
+                % (show(names_new - names_log), show(names_log - names_new))
             )
         else:
             print("log: the %d logged matches are exactly the functions the report gained" % len(names_log))

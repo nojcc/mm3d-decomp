@@ -118,9 +118,9 @@ vaddr,name,mangled,candidate,candidate_evidence
 00190ed8,BgCheck_EntityRaycastFloor5_3,,,
 0019103c,Camera_ScaledStepToCeilS,,,
 0019107c,OLib_ClampMaxDist,,,
-00191eac,AnimPlayer_Play,,,
+00191eac,UiAnimPlayer_Play,,,
 00192974,UiTitleBar_SetDay,,,
-00192984,AnimPlayer_SetFrame,,,
+00192984,UiAnimPlayer_SetFrame,,,
 00194b4c,AnimPlayerList_Update,_ZN14AnimPlayerList6UpdateEv,,
 0019531c,PlayHud_Draw,,,
 0019626c,Message_DispatchControlCode,,,
@@ -156,7 +156,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 001c0cc8,ScheduleData_StepFailed,,,
 001c0ea0,ScheduleData_StepHeard,,,
 001c0fb0,ScheduleData_Event,,,
-001c1154,AnimPlayer_SetAnim,,,
+001c1154,UiAnimPlayer_SetAnim,,,
 001c4e10,Message_GetState,,,
 001c4fc8,MessageMgr_Get,,,
 001c6a6c,__ARM_common_memclr4_8,,,
@@ -386,7 +386,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 002230e8,Motion_GetLook,,,
 0022323c,FUN_0022323c,,,
 00223edc,Model_Update,,,
-00223f8c,AnimPlayer_Update,,,
+00223f8c,AnimPlayer_Update,_ZN10AnimPlayer6UpdateEv,,
 00224424,FUN_00224424,,Animation_GetLastFrame,"called where mm's EnMinifrog_SetJumpState calls Animation_GetLastFrame; FUN_00240c0c's body without its sxth, not itself a checked claim"
 0022452c,FUN_0022452c,,,
 00224540,FUN_00224540,,,
@@ -3990,6 +3990,12 @@ vaddr,name,mangled,candidate,candidate_evidence
 005dfc9c,FUN_005dfc9c,,,
 005e6aec,FUN_005e6aec,,,
 005ec308,AnimPlayer_Step,,,
+005ec400,FUN_005ec400,_ZN10AnimPlayer12FUN_005ec400Ef,AnimPlayer_SetSpeed,"slot 7 of AnimPlayer's vtable (0x63BF20; stores `speed`, which Step adds to the frame); an 8-byte setter whose code shape many game functions share, so the name waits for the vtable to be placed (docs/grezzo_classes.md)"
+005ec408,FUN_005ec408,_ZN10AnimPlayer12FUN_005ec408Eh,AnimPlayer_SetGroup,"slot 11 of AnimPlayer's vtable (0x63BF20; stores `group`); an 8-byte setter whose code shape many game functions share, so the name waits for the vtable to be placed (docs/grezzo_classes.md)"
+005ec410,FUN_005ec410,_ZN10AnimPlayer12FUN_005ec410EPv,AnimPlayer_SetModel,"slot 6 of AnimPlayer's vtable (0x63BF20; stores `model`); an 8-byte setter whose code shape many game functions share, so the name waits for the vtable to be placed (docs/grezzo_classes.md)"
+005ec444,FUN_005ec444,_ZN10AnimPlayer12FUN_005ec444Ev,AnimPlayer_Pause,"slot 9 of AnimPlayer's vtable (0x63BF20; sets `paused`); an 8-byte setter whose code shape many game functions share, so the name waits for the vtable to be placed (docs/grezzo_classes.md)"
+005ec450,FUN_005ec450,_ZN10AnimPlayer12FUN_005ec450Eh,AnimPlayer_SetLoop,"slot 8 of AnimPlayer's vtable (0x63BF20; stores `loop`); an 8-byte setter whose code shape many game functions share, so the name waits for the vtable to be placed (docs/grezzo_classes.md)"
+005ec458,FUN_005ec458,_ZN10AnimPlayer12FUN_005ec458Ev,AnimPlayer_Resume,"slot 10 of AnimPlayer's vtable (0x63BF20; clears `paused`); an 8-byte setter whose code shape many game functions share, so the name waits for the vtable to be placed (docs/grezzo_classes.md)"
 005f9e74,PlayActionIcon_Update,,,
 005fdccc,TextElement_AddGlyph,,,
 005fe4b4,TextElement_Print,,,

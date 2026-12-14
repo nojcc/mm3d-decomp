@@ -402,9 +402,12 @@ whose `plate_g` is the fill and `light_frame_pane00` to `02` the gold frame (z3d
 menu5). A title bar's title shows through `title_text_pane`: `title_text` reads hidden (flags 0xE)
 while it draws, and hiding the pane hides the title (menu5).
 A layout's animation players are found by name with `UiLayout_FindPlayer` (0x151270) and its
-animations with `UiLayout_FindAnim` (0x169CF4); `AnimPlayer_SetAnim` (0x1C1154) binds an
-animation to a player (its speed at +0x14) and `AnimPlayer_SetFrame` (0x192984: the player, the
-frame in s0) holds it at a frame, clamped to the animation's length. The notebook's
+animations with `UiLayout_FindAnim` (0x169CF4); `UiAnimPlayer_SetAnim` (0x1C1154) binds an
+animation to a player (its speed at +0x14) and `UiAnimPlayer_SetFrame` (0x192984: the player, the
+frame in s0) holds it at a frame, clamped to the animation's length. A layout's player is not the
+model's `AnimPlayer` (include/z3Dactor.h): its animation is at +0xC like `AnimPlayer`'s, but it
+uses bytes at +8, +9 and +0xA where `AnimPlayer` keeps its model pointer and its loop flag, and no
+function of `AnimPlayer`'s vtable touches it (docs/grezzo_classes.md). The notebook's
 `ChrIconButton`, one per step on the entry page (0x13A940), shows the person's face through its
 player `change` on `char_change_anim` (the frame is the person's code less 0x6C, 0x46 no face) and
 the stamp through `frame` on `switch_chr_frame_anim` (0 none, 1 the stamp, 2 the failure's mark).
