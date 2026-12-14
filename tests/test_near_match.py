@@ -63,3 +63,19 @@ def test_exact_compares_the_literal_pool():
     assert nm.exact(g, nm.BASE, [LDR, BX, 0x38D1B717], set())
     assert not nm.exact(g, nm.BASE, [LDR, BX, 0x3C03126F], set())  # 0.008f
     assert nm.exact(g, nm.BASE, [LDR, BX, 0x00000000], {2})  # a relocated pointer
+
+
+def test_branch_target():
+    import candidates
+
+    # bl with offset 0 lands two words past the branch; a negative offset goes back
+    assert candidates.branch_target(0x100000, 0, 0xEB000000) == 0x100008
+    assert candidates.branch_target(0x100000, 1, 0xEBFFFFFE) == 0x100004
+
+
+def test_wrong_pairings_come_from_the_log():
+    import candidates
+    import near_match
+
+    # run 3 skipped 0x388134 as SubS_HasReachedPoint, a wrong pairing; the runner-up is offered instead
+    assert near_match.plain_name("SubS_HasReachedPoint") in candidates.wrong_pairings()[0x388134]

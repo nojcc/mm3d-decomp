@@ -36,6 +36,23 @@ pairing, each column of the CSV:
              the larger side's count: the constants the instruction shape drops
   placed     the counterpart is already placed at another MM3D address (a match under its name)
   fits       another unmatched game function fits the counterpart better (its address)
+  copy       another unmatched game function is the same bytes (a branch equal by its target), so the
+             counterpart is each one's
+
+Each compiled function is scored against the HITS game functions of a fitting size (0.6 to 1.6 times
+its own) that share the most instruction shingles, the size filter applied before the cut, and always
+against the game function of its own name. Each game function keeps its TOP counterparts; the
+`alternatives` column lists them with their scores, each runner-up with its gap to the best, and
+whether it counts as found. The row's counterpart is the best found one, except:
+
+  - when the attempts log calls a pairing wrong (a skip that tools/attempt_causes.py files under
+    "wrong or unconfirmed counterpart"), the counterparts it named are passed over, and the row is
+    ranked as untried again when a runner-up is offered ("runner-up: X logged as the wrong pairing");
+  - a runner-up is offered only when the game function has no name of its own (other than FUN_ or
+    func_) and at least half the immediates agree.
+
+A counterpart that fits another game function better, and is not a copy, stays visible on the row
+(`fits`) and is not promoted.
 
 A counterpart counts as found when the name agrees, or the ratio is at least FOUND_RATIO, or
 it is at least WEAK_RATIO with two more agreeing calls, constants or the file. Three things undo
@@ -100,6 +117,8 @@ SHINGLE = 4
 IMM_RATIO = 0.95
 PLACED_RATIO = 0.90
 MAX_DF = 400
+HITS = 8  # game functions of a fitting size scored per compiled function, by shared shingles
+TOP = 3  # counterparts kept per game function
 
 
 def cflags(cpp):
@@ -266,6 +285,13 @@ def immediates(words):
     return out
 
 
+def branch_target(a, i, w):
+    off = (w & 0xFFFFFF) << 2
+    if off & 0x2000000:
+        off -= 0x4000000
+    return a + 4 * i + 8 + off
+
+
 def shingles(words):
     return {tuple(words[i : i + SHINGLE]) for i in range(len(words) - SHINGLE + 1)}
 
@@ -332,6 +358,22 @@ def last_attempts():
     return out
 
 
+def wrong_pairings():
+    """{address: {plain names}}: the counterparts the attempts log calls wrong at each address (skips whose reason
+    tools/attempt_causes.py files under "wrong or unconfirmed counterpart"). An empty name means the row named no
+    mm function (a FUN_ name), so the pairing it was offered is what was rejected."""
+    import attempt_causes
+
+    out = collections.defaultdict(set)
+    with open(os.path.join(ROOT, "config", "us", "match_attempts.csv")) as f:
+        for r in csv.DictReader(f):
+            if r["outcome"] != "skipped" or attempt_causes.cause(r["reason"]) != "wrong or unconfirmed counterpart":
+                continue
+            n = near_match.plain_name(r["name"])
+            out[int(r["address"], 16)].add("" if n.startswith("FUN_") else n)
+    return out
+
+
 def matched_names():
     with open(os.path.join(ROOT, "progress", "report.json")) as f:
         rep = json.load(f)
@@ -372,6 +414,7 @@ def game_side(code):
                     callees.add(names[t])
         consts = {w for w in pool if w not in (0, 1, 0xFFFFFFFF) and not (BASE <= w < 0x800000)}
         funcs[a] = dict(
+            raw=raw[:n],
             size=4 * n,
             words=[near_match.norm(w) for w in raw[:n]],
             imms=immediates(raw[:n]),
@@ -409,7 +452,11 @@ def cmd_rank(args):
         for s in g["sh"]:
             index[s].append(a)
     index = {s: v for s, v in index.items() if len(v) <= MAX_DF}
-    best = {}
+    cands = collections.defaultdict(list)
+    by_name = {}
+    for a, g in funcs.items():
+        if g["name"] and not g["name"].startswith("FUN_"):
+            by_name.setdefault(near_match.plain_name(g["name"]), a)
     owner = {}
     ncomp = 0
     for project, rel, _p in sources():
@@ -420,10 +467,13 @@ def cmd_rank(args):
             for s in sh:
                 for a in index.get(s, ()):
                     hits[a] += 1
-            for a, h in hits.most_common(6):
+            fit = [(h, a) for a, h in hits.items() if h >= 2 and 0.6 <= funcs[a]["size"] / size <= 1.6]
+            fit = sorted(fit, key=lambda x: (-x[0], x[1]))[:HITS]
+            own = by_name.get(near_match.plain_name(name))
+            if own is not None and own not in [a for _h, a in fit]:
+                fit.append((hits.get(own, 0), own))  # the game function of the same name is always scored
+            for _h, a in fit:
                 g = funcs[a]
-                if not 0.6 <= g["size"] / size <= 1.6 or h < 2:
-                    continue
                 sm = difflib.SequenceMatcher(None, words, g["words"], autojunk=False)
                 if sm.quick_ratio() < WEAK_RATIO:
                     continue
@@ -450,25 +500,87 @@ def cmd_rank(args):
                 key = (project, rel, name)
                 if key not in owner or score[2] > owner[key][0]:
                     owner[key] = (score[2], a)
-                if a not in best or score > best[a][0]:
-                    best[a] = (score, project, rel, name, size, ev)
+                cands[a].append((score, project, rel, name, size, ev))
+
     # One counterpart, one function: a find neither exact nor by name is undone when another unmatched game
-    # function fits the same counterpart better.
-    for a, ((found, exact, sc), project, rel, name, size, ev) in list(best.items()):
-        other = owner[(project, rel, name)][1]
-        ev["fits"] = other if other != a else None
-        if found and other != a and not (exact or ev["name"]):
-            best[a] = ((False, exact, sc), project, rel, name, size, ev)
+    # function fits the same counterpart better, unless the two game functions are copies (the same instruction
+    # shape and immediates): then the counterpart is each one's. The undone row says which function the
+    # counterpart fits; it is not promoted.
+    def copies(a, b):
+        """The two game functions' code is the same bytes: every word equal, a branch equal by its target."""
+        x, y = funcs[a]["raw"], funcs[b]["raw"]
+        if len(x) != len(y):
+            return False
+        for i, (u, v) in enumerate(zip(x, y)):
+            if u == v:
+                continue
+            if (u >> 25) & 7 != 5 or (v >> 25) & 7 != 5 or (u ^ v) & 0xFF000000:
+                return False
+            if branch_target(a, i, u) != branch_target(b, i, v):
+                return False
+        return True
+
+    for a, lst in cands.items():
+        for i, ((found, exact, sc), project, rel, name, size, ev) in enumerate(lst):
+            other = owner[(project, rel, name)][1]
+            ev["fits"] = ev["copy"] = None
+            if other != a:
+                if copies(a, other):
+                    ev["copy"] = other
+                else:
+                    ev["fits"] = other
+                    if found and not (exact or ev["name"]):
+                        lst[i] = ((False, exact, sc), project, rel, name, size, ev)
+        lst.sort(key=lambda c: c[0], reverse=True)
+        del lst[TOP:]
+    # Runners-up: when the attempts log says a function's pairing was wrong (a skip whose reason
+    # tools/attempt_causes.py files under "wrong or unconfirmed counterpart"), the counterparts it named are
+    # rejected and the next found one is offered. When the best is undone by a better fit elsewhere, the next
+    # found counterpart that is this function's own is offered.
+    rejected = wrong_pairings()
+    best = {}
+    for a, lst in cands.items():
+        rej = rejected.get(a, set())
+        if rej and "" in rej:  # the row named no mm function: reject the pairing it was offered, the best
+            rej = rej | {near_match.plain_name(lst[0][3])}
+
+        def offerable(i, c, a=a, rej=rej):
+            if not c[0][0] or near_match.plain_name(c[3]) in rej:
+                return False
+            if i == 0 or c[0][1] or c[5]["name"]:
+                return True
+            # a runner-up: not when the game function has a name of its own that is not this one, and only
+            # with at least half the immediates agreeing
+            g = funcs[a]
+            if g["name"] and not g["name"].startswith(("FUN_", "func_")):
+                return False
+            n, d = c[5]["imms"]
+            return not d or 2 * n >= d
+
+        pick = next((c for i, c in enumerate(lst) if offerable(i, c)), None)
+        if pick is None:
+            pick = next((c for c in lst if near_match.plain_name(c[3]) not in rej), lst[0])
+        why = ""
+        if pick is not lst[0]:
+            if near_match.plain_name(lst[0][3]) in rej:
+                why = "runner-up: %s logged as the wrong pairing" % lst[0][3]
+            elif lst[0][5]["fits"]:
+                why = "runner-up: %s fits %08x better" % (lst[0][3], lst[0][5]["fits"])
+            else:
+                why = "runner-up"
+        best[a] = pick + (why, lst, bool(rej) and pick[0][0] and why.startswith("runner-up: ") and "wrong" in why)
     import callgraph
 
     rates = band_rates({r["address"]: r["code"] for r in callgraph.load_table()})
     rows = []
+    offered = set()
     for a, g in funcs.items():
         label = band(g["size"])[1]
         b = -rates[label][0] * g["size"]
         if a in best:
-            (found, exact, sc), project, rel, name, size, ev = best[a]
-            evid = ["exact" if exact else "ratio %.2f" % ev["ratio"]]
+            (found, exact, sc), project, rel, name, size, ev, why, lst, fresh = best[a]
+            evid = [why] if why else []
+            evid.append("exact" if exact else "ratio %.2f" % ev["ratio"])
             if ev["name"]:
                 evid.append("same name")
             if ev["calls"]:
@@ -483,6 +595,16 @@ def cmd_rank(args):
                 evid.append("counterpart placed elsewhere")
             if ev["fits"]:
                 evid.append("counterpart fits %08x better" % ev["fits"])
+            if ev["copy"]:
+                evid.append("a copy of %08x, which the counterpart fits as well" % ev["copy"])
+            if fresh:
+                offered.add(a)
+            top = lst[0][0][2]
+            alts = "; ".join(
+                "%s %.2f%s%s"
+                % (c[3], c[0][2], " (%+.2f)" % (c[0][2] - top) if i else "", "" if c[0][0] else " not found")
+                for i, c in enumerate(lst)
+            )
             rows.append(
                 (
                     a in blocked,
@@ -498,14 +620,18 @@ def cmd_rank(args):
                     name,
                     size,
                     "; ".join(evid),
+                    alts,
                     found,
                 )
             )
         elif g["name"] or a in files:
-            rows.append((a in blocked, True, True, b, 0, a, g, label, "", "", "", 0, "", False))
+            rows.append((a in blocked, True, True, b, 0, a, g, label, "", "", "", 0, "", "", False))
     tried = last_attempts()
 
     def level(a):
+        # a runner-up offered after a logged wrong pairing is a first attempt at the new counterpart
+        if a in offered:
+            return 0
         return TRIED_ORDER.get(tried[a][1], 0) if a in tried else 0
 
     rows.sort(key=lambda r: (r[0], level(r[5])) + r[1:6])
@@ -526,10 +652,11 @@ def cmd_rank(args):
                 "evidence",
                 "blocked",
                 "attempt",
+                "alternatives",
             ]
         )
         for i, r in enumerate(rows, 1):
-            blk, _nf, _ne, _b, _s, a, g, label, project, rel, name, size, evid, found = r
+            blk, _nf, _ne, _b, _s, a, g, label, project, rel, name, size, evid, alts, found = r
             w.writerow(
                 [
                     i,
@@ -545,6 +672,7 @@ def cmd_rank(args):
                     evid,
                     blocked_label(patterns.get(a, {})),
                     " ".join(x for x in ("run " + tried[a][0],) + tried[a][1:] if x) if a in tried else "",
+                    alts,
                 ]
             )
     top = collections.Counter(r[7] for r in rows[:50])
@@ -595,6 +723,11 @@ def cmd_rank(args):
             sum(g["size"] for g in funcs.values()),
             100.0 * sum(funcs[a]["size"] for a in blocked) / sum(g["size"] for g in funcs.values()),
         )
+    )
+    ru = [r for r in rows if r[-1] and not r[0] and r[12].startswith("runner-up")]
+    print(
+        "candidates: %d found rows offer a runner-up (%d after a logged wrong pairing); %d found rows are copies"
+        % (len(ru), len(offered), sum(1 for r in rows if r[-1] and "a copy of" in r[12]))
     )
     print("candidates: %d compiled functions compared with %d unmatched game functions" % (ncomp, len(funcs)))
     print(

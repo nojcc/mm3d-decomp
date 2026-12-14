@@ -180,6 +180,14 @@ logged outcome. Found pairings come first, exact ones first among them, then by 
 attempt (size times the size band's match rate in `config/us/match_attempts.csv`, recomputed at every rank). A pairing found with mm's headers but not exact usually needs MM3D's struct
 layout (the `Actor` fields differ) before it compiles to the game's bytes.
 
+Each function keeps its three best counterparts, listed with their scores and gaps in the
+`alternatives` column. When the attempts log calls a pairing wrong, the next found counterpart is
+offered and the row counts as untried again (its evidence starts "runner-up"); a runner-up needs at
+least half the immediates to agree, and is never offered against a function that already has a
+name of its own. One counterpart can pair with several functions only when their code is the same
+bytes (`a copy of`); otherwise the function it fits less well says which one it fits better, and is
+not promoted.
+
 ```bash
 tools/docker-build.sh python3 tools/candidates.py compile
 ```
