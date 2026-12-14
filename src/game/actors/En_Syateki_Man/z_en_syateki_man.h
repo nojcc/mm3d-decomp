@@ -47,6 +47,9 @@ typedef enum ShootingGalleryOctorokState {
 
 void EnSyatekiMan_Swamp_GiveReward(struct EnSyatekiMan* self, struct PlayState* play); // 0x4914B0
 void EnSyatekiMan_Swamp_Talk(struct EnSyatekiMan* self, struct PlayState* play);       // 0x30DDF4
+void EnSyatekiMan_SetupIdle(struct EnSyatekiMan* self, struct PlayState* play);        // 0x4448EC
+void EnSyatekiMan_Swamp_Idle(struct EnSyatekiMan* self, struct PlayState* play);       // 0x444C88
+void EnSyatekiMan_Town_Idle(struct EnSyatekiMan* self, struct PlayState* play);        // 0x44289C
 
 #ifdef __cplusplus
 }

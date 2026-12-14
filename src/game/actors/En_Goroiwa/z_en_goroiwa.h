@@ -26,7 +26,8 @@ typedef struct EnGoroiwa {
     /* 0x1F8 */ ColliderJntSph collider;
     /* 0x218 */ ColliderJntSphElement colliderElements[1];
     /* 0x268 */ EnGoroiwaActionFunc actionFunc;
-    /* 0x26C */ char unk_26C[0x20];
+    /* 0x26C */ char unk_26C[0x1C];
+    /* 0x288 */ f32 unk_1C4; // mm's name
     /* 0x28C */ s16 unk_1C8; // mm's name
     /* 0x28E */ char unk_28E[0x2];
     /* 0x290 */ s16 unk_1CC;
@@ -49,6 +50,7 @@ s32 func_8093F498(EnGoroiwa* self);                   // 0x4197C8
 s32 func_8094156C(EnGoroiwa* self, PlayState* play);  // 0x2B81BC
 void func_8093FC00(EnGoroiwa* self);                  // 0x2AF724
 void func_809419D0(EnGoroiwa* self);                  // 0x2AE8FC
+void func_80941A10(EnGoroiwa* self, PlayState* play); // 0x5295D0
 void func_80941FA4(EnGoroiwa* self, PlayState* play); // 0x51812C
 
 #ifdef __cplusplus

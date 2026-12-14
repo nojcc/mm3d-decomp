@@ -36,7 +36,9 @@ typedef struct EnBsb {
     /* 0xB82 */ s16 cueId;
     /* 0xB84 */ char unk_B84[0xC];
     /* 0xB90 */ s32 unk_02A4;
-    /* 0xB94 */ char unk_B94[0xC];
+    /* 0xB94 */ char unk_B94[6];
+    /* 0xB9A */ u8 unk_02AE;
+    /* 0xB9B */ char unk_B9B[5];
     /* 0xBA0 */ s16 unk_02B4; // mm's name
     /* 0xBA2 */ char unk_BA2[0x2];
     /* 0xBA4 */ s16 switchFlag1;
@@ -67,6 +69,7 @@ void func_80C0C364(EnBsb* self, PlayState* play);                   // 0x3E5BC0
 void func_80C0CB3C(EnBsb* self, PlayState* play);                   // 0x379AA4
 void func_80C0CD04(EnBsb* self, PlayState* play);                   // 0x46C508
 void func_80C0E178(EnBsb* self);                                    // 0x37C824
+void func_80C0E1C0(EnBsb* self, PlayState* play);                   // 0x27ADB8
 void func_80C0C86C(EnBsb* self);                                    // 0x46C5A0
 void func_80C0C8EC(EnBsb* self, PlayState* play);                   // 0x379C44
 void func_80C0D27C(EnBsb* self, PlayState* play);                   // 0x2C6F5C

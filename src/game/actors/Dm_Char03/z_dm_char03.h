@@ -11,15 +11,20 @@ extern "C" {
 
 struct DmChar03;
 
+typedef void (*DmChar03ActionFunc)(struct DmChar03*, PlayState*);
+
 typedef struct DmChar03 {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x92];
+    /* 0x1F8 */ char unk_1F8[0x8C];
+    /* 0x284 */ DmChar03ActionFunc actionFunc;
+    /* 0x288 */ char unk_288[0x2];
     /* 0x28A */ u8 unk_18E; // mm's unk_18E
-    /* 0x28B */ char unk_28B[0x1];
+    /* 0x28B */ u8 objectSlot;
     /* 0x28C */ Vec3f offset;
 } DmChar03;
 
-void FUN_003826d4(DmChar03* self, PlayState* play); // 0x3826D4
+void FUN_0038265c(DmChar03* self, PlayState* play); // 0x38265C mm's func_80AAB5F8
+void FUN_003826d4(DmChar03* self, PlayState* play); // 0x3826D4 mm's func_80AAB644
 
 #ifdef __cplusplus
 }

@@ -62,6 +62,7 @@ void func_80C204F0(EnHintSkb* self, PlayState* play); // 0x35CEFC
 void func_80C20334(EnHintSkb* self, PlayState* play); // 0x3CF698
 void func_80C20590(EnHintSkb* self, PlayState* play); // 0x3CF900
 void func_80C2069C(EnHintSkb* self, PlayState* play); // 0x427F60
+void func_80C2075C(EnHintSkb* self);                  // 0x4E2208
 void func_80C2077C(EnHintSkb* self, PlayState* play); // 0x47E9EC
 void func_80C208D0(EnHintSkb* self, PlayState* play); // 0x3FC070
 void func_80C21468(EnHintSkb* self, PlayState* play); // 0x4E9E94

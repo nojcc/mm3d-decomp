@@ -1,10 +1,25 @@
 /* armcc 5.04 b82 matched TU. */
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Gakufu/z_en_gakufu.c.
- * Function bodies unchanged but for `this`, which is `self` in C++ as in zeldaret/oot3d. */
+ * Function bodies unchanged but for `this`, which is `self` in C++ as in zeldaret/oot3d.
+ * EnGakufu_DisplayOnTimer stores FUN_004260b4, mm's EnGakufu_Draw. */
 #include "game/actors/En_Gakufu/z_en_gakufu.h"
 
 extern "C" {
+
+void FUN_004260b4(Actor* thisx, PlayState* play); // 0x4260B4, mm's EnGakufu_Draw
+void EnGakufu_WaitForTimer(EnGakufu* self, PlayState* play);
+
+void EnGakufu_DisplayOnTimer(EnGakufu* self, PlayState* play) {
+    if (self->actor.home.rot.x > 0) {
+        self->actor.draw = FUN_004260b4;
+        self->actor.home.rot.x--;
+    } else {
+        self->actor.draw = NULL;
+        self->actor.home.rot.x = 0;
+        self->actionFunc = EnGakufu_WaitForTimer;
+    }
+}
 
 void EnGakufu_WaitForTimer(EnGakufu* self, PlayState* play) {
     if (self->actor.home.rot.x > 0) {

@@ -566,15 +566,15 @@ struct AnimPlayer {
     virtual void FUN_005ec444();              // [9] sets `paused` (Pause)
     virtual void FUN_005ec458();              // [10] clears `paused` (Resume)
     virtual void FUN_005ec408(uint8_t group); // [11] stores `group` (SetGroup)
-    virtual uint8_t vfunc_30();               // [12] 0x610A44: returns `group`
-    virtual int vfunc_34();                   // [13] 0x610A18: whether `group`'s bit is set in the word at 0x6A3A18;
+    virtual uint8_t FUN_00610a44();           // [12] 0x610A44: returns `group`
+    virtual int FUN_00610a18();               // [13] 0x610A18: whether `group`'s bit is set in the word at 0x6A3A18;
                                               // Step skips its step while it is nonzero
-    virtual float vfunc_38();                 // [14] 0x610A4C: returns `frame`
+    virtual float FUN_00610a4c();             // [14] 0x610A4C: returns `frame`
     virtual void vfunc_3C(float frame);       // [15] 0x22401C: takes a frame in s0
     virtual void vfunc_40();                  // [16] 0x6109CC, not read yet
-    virtual char vfunc_44();                  // [17] 0x6109C4: returns `done`, loaded signed
+    virtual char FUN_006109c4();              // [17] 0x6109C4: returns `done`, loaded signed
     virtual void vfunc_48();                  // [18] 0 in the vtable
-    virtual CmabResource* vfunc_4C();         // [19] 0x6109BC: returns `anim`
+    virtual CmabResource* FUN_006109bc();     // [19] 0x6109BC: returns `anim`
     virtual void vfunc_50();                  // [20] 0 in the vtable
 
     /* 0x04 */ char unk_04[0x4];
@@ -671,8 +671,8 @@ typedef struct PlayerImpact {
 typedef struct ActorContext {
     /* 0x000 */ char unk_000[0x3];
     /* 0x003 */ uint8_t lensActive; // the Lens of Truth is on
-    /* 0x004 */ char unk_004[0x1];
-    /* 0x005 */ uint8_t flags; // ACTORCTX_FLAG_*
+    /* 0x004 */ s8 lensMaskSize;    // mm's actorCtx.lensMaskSize; LENS_MASK_ACTIVE_SIZE when the mask is drawn
+    /* 0x005 */ uint8_t flags;      // ACTORCTX_FLAG_*
     /* 0x006 */ char unk_006[0xA];
     /* 0x010 */ ActorListEntry actorLists[ACTORCAT_COUNT];
     /* 0x0A0 */ char unk_0A0[0xB8];

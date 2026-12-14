@@ -43,11 +43,15 @@ typedef struct ObjVspinyroll {
     /* 0x484 */ s16 unk_3C8;
 } ObjVspinyroll;
 
+extern s16 D_80A3D4DC[]; // 0x0068CE18
 extern s16 D_80A3D478[]; // 0x0068CE4C
 
 s32 func_80A3CB94(ObjVspinyroll* self, PlayState* play, s32 arg2); // 0x49491C
 void func_80A3C6CC(ObjVspinyroll* self);                           // 0x494840
 void func_80A3CF4C(ObjVspinyroll* self, PlayState* play);          // 0x3C142C
+void FUN_003eb8bc(ObjVspinyroll* self);                            // 0x3EB8BC mm's func_80A3CFAC
+void FUN_0058345c(ObjVspinyroll* self, PlayState* play);           // 0x58345C mm's func_80A3CEE0
+void func_80A3CFE0(ObjVspinyroll* self, PlayState* play);          // 0x2D110C
 void func_80A3D0FC(ObjVspinyroll* self, PlayState* play);          // 0x286A8C
 void func_80A3D038(ObjVspinyroll* self, PlayState* play);          // 0x590068
 

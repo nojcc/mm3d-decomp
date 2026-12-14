@@ -36,6 +36,7 @@ void DmStk_ClockTower_IdleWithOcarina(DmStk* self, PlayState* play);            
 void DmStk_ClockTower_WaitForIntroCutsceneVersion1ToEnd(DmStk* self, PlayState* play); // 0x3C02EC
 void DmStk_ClockTower_WaitForIntroCutsceneVersion2ToEnd(DmStk* self, PlayState* play); // 0x384800
 void FUN_0034307c(DmStk* self, PlayState* play); // 0x34307C, mm's DmStk_ClockTower_StartIntroCutsceneVersion2
+void FUN_003844bc(DmStk* self, PlayState* play); // 0x3844BC, mm's DmStk_ClockTower_StartIntroCutsceneVersion1
 
 void DmStk_ClockTower_StartDropOcarinaCutscene(DmStk* self, PlayState* play);        // 0x4457F8
 void DmStk_ClockTower_WaitForDropOcarinaCutsceneToEnd(DmStk* self, PlayState* play); // 0x46E3C8

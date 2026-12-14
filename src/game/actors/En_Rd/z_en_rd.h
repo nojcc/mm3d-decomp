@@ -86,7 +86,7 @@ typedef struct EnRd {
 #define NA_SE_EN_LIGHT_ARROW_HIT 0x100049E
 #define NA_SE_EN_REDEAD_AIM 0x100054D
 
-void EnRd_Crouch(EnRd* self, PlayState* play);                                       // 0x2E6F40
+void FUN_002e6f40(EnRd* self, PlayState* play);                                      // 0x2E6F40, mm's EnRd_Crouch
 void EnRd_AttemptPlayerFreeze(EnRd* self, PlayState* play);                          // 0x328AC4
 void EnRd_TurnAwayAndShakeHead(EnRd* self, PlayState* play);                         // 0x328BAC
 void EnRd_GrabFail(EnRd* self, PlayState* play);                                     // 0x401894

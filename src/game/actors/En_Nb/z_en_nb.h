@@ -15,6 +15,7 @@ extern "C" {
 #define EN_NB_FLAG_100 0x80
 #define EN_NB_FLAG_400 0x200
 
+#define EN_NB_ANIM_0 0
 #define EN_NB_ANIM_1 1
 #define EN_NB_ANIM_TALK_ONCE 2
 #define EN_NB_ANIM_TALK_LOOP 3
@@ -38,12 +39,15 @@ typedef struct EnNb {
     /* 0x2F0 */ s32 msgScriptPos;
     /* 0x2F4 */ char unk_2F4[0x35C];
     /* 0x650 */ u16 talkFlags; // func_80BC0EAC's flags, where mm uses stateFlags (bits 0x20 and 0x400)
-    /* 0x652 */ char unk_652[0x1C];
+    /* 0x652 */ char unk_652[2];
+    /* 0x654 */ f32 animPlaySpeed;
+    /* 0x658 */ char unk_658[0x16];
     /* 0x66E */ s16 talkTimer; // func_80BC0EAC's timer, where mm uses unk_282
     /* 0x670 */ s16 unk_284;
     /* 0x672 */ s16 behaviour; // mm's behaviour
     /* 0x674 */ MsgScriptCallback msgScriptCallback;
-    /* 0x678 */ char unk_678[0x518];
+    /* 0x678 */ s32 animIndex;
+    /* 0x67C */ char unk_67C[0x514];
     /* 0xB90 */ Actor* unk_1E8;
     /* 0xB94 */ char unk_B94[0x2C];
     /* 0xBC0 */ u16 stateFlags;
@@ -53,6 +57,8 @@ typedef struct EnNb {
     /* 0xBDC */ s16 timePathTimeSpeed;
     /* 0xBDE */ s16 unk_282;
 } EnNb;
+
+extern AnimationInfoS sEnNbAnimationInfo[]; // 0x0067F348, mm's sAnimationInfo
 
 void func_80BC0800(EnNb* self);                        // 0x2D3324
 void func_80BC0EAC(EnNb* self, PlayState* play);       // 0x51DB80

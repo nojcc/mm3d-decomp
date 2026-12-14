@@ -598,6 +598,7 @@ void FUN_001f4fec(struct Actor* actor, struct PlayState* play, void* arg2, s32 a
 // zeldaret/oot3d's ZARInfo getters' (GetCMABByIndex, GetQDBByIndex: the same count test), for its first pointer
 // array, which oot3d documents as the CMB managers; its callers build a model (0x1FD6F4) or a skeleton from it.
 void* ZARInfo_GetCMBByIndex(ZARInfo* zarInfo, s32 index, u8 arg2); // 0x1F59F0
+void* FUN_001987e0(ZARInfo* zarInfo, s32 index);                   // 0x1987E0 oot3d's ZARInfo::GetQDBByIndex
 // The archive's material animation (CMAB) of file index, or NULL past the type's file count (zeldaret/oot3d's
 // ZARInfo_GetCMABByIndex: the type index at +0x34, the resources at +0x70).
 struct CmabResource* ZARInfo_GetCMABByIndex(ZARInfo* zarInfo, s32 index); // 0x1F269C
@@ -944,6 +945,11 @@ ZARInfo* FUN_004ee530(struct Actor* actor, struct PlayState* play, s32 count, vo
 void FUN_0043f288(struct PlayState* play, struct Actor* actor, MtxF* mtx, Vec3f bodyPartsPos[], s16 bodyPartsCount,
                   f32 effectScale, f32 frozenSteamScale, f32 effectAlpha, u8 type); // 0x43F288
 void Sram_IncrementDay(void);                                                       // 0x138C50
+/* Small functions in src/game/unsorted/ that another file there calls. */
+void FUN_00151f50(void* address, void* self); // 0x151F50: the body ignores both arguments
+void FUN_00156b1c(char* self);                // 0x156B1C
+void* FUN_001b8b28(void* p);                  // 0x1B8B28: clears three words, returns p
+void FUN_005d4ad4(char* self);                // 0x5D4AD4
 
 #ifdef __cplusplus
 }

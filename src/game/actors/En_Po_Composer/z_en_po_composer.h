@@ -28,14 +28,17 @@ typedef struct EnPoComposer {
     /* 0x3A8 */ char unk_3A8[0x6E8];
     /* 0xA90 */ s16 csIds[SHARP_CS_MAX];
     /* 0xA98 */ s16 actionTimer;
+    /* 0xA9A */ char unk_A9A[0x2];
+    /* 0xA9C */ s16 inCutscene; // mm's inCutscene, at this offset
 } EnPoComposer;
 
 extern AnimationInfo sEnPoComposerAnimationInfo[]; // 0x0068124C, mm's sAnimationInfo
 
-void EnPoComposer_StartCutscene(EnPoComposer* self, PlayState* play);                 // 0x4E3958
-void EnPoComposer_StartedCutscene(EnPoComposer* self, PlayState* play);               // 0x430224
-void EnPoComposer_IdleStill(EnPoComposer* self, PlayState* play);                     // 0x400604
-void EnPoComposer_Appear(EnPoComposer* self, PlayState* play);                        // 0x45CD14
+void FUN_0045cce0(EnPoComposer* self, PlayState* play);                 // 0x45CCE0 mm's EnPoComposer_AwaitPlayer
+void EnPoComposer_StartCutscene(EnPoComposer* self, PlayState* play);   // 0x4E3958
+void EnPoComposer_StartedCutscene(EnPoComposer* self, PlayState* play); // 0x430224
+void EnPoComposer_IdleStill(EnPoComposer* self, PlayState* play);       // 0x400604
+void EnPoComposer_Appear(EnPoComposer* self, PlayState* play);          // 0x45CD14
 void FUN_004e39d8(SkelAnime* skelAnime, AnimationInfo* animationInfo, s32 animIndex); // 0x4E39D8
 
 #ifdef __cplusplus

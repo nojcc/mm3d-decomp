@@ -1,0 +1,15 @@
+/* armcc 5.04 b82. */
+/* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0), commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69,
+ * src/overlays/actors/ovl_En_Ginko_Man/z_en_ginko_man.c. EnGinkoMan_SetupIdle, in its own file so it stays
+ * out of line in EnGinkoMan_BankAward2. `this` is `self`. The animation call is Actor_ChangeAnimationByInfo2,
+ * and the action it stores is FUN_0049d314 (mm's EnGinkoMan_Idle). */
+#include "game/actors/En_Ginko_Man/z_en_ginko_man.h"
+
+extern "C" {
+
+void EnGinkoMan_SetupIdle(EnGinkoMan* self) {
+    self->actor.flags |= ACTOR_FLAG_ATTENTION_ENABLED;
+    Actor_ChangeAnimationByInfo2(&self->skelAnime, sEnGinkoManAnimationInfo, GINKO_ANIM_SITTING);
+    self->actionFunc = FUN_0049d314;
+}
+}

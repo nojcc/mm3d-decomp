@@ -50,12 +50,16 @@ typedef struct EnDno {
 #define EN_DNO_ANIM_IDLE_WITH_CANDLE 14
 #define EN_DNO_ANIM_SHOCK_START 17
 #define EN_DNO_ANIM_SHOCK_LOOP 18
+#define EN_DNO_ANIM_GRIEVE 19
 
 extern AnimationSpeedInfo sEnDnoAnimationSpeedInfo[]; // 0x00673C98, mm's sAnimationSpeedInfo
 
+void func_80A71B04(EnDno* self, PlayState* play);                                 // 0x309884
+void EnDno_DoNothing(EnDno* self, PlayState* play);                               // 0x56470C
 void func_80A71B68(EnDno* self, PlayState* play);                                 // 0x4F7FB0
 void func_80A71C3C(EnDno* self, PlayState* play);                                 // 0x4C451C
 void func_80A72438(EnDno* self, PlayState* play);                                 // 0x4C44C8
+void func_80A724B8(EnDno* self, PlayState* play);                                 // 0x414840
 void func_80A72598(EnDno* self, PlayState* play);                                 // 0x4AEC38
 void func_80A725E0(EnDno* self, PlayState* play);                                 // 0x3E9DF4
 void func_80A732C8(EnDno* self, PlayState* play);                                 // 0x559204
