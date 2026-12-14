@@ -37,6 +37,8 @@ typedef struct ObjSpinyroll {
 } ObjSpinyroll; // size = 0x5A4
 
 void func_80A1EAE0(ObjSpinyroll* self, PlayState* play); // 0x2D10C0
+void FUN_0058f5f0(ObjSpinyroll* self, PlayState* play);  // 0x58F5F0
+void FUN_0028867c(ObjSpinyroll* self, PlayState* play);  // 0x28867C
 
 extern s16 D_80A1F20C[]; // 0x0068C4D0
 

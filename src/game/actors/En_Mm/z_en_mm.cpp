@@ -20,6 +20,19 @@ void func_80965BBC(EnMm* self) {
     }
 }
 
+s32 Collider_ResetCylinderAC(PlayState* play, Collider* col); // 0x20F690
+
+void EnMm_Update(Actor* thisx, PlayState* play) {
+    EnMm* self = (EnMm*)thisx;
+
+    Collider_ResetCylinderAC(play, &self->collider.base);
+    self->actionFunc(self, play);
+    Actor_UpdateBgCheckInfo(play, &self->actor, 20.0f, 10.0f, 20.0f,
+                            UPDBGCHECKINFO_FLAG_1 | UPDBGCHECKINFO_FLAG_2 | UPDBGCHECKINFO_FLAG_4 |
+                                UPDBGCHECKINFO_FLAG_8 | UPDBGCHECKINFO_FLAG_10);
+    Actor_SetFocus(&self->actor, 20.0f);
+}
+
 #ifdef NON_MATCHING
 // 3 off, same length. csId > CS_ID_NONE is cmn #1 and ldrgt; the game compares with cmp #0 and ldrge.
 void EnMm_Init(Actor* thisx, PlayState* play) {

@@ -74,4 +74,13 @@ void EnTsn_Fisherman_Idle(EnTsn* self, PlayState* play) {
     }
     self->actor.shape.rot.y = self->actor.world.rot.y;
 }
+
+void EnTsn_Seahorse_Idle(EnTsn* self, PlayState* play) {
+    if (Actor_TalkOfferAccepted(&self->actor, &play->state)) {
+        self->actionFunc = EnTsn_Seahorse_Talk;
+        self->flags |= ENTSN_CS_QUEUED;
+    } else if (self->actor.isLockedOn) {
+        Actor_OfferTalk(&self->actor, play, 1000.0f);
+    }
+}
 }

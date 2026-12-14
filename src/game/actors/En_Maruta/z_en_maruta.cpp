@@ -4,6 +4,8 @@
  * EnMaruta_InPositionWhole is mm's EnMaruta_SittingWhole without its turn toward the player (mm turns the log by
  * 0x2AAA when the player is more than 0x1555 to either side). EnMaruta_StartRetracting is static: MM3D inlines it.
  * EnMaruta_RetractWhole scales the gravity step and the position step by (2.0f / 3.0f).
+ * EnMaruta_RetractAfterCut waits 60 frames (mm's 40) and keeps moving while the timer is past 45 (mm's 30);
+ * the height test is world.y > floor - 630 (mm tests floor - 630 < world.y).
  */
 #include "game/actors/En_Maruta/z_en_maruta.h"
 #include "game/actors/En_Kendo_Js/z_en_kendo_js.h"
@@ -72,5 +74,19 @@ void EnMaruta_RetractWhole(EnMaruta* self, PlayState* play) {
         }
         Actor_Kill(&self->actor);
     }
+}
+
+void EnMaruta_RetractAfterCut(EnMaruta* self, PlayState* play) {
+    if (self->timer == 60) {
+        Actor_Kill(&self->actor);
+        return;
+    }
+
+    if ((self->actor.world.pos.y > (self->actor.floorHeight - 630.0f)) && (self->timer > 45)) {
+        self->actor.velocity.y += self->actor.gravity * (2.0f / 3.0f);
+        self->actor.world.pos.y += self->actor.velocity.y * (2.0f / 3.0f);
+    }
+
+    self->timer++;
 }
 }

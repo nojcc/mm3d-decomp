@@ -9,8 +9,14 @@
 extern "C" {
 #endif
 
+struct DmOpstage;
+
+typedef void (*DmOpstageActionFunc)(struct DmOpstage*, PlayState*);
+
 typedef struct DmOpstage {
     /* 0x000 */ DynaPolyActor dyna;
+    /* 0x20C */ char unk_20C[0x40];
+    /* 0x24C */ DmOpstageActionFunc actionFunc;
 } DmOpstage;
 
 #define DMOPSTAGE_GET_TYPE(thisx) ((thisx)->params & 0xFF)
@@ -19,6 +25,8 @@ typedef struct DmOpstage {
 typedef enum DmOpstageType {
     /* 0 */ DMOPSTAGE_TYPE_GROUND
 } DmOpstageType;
+
+void DmOpstage_Update(Actor* thisx, PlayState* play); // 0x450E60
 
 #ifdef __cplusplus
 }

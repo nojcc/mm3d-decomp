@@ -90,9 +90,11 @@ typedef struct EnKnight {
 #define KNIGHT_ANIM_IDLE ((struct AnimationHeader*)63)
 #define KNIGHT_ANIM_IDLE_10C4 ((struct AnimationHeader*)8)
 
+void EnKnight_Dead(EnKnight* self, PlayState* play);                                // 0x2509C8
 void EnKnight_BreathAttack(EnKnight* self, PlayState* play);                        // 0x37D9E4
 void EnKnight_SpawnBreathEffects(EnKnight* self, PlayState* play, s16 pitchOffset); // 0x2F4E10
 void EnKnight_SetupWait(EnKnight* self, PlayState* play);                           // 0x30ADE0
+void EnKnight_LowSwingEnd(EnKnight* self, PlayState* play);                         // 0x3BA8A4
 void EnKnight_Wait(EnKnight* self, PlayState* play);                                // 0x56ADF0
 void EnKnight_TurnToPlayer(EnKnight* self, PlayState* play);                        // 0x33B4D4
 void EnKnight_ApproachPlayer(EnKnight* self, PlayState* play);                      // 0x53F638

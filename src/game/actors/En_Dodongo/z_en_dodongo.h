@@ -10,6 +10,7 @@ extern "C" {
 #endif
 
 // mm's object_dodongo animations, as MM3D's indices into the skeleton's animation list.
+#define object_dodongo_Anim_004C20 ((struct AnimationHeader*)0)
 #define object_dodongo_Anim_008B1C ((struct AnimationHeader*)2)
 #define object_dodongo_Anim_0028F0 ((struct AnimationHeader*)4)
 #define object_dodongo_Anim_003B14 ((struct AnimationHeader*)8)
@@ -62,14 +63,18 @@ typedef struct EnDodongo {
     /* 0xEFC */ ColliderJntSphElement collider3Elements[3];
 } EnDodongo;
 
-void func_80876DC4(EnDodongo* self, PlayState* play); // 0x3745D8
-void func_80877500(EnDodongo* self, PlayState* play); // 0x560324
-void func_8087784C(EnDodongo* self, PlayState* play); // 0x55868C
-void func_80878424(EnDodongo* self, PlayState* play); // 0x272EE8
-void func_80876B08(EnDodongo* self, PlayState* play); // 0x46B570
-void func_80877424(EnDodongo* self, PlayState* play); // 0x56EBCC
-void func_808785B0(EnDodongo* self, PlayState* play); // 0x5657E4
-void func_808787B0(EnDodongo* self, PlayState* play); // 0x554E58
+void func_80876DC4(EnDodongo* self, PlayState* play);  // 0x3745D8
+void func_80877500(EnDodongo* self, PlayState* play);  // 0x560324
+void func_8087784C(EnDodongo* self, PlayState* play);  // 0x55868C
+void func_80878424(EnDodongo* self, PlayState* play);  // 0x272EE8
+void func_80876B08(EnDodongo* self, PlayState* play);  // 0x46B570
+void func_80877424(EnDodongo* self, PlayState* play);  // 0x56EBCC
+void func_808785B0(EnDodongo* self, PlayState* play);  // 0x5657E4
+void func_808786C8(EnDodongo* self, PlayState* play);  // 0x278F88
+void func_808787B0(EnDodongo* self, PlayState* play);  // 0x554E58
+void EnDodongo_Destroy(Actor* thisx, PlayState* play); // 0x3F9010
+void func_808773C4(EnDodongo* self);                   // 0x30BE44
+void func_80877D90(EnDodongo* self, PlayState* play);  // 0x2FBEC0
 
 #ifdef __cplusplus
 }

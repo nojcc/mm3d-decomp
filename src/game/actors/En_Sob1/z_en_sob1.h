@@ -75,14 +75,16 @@ typedef enum EnSob1ShopType {
     /* 3 */ GORON_SHOP_SPRING
 } EnSob1ShopType;
 
-void EnSob1_Walk(EnSob1* self, PlayState* play);             // 0x2EAD1C
-void EnSob1_StartShopping(PlayState* play, EnSob1* self);    // 0x40E484
-void EnSob1_ContinueShopping(EnSob1* self, PlayState* play); // 0x4AB6CC
-void EnSob1_ItemPurchased(EnSob1* self, PlayState* play);    // 0x3B5160
-void EnSob1_UpdateCursorPos(PlayState* play, EnSob1* self);  // 0x48A688
-void EnSob1_BrowseShelf(EnSob1* self, PlayState* play);      // 0x46817C
-void FUN_003b4df4(EnSob1* self, PlayState* play);            // 0x3B4DF4
-void EnSob1_Blink(EnSob1* self);                             // 0x29A8C0
+void EnSob1_Walk(EnSob1* self, PlayState* play);               // 0x2EAD1C
+void EnSob1_StartShopping(PlayState* play, EnSob1* self);      // 0x40E484
+void EnSob1_ContinueShopping(EnSob1* self, PlayState* play);   // 0x4AB6CC
+void EnSob1_BuyItemWithFanfare(EnSob1* self, PlayState* play); // 0x3B4D98
+void EnSob1_SetupItemPurchased(EnSob1* self, PlayState* play); // 0x3DC0E4
+void EnSob1_ItemPurchased(EnSob1* self, PlayState* play);      // 0x3B5160
+void EnSob1_UpdateCursorPos(PlayState* play, EnSob1* self);    // 0x48A688
+void EnSob1_BrowseShelf(EnSob1* self, PlayState* play);        // 0x46817C
+void FUN_003b4df4(EnSob1* self, PlayState* play);              // 0x3B4DF4
+void EnSob1_Blink(EnSob1* self);                               // 0x29A8C0
 
 extern u16 sFacingShopkeeperTextIds[]; // 0x00683830
 

@@ -15,7 +15,8 @@ typedef void (*EnAhActionFunc)(struct EnAh*, PlayState*);
 
 typedef struct EnAh {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x90];
+    /* 0x1F8 */ SkelAnime skelAnime;
+    /* 0x280 */ char unk_280[0x8];
     /* 0x288 */ EnAhActionFunc actionFunc;
     /* 0x28C */ char unk_28C[0x5C];
     /* 0x2E8 */ u8 scheduleResult;
@@ -26,7 +27,11 @@ typedef struct EnAh {
     /* 0x998 */ u16 unk_2D8; // mm's unk_2D8
     /* 0x99A */ char unk_99A[0x1A];
     /* 0x9B4 */ s16 unk_2F4; // mm's unk_2F4
+    /* 0x9B6 */ char unk_9B6[0x582];
+    /* 0xF38 */ s16 unk_2FE; // mm's unk_2FE
 } EnAh;
+
+s32 FUN_0028f8dc(EnAh* self, s32 animIndex); // 0x28F8DC, mm's EnAh_ChangeAnim; the indices differ
 
 // mm's message scripts. Not from C yet.
 extern MsgScript D_80BD3DE8[]; // 0x0066E8D0
@@ -35,6 +40,7 @@ extern MsgScript D_80BD3DF8[]; // 0x0066E92A
 extern MsgScript D_80BD3E08[]; // 0x0066E939
 
 void func_80BD36B8(EnAh* self, PlayState* play); // 0x348298
+void FUN_00330798(EnAh* self, PlayState* play);  // 0x330798
 void func_80BD3768(EnAh* self, PlayState* play); // 0x51A458
 
 #ifdef __cplusplus

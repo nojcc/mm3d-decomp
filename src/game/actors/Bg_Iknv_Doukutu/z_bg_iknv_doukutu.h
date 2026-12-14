@@ -22,7 +22,9 @@ typedef struct BgIknvDoukutu {
 } BgIknvDoukutu;
 
 void BgIknvDoukutu_FadeInWater(BgIknvDoukutu* self, PlayState* play); // 0x3BF4AC
+void BgIknvDoukutu_Dry(BgIknvDoukutu* self, PlayState* play);         // 0x25AFA8
 void BgIknvDoukutu_FillSpring(BgIknvDoukutu* self, PlayState* play);  // 0x383160
+void BgIknvDoukutu_DoNothing(BgIknvDoukutu* self, PlayState* play);   // 0x43F7C0
 
 #ifdef __cplusplus
 }

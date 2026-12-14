@@ -20,7 +20,7 @@ static void func_80A9D1E0(BgHakuginPost* self, BgHakuginPostFunc unkFunc, f32 ar
     CopyF32(&self->dyna.actor.focus.pos.x, &self->dyna.actor.home.pos.x);
     self->dyna.actor.focus.pos.y = self->unk_16C + arg2;
     CopyF32(&self->dyna.actor.focus.pos.z, &self->dyna.actor.home.pos.z);
-    self->actionFunc = func_80A9D260;
+    self->actionFunc = FUN_0046e244;
 }
 
 void func_80A9CCA0(BgHakuginPost* self, PlayState* play) {

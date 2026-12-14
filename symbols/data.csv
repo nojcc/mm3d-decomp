@@ -1,6 +1,8 @@
 vaddr,name,unit
 00100000,__dso_handle,
 00621f70,.constdata,src/game/actors/Bg_Ctower_Rot/z_bg_ctower_rot
+0062413c,sEnBombersAnimations,src/game/actors/En_Bombers/z_en_bombers_3
+0062414e,sEnBombersAnimationModes,src/game/actors/En_Bombers/z_en_bombers_3
 006241a4,sEnBombers2Anims,
 00624430,sTalkRanges,src/game/actors/En_Daiku/z_en_daiku
 00624440,sTalkAngles,src/game/actors/En_Daiku/z_en_daiku
@@ -34,6 +36,7 @@ vaddr,name,unit
 0065c33c,sWallFlags,
 0065c3bc,sSurfaceSfxOffsets,
 0065c790,sInitChain,src/game/actors/Bg_Ctower_Rot/z_bg_ctower_rot
+0065c7b4,D_80AF7530,
 0065c8ac,sBgDblueElevatorData,
 0065c930,D_80A2B96C,
 0065c938,D_80A2B870,src/game/actors/Bg_Dblue_Movebg/z_bg_dblue_movebg
@@ -95,6 +98,8 @@ vaddr,name,unit
 00668940,sDemoGetitemCueTypes,
 00668c0c,D_808E1490,
 00668cc4,sDmAhCsAnimationInfo,
+00669ecc,sDmNbAnimationInfo,
+00669fe4,sDmStkAnimationInfo,
 0066a774,sAnimationInfo,
 0066a874,sDoorAnaEntrances,
 0066a8c4,D_808A2180,
@@ -430,6 +435,7 @@ vaddr,name,unit
 0068112c,sLimbToBodyParts,src/game/actors/En_Poh/z_en_poh
 00681138,D_80B2F734,src/game/actors/En_Poh/z_en_poh
 0068115c,sJntSphElementsInit,src/game/actors/En_Poh/z_en_poh
+0068124c,sEnPoComposerAnimationInfo,
 00681504,sDustPrimColor,src/game/actors/En_Pp/z_en_pp
 00681508,sDustEnvColor,src/game/actors/En_Pp/z_en_pp
 00681514,sLedgeCheckAngles,
@@ -539,10 +545,12 @@ vaddr,name,unit
 00686c70,sDmAhAnimationInfo,
 00686cd8,sPrimColor,src/game/actors/En_Vm/z_en_vm
 00686cdc,sEnvColor,src/game/actors/En_Vm/z_en_vm
+00686e40,D_809C1000,
 00686e48,sEnWarptagInitChain,
 00687754,sEnRuCylinderInit,
 0068778c,sEnRuColChkInfoInit,
 00687798,sEnRuAnimationInfo,
+006878bc,sEnZodAnimations,src/game/actors/En_Zod/z_en_zod_4
 00687b8c,sSceneCutsceneInfo,
 00687b94,sGlobalCutsceneEntries,
 00687c14,sCutsceneMgr,
@@ -552,6 +560,7 @@ vaddr,name,unit
 00688659,D_801F4E30,
 006886a4,D_801F4E74,
 006890a0,sIChainHandlers,
+00689230,sBossSceneIds,src/game/z_map_exp
 00689b08,sMsgScriptCmdHandlers,
 00689be4,sMsgScriptCmdSizes,
 00689e28,sObjArmosInitChain,
@@ -617,6 +626,7 @@ vaddr,name,unit
 0068b888,sDeactivationRangesSq,src/game/actors/Obj_Mure2/z_obj_mure2
 0068b8fc,sRupeeCounts,src/game/actors/Obj_Mure3/z_obj_mure3
 0068b904,sInitChain,src/game/actors/Obj_Mure3/z_obj_mure3
+0068b910,sSpawnFuncs,src/game/actors/Obj_Mure3/z_obj_mure3_2
 0068b968,sInitChain,src/game/actors/Obj_Nozoki/z_obj_nozoki
 0068b9d0,D_80918940,src/game/actors/Obj_Oshihiki/z_obj_oshihiki
 0068b9d8,sColCheckPoints,src/game/actors/Obj_Oshihiki/z_obj_oshihiki
@@ -676,6 +686,7 @@ vaddr,name,unit
 0079a9e0,sEffectVelocity,
 0079a9ec,sEffectAccel,
 0079aa58,sEnJgDamageTable,
+0079aa78,sEnJgSfxPos,
 0079aac0,sSwordTipOffset,src/game/actors/En_Jso/z_en_jso
 0079aacc,sSwordBaseOffset,src/game/actors/En_Jso/z_en_jso
 0079aad8,sSwordTipQuadOffset,src/game/actors/En_Jso/z_en_jso
@@ -711,6 +722,8 @@ vaddr,name,unit
 0079bae0,sEnRuDamageTable,
 0079c6ec,sLightsBuffer,src/game/z_lights
 007ab994,D_80AE987C,
+007ab9d8,D_80A4D884,src/game/actors/Obj_Fireshield/z_obj_fireshield
+007ab9e8,D_80A4D894,src/game/actors/Obj_Fireshield/z_obj_fireshield
 007ab9f8,D_80A1D408,src/game/actors/Obj_Flowerpot/z_obj_flowerpot
 007aba04,D_80A1D838,src/game/actors/Obj_Flowerpot/z_obj_flowerpot
 007abb84,D_80B3C960,

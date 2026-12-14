@@ -18,10 +18,14 @@ typedef void (*ObjSwprizeActionFunc)(struct ObjSwprize*, PlayState*);
 typedef struct ObjSwprize {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ ObjSwprizeActionFunc actionFunc;
+    /* 0x1FC */ s16 timer;
 } ObjSwprize;
 
 void ObjSwprize_DoNothing(ObjSwprize* self, PlayState* play); // 0x57A3D8
+void func_80C253D0(ObjSwprize* self, PlayState* play);        // 0x3C28AC
 void func_80C25654(ObjSwprize* self, PlayState* play);        // 0x581564
+void func_80C256AC(ObjSwprize* self, PlayState* play);        // 0x3404D8
+void func_80C2572C(ObjSwprize* self, PlayState* play);        // 0x340444
 
 #ifdef __cplusplus
 }

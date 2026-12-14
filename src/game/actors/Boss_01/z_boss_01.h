@@ -81,6 +81,7 @@ extern Color_RGBA8 sBoss01DustPrimColor; // 0x0065E438, mm's sDustPrimColor
 extern Color_RGBA8 sBoss01DustEnvColor;  // 0x0065E43C, mm's sDustEnvColor
 
 void Boss01_Damaged(Boss01* self, PlayState* play);                                    // 0x53E9F0
+void Boss01_Stunned(Boss01* self, PlayState* play);                                    // 0x5666CC
 void Boss01_Dazed(Boss01* self, PlayState* play);                                      // 0x27E030
 void Boss01_SetupWait(Boss01* self, PlayState* play, s32 waitType);                    // 0x30C4F0
 void Boss01_SetupJump(Boss01* self, PlayState* play, s32 arg2);                        // 0x2FDFBC

@@ -65,6 +65,9 @@ void func_80BEEFA8(EnAkindonuts* self, PlayState* play); // 0x477930
 void func_80BEEE10(EnAkindonuts* self, PlayState* play); // 0x49B118
 void func_80BEEB20(EnAkindonuts* self, PlayState* play); // 0x3C9D3C
 void func_80BEF20C(EnAkindonuts* self, PlayState* play); // 0x4520A8
+void func_80BEF18C(EnAkindonuts* self, PlayState* play); // 0x4778D0
+void func_80BEF450(EnAkindonuts* self, PlayState* play); // 0x49B0C0
+void func_80BEF4B8(EnAkindonuts* self, PlayState* play); // 0x4B6330
 
 #ifdef __cplusplus
 }

@@ -77,6 +77,7 @@ void EnKaizoku_Block(EnKaizoku* self, PlayState* play);                  // 0x2A
 void EnKaizoku_Slash(EnKaizoku* self, PlayState* play);
 
 #define KAIZOKU_ACTION_HIDDEN 0
+#define KAIZOKU_ACTION_READY 1
 #define KAIZOKU_ACTION_SPIN_DODGE 2
 #define KAIZOKU_ACTION_CIRCLE 3
 #define KAIZOKU_ACTION_ADVANCE 4
@@ -114,7 +115,9 @@ void EnKaizoku_SpinAttack(EnKaizoku* self, PlayState* play);      // 0x37D658
 
 #define KAIZOKU_ANIM_WALK 4
 #define KAIZOKU_ANIM_SIDESTEP 3
+#define KAIZOKU_ANIM_FIGHTING_IDLE 0
 
+void EnKaizoku_Ready(EnKaizoku* self, PlayState* play);     // 0x56AFB0
 void EnKaizoku_SpinDodge(EnKaizoku* self, PlayState* play); // 0x53ADAC
 
 #ifdef __cplusplus

@@ -32,7 +32,9 @@ typedef struct EnScopenuts {
     /* 0xDF2 */ char unk_DF2[0x6];
     /* 0xDF8 */ s32 animIndex;
     /* 0xDFC */ s16 unk_34C;
-    /* 0xDFE */ char unk_DFE[0xA];
+    /* 0xDFE */ char unk_DFE[0x2];
+    /* 0xE00 */ f32 unk_350;
+    /* 0xE04 */ char unk_E04[0x4];
     /* 0xE08 */ s16 unk_358;
     /* 0xE0A */ char unk_E0A[0x12];
     /* 0xE1C */ s16 unk_36C;

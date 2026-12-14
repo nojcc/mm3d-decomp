@@ -25,8 +25,9 @@ typedef enum {
     /* 4 */ TORCH2_STATE_DYING
 } EnTorch2State;
 
-void EnTorch2_Update(Actor* thisx, PlayState* play);     // 0x432D70
-void EnTorch2_UpdateIdle(Actor* thisx, PlayState* play); // 0x4E4590
+void EnTorch2_Update(Actor* thisx, PlayState* play);      // 0x432D70
+void EnTorch2_UpdateDeath(Actor* thisx, PlayState* play); // 0x4CD42C
+void EnTorch2_UpdateIdle(Actor* thisx, PlayState* play);  // 0x4E4590
 
 #ifdef __cplusplus
 }

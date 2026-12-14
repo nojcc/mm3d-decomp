@@ -20,9 +20,13 @@ typedef struct EnPoFusen {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ char unk_1F8[0x90];
     /* 0x288 */ EnPoFusenActionFunc actionFunc;
+    /* 0x28C */ char unk_28C[0x424];
+    /* 0x6B0 */ s16 fuse;
 } EnPoFusen;
 
-void EnPoFusen_Pop(EnPoFusen* self, PlayState* play); // 0x36473C
+void EnPoFusen_Pop(EnPoFusen* self, PlayState* play);      // 0x36473C
+void EnPoFusen_Idle(EnPoFusen* self, PlayState* play);     // 0x3647C4
+void EnPoFusen_IdleFuse(EnPoFusen* self, PlayState* play); // 0x45CDC4
 
 #ifdef __cplusplus
 }

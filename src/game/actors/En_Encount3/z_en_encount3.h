@@ -36,10 +36,13 @@ typedef struct EnEncount3 {
     /* 0x228 */ f32 unk174;
     /* 0x22C */ f32 unk178;
     /* 0x230 */ Actor* child;
+    /* 0x234 */ char unk_234[0x5C];
+    /* 0x290 */ u8 unk_290; // cleared when the spawn finishes (MM3D only)
 } EnEncount3;
 
 void func_809AD084(EnEncount3* self, PlayState* play); // 0x37C988
 void func_809AD194(EnEncount3* self, PlayState* play); // 0x336FFC
+void func_809AD1EC(EnEncount3* self, PlayState* play); // 0x2FBC10
 
 #ifdef __cplusplus
 }

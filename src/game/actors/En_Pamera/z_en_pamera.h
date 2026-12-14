@@ -41,6 +41,7 @@ typedef struct EnPamera {
 #define PAMELA_ANIM_1 1
 #define PAMELA_ANIM_2 2
 #define PAMELA_ANIM_10 10
+#define PAMELA_ANIM_12 12
 
 extern AnimationInfo sEnPameraAnimationInfo[]; // 0x0067FF84, mm's sAnimationInfo
 
@@ -55,6 +56,8 @@ void EnPamera_HandleDialogue(EnPamera* self, PlayState* play); // 0x3A30B0
 void func_80BDA1C8(EnPamera* self, PlayState* play);           // 0x4A22A8
 void func_80BD8D1C(EnPamera* self, PlayState* play);           // 0x4A23BC
 void func_80BD8F60(EnPamera* self, PlayState* play);           // 0x3D3C14
+void func_80BDA0FC(EnPamera* self, PlayState* play);           // 0x45C9D4
+void func_80BDA2E0(EnPamera* self, PlayState* play);           // 0x480B88
 
 #ifdef __cplusplus
 }

@@ -18,7 +18,8 @@ typedef struct BgIkanaDharma {
     /* 0x20C */ ColliderCylinder collider;
     /* 0x264 */ BgIkanaDharmaActionFunc actionFunc;
     /* 0x268 */ s8 cutsceneFramesRemaining;
-    /* 0x269 */ char unk_269[0x7];
+    /* 0x269 */ char unk_269[0x3];
+    /* 0x26C */ void* model;
     /* 0x270 */ u8 unk_270; // MM3D's: set, the last piece sets switch flag 35 as it vanishes
 } BgIkanaDharma;
 
@@ -29,6 +30,7 @@ void BgIkanaDharma_WaitForCutsceneToEnd(BgIkanaDharma* self, PlayState* play); /
 void BgIkanaDharma_WaitForHit(BgIkanaDharma* self, PlayState* play);           // 0x583484
 void BgIkanaDharma_StartCutscene(BgIkanaDharma* self, PlayState* play);        // 0x340C50
 void BgIkanaDharma_Update(Actor* thisx, PlayState* play);                      // 0x4D5BCC
+void BgIkanaDharma_Destroy(Actor* thisx, PlayState* play);                     // 0x4B3308
 
 #ifdef __cplusplus
 }

@@ -69,7 +69,7 @@ void func_80B713A4(EnRailSkb* self, PlayState* play);           // 0x3D41D4
 void func_80B717E0(EnRailSkb* self, PlayState* play);           // 0x400AE8
 
 typedef void (*EnRailSkbUnkFunc)(EnRailSkb*);
-void FUN_004a3690(EnRailSkb* self, PlayState* play); // an action function mm does not have
+void FUN_004a3690(EnRailSkb* self, PlayState* play); // 0x4A3690, the on-frame half of mm's func_80B713A4
 
 #ifdef __cplusplus
 }

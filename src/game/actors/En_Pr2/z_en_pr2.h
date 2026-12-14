@@ -43,10 +43,12 @@ typedef struct EnPr2 {
 #define PR2_TYPE_PASSIVE 0
 #define PR2_TYPE_SPAWNED 1
 #define PR2_TYPE_RESIDENT 2
+#define PR2_TYPE_BROKEN 10
 
-void EnPr2_SetupIdle(EnPr2* self);               // 0x3045CC
-void EnPr2_HandleYaw(EnPr2* self, s16 yaw);      // 0x542414
-void EnPr2_Attack(EnPr2* self, PlayState* play); // 0x275A0C
+void EnPr2_Destroy(Actor* thisx, PlayState* play); // 0x327C30
+void EnPr2_SetupIdle(EnPr2* self);                 // 0x3045CC
+void EnPr2_HandleYaw(EnPr2* self, s16 yaw);        // 0x542414
+void EnPr2_Attack(EnPr2* self, PlayState* play);   // 0x275A0C
 
 #ifdef __cplusplus
 }

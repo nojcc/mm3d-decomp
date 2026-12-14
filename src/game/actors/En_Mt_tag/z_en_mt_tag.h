@@ -23,8 +23,10 @@ typedef struct EnMttag {
     /* 0x218 */ s32 shouldRestartRace;
 } EnMttag;
 
-void EnMttag_RaceStart(EnMttag* self, PlayState* play);                             // 0x52E8D4
-void EnMttag_HandleCantWinChoice(EnMttag* self, PlayState* play);                   // 0x52E1A8
+void FUN_002b9aa0(EnMttag* self, PlayState* play);                      // 0x2B9AA0, mm's EnMttag_WaitForIntroCutscene
+void EnMttag_WaitForIntroCutsceneToEnd(EnMttag* self, PlayState* play); // 0x2B9A64
+void EnMttag_RaceStart(EnMttag* self, PlayState* play);                 // 0x52E8D4
+void EnMttag_HandleCantWinChoice(EnMttag* self, PlayState* play);       // 0x52E1A8
 void EnMttag_ExitRace(PlayState* play, s32 transitionType, s32 nextTransitionType); // 0x520BCC
 void EnMttag_PotentiallyRestartRace(EnMttag* self, PlayState* play);                // 0x52EB28
 void EnMttag_Race(EnMttag* self, PlayState* play);                                  // 0x52E2FC

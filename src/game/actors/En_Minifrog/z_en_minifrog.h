@@ -18,6 +18,15 @@ typedef void (*EnMinifrogActionFunc)(struct EnMinifrog*, PlayState*);
 #define FROG_ANIM_JUMP ((struct AnimationHeader*)0)
 #define FROG_ANIM_1 ((struct AnimationHeader*)1)
 
+typedef enum {
+    /* 0x00 */ FROG_YELLOW,
+    /* 0x01 */ FROG_CYAN,
+    /* 0x02 */ FROG_PINK,
+    /* 0x03 */ FROG_BLUE,
+    /* 0x04 */ FROG_WHITE,
+    /* 0xFF */ FROG_NONE = 0xFF
+} FrogType;
+
 typedef struct EnMinifrog {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
@@ -30,9 +39,11 @@ typedef struct EnMinifrog {
     /* 0xCA2 */ u16 flags; // 0x400 is MM3D's own
 } EnMinifrog;
 
-void EnMinifrog_Jump(EnMinifrog* self);                                // 0x248030
-void EnMinifrog_YellowFrogDialog(EnMinifrog* self, PlayState* play);   // 0x383B18
-void EnMinifrog_SetupNextFrogChoir(EnMinifrog* self, PlayState* play); // 0x383910
+void EnMinifrog_Jump(EnMinifrog* self);                                   // 0x248030
+void EnMinifrog_NextFrogReturned(EnMinifrog* self, PlayState* play);      // 0x4D2F1C
+void EnMinifrog_ContinueChoirCutscene(EnMinifrog* self, PlayState* play); // 0x445B6C
+void EnMinifrog_YellowFrogDialog(EnMinifrog* self, PlayState* play);      // 0x383B18
+void EnMinifrog_SetupNextFrogChoir(EnMinifrog* self, PlayState* play);    // 0x383910
 
 #ifdef __cplusplus
 }

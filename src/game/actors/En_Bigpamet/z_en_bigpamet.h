@@ -37,6 +37,7 @@ void func_80A2866C(EnBigpamet* self, PlayState* play); // 0x305ED4
 void func_80A2966C(Actor* thisx, PlayState* play);     // 0x4F4000
 void func_80A27970(EnBigpamet* self, PlayState* play); // 0x4FE624
 void func_80A283A0(EnBigpamet* self, PlayState* play); // 0x443900
+void func_80A28E98(EnBigpamet* self, PlayState* play); // 0x33B35C
 void func_80A282C8(EnBigpamet* self, PlayState* play); // 0x336154
 void func_80A27DD8(EnBigpamet* self, PlayState* play); // 0x4F714C
 void func_80A27FE8(EnBigpamet* self, PlayState* play); // 0x40D424

@@ -19,13 +19,22 @@ typedef void (*BgDanpeiMovebgActionFunc)(struct BgDanpeiMovebg*, PlayState*);
 #define DANPEI_MOVEBG_FLAG_8 (1 << 3)
 #define DANPEI_MOVEBG_FLAG_10 (1 << 4)
 
+#define BGDANPEIMOVEBG_GET_TYPE(thisx) (((thisx)->params >> 0xE) & 3)
+
 typedef struct BgDanpeiMovebg {
     /* 0x000 */ DynaPolyActor dyna;
     /* 0x20C */ BgDanpeiMovebgActionFunc actionFunc;
     /* 0x210 */ ActorPathing actorPath;
     /* 0x27C */ u16 flags;
     /* 0x27E */ u16 prevFlags;
+    /* 0x280 */ char unk_280[0x4];
+    /* 0x284 */ s8 objectSlot;
 } BgDanpeiMovebg;
+
+extern u16 D_80AF7530[]; // 0x0065C7B4
+
+void BgDanpeiMovebg_Init(Actor* thisx, PlayState* play);   // 0x4C76FC
+void func_80AF6EA8(BgDanpeiMovebg* self, PlayState* play); // 0x443164
 
 void func_80AF70FC(BgDanpeiMovebg* self, PlayState* play); // 0x300C80
 void func_80AF71FC(BgDanpeiMovebg* self, PlayState* play); // 0x338B84

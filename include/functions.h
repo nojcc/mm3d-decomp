@@ -450,6 +450,7 @@ f32 Actor_WorldDistXZToActor(struct Actor* actorA, struct Actor* actorB);       
 s16 Actor_WorldYawTowardActor(struct Actor* actorA, struct Actor* actorB);          // 0x231078
 f32 Actor_WorldDistXYZToActor(struct Actor* actorA, struct Actor* actorB);          // 0x4E0BB0
 void* Actor_FindSharedMemoryEntry(struct PlayState* play, s16 id);                  // 0x44C7E0
+void* Actor_FreeSharedMemoryEntry(struct PlayState* play, s16 id);                  // 0x4B1524
 void func_800B0DE0(struct PlayState* play, Vec3f* pos, Vec3f* velocity, Vec3f* accel, Color_RGBA8* primColor,
                    Color_RGBA8* envColor, s16 scale, s16 scaleStep); // 0x49A218
 void func_800B0EB0(struct PlayState* play, Vec3f* pos, Vec3f* velocity, Vec3f* accel, Color_RGBA8* primColor,
@@ -467,6 +468,8 @@ s32 Player_InCsMode(struct PlayState* play);                                    
 void func_80122F28(struct Player* player);                                                           // 0x4D333C
 void Actor_GetProjectedPos(struct PlayState* play, Vec3f* worldPos, Vec3f* projectedPos, f32* invW); // 0x1BFE30
 u32 SurfaceType_GetData(CollisionContext* colCtx, CollisionPoly* poly, s32 bgId, s32 dataIdx);       // 0x220574
+u32 SurfaceType_GetLightSettingIndex(CollisionContext* colCtx, CollisionPoly* poly, s32 bgId);       // 0x220B3C
+void Environment_ChangeLightSetting(struct PlayState* play, u8 lightSetting);                        // 0x21C2C0
 f32 BgCheck_EntityRaycastFloor5_3(struct PlayState* play, CollisionContext* colCtx, CollisionPoly** outPoly, s32* bgId,
                                   struct Actor* actor, Vec3f* pos); // 0x190ED8
 // MM3D's sine and cosine of a binary angle take it unsigned; callers pass it through s16 first, as mm's

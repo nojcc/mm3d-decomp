@@ -8,10 +8,40 @@
  * grottoExitDelay reaches 15 (mm's 10, scaled for 30 fps), plays no NA_SE_OC_SECRET_HOLE_OUT, mutes with
  * FUN_001ea718(8) where mm calls Audio_MuteAllSeqExceptSystemAndOcarina(5), and sets the word-sized seqId and
  * ambienceId to 0xFF. EnWarptag_Init reads params once; the flag clear and the WaitForPlayer
- * pointer land in the other order, and the object slot stays in r0. */
+ * pointer land in the other order, and the object slot stays in r0. EnWarpTag_Unused809C0A20 compares
+ * ocarinaMode as > OCARINA_MODE_ACTIVE (mm's >= OCARINA_MODE_WARP) and calls FUN_001d8a2c(0) before the other action.
+ */
 #include "game/actors/En_Warp_Tag/z_en_warp_tag.h"
 
 extern "C" {
+
+s32 Actor_OcarinaInteractionAccepted(Actor* actor, GameState* gameState);            // 0x3F0924
+s32 Actor_OfferOcarinaInteractionNearby(Actor* actor, PlayState* play, f32 xzRange); // 0x47281C
+extern u8 D_809C1000[];                                                              // 0x00686E40
+
+#define OCARINA_MODE_ACTIVE 0x01
+#define OCARINA_MODE_PLAYED_STORMS 0x09
+
+void EnWarpTag_Unused809C0A20(EnWarptag* self, PlayState* play) {
+    if (play->msgCtx.ocarinaMode == OCARINA_MODE_PLAYED_STORMS) {
+        Player_SetCsActionWithHaltedActors(play, NULL, PLAYER_CSACTION_WAIT);
+        self->actionFunc = EnWarpTag_RespawnPlayer;
+        CutsceneManager_Stop(CutsceneManager_GetCurrentCsId());
+    } else if (play->msgCtx.ocarinaMode > OCARINA_MODE_ACTIVE) {
+        play->msgCtx.ocarinaMode = OCARINA_MODE_END;
+        FUN_001d8a2c(0);
+        self->actionFunc = EnWarpTag_Unused809C09A0;
+    }
+}
+
+void EnWarpTag_Unused809C09A0(EnWarptag* self, PlayState* play) {
+    if (Actor_OcarinaInteractionAccepted(&self->dyna.actor, &play->state)) {
+        Message_DisplayOcarinaStaff(play, D_809C1000[WARPTAG_GET_3C0(&self->dyna.actor)]);
+        self->actionFunc = EnWarpTag_Unused809C0A20;
+    } else {
+        Actor_OfferOcarinaInteractionNearby(&self->dyna.actor, play, 50.0f);
+    }
+}
 
 #ifdef NON_MATCHING
 // 7 words off, same size. The flag clear uses r0 and the WaitForPlayer pointer is loaded after it; the game loads

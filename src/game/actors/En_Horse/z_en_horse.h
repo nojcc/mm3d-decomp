@@ -42,7 +42,8 @@ typedef struct EnHorse {
     /* 0x218 */ SkelAnime skelAnime; // mm's skin.skelAnime
     /* 0x2A0 */ char unk_2A0[0xC98];
     /* 0xF38 */ u32 stateFlags; // ENHORSE_*
-    /* 0xF3C */ char unk_F3C[0x20];
+    /* 0xF3C */ u8 unk_1EC;     // mm's name; bit 0x10 keeps the horse camera off
+    /* 0xF3D */ char unk_F3D[0x1F];
     /* 0xF5C */ u8 animIndex; // ENHORSE_ANIM_*
     /* 0xF5D */ char unk_F5D[0x3];
     /* 0xF60 */ f32 curFrame;

@@ -30,6 +30,7 @@ typedef struct EnGuruguru {
 
 void func_80BC7520(EnGuruguru* self, PlayState* play); // 0x443C00
 void func_80BC7440(EnGuruguru* self, PlayState* play); // 0x2C4498
+void func_80BC7068(EnGuruguru* self, PlayState* play); // 0x569380
 
 #ifdef __cplusplus
 }

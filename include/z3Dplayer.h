@@ -184,7 +184,8 @@ typedef struct Player {
     /* 0x91C */ s16 getItemId;        // GI_*; GI_MAX while a bottle is held out (EnTest5_HandleBottleAction)
     /* 0x91E */ u16 getItemDirection; // the yaw the offered item was accepted at; the offer reads it with ldrh
     /* 0x920 */ Actor* interactRangeActor;
-    /* 0x924 */ char unk_924[0x8];
+    /* 0x924 */ char unk_924[0x4];
+    /* 0x928 */ Actor* rideActor;
     /* 0x92C */ u8 csAction; // PLAYER_CSACTION_*
     /* 0x92D */ char unk_92D[0x3];
     /* 0x930 */ Actor* csActor;

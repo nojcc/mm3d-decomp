@@ -22,7 +22,8 @@ typedef struct BgCraceMovebg {
     /* 0x20C */ BgCraceMovebgActionFunc actionFunc;
     /* 0x210 */ f32 doorHeight;
     /* 0x214 */ f32 targetDoorHeight;
-    /* 0x218 */ char unk_218[0x8];
+    /* 0x218 */ char unk_218[0x4];
+    /* 0x21C */ f32 openSpeed;
     /* 0x220 */ s32 stateFlags;
     /* 0x224 */ s32 closeWaitTimer;
     /* 0x228 */ char unk_228[0x1C];
@@ -39,6 +40,7 @@ typedef struct BgCraceMovebg {
 
 void BgCraceMovebg_Destroy(Actor* thisx, PlayState* play);                                      // 0x4B1A88
 void BgCraceMovebg_OpeningDoor_Open(BgCraceMovebg* self, PlayState* play);                      // 0x2523C8
+void BgCraceMovebg_OpeningDoor_DoNothing(BgCraceMovebg* self, PlayState* play);                 // 0x56489C
 void BgCraceMovebg_ClosingDoor_CheckIfPlayerIsBeyondDoor(BgCraceMovebg* self, PlayState* play); // 0x4DED60
 void BgCraceMovebg_ClosingDoor_DoNothing(BgCraceMovebg* self, PlayState* play);                 // 0x24F668
 void BgCraceMovebg_ClosingDoor_WaitToClose(BgCraceMovebg* self, PlayState* play);               // 0x37B2BC

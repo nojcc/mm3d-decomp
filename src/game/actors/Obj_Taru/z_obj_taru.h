@@ -41,6 +41,7 @@ extern ColliderCylinderInit sObjTaruCylinderInit; // 0x0068C858, mm's sCylinderI
 void ObjTaru_Init(Actor* thisx, PlayState* play);   // 0x3B384C
 void ObjTaru_Update(Actor* thisx, PlayState* play); // 0x40B1E0
 void func_80B9C07C(ObjTaru* self, PlayState* play); // 0x528D50
+void func_80B9C1A0(ObjTaru* self, PlayState* play); // 0x544DF8
 
 #ifdef __cplusplus
 }

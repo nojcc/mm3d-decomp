@@ -69,6 +69,7 @@ void func_808D1650(EnFloormas* self, PlayState* play); // 0x2742D8
 void func_808D0CE4(EnFloormas* self);                  // 0x303C60
 void func_808D108C(EnFloormas* self);                  // 0x30AB4C
 void func_808D11BC(EnFloormas* self, PlayState* play); // 0x56A984
+void FUN_00443f30(EnFloormas* self);                   // 0x443F30, mm's func_808D0C14; inlined in z_en_floormas.cpp
 void func_808D1C1C(EnFloormas* self, PlayState* play); // 0x27C0A4
 void func_808D1D6C(EnFloormas* self, PlayState* play); // 0x37A510
 void func_808D0B50(EnFloormas* self, PlayState* play); // 0x56F5FC

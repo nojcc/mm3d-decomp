@@ -107,7 +107,8 @@ void BgIknvObj_UpdateWaterwheel(BgIknvObj* self, PlayState* play) {
 #ifdef NON_MATCHING
 // func_80BD7ED8 13 words off: play and the target yaw are in r5 and r6 the other way round. func_80BD7FDC 3 words off:
 // the game loads func_80BD7F4C into r2 and the week event base into r0 before it stores the action, where
-// this loads the action into r0 and the base after the store.
+// this loads the action into r0 and the base after the store. func_80BD7F4C 4 words off, same length: the action
+// pointer and the cleared home.rot.x are written from r0, where the game writes both from r1.
 static s32 func_80BD7E0C(BgIknvObj* self, s16 targetRotation, PlayState* play) {
     self->dyna.actor.shape.yOffset = 0.0f;
     FUN_002130a4(play, &play->colChkCtx, &self->collider.base);
@@ -138,6 +139,17 @@ void func_80BD7FDC(BgIknvObj* self, PlayState* play) {
         SET_WEEKEVENTREG(WEEKEVENTREG_51_10);
         self->dyna.actor.home.rot.x = 1;
     }
+}
+
+void func_80BD7F4C(BgIknvObj* self, PlayState* play) {
+    if (CURRENT_TIME > CLOCK_TIME(19, 30)) {
+        self->actionFunc = func_80BD7ED8;
+    }
+    if ((self->dyna.actor.home.rot.x == 1) && !CHECK_WEEKEVENTREG(WEEKEVENTREG_58_80)) {
+        CutsceneManager_Stop(self->dyna.actor.csId);
+        self->dyna.actor.home.rot.x = 0;
+    }
+    FUN_002130a4(play, &play->colChkCtx, &self->collider.base);
 }
 #endif
 }

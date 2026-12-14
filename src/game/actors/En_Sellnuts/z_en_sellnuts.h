@@ -30,7 +30,9 @@ typedef struct EnSellnuts {
     /* 0xDF0 */ s16 unk_340; // mm's name: the text id
     /* 0xDF2 */ u16 unk_342;
     /* 0xDF4 */ s16 unk_344;
-    /* 0xDF6 */ char unk_DF6[0x1E];
+    /* 0xDF6 */ char unk_DF6[0x6];
+    /* 0xDFC */ s16 animIndex;
+    /* 0xDFE */ char unk_DFE[0x16];
     /* 0xE14 */ s16 unk_364;
     /* 0xE16 */ s16 unk_366;
     /* 0xE18 */ s16 unk_368;
@@ -43,6 +45,7 @@ void func_80ADC6D0(EnSellnuts* self, PlayState* play); // 0x3DD014
 void func_80ADB544(EnSellnuts* self, PlayState* play); // 0x3DD0C0
 void func_80ADC580(EnSellnuts* self, PlayState* play); // 0x32FC34
 void func_80ADB0D8(EnSellnuts* self, PlayState* play); // 0x4692A4
+void func_80ADBFA0(EnSellnuts* self, PlayState* play); // 0x32FBCC
 void func_80ADBCE4(EnSellnuts* self, PlayState* play); // 0x40CBE8
 
 #ifdef __cplusplus

@@ -42,7 +42,8 @@ typedef struct EnGrasshopper {
     /* 0xC74 */ f32 baseFlyHeight;
     /* 0xC78 */ f32 targetPosY;
     /* 0xC7C */ Vec3s targetRot;
-    /* 0xC82 */ char unk_C82[0xE];
+    /* 0xC82 */ char unk_C82[0x2];
+    /* 0xC84 */ Vec3f flyingHomePos;
     /* 0xC90 */ s16 bobPhase;
     /* 0xC92 */ char unk_C92[0x26];
     /* 0xCB8 */ Vec3f targetApproachPos;
@@ -55,6 +56,7 @@ typedef struct EnGrasshopper {
 } EnGrasshopper;
 
 typedef enum EnGrasshopperAction {
+    /* 0 */ DRAGONFLY_ACTION_FLY,
     /* 1 */ DRAGONFLY_ACTION_ROAM_IN_CIRCLES = 1,
     /* 4 */ DRAGONFLY_ACTION_DECIDE_ACTION = 4,
     /* 10 */ DRAGONFLY_ACTION_FALL = 10
@@ -92,6 +94,8 @@ extern u8 sEnGrasshopperAnimationModes[];                  // 0x00678470, mm's s
 void EnGrasshopper_Bounced(EnGrasshopper* self, PlayState* play);         // 0x46CE40
 void EnGrasshopper_RoamInCircles(EnGrasshopper* self, PlayState* play);   // 0x37E490
 void EnGrasshopper_ChangeAnim(EnGrasshopper* self, s32 animIndex);        // 0x2F6704
+void EnGrasshopper_SetupFly(EnGrasshopper* self);                         // 0x443F5C
+void EnGrasshopper_Fly(EnGrasshopper* self, PlayState* play);             // 0x33AA2C
 void EnGrasshopper_Fall(EnGrasshopper* self, PlayState* play);            // 0x2C2368
 void EnGrasshopper_DecideAction(EnGrasshopper* self, PlayState* play);    // 0x4ADB1C
 void EnGrasshopper_ApproachPlayer(EnGrasshopper* self, PlayState* play);  // 0x3E52D4

@@ -26,6 +26,8 @@ typedef struct ObjHgdoor {
     /* 0x216 */ u16 cueId;
 } ObjHgdoor;
 
+void ObjHgdoor_StopCs(ObjHgdoor* self, PlayState* play); // 0x4098E0
+
 #ifdef __cplusplus
 }
 #endif

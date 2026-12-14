@@ -20,7 +20,8 @@ typedef void (*EnDekunutsActionFunc)(struct EnDekunuts*, PlayState*);
 typedef struct EnDekunuts {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x280 */ char unk_280[0x418];
+    /* 0x280 */ char unk_280[0x414];
+    /* 0x694 */ void* model;
     /* 0x698 */ EnDekunutsActionFunc actionFunc;
     /* 0x69C */ u8 unk_18C; // mm's names, after their offsets there
     /* 0x69D */ u8 unk_18D;
@@ -43,7 +44,9 @@ typedef struct EnDekunuts {
 #define DEKU_SCRUB_ANIM_DIE ((struct AnimationHeader*)3)    // mm's gDekuScrubDieAnim, an index
 #define DEKU_SCRUB_ANIM_DAMAGE_LAST_FRAME 21                // mm's Animation_GetLastFrame(&gDekuScrubDamageAnim)
 #define DEKU_SCRUB_ANIM_RUN 9                               // mm's gDekuScrubRunAnim, an index
+#define DEKU_SCRUB_ANIM_UP ((struct AnimationHeader*)6)     // mm's gDekuScrubUpAnim, an index
 #define DEKU_SCRUB_ANIM_PANTING 7                           // mm's gDekuScrubPantingAnim, an index
+#define DEKU_SCRUB_ANIM_IDLE ((struct AnimationHeader*)8)   // mm's gDekuScrubIdleAnim, an index
 
 #define ACTOR_OBJ_ETCETERA_MM3D 0x11B // MM3D's id of the Deku Flower
 #define DEKU_FLOWER_TYPE_PINK_WITH_INITIAL_BOUNCE 1
@@ -63,6 +66,9 @@ void func_808BE358(EnDekunuts* self, PlayState* play); // 0x279BF0
 void func_808BE3FC(EnDekunuts* self, PlayState* play); // 0x565F4C
 void func_808BDA4C(EnDekunuts* self, PlayState* play); // 0x27406C
 void func_808BD8D8(EnDekunuts* self, PlayState* play); // 0x37A170
+void func_808BD870(EnDekunuts* self);                  // 0x46C61C
+void func_808BD428(EnDekunuts* self);                  // 0x3BC5D0
+void func_808BD49C(EnDekunuts* self, PlayState* play); // 0x2A682C
 void func_808BE6C4(EnDekunuts* self, PlayState* play); // 0x56F3B8
 
 #ifdef __cplusplus
