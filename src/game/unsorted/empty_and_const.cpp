@@ -2026,18 +2026,6 @@ void FUN_005eed38(void) {
 void FUN_005ef0ec(void) {
 }
 
-void FUN_005f0a78(void) {
-}
-
-void FUN_005f32b4(void) {
-}
-
-void FUN_005f37d4(void) {
-}
-
-void FUN_005f3c8c(void) {
-}
-
 void FUN_005f3e88(void) {
 }
 
@@ -2060,12 +2048,6 @@ void FUN_005fb2a0(void) {
 }
 
 void FUN_005fb5ac(void) {
-}
-
-void FUN_005fd590(void) {
-}
-
-void FUN_005fd594(void) {
 }
 
 void FUN_00608c40(void) {

@@ -275,6 +275,22 @@ after the `extern "C"` block and placed by its mangled name. `EnMm3_Update` went
 eight short, to 12 off at the game's length; the other near misses for this reason (`EnRecepgirl_Update`,
 `EnSth_Update` and others) have no C in the tree yet.
 
+A second pattern, in Grezzo's layout classes, is not `Vec3fArg`. Slot 2 of the class at `0x63C814`
+(`0x5FD538`) receives the vector in the stack argument area, with r1-r3 passed through untouched,
+and copies it to its own outgoing stack area with `vldmia`/`vstmia` before calling its base class's
+slot 2. So the vector is a by-value argument on the stack, behind three core-register arguments.
+`Vec3fArg` is 4 words off there: armcc passes it by address. Probes with r1-r3 occupied:
+
+| Parameter type | Where armcc passes it | Copy to a callee's stack |
+|---|---|---|
+| plain `Vec3f`, a `float[3]` struct, one with a constructor, a base class, private or const members | s0-s2 | none (a tail call) |
+| a union of floats and ints, a struct with an int member, more than four floats | the stack | `ldm`/`stm` |
+| `Vec3f` in a variadic function | the stack | `ldm`/`stm` |
+| `Vec3f` held in s0-s2, passed to a variadic function | the stack | `vstmia` from s0-s2 |
+
+None gives the game's `vldmia` from the incoming stack area. About 12 functions in that hierarchy wait
+on this (run 19's attempts log, `compiler: Vec3f by value`).
+
 ## Function-local statics
 
 Many of MM3D's functions build a function-local static on first use, behind C++'s guard, where

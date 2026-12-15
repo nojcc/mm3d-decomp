@@ -1,13 +1,16 @@
 /* armcc 5.04 b82 matched TU. */
 /* Grezzo's class at vtable 0x63C228. No assert string names the file, so the name is a placeholder
- * (docs/grezzo_classes.md). No zeldaret counterpart. The destructor is not defined here, so this
- * file does not emit the vtable. */
+ * (docs/grezzo_classes.md). No zeldaret counterpart. The destructor is defined here, so this file emits the
+ * vtable; --vfe removed the deleting destructor (symbols/vtable_zeros.csv). */
 #include "grezzo/class_0063c228.h"
+
+Unk63C228::~Unk63C228() {
+}
 
 void Unk63C228::vfunc_1C() {
     s32 i;
 
-    FUN_005fd750(this);
+    Unk63C814::vfunc_1C();
     for (i = 0; i < 3; i++) {
         players[i] = UiLayout_FindPlayer(this, D_00656564[i]);
     }
@@ -18,4 +21,14 @@ void Unk63C228::vfunc_1C() {
     UiAnimPlayer_Play(players[2], anims[3], 0, 0.0f);
     UiAnimPlayer_SetFrame(players[2], 0.0f);
     FUN_00161958((char*)players[2]);
+}
+
+void Unk63C228::vfunc_20() {
+    players[0] = NULL;
+    players[1] = NULL;
+    players[2] = NULL;
+    anims[0] = NULL;
+    anims[1] = NULL;
+    anims[2] = NULL;
+    anims[3] = NULL;
 }
