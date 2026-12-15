@@ -20,10 +20,10 @@ extern AnimationInfoS sEnTrtAnimationInfo[];        // 0x00686508, mm's sAnimati
 extern s16 gDungeonBossWarpSceneId;                 // 0x006688AA, the boss room the player left by a blue warp
 
 // A global object at 0x006A3A48 whose type is not known yet. The fields are the ones matched code reads or writes:
-// FUN_001ccdb4 and FUN_00105e34 load and store the pointer at +0, and global_word_loads.cpp has a getter for each
-// word after it. Its size is not known; the next symbol is at 0x006A3DD8.
+// FUN_001ccdb4 and FUN_00105e34 load and store the AnimTargetMgr pointer at +0, and global_word_loads.cpp has a getter
+// for each word after it. Its size is not known; the next symbol is at 0x006A3DD8.
 typedef struct UnkData_006A3A48 {
-    /* 0x00 */ void* unk_00;
+    /* 0x00 */ struct AnimTargetMgr* unk_00; // AnimPlayer's destructor hands its targets back to it
     /* 0x04 */ u32 unk_04;
     /* 0x08 */ u32 unk_08;
     /* 0x0C */ u32 unk_0C;

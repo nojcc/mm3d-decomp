@@ -1,15 +1,23 @@
 /* armcc 5.04 b82 matched TU. */
 /* Material animation players (include/z3Dactor.h). No assert string names the file these come
  * from, so the name is a placeholder: rename it when one turns up. Grezzo's code with no zeldaret
- * counterpart; how the class and its names were found is in docs/grezzo_classes.md. Not here yet:
- * the destructors (vtable slots 0 and 1), which would emit the vtable, and Step, whose inlined
- * empty destructor call is not identified. */
+ * counterpart; how the class and its names were found is in docs/grezzo_classes.md. The destructor
+ * is AnimPlayer's key function, so this file emits the vtable (0x63BF18). Not here yet: Step, whose
+ * inlined empty destructor call is not identified. */
 #include "global.h"
 
 void AnimPlayerList::Update() {
     for (int i = 0; i < count; i++) {
         players[i].Update();
     }
+}
+
+AnimPlayer::~AnimPlayer() {
+    for (s32 i = 0; i < targetCount; i++) {
+        FUN_001ccdb4()->vfunc_18(targets[i]);
+        targets[i] = NULL;
+    }
+    targetCount = 0;
 }
 
 void AnimPlayer::Update() {
@@ -29,26 +37,26 @@ void AnimPlayer::Update() {
     }
 }
 
-void AnimPlayer::FUN_005ec400(float speed) {
+void AnimPlayer::SetSpeed(float speed) {
     this->speed = speed;
 }
 
-void AnimPlayer::FUN_005ec408(uint8_t group) {
+void AnimPlayer::SetGroup(uint8_t group) {
     this->group = group;
 }
 
-void AnimPlayer::FUN_005ec410(void* model) {
+void AnimPlayer::SetModel(void* model) {
     this->model = model;
 }
 
-void AnimPlayer::FUN_005ec444() {
+void AnimPlayer::Pause() {
     paused = true;
 }
 
-void AnimPlayer::FUN_005ec450(uint8_t loop) {
+void AnimPlayer::SetLoop(uint8_t loop) {
     this->loop = loop;
 }
 
-void AnimPlayer::FUN_005ec458() {
+void AnimPlayer::Resume() {
     paused = false;
 }
