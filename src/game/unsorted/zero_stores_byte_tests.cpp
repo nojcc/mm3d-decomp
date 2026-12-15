@@ -189,16 +189,6 @@ void FUN_005d1df4(char* self) {
     *(uint32_t*)(self + 28) = 0;
 }
 
-void FUN_005f3350(char* self) {
-    *(uint32_t*)(self + 368) = 0;
-    *(uint32_t*)(self + 372) = 0;
-    *(uint32_t*)(self + 376) = 0;
-    *(uint32_t*)(self + 380) = 0;
-    *(uint32_t*)(self + 384) = 0;
-    *(uint32_t*)(self + 388) = 0;
-    *(uint32_t*)(self + 392) = 0;
-}
-
 void FUN_00607748(char* self) {
     *(uint32_t*)(self + 48) = 0;
     *(uint32_t*)(self + 52) = 0;

@@ -1,0 +1,58 @@
+// The class whose vtable address point is 0x63AB30 (header at 0x63AB28). No assert string names it. It is the root
+// of the layout classes below: the class at 0x63C814 derives from it, and the classes at 0x63C138 to 0x63C288
+// from that one. Its slot 4 (0x161AB4) stays the same in all of them. The fields up to 0x16C are its own: its
+// slot 4 reads the parts and the flag at 0x164.
+#ifndef MM3D_CLASS_0063AB30_H
+#define MM3D_CLASS_0063AB30_H
+
+#include "global.h"
+
+// The word at +0x20 of an entry is a class whose virtual at offset 0x24 takes the argument.
+struct Unk63AB30Child {
+    virtual void vfunc_00();
+    virtual void vfunc_04();
+    virtual void vfunc_08();
+    virtual void vfunc_0C();
+    virtual void vfunc_10();
+    virtual void vfunc_14();
+    virtual void vfunc_18();
+    virtual void vfunc_1C();
+    virtual void vfunc_20();
+    virtual void vfunc_24(void* arg);
+};
+
+struct Unk63AB30Entry {
+    /* 0x00 */ char unk_00[0x20];
+    /* 0x20 */ Unk63AB30Child* child;
+};
+
+struct Unk63AB30Part {
+    /* 0x00 */ char unk_00[0x0A];
+    /* 0x0A */ u8 unk_0A;
+};
+
+struct Unk63AB30 {
+    virtual ~Unk63AB30();           // [0] 0x5C595C, [1] 0 (--vfe removed the deleting one)
+    virtual void vfunc_08(Vec3f v); // [2] 0x5C5810
+    virtual void vfunc_0C();        // [3] 0x5C53EC
+    virtual void vfunc_10(void* a, void* b, void* c, f32 speed, f32 extra); // [4] 0x161AB4
+
+    /* 0x04 */ void* unk_04;
+    /* 0x08 */ char unk_08[0x144];
+    /* 0x14C */ Unk63AB30Part** parts;
+    /* 0x150 */ s32 partCount;
+    /* 0x154 */ Unk63AB30Entry** entries;
+    /* 0x158 */ s32 entryCount;
+    /* 0x15C */ char unk_15C[0x8];
+    /* 0x164 */ u8 unk_164;
+    /* 0x165 */ char unk_165[0x7];
+};
+
+extern "C" {
+void FUN_001caaf4(void* sub);                                                  // 0x1CAAF4
+void FUN_00179e7c(Unk63AB30Part* part, f32 speed);                             // 0x179E7C
+void FUN_0017ffd4(Unk63AB30Part* part, Unk63AB30* self);                       // 0x17FFD4
+void FUN_00179f00(void* sub, void* a, void* b, void* c, f32 speed, f32 extra); // 0x179F00
+}
+
+#endif

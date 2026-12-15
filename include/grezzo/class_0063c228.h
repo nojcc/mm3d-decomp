@@ -1,15 +1,15 @@
-// The class whose vtable address point is 0x63C228 (header at 0x63C220). No assert string names
-// it. 0x5F3374 is slot 7. The destructor is not defined here, so this file does not emit the vtable.
+// The class whose vtable address point is 0x63C228 (header at 0x63C220). No assert string names it.
+// It derives from the class at 0x63C814.
 #ifndef MM3D_CLASS_0063C228_H
 #define MM3D_CLASS_0063C228_H
 
-#include "global.h"
+#include "grezzo/class_0063c814.h"
 
-struct Unk63C228 {
-    virtual ~Unk63C228();
+struct Unk63C228 : Unk63C814 {
+    virtual ~Unk63C228();    // [0] 0x5F34B0, [1] 0 (--vfe removed the deleting one)
     virtual void vfunc_1C(); // [7] 0x5F3374
+    virtual void vfunc_20(); // [8] 0x5F3350
 
-    /* 0x04 */ char unk_04[0x16C];
     /* 0x170 */ void* players[3];
     /* 0x17C */ void* anims[4];
 };

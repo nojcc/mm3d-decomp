@@ -954,7 +954,6 @@ void* FUN_001b8b28(void* p);                  // 0x1B8B28: clears three words, r
 struct AnimTargetMgr* FUN_001ccdb4(void);     // 0x1CCDB4: returns the pointer at 0x6A3A48
 void FUN_005d4ad4(char* self);                // 0x5D4AD4
 /* Called from several of Grezzo's classes in include/grezzo/. */
-void FUN_005fd750(void* self); // 0x5FD750: the shared setup the classes at 0x63C138, 0x63C1C8 and 0x63C228 call first
 void* UiLayout_FindPlayer(void* layout, const char* name);                                // 0x151270
 void* UiLayout_FindAnim(void* layout, const char* name);                                  // 0x169CF4
 void UiAnimPlayer_Play(void* player, void* anim, s32 mode, f32 frame);                    // 0x191EAC

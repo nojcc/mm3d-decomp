@@ -71,6 +71,13 @@ Name a field only from what its accesses show. Otherwise use `unk_<offset>`.
   A slot that is 0 in the game is a virtual armlink removed with `--vfe`: declare it in its place (as
   `vfunc_<offset>`) and list its mangled name in `symbols/vtable_zeros.csv`, which the build resolves to 0
   (`docs/build_pipeline.md`, "Shared statics and static constructors").
+- **Deleting destructors.** A virtual destructor makes armcc emit a deleting destructor (`D0`) for slot 1 as well.
+  When slot 1 is 0 in the game, list `_ZN<class>D0Ev` in `symbols/vtable_zeros.csv`: the build discards it.
+- **Derived classes.** A class whose destructor ends in a tail call to another destructor derives from that one's
+  class, and inherits the slots it doesn't override (same address in both vtables). Declare the base, derive from
+  it, and override only the slots whose address differs; a slot the base fills but the derived class has as 0 is
+  an override --vfe removed. The classes at 0x63C138 to 0x63C288 derive from the one at 0x63C814, which derives
+  from the one at 0x63AB30 (`include/grezzo/`).
 - Put the methods in one file, the class's own (`src/game/anim_player.cpp` for `AnimPlayer`). The build places
   each function by its symbol's address, so a file's functions needn't be next to each other in the image.
   Without an assert string naming the source file, the file name is a placeholder, and says so.
