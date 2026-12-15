@@ -187,6 +187,15 @@ Two more kinds of data section come from C++ ([`compiler.md`](./compiler.md#func
   table (`0x64AAE8` to `0x64AD28`, self-relative words) that points to the function, links with
   `--target1-rel` so `ld` writes it self-relative (armcc relocates it with `R_ARM_TARGET1`), and checks it
   like `.data`.
+- **A class's vtable** is a COMDAT group too, `.constdata__ZTV<class>`, emitted only by the file that
+  defines the class's key function (its first virtual function that is not inline, usually the destructor).
+  `_ZTV<class>` is named in `symbols/data.csv` with no unit, at the vtable's two header words, and the group
+  is placed and checked like an inline function's static. Each slot is a relocation to the virtual function,
+  resolved by its mangled name in `symbols/functions.csv`. A slot the game has as 0 is a virtual armlink
+  removed with `--vfe`, because no call through that slot reaches it: `symbols/vtable_zeros.csv` names it
+  with the vtable and the evidence, `code.ld` gives it address 0, and placed code that calls it stops the
+  build. A destructor's base-object name (`D2`) is a zero-size alias of the complete destructor (`D1`) in
+  the same section, and the section is placed under `D1`'s name.
 
 ## NON_MATCHING context
 

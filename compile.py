@@ -115,6 +115,20 @@ def load_removed():
 REMOVED = load_removed()
 
 
+def load_vtable_zeros():
+    """Virtual functions armlink removed with --vfe (no call through their vtable slot reaches them): the game's
+    vtable has 0 in their slot. symbols/vtable_zeros.csv names them, with the vtable and the evidence. A placed
+    vtable's relocation to one is resolved to 0; a reference from placed code stops the build."""
+    path = ROOT / "symbols" / "vtable_zeros.csv"
+    if not path.exists():
+        return set()
+    with open(path) as f:
+        return {r["name"] for r in csv.DictReader(f)}
+
+
+VTABLE_ZEROS = load_vtable_zeros()
+
+
 class BuildError(Exception):
     pass
 
@@ -502,6 +516,10 @@ def c_functions(obj_paths, functions, names, unit_names=None, context=None, data
             funcs = [
                 y for y in syms if y["shndx"] == s["index"] and y["type"] == STT_FUNC and y["name"] != "__switch$$"
             ]
+            if len(funcs) > 1:
+                # a C++ destructor's base-object name (D2) is a zero-size alias at the complete destructor's (D1)
+                # offset 0; the section is the one function, placed under its sized name
+                funcs = [y for y in funcs if y["size"] or y["value"] != 0] or funcs
             if len(funcs) != 1 or funcs[0]["value"] != 0:
                 raise BuildError(
                     "%s: section %s must hold exactly one function at offset 0" % (obj.relative_to(ROOT), s["name"])
@@ -542,6 +560,11 @@ def c_functions(obj_paths, functions, names, unit_names=None, context=None, data
                 y = syms[k]
                 if y["shndx"] == SHN_UNDEF and y["name"] and not y["name"].startswith("Lib$$"):
                     undefined.add(y["name"])
+                    if y["name"] in VTABLE_ZEROS:
+                        raise BuildError(
+                            "%s: %s calls %s, which symbols/vtable_zeros.csv says --vfe removed"
+                            % (obj.relative_to(ROOT), name, y["name"])
+                        )
     placed = armcc_common_once(placed)
     placed.sort()
     for a, b in zip(placed, placed[1:]):
@@ -610,6 +633,10 @@ def write_base_and_script(
     thumb = []
     for name in sorted(undefined):
         m = AUTO_NAME.match(name)
+        if name in VTABLE_ZEROS:
+            # only a placed vtable refers to it (c_functions stops on a call): its slot is 0, as armlink wrote it
+            lines.append("%s = 0x00000000; /* removed by --vfe */" % name)
+            continue
         if name in names:
             addr = names[name]
         elif name in data_names:
