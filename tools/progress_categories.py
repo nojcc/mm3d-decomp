@@ -112,6 +112,11 @@ def sdk_names(code, table):
 SDK_CLASSES = ("GyroscopeReader_", "TouchPanelReader_")
 
 
+# The C++ library's global operator new and delete: naming one (so placed code can call it) does not make it
+# the game's, and what it calls stays the runtime's.
+LIBRARY_OPERATORS = ("_Znw", "_Zna", "_Zdl", "_Zda")
+
+
 def is_sdk_name(name, mangled=""):
     return name.startswith("nn") or name.startswith(SDK_CLASSES) or mangled.startswith("_ZN2nn")
 
@@ -119,13 +124,17 @@ def is_sdk_name(name, mangled=""):
 def game_functions():
     """Functions known to be the game's: anchored to a game source file by a location string
     (config/us/source_attribution.csv), or named in symbols/functions.csv with a name that is
-    not the SDK's (every matched C function is named). The SDK's inline functions (svc
+    not the SDK's and not a library operator (every matched C function is named). The SDK's inline functions (svc
     SleepThread, svc GetSystemTick, the TLS read) compile into game code, so a marker alone
     does not make a function the SDK's: these are never seeds and never join."""
     out = set()
     with open(os.path.join(ROOT, "config", "us", "source_attribution.csv")) as f:
         out |= {int(r["function"], 16) for r in csv.DictReader(f)}
-    out |= {r["vaddr"] for r in symbols.load() if not is_sdk_name(r["name"], r["mangled"])}
+    out |= {
+        r["vaddr"]
+        for r in symbols.load()
+        if not is_sdk_name(r["name"], r["mangled"]) and not r["mangled"].startswith(LIBRARY_OPERATORS)
+    }
     return out
 
 
