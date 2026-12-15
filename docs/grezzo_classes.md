@@ -66,7 +66,11 @@ Name a field only from what its accesses show. Otherwise use `unk_<offset>`.
 - **The key function decides where the vtable is emitted.** armcc emits a class's vtable only in the file that
   defines its first virtual function that is not inline (the key function), usually the destructor in slot 0.
   Until a file defines that function, no file emits the vtable, so methods can be placed without placing it.
-  Placing the vtable itself is a separate step: the image's 0 slots have to be reproduced.
+- **Placing the vtable.** Define the key function, name `_ZTV<class>` in `symbols/data.csv` with no unit (at
+  the two header words), and give every slot's function a `symbols/functions.csv` row with its mangled name.
+  A slot that is 0 in the game is a virtual armlink removed with `--vfe`: declare it in its place (as
+  `vfunc_<offset>`) and list its mangled name in `symbols/vtable_zeros.csv`, which the build resolves to 0
+  (`docs/build_pipeline.md`, "Shared statics and static constructors").
 - Put the methods in one file, the class's own (`src/game/anim_player.cpp` for `AnimPlayer`). The build places
   each function by its symbol's address, so a file's functions needn't be next to each other in the image.
   Without an assert string naming the source file, the file name is a placeholder, and says so.
@@ -104,12 +108,12 @@ itself, with no base class visible. The constructor is 0x1F203C, which stores th
 
 | Slot | Function | Code | What it is | Evidence |
 |---|---|---|---|---|
-| 0, 1 | 0x1EE430, 0x5EC464 | 96, 100 | the complete and deleting destructors | both store the vtable and walk `targets`; they match as `~AnimPlayer` (not placed yet) |
+| 0, 1 | 0x1EE430, 0x5EC464 | 96, 100 | the complete and deleting destructors | both store the vtable and hand each of `targets` to the object at 0x6A3A48 (`AnimTargetMgr`); the deleting one then calls operator delete (0x300234) |
 | 2 | 0x5EC308 | 248 | `Step` | runtime watches (`docs/frame.md`); `Update` calls it through +8 |
 | 3 | 0x223F8C | 144 | `Update` | runtime watches (`docs/frame.md`); matched `AnimPlayerList::Update` calls it |
 | 4 | 0x229B94 | 516 | `SetAnim` | sets `anim`, the frame to 0 and `done` to false; matched En_Syateki_Okuta calls it with an animation |
-| 6–11 | 0x5EC410, 0x5EC400, 0x5EC450, 0x5EC444, 0x5EC458, 0x5EC408 | 8 each | store `model`, `speed`, `loop`; set and clear `paused`; store `group` | field accesses; placed as `FUN_<address>` (ambiguous shapes, see section 4) |
-| 12–19 | 0x610A44 to 0x6109BC | 8–196 | getters for `group`, `frame`, `done` and `anim`; the group test; a frame setter | disassembly only; declared as `vfunc_<offset>` |
+| 6–11 | 0x5EC410, 0x5EC400, 0x5EC450, 0x5EC444, 0x5EC458, 0x5EC408 | 8–12 | `SetModel`, `SetSpeed`, `SetLoop`, `Pause`, `Resume`, `SetGroup` | field accesses; the names stood as `candidate` (ambiguous shapes, section 4) until the placed vtable gave each one a data-table slot |
+| 12–19 | 0x610A44 to 0x6109BC | 8–196 | getters for `group`, `frame`, `done` and `anim`; the group test; a frame setter | disassembly; the getters and the group test are placed as `FUN_<address>` in `anim_player_2.cpp` and `anim_player_3.cpp` (other files, so the vtable is no evidence for their names) |
 
 **The fields** come from those methods. `Step` adds `speed` (+0x14) to `frame` (+0x10), and wraps it at the
 animation's frame count when `loop` (+0x18) is set. It does nothing while `paused` (+0x19) is set, or while
@@ -117,15 +121,14 @@ slot 13 says the player's `group` (+0x1C) is held. `Update` steps the player whe
 then calls slot 2 of each of `targetCount` (+0xA0) entries of `targets` (+0x20) with `model` (+0x8) and the
 frame. That is why `targets` are `AnimTarget*`, a class of their own.
 
-**Placed so far:** `Update` and the six setters (`src/game/anim_player.cpp`). Not placed:
+**Placed:** the destructors, `Update` and the six setters (`src/game/anim_player.cpp`), and with the
+destructor the vtable itself at 0x63BF18. Its slots 5, 18 and 20 are in `symbols/vtable_zeros.csv`. Not placed:
 
-- **The destructors.** Defining slot 0 makes the file emit the vtable, and the build can't yet reproduce its
-  three 0 slots.
 - **`Step`.** A draft matches only once linked. Where the draft's object calls an empty destructor (of the
   value the frame-count helper returns, as the draft writes it), the game has a NOP: armlink inlined every call
   to that `bx lr` function, so no call is left to say which function it was. `compile.py` reproduces the NOP only
   for a call to a named `bx lr` function, and naming one without evidence would break the naming rule.
-- **`SetAnim` and slots 12–19,** which haven't been tried.
+- **`SetAnim` and slots 15 and 16** (0x22401C, 0x6109CC), which haven't been tried.
 
 **A name clash, fixed.** Three functions named `AnimPlayer_*` belonged to the UI layout's own animation player:
 they store bytes at +8, +9 and +0xA, where this class keeps a pointer and its loop flag, and call 0x192984

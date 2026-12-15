@@ -544,28 +544,40 @@ struct AnimTarget {
     virtual void Apply(void* model, float frame); // [2]
 };
 
+// What AnimPlayer's destructor hands each target back to: the object at 0x6A3A48 (D_006A3A48, returned by
+// FUN_001ccdb4). The destructor calls slot 6 with each target, then clears the target's entry. The other slots
+// are not read yet.
+struct AnimTargetMgr {
+    virtual void vfunc_00();
+    virtual void vfunc_04();
+    virtual void vfunc_08();
+    virtual void vfunc_0C();
+    virtual void vfunc_10();
+    virtual void vfunc_14();
+    virtual void vfunc_18(AnimTarget* target); // [6]
+};
+
 // A material animation playing on a model (docs/frame.md "Material animations"; the class is worked
 // through in docs/grezzo_classes.md). A C++ class with the vtable pointer at +0x00. Its vtable is
 // 0x63BF18-0x63BF74: two header words (no RTTI) and 21 slots from 0x63BF20, three of them 0 (virtuals
 // armlink removed, --vfe). AnimPlayer::Step adds `speed` to `frame`, wraps it at the animation's frame
 // count when `loop` is set and holds it at the end otherwise; AnimPlayer::Update steps it when
-// `autoStep` is set, then applies the frame to each target. Nothing here defines slot 0, so no file
-// emits the vtable yet.
+// `autoStep` is set, then applies the frame to each target. The destructor is the key function:
+// src/game/anim_player.cpp defines it, so that file emits the vtable. Slots 5, 18 and 20 are in
+// symbols/vtable_zeros.csv.
 struct AnimPlayer {
-    // [0] 0x1EE430 and [1] 0x5EC464: each stores the vtable and walks `targets`; the complete and
-    // deleting destructors, declared as such when the vtable is placed.
-    virtual void vfunc_00();
-    virtual void vfunc_04();
+    // [0] 0x1EE430 (complete) and [1] 0x5EC464 (deleting): hand each target back to the AnimTargetMgr
+    virtual ~AnimPlayer();
     virtual void Step();                      // [2] 0x5EC308
     virtual void Update();                    // [3] 0x223F8C
     virtual void SetAnim(CmabResource* anim); // [4] 0x229B94: sets anim, the frame to 0 and done to false
-    virtual void vfunc_14();                  // [5] 0 in the vtable
-    virtual void FUN_005ec410(void* model);   // [6] stores `model` (SetModel, named once the vtable is placed)
-    virtual void FUN_005ec400(float speed);   // [7] stores `speed`, which Step adds to the frame (SetSpeed)
-    virtual void FUN_005ec450(uint8_t loop);  // [8] stores `loop` (SetLoop)
-    virtual void FUN_005ec444();              // [9] sets `paused` (Pause)
-    virtual void FUN_005ec458();              // [10] clears `paused` (Resume)
-    virtual void FUN_005ec408(uint8_t group); // [11] stores `group` (SetGroup)
+    virtual void vfunc_14();                  // [5] 0 in the vtable: --vfe removed it
+    virtual void SetModel(void* model);       // [6] 0x5EC410: stores `model`
+    virtual void SetSpeed(float speed);       // [7] 0x5EC400: stores `speed`, which Step adds to the frame
+    virtual void SetLoop(uint8_t loop);       // [8] 0x5EC450: stores `loop`
+    virtual void Pause();                     // [9] 0x5EC444: sets `paused`
+    virtual void Resume();                    // [10] 0x5EC458: clears `paused`
+    virtual void SetGroup(uint8_t group);     // [11] 0x5EC408: stores `group`
     virtual uint8_t FUN_00610a44();           // [12] 0x610A44: returns `group`
     virtual int FUN_00610a18();               // [13] 0x610A18: whether `group`'s bit is set in the word at 0x6A3A18;
                                               // Step skips its step while it is nonzero
@@ -573,9 +585,9 @@ struct AnimPlayer {
     virtual void vfunc_3C(float frame);       // [15] 0x22401C: takes a frame in s0
     virtual void vfunc_40();                  // [16] 0x6109CC, not read yet
     virtual char FUN_006109c4();              // [17] 0x6109C4: returns `done`, loaded signed
-    virtual void vfunc_48();                  // [18] 0 in the vtable
+    virtual void vfunc_48();                  // [18] 0 in the vtable: --vfe removed it
     virtual CmabResource* FUN_006109bc();     // [19] 0x6109BC: returns `anim`
-    virtual void vfunc_50();                  // [20] 0 in the vtable
+    virtual void vfunc_50();                  // [20] 0 in the vtable: --vfe removed it
 
     /* 0x04 */ char unk_04[0x4];
     /* 0x08 */ void* model;

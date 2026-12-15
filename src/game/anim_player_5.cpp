@@ -5,7 +5,7 @@
 
 extern "C" {
 
-void* FUN_001ccdb4(void) {
+AnimTargetMgr* FUN_001ccdb4(void) {
     return D_006A3A48.unk_00;
 }
 

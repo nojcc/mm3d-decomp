@@ -74,6 +74,9 @@ def _source_names(s, i):
     return out, i
 
 
+_OPERATORS = {"nw": "operator new", "na": "operator new[]", "dl": "operator delete", "da": "operator delete[]"}
+
+
 def demangle(sym):
     """Class::Method for _ZN[K]<names>E..., name for _Z<name>...; constructors and destructors as
     Class::Class and Class::~Class. None for anything else."""
@@ -101,5 +104,7 @@ def demangle(sym):
         if i >= len(sym) or len(parts) < 2:
             return None
         return "::".join(parts)
+    if sym[i : i + 2] in _OPERATORS:  # a global operator: _ZdlPv is operator delete(void*)
+        return _OPERATORS[sym[i : i + 2]]
     names, j = _source_names(sym, i)
     return names[0] if len(names) == 1 else None

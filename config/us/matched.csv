@@ -329,6 +329,7 @@ address,name,unit
 001ecc64,Math3D_DistPlaneToPos,src/game/sys_math3d
 001eccf0,DynaPolyActor_AttachCarriedActor,src/game/z_bg_collect
 001ee1dc,FUN_001ee1dc,src/game/z_lib
+001ee430,AnimPlayer_Dtor,src/game/anim_player
 001ee5e0,Color_RGB8_Lerp,src/game/z_lib
 001ef6ec,Effect_Destroy,src/game/z_effect
 001f066c,DynaPolyActor_SetActorOnTop,src/game/z_bg_item
@@ -3141,12 +3142,13 @@ address,name,unit
 005ebe70,FUN_005ebe70,src/game/unsorted/empty_and_const
 005ec03c,FUN_005ec03c,src/game/unsorted/field_stores
 005ec1c4,FUN_005ec1c4,src/game/unsorted/virtual_tails
-005ec400,FUN_005ec400,src/game/anim_player
-005ec408,FUN_005ec408,src/game/anim_player
-005ec410,FUN_005ec410,src/game/anim_player
-005ec444,FUN_005ec444,src/game/anim_player
-005ec450,FUN_005ec450,src/game/anim_player
-005ec458,FUN_005ec458,src/game/anim_player
+005ec400,AnimPlayer_SetSpeed,src/game/anim_player
+005ec408,AnimPlayer_SetGroup,src/game/anim_player
+005ec410,AnimPlayer_SetModel,src/game/anim_player
+005ec444,AnimPlayer_Pause,src/game/anim_player
+005ec450,AnimPlayer_SetLoop,src/game/anim_player
+005ec458,AnimPlayer_Resume,src/game/anim_player
+005ec464,AnimPlayer_DeletingDtor,src/game/anim_player
 005ec5b4,FUN_005ec5b4,src/game/unsorted/address_float_halfword_stores
 005ec750,FUN_005ec750,src/game/unsorted/empty_and_const
 005ec9e8,FUN_005ec9e8,src/game/unsorted/empty_and_const

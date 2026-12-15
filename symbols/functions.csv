@@ -523,6 +523,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 001ee1dc,FUN_001ee1dc,,Math_Vec3f_Sum,"byte match with this counterpart; ambiguous: 3 zeldaret functions and 2 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 001ee2a0,FUN_001ee2a0,,,
 001ee31c,FUN_001ee31c,,,
+001ee430,AnimPlayer_Dtor,_ZN10AnimPlayerD1Ev,,
 001ee5e0,Color_RGB8_Lerp,,,
 001ef018,Message_CloseTextbox,,,
 001ef6ec,Effect_Destroy,,,
@@ -679,6 +680,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0022323c,FUN_0022323c,,,
 00223edc,Model_Update,,,
 00223f8c,AnimPlayer_Update,_ZN10AnimPlayer6UpdateEv,,
+0022401c,FUN_0022401c,_ZN10AnimPlayer8vfunc_3CEf,,
 00224424,FUN_00224424,,Animation_GetLastFrame,"called where mm's EnMinifrog_SetJumpState calls Animation_GetLastFrame; FUN_00240c0c's body without its sxth, not itself a checked claim"
 0022452c,FUN_0022452c,,,
 00224540,FUN_00224540,,,
@@ -702,6 +704,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00229298,Math_SinU,,,
 002292d0,FUN_002292d0,,Cmab_Locate,"the two stores a CMAB block and block+the word at +0xC; called from AnimPlayer::SetAnim. No assert or placed table names it"
 00229888,FUN_00229888,,,
+00229b94,AnimPlayer_SetAnim,_ZN10AnimPlayer7SetAnimEP12CmabResource,,
 0022a024,__hardfp_cosf,,,
 0022a19c,__hardfp_sinf,,,
 0022a364,Camera_ChangeSetting,,,
@@ -1718,6 +1721,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 002ff588,FUN_002ff588,,,
 002ff6e8,EnKaizoku_SetupSlash,,,
 0030009c,FUN_0030009c,,,
+00300234,FUN_00300234,_ZdlPv,,
 00300358,FUN_00300358,,,
 0030035c,FUN_0030035c,,,
 00300434,EnDinofos_SetupLand,,,
@@ -5161,13 +5165,14 @@ vaddr,name,mangled,candidate,candidate_evidence
 005ebe70,FUN_005ebe70,,,
 005ec03c,FUN_005ec03c,,,
 005ec1c4,FUN_005ec1c4,,,
-005ec308,AnimPlayer_Step,,,
-005ec400,FUN_005ec400,_ZN10AnimPlayer12FUN_005ec400Ef,AnimPlayer_SetSpeed,"slot 7 of AnimPlayer's vtable (0x63BF20; stores `speed`, which Step adds to the frame); an 8-byte setter whose code shape many game functions share, so the name waits for the vtable to be placed (docs/grezzo_classes.md)"
-005ec408,FUN_005ec408,_ZN10AnimPlayer12FUN_005ec408Eh,AnimPlayer_SetGroup,"slot 11 of AnimPlayer's vtable (0x63BF20; stores `group`); an 8-byte setter whose code shape many game functions share, so the name waits for the vtable to be placed (docs/grezzo_classes.md)"
-005ec410,FUN_005ec410,_ZN10AnimPlayer12FUN_005ec410EPv,AnimPlayer_SetModel,"slot 6 of AnimPlayer's vtable (0x63BF20; stores `model`); an 8-byte setter whose code shape many game functions share, so the name waits for the vtable to be placed (docs/grezzo_classes.md)"
-005ec444,FUN_005ec444,_ZN10AnimPlayer12FUN_005ec444Ev,AnimPlayer_Pause,"slot 9 of AnimPlayer's vtable (0x63BF20; sets `paused`); an 8-byte setter whose code shape many game functions share, so the name waits for the vtable to be placed (docs/grezzo_classes.md)"
-005ec450,FUN_005ec450,_ZN10AnimPlayer12FUN_005ec450Eh,AnimPlayer_SetLoop,"slot 8 of AnimPlayer's vtable (0x63BF20; stores `loop`); an 8-byte setter whose code shape many game functions share, so the name waits for the vtable to be placed (docs/grezzo_classes.md)"
-005ec458,FUN_005ec458,_ZN10AnimPlayer12FUN_005ec458Ev,AnimPlayer_Resume,"slot 10 of AnimPlayer's vtable (0x63BF20; clears `paused`); an 8-byte setter whose code shape many game functions share, so the name waits for the vtable to be placed (docs/grezzo_classes.md)"
+005ec308,AnimPlayer_Step,_ZN10AnimPlayer4StepEv,,
+005ec400,AnimPlayer_SetSpeed,_ZN10AnimPlayer8SetSpeedEf,,
+005ec408,AnimPlayer_SetGroup,_ZN10AnimPlayer8SetGroupEh,,
+005ec410,AnimPlayer_SetModel,_ZN10AnimPlayer8SetModelEPv,,
+005ec444,AnimPlayer_Pause,_ZN10AnimPlayer5PauseEv,,
+005ec450,AnimPlayer_SetLoop,_ZN10AnimPlayer7SetLoopEh,,
+005ec458,AnimPlayer_Resume,_ZN10AnimPlayer6ResumeEv,,
+005ec464,AnimPlayer_DeletingDtor,_ZN10AnimPlayerD0Ev,,
 005ec5b4,FUN_005ec5b4,,,
 005ec750,FUN_005ec750,,,
 005ec9e8,FUN_005ec9e8,,,
@@ -5356,6 +5361,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 006109b4,FUN_006109b4,,,
 006109bc,FUN_006109bc,_ZN10AnimPlayer12FUN_006109bcEv,AnimPlayer_GetAnim,"slot 19 of AnimPlayer's vtable (0x63BF20; returns `anim`); an 8-byte getter whose code shape many game functions share, so the name waits for the vtable to be placed (docs/grezzo_classes.md)"
 006109c4,FUN_006109c4,_ZN10AnimPlayer12FUN_006109c4Ev,AnimPlayer_GetDone,"slot 17 of AnimPlayer's vtable (0x63BF20; returns `done`, loaded signed); an 8-byte getter whose code shape many game functions share, so the name waits for the vtable to be placed (docs/grezzo_classes.md)"
+006109cc,FUN_006109cc,_ZN10AnimPlayer8vfunc_40Ev,,
 00610a18,FUN_00610a18,_ZN10AnimPlayer12FUN_00610a18Ev,AnimPlayer_GroupHeld,"slot 13 of AnimPlayer's vtable (0x63BF20; whether `group`'s bit is set in the word at 0x6A3A18); calls slot 12, so the name waits for the vtable to be placed (docs/grezzo_classes.md)"
 00610a44,FUN_00610a44,_ZN10AnimPlayer12FUN_00610a44Ev,AnimPlayer_GetGroup,"slot 12 of AnimPlayer's vtable (0x63BF20; returns `group`); an 8-byte getter whose code shape many game functions share, so the name waits for the vtable to be placed (docs/grezzo_classes.md)"
 00610a4c,FUN_00610a4c,_ZN10AnimPlayer12FUN_00610a4cEv,AnimPlayer_GetFrame,"slot 14 of AnimPlayer's vtable (0x63BF20; returns `frame`); an 8-byte getter whose code shape many game functions share, so the name waits for the vtable to be placed (docs/grezzo_classes.md)"

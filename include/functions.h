@@ -949,6 +949,7 @@ void Sram_IncrementDay(void);                                                   
 void FUN_00151f50(void* address, void* self); // 0x151F50: the body ignores both arguments
 void FUN_00156b1c(char* self);                // 0x156B1C
 void* FUN_001b8b28(void* p);                  // 0x1B8B28: clears three words, returns p
+struct AnimTargetMgr* FUN_001ccdb4(void);     // 0x1CCDB4: returns the pointer at 0x6A3A48
 void FUN_005d4ad4(char* self);                // 0x5D4AD4
 
 #ifdef __cplusplus
