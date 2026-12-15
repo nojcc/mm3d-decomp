@@ -74,6 +74,10 @@ Name a field only from what its accesses show. Otherwise use `unk_<offset>`.
 - Put the methods in one file, the class's own (`src/game/anim_player.cpp` for `AnimPlayer`). The build places
   each function by its symbol's address, so a file's functions needn't be next to each other in the image.
   Without an assert string naming the source file, the file name is a placeholder, and says so.
+- **A class with no known source file or name** goes in `src/game/grezzo/class_<vtable>.cpp`, with its
+  declaration in `include/grezzo/class_<vtable>.h`. `<vtable>` is the vtable's address point (the word the
+  constructor stores, slot 0) as 8 lowercase hex digits, as in `FUN_` names: `class_0063c030.cpp`. When evidence
+  for the real name turns up (section 4), rename both files and the class.
 - Each method's `symbols/functions.csv` row needs the `mangled` column (armcc's symbol, for example
   `_ZN10AnimPlayer6UpdateEv`): the build places a C++ function by that name.
 
