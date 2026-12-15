@@ -2,7 +2,7 @@
 /* From zeldaret/oot3d (https://github.com/zeldaret/oot3d, CC0-1.0), src/game/zar.cpp.
  * FUN_001987e0, oot3d's ZARInfo::GetQDBByIndex. Nine game copies share the count-test shape, so the name is FUN_.
  * MM3D's type map is longer than oot3d's, so the QDB slot is filetypeMap[12] (offset 0x4C); oot3d's is
- * filetypeMap[6]. qdbPtrs is at 0x8C. */
+ * filetypeMap[6]. qdbPtrs is at 0x8C. FUN_0019880c is the same test for filetypeMap[9] and the array at 0x80. */
 #include "global.h"
 
 extern "C" {
@@ -19,6 +19,25 @@ void* FUN_001987e0(ZARInfo* zarInfo, s32 index) {
 
     if (numFiles > index) {
         ret = zarInfo->qdbPtrs[index];
+    }
+    return ret;
+}
+
+// The same count test as GetQDBByIndex, for filetypeMap[9] and the pointer array at 0x80. The list pairs
+// 0x19880C with GetQDBByIndex; that copy is FUN_001987e0 (slot 12, qdbPtrs at 0x8C). Callers at 0x175CC0
+// ask this one for indices 0 and 1.
+void* FUN_0019880c(ZARInfo* zarInfo, s32 index) {
+    void* ret = NULL;
+    u32 numFiles;
+
+    if (zarInfo->filetypeMap[9] == -1) {
+        numFiles = 0;
+    } else {
+        numFiles = zarInfo->fileTypes[zarInfo->filetypeMap[9]].numFiles;
+    }
+
+    if (numFiles > index) {
+        ret = zarInfo->unk_80[index];
     }
     return ret;
 }

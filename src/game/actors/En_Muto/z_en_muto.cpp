@@ -1,8 +1,9 @@
 /* armcc 5.04 b82 matched TU. */
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Muto/z_en_muto.c.
- * Function body as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d. EnMuto_Idle inlines
- * EnMuto_SetupDialogue (static). */
+ * Function bodies as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d. EnMuto_Idle inlines
+ * EnMuto_SetupDialogue (static). FUN_0030b724 (mm's EnMuto_SetupIdle) calls EnMuto_ChangeAnim (0x2F64E8) where mm calls
+ * the file's own ChangeAnim; the list paired 0x30B724 with EnFish2's func_80B2938C. */
 #include "game/actors/En_Muto/z_en_muto.h"
 
 extern "C" {
@@ -69,5 +70,11 @@ void EnMuto_Idle(EnMuto* self, PlayState* play) {
     }
 
     Actor_OfferTalk(&self->actor, play, 80.0f);
+}
+
+void FUN_0030b724(EnMuto* self) {
+    EnMuto_ChangeAnim(self, 0);
+    self->isInDialogue = false;
+    self->actionFunc = EnMuto_Idle;
 }
 }

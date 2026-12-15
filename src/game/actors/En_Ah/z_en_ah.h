@@ -25,13 +25,20 @@ typedef struct EnAh {
     /* 0x2F0 */ Actor* unk_1E4; // mm's unk_1E4
     /* 0x2F4 */ char unk_2F4_pad[0x6A4];
     /* 0x998 */ u16 unk_2D8; // mm's unk_2D8
-    /* 0x99A */ char unk_99A[0x1A];
+    /* 0x99A */ char unk_99A[0x2];
+    /* 0x99C */ f32 animPlaySpeed; // the word at skelAnime + 0x50, copied through a core register
+    /* 0x9A0 */ char unk_9A0[0x14];
     /* 0x9B4 */ s16 unk_2F4; // mm's unk_2F4
-    /* 0x9B6 */ char unk_9B6[0x582];
+    /* 0x9B6 */ char unk_9B6[0xA];
+    /* 0x9C0 */ s32 animIndex;
+    /* 0x9C4 */ char unk_9C4[0x574];
     /* 0xF38 */ s16 unk_2FE; // mm's unk_2FE
 } EnAh;
 
-s32 FUN_0028f8dc(EnAh* self, s32 animIndex); // 0x28F8DC, mm's EnAh_ChangeAnim; the indices differ
+extern AnimationInfoS sEnAhAnimationInfo[]; // 0x0066E988, mm's sAnimationInfo
+
+s32 FUN_0028f87c(EnAh* self, s32 animIndex); // 0x28F87C, mm's EnAh_ChangeAnim
+s32 FUN_0028f8dc(EnAh* self, s32 animIndex); // 0x28F8DC, the same body with different indices
 
 // mm's message scripts. Not from C yet.
 extern MsgScript D_80BD3DE8[]; // 0x0066E8D0

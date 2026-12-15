@@ -29,6 +29,8 @@ typedef struct EnMuto {
 
 extern u16 sTextIds[]; // 0x0067EFD0
 
+void EnMuto_ChangeAnim(EnMuto* self, s32 animIndex);   // 0x2F64E8
+void FUN_0030b724(EnMuto* self);                       // 0x30B724, mm's EnMuto_SetupIdle
 void EnMuto_InDialogue(EnMuto* self, PlayState* play); // 0x567E54
 void EnMuto_Idle(EnMuto* self, PlayState* play);       // 0x56C2FC
 

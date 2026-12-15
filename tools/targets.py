@@ -5,7 +5,8 @@ holds the original functions. The targets are generated at build time from the
 contributor's own orig/us/code.bin and never committed:
 
   - each function gets its own section, i.<name>, as armcc's --split_sections gives,
-    and a symbol sized like armcc's (code without the trailing literal pool);
+    and a symbol sized like armcc's (code without the trailing literal pool); its literal-pool words
+    and the string literals an ADR points at are data words, as in armcc's object;
   - a B/BL/BLX to another function's entry becomes a relocation to that function's
     name, and a literal-pool word that points into the image becomes a relocation to
     its name (symbols/functions.csv, symbols/data.csv, else FUN_/DAT_<address>), so
@@ -90,6 +91,7 @@ class Targets:
             return out
         out += ["\t.arm", "%s:" % name]
         pool = arm_scan.pool_words(self.code, self.base, addr, size)
+        pool |= arm_scan.string_words(self.code, self.base, addr, size)  # string literals an ADR points at
         end = addr + size
         nxt = self.rows.get(end)
         if (

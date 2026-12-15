@@ -117,7 +117,9 @@ typedef struct ZARInfo {
     /* 0x60 */ void** cmbManagers;
     /* 0x64 */ char unk_64[0x10];
     /* 0x74 */ CollisionHeader** colHeaders; // what FUN_0060a6f8 returns, indexed; oot3d's unk_5C at MM3D's offset
-    /* 0x78 */ char unk_78[0x14];
+    /* 0x78 */ char unk_78[0x8];
+    /* 0x80 */ void** unk_80; // what FUN_0019880c returns, indexed; filetypeMap[9]
+    /* 0x84 */ char unk_84[0x8];
     /* 0x8C */ void** qdbPtrs; // oot3d's qdbPtrs, at MM3D's offset
     /* 0x90 */ char unk_90[0xC];
 } ZARInfo; // size = 0x9C

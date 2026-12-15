@@ -61,6 +61,33 @@ def pool_words(code, base, start, size):
 NOP = 0xE1A00000
 
 
+def adr_target(w, addr):
+    """The address an ADR (ADD/SUB rd, pc, #imm) at addr computes, else None."""
+    if (w >> 28) == 0xF or (w & 0x0FFF0000) not in (0x028F0000, 0x024F0000):
+        return None
+    imm, rot = w & 0xFF, ((w >> 8) & 0xF) * 2
+    v = ((imm >> rot) | (imm << (32 - rot))) & 0xFFFFFFFF
+    return addr + 8 + v if (w & 0x0FFF0000) == 0x028F0000 else addr + 8 - v
+
+
+def string_words(code, base, start, size):
+    """Offsets (from start, in words) of the string literals an ADR in [start, start+size) points at, each up to
+    and including the word that holds its terminating zero byte. armcc keeps such strings in the function's
+    symbol, so a zero word that ends one is not padding."""
+    out = set()
+    end = start + size
+    for off in range(0, size - size % 4, 4):
+        t = adr_target(word(code, base, start + off), start + off)
+        if t is None or not start <= t < end:
+            continue
+        nul = t
+        while nul < end and code[nul - base] != 0:
+            nul += 1
+        if nul < end:
+            out.update(range((t - start) // 4, (nul - start) // 4 + 1))
+    return out
+
+
 def vfp_literal(w):
     """VLDR from a PC-relative address (a float or double constant)."""
     return (w >> 28) != 0xF and (w & 0x0F3F0E00) == 0x0D1F0A00
@@ -73,13 +100,16 @@ def code_size(code, base, start, size):
     The literal pool at the end is left out when only integer loads (LDR) read it, and kept
     when a VLDR reads a word of it. This is armcc 5.04's rule: it predicts the symbol size of all
     289 functions compiled so far (OoT3D's matched C, the N64 game's z_lib.c and src/).
+    A string literal an ADR points at stays in the symbol up to its terminating zero byte, even when
+    that byte is alone in the last word (0x5F3160's "disabled_ani").
     """
     pool = pool_words(code, base, start, size)
+    strings = string_words(code, base, start, size)
     n = size // 4
-    while n > 1 and (n - 1) not in pool and word(code, base, start + (n - 1) * 4) in (0, NOP):
+    while n > 1 and (n - 1) not in pool | strings and word(code, base, start + (n - 1) * 4) in (0, NOP):
         n -= 1
     k = n  # the pool, with any zero word aligning it (andeq r0, r0, r0 is never armcc's code)
-    while k > 1 and ((k - 1) in pool or word(code, base, start + (k - 1) * 4) == 0):
+    while k > 1 and (k - 1) not in strings and ((k - 1) in pool or word(code, base, start + (k - 1) * 4) == 0):
         k -= 1
     for off in range(k):
         w = word(code, base, start + off * 4)
