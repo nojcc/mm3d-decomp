@@ -1,0 +1,72 @@
+// The class whose vtable address point is 0x63C030 (header at 0x63C028). No assert string and no
+// zeldaret counterpart name it, so the names here are placeholders (docs/grezzo_classes.md).
+// The base class, whose destructor is 0x1421B8, is not declared yet: these two methods do not call it.
+#ifndef MM3D_CLASS_0063C030_H
+#define MM3D_CLASS_0063C030_H
+
+#include "global.h"
+
+struct Unk63C030;
+
+// The object at +0x94. The method at 0x5EEA20 calls its virtual at +0x10.
+struct Unk63C030Child {
+    virtual void vfunc_00();
+    virtual void vfunc_04();
+    virtual void vfunc_08();
+    virtual void vfunc_0C();
+    virtual void vfunc_10();
+};
+
+// The argument of the method at 0x5EEA08. It calls this object's virtual at +0x10.
+struct Unk63C030Visitor {
+    virtual void vfunc_00();
+    virtual void vfunc_04();
+    virtual void vfunc_08(Unk63C030* obj); // 0x5EED7C calls this slot
+    virtual void vfunc_0C();
+    virtual void vfunc_10(Unk63C030* obj);
+};
+
+// Slots in order. The destructor (slot 0, 0x5EED1C) is the key function and is not defined in
+// this header's user yet, so the vtable is not emitted.
+struct Unk63C030 {
+    virtual ~Unk63C030();                                 // [0] 0x5EED1C, [1] 0 (--vfe removed the deleting one)
+    virtual void FUN_005eea08(Unk63C030Visitor* visitor); // [2] 0x5EEA08
+    virtual void vfunc_0C();                              // [3] 0x5EE63C
+    virtual void vfunc_10();                              // [4] 0x610A78
+    virtual void vfunc_14();                              // [5] 0: --vfe removed it
+    virtual void vfunc_18();                              // [6] 0x610A80
+    virtual void vfunc_1C(MtxF* mtx);                     // [7] 0x5EED6C
+    virtual void vfunc_20();                              // [8] 0: --vfe removed it
+    virtual void FUN_005ee47c(Vec3f* v);                  // [9] 0x5EE47C
+    virtual void vfunc_28();                              // [10] 0x5EED94
+    virtual void vfunc_2C();                              // [11] 0x5EEA5C
+    virtual void vfunc_30();                              // [12] 0x5EEA20
+    virtual void vfunc_34();                              // [13] 0x5EE720
+
+    // Not slots of this vtable. 0x5EED7C and 0x5EED3C sit in the base vtable at 0x63C094.
+    void FUN_005eed7c(Unk63C030Visitor* visitor); // 0x5EED7C
+    void buildScaled();                           // 0x5EED3C
+
+    /* 0x04 */ char unk_04[0x8];
+    /* 0x0C */ Vec3f unk_0C;
+    /* 0x18 */ MtxF unk_18;
+    /* 0x48 */ MtxF unk_48;
+    /* 0x78 */ Vec3f unk_78;
+    /* 0x84 */ Vec3f unk_84;
+    /* 0x90 */ char unk_90[4];
+    /* 0x94 */ Unk63C030Child* unk_94;
+    /* 0x98 */ Vec3f unk_98; // three words copied through core registers
+    /* 0xA4 */ MtxF unk_A4;
+    /* 0xD4 */ MtxF unk_D4;
+    /* 0x104 */ MtxF unk_104;
+    /* 0x134 */ char unk_134[0x114];
+    /* 0x248 */ u32 unk_248;
+};
+
+extern "C" {
+void FUN_001ee5ac(MtxF* dest, MtxF* src, Vec3f* scale); // 0x1EE5AC
+void FUN_0021b640(MtxF* dest, MtxF* mf, MtxF* src);     // 0x21B640
+void FUN_001c7f54(MtxF* dest, Vec3f* v, MtxF* src);     // 0x1C7F54
+}
+
+#endif

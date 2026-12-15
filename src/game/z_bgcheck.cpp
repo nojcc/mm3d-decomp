@@ -6,6 +6,8 @@
  * `bound > pos` (mm: `pos < bound`), the order MM3D compares them in. SurfaceType_IsIgnoredByProjectiles, FUN_002367bc
  * and SurfaceType_IsFloorConveyor return the flag test directly (FUN_002367bc is mm's SurfaceType_IsIgnoredByEntities;
  * the game has two copies of its code); mm keeps it in a u32 first, which compiles to ANDS.
+ * FUN_001f54f0 (mm's SurfaceType_IsFloorDekuFlower) does the same with vtxData[1] bit 0x4000 (mm's flags_vIB).
+ * The shape is shared, so the symbol is FUN_.
  * SurfaceType_GetData inlines BgCheck_GetCollisionHeader, as MM3D does; the surface-type getters that call it out of
  * line are in z_bgcheck_2.cpp.
  */
@@ -215,6 +217,13 @@ s32 FUN_002367bc(CollisionContext* colCtx, CollisionPoly* poly, s32 bgId) {
         return true;
     }
     return !!(poly->vtxData[0] & 0x4000);
+}
+
+s32 FUN_001f54f0(CollisionContext* colCtx, CollisionPoly* poly, s32 bgId) {
+    if (BgCheck_GetCollisionHeader(colCtx, bgId) == NULL) {
+        return true;
+    }
+    return !!(poly->vtxData[1] & 0x4000);
 }
 
 s32 SurfaceType_IsIgnoredByProjectiles(CollisionContext* colCtx, CollisionPoly* poly, s32 bgId) {

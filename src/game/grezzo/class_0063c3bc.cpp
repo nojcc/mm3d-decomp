@@ -1,0 +1,32 @@
+/* armcc 5.04 b82 matched TU. */
+/* Grezzo's class at vtable 0x63C3BC. No assert string names the file, so the name is a placeholder
+ * (docs/grezzo_classes.md). No zeldaret counterpart. The destructor is not defined here, so this
+ * file does not emit the vtable. */
+#include "grezzo/class_0063c3bc.h"
+
+#ifdef NON_MATCHING
+// 17 words off. The game tests index 3, then 1, then 2, and stores the three stack words
+// separately. armcc folds the zeros and writes them with one stm.
+void Unk63C3BC::vfunc_28(s32 index, s32 arg) {
+    s32 id = 9;
+    s32 a = 0;
+    s32 c = 0;
+
+    if (index == 3) {
+        id = 0;
+    } else if (index == 1) {
+        a = -1;
+    } else if (index == 2) {
+        c = 1;
+    }
+    UiWidget_SetMessage(this, slots[index], arg, id, a, 1, c);
+}
+#endif
+
+void Unk63C3BC::vfunc_20() {
+    if (widget != NULL) {
+        UiWidget_SetLayout(widget, layout);
+        widget = NULL;
+        layout = NULL;
+    }
+}

@@ -12,10 +12,11 @@
  * PlayerAnimation_PlayOnceSetSpeed with gPlayerAnim_al_yareyare). EnTest3_HandleTalk_LookAtPeephole: csId is an s8
  * (mm's s16), ACTOR_OBJ_NOZOKI is MM3D's id, CutsceneManager_Queue takes MM3D's second argument 1, and mm's
  * `play->msgCtx.msgMode = MSGMODE_PAUSED` is FUN_00606b1c(MessageMgr_Get()->window, 1). EnTest3_HandleTalk_Event is
- * inlined there and kept out of line.
- * EnTest3_SetupTalk_CutsceneCheck uses the same MM3D ids and calls (ACTOR_BG_IKNV_OBJ, CutsceneManager_Queue's 1,
- * FUN_00606b1c for MSGMODE_PAUSED). EnTest3_MoveTowardNextPoint takes MM3D's fourth argument, the schedule's
- * output (or NULL): when Kafei is already at the path's first point and the result is
+ * inlined there and kept out of line. FUN_004b1310 (mm's EnTest3_HandleTalk_Done) returns 1 when the text state is
+ * TEXT_STATE_DONE; the list paired 0x4B1310 with EnTest3_HandleTalk_Closing, which is FUN_00472580
+ * (TEXT_STATE_CLOSING). EnTest3_SetupTalk_CutsceneCheck uses the same MM3D ids and calls (ACTOR_BG_IKNV_OBJ,
+ * CutsceneManager_Queue's 1, FUN_00606b1c for MSGMODE_PAUSED). EnTest3_MoveTowardNextPoint takes MM3D's fourth
+ * argument, the schedule's output (or NULL): when Kafei is already at the path's first point and the result is
  * KAFEI_SCH_WALKING_TO_BRIDAL_DRESS, MM3D turns him along the path (player.yaw, then shape, world and home rot.y),
  * zeroes sKafeiControlStickMagnitude, copies world.rot.y to sKafeiControlStickAngle and returns true (mm has none
  * of this); those two file statics are PlayState fields in MM3D (0xCD48, 0xCD4C).
@@ -88,6 +89,13 @@ s32 EnTest3_SetupTalk_NextMessage(EnTest3* self, PlayState* play) {
         FUN_00228fcc(&self->player.skelAnime, play, PLAYER_ANIM_AL_YAREYARE, PLAYER_ANIM_ADJUSTED_SPEED);
     }
     return false;
+}
+
+s32 FUN_004b1310(EnTest3* self, PlayState* play) {
+    if (Message_GetState(&play->msgCtx) == TEXT_STATE_DONE) {
+        return 1;
+    }
+    return 0;
 }
 
 s32 EnTest3_HandleTalk_Event(EnTest3* self, PlayState* play) {

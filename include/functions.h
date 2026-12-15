@@ -599,6 +599,8 @@ void FUN_001f4fec(struct Actor* actor, struct PlayState* play, void* arg2, s32 a
 // array, which oot3d documents as the CMB managers; its callers build a model (0x1FD6F4) or a skeleton from it.
 void* ZARInfo_GetCMBByIndex(ZARInfo* zarInfo, s32 index, u8 arg2); // 0x1F59F0
 void* FUN_001987e0(ZARInfo* zarInfo, s32 index);                   // 0x1987E0 oot3d's ZARInfo::GetQDBByIndex
+// The same count test for filetypeMap[9], returning unk_80[index]. Not GetQDBByIndex (that slot is [12], at 0x8C).
+void* FUN_0019880c(ZARInfo* zarInfo, s32 index); // 0x19880C
 // The archive's material animation (CMAB) of file index, or NULL past the type's file count (zeldaret/oot3d's
 // ZARInfo_GetCMABByIndex: the type index at +0x34, the resources at +0x70).
 struct CmabResource* ZARInfo_GetCMABByIndex(ZARInfo* zarInfo, s32 index); // 0x1F269C
@@ -951,6 +953,12 @@ void FUN_00156b1c(char* self);                // 0x156B1C
 void* FUN_001b8b28(void* p);                  // 0x1B8B28: clears three words, returns p
 struct AnimTargetMgr* FUN_001ccdb4(void);     // 0x1CCDB4: returns the pointer at 0x6A3A48
 void FUN_005d4ad4(char* self);                // 0x5D4AD4
+/* Called from several of Grezzo's classes in include/grezzo/. */
+void FUN_005fd750(void* self); // 0x5FD750: the shared setup the classes at 0x63C138, 0x63C1C8 and 0x63C228 call first
+void* UiLayout_FindPlayer(void* layout, const char* name);                                // 0x151270
+void* UiLayout_FindAnim(void* layout, const char* name);                                  // 0x169CF4
+void UiAnimPlayer_Play(void* player, void* anim, s32 mode, f32 frame);                    // 0x191EAC
+void UiWidget_SetMessage(void* self, void* widget, s32 arg, s32 id, s32 a, s32 b, s32 c); // 0x169170
 
 #ifdef __cplusplus
 }
