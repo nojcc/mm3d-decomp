@@ -118,7 +118,9 @@ REMOVED = load_removed()
 def load_vtable_zeros():
     """Virtual functions armlink removed with --vfe (no call through their vtable slot reaches them): the game's
     vtable has 0 in their slot. symbols/vtable_zeros.csv names them, with the vtable and the evidence. A placed
-    vtable's relocation to one is resolved to 0; a reference from placed code stops the build."""
+    vtable's relocation to one is resolved to 0; a reference from placed code stops the build. When the C defines
+    one (a class's deleting destructor, D0, which armcc emits with every virtual destructor), its section is
+    discarded, as armlink did."""
     path = ROOT / "symbols" / "vtable_zeros.csv"
     if not path.exists():
         return set()
@@ -485,6 +487,7 @@ def c_functions(obj_paths, functions, names, unit_names=None, context=None, data
     removed = set()
     unit_names = unit_names or {}
     undefined = set()
+    zeroed = set()  # defined here, but --vfe removed them (symbols/vtable_zeros.csv)
     for obj in obj_paths:
         e = Elf.load(obj)
         syms = list(e.symbols())
@@ -525,6 +528,9 @@ def c_functions(obj_paths, functions, names, unit_names=None, context=None, data
                     "%s: section %s must hold exactly one function at offset 0" % (obj.relative_to(ROOT), s["name"])
                 )
             name = funcs[0]["name"]
+            if name in VTABLE_ZEROS:
+                zeroed.add(name)
+                continue  # removed by --vfe: discarded, and its vtable slot resolves to 0 (write_base_and_script)
             if name in REMOVED:
                 removed.add(name)
                 continue  # armlink's unused-section removal: the game has no copy (symbols/removed.csv)
@@ -583,7 +589,7 @@ def c_functions(obj_paths, functions, names, unit_names=None, context=None, data
     for a, b in zip(bss, bss[1:]):
         if a[0] + a[3] > b[0]:
             raise BuildError("%s (%08x-%08x) overlaps %s (%08x)" % (a[4], a[0], a[0] + a[3], b[4], b[0]))
-    return placed, data, undefined - defined - removed, undefined & removed, ctx
+    return placed, data, (undefined - defined - removed) | zeroed, undefined & removed, ctx
 
 
 def write_base_and_script(
@@ -625,7 +631,7 @@ def write_base_and_script(
     for addr, obj, sec, _size, _name in context:
         # NON_MATCHING context: at its address for the references to it, but never written to the image
         lines.append("  .x_%08x 0x%08x (NOLOAD) : { %s(%s) }" % (addr, addr, os.path.relpath(obj, BUILD), sec))
-    removed = "".join(" *(i.%s)" % n for n in sorted(REMOVED))
+    removed = "".join(" *(i.%s)" % n for n in sorted(REMOVED | VTABLE_ZEROS))
     lines.append("  /DISCARD/ : { *(.ARM.exidx*) *(.debug*) *(.comment) *(.arm_vfe_header)%s }" % removed)
     lines.append("}")
     # absolute addresses for everything the C refers to

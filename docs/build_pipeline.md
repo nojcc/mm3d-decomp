@@ -194,7 +194,8 @@ Two more kinds of data section come from C++ ([`compiler.md`](./compiler.md#func
   resolved by its mangled name in `symbols/functions.csv`. A slot the game has as 0 is a virtual armlink
   removed with `--vfe`, because no call through that slot reaches it: `symbols/vtable_zeros.csv` names it
   with the vtable and the evidence, `code.ld` gives it address 0, and placed code that calls it stops the
-  build. A destructor's base-object name (`D2`) is a zero-size alias of the complete destructor (`D1`) in
+  build. A virtual destructor makes armcc emit a deleting destructor (`D0`) as well; when the game's slot for
+  it is 0, it is listed there too, and its section is discarded rather than placed. A destructor's base-object name (`D2`) is a zero-size alias of the complete destructor (`D1`) in
   the same section, and the section is placed under `D1`'s name.
 
 ## NON_MATCHING context
