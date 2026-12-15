@@ -80,11 +80,11 @@ stale.
 | Tier | Functions | Code bytes |
 |---|---|---|
 | named | 45 | 3942 |
-| internal | 11 | 1226 |
-| unknown | 198 | 17618 |
+| internal | 12 | 1240 |
+| unknown | 197 | 17604 |
 | **all Thumb** | **254** | **22786** |
 
-Confirmed library (named and internal): **56 of 254** Thumb functions, 5168 of 22786 code bytes. Still unknown: **198**.
+Confirmed library (named and internal): **57 of 254** Thumb functions, 5182 of 22786 code bytes. Still unknown: **197**.
 
 ### ARM functions
 
@@ -161,6 +161,7 @@ Confirmed library (named and internal): **56 of 254** Thumb functions, 5168 of 2
 | `0x0010142c` | 8 | 1 Thumb runtime | Two-instruction wrapper calling std::terminate; its only reference is as the fallback new-handler inside operator new at 0x302688. |
 | `0x00102c18` | 20 | 1 Thumb runtime | `__rw::__rw_exception::__rw_exception`: Runs the std::exception ctor, then sets a vtable whose what() returns the +4 string and clears that string pointer. |
 | `0x00103190` | 12 | 1 Thumb runtime | `std::exception::exception`: Only stores a vtable pointer; called first by the Rogue Wave exception ctor. |
+| `0x001033ae` | 14 | 1 Thumb runtime |  |
 
 ### Unknown
 
@@ -255,7 +256,6 @@ Confirmed library (named and internal): **56 of 254** Thumb functions, 5168 of 2
 | `0x001032bc` | 72 | 1 ARM game, 1 Thumb game |  |
 | `0x00103304` | 156 | 1 ARM game |  |
 | `0x001033a0` | 14 | 1 Thumb game | Destructor that frees the data pointer at +0 of a vector-like holder; used for the locale implementation's facet array. |
-| `0x001033ae` | 14 | 1 Thumb runtime |  |
 | `0x001033bc` | 8 | 1 Thumb game | Returns &data[i] for a word array (data at +0); identical to 0x302cd0. |
 | `0x001033c4` | 128 | 1 Thumb game | Resizes the catalog table: allocates new 8-byte elements, copy-constructs old ones, default-fills the rest, frees the old array. |
 | `0x00103444` | 20 | 1 Thumb game |  |
