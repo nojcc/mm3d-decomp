@@ -155,3 +155,17 @@ footer.site p { max-width: 52em; }
   .hero-figure { font-size: 48px; }
   td.addr, th:first-child { display: none; }
 }
+
+/* treemap of the code by source file (site.js draws it) */
+.treemap-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 0 0 10px; }
+.treemap-filter input { font: inherit; padding: 6px 8px; min-width: 16em; border: 1px solid var(--border);
+  border-radius: 6px; background: var(--surface); color: var(--text); }
+.treemap-filter .sub { margin: 0; }
+.treemap-wrap { position: relative; border-radius: 6px; overflow: hidden; }
+canvas.treemap { display: block; width: 100%; }
+.treemap-wrap .tooltip { white-space: nowrap; }
+.tm-done { background: linear-gradient(135deg, rgb(73, 192, 106), rgb(23, 142, 56)); }
+.tm-part { background: linear-gradient(90deg, rgb(30, 80, 150), rgb(70, 170, 240)); width: 36px; }
+.tm-none { background: linear-gradient(135deg, rgb(86, 86, 90), rgb(36, 36, 40)); }
+h3 { font-size: 16px; margin: 28px 0 4px; }
+.chart-wrap.small { max-width: 560px; }
