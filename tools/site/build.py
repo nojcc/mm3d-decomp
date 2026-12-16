@@ -467,7 +467,7 @@ def index_body(h, points, cells, leaves, repo):
     return """
 <section class="intro">
   <p class="eyebrow">The Legend of Zelda: Majora's Mask 3D &middot; Nintendo 3DS</p>
-  <h1>Rebuilding Majora's Mask 3D's code in C, one function at a time.</h1>
+  <h1>Rebuilding Majora's Mask 3D's code in C.</h1>
   <p class="lead">The game shipped as machine code only. This project writes C that, put through the
   same compiler Grezzo used, produces the very same bytes as the original game. Each function that
   does is <em>decompiled</em>: its code can now be read, understood and changed.</p>
