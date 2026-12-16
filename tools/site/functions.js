@@ -11,6 +11,11 @@
   var count = document.getElementById("count");
   var more = document.getElementById("more");
   var rows = [], sources = [], shown = [], limit = PAGE;
+  // from the treemap: one source file (?unit=src/<path>, without the extension) or an address range (?from=&to=)
+  var params = new URLSearchParams(location.search);
+  var unit = params.get("unit"), from = params.get("from"), to = params.get("to");
+  var scope = document.getElementById("scope");
+  function stem(p) { return p.replace(/\.[^./]*$/, ""); }
 
   function hex(n) { return n.toString(16).padStart(8, "0"); }
 
@@ -63,7 +68,10 @@
   function apply() {
     var term = q.value.trim().toLowerCase().replace(/^0x/, "");
     var st = status.value;
+    var lo = from ? parseInt(from, 16) : -1, hi = to ? parseInt(to, 16) : -1;
     shown = rows.filter(function (r) {
+      if (unit && (r[6] < 0 || stem(sources[r[6]]) !== unit)) return false;
+      if (lo >= 0 && (r[0] < lo || r[0] >= hi || r[6] >= 0)) return false;
       if (st !== "" && r[4] !== +st) return false;
       if (!term) return true;
       return r[1].toLowerCase().indexOf(term) >= 0 || hex(r[0]).indexOf(term) >= 0;
@@ -84,6 +92,8 @@
   }
   function toUrl() {
     var p = new URLSearchParams();
+    if (unit) p.set("unit", unit);
+    if (from && to) { p.set("from", from); p.set("to", to); }
     if (q.value) p.set("q", q.value);
     if (status.value) p.set("status", status.value);
     if (sort.value !== "address") p.set("sort", sort.value);
@@ -101,6 +111,12 @@
   fetch("data/functions.json").then(function (r) { return r.json(); }).then(function (d) {
     rows = d.rows;
     sources = d.sources;
+    if (scope && (unit || (from && to))) {
+      scope.hidden = false;
+      scope.firstChild.textContent = unit
+        ? "Showing the functions of " + unit + ". "
+        : "Showing the functions from 0x" + from.toUpperCase() + " to 0x" + to.toUpperCase() + " not yet in a source file. ";
+    }
     apply();
   }).catch(function () {
     count.textContent = "Could not load data/functions.json.";

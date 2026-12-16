@@ -12,7 +12,8 @@ config/us/functions.csv and names from symbols/functions.csv, joined to the repo
 name as tools/checks/text_coverage.py does.
 
 Writes:
-  index.html           the landing page: what the project is, progress, history, code map
+  index.html           the landing page: what the project is, progress, history, a treemap of the
+                       code by source file, and the code in address order
   functions.html       every function in .text, searchable, with its status
   data/functions.json  the rows functions.html searches
   data/progress.json   the headline and the history, for anyone who wants the numbers
@@ -149,9 +150,12 @@ def functions(report, rows, names, mangled=None):
     """Every func piece with its name, status and (if decompiled) its source file."""
     mangled = mangled or {}
     source = {}
+    unit = {}
     for u in report["units"]:
         src = (u.get("metadata") or {}).get("source_path")
         for f in u.get("functions", []):
+            if src:
+                unit[f["name"]] = src
             if src and f.get("fuzzy_match_percent") == 100.0:
                 source[f["name"]] = src
     out = []
@@ -175,6 +179,7 @@ def functions(report, rows, names, mangled=None):
                 thumb=r["thumb"],
                 status=status,
                 source=source.get(sym),
+                unit=unit.get(sym),
             )
         )
     return out
@@ -198,6 +203,43 @@ def code_map(rows, funcs, lo, hi):
                 done[i] += end - a
             a = end
     return [[lo + i * CELL, total[i], done[i]] for i in range(n)]
+
+
+def treemap_units(report, lo, hi):
+    """One entry per unit of the report, for the treemap: [path, category, code bytes, matched code bytes,
+    first address, end address]. A unit with a source file is shown by its path (src/ and the extension left
+    out); code in no source file yet is the report's asm/text_<address> units, one per 64 KB of .text and
+    category, shown as "<category>/not in a source file yet" with its address range. Units with no code are
+    left out. The areas must add up to the report's code: a unit missed here would shrink the map unseen."""
+    out = []
+    for u in report["units"]:
+        m = u.get("measures", {})
+        total = int(m.get("total_code", 0))
+        if not total:
+            continue
+        meta = u.get("metadata") or {}
+        cats = meta.get("progress_categories") or ["game"]
+        src = meta.get("source_path")
+        if src:
+            path = os.path.splitext(src)[0]
+            path = path[4:] if path.startswith("src/") else path
+            a, b = 0, 0
+        else:
+            name = u["name"]
+            try:
+                a = int(name.rsplit("_", 1)[1], 16)
+            except (IndexError, ValueError):
+                a = lo
+            b = min(hi, (a & ~0xFFFF) + 0x10000)
+            path = "%s/not in a source file yet" % cats[0]
+        out.append([path, cats[0], total, int(m.get("matched_code", 0)), a, b])
+    whole = int(report["measures"].get("total_code", 0))
+    if sum(u[2] for u in out) != whole:
+        raise ValueError(
+            "treemap: the units add up to %d bytes of code, the report to %d" % (sum(u[2] for u in out), whole)
+        )
+    out.sort(key=lambda u: -u[2])
+    return out
 
 
 # ---- outputs ----
@@ -341,7 +383,7 @@ def map_svg(cells):
     return "".join(parts)
 
 
-def index_body(h, points, cells, repo):
+def index_body(h, points, cells, units, repo):
     rows = "".join(
         '<tr><td>%s</td><td class=num>%s</td><td class=num>%s</td><td><a href="https://github.com/%s/commit/%s">%s</a></td></tr>'
         % (
@@ -366,6 +408,7 @@ def index_body(h, points, cells, repo):
                 for p in points
             ],
             "cells": cells,
+            "units": units,
         },
         separators=(",", ":"),
     )
@@ -401,8 +444,23 @@ def index_body(h, points, cells, repo):
 
 <section class="card">
   <h2>Map of the code</h2>
-  <p class="sub">The game's executable code in address order, %(cells)s squares of 4 KB each. The more of a square's code is decompiled, the stronger its blue (key below).</p>
-  <div class="chart-wrap">%(map)s<div class="tooltip" hidden></div></div>
+  <p class="sub">Each rectangle is one source file, sized by its bytes of code. Code that isn't in a source file
+  yet is shown in blocks of 64 KB of addresses. Hover for details; click a rectangle to list its functions.</p>
+  <form class="treemap-filter" onsubmit="return false">
+    <label>Filter <input type="search" id="tm-q" placeholder="e.g. camera &lt;70%% &gt;10kb" autocomplete="off"
+      aria-describedby="tm-help"></label>
+    <span class="sub" id="tm-help">A name, a share decompiled (&lt;70%%, &gt;10%%) and a size (&gt;10kb, &lt;2kb), in any order.</span>
+  </form>
+  <div class="treemap-wrap"><canvas class="treemap" role="img" aria-label="Treemap of the game's code by source file, %(units)s rectangles"></canvas><div class="tooltip" hidden></div></div>
+  <ul class="legend">
+    <li><span class="swatch tm-done"></span>Fully decompiled</li>
+    <li><span class="swatch tm-part"></span>Partly decompiled (brighter is more)</li>
+    <li><span class="swatch tm-none"></span>Not decompiled yet</li>
+  </ul>
+
+  <h3>By address</h3>
+  <p class="sub">The same code in address order, %(cells)s squares of 4 KB each. The more of a square's code is decompiled, the stronger its blue.</p>
+  <div class="chart-wrap small">%(map)s<div class="tooltip" hidden></div></div>
   <ul class="legend">
     <li><span class="swatch m0"></span>None</li>
     <li><span class="swatch m1"></span>Up to 25%%</li>
@@ -453,6 +511,7 @@ def index_body(h, points, cells, repo):
         rows=rows,
         map=map_svg(cells),
         cells=num(len(cells)),
+        units=num(len(units)),
         repo=html.escape(repo),
         data=data.replace("</", "<\\/"),
     )
@@ -480,6 +539,7 @@ def functions_body(h, repo):
       <option value="name">Name</option>
     </select></label>
   </form>
+  <p class="sub" id="scope" hidden>Showing&hellip; <a href="functions.html">Show all functions</a></p>
   <p class="sub" id="count" aria-live="polite">Loading&hellip;</p>
   <table class="functions">
     <thead><tr><th>Address</th><th>Name</th><th class="num">Size (bytes)</th><th>Status</th></tr></thead>
@@ -507,6 +567,7 @@ def build(out, root=ROOT, repo=None):
         # an uncommitted report: show it as the latest point
         points.append(dict(commit="HEAD", date="(uncommitted)", subject="working tree", **h))
     cells = code_map(rows, funcs, lo, hi)
+    units = treemap_units(report, lo, hi)
 
     if os.path.isdir(out):
         shutil.rmtree(out)
@@ -521,7 +582,9 @@ def build(out, root=ROOT, repo=None):
 
     write(
         "index.html",
-        page("Majora's Mask 3D decompilation", index_body(h, points, cells, repo), repo, "index.html", ["site.js"]),
+        page(
+            "Majora's Mask 3D decompilation", index_body(h, points, cells, units, repo), repo, "index.html", ["site.js"]
+        ),
     )
     write(
         "functions.html",
@@ -533,12 +596,13 @@ def build(out, root=ROOT, repo=None):
             ["functions.js"],
         ),
     )
-    sources = sorted({f["source"] for f in funcs if f["source"]})
+    sources = sorted({f["source"] for f in funcs if f["source"]} | {f["unit"] for f in funcs if f["unit"]})
+    index = {s: i for i, s in enumerate(sources)}
     write(
         "data/functions.json",
         json.dumps(
             {
-                "columns": ["address", "name", "code", "thumb", "status", "source"],
+                "columns": ["address", "name", "code", "thumb", "status", "source", "unit"],
                 "sources": sources,
                 "rows": [
                     [
@@ -547,7 +611,8 @@ def build(out, root=ROOT, repo=None):
                         f["code"],
                         int(f["thumb"]),
                         f["status"],
-                        sources.index(f["source"]) if f["source"] else -1,
+                        index[f["source"]] if f["source"] else -1,
+                        index[f["unit"]] if f["unit"] else -1,
                     ]
                     for f in funcs
                 ],

@@ -111,3 +111,26 @@ def test_headline_is_the_game_category():
     h = site.headline(report)
     assert h["total_code"] == 80 and h["matched_code_percent"] == 12.5
     assert h["apart"] == [dict(name="Runtime", total_code=20)]
+
+
+def test_treemap_units_cover_the_code(built):
+    out, report = built
+    index = read(out, "index.html")
+    blob = re.search(r'<script type="application/json" id="site-data">(.*?)</script>', index, re.S).group(1)
+    units = json.loads(blob)["units"]
+    assert sum(u[2] for u in units) == int(report["measures"]["total_code"])
+    assert all(0 <= u[3] <= u[2] for u in units)
+    assert [u[2] for u in units] == sorted((u[2] for u in units), reverse=True)
+
+
+def test_treemap_units_refuse_a_short_total():
+    report = dict(
+        measures=dict(total_code="100"),
+        units=[
+            dict(
+                name="src/a", measures=dict(total_code="60", matched_code="60"), metadata=dict(source_path="src/a.cpp")
+            )
+        ],
+    )
+    with pytest.raises(ValueError):
+        site.treemap_units(report, 0x100000, 0x200000)
