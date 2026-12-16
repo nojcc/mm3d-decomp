@@ -93,7 +93,7 @@ void BgIknvObj_Destroy(Actor* thisx, PlayState* play) {
 void BgIknvObj_UpdateWaterwheel(BgIknvObj* self, PlayState* play) {
     if (CHECK_WEEKEVENTREG(WEEKEVENTREG_IKANA_SPRING_RESTORED)) {
         self->dyna.actor.shape.rot.z -= 200;
-        Actor_PlaySeq_FlaggedMusicBoxHouse(&self->dyna.actor);
+        FUN_004b1588(&self->dyna.actor);
         Actor_PlaySfx_Flagged(&self->dyna.actor, NA_SE_EV_WOOD_WATER_WHEEL);
     }
 

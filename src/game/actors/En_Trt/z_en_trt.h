@@ -75,7 +75,7 @@ void EnTrt_TalkToShopkeeper(EnTrt* self, PlayState* play);           // 0x26AFF8
 void EnTrt_LookToShelf(EnTrt* self, PlayState* play);                // 0x2BB31C
 void EnTrt_OpenThenCloseEyes(EnTrt* self);                           // 0x26B104
 void EnTrt_OpenEyesThenSetToBlink(EnTrt* self);                      // 0x548A60
-void EnTrt_OpenEyes2(EnTrt* self);                                   // 0x26B0E8
+void FUN_0026b0e8(EnTrt* self);                                      // 0x26B0E8: mm's EnTrt_OpenEyes2
 void FUN_0026acb0(EnTrt* self, PlayState* play);                     // 0x26ACB0
 void EnTrt_StartRedPotionConversation(EnTrt* self, PlayState* play); // 0x2ED8A4
 void EnTrt_SetupItemGiven(EnTrt* self, PlayState* play);             // 0x2ED3A0
@@ -107,7 +107,7 @@ void FUN_002470f0(EnTrt* self, PlayState* play);                 // 0x2470F0
 void EnTrt_StartShopping(PlayState* play, EnTrt* self);             // 0x331B80
 void EnTrt_LookToShopkeeperFromShelf(EnTrt* self, PlayState* play); // 0x20EB34
 void EnTrt_PositionSelectedItem(EnTrt* self);                       // 0x3B563C
-void EnTrt_EyesClosed(EnTrt* self);                                 // 0x26B174
+void FUN_0026b174(EnTrt* self);                                     // 0x26B174: mm's EnTrt_EyesClosed
 void EnTrt_BeginInteraction(EnTrt* self, PlayState* play);          // 0x247134
 void EnTrt_IdleSleeping(EnTrt* self, PlayState* play);              // 0x2ED5CC
 void EnTrt_PayForMushroom(EnTrt* self, PlayState* play);            // 0x5489F4

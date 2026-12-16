@@ -42,7 +42,7 @@ void func_80B7F034(BgIkanaBlock* self, PlayState* play) {
     }
     if (func_80B7EEB4(self, play)) {
         FUN_004e9810(play, &play->colCtx.dyna, self->dyna.bgId);
-        self->dyna.actor.draw = func_80B7F564;
+        self->dyna.actor.draw = FUN_004c7d90;
         self->unk_22B = 0;
         self->unk_22C &= ~7;
         self->unk_22C |= 1;

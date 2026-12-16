@@ -49,7 +49,10 @@ typedef struct Camera {
     /* 0x114 */ float atLerpStepScale;
     /* 0x118 */ float focalActorFloorHeight;
     /* 0x11C */ Vec3f floorNorm;
-    /* 0x128 */ char unk_128[0x2E];
+    /* 0x128 */ char unk_128[0x20];
+    /* 0x148 */ Vec3s inputDir;
+    /* 0x14E */ Vec3s camDir;
+    /* 0x154 */ int16_t status;  // CAM_STATUS_*
     /* 0x156 */ int16_t setting; // an index of sCameraSettings
     /* 0x158 */ int16_t mode;    // an index of the setting's cameraModes
     /* 0x15A */ char unk_15A[0x2];

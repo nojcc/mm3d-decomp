@@ -30,4 +30,11 @@ void func_809AD084(EnEncount3* self, PlayState* play) {
         }
     }
 }
+
+void func_809AD1EC(EnEncount3* self, PlayState* play) {
+    if (self->unk174 < 0.002f) {
+        play->unk_CE04 = false;
+        Actor_Kill(&self->actor);
+    }
+}
 }

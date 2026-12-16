@@ -35,11 +35,6 @@ void* FUN_00177c74(void* self) {
     return self;
 }
 
-void* FUN_001ca5ac(void* self) {
-    FUN_00155014(self);
-    return self;
-}
-
 void* FUN_005d4ae4(void* self) {
     FUN_005d4ad4((char*)self);
     return self;

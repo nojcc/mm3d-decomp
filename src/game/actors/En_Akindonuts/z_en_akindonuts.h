@@ -12,6 +12,7 @@ extern "C" {
 #define ENAKINDONUTS_GET_3(thisx) ((thisx)->params & 3)
 
 #define ENAKINDONUTS_3_2 2
+#define ENAKINDONUTS_ANIM_0 0
 #define ENAKINDONUTS_ANIM_2 2
 #define ENAKINDONUTS_ANIM_3 3
 #define ENAKINDONUTS_ANIM_4 4

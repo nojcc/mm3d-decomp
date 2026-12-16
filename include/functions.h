@@ -43,9 +43,9 @@ void* func_003B9C2C(struct Actor* actor, struct PlayState* play, s32 arg2, s32 a
 void FUN_00222064(struct Actor* actor, struct PlayState* play, SkelAnime* skelAnime, s32 arg3, s32 arg4, s32 arg5,
                   s32 arg6, s32 arg7); // 0x222064
 // MM3D's: frees the model func_003B9C2C made and clears the pointer; Destroy calls it. Mm has no counterpart.
-void func_0048E654(void** model);                             // 0x48E7AC
-void Actor_PlaySeq_FlaggedMusicBoxHouse(struct Actor* actor); // 0x4B1588
-void Actor_SetFocus(struct Actor* actor, f32 height);         // 0x3C3C4C
+void func_0048E654(void** model);                     // 0x48E7AC
+void FUN_004b1588(struct Actor* actor);               // 0x4B1588
+void Actor_SetFocus(struct Actor* actor, f32 height); // 0x3C3C4C
 void ActorShape_Init(ActorShape* shape, f32 yOffset, ActorShadowFunc shadowDraw, f32 shadowScale);
 void ActorShadow_Draw(struct Actor* actor, struct Lights* lights, struct PlayState* play, s32 arg3, Color_RGBA8* color);
 void func_800BBFB0(struct PlayState* play, Vec3f* position, f32 arg2, s32 arg3, s16 arg4, s16 scaleStep,
@@ -190,22 +190,26 @@ void Cutscene_ActorTranslateAndYaw(struct Actor* actor, struct PlayState* play, 
 void Actor_PlaySfx(struct Actor* actor, u32 sfxId); // 0x226000: MM3D's sound ids are wider than the N64 game's u16
 void Actor_PlaySfx_FlaggedCentered2(struct Actor* actor, u32 sfxId); // 0x472804
 void Audio_PlaySfx_AtPos(Vec3f* pos, u32 sfxId);                     // 0x226008
-void AudioSfx_StopById(u32 sfxId);                                   // 0x1E11E8
+void FUN_001e11e8(u32 sfxId);                                        // 0x1E11E8: mm's AudioSfx_StopById, ambiguous
+void AudioSfx_StopByPos(Vec3f* pos);                                 // 0x1F2C90
+void FUN_001e5c2c(s32 arg);                                          // 0x1E5C2C
+void FUN_0022a628(s32 arg);                                          // 0x22A628
 s32 FUN_005a916c(SkelAnime* skelAnime, struct PlayState* play); // 0x5A916C, a skeleton update like SkelAnime_Update
 void Math_ApproachZeroF(f32* pValue, f32 scale, f32 maxStep);   // 0x548B04
 void Actor_GetScreenPos(struct PlayState* play, struct Actor* actor, s16* posX, s16* posY); // 0x1D3530
 f32 OLib_ClampMaxDist(f32 val, f32 max);                                                    // 0x19107C
 f32 Camera_GetFocalActorHeight(struct Camera* camera);                                      // 0x171D20
 f32 Camera_CalcSlopeYAdj(Vec3f* floorNorm, s16 playerYRot, s16 eyeAtYaw, f32 maxYAdj);      // 0x3B6AA4
+f32 Camera_ScaledStepToCeilF(f32 target, f32 cur, f32 stepScale, f32 minDiff);              // 0x518518
 void Camera_SetFocalActor(struct Camera* camera, struct Actor* actor);                      // 0x61B9B0
 void Camera_ScaledStepToCeilVec3f(Vec3f* target, Vec3f* cur, f32 xzStepScale, f32 yStepScale,
                                   f32 minDiff);                                                             // 0x26EBDC
 s32 Camera_BgCheck(struct Camera* camera, Vec3f* from, Vec3f* to);                                          // 0x2BDE90
 void Actor_GetClosestPosOnPath(Vec3s* points, s32 numPoints, Vec3f* srcPos, Vec3f* dstPos, s32 isPathLoop); // 0x4DD77C
-s32 SurfaceType_GetConveyorSpeed(CollisionContext* colCtx, CollisionPoly* poly, s32 bgId); // 0x1E0F6C, a ConveyorSpeed
-f32 Math3D_DistPlaneToPos(f32 nx, f32 ny, f32 nz, f32 originDist, Vec3f* p);               // 0x1ECC64
-f32 Math3D_PlaneF(f32 nx, f32 ny, f32 nz, f32 originDist, Vec3f* pos);                     // 0x32D754
-f32 Math3D_Dist1D(f32 a, f32 b);                                                           // 0x3B0A78
+s32 FUN_001e0f6c(CollisionContext* colCtx, CollisionPoly* poly, s32 bgId);   // 0x1E0F6C, a ConveyorSpeed
+f32 Math3D_DistPlaneToPos(f32 nx, f32 ny, f32 nz, f32 originDist, Vec3f* p); // 0x1ECC64
+f32 Math3D_PlaneF(f32 nx, f32 ny, f32 nz, f32 originDist, Vec3f* pos);       // 0x32D754
+f32 Math3D_Dist1D(f32 a, f32 b);                                             // 0x3B0A78
 s32 func_800BE184(struct PlayState* play, struct Actor* actor, f32 xzDist, s16 arg3, s16 arg4, s16 arg5); // 0x37008C
 void Actor_PlaySfx_Flagged(struct Actor* actor, u32 sfxId);                                               // 0x3C3268
 void func_800B8D50(struct PlayState* play, struct Actor* actor, f32 arg2, s16 arg3, f32 arg4, u32 arg5);  // 0x503AC8
@@ -306,8 +310,10 @@ void Item_DropCollectibleRandom(struct PlayState* play, struct Actor* fromActor,
                                 s16 params);                                      // 0x299E88
 s32 SubS_StartCutscene(struct Actor* actor, s16 nextCsId, s16 curCsId, s32 type); // 0x4AC814
 s32 SubS_OfferTalkExchangeFacing(struct Actor* actor, struct PlayState* play, f32 xzRange, f32 yRange,
-                                 s32 exchangeItemAction, s16 playerYawRange, s16 actorYawRange);         // 0x514AAC
-void Message_DisplayOcarinaStaff(struct PlayState* play, u16 ocarinaAction);                             // 0x1E124C
+                                 s32 exchangeItemAction, s16 playerYawRange, s16 actorYawRange); // 0x514AAC
+void Message_DisplayOcarinaStaff(struct PlayState* play, u16 ocarinaAction);                     // 0x1E124C
+// mm's Message_DisplayOcarinaStaffImpl, which Message_DisplayOcarinaStaff calls after clearing blockSunsSong.
+void FUN_001bf0a4(struct PlayState* play, u16 ocarinaAction);                                            // 0x1BF0A4
 s8 SubS_GetObjectSlot(s16 objectId, struct PlayState* play);                                             // 0x2BFEE0
 s32 SubS_CopyPointFromPath(struct Path* path, s32 pointIndex, Vec3f* dst);                               // 0x411C50
 s32 SubS_MoveActorToPoint(struct Actor* actor, Vec3f* point, s16 rotStep);                               // 0x2D35A0
@@ -331,15 +337,25 @@ void Message_CloseTextbox(struct PlayState* play);                              
 f32 Math3D_Dist2D(f32 x0, f32 y0, f32 x1, f32 y1);                                                         // 0x2EA84C
 s32 Quake_GetNumActiveQuakes(void);                                                                        // 0x18D9B4
 void Interface_StartTimer(s16 timerId, s16 seconds);                                                       // 0x3B8008
+s32 Pictograph_IsOn(void);                                                                                 // 0x4B0128
 void Actor_ChangeCategory(struct PlayState* play, struct ActorContext* actorCtx, struct Actor* actor,
-                          u8 actorCategory);                                             // 0x211524
-void Actor_MoveWithGravity(struct Actor* actor);                                         // 0x212988
-void Actor_MoveWithoutGravity(struct Actor* actor);                                      // 0x494F34
-void AudioOcarina_SetInstrument(u8 ocarinaInstrumentId);                                 // 0x1DF230
-void AudioOcarina_SetPlaybackSong(s8 songIndexPlusOne, u8 playbackState);                // 0x1CEF54
-void AudioOcarina_TerminaWallGenerateNotes(void);                                        // 0x4BDA38
-void AudioOcarina_StartDefault(u32 ocarinaFlags);                                        // 0x4E52E4
-struct OcarinaStaff* AudioOcarina_GetPlaybackStaff(void);                                // 0x1CF240
+                          u8 actorCategory);                              // 0x211524
+void Actor_MoveWithGravity(struct Actor* actor);                          // 0x212988
+void Actor_MoveWithoutGravity(struct Actor* actor);                       // 0x494F34
+void AudioOcarina_SetInstrument(u8 ocarinaInstrumentId);                  // 0x1DF230
+void AudioOcarina_SetPlaybackSong(s8 songIndexPlusOne, u8 playbackState); // 0x1CEF54
+void FUN_004bda38(void);                 // 0x4BDA38: mm's AudioOcarina_TerminaWallGenerateNotes, ambiguous
+void FUN_004e52e4(u32 ocarinaFlags);     // 0x4E52E4: mm's AudioOcarina_StartDefault, ambiguous
+struct OcarinaStaff* FUN_001cf240(void); // 0x1CF240: mm's AudioOcarina_GetPlaybackStaff, ambiguous
+struct OcarinaStaff* FUN_001c9cbc(void); // 0x1C9CBC: mm's AudioOcarina_GetRecordingStaff, ambiguous
+struct OcarinaStaff* AudioOcarina_GetPlayingStaff(void);                                 // 0x464AA0
+void FUN_004365b0(void);                                                                 // 0x4365B0
+void FUN_004bda94(s32 arg);                                                              // 0x4BDA94
+void FUN_004dba58(void);                                                                 // 0x4DBA58
+void FUN_004e5348(s32 arg);                                                              // 0x4E5348
+void FUN_004e53ac(s32 arg0, s32 arg1);                                                   // 0x4E53AC
+void FUN_004e5418(s32 arg);                                                              // 0x4E5418
+void FUN_004fe21c(s32 arg0, s32 arg1);                                                   // 0x4FE21C
 f32 Math_SmoothStepToF(f32* pValue, f32 target, f32 fraction, f32 step, f32 minStep);    // 0x222FD8
 s32 Math_StepToF(f32* pValue, f32 target, f32 step);                                     // 0x22CDFC
 struct Actor* Item_DropCollectible(struct PlayState* play, Vec3f* spawnPos, u32 params); // 0x238174
@@ -347,9 +363,9 @@ bool Item_CanDropBigFairy(struct PlayState* play, s32 index, s32 collectibleFlag
 s32 func_800A8150(s32 index);                                                            // 0x418D08
 s32 func_800A817C(s32 index);                                                            // 0x493A18
 s32 Actor_HasParent(struct Actor* actor, struct PlayState* play);                        // 0x389A78
-void Actor_OfferCarry(struct Actor* actor, struct PlayState* play);                      // 0x3F090C
+s32 Actor_OfferCarry(struct Actor* actor, struct PlayState* play);                       // 0x3F090C
 s32 Actor_HasNoParent(struct Actor* actor, struct PlayState* play);                      // 0x44C7A4
-f32 Actor_HeightDiff(struct Actor* actor1, struct Actor* actor2);                        // 0x494FEC
+f32 FUN_00494fec(struct Actor* actor1, struct Actor* actor2);                            // 0x494FEC
 s32 SkelAnime_Update(SkelAnime* skelAnime);                                              // 0x4E7918
 // A second copy of SkelAnime_Update's body (0x4E7918), an inline function of its own: most actors' skeletons are
 // updated through this one (595 calls, to 0x4E7918's 396).
@@ -386,8 +402,13 @@ u8 Inventory_DeleteEquipment(struct PlayState* play, s16 equipment);            
 s32 Actor_ChangeFocus(struct Actor* actor1, struct PlayState* play, struct Actor* actor2); // 0x389B20
 void Audio_PlaySfx_MessageDecide(void);                                                    // 0x1AEE34
 void Audio_PlaySfx_MessageCancel(void);                                                    // 0x1AE298
-u8 Inventory_GetAmmo(s32 item);                                                            // 0x224CE8
-void Message_BombersNotebookQueueEvent(struct PlayState* play, u16 event, s16 arg2);       // 0x2202DC
+u8 Inventory_GetAmmo(u8 item);                                                             // 0x224CE8
+u8 FUN_001dae18(u8 slot);                  // 0x1DAE18: D_006273AC[slot], 0xFF for a slot with no count
+extern u8 D_006273AC[];                    // 0x006273AC
+void Inventory_SetAmmo(u8 item, s8 count); // 0x21D230
+void FUN_002105d4(s16 slot, u8 item);      // 0x2105D4: MM3D's; stores an inventory slot's item where mm assigns it
+void Player_SetEquipmentData(struct PlayState* play, struct Player* player);         // 0x22677C
+void Message_BombersNotebookQueueEvent(struct PlayState* play, u16 event, s16 arg2); // 0x2202DC
 void CollisionCheck_HitEffects(struct PlayState* play, Collider* at, ColliderElement* atElem, Collider* ac,
                                ColliderElement* acElem, Vec3f* hitPos);                                // 0x4C8694
 s32 Math3D_CylVsCylOverlap(Cylinderf* ca, Cylinderf* cb, f32* overlapSize);                            // 0x436330
@@ -468,7 +489,7 @@ s32 Player_InCsMode(struct PlayState* play);                                    
 void func_80122F28(struct Player* player);                                                           // 0x4D333C
 void Actor_GetProjectedPos(struct PlayState* play, Vec3f* worldPos, Vec3f* projectedPos, f32* invW); // 0x1BFE30
 u32 SurfaceType_GetData(CollisionContext* colCtx, CollisionPoly* poly, s32 bgId, s32 dataIdx);       // 0x220574
-u32 SurfaceType_GetLightSettingIndex(CollisionContext* colCtx, CollisionPoly* poly, s32 bgId);       // 0x220B3C
+u32 FUN_00220b3c(CollisionContext* colCtx, CollisionPoly* poly, s32 bgId);                           // 0x220B3C
 void Environment_ChangeLightSetting(struct PlayState* play, u8 lightSetting);                        // 0x21C2C0
 f32 BgCheck_EntityRaycastFloor5_3(struct PlayState* play, CollisionContext* colCtx, CollisionPoly** outPoly, s32* bgId,
                                   struct Actor* actor, Vec3f* pos); // 0x190ED8
@@ -531,20 +552,23 @@ void Environment_LerpAmbientColor(struct PlayState* play, Color_RGB8* to, f32 le
 s32 SurfaceType_IsWallDamage(CollisionContext* colCtx, CollisionPoly* poly, s32 bgId);     // 0x227BD8
 s32 SubS_ArePlayerAndActorFacing(struct PlayState* play, struct Actor* actor, void* data); // 0x46B838
 s16 Inventory_GetSkullTokenCount(s16 sceneId);                                             // 0x1DBEF8
+s32 FUN_001cf004(struct PlayState* play);                                                  // 0x1CF004
 void Audio_PlayFanfare(u32 seqId, s32 arg1);                                               // 0x21E10C
 void Audio_PlaySubBgm(u32 seqId);                                                          // 0x4073D8
 // mm's Audio_IsSequencePlaying takes a u8 sequence id. This call passes the full word.
-s32 Audio_IsSequencePlaying(u32 seqId);                                                     // 0x1F0320
-void FUN_001d8a2c(s32 arg0);                                                                // 0x1D8A2C
-s16 CutsceneManager_GetCutsceneCustomValue(s16 csId);                                       // 0x3B9058
-s16 CutsceneManager_GetLength(s16 csId);                                                    // 0x411C14
-s32 Collider_InitSphere(struct PlayState* play, ColliderSphere* sphere);                    // 0x2658AC
-void FUN_004d06c0(struct PlayState* play);                                                  // 0x4D06C0
-s32 FUN_00231cb0(struct PlayState* play, s32 arg1, s32 arg2, s32 arg3, s32 arg4);           // 0x231CB0, MM3D's
-void DynaPoly_DeleteBgActor(struct PlayState* play, DynaCollisionContext* dyna, s32 bgId);  // 0x49957C
-s32 func_800B7128(struct Player* player);                                                   // 0x2364B4
-u8 FUN_0023d63c(struct PlayState* play);                                                    // 0x23D63C
-u16 Entrance_CreateFromSpawn(s32 spawn);                                                    // 0x3DCA94
+s32 Audio_IsSequencePlaying(u32 seqId);                                                    // 0x1F0320
+void FUN_001d8a2c(s32 arg0);                                                               // 0x1D8A2C
+s16 CutsceneManager_GetCutsceneCustomValue(s16 csId);                                      // 0x3B9058
+s16 CutsceneManager_GetLength(s16 csId);                                                   // 0x411C14
+s32 Collider_InitSphere(struct PlayState* play, ColliderSphere* sphere);                   // 0x2658AC
+void FUN_004d06c0(struct PlayState* play);                                                 // 0x4D06C0
+s32 FUN_00231cb0(struct PlayState* play, s32 arg1, s32 arg2, s32 arg3, s32 arg4);          // 0x231CB0, MM3D's
+void DynaPoly_DeleteBgActor(struct PlayState* play, DynaCollisionContext* dyna, s32 bgId); // 0x49957C
+s32 func_800B7128(struct Player* player);                                                  // 0x2364B4
+u8 FUN_0023d63c(struct PlayState* play);                                                   // 0x23D63C
+u16 Entrance_CreateFromSpawn(s32 spawn);                                                   // 0x3DCA94
+// mm's Entrance_GetTransitionFlags: the entrance table entry's transition flags.
+u16 FUN_0018e58c(u16 entrance);                                                             // 0x18E58C
 u32 SurfaceType_GetSceneExitIndex(CollisionContext* colCtx, CollisionPoly* poly, s32 bgId); // 0x222228
 // MM3D's: func_003B9C2C's form that takes the object slot; EnTest2_Update keeps the model it makes.
 void* FUN_004ee478(struct Actor* actor, struct PlayState* play, s32 objectSlot, s32 index, s32 arg4); // 0x4EE478
@@ -640,6 +664,7 @@ void FUN_0061c1bc(Camera* camera, s32 set); // 0x61C1BC: sets or clears the came
 void FUN_0049a2e8(struct PlayState* play, f32 scale, Vec3f* pos);        // 0x49A2E8
 s32 FUN_001bee4c(void);                                                  // 0x1BEE4C
 void FUN_0019048c(f32 mf[4][4], Vec3f* src, Vec3f* xyzDest, f32* wDest); // 0x19048C (mm's SkinMatrix_Vec3fMtxFMultXYZW)
+void FUN_00198708(void* arg); // 0x198708: the screens call it with PlayState's unk_11010 when they close
 s32 FUN_00190d48(PlayState* play, Vec3f* projectedPos, f32 distance, f32 scale, f32 downward, f32 w); // 0x190D48
 void FUN_005dfd80(void* arg0);                                                                        // 0x5DFD80
 f32 Math_Atan2F_XY(f32 x, f32 y);                                                                     // 0x26B228
@@ -653,6 +678,7 @@ struct Path* SubS_GetAdditionalPath(struct PlayState* play, u8 pathIndex, s32 li
 void FUN_0024a378(Vec3f* point, Vec3f* unitVec, Vec3s* rot, Plane* plane);                            // 0x24A378
 f32 FUN_001e8770(void);                                                                               // 0x1E8770
 void Player_UpdateBottleHeld(struct PlayState* play, struct Player* player, s32 item, s32 action);    // 0x1FB9BC
+void Inventory_UpdateBottleItem(struct PlayState* play, u8 item, s8 slot);                            // 0x233288
 DamageTable* DamageTable_Get(s32 index); // 0x3F19C0: the index-th of 23 tables, NULL past them (EnDns_Init's 0x16)
 s32 Collider_InitAndSetSphere(struct PlayState* play, ColliderSphere* sphere, struct Actor* actor,
                               ColliderSphereInit* src); // 0x2B4D30
@@ -670,7 +696,7 @@ s32 Inventory_HasItemInBottle(u8 item);                                         
 s32 FUN_004e04f4(struct PlayState* play);                                                                   // 0x4E04F4
 s32 Math3D_PointInSquare2D(f32 upperLeftX, f32 lowerRightX, f32 upperLeftY, f32 lowerRightY, f32 x, f32 y); // 0x435C78
 void Environment_StopTime(void);                                                                            // 0x2EDA6C
-void CutsceneManager_SetReturnCamera(s16 camId);                                                            // 0x4DE8A4
+void FUN_004de8a4(s16 camId);                                                                               // 0x4DE8A4
 void Lib_Vec3f_TranslateAndRotateY(Vec3f* translation, s16 rotAngle, Vec3f* src, Vec3f* dst);               // 0x22AF68
 u8 FUN_00151bac(void); // 0x151BAC: a system byte (0x1622B0)
 void Play_FillScreen(struct PlayState* play, s16 fillScreenOn, u8 red, u8 green, u8 blue, u8 alpha); // 0x486C38
@@ -699,11 +725,11 @@ s32 SubS_ActorPathing_Update(struct PlayState* play, struct ActorPathing* actorP
                              ActorPathingUpdateFunc moveFunc, ActorPathingUpdateFunc setNextPointFunc); // 0x2BF97C
 void SubS_ActorPathing_ComputePointInfo(struct PlayState* play, struct ActorPathing* actorPath);        // 0x2AF174
 s32 SubS_ActorPathing_SetNextPoint(struct PlayState* play, struct ActorPathing* actorPath);             // 0x4D3390
-void FUN_004b15ec(struct Actor* actor);    // 0x4B15EC: mm's Actor_MoveWithoutGravityReverse (EnOt's func_80B5BED4)
-void FUN_001d24e4(struct PlayState* play); // 0x1D24E4: MM3D's, after the Bombers' Notebook events of a seahorse given
-s32 func_801242B4(struct Player* player);  // 0x21B87C
-void FUN_005f2988(void* arg0);             // 0x5F2988: MM3D's; EnFu_Init passes it PlayState.unk_CCC4
-void FUN_003db6a8(void);                   // 0x3DB6A8: where mm's func_80962F4C calls Audio_StopSubBgm
+void FUN_004b15ec(struct Actor* actor);      // 0x4B15EC: mm's Actor_MoveWithoutGravityReverse (EnOt's func_80B5BED4)
+void FUN_001d24e4(struct PlayState* play);   // 0x1D24E4: MM3D's, after the Bombers' Notebook events of a seahorse given
+s32 func_801242B4(struct Player* player);    // 0x21B87C
+void FUN_005f2988(struct UnkPlayCCC4* self); // 0x5F2988: MM3D's; EnFu_Init passes it PlayState.unk_CCC4
+void FUN_003db6a8(void);                     // 0x3DB6A8: where mm's func_80962F4C calls Audio_StopSubBgm
 void FUN_002d3304(struct PlayState* play, s32 type); // 0x2D3304: mm's Interface_SetPerfectLetters (func_80962F4C)
 void FUN_00208e4c(void** model);                     // 0x208E4C: frees the model at *model (EnFu_Destroy's ten)
 void FUN_0021e974(MtxF* mtx, s32 mode, f32 rad); // 0x21E974 (where mm's EnFu_OverrideLimbDraw calls Matrix_RotateXS)
@@ -733,8 +759,8 @@ void Scene_SetExitFade(struct PlayState* play);                                 
 s32 Play_SetCameraAtEyeUp(struct PlayState* play, s16 camId, Vec3f* at, Vec3f* eye, Vec3f* up); // 0x4A758C
 s32 Player_UpdateOverrideInput(struct PlayState* play, struct PlayerOverrideInputEntry* entry,
                                f32 distXZRange); // 0x449F4C
-void Player_InitOverrideInput(struct PlayState* play, struct PlayerOverrideInputEntry* entry, u32 numPoints,
-                              Vec3s* endPosList);                              // 0x418B00
+s32 Player_InitOverrideInput(struct PlayState* play, struct PlayerOverrideInputEntry* entry, u32 numPoints,
+                             Vec3s* targetPosList);                            // 0x418B00
 void Camera_SetTargetActor(Camera* camera, struct Actor* actor);               // 0x61BA68
 s16 Camera_GetInputDirYaw(Camera* camera);                                     // 0x233164
 void func_800E0348(Camera* camera);                                            // 0x1E4FDC
@@ -798,24 +824,27 @@ extern char DAT_0072f7f0[];                                // the heap EnJso_Ini
 void FUN_00231fc8(struct Player* player, s32 arg1); // 0x231FC8
 void FUN_0020b9ec(void* arg0, s32 arg1);            // 0x20B9EC
 // Where mm calls AudioSfx_SetChannelIO (EnJso_DashAttack), with the actor's position for its projected one.
-void FUN_001aed18(Vec3f* pos, u32 sfxId, s32 arg2);                                    // 0x1AED18
-void Effect_Init(struct PlayState* play);                                              // 0x137F28
-struct PlayState* FUN_004518d4(void);                                                  // 0x4518D4
-s32 FrameAdvance_IsEnabled(struct PlayState* play);                                    // 0x21F030
-void Effect_DrawAll(struct GraphicsContext* gfxCtx);                                   // 0x182DA4
-void Effect_UpdateAll(struct PlayState* play);                                         // 0x16E520
-void Effect_Destroy(struct PlayState* play, s32 index);                                // 0x1EF6EC
-void Effect_DestroyAll(struct PlayState* play);                                        // 0x14E6A4
-s32 View_ClearDistortion(View* view);                                                  // 0x17230C
-void Distortion_Init(struct PlayState* play);                                          // 0x1380C8
-u16 BgCheck_GetBgCamSettingImpl(CollisionContext* colCtx, u32 bgCamIndex, s32 bgId);   // 0x1779E8
-u16 Play_GetActorCsCamSetting(struct PlayState* play, s32 csCamDataIndex);             // 0x17792C
-s32 Camera_ResetActionFuncState(Camera* camera, s32 mode);                             // 0x1DBB74
-s32 Camera_ChangeModeFlags(Camera* camera, s16 mode, u8 forceChange);                  // 0x18B1C0
-s16 Camera_ChangeSettingFlags(Camera* camera, s16 setting, s16 flags);                 // 0x1DBA18
-s32 Camera_ChangeActorCsCamIndex(Camera* camera, s32 bgCamIndex);                      // 0x181CFC
-s32 Camera_ChangeSetting(Camera* camera, s16 setting);                                 // 0x22A364
-void Magic_Reset(struct PlayState* play);                                              // 0x1EAAC8
+void FUN_001aed18(Vec3f* pos, u32 sfxId, s32 arg2);                                  // 0x1AED18
+void Effect_Init(struct PlayState* play);                                            // 0x137F28
+struct PlayState* FUN_004518d4(void);                                                // 0x4518D4
+s32 FrameAdvance_IsEnabled(struct PlayState* play);                                  // 0x21F030
+void Effect_DrawAll(struct GraphicsContext* gfxCtx);                                 // 0x182DA4
+void Effect_UpdateAll(struct PlayState* play);                                       // 0x16E520
+void Effect_Destroy(struct PlayState* play, s32 index);                              // 0x1EF6EC
+void Effect_DestroyAll(struct PlayState* play);                                      // 0x14E6A4
+s32 View_ClearDistortion(View* view);                                                // 0x17230C
+void Distortion_Init(struct PlayState* play);                                        // 0x1380C8
+u16 BgCheck_GetBgCamSettingImpl(CollisionContext* colCtx, u32 bgCamIndex, s32 bgId); // 0x1779E8
+u16 Play_GetActorCsCamSetting(struct PlayState* play, s32 csCamDataIndex);           // 0x17792C
+s32 Camera_ResetActionFuncState(Camera* camera, s32 mode);                           // 0x1DBB74
+s32 Camera_ChangeModeFlags(Camera* camera, s16 mode, u8 forceChange);                // 0x18B1C0
+s16 Camera_ChangeSettingFlags(Camera* camera, s16 setting, s16 flags);               // 0x1DBA18
+s32 Camera_ChangeActorCsCamIndex(Camera* camera, s32 bgCamIndex);                    // 0x181CFC
+s32 Camera_ChangeSetting(Camera* camera, s16 setting);                               // 0x22A364
+void Magic_Reset(struct PlayState* play);                                            // 0x1EAAC8
+void Magic_Add(struct PlayState* play, s16 magicToAdd);                              // 0x1EABE4
+void FUN_00223118(void* mainScreen); // 0x223118: takes gUiScreens[UI_SCREEN_MAIN] where mm plays NA_SE_SY_GAUGE_UP
+void FUN_001786f4(void* mainScreen); // 0x1786F4: takes it where mm resets the magic meter outline's colour
 s32 Actor_TextboxIsClosing(struct Actor* actor, struct PlayState* play);               // 0x41A454
 void Message_ContinueTextbox(struct PlayState* play, u16 textId);                      // 0x1CEC1C
 void Message_StartTextbox(struct PlayState* play, u16 textId, struct Actor* actor);    // 0x21B8EC
@@ -875,8 +904,9 @@ void EffectSsGSplash_Spawn(struct PlayState* play, Vec3f* pos, Color_RGBA8* prim
 void func_800B12F0(struct PlayState* play, Vec3f* pos, Vec3f* velocity, Vec3f* accel, s16 scale, s16 scaleStep,
                    s32 life); // 0x4D7380
 void EffectSsBubble_Spawn(struct PlayState* play, Vec3f* pos, f32 yPosOffset, f32 yPosRandScale, f32 xzPosRandScale,
-                          f32 scale);                                                    // 0x21FD54
-void Actor_OfferTalkNearColChkInfoCylinder(struct Actor* actor, struct PlayState* play); // 0x3C3384
+                          f32 scale);                                                   // 0x21FD54
+s32 Actor_OfferTalkNearColChkInfoCylinder(struct Actor* actor, struct PlayState* play); // 0x3C3384
+s32 Actor_OcarinaInteractionAccepted(struct Actor* actor, struct GameState* gameState); // 0x3F0924
 void Actor_SpawnFloorDustRing(struct PlayState* play, struct Actor* actor, Vec3f* posXZ, f32 radius, s32 countMinusOne,
                               f32 randAccelWeight, s16 scale, s16 scaleStep, u8 useLighting); // 0x1F2CF4
 struct Actor* Actor_SpawnEntry(struct ActorContext* actorCtx, struct ActorEntry* actorEntry, struct PlayState* play,
@@ -957,6 +987,7 @@ void FUN_005d4ad4(char* self);                // 0x5D4AD4
 void* UiLayout_FindPlayer(void* layout, const char* name);                                // 0x151270
 void* UiLayout_FindAnim(void* layout, const char* name);                                  // 0x169CF4
 void UiAnimPlayer_Play(void* player, void* anim, s32 mode, f32 frame);                    // 0x191EAC
+void UiAnimPlayer_SetAnim(void* player, void* anim);                                      // 0x1C1154
 void UiWidget_SetMessage(void* self, void* widget, s32 arg, s32 id, s32 a, s32 b, s32 c); // 0x169170
 
 #ifdef __cplusplus

@@ -207,4 +207,28 @@ void func_80959D28(EnMk* self, PlayState* play) {
     }
 }
 #endif
+
+#ifdef NON_MATCHING
+// 5 words off, the game's length. The focus copy and torsoRot swap stack slots: the game puts the copy at sp+4
+// and torsoRot at sp+16; armcc puts torsoRot at sp+4 and the copy at sp+12. Without mm's pad it is the same.
+void EnMk_Update(Actor* thisx, PlayState* play) {
+    s32 pad;
+    EnMk* self = (EnMk*)thisx;
+    Vec3s torsoRot;
+
+    Collider_UpdateCylinder(&self->actor, &self->collider);
+    FUN_002130a4(play, &play->colChkCtx, &self->collider.base);
+    Actor_MoveWithGravity(&self->actor);
+    Actor_UpdateBgCheckInfo(play, &self->actor, 0.0f, 0.0f, 0.0f, UPDBGCHECKINFO_FLAG_4);
+
+    self->actionFunc(self, play);
+
+    if ((self->unk_27A & 1) && !Cutscene_IsCueInChannel(play, 127)) {
+        Actor_TrackPlayer(play, &self->actor, &self->headRot, &torsoRot, self->actor.focus.pos);
+    } else {
+        Math_SmoothStepToS(&self->headRot.x, 0, 6, 0x1838, 0x64);
+        Math_SmoothStepToS(&self->headRot.y, 0, 6, 0x1838, 0x64);
+    }
+}
+#endif
 }

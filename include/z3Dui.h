@@ -3,6 +3,7 @@
 #define MM3D_Z3DUI_H
 
 #include "types.h"
+#include "z3Dlayout.h"
 #include "z3Dmath.h"
 #include "z3Dschedule.h"
 
@@ -49,7 +50,9 @@ typedef struct FileSelectList {
 
 // The title's screen (docs/ui.md "Title and file select"): TitleScreen_Draw queues pressStart.
 typedef struct TitleScreen {
-    /* 0x00 */ char unk_00[0x8];
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ uint16_t archiveId; // Joker.Main.Startup.gar's, found by its slot 2
+    /* 0x06 */ char unk_06[0x2];
     /* 0x08 */ struct UiLayout* pressStart; // PRESS START, queue 5
     /* 0x0C */ char unk_0C[0x10];
     /* 0x1C */ struct UiLayout* touchBackground; // queue 4
@@ -57,7 +60,10 @@ typedef struct TitleScreen {
 
 // File select's screen: FileSelectScreen_Draw queues each layout it holds.
 typedef struct FileSelectScreen {
-    /* 0x000 */ char unk_00[0x1C];
+    /* 0x000 */ void* vtable;
+    /* 0x004 */ char unk_04[0xC];
+    /* 0x010 */ uint16_t archiveId; // its archive's
+    /* 0x012 */ char unk_12[0xA];
     /* 0x1C */ FileSelectList* files; // the touch screen's list, the file's Start, Copy and Erase, Return; queue 5
     /* 0x20 */ struct UiLayout* touchBackground; // queue 4
     /* 0x24 */ struct UiLayout* details;         // the top screen's plate of the file under the cursor; queue 2
@@ -69,7 +75,9 @@ typedef struct FileSelectScreen {
     /* 0x5BD */ uint8_t nextPage; // the page being slid to, or page
     /* 0x5BE */ char unk_5BE[0xA];
     /* 0x5C8 */ int32_t startChoice; // FILE_START_CHOICE_*: the Start page's button under the cursor
-} FileSelectScreen;                  // size = 0x5CC (at least)
+    /* 0x5CC */ char unk_5CC[0x4];
+    /* 0x5D0 */ uint8_t unk_5D0; // its slot 11 is done at once while it is 4
+} FileSelectScreen;              // size = 0x5D1 (at least)
 #define FILE_SELECT_PAGE_FILES 0
 #define FILE_SELECT_PAGE_START 1 // the file's Start, Copy, Erase and Options
 #define FILE_SELECT_PAGE_COPY 2
@@ -85,7 +93,9 @@ typedef struct FileSelectScreen {
 typedef struct OptionsScreen {
     /* 0x000 */ char unk_00[0xA];
     /* 0x00A */ uint8_t choice; // the plate chosen, an index of cursorPlaces
-    /* 0x00B */ char unk_0B[0x5];
+    /* 0x00B */ char unk_0B[0x1];
+    /* 0x00C */ uint16_t archiveId; // its archive's, found by its slot 2
+    /* 0x00E */ char unk_0E[0x2];
     /* 0x10 */ struct UiLayout* list; // the touch screen's option plates on two pages, their tabs, Return; queue 5
     /* 0x14 */ struct UiLayout* touchBackground; // queue 4
     /* 0x18 */ struct UiLayout* cursor;          // the frame on the plate chosen, its root moved there; queue 5
@@ -93,7 +103,13 @@ typedef struct OptionsScreen {
     /* 0x20 */ struct UiLayout* titleBar;        // "Options" with the clock; queue 2
     /* 0x24 */ char unk_24[0x128];
     /* 0x14C */ Vec3f cursorPlaces[OPTIONS_CURSOR_PLACES]; // the cursor's root on each plate, both pages
-} OptionsScreen;                                           // size = 0x1AC (at least)
+    /* 0x1AC */ uint8_t unk_1AC;
+    /* 0x1AD */ uint8_t unk_1AD;
+    /* 0x1AE */ char unk_1AE[0x2];
+    /* 0x1B0 */ f32 unk_1B0;
+    /* 0x1B4 */ s32 unk_1B4;
+    /* 0x1B8 */ s32 unk_1B8;
+} OptionsScreen; // size = 0x1BC (at least)
 // The options' working copies, by plate: L-Targeting, First-Person Camera, Motion Controls,
 // Swimming Controls, Adjust Volume, Circle Pad Pro, Free Camera; OptionsScreen_Init reads them from
 // gCommonData and OptionsScreen_Commit writes them back.
@@ -119,9 +135,16 @@ typedef struct OptionsScreen {
 #define FILE_SELECT_DRAW_FILES_CALL 0xF8
 #define FILE_SELECT_DRAW_DIALOGS_CALL 0x11C
 
+// The screens' owner, the game's system, as far as the screens read it.
+typedef struct UiOwner {
+    /* 0x000 */ char unk_000[0x16C];
+    /* 0x16C */ struct PlayState* gameState; // the running game state: the play state when its unk_13D is 4
+    /* 0x170 */ float step;                  // the screens pass it to UiLayout_Calc
+} UiOwner;
+
 typedef struct UiScreenContext {
     /* 0x00 */ void* vtable;
-    /* 0x04 */ void* owner;        // the game's system: the running game state at UI_OWNER_GAME_STATE
+    /* 0x04 */ UiOwner* owner;     // the game's system: the running game state at UI_OWNER_GAME_STATE
     /* 0x08 */ void* activeScreen; // the gUiScreens entry that is up
     /* 0x0C */ void* nextScreen;   // the gUiScreens entry to change to, null once changed
     /* 0x10 */ u8 unk_10;          // Game_Loop changes the screen only with both set (docs/ui.md)
@@ -161,7 +184,9 @@ typedef struct ItemScreen {
     /* 0xB4 */ struct UiLayout* held[2]; // cells or icons being moved, drawn over the rest
     /* 0xBC */ char unk_BC[0x4];
     /* 0xC0 */ struct UiLayout* page; // grid, tabs, item buttons' column and Return, queue 5
-    /* 0xC4 */ char unk_C4[0xC];
+    /* 0xC4 */ char unk_C4[0x4];
+    /* 0xC8 */ void* unk_C8;              // the animation the Items screen's slot 10 plays on unk_CC
+    /* 0xCC */ UiAnimPlayer* unk_CC;      // the Items and Masks screens' slot 11 waits for it to stop
     /* 0xD0 */ struct UiLayout* cells[1]; // 20 on Items, 24 on Masks, queue 5 (the array runs on)
 } ItemScreen;                             // size = 0xD0 (at least)
 // The calls of LayoutDrawManager_Draw, from each function's start: ItemScreen_DrawCursor's of the
@@ -184,16 +209,22 @@ typedef struct ItemScreen {
 // titleBar and picture on 2, touchBackground on 4, page on 5 and, while cursorShown, cursor on 5.
 typedef struct GearScreen {
     /* 0x000 */ void* vtable;
-    /* 0x004 */ char unk_004[0x8];
+    /* 0x004 */ char unk_004[0x4];
+    /* 0x008 */ uint16_t archiveId; // its archive's, found by its slot 2
+    /* 0x00A */ char unk_00A[0x2];
     /* 0x00C */ struct UiLayout* titleBar; // "Gear" and the clock
     /* 0x010 */ struct UiLayout* picture;  // the top screen's pictograph
     /* 0x014 */ struct UiLayout* page;     // the gear, the event items, Options and Return
     /* 0x018 */ struct UiLayout* touchBackground;
     /* 0x01C */ char unk_01C[0x114];
     /* 0x130 */ struct UiLayout* cursor; // its root carries its place
-    /* 0x134 */ char unk_134[0x62];
+    /* 0x134 */ char unk_134[0x61];
+    /* 0x195 */ uint8_t unk_195; // its slot 2 sets it to 4
     /* 0x196 */ uint8_t cursorShown;
-} GearScreen; // size = 0x197 (at least)
+    /* 0x197 */ uint8_t unk_197;
+    /* 0x198 */ char unk_198[0xC];
+    /* 0x1A4 */ uint8_t unk_1A4;
+} GearScreen; // size = 0x1A5 (at least)
 // GearScreen_Draw's calls of LayoutDrawManager_Draw for page and cursor, from its start.
 #define GEAR_SCREEN_DRAW_PAGE_CALL 0xB4
 #define GEAR_SCREEN_DRAW_CURSOR_CALL 0xD4
@@ -217,7 +248,9 @@ typedef struct MapScreen {
 // touchBackground on 4, then on 5 playLayout on "Play your instrument" (a tail call), or listLayout
 // and, while its animations are done, cursor (a tail call).
 typedef struct OcarinaScreen {
-    /* 0x00 */ char unk_00[0xC];
+    /* 0x00 */ char unk_00[0x8];
+    /* 0x08 */ uint16_t archiveId; // its archive's, found by its slot 2
+    /* 0x0A */ char unk_0A[0x2];
     /* 0x0C */ struct UiLayout* touchBackground;
     /* 0x10 */ struct UiLayout* playLayout; // the prompt, the notes' buttons, the list's button, Cancel
     /* 0x14 */ struct UiLayout* listLayout; // the staff, the songs, the instrument's button, Cancel
@@ -262,6 +295,37 @@ extern uint8_t gOcarinaListSongs[OCARINA_LIST_SONGS];            // 0x00620D64
 
 #ifdef __cplusplus
 extern "C" UiScreenContext* UiScreenContext_Get(void); // 0x1B01B4: &gUiScreenContext
+// The screens' slots: 2 finds the archive, 4 loads it, 6 says whether it is loaded, and the title's 12 lets it go.
+extern "C" {
+void FUN_005c0a7c(ItemScreen* self, UiScreenContext* context);       // 0x5C0A7C: the Items screens' base's slot 14
+s32 FUN_005c2620(ItemScreen* self, UiScreenContext* context);        // 0x5C2620: the Items screens' base's slot 11
+void FUN_005c2858(ItemScreen* self, UiScreenContext* context);       // 0x5C2858: the Items screens' base's slot 4
+void FUN_005c2944(ItemScreen* self, UiScreenContext* context);       // 0x5C2944: the Items screens' base's slot 10
+void FUN_005c2248(ItemScreen* self, s32 arg1);                       // 0x5C2248
+void FUN_0059e17c(ItemScreen* self, UiScreenContext* context);       // 0x59E17C: Items' slot 14
+s32 FUN_0059e704(ItemScreen* self, UiScreenContext* context);        // 0x59E704: Items' slot 11
+void FUN_0059ed58(ItemScreen* self, UiScreenContext* context);       // 0x59ED58: Items' slot 4
+void FUN_0059edd8(ItemScreen* self, UiScreenContext* context);       // 0x59EDD8: Items' slot 10
+void FUN_0059f27c(ItemScreen* self, UiScreenContext* context);       // 0x59F27C: Masks' slot 14
+s32 FUN_0059f904(ItemScreen* self, UiScreenContext* context);        // 0x59F904: Masks' slot 11
+void FUN_005a1ef0(OptionsScreen* self);                              // 0x5A1EF0: slot 2
+void FUN_005a43dc(OptionsScreen* self);                              // 0x5A43DC: slot 4
+void FUN_005a6f38(OcarinaScreen* self);                              // 0x5A6F38: slot 2
+void FUN_005a8278(TitleScreen* self);                                // 0x5A8278: slot 2
+void FUN_005a8610(TitleScreen* self);                                // 0x5A8610: slot 4
+void FUN_005bbd38(FileSelectScreen* self);                           // 0x5BBD38: slot 4
+bool FUN_005bb548(FileSelectScreen* self, UiScreenContext* context); // 0x5BB548: slot 6
+void FUN_005bbdc0(FileSelectScreen* self, UiScreenContext* context); // 0x5BBDC0: slot 10
+bool FUN_005ba500(FileSelectScreen* self, UiScreenContext* context); // 0x5BA500: slot 11
+s32 FUN_005a3e68(OptionsScreen* self, UiScreenContext* context);     // 0x5A3E68
+void FUN_005a538c(GearScreen* self);                                 // 0x5A538C: slot 2
+s32 FUN_005a6c48(GearScreen* self, UiScreenContext* context);        // 0x5A6C48
+void FUN_005a6134(GearScreen* self, UiScreenContext* context);       // 0x5A6134: slot 12
+s32 FUN_005a7c98(OcarinaScreen* self, UiScreenContext* context);     // 0x5A7C98
+void FUN_005a7704(OcarinaScreen* self, UiScreenContext* context);    // 0x5A7704: slot 12
+s32 FUN_005a8540(TitleScreen* self, UiScreenContext* context);       // 0x5A8540
+void FUN_005a8390(TitleScreen* self, UiScreenContext* context);      // 0x5A8390
+}
 
 // The touch screen's changes, an empty class reached through an inline getter: its static is the game's COMDAT
 // static at 0x6B0A38 (guard 0x6B0A34, 100 sites), whose destructor (0x1DF7D8, `bx lr`) is registered through
@@ -276,6 +340,10 @@ class UiScreenMgr {
     UiScreenMgr() {
     }
     ~UiScreenMgr(); // 0x1DF7D8
+    // The Items screen's slots 4 and 10 read a gUiScreens entry after the getter, with nothing else between.
+    void* GetScreen(s32 index) {
+        return gUiScreens[index];
+    }
     // Asks Game_Loop to change to screen (a gUiScreens entry) at its next screen step.
     void ChangeScreen(void* screen) {
         UiScreenContext* ctx = UiScreenContext_Get();

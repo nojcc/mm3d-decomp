@@ -29,9 +29,6 @@ void FUN_00143760(void) {
 void FUN_0014db7c(void) {
 }
 
-void FUN_00150294(void) {
-}
-
 void FUN_00154290(void) {
 }
 
@@ -1004,9 +1001,6 @@ uint32_t FUN_0046b82c(char* self) {
     return *(uint8_t*)(self + 1);
 }
 
-void FUN_0046b834(void) {
-}
-
 void FUN_0046c9dc(void) {
 }
 
@@ -1658,19 +1652,6 @@ void FUN_005a0d6c(void) {
 void FUN_005a1410(void) {
 }
 
-void FUN_005a1ba4(void) {
-}
-
-uint32_t FUN_005a1bc0(void) {
-    return 1;
-}
-
-void FUN_005a1bcc(void) {
-}
-
-void FUN_005a1bd0(void) {
-}
-
 void FUN_005a1c18(void) {
 }
 
@@ -1803,9 +1784,6 @@ void FUN_005bfa14(void) {
 }
 
 void FUN_005bfa34(void) {
-}
-
-void FUN_005bfa54(void) {
 }
 
 void FUN_005c2b88(void) {
@@ -2026,25 +2004,7 @@ void FUN_005eed38(void) {
 void FUN_005ef0ec(void) {
 }
 
-void FUN_005f3e88(void) {
-}
-
-void FUN_005f4120(void) {
-}
-
-void FUN_005f51e4(void) {
-}
-
-void FUN_005f7e80(void) {
-}
-
-void FUN_005f839c(void) {
-}
-
 void FUN_005f9ad0(void) {
-}
-
-void FUN_005fb2a0(void) {
 }
 
 void FUN_005fb5ac(void) {
@@ -2394,10 +2354,6 @@ uint32_t FUN_006137fc(void) {
 
 uint32_t FUN_00613898(void) {
     return 48;
-}
-
-uint32_t FUN_00613e20(void) {
-    return 1;
 }
 
 void FUN_00613ea0(void) {

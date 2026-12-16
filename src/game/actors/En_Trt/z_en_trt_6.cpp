@@ -1,7 +1,8 @@
 /* armcc 5.04 b82 matched TU. */
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Trt/z_en_trt.c.
- * EnTrt_OpenThenCloseEyes, with EnTrt_CloseEyes and EnTrt_OpenEyes inlined. Function bodies as mm's but for
+ * EnTrt_OpenThenCloseEyes, with EnTrt_CloseEyes and EnTrt_OpenEyes inlined; FUN_0026b174 (mm's EnTrt_EyesClosed),
+ * and FUN_0026b0e8 (mm's EnTrt_OpenEyes2) with EnTrt_OpenEyes inlined. Function bodies as mm's but for
  * `this`, which is `self` in C++ as in zeldaret/oot3d. The frame is read once, which loads the 40.0f
  * constant before curFrame. */
 #include "game/actors/En_Trt/z_en_trt.h"
@@ -35,5 +36,13 @@ void EnTrt_OpenThenCloseEyes(EnTrt* self) {
     } else if (curFrame >= 10.0f) {
         EnTrt_OpenEyes(self);
     }
+}
+
+void FUN_0026b174(EnTrt* self) {
+    self->eyeTexIndex = 2;
+}
+
+void FUN_0026b0e8(EnTrt* self) {
+    EnTrt_OpenEyes(self);
 }
 }

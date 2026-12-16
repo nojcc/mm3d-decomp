@@ -9,20 +9,31 @@
 extern "C" {
 #endif
 
+struct EnWf;
+
+typedef void (*EnWfActionFunc)(struct EnWf*, PlayState*);
+
 // MM3D's offsets.
 typedef struct EnWf {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x280 */ char unk_280[0xA8E];
+    /* 0x280 */ char unk_280[0xA7C];
+    /* 0xCFC */ EnWfActionFunc actionFunc;
+    /* 0xD00 */ char unk_D00[0xE];
     /* 0xD0E */ u16 unk_2A2; // mm's name, after its offset there
+    /* 0xD10 */ char unk_D10[0x1EC];
+    /* 0xEFC */ ColliderCylinder collider2;
 } EnWf;
 
 #define NA_SE_EN_WOLFOS_CRY 0x10004A6 // SFX_FLAG folded in
+
+#define EN_WF_ANIM_RUN ((struct AnimationHeader*)1) // mm's gWolfosRunAnim
 
 s32 func_8099408C(PlayState* play, EnWf* self);           // 0x52F9FC
 s32 func_80990948(PlayState* play, EnWf* self, s16 arg2); // 0x519FDC
 void func_80991948(EnWf* self);                           // 0x3038A4
 void func_80991438(EnWf* self);                           // 0x3BC160
+void func_8099149C(EnWf* self, PlayState* play);          // 0x2A6310
 void func_8099177C(EnWf* self, PlayState* play);          // 0x33B868
 
 #ifdef __cplusplus

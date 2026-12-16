@@ -344,7 +344,7 @@ s32 EnTest3_HandleSchedule_SakonHideout(EnTest3* self, PlayState* play) {
             EnTest3_HandleSchedule_CanTalk(self, play);
         }
     } else if ((play->sakonHideoutPhase == 2) && EnTest3_StartCutscene(self, play)) {
-        CutsceneManager_SetReturnCamera(CAM_ID_MAIN);
+        FUN_004de8a4(CAM_ID_MAIN);
         Environment_StartTime();
         self->unk_12CF8 = true;
         if (play->actorCtx.flags & ACTORCTX_FLAG_6) {
@@ -397,4 +397,15 @@ s32 EnTest3_HandleSchedule_BellRung(EnTest3* self, PlayState* play) {
     return false;
 }
 #endif
+
+s32 EnTest3_HandleSchedule_StopDrawing(EnTest3* self, PlayState* play) {
+    self->player.actor.draw = NULL;
+    return true;
+}
+
+s32 EnTest3_ProcessSchedule_RunToTownCs(EnTest3* self, PlayState* play, EnTest3ScheduleResultData* schResultData,
+                                        ScheduleOutput* scheduleOutput) {
+    self->csId = CutsceneManager_GetAdditionalCsId(self->player.actor.csId);
+    return true;
+}
 }

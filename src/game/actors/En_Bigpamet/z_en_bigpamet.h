@@ -16,7 +16,9 @@ typedef void (*EnBigpametActionFunc)(struct EnBigpamet*, PlayState*);
 typedef struct EnBigpamet {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime snapperSkelAnime;
-    /* 0x280 */ char unk_280[0xA48];
+    /* 0x280 */ char unk_280[0x47C];
+    /* 0x6FC */ SkelAnime spikedSnapperSkelAnime;
+    /* 0x784 */ char unk_784[0x544];
     /* 0xCC8 */ EnBigpametActionFunc actionFunc;
     /* 0xCCC */ char unk_CCC[0x2];
     /* 0xCCE */ s16 unk_29E; // mm's name, after its offset there
@@ -29,21 +31,24 @@ typedef struct EnBigpamet {
 
 #define NA_SE_EN_PAMET_CUTTER_ON 0x1000593 // SFX_FLAG folded in
 
-void func_80A28A98(EnBigpamet* self, PlayState* play); // 0x2C3264
-void func_80A28E40(EnBigpamet* self);                  // 0x444010
-void func_80A2844C(EnBigpamet* self, PlayState* play); // 0x560A0C
-void func_80A2855C(EnBigpamet* self, PlayState* play); // 0x2A5E20
-void func_80A2866C(EnBigpamet* self, PlayState* play); // 0x305ED4
-void func_80A2966C(Actor* thisx, PlayState* play);     // 0x4F4000
-void func_80A27970(EnBigpamet* self, PlayState* play); // 0x4FE624
-void func_80A283A0(EnBigpamet* self, PlayState* play); // 0x443900
-void func_80A28E98(EnBigpamet* self, PlayState* play); // 0x33B35C
-void func_80A282C8(EnBigpamet* self, PlayState* play); // 0x336154
-void func_80A27DD8(EnBigpamet* self, PlayState* play); // 0x4F714C
-void func_80A27FE8(EnBigpamet* self, PlayState* play); // 0x40D424
-void func_80A28D0C(EnBigpamet* self, PlayState* play); // 0x279834
-void func_80A28DC0(EnBigpamet* self, PlayState* play); // 0x37F4E8
-void func_80A28EE8(EnBigpamet* self, PlayState* play); // 0x550748
+void func_80A28A98(EnBigpamet* self, PlayState* play);                                // 0x2C3264
+void func_80A28E40(EnBigpamet* self);                                                 // 0x444010
+void func_80A2844C(EnBigpamet* self, PlayState* play);                                // 0x560A0C
+void func_80A2855C(EnBigpamet* self, PlayState* play);                                // 0x2A5E20
+void func_80A2866C(EnBigpamet* self, PlayState* play);                                // 0x305ED4
+void func_80A2966C(Actor* thisx, PlayState* play);                                    // 0x4F4000
+void func_80A292A8(EnBigpamet* self, PlayState* play);                                // 0x43C44C
+s32 EnBigpamet_OverrideLimbDraw1(void* arg0, s32 limbIndex, MtxF* mtx, Actor* thisx); // 0x4C14B4
+void EnBigpamet_PostLimbDraw1(void* arg0, s32 limbIndex, MtxF* mtx, Actor* thisx);    // 0x4C15B0
+void func_80A27970(EnBigpamet* self, PlayState* play);                                // 0x4FE624
+void func_80A283A0(EnBigpamet* self, PlayState* play);                                // 0x443900
+void func_80A28E98(EnBigpamet* self, PlayState* play);                                // 0x33B35C
+void func_80A282C8(EnBigpamet* self, PlayState* play);                                // 0x336154
+void func_80A27DD8(EnBigpamet* self, PlayState* play);                                // 0x4F714C
+void func_80A27FE8(EnBigpamet* self, PlayState* play);                                // 0x40D424
+void func_80A28D0C(EnBigpamet* self, PlayState* play);                                // 0x279834
+void func_80A28DC0(EnBigpamet* self, PlayState* play);                                // 0x37F4E8
+void func_80A28EE8(EnBigpamet* self, PlayState* play);                                // 0x550748
 
 #define GEKKO_INIT_SNAPPER 2 // mm's EnPametfrog state, which the snapper writes to its parent's params
 #define GEKKO_ON_SNAPPER 3

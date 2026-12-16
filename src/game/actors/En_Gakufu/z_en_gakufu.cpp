@@ -39,10 +39,10 @@ void EnGakufu_ProcessNotes(EnGakufu* self) {
     s32 i;
     s32 songIndex;
 
-    AudioOcarina_TerminaWallGenerateNotes();
+    FUN_004bda38();
     AudioOcarina_SetInstrument(OCARINA_INSTRUMENT_DEFAULT);
-    AudioOcarina_StartDefault((1 << self->songIndex) | 0x80000000);
-    playbackStaff = AudioOcarina_GetPlaybackStaff();
+    FUN_004e52e4((1 << self->songIndex) | 0x80000000);
+    playbackStaff = FUN_001cf240();
     playbackStaff->pos = 0;
     playbackStaff->state = 0xFF;
     AudioOcarina_SetInstrument(OCARINA_INSTRUMENT_OFF);

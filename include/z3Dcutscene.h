@@ -37,7 +37,8 @@ typedef struct CutsceneContext {
     /* 0x000 */ u8 scriptListCount;
     /* 0x001 */ char unk_001[0x1F];
     /* 0x020 */ uint16_t curFrame;
-    /* 0x022 */ char unk_022[0x22];
+    /* 0x022 */ char unk_022[0x1E];
+    /* 0x040 */ CsCmdActorCue* playerCue;
     /* 0x044 */ CsCmdActorCue* actorCues[10]; // one per cue channel; the count is the N64 game's
     /* 0x06C */ char unk_06C[0x1F4];
     /* 0x260 */ void* script;

@@ -38,13 +38,17 @@ typedef struct BgDblueBalance {
     /* 0x231 */ s8 isHeavySwitchPressed;
     /* 0x232 */ char unk_232[0x1];
     /* 0x233 */ u8 unk_183;
-    /* 0x234 */ char unk_234[0xA8];
+    /* 0x234 */ char unk_234[0x2];
+    /* 0x236 */ s8 unk_186; // mm's names, after their offsets there
+    /* 0x237 */ s8 unk_187;
+    /* 0x238 */ char unk_238[0xA4];
     /* 0x2DC */ void* unk_2DC; // MM3D's models, func_003B9C2C's
     /* 0x2E0 */ void* unk_2E0;
     /* 0x2E4 */ void* unk_2E4[8]; // type 3's
 } BgDblueBalance;
 
-void func_80B833A8(BgDblueBalance* self); // 0x4C500C
+void func_80B833A8(BgDblueBalance* self);                  // 0x4C500C
+void func_80B833C4(BgDblueBalance* self, PlayState* play); // 0x4180F0
 
 #ifdef __cplusplus
 }

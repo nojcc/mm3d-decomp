@@ -5,6 +5,8 @@
 
 // EnMinideath_Dead's sound, played every frame; the N64 game's passes NA_SE_EN_COMMON_EXTINCT_LEV - SFX_FLAG.
 #define NA_SE_EN_COMMON_EXTINCT_LEV 0x1000688
+// Enemy_StartFinishingBlow's sound; the N64 game's NA_SE_EN_LAST_DAMAGE is 0x388B.
+#define NA_SE_EN_LAST_DAMAGE 0x10004F3
 // func_80A32EA4's death cry; the N64 game's NA_SE_EN_BUBLEWALK_DEAD is 0x3978.
 #define NA_SE_EN_BUBLEWALK_DEAD 0x10005E0
 // Boss01_Run's footfall. The N64 id is 0x380C; the usual +0xFFCC68 would be 0x1000474, and the call passes this.

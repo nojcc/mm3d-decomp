@@ -10,6 +10,7 @@
  * (NON_MATCHING) multiplies the dust's y offset as radius * sine (mm: sine * radius).
  * func_80A28D0C updates with FUN_004cfab0 and inlines func_80A28D80; its spin is 0x555 and 0xAAB
  * (mm's 0x800 and 0x1000, times 2/3, rounded).
+ * func_80A2966C draws with MM3D's SkelAnime_DrawOpa (the model matrix, and no Gfx_SetupDL25_Opa).
  * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6). */
 #include "game/actors/En_Bigpamet/z_en_bigpamet.h"
 
@@ -145,5 +146,13 @@ void func_80A28D0C(EnBigpamet* self, PlayState* play) {
     }
     self->actor.shape.rot.x += 0x555;
     self->actor.shape.rot.z += 0xAAB;
+}
+
+void func_80A2966C(Actor* thisx, PlayState* play) {
+    EnBigpamet* self = (EnBigpamet*)thisx;
+
+    SkelAnime_DrawOpa(&self->spikedSnapperSkelAnime, &self->actor.modelMtx, (void*)EnBigpamet_OverrideLimbDraw1,
+                      EnBigpamet_PostLimbDraw1, &self->actor, 0);
+    func_80A292A8(self, play);
 }
 }

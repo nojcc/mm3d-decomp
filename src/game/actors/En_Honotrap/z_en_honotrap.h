@@ -56,6 +56,7 @@ void EnHonotrap_EyeAttack(EnHonotrap* self, PlayState* play);  // 0x2AE648
 void EnHonotrap_EyeOpen2(EnHonotrap* self, PlayState* play);   // 0x2D27C0
 void EnHonotrap_EyeAttack2(EnHonotrap* self, PlayState* play); // 0x2D278C
 void EnHonotrap_EyeClose(EnHonotrap* self, PlayState* play);   // 0x2D293C
+void EnHonotrap_EyeClose2(EnHonotrap* self, PlayState* play);  // 0x314FCC
 void EnHonotrap_SetupEyeIdle(EnHonotrap* self);                // 0x3C1948
 void EnHonotrap_FlameGrow(EnHonotrap* self, PlayState* play);  // 0x2D23A8
 void EnHonotrap_FlameDrop(EnHonotrap* self, PlayState* play);  // 0x2ADD70

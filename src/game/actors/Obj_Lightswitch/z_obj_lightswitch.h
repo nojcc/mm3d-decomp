@@ -34,6 +34,7 @@ typedef struct ObjLightswitch {
 } ObjLightswitch;
 
 // The switch's face; MM3D's waking face is 2 (mm's 1).
+#define LIGHTSWITCH_FACE_ASLEEP 0
 #define LIGHTSWITCH_FACE_WAKING 2
 
 #define LIGHTSWITCH_TYPE_REGULAR 0
@@ -47,6 +48,8 @@ void ObjLightSwitch_Disabled(ObjLightswitch* self, PlayState* play);   // 0x2AA8
 void ObjLightswitch_PlayCinema(ObjLightswitch* self, PlayState* play); // 0x341628
 void ObjLightSwitch_SetupAsleep(ObjLightswitch* self);                 // 0x3BDD38
 void ObjLightSwitch_SetupFade(ObjLightswitch* self);                   // 0x3EA5DC
+void ObjLightSwitch_Asleep(ObjLightswitch* self, PlayState* play);     // 0x2AA6D8
+void ObjLightSwitch_Fade(ObjLightswitch* self, PlayState* play);       // 0x2CC2B8
 
 #ifdef __cplusplus
 }

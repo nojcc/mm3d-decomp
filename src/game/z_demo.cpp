@@ -93,4 +93,9 @@ void CutsceneHandler_StartScript(PlayState* play, CutsceneContext* csCtx) {
         csCtx->state++; // CS_STATE_RUN
     }
 }
+
+void Cutscene_StartManual(PlayState* play, CutsceneContext* csCtx) {
+    csCtx->state = CS_STATE_START;
+    csCtx->playerCue = NULL;
+}
 }

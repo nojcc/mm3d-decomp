@@ -127,6 +127,7 @@ void EnEgol_Wait(EnEgol* self, PlayState* play);                                
 void EnEgol_SetupWalk(EnEgol* self);                                                               // 0x30CD64
 void EnEgol_Walk(EnEgol* self, PlayState* play);                                                   // 0x574938
 void EnEgol_SlamWait(EnEgol* self, PlayState* play);                                               // 0x37A2BC
+void EnEgol_SlamEnd(EnEgol* self, PlayState* play);                                                // 0x37CDDC
 void EnEgol_Death(EnEgol* self, PlayState* play);                                                  // 0x551C14
 void EnEgol_SpawnEffect(EnEgol* self, Vec3f* pos, Vec3s* rot, s16 lifetime, f32 scale, s16 type);  // 0x3331D4
 void EnEgol_DestroyBlocks(EnEgol* self, PlayState* play, Vec3f* pos1, Vec3f* pos2);                // 0x46A6D8

@@ -16,6 +16,9 @@
  * Math3D_GetSphVsTriIntersectPoint: the sphere is MM3D's Spheref (mm: Sphere16); mm's two function statics are
  * locals; it calls Math_Vec3f_DistXYZ where mm calls Math3D_Vec3f_DistXYZ, and copies the sphere's center and the
  * result one float at a time through core registers.
+ * Math3D_PointInSquare2D writes its two lower-bound tests the other way round (`upperLeftX <= x`; MM3D's).
+ * Math3D_SphVsSphOverlapCenterDist is static (MM3D inlines it into Math3D_SphVsSphOverlap); its overlap threshold is
+ * 0.0001f (mm's 0.008f).
  * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6). */
 #include "global.h"
 
@@ -622,5 +625,36 @@ void Math3D_GetSphVsTriIntersectPoint(Spheref* sphere, TriNorm* tri, Vec3f* inte
     }
     splitRatio = sphere->radius / dist;
     Math3D_LineSplitRatio(&sSphereCenter, &sV0V1Center, splitRatio, intersectPoint);
+}
+
+s32 Math3D_PointInSquare2D(f32 upperLeftX, f32 lowerRightX, f32 upperLeftY, f32 lowerRightY, f32 x, f32 y) {
+    if ((upperLeftX <= x) && (x <= lowerRightX) && (upperLeftY <= y) && (y <= lowerRightY)) {
+        return true;
+    }
+    return false;
+}
+
+static s32 Math3D_SphVsSphOverlapCenterDist(Spheref* sphereA, Spheref* sphereB, f32* overlapSize, f32* centerDist) {
+    Vec3f diff;
+
+    diff.x = sphereA->center.x - sphereB->center.x;
+    diff.y = sphereA->center.y - sphereB->center.y;
+    diff.z = sphereA->center.z - sphereB->center.z;
+
+    *centerDist = sqrtf(SQ(diff.x) + SQ(diff.y) + SQ(diff.z));
+
+    *overlapSize = ((sphereA->radius + sphereB->radius) - *centerDist);
+    if (*overlapSize > 0.0001f) {
+        return true;
+    }
+
+    *overlapSize = 0.0f;
+    return false;
+}
+
+s32 Math3D_SphVsSphOverlap(Spheref* sphereA, Spheref* sphereB, f32* overlapSize) {
+    f32 centerDist;
+
+    return Math3D_SphVsSphOverlapCenterDist(sphereA, sphereB, overlapSize, &centerDist);
 }
 }

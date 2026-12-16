@@ -192,8 +192,8 @@ typedef struct Actor {
 typedef struct ActorListEntry {
     /* 0x0 */ int32_t length;
     /* 0x4 */ struct Actor* head;
-    /* 0x8 */ char unk_8[0x4];
-} ActorListEntry; // size = 0xC
+    /* 0x8 */ int32_t categoryChanged; // an actor changed category and must move to another list
+} ActorListEntry;                      // size = 0xC
 
 // One limb's pose relative to its parent, as the update leaves it (docs/actors.md "Skeletons").
 typedef struct SkelJoint {
@@ -424,8 +424,13 @@ typedef struct AnimationSpeedInfo {
 #define ACTOR_BG_IKNV_OBJ 0x1EB   // mm's 0x25C (EnTest3_SetupTalk_CutsceneCheck)
 
 // Actor.audioFlags; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64actor.h.
+#define ACTOR_AUDIO_FLAG_SFX_ACTOR_POS_1 (1 << 0)
+#define ACTOR_AUDIO_FLAG_SFX_ACTOR_POS_2 (1 << 1)
+#define ACTOR_AUDIO_FLAG_SFX_CENTERED_1 (1 << 2)
+#define ACTOR_AUDIO_FLAG_SFX_CENTERED_2 (1 << 3)
 #define ACTOR_AUDIO_FLAG_SFX_TIMER (1 << 4)
 #define ACTOR_AUDIO_FLAG_SEQ_KAMARO_DANCE (1 << 5)
+#define ACTOR_AUDIO_FLAG_SEQ_MUSIC_BOX_HOUSE (1 << 6)
 #define ACTOR_AUDIO_FLAG_SFX_ALL 0x1F
 #define ACTOR_FLAG_LOCK_ON_DISABLED (1 << 27) // cannot be locked onto
 
@@ -681,7 +686,8 @@ typedef struct PlayerImpact {
 #define PLAYER_IMPACT_BONK 2
 
 typedef struct ActorContext {
-    /* 0x000 */ char unk_000[0x3];
+    /* 0x000 */ uint8_t freezeFlashTimer; // mm's actorCtx.freezeFlashTimer (Enemy_StartFinishingBlow)
+    /* 0x001 */ char unk_001[0x2];
     /* 0x003 */ uint8_t lensActive; // the Lens of Truth is on
     /* 0x004 */ s8 lensMaskSize;    // mm's actorCtx.lensMaskSize; LENS_MASK_ACTIVE_SIZE when the mask is drawn
     /* 0x005 */ uint8_t flags;      // ACTORCTX_FLAG_*

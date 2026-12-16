@@ -25,6 +25,7 @@ extern RegEditor* gRegEditor; // 0x0066889C
 
 #define BASE_REG(n, r) (gRegEditor->data[n * REG_PER_GROUP + r])
 #define REG(r) BASE_REG(0, r)
+#define SREG(r) BASE_REG(1, r)
 #define MREG(r) BASE_REG(5, r)
 #define IREG(r) BASE_REG(9, r)
 #define KREG(r) BASE_REG(13, r)
@@ -33,6 +34,8 @@ extern RegEditor* gRegEditor; // 0x0066889C
 
 #define R_TIME_SPEED REG(15)
 #define R_RUN_SPEED_LIMIT REG(45)
+#define R_MOTION_BLUR_ALPHA SREG(90)
+#define R_MOTION_BLUR_ENABLED SREG(91)
 #define R_PLAY_FILL_SCREEN_ON MREG(64)
 #define R_PLAY_FILL_SCREEN_R MREG(65)
 #define R_PLAY_FILL_SCREEN_G MREG(66)

@@ -64,4 +64,10 @@ void func_809C42A8(EnEncount4* self, PlayState* play) {
         }
     }
 }
+
+void func_809C464C(EnEncount4* self, PlayState* play) {
+    if (self->timer == 0) {
+        Actor_Kill(&self->actor);
+    }
+}
 }

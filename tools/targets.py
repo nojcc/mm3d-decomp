@@ -91,7 +91,8 @@ class Targets:
             return out
         out += ["\t.arm", "%s:" % name]
         pool = arm_scan.pool_words(self.code, self.base, addr, size)
-        pool |= arm_scan.string_words(self.code, self.base, addr, size)  # string literals an ADR points at
+        strings = arm_scan.string_words(self.code, self.base, addr, size)  # string literals an ADR points at
+        pool |= strings
         end = addr + size
         nxt = self.rows.get(end)
         if (
@@ -126,7 +127,8 @@ class Targets:
             if (w & 0x0FFFFFF0) == 0x079FF100 and k not in pool:  # ldr<c> pc, [pc, rN, lsl #2]
                 switch = a + 4
             if k in pool or 4 * k >= csize:
-                sym = self.symbol_for_word(w)
+                # a string's bytes can look like an address ("n_l\0" is 0x006C5F6E); armcc's object has no relocation there
+                sym = None if k in strings else self.symbol_for_word(w)
                 out.append("\t.word %s" % sym if sym else "\t.word 0x%08x" % w)
                 continue
             bt = arm_scan.branch_target(w, a)

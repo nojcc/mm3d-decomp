@@ -7,7 +7,9 @@
  * are static: MM3D inlines them and has no copy of its own. Camera_CalcAtForScreen keeps &camera->at in a local `at`,
  * as mm's other Camera_CalcAt functions do, and clamps atTarget.y with the comparison reversed (Grezzo's: greater
  * than the floor height plus 10, keep it). Camera_ChangeSettingFlags (NON_MATCHING) rejects settings >= 99, MM3D's
- * CAM_SET_MAX; func_800DF498 and Camera_UnsetStateFlag are static (MM3D inlines them). */
+ * CAM_SET_MAX; func_800DF498 and Camera_UnsetStateFlag are static (MM3D inlines them). Camera_GetInputDirYaw and
+ * Camera_GetCamDirYaw inline Camera_GetInputDir and Camera_GetCamDir, which are static here; Camera_SetTargetActor is
+ * unchanged. */
 #include "global.h"
 
 extern "C" {
@@ -337,5 +339,39 @@ s32 Camera_CalcAtForScreen(Camera* camera, VecGeo* eyeAtDir, f32 yOffset, f32* f
     Camera_ScaledStepToCeilVec3f(&atTarget, at, camera->atLerpStepScale, camera->atLerpStepScale, 0.1f);
 
     return 1;
+}
+
+#ifdef NON_MATCHING
+// Scheduling: the game builds camera + 0x100 in r2 and moves status into r0 before the store; armcc stores through r0
+// and moves it after.
+s32 Camera_ChangeStatus(Camera* camera, s16 status) {
+    camera->status = status;
+    return camera->status;
+}
+#endif
+
+static Vec3s Camera_GetInputDir(Camera* camera) {
+    return camera->inputDir;
+}
+
+s16 Camera_GetInputDirYaw(Camera* camera) {
+    Vec3s dir = Camera_GetInputDir(camera);
+
+    return dir.y;
+}
+
+static Vec3s Camera_GetCamDir(Camera* camera) {
+    return camera->camDir;
+}
+
+s16 Camera_GetCamDirYaw(Camera* camera) {
+    Vec3s camDir = Camera_GetCamDir(camera);
+
+    return camDir.y;
+}
+
+void Camera_SetTargetActor(Camera* camera, Actor* actor) {
+    camera->target = actor;
+    camera->animState = 20;
 }
 }

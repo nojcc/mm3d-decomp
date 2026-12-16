@@ -7,7 +7,8 @@
  * unk_87C6. Environment_NewDay reads sInitSkyboxConfig as byte +0x12 of this file's .data (sKankyoData, 0x688648);
  * skyboxConfig is at EnvironmentContext +0x1A and lightConfig at +0x55. The skybox clamp is `> SKYBOX_CONFIG_27`
  * (mm's `>= SKYBOX_CONFIG_MAX` encodes as cmp #28), and day 1 is its own switch case (mm groups it with the default);
- * both are the game's bytes. */
+ * both are the game's bytes. Environment_StopTime and Environment_StartTime set sEnvIsTimeStopped, byte +0xC of
+ * sKankyoData. */
 #include "global.h"
 
 extern "C" {
@@ -130,5 +131,13 @@ void Environment_NewDay(EnvironmentContext* envCtx) {
             envCtx->changeLightNextConfig = 0;
             break;
     }
+}
+
+void Environment_StopTime(void) {
+    sKankyoData.isTimeStopped = true;
+}
+
+void Environment_StartTime(void) {
+    sKankyoData.isTimeStopped = false;
 }
 }

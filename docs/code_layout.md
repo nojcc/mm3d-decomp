@@ -9,7 +9,7 @@
 | | |
 |---|---|
 | `.text` | `0x00100000`-`0x0061d000` (5361664 bytes) |
-| Functions | 17536 (17282 ARM, 254 Thumb), 5361492 bytes |
+| Functions | 17535 (17281 ARM, 254 Thumb), 5361492 bytes |
 | Source files named by location strings | 106 |
 | Files with an anchored function | 106 |
 
@@ -30,7 +30,7 @@ end buckets addresses only to help plan where to look.
 |---|---|---|---|---|
 | anchored | loads a location string naming the file | 155 | 0.88% | 108652 |
 | helper | called by anchored functions of exactly one file (ARM calls only) | 437 | 2.49% | 86956 |
-| unknown | no evidence | 16944 | 96.62% | 5165884 |
+| unknown | no evidence | 16943 | 96.62% | 5165884 |
 
 Callers of anchored functions are not counted: shared code such as the archive reader is
 called from everywhere, and would be credited to whichever file happened to call it.
@@ -86,7 +86,7 @@ called from everywhere, and would be credited to whichever file happened to call
 | `0x00210000`-`0x00220000` | 162 | 2 | `ActorMultiEffect.cpp` (2) |
 | `0x00220000`-`0x00230000` | 236 | 2 | `actor_util.cpp` (2) |
 | `0x00230000`-`0x00240000` | 196 | 3 | `EnemyBasicEffectContainer.cpp` (3) |
-| `0x00240000`-`0x002d0000` | 1361 | 0 | none |
+| `0x00240000`-`0x002d0000` | 1360 | 0 | none |
 | `0x002d0000`-`0x002e0000` | 191 | 2 | `z_en_am.cpp` (1), `z_en_bb.cpp` (1) |
 | `0x002e0000`-`0x002f0000` | 147 | 1 | `z_fireobj.cpp` (1) |
 | `0x002f0000`-`0x00320000` | 618 | 0 | none |

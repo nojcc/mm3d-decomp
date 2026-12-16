@@ -302,4 +302,27 @@ void EnMaYto_SetupDefaultWait(EnMaYto* self) {
     self->unk31E = 2;
     self->actionFunc = EnMaYto_DefaultWait;
 }
+
+#ifdef NON_MATCHING
+// The branches are laid out differently: the game stores day 3's flag in place and shares one store for days 1
+// and 2, where armcc stores day 1's in place. With or without mm's empty default.
+void EnMaYto_SetTalkedFlag(void) {
+    switch (CURRENT_DAY) {
+        case 1:
+            SET_WEEKEVENTREG(WEEKEVENTREG_13_04);
+            break;
+
+        case 2:
+            SET_WEEKEVENTREG(WEEKEVENTREG_13_08);
+            break;
+
+        case 3:
+            SET_WEEKEVENTREG(WEEKEVENTREG_13_10);
+            break;
+
+        default:
+            break;
+    }
+}
+#endif
 }

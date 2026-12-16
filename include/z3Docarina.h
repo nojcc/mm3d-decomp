@@ -153,4 +153,44 @@ typedef struct OcarinaStaff {
     /* 0x2 */ u8 pos;   // original name: "locate"
 } OcarinaStaff;         // size = 0x3
 
+#ifdef __cplusplus
+// The first member of OcarinaMgr: all that is known of it is the method OcarinaMgr's destructor calls.
+class OcarinaMgrUnk00 {
+  public:
+    void FUN_00155014(void); // 0x155014
+};
+
+// The singleton behind mm's AudioOcarina_* calls, which in MM3D call its methods: the game's COMDAT static at
+// 0x7CB2D0 (guard 0x6B0A30). It holds what mm keeps in file statics (sOcarinaFlags, the three staffs). Its name is not
+// known.
+class OcarinaMgr {
+  public:
+    static OcarinaMgr& Get() {
+        static OcarinaMgr sInstance;
+        return sInstance;
+    }
+    OcarinaMgr();                                                // 0x1CA47C
+    ~OcarinaMgr();                                               // 0x1CA5AC
+    void FUN_0012be68(u32 ocarinaFlags);                         // 0x12BE68
+    void SetInstrument(u8 ocarinaInstrumentId);                  // 0x1CFB14
+    void SetPlaybackSong(s8 songIndexPlusOne, s8 playbackState); // 0x1D42D4
+    void FUN_005a030c(void);                                     // 0x5A030C
+    void FUN_005a0364(void);                                     // 0x5A0364
+    void FUN_005a064c(s32 arg);                                  // 0x5A064C
+    void FUN_005a0700(void);                                     // 0x5A0700
+    void FUN_005a070c(s32 arg);                                  // 0x5A070C
+    void FUN_005a0754(s32 arg0, s32 arg1);                       // 0x5A0754
+    void FUN_005a07ec(s32 arg);                                  // 0x5A07EC
+    void FUN_005a0814(s32 arg0, s32 arg1);                       // 0x5A0814
+
+    /* 0x00 */ OcarinaMgrUnk00 unk_00;
+    /* 0x01 */ char unk_01[0x1B];
+    /* 0x1C */ u32 ocarinaFlags;
+    /* 0x20 */ char unk_20[0x14];
+    /* 0x34 */ OcarinaStaff playingStaff;
+    /* 0x37 */ OcarinaStaff playbackStaff;
+    /* 0x3A */ OcarinaStaff recordingStaff;
+};
+#endif
+
 #endif

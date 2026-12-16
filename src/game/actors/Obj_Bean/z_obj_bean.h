@@ -32,7 +32,10 @@ typedef struct ObjBean {
     /* 0x294 */ s16 unk_1D8;
     /* 0x296 */ s16 unk_1DA;
     /* 0x298 */ s16 unk_1DC;
-    /* 0x29A */ char unk_29A[0x9];
+    /* 0x29A */ s16 unk_29A; // MM3D's (func_80938834 sets 30)
+    /* 0x29C */ char unk_29C[0x2];
+    /* 0x29E */ u8 unk_29E; // MM3D's (func_80938834 sets 1)
+    /* 0x29F */ char unk_29F[0x4];
     /* 0x2A3 */ s8 unk_1DF;
     /* 0x2A4 */ char unk_2A4[0x2];
     /* 0x2A6 */ u8 unk_1E4; // mm's s32
@@ -65,6 +68,7 @@ void func_80938358(ObjBean* self, PlayState* play); // 0x3C18B0
 void func_80938AD8(ObjBean* self, PlayState* play); // 0x492830
 void func_80938E00(Actor* thisx, PlayState* play);  // 0x407D00
 void func_80938834(ObjBean* self, PlayState* play); // 0x2AE15C
+void func_809388A8(ObjBean* self, PlayState* play); // 0x2AE1C0
 void func_80938A5C(ObjBean* self, PlayState* play); // 0x41855C
 void func_80938298(ObjBean* self, PlayState* play); // 0x418628
 void func_80938C1C(Actor* thisx, PlayState* play);  // 0x4BE074

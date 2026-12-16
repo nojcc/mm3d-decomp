@@ -23,6 +23,7 @@ typedef struct ObjFireshield {
 
 void func_80A4CC54(ObjFireshield* self);                  // 0x4ED8DC
 void func_80A4CCBC(ObjFireshield* self, PlayState* play); // 0x4E70BC
+void FUN_0046b834(ObjFireshield* self, PlayState* play);  // 0x46B834: mm's func_80A4CD28, an empty function
 
 extern s32 D_80A4D884[]; // 0x007AB9D8
 extern s32 D_80A4D894[]; // 0x007AB9E8

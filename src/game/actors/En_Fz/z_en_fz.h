@@ -22,7 +22,9 @@ typedef void (*EnFzActionFunc)(struct EnFz*, PlayState*);
 typedef struct EnFz {
     /* 0x0000 */ Actor actor;
     /* 0x01F8 */ EnFzActionFunc actionFunc;
-    /* 0x01FC */ char unk_1FC[0x14F0];
+    /* 0x01FC */ char unk_1FC[0x14D4];
+    /* 0x16D0 */ Vec3f originPos;
+    /* 0x16DC */ char unk_16DC[0x10];
     /* 0x16EC */ f32 speedXZ;
     /* 0x16F0 */ u32 envAlpha;
     /* 0x16F4 */ s16 wizrobeFlag;
@@ -47,6 +49,8 @@ void EnFz_Die(EnFz* self, PlayState* play);            // 0x52D2AC
 void EnFz_SetupDie(EnFz* self, PlayState* play);       // 0x31A37C
 void EnFz_Disappear(EnFz* self, PlayState* play);      // 0x51AF98
 void EnFz_SetupWait(EnFz* self);                       // 0x2D8EC4
+void EnFz_Wait(EnFz* self, PlayState* play);           // 0x51B174
+void EnFz_Appear(EnFz* self, PlayState* play);         // 0x51B0B0
 
 #ifdef __cplusplus
 }

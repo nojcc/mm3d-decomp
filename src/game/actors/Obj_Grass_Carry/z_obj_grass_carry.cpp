@@ -160,7 +160,7 @@ void ObjGrassCarry_Idle(ObjGrassCarry* self, PlayState* play) {
 }
 
 #ifdef NON_MATCHING
-// 4 words off: the argument registers for Actor_HeightDiff and Actor_WorldYawTowardActor are set in the other order.
+// 4 words off: the argument registers for FUN_00494fec and Actor_WorldYawTowardActor are set in the other order.
 void ObjGrassCarry_Main(ObjGrassCarry* self, PlayState* play) {
     Actor* thisx = &self->actor;
 
@@ -184,7 +184,7 @@ void ObjGrassCarry_Main(ObjGrassCarry* self, PlayState* play) {
         thisx->shape.rot.y = thisx->world.rot.y = self->grassElem->rotY;
         self->dropTable = self->grassElem->dropTable;
         thisx->xzDistToPlayer = Actor_WorldDistXZToActor(&self->actor, &player->actor);
-        thisx->playerHeightRel = Actor_HeightDiff(&self->actor, &player->actor);
+        thisx->playerHeightRel = FUN_00494fec(&self->actor, &player->actor);
         thisx->xyzDistToPlayerSq = SQ(thisx->xzDistToPlayer) + SQ(thisx->playerHeightRel);
         thisx->yawTowardsPlayer = Actor_WorldYawTowardActor(&self->actor, &player->actor);
         Actor_OfferCarry(&self->actor, play);

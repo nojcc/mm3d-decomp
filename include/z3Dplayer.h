@@ -15,6 +15,7 @@
 #define PLAYER_BODYPART_HEAD 7
 // Player.doorType: the door the player stands at; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64player.h.
 #define PLAYER_DOORTYPE_TALKING -1
+#define PLAYER_DOORTYPE_NONE 0
 #define PLAYER_DOORTYPE_STAIRCASE 4
 
 // The player's look in first person and with an aimed item (Player_UpdateLook).
@@ -138,6 +139,9 @@ typedef struct PlayerOverrideInputEntry {
 #define PLAYER_STATE1_10000000 (1 << 28)
 #define PLAYER_STATE1_20000000 (1 << 29)
 #define PLAYER_STATE1_80000000 (1 << 31)
+
+#define PLAYER_BOOTS_ZORA_UNDERWATER 5 // Player.currentBoots; from zeldaret/mm's PlayerBoots
+#define PLAYER_STATE2_1 (1 << 0)
 #define PLAYER_STATE2_10 (1 << 4)
 #define PLAYER_STATE2_80 (1 << 7)
 #define PLAYER_STATE2_40000 (1 << 18)
@@ -169,9 +173,16 @@ typedef struct PlayerOverrideInputEntry {
 typedef struct Player {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ u8 currentShield; // PLAYER_SHIELD_*
-    /* 0x1F9 */ char unk_1F9[0x6];
+    /* 0x1F9 */ s8 currentBoots;  // PLAYER_BOOTS_* (func_801242B4)
+    /* 0x1FA */ s8 heldItemButton;
+    /* 0x1FB */ s8 heldItemAction; // PLAYER_IA_*
+    /* 0x1FC */ u8 heldItemId;     // ITEM_*
+    /* 0x1FD */ char unk_1FD[0x1];
+    /* 0x1FE */ s8 itemAction;          // PLAYER_IA_*
     /* 0x1FF */ uint8_t transformation; // PLAYER_FORM_*
-    /* 0x200 */ char unk_200[0x134];
+    /* 0x200 */ char unk_200[0xB];
+    /* 0x20B */ u8 currentMask; // PLAYER_MASK_*
+    /* 0x20C */ char unk_20C[0x128];
     /* 0x334 */ SkelAnime skelAnime;
     /* 0x3BC */ char unk_3BC[0x528];
     /* 0x8E4 */ Actor* heldActor;
@@ -238,7 +249,13 @@ typedef struct Player {
     /* 0x11E91 */ u8 unk_B2B; // mm's: EnOt's func_80B5CEC8 sets 29 near the seahorse
     /* 0x11E92 */ char unk_11E92[0x34];
     /* 0x11EC6 */ u8 textboxBtnCooldownTimer; // mm's is an s8
-    /* 0x11EC7 */ char unk_11EC7[0x10D];
+    /* 0x11EC7 */ char unk_11EC7[0x19];
+    /* 0x11EE0 */ u8 unk_B74; // mm's names, after their offsets there (func_800B8D50)
+    /* 0x11EE1 */ u8 unk_B75;
+    /* 0x11EE2 */ s16 unk_B76;
+    /* 0x11EE4 */ f32 unk_B78;
+    /* 0x11EE8 */ f32 unk_B7C;
+    /* 0x11EEC */ char unk_11EEC[0xE8];
     /* 0x11FD4 */ MtxF shieldMf;
     /* 0x12004 */ char unk_12004[0x4C];
     /* 0x12050 */ u8 unk_D57; // mm's (func_800BC270)

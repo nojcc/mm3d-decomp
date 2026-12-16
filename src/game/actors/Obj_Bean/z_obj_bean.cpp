@@ -12,6 +12,8 @@
  * draw (mm clears draw first) and sets unk_1B2 to 150 (mm's 100, scaled for 30 frames a second). func_80937238,
  * func_80937268, func_809372A8 and func_80938A14 are static: MM3D inlines them. func_80937238 copies world.pos.y with
  * CopyF32.
+ * func_80938834 inlines func_80938874 (static), which in MM3D also sets
+ * unk_29A to 30 and unk_29E to 1.
  */
 #include "game/actors/Obj_Bean/z_obj_bean.h"
 
@@ -175,5 +177,21 @@ void func_809389BC(ObjBean* self, PlayState* play) {
         func_80937238(self);
         func_80938A14(self);
     }
+}
+
+static void func_80938874(ObjBean* self) {
+    self->actionFunc = func_809388A8;
+    self->dyna.actor.draw = func_80938E00;
+    self->dyna.actor.flags |= ACTOR_FLAG_UPDATE_CULLING_DISABLED;
+    self->dyna.actor.speed = 0.0f;
+    self->unk_29A = 30;
+    self->unk_29E = 1;
+}
+
+void func_80938834(ObjBean* self, PlayState* play) {
+    if (FUN_004ec7dc(&self->dyna)) {
+        func_80938874(self);
+    }
+    func_80936F24(self);
 }
 }

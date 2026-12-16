@@ -18,8 +18,8 @@ typedef struct ObjPurify {
     /* 0x20C */ ObjPurifyActionFunc actionFunc;
     /* 0x210 */ u8 gfxIndex;
     /* 0x211 */ char unk_211[0x3];
-    /* 0x214 */ s32 unk_214[4]; // MM3D's; Init clears them
-    /* 0x224 */ s16 timer;      // the purify wait; 45 frames (mm's 30, scaled by 3 / 2)
+    /* 0x214 */ void* unk_214[4]; // MM3D's models, two opaque then two translucent by gfxIndex; Init clears them
+    /* 0x224 */ s16 timer;        // the purify wait; 45 frames (mm's 30, scaled by 3 / 2)
     /* 0x226 */ s16 objectSlot;
     /* 0x228 */ f32 unk168[2]; // mm's unk168
 } ObjPurify;
@@ -41,6 +41,7 @@ void ObjPurify_Init(Actor* thisx, PlayState* play);         // 0x40A5BC
 void func_80A84EC0(ObjPurify* self, PlayState* play);       // 0x2CE19C
 void func_80A851C8(Actor* thisx, PlayState* play);          // 0x466DE0
 void func_80A85074(ObjPurify* self, PlayState* play);       // 0x340234
+void func_80A85304(Actor* thisx, PlayState* play);          // 0x488870
 void func_80A85010(ObjPurify* self, PlayState* play);       // 0x3821F8
 void ObjPurify_DoNothing(ObjPurify* self, PlayState* play); // 0x340230
 

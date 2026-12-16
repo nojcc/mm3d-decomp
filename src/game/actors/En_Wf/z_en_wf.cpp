@@ -4,6 +4,7 @@
  * Function bodies as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d. MM3D's func_8099177C turns by
  * mm's step times 2/3 (30 frames a second), stores playSpeed through FUN_004f7144 and updates the skeleton through
  * FUN_004cfab0; its clamps store 1.0f and -1.0f directly (mm's phi_f12 temporary would add a vmov the game lacks).
+ * func_80991438 is unchanged, with the run animation by index.
  */
 #include "game/actors/En_Wf/z_en_wf.h"
 
@@ -57,4 +58,12 @@ void func_8099177C(EnWf* self, PlayState* play) {
     }
 }
 #endif
+
+void func_80991438(EnWf* self) {
+    self->collider2.base.acFlags |= AC_ON;
+    Animation_MorphToLoop(&self->skelAnime, EN_WF_ANIM_RUN, -4.0f);
+    self->actor.world.rot.y = self->actor.shape.rot.y;
+    self->actor.speed = 8.0f;
+    self->actionFunc = func_8099149C;
+}
 }

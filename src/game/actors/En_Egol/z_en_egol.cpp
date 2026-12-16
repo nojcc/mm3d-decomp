@@ -7,6 +7,7 @@
  * with frames 3.0f and 7.0f (mm's 5.0f and 0.0f); EnEgol_GetWaypoint is static (MM3D inlines it).
  * EnEgol_SetupStop is in z_en_egol_2.cpp (EnEgol_Retreat calls it out of line).
  * EnEgol_StartDeathCutscene clears shape.shadowScale before it sets action and actionFunc (mm: after).
+ * EnEgol_SlamWait waits 30 frames (mm's 20) and inlines EnEgol_SetupSlamEnd (static).
  * Animation_OnFrame is FUN_004cfac0(&skelAnime, frame, 2.0f / 3) throughout; Actor_RequestQuakeAndRumble has no rumble
  * in MM3D. In the NON_MATCHING context: EnEgol_Stop does not call EnEgol_FootstepEffects (mm's 28.0f and 13.0f) but
  * plays NA_SE_EN_EYEGOLE_WALK on frames 8, 22, 35 and 39 of animation 16. EnEgol_Slam plays NA_SE_EN_EYEGOLE_WALK on
@@ -299,4 +300,23 @@ void EnEgol_Punch(EnEgol* self, PlayState* play) {
     }
 }
 #endif
+
+static void EnEgol_SetupSlamEnd(EnEgol* self) {
+    EnEgol_ChangeAnim(self, EYEGORE_ANIM_SLAM_END);
+    self->actionTimer = 0;
+    self->action = EYEGORE_ACTION_SLAM_END;
+    self->actionFunc = EnEgol_SlamEnd;
+}
+
+void EnEgol_SlamWait(EnEgol* self, PlayState* play) {
+    f32 curFrame = FUN_004ab850(&self->skelAnime);
+
+    if (curFrame >= self->animEndFrame) {
+        self->actionTimer++;
+        if (self->actionTimer > 30) {
+            self->eyeCollider.elements[0].base.elemMaterial = ELEM_MATERIAL_UNK2;
+            EnEgol_SetupSlamEnd(self);
+        }
+    }
+}
 }

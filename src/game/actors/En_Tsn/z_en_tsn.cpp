@@ -5,7 +5,8 @@
  * EnTsn_Fisherman_Idle: the talk offer needs xzDistToPlayer < 70.0f (mm 150.0f), Player_IsFacingActor within 0x4000
  * (mm 0x3000) and the player within 0x4000 of the fisherman's facing, and offers at 70.0f (mm 160.0f); its inlined
  * EnTsn_Fisherman_SetupTalk adds text 0x1075, once (WEEKEVENTREG_26_02), for a human with the hookshot in its slot
- * (Inventory_GetSlotItem). */
+ * (Inventory_GetSlotItem); and EnTsn_GiveSeahorse queues Bombers' Notebook events 0xC6 and 0xC7 (with 0x95) once
+ * the seahorse is taken. */
 #include "game/actors/En_Tsn/z_en_tsn.h"
 
 extern "C" {
@@ -14,6 +15,17 @@ void EnTsn_Seahorse_RemoveFromFishbowl(EnTsn* self, PlayState* play) {
     if (Actor_TextboxIsClosing(&self->actor, play)) {
         Message_StartTextbox(play, 0x107D, NULL);
         Actor_Kill(&self->actor);
+    }
+}
+
+void EnTsn_GiveSeahorse(EnTsn* self, PlayState* play) {
+    if (Actor_HasParent(&self->actor, play)) {
+        ENTSN_SET_Z(&self->fisherman->actor, false);
+        self->actionFunc = EnTsn_Seahorse_RemoveFromFishbowl;
+        Message_BombersNotebookQueueEvent(play, 0xC6, 0x95);
+        Message_BombersNotebookQueueEvent(play, 0xC7, 0x95);
+    } else {
+        Actor_OfferGetItem(&self->actor, play, 0x95, 2000.0f, 1000.0f);
     }
 }
 

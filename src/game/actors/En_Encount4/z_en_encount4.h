@@ -11,6 +11,10 @@ extern "C" {
 
 #define WEEKEVENTREG_85_40 PACK_WEEKEVENTREG_FLAG(85, 0x40)
 
+#define ENCOUNT4_GET_SWITCH_FLAG(thisx) ((thisx)->params & 0x7F)
+#define ENCOUNT4_GET_F000(thisx) (((thisx)->params >> 0xC) & 0xF)
+#define ENCOUNT4_SWITCH_FLAG_NONE 0x7F
+
 #define ENSKB_PARAM_0 0 // mm's EnSkb params, from ovl_En_Skb/z_en_skb.h
 
 // The captain Keeta (mm's ovl_En_Bsb), as far as func_809C42A8 reads it.

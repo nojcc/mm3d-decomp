@@ -43,8 +43,9 @@ typedef struct SaveData {
     /* 0x0010 */ int32_t totalDay;
     /* 0x0014 */ int32_t cutsceneIndex; // mm's gSaveContext.save.cutsceneIndex; 0xFFF0 and up run a script
     /* 0x0018 */ uint16_t time;         // 0x4000 is 6:00, 0xC000 is 18:00
-    /* 0x001A */ char unk_001A[0x4];
-    /* 0x001E */ uint8_t playerForm; // PLAYER_FORM_*
+    /* 0x001A */ char unk_001A[0x2];
+    /* 0x001C */ int16_t rupeeAccumulator; // mm's gSaveContext.rupeeAccumulator (Rupees_ChangeBy)
+    /* 0x001E */ uint8_t playerForm;       // PLAYER_FORM_*
     /* 0x001F */ char unk_001F[0x2];
     /* 0x0021 */ uint8_t stoneSetFlag; // the N64 game's gSaveContext.unk_1014, "stone_set_flag"
     /* 0x0022 */ char unk_0022[0x1];
@@ -53,7 +54,7 @@ typedef struct SaveData {
     /* 0x0132 */ int16_t healthCapacity; // 0x10 a heart
     /* 0x0134 */ int16_t health;
     /* 0x0136 */ uint8_t magicLevel; // mm's playerData.magicLevel (Item_DropCollectible)
-    /* 0x0137 */ uint8_t magic;      // 0x30 fills the single meter
+    /* 0x0137 */ int8_t magic;       // 0x30 fills the single meter (s8 as in mm: Magic_Add loads it signed)
     /* 0x0138 */ int16_t rupees;
     /* 0x013A */ char unk_013A[0x4];
     /* 0x013E */ uint8_t magicAcquired;       // the meter is drawn
@@ -69,11 +70,14 @@ typedef struct SaveData {
     /* 0x01F0 */ uint32_t questItems; // QUEST_*; bit 18: the Bombers' Notebook
     /* 0x01F4 */ uint8_t dungeonItems[10];
     /* 0x01FE */ int8_t dungeonKeys[9]; // by DUNGEON_INDEX_*; -1 none yet
-    /* 0x0207 */ char unk_0207[0x41];
+    /* 0x0207 */ char unk_0207[0x1];
+    /* 0x0208 */ int8_t strayFairies[10]; // mm's inventory.strayFairies, by dungeon
+    /* 0x0212 */ char unk_0212[0x36];
     /* 0x0248 */ PermanentSceneFlags permanentSceneFlags[120]; // by scene; mm's count
-    /* 0x1148 */ char unk_1148[0x6C];
-    /* 0x11B4 */ uint32_t pictoFlags0; // PictoValidFlag 0 to 31 (Snap_CheckFlag)
-    /* 0x11B8 */ uint32_t pictoFlags1; // PictoValidFlag 32 to 63
+    /* 0x1148 */ char unk_1148[0x60];
+    /* 0x11A8 */ uint32_t dekuPlaygroundHighScores[3]; // mm's saveInfo.dekuPlaygroundHighScores, by day
+    /* 0x11B4 */ uint32_t pictoFlags0;                 // PictoValidFlag 0 to 31 (Snap_CheckFlag)
+    /* 0x11B8 */ uint32_t pictoFlags1;                 // PictoValidFlag 32 to 63
     /* 0x11BC */ char unk_11BC[0x2C];
     /* 0x11E8 */ uint32_t scenesVisible[SCENES_VISIBLE_WORDS]; // a scene's map in play and on the Map screen: bit
                                                                // sceneNum % 32 of word sceneNum / 32 (Tingle's maps)
@@ -92,10 +96,12 @@ typedef struct SaveData {
     /* 0x12D1 */ u8 unk_12D1; // bit 2: EnTrt_ShopkeeperGone's text id 0x84A, and EnTrt_Hello's text id 0x835
     /* 0x12D2 */ char unk_12D2[0xA0];
     /* 0x1372 */ int8_t bombersCaughtNum; // the Bombers caught in the hide-and-seek (mm's saveInfo.bombersCaughtNum)
-    /* 0x1373 */ uint8_t bombersCaughtOrder[5]; // mm's saveInfo.bombersCaughtOrder; Sram_IncrementDay clears it
-    /* 0x1378 */ char unk_1378[0x11];
-    /* 0x1389 */ uint8_t spiderHouseMaskOrder[6]; // mm's saveInfo.spiderHouseMaskOrder: the fence's mask code
-    /* 0x138F */ char unk_138F[0x155];
+    /* 0x1373 */ uint8_t bombersCaughtOrder[5];   // mm's saveInfo.bombersCaughtOrder; Sram_IncrementDay clears it
+    /* 0x1378 */ int8_t lotteryCodes[3][3];       // mm's saveInfo.lotteryCodes
+    /* 0x1381 */ uint8_t spiderHouseMaskOrder[6]; // mm's saveInfo.spiderHouseMaskOrder: the fence's mask code
+    /* 0x1387 */ int8_t bomberCode[5];            // mm's saveInfo.bomberCode
+    /* 0x138C */ char unk_138C[0x157];
+    /* 0x14E3 */ uint8_t unk_14E3; // the Ocarina screen sets bit (1 << the player's form) when it closes in play
     /* 0x14E4 */ ScheduleEventState scheduleEvents[64]; // by ScheduleEvent
     /* 0x17E4 */ char unk_17E4[0xC0];
     /* 0x18A4 */ uint16_t scheduleSteps[122]; // by ScheduleStep: SCHEDULE_STEP_*
@@ -165,12 +171,30 @@ typedef struct RespawnData {
 #define TIMER_ID_MAX 7
 
 #define TIMER_STATE_OFF 0
+#define TIMER_STATE_START 1
 #define TIMER_STATE_STOP 5
+#define TIMER_COUNT_DOWN 0
+#define TIMER_COUNT_UP 1
 #define SECONDS_TO_TIMER(seconds) ((seconds) * 100)
 #define TIMER_STATE_6 6
 
 // CommonData.sunsSongState; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64save.h.
 #define SUNSSONG_INACTIVE 0
+
+// mm's MagicState (gCommonData.magicState).
+#define MAGIC_STATE_IDLE 0
+#define MAGIC_STATE_CONSUME_SETUP 1
+#define MAGIC_STATE_CONSUME 2
+#define MAGIC_STATE_METER_FLASH_1 3
+#define MAGIC_STATE_METER_FLASH_2 4
+#define MAGIC_STATE_RESET 5
+#define MAGIC_STATE_METER_FLASH_3 6
+#define MAGIC_STATE_CONSUME_LENS 7
+#define MAGIC_STATE_STEP_CAPACITY 8
+#define MAGIC_STATE_FILL 9
+#define MAGIC_STATE_CONSUME_GORON_ZORA_SETUP 10
+#define MAGIC_STATE_CONSUME_GORON_ZORA 11
+#define MAGIC_STATE_CONSUME_GIANTS_MASK 12
 
 typedef struct CommonData {
     /* 0x00000 */ char unk_00000[0x8]; // start and scene
@@ -189,10 +213,22 @@ typedef struct CommonData {
     /* 0x0352D */ uint8_t freeCameraInvert; // the Free Camera option: CAMERA_INVERT_*
     /* 0x0352E */ uint8_t volume;           // the Adjust Volume option: VOLUME_*, applied by Audio_SetVolumeSetting
     /* 0x0352F */ char unk_0352F[0x11];
-    /* 0x03540 */ uint8_t timerStates[TIMER_ID_MAX]; // TIMER_STATE_*, by TIMER_ID_*; mm's are u16
-    /* 0x03547 */ char unk_03547[0x9];
+    /* 0x03540 */ uint8_t timerStates[TIMER_ID_MAX];     // TIMER_STATE_*, by TIMER_ID_*; mm's are u16
+    /* 0x03547 */ uint8_t timerDirections[TIMER_ID_MAX]; // TIMER_COUNT_*; mm's are u16
+    /* 0x0354E */ char unk_0354E[0x2];
     /* 0x03550 */ int64_t timerCurTimes[TIMER_ID_MAX]; // by TIMER_ID_*
-    /* 0x03588 */ char unk_03588[0x10C];
+    /* 0x03588 */ int64_t timerTimeLimits[TIMER_ID_MAX];
+    /* 0x035C0 */ char unk_035C0[0xA8];
+    /* 0x03668 */ int16_t timerX[TIMER_ID_MAX];
+    /* 0x03676 */ int16_t timerY[TIMER_ID_MAX];
+    /* 0x03684 */ int16_t magicState; // MAGIC_STATE_*; this and the next six are mm's, in mm's order
+    /* 0x03686 */ int16_t isMagicRequested;
+    /* 0x03688 */ int16_t magicFlag;
+    /* 0x0368A */ int16_t magicCapacity;
+    /* 0x0368C */ int16_t magicFillTarget;
+    /* 0x0368E */ int16_t magicToConsume;
+    /* 0x03690 */ int16_t magicToAdd;
+    /* 0x03692 */ char unk_03692[0x2];
     /* 0x03694 */ uint16_t sunsSongState; // SUNSSONG_*: the N64 game's gSaveContext.sunsSongState
     /* 0x03696 */ char unk_03696[0x2];
     /* 0x03698 */ uint16_t minigameScore; // mm's gSaveContext.minigameScore
@@ -213,7 +249,9 @@ typedef struct CommonData {
     /* 0x1374A */ uint16_t nextHudVisibility; // set for a frame when the HUD is asked to change
     /* 0x1374C */ uint16_t hudVisibility;     // HUD_VISIBILITY_*
     /* 0x1374E */ uint16_t hudVisibilityTimer;
-    /* 0x13750 */ char unk_13750[0xD];
+    /* 0x13750 */ char unk_13750[0x4];
+    /* 0x13754 */ uint16_t dungeonSceneSharedIndex; // mm's gSaveContext.dungeonSceneSharedIndex: strayFairies' index
+    /* 0x13756 */ char unk_13756[0x7];
     /* 0x1375D */ uint8_t cutsceneTrigger; // the N64 game's gSaveContext.cutsceneTrigger (Cutscene_IsPlaying)
     /* 0x1375E */ char unk_1375E[0x5];
     /* 0x13763 */ uint8_t nextTransitionType; // the N64 game's gSaveContext.nextTransitionType (DmTag)
@@ -252,6 +290,14 @@ typedef enum WeekEventRegHorseRaceState {
 #define HS_BANK_RUPEES 0
 #define HIGH_SCORE(type) (gCommonData.save.highScores[(type)])
 #define HS_GET_BANK_RUPEES() (HIGH_SCORE(HS_BANK_RUPEES) & 0xFFFF)
+#define HS_BOAT_ARCHERY 3
+#define HS_HORSE_BACK_BALLOON 4
+#define HS_LOTTERY_GUESS 5
+#define HS_SHOOTING_GALLERY 6
+#define HS_GET_BOAT_ARCHERY_HIGH_SCORE() ((HIGH_SCORE(HS_BOAT_ARCHERY) & 0xFFFF0000) >> 0x10)
+#define HS_GET_HORSE_BACK_BALLOON_TIME() ((s32)HIGH_SCORE(HS_HORSE_BACK_BALLOON))
+#define HS_GET_TOWN_SHOOTING_GALLERY_HIGH_SCORE() ((s32)(HIGH_SCORE(HS_SHOOTING_GALLERY) & 0xFFFF))
+#define HS_GET_SWAMP_SHOOTING_GALLERY_HIGH_SCORE() ((s32)((HIGH_SCORE(HS_SHOOTING_GALLERY) & 0xFFFF0000) >> 0x10))
 
 // SaveData.weekEventReg's flags, packed as (byte << 8) | mask, and the player's form; from zeldaret/mm (CC0-1.0),
 // commit c632c7afa7c1, include/z64save.h, without the `(void)0,` they read through.
@@ -405,6 +451,25 @@ typedef enum WeekEventRegHorseRaceState {
 #define WEEKEVENTREG_100_02 PACK_WEEKEVENTREG_FLAG(100, 0x02)
 #define GET_PLAYER_FORM (gCommonData.save.playerForm)
 #define CUR_FORM ((gCommonData.save.playerForm == PLAYER_FORM_HUMAN) ? 0 : gCommonData.save.playerForm)
+// From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64save.h, with MM3D's buttons (EQUIP_BUTTON_*).
+#define BUTTON_ITEM_EQUIP(form, button) (gCommonData.save.equipment.buttonItems[form][button])
+#define C_SLOT_EQUIP(form, button) (gCommonData.save.equipment.buttonSlots[form][button])
+#define GET_CUR_FORM_BTN_ITEM(btn) \
+    ((u8)((btn) == EQUIP_BUTTON_B ? BUTTON_ITEM_EQUIP(CUR_FORM, btn) : BUTTON_ITEM_EQUIP(0, btn)))
+#define SET_CUR_FORM_BTN_ITEM(btn, item)             \
+    if ((btn) == EQUIP_BUTTON_B) {                   \
+        BUTTON_ITEM_EQUIP(CUR_FORM, (btn)) = (item); \
+    } else {                                         \
+        BUTTON_ITEM_EQUIP(0, (btn)) = (item);        \
+    }                                                \
+    (void)0
+#define SET_CUR_FORM_BTN_SLOT(btn, item)        \
+    if ((btn) == EQUIP_BUTTON_B) {              \
+        C_SLOT_EQUIP(CUR_FORM, (btn)) = (item); \
+    } else {                                    \
+        C_SLOT_EQUIP(0, (btn)) = (item);        \
+    }                                           \
+    (void)0
 // From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64save.h.
 #define CHECK_QUEST_ITEM(item) (gCommonData.save.questItems & gBitFlags[item])
 

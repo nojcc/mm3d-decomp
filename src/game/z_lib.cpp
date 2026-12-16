@@ -8,7 +8,10 @@
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/code/z_lib.c, bodies
  * unchanged: Math_Vec3f_Pitch and every function after it in this file, except FUN_003b6144,
  * which stores through s16 (MM3D sign-extends the value there and not in FUN_003b615c), and Math_Vec3f_StepTo, whose
- * speed MM3D scales by 2/3 for 30 frames a second.
+ * speed MM3D scales by 2/3 for 30 frames a second. Math_ApproachZeroF scales scale and maxStep by 2/3 as well (MM3D's),
+ * and when the value is under 1e-5 the step is the whole value, as in MM3D's Math_SmoothStepToF. Math_ApproachF
+ * (NON_MATCHING) does the same with the difference to the target (in a local, diff, where mm computes the step
+ * directly).
  * Lib_SegmentedToVirtual: mm returns SEGMENTED_TO_K0(ptr); MM3D has no segments and returns ptr. The game has no
  * call to it: armlink inlined each one as a NOP, and the build does the same (symbols/removed.csv). */
 #include "global.h"
@@ -264,5 +267,61 @@ void* Lib_MemSet(void* buffer, s32 value, size_t size) {
 
 void* Lib_SegmentedToVirtual(void* ptr) {
     return ptr;
+}
+
+void Math_ApproachZeroF(f32* pValue, f32 scale, f32 maxStep) {
+    f32 step;
+
+    scale = scale * 2.0f / 3.0f;
+    maxStep = maxStep * 2.0f / 3.0f;
+
+    step = *pValue * scale;
+    if (fabsf(*pValue) < 1e-5f) {
+        step = *pValue;
+    }
+
+    if (step > maxStep) {
+        step = maxStep;
+    } else if (step < -maxStep) {
+        step = -maxStep;
+    }
+    *pValue -= step;
+}
+
+#ifdef NON_MATCHING
+// 4 words off: the game holds 2.0f in s6 and 1/3 in s5, armcc the other way round.
+void Math_ApproachF(f32* pValue, f32 target, f32 scale, f32 maxStep) {
+    f32 diff;
+    f32 step;
+
+    if (*pValue != target) {
+        diff = target - *pValue;
+        scale = scale * 2.0f / 3.0f;
+        maxStep = maxStep * 2.0f / 3.0f;
+
+        step = diff * scale;
+        if (fabsf(diff) < 1e-5f) {
+            step = diff;
+        }
+
+        if (step > maxStep) {
+            step = maxStep;
+        } else if (step < -maxStep) {
+            step = -maxStep;
+        }
+        *pValue += step;
+    }
+}
+#endif
+
+void Lib_Vec3f_TranslateAndRotateY(Vec3f* translation, s16 rotAngle, Vec3f* src, Vec3f* dst) {
+    f32 cos;
+    f32 sin;
+
+    cos = Math_CosS(rotAngle);
+    sin = Math_SinS(rotAngle);
+    dst->x = translation->x + (src->x * cos + src->z * sin);
+    dst->y = translation->y + src->y;
+    dst->z = translation->z + (src->z * cos - src->x * sin);
 }
 }

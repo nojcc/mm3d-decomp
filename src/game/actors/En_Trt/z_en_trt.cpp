@@ -310,7 +310,7 @@ void EnTrt_IdleAwake(EnTrt* self, PlayState* play) {
             self->flags |= ENTRT_TALKED;
         }
         EnTrt_ChangeAnim(&self->skelAnime, sEnTrtAnimationInfo, TRT_ANIM_SLEEPING);
-        self->blinkFunc = EnTrt_EyesClosed;
+        self->blinkFunc = FUN_0026b174;
         self->timer = 68;
         self->actionFunc = EnTrt_BeginInteraction;
     } else if ((player->actor.world.pos.x >= -50.0f) && (player->actor.world.pos.x <= -25.0f) &&
@@ -324,7 +324,7 @@ void EnTrt_IdleAwake(EnTrt* self, PlayState* play) {
         self->sleepSoundTimer = 15;
         self->actor.textId = 0;
         self->actionFunc = EnTrt_IdleSleeping;
-        self->blinkFunc = EnTrt_EyesClosed;
+        self->blinkFunc = FUN_0026b174;
     }
 }
 
@@ -471,7 +471,7 @@ void EnTrt_Surprised(EnTrt* self, PlayState* play) {
         if (DECR(self->timer) == 0) {
             EnTrt_ChangeAnim(&self->skelAnime, sEnTrtAnimationInfo, TRT_ANIM_SURPRISED);
             self->animIndex = TRT_ANIM_SURPRISED;
-            self->blinkFunc = EnTrt_OpenEyes2;
+            self->blinkFunc = FUN_0026b0e8;
             Actor_PlaySfx(&self->actor, NA_SE_EN_KOTAKE_SURPRISED);
             self->timer = 45;
             self->cutsceneState = ENTRT_CUTSCENESTATE_PLAYING;
