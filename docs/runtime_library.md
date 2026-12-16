@@ -63,10 +63,23 @@ reaches them: `0x100272` and `0x10028C` (the emergency exception buffer), `0x101
 
 ## The library's ARM routines
 
-The library also has ARM code, which the ARM-only rule above classifies: the ones only the
-runtime reaches are in `runtime` (the table below). Those the game also reaches, probably
-`malloc`, `free`, `abort`, `memcpy`, `strlen` and the like, stay `game`: some may be Nintendo's
-retargeting of the library rather than ARM's, and nothing classifies them by name yet.
+The library also has ARM code. The ones only the runtime reaches are in `runtime` by the closure.
+ARM routines the game reaches are in `runtime` only when `config/us/runtime_library.csv` names them
+with confidence `confirmed`, the same as Thumb seeds:
+
+- **The C library's hard-float math:** `__hardfp_sinf` (`0x22A19C`), `__hardfp_cosf` (`0x22A024`),
+  `__hardfp_acosf` (`0x22DE58`) and `__hardfp_atan2f` (`0x1E4D68`). armlink placed them among the
+  game's code, not in the library's block, but they set `errno` through `__set_errno`
+  (`0x10065E`) and share the library's helpers: the argument reduction `__mathlib_rredf2`
+  (`0x1BDD44`), `__ARM_fpclassifyf` (`0x1C6A90`) and `__mathlib_flt_underflow` (`0x1C6ABC`).
+  Those three stay `game` for now, because other unnamed math routines that call them (at
+  `0x1808BC`, `0x1CDCE0` and `0x1CE440`) are not confirmed yet.
+- **Hand-written ABI routines:** `__aeabi_memcpy4` (`0x1F26D8`), `__aeabi_memclr` (`0x16E4E0`),
+  `__aeabi_idivmod` (`0x3020C4`) and `__aeabi_atexit` (`0x303498`, a no-op).
+
+Other ARM routines the game reaches, probably `malloc`, `free`, `abort`, `memcpy`, `strlen` and the
+like, stay `game`: some may be Nintendo's retargeting of the library rather than ARM's, and none is
+named yet.
 
 ## The classification
 
@@ -88,13 +101,23 @@ Confirmed library (named and internal): **57 of 254** Thumb functions, 5182 of 2
 
 ### ARM functions
 
-**3** ARM functions, 72 code bytes, are in `runtime`: only the runtime reaches them. Of the 29 ARM functions that only Thumb code reaches, 1 are `runtime`, 1 `sdk` and 27 stay `game` (a Thumb function that reaches them is not confirmed library).
+**13** ARM functions, 2576 code bytes, are in `runtime`: library routines named in config/us/runtime_library.csv, and ARM code only the runtime reaches. Of the 29 ARM functions that only Thumb code reaches, 1 are `runtime`, 1 `sdk` and 27 stay `game` (a Thumb function that reaches them is not confirmed library).
 
-| Address | Code bytes | Reached from |
-|---|---|---|
-| `0x00300da8` | 4 | 1 Thumb runtime |
-| `0x0038e940` | 4 | 1 ARM runtime |
-| `0x0061cf74` | 64 | 1 ARM runtime |
+| Address | Code bytes | Reached from | Role |
+|---|---|---|---|
+| `0x0016ae7c` | 4 | 1 ARM runtime |  |
+| `0x0016e4e0` | 64 | 26 ARM game | `__aeabi_memclr`: ARM: stores zero bytes and a halfword to align r0 to a word, then tail-branches to the word-aligned clear at 0x300308 (__aeabi_memclr4); hand-written RVCT library code, 26 game callers |
+| `0x001e4d68` | 628 | 31 ARM game | `__hardfp_atan2f`: ARM: the C library atan2f for --fpu hard-float: two float arguments, quadrant results from +-pi/2 and +-pi constants, y/x through __ARM_fpclassifyf (0x1c6a90) and __mathlib_flt_underflow (0x1c6abc) when the quotient is subnormal |
+| `0x001f26d8` | 116 | 104 ARM game, 1 ARM sdk | `__aeabi_memcpy4`: ARM: word-aligned copy in 32-byte LDM/STM blocks with PLD prefetch, then 16, 8, 4, 2 and 1-byte tails; hand-written RVCT library code, 105 game callers |
+| `0x0022a024` | 376 | 304 ARM game | `__hardfp_cosf`: ARM: the C library cosf for --fpu hard-float: polynomial on reduced arguments, __mathlib_rredf2 (0x1bdd44) for large ones, and __set_errno (0x10065e, EDOM) for infinities; include/functions.h declares it as cosf |
+| `0x0022a19c` | 456 | 309 ARM game | `__hardfp_sinf`: ARM: the C library sinf for --fpu hard-float: polynomial on reduced arguments, __mathlib_rredf2 (0x1bdd44) for large ones, __ARM_fpclassifyf and __mathlib_flt_underflow for tiny ones, and __set_errno (0x10065e, EDOM) for infinities; include/functions.h declares it as sinf |
+| `0x0022de58` | 300 | 13 ARM game | `__hardfp_acosf`: ARM: the C library acosf for --fpu hard-float: pi/2 and pi as two-part constants (1.5703125 + 4.84e-4, 3.140625 + 9.68e-4), sqrt((1-\|x\|)/2) for \|x\| >= 0.5, and __set_errno (0x10065e, EDOM) outside [-1, 1] |
+| `0x00300da8` | 4 | 1 Thumb runtime |  |
+| `0x003020c4` | 540 | 70 ARM game, 2 Thumb game | `__aeabi_idivmod`: ARM: signed division returning quotient in r0 and remainder in r1 by an unrolled shift-and-subtract ladder, the RVCT library routine armcc calls for / and % on ints; 72 game callers |
+| `0x003022e0` | 16 | 1 ARM runtime |  |
+| `0x00303498` | 4 | 41 ARM game, 2 Thumb game, 1 Thumb runtime | `__aeabi_atexit`: ARM: a lone BX LR, the C++ ABI's destructor registration made a no-op; it sits in the library's block right after __cxa_guard_acquire (0x303484), and the game's static constructors (__sti units, 44 of them) call it with (object, destructor, &__dso_handle) |
+| `0x0038e940` | 4 | 1 ARM runtime |  |
+| `0x0061cf74` | 64 | 1 ARM runtime |  |
 
 ### Named
 
@@ -184,7 +207,7 @@ Confirmed library (named and internal): **57 of 254** Thumb functions, 5182 of 2
 | `0x00100510` | 28 | 1 ARM game | `atoi`: Saves errno, calls strtol(s, NULL, 10), restores errno; atoi and atol are identical on ARM |
 | `0x00100540` | 108 | 1 ARM game |  |
 | `0x00100654` | 10 | none found |  |
-| `0x0010065e` | 14 | 10 ARM game | `__set_errno`: Stores its argument into errno via the errno-address routine 0x2ff570; called from 9 ARM sites |
+| `0x0010065e` | 14 | 7 ARM game, 3 ARM runtime | `__set_errno`: Stores its argument into errno via the errno-address routine 0x2ff570; called from 9 ARM sites |
 | `0x001006dc` | 168 | 1 Thumb runtime | `_strtoul`: Unsigned conversion core: 0x/0X prefix, base auto-detect 8/10/16, 16-bit halves for overflow (errno 2, returns -1), sets endptr |
 | `0x00100800` | 60 | 1 ARM game | `snprintf`: (buf, n, fmt, ...) forwarding to vsnprintf; called from game code. |
 | `0x0010083c` | 144 | 1 Thumb game | `_printf_mbtowc`: In wide printf, a byte string is converted to wide with the locale mbrtowc step (0x2ff530), padded, and each wide char sent to the callback |

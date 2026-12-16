@@ -105,6 +105,15 @@ address,name,confidence,evidence
 00103502,,unknown,"Rogue Wave string rep allocation with growth (n + n/2 + n/8, at least n+32), via _C_get_rep; returns the data pointer."
 00103534,std::string::replace,probable,"Rogue Wave basic_string replace(pos1, n1, s, slen, pos2, n2); raises error 9 out_of_range and 8 length_error, reallocates or memmoves in place."
 001036b0,std::string::operator=,probable,"assign(const char*): strlen then replace, or clears/unshares for an empty string; image range also spans filebuf code."
+0016e4e0,__aeabi_memclr,confirmed,"ARM: stores zero bytes and a halfword to align r0 to a word, then tail-branches to the word-aligned clear at 0x300308 (__aeabi_memclr4); hand-written RVCT library code, 26 game callers"
+001bdd44,__mathlib_rredf2,probable,"ARM: float argument reduction by pi/2 for sinf and cosf; returns -1 for Inf/NaN, else splits the exponent and multiplies the mantissa by a table of 2/pi bits (Payne-Hanek); called only from 0x22a024 and 0x22a19c"
+001c6a90,__ARM_fpclassifyf,probable,"ARM: classifies a float by its exponent and mantissa bits into the library FP_ category codes (4 normal, 5 subnormal, 2 infinite and so on); sinf calls it for tiny arguments"
+001c6abc,__mathlib_flt_underflow,probable,ARM: returns a tiny constant squared to raise the underflow flag; sinf calls it when __ARM_fpclassifyf reports a subnormal
+001e4d68,__hardfp_atan2f,confirmed,"ARM: the C library atan2f for --fpu hard-float: two float arguments, quadrant results from +-pi/2 and +-pi constants, y/x through __ARM_fpclassifyf (0x1c6a90) and __mathlib_flt_underflow (0x1c6abc) when the quotient is subnormal"
+001f26d8,__aeabi_memcpy4,confirmed,"ARM: word-aligned copy in 32-byte LDM/STM blocks with PLD prefetch, then 16, 8, 4, 2 and 1-byte tails; hand-written RVCT library code, 105 game callers"
+0022a024,__hardfp_cosf,confirmed,"ARM: the C library cosf for --fpu hard-float: polynomial on reduced arguments, __mathlib_rredf2 (0x1bdd44) for large ones, and __set_errno (0x10065e, EDOM) for infinities; include/functions.h declares it as cosf"
+0022a19c,__hardfp_sinf,confirmed,"ARM: the C library sinf for --fpu hard-float: polynomial on reduced arguments, __mathlib_rredf2 (0x1bdd44) for large ones, __ARM_fpclassifyf and __mathlib_flt_underflow for tiny ones, and __set_errno (0x10065e, EDOM) for infinities; include/functions.h declares it as sinf"
+0022de58,__hardfp_acosf,confirmed,"ARM: the C library acosf for --fpu hard-float: pi/2 and pi as two-part constants (1.5703125 + 4.84e-4, 3.140625 + 9.68e-4), sqrt((1-|x|)/2) for |x| >= 0.5, and __set_errno (0x10065e, EDOM) outside [-1, 1]"
 002ff1a8,_printf_char_file,probable,"Calls _printf_char_common with the fputc-style callback 0x1000a8, then returns -1 if ferror (0x1000a0) reports an error."
 002ff1d0,_printf_pre_padding,confirmed,"Unless left-justify flag set, emits width count of '0' (zero-pad flag) or ' ' through the putc callback, counting output."
 002ff1fc,_printf_post_padding,confirmed,"If left-justify flag set, emits width count spaces through the putc callback, counting output."
@@ -133,6 +142,7 @@ address,name,confidence,evidence
 00302004,setvbuf,probable,Sets a stream's buffer and buffering mode.
 00302050,fclose,probable,"Flushes and closes a stream, freeing its buffer."
 003020a8,std::terminate,probable,"Gets the EH globals (0x1002aa), calls a one-shot handler at +16 (cleared first) or the terminate handler at +8, then abort."
+003020c4,__aeabi_idivmod,confirmed,"ARM: signed division returning quotient in r0 and remainder in r1 by an unrolled shift-and-subtract ladder, the RVCT library routine armcc calls for / and % on ints; 72 game callers"
 003024ac,,unknown,"Builds the locale name string for a category mask: the single category's name, or '*' plus 5x8 hex words of the __rt_locale pointers."
 0030254a,_setlocale_r,probable,"(buffer, category mask 1..31, name): NULL name queries; a '*' name decodes the hex encoding back into __rt_locale; otherwise applies the named locale."
 003025b4,,unknown,"Applies a named locale per category bit, calling _get_lc_ctype/_get_lc_numeric (others linked out as nops) into __rt_locale, then builds the result name."
@@ -169,6 +179,7 @@ address,name,confidence,evidence
 003033e0,,unknown,"Locale implementation dtor: frees the name, the facet array and the category-name strings."
 003033fc,,unknown,"One-time locale init: builds the classic (C) implementation with category names and a second one, and sets the global locale pointer."
 00303484,__cxa_guard_acquire,confirmed,"Returns 1 and sets *guard=1 if the guard is 0, else 0 (single-threaded); brackets 733 ARM static inits and the library's own."
+00303498,__aeabi_atexit,confirmed,"ARM: a lone BX LR, the C++ ABI's destructor registration made a no-op; it sits in the library's block right after __cxa_guard_acquire (0x303484), and the game's static constructors (__sti units, 44 of them) call it with (object, destructor, &__dso_handle)"
 00303b80,,unknown,"Copy ctor of the 8-byte catalog-table element (catd, locale): copies catd and assigns the locale."
 00303cd4,std::max<unsigned int>,confirmed,Returns a reference to the larger of two unsigned values; used in string capacity growth.
 00303ce0,std::string::_C_get_rep,probable,"Allocates a refcounted string rep (12-byte header {refs, capacity, size}) for (capacity, size); raises error 8 length_error if too large."
