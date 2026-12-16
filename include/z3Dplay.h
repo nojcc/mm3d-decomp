@@ -115,7 +115,8 @@ typedef struct ZARInfo {
     /* 0x18 */ char unk_18[0x4];
     /* 0x1C */ s32 filetypeMap[17]; // -1 for a type the archive does not have
     /* 0x60 */ void** cmbManagers;
-    /* 0x64 */ char unk_64[0x10];
+    /* 0x64 */ void** unk_64; // what FUN_0022dd3c returns, indexed; filetypeMap[1]
+    /* 0x68 */ char unk_68[0xC];
     /* 0x74 */ CollisionHeader** colHeaders; // what FUN_0060a6f8 returns, indexed; oot3d's unk_5C at MM3D's offset
     /* 0x78 */ char unk_78[0x8];
     /* 0x80 */ void** unk_80; // what FUN_0019880c returns, indexed; filetypeMap[9]
@@ -181,11 +182,28 @@ typedef struct SoundSource {
 
 #define SOUND_SOURCE_COUNT 16
 
+// What PlayState.unk_0100 points at, as far as the C reads it.
+typedef struct PlayUnk100 {
+    /* 0x000 */ char unk_000[0x186];
+    /* 0x186 */ uint8_t unk_186;
+} PlayUnk100;
+
+// A scene's actor cutscene camera entry; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64scene.h.
+typedef struct ActorCsCamInfo {
+    /* 0x0 */ s16 setting; // CAM_SET_*
+    /* 0x2 */ s16 count;
+    /* 0x4 */ Vec3s* actorCsCamFuncData; // s16 data grouped in threes
+} ActorCsCamInfo;                        // size = 0x8
+
 typedef struct PlayState {
     /* 0x0000 */ GameState state;
-    /* 0x0094 */ char unk_0094[0xA4];
+    /* 0x0094 */ char unk_0094[0x6C];
+    /* 0x0100 */ struct PlayUnk100* unk_0100; // the screen at 0x63A8AC sets its unk_186 while it is up
+    /* 0x0104 */ char unk_0104[0x34];
     /* 0x0138 */ uint32_t frames; // the game state's ticks (counted by 0x106740), from 0 again in a new scene
-    /* 0x013C */ char unk_013C[0xC];
+    /* 0x013C */ char unk_013C[0x1];
+    /* 0x013D */ uint8_t unk_13D; // 4 in play: the screens check it before treating the game state as play
+    /* 0x013E */ char unk_013E[0xA];
     /* 0x0148 */ int16_t sceneNum;
     /* 0x014A */ char unk_014A[0xAE];
     /* 0x01F8 */ View view; // the eye is where the frame is drawn from (docs/actors.md)
@@ -196,7 +214,9 @@ typedef struct PlayState {
     /* 0x0A78 */ int16_t activeCamId;              // the index of the camera the view follows
     /* 0x0A7A */ char unk_0A7A[0xE];
     /* 0x0A88 */ LightContext lightCtx; // FUN_001e77c4's second argument
-    /* 0x0AA0 */ char unk_0AA0[0x10];
+    /* 0x0AA0 */ char unk_0AA0[0xC];
+    /* 0x0AAC */ uint16_t unk_0AAC; // the screen at 0x63A8AC sets it to 1 in its build
+    /* 0x0AAE */ char unk_0AAE[0x2];
     /* 0x0AB0 */ CollisionContext colCtx; // Camera_GetFloorYLayer
     /* 0x20B0 */ ActorContext actorCtx;
     /* 0x238C */ char unk_238C[0x1C];
@@ -221,7 +241,9 @@ typedef struct PlayState {
     /* 0x868E */ u8 minigameState; // mm's interfaceCtx.minigameState: MINIGAME_STATE_*
     /* 0x868F */ char unk_868F[0x7];
     /* 0x8696 */ u16 perfectLettersOn; // mm's interfaceCtx.perfectLettersOn
-    /* 0x8698 */ char unk_8698[0x14];
+    /* 0x8698 */ char unk_8698[0x10];
+    /* 0x86A8 */ u8 unk_86A8; // a message variable's value (FUN_0061312c)
+    /* 0x86A9 */ char unk_86A9[0x3];
     /* 0x86AC */ u16 gameOverState; // mm's gameOverCtx.state, where EnItem00_Update reads it (read, not run)
     /* 0x86AE */ char unk_86AE[0x6];
     /* 0x86B4 */ Vec3f sunPos; // mm's envCtx.sunPos (ShotSun_UpdateHyliaSun)
@@ -289,7 +311,8 @@ typedef struct PlayState {
     /* 0xC4C9 */ u8 haltAllActors;
     /* 0xC4CA */ char unk_C4CA[0xE];
     /* 0xC4D8 */ struct ActorEntry* linkActorEntry;
-    /* 0xC4DC */ char unk_C4DC[0x8];
+    /* 0xC4DC */ char unk_C4DC[0x4];
+    /* 0xC4E0 */ ActorCsCamInfo* actorCsCamList;
     /* 0xC4E4 */ struct EntranceEntry* setupEntranceList;
     /* 0xC4E8 */ u16* setupExitList;         // the scene setup's exits, entrances indexed by an actor's exit number
     /* 0xC4EC */ struct Path* setupPathList; // the scene setup's paths (SubS_GetAdditionalPath)
@@ -318,8 +341,17 @@ typedef struct PlayState {
     /* 0xC860 */ TransitionContext transitionCtx;
     /* 0xCA98 */ char unk_CA98[0x14];
     /* 0xCAAC */ TransitionFade transitionFadeFlash; // drawn by TransitionFade_Draw after the transition
-    /* 0xCAB8 */ char unk_CAB8[0x20C];
-    /* 0xCCC4 */ void* unk_CCC4; // MM3D's: EnJso_FallDownAndTalk hands it to FUN_0020b9ec
+    /* 0xCAB8 */ char unk_CAB8[0x1F2];
+    /* 0xCCAA */ u16 unk_CCAA;     // MM3D's: Scene_SetExitFade leaves the transition type alone while it is set
+    /* 0xCCAC */ uint8_t unk_CCAC; // the screen at 0x63A8AC clears it in its build
+    /* 0xCCAD */ char unk_CCAD[0xC];
+    /* 0xCCB9 */ uint8_t unk_CCB9; // the screen at 0x63A8AC clears it in its slot 10
+    /* 0xCCBA */ char unk_CCBA[0x6];
+    /* 0xCCC0 */ uint8_t unk_CCC0; // the object at 0x63A90C sets it and clears unk_CCC1 in its slots 2 and 3
+    /* 0xCCC1 */ uint8_t unk_CCC1;
+    /* 0xCCC2 */ char unk_CCC2[0x2];
+    /* 0xCCC4 */ struct UnkPlayCCC4*
+        unk_CCC4; // MM3D's (include/unk_play_ccc4.h): EnJso_FallDownAndTalk hands it to FUN_0020b9ec
     /* 0xCCC8 */ char unk_CCC8[0x80];
     /* 0xCD48 */ f32 kafeiControlStickMagnitude; // where MM3D keeps EnTest3's file-level sKafeiControlStickMagnitude
     /* 0xCD4C */ s16 kafeiControlStickAngle;     // where MM3D keeps EnTest3's file-level sKafeiControlStickAngle
@@ -421,6 +453,8 @@ typedef struct PlayState {
     /* 0xF0D0 */ struct EnOt* D_80B5E888;  // and EnOt's D_80B5E888, the seahorse waiting to be paired
     /* 0xF0D4 */ char unk_F0D4[0x1F18];
     /* 0x10FEC */ u16 sMa4CueId; // where MM3D keeps EnMa4's file-level sCueId
+    /* 0x10FEE */ char unk_10FEE[0x22];
+    /* 0x11010 */ char unk_11010[0x4]; // the screen at 0x63A924 passes it to FUN_00198708 when it closes
 } PlayState;
 
 // From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64play.h.

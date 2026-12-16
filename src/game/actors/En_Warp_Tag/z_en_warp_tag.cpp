@@ -15,7 +15,6 @@
 
 extern "C" {
 
-s32 Actor_OcarinaInteractionAccepted(Actor* actor, GameState* gameState);            // 0x3F0924
 s32 Actor_OfferOcarinaInteractionNearby(Actor* actor, PlayState* play, f32 xzRange); // 0x47281C
 extern u8 D_809C1000[];                                                              // 0x00686E40
 

@@ -20,4 +20,11 @@ struct Unk63C814 : Unk63AB30 {
     /* 0x16C */ u32 unk_16C;
 }; // size = 0x170
 
+extern "C" {
+void* UiLayout_FindWidget(void* layout, const char* name);    // 0x13BE50
+void FUN_0019294c(void* player);                              // 0x19294C
+void UiWidget_SetLayout(void* widget, void* layout);          // 0x15120C
+void* FUN_001598a0(void* layout, const char* name, s32 flag); // 0x1598A0
+}
+
 #endif

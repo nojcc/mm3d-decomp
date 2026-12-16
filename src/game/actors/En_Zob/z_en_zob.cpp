@@ -78,4 +78,41 @@ void FUN_00576a18(EnZob* self, PlayState* play) {
         self->actionFunc = FUN_00259368;
     }
 }
+
+#ifdef NON_MATCHING
+// 2 words off, the game's length: the prologue's mov r4, r0 comes before mov r6, r1 in the game; armcc moves play
+// first (as EnDs2n_Update). The Vec3fArg copy and the cutscene block match. Without mm's pad it is the same.
+void EnZob_Update(Actor* thisx, PlayState* play) {
+    s32 pad;
+    EnZob* self = (EnZob*)thisx;
+
+    Actor_MoveWithGravity(&self->actor);
+
+    Collider_UpdateCylinder(&self->actor, &self->collider);
+    FUN_002130a4(play, &play->colChkCtx, &self->collider.base);
+    Actor_UpdateBgCheckInfo(play, &self->actor, 10.0f, 10.0f, 10.0f, UPDBGCHECKINFO_FLAG_4);
+
+    self->actionFunc(self, play);
+
+    if ((self->csIdIndex != -1) && (CutsceneManager_GetCurrentCsId() != self->csIdList[self->csIdIndex])) {
+        if (CutsceneManager_GetCurrentCsId() == CS_ID_GLOBAL_TALK) {
+            CutsceneManager_Stop(CS_ID_GLOBAL_TALK);
+            CutsceneManager_Queue(self->csIdList[self->csIdIndex], 1);
+        } else if (CutsceneManager_IsNext(self->csIdList[self->csIdIndex], 0)) {
+            CutsceneManager_Start(self->csIdList[self->csIdIndex], &self->actor);
+        } else {
+            CutsceneManager_Queue(self->csIdList[self->csIdIndex], 1);
+        }
+    }
+
+    if (self->unk_2F4 & 1) {
+        Actor_TrackPlayer(play, &self->actor, &self->headRot, &self->torsoRot, self->actor.focus.pos);
+    } else {
+        Math_SmoothStepToS(&self->headRot.x, 0, 6, 0x1838, 0x64);
+        Math_SmoothStepToS(&self->headRot.y, 0, 6, 0x1838, 0x64);
+        Math_SmoothStepToS(&self->torsoRot.x, 0, 6, 0x1838, 0x64);
+        Math_SmoothStepToS(&self->torsoRot.y, 0, 6, 0x1838, 0x64);
+    }
+}
+#endif
 }

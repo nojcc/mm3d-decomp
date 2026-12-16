@@ -24,7 +24,7 @@ void EnRiverSound_Update(Actor* thisx, PlayState* play) {
         Actor_GetClosestPosOnPath(self->pathPoints, self->numPoints, &eye, worldPos, false);
         if (BgCheck_EntityRaycastFloor5(&play->colCtx, &self->actor.floorPoly, &bgId, &self->actor, worldPos) !=
             BGCHECK_Y_MIN) {
-            self->soundFreqIndex = SurfaceType_GetConveyorSpeed(&play->colCtx, self->actor.floorPoly, bgId);
+            self->soundFreqIndex = FUN_001e0f6c(&play->colCtx, self->actor.floorPoly, bgId);
         } else {
             self->soundFreqIndex = 0;
         }

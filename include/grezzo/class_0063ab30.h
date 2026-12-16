@@ -38,7 +38,8 @@ struct Unk63AB30 {
     virtual void vfunc_10(void* a, void* b, void* c, f32 speed, f32 extra); // [4] 0x161AB4
 
     /* 0x04 */ void* unk_04;
-    /* 0x08 */ char unk_08[0x144];
+    /* 0x08 */ UiWidget root;
+    /* 0x144 */ char unk_144[0x8];
     /* 0x14C */ Unk63AB30Part** parts;
     /* 0x150 */ s32 partCount;
     /* 0x154 */ Unk63AB30Entry** entries;

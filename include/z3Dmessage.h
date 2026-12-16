@@ -43,8 +43,9 @@ typedef struct MessageContext {
     /* 0x362 */ s16 blockSunsSong; // mm's msgCtx.blockSunsSong
     /* 0x364 */ char unk_364[0x24];
     /* 0x388 */ s32 firstChoicePrice; // a shop item's price (EnGirlA's CanBuy functions)
-    /* 0x38C */ char unk_38C[0xC];
-    /* 0x398 */ s32 rupeesTotal; // mm's msgCtx.rupeesTotal: the bank's balance (EnGinkoMan_Stamp)
+    /* 0x38C */ char unk_38C[0x8];
+    /* 0x394 */ s32 rupeesSelected; // mm's msgCtx.rupeesSelected, the word before rupeesTotal in mm too
+    /* 0x398 */ s32 rupeesTotal;    // mm's msgCtx.rupeesTotal: the bank's balance (EnGinkoMan_Stamp)
     /* 0x39C */ char unk_39C[0x31];
     /* 0x3CD */ u8 bombersNotebookEventQueueCount; // read where mm reads it (func_809C5738)
     /* 0x3CE */ char unk_3CE[0x25A];
@@ -65,19 +66,61 @@ typedef struct MessageContext {
 #define MESSAGE_SONG_NAMES 0x4E39
 // A message's text is compiled into elements; the printer shows them over time (docs/message.md).
 // An element calls the method of its control code on the printer.
+// The unk_ methods are the ones the elements at vtables 0x63CF98 to 0x63D7E0 call (include/grezzo/message_elements.h);
+// the printer's own are at vtable 0x63D1A0 (src/game/grezzo/class_0063d1a0.cpp).
+struct MessagePrinter;
 typedef struct MessagePrinterVtbl {
-    /* 0x00 */ void* character;
-    /* 0x04 */ char unk_04[0x10];
-    /* 0x14 */ void* instantOn;  // code 0x27
-    /* 0x18 */ void* instantOff; // code 0x28
-    /* 0x1C */ void* delay;      // code 0x29
-} MessagePrinterVtbl;            // size = 0x78
+    /* 0x00 */ void (*character)(struct MessagePrinter* printer, const void* text); // an UnkEncodedString
+    /* 0x04 */ void (*unk_04)(struct MessagePrinter* printer);
+    /* 0x08 */ void (*unk_08)(struct MessagePrinter* printer);
+    /* 0x0C */ void (*unk_0C)(struct MessagePrinter* printer, uint32_t arg);
+    /* 0x10 */ void (*unk_10)(struct MessagePrinter* printer, uint32_t arg);
+    /* 0x14 */ void (*instantOn)(struct MessagePrinter* printer);                         // code 0x27
+    /* 0x18 */ void (*instantOff)(struct MessagePrinter* printer);                        // code 0x28
+    /* 0x1C */ void (*delay)(struct MessagePrinter* printer, int32_t frames, int8_t arg); // code 0x29
+    /* 0x20 */ void (*unk_20)(struct MessagePrinter* printer, uint32_t arg);
+    /* 0x24 */ void (*unk_24)(struct MessagePrinter* printer, int32_t arg);
+    /* 0x28 */ void (*unk_28)(struct MessagePrinter* printer);
+    /* 0x2C */ void (*unk_2C)(struct MessagePrinter* printer, uint32_t arg);
+    /* 0x30 */ void (*unk_30)(struct MessagePrinter* printer);
+    /* 0x34 */ void (*unk_34)(struct MessagePrinter* printer, uint32_t arg);
+    /* 0x38 */ void (*unk_38)(struct MessagePrinter* printer);
+    /* 0x3C */ void (*unk_3C)(struct MessagePrinter* printer, int8_t arg);
+    /* 0x40 */ void (*unk_40)(struct MessagePrinter* printer, uint32_t arg);
+    /* 0x44 */ void (*unk_44)(struct MessagePrinter* printer);
+    /* 0x48 */ void (*unk_48)(struct MessagePrinter* printer);
+    /* 0x4C */ void (*unk_4C)(struct MessagePrinter* printer);
+    /* 0x50 */ void (*unk_50)(struct MessagePrinter* printer);
+    /* 0x54 */ void (*unk_54)(struct MessagePrinter* printer);
+    /* 0x58 */ void (*unk_58)(struct MessagePrinter* printer);
+    /* 0x5C */ void (*unk_5C)(struct MessagePrinter* printer);
+    /* 0x60 */ void (*unk_60)(struct MessagePrinter* printer, uint32_t arg);
+    /* 0x64 */ void (*unk_64)(struct MessagePrinter* printer, const void* arg);
+    /* 0x68 */ void (*unk_68)(struct MessagePrinter* printer);
+    /* 0x6C */ void (*unk_6C)(struct MessagePrinter* printer);
+    /* 0x70 */ void (*unk_70)(struct MessagePrinter* printer);
+    /* 0x74 */ void* dtor;
+} MessagePrinterVtbl; // size = 0x78
+
+// The printer's listener (MessagePrinter +0x08), told of some codes.
+struct MessageListener;
+typedef struct MessageListenerVtbl {
+    /* 0x00 */ char unk_00[0x4];
+    /* 0x04 */ void (*unk_04)(struct MessageListener* listener, uint32_t arg);
+    /* 0x08 */ char unk_08[0x4];
+    /* 0x0C */ void (*unk_0C)(struct MessageListener* listener, uint32_t arg);
+    /* 0x10 */ void (*unk_10)(struct MessageListener* listener, uint32_t arg);
+} MessageListenerVtbl;
+
+typedef struct MessageListener {
+    /* 0x00 */ MessageListenerVtbl* vtable;
+} MessageListener;
 
 // The message window's printer (MessageWindow + 0x368).
 typedef struct MessagePrinter {
     /* 0x00 */ MessagePrinterVtbl* vtable;
     /* 0x04 */ void* input; // asks the pad; null stops the update
-    /* 0x08 */ void* listener;
+    /* 0x08 */ MessageListener* listener;
     /* 0x0C */ void* elements;     // the MessageSet being printed
     /* 0x10 */ float speed;        // by language: 1 Japanese, 3 the others
     /* 0x14 */ int32_t speedIndex; // code 0x2D; 3 at the start
@@ -85,13 +128,26 @@ typedef struct MessagePrinter {
     /* 0x1C */ int32_t element;    // the next element
     /* 0x20 */ int32_t character;  // the next character in it
     /* 0x24 */ int32_t shown;      // characters printed
-    /* 0x28 */ char unk_28[0x24];
+    /* 0x28 */ int32_t unk_28;
+    /* 0x2C */ int32_t lines; // counted by unk_0C
+    /* 0x30 */ int32_t unk_30;
+    /* 0x34 */ int32_t unk_34; // set by unk_64
+    /* 0x38 */ int32_t unk_38; // set by unk_64
+    /* 0x3C */ uint32_t unk_3C;
+    /* 0x40 */ char unk_40[0x8];
+    /* 0x48 */ uint8_t unk_48;
+    /* 0x49 */ char unk_49[0x3];
     /* 0x4C */ float delay;   // seconds left of a code 0x29
     /* 0x50 */ uint8_t state; // MESSAGE_PRINTER_*
-    /* 0x51 */ char unk_51[0x1];
+    /* 0x51 */ uint8_t unk_51;
     /* 0x52 */ uint8_t instant; // the rest of the box prints in this update
     /* 0x53 */ uint8_t choice;  // code 0x2F
-    /* 0x54 */ char unk_54[0x8];
+    /* 0x54 */ uint8_t unk_54;
+    /* 0x55 */ char unk_55[0x1];
+    /* 0x56 */ uint8_t unk_56;
+    /* 0x57 */ char unk_57[0x1];
+    /* 0x58 */ uint8_t unk_58;
+    /* 0x59 */ char unk_59[0x3];
 } MessagePrinter; // size = 0x5C
 
 #define MESSAGE_PRINTER_IDLE 0
@@ -144,11 +200,22 @@ typedef struct MessageWindow {
     /* 0x3F4 */ s32 textId; // MessageWindow_SetText's id (it stores a word): mm's msgCtx.currentTextId
     /* 0x3F8 */ char unk_3F8[0x38];
     /* 0x430 */ s32 choiceIndex; // mm's msgCtx.choiceIndex; MessageWindow_SetText stores a word
+    /* 0x434 */ char unk_434[0x10];
+    /* 0x444 */ struct PlayState* play; // read by the manager's message variables (class_0063d48c.cpp)
 } MessageWindow;
 
+// Its vtable (0x63D48C) gives the values of the messages' variables (src/game/grezzo/class_0063d48c.cpp).
 typedef struct MessageMgr {
-    /* 0x00 */ char unk_00[MESSAGE_MGR_WINDOW];
-    /* 0x2C */ MessageWindow* window;
+    /* 0x000 */ char unk_000[MESSAGE_MGR_WINDOW];
+    /* 0x02C */ MessageWindow* window;
+    /* 0x030 */ char unk_030[0x88];
+    /* 0x0B8 */ uint32_t unk_0B8[16];  // a ring, read by FUN_006130ec
+    /* 0x0F8 */ char unk_0F8[4][0x40]; // a ring of buffers, handed out by FUN_00612f94
+    /* 0x1F8 */ char unk_1F8[0x4];
+    /* 0x1FC */ int32_t unk_1FC; // unk_0B8's next
+    /* 0x200 */ char unk_200[0x4];
+    /* 0x204 */ int32_t unk_204; // unk_0F8's next
+    /* 0x208 */ uint32_t unk_208;
 } MessageMgr;
 
 #ifdef __cplusplus

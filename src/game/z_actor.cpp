@@ -10,6 +10,8 @@
  * Actor_ActorAIsFacingActorB, Actor_ActorAIsFacingAndNearActorB and Actor_TestFloorInDirection, unchanged
  * (Actor_WorldYawTowardActor too: MM3D inlines it into these and keeps a copy for actors); Player_IsFacingActor reads
  * the player as the head of the player category's list, where the N64 game's GET_PLAYER casts it to Player*.
+ * func_800B8D50 and func_800B8D98 are mm's, with func_800B8D10 static (inlined into both; func_800B8D98 inlines
+ * func_800B8D50 as well).
  * Actor_FindSharedMemoryEntry, Player_SetCsAction, Player_SetCsActionWithHaltedActors, Actor_TextboxIsClosing,
  * func_800B8C20, Actor_KillAllWithMissingObject and Actor_OtherIsTargeted are unchanged; ActorListEntry's first is head
  * here. Also from mm's z_actor.c, unchanged: Actor_IsTargeted, Actor_SetClosestSecretDistance,
@@ -21,7 +23,13 @@
  * Actor_SetClosestSecretDistance compares the player's distance with the actor's, where mm compares the actor's with
  * the player's. func_800BC444 does not match yet (NON_MATCHING). Actor_FindNearby is in z_actor_2.cpp: the game
  * calls Actor_WorldDistXYZToActor from it, which this file inlines. Actor_SetObjectDependency is
- * empty in MM3D (mm sets segment 6 to the actor's object): ObjPzlblock_Update's call to it is a NOP in the game. */
+ * empty in MM3D (mm sets segment 6 to the actor's object): ObjPzlblock_Update's call to it is a NOP in the game.
+ * Also from mm's z_actor.c, unchanged: Actor_WorldDistXZToActor, FUN_00494fec (mm's Actor_HeightDiff),
+ * Actor_OfferTalkExchangeEquiCylinder, Actor_OfferTalk (which inlines it), Actor_OfferTalkNearColChkInfoCylinder,
+ * Actor_TalkOfferAccepted, Actor_OcarinaInteractionAccepted, Actor_OfferGetItemNearby, Actor_OfferCarry,
+ * Actor_ChangeCategory, Actor_PlaySfx_FlaggedCentered2, Actor_PlaySfx_Flagged, Actor_PlaySeq_FlaggedKamaroDance,
+ * FUN_004b1588 (mm's Actor_PlaySeq_FlaggedMusicBoxHouse), Actor_HasParent and Actor_HasNoParent; Actor_PlaySfx plays
+ * the sound at the actor's world.pos, where mm uses its projectedPos. Enemy_StartFinishingBlow is unchanged. */
 #include "global.h"
 #include "game/actors/En_Box/z_en_box.h"
 
@@ -636,5 +644,146 @@ s32 Attention_ShouldReleaseLockOn(Actor* actor, Player* player, s32 ignoreLeash)
 }
 
 void Actor_SetObjectDependency(PlayState* play, Actor* actor) {
+}
+
+f32 Actor_WorldDistXZToActor(Actor* actorA, Actor* actorB) {
+    return Math_Vec3f_DistXZ(&actorA->world.pos, &actorB->world.pos);
+}
+
+f32 FUN_00494fec(Actor* actor1, Actor* actor2) {
+    return actor2->world.pos.y - actor1->world.pos.y;
+}
+
+s32 Actor_OfferTalkExchangeEquiCylinder(Actor* actor, PlayState* play, f32 radius, s32 exchangeItemAction) {
+    return Actor_OfferTalkExchange(actor, play, radius, radius, exchangeItemAction);
+}
+
+s32 Actor_OfferTalk(Actor* actor, PlayState* play, f32 radius) {
+    return Actor_OfferTalkExchangeEquiCylinder(actor, play, radius, PLAYER_IA_NONE);
+}
+
+s32 Actor_OfferTalkNearColChkInfoCylinder(Actor* actor, PlayState* play) {
+    f32 cylRadius = actor->colChkInfo.cylRadius + 50.0f;
+
+    return Actor_OfferTalk(actor, play, cylRadius);
+}
+
+s32 Actor_TalkOfferAccepted(Actor* actor, GameState* gameState) {
+    if (actor->flags & ACTOR_FLAG_TALK) {
+        actor->flags &= ~ACTOR_FLAG_TALK;
+        return true;
+    }
+
+    return false;
+}
+
+s32 Actor_OcarinaInteractionAccepted(Actor* actor, GameState* gameState) {
+    if (actor->flags & ACTOR_FLAG_OCARINA_INTERACTION) {
+        actor->flags &= ~ACTOR_FLAG_OCARINA_INTERACTION;
+        return true;
+    }
+
+    return false;
+}
+
+s32 Actor_OfferGetItemNearby(Actor* actor, PlayState* play, s32 getItemId) {
+    return Actor_OfferGetItem(actor, play, getItemId, 50.0f, 10.0f);
+}
+
+s32 Actor_OfferCarry(Actor* actor, PlayState* play) {
+    return Actor_OfferGetItemNearby(actor, play, GI_NONE);
+}
+
+void Actor_ChangeCategory(PlayState* play, ActorContext* actorCtx, Actor* actor, u8 actorCategory) {
+    actorCtx->actorLists[actor->category].categoryChanged = true;
+    actor->category = actorCategory;
+}
+
+void Actor_PlaySfx_FlaggedCentered2(Actor* actor, u32 sfxId) {
+    actor->sfxId = sfxId;
+    actor->audioFlags &= ~ACTOR_AUDIO_FLAG_SFX_ALL;
+    actor->audioFlags |= ACTOR_AUDIO_FLAG_SFX_CENTERED_2;
+}
+
+void Actor_PlaySfx_Flagged(Actor* actor, u32 sfxId) {
+    actor->sfxId = sfxId;
+    actor->audioFlags &= ~ACTOR_AUDIO_FLAG_SFX_ALL;
+    actor->audioFlags |= ACTOR_AUDIO_FLAG_SFX_ACTOR_POS_1;
+}
+
+void Actor_PlaySeq_FlaggedKamaroDance(Actor* actor) {
+    actor->audioFlags |= ACTOR_AUDIO_FLAG_SEQ_KAMARO_DANCE;
+}
+
+void FUN_004b1588(Actor* actor) {
+    actor->audioFlags |= ACTOR_AUDIO_FLAG_SEQ_MUSIC_BOX_HOUSE;
+}
+
+s32 Actor_HasParent(Actor* actor, PlayState* play) {
+    if (actor->parent != NULL) {
+        return true;
+    } else {
+        return false;
+    }
+}
+
+s32 Actor_HasNoParent(Actor* actor, PlayState* play) {
+    if (actor->parent == NULL) {
+        return true;
+    }
+
+    return false;
+}
+
+void Actor_PlaySfx(Actor* actor, u32 sfxId) {
+    Audio_PlaySfx_AtPos(&actor->world.pos, sfxId);
+}
+
+void Enemy_StartFinishingBlow(PlayState* play, Actor* actor) {
+    play->actorCtx.freezeFlashTimer = 5;
+    SoundSource_PlaySfxAtFixedWorldPos(play, &actor->world.pos, 20, NA_SE_EN_LAST_DAMAGE);
+}
+
+#ifdef NON_MATCHING
+// armcc allocates r4, r1 and r2 to the x, z and rot.x copies where the game uses r1, r2 and r4.
+void Actor_SetFocus(Actor* actor, f32 height) {
+    CopyF32(&actor->focus.pos.x, &actor->world.pos.x);
+    actor->focus.pos.y = actor->world.pos.y + height;
+    CopyF32(&actor->focus.pos.z, &actor->world.pos.z);
+    actor->focus.rot.x = actor->world.rot.x;
+    actor->focus.rot.y = actor->world.rot.y;
+    actor->focus.rot.z = actor->world.rot.z;
+}
+#endif
+
+static void func_800B8D10(PlayState* play, Actor* actor, f32 arg2, s16 arg3, f32 arg4, s32 arg5, u32 arg6) {
+    Player* player = GET_PLAYER(play);
+
+    player->unk_B74 = arg6;
+    player->unk_B75 = arg5;
+    player->unk_B78 = arg2;
+    player->unk_B76 = arg3;
+    player->unk_B7C = arg4;
+}
+
+void func_800B8D50(PlayState* play, Actor* actor, f32 arg2, s16 yaw, f32 arg4, u32 arg5) {
+    func_800B8D10(play, actor, arg2, yaw, arg4, 3, arg5);
+}
+
+void func_800B8D98(PlayState* play, Actor* actor, f32 arg2, s16 arg3, f32 arg4) {
+    func_800B8D50(play, actor, arg2, arg3, arg4, 0);
+}
+
+f32 Actor_GetPlayerImpact(PlayState* play, f32 range, Vec3f* pos, s32* type) {
+    f32 dist;
+
+    if ((play->actorCtx.playerImpact.timer == 0) || (range == 0.0f)) {
+        return -1.0f;
+    }
+
+    dist = Math_Vec3f_DistXYZ(&play->actorCtx.playerImpact.pos, pos) / range;
+    *type = play->actorCtx.playerImpact.type;
+
+    return play->actorCtx.playerImpact.dist - dist;
 }
 }

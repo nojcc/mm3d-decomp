@@ -2,7 +2,8 @@
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0), commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69,
  * src/overlays/actors/ovl_En_Honotrap/z_en_honotrap.c. Function body as mm's but for `this`, which is `self` in C++ as
  * in zeldaret/oot3d, and MM3D's timer of 120 where mm's is 80. EnHonotrap_EyeOpen and EnHonotrap_EyeOpen2 also set
- * the actor's colorFilterTimer to 60 each frame, which mm's do not.
+ * the actor's colorFilterTimer to 60 each frame, which mm's do not; EnHonotrap_EyeAttack and EnHonotrap_EyeAttack2 do
+ * too, and clear it to 0 when they move on to closing the eye (EyeAttack after setting actionFunc, EyeAttack2 before).
  * EnHonotrap_EyeClose sets the timer to 300 (mm's 200) and calls EnHonotrap_SetupEyeIdle, which MM3D keeps out of
  * line (0x3C1948). EnHonotrap_FlameGrow's inlined EnHonotrap_SetupFlameMove sets the timer to 240 (mm's 160) and gets
  * the distance from FUN_004f8534 (mm's Actor_WorldDistXYZToPoint); its EnHonotrap_SetupFlameDrop sets it to 60 (mm's
@@ -188,6 +189,37 @@ void EnHonotrap_FlameGrow(EnHonotrap* self, PlayState* play) {
         } else { // mm's HONOTRAP_TYPE_FLAME_DROP
             EnHonotrap_SetupFlameDrop(self);
         }
+    }
+}
+
+static void EnHonotrap_SetupEyeClose(EnHonotrap* self) {
+    self->actionFunc = EnHonotrap_EyeClose;
+}
+
+void EnHonotrap_EyeAttack(EnHonotrap* self, PlayState* play) {
+    self->actor.colorFilterTimer = 60;
+    if (self->timer <= 0) {
+        EnHonotrap_SetupEyeClose(self);
+        self->actor.colorFilterTimer = 0;
+    }
+}
+
+static void EnHonotrap_SetupEyeClose2(EnHonotrap* self) {
+    self->actionFunc = EnHonotrap_EyeClose2;
+}
+
+void EnHonotrap_EyeAttack2(EnHonotrap* self, PlayState* play) {
+    self->actor.colorFilterTimer = 60;
+    if (self->timer <= 0) {
+        self->actor.colorFilterTimer = 0;
+        EnHonotrap_SetupEyeClose2(self);
+    }
+}
+
+void EnHonotrap_EyeClose2(EnHonotrap* self, PlayState* play) {
+    self->eyeState++;
+    if (self->eyeState >= HONOTRAP_EYE_SHUT) {
+        EnHonotrap_SetupEyeIdle2(self);
     }
 }
 }

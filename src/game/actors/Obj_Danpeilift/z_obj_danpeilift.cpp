@@ -166,4 +166,15 @@ void FUN_004a9ed0(Actor* thisx, PlayState* play) {
     }
 }
 #endif
+
+#ifdef NON_MATCHING
+// armcc swaps r1 and r2 for the PlayState-relative base and the timer.
+void ObjDanpeilift_Wait(ObjDanpeilift* self, PlayState* play) {
+    self->waitTimer--;
+    if (self->waitTimer <= 0) {
+        self->actionFunc = ObjDanpeilift_Move;
+        self->dyna.actor.speed = 0.0f;
+    }
+}
+#endif
 }

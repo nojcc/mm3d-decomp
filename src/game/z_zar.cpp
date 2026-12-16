@@ -42,6 +42,23 @@ void* FUN_0019880c(ZARInfo* zarInfo, s32 index) {
     return ret;
 }
 
+// The same count test for filetypeMap[1] and the pointer array at 0x64.
+void* FUN_0022dd3c(ZARInfo* zarInfo, s32 index) {
+    void* ret = NULL;
+    u32 numFiles;
+
+    if (zarInfo->filetypeMap[1] == -1) {
+        numFiles = 0;
+    } else {
+        numFiles = zarInfo->fileTypes[zarInfo->filetypeMap[1]].numFiles;
+    }
+
+    if (numFiles > index) {
+        ret = zarInfo->unk_64[index];
+    }
+    return ret;
+}
+
 // oot3d's ZARInfo::FUN_003532c0. MM3D's type map puts this slot at filetypeMap[5] (offset 0x30); oot3d's is
 // filetypeMap[4]. The pointer array is colHeaders at 0x74. Callers pass the archive and use the result as a
 // collision header.

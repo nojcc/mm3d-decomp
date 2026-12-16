@@ -41,6 +41,7 @@ typedef struct EnHakurock {
 // mm's EnHakurock_SpawnEffect takes (this, type); MM3D's also takes play.
 void EnHakurock_SpawnEffect(EnHakurock* self, s32 type, PlayState* play);    // 0x4ACA24
 void EnHakurock_SetupWaitForSignal(EnHakurock* self);                        // 0x30C24C
+void EnHakurock_WaitForSignal(EnHakurock* self, PlayState* play);            // 0x56F93C
 void EnHakurock_Boulder_Move(EnHakurock* self, PlayState* play);             // 0x305404
 void EnHakurock_Stalactite_StuckInGround(EnHakurock* self, PlayState* play); // 0x37D2B0
 void EnHakurock_Stalactite_Fall(EnHakurock* self, PlayState* play);          // 0x37D1B4

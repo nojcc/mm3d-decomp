@@ -797,4 +797,10 @@ void Collider_SetTrisVertices(ColliderTris* tris, s32 elemIndex, Vec3f* a, Vec3f
     CopyF32(&trisElem->dim.plane.normal.z, &nz);
     CopyF32(&trisElem->dim.plane.originDist, &originDist);
 }
+
+void Collider_UpdateCylinder(Actor* actor, ColliderCylinder* cyl) {
+    CopyF32(&cyl->dim.pos.x, &actor->world.pos.x);
+    CopyF32(&cyl->dim.pos.y, &actor->world.pos.y);
+    CopyF32(&cyl->dim.pos.z, &actor->world.pos.z);
+}
 }

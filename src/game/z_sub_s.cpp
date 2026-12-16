@@ -679,4 +679,13 @@ s32 SubS_TrackPointStep(Vec3f* worldPos, Vec3f* focusPos, s16 shapeYRot, Vec3f* 
     return true;
 }
 #endif
+
+void SubS_SetOfferMode(u16* flags, u16 offerMode, u16 mask) {
+    *flags = (*flags & ~mask) | offerMode;
+}
+
+s32 FUN_005451d4(PlayState* play, ActorPathing* actorPath) {
+    Actor_MoveWithGravity(actorPath->actor);
+    return false;
+}
 }

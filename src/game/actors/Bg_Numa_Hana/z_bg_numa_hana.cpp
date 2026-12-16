@@ -74,4 +74,15 @@ void BgNumaHana_ClosedIdle(BgNumaHana* self, PlayState* play) {
         }
     }
 }
+
+#ifdef NON_MATCHING
+// 14 words off: armcc copies self into r4 before the stores and uses r0 for self + 0x400; the game does the stores
+// through r0 and r1 and copies self into r4 just before the call.
+void BgNumaHana_OpenedIdle(BgNumaHana* self, PlayState* play) {
+    self->dyna.actor.shape.rot.y += self->flowerAngularVelocity;
+    self->petalRotZ = self->innerPetalRotZ + self->settleRotZ;
+    BgNumaHana_UpdatePetalPosRots(self);
+    Actor_PlaySfx_Flagged(&self->dyna.actor, NA_SE_EV_FLOWER_ROLLING);
+}
+#endif
 }

@@ -28,7 +28,12 @@ typedef enum EnZobAnimation {
 
 typedef struct EnZob {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x980];
+    /* 0x1F8 */ char unk_1F8[0x918];
+    /* 0xB10 */ ColliderCylinder collider;
+    /* 0xB68 */ u16 unk_2F4; // mm's name
+    /* 0xB6A */ Vec3s headRot;
+    /* 0xB70 */ Vec3s torsoRot;
+    /* 0xB76 */ char unk_B76[0x2];
     /* 0xB78 */ s16 unk_304; // mm's name
     /* 0xB7A */ s16 csIdList[4];
     /* 0xB82 */ s16 csIdIndex;
@@ -49,6 +54,7 @@ void FUN_0030ea58(EnZob* self, PlayState* play);  // 0x30EA58, mm's func_80B9FE1
 void func_80B9FE5C(EnZob* self, PlayState* play); // 0x259A08
 // mm's EnZob_ChangeAnim(this, animIndex, animMode) with the morph frames (mm's -5.0f) as a fourth argument.
 void EnZob_ChangeAnim(EnZob* self, s16 animIndex, u8 animMode, f32 morphFrames); // 0x3EDB98
+void EnZob_Update(Actor* thisx, PlayState* play);                                // 0x3AC824
 
 #ifdef __cplusplus
 }

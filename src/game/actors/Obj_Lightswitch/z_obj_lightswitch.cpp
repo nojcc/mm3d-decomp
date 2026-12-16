@@ -147,4 +147,15 @@ void ObjLightSwitch_Fade(ObjLightswitch* self, PlayState* play) {
     Actor_PlaySfx_Flagged(&self->actor, NA_SE_EN_COMMON_EXTINCT_LEV);
 }
 #endif
+
+void ObjLightSwitch_SetupAsleep(ObjLightswitch* self) {
+    self->faceState = LIGHTSWITCH_FACE_ASLEEP;
+    self->colorShiftTimer = 0;
+    self->actionFunc = ObjLightSwitch_Asleep;
+}
+
+void ObjLightSwitch_SetupFade(ObjLightswitch* self) {
+    self->colorAlpha = 255 << 6;
+    self->actionFunc = ObjLightSwitch_Fade;
+}
 }

@@ -109,4 +109,10 @@ void EnFz_SetupDie(EnFz* self, PlayState* play) {
     Item_DropCollectibleRandom(play, &self->actor, &self->actor.world.pos, (0xA << 4)); // drop table 0xA
     self->actionFunc = EnFz_Die;
 }
+
+void EnFz_Die(EnFz* self, PlayState* play) {
+    if (self->mainTimer == 0) {
+        Actor_Kill(&self->actor);
+    }
+}
 }

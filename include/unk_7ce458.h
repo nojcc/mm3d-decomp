@@ -1,0 +1,43 @@
+// A singleton reached through its inline getter: the game's COMDAT static at 0x7CE458 (guard 0x6B0B4C, 63 sites),
+// built on first use by its constructor (0x1F25B8), its destructor (0x1F2674) registered through __aeabi_atexit
+// (docs/compiler.md, Function-local statics). Its name and purpose are not known. The game reaches some fields through
+// the address 0x7CE45C, which puts a member at +4.
+#ifndef MM3D_UNK_7CE458_H
+#define MM3D_UNK_7CE458_H
+
+#include "types.h"
+#include "z3Dmath.h"
+
+struct Unk7CE458Unk04 {
+    /* 0x00 */ char unk_00[0xE];
+    /* 0x0E */ u8 unk_0E;
+    /* 0x10 */ f32 unk_10;
+    /* 0x14 */ u8 unk_14;
+    /* 0x15 */ u8 unk_15;
+    /* 0x16 */ u8 unk_16;
+    /* 0x17 */ s8 unk_17;
+    /* 0x18 */ void* unk_18; // FUN_002b9ae4 takes a UnkWeakRef to it
+    /* 0x1C */ char unk_1C[0x8];
+}; // size = 0x24
+
+class Unk7CE458 {
+  public:
+    static Unk7CE458& Get() {
+        static Unk7CE458 sInstance;
+        return sInstance;
+    }
+    Unk7CE458();                // 0x1F25B8
+    ~Unk7CE458();               // 0x1F2674
+    void FUN_00145c8c(s32 arg); // 0x145C8C
+    // Where mm calls AudioSfx_PlaySfx: MM3D passes the frequency and volume scales by value.
+    void PlaySfx(u32 sfxId, Vec3f* pos, s32 token, f32 freqScale, f32 volume, s32 arg5, s32 arg6); // 0x1FDC20
+    void FUN_0021b168(s32 arg0, s32 arg1, s32 arg2, f32 arg3);                                     // 0x21B168
+    void FUN_0023d51c(f32 arg);                                                                    // 0x23D51C
+
+    /* 0x00 */ char unk_00[0x4];
+    /* 0x04 */ Unk7CE458Unk04 unk_04;
+    /* 0x28 */ u8 unk_28;
+    /* 0x29 */ s8 unk_29;
+};
+
+#endif

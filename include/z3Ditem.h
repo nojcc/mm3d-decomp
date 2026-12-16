@@ -59,6 +59,7 @@
 #define ITEM_MASK_KAMARO 0x43
 #define ITEM_NONE 0xFF
 #define SLOT_OCARINA 0 // SaveData.items
+#define SLOT_NONE 0xFF
 #define SLOT_BOW 1
 #define SLOT_BOMB 6
 #define SLOT_PICTOGRAPH_BOX 13

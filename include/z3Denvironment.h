@@ -48,7 +48,9 @@ typedef struct EnvironmentContext {
 
 // z_kankyo's .data. sInitSkyboxConfig is the byte at +0x12; sTimeJump is the u16 at +0x14.
 typedef struct {
-    /* 0x00 */ char unk_00[0x12];
+    /* 0x00 */ char unk_00[0xC];
+    /* 0x0C */ u8 isTimeStopped; // mm's sEnvIsTimeStopped
+    /* 0x0D */ char unk_0D[0x5];
     /* 0x12 */ u8 initSkyboxConfig;
 } KankyoStaticData;
 

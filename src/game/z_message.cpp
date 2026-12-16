@@ -3,7 +3,10 @@
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/code/z_message.c.
  * Function body unchanged; MessageContext is in include/z3Dmessage.h, the ocarina's values in
  * include/z3Docarina.h. func_80152CAC's last call falls through into AudioOcarina_SetPlaybackSong,
- * the function after it (armlink's --branchnop; compile.py does the same). */
+ * the function after it (armlink's --branchnop; compile.py does the same). Message_GetState asks the message
+ * manager's window (MM3D's), whose state function follows it, so its tail call falls through the same way.
+ * Message_DisplayOcarinaStaff is unchanged (NON_MATCHING: two registers swapped); its Message_DisplayOcarinaStaffImpl
+ * is FUN_001bf0a4. */
 #include "global.h"
 
 extern "C" {
@@ -56,4 +59,16 @@ void func_80152CAC(PlayState* play) {
     }
     AudioOcarina_SetPlaybackSong((msgCtx->ocarinaAction - OCARINA_ACTION_FREE_PLAY), 2);
 }
+
+u8 Message_GetState(MessageContext* msgCtx) {
+    return FUN_001c4e2c(MessageMgr_Get()->window, msgCtx);
+}
+
+#ifdef NON_MATCHING
+// armcc swaps r2 and r3: the game loads the offset into r2 and the zero into r3.
+void Message_DisplayOcarinaStaff(PlayState* play, u16 ocarinaAction) {
+    play->msgCtx.blockSunsSong = false;
+    FUN_001bf0a4(play, ocarinaAction);
+}
+#endif
 }

@@ -1,7 +1,7 @@
 /* armcc 5.04 b82 matched TU. */
 /* Grezzo's class at vtable 0x63C3BC. No assert string names the file, so the name is a placeholder
- * (docs/grezzo_classes.md). No zeldaret counterpart. The destructor is not defined here, so this
- * file does not emit the vtable. */
+ * (docs/grezzo_classes.md). No zeldaret counterpart. The destructor is defined here, so this file emits the
+ * vtable; --vfe removed the deleting destructor (symbols/vtable_zeros.csv). */
 #include "grezzo/class_0063c3bc.h"
 
 #ifdef NON_MATCHING
@@ -29,4 +29,12 @@ void Unk63C3BC::vfunc_20() {
         widget = NULL;
         layout = NULL;
     }
+}
+
+void Unk63C3BC::vfunc_0C() {
+    Unk63C814::vfunc_0C();
+}
+
+Unk63C3BC::~Unk63C3BC() {
+    vfunc_0C();
 }

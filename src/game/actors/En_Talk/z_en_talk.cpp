@@ -17,4 +17,10 @@ void func_80BDE090(EnTalk* self, PlayState* play) {
         Actor_OfferTalk(&self->actor, play, 120.0f);
     }
 }
+
+void func_80BDE058(EnTalk* self, PlayState* play) {
+    if (Actor_TextboxIsClosing(&self->actor, play)) {
+        self->actionFunc = func_80BDE090;
+    }
+}
 }

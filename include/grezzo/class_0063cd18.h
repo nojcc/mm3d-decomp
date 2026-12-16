@@ -1,0 +1,13 @@
+// The class whose vtable address point is 0x63CD18 (header at 0x63CD10). No assert string names it.
+// It derives from the class at 0x63C814 and keeps that one's slots 2 to 6.
+#ifndef MM3D_CLASS_0063CD18_H
+#define MM3D_CLASS_0063CD18_H
+
+#include "grezzo/class_0063c814.h"
+
+struct Unk63CD18 : Unk63C814 {
+    virtual ~Unk63CD18();    // [0] 0x6027F8, [1] 0 (--vfe removed the deleting one)
+    virtual void vfunc_1C(); // [7] 0x602674
+};
+
+#endif

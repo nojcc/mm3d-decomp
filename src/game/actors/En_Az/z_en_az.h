@@ -30,10 +30,11 @@ typedef struct EnAz {
     /* 0xC44 */ s16 csId; // mm's csIdList[0]
 } EnAz;
 
-void func_80A982E0(PlayState* play, ActorPathing* actorPath);                    // 0x289E78
-s32 func_80A95B34(PlayState* play, ActorPathing* actorPath);                     // 0x4B0140
-s32 SubS_ActorPathing_MoveWithGravity(PlayState* play, ActorPathing* actorPath); // 0x5451D4
-void func_80A95FE8(EnAz* self, PlayState* play);                                 // 0x3BD4B0
+void func_80A982E0(PlayState* play, ActorPathing* actorPath); // 0x289E78
+s32 func_80A95B34(PlayState* play, ActorPathing* actorPath);  // 0x4B0140
+// mm's SubS_ActorPathing_MoveWithGravity.
+s32 FUN_005451d4(PlayState* play, ActorPathing* actorPath); // 0x5451D4
+void func_80A95FE8(EnAz* self, PlayState* play);            // 0x3BD4B0
 
 void EnAz_Draw(Actor* thisx, PlayState* play);   // 0x3528FC
 void func_80A97C4C(EnAz* self, PlayState* play); // 0x5676D0

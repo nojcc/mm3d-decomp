@@ -1,15 +1,20 @@
 // The class whose vtable address point is 0x63C2F0 (header at 0x63C2E8). No assert string names
-// it. 0x5F3F84 is slot 10. The destructor is not defined here, so this file does not emit the vtable.
+// it. It derives from the class at 0x63C814: its destructor ends by calling that one's (0x5FD894).
 #ifndef MM3D_CLASS_0063C2F0_H
 #define MM3D_CLASS_0063C2F0_H
 
-#include "global.h"
+#include "grezzo/class_0063c814.h"
 
-struct Unk63C2F0 {
-    virtual ~Unk63C2F0();
+struct Unk63C2F0 : Unk63C814 {
+    virtual ~Unk63C2F0();                      // [0] 0x5F5054, [1] 0 (--vfe removed the deleting one)
+    virtual void vfunc_08(Vec3f v);            // [2] 0x5F3F2C
+    virtual void vfunc_0C();                   // [3] 0x5F502C
+    virtual void vfunc_14();                   // [5] 0x5F4020
+    virtual void vfunc_1C();                   // [7] 0x5F44B4
+    virtual void vfunc_20();                   // [8] 0x5F4120
     virtual void vfunc_28(s32 index, s32 arg); // [10] 0x5F3F84
+    virtual void vfunc_2C();                   // [11] 0: --vfe removed it
 
-    /* 0x04 */ char unk_04[0x16C];
     /* 0x170 */ void* slots[8];
 };
 

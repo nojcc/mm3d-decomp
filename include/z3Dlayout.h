@@ -22,6 +22,16 @@
 #define UI_WIDGET_FLAGS_HIDDEN 0x0FFFFF0E
 #define UI_WIDGET_ACTIVE_FLAGS_HIDDEN 0x0FFDFF00
 
+// A widget's place block (+0x3C): what UiWidget_SetVisible (0x1E11AC) takes.
+typedef struct UiWidgetPlace {
+    /* 0x00 */ Vec3f translate; // from the parent's origin, y down; a root's from the screen's top left
+    /* 0x0C */ Vec3f scale;
+    /* 0x18 */ char unk_18[0x2C];
+    /* 0x44 */ float alpha;
+    /* 0x48 */ uint32_t flags; // UI_WIDGET_*
+    /* 0x4C */ uint32_t activeFlags;
+} UiWidgetPlace; // size = 0x50
+
 typedef struct UiWidget {
     /* 0x000 */ void* vtable;
     /* 0x004 */ struct UiLayout* owner;
@@ -35,16 +45,26 @@ typedef struct UiWidget {
     /* 0x024 */ char unk_024[0x4];
     /* 0x028 */ void* element;   // what the pane draws: a text or a picture (docs/ui.md "Elements")
     /* 0x02C */ float bounds[4]; // left, top, right, bottom on the screen, as last drawn
-    /* 0x03C */ Vec3f translate; // from the parent's origin, y down; a root's from the screen's top left
-    /* 0x048 */ Vec3f scale;
-    /* 0x054 */ char unk_054[0x2C];
-    /* 0x080 */ float alpha;
-    /* 0x084 */ uint32_t flags; // UI_WIDGET_*
-    /* 0x088 */ uint32_t activeFlags;
+    /* 0x03C */ UiWidgetPlace place;
     /* 0x08C */ char unk_08C[0x54];
     /* 0x0E0 */ float world[3][4]; // the widget's screen transform as last drawn; x moves at [0][3]
     /* 0x110 */ char unk_110[0x2C];
 } UiWidget; // size = 0x13C
+
+// Inlined by Grezzo's layouts: each changes nothing when bit 0 already matches.
+static inline void UiWidget_Show(UiWidgetPlace* place) {
+    if (!(place->flags & UI_WIDGET_VISIBLE)) {
+        place->flags |= UI_WIDGET_VISIBLE | UI_WIDGET_VISIBLE_CHANGED;
+        place->activeFlags |= UI_WIDGET_VISIBLE_CHANGED;
+    }
+}
+
+static inline void UiWidget_Hide(UiWidgetPlace* place) {
+    if (place->flags & UI_WIDGET_VISIBLE) {
+        place->flags = (place->flags & ~UI_WIDGET_VISIBLE) | UI_WIDGET_VISIBLE_CHANGED;
+        place->activeFlags &= ~UI_WIDGET_VISIBLE_CHANGED;
+    }
+}
 
 typedef struct UiLayout {
     /* 0x000 */ void* vtable;
@@ -52,6 +72,16 @@ typedef struct UiLayout {
     /* 0x008 */ UiWidget root;
     /* 0x144 */ char unk_144[0x2C];
 } UiLayout; // size = 0x170
+
+// A layout animation player (UiAnimPlayer_Play's first argument), as far as the C reads it.
+typedef struct UiAnimPlayer {
+    /* 0x00 */ char unk_00[0x8];
+    /* 0x08 */ uint8_t playing; // UiAnimPlayer_Play sets it when it is given an animation
+    /* 0x09 */ uint8_t mode;    // UiAnimPlayer_Play's third argument
+    /* 0x0A */ char unk_0A[0x2];
+    /* 0x0C */ void* anim;  // UiAnimPlayer_Play's second argument
+    /* 0x10 */ float frame; // UiAnimPlayer_SetFrame's
+} UiAnimPlayer;
 
 // Joker.Main.Play.AActionIcon and BActionIcon.
 typedef struct PlayActionIcon {
@@ -188,9 +218,71 @@ typedef struct LayoutDrawList {
 } LayoutDrawList;
 
 extern UiLayout* gUiCommonLayouts[UI_LAYOUT_COUNT]; // 0x006B7B94
+extern const char* D_006567F0[UI_LAYOUT_COUNT];     // the names gUiCommonLayouts are made from
 extern LayoutDrawManager gLayoutDrawManager;        // 0x0071B000
-// LayoutManager.cpp's: the layout project rom:/layout/Joker.mfpj and the layouts made from it.
-extern uint8_t gLayoutManager[]; // 0x007CDC9C
+#ifdef __cplusplus
+extern "C" {
+s8 FUN_005f8934(UiLayout* layout); // its word at +0x198's byte at +8 (UiAnimPlayer's playing, if that is what it is)
+int FUN_005f445c(UiLayout* layout);
+}
+
+// The holder of gUiCommonLayouts: an empty class reached through an inline getter. Its static is the game's COMDAT
+// static at 0x6B0A50 (guard 0x6B0A4C, 39 sites), whose destructor (0x150294) is registered through __aeabi_atexit
+// (docs/compiler.md, Function-local statics). Every site reads gUiCommonLayouts right after the getter.
+class UiCommonLayouts {
+  public:
+    static UiCommonLayouts& Get() {
+        static UiCommonLayouts sInstance;
+        return sInstance;
+    }
+    UiCommonLayouts() {
+    }
+    ~UiCommonLayouts(); // 0x150294
+    UiLayout* GetLayout(s32 index) {
+        return gUiCommonLayouts[index];
+    }
+};
+
+// The layout project rom:/layout/Joker.mfpj (LayoutManager's +4), as far as the C uses it: an entry of 0x7C bytes
+// per archive (Joker.Main.Startup.gar and the rest) at +0x1C.
+class LayoutProject {
+  public:
+    u16 FUN_0015a724(const char* name); // the archive's id; the screens keep it
+    void FUN_001512d4(u16 id, s32 arg); // the screens call it while FUN_001988e8 says no
+    int FUN_001988e8(u16 id);           // whether id's entry's word at +0x10 is 2
+    void FUN_00161b6c(u16 id);
+    u16 FindId(const char* name); // 0x169EB8: LAYOUT_ID_NONE for a name the project lacks
+
+    /* 0x00 */ char unk_00[0x1C];
+    /* 0x1C */ void* entries;
+    /* 0x20 */ char unk_20[0x18];
+}; // size = 0x38
+
+// LayoutManager's +0x3C, which makes its layouts and destroys them.
+class LayoutManagerUnk3C {
+  public:
+    UiLayout* FUN_0013bb04(u32 id, u32 flags);
+    void FUN_001daaf8(UiLayout* layout);
+};
+
+// LayoutManager.cpp's: the layout project and the layouts made from it. Its static is the game's COMDAT static at
+// 0x7CDC9C (guard 0x6B0B00, 77 sites), built by 0x1694E0 and registered for destruction (0x169534) through
+// __aeabi_atexit (docs/compiler.md, Function-local statics). Its vtable (0x63CB7C) is not emitted by any C file.
+class LayoutManager {
+  public:
+    static LayoutManager& Get() {
+        static LayoutManager sInstance;
+        return sInstance;
+    }
+    LayoutManager();                     // 0x1694E0
+    virtual ~LayoutManager();            // 0x169534
+    UiLayout* Create(u32 id, u32 flags); // 0x1694D0 (LayoutManager_Create)
+    void Destroy(UiLayout* layout);      // 0x1694D8
+
+    /* 0x04 */ LayoutProject project;
+    /* 0x3C */ LayoutManagerUnk3C unk_3C;
+};
+#endif
 // The touch screen's map in play: the room's two layers, and its markers (the player's arrow).
 extern QuadBatch* gMinimapQuads[2];    // 0x006890EC
 extern QuadBatch* gMinimapMarkerQuads; // 0x00728198

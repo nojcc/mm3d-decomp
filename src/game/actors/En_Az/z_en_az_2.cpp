@@ -15,7 +15,7 @@ extern "C" {
 // 28 words off, one short. curFrame < playSpeed is a direct compare; the game subtracts the speed and compares with
 // zero. The locked-on stores also run in mm's order.
 void func_80A95E88(EnAz* self, PlayState* play) {
-    SubS_ActorPathing_Update(play, &self->unk_300, func_80A982E0, func_80A95B34, SubS_ActorPathing_MoveWithGravity,
+    SubS_ActorPathing_Update(play, &self->unk_300, func_80A982E0, func_80A95B34, FUN_005451d4,
                              SubS_ActorPathing_SetNextPoint);
     if (self->actor.depthInWater > 8.0f) {
         if (self->unk_374 & 2) {

@@ -70,7 +70,27 @@ def defines(source, name):
     name = symbols.demangle(name) or name
     with open(source) as f:
         text = f.read()
-    # name, its parameter list, then a body brace (not a semicolon)
+    if has_body(text, name):
+        return True
+    # a method defined in its class's body, in a header the file includes (docs/grezzo_classes.md: a derived class
+    # that inlines the method needs its body there); the unit emits it as its vtable's slot
+    cls, sep, method = name.rpartition("::")
+    if not sep:
+        return False
+    for inc in re.findall(r'^#include "([^"]+)"', text, re.M):
+        path = os.path.join(ROOT, "include", inc)
+        if not os.path.exists(path):
+            continue
+        with open(path) as f:
+            header = f.read()
+        body = re.search(r"\b(?:class|struct)\s+%s\b[^;{]*\{(.*?)^\};" % re.escape(cls), header, re.M | re.S)
+        if body and has_body(body.group(1), method):
+            return True
+    return False
+
+
+def has_body(text, name):
+    """True if text has name, its parameter list, then a body brace (not a semicolon)."""
     return re.search(r"\b%s\s*\([^;{)]*(\([^)]*\)[^;{)]*)*\)\s*(const\s*)?\{" % re.escape(name), text) is not None
 
 

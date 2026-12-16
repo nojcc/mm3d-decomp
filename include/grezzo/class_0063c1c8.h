@@ -16,8 +16,4 @@ struct Unk63C1C8 : Unk63C814 {
     /* 0x178 */ void* unk_178;
 };
 
-extern "C" {
-void* FUN_001598a0(void* layout, const char* name, s32 flag); // 0x1598A0
-}
-
 #endif

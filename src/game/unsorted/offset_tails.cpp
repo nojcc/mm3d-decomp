@@ -6,7 +6,6 @@ extern "C" {
 
 void FUN_0017a900(char* arg);
 void FUN_0013c6ac(char* arg);
-void FUN_001daaf8(char* arg);
 void FUN_00511728(char* arg);
 void FUN_005a9430(char* arg);
 
@@ -16,10 +15,6 @@ void FUN_00124dc0(char* self) {
 
 void FUN_00155d7c(char* self) {
     FUN_0013c6ac(self + 452);
-}
-
-void FUN_001694d8(char* self) {
-    FUN_001daaf8(self + 60);
 }
 
 void FUN_001cc85c(char* self) {

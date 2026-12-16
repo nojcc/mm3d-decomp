@@ -75,8 +75,8 @@ static void func_8089F0A0(EnViewer* self, PlayState* play) {
         play->lightSettingOverride = LIGHT_SETTING_OVERRIDE_NONE;
         play->lightBlendOverride = LIGHT_BLEND_OVERRIDE_NONE;
         play->lightBlend = 1.0f;
-        Environment_ChangeLightSetting(
-            play, SurfaceType_GetLightSettingIndex(&play->colCtx, player->actor.floorPoly, player->actor.floorBgId));
+        Environment_ChangeLightSetting(play,
+                                       FUN_00220b3c(&play->colCtx, player->actor.floorPoly, player->actor.floorBgId));
         play->lightBlend = 1.0f;
         play->prevLightSetting = play->lightSetting;
     }

@@ -2,18 +2,17 @@
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Bomjimb/z_en_bomjimb.c.
  * Function bodies as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, ABS where mm has ABS_ALT
- * (func_80C0201C), and MM3D's func_80C02BCC: it holds the player with freezeTimer 5 where mm's is 3 (20 fps to 30
- * fps), and when the player walks away it calls FUN_00508428 once unk_2C8 is 3 or more, where mm always calls
- * func_80C01494. FUN_00508428 is MM3D's own: like mm's func_80C01FD4 it plays ENBOMJIMB_ANIM_SIT and sets unk_2CA to
- * 4, but it sets cullingVolumeDistance and cullingVolumeScale (1000, 350) and the byte at +0xBA (0xFF) where
- * func_80C01FD4 sets textId, and its action is 0x4E7A50, not func_80C0201C.
- * func_80C02A14 holds the player with freezeTimer 5 where mm's is 3 (20 fps to 30 fps), tests the animation's end
- * with FUN_0022dc60(&skelAnime, animEndFrame, 2.0f / 3) where mm compares curFrame with animEndFrame (mm's unused
- * curFrame local is gone), and Animation_OnFrame is FUN_004cfac0(&skelAnime, 7.0f, 2.0f / 3); it moves on once
- * bombersCaughtNum > 4 (mm: >= 5). func_80C01FD4 and func_80C02CA4 are static: MM3D inlines them; func_80C02CA4
- * clears play->unk_C535 after setting transitionType. func_80C013B4's func_80C0267C and func_80C012E0 are static (MM3D
- * inlines them); func_80C0267C plays the MM3D-only sound 0x1000425 after turning to the player, and sets unk_2AE to 60
- * (mm's 40, scaled for 30 fps).
+ * (func_80C0201C), and MM3D's func_80C02BCC and func_80C02DAC: they hold the player with freezeTimer 5 where mm's
+ * is 3 (20 fps to 30 fps); when the player walks away, func_80C02BCC calls FUN_00508428 once unk_2C8 is 3 or more,
+ * where mm always calls func_80C01494. FUN_00508428 is MM3D's own: like mm's func_80C01FD4 it plays ENBOMJIMB_ANIM_SIT
+ * and sets unk_2CA to 4, but it sets cullingVolumeDistance and cullingVolumeScale (1000, 350) and the byte at +0xBA
+ * (0xFF) where func_80C01FD4 sets textId, and its action is 0x4E7A50, not func_80C0201C. func_80C02A14 holds the player
+ * with freezeTimer 5 where mm's is 3 (20 fps to 30 fps), tests the animation's end with FUN_0022dc60(&skelAnime,
+ * animEndFrame, 2.0f / 3) where mm compares curFrame with animEndFrame (mm's unused curFrame local is gone), and
+ * Animation_OnFrame is FUN_004cfac0(&skelAnime, 7.0f, 2.0f / 3); it moves on once bombersCaughtNum > 4 (mm: >= 5).
+ * func_80C01FD4 and func_80C02CA4 are static: MM3D inlines them; func_80C02CA4 clears play->unk_C535 after setting
+ * transitionType. func_80C013B4's func_80C0267C and func_80C012E0 are static (MM3D inlines them); func_80C0267C plays
+ * the MM3D-only sound 0x1000425 after turning to the player, and sets unk_2AE to 60 (mm's 40, scaled for 30 fps).
  */
 #include "game/actors/En_Bomjimb/z_en_bomjimb.h"
 
@@ -151,5 +150,11 @@ s32 func_80C013B4(EnBomjimb* self) {
         return true;
     }
     return false;
+}
+
+void func_80C02DAC(EnBomjimb* self, PlayState* play) {
+    Player* player = GET_PLAYER(play);
+
+    player->actor.freezeTimer = 5;
 }
 }

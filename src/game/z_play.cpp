@@ -5,7 +5,12 @@
  * Play_CreateSubCamera's NUM_CAMS is CAMERA_COUNT here (include/z3Dcamera.h). sPlayerCsIdToCsCamId is placed at its
  * address (symbols/data.csv). func_80169EFC keeps the void-respawn flags, and for SCENE_SECOM sets nextEntrance to
  * 0x2060 and respawnFlag to -7 (mm's ENTRANCE(IKANA_CANYON, 6) and the same -7, in the function before this one).
- * It sets nextTransitionType for the four LAST scenes, and it does not call mm's func_80169ECC. */
+ * It sets nextTransitionType for the four LAST scenes, and it does not call mm's func_80169ECC. Play_GetCamera is
+ * unchanged; FrameAdvance_IsEnabled tests the u16 at PlayState +0xAAC (unk_0AAC) where mm tests frameAdvCtx.enabled.
+ * Play_SetMotionBlurAlpha adds 20 to the alpha and caps it at 255 in an s32 (MM3D's; the compare is signed), and
+ * Play_EnableMotionBlur sets the alpha through it (inlined) where mm stores it directly; Play_DisableMotionBlur and
+ * Play_GetActorCsCamSetting are unchanged.
+ */
 #include "global.h"
 
 extern "C" {
@@ -287,4 +292,38 @@ void func_80169EFC(PlayState* self) {
     }
 }
 #endif
+
+Camera* Play_GetCamera(PlayState* self, s16 camId) {
+    s16 camIdx = (camId == CAM_ID_NONE) ? self->activeCamId : camId;
+
+    return self->cameraPtrs[camIdx];
+}
+
+s32 FrameAdvance_IsEnabled(PlayState* self) {
+    return self->unk_0AAC != false;
+}
+
+void Play_SetMotionBlurAlpha(u32 alpha) {
+    s32 newAlpha = alpha + 20;
+
+    if (newAlpha > 255) {
+        newAlpha = 255;
+    }
+    R_MOTION_BLUR_ALPHA = newAlpha;
+}
+
+void Play_EnableMotionBlur(u32 alpha) {
+    Play_SetMotionBlurAlpha(alpha);
+    R_MOTION_BLUR_ENABLED = true;
+}
+
+void Play_DisableMotionBlur(void) {
+    R_MOTION_BLUR_ENABLED = false;
+}
+
+u16 Play_GetActorCsCamSetting(PlayState* self, s32 csCamDataIndex) {
+    ActorCsCamInfo* actorCsCamList = &self->actorCsCamList[csCamDataIndex];
+
+    return actorCsCamList->setting;
+}
 }

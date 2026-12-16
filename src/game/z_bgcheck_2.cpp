@@ -3,7 +3,8 @@
  * src/code/z_bgcheck.c: the surface-type getters that MM3D builds on SurfaceType_GetData and calls it from out of
  * line, where z_bgcheck.cpp, which inlines BgCheck_GetCollisionHeader into SurfaceType_GetData as MM3D does, would
  * also inline SurfaceType_GetData into them. Function bodies unchanged; SurfaceType_GetWallType and
- * SurfaceType_GetMaterial are static, as they were in z_bgcheck.cpp. */
+ * SurfaceType_GetMaterial are static, as they were in z_bgcheck.cpp. SurfaceType_IsWallDamage returns the flag as
+ * `>> 27 & 1` where mm tests `& 0x8000000` with a conditional. */
 #include "global.h"
 
 extern "C" {
@@ -56,5 +57,25 @@ u32 SurfaceType_GetConveyorDirection(CollisionContext* colCtx, CollisionPoly* po
         data += 0x20;
     }
     return data & 0x3F;
+}
+
+u32 SurfaceType_GetSceneExitIndex(CollisionContext* colCtx, CollisionPoly* poly, s32 bgId) {
+    return SurfaceType_GetData(colCtx, poly, bgId, 0) >> 8 & 0x1F;
+}
+
+s32 SurfaceType_GetFloorType(CollisionContext* colCtx, CollisionPoly* poly, s32 bgId) {
+    return SurfaceType_GetData(colCtx, poly, bgId, 0) >> 13 & 0x1F;
+}
+
+u32 FUN_00220b3c(CollisionContext* colCtx, CollisionPoly* poly, s32 bgId) {
+    return SurfaceType_GetData(colCtx, poly, bgId, 1) >> 6 & 0x1F;
+}
+
+s32 FUN_001e0f6c(CollisionContext* colCtx, CollisionPoly* poly, s32 bgId) {
+    return SurfaceType_GetData(colCtx, poly, bgId, 1) >> 18 & 7;
+}
+
+s32 SurfaceType_IsWallDamage(CollisionContext* colCtx, CollisionPoly* poly, s32 bgId) {
+    return SurfaceType_GetData(colCtx, poly, bgId, 1) >> 27 & 1;
 }
 }

@@ -16,9 +16,10 @@ typedef void (*EnMkActionFunc)(struct EnMk*, PlayState*);
 // MM3D's offsets.
 typedef struct EnMk {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x58];
+    /* 0x1F8 */ ColliderCylinder collider;
     /* 0x250 */ SkelAnime skelAnime;
-    /* 0x2D8 */ char unk_2D8[0x5BA];
+    /* 0x2D8 */ char unk_2D8[0x5B4];
+    /* 0x88C */ Vec3s headRot;
     /* 0x892 */ s16 csIdList[2];
     /* 0x896 */ u16 unk_27A;
     /* 0x898 */ char unk_898[0x4];
@@ -32,6 +33,7 @@ void func_80959A24(EnMk* self, PlayState* play); // 0x58485C
 void func_80959C94(EnMk* self, PlayState* play); // 0x38581C
 void func_80959D28(EnMk* self, PlayState* play); // 0x2AC1B8
 void func_80959E18(EnMk* self, PlayState* play); // 0x5872C0
+void EnMk_Update(Actor* thisx, PlayState* play); // 0x362A88
 
 #ifdef __cplusplus
 }

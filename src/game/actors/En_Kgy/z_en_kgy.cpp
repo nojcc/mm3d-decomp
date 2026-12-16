@@ -293,4 +293,12 @@ void func_80B42D28(EnKgy* self, PlayState* play) {
     }
 }
 #endif
+
+void func_80B41C30(EnKgy* self, PlayState* play) {
+    Player* player = GET_PLAYER(play);
+
+    if (&self->actor != player->talkActor) {
+        self->actionFunc = func_80B42508;
+    }
+}
 }

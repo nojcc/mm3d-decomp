@@ -273,7 +273,7 @@ void EnWallmas_WaitToDrop(EnWallmas* self, PlayState* play) {
         (player->actor.freezeTimer != 0) || !(player->actor.bgCheckFlags & BGCHECKFLAG_GROUND) ||
         ((WALLMASTER_GET_TYPE(&self->actor) == WALLMASTER_TYPE_PROXIMITY) &&
          (Math_Vec3f_DistXZ(&self->actor.home.pos, &player->actor.world.pos) > (120.f + self->detectionRadius)))) {
-        AudioSfx_StopById(NA_SE_EN_FALL_AIM);
+        FUN_001e11e8(NA_SE_EN_FALL_AIM);
         self->timer = 195;
     }
 

@@ -82,6 +82,8 @@ void EnItem00_WaitForHeartObject(EnItem00* self, PlayState* play) {
 #ifdef NON_MATCHING
 // Item_DropCollectible with func_800A7650, which it inlines: 107 words off, 2 instructions short. MM3D keeps play in r9
 // and spills param20000 to the stack where this spills play, and it computes params & 0xFF at each use.
+// Item_DropCollectible2, which inlines it too: 56 words off, 6 words long. MM3D keeps play in r7 where this keeps it in
+// r9, and reaches the items, magicLevel and health through literals for gCommonData and gCommonData + 0x100.
 #define INV_CONTENT(item) (gCommonData.save.items[gItemSlots[item]])
 
 void func_800A6780(EnItem00* self, PlayState* play);
@@ -176,6 +178,54 @@ Actor* Item_DropCollectible(PlayState* play, Vec3f* spawnPos, u32 params) {
                     spawnedActor->room = -1;
                 }
                 spawnedActor->flags |= 0x0010;
+            }
+        }
+    }
+
+    return spawnedActor;
+}
+
+Actor* Item_DropCollectible2(PlayState* play, Vec3f* spawnPos, u32 params) {
+    Actor* spawnedActor = NULL;
+    s32 pad;
+    s32 param10000 = params & 0x10000;
+    s16 param8000 = params & 0x8000;
+    s16 param7F00 = params & 0x7F00;
+
+    params &= 0xFF;
+
+    if ((params & 0xFF) == ITEM00_3_HEARTS) {
+        return NULL;
+    }
+
+    if ((((params & 0xFF) == ITEM00_FLEXIBLE) || ((params & 0xFF) == ITEM00_BIG_FAIRY)) && (param10000 == 0)) {
+        if ((params & 0xFF) == ITEM00_FLEXIBLE) {
+            spawnedActor = Actor_Spawn(&play->actorCtx, play, ACTOR_EN_ELF, spawnPos->x, spawnPos->y + 40.0f,
+                                       spawnPos->z, 0, 0, 0, FAIRY_PARAMS(2, true, param7F00 >> 8), 1);
+        } else {
+            spawnedActor = Actor_Spawn(&play->actorCtx, play, ACTOR_EN_ELFORG, spawnPos->x, spawnPos->y + 40.0f,
+                                       spawnPos->z, 0, 0, 0, STRAY_FAIRY_PARAMS((param7F00 >> 8) & 0x7F, 0, 7), 1);
+        }
+        if (Flags_GetCollectible(play, (param7F00 >> 8) & 0x7F) == 0) {
+            SoundSource_PlaySfxAtFixedWorldPos(play, spawnPos, 40, NA_SE_EV_BUTTERFRY_TO_FAIRY);
+        }
+    } else {
+        params = func_800A7650(params & 0xFF);
+        if (params != ITEM00_NO_DROP) {
+            spawnedActor = Actor_Spawn(&play->actorCtx, play, ACTOR_EN_ITEM00, spawnPos->x, spawnPos->y, spawnPos->z, 0,
+                                       0, 0, (s32)params | param8000 | param7F00, 1);
+            if (spawnedActor != NULL) {
+                if (param8000 == 0) {
+                    spawnedActor->velocity.y = 0.0f;
+                    spawnedActor->speed = 0.0f;
+                    if (param10000 != 0) {
+                        spawnedActor->gravity = 0.0f;
+                    } else {
+                        spawnedActor->gravity = -0.9f;
+                    }
+                    spawnedActor->world.rot.y = Rand_CenteredFloat(0x10000);
+                    spawnedActor->flags |= 0x10;
+                }
             }
         }
     }

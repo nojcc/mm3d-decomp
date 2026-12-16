@@ -133,10 +133,6 @@ void FUN_005a15a8(char* self) {
     *(uint8_t*)(self + 28) = 0;
 }
 
-void FUN_005a1bb4(char* self) {
-    *(uint8_t*)(self + 28) = 0;
-}
-
 void FUN_005c3dfc(char* self) {
     *(uint8_t*)(self + 103) = 1;
 }

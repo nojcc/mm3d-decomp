@@ -10,7 +10,7 @@
 void Unk63AB30::vfunc_10(void* a, void* b, void* c, f32 speed, f32 extra) {
     s32 i;
 
-    FUN_001caaf4(unk_08);
+    FUN_001caaf4(&root);
     if (unk_164 != 0) {
         unk_164 = 0;
         speed = 0.0f;
@@ -24,6 +24,6 @@ void Unk63AB30::vfunc_10(void* a, void* b, void* c, f32 speed, f32 extra) {
             FUN_0017ffd4(part, this);
         }
     }
-    FUN_00179f00(unk_08, a, b, c, speed, extra);
+    FUN_00179f00(&root, a, b, c, speed, extra);
 }
 #endif

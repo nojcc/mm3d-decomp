@@ -41,4 +41,19 @@ void ObjPzlblock_Update(Actor* thisx, PlayState* play) {
         self->dyna.actor.draw = func_809A3F0C;
     }
 }
+
+#ifdef NON_MATCHING
+// 3 words off: the game saves self in r4 before reserving the matrix and forms &modelMtx from r4 after
+// `mov r0, sp`; armcc forms it from r0 first, as in FUN_004c7334 (En_Vase), whose game code does the same.
+void func_809A3F0C(Actor* thisx, PlayState* play) {
+    ObjPzlblock* self = (ObjPzlblock*)thisx;
+    MtxF mtx;
+
+    FUN_001fe8a0(&mtx, &thisx->modelMtx);
+    if (self->model != NULL) {
+        FUN_001fe898(self->model, &mtx);
+        FUN_0020a898(self->model, 0);
+    }
+}
+#endif
 }

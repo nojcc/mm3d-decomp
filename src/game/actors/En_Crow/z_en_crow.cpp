@@ -2,21 +2,19 @@
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Crow/z_en_crow.c.
  * Function body as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's: EnCrow_SetupFlyIdle
- * is static (MM3D inlines it into EnCrow_Respawn) and sets timer to 150 (mm's 100).
+ * is static (MM3D inlines it into EnCrow_Respawn), sets timer to 150 (mm's 100), and sets playSpeed second, through
+ * FUN_004f7144, which the link replaces with its one store (mm sets it last).
  * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6).
  */
 #include "game/actors/En_Crow/z_en_crow.h"
 
 extern "C" {
 
-#ifdef NON_MATCHING
-// 15 words off: the game stores playSpeed through the skelAnime base in a register of its own, and before the
-// collider's acFlags; armcc stores it from this at its offset, last.
 static void EnCrow_SetupFlyIdle(EnCrow* self) {
     self->timer = 150;
+    FUN_004f7144(&self->skelAnime, 1.0f);
     self->collider.base.acFlags |= AC_ON;
     self->actionFunc = EnCrow_FlyIdle;
-    self->skelAnime.playSpeed = 1.0f;
 }
 
 void EnCrow_Respawn(EnCrow* self, PlayState* play) {
@@ -43,5 +41,4 @@ void EnCrow_Respawn(EnCrow* self, PlayState* play) {
         CopyF32(&self->actor.scale.z, &self->actor.scale.x);
     }
 }
-#endif
 }

@@ -28,4 +28,26 @@ void func_809C3FD8(EnEncount4* self, PlayState* play) {
         }
     }
 }
+
+#ifdef NON_MATCHING
+// EnEncount4_Init: 9 off, register allocation: the game loads params into r0 and sets the 0x100 base from self (r4)
+// first; armcc loads it into r1 and computes the shift in r3.
+void EnEncount4_Init(Actor* thisx, PlayState* play) {
+    s32 pad;
+    EnEncount4* self = (EnEncount4*)thisx;
+
+    self->unk_148 = ENCOUNT4_GET_F000(thisx);
+    self->switchFlag = ENCOUNT4_GET_SWITCH_FLAG(thisx);
+    if (self->switchFlag == ENCOUNT4_SWITCH_FLAG_NONE) {
+        self->switchFlag = SWITCH_FLAG_NONE;
+    }
+    if ((self->switchFlag >= 0) && Flags_GetSwitch(play, self->switchFlag)) {
+        Actor_Kill(&self->actor);
+        return;
+    }
+
+    self->actor.flags &= ~ACTOR_FLAG_ATTENTION_ENABLED;
+    self->actionFunc = func_809C3FD8;
+}
+#endif
 }

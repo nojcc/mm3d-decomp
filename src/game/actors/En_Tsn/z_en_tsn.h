@@ -17,11 +17,13 @@ typedef struct EnTsn {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ char unk_1F8[0x2D8];
     /* 0x4D0 */ EnTsnActionFunc actionFunc;
-    /* 0x4D4 */ char unk_4D4[0x44];
+    /* 0x4D4 */ struct EnTsn* fisherman;
+    /* 0x4D8 */ char unk_4D8[0x40];
     /* 0x518 */ u16 flags;
 } EnTsn;
 
 #define ENTSN_GET_Z(thisx) ((thisx)->home.rot.z)
+#define ENTSN_SET_Z(thisx, state) ((thisx)->home.rot.z = (state))
 
 #define ENTSN_LOOK_AT_PLAYER (1 << 0)
 #define ENTSN_CS_QUEUED (1 << 2)

@@ -15,7 +15,7 @@ typedef void (*BgIkanaBlockActionFunc)(struct BgIkanaBlock*, PlayState*);
 
 typedef struct BgIkanaBlock {
     /* 0x000 */ DynaPolyActor dyna;
-    /* 0x20C */ char unk_20C[0x4];
+    /* 0x20C */ void* model; // MM3D's: the block's model (FUN_004c7d90)
     /* 0x210 */ BgIkanaBlockActionFunc actionFunc;
     /* 0x214 */ f32* unk_214;  // mm's unk_164
     /* 0x218 */ f32 unk_218;   // mm's unk_168
@@ -30,7 +30,7 @@ typedef struct BgIkanaBlock {
     /* 0x22F */ s8 unk_22F; // mm's unk_17F
 } BgIkanaBlock;
 
-void func_80B7F564(Actor* thisx, PlayState* play);       // 0x4C7D90
+void FUN_004c7d90(Actor* thisx, PlayState* play);        // 0x4C7D90
 void func_80B7F034(BgIkanaBlock* self, PlayState* play); // 0x3BF064
 void func_80B7F0D0(BgIkanaBlock* self, PlayState* play); // 0x582B50
 void func_80B7ED54(BgIkanaBlock* self);                  // 0x4C2FF8
