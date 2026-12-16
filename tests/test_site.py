@@ -113,24 +113,26 @@ def test_headline_is_the_game_category():
     assert h["apart"] == [dict(name="Runtime", total_code=20)]
 
 
-def test_treemap_units_cover_the_code(built):
+def test_treemap_leaves_cover_the_code(built):
     out, report = built
-    index = read(out, "index.html")
-    blob = re.search(r'<script type="application/json" id="site-data">(.*?)</script>', index, re.S).group(1)
-    units = json.loads(blob)["units"]
-    assert sum(u[2] for u in units) == int(report["measures"]["total_code"])
-    assert all(0 <= u[3] <= u[2] for u in units)
-    assert [u[2] for u in units] == sorted((u[2] for u in units), reverse=True)
+    tree = json.loads(read(out, "data/treemap.json"))
+    leaves = tree["leaves"]
+    assert sum(leaf[2] for leaf in leaves) == int(report["measures"]["total_code"])
+    assert all(0 <= leaf[3] <= leaf[2] for leaf in leaves)
+    assert all(0 <= leaf[0] < len(tree["groups"]) for leaf in leaves)
+    # a function not in a source file yet is its own leaf, with its address
+    assert all(leaf[4] for leaf in leaves if leaf[3] == 0 and leaf[1] is None)
 
 
-def test_treemap_units_refuse_a_short_total():
-    report = dict(
-        measures=dict(total_code="100"),
-        units=[
-            dict(
-                name="src/a", measures=dict(total_code="60", matched_code="60"), metadata=dict(source_path="src/a.cpp")
-            )
-        ],
-    )
-    with pytest.raises(ValueError):
-        site.treemap_units(report, 0x100000, 0x200000)
+@pytest.mark.parametrize(
+    "path,folder",
+    [
+        ("src/overlays/actors/ovl_En_Dg/z_en_dg.c", "game/actors/En_Dg"),
+        ("src/overlays/effects/ovl_Effect_Ss_Sbn/z_eff_ss_sbn.c", "game/effects/Effect_Ss_Sbn"),
+        ("src/code/z_actor.c", "game"),
+        ("src/game/actors/En_Kz/z_en_kz.cpp", "game/actors/En_Kz"),
+        ("lib/libc.c", None),
+    ],
+)
+def test_counterpart_folder(path, folder):
+    assert site.counterpart_folder(path) == folder

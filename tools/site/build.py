@@ -16,6 +16,7 @@ Writes:
                        code by source file, and the code in address order
   functions.html       every function in .text, searchable, with its status
   data/functions.json  the rows functions.html searches
+  data/treemap.json    the treemap's leaves (source files, and functions in none yet) and their groups
   data/progress.json   the headline and the history, for anyone who wants the numbers
   badges/code.json     shields.io endpoint badges (https://shields.io/badges/endpoint-badge):
   badges/functions.json  the code decompiled, and functions matched out of all of them
@@ -205,41 +206,93 @@ def code_map(rows, funcs, lo, hi):
     return [[lo + i * CELL, total[i], done[i]] for i in range(n)]
 
 
-def treemap_units(report, lo, hi):
-    """One entry per unit of the report, for the treemap: [path, category, code bytes, matched code bytes,
-    first address, end address]. A unit with a source file is shown by its path (src/ and the extension left
-    out); code in no source file yet is the report's asm/text_<address> units, one per 64 KB of .text and
-    category, shown as "<category>/not in a source file yet" with its address range. Units with no code are
-    left out. The areas must add up to the report's code: a unit missed here would shrink the map unseen."""
-    out = []
+REGION = 0x20000  # unattributed code not in a source file is grouped by 128 KB of addresses
+
+
+def counterpart_folder(path):
+    """The folder of ours that a zeldaret file's code would go in: src/overlays/actors/ovl_En_Dg/z_en_dg.c is
+    game/actors/En_Dg, src/code/z_actor.c is game, oot3d's src/game/actors/En_Kz/z_en_kz.cpp is
+    game/actors/En_Kz."""
+    parts = path.split("/")
+    if len(parts) >= 4 and parts[0] == "src" and parts[1] == "overlays":
+        return "game/%s/%s" % (parts[2], parts[3][4:] if parts[3].startswith("ovl_") else parts[3])
+    if parts[:2] == ["src", "code"]:
+        return "game"
+    if parts[:2] == ["src", "game"]:
+        return "/".join(["game"] + parts[2:-1])
+    return None
+
+
+def treemap_data(report, rows, names, mangled, root):
+    """The treemap's leaves and their groups, for data/treemap.json.
+
+    A unit with a source file is one leaf, in its folder (src/ left out). Code in no source file yet is one leaf
+    per function, grouped where the evidence says it belongs: the folder of its mm or oot3d counterpart's file
+    (config/us/candidates.csv, found pairings only), else the Grezzo source file its assert strings name
+    (config/us/source_attribution.csv), as game/grezzo/<file>, else its category and 128 KB address region.
+    Leaves are [group, label, code bytes, matched code bytes, address]; a label of null is FUN_<address>.
+    The leaves must add up to the report's code: a leaf missed here would shrink the map unseen."""
+    folder = {}
+    with open(os.path.join(root, "config", VERSION, "candidates.csv")) as f:
+        for r in csv.DictReader(f):
+            if r.get("found") == "1" and r.get("file"):
+                g = counterpart_folder(r["file"])
+                if g:
+                    folder[int(r["address"], 16)] = g
+    path = os.path.join(root, "config", VERSION, "source_attribution.csv")
+    if os.path.exists(path):
+        with open(path) as f:
+            for r in csv.DictReader(f):
+                a = int(r["function"], 16)
+                if a not in folder:
+                    folder[a] = "game/grezzo/" + os.path.splitext(r["file"])[0]
+    address = {}
+    for r in rows:
+        if r["kind"] == "func":
+            a = r["address"]
+            address[names.get(a) or "FUN_%08x" % a] = a
+            if a in mangled:
+                address[mangled[a]] = a
+    groups, index, leaves = [], {}, []
+
+    def group(g):
+        if g not in index:
+            index[g] = len(groups)
+            groups.append(g)
+        return index[g]
+
     for u in report["units"]:
-        m = u.get("measures", {})
-        total = int(m.get("total_code", 0))
-        if not total:
-            continue
         meta = u.get("metadata") or {}
-        cats = meta.get("progress_categories") or ["game"]
+        cat = (meta.get("progress_categories") or ["game"])[0]
         src = meta.get("source_path")
         if src:
-            path = os.path.splitext(src)[0]
-            path = path[4:] if path.startswith("src/") else path
-            a, b = 0, 0
-        else:
-            name = u["name"]
-            try:
-                a = int(name.rsplit("_", 1)[1], 16)
-            except (IndexError, ValueError):
-                a = lo
-            b = min(hi, (a & ~0xFFFF) + 0x10000)
-            path = "%s/not in a source file yet" % cats[0]
-        out.append([path, cats[0], total, int(m.get("matched_code", 0)), a, b])
+            total = int(u.get("measures", {}).get("total_code", 0))
+            if not total:
+                continue
+            stem = os.path.splitext(src)[0]
+            stem = stem[4:] if stem.startswith("src/") else stem
+            head, _, tail = stem.rpartition("/")
+            leaves.append([group(head or cat), tail, total, int(u["measures"].get("matched_code", 0)), 0])
+            continue
+        for fn in u.get("functions", []):
+            size = int(fn.get("size", 0))
+            if not size:
+                continue
+            a = address.get(fn["name"])
+            if a is None:
+                raise ValueError("treemap: no address for %s" % fn["name"])
+            g = folder.get(a) if cat == "game" else None
+            if not g:
+                lo = a - a % REGION
+                g = "%s/not attributed/0x%06X" % (cat, lo)
+            shown = names.get(a)
+            leaves.append([group(g), shown if shown else None, size, 0, a])
     whole = int(report["measures"].get("total_code", 0))
-    if sum(u[2] for u in out) != whole:
+    if sum(leaf[2] for leaf in leaves) != whole:
         raise ValueError(
-            "treemap: the units add up to %d bytes of code, the report to %d" % (sum(u[2] for u in out), whole)
+            "treemap: the leaves add up to %d bytes of code, the report to %d" % (sum(x[2] for x in leaves), whole)
         )
-    out.sort(key=lambda u: -u[2])
-    return out
+    return {"groups": groups, "leaves": leaves}
 
 
 # ---- outputs ----
@@ -383,7 +436,7 @@ def map_svg(cells):
     return "".join(parts)
 
 
-def index_body(h, points, cells, units, repo):
+def index_body(h, points, cells, leaves, repo):
     rows = "".join(
         '<tr><td>%s</td><td class=num>%s</td><td class=num>%s</td><td><a href="https://github.com/%s/commit/%s">%s</a></td></tr>'
         % (
@@ -408,7 +461,6 @@ def index_body(h, points, cells, units, repo):
                 for p in points
             ],
             "cells": cells,
-            "units": units,
         },
         separators=(",", ":"),
     )
@@ -444,14 +496,14 @@ def index_body(h, points, cells, units, repo):
 
 <section class="card">
   <h2>Map of the code</h2>
-  <p class="sub">Each rectangle is one source file, sized by its bytes of code. Code that isn't in a source file
-  yet is shown in blocks of 64 KB of addresses. Hover for details; click a rectangle to list its functions.</p>
+  <p class="sub">Each rectangle is a source file, sized by its bytes of code, or a function not in one yet. They are
+  grouped by folder; a function not decompiled yet sits with the file its zeldaret counterpart or its assert strings
+  point to, or else with its address region. Hover for details; click to list the functions.</p>
   <form class="treemap-filter" onsubmit="return false">
-    <label>Filter <input type="search" id="tm-q" placeholder="e.g. camera &lt;70%% &gt;10kb" autocomplete="off"
-      aria-describedby="tm-help"></label>
-    <span class="sub" id="tm-help">A name, a share decompiled (&lt;70%%, &gt;10%%) and a size (&gt;10kb, &lt;2kb), in any order.</span>
+    <input type="search" id="tm-q" name="filter" placeholder="Filter, e.g.: 'camera &lt;70%% &gt;10kb'" autocomplete="off"
+      aria-label="Filter the map">
   </form>
-  <div class="treemap-wrap"><canvas class="treemap" role="img" aria-label="Treemap of the game's code by source file, %(units)s rectangles"></canvas><div class="tooltip" hidden></div></div>
+  <div class="treemap-wrap"><canvas class="treemap" role="img" aria-label="Treemap of the game's code, %(units)s rectangles"></canvas><canvas class="treemap-over" aria-hidden="true"></canvas><div class="tooltip" hidden></div></div>
   <ul class="legend">
     <li><span class="swatch tm-done"></span>Fully decompiled</li>
     <li><span class="swatch tm-part"></span>Partly decompiled (brighter is more)</li>
@@ -511,7 +563,7 @@ def index_body(h, points, cells, units, repo):
         rows=rows,
         map=map_svg(cells),
         cells=num(len(cells)),
-        units=num(len(units)),
+        units=num(leaves),
         repo=html.escape(repo),
         data=data.replace("</", "<\\/"),
     )
@@ -567,7 +619,7 @@ def build(out, root=ROOT, repo=None):
         # an uncommitted report: show it as the latest point
         points.append(dict(commit="HEAD", date="(uncommitted)", subject="working tree", **h))
     cells = code_map(rows, funcs, lo, hi)
-    units = treemap_units(report, lo, hi)
+    tree = treemap_data(report, rows, load_names(root), load_symbols(root), root)
 
     if os.path.isdir(out):
         shutil.rmtree(out)
@@ -583,7 +635,11 @@ def build(out, root=ROOT, repo=None):
     write(
         "index.html",
         page(
-            "Majora's Mask 3D decompilation", index_body(h, points, cells, units, repo), repo, "index.html", ["site.js"]
+            "Majora's Mask 3D decompilation",
+            index_body(h, points, cells, len(tree["leaves"]), repo),
+            repo,
+            "index.html",
+            ["site.js"],
         ),
     )
     write(
@@ -620,6 +676,7 @@ def build(out, root=ROOT, repo=None):
             separators=(",", ":"),
         ),
     )
+    write("data/treemap.json", json.dumps(tree, separators=(",", ":")))
     write("data/progress.json", json.dumps(dict(h, percent=pct(h["matched_code_percent"]), history=points), indent=1))
     for name, b in badges(h).items():
         write(name, json.dumps(b, indent=1))
