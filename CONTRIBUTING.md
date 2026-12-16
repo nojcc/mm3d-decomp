@@ -115,7 +115,9 @@ open the repository folder after `python3 compile.py --setup`.
 - Add the prototype to `include/functions.h`, and any structure fields it reads to
   its subsystem's `include/z3D<subsystem>.h` with their offsets.
 - `src/game/unsorted/` holds placeholder matches written from byte shapes: small `FUN_`
-  functions whose source file and class are unknown, grouped by shape. When a function's real
+  functions whose source file and class are unknown, grouped by shape, or by what they evidently
+  do when the code shows it (the singleton or class they all call, named in the file's header
+  comment, as `sfx_mgr_wrappers.cpp`). When a function's real
   source file or class is ported, move the function there, and replace its raw offset casts
   (`*(u32*)((char*)self + 8)`) with named fields, `unk_<offset>` where the name is unknown
   ([`docs/STYLE.md`](./docs/STYLE.md)).
@@ -367,6 +369,7 @@ regenerate them yourself after changing the function table, the symbols or
 | Format everything | `tools/docker-build.sh python3 tools/check.py --fix --quick` |
 | Find near matches for some C | `tools/docker-build.sh python3 tools/near_match.py <file.c>` |
 | Why open functions are still open, and shared near-miss causes | `python3 tools/attempt_causes.py [--groups]` |
+| The untried functions called from 10 or more places, most-called first | `python3 tools/most_called.py [--stats]` |
 | Regenerate the source-location files and code layout | `python3 tools/source_locations.py && python3 tools/code_layout.py` |
 | Regenerate the runtime-library page and the progress categories | `python3 tools/runtime_library.py && python3 tools/progress_categories.py` |
 

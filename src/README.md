@@ -15,9 +15,12 @@ the code (`anim_player.cpp`) and say so in the file's header comment.
 
 Small functions whose source file is unknown, and that share their shape with many others (an
 empty function, a constant return, one load or store, a tail call), go in `src/game/unsorted/`,
-one file per shape (`empty_and_const.cpp`, `field_stores.cpp`), all named `FUN_<address>`. Those
-files say nothing about where the code came from: when a function's real file is ported, move the
-function into it.
+one file per shape (`empty_and_const.cpp`, `field_stores.cpp`), all named `FUN_<address>`. A file
+there may instead be named after what its functions evidently do, when the code shows it: the
+singleton, class or layout they all call (`sfx_mgr_wrappers.cpp`, `seq_player_mgr_wrappers.cpp`,
+`ui_common_layouts_users.cpp`). Its header comment gives that evidence. Either way, the name says
+nothing about the game's own source file: when a function's real file is ported, move the function
+into it.
 
 An actor's file and its own header go in `src/game/actors/<Name>/`, as OoT3D places them
 (`src/game/actors/En_Maruta/z_en_maruta.cpp` and `.h`). The header holds the actor's struct,

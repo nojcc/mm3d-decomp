@@ -81,6 +81,12 @@ Name a field only from what its accesses show. Otherwise use `unk_<offset>`.
 - Put the methods in one file, the class's own (`src/game/anim_player.cpp` for `AnimPlayer`). The build places
   each function by its symbol's address, so a file's functions needn't be next to each other in the image.
   Without an assert string naming the source file, the file name is a placeholder, and says so.
+- **A family of small sibling classes may share one file** when they share a base and a role and each has only a
+  method or two: `src/game/grezzo/message_elements.cpp` and `include/grezzo/message_elements.h` hold the message
+  elements, one class per control code, all deriving from `UnkMessageElement`. Name the file after the family's
+  role, say in its header comment which classes it holds and why the name is a placeholder, and keep each class
+  declared once. A class that grows past a few methods, or turns out to have its own source file, moves to a file
+  of its own.
 - **A class with no known source file or name** goes in `src/game/grezzo/class_<vtable>.cpp`, with its
   declaration in `include/grezzo/class_<vtable>.h`. `<vtable>` is the vtable's address point (the word the
   constructor stores, slot 0) as 8 lowercase hex digits, as in `FUN_` names: `class_0063c030.cpp`. When evidence

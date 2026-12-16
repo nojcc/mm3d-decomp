@@ -13,7 +13,8 @@ section: every Thumb function in one of three tiers, and the library's ARM funct
              from runtime or SDK code, to a fixed point, and none from a data table.
   unknown    neither: reached from game code, from a data table, or from nowhere found.
 
-The library's ARM functions are those the same closure puts in `runtime`
+The library's ARM functions are the confirmed ARM rows (the C library's math routines, which
+armlink placed among the game's code) and those the same closure puts in `runtime`
 (tools/progress_categories.py): ARM code only the runtime reaches, veneers included.
 
 Reads: orig/us/code.bin (not committed), config/us/functions.csv,
@@ -141,7 +142,8 @@ def render_doc(code):
     w("### ARM functions")
     w("")
     w(
-        "**%d** ARM functions, %d code bytes, are in `runtime`: only the runtime reaches them. "
+        "**%d** ARM functions, %d code bytes, are in `runtime`: library routines named in "
+        "config/us/runtime_library.csv, and ARM code only the runtime reaches. "
         "Of the %d ARM functions that only Thumb code reaches, %d are `runtime`, %d `sdk` and %d stay "
         "`game` (a Thumb function that reaches them is not confirmed library)."
         % (
@@ -154,10 +156,11 @@ def render_doc(code):
         )
     )
     w("")
-    w("| Address | Code bytes | Reached from |")
-    w("|---|---|---|")
+    w("| Address | Code bytes | Reached from | Role |")
+    w("|---|---|---|---|")
     for r in arm_rt:
-        w("| `0x%08x` | %d | %s |" % (r["address"], r["code"], describe(refs, data, by_addr, cats, r["address"])))
+        a = r["address"]
+        w("| `0x%08x` | %d | %s | %s |" % (a, r["code"], describe(refs, data, by_addr, cats, a), role(rows.get(a))))
     w("")
     w("### Named")
     w("")
