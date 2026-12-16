@@ -71,157 +71,264 @@
     hit.addEventListener("pointerleave", onLeave);
   }
 
-  // treemap: one rectangle per unit of the report, area by bytes of code (data.units:
-  // [path, category, code, matched, first address, end address], largest first)
+  // Treemap of the code (data/treemap.json): leaves are source files and functions in none yet, nested by
+  // their group's folders. Each level is laid out as a squarified treemap. The leaves are drawn once onto a
+  // canvas (again only on resize or a filter change); the hover outline goes on an overlay canvas; the leaf
+  // under the pointer is found through a grid of cells, and the tooltip updates at most once per frame.
   var canvas = document.querySelector("canvas.treemap");
-  if (canvas && data.units && data.units.length) {
+  if (canvas) {
+    var over = document.querySelector("canvas.treemap-over");
     var twrap = canvas.parentNode;
-    var units = data.units;
+    var ttip = twrap.querySelector(".tooltip");
     var input = document.getElementById("tm-q");
-    var rects = [], hover = -1, shown = null;
+    var T = null;                 // {groups, leaves}
+    var rect = null;              // Float64Array, 4 per leaf
+    var frames = [];              // group outlines: [x, y, w, h]
+    var grid = null, GX = 0, GY = 0, CELL = 16;
+    var dim = null;               // Uint8Array, 1 where the filter hides the leaf
+    var W = 0, H = 0, hover = -1, px = 0, py = 0, pending = false;
 
-    // Squarified treemap (Bruls, Huizing and van Wijk): lay the values, largest first, in rows along the
-    // shorter side, adding to a row while that improves its worst aspect ratio.
-    function squarify(values, x, y, w, h) {
-      var total = values.reduce(function (a, v) { return a + v; }, 0);
-      var scale = (w * h) / total, out = new Array(values.length), i = 0;
-      function worst(row, sum, side) {
-        var mx = 0, mn = Infinity;
-        row.forEach(function (k) { var a = values[k] * scale; if (a > mx) mx = a; if (a < mn) mn = a; });
-        var s2 = sum * sum, side2 = side * side;
-        return Math.max(side2 * mx / s2, s2 / (side2 * mn));
-      }
-      while (i < values.length) {
-        var side = Math.min(w, h), row = [i], sum = values[i] * scale;
-        var j = i + 1;
-        while (j < values.length) {
-          var next = sum + values[j] * scale;
-          if (worst(row.concat([j]), next, side) > worst(row, sum, side)) break;
-          row.push(j); sum = next; j++;
+    function squarify(items, x, y, w, h, place) {
+      // items: [size, payload], largest first. Rows go along the shorter side while they improve its worst ratio.
+      var total = 0, k;
+      for (k = 0; k < items.length; k++) total += items[k][0];
+      if (total <= 0) return;
+      var scale = (w * h) / total, i = 0;
+      while (i < items.length) {
+        var side = Math.min(w, h), sum = 0, mx = 0, mn = Infinity, j = i, best = Infinity;
+        while (j < items.length) {
+          var a = items[j][0] * scale, s2 = sum + a, mx2 = Math.max(mx, a), mn2 = Math.min(mn, a);
+          var r = Math.max(side * side * mx2 / (s2 * s2), (s2 * s2) / (side * side * mn2));
+          if (j > i && r > best) break;
+          best = r; sum = s2; mx = mx2; mn = mn2; j++;
         }
         var thick = sum / side, pos = 0;
-        row.forEach(function (k) {
-          var len = values[k] * scale / thick;
-          out[k] = w >= h ? [x, y + pos, thick, len] : [x + pos, y, len, thick];
+        for (k = i; k < j; k++) {
+          var len = items[k][0] * scale / thick;
+          if (w >= h) place(items[k][1], x, y + pos, thick, len);
+          else place(items[k][1], x + pos, y, len, thick);
           pos += len;
-        });
+        }
         if (w >= h) { x += thick; w -= thick; } else { y += thick; h -= thick; }
         i = j;
       }
-      return out;
     }
 
-    function colour(u) {
-      if (u[3] >= u[2]) return [45, 164, 78];        // fully decompiled: green
-      if (u[3] > 0) {                                 // partly: blue, brighter with more decompiled
-        var t = u[3] / u[2];
-        return [30 + 40 * t, 80 + 90 * t, 150 + 90 * t];
-      }
-      return [58, 58, 62];                            // not yet: dark grey
-    }
-
-    function kb(n) { return (n / 1024).toFixed(2) + " kB"; }
-    function share(u) { return (100 * u[3] / u[2]).toFixed(2) + "%"; }
-    function hex(n) { return "0x" + n.toString(16).toUpperCase(); }
-    function label(u) { return u[4] ? u[0] + " (" + hex(u[4]) + " to " + hex(u[5] - 1) + ")" : u[0]; }
-
-    // "camera <70% >10kb": a name substring, a share threshold and a size threshold, in any order
-    function parse(text) {
-      var f = { words: [], pct: [], size: [] };
-      text.toLowerCase().split(/\s+/).forEach(function (w) {
-        var m;
-        if (!w) return;
-        if ((m = /^([<>]=?)(\d+(?:\.\d+)?)%$/.exec(w))) f.pct.push([m[1], +m[2]]);
-        else if ((m = /^([<>]=?)(\d+(?:\.\d+)?)(b|kb|mb)$/.exec(w)))
-          f.size.push([m[1], +m[2] * (m[3] === "mb" ? 1048576 : m[3] === "kb" ? 1024 : 1)]);
-        else f.words.push(w);
+    // the group tree: each node holds its child folders and its leaves
+    var root = null;
+    function tree() {
+      root = { kids: {}, leaves: [], size: 0 };
+      T.groups.forEach(function (g, gi) {
+        var n = root;
+        g.split("/").forEach(function (part) {
+          if (!n.kids[part]) n.kids[part] = { kids: {}, leaves: [], size: 0 };
+          n = n.kids[part];
+        });
+        T.groups[gi] = { path: g, node: n };
       });
-      return f;
+      T.leaves.forEach(function (l, i) { T.groups[l[0]].node.leaves.push(i); });
+      (function size(n) {
+        var s = 0;
+        Object.keys(n.kids).forEach(function (k) { s += size(n.kids[k]); });
+        n.leaves.forEach(function (i) { s += T.leaves[i][2]; });
+        n.size = s;
+        return s;
+      })(root);
     }
-    function cmp(op, a, b) { return op === "<" ? a < b : op === ">" ? a > b : op === "<=" ? a <= b : a >= b; }
-    function matches(u, f) {
-      var name = u[0].toLowerCase(), p = 100 * u[3] / u[2];
-      return f.words.every(function (w) { return name.indexOf(w) >= 0; }) &&
-        f.pct.every(function (c) { return cmp(c[0], p, c[1]); }) &&
-        f.size.every(function (c) { return cmp(c[0], u[2], c[1]); });
+
+    function layout() {
+      rect = new Float64Array(T.leaves.length * 4);
+      frames = [];
+      (function lay(n, x, y, w, h, depth) {
+        if (depth > 0) frames.push([x, y, w, h]);
+        var items = [];
+        Object.keys(n.kids).forEach(function (k) { items.push([n.kids[k].size, { node: n.kids[k] }]); });
+        n.leaves.forEach(function (i) { items.push([T.leaves[i][2], { leaf: i }]); });
+        items.sort(function (a, b) { return b[0] - a[0]; });
+        squarify(items, x, y, w, h, function (p, x2, y2, w2, h2) {
+          if (p.node) lay(p.node, x2, y2, w2, h2, depth + 1);
+          else { var o = p.leaf * 4; rect[o] = x2; rect[o + 1] = y2; rect[o + 2] = w2; rect[o + 3] = h2; }
+        });
+      })(root, 0, 0, W, H, 0);
+      // hit index: the leaves overlapping each CELL x CELL square
+      GX = Math.ceil(W / CELL); GY = Math.ceil(H / CELL);
+      grid = new Array(GX * GY);
+      for (var i = 0; i < T.leaves.length; i++) {
+        var o = i * 4, x0 = Math.max(0, Math.floor(rect[o] / CELL)), y0 = Math.max(0, Math.floor(rect[o + 1] / CELL));
+        var x1 = Math.min(GX - 1, Math.floor((rect[o] + rect[o + 2]) / CELL)), y1 = Math.min(GY - 1, Math.floor((rect[o + 1] + rect[o + 3]) / CELL));
+        for (var gy = y0; gy <= y1; gy++) for (var gx = x0; gx <= x1; gx++) {
+          var c = gy * GX + gx;
+          (grid[c] || (grid[c] = [])).push(i);
+        }
+      }
+    }
+
+    function find(x, y) {
+      if (!grid || x < 0 || y < 0 || x >= W || y >= H) return -1;
+      var list = grid[Math.floor(y / CELL) * GX + Math.floor(x / CELL)] || [];
+      for (var k = 0; k < list.length; k++) {
+        var i = list[k], o = i * 4;
+        if (!(dim && dim[i]) && x >= rect[o] && x < rect[o] + rect[o + 2] && y >= rect[o + 1] && y < rect[o + 1] + rect[o + 3]) return i;
+      }
+      return -1;
+    }
+
+    // decomp.dev's colours: green when matched; otherwise grey mixed toward blue by the share matched
+    function mix(a, b, t) { return "rgb(" + Math.round(a[0] + (b[0] - a[0]) * t) + "," + Math.round(a[1] + (b[1] - a[1]) * t) + "," + Math.round(a[2] + (b[2] - a[2]) * t) + ")"; }
+    var GREY_IN = [54, 54, 54], BLUE_IN = [0, 119, 179], GREY_OUT = [38, 38, 38], BLUE_OUT = [0, 51, 77];
+    function fills(l) {
+      if (l[3] >= l[2]) return ["rgb(0,199,0)", "rgb(0,87,0)"];
+      var t = l[3] / l[2];
+      return [mix(GREY_IN, BLUE_IN, t), mix(GREY_OUT, BLUE_OUT, t)];
+    }
+
+    function size(canvasEl, dpr) {
+      canvasEl.width = Math.round(W * dpr); canvasEl.height = Math.round(H * dpr);
+      canvasEl.style.width = W + "px"; canvasEl.style.height = H + "px";
+      var ctx = canvasEl.getContext("2d");
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return ctx;
     }
 
     function draw() {
-      var w = twrap.clientWidth, h = Math.round(Math.max(320, Math.min(720, w * 0.6)));
-      var dpr = window.devicePixelRatio || 1;
-      canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
-      canvas.style.width = w + "px"; canvas.style.height = h + "px";
-      var ctx = canvas.getContext("2d");
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      rects = squarify(units.map(function (u) { return u[2]; }), 0, 0, w, h);
-      ctx.fillStyle = "#16161a";
-      ctx.fillRect(0, 0, w, h);
-      units.forEach(function (u, k) {
-        var r = rects[k], c = colour(u);
-        var g = ctx.createLinearGradient(r[0], r[1], r[0] + r[2], r[1] + r[3]);
-        g.addColorStop(0, "rgb(" + Math.min(255, c[0] + 28) + "," + Math.min(255, c[1] + 28) + "," + Math.min(255, c[2] + 28) + ")");
-        g.addColorStop(1, "rgb(" + Math.max(0, c[0] - 22) + "," + Math.max(0, c[1] - 22) + "," + Math.max(0, c[2] - 22) + ")");
-        ctx.globalAlpha = shown && !shown[k] ? 0.18 : 1;
+      var dpr = window.devicePixelRatio || 1, ctx = size(canvas, dpr);
+      size(over, dpr);
+      ctx.fillStyle = "#181c25";
+      ctx.fillRect(0, 0, W, H);
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = "#000";
+      for (var i = 0; i < T.leaves.length; i++) {
+        var o = i * 4, x = rect[o], y = rect[o + 1], w = rect[o + 2], h = rect[o + 3];
+        if (w <= 0 || h <= 0) continue;
+        var f = fills(T.leaves[i]), cx = x + 0.4 * w, cy = y + 0.4 * h;
+        var g = ctx.createRadialGradient(cx, cy, 0.1 * (w + h), cx, cy, 0.5 * (w + h));
+        g.addColorStop(0, f[0]);
+        g.addColorStop(1, f[1]);
+        var alpha = dim && dim[i] ? 0.1 : 1;
+        ctx.beginPath();
+        ctx.rect(x, y, w, h);
+        // a 1 px border on every leaf, as decomp.dev draws it; faded on leaves only a few pixels across, which
+        // would otherwise be all border and read as black
+        ctx.globalAlpha = alpha * Math.min(1, Math.max(0.2, (Math.min(w, h) - 1) / 5));
+        ctx.stroke();
+        ctx.globalAlpha = alpha;
         ctx.fillStyle = g;
-        ctx.fillRect(r[0], r[1], r[2], r[3]);
-        if (r[2] > 2 && r[3] > 2) {
-          ctx.strokeStyle = "rgba(0,0,0,0.75)";
-          ctx.lineWidth = 1;
-          ctx.strokeRect(r[0] + 0.5, r[1] + 0.5, r[2] - 1, r[3] - 1);
-        }
-      });
-      ctx.globalAlpha = 1;
-      if (hover >= 0) {
-        var r = rects[hover];
-        ctx.strokeStyle = "#ffffff";
-        ctx.lineWidth = 2;
-        ctx.strokeRect(r[0] + 1, r[1] + 1, Math.max(1, r[2] - 2), Math.max(1, r[3] - 2));
+        ctx.fill();
       }
+      ctx.globalAlpha = 1;
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = "rgba(0,0,0,0.85)";
+      frames.forEach(function (r) { ctx.strokeRect(r[0], r[1], r[2], r[3]); });
+      hover = -1;
+      overlay();
     }
 
-    function at(ev) {
-      var box = canvas.getBoundingClientRect(), x = ev.clientX - box.left, y = ev.clientY - box.top;
-      for (var k = 0; k < rects.length; k++) {
-        var r = rects[k];
-        if (x >= r[0] && x < r[0] + r[2] && y >= r[1] && y < r[1] + r[3]) return [k, x, y];
-      }
-      return [-1, x, y];
+    function overlay() {
+      var ctx = over.getContext("2d");
+      ctx.clearRect(0, 0, W, H);
+      if (hover < 0) return;
+      var o = hover * 4;
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = "#fff";
+      ctx.strokeRect(rect[o], rect[o + 1], rect[o + 2], rect[o + 3]);
+    }
+
+    function name(i) {
+      var l = T.leaves[i];
+      return T.groups[l[0]].path + "/" + (l[1] !== null ? l[1] : "FUN_" + l[4].toString(16).padStart(8, "0"));
+    }
+    function kb(n) { var u = ["B", "kB", "MB"], k = 0; while (n >= 1000 && k < 2) { n /= 1000; k++; } return n.toFixed(2) + " " + u[k]; }
+    function percent(l) {
+      var p = 100 * l[3] / l[2];
+      if (p !== 0 && p !== 100) p = Math.min(Math.max(p, 0.01), 99.99);
+      return p.toFixed(2) + "%";
+    }
+
+    function frame() {
+      pending = false;
+      var i = find(px, py);
+      if (i !== hover) { hover = i; overlay(); canvas.style.cursor = i >= 0 ? "pointer" : "default"; }
+      if (i < 0) { ttip.hidden = true; return; }
+      var l = T.leaves[i], o = i * 4;
+      ttip.textContent = name(i) + " • " + kb(l[2]) + " • " + percent(l);
+      ttip.hidden = false;
+      var tw = ttip.offsetWidth, th = ttip.offsetHeight;
+      var left = Math.min(Math.max(0, rect[o] + rect[o + 2] / 2 - tw / 2), W - tw);
+      var top = rect[o + 1] - th - 6;
+      if (top < 0) top = Math.min(H - th, rect[o + 1] + rect[o + 3] + 6);
+      ttip.style.left = left + "px";
+      ttip.style.top = top + "px";
     }
 
     canvas.addEventListener("pointermove", function (ev) {
-      var hit = at(ev);
-      if (hit[0] !== hover) { hover = hit[0]; draw(); }
-      if (hover < 0) { twrap.querySelector(".tooltip").hidden = true; return; }
-      var u = units[hover];
-      var t = tip(twrap, [{ text: label(u) + " • " + kb(u[2]) + " • " + share(u) }]);
-      place(twrap, t, hit[1], hit[2]);
-      canvas.style.cursor = "pointer";
+      var b = canvas.getBoundingClientRect();
+      px = ev.clientX - b.left; py = ev.clientY - b.top;
+      if (!pending) { pending = true; requestAnimationFrame(frame); }
     });
     canvas.addEventListener("pointerleave", function () {
-      hover = -1; draw();
-      twrap.querySelector(".tooltip").hidden = true;
+      px = py = -1;
+      if (!pending) { pending = true; requestAnimationFrame(frame); }
     });
     canvas.addEventListener("click", function (ev) {
-      var k = at(ev)[0];
-      if (k < 0) return;
-      var u = units[k], p = new URLSearchParams();
-      if (u[4]) { p.set("from", u[4].toString(16)); p.set("to", u[5].toString(16)); }
-      else p.set("unit", "src/" + u[0]);
+      var b = canvas.getBoundingClientRect(), i = find(ev.clientX - b.left, ev.clientY - b.top);
+      if (i < 0) return;
+      var l = T.leaves[i], p = new URLSearchParams();
+      if (l[4]) p.set("q", l[4].toString(16).padStart(8, "0"));
+      else p.set("unit", "src/" + T.groups[l[0]].path + "/" + l[1]);
       location.href = "functions.html?" + p.toString();
     });
 
-    var timer;
+    // decomp.dev's filter: every word must hold; a word is a comparison (<, >, <=, >=, =, !=) of the share
+    // matched (70%) or the size (10kb, 2MB, 500B; 1 kB = 1,000 bytes), or else a part of the name
+    var UNITS = ["b", "kb", "mb", "gb"];
+    var CMP = /^(>=|<=|!=|==|=|>|<)(\d+(?:\.\d+)?)(%|b|kb|mb|gb)$/;
+    function holds(word, i) {
+      var l = T.leaves[i], m = CMP.exec(word);
+      if (!m) return name(i).toLowerCase().indexOf(word) >= 0;
+      var v, n = parseFloat(m[2]);
+      if (m[3] === "%") v = 100 * l[3] / l[2];
+      else { v = l[2]; n *= Math.pow(1000, UNITS.indexOf(m[3])); }
+      switch (m[1]) {
+        case ">": return v > n; case "<": return v < n; case ">=": return v >= n; case "<=": return v <= n;
+        case "!=": return v !== n; default: return v === n;
+      }
+    }
+    function filter() {
+      var words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+      if (!words.length) { dim = null; return; }
+      dim = new Uint8Array(T.leaves.length);
+      for (var i = 0; i < T.leaves.length; i++) {
+        for (var k = 0; k < words.length; k++) if (!holds(words[k], i)) { dim[i] = 1; break; }
+      }
+    }
+
+    function resize() {
+      var w = Math.floor(twrap.clientWidth);
+      if (!T || !w || w === W) return;
+      W = w; H = Math.round(w / 2);
+      layout();
+      draw();
+    }
+    var ftimer;
     input.addEventListener("input", function () {
-      clearTimeout(timer);
-      timer = setTimeout(function () {
-        var f = parse(input.value);
-        shown = input.value.trim() ? units.map(function (u) { return matches(u, f); }) : null;
-        draw();
-      }, 100);
+      clearTimeout(ftimer);
+      ftimer = setTimeout(function () {
+        filter(); draw();
+        var u = new URL(location.href);
+        if (input.value) u.searchParams.set("filter", input.value); else u.searchParams.delete("filter");
+        history.replaceState(null, "", u);
+      }, 120);
     });
-    var rt;
-    window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(draw, 100); });
-    draw();
+
+    fetch("data/treemap.json").then(function (r) { return r.json(); }).then(function (d) {
+      T = d;
+      tree();
+      var f = new URL(location.href).searchParams.get("filter");
+      if (f) input.value = f;
+      filter();
+      resize();
+      new ResizeObserver(function () { requestAnimationFrame(resize); }).observe(twrap);
+    });
   }
 
   // code map, by address

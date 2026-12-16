@@ -156,16 +156,17 @@ footer.site p { max-width: 52em; }
   td.addr, th:first-child { display: none; }
 }
 
-/* treemap of the code by source file (site.js draws it) */
-.treemap-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 0 0 10px; }
-.treemap-filter input { font: inherit; padding: 6px 8px; min-width: 16em; border: 1px solid var(--border);
-  border-radius: 6px; background: var(--surface); color: var(--text); }
-.treemap-filter .sub { margin: 0; }
-.treemap-wrap { position: relative; border-radius: 6px; overflow: hidden; }
+/* treemap of the code (site.js draws it), in decomp.dev's style */
+.treemap-filter { margin: 0 0 10px; }
+.treemap-filter input { font: inherit; width: 100%; box-sizing: border-box; padding: 10px 14px;
+  border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--text); }
+.treemap-wrap { position: relative; background: #181c25; }
 canvas.treemap { display: block; width: 100%; }
-.treemap-wrap .tooltip { white-space: nowrap; }
-.tm-done { background: linear-gradient(135deg, rgb(73, 192, 106), rgb(23, 142, 56)); }
-.tm-part { background: linear-gradient(90deg, rgb(30, 80, 150), rgb(70, 170, 240)); width: 36px; }
-.tm-none { background: linear-gradient(135deg, rgb(86, 86, 90), rgb(36, 36, 40)); }
+canvas.treemap-over { position: absolute; left: 0; top: 0; pointer-events: none; }
+.treemap-wrap .tooltip { white-space: nowrap; background: #fff; color: #000; border: 0; border-radius: 5px;
+  padding: 5px 10px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4); }
+.tm-done { background: radial-gradient(circle at 40% 40%, rgb(0, 199, 0), rgb(0, 87, 0)); }
+.tm-part { background: linear-gradient(90deg, rgb(54, 54, 54), rgb(0, 119, 179)); width: 36px; }
+.tm-none { background: radial-gradient(circle at 40% 40%, rgb(54, 54, 54), rgb(38, 38, 38)); }
 h3 { font-size: 16px; margin: 28px 0 4px; }
 .chart-wrap.small { max-width: 560px; }
