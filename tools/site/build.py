@@ -356,10 +356,12 @@ def page(title, body, repo, active, scripts=()):
 
 def chart_svg(points):
     """A line chart of code decompiled over the report's history; site.js adds the hover layer."""
-    W, H, L, R, T, B = 720, 240, 56, 72, 16, 32
+    W, H, L, T, B = 720, 240, 56, 16, 32
     if not points:
         return '<p class="muted">No history yet.</p>'
     ys = [p["matched_code_percent"] for p in points]
+    # The right margin only has to fit the end label (13px bold, about 8px a character) after its 10px gap.
+    R = 10 + 8 * len(pct(ys[-1])) + 2
     top = nice_top(max(ys))
     n = len(points)
 
@@ -380,8 +382,10 @@ def chart_svg(points):
             '<text class="tick" x="%d" y="%.1f" text-anchor="end" dy="0.32em">%s</text>' % (L - 8, y(v), tick(v, top))
         )
     for i in sorted({0, n - 1}):
+        anchor = "end" if i == n - 1 and n > 1 else "middle"
         parts.append(
-            '<text class="tick" x="%.1f" y="%d" text-anchor="middle">%s</text>' % (x(i), H - 8, points[i]["date"][:10])
+            '<text class="tick" x="%.1f" y="%d" text-anchor="%s">%s</text>'
+            % (x(i), H - 8, anchor, points[i]["date"][:10])
         )
     line = " ".join("%.1f,%.1f" % (x(i), y(v)) for i, v in enumerate(ys))
     area = "%.1f,%.1f %s %.1f,%.1f" % (x(0), y(0), line, x(n - 1), y(0))
