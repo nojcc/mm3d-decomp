@@ -14,6 +14,8 @@
  * AT element's flag, atHitElem and atHit in that order (mm's: atHit, the flag, atHitElem) and the AC element's
  * flag before acHit and acHitElem (mm's: last); CollisionCheck_GetDamageAndEffectOnElementAC declares its flags
  * and index in the damage table branch, and sDamageMultipliers is placed at its address (symbols/data.csv).
+ * Collider_SetQuadMidpoints (static, inlined into Collider_SetQuadVertices) adds each pair with the lower vertex first
+ * (mm: quad[3] + quad[2], quad[1] + quad[0]).
  * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6). */
 #include "global.h"
 
@@ -802,5 +804,22 @@ void Collider_UpdateCylinder(Actor* actor, ColliderCylinder* cyl) {
     CopyF32(&cyl->dim.pos.x, &actor->world.pos.x);
     CopyF32(&cyl->dim.pos.y, &actor->world.pos.y);
     CopyF32(&cyl->dim.pos.z, &actor->world.pos.z);
+}
+
+static void Collider_SetQuadMidpoints(ColliderQuadDim* dim) {
+    dim->dcMid.x = (dim->quad[2].x + dim->quad[3].x) * 0.5f;
+    dim->dcMid.y = (dim->quad[2].y + dim->quad[3].y) * 0.5f;
+    dim->dcMid.z = (dim->quad[2].z + dim->quad[3].z) * 0.5f;
+    dim->baMid.x = (dim->quad[0].x + dim->quad[1].x) * 0.5f;
+    dim->baMid.y = (dim->quad[0].y + dim->quad[1].y) * 0.5f;
+    dim->baMid.z = (dim->quad[0].z + dim->quad[1].z) * 0.5f;
+}
+
+void Collider_SetQuadVertices(ColliderQuad* quad, Vec3f* a, Vec3f* b, Vec3f* c, Vec3f* d) {
+    Math_Vec3f_Copy(&quad->dim.quad[2], c);
+    Math_Vec3f_Copy(&quad->dim.quad[3], d);
+    Math_Vec3f_Copy(&quad->dim.quad[0], a);
+    Math_Vec3f_Copy(&quad->dim.quad[1], b);
+    Collider_SetQuadMidpoints(&quad->dim);
 }
 }

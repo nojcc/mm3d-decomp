@@ -17,8 +17,8 @@ void FUN_00155d7c(char* self) {
     FUN_0013c6ac(self + 452);
 }
 
-void FUN_001cc85c(char* self) {
-    FUN_0017a900(self + 4);
+void FUN_001cc85c(void* self) {
+    FUN_0017a900((char*)self + 4);
 }
 
 void FUN_002d9370(char* self) {
@@ -151,6 +151,12 @@ void FUN_00571060(char* self) {
 
 void FUN_0057c440(char* self) {
     FUN_004cfab0((SkelAnime*)(self + 504));
+}
+
+// Sets a model's matrix (+0x18). The game's tail branch to FUN_001fe8a0, the next function, is a NOP
+// (armlink's --branchnop).
+void FUN_001fe898(void* model, MtxF* mtx) {
+    FUN_001fe8a0((MtxF*)((char*)model + 0x18), mtx);
 }
 
 void FUN_005dcb24(char* self, MtxF* src) {

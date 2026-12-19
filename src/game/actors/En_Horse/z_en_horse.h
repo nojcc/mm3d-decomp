@@ -9,9 +9,11 @@
 
 #define ENHORSE_ACTION_INACTIVE 1
 #define ENHORSE_ACTION_FOLLOW_PLAYER 3
+#define ENHORSE_ACTION_MOUNTED_IDLE 7
 #define ENHORSE_ACTION_HBA 20 // mm's 19
 
 #define ENHORSE_LAND2_SOUND (1 << 11)
+#define ENHORSE_SANDDUST_SOUND (1 << 12)
 #define ENHORSE_TURNING_TO_PLAYER (1 << 15)
 #define ENHORSE_FLAG_19 (1 << 19)
 #define ENHORSE_FLAG_29 (1 << 29)
@@ -24,12 +26,15 @@
 #define ENHORSE_ANIM_GALLOP 7 // mm's 6
 #define ENHORSE_ANIM_9 9      // MM3D's own moving animation
 
+#define HORSE_TYPE_EPONA 0
+#define HORSE_TYPE_HNI 1
 #define HORSE_TYPE_2 2
 
 #define NA_SE_EV_HORSE_RUN 0x100025A
 #define NA_SE_EV_KID_HORSE_RUN 0x1000299
 #define NA_SE_EV_HORSE_GROAN 0x100026C
 #define NA_SE_EV_HORSE_NEIGH 0x100025B
+#define NA_SE_EV_KID_HORSE_SANDDUST 0x1000282
 
 #define ENHORSE_ANIM_LINK_CHILD_00BDE0 ((struct AnimationHeader*)21) // mm's object_horse_link_child_Anim_00BDE0
 
@@ -49,7 +54,11 @@ typedef struct EnHorse {
     /* 0xF60 */ f32 curFrame;
     /* 0xF64 */ char unk_F64[0x3C];
     /* 0xFA0 */ s16 followTimer;
-    /* 0xFA2 */ char unk_FA2[0x162];
+    /* 0xFA2 */ char unk_FA2[0x12];
+    /* 0xFB4 */ u8 unk_FB4; // MM3D's; cleared by EnHorse_StartMountedIdle
+    /* 0xFB5 */ char unk_FB5[0x145];
+    /* 0x10FA */ s16 unk_10FA; // MM3D's; cleared by EnHorse_StartMountedIdle
+    /* 0x10FC */ char unk_10FC[0x8];
     /* 0x1104 */ u16 cutsceneFlags;
     /* 0x1106 */ char unk_1106[0x2];
     /* 0x1108 */ s32 inRace;
@@ -71,6 +80,7 @@ extern f32 sPlaybackSpeeds[];                        // 0x00679188, by ENHORSE_A
 extern u8 sIdleAnimIndices[];                        // 0x0067914C, ENHORSE_ANIM_* bytes (mm's s32)
 extern s32 gHorsePlayedEponasSong;                   // 0x00688580
 
+void EnHorse_StartMountedIdle(EnHorse* self);                                                     // 0x517224
 void EnHorse_ResolveCollision(EnHorse* self, PlayState* play, CollisionPoly* colPoly);            // 0x4D8DB0
 void EnHorse_StartMovingAnimation(EnHorse* self, u8 animIndex, f32 morphFrames, f32 startFrames); // 0x515CB8
 s32 EnHorse_PlayerCanMove(EnHorse* self, PlayState* play);                                        // 0x3CEE44

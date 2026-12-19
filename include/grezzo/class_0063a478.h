@@ -5,6 +5,7 @@
 
 #include "global.h"
 #include "grezzo/class_0063a0dc.h"
+#include "grezzo/ui_layouts.h"
 
 struct Unk63A478 {
     virtual ~Unk63A478();                            // [0] 0x5B62B0; [1] (deleting) is 0

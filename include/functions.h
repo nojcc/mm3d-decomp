@@ -141,10 +141,10 @@ void CutsceneHandler_StartScript(struct PlayState* play, struct CutsceneContext*
 
 // not decompiled yet
 void Cutscene_ProcessCommands(struct PlayState* play, struct CutsceneContext* csCtx, void* script); // 0x184558
-// Called where mm calls Interface_SetHudVisibility, ShrinkWindow_Letterbox_SetSizeTarget and Audio_SetCutsceneFlag.
-void FUN_001ad908(s32 visibility); // 0x1AD908
-void FUN_001ddf9c(s32 sizeTarget); // 0x1DDF9C
-void FUN_001b2574(s32 flag);       // 0x1B2574
+void Interface_SetHudVisibility(u16 hudVisibility);                                                 // 0x1AD908
+void ShrinkWindow_Letterbox_SetSizeTarget(s32 target);                                              // 0x1DDF9C
+// Called where mm calls Audio_SetCutsceneFlag.
+void FUN_001b2574(s32 flag); // 0x1B2574
 
 s16 Math_SmoothStepToS(s16* pValue, s16 target, s16 scale, s16 step, s16 minStep); // 0x2303C0
 void Math_ApproachS(s16* pValue, s16 target, s16 scale, s16 maxStep);              // 0x237E98
@@ -331,13 +331,14 @@ s32 Actor_OfferGetItemNearby(struct Actor* actor, struct PlayState* play, s32 ge
 s32 Actor_OfferGetItem(struct Actor* actor, struct PlayState* play, s32 getItemId, f32 xzRange, f32 yRange); // 0x4B13E8
 s32 Player_GetExplosiveHeld(struct Player* player);                                                          // 0x1D42B4
 // mm's CollisionCheck_SpawnShieldParticles takes (play, v); MM3D's also takes a third argument, 8 from EnFz_Damaged.
-void CollisionCheck_SpawnShieldParticles(struct PlayState* play, Vec3f* v, s32 arg2);                      // 0x237868
-void SoundSource_PlaySfxAtFixedWorldPos(struct PlayState* play, Vec3f* worldPos, u32 duration, u32 sfxId); // 0x23AE54
-void Message_CloseTextbox(struct PlayState* play);                                                         // 0x1EF018
-f32 Math3D_Dist2D(f32 x0, f32 y0, f32 x1, f32 y1);                                                         // 0x2EA84C
-s32 Quake_GetNumActiveQuakes(void);                                                                        // 0x18D9B4
-void Interface_StartTimer(s16 timerId, s16 seconds);                                                       // 0x3B8008
-s32 Pictograph_IsOn(void);                                                                                 // 0x4B0128
+void CollisionCheck_SpawnShieldParticles(struct PlayState* play, Vec3f* v, s32 arg2); // 0x237868
+void SoundSource_PlaySfxAtFixedWorldPos(struct PlayState* play, Vec3f* worldPos, s32 duration,
+                                        u32 sfxId);  // 0x23AE54: duration converted signed
+void Message_CloseTextbox(struct PlayState* play);   // 0x1EF018
+f32 Math3D_Dist2D(f32 x0, f32 y0, f32 x1, f32 y1);   // 0x2EA84C
+s32 Quake_GetNumActiveQuakes(void);                  // 0x18D9B4
+void Interface_StartTimer(s16 timerId, s16 seconds); // 0x3B8008
+s32 Pictograph_IsOn(void);                           // 0x4B0128
 void Actor_ChangeCategory(struct PlayState* play, struct ActorContext* actorCtx, struct Actor* actor,
                           u8 actorCategory);                              // 0x211524
 void Actor_MoveWithGravity(struct Actor* actor);                          // 0x212988
@@ -358,6 +359,7 @@ void FUN_004e5418(s32 arg);                                                     
 void FUN_004fe21c(s32 arg0, s32 arg1);                                                   // 0x4FE21C
 f32 Math_SmoothStepToF(f32* pValue, f32 target, f32 fraction, f32 step, f32 minStep);    // 0x222FD8
 s32 Math_StepToF(f32* pValue, f32 target, f32 step);                                     // 0x22CDFC
+s32 Math_AsymStepToF(f32* pValue, f32 target, f32 incrStep, f32 decrStep);               // 0x231D74
 struct Actor* Item_DropCollectible(struct PlayState* play, Vec3f* spawnPos, u32 params); // 0x238174
 bool Item_CanDropBigFairy(struct PlayState* play, s32 index, s32 collectibleFlag);       // 0x4D1810
 s32 func_800A8150(s32 index);                                                            // 0x418D08
@@ -391,6 +393,7 @@ void FUN_004f7144(SkelAnime* skelAnime, f32 playSpeed); // 0x4F7144
 void FUN_00503620(SkelAnime* skelAnime, f32 playSpeed); // 0x503620
 u8 func_001F3D5C(u8 item);          // 0x1F3B4C: mm's INV_CONTENT(item), the item in item's inventory slot
 u8 Inventory_GetSlotItem(s32 slot); // 0x200E50: SaveData.items[slot]
+u8 FUN_0023d784(s32 slot);          // 0x23D784: SaveData.masks[slot]
 // Loads a cached object (0x656764) and sets one of its flags. EnMs_Wait calls both when the talk is accepted.
 void* FUN_00169074(void);                                   // 0x169074
 void FUN_00169118(void* base, s32 index, s32 bit, s32 set); // 0x169118
@@ -403,6 +406,7 @@ s32 Actor_ChangeFocus(struct Actor* actor1, struct PlayState* play, struct Actor
 void Audio_PlaySfx_MessageDecide(void);                                                    // 0x1AEE34
 void Audio_PlaySfx_MessageCancel(void);                                                    // 0x1AE298
 u8 Inventory_GetAmmo(u8 item);                                                             // 0x224CE8
+u8 Item_CheckObtainability(u8 item);                                                       // 0x23569C
 u8 FUN_001dae18(u8 slot);                  // 0x1DAE18: D_006273AC[slot], 0xFF for a slot with no count
 extern u8 D_006273AC[];                    // 0x006273AC
 void Inventory_SetAmmo(u8 item, s8 count); // 0x21D230
@@ -510,6 +514,7 @@ void func_800B3030(struct PlayState* play, Vec3f* pos, Vec3f* velocity, Vec3f* a
                    s32 colorIndex, s32 arg7);                        // 0x4E1994: mm's, with one more argument
 f32 Math3D_Dist2DSq(f32 x0, f32 y0, f32 x1, f32 y1);                 // 0x435BFC
 void Player_PlaySfx(struct Player* player, u32 sfxId);               // 0x1D2144
+void FUN_001d8aec(Vec3f* pos, u32 sfxId);                            // 0x1D8AEC, mm's Audio_PlaySfx_GiantsMask
 void Play_EnableMotionBlur(u32 alpha);                               // 0x1AFA94
 void Play_DisableMotionBlur(void);                                   // 0x1BFE14
 s32 Play_SetCameraRoll(struct PlayState* play, s16 camId, s16 roll); // 0x4A7668
@@ -590,9 +595,9 @@ void FUN_0022ae28(MtxF* mtx, s32 mode, f32 rad);              // 0x22AE28 (Matri
 s32 FUN_001b2468(const char* name, struct PlayState* play);   // 0x1B2468 (MM3D only: a cutscene's id by its file name)
 void EffectSsIceBlock_Spawn(struct PlayState* play, Vec3f* pos, Vec3f* velocity, Vec3f* accel, s16 scale); // 0x508FF8
 void func_800B2B44(struct PlayState* play, struct Actor* actor, Vec3f* pos, f32 scale);                    // 0x34FD50
-void* FUN_001f19e8(void);                              // 0x1F19E8 (MM3D only: what models are made in)
-void* FUN_001fd6f4(void* arg0, void* cmb, void* arg2); // 0x1FD6F4 (MM3D only: makes a model of a CMB manager)
-void* FUN_001f269c(ZARInfo* zarInfo, s32 index);       // 0x1F269C (MM3D only: an archive's animation by index)
+void* FUN_001f19e8(void);                                       // 0x1F19E8 (MM3D only: what models are made in)
+void* FUN_001fd6f4(void* arg0, void* cmb, void* arg2);          // 0x1FD6F4 (MM3D only: makes a model of a CMB manager)
+struct CmabResource* FUN_001f269c(ZARInfo* zarInfo, s32 index); // 0x1F269C: an archive's material animation by index
 void FUN_00224540(Vec3f* dest, MtxF* mtx, Vec3f* src); // 0x224540 (Matrix_MultVec3f on a matrix of the caller's)
 void FUN_0022d578(MtxF* mtx, Vec3f* axis, f32 angle);  // 0x22D578 (Matrix_RotateAxisF into a matrix of the caller's)
 // nn::math's table-based functions, in 128ths of pi: Atan2FIdx, CosFIdx and SinFIdx (En_Pametfrog).
@@ -614,7 +619,7 @@ void* FUN_0048e800(struct Actor* actor, struct PlayState* play); // 0x48E800: th
 struct CollisionHeader* FUN_0060a6f8(void* object, s32 index);   // 0x60A6F8: an object's collision header
 // MM3D only: makes the actor's models, a (model slot, s32 index) pair each, up to NULL (ObjOshihiki_Init hands it
 // the block's unk_210; EnSyatekiOkuta_Init makes two).
-void FUN_001f4fec(struct Actor* actor, struct PlayState* play, void* arg2, s32 arg3, ...); // 0x1F4FEC
+ZARInfo* FUN_001f4fec(struct Actor* actor, struct PlayState* play, ...); // 0x1F4FEC: returns the archive
 // MM3D's model and skeleton setup (mm's SkelAnime_Init and SkelAnime_InitFlex). The actor's object's archive comes
 // from Actor_GetObjectZARInfo (include/z3Dplay.h, FUN_0048e800 out of line).
 // The CMB manager of file index of the archive's first type (models and skeletons), made on first use (0x4C bytes,
@@ -625,9 +630,10 @@ void* ZARInfo_GetCMBByIndex(ZARInfo* zarInfo, s32 index, u8 arg2); // 0x1F59F0
 void* FUN_001987e0(ZARInfo* zarInfo, s32 index);                   // 0x1987E0 oot3d's ZARInfo::GetQDBByIndex
 // The same count test for filetypeMap[9], returning unk_80[index]. Not GetQDBByIndex (that slot is [12], at 0x8C).
 void* FUN_0019880c(ZARInfo* zarInfo, s32 index); // 0x19880C
-// The archive's material animation (CMAB) of file index, or NULL past the type's file count (zeldaret/oot3d's
-// ZARInfo_GetCMABByIndex: the type index at +0x34, the resources at +0x70).
-struct CmabResource* ZARInfo_GetCMABByIndex(ZARInfo* zarInfo, s32 index); // 0x1F269C
+// The same count test for filetypeMap[1], returning unk_64[index].
+void* FUN_0022dd3c(ZARInfo* zarInfo, s32 index); // 0x22DD3C
+// mm's Matrix_ReplaceRotation on cmf in place of the matrix stack's current one (mtxf_replace_rotation.cpp).
+void FUN_0022cd1c(MtxF* cmf, MtxF* mf); // 0x22CD1C
 // Constructs the skeleton in place (0x22904C, its vtable and cleared fields) and calls its virtual init (slot 3)
 // with the rest; arg4 is the actor's unk_17C at every call. Returns 0. The game has two byte-identical copies.
 s32 FUN_004c3b88(ZARInfo* zarInfo, struct PlayState* play, SkelAnime* skelAnime, void* cmb, void* arg4,
@@ -656,13 +662,23 @@ void FUN_003f3338(struct PlayState* play, Vec3f* pos, Vec3f* velocity, Vec3f* ar
                   s32 arg14); // 0x3F3338 (MM3D's leaf fragment spawner, EnKusa_SpawnFragments)
 void FUN_0038e438(struct PlayState* play, Vec3f* pos, Vec3f* velocity, Vec3f* arg3, s16 gravity, s16 arg5, s16 arg6,
                   s16 arg7, s16 arg8, s16 scale, s16 arg10, s16 arg11, s32 life, s16 colorIdx, s32 arg14,
-                  s32 arg15);               // 0x38E438 (MM3D's bush fragment spawner, EnKusa_SpawnFragments)
-void FUN_004d196c(void* owner, ...);        // 0x4D196C: frees each model slot (void**) up to NULL
-void FUN_001fe898(void* model, MtxF* mtx);  // 0x1FE898: sets a model's matrix (FUN_004f85b4)
-void FUN_0020a898(void* model, s32 arg1);   // 0x20A898: draws a model (FUN_004f85b4)
-void FUN_0061c1bc(Camera* camera, s32 set); // 0x61C1BC: sets or clears the camera's +0x144 bit 4
-void FUN_0049a2e8(struct PlayState* play, f32 scale, Vec3f* pos);        // 0x49A2E8
-s32 FUN_001bee4c(void);                                                  // 0x1BEE4C
+                  s32 arg15);        // 0x38E438 (MM3D's bush fragment spawner, EnKusa_SpawnFragments)
+void FUN_004d196c(void* owner, ...); // 0x4D196C: frees each model slot (void**) up to NULL
+// Deletes a model of what models are made in (FUN_001f19e8): its virtual destructor, then the maker's free.
+void FUN_001ee4b4(void* mgr, void* model); // 0x1EE4B4
+// MM3D's: called with the actor's object slot before func_003B9C2C makes its model.
+void FUN_001f13a4(struct ObjectContext* objectCtx, s32 objectSlot); // 0x1F13A4
+void FUN_0013c524(OsCriticalSection* cs);  // 0x13C524: signals one of the critical section's waiters
+void FUN_001fe898(void* model, MtxF* mtx); // 0x1FE898: sets a model's matrix (FUN_004f85b4)
+void FUN_0020a898(void* model, s32 arg1);  // 0x20A898: draws a model (FUN_004f85b4)
+// 0x1EEA40: returns the singleton at 0x727598, built on first use by 0x11F04C (which passes SceneGraph.cpp's location).
+void* FUN_001eea40(void);
+void FUN_0020a8b8(void* mgr, void* model,
+                  s32 arg1); // 0x20A8B8: queues the model with that singleton, then Model_Update
+void FUN_001b3094(void* mgr, void* model, s32 arg1);              // 0x1B3094
+void FUN_0061c1bc(Camera* camera, s32 set);                       // 0x61C1BC: sets or clears the camera's +0x144 bit 4
+void FUN_0049a2e8(struct PlayState* play, f32 scale, Vec3f* pos); // 0x49A2E8
+s32 FUN_001bee4c(void);                                           // 0x1BEE4C
 void FUN_0019048c(f32 mf[4][4], Vec3f* src, Vec3f* xyzDest, f32* wDest); // 0x19048C (mm's SkinMatrix_Vec3fMtxFMultXYZW)
 void FUN_00198708(void* arg); // 0x198708: the screens call it with PlayState's unk_11010 when they close
 s32 FUN_00190d48(PlayState* play, Vec3f* projectedPos, f32 distance, f32 scale, f32 downward, f32 w); // 0x190D48
@@ -983,11 +999,30 @@ void FUN_00156b1c(char* self);                // 0x156B1C
 void* FUN_001b8b28(void* p);                  // 0x1B8B28: clears three words, returns p
 struct AnimTargetMgr* FUN_001ccdb4(void);     // 0x1CCDB4: returns the pointer at 0x6A3A48
 void FUN_005d4ad4(char* self);                // 0x5D4AD4
+/* Functions in src/game/unsorted/, or not read yet, that Grezzo's classes and other files call. */
+void FUN_00125d3c(void* self);                                    // 0x125D3C: clears four words at +4
+struct UiOwner* FUN_0013908c(void);                               // 0x13908C: the game's system
+s32 FUN_001517c0(void* obj);                                      // 0x1517C0: nonzero while obj is busy
+void* func_00175BE4(void);                                        // 0x175A88
+void FUN_001c2074(void* obj);                                     // 0x1C2074: initialises a 0x10-byte record
+void FUN_001cc85c(void* self);                                    // 0x1CC85C
+s32 FUN_0022b62c(struct Player* self);                            // 0x22B62C: mm's Player_FriendlyLockOnOrParallel
+void FUN_005a1410(struct ItemScreen* self);                       // 0x5A1410: empty
+void FUN_005a15a8(struct ItemScreen* self);                       // 0x5A15A8: clears cursorsShown
+struct Unk63B5E0* FUN_005d8da4(void* block);                      // 0x5D8DA4: builds one in block
+void FUN_005e4f24(void* self, u32 mode);                          // 0x5E4F24
+void FUN_005e5c64(void* self);                                    // 0x5E5C64
+void FUN_005e8324(void* self, void* part, void* arg2, s32 level); // 0x5E8324
+void FUN_005e840c(void* self, void* arg1, void* arg2, s32 level); // 0x5E840C
+void FUN_005e84e0(void* self, void* arg1, void* arg2, s32 level); // 0x5E84E0
+void FUN_005eac24(void* self, u32 mode);                          // 0x5EAC24
 /* Called from several of Grezzo's classes in include/grezzo/. */
-void* UiLayout_FindPlayer(void* layout, const char* name);                                // 0x151270
-void* UiLayout_FindAnim(void* layout, const char* name);                                  // 0x169CF4
-void UiAnimPlayer_Play(void* player, void* anim, s32 mode, f32 frame);                    // 0x191EAC
-void UiAnimPlayer_SetAnim(void* player, void* anim);                                      // 0x1C1154
+void* UiLayout_FindPlayer(void* layout, const char* name);             // 0x151270
+void* UiLayout_FindAnim(void* layout, const char* name);               // 0x169CF4
+void UiAnimPlayer_Play(void* player, void* anim, s32 mode, f32 frame); // 0x191EAC
+void UiAnimPlayer_SetAnim(void* player, void* anim);                   // 0x1C1154
+void UiAnimPlayer_SetFrame(void* player, f32 frame);                   // 0x192984
+f32 FUN_00224454(f32 x, f32 y); // 0x224454: the remainder of x over y, as fmodf (UiAnimPlayer_SetFrame)
 void UiWidget_SetMessage(void* self, void* widget, s32 arg, s32 id, s32 a, s32 b, s32 c); // 0x169170
 
 #ifdef __cplusplus

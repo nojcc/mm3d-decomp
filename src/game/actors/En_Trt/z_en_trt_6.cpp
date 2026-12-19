@@ -4,7 +4,8 @@
  * EnTrt_OpenThenCloseEyes, with EnTrt_CloseEyes and EnTrt_OpenEyes inlined; FUN_0026b174 (mm's EnTrt_EyesClosed),
  * and FUN_0026b0e8 (mm's EnTrt_OpenEyes2) with EnTrt_OpenEyes inlined. Function bodies as mm's but for
  * `this`, which is `self` in C++ as in zeldaret/oot3d. The frame is read once, which loads the 40.0f
- * constant before curFrame. */
+ * constant before curFrame. EnTrt_OpenEyesThenSetToBlink, with EnTrt_OpenEyes inlined, reads its frame the same
+ * way (it loads 7.0f first); its blink function is FUN_0052ff3c (mm's EnTrt_Blink). */
 #include "game/actors/En_Trt/z_en_trt.h"
 
 extern "C" {
@@ -44,5 +45,16 @@ void FUN_0026b174(EnTrt* self) {
 
 void FUN_0026b0e8(EnTrt* self) {
     EnTrt_OpenEyes(self);
+}
+
+void EnTrt_OpenEyesThenSetToBlink(EnTrt* self) {
+    f32 curFrame = self->skelAnime.curFrame;
+
+    if (curFrame >= 7.0f) {
+        EnTrt_OpenEyes(self);
+        if (self->eyeTexIndex == 0) {
+            self->blinkFunc = FUN_0052ff3c;
+        }
+    }
 }
 }

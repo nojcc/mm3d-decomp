@@ -105,6 +105,8 @@ void EnTrt_GivenRedPotionForKoume(EnTrt* self, PlayState* play); // 0x29BB70
 void FUN_002470f0(EnTrt* self, PlayState* play);                 // 0x2470F0
 
 void EnTrt_StartShopping(PlayState* play, EnTrt* self);             // 0x331B80
+void EnTrt_NodOff(EnTrt* self);                                     // 0x548AB0
+void EnTrt_BuyItemWithFanfare(EnTrt* self, PlayState* play);        // 0x2BB294
 void EnTrt_LookToShopkeeperFromShelf(EnTrt* self, PlayState* play); // 0x20EB34
 void EnTrt_PositionSelectedItem(EnTrt* self);                       // 0x3B563C
 void FUN_0026b174(EnTrt* self);                                     // 0x26B174: mm's EnTrt_EyesClosed

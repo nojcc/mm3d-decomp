@@ -36,11 +36,16 @@ typedef struct EnSuttari {
     /* 0xABE */ s16 unk3F6; // mm's name, after its offset there
     /* 0xAC0 */ char unk_AC0[0xC];
     /* 0xACC */ Path* timePath;
-    /* 0xAD0 */ char unk_AD0[0x20];
+    /* 0xAD0 */ Vec3f timePathTargetPos;
+    /* 0xADC */ f32 timePathProgress;
+    /* 0xAE0 */ s32 timePathTotalTime;
+    /* 0xAE4 */ s32 timePathWaypointTime;
+    /* 0xAE8 */ s32 timePathWaypoint;
+    /* 0xAEC */ f32 timePathElapsedTime; // MM3D's is a float (mm's s32)
     /* 0xAF0 */ u8 scheduleResult;
     /* 0xAF1 */ char unk_AF1[0x1];
     /* 0xAF2 */ s16 timePathTimeSpeed;
-    /* 0xAF4 */ char unk_AF4[0x4];
+    /* 0xAF4 */ s32 unk42C; // mm's name, after its offset there
     /* 0xAF8 */ s32 unk430; // mm's name, after its offset there
     /* 0xAFC */ char unk_AFC[0x1C];
     /* 0xB18 */ s32 animIndex;

@@ -40,7 +40,7 @@ screen asks for is made at the next frame's step. A watch on `nextScreen` and pl
 ## Title and file select
 
 Each screen's draw (its vtable's tenth entry) queues its layouts with `LayoutDrawManager_Draw`
-(0x17EAFC: manager, layout, queue, order). `TitleScreen_Draw` (0x5A835C) queues its touch
+(0x17EAFC: manager, layout, queue, order). The title screen's (`FUN_005a835c`) queues its touch
 backdrop (+0x1C) on queue 4 and PRESS START (+0x08) on 5, the latter a tail call.
 `FileSelectScreen_Draw` (0x5BA24C) queues the top screen's background (+0x28) on 0, the plate of
 the file under the cursor (+0x24) and the title bar, "Select File" with the clock (+0x2C), on 2, the

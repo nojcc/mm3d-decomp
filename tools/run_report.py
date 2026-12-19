@@ -71,6 +71,11 @@ def source(unit, name):
     return "unknown"
 
 
+def fun_address(name):
+    """The address in a FUN_<address> name, which needs no symbol row; else None."""
+    return int(name[4:], 16) if re.fullmatch(r"FUN_[0-9a-f]{8}", name) else None
+
+
 def symbol_addresses(commit):
     """name -> address from symbols/functions.csv at a commit (the working tree when None)."""
     if commit is None:
@@ -147,7 +152,7 @@ def main():
 
     if args.run >= 2:
         # by address where the symbol table has one, so a C++ method (mangled in the report) meets its log row
-        names_new = {addr_now.get(name, name) for (_, name) in new}
+        names_new = {addr_now.get(name) or fun_address(name) or name for (_, name) in new}
         names_log = {int(r["address"], 16) for r in logged_matches}
         if names_new != names_log:
             show = lambda xs: sorted("%08x" % x if isinstance(x, int) else x for x in xs)  # noqa: E731

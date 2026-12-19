@@ -30,3 +30,10 @@ def test_definition_versus_declaration(tmp_path):
     assert text_coverage.defines(str(src), "Def")
     assert not text_coverage.defines(str(src), "Decl")
     assert not text_coverage.defines(str(src), "Missing")
+
+
+def test_constructor_with_an_initialiser_list(tmp_path):
+    src = tmp_path / "a.cpp"
+    src.write_text("Foo::Foo() : unk_00(0), ptr(&unk_00) {\n}\n\nBar::Bar();\n")
+    assert text_coverage.defines(str(src), "_ZN3FooC1Ev")
+    assert not text_coverage.defines(str(src), "_ZN3BarC1Ev")

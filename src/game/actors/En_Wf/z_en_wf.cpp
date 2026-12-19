@@ -4,7 +4,8 @@
  * Function bodies as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d. MM3D's func_8099177C turns by
  * mm's step times 2/3 (30 frames a second), stores playSpeed through FUN_004f7144 and updates the skeleton through
  * FUN_004cfab0; its clamps store 1.0f and -1.0f directly (mm's phi_f12 temporary would add a vmov the game lacks).
- * func_80991438 is unchanged, with the run animation by index.
+ * func_80991438 is unchanged, with the run animation by index. func_80992A74 scales unk_2A0 for 30 frames a second
+ * from the s16 value of mm's expression (the game sign-extends it before converting).
  */
 #include "game/actors/En_Wf/z_en_wf.h"
 
@@ -65,5 +66,30 @@ void func_80991438(EnWf* self) {
     self->actor.world.rot.y = self->actor.shape.rot.y;
     self->actor.speed = 8.0f;
     self->actionFunc = func_8099149C;
+}
+
+void func_80992A74(EnWf* self, PlayState* play) {
+    Player* player;
+    f32 temp_f0;
+
+    self->collider2.base.acFlags |= AC_ON;
+    Animation_MorphToLoop(&self->skelAnime, EN_WF_ANIM_RUN, -4.0f);
+    player = GET_PLAYER(play);
+    temp_f0 = Math_SinS((player->actor.shape.rot.y + self->unk_29A) - self->actor.yawTowardsPlayer);
+
+    if (temp_f0 > 0.0f) {
+        self->unk_29A = 0x3E80;
+    } else if (temp_f0 < 0.0f) {
+        self->unk_29A = -0x3E80;
+    } else if (Rand_ZeroOne() > 0.5f) {
+        self->unk_29A = 0x3E80;
+    } else {
+        self->unk_29A = -0x3E80;
+    }
+
+    self->actor.speed = 6.0f;
+    self->actor.world.rot.y = self->actor.shape.rot.y;
+    self->unk_2A0 = (s16)((s32)Rand_ZeroFloat(10.0f) + 5) * 3.0f / 2.0f + 0.5f;
+    self->actionFunc = func_80992B8C;
 }
 }

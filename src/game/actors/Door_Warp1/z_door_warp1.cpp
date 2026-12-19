@@ -636,7 +636,7 @@ void func_808B9F10(DoorWarp1* self, PlayState* play) {
     if (func_808B866C(self, play) && !Play_InCsMode(play) && (self->unk_203 == 0)) {
         Player* player = GET_PLAYER(play);
 
-        FUN_001ad908(HUD_VISIBILITY_NONE);
+        Interface_SetHudVisibility(HUD_VISIBILITY_NONE);
         Player_SetCsActionWithHaltedActors(play, &self->dyna.actor, PLAYER_CSACTION_9);
         CopyF32(&player->unk_3A0.x, &self->dyna.actor.world.pos.x);
         CopyF32(&player->unk_3A0.z, &self->dyna.actor.world.pos.z);

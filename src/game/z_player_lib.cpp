@@ -2,7 +2,11 @@
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/code/z_player_lib.c. Function bodies unchanged but for
  * MM3D's in func_80122F28: `doorType < PLAYER_DOORTYPE_NONE` for mm's `<= PLAYER_DOORTYPE_TALKING`, and the second
- * argument to CutsceneManager_Queue (0). */
+ * argument to CutsceneManager_Queue (0). Player_InBlockingCsMode is static here (MM3D inlines it into Player_InCsMode)
+ * and also tests PLAYER_STATE1_200. FUN_0020a72c (NON_MATCHING) is MM3D's Player_SetModels, with
+ * Player_SetModelsForHoldingShield, Player_IsHoldingTwoHandedWeapon and Player_IsGoronOrDeku inlined; its shield test
+ * reads `itemAction < PLAYER_IA_NONE` for mm's `<= PLAYER_IA_MINUS1`, and the player's display list groups are
+ * pointers (sPlayerDListGroups[type] + D_801F59E0). */
 #include "global.h"
 
 extern "C" {
@@ -48,4 +52,86 @@ void func_80122F28(Player* player) {
         }
     }
 }
+
+static s32 Player_InBlockingCsMode(PlayState* play, Player* player) {
+    return (player->stateFlags1 & (PLAYER_STATE1_DEAD | PLAYER_STATE1_200 | PLAYER_STATE1_20000000)) ||
+           (player->csAction != PLAYER_CSACTION_NONE) || (play->transitionTrigger == TRANS_TRIGGER_START) ||
+           (play->transitionMode != TRANS_MODE_OFF) || (player->stateFlags1 & PLAYER_STATE1_1) ||
+           (player->stateFlags3 & PLAYER_STATE3_80) || play->isOverrideInputOn;
+}
+
+s32 Player_InCsMode(PlayState* play) {
+    Player* player = GET_PLAYER(play);
+
+    return Player_InBlockingCsMode(play, player) || (player->viewMode == PLAYER_VIEW_5);
+}
+
+#ifdef NON_MATCHING
+// 5 words off, only D_801F59E0: the game reaches it as its unit's data base + 0x78 (0x6919BC), which needs all of that
+// unit's data from C. MM3D's Player_SetModels; the shield helper and its two tests are inlined.
+extern s32 D_801F59E0;
+extern PlayerModelIndices gPlayerModelTypes[];
+extern void** sPlayerDListGroups[];
+
+static s32 Player_IsHoldingTwoHandedWeapon(Player* player) {
+    // Relies on the itemActions for two-handed weapons being contiguous.
+    if ((player->heldItemAction >= PLAYER_IA_SWORD_TWO_HANDED) && (player->heldItemAction <= PLAYER_IA_DEKU_STICK)) {
+        return true;
+    }
+
+    return false;
+}
+
+static bool Player_IsGoronOrDeku(Player* player) {
+    return (player->transformation == PLAYER_FORM_GORON) || (player->transformation == PLAYER_FORM_DEKU);
+}
+
+static void Player_SetModelsForHoldingShield(Player* player) {
+    if (player->stateFlags1 & PLAYER_STATE1_400000) {
+        if ((player->itemAction < PLAYER_IA_NONE) || (player->itemAction == player->heldItemAction)) {
+            if (!Player_IsHoldingTwoHandedWeapon(player)) {
+                if (!Player_IsGoronOrDeku(player)) {
+                    D_801F59E0 = player->transformation * 2;
+                    player->rightHandType = PLAYER_MODELTYPE_RH_SHIELD;
+                    player->rightHandDLists = &sPlayerDListGroups[PLAYER_MODELTYPE_RH_SHIELD][D_801F59E0];
+
+                    if (player->sheathType == PLAYER_MODELTYPE_SHEATH_14) {
+                        player->sheathType = PLAYER_MODELTYPE_SHEATH_12;
+                    } else if (player->sheathType == PLAYER_MODELTYPE_SHEATH_15) {
+                        player->sheathType = PLAYER_MODELTYPE_SHEATH_13;
+                    }
+
+                    player->sheathDLists = &sPlayerDListGroups[player->sheathType][D_801F59E0];
+                    player->modelAnimType = PLAYER_ANIMTYPE_2;
+                    player->itemAction = PLAYER_IA_MINUS1;
+                }
+            }
+        }
+    }
+}
+
+void FUN_0020a72c(Player* player, s32 modelGroup) {
+    PlayerModelIndices* playerModelTypes;
+
+    D_801F59E0 = player->transformation * 2;
+    player->leftHandType = gPlayerModelTypes[modelGroup].leftHandType;
+    player->rightHandType = gPlayerModelTypes[modelGroup].rightHandType;
+    player->sheathType = gPlayerModelTypes[modelGroup].sheathType;
+
+    if (player->sheathType == PLAYER_MODELTYPE_SHEATH_14) {
+        if (BUTTON_ITEM_EQUIP(CUR_FORM, EQUIP_BUTTON_B) == ITEM_NONE) {
+            player->sheathType = PLAYER_MODELTYPE_SHEATH_15;
+        }
+    }
+
+    playerModelTypes = &gPlayerModelTypes[modelGroup];
+
+    player->leftHandDLists = &sPlayerDListGroups[playerModelTypes->leftHandType][D_801F59E0];
+    player->rightHandDLists = &sPlayerDListGroups[playerModelTypes->rightHandType][D_801F59E0];
+    player->sheathDLists = &sPlayerDListGroups[playerModelTypes->sheathType][D_801F59E0];
+    player->waistDLists = &sPlayerDListGroups[playerModelTypes->waistType][D_801F59E0];
+
+    Player_SetModelsForHoldingShield(player);
+}
+#endif
 }

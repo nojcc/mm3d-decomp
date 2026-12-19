@@ -16,14 +16,27 @@ typedef enum MajorasIncarnationDustSpawnPos {
     /* 1 */ MAJORAS_INCARNATION_DUST_SPAWN_POS_FOCUS
 } MajorasIncarnationDustSpawnPos;
 
+struct Boss07;
+
+typedef void (*Boss07ActionFunc)(struct Boss07*, PlayState*);
+
+#define gMajorasWrathIdleAnim ((struct AnimationHeader*)23)
+
 typedef struct Boss07 {
     /* 0x0000 */ Actor actor;
-    /* 0x01F8 */ char unk_01F8[0x8];
+    /* 0x01F8 */ Boss07ActionFunc actionFunc;
+    /* 0x01FC */ char unk_01FC[0x4];
     /* 0x0200 */ s16 frameCounter;
-    /* 0x0202 */ char unk_0202[0x546A];
+    /* 0x0202 */ char unk_0202[0x2];
+    /* 0x0204 */ s16 timers[3];
+    /* 0x020A */ char unk_020A[0x3E];
+    /* 0x0248 */ SkelAnime skelAnime;
+    /* 0x02D0 */ char unk_02D0[0x539C];
     /* 0x566C */ Vec3f incarnationFeetPos[MAJORAS_INCARNATION_FOOT_MAX];
 } Boss07; // size = 0x5684 (at least)
 
+void Boss07_Wrath_Idle(Boss07* self, PlayState* play);                                                // 0x5733B4
+void Boss07_Wrath_SetupIdle(Boss07* self, PlayState* play, s16 idleTimer);                            // 0x30C654
 void Boss07_Incarnation_SpawnDust(Boss07* self, PlayState* play, u8 dustSpawnFrameMask, u8 spawnPos); // 0x2BF7B4
 
 #ifdef __cplusplus

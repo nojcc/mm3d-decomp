@@ -13,6 +13,7 @@ struct Unk63A650 : Unk63A8AC {
     int vfunc_2C(UiScreenContext* context);  // [11] 0x5BD4E8
     void vfunc_30(UiScreenContext* context); // [12] 0x5BD464
     void vfunc_38(UiScreenContext* context); // [14] 0x5BD288
+    Vec3f* vfunc_4C(s32 column, s32 row);    // [19] 0x60A8E0
 
     /* 0x20 */ char unk_20[0x8];
     /* 0x28 */ UiLayout* unk_28; // queue 5, order 1
@@ -25,6 +26,8 @@ struct Unk63A650 : Unk63A8AC {
     /* 0x44 */ void* unk_44; // what vfunc_28 plays on unk_3C, unless it is playing it already
     /* 0x48 */ char unk_48[0x8];
     /* 0x50 */ UiLayout* unk_50[24]; // queue 5, order 2
+    /* 0xB0 */ char unk_B0[0x60];
+    /* 0x110 */ Vec3f cellPositions[4][7]; // by row and column; slot 19 gives one
 };
 
 #endif

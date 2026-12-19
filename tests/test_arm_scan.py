@@ -51,3 +51,17 @@ def test_code_size_drops_pool_and_zero_padding():
     )  # pool
     assert arm_scan.pool_words(code, BASE, BASE, 16) == {3}
     assert arm_scan.code_size(code, BASE, BASE, 16) == 8
+
+
+def test_code_size_keeps_the_pool_after_an_inline_string():
+    code = image(
+        0xE28F0008,  # add r0, pc, #8 -> 0x100010
+        0xE59F100C,  # ldr r1, [pc, #12] -> 0x100018
+        0xEAFFFFFC,  # b
+        0xE12FFF1E,  # bx lr
+        0x6E69616D,  # "main"
+        0x00000000,  # its terminating zero
+        0x12345678,  # the pool word the ldr reads
+    )
+    assert arm_scan.string_words(code, BASE, BASE, 28) == {4, 5}
+    assert arm_scan.code_size(code, BASE, BASE, 28) == 28

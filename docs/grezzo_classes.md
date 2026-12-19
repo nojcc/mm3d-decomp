@@ -90,7 +90,8 @@ Name a field only from what its accesses show. Otherwise use `unk_<offset>`.
 - **A class with no known source file or name** goes in `src/game/grezzo/class_<vtable>.cpp`, with its
   declaration in `include/grezzo/class_<vtable>.h`. `<vtable>` is the vtable's address point (the word the
   constructor stores, slot 0) as 8 lowercase hex digits, as in `FUN_` names: `class_0063c030.cpp`. When evidence
-  for the real name turns up (section 4), rename both files and the class.
+  for the real name turns up (section 4), rename both files and the class. An assert string names only the file:
+  the class at 0x63AB4C is in `package.cpp`, from the game's `Package.cpp`, and is still `Unk63AB4C`.
 - Each method's `symbols/functions.csv` row needs the `mangled` column (armcc's symbol, for example
   `_ZN10AnimPlayer6UpdateEv`): the build places a C++ function by that name.
 

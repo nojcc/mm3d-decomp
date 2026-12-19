@@ -6,8 +6,6 @@ extern "C" {
 
 void FUN_0012c6a8(void* self, uint32_t mode);
 void FUN_005c46bc(void* self, uint32_t mode);
-void FUN_005e4f24(void* self, uint32_t mode);
-void FUN_005eac24(void* self, uint32_t mode);
 
 void FUN_001129a4(void* self) {
     FUN_0012c6a8(self, 7);

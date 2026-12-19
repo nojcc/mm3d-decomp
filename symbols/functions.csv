@@ -20,10 +20,12 @@ vaddr,name,mangled,candidate,candidate_evidence
 00109340,FUN_00109340,,,
 00109554,FUN_00109554,,,
 00109564,FUN_00109564,,,
+001097f4,Unk1097F4_Ctor,_ZN9Unk1097F4C1Ev,,
 0010fd98,FUN_0010fd98,,,
 0010fda8,FUN_0010fda8,,,
 00110220,FUN_00110220,,,
 00110268,FUN_00110268,,,
+00110384,FUN_00110384,,,
 001109f8,Graph_DrawTopScreen,,,
 00110e70,GameAlloc_Cleanup,,,
 00111104,FUN_00111104,,,
@@ -85,11 +87,13 @@ vaddr,name,mangled,candidate,candidate_evidence
 0012a0a0,FUN_0012a0a0,,,
 0012a0b8,FUN_0012a0b8,,,
 0012a0d0,FUN_0012a0d0,,,
+0012a1e0,FUN_0012a1e0,,,
 0012be68,FUN_0012be68,_ZN10OcarinaMgr12FUN_0012be68Ej,,
 0012c024,FUN_0012c024,,,
 0012c6a8,FUN_0012c6a8,,,
 0012c744,FUN_0012c744,,,
 0012c7dc,FUN_0012c7dc,,,
+0012cebc,FUN_0012cebc,,,
 0012e0e4,GyroscopeReader_UpdateDirection,,,
 0012e2b0,GyroscopeReader_CalculateAxis,,,
 0012e46c,GyroscopeReader_ReviseDirection,,,
@@ -130,8 +134,13 @@ vaddr,name,mangled,candidate,candidate_evidence
 001332b4,FUN_001332b4,,,
 001332c0,FUN_001332c0,,,
 00133908,GzfFont_Init,,,
+00133acc,FUN_00133acc,,,
+00133adc,FUN_00133adc,,,
+00133af4,FUN_00133af4,,,"slot 17 of the Items and Masks screens' vtables: clears the cursors and plays the title bar's out animation"
+00133b0c,FUN_00133b0c,,,
 00134d74,FUN_00134d74,,,
 00135368,FUN_00135368,,,
+00135690,FUN_00135690,,,
 00135ef4,FUN_00135ef4,,,
 0013653c,FUN_0013653c,,,
 00137f28,Effect_Init,,,
@@ -139,6 +148,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00138c50,Sram_IncrementDay,,,
 00138d64,FUN_00138d64,,,
 00138d7c,GameAlloc_Malloc,,,
+00138e80,ShrinkWindow_Init,,,
 0013908c,FUN_0013908c,,,
 00139208,FUN_00139208,,,
 00139390,FUN_00139390,,,
@@ -171,17 +181,23 @@ vaddr,name,mangled,candidate,candidate_evidence
 0014554c,FUN_0014554c,,,
 00145c8c,FUN_00145c8c,_ZN9Unk7CE45812FUN_00145c8cEi,,
 00146384,FUN_00146384,,,
+00146398,FUN_00146398,,,
+001463ac,FUN_001463ac,,,
+0014640c,FUN_0014640c,,,
 0014960c,FUN_0014960c,,,
 0014db7c,FUN_0014db7c,,,
 0014df18,func_0014E060,,,
 0014e6a4,Effect_DestroyAll,,,
+0014e9d4,FUN_0014e9d4,,,
 0014eb84,Audio_SetVolumeSetting,,,
+0014efd0,FUN_0014efd0,,ShrinkWindow_Destroy,"byte match with this counterpart; ambiguous: 4 zeldaret functions and 5 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 0014f0a8,FUN_0014f0a8,,,
 0014f414,Rand_Next,,,
 0014f44c,CutsceneFlags_UnsetAll,,,
 0014f550,Play_Main,,,
 0014fcd4,ScheduleData_Link,,,
 00150294,FUN_00150294,_ZN15UiCommonLayoutsD1Ev,,
+001511c4,FUN_001511c4,,,"ambiguous: 2 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 0015120c,UiWidget_SetLayout,,,
 00151270,UiLayout_FindPlayer,,,
 001512d4,FUN_001512d4,_ZN13LayoutProject12FUN_001512d4Eti,,
@@ -206,6 +222,8 @@ vaddr,name,mangled,candidate,candidate_evidence
 00155d68,FUN_00155d68,,,
 00155d7c,FUN_00155d7c,,,
 00156b1c,FUN_00156b1c,,,
+00159864,FUN_00159864,,,
+001598a0,FUN_001598a0,,,
 0015a3dc,FUN_0015a3dc,,,
 0015a5a4,FUN_0015a5a4,,,
 0015a724,FUN_0015a724,_ZN13LayoutProject12FUN_0015a724EPKc,,
@@ -237,6 +255,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 001619a0,UiLayout_Calc,,,
 00161ab4,Unk63AB30_vfunc_10,_ZN9Unk63AB308vfunc_10EPvS0_S0_ff,,
 00161b6c,FUN_00161b6c,_ZN13LayoutProject12FUN_00161b6cEt,,
+00161b7c,FUN_00161b7c,,,
 00161f60,FUN_00161f60,,,
 00161f6c,FUN_00161f6c,,,
 0016209c,FUN_0016209c,,,
@@ -266,6 +285,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 001696c8,LayoutDrawManager_Get,,,
 00169b30,FUN_00169b30,,,
 00169cf4,UiLayout_FindAnim,,,
+00169e74,FUN_00169e74,,,
 00169eb8,LayoutManager_FindId,_ZN13LayoutProject6FindIdEPKc,,
 0016ae80,FUN_0016ae80,,,
 0016b388,Camera_Init,,,
@@ -289,6 +309,8 @@ vaddr,name,mangled,candidate,candidate_evidence
 001722c8,Quake_Init,,,
 0017230c,View_ClearDistortion,,,
 001725a8,CollisionCheck_OC,,,
+00173974,ShrinkWindow_Draw,,,
+00173ad4,ShrinkWindow_Update,,,
 00173d20,SoundSource_UpdateAll,,,
 00174040,Cutscene_BeginScript,,,
 001744e4,Actor_UpdateAll,,,
@@ -308,6 +330,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 001786f4,FUN_001786f4,,,
 00179578,FUN_00179578,_ZN12SeqPlayerMgr12FUN_00179578Ei,,
 001796a4,FUN_001796a4,_ZN12SeqPlayerMgr12FUN_001796a4Eii,,
+001798f4,FUN_001798f4,,,
 0017998c,func_00179AE8,,,
 00179b9c,FUN_00179b9c,_ZN9Unk7CD98012FUN_00179b9cEi,,
 00179c74,Unk7CD980_Ctor,_ZN9Unk7CD980C1Ev,,
@@ -349,6 +372,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00183c28,FUN_00183c28,,,
 00184558,Cutscene_ProcessCommands,,,
 001880f4,FUN_001880f4,,,
+00188248,Actor_GetWorldPosShapeRot,,,
 00188294,FUN_00188294,,,
 0018953c,Lights_DirectionalSetInfo,,,
 0018a728,FUN_0018a728,,,
@@ -375,6 +399,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00190ed8,BgCheck_EntityRaycastFloor5_3,,,
 0019103c,Camera_ScaledStepToCeilS,,,
 0019107c,OLib_ClampMaxDist,,,
+0019138c,FUN_0019138c,,Math_StepToIGet,"mm's Math_StepToIGet; ShrinkWindow_Update calls it there"
 0019189c,FUN_0019189c,_ZN12SeqPlayerMgr12FUN_0019189cEv,,
 00191eac,UiAnimPlayer_Play,,,
 0019294c,FUN_0019294c,,,
@@ -385,12 +410,14 @@ vaddr,name,mangled,candidate,candidate_evidence
 00193dbc,FUN_00193dbc,,,
 00193dc8,FUN_00193dc8,,,
 00193e10,FUN_00193e10,,,
+0019405c,FUN_0019405c,_ZN9Unk19405C12FUN_0019405cEv,,"returns a guarded function-local static object"
 00194b4c,AnimPlayerList_Update,_ZN14AnimPlayerList6UpdateEv,,
 00194fb4,FUN_00194fb4,,,
 001952e4,FUN_001952e4,,,
 0019531c,PlayHud_Draw,,,
 00196204,FUN_00196204,,,
 0019626c,Message_DispatchControlCode,,,
+00196adc,FUN_00196adc,,,
 00196c44,FUN_00196c44,,,
 00196c58,FUN_00196c58,,,
 00197e68,SfxPlayMgr_PlaySfx,_ZN10SfxPlayMgr7PlaySfxEj,,
@@ -410,7 +437,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0019a140,FUN_0019a140,,,
 0019a14c,FUN_0019a14c,,,
 001ad5d0,Environment_LerpWeight,,,
-001ad908,FUN_001ad908,,,
+001ad908,Interface_SetHudVisibility,,,
 001ad990,Message_ShouldAdvance,,,
 001adc54,Environment_LerpColor,,,
 001ae074,FUN_001ae074,,,
@@ -429,9 +456,12 @@ vaddr,name,mangled,candidate,candidate_evidence
 001b2548,FUN_001b2548,,,
 001b2574,FUN_001b2574,,,
 001b25b4,FUN_001b25b4,,,
+001b2628,FUN_001b2628,,ShrinkWindow_Letterbox_SetSize,"byte match with this counterpart; ambiguous: 4 zeldaret functions and 2 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 001b2650,FUN_001b2650,,,
 001b2a14,Play_GetScreenPos,,,
 001b2d90,FUN_001b2d90,,Math3D_CirSquareVsTriSquareZX,"byte match with this counterpart; ambiguous: 2 zeldaret functions and 1 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
+001b3074,FUN_001b3074,,,
+001b3094,FUN_001b3094,,,
 001b3878,FUN_001b3878,,,
 001b3890,FUN_001b3890,,,
 001b3a28,FUN_001b3a28,_ZN12SeqPlayerMgr12FUN_001b3a28Eiiif,,
@@ -439,6 +469,9 @@ vaddr,name,mangled,candidate,candidate_evidence
 001b45b8,FUN_001b45b8,,,
 001b466c,FUN_001b466c,,,
 001b4cf4,Save_Checksum,,,
+001b4ddc,FUN_001b4ddc,_ZN8LinkList6RemoveEP8LinkNode,,"an intrusive list's remove: unlinks and clears the node, returns the next"
+001b4e1c,FUN_001b4e1c,_ZN8LinkList6InsertENS_8IteratorEP8LinkNode,,"an intrusive list's insert before a node"
+001b4e40,FUN_001b4e40,_ZN9Unk63B2AC12FUN_001b4e40Ev,,"slot 4 of the vtable at 0x63B2AC"
 001b5730,FUN_001b5730,,,
 001b654c,FUN_001b654c,,,
 001b8398,FUN_001b8398,,,
@@ -471,6 +504,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 001c0cc8,ScheduleData_StepFailed,,,
 001c0ea0,ScheduleData_StepHeard,,,
 001c0fb0,ScheduleData_Event,,,
+001c10c8,FUN_001c10c8,,,
 001c1154,UiAnimPlayer_SetAnim,,,
 001c12b0,FUN_001c12b0,,,
 001c151c,FUN_001c151c,,,
@@ -478,7 +512,8 @@ vaddr,name,mangled,candidate,candidate_evidence
 001c15fc,FUN_001c15fc,,,
 001c17e8,FUN_001c17e8,,,
 001c2074,FUN_001c2074,,,
-001c4514,FUN_001c4514,,,
+001c449c,FUN_001c449c,_ZN9Unk79CEC012FUN_001c449cEv,,
+001c4514,Unk79CEC0_Ctor,_ZN9Unk79CEC0C1Ev,,
 001c4e10,Message_GetState,,,
 001c4fc8,MessageMgr_Get,,,
 001c6a6c,__ARM_common_memclr4_8,,,
@@ -493,6 +528,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 001cb960,FUN_001cb960,,,
 001cc1e0,FUN_001cc1e0,,,
 001cc85c,FUN_001cc85c,,,
+001ccda4,FUN_001ccda4,_ZN17Unk63B6C0FreeList4PushEPv,,"a free list's push: the block's first word takes the head, the head takes the block"
 001ccdb4,FUN_001ccdb4,,AnimPlayer_GetTargetFactory,"returns the pointer at 0x6A3A48; SetAnim calls it and then slot 6 of that object. No assert names it"
 001cec1c,Message_ContinueTextbox,,,
 001cee44,func_80152CAC,,,
@@ -504,6 +540,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 001cf240,FUN_001cf240,,AudioOcarina_GetPlaybackStaff,"byte match with this counterpart; ambiguous: 0 zeldaret functions and 9 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 001cf29c,BgCheck_CheckLineInSubdivision,,,
 001cfb14,OcarinaMgr_SetInstrument,_ZN10OcarinaMgr13SetInstrumentEh,,
+001d0fac,FUN_001d0fac,_ZN17Unk63B6C0FreeList3PopEv,,"a free list's pop: the head, unlinked"
 001d0fc4,MessageWindow_SetText,,,
 001d17fc,FUN_001d17fc,,,
 001d1b6c,MessageWindow_StartPrinter,,,
@@ -527,9 +564,11 @@ vaddr,name,mangled,candidate,candidate_evidence
 001d8388,MessagePrinter_Update,,,
 001d85a0,MessagePrinter_Reset,,,
 001d862c,MessagePrinter_Start,,,
+001d8820,__aeabi_uidivmod,,,
 001d89a8,Math3D_LineSplitRatio,,,
 001d8a2c,FUN_001d8a2c,,,
 001d8aec,FUN_001d8aec,,,
+001d8b8c,FUN_001d8b8c,,ShrinkWindow_Letterbox_GetSizeTarget,"byte match with this counterpart; ambiguous: 4 zeldaret functions and 1 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 001d8ce4,FUN_001d8ce4,,,
 001d9028,FUN_001d9028,,Math3D_PointDistSqToLineXY,"byte match with this counterpart; ambiguous: 0 zeldaret functions and 3 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 001d90bc,FUN_001d90bc,,Math3D_PointDistSqToLineYZ,"byte match with this counterpart; ambiguous: 0 zeldaret functions and 3 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
@@ -545,7 +584,8 @@ vaddr,name,mangled,candidate,candidate_evidence
 001dbf14,FUN_001dbf14,_ZN12SeqPlayerMgr12FUN_001dbf14Eii,,
 001dc0e0,SeqPlayerMgr_StopSequence,_ZN12SeqPlayerMgr12StopSequenceEiii,,
 001dc1c0,FUN_001dc1c0,_ZN12SeqPlayerMgr12FUN_001dc1c0Eijii,,
-001ddf9c,FUN_001ddf9c,,,
+001dc9bc,FUN_001dc9bc,,,
+001ddf9c,ShrinkWindow_Letterbox_SetSizeTarget,,,
 001de0ec,EffectSsGSplash_Spawn,,,
 001df230,AudioOcarina_SetInstrument,,,
 001df798,Object_IsLoaded,,,
@@ -567,13 +607,16 @@ vaddr,name,mangled,candidate,candidate_evidence
 001e124c,Message_DisplayOcarinaStaff,,,
 001e4378,CutsceneManager_GetCurrentSubCamId,,,
 001e43a0,FUN_001e43a0,,,
+001e4adc,FUN_001e4adc,,,
 001e4fdc,func_800E0348,,,
 001e5c2c,FUN_001e5c2c,,,
 001e5db4,Actor_UpdateBgCheckInfo,,,
 001e63d0,EffectSsHahen_Spawn,,,
 001e71c0,Player_InCsMode,,,
 001e7480,Actor_DeactivateLens,,,
+001e77c4,LightContext_InsertLight,,,
 001e7858,Inventory_HasItemInBottle,,,
+001e8010,FUN_001e8010,,,
 001e81c0,FUN_001e81c0,,SurfaceType_CheckWallFlag1,"byte match with this counterpart; ambiguous: 0 zeldaret functions and 2 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 001e81ec,SurfaceType_GetConveyorDirection,,,
 001e857c,SurfaceType_CheckWallFlag0,,,
@@ -598,6 +641,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 001ecc64,Math3D_DistPlaneToPos,,,
 001eccf0,DynaPolyActor_AttachCarriedActor,,,
 001ee1dc,FUN_001ee1dc,,Math_Vec3f_Sum,"byte match with this counterpart; ambiguous: 3 zeldaret functions and 2 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
+001ee25c,FUN_001ee25c,,,
 001ee2a0,FUN_001ee2a0,,,
 001ee31c,FUN_001ee31c,,,
 001ee430,AnimPlayer_Dtor,_ZN10AnimPlayerD1Ev,,
@@ -609,17 +653,20 @@ vaddr,name,mangled,candidate,candidate_evidence
 001f067c,DynaPolyActor_SetSwitchPressed,,,
 001f0728,DynaPolyActor_SetHeavySwitchPressed,,,
 001f0738,FUN_001f0738,,,
+001f0f18,func_80123140,,,
 001f1068,DynaPoly_IsBgIdBgActor,,,
 001f1090,LightContext_RemoveLight,,,
 001f1398,FUN_001f1398,,,
 001f14ec,DynaPolyActor_UpdateCarriedActorPos,,,
 001f19e8,FUN_001f19e8,,,
 001f202c,FUN_001f202c,,,
+001f203c,AnimPlayer_Ctor,_ZN10AnimPlayerC1Ev,,
 001f25b8,Unk7CE458_Ctor,_ZN9Unk7CE458C1Ev,,
 001f2674,Unk7CE458_Dtor,_ZN9Unk7CE458D1Ev,,
-001f269c,ZARInfo_GetCMABByIndex,,,
+001f269c,FUN_001f269c,,ZARInfo_GetCMABByIndex,"byte match with this counterpart; ambiguous: 2 zeldaret functions and 9 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 001f26c8,FUN_001f26c8,,,
 001f26d8,__aeabi_memcpy4,,,
+001f2ae0,Player_SetModelGroup,,,
 001f2c0c,Player_GetHeight,,,
 001f2c90,AudioSfx_StopByPos,,,
 001f2cf4,Actor_SpawnFloorDustRing,,,
@@ -655,14 +702,16 @@ vaddr,name,mangled,candidate,candidate_evidence
 001fc258,FUN_001fc258,,,
 001fc440,Math_StepToS,,,
 001fd148,FUN_001fd148,,,
-001fdb54,FUN_001fdb54,,,
+001fdb54,FUN_001fdb54,_ZN14FaceAnimations7DestroyEv,,
 001fdc20,Unk7CE458_PlaySfx,_ZN9Unk7CE4587PlaySfxEjP5Vec3fiffii,,
 001fe898,FUN_001fe898,,,
 001fe8a0,FUN_001fe8a0,,,
 001fe904,SkelAnime_DrawOpa,,,
 001fe9b0,Math_Vec3f_Copy,,,
+001ff064,FUN_001ff064,,,
 001ff678,Play_AssignPlayerCsIdsFromScene,,,
 002004d4,Audio_PlaySfx,,,
+00200e48,FUN_00200e48,,,"slot 32 of the Items screen's vtable (0x639EE4): Inventory_GetSlotItem (a tail call armlink's --branchnop made a NOP)"
 00200e50,Inventory_GetSlotItem,,,
 00203150,CutsceneManager_Start,,,
 00203404,Collider_DestroyJntSph,,,
@@ -679,6 +728,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0020a72c,FUN_0020a72c,,,
 0020a898,FUN_0020a898,,,
 0020af54,FUN_0020af54,,,
+0020ba34,FUN_0020ba34,,,
 0020bb54,Camera_CheckValidMode,,,
 0020bba4,FUN_0020bba4,,,
 0020bd78,Quake_Request,,,
@@ -734,6 +784,8 @@ vaddr,name,mangled,candidate,candidate_evidence
 0021a1bc,FUN_0021a1bc,,,
 0021a1c8,FUN_0021a1c8,,,
 0021aa14,FUN_0021aa14,,,
+0021b098,FUN_0021b098,_ZN14FaceAnimations12FUN_0021b098EP9PlayState,,
+0021b124,FUN_0021b124,_ZN14FaceAnimations12FUN_0021b124Eii,,
 0021b168,FUN_0021b168,_ZN9Unk7CE45812FUN_0021b168Eiiif,,
 0021b484,FUN_0021b484,,,
 0021b4a4,Camera_SetViewParam,,,
@@ -744,10 +796,12 @@ vaddr,name,mangled,candidate,candidate_evidence
 0021c2c0,Environment_ChangeLightSetting,,,
 0021c39c,Player_UpdateLook,,,
 0021d230,Inventory_SetAmmo,,,
+0021d250,FUN_0021d250,,Matrix_Scale,"mm's Matrix_Scale on a matrix of the caller's"
 0021e0fc,Actor_SetScale,,,
 0021e10c,Audio_PlayFanfare,,,
 0021e17c,ActorShape_Init,,,
 0021e8ec,CutsceneManager_IsNext,,,
+0021e974,FUN_0021e974,,Matrix_RotateXF,"mm's Matrix_RotateXF on a matrix of the caller's"
 0021ec40,ActorShadow_Draw,,,
 0021f030,FrameAdvance_IsEnabled,,,
 0021fd54,EffectSsBubble_Spawn,,,
@@ -758,6 +812,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0022053c,Actor_Spawn,,,
 00220574,SurfaceType_GetData,,,
 00220b3c,FUN_00220b3c,,SurfaceType_GetLightSettingIndex,"byte match with this counterpart; ambiguous: 0 zeldaret functions and 12 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
+00220f20,func_800AE930,,,
 0022166c,EffectSs_Spawn,,,
 0022189c,SurfaceType_GetFloorType,,,
 0022201c,BgCheck_EntityRaycastFloor5_2,,,
@@ -787,6 +842,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00226120,FUN_00226120,,,
 0022677c,Player_SetEquipmentData,,,
 002268c0,EffectSsGFire_Spawn,,,
+002269ac,Player_AnimSfx_PlayVoice,,,
 00226c98,Play_SetupRespawnPoint,,,
 002272ec,FUN_002272ec,,,
 00227b54,Room_FinishRoomChange,,,
@@ -813,11 +869,16 @@ vaddr,name,mangled,candidate,candidate_evidence
 0022a5e8,Scene_SetExitFade,,,
 0022a628,FUN_0022a628,,,
 0022a96c,FUN_0022a96c,,,
+0022ae28,FUN_0022ae28,,Matrix_RotateZF,"mm's Matrix_RotateZF on a matrix of the caller's"
 0022af3c,FUN_0022af3c,,,
 0022af58,FUN_0022af58,,,
 0022af68,Lib_Vec3f_TranslateAndRotateY,,,
+0022b1f8,FUN_0022b1f8,,,
+0022b428,Player_GetIdleAnim,,,
+0022b4ac,func_8083249C,,,
 0022b62c,FUN_0022b62c,,,
 0022b644,FUN_0022b644,,,
+0022bfa4,Player_UpdateHostileLockOn,,,
 0022c228,func_800B1210,,,
 0022c2f0,Math3D_Vec3f_DistXYZ,,,
 0022c2f4,Math_Vec3f_DistXYZ,,,
@@ -827,11 +888,13 @@ vaddr,name,mangled,candidate,candidate_evidence
 0022ca20,BgCheck_SphVsFirstPolyImpl,,,
 0022ccbc,FUN_0022ccbc,,,
 0022ccd4,BgCheck_EntityRaycastFloor5,,,
+0022cd1c,FUN_0022cd1c,,Matrix_ReplaceRotation,"mm's Matrix_ReplaceRotation on a matrix of the caller's"
 0022cde0,Rand_CenteredFloat,,,
 0022cdfc,Math_StepToF,,,
 0022d578,FUN_0022d578,,,
 0022d688,FUN_0022d688,,,
 0022d6e4,FUN_0022d6e4,,,
+0022db94,FUN_0022db94,,,
 0022dc60,FUN_0022dc60,,,
 0022dd30,FUN_0022dd30,,,
 0022dd3c,FUN_0022dd3c,,,
@@ -841,16 +904,20 @@ vaddr,name,mangled,candidate,candidate_evidence
 0022e13c,Math_ScaledStepToS,,,
 0022e1b0,Color_RGBA8_Copy,,,
 0022ed3c,FUN_0022ed3c,,,
+0022f6b8,Player_IsHoldingTwoHandedWeapon,,,
 00230394,BgCheck_SphVsFirstPoly,,,
 002303c0,Math_SmoothStepToS,,,
 00230cd4,func_80169EFC,,,
 00231078,Actor_WorldYawTowardActor,,,
 00231084,Math_Vec3f_Yaw,,,
+002319fc,Player_GetMovementSpeedAndYaw,,,
 00231c2c,BgCheck_EntityLineTest1,,,
 00231cb0,FUN_00231cb0,,,
+00231d74,Math_AsymStepToF,,,
 00233164,Camera_GetInputDirYaw,,,
 00233288,Inventory_UpdateBottleItem,,,
 002339f8,Item_Give,,,
+0023569c,Item_CheckObtainability,,,
 00235af8,func_800B90AC,,,
 002364b4,func_800B7128,,,
 002364f4,Math_Vec3f_Pitch,,,
@@ -865,6 +932,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00237f44,Effect_Add,,,
 00238174,Item_DropCollectible,,,
 00239034,FUN_00239034,_ZN12SeqPlayerMgr12FUN_00239034Ejii,,
+00239320,FUN_00239320,,,
 0023ae54,SoundSource_PlaySfxAtFixedWorldPos,,,
 0023b670,Math3D_LineSegMakePerpLineSeg,,,
 0023b7e0,func_800BFDEC,,,
@@ -875,6 +943,8 @@ vaddr,name,mangled,candidate,candidate_evidence
 0023cbfc,FUN_0023cbfc,,,
 0023d51c,FUN_0023d51c,_ZN9Unk7CE45812FUN_0023d51cEf,,
 0023d63c,FUN_0023d63c,,,
+0023d77c,FUN_0023d77c,,,"slot 32 of the Masks screen's vtable (0x639F94): FUN_0023d784 (a tail call armlink's --branchnop made a NOP)"
+0023d784,FUN_0023d784,,,"SaveData.masks[slot]"
 0023e748,func_800A640C,,,
 0023ea10,Math3D_GetSphVsTriIntersectPoint,,,
 0023fe9c,EffectSsKirakira_SpawnSmall,,,
@@ -888,6 +958,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00241cb0,FUN_00241cb0,,,
 00241d68,EnGirlA_CanBuyPotionBlue,,,
 00241fb8,EnGirlA_BuyBombchus,,,
+00242230,FUN_00242230,,EnGirlA_CanBuyNuts,"byte match with this counterpart; ambiguous: 2 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 002422e8,FUN_002422e8,,EnGirlA_BuyStick,"byte match with this counterpart; ambiguous: the one-item shop buys share its code shape, and the item immediate is what distinguishes the stick"
 00242314,EnDg_IdleBark,,,
 0024241c,EnDg_Fall,,,
@@ -904,6 +975,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00244268,EnJg_AlternateTalkOrWalkInPlace,,,
 0024553c,EnFz_IdleStationary,,,
 002457c4,FUN_002457c4,,EnGirlA_CanBuyFairy,"byte match with this counterpart; ambiguous: 0 zeldaret functions and 3 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
+00245abc,func_80BB3318,,,
 00245c04,EnGirlA_Update2,,,
 00246040,FUN_00246040,,EnHorse_CsRearing,"byte match with this counterpart; ambiguous: 2 game copies share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 00246178,EnJg_Idle,,,
@@ -1087,6 +1159,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0026aa18,func_80AD3CEC,,,
 0026ab00,func_80AD3AE4,,,
 0026ab7c,EnTrt_ShopkeeperGone,,,
+0026acb0,FUN_0026acb0,,EnTrt_SelectItem,"the TEXT_STATE_EVENT branch of mm's EnTrt_SelectItem with EnTrt_SetupBuyItemWithFanfare and EnTrt_SetupCannotBuy inlined; the game calls it out of line"
 0026ae1c,EnTrt_GetMushroom,,,
 0026aff8,EnTrt_TalkToShopkeeper,,,
 0026b0e8,FUN_0026b0e8,,EnTrt_OpenEyes2,"byte match with this counterpart; ambiguous: 2 zeldaret functions and 1 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
@@ -1518,6 +1591,8 @@ vaddr,name,mangled,candidate,candidate_evidence
 002bf97c,SubS_ActorPathing_Update,,,
 002bfee0,SubS_GetObjectSlot,,,
 002c0bd8,func_80C013B4,,,
+002c0dd8,FUN_002c0dd8,,,
+002c0df0,FUN_002c0df0,,,
 002c157c,Rupees_ChangeBy,,,
 002c1de8,Boss01_Bug_Dead,,,
 002c2368,EnGrasshopper_Fall,,,
@@ -1841,6 +1916,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00300bdc,EnMinislime_SetupGrowAndShrink,,,
 00300c80,func_80AF70FC,,,
 003020c4,__aeabi_idivmod,,,
+00302d84,strcmp,,,
 00303484,__cxa_guard_acquire,,,
 00303498,__aeabi_atexit,,,
 0030349c,EnBb_SetupFlyIdle,,,
@@ -1858,6 +1934,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 003054c4,func_80A2AAB8,,,
 0030559c,func_80A2A714,,,
 00305a0c,EnDinofos_CircleAroundPlayer,,,
+00305cb4,func_80992B8C,,,
 00305ed4,func_80A2866C,,,
 00305f44,EnBaguo_Idle,,,
 003060ec,EnBaguo_Roll,,,
@@ -1905,6 +1982,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0030c358,FUN_0030c358,,,
 0030c368,EnGuardNuts_SetupWait,,,
 0030c4f0,Boss01_SetupWait,,,
+0030c654,Boss07_Wrath_SetupIdle,,,
 0030c6fc,func_80A95E88,,,
 0030c814,func_80B5CEC8,,,
 0030cb14,func_80897648,,,
@@ -2050,7 +2128,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0032c7f4,EnZot_Destroy,,,
 0032ce18,FUN_0032ce18,,,
 0032ce50,FUN_0032ce50,,func_8088424C,"byte match with this counterpart; ambiguous: 1 zeldaret functions and 2 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
-0032d59c,Lights_PointGlowSetInfo,,,
+0032d59c,FUN_0032d59c,,Lights_PointGlowSetInfo,"byte match with this counterpart; ambiguous: 0 zeldaret functions and 3 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 0032d604,EnMaYto_ChangeAnim,,,
 0032d754,Math3D_PlaneF,,,
 0032d76c,FUN_0032d76c,,,
@@ -2101,6 +2179,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 003335f4,Inventory_HasEmptyBottle,,,
 00333954,Camera_GetFloorYLayer,,,
 00333bdc,SubS_FillCutscenesList,,,
+00333c4c,FUN_00333c4c,,,
 00333d10,FUN_00333d10,,,
 00333eb4,FUN_00333eb4,,Path_GetByIndex,"byte match with this counterpart; ambiguous: 2 zeldaret functions and 1 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 00333ecc,Actor_SetDropFlagJntSph,,,
@@ -2855,6 +2934,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 003e252c,TransitionCircle_Update,,,
 003e2a24,func_80B22C80,,,
 003e2bb8,FUN_003e2bb8,,,
+003e2dc8,FUN_003e2dc8,,,
 003e36f4,FUN_003e36f4,,,
 003e36fc,FUN_003e36fc,,,
 003e4a4c,FUN_003e4a4c,,,
@@ -3103,6 +3183,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00414840,func_80A724B8,,,
 004149c4,EnPametfrog_SetupRearOnSnapper,,,
 00414b7c,EnDinofos_SetupCircleAroundPlayer,,,
+00414cc8,func_80992A74,,,
 00414dc8,EnDinofos_IntroCutsceneYell,,,
 00414f1c,FUN_00414f1c,,,
 00414f24,EnGuardNuts_Unburrow,,,
@@ -3503,6 +3584,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0046b910,func_80A23D08,,,
 0046bf14,FUN_0046bf14,,,
 0046bf8c,FUN_0046bf8c,,Animation_Change,"byte match with this counterpart; ambiguous: 4 zeldaret functions and 1 game functions share its code shape, and its only evidence was a call to Animation_ChangeImpl, named but not placed, so not itself a checked claim"
+0046bf94,FUN_0046bf94,,,
 0046bfd8,FUN_0046bfd8,,,
 0046c190,func_80B413C8,,,
 0046c1f8,func_8098F110,,,
@@ -4303,6 +4385,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 004feac8,FUN_004feac8,,,
 004fead0,EnHakurock_AddRockEffect,,,
 004fed54,func_80B7EB94,,,
+004ff040,FUN_004ff040,,,
 004ff230,func_80BFFB40,,,
 004ff2ac,func_80BFFE48,,,
 004ff3f4,EnKakasi_TeachingSong,,,
@@ -4430,6 +4513,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00516dd4,Animation_PlayLoopSetSpeed,,,
 00516e28,FUN_00516e28,
 0051719c,FUN_0051719c,,,
+00517224,EnHorse_StartMountedIdle,,,
 0051731c,BgHakaTomb_DoNothing,,,
 00517744,FUN_00517744,,Math_ApproachF,mm's code without the test that the value differs from the target (the candidate list's pairing at ratio 1.00)
 005179a8,EnInsect_Crawl,,,
@@ -4437,6 +4521,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00517e54,ObjMure2_WaitForPlayerOutOfRange,,,
 00517fc8,func_8098F680,,,
 0051812c,func_80941FA4,,,
+005182a0,FUN_005182a0,,,
 005182c0,Lib_MemSet,,,
 00518314,EnInvadepohDemo_Cow_Init,,,
 005183b4,EnInvadepohDemo_Cow_Destroy,,,
@@ -4664,6 +4749,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00548908,FUN_00548908,,func_80AD4608,"byte match with this counterpart; ambiguous: 1 zeldaret functions and 2 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 00548978,EnTrt_Goodbye,,,
 005489f4,EnTrt_PayForMushroom,,,
+00548a60,EnTrt_OpenEyesThenSetToBlink,,,
 00548ab0,EnTrt_NodOff,,,
 00548b04,Math_ApproachZeroF,
 00548b70,Math_ApproachF,,,
@@ -4882,6 +4968,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00570f98,BgSinkaiKabe_WaitForPlayer,
 00571060,FUN_00571060,,,
 00571fbc,func_80A5389C,,,
+005733b4,Boss07_Wrath_Idle,,,
 005735cc,func_808976DC,,,
 005737d0,func_808B03C0,,,
 005739e0,EnNiw_Idle,,,
@@ -5068,8 +5155,10 @@ vaddr,name,mangled,candidate,candidate_evidence
 00596d90,MapScreen_Draw,,,
 005994e4,FUN_005994e4,,,
 00599a50,FUN_00599a50,,,
+00599a54,FUN_00599a54,,,"the Map screen's slot 10"
 0059a9e4,MainScreen_UpdateButtons,,,
 0059b3ec,MainScreen_Draw,,,
+0059b4f8,FUN_0059b4f8,,,"the main screen's slot 12"
 0059b808,FUN_0059b808,,,
 0059bd7c,FUN_0059bd7c,,,
 0059c038,FUN_0059c038,,,
@@ -5079,6 +5168,8 @@ vaddr,name,mangled,candidate,candidate_evidence
 0059e004,FUN_0059e004,,,
 0059e04c,FUN_0059e04c,_ZN9Unk63A0548vfunc_28EP15UiScreenContext,,
 0059e17c,FUN_0059e17c,,,
+0059e30c,FUN_0059e30c,,,"slot 35 of the Items screen's vtable (0x639EE4): a layout's cell"
+0059e4d4,FUN_0059e4d4,,,"slot 36 of the Items screen's vtable (0x639EE4): an item's cell"
 0059e554,ItemScreen_Draw,,,
 0059e704,FUN_0059e704,,,
 0059e734,ItemScreen_InitLayouts,,,
@@ -5086,6 +5177,9 @@ vaddr,name,mangled,candidate,candidate_evidence
 0059edd8,FUN_0059edd8,,,
 0059ee68,ItemScreen_FillSlots,,,
 0059f27c,FUN_0059f27c,,,
+0059f410,FUN_0059f410,,,"slot 35 of the Masks screen's vtable (0x639F94): a layout's cell"
+0059f6ac,FUN_0059f6ac,,,"slot 34 of the Masks screen's vtable (0x639F94): a cell's layout"
+0059f6d0,FUN_0059f6d0,,,"slot 36 of the Masks screen's vtable (0x639F94): an item's cell"
 0059f750,MaskScreen_Draw,,,
 0059f904,FUN_0059f904,,,
 005a0308,FUN_005a0308,,,
@@ -5136,6 +5230,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 005a3e68,FUN_005a3e68,,,
 005a3ed0,OptionsScreen_Update,,,
 005a43dc,FUN_005a43dc,,,
+005a4464,FUN_005a4464,,,"the Options screen's slot 10"
 005a450c,FUN_005a450c,,,
 005a4510,FUN_005a4510,_ZN9Unk63A19C8vfunc_20Ev,,
 005a4520,FUN_005a4520,_ZN9Unk63A19C8vfunc_08Ei,,
@@ -5148,6 +5243,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 005a4764,FUN_005a4764,,,
 005a4800,FUN_005a4800,,,
 005a49e4,CommonData_Copy,,,
+005a4e64,FUN_005a4e64,_ZN9Unk63A2148vfunc_00EiP4MtxFP5Vec3f,,"slot 0 of the vtable at 0x63A214"
 005a4e98,FUN_005a4e98,,,
 005a5178,FUN_005a5178,,,
 005a5180,FUN_005a5180,,,
@@ -5158,6 +5254,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 005a6134,FUN_005a6134,,,
 005a6c48,FUN_005a6c48,,,
 005a6f00,FUN_005a6f00,,,
+005a6f04,FUN_005a6f04,,,"the Gear screen's slot 10"
 005a6f34,FUN_005a6f34,,,
 005a6f38,FUN_005a6f38,,,
 005a763c,OcarinaScreen_Draw,,,
@@ -5166,10 +5263,11 @@ vaddr,name,mangled,candidate,candidate_evidence
 005a7d00,OcarinaScreen_Update,,,
 005a8274,FUN_005a8274,,,
 005a8278,FUN_005a8278,,,
-005a835c,TitleScreen_Draw,,,
+005a835c,FUN_005a835c,,TitleScreen_Draw,"byte match with this name; ambiguous: 2 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it (docs/ui.md calls it TitleScreen_Draw)"
 005a8390,FUN_005a8390,,,
 005a83f8,FUN_005a83f8,,,
 005a8540,FUN_005a8540,,,
+005a85a8,FUN_005a85a8,,,"TitleScreen vtable 0x63A350 slot; plays loopAnim once introAnim stops, then steps both layouts"
 005a8610,FUN_005a8610,,,
 005a8698,FUN_005a8698,,,
 005a86c0,FUN_005a86c0,,,
@@ -5211,6 +5309,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 005b506c,ScheduleData_ClearAlarm,,,
 005b5160,FUN_005b5160,,,
 005b5998,FUN_005b5998,,,
+005b599c,FUN_005b599c,_ZN9Unk63A45C8vfunc_08EiP4MtxF,,"slot 2 of the vtable at 0x63A45C"
 005b59e8,FUN_005b59e8,,,
 005b59ec,FUN_005b59ec,_ZN9Unk63A47810DrawCursorEv,,
 005b5a5c,FUN_005b5a5c,_ZN9Unk63A4788vfunc_30EP15UiScreenContext,,
@@ -5221,6 +5320,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 005b62b4,FUN_005b62b4,,,
 005b63f0,FUN_005b63f0,,,
 005b6538,FUN_005b6538,,,
+005b653c,FUN_005b653c,_ZN9Unk63A5548vfunc_08EiP4MtxF,,"slot 2 of the vtable at 0x63A554"
 005b838c,FileSelectScreen_UpdateStart,,,
 005ba24c,FileSelectScreen_Draw,,,
 005ba500,FUN_005ba500,,,
@@ -5261,9 +5361,18 @@ vaddr,name,mangled,candidate,candidate_evidence
 005bfa38,FUN_005bfa38,_ZN9Unk63A7A48vfunc_04EPv,,
 005bfa54,FUN_005bfa54,_ZN9Unk63A7A48vfunc_08Ev,,
 005bfa58,FUN_005bfa58,_ZN9Unk63A7A48vfunc_00Ej,,
+005bfa6c,FUN_005bfa6c,_ZN9Unk63A7B88vfunc_00EiP4MtxFP5Vec3f,,"slot 0 of the vtable at 0x63A7B8 (the player's limb callback object)"
+005bfac0,FUN_005bfac0,_ZN9Unk63A7B88vfunc_08EiP4MtxF,,"slot 2 of the vtable at 0x63A7B8"
+005bfba4,FUN_005bfba4,_ZN9Unk63A7D48vfunc_00EiP4MtxFP5Vec3f,,"slot 0 of the vtable at 0x63A7D4 (a SkelAnime's limb callback object)"
+005bfc10,FUN_005bfc10,_ZN9Unk63A7D48vfunc_08EiP4MtxF,,"slot 2 of the vtable at 0x63A7D4"
+005bfda0,FUN_005bfda0,,,"slot 34 of the Items screen's vtable (0x639EE4): a cell's layout"
+005bfdc4,FUN_005bfdc4,,,"the Items screens' button column icon getter; slot 34 of both screens calls it"
 005c0a7c,FUN_005c0a7c,,,
+005c0f5c,FUN_005c0f5c,,,"slot 33 of the Items screens' base (both vtables): the icon of the cell slot 34 gives"
+005c13cc,FUN_005c13cc,,,"slot 16 of the Items and Masks screens' vtables (0x639EE4, 0x639F94): plays the title bar's and the screen's in animations"
 005c1498,ItemScreen_Update,,,
 005c2248,FUN_005c2248,,,
+005c2250,FUN_005c2250,,,"the Items screens' base: whether a layout is one of buttonIcons, and its row"
 005c22cc,ItemScreen_DrawBase,,,
 005c2620,FUN_005c2620,,,
 005c2858,FUN_005c2858,,,
@@ -5289,26 +5398,59 @@ vaddr,name,mangled,candidate,candidate_evidence
 005c33f8,FUN_005c33f8,_ZN9Unk63A9248vfunc_10Ev,,
 005c33fc,FUN_005c33fc,_ZN9Unk63A9248vfunc_28EP15UiScreenContext,,
 005c3444,FUN_005c3444,,,
+005c344c,FUN_005c344c,_ZN9Unk63A9A43SetEPvP5ActorP15Unk63A9A4Joints,,"slot 7 of the vtable at 0x63A9A4"
+005c345c,FUN_005c345c,_ZN9Unk63A9A48vfunc_00EiP4MtxFP5Vec3f,,"slot 0 of the vtable at 0x63A9A4"
+005c34e0,FUN_005c34e0,_ZN9Unk63A9A48vfunc_08EiP4MtxF,,"slot 2 of the vtable at 0x63A9A4"
 005c3504,FUN_005c3504,,,
-005c3538,FUN_005c3538,,,
+005c3514,FUN_005c3514,_ZN9Unk63A9D08vfunc_00EiP4MtxFP5Vec3f,,"slot 0 of the vtable at 0x63A9D0"
+005c3538,FUN_005c3538,_ZN9Unk63A9D08vfunc_08EiP4MtxF,,"slot 2 of the vtable at 0x63A9D0: empty"
+005c379c,FUN_005c379c,_ZN9Unk63A9EC8vfunc_04Eii,,"slot 1 of vtable 0x63A9EC"
+005c3840,FUN_005c3840,_ZN9Unk63A9EC8vfunc_08Ei,,"slot 2 of vtable 0x63A9EC; plays close on the owner layout main player on event 13"
+005c3934,FUN_005c3934,_ZN9Unk63AB8C12FUN_005c3934EP14Unk63AB8CBlock,,"slot 5 of the vtable at 0x63AB8C: the current entry's 0x5C3950 with the block's count"
+005c3950,FUN_005c3950,_ZN14Unk63AB8CEntry12FUN_005c3950EtP14Unk63AB8CBlock,,
 005c3dfc,FUN_005c3dfc,,,
 005c3e08,FUN_005c3e08,,,
-005c46bc,FUN_005c46bc,,,
+005c46bc,FUN_005c46bc,_ZN9Unk63AA6012FUN_005c46bcEi,,"the layout builder at 0x63AA60 stops with a reason"
 005c473c,FUN_005c473c,,,
+005c4740,FUN_005c4740,_ZN9Unk63AA608vfunc_08EiPv,,"slot 2 of the vtable at 0x63AA60: builds a 0x63AC50 object in the arena"
+005c48f0,FUN_005c48f0,_ZN9Unk63AA608vfunc_1CEiPv,,"slot 7 of the vtable at 0x63AA60: builds a 0x63AAC8 object in the arena, or stops"
+005c4978,FUN_005c4978,_ZN9Unk63AA608vfunc_04Ei,,"slot 1 of the vtable at 0x63AA60: stops the build with 2"
 005c4d0c,FUN_005c4d0c,,,
+005c4d14,FUN_005c4d14,_ZN9Unk63AA908vfunc_00Ev,,"slot 0 of the vtable at 0x63AA90: the target's slot 3 with 3, 0"
+005c4d2c,FUN_005c4d2c,_ZN9Unk63AAA48vfunc_00Ev,,"slot 0 of the vtable at 0x63AAA4: the target's slot 5 with 4, 0"
 005c4e14,FUN_005c4e14,,,
+005c4e84,FUN_005c4e84,_ZN9Unk63AAC84InitEPv,,"the 0x63AAC8 object's initialiser"
+005c4ebc,FUN_005c4ebc,_ZN9Unk63AAC8C1Ev,,"constructor of the 0x18-byte object at vtable 0x63AAC8"
 005c4efc,FUN_005c4efc,,,
+005c4f00,FUN_005c4f00,_ZN9Unk63AAE812FUN_005c4f00EPvjS0_,,"slot 1 of the vtable at 0x63AAE8: constructs a UiWidget in the memory given"
+005c4f3c,FUN_005c4f3c,_ZN9Unk63AAE812FUN_005c4f3cEP8UiWidget,,"slot 2 of the vtable at 0x63AAE8: calls a UiWidget's virtual destructor; byte-identical to 0x5C4F94"
+005c4f54,FUN_005c4f54,_ZN9Unk63AAFC12FUN_005c4f54EPvjS0_,Unk63AAFC_Construct,"slot 1 of the vtable at 0x63AAFC: constructs a Unk63AB30 in the memory it is given if slot 0's size fits; the vtable at 0x63AAE8 has the same shape for a UiWidget, so the name waits"
+005c4f94,FUN_005c4f94,_ZN9Unk63AAFC12FUN_005c4f94EP9Unk63AB30,Unk63AAFC_Destroy,"slot 2 of the vtable at 0x63AAFC: calls a Unk63AB30's destructor; byte-identical to 0x5C4F3C (the 0x63AAE8 factory's), so ambiguous"
+005c525c,FUN_005c525c,_ZN9Unk63AC504InitEPvS0_,,"the 0x63AC50 object's widget initialiser (a tail call on this + 4)"
 005c53ec,FUN_005c53ec,_ZN9Unk63AB308vfunc_0CEv,,
 005c5810,FUN_005c5810,_ZN9Unk63AB308vfunc_08E5Vec3f,,
+005c5910,Unk63AB30_Ctor,_ZN9Unk63AB30C1Ev,,
 005c595c,FUN_005c595c,_ZN9Unk63AB30D1Ev,,
+005c5a30,FUN_005c5a30,_ZN9Unk63AB4C12FUN_005c5a30EP12Unk63AB4CSubiiii,,
+005c5b88,FUN_005c5b88,_ZN9Unk63AB4C12FUN_005c5b88Eiiiii,,"slot 2 of the vtable at 0x63AB4C"
 005c5bc8,FUN_005c5bc8,,,
+005c5bcc,FUN_005c5bcc,_ZN9Unk63AB4C12FUN_005c5bccEiP15Unk63AB4CHeadert,,"slot 0 of the vtable at 0x63AB4C; allocates its entries recording Package.cpp:558"
 005c5c58,FUN_005c5c58,,,
 005c5f94,FUN_005c5f94,,,
+005c5f98,FUN_005c5f98,_ZN9Unk63AC50C1Ev,,"constructor of the 0x140-byte object at vtable 0x63AC50 (a UiWidget at 0x04)"
 005c6048,FUN_005c6048,,,
 005c604c,FUN_005c604c,,,
 005c611c,FUN_005c611c,,,
+005c62b0,FUN_005c62b0,_ZN9Unk63AD944ReadEPixPvj,,"slot 0 of the vtable at 0x63AD94: reads the range through the owner's file for its priority"
 005c6348,FUN_005c6348,,,
 005c6354,FUN_005c6354,,,
+005c67fc,FUN_005c67fc,_ZN9Unk63AE287SetSizeEx,,"slot 4 of the vtable at 0x63AE28"
+005c6844,FUN_005c6844,_ZN9Unk63AE2811SetPriorityEj,,"slot 6 of the vtable at 0x63AE28"
+005c68d4,FUN_005c68d4,_ZN9Unk63AE284ReadEPixPvj,,"slot 0 of the vtable at 0x63AE28"
+005c6ccc,FUN_005c6ccc,_ZN15Unk63AE28Client11SetPriorityEj,,"IPC command 0x080A0040 on a handle"
+005c6d34,FUN_005c6d34,_ZN15Unk63AE28Client4ReadEPixPvj,,"IPC command 0x080200C2 on a handle"
+005c6e18,FUN_005c6e18,_ZN15Unk63AE28Client7GetSizeEPx,,"IPC command 0x08040000 on a handle"
+005c6e50,FUN_005c6e50,_ZN15Unk63AE28Client7SetSizeEx,,"IPC command 0x08050080 on a handle"
 005c6fd0,FUN_005c6fd0,,,
 005c6fd4,FUN_005c6fd4,,,
 005c7130,FUN_005c7130,,,
@@ -5321,20 +5463,35 @@ vaddr,name,mangled,candidate,candidate_evidence
 005d0394,FUN_005d0394,,,
 005d03e4,FUN_005d03e4,,,
 005d0e28,FUN_005d0e28,,,
+005d0e64,FUN_005d0e64,_ZN9Unk5D0E6412FUN_005d0e64Eii,,
 005d1608,FUN_005d1608,,,
+005d160c,FUN_005d160c,_ZN9Unk63B1188vfunc_04EPvS0_,,"slot 1 of the vtable at 0x63B118: the listener's slot 3, else 0"
+005d1648,FUN_005d1648,_ZN9Unk63B1188vfunc_00EPvS0_S0_,,"slot 0 of the vtable at 0x63B118: the listener's slot 2"
+005d1d8c,Unk63B1C8_Read,_ZN9Unk63B1C84ReadEPvj,,
+005d1dc4,Unk63B1DC_Seek,_ZN9Unk63B1DC4SeekEii,,
 005d1df4,FUN_005d1df4,,,
 005d4030,FUN_005d4030,,,
+005d40dc,FUN_005d40dc,_ZN13Unk63B378Base12FUN_005d40dcEv,,"slot 7 of the vtables at 0x63B378 and 0x63B70C: steps three counters up to their limits"
 005d41d8,FUN_005d41d8,,,
 005d41dc,FUN_005d41dc,,,
+005d41ec,FUN_005d41ec,_ZN13Unk63B378Base12FUN_005d41ecEv,,
+005d4724,FUN_005d4724,_ZN9Unk63B2AC12FUN_005d4724Ev,,"slot 7 of the vtable at 0x63B2AC"
 005d4880,FUN_005d4880,,,
+005d4888,FUN_005d4888,_ZN9Unk63B2AC12FUN_005d4888Ev,,"slot 3 of the vtable at 0x63B2AC"
+005d4a44,FUN_005d4a44,_ZN9Unk19405C12FUN_005d4a44EPv,,
 005d4ad4,FUN_005d4ad4,,,
 005d4ae4,FUN_005d4ae4,,,
+005d4cb4,FUN_005d4cb4,_ZN9Unk63B31412FUN_005d4cb4Eii,,"slot 2 of the vtable at 0x63B314: seeks within the window, clamped"
+005d4d18,FUN_005d4d18,_ZN9Unk63B31412FUN_005d4d18Ev,,"slot 0 of the vtable at 0x63B314: releases the tagged handle at 0x34"
 005d508c,FUN_005d508c,,,
 005d50c4,FUN_005d50c4,,,
+005d5170,FUN_005d5170,_ZN9Unk63B37812FUN_005d5170Ev,,"slot 6 of the vtable at 0x63B378: moves the object to its place by priority in list1"
 005d51fc,FUN_005d51fc,,,
 005d5204,FUN_005d5204,,,
+005d53c0,FUN_005d53c0,_ZN9Unk63B37812FUN_005d53c0Ev,,"slot 1 of the vtable at 0x63B378: moves the object from list1 to list2"
 005d54e8,FUN_005d54e8,,,
 005d54ec,FUN_005d54ec,,,
+005d5650,FUN_005d5650,_ZN9Unk63B40812FUN_005d5650Eii,,"slot 2 of the vtable at 0x63B408: seeks in its buffer or passes the seek on"
 005d56c8,FUN_005d56c8,,,
 005d5718,FUN_005d5718,,,
 005d59b4,FUN_005d59b4,,,
@@ -5347,29 +5504,49 @@ vaddr,name,mangled,candidate,candidate_evidence
 005d787c,FUN_005d787c,,,
 005d7884,FUN_005d7884,,,
 005d7a04,FUN_005d7a04,,,
+005d7a0c,FUN_005d7a0c,,,"sets a flag on each node of a list (Unk63B564Node::SetFlag inlined)"
 005d7a6c,FUN_005d7a6c,,,
+005d7bc0,FUN_005d7bc0,,,
 005d7ec8,FUN_005d7ec8,,,
 005d7f94,FUN_005d7f94,,,
 005d8114,FUN_005d8114,,,
 005d811c,FUN_005d811c,,,
+005d84c0,FUN_005d84c0,_ZN13Unk63B344Item12FUN_005d84c0Ev,,"whether an item of 0x63B344's lists has finished"
+005d84dc,FUN_005d84dc,_ZN13Unk63B344Item12FUN_005d84dcEv,,"stops an item of 0x63B344's lists"
+005d84f4,FUN_005d84f4,_ZN9Unk63B56412FUN_005d84f4Ev,,"slot 0 of the vtable at 0x63B564: base init, then its own fields"
+005d8910,FUN_005d8910,_ZN9Unk63B56412FUN_005d8910Ev,,"slot 3 of the vtable at 0x63B564"
+005d8950,FUN_005d8950,_ZN9Unk63B56412FUN_005d8950Eb,,"slot 4 of the vtable at 0x63B564"
 005d898c,FUN_005d898c,,,
+005d8d3c,FUN_005d8d3c,_ZN9Unk63B5C412FUN_005d8d3cEv,,"slot 0 of the vtable at 0x63B5C4 (initialises the base of 0x63B564)"
 005d8da4,FUN_005d8da4,,,
+005d93dc,FUN_005d93dc,_ZN9Unk63B5FC12FUN_005d93dcEv,,"slot 3 of the vtable at 0x63B5FC"
+005d9454,FUN_005d9454,_ZN9Unk63B5FC12FUN_005d9454Eb,,"slot 4 of the vtable at 0x63B5FC"
+005d97cc,FUN_005d97cc,_ZN9Unk63B5FC12FUN_005d97ccEv,,"slot 1 of the vtable at 0x63B5FC"
+005d9ad0,FUN_005d9ad0,_ZN13Unk63B35CItem12FUN_005d9ad0Ev,,"whether an item of 0x63B35C's lists has finished"
+005d9aec,FUN_005d9aec,_ZN13Unk63B35CItem12FUN_005d9aecEv,,"stops an item of 0x63B35C's lists"
 005d9e10,FUN_005d9e10,,,
+005d9e84,FUN_005d9e84,_ZN9Unk63B65C12FUN_005d9e84Eb,,"slot 4 of the vtable at 0x63B65C"
 005d9ec4,FUN_005d9ec4,,,
+005da574,FUN_005da574,_ZN9Unk63B6C06CreateEPv,,"slot 0 of the vtable at 0x63B6C0: builds a 0x63B5E0 object in a block from the free list"
+005da5ac,FUN_005da5ac,_ZN9Unk63B6C07DestroyEP9Unk63B5E0,,"slot 1 of the vtable at 0x63B6C0: destroys the object and pushes its block"
 005daef8,FUN_005daef8,,,
+005dafcc,FUN_005dafcc,_ZN9Unk63B70C12FUN_005dafccEv,,"slot 6 of the vtable at 0x63B70C: as 0x63B378's"
 005db058,FUN_005db058,,,
 005db05c,FUN_005db05c,,,
 005db064,FUN_005db064,,,
+005db0dc,FUN_005db0dc,_ZN9Unk63B70C12FUN_005db0dcEv,,"slot 1 of the vtable at 0x63B70C: as 0x63B378's"
 005db20c,FUN_005db20c,,,
 005db210,FUN_005db210,,,
 005db214,FUN_005db214,,,
 005db6dc,FUN_005db6dc,,,
+005dc810,FUN_005dc810,_ZN13Unk63B768Base12FUN_005dc810Ev,,"slot 8 of the vtables at 0x63B768 and 0x63B9FC"
 005dc838,FUN_005dc838,,,
 005dc83c,FUN_005dc83c,,,
 005dca28,FUN_005dca28,,,
 005dca40,FUN_005dca40,,,
 005dcb20,FUN_005dcb20,,,
 005dcb24,FUN_005dcb24,,,
+005dcd40,FUN_005dcd40,_ZN9Unk63B76812FUN_005dcd40Ev,,"slot 5 of the vtable at 0x63B768: the object at 0x954's slot 0 with unk_950"
 005dd610,FUN_005dd610,,,
 005dd620,FUN_005dd620,,,
 005dde08,FUN_005dde08,,,
@@ -5395,33 +5572,68 @@ vaddr,name,mangled,candidate,candidate_evidence
 005dfa50,FUN_005dfa50,,,
 005dfc50,FUN_005dfc50,,,
 005dfc9c,FUN_005dfc9c,,,
+005dff04,FUN_005dff04,_ZN9Unk63B9E812FUN_005dff04EPv,,"slot 1 of the vtable at 0x63B9E8"
+005dff4c,FUN_005dff4c,_ZN9Unk63B9E812FUN_005dff4cEPv,,"slot 2 of the vtable at 0x63B9E8"
+005dff9c,FUN_005dff9c,_ZN9Unk63B9E812FUN_005dff9cEPv,,"slot 0 of the vtable at 0x63B9E8"
+005e0d38,FUN_005e0d38,_ZN9Unk63B9FC12FUN_005e0d38EP5Vec3f,,"slot 11 of the vtable at 0x63B9FC"
+005e0d54,FUN_005e0d54,_ZN9Unk63B9FC12FUN_005e0d54EP5Vec3f,,"slot 9 of the vtable at 0x63B9FC"
 005e1268,FUN_005e1268,,,
+005e1574,FUN_005e1574,_ZN9Unk63BA5012FUN_005e1574Eii,,"slot 2 of the vtable at 0x63BA50"
+005e15a0,FUN_005e15a0,_ZN9Unk63BA5012FUN_005e15a0Eii,,"slot 0 of the vtable at 0x63BA50; byte-identical to slot 1 (0x5E15CC)"
+005e15cc,FUN_005e15cc,_ZN9Unk63BA5012FUN_005e15ccEii,,"slot 1 of the vtable at 0x63BA50; byte-identical to slot 0 (0x5E15A0)"
 005e25d4,FUN_005e25d4,,,
 005e272c,FUN_005e272c,,,
 005e3734,FUN_005e3734,,,
 005e3980,FUN_005e3980,,,
+005e3a9c,FUN_005e3a9c,_ZN9Unk63BBB412FUN_005e3a9cEi,Unk63BBB4_ShowJoint,"slot 5 of the vtable at 0x63BBB4; ambiguous: 4 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
+005e4084,FUN_005e4084,_ZN9Unk63BBB412FUN_005e4084Ei,Unk63BBB4_HideJoint,"slot 6 of the vtable at 0x63BBB4; ambiguous: 4 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
+005e4eb0,FUN_005e4eb0,_ZN9Unk63BBB48vfunc_64EP14Unk63BBB4Shape,,"slot 25 of the vtable at 0x63BBB4"
+005e4f1c,FUN_005e4f1c,_ZN9Unk63BBB48vfunc_0CEv,,"slot 3 of the vtable at 0x63BBB4: FUN_005e4f24(this, 0)"
 005e4f24,FUN_005e4f24,,,
+005e5060,FUN_005e5060,_ZN9Unk63BBB48vfunc_58Ev,,"slot 22 of the vtable at 0x63BBB4"
 005e5260,FUN_005e5260,,,
+005e5678,FUN_005e5678,_ZN9Unk63BC308vfunc_0CEv,,"slot 3 of the vtable at 0x63BC30"
 005e5abc,FUN_005e5abc,,,
 005e5ac4,FUN_005e5ac4,,,
+005e5acc,FUN_005e5acc,_ZN9Unk63BBB48vfunc_28EP17Unk63BBB4Resource,,"slot 10 of the vtables at 0x63BBB4, 0x63BCE4 and 0x63BE00"
 005e5b00,FUN_005e5b00,,,
 005e5c64,FUN_005e5c64,,,
+005e6140,FUN_005e6140,_ZN9Unk63BC4C8vfunc_10Ev,,"slot 4 of the vtable at 0x63BC4C"
 005e6aec,FUN_005e6aec,,,
 005e7db4,FUN_005e7db4,,,
 005e7dc0,FUN_005e7dc0,,,
+005e8758,Unk63BC9C_vfunc_34,_ZN9Unk63BC9C8vfunc_34Ev,,
+005e8b64,FUN_005e8b64,_ZN9Unk63BC9C8vfunc_30Ev,Unk63BC9C_vfunc_30,"slot 12 of the vtable at 0x63BC9C; ambiguous: 2 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
+005e8b7c,Unk63BC9C_vfunc_2C,_ZN9Unk63BC9C8vfunc_2CEv,,
 005e94fc,FUN_005e94fc,,,
+005e95a4,FUN_005e95a4,_ZN9Unk63BCE48vfunc_2CEv,,"slot 11 of the vtable at 0x63BCE4"
+005e95b8,FUN_005e95b8,_ZN9Unk63BCE412FUN_005e95b8Ei,Unk63BCE4_ShowJoint,"slot 5 of the vtable at 0x63BCE4; ambiguous: 4 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
+005e9c60,FUN_005e9c60,_ZN9Unk63BCE412FUN_005e9c60Ei,Unk63BCE4_HideJoint,"slot 6 of the vtable at 0x63BCE4; ambiguous: 4 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
+005eabb0,FUN_005eabb0,_ZN9Unk63BCF012FUN_005eabb0EP14Unk63BBB4Shape,,"slot 19 of the vtable at 0x63BCF0: sets flag bits 2 and 3 from the resource header"
+005eac1c,FUN_005eac1c,_ZN9Unk63BCE48vfunc_0CEv,,"slot 3 of the vtable at 0x63BCE4: FUN_005eac24(this, 0)"
 005eac24,FUN_005eac24,,,
+005ead60,FUN_005ead60,_ZN9Unk63BCE48vfunc_4CEv,,"slot 19 of the vtable at 0x63BCE4"
+005ead98,FUN_005ead98,_ZN9Unk63BCE48vfunc_44Ev,,"slot 17 of the vtable at 0x63BCE4"
 005eae08,FUN_005eae08,,,
 005eaec0,FUN_005eaec0,,,
 005eb468,FUN_005eb468,,,
-005eba4c,FUN_005eba4c,,,
-005eba50,FUN_005eba50,,,
-005eba54,FUN_005eba54,,,
+005eb484,FUN_005eb484,_ZN9Unk63BDAC12FUN_005eb484Ev,,"calls this object's vtable +0x0C; byte-identical code also at 0x5EC1C8 and 0x60C2FC, inside other rows"
+005eb818,FUN_005eb818,_ZN9Unk63BDE48vfunc_04Ev,,"slot 1 of the vtables at 0x63BDE4, 0x63A7B8 and 0x63A7D4"
+005eba4c,FUN_005eba4c,_ZN9Unk63BDE48vfunc_00EiP4MtxFP5Vec3f,,"slot 0 of the vtable at 0x63BDE4: empty"
+005eba50,FUN_005eba50,_ZN9Unk63BDE48vfunc_08EiP4MtxF,,"slot 2 of the vtable at 0x63BDE4: empty"
+005eba54,FUN_005eba54,_ZN9Unk63BDE48vfunc_0CEv,,"slot 3 of the vtables at 0x63BDE4, 0x63A7B8 and 0x63A7D4: empty"
 005ebc94,FUN_005ebc94,,,
 005ebd64,FUN_005ebd64,,,
+005ebe04,FUN_005ebe04,_ZN9Unk63BE008vfunc_64EP14Unk63BBB4Shape,,"slot 25 of the vtable at 0x63BE00"
 005ebe70,FUN_005ebe70,,,
+005ebe74,FUN_005ebe74,_ZN9Unk63BE008vfunc_50Ev,,"slot 20 of the vtable at 0x63BE00"
 005ec03c,FUN_005ec03c,,,
+005ec048,FUN_005ec048,_ZN9Unk63BE8C8vfunc_34Ev,Unk63BE8C_vfunc_34,"slot 13 of the vtable at 0x63BE8C; ambiguous: a lone branch, the shape of 89 game functions, and no placed caller, table or literal pool, specific callee or location string names it"
+005ec04c,FUN_005ec04c,_ZN9Unk63BE8C8vfunc_3CEPvS0_i,,"slot 15 of the vtable at 0x63BE8C"
+005ec0e8,FUN_005ec0e8,_ZN9Unk63BE8C8vfunc_30Ev,Unk63BE8C_vfunc_30,"slot 12 of the vtable at 0x63BE8C; ambiguous: a lone branch, the shape of 89 game functions, and no placed caller, table or literal pool, specific callee or location string names it"
+005ec0ec,FUN_005ec0ec,_ZN9Unk63BE8C8vfunc_2CEv,Unk63BE8C_vfunc_2C,"slot 11 of the vtable at 0x63BE8C; ambiguous: a lone branch, the shape of 89 game functions, and no placed caller, table or literal pool, specific callee or location string names it"
 005ec1c4,FUN_005ec1c4,,,
+005ec2f4,FUN_005ec2f4,_ZN9Unk63BF0812FUN_005ec2f4EPvS0_,Unk63BF08_Construct,"slot 2 of the vtable at 0x63BF08: constructs a Unk63C018 in the memory it is given; no placed caller or table names it"
 005ec308,AnimPlayer_Step,_ZN10AnimPlayer4StepEv,,
 005ec400,AnimPlayer_SetSpeed,_ZN10AnimPlayer8SetSpeedEf,,
 005ec408,AnimPlayer_SetGroup,_ZN10AnimPlayer8SetGroupEh,,
@@ -5430,10 +5642,21 @@ vaddr,name,mangled,candidate,candidate_evidence
 005ec450,AnimPlayer_SetLoop,_ZN10AnimPlayer7SetLoopEh,,
 005ec458,AnimPlayer_Resume,_ZN10AnimPlayer6ResumeEv,,
 005ec464,AnimPlayer_DeletingDtor,_ZN10AnimPlayerD0Ev,,
+005ec4cc,FUN_005ec4cc,_ZN9Unk63BF7C8SetFrameEf,,"slot 6 of the vtable at 0x63BF7C"
+005ec4d4,FUN_005ec4d4,_ZN9Unk63BF7C12FUN_005ec4d4Ev,Unk63BF7C_ClampFrame,"wraps or holds a Unk63BF7C's frame; SetFrame (0x5EC4CC) falls into it and Step tail-calls it; inside config/us/functions.csv's row at 0x5EC4CC"
+005ec584,Unk63BF7C_Step,_ZN9Unk63BF7C4StepEv,,
 005ec5b4,FUN_005ec5b4,,,
+005ec6b4,Unk63BF7C_SetAnim,_ZN9Unk63BF7C7SetAnimEP17Unk63BF7CResource,,
+005ec70c,Unk63BF7C_Ctor,_ZN9Unk63BF7CC1EPv,,
 005ec750,FUN_005ec750,,,
+005ec754,FUN_005ec754,_ZN9Unk63BFB412FUN_005ec754EPvS0_,Unk63BFB4_Construct,"slot 2 of the vtable at 0x63BFB4: constructs an AnimPlayer in the memory it is given; no placed caller or table names it"
+005ec764,FUN_005ec764,_ZN9Unk63BFCC12FUN_005ec764EPvS0_,Unk63BFCC_Construct,"slot 2 of the vtable at 0x63BFCC: constructs a Unk63BF7C in the memory it is given; no placed caller or table names it"
 005ec9e8,FUN_005ec9e8,,,
+005ed96c,FUN_005ed96c,_ZN9Unk63BFF012FUN_005ed96cEP4MtxF,,"slot 4 of the vtable at 0x63BFF0"
+005ee0cc,Unk63C018_Ctor,_ZN9Unk63C018C1EPv,,
 005ee47c,FUN_005ee47c,_ZN9Unk63C03012FUN_005ee47cEP5Vec3f,Unk63C030_vfunc_24,"byte match with this counterpart; ambiguous: 0 zeldaret functions and 6 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
+005ee568,FUN_005ee568,_ZN9Unk63BD588vfunc_3CEPvS0_i,,"slot 15 of the vtable at 0x63BD58"
+005ee604,FUN_005ee604,_ZN9Unk63C03012FUN_005ee604Ei,,"called by slot 15 of the vtable at 0x63BD58 with this"
 005ee720,Unk63C030_vfunc_34,_ZN9Unk63C0308vfunc_34Ev,,
 005eea08,FUN_005eea08,_ZN9Unk63C03012FUN_005eea08EP16Unk63C030Visitor,Unk63C030_vfunc_08,"byte match with this counterpart; ambiguous: 0 zeldaret functions and 5 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 005eea20,Unk63C030_vfunc_30,_ZN9Unk63C0308vfunc_30Ev,,
@@ -5447,6 +5670,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 005ef198,Unk63C0C8_vfunc_28,_ZN9Unk63C0C88vfunc_28Ev,,
 005ef754,Unk63C104_Dtor,_ZN9Unk63C104D1Ev,,
 005efbc0,Unk63C114_vfunc_08,_ZN9Unk63C1148vfunc_08Ev,,
+005efcec,FUN_005efcec,,,
 005f0028,FUN_005f0028,_ZN9Unk63C128D1Ev,Unk63C128_Dtor,"ambiguous: 5 game functions share its code shape, and its vtable holds no other function"
 005f004c,FUN_005f004c,_ZN9Unk63C1388vfunc_1CEv,Unk63C138_vfunc_1C,"byte match with this counterpart; ambiguous: 0 zeldaret functions and 2 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 005f0098,Unk63C168_vfunc_08,_ZN9Unk63C1688vfunc_08E5Vec3f,,
@@ -5493,10 +5717,21 @@ vaddr,name,mangled,candidate,candidate_evidence
 005f3f04,Unk63C2B8_Dtor,_ZN9Unk63C2B8D1Ev,,
 005f3f2c,Unk63C2F0_vfunc_08,_ZN9Unk63C2F08vfunc_08E5Vec3f,,
 005f3f84,Unk63C2F0_vfunc_28,_ZN9Unk63C2F08vfunc_28Eii,,
+005f3fb4,FUN_005f3fb4,,,
 005f4020,Unk63C2F0_vfunc_14,_ZN9Unk63C2F08vfunc_14Ev,,
+005f40d8,FUN_005f40d8,,,
 005f4120,FUN_005f4120,_ZN9Unk63C2F08vfunc_20Ev,,
+005f4320,FUN_005f4320,,,
+005f4370,FUN_005f4370,,,
+005f43bc,FUN_005f43bc,_ZN9Unk63A4788vfunc_28EP15UiScreenContext,,
+005f43d8,FUN_005f43d8,,,
+005f4424,FUN_005f4424,,,
 005f445c,FUN_005f445c,,,
 005f44b4,Unk63C2F0_vfunc_1C,_ZN9Unk63C2F08vfunc_1CEv,,
+005f4a9c,FUN_005f4a9c,,,
+005f4c68,FUN_005f4c68,,,
+005f4c94,FUN_005f4c94,,,
+005f4ca0,FUN_005f4ca0,,,
 005f502c,Unk63C2F0_vfunc_0C,_ZN9Unk63C2F08vfunc_0CEv,,
 005f5054,Unk63C2F0_Dtor,_ZN9Unk63C2F0D1Ev,,
 005f507c,Unk63C328_vfunc_08,_ZN9Unk63C3288vfunc_08E5Vec3f,,
@@ -5551,6 +5786,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 005f88e8,Unk63C568_Dtor,_ZN9Unk63C568D1Ev,,
 005f88ec,Unk63C598_vfunc_08,_ZN9Unk63C5988vfunc_08E5Vec3f,,
 005f8934,FUN_005f8934,,,
+005f8940,FUN_005f8940,,,
 005f899c,Unk63C598_vfunc_1C,_ZN9Unk63C5988vfunc_1CEv,,
 005f8aec,Unk63C598_Dtor,_ZN9Unk63C598D1Ev,,
 005f8d7c,FUN_005f8d7c,,,
@@ -5594,7 +5830,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 005fd7fc,Unk63C814_vfunc_24,_ZN9Unk63C8148vfunc_24EPv,,
 005fd854,Unk63C168_vfunc_0C,_ZN9Unk63C1688vfunc_0CEv,,
 005fd858,Unk63C814_vfunc_0C,_ZN9Unk63C8148vfunc_0CEv,,
-005fd870,FUN_005fd870,,,
+005fd870,FUN_005fd870,_ZN9Unk63C814C1Ev,Unk63C814_Ctor,"byte match with this counterpart; ambiguous: 0 zeldaret functions and 3 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 005fd894,Unk63C814_Dtor,_ZN9Unk63C814D1Ev,,
 005fdccc,TextElement_AddGlyph,,,
 005fe4b4,TextElement_Print,,,
@@ -5660,6 +5896,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00603bc8,Unk63CF48_vfunc_1C,_ZN9Unk63CF488vfunc_1CEv,,
 00603c14,Unk63CF48_Dtor,_ZN9Unk63CF48D1Ev,,
 00603c3c,FUN_00603c3c,,,
+00603c40,FUN_00603c40,,,
 00603c54,FUN_00603c54,,,
 0060408c,FUN_0060408c,,,
 00604090,FUN_00604090,,,
@@ -5767,23 +6004,43 @@ vaddr,name,mangled,candidate,candidate_evidence
 00609e5c,FUN_00609e5c,,,
 00609e60,SkelAnime_SetFaceAnimations,,,
 0060a4b8,FUN_0060a4b8,,,
+0060a548,FUN_0060a548,,,"slot 28 of the Items screen's vtable (0x639EE4): a cell's size"
+0060a570,FUN_0060a570,,,"slot 19 of the Items screen's vtable (0x639EE4): a cell's place, cellPos[row][column]"
+0060a588,FUN_0060a588,,,"slot 29 of the Items screen's vtable (0x639EE4): SaveData.itemGrid[row][column]"
+0060a5a8,FUN_0060a5a8,,,"slot 30 of the Items screen's vtable (0x639EE4): slot 29's grid byte"
+0060a5b4,FUN_0060a5b4,,,"slot 28 of the Masks screen's vtable (0x639F94): a cell's size"
+0060a5e0,FUN_0060a5e0,,,"slot 19 of the Masks screen's vtable (0x639F94): a cell's place, cellPos[row][column]"
+0060a5fc,FUN_0060a5fc,,,"slot 29 of the Masks screen's vtable (0x639F94): SaveData.maskGrid[row][column]"
+0060a61c,FUN_0060a61c,,,"slot 30 of the Masks screen's vtable (0x639F94): slot 29's grid byte plus 24"
 0060a638,FUN_0060a638,,,
 0060a650,FUN_0060a650,_ZN9Unk63A19C8vfunc_24Ev,,
 0060a660,FUN_0060a660,_ZN9Unk63A19C8vfunc_28Ev,,
 0060a670,FUN_0060a670,,,
+0060a678,FUN_0060a678,,,"slot 3 of the vtable at 0x63A1E4: the archive file at an index, or NULL"
 0060a68c,FUN_0060a68c,,,
 0060a694,FUN_0060a694,,,
 0060a6f8,FUN_0060a6f8,,ZARInfo_FUN_003532c0,"byte match with this counterpart; ambiguous: the count-test shape is shared with the other ZARInfo getters, and no placed caller, table or literal pool, specific callee or location string names it"
+0060a8c8,FUN_0060a8c8,_ZN9Unk63A5D08vfunc_4CEii,,"slot 19 of the vtable at 0x63A5D0: a cell's position"
+0060a8e0,FUN_0060a8e0,_ZN9Unk63A6508vfunc_4CEii,,"slot 19 of the vtable at 0x63A650: a cell's position"
 0060ad1c,FUN_0060ad1c,,,
+0060ad28,FUN_0060ad28,_ZN9Unk63AAE812FUN_0060ad28EPv,,"slot 0 of the vtable at 0x63AAE8: returns 0x13C, the size of a UiWidget; a mov-and-return many functions share"
+0060ad30,FUN_0060ad30,_ZN9Unk63AAFC12FUN_0060ad30EPv,Unk63AAFC_GetSize,"slot 0 of the vtable at 0x63AAFC: returns 364, the size of a Unk63AB30; a mov-and-return many functions share"
+0060aebc,FUN_0060aebc,_ZN9Unk63ABB012FUN_0060aebcEii,,"slot 1 of the vtable at 0x63ABB0"
+0060aee4,FUN_0060aee4,_ZN9Unk63ABB012FUN_0060aee4Ei,,"slot 0 of the vtable at 0x63ABB0"
+0060af1c,FUN_0060af1c,_ZN9Unk63AD947GetSizeEPx,,"slot 3 of the vtable at 0x63AD94: end less start"
+0060af6c,FUN_0060af6c,_ZN9Unk63AE287GetSizeEPx,,"slot 3 of the vtable at 0x63AE28"
+0060af8c,FUN_0060af8c,_ZN9Unk63AE289GetHandleEv,,"the file's handle, asserted set"
 0060b9e4,FUN_0060b9e4,,,
 0060b9ec,FUN_0060b9ec,,,
 0060b9f4,FUN_0060b9f4,,,
 0060b9fc,FUN_0060b9fc,,,
 0060bb38,FUN_0060bb38,,,
+0060bb44,FUN_0060bb44,_ZN9Unk63B2AC12FUN_0060bb44Ev,,"slot 2 of the vtable at 0x63B2AC"
 0060bb5c,FUN_0060bb5c,,,
 0060bb78,FUN_0060bb78,,,
 0060bb80,FUN_0060bb80,,,
 0060bb88,FUN_0060bb88,,,
+0060bb90,FUN_0060bb90,_ZN9Unk63B37812FUN_0060bb90Ev,,"slot 2 of the vtable at 0x63B378: unk_11D, or unk_98 and unk_288 at least 3"
 0060bbc4,FUN_0060bbc4,,,
 0060bbec,FUN_0060bbec,,,
 0060bbf8,FUN_0060bbf8,,,
@@ -5796,9 +6053,12 @@ vaddr,name,mangled,candidate,candidate_evidence
 0060c718,FUN_0060c718,,,
 0060c724,FUN_0060c724,,,
 0060c940,FUN_0060c940,,,
+0060e1e8,FUN_0060e1e8,_ZN9Unk63B6F08vfunc_04EPviiii,,"slot 1 of the vtable at 0x63B6F0: passes its arguments to FUN_005d7bc0"
 0060e9e8,FUN_0060e9e8,,,
 0060ed70,FUN_0060ed70,,,
+0060eda8,FUN_0060eda8,_ZN9Unk63B70C12FUN_0060eda8Ev,,"slot 2 of the vtable at 0x63B70C: unk_11D, or unk_98 and unk_1C0 at least 3"
 0060eddc,FUN_0060eddc,,,
+0060f008,FUN_0060f008,_ZN13Unk63B768Base12FUN_0060f008Ev,,"slot 7 of the vtables at 0x63B768 and 0x63B9FC"
 0060fb0c,FUN_0060fb0c,,,
 0060fb14,FUN_0060fb14,,,
 0060fb1c,FUN_0060fb1c,,,
@@ -5806,9 +6066,14 @@ vaddr,name,mangled,candidate,candidate_evidence
 0060fb2c,FUN_0060fb2c,,,
 006106e4,FUN_006106e4,,,
 006106f4,FUN_006106f4,,,
+006106fc,FUN_006106fc,_ZN9Unk63BBB412FUN_006106fcEi,Unk63BBB4_IsJointShown,"slot 7 of the vtable at 0x63BBB4; ambiguous: 2 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
+006107ac,FUN_006107ac,_ZN9Unk63BE0C12FUN_006107acEv,,
 00610800,FUN_00610800,,,
 00610808,FUN_00610808,,,
-00610858,FUN_00610858,,,
+00610858,FUN_00610858,_ZN9Unk63BCE412FUN_00610858Ev,,"slot 8 of the vtable at 0x63BCE4"
+00610860,FUN_00610860,_ZN9Unk63BCE412FUN_00610860Ei,Unk63BCE4_IsJointShown,"slot 7 of the vtable at 0x63BCE4; ambiguous: 2 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
+00610878,FUN_00610878,_ZN9Unk63BCF012FUN_00610878Ev,,"slot 21 of the vtable at 0x63BCF0: the size of its buffers"
+00610980,FUN_00610980,_ZN9Unk63BE0C12FUN_00610980Ev,,"slot 14 of the vtable at 0x63BE0C"
 006109ac,FUN_006109ac,,,
 006109b4,FUN_006109b4,,,
 006109bc,FUN_006109bc,_ZN10AnimPlayer12FUN_006109bcEv,AnimPlayer_GetAnim,"slot 19 of AnimPlayer's vtable (0x63BF20; returns `anim`); an 8-byte getter whose code shape many game functions share, so the name waits for the vtable to be placed (docs/grezzo_classes.md)"
@@ -5943,6 +6208,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00614420,FUN_00614420,,,
 006144d8,FUN_006144d8,,,
 006150c4,FUN_006150c4,,,
+006152b4,FUN_006152b4,_ZN9Unk63A99412FUN_006152b4EP15Unk63A994Windowi,,"slot 0 of the vtable at 0x63A994"
 006154b4,FUN_006154b4,,,
 006154b8,FUN_006154b8,,,
 00615574,FUN_00615574,,,
@@ -5989,3 +6255,5 @@ vaddr,name,mangled,candidate,candidate_evidence
 0061c1bc,FUN_0061c1bc,,,
 0061c1fc,FUN_0061c1fc,,,
 0061c3a4,FUN_0061c3a4,,,
+0061c3bc,FUN_0061c3bc,_ZN9Unk63B34412FUN_0061c3bcEv,,"slot 0 of the vtable at 0x63B344"
+0061c420,FUN_0061c420,_ZN9Unk63B35C12FUN_0061c420Ev,,"slot 0 of the vtable at 0x63B35C"

@@ -3,7 +3,8 @@
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_Boss_07/z_boss_07.c.
  * Function bodies as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's:
  * Boss07_Incarnation_SpawnDust sets accel.y before accel.x and accel.z (mm sets it after them), and its dust
- * colors are file-level statics (mm's are function-local).
+ * colors are file-level statics (mm's are function-local); Boss07_Wrath_SetupIdle scales a given idle timer by 3/2
+ * for 30 frames a second, rounded.
  */
 #include "game/actors/Boss_07/z_boss_07.h"
 
@@ -42,5 +43,18 @@ void Boss07_Incarnation_SpawnDust(Boss07* self, PlayState* play, u8 dustSpawnFra
                           Rand_ZeroFloat(150.0f) + 350.0f, 10, Rand_ZeroFloat(5.0f) + 14.0f);
         }
     }
+}
+
+void Boss07_Wrath_SetupIdle(Boss07* self, PlayState* play, s16 idleTimer) {
+    self->actionFunc = Boss07_Wrath_Idle;
+    Animation_MorphToLoop(&self->skelAnime, gMajorasWrathIdleAnim, -10.0f);
+
+    if (idleTimer != 0) {
+        self->timers[0] = idleTimer * 3.0f / 2.0f + 0.5f;
+    } else {
+        self->timers[0] = Rand_ZeroFloat(30.0f) * 3.0f / 2.0f + 0.5f;
+    }
+
+    self->actor.flags |= ACTOR_FLAG_ATTENTION_ENABLED;
 }
 }

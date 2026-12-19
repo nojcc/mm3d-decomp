@@ -38,3 +38,67 @@ void FUN_0059edd8(ItemScreen* self, UiScreenContext* context) {
     }
 }
 #endif
+
+void FUN_0060a548(ItemScreen* self, s32 column, s32 row, f32* width, f32* height) {
+    *width = (column == 5) ? 50.0f : 48.0f;
+    *height = 48.0f;
+}
+
+u8 FUN_0060a588(ItemScreen* self, s32 column, s32 row) {
+    return gCommonData.save.itemGrid[row][column];
+}
+
+Vec3f* FUN_0060a570(ItemsScreen* self, s32 column, s32 row) {
+    return &self->cellPos[row][column];
+}
+
+u8 FUN_0060a5a8(ItemsScreen* self, s32 column, s32 row) {
+    return self->vtable->getGridItem(self, column, row);
+}
+
+u8 FUN_00200e48(ItemScreen* self, s32 slot) {
+    return Inventory_GetSlotItem(slot);
+}
+
+s32 FUN_0059e30c(ItemScreen* self, UiLayout* layout, s32* column, s32* row) {
+    s32 i;
+
+    for (i = 0; i < 20; i++) {
+        if (self->cells[i] == layout) {
+            if (column != NULL) {
+                *column = i % 5;
+            }
+            if (row != NULL) {
+                *row = i / 5;
+            }
+            return true;
+        }
+    }
+    if (FUN_005c2250(self, layout, row)) {
+        if (column != NULL) {
+            *column = 5;
+        }
+        return true;
+    }
+    return false;
+}
+
+#ifdef NON_MATCHING
+// 7 words off: the game loads the grid byte before the slot's function pointer, as a C++ virtual call evaluates its
+// argument first; through ItemScreen's C vtable armcc loads the pointer first.
+s32 FUN_0059e4d4(ItemScreen* self, s32 item, s32* column, s32* row) {
+    s32 r;
+    s32 c;
+
+    for (r = 0; r < 4; r++) {
+        for (c = 0; c < 5; c++) {
+            if (self->vtable->getSlotItem(self, gCommonData.save.itemGrid[r][c]) == item) {
+                *column = c;
+                *row = r;
+                return true;
+            }
+        }
+    }
+    return false;
+}
+#endif

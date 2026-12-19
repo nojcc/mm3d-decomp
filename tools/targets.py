@@ -167,13 +167,14 @@ class Targets:
             units.append(("%stext_%06x" % (prefix, start), None, None, ranges[start, cat]))
         return units
 
-    @staticmethod
-    def unit_category(name):
-        """The progress category of a unit: asm/<category>/... for the library and the SDK."""
+    def unit_category(self, name, addrs=()):
+        """The progress category of a unit: asm/<category>/... for the library and the SDK, and for a source file the
+        category its functions share (nn::fs's file class in src/game/grezzo/class_0063ae28.cpp is the SDK's)."""
         parts = name.split("/")
         if parts[0] == "asm" and len(parts) == 3:
             return parts[1]
-        return "game"
+        cats = {self.categories.get(a, "game") for a in addrs}
+        return cats.pop() if len(cats) == 1 else "game"
 
     def write(self, c_units, build_dir, assemble):
         """Write and assemble each unit's target; return objdiff.json's unit list. A target whose assembly text is
@@ -205,7 +206,7 @@ class Targets:
             unit = {"name": name, "target_path": os.path.relpath(o_path, self.root)}
             if base_obj:
                 unit["base_path"] = os.path.relpath(base_obj, self.root)
-            meta = {"progress_categories": [self.unit_category(name)], "auto_generated": src is None}
+            meta = {"progress_categories": [self.unit_category(name, addrs)], "auto_generated": src is None}
             if src:
                 meta["source_path"] = os.path.relpath(src, self.root)
             unit["metadata"] = meta

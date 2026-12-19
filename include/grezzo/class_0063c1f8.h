@@ -11,6 +11,13 @@ struct Unk63C1F8 : Unk63C814 {
     virtual void vfunc_0C();        // [3] 0x5F330C
     virtual void vfunc_1C();        // [7] 0x5F32B8
     virtual void vfunc_20();        // [8] 0x5F32B4
+
+    /* 0x170 */ void* player;
+    /* 0x174 */ void* anims[2];
 };
+
+extern "C" {
+extern const char* D_0065655C[]; // "in_background_anim", "out_background_anim"
+}
 
 #endif

@@ -26,6 +26,16 @@ struct Unk63C030Visitor {
     virtual void vfunc_10(Unk63C030* obj);
 };
 
+// What the object at +0x90 points to first.
+struct Unk63C030ModelInfo {
+    /* 0x00 */ char unk_00[0x14];
+    /* 0x14 */ s32 maxLevel; // 0 means 4
+};
+
+struct Unk63C030Model {
+    /* 0x00 */ Unk63C030ModelInfo* info;
+};
+
 // Slots in order. The destructor (slot 0, 0x5EED1C) is the key function and is not defined in
 // this header's user yet, so the vtable is not emitted.
 struct Unk63C030 {
@@ -46,6 +56,7 @@ struct Unk63C030 {
     // Not slots of this vtable. 0x5EED7C and 0x5EED3C sit in the base vtable at 0x63C094.
     void FUN_005eed7c(Unk63C030Visitor* visitor); // 0x5EED7C
     void buildScaled();                           // 0x5EED3C
+    void FUN_005ee604(s32 level);                 // 0x5EE604: sets level if the model allows it
 
     /* 0x04 */ char unk_04[0x8];
     /* 0x0C */ Vec3f unk_0C;
@@ -53,13 +64,14 @@ struct Unk63C030 {
     /* 0x48 */ MtxF unk_48;
     /* 0x78 */ Vec3f unk_78;
     /* 0x84 */ Vec3f unk_84;
-    /* 0x90 */ char unk_90[4];
+    /* 0x90 */ Unk63C030Model* unk_90;
     /* 0x94 */ Unk63C030Child* unk_94;
     /* 0x98 */ Vec3f unk_98; // three words copied through core registers
     /* 0xA4 */ MtxF unk_A4;
     /* 0xD4 */ MtxF unk_D4;
     /* 0x104 */ MtxF unk_104;
-    /* 0x134 */ char unk_134[0x114];
+    /* 0x134 */ char unk_134[0x110];
+    /* 0x244 */ s32 level; // Unk63BC9C::vfunc_30 runs this class's only while it is not 0; FUN_005ee604 sets it
     /* 0x248 */ u32 unk_248;
 };
 

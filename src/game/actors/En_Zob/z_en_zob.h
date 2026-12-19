@@ -28,12 +28,14 @@ typedef enum EnZobAnimation {
 
 typedef struct EnZob {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x918];
+    /* 0x1F8 */ char unk_1F8[0x4];
+    /* 0x1FC */ SkelAnime skelAnime;
+    /* 0x284 */ char unk_284[0x88C];
     /* 0xB10 */ ColliderCylinder collider;
     /* 0xB68 */ u16 unk_2F4; // mm's name
     /* 0xB6A */ Vec3s headRot;
     /* 0xB70 */ Vec3s torsoRot;
-    /* 0xB76 */ char unk_B76[0x2];
+    /* 0xB76 */ s16 animIndex;
     /* 0xB78 */ s16 unk_304; // mm's name
     /* 0xB7A */ s16 csIdList[4];
     /* 0xB82 */ s16 csIdIndex;

@@ -113,6 +113,23 @@ typedef struct MtxF {
     /* 0x00 */ f32 mf[3][4];
 } MtxF; // size = 0x30
 
+// One entry of the 256-entry table Math_SinU and Math_CosU read (0x62F680), for the angle's top byte: the sine
+// and cosine there, and the step each takes per unit of the angle's low byte over 256.
+typedef struct SinCosEntry {
+    /* 0x0 */ f32 sin;
+    /* 0x4 */ f32 cos;
+    /* 0x8 */ f32 sinStep;
+    /* 0xC */ f32 cosStep;
+} SinCosEntry; // size = 0x10
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+extern SinCosEntry D_0062F680[]; // 0x62F680: the sine and cosine table (Math_SinU, Math_CosU)
+#ifdef __cplusplus
+}
+#endif
+
 #define MTXMODE_NEW 0   // mm's: a matrix function's mode that starts from the identity
 #define MTXMODE_APPLY 1 // mm's: a matrix function's mode that applies to the matrix
 

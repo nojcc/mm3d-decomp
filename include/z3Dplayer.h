@@ -12,6 +12,7 @@
 #define PLAYER_FORM_DEKU 3
 #define PLAYER_FORM_HUMAN 4
 #define PLAYER_BODYPART_WAIST 0 // FUN_0022323c's index, as mm's bodyPartsPos
+#define PLAYER_BODYPART_MAX 18  // mm's
 #define PLAYER_BODYPART_HEAD 7
 // Player.doorType: the door the player stands at; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64player.h.
 #define PLAYER_DOORTYPE_TALKING -1
@@ -32,10 +33,12 @@
 #define PLAYER_VIEW_MODE 0x11DF1     // u8, PLAYER_VIEW_* (docs/hud.md "The view icon")
 #define PLAYER_VIEW_NONE 0
 #define PLAYER_VIEW_FIRST_PERSON 1
+#define PLAYER_VIEW_5 5              // mm's PLAYER_UNKAA5_5: Player_InCsMode counts it as a cutscene
 #define PLAYER_LOOK_BASE 0x125B8     // s16[3]: focus.rot at the last motion reset
 #define PLAYER_LOOK_FLAGS 0x129BC    // u32, PLAYER_LOOK_*
 #define PLAYER_LOOK_GYRO 0x1         // the gyroscope sets focus.rot; stays set after the look ends
 #define PLAYER_LOOK_FIRST_PERSON 0x2 // the player's draw sets it each frame the view is first person
+#define PLAYER_LOOK_200 0x200        // FUN_0046bf94 sets it
 #define PLAYER_PAD 0x129CC           // pointer to the pad state the player reads
 
 // The mask the player wears (Player_GetMask); from zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
@@ -74,6 +77,8 @@ typedef enum PlayerMask {
 // commit c632c7afa7c1, include/z64player.h, as far as it is used.
 #define PLAYER_IA_MINUS1 -1
 #define PLAYER_IA_NONE 0
+#define PLAYER_IA_SWORD_TWO_HANDED 6
+#define PLAYER_IA_DEKU_STICK 7
 // mm's PLAYER_IA_LETTER_TO_KAFEI (0x2D) and PLAYER_IA_LETTER_MAMA (0x33), two higher.
 #define PLAYER_IA_LETTER_TO_KAFEI 0x2F
 #define PLAYER_IA_LETTER_MAMA 0x35
@@ -86,6 +91,7 @@ typedef enum PlayerMask {
 #define PLAYER_IA_BOTTLE_EMPTY 0x15
 #define PLAYER_IA_BOTTLE_GOLD_DUST 0x1B
 
+#define PLAYER_MODELGROUP_1 1
 #define PLAYER_MODELGROUP_DEFAULT 3 // FUN_0020a72c's model group, as mm's func_80A87880 passes it
 
 // A path Player_UpdateOverrideInput walks the player along.
@@ -128,25 +134,31 @@ typedef struct PlayerOverrideInputEntry {
 #define PLAYER_STATE1_CHARGING_SPIN_ATTACK (1 << 12)
 #define PLAYER_STATE1_2000 (1 << 13)
 #define PLAYER_STATE1_4000 (1 << 14)
+#define PLAYER_STATE1_FRIENDLY_ACTOR_FOCUS (1 << 16)
+#define PLAYER_STATE1_PARALLEL (1 << 17)
 #define PLAYER_STATE1_40000 (1 << 18)
 #define PLAYER_STATE1_80000 (1 << 19)
 #define PLAYER_STATE1_200 (1 << 9)
 #define PLAYER_STATE1_400 (1 << 10)
 #define PLAYER_STATE1_100000 (1 << 20)
 #define PLAYER_STATE1_200000 (1 << 21)
+#define PLAYER_STATE1_400000 (1 << 22)
 #define PLAYER_STATE1_800000 (1 << 23)
 #define PLAYER_STATE1_8000000 (1 << 27)
 #define PLAYER_STATE1_10000000 (1 << 28)
 #define PLAYER_STATE1_20000000 (1 << 29)
+#define PLAYER_STATE1_LOCK_ON_FORCED_TO_RELEASE (1 << 30)
 #define PLAYER_STATE1_80000000 (1 << 31)
 
 #define PLAYER_BOOTS_ZORA_UNDERWATER 5 // Player.currentBoots; from zeldaret/mm's PlayerBoots
 #define PLAYER_STATE2_1 (1 << 0)
 #define PLAYER_STATE2_10 (1 << 4)
+#define PLAYER_STATE2_40 (1 << 6)
 #define PLAYER_STATE2_80 (1 << 7)
 #define PLAYER_STATE2_40000 (1 << 18)
 #define PLAYER_STATE2_USING_OCARINA (1 << 27)
 #define PLAYER_STATE2_20000000 (1 << 29)
+#define PLAYER_STATE3_80 (1 << 7)
 #define PLAYER_STATE3_100 (1 << 8)
 #define PLAYER_STATE3_200 (1 << 9)
 #define PLAYER_STATE3_400 (1 << 10)
@@ -163,10 +175,38 @@ typedef struct PlayerOverrideInputEntry {
 #define PLAYER_START_MODE_F 15
 #define PLAYER_PARAMS(startBgCamIndex, initMode) ((startBgCamIndex & 0xFF) | ((initMode & 0xF) << 8))
 
+// From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64player.h: PlayerModelAnimType's count.
+#define PLAYER_ANIMTYPE_DEFAULT 0
+#define PLAYER_ANIMTYPE_2 2
+#define PLAYER_ANIMTYPE_MAX 6
+
+// From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64player.h: PlayerModelType, the ones read so far.
+#define PLAYER_MODELTYPE_RH_SHIELD 8
+#define PLAYER_MODELTYPE_SHEATH_12 12
+#define PLAYER_MODELTYPE_SHEATH_13 13
+#define PLAYER_MODELTYPE_SHEATH_14 14
+#define PLAYER_MODELTYPE_SHEATH_15 15
+
+// From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64player.h: PlayerModelIndices.
+typedef struct PlayerModelIndices {
+    /* 0x0 */ u8 modelAnimType; // PLAYER_ANIMTYPE_*
+    /* 0x1 */ u8 leftHandType;  // PLAYER_MODELTYPE_*
+    /* 0x2 */ u8 rightHandType; // PLAYER_MODELTYPE_*
+    /* 0x3 */ u8 sheathType;    // PLAYER_MODELTYPE_*
+    /* 0x4 */ u8 waistType;     // PLAYER_MODELTYPE_*
+} PlayerModelIndices;           // size = 0x5
+
 // From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64player.h: PlayerShield.
 #define PLAYER_SHIELD_NONE 0
 #define PLAYER_SHIELD_HEROS_SHIELD 1
 #define PLAYER_SHIELD_MIRROR_SHIELD 2
+
+// From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64player.h: PlayerAgeProperties, as far as it is known.
+// MM3D's voiceSfxIdOffset is a word (Player_AnimSfx_PlayVoice reads it with LDR).
+typedef struct PlayerAgeProperties {
+    /* 0x00 */ char unk_00[0xF8];
+    /* 0xF8 */ s32 voiceSfxIdOffset;
+} PlayerAgeProperties;
 
 // The player actor, as far as it is known; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64player.h.
 // The offsets are MM3D's, from the functions that read each field.
@@ -180,9 +220,20 @@ typedef struct Player {
     /* 0x1FD */ char unk_1FD[0x1];
     /* 0x1FE */ s8 itemAction;          // PLAYER_IA_*
     /* 0x1FF */ uint8_t transformation; // PLAYER_FORM_*
-    /* 0x200 */ char unk_200[0xB];
-    /* 0x20B */ u8 currentMask; // PLAYER_MASK_*
-    /* 0x20C */ char unk_20C[0x128];
+    /* 0x200 */ char unk_200[0x4];
+    /* 0x204 */ u8 modelGroup; // PLAYER_MODELGROUP_*
+    /* 0x205 */ char unk_205[0x2];
+    /* 0x207 */ u8 modelAnimType; // PLAYER_ANIMTYPE_*
+    /* 0x208 */ u8 leftHandType;  // PLAYER_MODELTYPE_*
+    /* 0x209 */ u8 rightHandType; // PLAYER_MODELTYPE_*
+    /* 0x20A */ u8 sheathType;    // PLAYER_MODELTYPE_*
+    /* 0x20B */ u8 currentMask;   // PLAYER_MASK_*
+    /* 0x20C */ char unk_20C[0x4];
+    /* 0x210 */ void** rightHandDLists;
+    /* 0x214 */ void** leftHandDLists;
+    /* 0x218 */ void** sheathDLists;
+    /* 0x21C */ void** waistDLists;
+    /* 0x220 */ char unk_220[0x114];
     /* 0x334 */ SkelAnime skelAnime;
     /* 0x3BC */ char unk_3BC[0x528];
     /* 0x8E4 */ Actor* heldActor;
@@ -210,7 +261,8 @@ typedef struct Player {
     /* 0x9BC */ ColliderCylinder cylinder; // EnWallmas_Drop reads dim.height
     /* 0xA14 */ char unk_A14[0x3E8];
     /* 0xDFC */ Actor* focusActor; // the actor locked on to
-    /* 0xE00 */ char unk_E00[0x10FB0];
+    /* 0xE00 */ char unk_E00[0x10FAC];
+    /* 0x11DAC */ PlayerAgeProperties* ageProperties;
     /* 0x11DB0 */ u32 stateFlags1; // PLAYER_STATE1_*
     /* 0x11DB4 */ u32 stateFlags2; // PLAYER_STATE2_*
     /* 0x11DB8 */ u32 stateFlags3; // PLAYER_STATE3_*
@@ -225,14 +277,17 @@ typedef struct Player {
     /* 0x11DDC */ f32 ocarinaInteractionDistance;
     /* 0x11DE0 */ char unk_11DE0[0xC];
     /* 0x11DEC */ f32 closestSecretDistSq;
-    /* 0x11DF0 */ char unk_11DF0[0x2C];
+    /* 0x11DF0 */ char unk_11DF0[0x1];
+    /* 0x11DF1 */ u8 viewMode; // PLAYER_VIEW_* (PLAYER_VIEW_MODE); mm's unk_AA5
+    /* 0x11DF2 */ char unk_11DF2[0x2A];
     /* 0x11E1C */ f32 unk_AC0; // mm's name (ObjKendoKanban_Settled sets it)
     /* 0x11E20 */ char unk_11E20[0xC];
     /* 0x11E2C */ u16 unk_ACC; // mm's unk_ACC (func_800B7128 reads a halfword)
     /* 0x11E2E */ char unk_11E2E[0x2];
     /* 0x11E30 */ f32 speedXZ;
     /* 0x11E34 */ s16 yaw; // what DynaPolyActor_TransformCarriedActor turns with a rotating platform
-    /* 0x11E36 */ char unk_11E36[0x4];
+    /* 0x11E36 */ s16 parallelYaw;
+    /* 0x11E38 */ char unk_11E38[0x2];
     /* 0x11E3A */ s8 meleeWeaponAnimation; // PLAYER_MWA_*; the game reads it signed (LDRSB), as mm declares it
     /* 0x11E3B */ s8 meleeWeaponState;
     /* 0x11E3C */ char unk_11E3C[0x10];
@@ -258,10 +313,17 @@ typedef struct Player {
     /* 0x11EEC */ char unk_11EEC[0xE8];
     /* 0x11FD4 */ MtxF shieldMf;
     /* 0x12004 */ char unk_12004[0x4C];
-    /* 0x12050 */ u8 unk_D57; // mm's (func_800BC270)
-    /* 0x12051 */ char unk_12051[0xB];
+    /* 0x12050 */ u8 unk_D57;   // mm's (func_800BC270)
+    /* 0x12051 */ u8 unk_12051; // 4 with a sword on B lets FUN_0020ba34 hold
+    /* 0x12052 */ char unk_12052[0xA];
     /* 0x1205C */ s8 invincibilityTimer;
     /* 0x1205D */ char unk_1205D[0x3];
-} Player;
+    /* 0x12060 */ char unk_12060[0x95C];
+    /* 0x129BC */ u32 lookFlags; // PLAYER_LOOK_* (PLAYER_LOOK_FLAGS)
+    /* 0x129C0 */ char unk_129C0[0x22C];
+    // mm's (PLAYER_BODYPART_MAX of them); FUN_0022323c returns one. Only 17 fit before EnTest3's own fields at 0x12CB8,
+    // and Goht's flashes pick one of 17 where mm picks one of 18.
+    /* 0x12BEC */ Vec3f bodyPartsPos[PLAYER_BODYPART_MAX - 1];
+} Player; // size = 0x12CB8
 
 #endif

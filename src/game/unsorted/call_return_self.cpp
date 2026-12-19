@@ -7,7 +7,6 @@ extern "C" {
 void FUN_00155014(void* self);
 void FUN_00165028(void* self);
 void FUN_0017f85c(void* self);
-void FUN_001c2074(void* self);
 void FUN_0030009c(void* self);
 
 void* FUN_00130a2c(void* self) {

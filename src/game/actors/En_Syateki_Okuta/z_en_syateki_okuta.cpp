@@ -100,11 +100,11 @@ void EnSyatekiOkuta_Init(Actor* thisx, PlayState* play) {
         crossAnim = 2;
     }
     FUN_001f4fec(&self->actor, play, &self->circleModel, circleModel, &self->crossModel, crossModel, NULL);
-    anim = ZARInfo_GetCMABByIndex(zarInfo, circleAnim);
+    anim = FUN_001f269c(zarInfo, circleAnim);
     self->circleModel->materialAnim->SetAnim(anim);
     self->circleModel->materialAnim->SetSpeed(1.0f);
     self->circleModel->materialAnim->SetLoop(false);
-    anim = ZARInfo_GetCMABByIndex(zarInfo, crossAnim);
+    anim = FUN_001f269c(zarInfo, crossAnim);
     self->crossModel->materialAnim->SetAnim(anim);
     self->crossModel->materialAnim->SetSpeed(1.0f);
     self->crossModel->materialAnim->SetLoop(false);

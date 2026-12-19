@@ -15,10 +15,9 @@ struct Unk63C228 : Unk63C814 {
 };
 
 extern "C" {
-void UiAnimPlayer_SetFrame(void* player, f32 frame); // 0x192984
-void FUN_00161958(char* self);                       // 0x161958
-extern const char* D_00656564[];                     // "main", "blink", "shape"
-extern const char* D_00656570[];                     // "blink_ani", "fall_ani00", "rise_ani00", "deform_ani00"
+void FUN_00161958(char* self);   // 0x161958
+extern const char* D_00656564[]; // "main", "blink", "shape"
+extern const char* D_00656570[]; // "blink_ani", "fall_ani00", "rise_ani00", "deform_ani00"
 }
 
 #endif

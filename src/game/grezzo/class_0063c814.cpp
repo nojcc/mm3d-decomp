@@ -4,6 +4,10 @@
  * file does not emit the vtable. */
 #include "grezzo/class_0063c814.h"
 
+Unk63C814::Unk63C814() {
+    unk_16C = 0;
+}
+
 #ifdef NON_MATCHING
 // 8 words off: armcc passes the Vec3f in s0-s2 and tail-calls. The game copies it onto the stack
 // first. compiler: Vec3f by value.

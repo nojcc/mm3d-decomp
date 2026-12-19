@@ -154,10 +154,21 @@ typedef struct OcarinaStaff {
 } OcarinaStaff;         // size = 0x3
 
 #ifdef __cplusplus
-// The first member of OcarinaMgr: all that is known of it is the method OcarinaMgr's destructor calls.
+struct OcarinaMgrUnk00Owner;
+
+// The first member of OcarinaMgr: a reference to an object that may point back at it from +8 or +0xC; the method
+// OcarinaMgr's destructor calls clears those and the reference.
 class OcarinaMgrUnk00 {
   public:
     void FUN_00155014(void); // 0x155014
+
+    /* 0x0 */ OcarinaMgrUnk00Owner* owner;
+};
+
+struct OcarinaMgrUnk00Owner {
+    /* 0x0 */ char unk_00[0x8];
+    /* 0x8 */ OcarinaMgrUnk00* unk_08;
+    /* 0xC */ OcarinaMgrUnk00* unk_0C;
 };
 
 // The singleton behind mm's AudioOcarina_* calls, which in MM3D call its methods: the game's COMDAT static at
@@ -184,7 +195,7 @@ class OcarinaMgr {
     void FUN_005a0814(s32 arg0, s32 arg1);                       // 0x5A0814
 
     /* 0x00 */ OcarinaMgrUnk00 unk_00;
-    /* 0x01 */ char unk_01[0x1B];
+    /* 0x04 */ char unk_04[0x18];
     /* 0x1C */ u32 ocarinaFlags;
     /* 0x20 */ char unk_20[0x14];
     /* 0x34 */ OcarinaStaff playingStaff;

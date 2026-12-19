@@ -1,0 +1,79 @@
+// The class whose vtable address point is 0x63BBB4 (header at 0x63BBAC): a model with a shown flag per joint. No assert
+// string names it. The class at 0x63BE00 derives from it. Slot 2 is 0 (--vfe).
+#ifndef MM3D_CLASS_0063BBB4_H
+#define MM3D_CLASS_0063BBB4_H
+
+#include "global.h"
+
+// What a model's +0x10 points to: something its models share, with a count of them.
+struct Unk63BBB4Resource {
+    /* 0x000 */ char unk_000[0x5];
+    /* 0x005 */ s8 unk_05; // vfunc_58 does its work only while it is set
+    /* 0x006 */ char unk_006[0x62];
+    /* 0x068 */ void* unk_68;
+    /* 0x06C */ char unk_06C[0x3];
+    /* 0x06F */ u8 unk_6F; // Unk63BCE4's slot 11 clears it
+    /* 0x070 */ char unk_070[0x485];
+    /* 0x4F5 */ u8 useCount;
+
+    // One instruction each, so armlink's --inline put the instruction at every call and --remove dropped them.
+    s8 GetUnk05(); // vfunc_58's test
+    void* GetUnk68();
+};
+
+// What slot 25 is handed: the shape's data comes first.
+struct Unk63BBB4ShapeData {
+    /* 0x00 */ char unk_00[0xC];
+    /* 0x0C */ u16 type;
+    /* 0x0E */ s16 count;
+};
+
+struct Unk63BBB4Shape {
+    /* 0x00 */ Unk63BBB4ShapeData* data;
+};
+
+struct Unk63BBB4 {
+    virtual ~Unk63BBB4();                          // [0] 0x5E526C, [1] 0 (--vfe removed the deleting one)
+    virtual void vfunc_08();                       // [2] 0
+    virtual void vfunc_0C();                       // [3] 0x5E4F1C: FUN_005e4f24(this, 0)
+    virtual void vfunc_10();                       // [4] 0x5E5260
+    virtual void FUN_005e3a9c(s32 index);          // sets jointShown[index] if index < jointCount; [5] 0x5E3A9C
+    virtual void FUN_005e4084(s32 index);          // clears it; [6] 0x5E4084
+    virtual s8 FUN_006106fc(s32 index);            // returns it, 0 past jointCount; [7] 0x6106FC
+    virtual void vfunc_20();                       // [8] 0x6106F4
+    virtual void vfunc_24();                       // [9] 0x610800
+    virtual void vfunc_28(Unk63BBB4Resource* res); // [10] 0x5E5ACC (Unk63BCE4's slot 10 too): swaps res, counting users
+    virtual void vfunc_2C();                       // [11] 0x5E3980
+    virtual void vfunc_30();                       // [12] 0x610808
+    virtual void vfunc_34();                       // [13] 0x5E5ABC
+    virtual void vfunc_38();                       // [14] 0x5E5B00
+    virtual void vfunc_3C();                       // [15] 0x5E5AC4
+    virtual void vfunc_40();                       // [16] 0x5E3734
+    virtual void vfunc_44();                       // [17] 0x610714
+    virtual void vfunc_48();                       // [18] 0x5E48B8
+    virtual void vfunc_4C();                       // [19] 0x5E3BAC
+    virtual void vfunc_50();                       // [20] 0x5E50A0
+    virtual void vfunc_54();                       // [21] 0x5E63E0
+    virtual void vfunc_58();                       // [22] 0x5E5060
+    virtual void vfunc_5C();                       // [23] 0x5E495C
+    virtual void vfunc_60();                       // [24] 0x5E4D5C
+    virtual void vfunc_64(Unk63BBB4Shape* shape);  // [25] 0x5E4EB0: sets flags bits 2 and 3 from the shape's type
+    virtual void vfunc_68();                       // [26] 0x5E373C
+
+    /* 0x04 */ char unk_04[0xC];
+    /* 0x10 */ Unk63BBB4Resource* res;
+    /* 0x14 */ void* unk_14; // what vfunc_58 hands res->unk_68
+    /* 0x18 */ char unk_18[0x28];
+    /* 0x40 */ s32 jointCount;
+    /* 0x44 */ s8* jointShown; // jointCount flags
+    /* 0x48 */ char unk_48[0xF8];
+    /* 0x140 */ u32 flags;
+};
+
+extern "C" {
+void FUN_005e6948(void* model, void* arg); // 0x5E6948
+void FUN_005e6600(void* model);            // 0x5E6600
+void FUN_00157328(void* model, u32 flags); // 0x157328
+}
+
+#endif

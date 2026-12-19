@@ -52,3 +52,7 @@ void Unk63A650::vfunc_28(UiScreenContext* context) {
     }
     Unk63A8AC::vfunc_28(context);
 }
+
+Vec3f* Unk63A650::vfunc_4C(s32 column, s32 row) {
+    return &cellPositions[row][column];
+}
