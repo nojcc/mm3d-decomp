@@ -30,7 +30,7 @@ typedef struct EnZob {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ char unk_1F8[0x4];
     /* 0x1FC */ SkelAnime skelAnime;
-    /* 0x284 */ char unk_284[0x88C];
+    /* 0x288 */ char unk_288[0x888];
     /* 0xB10 */ ColliderCylinder collider;
     /* 0xB68 */ u16 unk_2F4; // mm's name
     /* 0xB6A */ Vec3s headRot;

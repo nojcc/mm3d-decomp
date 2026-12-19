@@ -19,7 +19,7 @@ typedef void (*EnGrasshopperActionFunc)(struct EnGrasshopper*, PlayState*);
 typedef struct EnGrasshopper {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x280 */ char unk_280[0x95C];
+    /* 0x284 */ char unk_284[0x958];
     /* 0xBDC */ EnGrasshopperActionFunc actionFunc;
     /* 0xBE0 */ u8 decision;
     /* 0xBE1 */ char unk_BE1[0x3];

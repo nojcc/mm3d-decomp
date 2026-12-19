@@ -35,12 +35,10 @@ typedef void (*EnAmActionFunc)(struct EnAm*, PlayState*);
 typedef struct EnAm {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x280 */ char unk_280[0x4];
     /* 0x284 */ SkelJoint jointTable[OBJECT_AM_LIMB_MAX];
     /* 0x388 */ SkelJoint morphTable[OBJECT_AM_LIMB_MAX];
     /* 0x48C */ void* model2;         // MM3D's second model, which skelAnime2 draws
     /* 0x490 */ SkelAnime skelAnime2; // MM3D's second skeleton, animated along with skelAnime
-    /* 0x518 */ char unk_518[0x4];
     /* 0x51C */ SkelJoint jointTable2[OBJECT_AM_LIMB_MAX];
     /* 0x620 */ SkelJoint morphTable2[OBJECT_AM_LIMB_MAX];
     /* 0x724 */ EnAmActionFunc actionFunc;

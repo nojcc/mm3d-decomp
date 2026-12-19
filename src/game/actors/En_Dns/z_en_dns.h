@@ -45,7 +45,6 @@ typedef enum EnDnsAnimation {
 typedef struct EnDns {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x280 */ char unk_280[0x4];
     /* 0x284 */ SkelJoint jointTable[KINGS_CHAMBER_DEKU_GUARD_LIMB_MAX];
     /* 0x4C0 */ SkelJoint morphTable[KINGS_CHAMBER_DEKU_GUARD_LIMB_MAX];
     /* 0x6FC */ char faceAnims[0x1F0]; // MM3D's: set up by SkelAnime_SetFaceAnimations from skelAnime

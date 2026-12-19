@@ -29,7 +29,6 @@ typedef struct ObjKibako {
     /* 0x259 */ s8 unk199;
     /* 0x25A */ char unk_25A[0x2];
     /* 0x25C */ SkelAnime skelAnime; // bank 1's crate
-    /* 0x2E4 */ char unk_2E4[0x4];
     /* 0x2E8 */ SkelJoint jointTable[1];
     /* 0x31C */ SkelJoint morphTable[1];
     /* 0x350 */ void* model;     // bank 0's crate (FUN_001f4fec)

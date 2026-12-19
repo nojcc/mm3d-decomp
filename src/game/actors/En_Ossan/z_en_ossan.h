@@ -21,7 +21,7 @@ typedef void (*EnOssanBlinkFunc)(struct EnOssan*);
 typedef struct EnOssan {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x280 */ char unk_280[0x1F4];
+    /* 0x284 */ char unk_284[0x1F0];
     /* 0x474 */ EnOssanActionFunc actionFunc;
     /* 0x478 */ EnOssanActionFunc prevActionFunc; // Used to restore back to correct browsing function
     /* 0x47C */ char unk_47C[0x58];

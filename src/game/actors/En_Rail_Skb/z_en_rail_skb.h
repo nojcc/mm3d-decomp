@@ -25,7 +25,6 @@ typedef struct EnRailSkb {
     /* 0x1F8 */ ColliderCylinder collider;
     /* 0x250 */ char unk_250[0x6C];
     /* 0x2BC */ SkelAnime skelAnime;
-    /* 0x344 */ char unk_344[0x4];
     /* 0x348 */ EnRailSkbActionFunc actionFunc;
     /* 0x34C */ DynaPolyActor* unk_22C; // mm's ObjHakaisi*
     /* 0x350 */ char unk_350[0xB0];

@@ -18,7 +18,7 @@ typedef struct EnMaYto {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ char unk_1F8[0x4];
     /* 0x1FC */ SkelAnime skelAnime;
-    /* 0x284 */ char unk_284[0x1F8];
+    /* 0x288 */ char unk_288[0x1F4];
     /* 0x47C */ EnMaYtoActionFunc actionFunc;
     /* 0x480 */ ColliderCylinder collider;
     /* 0x4D8 */ NpcInteractInfo interactInfo;

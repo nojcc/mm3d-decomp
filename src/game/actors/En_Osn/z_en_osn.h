@@ -22,7 +22,7 @@ typedef struct EnOsn {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ ColliderCylinder collider;
     /* 0x250 */ SkelAnime skelAnime;
-    /* 0x2D8 */ char unk_2D8[0x1F4];
+    /* 0x2DC */ char unk_2DC[0x1F0];
     /* 0x4CC */ EnOsnActionFunc actionFunc;
     /* 0x4D0 */ Vec3s headRot;
     /* 0x4D6 */ Vec3s torsoRot;

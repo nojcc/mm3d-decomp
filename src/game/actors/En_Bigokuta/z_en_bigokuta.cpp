@@ -7,8 +7,8 @@
  *   frame (0.2f), EnBigokuta_SetupSuckInPlayer starts at frame 19 (12), and ripples come every 11 frames (7).
  * - Distances: the player is held and the camera aims 99 units out (mm's 66); the shell cylinder's radius is 120 (75).
  * - The skeleton and animations are handles (this file's data), the skeleton set up in EnBigokuta_Init's
- *   not-killed branch through FUN_004e7848, which also sets unk_020's bit 3 and unk_284; EnBigokuta_Destroy frees it.
- *   MM3D's skeleton has 19 limbs in another order (sLimbToBodyParts).
+ *   not-killed branch through FUN_004e7848, which also sets unk_020's bit 3 and skelAnime.unk_88; EnBigokuta_Destroy
+ * frees it. MM3D's skeleton has 19 limbs in another order (sLimbToBodyParts).
  * - EnBigokuta_IdleAboveWater tests the line of sight from 40 units above the Big Octo to 40 above the player
  *   (BgCheck_EntityLineTest1) before the grab. That 40 is one local, used for both ends, so it is loaded before
  *   the copies. play->grabPlayer takes a third argument (0), and FUN_004d06c0 follows a
@@ -86,7 +86,7 @@ static InitChainEntry sInitChain[] = {
 
 #ifdef NON_MATCHING
 // 9 words off: the game ors unk_020's bit 3 and copies self for the inlined EnBigokuta_SetupIdle before it stores
-// unk_284; armcc stores unk_284 first and copies self later.
+// skelAnime.unk_88; armcc stores skelAnime.unk_88 first and copies self later.
 void EnBigokuta_Init(Actor* thisx, PlayState* play) {
     EnBigokuta* self = (EnBigokuta*)thisx;
 
@@ -104,7 +104,7 @@ void EnBigokuta_Init(Actor* thisx, PlayState* play) {
         FUN_004e7848(&self->actor, play, &self->skelAnime, gBigOctoSkel, gBigOctoIdleAnim, self->jointTable,
                      self->morphTable, BIGOKUTA_LIMB_MAX);
         self->actor.unk_020[0] |= 8;
-        self->unk_284 = 2;
+        self->skelAnime.unk_88 = 2;
         self->actor.world.pos.y -= 99.0f;
         EnBigokuta_SetupIdle((EnBigokuta*)thisx);
     }

@@ -16,7 +16,7 @@ typedef void (*EnGinkoManActionFunc)(struct EnGinkoMan*, PlayState*);
 typedef struct EnGinkoMan {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x280 */ char unk_280[0x684];
+    /* 0x284 */ char unk_284[0x680];
     /* 0x904 */ EnGinkoManActionFunc actionFunc;
     /* 0x908 */ Vec3s headRot;
     /* 0x90E */ Vec3s torsoRot;

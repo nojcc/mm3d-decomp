@@ -16,7 +16,7 @@ typedef void (*EnKitanActionFunc)(struct EnKitan*, PlayState*);
 typedef struct EnKitan {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x280 */ char unk_280[0x824];
+    /* 0x284 */ char unk_284[0x820];
     /* 0xAA4 */ ColliderCylinder collider;
     /* 0xAFC */ char unk_AFC[0x6];
     /* 0xB02 */ s16 timer;

@@ -22,7 +22,7 @@ typedef struct EnIn {
     /* 0x1F8 */ EnInActionFunc actionFunc;
     /* 0x1FC */ char unk_1FC[0x4];
     /* 0x200 */ SkelAnime skelAnime;
-    /* 0x288 */ char unk_288[0x2D0];
+    /* 0x28C */ char unk_28C[0x2CC];
     /* 0x558 */ Path* path;
     /* 0x55C */ s16 unk244; // mm's name, after its offset there
     /* 0x55E */ char unk_55E[0x9F6];

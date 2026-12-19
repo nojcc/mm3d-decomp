@@ -58,7 +58,6 @@ typedef struct BossHakugin {
     /* 0x0000 */ Actor actor;
     /* 0x1F8 */ char unk_1F8[0x4];
     /* 0x1FC */ SkelAnime skelAnime;
-    /* 0x284 */ char unk_284[0x4];
     /* 0x288 */ BossHakuginActionFunc actionFunc;
     /* 0x28C */ u8 lightningHitSomething;
     /* 0x28D */ u8 preventBoulderSpawnCount;

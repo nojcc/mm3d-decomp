@@ -24,7 +24,6 @@ typedef struct EnRu {
     /* 0x1F8 */ EnRuActionFunc actionFunc;
     /* 0x1FC */ ZARInfo* zarInfo; // MM3D's: the object's archive (Actor_GetObjectZARInfo), for the skeleton
     /* 0x200 */ SkelAnime skelAnime;
-    /* 0x288 */ char unk_288[0x4];
     /* 0x28C */ ColliderCylinder collider;
     /* 0x2E4 */ char unk_2E4[0x4];
     /* 0x2E8 */ Path* path; // path is prepared in EnRu_Init, but unused after

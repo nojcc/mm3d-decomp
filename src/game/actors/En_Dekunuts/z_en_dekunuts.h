@@ -20,7 +20,7 @@ typedef void (*EnDekunutsActionFunc)(struct EnDekunuts*, PlayState*);
 typedef struct EnDekunuts {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x280 */ char unk_280[0x414];
+    /* 0x284 */ char unk_284[0x410];
     /* 0x694 */ void* model;
     /* 0x698 */ EnDekunutsActionFunc actionFunc;
     /* 0x69C */ u8 unk_18C; // mm's names, after their offsets there

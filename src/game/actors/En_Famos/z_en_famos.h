@@ -16,7 +16,7 @@ typedef void (*EnFamosActionFunc)(struct EnFamos*, PlayState*);
 typedef struct EnFamos {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x280 */ char unk_280[0x26C];
+    /* 0x284 */ char unk_284[0x268];
     /* 0x4EC */ EnFamosActionFunc actionFunc;
     /* 0x4F0 */ char unk_4F0[0x4];
     /* 0x4F4 */ s16 stateTimer;

@@ -235,7 +235,7 @@ typedef struct Player {
     /* 0x21C */ void** waistDLists;
     /* 0x220 */ char unk_220[0x114];
     /* 0x334 */ SkelAnime skelAnime;
-    /* 0x3BC */ char unk_3BC[0x528];
+    /* 0x3C0 */ char unk_3C0[0x524];
     /* 0x8E4 */ Actor* heldActor;
     /* 0x8E8 */ char unk_8E8[0x2C];
     /* 0x914 */ s8 doorType; // PLAYER_DOORTYPE_*

@@ -43,7 +43,7 @@ typedef struct EnHorseLinkChild {
     /* 0x1F9 */ u8 animIndex; // MM3D's is a byte (mm's an s32)
     /* 0x1FA */ char unk_1FA[0x12];
     /* 0x20C */ SkelAnime skelAnime; // mm's skin.skelAnime
-    /* 0x294 */ char unk_294[0x8];
+    /* 0x298 */ char unk_298[0x4];
     /* 0x29C */ SkelJoint jointTable[OOT_CHILD_EPONA_LIMB_MAX];
     /* 0x7B0 */ SkelJoint morphTable[OOT_CHILD_EPONA_LIMB_MAX];
     /* 0xCC4 */ char unk_CC4[0x1F0];

@@ -17,11 +17,8 @@ typedef void (*DoorWarp1ActionFunc)(struct DoorWarp1*, PlayState*);
 typedef struct DoorWarp1 {
     /* 0x000 */ DynaPolyActor dyna;
     /* 0x20C */ SkelAnime skelAnime2; // the crystal (func_808B9FD0 plays its animation 4)
-    /* 0x294 */ char unk_294[0x14];
+    /* 0x298 */ char unk_298[0x10];
     /* 0x2A8 */ SkelAnime skelAnime;
-    /* 0x330 */ char unk_330[0x1];
-    /* 0x331 */ u8 unk_331;
-    /* 0x332 */ char unk_332[0x2];
     /* 0x334 */ struct DmHina* unk_1A0; // mm's name, after its offset there; likewise below
     /* 0x338 */ f32 unk_1A4;
     /* 0x33C */ f32 unk_1A8;

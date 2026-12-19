@@ -18,7 +18,7 @@ typedef struct EnTrt2 {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ char unk_1F8[0xC];
     /* 0x204 */ SkelAnime skelAnime;
-    /* 0x28C */ char unk_28C[0xCDC];
+    /* 0x290 */ char unk_290[0xCD8];
     /* 0xF68 */ struct Path* path;
     /* 0xF6C */ s32 unk_F6C; // mm's unk_1E4
     /* 0xF70 */ char unk_F70[0x78];

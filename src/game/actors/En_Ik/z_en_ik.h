@@ -12,7 +12,7 @@ extern "C" {
 typedef struct EnIk {
     /* 0x0000 */ Actor actor;
     /* 0x01F8 */ SkelAnime skelAnime;
-    /* 0x0280 */ char unk_280[0xBFE];
+    /* 0x0284 */ char unk_284[0xBFA];
     /* 0x0E7E */ s16 timer;
     /* 0x0E80 */ char unk_E80[0x190];
     /* 0x1010 */ ColliderTris colliderTris;

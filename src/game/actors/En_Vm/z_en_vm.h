@@ -19,7 +19,7 @@ typedef void (*EnVmActionFunc)(struct EnVm*, PlayState*);
 typedef struct EnVm {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x280 */ char unk_280[0x274];
+    /* 0x284 */ char unk_284[0x270];
     /* 0x4F4 */ EnVmActionFunc actionFunc;
     /* 0x4F8 */ u8 unk_210;    // mm's name, after its offset there
     /* 0x4FA */ s16 unk_212;   // likewise

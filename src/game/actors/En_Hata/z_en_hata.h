@@ -12,7 +12,7 @@ extern "C" {
 typedef struct EnHata {
     /* 0x000 */ DynaPolyActor dyna;
     /* 0x20C */ SkelAnime skelAnime;
-    /* 0x294 */ char unk_294[0x824]; // the rest of skelAnime and the joint tables
+    /* 0x298 */ char unk_298[0x820]; // the rest of skelAnime and the joint tables
     /* 0xAB8 */ s16 unk_29C;
     /* 0xABA */ char pad_29E[0x2];
     /* 0xABC */ s16 unk_2A0;

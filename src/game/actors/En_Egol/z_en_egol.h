@@ -75,7 +75,7 @@ typedef enum EyegoreAnimation {
 typedef struct EnEgol {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x280 */ char unk_280[0x2A8];
+    /* 0x284 */ char unk_284[0x2A4];
     /* 0x528 */ ColliderJntSph unk_528;
     /* 0x548 */ char unk_548[0xA0];
     /* 0x5E8 */ ColliderTris unk_5E8;

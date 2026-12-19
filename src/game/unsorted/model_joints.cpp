@@ -3,6 +3,7 @@
  * joint 17 through it. Written from the game's code: no zeldaret counterpart. No assert string names the file, so the
  * name is a placeholder. */
 #include "global.h"
+#include "grezzo/anim_player_factories.h"
 
 extern "C" {
 

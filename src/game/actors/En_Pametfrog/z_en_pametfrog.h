@@ -33,21 +33,13 @@ typedef enum GekkoBodyPart {
 
 typedef void (*EnPametfrogActionFunc)(struct EnPametfrog*, PlayState*);
 
-// MM3D's skeleton and the byte after it that MM3D sets with each change of animation, addressed together from the
-// skeleton (its stores keep their place among the actor's: a store through the skeleton's pointer).
-typedef struct EnPametfrogSkeleton {
-    /* 0x00 */ SkelAnime skelAnime;
-    /* 0x88 */ char unk_88[0x1];
-    /* 0x89 */ u8 unk_89; // the actor's 0x281 (MM3D only)
-} EnPametfrogSkeleton;
-
-static inline void EnPametfrogSkeleton_SetUnk89(EnPametfrogSkeleton* skeleton, u8 value) {
+static inline void EnPametfrogSkeleton_SetUnk89(SkelAnime* skeleton, u8 value) {
     skeleton->unk_89 = value;
 }
 
 typedef struct EnPametfrog {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ EnPametfrogSkeleton skeleton;
+    /* 0x1F8 */ SkelAnime skelAnime;
     /* 0x284 */ SkelJoint jointTable[GEKKO_LIMB_MAX];
     /* 0x6C8 */ SkelJoint morphTable[GEKKO_LIMB_MAX];
     /* 0xB0C */ EnPametfrogActionFunc actionFunc;

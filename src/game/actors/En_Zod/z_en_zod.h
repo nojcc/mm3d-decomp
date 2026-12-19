@@ -32,7 +32,7 @@ typedef struct EnZod {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ char unk_1F8[0x4];
     /* 0x1FC */ SkelAnime skelAnime;
-    /* 0x284 */ char unk_284[0xA78];
+    /* 0x288 */ char unk_288[0xA74];
     /* 0xCFC */ s16 curAnimIndex;
     /* 0xCFE */ s16 nextAnimIndex;
     /* 0xD00 */ char unk_D00[0x3E];

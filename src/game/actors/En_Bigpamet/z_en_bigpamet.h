@@ -16,9 +16,9 @@ typedef void (*EnBigpametActionFunc)(struct EnBigpamet*, PlayState*);
 typedef struct EnBigpamet {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime snapperSkelAnime;
-    /* 0x280 */ char unk_280[0x47C];
+    /* 0x284 */ char unk_284[0x478];
     /* 0x6FC */ SkelAnime spikedSnapperSkelAnime;
-    /* 0x784 */ char unk_784[0x544];
+    /* 0x788 */ char unk_788[0x540];
     /* 0xCC8 */ EnBigpametActionFunc actionFunc;
     /* 0xCCC */ char unk_CCC[0x2];
     /* 0xCCE */ s16 unk_29E; // mm's name, after its offset there

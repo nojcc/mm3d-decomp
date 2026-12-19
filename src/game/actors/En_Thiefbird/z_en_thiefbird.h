@@ -29,7 +29,7 @@ typedef struct EnThiefbirdUnkStruct {
 typedef struct EnThiefbird {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x280 */ char unk_280[0x6A4];
+    /* 0x284 */ char unk_284[0x6A0];
     /* 0x924 */ EnThiefbirdActionFunc actionFunc;
     /* 0x928 */ char unk_928[0x2];
     /* 0x92A */ s16 unk_18E;

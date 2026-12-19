@@ -22,17 +22,10 @@ typedef void (*EnJsActionFunc)(struct EnJs*, PlayState*);
 // MM3D's: the sound as a Moon child sends the player into the Moon's dungeons (func_80969898); not in mm.
 #define ENJS_SFX_ENTER_DUNGEON 0x100079F
 
-// MM3D's skeleton and the byte its standing loop clears, addressed together from the skeleton.
-typedef struct EnJsSkeleton {
-    /* 0x00 */ SkelAnime skelAnime;
-    /* 0x88 */ char unk_88[0x1];
-    /* 0x89 */ u8 unk_89; // cleared when the standing loop starts again (MM3D only)
-} EnJsSkeleton;
-
 typedef struct EnJs {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ char unk_1F8[0x4];
-    /* 0x1FC */ EnJsSkeleton skeleton;
+    /* 0x1FC */ SkelAnime skelAnime;
     /* 0x288 */ ColliderCylinder collider;
     /* 0x2E0 */ char unk_2E0[0x6F4];
     /* 0x9D4 */ u16 unk_2B8;

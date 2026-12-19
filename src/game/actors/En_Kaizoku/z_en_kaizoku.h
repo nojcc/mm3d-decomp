@@ -20,7 +20,7 @@ typedef struct EnKaizoku {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ char unk_1F8[0x8];
     /* 0x200 */ SkelAnime skelAnime;
-    /* 0x288 */ char unk_288[0xB4C];
+    /* 0x28C */ char unk_28C[0xB48];
     /* 0xDD4 */ EnKaizokuActionFunc actionFunc;
     /* 0xDD8 */ s16 action; // KAIZOKU_ACTION_*
     /* 0xDDA */ s16 combatTimer;

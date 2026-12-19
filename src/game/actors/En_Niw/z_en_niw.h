@@ -48,7 +48,7 @@ typedef enum NiwType {
 typedef struct EnNiw {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x280 */ char unk_280[0x3FC];
+    /* 0x284 */ char unk_284[0x3F8];
     /* 0x67C */ EnNiwActionFunc actionFunc;
     /* 0x680 */ s16 unkTimer24C;
     /* 0x682 */ s16 unkTimer24E;

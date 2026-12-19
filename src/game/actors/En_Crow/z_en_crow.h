@@ -16,7 +16,7 @@ typedef void (*EnCrowActionFunc)(struct EnCrow*, PlayState*);
 typedef struct EnCrow {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x280 */ char unk_280[0x344];
+    /* 0x284 */ char unk_284[0x340];
     /* 0x5C4 */ EnCrowActionFunc actionFunc;
     /* 0x5C8 */ char unk_5C8[0x2];
     /* 0x5CA */ s16 timer;

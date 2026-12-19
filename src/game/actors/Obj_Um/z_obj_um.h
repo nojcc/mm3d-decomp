@@ -18,7 +18,7 @@ typedef struct ObjUm {
     /* 0x000 */ DynaPolyActor dyna;
     /* 0x20C */ ObjUmActionFunc actionFunc;
     /* 0x210 */ SkelAnime skelAnime;
-    /* 0x298 */ char unk_298[0xB80];
+    /* 0x29C */ char unk_29C[0xB7C];
     /* 0xE18 */ s16 wheelRot;
     /* 0xE1A */ char unk_E1A[0xA];
     /* 0xE24 */ Actor* donkey; // mm's EnHorse*

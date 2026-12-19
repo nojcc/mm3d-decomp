@@ -32,7 +32,6 @@ typedef enum {
 typedef struct ObjArmos {
     /* 0x000 */ DynaPolyActor dyna;
     /* 0x20C */ SkelAnime skelAnime;
-    /* 0x294 */ char unk_294[0x4];
     /* 0x298 */ SkelJoint jointTable[OBJECT_AM_LIMB_MAX];
     /* 0x39C */ SkelJoint morphTable[OBJECT_AM_LIMB_MAX];
     /* 0x4A0 */ void* model; // MM3D's: FUN_00203a30's, gameplay_keep's model 106

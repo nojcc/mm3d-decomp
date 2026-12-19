@@ -37,7 +37,7 @@ typedef struct EnZov {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ char unk_1F8[0x8];
     /* 0x200 */ SkelAnime skelAnime;
-    /* 0x288 */ char unk_288[0xAE4];
+    /* 0x28C */ char unk_28C[0xAE0];
     /* 0xD6C */ Vec3f unk_D6C; // MM3D's own: the head pictograph's position, where mm passes actor.focus.pos
     /* 0xD78 */ ColliderCylinder collider;
     /* 0xDD0 */ s16 unk_DD0; // mm's unk_2EC

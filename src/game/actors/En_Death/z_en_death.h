@@ -13,7 +13,7 @@ extern "C" {
 typedef struct EnDeath {
     /* 0x0000 */ Actor actor;
     /* 0x01F8 */ SkelAnime skelAnime;
-    /* 0x0280 */ char unk_0280[0x9350];
+    /* 0x0284 */ char unk_0284[0x934C];
     /* 0x95D0 */ s16 actionTimer;
     /* 0x95D2 */ char unk_95D2[0x6];
     /* 0x95D8 */ s16 coreRotation;

@@ -31,7 +31,7 @@ typedef struct Boss07 {
     /* 0x0204 */ s16 timers[3];
     /* 0x020A */ char unk_020A[0x3E];
     /* 0x0248 */ SkelAnime skelAnime;
-    /* 0x02D0 */ char unk_02D0[0x539C];
+    /* 0x02D4 */ char unk_02D4[0x5398];
     /* 0x566C */ Vec3f incarnationFeetPos[MAJORAS_INCARNATION_FOOT_MAX];
 } Boss07; // size = 0x5684 (at least)
 

@@ -27,7 +27,7 @@ typedef enum EnDaiAnimation {
 typedef struct EnDai {
     /* 0x0000 */ Actor actor;
     /* 0x01F8 */ SkelAnime skelAnime;
-    /* 0x0280 */ char unk_280[0x14B4];
+    /* 0x0284 */ char unk_284[0x14B0];
     /* 0x1734 */ s32 animIndex;
 } EnDai;
 

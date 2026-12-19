@@ -22,7 +22,6 @@ typedef struct EnAni {
     /* 0x250 */ ColliderCylinder collider2;
     /* 0x2A8 */ ZARInfo* zarInfo; // MM3D's: the object's archive (Actor_GetObjectZARInfo), for the skeleton
     /* 0x2AC */ SkelAnime skelAnime;
-    /* 0x334 */ char unk_334[0x4];
     /* 0x338 */ SkelJoint jointTable[ANI_LIMB_MAX];
     /* 0x644 */ SkelJoint morphTable[ANI_LIMB_MAX];
     /* 0x950 */ char faceAnims[0x1F0]; // MM3D's: set up by SkelAnime_SetFaceAnimations from skelAnime

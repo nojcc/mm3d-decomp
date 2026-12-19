@@ -34,7 +34,7 @@ typedef void (*EnDinofosActionFunc)(struct EnDinofos*, PlayState*);
 typedef struct EnDinofos {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x280 */ char unk_280[0x824];
+    /* 0x284 */ char unk_284[0x820];
     /* 0xAA4 */ EnDinofosActionFunc actionFunc;
     /* 0xAA8 */ u8 envColorAlpha;
     /* 0xAA9 */ u8 eyeTexIndex;

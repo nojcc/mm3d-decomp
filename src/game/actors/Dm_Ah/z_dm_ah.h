@@ -18,7 +18,6 @@ typedef void (*DmAhActionFunc)(struct DmAh*, PlayState*);
 typedef struct DmAh {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x280 */ char unk_280[0x4];
     /* 0x284 */ SkelJoint jointTable[OBJECT_AH_LIMB_MAX];
     /* 0x5C4 */ SkelJoint morphTable[OBJECT_AH_LIMB_MAX];
     /* 0x904 */ DmAhActionFunc actionFunc;

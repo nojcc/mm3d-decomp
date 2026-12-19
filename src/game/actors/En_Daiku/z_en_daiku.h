@@ -16,7 +16,7 @@ typedef void (*EnDaikuActionFunc)(struct EnDaiku*, PlayState*);
 typedef struct EnDaiku {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x280 */ char unk_0280[0x828];
+    /* 0x284 */ char unk_0284[0x824];
     /* 0xAA8 */ EnDaikuActionFunc actionFunc;
     /* 0xAAC */ Path* path;
     /* 0xAB0 */ s16 unk_25C;

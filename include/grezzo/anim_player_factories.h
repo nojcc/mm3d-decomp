@@ -7,46 +7,49 @@
 
 #include "global.h"
 
-// The class whose vtable address point is 0x63C018: a 72-byte animation player (its constructor gets its targets from
-// FUN_001ccdb4, as AnimPlayer's destructor returns them). Only its constructor is declared.
+struct Unk63BDE4; // a limb callback object, include/grezzo/class_0063a7d4.h
+
+// The class whose vtable address point is 0x63C018: a model's skeleton (Model's +0x90). Its constructor takes the
+// joints from arg's +0x24 and makes the tables below, 0xF0 bytes a joint, in one block from the allocator.
 struct Unk63C018 {
-    Unk63C018(void* arg); // 0x5EE0CC: reads arg's +0x24
-};
+    Unk63C018(void* arg);             // 0x5EE0CC
+    virtual ~Unk63C018();             // [0] 0x5EE33C, [1] 0 (--vfe removed the deleting one)
+    virtual void vfunc_08(MtxF* mtx); // [2] 0x5EDDAC: Model_Update passes the model's unk_48
 
-// What a Unk63BF7C plays: a resource whose file holds, at the offset in its word at +0x20, the frame count and a loop
-// flag. Which file type it is is not known yet.
-struct Unk63BF7CAnimFile {
-    /* 0x00 */ char unk_00[0x20];
-    /* 0x20 */ u32 animOffset;
-};
-
-struct Unk63BF7CAnim {
-    /* 0x00 */ char unk_00[0x10];
-    /* 0x10 */ s32 frameCount;
-    /* 0x14 */ u8 loop;
-};
-
-struct Unk63BF7CResource {
-    /* 0x0 */ void* vtable;
-    /* 0x4 */ Unk63BF7CAnimFile* file;
-};
+    /* 0x04 */ s32 unk_04; // the constructor sets 1
+    /* 0x08 */ void* unk_08;
+    /* 0x0C */ void* file;      // arg's +0x24: its first word points to the header, with the joint count at +0x08
+    /* 0x10 */ void* unk_10;    // 0x30 bytes a joint
+    /* 0x14 */ void* unk_14;    // 0x24 bytes a joint: the pose
+    /* 0x18 */ MtxF* unk_18;    // one per joint
+    /* 0x1C */ MtxF* jointMtxs; // one per joint (FUN_00239320)
+    /* 0x20 */ Vec3f* unk_20;   // one per joint, set to 1, 1, 1: scales
+    /* 0x24 */ void* unk_24;
+    /* 0x28 */ char unk_28[0x8];
+    /* 0x30 */ void* block; // what the tables are in
+    /* 0x34 */ s32 blockSize;
+    /* 0x38 */ void* unk_38; // block again
+    /* 0x3C */ void* blockEnd;
+    /* 0x40 */ Unk63BDE4* limbCallback; // FUN_0020af54 sets it
+    /* 0x44 */ s32 unk_44;
+}; // size = 0x48
 
 // The class whose vtable address point is 0x63BF7C: a 28-byte animation player with AnimPlayer's first fields (its
-// constructor sets the same defaults). Its vtable has 8 slots and 4 zeros; slot 1 is 0 (--vfe).
+// constructor sets the same defaults). Its vtable has 8 slots and 4 zeros; slot 1 is 0 (--vfe). A model's +0x94.
 struct Unk63BF7C {
     Unk63BF7C(void* arg);  // 0x5EC70C: stores arg at +0x08; the table's row at 0x5EC704 covers it too
     virtual ~Unk63BF7C();  // [0] 0x5EC750 (empty)
     virtual void Step();   // [2] 0x5EC584
     virtual void Update(); // [3] 0x5EC5BC
-    virtual void SetAnim(Unk63BF7CResource* anim); // [4] 0x5EC6B4
-    virtual void SetLoop(u8 loop);                 // [5] 0x5EC704
-    virtual void SetFrame(f32 frame);              // [6] 0x5EC4CC: stores the frame and falls into FUN_005ec4d4
-    virtual void SetSpeed(f32 speed);              // [7] 0x5EC5B4
-    void FUN_005ec4d4(); // 0x5EC4D4: wraps or holds the frame; inside the table's row at 0x5EC4CC
+    virtual void SetAnim(CsabResource* anim); // [4] 0x5EC6B4
+    virtual void SetLoop(u8 loop);            // [5] 0x5EC704
+    virtual void SetFrame(f32 frame);         // [6] 0x5EC4CC: stores the frame and falls into FUN_005ec4d4
+    virtual void SetSpeed(f32 speed);         // [7] 0x5EC5B4
+    void FUN_005ec4d4();                      // 0x5EC4D4: wraps or holds the frame; inside the table's row at 0x5EC4CC
 
     /* 0x04 */ s32 unk_04;
     /* 0x08 */ void* model;
-    /* 0x0C */ Unk63BF7CResource* anim;
+    /* 0x0C */ CsabResource* anim;
     /* 0x10 */ f32 frame;
     /* 0x14 */ f32 speed;
     /* 0x18 */ u8 loop;
@@ -87,8 +90,8 @@ struct Unk1097F4Words {
     /* 0x8 */ u32 unk_08;
 }; // size = 0xC
 
-// The object whose constructor is at 0x1097F4: it holds one of each factory above and a pointer to each. Not named:
-// no caller of the constructor is read yet.
+// The object whose constructor is at 0x1097F4: it holds one of each factory above and a pointer to each. It is what
+// makes the models: D_006A3A48's unk_20, which FUN_001f19e8 returns and FUN_001fd6f4 takes. 0x105B40 makes it.
 struct Unk1097F4 {
     Unk1097F4(); // 0x1097F4
 
@@ -102,6 +105,6 @@ struct Unk1097F4 {
     /* 0x48 */ Unk63BF08 factory0;
     /* 0x4C */ Unk63BFCC factory1;
     /* 0x50 */ Unk63BFB4 factory2;
-}; // size = 0x54 at least
+}; // size = 0x54
 
 #endif

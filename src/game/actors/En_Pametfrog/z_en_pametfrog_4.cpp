@@ -13,8 +13,8 @@
 extern "C" {
 
 void EnPametfrog_SetupLookAround(EnPametfrog* self) {
-    FUN_00515538(&self->skeleton.skelAnime, GEKKO_ANIM_LOOK_AROUND, -2.0f);
-    EnPametfrogSkeleton_SetUnk89(&self->skeleton, 0);
+    FUN_00515538(&self->skelAnime, GEKKO_ANIM_LOOK_AROUND, -2.0f);
+    EnPametfrogSkeleton_SetUnk89(&self->skelAnime, 0);
     self->collider.base.atFlags &= ~AT_ON;
     self->actor.world.rot.y = self->actor.shape.rot.y;
     self->actor.speed = 0.0f;
@@ -35,9 +35,9 @@ static void EnPametfrog_JumpWaterEffects(EnPametfrog* self, PlayState* play) {
 }
 
 void EnPametfrog_JumpOnGround(EnPametfrog* self, PlayState* play) {
-    if (FUN_0022dc60(&self->skeleton.skelAnime, 1.0f, 2.0f / 3)) {
+    if (FUN_0022dc60(&self->skelAnime, 1.0f, 2.0f / 3)) {
         Actor_PlaySfx(&self->actor, NA_SE_EN_FROG_JUMP);
-    } else if (FUN_0022dc60(&self->skeleton.skelAnime, 11.0f, 2.0f / 3)) {
+    } else if (FUN_0022dc60(&self->skelAnime, 11.0f, 2.0f / 3)) {
         EnPametfrog_JumpWaterEffects(self, play);
         Actor_PlaySfx(&self->actor, NA_SE_EV_WALK_WATER);
     }

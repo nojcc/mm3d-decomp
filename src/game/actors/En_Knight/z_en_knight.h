@@ -38,7 +38,6 @@ typedef struct EnKnight {
     /* 0x242 */ u8 canRetreat;
     /* 0x243 */ char unk_243[0x1];
     /* 0x244 */ SkelAnime skelAnime;
-    /* 0x2CC */ char unk_2CC[0x4];
     /* 0x2D0 */ f32 animEndFrame;
     /* 0x2D4 */ char unk_2D4[0xB4];
     /* 0x388 */ u8 isHeadless;

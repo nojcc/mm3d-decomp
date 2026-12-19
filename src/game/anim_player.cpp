@@ -14,7 +14,7 @@ void AnimPlayerList::Update() {
 
 AnimPlayer::~AnimPlayer() {
     for (s32 i = 0; i < targetCount; i++) {
-        FUN_001ccdb4()->vfunc_18(targets[i]);
+        FUN_001ccdb4()->Free(targets[i]);
         targets[i] = NULL;
     }
     targetCount = 0;

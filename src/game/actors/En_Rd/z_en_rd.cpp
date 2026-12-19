@@ -12,16 +12,16 @@
  * animation (19, 20). FUN_004e04f4 is mm's func_800B715C. EnRd_AttemptPlayerFreeze freezes the player for 90
  * frames (mm's 60), has no Rumble_Request, and computes the yaw as yawTowardsPlayer less the sum of the three turns;
  * FUN_002d4b90 is mm's Player_SetAutoLockOnActor. EnRd_SetupWalkToPlayer (inlined there) changes animation 15;
- * it is static here, so its out-of-line copy at 0x4A4550 (a near miss) is not built. MM3D clears unk_281 through
- * the skeleton (EnRdSkeleton, whose byte 0x89 it is), with EnRdSkeleton_ClearUnk89.
- * EnRd_Crouch's skeleton update is FUN_004cfab0.
- * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6).
+ * it is static here, so its out-of-line copy at 0x4A4550 (a near miss) is not built. MM3D clears skelAnime.unk_89
+ * through the skeleton (EnRdSkeleton, whose byte 0x89 it is), with EnRdSkeleton_ClearUnk89. EnRd_Crouch's skeleton
+ * update is FUN_004cfab0. CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING
+ * section 6).
  */
 #include "game/actors/En_Rd/z_en_rd.h"
 
 extern "C" {
 
-static void EnRdSkeleton_ClearUnk89(EnRdSkeleton* skeleton) {
+static void EnRdSkeleton_ClearUnk89(SkelAnime* skeleton) {
     skeleton->unk_89 = 0;
 }
 
@@ -74,14 +74,14 @@ static s32 EnRd_ShouldNotDance(PlayState* play) {
 }
 
 #ifdef NON_MATCHING
-// 11 words off: the 0 stored into skeleton.unk_89 and action is kept in r5, where the game sets a register to 0 for
+// 11 words off: the 0 stored into skelAnime.unk_89 and action is kept in r5, where the game sets a register to 0 for
 // each.
 void EnRd_SetupIdle(EnRd* self) {
-    self->skeleton.unk_89 = 0;
+    self->skelAnime.unk_89 = 0;
     if (EN_RD_GET_TYPE(&self->actor) != EN_RD_TYPE_CRYING) {
-        Animation_MorphToLoop(&self->skeleton.skelAnime, (struct AnimationHeader*)EN_RD_ANIM_IDLE, -6.0f);
+        Animation_MorphToLoop(&self->skelAnime, (struct AnimationHeader*)EN_RD_ANIM_IDLE, -6.0f);
     } else {
-        FUN_00512ba4(&self->skeleton.skelAnime, EN_RD_ANIM_SOBBING);
+        FUN_00512ba4(&self->skelAnime, EN_RD_ANIM_SOBBING);
     }
 
     self->action = EN_RD_ACTION_IDLE;
@@ -98,11 +98,11 @@ static void EnRd_SetupAttemptPlayerFreeze(EnRd* self) {
 }
 
 static void EnRd_SetupWalkToPlayer(EnRd* self, PlayState* play) {
-    f32 endFrame = FUN_00240c08(&self->skeleton.skelAnime, (struct AnimationHeader*)EN_RD_ANIM_WALK);
+    f32 endFrame = FUN_00240c08(&self->skelAnime, (struct AnimationHeader*)EN_RD_ANIM_WALK);
 
-    EnRdSkeleton_ClearUnk89(&self->skeleton);
-    FUN_0046bf8c(&self->skeleton.skelAnime, (struct AnimationHeader*)EN_RD_ANIM_WALK, 1.0f, 4.0f, endFrame,
-                 ANIMMODE_LOOP_INTERP, -4.0f);
+    EnRdSkeleton_ClearUnk89(&self->skelAnime);
+    FUN_0046bf8c(&self->skelAnime, (struct AnimationHeader*)EN_RD_ANIM_WALK, 1.0f, 4.0f, endFrame, ANIMMODE_LOOP_INTERP,
+                 -4.0f);
     self->actor.speed = 0.4f;
     self->action = EN_RD_ACTION_WALKING_TO_PLAYER_OR_RELEASING_GRAB;
     self->actionFunc = EnRd_WalkToPlayer;
@@ -123,11 +123,11 @@ void EnRd_AttemptPlayerFreeze(EnRd* self, PlayState* play) {
 }
 
 #ifdef NON_MATCHING
-// 17 words off: the 0 stored into skeleton.unk_89 and danceEndTimer is kept in r5, where the game sets a register to 0
+// 17 words off: the 0 stored into skelAnime.unk_89 and danceEndTimer is kept in r5, where the game sets a register to 0
 // for each.
 void FUN_00482660(EnRd* self) {
-    self->skeleton.unk_89 = 0;
-    Animation_MorphToLoop(&self->skeleton.skelAnime, (struct AnimationHeader*)19, -6.0f);
+    self->skelAnime.unk_89 = 0;
+    Animation_MorphToLoop(&self->skelAnime, (struct AnimationHeader*)19, -6.0f);
     self->action = EN_RD_ACTION_CLAPPING_DANCE;
     self->animationJudderTimer = ((Rand_ZeroOne() * 10.0f) + 5.0f) * 3.0f / 2.0f + 0.5f;
     self->danceEndTimer = 0;
@@ -138,11 +138,11 @@ void FUN_00482660(EnRd* self) {
 #endif
 
 #ifdef NON_MATCHING
-// 17 words off: the 0 stored into skeleton.unk_89 and danceEndTimer is kept in r5, where the game sets a register to 0
+// 17 words off: the 0 stored into skelAnime.unk_89 and danceEndTimer is kept in r5, where the game sets a register to 0
 // for each.
 void FUN_004bb83c(EnRd* self) {
-    self->skeleton.unk_89 = 0;
-    Animation_MorphToLoop(&self->skeleton.skelAnime, (struct AnimationHeader*)20, -6.0f);
+    self->skelAnime.unk_89 = 0;
+    Animation_MorphToLoop(&self->skelAnime, (struct AnimationHeader*)20, -6.0f);
     self->action = EN_RD_ACTION_CLAPPING_DANCE;
     self->animationJudderTimer = ((Rand_ZeroOne() * 10.0f) + 5.0f) * 3.0f / 2.0f + 0.5f;
     self->danceEndTimer = 0;
@@ -153,10 +153,10 @@ void FUN_004bb83c(EnRd* self) {
 #endif
 
 #ifdef NON_MATCHING
-// 35 words off: the 0 stored into skeleton.unk_89 is kept in a register from the start, where the game sets r1 to 0 for
-// it, and the two hint ids then take r8 and r9.
+// 35 words off: the 0 stored into skelAnime.unk_89 is kept in a register from the start, where the game sets r1 to 0
+// for it, and the two hint ids then take r8 and r9.
 void FUN_003656d0(EnRd* self, PlayState* play) {
-    FUN_004cfab0(&self->skeleton.skelAnime);
+    FUN_004cfab0(&self->skelAnime);
     Math_SmoothStepToS(&self->headRotY, 0, 1, 0x64, 0);
     Math_SmoothStepToS(&self->torsoRotY, 0, 1, 0x64, 0);
 
@@ -171,9 +171,9 @@ void FUN_003656d0(EnRd* self, PlayState* play) {
         } else {
             self->actor.hintId = TATL_HINT_ID_REDEAD;
         }
-        self->skeleton.unk_89 = 0;
-        FUN_0046bf8c(&self->skeleton.skelAnime, (struct AnimationHeader*)EN_RD_ANIM_LOOK_BACK, 0.0f, 0.0f, 19.0f,
-                     ANIMMODE_ONCE, -10.0f);
+        self->skelAnime.unk_89 = 0;
+        FUN_0046bf8c(&self->skelAnime, (struct AnimationHeader*)EN_RD_ANIM_LOOK_BACK, 0.0f, 0.0f, 19.0f, ANIMMODE_ONCE,
+                     -10.0f);
         self->actionFunc = EnRd_EndClappingOrSquattingDanceWhenPlayerIsClose;
     }
 
@@ -193,10 +193,10 @@ void FUN_003656d0(EnRd* self, PlayState* play) {
 #endif
 
 #ifdef NON_MATCHING
-// 35 words off: the 0 stored into skeleton.unk_89 is kept in a register from the start, where the game sets r1 to 0 for
-// it, and the two hint ids then take r8 and r9.
+// 35 words off: the 0 stored into skelAnime.unk_89 is kept in a register from the start, where the game sets r1 to 0
+// for it, and the two hint ids then take r8 and r9.
 void FUN_003d49ac(EnRd* self, PlayState* play) {
-    FUN_004cfab0(&self->skeleton.skelAnime);
+    FUN_004cfab0(&self->skelAnime);
     Math_SmoothStepToS(&self->headRotY, 0, 1, 0x64, 0);
     Math_SmoothStepToS(&self->torsoRotY, 0, 1, 0x64, 0);
 
@@ -211,9 +211,9 @@ void FUN_003d49ac(EnRd* self, PlayState* play) {
         } else {
             self->actor.hintId = TATL_HINT_ID_REDEAD;
         }
-        self->skeleton.unk_89 = 0;
-        FUN_0046bf8c(&self->skeleton.skelAnime, (struct AnimationHeader*)EN_RD_ANIM_LOOK_BACK, 0.0f, 0.0f, 19.0f,
-                     ANIMMODE_ONCE, -10.0f);
+        self->skelAnime.unk_89 = 0;
+        FUN_0046bf8c(&self->skelAnime, (struct AnimationHeader*)EN_RD_ANIM_LOOK_BACK, 0.0f, 0.0f, 19.0f, ANIMMODE_ONCE,
+                     -10.0f);
         self->actionFunc = EnRd_EndClappingOrSquattingDanceWhenPlayerIsClose;
     }
 
@@ -233,7 +233,7 @@ void FUN_003d49ac(EnRd* self, PlayState* play) {
 #endif
 
 void EnRd_Pirouette(EnRd* self, PlayState* play) {
-    FUN_004cfab0(&self->skeleton.skelAnime);
+    FUN_004cfab0(&self->skelAnime);
     Math_SmoothStepToS(&self->headRotY, 0, 1, 0x64, 0);
     Math_SmoothStepToS(&self->torsoRotY, 0, 1, 0x64, 0);
 
@@ -289,19 +289,19 @@ void EnRd_RiseFromCoffin(EnRd* self, PlayState* play) {
 }
 
 void FUN_002e6f40(EnRd* self, PlayState* play) {
-    if (FUN_004cfab0(&self->skeleton.skelAnime)) {
+    if (FUN_004cfab0(&self->skelAnime)) {
         EnRd_SetupIdle(self);
     }
 }
 
 #ifdef NON_MATCHING
 // 28 words off: after each CopyF32 into parentPos the parent is loaded again, where the game keeps it in r0, and the
-// 0 stored into skeleton.unk_89 in the inlined EnRd_SetupCrouch is kept in r5, where the game sets r1 to 0 for it.
+// 0 stored into skelAnime.unk_89 in the inlined EnRd_SetupCrouch is kept in r5, where the game sets r1 to 0 for it.
 static void EnRd_SetupCrouch(EnRd* self) {
-    self->skeleton.unk_89 = 0;
-    FUN_0046bf8c(&self->skeleton.skelAnime, (struct AnimationHeader*)EN_RD_ANIM_STAND_UP, -1.0f,
-                 FUN_00240c08(&self->skeleton.skelAnime, (struct AnimationHeader*)EN_RD_ANIM_STAND_UP), 0.0f,
-                 ANIMMODE_ONCE, -4.0f);
+    self->skelAnime.unk_89 = 0;
+    FUN_0046bf8c(&self->skelAnime, (struct AnimationHeader*)EN_RD_ANIM_STAND_UP, -1.0f,
+                 FUN_00240c08(&self->skelAnime, (struct AnimationHeader*)EN_RD_ANIM_STAND_UP), 0.0f, ANIMMODE_ONCE,
+                 -4.0f);
     self->action = EN_RD_ACTION_CROUCHING;
     self->actionFunc = FUN_002e6f40;
 }
@@ -335,10 +335,9 @@ void EnRd_WalkToParent(EnRd* self, PlayState* play) {
     }
 
     self->actor.world.rot.y = self->actor.shape.rot.y;
-    FUN_004cfab0(&self->skeleton.skelAnime);
+    FUN_004cfab0(&self->skelAnime);
 
-    if (FUN_004cfac0(&self->skeleton.skelAnime, 10.0f, 2.0f / 3) ||
-        FUN_004cfac0(&self->skeleton.skelAnime, 22.0f, 2.0f / 3)) {
+    if (FUN_004cfac0(&self->skelAnime, 10.0f, 2.0f / 3) || FUN_004cfac0(&self->skelAnime, 22.0f, 2.0f / 3)) {
         Actor_PlaySfx(&self->actor, NA_SE_EN_RIZA_WALK);
     } else if ((play->gameplayFrames & 0x5F) == 0) {
         Actor_PlaySfx(&self->actor, NA_SE_EN_REDEAD_CRY);
@@ -354,7 +353,7 @@ void EnRd_Dead(EnRd* self, PlayState* play) {
     Math_SmoothStepToS(&self->headRotY, 0, 1, 0x7D0, 0);
     Math_SmoothStepToS(&self->torsoRotY, 0, 1, 0x7D0, 0);
 
-    if (FUN_004cfab0(&self->skeleton.skelAnime)) {
+    if (FUN_004cfab0(&self->skelAnime)) {
         if (self->deathTimer == 0) {
             if (!Flags_GetSwitch(play, EN_RD_GET_SWITCH_FLAG(self))) {
                 Flags_SetSwitch(play, EN_RD_GET_SWITCH_FLAG(self));
@@ -372,24 +371,24 @@ void EnRd_Dead(EnRd* self, PlayState* play) {
         } else {
             self->deathTimer--;
         }
-    } else if (FUN_004cfac0(&self->skeleton.skelAnime, 29.0f, 2.0f / 3)) {
+    } else if (FUN_004cfac0(&self->skelAnime, 29.0f, 2.0f / 3)) {
         Actor_PlaySfx(&self->actor, NA_SE_EN_GERUDOFT_DOWN);
     }
 }
 
 #ifdef NON_MATCHING
 // EnRd_EndClappingOrSquattingDanceWhenPlayerIsClose, with EnRd_SetupStandUp inlined: 16 words off. The 0 stored into
-// skeleton.unk_89 and danceEndTimer is kept in r6, where the game sets a register to 0 for each, and the actionFunc
+// skelAnime.unk_89 and danceEndTimer is kept in r6, where the game sets a register to 0 for each, and the actionFunc
 // stores then merge differently. MM3D ends the dance after 15 frames (mm 10).
 static void EnRd_SetupStandUp(EnRd* self) {
-    self->skeleton.unk_89 = 0;
-    FUN_00515538(&self->skeleton.skelAnime, (struct AnimationHeader*)EN_RD_ANIM_STAND_UP, -4.0f);
+    self->skelAnime.unk_89 = 0;
+    FUN_00515538(&self->skelAnime, (struct AnimationHeader*)EN_RD_ANIM_STAND_UP, -4.0f);
     self->action = EN_RD_ACTION_STANDING_UP;
     self->actionFunc = EnRd_StandUp;
 }
 
 void EnRd_EndClappingOrSquattingDanceWhenPlayerIsClose(EnRd* self, PlayState* play) {
-    FUN_004cfab0(&self->skeleton.skelAnime);
+    FUN_004cfab0(&self->skelAnime);
     if ((play->gameplayFrames & 0x5F) == 0) {
         Actor_PlaySfx(&self->actor, NA_SE_EN_REDEAD_CRY);
     }

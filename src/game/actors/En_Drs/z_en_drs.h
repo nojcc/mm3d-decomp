@@ -19,7 +19,6 @@ typedef void (*EnDrsActionFunc)(struct EnDrs*, PlayState*);
 typedef struct EnDrs {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x280 */ char unk_280[0x4];
     /* 0x284 */ void* moonMaskModel; // MM3D's
     /* 0x288 */ SkelJoint jointTable[WEDDING_DRESS_MANNEQUIN_LIMB_MAX];
     /* 0x324 */ SkelJoint morphTable[WEDDING_DRESS_MANNEQUIN_LIMB_MAX];

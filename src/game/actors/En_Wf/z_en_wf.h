@@ -17,7 +17,7 @@ typedef void (*EnWfActionFunc)(struct EnWf*, PlayState*);
 typedef struct EnWf {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x280 */ char unk_280[0xA7C];
+    /* 0x284 */ char unk_284[0xA78];
     /* 0xCFC */ EnWfActionFunc actionFunc;
     /* 0xD00 */ char unk_D00[0x6];
     /* 0xD06 */ s16 unk_29A; // mm's name, after its offset there

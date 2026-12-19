@@ -16,7 +16,7 @@ typedef void (*EnAhActionFunc)(struct EnAh*, PlayState*);
 typedef struct EnAh {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x280 */ char unk_280[0x8];
+    /* 0x284 */ char unk_284[0x4];
     /* 0x288 */ EnAhActionFunc actionFunc;
     /* 0x28C */ char unk_28C[0x5C];
     /* 0x2E8 */ u8 scheduleResult;

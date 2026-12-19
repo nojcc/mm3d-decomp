@@ -71,8 +71,8 @@ static ColliderCylinderInit sCylinderInit = {
     { 20, 50, 0, { 0, 0, 0 } },
 };
 
-static void EnFuSkeleton_ChangeAnimationByInfo(EnFuSkeleton* skeleton, AnimationInfo* animationInfo, s32 animIndex) {
-    Actor_ChangeAnimationByInfo2(&skeleton->skelAnime, animationInfo, animIndex);
+static void EnFuSkeleton_ChangeAnimationByInfo(SkelAnime* skeleton, AnimationInfo* animationInfo, s32 animIndex) {
+    Actor_ChangeAnimationByInfo2(skeleton, animationInfo, animIndex);
     if (animationInfo->animation != gHoneyAndDarlingGameDanceLoopAnim) {
         skeleton->unk_89 = false;
     } else {
@@ -81,7 +81,7 @@ static void EnFuSkeleton_ChangeAnimationByInfo(EnFuSkeleton* skeleton, Animation
 }
 
 void func_809622FC(EnFu* self) {
-    EnFuSkeleton_ChangeAnimationByInfo(&self->skeleton, sAnimationInfo, HONEY_DARLING_ANIM_CUP_CHEEKS);
+    EnFuSkeleton_ChangeAnimationByInfo(&self->skelAnime, sAnimationInfo, HONEY_DARLING_ANIM_CUP_CHEEKS);
     self->actionFunc = func_80962340;
 }
 
@@ -141,7 +141,7 @@ void EnFu_Init(Actor* thisx, PlayState* play) {
         s32 i;
 
         ActorShape_Init(&self->actor.shape, 0.0f, ActorShadow_DrawCircle, 36.0f);
-        FUN_00222064(&self->actor, play, &self->skeleton.skelAnime, 0, 0, (s32)self->jointTable, (s32)self->morphTable,
+        FUN_00222064(&self->actor, play, &self->skelAnime, 0, 0, (s32)self->jointTable, (s32)self->morphTable,
                      HONEY_AND_DARLING_LIMB_MAX);
         for (i = 0; i < ARRAY_COUNT(self->models); i++) {
             self->models[i] = FUN_00203a30(&self->actor, play, 135, 1, 1);
@@ -188,7 +188,7 @@ void EnFu_Destroy(Actor* thisx, PlayState* play) {
     for (i = 0; i < ARRAY_COUNT(self->models); i++) {
         FUN_00208e4c(&self->models[i]);
     }
-    FUN_001fd148(&self->skeleton.skelAnime);
+    FUN_001fd148(&self->skelAnime);
 }
 
 static s32 func_809638F8(PlayState* play) {
@@ -636,7 +636,7 @@ void func_80962F4C(EnFu* self, PlayState* play) {
 
     if (func_80961D10(self)) {
         Message_StartTextbox(play, 0x288B, &self->actor);
-        EnFuSkeleton_ChangeAnimationByInfo(&self->skeleton, sAnimationInfo, HONEY_DARLING_ANIM_9);
+        EnFuSkeleton_ChangeAnimationByInfo(&self->skelAnime, sAnimationInfo, HONEY_DARLING_ANIM_9);
     }
 
     if ((!DynaPolyActor_IsPlayerAbove((DynaPolyActor*)self->actor.child) &&

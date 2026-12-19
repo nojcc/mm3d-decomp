@@ -30,7 +30,6 @@ typedef struct EnNb {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ char unk_1F8[4];
     /* 0x1FC */ SkelAnime skelAnime;
-    /* 0x284 */ char unk_284pad[4];
     /* 0x288 */ EnNbActionFunc actionFunc;
     /* 0x28C */ char unk_28C[0x5C];
     /* 0x2E8 */ u8 scheduleResult;

@@ -4,6 +4,7 @@
 #define MM3D_Z_DEMO_TRE_LGT_H
 
 #include "global.h"
+#include "grezzo/class_0063a3b8.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -18,8 +19,8 @@ typedef struct {
 
 typedef struct DemoTreLgt {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x280 */ char unk_280[0x8C4];
+    /* 0x1F8 */ Unk63A3B8 skelAnime;
+    /* 0x258 */ char unk_258[0x8EC];
     /* 0xB44 */ u32 colorAlpha1;
     /* 0xB48 */ u32 colorAlpha2;
     /* 0xB4C */ u8 status;

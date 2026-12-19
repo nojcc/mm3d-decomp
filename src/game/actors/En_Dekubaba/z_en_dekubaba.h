@@ -21,7 +21,7 @@ typedef void (*EnDekubabaActionFunc)(struct EnDekubaba*, PlayState*);
 typedef struct EnDekubaba {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x280 */ char unk_280[0x150];
+    /* 0x284 */ char unk_284[0x14C];
     /* 0x3D0 */ EnDekubabaActionFunc actionFunc;
     /* 0x3D4 */ u8 drawDmgEffType;
     /* 0x3D6 */ s16 timer;

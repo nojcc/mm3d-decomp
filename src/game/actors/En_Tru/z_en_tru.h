@@ -28,7 +28,7 @@ typedef struct EnTruUnkStruct {
 typedef struct EnTru {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x280 */ char unk_280[0xC84];
+    /* 0x284 */ char unk_284[0xC80];
     /* 0xF04 */ EnTruActionFunc actionFunc;
     /* 0xF08 */ char unk_F08[0x6C];
     /* 0xF74 */ s32 msgScriptPos;

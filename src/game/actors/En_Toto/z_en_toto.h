@@ -56,7 +56,7 @@ typedef struct EnToto {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ char unk_1F8[0x4];
     /* 0x1FC */ SkelAnime skelAnime;
-    /* 0x284 */ char unk_284[0x6EC];
+    /* 0x288 */ char unk_288[0x6E8];
     /* 0x970 */ FaceChange faceChange;
     /* 0x974 */ char unk_974[0x58];
     /* 0x9CC */ u8 actionFuncIndex;

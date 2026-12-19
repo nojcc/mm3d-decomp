@@ -16,7 +16,7 @@ typedef void (*EnWizActionFunc)(struct EnWiz*, PlayState*);
 typedef struct EnWiz {
     /* 0x0000 */ Actor actor;
     /* 0x01F8 */ SkelAnime skelAnime;
-    /* 0x0280 */ char unk_280[0x18B0];
+    /* 0x0284 */ char unk_284[0x18AC];
     /* 0x1B30 */ EnWizActionFunc actionFunc;
     /* 0x1B34 */ s16 action;
     /* 0x1B36 */ s16 timer;

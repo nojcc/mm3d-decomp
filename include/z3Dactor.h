@@ -205,26 +205,84 @@ typedef struct SkelJoint {
     /* 0x30 */ uint32_t unk_30;
 } SkelJoint; // size = 0x34
 
-// An actor's skeleton (docs/actors.md "Skeletons"); the player's is at +0x334.
+// A loaded CSAB, a skeleton's animation, as far as its players read it: SkelAnime's slot 6 finds it by index and
+// Unk63BF7C (include/grezzo/anim_player_factories.h) plays it. The file holds, at the offset in its word at +0x20, the
+// frame count and a loop flag.
+typedef struct CsabAnim {
+    /* 0x00 */ char unk_00[0x10];
+    /* 0x10 */ int32_t frameCount;
+    /* 0x14 */ uint8_t loop;
+} CsabAnim;
+
+typedef struct CsabHeader {
+    /* 0x00 */ char unk_00[0x20];
+    /* 0x20 */ uint32_t animOffset;
+} CsabHeader;
+
+typedef struct CsabResource {
+    /* 0x0 */ void* vtable;
+    /* 0x4 */ CsabHeader* file;
+} CsabResource;
+
+// An actor's skeleton (docs/actors.md "Skeletons"); the player's is at +0x334. A C++ class with the vtable pointer at
+// +0x00; its vtable's address point is 0x63A1D8 and its constructor is 0x22904C. The field names after `model` are
+// mm's SkelAnime's, as Animation_ChangeImpl (0x48E850) and the update (slot 8) use them. Its size is the step between
+// the ten skeletons EnWiz_ChangeAnim (0x2F6428) walks.
 typedef struct SkelAnime {
-    /* 0x00 */ char unk_00[0x4];
+    virtual void vfunc_00(); // [0] 0x5A476C: puts every field back to what the constructor sets
+    virtual void vfunc_04(); // [1] 0 in the vtable: --vfe removed it
+    // [2] to [4] make the model and, where a table is NULL, the joint tables: [2] 0x228C84 starts an animation through
+    // slot 7, [3] 0x5A45AC through FUN_0046bf8c (none for -1), [4] 0x228E00 has no CMB manager to keep.
+    virtual void vfunc_08(struct ZARInfo* zarInfo, struct PlayState* play, void* cmb, void* arg3,
+                          struct AnimationHeader* animation, uint8_t arg5, SkelJoint* jointTable,
+                          SkelJoint* morphTable);
+    virtual void vfunc_0C(struct ZARInfo* zarInfo, struct PlayState* play, void* cmb, void* arg3,
+                          struct AnimationHeader* animation, SkelJoint* jointTable, SkelJoint* morphTable);
+    virtual void vfunc_10(struct ZARInfo* zarInfo, struct PlayState* play, void* cmb, struct AnimationHeader* animation,
+                          uint8_t arg4, SkelJoint* jointTable, SkelJoint* morphTable);
+    virtual void vfunc_14();                                                  // [5] 0x1FD148 (FUN_001fd148): frees it
+    virtual struct CsabResource* vfunc_18(struct AnimationHeader* animation); // [6] 0x60A678: the animation by index
+    virtual void vfunc_1C(struct PlayState* play, struct AnimationHeader* animation, uint8_t mode, float playSpeed,
+                          float startFrame, float endFrame, float morphFrames); // [7] 0x1FD1DC: changes the animation
+    virtual int32_t vfunc_20(struct PlayState* play); // [8] 0x238518: the update; whether the animation has ended
+    virtual SkelJoint* vfunc_24();                    // [9] 0x5A4754: jointTable
+    virtual SkelJoint* vfunc_28();                    // [10] 0x5A475C: jointTable
+    virtual SkelJoint* vfunc_2C();                    // [11] 0x5A4764: morphTable
+    virtual void vfunc_30(struct AnimationHeader* animation, uint8_t limbCount, SkelJoint* table); // [12] 0x5A4800
+
     /* 0x04 */ struct ZARInfo* zarInfo; // the skeleton's object's archive (SkelAnime_SetFaceAnimations)
-    /* 0x08 */ char unk_08[0x2C];
-    /* 0x34 */ void* model; // what SkelAnime_DrawOpa queues
-    /* 0x38 */ char unk_38[0x4];
+    /* 0x08 */ void* cmb;               // the CMB manager its model is made from
+    /* 0x0C */ char unk_0C[0x20];       // its limb callback object, a Unk63A7D4 (include/grezzo/class_0063a7d4.h)
+    /* 0x2C */ void* unk_2C;            // points to the one above once the model is made; cleared with it
+    /* 0x30 */ char unk_30[0x4];
+    /* 0x34 */ struct Model* model; // what SkelAnime_DrawOpa queues
+    /* 0x38 */ int32_t unk_38;
     /* 0x3C */ struct AnimationHeader* animation; // the playing animation, an index for most (EnDinofos_JumpSlash)
-    /* 0x40 */ char unk_40[0x8];
+    /* 0x40 */ float morphWeight;                 // 1 when a morph starts; the update takes morphRate off it
+    /* 0x44 */ float morphRate;                   // 1 / morphFrames
     /* 0x48 */ float curFrame;
     /* 0x4C */ float playSpeed;  // EnNeoReeba_SetupSink's 2.0f
     /* 0x50 */ float startFrame; // what func_808CC820 (EnVm) sets curFrame back to, as mm's sets it to startFrame
     /* 0x54 */ float endFrame; // the frame EnSyatekiOkuta_Hide asks FUN_004cfac0 about, as mm reads skelAnime.endFrame
     /* 0x58 */ float animLength; // oot3d's name, after endFrame; FUN_004ab850 wraps a negative frame by it
-    /* 0x5C */ char unk_5C[0x20];
+    /* 0x5C */ int8_t taper;     // what a tapered morph was given (Animation_ChangeImpl's argument)
+    /* 0x5D */ uint8_t unk_5D;   // slots 2 and 4 store an argument
+    /* 0x5E */ char unk_5E[0x4];
+    /* 0x62 */ uint8_t mode;   // the ANIMMODE_* it was started with
+    /* 0x63 */ uint8_t update; // which update slot 8 runs, where mm keeps a function pointer
+    /* 0x64 */ char unk_64[0x18];
     /* 0x7C */ uint8_t limbCount;
-    /* 0x7D */ char unk_7D[0x3];
+    /* 0x7D */ uint8_t unk_7D;
+    /* 0x7E */ uint8_t unk_7E;
+    /* 0x7F */ uint8_t unk_7F;        // 1 while it is counted in D_0064FB70's third word
     /* 0x80 */ SkelJoint* jointTable; // limbCount joints, posed in the update, read by the draw
-    /* 0x84 */ SkelJoint* unk_84;     // a second joint table
-} SkelAnime;                          // size = 0x88 (at least)
+    /* 0x84 */ SkelJoint* morphTable; // the second joint table, what a morph starts from
+    /* 0x88 */ uint8_t unk_88;
+    /* 0x89 */ uint8_t
+        unk_89; // given to the pose of each frame (0x23D130); SubS_ChangeAnimationByInfoS's callers set it
+    /* 0x8A */ uint8_t ownsTables; // the joint tables came from the heap, so slot 5 frees them
+    /* 0x8B */ char unk_8B[0x1];
+} SkelAnime; // size = 0x8C
 
 // From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64actor.h.
 typedef enum NpcTrackingMode {
@@ -557,18 +615,24 @@ struct AnimTarget {
     virtual void Apply(void* model, float frame); // [2]
 };
 
-// What AnimPlayer's destructor hands each target back to: the object at 0x6A3A48 (D_006A3A48, returned by
-// FUN_001ccdb4). The destructor calls slot 6 with each target, then clears the target's entry. The other slots
-// are not read yet.
-struct AnimTargetMgr {
-    virtual void vfunc_00();
-    virtual void vfunc_04();
-    virtual void vfunc_08();
-    virtual void vfunc_0C();
-    virtual void vfunc_10();
-    virtual void vfunc_14();
-    virtual void vfunc_18(AnimTarget* target); // [6]
-};
+// The allocator Grezzo's model and layout classes are made and freed through: the pointer at 0x6A3A48 (D_006A3A48's
+// first word, returned by FUN_001ccdb4). The class whose vtable address point is 0x63BB04; its constructor (0x105E54)
+// clears the fields, and 0x103ED4 gives it 0x60 bytes. No assert string names it. The slots not listed are 0 in the
+// vtable (--vfe); both allocating slots pass on to 0x13CB60.
+struct Unk63BB04 {
+    virtual ~Unk63BB04();                                 // [0] and [1] 0
+    virtual void* Alloc(uint32_t size);                   // [2] 0x5E2C1C: aligned to 4
+    virtual void vfunc_0C();                              // [3] 0
+    virtual void* vfunc_10(uint32_t size, int32_t align); // [4] 0x5E2BF4: Alloc with the alignment given
+    virtual void vfunc_14();                              // [5] 0
+    virtual void Free(void* ptr);                         // [6] 0x5E2BE0: nothing when ptr is NULL
+
+    /* 0x04 */ void* unk_04; // a second object, its vtable 0x63AF88; the slots pass it on
+    /* 0x08 */ int32_t unk_08[6];
+    /* 0x20 */ char unk_20[0x38];
+    /* 0x58 */ int32_t unk_58;
+    /* 0x5C */ char unk_5C[0x4];
+}; // size = 0x60
 
 // A material animation playing on a model (docs/frame.md "Material animations"; the class is worked
 // through in docs/grezzo_classes.md). A C++ class with the vtable pointer at +0x00. Its vtable is
@@ -580,7 +644,7 @@ struct AnimTargetMgr {
 // symbols/vtable_zeros.csv.
 struct AnimPlayer {
     AnimPlayer(); // 0x1F203C
-    // [0] 0x1EE430 (complete) and [1] 0x5EC464 (deleting): hand each target back to the AnimTargetMgr
+    // [0] 0x1EE430 (complete) and [1] 0x5EC464 (deleting): give each target back to the allocator (Unk63BB04)
     virtual ~AnimPlayer();
     virtual void Step();                      // [2] 0x5EC308
     virtual void Update();                    // [3] 0x223F8C
@@ -653,32 +717,44 @@ struct AnimPlayerList {
 // player at the model's +0x98, r1 the method: AnimPlayer_Update for an AnimPlayer), from its start.
 #define MODEL_UPDATE_MATERIAL_CALL 0x58
 
-// The animation at a model's +0x94, which Model_Update (0x223EDC) updates through its vtable's +0xC before the
-// AnimPlayer at +0x98 (docs/frame.md "Material animations"). A C++ class with the vtable pointer at +0x00; its methods
-// are not read yet.
-struct ModelAnim94 {
-    virtual void vfunc_00();
-    virtual void vfunc_04();
-    virtual void vfunc_08();
-    virtual void vfunc_0C(); // [3] its update, from Model_Update
-    virtual void vfunc_10();
-    virtual void vfunc_14();
-    virtual void vfunc_18(float frame); // [6] func_80BCEC6C (EffKamejimaWave) passes 0.0f: probably a set-frame
-};
-
-// A model's skeleton (+0x90), as far as FUN_00239320 reads it.
-struct ModelSkeleton {
-    /* 0x00 */ char unk_00[0x1C];
-    /* 0x1C */ MtxF* jointMtxs; // one per joint
-};
-
-// A model, as far as the actors in src/ read it.
+// A model. A C++ class with the vtable pointer at +0x00; its vtable's address point is 0x63BED4 and its constructor is
+// 0x1416D0, which FUN_001fd6f4 (0x1FD6F4) calls on 0xD4 bytes. It derives from the class at 0x63C094 (constructor
+// 0x14207C), which Unk63C030 (include/grezzo/class_0063c030.h) derives from too, and that from Unk63C070. The parts are
+// declared in include/grezzo/; FUN_001fd6f4 has the factories in Unk1097F4 make the first three.
 struct Model {
-    /* 0x00 */ char unk_00[0x90];
-    /* 0x90 */ ModelSkeleton* skeleton;
-    /* 0x94 */ ModelAnim94* unk_94;
-    /* 0x98 */ AnimPlayer* materialAnim; // its material animation (Model_Update steps it)
-};
+    virtual ~Model();                  // [0] 0x5EC220: deletes its parts; [1] 0 (--vfe removed the deleting one)
+    virtual void vfunc_08(void* arg);  // [2] 0x5EC1AC: calls arg's slot 3 with the model
+    virtual void vfunc_0C();           // [3] 0x5EC13C: buildScaled (0x5EED3C), then the world bounding sphere
+    virtual void vfunc_10();           // [4] 0x610AD8
+    virtual void vfunc_14();           // [5] 0
+    virtual void vfunc_18();           // [6] 0x610AE0
+    virtual void vfunc_1C(MtxF* mtx);  // [7] 0x5EED6C
+    virtual void vfunc_20();           // [8] 0
+    virtual void vfunc_24(Vec3f* pos); // [9] 0x2240E0: the position in unk_18
+    virtual void vfunc_28(Vec3s* rot); // [10] 0x5EED94: the rotation in unk_18, then slot 9 with its position
+
+    /* 0x04 */ void* unk_04;
+    /* 0x08 */ void* unk_08;
+    /* 0x0C */ Vec3f scale; // 0x2240F8 sets it
+    /* 0x18 */ MtxF unk_18; // the model's own matrix; 0x2240E8 sets its position
+    /* 0x48 */ MtxF unk_48; // unk_18 with the scale (buildScaled), what the skeleton and the sphere are taken through
+    /* 0x78 */ Vec3f unk_78;
+    /* 0x84 */ Vec3f unk_84;
+    /* 0x90 */ struct Unk63C018* skeleton;
+    /* 0x94 */ struct Unk63BF7C* skelPlayer;  // its skeletal animation's player (Model_Update steps it)
+    /* 0x98 */ AnimPlayer* materialAnim;      // its material animation (Model_Update steps it)
+    /* 0x9C */ void* unk_9C;                  // what FUN_001ff064 and FUN_001e4adc set materials' constants in
+    /* 0xA0 */ struct Unk63BCE4* unk_A0;      // what draws it: its joints, materials and resource
+    /* 0xA4 */ struct Unk63BCE4* unk_A4;      // a second one, only when the maker's unk_2C is set
+    /* 0xA8 */ struct Unk63BBB4Resource* res; // 0x14169C sets it, counting its users
+    /* 0xAC */ int32_t unk_AC;
+    /* 0xB0 */ Vec3f boundsCenter; // from its first material's box, halved
+    /* 0xBC */ float boundsRadius;
+    /* 0xC0 */ Vec3f worldBoundsCenter; // slot 3 takes it through unk_48
+    /* 0xCC */ float worldBoundsRadius; // boundsRadius by the largest scale
+    /* 0xD0 */ uint8_t unk_D0;          // the constructor sets 1
+    /* 0xD1 */ char unk_D1[0x3];
+}; // size = 0xD4
 
 extern "C" MtxF* FUN_00239320(Model* model, s32 jointIndex); // 0x239320: a joint's matrix
 

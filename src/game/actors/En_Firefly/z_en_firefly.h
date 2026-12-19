@@ -16,7 +16,7 @@ typedef void (*EnFireflyActionFunc)(struct EnFirefly*, PlayState*);
 typedef struct EnFirefly {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x280 */ char unk_280[0x4E4];
+    /* 0x284 */ char unk_284[0x4E0];
     /* 0x764 */ EnFireflyActionFunc actionFunc;
     /* 0x768 */ u8 auraType;    // KeeseAuraType
     /* 0x769 */ u8 currentType; // KeeseCurrentType

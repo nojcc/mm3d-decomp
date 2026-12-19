@@ -18,7 +18,7 @@ typedef struct EnSth {
     /* 0x1F8 */ ColliderCylinder collider;
     /* 0x250 */ char unk_250[0x4];
     /* 0x254 */ SkelAnime skelAnime;
-    /* 0x2DC */ char unk_2DC[0x684];
+    /* 0x2E0 */ char unk_2E0[0x680];
     /* 0x960 */ Vec3s headRot;
     /* 0x966 */ s16 animIndex;
     /* 0x968 */ u16 sthFlags;

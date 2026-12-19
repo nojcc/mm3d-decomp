@@ -26,7 +26,7 @@ typedef struct EnMaYts {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ char unk_1F8[0x4];
     /* 0x1FC */ SkelAnime skelAnime;
-    /* 0x284 */ char unk_284[0x1F8];
+    /* 0x288 */ char unk_288[0x1F4];
     /* 0x47C */ EnMaYtsActionFunc actionFunc;
     /* 0x480 */ char unk_480[0xAAA];
     /* 0xF2A */ s16 overrideEyeTexIndex; // If non-zero, then this index will be used instead of eyeTexIndex

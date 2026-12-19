@@ -33,7 +33,6 @@ typedef struct EnHintSkb {
     /* 0x1F8 */ ColliderJntSph collider;
     /* 0x218 */ char unk_218[0xA0];
     /* 0x2B8 */ SkelAnime skelAnime;
-    /* 0x340 */ char unk_340[0x4];
     /* 0x344 */ EnHintSkbActionFunc actionFunc;
     /* 0x348 */ char unk_348[0xA8];
     /* 0x3F0 */ f32 drawDmgEffAlpha;

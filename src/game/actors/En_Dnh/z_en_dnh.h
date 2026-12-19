@@ -20,7 +20,6 @@ typedef struct EnDnh {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ EnDnhActionFunc actionFunc;
     /* 0x1FC */ SkelAnime skelAnime;
-    /* 0x284 */ char unk_284[0x4];
     /* 0x288 */ SkelJoint jointTable[KOUME_KIOSK_LIMB_MAX];
     /* 0x2BC */ SkelJoint morphTable[KOUME_KIOSK_LIMB_MAX];
     /* 0x2F0 */ char faceAnims[0x1F0]; // MM3D's: set up by SkelAnime_SetFaceAnimations from skelAnime

@@ -16,7 +16,7 @@ typedef void (*EnMsActionFunc)(struct EnMs*, PlayState*);
 typedef struct EnMs {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x280 */ char unk_280[0x4E4];
+    /* 0x284 */ char unk_284[0x4E0];
     /* 0x764 */ EnMsActionFunc actionFunc;
     /* 0x768 */ ColliderCylinder collider;
 } EnMs;

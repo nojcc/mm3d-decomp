@@ -57,9 +57,6 @@ struct EnPohLanternModel;
 typedef struct EnPoh {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x280 */ char unk_280[0x1];
-    /* 0x281 */ u8 unk_281; // MM3D's own, cleared as the Poe flees
-    /* 0x282 */ char unk_282[0x2];
     /* 0x284 */ void* model;                       // MM3D's: FUN_001f4fec's
     /* 0x288 */ struct EnPohLanternModel* lantern; // MM3D's: FUN_001f4fec's
     /* 0x28C */ EnPohActionFunc actionFunc;

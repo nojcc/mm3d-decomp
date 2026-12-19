@@ -25,7 +25,7 @@ typedef void (*EnBomjimbActionFunc)(struct EnBomjimb*, PlayState*);
 typedef struct EnBomjimb {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x280 */ char unk_280[0x8E0];
+    /* 0x284 */ char unk_284[0x8DC];
     /* 0xB60 */ EnBomjimbActionFunc actionFunc;
     /* 0xB64 */ char unk_B64[0x8];
     /* 0xB6C */ s16 unk_290; // mm's name, after its offset there

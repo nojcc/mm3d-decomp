@@ -56,7 +56,7 @@ void EnJs_Destroy(Actor* thisx, PlayState* play) {
         default:
             break;
     }
-    FUN_001fd148(&self->skeleton.skelAnime);
+    FUN_001fd148(&self->skelAnime);
 }
 
 #ifdef NON_MATCHING
@@ -98,7 +98,7 @@ void func_80969748(EnJs* self, PlayState* play) {
     s32 itemAction;
     Player* player = GET_PLAYER(play);
 
-    FUN_004cfab0(&self->skeleton.skelAnime);
+    FUN_004cfab0(&self->skelAnime);
     Math_SmoothStepToS(&self->actor.world.rot.y, self->actor.yawTowardsPlayer, 6, 0x1838, 0x64);
     self->actor.shape.rot.y = self->actor.world.rot.y;
     itemAction = FUN_0046870c(play, 1);

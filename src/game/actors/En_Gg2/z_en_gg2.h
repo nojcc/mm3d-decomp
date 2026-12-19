@@ -17,7 +17,7 @@ typedef struct EnGg2 {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ char unk_1F8[0x58];
     /* 0x250 */ SkelAnime skelAnime;
-    /* 0x2D8 */ char unk_2D8[0x9AC];
+    /* 0x2DC */ char unk_2DC[0x9A8];
     /* 0xC84 */ EnGg2ActionFunc actionFunc;
     /* 0xC88 */ Path* path;
     /* 0xC8C */ s32 unk_1DC; // mm's name, after its offset there

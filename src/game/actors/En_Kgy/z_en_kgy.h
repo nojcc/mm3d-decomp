@@ -37,7 +37,7 @@ typedef void (*EnKgyActionFunc)(struct EnKgy*, PlayState*);
 typedef struct EnKgy {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x280 */ char unk_280[0x82C];
+    /* 0x284 */ char unk_284[0x828];
     /* 0xAAC */ u16 unk_29C;
     /* 0xAAE */ char unk_AAE[0x2];
     /* 0xAB0 */ EnKbt* zubora;

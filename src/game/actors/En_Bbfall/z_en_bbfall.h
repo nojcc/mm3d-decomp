@@ -16,7 +16,7 @@ typedef void (*EnBbfallActionFunc)(struct EnBbfall*, PlayState*);
 typedef struct EnBbfall {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x280 */ char unk_280[0x2DC];
+    /* 0x284 */ char unk_284[0x2D8];
     /* 0x55C */ EnBbfallActionFunc actionFunc;
     /* 0x560 */ u8 flameOpacity;
     /* 0x561 */ u8 isBgCheckCollisionEnabled;

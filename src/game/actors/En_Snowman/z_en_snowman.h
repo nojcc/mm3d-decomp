@@ -44,9 +44,7 @@ typedef void (*EnSnowmanActionFunc)(struct EnSnowman*, PlayState*);
 typedef struct EnSnowman {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x280 */ char unk_280[0x4];
     /* 0x284 */ SkelAnime snowPileSkelAnime;
-    /* 0x30C */ char unk_30C[0x4];
     /* 0x310 */ SkelJoint jointTable[EENO_LIMB_MAX];
     /* 0x4E4 */ SkelJoint morphTable[EENO_LIMB_MAX];
     /* 0x6B8 */ SkelJoint snowPileJointTable[EENO_SNOW_PILE_LIMB_MAX];

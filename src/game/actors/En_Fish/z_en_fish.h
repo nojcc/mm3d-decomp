@@ -24,7 +24,7 @@ typedef struct EnFish {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ char unk_1F8[0x70];
     /* 0x268 */ SkelAnime skelAnime;
-    /* 0x2F0 */ char unk_2F0[0x1A4];
+    /* 0x2F4 */ char unk_2F4[0x1A0];
     /* 0x494 */ EnFishUnkFunc unkFunc;
     /* 0x498 */ s16 unk_240; // mm's names, after their offsets there
     /* 0x49A */ s16 unk_242;

@@ -21,7 +21,6 @@ typedef void (*EnKarebabaActionFunc)(struct EnKarebaba*, PlayState*);
 typedef struct EnKarebaba {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x280 */ char unk_280[0x4];
     /* 0x284 */ SkelJoint jointTable[DEKUBABA_LIMB_MAX];
     /* 0x320 */ SkelJoint morphTable[DEKUBABA_LIMB_MAX];
     /* 0x3BC */ void* stemTopModel;    // MM3D's: FUN_001f4fec's, the object's model 1 (mm's gDekuBabaStemTopDL)

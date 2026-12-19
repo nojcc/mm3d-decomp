@@ -17,7 +17,7 @@ typedef struct EnZow {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ char unk_1F8[0x4];
     /* 0x1FC */ SkelAnime skelAnime;
-    /* 0x284 */ char unk_284[0xADA];
+    /* 0x288 */ char unk_288[0xAD6];
     /* 0xD5E */ u16 unk_2CA;
     /* 0xD60 */ char unk_D60[0x2];
     /* 0xD62 */ s16 unk_2CE; // mm's unk_2CE

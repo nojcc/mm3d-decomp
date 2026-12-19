@@ -16,7 +16,7 @@ typedef void (*EnPrzActionFunc)(struct EnPrz*, PlayState*);
 typedef struct EnPrz {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x280 */ char unk_280[0x1A4];
+    /* 0x284 */ char unk_284[0x1A0];
     /* 0x424 */ EnPrzActionFunc actionFunc;
     /* 0x428 */ u8 unk_1C8;
     /* 0x42C */ Vec3f unk_1CC;

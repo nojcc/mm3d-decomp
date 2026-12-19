@@ -18,7 +18,7 @@ typedef struct EnSb {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ char unk_1F8[0x4];
     /* 0x1FC */ SkelAnime skelAnime;
-    /* 0x284 */ char unk_284[0x210];
+    /* 0x288 */ char unk_288[0x20C];
     /* 0x494 */ EnSbActionFunc actionFunc;
     /* 0x498 */ char unk_498[0x5A];
     /* 0x4F2 */ s16 state; // SHELLBLADE_*

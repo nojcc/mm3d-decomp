@@ -4,7 +4,7 @@
  * Boss01_Jump. `this` is `self`. The skeleton update is FUN_004cfab0 and the two morphs are FUN_00515538
  * of index 17 (the falling slash) and index 15 (the crouch). The slash runs in state 4, and state 5 stores
  * 2 to unk_359. Landing also requires velocity.y < 0, saves the action, and sets the timer to 8 (mm's 5).
- * Both the slash and the landing clear unk_2A5.
+ * Both the slash and the landing clear skelAnime.unk_89.
  * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6). */
 #include "game/actors/Boss_01/z_boss_01.h"
 
@@ -27,7 +27,7 @@ void Boss01_Jump(Boss01* self, PlayState* play) {
         Math_ApproachS(&self->actor.world.rot.y, self->actor.yawTowardsPlayer, 5, 0x1000);
     } else if ((self->actor.velocity.y < -5.0f) && (self->prevJumpVelocityY >= -5.0f)) {
         FUN_00515538(&self->skelAnime, (struct AnimationHeader*)ODOLWA_ANIM_FALLING_SLASH, self->animMorphFrames1);
-        self->unk_2A5 = 0;
+        self->skelAnime.unk_89 = 0;
         Actor_PlaySfx(&self->actor, NA_SE_EN_MIBOSS_SWORD_OLD);
     }
 
@@ -35,7 +35,7 @@ void Boss01_Jump(Boss01* self, PlayState* play) {
         self->prevActionFunc = self->actionFunc;
         self->actionFunc = Boss01_JumpLand;
         FUN_00515538(&self->skelAnime, (struct AnimationHeader*)ODOLWA_ANIM_CROUCH, self->animMorphFrames1);
-        self->unk_2A5 = 0;
+        self->skelAnime.unk_89 = 0;
         self->timers[0] = 8;
         self->landedFromJump = false;
     }

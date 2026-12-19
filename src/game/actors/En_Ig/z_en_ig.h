@@ -25,7 +25,6 @@ typedef struct EnIg {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ ZARInfo* zarInfo;
     /* 0x1FC */ SkelAnime skelAnime;
-    /* 0x284 */ char unk_284[0x4];
     /* 0x288 */ char faceAnims[0x60]; // MM3D's: set up by SkelAnime_SetFaceAnimations from skelAnime
     /* 0x2E8 */ Path* timePath;
     /* 0x2EC */ char unk_2EC[0x18C];

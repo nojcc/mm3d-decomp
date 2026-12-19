@@ -62,17 +62,10 @@ typedef enum HoneyAndDarlingAnimation {
 
 #define ENFU_GET_PATH_INDEX(thisx) (((thisx)->params >> 8) & 0xFF)
 
-// MM3D's skeleton and the byte each animation change sets, addressed together from the skeleton (as EnJs's).
-typedef struct EnFuSkeleton {
-    /* 0x00 */ SkelAnime skelAnime;
-    /* 0x88 */ char unk_88[0x1];
-    /* 0x89 */ u8 unk_89; // whether the animation table's first entry is animation 2 (MM3D only)
-} EnFuSkeleton;
-
 typedef struct EnFu {
     /* 0x0000 */ Actor actor;
     /* 0x01F8 */ ColliderCylinder collider;
-    /* 0x0250 */ EnFuSkeleton skeleton;
+    /* 0x0250 */ SkelAnime skelAnime;
     /* 0x02DC */ void* models[10]; // MM3D's: one model of object 135 for each of the ten unk_2D8 effects
     /* 0x0304 */ EnFuActionFunc actionFunc;
     /* 0x0308 */ SkelJoint jointTable[HONEY_AND_DARLING_LIMB_MAX];

@@ -17,7 +17,7 @@ typedef struct EnPamera {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ char unk_1F8[0x5C];
     /* 0x254 */ SkelAnime skelAnime;
-    /* 0x2DC */ char unk_2DC[0x944];
+    /* 0x2E0 */ char unk_2E0[0x940];
     /* 0xC20 */ s32 animIndex; // MM3D's: the animation EnPamera_ChangeAnim last set
     /* 0xC24 */ EnPameraActionFunc actionFunc;
     /* 0xC28 */ char unk_C28[0x4];

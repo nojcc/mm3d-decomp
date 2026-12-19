@@ -16,7 +16,7 @@ typedef void (*EnBombers2ActionFunc)(struct EnBombers2*, PlayState*);
 typedef struct EnBombers2 {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x280 */ char unk_280[0x8E0];
+    /* 0x284 */ char unk_284[0x8DC];
     /* 0xB60 */ EnBombers2ActionFunc actionFunc;
     /* 0xB64 */ char unk_B64[0x14];
     /* 0xB78 */ Vec3f walkTarget;

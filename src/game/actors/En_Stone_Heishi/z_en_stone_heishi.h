@@ -17,7 +17,7 @@ typedef struct EnStoneheishi {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ char unk_1F8[0x4];
     /* 0x1FC */ SkelAnime skelAnime;
-    /* 0x284 */ char unk_284[0x684];
+    /* 0x288 */ char unk_288[0x680];
     /* 0x908 */ EnStoneheishiActionFunc actionFunc;
     /* 0x90C */ char unk_90C[0xC];
     /* 0x918 */ s32 animIndex;

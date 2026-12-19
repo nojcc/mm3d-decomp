@@ -21,7 +21,7 @@ typedef void (*EnRatActionFunc)(struct EnRat*, PlayState*);
 typedef struct EnRat {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x280 */ char unk_280[0x3B0];
+    /* 0x284 */ char unk_284[0x3AC];
     /* 0x630 */ EnRatActionFunc actionFunc;
     /* 0x634 */ u8 hasLostTrackOfPlayer;
     /* 0x635 */ u8 shouldRotateOntoSurfaces;

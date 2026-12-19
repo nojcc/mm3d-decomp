@@ -40,7 +40,6 @@ typedef void (*EnWallmasActionFunc)(struct EnWallmas*, PlayState*);
 typedef struct EnWallmas {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x280 */ char unk_280[0x4];
     /* 0x284 */ void* model; // MM3D's: func_003B9C2C's
     /* 0x288 */ EnWallmasActionFunc actionFunc;
     /* 0x28C */ u8 drawDmgEffType;

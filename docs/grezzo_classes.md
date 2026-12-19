@@ -126,7 +126,7 @@ itself, with no base class visible. The constructor is 0x1F203C, which stores th
 
 | Slot | Function | Code | What it is | Evidence |
 |---|---|---|---|---|
-| 0, 1 | 0x1EE430, 0x5EC464 | 96, 100 | the complete and deleting destructors | both store the vtable and hand each of `targets` to the object at 0x6A3A48 (`AnimTargetMgr`); the deleting one then calls operator delete (0x300234) |
+| 0, 1 | 0x1EE430, 0x5EC464 | 96, 100 | the complete and deleting destructors | both store the vtable and hand each of `targets` to the object at 0x6A3A48 (`Unk63BB04`); the deleting one then calls operator delete (0x300234) |
 | 2 | 0x5EC308 | 248 | `Step` | runtime watches (`docs/frame.md`); `Update` calls it through +8 |
 | 3 | 0x223F8C | 144 | `Update` | runtime watches (`docs/frame.md`); matched `AnimPlayerList::Update` calls it |
 | 4 | 0x229B94 | 516 | `SetAnim` | sets `anim`, the frame to 0 and `done` to false; matched En_Syateki_Okuta calls it with an animation |

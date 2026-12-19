@@ -21,7 +21,7 @@ typedef void (*EnWdhandActionFunc)(struct EnWdhand*, PlayState*);
 typedef struct EnWdhand {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x280 */ char unk_280[0x2DC];
+    /* 0x284 */ char unk_284[0x2D8];
     /* 0x55C */ EnWdhandActionFunc actionFunc;
     /* 0x560 */ s16 limbIndexBeforeCut;
     /* 0x562 */ s16 limbIndexAfterCut;

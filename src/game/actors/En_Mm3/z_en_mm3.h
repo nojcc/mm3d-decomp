@@ -18,7 +18,6 @@ typedef void (*EnMm3ActionFunc)(struct EnMm3*, PlayState*);
 typedef struct EnMm3 {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x280 */ char unk_280[0x4];
     /* 0x284 */ char faceAnims[0x1F0]; // MM3D's: set up by SkelAnime_SetFaceAnimations from skelAnime
     /* 0x474 */ ColliderCylinder collider;
     /* 0x4CC */ EnMm3ActionFunc actionFunc;

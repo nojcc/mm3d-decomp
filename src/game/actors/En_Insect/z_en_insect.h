@@ -32,7 +32,6 @@ typedef struct EnInsect {
     /* 0x1F8 */ ColliderJntSph collider;
     /* 0x218 */ ColliderJntSphElement colliderElements[1];
     /* 0x268 */ SkelAnime skelAnime;
-    /* 0x2F0 */ char unk_2F0[0x4];
     /* 0x2F4 */ SkelJoint jointTable[BUG_LIMB_MAX];
     /* 0x4C8 */ SkelJoint morphTable[BUG_LIMB_MAX];
     /* 0x69C */ EnInsectActionFunc actionFunc;

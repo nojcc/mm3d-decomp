@@ -4,7 +4,7 @@
  * EnRailgibud_TurnAwayAndShakeHead in its own unit: z_en_railgibud.cpp has statics.
  * The shake lasts 90 frames (mm's 60) and the sine's timer is scaled by 2/3, so the shake keeps mm's rate.
  * The walk speed is 0.4f * 2/3. playerStunWaitTimer is headShakeTimer: mm's two names are one union.
- * SetupWalkToHome is static: MM3D inlines it, and it clears unk_2D9.
+ * SetupWalkToHome is static: MM3D inlines it, and it clears skelAnime.unk_89.
  * EnRailgibud_TurnAwayAndShakeHead does not match yet (NON_MATCHING). */
 #include "game/actors/En_Railgibud/z_en_railgibud.h"
 
@@ -14,7 +14,7 @@ extern "C" {
 // 31 off, one short. armcc saves r6 and r7 and reuses that zero for the timer clear. The game saves neither and
 // materialises the zero with mov r0, #0.
 static void EnRailgibud_SetupWalkToHome(EnRailgibud* self) {
-    self->unk_2D9 = 0;
+    self->skelAnime.unk_89 = 0;
     Actor_ChangeAnimationByInfo2(&self->skelAnime, sEnRailgibudAnimationInfo, EN_RAILGIBUD_ANIM_WALK);
     self->actor.speed = 0.4f * 2.0f / 3.0f;
     self->actionFunc = EnRailgibud_WalkToHome;

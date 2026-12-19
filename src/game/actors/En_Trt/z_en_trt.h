@@ -27,7 +27,7 @@ typedef struct EnTrt {
     /* 0x01F8 */ EnTrtActionFunc actionFunc;
     /* 0x01FC */ EnTrtActionFunc prevActionFunc;
     /* 0x200 */ SkelAnime skelAnime;
-    /* 0x288 */ char unk_288[0xCEE];
+    /* 0x28C */ char unk_28C[0xCEA];
     /* 0xF76 */ s16 sleepSoundTimer;
     /* 0x0F78 */ s16 cutsceneState;
     /* 0x0F7A */ char unk_F7A[0x2];

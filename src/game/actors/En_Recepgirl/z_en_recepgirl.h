@@ -25,7 +25,7 @@ typedef void (*EnRecepgirlActionFunc)(struct EnRecepgirl*, PlayState*);
 typedef struct EnRecepgirl {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x280 */ char unk_280[0x960];
+    /* 0x284 */ char unk_284[0x95C];
     /* 0xBE0 */ EnRecepgirlActionFunc actionFunc;
     /* 0xBE4 */ Vec3s headRot;
     /* 0xBEA */ u8 eyeTexIndex;

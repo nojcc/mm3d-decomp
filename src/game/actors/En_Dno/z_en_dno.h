@@ -17,7 +17,6 @@ typedef struct EnDno {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ EnDnoActionFunc actionFunc;
     /* 0x1FC */ SkelAnime skelAnime;
-    /* 0x284 */ char unk_284[0x4];
     /* 0x288 */ ColliderCylinder collider;
     /* 0x2E0 */ char unk_2E0[0xA98];
     /* 0xD78 */ s32 animIndex;

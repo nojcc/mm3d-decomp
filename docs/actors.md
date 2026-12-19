@@ -63,6 +63,12 @@ the actor's joint table (0x5BFA6C, `player + 0x3B4`, the `SkelAnime`'s +0x80), r
 and 0x5EB818 multiplies it onto the parent's. A replay of the draw with the joint table written
 between two ticks draws the pose between them (z3d-mods run mm-skel-on).
 
+`SkelAnime` is a C++ class of 0x8C bytes (`include/z3Dactor.h`; vtable 0x63A1D8, constructor 0x22904C): an actor's
+bytes at its skeleton's +0x88 to +0x8B belong to it. Some actors use a second, lighter class instead, `Unk63A3B8`
+(`include/grezzo/class_0063a3b8.h`; vtable 0x63A3B8, constructor 0x5A9478, 0x60 bytes): its joints are 0x3C-byte
+matrices with a position, its update is 0x5A916C and its change of animation 0x5A9350. An actor whose update calls
+0x5A916C holds that one at +0x1F8, not a `SkelAnime`.
+
 ## The target arrow
 The spinning green arrow over South Clock Town's owl statue is the Z-target arrow, not an actor
 of its own: `Target_Draw` (0x18F32C, the N64 game's) draws it from `func_00170670` (+0x50) with

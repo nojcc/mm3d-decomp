@@ -2,8 +2,8 @@
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Poh/z_en_poh.c: func_80B2D6EC.
  * A unit of its own so func_80B2C9B8 (defined in z_en_poh.cpp) stays a call. SkelAnime_Update is FUN_004cfab0, and
- * func_80B2CD14 is inlined: it resets the animation through FUN_00512ba4 and stores the play speed, unk_281, the
- * action, unk_18E and the speed in that order. */
+ * func_80B2CD14 is inlined: it resets the animation through FUN_00512ba4 and stores the play speed, skelAnime.unk_89,
+ * the action, unk_18E and the speed in that order. */
 #include "game/actors/En_Poh/z_en_poh.h"
 
 extern "C" {
@@ -15,7 +15,7 @@ extern "C" {
 static void func_80B2CD14(EnPoh* self) {
     FUN_00512ba4(&self->skelAnime, 2);
     self->skelAnime.playSpeed = 1.0f;
-    self->unk_281 = 0;
+    self->skelAnime.unk_89 = 0;
     self->actionFunc = func_80B2CD64;
     self->unk_18E = 0;
     self->actor.speed = 2.0f;

@@ -39,7 +39,6 @@ typedef struct EnJg {
     /* 0x1FC */ Actor* icePoly;
     /* 0x200 */ ColliderCylinder collider;
     /* 0x258 */ SkelAnime skelAnime;
-    /* 0x2E0 */ char unk_2E0[0x4];
     /* 0x2E4 */ SkelJoint jointTable[GORON_ELDER_LIMB_MAX];
     /* 0x8C8 */ SkelJoint morphTable[GORON_ELDER_LIMB_MAX];
     /* 0xEAC */ EnJgActionFunc actionFunc;

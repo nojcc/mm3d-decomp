@@ -54,7 +54,7 @@ typedef struct EnOt {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ EnOtActionFunc actionFunc;
     /* 0x1FC */ SkelAnime skelAnime;
-    /* 0x284 */ char unk_284[0x5AC];
+    /* 0x288 */ char unk_288[0x5A8];
     /* 0x830 */ s32 animIndex;
     /* 0x834 */ ActorPathing actorPath;
     /* 0x8A0 */ u16 unk_32C; // mm's name, after its offset there; likewise below

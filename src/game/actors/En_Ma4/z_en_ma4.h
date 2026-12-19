@@ -19,7 +19,7 @@ typedef struct EnMa4 {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ char unk_1F8[0x4];
     /* 0x1FC */ SkelAnime skelAnime;
-    /* 0x284 */ char unk_284[0x1F8];
+    /* 0x288 */ char unk_288[0x1F4];
     /* 0x47C */ EnMa4ActionFunc actionFunc;
     /* 0x480 */ char unk_480[0xABA];
     /* 0xF3A */ s16 type;

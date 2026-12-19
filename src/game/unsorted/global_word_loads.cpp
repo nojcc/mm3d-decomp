@@ -79,7 +79,7 @@ uint32_t FUN_001df8b8(void) {
     return D_006A3A48.unk_24;
 }
 
-void* FUN_001f19e8(void) {
+Unk1097F4* FUN_001f19e8(void) {
     return D_006A3A48.unk_20;
 }
 

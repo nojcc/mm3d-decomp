@@ -32,23 +32,39 @@ typedef struct UiWidgetPlace {
     /* 0x4C */ uint32_t activeFlags;
 } UiWidgetPlace; // size = 0x50
 
+// The class whose vtable address point is 0x63AB10 (header at 0x63AB08); its constructor is 0x5C5770.
 typedef struct UiWidget {
+#ifdef __cplusplus
+    virtual ~UiWidget();                                             // [0] 0x5C57EC, [1] 0
+    virtual void vfunc_08(UiWidget* parent, const char* name);       // [2] 0x5C5018: sets it up as a parent's child
+    virtual void vfunc_0C(struct UiLayout* owner, const char* name); // [3] 0x5C5264: sets it up as a layout's root
+    virtual void vfunc_10();                                         // [4] 0x5C5428: takes it out of its parent
+    virtual void vfunc_14(void* arg0, void* arg1, void* arg2, float arg3, float arg4); // [5] 0x179F00
+#else
     /* 0x000 */ void* vtable;
+#endif
     /* 0x004 */ struct UiLayout* owner;
     /* 0x008 */ struct UiWidget** siblings; // the parent's children, NULL for a root
     /* 0x00C */ int32_t index;              // in siblings, -1 for a root
     /* 0x010 */ const char* name;
     /* 0x014 */ struct UiWidget** children;
-    /* 0x018 */ uint32_t childCount;
-    /* 0x01C */ char unk_01C[0x4];
+    /* 0x018 */ uint32_t childCount;     // the slots in children
+    /* 0x01C */ int32_t unk_01C;         // the children set: 0x5C55E8 counts it up and down
     /* 0x020 */ struct UiLayout* layout; // the layout a widget stands for, or NULL
-    /* 0x024 */ char unk_024[0x4];
+    /* 0x024 */ int16_t unk_024;         // -1 to start with
+    /* 0x026 */ char unk_026[0x2];
     /* 0x028 */ void* element;   // what the pane draws: a text or a picture (docs/ui.md "Elements")
     /* 0x02C */ float bounds[4]; // left, top, right, bottom on the screen, as last drawn
     /* 0x03C */ UiWidgetPlace place;
-    /* 0x08C */ char unk_08C[0x54];
-    /* 0x0E0 */ float world[3][4]; // the widget's screen transform as last drawn; x moves at [0][3]
-    /* 0x110 */ char unk_110[0x2C];
+    /* 0x08C */ UiWidgetPlace unk_08C; // a second place block, set to the same start (0x5C4DA4)
+    /* 0x0DC */ uint8_t unk_0DC;       // 1 once set up; slot 4 does nothing without it
+    /* 0x0DD */ uint8_t unk_0DD;
+    /* 0x0DE */ char unk_0DE[0x1];
+    /* 0x0DF */ uint8_t unk_0DF;     // 7 to start with
+    /* 0x0E0 */ float world[3][4];   // the widget's screen transform as last drawn; x moves at [0][3]
+    /* 0x110 */ float unk_110[2][3]; // the identity to start with
+    /* 0x128 */ int32_t unk_128[4];
+    /* 0x138 */ uint32_t unk_138;
 } UiWidget; // size = 0x13C
 
 // Inlined by Grezzo's layouts: each changes nothing when bit 0 already matches.
@@ -66,8 +82,16 @@ static inline void UiWidget_Hide(UiWidgetPlace* place) {
     }
 }
 
+// The class at 0x63AB30; include/grezzo/class_0063ab30.h has it as the base of Grezzo's layout classes.
 typedef struct UiLayout {
+#ifdef __cplusplus
+    virtual ~UiLayout();                                                        // [0] 0x5C595C, [1] 0
+    virtual void vfunc_08(Vec3f v);                                             // [2] 0x5C5810
+    virtual void vfunc_0C();                                                    // [3] 0x5C53EC
+    virtual void vfunc_10(void* a, void* b, void* c, float speed, float extra); // [4] 0x161AB4
+#else
     /* 0x000 */ void* vtable;
+#endif
     /* 0x004 */ void* layoutClass;
     /* 0x008 */ UiWidget root;
     /* 0x144 */ char unk_144[0x2C];

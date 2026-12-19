@@ -17,7 +17,7 @@ typedef struct EnGuardNuts {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ char unk_1F8[0x4];
     /* 0x1FC */ SkelAnime skelAnime;
-    /* 0x284 */ char unk_284[0x5A0];
+    /* 0x288 */ char unk_288[0x59C];
     /* 0x824 */ EnGuardNutsActionFunc actionFunc;
     /* 0x828 */ s16 eyeState;
     /* 0x82A */ s16 blinkTimer;

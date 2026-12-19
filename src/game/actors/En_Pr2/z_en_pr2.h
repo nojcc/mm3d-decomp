@@ -14,7 +14,7 @@ struct EnPr2;
 typedef struct EnPr2 {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x280 */ char unk_280[0x436 - 0x280];
+    /* 0x284 */ char unk_284[0x436 - 0x284];
     /* 0x436 */ s16 bubbleToggle;
     /* 0x438 */ s16 mainTimer;
     /* 0x43A */ s16 idleTimer;

@@ -17,7 +17,7 @@ typedef struct EnMnk {
     /* 0x000 */ Actor actor; // mm's picto.actor
     /* 0x1F8 */ char unk_1F8[0x8];
     /* 0x200 */ SkelAnime skelAnime;
-    /* 0x288 */ char unk_288[0x9DC];
+    /* 0x28C */ char unk_28C[0x9D8];
     /* 0xC64 */ EnMnkActionFunc actionFunc;
 } EnMnk;
 

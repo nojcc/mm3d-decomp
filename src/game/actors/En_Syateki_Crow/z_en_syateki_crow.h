@@ -17,7 +17,6 @@ typedef struct EnSyatekiCrow {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ char unk_1F8[0x30];
     /* 0x228 */ SkelAnime skelAnime;
-    /* 0x2B0 */ char unk_2B0[0x4];
     /* 0x2B4 */ void (*actionFunc)(struct EnSyatekiCrow*, PlayState*);
     /* 0x2B8 */ s16 waitTimer;
     /* 0x2BA */ s16 pitchTarget;

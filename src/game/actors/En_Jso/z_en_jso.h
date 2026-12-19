@@ -21,20 +21,11 @@ typedef void (*EnJsoActionFunc)(struct EnJso*, PlayState*);
 #define EN_JSO_AFTERIMAGE_COUNT 20
 #define EN_JSO_LIMB_COUNT 19 // MM3D's skeleton (EnJso_Init)
 
-// One afterimage's skeleton: MM3D's SkelAnime and 4 bytes more (EnJso_Init builds 20 of them).
-typedef struct EnJsoAfterimageSkel {
-    /* 0x00 */ SkelAnime skelAnime;
-    /* 0x88 */ char unk_88[0x4];
-} EnJsoAfterimageSkel; // size = 0x8C
-
 typedef struct EnJso {
     /* 0x0000 */ Actor actor;
     /* 0x01F8 */ SkelAnime skelAnime;
-    /* 0x0280 */ u8 unk_0280;
-    /* 0x0281 */ u8 isSlashStart; // MM3D's: EnJso_ChangeAnim sets it for EN_JSO_ANIM_SLASH_START, clears it otherwise
-    /* 0x0282 */ char unk_0282[0x2];
-    /* 0x0284 */ EnJsoAfterimageSkel afterimageSkelAnime[EN_JSO_AFTERIMAGE_COUNT]; // MM3D's
-    /* 0x0D74 */ void* afterimageModels[EN_JSO_AFTERIMAGE_COUNT];                  // MM3D's
+    /* 0x0284 */ SkelAnime afterimageSkelAnime[EN_JSO_AFTERIMAGE_COUNT]; // MM3D's
+    /* 0x0D74 */ void* afterimageModels[EN_JSO_AFTERIMAGE_COUNT];        // MM3D's
     /* 0x0DC4 */ SkelJoint jointTable[EN_JSO_LIMB_COUNT];
     /* 0x11A0 */ SkelJoint morphTable[EN_JSO_LIMB_COUNT];
     /* 0x157C */ EnJsoActionFunc actionFunc;

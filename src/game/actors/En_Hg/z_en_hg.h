@@ -17,7 +17,7 @@ typedef struct EnHg {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ char unk_1F8[0x58]; // collider
     /* 0x250 */ SkelAnime skelAnime;
-    /* 0x2D8 */ char unk_2D8[0x8];
+    /* 0x2DC */ char unk_2DC[0x4];
     /* 0x2E0 */ EnHgActionFunc actionFunc;
     /* 0x2E4 */ char unk_2E4[0x30];
     /* 0x314 */ s32 csIdIndex;

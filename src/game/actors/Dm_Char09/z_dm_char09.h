@@ -4,6 +4,7 @@
 #define MM3D_Z_DM_CHAR09_H
 
 #include "global.h"
+#include "grezzo/class_0063a3b8.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -15,8 +16,8 @@ typedef void (*DmChar09ActionFunc)(struct DmChar09*, PlayState*);
 
 typedef struct DmChar09 {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x280 */ char unk_280[0x398];
+    /* 0x1F8 */ Unk63A3B8 skelAnime;
+    /* 0x258 */ char unk_258[0x3C0];
     /* 0x618 */ DmChar09ActionFunc actionFunc;
     /* 0x61C */ f32 unk_204; // mm's name, after its offset there
     /* 0x620 */ f32 unk_208;

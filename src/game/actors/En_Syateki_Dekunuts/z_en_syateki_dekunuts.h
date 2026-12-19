@@ -40,7 +40,7 @@ typedef void (*EnSyatekiDekunutsActionFunc)(struct EnSyatekiDekunuts*, PlayState
 typedef struct EnSyatekiDekunuts {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x280 */ char unk_280[0x454];
+    /* 0x284 */ char unk_284[0x450];
     /* 0x6D4 */ EnSyatekiDekunutsActionFunc actionFunc;
     /* 0x6D8 */ char unk_6D8[0x58];
     /* 0x730 */ s16 timer;

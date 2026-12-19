@@ -21,7 +21,7 @@ typedef struct EnPoComposer {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ char unk_1F8[0xC8];
     /* 0x2C0 */ SkelAnime skelAnime;
-    /* 0x348 */ char unk_348[0x8];
+    /* 0x34C */ char unk_34C[0x4];
     /* 0x350 */ EnPoComposerActionFunc actionFunc;
     /* 0x354 */ char unk_354[0x50];
     /* 0x3A4 */ s32 sharpCsNum;

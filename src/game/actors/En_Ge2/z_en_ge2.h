@@ -21,7 +21,7 @@ typedef struct EnGe2 {
     /* 0x1FC */ ColliderCylinder collider;
     /* 0x254 */ char unk_254[0x4];
     /* 0x258 */ SkelAnime skelAnime;
-    /* 0x2E0 */ char unk_2E0[0x8DC];
+    /* 0x2E4 */ char unk_2E4[0x8D8];
     /* 0xBBC */ s16 eyeIndex;
     /* 0xBBE */ s16 blinkTimer;
     /* 0xBC0 */ struct Path* path;

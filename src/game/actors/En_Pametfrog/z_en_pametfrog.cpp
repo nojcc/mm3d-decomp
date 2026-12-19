@@ -130,9 +130,9 @@ void EnPametfrog_Init(Actor* thisx, PlayState* play) {
     ActorShape_Init(&self->actor.shape, 0.0f, ActorShadow_DrawCircle, 55.0f);
     CollisionCheck_SetInfo(&self->actor.colChkInfo, &sDamageTable, &sColChkInit);
     zarInfo = Actor_GetObjectZARInfo(&self->actor, play);
-    FUN_004c3b88(zarInfo, play, &self->skeleton.skelAnime, ZARInfo_GetCMBByIndex(zarInfo, 0, 1), self->actor.unk_17C,
+    FUN_004c3b88(zarInfo, play, &self->skelAnime, ZARInfo_GetCMBByIndex(zarInfo, 0, 1), self->actor.unk_17C,
                  GEKKO_ANIM_BOXING_STANCE, self->jointTable, self->morphTable, GEKKO_LIMB_MAX);
-    EnPametfrogSkeleton_SetUnk89(&self->skeleton, 0);
+    EnPametfrogSkeleton_SetUnk89(&self->skelAnime, 0);
     Collider_InitAndSetJntSph(play, &self->collider, &self->actor, &sJntSphInit, self->colElement);
     self->params = CLAMP(thisx->params, 1, 4);
     if (Flags_GetClear(play, play->roomNum)) {
@@ -161,7 +161,7 @@ void FUN_0045ccb8(Actor* thisx, PlayState* play) {
     EnPametfrog* self = (EnPametfrog*)thisx;
 
     Collider_DestroyJntSph(play, &self->collider);
-    FUN_001fd148(&self->skeleton.skelAnime);
+    FUN_001fd148(&self->skelAnime);
 }
 
 static void EnPametfrog_IdleWaterEffects(EnPametfrog* self, PlayState* play) {
@@ -177,14 +177,14 @@ static void EnPametfrog_IdleWaterEffects(EnPametfrog* self, PlayState* play) {
 
 void EnPametfrog_SetupRearOnSnapper(EnPametfrog* self) {
     if (self->actionFunc == EnPametfrog_RearOnSnapperRise) {
-        FUN_0050f550(&self->skeleton.skelAnime, GEKKO_ANIM_WIGGLE);
+        FUN_0050f550(&self->skelAnime, GEKKO_ANIM_WIGGLE);
     } else if (self->actionFunc == EnPametfrog_RearOnSnapperWave) {
-        FUN_0050f550(&self->skeleton.skelAnime, GEKKO_ANIM_LAND_ON_SNAPPER);
+        FUN_0050f550(&self->skelAnime, GEKKO_ANIM_LAND_ON_SNAPPER);
     } else {
-        FUN_0050f550(&self->skeleton.skelAnime, GEKKO_ANIM_STANDING_IDLE);
+        FUN_0050f550(&self->skelAnime, GEKKO_ANIM_STANDING_IDLE);
     }
 
-    EnPametfrogSkeleton_SetUnk89(&self->skeleton, 0);
+    EnPametfrogSkeleton_SetUnk89(&self->skelAnime, 0);
     self->actor.flags &= ~ACTOR_FLAG_ATTENTION_ENABLED;
     self->actor.params = GEKKO_ON_SNAPPER;
     self->actionFunc = EnPametfrog_RearOnSnapper;
@@ -203,7 +203,7 @@ static void EnPametfrog_StopCutscene(EnPametfrog* self, PlayState* play) {
 }
 
 void EnPametfrog_LandOnSnapper(EnPametfrog* self, PlayState* play) {
-    if (SkelAnime_Update(&self->skeleton.skelAnime)) {
+    if (SkelAnime_Update(&self->skelAnime)) {
         EnPametfrog_StopCutscene(self, play);
         EnPametfrog_SetupRearOnSnapper(self);
     }
@@ -214,8 +214,8 @@ void EnPametfrog_LandOnSnapper(EnPametfrog* self, PlayState* play) {
 // sine's angle and the Snapper, which the game loads first. MM3D's arc is (9 - timer) * 0xAAA where mm's is
 // (6 - timer) * 0x1000, its frames and steps scaled to 30 a second.
 static void EnPametfrog_SetupLandOnSnapper(EnPametfrog* self) {
-    FUN_0050f550(&self->skeleton.skelAnime, GEKKO_ANIM_FULL_FIST_PUMP);
-    EnPametfrogSkeleton_SetUnk89(&self->skeleton, 0);
+    FUN_0050f550(&self->skelAnime, GEKKO_ANIM_FULL_FIST_PUMP);
+    EnPametfrogSkeleton_SetUnk89(&self->skelAnime, 0);
     self->actor.shape.rot.y = self->actor.child->shape.rot.y;
     self->actor.params = GEKKO_ON_SNAPPER;
     self->actionFunc = EnPametfrog_LandOnSnapper;
@@ -225,7 +225,7 @@ void EnPametfrog_JumpOnSnapper(EnPametfrog* self, PlayState* play) {
     f32 lerp;
     EnBigpamet* bigpamet;
 
-    SkelAnime_Update(&self->skeleton.skelAnime);
+    SkelAnime_Update(&self->skelAnime);
     self->timer--;
     if (self->timer == 0) {
         EnPametfrog_SetupLandOnSnapper(self);
@@ -241,7 +241,7 @@ void EnPametfrog_JumpOnSnapper(EnPametfrog* self, PlayState* play) {
 #endif
 
 void EnPametfrog_RearOnSnapperWave(EnPametfrog* self, PlayState* play) {
-    if (SkelAnime_Update(&self->skeleton.skelAnime) && (self->timer > 0)) {
+    if (SkelAnime_Update(&self->skelAnime) && (self->timer > 0)) {
         self->timer--;
         if (self->timer == 0) {
             EnPametfrog_SetupRearOnSnapper(self);
@@ -250,7 +250,7 @@ void EnPametfrog_RearOnSnapperWave(EnPametfrog* self, PlayState* play) {
 }
 
 void EnPametfrog_RearOnSnapperRise(EnPametfrog* self, PlayState* play) {
-    SkelAnime_Update(&self->skeleton.skelAnime);
+    SkelAnime_Update(&self->skelAnime);
     self->timer--;
     if (self->timer == 0) {
         EnPametfrog_SetupRearOnSnapper(self);
@@ -344,8 +344,8 @@ void EnPametfrog_SpawnFrog(EnPametfrog* self, PlayState* play) {
 }
 
 static void EnPametfrog_SetupJumpToLink(EnPametfrog* self) {
-    Animation_MorphToLoop(&self->skeleton.skelAnime, GEKKO_ANIM_JUMP_FORWARD, -2.0f);
-    EnPametfrogSkeleton_SetUnk89(&self->skeleton, 0);
+    Animation_MorphToLoop(&self->skelAnime, GEKKO_ANIM_JUMP_FORWARD, -2.0f);
+    EnPametfrogSkeleton_SetUnk89(&self->skelAnime, 0);
     self->collider.base.acFlags |= AC_ON;
     self->actor.world.rot.y = self->actor.shape.rot.y;
     self->actionFunc = EnPametfrog_JumpToLink;
@@ -355,7 +355,7 @@ void EnPametfrog_LookAround(EnPametfrog* self, PlayState* play) {
     EnPametfrog_IdleWaterEffects(self, play);
     Math_SmoothStepToS(&self->actor.world.rot.y, self->actor.yawTowardsPlayer, 5, 0x400, 0x80);
     self->actor.shape.rot.y = self->actor.world.rot.y;
-    if (SkelAnime_Update(&self->skeleton.skelAnime) && !Play_InCsMode(play)) {
+    if (SkelAnime_Update(&self->skelAnime) && !Play_InCsMode(play)) {
         if (!self->unk_2AE) {
             FUN_0043f6b4(play, NA_BGM_MINI_BOSS);
             self->unk_2AE = true;
@@ -365,8 +365,8 @@ void EnPametfrog_LookAround(EnPametfrog* self, PlayState* play) {
 }
 
 static void EnPametfrog_SetupMeleeAttack(EnPametfrog* self) {
-    FUN_00515538(&self->skeleton.skelAnime, GEKKO_ANIM_BOXING_STANCE, -2.0f);
-    EnPametfrogSkeleton_SetUnk89(&self->skeleton, 0);
+    FUN_00515538(&self->skelAnime, GEKKO_ANIM_BOXING_STANCE, -2.0f);
+    EnPametfrogSkeleton_SetUnk89(&self->skelAnime, 0);
     self->timer = 7;
     self->actor.speed = 0.0f;
     self->actionFunc = EnPametfrog_MeleeAttack;
@@ -375,10 +375,10 @@ static void EnPametfrog_SetupMeleeAttack(EnPametfrog* self) {
 void EnPametfrog_JumpToLink(EnPametfrog* self, PlayState* play) {
     Math_SmoothStepToS(&self->actor.world.rot.y, self->actor.yawTowardsPlayer, 5, 0x1000, 0x80);
     self->actor.shape.rot.y = self->actor.world.rot.y;
-    SkelAnime_Update(&self->skeleton.skelAnime);
+    SkelAnime_Update(&self->skelAnime);
     EnPametfrog_JumpOnGround(self, play);
     if (!(self->actor.bgCheckFlags & BGCHECKFLAG_GROUND) ||
-        ((FUN_004d19ec(&self->skeleton.skelAnime) > 1.0f) && (FUN_004d19ec(&self->skeleton.skelAnime) < 12.0f))) {
+        ((FUN_004d19ec(&self->skelAnime) > 1.0f) && (FUN_004d19ec(&self->skelAnime) < 12.0f))) {
         self->actor.speed = 8.0f;
     } else {
         self->actor.speed = 0.0f;
@@ -386,7 +386,7 @@ void EnPametfrog_JumpToLink(EnPametfrog* self, PlayState* play) {
 
     if ((self->collider.base.ocFlags1 & OC1_HIT) && (self->collider.base.ocFlags2 & OC2_HIT_PLAYER) &&
         Actor_IsFacingPlayer(&self->actor, 0x3000) &&
-        ((FUN_004d19ec(&self->skeleton.skelAnime) <= 2.0f) || (FUN_004d19ec(&self->skeleton.skelAnime) >= 11.0f))) {
+        ((FUN_004d19ec(&self->skelAnime) <= 2.0f) || (FUN_004d19ec(&self->skelAnime) >= 11.0f))) {
         EnPametfrog_SetupMeleeAttack(self);
     }
 }
@@ -410,30 +410,26 @@ void EnPametfrog_MeleeAttack(EnPametfrog* self, PlayState* play) {
     s32 attack;
 
     EnPametfrog_IdleWaterEffects(self, play);
-    if (SkelAnime_Update(&self->skeleton.skelAnime)) {
+    if (SkelAnime_Update(&self->skelAnime)) {
         self->timer--;
         if (self->timer == 0) {
             EnPametfrog_SetupLookAround(self);
         } else if (self->timer == 6) {
-            FUN_00515538(&self->skeleton.skelAnime, GEKKO_ANIM_BOXING_STANCE, -2.0f);
-            EnPametfrogSkeleton_SetUnk89(&self->skeleton, 0);
+            FUN_00515538(&self->skelAnime, GEKKO_ANIM_BOXING_STANCE, -2.0f);
+            EnPametfrogSkeleton_SetUnk89(&self->skelAnime, 0);
         } else {
             attack = (s32)Rand_ZeroFloat(4.0f) % 4;
-            FUN_00516e28(&self->skeleton.skelAnime, sAttackAnimations[attack], sAttackPlaySpeeds[attack]);
-            EnPametfrogSkeleton_SetUnk89(&self->skeleton, sAttackUnk281[attack]);
+            FUN_00516e28(&self->skelAnime, sAttackAnimations[attack], sAttackPlaySpeeds[attack]);
+            EnPametfrogSkeleton_SetUnk89(&self->skelAnime, sAttackUnk281[attack]);
         }
     }
 
-    if (((self->skeleton.skelAnime.animation == GEKKO_ANIM_JAB_PUNCH) &&
-         FUN_0022dc60(&self->skeleton.skelAnime, 2.0f, 2.0f / 3)) ||
-        ((self->skeleton.skelAnime.animation == GEKKO_ANIM_HOOK_PUNCH) &&
-         FUN_0022dc60(&self->skeleton.skelAnime, 13.5f, 2.0f / 3)) ||
-        ((self->skeleton.skelAnime.animation == GEKKO_ANIM_KICK) &&
-         FUN_0022dc60(&self->skeleton.skelAnime, 2.0f, 2.0f / 3)) ||
-        ((self->skeleton.skelAnime.animation == GEKKO_ANIM_WINDUP_PUNCH) &&
-         FUN_0022dc60(&self->skeleton.skelAnime, 40.5f, 2.0f / 3))) {
+    if (((self->skelAnime.animation == GEKKO_ANIM_JAB_PUNCH) && FUN_0022dc60(&self->skelAnime, 2.0f, 2.0f / 3)) ||
+        ((self->skelAnime.animation == GEKKO_ANIM_HOOK_PUNCH) && FUN_0022dc60(&self->skelAnime, 13.5f, 2.0f / 3)) ||
+        ((self->skelAnime.animation == GEKKO_ANIM_KICK) && FUN_0022dc60(&self->skelAnime, 2.0f, 2.0f / 3)) ||
+        ((self->skelAnime.animation == GEKKO_ANIM_WINDUP_PUNCH) && FUN_0022dc60(&self->skelAnime, 40.5f, 2.0f / 3))) {
         self->collider.base.atFlags |= AT_ON;
-        if (self->skeleton.skelAnime.animation == GEKKO_ANIM_KICK) {
+        if (self->skelAnime.animation == GEKKO_ANIM_KICK) {
             Actor_PlaySfx(&self->actor, NA_SE_EN_FROG_KICK);
         } else {
             Actor_PlaySfx(&self->actor, NA_SE_EN_FROG_PUNCH1);
@@ -451,15 +447,15 @@ void EnPametfrog_MeleeAttack(EnPametfrog* self, PlayState* play) {
 // stores it at once. MM3D's waits are 23 and 15 frames (mm's 15 and 10), and it calls Actor_WorldPitchTowardPoint
 // as FUN_004e81bc.
 static void EnPametfrog_SetupRearOnSnapperWave(EnPametfrog* self) {
-    FUN_0050f550(&self->skeleton.skelAnime, GEKKO_ANIM_JUMP_ON_SNAPPER);
-    EnPametfrogSkeleton_SetUnk89(&self->skeleton, 0);
+    FUN_0050f550(&self->skelAnime, GEKKO_ANIM_JUMP_ON_SNAPPER);
+    EnPametfrogSkeleton_SetUnk89(&self->skelAnime, 0);
     self->timer = 23;
     self->actionFunc = EnPametfrog_RearOnSnapperWave;
 }
 
 static void EnPametfrog_SetupRearOnSnapperRise(EnPametfrog* self) {
-    FUN_0050f550(&self->skeleton.skelAnime, GEKKO_ANIM_SQUEEZE);
-    EnPametfrogSkeleton_SetUnk89(&self->skeleton, 0);
+    FUN_0050f550(&self->skelAnime, GEKKO_ANIM_SQUEEZE);
+    EnPametfrogSkeleton_SetUnk89(&self->skelAnime, 0);
     self->timer = 15;
     self->actor.params = GEKKO_REAR_ON_SNAPPER;
     self->actor.shape.rot.x = 0;
@@ -472,13 +468,13 @@ void EnPametfrog_RearOnSnapper(EnPametfrog* self, PlayState* play) {
     Actor* actor;
     Vec3f rearingPoint;
 
-    if (SkelAnime_Update(&self->skeleton.skelAnime)) {
+    if (SkelAnime_Update(&self->skelAnime)) {
         if (Rand_ZeroOne() < 0.5f) {
-            FUN_0050f550(&self->skeleton.skelAnime, GEKKO_ANIM_QUICK_FIST_PUMP);
+            FUN_0050f550(&self->skelAnime, GEKKO_ANIM_QUICK_FIST_PUMP);
         } else {
-            FUN_0050f550(&self->skeleton.skelAnime, GEKKO_ANIM_STANDING_IDLE);
+            FUN_0050f550(&self->skelAnime, GEKKO_ANIM_STANDING_IDLE);
         }
-        EnPametfrogSkeleton_SetUnk89(&self->skeleton, 0);
+        EnPametfrogSkeleton_SetUnk89(&self->skelAnime, 0);
     }
 
     actor = func_800BC270(play, &self->actor, 60.0f, 0x138B0);
@@ -566,7 +562,7 @@ void EnPametfrog_Stun(EnPametfrog* self, PlayState* play) {
 }
 
 void EnPametfrog_Damage(EnPametfrog* self, PlayState* play) {
-    SkelAnime_Update(&self->skeleton.skelAnime);
+    SkelAnime_Update(&self->skelAnime);
     self->timer--;
     Math_StepToF(&self->actor.speed, 0.0f, 0.5f);
     if (self->timer == 0) {
@@ -592,8 +588,8 @@ static void EnPametfrog_JumpWaterEffects(EnPametfrog* self, PlayState* play) {
 }
 
 static void EnPametfrog_SetupFallOnGround(EnPametfrog* self, PlayState* play) {
-    FUN_0050f550(&self->skeleton.skelAnime, GEKKO_ANIM_FALL_ON_GROUND);
-    EnPametfrogSkeleton_SetUnk89(&self->skeleton, 0);
+    FUN_0050f550(&self->skelAnime, GEKKO_ANIM_FALL_ON_GROUND);
+    EnPametfrogSkeleton_SetUnk89(&self->skelAnime, 0);
     self->actor.shape.rot.x = 0;
     self->actor.shape.rot.y += self->spinYaw;
     self->actor.shape.rot.z = 0;
@@ -606,7 +602,7 @@ static void EnPametfrog_SetupFallOnGround(EnPametfrog* self, PlayState* play) {
 }
 
 void EnPametfrog_FallInAir(EnPametfrog* self, PlayState* play) {
-    SkelAnime_Update(&self->skeleton.skelAnime);
+    SkelAnime_Update(&self->skelAnime);
     if (self->timer > 0) {
         self->timer--;
         if (self->timer == 0) {
@@ -627,8 +623,8 @@ void EnPametfrog_FallInAir(EnPametfrog* self, PlayState* play) {
 }
 
 static void EnPametfrog_SetupRunToSnapper(EnPametfrog* self) {
-    FUN_0046bf8c(&self->skeleton.skelAnime, GEKKO_ANIM_JUMP_FORWARD, 2.0f, 0.0f, 0.0f, ANIMMODE_LOOP, -2.0f);
-    EnPametfrogSkeleton_SetUnk89(&self->skeleton, 0);
+    FUN_0046bf8c(&self->skelAnime, GEKKO_ANIM_JUMP_FORWARD, 2.0f, 0.0f, 0.0f, ANIMMODE_LOOP, -2.0f);
+    EnPametfrogSkeleton_SetUnk89(&self->skelAnime, 0);
     self->actor.params = GEKKO_RETURN_TO_SNAPPER;
     self->actionFunc = EnPametfrog_RunToSnapper;
 }
@@ -668,16 +664,16 @@ static void EnPametfrog_SetupDefeatGekko(EnPametfrog* self, PlayState* play) {
 }
 
 void EnPametfrog_FallOnGround(EnPametfrog* self, PlayState* play) {
-    if (SkelAnime_Update(&self->skeleton.skelAnime)) {
-        if (self->skeleton.skelAnime.animation == GEKKO_ANIM_FALL_ON_GROUND) {
+    if (SkelAnime_Update(&self->skelAnime)) {
+        if (self->skelAnime.animation == GEKKO_ANIM_FALL_ON_GROUND) {
             if (self->actor.colChkInfo.health == 0) {
                 self->timer--;
                 if (self->timer == 0) {
                     EnPametfrog_SetupDefeatGekko(self, play);
                 }
             } else {
-                FUN_0050f550(&self->skeleton.skelAnime, GEKKO_ANIM_RECOVER);
-                EnPametfrogSkeleton_SetUnk89(&self->skeleton, 0);
+                FUN_0050f550(&self->skelAnime, GEKKO_ANIM_RECOVER);
+                EnPametfrogSkeleton_SetUnk89(&self->skelAnime, 0);
             }
         } else {
             EnPametfrog_SetupRunToSnapper(self);
@@ -690,8 +686,8 @@ void EnPametfrog_FallOnGround(EnPametfrog* self, PlayState* play) {
 // EnPametfrog_RunToSnapper, with EnPametfrog_SetupJumpOnSnapper inlined: near miss, 3 off: the zero for the byte at
 // 0x281 is made in r1 where the game uses r0. MM3D's: the morph is 9 frames and the timer 9 (mm's 6 and 6).
 static void EnPametfrog_SetupJumpOnSnapper(EnPametfrog* self) {
-    FUN_00515538(&self->skeleton.skelAnime, GEKKO_ANIM_STANDING_IDLE, 9.0f);
-    EnPametfrogSkeleton_SetUnk89(&self->skeleton, 0);
+    FUN_00515538(&self->skelAnime, GEKKO_ANIM_STANDING_IDLE, 9.0f);
+    EnPametfrogSkeleton_SetUnk89(&self->skelAnime, 0);
     self->actor.speed = 0.0f;
     self->actor.velocity.y = 0.0f;
     self->timer = 9;
@@ -705,19 +701,19 @@ static void EnPametfrog_SetupJumpOnSnapper(EnPametfrog* self) {
 }
 
 void EnPametfrog_RunToSnapper(EnPametfrog* self, PlayState* play) {
-    SkelAnime_Update(&self->skeleton.skelAnime);
+    SkelAnime_Update(&self->skelAnime);
     EnPametfrog_JumpOnGround(self, play);
     self->actor.shape.rot.y = Actor_WorldYawTowardActor(&self->actor, self->actor.child);
     self->actor.world.rot.y = self->actor.shape.rot.y;
     if (!(self->actor.bgCheckFlags & BGCHECKFLAG_GROUND) ||
-        ((FUN_004d19ec(&self->skeleton.skelAnime) > 1.0f) && (FUN_004d19ec(&self->skeleton.skelAnime) < 12.0f))) {
+        ((FUN_004d19ec(&self->skelAnime) > 1.0f) && (FUN_004d19ec(&self->skelAnime) < 12.0f))) {
         self->actor.speed = 12.0f;
     } else {
         self->actor.speed = 0.0f;
     }
 
     if ((self->actor.child->params == 1) && (Actor_WorldDistXZToActor(&self->actor, self->actor.child) < 120.0f) &&
-        FUN_0022dc60(&self->skeleton.skelAnime, 0.0f, 2.0f / 3)) {
+        FUN_0022dc60(&self->skelAnime, 0.0f, 2.0f / 3)) {
         EnPametfrog_SetupJumpOnSnapper(self);
     }
 }
@@ -729,8 +725,8 @@ void EnPametfrog_RunToSnapper(EnPametfrog* self, PlayState* play) {
 void EnPametfrog_SetupFallInAir(EnPametfrog* self, PlayState* play) {
     s16 yaw;
 
-    FUN_0050f550(&self->skeleton.skelAnime, GEKKO_ANIM_FALL_IN_AIR);
-    EnPametfrogSkeleton_SetUnk89(&self->skeleton, 0);
+    FUN_0050f550(&self->skelAnime, GEKKO_ANIM_FALL_IN_AIR);
+    EnPametfrogSkeleton_SetUnk89(&self->skelAnime, 0);
     if (self->actor.colChkInfo.health > 0) {
         self->actor.params = GEKKO_RETURN_TO_SNAPPER;
     }
@@ -782,8 +778,8 @@ static void EnPametfrog_SetupFallOffSnapper(EnPametfrog* self, PlayState* play) 
     Vec3f subCamEye;
     s16 yaw;
 
-    FUN_0050f550(&self->skeleton.skelAnime, GEKKO_ANIM_FALL_IN_AIR);
-    EnPametfrogSkeleton_SetUnk89(&self->skeleton, 0);
+    FUN_0050f550(&self->skelAnime, GEKKO_ANIM_FALL_IN_AIR);
+    EnPametfrogSkeleton_SetUnk89(&self->skelAnime, 0);
     self->actor.params = GEKKO_FALL_OFF_SNAPPER;
     self->actor.speed = 7.0f;
     self->actor.velocity.y = 15.0f;
@@ -806,8 +802,8 @@ static void EnPametfrog_SetupCallSnapper(EnPametfrog* self, PlayState* play) {
     Vec3f subCamAt;
     s16 yawDiff;
 
-    FUN_00515538(&self->skeleton.skelAnime, GEKKO_ANIM_CALL, 3.0f);
-    EnPametfrogSkeleton_SetUnk89(&self->skeleton, 0);
+    FUN_00515538(&self->skelAnime, GEKKO_ANIM_CALL, 3.0f);
+    EnPametfrogSkeleton_SetUnk89(&self->skelAnime, 0);
     Actor_PlaySfx(&self->actor, NA_SE_EN_FROG_GREET);
     self->actor.flags &= ~ACTOR_FLAG_ATTENTION_ENABLED;
     self->actor.colChkInfo.health = 6;
@@ -951,9 +947,9 @@ static void func_8086A238(EnPametfrog* self) {
 
 void EnPametfrog_SetupWallCrawl(EnPametfrog* self) {
     if (self->actionFunc == EnPametfrog_JumpToWall) {
-        FUN_00512ba4(&self->skeleton.skelAnime, 6);
-        self->skeleton.skelAnime.playSpeed = 1.5f;
-        EnPametfrogSkeleton_SetUnk89(&self->skeleton, 1);
+        FUN_00512ba4(&self->skelAnime, 6);
+        self->skelAnime.playSpeed = 1.5f;
+        EnPametfrogSkeleton_SetUnk89(&self->skelAnime, 1);
         self->collider.base.acFlags |= AC_ON;
         CopyF32(&self->actor.world.pos.y, &self->actor.focus.pos.y);
         self->unk_2D0.x = 0.0f;
@@ -973,7 +969,7 @@ void EnPametfrog_SetupWallCrawl(EnPametfrog* self) {
         self->actor.floorPoly = self->actor.wallPoly;
         self->wallPauseTimer = 10;
     } else {
-        FUN_004f7144(&self->skeleton.skelAnime, 1.5f);
+        FUN_004f7144(&self->skelAnime, 1.5f);
     }
 
     Actor_PlaySfx(&self->actor, 0x1000611);
@@ -992,7 +988,7 @@ void EnPametfrog_WallPause(EnPametfrog* self, PlayState* play) {
     if (self->freezeTimer > 0) {
         self->freezeTimer--;
     } else {
-        SkelAnime_Update(&self->skeleton.skelAnime);
+        SkelAnime_Update(&self->skelAnime);
         self->timer--;
         FUN_0022d578(&mtx, &self->unk_2DC, self->wallRotation);
         FUN_00224540(&vec, &mtx, &self->unk_2D0);
@@ -1064,8 +1060,7 @@ void EnPametfrog_Draw(Actor* thisx, PlayState* play) {
             mtx.mf[i][2] = (temp * sin) + (mtx.mf[i][2] * cos);
         }
     }
-    SkelAnime_DrawOpa(&self->skeleton.skelAnime, &self->actor.modelMtx, NULL, EnPametfrog_PostLimbDraw, &self->actor,
-                      0);
+    SkelAnime_DrawOpa(&self->skelAnime, &self->actor.modelMtx, NULL, EnPametfrog_PostLimbDraw, &self->actor, 0);
     FUN_0043f288(play, &self->actor, &self->actor.modelMtx, self->bodyPartsPos, GEKKO_BODYPART_MAX,
                  self->drawDmgEffScale, self->drawDmgEffFrozenSteamScale, self->drawDmgEffAlpha, self->drawDmgEffType);
 }
@@ -1135,7 +1130,7 @@ static void EnPametfrog_SetupSnapperSpawn(EnPametfrog* self, PlayState* play) {
 }
 
 void EnPametfrog_CallSnapper(EnPametfrog* self, PlayState* play) {
-    if (FUN_004cfab0(&self->skeleton.skelAnime)) {
+    if (FUN_004cfab0(&self->skelAnime)) {
         EnPametfrog_SetupSnapperSpawn(self, play);
     }
 }
@@ -1192,8 +1187,8 @@ static void EnPametfrog_KeepOutOfCircle(EnPametfrog* self) {
 }
 
 static void EnPametfrog_SetupJumpToWall(EnPametfrog* self) {
-    FUN_0046bf8c(&self->skeleton.skelAnime, GEKKO_ANIM_JUMP_FORWARD, 2.0f, 0.0f, 0.0f, ANIMMODE_LOOP, -2.0f);
-    EnPametfrogSkeleton_SetUnk89(&self->skeleton, 0);
+    FUN_0046bf8c(&self->skelAnime, GEKKO_ANIM_JUMP_FORWARD, 2.0f, 0.0f, 0.0f, ANIMMODE_LOOP, -2.0f);
+    EnPametfrogSkeleton_SetUnk89(&self->skelAnime, 0);
     self->actor.shape.rot.x = 0;
     self->actor.shape.rot.z = 0;
     self->actor.bgCheckFlags &= ~BGCHECKFLAG_WALL;
@@ -1204,7 +1199,7 @@ static void EnPametfrog_SetupJumpToWall(EnPametfrog* self) {
 void EnPametfrog_FallOffSnapper(EnPametfrog* self, PlayState* play) {
     f32 sin;
 
-    SkelAnime_Update(&self->skeleton.skelAnime);
+    SkelAnime_Update(&self->skelAnime);
     self->actor.shape.rot.x += 0x800;
     self->actor.shape.rot.z += 0x1000;
     if (self->timer != 0) {
@@ -1221,15 +1216,14 @@ void EnPametfrog_FallOffSnapper(EnPametfrog* self, PlayState* play) {
 }
 
 void EnPametfrog_JumpToWall(EnPametfrog* self, PlayState* play) {
-    SkelAnime_Update(&self->skeleton.skelAnime);
+    SkelAnime_Update(&self->skelAnime);
     EnPametfrog_JumpOnGround(self, play);
     EnPametfrog_KeepOutOfCircle(self);
     if ((self->actor.bgCheckFlags & BGCHECKFLAG_GROUND) && (self->actor.bgCheckFlags & BGCHECKFLAG_WALL) &&
         (self->actor.wallBgId == BGCHECK_SCENE) && (COLPOLY_GET_NORMAL(self->actor.wallPoly->normal.y) < 0.5f)) {
         EnPametfrog_SetupWallCrawl(self);
     } else if (!(self->actor.bgCheckFlags & BGCHECKFLAG_GROUND) ||
-               ((FUN_004d19ec(&self->skeleton.skelAnime) > 1.0f) &&
-                (FUN_004d19ec(&self->skeleton.skelAnime) < 12.0f))) {
+               ((FUN_004d19ec(&self->skelAnime) > 1.0f) && (FUN_004d19ec(&self->skelAnime) < 12.0f))) {
         self->actor.speed = 12.0f;
     } else {
         self->actor.speed = 0.0f;
@@ -1286,7 +1280,7 @@ static void EnPametfrog_SetupWallPause(EnPametfrog* self) {
     s32 pad;
     f32 randFloat;
 
-    FUN_004f7144(&self->skeleton.skelAnime, 2.25f);
+    FUN_004f7144(&self->skelAnime, 2.25f);
     self->actor.speed = 0.0f;
     if (self->timer != 0) {
         self->wallRotation = self->unk_2E8.y > 0.0f ? (M_PIf / 46) : (-M_PIf / 46);
@@ -1302,9 +1296,9 @@ static void EnPametfrog_SetupWallPause(EnPametfrog* self) {
 static void EnPametfrog_SetupClimbDownWall(EnPametfrog* self) {
     s16 yaw;
 
-    FUN_0046bf8c(&self->skeleton.skelAnime, GEKKO_ANIM_JUMP_FORWARD, 0.0f, 0.0f,
-                 FUN_00240c08(&self->skeleton.skelAnime, GEKKO_ANIM_JUMP_FORWARD), ANIMMODE_ONCE, -2.0f);
-    EnPametfrogSkeleton_SetUnk89(&self->skeleton, 0);
+    FUN_0046bf8c(&self->skelAnime, GEKKO_ANIM_JUMP_FORWARD, 0.0f, 0.0f,
+                 FUN_00240c08(&self->skelAnime, GEKKO_ANIM_JUMP_FORWARD), ANIMMODE_ONCE, -2.0f);
+    EnPametfrogSkeleton_SetUnk89(&self->skelAnime, 0);
     self->actor.shape.rot.y = Actor_WorldYawTowardActor(&self->actor, self->actor.child);
     self->actor.shape.rot.x = 0;
     self->actor.shape.rot.z = 0;
@@ -1337,7 +1331,7 @@ void EnPametfrog_WallCrawl(EnPametfrog* self, PlayState* play) {
     if (self->freezeTimer > 0) {
         self->freezeTimer--;
     } else {
-        SkelAnime_Update(&self->skeleton.skelAnime);
+        SkelAnime_Update(&self->skelAnime);
         self->timer--;
         self->actor.speed = 8.0f;
         doubleSpeedXZ = self->actor.speed * 2.0f;
@@ -1372,7 +1366,7 @@ void EnPametfrog_WallCrawl(EnPametfrog* self, PlayState* play) {
             func_8086A238(self);
         }
 
-        if (FUN_0022dc60(&self->skeleton.skelAnime, 15.0f, 2.0f / 3.0f)) {
+        if (FUN_0022dc60(&self->skelAnime, 15.0f, 2.0f / 3.0f)) {
             Actor_PlaySfx(&self->actor, NA_SE_EN_BOMCHU_WALK);
         }
 

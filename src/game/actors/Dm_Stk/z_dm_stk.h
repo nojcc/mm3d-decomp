@@ -20,7 +20,7 @@ typedef void (*DmStkActionFunc)(struct DmStk*, PlayState*);
 typedef struct DmStk {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x280 */ char unk_280[0x9CC];
+    /* 0x284 */ char unk_284[0x9C8];
     /* 0xC4C */ DmStkActionFunc actionFunc;
     /* 0xC50 */ char unk_C50[0x58];
     /* 0xCA8 */ s16 animIndex;

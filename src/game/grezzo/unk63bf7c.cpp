@@ -13,10 +13,10 @@ void Unk63BF7C::Step() {
 
 #ifdef NON_MATCHING
 // 3 words off: armcc materialises the zero for `done` at the end; the game loads it into r3 before the first branch.
-void Unk63BF7C::SetAnim(Unk63BF7CResource* anim) {
+void Unk63BF7C::SetAnim(CsabResource* anim) {
     this->anim = anim;
     frame = 0.0f;
-    if (loop || (anim != NULL && ((Unk63BF7CAnim*)((char*)anim->file + anim->file->animOffset))->loop)) {
+    if (loop || (anim != NULL && ((CsabAnim*)((char*)anim->file + anim->file->animOffset))->loop)) {
         loop = true;
     }
     done = false;

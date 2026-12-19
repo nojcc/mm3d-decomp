@@ -30,7 +30,7 @@ typedef void (*EnDaiku2ActionFunc)(struct EnDaiku2*, PlayState*);
 typedef struct EnDaiku2 {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x280 */ char unk_0280[0x8F0];
+    /* 0x284 */ char unk_0284[0x8EC];
     /* 0xB70 */ EnDaiku2ActionFunc actionFunc;
     /* 0xB74 */ Path* path;
     /* 0xB78 */ s16 unk_25C;   // mm's offset

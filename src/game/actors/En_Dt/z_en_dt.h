@@ -26,7 +26,7 @@ typedef void (*EnDtActionFunc)(struct EnDt*, PlayState*);
 typedef struct EnDt {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x280 */ char unk_280[0x7A4]; // MM3D's skeleton; mm's jointTable and morphTable
+    /* 0x284 */ char unk_284[0x7A0]; // MM3D's skeleton; mm's jointTable and morphTable
     /* 0xA24 */ EnDtActionFunc actionFunc;
     /* 0xA28 */ s32 showedCouplesMask; // mm's names, 0x7E8 after their offsets there; likewise below
     /* 0xA2C */ s16 timer;

@@ -29,7 +29,6 @@ typedef enum EnNeoReebaBodyPart {
 typedef struct EnNeoReeba {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x280 */ char unk_280[0x4];
     /* 0x284 */ SkelJoint jointTable[LEEVER_LIMB_MAX];
     /* 0x424 */ SkelJoint morphTable[LEEVER_LIMB_MAX];
     /* 0x5C4 */ u8 unk_5C4; // MM3D's: EnNeoReeba_WaitUnderground clears it

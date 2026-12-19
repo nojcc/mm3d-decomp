@@ -20,7 +20,7 @@ typedef enum DmZlAnimation {
 typedef struct DmZl {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x280 */ char unk_280[0x9C4];
+    /* 0x284 */ char unk_284[0x9C0];
     /* 0xC44 */ DmZlActionFunc actionFunc;
     /* 0xC48 */ char unk_C48[0x58];
     /* 0xCA0 */ s16 animIndex;

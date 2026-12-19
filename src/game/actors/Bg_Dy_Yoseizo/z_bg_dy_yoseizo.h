@@ -17,7 +17,7 @@ typedef struct BgDyYoseizo {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ BgDyYoseizoActionFunc actionFunc;
     /* 0x1FC */ SkelAnime skelAnime;
-    /* 0x284 */ char unk_284[0xB08];
+    /* 0x288 */ char unk_288[0xB04];
     /* 0xD8C */ Actor* beam; // mm's EnDyExtra* beam
     /* 0xD90 */ f32 unk2EC;  // mm's name, after its offset there
     /* 0xD94 */ f32 unk2F0;  // likewise

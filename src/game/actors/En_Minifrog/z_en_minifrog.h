@@ -30,7 +30,7 @@ typedef enum {
 typedef struct EnMinifrog {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x280 */ char unk_280[0xA14];
+    /* 0x284 */ char unk_284[0xA10];
     /* 0xC94 */ EnMinifrogActionFunc actionFunc;
     /* 0xC98 */ struct EnMinifrog* frog;
     /* 0xC9C */ s16 frogIndex;

@@ -17,7 +17,6 @@ typedef struct EnZot {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ char unk_1F8[0x4];
     /* 0x1FC */ SkelAnime skelAnime;
-    /* 0x284 */ char unk_284[0x4];
     /* 0x288 */ ColliderCylinder collider;
     /* 0x2E0 */ char unk_2E0[0x888];
     /* 0xB68 */ u8 unk_B68; // the three slots FUN_001fdb54 frees

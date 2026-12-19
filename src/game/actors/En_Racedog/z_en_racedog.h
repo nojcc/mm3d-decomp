@@ -19,7 +19,7 @@ typedef struct EnRacedog {
     /* 0x1F8 */ EnRacedogActionFunc actionFunc;
     /* 0x1FC */ char unk_1FC[0x4];
     /* 0x200 */ SkelAnime skelAnime;
-    /* 0x288 */ char unk_288[0x4F0];
+    /* 0x28C */ char unk_28C[0x4EC];
     /* 0x778 */ ColliderCylinder collider;
     /* 0x7D0 */ char unk_7D0[0xC];
     /* 0x7DC */ s32 currentPoint;

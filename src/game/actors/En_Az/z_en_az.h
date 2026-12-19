@@ -18,7 +18,7 @@ typedef struct EnAz {
     /* 0x1F8 */ EnAzActionFunc actionFunc;
     /* 0x1FC */ char unk_1FC[0x4];
     /* 0x200 */ SkelAnime skelAnime;
-    /* 0x288 */ char unk_288[0x8EC];
+    /* 0x28C */ char unk_28C[0x8E8];
     /* 0xB74 */ ActorPathing unk_300; // mm's unk_300
     /* 0xBE0 */ char unk_BE0[0x8];
     /* 0xBE8 */ u16 unk_374; // mm's name

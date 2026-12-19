@@ -17,7 +17,6 @@ typedef struct EnLiftNuts {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ char unk_1F8[0x58];
     /* 0x250 */ SkelAnime skelAnime;
-    /* 0x2D8 */ char unk_2D8[0x4];
     /* 0x2DC */ EnLiftNutsActionFunc actionFunc;
     /* 0x2E0 */ Vec3f waypointPos;
 } EnLiftNuts;

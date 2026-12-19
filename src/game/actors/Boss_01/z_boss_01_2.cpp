@@ -13,7 +13,7 @@
 extern "C" {
 
 #ifdef NON_MATCHING
-// 2 words off, same size: the zero stored to unk_2A5 stays in r0, where the game keeps it in r2
+// 2 words off, same size: the zero stored to skelAnime.unk_89 stays in r0, where the game keeps it in r2
 // so r0 can take the timer offset next.
 void Boss01_Damaged(Boss01* self, PlayState* play) {
     FUN_004cfab0(&self->skelAnime);
@@ -22,7 +22,7 @@ void Boss01_Damaged(Boss01* self, PlayState* play) {
         Animation_MorphToLoop(&self->skelAnime, (struct AnimationHeader*)ODOLWA_ANIM_DAMAGED_LOOP,
                               self->animMorphFrames2);
         self->animEndFrame = 1000.0f;
-        self->unk_2A5 = 0;
+        self->skelAnime.unk_89 = 0;
     }
     if (self->timers[TIMER_CURRENT_ACTION] == 0) {
         Boss01_SetupJump(self, play, 2);

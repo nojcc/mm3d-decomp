@@ -102,7 +102,7 @@ typedef struct EnInvadepohDemo {
     /* 0x21C */ s32 cueIdOffset;
     /* 0x220 */ char unk_220[0x4];
     /* 0x224 */ SkelAnime skelAnime;
-    /* 0x2AC */ char unk_2AC[0xC1C];
+    /* 0x2B0 */ char unk_2B0[0xC18];
     /* 0xEC8 */ s16 ufoRotZ;
     /* 0xECC */ EnInvadepohDemoModel* model; // MM3D's: the UFO's flash
     /* 0xED0 */ char unk_ED0[0x10];

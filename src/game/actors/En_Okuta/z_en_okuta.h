@@ -47,7 +47,6 @@ typedef enum EnOkutaBodyPart {
 typedef struct EnOkuta {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x280 */ char unk_280[0x4];
     /* 0x284 */ SkelJoint jointTable[OCTOROK_LIMB_MAX - 1];
     /* 0x590 */ SkelJoint morphTable[OCTOROK_LIMB_MAX - 1];
     /* 0x89C */ void* model; // MM3D's: the projectile's model (FUN_001f4fec)

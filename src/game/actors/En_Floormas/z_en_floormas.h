@@ -38,7 +38,6 @@ typedef enum EnFloormasParam {
 typedef struct EnFloormas {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x280 */ char unk_280[0x4];
     /* 0x284 */ EnFloormasActionFunc actionFunc;
     /* 0x288 */ char unk_288[0x2];
     /* 0x28A */ s16 unk_18E; // mm's names, after their offsets there

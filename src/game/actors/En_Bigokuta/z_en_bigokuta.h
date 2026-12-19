@@ -49,7 +49,6 @@ typedef struct EnBigokuta {
     /* 0x000 */ Actor actor;                                          // mm's picto.actor
     /* 0x1F8 */ s32 (*validationFunc)(PlayState* play, Actor* thisx); // mm's picto.validationFunc
     /* 0x1FC */ SkelAnime skelAnime;
-    /* 0x284 */ u8 unk_284;
     /* 0x288 */ SkelJoint jointTable[BIGOKUTA_LIMB_MAX];
     /* 0x664 */ SkelJoint morphTable[BIGOKUTA_LIMB_MAX];
     /* 0xA40 */ EnBigokutaActionFunc actionFunc;

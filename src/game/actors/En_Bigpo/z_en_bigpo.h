@@ -39,7 +39,7 @@ typedef struct EnBigpoFireEffect {
 typedef struct EnBigpo {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x280 */ char unk_280[0x18];
+    /* 0x284 */ char unk_284[0x14];
     /* 0x298 */ Color_RGBA8 mainColor;
     /* 0x29C */ char unk_29C[0x530];
     /* 0x7CC */ EnBigpoActionFunc actionFunc;

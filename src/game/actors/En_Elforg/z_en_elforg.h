@@ -21,7 +21,7 @@ typedef void (*EnElforgActionFunc)(struct EnElforg*, PlayState*);
 typedef struct EnElforg {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x280 */ char unk_280[0x394]; // the rest of skelAnime and mm's jointTable
+    /* 0x284 */ char unk_284[0x390]; // the rest of skelAnime and mm's jointTable
     /* 0x614 */ ColliderCylinder collider;
     /* 0x66C */ Actor* enemy; // the enemy holding the fairy (EnElforg_SetupTrappedByEnemy)
     /* 0x670 */ u16 strayFairyFlags;

@@ -16,7 +16,7 @@ typedef void (*EnScopenutsActionFunc)(struct EnScopenuts*, PlayState*);
 typedef struct EnScopenuts {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x280 */ char unk_280[0xAFC];
+    /* 0x284 */ char unk_284[0xAF8];
     /* 0xD7C */ EnScopenutsActionFunc actionFunc;
     /* 0xD80 */ char unk_D80[0x58];
     /* 0xDD8 */ u16 unk_328;

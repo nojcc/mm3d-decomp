@@ -34,7 +34,6 @@ typedef struct EnKakasi {
     /* 0x1F8 */ char unk_1F8[0x4]; // mm's picto.validationFunc
     /* 0x1FC */ EnKakasiActionFunc actionFunc;
     /* 0x200 */ SkelAnime skelAnime;
-    /* 0x288 */ char unk_288[0x4];
     /* 0x28C */ s16 unk_28C;
     /* 0x28E */ s16 postTeachTimer;
     /* 0x290 */ s16 aboveGroundStatus;

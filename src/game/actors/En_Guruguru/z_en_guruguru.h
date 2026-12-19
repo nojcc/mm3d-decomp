@@ -17,7 +17,7 @@ typedef void (*EnGuruguruActionFunc)(struct EnGuruguru*, PlayState*);
 typedef struct EnGuruguru {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x280 */ char unk_280[0x7A4];
+    /* 0x284 */ char unk_284[0x7A0];
     /* 0xA24 */ EnGuruguruActionFunc actionFunc;
     /* 0xA28 */ char unk_A28[0x1C];
     /* 0xA44 */ s16 unk268; // mm's name, after its offset there

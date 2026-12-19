@@ -484,7 +484,7 @@ void func_808B958C(DoorWarp1* self, PlayState* play) {
 #endif
 
 #ifdef NON_MATCHING
-// 3 words off: the game loads the next action before it stores unk_331 (1 in r1), this reuses r0.
+// 3 words off: the game loads the next action before it stores skelAnime.unk_89 (1 in r1), this reuses r0.
 void func_808B96B0(DoorWarp1* self, PlayState* play) {
     Actor_PlaySfx(&self->dyna.actor, NA_SE_EV_WARP_HOLE);
     Math_SmoothStepToF(&self->unk_1B0, 255.0f, 0.4f, 10.0f, 0.01f);
@@ -500,7 +500,7 @@ void func_808B96B0(DoorWarp1* self, PlayState* play) {
         FUN_0046bf8c(&self->skelAnime, DOORWARP1_ANIM_2, 1.0f, 0.0f, FUN_00240c08(&self->skelAnime, DOORWARP1_ANIM_2),
                      ANIMMODE_LOOP, 0.0f);
         self->skelAnime.playSpeed = 1.5f;
-        self->unk_331 = true;
+        self->skelAnime.unk_89 = true;
         DoorWarp1_SetupAction(self, func_808B977C);
     }
 }
@@ -537,7 +537,7 @@ void func_808B9840(DoorWarp1* self, PlayState* play) {
 
 #ifdef NON_MATCHING
 // 21 words off: the game keeps play in r5 and stores a fresh 1 to unk_202; armcc keeps the 1 of
-// unk_331 in r5 (one word shorter).
+// skelAnime.unk_89 in r5 (one word shorter).
 void func_808B9BE8(DoorWarp1* self, PlayState* play) {
     Actor_PlaySfx(&self->dyna.actor, NA_SE_EV_WARP_HOLE);
     Math_SmoothStepToF(&self->unk_1B0, 255.0f, 0.2f, 2.0f, 0.1f);
@@ -551,7 +551,7 @@ void func_808B9BE8(DoorWarp1* self, PlayState* play) {
         FUN_0046bf8c(&self->skelAnime, DOORWARP1_ANIM_2, 1.0f, 0.0f, FUN_00240c08(&self->skelAnime, DOORWARP1_ANIM_2),
                      ANIMMODE_LOOP, 0.0f);
         self->skelAnime.playSpeed = 1.5f;
-        self->unk_331 = true;
+        self->skelAnime.unk_89 = true;
         if (DoorWarp1_GetRemains(self, play) != DOORWARP1_REMAINS_NONE) {
             self->unk_202 = 1;
             DoorWarp1_SetupAction(self, func_808B9CE8);
@@ -665,7 +665,7 @@ void func_808B9FD0(DoorWarp1* self, PlayState* play) {
         self->unk_1CA = 75;
         FUN_0046bf8c(&self->skelAnime, DOORWARP1_ANIM_3, 1.0f, 0.0f, FUN_00240c08(&self->skelAnime2, DOORWARP1_ANIM_3),
                      ANIMMODE_ONCE, 0.0f);
-        self->unk_331 = false;
+        self->skelAnime.unk_89 = false;
         CopyF32(&D_808BC004, &player->actor.world.pos.y);
         DoorWarp1_SetupAction(self, func_808BA550);
         return;

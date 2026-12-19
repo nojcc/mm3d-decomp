@@ -14,7 +14,7 @@ extern "C" {
 typedef struct DmNb {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x280 */ char unk_280[0x348];
+    /* 0x284 */ char unk_284[0x344];
     /* 0x5C8 */ u8 cueId;
     /* 0x5C9 */ char unk_5C9[0x3];
     /* 0x5CC */ s32 animIndex;

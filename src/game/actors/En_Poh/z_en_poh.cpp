@@ -122,7 +122,7 @@ static Vec3f D_80B2F734[] = {
 
 #ifdef NON_MATCHING
 // MM3D's Init: the skeleton (FUN_004e7848, animation 2), the lantern's model and its material animation (FUN_001f4fec,
-// FUN_001f269c and the model's virtual calls), the play speed set to 0 (FUN_00516e28) and unk_281 cleared; the
+// FUN_001f269c and the model's virtual calls), the play speed set to 0 (FUN_00516e28) and skelAnime.unk_89 cleared; the
 // lantern sphere's radius is a float and its center copied through core registers. Not matched: the virtual calls.
 void EnPoh_Init(Actor* thisx, PlayState* play) {
     EnPoh* self = (EnPoh*)thisx;
@@ -152,7 +152,7 @@ void EnPoh_Init(Actor* thisx, PlayState* play) {
     self->actor.flags &= ~ACTOR_FLAG_ATTENTION_ENABLED;
     FUN_00516e28(&self->skelAnime, (struct AnimationHeader*)1, 0.0f);
     self->skelAnime.playSpeed = 1.0f;
-    self->unk_281 = 0;
+    self->skelAnime.unk_89 = 0;
     self->actionFunc = func_80B2D140;
 }
 #endif
@@ -353,7 +353,7 @@ void func_80B2DD2C(EnPoh* self, PlayState* play) {
 static void func_80B2CEC8(EnPoh* self) {
     Animation_MorphToLoop(&self->skelAnime, (struct AnimationHeader*)3, -6.0f);
     self->skelAnime.playSpeed = 1.5f;
-    self->unk_281 = 1;
+    self->skelAnime.unk_89 = 1;
     self->unk_18E = 18;
     self->actor.speed = 0.0f;
     Actor_PlaySfx(&self->actor, NA_SE_EN_PO_LAUGH);
@@ -398,7 +398,7 @@ void func_80B2CD64(EnPoh* self, PlayState* play) {
 static void func_80B2CD14(EnPoh* self) {
     FUN_00512ba4(&self->skelAnime, 2);
     self->skelAnime.playSpeed = 1.0f;
-    self->unk_281 = 0;
+    self->skelAnime.unk_89 = 0;
     self->actionFunc = func_80B2CD64;
     self->unk_18E = 0;
     self->actor.speed = 2.0f;
@@ -412,7 +412,7 @@ static void func_80B2CD14(EnPoh* self) {
 static void func_80B2CA4C(EnPoh* self) {
     FUN_00512ba4(&self->skelAnime, 0);
     self->skelAnime.playSpeed = 1.0f;
-    self->unk_281 = 0;
+    self->skelAnime.unk_89 = 0;
     self->unk_18E = FUN_001f7488(2, 3);
     self->actionFunc = func_80B2CAA4;
     self->actor.speed = 0.0f;
@@ -421,7 +421,7 @@ static void func_80B2CA4C(EnPoh* self) {
 static void func_80B2D694(EnPoh* self) {
     FUN_00512ba4(&self->skelAnime, 0);
     self->skelAnime.playSpeed = 1.0f;
-    self->unk_281 = 0;
+    self->skelAnime.unk_89 = 0;
     self->unk_192 = BINANG_ROT180(self->actor.world.rot.y);
     self->actionFunc = func_80B2D6EC;
     self->actor.speed = 0.0f;
@@ -477,9 +477,9 @@ void func_80B2D140(EnPoh* self, PlayState* play) {
 #endif
 
 #ifdef NON_MATCHING
-// 17 words off: the 0 that clears unk_281 and unk_18E is kept in r6 across both branches where the game sets r1 to
-// 0 in each. MM3D clears unk_18E first in func_80B2D2C0, and resets the play speed to 1 and unk_281 as it flees, for
-// 300 frames (mm's 200).
+// 17 words off: the 0 that clears skelAnime.unk_89 and unk_18E is kept in r6 across both branches where the game sets
+// r1 to 0 in each. MM3D clears unk_18E first in func_80B2D2C0, and resets the play speed to 1 and skelAnime.unk_89 as
+// it flees, for 300 frames (mm's 200).
 static void func_80B2D2C0(EnPoh* self) {
     self->unk_18E = 0;
     self->actor.speed = 0.0f;
@@ -492,7 +492,7 @@ static void func_80B2D2C0(EnPoh* self) {
 static void func_80B2DAD0(EnPoh* self) {
     Animation_MorphToLoop(&self->skelAnime, (struct AnimationHeader*)5, -5.0f);
     self->skelAnime.playSpeed = 1.0f;
-    self->unk_281 = 0;
+    self->skelAnime.unk_89 = 0;
     self->actor.speed = 5.0f;
     self->actor.world.rot.y = BINANG_ROT180(self->actor.shape.rot.y);
     self->colliderCylinder.base.acFlags |= AC_ON;
@@ -513,8 +513,8 @@ void func_80B2D07C(EnPoh* self, PlayState* play) {
 #endif
 
 #ifdef NON_MATCHING
-// 16 words off, one word short: the game sets r1 to 0 and copies it to r0 for unk_281 and unk_18E, as in
-// func_80B2D2C0, where this sets r0 once. MM3D's func_80B2CD14 resets the play speed and unk_281.
+// 16 words off, one word short: the game sets r1 to 0 and copies it to r0 for skelAnime.unk_89 and unk_18E, as in
+// func_80B2D2C0, where this sets r0 once. MM3D's func_80B2CD14 resets the play speed and skelAnime.unk_89.
 void func_80B2CAA4(EnPoh* self, PlayState* play) {
     FUN_004cfab0(&self->skelAnime);
     if (FUN_004cfac0(&self->skelAnime, 0.0f, 2.0f / 3) && (self->unk_18E != 0)) {

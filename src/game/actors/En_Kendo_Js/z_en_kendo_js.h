@@ -21,7 +21,6 @@ typedef struct EnKendoJs {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ ColliderCylinder collider;
     /* 0x250 */ SkelAnime skelAnime;
-    /* 0x2D8 */ char unk_2D8[0x4];
     /* 0x2DC */ EnKendoJsActionFunc actionFunc;
     /* 0x2E0 */ char unk_2E0[0x478];
     /* 0x758 */ Vec3s* pathPoints;

@@ -18,7 +18,7 @@ typedef struct EnDg {
     /* 0x1F8 */ EnDgActionFunc actionFunc;
     /* 0x1FC */ char unk_1FC[0x4];
     /* 0x200 */ SkelAnime skelAnime;
-    /* 0x288 */ char unk_288[0x4E4];
+    /* 0x28C */ char unk_28C[0x4E0];
     /* 0x76C */ ColliderCylinder collider;
     /* 0x7C4 */ char unk_7C4[0x8];
     /* 0x7CC */ u16 dogFlags;

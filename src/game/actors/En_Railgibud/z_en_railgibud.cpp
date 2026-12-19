@@ -4,17 +4,17 @@
  * Function bodies as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's: in mm's
  * EnRailgibud_GrabFail (FUN_0045d990: the game has two copies of its code) the speed recovers by 0.1f a frame (mm's
  * 0.15f, scaled to 30 frames a second), and Animation_OnFrame is FUN_004cfac0(skel, endFrame, 2/3);
- * EnRailgibud_SetupTurnAwayAndShakeHead also clears unk_2D9 after the timer and changes the animation with the second
- * copy of Actor_ChangeAnimationByInfo. The setup is static (MM3D inlines it). The copy is EnRailgibud's by its
+ * EnRailgibud_SetupTurnAwayAndShakeHead also clears skelAnime.unk_89 after the timer and changes the animation with the
+ * second copy of Actor_ChangeAnimationByInfo. The setup is static (MM3D inlines it). The copy is EnRailgibud's by its
  * layout: headRot sits 0x12 before the timer, as in mm's EnRailgibud (EnTalkGibud's is 0xC).
- * EnRailgibud_SetupAttemptPlayerFreeze clears unk_2D9 too. */
+ * EnRailgibud_SetupAttemptPlayerFreeze clears skelAnime.unk_89 too. */
 #include "game/actors/En_Railgibud/z_en_railgibud.h"
 
 extern "C" {
 
 static void EnRailgibud_SetupTurnAwayAndShakeHead(EnRailgibud* self) {
     self->headShakeTimer = 0;
-    self->unk_2D9 = 0;
+    self->skelAnime.unk_89 = 0;
     Actor_ChangeAnimationByInfo2(&self->skelAnime, sEnRailgibudAnimationInfo, EN_RAILGIBUD_ANIM_WALK);
     self->actionFunc = EnRailgibud_TurnAwayAndShakeHead;
 }
@@ -38,7 +38,7 @@ void FUN_0045d990(EnRailgibud* self, PlayState* play) {
 // world as four words and two halfwords (padding too) where armcc uses one LDM/STM (pos and rot copied apart, and
 // CopyF32, tried), and keeps the path point in r6 and play in r5 (armcc r7, r6).
 static void EnRailgibud_SetupAttemptPlayerFreeze(EnRailgibud* self) {
-    self->unk_2D9 = 0;
+    self->skelAnime.unk_89 = 0;
     Actor_ChangeAnimationByInfo2(&self->skelAnime, sEnRailgibudAnimationInfo, EN_RAILGIBUD_ANIM_IDLE);
     self->actionFunc = EnRailgibud_AttemptPlayerFreeze;
 }

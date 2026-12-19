@@ -51,7 +51,6 @@ typedef enum EnBomjimaAnimation {
 typedef struct EnBomjima {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x280 */ char unk_280[0x4];
     /* 0x284 */ SkelJoint jointTable[OBJECT_CS_LIMB_MAX];
     /* 0x5F8 */ SkelJoint morphTable[OBJECT_CS_LIMB_MAX];
     /* 0x96C */ ZARInfo* zarInfo; // MM3D's: the object's archive (Actor_GetObjectZARInfo), for the skeleton

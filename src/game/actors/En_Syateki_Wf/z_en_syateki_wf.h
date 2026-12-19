@@ -18,7 +18,7 @@ typedef void (*EnSyatekiWfActionFunc)(struct EnSyatekiWf*, PlayState*);
 typedef struct EnSyatekiWf {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x280 */ char unk_280[0xA80];
+    /* 0x284 */ char unk_284[0xA7C];
     /* 0xD00 */ EnSyatekiWfActionFunc actionFunc;
     /* 0xD04 */ s16 isActive;
     /* 0xD06 */ s16 timer;

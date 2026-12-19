@@ -19,7 +19,6 @@ typedef struct EnBjt {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ ZARInfo* zarInfo; // MM3D's: the object's archive (Actor_GetObjectZARInfo), for the skeleton
     /* 0x1FC */ SkelAnime skelAnime;
-    /* 0x284 */ char unk_284[0x4];
     /* 0x288 */ EnBjtActionFunc actionFunc;
     /* 0x28C */ ColliderCylinder collider;
     /* 0x2E4 */ u8 scheduleResult;

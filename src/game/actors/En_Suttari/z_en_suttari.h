@@ -20,7 +20,7 @@ typedef struct EnSuttari {
     /* 0x1FC */ EnSuttariActionFunc actionFunc;
     /* 0x200 */ char unk_200[0x4];
     /* 0x204 */ SkelAnime skelAnime;
-    /* 0x28C */ char unk_28C[0x688];
+    /* 0x290 */ char unk_290[0x684];
     /* 0x914 */ ColliderCylinder collider;
     /* 0x96C */ u16 flags1;
     /* 0x96E */ u16 flags2;

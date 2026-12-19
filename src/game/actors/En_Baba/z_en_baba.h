@@ -20,7 +20,7 @@ typedef struct EnBaba {
     /* 0x1FC */ EnBabaActionFunc actionFunc;
     /* 0x200 */ char unk_200[0x4];
     /* 0x204 */ SkelAnime skelAnime;
-    /* 0x28C */ char unk_28C[0x610];
+    /* 0x290 */ char unk_290[0x60C];
     /* 0x89C */ struct Path* path;
     /* 0x8A0 */ s16 waypoint;
     /* 0x8A2 */ char unk_8A2[0x138];

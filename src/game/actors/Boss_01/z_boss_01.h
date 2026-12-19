@@ -28,9 +28,7 @@ typedef struct Boss01 {
     /* 0x0217 */ u8 lookAtPlayer;
     /* 0x0218 */ char unk_0218[0x4];
     /* 0x021C */ SkelAnime skelAnime;
-    /* 0x02A4 */ char unk_02A4[0x1];
-    /* 0x02A5 */ u8 unk_2A5;
-    /* 0x02A6 */ char unk_02A6[0xA2];
+    /* 0x02A8 */ char unk_02A8[0xA0];
     /* 0x0348 */ f32 animEndFrame;
     /* 0x034C */ f32 prevJumpVelocityY;
     /* 0x0350 */ f32 runTargetPosAngularVelocityY;

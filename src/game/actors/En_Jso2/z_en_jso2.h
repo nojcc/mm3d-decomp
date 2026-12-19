@@ -18,7 +18,7 @@ typedef void (*EnJso2ActionFunc)(struct EnJso2*, PlayState*);
 typedef struct EnJso2 {
     /* 0x0000 */ Actor actor;
     /* 0x01F8 */ SkelAnime skelAnime;
-    /* 0x0280 */ char unk_0280[0x6324];
+    /* 0x0284 */ char unk_0284[0x6320];
     /* 0x65A4 */ EnJso2ActionFunc actionFunc;
     /* 0x65A8 */ char unk_65A8[0x8];
     /* 0x65B0 */ s16 action;

@@ -16,7 +16,7 @@ typedef void (*EnPpActionFunc)(struct EnPp*, PlayState*);
 typedef struct EnPp {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x280 */ char unk_280[0xBD0];
+    /* 0x284 */ char unk_284[0xBCC];
     /* 0xE50 */ EnPpActionFunc actionFunc;
     /* 0xE54 */ s16 chargesInStraightLines; // If false, the Hiploop will instead charge directly at the player.
     /* 0xE56 */ char unk_E56[0x2];

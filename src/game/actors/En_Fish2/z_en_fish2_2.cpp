@@ -5,7 +5,8 @@
  * Body as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d. The last frame comes from
  * FUN_00240c08 and the change from FUN_0046bf8c, and the animations are indices (sEnFish2Animations,
  * mm's sAnimations; sEnFish2AnimationModes, mm's sAnimationModes). The morph is -2.0f (mm: -10.0f).
- * When the looked-up animation index is 4 the play speed is 1.5f and unk_281 is set (mm: 1.0f, and no byte). */
+ * When the looked-up animation index is 4 the play speed is 1.5f and skelAnime.unk_89 is set (mm: 1.0f, and no byte).
+ */
 #include "game/actors/En_Fish2/z_en_fish2.h"
 
 extern "C" {
@@ -14,7 +15,7 @@ extern s32 sEnFish2Animations[];
 extern u8 sEnFish2AnimationModes[];
 
 #ifdef NON_MATCHING
-// The game recomputes the skelAnime base after FUN_0046bf8c and stores unk_281 at that base + 0x89.
+// The game recomputes the skelAnime base after FUN_0046bf8c and stores skelAnime.unk_89 at that base + 0x89.
 // armcc stores it at self + 0x281.
 void EnFish2_ChangeAnim(EnFish2* self, s32 animIndex) {
     f32 startFrame;
@@ -36,11 +37,11 @@ void EnFish2_ChangeAnim(EnFish2* self, s32 animIndex) {
     if (sEnFish2Animations[self->animIndex] == 4) {
         FUN_0046bf8c(&self->skelAnime, (struct AnimationHeader*)sEnFish2Animations[self->animIndex], 1.5f, startFrame,
                      self->animEndFrame, sEnFish2AnimationModes[self->animIndex], -2.0f);
-        self->unk_281 = 1;
+        self->skelAnime.unk_89 = 1;
     } else {
         FUN_0046bf8c(&self->skelAnime, (struct AnimationHeader*)sEnFish2Animations[self->animIndex], 1.0f, startFrame,
                      self->animEndFrame, sEnFish2AnimationModes[self->animIndex], -2.0f);
-        self->unk_281 = 0;
+        self->skelAnime.unk_89 = 0;
     }
 }
 #endif

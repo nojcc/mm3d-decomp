@@ -13,18 +13,9 @@ struct EnRd;
 
 typedef void (*EnRdActionFunc)(struct EnRd*, PlayState*);
 
-// MM3D's skeleton and the byte it clears before each change of animation (the actor's 0x281), which the game
-// can address from the skeleton.
-typedef struct EnRdSkeleton {
-    /* 0x00 */ SkelAnime skelAnime;
-    /* 0x88 */ char unk_88[0x1];
-    /* 0x89 */ u8 unk_89;
-    /* 0x8A */ char unk_8A[0x2];
-} EnRdSkeleton;
-
 typedef struct EnRd {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ EnRdSkeleton skeleton;
+    /* 0x1F8 */ SkelAnime skelAnime;
     /* 0x284 */ EnRdActionFunc actionFunc;
     /* 0x288 */ char unk_288[0x804];
     /* 0xA8C */ s16 headShakeTimer;

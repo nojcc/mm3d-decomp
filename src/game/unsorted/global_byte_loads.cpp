@@ -52,7 +52,7 @@ void FUN_00105aec(uint8_t value) {
     *(uint8_t*)&D_006A4030 = value;
 }
 
-void FUN_00105e34(AnimTargetMgr* value) {
+void FUN_00105e34(Unk63BB04* value) {
     D_006A3A48.unk_00 = value;
 }
 

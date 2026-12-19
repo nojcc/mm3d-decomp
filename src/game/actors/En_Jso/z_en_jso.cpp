@@ -201,7 +201,7 @@ void EnJso_Init(Actor* thisx, PlayState* play) {
         }
         self->afterimageModels[i] = model;
         *(void**)self->afterimageModels[i] = FUN_001da234();
-        FUN_0046bf14(zarInfo, play, &self->afterimageSkelAnime[i].skelAnime, ZARInfo_GetCMBByIndex(zarInfo, 0, 1),
+        FUN_0046bf14(zarInfo, play, &self->afterimageSkelAnime[i], ZARInfo_GetCMBByIndex(zarInfo, 0, 1),
                      self->afterimageModels[i], OBJECT_JSO_ANIM_APPEAR,
                      self->afterimageJointTable[(i + 1) % EN_JSO_AFTERIMAGE_COUNT],
                      self->afterimageMorphTable[(i + 1) % EN_JSO_AFTERIMAGE_COUNT], EN_JSO_LIMB_COUNT);
@@ -719,7 +719,7 @@ void EnJso_PostLimbDraw(PlayState* play, s32 limbIndex, MtxF* mtx, Actor* thisx)
 #endif
 
 #ifdef NON_MATCHING
-// 16 words off: the game reads animEndFrame back for the Animation_Change call after the isSlashStart stores
+// 16 words off: the game reads animEndFrame back for the Animation_Change call after the skelAnime.unk_89 stores
 // (r0 still holding self + 0x1400, the stores' values in r2 and r1); armcc keeps the converted frame in s2.
 void EnJso_ChangeAnim(EnJso* self, s32 animIndex) {
     f32 morphFrames = -4.0f;
@@ -732,10 +732,10 @@ void EnJso_ChangeAnim(EnJso* self, s32 animIndex) {
         morphFrames = 0.0f;
     }
 
-    self->isSlashStart = false;
+    self->skelAnime.unk_89 = false;
     if (animIndex == EN_JSO_ANIM_SLASH_START) {
         playSpeed = 1.5f;
-        self->isSlashStart = true;
+        self->skelAnime.unk_89 = true;
     }
 
     FUN_0046bf8c(&self->skelAnime, sAnimations[animIndex], playSpeed, 0.0f, self->animEndFrame,

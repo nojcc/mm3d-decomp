@@ -17,7 +17,7 @@ typedef struct EnYb {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ char unk_1F8[0x4];
     /* 0x1FC */ SkelAnime skelAnime;
-    /* 0x284 */ char unk_284[0x754];
+    /* 0x288 */ char unk_288[0x750];
     /* 0x9D8 */ ColliderCylinder collider;
     /* 0xA30 */ Vec3f shadowPos;
     /* 0xA3C */ char unk_A3C[0x2];

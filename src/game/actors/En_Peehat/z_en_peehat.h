@@ -23,7 +23,6 @@ typedef void (*EnPeehatActionFunc)(struct EnPeehat*, PlayState*);
 typedef struct EnPeehat {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x280 */ char unk_280[0x4];
     /* 0x284 */ SkelJoint jointTable[OBJECT_PH_LIMB_MAX];
     /* 0x48C */ SkelJoint morphTable[OBJECT_PH_LIMB_MAX];
     /* 0x694 */ void* model; // MM3D's: func_003B9C2C's

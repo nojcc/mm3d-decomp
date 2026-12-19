@@ -18,9 +18,6 @@ typedef struct EnRailgibud {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ char unk_1F8[0x58];
     /* 0x250 */ SkelAnime skelAnime;
-    /* 0x2D8 */ char unk_2D8[0x1];
-    /* 0x2D9 */ u8 unk_2D9; // MM3D's: cleared with the change to the walk
-    /* 0x2DA */ char unk_2DA[0x2];
     /* 0x2DC */ EnRailgibudActionFunc actionFunc;
     /* 0x2E0 */ char unk_2E0[0xBC];
     /* 0x39C */ Vec3s* pathPoints;

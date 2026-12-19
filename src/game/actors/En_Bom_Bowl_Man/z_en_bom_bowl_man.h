@@ -16,7 +16,7 @@ typedef void (*EnBomBowlManActionFunc)(struct EnBomBowlMan*, PlayState*);
 typedef struct EnBomBowlMan {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x280 */ char unk_280[0x8DC];
+    /* 0x284 */ char unk_284[0x8D8];
     /* 0xB5C */ EnBomBowlManActionFunc actionFunc;
     /* 0xB60 */ char unk_B60[0xC];
     /* 0xB6C */ Path* path;

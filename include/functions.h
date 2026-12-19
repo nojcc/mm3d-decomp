@@ -188,14 +188,14 @@ struct Actor* Item_DropCollectible2(struct PlayState* play, Vec3f* spawnPos, u32
 s32 Cutscene_GetCueChannel(struct PlayState* play, u16 cueType);                                 // 0x2B4EA8
 void Cutscene_ActorTranslateAndYaw(struct Actor* actor, struct PlayState* play, s32 cueChannel); // 0x296A54
 void Actor_PlaySfx(struct Actor* actor, u32 sfxId); // 0x226000: MM3D's sound ids are wider than the N64 game's u16
-void Actor_PlaySfx_FlaggedCentered2(struct Actor* actor, u32 sfxId); // 0x472804
-void Audio_PlaySfx_AtPos(Vec3f* pos, u32 sfxId);                     // 0x226008
-void FUN_001e11e8(u32 sfxId);                                        // 0x1E11E8: mm's AudioSfx_StopById, ambiguous
-void AudioSfx_StopByPos(Vec3f* pos);                                 // 0x1F2C90
-void FUN_001e5c2c(s32 arg);                                          // 0x1E5C2C
-void FUN_0022a628(s32 arg);                                          // 0x22A628
-s32 FUN_005a916c(SkelAnime* skelAnime, struct PlayState* play); // 0x5A916C, a skeleton update like SkelAnime_Update
-void Math_ApproachZeroF(f32* pValue, f32 scale, f32 maxStep);   // 0x548B04
+void Actor_PlaySfx_FlaggedCentered2(struct Actor* actor, u32 sfxId);   // 0x472804
+void Audio_PlaySfx_AtPos(Vec3f* pos, u32 sfxId);                       // 0x226008
+void FUN_001e11e8(u32 sfxId);                                          // 0x1E11E8: mm's AudioSfx_StopById, ambiguous
+void AudioSfx_StopByPos(Vec3f* pos);                                   // 0x1F2C90
+void FUN_001e5c2c(s32 arg);                                            // 0x1E5C2C
+void FUN_0022a628(s32 arg);                                            // 0x22A628
+s32 FUN_005a916c(struct Unk63A3B8* skelAnime, struct PlayState* play); // 0x5A916C, its update (class_0063a3b8.h)
+void Math_ApproachZeroF(f32* pValue, f32 scale, f32 maxStep);          // 0x548B04
 void Actor_GetScreenPos(struct PlayState* play, struct Actor* actor, s16* posX, s16* posY); // 0x1D3530
 f32 OLib_ClampMaxDist(f32 val, f32 max);                                                    // 0x19107C
 f32 Camera_GetFocalActorHeight(struct Camera* camera);                                      // 0x171D20
@@ -595,7 +595,7 @@ void FUN_0022ae28(MtxF* mtx, s32 mode, f32 rad);              // 0x22AE28 (Matri
 s32 FUN_001b2468(const char* name, struct PlayState* play);   // 0x1B2468 (MM3D only: a cutscene's id by its file name)
 void EffectSsIceBlock_Spawn(struct PlayState* play, Vec3f* pos, Vec3f* velocity, Vec3f* accel, s16 scale); // 0x508FF8
 void func_800B2B44(struct PlayState* play, struct Actor* actor, Vec3f* pos, f32 scale);                    // 0x34FD50
-void* FUN_001f19e8(void);                                       // 0x1F19E8 (MM3D only: what models are made in)
+struct Unk1097F4* FUN_001f19e8(void);                           // 0x1F19E8 (MM3D only: what makes the models)
 void* FUN_001fd6f4(void* arg0, void* cmb, void* arg2);          // 0x1FD6F4 (MM3D only: makes a model of a CMB manager)
 struct CmabResource* FUN_001f269c(ZARInfo* zarInfo, s32 index); // 0x1F269C: an archive's material animation by index
 void FUN_00224540(Vec3f* dest, MtxF* mtx, Vec3f* src); // 0x224540 (Matrix_MultVec3f on a matrix of the caller's)
@@ -966,11 +966,11 @@ f32 Math_Vec3f_StepTo(Vec3f* start, Vec3f* target, f32 speed);   // 0x26BE74
 void Math_Vec3s_ToVec3f(Vec3f* dest, Vec3s* src);
 f32 Math3D_Vec3fDistSq(Vec3f* a, Vec3f* b); // 0x1CF034
 
-// Animation_Change by index: FUN_005a901c with the five floats, then the mode at skelAnime + 0x58. What arg3 and
-// arg5 are is not known; EnBee_SetupFlyIdle passes 0.0f for both where mm passes startFrame 0.0f.
-void FUN_005a9350(SkelAnime* skelAnime, s32 animation, u8 mode, f32 arg3, f32 endFrame, f32 arg5, f32 playSpeed,
-                  f32 morphFrames);                    // 0x5A9350
-s32 FUN_0060a69c(SkelAnime* skelAnime, s32 animation); // 0x60A69C, Animation_GetLastFrame by index
+// The lighter skeleton's (include/grezzo/class_0063a3b8.h) Animation_Change by index: 0x5A901C with the five floats,
+// then the mode. loopStart is what the partial loops wrap to (its startFrame).
+void FUN_005a9350(struct Unk63A3B8* skelAnime, s32 animation, u8 mode, f32 loopStart, f32 endFrame, f32 startFrame,
+                  f32 playSpeed, f32 morphFrames);            // 0x5A9350
+s32 FUN_0060a69c(struct Unk63A3B8* skelAnime, s32 animation); // 0x60A69C, Animation_GetLastFrame by index
 
 // MM3D only: func_808B921C's warp waits while it returns nonzero.
 s32 FUN_002f4990(void); // 0x2F4990
@@ -997,7 +997,7 @@ void Sram_IncrementDay(void);                                                   
 void FUN_00151f50(void* address, void* self); // 0x151F50: the body ignores both arguments
 void FUN_00156b1c(char* self);                // 0x156B1C
 void* FUN_001b8b28(void* p);                  // 0x1B8B28: clears three words, returns p
-struct AnimTargetMgr* FUN_001ccdb4(void);     // 0x1CCDB4: returns the pointer at 0x6A3A48
+struct Unk63BB04* FUN_001ccdb4(void);         // 0x1CCDB4: returns the allocator at 0x6A3A48
 void FUN_005d4ad4(char* self);                // 0x5D4AD4
 /* Functions in src/game/unsorted/, or not read yet, that Grezzo's classes and other files call. */
 void FUN_00125d3c(void* self);                                    // 0x125D3C: clears four words at +4

@@ -16,7 +16,6 @@ typedef void (*EnZl4ActionFunc)(struct EnZl4*, PlayState*);
 typedef struct EnZl4 {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x280 */ char unk_280[0x4];
     /* 0x284 */ EnZl4ActionFunc actionFunc;
 } EnZl4;
 

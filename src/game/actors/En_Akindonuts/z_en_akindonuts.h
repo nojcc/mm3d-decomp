@@ -31,7 +31,7 @@ typedef void (*EnAkindonutsUnkFunc)(struct EnAkindonuts*, PlayState*);
 typedef struct EnAkindonuts {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x280 */ char unk_280[0xAFC];
+    /* 0x284 */ char unk_284[0xAF8];
     /* 0xD7C */ EnAkindonutsActionFunc actionFunc;
     /* 0xD80 */ EnAkindonutsUnkFunc unk_2DC; // mm's name, a function pointer
     /* 0xD84 */ ColliderCylinder collider;

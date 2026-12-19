@@ -18,7 +18,7 @@ typedef struct EnMk {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ ColliderCylinder collider;
     /* 0x250 */ SkelAnime skelAnime;
-    /* 0x2D8 */ char unk_2D8[0x5B4];
+    /* 0x2DC */ char unk_2DC[0x5B0];
     /* 0x88C */ Vec3s headRot;
     /* 0x892 */ s16 csIdList[2];
     /* 0x896 */ u16 unk_27A;

@@ -34,7 +34,6 @@ typedef enum {
 typedef struct EnLookNuts {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x280 */ char unk_280[0x4];
     /* 0x284 */ SkelJoint jointTable[DEKU_PALACE_GUARD_LIMB_MAX];
     /* 0x458 */ SkelJoint morphTable[DEKU_PALACE_GUARD_LIMB_MAX];
     /* 0x62C */ void* model;         // MM3D's: FUN_001f4fec's

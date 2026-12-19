@@ -16,7 +16,7 @@ typedef void (*EnSellnutsActionFunc)(struct EnSellnuts*, PlayState*);
 typedef struct EnSellnuts {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x280 */ char unk_280[0xAFC];
+    /* 0x284 */ char unk_284[0xAF8];
     /* 0xD7C */ EnSellnutsActionFunc actionFunc;
     /* 0xD80 */ ColliderCylinder collider;
     /* 0xDD8 */ s16 unk_328; // mm's name

@@ -40,7 +40,7 @@ typedef void (*EnGiantActionFunc)(struct EnGiant*, PlayState*);
 typedef struct EnGiant {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x280 */ char unk_280[0x61C]; // the rest of skelAnime, the joint tables and animIndex
+    /* 0x284 */ char unk_284[0x618]; // the rest of skelAnime, the joint tables and animIndex
     /* 0x89C */ char unk_89C[0x2];
     /* 0x89E */ u16 cueType;
     /* 0x8A0 */ u16 cueId;

@@ -18,7 +18,6 @@ typedef void (*EnSyatekiOkutaActionFunc)(struct EnSyatekiOkuta*, PlayState*);
 typedef struct EnSyatekiOkuta {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x280 */ char unk_280[0x4];
     /* 0x284 */ EnSyatekiOkutaActionFunc actionFunc;
     /* 0x288 */ ColliderCylinder collider;
     /* 0x2E0 */ Vec3f headScale;

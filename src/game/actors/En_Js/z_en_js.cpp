@@ -54,8 +54,8 @@ s32 func_809692A8(s32 arg0) {
     }
 }
 
-static void EnJsSkeleton_MorphToLoop(EnJsSkeleton* skeleton, struct AnimationHeader* animation, f32 morphFrames) {
-    Animation_MorphToLoop(&skeleton->skelAnime, animation, morphFrames);
+static void EnJsSkeleton_MorphToLoop(SkelAnime* skeleton, struct AnimationHeader* animation, f32 morphFrames) {
+    Animation_MorphToLoop(skeleton, animation, morphFrames);
     skeleton->unk_89 = 0;
 }
 
@@ -74,8 +74,8 @@ static void func_809696EC(EnJs* self, s16 csIdIndex) {
 }
 
 void func_8096A1E8(EnJs* self, PlayState* play) {
-    if (SkelAnime_Update(&self->skeleton.skelAnime)) {
-        EnJsSkeleton_MorphToLoop(&self->skeleton, ENJS_ANIM_STANDING, 0.0f);
+    if (SkelAnime_Update(&self->skelAnime)) {
+        EnJsSkeleton_MorphToLoop(&self->skelAnime, ENJS_ANIM_STANDING, 0.0f);
     }
     if (Actor_TalkOfferAccepted(&self->actor, &play->state)) {
         self->actor.flags &= ~ACTOR_FLAG_TALK_OFFER_AUTO_ACCEPTED;
@@ -173,7 +173,7 @@ void func_80969898(EnJs* self, PlayState* play) {
     s32 pad;
     Player* player = GET_PLAYER(play);
 
-    FUN_004cfab0(&self->skeleton.skelAnime);
+    FUN_004cfab0(&self->skelAnime);
     Math_SmoothStepToS(&self->actor.world.rot.y, self->actor.yawTowardsPlayer, 6, 0x1838, 0x64);
     self->actor.shape.rot.y = self->actor.world.rot.y;
     switch (Message_GetState(&play->msgCtx)) {

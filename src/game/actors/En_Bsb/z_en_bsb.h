@@ -29,7 +29,7 @@ typedef void (*EnBsbActionFunc)(struct EnBsb*, PlayState*);
 typedef struct EnBsb {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x280 */ char unk_280[0x8F0];
+    /* 0x284 */ char unk_284[0x8EC];
     /* 0xB70 */ EnBsbActionFunc actionFunc;
     /* 0xB74 */ char unk_B74[0xC];
     /* 0xB80 */ s16 unk_0294;

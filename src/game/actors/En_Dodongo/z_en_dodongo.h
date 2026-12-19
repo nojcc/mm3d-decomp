@@ -38,7 +38,7 @@ typedef void (*EnDodongoActionFunc)(struct EnDodongo*, PlayState*);
 typedef struct EnDodongo {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x280 */ char unk_280[0x754];
+    /* 0x284 */ char unk_284[0x750];
     /* 0x9D4 */ EnDodongoActionFunc actionFunc;
     /* 0x9D8 */ u8 drawDmgEffType;
     /* 0x9DA */ s16 timer;
