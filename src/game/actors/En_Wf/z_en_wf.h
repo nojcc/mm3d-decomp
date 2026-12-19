@@ -19,7 +19,10 @@ typedef struct EnWf {
     /* 0x1F8 */ SkelAnime skelAnime;
     /* 0x280 */ char unk_280[0xA7C];
     /* 0xCFC */ EnWfActionFunc actionFunc;
-    /* 0xD00 */ char unk_D00[0xE];
+    /* 0xD00 */ char unk_D00[0x6];
+    /* 0xD06 */ s16 unk_29A; // mm's name, after its offset there
+    /* 0xD08 */ char unk_D08[0x4];
+    /* 0xD0C */ s16 unk_2A0; // mm's name, after its offset there
     /* 0xD0E */ u16 unk_2A2; // mm's name, after its offset there
     /* 0xD10 */ char unk_D10[0x1EC];
     /* 0xEFC */ ColliderCylinder collider2;
@@ -35,6 +38,8 @@ void func_80991948(EnWf* self);                           // 0x3038A4
 void func_80991438(EnWf* self);                           // 0x3BC160
 void func_8099149C(EnWf* self, PlayState* play);          // 0x2A6310
 void func_8099177C(EnWf* self, PlayState* play);          // 0x33B868
+void func_80992A74(EnWf* self, PlayState* play);          // 0x414CC8
+void func_80992B8C(EnWf* self, PlayState* play);          // 0x305CB4
 
 #ifdef __cplusplus
 }

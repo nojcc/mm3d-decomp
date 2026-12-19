@@ -6,7 +6,7 @@ extern "C" {
 
 void* FUN_001786b4(void);
 void* FUN_005a1bfc(void);
-void* FUN_005d811c(void);
+void* FUN_005d811c(void* block);
 void* FUN_005fd870(void);
 void* FUN_006011a0(void);
 
@@ -45,9 +45,10 @@ void FUN_005c2b20(void) {
     *(void**)result = &D_0063A8AC;
 }
 
-void FUN_005d8da4(void) {
-    void* result = FUN_005d811c();
+struct Unk63B5E0* FUN_005d8da4(void* block) {
+    void* result = FUN_005d811c(block);
     *(void**)result = &D_0063B5E0;
+    return (struct Unk63B5E0*)result;
 }
 
 void FUN_005f31e8(void) {

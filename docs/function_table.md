@@ -40,7 +40,8 @@ cases are reached by arithmetic on `pc` has blocks after returns that no branch 
 `code` is the size armcc gives the function's symbol, which is what objdiff compares and what
 progress counts. Alignment padding after the function (zero or NOP words nothing loads) is never
 in it. The literal pool at its end is left out when only integer loads (`LDR`) read it, and kept
-when a `VLDR` reads a word of it (a float or double constant). That rule predicts the symbol size
+when a `VLDR` reads a word of it (a float or double constant), or when it
+holds a string an `ADR` points at (0x5F32B8's "main"). That rule predicts the symbol size
 of all 289 functions compiled so far: OoT3D's matched C, the N64 game's `z_lib.c` and `src/`.
 
 ## Today

@@ -15,7 +15,7 @@ extern char D_006A40B8;
 extern char D_006B082C;
 extern char D_006B0914;
 extern char D_0072B000;
-extern char D_0072F444;
+extern UiOwner D_0072F444;
 extern char D_0072F7E0;
 extern char D_0072F8C4;
 extern char D_00796234;
@@ -51,7 +51,7 @@ char* FUN_0012fee0(void) {
     return &D_007BFF50;
 }
 
-char* FUN_0013908c(void) {
+UiOwner* FUN_0013908c(void) {
     return &D_0072F444;
 }
 

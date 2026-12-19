@@ -52,3 +52,7 @@ void Unk63A5D0::vfunc_28(UiScreenContext* context) {
         UiAnimPlayer_Play(unk_40, unk_3C, 0, 0.0f);
     }
 }
+
+Vec3f* Unk63A5D0::vfunc_4C(s32 column, s32 row) {
+    return &cellPositions[row][column];
+}

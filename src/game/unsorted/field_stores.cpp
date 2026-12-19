@@ -129,8 +129,8 @@ void FUN_00592e0c(char* self, uint32_t value) {
     *(uint32_t*)(self + 4) = value;
 }
 
-void FUN_005a15a8(char* self) {
-    *(uint8_t*)(self + 28) = 0;
+void FUN_005a15a8(ItemScreen* self) {
+    self->cursorsShown = 0;
 }
 
 void FUN_005c3dfc(char* self) {
@@ -197,8 +197,8 @@ void FUN_005e5b00(char* self, uint32_t value) {
     *(uint32_t*)(self + 12) = value;
 }
 
-void FUN_005e5c64(char* self) {
-    *(uint8_t*)(self + 7) = 1;
+void FUN_005e5c64(void* self) {
+    *(uint8_t*)((char*)self + 7) = 1;
 }
 
 void FUN_005e7db4(char* self) {
@@ -283,5 +283,10 @@ void FUN_00618300(char* self) {
 
 void FUN_006185b8(char* self) {
     *(uint8_t*)(self + 16) = 1;
+}
+
+// Stores slot index of the word array at +0x1E0 (82 calls, the HOME sign's quads among them).
+void FUN_001f1e90(char* self, s32 index, uint32_t value) {
+    ((uint32_t*)(self + 480))[index] = value;
 }
 }

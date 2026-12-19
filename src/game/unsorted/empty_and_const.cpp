@@ -1649,7 +1649,7 @@ void FUN_005a0d68(void) {
 void FUN_005a0d6c(void) {
 }
 
-void FUN_005a1410(void) {
+void FUN_005a1410(ItemScreen* self) {
 }
 
 void FUN_005a1c18(void) {
@@ -1793,9 +1793,6 @@ void FUN_005c33f4(void) {
 }
 
 void FUN_005c3444(void) {
-}
-
-void FUN_005c3538(void) {
 }
 
 void FUN_005c473c(void) {
@@ -1972,15 +1969,6 @@ void FUN_005eaec0(void) {
 }
 
 void FUN_005eb468(void) {
-}
-
-void FUN_005eba4c(void) {
-}
-
-void FUN_005eba50(void) {
-}
-
-void FUN_005eba54(void) {
 }
 
 void FUN_005ebc94(void) {

@@ -12,7 +12,8 @@
  * - Pictograph_IsOn is MM3D's: it tests sPictoState;
  * - Magic_Reset hands the main touch screen (gUiScreens[UI_SCREEN_MAIN], reached through UiScreenMgr::Get()) to
  *   FUN_001786f4 where mm resets the magic meter outline's colour;
- * - Magic_Add returns nothing and hands that screen to FUN_00223118 where mm plays NA_SE_SY_GAUGE_UP. */
+ * - Magic_Add returns nothing and hands that screen to FUN_00223118 where mm plays NA_SE_SY_GAUGE_UP;
+ * - func_001F3D5C is mm's INV_CONTENT macro as a function of its own. */
 #include "global.h"
 #include "unk_68d300.h"
 
@@ -162,6 +163,18 @@ void Magic_Add(PlayState* play, s16 magicToAdd) {
         gCommonData.magicToAdd += magicToAdd;
         gCommonData.isMagicRequested = true;
         FUN_00223118(UiScreenMgr::Get().GetScreen(UI_SCREEN_MAIN));
+    }
+}
+
+u8 func_001F3D5C(u8 item) {
+    return INV_CONTENT(item);
+}
+
+void Interface_SetHudVisibility(u16 hudVisibility) {
+    if (gCommonData.hudVisibility != hudVisibility) {
+        gCommonData.hudVisibility = hudVisibility;
+        gCommonData.nextHudVisibility = hudVisibility;
+        gCommonData.hudVisibilityTimer = 1;
     }
 }
 }

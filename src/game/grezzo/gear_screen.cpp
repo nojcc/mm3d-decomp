@@ -2,6 +2,7 @@
 /* The gear screen (GearScreen, include/z3Dui.h; vtable 0x63A290). No assert string names the file, so the name is a
  * placeholder (docs/grezzo_classes.md). No zeldaret counterpart. */
 #include "global.h"
+#include "grezzo/class_0063a0dc.h" // D_00656010
 
 void FUN_005a538c(GearScreen* self) {
     self->titleBar = UiCommonLayouts::Get().GetLayout(6);
@@ -30,4 +31,10 @@ void FUN_005a6134(GearScreen* self, UiScreenContext* context) {
         layoutMgr.Destroy(self->cursor);
         self->cursor = NULL;
     }
+}
+
+void FUN_005a6f04(GearScreen* self, UiScreenContext* context) {
+    D_00656010 = 0;
+    FUN_005a1c88(context->owner);
+    FUN_001d17fc(MessageMgr_Get()->window, 0);
 }

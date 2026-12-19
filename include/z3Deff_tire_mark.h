@@ -33,7 +33,9 @@ typedef struct EffectTireMark {
 extern "C" {
 #endif
 
-void func_800AEF44(EffectTireMark* self); // 0x215ED4
+void func_800AE930(struct CollisionContext* colCtx, EffectTireMark* self, Vec3f* pos, f32 arg3, s16 angle,
+                   struct CollisionPoly* colPoly, s32 bgId); // 0x220F20
+void func_800AEF44(EffectTireMark* self);                    // 0x215ED4
 
 #ifdef __cplusplus
 }

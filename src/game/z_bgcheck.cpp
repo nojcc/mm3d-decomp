@@ -10,6 +10,9 @@
  * The shape is shared, so the symbol is FUN_.
  * SurfaceType_GetData inlines BgCheck_GetCollisionHeader, as MM3D does; the surface-type getters that call it out of
  * line are in z_bgcheck_2.cpp.
+ * BgActor_SetActor (static, inlined into DynaPoly_SetBgActor) copies the scale with Math_Vec3f_Copy, as MM3D calls
+ * it there, where mm assigns it.
+ * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6).
  */
 #include "global.h"
 
@@ -256,6 +259,45 @@ DynaPolyActor* DynaPoly_GetActor(CollisionContext* colCtx, s32 bgId) {
         return NULL;
     }
     return (DynaPolyActor*)colCtx->dyna.bgActors[bgId].actor;
+}
+
+static void BgActor_SetActor(BgActor* bgActor, Actor* actor, CollisionHeader* colHeader) {
+    bgActor->actor = actor;
+    bgActor->colHeader = colHeader;
+    Math_Vec3f_Copy(&bgActor->prevTransform.scale, &actor->scale);
+    bgActor->prevTransform.rot = actor->shape.rot;
+    bgActor->prevTransform.rot.x--;
+    CopyF32(&bgActor->prevTransform.pos.x, &actor->world.pos.x);
+    CopyF32(&bgActor->prevTransform.pos.y, &actor->world.pos.y);
+    CopyF32(&bgActor->prevTransform.pos.z, &actor->world.pos.z);
+    Math_Vec3f_Copy(&bgActor->curTransform.scale, &actor->scale);
+    bgActor->curTransform.rot = actor->shape.rot;
+    CopyF32(&bgActor->curTransform.pos.x, &actor->world.pos.x);
+    CopyF32(&bgActor->curTransform.pos.y, &actor->world.pos.y);
+    CopyF32(&bgActor->curTransform.pos.z, &actor->world.pos.z);
+}
+
+s32 DynaPoly_SetBgActor(PlayState* play, DynaCollisionContext* dyna, Actor* actor, CollisionHeader* colHeader) {
+    s32 bgId;
+    s32 foundSlot = false;
+
+    for (bgId = 0; bgId < BG_ACTOR_MAX; bgId++) {
+        if (!(dyna->bgActorFlags[bgId] & BGACTOR_IN_USE)) {
+            dyna->bgActorFlags[bgId] |= BGACTOR_IN_USE;
+            foundSlot = true;
+            break;
+        }
+    }
+
+    if (foundSlot == false) {
+        return BG_ACTOR_MAX;
+    }
+
+    BgActor_SetActor(&dyna->bgActors[bgId], actor, colHeader);
+    dyna->bitFlag |= DYNAPOLY_INVALIDATE_LOOKUP;
+
+    dyna->bgActorFlags[bgId] &= ~BGACTOR_1;
+    return bgId;
 }
 
 void DynaPoly_DeleteBgActor(PlayState* play, DynaCollisionContext* dyna, s32 bgId) {

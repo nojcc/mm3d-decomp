@@ -2,6 +2,7 @@
 /* The options screen (OptionsScreen, include/z3Dui.h; vtable 0x63A13C). No assert string names the file, so the
  * name is a placeholder (docs/grezzo_classes.md). No zeldaret counterpart. */
 #include "global.h"
+#include "grezzo/class_0063a0dc.h" // D_00656010
 
 #ifdef NON_MATCHING
 // The game zeroes the fields through r1 and loads the project's address before the store of -1; armcc uses r0.
@@ -19,6 +20,10 @@ void FUN_005a1ef0(OptionsScreen* self) {
 
 s32 FUN_005a3e68(OptionsScreen* self, UiScreenContext* context) {
     return LayoutManager::Get().project.FUN_001988e8(self->archiveId);
+}
+
+void FUN_005a4464(OptionsScreen* self, UiScreenContext* context) {
+    D_00656010 = 0;
 }
 
 #ifdef NON_MATCHING

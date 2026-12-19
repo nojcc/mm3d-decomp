@@ -69,3 +69,15 @@ void Unk63C030::FUN_005ee47c(Vec3f* v) {
     CopyF32(&unk_98.y, &v->y);
     CopyF32(&unk_98.z, &v->z);
 }
+
+void Unk63C030::FUN_005ee604(s32 level) {
+    s32 maxLevel = unk_90->info->maxLevel;
+
+    if (maxLevel == 0) {
+        maxLevel = 4;
+    }
+    if (maxLevel >= level && this->level != level) {
+        this->level = level;
+        FUN_005e5c64(unk_94);
+    }
+}

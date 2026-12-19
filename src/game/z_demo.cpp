@@ -2,10 +2,9 @@
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0), commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69,
  * src/code/z_demo.c. Function bodies unchanged; MM3D's CutsceneContext is in include/z3Dcutscene.h, and its
  * sCueTypeList has 16 cue channels where mm's has 10.
- * CutsceneHandler_StartManual and CutsceneHandler_StartScript: where mm calls
- * ShrinkWindow_Letterbox_SetSizeTarget(32) MM3D calls FUN_001ddf9c(0); the HUD and cutscene-flag calls are
- * FUN_001ad908 and FUN_001b2574 (unnamed, called where mm calls Interface_SetHudVisibility and
- * Audio_SetCutsceneFlag). CutsceneHandler_RunScript calls Cutscene_ProcessCommands where mm calls
+ * CutsceneHandler_StartManual and CutsceneHandler_StartScript: MM3D calls ShrinkWindow_Letterbox_SetSizeTarget with 0
+ * where mm passes 32, and the cutscene-flag call is FUN_001b2574 (unnamed, called
+ * where mm calls Audio_SetCutsceneFlag). CutsceneHandler_RunScript calls Cutscene_ProcessCommands where mm calls
  * Cutscene_ProcessScript.
  */
 #include "global.h"
@@ -67,8 +66,8 @@ static s32 Cutscene_StepTimer(PlayState* play, CutsceneContext* csCtx, f32 targe
 }
 
 void CutsceneHandler_StartManual(PlayState* play, CutsceneContext* csCtx) {
-    FUN_001ad908(1); // HUD_VISIBILITY_NONE
-    FUN_001ddf9c(0);
+    Interface_SetHudVisibility(1); // HUD_VISIBILITY_NONE
+    ShrinkWindow_Letterbox_SetSizeTarget(0);
 
     if (Cutscene_StepTimer(play, csCtx, 1.0f)) {
         FUN_001b2574(true);
@@ -85,8 +84,8 @@ static void CutsceneHandler_RunScript(PlayState* play, CutsceneContext* csCtx) {
 
 void CutsceneHandler_StartScript(PlayState* play, CutsceneContext* csCtx) {
     CutsceneHandler_RunScript(play, csCtx);
-    FUN_001ad908(1); // HUD_VISIBILITY_NONE
-    FUN_001ddf9c(0);
+    Interface_SetHudVisibility(1); // HUD_VISIBILITY_NONE
+    ShrinkWindow_Letterbox_SetSizeTarget(0);
 
     if (Cutscene_StepTimer(play, csCtx, 1.0f)) {
         FUN_001b2574(true);
@@ -97,5 +96,11 @@ void CutsceneHandler_StartScript(PlayState* play, CutsceneContext* csCtx) {
 void Cutscene_StartManual(PlayState* play, CutsceneContext* csCtx) {
     csCtx->state = CS_STATE_START;
     csCtx->playerCue = NULL;
+}
+
+u8 FUN_0023d63c(PlayState* play) {
+    CutsceneContext* csCtx = &play->csCtx;
+
+    return csCtx->state;
 }
 }

@@ -8,7 +8,6 @@
 #include "grezzo/class_0063a054.h"
 
 extern "C" {
-void* func_00175BE4(void);                                                    // 0x175A88
 void func_00179AE8(void* obj, s32 lane, const Color_RGBAf* color, s32 order); // 0x17998C; fills a lane with color
 }
 

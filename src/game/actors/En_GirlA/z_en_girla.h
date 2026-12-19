@@ -67,6 +67,7 @@ typedef struct StickDirectionPrompt {
 struct EnGirlA;
 
 typedef void (*EnGirlARestockFunc)(PlayState*, struct EnGirlA*);
+typedef void (*EnGirlABoughtFunc)(PlayState*, struct EnGirlA*);
 typedef void (*EnGirlAActionFunc)(struct EnGirlA*, PlayState*);
 
 typedef struct EnGirlA {
@@ -78,7 +79,8 @@ typedef struct EnGirlA {
     /* 0x24A */ char unk_24A[0x2];
     /* 0x24C */ s32 getItemId;
     /* 0x250 */ s16 isOutOfStock;
-    /* 0x252 */ char unk_252[0x6];
+    /* 0x252 */ char unk_252[0x2];
+    /* 0x254 */ EnGirlABoughtFunc boughtFunc;
     /* 0x258 */ EnGirlARestockFunc restockFunc;
     /* 0x25C */ s16 isSelected;
     /* 0x25E */ char unk_25E[0x2];

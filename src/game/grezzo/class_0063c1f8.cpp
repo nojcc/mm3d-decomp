@@ -14,3 +14,13 @@ Unk63C1F8::~Unk63C1F8() {
 
 void Unk63C1F8::vfunc_20() {
 }
+
+void Unk63C1F8::vfunc_1C() {
+    u32 i;
+
+    Unk63C814::vfunc_1C();
+    player = UiLayout_FindPlayer(this, "main");
+    for (i = 0; i < 2; i++) {
+        anims[i] = UiLayout_FindAnim(this, D_0065655C[i]);
+    }
+}

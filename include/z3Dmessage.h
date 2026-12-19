@@ -31,15 +31,20 @@ typedef enum TextState {
 } TextState;
 
 typedef struct MessageContext {
-    /* 0x000 */ char unk_000[0x23E];
+    /* 0x000 */ char unk_000[0x22C];
+    /* 0x22C */ s32 msgLength; // mm's msgCtx.msgLength (Message_ContinueTextbox clears it)
+    /* 0x230 */ char unk_230[0xE];
     /* 0x23E */ u8 msgMode; // read where mm reads msgCtx.msgMode (EnBomBowlMan's func_809C5738); MSGMODE_NONE
     /* 0x23F */ char unk_23F[0x100];
-    /* 0x33F */ u8 stateTimer; // mm's msgCtx.stateTimer (EnTrt_TryToGiveRedPotion)
-    /* 0x340 */ char unk_340[0x6];
+    /* 0x33F */ u8 stateTimer;      // mm's msgCtx.stateTimer (EnTrt_TryToGiveRedPotion)
+    /* 0x340 */ s16 textDelayTimer; // mm's msgCtx.textDelayTimer (Message_StartTextbox)
+    /* 0x342 */ char unk_342[0x4];
     /* 0x346 */ u16 ocarinaMode;    // OCARINA_MODE_*
     /* 0x348 */ u16 ocarinaAction;  // OcarinaSongActionId
     /* 0x34A */ u16 lastPlayedSong; // OCARINA_SONG_*
-    /* 0x34C */ char unk_34C[0x16];
+    /* 0x34C */ char unk_34C[0x10];
+    /* 0x35C */ struct Actor* talkActor; // mm's msgCtx.talkActor (Message_StartTextbox)
+    /* 0x360 */ char unk_360[0x2];
     /* 0x362 */ s16 blockSunsSong; // mm's msgCtx.blockSunsSong
     /* 0x364 */ char unk_364[0x24];
     /* 0x388 */ s32 firstChoicePrice; // a shop item's price (EnGirlA's CanBuy functions)
@@ -48,15 +53,20 @@ typedef struct MessageContext {
     /* 0x398 */ s32 rupeesTotal;    // mm's msgCtx.rupeesTotal: the bank's balance (EnGinkoMan_Stamp)
     /* 0x39C */ char unk_39C[0x31];
     /* 0x3CD */ u8 bombersNotebookEventQueueCount; // read where mm reads it (func_809C5738)
-    /* 0x3CE */ char unk_3CE[0x25A];
+    /* 0x3CE */ u16 bombersNotebookEventQueue[10]; // mm's (a u8 array there)
+    /* 0x3E2 */ s16 unk_3E2; // MM3D's: Message_BombersNotebookQueueEvent's third argument, unless -1
+    /* 0x3E4 */ char unk_3E4[0x244];
 } MessageContext; // size = 0x628: unverified. Matched code checks only firstChoicePrice's word at 0x388 and
                   // PlayState's aButtonDoAction at 0x864A; whether the two bytes at PlayState 0x8648 end this
                   // struct or start PlayState's next field is not known.
 
-#define MSGMODE_NONE 0 // MessageContext.msgMode: no message
+#define MSGMODE_NONE 0            // MessageContext.msgMode: no message
+#define MSGMODE_TEXT_START 1      // mm's: a message is starting (Message_StartTextbox)
+#define MSGMODE_TEXT_CONTINUING 5 // mm's: the next message in the same box (Message_ContinueTextbox)
 
 // MessageContext.ocarinaMode; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64ocarina.h, as far as
 // it is used.
+#define OCARINA_MODE_NONE 0x00
 #define OCARINA_MODE_EVENT 0x03
 #define OCARINA_MODE_END 0x04
 #define OCARINA_MODE_WARP_TO_GREAT_BAY_COAST 0x1C
@@ -200,7 +210,9 @@ typedef struct MessageWindow {
     /* 0x3F4 */ s32 textId; // MessageWindow_SetText's id (it stores a word): mm's msgCtx.currentTextId
     /* 0x3F8 */ char unk_3F8[0x38];
     /* 0x430 */ s32 choiceIndex; // mm's msgCtx.choiceIndex; MessageWindow_SetText stores a word
-    /* 0x434 */ char unk_434[0x10];
+    /* 0x434 */ char unk_434[0x7];
+    /* 0x43B */ u8 unk_43B; // Message_CloseTextbox plays its sound only when it is set
+    /* 0x43C */ char unk_43C[0x8];
     /* 0x444 */ struct PlayState* play; // read by the manager's message variables (class_0063d48c.cpp)
 } MessageWindow;
 
@@ -208,7 +220,8 @@ typedef struct MessageWindow {
 typedef struct MessageMgr {
     /* 0x000 */ char unk_000[MESSAGE_MGR_WINDOW];
     /* 0x02C */ MessageWindow* window;
-    /* 0x030 */ char unk_030[0x88];
+    /* 0x030 */ struct UiLayout* layout; // Play_UiUpdated runs UiLayout_Calc on it
+    /* 0x034 */ char unk_034[0x84];
     /* 0x0B8 */ uint32_t unk_0B8[16];  // a ring, read by FUN_006130ec
     /* 0x0F8 */ char unk_0F8[4][0x40]; // a ring of buffers, handed out by FUN_00612f94
     /* 0x1F8 */ char unk_1F8[0x4];
@@ -245,6 +258,9 @@ static inline u8 Message_GetChoiceIndex(void) {
     return MessageMgr_Get()->window->choiceIndex;
 }
 
+// mm's Message_OpenText, which MM3D passes the id by address: it may change the id it opens (0x1CEC6C).
+void FUN_001cec6c(struct PlayState* play, u16* textId);
+void FUN_001ccddc(MessageWindow* window, u16 textId, s32 arg2); // 0x1CCDDC: starts the window on the message
 u16 Text_GetFaceReaction(struct PlayState* play, FaceReactionSet reactionSet); // 0x376250
 
 #ifdef __cplusplus

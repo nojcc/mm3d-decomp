@@ -41,7 +41,7 @@ typedef struct EnKgy {
     /* 0xAAC */ u16 unk_29C;
     /* 0xAAE */ char unk_AAE[0x2];
     /* 0xAB0 */ EnKbt* zubora;
-    /* 0xAB4 */ char unk_AB4[0x4];
+    /* 0xAB4 */ struct ObjIceblock* iceBlock;
     /* 0xAB8 */ Vec3f unk_2A8;
     /* 0xAC4 */ Vec3f unk_2B4;
     /* 0xAD0 */ char unk_AD0[0xC];

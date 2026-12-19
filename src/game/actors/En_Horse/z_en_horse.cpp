@@ -18,6 +18,8 @@
  * EnHorse_StartMovingAnimation keeps the shared 1.5f play speed in a local, which puts that constant in the
  * pool before sAnimationHeaders.
  * EnHorse_UpdateHbaAnim plays the run sound at the horse's world.pos (mm's projectedPos) and has no Rumble_Request.
+ * EnHorse_StartMountedIdle also clears MM3D's unk_FB4 and unk_10FA, plays the sand-dust sound at world.pos (mm's
+ * projectedPos), and reads the current frame through FUN_004d19ec.
  * func_808843B4 plays the gallop sound every 11 frames as mm's does, through func_8087C1C0 (so at the horse's
  * world.pos).
  */
@@ -261,5 +263,30 @@ void func_808843B4(EnHorse* self, PlayState* play, CsCmdActorCue* cue) {
         }
         Cutscene_ActorTranslateAndYaw(&self->actor, play, self->cueChannel);
     }
+}
+
+void EnHorse_StartMountedIdle(EnHorse* self) {
+    f32 curFrame;
+
+    self->action = ENHORSE_ACTION_MOUNTED_IDLE;
+    self->animIndex = ENHORSE_ANIM_IDLE;
+    self->unk_FB4 = 0;
+    self->unk_10FA = 0;
+
+    if (((self->curFrame > 35.0f) && (self->type == HORSE_TYPE_EPONA)) ||
+        ((self->curFrame > 28.0f) && (self->type == HORSE_TYPE_HNI))) {
+        if (!(self->stateFlags & ENHORSE_SANDDUST_SOUND)) {
+            self->stateFlags |= ENHORSE_SANDDUST_SOUND;
+            if (self->type == HORSE_TYPE_2) {
+                Audio_PlaySfx_AtPos(&self->actor.world.pos, NA_SE_EV_KID_HORSE_SANDDUST);
+            } else {
+                Audio_PlaySfx_AtPos(&self->actor.world.pos, NA_SE_EV_KID_HORSE_SANDDUST);
+            }
+        }
+    }
+
+    curFrame = FUN_004d19ec(&self->skelAnime);
+    FUN_0046bf8c(&self->skelAnime, sAnimationHeaders[self->type][self->animIndex], 1.0f, curFrame,
+                 FUN_00240c08(&self->skelAnime, sAnimationHeaders[self->type][self->animIndex]), ANIMMODE_ONCE, -3.0f);
 }
 }

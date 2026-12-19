@@ -116,7 +116,8 @@ typedef struct ZARInfo {
     /* 0x1C */ s32 filetypeMap[17]; // -1 for a type the archive does not have
     /* 0x60 */ void** cmbManagers;
     /* 0x64 */ void** unk_64; // what FUN_0022dd3c returns, indexed; filetypeMap[1]
-    /* 0x68 */ char unk_68[0xC];
+    /* 0x68 */ char unk_68[0x8];
+    /* 0x70 */ struct CmabResource** cmabs;  // material animations (FUN_001f269c); filetypeMap[6]
     /* 0x74 */ CollisionHeader** colHeaders; // what FUN_0060a6f8 returns, indexed; oot3d's unk_5C at MM3D's offset
     /* 0x78 */ char unk_78[0x8];
     /* 0x80 */ void** unk_80; // what FUN_0019880c returns, indexed; filetypeMap[9]
@@ -233,7 +234,10 @@ typedef struct PlayState {
     /* 0x8020 */ MessageContext msgCtx;
     /* 0x8648 */ char unk_8648[0x2];       // unverified: may be the end of msgCtx (z3Dmessage.h)
     /* 0x864A */ uint16_t aButtonDoAction; // DO_ACTION_*: the A button's word (docs/hud.md)
-    /* 0x864C */ char unk_864C[0x1C];
+    /* 0x864C */ char unk_864C[0xE];
+    /* 0x865A */ s16 bButtonInterfaceDoActionActive; // mm's interfaceCtx field (EnTrt_EndInteraction)
+    /* 0x865C */ s16 bButtonInterfaceDoAction;       // mm's interfaceCtx field
+    /* 0x865E */ char unk_865E[0xA];
     /* 0x8668 */ int16_t minigamePoints; // mm's interfaceCtx.minigamePoints (EffectSsExtra_Update)
     /* 0x866A */ char unk_866A[0x8];
     /* 0x8672 */ int16_t aButtonAlpha; // PlayActionIcon_Update fades the A button toward it; not run
@@ -451,7 +455,11 @@ typedef struct PlayState {
     /* 0xF0C8 */ char unk_F0C8[0x4];
     /* 0xF0CC */ struct Actor* D_80B5E884; // where MM3D keeps EnOt's file-level D_80B5E884, the first seahorse
     /* 0xF0D0 */ struct EnOt* D_80B5E888;  // and EnOt's D_80B5E888, the seahorse waiting to be paired
-    /* 0xF0D4 */ char unk_F0D4[0x1F18];
+    /* 0xF0D4 */ char unk_F0D4[0x2];
+    /* 0xF0D6 */ u8 sIsInGiantMode; // where MM3D keeps Boss02's file-level sIsInGiantMode (FUN_00333c4c)
+    /* 0xF0D7 */ char unk_F0D7[0x1];
+    /* 0xF0D8 */ f32 sGiantModeScaleFactor; // and its sGiantModeScaleFactor
+    /* 0xF0DC */ char unk_F0DC[0x1F10];
     /* 0x10FEC */ u16 sMa4CueId; // where MM3D keeps EnMa4's file-level sCueId
     /* 0x10FEE */ char unk_10FEE[0x22];
     /* 0x11010 */ char unk_11010[0x4]; // the screen at 0x63A924 passes it to FUN_00198708 when it closes

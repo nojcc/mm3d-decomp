@@ -43,9 +43,9 @@ extern "C" {
 #endif
 void Lights_PointNoGlowSetInfo(LightInfo* info, f32 x, f32 y, f32 z, u8 r, u8 g, u8 b, s16 radius,
                                u8 unk_10); // 0x1E9A04
-// mm's Lights_PointGlowSetInfo, with Lights_PointNoGlowSetInfo's last argument (8 at En_Poh's calls).
-void Lights_PointGlowSetInfo(LightInfo* info, f32 x, f32 y, f32 z, u8 r, u8 g, u8 b, s16 radius,
-                             u8 unk_10); // 0x32D59C
+// FUN_0032d59c is mm's Lights_PointGlowSetInfo, with Lights_PointNoGlowSetInfo's last argument (8 at En_Poh's calls).
+void FUN_0032d59c(LightInfo* info, f32 x, f32 y, f32 z, u8 r, u8 g, u8 b, s16 radius,
+                  u8 unk_10); // 0x32D59C
 #ifdef __cplusplus
 }
 #endif

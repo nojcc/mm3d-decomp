@@ -48,13 +48,16 @@ typedef struct FileSelectList {
     /* 0x6E4 */ struct UiWidget* returnButton; // btn_return_l, at (0, 202)
 } FileSelectList;                              // size = 0x6E8 (at least)
 
-// The title's screen (docs/ui.md "Title and file select"): TitleScreen_Draw queues pressStart.
+// The title's screen (docs/ui.md "Title and file select"): its draw (FUN_005a835c) queues pressStart.
 typedef struct TitleScreen {
     /* 0x00 */ void* vtable;
     /* 0x04 */ uint16_t archiveId; // Joker.Main.Startup.gar's, found by its slot 2
     /* 0x06 */ char unk_06[0x2];
     /* 0x08 */ struct UiLayout* pressStart; // PRESS START, queue 5
-    /* 0x0C */ char unk_0C[0x10];
+    /* 0x0C */ void* loopAnim;              // FUN_005a85a8 plays it once introAnim has stopped
+    /* 0x10 */ char unk_10[0x4];
+    /* 0x14 */ void* introAnim;
+    /* 0x18 */ UiAnimPlayer* animPlayer;
     /* 0x1C */ struct UiLayout* touchBackground; // queue 4
 } TitleScreen;                                   // size = 0x20 (at least)
 
@@ -158,8 +161,19 @@ typedef struct UiScreenContext {
 // The Items and Masks screens (gUiScreens[UI_SCREEN_ITEMS] and [UI_SCREEN_MASKS], docs/items.md).
 // ItemScreen_DrawBase queues the parts both share, ItemScreen_Draw and MaskScreen_Draw the page and
 // its cells.
+// Their vtables as the C reads them: slot 29 gives the save's grid byte under a cell, slot 32 the item in an
+// inventory slot, slot 34 the cell.
+typedef struct ItemScreenVtable {
+    /* 0x00 */ void* unk_00[29];
+    /* 0x74 */ uint8_t (*getGridItem)(void* self, int32_t column, int32_t row);
+    /* 0x78 */ void* unk_78[2];
+    /* 0x80 */ uint8_t (*getSlotItem)(void* self, int32_t slot); // the item in an inventory slot
+    /* 0x84 */ void* unk_84;
+    /* 0x88 */ struct ItemIconButton* (*getCell)(void* self, int32_t column, int32_t row);
+} ItemScreenVtable;
+
 typedef struct ItemScreen {
-    /* 0x00 */ void* vtable;
+    /* 0x00 */ const ItemScreenVtable* vtable;
     /* 0x04 */ struct UiLayout* touchBackground; // queue 4
     /* 0x08 */ struct UiLayout* cursors[2];      // the frames on the cell under the cursor, queue 5
     /* 0x10 */ char unk_10[0x8];
@@ -171,7 +185,10 @@ typedef struct ItemScreen {
     /* 0x24 */ struct UiLayout* titleBar;       // the top screen's title and clock, queue 3
     /* 0x28 */ struct UiLayout* topDim;         // over play on the top screen, queue 0
     /* 0x2C */ struct UiLayout* buttonIcons[4]; // in the item buttons' column, queue 5
-    /* 0x3C */ char unk_3C[0x2C];
+    /* 0x3C */ char unk_3C[0x20];
+    /* 0x5C */ void* inAnim;            // the base's slot 16 plays it on player
+    /* 0x60 */ void* outAnim;           // the base's slot 15 sets it on player, stopped
+    /* 0x64 */ UiAnimPlayer* player;    // the base's slot 18 says whether it is playing
     /* 0x68 */ struct UiLayout* unk_68; // queue 5
     /* 0x6C */ char unk_6C[0x4];
     /* 0x70 */ struct UiLayout* unk_70; // queue 5 while unk_9E is set
@@ -325,6 +342,20 @@ s32 FUN_005a7c98(OcarinaScreen* self, UiScreenContext* context);     // 0x5A7C98
 void FUN_005a7704(OcarinaScreen* self, UiScreenContext* context);    // 0x5A7704: slot 12
 s32 FUN_005a8540(TitleScreen* self, UiScreenContext* context);       // 0x5A8540
 void FUN_005a8390(TitleScreen* self, UiScreenContext* context);      // 0x5A8390
+void FUN_005a85a8(TitleScreen* self);                                // 0x5A85A8
+// Slot 9, the draw: the touch background on queue 4, PRESS START on queue 5.
+void FUN_005a835c(TitleScreen* self); // 0x5A835C
+// Slot 10 of the Map, Options and Gear screens: each clears D_00656010; Map's and Gear's then step the owner (Gear's
+// also closes the message window, as Unk63A0DC's slot 10).
+void FUN_00599a54(MapScreen* self, UiScreenContext* context);     // 0x599A54
+void FUN_005a4464(OptionsScreen* self, UiScreenContext* context); // 0x5A4464
+void FUN_005a6f04(GearScreen* self, UiScreenContext* context);    // 0x5A6F04
+// The main screen's (MainScreen_Draw's) slot 12; its struct is not written yet.
+void FUN_0059b4f8(void* self, UiScreenContext* context); // 0x59B4F8
+// The owner's step for whatever it keeps at 0x00 and its state byte at 0x159; unread.
+void FUN_005a1c88(UiOwner* owner); // 0x5A1C88
+// A bool through to what D_00729000 keeps at 0x10D8 (its eor makes it the opposite); unread.
+void FUN_0010845c(void* obj, s32 arg1); // 0x10845C
 }
 
 // The touch screen's changes, an empty class reached through an inline getter: its static is the game's COMDAT

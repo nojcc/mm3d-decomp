@@ -22,7 +22,9 @@ struct Unk63AB30Child {
 };
 
 struct Unk63AB30Entry {
-    /* 0x00 */ char unk_00[0x20];
+    /* 0x00 */ char unk_00[0x10];
+    /* 0x10 */ const char* name;
+    /* 0x14 */ char unk_14[0xC];
     /* 0x20 */ Unk63AB30Child* child;
 };
 
@@ -32,6 +34,7 @@ struct Unk63AB30Part {
 };
 
 struct Unk63AB30 {
+    Unk63AB30();                    // 0x5C5910
     virtual ~Unk63AB30();           // [0] 0x5C595C, [1] 0 (--vfe removed the deleting one)
     virtual void vfunc_08(Vec3f v); // [2] 0x5C5810
     virtual void vfunc_0C();        // [3] 0x5C53EC
@@ -54,6 +57,8 @@ void FUN_001caaf4(void* sub);                                                  /
 void FUN_00179e7c(Unk63AB30Part* part, f32 speed);                             // 0x179E7C
 void FUN_0017ffd4(Unk63AB30Part* part, Unk63AB30* self);                       // 0x17FFD4
 void FUN_00179f00(void* sub, void* a, void* b, void* c, f32 speed, f32 extra); // 0x179F00
+void* FUN_0013be58(UiWidget* root, const char* name);                          // 0x13BE58: a widget by name
+s32 FUN_00169e74(Unk63AB30Entry* entry); // 0x169E74: the entry's kind, 1 for one that holds a layout
 }
 
 #endif

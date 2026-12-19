@@ -65,3 +65,9 @@ def test_categories_get_their_own_units():
 def test_a_cpp_function_is_named_by_its_mangled_symbol():
     names = {"AnimPlayerList_Update": 0x100000, "_ZN14AnimPlayerList6UpdateEv": 0x100000}
     assert make(names).fname(0x100000) == "_ZN14AnimPlayerList6UpdateEv"
+
+
+def test_a_source_unit_takes_the_category_its_functions_share():
+    t = targets.Targets("/r", "us", CODE, BASE, ROWS, {}, {}, {0x100014: "sdk"})
+    assert t.unit_category("src/game/a", [0x100014]) == "sdk"
+    assert t.unit_category("src/game/a", [0x100000, 0x100014]) == "game"

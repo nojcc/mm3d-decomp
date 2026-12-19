@@ -183,9 +183,13 @@ typedef struct Actor {
     /* 0x148 */ char unk_148[0x4];
     /* 0x14C */ MtxF modelMtx; // MM3D's: the actor's model matrix (ObjFlowerpot_Init, EnIshi's draws)
     /* 0x17C */ void* unk_17C; // MM3D's; EnKusa_Init passes it to FUN_001b654c
-    /* 0x180 */ char unk_180[0x57];
+    /* 0x180 */ char unk_180[0x56];
+    /* 0x1D6 */ u8 unk_1D6; // MM3D's: FUN_001f4fec sets it when it makes the actor's models
     /* 0x1D7 */ u8 unk_1D7; // MM3D's: EnBigokuta_Update sets 2 each frame and 1 on an arrow hit
-    /* 0x1D8 */ char unk_1D8[0x20];
+    /* 0x1D8 */ char unk_1D8[0x16];
+    /* 0x1EE */ u8 unk_1EE; // MM3D's: FUN_003e2dc8 returns it over unk_1EF
+    /* 0x1EF */ u8 unk_1EF; // MM3D's: 0 counts as 10 (FUN_003e2dc8)
+    /* 0x1F0 */ char unk_1F0[0x8];
 } Actor; // size = 0x1F8
 
 // One actor category's list (docs/actors.md).
@@ -203,7 +207,9 @@ typedef struct SkelJoint {
 
 // An actor's skeleton (docs/actors.md "Skeletons"); the player's is at +0x334.
 typedef struct SkelAnime {
-    /* 0x00 */ char unk_00[0x34];
+    /* 0x00 */ char unk_00[0x4];
+    /* 0x04 */ struct ZARInfo* zarInfo; // the skeleton's object's archive (SkelAnime_SetFaceAnimations)
+    /* 0x08 */ char unk_08[0x2C];
     /* 0x34 */ void* model; // what SkelAnime_DrawOpa queues
     /* 0x38 */ char unk_38[0x4];
     /* 0x3C */ struct AnimationHeader* animation; // the playing animation, an index for most (EnDinofos_JumpSlash)
@@ -212,7 +218,8 @@ typedef struct SkelAnime {
     /* 0x4C */ float playSpeed;  // EnNeoReeba_SetupSink's 2.0f
     /* 0x50 */ float startFrame; // what func_808CC820 (EnVm) sets curFrame back to, as mm's sets it to startFrame
     /* 0x54 */ float endFrame; // the frame EnSyatekiOkuta_Hide asks FUN_004cfac0 about, as mm reads skelAnime.endFrame
-    /* 0x58 */ char unk_58[0x24];
+    /* 0x58 */ float animLength; // oot3d's name, after endFrame; FUN_004ab850 wraps a negative frame by it
+    /* 0x5C */ char unk_5C[0x20];
     /* 0x7C */ uint8_t limbCount;
     /* 0x7D */ char unk_7D[0x3];
     /* 0x80 */ SkelJoint* jointTable; // limbCount joints, posed in the update, read by the draw
@@ -477,7 +484,8 @@ typedef struct DynaPolyActor {
 
 #define ACTOR_PLAYER 0 // the player's actor id
 
-#define ROOM_TYPE_NORMAL 0 // mm's RoomType: a room whose bushes sway (EnKusa_Update)
+#define ROOM_TYPE_NORMAL 0  // mm's RoomType: a room whose bushes sway (EnKusa_Update)
+#define ROOM_TYPE_INDOORS 2 // mm's RoomType (func_80123140)
 
 #define ACTORCAT_BG 1
 #define ACTORCAT_PLAYER 2
@@ -571,6 +579,7 @@ struct AnimTargetMgr {
 // src/game/anim_player.cpp defines it, so that file emits the vtable. Slots 5, 18 and 20 are in
 // symbols/vtable_zeros.csv.
 struct AnimPlayer {
+    AnimPlayer(); // 0x1F203C
     // [0] 0x1EE430 (complete) and [1] 0x5EC464 (deleting): hand each target back to the AnimTargetMgr
     virtual ~AnimPlayer();
     virtual void Step();                      // [2] 0x5EC308
@@ -594,7 +603,7 @@ struct AnimPlayer {
     virtual CmabResource* FUN_006109bc();     // [19] 0x6109BC: returns `anim`
     virtual void vfunc_50();                  // [20] 0 in the vtable: --vfe removed it
 
-    /* 0x04 */ char unk_04[0x4];
+    /* 0x04 */ int32_t unk_04; // the constructor sets 1
     /* 0x08 */ void* model;
     /* 0x0C */ CmabResource* anim;
     /* 0x10 */ float frame;
@@ -608,6 +617,26 @@ struct AnimPlayer {
     /* 0x20 */ AnimTarget* targets[32];
     /* 0xA0 */ int32_t targetCount;
 }; // size = 0xA4
+
+// zeldaret/oot3d's FaceAnimations (include/z3Danimation.hpp): an NPC's face material animations, which
+// SkelAnime_SetFaceAnimations sets up from the skeleton's archive by index.
+class FaceAnimations {
+  public:
+    void Destroy();                            // 0x1FDB54: destroys each present animation
+    void FUN_0021b124(s32 index, s32 frame);   // 0x21B124: stops animation index at frame, unless paused
+    void FUN_0021b098(struct PlayState* play); // 0x21B098: updates each present animation
+
+    /* 0x00 */ uint8_t present[3];
+    /* 0x03 */ uint8_t paused; // play's byte 0xAAC bit 0, taken at each update
+    /* 0x04 */ AnimPlayer players[3];
+}; // size = 0x1F0
+
+// What FUN_001f26c8 returns for a model, as far as FUN_001e4d54 reads it (EnSnowman_Melt fades a skeleton's model
+// through it).
+typedef struct ModelMaterial {
+    /* 0x00 */ char unk_00[0x4];
+    /* 0x04 */ uint8_t flags; // FUN_001e4d54 sets bit index
+} ModelMaterial;
 
 // A model's material animations, updated together by AnimPlayerList_Update.
 struct AnimPlayerList {
@@ -637,12 +666,21 @@ struct ModelAnim94 {
     virtual void vfunc_18(float frame); // [6] func_80BCEC6C (EffKamejimaWave) passes 0.0f: probably a set-frame
 };
 
+// A model's skeleton (+0x90), as far as FUN_00239320 reads it.
+struct ModelSkeleton {
+    /* 0x00 */ char unk_00[0x1C];
+    /* 0x1C */ MtxF* jointMtxs; // one per joint
+};
+
 // A model, as far as the actors in src/ read it.
 struct Model {
-    /* 0x00 */ char unk_00[0x94];
+    /* 0x00 */ char unk_00[0x90];
+    /* 0x90 */ ModelSkeleton* skeleton;
     /* 0x94 */ ModelAnim94* unk_94;
     /* 0x98 */ AnimPlayer* materialAnim; // its material animation (Model_Update steps it)
 };
+
+extern "C" MtxF* FUN_00239320(Model* model, s32 jointIndex); // 0x239320: a joint's matrix
 
 // The current scene's flags (docs/oot3d_shared.md "Scene flags"); the N64 game's ActorContextSceneFlags, as
 // far as the Flags_* functions show it.
@@ -696,7 +734,9 @@ typedef struct ActorContext {
     /* 0x0A0 */ char unk_0A0[0xB8];
     /* 0x158 */ Actor* tatlHoverActor; // mm's actorCtx.attention.tatlHoverActor
     /* 0x15C */ Actor* reticleActor;   // mm's actorCtx.attention.reticleActor
-    /* 0x160 */ char unk_160[0xE4];
+    /* 0x160 */ char unk_160[0xB];
+    /* 0x16B */ u8 reticleSpinCounter; // mm's actorCtx.attention.reticleSpinCounter
+    /* 0x16C */ char unk_16C[0xD8];
     /* 0x244 */ ActorContextSceneFlags sceneFlags;
     /* 0x270 */ char unk_270[0x14];
     /* 0x284 */ PlayerImpact playerImpact;

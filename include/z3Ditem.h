@@ -38,6 +38,7 @@
 #define ITEM_SWORD_KOKIRI 0x4D
 #define ITEM_SWORD_RAZOR 0x4E
 #define ITEM_SWORD_GILDED 0x4F
+#define ITEM_SWORD_DEITY 0x50
 #define ITEM_BOMB_BAG_20 0x56
 #define ITEM_BOMB_BAG_30 0x57
 #define ITEM_BOMB_BAG_40 0x58
@@ -91,6 +92,7 @@
 #define GET_CUR_EQUIP_VALUE(equip) \
     ((gEquipMasks[equip] & gCommonData.save.equipment.swordShield) >> gEquipShifts[equip])
 #define GET_CUR_UPG_VALUE(upg) ((gCommonData.save.upgrades & gUpgradeMasks[upg]) >> gUpgradeShifts[upg])
+#define CUR_CAPACITY(upg) gUpgradeCapacities[upg][GET_CUR_UPG_VALUE(upg)]
 
 #define UPGRADE_LEVELS 4
 

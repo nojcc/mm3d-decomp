@@ -109,8 +109,8 @@ typedef struct SaveData {
     /* 0x19C4 */ uint16_t schedulePeople[28]; // by SchedulePerson: SCHEDULE_PERSON_*
     /* 0x19FC */ char unk_19FC[0x28];
     /* 0x1A24 */ ScheduleAlarm scheduleAlarm;
-    /* 0x1A28 */ uint8_t itemGrid[20]; // the Items screen's cells, five to a row: an inventory slot
-    /* 0x1A3C */ uint8_t maskGrid[24]; // the Masks screen's cells, six to a row
+    /* 0x1A28 */ uint8_t itemGrid[4][5]; // the Items screen's cells by row and column: an inventory slot
+    /* 0x1A3C */ uint8_t maskGrid[4][6]; // the Masks screen's cells by row and column
     /* 0x1A54 */ char unk_1A54[0x34];
 } SaveData; // size = 0x1A88
 
@@ -472,6 +472,7 @@ typedef enum WeekEventRegHorseRaceState {
     (void)0
 // From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64save.h.
 #define CHECK_QUEST_ITEM(item) (gCommonData.save.questItems & gBitFlags[item])
+#define INV_CONTENT(item) (gCommonData.save.items[gItemSlots[item]]) // mm's; MM3D calls func_001F3D5C
 
 extern CommonData gCommonData; // 0x007751D8
 

@@ -582,7 +582,7 @@ static void func_80961E88(PlayState* play) {
 
 static void func_809632D0(EnFu* self) {
     if (GET_PLAYER_FORM == PLAYER_FORM_DEKU) {
-        FUN_001ad908(HUD_VISIBILITY_ALL);
+        Interface_SetHudVisibility(HUD_VISIBILITY_ALL);
     }
 
     CLEAR_WEEKEVENTREG(WEEKEVENTREG_08_01);

@@ -73,12 +73,19 @@ typedef struct UiLayout {
     /* 0x144 */ char unk_144[0x2C];
 } UiLayout; // size = 0x170
 
+// A layout animation (UiAnimPlayer's anim), as far as UiAnimPlayer_SetFrame reads it.
+typedef struct UiAnim {
+    /* 0x00 */ char unk_00[0xC];
+    /* 0x0C */ s32 frameCount; // the frame UiAnimPlayer_SetFrame wraps or clamps at
+} UiAnim;
+
 // A layout animation player (UiAnimPlayer_Play's first argument), as far as the C reads it.
 typedef struct UiAnimPlayer {
     /* 0x00 */ char unk_00[0x8];
     /* 0x08 */ uint8_t playing; // UiAnimPlayer_Play sets it when it is given an animation
     /* 0x09 */ uint8_t mode;    // UiAnimPlayer_Play's third argument
-    /* 0x0A */ char unk_0A[0x2];
+    /* 0x0A */ uint8_t unk_0A;  // UiAnimPlayer_Play sets it
+    /* 0x0B */ char unk_0B[0x1];
     /* 0x0C */ void* anim;  // UiAnimPlayer_Play's second argument
     /* 0x10 */ float frame; // UiAnimPlayer_SetFrame's
 } UiAnimPlayer;
@@ -90,6 +97,24 @@ typedef struct PlayActionIcon {
     /* 0x190 */ uint16_t textNum;    // the label shown: PlayState.aButtonDoAction once the change has played
     /* 0x192 */ uint8_t changeState; // 0 settled, 1 the old word leaving, 2 the new one arriving
 } PlayActionIcon;                    // size = 0x194 (at least)
+
+// Joker.Main.ItemIcon (docs/ui.md "Item icons"), as far as the C reads it.
+typedef struct ItemIcon {
+    /* 0x000 */ UiLayout layout;
+    /* 0x170 */ char unk_170[0x4];
+    /* 0x174 */ s32 frame; // ItemIcon_SetFrame's: a frame of the item sheet, or ITEM_ICON_NONE
+    /* 0x178 */ char unk_178[0x4];
+    /* 0x17C */ UiWidget* count; // the count's two digits
+    /* 0x180 */ char unk_180[0x4];
+    /* 0x184 */ UiAnimPlayer* framePlayer;
+} ItemIcon; // size = 0x188 (at least)
+
+// Joker.Main.Play.ItemIconButton: an Items or Masks screen's cell.
+typedef struct ItemIconButton {
+    /* 0x000 */ UiLayout layout;
+    /* 0x170 */ char unk_170[0x50];
+    /* 0x1C0 */ ItemIcon* icon; // ITEM_ICON_BUTTON_ICON
+} ItemIconButton;               // size = 0x1C4 (at least)
 
 // Joker.Main.Play.Hud: the top screen's clock and action buttons.
 typedef struct PlayHud {
@@ -243,19 +268,41 @@ class UiCommonLayouts {
     }
 };
 
+// LayoutProject's table of layout names (+0x20), which FindId searches.
+typedef struct {
+    /* 0x0 */ u32 unk_0;
+    /* 0x4 */ const char* name;
+} LayoutProjectName; // size = 0x8
+
+// A layout project's entry: one archive (Joker.Main.Startup.gar and the rest).
+typedef struct LayoutProjectEntry {
+    /* 0x00 */ char unk_00[0x10];
+    /* 0x10 */ s32 state; // 2 once loaded, as FUN_001988e8 reads it
+    /* 0x14 */ char unk_14[0x68];
+} LayoutProjectEntry; // size = 0x7C
+
+extern "C" {
+int FUN_0012cebc(LayoutProjectEntry* entry, s32 arg); // 0x12CEBC: LayoutProject::FUN_001512d4's work
+void FUN_00161b7c(LayoutProjectEntry* entry);         // 0x161B7C: LayoutProject::FUN_00161b6c's work
+}
+
 // The layout project rom:/layout/Joker.mfpj (LayoutManager's +4), as far as the C uses it: an entry of 0x7C bytes
 // per archive (Joker.Main.Startup.gar and the rest) at +0x1C.
 class LayoutProject {
   public:
     u16 FUN_0015a724(const char* name); // the archive's id; the screens keep it
-    void FUN_001512d4(u16 id, s32 arg); // the screens call it while FUN_001988e8 says no
+    int FUN_001512d4(u16 id, s32 arg);  // the screens call it while FUN_001988e8 says no; 0 for a bad id
     int FUN_001988e8(u16 id);           // whether id's entry's word at +0x10 is 2
     void FUN_00161b6c(u16 id);
     u16 FindId(const char* name); // 0x169EB8: LAYOUT_ID_NONE for a name the project lacks
 
-    /* 0x00 */ char unk_00[0x1C];
-    /* 0x1C */ void* entries;
-    /* 0x20 */ char unk_20[0x18];
+    /* 0x00 */ char unk_00[0x10];
+    /* 0x10 */ u16 numEntries;
+    /* 0x12 */ u16 numNames;
+    /* 0x14 */ char unk_14[0x8];
+    /* 0x1C */ LayoutProjectEntry* entries;
+    /* 0x20 */ LayoutProjectName* names;
+    /* 0x24 */ char unk_24[0x14];
 }; // size = 0x38
 
 // LayoutManager's +0x3C, which makes its layouts and destroys them.

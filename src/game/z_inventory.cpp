@@ -1,15 +1,19 @@
 /* armcc 5.04 b82 matched TU. */
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/code/z_inventory.c, with MM3D's own inventory accessors
- * (Inventory_GetSlotItem, FUN_002105d4, Inventory_SetAmmo, Inventory_GetAmmo and FUN_001dae18), which the game calls
- * out of line. MM3D differences: Inventory_DeleteEquipment tests and clears the shield with the mask 0xF0 as a
- * constant. */
+ * (Inventory_GetSlotItem, FUN_0023d784, FUN_002105d4, Inventory_SetAmmo, Inventory_GetAmmo and FUN_001dae18), which the
+ * game calls out of line. MM3D differences: Inventory_DeleteEquipment tests and clears the shield with the mask 0xF0 as
+ * a constant. */
 #include "global.h"
 
 extern "C" {
 
 u8 Inventory_GetSlotItem(s32 slot) {
     return gCommonData.save.items[slot];
+}
+
+u8 FUN_0023d784(s32 slot) {
+    return gCommonData.save.masks[slot];
 }
 
 #ifdef NON_MATCHING

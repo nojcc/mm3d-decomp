@@ -111,6 +111,11 @@ def sdk_names(code, table):
 # their methods are the SDK's, whoever calls them.
 SDK_CLASSES = ("GyroscopeReader_", "TouchPanelReader_")
 
+# Classes of the SDK's the project declares under placeholder names, by the start of their methods' mangled names:
+# nn::fs's file (vtable 0x63AE28) and its IPC client, whose commands are the FS service's (0x0802 read, 0x0804 and
+# 0x0805 size, 0x080A priority).
+SDK_MANGLED = ("_ZN9Unk63AE28", "_ZN15Unk63AE28Client")
+
 
 # The C++ library's global operator new and delete: naming one (so placed code can call it) does not make it
 # the game's, and what it calls stays the runtime's.
@@ -118,7 +123,7 @@ LIBRARY_OPERATORS = ("_Znw", "_Zna", "_Zdl", "_Zda")
 
 
 def is_sdk_name(name, mangled=""):
-    return name.startswith("nn") or name.startswith(SDK_CLASSES) or mangled.startswith("_ZN2nn")
+    return name.startswith(("nn", *SDK_CLASSES)) or mangled.startswith(("_ZN2nn", *SDK_MANGLED))
 
 
 def game_functions():

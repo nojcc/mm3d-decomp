@@ -20,8 +20,10 @@ uint32_t FUN_0022af58(char* play) {
     return *(uint32_t*)(play + 0x11DB8) & 0x80000000;
 }
 
-uint32_t FUN_0022b62c(char* play) {
-    return *(uint32_t*)(play + 0x11DB0) & 0x40030000;
+// mm's Player_FriendlyLockOnOrParallel.
+s32 FUN_0022b62c(Player* self) {
+    return self->stateFlags1 &
+           (PLAYER_STATE1_FRIENDLY_ACTOR_FOCUS | PLAYER_STATE1_PARALLEL | PLAYER_STATE1_LOCK_ON_FORCED_TO_RELEASE);
 }
 
 extern uint8_t D_00775354[];

@@ -28,7 +28,6 @@ typedef struct {
 // Kafei, a player of his own; MM3D's offsets.
 typedef struct EnTest3 {
     /* 0x00000 */ Player player;
-    /* 0x12060 */ char unk_12060[0xC58];
     /* 0x12CB8 */ EnTest3SpeakData* speakData;
     /* 0x12CBC */ char unk_12CBC[0x4];
     /* 0x12CC0 */ s32 timeSpeed;

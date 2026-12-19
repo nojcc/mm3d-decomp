@@ -6,6 +6,7 @@
 #define MM3D_CLASS_0063A0DC_H
 
 #include "global.h"
+#include "grezzo/ui_layouts.h"
 
 struct LayoutDrawManager;
 struct UiLayout;
@@ -40,14 +41,61 @@ struct Unk63A0DC {
     /* 0x1D */ uint8_t unk_1D;
 };
 
+// The Items and Masks screens past ItemScreen's fields: each cell's place, by row and column (the item buttons'
+// column last).
+typedef struct ItemsScreen {
+    /* 0x000 */ const ItemScreenVtable* vtable;
+    /* 0x004 */ char unk_004[0x1BC]; // ItemScreen's fields, then its 20 cells
+    /* 0x1C0 */ Vec3f cellPos[4][6];
+} ItemsScreen;
+
+typedef struct MasksScreen {
+    /* 0x000 */ const ItemScreenVtable* vtable;
+    /* 0x004 */ char unk_004[0x1EC]; // ItemScreen's fields, then its 24 cells
+    /* 0x1F0 */ Vec3f cellPos[4][7];
+} MasksScreen;
+
 extern "C" {
 LayoutDrawManager* LayoutDrawManager_Get(void);                                              // 0x1696C8
 void LayoutDrawManager_Draw(LayoutDrawManager* mgr, UiLayout* layout, s32 queue, s32 order); // 0x17EAFC
 void UiLayout_Calc(UiLayout* layout, f32 step);                                              // 0x1619A0
 void Play_UiUpdated(PlayState* play);                                                        // 0x161964
+// The message window's step with the owner's step; the window's code, unread.
+void FUN_00196adc(MessageWindow* window, s32 arg1, f32 step); // 0x196ADC
+// The Items and Masks screens' grid slots (vtables 0x639EE4 and 0x639F94): 28 gives a cell's size, 29 the save's grid
+// byte under it and 34 its layout; column 5 on Items and 6 on Masks is the item buttons' column.
+void FUN_0060a548(ItemScreen* self, s32 column, s32 row, f32* width, f32* height); // 0x60A548: Items' slot 28
+u8 FUN_0060a588(ItemScreen* self, s32 column, s32 row);                            // 0x60A588: Items' slot 29
+Vec3f* FUN_0060a570(ItemsScreen* self, s32 column, s32 row); // 0x60A570: Items' slot 19, a cell's place
+u8 FUN_00200e48(ItemScreen* self, s32 slot);                 // 0x200E48: Items' slot 32, Inventory_GetSlotItem
+u8 FUN_0060a5a8(ItemsScreen* self, s32 column, s32 row);     // 0x60A5A8: Items' slot 30, the item in a cell
+void FUN_0060a5b4(ItemScreen* self, s32 column, s32 row, f32* width, f32* height); // 0x60A5B4: Masks' slot 28
+u8 FUN_0060a5fc(ItemScreen* self, s32 column, s32 row);                            // 0x60A5FC: Masks' slot 29
+Vec3f* FUN_0060a5e0(MasksScreen* self, s32 column, s32 row);   // 0x60A5E0: Masks' slot 19, a cell's place
+u8 FUN_0023d77c(ItemScreen* self, s32 slot);                   // 0x23D77C: Masks' slot 32, FUN_0023d784
+u8 FUN_0060a61c(MasksScreen* self, s32 column, s32 row);       // 0x60A61C: Masks' slot 30, the item in a cell
+UiLayout* FUN_005bfda0(ItemScreen* self, s32 column, s32 row); // 0x5BFDA0: Items' slot 34
+UiLayout* FUN_0059f6ac(ItemScreen* self, s32 column, s32 row); // 0x59F6AC: Masks' slot 34
+UiLayout* FUN_005bfdc4(ItemScreen* self, s32 row);             // 0x5BFDC4: the item buttons' column's icon in a row
+ItemIcon* FUN_005c0f5c(ItemScreen* self, s32 column,
+                       s32 row); // 0x5C0F5C: the Items screens' base's slot 33, a cell's icon
+// 0x5C2250: whether a layout is one of buttonIcons, and its row
+s32 FUN_005c2250(ItemScreen* self, UiLayout* layout, s32* row);
+// Slot 35 finds a layout's cell (column and row; the item buttons' column through FUN_005c2250), slot 36 an item's.
+s32 FUN_0059e30c(ItemScreen* self, UiLayout* layout, s32* column, s32* row); // 0x59E30C: Items' slot 35
+s32 FUN_0059e4d4(ItemScreen* self, s32 item, s32* column, s32* row);         // 0x59E4D4: Items' slot 36
+s32 FUN_0059f410(ItemScreen* self, UiLayout* layout, s32* column, s32* row); // 0x59F410: Masks' slot 35
+s32 FUN_0059f6d0(ItemScreen* self, s32 item, s32* column, s32* row);         // 0x59F6D0: Masks' slot 36
+// The Items screens' base calls Unk63A0DC's slots 16 and 17 as FUN_005a1410 (empty, so armlink's --inline makes each
+// call a NOP) and FUN_005a15a8 (include/functions.h).
+void FUN_005c13cc(ItemScreen* self); // 0x5C13CC: the Items screens' base's slot 16, opening the title bar
+void FUN_00133af4(ItemScreen* self); // 0x133AF4: the Items screens' base's slot 17, closing it
 }
 
-// Cleared by Unk63A0DC's slot 10 before it closes the message window.
-extern s32 D_00656010;
+// The window that is current (Unk63A994's slot 0 compares one with it). Cleared by Unk63A0DC's slot 10 before it closes
+// the message window.
+extern void* D_00656010;
+// An object the code at 0x59B4F8 passes to FUN_0010845c; unread.
+extern char D_00729000[];
 
 #endif

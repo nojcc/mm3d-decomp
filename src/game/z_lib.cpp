@@ -13,8 +13,14 @@
  * (NON_MATCHING) does the same with the difference to the target (in a local, diff, where mm computes the step
  * directly).
  * Lib_SegmentedToVirtual: mm returns SEGMENTED_TO_K0(ptr); MM3D has no segments and returns ptr. The game has no
- * call to it: armlink inlined each one as a NOP, and the build does the same (symbols/removed.csv). */
+ * call to it: armlink inlined each one as a NOP, and the build does the same (symbols/removed.csv).
+ * Math_SmoothStepToS: MM3D scales minStep, step and the step taken for 30 frames a second (STEP_30FPS) where mm
+ * uses them as they are; the clamps still assign step and -step unscaled.
+ * FUN_001f7488 is mm's Rand_S16Offset with base and range scaled by 1.5 and rounded (MM3D's 30 frames a second);
+ * named by address, as a second Rand_S16Offset. */
 #include "global.h"
+
+#define STEP_30FPS(x) (((x) > 0) ? (s32)((x) * 2.0f / 3.0f + 0.5f) : (s32)((x) * 2.0f / 3.0f - 0.5f))
 
 extern "C" {
 
@@ -324,4 +330,66 @@ void Lib_Vec3f_TranslateAndRotateY(Vec3f* translation, s16 rotAngle, Vec3f* src,
     dst->y = translation->y + src->y;
     dst->z = translation->z + (src->z * cos - src->x * sin);
 }
+
+s16 Math_SmoothStepToS(s16* pValue, s16 target, s16 scale, s16 step, s16 minStep) {
+    s16 stepSize = 0;
+    s16 diff = target - *pValue;
+
+    if (*pValue != target) {
+        stepSize = diff / scale;
+
+        if ((stepSize > STEP_30FPS(minStep)) || (stepSize < STEP_30FPS(-minStep))) {
+            if (stepSize > STEP_30FPS(step)) {
+                stepSize = step;
+            }
+
+            if (stepSize < STEP_30FPS(-step)) {
+                stepSize = -step;
+            }
+
+            *pValue += STEP_30FPS(stepSize);
+        } else {
+            if (diff >= 0) {
+                *pValue += STEP_30FPS(minStep);
+
+                if ((s16)(target - *pValue) <= 0) {
+                    *pValue = target;
+                }
+            } else {
+                *pValue -= STEP_30FPS(minStep);
+
+                if ((s16)(target - *pValue) >= 0) {
+                    *pValue = target;
+                }
+            }
+        }
+    }
+
+    return diff;
+}
+
+// mm's Rand_S16Offset with base and range scaled by 1.5 and rounded, for 30 frames a second.
+s16 FUN_001f7488(s16 base, s16 range) {
+    return (s16)(Rand_ZeroOne() * (s32)(range * 3.0f / 2.0f + 0.5f)) + (s32)(base * 3.0f / 2.0f + 0.5f);
+}
+
+#ifdef NON_MATCHING
+// 8 words off. MM3D scales maxStep and the step taken by 2/3 (STEP_30FPS). armcc loads 2.0 into s1 and 1/3 into s2;
+// the game loads 2.0 into s2 and 1/3 into s1 (as in Math_StepToS, z_lib_6.cpp). With mm's returns kept, armcc
+// stores in each branch (35 off).
+void Math_ApproachS(s16* pValue, s16 target, s16 scale, s16 maxStep) {
+    s16 diff = target - *pValue;
+    diff /= scale;
+
+    maxStep = STEP_30FPS(maxStep);
+
+    if (diff > maxStep) {
+        *pValue += maxStep;
+    } else if (diff < -maxStep) {
+        *pValue -= maxStep;
+    } else {
+        *pValue += STEP_30FPS(diff);
+    }
+}
+#endif
 }

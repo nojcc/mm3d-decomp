@@ -48,6 +48,48 @@ DistortionRequest sDistortionRequest;
 static s16 sQuakeUnused = 1;
 static s16 sQuakeRequestCount = 0;
 
+#ifdef NON_MATCHING
+static s16 Quake_GetFreeIndex(void) {
+    s32 i;
+    s32 index = 0;
+    s32 timerMin = 0xFFFF + 1; // timer is a short, so start with a value beyond its range (mm: UINT16_MAX + 1)
+
+    for (i = 0; i < ARRAY_COUNT(sQuakeRequests); i++) {
+        if (sQuakeRequests[i].type == QUAKE_TYPE_NONE) {
+            index = i;
+            break;
+        }
+
+        if (timerMin > sQuakeRequests[i].timer) {
+            timerMin = sQuakeRequests[i].timer;
+            index = i;
+        }
+    }
+
+    return index;
+}
+
+static QuakeRequest* Quake_RequestImpl(Camera* camera, u32 type) {
+    s16 index = Quake_GetFreeIndex();
+    QuakeRequest* req = &sQuakeRequests[index];
+
+    memset(req, 0, sizeof(QuakeRequest));
+
+    req->camera = camera;
+    req->camId = camera->camId;
+    req->type = type;
+    req->isRelativeToScreen = true;
+
+    // Add a unique random identifier to the upper bits of the index
+    // The `~3` assumes there are only 4 requests
+    req->index = index + (TRUNCF_BINANG(Rand_ZeroOne() * 0x10000) & ~3);
+
+    sQuakeRequestCount++;
+
+    return req;
+}
+#endif
+
 void Quake_Remove(QuakeRequest* req) {
     req->type = QUAKE_TYPE_NONE;
     req->timer = -1;
@@ -67,6 +109,15 @@ QuakeRequest* Quake_GetRequest(s16 index) {
 
     return req;
 }
+
+#ifdef NON_MATCHING
+// 10 words off: everything but the load of camera->camId, which the game makes with the offset in a register
+// (mov r3, #0x178; ldrh r2, [r3, r0]) and armcc with an add (add r2, r0, #0x100; ldrh r2, [r2, #0x78]), which
+// moves the zero used by the memset into ip.
+s16 Quake_Request(Camera* camera, u32 type) {
+    return Quake_RequestImpl(camera, type)->index;
+}
+#endif
 
 static f32 Quake_Random(void) {
     return 2.0f * (Rand_ZeroOne() - 0.5f);

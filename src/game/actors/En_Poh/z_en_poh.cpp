@@ -139,8 +139,8 @@ void EnPoh_Init(Actor* thisx, PlayState* play) {
     self->unk_18D = 48;
     self->unk_190 = FUN_001f7488(700, 300);
     self->lightNode = FUN_001e77c4(play, &play->lightCtx, &self->lightInfo);
-    Lights_PointGlowSetInfo(&self->lightInfo, self->actor.home.pos.x, self->actor.home.pos.y, self->actor.home.pos.z,
-                            255, 255, 255, 0, 8);
+    FUN_0032d59c(&self->lightInfo, self->actor.home.pos.x, self->actor.home.pos.y, self->actor.home.pos.z, 255, 255,
+                 255, 0, 8);
     FUN_004e7848(&self->actor, play, &self->skelAnime, NULL, (struct AnimationHeader*)2, self->jointTable,
                  self->morphTable, POE_LIMB_MAX);
     FUN_001f4fec(&self->actor, play, &self->model, 1, 0);
@@ -282,10 +282,10 @@ void EnPoh_PostLimbDraw(PlayState* play, s32 limbIndex, MtxF* mtx, Actor* thisx)
         }
         FUN_001fe8a0(&self->unk_3D8, mtx);
         func_80B2C910(&sp60, play);
-        Lights_PointGlowSetInfo(&self->lightInfo, self->colliderSph.elements[0].dim.worldSphere.center.x + sp60.x,
-                                self->colliderSph.elements[0].dim.worldSphere.center.y + sp60.y,
-                                self->colliderSph.elements[0].dim.worldSphere.center.z + sp60.z, self->unk_198,
-                                self->unk_199, self->unk_19A, self->unk_19B * (200.0f / 255.0f), 8);
+        FUN_0032d59c(&self->lightInfo, self->colliderSph.elements[0].dim.worldSphere.center.x + sp60.x,
+                     self->colliderSph.elements[0].dim.worldSphere.center.y + sp60.y,
+                     self->colliderSph.elements[0].dim.worldSphere.center.z + sp60.z, self->unk_198, self->unk_199,
+                     self->unk_19A, self->unk_19B * (200.0f / 255.0f), 8);
     }
 
     bodyPartIndex = sLimbToBodyParts[limbIndex];

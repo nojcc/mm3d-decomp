@@ -1,5 +1,6 @@
 vaddr,name,unit
 00100000,__dso_handle,
+0011dbec,D_0011DBEC,
 0061ed78,D_0061ED78,
 0061f8bc,.constdata,src/game/grezzo/class_0063c2b8
 0061f8c4,D_0061F8C4,
@@ -27,6 +28,7 @@ vaddr,name,unit
 00625100,gEenoSnowPileMoveAnim,
 00625178,sEnSthAnimations,
 00625298,sEnTest2ModelIndices,
+00626260,D_00626260,
 00626c54,gUpgradeShifts,
 00626c5c,gBitFlags,
 00626cfc,gItemSlots,
@@ -36,12 +38,18 @@ vaddr,name,unit
 00626d80,gUpgradeCapacities,
 006273ac,D_006273AC,
 00627954,.constdata,src/game/unsorted/audio_volume
+0062f680,D_0062F680,
 0063a094,D_0063A094,
+0063a20c,_ZTV9Unk63A214,
 0063a240,D_0063A240,
 0063a268,D_0063A268,
 0063a79c,_ZTV9Unk63A7A4,
+0063a7b0,_ZTV9Unk63A7B8,
 0063a8ac,D_0063A8AC,
 0063a9a4,D_0063A9A4,
+0063a9c8,_ZTV9Unk63A9D0,
+0063aae0,_ZTV9Unk63AAE8,
+0063aaf4,_ZTV9Unk63AAFC,
 0063b0d4,D_0063B0D4,
 0063b4e4,D_0063B4E4,
 0063b5e0,D_0063B5E0,
@@ -50,7 +58,11 @@ vaddr,name,unit
 0063b878,D_0063B878,
 0063b9a0,D_0063B9A0,
 0063b9b8,D_0063B9B8,
+0063bddc,_ZTV9Unk63BDE4,
+0063bf00,_ZTV9Unk63BF08,
 0063bf18,_ZTV10AnimPlayer,
+0063bfac,_ZTV9Unk63BFB4,
+0063bfc4,_ZTV9Unk63BFCC,
 0063c068,_ZTV9Unk63C070,
 0063c0fc,_ZTV9Unk63C104,
 0063c120,_ZTV9Unk63C128,
@@ -89,6 +101,7 @@ vaddr,name,unit
 0063c704,_ZTV9Unk63C70C,
 0063c70c,D_0063C70C,
 0063c768,_ZTV9Unk63C770,
+0063c80c,_ZTV9Unk63C814,
 0063c96c,_ZTV9Unk63C974,
 0063cc14,D_0063CC14,
 0063cc28,_ZTV9Unk63CC30,
@@ -113,9 +126,12 @@ vaddr,name,unit
 0063d938,_ZTV9Unk63D940,
 0063dd2c,D_0063DD2C,
 00640ca4,.conststring,src/game/grezzo/class_0063c2b8
+0064fb70,D_0064FB70,
 00656010,D_00656010,
+006562f0,sItemIconFrames,
 00656480,D_00656480,
 00656490,D_00656490,
+0065655c,D_0065655C,
 00656564,D_00656564,
 00656570,D_00656570,
 00656628,D_00656628,
@@ -124,6 +140,7 @@ vaddr,name,unit
 006567f0,D_006567F0,
 00656b00,gUiScreens,
 00656b44,D_00656B44,
+00656b64,D_00656B64,
 00656b8c,D_00656B8C,
 00656b9c,D_00656B9C,
 00656ba4,gZeroVec3s,
@@ -330,6 +347,7 @@ vaddr,name,unit
 00676090,sEnFuKagoSphereInit,
 006763b8,sEnGamelupyPrimColor,
 006763bc,sEnGamelupyEnvColor,
+00676808,D_80BB4044,
 00676b20,sEnGg2AnimationInfo,
 00676e5c,sEnGinkoManAnimationInfo,
 0067839c,D_80942DFC,
@@ -668,6 +686,7 @@ vaddr,name,unit
 006890a0,sIChainHandlers,
 006890f4,D_006890F4,
 00689230,sBossSceneIds,src/game/z_map_exp
+006894d4,gBombersNotebookWeekEventFlags,
 00689b08,sMsgScriptCmdHandlers,
 00689be4,sMsgScriptCmdSizes,
 00689e28,sObjArmosInitChain,
@@ -765,9 +784,18 @@ vaddr,name,unit
 0068d540,D_0068D540,
 0068d55c,D_0068D55C,
 0068d588,sPlayerCsIdToCsCamId,src/game/z_play
+0068e024,D_0068E024,
+0068ee68,D_0068EE68,
 0068fafc,D_0068FAFC,
+0069159c,sPlayerDListGroups,
+00691a34,D_801F59E0,
+00691c29,gPlayerModelTypes,
 006926b0,sQuakeUnused,src/game/z_quake
 006a0084,sScheduleCmdHandlers,src/game/z_schedule
+006a0148,sLetterboxAlpha,src/game/z_shrink_window
+006a014c,sPillarboxAlpha,src/game/z_shrink_window
+006a0150,sShrinkWindow,src/game/z_shrink_window
+006a0154,sShrinkWindowPtr,src/game/z_shrink_window
 006a09a4,D_006A09A4,
 006a2af6,gOcarinaSongButtons,
 006a39ec,D_006A39EC,
@@ -830,6 +858,7 @@ vaddr,name,unit
 006b0b48,_ZGVZN10SfxPlayMgr3GetEvE9sInstance,
 006b0b4c,_ZGVZN9Unk7CE4583GetEvE9sInstance,
 006b7b94,gUiCommonLayouts,
+00729000,D_00729000,
 0072b000,D_0072B000,
 0072f444,D_0072F444,
 0072f7e0,D_0072F7E0,
@@ -917,6 +946,7 @@ vaddr,name,unit
 007abc68,sIceSmokeAccel,src/game/actors/Obj_HsStump/z_obj_hsstump
 007abd10,D_80B3A92C,src/game/actors/Obj_Snowball2/z_obj_snowball2
 007abd64,sSubCamUp,src/game/actors/Obj_Wturn/z_obj_wturn_3
+007ae9e8,D_007AE9E8,
 007aeb58,sQuakeRequests,src/game/z_quake
 007aebd8,sDistortionRequest,src/game/z_quake
 007b2d30,D_007B2D30,

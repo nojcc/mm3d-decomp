@@ -33,6 +33,7 @@ extern RegEditor* gRegEditor; // 0x0066889C
 #define BREG(r) BASE_REG(25, r)
 
 #define R_TIME_SPEED REG(15)
+#define R_DECELERATE_RATE REG(43)
 #define R_RUN_SPEED_LIMIT REG(45)
 #define R_MOTION_BLUR_ALPHA SREG(90)
 #define R_MOTION_BLUR_ENABLED SREG(91)

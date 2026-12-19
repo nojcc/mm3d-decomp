@@ -9,8 +9,4 @@ struct Unk63C128 {
     virtual ~Unk63C128(); // [0] 0x5F0028, [1] 0 (--vfe removed the deleting one)
 };
 
-extern "C" {
-void FUN_00125d3c(struct Unk63C128* self); // 0x125D3C
-}
-
 #endif

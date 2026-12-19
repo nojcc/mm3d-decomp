@@ -90,8 +90,12 @@ def defines(source, name):
 
 
 def has_body(text, name):
-    """True if text has name, its parameter list, then a body brace (not a semicolon)."""
-    return re.search(r"\b%s\s*\([^;{)]*(\([^)]*\)[^;{)]*)*\)\s*(const\s*)?\{" % re.escape(name), text) is not None
+    """True if text has name, its parameter list, a constructor's initialiser list if any, then a body brace (not a
+    semicolon)."""
+    return (
+        re.search(r"\b%s\s*\([^;{)]*(\([^)]*\)[^;{)]*)*\)\s*(const\s*)?(:[^:;{][^;{]*)?\{" % re.escape(name), text)
+        is not None
+    )
 
 
 def check_table(rows, lo, hi):

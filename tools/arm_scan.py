@@ -101,7 +101,8 @@ def code_size(code, base, start, size):
     when a VLDR reads a word of it. This is armcc 5.04's rule: it predicts the symbol size of all
     289 functions compiled so far (OoT3D's matched C, the N64 game's z_lib.c and src/).
     A string literal an ADR points at stays in the symbol up to its terminating zero byte, even when
-    that byte is alone in the last word (0x5F3160's "disabled_ani").
+    that byte is alone in the last word (0x5F3160's "disabled_ani"), and so does the rest of the pool when the
+    string is followed by more of it (0x5F32B8's "main", then a word an LDR reads).
     """
     pool = pool_words(code, base, start, size)
     strings = string_words(code, base, start, size)
@@ -111,6 +112,8 @@ def code_size(code, base, start, size):
     k = n  # the pool, with any zero word aligning it (andeq r0, r0, r0 is never armcc's code)
     while k > 1 and (k - 1) not in strings and ((k - 1) in pool or word(code, base, start + (k - 1) * 4) == 0):
         k -= 1
+    if k - 1 in strings:
+        return n * 4
     for off in range(k):
         w = word(code, base, start + off * 4)
         if vfp_literal(w) and any(k * 4 <= t - start < n * 4 for t in literal_targets(w, start + off * 4)):

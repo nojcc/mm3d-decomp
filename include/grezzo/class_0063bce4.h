@@ -1,0 +1,62 @@
+// The class whose vtable address point is 0x63BCE4 (header at 0x63BCDC): a model with a shown flag per joint, like
+// Unk63BBB4 but with the fields 4 bytes lower. No assert string names it. Slot 2 is 0 (--vfe).
+#ifndef MM3D_CLASS_0063BCE4_H
+#define MM3D_CLASS_0063BCE4_H
+
+#include "global.h"
+#include "grezzo/class_0063bbb4.h"
+
+// A 3x4 matrix, as the 0x30-byte copy at 0x140960 moves it.
+struct Unk63BCE4Mtx {
+    f32 m[3][4];
+};
+
+// What a model's +0x14 points to.
+struct Unk63BCE4Model {
+    /* 0x00 */ char unk_00[0x58];
+    /* 0x58 */ Unk63BCE4Mtx mtx; // slot 17 hands copies of it on
+};
+
+struct Unk63BCE4 {
+    virtual ~Unk63BCE4();                          // [0] 0x5EAE10, [1] 0 (--vfe removed the deleting one)
+    virtual void vfunc_08();                       // [2] 0
+    virtual void vfunc_0C();                       // [3] 0x5EAC1C: FUN_005eac24(this, 0)
+    virtual void vfunc_10();                       // [4] 0x5EAE08
+    virtual void FUN_005e95b8(s32 index);          // sets jointShown[index] if index < jointCount; [5] 0x5E95B8
+    virtual void FUN_005e9c60(s32 index);          // clears it; [6] 0x5E9C60
+    virtual s8 FUN_00610860(s32 index);            // returns it, 0 past jointCount; [7] 0x610860
+    virtual s32 FUN_00610858();                    // returns jointCount; [8] 0x610858
+    virtual void vfunc_24();                       // [9] 0x610800
+    virtual void vfunc_28(Unk63BBB4Resource* res); // [10] 0x5E5ACC, shared with Unk63BBB4
+    virtual void vfunc_2C();                       // [11] 0x5E95A4
+    virtual void vfunc_30();                       // [12] 0x610808
+    virtual void vfunc_34();                       // [13] 0x5E5ABC
+    virtual void vfunc_38();                       // [14] 0x5E5B00
+    virtual void vfunc_3C();                       // [15] 0x5E5AC4
+    virtual void vfunc_40();                       // [16] 0x5E94FC
+    virtual void vfunc_44();                       // [17] 0x5EAD98
+    virtual void vfunc_48();                       // [18] 0x5E6704
+    virtual void vfunc_4C();                       // [19] 0x5EAD60: Unk63BBB4's slot 22
+
+    /* 0x04 */ char unk_04[0x4];
+    /* 0x08 */ void* unk_08;
+    /* 0x0C */ char unk_0C[0x4];
+    /* 0x10 */ Unk63BBB4Resource* res;
+    /* 0x14 */ Unk63BCE4Model* unk_14; // what slot 19 hands res->unk_68
+    /* 0x18 */ char unk_18[0x2];
+    /* 0x1A */ u8 unk_1A; // slot 17 calls FUN_005e95d4 while it is set
+    /* 0x1B */ char unk_1B[0x21];
+    /* 0x3C */ s32 jointCount;
+    /* 0x40 */ s8* jointShown; // jointCount flags
+    /* 0x44 */ char unk_44[0x120];
+    /* 0x164 */ u8 unk_164; // slot 11 clears it
+};
+
+extern "C" {
+Unk63BCE4Mtx* FUN_00140960(Unk63BCE4Mtx* dest, const Unk63BCE4Mtx* src); // 0x140960: *dest = *src, returns dest
+void FUN_005e8000(Unk63BBB4Resource* res, Unk63BCE4Mtx* mtx);            // 0x5E8000
+void FUN_005e95d4(struct Unk63BCE4* self);                               // 0x5E95D4
+void FUN_005edc08(void* arg, Unk63BCE4Mtx* mtx);                         // 0x5EDC08
+}
+
+#endif
