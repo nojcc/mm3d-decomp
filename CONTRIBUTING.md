@@ -226,7 +226,10 @@ A function can be named before anyone writes it in C, if the evidence holds:
    `git status` before you commit.
 3. **Regenerate, don't type.** The progress report, `objdiff.json` and the function table come
    from the tools. Rerun them instead of editing them.
-4. **Say what is not known.** Mark partial findings as partial ("read, not run").
+4. **Say what is not known.** Mark partial findings as partial ("read, not run"). A row in
+   `config/us/match_attempts.csv` is one function that was opened and disassembled, with what stopped it in
+   particulars (the type and offsets, the call, the instruction); a list of functions is never logged from one
+   look. Say a list is done, or files are formatted, only after checking it.
 5. **One focused change per commit**, with a short subject that says what changed, for example
    `Match 13 functions from the N64 sys_math3d.c`.
 6. **Natural C, starting from zeldaret/mm.** zeldaret/mm is the match for the N64 build
