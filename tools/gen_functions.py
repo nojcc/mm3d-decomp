@@ -10,11 +10,16 @@ function is FUN_<address>.
 Input: build/decomp/v11_functions.csv from tools/ghidra/analyze.sh v11, and the
 exheader for .text's bounds. The table holds addresses and sizes only, no game bytes.
 
-Usage: python3 tools/gen_functions.py
+Usage:
+  python3 tools/gen_functions.py           write the table
+  python3 tools/gen_functions.py --check   exit 1 if the committed table differs, 77 without its inputs
 """
 
+import argparse
 import collections
 import csv
+import difflib
+import io
 import os
 import struct
 import sys
@@ -23,6 +28,31 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import arm_scan  # noqa: E402
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+# Named functions the table still holds inside the piece before them. Each was named after the table was last
+# generated, and each starts right after a return or a literal pool, so it is a function of its own; a row for it
+# (and for the four thunks at 0x571FEC to 0x572004 that 0x571FBC's row uncovers) changes the pieces and the counts.
+# Delete an address here to give the function its row, then regenerate the table and the report.
+HELD_NAMES = {
+    0x145C8C: "FUN_00145c8c, in 0x145BBC",
+    0x1F58F0: "FUN_001f58f0, in 0x1F5850",
+    0x3DC94C: "func_80BD6B18, in 0x3DC818",
+    0x400604: "EnPoComposer_IdleStill, in 0x400594",
+    0x4E4590: "EnTorch2_UpdateIdle, in 0x4E3E44",
+    0x571FBC: "func_80A5389C, in 0x5712DC",
+    0x5A070C: "FUN_005a070c, in 0x5A0700",
+    0x5A0814: "FUN_005a0814, in 0x5A07EC",
+    0x5C2248: "FUN_005c2248, in 0x5C21A0",
+    0x5EC4D4: "FUN_005ec4d4, in 0x5EC4CC",
+    0x5EC70C: "Unk63BF7C_Ctor, in 0x5EC704",
+}
+
+
+def named_addresses():
+    """The addresses symbols/functions.csv names, less the held ones: each is an entry of the table."""
+    with open(os.path.join(REPO, "symbols", "functions.csv")) as f:
+        return {int(r["vaddr"], 16) for r in csv.DictReader(f)} - set(HELD_NAMES)
 
 
 def drop_pool_entries(code, text_lo, text_hi, entries, rows):
@@ -41,9 +71,7 @@ def drop_pool_entries(code, text_lo, text_hi, entries, rows):
             for t in arm_scan.literal_targets(arm_scan.word(code, text_lo, a + off), a + off):
                 if t != a:
                     pool.add(t)
-    named = set()
-    with open(os.path.join(REPO, "symbols", "functions.csv")) as f:
-        named = {int(r["vaddr"], 16) for r in csv.DictReader(f)}
+    named = named_addresses()
     out = []
     moved = merged = 0
     for i, a in enumerate(entries):
@@ -189,6 +217,11 @@ def leaves(w):
     return False
 
 
+def adjusts_this(w):
+    """add or sub r0, r0, #imm: a C++ this-adjusting thunk's one instruction."""
+    return (w & 0xFFFFF000) in (0xE2800000, 0xE2400000)
+
+
 def merge_fallthrough(code, text_lo, entries, rows, calls):
     """armcc with --split_sections never runs from one function into the next, so a piece whose
     code does not end in a branch, a return or another write of pc continues into the piece after
@@ -198,8 +231,7 @@ def merge_fallthrough(code, text_lo, entries, rows, calls):
     are aligned; armcc chains a tail into the next function this way, after a pop {.., lr}), or the
     piece is a C++ this-adjusting thunk (add/sub r0, r0, #imm) in front of its target."""
     bl = {t for t, link in calls.items() if link}
-    with open(os.path.join(REPO, "symbols", "functions.csv")) as f:
-        named = {int(r["vaddr"], 16) for r in csv.DictReader(f)}
+    named = named_addresses()
     out, merged = [], 0
     for i, a in enumerate(entries):
         if out and i > 0:
@@ -214,6 +246,32 @@ def merge_fallthrough(code, text_lo, entries, rows, calls):
             ):
                 # a lone push {.., lr} is no function: Ghidra cut the function after its first
                 # instruction (a BL that seems to reach the next word is a misread data word)
+                merged += 1
+                continue
+            if (
+                not rows[p]
+                and not p & 3
+                and not rows[a]
+                and a not in bl
+                and a not in named
+                and a - p == 4
+                and p in named
+                and adjusts_this(arm_scan.word(code, text_lo, p))
+            ):
+                # a named function whose first instruction is add/sub r0, r0, #imm (it calls another with a member's
+                # address, scheduled before its push): nothing else reaches the rest, so it is no thunk
+                merged += 1
+                continue
+            if (
+                not rows[p]
+                and not p & 3
+                and not rows[a]
+                and a not in bl
+                and a not in named
+                and (arm_scan.word(code, text_lo, a - 4) & 0xFFFF4000) == 0xE8BD4000
+                and (arm_scan.word(code, text_lo, a) >> 24) == 0xEA
+            ):
+                # pop {.., lr}, then b: the tail call the pop belongs to, cut off by Ghidra
                 merged += 1
                 continue
             if not rows[p] and not p & 3 and not rows[a] and a not in bl and a not in named:
@@ -260,7 +318,7 @@ def merge_fallthrough(code, text_lo, entries, rows, calls):
                     and (last >> 28) == 0xE
                     and not leaves(last)
                     and (last & 0xFFFF8000) != 0xE8BD0000
-                    and not (len(ws) == 1 and (last & 0xFFFFF000) in (0xE2800000, 0xE2400000))
+                    and not (len(ws) == 1 and adjusts_this(last))
                     and classify(code, text_lo, p, a - p, False, ()) == "func"
                 ):
                     merged += 1
@@ -301,8 +359,7 @@ def jump_tables(code, text_lo, text_hi):
 def merge_jump_tables(entries, table_words, cases, calls):
     """An entry on a jump table's word, or on one of its cases, is the middle of the switch's
     function: merged, unless a BL calls it or it is named."""
-    with open(os.path.join(REPO, "symbols", "functions.csv")) as f:
-        named = {int(r["vaddr"], 16) for r in csv.DictReader(f)}
+    named = named_addresses()
 
     def keep(a):
         return a in named or calls.get(a)
@@ -476,8 +533,7 @@ def split_after_pool(code, text_lo, text_hi, entries, rows, cases, calls, ptrs):
     with a frame is one piece up to the next entry: its address is returned in `whole`, which the
     Thumb library step leaves as it is (the table's row at 0x303AC8 was cut so by hand, and it is
     kept: the three routines in it that 0x103304 calls are not split)."""
-    with open(os.path.join(REPO, "symbols", "functions.csv")) as f:
-        named = {int(r["vaddr"], 16) for r in csv.DictReader(f)}
+    named = named_addresses()
     bl = {t for t, link in calls.items() if link}
     out, arm, thumb, whole = [], 0, 0, set()
     for i, a in enumerate(entries):
@@ -638,24 +694,56 @@ def classify(code, text_lo, a, size, thumb, calls):
     return "func"
 
 
+def render(code, text_lo, text_hi, entries, rows, calls):
+    """The table's CSV text, and how many pieces of each kind it has."""
+    buf = io.StringIO()
+    w = csv.writer(buf, lineterminator="\n")
+    w.writerow(["address", "size", "code", "thumb", "kind"])
+    kinds = collections.Counter()
+    ends = dict(zip(entries, entries[1:] + [text_hi]))
+    kind_of = {a: classify(code, text_lo, a, ends[a] - a, rows[a], calls) for a in entries}
+    for a in entries:
+        end = ends[a]
+        size = end - a
+        csize = size if rows[a] or a & 3 else arm_scan.code_size(code, text_lo, a, size)
+        if (
+            not rows[a]
+            and not a & 3
+            and csize == size - 4
+            and arm_scan.word(code, text_lo, end - 4) == NOP
+            and kind_of.get(end) == "func"
+            and not rows[end]
+        ):
+            # armlink's --branchnop: the NOP was `b <the next function>`, part of armcc's symbol
+            csize = size
+        kinds[kind_of[a]] += 1
+        w.writerow(["%08x" % a, size, csize, int(rows[a]), kind_of[a]])
+    return buf.getvalue(), kinds
+
+
 def main():
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--check", action="store_true", help="exit 1 if the committed table differs; write nothing")
+    args = ap.parse_args()
+    ghidra = os.path.join(REPO, "build", "decomp", "v11_functions.csv")
+    if args.check and not (os.path.exists(ghidra) and os.path.exists(os.path.join(REPO, "orig", "us", "code.bin"))):
+        print("gen_functions: no Ghidra function list or code.bin")
+        return 77
     with open(os.path.join(REPO, "orig", "us", "exheader.bin"), "rb") as f:
         ex = f.read(0x40)
     text_lo, text_pages, _ = struct.unpack_from("<III", ex, 0x10)
     text_hi = text_lo + text_pages * 0x1000
     rows = {}
-    with open(os.path.join(REPO, "build", "decomp", "v11_functions.csv")) as f:
+    with open(ghidra) as f:
         for r in csv.DictReader(f):
             a = int(r["entry"], 16)
             if text_lo <= a < text_hi:
                 rows[a] = r["thumb"] == "1"
     # names must sit on an entry: add any named address Ghidra did not list
-    with open(os.path.join(REPO, "symbols", "functions.csv")) as f:
-        for r in csv.DictReader(f):
-            a = int(r["vaddr"], 16)
-            if a not in rows:
-                rows[a] = False
-                print("added named entry %08x %s" % (a, r["name"]))
+    added = [a for a in sorted(named_addresses()) if a not in rows]
+    for a in added:
+        rows[a] = False
+    print("named entries: %d added, %d held" % (len(added), len(HELD_NAMES)))
     entries = sorted(rows)
     if entries[0] != text_lo:
         entries.insert(0, text_lo)
@@ -680,36 +768,24 @@ def main():
     entries, whole = split_after_pool(code, text_lo, text_hi, entries, rows, cases, calls, ptrs)
     entries = thumb_entries(code, text_lo, text_hi, entries, rows, ptrs, whole)
     entries = split_trailing_nops(code, text_lo, text_hi, entries, rows)
-    out = os.path.join(REPO, "config", "us", "functions.csv")
-    os.makedirs(os.path.dirname(out), exist_ok=True)
-    with open(out, "w", newline="") as f:
-        w = csv.writer(f, lineterminator="\n")
-        w.writerow(["address", "size", "code", "thumb", "kind"])
-        kinds = collections.Counter()
-        kind_of = {}
-        for i, a in enumerate(entries):
-            end = entries[i + 1] if i + 1 < len(entries) else text_hi
-            kind_of[a] = classify(code, text_lo, a, end - a, rows[a], calls)
-        for i, a in enumerate(entries):
-            end = entries[i + 1] if i + 1 < len(entries) else text_hi
-            size = end - a
-            csize = size if rows[a] or a & 3 else arm_scan.code_size(code, text_lo, a, size)
-            if (
-                not rows[a]
-                and not a & 3
-                and csize == size - 4
-                and arm_scan.word(code, text_lo, end - 4) == NOP
-                and kind_of.get(end) == "func"
-                and not rows[end]
-            ):
-                # armlink's --branchnop: the NOP was `b <the next function>`, part of armcc's symbol
-                csize = size
-            kind = kind_of[a]
-            kinds[kind] += 1
-            w.writerow(["%08x" % a, size, csize, int(rows[a]), kind])
+    table, kinds = render(code, text_lo, text_hi, entries, rows, calls)
     print("kinds: %s" % ", ".join("%s %d" % kv for kv in sorted(kinds.items())))
+    out = os.path.join(REPO, "config", "us", "functions.csv")
+    if args.check:
+        with open(out, newline="") as f:
+            old, new = f.read().splitlines(), table.splitlines()
+        diff = [d for d in difflib.unified_diff(old, new, "committed", "generated", n=0, lineterm="")]
+        if diff:
+            print("gen_functions: the generated table differs from config/us/functions.csv:")
+            print("\n".join(diff[:40]))
+            return 1
+        print("gen_functions: config/us/functions.csv is what the generator writes, %d pieces" % len(entries))
+        return 0
+    with open(out, "w", newline="") as f:
+        f.write(table)
     print("wrote %s: %d functions covering 0x%x-0x%x" % (out, len(entries), text_lo, text_hi))
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

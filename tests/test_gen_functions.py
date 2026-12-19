@@ -1,5 +1,6 @@
 """gen_functions and arm_scan.code_size: the function-table rules, on hand-assembled words."""
 
+import os
 import struct
 
 import arm_scan
@@ -74,3 +75,42 @@ def test_code_size_keeps_a_float_pool():
 def test_code_size_drops_alignment_padding():
     code = image(0xED9F0A00, 0xE12FFF1E, 0x3F800000, 0xE1A00000)  # NOP padding before the next function
     assert arm_scan.code_size(code, BASE, BASE, 16) == 12
+
+
+def fallthrough(code, entries, named, monkeypatch):
+    monkeypatch.setattr(g, "named_addresses", lambda: set(named))
+    rows = dict.fromkeys(entries, False)
+    return g.merge_fallthrough(code, BASE, list(entries), rows, {})
+
+
+def test_a_named_function_keeps_the_add_before_its_push(monkeypatch):
+    code = image(
+        0xE2800010,  # 100000 add r0, r0, #16
+        0xE92D4010,  # 100004 push {r4, lr}: Ghidra's entry
+        0xE2400010,  # 100008 sub r0, r0, #16
+        0xE8BD8010,  # 10000c pop {r4, pc}
+    )
+    assert fallthrough(code, [BASE, BASE + 4], {BASE}, monkeypatch) == [BASE]
+    # unnamed, it can be a this-adjusting thunk in front of its target: two pieces
+    assert fallthrough(code, [BASE, BASE + 4], (), monkeypatch) == [BASE, BASE + 4]
+    assert fallthrough(code, [BASE, BASE + 4], {BASE, BASE + 4}, monkeypatch) == [BASE, BASE + 4]
+
+
+def test_a_tail_call_stays_with_its_pop(monkeypatch):
+    code = image(
+        0xE92D4010,  # 100000 push {r4, lr}
+        0xE1A00004,  # 100004
+        0xE8BD4010,  # 100008 pop {r4, lr}
+        0xEA000010,  # 10000c b: Ghidra's entry
+    )
+    assert fallthrough(code, [BASE, BASE + 12], (), monkeypatch) == [BASE]
+
+
+def test_held_names_are_named_and_inside_the_piece_they_say():
+    table = [
+        int(line.split(",")[0], 16) for line in open(os.path.join(g.REPO, "config/us/functions.csv")).readlines()[1:]
+    ]
+    for a, where in g.HELD_NAMES.items():
+        assert a not in table
+        assert max(t for t in table if t < a) == int(where.rsplit("0x", 1)[1], 16), where
+    assert not set(g.HELD_NAMES) & g.named_addresses()

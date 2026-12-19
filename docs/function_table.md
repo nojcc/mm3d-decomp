@@ -35,6 +35,19 @@ thunk (`add`/`sub r0, r0, #imm`), which armcc places in front of its target. The
 return is not tried in a piece with a computed jump (`add pc, pc, rN, lsl #k`): a switch whose
 cases are reached by arithmetic on `pc` has blocks after returns that no branch names.
 
+A named function whose first instruction is that `add`/`sub` (armcc schedules a member's address before
+the `push`) is one piece with the code after it, not a thunk: 0x196C44, 0x196C58, 0x1B8998, 0x1634E4,
+0x5F8D7C and 0x5FB598. A `b` right after a `pop {.., lr}` belongs to the piece with the `pop`
+(0x2AE15C).
+
+A name in `symbols/functions.csv` gives its address an entry. Eleven don't yet (`HELD_NAMES` in the script):
+they were named after the table was last generated, and each is a function of its own inside another's row, as
+`EnTorch2_UpdateIdle` is in 0x4E3E44. Giving them rows adds 15 pieces and changes the counts, so it is a change to
+make on its own.
+
+`python3 tools/gen_functions.py --check` compares the committed table with what the script writes
+(`tools/check.py` runs it where the Ghidra list is present).
+
 ## Code size
 
 `code` is the size armcc gives the function's symbol, which is what objdiff compares and what

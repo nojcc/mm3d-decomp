@@ -34,8 +34,9 @@ Checks, in order:
   game-bytes    no_game_bytes.py: no tracked file holds bytes of your code.bin
   locations     tools/source_locations.py, code_layout.py, runtime_library.py and
                 progress_categories.py, each with --check: the location symbols, attribution,
-                layout and runtime-library pages and the progress categories are current
-                (needs your code.bin)
+                layout and runtime-library pages and the progress categories are current; and, where
+                the Ghidra export is present, gen_functions.py --check: config/us/functions.csv is
+                what the generator writes (needs your code.bin)
   report-fresh  tools/progress.sh regenerates the report; it and config/us/matched.csv must equal the
                 committed ones, and its matched code must be exactly the placed C functions'
                 (code_progress.py)
@@ -245,6 +246,8 @@ def locations(fix):
         for tool in ["tools/source_locations.py"] + generated:
             run([sys.executable, tool])
     a = run([sys.executable, "tools/source_locations.py", "--check"]).splitlines()[-1]
+    if os.path.exists(os.path.join(ROOT, "build", "decomp", "v11_functions.csv")):
+        run([sys.executable, "tools/gen_functions.py", "--check"])  # its input is a local Ghidra export
     for tool in generated:
         run([sys.executable, tool, "--check"])
     return a + "; code_layout.md, runtime_library.md and progress_categories.csv current"
