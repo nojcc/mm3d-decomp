@@ -6405,7 +6405,7 @@ run,address,name,outcome,words_off,reason
 21,001d17fc,FUN_001d17fc,skipped,,"a 4-byte NOP piece (armlink --branchnop)"
 21,00169cf4,UiLayout_FindAnim,match,0,"the layout's +0x04 resource handed to FUN_00169cfc; the tail branch is a --branchnop NOP; unsorted/ui_layout.cpp"
 21,001e4d54,FUN_001e4d54,match,0,"sets bit index of a model material's byte +4 (new ModelMaterial); unsorted/model_material.cpp"
-21,0030009c,FUN_0030009c,skipped,,"hand-written memcpy (conditional byte copies, tail to __aeabi_memcpy4): runtime library assembly"
+21,0030009c,__aeabi_memcpy,skipped,,"hand-written memcpy (conditional byte copies, tail to __aeabi_memcpy4): runtime library assembly"
 21,0020eac4,,skipped,,"virtual call through a model at +0xA0 (vtable +0x30): structural"
 21,0021d250,FUN_0021d250,match,0,"mm's Matrix_Scale on a caller's 3-row matrix, SkinMatrix_SetScale inlined; unsorted/mtxf_scale.cpp"
 21,001622ec,,skipped,,"mov r0,#0 then a --branchnop fall into 0x1622F4: which arguments pass through is not settled from the bytes"

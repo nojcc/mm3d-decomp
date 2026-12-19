@@ -3899,399 +3899,396 @@ rank,address,size,band,name,found,project,file,counterpart,counterpart_size,evid
 3898,0027ab60,252,64-256,,0,mm,src/overlays/actors/ovl_En_Skb/z_en_skb.c,func_8099599C,164,ratio 0.52; immediates 2 of 4; counterpart placed elsewhere,,run 12 skipped,func_8099599C 0.52 not found; func_80894024 0.31 (-0.21) not found
 3899,00602674,248,64-256,Unk63CD18_vfunc_1C,0,,,,,,,run 20 skipped,
 3900,004469cc,240,64-256,,0,mm,src/overlays/actors/ovl_En_Onpuman/z_en_onpuman.c,func_80B1202C,292,ratio 0.42; calls Message_GetState Message_ShouldAdvance; immediates 7 of 18; counterpart fits 003e0e80 better,,run 18 skipped,func_80B1202C 0.48 not found; EnFamos_PathingIdle 0.46 (-0.02) not found; EnDg_RunAfterAttacking 0.42 (-0.06) not found
-3901,00302d84,240,64-256,strcmp,0,,,,,,,run 21 skipped,
-3902,003c3280,236,64-256,,0,mm,src/overlays/actors/ovl_En_Prz/z_en_prz.c,func_80A762C0,160,runner-up: EnHorse_BgCheckSlowMoving logged as the wrong pairing; ratio 0.48; calls BgCheck_EntityLineTest1 Math_Vec3f_Copy; immediates 3 of 7,,run 9 skipped,EnHorse_BgCheckSlowMoving 0.62; func_80A762C0 0.54 (-0.07) not found
-3903,00601cd4,448,256-1K,Unk63CC30_vfunc_1C,0,,,,,,,run 20 skipped,
-3904,00355bac,444,256-1K,,0,mm,src/overlays/actors/ovl_En_Trt/z_en_trt.c,EnTrt_FaceShopkeeper,396,ratio 0.41; calls Audio_PlaySfx_MessageCancel Audio_PlaySfx_MessageDecide CutsceneManager_GetCurrentCsId CutsceneManager_IsNext; immediates 19 of 27; counterpart placed elsewhere,,run 18 skipped,EnTrt_FaceShopkeeper 0.68 not found; EnSob1_FaceShopkeeper 0.62 (-0.06) not found; EnKujiya_Talk 0.46 (-0.22) not found
-3905,004ce054,440,256-1K,,0,mm,src/overlays/actors/ovl_Obj_Raillift/z_obj_raillift.c,ObjRaillift_Update,436,runner-up: ObjDanpeilift_Update logged as the wrong pairing; ratio 0.90; calls Actor_SetFocus CutsceneManager_Stop Math_StepToF; immediates 14 of 14; counterpart fits 004a9ed0 better,,run 12 skipped,ObjDanpeilift_Update 0.99 not found; ObjRaillift_Update 0.99 (+0.00) not found
-3906,002c4760,440,256-1K,,0,mm,src/overlays/actors/ovl_Boss_01/z_boss_01.c,Boss01_JumpSquat,280,ratio 0.47; calls Actor_PlaySfx Boss01_SpawnDustAtFeet Rand_ZeroFloat; immediates 9 of 21,,run 18 skipped,Boss01_JumpSquat 0.56 not found; Boss01_HorizontalSlash 0.36 (-0.20) not found; EnKnight_HeavyAttack 0.32 (-0.23) not found
-3907,003ff068,440,256-1K,EnOkuta_Draw,0,,,,,,,run 11 skipped,
-3908,002f4c60,432,256-1K,,0,mm,src/overlays/actors/ovl_En_St/z_en_st.c,func_808A576C,408,ratio 0.75; calls Rand_ZeroOne; immediates 8 of 10; counterpart fits 002f4aa0 better,,run 13 skipped,func_808A576C 0.78 not found
-3909,00427c88,428,256-1K,,0,mm,src/overlays/actors/ovl_En_Demo_heishi/z_en_demo_heishi.c,EnDemoheishi_Update,348,ratio 0.72; calls Actor_MoveWithGravity Actor_SetScale Actor_UpdateBgCheckInfo Collider_UpdateCylinder; immediates 8 of 12; counterpart fits 0042141c better,,run 12 skipped,EnDemoheishi_Update 0.87 not found; EnBaisen_Update 0.84 (-0.03) not found; EnHeishi_Update 0.84 (-0.03) not found
-3910,002c43b4,224,64-256,EnColMan_SetHeartPieceCollectedAndKill,0,mm,src/overlays/actors/ovl_En_Mt_tag/z_en_mt_tag.c,EnMttag_HandleCantWinChoice,200,ratio 0.55; calls Message_GetState Message_ShouldAdvance; immediates 3 of 21; counterpart fits 0052e1a8 better,,run 18 skipped,EnMttag_HandleCantWinChoice 0.61 not found; func_80BBAFFC 0.60 (-0.01) not found; func_80BD187C 0.55 (-0.06) not found
-3911,0057d6e0,420,256-1K,,0,mm,src/overlays/actors/ovl_Elf_Msg4/z_elf_msg4.c,func_80AFD668,276,ratio 0.59; calls CutsceneManager_GetCurrentCsId CutsceneManager_IsNext CutsceneManager_Queue CutsceneManager_Start; immediates 11 of 25; counterpart fits 00543394 better,,run 13 skipped,func_80AFD668 0.74 not found; func_8092E284 0.73 (-0.01) not found
-3912,0048e850,420,256-1K,Animation_ChangeImpl,0,,,,,,,run 21 skipped,
-3913,0052fb4c,416,256-1K,,0,mm,src/overlays/actors/ovl_En_Ah/z_en_ah.c,func_80BD3768,272,runner-up: func_80BE1348 logged as the wrong pairing; ratio 0.51; calls Math_ApproachS Math_Vec3f_Copy Math_Vec3f_Yaw MsgEvent_RunScript; 1 shared constants; immediates 12 of 20; counterpart placed elsewhere; counterpart fits 0051dd48 better,,run 13 skipped,func_80BE1348 0.94; func_80BD3768 0.72 (-0.22) not found
-3914,001f5850,216,64-256,FUN_001f5850,0,,,,,,,run 21 skipped,
-3915,003edd14,216,64-256,EnZos_ChangeAnim,0,,,,,,,run 21 skipped,
-3916,005f8588,216,64-256,Unk63C4D8_vfunc_1C,0,,,,,,,run 20 skipped,
-3917,0046870c,408,256-1K,FUN_0046870c,0,,,,,,,run 21 skipped,
-3918,004780dc,408,256-1K,EnBigokuta_Draw,0,,,,,,,run 11 skipped,
-3919,002e7d84,400,256-1K,,0,mm,src/overlays/actors/ovl_En_Yb/z_en_yb.c,EnYb_Disappear,272,ratio 0.45; calls Rand_CenteredFloat SoundSource_PlaySfxAtFixedWorldPos func_800B3030; immediates 5 of 15; counterpart fits 00283a70 better,,run 18 skipped,EnYb_Disappear 0.54 not found; func_808654C4 0.53 (-0.01) not found
-3920,0041953c,400,256-1K,,0,mm,src/overlays/actors/ovl_En_Pametfrog/z_en_pametfrog.c,func_8086A2CC,360,runner-up: EnBomChu_UpdateFloorPoly logged as the wrong pairing; ratio 0.38; calls Math3D_Vec3fMagnitude Math3D_Vec3f_Cross Math_Vec3f_Copy Math_Vec3f_Scale; immediates 2 of 4; counterpart fits 0046fa48 better,,run 13 skipped,EnBomChu_UpdateFloorPoly 0.74 not found; func_8086A2CC 0.50 (-0.25) not found; EnRat_UpdateFloorPoly 0.48 (-0.26) not found
-3921,001c26ac,208,64-256,,0,mm,src/overlays/actors/ovl_En_Bomjima/z_en_bomjima.c,func_80C00168,188,ratio 0.34; immediates 5 of 11,,run 18 skipped,func_80C00168 0.34 not found
-3922,00252428,208,64-256,,0,mm,src/overlays/actors/ovl_En_Tite/z_en_tite.c,func_80894024,192,ratio 0.34; immediates 1 of 4; counterpart placed elsewhere,,run 11 skipped,func_80894024 0.34 not found
-3923,002524f8,208,64-256,,0,mm,src/overlays/actors/ovl_En_Tite/z_en_tite.c,func_80894024,192,ratio 0.34; immediates 1 of 4; counterpart placed elsewhere; counterpart fits 00252428 better,,run 11 skipped,func_80894024 0.34 not found
-3924,00606b1c,208,64-256,FUN_00606b1c,0,,,,,,,run 21 skipped,
-3925,001bfe30,204,64-256,Actor_GetProjectedPos,0,,,,,,,run 21 skipped,
-3926,004ef200,204,64-256,func_80B38E20,0,,,,,,,run 11 skipped,
-3927,004a7754,200,64-256,,0,mm,src/overlays/actors/ovl_En_Horse/z_en_horse.c,func_80884444,180,ratio 0.67; calls ActorShape_Init; immediates 4 of 7,,run 18 skipped,func_80884444 0.70 not found; func_80884564 0.70 (-0.01) not found; func_80884314 0.61 (-0.09) not found
-3928,0021ae2c,376,256-1K,,0,,,,,,,run 21 skipped,
-3929,00588fc8,196,64-256,,0,mm,src/overlays/actors/ovl_Bg_Ingate/z_bg_ingate.c,func_80954340,128,ratio 0.52; immediates 3 of 8; counterpart placed elsewhere,,run 18 skipped,func_80954340 0.52 not found
-3930,0017a82c,196,64-256,FUN_0017a82c,0,,,,,,,run 21 skipped,
-3931,0022401c,196,64-256,FUN_0022401c,0,,,,,,,run 21 skipped,
-3932,00569924,368,256-1K,,0,mm,src/overlays/actors/ovl_En_Jso/z_en_jso.c,EnJso_BurstIntoFlames,376,ratio 0.40; calls Math_Vec3f_Copy Message_CloseTextbox Message_GetState Message_ShouldAdvance; immediates 6 of 13,,run 11 skipped,EnJso_BurstIntoFlames 0.58 not found
-3933,004dfb68,192,64-256,,0,mm,src/overlays/actors/ovl_En_Kgy/z_en_kgy.c,EnKgy_Update,160,ratio 0.75; calls Actor_TrackPlayer Math_SmoothStepToS; 1 shared constants; immediates 7 of 7; counterpart fits 0039d194 better,CopyF32: core-copy,run 11 skipped,EnKgy_Update 0.84 not found; EnMk_Update 0.56 (-0.28) not found
-3934,00398884,192,64-256,,0,mm,src/overlays/actors/ovl_En_Sob1/z_en_sob1.c,EnSob1_LookToShopkeeperFromShelf,164,runner-up: EnTrt_SetupGetMushroomCutscene logged as the wrong pairing; ratio 0.67; calls CutsceneManager_GetCurrentCsId CutsceneManager_IsNext CutsceneManager_Queue CutsceneManager_StartWithPlayerCsAndSetFlag; immediates 9 of 13; counterpart placed elsewhere,,run 10 skipped,EnTrt_SetupGetMushroomCutscene 0.83; EnSob1_LookToShopkeeperFromShelf 0.82 (-0.01) not found; EnTrt_LookToShopkeeperFromShelf 0.79 (-0.04) not found
-3935,00546a4c,192,64-256,func_80B10DAC,0,mm,src/overlays/actors/ovl_En_Hg/z_en_hg.c,EnHg_PlayCutscene,136,runner-up: func_80B10DAC logged as the wrong pairing; ratio 0.61; calls CutsceneManager_GetCurrentCsId CutsceneManager_IsNext CutsceneManager_Stop; immediates 5 of 9; counterpart placed elsewhere; counterpart fits 0042d170 better,,run 7 skipped,func_80B10DAC 1.10; EnHg_PlayCutscene 0.70 (-0.40) not found; func_80B10868 0.57 (-0.53) not found
-3936,004e0434,192,64-256,,0,mm,src/overlays/actors/ovl_En_Wallmas/z_en_wallmas.c,EnWallmas_Walk,240,ratio 0.54; immediates 5 of 11; counterpart placed elsewhere,,run 18 skipped,EnWallmas_Walk 0.54 not found
-3937,00231cb0,192,64-256,FUN_00231cb0,0,,,,,,,run 21 skipped,
-3938,004bc380,188,64-256,,0,mm,src/overlays/actors/ovl_En_Hint_Skb/z_en_hint_skb.c,EnHintSkb_Draw,160,ratio 0.51; calls SkelAnime_DrawOpa; immediates 2 of 5,,run 18 skipped,EnHintSkb_Draw 0.54 not found
-3939,0030c4f0,356,256-1K,Boss01_SetupWait,0,,,,,,,run 21 skipped,
-3940,0035c86c,352,256-1K,,0,mm,src/overlays/actors/ovl_En_Hata/z_en_hata.c,EnHata_Init,220,ratio 0.52; calls Actor_SetScale DynaPolyActor_LoadMesh Rand_ZeroFloat; immediates 4 of 14,,run 12 skipped,EnHata_Init 0.61 not found
-3941,004be518,352,256-1K,ObjFlowerpot_Draw,0,,,,,,,run 11 skipped,
-3942,002f3114,184,64-256,EnDg_PlaySfxWalk,0,mm,src/overlays/actors/ovl_En_Osk/z_en_osk.c,func_80BF6478,276,ratio 0.54; immediates 7 of 16,,run 18 skipped,func_80BF6478 0.54 not found; func_80B97D6C 0.47 (-0.07) not found; func_80AAB838 0.41 (-0.13) not found
-3943,001fe7d8,184,64-256,,0,,,,,,,run 21 skipped,
-3944,005f4020,184,64-256,Unk63C2F0_vfunc_14,0,,,,,,,run 20 skipped,
-3945,00284cb0,348,256-1K,,0,mm,src/overlays/actors/ovl_Elf_Msg6/z_elf_msg6.c,func_80BA2048,340,ratio 0.78; calls Actor_TalkOfferAccepted CutsceneManager_Queue Flags_GetSwitch Flags_SetSwitch; immediates 12 of 15; counterpart fits 00259b14 better,,run 10 skipped,func_80BA2048 0.90 not found; func_80BA21C4 0.81 (-0.09) not found; func_80BA1CF8 0.52 (-0.38) not found
-3946,00268d9c,348,256-1K,,0,mm,src/overlays/actors/ovl_En_Skb/z_en_skb.c,func_80995068,260,ratio 0.54; calls Actor_TalkOfferAccepted Message_StartTextbox Player_GetMask; immediates 10 of 20,,run 18 skipped,func_80995068 0.63 not found; EnTimeTag_Diary_Wait 0.57 (-0.06) not found; func_80C2077C 0.45 (-0.18) not found
-3947,00266610,344,256-1K,,0,mm,src/overlays/actors/ovl_En_Trt/z_en_trt.c,EnTrt_GivenRedPotionForKoume,216,ratio 0.40; calls CutsceneManager_GetCurrentCsId CutsceneManager_IsNext CutsceneManager_Queue CutsceneManager_StartWithPlayerCsAndSetFlag; immediates 9 of 17; counterpart fits 0029bb70 better,,run 18 skipped,EnTrt_GivenRedPotionForKoume 0.55 not found; EnWallmas_Walk 0.45 (-0.10) not found; EnKame_Walk 0.38 (-0.17) not found
-3948,004e0164,180,64-256,,0,mm,src/overlays/actors/ovl_En_Kitan/z_en_kitan.c,EnKitan_OfferPrize,152,ratio 0.65; calls Actor_HasParent; immediates 2 of 8,,run 18 skipped,EnKitan_OfferPrize 0.68 not found; EnKendoJs_AwardPrize 0.61 (-0.07) not found; EnJgameTsn_GiveReward 0.58 (-0.11) not found
-3949,002ce9a0,180,64-256,,0,mm,src/overlays/actors/ovl_En_Dekunuts/z_en_dekunuts.c,func_808BE6C4,148,ratio 0.51; immediates 0 of 9; counterpart placed elsewhere,,run 11 skipped,func_808BE6C4 0.51 not found; func_80895640 0.51 (-0.01) not found
-3950,0017a900,180,64-256,FUN_0017a900,0,,,,,,,run 21 skipped,
-3951,001c4fc8,180,64-256,MessageMgr_Get,0,,,,,,,run 21 skipped,
-3952,001f59f0,180,64-256,ZARInfo_GetCMBByIndex,0,,,,,,,run 21 skipped,
-3953,00245c98,176,64-256,,0,mm,src/overlays/actors/ovl_En_Sob1/z_en_sob1.c,EnSob1_GoronShopkeeper_Draw,244,ratio 0.55; immediates 1 of 1,,run 18 skipped,EnSob1_GoronShopkeeper_Draw 0.55 not found
-3954,004c1378,176,64-256,,0,mm,src/overlays/actors/ovl_Door_Warp1/z_door_warp1.c,func_808B9B30,148,ratio 0.40; calls Actor_SpawnAsChild; immediates 2 of 6; counterpart placed elsewhere,,run 11 skipped,func_808B9B30 0.43 not found
-3955,001d2144,176,64-256,Player_PlaySfx,0,,,,,,,run 20 skipped,
-3956,0022db94,176,64-256,FUN_0022db94,0,,,,,,,run 21 skipped,
-3957,005434e4,336,256-1K,,0,mm,src/overlays/actors/ovl_Elf_Msg/z_elf_msg.c,func_8092E284,284,runner-up: func_80A2CF7C logged as the wrong pairing; ratio 0.62; calls CutsceneManager_GetCurrentCsId CutsceneManager_IsNext CutsceneManager_Queue CutsceneManager_Start; immediates 10 of 13; counterpart fits 00543394 better,,run 13 skipped,func_80A2CF7C 0.91 not found; func_8092E284 0.77 (-0.14) not found; func_80AFD668 0.75 (-0.15) not found
-3958,00603a48,336,256-1K,Unk63CEF8_vfunc_1C,0,,,,,,,run 20 skipped,
-3959,002b349c,332,256-1K,,0,mm,src/overlays/actors/ovl_En_Ig/z_en_ig.c,func_80BF17BC,356,ratio 0.83; calls Camera_SetTargetActor CutsceneManager_GetCurrentCsId CutsceneManager_GetCurrentSubCamId CutsceneManager_IsNext; immediates 19 of 25; counterpart placed elsewhere,,run 18 skipped,func_80BF17BC 1.07 not found; func_80BC00AC 0.69 (-0.38) not found; func_80BD1C84 0.38 (-0.69) not found
-3960,0049d1b8,172,64-256,,0,mm,src/overlays/actors/ovl_Door_Warp1/z_door_warp1.c,func_808B96B0,176,ratio 0.48; immediates 0 of 4,,run 11 skipped,func_808B96B0 0.48 not found
-3961,004d3464,324,256-1K,,0,mm,src/overlays/actors/ovl_Obj_Pzlblock/z_obj_pzlblock.c,func_809A35EC,324,runner-up: func_809A500C logged as the wrong pairing; ratio 0.67; immediates 12 of 12; counterpart fits 0048b788 better,,run 10 skipped,func_809A500C 0.86 not found; func_809A35EC 0.67 (-0.20) not found
-3962,00534ff4,324,256-1K,EnIshi_DrawGameplayKeepBoulder,0,,,,,,,run 11 skipped,
-3963,003fe7bc,168,64-256,EnNeoReeba_RiseOutOfGround,0,mm,src/overlays/actors/ovl_En_Rail_Skb/z_en_rail_skb.c,func_80B715AC,136,ratio 0.50; calls Math_SmoothStepToF; immediates 1 of 5; counterpart placed elsewhere,,run 18 skipped,func_80B715AC 0.53 not found
-3964,004e9e94,320,256-1K,func_80C21468,0,mm,src/overlays/actors/ovl_En_Rail_Skb/z_en_rail_skb.c,func_80B726B4,248,runner-up: func_80C21468 logged as the wrong pairing; ratio 0.69; calls EffectSsEnIce_Spawn Math_Vec3f_Yaw Rand_ZeroOne SoundSource_PlaySfxAtFixedWorldPos; immediates 7 of 9; counterpart fits 004a4f74 better,,run 15 skipped,func_80C21468 0.81; func_80B726B4 0.81 (+0.00) not found; func_80996BEC 0.81 (+0.00) not found
-3965,00495220,320,256-1K,,0,mm,src/overlays/actors/ovl_Bg_Ctower_Gear/z_bg_ctower_gear.c,BgCtowerGear_Init,220,ratio 0.53; calls Actor_ProcessInitChain Actor_SetScale DynaPolyActor_Init DynaPolyActor_LoadMesh; immediates 6 of 10,,run 18 skipped,BgCtowerGear_Init 0.65 not found
-3966,0025fb38,316,256-1K,func_80926B54,0,,,,,,,run 19 skipped,
-3967,005183e0,312,256-1K,EnIshi_DrawGameplayKeepSmallRock,0,,,,,,,run 11 skipped,
-3968,002dec84,160,64-256,,0,mm,src/overlays/actors/ovl_En_Gb2/z_en_gb2.c,func_80B10924,140,ratio 0.72; calls Actor_HasParent; immediates 3 of 11,,run 18 skipped,func_80B10924 0.75 not found
-3969,003770b0,160,64-256,,0,mm,src/overlays/actors/ovl_En_Dno/z_en_dno.c,func_80A72CF8,128,runner-up: EnInvadepohDemo_Cow_Init logged as the wrong pairing; ratio 0.44; calls Actor_SpawnAsChild; immediates 1 of 4,,run 11 skipped,EnInvadepohDemo_Cow_Init 0.74 not found; func_80A72CF8 0.47 (-0.27) not found
-3970,0026fbf0,160,64-256,,0,mm,src/overlays/actors/ovl_En_Shn/z_en_shn.c,EnShn_IsFacingPlayer,116,ratio 0.46; immediates 3 of 4,CopyF32: core-copy,run 11 skipped,EnShn_IsFacingPlayer 0.46 not found; func_8099630C 0.42 (-0.04) not found; EnPoComposer_Roll 0.42 (-0.04) not found
-3971,002f6fd8,160,64-256,EnBomjima_ChangeAnim,0,,,,,,,run 21 skipped,
-3972,002b38b4,304,256-1K,,0,mm,src/overlays/actors/ovl_En_Nb/z_en_nb.c,func_80BC00AC,308,ratio 0.71; calls Camera_SetTargetActor CutsceneManager_GetCurrentCsId CutsceneManager_GetCurrentSubCamId CutsceneManager_IsNext; immediates 15 of 23; counterpart fits 002b3378 better,,run 18 skipped,func_80BC00AC 0.95 not found; func_80BF17BC 0.69 (-0.26) not found; func_80B139F4 0.41 (-0.54) not found
-3973,0046ac88,304,256-1K,func_8096EC4C,0,mm,src/overlays/actors/ovl_Elf_Msg5/z_elf_msg5.c,ElfMsg5_Init,240,runner-up: func_8096EC4C logged as the wrong pairing; ratio 0.72; calls Actor_Kill Flags_GetClear Flags_GetSwitch Flags_SetSwitch; immediates 11 of 16; counterpart fits 0038ecc0 better,,run 18 skipped,func_8096EC4C 0.82; ElfMsg5_Init 0.84 (+0.02) not found; func_8092DF9C 0.82 (+0.00) not found
-3974,002272ec,304,256-1K,FUN_002272ec,0,mm,src/code/sys_matrix.c,Matrix_MtxFToYXZRot,216,ratio 0.68; immediates 4 of 4,,run 18 skipped,Matrix_MtxFToYXZRot 0.68 not found; Matrix_MtxFToZYXRot 0.65 (-0.03) not found
-3975,001ca47c,304,256-1K,OcarinaMgr_Ctor,0,,,,,,,run 21 skipped,
-3976,005f899c,304,256-1K,Unk63C598_vfunc_1C,0,,,,,,,run 20 skipped,
-3977,00535a48,300,256-1K,,0,mm,src/overlays/actors/ovl_En_Nb/z_en_nb.c,EnNb_OverrideLimbDraw,248,ratio 0.41; calls Math_SmoothStepToF Message_GetState; immediates 3 of 5,,run 18 skipped,EnNb_OverrideLimbDraw 0.47 not found; func_80BC05A8 0.45 (-0.02) not found
-3978,003208fc,156,64-256,,0,mm,src/overlays/actors/ovl_En_Bomjima/z_en_bomjima.c,func_80BFFB40,120,runner-up: EnCow_CheckForEmptyBottle logged as the wrong pairing; ratio 0.55; calls Message_GetState Message_ShouldAdvance; immediates 2 of 8; counterpart placed elsewhere; counterpart fits 004adc74 better,,run 14 skipped,EnCow_CheckForEmptyBottle 0.68 not found; func_80BFFB40 0.61 (-0.06) not found; EnCow_GiveMilk 0.61 (-0.06) not found
-3979,002bd0ac,156,64-256,,0,mm,src/overlays/actors/ovl_Dm_Stk/z_dm_stk.c,DmStk_PlaySfxForIntroCutsceneSecondPart,160,ratio 0.58; immediates 0 of 18,,run 18 skipped,DmStk_PlaySfxForIntroCutsceneSecondPart 0.58 not found
-3980,002c1c04,156,64-256,,0,mm,src/overlays/actors/ovl_En_Raf/z_en_raf.c,EnRaf_Convulse,136,ratio 0.55; calls Flags_SetSwitch; immediates 3 of 5,,run 18 skipped,EnRaf_Convulse 0.58 not found
-3981,001dace8,156,64-256,FUN_001dace8,0,,,,,,,run 21 skipped,
-3982,003dc29c,152,64-256,EnSob1_EndInteraction,0,mm,src/overlays/actors/ovl_En_Trt/z_en_trt.c,EnTrt_EndInteraction,196,ratio 0.62; calls Actor_TalkOfferAccepted CutsceneManager_Stop Interface_SetHudVisibility; immediates 3 of 9; counterpart placed elsewhere,,run 14 skipped,EnTrt_EndInteraction 0.71 not found
-3983,005e8758,152,64-256,Unk63BC9C_vfunc_34,0,,,,,,CopyF32: core-copy,run 21 skipped,
-3984,003c987c,288,256-1K,,0,mm,src/overlays/actors/ovl_Elf_Msg5/z_elf_msg5.c,ElfMsg5_Init,240,ratio 0.76; calls Flags_GetClear Flags_GetSwitch Flags_SetSwitch; immediates 10 of 14; counterpart fits 0038ecc0 better,,run 15 skipped,ElfMsg5_Init 0.85 not found; func_8092DF9C 0.78 (-0.07) not found; func_8096EC4C 0.78 (-0.07) not found
-3985,003d1eb0,284,256-1K,,0,mm,src/overlays/actors/ovl_En_Zov/z_en_zov.c,func_80BD1764,308,ratio 0.51; immediates 5 of 27,,run 18 skipped,func_80BD1764 0.51 not found; EnDg_SetupTalk 0.50 (-0.01) not found; func_80BBBD5C 0.48 (-0.03) not found
-3986,00317b80,148,64-256,,0,mm,src/overlays/actors/ovl_En_Nb/z_en_nb.c,func_80BC0978,136,ratio 0.85; immediates 4 of 9; counterpart placed elsewhere,,run 18 skipped,func_80BC0978 0.85 not found; func_80BD3118 0.78 (-0.06) not found; func_80BF1A60 0.78 (-0.06) not found
-3987,0021f4b0,148,64-256,,0,mm,src/code/z_map_disp.c,MapDisp_IsLocationMinimapBlocked,100,ratio 0.48; immediates 5 of 9,,run 18 skipped,MapDisp_IsLocationMinimapBlocked 0.48 not found
-3988,005d6b4c,148,64-256,,0,mm,src/code/z_sub_s.c,SubS_StartCutscene,196,ratio 0.44; immediates 8 of 12; counterpart placed elsewhere,,run 18 skipped,SubS_StartCutscene 0.44 not found; EnYb_ReceiveMask 0.38 (-0.07) not found; func_80BFC270 0.29 (-0.15) not found
-3989,00618520,148,64-256,,0,,,,,,,run 21 skipped,
-3990,003e0e80,280,256-1K,,0,mm,src/overlays/actors/ovl_En_Zos/z_en_zos.c,func_80BBB4CC,268,ratio 0.55; calls CutsceneManager_GetCurrentCsId CutsceneManager_IsNext CutsceneManager_Stop SkelAnime_Update; immediates 10 of 16; counterpart placed elsewhere; counterpart fits 002aab00 better,,run 18 skipped,func_80BBB4CC 0.67 not found; EnTimeTag_Diary_Cutscene 0.66 (-0.02) not found; func_80B1202C 0.63 (-0.05) not found
-3991,00226120,280,256-1K,FUN_00226120,0,mm,src/code/sys_matrix.c,Matrix_RotateXF,336,ratio 0.51; calls __hardfp_cosf __hardfp_sinf; immediates 1 of 1,,run 18 skipped,Matrix_RotateXF 0.57 not found; Matrix_RotateZF 0.56 (-0.00) not found; Matrix_RotateYF 0.55 (-0.01) not found
-3992,001619a0,276,256-1K,UiLayout_Calc,0,,,,,,,run 21 skipped,
-3993,0051a6b4,144,64-256,,0,mm,src/overlays/actors/ovl_En_Dnp/z_en_dnp.c,func_80B3D3F8,116,runner-up: EnBjt_Talk logged as the wrong pairing; ratio 0.71; calls MsgEvent_RunScript SubS_SetOfferMode; 1 shared constants; immediates 5 of 8; counterpart placed elsewhere; counterpart fits 0052ba08 better,,run 11 skipped,EnBjt_Talk 0.86 not found; func_80B3D3F8 0.80 (-0.06) not found; func_80BC0EAC 0.67 (-0.19) not found
-3994,00480414,144,64-256,FUN_00480414,0,mm,src/overlays/actors/ovl_En_Wallmas/z_en_wallmas.c,EnWallmas_SetupReturnToCeiling,116,ratio 0.55; immediates 1 of 4,,run 18 skipped,EnWallmas_SetupReturnToCeiling 0.55 not found; EnWallmas_Cooldown 0.52 (-0.03) not found; EnWallmas_JumpToCeiling 0.52 (-0.03) not found
-3995,0051dd48,272,256-1K,,0,mm,src/overlays/actors/ovl_En_Ig/z_en_ig.c,func_80BF2BD4,216,ratio 0.72; calls Math_ApproachS Math_Vec3f_Copy Math_Vec3f_Yaw MsgEvent_RunScript; 1 shared constants; immediates 9 of 21; counterpart placed elsewhere,,run 18 skipped,func_80BF2BD4 0.90 not found; func_80AE6A64 0.86 (-0.04) not found; func_80BD3768 0.75 (-0.15) not found
-3996,001f1108,272,256-1K,,0,mm,src/code/z_room.c,Room_ProcessRoomRequest,216,ratio 0.66; calls func_80123140; immediates 10 of 15,,run 18 skipped,Room_ProcessRoomRequest 0.69 not found
-3997,0022d578,272,256-1K,FUN_0022d578,0,,,,,,,run 21 skipped,
-3998,005fa3f0,272,256-1K,Unk63C6A4_vfunc_1C,0,,,,,,,run 20 skipped,
-3999,00355f28,140,64-256,,0,mm,src/overlays/actors/ovl_En_Hg/z_en_hg.c,EnHg_HandleTatlDialog,104,runner-up: EnTrt_EndConversation logged as the wrong pairing; ratio 0.62; calls Message_GetState; immediates 2 of 6; counterpart fits 002661cc better,,run 14 skipped,EnTrt_EndConversation 0.70 not found; EnHg_HandleTatlDialog 0.65 (-0.05) not found; EnOsn_Talk 0.64 (-0.07) not found
-4000,00169074,140,64-256,FUN_00169074,0,,,,,,,run 21 skipped,
-4001,0017c69c,140,64-256,FUN_0017c69c,0,,,,,,,run 21 skipped,
-4002,003477e4,140,64-256,ObjSwitch_SetSwitchFlagState,0,,,,,,,run 20 skipped,
-4003,00519ed4,264,256-1K,EnInvadepohDemo_Ufo_Init,0,,,,,,,run 11 skipped,
-4004,0030009c,136,64-256,FUN_0030009c,0,,,,,,,run 21 skipped,
-4005,005dfc9c,136,64-256,FUN_005dfc9c,0,,,,,,,run 21 skipped,
-4006,0014f020,132,64-256,,0,mm,src/code/sched.c,Sched_SwapFramebuffer,172,ratio 0.42; immediates 6 of 11,,run 18 skipped,Sched_SwapFramebuffer 0.42 not found
-4007,002fdfbc,132,64-256,Boss01_SetupJump,0,,,,,,,run 20 skipped,
-4008,005f8834,132,64-256,Unk63C568_vfunc_1C,0,,,,,,,run 20 skipped,
-4009,005f9c0c,132,64-256,Unk63C644_vfunc_1C,0,,,,,,,run 20 skipped,
-4010,00494ffc,128,64-256,,0,mm,src/overlays/actors/ovl_En_Rz/z_en_rz.c,EnRz_ActorShadowFunc,204,ratio 0.58; calls ActorShadow_DrawCircle Math_Vec3f_Copy func_800B4AEC; immediates 0 of 1; counterpart fits 004728b8 better,,run 14 skipped,EnRz_ActorShadowFunc 0.67 not found
-4011,00194c48,128,64-256,,0,mm,src/code/z_skin_matrix.c,SkinMatrix_Clear,84,ratio 0.57; immediates 0 of 2,,run 18 skipped,SkinMatrix_Clear 0.57 not found
-4012,00228fcc,128,64-256,FUN_00228fcc,0,,,,,,,run 21 skipped,
-4013,004c50c0,120,64-256,,0,mm,src/code/z_msgevent.c,MsgEvent_CheckItemAction,172,ratio 0.71; calls Message_GetState; immediates 3 of 9,,run 3 skipped,MsgEvent_CheckItemAction 0.74 not found
-4014,002b7ef8,120,64-256,,0,mm,src/overlays/actors/ovl_En_Jgame_Tsn/z_en_jgame_tsn.c,EnJgameTsn_AfterReward,96,ratio 0.67; calls Actor_TalkOfferAccepted Message_StartTextbox; immediates 2 of 5; counterpart placed elsewhere,,run 18 skipped,EnJgameTsn_AfterReward 0.73 not found; EnBaba_GaveBlastMask 0.67 (-0.06) not found; func_80A6FEEC 0.66 (-0.07) not found
-4015,0030ec4c,120,64-256,,0,mm,src/overlays/actors/ovl_En_Hit_Tag/z_en_hit_tag.c,EnHitTag_Init,116,ratio 0.58; immediates 1 of 2; counterpart placed elsewhere,,run 18 skipped,EnHitTag_Init 0.58 not found; EnZov_PostLimbDraw 0.55 (-0.03) not found; EnHonotrap_FlameVanish 0.49 (-0.08) not found
-4016,00520ac8,120,64-256,,0,mm,src/overlays/actors/ovl_Dm_Tag/z_dm_tag.c,func_80C227E8,116,ratio 0.47; calls Player_SetCsActionWithHaltedActors; 1 shared constants; immediates 7 of 7,,run 20 skipped,func_80C227E8 0.53 not found
-4017,003eb4bc,120,64-256,,0,mm,src/overlays/actors/ovl_En_Gb2/z_en_gb2.c,func_80B0F728,140,ratio 0.43; immediates 1 of 7,,run 20 skipped,func_80B0F728 0.43 not found
-4018,0052ba08,116,64-256,,0,mm,src/overlays/actors/ovl_En_Dnp/z_en_dnp.c,func_80B3D3F8,116,ratio 0.83; calls MsgEvent_RunScript SubS_SetOfferMode; 1 shared constants; immediates 4 of 6; counterpart placed elsewhere,,run 18 skipped,func_80B3D3F8 0.92 not found; func_80A52FB8 0.79 (-0.13) not found; EnBjt_Talk 0.76 (-0.16) not found
-4019,0046e184,116,64-256,,0,mm,src/overlays/actors/ovl_En_Suttari/z_en_suttari.c,func_80BAD230,108,ratio 0.61; calls CutsceneManager_IsNext; immediates 1 of 6; counterpart placed elsewhere,,run 18 skipped,func_80BAD230 0.64 not found; func_80B161A0 0.63 (-0.01) not found; func_80B41858 0.62 (-0.02) not found
-4020,00255c4c,116,64-256,,0,mm,src/overlays/actors/ovl_En_Dekunuts/z_en_dekunuts.c,func_808BE358,120,ratio 0.54; calls Actor_PlaySfx; immediates 1 of 1; counterpart placed elsewhere,,run 18 skipped,func_808BE358 0.57 not found; EnBbfall_PlaySfx 0.57 (-0.00) not found; EnBigokuta_RiseOutOfWater 0.34 (-0.23) not found
-4021,00251cac,116,64-256,,0,mm,src/overlays/actors/ovl_En_Ma_Yto/z_en_ma_yto.c,EnMaYto_PostMilkRunGiveReward,144,ratio 0.49; immediates 1 of 8; counterpart placed elsewhere,,run 18 skipped,EnMaYto_PostMilkRunGiveReward 0.49 not found; EnMinifrog_Jump 0.41 (-0.08) not found
-4022,0057c3c0,116,64-256,func_8096EF98,0,,,,,,,run 20 skipped,
-4023,003ae740,112,64-256,,0,oot3d,src/game/actors/Bg_Spot01_Idomizu/z_bg_spot01_idomizu.cpp,BgSpot01Idomizu_Draw,120,ratio 0.59; immediates 3 of 8,,run 18 skipped,BgSpot01Idomizu_Draw 0.59 not found
-4024,00124df0,112,64-256,,0,mm,src/overlays/actors/ovl_En_Test3/z_en_test3.c,EnTest3_RecognizesLink,96,ratio 0.58; immediates 3 of 7,,run 18 skipped,EnTest3_RecognizesLink 0.58 not found; func_80A50E40 0.54 (-0.04) not found
-4025,005fd750,112,64-256,Unk63C814_vfunc_1C,0,mm,src/code/z_collision_check.c,CollisionCheck_Damage,100,ratio 0.57; immediates 3 of 6; counterpart placed elsewhere; counterpart fits 005fd7fc better,,run 21 skipped,CollisionCheck_Damage 0.57 not found
-4026,00467a08,112,64-256,,0,mm,src/overlays/actors/ovl_Bg_Haka_Tomb/z_bg_haka_tomb.c,BgHakaTomb_Init,76,ratio 0.55; immediates 2 of 5; counterpart placed elsewhere; counterpart fits 0048947c better,,run 11 skipped,BgHakaTomb_Init 0.55 not found; EnJso_Destroy 0.54 (-0.01) not found; EnFz_Destroy 0.52 (-0.04) not found
-4027,003f18f4,108,64-256,,0,mm,src/code/z_collision_check.c,Collider_ResetTrisAC,124,ratio 0.66; immediates 4 of 4,,run 18 skipped,Collider_ResetTrisAC 0.66 not found
-4028,001e1108,108,64-256,SfxStopMgr_Ctor,0,,,,,,,run 21 skipped,
-4029,00367e1c,108,64-256,func_80995A30,0,,,,,,,run 20 skipped,
-4030,005bfba4,108,64-256,FUN_005bfba4,0,,,,,,,run 21 skipped,
-4031,004f43b0,104,64-256,,0,mm,src/overlays/actors/ovl_Bg_Dblue_Balance/z_bg_dblue_balance.c,func_80B823B0,148,ratio 0.48; immediates 1 of 7,,run 18 skipped,func_80B823B0 0.48 not found
-4032,0060210c,104,64-256,Unk63CC7C_vfunc_1C,0,,,,,,,run 20 skipped,
-4033,002e9388,100,64-256,,0,mm,src/overlays/actors/ovl_En_Death/z_en_death.c,EnDeath_Destroy,100,ratio 0.80; immediates 0 of 3,,run 18 skipped,EnDeath_Destroy 0.80 not found; EnEgol_Destroy 0.66 (-0.14) not found; EnJso2_Destroy 0.63 (-0.17) not found
-4034,00556fb8,100,64-256,,0,mm,src/overlays/actors/ovl_En_Rat/z_en_rat.c,EnRat_SetupIdle,68,runner-up: EnPametfrog_SetupMeleeAttack logged as the wrong pairing; ratio 0.67; immediates 0 of 3,,run 20 skipped,EnPametfrog_SetupMeleeAttack 0.67 not found; EnRat_SetupIdle 0.67 (+0.00) not found; func_80A326F0 0.64 (-0.03) not found
-4035,004a3070,100,64-256,,0,mm,src/overlays/actors/ovl_Mir_Ray/z_mir_ray.c,MirRay_Destroy,84,ratio 0.57; calls Collider_DestroyJntSph LightContext_RemoveLight; immediates 0 of 3; counterpart fits 0036f170 better,,run 18 skipped,MirRay_Destroy 0.63 not found; ObjBoyo_Init 0.60 (-0.03) not found; EnPeehat_Destroy 0.58 (-0.04) not found
-4036,0013cb60,100,64-256,,0,mm,src/code/z_effect_soft_sprite_old_init.c,EffectSsGSpk_SpawnAccel,136,ratio 0.54; immediates 0 of 3,,run 18 skipped,EffectSsGSpk_SpawnAccel 0.54 not found; EffectSsGSpk_SpawnNoAccel 0.54 (+0.00) not found; Collider_SetQuadVertices 0.53 (-0.01) not found
-4037,001e0f84,100,64-256,FUN_001e0f84,0,,,,,,,run 21 skipped,
-4038,00329dfc,96,64-256,,0,mm,src/overlays/actors/ovl_Boss_Hakugin/z_boss_hakugin.c,BossHakugin_Destroy,140,ratio 0.71; calls Collider_DestroyJntSph; immediates 1 of 3,,run 18 skipped,BossHakugin_Destroy 0.74 not found
-4039,002fbbb0,96,64-256,,0,mm,src/overlays/actors/ovl_Obj_Swprize/z_obj_swprize.c,func_80C256AC,84,ratio 0.67; immediates 1 of 5; counterpart placed elsewhere; counterpart fits 00340c50 better,,run 18 skipped,func_80C256AC 0.67 not found; Boss01_Guard 0.65 (-0.02) not found; Boss01_Kick 0.64 (-0.03) not found
-4040,004f58c4,96,64-256,,0,mm,src/overlays/actors/ovl_En_Railgibud/z_en_railgibud.c,EnRailgibud_SetupWalkToPlayer,88,runner-up: EnOkuta_SetupFloat logged as the wrong pairing; ratio 0.65; immediates 1 of 4,,run 11 skipped,EnOkuta_SetupFloat 0.67 not found; EnRailgibud_SetupWalkToPlayer 0.65 (-0.01) not found; EnTalkGibud_SetupWalkToPlayer 0.65 (-0.01) not found
-4041,004eabec,96,64-256,,0,mm,src/overlays/actors/ovl_En_Railgibud/z_en_railgibud.c,EnRailgibud_SetupWalkToPlayer,88,runner-up: EnOkuta_SetupFloat logged as the wrong pairing; ratio 0.61; immediates 1 of 4; counterpart fits 004f58c4 better,,run 11 skipped,EnOkuta_SetupFloat 0.67 not found; EnRailgibud_SetupWalkToPlayer 0.61 (-0.06) not found; EnTalkGibud_SetupWalkToPlayer 0.61 (-0.06) not found
-4042,001c449c,96,64-256,FUN_001c449c,0,mm,src/code/z_fbdemo.c,TransitionTile_Destroy,104,ratio 0.60; immediates 3 of 6; counterpart fits 0014dacc better,,run 21 skipped,TransitionTile_Destroy 0.60 not found
-4043,003d6d7c,96,64-256,,0,mm,src/code/z_camera.c,Camera_AddQuake,84,ratio 0.49; immediates 1 of 3; counterpart placed elsewhere,,run 18 skipped,Camera_AddQuake 0.49 not found
-4044,005f5880,96,64-256,Unk63C3BC_vfunc_08,0,,,,,,,run 20 skipped,
-4045,004644c0,92,64-256,,0,mm,src/overlays/actors/ovl_En_Ani/z_en_ani.c,EnAni_DefaultBlink,80,ratio 0.88; immediates 5 of 5; counterpart placed elsewhere,,run 18 skipped,EnAni_DefaultBlink 0.88 not found; EnGiant_Update 0.81 (-0.08) not found; func_80C1D458 0.61 (-0.28) not found
-4046,0058da9c,92,64-256,,0,mm,src/overlays/actors/ovl_Demo_Effect/z_demo_effect.c,DemoEffect_WaitForObject,64,ratio 0.72; calls Object_IsLoaded; immediates 1 of 3,,run 2 skipped,DemoEffect_WaitForObject 0.75 not found; ItemEtcetera_WaitForObject 0.75 (+0.00) not found; EnSth2_Update 0.56 (-0.19) not found
-4047,00554fec,92,64-256,,0,mm,src/overlays/actors/ovl_En_Hint_Skb/z_en_hint_skb.c,func_80C204F0,60,runner-up: EnSyatekiWf_Howl logged as the wrong pairing; ratio 0.63; calls Item_DropCollectibleRandom; immediates 0 of 3; counterpart placed elsewhere; counterpart fits 00268d44 better,,run 9 skipped,EnSyatekiWf_Howl 0.78 not found; func_80C204F0 0.66 (-0.12) not found; EnScopecoin_CheckCollectible 0.63 (-0.15) not found
-4048,00227cb4,92,64-256,func_80169FDC,0,mm,src/code/z_play.c,func_80169F78,80,runner-up: func_80169FDC logged as the wrong pairing; ratio 0.60; 1 shared constants; immediates 5 of 7; counterpart fits 00190940 better,,run 2 skipped,func_80169FDC 0.91; func_80169F78 0.63 (-0.28) not found
-4049,003eb2e0,92,64-256,EnTimeTag_Diary_TeachEvanSongSnippets,0,,,,,,,run 20 skipped,
-4050,001c25fc,60,<64,,0,mm,src/overlays/actors/ovl_Obj_Grass/z_obj_grass.c,ObjGrass_Draw,44,ratio 0.77; immediates 0 of 1,,run 18 skipped,ObjGrass_Draw 0.77 not found; BgMbarChair_Init 0.71 (-0.05) not found; ObjVisiblock_Init 0.71 (-0.05) not found
-4051,002473ec,60,<64,,0,mm,src/overlays/actors/ovl_En_GirlA/z_en_girla.c,EnGirlA_CanBuyPotionGreen,56,runner-up: EnGirlA_CanBuyFairy logged as the wrong pairing; ratio 0.76; immediates 2 of 5,,run 6 skipped,EnGirlA_CanBuyFairy 0.76 not found; EnGirlA_CanBuyPotionGreen 0.76 (+0.00) not found; EnGirlA_CanBuyPotionRed 0.76 (+0.00) not found
-4052,0014056c,60,<64,,0,mm,src/overlays/actors/ovl_En_Pr/z_en_pr.c,func_80A32854,56,ratio 0.69; immediates 2 of 3; counterpart fits 001562f0 better,,run 18 skipped,func_80A32854 0.69 not found; EnKakasi_SetupDialogue 0.65 (-0.04) not found; EnDragon_SetupAttack 0.62 (-0.06) not found
-4053,0030c2e0,60,<64,,0,mm,src/overlays/actors/ovl_En_Dg/z_en_dg.c,EnDg_Talk,56,ratio 0.69; immediates 0 of 2,,run 18 skipped,EnDg_Talk 0.69 not found; EnRecepgirl_SetupWait 0.69 (-0.00) not found; EnTakaraya_SetupWait 0.69 (-0.00) not found
-4054,00300238,60,<64,,0,mm,src/overlays/actors/ovl_Oceff_Spot/z_oceff_spot.c,OceffSpot_Destroy,64,ratio 0.65; immediates 0 of 1; counterpart placed elsewhere,,run 18 skipped,OceffSpot_Destroy 0.65 not found; EnSi_Draw 0.64 (-0.00) not found; Environment_Draw 0.57 (-0.07) not found
-4055,00493f50,60,<64,,0,mm,src/overlays/actors/ovl_Obj_Kibako/z_obj_kibako.c,func_809262BC,56,runner-up: func_8096413C logged as the wrong pairing; ratio 0.62; immediates 0 of 2,,run 12 skipped,func_8096413C 0.93 not found; func_809262BC 0.62 (-0.31) not found
-4056,00110220,60,<64,FUN_00110220,0,,,,,,,run 21 skipped,
-4057,001d7400,60,<64,FUN_001d7400,0,,,,,,,run 21 skipped,
-4058,00224540,60,<64,FUN_00224540,0,,,,,,,run 21 skipped,
-4059,005c4f00,60,<64,FUN_005c4f00,0,,,,,,,run 21 skipped,
-4060,003b52f0,88,64-256,,0,mm,src/overlays/actors/ovl_En_Onpuman/z_en_onpuman.c,func_80B1217C,72,runner-up: EnOsn_Talk logged as the wrong pairing; ratio 0.85; calls Message_GetState Message_ShouldAdvance; immediates 1 of 3; counterpart fits 002661cc better,,run 9 skipped,EnOsn_Talk 0.74; func_80B1217C 0.91 (+0.17) not found; EnSob1_EndingInteraction 0.88 (+0.14) not found
-4061,003fd2f0,88,64-256,,0,mm,src/overlays/actors/ovl_En_Dodongo/z_en_dodongo.c,EnDodongo_Destroy,72,ratio 0.75; calls Effect_Destroy; immediates 0 of 2; counterpart placed elsewhere; counterpart fits 003f8b84 better,,run 18 skipped,EnDodongo_Destroy 0.78 not found; EnKaizoku_Destroy 0.73 (-0.05) not found; EnDinofos_Destroy 0.64 (-0.14) not found
-4062,003c88b0,88,64-256,,0,mm,src/code/z_fbdemo.c,TransitionTile_Destroy,104,ratio 0.67; immediates 3 of 6; counterpart fits 0014dacc better,,run 18 skipped,TransitionTile_Destroy 0.67 not found; Sched_SwapFramebufferImpl 0.60 (-0.06) not found; func_80BE895C 0.50 (-0.17) not found
-4063,00575728,88,64-256,,0,mm,src/overlays/actors/ovl_En_Floormas/z_en_floormas.c,func_808D2D30,64,ratio 0.63; immediates 1 of 3; counterpart placed elsewhere; counterpart fits 00341f54 better,,run 11 skipped,func_808D2D30 0.63 not found; EnBigokuta_RiseOutOfWater 0.60 (-0.04) not found; func_80B718C4 0.59 (-0.05) not found
-4064,001fe904,88,64-256,SkelAnime_DrawOpa,0,,,,,,,run 21 skipped,
-4065,005f0098,88,64-256,Unk63C168_vfunc_08,0,,,,,,,run 19 skipped,
-4066,005f3204,88,64-256,Unk63C1F8_vfunc_08,0,,,,,,,run 19 skipped,
-4067,005f34b4,88,64-256,Unk63C258_vfunc_08,0,,,,,,,run 19 skipped,
-4068,005f3dfc,88,64-256,Unk63C2B8_vfunc_08,0,,,,,,,run 20 skipped,
-4069,005f3f2c,88,64-256,Unk63C2F0_vfunc_08,0,,,,,,,run 20 skipped,
-4070,005f507c,88,64-256,Unk63C328_vfunc_08,0,,,,,,,run 20 skipped,
-4071,005f7d3c,88,64-256,Unk63C470_vfunc_08,0,,,,,,,run 20 skipped,
-4072,005f82f4,88,64-256,Unk63C4A4_vfunc_08,0,,,,,,,run 20 skipped,
-4073,005f8788,88,64-256,Unk63C538_vfunc_1C,0,,,,,,,run 20 skipped,
-4074,005fef8c,88,64-256,Unk63C974_vfunc_08,0,,,,,,,run 20 skipped,
-4075,003f11e8,56,<64,,0,mm,src/overlays/actors/ovl_Bg_Dblue_Movebg/z_bg_dblue_movebg.c,BgDblueMovebg_Destroy,60,ratio 0.90; calls DynaPoly_DeleteBgActor; immediates 0 of 2,,run 6 skipped,BgDblueMovebg_Destroy 0.93 not found
-4076,00260e78,56,<64,,0,mm,src/overlays/actors/ovl_En_Kakasi/z_en_kakasi.c,EnKakasi_ValidatePictograph,56,runner-up: EnBigokuta_ValidatePictograph logged as the wrong pairing; ratio 0.86; calls Snap_ValidatePictograph; immediates 1 of 3,,run 11 skipped,EnBigokuta_ValidatePictograph 0.89 not found; EnKakasi_ValidatePictograph 0.89 (+0.00) not found; EnDnq_ValidatePictograph 0.79 (-0.10) not found
-4077,00580a88,56,<64,,0,mm,src/overlays/actors/ovl_En_Mt_tag/z_en_mt_tag.c,EnMttag_ShowCantWinMessage,56,runner-up: func_80BD1BF0 logged as the wrong pairing; ratio 0.79; calls Player_SetCsActionWithHaltedActors; immediates 1 of 2; counterpart placed elsewhere,,run 9 skipped,func_80BD1BF0 0.92; EnMttag_ShowCantWinMessage 0.82 (-0.11) not found; BgIcefloe_Update 0.77 (-0.15) not found
-4078,0031b808,56,<64,,0,mm,src/overlays/actors/ovl_En_Am/z_en_am.c,EnAm_Destroy,40,ratio 0.75; immediates 0 of 2; counterpart fits 003c3e68 better,,run 18 skipped,EnAm_Destroy 0.75 not found; EnAni_Destroy 0.75 (+0.00) not found; EnBigokuta_Destroy 0.75 (+0.00) not found
-4079,00618f80,56,<64,,0,mm,src/overlays/actors/ovl_En_Kusa2/z_en_kusa2.c,func_80A5D754,52,ratio 0.74; immediates 1 of 1; counterpart fits 00109164 better,,run 9 skipped,func_80A5D754 0.74 not found
-4080,0061b2c4,56,<64,,0,mm,src/overlays/actors/ovl_En_Kusa2/z_en_kusa2.c,func_80A5D754,52,ratio 0.74; immediates 1 of 1; counterpart fits 00109164 better,,run 9 skipped,func_80A5D754 0.74 not found
-4081,0061b780,56,<64,,0,mm,src/overlays/actors/ovl_En_Kusa2/z_en_kusa2.c,func_80A5D754,52,ratio 0.74; immediates 1 of 1; counterpart fits 00109164 better,,run 9 skipped,func_80A5D754 0.74 not found
-4082,0048ffec,56,<64,EnDekubaba_SetupPrepareLunge,0,mm,src/overlays/actors/ovl_En_Po_Composer/z_en_po_composer.c,EnPoComposer_SetupCutscenePlayCurse,48,ratio 0.69; immediates 0 of 2; counterpart fits 003f88d0 better,,run 7 skipped,EnPoComposer_SetupCutscenePlayCurse 0.69 not found; EnPoComposer_SetupLowerArms 0.69 (+0.00) not found; EnPoComposer_SetupRoll 0.69 (+0.00) not found
-4083,00354144,56,<64,,0,mm,src/overlays/actors/ovl_En_Grasshopper/z_en_grasshopper.c,EnGrasshopper_Destroy,48,ratio 0.62; calls Collider_DestroyJntSph; immediates 1 of 1,,run 18 skipped,EnGrasshopper_Destroy 0.65 not found; EnNb_Destroy 0.61 (-0.04) not found; EnLiftNuts_Destroy 0.55 (-0.09) not found
-4084,00493988,56,<64,,0,mm,src/code/z_actor.c,Actor_OtherIsTargeted,44,ratio 0.64; immediates 2 of 4; counterpart placed elsewhere,,run 18 skipped,Actor_OtherIsTargeted 0.64 not found; func_80A68BA0 0.58 (-0.06) not found
-4085,004d06c0,56,<64,FUN_004d06c0,0,mm,src/overlays/gamestates/ovl_file_choose/z_file_nameset_NES.c,FileSelect_NameEntryWaitForFlashSave,48,ratio 0.62; immediates 1 of 2,,run 21 skipped,FileSelect_NameEntryWaitForFlashSave 0.62 not found; FileSelect_OptionsWaitForFlashSave 0.62 (+0.00) not found
-4086,00285694,56,<64,,0,mm,src/overlays/actors/ovl_En_Death/z_en_death.c,EnDeath_Dead,52,ratio 0.59; immediates 1 of 3; counterpart placed elsewhere,,run 18 skipped,EnDeath_Dead 0.59 not found; EnFirefly_SetupFlyAway 0.59 (+0.00) not found; EnKakasi_SetupIdleRisen 0.59 (+0.00) not found
-4087,00132dac,56,<64,,0,mm,src/overlays/actors/ovl_En_Ruppecrow/z_en_ruppecrow.c,EnRuppecrow_CanSpawnBlueRupees,68,ratio 0.58; immediates 5 of 7,,run 18 skipped,EnRuppecrow_CanSpawnBlueRupees 0.58 not found
-4088,00160e94,56,<64,,0,mm,src/code/z_play_hireso.c,BombersNotebook_Destroy,76,ratio 0.55; immediates 3 of 7; counterpart fits 003c6b5c better,,run 21 skipped,BombersNotebook_Destroy 0.55 not found; Actor_FreeOverlay 0.50 (-0.05) not found
-4089,00166d30,56,<64,FUN_00166d30,0,,,,,,,run 21 skipped,
-4090,005c4e84,56,<64,FUN_005c4e84,0,,,,,,,run 21 skipped,
-4091,004e21b4,84,64-256,,0,oot3d,src/game/actors/En_Vase/z_en_vase.cpp,EnVase_Draw,76,ratio 0.75; immediates 1 of 3; counterpart fits 004d6274 better,,run 18 skipped,EnVase_Draw 0.75 not found; ObjBombiwa_Draw 0.75 (+0.00) not found; BgGndNisekabe_Draw 0.64 (-0.11) not found
-4092,002d9bf0,84,64-256,,0,mm,src/overlays/actors/ovl_En_Wiz/z_en_wiz.c,EnWiz_Destroy,68,ratio 0.53; immediates 0 of 2; counterpart fits 004e8c40 better,,run 11 skipped,EnWiz_Destroy 0.53 not found
-4093,0060b5fc,84,64-256,,0,mm,src/overlays/actors/ovl_En_Fu/z_en_fu.c,func_80961D10,84,ratio 0.52; immediates 3 of 9,,run 12 skipped,func_80961D10 0.52 not found
-4094,0020a9dc,84,64-256,,0,,,,,,,run 21 skipped,
-4095,005c2620,84,64-256,FUN_005c2620,0,,,,,,,run 20 skipped,
-4096,003f8b84,80,64-256,,0,mm,src/overlays/actors/ovl_En_Dodongo/z_en_dodongo.c,EnDodongo_Destroy,72,ratio 0.84; calls Collider_DestroyJntSph Effect_Destroy; immediates 0 of 1; counterpart placed elsewhere,,run 18 skipped,EnDodongo_Destroy 0.90 not found; EnKaizoku_Destroy 0.85 (-0.05) not found; EnDinofos_Destroy 0.82 (-0.08) not found
-4097,002b5054,80,64-256,,0,mm,src/overlays/actors/ovl_En_Time_Tag/z_en_time_tag.c,EnTimeTag_SoaringEngraving_SubsequentInteraction,68,ratio 0.70; calls Message_GetState; immediates 1 of 2; counterpart fits 003c0ef8 better,,run 6 skipped,EnTimeTag_SoaringEngraving_SubsequentInteraction 0.73 not found; func_80B1217C 0.71 (-0.02) not found; EnTimeTag_KickOut_Transition 0.70 (-0.03) not found
-4098,00220288,80,64-256,,0,mm,src/code/z_skin_matrix.c,SkinMatrix_Vec3fToVec3s,52,runner-up: Collider_UpdateCylinder logged as the wrong pairing; ratio 0.73; immediates 0 of 1,,run 5 skipped,Collider_UpdateCylinder 0.73 not found; SkinMatrix_Vec3fToVec3s 0.73 (+0.00) not found; Map_SetAreaEntrypoint 0.72 (-0.01) not found
-4099,004d27c8,80,64-256,,0,mm,src/overlays/actors/ovl_Obj_Swprize/z_obj_swprize.c,func_80C2572C,64,ratio 0.72; immediates 1 of 2; counterpart placed elsewhere; counterpart fits 0033720c better,,run 11 skipped,func_80C2572C 0.72 not found; EnKarebaba_Dead 0.64 (-0.08) not found; EnPametfrog_RearOnSnapperWave 0.62 (-0.11) not found
-4100,001694e0,80,64-256,LayoutManager_Ctor,0,,,,,,,run 21 skipped,
-4101,00326b7c,52,<64,,0,mm,src/overlays/actors/ovl_En_Osn/z_en_osn.c,EnOsn_Destroy,36,ratio 0.82; immediates 0 of 1,,run 18 skipped,EnOsn_Destroy 0.82 not found; EnTrt_Destroy 0.82 (+0.00) not found; EnTrt2_Destroy 0.82 (+0.00) not found
-4102,005efd1c,52,<64,,0,mm,src/overlays/actors/ovl_En_Mt_tag/z_en_mt_tag.c,EnMttag_ShowCantWinMessage,56,ratio 0.81; immediates 0 of 2; counterpart placed elsewhere; counterpart fits 00580a88 better,,run 18 skipped,EnMttag_ShowCantWinMessage 0.81 not found; Skin_GetLimbPos 0.64 (-0.17) not found; EnRacedog_PostLimbDraw 0.60 (-0.21) not found
-4103,0046e5e4,52,<64,,0,mm,src/overlays/actors/ovl_Obj_Kzsaku/z_obj_kzsaku.c,func_80C08C84,48,runner-up: func_80C0AB14 logged as the wrong pairing; ratio 0.72; immediates 0 of 3,,run 6 skipped,func_80C0AB14 0.72 not found; func_80C08C84 0.72 (+0.00) not found
-4104,003c6b5c,52,<64,,0,mm,src/code/z_play_hireso.c,BombersNotebook_Destroy,76,ratio 0.62; immediates 2 of 7,,run 18 skipped,BombersNotebook_Destroy 0.62 not found
-4105,0020bba4,52,<64,FUN_0020bba4,0,,,,,,,run 21 skipped,
-4106,00240c0c,52,<64,FUN_00240c0c,0,,,,,,,run 21 skipped,
-4107,0025f5d4,52,<64,OceffSpot_End,0,,,,,,,run 20 skipped,
-4108,0043f6b4,52,<64,FUN_0043f6b4,0,,,,,,,run 21 skipped,
-4109,00126b3c,76,64-256,,0,mm,src/overlays/actors/ovl_En_Kusa2/z_en_kusa2.c,func_80A5D754,52,runner-up: CutsceneFlags_UnsetAll logged as the wrong pairing; ratio 0.75; immediates 1 of 1; counterpart fits 00109164 better,,run 6 skipped,CutsceneFlags_UnsetAll 0.75 not found; func_80A5D754 0.75 (+0.00) not found
-4110,0046baec,76,64-256,,0,mm,src/overlays/actors/ovl_En_Invadepoh_Demo/z_en_invadepoh_demo.c,EnInvadepohDemo_Romani_Init,72,runner-up: EnInvadepohDemo_Alien_Init logged as the wrong pairing; ratio 0.65; calls Actor_ProcessInitChain Object_GetSlot; immediates 0 of 2; counterpart placed elsewhere,,run 11 skipped,EnInvadepohDemo_Alien_Init 0.83 not found; EnInvadepohDemo_CowTail_Init 0.74 (-0.09) not found; EnInvadepohDemo_Romani_Init 0.71 (-0.12) not found
-4111,004cea7c,76,64-256,,0,mm,src/overlays/actors/ovl_Obj_Takaraya_Wall/z_obj_takaraya_wall.c,ObjTakarayaWall_Destroy,96,ratio 0.70; immediates 1 of 4,,run 18 skipped,ObjTakarayaWall_Destroy 0.70 not found
-4112,005e57b8,76,64-256,,0,mm,src/code/z_collision_check.c,Collider_SetQuadVertices,80,ratio 0.67; immediates 0 of 2; counterpart placed elsewhere,,run 21 skipped,Collider_SetQuadVertices 0.67 not found
-4113,0017d170,76,64-256,FUN_0017d170,0,,,,,,,run 21 skipped,
-4114,00603bc8,76,64-256,Unk63CF48_vfunc_1C,0,,,,,,,run 20 skipped,
-4115,0015aa60,48,<64,,0,mm,src/overlays/actors/ovl_Obj_Um/z_obj_um.c,func_80B79A24,32,runner-up: Actor_IsSmallChest logged as the wrong pairing; ratio 0.80; immediates 4 of 6; counterpart fits 00196c24 better,,run 5 skipped,Actor_IsSmallChest 0.83 not found; func_80B79A24 0.80 (-0.03) not found
-4116,0030c0f4,48,<64,,0,mm,src/overlays/actors/ovl_En_Floormas/z_en_floormas.c,func_808D0B08,52,ratio 0.80; immediates 0 of 1,,run 18 skipped,func_808D0B08 0.80 not found; func_808D0ECC 0.80 (+0.00) not found; func_80B2D5DC 0.80 (+0.00) not found
-4117,001cf004,48,<64,FUN_001cf004,0,mm,src/overlays/actors/ovl_En_Rd/z_en_rd.c,EnRd_ShouldNotDance,64,ratio 0.79; immediates 2 of 5,,run 18 skipped,EnRd_ShouldNotDance 0.79 not found; EnToto_HandleTalk_Event 0.77 (-0.02) not found; BgKin2Picture_IsSkulltulaCollected 0.70 (-0.09) not found
-4118,0015d274,48,<64,,0,mm,src/code/z_eventmgr.c,CutsceneManager_GetCutsceneEntryImpl,36,runner-up: CutsceneManager_GetCutsceneEntry logged as the wrong pairing; ratio 0.76; immediates 1 of 2; counterpart fits 0020f804 better,,run 6 skipped,CutsceneManager_GetCutsceneEntry 0.76 not found; CutsceneManager_GetCutsceneEntryImpl 0.76 (+0.00) not found; CutsceneManager_GetAdditionalCsId 0.64 (-0.12) not found
-4119,004c8438,48,<64,,0,mm,src/overlays/actors/ovl_En_Goroiwa/z_en_goroiwa.c,EnGoroiwa_Destroy,40,ratio 0.73; immediates 0 of 1,,run 18 skipped,EnGoroiwa_Destroy 0.73 not found; EnPp_Destroy 0.56 (-0.16) not found
-4120,003b31c0,48,<64,,0,mm,src/overlays/actors/ovl_En_Trt/z_en_trt.c,EnTrt_Init,36,ratio 0.67; calls Actor_ProcessInitChain; immediates 0 of 2,,run 18 skipped,EnTrt_Init 0.70 not found; EnPametfrog_ApplyStun 0.67 (-0.03) not found; BgIkninSusceil_Init 0.66 (-0.04) not found
-4121,00141adc,48,<64,,0,mm,src/code/z_kaleido_manager.c,KaleidoManager_ClearOvl,60,ratio 0.67; immediates 2 of 2,,run 18 skipped,KaleidoManager_ClearOvl 0.67 not found; func_80A32854 0.62 (-0.05) not found; EnDragon_SetupAttack 0.55 (-0.11) not found
-4122,0060a2f0,48,<64,,0,mm,src/overlays/actors/ovl_En_Gs/z_en_gs.c,func_80997A90,60,runner-up: Actor_IsSmallChest logged as the wrong pairing; ratio 0.59; immediates 1 of 8,,run 5 skipped,Actor_IsSmallChest 0.92 not found; func_80997A90 0.59 (-0.32) not found
-4123,001d5318,48,<64,Unk7CDB30_Ctor,0,,,,,,,run 21 skipped,
-4124,001d8820,48,<64,__aeabi_uidivmod,0,,,,,,,run 21 skipped,
-4125,00224424,48,<64,FUN_00224424,0,,,,,,,run 21 skipped,
-4126,00412618,48,<64,Audio_RestorePrevBgm,0,,,,,,,run 21 skipped,
-4127,0044dce4,72,64-256,,0,oot3d,src/game/actors/Obj_Kibako2/z_obj_kibako2.cpp,ObjKibako2_Destroy,64,ratio 0.76; calls DynaPoly_DeleteBgActor; immediates 1 of 3,,run 18 skipped,ObjKibako2_Destroy 0.79 not found; EnFamos_Destroy 0.77 (-0.02) not found; EnHorseLinkChild_Destroy 0.77 (-0.02) not found
-4128,00278f40,72,64-256,func_80C02704,0,mm,src/overlays/actors/ovl_En_Goroiwa/z_en_goroiwa.c,func_80941F10,60,ratio 0.73; immediates 2 of 3; counterpart placed elsewhere,,run 18 skipped,func_80941F10 0.73 not found; Actor1DA_Update 0.56 (-0.16) not found
-4129,0023bd34,72,64-256,,0,mm,src/overlays/actors/ovl_Boss_01/z_boss_01.c,Boss01_Stunned,76,ratio 0.65; immediates 1 of 2; counterpart placed elsewhere,,run 18 skipped,Boss01_Stunned 0.65 not found; EnKnight_LowSwingEnd 0.59 (-0.05) not found; BgInibsMovebg_Draw 0.56 (-0.08) not found
-4130,005a9430,72,64-256,FUN_005a9430,0,mm,src/overlays/actors/ovl_En_Baisen/z_en_baisen.c,func_80BE895C,88,ratio 0.50; immediates 2 of 4; counterpart fits 003c88b0 better,,run 21 skipped,func_80BE895C 0.50 not found
-4131,00260bbc,72,64-256,ObjUm_SetPlayerPosition,0,,,,,,,run 11 skipped 13,
-4132,005c5910,72,64-256,Unk63AB30_Ctor,0,,,,,,,run 21 skipped,
-4133,004e0834,68,64-256,,0,mm,src/overlays/actors/ovl_En_Syateki_Dekunuts/z_en_syateki_dekunuts.c,EnSyatekiDekunuts_WaitToStart,68,ratio 0.94; calls Actor_PlaySfx; immediates 1 of 3,,run 6 skipped,EnSyatekiDekunuts_WaitToStart 0.97 not found; func_80B2A01C 0.58 (-0.39) not found
-4134,0033720c,68,64-256,func_80A60CDC,0,mm,src/overlays/actors/ovl_Obj_Swprize/z_obj_swprize.c,func_80C2572C,64,ratio 0.85; immediates 2 of 2; counterpart placed elsewhere,,run 18 skipped,func_80C2572C 0.85 not found; func_80998704 0.71 (-0.14) not found; func_80B2E3B0 0.64 (-0.21) not found
-4135,00362258,68,64-256,,0,oot3d,src/game/actors/En_Kz/z_en_kz.cpp,EnKz_Destroy,64,ratio 0.79; immediates 0 of 1,,run 18 skipped,EnKz_Destroy 0.79 not found
-4136,002a2b04,68,64-256,,0,mm,src/overlays/actors/ovl_Obj_Moon_Stone/z_obj_moon_stone.c,func_80C0670C,44,ratio 0.71; calls Actor_TextboxIsClosing; immediates 1 of 4; counterpart placed elsewhere; counterpart fits 00465734 better,,run 18 skipped,func_80C0670C 0.74 not found; EnTsn_Seahorse_RemoveFromFishbowl 0.74 (-0.00) not found; func_80BD1C38 0.69 (-0.06) not found
-4137,00140d40,68,64-256,,0,mm,src/overlays/actors/ovl_Obj_Grass/z_obj_grass.c,ObjGrass_Draw,44,ratio 0.71; counterpart fits 001c25fc better,,run 17 skipped,ObjGrass_Draw 0.71 not found; BgMbarChair_Init 0.60 (-0.11) not found; ObjVisiblock_Init 0.60 (-0.11) not found
-4138,003a1934,68,64-256,,0,mm,src/overlays/actors/ovl_En_Rsn/z_en_rsn.c,EnRsn_Update,72,ratio 0.69; immediates 0 of 1,,run 18 skipped,EnRsn_Update 0.69 not found; ObjTakarayaWall_Update 0.67 (-0.02) not found; BossHakugin_UpdateStationaryCrushingRocks 0.62 (-0.06) not found
-4139,00140b60,68,64-256,,0,mm,src/overlays/actors/ovl_En_Tsn/z_en_tsn.c,EnTsn_Seahorse_RemoveFromFishbowl,56,ratio 0.65; immediates 1 of 2; counterpart placed elsewhere; counterpart fits 002a2b04 better,,run 18 skipped,EnTsn_Seahorse_RemoveFromFishbowl 0.65 not found; func_80C204F0 0.62 (-0.02) not found; EnHakurock_LargeStalactite_Wait 0.62 (-0.02) not found
-4140,001e0fe8,68,64-256,SeqPlayerMgr_Ctor,0,,,,,,,run 21 skipped,
-4141,003f88d0,44,<64,,0,mm,src/overlays/actors/ovl_Bg_Icefloe/z_bg_icefloe.c,func_80AC4CF0,40,ratio 0.86; calls Actor_PlaySfx; immediates 0 of 1,,run 18 skipped,func_80AC4CF0 0.89 not found; EnPoComposer_SetupRaiseArms 0.88 (-0.01) not found; func_80B145F4 0.88 (-0.01) not found
-4142,00413df4,44,<64,,0,mm,src/overlays/actors/ovl_En_Recepgirl/z_en_recepgirl.c,EnRecepgirl_SetupTalk,48,ratio 0.78; immediates 0 of 1,,run 18 skipped,EnRecepgirl_SetupTalk 0.78 not found; func_80877D50 0.74 (-0.05) not found; EnOkuta_SetupHide 0.74 (-0.05) not found
-4143,0031f030,44,<64,,0,mm,src/overlays/actors/ovl_En_Hgo/z_en_hgo.c,EnHgo_PostLimbDraw,36,ratio 0.60; immediates 0 of 1,,run 18 skipped,EnHgo_PostLimbDraw 0.60 not found
-4144,0059c03c,44,<64,,0,mm,src/overlays/actors/ovl_En_Tite/z_en_tite.c,func_80893ADC,36,ratio 0.60; immediates 2 of 4,,run 11 skipped,func_80893ADC 0.60 not found
-4145,00315444,44,<64,FUN_00315444,0,,,,,,,run 21 skipped,
-4146,00388c04,44,<64,Actor_ChangeAnimationByInfo,0,,,,,,,run 21 skipped,
-4147,003f0b08,64,64-256,,0,mm,src/overlays/actors/ovl_Arrow_Fire/z_arrow_fire.c,ArrowFire_Destroy,48,ratio 0.79; calls Magic_Reset; immediates 0 of 3,,run 18 skipped,ArrowFire_Destroy 0.82 not found
-4148,003fc7c8,64,64-256,EnIshi_DrawIshiObject,0,oot3d,src/game/actors/En_Vase/z_en_vase.cpp,EnVase_Draw,76,ratio 0.80; immediates 2 of 3; counterpart fits 004d6274 better,,run 11 skipped,EnVase_Draw 0.80 not found; ObjBombiwa_Draw 0.80 (+0.00) not found
-4149,004915bc,64,64-256,,0,mm,src/overlays/actors/ovl_En_Bomjima/z_en_bomjima.c,func_80BFF3F0,52,ratio 0.76; immediates 1 of 4,,run 11 skipped,func_80BFF3F0 0.76 not found; func_80893ED4 0.75 (-0.01) not found; func_808BD78C 0.74 (-0.02) not found
-4150,004afadc,64,64-256,,0,mm,src/overlays/actors/ovl_En_Bomjima/z_en_bomjima.c,func_80BFF3F0,52,ratio 0.76; immediates 0 of 4; counterpart fits 004915bc better,,run 11 skipped,func_80BFF3F0 0.76 not found; func_80893ED4 0.75 (-0.01) not found; func_808BD78C 0.74 (-0.02) not found
-4151,0029a37c,64,64-256,,0,mm,src/overlays/actors/ovl_Dm_Char06/z_dm_char06.c,DmChar06_Init,68,ratio 0.73; calls Actor_SetScale; immediates 0 of 2,,run 18 skipped,DmChar06_Init 0.76 not found; func_80C01FD4 0.67 (-0.09) not found; ObjGrassCarry_Init 0.59 (-0.17) not found
-4152,00545190,64,64-256,,0,mm,src/overlays/actors/ovl_En_Ge2/z_en_ge2.c,EnGe2_TurnToPlayerFast,48,ratio 0.71; calls Math_SmoothStepToS; immediates 0 of 3; counterpart placed elsewhere,,run 18 skipped,EnGe2_TurnToPlayerFast 0.74 not found; func_80AC0A7C 0.58 (-0.16) not found
-4153,00556680,64,64-256,,0,mm,src/overlays/actors/ovl_En_Am/z_en_am.c,func_808B04E4,40,ratio 0.62; immediates 0 of 4,,run 11 skipped,func_808B04E4 0.62 not found
-4154,005fcdd4,64,64-256,,0,mm,src/code/z_sram_NES.c,Sram_ResetSave,64,ratio 0.56; immediates 1 of 2,,run 18 skipped,Sram_ResetSave 0.56 not found
-4155,001b2574,64,64-256,FUN_001b2574,0,,,,,,,run 21 skipped,
-4156,005c4ebc,64,64-256,FUN_005c4ebc,0,,,,,,,run 21 skipped,
-4157,005fd898,40,<64,,0,mm,src/code/c_keyframe.c,FrameCtrl_Init,40,ratio 0.80; immediates 0 of 1; counterpart fits 00603b9c better,,run 18 skipped,FrameCtrl_Init 0.80 not found; FrameCtrl_Reset 0.80 (+0.00) not found; SkelCurve_Clear 0.73 (-0.07) not found
-4158,004c3cec,40,<64,,0,mm,src/overlays/actors/ovl_Dm_Hina/z_dm_hina.c,func_80A1F56C,52,runner-up: Actor_TextboxIsClosing logged as the wrong pairing; ratio 0.70; calls Message_GetState; immediates 1 of 3; counterpart placed elsewhere,,run 5 skipped,Actor_TextboxIsClosing 0.76 not found; func_80A1F56C 0.73 (-0.03) not found; func_808B9E94 0.73 (-0.03) not found
-4159,0017eafc,40,<64,LayoutDrawManager_Draw,0,,,,,,,run 21 skipped,
-4160,003c3e68,36,<64,,0,oot3d,src/game/actors/Bg_Hidan_Firewall/z_bg_hidan_firewall.cpp,BgHidanFirewall_Destroy,44,ratio 0.90; immediates 1 of 1; counterpart fits 003c9a6c better,,run 18 skipped,BgHidanFirewall_Destroy 0.90 not found; ObjBombiwa_Destroy 0.90 (+0.00) not found; EnAm_Destroy 0.84 (-0.06) not found
-4161,00123d14,36,<64,,0,mm,src/code/z_play.c,Play_InCsMode,40,ratio 0.74; immediates 3 of 3; counterpart placed elsewhere,,run 18 skipped,Play_InCsMode 0.74 not found
-4162,0060a6d4,36,<64,,0,mm,src/code/z_demo.c,Cutscene_IsPlaying,40,ratio 0.74; immediates 2 of 3; counterpart placed elsewhere,,run 6 skipped,Cutscene_IsPlaying 0.74 not found
-4163,003542f4,36,<64,,0,mm,src/overlays/actors/ovl_En_Minifrog/z_en_minifrog.c,EnMinifrog_Destroy,52,ratio 0.73; immediates 0 of 1,,run 18 skipped,EnMinifrog_Destroy 0.73 not found; EnRailgibud_Cutscene_Update 0.70 (-0.03) not found; EnGrasshopper_Destroy 0.60 (-0.13) not found
-4164,00318318,36,<64,,0,mm,src/overlays/actors/ovl_Bg_Dblue_Elevator/z_bg_dblue_elevator.c,BgDblueElevator_SetupPause,44,ratio 0.70; immediates 0 of 1,,run 6 skipped,BgDblueElevator_SetupPause 0.70 not found
-4165,003b2a70,36,<64,,0,mm,src/overlays/actors/ovl_En_Railgibud/z_en_railgibud.c,EnRailgibud_Cutscene_Update,44,runner-up: EnMinifrog_Destroy logged as the wrong pairing; ratio 0.70; counterpart placed elsewhere; counterpart fits 00299d84 better,,run 6 skipped,EnMinifrog_Destroy 0.73 not found; EnRailgibud_Cutscene_Update 0.70 (-0.03) not found; EnGrasshopper_Destroy 0.60 (-0.13) not found
-4166,00341cfc,36,<64,,0,mm,src/overlays/actors/ovl_Bg_F40_Block/z_bg_f40_block.c,func_80BC4530,48,runner-up: Actor_TextboxIsClosing logged as the wrong pairing; ratio 0.67; immediates 1 of 1; counterpart placed elsewhere; counterpart fits 002dc340 better,,run 5 skipped,Actor_TextboxIsClosing 0.79 not found; func_80BC4530 0.67 (-0.13) not found; func_80A1F56C 0.67 (-0.13) not found
-4167,001327f0,36,<64,,0,mm,src/overlays/actors/ovl_En_Floormas/z_en_floormas.c,func_808D0F14,40,ratio 0.63; immediates 1 of 2; counterpart fits 00252068 better,,run 21 skipped,func_808D0F14 0.63 not found; EnRd_Crouch 0.63 (+0.00) not found; func_80877D90 0.61 (-0.02) not found
-4168,001b654c,36,<64,FUN_001b654c,0,,,,,,,run 21 skipped,
-4169,003eb494,36,<64,func_80B943C0,0,,,,,,,run 20 skipped,
-4170,0015bb18,32,<64,,0,mm,src/code/z_skin.c,func_801382C4,32,ratio 1.00; counterpart fits 001376d0 better,,run 3 skipped,func_801382C4 1.00 not found; VisFbuf_SetBgGeneral 1.00 (+0.00) not found
-4171,00134d78,32,<64,,0,mm,src/overlays/actors/ovl_Obj_Um/z_obj_um.c,ObjUm_DefaultAnim,32,ratio 0.88; immediates 0 of 1,,run 18 skipped,ObjUm_DefaultAnim 0.88 not found
-4172,00196c24,32,<64,,0,mm,src/code/z_actor.c,Actor_IsSmallChest,48,runner-up: func_80B79A24 logged as the wrong pairing; ratio 0.80; immediates 2 of 7; counterpart placed elsewhere; counterpart fits 0060a2f0 better,,run 3 skipped,func_80B79A24 1.00; Actor_IsSmallChest 0.80 (-0.20) not found; func_800B7128 0.67 (-0.33) not found
-4173,00115898,32,<64,,0,mm,src/code/z_env_flags.c,CutsceneFlags_UnsetAll,52,runner-up: func_80867BDC logged as the wrong pairing; ratio 0.76; immediates 1 of 1; counterpart placed elsewhere; counterpart fits 005f3350 better,,run 6 skipped,func_80867BDC 0.82; CutsceneFlags_UnsetAll 0.76 (-0.06) not found; func_80A5D754 0.76 (-0.06) not found
-4174,00618a28,32,<64,,0,mm,src/code/c_keyframe.c,FrameCtrl_Init,40,ratio 0.67; immediates 0 of 1; counterpart fits 00603b9c better,,run 18 skipped,FrameCtrl_Init 0.67 not found; FrameCtrl_Reset 0.67 (+0.00) not found; CollisionCheck_ResetDamage 0.63 (-0.04) not found
-4175,003e3fac,2720,1K-4K,,0,mm,src/code/z_camera.c,Camera_Normal1,4024,runner-up: Camera_Jump3 logged as the wrong pairing; ratio 0.20; calls Camera_CalcAtDefault Camera_CalcAtForScreen Camera_CalcDefaultPitch Camera_GetFocalActorHeight; immediates 47 of 90; counterpart fits 00448140 better,CopyF32: core-copy,run 9 skipped,Camera_Jump3 1.09; Camera_Normal1 0.47 (-0.62) not found; Camera_Normal3 0.43 (-0.66) not found
-4176,003ff220,2416,1K-4K,EnOkuta_Update,0,,,,,,CopyF32: core-copy,run 11 skipped,
-4177,005f1864,2384,1K-4K,Unk63C168_vfunc_1C,0,,,,,,,run 19 skipped,
-4178,003d6334,2344,1K-4K,,0,mm,src/overlays/actors/ovl_En_Tite/z_en_tite.c,func_80895FF8,1476,ratio 0.39; calls Actor_ApplyDamage Actor_PlaySfx Actor_SetColorFilter Actor_SetDropFlag; immediates 57 of 104,CopyF32: core-copy,run 11 skipped,func_80895FF8 0.66 not found
-4179,002e5374,2200,1K-4K,,0,mm,src/overlays/actors/ovl_En_Ot/z_en_ot.c,EnOt_Init,1572,ratio 0.52; calls ActorShape_Init Actor_Kill Actor_PlaySfx Actor_ProcessInitChain; immediates 44 of 72,,run 12 skipped,EnOt_Init 0.88 not found
-4180,005f6460,1768,1K-4K,Unk63C3BC_vfunc_1C,0,,,,,,,run 20 skipped,
-4181,00579990,1676,1K-4K,ObjGrassCarry_Fall,0,,,,,,CopyF32: core-copy,run 11 skipped 251,
-4182,005f44b4,1512,1K-4K,Unk63C2F0_vfunc_1C,0,,,,,,,run 20 skipped,
-4183,0047ef50,1108,1K-4K,EnKarebaba_Draw,0,,,,,,CopyF32: core-copy,run 11 skipped,
-4184,003510ac,1056,1K-4K,,0,mm,src/overlays/actors/ovl_En_Peehat/z_en_peehat.c,func_8089874C,1084,ratio 0.21; calls Actor_ApplyDamage Actor_PlaySfx Actor_SetColorFilter Actor_SetDropFlag; immediates 18 of 51; counterpart fits 0047aaa4 better,,run 11 skipped,func_8089874C 0.39 not found
-4185,004e5b30,660,256-1K,ObjKendoKanban_SetupTumble,1,mm,src/overlays/actors/ovl_Obj_Kendo_Kanban/z_obj_kendo_kanban.c,ObjKendoKanban_SetupTumble,656,ratio 0.45; same name; calls Actor_SpawnAsChild; immediates 11 of 13,compiler: struct-vfp,,ObjKendoKanban_SetupTumble 0.48
-4186,00368e44,600,256-1K,,1,mm,src/overlays/actors/ovl_En_Test/z_en_test.c,EnTest_Init,424,ratio 0.64; calls Actor_Kill Actor_SetScale func_800C0094; immediates 6 of 11,compiler: struct-vfp,,EnTest_Init 0.73
-4187,005453d0,568,256-1K,,1,mm,src/code/z_camera.c,func_800CC260,504,ratio 0.55; calls BgCheck_CameraLineTest1 CollisionCheck_LineOCCheck OLib_AddVecGeoToVec3f Rand_ZeroOne; immediates 8 of 10,compiler: core-copy int-vfp,,func_800CC260 0.67
-4188,001cf064,476,256-1K,,1,mm,src/code/z_bgcheck.c,BgCheck_CheckLineAgainstDyna,476,ratio 0.79; calls Math3D_LineVsSph; immediates 18 of 18,compiler: int-vfp,,BgCheck_CheckLineAgainstDyna 0.82
-4189,001f2cf4,368,256-1K,Actor_SpawnFloorDustRing,1,mm,src/code/z_actor.c,Actor_SpawnFloorDustRing,352,ratio 0.80; same name; calls Math_CosF Math_SinF Rand_ZeroOne func_800B1210; immediates 7 of 7,compiler: int-vfp,,Actor_SpawnFloorDustRing 0.92
-4190,004e1994,188,64-256,func_800B3030,1,mm,src/code/z_effect_soft_sprite_old_init.c,func_800B3030,180,ratio 0.83; same name; calls EffectSs_Spawn Math_Vec3f_Copy; immediates 2 of 3,compiler: int-vfp,,func_800B3030 0.89; EffectSsEnIce_SpawnFlying 0.47 (-0.41) not found
-4191,003f3338,188,64-256,FUN_003f3338,1,mm,src/code/z_effect_soft_sprite_old_init.c,EffectSsKakera_Spawn,172,ratio 0.62; calls EffectSs_Spawn Math_Vec3f_Copy; immediates 2 of 3,compiler: int-vfp,,EffectSsKakera_Spawn 0.68; EffectSsFireTail_Spawn 0.52 (-0.16) not found; EffectSsDust_Spawn 0.49 (-0.19) not found
-4192,0037925c,356,256-1K,,1,mm,src/overlays/actors/ovl_En_Syateki_Man/z_en_syateki_man.c,EnSyatekiMan_Town_MovePlayerAndSayHighScore,304,ratio 0.67; calls Actor_SetControlStickData Math_Vec3f_DistXZ Math_Vec3f_Yaw Message_StartTextbox; immediates 7 of 8,compiler: struct-vfp,,EnSyatekiMan_Town_MovePlayerAndSayHighScore 0.79; EnSyatekiMan_Swamp_MovePlayerAndExplainRules 0.64 (-0.15) not found
-4193,0038e438,172,64-256,EffectSsKakera_Spawn,1,mm,src/code/z_effect_soft_sprite_old_init.c,EffectSsKakera_Spawn,172,ratio 0.51; same name; calls EffectSs_Spawn Math_Vec3f_Copy; immediates 2 of 2; counterpart fits 003f3338 better,compiler: int-vfp,,EffectSsKakera_Spawn 0.57; EffectSsIcePiece_Spawn 0.60 (+0.03) not found; EffectSsDFire_Spawn 0.57 (-0.00) not found
-4194,001ebeb0,296,256-1K,EffectSsHahen_SpawnBurst,1,mm,src/code/z_effect_soft_sprite_old_init.c,EffectSsHahen_SpawnBurst,300,ratio 0.83; same name; calls EffectSs_Spawn Math_Vec3f_Copy Rand_ZeroOne; immediates 5 of 5,compiler: int-vfp,,EffectSsHahen_SpawnBurst 0.92
-4195,002bee08,280,256-1K,func_800BBFB0,1,mm,src/code/z_actor.c,func_800BBFB0,272,ratio 0.70; same name; calls Rand_ZeroOne func_800B1210; immediates 5 of 5,compiler: int-vfp,,func_800BBFB0 0.76; EnRailgibud_SpawnDust 0.65 (-0.11)
-4196,0049a5b4,144,64-256,EffectSsEnIce_Spawn,1,mm,src/code/z_effect_soft_sprite_old_init.c,EffectSsEnIce_Spawn,144,ratio 0.86; same name; calls Color_RGBA8_Copy EffectSs_Spawn Math_Vec3f_Copy; immediates 3 of 3,compiler: int-vfp,,EffectSsEnIce_Spawn 0.95; EffectSsFireTail_Spawn 0.76 (-0.19); EffectSsGSpk_SpawnSmall 0.75 (-0.20)
-4197,003f3230,264,256-1K,,1,mm,src/code/z_eff_tire_mark.c,EffectTireMark_Update,264,ratio 0.91; immediates 10 of 10,compiler: struct-vfp,,EffectTireMark_Update 0.91
-4198,00516990,124,64-256,BgCheck_EntityLineTest3,1,mm,src/code/z_bgcheck.c,BgCheck_EntityLineTest3,120,ratio 0.69; same name; immediates 12 of 12,compiler: int-vfp,,BgCheck_EntityLineTest3 0.69; BgCheck_AnyLineTest2 0.67 (-0.02) not found
-4199,003c5c34,48,<64,Collider_InitAndSetTris,1,mm,src/code/z_collision_check.c,Collider_InitAndSetTris,48,ratio 0.58; same name; calls Collider_SetTris; immediates 2 of 2,compiler: struct-vfp int-vfp,,Collider_InitAndSetTris 0.61
-4200,0041b978,48,<64,Collider_InitAndSetJntSph,1,mm,src/code/z_collision_check.c,Collider_InitAndSetJntSph,48,ratio 0.58; same name; calls Collider_SetJntSph; immediates 2 of 2,compiler: struct-vfp int-vfp,,Collider_InitAndSetJntSph 0.61
-4201,003083d0,1952,1K-4K,,1,mm,src/overlays/actors/ovl_Boss_01/z_boss_01.c,Boss01_IntroCutscene,1808,ratio 0.59; calls Actor_PlaySfx Audio_PlaySfx Boss01_SetupWait Boss01_SpawnDustAtFeet; immediates 41 of 65,compiler: core-copy struct-vfp,,Boss01_IntroCutscene 1.07; Boss01_DeathCutscene 0.57 (-0.51) not found
-4202,0022c36c,1356,1K-4K,,1,mm,src/code/z_bgcheck.c,BgCheck_CheckLineImpl,1472,ratio 0.70; calls BgCheck_CheckLineAgainstSSList BgCheck_GetStaticLookupIndicesFromPos BgCheck_PosInStaticBoundingBox Math3D_Vec3fDistSq; immediates 26 of 37,compiler: core-copy int-vfp,,BgCheck_CheckLineImpl 0.82
-4203,005d7bc0,776,256-1K,FUN_005d7bc0,0,,,,,,compiler: struct-vfp,,
-4204,0011f4e4,628,256-1K,HomeSign_MakeQuad,0,,,,,,compiler: struct-vfp,,
-4205,001d7194,620,256-1K,FUN_001d7194,0,,,,,,compiler: struct-vfp,,
-4206,005f80a0,528,256-1K,Unk63C470_vfunc_1C,0,,,,,,compiler: struct-vfp,,
-4207,001406cc,232,64-256,Texture_Load,0,,,,,,compiler: struct-vfp,,
-4208,001073a0,432,256-1K,,0,,,,,,compiler: struct-vfp,,
-4209,001c0fb0,224,64-256,ScheduleData_Event,0,mm,src/code/z_sub_s.c,SubS_StartCutscene,196,ratio 0.42; immediates 5 of 13; counterpart placed elsewhere; counterpart fits 005d6b4c better,compiler: int-vfp,,SubS_StartCutscene 0.42 not found
-4210,005a45ac,424,256-1K,,0,,,,,,compiler: int-vfp,,
-4211,0020d5ec,208,64-256,Collider_InitAndSetCylinder,0,mm,src/code/z_collision_check.c,Collider_InitAndSetQuad,252,ratio 0.73; immediates 0 of 1,compiler: struct-vfp,,Collider_InitAndSetQuad 0.73 not found
-4212,002f6234,200,64-256,EnKaizoku_ChangeAnim,0,,,,,,compiler: struct-vfp,,
-4213,00228c84,380,256-1K,,0,,,,,,compiler: int-vfp,,
-4214,00222064,196,64-256,FUN_00222064,0,,,,,,compiler: int-vfp,,
-4215,004e7848,196,64-256,FUN_004e7848,0,,,,,,compiler: int-vfp,,
-4216,00228e00,340,256-1K,,0,,,,,,compiler: int-vfp,,
-4217,005c5a30,340,256-1K,FUN_005c5a30,0,,,,,,compiler: int-vfp,,
-4218,005efd54,308,256-1K,,0,,,,,,compiler: int-vfp,,
-4219,005efe88,308,256-1K,,0,,,,,,compiler: int-vfp,,
-4220,005c3890,160,64-256,,0,,,,,,compiler: int-vfp,,
-4221,005ff070,160,64-256,Unk63C974_vfunc_10,0,,,,,,compiler: int-vfp,,
-4222,00169170,300,256-1K,UiWidget_SetMessage,0,,,,,,compiler: int-vfp,,
-4223,00476468,292,256-1K,,0,,,,,,compiler: struct-vfp,,
-4224,005f9cd8,284,256-1K,Unk63C674_vfunc_1C,0,,,,,,compiler: struct-vfp,,
-4225,0051445c,140,64-256,,0,mm,src/code/z_bgcheck.c,BgCheck_AnyLineTest2,128,ratio 0.69; immediates 11 of 12; counterpart fits 001c003c better,compiler: int-vfp,,BgCheck_AnyLineTest2 0.69 not found; BgCheck_AnyLineTest3 0.69 (+0.00) not found; BgCheck_CameraLineTest1 0.69 (+0.00) not found
-4226,00600bec,140,64-256,Unk63CAA0_vfunc_08,0,,,,,,compiler: struct-vfp,,
-4227,002377e4,132,64-256,,0,mm,src/code/z_bgcheck.c,BgCheck_EntityLineTest2,128,ratio 0.68; immediates 12 of 12; counterpart fits 001c003c better,compiler: int-vfp,,BgCheck_EntityLineTest2 0.68 not found; BgCheck_EntityLineTest3 0.67 (-0.01) not found
-4228,0046bf14,120,64-256,FUN_0046bf14,0,,,,,,compiler: int-vfp,,
-4229,004c3b88,120,64-256,FUN_004c3b88,0,,,,,,compiler: int-vfp,,
-4230,005c5810,112,64-256,FUN_005c5810,0,,,,,,compiler: int-vfp,,
-4231,0020d6c4,92,64-256,Collider_InitAndSetQuad,0,,,,,,compiler: struct-vfp,,
-4232,0022053c,56,<64,Actor_Spawn,0,,,,,,compiler: struct-vfp,,
-4233,00513d28,76,64-256,FUN_00513d28,0,,,,,,compiler: struct-vfp,,
-4234,002a2a28,44,<64,,0,mm,src/code/PreRender.c,func_80170200,40,ratio 0.76; immediates 0 of 1,compiler: struct-vfp,,func_80170200 0.76 not found; PreRender_SaveFramebuffer 0.62 (-0.15) not found
-4235,001fe8a0,32,<64,FUN_001fe8a0,0,,,,,,compiler: struct-vfp,,
-4236,005f9cb8,32,<64,Unk63C674_vfunc_08,0,,,,,,compiler: struct-vfp,,
-4237,00306b6c,6244,>4K,,0,mm,src/overlays/actors/ovl_En_Knight/z_en_knight.c,EnKnight_IntroCutscene,4920,ratio 0.40; calls Actor_PlaySfx Animation_MorphToLoop CutsceneManager_GetCurrentCsId Cutscene_StartManual; immediates 81 of 130,compiler: struct-vfp,,EnKnight_IntroCutscene 0.97 not found
-4238,002541a0,3008,1K-4K,,0,mm,src/overlays/actors/ovl_Boss_03/z_boss_03.c,Boss03_IntroCutscene,2968,ratio 0.28; calls Actor_MoveWithGravity Actor_PlaySfx Cutscene_StartManual Math_ApproachF; immediates 45 of 87,compiler: core-copy struct-vfp,,Boss03_IntroCutscene 0.76 not found
-4239,001fdc20,3000,1K-4K,Unk7CE458_PlaySfx,0,,,,,,compiler: struct-vfp,,
-4240,0015e9ec,2832,1K-4K,Play_Draw,0,,,,,,compiler: core-copy struct-vfp,,
-4241,00106750,2584,1K-4K,Graph_DrawFrame,0,,,,,,compiler: struct-vfp,,
-4242,0018f32c,2272,1K-4K,Target_Draw,0,,,,,,compiler: core-copy struct-vfp,,
-4243,004ddbb8,1752,1K-4K,,0,mm,src/code/z_bgcheck.c,BgCheck_CheckLineImpl,1472,ratio 0.69; calls BgCheck_GetStaticLookupIndicesFromPos BgCheck_PosInStaticBoundingBox Math3D_Vec3fDistSq; immediates 36 of 37; counterpart fits 0022c36c better,compiler: core-copy int-vfp,,BgCheck_CheckLineImpl 0.78 not found
-4244,0018fda8,1752,1K-4K,,0,,,,,,compiler: struct-vfp,,
-4245,002e005c,1376,1K-4K,,0,mm,src/overlays/actors/ovl_En_In/z_en_in.c,EnIn_Init,1028,ratio 0.50; calls ActorShape_Init Actor_ProcessInitChain Actor_SetScale Actor_Spawn; immediates 45 of 66,compiler: struct-vfp,,EnIn_Init 0.83 not found
-4246,003e820c,1224,1K-4K,,0,mm,src/overlays/actors/ovl_Boss_Hakugin/z_boss_hakugin.c,BossHakugin_IntroCutsceneWakeUp,796,ratio 0.45; calls Actor_PlaySfx Audio_PlaySfx_AtPos BossHakugin_UpdateSubCam Math_Atan2S_XY; immediates 28 of 48,compiler: core-copy struct-vfp,,BossHakugin_IntroCutsceneWakeUp 0.66 not found
-4247,0038d1b0,1164,1K-4K,,0,mm,src/overlays/actors/ovl_Dm_Stk/z_dm_stk.c,DmStk_Update,744,ratio 0.52; calls Actor_OcarinaInteractionAccepted Actor_OfferOcarinaInteraction Actor_SetFocus Collider_UpdateCylinder; immediates 37 of 66,compiler: struct-vfp,,DmStk_Update 0.85 not found
-4248,005a49e4,1140,1K-4K,CommonData_Copy,0,,,,,,compiler: struct-vfp,,
-4249,002d8f58,156,64-256,Collider_SetCylinderType1,1,mm,src/code/z_collision_check.c,Collider_SetCylinderType1,172,ratio 0.88; same name; immediates 2 of 2,compiler: struct-vfp,run 5 near_miss 7,Collider_SetCylinderType1 0.88; Collider_SetQuadType1 0.69 (-0.19) not found; Collider_SetCylinder 0.66 (-0.22) not found
-4250,002d8ff4,156,64-256,Collider_SetCylinder,1,mm,src/code/z_collision_check.c,Collider_SetCylinder,172,ratio 0.88; same name; immediates 1 of 1,compiler: struct-vfp,run 5 near_miss 5,Collider_SetCylinder 0.88; Collider_SetQuad 0.83 (-0.05); Collider_SetQuadType1 0.76 (-0.12)
-4251,00161ab4,184,64-256,Unk63AB30_vfunc_10,0,,,,,,compiler: int-vfp,run 19 near_miss 12,
-4252,005fd538,32,<64,Unk63C814_vfunc_08,0,,,,,,compiler: struct-vfp,run 19 near_miss 8,
-4253,0042dacc,612,256-1K,EnMaruta_SetupRecoilAfterCut,1,mm,src/overlays/actors/ovl_En_Maruta/z_en_maruta.c,EnMaruta_SetupRecoilAfterCut,616,ratio 0.57; same name; calls Rand_Next; immediates 12 of 15,compiler: struct-vfp,run 21 skipped,EnMaruta_SetupRecoilAfterCut 0.60
-4254,002b4c70,192,64-256,Collider_SetSphere,1,mm,src/code/z_collision_check.c,Collider_SetSphere,196,ratio 0.87; same name; immediates 1 of 1,compiler: struct-vfp,run 19 skipped,Collider_SetSphere 0.87; Collider_SetCylinder 0.79 (-0.07) not found; Collider_SetQuad 0.73 (-0.14) not found
-4255,0034fde4,184,64-256,EffectSsDeadDd_Spawn,1,mm,src/code/z_effect_soft_sprite_old_init.c,EffectSsDeadDd_Spawn,168,ratio 0.82; same name; calls EffectSs_Spawn Math_Vec3f_Copy; immediates 3 of 3,compiler: int-vfp,run 19 skipped,EffectSsDeadDd_Spawn 0.88; EffectSsDeadDb_Spawn 0.64 (-0.24) not found
-4256,0031b3a0,172,64-256,EffectSsDeadDb_Spawn,1,mm,src/code/z_effect_soft_sprite_old_init.c,EffectSsDeadDb_Spawn,160,ratio 0.89; same name; calls EffectSs_Spawn Math_Vec3f_Copy; immediates 2 of 2,compiler: int-vfp,run 19 skipped,EffectSsDeadDb_Spawn 0.95
-4257,002b4d30,260,256-1K,Collider_InitAndSetSphere,1,mm,src/code/z_collision_check.c,Collider_InitAndSetSphere,252,ratio 0.75; same name; immediates 1 of 1,compiler: struct-vfp,run 5 skipped,Collider_InitAndSetSphere 0.75; Collider_InitAndSetCylinder 0.67 (-0.08) not found
-4258,001c003c,132,64-256,BgCheck_CameraLineTest1,1,mm,src/code/z_bgcheck.c,BgCheck_AnyLineTest2,128,ratio 0.77; immediates 11 of 12,compiler: int-vfp,run 5 blocked,BgCheck_AnyLineTest2 0.77; BgCheck_AnyLineTest3 0.71 (-0.06); BgCheck_CameraLineTest1 0.71 (-0.06)
-4259,00231c2c,132,64-256,BgCheck_EntityLineTest1,1,mm,src/code/z_bgcheck.c,BgCheck_EntityLineTest1,128,ratio 0.71; same name; immediates 12 of 12; counterpart fits 001c003c better,compiler: int-vfp,run 5 blocked,BgCheck_EntityLineTest1 0.71; BgCheck_AnyLineTest2 0.77 (+0.06) not found; BgCheck_AnyLineTest3 0.71 (+0.00) not found
-4260,001e63d0,124,64-256,EffectSsHahen_Spawn,1,mm,src/code/z_effect_soft_sprite_old_init.c,EffectSsHahen_Spawn,112,ratio 0.85; same name; calls EffectSs_Spawn Math_Vec3f_Copy; immediates 2 of 2,compiler: int-vfp,run 5 blocked,EffectSsHahen_Spawn 0.91; func_800B31BC 0.63 (-0.28); EffectSsLightning_Spawn 0.89 (-0.02) not found
-4261,004c0d10,92,64-256,,1,mm,src/code/z_bgcheck.c,BgCheck_AnyLineTest1,96,ratio 0.81; immediates 5 of 5,compiler: int-vfp,run 5 blocked,BgCheck_AnyLineTest1 0.81; BgCheck_AnyLineTest2 0.58 (-0.23) not found; BgCheck_AnyLineTest3 0.58 (-0.23) not found
-4262,0020d5c8,32,<64,Collider_InitJntSph,1,mm,src/code/z_collision_check.c,Collider_InitJntSph,40,ratio 0.56; same name; immediates 2 of 2,compiler: struct-vfp,run 20 skipped,Collider_InitJntSph 0.56
-4263,00296a30,32,<64,Collider_InitTris,1,mm,src/code/z_collision_check.c,Collider_InitTris,40,ratio 0.56; same name; immediates 2 of 2,compiler: struct-vfp,run 20 skipped,Collider_InitTris 0.56
-4264,00602174,592,256-1K,Unk63CC7C_vfunc_10,0,,,,,,compiler: int-vfp,run 20 skipped,
-4265,005f5108,220,64-256,Unk63C328_vfunc_14,0,,,,,,compiler: int-vfp,run 20 skipped,
-4266,005f7dd8,168,64-256,Unk63C470_vfunc_14,0,,,,,,compiler: int-vfp,run 20 skipped,
-4267,005f0970,264,256-1K,Unk63C168_vfunc_14,0,,,,,,compiler: int-vfp,run 19 skipped,
-4268,00221edc,256,256-1K,,0,mm,src/code/z_collision_check.c,CollisionCheck_LineOCCheck,192,runner-up: CollisionCheck_LineOC logged as the wrong pairing; ratio 0.70; immediates 5 of 8; counterpart placed elsewhere; counterpart fits 004f8afc better,compiler: int-vfp,run 5 skipped,CollisionCheck_LineOC 0.79; CollisionCheck_LineOCCheck 0.70 (-0.09) not found
-4269,00222578,132,64-256,,0,mm,src/code/z_bgcheck.c,BgCheck_AnyLineTest2,128,ratio 0.77; immediates 11 of 12; counterpart fits 001c003c better,compiler: int-vfp,run 5 blocked,BgCheck_AnyLineTest2 0.77 not found; BgCheck_AnyLineTest3 0.71 (-0.06) not found; BgCheck_CameraLineTest1 0.71 (-0.06) not found
-4270,0050ae88,132,64-256,,0,mm,src/code/z_bgcheck.c,BgCheck_AnyLineTest2,128,ratio 0.77; immediates 11 of 11; counterpart fits 001c003c better,compiler: int-vfp,run 5 blocked,BgCheck_AnyLineTest2 0.77 not found; BgCheck_AnyLineTest3 0.71 (-0.06) not found; BgCheck_CameraLineTest1 0.68 (-0.09) not found
-4271,004208dc,128,64-256,EffectSsDFire_Spawn,0,mm,src/code/z_effect_soft_sprite_old_init.c,EffectSsHahen_Spawn,112,runner-up: EffectSsDFire_Spawn logged as the wrong pairing; ratio 0.80; calls EffectSs_Spawn Math_Vec3f_Copy; immediates 1 of 2; counterpart fits 001e63d0 better,compiler: int-vfp,run 5 skipped,EffectSsDFire_Spawn 0.69; EffectSsHahen_Spawn 0.86 (+0.17) not found; EffectSsIcePiece_Spawn 0.81 (+0.11) not found
-4272,0034fe9c,124,64-256,,0,mm,src/code/z_effect_soft_sprite_old_init.c,EffectSsIcePiece_Spawn,108,ratio 0.72; calls EffectSs_Spawn Math_Vec3f_Copy; immediates 0 of 2; counterpart fits 004f3f8c better,compiler: int-vfp,run 5 blocked 32,EffectSsIcePiece_Spawn 0.78 not found; EffectSsEnIce_SpawnFlying 0.64 (-0.15) not found; EffectSsBomb2_SpawnFade 0.62 (-0.16) not found
-4273,005fbf00,120,64-256,Unk63C770_vfunc_08,0,,,,,,compiler: struct-vfp,run 20 skipped,
-4274,004f3f8c,116,64-256,,0,mm,src/code/z_effect_soft_sprite_old_init.c,EffectSsIceSmoke_Spawn,92,runner-up: EffectSsIcePiece_Spawn logged as the wrong pairing; ratio 0.73; calls EffectSs_Spawn Math_Vec3f_Copy; immediates 1 of 2; counterpart placed elsewhere; counterpart fits 001f3eec better,compiler: int-vfp,run 5 skipped,EffectSsIcePiece_Spawn 0.85; EffectSsIceSmoke_Spawn 0.79 (-0.05) not found; EffectSsSolderSrchBall_Spawn 0.75 (-0.09) not found
-4275,00601af0,100,64-256,Unk63CC30_vfunc_08,0,,,,,,compiler: struct-vfp,run 20 skipped,
-4276,006023c8,96,64-256,Unk63CCAC_vfunc_08,0,,,,,,compiler: struct-vfp,run 20 skipped,
-4277,002658ac,60,<64,Collider_InitSphere,0,,,,,,compiler: struct-vfp,run 20 skipped,
-4278,00603064,60,<64,Unk63CD78_vfunc_08,0,,,,,,compiler: struct-vfp,run 20 skipped,
-4279,005fd558,56,<64,Unk63C814_vfunc_14,0,,,,,,compiler: struct-vfp,run 19 skipped,
-4280,00296978,52,<64,Collider_InitCylinder,0,,,,,,compiler: struct-vfp,run 20 skipped,
-4281,0023fe9c,48,<64,EffectSsKirakira_SpawnSmall,0,,,,,,compiler: struct-vfp,run 20 skipped,
-4282,005f3cb8,48,<64,Unk63C288_vfunc_08,0,,,,,,compiler: struct-vfp,run 19 skipped,
-4283,005f56bc,48,<64,Unk63C35C_vfunc_08,0,,,,,,compiler: struct-vfp,run 19 skipped,
-4284,005f88ec,72,64-256,Unk63C598_vfunc_08,0,,,,,,compiler: struct-vfp,run 20 skipped,
-4285,005f9bb4,36,<64,Unk63C644_vfunc_08,0,,,,,,compiler: struct-vfp,run 20 skipped,
-4286,005f2968,32,<64,Unk63C198_vfunc_08,0,,,,,,compiler: struct-vfp,run 19 skipped,
-4287,005f3118,32,<64,Unk63C1C8_vfunc_08,0,,,,,,compiler: struct-vfp,run 19 skipped,
-4288,005f5778,32,<64,Unk63C38C_vfunc_08,0,,,,,,compiler: struct-vfp,run 19 skipped,
-4289,005f6bf8,32,<64,Unk63C3F0_vfunc_08,0,,,,,,compiler: struct-vfp,run 19 skipped,
-4290,005f8494,32,<64,Unk63C4D8_vfunc_08,0,,,,,,compiler: struct-vfp,run 20 skipped,
-4291,005f86cc,32,<64,Unk63C508_vfunc_08,0,,,,,,compiler: struct-vfp,run 20 skipped,
-4292,005f8768,32,<64,Unk63C538_vfunc_08,0,,,,,,compiler: struct-vfp,run 20 skipped,
-4293,005f8814,32,<64,Unk63C568_vfunc_08,0,,,,,,compiler: struct-vfp,run 20 skipped,
-4294,005f9e54,32,<64,Unk63C6A4_vfunc_08,0,,,,,,compiler: struct-vfp,run 20 skipped,
-4295,005fa548,32,<64,Unk63C6D8_vfunc_08,0,,,,,,compiler: struct-vfp,run 20 skipped,
-4296,00603224,32,<64,Unk63CDBC_vfunc_08,0,,,,,,compiler: struct-vfp,run 20 skipped,
+3901,003c3280,236,64-256,,0,mm,src/overlays/actors/ovl_En_Prz/z_en_prz.c,func_80A762C0,160,runner-up: EnHorse_BgCheckSlowMoving logged as the wrong pairing; ratio 0.48; calls BgCheck_EntityLineTest1 Math_Vec3f_Copy; immediates 3 of 7,,run 9 skipped,EnHorse_BgCheckSlowMoving 0.62; func_80A762C0 0.54 (-0.07) not found
+3902,00601cd4,448,256-1K,Unk63CC30_vfunc_1C,0,,,,,,,run 20 skipped,
+3903,00355bac,444,256-1K,,0,mm,src/overlays/actors/ovl_En_Trt/z_en_trt.c,EnTrt_FaceShopkeeper,396,ratio 0.41; calls Audio_PlaySfx_MessageCancel Audio_PlaySfx_MessageDecide CutsceneManager_GetCurrentCsId CutsceneManager_IsNext; immediates 19 of 27; counterpart placed elsewhere,,run 18 skipped,EnTrt_FaceShopkeeper 0.68 not found; EnSob1_FaceShopkeeper 0.62 (-0.06) not found; EnKujiya_Talk 0.46 (-0.22) not found
+3904,004ce054,440,256-1K,,0,mm,src/overlays/actors/ovl_Obj_Raillift/z_obj_raillift.c,ObjRaillift_Update,436,runner-up: ObjDanpeilift_Update logged as the wrong pairing; ratio 0.90; calls Actor_SetFocus CutsceneManager_Stop Math_StepToF; immediates 14 of 14; counterpart fits 004a9ed0 better,,run 12 skipped,ObjDanpeilift_Update 0.99 not found; ObjRaillift_Update 0.99 (+0.00) not found
+3905,002c4760,440,256-1K,,0,mm,src/overlays/actors/ovl_Boss_01/z_boss_01.c,Boss01_JumpSquat,280,ratio 0.47; calls Actor_PlaySfx Boss01_SpawnDustAtFeet Rand_ZeroFloat; immediates 9 of 21,,run 18 skipped,Boss01_JumpSquat 0.56 not found; Boss01_HorizontalSlash 0.36 (-0.20) not found; EnKnight_HeavyAttack 0.32 (-0.23) not found
+3906,003ff068,440,256-1K,EnOkuta_Draw,0,,,,,,,run 11 skipped,
+3907,002f4c60,432,256-1K,,0,mm,src/overlays/actors/ovl_En_St/z_en_st.c,func_808A576C,408,ratio 0.75; calls Rand_ZeroOne; immediates 8 of 10; counterpart fits 002f4aa0 better,,run 13 skipped,func_808A576C 0.78 not found
+3908,00427c88,428,256-1K,,0,mm,src/overlays/actors/ovl_En_Demo_heishi/z_en_demo_heishi.c,EnDemoheishi_Update,348,ratio 0.72; calls Actor_MoveWithGravity Actor_SetScale Actor_UpdateBgCheckInfo Collider_UpdateCylinder; immediates 8 of 12; counterpart fits 0042141c better,,run 12 skipped,EnDemoheishi_Update 0.87 not found; EnBaisen_Update 0.84 (-0.03) not found; EnHeishi_Update 0.84 (-0.03) not found
+3909,002c43b4,224,64-256,EnColMan_SetHeartPieceCollectedAndKill,0,mm,src/overlays/actors/ovl_En_Mt_tag/z_en_mt_tag.c,EnMttag_HandleCantWinChoice,200,ratio 0.55; calls Message_GetState Message_ShouldAdvance; immediates 3 of 21; counterpart fits 0052e1a8 better,,run 18 skipped,EnMttag_HandleCantWinChoice 0.61 not found; func_80BBAFFC 0.60 (-0.01) not found; func_80BD187C 0.55 (-0.06) not found
+3910,0057d6e0,420,256-1K,,0,mm,src/overlays/actors/ovl_Elf_Msg4/z_elf_msg4.c,func_80AFD668,276,ratio 0.59; calls CutsceneManager_GetCurrentCsId CutsceneManager_IsNext CutsceneManager_Queue CutsceneManager_Start; immediates 11 of 25; counterpart fits 00543394 better,,run 13 skipped,func_80AFD668 0.74 not found; func_8092E284 0.73 (-0.01) not found
+3911,0048e850,420,256-1K,Animation_ChangeImpl,0,,,,,,,run 21 skipped,
+3912,0052fb4c,416,256-1K,,0,mm,src/overlays/actors/ovl_En_Ah/z_en_ah.c,func_80BD3768,272,runner-up: func_80BE1348 logged as the wrong pairing; ratio 0.51; calls Math_ApproachS Math_Vec3f_Copy Math_Vec3f_Yaw MsgEvent_RunScript; 1 shared constants; immediates 12 of 20; counterpart placed elsewhere; counterpart fits 0051dd48 better,,run 13 skipped,func_80BE1348 0.94; func_80BD3768 0.72 (-0.22) not found
+3913,001f5850,216,64-256,FUN_001f5850,0,,,,,,,run 21 skipped,
+3914,003edd14,216,64-256,EnZos_ChangeAnim,0,,,,,,,run 21 skipped,
+3915,005f8588,216,64-256,Unk63C4D8_vfunc_1C,0,,,,,,,run 20 skipped,
+3916,0046870c,408,256-1K,FUN_0046870c,0,,,,,,,run 21 skipped,
+3917,004780dc,408,256-1K,EnBigokuta_Draw,0,,,,,,,run 11 skipped,
+3918,002e7d84,400,256-1K,,0,mm,src/overlays/actors/ovl_En_Yb/z_en_yb.c,EnYb_Disappear,272,ratio 0.45; calls Rand_CenteredFloat SoundSource_PlaySfxAtFixedWorldPos func_800B3030; immediates 5 of 15; counterpart fits 00283a70 better,,run 18 skipped,EnYb_Disappear 0.54 not found; func_808654C4 0.53 (-0.01) not found
+3919,0041953c,400,256-1K,,0,mm,src/overlays/actors/ovl_En_Pametfrog/z_en_pametfrog.c,func_8086A2CC,360,runner-up: EnBomChu_UpdateFloorPoly logged as the wrong pairing; ratio 0.38; calls Math3D_Vec3fMagnitude Math3D_Vec3f_Cross Math_Vec3f_Copy Math_Vec3f_Scale; immediates 2 of 4; counterpart fits 0046fa48 better,,run 13 skipped,EnBomChu_UpdateFloorPoly 0.74 not found; func_8086A2CC 0.50 (-0.25) not found; EnRat_UpdateFloorPoly 0.48 (-0.26) not found
+3920,001c26ac,208,64-256,,0,mm,src/overlays/actors/ovl_En_Bomjima/z_en_bomjima.c,func_80C00168,188,ratio 0.34; immediates 5 of 11,,run 18 skipped,func_80C00168 0.34 not found
+3921,00252428,208,64-256,,0,mm,src/overlays/actors/ovl_En_Tite/z_en_tite.c,func_80894024,192,ratio 0.34; immediates 1 of 4; counterpart placed elsewhere,,run 11 skipped,func_80894024 0.34 not found
+3922,002524f8,208,64-256,,0,mm,src/overlays/actors/ovl_En_Tite/z_en_tite.c,func_80894024,192,ratio 0.34; immediates 1 of 4; counterpart placed elsewhere; counterpart fits 00252428 better,,run 11 skipped,func_80894024 0.34 not found
+3923,00606b1c,208,64-256,FUN_00606b1c,0,,,,,,,run 21 skipped,
+3924,001bfe30,204,64-256,Actor_GetProjectedPos,0,,,,,,,run 21 skipped,
+3925,004ef200,204,64-256,func_80B38E20,0,,,,,,,run 11 skipped,
+3926,004a7754,200,64-256,,0,mm,src/overlays/actors/ovl_En_Horse/z_en_horse.c,func_80884444,180,ratio 0.67; calls ActorShape_Init; immediates 4 of 7,,run 18 skipped,func_80884444 0.70 not found; func_80884564 0.70 (-0.01) not found; func_80884314 0.61 (-0.09) not found
+3927,0021ae2c,376,256-1K,,0,,,,,,,run 21 skipped,
+3928,00588fc8,196,64-256,,0,mm,src/overlays/actors/ovl_Bg_Ingate/z_bg_ingate.c,func_80954340,128,ratio 0.52; immediates 3 of 8; counterpart placed elsewhere,,run 18 skipped,func_80954340 0.52 not found
+3929,0017a82c,196,64-256,FUN_0017a82c,0,,,,,,,run 21 skipped,
+3930,0022401c,196,64-256,FUN_0022401c,0,,,,,,,run 21 skipped,
+3931,00569924,368,256-1K,,0,mm,src/overlays/actors/ovl_En_Jso/z_en_jso.c,EnJso_BurstIntoFlames,376,ratio 0.40; calls Math_Vec3f_Copy Message_CloseTextbox Message_GetState Message_ShouldAdvance; immediates 6 of 13,,run 11 skipped,EnJso_BurstIntoFlames 0.58 not found
+3932,004dfb68,192,64-256,,0,mm,src/overlays/actors/ovl_En_Kgy/z_en_kgy.c,EnKgy_Update,160,ratio 0.75; calls Actor_TrackPlayer Math_SmoothStepToS; 1 shared constants; immediates 7 of 7; counterpart fits 0039d194 better,CopyF32: core-copy,run 11 skipped,EnKgy_Update 0.84 not found; EnMk_Update 0.56 (-0.28) not found
+3933,00398884,192,64-256,,0,mm,src/overlays/actors/ovl_En_Sob1/z_en_sob1.c,EnSob1_LookToShopkeeperFromShelf,164,runner-up: EnTrt_SetupGetMushroomCutscene logged as the wrong pairing; ratio 0.67; calls CutsceneManager_GetCurrentCsId CutsceneManager_IsNext CutsceneManager_Queue CutsceneManager_StartWithPlayerCsAndSetFlag; immediates 9 of 13; counterpart placed elsewhere,,run 10 skipped,EnTrt_SetupGetMushroomCutscene 0.83; EnSob1_LookToShopkeeperFromShelf 0.82 (-0.01) not found; EnTrt_LookToShopkeeperFromShelf 0.79 (-0.04) not found
+3934,00546a4c,192,64-256,func_80B10DAC,0,mm,src/overlays/actors/ovl_En_Hg/z_en_hg.c,EnHg_PlayCutscene,136,runner-up: func_80B10DAC logged as the wrong pairing; ratio 0.61; calls CutsceneManager_GetCurrentCsId CutsceneManager_IsNext CutsceneManager_Stop; immediates 5 of 9; counterpart placed elsewhere; counterpart fits 0042d170 better,,run 7 skipped,func_80B10DAC 1.10; EnHg_PlayCutscene 0.70 (-0.40) not found; func_80B10868 0.57 (-0.53) not found
+3935,004e0434,192,64-256,,0,mm,src/overlays/actors/ovl_En_Wallmas/z_en_wallmas.c,EnWallmas_Walk,240,ratio 0.54; immediates 5 of 11; counterpart placed elsewhere,,run 18 skipped,EnWallmas_Walk 0.54 not found
+3936,00231cb0,192,64-256,FUN_00231cb0,0,,,,,,,run 21 skipped,
+3937,004bc380,188,64-256,,0,mm,src/overlays/actors/ovl_En_Hint_Skb/z_en_hint_skb.c,EnHintSkb_Draw,160,ratio 0.51; calls SkelAnime_DrawOpa; immediates 2 of 5,,run 18 skipped,EnHintSkb_Draw 0.54 not found
+3938,0030c4f0,356,256-1K,Boss01_SetupWait,0,,,,,,,run 21 skipped,
+3939,0035c86c,352,256-1K,,0,mm,src/overlays/actors/ovl_En_Hata/z_en_hata.c,EnHata_Init,220,ratio 0.52; calls Actor_SetScale DynaPolyActor_LoadMesh Rand_ZeroFloat; immediates 4 of 14,,run 12 skipped,EnHata_Init 0.61 not found
+3940,004be518,352,256-1K,ObjFlowerpot_Draw,0,,,,,,,run 11 skipped,
+3941,002f3114,184,64-256,EnDg_PlaySfxWalk,0,mm,src/overlays/actors/ovl_En_Osk/z_en_osk.c,func_80BF6478,276,ratio 0.54; immediates 7 of 16,,run 18 skipped,func_80BF6478 0.54 not found; func_80B97D6C 0.47 (-0.07) not found; func_80AAB838 0.41 (-0.13) not found
+3942,001fe7d8,184,64-256,,0,,,,,,,run 21 skipped,
+3943,005f4020,184,64-256,Unk63C2F0_vfunc_14,0,,,,,,,run 20 skipped,
+3944,00284cb0,348,256-1K,,0,mm,src/overlays/actors/ovl_Elf_Msg6/z_elf_msg6.c,func_80BA2048,340,ratio 0.78; calls Actor_TalkOfferAccepted CutsceneManager_Queue Flags_GetSwitch Flags_SetSwitch; immediates 12 of 15; counterpart fits 00259b14 better,,run 10 skipped,func_80BA2048 0.90 not found; func_80BA21C4 0.81 (-0.09) not found; func_80BA1CF8 0.52 (-0.38) not found
+3945,00268d9c,348,256-1K,,0,mm,src/overlays/actors/ovl_En_Skb/z_en_skb.c,func_80995068,260,ratio 0.54; calls Actor_TalkOfferAccepted Message_StartTextbox Player_GetMask; immediates 10 of 20,,run 18 skipped,func_80995068 0.63 not found; EnTimeTag_Diary_Wait 0.57 (-0.06) not found; func_80C2077C 0.45 (-0.18) not found
+3946,00266610,344,256-1K,,0,mm,src/overlays/actors/ovl_En_Trt/z_en_trt.c,EnTrt_GivenRedPotionForKoume,216,ratio 0.40; calls CutsceneManager_GetCurrentCsId CutsceneManager_IsNext CutsceneManager_Queue CutsceneManager_StartWithPlayerCsAndSetFlag; immediates 9 of 17; counterpart fits 0029bb70 better,,run 18 skipped,EnTrt_GivenRedPotionForKoume 0.55 not found; EnWallmas_Walk 0.45 (-0.10) not found; EnKame_Walk 0.38 (-0.17) not found
+3947,004e0164,180,64-256,,0,mm,src/overlays/actors/ovl_En_Kitan/z_en_kitan.c,EnKitan_OfferPrize,152,ratio 0.65; calls Actor_HasParent; immediates 2 of 8,,run 18 skipped,EnKitan_OfferPrize 0.68 not found; EnKendoJs_AwardPrize 0.61 (-0.07) not found; EnJgameTsn_GiveReward 0.58 (-0.11) not found
+3948,002ce9a0,180,64-256,,0,mm,src/overlays/actors/ovl_En_Dekunuts/z_en_dekunuts.c,func_808BE6C4,148,ratio 0.51; immediates 0 of 9; counterpart placed elsewhere,,run 11 skipped,func_808BE6C4 0.51 not found; func_80895640 0.51 (-0.01) not found
+3949,0017a900,180,64-256,FUN_0017a900,0,,,,,,,run 21 skipped,
+3950,001c4fc8,180,64-256,MessageMgr_Get,0,,,,,,,run 21 skipped,
+3951,001f59f0,180,64-256,ZARInfo_GetCMBByIndex,0,,,,,,,run 21 skipped,
+3952,00245c98,176,64-256,,0,mm,src/overlays/actors/ovl_En_Sob1/z_en_sob1.c,EnSob1_GoronShopkeeper_Draw,244,ratio 0.55; immediates 1 of 1,,run 18 skipped,EnSob1_GoronShopkeeper_Draw 0.55 not found
+3953,004c1378,176,64-256,,0,mm,src/overlays/actors/ovl_Door_Warp1/z_door_warp1.c,func_808B9B30,148,ratio 0.40; calls Actor_SpawnAsChild; immediates 2 of 6; counterpart placed elsewhere,,run 11 skipped,func_808B9B30 0.43 not found
+3954,001d2144,176,64-256,Player_PlaySfx,0,,,,,,,run 20 skipped,
+3955,0022db94,176,64-256,FUN_0022db94,0,,,,,,,run 21 skipped,
+3956,005434e4,336,256-1K,,0,mm,src/overlays/actors/ovl_Elf_Msg/z_elf_msg.c,func_8092E284,284,runner-up: func_80A2CF7C logged as the wrong pairing; ratio 0.62; calls CutsceneManager_GetCurrentCsId CutsceneManager_IsNext CutsceneManager_Queue CutsceneManager_Start; immediates 10 of 13; counterpart fits 00543394 better,,run 13 skipped,func_80A2CF7C 0.91 not found; func_8092E284 0.77 (-0.14) not found; func_80AFD668 0.75 (-0.15) not found
+3957,00603a48,336,256-1K,Unk63CEF8_vfunc_1C,0,,,,,,,run 20 skipped,
+3958,002b349c,332,256-1K,,0,mm,src/overlays/actors/ovl_En_Ig/z_en_ig.c,func_80BF17BC,356,ratio 0.83; calls Camera_SetTargetActor CutsceneManager_GetCurrentCsId CutsceneManager_GetCurrentSubCamId CutsceneManager_IsNext; immediates 19 of 25; counterpart placed elsewhere,,run 18 skipped,func_80BF17BC 1.07 not found; func_80BC00AC 0.69 (-0.38) not found; func_80BD1C84 0.38 (-0.69) not found
+3959,0049d1b8,172,64-256,,0,mm,src/overlays/actors/ovl_Door_Warp1/z_door_warp1.c,func_808B96B0,176,ratio 0.48; immediates 0 of 4,,run 11 skipped,func_808B96B0 0.48 not found
+3960,004d3464,324,256-1K,,0,mm,src/overlays/actors/ovl_Obj_Pzlblock/z_obj_pzlblock.c,func_809A35EC,324,runner-up: func_809A500C logged as the wrong pairing; ratio 0.67; immediates 12 of 12; counterpart fits 0048b788 better,,run 10 skipped,func_809A500C 0.86 not found; func_809A35EC 0.67 (-0.20) not found
+3961,00534ff4,324,256-1K,EnIshi_DrawGameplayKeepBoulder,0,,,,,,,run 11 skipped,
+3962,003fe7bc,168,64-256,EnNeoReeba_RiseOutOfGround,0,mm,src/overlays/actors/ovl_En_Rail_Skb/z_en_rail_skb.c,func_80B715AC,136,ratio 0.50; calls Math_SmoothStepToF; immediates 1 of 5; counterpart placed elsewhere,,run 18 skipped,func_80B715AC 0.53 not found
+3963,004e9e94,320,256-1K,func_80C21468,0,mm,src/overlays/actors/ovl_En_Rail_Skb/z_en_rail_skb.c,func_80B726B4,248,runner-up: func_80C21468 logged as the wrong pairing; ratio 0.69; calls EffectSsEnIce_Spawn Math_Vec3f_Yaw Rand_ZeroOne SoundSource_PlaySfxAtFixedWorldPos; immediates 7 of 9; counterpart fits 004a4f74 better,,run 15 skipped,func_80C21468 0.81; func_80B726B4 0.81 (+0.00) not found; func_80996BEC 0.81 (+0.00) not found
+3964,00495220,320,256-1K,,0,mm,src/overlays/actors/ovl_Bg_Ctower_Gear/z_bg_ctower_gear.c,BgCtowerGear_Init,220,ratio 0.53; calls Actor_ProcessInitChain Actor_SetScale DynaPolyActor_Init DynaPolyActor_LoadMesh; immediates 6 of 10,,run 18 skipped,BgCtowerGear_Init 0.65 not found
+3965,0025fb38,316,256-1K,func_80926B54,0,,,,,,,run 19 skipped,
+3966,005183e0,312,256-1K,EnIshi_DrawGameplayKeepSmallRock,0,,,,,,,run 11 skipped,
+3967,002dec84,160,64-256,,0,mm,src/overlays/actors/ovl_En_Gb2/z_en_gb2.c,func_80B10924,140,ratio 0.72; calls Actor_HasParent; immediates 3 of 11,,run 18 skipped,func_80B10924 0.75 not found
+3968,003770b0,160,64-256,,0,mm,src/overlays/actors/ovl_En_Dno/z_en_dno.c,func_80A72CF8,128,runner-up: EnInvadepohDemo_Cow_Init logged as the wrong pairing; ratio 0.44; calls Actor_SpawnAsChild; immediates 1 of 4,,run 11 skipped,EnInvadepohDemo_Cow_Init 0.74 not found; func_80A72CF8 0.47 (-0.27) not found
+3969,0026fbf0,160,64-256,,0,mm,src/overlays/actors/ovl_En_Shn/z_en_shn.c,EnShn_IsFacingPlayer,116,ratio 0.46; immediates 3 of 4,CopyF32: core-copy,run 11 skipped,EnShn_IsFacingPlayer 0.46 not found; func_8099630C 0.42 (-0.04) not found; EnPoComposer_Roll 0.42 (-0.04) not found
+3970,002f6fd8,160,64-256,EnBomjima_ChangeAnim,0,,,,,,,run 21 skipped,
+3971,002b38b4,304,256-1K,,0,mm,src/overlays/actors/ovl_En_Nb/z_en_nb.c,func_80BC00AC,308,ratio 0.71; calls Camera_SetTargetActor CutsceneManager_GetCurrentCsId CutsceneManager_GetCurrentSubCamId CutsceneManager_IsNext; immediates 15 of 23; counterpart fits 002b3378 better,,run 18 skipped,func_80BC00AC 0.95 not found; func_80BF17BC 0.69 (-0.26) not found; func_80B139F4 0.41 (-0.54) not found
+3972,0046ac88,304,256-1K,func_8096EC4C,0,mm,src/overlays/actors/ovl_Elf_Msg5/z_elf_msg5.c,ElfMsg5_Init,240,runner-up: func_8096EC4C logged as the wrong pairing; ratio 0.72; calls Actor_Kill Flags_GetClear Flags_GetSwitch Flags_SetSwitch; immediates 11 of 16; counterpart fits 0038ecc0 better,,run 18 skipped,func_8096EC4C 0.82; ElfMsg5_Init 0.84 (+0.02) not found; func_8092DF9C 0.82 (+0.00) not found
+3973,002272ec,304,256-1K,FUN_002272ec,0,mm,src/code/sys_matrix.c,Matrix_MtxFToYXZRot,216,ratio 0.68; immediates 4 of 4,,run 18 skipped,Matrix_MtxFToYXZRot 0.68 not found; Matrix_MtxFToZYXRot 0.65 (-0.03) not found
+3974,001ca47c,304,256-1K,OcarinaMgr_Ctor,0,,,,,,,run 21 skipped,
+3975,005f899c,304,256-1K,Unk63C598_vfunc_1C,0,,,,,,,run 20 skipped,
+3976,00535a48,300,256-1K,,0,mm,src/overlays/actors/ovl_En_Nb/z_en_nb.c,EnNb_OverrideLimbDraw,248,ratio 0.41; calls Math_SmoothStepToF Message_GetState; immediates 3 of 5,,run 18 skipped,EnNb_OverrideLimbDraw 0.47 not found; func_80BC05A8 0.45 (-0.02) not found
+3977,003208fc,156,64-256,,0,mm,src/overlays/actors/ovl_En_Bomjima/z_en_bomjima.c,func_80BFFB40,120,runner-up: EnCow_CheckForEmptyBottle logged as the wrong pairing; ratio 0.55; calls Message_GetState Message_ShouldAdvance; immediates 2 of 8; counterpart placed elsewhere; counterpart fits 004adc74 better,,run 14 skipped,EnCow_CheckForEmptyBottle 0.68 not found; func_80BFFB40 0.61 (-0.06) not found; EnCow_GiveMilk 0.61 (-0.06) not found
+3978,002bd0ac,156,64-256,,0,mm,src/overlays/actors/ovl_Dm_Stk/z_dm_stk.c,DmStk_PlaySfxForIntroCutsceneSecondPart,160,ratio 0.58; immediates 0 of 18,,run 18 skipped,DmStk_PlaySfxForIntroCutsceneSecondPart 0.58 not found
+3979,002c1c04,156,64-256,,0,mm,src/overlays/actors/ovl_En_Raf/z_en_raf.c,EnRaf_Convulse,136,ratio 0.55; calls Flags_SetSwitch; immediates 3 of 5,,run 18 skipped,EnRaf_Convulse 0.58 not found
+3980,001dace8,156,64-256,FUN_001dace8,0,,,,,,,run 21 skipped,
+3981,003dc29c,152,64-256,EnSob1_EndInteraction,0,mm,src/overlays/actors/ovl_En_Trt/z_en_trt.c,EnTrt_EndInteraction,196,ratio 0.62; calls Actor_TalkOfferAccepted CutsceneManager_Stop Interface_SetHudVisibility; immediates 3 of 9; counterpart placed elsewhere,,run 14 skipped,EnTrt_EndInteraction 0.71 not found
+3982,005e8758,152,64-256,Unk63BC9C_vfunc_34,0,,,,,,CopyF32: core-copy,run 21 skipped,
+3983,003c987c,288,256-1K,,0,mm,src/overlays/actors/ovl_Elf_Msg5/z_elf_msg5.c,ElfMsg5_Init,240,ratio 0.76; calls Flags_GetClear Flags_GetSwitch Flags_SetSwitch; immediates 10 of 14; counterpart fits 0038ecc0 better,,run 15 skipped,ElfMsg5_Init 0.85 not found; func_8092DF9C 0.78 (-0.07) not found; func_8096EC4C 0.78 (-0.07) not found
+3984,003d1eb0,284,256-1K,,0,mm,src/overlays/actors/ovl_En_Zov/z_en_zov.c,func_80BD1764,308,ratio 0.51; immediates 5 of 27,,run 18 skipped,func_80BD1764 0.51 not found; EnDg_SetupTalk 0.50 (-0.01) not found; func_80BBBD5C 0.48 (-0.03) not found
+3985,00317b80,148,64-256,,0,mm,src/overlays/actors/ovl_En_Nb/z_en_nb.c,func_80BC0978,136,ratio 0.85; immediates 4 of 9; counterpart placed elsewhere,,run 18 skipped,func_80BC0978 0.85 not found; func_80BD3118 0.78 (-0.06) not found; func_80BF1A60 0.78 (-0.06) not found
+3986,0021f4b0,148,64-256,,0,mm,src/code/z_map_disp.c,MapDisp_IsLocationMinimapBlocked,100,ratio 0.48; immediates 5 of 9,,run 18 skipped,MapDisp_IsLocationMinimapBlocked 0.48 not found
+3987,005d6b4c,148,64-256,,0,mm,src/code/z_sub_s.c,SubS_StartCutscene,196,ratio 0.44; immediates 8 of 12; counterpart placed elsewhere,,run 18 skipped,SubS_StartCutscene 0.44 not found; EnYb_ReceiveMask 0.38 (-0.07) not found; func_80BFC270 0.29 (-0.15) not found
+3988,00618520,148,64-256,,0,,,,,,,run 21 skipped,
+3989,003e0e80,280,256-1K,,0,mm,src/overlays/actors/ovl_En_Zos/z_en_zos.c,func_80BBB4CC,268,ratio 0.55; calls CutsceneManager_GetCurrentCsId CutsceneManager_IsNext CutsceneManager_Stop SkelAnime_Update; immediates 10 of 16; counterpart placed elsewhere; counterpart fits 002aab00 better,,run 18 skipped,func_80BBB4CC 0.67 not found; EnTimeTag_Diary_Cutscene 0.66 (-0.02) not found; func_80B1202C 0.63 (-0.05) not found
+3990,00226120,280,256-1K,FUN_00226120,0,mm,src/code/sys_matrix.c,Matrix_RotateXF,336,ratio 0.51; calls __hardfp_cosf __hardfp_sinf; immediates 1 of 1,,run 18 skipped,Matrix_RotateXF 0.57 not found; Matrix_RotateZF 0.56 (-0.00) not found; Matrix_RotateYF 0.55 (-0.01) not found
+3991,001619a0,276,256-1K,UiLayout_Calc,0,,,,,,,run 21 skipped,
+3992,0051a6b4,144,64-256,,0,mm,src/overlays/actors/ovl_En_Dnp/z_en_dnp.c,func_80B3D3F8,116,runner-up: EnBjt_Talk logged as the wrong pairing; ratio 0.71; calls MsgEvent_RunScript SubS_SetOfferMode; 1 shared constants; immediates 5 of 8; counterpart placed elsewhere; counterpart fits 0052ba08 better,,run 11 skipped,EnBjt_Talk 0.86 not found; func_80B3D3F8 0.80 (-0.06) not found; func_80BC0EAC 0.67 (-0.19) not found
+3993,00480414,144,64-256,FUN_00480414,0,mm,src/overlays/actors/ovl_En_Wallmas/z_en_wallmas.c,EnWallmas_SetupReturnToCeiling,116,ratio 0.55; immediates 1 of 4,,run 18 skipped,EnWallmas_SetupReturnToCeiling 0.55 not found; EnWallmas_Cooldown 0.52 (-0.03) not found; EnWallmas_JumpToCeiling 0.52 (-0.03) not found
+3994,0051dd48,272,256-1K,,0,mm,src/overlays/actors/ovl_En_Ig/z_en_ig.c,func_80BF2BD4,216,ratio 0.72; calls Math_ApproachS Math_Vec3f_Copy Math_Vec3f_Yaw MsgEvent_RunScript; 1 shared constants; immediates 9 of 21; counterpart placed elsewhere,,run 18 skipped,func_80BF2BD4 0.90 not found; func_80AE6A64 0.86 (-0.04) not found; func_80BD3768 0.75 (-0.15) not found
+3995,001f1108,272,256-1K,,0,mm,src/code/z_room.c,Room_ProcessRoomRequest,216,ratio 0.66; calls func_80123140; immediates 10 of 15,,run 18 skipped,Room_ProcessRoomRequest 0.69 not found
+3996,0022d578,272,256-1K,FUN_0022d578,0,,,,,,,run 21 skipped,
+3997,005fa3f0,272,256-1K,Unk63C6A4_vfunc_1C,0,,,,,,,run 20 skipped,
+3998,00355f28,140,64-256,,0,mm,src/overlays/actors/ovl_En_Hg/z_en_hg.c,EnHg_HandleTatlDialog,104,runner-up: EnTrt_EndConversation logged as the wrong pairing; ratio 0.62; calls Message_GetState; immediates 2 of 6; counterpart fits 002661cc better,,run 14 skipped,EnTrt_EndConversation 0.70 not found; EnHg_HandleTatlDialog 0.65 (-0.05) not found; EnOsn_Talk 0.64 (-0.07) not found
+3999,00169074,140,64-256,FUN_00169074,0,,,,,,,run 21 skipped,
+4000,0017c69c,140,64-256,FUN_0017c69c,0,,,,,,,run 21 skipped,
+4001,003477e4,140,64-256,ObjSwitch_SetSwitchFlagState,0,,,,,,,run 20 skipped,
+4002,00519ed4,264,256-1K,EnInvadepohDemo_Ufo_Init,0,,,,,,,run 11 skipped,
+4003,005dfc9c,136,64-256,FUN_005dfc9c,0,,,,,,,run 21 skipped,
+4004,0014f020,132,64-256,,0,mm,src/code/sched.c,Sched_SwapFramebuffer,172,ratio 0.42; immediates 6 of 11,,run 18 skipped,Sched_SwapFramebuffer 0.42 not found
+4005,002fdfbc,132,64-256,Boss01_SetupJump,0,,,,,,,run 20 skipped,
+4006,005f8834,132,64-256,Unk63C568_vfunc_1C,0,,,,,,,run 20 skipped,
+4007,005f9c0c,132,64-256,Unk63C644_vfunc_1C,0,,,,,,,run 20 skipped,
+4008,00494ffc,128,64-256,,0,mm,src/overlays/actors/ovl_En_Rz/z_en_rz.c,EnRz_ActorShadowFunc,204,ratio 0.58; calls ActorShadow_DrawCircle Math_Vec3f_Copy func_800B4AEC; immediates 0 of 1; counterpart fits 004728b8 better,,run 14 skipped,EnRz_ActorShadowFunc 0.67 not found
+4009,00194c48,128,64-256,,0,mm,src/code/z_skin_matrix.c,SkinMatrix_Clear,84,ratio 0.57; immediates 0 of 2,,run 18 skipped,SkinMatrix_Clear 0.57 not found
+4010,00228fcc,128,64-256,FUN_00228fcc,0,,,,,,,run 21 skipped,
+4011,004c50c0,120,64-256,,0,mm,src/code/z_msgevent.c,MsgEvent_CheckItemAction,172,ratio 0.71; calls Message_GetState; immediates 3 of 9,,run 3 skipped,MsgEvent_CheckItemAction 0.74 not found
+4012,002b7ef8,120,64-256,,0,mm,src/overlays/actors/ovl_En_Jgame_Tsn/z_en_jgame_tsn.c,EnJgameTsn_AfterReward,96,ratio 0.67; calls Actor_TalkOfferAccepted Message_StartTextbox; immediates 2 of 5; counterpart placed elsewhere,,run 18 skipped,EnJgameTsn_AfterReward 0.73 not found; EnBaba_GaveBlastMask 0.67 (-0.06) not found; func_80A6FEEC 0.66 (-0.07) not found
+4013,0030ec4c,120,64-256,,0,mm,src/overlays/actors/ovl_En_Hit_Tag/z_en_hit_tag.c,EnHitTag_Init,116,ratio 0.58; immediates 1 of 2; counterpart placed elsewhere,,run 18 skipped,EnHitTag_Init 0.58 not found; EnZov_PostLimbDraw 0.55 (-0.03) not found; EnHonotrap_FlameVanish 0.49 (-0.08) not found
+4014,00520ac8,120,64-256,,0,mm,src/overlays/actors/ovl_Dm_Tag/z_dm_tag.c,func_80C227E8,116,ratio 0.47; calls Player_SetCsActionWithHaltedActors; 1 shared constants; immediates 7 of 7,,run 20 skipped,func_80C227E8 0.53 not found
+4015,003eb4bc,120,64-256,,0,mm,src/overlays/actors/ovl_En_Gb2/z_en_gb2.c,func_80B0F728,140,ratio 0.43; immediates 1 of 7,,run 20 skipped,func_80B0F728 0.43 not found
+4016,0052ba08,116,64-256,,0,mm,src/overlays/actors/ovl_En_Dnp/z_en_dnp.c,func_80B3D3F8,116,ratio 0.83; calls MsgEvent_RunScript SubS_SetOfferMode; 1 shared constants; immediates 4 of 6; counterpart placed elsewhere,,run 18 skipped,func_80B3D3F8 0.92 not found; func_80A52FB8 0.79 (-0.13) not found; EnBjt_Talk 0.76 (-0.16) not found
+4017,0046e184,116,64-256,,0,mm,src/overlays/actors/ovl_En_Suttari/z_en_suttari.c,func_80BAD230,108,ratio 0.61; calls CutsceneManager_IsNext; immediates 1 of 6; counterpart placed elsewhere,,run 18 skipped,func_80BAD230 0.64 not found; func_80B161A0 0.63 (-0.01) not found; func_80B41858 0.62 (-0.02) not found
+4018,00255c4c,116,64-256,,0,mm,src/overlays/actors/ovl_En_Dekunuts/z_en_dekunuts.c,func_808BE358,120,ratio 0.54; calls Actor_PlaySfx; immediates 1 of 1; counterpart placed elsewhere,,run 18 skipped,func_808BE358 0.57 not found; EnBbfall_PlaySfx 0.57 (-0.00) not found; EnBigokuta_RiseOutOfWater 0.34 (-0.23) not found
+4019,00251cac,116,64-256,,0,mm,src/overlays/actors/ovl_En_Ma_Yto/z_en_ma_yto.c,EnMaYto_PostMilkRunGiveReward,144,ratio 0.49; immediates 1 of 8; counterpart placed elsewhere,,run 18 skipped,EnMaYto_PostMilkRunGiveReward 0.49 not found; EnMinifrog_Jump 0.41 (-0.08) not found
+4020,0057c3c0,116,64-256,func_8096EF98,0,,,,,,,run 20 skipped,
+4021,003ae740,112,64-256,,0,oot3d,src/game/actors/Bg_Spot01_Idomizu/z_bg_spot01_idomizu.cpp,BgSpot01Idomizu_Draw,120,ratio 0.59; immediates 3 of 8,,run 18 skipped,BgSpot01Idomizu_Draw 0.59 not found
+4022,00124df0,112,64-256,,0,mm,src/overlays/actors/ovl_En_Test3/z_en_test3.c,EnTest3_RecognizesLink,96,ratio 0.58; immediates 3 of 7,,run 18 skipped,EnTest3_RecognizesLink 0.58 not found; func_80A50E40 0.54 (-0.04) not found
+4023,005fd750,112,64-256,Unk63C814_vfunc_1C,0,mm,src/code/z_collision_check.c,CollisionCheck_Damage,100,ratio 0.57; immediates 3 of 6; counterpart placed elsewhere; counterpart fits 005fd7fc better,,run 21 skipped,CollisionCheck_Damage 0.57 not found
+4024,00467a08,112,64-256,,0,mm,src/overlays/actors/ovl_Bg_Haka_Tomb/z_bg_haka_tomb.c,BgHakaTomb_Init,76,ratio 0.55; immediates 2 of 5; counterpart placed elsewhere; counterpart fits 0048947c better,,run 11 skipped,BgHakaTomb_Init 0.55 not found; EnJso_Destroy 0.54 (-0.01) not found; EnFz_Destroy 0.52 (-0.04) not found
+4025,003f18f4,108,64-256,,0,mm,src/code/z_collision_check.c,Collider_ResetTrisAC,124,ratio 0.66; immediates 4 of 4,,run 18 skipped,Collider_ResetTrisAC 0.66 not found
+4026,001e1108,108,64-256,SfxStopMgr_Ctor,0,,,,,,,run 21 skipped,
+4027,00367e1c,108,64-256,func_80995A30,0,,,,,,,run 20 skipped,
+4028,005bfba4,108,64-256,FUN_005bfba4,0,,,,,,,run 21 skipped,
+4029,004f43b0,104,64-256,,0,mm,src/overlays/actors/ovl_Bg_Dblue_Balance/z_bg_dblue_balance.c,func_80B823B0,148,ratio 0.48; immediates 1 of 7,,run 18 skipped,func_80B823B0 0.48 not found
+4030,0060210c,104,64-256,Unk63CC7C_vfunc_1C,0,,,,,,,run 20 skipped,
+4031,002e9388,100,64-256,,0,mm,src/overlays/actors/ovl_En_Death/z_en_death.c,EnDeath_Destroy,100,ratio 0.80; immediates 0 of 3,,run 18 skipped,EnDeath_Destroy 0.80 not found; EnEgol_Destroy 0.66 (-0.14) not found; EnJso2_Destroy 0.63 (-0.17) not found
+4032,00556fb8,100,64-256,,0,mm,src/overlays/actors/ovl_En_Rat/z_en_rat.c,EnRat_SetupIdle,68,runner-up: EnPametfrog_SetupMeleeAttack logged as the wrong pairing; ratio 0.67; immediates 0 of 3,,run 20 skipped,EnPametfrog_SetupMeleeAttack 0.67 not found; EnRat_SetupIdle 0.67 (+0.00) not found; func_80A326F0 0.64 (-0.03) not found
+4033,004a3070,100,64-256,,0,mm,src/overlays/actors/ovl_Mir_Ray/z_mir_ray.c,MirRay_Destroy,84,ratio 0.57; calls Collider_DestroyJntSph LightContext_RemoveLight; immediates 0 of 3; counterpart fits 0036f170 better,,run 18 skipped,MirRay_Destroy 0.63 not found; ObjBoyo_Init 0.60 (-0.03) not found; EnPeehat_Destroy 0.58 (-0.04) not found
+4034,0013cb60,100,64-256,,0,mm,src/code/z_effect_soft_sprite_old_init.c,EffectSsGSpk_SpawnAccel,136,ratio 0.54; immediates 0 of 3,,run 18 skipped,EffectSsGSpk_SpawnAccel 0.54 not found; EffectSsGSpk_SpawnNoAccel 0.54 (+0.00) not found; Collider_SetQuadVertices 0.53 (-0.01) not found
+4035,001e0f84,100,64-256,FUN_001e0f84,0,,,,,,,run 21 skipped,
+4036,00329dfc,96,64-256,,0,mm,src/overlays/actors/ovl_Boss_Hakugin/z_boss_hakugin.c,BossHakugin_Destroy,140,ratio 0.71; calls Collider_DestroyJntSph; immediates 1 of 3,,run 18 skipped,BossHakugin_Destroy 0.74 not found
+4037,002fbbb0,96,64-256,,0,mm,src/overlays/actors/ovl_Obj_Swprize/z_obj_swprize.c,func_80C256AC,84,ratio 0.67; immediates 1 of 5; counterpart placed elsewhere; counterpart fits 00340c50 better,,run 18 skipped,func_80C256AC 0.67 not found; Boss01_Guard 0.65 (-0.02) not found; Boss01_Kick 0.64 (-0.03) not found
+4038,004f58c4,96,64-256,,0,mm,src/overlays/actors/ovl_En_Railgibud/z_en_railgibud.c,EnRailgibud_SetupWalkToPlayer,88,runner-up: EnOkuta_SetupFloat logged as the wrong pairing; ratio 0.65; immediates 1 of 4,,run 11 skipped,EnOkuta_SetupFloat 0.67 not found; EnRailgibud_SetupWalkToPlayer 0.65 (-0.01) not found; EnTalkGibud_SetupWalkToPlayer 0.65 (-0.01) not found
+4039,004eabec,96,64-256,,0,mm,src/overlays/actors/ovl_En_Railgibud/z_en_railgibud.c,EnRailgibud_SetupWalkToPlayer,88,runner-up: EnOkuta_SetupFloat logged as the wrong pairing; ratio 0.61; immediates 1 of 4; counterpart fits 004f58c4 better,,run 11 skipped,EnOkuta_SetupFloat 0.67 not found; EnRailgibud_SetupWalkToPlayer 0.61 (-0.06) not found; EnTalkGibud_SetupWalkToPlayer 0.61 (-0.06) not found
+4040,001c449c,96,64-256,FUN_001c449c,0,mm,src/code/z_fbdemo.c,TransitionTile_Destroy,104,ratio 0.60; immediates 3 of 6; counterpart fits 0014dacc better,,run 21 skipped,TransitionTile_Destroy 0.60 not found
+4041,003d6d7c,96,64-256,,0,mm,src/code/z_camera.c,Camera_AddQuake,84,ratio 0.49; immediates 1 of 3; counterpart placed elsewhere,,run 18 skipped,Camera_AddQuake 0.49 not found
+4042,005f5880,96,64-256,Unk63C3BC_vfunc_08,0,,,,,,,run 20 skipped,
+4043,004644c0,92,64-256,,0,mm,src/overlays/actors/ovl_En_Ani/z_en_ani.c,EnAni_DefaultBlink,80,ratio 0.88; immediates 5 of 5; counterpart placed elsewhere,,run 18 skipped,EnAni_DefaultBlink 0.88 not found; EnGiant_Update 0.81 (-0.08) not found; func_80C1D458 0.61 (-0.28) not found
+4044,0058da9c,92,64-256,,0,mm,src/overlays/actors/ovl_Demo_Effect/z_demo_effect.c,DemoEffect_WaitForObject,64,ratio 0.72; calls Object_IsLoaded; immediates 1 of 3,,run 2 skipped,DemoEffect_WaitForObject 0.75 not found; ItemEtcetera_WaitForObject 0.75 (+0.00) not found; EnSth2_Update 0.56 (-0.19) not found
+4045,00554fec,92,64-256,,0,mm,src/overlays/actors/ovl_En_Hint_Skb/z_en_hint_skb.c,func_80C204F0,60,runner-up: EnSyatekiWf_Howl logged as the wrong pairing; ratio 0.63; calls Item_DropCollectibleRandom; immediates 0 of 3; counterpart placed elsewhere; counterpart fits 00268d44 better,,run 9 skipped,EnSyatekiWf_Howl 0.78 not found; func_80C204F0 0.66 (-0.12) not found; EnScopecoin_CheckCollectible 0.63 (-0.15) not found
+4046,00227cb4,92,64-256,func_80169FDC,0,mm,src/code/z_play.c,func_80169F78,80,runner-up: func_80169FDC logged as the wrong pairing; ratio 0.60; 1 shared constants; immediates 5 of 7; counterpart fits 00190940 better,,run 2 skipped,func_80169FDC 0.91; func_80169F78 0.63 (-0.28) not found
+4047,003eb2e0,92,64-256,EnTimeTag_Diary_TeachEvanSongSnippets,0,,,,,,,run 20 skipped,
+4048,001c25fc,60,<64,,0,mm,src/overlays/actors/ovl_Obj_Grass/z_obj_grass.c,ObjGrass_Draw,44,ratio 0.77; immediates 0 of 1,,run 18 skipped,ObjGrass_Draw 0.77 not found; BgMbarChair_Init 0.71 (-0.05) not found; ObjVisiblock_Init 0.71 (-0.05) not found
+4049,002473ec,60,<64,,0,mm,src/overlays/actors/ovl_En_GirlA/z_en_girla.c,EnGirlA_CanBuyPotionGreen,56,runner-up: EnGirlA_CanBuyFairy logged as the wrong pairing; ratio 0.76; immediates 2 of 5,,run 6 skipped,EnGirlA_CanBuyFairy 0.76 not found; EnGirlA_CanBuyPotionGreen 0.76 (+0.00) not found; EnGirlA_CanBuyPotionRed 0.76 (+0.00) not found
+4050,0014056c,60,<64,,0,mm,src/overlays/actors/ovl_En_Pr/z_en_pr.c,func_80A32854,56,ratio 0.69; immediates 2 of 3; counterpart fits 001562f0 better,,run 18 skipped,func_80A32854 0.69 not found; EnKakasi_SetupDialogue 0.65 (-0.04) not found; EnDragon_SetupAttack 0.62 (-0.06) not found
+4051,0030c2e0,60,<64,,0,mm,src/overlays/actors/ovl_En_Dg/z_en_dg.c,EnDg_Talk,56,ratio 0.69; immediates 0 of 2,,run 18 skipped,EnDg_Talk 0.69 not found; EnRecepgirl_SetupWait 0.69 (-0.00) not found; EnTakaraya_SetupWait 0.69 (-0.00) not found
+4052,00300238,60,<64,,0,mm,src/overlays/actors/ovl_Oceff_Spot/z_oceff_spot.c,OceffSpot_Destroy,64,ratio 0.65; immediates 0 of 1; counterpart placed elsewhere,,run 18 skipped,OceffSpot_Destroy 0.65 not found; EnSi_Draw 0.64 (-0.00) not found; Environment_Draw 0.57 (-0.07) not found
+4053,00493f50,60,<64,,0,mm,src/overlays/actors/ovl_Obj_Kibako/z_obj_kibako.c,func_809262BC,56,runner-up: func_8096413C logged as the wrong pairing; ratio 0.62; immediates 0 of 2,,run 12 skipped,func_8096413C 0.93 not found; func_809262BC 0.62 (-0.31) not found
+4054,00110220,60,<64,FUN_00110220,0,,,,,,,run 21 skipped,
+4055,001d7400,60,<64,FUN_001d7400,0,,,,,,,run 21 skipped,
+4056,00224540,60,<64,FUN_00224540,0,,,,,,,run 21 skipped,
+4057,005c4f00,60,<64,FUN_005c4f00,0,,,,,,,run 21 skipped,
+4058,003b52f0,88,64-256,,0,mm,src/overlays/actors/ovl_En_Onpuman/z_en_onpuman.c,func_80B1217C,72,runner-up: EnOsn_Talk logged as the wrong pairing; ratio 0.85; calls Message_GetState Message_ShouldAdvance; immediates 1 of 3; counterpart fits 002661cc better,,run 9 skipped,EnOsn_Talk 0.74; func_80B1217C 0.91 (+0.17) not found; EnSob1_EndingInteraction 0.88 (+0.14) not found
+4059,003fd2f0,88,64-256,,0,mm,src/overlays/actors/ovl_En_Dodongo/z_en_dodongo.c,EnDodongo_Destroy,72,ratio 0.75; calls Effect_Destroy; immediates 0 of 2; counterpart placed elsewhere; counterpart fits 003f8b84 better,,run 18 skipped,EnDodongo_Destroy 0.78 not found; EnKaizoku_Destroy 0.73 (-0.05) not found; EnDinofos_Destroy 0.64 (-0.14) not found
+4060,003c88b0,88,64-256,,0,mm,src/code/z_fbdemo.c,TransitionTile_Destroy,104,ratio 0.67; immediates 3 of 6; counterpart fits 0014dacc better,,run 18 skipped,TransitionTile_Destroy 0.67 not found; Sched_SwapFramebufferImpl 0.60 (-0.06) not found; func_80BE895C 0.50 (-0.17) not found
+4061,00575728,88,64-256,,0,mm,src/overlays/actors/ovl_En_Floormas/z_en_floormas.c,func_808D2D30,64,ratio 0.63; immediates 1 of 3; counterpart placed elsewhere; counterpart fits 00341f54 better,,run 11 skipped,func_808D2D30 0.63 not found; EnBigokuta_RiseOutOfWater 0.60 (-0.04) not found; func_80B718C4 0.59 (-0.05) not found
+4062,001fe904,88,64-256,SkelAnime_DrawOpa,0,,,,,,,run 21 skipped,
+4063,005f0098,88,64-256,Unk63C168_vfunc_08,0,,,,,,,run 19 skipped,
+4064,005f3204,88,64-256,Unk63C1F8_vfunc_08,0,,,,,,,run 19 skipped,
+4065,005f34b4,88,64-256,Unk63C258_vfunc_08,0,,,,,,,run 19 skipped,
+4066,005f3dfc,88,64-256,Unk63C2B8_vfunc_08,0,,,,,,,run 20 skipped,
+4067,005f3f2c,88,64-256,Unk63C2F0_vfunc_08,0,,,,,,,run 20 skipped,
+4068,005f507c,88,64-256,Unk63C328_vfunc_08,0,,,,,,,run 20 skipped,
+4069,005f7d3c,88,64-256,Unk63C470_vfunc_08,0,,,,,,,run 20 skipped,
+4070,005f82f4,88,64-256,Unk63C4A4_vfunc_08,0,,,,,,,run 20 skipped,
+4071,005f8788,88,64-256,Unk63C538_vfunc_1C,0,,,,,,,run 20 skipped,
+4072,005fef8c,88,64-256,Unk63C974_vfunc_08,0,,,,,,,run 20 skipped,
+4073,003f11e8,56,<64,,0,mm,src/overlays/actors/ovl_Bg_Dblue_Movebg/z_bg_dblue_movebg.c,BgDblueMovebg_Destroy,60,ratio 0.90; calls DynaPoly_DeleteBgActor; immediates 0 of 2,,run 6 skipped,BgDblueMovebg_Destroy 0.93 not found
+4074,00260e78,56,<64,,0,mm,src/overlays/actors/ovl_En_Kakasi/z_en_kakasi.c,EnKakasi_ValidatePictograph,56,runner-up: EnBigokuta_ValidatePictograph logged as the wrong pairing; ratio 0.86; calls Snap_ValidatePictograph; immediates 1 of 3,,run 11 skipped,EnBigokuta_ValidatePictograph 0.89 not found; EnKakasi_ValidatePictograph 0.89 (+0.00) not found; EnDnq_ValidatePictograph 0.79 (-0.10) not found
+4075,00580a88,56,<64,,0,mm,src/overlays/actors/ovl_En_Mt_tag/z_en_mt_tag.c,EnMttag_ShowCantWinMessage,56,runner-up: func_80BD1BF0 logged as the wrong pairing; ratio 0.79; calls Player_SetCsActionWithHaltedActors; immediates 1 of 2; counterpart placed elsewhere,,run 9 skipped,func_80BD1BF0 0.92; EnMttag_ShowCantWinMessage 0.82 (-0.11) not found; BgIcefloe_Update 0.77 (-0.15) not found
+4076,0031b808,56,<64,,0,mm,src/overlays/actors/ovl_En_Am/z_en_am.c,EnAm_Destroy,40,ratio 0.75; immediates 0 of 2; counterpart fits 003c3e68 better,,run 18 skipped,EnAm_Destroy 0.75 not found; EnAni_Destroy 0.75 (+0.00) not found; EnBigokuta_Destroy 0.75 (+0.00) not found
+4077,00618f80,56,<64,,0,mm,src/overlays/actors/ovl_En_Kusa2/z_en_kusa2.c,func_80A5D754,52,ratio 0.74; immediates 1 of 1; counterpart fits 00109164 better,,run 9 skipped,func_80A5D754 0.74 not found
+4078,0061b2c4,56,<64,,0,mm,src/overlays/actors/ovl_En_Kusa2/z_en_kusa2.c,func_80A5D754,52,ratio 0.74; immediates 1 of 1; counterpart fits 00109164 better,,run 9 skipped,func_80A5D754 0.74 not found
+4079,0061b780,56,<64,,0,mm,src/overlays/actors/ovl_En_Kusa2/z_en_kusa2.c,func_80A5D754,52,ratio 0.74; immediates 1 of 1; counterpart fits 00109164 better,,run 9 skipped,func_80A5D754 0.74 not found
+4080,0048ffec,56,<64,EnDekubaba_SetupPrepareLunge,0,mm,src/overlays/actors/ovl_En_Po_Composer/z_en_po_composer.c,EnPoComposer_SetupCutscenePlayCurse,48,ratio 0.69; immediates 0 of 2; counterpart fits 003f88d0 better,,run 7 skipped,EnPoComposer_SetupCutscenePlayCurse 0.69 not found; EnPoComposer_SetupLowerArms 0.69 (+0.00) not found; EnPoComposer_SetupRoll 0.69 (+0.00) not found
+4081,00354144,56,<64,,0,mm,src/overlays/actors/ovl_En_Grasshopper/z_en_grasshopper.c,EnGrasshopper_Destroy,48,ratio 0.62; calls Collider_DestroyJntSph; immediates 1 of 1,,run 18 skipped,EnGrasshopper_Destroy 0.65 not found; EnNb_Destroy 0.61 (-0.04) not found; EnLiftNuts_Destroy 0.55 (-0.09) not found
+4082,00493988,56,<64,,0,mm,src/code/z_actor.c,Actor_OtherIsTargeted,44,ratio 0.64; immediates 2 of 4; counterpart placed elsewhere,,run 18 skipped,Actor_OtherIsTargeted 0.64 not found; func_80A68BA0 0.58 (-0.06) not found
+4083,004d06c0,56,<64,FUN_004d06c0,0,mm,src/overlays/gamestates/ovl_file_choose/z_file_nameset_NES.c,FileSelect_NameEntryWaitForFlashSave,48,ratio 0.62; immediates 1 of 2,,run 21 skipped,FileSelect_NameEntryWaitForFlashSave 0.62 not found; FileSelect_OptionsWaitForFlashSave 0.62 (+0.00) not found
+4084,00285694,56,<64,,0,mm,src/overlays/actors/ovl_En_Death/z_en_death.c,EnDeath_Dead,52,ratio 0.59; immediates 1 of 3; counterpart placed elsewhere,,run 18 skipped,EnDeath_Dead 0.59 not found; EnFirefly_SetupFlyAway 0.59 (+0.00) not found; EnKakasi_SetupIdleRisen 0.59 (+0.00) not found
+4085,00132dac,56,<64,,0,mm,src/overlays/actors/ovl_En_Ruppecrow/z_en_ruppecrow.c,EnRuppecrow_CanSpawnBlueRupees,68,ratio 0.58; immediates 5 of 7,,run 18 skipped,EnRuppecrow_CanSpawnBlueRupees 0.58 not found
+4086,00160e94,56,<64,,0,mm,src/code/z_play_hireso.c,BombersNotebook_Destroy,76,ratio 0.55; immediates 3 of 7; counterpart fits 003c6b5c better,,run 21 skipped,BombersNotebook_Destroy 0.55 not found; Actor_FreeOverlay 0.50 (-0.05) not found
+4087,00166d30,56,<64,FUN_00166d30,0,,,,,,,run 21 skipped,
+4088,005c4e84,56,<64,FUN_005c4e84,0,,,,,,,run 21 skipped,
+4089,004e21b4,84,64-256,,0,oot3d,src/game/actors/En_Vase/z_en_vase.cpp,EnVase_Draw,76,ratio 0.75; immediates 1 of 3; counterpart fits 004d6274 better,,run 18 skipped,EnVase_Draw 0.75 not found; ObjBombiwa_Draw 0.75 (+0.00) not found; BgGndNisekabe_Draw 0.64 (-0.11) not found
+4090,002d9bf0,84,64-256,,0,mm,src/overlays/actors/ovl_En_Wiz/z_en_wiz.c,EnWiz_Destroy,68,ratio 0.53; immediates 0 of 2; counterpart fits 004e8c40 better,,run 11 skipped,EnWiz_Destroy 0.53 not found
+4091,0060b5fc,84,64-256,,0,mm,src/overlays/actors/ovl_En_Fu/z_en_fu.c,func_80961D10,84,ratio 0.52; immediates 3 of 9,,run 12 skipped,func_80961D10 0.52 not found
+4092,0020a9dc,84,64-256,,0,,,,,,,run 21 skipped,
+4093,005c2620,84,64-256,FUN_005c2620,0,,,,,,,run 20 skipped,
+4094,003f8b84,80,64-256,,0,mm,src/overlays/actors/ovl_En_Dodongo/z_en_dodongo.c,EnDodongo_Destroy,72,ratio 0.84; calls Collider_DestroyJntSph Effect_Destroy; immediates 0 of 1; counterpart placed elsewhere,,run 18 skipped,EnDodongo_Destroy 0.90 not found; EnKaizoku_Destroy 0.85 (-0.05) not found; EnDinofos_Destroy 0.82 (-0.08) not found
+4095,002b5054,80,64-256,,0,mm,src/overlays/actors/ovl_En_Time_Tag/z_en_time_tag.c,EnTimeTag_SoaringEngraving_SubsequentInteraction,68,ratio 0.70; calls Message_GetState; immediates 1 of 2; counterpart fits 003c0ef8 better,,run 6 skipped,EnTimeTag_SoaringEngraving_SubsequentInteraction 0.73 not found; func_80B1217C 0.71 (-0.02) not found; EnTimeTag_KickOut_Transition 0.70 (-0.03) not found
+4096,00220288,80,64-256,,0,mm,src/code/z_skin_matrix.c,SkinMatrix_Vec3fToVec3s,52,runner-up: Collider_UpdateCylinder logged as the wrong pairing; ratio 0.73; immediates 0 of 1,,run 5 skipped,Collider_UpdateCylinder 0.73 not found; SkinMatrix_Vec3fToVec3s 0.73 (+0.00) not found; Map_SetAreaEntrypoint 0.72 (-0.01) not found
+4097,004d27c8,80,64-256,,0,mm,src/overlays/actors/ovl_Obj_Swprize/z_obj_swprize.c,func_80C2572C,64,ratio 0.72; immediates 1 of 2; counterpart placed elsewhere; counterpart fits 0033720c better,,run 11 skipped,func_80C2572C 0.72 not found; EnKarebaba_Dead 0.64 (-0.08) not found; EnPametfrog_RearOnSnapperWave 0.62 (-0.11) not found
+4098,001694e0,80,64-256,LayoutManager_Ctor,0,,,,,,,run 21 skipped,
+4099,00326b7c,52,<64,,0,mm,src/overlays/actors/ovl_En_Osn/z_en_osn.c,EnOsn_Destroy,36,ratio 0.82; immediates 0 of 1,,run 18 skipped,EnOsn_Destroy 0.82 not found; EnTrt_Destroy 0.82 (+0.00) not found; EnTrt2_Destroy 0.82 (+0.00) not found
+4100,005efd1c,52,<64,,0,mm,src/overlays/actors/ovl_En_Mt_tag/z_en_mt_tag.c,EnMttag_ShowCantWinMessage,56,ratio 0.81; immediates 0 of 2; counterpart placed elsewhere; counterpart fits 00580a88 better,,run 18 skipped,EnMttag_ShowCantWinMessage 0.81 not found; Skin_GetLimbPos 0.64 (-0.17) not found; EnRacedog_PostLimbDraw 0.60 (-0.21) not found
+4101,0046e5e4,52,<64,,0,mm,src/overlays/actors/ovl_Obj_Kzsaku/z_obj_kzsaku.c,func_80C08C84,48,runner-up: func_80C0AB14 logged as the wrong pairing; ratio 0.72; immediates 0 of 3,,run 6 skipped,func_80C0AB14 0.72 not found; func_80C08C84 0.72 (+0.00) not found
+4102,003c6b5c,52,<64,,0,mm,src/code/z_play_hireso.c,BombersNotebook_Destroy,76,ratio 0.62; immediates 2 of 7,,run 18 skipped,BombersNotebook_Destroy 0.62 not found
+4103,0020bba4,52,<64,FUN_0020bba4,0,,,,,,,run 21 skipped,
+4104,00240c0c,52,<64,FUN_00240c0c,0,,,,,,,run 21 skipped,
+4105,0025f5d4,52,<64,OceffSpot_End,0,,,,,,,run 20 skipped,
+4106,0043f6b4,52,<64,FUN_0043f6b4,0,,,,,,,run 21 skipped,
+4107,00126b3c,76,64-256,,0,mm,src/overlays/actors/ovl_En_Kusa2/z_en_kusa2.c,func_80A5D754,52,runner-up: CutsceneFlags_UnsetAll logged as the wrong pairing; ratio 0.75; immediates 1 of 1; counterpart fits 00109164 better,,run 6 skipped,CutsceneFlags_UnsetAll 0.75 not found; func_80A5D754 0.75 (+0.00) not found
+4108,0046baec,76,64-256,,0,mm,src/overlays/actors/ovl_En_Invadepoh_Demo/z_en_invadepoh_demo.c,EnInvadepohDemo_Romani_Init,72,runner-up: EnInvadepohDemo_Alien_Init logged as the wrong pairing; ratio 0.65; calls Actor_ProcessInitChain Object_GetSlot; immediates 0 of 2; counterpart placed elsewhere,,run 11 skipped,EnInvadepohDemo_Alien_Init 0.83 not found; EnInvadepohDemo_CowTail_Init 0.74 (-0.09) not found; EnInvadepohDemo_Romani_Init 0.71 (-0.12) not found
+4109,004cea7c,76,64-256,,0,mm,src/overlays/actors/ovl_Obj_Takaraya_Wall/z_obj_takaraya_wall.c,ObjTakarayaWall_Destroy,96,ratio 0.70; immediates 1 of 4,,run 18 skipped,ObjTakarayaWall_Destroy 0.70 not found
+4110,005e57b8,76,64-256,,0,mm,src/code/z_collision_check.c,Collider_SetQuadVertices,80,ratio 0.67; immediates 0 of 2; counterpart placed elsewhere,,run 21 skipped,Collider_SetQuadVertices 0.67 not found
+4111,0017d170,76,64-256,FUN_0017d170,0,,,,,,,run 21 skipped,
+4112,00603bc8,76,64-256,Unk63CF48_vfunc_1C,0,,,,,,,run 20 skipped,
+4113,0015aa60,48,<64,,0,mm,src/overlays/actors/ovl_Obj_Um/z_obj_um.c,func_80B79A24,32,runner-up: Actor_IsSmallChest logged as the wrong pairing; ratio 0.80; immediates 4 of 6; counterpart fits 00196c24 better,,run 5 skipped,Actor_IsSmallChest 0.83 not found; func_80B79A24 0.80 (-0.03) not found
+4114,0030c0f4,48,<64,,0,mm,src/overlays/actors/ovl_En_Floormas/z_en_floormas.c,func_808D0B08,52,ratio 0.80; immediates 0 of 1,,run 18 skipped,func_808D0B08 0.80 not found; func_808D0ECC 0.80 (+0.00) not found; func_80B2D5DC 0.80 (+0.00) not found
+4115,001cf004,48,<64,FUN_001cf004,0,mm,src/overlays/actors/ovl_En_Rd/z_en_rd.c,EnRd_ShouldNotDance,64,ratio 0.79; immediates 2 of 5,,run 18 skipped,EnRd_ShouldNotDance 0.79 not found; EnToto_HandleTalk_Event 0.77 (-0.02) not found; BgKin2Picture_IsSkulltulaCollected 0.70 (-0.09) not found
+4116,0015d274,48,<64,,0,mm,src/code/z_eventmgr.c,CutsceneManager_GetCutsceneEntryImpl,36,runner-up: CutsceneManager_GetCutsceneEntry logged as the wrong pairing; ratio 0.76; immediates 1 of 2; counterpart fits 0020f804 better,,run 6 skipped,CutsceneManager_GetCutsceneEntry 0.76 not found; CutsceneManager_GetCutsceneEntryImpl 0.76 (+0.00) not found; CutsceneManager_GetAdditionalCsId 0.64 (-0.12) not found
+4117,004c8438,48,<64,,0,mm,src/overlays/actors/ovl_En_Goroiwa/z_en_goroiwa.c,EnGoroiwa_Destroy,40,ratio 0.73; immediates 0 of 1,,run 18 skipped,EnGoroiwa_Destroy 0.73 not found; EnPp_Destroy 0.56 (-0.16) not found
+4118,003b31c0,48,<64,,0,mm,src/overlays/actors/ovl_En_Trt/z_en_trt.c,EnTrt_Init,36,ratio 0.67; calls Actor_ProcessInitChain; immediates 0 of 2,,run 18 skipped,EnTrt_Init 0.70 not found; EnPametfrog_ApplyStun 0.67 (-0.03) not found; BgIkninSusceil_Init 0.66 (-0.04) not found
+4119,00141adc,48,<64,,0,mm,src/code/z_kaleido_manager.c,KaleidoManager_ClearOvl,60,ratio 0.67; immediates 2 of 2,,run 18 skipped,KaleidoManager_ClearOvl 0.67 not found; func_80A32854 0.62 (-0.05) not found; EnDragon_SetupAttack 0.55 (-0.11) not found
+4120,0060a2f0,48,<64,,0,mm,src/overlays/actors/ovl_En_Gs/z_en_gs.c,func_80997A90,60,runner-up: Actor_IsSmallChest logged as the wrong pairing; ratio 0.59; immediates 1 of 8,,run 5 skipped,Actor_IsSmallChest 0.92 not found; func_80997A90 0.59 (-0.32) not found
+4121,001d5318,48,<64,Unk7CDB30_Ctor,0,,,,,,,run 21 skipped,
+4122,00224424,48,<64,FUN_00224424,0,,,,,,,run 21 skipped,
+4123,00412618,48,<64,Audio_RestorePrevBgm,0,,,,,,,run 21 skipped,
+4124,0044dce4,72,64-256,,0,oot3d,src/game/actors/Obj_Kibako2/z_obj_kibako2.cpp,ObjKibako2_Destroy,64,ratio 0.76; calls DynaPoly_DeleteBgActor; immediates 1 of 3,,run 18 skipped,ObjKibako2_Destroy 0.79 not found; EnFamos_Destroy 0.77 (-0.02) not found; EnHorseLinkChild_Destroy 0.77 (-0.02) not found
+4125,00278f40,72,64-256,func_80C02704,0,mm,src/overlays/actors/ovl_En_Goroiwa/z_en_goroiwa.c,func_80941F10,60,ratio 0.73; immediates 2 of 3; counterpart placed elsewhere,,run 18 skipped,func_80941F10 0.73 not found; Actor1DA_Update 0.56 (-0.16) not found
+4126,0023bd34,72,64-256,,0,mm,src/overlays/actors/ovl_Boss_01/z_boss_01.c,Boss01_Stunned,76,ratio 0.65; immediates 1 of 2; counterpart placed elsewhere,,run 18 skipped,Boss01_Stunned 0.65 not found; EnKnight_LowSwingEnd 0.59 (-0.05) not found; BgInibsMovebg_Draw 0.56 (-0.08) not found
+4127,005a9430,72,64-256,FUN_005a9430,0,mm,src/overlays/actors/ovl_En_Baisen/z_en_baisen.c,func_80BE895C,88,ratio 0.50; immediates 2 of 4; counterpart fits 003c88b0 better,,run 21 skipped,func_80BE895C 0.50 not found
+4128,00260bbc,72,64-256,ObjUm_SetPlayerPosition,0,,,,,,,run 11 skipped 13,
+4129,005c5910,72,64-256,Unk63AB30_Ctor,0,,,,,,,run 21 skipped,
+4130,004e0834,68,64-256,,0,mm,src/overlays/actors/ovl_En_Syateki_Dekunuts/z_en_syateki_dekunuts.c,EnSyatekiDekunuts_WaitToStart,68,ratio 0.94; calls Actor_PlaySfx; immediates 1 of 3,,run 6 skipped,EnSyatekiDekunuts_WaitToStart 0.97 not found; func_80B2A01C 0.58 (-0.39) not found
+4131,0033720c,68,64-256,func_80A60CDC,0,mm,src/overlays/actors/ovl_Obj_Swprize/z_obj_swprize.c,func_80C2572C,64,ratio 0.85; immediates 2 of 2; counterpart placed elsewhere,,run 18 skipped,func_80C2572C 0.85 not found; func_80998704 0.71 (-0.14) not found; func_80B2E3B0 0.64 (-0.21) not found
+4132,00362258,68,64-256,,0,oot3d,src/game/actors/En_Kz/z_en_kz.cpp,EnKz_Destroy,64,ratio 0.79; immediates 0 of 1,,run 18 skipped,EnKz_Destroy 0.79 not found
+4133,002a2b04,68,64-256,,0,mm,src/overlays/actors/ovl_Obj_Moon_Stone/z_obj_moon_stone.c,func_80C0670C,44,ratio 0.71; calls Actor_TextboxIsClosing; immediates 1 of 4; counterpart placed elsewhere; counterpart fits 00465734 better,,run 18 skipped,func_80C0670C 0.74 not found; EnTsn_Seahorse_RemoveFromFishbowl 0.74 (-0.00) not found; func_80BD1C38 0.69 (-0.06) not found
+4134,00140d40,68,64-256,,0,mm,src/overlays/actors/ovl_Obj_Grass/z_obj_grass.c,ObjGrass_Draw,44,ratio 0.71; counterpart fits 001c25fc better,,run 17 skipped,ObjGrass_Draw 0.71 not found; BgMbarChair_Init 0.60 (-0.11) not found; ObjVisiblock_Init 0.60 (-0.11) not found
+4135,003a1934,68,64-256,,0,mm,src/overlays/actors/ovl_En_Rsn/z_en_rsn.c,EnRsn_Update,72,ratio 0.69; immediates 0 of 1,,run 18 skipped,EnRsn_Update 0.69 not found; ObjTakarayaWall_Update 0.67 (-0.02) not found; BossHakugin_UpdateStationaryCrushingRocks 0.62 (-0.06) not found
+4136,00140b60,68,64-256,,0,mm,src/overlays/actors/ovl_En_Tsn/z_en_tsn.c,EnTsn_Seahorse_RemoveFromFishbowl,56,ratio 0.65; immediates 1 of 2; counterpart placed elsewhere; counterpart fits 002a2b04 better,,run 18 skipped,EnTsn_Seahorse_RemoveFromFishbowl 0.65 not found; func_80C204F0 0.62 (-0.02) not found; EnHakurock_LargeStalactite_Wait 0.62 (-0.02) not found
+4137,001e0fe8,68,64-256,SeqPlayerMgr_Ctor,0,,,,,,,run 21 skipped,
+4138,003f88d0,44,<64,,0,mm,src/overlays/actors/ovl_Bg_Icefloe/z_bg_icefloe.c,func_80AC4CF0,40,ratio 0.86; calls Actor_PlaySfx; immediates 0 of 1,,run 18 skipped,func_80AC4CF0 0.89 not found; EnPoComposer_SetupRaiseArms 0.88 (-0.01) not found; func_80B145F4 0.88 (-0.01) not found
+4139,00413df4,44,<64,,0,mm,src/overlays/actors/ovl_En_Recepgirl/z_en_recepgirl.c,EnRecepgirl_SetupTalk,48,ratio 0.78; immediates 0 of 1,,run 18 skipped,EnRecepgirl_SetupTalk 0.78 not found; func_80877D50 0.74 (-0.05) not found; EnOkuta_SetupHide 0.74 (-0.05) not found
+4140,0031f030,44,<64,,0,mm,src/overlays/actors/ovl_En_Hgo/z_en_hgo.c,EnHgo_PostLimbDraw,36,ratio 0.60; immediates 0 of 1,,run 18 skipped,EnHgo_PostLimbDraw 0.60 not found
+4141,0059c03c,44,<64,,0,mm,src/overlays/actors/ovl_En_Tite/z_en_tite.c,func_80893ADC,36,ratio 0.60; immediates 2 of 4,,run 11 skipped,func_80893ADC 0.60 not found
+4142,00315444,44,<64,FUN_00315444,0,,,,,,,run 21 skipped,
+4143,00388c04,44,<64,Actor_ChangeAnimationByInfo,0,,,,,,,run 21 skipped,
+4144,003f0b08,64,64-256,,0,mm,src/overlays/actors/ovl_Arrow_Fire/z_arrow_fire.c,ArrowFire_Destroy,48,ratio 0.79; calls Magic_Reset; immediates 0 of 3,,run 18 skipped,ArrowFire_Destroy 0.82 not found
+4145,003fc7c8,64,64-256,EnIshi_DrawIshiObject,0,oot3d,src/game/actors/En_Vase/z_en_vase.cpp,EnVase_Draw,76,ratio 0.80; immediates 2 of 3; counterpart fits 004d6274 better,,run 11 skipped,EnVase_Draw 0.80 not found; ObjBombiwa_Draw 0.80 (+0.00) not found
+4146,004915bc,64,64-256,,0,mm,src/overlays/actors/ovl_En_Bomjima/z_en_bomjima.c,func_80BFF3F0,52,ratio 0.76; immediates 1 of 4,,run 11 skipped,func_80BFF3F0 0.76 not found; func_80893ED4 0.75 (-0.01) not found; func_808BD78C 0.74 (-0.02) not found
+4147,004afadc,64,64-256,,0,mm,src/overlays/actors/ovl_En_Bomjima/z_en_bomjima.c,func_80BFF3F0,52,ratio 0.76; immediates 0 of 4; counterpart fits 004915bc better,,run 11 skipped,func_80BFF3F0 0.76 not found; func_80893ED4 0.75 (-0.01) not found; func_808BD78C 0.74 (-0.02) not found
+4148,0029a37c,64,64-256,,0,mm,src/overlays/actors/ovl_Dm_Char06/z_dm_char06.c,DmChar06_Init,68,ratio 0.73; calls Actor_SetScale; immediates 0 of 2,,run 18 skipped,DmChar06_Init 0.76 not found; func_80C01FD4 0.67 (-0.09) not found; ObjGrassCarry_Init 0.59 (-0.17) not found
+4149,00545190,64,64-256,,0,mm,src/overlays/actors/ovl_En_Ge2/z_en_ge2.c,EnGe2_TurnToPlayerFast,48,ratio 0.71; calls Math_SmoothStepToS; immediates 0 of 3; counterpart placed elsewhere,,run 18 skipped,EnGe2_TurnToPlayerFast 0.74 not found; func_80AC0A7C 0.58 (-0.16) not found
+4150,00556680,64,64-256,,0,mm,src/overlays/actors/ovl_En_Am/z_en_am.c,func_808B04E4,40,ratio 0.62; immediates 0 of 4,,run 11 skipped,func_808B04E4 0.62 not found
+4151,005fcdd4,64,64-256,,0,mm,src/code/z_sram_NES.c,Sram_ResetSave,64,ratio 0.56; immediates 1 of 2,,run 18 skipped,Sram_ResetSave 0.56 not found
+4152,001b2574,64,64-256,FUN_001b2574,0,,,,,,,run 21 skipped,
+4153,005c4ebc,64,64-256,FUN_005c4ebc,0,,,,,,,run 21 skipped,
+4154,005fd898,40,<64,,0,mm,src/code/c_keyframe.c,FrameCtrl_Init,40,ratio 0.80; immediates 0 of 1; counterpart fits 00603b9c better,,run 18 skipped,FrameCtrl_Init 0.80 not found; FrameCtrl_Reset 0.80 (+0.00) not found; SkelCurve_Clear 0.73 (-0.07) not found
+4155,004c3cec,40,<64,,0,mm,src/overlays/actors/ovl_Dm_Hina/z_dm_hina.c,func_80A1F56C,52,runner-up: Actor_TextboxIsClosing logged as the wrong pairing; ratio 0.70; calls Message_GetState; immediates 1 of 3; counterpart placed elsewhere,,run 5 skipped,Actor_TextboxIsClosing 0.76 not found; func_80A1F56C 0.73 (-0.03) not found; func_808B9E94 0.73 (-0.03) not found
+4156,0017eafc,40,<64,LayoutDrawManager_Draw,0,,,,,,,run 21 skipped,
+4157,003c3e68,36,<64,,0,oot3d,src/game/actors/Bg_Hidan_Firewall/z_bg_hidan_firewall.cpp,BgHidanFirewall_Destroy,44,ratio 0.90; immediates 1 of 1; counterpart fits 003c9a6c better,,run 18 skipped,BgHidanFirewall_Destroy 0.90 not found; ObjBombiwa_Destroy 0.90 (+0.00) not found; EnAm_Destroy 0.84 (-0.06) not found
+4158,00123d14,36,<64,,0,mm,src/code/z_play.c,Play_InCsMode,40,ratio 0.74; immediates 3 of 3; counterpart placed elsewhere,,run 18 skipped,Play_InCsMode 0.74 not found
+4159,0060a6d4,36,<64,,0,mm,src/code/z_demo.c,Cutscene_IsPlaying,40,ratio 0.74; immediates 2 of 3; counterpart placed elsewhere,,run 6 skipped,Cutscene_IsPlaying 0.74 not found
+4160,003542f4,36,<64,,0,mm,src/overlays/actors/ovl_En_Minifrog/z_en_minifrog.c,EnMinifrog_Destroy,52,ratio 0.73; immediates 0 of 1,,run 18 skipped,EnMinifrog_Destroy 0.73 not found; EnRailgibud_Cutscene_Update 0.70 (-0.03) not found; EnGrasshopper_Destroy 0.60 (-0.13) not found
+4161,00318318,36,<64,,0,mm,src/overlays/actors/ovl_Bg_Dblue_Elevator/z_bg_dblue_elevator.c,BgDblueElevator_SetupPause,44,ratio 0.70; immediates 0 of 1,,run 6 skipped,BgDblueElevator_SetupPause 0.70 not found
+4162,003b2a70,36,<64,,0,mm,src/overlays/actors/ovl_En_Railgibud/z_en_railgibud.c,EnRailgibud_Cutscene_Update,44,runner-up: EnMinifrog_Destroy logged as the wrong pairing; ratio 0.70; counterpart placed elsewhere; counterpart fits 00299d84 better,,run 6 skipped,EnMinifrog_Destroy 0.73 not found; EnRailgibud_Cutscene_Update 0.70 (-0.03) not found; EnGrasshopper_Destroy 0.60 (-0.13) not found
+4163,00341cfc,36,<64,,0,mm,src/overlays/actors/ovl_Bg_F40_Block/z_bg_f40_block.c,func_80BC4530,48,runner-up: Actor_TextboxIsClosing logged as the wrong pairing; ratio 0.67; immediates 1 of 1; counterpart placed elsewhere; counterpart fits 002dc340 better,,run 5 skipped,Actor_TextboxIsClosing 0.79 not found; func_80BC4530 0.67 (-0.13) not found; func_80A1F56C 0.67 (-0.13) not found
+4164,001327f0,36,<64,,0,mm,src/overlays/actors/ovl_En_Floormas/z_en_floormas.c,func_808D0F14,40,ratio 0.63; immediates 1 of 2; counterpart fits 00252068 better,,run 21 skipped,func_808D0F14 0.63 not found; EnRd_Crouch 0.63 (+0.00) not found; func_80877D90 0.61 (-0.02) not found
+4165,001b654c,36,<64,FUN_001b654c,0,,,,,,,run 21 skipped,
+4166,003eb494,36,<64,func_80B943C0,0,,,,,,,run 20 skipped,
+4167,0015bb18,32,<64,,0,mm,src/code/z_skin.c,func_801382C4,32,ratio 1.00; counterpart fits 001376d0 better,,run 3 skipped,func_801382C4 1.00 not found; VisFbuf_SetBgGeneral 1.00 (+0.00) not found
+4168,00134d78,32,<64,,0,mm,src/overlays/actors/ovl_Obj_Um/z_obj_um.c,ObjUm_DefaultAnim,32,ratio 0.88; immediates 0 of 1,,run 18 skipped,ObjUm_DefaultAnim 0.88 not found
+4169,00196c24,32,<64,,0,mm,src/code/z_actor.c,Actor_IsSmallChest,48,runner-up: func_80B79A24 logged as the wrong pairing; ratio 0.80; immediates 2 of 7; counterpart placed elsewhere; counterpart fits 0060a2f0 better,,run 3 skipped,func_80B79A24 1.00; Actor_IsSmallChest 0.80 (-0.20) not found; func_800B7128 0.67 (-0.33) not found
+4170,00115898,32,<64,,0,mm,src/code/z_env_flags.c,CutsceneFlags_UnsetAll,52,runner-up: func_80867BDC logged as the wrong pairing; ratio 0.76; immediates 1 of 1; counterpart placed elsewhere; counterpart fits 005f3350 better,,run 6 skipped,func_80867BDC 0.82; CutsceneFlags_UnsetAll 0.76 (-0.06) not found; func_80A5D754 0.76 (-0.06) not found
+4171,00618a28,32,<64,,0,mm,src/code/c_keyframe.c,FrameCtrl_Init,40,ratio 0.67; immediates 0 of 1; counterpart fits 00603b9c better,,run 18 skipped,FrameCtrl_Init 0.67 not found; FrameCtrl_Reset 0.67 (+0.00) not found; CollisionCheck_ResetDamage 0.63 (-0.04) not found
+4172,003e3fac,2720,1K-4K,,0,mm,src/code/z_camera.c,Camera_Normal1,4024,runner-up: Camera_Jump3 logged as the wrong pairing; ratio 0.20; calls Camera_CalcAtDefault Camera_CalcAtForScreen Camera_CalcDefaultPitch Camera_GetFocalActorHeight; immediates 47 of 90; counterpart fits 00448140 better,CopyF32: core-copy,run 9 skipped,Camera_Jump3 1.09; Camera_Normal1 0.47 (-0.62) not found; Camera_Normal3 0.43 (-0.66) not found
+4173,003ff220,2416,1K-4K,EnOkuta_Update,0,,,,,,CopyF32: core-copy,run 11 skipped,
+4174,005f1864,2384,1K-4K,Unk63C168_vfunc_1C,0,,,,,,,run 19 skipped,
+4175,003d6334,2344,1K-4K,,0,mm,src/overlays/actors/ovl_En_Tite/z_en_tite.c,func_80895FF8,1476,ratio 0.39; calls Actor_ApplyDamage Actor_PlaySfx Actor_SetColorFilter Actor_SetDropFlag; immediates 57 of 104,CopyF32: core-copy,run 11 skipped,func_80895FF8 0.66 not found
+4176,002e5374,2200,1K-4K,,0,mm,src/overlays/actors/ovl_En_Ot/z_en_ot.c,EnOt_Init,1572,ratio 0.52; calls ActorShape_Init Actor_Kill Actor_PlaySfx Actor_ProcessInitChain; immediates 44 of 72,,run 12 skipped,EnOt_Init 0.88 not found
+4177,005f6460,1768,1K-4K,Unk63C3BC_vfunc_1C,0,,,,,,,run 20 skipped,
+4178,00579990,1676,1K-4K,ObjGrassCarry_Fall,0,,,,,,CopyF32: core-copy,run 11 skipped 251,
+4179,005f44b4,1512,1K-4K,Unk63C2F0_vfunc_1C,0,,,,,,,run 20 skipped,
+4180,0047ef50,1108,1K-4K,EnKarebaba_Draw,0,,,,,,CopyF32: core-copy,run 11 skipped,
+4181,003510ac,1056,1K-4K,,0,mm,src/overlays/actors/ovl_En_Peehat/z_en_peehat.c,func_8089874C,1084,ratio 0.21; calls Actor_ApplyDamage Actor_PlaySfx Actor_SetColorFilter Actor_SetDropFlag; immediates 18 of 51; counterpart fits 0047aaa4 better,,run 11 skipped,func_8089874C 0.39 not found
+4182,004e5b30,660,256-1K,ObjKendoKanban_SetupTumble,1,mm,src/overlays/actors/ovl_Obj_Kendo_Kanban/z_obj_kendo_kanban.c,ObjKendoKanban_SetupTumble,656,ratio 0.45; same name; calls Actor_SpawnAsChild; immediates 11 of 13,compiler: struct-vfp,,ObjKendoKanban_SetupTumble 0.48
+4183,00368e44,600,256-1K,,1,mm,src/overlays/actors/ovl_En_Test/z_en_test.c,EnTest_Init,424,ratio 0.64; calls Actor_Kill Actor_SetScale func_800C0094; immediates 6 of 11,compiler: struct-vfp,,EnTest_Init 0.73
+4184,005453d0,568,256-1K,,1,mm,src/code/z_camera.c,func_800CC260,504,ratio 0.55; calls BgCheck_CameraLineTest1 CollisionCheck_LineOCCheck OLib_AddVecGeoToVec3f Rand_ZeroOne; immediates 8 of 10,compiler: core-copy int-vfp,,func_800CC260 0.67
+4185,001cf064,476,256-1K,,1,mm,src/code/z_bgcheck.c,BgCheck_CheckLineAgainstDyna,476,ratio 0.79; calls Math3D_LineVsSph; immediates 18 of 18,compiler: int-vfp,,BgCheck_CheckLineAgainstDyna 0.82
+4186,001f2cf4,368,256-1K,Actor_SpawnFloorDustRing,1,mm,src/code/z_actor.c,Actor_SpawnFloorDustRing,352,ratio 0.80; same name; calls Math_CosF Math_SinF Rand_ZeroOne func_800B1210; immediates 7 of 7,compiler: int-vfp,,Actor_SpawnFloorDustRing 0.92
+4187,004e1994,188,64-256,func_800B3030,1,mm,src/code/z_effect_soft_sprite_old_init.c,func_800B3030,180,ratio 0.83; same name; calls EffectSs_Spawn Math_Vec3f_Copy; immediates 2 of 3,compiler: int-vfp,,func_800B3030 0.89; EffectSsEnIce_SpawnFlying 0.47 (-0.41) not found
+4188,003f3338,188,64-256,FUN_003f3338,1,mm,src/code/z_effect_soft_sprite_old_init.c,EffectSsKakera_Spawn,172,ratio 0.62; calls EffectSs_Spawn Math_Vec3f_Copy; immediates 2 of 3,compiler: int-vfp,,EffectSsKakera_Spawn 0.68; EffectSsFireTail_Spawn 0.52 (-0.16) not found; EffectSsDust_Spawn 0.49 (-0.19) not found
+4189,0037925c,356,256-1K,,1,mm,src/overlays/actors/ovl_En_Syateki_Man/z_en_syateki_man.c,EnSyatekiMan_Town_MovePlayerAndSayHighScore,304,ratio 0.67; calls Actor_SetControlStickData Math_Vec3f_DistXZ Math_Vec3f_Yaw Message_StartTextbox; immediates 7 of 8,compiler: struct-vfp,,EnSyatekiMan_Town_MovePlayerAndSayHighScore 0.79; EnSyatekiMan_Swamp_MovePlayerAndExplainRules 0.64 (-0.15) not found
+4190,0038e438,172,64-256,EffectSsKakera_Spawn,1,mm,src/code/z_effect_soft_sprite_old_init.c,EffectSsKakera_Spawn,172,ratio 0.51; same name; calls EffectSs_Spawn Math_Vec3f_Copy; immediates 2 of 2; counterpart fits 003f3338 better,compiler: int-vfp,,EffectSsKakera_Spawn 0.57; EffectSsIcePiece_Spawn 0.60 (+0.03) not found; EffectSsDFire_Spawn 0.57 (-0.00) not found
+4191,001ebeb0,296,256-1K,EffectSsHahen_SpawnBurst,1,mm,src/code/z_effect_soft_sprite_old_init.c,EffectSsHahen_SpawnBurst,300,ratio 0.83; same name; calls EffectSs_Spawn Math_Vec3f_Copy Rand_ZeroOne; immediates 5 of 5,compiler: int-vfp,,EffectSsHahen_SpawnBurst 0.92
+4192,002bee08,280,256-1K,func_800BBFB0,1,mm,src/code/z_actor.c,func_800BBFB0,272,ratio 0.70; same name; calls Rand_ZeroOne func_800B1210; immediates 5 of 5,compiler: int-vfp,,func_800BBFB0 0.76; EnRailgibud_SpawnDust 0.65 (-0.11)
+4193,0049a5b4,144,64-256,EffectSsEnIce_Spawn,1,mm,src/code/z_effect_soft_sprite_old_init.c,EffectSsEnIce_Spawn,144,ratio 0.86; same name; calls Color_RGBA8_Copy EffectSs_Spawn Math_Vec3f_Copy; immediates 3 of 3,compiler: int-vfp,,EffectSsEnIce_Spawn 0.95; EffectSsFireTail_Spawn 0.76 (-0.19); EffectSsGSpk_SpawnSmall 0.75 (-0.20)
+4194,003f3230,264,256-1K,,1,mm,src/code/z_eff_tire_mark.c,EffectTireMark_Update,264,ratio 0.91; immediates 10 of 10,compiler: struct-vfp,,EffectTireMark_Update 0.91
+4195,00516990,124,64-256,BgCheck_EntityLineTest3,1,mm,src/code/z_bgcheck.c,BgCheck_EntityLineTest3,120,ratio 0.69; same name; immediates 12 of 12,compiler: int-vfp,,BgCheck_EntityLineTest3 0.69; BgCheck_AnyLineTest2 0.67 (-0.02) not found
+4196,003c5c34,48,<64,Collider_InitAndSetTris,1,mm,src/code/z_collision_check.c,Collider_InitAndSetTris,48,ratio 0.58; same name; calls Collider_SetTris; immediates 2 of 2,compiler: struct-vfp int-vfp,,Collider_InitAndSetTris 0.61
+4197,0041b978,48,<64,Collider_InitAndSetJntSph,1,mm,src/code/z_collision_check.c,Collider_InitAndSetJntSph,48,ratio 0.58; same name; calls Collider_SetJntSph; immediates 2 of 2,compiler: struct-vfp int-vfp,,Collider_InitAndSetJntSph 0.61
+4198,003083d0,1952,1K-4K,,1,mm,src/overlays/actors/ovl_Boss_01/z_boss_01.c,Boss01_IntroCutscene,1808,ratio 0.59; calls Actor_PlaySfx Audio_PlaySfx Boss01_SetupWait Boss01_SpawnDustAtFeet; immediates 41 of 65,compiler: core-copy struct-vfp,,Boss01_IntroCutscene 1.07; Boss01_DeathCutscene 0.57 (-0.51) not found
+4199,0022c36c,1356,1K-4K,,1,mm,src/code/z_bgcheck.c,BgCheck_CheckLineImpl,1472,ratio 0.70; calls BgCheck_CheckLineAgainstSSList BgCheck_GetStaticLookupIndicesFromPos BgCheck_PosInStaticBoundingBox Math3D_Vec3fDistSq; immediates 26 of 37,compiler: core-copy int-vfp,,BgCheck_CheckLineImpl 0.82
+4200,005d7bc0,776,256-1K,FUN_005d7bc0,0,,,,,,compiler: struct-vfp,,
+4201,0011f4e4,628,256-1K,HomeSign_MakeQuad,0,,,,,,compiler: struct-vfp,,
+4202,001d7194,620,256-1K,FUN_001d7194,0,,,,,,compiler: struct-vfp,,
+4203,005f80a0,528,256-1K,Unk63C470_vfunc_1C,0,,,,,,compiler: struct-vfp,,
+4204,001406cc,232,64-256,Texture_Load,0,,,,,,compiler: struct-vfp,,
+4205,001073a0,432,256-1K,,0,,,,,,compiler: struct-vfp,,
+4206,001c0fb0,224,64-256,ScheduleData_Event,0,mm,src/code/z_sub_s.c,SubS_StartCutscene,196,ratio 0.42; immediates 5 of 13; counterpart placed elsewhere; counterpart fits 005d6b4c better,compiler: int-vfp,,SubS_StartCutscene 0.42 not found
+4207,005a45ac,424,256-1K,,0,,,,,,compiler: int-vfp,,
+4208,0020d5ec,208,64-256,Collider_InitAndSetCylinder,0,mm,src/code/z_collision_check.c,Collider_InitAndSetQuad,252,ratio 0.73; immediates 0 of 1,compiler: struct-vfp,,Collider_InitAndSetQuad 0.73 not found
+4209,002f6234,200,64-256,EnKaizoku_ChangeAnim,0,,,,,,compiler: struct-vfp,,
+4210,00228c84,380,256-1K,,0,,,,,,compiler: int-vfp,,
+4211,00222064,196,64-256,FUN_00222064,0,,,,,,compiler: int-vfp,,
+4212,004e7848,196,64-256,FUN_004e7848,0,,,,,,compiler: int-vfp,,
+4213,00228e00,340,256-1K,,0,,,,,,compiler: int-vfp,,
+4214,005c5a30,340,256-1K,FUN_005c5a30,0,,,,,,compiler: int-vfp,,
+4215,005efd54,308,256-1K,,0,,,,,,compiler: int-vfp,,
+4216,005efe88,308,256-1K,,0,,,,,,compiler: int-vfp,,
+4217,005c3890,160,64-256,,0,,,,,,compiler: int-vfp,,
+4218,005ff070,160,64-256,Unk63C974_vfunc_10,0,,,,,,compiler: int-vfp,,
+4219,00169170,300,256-1K,UiWidget_SetMessage,0,,,,,,compiler: int-vfp,,
+4220,00476468,292,256-1K,,0,,,,,,compiler: struct-vfp,,
+4221,005f9cd8,284,256-1K,Unk63C674_vfunc_1C,0,,,,,,compiler: struct-vfp,,
+4222,0051445c,140,64-256,,0,mm,src/code/z_bgcheck.c,BgCheck_AnyLineTest2,128,ratio 0.69; immediates 11 of 12; counterpart fits 001c003c better,compiler: int-vfp,,BgCheck_AnyLineTest2 0.69 not found; BgCheck_AnyLineTest3 0.69 (+0.00) not found; BgCheck_CameraLineTest1 0.69 (+0.00) not found
+4223,00600bec,140,64-256,Unk63CAA0_vfunc_08,0,,,,,,compiler: struct-vfp,,
+4224,002377e4,132,64-256,,0,mm,src/code/z_bgcheck.c,BgCheck_EntityLineTest2,128,ratio 0.68; immediates 12 of 12; counterpart fits 001c003c better,compiler: int-vfp,,BgCheck_EntityLineTest2 0.68 not found; BgCheck_EntityLineTest3 0.67 (-0.01) not found
+4225,0046bf14,120,64-256,FUN_0046bf14,0,,,,,,compiler: int-vfp,,
+4226,004c3b88,120,64-256,FUN_004c3b88,0,,,,,,compiler: int-vfp,,
+4227,005c5810,112,64-256,FUN_005c5810,0,,,,,,compiler: int-vfp,,
+4228,0020d6c4,92,64-256,Collider_InitAndSetQuad,0,,,,,,compiler: struct-vfp,,
+4229,0022053c,56,<64,Actor_Spawn,0,,,,,,compiler: struct-vfp,,
+4230,00513d28,76,64-256,FUN_00513d28,0,,,,,,compiler: struct-vfp,,
+4231,002a2a28,44,<64,,0,mm,src/code/PreRender.c,func_80170200,40,ratio 0.76; immediates 0 of 1,compiler: struct-vfp,,func_80170200 0.76 not found; PreRender_SaveFramebuffer 0.62 (-0.15) not found
+4232,001fe8a0,32,<64,FUN_001fe8a0,0,,,,,,compiler: struct-vfp,,
+4233,005f9cb8,32,<64,Unk63C674_vfunc_08,0,,,,,,compiler: struct-vfp,,
+4234,00306b6c,6244,>4K,,0,mm,src/overlays/actors/ovl_En_Knight/z_en_knight.c,EnKnight_IntroCutscene,4920,ratio 0.40; calls Actor_PlaySfx Animation_MorphToLoop CutsceneManager_GetCurrentCsId Cutscene_StartManual; immediates 81 of 130,compiler: struct-vfp,,EnKnight_IntroCutscene 0.97 not found
+4235,002541a0,3008,1K-4K,,0,mm,src/overlays/actors/ovl_Boss_03/z_boss_03.c,Boss03_IntroCutscene,2968,ratio 0.28; calls Actor_MoveWithGravity Actor_PlaySfx Cutscene_StartManual Math_ApproachF; immediates 45 of 87,compiler: core-copy struct-vfp,,Boss03_IntroCutscene 0.76 not found
+4236,001fdc20,3000,1K-4K,Unk7CE458_PlaySfx,0,,,,,,compiler: struct-vfp,,
+4237,0015e9ec,2832,1K-4K,Play_Draw,0,,,,,,compiler: core-copy struct-vfp,,
+4238,00106750,2584,1K-4K,Graph_DrawFrame,0,,,,,,compiler: struct-vfp,,
+4239,0018f32c,2272,1K-4K,Target_Draw,0,,,,,,compiler: core-copy struct-vfp,,
+4240,004ddbb8,1752,1K-4K,,0,mm,src/code/z_bgcheck.c,BgCheck_CheckLineImpl,1472,ratio 0.69; calls BgCheck_GetStaticLookupIndicesFromPos BgCheck_PosInStaticBoundingBox Math3D_Vec3fDistSq; immediates 36 of 37; counterpart fits 0022c36c better,compiler: core-copy int-vfp,,BgCheck_CheckLineImpl 0.78 not found
+4241,0018fda8,1752,1K-4K,,0,,,,,,compiler: struct-vfp,,
+4242,002e005c,1376,1K-4K,,0,mm,src/overlays/actors/ovl_En_In/z_en_in.c,EnIn_Init,1028,ratio 0.50; calls ActorShape_Init Actor_ProcessInitChain Actor_SetScale Actor_Spawn; immediates 45 of 66,compiler: struct-vfp,,EnIn_Init 0.83 not found
+4243,003e820c,1224,1K-4K,,0,mm,src/overlays/actors/ovl_Boss_Hakugin/z_boss_hakugin.c,BossHakugin_IntroCutsceneWakeUp,796,ratio 0.45; calls Actor_PlaySfx Audio_PlaySfx_AtPos BossHakugin_UpdateSubCam Math_Atan2S_XY; immediates 28 of 48,compiler: core-copy struct-vfp,,BossHakugin_IntroCutsceneWakeUp 0.66 not found
+4244,0038d1b0,1164,1K-4K,,0,mm,src/overlays/actors/ovl_Dm_Stk/z_dm_stk.c,DmStk_Update,744,ratio 0.52; calls Actor_OcarinaInteractionAccepted Actor_OfferOcarinaInteraction Actor_SetFocus Collider_UpdateCylinder; immediates 37 of 66,compiler: struct-vfp,,DmStk_Update 0.85 not found
+4245,005a49e4,1140,1K-4K,CommonData_Copy,0,,,,,,compiler: struct-vfp,,
+4246,002d8f58,156,64-256,Collider_SetCylinderType1,1,mm,src/code/z_collision_check.c,Collider_SetCylinderType1,172,ratio 0.88; same name; immediates 2 of 2,compiler: struct-vfp,run 5 near_miss 7,Collider_SetCylinderType1 0.88; Collider_SetQuadType1 0.69 (-0.19) not found; Collider_SetCylinder 0.66 (-0.22) not found
+4247,002d8ff4,156,64-256,Collider_SetCylinder,1,mm,src/code/z_collision_check.c,Collider_SetCylinder,172,ratio 0.88; same name; immediates 1 of 1,compiler: struct-vfp,run 5 near_miss 5,Collider_SetCylinder 0.88; Collider_SetQuad 0.83 (-0.05); Collider_SetQuadType1 0.76 (-0.12)
+4248,00161ab4,184,64-256,Unk63AB30_vfunc_10,0,,,,,,compiler: int-vfp,run 19 near_miss 12,
+4249,005fd538,32,<64,Unk63C814_vfunc_08,0,,,,,,compiler: struct-vfp,run 19 near_miss 8,
+4250,0042dacc,612,256-1K,EnMaruta_SetupRecoilAfterCut,1,mm,src/overlays/actors/ovl_En_Maruta/z_en_maruta.c,EnMaruta_SetupRecoilAfterCut,616,ratio 0.57; same name; calls Rand_Next; immediates 12 of 15,compiler: struct-vfp,run 21 skipped,EnMaruta_SetupRecoilAfterCut 0.60
+4251,002b4c70,192,64-256,Collider_SetSphere,1,mm,src/code/z_collision_check.c,Collider_SetSphere,196,ratio 0.87; same name; immediates 1 of 1,compiler: struct-vfp,run 19 skipped,Collider_SetSphere 0.87; Collider_SetCylinder 0.79 (-0.07) not found; Collider_SetQuad 0.73 (-0.14) not found
+4252,0034fde4,184,64-256,EffectSsDeadDd_Spawn,1,mm,src/code/z_effect_soft_sprite_old_init.c,EffectSsDeadDd_Spawn,168,ratio 0.82; same name; calls EffectSs_Spawn Math_Vec3f_Copy; immediates 3 of 3,compiler: int-vfp,run 19 skipped,EffectSsDeadDd_Spawn 0.88; EffectSsDeadDb_Spawn 0.64 (-0.24) not found
+4253,0031b3a0,172,64-256,EffectSsDeadDb_Spawn,1,mm,src/code/z_effect_soft_sprite_old_init.c,EffectSsDeadDb_Spawn,160,ratio 0.89; same name; calls EffectSs_Spawn Math_Vec3f_Copy; immediates 2 of 2,compiler: int-vfp,run 19 skipped,EffectSsDeadDb_Spawn 0.95
+4254,002b4d30,260,256-1K,Collider_InitAndSetSphere,1,mm,src/code/z_collision_check.c,Collider_InitAndSetSphere,252,ratio 0.75; same name; immediates 1 of 1,compiler: struct-vfp,run 5 skipped,Collider_InitAndSetSphere 0.75; Collider_InitAndSetCylinder 0.67 (-0.08) not found
+4255,001c003c,132,64-256,BgCheck_CameraLineTest1,1,mm,src/code/z_bgcheck.c,BgCheck_AnyLineTest2,128,ratio 0.77; immediates 11 of 12,compiler: int-vfp,run 5 blocked,BgCheck_AnyLineTest2 0.77; BgCheck_AnyLineTest3 0.71 (-0.06); BgCheck_CameraLineTest1 0.71 (-0.06)
+4256,00231c2c,132,64-256,BgCheck_EntityLineTest1,1,mm,src/code/z_bgcheck.c,BgCheck_EntityLineTest1,128,ratio 0.71; same name; immediates 12 of 12; counterpart fits 001c003c better,compiler: int-vfp,run 5 blocked,BgCheck_EntityLineTest1 0.71; BgCheck_AnyLineTest2 0.77 (+0.06) not found; BgCheck_AnyLineTest3 0.71 (+0.00) not found
+4257,001e63d0,124,64-256,EffectSsHahen_Spawn,1,mm,src/code/z_effect_soft_sprite_old_init.c,EffectSsHahen_Spawn,112,ratio 0.85; same name; calls EffectSs_Spawn Math_Vec3f_Copy; immediates 2 of 2,compiler: int-vfp,run 5 blocked,EffectSsHahen_Spawn 0.91; func_800B31BC 0.63 (-0.28); EffectSsLightning_Spawn 0.89 (-0.02) not found
+4258,004c0d10,92,64-256,,1,mm,src/code/z_bgcheck.c,BgCheck_AnyLineTest1,96,ratio 0.81; immediates 5 of 5,compiler: int-vfp,run 5 blocked,BgCheck_AnyLineTest1 0.81; BgCheck_AnyLineTest2 0.58 (-0.23) not found; BgCheck_AnyLineTest3 0.58 (-0.23) not found
+4259,0020d5c8,32,<64,Collider_InitJntSph,1,mm,src/code/z_collision_check.c,Collider_InitJntSph,40,ratio 0.56; same name; immediates 2 of 2,compiler: struct-vfp,run 20 skipped,Collider_InitJntSph 0.56
+4260,00296a30,32,<64,Collider_InitTris,1,mm,src/code/z_collision_check.c,Collider_InitTris,40,ratio 0.56; same name; immediates 2 of 2,compiler: struct-vfp,run 20 skipped,Collider_InitTris 0.56
+4261,00602174,592,256-1K,Unk63CC7C_vfunc_10,0,,,,,,compiler: int-vfp,run 20 skipped,
+4262,005f5108,220,64-256,Unk63C328_vfunc_14,0,,,,,,compiler: int-vfp,run 20 skipped,
+4263,005f7dd8,168,64-256,Unk63C470_vfunc_14,0,,,,,,compiler: int-vfp,run 20 skipped,
+4264,005f0970,264,256-1K,Unk63C168_vfunc_14,0,,,,,,compiler: int-vfp,run 19 skipped,
+4265,00221edc,256,256-1K,,0,mm,src/code/z_collision_check.c,CollisionCheck_LineOCCheck,192,runner-up: CollisionCheck_LineOC logged as the wrong pairing; ratio 0.70; immediates 5 of 8; counterpart placed elsewhere; counterpart fits 004f8afc better,compiler: int-vfp,run 5 skipped,CollisionCheck_LineOC 0.79; CollisionCheck_LineOCCheck 0.70 (-0.09) not found
+4266,00222578,132,64-256,,0,mm,src/code/z_bgcheck.c,BgCheck_AnyLineTest2,128,ratio 0.77; immediates 11 of 12; counterpart fits 001c003c better,compiler: int-vfp,run 5 blocked,BgCheck_AnyLineTest2 0.77 not found; BgCheck_AnyLineTest3 0.71 (-0.06) not found; BgCheck_CameraLineTest1 0.71 (-0.06) not found
+4267,0050ae88,132,64-256,,0,mm,src/code/z_bgcheck.c,BgCheck_AnyLineTest2,128,ratio 0.77; immediates 11 of 11; counterpart fits 001c003c better,compiler: int-vfp,run 5 blocked,BgCheck_AnyLineTest2 0.77 not found; BgCheck_AnyLineTest3 0.71 (-0.06) not found; BgCheck_CameraLineTest1 0.68 (-0.09) not found
+4268,004208dc,128,64-256,EffectSsDFire_Spawn,0,mm,src/code/z_effect_soft_sprite_old_init.c,EffectSsHahen_Spawn,112,runner-up: EffectSsDFire_Spawn logged as the wrong pairing; ratio 0.80; calls EffectSs_Spawn Math_Vec3f_Copy; immediates 1 of 2; counterpart fits 001e63d0 better,compiler: int-vfp,run 5 skipped,EffectSsDFire_Spawn 0.69; EffectSsHahen_Spawn 0.86 (+0.17) not found; EffectSsIcePiece_Spawn 0.81 (+0.11) not found
+4269,0034fe9c,124,64-256,,0,mm,src/code/z_effect_soft_sprite_old_init.c,EffectSsIcePiece_Spawn,108,ratio 0.72; calls EffectSs_Spawn Math_Vec3f_Copy; immediates 0 of 2; counterpart fits 004f3f8c better,compiler: int-vfp,run 5 blocked 32,EffectSsIcePiece_Spawn 0.78 not found; EffectSsEnIce_SpawnFlying 0.64 (-0.15) not found; EffectSsBomb2_SpawnFade 0.62 (-0.16) not found
+4270,005fbf00,120,64-256,Unk63C770_vfunc_08,0,,,,,,compiler: struct-vfp,run 20 skipped,
+4271,004f3f8c,116,64-256,,0,mm,src/code/z_effect_soft_sprite_old_init.c,EffectSsIceSmoke_Spawn,92,runner-up: EffectSsIcePiece_Spawn logged as the wrong pairing; ratio 0.73; calls EffectSs_Spawn Math_Vec3f_Copy; immediates 1 of 2; counterpart placed elsewhere; counterpart fits 001f3eec better,compiler: int-vfp,run 5 skipped,EffectSsIcePiece_Spawn 0.85; EffectSsIceSmoke_Spawn 0.79 (-0.05) not found; EffectSsSolderSrchBall_Spawn 0.75 (-0.09) not found
+4272,00601af0,100,64-256,Unk63CC30_vfunc_08,0,,,,,,compiler: struct-vfp,run 20 skipped,
+4273,006023c8,96,64-256,Unk63CCAC_vfunc_08,0,,,,,,compiler: struct-vfp,run 20 skipped,
+4274,002658ac,60,<64,Collider_InitSphere,0,,,,,,compiler: struct-vfp,run 20 skipped,
+4275,00603064,60,<64,Unk63CD78_vfunc_08,0,,,,,,compiler: struct-vfp,run 20 skipped,
+4276,005fd558,56,<64,Unk63C814_vfunc_14,0,,,,,,compiler: struct-vfp,run 19 skipped,
+4277,00296978,52,<64,Collider_InitCylinder,0,,,,,,compiler: struct-vfp,run 20 skipped,
+4278,0023fe9c,48,<64,EffectSsKirakira_SpawnSmall,0,,,,,,compiler: struct-vfp,run 20 skipped,
+4279,005f3cb8,48,<64,Unk63C288_vfunc_08,0,,,,,,compiler: struct-vfp,run 19 skipped,
+4280,005f56bc,48,<64,Unk63C35C_vfunc_08,0,,,,,,compiler: struct-vfp,run 19 skipped,
+4281,005f88ec,72,64-256,Unk63C598_vfunc_08,0,,,,,,compiler: struct-vfp,run 20 skipped,
+4282,005f9bb4,36,<64,Unk63C644_vfunc_08,0,,,,,,compiler: struct-vfp,run 20 skipped,
+4283,005f2968,32,<64,Unk63C198_vfunc_08,0,,,,,,compiler: struct-vfp,run 19 skipped,
+4284,005f3118,32,<64,Unk63C1C8_vfunc_08,0,,,,,,compiler: struct-vfp,run 19 skipped,
+4285,005f5778,32,<64,Unk63C38C_vfunc_08,0,,,,,,compiler: struct-vfp,run 19 skipped,
+4286,005f6bf8,32,<64,Unk63C3F0_vfunc_08,0,,,,,,compiler: struct-vfp,run 19 skipped,
+4287,005f8494,32,<64,Unk63C4D8_vfunc_08,0,,,,,,compiler: struct-vfp,run 20 skipped,
+4288,005f86cc,32,<64,Unk63C508_vfunc_08,0,,,,,,compiler: struct-vfp,run 20 skipped,
+4289,005f8768,32,<64,Unk63C538_vfunc_08,0,,,,,,compiler: struct-vfp,run 20 skipped,
+4290,005f8814,32,<64,Unk63C568_vfunc_08,0,,,,,,compiler: struct-vfp,run 20 skipped,
+4291,005f9e54,32,<64,Unk63C6A4_vfunc_08,0,,,,,,compiler: struct-vfp,run 20 skipped,
+4292,005fa548,32,<64,Unk63C6D8_vfunc_08,0,,,,,,compiler: struct-vfp,run 20 skipped,
+4293,00603224,32,<64,Unk63CDBC_vfunc_08,0,,,,,,compiler: struct-vfp,run 20 skipped,

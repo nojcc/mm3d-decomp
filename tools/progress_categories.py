@@ -154,8 +154,10 @@ def categories(code):
     table = callgraph.load_table()
     refs, data = callgraph.references(code, table)
     named_sdk = sdk_names(code, table)
-    game = callers_of(refs, game_functions() - named_sdk, named_sdk)
-    seeds = {a: "runtime" for a in runtime_seeds()}
+    runtime = runtime_seeds()
+    # a library routine named so that placed code can call it is still the library's, and so is what calls it
+    game = callers_of(refs, game_functions() - named_sdk - runtime, named_sdk | runtime)
+    seeds = {a: "runtime" for a in runtime}
     for a in (sdk_markers(code, table, strong_only=True) - game) | named_sdk:
         seeds.setdefault(a, "sdk")
     merged = callgraph.merged_pieces(code, table)
@@ -196,7 +198,8 @@ def stats(code):
     strong = sdk_markers(code, table, strong_only=True)
     refs, _data = callgraph.references(code, table)
     named_sdk = sdk_names(code, table)
-    game = callers_of(refs, game_functions() - named_sdk, named_sdk)
+    runtime = runtime_seeds()
+    game = callers_of(refs, game_functions() - named_sdk - runtime, named_sdk | runtime)
 
     def line(label, fs):
         print("%-17s %5d functions %8d code bytes" % (label, len(fs), sum(size[a] for a in fs)))

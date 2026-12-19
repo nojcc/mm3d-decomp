@@ -31,7 +31,7 @@ address,name,confidence,evidence
 00100510,atoi,probable,"Saves errno, calls strtol(s, NULL, 10), restores errno; atoi and atol are identical on ARM"
 001005ac,memcmp,confirmed,"Compares word-at-a-time when both pointers are aligned, then byte-wise, returning the first byte difference; never stops at NUL"
 00100620,sprintf,confirmed,"(buf, fmt, ...): calls _printf_char_common with output callback _sputc (0x300130), then writes the terminating NUL with _sputc"
-0010065e,__set_errno,probable,Stores its argument into errno via the errno-address routine 0x2ff570; called from 9 ARM sites
+0010065e,__set_errno,confirmed,Stores its argument into errno via the errno-address routine 0x2ff570; the math routines pass it 1 (EDOM) and 2 (ERANGE)
 0010066c,strtol,confirmed,"Skips ctype spaces, handles sign, calls the unsigned core 0x1006dc, and on overflow sets errno 2 (ERANGE) and returns 0x7fffffff or 0x80000000"
 001006dc,_strtoul,probable,"Unsigned conversion core: 0x/0X prefix, base auto-detect 8/10/16, 16-bit halves for overflow (errno 2, returns -1), sets endptr"
 00100784,strncat,confirmed,"Appends at most n bytes of src at dst's NUL, stopping at src's NUL, and terminates; returns dst"
@@ -105,15 +105,28 @@ address,name,confidence,evidence
 00103502,,unknown,"Rogue Wave string rep allocation with growth (n + n/2 + n/8, at least n+32), via _C_get_rep; returns the data pointer."
 00103534,std::string::replace,probable,"Rogue Wave basic_string replace(pos1, n1, s, slen, pos2, n2); raises error 9 out_of_range and 8 length_error, reallocates or memmoves in place."
 001036b0,std::string::operator=,probable,"assign(const char*): strlen then replace, or clears/unshares for an empty string; image range also spans filebuf code."
+00137eac,__aeabi_memset,confirmed,"ARM: spreads the byte in r2 over a word and branches to __aeabi_memclr's second instruction; arguments in the ABI's order (dst, n, value)"
+00149624,_frem,confirmed,"ARM: the IEEE remainder of two floats held in core registers, by shift and subtract; its only caller is __hardfp_fmodf"
+0014c21c,__aeabi_memmove4,confirmed,"ARM: __aeabi_memmove's word-aligned form: a tail branch to __aeabi_memcpy4 unless dst overlaps src from above, then a backward 16-byte block copy that 0x302cd8 also enters"
 0016e4e0,__aeabi_memclr,confirmed,"ARM: stores zero bytes and a halfword to align r0 to a word, then tail-branches to the word-aligned clear at 0x300308 (__aeabi_memclr4); hand-written RVCT library code, 26 game callers"
-001bdd44,__mathlib_rredf2,probable,"ARM: float argument reduction by pi/2 for sinf and cosf; returns -1 for Inf/NaN, else splits the exponent and multiplies the mantissa by a table of 2/pi bits (Payne-Hanek); called only from 0x22a024 and 0x22a19c"
-001c6a90,__ARM_fpclassifyf,probable,"ARM: classifies a float by its exponent and mantissa bits into the library FP_ category codes (4 normal, 5 subnormal, 2 infinite and so on); sinf calls it for tiny arguments"
-001c6abc,__mathlib_flt_underflow,probable,ARM: returns a tiny constant squared to raise the underflow flag; sinf calls it when __ARM_fpclassifyf reports a subnormal
+001808bc,__hardfp_expf,confirmed,"ARM: the C library expf: x * 5.7707801 (4/ln 2) rounded, less n * (0.17327881 + 7.9865e-6) (ln 2 / 4 in two parts), a 1, 1/2, 1/6, 1/24 polynomial, a 4-entry table, and __set_errno(ERANGE) out of range"
+00182558,__aeabi_uldivmod,confirmed,"ARM: unsigned 64-bit division: clz normalisation, a 16-entry reciprocal table and Newton steps; quotient in r0:r1, remainder in r2:r3"
+0019a38c,__aeabi_ldivmod,confirmed,"ARM: signed 64-bit division: makes both operands positive, calls __aeabi_uldivmod, restores the signs of quotient and remainder"
+001bdd44,__mathlib_rredf2,confirmed,"ARM: float argument reduction by pi/2; returns -1 for Inf and NaN, else the quadrant; its only callers are __hardfp_sinf, cosf and tanf"
+001c6a90,__ARM_fpclassifyf,confirmed,ARM: classifies a float by its exponent and mantissa bits into the library's FP_ categories; called only by the library's float math
+001c6abc,__mathlib_flt_underflow,confirmed,ARM: returns a tiny constant squared to raise the underflow flag; called only by the library's float math
+001cdce0,__hardfp_powf,confirmed,"ARM: the C library powf: two floats; a 16-entry log2 table (46.171875 = 32/ln 2 in two parts), then exp2, with the special cases and __set_errno the standard asks for"
+001ce440,__hardfp_tanf,confirmed,"ARM: the C library tanf: __mathlib_rredf2 for large arguments, else 2/pi and pi/2 in parts; -1/t for odd quadrants; __set_errno for infinities"
+001d8820,__aeabi_uidivmod,confirmed,"ARM: unsigned division by the shift-and-subtract ladder inside __aeabi_idivmod (0x3020c4), which it branches into; quotient in r0, remainder in r1"
 001e4d68,__hardfp_atan2f,confirmed,"ARM: the C library atan2f for --fpu hard-float: two float arguments, quadrant results from +-pi/2 and +-pi constants, y/x through __ARM_fpclassifyf (0x1c6a90) and __mathlib_flt_underflow (0x1c6abc) when the quotient is subnormal"
 001f26d8,__aeabi_memcpy4,confirmed,"ARM: word-aligned copy in 32-byte LDM/STM blocks with PLD prefetch, then 16, 8, 4, 2 and 1-byte tails; hand-written RVCT library code, 105 game callers"
+00224454,__hardfp_fmodf,confirmed,"ARM: the C library fmodf: the IEEE remainder from _frem (0x149624), corrected to x's sign by adding |y|; __set_errno(EDOM) and 0/0 for an infinite x or zero y"
 0022a024,__hardfp_cosf,confirmed,"ARM: the C library cosf for --fpu hard-float: polynomial on reduced arguments, __mathlib_rredf2 (0x1bdd44) for large ones, and __set_errno (0x10065e, EDOM) for infinities; include/functions.h declares it as cosf"
 0022a19c,__hardfp_sinf,confirmed,"ARM: the C library sinf for --fpu hard-float: polynomial on reduced arguments, __mathlib_rredf2 (0x1bdd44) for large ones, __ARM_fpclassifyf and __mathlib_flt_underflow for tiny ones, and __set_errno (0x10065e, EDOM) for infinities; include/functions.h declares it as sinf"
 0022de58,__hardfp_acosf,confirmed,"ARM: the C library acosf for --fpu hard-float: pi/2 and pi as two-part constants (1.5703125 + 4.84e-4, 3.140625 + 9.68e-4), sqrt((1-|x|)/2) for |x| >= 0.5, and __set_errno (0x10065e, EDOM) outside [-1, 1]"
+002412dc,strncmp,confirmed,"ARM: strcmp's word-at-a-time uqsub8 compare with a count in r2, 0 when the count runs out"
+002413d8,memcpy,confirmed,"ARM: push {r0, lr}, __aeabi_memcpy, pop {r0, pc}: the C function over the ABI one, returning dst; the Thumb library calls it"
+002413e4,memmove,confirmed,"ARM: push {r0, lr}, __aeabi_memmove, pop {r0, pc}: the C function over the ABI one, returning dst"
 002ff1a8,_printf_char_file,probable,"Calls _printf_char_common with the fputc-style callback 0x1000a8, then returns -1 if ferror (0x1000a0) reports an error."
 002ff1d0,_printf_pre_padding,confirmed,"Unless left-justify flag set, emits width count of '0' (zero-pad flag) or ' ' through the putc callback, counting output."
 002ff1fc,_printf_post_padding,confirmed,"If left-justify flag set, emits width count spaces through the putc callback, counting output."
@@ -129,13 +142,19 @@ address,name,confidence,evidence
 002ff6a4,_deferredlazyseek,probable,"Clears a pending-seek flag, flushes and resyncs the buffer position when the saved position differs; called from __flsbuf."
 002ff7b0,__printf,confirmed,"printf core: flag table, width/precision with '*', h/hh/l/ll/L/j/z/t modifiers, uppercase flag, dispatches each conversion, returns character count."
 0030000c,_is_digit,probable,Returns 1 if c-'0' < 10 else 0; used by __printf and scanf float parsing.
+0030001c,__rt_udiv10,confirmed,"ARM: unsigned division by 10 by shifts and adds, remainder in r1; the integer printf formatter and the %e/%f formatter call it"
 00300048,,unknown,"Wide char to single byte: uses the locale ctype table for c<256, or calls the locale's own wcrtomb hook when multibyte; returns 1 or -1."
+0030009c,__aeabi_memcpy,confirmed,"ARM: hand-written (conditional byte copies until r0 is word-aligned, then a tail branch to __aeabi_memcpy4 when r1 is too, else a word loop); takes dst, src, n and returns nothing"
 00300130,_sputc,confirmed,Stores char at *handle and increments the pointer; vsnprintf calls it with 0 to NUL-terminate.
 0030013a,_chval,probable,"Digit value of a character (0-9, A-Z/a-z as 10+) returning -1 if not below the base; used by the scanf integer converters."
+00300158,_ll_udiv10,confirmed,ARM: the same division by 10 on 64 bits; _printf_longlong_dec's digit loop and _fp_digits call it
+00300304,__aeabi_memclr4,confirmed,"ARM: hand-written clear in 32-byte conditional stmia blocks, then 16, 8, 4, 2 and 1-byte tails; its second instruction is where __aeabi_memclr and memset join it"
 00300364,_btod_etento,probable,"Computes 10^n in extended (12-byte) precision from tables, splitting n by 55, multiplying via _btod_emul and dividing for negative n."
+0030052c,__ARM_fpclassify,confirmed,ARM: __ARM_fpclassifyf for a double; the two floating-point printf formatters call it
 0030056c,_printf_fp_infnan,probable,Prints INF/inf/NAN/nan (uppercase by flag) with optional sign char and width padding; used by the %e/%f/%g and %a formatters.
 003007aa,_fp_digits,probable,Generates up to 17 decimal digits of a double plus decimal exponent using _btod_etento and extended mul/div
 00300940,_printf_fp_dec_real,probable,%e/%f/%g formatter built on the digit generator 0x3007aa.
+00300bc4,__aeabi_lmul,confirmed,ARM: the low 64 bits of a 64-bit product (umull and two mla)
 00301ef0,,unknown,"Searches a list of 16-bit chars for a wide char, with negate flag (wide %[ set test)"
 00301f10,freopen,probable,"(name, mode, stream): parses the mode, closes and reopens the stream."
 00301fa4,fopen,probable,Finds or allocates an 84-byte FILE with malloc and calls freopen on it.
@@ -146,6 +165,7 @@ address,name,confidence,evidence
 003024ac,,unknown,"Builds the locale name string for a category mask: the single category's name, or '*' plus 5x8 hex words of the __rt_locale pointers."
 0030254a,_setlocale_r,probable,"(buffer, category mask 1..31, name): NULL name queries; a '*' name decodes the hex encoding back into __rt_locale; otherwise applies the named locale."
 003025b4,,unknown,"Applies a named locale per category bit, calling _get_lc_ctype/_get_lc_numeric (others linked out as nops) into __rt_locale, then builds the result name."
+00302650,__aeabi_llsl,confirmed,"ARM: 64-bit left shift by r2, with the case of 32 and up"
 00302678,std::string::string,probable,Default ctor: stores the shared null-rep data pointer (0x7cb2cc) into the string.
 00302688,operator new,confirmed,"Turns size 0 into 1 and loops calling malloc, invoking the current new_handler (or a default) until allocation succeeds."
 003026b0,__rw::__rw_throw,confirmed,"Variadic (id, ...): ids up to 3 go straight to the throw-proc pointer, others build a formatted exception first; used with ids 3, 4, 8, 9, 10."
@@ -156,10 +176,12 @@ address,name,confidence,evidence
 00302798,std::locale::locale,probable,Default ctor: copies the global locale implementation pointer (initialising it first if null) and increments its refcount at +28.
 003027bc,,unknown,Destroys the locale implementation's string-name array via __aeabi_vec_delete with the string destructor.
 003027d0,__rw::__rw_vsnprintf,probable,"Allocating vsnprintf: default 64-byte buffer, calls vsnprintf and grows/retries until the output fits."
+00302828,strlen,confirmed,"ARM: hand-written; word-at-a-time with uqsub8 against 0x01010101 for the zero byte, returns the length"
 00302888,__aeabi_vec_new_cookie,confirmed,"Reorders (element_size, count, ctor, dtor) into __cxa_vec_new(count, size, 8, ctor, dtor); 8 is the ARM cookie size."
 0030289c,std::string::operator=,probable,"Assignment from another string: shares the rep (refcount++) after unlinking, or copies via replace when the rep is unshareable."
 003028d8,__aeabi_vec_delete,confirmed,"Runs the cookie-reading array destructor 0x1002f8 (array, dtor), then frees the returned cookie pointer; called from 10 game sites."
 003028e4,setlocale,probable,"setlocale(category, name) wrapper forwarding to the C library worker with its locale state block."
+00302928,strcpy,confirmed,"ARM: hand-written; copies words while uqsub8 finds no zero byte, then bytes up to and with the zero; returns dst"
 00302990,fprintf,confirmed,"Variadic (stream, fmt, ...) forwarding to the vfprintf worker 0x2ff1a8; used with stderr by __rw_throw_proc."
 003029a6,__rw::__rw_setlocale::__rw_setlocale,probable,"RAII: saves a copy of the current setlocale(cat, 0) name, then sets the requested locale name for category cat."
 003029e0,,unknown,"Guarded static {ptr, size} catalog table with atexit dtor; returns its address (Rogue Wave messages catalog list)."
@@ -172,6 +194,8 @@ address,name,confidence,evidence
 00302c2c,,unknown,"Installs a facet into a locale implementation: assigns the facet id from a global counter, grows the array, releases the old facet."
 00302cac,std::locale::~locale,probable,Decrements the implementation refcount at +28 and destroys/deletes the implementation when it reaches zero.
 00302cd0,,unknown,Returns &data[i] for a word array; identical to 0x1033bc.
+00302cd8,__aeabi_memmove,confirmed,"ARM: hand-written; a tail branch to __aeabi_memcpy unless dst overlaps src from above, then copies backwards"
+00302d84,strcmp,confirmed,ARM: hand-written; word-at-a-time compare with uqsub8 against 0x01010101 for the end of the string
 00302e78,std::ctype<char>::ctype,confirmed,"Ctor (tab, del, refs): sets vtable, uses the classic mask table when tab is null, builds toupper/tolower maps from the upper(8)/lower(16) masks."
 003031a4,std::ctype<char>::is,probable,Returns (table[c] & mask) != 0 using the 16-bit mask table at +20
 003031dc,std::locale::locale,probable,Copy ctor: copies the implementation pointer and increments its refcount at +28.
@@ -188,3 +212,4 @@ address,name,confidence,evidence
 00303f8c,,unknown,String rep add-reference: increments the refcount unless the rep is the shared null rep.
 00303fa0,std::string::replace,probable,"Overload forwarding (pos, n1, s, n) to the 6-argument replace 0x103534"
 00304474,std::fpos<mbstate_t>::operator+,probable,"Copies the position, adds a streamoff to its offset and copies the result out; called from filebuf seek code."
+0061ba80,frexp,confirmed,"ARM: returns the double with its exponent set to 0x3FE and stores the exponent through r2, scaling subnormals by 2^54 first"

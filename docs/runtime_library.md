@@ -72,14 +72,25 @@ with confidence `confirmed`, the same as Thumb seeds:
   game's code, not in the library's block, but they set `errno` through `__set_errno`
   (`0x10065E`) and share the library's helpers: the argument reduction `__mathlib_rredf2`
   (`0x1BDD44`), `__ARM_fpclassifyf` (`0x1C6A90`) and `__mathlib_flt_underflow` (`0x1C6ABC`).
-  Those three stay `game` for now, because other unnamed math routines that call them (at
-  `0x1808BC`, `0x1CDCE0` and `0x1CE440`) are not confirmed yet.
-- **Hand-written ABI routines:** `__aeabi_memcpy4` (`0x1F26D8`), `__aeabi_memclr` (`0x16E4E0`),
-  `__aeabi_idivmod` (`0x3020C4`) and `__aeabi_atexit` (`0x303498`, a no-op).
+  `__hardfp_tanf` (`0x1CE440`), `__hardfp_expf` (`0x1808BC`) and `__hardfp_powf` (`0x1CDCE0`) share the helpers too,
+  and each is known by its constants: 2/pi and pi/2 in parts, ln 2 / 4 in two parts, and 32 / ln 2 with a log
+  table. Nothing else calls the helpers, so all three are the library's. `__hardfp_fmodf` (`0x224454`) corrects
+  the sign of the IEEE remainder `_frem` (`0x149624`) gives.
+- **Memory and strings, hand-written:** `__aeabi_memcpy` (`0x30009C`) and `__aeabi_memcpy4` (`0x1F26D8`),
+  `__aeabi_memmove` (`0x302CD8`) and `__aeabi_memmove4` (`0x14C21C`), `__aeabi_memclr` (`0x16E4E0`),
+  `__aeabi_memclr4` (`0x300304`) and `__aeabi_memset` (`0x137EAC`), which branch into one another; `memcpy`
+  (`0x2413D8`) and `memmove` (`0x2413E4`), which call the ABI ones and return the destination; and `strlen`
+  (`0x302828`), `strcpy` (`0x302928`), `strcmp` (`0x302D84`) and `strncmp` (`0x2412DC`), which look for the zero
+  byte a word at a time with `uqsub8`, an instruction armcc does not write from C.
+- **Integer arithmetic the ABI names:** `__aeabi_idivmod` (`0x3020C4`), `__aeabi_uidivmod` (`0x1D8820`, which branches
+  into it), `__aeabi_uldivmod` (`0x182558`), `__aeabi_ldivmod` (`0x19A38C`), `__aeabi_lmul` (`0x300BC4`) and
+  `__aeabi_llsl` (`0x302650`); and printf's division by 10, `__rt_udiv10` (`0x30001C`) and `_ll_udiv10`
+  (`0x300158`).
+- **Others:** `__aeabi_atexit` (`0x303498`, a no-op), `__ARM_fpclassify` (`0x30052C`) and `frexp` (`0x61BA80`).
 
-Other ARM routines the game reaches, probably `malloc`, `free`, `abort`, `memcpy`, `strlen` and the
-like, stay `game`: some may be Nintendo's retargeting of the library rather than ARM's, and none is
-named yet.
+Still `game`: the allocator behind `0x2FF594` and `0x300238` (probably `malloc` and `free`) and `abort`, which may be
+Nintendo's retargeting of the library rather than ARM's, and scanf's number conversions (`0x3022F0`, `0x61B7C8` and
+the extended-precision helpers at `0x3004CC`), which only unconfirmed Thumb code reaches.
 
 ## The classification
 
@@ -92,31 +103,62 @@ stale.
 
 | Tier | Functions | Code bytes |
 |---|---|---|
-| named | 45 | 3942 |
-| internal | 12 | 1240 |
-| unknown | 197 | 17604 |
+| named | 46 | 3956 |
+| internal | 19 | 1958 |
+| unknown | 189 | 16872 |
 | **all Thumb** | **254** | **22786** |
 
-Confirmed library (named and internal): **57 of 254** Thumb functions, 5182 of 22786 code bytes. Still unknown: **197**.
+Confirmed library (named and internal): **65 of 254** Thumb functions, 5914 of 22786 code bytes. Still unknown: **189**.
 
 ### ARM functions
 
-**13** ARM functions, 2576 code bytes, are in `runtime`: library routines named in config/us/runtime_library.csv, and ARM code only the runtime reaches. Of the 29 ARM functions that only Thumb code reaches, 1 are `runtime`, 1 `sdk` and 27 stay `game` (a Thumb function that reaches them is not confirmed library).
+**44** ARM functions, 9144 code bytes, are in `runtime`: library routines named in config/us/runtime_library.csv, and ARM code only the runtime reaches. Of the 29 ARM functions that only Thumb code reaches, 7 are `runtime`, 1 `sdk` and 21 stay `game` (a Thumb function that reaches them is not confirmed library).
 
 | Address | Code bytes | Reached from | Role |
 |---|---|---|---|
+| `0x00129eac` | 76 | 1 ARM runtime |  |
+| `0x00137eac` | 16 | 15 ARM game | `__aeabi_memset`: ARM: spreads the byte in r2 over a word and branches to __aeabi_memclr's second instruction; arguments in the ABI's order (dst, n, value) |
+| `0x00149624` | 252 | 1 ARM runtime | `_frem`: ARM: the IEEE remainder of two floats held in core registers, by shift and subtract; its only caller is __hardfp_fmodf |
+| `0x00149720` | 40 | 1 ARM runtime |  |
+| `0x0014c21c` | 128 | 2 ARM game | `__aeabi_memmove4`: ARM: __aeabi_memmove's word-aligned form: a tail branch to __aeabi_memcpy4 unless dst overlaps src from above, then a backward 16-byte block copy that 0x302cd8 also enters |
 | `0x0016ae7c` | 4 | 1 ARM runtime |  |
 | `0x0016e4e0` | 64 | 26 ARM game | `__aeabi_memclr`: ARM: stores zero bytes and a halfword to align r0 to a word, then tail-branches to the word-aligned clear at 0x300308 (__aeabi_memclr4); hand-written RVCT library code, 26 game callers |
+| `0x001808bc` | 560 | 2 ARM game | `__hardfp_expf`: ARM: the C library expf: x * 5.7707801 (4/ln 2) rounded, less n * (0.17327881 + 7.9865e-6) (ln 2 / 4 in two parts), a 1, 1/2, 1/6, 1/24 polynomial, a 4-entry table, and __set_errno(ERANGE) out of range |
+| `0x00182558` | 752 | 4 ARM game, 1 ARM runtime | `__aeabi_uldivmod`: ARM: unsigned 64-bit division: clz normalisation, a 16-entry reciprocal table and Newton steps; quotient in r0:r1, remainder in r2:r3 |
+| `0x0019a38c` | 116 | 14 ARM game, 1 ARM sdk | `__aeabi_ldivmod`: ARM: signed 64-bit division: makes both operands positive, calls __aeabi_uldivmod, restores the signs of quotient and remainder |
+| `0x001bdd44` | 324 | 3 ARM runtime | `__mathlib_rredf2`: ARM: float argument reduction by pi/2; returns -1 for Inf and NaN, else the quadrant; its only callers are __hardfp_sinf, cosf and tanf |
+| `0x001c6a90` | 44 | 5 ARM runtime | `__ARM_fpclassifyf`: ARM: classifies a float by its exponent and mantissa bits into the library's FP_ categories; called only by the library's float math |
+| `0x001c6abc` | 16 | 5 ARM runtime | `__mathlib_flt_underflow`: ARM: returns a tiny constant squared to raise the underflow flag; called only by the library's float math |
+| `0x001cdce0` | 1888 | 6 ARM game | `__hardfp_powf`: ARM: the C library powf: two floats; a 16-entry log2 table (46.171875 = 32/ln 2 in two parts), then exp2, with the special cases and __set_errno the standard asks for |
+| `0x001ce440` | 432 | 5 ARM game | `__hardfp_tanf`: ARM: the C library tanf: __mathlib_rredf2 for large arguments, else 2/pi and pi/2 in parts; -1/t for odd quadrants; __set_errno for infinities |
+| `0x001d2000` | 16 | 1 ARM runtime |  |
+| `0x001d8820` | 48 | 45 ARM game | `__aeabi_uidivmod`: ARM: unsigned division by the shift-and-subtract ladder inside __aeabi_idivmod (0x3020c4), which it branches into; quotient in r0, remainder in r1 |
 | `0x001e4d68` | 628 | 31 ARM game | `__hardfp_atan2f`: ARM: the C library atan2f for --fpu hard-float: two float arguments, quadrant results from +-pi/2 and +-pi constants, y/x through __ARM_fpclassifyf (0x1c6a90) and __mathlib_flt_underflow (0x1c6abc) when the quotient is subnormal |
-| `0x001f26d8` | 116 | 104 ARM game, 1 ARM sdk | `__aeabi_memcpy4`: ARM: word-aligned copy in 32-byte LDM/STM blocks with PLD prefetch, then 16, 8, 4, 2 and 1-byte tails; hand-written RVCT library code, 105 game callers |
+| `0x001f26d8` | 116 | 101 ARM game, 2 ARM runtime, 2 ARM sdk | `__aeabi_memcpy4`: ARM: word-aligned copy in 32-byte LDM/STM blocks with PLD prefetch, then 16, 8, 4, 2 and 1-byte tails; hand-written RVCT library code, 105 game callers |
+| `0x00224454` | 216 | 6 ARM game | `__hardfp_fmodf`: ARM: the C library fmodf: the IEEE remainder from _frem (0x149624), corrected to x's sign by adding \|y\|; __set_errno(EDOM) and 0/0 for an infinite x or zero y |
 | `0x0022a024` | 376 | 304 ARM game | `__hardfp_cosf`: ARM: the C library cosf for --fpu hard-float: polynomial on reduced arguments, __mathlib_rredf2 (0x1bdd44) for large ones, and __set_errno (0x10065e, EDOM) for infinities; include/functions.h declares it as cosf |
 | `0x0022a19c` | 456 | 309 ARM game | `__hardfp_sinf`: ARM: the C library sinf for --fpu hard-float: polynomial on reduced arguments, __mathlib_rredf2 (0x1bdd44) for large ones, __ARM_fpclassifyf and __mathlib_flt_underflow for tiny ones, and __set_errno (0x10065e, EDOM) for infinities; include/functions.h declares it as sinf |
 | `0x0022de58` | 300 | 13 ARM game | `__hardfp_acosf`: ARM: the C library acosf for --fpu hard-float: pi/2 and pi as two-part constants (1.5703125 + 4.84e-4, 3.140625 + 9.68e-4), sqrt((1-\|x\|)/2) for \|x\| >= 0.5, and __set_errno (0x10065e, EDOM) outside [-1, 1] |
+| `0x002412dc` | 236 | 1 ARM game | `strncmp`: ARM: strcmp's word-at-a-time uqsub8 compare with a count in r2, 0 when the count runs out |
+| `0x002413d8` | 12 | 1 Thumb game | `memcpy`: ARM: push {r0, lr}, __aeabi_memcpy, pop {r0, pc}: the C function over the ABI one, returning dst; the Thumb library calls it |
+| `0x002413e4` | 12 | 1 Thumb game | `memmove`: ARM: push {r0, lr}, __aeabi_memmove, pop {r0, pc}: the C function over the ABI one, returning dst |
+| `0x0030001c` | 44 | 2 Thumb game | `__rt_udiv10`: ARM: unsigned division by 10 by shifts and adds, remainder in r1; the integer printf formatter and the %e/%f formatter call it |
+| `0x0030009c` | 136 | 81 ARM game, 2 ARM runtime, 2 Thumb game, 1 Thumb runtime | `__aeabi_memcpy`: ARM: hand-written (conditional byte copies until r0 is word-aligned, then a tail branch to __aeabi_memcpy4 when r1 is too, else a word loop); takes dst, src, n and returns nothing |
+| `0x00300158` | 220 | 2 Thumb game | `_ll_udiv10`: ARM: the same division by 10 on 64 bits; _printf_longlong_dec's digit loop and _fp_digits call it |
+| `0x00300304` | 84 | 98 ARM game, 3 Thumb game | `__aeabi_memclr4`: ARM: hand-written clear in 32-byte conditional stmia blocks, then 16, 8, 4, 2 and 1-byte tails; its second instruction is where __aeabi_memclr and memset join it |
+| `0x0030052c` | 60 | 2 Thumb game | `__ARM_fpclassify`: ARM: __ARM_fpclassifyf for a double; the two floating-point printf formatters call it |
+| `0x00300bc4` | 24 | 1 Thumb game, 1 Thumb runtime | `__aeabi_lmul`: ARM: the low 64 bits of a 64-bit product (umull and two mla) |
 | `0x00300da8` | 4 | 1 Thumb runtime |  |
 | `0x003020c4` | 540 | 70 ARM game, 2 Thumb game | `__aeabi_idivmod`: ARM: signed division returning quotient in r0 and remainder in r1 by an unrolled shift-and-subtract ladder, the RVCT library routine armcc calls for / and % on ints; 72 game callers |
 | `0x003022e0` | 16 | 1 ARM runtime |  |
+| `0x00302650` | 40 | 1 ARM game, 1 Thumb game | `__aeabi_llsl`: ARM: 64-bit left shift by r2, with the case of 32 and up |
+| `0x00302828` | 92 | 24 ARM game, 4 Thumb game, 1 Thumb runtime | `strlen`: ARM: hand-written; word-at-a-time with uqsub8 against 0x01010101 for the zero byte, returns the length |
+| `0x00302928` | 100 | 1 ARM game, 1 Thumb game, 1 Thumb runtime | `strcpy`: ARM: hand-written; copies words while uqsub8 finds no zero byte, then bytes up to and with the zero; returns dst |
+| `0x00302cd8` | 172 | 3 ARM game, 1 ARM runtime, 2 Thumb game | `__aeabi_memmove`: ARM: hand-written; a tail branch to __aeabi_memcpy unless dst overlaps src from above, then copies backwards |
+| `0x00302d84` | 240 | 30 ARM game, 1 Thumb game | `strcmp`: ARM: hand-written; word-at-a-time compare with uqsub8 against 0x01010101 for the end of the string |
 | `0x00303498` | 4 | 41 ARM game, 2 Thumb game, 1 Thumb runtime | `__aeabi_atexit`: ARM: a lone BX LR, the C++ ABI's destructor registration made a no-op; it sits in the library's block right after __cxa_guard_acquire (0x303484), and the game's static constructors (__sti units, 44 of them) call it with (object, destructor, &__dso_handle) |
 | `0x0038e940` | 4 | 1 ARM runtime |  |
+| `0x0061ba80` | 172 | 1 ARM game | `frexp`: ARM: returns the double with its exponent set to 0x3FE and stores the exponent through r2, scaling subnormals by 2^54 first |
 | `0x0061cf74` | 64 | 1 ARM runtime |  |
 
 ### Named
@@ -125,12 +167,12 @@ Confirmed library (named and internal): **57 of 254** Thumb functions, 5182 of 2
 |---|---|---|---|
 | `0x00100048` | `srand` | 1 ARM game | Fills a 55-word additive-generator table from the seed with LCG multiplier 69069 and sets two lag pointers 24 apart; game boot calls it with the svc 0x28 tick. 0x100074 = srand(1) |
 | `0x00100084` | `printf` | 1 ARM game | Varargs wrapper passing format and stdout (FILE at 0x7cb1e8) with a va_list to _printf_char_file (0x2ff1a8) |
-| `0x001000a0` | `ferror` | 1 Thumb game | Returns the stream's error flag bit 0x80; called by _printf_char_file after printing to decide whether to return EOF |
-| `0x001000a8` | `fputc` | 1 Thumb game | Stores a byte at the buffer pointer if count > 0, else calls the buffer-flush routine 0x2ff264; it is the output callback _printf_char_file hands to the printf core |
+| `0x001000a0` | `ferror` | 1 Thumb runtime | Returns the stream's error flag bit 0x80; called by _printf_char_file after printing to decide whether to return EOF |
+| `0x001000a8` | `fputc` | 1 Thumb runtime | Stores a byte at the buffer pointer if count > 0, else calls the buffer-flush routine 0x2ff264; it is the output callback _printf_char_file hands to the printf core |
 | `0x001000c8` | `mbrtowc` | 9 ARM game, 1 Thumb runtime | (pwc, s, n, ps): feeds bytes to the locale step 0x2ff530, -2 if incomplete, errno 4 (EILSEQ) on bad byte, stores wchar, returns bytes used or 0 for NUL |
 | `0x0010016a` | `mbsinit` | 9 ARM game | Returns 1 if the state pointer is NULL or the state word is zero; shares its 9 ARM callers with mbrtowc and mbrlen |
 | `0x0010017c` | `mbrlen` | 9 ARM game | (s, n, ps): calls mbrtowc(NULL, s, n, ps or the internal state); the internal-state fetch is a weak call stubbed to NOPs |
-| `0x00100240` | `strcat` | 1 ARM game, 1 Thumb game | Finds the NUL at the end of dst then copies src byte by byte including its NUL; returns dst |
+| `0x00100240` | `strcat` | 1 ARM game, 1 Thumb runtime | Finds the NUL at the end of dst then copies src byte by byte including its NUL; returns dst |
 | `0x001002f8` | `__aeabi_vec_dtor_cookie` | 1 Thumb runtime | If the array is non-NULL, reads element size and count from the 8-byte cookie before it and calls __aeabi_vec_dtor; called by __aeabi_vec_delete |
 | `0x0010030c` | `swprintf` | 15 ARM game | (ws, n, fmt, ...): wide printf into a 16-bit buffer bounded at ws+n-1 chars, writes the terminating NUL, returns -1 when the output reached n |
 | `0x00100358` | `strstr` | 2 ARM game | For each haystack position compares against the needle; returns the position when the needle ends, NULL when the haystack ends |
@@ -139,6 +181,7 @@ Confirmed library (named and internal): **57 of 254** Thumb functions, 5182 of 2
 | `0x0010048a` | `wcslen` | 15 ARM game | Counts 16-bit characters up to the NUL |
 | `0x001005ac` | `memcmp` | 4 ARM game | Compares word-at-a-time when both pointers are aligned, then byte-wise, returning the first byte difference; never stops at NUL |
 | `0x00100620` | `sprintf` | 11 ARM game | (buf, fmt, ...): calls _printf_char_common with output callback _sputc (0x300130), then writes the terminating NUL with _sputc |
+| `0x0010065e` | `__set_errno` | 3 ARM game, 7 ARM runtime | Stores its argument into errno via the errno-address routine 0x2ff570; the math routines pass it 1 (EDOM) and 2 (ERANGE) |
 | `0x0010066c` | `strtol` | 1 Thumb game | Skips ctype spaces, handles sign, calls the unsigned core 0x1006dc, and on overflow sets errno 2 (ERANGE) and returns 0x7fffffff or 0x80000000 |
 | `0x00100784` | `strncat` | 1 ARM game | Appends at most n bytes of src at dst's NUL, stopping at src's NUL, and terminates; returns dst |
 | `0x001007b0` | `__aeabi_vec_ctor_nocookie_nodtor` | 104 ARM game, 1 ARM sdk | (array, ctor, size, count): calls ctor on each element in forward order and returns the array; 95 ARM callers |
@@ -146,11 +189,11 @@ Confirmed library (named and internal): **57 of 254** Thumb functions, 5182 of 2
 | `0x0010099c` | `wcsncpy` | 1 ARM game | Copies exactly n 16-bit chars, padding with zeros after src's NUL; returns dst |
 | `0x001009b8` | `wcsncmp` | 2 ARM game | Compares up to n 16-bit chars stopping at the first NUL or difference; returns the difference |
 | `0x001009e0` | `__cpp_initialize__aeabi_` | 1 ARM game | Walks a table of 144 self-relative words (0x64aae8 to 0x64ad28) calling each target; RVCT's relative init_array runner for static constructors |
-| `0x00100a04` | `vsnprintf` | 1 Thumb game | (buf,size,fmt,va): end=buf+size-1, calls _printf_char_common with the _snputc callback at 0x100a3c (bounded store), then NUL-terminates via _sputc. |
-| `0x00100bb8` | `sscanf` | 1 Thumb game | Varargs; sets up a string source (length -1) with _sgetc/_sbackspace callbacks and calls __vfscanf_char then __vfscanf. |
-| `0x00100c04` | `strrchr` | 1 Thumb game | Scans a byte string to its NUL remembering the last match of (char)c, NUL included |
-| `0x00101434` | `isspace` | 1 Thumb game | Returns __rt_ctype_table()[c] & 1 (__ARM_CT_S) |
-| `0x00101724` | `__vfscanf` | 1 Thumb game | scanf core: walks the format via callbacks, handles %, *, width, hh/h/l/ll/L/j/z/t, %n, %[ bitmap, and dispatches to the _scanf_* converters. |
+| `0x00100a04` | `vsnprintf` | 1 Thumb runtime | (buf,size,fmt,va): end=buf+size-1, calls _printf_char_common with the _snputc callback at 0x100a3c (bounded store), then NUL-terminates via _sputc. |
+| `0x00100bb8` | `sscanf` | 1 Thumb runtime | Varargs; sets up a string source (length -1) with _sgetc/_sbackspace callbacks and calls __vfscanf_char then __vfscanf. |
+| `0x00100c04` | `strrchr` | 1 Thumb runtime | Scans a byte string to its NUL remembering the last match of (char)c, NUL included |
+| `0x00101434` | `isspace` | 1 Thumb runtime | Returns __rt_ctype_table()[c] & 1 (__ARM_CT_S) |
+| `0x00101724` | `__vfscanf` | 1 Thumb runtime | scanf core: walks the format via callbacks, handles %, *, width, hh/h/l/ll/L/j/z/t, %n, %[ bitmap, and dispatches to the _scanf_* converters. |
 | `0x00101f94` | `fwrite` | 1 Thumb game | (ptr,size,nmemb,FILE): copies size*nmemb bytes into the stream buffer with memcpy, falls back to __flsbuf per byte, returns nmemb. |
 | `0x001026e4` | `__rw::__rw_throw_proc` | 1 data pointer | Default handler stored in the throw-proc pointer: prints Exception: %s. to stderr, or exception/unexpected/bad_alloc text by id, then aborts. |
 | `0x0010319c` | `__cxa_vec_new2` | 1 Thumb runtime | Args (count, size, padding, ctor, dtor, alloc, dealloc); allocates count*size+padding, writes ARM cookie {size, count} at -8 and runs ctor per element. |
@@ -158,7 +201,7 @@ Confirmed library (named and internal): **57 of 254** Thumb functions, 5182 of 2
 | `0x002ff1d0` | `_printf_pre_padding` | 7 Thumb game, 1 Thumb runtime | Unless left-justify flag set, emits width count of '0' (zero-pad flag) or ' ' through the putc callback, counting output. |
 | `0x002ff1fc` | `_printf_post_padding` | 7 Thumb game, 1 Thumb runtime | If left-justify flag set, emits width count spaces through the putc callback, counting output. |
 | `0x002ff454` | `_printf_int_common` | 4 Thumb game | Takes reversed digit buffer, prefix and length: applies precision zero-fill, width padding, emits prefix then digits through the putc callback. |
-| `0x002ff7b0` | `__printf` | 2 Thumb game | printf core: flag table, width/precision with '*', h/hh/l/ll/L/j/z/t modifiers, uppercase flag, dispatches each conversion, returns character count. |
+| `0x002ff7b0` | `__printf` | 1 Thumb game, 1 Thumb runtime | printf core: flag table, width/precision with '*', h/hh/l/ll/L/j/z/t modifiers, uppercase flag, dispatches each conversion, returns character count. |
 | `0x00300130` | `_sputc` | 1 Thumb game, 2 Thumb runtime | Stores char at *handle and increments the pointer; vsnprintf calls it with 0 to NUL-terminate. |
 | `0x00302688` | `operator new` | 7 Thumb game | Turns size 0 into 1 and loops calling malloc, invoking the current new_handler (or a default) until allocation succeeds. |
 | `0x003026b0` | `__rw::__rw_throw` | 5 Thumb game | Variadic (id, ...): ids up to 3 go straight to the throw-proc pointer, others build a formatted exception first; used with ids 3, 4, 8, 9, 10. |
@@ -166,25 +209,32 @@ Confirmed library (named and internal): **57 of 254** Thumb functions, 5182 of 2
 | `0x003028d8` | `__aeabi_vec_delete` | 10 ARM game, 4 Thumb game | Runs the cookie-reading array destructor 0x1002f8 (array, dtor), then frees the returned cookie pointer; called from 10 game sites. |
 | `0x00302990` | `fprintf` | 1 Thumb runtime | Variadic (stream, fmt, ...) forwarding to the vfprintf worker 0x2ff1a8; used with stderr by __rw_throw_proc. |
 | `0x00302e78` | `std::ctype<char>::ctype` | 2 Thumb game | Ctor (tab, del, refs): sets vtable, uses the classic mask table when tab is null, builds toupper/tolower maps from the upper(8)/lower(16) masks. |
-| `0x00303484` | `__cxa_guard_acquire` | 746 ARM game, 2 Thumb game | Returns 1 and sets *guard=1 if the guard is 0, else 0 (single-threaded); brackets 733 ARM static inits and the library's own. |
+| `0x00303484` | `__cxa_guard_acquire` | 745 ARM game, 1 ARM sdk, 2 Thumb game | Returns 1 and sets *guard=1 if the guard is 0, else 0 (single-threaded); brackets 733 ARM static inits and the library's own. |
 | `0x00303cd4` | `std::max<unsigned int>` | 2 Thumb game | Returns a reference to the larger of two unsigned values; used in string capacity growth. |
 
 ### Internal: reached only from the library
 
 | Address | Code bytes | Reached from | Role (probable name, not counted) |
 |---|---|---|---|
+| `0x00100402` | 38 | 1 Thumb runtime | `_printf_wchar_common`: Wide twin of _printf_char_common (0x2ff22a): builds the printf state with wide flag 1 and the 16-bit format fetcher at 0x1003f8, calls the core 0x2ff7b0 |
 | `0x00100428` | 16 | 1 Thumb runtime | `_snputwc`: swprintf's output callback: stores a 16-bit char and advances the pointer only while it is below the end pointer; the name is a guess |
 | `0x00100c26` | 2 | 1 Thumb runtime |  |
 | `0x00100c28` | 330 | 1 Thumb runtime | `_scanf_longlong`: scanf integer conversion into a 64-bit accumulator (__aeabi_lmul by base), handles sign and 0x/0 prefixes, stores 64-bit result. |
 | `0x00100d72` | 330 | 1 Thumb runtime | `_scanf_int`: Same shape as the 64-bit one but with a 32-bit accumulator; stores to char/short/int according to hh/h flags. |
 | `0x00100ebc` | 232 | 1 Thumb runtime | `_scanf_string`: %s/%c/%[ conversion, narrow input to narrow output: skips spaces unless %c/%[, tests a 256-bit charset bitmap, stores bytes and NUL. |
+| `0x00100fa4` | 12 | 1 Thumb runtime | __vfscanf's format-reading callback. |
+| `0x00100fb0` | 36 | 1 Thumb runtime | `__vfscanf_char`: Installs the narrow format reader (0x100fa4) and isspace (0x101434) into the scanf state, clears wide mode, calls __vfscanf. |
 | `0x00100fd4` | 32 | 1 Thumb runtime | `_sgetc`: sscanf's input callback: reads the next byte of the string source. |
 | `0x00100ff4` | 36 | 1 Thumb runtime | `_sbackspace`: sscanf's push-back callback: steps the string source back one byte. |
 | `0x00101220` | 208 | 1 Thumb runtime | `_scanf_wstring`: %ls/%l[ with wide input stores 16-bit chars |
 | `0x0010142c` | 8 | 1 Thumb runtime | Two-instruction wrapper calling std::terminate; its only reference is as the fallback new-handler inside operator new at 0x302688. |
+| `0x00102568` | 368 | 1 Thumb runtime | `__rw::__rw_vfmtwhat`: Reads RWSTDERR (default rwstderr:1), opens the catalog via the messages facet, fetches message id and formats it with the va_list. |
+| `0x00102b90` | 136 | 1 Thumb runtime | Rogue Wave exception what() formatter: catalog text or __rw_errors[id] (23 strings), formatted with args and appended to the existing what. |
 | `0x00102c18` | 20 | 1 Thumb runtime | `__rw::__rw_exception::__rw_exception`: Runs the std::exception ctor, then sets a vtable whose what() returns the +4 string and clears that string pointer. |
 | `0x00103190` | 12 | 1 Thumb runtime | `std::exception::exception`: Only stores a vtable pointer; called first by the Rogue Wave exception ctor. |
 | `0x001033ae` | 14 | 1 Thumb runtime |  |
+| `0x002ff1a8` | 40 | 2 Thumb runtime | `_printf_char_file`: Calls _printf_char_common with the fputc-style callback 0x1000a8, then returns -1 if ferror (0x1000a0) reports an error. |
+| `0x003027d0` | 88 | 2 Thumb runtime | `__rw::__rw_vsnprintf`: Allocating vsnprintf: default 64-byte buffer, calls vsnprintf and grows/retries until the output fits. |
 
 ### Unknown
 
@@ -201,13 +251,11 @@ Confirmed library (named and internal): **57 of 254** Thumb functions, 5182 of 2
 | `0x001003c8` | 22 | 2 Thumb game | `_printf_cs_common`: Outputs a %c/%s string via the wide (0x10083c) or narrow (0x100438) string writer by the state's wide flag; entries 0x1003de (%c) and 0x1003ee (%s) |
 | `0x001003de` | 16 | 1 ARM game | `_printf_char`: %c: emits one character with padding; reached through an ARM veneer. |
 | `0x001003ee` | 20 | 1 ARM game | `_printf_string`: %s: emits a byte string limited by precision, with padding. |
-| `0x00100402` | 38 | 1 Thumb runtime | `_printf_wchar_common`: Wide twin of _printf_char_common (0x2ff22a): builds the printf state with wide flag 1 and the 16-bit format fetcher at 0x1003f8, calls the core 0x2ff7b0 |
 | `0x00100438` | 82 | 1 Thumb game | `_printf_str`: Writes a byte string to the printf state: length limited by precision (flag 0x20), pre-padding, per-char output callback, post-padding |
 | `0x001004a4` | 108 | 1 ARM game | `_printf_int_dec`: Decimal conversion: divides by 10 via __rt_udiv10, sign prefixes - + and space; reached through an ARM veneer. |
 | `0x00100510` | 28 | 1 ARM game | `atoi`: Saves errno, calls strtol(s, NULL, 10), restores errno; atoi and atol are identical on ARM |
 | `0x00100540` | 108 | 1 ARM game |  |
 | `0x00100654` | 10 | none found |  |
-| `0x0010065e` | 14 | 7 ARM game, 3 ARM runtime | `__set_errno`: Stores its argument into errno via the errno-address routine 0x2ff570; called from 9 ARM sites |
 | `0x001006dc` | 168 | 1 Thumb runtime | `_strtoul`: Unsigned conversion core: 0x/0X prefix, base auto-detect 8/10/16, 16-bit halves for overflow (errno 2, returns -1), sets endptr |
 | `0x00100800` | 60 | 1 ARM game | `snprintf`: (buf, n, fmt, ...) forwarding to vsnprintf; called from game code. |
 | `0x0010083c` | 144 | 1 Thumb game | `_printf_mbtowc`: In wide printf, a byte string is converted to wide with the locale mbrtowc step (0x2ff530), padded, and each wide char sent to the callback |
@@ -223,8 +271,6 @@ Confirmed library (named and internal): **57 of 254** Thumb functions, 5182 of 2
 | `0x00100ba4` | 20 | 1 ARM game | printf octal conversion of a long long. |
 | `0x00100bf8` | 12 | 1 Thumb runtime | Calls __rt_raise(12 = SIGPVFN, pure virtual function called, arg); reached from a tiny stub at 0x103240 that is likely __cxa_pure_virtual. |
 | `0x00100c1c` | 10 | 1 Thumb game | Wide string copy: passes n*2 bytes to an ARM memcpy. |
-| `0x00100fa4` | 12 | 1 Thumb game | __vfscanf's format-reading callback. |
-| `0x00100fb0` | 36 | 1 Thumb runtime | `__vfscanf_char`: Installs the narrow format reader (0x100fa4) and isspace (0x101434) into the scanf state, clears wide mode, calls __vfscanf. |
 | `0x00101018` | 288 | 1 Thumb runtime | `_scanf_mbtowc`: %ls/%l[ with narrow input: converts each byte via the locale mbrtowc helper and stores 16-bit wide chars plus terminator. |
 | `0x00101138` | 232 | 1 Thumb runtime | `_scanf_wctomb`: %s/%[ with wide input: matches chars against a wide charset list, converts each via the wcrtomb helper and stores bytes. |
 | `0x001012f0` | 316 | none found | `_initio`: Opens stdin, stdout and stderr through freopen at startup. |
@@ -236,7 +282,6 @@ Confirmed library (named and internal): **57 of 254** Thumb functions, 5182 of 2
 | `0x00102504` | 32 | 1 Thumb game | `catgets`: Takes (catd, set, msg, default string), looks the catd up in the open-catalog table and returns the default string unchanged; a stub catgets. |
 | `0x00102524` | 34 | 1 Thumb game | `catopen`: Stub catalog open: allocates and frees a byte then returns -1; its result is tested against -1 by __rw_cat_open. |
 | `0x00102546` | 34 | 1 Thumb game | `std::allocator<char>::allocate`: Calls operator new and raises Rogue Wave error 3 (bad_alloc) on null; string rep allocator called with size+14. |
-| `0x00102568` | 368 | 1 Thumb game | `__rw::__rw_vfmtwhat`: Reads RWSTDERR (default rwstderr:1), opens the catalog via the messages facet, fetches message id and formats it with the va_list. |
 | `0x001026d8` | 8 | 1 Thumb game | `std::allocator<char>::deallocate`: Thin wrapper over operator delete; called by the string rep release with (rep, size+14, 0). |
 | `0x001026e0` | 4 | 5 data pointers |  |
 | `0x0010277c` | 56 | 1 Thumb game | Linear search of a small table of open catalog descriptors at 0x6b0a28; helper of the catopen/catgets stubs. |
@@ -262,7 +307,6 @@ Confirmed library (named and internal): **57 of 254** Thumb functions, 5182 of 2
 | `0x0010297c` | 200 | 1 Thumb game | ctype_byname mask-table builder: classic table for C or POSIX, else setlocale(LC_CTYPE) and convert C-library ctype bits to 256 masks. |
 | `0x00102a44` | 320 | 1 Thumb game | `std::ctype_byname<char>::ctype_byname`: Builds a mask table via 0x10297c, runs the ctype<char> ctor, sets its own vtable and rebuilds the upper/lower tables. |
 | `0x00102b84` | 12 | 1 data pointer |  |
-| `0x00102b90` | 136 | 1 Thumb runtime | Rogue Wave exception what() formatter: catalog text or __rw_errors[id] (23 strings), formatted with args and appended to the existing what. |
 | `0x00102c2c` | 28 | 1 data pointer |  |
 | `0x00102c48` | 26 | 1 Thumb game | Default ctor of the 8-byte catalog-table element: catd = -1 plus a copy of locale::classic(); used when the table grows. |
 | `0x00102c62` | 12 | 2 Thumb game |  |
@@ -307,8 +351,7 @@ Confirmed library (named and internal): **57 of 254** Thumb functions, 5182 of 2
 | `0x00103df6` | 2 | 1 data pointer |  |
 | `0x00103df8` | 6 | 1 data pointer |  |
 | `0x00103dfe` | 10 | 1 Thumb game |  |
-| `0x002ff1a8` | 40 | 2 Thumb runtime | `_printf_char_file`: Calls _printf_char_common with the fputc-style callback 0x1000a8, then returns -1 if ferror (0x1000a0) reports an error. |
-| `0x002ff22a` | 38 | 2 Thumb game, 2 Thumb runtime | `_printf_char_common`: Builds the __printf state (putc callback, handle, narrow format reader 0x2ff220) and calls __printf; shared by sprintf, vsnprintf and file printf. |
+| `0x002ff22a` | 38 | 1 Thumb game, 3 Thumb runtime | `_printf_char_common`: Builds the __printf state (putc callback, handle, narrow format reader 0x2ff220) and calls __printf; shared by sprintf, vsnprintf and file printf. |
 | `0x002ff264` | 496 | 2 Thumb runtime | `__flsbuf`: Writes one char to a FILE when its buffer is full or unbuffered: allocates the buffer, handles line buffering on newline, flushes via _writebuf. |
 | `0x002ff504` | 22 | 1 Thumb game | `_printf_truncate_signed`: Sign-extends the value to 8 or 16 bits according to the hh / h printf flags. |
 | `0x002ff51a` | 22 | 3 Thumb game | `_printf_truncate_unsigned`: Zero-extends the value to 8 or 16 bits according to the hh / h printf flags. |
@@ -335,13 +378,12 @@ Confirmed library (named and internal): **57 of 254** Thumb functions, 5182 of 2
 | `0x0030254a` | 106 | 1 Thumb game | `_setlocale_r`: (buffer, category mask 1..31, name): NULL name queries; a '*' name decodes the hex encoding back into __rt_locale; otherwise applies the named locale. |
 | `0x003025b4` | 156 | 1 Thumb game | Applies a named locale per category bit, calling _get_lc_ctype/_get_lc_numeric (others linked out as nops) into __rt_locale, then builds the result name. |
 | `0x00302678` | 16 | 2 Thumb game | `std::string::string`: Default ctor: stores the shared null-rep data pointer (0x7cb2cc) into the string. |
-| `0x00302710` | 8 | 8 Thumb game, 3 Thumb runtime | `operator new[]`: Just calls operator new; used as the default array allocator and by many library allocations. |
-| `0x00302718` | 56 | 3 Thumb game | `std::string::string`: Construct from C string: strlen, allocate rep, memcpy; null-rep when empty. Overload (const char*, const allocator&). |
-| `0x00302750` | 60 | 2 Thumb game | `std::string::string`: Copy ctor: shares the rep by bumping its refcount, or deep-copies when the rep is unshareable (refcount -1). |
-| `0x0030278c` | 12 | 6 Thumb game | `std::string::~string`: Calls the rep unlink (refcount drop and free); used as the element destructor in __aeabi_vec_new_cookie calls. |
-| `0x00302798` | 36 | 2 Thumb game | `std::locale::locale`: Default ctor: copies the global locale implementation pointer (initialising it first if null) and increments its refcount at +28. |
-| `0x003027bc` | 20 | 2 Thumb game | Destroys the locale implementation's string-name array via __aeabi_vec_delete with the string destructor. |
-| `0x003027d0` | 88 | 2 Thumb game | `__rw::__rw_vsnprintf`: Allocating vsnprintf: default 64-byte buffer, calls vsnprintf and grows/retries until the output fits. |
+| `0x00302710` | 8 | 6 Thumb game, 5 Thumb runtime | `operator new[]`: Just calls operator new; used as the default array allocator and by many library allocations. |
+| `0x00302718` | 56 | 2 Thumb game, 1 Thumb runtime | `std::string::string`: Construct from C string: strlen, allocate rep, memcpy; null-rep when empty. Overload (const char*, const allocator&). |
+| `0x00302750` | 60 | 1 Thumb game, 1 Thumb runtime | `std::string::string`: Copy ctor: shares the rep by bumping its refcount, or deep-copies when the rep is unshareable (refcount -1). |
+| `0x0030278c` | 12 | 5 Thumb game, 1 Thumb runtime | `std::string::~string`: Calls the rep unlink (refcount drop and free); used as the element destructor in __aeabi_vec_new_cookie calls. |
+| `0x00302798` | 36 | 1 Thumb game, 1 Thumb runtime | `std::locale::locale`: Default ctor: copies the global locale implementation pointer (initialising it first if null) and increments its refcount at +28. |
+| `0x003027bc` | 20 | 1 Thumb game, 1 Thumb runtime | Destroys the locale implementation's string-name array via __aeabi_vec_delete with the string destructor. |
 | `0x0030289c` | 60 | 1 Thumb game | `std::string::operator=`: Assignment from another string: shares the rep (refcount++) after unlinking, or copies via replace when the rep is unshareable. |
 | `0x003028e4` | 20 | 2 Thumb game | `setlocale`: setlocale(category, name) wrapper forwarding to the C library worker with its locale state block. |
 | `0x003029a6` | 58 | 4 Thumb game | `__rw::__rw_setlocale::__rw_setlocale`: RAII: saves a copy of the current setlocale(cat, 0) name, then sets the requested locale name for category cat. |

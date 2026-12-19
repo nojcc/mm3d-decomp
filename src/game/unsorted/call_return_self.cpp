@@ -7,7 +7,7 @@ extern "C" {
 void FUN_00155014(void* self);
 void FUN_00165028(void* self);
 void FUN_0017f85c(void* self);
-void FUN_0030009c(void* self);
+void __aeabi_memcpy(void* dst, const void* src, size_t n); // 0x30009C
 
 void* FUN_00130a2c(void* self) {
     FUN_00155014(self);
@@ -29,9 +29,9 @@ void* FUN_00169b30(void* self) {
     return self;
 }
 
-void* FUN_00177c74(void* self) {
-    FUN_0030009c(self);
-    return self;
+void* FUN_00177c74(void* dst, const void* src, size_t n) {
+    __aeabi_memcpy(dst, src, n);
+    return dst;
 }
 
 void* FUN_005d4ae4(void* self) {
