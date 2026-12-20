@@ -265,12 +265,13 @@ def up_to_date(obj, cmd):
 
 
 def read_depend(d_path, src):
-    """The files a compile read, from armcc's --depend output (one `object: file` line each, unix_escaped)."""
+    """The files a compile read, from armcc's --depend output (one `object: file` line each, unix_escaped). armcc names
+    its own headers through wibo's drive (Z:/src/tools_cache/...): the drive is dropped, so that they can be read."""
     deps = []
     for line in d_path.read_text().splitlines():
         _, sep, path = line.partition(": ")
         if sep:
-            deps.append(path.strip().replace("\\ ", " "))
+            deps.append(path.strip().replace("\\ ", " ").removeprefix("Z:"))
     return deps or [str(src)]
 
 
@@ -703,16 +704,30 @@ B_TO_NEXT = 0xEAFFFFFF  # b <the next instruction>
 NOP = 0xE1A00000  # mov r0, r0
 
 
+def placed_relocations(placed):
+    """(object, address, relocations) for each placed piece, object by object, so that each object is parsed once: a
+    file of 700 one-line functions is 700 pieces."""
+    by_obj = {}
+    for addr, obj, sec, _size, _name in placed:
+        by_obj.setdefault(obj, []).append((addr, sec))
+    for obj, pieces in by_obj.items():
+        e = Elf.load(obj)
+        relocs = e.relocations()
+        index = {}
+        for s in e.sections:
+            index.setdefault(s["name"], s["index"])
+        for addr, sec in pieces:
+            yield e, addr, relocs.get(index[sec], [])
+
+
 def branch_nops(placed):
     """armlink's --branchnop, on by default, which arm-none-eabi-ld does not do: a relocated branch
     that lands on the next instruction becomes a NOP. A C function that tail-calls the function
     after it (one the game falls through into) needs it."""
     path = BUILD / "code.bin"
     built = bytearray(path.read_bytes())
-    for addr, obj, sec, _size, _name in placed:
-        e = Elf.load(obj)
-        index = next(s["index"] for s in e.sections if s["name"] == sec)
-        for off, typ, _k in e.relocations().get(index, []):
+    for _e, addr, relocs in placed_relocations(placed):
+        for off, typ, _k in relocs:
             o = addr - BASE_ADDR + off
             if typ == R_ARM_JUMP24 and struct.unpack_from("<I", built, o)[0] == B_TO_NEXT:
                 struct.pack_into("<I", built, o, NOP)
@@ -789,11 +804,11 @@ def linker_inline(placed, leaves):
     path = BUILD / "code.bin"
     built = bytearray(path.read_bytes())
     sites = {}
-    for addr, obj, sec, _size, _name in placed:
-        e = Elf.load(obj)
-        syms = list(e.symbols())
-        index = next(s["index"] for s in e.sections if s["name"] == sec)
-        for off, typ, k in e.relocations().get(index, []):
+    last, syms = None, []
+    for e, addr, relocs in placed_relocations(placed):
+        if e is not last:
+            last, syms = e, list(e.symbols())
+        for off, typ, k in relocs:
             callee = syms[k]["name"]
             if typ not in (R_ARM_PC24, R_ARM_CALL) or callee not in leaves:
                 continue

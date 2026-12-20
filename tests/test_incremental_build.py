@@ -69,3 +69,30 @@ def test_read_depend(tmp_path):
     d = tmp_path / "a.d"
     d.write_text("build/a.o: /src/src/a.cpp\nbuild/a.o: /src/include/my\\ header.h\n")
     assert build.read_depend(d, "/src/src/a.cpp") == ["/src/src/a.cpp", "/src/include/my header.h"]
+
+
+def test_read_depend_drops_wibos_drive(tmp_path):
+    d = tmp_path / "a.d"
+    d.write_text("build/a.o: Z:/src/tools_cache/armcc/bin/../include/string.h\n")
+    assert build.read_depend(d, "/src/src/a.cpp") == ["/src/tools_cache/armcc/bin/../include/string.h"]
+
+
+def test_each_object_is_parsed_once(monkeypatch):
+    loads = []
+
+    class FakeElf:
+        sections = [dict(name="i.f", index=1), dict(name="i.g", index=2)]
+
+        @classmethod
+        def load(cls, path):
+            loads.append(path)
+            return cls()
+
+        def relocations(self):
+            return {2: [(4, 28, 7)]}
+
+    monkeypatch.setattr(build, "Elf", FakeElf)
+    placed = [(0x100, "a.o", "i.f", 8, "f"), (0x200, "b.o", "i.g", 8, "x"), (0x300, "a.o", "i.g", 8, "g")]
+    got = sorted((addr, relocs) for _e, addr, relocs in build.placed_relocations(placed))
+    assert got == [(0x100, []), (0x200, [(4, 28, 7)]), (0x300, [(4, 28, 7)])]
+    assert sorted(loads) == ["a.o", "b.o"]

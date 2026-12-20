@@ -48,8 +48,8 @@ class Elf:
             return cls(f.read())
 
     def _str(self, sec, off):
-        b = self.d[sec["off"] + off :]
-        return b[: b.index(b"\0")].decode("latin-1")
+        start = sec["off"] + off
+        return self.d[start : self.d.index(b"\0", start)].decode("latin-1")
 
     def data(self, index):
         s = self.sections[index]
