@@ -8,6 +8,9 @@
 
 struct Unk63A650 : Unk63A8AC {
     virtual ~Unk63A650();                    // [0] 0x5BE0C4
+    void vfunc_08();                         // [2] 0x5BCFCC: the base's
+    void vfunc_10();                         // [4] 0x5BDE30: the base's
+    int vfunc_18(UiScreenContext* context);  // [6] 0x5BD9D4: the base's
     void DrawCursor();                       // [9] 0x5BD400
     void vfunc_28(UiScreenContext* context); // [10] 0x5BDE34
     int vfunc_2C(UiScreenContext* context);  // [11] 0x5BD4E8

@@ -28,6 +28,7 @@ struct Unk63B314Handle {
 struct Unk63B314 {
     void FUN_005d4d18();                       // [0] 0x5D4D18
     void FUN_005d4cb4(s32 offset, s32 whence); // [2] 0x5D4CB4
+    s32 FUN_0060bb68();                        // [7] 0x60BB68: the position within the window
 
     /* 0x00 */ void* vtable;
     /* 0x04 */ char unk_04[0x30];

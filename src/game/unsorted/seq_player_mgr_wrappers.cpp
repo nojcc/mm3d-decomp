@@ -17,8 +17,8 @@ void FUN_0018358c(u16 duration) {
     FUN_001ea718(duration);
 }
 
-void FUN_0018d7e8(s32 arg0, s32 arg1, s32 arg2, f32 arg3) {
-    SeqPlayerMgr::Get().FUN_001b3a28(arg0, arg1, arg2, arg3);
+void FUN_0018d7e8(s32 seqPlayerIndex, Vec3f* pos, s32 seqId, f32 maxDist) {
+    SeqPlayerMgr::Get().FUN_001b3a28(seqPlayerIndex, pos, seqId, maxDist);
 }
 
 void FUN_0018d86c(s32 arg0, s32 arg1) {

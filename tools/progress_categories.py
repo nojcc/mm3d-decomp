@@ -28,7 +28,7 @@ Writes config/us/progress_categories.csv (address,category); a function not list
 tools/targets.py reads it to put each unmatched function in a unit of its category.
 
 Reads: orig/us/code.bin (not committed), config/us/functions.csv,
-config/us/runtime_library.csv, symbols/functions.csv.
+config/us/runtime_library.csv, config/us/matched.csv, symbols/functions.csv.
 
 Usage:
   python3 tools/progress_categories.py           regenerate the CSV
@@ -42,6 +42,7 @@ import argparse
 import csv
 import io
 import os
+import re
 import struct
 import sys
 
@@ -122,6 +123,10 @@ SDK_MANGLED = ("_ZN9Unk63AE28", "_ZN15Unk63AE28Client")
 LIBRARY_OPERATORS = ("_Znw", "_Zna", "_Zdl", "_Zda")
 
 
+# A name that is only an address.
+AUTO_NAME = re.compile(r"^FUN_[0-9a-f]{8}$")
+
+
 def is_sdk_name(name, mangled=""):
     return name.startswith(("nn", *SDK_CLASSES)) or mangled.startswith(("_ZN2nn", *SDK_MANGLED))
 
@@ -129,16 +134,22 @@ def is_sdk_name(name, mangled=""):
 def game_functions():
     """Functions known to be the game's: anchored to a game source file by a location string
     (config/us/source_attribution.csv), or named in symbols/functions.csv with a name that is
-    not the SDK's and not a library operator (every matched C function is named). The SDK's inline functions (svc
+    not the SDK's and not a library operator (every matched C function is named). A FUN_<address> row for a function
+    that is not matched (config/us/matched.csv) says nothing: it is there so that placed code can call it, and an SDK
+    or library routine placed code calls is still theirs. The SDK's inline functions (svc
     SleepThread, svc GetSystemTick, the TLS read) compile into game code, so a marker alone
     does not make a function the SDK's: these are never seeds and never join."""
     out = set()
     with open(os.path.join(ROOT, "config", "us", "source_attribution.csv")) as f:
         out |= {int(r["function"], 16) for r in csv.DictReader(f)}
+    with open(os.path.join(ROOT, "config", "us", "matched.csv")) as f:
+        matched = {int(r["address"], 16) for r in csv.DictReader(f)}
     out |= {
         r["vaddr"]
         for r in symbols.load()
-        if not is_sdk_name(r["name"], r["mangled"]) and not r["mangled"].startswith(LIBRARY_OPERATORS)
+        if not is_sdk_name(r["name"], r["mangled"])
+        and not r["mangled"].startswith(LIBRARY_OPERATORS)
+        and (r["vaddr"] in matched or not AUTO_NAME.match(r["name"]))
     }
     return out
 

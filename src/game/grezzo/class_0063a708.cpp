@@ -27,7 +27,7 @@ void Unk63A708::DrawCursor() {
     color.b = 0.0f;
     color.a = 0.5f;
 
-    func_00179AE8(func_00175BE4(), 2, &color, 0);
+    func_00179AE8(FUN_00175a88(), 2, &color, 0);
     LayoutDrawManager_Draw(LayoutDrawManager_Get(), unk_20, 4, 0);
     unk_04.FUN_00602a80();
 }

@@ -385,6 +385,7 @@ void SkelAnime_DrawOpa(SkelAnime* skelAnime, MtxF* mtx, void* overrideLimbDraw, 
 s32 FUN_004cfac0(SkelAnime* skelAnime, f32 frame, f32 arg2); // 0x4CFAC0
 // The same function from its first instruction, a NOP the function table keeps as a piece of its own.
 s32 FUN_0022dc60(SkelAnime* skelAnime, f32 frame, f32 arg2); // 0x22DC60
+s32 FUN_0022dc64(SkelAnime* skelAnime, f32 frame, f32 arg2); // 0x22DC64: what FUN_0022dc60 and FUN_004cfac0 reach
 // The skeleton's current frame, wrapped forward by 0x58 when negative (MM3D only); where mm reads skelAnime.curFrame.
 f32 FUN_004ab850(SkelAnime* skelAnime); // 0x4AB850
 // Sets the skeleton's play speed; MM3D calls it where mm stores skelAnime.playSpeed (func_80B2D140).
@@ -485,8 +486,10 @@ void Actor_KillAllWithMissingObject(struct PlayState* play, struct ActorContext*
 s32 Actor_OtherIsTargeted(struct PlayState* play, struct Actor* actor);                     // 0x3F09D0
 struct Actor* Actor_FindNearby(struct PlayState* play, struct Actor* inActor, s16 actorId, u8 actorCategory,
                                f32 distance); // 0x26142C
-// A call through a skeleton's model's table (+0x18); EnHgo_Init passes skelAnime.model and 2.
-void FUN_0021aa14(void* model, s32 arg1); // 0x21AA14
+// Show and hide one joint of a model (slots 5 and 6 of its unk_A0); EnHgo_Init hides joint 2 of skelAnime.model.
+void FUN_0021aa04(struct Model* model, s32 jointIndex); // 0x21AA04
+void FUN_0021aa14(struct Model* model, s32 jointIndex); // 0x21AA14
+void FUN_005ec12c(struct Model* model, u8 arg);         // 0x5EC12C: slot 16 of the model's unk_A0
 // mm's Npc_TrackPoint (EnMaYto_Update's call); not named yet.
 void FUN_0054abf8(struct Actor* actor, struct NpcInteractInfo* interactInfo, s16 presetIndex, s16 trackingMode);
 s32 Player_InCsMode(struct PlayState* play);                                                         // 0x1E71C0
@@ -549,7 +552,7 @@ s32 SubS_UpdateFidgetTables(struct PlayState* play, s16* fidgetTableY, s16* fidg
                             s32 tableLen); // 0x529D3C
 // MM3D's animation change for the scrubs: the 0x10-byte entry's change (0x26F484), then a flag on the
 // skeleton for one entry.
-void FUN_00315444(SkelAnime* skelAnime, AnimationInfoS* animationInfo, s32 animIndex);     // 0x315444
+s32 FUN_00315444(SkelAnime* skelAnime, AnimationInfoS* animationInfo, s32 animIndex);      // 0x315444
 void Environment_StartTime(void);                                                          // 0x33004C
 void Environment_NewDay(struct EnvironmentContext* envCtx);                                // 0x412CA8
 void Actor_PlaySeq_FlaggedKamaroDance(struct Actor* actor);                                // 0x4C6F38
@@ -561,17 +564,17 @@ s32 FUN_001cf004(struct PlayState* play);                                       
 void Audio_PlayFanfare(u32 seqId, s32 arg1);                                               // 0x21E10C
 void Audio_PlaySubBgm(u32 seqId);                                                          // 0x4073D8
 // mm's Audio_IsSequencePlaying takes a u8 sequence id. This call passes the full word.
-s32 Audio_IsSequencePlaying(u32 seqId);                                                    // 0x1F0320
-void FUN_001d8a2c(s32 arg0);                                                               // 0x1D8A2C
-s16 CutsceneManager_GetCutsceneCustomValue(s16 csId);                                      // 0x3B9058
-s16 CutsceneManager_GetLength(s16 csId);                                                   // 0x411C14
-s32 Collider_InitSphere(struct PlayState* play, ColliderSphere* sphere);                   // 0x2658AC
-void FUN_004d06c0(struct PlayState* play);                                                 // 0x4D06C0
-s32 FUN_00231cb0(struct PlayState* play, s32 arg1, s32 arg2, s32 arg3, s32 arg4);          // 0x231CB0, MM3D's
-void DynaPoly_DeleteBgActor(struct PlayState* play, DynaCollisionContext* dyna, s32 bgId); // 0x49957C
-s32 func_800B7128(struct Player* player);                                                  // 0x2364B4
-u8 FUN_0023d63c(struct PlayState* play);                                                   // 0x23D63C
-u16 Entrance_CreateFromSpawn(s32 spawn);                                                   // 0x3DCA94
+s32 Audio_IsSequencePlaying(u32 seqId);                                                                    // 0x1F0320
+void FUN_001d8a2c(s32 arg0);                                                                               // 0x1D8A2C
+s16 CutsceneManager_GetCutsceneCustomValue(s16 csId);                                                      // 0x3B9058
+s16 CutsceneManager_GetLength(s16 csId);                                                                   // 0x411C14
+s32 Collider_InitSphere(struct PlayState* play, ColliderSphere* sphere);                                   // 0x2658AC
+void FUN_004d06c0(struct PlayState* play);                                                                 // 0x4D06C0
+struct Model* FUN_00231cb0(struct PlayState* play, void* arg1, s32 objectId, s32 cmbIndex, s32 cmabIndex); // 0x231CB0
+void DynaPoly_DeleteBgActor(struct PlayState* play, DynaCollisionContext* dyna, s32 bgId);                 // 0x49957C
+s32 func_800B7128(struct Player* player);                                                                  // 0x2364B4
+u8 FUN_0023d63c(struct PlayState* play);                                                                   // 0x23D63C
+u16 Entrance_CreateFromSpawn(s32 spawn);                                                                   // 0x3DCA94
 // mm's Entrance_GetTransitionFlags: the entrance table entry's transition flags.
 u16 FUN_0018e58c(u16 entrance);                                                             // 0x18E58C
 u32 SurfaceType_GetSceneExitIndex(CollisionContext* colCtx, CollisionPoly* poly, s32 bgId); // 0x222228
@@ -581,6 +584,7 @@ void* FUN_004ee478(struct Actor* actor, struct PlayState* play, s32 objectSlot, 
 void FUN_001ea718(u16 duration); // 0x1EA718
 // MM3D's PlayerAnimation_PlayOnceSetSpeed: the player's skeleton first, then play and an animation index.
 void FUN_00228fcc(SkelAnime* skelAnime, struct PlayState* play, s32 animIndex, f32 playSpeed); // 0x228FCC
+void FUN_00219ac4(SkelAnime* skelAnime, struct PlayState* play, s32 animIndex, f32 playSpeed); // 0x219AC4
 // Where mm sets msgCtx.msgMode to MSGMODE_PAUSED (EnTest3_HandleTalk_LookAtPeephole).
 void FUN_00606b1c(struct MessageWindow* window, s32 arg1); // 0x606B1C
 void SubS_ChangeAnimationBySpeedInfo(SkelAnime* skelAnime, AnimationSpeedInfo* animationInfo, s32 nextAnimIndex,
@@ -607,6 +611,8 @@ f32 FUN_001ee2a0(f32 idx);                            // 0x1EE2A0
 f32 FUN_0022de58(f32 x);                              // 0x22DE58 (mm's Math_FAcosF where EnBomChu calls it)
 void FUN_0043f6b4(struct PlayState* play, u32 seqId); // 0x43F6B4
 void FUN_0015d050(u32 seqId);                         // 0x15D050
+// Where EnRz plays NA_BGM_ROSA_SISTERS from its position within maxDist (mm's sequence call at a position).
+void FUN_0018d7e8(s32 seqPlayerIndex, Vec3f* pos, s32 seqId, f32 maxDist); // 0x18D7E8
 void Actor_RequestQuakeAndRumble(struct Actor* actor, struct PlayState* play, s16 quakeY,
                                  s16 quakeDuration); // 0x3F08B0: MM3D's has no rumble
 // The pushable block's callees (ObjOshihiki_Init, _SetGround and _CheckWall).
@@ -669,6 +675,7 @@ void FUN_001ee4b4(void* mgr, void* model); // 0x1EE4B4
 // MM3D's: called with the actor's object slot before func_003B9C2C makes its model.
 void FUN_001f13a4(struct ObjectContext* objectCtx, s32 objectSlot); // 0x1F13A4
 void FUN_0013c524(OsCriticalSection* cs);  // 0x13C524: signals one of the critical section's waiters
+void FUN_001218d8(s32* event);             // 0x1218D8: stores 1 with ldrex/strex
 void FUN_001fe898(void* model, MtxF* mtx); // 0x1FE898: sets a model's matrix (FUN_004f85b4)
 void FUN_0020a898(void* model, s32 arg1);  // 0x20A898: draws a model (FUN_004f85b4)
 // 0x1EEA40: returns the singleton at 0x727598, built on first use by 0x11F04C (which passes SceneGraph.cpp's location).
@@ -794,6 +801,8 @@ s32 BgCheck_CameraLineTest1(CollisionContext* colCtx, Vec3f* posA, Vec3f* posB, 
                             CollisionPoly** outPoly, s32 checkWall, s32 checkFloor, s32 checkCeil, s32 checkOneFace,
                             s32* bgId);                             // 0x1C003C
 Vec3f* OLib_Vec3fDistNormalize(Vec3f* dest, Vec3f* a, Vec3f* b);    // 0x3F04F4, as in zeldaret/oot
+void OLib_AddVecGeoToVec3f(Vec3f* dest, Vec3f* a, VecGeo* geo);     // 0x1B029C: mm's, the sum through dest
+UiScreenContext* UiScreenContext_Get(void);                         // 0x1B01B4
 s32 Camera_SetViewParam(Camera* camera, s32 viewFlag, void* param); // 0x21B4A4
 s32 Camera_ChangeStatus(Camera* camera, s16 status);                // 0x181E20
 void Camera_Init(Camera* camera, View* view, CollisionContext* colCtx, struct PlayState* play); // 0x16B388
@@ -994,19 +1003,21 @@ void FUN_0043f288(struct PlayState* play, struct Actor* actor, MtxF* mtx, Vec3f 
                   f32 effectScale, f32 frozenSteamScale, f32 effectAlpha, u8 type); // 0x43F288
 void Sram_IncrementDay(void);                                                       // 0x138C50
 /* Small functions in src/game/unsorted/ that another file there calls. */
-void FUN_00151f50(void* address, void* self); // 0x151F50: the body ignores both arguments
-void FUN_00156b1c(char* self);                // 0x156B1C
-void* FUN_001b8b28(void* p);                  // 0x1B8B28: clears three words, returns p
-struct Unk63BB04* FUN_001ccdb4(void);         // 0x1CCDB4: returns the allocator at 0x6A3A48
-void FUN_005d4ad4(char* self);                // 0x5D4AD4
+void FUN_00151f50(void* address, void* self);         // 0x151F50: the body ignores both arguments
+void FUN_00156b1c(char* self);                        // 0x156B1C
+void* FUN_001b8b28(void* p);                          // 0x1B8B28: clears three words, returns p
+struct Unk63BB04* FUN_001ccdb4(void);                 // 0x1CCDB4: returns the allocator at 0x6A3A48
+void FUN_00151ce4(struct Unk63AF88* heap, void* ptr); // 0x151CE4: frees ptr into the heap
+void FUN_005d4ad4(char* self);                        // 0x5D4AD4
 /* Functions in src/game/unsorted/, or not read yet, that Grezzo's classes and other files call. */
 void FUN_00125d3c(void* self);                                    // 0x125D3C: clears four words at +4
 struct UiOwner* FUN_0013908c(void);                               // 0x13908C: the game's system
 s32 FUN_001517c0(void* obj);                                      // 0x1517C0: nonzero while obj is busy
-void* func_00175BE4(void);                                        // 0x175A88
+void* FUN_00175a88(void);                                         // 0x175A88
 void FUN_001c2074(void* obj);                                     // 0x1C2074: initialises a 0x10-byte record
 void FUN_001cc85c(void* self);                                    // 0x1CC85C
 s32 FUN_0022b62c(struct Player* self);                            // 0x22B62C: mm's Player_FriendlyLockOnOrParallel
+void FUN_001de070(struct Player* self, struct PlayState* play);   // 0x1DE070: a player action's change, not read yet
 void FUN_005a1410(struct ItemScreen* self);                       // 0x5A1410: empty
 void FUN_005a15a8(struct ItemScreen* self);                       // 0x5A15A8: clears cursorsShown
 struct Unk63B5E0* FUN_005d8da4(void* block);                      // 0x5D8DA4: builds one in block

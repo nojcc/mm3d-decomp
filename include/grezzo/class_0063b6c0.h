@@ -6,9 +6,18 @@
 
 #include "global.h"
 
-// The pooled object (vtable 0x63B5E0); its slot 0 is the destructor.
+struct Unk63B5E0;
+
+extern "C" {
+// Reads a command stream from obj's +0x1C; unread (1404 bytes).
+void FUN_0060e224(s32 arg0, Unk63B5E0* obj, void* arg2); // 0x60E224
+}
+
+// The pooled object (vtable 0x63B5E0); its slot 0 is the destructor. Slot 2 (0x60E210) passes unk_134, itself and
+// its argument to FUN_0060e224, a tail call armlink's --branchnop made a NOP, as FUN_0060e224 follows it.
 struct Unk63B5E0 {
-    virtual ~Unk63B5E0();
+    virtual ~Unk63B5E0();             // [0] 0x5D81BC, [1] 0
+    virtual void vfunc_08(void* arg); // [2] 0x60E210
 
     /* 0x004 */ char unk_004[0x128];
     /* 0x12C */ void* unk_12C;

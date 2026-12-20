@@ -36,10 +36,19 @@ typedef struct EnEncount3 {
     /* 0x228 */ f32 unk174;
     /* 0x22C */ f32 unk178;
     /* 0x230 */ Actor* child;
-    /* 0x234 */ char unk_234[0x5C];
-    /* 0x290 */ u8 unk_290; // cleared when the spawn finishes (MM3D only)
+    /* 0x234 */ char unk_234[0x58];
+    /* 0x28C */ struct Model* model; // MM3D's
+    /* 0x290 */ u8 unk_290;          // cleared when the spawn finishes (MM3D only)
 } EnEncount3;
 
+#define ENCOUNT3_GET_SPAWN_INDEX(thisx) (((thisx)->params >> 0xC) & 0xF)
+#define ENCOUNT3_GET_PARAM_F80(thisx) (((thisx)->params >> 7) & 0x1F)
+#define ENCOUNT3_GET_SWITCH_FLAG(thisx) ((thisx)->params & 0x7F)
+#define ENCOUNT3_GET_ROTZ(thisx) ((thisx)->world.rot.z)
+#define ENCOUNT3_SWITCH_FLAG_NONE 0x7F
+#define ACTOR_EN_JSO 0xB8 // MM3D's id
+
+void EnEncount3_Init(Actor* thisx, PlayState* play);   // 0x425280
 void func_809AD084(EnEncount3* self, PlayState* play); // 0x37C988
 void func_809AD194(EnEncount3* self, PlayState* play); // 0x336FFC
 void func_809AD1EC(EnEncount3* self, PlayState* play); // 0x2FBC10

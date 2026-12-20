@@ -20,6 +20,20 @@ s32 FUN_00613318(MessageMgr* mgr) {
     return gCommonData.save.strayFairies[gCommonData.dungeonSceneSharedIndex];
 }
 
+extern const s16 D_00626DC0[]; // 0x626DC0: an s16 for each item, what the variable prints
+
+s32 FUN_0061306c(MessageMgr* mgr) {
+    Player* player = GET_PLAYER(mgr->window->play);
+    u8 item;
+
+    if (player->heldItemButton < 0) {
+        item = Inventory_GetSlotItem(-player->heldItemButton);
+    } else {
+        item = GET_CUR_FORM_BTN_ITEM(player->heldItemButton);
+    }
+    return D_00626DC0[item];
+}
+
 #ifdef NON_MATCHING
 // 6 words off: the game branches to its "return 10" from both tests and loads unk_86A8 unconditionally after them;
 // armcc makes the load conditional. Three forms of the tests gave the same code.

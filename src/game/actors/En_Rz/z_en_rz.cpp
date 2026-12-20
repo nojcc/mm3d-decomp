@@ -3,7 +3,11 @@
  * Function bodies as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's: EnRz_Update's
  * blink uses MM3D's frame-scaled Rand_S16Offset (FUN_001f7488, same arguments) and tests `eyeIndex >= 3` (cmp #3,
  * where mm's `> 2` gives cmp #2); CollisionCheck_SetOC is FUN_002130a4. EnRz_ChangeAnimLoop is static: MM3D inlines it
- * into func_80BFBE70, which calls EnRz_ChangeAnim out of line with MM3D's animation indices. */
+ * into func_80BFBE70, which calls EnRz_ChangeAnim out of line with MM3D's animation indices. The skeleton update
+ * is SkelAnime_Update below the player animations and slot 8 of the skeleton from EN_RZ_ANIM_LINK_NORMAL_WAIT_FREE
+ * on. func_80BFC214 is in z_en_rz_2.cpp; func_80BFC36C queues MM3D's bombers' notebook event 0x4F when the heart piece
+ * was had; the Rosa sisters' music is FUN_0018d7e8 from world.pos, where mm copies projectedPos; the
+ * received-heart-piece event is MM3D's 49. */
 #include "game/actors/En_Rz/z_en_rz.h"
 
 extern "C" {
@@ -96,5 +100,144 @@ s32 func_80BFBE70(EnRz* self, PlayState* play) {
     }
 
     return false;
+}
+
+static s32 PlayerAnimation_Update(PlayState* play, SkelAnime* skelAnime) {
+    return skelAnime->vfunc_20(play);
+}
+
+static s32 EnRz_UpdateSkelAnime(EnRz* self, PlayState* play) {
+    if (self->animIndex < EN_RZ_ANIM_LINK_NORMAL_WAIT_FREE) {
+        return SkelAnime_Update(&self->skelAnime);
+    } else {
+        return PlayerAnimation_Update(play, &self->skelAnime);
+    }
+}
+
+static void EnRz_ChangeAnimLoopMorph(PlayState* play, EnRz* self, s16 animIndex) {
+    EnRz_ChangeAnim(play, self, animIndex, ANIMMODE_LOOP, -5.0f);
+}
+
+static void func_80BFBDFC(PlayState* play) {
+    if (CHECK_WEEKEVENTREG(WEEKEVENTREG_RECEIVED_ROSA_SISTERS_HEART_PIECE)) {
+        Message_BombersNotebookQueueEvent(play, BOMBERS_NOTEBOOK_EVENT_RECEIVED_ROSA_SISTERS_HP, -1);
+    }
+    Message_BombersNotebookQueueEvent(play, BOMBERS_NOTEBOOK_EVENT_MET_ROSA_SISTERS, -1);
+}
+
+static s32 func_80BFBFAC(EnRz* self, PlayState* play) {
+    if (self->actor.csId == CS_ID_NONE) {
+        Message_StartTextbox(play, 0x2925, &self->actor);
+        self->actionFunc = func_80BFC078;
+    } else if (CutsceneManager_GetCurrentCsId() == CS_ID_GLOBAL_TALK) {
+        CutsceneManager_Stop(CS_ID_GLOBAL_TALK);
+        CutsceneManager_Queue(self->actor.csId, 1);
+        return false;
+    } else if (CutsceneManager_IsNext(self->actor.csId, 0)) {
+        CutsceneManager_Start(self->actor.csId, &self->actor);
+        return true;
+    } else {
+        CutsceneManager_Queue(self->actor.csId, 1);
+    }
+    return false;
+}
+
+#ifdef NON_MATCHING
+// 2 words off: the address of func_80BFC3F8 is stored through r1 where the game has r0.
+void func_80BFC078(EnRz* self, PlayState* play) {
+    EnRz_UpdateSkelAnime(self, play);
+
+    if ((Message_GetState(&play->msgCtx) == TEXT_STATE_EVENT) && Message_ShouldAdvance(play)) {
+        switch (Message_GetCurrentTextId()) {
+            case 0x2927:
+            case 0x2928:
+                Message_ContinueTextbox(play, Message_GetCurrentTextId() + 1);
+                SET_WEEKEVENTREG(WEEKEVENTREG_77_04);
+                break;
+
+            default:
+                Message_CloseTextbox(play);
+                self->actionFunc = func_80BFC3F8;
+                if (self->animIndex != EN_RZ_ANIM_LINK_DANCE) {
+                    EnRz_ChangeAnimLoopMorph(play, self, EN_RZ_ANIM_DANCE);
+                    if (self->sister != NULL) {
+                        EnRz_ChangeAnimLoopMorph(play, self->sister, EN_RZ_ANIM_DANCE);
+                    }
+                }
+                break;
+        }
+    }
+
+    if (EN_RZ_GET_SISTER(&self->actor) == EN_RZ_JUDO) {
+        FUN_0018d7e8(SEQ_PLAYER_BGM_SUB, &self->actor.world.pos, NA_BGM_ROSA_SISTERS, 900.0f);
+    }
+}
+#endif
+
+void func_80BFC36C(EnRz* self, PlayState* play) {
+    EnRz_UpdateSkelAnime(self, play);
+    if (func_80BFBFAC(self, play)) {
+        SET_WEEKEVENTREG(WEEKEVENTREG_77_04);
+        if (CHECK_WEEKEVENTREG(WEEKEVENTREG_RECEIVED_ROSA_SISTERS_HEART_PIECE)) {
+            Message_BombersNotebookQueueEvent(play, BOMBERS_NOTEBOOK_EVENT_4F, -1);
+            self->actionFunc = func_80BFC214;
+        } else {
+            self->actionFunc = func_80BFC2F4;
+            SET_WEEKEVENTREG(WEEKEVENTREG_RECEIVED_ROSA_SISTERS_HEART_PIECE);
+        }
+        self->actor.csId = self->csIdList[1];
+    }
+}
+
+void func_80BFC674(EnRz* self, PlayState* play) {
+    EnRz_UpdateSkelAnime(self, play);
+
+    if (Actor_TalkOfferAccepted(&self->actor, &play->state)) {
+        self->actionFunc = func_80BFC608;
+        if (Player_GetMask(play) == PLAYER_MASK_KAMARO) {
+            Message_StartTextbox(play, 0x2925, &self->actor);
+        } else {
+            Message_StartTextbox(play, 0x2924, &self->actor);
+        }
+    } else if (EnRz_CanTalk(self, play)) {
+        Actor_OfferTalk(&self->actor, play, 120.0f);
+    }
+}
+
+void func_80BFC728(EnRz* self, PlayState* play) {
+    EnRz_UpdateSkelAnime(self, play);
+
+    if ((Message_GetState(&play->msgCtx) == TEXT_STATE_EVENT) && Message_ShouldAdvance(play)) {
+        Message_CloseTextbox(play);
+        self->actionFunc = func_80BFC7E0;
+        self->actor.textId++;
+        if (EN_RZ_GET_SISTER(&self->actor) == EN_RZ_JUDO) {
+            if (self->actor.textId >= 0x2920) {
+                self->actor.textId = 0x291C;
+            }
+        } else if (self->actor.textId >= 0x2924) {
+            self->actor.textId = 0x2920;
+        }
+    }
+}
+
+void func_80BFC7E0(EnRz* self, PlayState* play) {
+    EnRz_UpdateSkelAnime(self, play);
+
+    if (self->timer > 0) {
+        self->timer--;
+    } else {
+        self->actionFunc = EnRz_Walk;
+        EnRz_ChangeAnimLoopMorph(play, self, EN_RZ_ANIM_WALKING);
+    }
+
+    if (Actor_TalkOfferAccepted(&self->actor, &play->state)) {
+        self->actionFunc = func_80BFC728;
+        EnRz_ChangeAnimLoopMorph(play, self, EN_RZ_ANIM_THINKING);
+        self->actor.speed = 0.0f;
+        func_80BFBDFC(play);
+    } else if (EnRz_CanTalk(self, play)) {
+        Actor_OfferTalk(&self->actor, play, 120.0f);
+    }
 }
 }

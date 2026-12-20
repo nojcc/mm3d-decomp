@@ -17,6 +17,10 @@ void FUN_0059f27c(ItemScreen* self, UiScreenContext* context) {
     }
 }
 
+s32 FUN_0059fbec(ItemScreen* self, UiScreenContext* context) {
+    return FUN_005c280c(self, context);
+}
+
 s32 FUN_0059f904(ItemScreen* self, UiScreenContext* context) {
     return FUN_005c2620(self, context) && !self->unk_CC->playing;
 }
@@ -90,5 +94,14 @@ s32 FUN_0059f6d0(ItemScreen* self, s32 item, s32* column, s32* row) {
         }
     }
     return false;
+}
+#endif
+
+#ifdef NON_MATCHING
+// 12 words off, as the Items screen's FUN_0059ed58: the game loads the context's screen before the getter's guard and
+// compares it first (cmp r4, r0).
+void FUN_0059ff7c(ItemScreen* self, UiScreenContext* context) {
+    FUN_005c2858(self, context);
+    FUN_005c2248(self, context->activeScreen != UiScreenMgr::Get().GetScreen(UI_SCREEN_ITEMS));
 }
 #endif

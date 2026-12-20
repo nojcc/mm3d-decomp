@@ -3,7 +3,7 @@
  * name is a placeholder (docs/grezzo_classes.md). No zeldaret counterpart. Each constructs its player with placement
  * new, which armcc guards with a null test of the memory, as the game does. Unk1097F4's constructor sets the three
  * factories' vtable pointers (the vtables are not emitted here: no key function is defined, and symbols/data.csv names
- * them). */
+ * them). FUN_001ee4b4 deletes a model the maker made: its virtual destructor, then the allocator's Free. */
 #include "grezzo/anim_player_factories.h"
 #include <new>
 
@@ -23,4 +23,14 @@ Unk1097F4::Unk1097F4() : unk_2C(0), factory0Ptr(&factory0), factory1Ptr(&factory
     for (s32 i = 0; i < 8; i++) {
         unk_0C[i] = 0;
     }
+}
+
+extern "C" {
+
+void FUN_001ee4b4(void* mgr, void* model) {
+    if (model != NULL) {
+        ((Model*)model)->~Model();
+        FUN_001ccdb4()->Free(model);
+    }
+}
 }

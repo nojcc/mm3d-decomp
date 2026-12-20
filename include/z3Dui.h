@@ -253,7 +253,9 @@ typedef struct MapScreen {
     /* 0x004 */ char unk_004[0x14];
     /* 0x018 */ struct UiLayout* page; // the loupe or the arrows, A's button, the place name, Return
     /* 0x01C */ struct UiLayout* info; // the top screen's place name and X's prompt
-    /* 0x020 */ char unk_020[0x73C];
+    /* 0x020 */ char unk_020[0x4C];
+    /* 0x06C */ void* model; // slot 2 makes it (FUN_001d7194)
+    /* 0x070 */ char unk_070[0x6EC];
     /* 0x75C */ float loupeX; // the touch point, x clamped to 244
     /* 0x760 */ float loupeY;
 } MapScreen; // size = 0x764 (at least)
@@ -348,6 +350,7 @@ void FUN_005a835c(TitleScreen* self); // 0x5A835C
 // Slot 10 of the Map, Options and Gear screens: each clears D_00656010; Map's and Gear's then step the owner (Gear's
 // also closes the message window, as Unk63A0DC's slot 10).
 void FUN_00599a54(MapScreen* self, UiScreenContext* context);     // 0x599A54
+void FUN_00593178(MapScreen* self);                               // 0x593178: the Map screen's slot 2, makes model
 void FUN_005a4464(OptionsScreen* self, UiScreenContext* context); // 0x5A4464
 void FUN_005a6f04(GearScreen* self, UiScreenContext* context);    // 0x5A6F04
 // The main screen's (MainScreen_Draw's) slot 12; its struct is not written yet.

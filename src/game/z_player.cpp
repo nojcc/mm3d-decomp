@@ -111,4 +111,18 @@ bool func_8083249C(Player* self) {
     }
     return true;
 }
+
+#ifdef NON_MATCHING
+static s32 PlayerAnimation_Update(PlayState* play, SkelAnime* skelAnime) {
+    return skelAnime->vfunc_20(play);
+}
+
+// The game loads the skeleton's vtable from self+0x334 and computes &skelAnime again for the call; armcc loads it
+// with a writeback (ldr r2, [r0, #0x334]!). The skeleton update with play is mm's PlayerAnimation_Update.
+void FUN_0023bd34(Player* self, PlayState* play) {
+    if (PlayerAnimation_Update(play, &self->skelAnime) && (self->unk_B28 == 0)) {
+        FUN_001de070(self, play);
+    }
+}
+#endif
 }

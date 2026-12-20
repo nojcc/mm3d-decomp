@@ -12,7 +12,7 @@ struct Unk63ABB0Entry {
 }; // size = 0x8
 
 struct Unk63ABB0Group {
-    /* 0x00 */ char unk_00[0x2];
+    /* 0x00 */ u16 count;
     /* 0x02 */ u16 first; // the group's first index in unk_28
     /* 0x04 */ char unk_04[0x4];
 }; // size = 0x8

@@ -1,6 +1,7 @@
 vaddr,name,mangled,candidate,candidate_evidence
 00100394,FUN_00100394,,,
 001007a8,FUN_001007a8,,,
+001007b0,__aeabi_vec_ctor_nocookie_nodtor,,,
 00104444,Game_Loop,,,
 001054e0,FUN_001054e0,,,
 00105644,Motion_Init,,,
@@ -30,6 +31,8 @@ vaddr,name,mangled,candidate,candidate_evidence
 00110e70,GameAlloc_Cleanup,,,
 00111104,FUN_00111104,,,
 001129a4,FUN_001129a4,,,
+00112cfc,Unk63A44C_Ctor,_ZN9Unk63A44CC1Ev,,
+00112d20,Unk63A44C_Dtor,_ZN9Unk63A44CD1Ev,,
 001131d0,FUN_001131d0,,,
 001142b0,FUN_001142b0,,,
 00114328,FUN_00114328,,,
@@ -61,6 +64,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00120c00,FUN_00120c00,,,
 00120c08,FUN_00120c08,,,
 00120c10,FUN_00120c10,,,
+001218d8,FUN_001218d8,,,
 00121dd4,FUN_00121dd4,,,
 00121f88,GyroscopeReader_ReadLocal,,,
 0012264c,FUN_0012264c,,,
@@ -77,6 +81,8 @@ vaddr,name,mangled,candidate,candidate_evidence
 00124cd8,FUN_00124cd8,,,
 00124d6c,Texture_InitFromCtxb,,,
 00124dc0,FUN_00124dc0,,,
+00124de8,FUN_00124de8,_ZN9Unk63BC308vfunc_10Ev,,
+00124df0,FUN_00124df0,,,
 00124ec0,Graph_FrameEnd,,,
 00125d3c,FUN_00125d3c,,,
 00125d54,UiTitleBar_SetTime,,,
@@ -84,6 +90,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00126568,FUN_00126568,,,
 001267e8,LayoutDrawManager_DrawQueue,,,
 00126db0,FUN_00126db0,,,
+00126dd4,FUN_00126dd4,_ZN13Unk13C184File7GetSizeEPx,,
 0012a0a0,FUN_0012a0a0,,,
 0012a0b8,FUN_0012a0b8,,,
 0012a0d0,FUN_0012a0d0,,,
@@ -98,6 +105,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0012e2b0,GyroscopeReader_CalculateAxis,,,
 0012e46c,GyroscopeReader_ReviseDirection,,,
 0012ea98,FUN_0012ea98,,,
+0012ec2c,FUN_0012ec2c,,,
 0012eff0,FUN_0012eff0,,,
 0012f804,FUN_0012f804,,,
 0012f858,FUN_0012f858,,,
@@ -127,7 +135,10 @@ vaddr,name,mangled,candidate,candidate_evidence
 001303c0,FUN_001303c0,,,
 00130a20,FUN_00130a20,,,
 00130a2c,FUN_00130a2c,,,
+00130c80,SeqPlayerMgrUnk000_Ctor,_ZN18SeqPlayerMgrUnk000C1Ev,,
+00130c9c,SeqPlayerMgrUnk194_Ctor,_ZN18SeqPlayerMgrUnk194C1Ev,,
 00130cdc,FUN_00130cdc,,,
+00130d5c,SeqPlayerMgrUnk3B4_Ctor,_ZN18SeqPlayerMgrUnk3B4C1Ev,,
 00132afc,FUN_00132afc,,,
 00132b0c,FUN_00132b0c,,,
 00132cb0,FUN_00132cb0,,,
@@ -157,6 +168,8 @@ vaddr,name,mangled,candidate,candidate_evidence
 001393d0,FUN_001393d0,,,
 0013bb04,FUN_0013bb04,_ZN18LayoutManagerUnk3C12FUN_0013bb04Ejj,,
 0013be50,UiLayout_FindWidget,,,
+0013c17c,FUN_0013c17c,_ZN9Unk63ACDC8vfunc_28EPiPvj,,
+0013c184,FUN_0013c184,_ZN13Unk13C184File4ReadEPiPvj,,
 0013c6ac,FUN_0013c6ac,,,
 0013c774,FUN_0013c774,,,
 0013d3f8,FUN_0013d3f8,,,
@@ -174,6 +187,8 @@ vaddr,name,mangled,candidate,candidate_evidence
 00140640,FUN_00140640,,,
 001406cc,Texture_Load,,,
 00140b10,Graph_RunBoundCmdlist,,,
+00140df8,FUN_00140df8,_ZN9Unk63BC888vfunc_08Ev,,
+00140e10,FUN_00140e10,,,
 001413f4,FUN_001413f4,,,
 00141b0c,FUN_00141b0c,,,
 00142060,Unk63C070_Ctor,_ZN9Unk63C070C1Ev,,
@@ -207,6 +222,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 001514c4,FUN_001514c4,,,
 001517c0,FUN_001517c0,,,
 00151bac,FUN_00151bac,,,
+00151ce4,FUN_00151ce4,,,
 00151f44,FUN_00151f44,,,
 00151f50,FUN_00151f50,,,
 00154010,FUN_00154010,,,
@@ -223,6 +239,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00155d54,FUN_00155d54,,,
 00155d68,FUN_00155d68,,,
 00155d7c,FUN_00155d7c,,,
+001562f0,FUN_001562f0,,,
 00156b1c,FUN_00156b1c,,,
 00159864,FUN_00159864,,,
 001598a0,FUN_001598a0,,,
@@ -255,7 +272,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00161958,FUN_00161958,,,
 00161964,Play_UiUpdated,,,
 001619a0,UiLayout_Calc,,,
-00161ab4,Unk63AB30_vfunc_10,_ZN9Unk63AB308vfunc_10EPvS0_S0_ff,,
+00161ab4,Unk63AB30_vfunc_10,_ZN9Unk63AB308vfunc_10EPvS0_S0_fi,,
 00161b6c,FUN_00161b6c,_ZN13LayoutProject12FUN_00161b6cEt,,
 00161b7c,FUN_00161b7c,,,
 00161f60,FUN_00161f60,,,
@@ -269,6 +286,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00162ee4,FUN_00162ee4,,,
 00162ef0,FUN_00162ef0,,,
 001634e4,Unk7CD980_Dtor,_ZN9Unk7CD980D1Ev,,
+0016356c,FUN_0016356c,,,
 00165028,FUN_00165028,,,
 0016528c,FUN_0016528c,,,
 00166898,FUN_00166898,,,
@@ -318,7 +336,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 001744e4,Actor_UpdateAll,,,
 00175828,Play_CreateSubCamera,,,
 00175a50,Play_ClearCamera,,,
-00175a88,func_00175BE4,,,
+00175a88,FUN_00175a88,,,
 00175b10,CutsceneManager_FindEntranceCsId,,,
 00176a68,Flags_GetSwitch,,,
 00176a94,CollisionCheck_Damage,,,
@@ -337,6 +355,8 @@ vaddr,name,mangled,candidate,candidate_evidence
 00179b9c,FUN_00179b9c,_ZN9Unk7CD98012FUN_00179b9cEi,,
 00179c74,Unk7CD980_Ctor,_ZN9Unk7CD980C1Ev,,
 00179cbc,FUN_00179cbc,_ZN9Unk7CDB3012FUN_00179cbcEi,,
+00179f00,FUN_00179f00,_ZN8UiWidget8vfunc_14EPvS0_S0_fi,,
+0017a738,FUN_0017a738,_ZN13Unk13C184File4SeekExi,,
 0017a7e8,FUN_0017a7e8,,,
 0017a82c,FUN_0017a82c,,,
 0017a900,FUN_0017a900,,,
@@ -390,7 +410,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0018d9f8,Player_GetRunSpeedLimit,,,
 0018e58c,FUN_0018e58c,,,
 0018eab8,FUN_0018eab8,,,
-0018efd0,ScheduleData_Get,,,
+0018efd0,FUN_0018efd0,,ScheduleData_Get,"byte match; ambiguous: 1 zeldaret function and 34 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 0018f2a8,DynaPoly_UnsetAllInteractFlags,,,
 0018f32c,Target_Draw,,,
 0019048c,FUN_0019048c,,,
@@ -410,6 +430,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00192974,UiTitleBar_SetDay,,,
 00192984,UiAnimPlayer_SetFrame,,,
 00192c60,FUN_00192c60,,,
+00192e1c,FUN_00192e1c,,,
 0019346c,FUN_0019346c,,,
 00193dbc,FUN_00193dbc,,,
 00193dc8,FUN_00193dc8,,,
@@ -469,7 +490,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 001b3094,FUN_001b3094,,,
 001b3878,FUN_001b3878,,,
 001b3890,FUN_001b3890,,,
-001b3a28,FUN_001b3a28,_ZN12SeqPlayerMgr12FUN_001b3a28Eiiif,,
+001b3a28,FUN_001b3a28,_ZN12SeqPlayerMgr12FUN_001b3a28EiP5Vec3fif,,
 001b3ee4,SfxStopMgr_StopByPos,_ZN10SfxStopMgr9StopByPosEP5Vec3f,,
 001b45b8,FUN_001b45b8,,,
 001b466c,FUN_001b466c,,,
@@ -565,6 +586,9 @@ vaddr,name,mangled,candidate,candidate_evidence
 001d5318,Unk7CDB30_Ctor,_ZN9Unk7CDB30C1Ev,,
 001d5348,Unk7CDB30_Dtor,_ZN9Unk7CDB30D1Ev,,
 001d67c0,FUN_001d67c0,,,
+001d6aec,FUN_001d6aec,_ZN9Unk63B52012FUN_001d6aecEv,,
+001d6f20,FUN_001d6f20,_ZN13Unk63B520Node12FUN_001d6f20Ev,,
+001d6f38,FUN_001d6f38,_ZN13Unk63B520Node12FUN_001d6f38Ev,,
 001d6f7c,FUN_001d6f7c,,,
 001d7194,FUN_001d7194,,,
 001d7400,FUN_001d7400,,,
@@ -592,6 +616,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 001dc0e0,SeqPlayerMgr_StopSequence,_ZN12SeqPlayerMgr12StopSequenceEiii,,
 001dc1c0,FUN_001dc1c0,_ZN12SeqPlayerMgr12FUN_001dc1c0Eijii,,
 001dc9bc,FUN_001dc9bc,,,
+001dd0c4,FUN_001dd0c4,,,
 001ddf9c,ShrinkWindow_Letterbox_SetSizeTarget,,,
 001de0ec,EffectSsGSplash_Spawn,,,
 001df230,AudioOcarina_SetInstrument,,,
@@ -652,6 +677,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 001ee2a0,FUN_001ee2a0,,,
 001ee31c,FUN_001ee31c,,,
 001ee430,AnimPlayer_Dtor,_ZN10AnimPlayerD1Ev,,
+001ee4b4,FUN_001ee4b4,,,
 001ee5e0,Color_RGB8_Lerp,,,
 001ef018,Message_CloseTextbox,,,
 001ef6ec,Effect_Destroy,,,
@@ -708,6 +734,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 001fc1a0,Play_GetFloorSurfaceImpl,,,
 001fc258,FUN_001fc258,,,
 001fc440,Math_StepToS,,,
+001fd144,FUN_001fd144,,,
 001fd148,FUN_001fd148,,,
 001fdb54,FUN_001fdb54,_ZN14FaceAnimations7DestroyEv,,
 001fdc20,Unk7CE458_PlaySfx,_ZN9Unk7CE4587PlaySfxEjP5Vec3fiffii,,
@@ -754,6 +781,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0020e884,FUN_0020e884,,,
 0020e940,CollisionPoly_GetNormalF,,,
 0020e988,Actor_ProcessInitChain,,,
+0020eac4,FUN_0020eac4,,,
 0020eb34,EnTrt_LookToShopkeeperFromShelf,,,
 0020ebe8,CutsceneManager_Queue,,,
 0020f690,FUN_0020f690,,Collider_ResetCylinderAC,"byte match with this counterpart; ambiguous: a cylinder's and a sphere's AC resets compile to the same code"
@@ -790,6 +818,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00219400,Motion_Update,,,
 0021a1bc,FUN_0021a1bc,,,
 0021a1c8,FUN_0021a1c8,,,
+0021aa04,FUN_0021aa04,,,
 0021aa14,FUN_0021aa14,,,
 0021b098,FUN_0021b098,_ZN14FaceAnimations12FUN_0021b098EP9PlayState,,
 0021b124,FUN_0021b124,_ZN14FaceAnimations12FUN_0021b124Eii,,
@@ -837,6 +866,8 @@ vaddr,name,mangled,candidate,candidate_evidence
 00223edc,Model_Update,,,
 00223f8c,AnimPlayer_Update,_ZN10AnimPlayer6UpdateEv,,
 0022401c,FUN_0022401c,_ZN10AnimPlayer8vfunc_3CEf,,
+00224104,FUN_00224104,,,
+00224404,FUN_00224404,,,
 00224424,FUN_00224424,,Animation_GetLastFrame,"called where mm's EnMinifrog_SetJumpState calls Animation_GetLastFrame; FUN_00240c0c's body without its sxth, not itself a checked claim"
 0022452c,FUN_0022452c,,,
 00224540,FUN_00224540,,,
@@ -1078,6 +1109,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 002587a4,func_80BA2AB4,,,
 00258d00,func_80ACAEF0,
 00258df8,DmZl_DoNothing,,,
+00258dfc,func_80BFC3F8,,,
 00259368,FUN_00259368,,func_80BA0C14,"byte match with this counterpart; ambiguous: 3 game copies share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 00259400,func_80BAFE34,,,
 00259498,func_80BBC298,,,
@@ -1297,6 +1329,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0027f8e0,EnPametfrog_RunToSnapper,,,
 0027fd84,EnTakaraya_Talk,,,
 00281900,func_80BE6EF0,,,
+00282044,func_80BCEDE0,,,
 0028210c,func_80BBBCBC,,,
 00282190,func_80BBB4CC,,,
 002822b8,func_80BBB354,,,
@@ -1330,6 +1363,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00285608,EnKitan_WaitForPrizeTextboxClosed,,,
 0028566c,func_80A674C4,,,
 002856cc,ObjDanpeilift_Wait,,,
+00285704,func_80BFC7E0,,,
 00286448,func_8092009C,,,
 00286498,func_80B41A48,,,
 00286a8c,func_80A3D0FC,,,
@@ -1344,6 +1378,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00287c20,func_80B704B4,,,
 00287dbc,BgIknvObj_UpdateWaterwheel,,,
 00287e64,func_80B97FD0,,,
+00287f94,func_80BFC674,,,
 00288064,func_80B990A4,,,
 0028822c,func_80B9FF20,,,
 00288524,FUN_00288524,,,
@@ -1379,6 +1414,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00298278,func_80B3B21C,,,
 002983e8,EnJg_Freeze,,,
 0029992c,func_80B109DC,,,
+00299b24,EnGm_ChangeAnim,,,
 00299d04,func_80883CB0,,,
 00299db8,EnIg_ChangeAnim,,,
 00299e88,Item_DropCollectibleRandom,,,
@@ -1457,6 +1493,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 002a9c80,EnBigokuta_IdleAboveWater,,,
 002a9ebc,EnKarebaba_Upright,,,
 002aa200,EnWarpTag_GrottoReturn,,,
+002aa640,func_80BCED34,,,
 002aa6d8,ObjLightSwitch_Asleep,,,
 002aa854,ObjLightSwitch_Disabled,
 002aa984,func_80BBB718,,,
@@ -1641,6 +1678,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 002c7864,EnPp_SetupCharge,,,
 002c78a4,EnCrow_Respawn,,,
 002c7974,func_80895E28,,,
+002c7b10,EnDeath_IntroCutscenePart3,,,
 002c7c9c,func_80B297FC,,,
 002c838c,EnKarebaba_Grow,,,
 002c850c,func_808B0508,,,
@@ -1721,6 +1759,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 002d3d2c,func_80BADE14,,,
 002d3d98,func_80BAD380,,,
 002d4340,SubS_Offer,,,
+002d44d0,EnRz_CanTalk,,,
 002d4678,FUN_002d4678,,,
 002d4680,func_80BEE274,,,
 002d4d04,func_80965BBC,,,
@@ -1850,6 +1889,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 002f50fc,EnKusa_Sway,,,
 002f6234,EnKaizoku_ChangeAnim,,,
 002f62fc,EnBsb_ChangeAnim,,,
+002f6394,EnRaf_ChangeAnim,,,
 002f6428,EnWiz_ChangeAnim,,,
 002f64e8,EnMuto_ChangeAnim,,,
 002f6578,EnDaiku_ChangeAnim,
@@ -1916,9 +1956,12 @@ vaddr,name,mangled,candidate,candidate_evidence
 002ff570,FUN_002ff570,,,
 002ff580,FUN_002ff580,,,
 002ff588,FUN_002ff588,,,
+002ff590,FUN_002ff590,,,
+002ff594,FUN_002ff594,,,
 002ff6e8,EnKaizoku_SetupSlash,,,
 0030009c,__aeabi_memcpy,,,
 00300234,FUN_00300234,_ZdlPv,,
+00300238,FUN_00300238,,,
 00300304,__aeabi_memclr4,,,
 00300358,FUN_00300358,,,
 0030035c,FUN_0030035c,,,
@@ -2015,6 +2058,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0030ddf4,EnSyatekiMan_Swamp_Talk,,,
 0030e314,func_80B42508,,,
 0030e3b0,func_80B42714,,,
+0030e478,func_80BFC19C,,,
 0030e58c,func_80B9FD24,,,
 0030e62c,DoorAna_GrabLink,,,
 0030e6f0,func_808A1C50,,,
@@ -2256,6 +2300,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0033c7e8,func_80895D08,,,
 0033c938,func_80895AC0,,,
 0033d4fc,EnJso_IntroCutscene,,,
+0033df60,EnDeath_IntroCutscenePart2,,,
 0033e12c,EnWiz_SetupAppear,
 0033e240,EnNiw_SetupCuccoStorm,,,
 0033e380,func_809C5738,,,
@@ -2267,7 +2312,9 @@ vaddr,name,mangled,candidate,candidate_evidence
 0033f04c,func_80B8198C,,,
 0033f07c,DmStk_WaitForTelescope,,,
 0033f970,EnGe2_CapturePlayer,,,
+0033fca4,func_80BFC36C,,,
 0033fe90,EnYb_TeachingDance,,,
+0033ff30,func_80BFC078,,,
 00340088,EnElforg_TrappedByEnemy,,,
 00340124,func_80A3A0F4,,,
 00340230,ObjPurify_DoNothing,,,
@@ -2504,6 +2551,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 003819fc,BgKin2Fence_HandleMaskCode,,,
 00381b94,BgKin2Picture_Wait,,,
 00381c90,func_80ABCCE4,,,
+00381d1c,func_80BFC214,,,
 00381e3c,FUN_00381e3c,,,
 003821f8,func_80A85010,,,
 00382300,FUN_00382300,,func_80B9FDDC,"byte match with this counterpart; ambiguous: 2 zeldaret functions and 2 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
@@ -2525,6 +2573,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 003841c8,func_80B15E78,,,
 003842cc,EnTimeTag_Diary_AfterOcarina,,,
 00384350,func_80BD5A18,,,
+003843f4,func_80BFC728,,,
 003844bc,FUN_003844bc,,DmStk_ClockTower_StartIntroCutsceneVersion1,"byte match with this counterpart; ambiguous: 0 zeldaret functions and 2 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 00384664,func_80BA3344,,,
 00384714,func_80BA3230,,,
@@ -2535,6 +2584,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00385044,func_80B991E4,,,
 00385114,func_80B97D6C,,,
 003851c4,func_80B97E4C,,,
+00385328,func_80BFC608,,,
 003853a8,func_808A1784,
 00385530,func_808A1548,,,
 0038566c,func_80B98F30,,,
@@ -2578,6 +2628,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0038c5b4,FUN_0038c5b4,,,
 0038c5b8,FUN_0038c5b8,,,
 0038c5bc,DemoTreLgt_Animate,,,
+0038c6e8,DemoTreLgt_Wait,,,
 0038df50,EffectSsEnFire_SpawnVec3f,,,
 0038e438,EffectSsKakera_Spawn,,,
 0038e978,ElfMsg2_Init,,,
@@ -2666,6 +2717,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 003b21a0,FUN_003b21a0,,,
 003b21a4,FUN_003b21a4,,,
 003b290c,ObjComb_Init,,,
+003b2a94,ObjDemo_Init,,,
 003b3178,func_80B149C0,,,
 003b31f4,FUN_003b31f4,,,
 003b31fc,FUN_003b31fc,,,
@@ -2962,6 +3014,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 003e5bc0,func_80C0C364,,,
 003e5e04,EnDinofos_PlayCutscene,,,
 003e620c,EnBigpo_WaitCutsceneQueue,,,
+003e6890,func_80983704,,,
 003e6a08,BgLadder_StartCutscene,,,
 003e6a68,func_809CEEAC,,,
 003e6b38,ObjWturn_AwaitInversion,,,
@@ -3206,6 +3259,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 004150a0,func_80B5CE6C,,,
 004150e8,EnPametfrog_SetupWallCrawl,,,
 004154fc,ObjTokeidai_TowerClock_SlideOff,,,
+004159b4,func_80BFC2F4,,,
 00415b0c,EnHoll_VerticalBgCoverIdle,,,
 00415c34,EnAni_LandOnFoot,
 0041635c,func_80B15A68,,,
@@ -3297,6 +3351,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00424cd4,EnElfgrp_Update,,,
 00424d18,EnElforg_Draw,,,
 00424f4c,EnEncount1_Init,,,
+00425280,EnEncount3_Init,,,
 004253f4,FUN_004253f4,,,
 00425400,EnEncount4_Init,,,
 0042547c,FUN_0042547c,,,
@@ -3473,6 +3528,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0044c854,Actor_AddSharedMemoryEntry,,,
 0044d304,FUN_0044d304,,,
 0044d308,FUN_0044d308,,,
+0044d30c,BgFireWall_Init,,,
 0044d56c,BgFuMizu_Update,,,
 0044d8b8,BgHakaTomb_Init,,,
 0044dbe0,BgIkninside_Init,,,
@@ -4263,6 +4319,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 004e6308,FUN_004e6308,,,
 004e65d4,func_80ABCC00,,,
 004e6684,func_80ABBFC0,,,
+004e6a7c,EnDeath_UpdateCoreVelocityAndRotation,,,
 004e6f74,EnDinofos_EnableBumperCollision,,,
 004e70bc,func_80A4CCBC,,,
 004e7110,func_80A1BA44,,,
@@ -4943,6 +5000,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0056c8ac,func_809438F8,
 0056cc4c,EnOkuta_WaitToAppear,,,
 0056cdd4,EnSlime_Idle,,,
+0056d024,func_80983678,,,
 0056d108,FUN_0056d108,,,
 0056d10c,BgLadder_Wait,,,
 0056d1bc,func_80BE887C,,,
@@ -5138,6 +5196,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0058de90,BgDblueElevator_WaitActivation,,,
 0058defc,func_80BCEC6C,,,
 0058dfd0,func_80ABD92C,
+0058e1d4,EnRz_Walk,,,
 0058eafc,func_809A48AC,,,
 0058ecc8,func_80A6A5C0,,,
 0058f364,ObjRaillift_Move,,,
@@ -5166,8 +5225,10 @@ vaddr,name,mangled,candidate,candidate_evidence
 00592ef0,FUN_00592ef0,,,
 00592ef4,FUN_00592ef4,,,
 0059300c,FUN_0059300c,,,
+00593010,FUN_00593010,_ZN9Unk639DA08vfunc_00EP12Unk639DA0Obj,,
 00593170,FUN_00593170,,,
 00593174,FUN_00593174,,,
+00593178,FUN_00593178,,,
 00596d90,MapScreen_Draw,,,
 005994e4,FUN_005994e4,,,
 00599a50,FUN_00599a50,,,
@@ -5198,6 +5259,8 @@ vaddr,name,mangled,candidate,candidate_evidence
 0059f6d0,FUN_0059f6d0,,,"slot 36 of the Masks screen's vtable (0x639F94): an item's cell"
 0059f750,MaskScreen_Draw,,,
 0059f904,FUN_0059f904,,,
+0059fbec,FUN_0059fbec,,,
+0059ff7c,FUN_0059ff7c,,,"slot 4 of the Masks screen's vtable (0x639F94)"
 005a0308,FUN_005a0308,,,
 005a030c,FUN_005a030c,_ZN10OcarinaMgr12FUN_005a030cEv,,
 005a0364,FUN_005a0364,_ZN10OcarinaMgr12FUN_005a0364Ev,,
@@ -5232,6 +5295,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 005a1ba8,FUN_005a1ba8,_ZN9Unk63A8AC8vfunc_2CEP15UiScreenContext,,
 005a1bb4,FUN_005a1bb4,_ZN9Unk63A0DC4InitEP15UiScreenContext,,
 005a1bc0,FUN_005a1bc0,_ZN9Unk63A0DC8vfunc_18EP15UiScreenContext,,
+005a1bc8,FUN_005a1bc8,_ZN9Unk63A7FC6UpdateEP15UiScreenContext,,
 005a1bcc,FUN_005a1bcc,_ZN9Unk63A0DC6UpdateEP15UiScreenContext,,
 005a1bd0,FUN_005a1bd0,_ZN9Unk63A0DC8vfunc_10Ev,,
 005a1bd4,FUN_005a1bd4,_ZN9Unk63A0DC8vfunc_28EP15UiScreenContext,,
@@ -5288,7 +5352,8 @@ vaddr,name,mangled,candidate,candidate_evidence
 005a8698,FUN_005a8698,,,
 005a86c0,FUN_005a86c0,,,
 005a916c,FUN_005a916c,
-005a9430,FUN_005a9430,,,
+005a9430,FUN_005a9430,_ZN9Unk63A3B88vfunc_18Ev,,"slot 6 of the vtable at 0x63A3B8: deletes the model and destroys the limb callback"
+005a9478,Unk63A3B8_Ctor,_ZN9Unk63A3B8C1Ev,,
 005a94fc,FUN_005a94fc,,,
 005a9500,FUN_005a9500,_ZN12SeqPlayerMgr12FUN_005a9500Eiii,,
 005a9558,FUN_005a9558,_ZN12SeqPlayerMgr12FUN_005a9558Eiii,,
@@ -5334,6 +5399,8 @@ vaddr,name,mangled,candidate,candidate_evidence
 005b62ac,FUN_005b62ac,,,
 005b62b0,FUN_005b62b0,,,
 005b62b4,FUN_005b62b4,,,
+005b62e8,FUN_005b62e8,,,
+005b63ec,FUN_005b63ec,_ZN9Unk63A5148vfunc_18Ev,,
 005b63f0,FUN_005b63f0,,,
 005b6538,FUN_005b6538,,,
 005b653c,FUN_005b653c,_ZN9Unk63A5548vfunc_08EiP4MtxF,,"slot 2 of the vtable at 0x63A554"
@@ -5350,10 +5417,13 @@ vaddr,name,mangled,candidate,candidate_evidence
 005bc26c,FUN_005bc26c,_ZN9Unk63A5D08vfunc_30EP15UiScreenContext,,
 005bc2f0,FUN_005bc2f0,_ZN9Unk63A5D08vfunc_2CEP15UiScreenContext,,
 005bcd48,FUN_005bcd48,_ZN9Unk63A5D08vfunc_28EP15UiScreenContext,,
+005bcfcc,FUN_005bcfcc,_ZN9Unk63A6508vfunc_08Ev,,
 005bd288,FUN_005bd288,_ZN9Unk63A6508vfunc_38EP15UiScreenContext,,
 005bd400,FUN_005bd400,_ZN9Unk63A65010DrawCursorEv,,
 005bd464,FUN_005bd464,_ZN9Unk63A6508vfunc_30EP15UiScreenContext,,
 005bd4e8,FUN_005bd4e8,_ZN9Unk63A6508vfunc_2CEP15UiScreenContext,,
+005bd9d4,FUN_005bd9d4,_ZN9Unk63A6508vfunc_18EP15UiScreenContext,,
+005bde30,FUN_005bde30,_ZN9Unk63A6508vfunc_10Ev,,
 005bde34,FUN_005bde34,_ZN9Unk63A6508vfunc_28EP15UiScreenContext,,
 005be214,FUN_005be214,,,
 005be218,FUN_005be218,,,
@@ -5381,6 +5451,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 005bfac0,FUN_005bfac0,_ZN9Unk63A7B88vfunc_08EiP4MtxF,,"slot 2 of the vtable at 0x63A7B8"
 005bfba4,FUN_005bfba4,_ZN9Unk63A7D48vfunc_00EiP4MtxFP5Vec3f,,"slot 0 of the vtable at 0x63A7D4 (a SkelAnime's limb callback object)"
 005bfc10,FUN_005bfc10,_ZN9Unk63A7D48vfunc_08EiP4MtxF,,"slot 2 of the vtable at 0x63A7D4"
+005bfc6c,FUN_005bfc6c,_ZN9Unk63A7F08vfunc_00Ei,,
 005bfda0,FUN_005bfda0,,,"slot 34 of the Items screen's vtable (0x639EE4): a cell's layout"
 005bfdc4,FUN_005bfdc4,,,"the Items screens' button column icon getter; slot 34 of both screens calls it"
 005c0a7c,FUN_005c0a7c,,,
@@ -5391,13 +5462,17 @@ vaddr,name,mangled,candidate,candidate_evidence
 005c2250,FUN_005c2250,,,"the Items screens' base: whether a layout is one of buttonIcons, and its row"
 005c22cc,ItemScreen_DrawBase,,,
 005c2620,FUN_005c2620,,,
+005c280c,FUN_005c280c,,,
 005c2858,FUN_005c2858,,,
 005c2944,FUN_005c2944,,,
+005c2a44,FUN_005c2a44,_ZN9Unk63A5D08vfunc_08Ev,,
 005c2a48,FUN_005c2a48,_ZN9Unk63A8AC8vfunc_08Ev,,
 005c2a4c,FUN_005c2a4c,_ZN9Unk63A8AC8vfunc_30EP15UiScreenContext,,
 005c2a84,FUN_005c2a84,_ZN9Unk63A8AC4InitEP15UiScreenContext,,
+005c2ad4,FUN_005c2ad4,_ZN9Unk63A5D08vfunc_18EP15UiScreenContext,,
 005c2ad8,FUN_005c2ad8,_ZN9Unk63A8AC8vfunc_18EP15UiScreenContext,,
 005c2adc,FUN_005c2adc,_ZN9Unk63A8AC6UpdateEP15UiScreenContext,,
+005c2ae0,FUN_005c2ae0,_ZN9Unk63A5D08vfunc_10Ev,,
 005c2ae4,FUN_005c2ae4,_ZN9Unk63A8AC8vfunc_10Ev,,
 005c2ae8,FUN_005c2ae8,_ZN9Unk63A8AC8vfunc_28EP15UiScreenContext,,
 005c2b20,FUN_005c2b20,,,
@@ -5442,8 +5517,13 @@ vaddr,name,mangled,candidate,candidate_evidence
 005c4f3c,FUN_005c4f3c,_ZN9Unk63AAE812FUN_005c4f3cEP8UiWidget,,"slot 2 of the vtable at 0x63AAE8: calls a UiWidget's virtual destructor; byte-identical to 0x5C4F94"
 005c4f54,FUN_005c4f54,_ZN9Unk63AAFC12FUN_005c4f54EPvjS0_,Unk63AAFC_Construct,"slot 1 of the vtable at 0x63AAFC: constructs a Unk63AB30 in the memory it is given if slot 0's size fits; the vtable at 0x63AAE8 has the same shape for a UiWidget, so the name waits"
 005c4f94,FUN_005c4f94,_ZN9Unk63AAFC12FUN_005c4f94EP9Unk63AB30,Unk63AAFC_Destroy,"slot 2 of the vtable at 0x63AAFC: calls a Unk63AB30's destructor; byte-identical to 0x5C4F3C (the 0x63AAE8 factory's), so ambiguous"
+005c5018,FUN_005c5018,_ZN8UiWidget8vfunc_08EPS_PKc,,
 005c525c,FUN_005c525c,_ZN9Unk63AC504InitEPvS0_,,"the 0x63AC50 object's widget initialiser (a tail call on this + 4)"
+005c5264,FUN_005c5264,_ZN8UiWidget8vfunc_0CEP8UiLayoutPKc,,
 005c53ec,FUN_005c53ec,_ZN9Unk63AB308vfunc_0CEv,,
+005c5428,FUN_005c5428,_ZN8UiWidget8vfunc_10Ev,,
+005c5770,UiWidget_Ctor,_ZN8UiWidgetC1Ev,,"UiWidget's constructor, which Unk63AB30_Ctor and the UiWidget factory (0x5C4F00) call"
+005c57ec,FUN_005c57ec,_ZN8UiWidgetD1Ev,UiWidget_Dtor,"byte match with this counterpart; ambiguous: 0 zeldaret functions and 5 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 005c5810,FUN_005c5810,_ZN9Unk63AB308vfunc_08E5Vec3f,,
 005c5910,Unk63AB30_Ctor,_ZN9Unk63AB30C1Ev,,
 005c595c,FUN_005c595c,_ZN9Unk63AB30D1Ev,,
@@ -5454,16 +5534,20 @@ vaddr,name,mangled,candidate,candidate_evidence
 005c5c58,FUN_005c5c58,,,
 005c5f94,FUN_005c5f94,,,
 005c5f98,FUN_005c5f98,_ZN9Unk63AC50C1Ev,,"constructor of the 0x140-byte object at vtable 0x63AC50 (a UiWidget at 0x04)"
+005c600c,FUN_005c600c,_ZN9Unk63ACDC8vfunc_0CExi,,
 005c6048,FUN_005c6048,,,
 005c604c,FUN_005c604c,,,
 005c611c,FUN_005c611c,,,
+005c6128,FUN_005c6128,_ZN9Unk63AD948vfunc_24Ei,,"slot 9 of the vtable at 0x63AD94: the owner's slot 17"
 005c62b0,FUN_005c62b0,_ZN9Unk63AD944ReadEPixPvj,,"slot 0 of the vtable at 0x63AD94: reads the range through the owner's file for its priority"
 005c6348,FUN_005c6348,,,
 005c6354,FUN_005c6354,,,
 005c67fc,FUN_005c67fc,_ZN9Unk63AE287SetSizeEx,,"slot 4 of the vtable at 0x63AE28"
+005c6824,FUN_005c6824,_ZN9Unk63AE2812OpenLinkFileEPj,,"slot 9 of the vtable at 0x63AE28: the FS file command 0x080C (OpenLinkFile) through a client on the handle"
 005c6844,FUN_005c6844,_ZN9Unk63AE2811SetPriorityEj,,"slot 6 of the vtable at 0x63AE28"
 005c68d4,FUN_005c68d4,_ZN9Unk63AE284ReadEPixPvj,,"slot 0 of the vtable at 0x63AE28"
 005c6ccc,FUN_005c6ccc,_ZN15Unk63AE28Client11SetPriorityEj,,"IPC command 0x080A0040 on a handle"
+005c6cfc,FUN_005c6cfc,_ZN15Unk63AE28Client12OpenLinkFileEPj,,"sends the FS file command 0x080C0000 and returns the reply handle"
 005c6d34,FUN_005c6d34,_ZN15Unk63AE28Client4ReadEPixPvj,,"IPC command 0x080200C2 on a handle"
 005c6e18,FUN_005c6e18,_ZN15Unk63AE28Client7GetSizeEPx,,"IPC command 0x08040000 on a handle"
 005c6e50,FUN_005c6e50,_ZN15Unk63AE28Client7SetSizeEx,,"IPC command 0x08050080 on a handle"
@@ -5480,17 +5564,21 @@ vaddr,name,mangled,candidate,candidate_evidence
 005d03e4,FUN_005d03e4,,,
 005d0e28,FUN_005d0e28,,,
 005d0e64,FUN_005d0e64,_ZN9Unk5D0E6412FUN_005d0e64Eii,,
+005d0f48,FUN_005d0f48,_ZN9Unk63B07C8vfunc_08EPvS0_ii,,
 005d1608,FUN_005d1608,,,
 005d160c,FUN_005d160c,_ZN9Unk63B1188vfunc_04EPvS0_,,"slot 1 of the vtable at 0x63B118: the listener's slot 3, else 0"
 005d1648,FUN_005d1648,_ZN9Unk63B1188vfunc_00EPvS0_S0_,,"slot 0 of the vtable at 0x63B118: the listener's slot 2"
 005d1d8c,Unk63B1C8_Read,_ZN9Unk63B1C84ReadEPvj,,
 005d1dc4,Unk63B1DC_Seek,_ZN9Unk63B1DC4SeekEii,,
 005d1df4,FUN_005d1df4,,,
+005d1e38,FUN_005d1e38,_ZN9Unk63B2388vfunc_08EPvS0_ii,,
+005d20cc,FUN_005d20cc,_ZN9Unk63B23812FUN_005d20ccEPvS0_iiii,,
 005d4030,FUN_005d4030,,,
 005d40dc,FUN_005d40dc,_ZN13Unk63B378Base12FUN_005d40dcEv,,"slot 7 of the vtables at 0x63B378 and 0x63B70C: steps three counters up to their limits"
 005d41d8,FUN_005d41d8,,,
 005d41dc,FUN_005d41dc,,,
 005d41ec,FUN_005d41ec,_ZN13Unk63B378Base12FUN_005d41ecEv,,
+005d4514,FUN_005d4514,_ZN9Unk63B28C5AllocEj,,
 005d4724,FUN_005d4724,_ZN9Unk63B2AC12FUN_005d4724Ev,,"slot 7 of the vtable at 0x63B2AC"
 005d4880,FUN_005d4880,,,
 005d4888,FUN_005d4888,_ZN9Unk63B2AC12FUN_005d4888Ev,,"slot 3 of the vtable at 0x63B2AC"
@@ -5499,6 +5587,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 005d4ae4,FUN_005d4ae4,,,
 005d4cb4,FUN_005d4cb4,_ZN9Unk63B31412FUN_005d4cb4Eii,,"slot 2 of the vtable at 0x63B314: seeks within the window, clamped"
 005d4d18,FUN_005d4d18,_ZN9Unk63B31412FUN_005d4d18Ev,,"slot 0 of the vtable at 0x63B314: releases the tagged handle at 0x34"
+005d4ef0,FUN_005d4ef0,_ZN14Unk63B148ChildC1EPviiPFvS0_P9Unk63B148ES2_,,
 005d508c,FUN_005d508c,,,
 005d50c4,FUN_005d50c4,,,
 005d5170,FUN_005d5170,_ZN9Unk63B37812FUN_005d5170Ev,,"slot 6 of the vtable at 0x63B378: moves the object to its place by priority in list1"
@@ -5510,6 +5599,8 @@ vaddr,name,mangled,candidate,candidate_evidence
 005d5650,FUN_005d5650,_ZN9Unk63B40812FUN_005d5650Eii,,"slot 2 of the vtable at 0x63B408: seeks in its buffer or passes the seek on"
 005d56c8,FUN_005d56c8,,,
 005d5718,FUN_005d5718,,,
+005d571c,FUN_005d571c,_ZN9Unk63B1488vfunc_10EPvjii,,
+005d5784,FUN_005d5784,,,
 005d59b4,FUN_005d59b4,,,
 005d59b8,FUN_005d59b8,,,
 005d5eac,FUN_005d5eac,,,
@@ -5527,6 +5618,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 005d7f94,FUN_005d7f94,,,
 005d8114,FUN_005d8114,,,
 005d811c,FUN_005d811c,,,
+005d81c0,FUN_005d81c0,_ZN9Unk63B520D1Ev,,
 005d84c0,FUN_005d84c0,_ZN13Unk63B344Item12FUN_005d84c0Ev,,"whether an item of 0x63B344's lists has finished"
 005d84dc,FUN_005d84dc,_ZN13Unk63B344Item12FUN_005d84dcEv,,"stops an item of 0x63B344's lists"
 005d84f4,FUN_005d84f4,_ZN9Unk63B56412FUN_005d84f4Ev,,"slot 0 of the vtable at 0x63B564: base init, then its own fields"
@@ -5551,6 +5643,8 @@ vaddr,name,mangled,candidate,candidate_evidence
 005db05c,FUN_005db05c,,,
 005db064,FUN_005db064,,,
 005db0dc,FUN_005db0dc,_ZN9Unk63B70C12FUN_005db0dcEv,,"slot 1 of the vtable at 0x63B70C: as 0x63B378's"
+005db1e4,FUN_005db1e4,_ZN9Unk63AA048vfunc_08Ev,,
+005db1f8,FUN_005db1f8,_ZN9Unk63AA048vfunc_0CEv,,
 005db20c,FUN_005db20c,,,
 005db210,FUN_005db210,,,
 005db214,FUN_005db214,,,
@@ -5571,17 +5665,21 @@ vaddr,name,mangled,candidate,candidate_evidence
 005de64c,FUN_005de64c,,,
 005de654,FUN_005de654,,,
 005de728,FUN_005de728,,,
+005de96c,FUN_005de96c,_ZN9Unk63B890C1EPviiS0_i,,
 005dea14,FUN_005dea14,,,
 005dea18,FUN_005dea18,,,
 005deab8,FUN_005deab8,,,
 005deafc,FUN_005deafc,,,
+005dec3c,FUN_005dec3c,_ZN9Unk63B8E48vfunc_08EPfP15Unk63B8E4Target,,
 005dec74,FUN_005dec74,,,
 005dec78,FUN_005dec78,,,
+005dec80,FUN_005dec80,_ZN9Unk63B8FC8vfunc_08EPv,,
 005ded30,FUN_005ded30,,,
 005ded34,FUN_005ded34,,,
 005def88,FUN_005def88,,,
 005df060,FUN_005df060,,,
 005df454,FUN_005df454,,,
+005df45c,FUN_005df45c,_ZN9Unk63B9648vfunc_08EPvS0_iiS0_i,,
 005df498,FUN_005df498,,,
 005df4d8,FUN_005df4d8,,,
 005df960,FUN_005df960,,,
@@ -5597,8 +5695,11 @@ vaddr,name,mangled,candidate,candidate_evidence
 005e1574,FUN_005e1574,_ZN9Unk63BA5012FUN_005e1574Eii,,"slot 2 of the vtable at 0x63BA50"
 005e15a0,FUN_005e15a0,_ZN9Unk63BA5012FUN_005e15a0Eii,,"slot 0 of the vtable at 0x63BA50; byte-identical to slot 1 (0x5E15CC)"
 005e15cc,FUN_005e15cc,_ZN9Unk63BA5012FUN_005e15ccEii,,"slot 1 of the vtable at 0x63BA50; byte-identical to slot 0 (0x5E15A0)"
-005e25d4,FUN_005e25d4,,,
+005e1af0,FUN_005e1af0,_ZN9Unk63BA688vfunc_00Ev,,
+005e1b04,FUN_005e1b04,_ZN9Unk63BA688vfunc_14Ev,,
+005e25d4,FUN_005e25d4,_ZN9Unk63BA688vfunc_30Ev,,
 005e272c,FUN_005e272c,,,
+005e2be0,FUN_005e2be0,_ZN9Unk63BB044FreeEPv,Unk63BB04_Free,
 005e3734,FUN_005e3734,,,
 005e3980,FUN_005e3980,,,
 005e3a9c,FUN_005e3a9c,_ZN9Unk63BBB412FUN_005e3a9cEi,Unk63BBB4_ShowJoint,"slot 5 of the vtable at 0x63BBB4; ambiguous: 4 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
@@ -5616,6 +5717,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 005e5c64,FUN_005e5c64,,,
 005e6140,FUN_005e6140,_ZN9Unk63BC4C8vfunc_10Ev,,"slot 4 of the vtable at 0x63BC4C"
 005e6aec,FUN_005e6aec,,,
+005e6b10,Unk63BC70_Dtor,_ZN9Unk63BC70D1Ev,,
 005e7db4,FUN_005e7db4,,,
 005e7dc0,FUN_005e7dc0,,,
 005e8758,Unk63BC9C_vfunc_34,_ZN9Unk63BC9C8vfunc_34Ev,,
@@ -5633,6 +5735,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 005eae08,FUN_005eae08,,,
 005eaec0,FUN_005eaec0,,,
 005eb468,FUN_005eb468,,,
+005eb46c,FUN_005eb46c,_ZN9Unk63BDA08vfunc_08EP16Unk63C030Visitor,Unk63BDA0_vfunc_08,"byte match with this counterpart; ambiguous: 0 zeldaret functions and 5 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 005eb484,FUN_005eb484,_ZN9Unk63BDAC12FUN_005eb484Ev,,"calls this object's vtable +0x0C; byte-identical code also at 0x5EC1C8 and 0x60C2FC, inside other rows"
 005eb818,FUN_005eb818,_ZN9Unk63BDE48vfunc_04Ev,,"slot 1 of the vtables at 0x63BDE4, 0x63A7B8 and 0x63A7D4"
 005eba4c,FUN_005eba4c,_ZN9Unk63BDE48vfunc_00EiP4MtxFP5Vec3f,,"slot 0 of the vtable at 0x63BDE4: empty"
@@ -5648,6 +5751,8 @@ vaddr,name,mangled,candidate,candidate_evidence
 005ec04c,FUN_005ec04c,_ZN9Unk63BE8C8vfunc_3CEPvS0_i,,"slot 15 of the vtable at 0x63BE8C"
 005ec0e8,FUN_005ec0e8,_ZN9Unk63BE8C8vfunc_30Ev,Unk63BE8C_vfunc_30,"slot 12 of the vtable at 0x63BE8C; ambiguous: a lone branch, the shape of 89 game functions, and no placed caller, table or literal pool, specific callee or location string names it"
 005ec0ec,FUN_005ec0ec,_ZN9Unk63BE8C8vfunc_2CEv,Unk63BE8C_vfunc_2C,"slot 11 of the vtable at 0x63BE8C; ambiguous: a lone branch, the shape of 89 game functions, and no placed caller, table or literal pool, specific callee or location string names it"
+005ec12c,FUN_005ec12c,,,
+005ec1ac,FUN_005ec1ac,_ZN5Model8vfunc_08EP16Unk63C030Visitor,Model_vfunc_08,"byte match with this counterpart; ambiguous: 0 zeldaret functions and 5 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 005ec1c4,FUN_005ec1c4,,,
 005ec2f4,FUN_005ec2f4,_ZN9Unk63BF0812FUN_005ec2f4EPvS0_,Unk63BF08_Construct,"slot 2 of the vtable at 0x63BF08: constructs a Unk63C018 in the memory it is given; no placed caller or table names it"
 005ec308,AnimPlayer_Step,_ZN10AnimPlayer4StepEv,,
@@ -5669,6 +5774,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 005ec764,FUN_005ec764,_ZN9Unk63BFCC12FUN_005ec764EPvS0_,Unk63BFCC_Construct,"slot 2 of the vtable at 0x63BFCC: constructs a Unk63BF7C in the memory it is given; no placed caller or table names it"
 005ec9e8,FUN_005ec9e8,,,
 005ed96c,FUN_005ed96c,_ZN9Unk63BFF012FUN_005ed96cEP4MtxF,,"slot 4 of the vtable at 0x63BFF0"
+005edad4,FUN_005edad4,_ZN9Unk63BFE48vfunc_08EP16Unk63C030Visitor,Unk63BFE4_vfunc_08,"byte match with this counterpart; ambiguous: 0 zeldaret functions and 5 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 005ee0cc,Unk63C018_Ctor,_ZN9Unk63C018C1EPv,,
 005ee47c,FUN_005ee47c,_ZN9Unk63C03012FUN_005ee47cEP5Vec3f,Unk63C030_vfunc_24,"byte match with this counterpart; ambiguous: 0 zeldaret functions and 6 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 005ee568,FUN_005ee568,_ZN9Unk63BD588vfunc_3CEPvS0_i,,"slot 15 of the vtable at 0x63BD58"
@@ -5686,6 +5792,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 005ef198,Unk63C0C8_vfunc_28,_ZN9Unk63C0C88vfunc_28Ev,,
 005ef754,Unk63C104_Dtor,_ZN9Unk63C104D1Ev,,
 005efbc0,Unk63C114_vfunc_08,_ZN9Unk63C1148vfunc_08Ev,,
+005efbf8,FUN_005efbf8,,,
 005efcec,FUN_005efcec,,,
 005f0028,FUN_005f0028,_ZN9Unk63C128D1Ev,Unk63C128_Dtor,"ambiguous: 5 game functions share its code shape, and its vtable holds no other function"
 005f004c,FUN_005f004c,_ZN9Unk63C1388vfunc_1CEv,Unk63C138_vfunc_1C,"byte match with this counterpart; ambiguous: 0 zeldaret functions and 2 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
@@ -5774,6 +5881,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 005f6c18,Unk63C3F0_vfunc_1C,_ZN9Unk63C3F08vfunc_1CEv,,
 005f6c80,FUN_005f6c80,,,
 005f6c98,Unk63C3F0_Dtor,_ZN9Unk63C3F0D1Ev,,
+005f71c8,Unk63C420_vfunc_20,_ZN9Unk63C4208vfunc_20Ev,,
 005f7d3c,Unk63C470_vfunc_08,_ZN9Unk63C4708vfunc_08E5Vec3f,,
 005f7d94,Unk63C470_vfunc_28,_ZN9Unk63C4708vfunc_28Ei,,
 005f7dd8,Unk63C470_vfunc_14,_ZN9Unk63C4708vfunc_14Ev,,
@@ -5833,9 +5941,10 @@ vaddr,name,mangled,candidate,candidate_evidence
 005fbf00,Unk63C770_vfunc_08,_ZN9Unk63C7708vfunc_08E5Vec3f,,
 005fbf78,Unk63C770_vfunc_20,_ZN9Unk63C7708vfunc_20Ev,,
 005fc0b4,Unk63C770_vfunc_1C,_ZN9Unk63C7708vfunc_1CEv,,
-005fccd0,Unk63C770_vfunc_10,_ZN9Unk63C7708vfunc_10EPvS0_S0_ff,,
+005fccd0,Unk63C770_vfunc_10,_ZN9Unk63C7708vfunc_10EPvS0_S0_fi,,
 005fce18,Unk63C770_Dtor,_ZN9Unk63C770D1Ev,,
 005fcf80,FUN_005fcf80,,,
+005fcf8c,FUN_005fcf8c,_ZN9Unk63C7E48vfunc_04Ev,,
 005fd138,Unk63C0C8_vfunc_24,_ZN9Unk63C0C88vfunc_24EPv,,
 005fd538,Unk63C814_vfunc_08,_ZN9Unk63C8148vfunc_08E5Vec3f,,
 005fd558,Unk63C814_vfunc_14,_ZN9Unk63C8148vfunc_14Ev,,
@@ -5852,7 +5961,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 005fe4b4,TextElement_Print,,,
 005fef8c,Unk63C974_vfunc_08,_ZN9Unk63C9748vfunc_08E5Vec3f,,
 005fefe4,Unk63C974_vfunc_1C,_ZN9Unk63C9748vfunc_1CEv,,
-005ff070,Unk63C974_vfunc_10,_ZN9Unk63C9748vfunc_10EPvS0_S0_ff,,
+005ff070,Unk63C974_vfunc_10,_ZN9Unk63C9748vfunc_10EPvS0_S0_fi,,
 005ff110,Unk63C974_vfunc_0C,_ZN9Unk63C9748vfunc_0CEv,,
 005ff114,Unk63C974_Dtor,_ZN9Unk63C974D1Ev,,
 005ff118,FUN_005ff118,,,
@@ -5867,6 +5976,16 @@ vaddr,name,mangled,candidate,candidate_evidence
 006011fc,FUN_006011fc,,,
 00601208,FUN_00601208,,,
 00601214,FUN_00601214,,,
+006012bc,FUN_006012bc,_ZN9Unk63CB608vfunc_08EP12Unk63CB60Obj,,
+00601784,FUN_00601784,_ZN9Unk63CB948vfunc_04Ev,,
+00601798,FUN_00601798,_ZN9Unk63CB948vfunc_08Ev,,
+0060181c,FUN_0060181c,_ZN9Unk63CB948vfunc_68Ev,,
+00601830,FUN_00601830,_ZN9Unk63CB948vfunc_44Ev,,
+00601848,FUN_00601848,_ZN9Unk63CB948vfunc_48Ev,,
+00601860,FUN_00601860,_ZN9Unk63CB948vfunc_4CEv,,
+00601878,FUN_00601878,_ZN9Unk63CB948vfunc_0CEi,,
+0060189c,FUN_0060189c,_ZN9Unk63CB948vfunc_50Ev,,
+00601ad8,FUN_00601ad8,_ZN9Unk63CC148vfunc_08EP12Unk63CC14Obj,,
 00601af0,Unk63CC30_vfunc_08,_ZN9Unk63CC308vfunc_08E5Vec3f,,
 00601b54,ItemIcon_SetCountColor,,,
 00601b78,ItemIcon_SetFrame,,,
@@ -5877,14 +5996,16 @@ vaddr,name,mangled,candidate,candidate_evidence
 00601f74,ItemIcon_FrameOf,,,
 00601ff4,ItemIcon_SetCount,,,
 006020c8,Unk63CC30_Dtor,_ZN9Unk63CC30D1Ev,,
+006020cc,FUN_006020cc,_ZN9Unk63CC6012FUN_006020ccEii,,"slot 4 of the vtable at 0x63CC60; byte-identical to 0x5E15A0 and 0x5E15CC"
 006020f8,FUN_006020f8,,,
 006020fc,FUN_006020fc,,,
 0060210c,Unk63CC7C_vfunc_1C,_ZN9Unk63CC7C8vfunc_1CEv,,
-00602174,Unk63CC7C_vfunc_10,_ZN9Unk63CC7C8vfunc_10EPvS0_S0_ff,,
+00602174,Unk63CC7C_vfunc_10,_ZN9Unk63CC7C8vfunc_10EPvS0_S0_fi,,
 006023c4,Unk63CC7C_Dtor,_ZN9Unk63CC7CD1Ev,,
 006023c8,Unk63CCAC_vfunc_08,_ZN9Unk63CCAC8vfunc_08E5Vec3f,,
 00602428,Unk63CCAC_vfunc_18,_ZN9Unk63CCAC8vfunc_18Ev,,
 0060252c,Unk63CCAC_Dtor,_ZN9Unk63CCACD1Ev,,
+006025a4,FUN_006025a4,_ZN9Unk63CCDC8vfunc_08EP12Unk63CCDCObj,,
 00602674,Unk63CD18_vfunc_1C,_ZN9Unk63CD188vfunc_1CEv,,
 006027f8,Unk63CD18_Dtor,_ZN9Unk63CD18D1Ev,,
 006027fc,FUN_006027fc,,,
@@ -5906,7 +6027,11 @@ vaddr,name,mangled,candidate,candidate_evidence
 006033b0,FUN_006033b0,,,
 006033f0,FUN_006033f0,,,
 006033fc,FUN_006033fc,,,
+0060340c,FUN_0060340c,_ZN9Unk63CE908vfunc_08Ev,,
+00603420,FUN_00603420,_ZN9Unk63CE908vfunc_0CEv,,
 00603434,FUN_00603434,,,
+006038d0,FUN_006038d0,_ZN9Unk63CEDC8vfunc_08EPv,,
+0060390c,FUN_0060390c,_ZN9Unk63CEDC8vfunc_0CEv,,
 00603a48,Unk63CEF8_vfunc_1C,_ZN9Unk63CEF88vfunc_1CEv,,
 00603b98,Unk63CEF8_Dtor,_ZN9Unk63CEF8D1Ev,,
 00603bc8,Unk63CF48_vfunc_1C,_ZN9Unk63CF488vfunc_1CEv,,
@@ -5948,6 +6073,8 @@ vaddr,name,mangled,candidate,candidate_evidence
 006078fc,FUN_006078fc,,,
 00607910,FUN_00607910,,,
 0060794c,FUN_0060794c,,,
+006089c8,FUN_006089c8,_ZN9Unk63D2248vfunc_14Ei,,
+006089e8,FUN_006089e8,_ZN9Unk63D2248vfunc_10Ei,,
 00608bd8,FUN_00608bd8,,,
 00608bdc,FUN_00608bdc,,,
 00608c34,FUN_00608c34,,,
@@ -6039,13 +6166,16 @@ vaddr,name,mangled,candidate,candidate_evidence
 0060a8c8,FUN_0060a8c8,_ZN9Unk63A5D08vfunc_4CEii,,"slot 19 of the vtable at 0x63A5D0: a cell's position"
 0060a8e0,FUN_0060a8e0,_ZN9Unk63A6508vfunc_4CEii,,"slot 19 of the vtable at 0x63A650: a cell's position"
 0060ad1c,FUN_0060ad1c,,,
-0060ad28,FUN_0060ad28,_ZN9Unk63AAE812FUN_0060ad28EPv,,"slot 0 of the vtable at 0x63AAE8: returns 0x13C, the size of a UiWidget; a mov-and-return many functions share"
+0060ad28,FUN_0060ad28,_ZN9Unk63AAE812FUN_0060ad28Ev,,"slot 0 of the vtable at 0x63AAE8: returns 0x13C, the size of a UiWidget; a mov-and-return many functions share"
 0060ad30,FUN_0060ad30,_ZN9Unk63AAFC12FUN_0060ad30EPv,Unk63AAFC_GetSize,"slot 0 of the vtable at 0x63AAFC: returns 364, the size of a Unk63AB30; a mov-and-return many functions share"
 0060aebc,FUN_0060aebc,_ZN9Unk63ABB012FUN_0060aebcEii,,"slot 1 of the vtable at 0x63ABB0"
 0060aee4,FUN_0060aee4,_ZN9Unk63ABB012FUN_0060aee4Ei,,"slot 0 of the vtable at 0x63ABB0"
+0060aef0,FUN_0060aef0,_ZN9Unk63ACDC8vfunc_24Ev,,
 0060af1c,FUN_0060af1c,_ZN9Unk63AD947GetSizeEPx,,"slot 3 of the vtable at 0x63AD94: end less start"
 0060af6c,FUN_0060af6c,_ZN9Unk63AE287GetSizeEPx,,"slot 3 of the vtable at 0x63AE28"
 0060af8c,FUN_0060af8c,_ZN9Unk63AE289GetHandleEv,,"the file's handle, asserted set"
+0060b838,FUN_0060b838,_ZN9Unk63B1688vfunc_14Ej,,
+0060b8a8,FUN_0060b8a8,_ZN9Unk63B1688vfunc_10Ej,,
 0060b9e4,FUN_0060b9e4,,,
 0060b9ec,FUN_0060b9ec,,,
 0060b9f4,FUN_0060b9f4,,,
@@ -6053,6 +6183,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0060bb38,FUN_0060bb38,,,
 0060bb44,FUN_0060bb44,_ZN9Unk63B2AC12FUN_0060bb44Ev,,"slot 2 of the vtable at 0x63B2AC"
 0060bb5c,FUN_0060bb5c,,,
+0060bb68,FUN_0060bb68,_ZN9Unk63B31412FUN_0060bb68Ev,,"slot 7 of the vtable at 0x63B314: the position within the window"
 0060bb78,FUN_0060bb78,,,
 0060bb80,FUN_0060bb80,,,
 0060bb88,FUN_0060bb88,,,
@@ -6060,6 +6191,9 @@ vaddr,name,mangled,candidate,candidate_evidence
 0060bbc4,FUN_0060bbc4,,,
 0060bbec,FUN_0060bbec,,,
 0060bbf8,FUN_0060bbf8,,,
+0060c0e4,FUN_0060c0e4,_ZN9Unk63B3A88vfunc_08EiP14Unk63B3A8Entryf,,
+0060c138,FUN_0060c138,_ZN9Unk63B3BC8vfunc_08EiP14Unk63B3A8Entryf,,
+0060c2cc,FUN_0060c2cc,_ZN9Unk63B3D08vfunc_54Ev,,
 0060c2f8,FUN_0060c2f8,,,
 0060c308,FUN_0060c308,,,
 0060c318,FUN_0060c318,,,
@@ -6068,8 +6202,14 @@ vaddr,name,mangled,candidate,candidate_evidence
 0060c5bc,FUN_0060c5bc,,,
 0060c718,FUN_0060c718,,,
 0060c724,FUN_0060c724,,,
+0060c7c0,FUN_0060c7c0,_ZN9Unk63B4308vfunc_08EiP14Unk63B3A8Entryf,,
 0060c940,FUN_0060c940,,,
+0060ca2c,FUN_0060ca2c,_ZN15Unk63B168Lookup4FindEj,,
+0060ca48,FUN_0060ca48,_ZN9Unk63B4808vfunc_08EiP14Unk63B3A8Entryf,,
+0060caac,FUN_0060caac,_ZN9Unk63B4948vfunc_08EiP14Unk63B3A8Entryf,,
 0060e1e8,FUN_0060e1e8,_ZN9Unk63B6F08vfunc_04EPviiii,,"slot 1 of the vtable at 0x63B6F0: passes its arguments to FUN_005d7bc0"
+0060e210,FUN_0060e210,_ZN9Unk63B5E08vfunc_08EPv,,
+0060e224,FUN_0060e224,,,
 0060e9e8,FUN_0060e9e8,,,
 0060ed70,FUN_0060ed70,,,
 0060eda8,FUN_0060eda8,_ZN9Unk63B70C12FUN_0060eda8Ev,,"slot 2 of the vtable at 0x63B70C: unk_11D, or unk_98 and unk_1C0 at least 3"
@@ -6106,8 +6246,12 @@ vaddr,name,mangled,candidate,candidate_evidence
 00610ae0,FUN_00610ae0,,,
 00610b80,FUN_00610b80,,,
 00611c50,FUN_00611c50,,,
+00611e78,FUN_00611e78,_ZN9Unk63C8448vfunc_10EffPK15Unk63C844Circleb,,
+00612004,FUN_00612004,_ZN9Unk63C8648vfunc_10EffPK13Unk63CF28Rectj,,
 006121e8,FUN_006121e8,,,
 0061241c,FUN_0061241c,,,
+00612424,FUN_00612424,_ZN9Unk63CEB88vfunc_10EffPK13Unk63CF28Rectj,,
+00612634,FUN_00612634,_ZN9Unk63CF288vfunc_10EffPK13Unk63CF28Rectj,,
 006127b8,FUN_006127b8,,,
 006127c0,FUN_006127c0,,,
 006127c8,FUN_006127c8,_ZN9Unk63CF988vfunc_10EP14MessagePrinter,,"ambiguous: 7 game functions share its code shape, and no placed caller, table or literal pool names it (its vtable, 0x63CF98, is not placed)"
@@ -6129,6 +6273,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00612ae0,FUN_00612ae0,_ZN9Unk63D1848vfunc_10EP14MessagePrinter,,"ambiguous: 7 game functions share its code shape, and no placed caller, table or literal pool names it (its vtable, 0x63D184, is not placed)"
 00612b04,FUN_00612b04,,,
 00612d4c,FUN_00612d4c,,,
+00612d54,FUN_00612d54,_ZN9Unk63D2248vfunc_04Ei,,
 00612d60,FUN_00612d60,_ZN9Unk63D4448vfunc_10EP14MessagePrinter,,"ambiguous: the message elements' slot-4 functions share a code shape, and no placed caller, table or literal pool names it (its vtable, 0x63D444, is not placed)"
 00612d84,FUN_00612d84,,,
 00612d8c,FUN_00612d8c,_ZN9Unk63D4708vfunc_10EP14MessagePrinter,,"ambiguous: the message elements' slot-4 functions share a code shape, and no placed caller, table or literal pool names it (its vtable, 0x63D470, is not placed)"
@@ -6139,6 +6284,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00612f94,FUN_00612f94,,,
 00612fbc,FUN_00612fbc,,,
 00612fd8,FUN_00612fd8,,,
+0061306c,FUN_0061306c,,,"slot 13 of the message manager's vtable (0x63D48C): the message of the item on the held item's button"
 006130ec,FUN_006130ec,,,
 00613118,FUN_00613118,,,
 0061312c,FUN_0061312c,,,
@@ -6245,6 +6391,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00618670,FUN_00618670,,,
 00618674,FUN_00618674,,,
 00618678,FUN_00618678,,,
+0061867c,FUN_0061867c,,,
 006186b8,FUN_006186b8,,,
 006186ec,FUN_006186ec,,,
 006186f0,FUN_006186f0,,,
@@ -6267,6 +6414,8 @@ vaddr,name,mangled,candidate,candidate_evidence
 0061b9a8,FUN_0061b9a8,,,
 0061b9b0,Camera_SetFocalActor,,,
 0061ba68,Camera_SetTargetActor,,,
+0061bb88,FUN_0061bb88,,,
+0061bd64,FUN_0061bd64,,,
 0061c164,Camera_AddQuake,,,
 0061c1bc,FUN_0061c1bc,,,
 0061c1fc,FUN_0061c1fc,,,

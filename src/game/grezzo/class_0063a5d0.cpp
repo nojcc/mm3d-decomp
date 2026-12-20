@@ -3,6 +3,18 @@
  * name is a placeholder (docs/grezzo_classes.md). No zeldaret counterpart. */
 #include "grezzo/class_0063a5d0.h"
 
+void Unk63A5D0::vfunc_08() {
+    Unk63A8AC::vfunc_08();
+}
+
+void Unk63A5D0::vfunc_10() {
+    Unk63A8AC::vfunc_10();
+}
+
+int Unk63A5D0::vfunc_18(UiScreenContext* context) {
+    return Unk63A8AC::vfunc_18(context);
+}
+
 void Unk63A5D0::vfunc_38(UiScreenContext* context) {
     Unk63A8AC::vfunc_38(context);
     if (unk_28 != NULL) {

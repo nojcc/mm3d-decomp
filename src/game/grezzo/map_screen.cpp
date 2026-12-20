@@ -4,6 +4,16 @@
  * zeldaret counterpart. */
 #include "global.h"
 #include "grezzo/class_0063a0dc.h"
+#include "source_locations.h"
+
+void FUN_00593178(MapScreen* self) {
+    void* model = FUN_001df978(DAT_0072f7f0, 0x59C, LOC_MenuMapState_cpp_101);
+
+    if (model != NULL) {
+        model = FUN_001d7194(model);
+    }
+    self->model = model;
+}
 
 void FUN_00599a54(MapScreen* self, UiScreenContext* context) {
     D_00656010 = 0;

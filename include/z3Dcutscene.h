@@ -130,6 +130,7 @@ extern CutsceneCamera sCutsceneCameraInfo; // 0x0078A8A4
 #define CS_CMD_ACTOR_CUE_475 475
 #define CS_CMD_ACTOR_CUE_504 504
 #define CS_CMD_ACTOR_CUE_480 480
+#define CS_CMD_ACTOR_CUE_502 502
 #define CS_CMD_ACTOR_CUE_133 133
 #define CS_CMD_ACTOR_CUE_527 527
 #define CS_CMD_ACTOR_CUE_532 532

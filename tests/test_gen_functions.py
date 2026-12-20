@@ -114,3 +114,10 @@ def test_held_names_are_named_and_inside_the_piece_they_say():
         assert a not in table
         assert max(t for t in table if t < a) == int(where.rsplit("0x", 1)[1], 16), where
     assert not set(g.HELD_NAMES) & g.named_addresses()
+
+
+def test_a_lone_nop_is_a_function_only_where_a_pointer_reaches_it():
+    code = image(0xE1A00000, 0xE12FFF1E)  # a vtable slot's `b <next>` that --branchnop made a NOP, then bx lr
+    assert g.classify(code, BASE, BASE, 4, False, (), {BASE}) == "func"
+    assert g.classify(code, BASE, BASE, 4, False, (), ()) == "pad"
+    assert g.classify(image(0), BASE, BASE, 4, False, (), {BASE}) == "pad"  # a zero word is not code

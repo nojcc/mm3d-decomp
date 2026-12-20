@@ -73,7 +73,7 @@ the CSV: addresses, sizes, names and scores only.
 
 Reads: tools_cache/mm (a zeldaret/mm checkout, git clone https://github.com/zeldaret/mm),
 tools_cache/oot3d, orig/us/code.bin, config/us/functions.csv, progress_categories.csv,
-source_attribution.csv, symbols/functions.csv, progress/report.json.
+source_attribution.csv, symbols/functions.csv, config/us/matched.csv, progress/report.json.
 
 Usage:
   tools/docker-build.sh python3 tools/candidates.py compile [-j N]
@@ -384,6 +384,12 @@ def matched_names():
     return out
 
 
+def matched_addresses():
+    """By address: the report names a C++ function by its mangled name, which symbols/functions.csv's name is not."""
+    with open(os.path.join(ROOT, "config", "us", "matched.csv")) as f:
+        return {int(r["address"], 16) for r in csv.DictReader(f)}
+
+
 def game_side(code):
     import callgraph
     import progress_categories
@@ -393,11 +399,11 @@ def game_side(code):
     table = callgraph.load_table()
     cats = progress_categories.load()
     names = {r["vaddr"]: r["name"] for r in symbols.load()}
-    done = matched_names()
+    done = matched_addresses()
     funcs = {}
     for r in table:
         a = r["address"]
-        if r["thumb"] or cats.get(a, "game") != "game" or r["code"] < MIN_SIZE or names.get(a) in done:
+        if r["thumb"] or cats.get(a, "game") != "game" or r["code"] < MIN_SIZE or a in done:
             continue
         n = r["code"] // 4
         raw = struct.unpack_from("<%dI" % (r["size"] // 4), code, a - BASE)

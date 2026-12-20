@@ -38,27 +38,32 @@ struct Unk63AB30 {
     virtual ~Unk63AB30();           // [0] 0x5C595C, [1] 0 (--vfe removed the deleting one)
     virtual void vfunc_08(Vec3f v); // [2] 0x5C5810
     virtual void vfunc_0C();        // [3] 0x5C53EC
-    virtual void vfunc_10(void* a, void* b, void* c, f32 speed, f32 extra); // [4] 0x161AB4
+    virtual void vfunc_10(void* a, void* b, void* c, f32 speed, s32 extra); // [4] 0x161AB4
 
     /* 0x04 */ void* unk_04;
     /* 0x08 */ UiWidget root;
-    /* 0x144 */ char unk_144[0x8];
+    /* 0x144 */ void* unk_144;
+    /* 0x148 */ s32 unk_148;
     /* 0x14C */ Unk63AB30Part** parts;
     /* 0x150 */ s32 partCount;
     /* 0x154 */ Unk63AB30Entry** entries;
     /* 0x158 */ s32 entryCount;
-    /* 0x15C */ char unk_15C[0x8];
+    /* 0x15C */ void* unk_15C;
+    /* 0x160 */ s32 unk_160;
     /* 0x164 */ u8 unk_164;
-    /* 0x165 */ char unk_165[0x7];
+    /* 0x165 */ char unk_165[0x3];
+    /* 0x168 */ void* unk_168;
 };
 
 extern "C" {
 void FUN_001caaf4(void* sub);                                                  // 0x1CAAF4
 void FUN_00179e7c(Unk63AB30Part* part, f32 speed);                             // 0x179E7C
 void FUN_0017ffd4(Unk63AB30Part* part, Unk63AB30* self);                       // 0x17FFD4
-void FUN_00179f00(void* sub, void* a, void* b, void* c, f32 speed, f32 extra); // 0x179F00
+void FUN_00179f00(void* sub, void* a, void* b, void* c, f32 speed, s32 extra); // 0x179F00
 void* FUN_0013be58(UiWidget* root, const char* name);                          // 0x13BE58: a widget by name
 s32 FUN_00169e74(Unk63AB30Entry* entry); // 0x169E74: the entry's kind, 1 for one that holds a layout
 }
+
+extern u8 D_0061D7E4[]; // UiLayout_Calc's second argument to slot 4
 
 #endif

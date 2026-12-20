@@ -255,26 +255,24 @@ void EnInvadepohDemo_Cow_Init(EnInvadepohDemo* self, PlayState* play) {
 }
 #endif
 
-#ifdef NON_MATCHING
-// MM3D's UFO is a model of gameplay_keep's archive (file 163) playing its animation 74, where mm draws a display list.
-// Structural: calls through the model's animation player.
+// MM3D's UFO is a model of gameplay_keep's archive (file 163) playing its material animation 74, where mm draws a
+// display list.
 void EnInvadepohDemo_Ufo_Init(EnInvadepohDemo* self, PlayState* play) {
     ZARInfo* zarInfo;
     void* cmb;
-    EnInvadepohDemoAnimPlayer* animPlayer;
+    AnimPlayer* anim;
 
     Actor_ProcessInitChain(&self->actor, sUfoInitChain);
     self->actionFunc = EnInvadepohDemo_SelectCueAction;
     self->drawFlags |= DRAW_FLAG_SHOULD_DRAW;
     zarInfo = &Object_GetLoadedEntry(play, Object_GetSlot(&play->objectCtx, GAMEPLAY_KEEP))->zarInfo;
     cmb = ZARInfo_GetCMBByIndex(zarInfo, 163, 1);
-    self->model = (EnInvadepohDemoModel*)FUN_001fd6f4(FUN_001f19e8(), cmb, self->actor.unk_17C);
-    animPlayer = self->model->animPlayer;
-    animPlayer->vtbl->setAnimation(animPlayer, FUN_001f269c(zarInfo, 74));
-    self->model->animPlayer->vtbl->setSpeed(self->model->animPlayer, 1.0f);
-    self->model->animPlayer->vtbl->setLoop(self->model->animPlayer, true);
+    self->model = (Model*)FUN_001fd6f4(FUN_001f19e8(), cmb, self->actor.unk_17C);
+    anim = self->model->materialAnim;
+    anim->SetAnim(FUN_001f269c(zarInfo, 74));
+    self->model->materialAnim->SetSpeed(1.0f);
+    self->model->materialAnim->SetLoop(true);
 }
-#endif
 
 void EnInvadepohDemo_CowTail_Init(EnInvadepohDemo* self, PlayState* play) {
     Actor_ProcessInitChain(&self->actor, sCowTailInitChain);

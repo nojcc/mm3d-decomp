@@ -31,7 +31,8 @@ typedef void (*EnBoxActionFunc)(struct EnBox*, PlayState*);
 
 typedef struct EnBox {
     /* 0x000 */ DynaPolyActor dyna;
-    /* 0x20C */ char unk_20C[0x90];
+    /* 0x20C */ char unk_20C[0x4];
+    /* 0x210 */ SkelAnime skelAnime;
     /* 0x29C */ s32 unk_1A0; // the N64 game's name, after its offset there
     /* 0x2A0 */ char unk_2A0[0x8];
     /* 0x2A8 */ EnBoxActionFunc actionFunc;

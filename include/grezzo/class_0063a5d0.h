@@ -8,6 +8,9 @@
 
 struct Unk63A5D0 : Unk63A8AC {
     virtual ~Unk63A5D0();                    // [0] 0x5C2B38
+    void vfunc_08();                         // [2] 0x5C2A44: the base's (a tail call armlink made a NOP)
+    void vfunc_10();                         // [4] 0x5C2AE0: the base's (a tail call armlink made a NOP)
+    int vfunc_18(UiScreenContext* context);  // [6] 0x5C2AD4: the base's (a tail call armlink made a NOP)
     void DrawCursor();                       // [9] 0x5BC208
     void vfunc_28(UiScreenContext* context); // [10] 0x5BCD48
     int vfunc_2C(UiScreenContext* context);  // [11] 0x5BC2F0

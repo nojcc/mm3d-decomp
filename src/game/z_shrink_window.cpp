@@ -89,10 +89,10 @@ void ShrinkWindow_Draw(void) {
         color.g = 0.0f;
         color.b = 1.0f / 255.0f;
         CopyF32(&color.a, &sLetterboxAlpha);
-        FUN_001798f4(func_00175BE4(), 2, &color, &rect, 2);
+        FUN_001798f4(FUN_00175a88(), 2, &color, &rect, 2);
         rect.top = 240 - letterboxSize;
         rect.bottom = 240.0f;
-        FUN_001798f4(func_00175BE4(), 2, &color, &rect, 2);
+        FUN_001798f4(FUN_00175a88(), 2, &color, &rect, 2);
     }
     if (pillarboxSize > 0) {
         rect.top = 0.0f;
@@ -103,10 +103,10 @@ void ShrinkWindow_Draw(void) {
         color.g = 0.0f;
         color.b = 1.0f / 255.0f;
         CopyF32(&color.a, &sPillarboxAlpha);
-        FUN_001798f4(func_00175BE4(), 2, &color, &rect, 2);
+        FUN_001798f4(FUN_00175a88(), 2, &color, &rect, 2);
         rect.left = 400 - pillarboxSize;
         rect.right = 400.0f;
-        FUN_001798f4(func_00175BE4(), 2, &color, &rect, 2);
+        FUN_001798f4(FUN_00175a88(), 2, &color, &rect, 2);
     }
 }
 #endif

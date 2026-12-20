@@ -169,10 +169,6 @@ void FUN_005dca40(char* self) {
     *(uint32_t*)(self + 8) = 0;
 }
 
-void FUN_005e25d4(char* self) {
-    *(uint32_t*)(self + 4) = 0;
-}
-
 void FUN_005e272c(char* self, uint32_t value) {
     *(uint32_t*)(self + 4) = value;
 }

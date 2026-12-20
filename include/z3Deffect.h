@@ -33,7 +33,7 @@ typedef struct EffectSs {
     /* 0x5F */ u8 type;
     // MM3D's: EffectSsEnIce_Init stores FUN_00231cb0's result in unk_68 and 1 in unk_6C.
     /* 0x60 */ char unk_60[0x8];
-    /* 0x68 */ s32 unk_68;
+    /* 0x68 */ struct Model* unk_68;
     /* 0x6C */ s32 unk_6C;
 } EffectSs; // size = 0x70 (at least; mm's is 0x60)
 

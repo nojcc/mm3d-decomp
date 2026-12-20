@@ -35,23 +35,6 @@ typedef enum EnInvadepohDemoType {
 #define OBJECT_COW 0x146
 #define WEEKEVENTREG_89_10 PACK_WEEKEVENTREG_FLAG(89, 0x10) // MM3D's: set as the UFO's cutscene reaches frame 1377
 
-// MM3D's: the animation player of a model (the model's +0x98), as EnInvadepohDemo_Ufo_Init drives it.
-struct EnInvadepohDemoAnimPlayer;
-typedef struct EnInvadepohDemoAnimPlayerVtbl {
-    /* 0x00 */ void* unk_00[4];
-    /* 0x10 */ void (*setAnimation)(struct EnInvadepohDemoAnimPlayer* player, void* animation);
-    /* 0x14 */ void* unk_14[2];
-    /* 0x1C */ void (*setSpeed)(struct EnInvadepohDemoAnimPlayer* player, f32 speed);
-    /* 0x20 */ void (*setLoop)(struct EnInvadepohDemoAnimPlayer* player, s32 loop);
-} EnInvadepohDemoAnimPlayerVtbl;
-typedef struct EnInvadepohDemoAnimPlayer {
-    /* 0x00 */ EnInvadepohDemoAnimPlayerVtbl* vtbl;
-} EnInvadepohDemoAnimPlayer;
-typedef struct EnInvadepohDemoModel {
-    /* 0x00 */ char unk_00[0x98];
-    /* 0x98 */ EnInvadepohDemoAnimPlayer* animPlayer;
-} EnInvadepohDemoModel;
-
 typedef enum EnInvadepohDemoAlienCueId {
     /* 0 */ EN_INVADEPOH_DEMO_ALIEN_CUEID_DO_NOTHING,
     /* 1 */ EN_INVADEPOH_DEMO_ALIEN_CUEID_IDLE,
@@ -104,7 +87,7 @@ typedef struct EnInvadepohDemo {
     /* 0x224 */ SkelAnime skelAnime;
     /* 0x2B0 */ char unk_2B0[0xC18];
     /* 0xEC8 */ s16 ufoRotZ;
-    /* 0xECC */ EnInvadepohDemoModel* model; // MM3D's: the UFO's flash
+    /* 0xECC */ struct Model* model; // MM3D's: the UFO's flash
     /* 0xED0 */ char unk_ED0[0x10];
 } EnInvadepohDemo; // size = 0xEE0
 

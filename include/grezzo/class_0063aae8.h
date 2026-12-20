@@ -9,7 +9,7 @@
 struct UiWidget;
 
 struct Unk63AAE8 {
-    virtual u32 FUN_0060ad28(void* arg);                        // [0] 0x60AD28: a UiWidget's size, 0x13C
+    virtual u32 FUN_0060ad28();                                 // [0] 0x60AD28: a UiWidget's size, 0x13C
     virtual void* FUN_005c4f00(void* mem, u32 size, void* arg); // [1] 0x5C4F00: NULL if mem is NULL or smaller
     virtual void FUN_005c4f3c(struct UiWidget* obj);            // [2] 0x5C4F3C: the widget's virtual destructor
 };

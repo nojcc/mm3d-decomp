@@ -17,13 +17,18 @@ struct Unk63C030Child {
     virtual void vfunc_10();
 };
 
-// The argument of the method at 0x5EEA08. It calls this object's virtual at +0x10.
+// The argument of the method at 0x5EEA08. It calls this object's virtual at +0x10. Slot 2 of each class in the family
+// calls the slot of this object that takes its own class: Model's slot 2 (0x5EC1AC) calls slot 3 with the model.
 struct Unk63C030Visitor {
     virtual void vfunc_00();
     virtual void vfunc_04();
     virtual void vfunc_08(Unk63C030* obj); // 0x5EED7C calls this slot
-    virtual void vfunc_0C();
+    virtual void vfunc_0C(struct Model* model);
     virtual void vfunc_10(Unk63C030* obj);
+    virtual void vfunc_14(struct Unk63BFE4* obj); // Unk63BFE4's slot 2 (0x5EDAD4) calls this slot
+    virtual void vfunc_18();
+    virtual void vfunc_1C();
+    virtual void vfunc_20(struct Unk63BDA0* obj); // Unk63BDA0's slot 2 (0x5EB46C) calls this slot
 };
 
 // What the object at +0x90 points to first.

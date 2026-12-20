@@ -619,6 +619,15 @@ struct AnimTarget {
 // first word, returned by FUN_001ccdb4). The class whose vtable address point is 0x63BB04; its constructor (0x105E54)
 // clears the fields, and 0x103ED4 gives it 0x60 bytes. No assert string names it. The slots not listed are 0 in the
 // vtable (--vfe); both allocating slots pass on to 0x13CB60.
+// The heap an Unk63BB04 allocates from, built inline at its +0x04 by 0x105E54, which clears +0x04 to +0x18 and +0x54.
+// 0x13CB60 allocates from it (and counts the blocks at +0x54) and 0x151CE4 frees into it.
+struct Unk63AF88 {
+    /* 0x00 */ void* vtable; // 0x63AF88
+    /* 0x04 */ int32_t unk_04[6];
+    /* 0x1C */ char unk_1C[0x38];
+    /* 0x54 */ int32_t unk_54;
+}; // size = 0x58
+
 struct Unk63BB04 {
     virtual ~Unk63BB04();                                 // [0] and [1] 0
     virtual void* Alloc(uint32_t size);                   // [2] 0x5E2C1C: aligned to 4
@@ -627,10 +636,7 @@ struct Unk63BB04 {
     virtual void vfunc_14();                              // [5] 0
     virtual void Free(void* ptr);                         // [6] 0x5E2BE0: nothing when ptr is NULL
 
-    /* 0x04 */ void* unk_04; // a second object, its vtable 0x63AF88; the slots pass it on
-    /* 0x08 */ int32_t unk_08[6];
-    /* 0x20 */ char unk_20[0x38];
-    /* 0x58 */ int32_t unk_58;
+    /* 0x04 */ Unk63AF88 heap; // the slots pass it on
     /* 0x5C */ char unk_5C[0x4];
 }; // size = 0x60
 
@@ -722,8 +728,8 @@ struct AnimPlayerList {
 // 0x14207C), which Unk63C030 (include/grezzo/class_0063c030.h) derives from too, and that from Unk63C070. The parts are
 // declared in include/grezzo/; FUN_001fd6f4 has the factories in Unk1097F4 make the first three.
 struct Model {
-    virtual ~Model();                  // [0] 0x5EC220: deletes its parts; [1] 0 (--vfe removed the deleting one)
-    virtual void vfunc_08(void* arg);  // [2] 0x5EC1AC: calls arg's slot 3 with the model
+    virtual ~Model(); // [0] 0x5EC220: deletes its parts; [1] 0 (--vfe removed the deleting one)
+    virtual void vfunc_08(struct Unk63C030Visitor* visitor); // [2] 0x5EC1AC: calls the visitor's slot 3 with the model
     virtual void vfunc_0C();           // [3] 0x5EC13C: buildScaled (0x5EED3C), then the world bounding sphere
     virtual void vfunc_10();           // [4] 0x610AD8
     virtual void vfunc_14();           // [5] 0

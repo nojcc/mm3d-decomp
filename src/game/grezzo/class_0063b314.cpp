@@ -1,5 +1,5 @@
 /* armcc 5.04 b82 matched TU. */
-/* The class at vtable 0x63B314 (include/grezzo/class_0063b314.h): slots 0 and 2. No assert string names the file, so
+/* The class at vtable 0x63B314 (include/grezzo/class_0063b314.h): slots 0, 2 and 7. No assert string names the file, so
  * the name is a placeholder (docs/grezzo_classes.md). No zeldaret counterpart. */
 #include "grezzo/class_0063b314.h"
 
@@ -40,4 +40,8 @@ void Unk63B314::FUN_005d4cb4(s32 offset, s32 whence) {
         pos = start + size;
     }
     stream.FUN_005d0e64(pos, 0);
+}
+
+s32 Unk63B314::FUN_0060bb68() {
+    return stream.pos - start;
 }

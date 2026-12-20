@@ -381,6 +381,7 @@ extern "C" {
 #endif
 
 s32 Schedule_RunScript(struct PlayState* play, ScheduleScript* script, ScheduleOutput* output); // 0x3DCB88
+ScheduleData* FUN_0018efd0(void);                                                               // 0x18EFD0
 
 #ifdef __cplusplus
 }

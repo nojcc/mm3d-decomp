@@ -9,7 +9,8 @@
 struct Unk63BBB4Resource {
     /* 0x000 */ char unk_000[0x5];
     /* 0x005 */ s8 unk_05; // vfunc_58 does its work only while it is set
-    /* 0x006 */ char unk_006[0x62];
+    /* 0x006 */ u8 unk_06; // FUN_0061867c builds the model's unk_A0 (slot 3) only while it is clear
+    /* 0x007 */ char unk_007[0x61];
     /* 0x068 */ void* unk_68;
     /* 0x06C */ char unk_06C[0x3];
     /* 0x06F */ u8 unk_6F; // Unk63BCE4's slot 11 clears it

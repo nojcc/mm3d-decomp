@@ -88,6 +88,10 @@ s32 FUN_0059f410(ItemScreen* self, UiLayout* layout, s32* column, s32* row); // 
 s32 FUN_0059f6d0(ItemScreen* self, s32 item, s32* column, s32* row);         // 0x59F6D0: Masks' slot 36
 // The Items screens' base calls Unk63A0DC's slots 16 and 17 as FUN_005a1410 (empty, so armlink's --inline makes each
 // call a NOP) and FUN_005a15a8 (include/functions.h).
+// 0x5C280C: the Items screens' base's slot 6, whether the play state's archive at +0x11010 is loaded
+s32 FUN_005c280c(ItemScreen* self, UiScreenContext* context);
+s32 FUN_0059fbec(ItemScreen* self, UiScreenContext* context);  // 0x59FBEC: Masks' slot 6, the base's
+void FUN_0059ff7c(ItemScreen* self, UiScreenContext* context); // 0x59FF7C: Masks' slot 4
 void FUN_005c13cc(ItemScreen* self); // 0x5C13CC: the Items screens' base's slot 16, opening the title bar
 void FUN_00133af4(ItemScreen* self); // 0x133AF4: the Items screens' base's slot 17, closing it
 }

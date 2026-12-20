@@ -17,6 +17,18 @@ struct Unk63BCE4Model {
     /* 0x58 */ Unk63BCE4Mtx mtx; // slot 17 hands copies of it on
 };
 
+// What a Unk63BCE4's +0x04 points to, as far as FUN_0020eac4 reads it: its +0x14 points to a pointer to an object
+// whose +0x08 is the count of materials.
+struct Unk63BCE4Materials {
+    /* 0x00 */ char unk_00[0x8];
+    /* 0x08 */ s32 count;
+};
+
+struct Unk63BCE4Owner {
+    /* 0x00 */ char unk_00[0x14];
+    /* 0x14 */ Unk63BCE4Materials** materials;
+};
+
 struct Unk63BCE4 {
     virtual ~Unk63BCE4();                          // [0] 0x5EAE10, [1] 0 (--vfe removed the deleting one)
     virtual void vfunc_08();                       // [2] 0
@@ -29,16 +41,16 @@ struct Unk63BCE4 {
     virtual void vfunc_24();                       // [9] 0x610800
     virtual void vfunc_28(Unk63BBB4Resource* res); // [10] 0x5E5ACC, shared with Unk63BBB4
     virtual void vfunc_2C();                       // [11] 0x5E95A4
-    virtual void vfunc_30();                       // [12] 0x610808
+    virtual Unk63BCE4Owner* vfunc_30();            // [12] 0x610808: returns unk_04
     virtual void vfunc_34();                       // [13] 0x5E5ABC
     virtual void vfunc_38();                       // [14] 0x5E5B00
     virtual void vfunc_3C();                       // [15] 0x5E5AC4
-    virtual void vfunc_40();                       // [16] 0x5E94FC
+    virtual void vfunc_40(u8 arg);                 // [16] 0x5E94FC: stores arg at +0x19 (FUN_005ec12c)
     virtual void vfunc_44();                       // [17] 0x5EAD98
     virtual void vfunc_48();                       // [18] 0x5E6704
     virtual void vfunc_4C();                       // [19] 0x5EAD60: Unk63BBB4's slot 22
 
-    /* 0x04 */ char unk_04[0x4];
+    /* 0x04 */ Unk63BCE4Owner* unk_04;
     /* 0x08 */ void* unk_08;
     /* 0x0C */ char unk_0C[0x4];
     /* 0x10 */ Unk63BBB4Resource* res;

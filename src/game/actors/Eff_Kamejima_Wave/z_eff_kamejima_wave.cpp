@@ -3,7 +3,7 @@
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_Eff_Kamejima_Wave/z_eff_kamejima_wave.c.
  * Function body as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's: mm's file-level
  * sVtxAlpha is PlayState's unk_CDDE, and after the sound func_80BCEC6C sets its model's animation
- * (MM3D's model pointer at +0x204) back to frame 0.
+ * (MM3D's model pointer at +0x204) back to frame 0, as func_80BCEDE0 does at the end of its cue.
  * func_80BCEBC0 scales the per-frame steps by 2/3: scale.y grows by scaleOffset * (2/3), scaleOffset and scale.x
  * step by 0.002f (mm's 0.003f), and shape.rot.x by 0x43 (mm's 0x64). */
 #include "game/actors/Eff_Kamejima_Wave/z_eff_kamejima_wave.h"
@@ -42,6 +42,22 @@ void func_80BCEBC0(EffKamejimaWave* self, PlayState* play) {
         self->actor.scale.y = 0.0f;
         self->actor.scale.x = 0.2f;
         self->actionFunc = func_80BCEC6C;
+        self->actor.draw = NULL;
+    }
+}
+
+void func_80BCEDE0(EffKamejimaWave* self, PlayState* play) {
+    if (Cutscene_IsCueInChannel(play, CS_CMD_ACTOR_CUE_502)) {
+        Cutscene_ActorTranslateAndYaw(&self->actor, play, Cutscene_GetCueChannel(play, CS_CMD_ACTOR_CUE_502));
+        if (play->csCtx.actorCues[Cutscene_GetCueChannel(play, CS_CMD_ACTOR_CUE_502)]->id == 2) {
+            self->scaleOffset = 0.03f;
+            self->actor.scale.x = 0.35f;
+            self->actionFunc = func_80BCED34;
+            self->actor.draw = EffKamejimaWave_Draw;
+            self->actor.shape.rot.x = 0;
+            self->model->skelPlayer->SetFrame(0.0f);
+        }
+    } else {
         self->actor.draw = NULL;
     }
 }

@@ -25,6 +25,8 @@ typedef struct EffKamejimaWave {
 void func_80BCEBC0(EffKamejimaWave* self, PlayState* play); // 0x25AFFC
 void EffKamejimaWave_Draw(Actor* thisx, PlayState* play);   // 0x4E9868
 void func_80BCEC6C(EffKamejimaWave* self, PlayState* play); // 0x58DEFC
+void func_80BCED34(EffKamejimaWave* self, PlayState* play); // 0x2AA640
+void func_80BCEDE0(EffKamejimaWave* self, PlayState* play); // 0x282044
 
 #ifdef __cplusplus
 }

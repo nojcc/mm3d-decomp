@@ -22,3 +22,8 @@ s32 Unk63AE28::SetPriority(u32 priority) {
     Unk63AE28Client client(GetHandle());
     return client.SetPriority(priority);
 }
+
+s32 Unk63AE28::OpenLinkFile(u32* linkHandle) {
+    Unk63AE28Client client(GetHandle());
+    return client.OpenLinkFile(linkHandle);
+}

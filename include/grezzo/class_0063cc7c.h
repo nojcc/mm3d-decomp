@@ -7,7 +7,7 @@
 
 struct Unk63CC7C : Unk63C814 {
     virtual ~Unk63CC7C(); // [0] 0x6023C4, [1] 0 (--vfe removed the deleting one)
-    virtual void vfunc_10(void* a, void* b, void* c, f32 speed, f32 extra); // [4] 0x602174
+    virtual void vfunc_10(void* a, void* b, void* c, f32 speed, s32 extra); // [4] 0x602174
     virtual void vfunc_1C();                                                // [7] 0x60210C
 };
 

@@ -35,11 +35,12 @@ typedef struct UiWidgetPlace {
 // The class whose vtable address point is 0x63AB10 (header at 0x63AB08); its constructor is 0x5C5770.
 typedef struct UiWidget {
 #ifdef __cplusplus
+    UiWidget();                                                      // 0x5C5770
     virtual ~UiWidget();                                             // [0] 0x5C57EC, [1] 0
     virtual void vfunc_08(UiWidget* parent, const char* name);       // [2] 0x5C5018: sets it up as a parent's child
     virtual void vfunc_0C(struct UiLayout* owner, const char* name); // [3] 0x5C5264: sets it up as a layout's root
     virtual void vfunc_10();                                         // [4] 0x5C5428: takes it out of its parent
-    virtual void vfunc_14(void* arg0, void* arg1, void* arg2, float arg3, float arg4); // [5] 0x179F00
+    virtual void vfunc_14(void* arg0, void* arg1, void* arg2, float arg3, s32 arg4); // [5] 0x179F00
 #else
     /* 0x000 */ void* vtable;
 #endif
@@ -85,10 +86,10 @@ static inline void UiWidget_Hide(UiWidgetPlace* place) {
 // The class at 0x63AB30; include/grezzo/class_0063ab30.h has it as the base of Grezzo's layout classes.
 typedef struct UiLayout {
 #ifdef __cplusplus
-    virtual ~UiLayout();                                                        // [0] 0x5C595C, [1] 0
-    virtual void vfunc_08(Vec3f v);                                             // [2] 0x5C5810
-    virtual void vfunc_0C();                                                    // [3] 0x5C53EC
-    virtual void vfunc_10(void* a, void* b, void* c, float speed, float extra); // [4] 0x161AB4
+    virtual ~UiLayout();                                                      // [0] 0x5C595C, [1] 0
+    virtual void vfunc_08(Vec3f v);                                           // [2] 0x5C5810
+    virtual void vfunc_0C();                                                  // [3] 0x5C53EC
+    virtual void vfunc_10(void* a, void* b, void* c, float speed, s32 extra); // [4] 0x161AB4
 #else
     /* 0x000 */ void* vtable;
 #endif
@@ -326,8 +327,16 @@ class LayoutProject {
     /* 0x14 */ char unk_14[0x8];
     /* 0x1C */ LayoutProjectEntry* entries;
     /* 0x20 */ LayoutProjectName* names;
-    /* 0x24 */ char unk_24[0x14];
+    /* 0x24 */ struct Unk63ABB0Group* groups; // its slot 1 reads them (include/grezzo/class_0063abb0.h)
+    /* 0x28 */ char unk_28[0x10];
 }; // size = 0x38
+
+// A file of a layout archive, as LayoutManager's slot 1 gives it.
+struct LayoutFile {
+    /* 0x00 */ char unk_00[0x8];
+    /* 0x08 */ const char* name;
+    /* 0x0C */ u8 data[4];
+};
 
 // LayoutManager's +0x3C, which makes its layouts and destroys them.
 class LayoutManagerUnk3C {
@@ -338,17 +347,20 @@ class LayoutManagerUnk3C {
 
 // LayoutManager.cpp's: the layout project and the layouts made from it. Its static is the game's COMDAT static at
 // 0x7CDC9C (guard 0x6B0B00, 77 sites), built by 0x1694E0 and registered for destruction (0x169534) through
-// __aeabi_atexit (docs/compiler.md, Function-local statics). Its vtable (0x63CB7C) is not emitted by any C file.
+// __aeabi_atexit (docs/compiler.md, Function-local statics). Its vtable (0x63CB7C) is not emitted by any C file;
+// its slot 0 is 0.
 class LayoutManager {
   public:
     static LayoutManager& Get() {
         static LayoutManager sInstance;
         return sInstance;
     }
-    LayoutManager();                     // 0x1694E0
-    virtual ~LayoutManager();            // 0x169534
-    UiLayout* Create(u32 id, u32 flags); // 0x1694D0 (LayoutManager_Create)
-    void Destroy(UiLayout* layout);      // 0x1694D8
+    LayoutManager();                        // 0x1694E0
+    virtual void vfunc_00();                // [0] 0: --vfe removed it
+    virtual LayoutFile* GetFile(s32 index); // [1] 0x60AEAC: group 0's index-th file
+    virtual ~LayoutManager();               // [2] 0x169534
+    UiLayout* Create(u32 id, u32 flags);    // 0x1694D0 (LayoutManager_Create)
+    void Destroy(UiLayout* layout);         // 0x1694D8
 
     /* 0x04 */ LayoutProject project;
     /* 0x3C */ LayoutManagerUnk3C unk_3C;

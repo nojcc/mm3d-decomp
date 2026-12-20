@@ -10,6 +10,7 @@
 
 // The constructor (0x5A9478) also clears limbCallback's fields; actors build one in place (0x3C5CE8).
 struct Unk63A3B8 {
+    Unk63A3B8();             // 0x5A9478
     virtual ~Unk63A3B8();    // [0] and [1] 0
     virtual void vfunc_08(); // [2] 0x5A89A4: clears the fields, as the constructor does
     virtual void vfunc_0C(struct PlayState* play, struct Actor* actor, s32 cmbIndex, s32 animation,
@@ -45,6 +46,15 @@ struct Unk63A3B8 {
     /* 0x5B */ u8 unk_5B;       // 1; if it is 0, 0x5A89FC poses every limb so
     /* 0x5C */ u8 unk_5C;       // the update rounds the frame to a whole one if it is 1
 }; // size = 0x60 with its padding
+
+extern "C" {
+// Animation_Change by index: the five floats as FUN_005a9350 takes them (functions.h).
+void FUN_005a901c(Unk63A3B8* skelAnime, s32 animation, f32 loopStart, f32 endFrame, f32 startFrame, f32 playSpeed,
+                  f32 morphFrames);                                                            // 0x5A901C
+void FUN_005a89fc(Unk63A3B8* skelAnime, Unk63A9A4Joint* jointTable, s32 animation, f32 frame); // 0x5A89FC: the pose
+void FUN_005a8d70(Unk63A3B8* skelAnime, Unk63A9A4Joint* jointTable, Unk63A9A4Joint* morphTable,
+                  u32 limbCount); // 0x5A8D70: the morph
+}
 
 // Slot 2 (0x5B62BC) constructs the object again and clears unk_5D; its change of animation is 0x5B62E8.
 struct Unk63A514 : Unk63A3B8 {

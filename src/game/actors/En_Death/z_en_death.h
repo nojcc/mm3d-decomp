@@ -9,21 +9,39 @@
 extern "C" {
 #endif
 
-// MM3D's offsets (EnMinideath_Intro1).
+struct EnDeath;
+
+typedef void (*EnDeathActionFunc)(struct EnDeath*, PlayState*);
+
+// MM3D's offsets (EnMinideath_Intro1; the action function and camera fields from EnDeath_IntroCutscenePart2).
 typedef struct EnDeath {
     /* 0x0000 */ Actor actor;
     /* 0x01F8 */ SkelAnime skelAnime;
-    /* 0x0284 */ char unk_0284[0x934C];
+    /* 0x0284 */ char unk_0284[0x8A28];
+    /* 0x8CAC */ EnDeathActionFunc actionFunc;
+    /* 0x8CB0 */ char unk_8CB0[0x920];
     /* 0x95D0 */ s16 actionTimer;
     /* 0x95D2 */ char unk_95D2[0x6];
     /* 0x95D8 */ s16 coreRotation;
-    /* 0x95DA */ char unk_95DA[0xE];
+    /* 0x95DA */ char unk_95DA[0x2];
+    /* 0x95DC */ s16 camId;
+    /* 0x95DE */ char unk_95DE[0xA];
     /* 0x95E8 */ f32 coreVelocity;
+    /* 0x95EC */ f32 camEyeSpeed;
+    /* 0x95F0 */ f32 camAtSpeed;
+    /* 0x95F4 */ char unk_95F4[0x30];
+    /* 0x9624 */ Vec3f camEyeTarget;
+    /* 0x9630 */ Vec3f camAtTarget;
 } EnDeath;
 
-void EnDeath_BatSwarm(EnDeath* self, PlayState* play); // 0x54D030
-void EnDeath_Dead(EnDeath* self, PlayState* play);     // 0x5394D0
-void EnDeath_SetupApproachPlayer(EnDeath* self);       // 0x2C2F8C
+void EnDeath_BatSwarm(EnDeath* self, PlayState* play);           // 0x54D030
+void EnDeath_Dead(EnDeath* self, PlayState* play);               // 0x5394D0
+void EnDeath_SetupApproachPlayer(EnDeath* self);                 // 0x2C2F8C
+void EnDeath_IntroCutscenePart3(EnDeath* self, PlayState* play); // 0x2C7B10
+void EnDeath_UpdateCoreVelocityAndRotation(EnDeath* self);       // 0x4E6A7C
+
+#define EVENTINF_INTRO_CS_WATCHED_GOMESS 0x63
+#define NA_SE_EN_DEATH_APPEAR 0x100071D // MM3D's id, with the flag folded in
 
 #ifdef __cplusplus
 }

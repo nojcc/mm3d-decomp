@@ -682,9 +682,14 @@ def thumb_entries(code, text_lo, text_hi, entries, rows, ptrs, whole=frozenset()
     return out
 
 
-def classify(code, text_lo, a, size, thumb, calls):
-    """func, pad (NOP or zero words nobody branches to) or data (never code)."""
+def classify(code, text_lo, a, size, thumb, calls, ptrs=()):
+    """func, pad (NOP or zero words nobody branches or points to) or data (never code).
+
+    A lone NOP a pointer reaches (a vtable slot, an actor's table) is a function: its one instruction was
+    `b <the next function>`, which armlink's --branchnop made a NOP."""
     if thumb or a & 3 or a in calls:
+        return "func"
+    if size == 4 and a in ptrs and arm_scan.word(code, text_lo, a) == NOP:
         return "func"
     ws = [arm_scan.word(code, text_lo, a + 4 * k) for k in range(size // 4)]
     if all(w in (NOP, 0) for w in ws):
@@ -694,14 +699,14 @@ def classify(code, text_lo, a, size, thumb, calls):
     return "func"
 
 
-def render(code, text_lo, text_hi, entries, rows, calls):
+def render(code, text_lo, text_hi, entries, rows, calls, ptrs):
     """The table's CSV text, and how many pieces of each kind it has."""
     buf = io.StringIO()
     w = csv.writer(buf, lineterminator="\n")
     w.writerow(["address", "size", "code", "thumb", "kind"])
     kinds = collections.Counter()
     ends = dict(zip(entries, entries[1:] + [text_hi]))
-    kind_of = {a: classify(code, text_lo, a, ends[a] - a, rows[a], calls) for a in entries}
+    kind_of = {a: classify(code, text_lo, a, ends[a] - a, rows[a], calls, ptrs) for a in entries}
     for a in entries:
         end = ends[a]
         size = end - a
@@ -768,7 +773,7 @@ def main():
     entries, whole = split_after_pool(code, text_lo, text_hi, entries, rows, cases, calls, ptrs)
     entries = thumb_entries(code, text_lo, text_hi, entries, rows, ptrs, whole)
     entries = split_trailing_nops(code, text_lo, text_hi, entries, rows)
-    table, kinds = render(code, text_lo, text_hi, entries, rows, calls)
+    table, kinds = render(code, text_lo, text_hi, entries, rows, calls, ptrs)
     print("kinds: %s" % ", ".join("%s %d" % kv for kv in sorted(kinds.items())))
     out = os.path.join(REPO, "config", "us", "functions.csv")
     if args.check:
