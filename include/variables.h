@@ -36,6 +36,36 @@ typedef struct UnkData_006A3A48 {
 } UnkData_006A3A48;
 extern UnkData_006A3A48 D_006A3A48;
 
+// An entry of D_006890F4's table, 0x728 bytes. FUN_00177940 tests bit 2 of its first byte.
+typedef struct UnkData_006890F4Entry {
+    /* 0x000 */ u8 flags;
+    /* 0x001 */ char unk_001[0x727];
+} UnkData_006890F4Entry;
+
+// What D_006890F4 points to at +0: the table of entries.
+typedef struct UnkData_006890F4Table {
+    /* 0x0 */ UnkData_006890F4Entry* entries;
+} UnkData_006890F4Table;
+
+// A global object at 0x006890F4 whose type is not known yet. The fields are the ones matched code reads or writes:
+// FUN_00177940 indexes the table with index (+0x54), and global_byte_loads.cpp and global_signed_byte_loads.cpp have a
+// getter or setter for each byte after it. Its size is not known.
+typedef struct UnkData_006890F4 {
+    /* 0x00 */ UnkData_006890F4Table* table;
+    /* 0x04 */ char unk_04[0x50];
+    /* 0x54 */ s8 index;
+    /* 0x55 */ char unk_55[0x1];
+    /* 0x56 */ s8 unk_56;
+    /* 0x57 */ char unk_57[0x1];
+    /* 0x58 */ s8 unk_58;
+    /* 0x59 */ u8 unk_59;
+    /* 0x5A */ s8 unk_5A;
+    /* 0x5B */ char unk_5B[0x2];
+    /* 0x5D */ u8 unk_5D;
+    /* 0x5E */ u8 unk_5E;
+} UnkData_006890F4;
+extern UnkData_006890F4 D_006890F4;
+
 #ifdef __cplusplus
 }
 #endif

@@ -4,7 +4,6 @@
 
 extern "C" {
 
-extern char D_006890F4;
 extern char D_0068D540;
 extern char D_006A3DD8;
 extern char D_006A3DF8;
@@ -79,7 +78,7 @@ s32 FUN_0016528c(void) {
 }
 
 s32 FUN_001b2548(void) {
-    return *(s8*)(&D_006890F4 + 86);
+    return D_006890F4.unk_56;
 }
 
 s32 FUN_001b2650(void) {
@@ -103,10 +102,10 @@ s32 FUN_004645f8(void) {
 }
 
 s32 FUN_004bd588(void) {
-    return *(s8*)(&D_006890F4 + 90);
+    return D_006890F4.unk_5A;
 }
 
 s32 FUN_004ec6cc(void) {
-    return *(s8*)(&D_006890F4 + 88);
+    return D_006890F4.unk_58;
 }
 }

@@ -19,7 +19,6 @@ extern char D_00656B8C;
 extern char D_00656B9C;
 extern char D_00667848;
 extern char D_00685A50;
-extern char D_006890F4;
 extern char D_006A39EC;
 extern char D_006A3DF8;
 extern char D_006A3F08;
@@ -273,11 +272,11 @@ void FUN_002af714(void* value) {
 }
 
 uint32_t FUN_004a79bc(void) {
-    return *(uint8_t*)(&D_006890F4 + 89);
+    return D_006890F4.unk_59;
 }
 
 void FUN_004bd598(uint8_t value) {
-    *(uint8_t*)(&D_006890F4 + 93) = value;
+    D_006890F4.unk_5D = value;
 }
 
 uint32_t FUN_004dba18(void) {
@@ -285,7 +284,7 @@ uint32_t FUN_004dba18(void) {
 }
 
 void FUN_004dba48(uint8_t value) {
-    *(uint8_t*)(&D_006890F4 + 94) = value;
+    D_006890F4.unk_5E = value;
 }
 
 void FUN_005c3504(char* self) {

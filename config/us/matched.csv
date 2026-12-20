@@ -58,6 +58,7 @@ address,name,unit
 00124cd8,FUN_00124cd8,src/game/unsorted/zero_stores_byte_tests
 00124dc0,FUN_00124dc0,src/game/unsorted/offset_tails
 00124de8,FUN_00124de8,src/game/grezzo/class_0063bc30
+00125a28,FUN_00125a28,src/game/unsorted/id_case_returns
 00125d3c,FUN_00125d3c,src/game/unsorted/zero_stores_byte_tests
 00126558,FUN_00126558,src/game/unsorted/global_byte_loads
 00126568,FUN_00126568,src/game/unsorted/global_byte_loads
@@ -137,6 +138,7 @@ address,name,unit
 0013f668,FUN_0013f668,src/game/unsorted/global_byte_loads
 00140328,FUN_00140328,src/game/unsorted/global_byte_loads
 00140640,FUN_00140640,src/game/unsorted/global_word_loads
+001407c0,FUN_001407c0,src/game/unsorted/clear_returns_self
 00140df8,FUN_00140df8,src/game/grezzo/class_0063bc88
 001413f4,FUN_001413f4,src/game/unsorted/call_return_self
 00141b0c,FUN_00141b0c,src/game/unsorted/zero_stores_byte_tests
@@ -238,6 +240,7 @@ address,name,unit
 00176a94,CollisionCheck_Damage,src/game/z_collision_check
 00177708,Flags_GetTreasure,src/game/z_actor
 0017792c,Play_GetActorCsCamSetting,src/game/z_play
+00177940,FUN_00177940,src/game/unsorted/global_entry_flag
 00177c74,FUN_00177c74,src/game/unsorted/call_return_self
 0017862c,Quake_RemoveRequest,src/game/z_quake
 0017a7e8,FUN_0017a7e8,src/game/unsorted/global_byte_loads
@@ -251,6 +254,7 @@ address,name,unit
 0017e63c,FUN_0017e63c,src/game/unsorted/global_byte_loads
 0017f678,FUN_0017f678,src/game/unsorted/sfx_mgr_wrappers
 0018043c,FUN_0018043c,src/game/unsorted/load_or_zero
+0018048c,FUN_0018048c,src/game/unsorted/offset_table_lookup
 00181dfc,Play_ChangeCameraStatus,src/game/z_play
 00182424,FUN_00182424,src/game/unsorted/copy_if_nonnull
 00182434,FUN_00182434,src/game/unsorted/fnptr_calls
@@ -339,6 +343,7 @@ address,name,unit
 001b8398,FUN_001b8398,src/game/unsorted/global_byte_loads
 001b8998,FUN_001b8998,src/game/unsorted/shifted_pointer_calls
 001b8b28,FUN_001b8b28,src/game/unsorted/zero_stores_byte_tests
+001bd1b4,FUN_001bd1b4,src/game/unsorted/timestamp_hour
 001bd5ac,FUN_001bd5ac,src/game/unsorted/self_plus_word
 001bd780,FUN_001bd780,src/game/unsorted/self_plus_word
 001bd78c,FUN_001bd78c,src/game/unsorted/self_plus_word
@@ -489,6 +494,7 @@ address,name,unit
 00209574,SurfaceType_GetWallFlags,src/game/z_bgcheck_2
 002095e8,SurfaceType_GetSfxOffset,src/game/z_bgcheck_2
 0020a898,FUN_0020a898,src/game/unsorted/unk_727598_wrappers
+0020ac4c,FUN_0020ac4c,src/game/unsorted/first_free_slot
 0020af54,FUN_0020af54,src/game/unsorted/adds_and_zero_stores
 0020ba34,FUN_0020ba34,src/game/unsorted/player_sword_check
 0020bb54,Camera_CheckValidMode,src/game/z_camera
@@ -4015,6 +4021,7 @@ address,name,unit
 00610a80,FUN_00610a80,src/game/unsorted/adds_and_zero_stores
 00610ad8,FUN_00610ad8,src/game/unsorted/adds_and_zero_stores
 00610ae0,FUN_00610ae0,src/game/unsorted/adds_and_zero_stores
+00610ae8,FUN_00610ae8,src/game/unsorted/rect_contains
 00610b80,FUN_00610b80,src/game/unsorted/load_or_zero
 00611e78,FUN_00611e78,src/game/grezzo/class_0063c844
 00612004,FUN_00612004,src/game/grezzo/class_0063c864
