@@ -74,17 +74,18 @@ class Fail(Exception):
     pass
 
 
-def run(cmd, **kw):
-    r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, **kw)
+def run(cmd, cwd=ROOT, **kw):
+    r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, **kw)
     out = (r.stdout + r.stderr).strip()
     if r.returncode != 0:
         raise Fail(out or "%s exited %d" % (cmd[0], r.returncode))
     return out
 
 
-def tracked(*patterns):
-    out = run(["git", "ls-files", "--", *patterns])
-    return [p for p in out.splitlines() if p and os.path.exists(os.path.join(ROOT, p))]
+def tracked(*patterns, root=ROOT):
+    """The project's files matching the git pathspecs: tracked ones and new ones git does not ignore."""
+    out = run(["git", "ls-files", "--cached", "--others", "--exclude-standard", "--", *patterns], cwd=root)
+    return [p for p in out.splitlines() if p and os.path.exists(os.path.join(root, p))]
 
 
 def pins():
