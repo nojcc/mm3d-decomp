@@ -3,9 +3,9 @@
 
 Indexes every 32-byte window of orig/us/code.bin that starts at a multiple of 4 and
 has at least 8 distinct byte values (so padding and zero runs do not count), then
-slides a 32-byte window over every file git tracks, at every byte offset. Any copy of
-35 or more consecutive bytes from code.bin contains one of the indexed windows, so
-it cannot pass unnoticed. Needs the contributor's own code.bin, so it runs locally
+slides a 32-byte window over every file in the project, at every byte offset: the files git
+tracks and the new ones it does not ignore (tools/repo_files.py). Any copy of 35 or more
+consecutive bytes from code.bin contains one of the indexed windows, so it cannot pass unnoticed. Needs the contributor's own code.bin, so it runs locally
 (CI has no game data to compare with; tools/checks/ci_no_game_data.sh guards there).
 
 A match made only of printable ASCII is a quoted string (an assert path, a RomFS
@@ -18,15 +18,17 @@ Usage: python3 tools/checks/no_game_bytes.py
 """
 
 import os
-import subprocess
 import sys
 
-ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import repo_files  # noqa: E402
+
+ROOT = repo_files.ROOT
 WINDOW = 32
 
 
-def main():
-    path = os.path.join(ROOT, "orig", "us", "code.bin")
+def main(root=ROOT):
+    path = os.path.join(root, "orig", "us", "code.bin")
     if not os.path.exists(path):
         print("no orig/us/code.bin; nothing to compare with", file=sys.stderr)
         return 77
@@ -36,13 +38,12 @@ def main():
         w = code[off : off + WINDOW]
         if len(set(w)) >= 8:
             index.setdefault(w, off)
-    files = subprocess.run(["git", "ls-files", "-z"], cwd=ROOT, capture_output=True, check=True).stdout
-    files = [f.decode() for f in files.split(b"\0") if f]
+    files = repo_files.files(root=root)
     hits = 0
     quoted = []
     total = 0
     for rel in files:
-        full = os.path.join(ROOT, rel)
+        full = os.path.join(root, rel)
         if not os.path.isfile(full):
             continue
         data = open(full, "rb").read()
@@ -64,7 +65,7 @@ def main():
     for rel, n in quoted:
         print("quoted strings only: %s (%d string windows)" % (rel, n))
     print(
-        "checked %d tracked files (%d bytes) against %d windows of code.bin: %s"
+        "checked %d files, tracked and new (%d bytes) against %d windows of code.bin: %s"
         % (
             len(files),
             total,

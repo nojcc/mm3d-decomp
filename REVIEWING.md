@@ -82,7 +82,7 @@ The leak guard catches files, not pasted text.
       needs.
 - [ ] No screenshots of the game, no RomFS files, no SDK material.
 - [ ] If in doubt, run `python3 tools/checks/no_game_bytes.py` on the branch. It compares every
-      tracked file with your `code.bin`.
+      file in the project, added or not, with your `code.bin`.
 
 ## 7. Tools and CI
 

@@ -332,7 +332,7 @@ tools/docker-build.sh python3 tools/check.py --fix --quick  # format C and Pytho
 | `objects` | `src/` compiles and every function names a real entry, also with `-DNON_MATCHING` |
 | `build` | the full build and its md5 (needs your `code.bin`) |
 | `matched` | every function matched at the last commit (`config/us/matched.csv`) is still placed by the build; any that is lost is named, with its file (needs your `code.bin`) |
-| `game-bytes` | no tracked file holds bytes of your `code.bin` |
+| `game-bytes` | no file in the project, added or not, holds bytes of your `code.bin` |
 | `locations` | the source-location symbols, the code layout, the runtime-library page and the progress categories are current (needs your `code.bin`) |
 | `report-fresh` | the committed progress report is what `tools/progress.sh` makes |
 

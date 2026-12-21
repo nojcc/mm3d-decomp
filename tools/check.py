@@ -31,7 +31,7 @@ Checks, in order:
   names         tools/checks/name_evidence.py: a matched name whose code shape is ambiguous has
                 independent evidence, or is FUN_<address> (CONTRIBUTING section 6, rule 1; needs the
                 build and tools/candidates.py compile's counterparts)
-  game-bytes    no_game_bytes.py: no tracked file holds bytes of your code.bin
+  game-bytes    no_game_bytes.py: no file in the project holds bytes of your code.bin
   locations     tools/source_locations.py, code_layout.py, runtime_library.py and
                 progress_categories.py, each with --check: the location symbols, attribution,
                 layout and runtime-library pages and the progress categories are current; and, where
@@ -61,6 +61,8 @@ import subprocess
 import sys
 import time
 
+import repo_files
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REQUIREMENTS = os.path.join(ROOT, "docker", "requirements.txt")
 C_SUFFIXES = (".c", ".cpp", ".h", ".hpp")
@@ -74,8 +76,8 @@ class Fail(Exception):
     pass
 
 
-def run(cmd, cwd=ROOT, **kw):
-    r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, **kw)
+def run(cmd, **kw):
+    r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, **kw)
     out = (r.stdout + r.stderr).strip()
     if r.returncode != 0:
         raise Fail(out or "%s exited %d" % (cmd[0], r.returncode))
@@ -84,8 +86,7 @@ def run(cmd, cwd=ROOT, **kw):
 
 def tracked(*patterns, root=ROOT):
     """The project's files matching the git pathspecs: tracked ones and new ones git does not ignore."""
-    out = run(["git", "ls-files", "--cached", "--others", "--exclude-standard", "--", *patterns], cwd=root)
-    return [p for p in out.splitlines() if p and os.path.exists(os.path.join(root, p))]
+    return repo_files.files(*patterns, root=root)
 
 
 def pins():
