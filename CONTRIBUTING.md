@@ -341,9 +341,9 @@ commit and every check before each push. Before each commit the hook also compar
 build with `config/us/matched.csv` as committed: a function matched at HEAD and no longer placed
 stops the commit, and is named. Otherwise the hook rewrites the list from the build and stages it.
 Run `tools/progress.sh` before committing, so the build is current. To remove a matched function
-on purpose, commit with `MATCHED_ALLOW_LOST=<address>` and say why. During a run, without git:
-`python3 tools/checks/matched_kept.py`. A push stops if a check fails or if you have uncommitted
-changes (the checks would not be checking what you push). They need Docker running.
+on purpose, commit with `MATCHED_ALLOW_LOST=<address>` and say why. A push
+stops if a check fails or if you have uncommitted changes (the checks would not be checking what
+you push). They need Docker running.
 `git push --no-verify` skips them, but CI runs the same checks, less the ones that need the game,
 on every pull request, and a pull request cannot merge until they pass.
 

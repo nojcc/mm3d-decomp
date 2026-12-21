@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """retry_queue.py: open near misses whose blocker may have changed since their last attempt.
 
-A near miss is retried only with a named new reason (CONTRIBUTING section 6, the work order's retry rule). This
+A near miss is retried only with a named new reason (CONTRIBUTING section 6). This
 lists every open near miss (its latest row in config/us/match_attempts.csv is near_miss, and it is not placed now)
 under 1 KB that has at least one of these since the commit that logged that row:
 
@@ -14,10 +14,10 @@ under 1 KB that has at least one of these since the commit that logged that row:
   example     a function matched since then has the same code shape (tools/near_match.py's norm(), which leaves
               out struct offsets and addresses) and the same length
 
-It reads git history, so it runs at review, not during a Cursor run. Writes CSV to stdout:
+It reads git history, so it needs a git checkout. Writes CSV to stdout:
 address,name,size,words_off,run,reasons.
 
-    python3 tools/retry_queue.py > .cursor/retry_queue.csv
+    python3 tools/retry_queue.py > retry_queue.csv
 """
 
 import collections

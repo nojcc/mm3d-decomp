@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """most_called.py: the untried game functions that the most other functions call.
 
-A work list for matching runs, from the bottom of the call graph up. A function called from
+A list of what to match next, from the bottom of the call graph up. A function called from
 many places sits low in the call graph: it is usually small, its prototype is already pinned by
 its matched callers, and when tried it matches far more often than the average function.
 

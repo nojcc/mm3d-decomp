@@ -7,7 +7,7 @@ list of functions matched at the last commit. This check compares the latest bui
 functions (the `.c_` function pieces of build/us/code.ld, which compile.py and tools/progress.sh
 write) with that list, and fails if any listed address is no longer placed. It names each one and
 the file it was in, so a function deleted by mistake, or made static and no longer emitted, is
-found right away. It needs no git, so it can run in the middle of a matching run:
+found right away:
 
     python3 tools/checks/matched_kept.py               compare the build with config/us/matched.csv
     python3 tools/checks/matched_kept.py --base FILE   compare with another list (the hook uses HEAD's)
