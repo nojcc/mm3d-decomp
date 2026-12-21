@@ -54,4 +54,24 @@ void func_80BB3318(EnGeg* self, PlayState* play) {
 
     Actor_PlaySfx_Flagged(&self->actor, NA_SE_EN_GOLON_SIRLOIN_ROLL);
 }
+
+#ifdef NON_MATCHING
+// 3 words off: the game repeats `strb` and `pop` for the true case where armcc branches to one store. MM3D's: the
+// skeleton's archive is picked by unk_D18 for mm's gSegments[6], and it sets skelAnime.unk_89 after the change.
+void EnGeg_ChangeAnim(EnGeg* self, PlayState* play) {
+    if (self->unk_D18 == self->unk_A40) {
+        self->skelAnime.zarInfo = self->unk_A44;
+    } else {
+        self->skelAnime.zarInfo = self->unk_A48;
+    }
+    SubS_ChangeAnimationByInfoS(&self->skelAnime, sEnGegAnimationInfo, self->animIndex);
+    if (((self->unk_D18 == self->unk_A40) && (self->skelAnime.animation == (struct AnimationHeader*)9)) ||
+        ((self->unk_D18 != self->unk_A40) && ((self->skelAnime.animation == (struct AnimationHeader*)5) ||
+                                              (self->skelAnime.animation == (struct AnimationHeader*)6)))) {
+        self->skelAnime.unk_89 = true;
+    } else {
+        self->skelAnime.unk_89 = false;
+    }
+}
+#endif
 }

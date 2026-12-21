@@ -2,7 +2,9 @@
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Test4/z_en_test4.c.
  * Function body unchanged but for `this`, which is `self` in C++ as in zeldaret/oot3d; CURRENT_TIME is without the
- * `(void)0,` (include/z3Dsave.h). */
+ * `(void)0,` (include/z3Dsave.h).
+ * EnTest4_GetBellTimeAndShrinkScreenBeforeDay3 tests the cutscene id as < 0 where mm has <= CS_ID_NONE (the same
+ * test; the form the game's code gives). MM3D keeps mm's file-level sCsIdList in PlayState (enTest4CsIdList). */
 #include "game/actors/En_Test4/z_en_test4.h"
 
 extern "C" {
@@ -116,6 +118,54 @@ void EnTest4_GetBellTimeOnDay3(EnTest4* self) {
         self->nextBellTime = CLOCK_TIME(5, 57);
     } else if (CURRENT_TIME < CLOCK_TIME(6, 0)) {
         self->nextBellTime = CLOCK_TIME(6, 0);
+    }
+}
+
+void EnTest4_GetBellTimeAndShrinkScreenBeforeDay3(EnTest4* self, PlayState* play) {
+    gCommonData.screenScale = 1000.0f;
+
+    if ((CURRENT_TIME >= CLOCK_TIME(6, 0)) && (CURRENT_TIME < CLOCK_TIME(18, 0))) {
+        if (CURRENT_TIME < CLOCK_TIME(17, 30)) {
+            self->nextBellTime = CLOCK_TIME(17, 30);
+        } else if (CURRENT_TIME < CLOCK_TIME(17, 36)) {
+            self->nextBellTime = CLOCK_TIME(17, 36);
+        } else if (CURRENT_TIME < CLOCK_TIME(17, 42)) {
+            self->nextBellTime = CLOCK_TIME(17, 42);
+        } else if (CURRENT_TIME < CLOCK_TIME(17, 48)) {
+            self->nextBellTime = CLOCK_TIME(17, 48);
+        } else if (CURRENT_TIME < CLOCK_TIME(17, 54)) {
+            self->nextBellTime = CLOCK_TIME(17, 54);
+        } else {
+            self->nextBellTime = CLOCK_TIME(5, 30);
+        }
+    } else {
+        if (CURRENT_TIME < CLOCK_TIME(5, 30)) {
+            self->nextBellTime = CLOCK_TIME(5, 30);
+        } else if (CURRENT_TIME < CLOCK_TIME(5, 36)) {
+            self->nextBellTime = CLOCK_TIME(5, 36);
+        } else if (CURRENT_TIME < CLOCK_TIME(5, 42)) {
+            self->nextBellTime = CLOCK_TIME(5, 42);
+            gCommonData.screenScale -= 50.0f;
+        } else if (CURRENT_TIME < CLOCK_TIME(5, 48)) {
+            self->nextBellTime = CLOCK_TIME(5, 48);
+            gCommonData.screenScale -= 100.0f;
+        } else if (CURRENT_TIME < CLOCK_TIME(5, 54)) {
+            self->nextBellTime = CLOCK_TIME(5, 54);
+            gCommonData.screenScale -= 150.0f;
+        } else if (CURRENT_TIME < CLOCK_TIME(6, 0)) {
+            self->nextBellTime = CLOCK_TIME(17, 30);
+            gCommonData.screenScale -= 200.0f;
+        } else {
+            self->nextBellTime = CLOCK_TIME(17, 30);
+        }
+
+        if ((play->enTest4CsIdList[self->daytimeIndex] < 0) || (play->actorCtx.flags & ACTORCTX_FLAG_TELESCOPE_ON) ||
+            (CURRENT_DAY == 3) || (CURRENT_TIME >= CLOCK_TIME(17, 0))) {
+            gCommonData.screenScale = 1000.0f;
+        }
+        if (gCommonData.screenScale != 1000.0f) {
+            gCommonData.screenScaleFlag = true;
+        }
     }
 }
 }

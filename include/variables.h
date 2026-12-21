@@ -42,6 +42,13 @@ typedef struct UnkData_006890F4Entry {
     /* 0x001 */ char unk_001[0x727];
 } UnkData_006890F4Entry;
 
+// An entry of D_006890F4's rooms (+0x4), 0xC bytes.
+typedef struct UnkData_006890F4Room {
+    /* 0x0 */ char unk_0[0x4];
+    /* 0x4 */ s16 unk_4;
+    /* 0x6 */ char unk_6[0x6];
+} UnkData_006890F4Room;
+
 // What D_006890F4 points to at +0: the table of entries.
 typedef struct UnkData_006890F4Table {
     /* 0x0 */ UnkData_006890F4Entry* entries;
@@ -52,11 +59,17 @@ typedef struct UnkData_006890F4Table {
 // getter or setter for each byte after it. Its size is not known.
 typedef struct UnkData_006890F4 {
     /* 0x00 */ UnkData_006890F4Table* table;
-    /* 0x04 */ char unk_04[0x50];
+    /* 0x04 */ struct UnkData_006890F4Room* rooms; // FUN_004e47dc stores a room's unk_4
+    /* 0x08 */ char unk_08[0x4];
+    /* 0x0C */ u16 roomCount;
+    /* 0x0E */ char unk_0E[0x36];
+    /* 0x44 */ f32 unk_44; // FUN_001e4388 sets it with unk_48 when asked
+    /* 0x48 */ f32 unk_48;
+    /* 0x4C */ char unk_4C[0x8];
     /* 0x54 */ s8 index;
     /* 0x55 */ char unk_55[0x1];
     /* 0x56 */ s8 unk_56;
-    /* 0x57 */ char unk_57[0x1];
+    /* 0x57 */ u8 unk_57; // FUN_001b2a54 clears it
     /* 0x58 */ s8 unk_58;
     /* 0x59 */ u8 unk_59;
     /* 0x5A */ s8 unk_5A;

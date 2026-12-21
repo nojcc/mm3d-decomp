@@ -4,7 +4,9 @@
  * MM3D's type map is longer than oot3d's, so the QDB slot is filetypeMap[12] (offset 0x4C); oot3d's is
  * filetypeMap[6]. qdbPtrs is at 0x8C. FUN_0019880c is the same test for filetypeMap[9] and the array at 0x80.
  * FUN_001f269c, oot3d's ZARInfo_GetCMABByIndex, with MM3D's type map (filetypeMap[6], the CMABs at 0x70). It shares
- * the count-test shape too, so the name is FUN_. */
+ * the count-test shape too, so the name is FUN_.
+ * FUN_0060a778 is the same test for filetypeMap[13] and the pointer array at 0x90 (EnOkuta_Init calls it), and
+ * FUN_0060a74c for filetypeMap[10] and the array at 0x84. */
 #include "global.h"
 
 extern "C" {
@@ -93,6 +95,40 @@ struct CmabResource* FUN_001f269c(ZARInfo* zarInfo, s32 index) {
 
     if (numFiles > index) {
         ret = zarInfo->cmabs[index];
+    }
+    return ret;
+}
+
+// The same count test for filetypeMap[13] and the pointer array at 0x90.
+void* FUN_0060a778(ZARInfo* zarInfo, s32 index) {
+    void* ret = NULL;
+    u32 numFiles;
+
+    if (zarInfo->filetypeMap[13] == -1) {
+        numFiles = 0;
+    } else {
+        numFiles = zarInfo->fileTypes[zarInfo->filetypeMap[13]].numFiles;
+    }
+
+    if (numFiles > index) {
+        ret = zarInfo->unk_90[index];
+    }
+    return ret;
+}
+
+// The same count test for filetypeMap[10] and the pointer array at 0x84.
+void* FUN_0060a74c(ZARInfo* zarInfo, s32 index) {
+    void* ret = NULL;
+    u32 numFiles;
+
+    if (zarInfo->filetypeMap[10] == -1) {
+        numFiles = 0;
+    } else {
+        numFiles = zarInfo->fileTypes[zarInfo->filetypeMap[10]].numFiles;
+    }
+
+    if (numFiles > index) {
+        ret = zarInfo->unk_84[index];
     }
     return ret;
 }

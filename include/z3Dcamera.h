@@ -49,7 +49,9 @@ typedef struct Camera {
     /* 0x114 */ float atLerpStepScale;
     /* 0x118 */ float focalActorFloorHeight;
     /* 0x11C */ Vec3f floorNorm;
-    /* 0x128 */ char unk_128[0x20];
+    /* 0x128 */ char unk_128[0x1C];
+    /* 0x144 */ uint16_t unk_144; // FUN_001c10f0 sets bit 2 and FUN_001c1104 clears it
+    /* 0x146 */ char unk_146[0x2];
     /* 0x148 */ Vec3s inputDir;
     /* 0x14E */ Vec3s camDir;
     /* 0x154 */ int16_t status;  // CAM_STATUS_*

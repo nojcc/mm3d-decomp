@@ -5,6 +5,8 @@
  * func_80BA0C14 adds 133 and 20 (mm's 200 and 30, times 2/3), clamps above 1000 to 1000 (mm: above 999
  * to 999), and stores 0 where mm stores -1. It is FUN_00259368: three copies share its shape.
  * FUN_00576a18 sets its action to that function when cue 515's id is 2.
+ * FUN_002ee9ec, mm's func_80BA09E0 (named FUN_: the game has 64 NOPs like it), only calls func_80B9F86C
+ * (z_en_zob_6.cpp), the function after it; armlink's --branchnop made that tail call a NOP.
  */
 #include "game/actors/En_Zob/z_en_zob.h"
 
@@ -115,4 +117,8 @@ void EnZob_Update(Actor* thisx, PlayState* play) {
     }
 }
 #endif
+
+void FUN_002ee9ec(EnZob* self, PlayState* play) {
+    func_80B9F86C(self);
+}
 }

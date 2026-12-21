@@ -1,0 +1,61 @@
+// The class whose vtable address point is 0x63BA7C (header at 0x63BA74): the 0x4C-byte node z_room.cpp's
+// FUN_004dd538 allocates for a room's model (docs/joker_anchors.md); ZARInfo_GetCMBByIndex and 0x59771C build one
+// too. Slot 0 (0x5E1B04) instantiates the CMB model it is given. No assert string names the class.
+#ifndef MM3D_CLASS_0063BA7C_H
+#define MM3D_CLASS_0063BA7C_H
+
+#include "global.h"
+
+extern "C" uint32_t FUN_001d6f7c(void); // 0x1D6F7C: D_006A3A48.unk_04 (src/game/unsorted/global_word_loads.cpp)
+
+// A growable list of 12-byte items; 0x137CF8 pushes one, allocating through FUN_001ccdb4's allocator.
+struct Unk137CF8 {
+    /* 0x00 */ char unk_00[0x20];
+};
+
+// What FUN_00156568 pushes onto Unk1D6F7C's list: a kind and the pointer to release.
+struct Unk156568Node {
+    /* 0x0 */ s32 kind;
+    /* 0x4 */ void* ptr;
+};
+
+// What D_006A3A48.unk_04 points to, as far as the constructor and FUN_00156568 read it.
+struct Unk1D6F7C {
+    /* 0x000 */ char unk_000[0xF0];
+    /* 0x0F0 */ Unk137CF8 list; // FUN_00156568 pushes onto it
+    /* 0x110 */ char unk_110[0x80];
+    /* 0x190 */ u32 unk_190; // copied into each new Unk63BA7C's unk_30
+};
+
+extern "C" {
+void FUN_00137cf8(Unk137CF8* list, Unk156568Node** node); // 0x137CF8: pushes *node
+void FUN_00156568(Unk1D6F7C* self, void* ptr);            // 0x156568
+}
+
+struct Unk63BA7C {
+    Unk63BA7C();                      // 0x140650
+    virtual void vfunc_00(void* cmb); // [0] 0x5E1B04
+
+    /* 0x04 */ u32 unk_04;
+    /* 0x08 */ u32 unk_08;
+    /* 0x0C */ u32 unk_0C;
+    /* 0x10 */ u32 unk_10;
+    /* 0x14 */ u32 unk_14;
+    /* 0x18 */ u32 unk_18;
+    /* 0x1C */ u32 unk_1C;
+    /* 0x20 */ u32 unk_20;
+    /* 0x24 */ u32 unk_24;
+    /* 0x28 */ u32 unk_28;
+    /* 0x2C */ u8 unk_2C;
+    /* 0x2D */ u8 unk_2D; // 1 from the constructor
+    /* 0x2E */ u8 unk_2E;
+    /* 0x30 */ u32 unk_30;
+    /* 0x34 */ u32 unk_34;
+    /* 0x38 */ u32 unk_38;
+    /* 0x3C */ u32 unk_3C;
+    /* 0x40 */ u32 unk_40;
+    /* 0x44 */ u32 unk_44;
+    /* 0x48 */ u32 unk_48;
+}; // size = 0x4C
+
+#endif

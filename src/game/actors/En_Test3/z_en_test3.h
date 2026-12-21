@@ -37,7 +37,8 @@ typedef struct EnTest3 {
     /* 0x12CCA */ s16 bellTimer;
     /* 0x12CCC */ char unk_12CCC[0x1];
     /* 0x12CCD */ s8 csId; // mm's s16
-    /* 0x12CCE */ char unk_12CCE[0x6];
+    /* 0x12CCE */ char unk_12CCE[0x2];
+    /* 0x12CD0 */ Player* link; // mm's link: FUN_002f3c4c returns it for Kafei
     /* 0x12CD4 */ EnTest3ActionFunc mainActionFunc;
     /* 0x12CD8 */ char unk_12CD8[0x20];
     /* 0x12CF8 */ u8 unk_12CF8; // MM3D's: set where mm jumps the time past Sakon's hideout

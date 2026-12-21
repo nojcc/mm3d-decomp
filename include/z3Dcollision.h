@@ -321,6 +321,7 @@ typedef enum ColliderShape {
 
 // What an AT collider's damage is (atDmgInfo.dmgFlags), the N64 game's names.
 #define DMG_DEKU_NUT (1 << 0x00)
+#define DMG_DEKU_STICK (1 << 0x01)
 #define DMG_ZORA_BOOMERANG (1 << 0x04)
 #define DMG_NORMAL_ARROW (1 << 0x05)
 #define DMG_HOOKSHOT (1 << 0x07)

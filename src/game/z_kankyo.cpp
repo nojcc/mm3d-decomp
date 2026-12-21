@@ -8,7 +8,8 @@
  * skyboxConfig is at EnvironmentContext +0x1A and lightConfig at +0x55. The skybox clamp is `> SKYBOX_CONFIG_27`
  * (mm's `>= SKYBOX_CONFIG_MAX` encodes as cmp #28), and day 1 is its own switch case (mm groups it with the default);
  * both are the game's bytes. Environment_StopTime and Environment_StartTime set sEnvIsTimeStopped, byte +0xC of
- * sKankyoData. */
+ * sKankyoData. Environment_IsSceneUpsideDown (0x18DA5C) is mm's, reading PlayState's sceneNum,
+ * with its ret flag returned as the comparison itself (mm's form loads the scene into r1 and presets r0). */
 #include "global.h"
 
 extern "C" {
@@ -139,5 +140,9 @@ void Environment_StopTime(void) {
 
 void Environment_StartTime(void) {
     sKankyoData.isTimeStopped = false;
+}
+
+s32 Environment_IsSceneUpsideDown(PlayState* play) {
+    return (play->sceneNum == SCENE_F41) || (play->sceneNum == SCENE_INISIE_R);
 }
 }

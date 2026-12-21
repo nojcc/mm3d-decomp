@@ -33,8 +33,9 @@ typedef enum EnBigpoType {
 
 typedef struct EnBigpoFireEffect {
     /* 0x00 */ Vec3f pos;
-    /* 0x0C */ char unk_0C[0x1C]; // mm's light and info
-} EnBigpoFireEffect;              // size = 0x28
+    /* 0x0C */ char unk_0C[0x4]; // mm's light
+    /* 0x10 */ LightInfo info;
+} EnBigpoFireEffect; // size = 0x28
 
 typedef struct EnBigpo {
     /* 0x000 */ Actor actor;
@@ -58,7 +59,8 @@ typedef struct EnBigpo {
     /* 0x880 */ Color_RGBA8 drawColor; // mm's mainColor, as DrawMainBigpo draws it (AdjustPoAlpha's is at 0x298)
     /* 0x884 */ char unk_884[0x20];
     /* 0x8A4 */ ColliderCylinder collider;
-    /* 0x8FC */ char unk_8FC[0x44];
+    /* 0x8FC */ char unk_8FC[0x38];
+    /* 0x934 */ void** fireModels[3]; // MM3D's: each points at a fire's model
     /* 0x940 */ EnBigpoFireEffect fires[3];
 } EnBigpo;
 

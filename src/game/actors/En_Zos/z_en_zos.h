@@ -56,14 +56,15 @@ void func_80BBBDE0(EnZos* self, PlayState* play); // 0x519204
 void EnZos_ChangeAnim(EnZos* self, s16 animIndex, u8 animMode, s32 skipIfPlaying, f32 morphFrames); // 0x3EDD14
 void func_80BBC14C(EnZos* self, PlayState* play);                                                   // 0x5195F4
 void func_80BBC070(EnZos* self, PlayState* play);                                                   // 0x282B58
-s32 func_80BBAFFC(EnZos* self, PlayState* play);                                                    // 0x3306A4
-void func_80BBC298(EnZos* self, PlayState* play);                                                   // 0x259498
-void func_80BBC37C(EnZos* self, PlayState* play);                                                   // 0x576AD4
-void func_80BBB4CC(EnZos* self, PlayState* play);                                                   // 0x282190
-void func_80BBB354(EnZos* self, PlayState* play);                                                   // 0x2822B8
-void func_80BBB2C4(EnZos* self, PlayState* play);                                                   // 0x5756C0
-void func_80BBB574(EnZos* self, PlayState* play);                                                   // 0x2AAC08
-void func_80BBBB84(EnZos* self, PlayState* play);                                                   // 0x2CB2A0
+void FUN_003306a0(EnZos* self, PlayState* play);  // 0x3306A0, mm's func_80BBC22C
+s32 func_80BBAFFC(EnZos* self, PlayState* play);  // 0x3306A4
+void func_80BBC298(EnZos* self, PlayState* play); // 0x259498
+void func_80BBC37C(EnZos* self, PlayState* play); // 0x576AD4
+void func_80BBB4CC(EnZos* self, PlayState* play); // 0x282190
+void func_80BBB354(EnZos* self, PlayState* play); // 0x2822B8
+void func_80BBB2C4(EnZos* self, PlayState* play); // 0x5756C0
+void func_80BBB574(EnZos* self, PlayState* play); // 0x2AAC08
+void func_80BBBB84(EnZos* self, PlayState* play); // 0x2CB2A0
 
 #define WEEKEVENTREG_RECEIVED_EVAN_HEART_PIECE PACK_WEEKEVENTREG_FLAG(39, 0x20)
 #define WEEKEVENTREG_41_10 PACK_WEEKEVENTREG_FLAG(41, 0x10)

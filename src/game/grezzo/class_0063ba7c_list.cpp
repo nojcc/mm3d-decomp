@@ -1,0 +1,15 @@
+/* FUN_00156568 (0x156568): when ptr is not NULL, allocates an 8-byte node through FUN_001ccdb4's allocator, stores kind
+ * 2 and ptr in it and pushes it onto the list at +0xF0 of FUN_001d6f7c's object (Unk1D6F7C) through 0x137CF8. The
+ * code at 0x109874 calls it for the object's pointers it clears. Written from the game's code: no zeldaret
+ * counterpart. */
+#include "grezzo/class_0063ba7c.h"
+
+extern "C" void FUN_00156568(Unk1D6F7C* self, void* ptr) {
+    if (ptr != NULL) {
+        Unk156568Node* node = (Unk156568Node*)FUN_001ccdb4()->Alloc(sizeof(Unk156568Node));
+
+        node->kind = 2;
+        node->ptr = ptr;
+        FUN_00137cf8(&self->list, &node);
+    }
+}

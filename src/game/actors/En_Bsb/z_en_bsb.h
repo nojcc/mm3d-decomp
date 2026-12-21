@@ -73,6 +73,7 @@ void func_80C0E1C0(EnBsb* self, PlayState* play);                   // 0x27ADB8
 void func_80C0C86C(EnBsb* self);                                    // 0x46C5A0
 void func_80C0C8EC(EnBsb* self, PlayState* play);                   // 0x379C44
 void func_80C0D27C(EnBsb* self, PlayState* play);                   // 0x2C6F5C
+void func_80C0D384(EnBsb* self, PlayState* play);                   // 0x252068
 s32 func_80C0E9CC(EnBsb* self, PlayState* play);                    // 0x2CCE2C
 void func_80C0D9B4(EnBsb* self, PlayState* play);                   // 0x250E38
 

@@ -37,6 +37,7 @@ struct Unk63AA60 {
     void vfunc_08(s32 index, void* data); // [2] 0x5C4740: a Unk63AC50
     void vfunc_1C(s32 index, void* data); // [7] 0x5C48F0: a Unk63AAC8, or stops the build with 1
     void FUN_005c46bc(s32 reason);        // 0x5C46BC: stops the build
+    void FUN_0012c88c();                  // 0x12C88C: clears every field but unk_1C and the arena's vtable
 
     void* Alloc(u32 size) {
         void* mem = NULL;
@@ -50,17 +51,31 @@ struct Unk63AA60 {
     }
 
     /* 0x00 */ void* vtable;
-    /* 0x04 */ char unk_04[0x20];
+    /* 0x04 */ s32 unk_04;
+    /* 0x08 */ s32 unk_08;
+    /* 0x0C */ s32 unk_0C;
+    /* 0x10 */ s32 unk_10;
+    /* 0x14 */ s32 unk_14;
+    /* 0x18 */ s32 unk_18;
+    /* 0x1C */ char unk_1C[0x4];
+    /* 0x20 */ s32 unk_20;
     /* 0x24 */ Unk63AA60Layout* layout;
-    /* 0x28 */ char unk_28[0x8];
+    /* 0x28 */ s32 unk_28;
+    /* 0x2C */ char unk_2C[0x4]; // an arena's vtable (0x63AA2C); base, capacity and used are its fields
     /* 0x30 */ u8* base;
     /* 0x34 */ u32 capacity;
     /* 0x38 */ u32 used;
-    /* 0x3C */ char unk_3C[0x4];
+    /* 0x3C */ s32 unk_3C;
     /* 0x40 */ u32 totalSize;
-    /* 0x44 */ char unk_44[0x6];
+    /* 0x44 */ s16 unk_44;
+    /* 0x46 */ s16 unk_46;
+    /* 0x48 */ s16 unk_48;
     /* 0x4A */ u8 counting;
     /* 0x4B */ u8 stopped;
+    /* 0x4C */ s32 unk_4C;
+    /* 0x50 */ s32 unk_50;
+    /* 0x54 */ s32 unk_54;
+    /* 0x58 */ s32 unk_58;
 };
 
 #endif

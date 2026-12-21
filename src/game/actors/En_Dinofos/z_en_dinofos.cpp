@@ -23,6 +23,11 @@
  * EnDinofos_SetupCircleAroundPlayer's sidestep timer is mm's (s32)Rand_ZeroFloat(10.0f) + 5 times 3.0f / 2.0f,
  * rounded, the sidestep change is FUN_0046bf8c of animation index 12, and the dodge branch sets playSpeed
  * through FUN_004f7144.
+ * EnDinofos_IntroCutsceneLandAndBreatheFire reads curFrame through FUN_004d19ec, tests frames 38.0f and 55.0f with
+ * FUN_0022dc60 (2/3 step), and keeps the sub camera on the focus for 12 frames (mm's 8). Where mm overrides the light
+ * in SCENE_MITURIN only, MM3D switches on four scenes (11, 15, 9 and 10) when no other Dinolfos has, and counts the
+ * Dinolfos breathing fire in PlayState.unk_CDEC, as EnDinofos_SetupEndBreatheFire does; its
+ * EnDinofos_SetupIntroCutsceneYell is static (MM3D inlines it).
  * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6).
  */
 #include "game/actors/En_Dinofos/z_en_dinofos.h"
@@ -289,6 +294,62 @@ void EnDinofos_IntroCutsceneYell(EnDinofos* self, PlayState* play) {
         self->actor.flags &= ~ACTOR_FLAG_FREEZE_EXCEPTION;
         self->actor.csId = CS_ID_NONE;
         EnDinofos_SetupIdle(self);
+    }
+}
+
+static void EnDinofos_SetupIntroCutsceneYell(EnDinofos* self) {
+    FUN_00515538(&self->skelAnime, EN_DINOFOS_ANIM_CRY, -3.0f);
+    self->actionFunc = EnDinofos_IntroCutsceneYell;
+}
+
+void EnDinofos_IntroCutsceneLandAndBreatheFire(EnDinofos* self, PlayState* play) {
+    Camera* subCam = Play_GetCamera(play, self->subCamId);
+
+    self->cutsceneTimer++;
+    if (self->cutsceneTimer <= 11) {
+        Play_SetCameraAtEye(play, self->subCamId, &self->actor.focus.pos, &subCam->eye);
+    }
+
+    if (FUN_004d19ec(&self->skelAnime) > 35.0f) {
+        if (FUN_0022dc60(&self->skelAnime, 38.0f, 2.0f / 3)) {
+            if (play->unk_CDEC == 0) {
+                switch (play->sceneNum) {
+                    case SCENE_MITURIN:
+                        play->lightSettingOverride = 11;
+                        break;
+                    case SCENE_HAKUGIN:
+                        play->lightSettingOverride = 15;
+                        break;
+                    case SCENE_RANDOM:
+                        play->lightSettingOverride = 9;
+                        break;
+                    case SCENE_LAST_LINK:
+                        play->lightSettingOverride = 10;
+                        break;
+                }
+            }
+            play->unk_CDEC++;
+        }
+
+        Math_Vec3f_StepTo(&subCam->eye, &self->subCamEye, 10.0f);
+        Play_SetCameraAtEye(play, self->subCamId, &self->actor.focus.pos, &subCam->eye);
+        if (FUN_004d19ec(&self->skelAnime) <= 55.0f) {
+            Actor_PlaySfx_Flagged(&self->actor, NA_SE_EN_DODO_J_FIRE);
+        }
+    }
+
+    if (FUN_0022dc60(&self->skelAnime, 55.0f, 2.0f / 3) &&
+        ((play->sceneNum == SCENE_MITURIN) || (play->sceneNum == SCENE_HAKUGIN) || (play->sceneNum == SCENE_RANDOM) ||
+         (play->sceneNum == SCENE_LAST_LINK))) {
+        play->unk_CDEC--;
+        if (play->unk_CDEC <= 0) {
+            play->lightSettingOverride = 0xFF;
+            play->unk_CDEC = 0;
+        }
+    }
+
+    if (SkelAnime_Update(&self->skelAnime)) {
+        EnDinofos_SetupIntroCutsceneYell(self);
     }
 }
 

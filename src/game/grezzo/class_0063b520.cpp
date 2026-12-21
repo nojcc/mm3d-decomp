@@ -14,7 +14,7 @@ Unk63B520::~Unk63B520() {
         }
     }
     for (node = nodes; node != NULL; node = node->next) {
-        node->FUN_001d6f20();
+        FUN_001d6f20(node);
     }
     nodes = NULL;
     unk_005 = 0;

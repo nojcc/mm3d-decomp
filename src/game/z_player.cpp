@@ -11,7 +11,9 @@
  *   FUN_0022b62c its Player_FriendlyLockOnOrParallel.
  * - Player_UpdateHostileLockOn: Grezzo adds a Giant's Mask test; the focus actor is read into a local first, as the
  *   game reads it before the mask test.
- * - func_8083249C (with func_80832444 inlined): the cutscene id is unk_11DCE, tested `>= 0` for mm's `> CS_ID_NONE`. */
+ * - func_8083249C (with func_80832444 inlined): the cutscene id is unk_11DCE, tested `>= 0` for mm's `> CS_ID_NONE`.
+ * - func_80833728: for the player category Grezzo also gives meleeWeaponQuads[index + 2] the damage flags and
+ *   atElemFlags, and the three spheres of unk_CEC the atElemFlags, damage flags and damage, in a loop. */
 #include "global.h"
 
 extern "C" {
@@ -110,6 +112,37 @@ bool func_8083249C(Player* self) {
         return func_80832444(self);
     }
     return true;
+}
+
+void func_80833728(Player* self, s32 index, u32 dmgFlags, s32 damage) {
+    s32 i;
+
+    self->meleeWeaponQuads[index].elem.atDmgInfo.dmgFlags = dmgFlags;
+    self->meleeWeaponQuads[index].elem.atDmgInfo.damage = damage;
+
+    if (dmgFlags == DMG_DEKU_STICK) {
+        self->meleeWeaponQuads[index].elem.atElemFlags = (ATELEM_ON | ATELEM_NEAREST | ATELEM_SFX_WOOD);
+    } else {
+        self->meleeWeaponQuads[index].elem.atElemFlags = (ATELEM_ON | ATELEM_NEAREST);
+    }
+
+    if (self->actor.category == ACTORCAT_PLAYER) {
+        self->meleeWeaponQuads[index + 2].elem.atDmgInfo.dmgFlags = dmgFlags;
+        if (dmgFlags == DMG_DEKU_STICK) {
+            self->meleeWeaponQuads[index + 2].elem.atElemFlags = (ATELEM_ON | ATELEM_NEAREST | ATELEM_SFX_WOOD);
+        } else {
+            self->meleeWeaponQuads[index + 2].elem.atElemFlags = (ATELEM_ON | ATELEM_NEAREST);
+        }
+        for (i = 0; i < 3; i++) {
+            if (dmgFlags == DMG_DEKU_STICK) {
+                self->unk_CEC.elements[i].base.atElemFlags = (ATELEM_ON | ATELEM_NEAREST | ATELEM_SFX_WOOD);
+            } else {
+                self->unk_CEC.elements[i].base.atElemFlags = (ATELEM_ON | ATELEM_NEAREST);
+            }
+            self->unk_CEC.elements[i].base.atDmgInfo.dmgFlags = dmgFlags;
+            self->unk_CEC.elements[i].base.atDmgInfo.damage = damage;
+        }
+    }
 }
 
 #ifdef NON_MATCHING

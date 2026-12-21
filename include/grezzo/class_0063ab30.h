@@ -24,8 +24,12 @@ struct Unk63AB30Child {
 struct Unk63AB30Entry {
     /* 0x00 */ char unk_00[0x10];
     /* 0x10 */ const char* name;
-    /* 0x14 */ char unk_14[0xC];
-    /* 0x20 */ Unk63AB30Child* child;
+    /* 0x14 */ void* unk_14; // FUN_00169e74: kind 0 when set
+    /* 0x18 */ char unk_18[0x8];
+    /* 0x20 */ Unk63AB30Child* child; // kind 1
+    /* 0x24 */ u16 unk_24;            // kind 2 unless 0xFFFF
+    /* 0x26 */ char unk_26[0x2];
+    /* 0x28 */ void* unk_28; // kind 3 when set
 };
 
 struct Unk63AB30Part {

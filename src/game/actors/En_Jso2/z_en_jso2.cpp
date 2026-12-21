@@ -23,6 +23,9 @@
  * EnJso2_SetupSpinBeforeAttack, EnJso2_SetupFallFromTeleport, EnJso2_SetupSlash, EnJso2_SetupSpinAttack,
  * EnJso2_SetupDeathCutscene and EnJso2_SetupBlowUp are static: MM3D inlines them. EnJso2_SetupCirclePlayer is called
  * out of line.
+ * EnJso2_BlowUp (NON_MATCHING) tests each animation's end with FUN_0022dc60, compares the tremble count as > 1 (mm's
+ * >= 2), and has an animation of MM3D's own: the take-out-bomb step spawns the bomb and changes to animation 22, in
+ * which the bomb is held for 15 frames before it is lit; it turns shape.rot.y as mm does.
  */
 #include "game/actors/En_Jso2/z_en_jso2.h"
 
@@ -327,6 +330,54 @@ void EnJso2_Dead(EnJso2* self, PlayState* play) {
         }
     }
 }
+
+#ifdef NON_MATCHING
+// The bomb's position is copied through core registers off the this+0x6400 base the animEndFrame tests use; CopyF32
+// builds a this+0x6500 base instead (35 words off), and plain assignment copies through VFP (8 words off). The
+// CopyF32 form is kept, though further off, because the game's copy goes through core registers as CopyF32's does.
+void EnJso2_BlowUp(EnJso2* self, PlayState* play) {
+    Math_SmoothStepToS(&self->actor.shape.rot.y, self->actor.yawTowardsPlayer, 0xA, 0xFA0, 0x14);
+
+    if ((self->animIndex == EN_JSO2_COLLAPSE) && FUN_0022dc60(&self->skelAnime, self->animEndFrame, 2.0f / 3)) {
+        self->blowUpFrameCounter = 0;
+        EnJso2_ChangeAnim(self, EN_JSO2_TREMBLE);
+    }
+
+    if ((self->animIndex == EN_JSO2_TREMBLE) && FUN_0022dc60(&self->skelAnime, self->animEndFrame, 2.0f / 3)) {
+        self->blowUpFrameCounter++;
+        if (self->blowUpFrameCounter > 1) {
+            self->blowUpFrameCounter = 0;
+            EnJso2_ChangeAnim(self, EN_JSO2_TAKE_OUT_BOMB);
+        }
+    }
+
+    if ((self->animIndex == EN_JSO2_TAKE_OUT_BOMB) && FUN_0022dc60(&self->skelAnime, self->animEndFrame, 2.0f / 3) &&
+        (self->bomb == NULL)) {
+        self->bomb = Actor_SpawnAsChild(&play->actorCtx, &self->actor, play, ACTOR_EN_COL_MAN, self->bombPos.x,
+                                        self->bombPos.y, self->bombPos.z, 0, 0, 0, EN_COL_MAN_GAMEPLAY_BOMB);
+        EnJso2_ChangeAnim(self, EN_JSO2_HOLD_BOMB);
+    }
+
+    if (self->animIndex == EN_JSO2_HOLD_BOMB) {
+        if (self->blowUpFrameCounter < 15) {
+            self->blowUpFrameCounter++;
+        } else if (self->bomb != NULL) {
+            self->bomb->world.rot.z = 1;
+            self->actionFunc = EnJso2_FadeAway;
+            self->isFadingAway = true;
+            return;
+        }
+    }
+
+    if (self->bomb != NULL) {
+        CopyF32(&self->bomb->world.pos.x, &self->bombPos.x);
+        CopyF32(&self->bomb->world.pos.y, &self->bombPos.y);
+        CopyF32(&self->bomb->world.pos.z, &self->bombPos.z);
+    }
+
+    FUN_002130a4(play, &play->colChkCtx, &self->bodyCollider.base);
+}
+#endif
 
 void EnJso2_FadeAway(EnJso2* self, PlayState* play) {
     Math_SmoothStepToS(&self->alpha, 0, 1, 15, 50);

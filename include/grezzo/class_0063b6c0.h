@@ -4,7 +4,7 @@
 #ifndef MM3D_CLASS_0063B6C0_H
 #define MM3D_CLASS_0063B6C0_H
 
-#include "global.h"
+#include "grezzo/class_0063b520.h"
 
 struct Unk63B5E0;
 
@@ -13,15 +13,13 @@ extern "C" {
 void FUN_0060e224(s32 arg0, Unk63B5E0* obj, void* arg2); // 0x60E224
 }
 
-// The pooled object (vtable 0x63B5E0); its slot 0 is the destructor. Slot 2 (0x60E210) passes unk_134, itself and
-// its argument to FUN_0060e224, a tail call armlink's --branchnop made a NOP, as FUN_0060e224 follows it.
-struct Unk63B5E0 {
+// The pooled object (vtable 0x63B5E0), derived from Unk63B520: its constructor (0x5D8DA4) calls that class's
+// (0x5D811C) first. Its destructor only calls that class's, a tail call armlink's --branchnop made a NOP, as that
+// destructor follows it. Slot 2 (0x60E210) passes unk_134, itself and its argument to FUN_0060e224, likewise.
+struct Unk63B5E0 : Unk63B520 {
     virtual ~Unk63B5E0();             // [0] 0x5D81BC, [1] 0
     virtual void vfunc_08(void* arg); // [2] 0x60E210
 
-    /* 0x004 */ char unk_004[0x128];
-    /* 0x12C */ void* unk_12C;
-    /* 0x130 */ char unk_130[0x4];
     /* 0x134 */ s32 unk_134;
 };
 

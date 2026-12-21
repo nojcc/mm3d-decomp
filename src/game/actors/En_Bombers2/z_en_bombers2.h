@@ -11,12 +11,17 @@ extern "C" {
 
 struct EnBombers2;
 
+#define OBJECT_CS_LIMB_MAX 17 // MM3D's limb count
+
 typedef void (*EnBombers2ActionFunc)(struct EnBombers2*, PlayState*);
 
 typedef struct EnBombers2 {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x284 */ char unk_284[0x8DC];
+    /* 0x284 */ SkelJoint jointTable[OBJECT_CS_LIMB_MAX];
+    /* 0x5F8 */ SkelJoint morphTable[OBJECT_CS_LIMB_MAX];
+    /* 0x96C */ ZARInfo* zarInfo;    // MM3D's: the object's archive, for the skeleton
+    /* 0x970 */ char unk_970[0x1F0]; // MM3D's: set up by SkelAnime_SetFaceAnimations from skelAnime
     /* 0xB60 */ EnBombers2ActionFunc actionFunc;
     /* 0xB64 */ char unk_B64[0x14];
     /* 0xB78 */ Vec3f walkTarget;
@@ -34,6 +39,7 @@ typedef struct EnBombers2 {
     /* 0xB9E */ s16 textIdIndex;
     /* 0xBA0 */ s16 correctDigitSlots[5];
     /* 0xBAA */ s16 talkState;
+    /* 0xBAC */ ColliderCylinder collider;
 } EnBombers2;
 
 // mm's EnBombers2Action (z_en_bombers2.c).
@@ -56,16 +62,19 @@ typedef enum EnBombers2Animation {
     /*  7 */ ENBOMBERS2_ANIM_MAX
 } EnBombers2Animation;
 
+#define WEEKEVENTREG_ENTERED_BOMBERS_CODE PACK_WEEKEVENTREG_FLAG(73, 0x80)
 #define WEEKEVENTREG_TALKED_TO_BOMBERS_GUARD PACK_WEEKEVENTREG_FLAG(86, 0x02)
 
-extern u8 sEnBombers2Anims[];     // 0x006241A4, mm's sAnimations, indices
-extern u8 sEnBombers2AnimModes[]; // 0x00671864, mm's sAnimationModes
-extern u16 sEnBombers2TextIds[];  // 0x0067186C, mm's sTextIds
+extern u8 sEnBombers2Anims[];                        // 0x006241A4, mm's sAnimations, indices
+extern u8 sEnBombers2AnimModes[];                    // 0x00671864, mm's sAnimationModes
+extern u16 sEnBombers2TextIds[];                     // 0x0067186C, mm's sTextIds
+extern ColliderCylinderInit sEnBombers2CylinderInit; // 0x0067187C, mm's sCylinderInit
 
 void EnBombers2_ChangeAnim(EnBombers2* self, s32 animIndex, f32 playSpeed); // 0x2F7114
 void EnBombers2_SetupAwaitTalk(EnBombers2* self);                           // 0x30BF40
 void EnBombers2_Talking(EnBombers2* self, PlayState* play);                 // 0x568F44
 void EnBombers2_AwaitTalk(EnBombers2* self, PlayState* play);               // 0x56F0A0
+void EnBombers2_Init(Actor* thisx, PlayState* play);                        // 0x423434
 
 #ifdef __cplusplus
 }

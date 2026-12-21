@@ -1,7 +1,8 @@
 /* armcc 5.04 b82 matched TU. */
 /* The layout builder at vtable 0x63AA60 (include/grezzo/class_0063aa60.h). No assert string names the file, so the
  * name is a placeholder (docs/grezzo_classes.md). No zeldaret counterpart. No key function is defined here, so this
- * file does not emit the vtable. */
+ * file does not emit the vtable. FUN_0012c88c (0x12C88C), written from the game's code, clears the builder's fields
+ * (LayoutManager_Dtor calls it on its builder). */
 #include "grezzo/class_0063aa60.h"
 #include <new>
 
@@ -41,4 +42,30 @@ void Unk63AA60::vfunc_04(s32 arg) {
             FUN_005c46bc(2);
         }
     }
+}
+
+void Unk63AA60::FUN_0012c88c() {
+    unk_04 = 0;
+    unk_08 = 0;
+    unk_0C = 0;
+    unk_10 = 0;
+    unk_14 = 0;
+    unk_18 = 0;
+    unk_20 = 0;
+    layout = NULL;
+    unk_28 = 0;
+    base = NULL;
+    capacity = 0;
+    used = 0;
+    unk_3C = 0;
+    totalSize = 0;
+    unk_44 = 0;
+    unk_46 = 0;
+    unk_48 = 0;
+    counting = 0;
+    stopped = 0;
+    unk_4C = 0;
+    unk_50 = 0;
+    unk_54 = 0;
+    unk_58 = 0;
 }

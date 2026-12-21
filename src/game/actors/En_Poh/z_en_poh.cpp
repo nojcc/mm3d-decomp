@@ -5,7 +5,9 @@
  * and its play speed, 1.5 where mm's is 1. func_80B2CF28 turns while unk_18E is past 13 and lunges at 13 where
  * mm's turns from 10 and lunges at 9, sets unk_18E back to 35 where mm's sets 0x17, and sets the play speed to 3
  * (FUN_004f7144) where mm's sets 2. func_80B2C9B8 bobs at 2/3 of mm's angle step per frame (unk_18D * 2.0f / 3.0f
- * * 0x800 where mm's has unk_18D * 0x800) and restarts unk_18D at 48 where mm's restarts it at 32. */
+ * * 0x800 where mm's has unk_18D * 0x800) and restarts unk_18D at 48 where mm's restarts it at 32.
+ * func_80B2F37C (NON_MATCHING) draws MM3D's models: the lantern's light glow then model at modelMtx, or the soul
+ * model at a copy of modelMtx turned to face the camera (an inlined three-row Y rotation, as EnPametfrog_Draw's). */
 #include "game/actors/En_Poh/z_en_poh.h"
 
 extern "C" {
@@ -712,4 +714,42 @@ void func_80B2F328(Actor* thisx, PlayState* play) {
 
     func_80B2E8E0(self);
 }
+
+#ifdef NON_MATCHING
+// 30 words off: the game puts sp7C at sp+0x14 and the inlined func_80B2C910's Vec3f at sp+0x20, sharing it with the
+// matrix; ours puts them 8 bytes lower, and keeps the active camera in r3 where the game reuses r0.
+void func_80B2F37C(Actor* thisx, PlayState* play) {
+    EnPoh* self = (EnPoh*)thisx;
+    Vec3f sp7C;
+
+    if (self->actionFunc == func_80B2DD2C) {
+        func_80B2C910(&sp7C, play);
+        FUN_0032d59c(&self->lightInfo, self->actor.world.pos.x + sp7C.x, self->actor.world.pos.y + sp7C.y,
+                     self->actor.world.pos.z + sp7C.z, self->unk_198, self->unk_199, self->unk_19A, 200, 8);
+        FUN_001fe898(self->model, &self->actor.modelMtx);
+        FUN_0020a898(self->model, 0);
+    } else {
+        MtxF mtx;
+        f32 angle;
+        f32 sin;
+        f32 cos;
+        f32 temp;
+        s32 i;
+
+        FUN_001fe8a0(&mtx, &self->actor.modelMtx);
+        angle = BINANG_TO_RAD(Camera_GetCamDirYaw(GET_ACTIVE_CAM(play)) + 0x8000);
+        if (angle != 0.0f) {
+            sin = sinf(angle);
+            cos = cosf(angle);
+            for (i = 0; i < 3; i++) {
+                temp = mtx.mf[i][0];
+                mtx.mf[i][0] = (temp * cos) - (mtx.mf[i][2] * sin);
+                mtx.mf[i][2] = (temp * sin) + (mtx.mf[i][2] * cos);
+            }
+        }
+        FUN_001fe898(self->lantern, &mtx);
+        FUN_0020a898(self->lantern, 1);
+    }
+}
+#endif
 }

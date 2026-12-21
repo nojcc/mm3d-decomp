@@ -79,6 +79,7 @@ typedef enum PlayerMask {
 #define PLAYER_IA_NONE 0
 #define PLAYER_IA_SWORD_TWO_HANDED 6
 #define PLAYER_IA_DEKU_STICK 7
+#define PLAYER_IA_HOOKSHOT 13
 // mm's PLAYER_IA_LETTER_TO_KAFEI (0x2D) and PLAYER_IA_LETTER_MAMA (0x33), two higher.
 #define PLAYER_IA_LETTER_TO_KAFEI 0x2F
 #define PLAYER_IA_LETTER_MAMA 0x35
@@ -152,9 +153,11 @@ typedef struct PlayerOverrideInputEntry {
 
 #define PLAYER_BOOTS_ZORA_UNDERWATER 5 // Player.currentBoots; from zeldaret/mm's PlayerBoots
 #define PLAYER_STATE2_1 (1 << 0)
+#define PLAYER_STATE2_8 (1 << 3)
 #define PLAYER_STATE2_10 (1 << 4)
 #define PLAYER_STATE2_40 (1 << 6)
 #define PLAYER_STATE2_80 (1 << 7)
+#define PLAYER_STATE2_LOCK_ON_WITH_SWITCH (1 << 13)
 #define PLAYER_STATE2_40000 (1 << 18)
 #define PLAYER_STATE2_USING_OCARINA (1 << 27)
 #define PLAYER_STATE2_20000000 (1 << 29)
@@ -258,10 +261,15 @@ typedef struct Player {
         s16 haltActorsDuringCsAction; // Player_SetCsActionWithHaltedActors
     } cv;
     /* 0x954 */ char unk_954[0x68];
-    /* 0x9BC */ ColliderCylinder cylinder; // EnWallmas_Drop reads dim.height
-    /* 0xA14 */ char unk_A14[0x3E8];
+    /* 0x9BC */ ColliderCylinder cylinder;        // EnWallmas_Drop reads dim.height
+    /* 0xA14 */ ColliderQuad meleeWeaponQuads[4]; // MM3D's 2 and 3 copy 0 and 1 for the player alone
+    /* 0xC14 */ char unk_C14[0xD8];
+    /* 0xCEC */ ColliderJntSph unk_CEC; // three spheres that take the melee weapon's damage too
+    /* 0xD0C */ char unk_D0C[0xF0];
     /* 0xDFC */ Actor* focusActor; // the actor locked on to
-    /* 0xE00 */ char unk_E00[0x10FAC];
+    /* 0xE00 */ char unk_E00[0x14];
+    /* 0xE14 */ void (*actionFunc)(struct Player* self, struct PlayState* play);
+    /* 0xE18 */ char unk_E18[0x10F94];
     /* 0x11DAC */ PlayerAgeProperties* ageProperties;
     /* 0x11DB0 */ u32 stateFlags1; // PLAYER_STATE1_*
     /* 0x11DB4 */ u32 stateFlags2; // PLAYER_STATE2_*
@@ -270,7 +278,7 @@ typedef struct Player {
     /* 0x11DC8 */ Actor* tatlActor;
     /* 0x11DCC */ s16 tatlTextId;
     /* 0x11DCE */ s8 unk_11DCE; // MM3D's: a cutscene id set with tatlTextId (CS_ID_GLOBAL_TALK when unset; EnYb_Update)
-    /* 0x11DCF */ u8 exchangeItemAction; // PLAYER_IA_*: the item being shown
+    /* 0x11DCF */ s8 exchangeItemAction; // PLAYER_IA_*: the item being shown
     /* 0x11DD0 */ Actor* talkActor;      // mm's talkActor: the actor the player talks to
     /* 0x11DD4 */ char unk_11DD4[0x4];
     /* 0x11DD8 */ Actor* ocarinaInteractionActor;
@@ -322,7 +330,13 @@ typedef struct Player {
     /* 0x1205D */ char unk_1205D[0x3];
     /* 0x12060 */ char unk_12060[0x95C];
     /* 0x129BC */ u32 lookFlags; // PLAYER_LOOK_* (PLAYER_LOOK_FLAGS)
-    /* 0x129C0 */ char unk_129C0[0x22C];
+    /* 0x129C0 */ char unk_129C0[0x10];
+    /* 0x129D0 */ u8* unk_129D0; // FUN_001e0eb0 tests its first byte's bit 3
+    /* 0x129D4 */ char unk_129D4[0x116];
+    /* 0x12AEA */ s16 unk_12AEA; // an actor id; FUN_0059c4f0 resets it to -1 when it matches
+    /* 0x12AEC */ char unk_12AEC[0x1];
+    /* 0x12AED */ u8 unk_12AED; // flags FUN_00231fc8 ORs in (8 from the cutscene manager)
+    /* 0x12AEE */ char unk_12AEE[0xFE];
     // mm's (PLAYER_BODYPART_MAX of them); FUN_0022323c returns one. Only 17 fit before EnTest3's own fields at 0x12CB8,
     // and Goht's flashes pick one of 17 where mm picks one of 18.
     /* 0x12BEC */ Vec3f bodyPartsPos[PLAYER_BODYPART_MAX - 1];

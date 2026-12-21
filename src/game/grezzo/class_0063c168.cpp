@@ -5,8 +5,12 @@
 #include "grezzo/class_0063c168.h"
 
 // Its own slot 3 (0x5FD854) only calls the base's slot 3, and armlink turned that tail call into a NOP because the
-// base's function comes next, so it is a pad row that cannot hold C; the destructor calls the base's directly.
+// base's function comes next; the destructor calls the base's directly.
 Unk63C168::~Unk63C168() {
+    Unk63C814::vfunc_0C();
+}
+
+void Unk63C168::vfunc_0C() {
     Unk63C814::vfunc_0C();
 }
 

@@ -11,10 +11,15 @@ void FUN_001b4e50(void* link); // 0x1B4E50
 }
 
 // What the class keeps at 0x2AF4: the link, read through an inline getter (the game takes the holder's address, then
-// loads).
+// loads); FUN_001b4e50 clears it through Release, again from the holder's address.
 struct Unk63B2ACLinkHolder {
     void* Get() {
         return link;
+    }
+    void Release(void* other) {
+        if (link == other) {
+            link = NULL;
+        }
     }
 
     /* 0x00 */ void* link;

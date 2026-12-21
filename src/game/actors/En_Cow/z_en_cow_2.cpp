@@ -8,8 +8,7 @@
 
 extern "C" {
 
-void FUN_0059c4f0(Player* player, s16 actorId); // 0x59C4F0
-void EnCow_Idle(EnCow* self, PlayState* play);  // 0x588774
+void EnCow_Idle(EnCow* self, PlayState* play); // 0x588774
 
 void EnCow_TalkEnd(EnCow* self, PlayState* play) {
     if (Message_GetState(&play->msgCtx) == TEXT_STATE_EVENT) {

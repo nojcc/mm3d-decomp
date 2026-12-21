@@ -40,10 +40,14 @@ typedef struct CutsceneContext {
     /* 0x022 */ char unk_022[0x1E];
     /* 0x040 */ CsCmdActorCue* playerCue;
     /* 0x044 */ CsCmdActorCue* actorCues[10]; // one per cue channel; the count is the N64 game's
-    /* 0x06C */ char unk_06C[0x1F4];
+    /* 0x06C */ char unk_06C[0x30];
+    /* 0x09C */ struct CsColorTarget* unk_09C; // FUN_0059dc18 sets the color at its +0x170
+    /* 0x0A0 */ char unk_0A0[0x1C0];
     /* 0x260 */ void* script;
     /* 0x264 */ uint8_t state; // CutsceneState: CS_STATE_RUN (2) while a script runs
-    /* 0x265 */ char unk_265[0x3];
+    /* 0x265 */ char unk_265[0x1];
+    /* 0x266 */ uint8_t unk_266; // MM3D's: FUN_00515af4 tests it while no cutscene runs
+    /* 0x267 */ char unk_267[0x1];
     /* 0x268 */ uint16_t scriptIndex; // the N64 game's csCtx.scriptIndex (EnHg_Wait)
     /* 0x26A */ char unk_26A[0x2];
     /* 0x26C */ float timer; // stepped to 1.0f by 0.1f while a cutscene starts (Cutscene_StepTimer)
@@ -83,29 +87,32 @@ typedef struct CsCmdText {
 // (0x1AD620) steps an interpolator for the eye and one for at through the command's points, a
 // group of points (a shot) at a time.
 typedef struct {
-    /* 0x00 */ char unk_00[0x4];
-    /* 0x04 */ int16_t curFrame;
-    /* 0x06 */ int16_t waypoint;   // in the group
-    /* 0x08 */ int16_t groupCount; // the group's points
-    /* 0x0A */ int16_t numEntries;
-    /* 0x0C */ uint8_t group; // the group's first point
-    /* 0x0D */ uint8_t type;  // the group's interpolation; CS_CAM_GROUP_PENDING until it is read
-    /* 0x0E */ char unk_0E[0xBA];
-} CutsceneCameraInterp; // size = 0xC8
+    /* 0x00 */ char unk_00[0x24];
+    /* 0x24 */ int16_t curFrame;
+    /* 0x26 */ int16_t waypoint;   // in the group
+    /* 0x28 */ int16_t groupCount; // the group's points
+    /* 0x2A */ int16_t numEntries;
+    /* 0x2C */ uint8_t group; // the group's first point
+    /* 0x2D */ uint8_t type;  // the group's interpolation; CS_CAM_GROUP_PENDING until it is read
+    /* 0x2E */ char unk_2E[0x9A];
+} CutsceneCameraInterp; // size = 0xC8 (mm's is 0x30)
 
 #define CS_CAM_GROUP_PENDING 8
 
 typedef struct {
-    /* 0x00 */ int16_t splineIndex;
-    /* 0x02 */ int16_t cmdIndex; // the next spline's offset in the command's data
-    /* 0x04 */ int16_t splineNeedsInit;
-    /* 0x06 */ int16_t state;
-    /* 0x08 */ int16_t nextSplineTimer;
-    /* 0x0A */ int16_t updateSplineTimer;
-    /* 0x0C */ int16_t duration;
-    /* 0x0E */ char unk_0E[0x22];
-    /* 0x30 */ CutsceneCameraInterp eyeInterp;
-    /* 0xF8 */ CutsceneCameraInterp atInterp;
+    /* 0x000 */ int16_t splineIndex;
+    /* 0x002 */ int16_t cmdIndex; // the next spline's offset in the command's data
+    /* 0x004 */ int16_t splineNeedsInit;
+    /* 0x006 */ int16_t state;
+    /* 0x008 */ int16_t nextSplineTimer;
+    /* 0x00A */ int16_t updateSplineTimer;
+    /* 0x00C */ int16_t duration;
+    /* 0x00E */ char unk_00E[0x2];
+    /* 0x010 */ CutsceneCameraInterp eyeInterp;
+    /* 0x0D8 */ CutsceneCameraInterp atInterp;
+    /* 0x1A0 */ char unk_1A0[0xC];
+    /* 0x1AC */ struct Camera* camera;
+    /* 0x1B0 */ char unk_1B0[0x10];
 } CutsceneCamera; // size = 0x1C0 (at least)
 
 extern CutsceneCamera sCutsceneCameraInfo; // 0x0078A8A4

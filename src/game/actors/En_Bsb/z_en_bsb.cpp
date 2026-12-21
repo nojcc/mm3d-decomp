@@ -4,7 +4,8 @@
  * Function bodies as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's EnBsb_ChangeAnim,
  * which takes mm's -2.0f morph frames as an argument. func_80C0CB3C inlines func_80C0CCCC (static);
  * func_80C0E9CC compares the cue's id with cueId the other way round. func_80C0D27C thaws at 90 frames where mm
- * thaws at 60 (x3/2). */
+ * thaws at 60 (x3/2). func_80C0D384 tests the animation's end with FUN_0022dc60 where mm compares curFrame with
+ * animEndFrame. */
 #include "game/actors/En_Bsb/z_en_bsb.h"
 
 extern "C" {
@@ -114,6 +115,12 @@ void func_80C0D27C(EnBsb* self, PlayState* play) {
     }
 
     if (self->unk_0294 == 0) {
+        func_80C0C86C(self);
+    }
+}
+
+void func_80C0D384(EnBsb* self, PlayState* play) {
+    if (FUN_0022dc60(&self->skelAnime, self->animEndFrame, 2.0f / 3.0f)) {
         func_80C0C86C(self);
     }
 }

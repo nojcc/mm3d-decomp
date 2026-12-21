@@ -1,7 +1,8 @@
 /* armcc 5.04 b82 matched TU. */
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0), commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69,
  * src/code/z_en_item00.c. Function bodies as mm's but for `this`, which is `self` in C++, and what is noted below.
- * D_801AE194 is this file's data, placed at its address (symbols/data.csv); MM3D's table holds mm's values.
+ * D_801AE194 and D_801AE214 are this file's data, placed at their addresses (symbols/data.csv); MM3D's tables hold
+ * mm's values.
  * func_800A640C tests actor.params < ITEM00_RECOVERY_HEART where mm tests <= ITEM00_RUPEE_RED (the same values), and
  * turns shape.rot.y by 0x280 a frame, mm's 0x3C0 scaled for 30 frames a second.
  */
@@ -25,6 +26,16 @@ s32 func_800A8150(s32 index) {
     }
 
     return D_801AE194[index];
+}
+
+u8 D_801AE214[32] = { 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
+
+s32 func_800A817C(s32 index) {
+    if ((index < 0) || (index >= ARRAY_COUNT(D_801AE214))) {
+        return 0;
+    }
+
+    return D_801AE214[index];
 }
 
 bool Item_CanDropBigFairy(PlayState* play, s32 index, s32 collectibleFlag) {

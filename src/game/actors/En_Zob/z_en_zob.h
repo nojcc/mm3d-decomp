@@ -47,6 +47,7 @@ typedef struct EnZob {
 void func_80BA00BC(EnZob* self, PlayState* play); // 0x25A764
 void func_80B9FD24(EnZob* self, PlayState* play); // 0x30E58C
 void func_80B9F86C(EnZob* self);                  // 0x2EE9F0
+void FUN_002ee9ec(EnZob* self, PlayState* play);  // 0x2EE9EC, mm's func_80BA09E0
 void FUN_00259368(EnZob* self, PlayState* play);  // 0x259368, mm's func_80BA0C14
 void FUN_00576a18(EnZob* self, PlayState* play);  // 0x576A18, mm's func_80BA0CF4
 void func_80BA005C(EnZob* self, PlayState* play); // 0x25E9AC

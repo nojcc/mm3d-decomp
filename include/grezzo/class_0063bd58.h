@@ -8,6 +8,9 @@
 
 struct Unk63BD58 : Unk63BC9C {
     virtual ~Unk63BD58();                                     // [0] 0x5EAEC4, [1] 0 (--vfe removed the deleting one)
+    virtual void vfunc_2C();                                  // [11] 0x5E8B78: Unk63BC9C's, a tail call
+    virtual void vfunc_30();                                  // [12] 0x5E8B60: Unk63BC9C's, a tail call
+    virtual void vfunc_34();                                  // [13] 0x5E8754: Unk63BC9C's, a tail call
     virtual void vfunc_3C(void* arg1, void* arg2, s32 level); // [15] 0x5EE568: updates the parts, then level * 6
 
     /* 0x24C */ char unk_24C[0x14C];

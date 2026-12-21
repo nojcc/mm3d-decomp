@@ -7,14 +7,19 @@
 
 // What the class keeps a list of at +0x130, linked through +0x1AC.
 struct Unk63B520Node {
-    void FUN_001d6f20(); // 0x1D6F20
     void FUN_001d6f38(); // 0x1D6F38
 
     /* 0x000 */ char unk_000[0x135];
     /* 0x135 */ u8 unk_135;
-    /* 0x136 */ char unk_136[0x76];
+    /* 0x136 */ char unk_136[0x6A];
+    /* 0x1A0 */ void* unk_1A0; // cleared with unk_1A4 by FUN_001d6f20
+    /* 0x1A4 */ void* unk_1A4;
+    /* 0x1A8 */ char unk_1A8[0x4];
     /* 0x1AC */ Unk63B520Node* next;
 };
+
+// A free function, not a method: it tests the node for NULL, which armcc drops from a method's `this`.
+extern "C" void FUN_001d6f20(Unk63B520Node* node); // 0x1D6F20
 
 struct Unk63B520 {
     // [0] 0x5D81C0, [1] 0: calls 0x1D6AEC, then 0x1D6F38 on each node whose byte at +0x135 is set and 0x1D6F20 on
@@ -24,7 +29,8 @@ struct Unk63B520 {
 
     /* 0x004 */ u8 unk_004;
     /* 0x005 */ u8 unk_005;
-    /* 0x006 */ char unk_006[0x12A];
+    /* 0x006 */ char unk_006[0x126];
+    /* 0x12C */ void* unk_12C; // set by Unk63B6C0::Create for the derived Unk63B5E0
     /* 0x130 */ Unk63B520Node* nodes;
 };
 

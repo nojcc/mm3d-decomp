@@ -27,7 +27,7 @@
  * MM3D inlines it. It sets the smaller Eeno's target scale right after the larger one's (mm sets it last), and
  * EnSnowman_Combine compares the other Eeno's scale.x as greater than its own (mm: its own as less) and sets
  * eenoScale right after Actor_SetScale (mm: before EnSnowman_SetupMoveSnowPile). EnSnowman_Kill falls through to
- * Actor_Kill in the game (its tail branch made a NOP); the function table has that NOP as padding, so it is not in C.
+ * Actor_Kill in the game (its tail branch made a NOP); it is in z_en_snowman_2.cpp.
  */
 #include "game/actors/En_Snowman/z_en_snowman.h"
 

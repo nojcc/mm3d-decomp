@@ -9,7 +9,8 @@
  * unchanged; FrameAdvance_IsEnabled tests the u16 at PlayState +0xAAC (unk_0AAC) where mm tests frameAdvCtx.enabled.
  * Play_SetMotionBlurAlpha adds 20 to the alpha and caps it at 255 in an s32 (MM3D's; the compare is signed), and
  * Play_EnableMotionBlur sets the alpha through it (inlined) where mm stores it directly; Play_DisableMotionBlur and
- * Play_GetActorCsCamSetting are unchanged.
+ * Play_GetActorCsCamSetting are unchanged. Play_SaveCycleSceneFlags is mm's, with Play_GetOriginalSceneId inlined
+ * into it; gCommonData.cycleSceneFlags is at 0x13764 of CommonData (include/z3Dsave.h).
  */
 #include "global.h"
 
@@ -47,6 +48,22 @@ s16 Play_GetOriginalSceneId(s16 sceneId) {
     }
 
     return sceneId;
+}
+
+void Play_SaveCycleSceneFlags(PlayState* self) {
+    CycleSceneFlags* cycleSceneFlags;
+
+    cycleSceneFlags = &gCommonData.cycleSceneFlags[Play_GetOriginalSceneId(self->sceneNum)];
+    cycleSceneFlags->chest = self->actorCtx.sceneFlags.chest;
+    cycleSceneFlags->switch0 = self->actorCtx.sceneFlags.switches[0];
+    cycleSceneFlags->switch1 = self->actorCtx.sceneFlags.switches[1];
+
+    if (self->sceneNum == SCENE_INISIE_R) {
+        cycleSceneFlags = &gCommonData.cycleSceneFlags[self->sceneNum];
+    }
+
+    cycleSceneFlags->collectible = self->actorCtx.sceneFlags.collectible[0];
+    cycleSceneFlags->clearedRoom = self->actorCtx.sceneFlags.clearedRoom;
 }
 
 #ifdef NON_MATCHING

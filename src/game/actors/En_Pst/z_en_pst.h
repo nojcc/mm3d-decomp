@@ -69,8 +69,6 @@ extern MsgScript D_00681AA4[];                  // 0x00681AA4: one of mm's msg s
 s32 EnPst_ChooseBehaviour(Actor* thisx, PlayState* play); // 0x2968D8
 void EnPst_FollowSchedule(EnPst* self, PlayState* play);  // 0x3B5240
 void EnPst_Talk(EnPst* self, PlayState* play);            // 0x52F0A0
-// MM3D only: clears the player's s16 at 0x12AEA when it holds actorId.
-void FUN_0059c4f0(Player* player, s16 actorId); // 0x59C4F0
 
 #ifdef __cplusplus
 }

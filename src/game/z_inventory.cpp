@@ -3,7 +3,8 @@
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/code/z_inventory.c, with MM3D's own inventory accessors
  * (Inventory_GetSlotItem, FUN_0023d784, FUN_002105d4, Inventory_SetAmmo, Inventory_GetAmmo and FUN_001dae18), which the
  * game calls out of line. MM3D differences: Inventory_DeleteEquipment tests and clears the shield with the mask 0xF0 as
- * a constant. */
+ * a constant. Inventory_GetBtnBItem: Grezzo adds a case: with SaveData.unk_0000 at 20, B's do action 38 gives 77 and
+ * any other gives ITEM_NONE. */
 #include "global.h"
 
 extern "C" {
@@ -80,6 +81,26 @@ s16 Inventory_GetSkullTokenCount(s16 sceneIndex) {
         return (gCommonData.save.skullTokenCount & 0xFFFF0000) >> 0x10;
     } else {
         return gCommonData.save.skullTokenCount & 0xFFFF;
+    }
+}
+
+s32 Inventory_GetBtnBItem(PlayState* play) {
+    if (gCommonData.buttonStatus[EQUIP_BUTTON_B] == BUTTON_DISABLED) {
+        return ITEM_NONE;
+    } else if (gCommonData.save.bButtonStatus == BUTTON_DISABLED) {
+        return ITEM_NONE;
+    } else if (BUTTON_ITEM_EQUIP(CUR_FORM, EQUIP_BUTTON_B) == ITEM_NONE) {
+        if (play->bButtonPlayerDoActionActive && (play->bButtonPlayerDoAction != 0)) {
+            if (gCommonData.save.unk_0000 != 20) {
+                return play->bButtonPlayerDoAction;
+            }
+            if (play->bButtonPlayerDoAction == 38) {
+                return 77;
+            }
+        }
+        return ITEM_NONE;
+    } else {
+        return BUTTON_ITEM_EQUIP(CUR_FORM, EQUIP_BUTTON_B);
     }
 }
 }

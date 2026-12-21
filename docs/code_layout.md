@@ -9,7 +9,7 @@
 | | |
 |---|---|
 | `.text` | `0x00100000`-`0x0061d000` (5361664 bytes) |
-| Functions | 17573 (17319 ARM, 254 Thumb), 5361644 bytes |
+| Functions | 17574 (17320 ARM, 254 Thumb), 5361644 bytes |
 | Source files named by location strings | 106 |
 | Files with an anchored function | 106 |
 
@@ -30,7 +30,7 @@ end buckets addresses only to help plan where to look.
 |---|---|---|---|---|
 | anchored | loads a location string naming the file | 155 | 0.88% | 108652 |
 | helper | called by anchored functions of exactly one file (ARM calls only) | 437 | 2.49% | 86956 |
-| unknown | no evidence | 16981 | 96.63% | 5166036 |
+| unknown | no evidence | 16982 | 96.63% | 5166036 |
 
 Callers of anchored functions are not counted: shared code such as the archive reader is
 called from everywhere, and would be credited to whichever file happened to call it.
@@ -123,7 +123,7 @@ called from everywhere, and would be credited to whichever file happened to call
 | `0x005a0000`-`0x005b0000` | 236 | 3 | `actor_util.cpp` (1), `MenuOptionState.cpp` (1), `MenuScheduleState.cpp` (1) |
 | `0x005b0000`-`0x005c0000` | 195 | 3 | `MenuFileSelecterState.cpp` (2), `MenuScheduleState.cpp` (1) |
 | `0x005c0000`-`0x005d0000` | 293 | 5 | `LayoutClass.cpp` (2), `Package.cpp` (2), `Project.cpp` (1) |
-| `0x005d0000`-`0x005e0000` | 359 | 0 | none |
+| `0x005d0000`-`0x005e0000` | 360 | 0 | none |
 | `0x005e0000`-`0x005f0000` | 344 | 4 | `ActorMultiEffect.cpp` (2), `MajoraEffect.cpp` (2) |
 | `0x005f0000`-`0x00600000` | 393 | 3 | `MoviePlayer.cpp` (2), `TextSprite.cpp` (1) |
 | `0x00600000`-`0x00610000` | 565 | 2 | `ExtraPadCheckDialog.cpp` (1), `TbdRes.cpp` (1) |

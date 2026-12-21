@@ -36,7 +36,8 @@ typedef struct ScheduleAlarm {
 } ScheduleAlarm;              // size = 0x4
 
 typedef struct SaveData {
-    /* 0x0000 */ char unk_0000[0x4];
+    /* 0x0000 */ uint8_t unk_0000; // Inventory_GetBtnBItem tests it for 20
+    /* 0x0001 */ char unk_0001[0x3];
     /* 0x0004 */ int32_t isNight;         // a word: MsgEvent_CheckDay loads it whole
     /* 0x0008 */ int32_t timeSpeedOffset; // added to R_TIME_SPEED (Environment_GetTimeSpeed)
     /* 0x000C */ int32_t day;
@@ -47,9 +48,9 @@ typedef struct SaveData {
     /* 0x001C */ int16_t rupeeAccumulator; // mm's gSaveContext.rupeeAccumulator (Rupees_ChangeBy)
     /* 0x001E */ uint8_t playerForm;       // PLAYER_FORM_*
     /* 0x001F */ char unk_001F[0x2];
-    /* 0x0021 */ uint8_t stoneSetFlag; // the N64 game's gSaveContext.unk_1014, "stone_set_flag"
-    /* 0x0022 */ char unk_0022[0x1];
-    /* 0x0023 */ uint8_t eventInf[8]; // the N64 game's gSaveContext.eventInf, "event_inf" (MsgEvent_SetEventInf)
+    /* 0x0021 */ uint8_t stoneSetFlag;  // the N64 game's gSaveContext.unk_1014, "stone_set_flag"
+    /* 0x0022 */ uint8_t bButtonStatus; // mm's gSaveContext.bButtonStatus: BUTTON_DISABLED hides B's item
+    /* 0x0023 */ uint8_t eventInf[8];   // the N64 game's gSaveContext.eventInf, "event_inf" (MsgEvent_SetEventInf)
     /* 0x002B */ char unk_002B[0x107];
     /* 0x0132 */ int16_t healthCapacity; // 0x10 a heart
     /* 0x0134 */ int16_t health;
@@ -59,7 +60,11 @@ typedef struct SaveData {
     /* 0x013A */ char unk_013A[0x4];
     /* 0x013E */ uint8_t magicAcquired;       // the meter is drawn
     /* 0x013F */ uint8_t doubleMagicAcquired; // the meter is twice as long
-    /* 0x0140 */ char unk_0140[0xA];
+    /* 0x0140 */ char unk_0140[0x2];
+    /* 0x0142 */ uint8_t owlWarpId; // mm's saveInfo.playerData.owlWarpId; 0xFF none (Sram_ActivateOwl)
+    /* 0x0143 */ char unk_0143[0x1];
+    /* 0x0144 */ uint16_t owlActivationFlags; // mm's saveInfo.playerData.owlActivationFlags, a bit by owl warp
+    /* 0x0146 */ char unk_0146[0x4];
     /* 0x014A */ EquipmentData equipment;
     /* 0x0174 */ uint8_t items[24]; // by slot; the mask slots follow
     /* 0x018C */ uint8_t masks[24];
@@ -136,6 +141,15 @@ typedef struct SaveData {
 #define REGION_MAP_COUNT 6
 
 // Where and how the player comes back into a scene (docs/save.md, "Respawn").
+// mm's CycleSceneFlags (include/z64save.h): the scene flags kept until the cycle resets.
+typedef struct CycleSceneFlags {
+    /* 0x00 */ uint32_t chest;
+    /* 0x04 */ uint32_t switch0;
+    /* 0x08 */ uint32_t switch1;
+    /* 0x0C */ uint32_t clearedRoom;
+    /* 0x10 */ uint32_t collectible;
+} CycleSceneFlags; // size = 0x14
+
 typedef struct RespawnData {
     /* 0x00 */ float pos[3];
     /* 0x0C */ int16_t yaw;
@@ -200,13 +214,14 @@ typedef struct CommonData {
     /* 0x00000 */ char unk_00000[0x8]; // start and scene
     /* 0x00008 */ SaveData save;
     /* 0x01A90 */ char unk_01A90[0x1A88];
-    /* 0x03518 */ int32_t entrance;        // the scene's entrance in play; on load, where the file starts
-    /* 0x0351C */ uint16_t statueEntrance; // where a statue save loads (docs/save.md)
-    /* 0x0351E */ uint8_t statueSave;      // the file was saved at a statue: its load resumes the cycle
-    /* 0x0351F */ uint8_t targetHold;      // the L-Targeting option: 1 Hold, 0 Switch (docs/ui.md "Options")
-    /* 0x03520 */ uint8_t motionOff;       // the Motion Controls option: 0 is on (docs/motion.md)
-    /* 0x03521 */ uint8_t circlePadPro;    // the Circle Pad Pro option: 1 Use; 0 also turns the free camera off
-    /* 0x03522 */ char unk_03522[0x2];
+    /* 0x03518 */ int32_t entrance;          // the scene's entrance in play; on load, where the file starts
+    /* 0x0351C */ uint16_t statueEntrance;   // where a statue save loads (docs/save.md)
+    /* 0x0351E */ uint8_t statueSave;        // the file was saved at a statue: its load resumes the cycle
+    /* 0x0351F */ uint8_t targetHold;        // the L-Targeting option: 1 Hold, 0 Switch (docs/ui.md "Options")
+    /* 0x03520 */ uint8_t motionOff;         // the Motion Controls option: 0 is on (docs/motion.md)
+    /* 0x03521 */ uint8_t circlePadPro;      // the Circle Pad Pro option: 1 Use; 0 also turns the free camera off
+    /* 0x03522 */ uint8_t unk_03522;         // FUN_001b2a54 sets it with unk_03523 unless the value is 3
+    /* 0x03523 */ uint8_t unk_03523;         // an option byte: FUN_001b2558 tests it for 3
     /* 0x03524 */ uint8_t firstPersonInvert; // the First-Person Camera option: CAMERA_INVERT_*
     /* 0x03525 */ char unk_03525[0x7];
     /* 0x0352C */ uint8_t swimInvert;       // the Swimming Controls option: 1 inverts up and down
@@ -236,7 +251,11 @@ typedef struct CommonData {
     /* 0x0369E */ uint16_t nextCutsceneIndex; // the N64 game's gSaveContext.nextCutsceneIndex (DmTag)
     /* 0x036A0 */ char unk_036A0[0x4];
     /* 0x036A4 */ uint8_t masksGivenOnMoon[27]; // mm's gSaveContext.masksGivenOnMoon, 3 bytes a child
-    /* 0x036BF */ char unk_036BF[0xFF5D];
+    /* 0x036BF */ char unk_036BF[0x1];
+    /* 0x036C0 */ uint8_t screenScaleFlag; // mm's gSaveContext.screenScaleFlag
+    /* 0x036C1 */ char unk_036C1[0x3];
+    /* 0x036C4 */ float screenScale; // mm's gSaveContext.screenScale
+    /* 0x036C8 */ char unk_036C8[0xFF54];
     /* 0x1361C */ int32_t setup;       // 1 on the title screen, 0 in play
     /* 0x13620 */ int32_t sceneLayer;  // the N64 game's gSaveContext.sceneLayer
     /* 0x13624 */ int32_t respawnFlag; // n > 0: the next scene load starts from respawn[n - 1], then it is 0
@@ -254,7 +273,8 @@ typedef struct CommonData {
     /* 0x13756 */ char unk_13756[0x7];
     /* 0x1375D */ uint8_t cutsceneTrigger; // the N64 game's gSaveContext.cutsceneTrigger (Cutscene_IsPlaying)
     /* 0x1375E */ char unk_1375E[0x5];
-    /* 0x13763 */ uint8_t nextTransitionType; // the N64 game's gSaveContext.nextTransitionType (DmTag)
+    /* 0x13763 */ uint8_t nextTransitionType;           // the N64 game's gSaveContext.nextTransitionType (DmTag)
+    /* 0x13764 */ CycleSceneFlags cycleSceneFlags[120]; // by scene; mm's gSaveContext.cycleSceneFlags
 } CommonData;
 
 // Writes a built file to save<n>.bin as a job; SaveFile_UpdateWrite frees the job once done.

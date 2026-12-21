@@ -9,6 +9,13 @@
 // then queues titleBar on 2 and, while prompt is up, promptLayout on 2 over it. drawTop is one of
 // ScheduleScreen_DrawList, _DrawTopA and _DrawTopB; drawTouch one of _DrawEntry, _DrawTouchA and
 // _DrawTouchB.
+// One of ScheduleScreen.unk_07C: only the two bytes FUN_005aa0a0 and FUN_005aa648 use are known.
+typedef struct ScheduleScreenUnk07C {
+    /* 0x000 */ char unk_000[0x178];
+    /* 0x178 */ uint8_t unk_178;
+    /* 0x179 */ uint8_t unk_179; // FUN_005aa648 clears it with unk_178 = 0xFF
+} ScheduleScreenUnk07C;
+
 typedef struct ScheduleScreen {
     /* 0x000 */ void* vtable;
     /* 0x004 */ char unk_004[0x8];
@@ -41,7 +48,9 @@ typedef struct ScheduleScreen {
     /* 0x068 */ uint16_t* listItems; // the list's items, headings included: SCHEDULE_ITEM_*
     /* 0x06C */ char unk_06C[0x7];
     /* 0x073 */ uint8_t listCount; // listItems' count; none hides the list's cursor
-    /* 0x074 */ char unk_074[0x160];
+    /* 0x074 */ char unk_074[0x8];
+    /* 0x07C */ ScheduleScreenUnk07C* unk_07C[9]; // FUN_005aa0a0 finds the one whose unk_178 is an id
+    /* 0x0A0 */ char unk_0A0[0x134];
     /* 0x1D4 */ struct UiLayout* listCursor; // _DrawList, queue 2 order 1
     /* 0x1D8 */ char unk_1D8[0x7C];
     /* 0x254 */ int8_t listTop;   // the item in the list's first row place, from -2

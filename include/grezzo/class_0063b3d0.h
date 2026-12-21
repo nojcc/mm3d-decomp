@@ -30,12 +30,17 @@ struct Unk63B3D0 {
     virtual void vfunc_50(); // [20] 0
     virtual s32 vfunc_54();  // [21] 0x60C2CC
 
-    /* 0x04 */ char unk_04[0x10];
+    /* 0x04 */ u8 unk_04;
+    /* 0x05 */ char unk_05[0x7];
+    /* 0x0C */ s32 unk_0C;
+    /* 0x10 */ s32 unk_10;
     /* 0x14 */ Unk63B3D0* unk_14;
     /* 0x18 */ s32 unk_18;
     /* 0x1C */ s32 unk_1C;
-    /* 0x20 */ char unk_20[0x4];
+    /* 0x20 */ s32 unk_20;
     /* 0x24 */ s32 unk_24;
 };
+
+extern "C" void FUN_005d54f0(Unk63B3D0* self, s32 arg1, s32 arg2); // 0x5D54F0
 
 #endif

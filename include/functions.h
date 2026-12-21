@@ -492,7 +492,10 @@ void FUN_0021aa14(struct Model* model, s32 jointIndex); // 0x21AA14
 void FUN_005ec12c(struct Model* model, u8 arg);         // 0x5EC12C: slot 16 of the model's unk_A0
 // mm's Npc_TrackPoint (EnMaYto_Update's call); not named yet.
 void FUN_0054abf8(struct Actor* actor, struct NpcInteractInfo* interactInfo, s16 presetIndex, s16 trackingMode);
-s32 Player_InCsMode(struct PlayState* play);                                                         // 0x1E71C0
+s32 Player_InCsMode(struct PlayState* play); // 0x1E71C0
+// MM3D only: resets the actor id at Player+0x12AEA to -1 when it is actorId
+// (src/game/unsorted/player_talk_actor_id.cpp).
+void FUN_0059c4f0(struct Player* player, s16 actorId);                                               // 0x59C4F0
 void func_80122F28(struct Player* player);                                                           // 0x4D333C
 void Actor_GetProjectedPos(struct PlayState* play, Vec3f* worldPos, Vec3f* projectedPos, f32* invW); // 0x1BFE30
 u32 SurfaceType_GetData(CollisionContext* colCtx, CollisionPoly* poly, s32 bgId, s32 dataIdx);       // 0x220574

@@ -3,8 +3,14 @@
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Bombers2/z_en_bombers2.c.
  * Function bodies as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's
  * EnBombers2_AwaitTalk: it offers talk while yawDiffAbs <= 0x3BB4 (mm's < 0x3BB5, the same range).
- * EnBombers2_SetupTalking is static (MM3D inlines it). sTextIds is game data (sEnBombers2TextIds). */
+ * EnBombers2_SetupTalking is static (MM3D inlines it). sTextIds is game data (sEnBombers2TextIds).
+ * EnBombers2_Init (NON_MATCHING) builds the skeleton from the object's archive (Actor_GetObjectZARInfo,
+ * ZARInfo_GetCMBByIndex and FUN_004c3b88 with animation 18), sets up the face animations, and adds the cosine to
+ * world.pos.z directly before setting hasMovedAside (mm keeps it in a local and sets the flag first). */
 #include "game/actors/En_Bombers2/z_en_bombers2.h"
+
+#define ENTR_SCENE_EAST_CLOCK_TOWN 0x69
+#define ENBOMBERS2_SKEL_ANIM_IDLE 18 // gBomberIdleAnim's index in the object
 
 extern "C" {
 
@@ -77,4 +83,35 @@ void EnBombers2_AwaitTalk(EnBombers2* self, PlayState* play) {
         Actor_OfferTalk(&self->actor, play, 70.0f);
     }
 }
+
+#ifdef NON_MATCHING
+// 13 words off, register allocation only: the game copies thisx to r4 before the mass store (armcc stores through
+// r0 first), and holds the face animations' -1 in r1 and the flags byte in r0 and r2 where armcc swaps them.
+void EnBombers2_Init(Actor* thisx, PlayState* play) {
+    EnBombers2* self = (EnBombers2*)thisx;
+
+    self->actor.colChkInfo.mass = MASS_IMMOVABLE;
+    ActorShape_Init(&self->actor.shape, 0.0f, ActorShadow_DrawCircle, 19.0f);
+    self->zarInfo = Actor_GetObjectZARInfo(&self->actor, play);
+    FUN_004c3b88(self->zarInfo, play, &self->skelAnime, ZARInfo_GetCMBByIndex(self->zarInfo, 0, 1), self->actor.unk_17C,
+                 (struct AnimationHeader*)ENBOMBERS2_SKEL_ANIM_IDLE, self->jointTable, self->morphTable,
+                 OBJECT_CS_LIMB_MAX);
+    self->actor.unk_020[0] |= 8;
+    SkelAnime_SetFaceAnimations(self->unk_970, &self->skelAnime, 0, 1, -1);
+    self->actor.attentionRangeType = ATTENTION_RANGE_6;
+    Collider_InitAndSetCylinder(play, &self->collider, &self->actor, &sEnBombers2CylinderInit);
+
+    if (CHECK_WEEKEVENTREG(WEEKEVENTREG_ENTERED_BOMBERS_CODE) ||
+        (gCommonData.entrance == ENTRANCE(EAST_CLOCK_TOWN, 2))) {
+        self->actor.world.pos.x += Math_SinS(self->actor.home.rot.y + 0xC100) * 50.0f;
+        self->actor.world.pos.z += Math_CosS(self->actor.home.rot.y + 0xC100) * 50.0f;
+        self->hasMovedAside = true;
+    }
+    self->csId = self->actor.csId;
+    if (self->csId == 0) {
+        Actor_Kill(&self->actor);
+    }
+    EnBombers2_SetupAwaitTalk(self);
+}
+#endif
 }

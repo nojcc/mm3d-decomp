@@ -37,7 +37,8 @@ typedef struct ObjBean {
     /* 0x29E */ u8 unk_29E; // MM3D's (func_80938834 sets 1)
     /* 0x29F */ char unk_29F[0x4];
     /* 0x2A3 */ s8 unk_1DF;
-    /* 0x2A4 */ char unk_2A4[0x2];
+    /* 0x2A4 */ s8 unk_1E0;
+    /* 0x2A5 */ char unk_2A5[0x1];
     /* 0x2A6 */ u8 unk_1E4; // mm's s32
     /* 0x2A7 */ char unk_2A7[0x1];
     /* 0x2A8 */ ObjBeanUnkFunc unk_1E8;

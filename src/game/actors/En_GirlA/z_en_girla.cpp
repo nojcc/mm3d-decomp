@@ -6,12 +6,14 @@
  * EnGirlA_CanBuyShieldHero; the game has a second copy of its code (0x2B8B5C). FUN_002457c4 is mm's
  * EnGirlA_CanBuyFairy; the game has two more functions of its shape.
  * FUN_002422e8 is mm's EnGirlA_BuyStick (item 8). FUN_0024aaa0 gives ITEM_MAGIC_BEANS; the list pairs it with
- * EnGirlA_BuyBottle. FUN_0052af34 is mm's EnGirlA_BuyBombs and FUN_00548524 is mm's
- * EnGirlA_BuySword; each has the same code shape as another game function. In both, mm's switch on itemParams is an
- * if/else chain of the same tests (the switch loads itemParams into r0, the game into r1). EnGirlA_Update2: mm's
- * EnGirlA_TrySetMaskItemDescription (returns false) is inlined to nothing.
+ * EnGirlA_BuyBottle. FUN_00299cd8 is mm's EnGirlA_BuyShieldHero (item 0x51). FUN_0052af34 is mm's EnGirlA_BuyBombs and
+ * FUN_00548524 is mm's EnGirlA_BuySword; each has the same code shape as another game function. In both, mm's switch on
+ * itemParams is an if/else chain of the same tests (the switch loads itemParams into r0, the game into r1).
+ * EnGirlA_Update2: mm's EnGirlA_TrySetMaskItemDescription (returns false) is inlined to nothing.
  */
 #include "game/actors/En_GirlA/z_en_girla.h"
+
+#define ITEM_SHIELD_HERO 0x51
 
 extern "C" {
 
@@ -111,6 +113,12 @@ void FUN_002422e8(PlayState* play, EnGirlA* self) {
 // item is the magic beans. mm has no buy of this item.
 void FUN_0024aaa0(PlayState* play, EnGirlA* self) {
     Item_Give(play, ITEM_MAGIC_BEANS);
+    Rupees_ChangeBy(-play->msgCtx.firstChoicePrice);
+}
+
+// mm's EnGirlA_BuyShieldHero. The one-item shop buys share a shape; the item is the hero's shield.
+void FUN_00299cd8(PlayState* play, EnGirlA* self) {
+    Item_Give(play, ITEM_SHIELD_HERO);
     Rupees_ChangeBy(-play->msgCtx.firstChoicePrice);
 }
 

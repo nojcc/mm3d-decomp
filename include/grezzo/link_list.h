@@ -25,6 +25,8 @@ struct LinkList {
 
     Iterator Remove(LinkNode* node);               // 0x1B4DDC: unlinks the node and clears it; returns the next
     Iterator Insert(Iterator pos, LinkNode* node); // 0x1B4E1C: links the node in before pos
+    Iterator Erase(Iterator it);                   // 0x154FAC: erases the node at it; returns the next
+    Iterator Erase(Iterator first, Iterator last); // 0x165064: erases the nodes from first to before last
 
     Iterator Begin() {
         return Iterator(head.next);

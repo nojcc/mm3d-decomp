@@ -6,7 +6,9 @@
  * PLAYER_ANIMTYPE_2` for mm's `< PLAYER_ANIMTYPE_3`, and calls FUN_0020a72c for Player_SetModels; gPlayerModelTypes
  * is at 0x691C29.
  * func_80123140 (0x1F0F18, OoT's Player_SetBootData): MM3D's boot table has 20 registers a row (REG(20) and REG(48)
- * added), so the Goron and Giant's boots REG(48) cases are gone; REG(27) is set with one conditional expression. */
+ * added), so the Goron and Giant's boots REG(48) cases are gone; REG(27) is set with one conditional expression.
+ * Player_InBlockingCsMode (0x226940), out of line, with MM3D's PLAYER_STATE1_200 test; z_player_lib.cpp has a static
+ * copy that Player_InCsMode inlines. */
 #include "global.h"
 #include "z3Dregs.h"
 
@@ -92,5 +94,12 @@ void func_80123140(PlayState* play, Player* player) {
     }
 
     Actor_SetScale(&player->actor, scale);
+}
+
+s32 Player_InBlockingCsMode(PlayState* play, Player* player) {
+    return (player->stateFlags1 & (PLAYER_STATE1_DEAD | PLAYER_STATE1_200 | PLAYER_STATE1_20000000)) ||
+           (player->csAction != PLAYER_CSACTION_NONE) || (play->transitionTrigger == TRANS_TRIGGER_START) ||
+           (play->transitionMode != TRANS_MODE_OFF) || (player->stateFlags1 & PLAYER_STATE1_1) ||
+           (player->stateFlags3 & PLAYER_STATE3_80) || play->isOverrideInputOn;
 }
 }

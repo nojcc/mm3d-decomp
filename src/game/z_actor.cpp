@@ -29,7 +29,8 @@
  * Actor_TalkOfferAccepted, Actor_OcarinaInteractionAccepted, Actor_OfferGetItemNearby, Actor_OfferCarry,
  * Actor_ChangeCategory, Actor_PlaySfx_FlaggedCentered2, Actor_PlaySfx_Flagged, Actor_PlaySeq_FlaggedKamaroDance,
  * FUN_004b1588 (mm's Actor_PlaySeq_FlaggedMusicBoxHouse), Actor_HasParent and Actor_HasNoParent; Actor_PlaySfx plays
- * the sound at the actor's world.pos, where mm uses its projectedPos. Enemy_StartFinishingBlow is unchanged. */
+ * the sound at the actor's world.pos, where mm uses its projectedPos. Enemy_StartFinishingBlow is unchanged, and so is
+ * Actor_SetPlayerImpact (its type parameter is an s32, mm's PlayerImpactType). */
 #include "global.h"
 #include "game/actors/En_Box/z_en_box.h"
 
@@ -785,5 +786,18 @@ f32 Actor_GetPlayerImpact(PlayState* play, f32 range, Vec3f* pos, s32* type) {
     *type = play->actorCtx.playerImpact.type;
 
     return play->actorCtx.playerImpact.dist - dist;
+}
+
+s32 Actor_SetPlayerImpact(PlayState* play, s32 type, s32 timer, f32 dist, Vec3f* pos) {
+    if ((play->actorCtx.playerImpact.timer != 0) && (dist < play->actorCtx.playerImpact.dist)) {
+        return false;
+    }
+
+    play->actorCtx.playerImpact.type = type;
+    play->actorCtx.playerImpact.timer = timer;
+    play->actorCtx.playerImpact.dist = dist;
+    Math_Vec3f_Copy(&play->actorCtx.playerImpact.pos, pos);
+
+    return true;
 }
 }

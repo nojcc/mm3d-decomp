@@ -93,6 +93,7 @@ typedef struct EnDinofos {
 #define EN_DINOFOS_ANIM_JUMP ((struct AnimationHeader*)5)
 #define EN_DINOFOS_ANIM_ATTACK ((struct AnimationHeader*)6)
 #define EN_DINOFOS_ANIM_IDLE ((struct AnimationHeader*)7)       // mm's gDinolfosIdleAnim
+#define EN_DINOFOS_ANIM_CRY ((struct AnimationHeader*)8)        // mm's gDinolfosCryAnim
 #define EN_DINOFOS_ANIM_DIE ((struct AnimationHeader*)9)        // mm's gDinolfosDieAnim
 #define EN_DINOFOS_ANIM_FIRE_START ((struct AnimationHeader*)2) // mm's gDinolfosFireStartAnim
 #define EN_DINOFOS_ANIM_SIDESTEP ((struct AnimationHeader*)12)  // mm's gDinolfosSidestepAnim
@@ -104,21 +105,22 @@ void EnDinofos_SetupLand(EnDinofos* self);                         // 0x300434
 void EnDinofos_StartBreatheFire(EnDinofos* self, PlayState* play); // 0x33704C
 void EnDinofos_Land(EnDinofos* self, PlayState* play);             // 0x55C1E4
 
-void EnDinofos_EndBreatheFire(EnDinofos* self, PlayState* play);          // 0x2C2DF4
-void EnDinofos_BreatheFire(EnDinofos* self, PlayState* play);             // 0x5583D0
-void EnDinofos_IntroCutsceneFall(EnDinofos* self, PlayState* play);       // 0x4441F8
-void EnDinofos_IntroCutsceneBeforeFall(EnDinofos* self, PlayState* play); // 0x444564
-void EnDinofos_SetupIdle(EnDinofos* self);                                // 0x30AE60
-void EnDinofos_Die(EnDinofos* self, PlayState* play);                     // 0x5538D8
-void EnDinofos_PlayCutscene(EnDinofos* self, PlayState* play);            // 0x3E5E04
-void EnDinofos_Stunned(EnDinofos* self, PlayState* play);                 // 0x5648A0
-s32 EnDinofos_Dodge(EnDinofos* self, PlayState* play);                    // 0x40FA80
-void EnDinofos_Walk(EnDinofos* self, PlayState* play);                    // 0x55E32C
-void EnDinofos_CircleAroundPlayer(EnDinofos* self, PlayState* play);      // 0x305A0C
-void EnDinofos_DodgeProjectile(EnDinofos* self, PlayState* play);         // 0x334E74
-void EnDinofos_SetupCircleAroundPlayer(EnDinofos* self, PlayState* play); // 0x414B7C
-void EnDinofos_Jump(EnDinofos* self, PlayState* play);                    // 0x55A4F0
-void EnDinofos_ChooseJump(EnDinofos* self, PlayState* play);              // 0x337B04
+void EnDinofos_EndBreatheFire(EnDinofos* self, PlayState* play);                  // 0x2C2DF4
+void EnDinofos_BreatheFire(EnDinofos* self, PlayState* play);                     // 0x5583D0
+void EnDinofos_IntroCutsceneFall(EnDinofos* self, PlayState* play);               // 0x4441F8
+void EnDinofos_IntroCutsceneBeforeFall(EnDinofos* self, PlayState* play);         // 0x444564
+void EnDinofos_IntroCutsceneLandAndBreatheFire(EnDinofos* self, PlayState* play); // 0x44437C
+void EnDinofos_SetupIdle(EnDinofos* self);                                        // 0x30AE60
+void EnDinofos_Die(EnDinofos* self, PlayState* play);                             // 0x5538D8
+void EnDinofos_PlayCutscene(EnDinofos* self, PlayState* play);                    // 0x3E5E04
+void EnDinofos_Stunned(EnDinofos* self, PlayState* play);                         // 0x5648A0
+s32 EnDinofos_Dodge(EnDinofos* self, PlayState* play);                            // 0x40FA80
+void EnDinofos_Walk(EnDinofos* self, PlayState* play);                            // 0x55E32C
+void EnDinofos_CircleAroundPlayer(EnDinofos* self, PlayState* play);              // 0x305A0C
+void EnDinofos_DodgeProjectile(EnDinofos* self, PlayState* play);                 // 0x334E74
+void EnDinofos_SetupCircleAroundPlayer(EnDinofos* self, PlayState* play);         // 0x414B7C
+void EnDinofos_Jump(EnDinofos* self, PlayState* play);                            // 0x55A4F0
+void EnDinofos_ChooseJump(EnDinofos* self, PlayState* play);                      // 0x337B04
 
 #ifdef __cplusplus
 }

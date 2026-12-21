@@ -6,7 +6,8 @@
  * Math3D_TriChkPointParaXIntersect, Math3D_TriChkPointParaYIntersectDist, Math3D_TriChkPointParaZIntersect and
  * the three Math3D_TriChkLineSegPara*Intersect: mm passes detMax 300.0f to the Para*Impl check; MM3D passes 10.0f.
  * Math3D_TriChkLineSegParaXIntersect and Math3D_TriChkLineSegParaZIntersect keep their plane position on the stack,
- * not in mm's function static.
+ * not in mm's function static. Math3D_SurfaceNorm keeps its two differences on the stack too (mm: function statics),
+ * with Math3D_Vec3f_Cross inlined.
  * Math3D_UDistPlaneToPos keeps the distance in a variable before fabsf (with the call as fabsf's argument the
  * result lands in s1, not s0).
  * Math3D_TriChkPointParaX, Math3D_TriChkPointParaY and Math3D_TriChkPointParaZ are static here: MM3D inlines them
@@ -16,6 +17,9 @@
  * Math3D_GetSphVsTriIntersectPoint: the sphere is MM3D's Spheref (mm: Sphere16); mm's two function statics are
  * locals; it calls Math_Vec3f_DistXYZ where mm calls Math3D_Vec3f_DistXYZ, and copies the sphere's center and the
  * result one float at a time through core registers.
+ * Math3D_Vec3f_DistXYZ only calls Math_Vec3f_DistXYZ (z_lib.cpp), the function after it; armlink's --branchnop made
+ * that tail call a NOP.
+ * Math3D_PointRelativeToCubeVertices writes each test the other way round (`point > max`; MM3D's).
  * Math3D_PointInSquare2D writes its two lower-bound tests the other way round (`upperLeftX <= x`; MM3D's).
  * Math3D_SphVsSphOverlapCenterDist is static (MM3D inlines it into Math3D_SphVsSphOverlap); its overlap threshold is
  * 0.0001f (mm's 0.008f).
@@ -134,10 +138,23 @@ f32 Math3D_Vec3fDistSq(Vec3f* a, Vec3f* b) {
     return Math3D_Vec3fMagnitudeSq(&diff);
 }
 
+f32 Math3D_Vec3f_DistXYZ(Vec3f* a, Vec3f* b) {
+    return Math_Vec3f_DistXYZ(a, b);
+}
+
 void Math3D_Vec3f_Cross(Vec3f* a, Vec3f* b, Vec3f* ret) {
     ret->x = (a->y * b->z) - (a->z * b->y);
     ret->y = (a->z * b->x) - (a->x * b->z);
     ret->z = (a->x * b->y) - (a->y * b->x);
+}
+
+void Math3D_SurfaceNorm(Vec3f* va, Vec3f* vb, Vec3f* vc, Vec3f* normal) {
+    Vec3f abDiff;
+    Vec3f acDiff;
+
+    Math_Vec3f_Diff(vb, va, &abDiff);
+    Math_Vec3f_Diff(vc, va, &acDiff);
+    Math3D_Vec3f_Cross(&abDiff, &acDiff, normal);
 }
 
 s32 Math3D_LineSegMakePerpLineSeg(Vec3f* lineAPointA, Vec3f* lineAPointB, Vec3f* lineBPointA, Vec3f* lineBPointB,
@@ -236,6 +253,44 @@ s32 Math3D_PointRelativeToCubeFaces(Vec3f* point, Vec3f* min, Vec3f* max) {
         ret |= 0x20;
     }
 
+    return ret;
+}
+
+s32 Math3D_PointRelativeToCubeVertices(Vec3f* point, Vec3f* min, Vec3f* max) {
+    s32 ret = 0;
+
+    if ((point->x + point->y + point->z) > (max->x + max->y + max->z)) {
+        ret = 1;
+    }
+
+    if ((-point->x + point->y + point->z) > (-min->x + max->y + max->z)) {
+        ret |= 2;
+    }
+
+    if ((-point->x + point->y - point->z) > (-min->x + max->y - min->z)) {
+        ret |= 4;
+    }
+
+    if ((point->x + point->y - point->z) > (max->x + max->y - min->z)) {
+        ret |= 8;
+    }
+
+    if ((point->x - point->y + point->z) > (max->x - min->y + max->z)) {
+        ret |= 0x10;
+    }
+
+    //! @bug: The next 2 conditions are the same check.
+    if ((-point->x - point->y + point->z) > (-min->x - min->y + max->z)) {
+        ret |= 0x20;
+    }
+
+    if ((-point->x - point->y + point->z) > (-min->x - min->y + max->z)) {
+        ret |= 0x40;
+    }
+
+    if ((-point->x - point->y - point->z) > (-min->x - min->y - min->z)) {
+        ret |= 0x80;
+    }
     return ret;
 }
 

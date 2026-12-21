@@ -12,6 +12,7 @@ struct LayoutDrawManager;
 struct UiLayout;
 
 struct Unk63A0DC {
+    Unk63A0DC();                                     // 0x5A1BFC
     virtual ~Unk63A0DC();                            // [0] 0x5A1C18; [1] (deleting) is 0
     virtual void vfunc_08();                         // [2] 0x5A1064
     virtual void vfunc_0C();                         // [3] 0
@@ -36,10 +37,17 @@ struct Unk63A0DC {
 
     /* 0x04 */ UiLayout* touchBackground; // queue 4
     /* 0x08 */ UiLayout* cursors[2];      // queue 5, cursors[i] while bit i of cursorsShown is set
-    /* 0x10 */ char unk_10[0xC];
+    /* 0x10 */ void* cursorPlayers[2];    // each cursor's "main" player (vfunc_08)
+    /* 0x18 */ uint8_t unk_18[2];         // FUN_005a15b4 swaps it with unk_1A
+    /* 0x1A */ uint8_t unk_1A[2];
     /* 0x1C */ uint8_t cursorsShown;
     /* 0x1D */ uint8_t unk_1D;
 };
+
+extern "C" {
+void FUN_005a15b4(Unk63A0DC* self);             // 0x5A15B4
+void FUN_005a1b00(Unk63A0DC* self, bool shown); // 0x5A1B00: cursorsShown's bit 1
+}
 
 // The Items and Masks screens past ItemScreen's fields: each cell's place, by row and column (the item buttons'
 // column last).

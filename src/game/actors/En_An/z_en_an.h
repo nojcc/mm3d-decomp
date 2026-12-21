@@ -1,0 +1,45 @@
+// Anju. From zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
+// src/overlays/actors/ovl_En_An/z_en_an.h and z_en_an.c (the animation enum), as far as the functions in this
+// directory read it.
+#ifndef MM3D_Z_EN_AN_H
+#define MM3D_Z_EN_AN_H
+
+#include "global.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+typedef enum EnAnAnimation {
+    /* -1 */ ENAN_ANIM_NONE = -1,
+    /*  0 */ ENAN_ANIM_HOLD_HANDS,
+    /*  1 */ ENAN_ANIM_IDLE,
+    /*  2 */ ENAN_ANIM_IDLE_MORPH,
+    /*  3 */ ENAN_ANIM_BOW,
+    /*  4 */ ENAN_ANIM_BOW_MORPH,
+    /*  5 */ ENAN_ANIM_SURPRISED,
+    /*  6 */ ENAN_ANIM_LOOK_UP_RELIEVED,
+    /*  7 */ ENAN_ANIM_WALK,
+    /*  8 */ ENAN_ANIM_WALK2,
+    /*  9 */ ENAN_ANIM_SIT,
+    /* 10 */ ENAN_ANIM_SIT_MORPH
+} EnAnAnimation;
+
+typedef struct EnAn {
+    /* 0x000 */ Actor actor;
+    /* 0x1F8 */ SkelAnime skelAnime;
+    /* 0x284 */ char unk_284[0xD00];
+    /* 0xF84 */ f32 animPlaySpeed;
+    /* 0xF88 */ char unk_F88[0x30];
+    /* 0xFB8 */ s32 animIndex;
+} EnAn;
+
+extern AnimationInfoS sEnAnAnimationInfo[]; // 0x0066FA84, mm's sAnimationInfo
+
+s32 EnAn_ChangeAnim(EnAn* self, PlayState* play, s32 animIndex); // 0x28FA18
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif

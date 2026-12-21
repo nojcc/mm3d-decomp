@@ -10,8 +10,6 @@
 
 extern "C" {
 
-void FUN_0059c4f0(Player* player, s16 actorId); // 0x59C4F0
-
 #ifdef NON_MATCHING
 // 4 words off, same length. The copied yaw is in r0 and play is moved into r1 before the store; the game keeps the
 // yaw in r1 and sets this up before the store. The oc set is FUN_002130a4.

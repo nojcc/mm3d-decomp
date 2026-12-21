@@ -112,7 +112,7 @@ Confirmed library (named and internal): **65 of 254** Thumb functions, 5914 of 2
 
 ### ARM functions
 
-**44** ARM functions, 9144 code bytes, are in `runtime`: library routines named in config/us/runtime_library.csv, and ARM code only the runtime reaches. Of the 29 ARM functions that only Thumb code reaches, 7 are `runtime`, 1 `sdk` and 21 stay `game` (a Thumb function that reaches them is not confirmed library).
+**42** ARM functions, 9124 code bytes, are in `runtime`: library routines named in config/us/runtime_library.csv, and ARM code only the runtime reaches. Of the 29 ARM functions that only Thumb code reaches, 7 are `runtime`, 1 `sdk` and 21 stay `game` (a Thumb function that reaches them is not confirmed library).
 
 | Address | Code bytes | Reached from | Role |
 |---|---|---|---|
@@ -121,7 +121,6 @@ Confirmed library (named and internal): **65 of 254** Thumb functions, 5914 of 2
 | `0x00149624` | 252 | 1 ARM runtime | `_frem`: ARM: the IEEE remainder of two floats held in core registers, by shift and subtract; its only caller is __hardfp_fmodf |
 | `0x00149720` | 40 | 1 ARM runtime |  |
 | `0x0014c21c` | 128 | 2 ARM game | `__aeabi_memmove4`: ARM: __aeabi_memmove's word-aligned form: a tail branch to __aeabi_memcpy4 unless dst overlaps src from above, then a backward 16-byte block copy that 0x302cd8 also enters |
-| `0x0016ae7c` | 4 | 1 ARM runtime |  |
 | `0x0016e4e0` | 64 | 26 ARM game | `__aeabi_memclr`: ARM: stores zero bytes and a halfword to align r0 to a word, then tail-branches to the word-aligned clear at 0x300308 (__aeabi_memclr4); hand-written RVCT library code, 26 game callers |
 | `0x001808bc` | 560 | 2 ARM game | `__hardfp_expf`: ARM: the C library expf: x * 5.7707801 (4/ln 2) rounded, less n * (0.17327881 + 7.9865e-6) (ln 2 / 4 in two parts), a 1, 1/2, 1/6, 1/24 polynomial, a 4-entry table, and __set_errno(ERANGE) out of range |
 | `0x00182558` | 752 | 4 ARM game, 1 ARM runtime | `__aeabi_uldivmod`: ARM: unsigned 64-bit division: clz normalisation, a 16-entry reciprocal table and Newton steps; quotient in r0:r1, remainder in r2:r3 |
@@ -150,7 +149,6 @@ Confirmed library (named and internal): **65 of 254** Thumb functions, 5914 of 2
 | `0x00300bc4` | 24 | 1 Thumb game, 1 Thumb runtime | `__aeabi_lmul`: ARM: the low 64 bits of a 64-bit product (umull and two mla) |
 | `0x00300da8` | 4 | 1 Thumb runtime |  |
 | `0x003020c4` | 540 | 70 ARM game, 2 Thumb game | `__aeabi_idivmod`: ARM: signed division returning quotient in r0 and remainder in r1 by an unrolled shift-and-subtract ladder, the RVCT library routine armcc calls for / and % on ints; 72 game callers |
-| `0x003022e0` | 16 | 1 ARM runtime |  |
 | `0x00302650` | 40 | 1 ARM game, 1 Thumb game | `__aeabi_llsl`: ARM: 64-bit left shift by r2, with the case of 32 and up |
 | `0x00302828` | 92 | 24 ARM game, 4 Thumb game, 1 Thumb runtime | `strlen`: ARM: hand-written; word-at-a-time with uqsub8 against 0x01010101 for the zero byte, returns the length |
 | `0x00302928` | 100 | 1 ARM game, 1 Thumb game, 1 Thumb runtime | `strcpy`: ARM: hand-written; copies words while uqsub8 finds no zero byte, then bytes up to and with the zero; returns dst |

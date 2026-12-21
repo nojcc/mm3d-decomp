@@ -9,6 +9,9 @@
  * EnBigpo_ChangeToFireCounting are static here because MM3D inlines them; SkelAnime_Update is MM3D's inline copy. The
  * hidden and revealed fire functions keep mm's order: their action functions refer to each other in a cycle, and in
  * another order armcc calls EnBigpo_SetupFireRevealed from EnBigpo_WaitingForDampe instead of inlining it.
+ * EnBigpo_DrawCircleFlames (NON_MATCHING) has no matrix stack: it turns and scales actor.modelMtx in place (an inlined
+ * Matrix_Scale, as func_808F96E4's in z_en_horse_game_check.cpp) and draws a model per fire at the fire's position,
+ * where mm builds display lists; Lights_PointNoGlowSetInfo takes MM3D's extra 8.
  * EnBigpo_SelectRandomFireLocations clears the chosen fire's ATTENTION_ENABLED flag before it sets its unk20C (mm's
  * sets unk20C first). EnBigpo_IdleFlying's hover cycle wraps at 60 with a sine step of M_PIf / 30 (mm's 40 and / 20),
  * and its random turn is scaled to 30 fps with STEP_30FPS (the macro calls Rand_Next and Rand_ZeroOne twice, as the
@@ -23,6 +26,7 @@
  * 0.25f * 2 / 3 before angularVelocity by 0x55 (mm's 0x80, after), and draws with drawColor (0x880); stage 7's
  * idleTimer is 23 (mm's 15) and it starts the mini-boss music with FUN_0043f6b4, which takes play;
  * EnBigpo_WarpingOut slows the spin below 24 (mm's 16) and fades by 255 / 48 a frame (mm's 255 / 32).
+ * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6).
  */
 #include "game/actors/En_Bigpo/z_en_bigpo.h"
 
@@ -452,4 +456,48 @@ void EnBigpo_WarpingOut(EnBigpo* self, PlayState* play) {
         EnBigpo_SetupWarpIn(self, play);
     }
 }
+
+#ifdef NON_MATCHING
+// 21 words off, one word long: the game copies each fire's position into modelMtx's translation through core
+// registers at their own offsets from `this`; CopyF32 makes a this+0x100 base for the three, which takes a register.
+static void Matrix_Scale(MtxF* mtx, f32 x, f32 y, f32 z) {
+    mtx->mf[0][0] *= x;
+    mtx->mf[1][0] *= x;
+    mtx->mf[2][0] *= x;
+    mtx->mf[0][1] *= y;
+    mtx->mf[1][1] *= y;
+    mtx->mf[2][1] *= y;
+    mtx->mf[0][2] *= z;
+    mtx->mf[1][2] *= z;
+    mtx->mf[2][2] *= z;
+}
+
+void EnBigpo_DrawCircleFlames(Actor* thisx, PlayState* play) {
+    EnBigpo* self = (EnBigpo*)thisx;
+    s16 fireRadius;
+    s32 i;
+
+    FUN_00226120(&thisx->modelMtx, MTXMODE_NEW,
+                 BINANG_TO_RAD(BINANG_ROT180(Camera_GetCamDirYaw(GET_ACTIVE_CAM(play)))));
+    if (self->actionFunc == EnBigpo_SpawnCutsceneStage6) {
+        Matrix_Scale(&thisx->modelMtx, 0.01f, 0.01f, 0.01f);
+        fireRadius = 500;
+    } else {
+        Matrix_Scale(&thisx->modelMtx, thisx->scale.x, thisx->scale.y, thisx->scale.z);
+        fireRadius = TRUNCF_BINANG(thisx->scale.x * 500.0f * 100.0f);
+    }
+
+    for (i = 0; i < ARRAY_COUNT(self->fires); i++) {
+        EnBigpoFireEffect* firePtr = &self->fires[i];
+
+        Lights_PointNoGlowSetInfo(&firePtr->info, firePtr->pos.x, firePtr->pos.y, firePtr->pos.z, 170, 255, 255,
+                                  fireRadius, 8);
+        CopyF32(&thisx->modelMtx.mf[0][3], &firePtr->pos.x);
+        CopyF32(&thisx->modelMtx.mf[1][3], &firePtr->pos.y);
+        CopyF32(&thisx->modelMtx.mf[2][3], &firePtr->pos.z);
+        FUN_001fe898(*self->fireModels[i], &thisx->modelMtx);
+        FUN_0020a898(*self->fireModels[i], 0);
+    }
+}
+#endif
 }

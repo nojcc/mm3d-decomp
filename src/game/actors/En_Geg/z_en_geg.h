@@ -16,13 +16,21 @@ typedef void (*EnGegActionFunc)(struct EnGeg*, PlayState*);
 
 typedef struct EnGeg {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0xA44];
+    /* 0x1F8 */ SkelAnime skelAnime;
+    /* 0x284 */ char unk_284[0x7BC];
+    /* 0xA40 */ s32 unk_A40;
+    /* 0xA44 */ ZARInfo* unk_A44; // the skeleton's archive while unk_D18 is unk_A40
+    /* 0xA48 */ ZARInfo* unk_A48; // and while it is not
+    /* 0xA4C */ char unk_A4C[0x1F0];
     /* 0xC3C */ EnGegActionFunc actionFunc;
-    /* 0xC40 */ char unk_C40[0x302];
+    /* 0xC40 */ char unk_C40[0xD8];
+    /* 0xD18 */ s32 unk_D18;
+    /* 0xD1C */ char unk_D1C[0x226];
     /* 0xF42 */ u16 unk_496; // mm's name, after its offset there
     /* 0xF44 */ char unk_F44[0x4];
     /* 0xF48 */ s16 csIdList[8];
-    /* 0xF58 */ char unk_F58[0x2C];
+    /* 0xF58 */ s32 animIndex;
+    /* 0xF5C */ char unk_F5C[0x28];
     /* 0xF84 */ s16 unk_4D8; // mm's name, after its offset there
     /* 0xF86 */ char unk_F86[0x2];
     /* 0xF88 */ s32 unk_4DC; // mm's name, after its offset there: the tire mark effect's index
@@ -30,11 +38,13 @@ typedef struct EnGeg {
 
 #define NA_SE_EN_GOLON_SIRLOIN_ROLL 0x100066B // SFX_FLAG folded in
 
-extern Vec3f D_80BB4044[]; // 0x00676808, func_80BB3318's static waypoints
+extern AnimationInfoS sEnGegAnimationInfo[]; // 0x006766D8, mm's sAnimationInfo
+extern Vec3f D_80BB4044[];                   // 0x00676808, func_80BB3318's static waypoints
 
-void func_80BB27D4(EnGeg* self, PlayState* play); // 0x547588
-void func_80BB30B4(EnGeg* self, PlayState* play); // 0x2B7F70
-void func_80BB3318(EnGeg* self, PlayState* play); // 0x245ABC
+void EnGeg_ChangeAnim(EnGeg* self, PlayState* play); // 0x2B7E7C
+void func_80BB27D4(EnGeg* self, PlayState* play);    // 0x547588
+void func_80BB30B4(EnGeg* self, PlayState* play);    // 0x2B7F70
+void func_80BB3318(EnGeg* self, PlayState* play);    // 0x245ABC
 
 #ifdef __cplusplus
 }

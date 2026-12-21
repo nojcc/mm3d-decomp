@@ -11,7 +11,8 @@ extern "C" {
 
 typedef struct EnTest4 {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x4];
+    /* 0x1F8 */ s8 daytimeIndex; // See `ThreeDayDaytime`
+    /* 0x1F9 */ char unk_1F9[0x3];
     /* 0x1FC */ u16 nextBellTime; // Next time the bell will sound
 } EnTest4;
 

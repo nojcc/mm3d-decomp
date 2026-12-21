@@ -3,7 +3,8 @@
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Snowman/z_en_snowman.c:
  * EnSnowman_SetupSplitDoNothing, which MM3D calls out of line from EnSnowman_Melt (z_en_snowman.cpp); in one unit with
  * it, armcc inlines it there. Body unchanged but for `this`, which is `self` in C++ as in zeldaret/oot3d.
- * EnSnowman_SetupKill is static: MM3D inlines it, for the parent and the child.
+ * EnSnowman_SetupKill is static: MM3D inlines it, for the parent and the child. EnSnowman_Kill only calls Actor_Kill,
+ * the function after it, and armlink's --branchnop made that tail call a NOP.
  * EnSnowman_ThrowSnowball is here because it calls EnSnowman_SetupReadySnowball out of line, which armcc inlines in
  * z_en_snowman.cpp. It updates the skeleton with FUN_004cfab0, checks its frame with FUN_004cfac0(skel, frame, 2/3),
  * passes Actor_Spawn MM3D's last argument 1, and inlines EnSnowman_SetupIdle (static here and in z_en_snowman.cpp),
@@ -23,6 +24,10 @@ static void EnSnowman_SetupKill(EnSnowman* self) {
     self->collider.base.acFlags &= ~(AC_ON | AC_HIT);
     self->collider.base.ocFlags1 &= ~(OC1_ON | OC1_HIT);
     self->actionFunc = EnSnowman_Kill;
+}
+
+void EnSnowman_Kill(EnSnowman* self, PlayState* play) {
+    Actor_Kill(&self->actor);
 }
 
 void EnSnowman_SetupSplitDoNothing(EnSnowman* self) {

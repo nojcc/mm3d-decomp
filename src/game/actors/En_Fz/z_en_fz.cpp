@@ -5,7 +5,8 @@
  * CollisionCheck_SpawnShieldParticles takes. EnFz_Appear raises envAlpha by 5 where mm's raises it by 8, and
  * EnFz_SetupIdleStationary and EnFz_SetupAimForSkate, static here because MM3D inlines them, set mainTimer to 60
  * where mm's set 40. EnFz_Disappear lowers envAlpha by 11 (mm's 16, scaled for 30 frames a second) and
- * EnFz_SetupDie sets mainTimer to 90 (mm's 60). */
+ * EnFz_SetupDie sets mainTimer to 90 (mm's 60). EnFz_SetupAppear, static because EnFz_Wait inlines it, sets mainTimer
+ * to 30 (mm's 20). */
 #include "game/actors/En_Fz/z_en_fz.h"
 
 extern "C" {
@@ -79,6 +80,19 @@ void EnFz_Appear(EnFz* self, PlayState* play) {
                 EnFz_SetupAimForSkate(self);
             }
         }
+    }
+}
+
+static void EnFz_SetupAppear(EnFz* self) {
+    self->state = FZ_STATE_CHANGING;
+    self->mainTimer = 30;
+    self->unkBD2 = 4000;
+    self->actionFunc = EnFz_Appear;
+}
+
+void EnFz_Wait(EnFz* self, PlayState* play) {
+    if ((self->mainTimer == 0) && (self->actor.xzDistToPlayer < 400.0f)) {
+        EnFz_SetupAppear(self);
     }
 }
 

@@ -121,9 +121,11 @@ typedef struct ZARInfo {
     /* 0x74 */ CollisionHeader** colHeaders; // what FUN_0060a6f8 returns, indexed; oot3d's unk_5C at MM3D's offset
     /* 0x78 */ char unk_78[0x8];
     /* 0x80 */ void** unk_80; // what FUN_0019880c returns, indexed; filetypeMap[9]
-    /* 0x84 */ char unk_84[0x8];
+    /* 0x84 */ void** unk_84; // what FUN_0060a74c returns, indexed; filetypeMap[10]
+    /* 0x88 */ char unk_88[0x4];
     /* 0x8C */ void** qdbPtrs; // oot3d's qdbPtrs, at MM3D's offset
-    /* 0x90 */ char unk_90[0xC];
+    /* 0x90 */ void** unk_90;  // what FUN_0060a778 returns, indexed; filetypeMap[13]
+    /* 0x94 */ char unk_94[0x8];
 } ZARInfo; // size = 0x9C
 
 // A loaded object; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64object.h, MM3D's size.
@@ -185,7 +187,9 @@ typedef struct SoundSource {
 
 // What PlayState.unk_0100 points at, as far as the C reads it.
 typedef struct PlayUnk100 {
-    /* 0x000 */ char unk_000[0x186];
+    /* 0x000 */ char unk_000[0x184];
+    /* 0x184 */ uint8_t unk_184; // bit 1: FUN_001bafcc sets or clears it (Cutscene_ProcessCommands)
+    /* 0x185 */ char unk_185[0x1];
     /* 0x186 */ uint8_t unk_186;
 } PlayUnk100;
 
@@ -234,7 +238,10 @@ typedef struct PlayState {
     /* 0x8020 */ MessageContext msgCtx;
     /* 0x8648 */ char unk_8648[0x2];       // unverified: may be the end of msgCtx (z3Dmessage.h)
     /* 0x864A */ uint16_t aButtonDoAction; // DO_ACTION_*: the A button's word (docs/hud.md)
-    /* 0x864C */ char unk_864C[0xE];
+    /* 0x864C */ char unk_864C[0x8];
+    /* 0x8654 */ uint16_t bButtonPlayerDoActionActive; // mm's interfaceCtx field (Inventory_GetBtnBItem)
+    /* 0x8656 */ s16 bButtonPlayerDoAction;            // mm's interfaceCtx field: B's word while it is active
+    /* 0x8658 */ char unk_8658[0x2];
     /* 0x865A */ s16 bButtonInterfaceDoActionActive; // mm's interfaceCtx field (EnTrt_EndInteraction)
     /* 0x865C */ s16 bButtonInterfaceDoAction;       // mm's interfaceCtx field
     /* 0x865E */ char unk_865E[0xA];
@@ -295,7 +302,9 @@ typedef struct PlayState {
     /* 0xC263 */ u8 roomType; // mm's roomCtx.curRoom.type: ROOM_TYPE_* (EnKusa_Update)
     /* 0xC264 */ char unk_C264[0x1];
     /* 0xC265 */ u8 lensMode; // mm's roomCtx.curRoom.lensMode: LENS_MODE_*
-    /* 0xC266 */ char unk_C266[0x5E];
+    /* 0xC266 */ char unk_C266[0x6];
+    /* 0xC26C */ u8* unk_C26C; // its first byte: FUN_001b2c0c tests it against 1 (mm's ROOM_SHAPE_TYPE_IMAGE?)
+    /* 0xC270 */ char unk_C270[0x54];
     /* 0xC2C4 */ int8_t prevRoomNum; // mm's roomCtx.prevRoom.num, the room left last
     /* 0xC2C5 */ char unk_C2C5[0x6B];
     /* 0xC330 */ s32 roomCtxStatus; // mm's roomCtx.status: 0 once a room change has finished
@@ -320,7 +329,9 @@ typedef struct PlayState {
     /* 0xC4E4 */ struct EntranceEntry* setupEntranceList;
     /* 0xC4E8 */ u16* setupExitList;         // the scene setup's exits, entrances indexed by an actor's exit number
     /* 0xC4EC */ struct Path* setupPathList; // the scene setup's paths (SubS_GetAdditionalPath)
-    /* 0xC4F0 */ char unk_C4F0[0xC];
+    /* 0xC4F0 */ char unk_C4F0[0x4];
+    /* 0xC4F4 */ s32 unk_C4F4; // FUN_0022fbbc sets 0x26B
+    /* 0xC4F8 */ char unk_C4F8[0x4];
     /* 0xC4FC */ void* specialEffects;  // mm's play->specialEffects
     /* 0xC500 */ s32 cutsceneFlags[10]; // words in MM3D (CutsceneFlags_UnsetAll stores words); mm's are u16[20]
     /* 0xC528 */ char unk_C528[0x1];
@@ -364,12 +375,13 @@ typedef struct PlayState {
     /* 0xCD53 */ char unk_CD53[0x3];
     /* 0xCD56 */ u8 D_8089F3E0; // where MM3D keeps EnViewer's file-level D_8089F3E0, how many viewers have spawned
     /* 0xCD57 */ u8 D_8089F3E4; // where MM3D keeps EnViewer's file-level D_8089F3E4, viewers updated this frame
-    /* 0xCD58 */ char unk_CD58[0x7];
+    /* 0xCD58 */ s16 enTest4CsIdList[2]; // where MM3D keeps EnTest4's file-level sCsIdList
+    /* 0xCD5C */ char unk_CD5C[0x3];
     /* 0xCD5F */ u8 grassUnitInitialized;           // where MM3D keeps ObjGrassUnit's file-level sInitialized
     /* 0xCD60 */ struct ObjGrass* grassManager;     // where MM3D keeps ObjGrassUnit's file-level sGrassManager
     /* 0xCD64 */ struct ObjGrassCarry* grassCarry0; // where MM3D keeps ObjGrassUnit's file-level sGrassCarry0
     /* 0xCD68 */ struct ObjGrassCarry* grassCarry1; // where MM3D keeps ObjGrassUnit's file-level sGrassCarry1
-    /* 0xCD6C */ char unk_CD6C[0x4];
+    /* 0xCD6C */ u32 grassFragmentsFrame; // MM3D's: the next gameplayFrames FUN_00406344 allows three fragments at
     /* 0xCD70 */ s32 unk_CD70; // where MM3D keeps BgSinkaiKabe's file-level sCurrentPythonIndex, the next Deep Python's
     /* 0xCD74 */ char unk_CD74[0x8];
     /* 0xCD7C */ s32 D_809C6100; // where MM3D keeps EnBomBowlMan's file-level D_809C6100
@@ -461,7 +473,9 @@ typedef struct PlayState {
     /* 0xF0D8 */ f32 sGiantModeScaleFactor; // and its sGiantModeScaleFactor
     /* 0xF0DC */ char unk_F0DC[0x1F10];
     /* 0x10FEC */ u16 sMa4CueId; // where MM3D keeps EnMa4's file-level sCueId
-    /* 0x10FEE */ char unk_10FEE[0x22];
+    /* 0x10FEE */ char unk_10FEE[0x1A];
+    /* 0x11008 */ struct Unk60A214* unk_11008; // entries of 0x2594 bytes, FUN_0060a214 indexes it
+    /* 0x1100C */ char unk_1100C[0x4];
     /* 0x11010 */ char unk_11010[0x4]; // the screen at 0x63A924 passes it to FUN_00198708 when it closes
 } PlayState;
 

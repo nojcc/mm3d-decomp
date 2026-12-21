@@ -32,7 +32,11 @@ typedef struct EnJso2 {
     /* 0x65C8 */ s32 type;
     /* 0x65CC */ s16 drawDmgEffAlpha;
     /* 0x65CE */ s16 drawDmgEffType;
-    /* 0x65D0 */ char unk_65D0[0x30];
+    /* 0x65D0 */ char unk_65D0[0x10];
+    /* 0x65E0 */ s32 isFadingAway;
+    /* 0x65E4 */ char unk_65E4[0xC];
+    /* 0x65F0 */ Vec3f bombPos;
+    /* 0x65FC */ Actor* bomb;
     /* 0x6600 */ Vec3f bodyPartsPos[EN_JSO2_BODYPART_MAX];
     /* 0x6690 */ char unk_6690[0x2];
     /* 0x6692 */ s16 alpha;
@@ -49,11 +53,11 @@ typedef struct EnJso2 {
     /* 0xB5F0 */ ColliderCylinder bodyCollider;
     /* 0xB648 */ ColliderQuad rightSwordCollider;
     /* 0xB6C8 */ ColliderQuad leftSwordCollider;
-    /* 0xB748 */ char unk_B748[0x4];
+    /* 0xB748 */ s32 animIndex;
     /* 0xB74C */ s16 cutsceneTimer;
     /* 0xB74E */ s16 cutsceneState; // mm's union with appearState
     /* 0xB750 */ s16 subCamId;
-    /* 0xB752 */ char unk_B752[0x2];
+    /* 0xB752 */ s16 blowUpFrameCounter;
     /* 0xB754 */ f32 subCamFov;
     /* 0xB758 */ f32 subCamFovNext;
 } EnJso2;
@@ -75,7 +79,12 @@ typedef struct EnJso2 {
 #define EN_JSO2_ANIM_JUMP_BACK 3
 #define EN_JSO2_ANIM_LOOK_AROUND 12
 #define EN_JSO2_ANIM_SPIN_ATTACK 14
-#define EN_JSO2_COLLAPSE 19 // mm's name
+#define EN_JSO2_COLLAPSE 19      // mm's name
+#define EN_JSO2_TREMBLE 20       // mm's name
+#define EN_JSO2_TAKE_OUT_BOMB 21 // mm's name
+#define EN_JSO2_HOLD_BOMB 22     // MM3D's: the bomb is held for 15 frames before it is lit
+
+#define EN_COL_MAN_GAMEPLAY_BOMB 4
 
 #define EN_JSO2_TYPE_LIGHT_ARROW_ROOM 0
 

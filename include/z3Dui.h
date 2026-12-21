@@ -31,8 +31,42 @@
 
 // A screen's prompts over the touch screen (vtable 0x63CA20): the window, its buttons, and the
 // black that dims the screen behind it (docs/ui.md "Title and file select").
+// Its slots 2, 3, 5, 6 and 9 are Unk63C814's, as Unk63C420's are (include/grezzo/class_0063c420.h); +0x170 holds a
+// second base's vtable pointer (offset to top -0x170), which slot 7 gives the widgets it finds.
 typedef struct UiDialogLayout {
-    /* 0x000 */ char unk_000[0x3B4];
+    virtual void vfunc_00(); // [0] 0x600004
+    virtual void vfunc_04(); // [1] 0
+    virtual void vfunc_08(); // [2] 0x5FD538 (Unk63C814_vfunc_08)
+    virtual void vfunc_0C(); // [3] 0x5FD858
+    virtual void vfunc_10(); // [4] 0x5FFC8C
+    virtual void vfunc_14(); // [5] 0x5FD558
+    virtual void vfunc_18(); // [6] 0x5FD594
+    virtual void vfunc_1C(); // [7] 0x5FF6AC: finds its widgets, players and animations by name
+    virtual void vfunc_20(); // [8] 0x5FF540: clears them and the fields after them
+    virtual void vfunc_24(); // [9] 0x5FD7FC
+
+    /* 0x004 */ char unk_004[0x170];
+    /* 0x174 */ uint8_t unk_174;
+    /* 0x175 */ uint8_t unk_175;
+    /* 0x176 */ uint8_t unk_176;
+    /* 0x177 */ char unk_177[0x1];
+    /* 0x178 */ void* unk_178;    // 0x12CAE0's
+    /* 0x17C */ void* unk_17C[6]; // the word at +0x20 of six widgets slot 7 finds by name
+    /* 0x194 */ void* players[3]; // UiLayout_FindPlayer's
+    /* 0x1A0 */ void* anims[22];  // UiLayout_FindAnim's
+    /* 0x1F8 */ void* unk_1F8;    // UiLayout_FindWidget's
+    /* 0x1FC */ void* unk_1FC;    // UiLayout_FindWidget's
+    /* 0x200 */ int32_t unk_200;
+    /* 0x204 */ int32_t unk_204;
+    /* 0x208 */ int32_t unk_208;
+    /* 0x20C */ int32_t unk_20C;
+    /* 0x210 */ f32 unk_210;
+    /* 0x214 */ uint8_t unk_214;
+    /* 0x215 */ uint8_t unk_215;
+    /* 0x216 */ uint8_t unk_216;
+    /* 0x217 */ uint8_t unk_217;
+    /* 0x218 */ uint8_t unk_218;
+    /* 0x219 */ char unk_219[0x19B];
     /* 0x3B4 */ struct UiWidget* window; // window_g
     /* 0x3B8 */ char unk_3B8[0x3C];
     /* 0x3F4 */ struct UiWidget* blackScreen; // black_screen_g, the touch screen's 320x240 from its top left

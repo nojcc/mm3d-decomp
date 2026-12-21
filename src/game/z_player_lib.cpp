@@ -17,6 +17,20 @@ s32 Player_GetMask(PlayState* play) {
     return player->currentMask;
 }
 
+bool func_80123590(PlayState* play, Actor* actor) {
+    Player* player = GET_PLAYER(play);
+
+    if ((player->stateFlags1 & PLAYER_STATE1_CARRYING_ACTOR) && (player->heldActor == actor)) {
+        player->interactRangeActor = NULL;
+        player->heldActor = NULL;
+        player->actor.child = NULL;
+        player->stateFlags1 &= ~PLAYER_STATE1_CARRYING_ACTOR;
+        return true;
+    }
+
+    return false;
+}
+
 s32 Player_InitOverrideInput(PlayState* play, PlayerOverrideInputEntry* inputEntry, u32 numPoints,
                              Vec3s* targetPosList) {
     inputEntry->numPoints = numPoints;

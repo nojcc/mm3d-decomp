@@ -13,7 +13,7 @@
  * EnInvadepohDemo_Cow_Destroy and EnInvadepohDemo_CowTail_Destroy also free the skeleton (FUN_001fd148);
  * EnInvadepohDemo_Alien_Idle and EnInvadepohDemo_Romani_Idle update it with FUN_004cfab0 (mm's SkelAnime_Update);
  * EnInvadepohDemo_Alien_Idle and EnInvadepohDemo_Cow_Idle end in a branch to the next function, which the link turns
- * into a NOP (EnInvadepohDemo_Cow_Idle is not in C: the function table has its NOP as padding).
+ * into a NOP.
  * EnInvadepohDemo_Ufo_Idle's sound is MM3D's 0x100040B.
  * EnInvadepohDemo_SelectCueAction (MM3D's): for the UFO, when the cutscene playing is romani_invader.jdb's
  * (FUN_001b2468) and at its frame 1377, plays sound 0x10007A0 and sets WEEKEVENTREG_89_10; the alien and cow cue
@@ -310,6 +310,10 @@ void EnInvadepohDemo_Alien_Idle(EnInvadepohDemo* self, PlayState* play) {
 
 void EnInvadepohDemo_Romani_Idle(EnInvadepohDemo* self, PlayState* play) {
     FUN_004cfab0(&self->skelAnime);
+}
+
+void EnInvadepohDemo_Cow_Idle(EnInvadepohDemo* self, PlayState* play) {
+    EnInvadepohDemo_Cow_UpdateCommon(self, play);
 }
 
 void EnInvadepohDemo_Ufo_Idle(EnInvadepohDemo* self, PlayState* play) {

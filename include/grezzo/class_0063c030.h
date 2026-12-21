@@ -9,12 +9,23 @@
 struct Unk63C030;
 
 // The object at +0x94. The method at 0x5EEA20 calls its virtual at +0x10.
+// What the object at +0x94 points to at +0x58C.
+struct Unk63C030ChildState {
+    /* 0x00 */ char unk_00[0x6F];
+    /* 0x6F */ u8 unk_6F; // FUN_005e5b08 clears it
+};
+
 struct Unk63C030Child {
     virtual void vfunc_00();
     virtual void vfunc_04();
     virtual void vfunc_08();
     virtual void vfunc_0C();
     virtual void vfunc_10();
+
+    /* 0x004 */ char unk_004[0x7];
+    /* 0x00B */ u8 unk_00B; // FUN_005e5b08 clears it
+    /* 0x00C */ char unk_00C[0x580];
+    /* 0x58C */ struct Unk63C030ChildState* unk_58C;
 };
 
 // The argument of the method at 0x5EEA08. It calls this object's virtual at +0x10. Slot 2 of each class in the family
@@ -35,6 +46,8 @@ struct Unk63C030Visitor {
 struct Unk63C030ModelInfo {
     /* 0x00 */ char unk_00[0x14];
     /* 0x14 */ s32 maxLevel; // 0 means 4
+    /* 0x18 */ char unk_18[0x8];
+    /* 0x20 */ u16 unk_20; // FUN_00610a88 tests it for 0
 };
 
 struct Unk63C030Model {
@@ -81,6 +94,8 @@ struct Unk63C030 {
 };
 
 extern "C" {
+void FUN_005e5b08(Unk63C030Child* self);                // 0x5E5B08
+bool FUN_00610a88(Unk63C030* self);                     // 0x610A88
 void FUN_001ee5ac(MtxF* dest, MtxF* src, Vec3f* scale); // 0x1EE5AC
 void FUN_0021b640(MtxF* dest, MtxF* mf, MtxF* src);     // 0x21B640
 void FUN_001c7f54(MtxF* dest, Vec3f* v, MtxF* src);     // 0x1C7F54
