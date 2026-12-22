@@ -472,7 +472,8 @@ typedef struct PlayState {
     /* 0xD874 */ struct EnKnight* sThinKnightInstance; // where MM3D keeps Boss06's file-level sThinKnightInstance
     /* 0xD878 */ struct EnKnight* sWideKnightInstance; // where MM3D keeps Boss06's file-level sWideKnightInstance
     /* 0xD87C */ struct EnKnight* sIgosHeadInstance;   // where MM3D keeps Boss06's file-level sIgosHeadInstance
-    /* 0xD880 */ char unk_D880[0x177E];
+    /* 0xD880 */ Actor* unk_D880;                      // the actor FUN_0055d560 keeps here while it stops
+    /* 0xD884 */ char unk_D884[0x177A];
     /* 0xEFFE */ s16 sOdolwaBugCount; // where MM3D keeps Boss01's file-level sOdolwaBugCount
     /* 0xF000 */ char unk_F000[0x20];
     /* 0xF020 */ s32 sEnLiftNutsMinigameState; // EnLiftNuts's file-level sMinigameState

@@ -41,7 +41,9 @@
 typedef struct EnHorse {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ u8 action; // ENHORSE_ACTION_*: a byte here, where mm's is an s32
-    /* 0x1F9 */ char unk_1F9[0xB];
+    /* 0x1F9 */ char unk_1F9[0x3];
+    /* 0x1FC */ s32 noInputTimer;
+    /* 0x200 */ s32 noInputTimerMax;
     /* 0x204 */ u8 type; // HORSE_TYPE_*, the index of sAnimationHeaders
     /* 0x205 */ char unk_205[0x13];
     /* 0x218 */ SkelAnime skelAnime; // mm's skin.skelAnime
@@ -52,7 +54,7 @@ typedef struct EnHorse {
     /* 0xF5C */ u8 animIndex; // ENHORSE_ANIM_*
     /* 0xF5D */ char unk_F5D[0x3];
     /* 0xF60 */ f32 curFrame;
-    /* 0xF64 */ char unk_F64[0x4];
+    /* 0xF64 */ s32 unk_F64;
     /* 0xF68 */ Vec3f unk_21C; // mm's names, after their offsets there
     /* 0xF74 */ Vec3f unk_228;
     /* 0xF80 */ char unk_F80[0x20];

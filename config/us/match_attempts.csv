@@ -9999,3 +9999,98 @@ run,address,name,outcome,words_off,reason
 26,00500f4c,EnBigpo_RevealedFire,near_miss,11,the light's address is computed in another order
 26,00503698,FUN_00503698,near_miss,19,two registers are exchanged
 26,00504e18,FUN_00504e18,near_miss,22,the game copies the last arguments through float registers
+26,0050acfc,FUN_0050acfc,match,0,"the map x at the middle of the bottom screen, from the map's own x; in src/game/unsorted/map_center_from_table.cpp"
+26,0050ad40,FUN_0050ad40,match,0,"the map y at the middle of the bottom screen, from the map's own y; in src/game/unsorted/map_center_from_table.cpp"
+26,0050c7d8,FUN_0050c7d8,match,0,runs the actor's action and gives its light a color and a radius by its strength; in src/game/unsorted/act_then_light_by_strength.cpp
+26,00513630,FUN_00513630,match,0,sets the actor up with animation 6 when a play flag is 2; in src/game/unsorted/animation_6_when_flag_is_2.cpp
+26,00514d78,Collider_UpdateSpheresElement,match,0,"moves one sphere of a collider to the actor, at its scale; in src/game/unsorted/collider_sphere_to_actor.cpp"
+26,00515590,FUN_00515590,match,0,"starts the horse's action 9 with its walking animation, at 1.5 times the speed; in src/game/actors/En_Horse/z_en_horse_7.cpp"
+26,00515f40,FUN_00515f40,match,0,clears the horse's input timers and starts action 15 with its walking animation; in src/game/actors/En_Horse/z_en_horse_7.cpp
+26,00529ef4,FUN_00529ef4,match,0,mm's func_80BAC220: moves the thief along a line by how far its time has gone; in src/game/actors/En_Suttari/z_en_suttari_7.cpp
+26,00530624,FUN_00530624,match,0,"plays the animation an entry describes, to its last frame when it names none; in src/game/unsorted/play_animation_entry.cpp"
+26,00535f94,FUN_00535f94,match,0,an OverrideLimbDraw: turns limbs 10 and 9 by the head's and the torso's rotation; in src/game/unsorted/limbs_10_9_rotations.cpp
+26,0054e558,FUN_0054e558,match,0,"widens its blast while its timer runs, then changes category and waits to grow back; in src/game/actors/En_Raf/z_en_raf_2.cpp"
+26,0055d560,FUN_0055d560,match,0,"slows to a stop, eases its neck back and waits again when its timer runs out; in src/game/actors/En_Knight/z_en_knight_7.cpp"
+26,00561390,FUN_00561390,match,0,"slides open with its sound until it reaches its place, then stops with another; in src/game/actors/Bg_Keikoku_Saku/z_bg_keikoku_saku_3.cpp"
+26,0056ad84,FUN_0056ad84,match,0,offers to talk while the player is near and facing it; in src/game/actors/En_Talk/z_en_talk_2.cpp
+26,0057c4f8,EnSth_MoonLookingIdle,match,0,looks at the moon and offers to talk about it to a player in front of it; in src/game/actors/En_Sth/z_en_sth_5.cpp
+26,0058ea60,FUN_0058ea60,match,0,walks on with a sound every 17 frames until its timer runs out; in src/game/actors/En_Nwc/z_en_nwc_4.cpp
+26,005a1674,FUN_005a1674,match,0,"sets the scale of the node at +8 when it changes, with its dirty and zero bits; in src/game/unsorted/node_scale_through_owner.cpp"
+26,005a1a54,FUN_005a1a54,match,0,"sets the scale of the node at +0xC when it changes, with its dirty and zero bits; in src/game/unsorted/node_scale_through_owner.cpp"
+26,005a9368,FUN_005a9368,match,0,whether the animation reaches a frame in this step; in src/game/unsorted/animation_reaches_frame.cpp
+26,005aa6e4,FUN_005aa6e4,match,0,"plays its closing animation unless it already plays, and clears its choice; in src/game/unsorted/play_closing_animation.cpp"
+26,005b05f4,FUN_005b05f4,match,0,plays the map button's leaving animation once; in src/game/unsorted/map_button_animations.cpp
+26,005b0a18,FUN_005b0a18,match,0,plays the map button's arriving animation once; in src/game/unsorted/map_button_animations.cpp
+26,005b07fc,FUN_005b07fc,match,0,makes an item the current window if it may be chosen now; in src/game/unsorted/choose_current_window.cpp
+26,005b09bc,FUN_005b09bc,match,0,opens for an update unless it already does; in src/game/unsorted/open_and_contents_animations.cpp
+26,005b39b0,FUN_005b39b0,match,0,shows its contents unless they already show; in src/game/unsorted/open_and_contents_animations.cpp
+26,005c4da4,FUN_005c4da4,match,0,"sets a place block to its start: no offset, full scale, white; in src/game/unsorted/place_block_start.cpp"
+26,005c4e14,FUN_005c4e14,match,0,"the same start as FUN_005c4da4, handed back to the caller; in src/game/unsorted/place_block_start.cpp"
+26,005d43b4,FUN_005d43b4,match,0,sets the decay rate at +0xC from its number; in src/game/unsorted/decay_rate_from_number.cpp
+26,005d4468,FUN_005d4468,match,0,sets the decay rate at +8 from its number; in src/game/unsorted/decay_rate_from_number.cpp
+26,005e94a8,FUN_005e94a8,match,0,the settings a material starts with; in src/game/unsorted/material_start_settings.cpp
+26,005ee038,FUN_005ee038,match,0,scales a matrix's three columns by a vector; in src/game/unsorted/scale_matrix_columns.cpp
+26,005f0a7c,FUN_005f0a7c,match,0,"moves to a new state, with its animation when the last one asked for it; in src/game/unsorted/change_state_with_animation.cpp"
+26,005f7f64,FUN_005f7f64,match,0,shows or hides one of its widgets through its alpha; in src/game/unsorted/widget_shown_by_alpha.cpp
+26,005f95d0,FUN_005f95d0,match,0,"answers a choice: plays the animation for it, tells its owner and changes state; in src/game/unsorted/answer_choice_with_animation.cpp"
+26,006011a0,_ZN9Unk63CAA0C1Ev,match,0,the constructor of the class at 0x63CAA0: clears its fields; in src/game/grezzo/class_0063caa0_2.cpp
+26,00614220,FUN_00614220,match,0,"starts a line at the left, past its margin when it is one of the first; in src/game/unsorted/line_start_with_margin.cpp"
+26,00614c70,FUN_00614c70,match,0,makes a window current again when it is pressed while nothing moves; in src/game/unsorted/press_current_window.cpp
+26,0050c270,FUN_0050c270,near_miss,23,the game passes two stack arguments through float registers
+26,0050cfc0,FUN_0050cfc0,near_miss,3,a constant is loaded one instruction earlier than the game loads it
+26,0051236c,FUN_0051236c,near_miss,2,a byte load comes one instruction later than the game's
+26,00515028,FUN_00515028,near_miss,15,the game writes the first collider bounds through another register and keeps the object later
+26,00516654,FUN_00516654,near_miss,13,the game writes the first collider bounds through another register and keeps the object later
+26,00516cb4,FUN_00516cb4,near_miss,15,the game saves its registers before the early test
+26,00516d48,FUN_00516d48,near_miss,14,the game writes the first collider bounds through another register and keeps the object later
+26,00517778,FUN_00517778,near_miss,11,the game loads the three parts one by one where this form steps the pointer
+26,0052a880,EnRu_DoNothing,near_miss,24,the game keeps the base address in another register
+26,00538514,FUN_00538514,near_miss,8,the sine and the cosine products are in each other's registers
+26,005467ec,EnFz_AimForSkate,near_miss,15,the game reads the limit once and narrows it only when it is negated
+26,0056cba4,FUN_0056cba4,near_miss,6,the game moves the actor into r0 earlier
+26,00582b50,FUN_00582b50,near_miss,,table row: the row ends before the function does
+26,00596d10,FUN_00596d10,near_miss,15,the game stores the position and the size through the same base address
+26,0059c35c,FUN_0059c35c,near_miss,25,the game keeps two field addresses in registers that this form does not
+26,005aa728,FUN_005aa728,near_miss,5,the game branches around the first call where this form makes it conditional
+26,005aeddc,FUN_005aeddc,near_miss,16,the game returns early before it saves a register
+26,005b0960,FUN_005b0960,near_miss,15,string order: it uses a string that lies inside another function's row
+26,005b1048,FUN_005b1048,near_miss,10,the game computes the two indices apart
+26,005c59bc,FUN_005c59bc,near_miss,9,the game copies the color and an integer through float registers (compiler: integers held in VFP registers)
+26,005c7780,FUN_005c7780,near_miss,5,the game stores the lock's first word through the object and the other two through their address
+26,005d1ab4,FUN_005d1ab4,near_miss,2,one load comes one instruction later in the game
+26,005d3bd8,FUN_005d3bd8,near_miss,3,the 0.5 and the sum are in each other's registers
+26,005ddd20,FUN_005ddd20,near_miss,41,the game loads the zero after most of the copies
+26,005def90,FUN_005def90,near_miss,,integers are held in float registers (compiler: integers held in VFP registers)
+26,005e6cf4,FUN_005e6cf4,near_miss,,whole structs of floats are copied through float registers (compiler: whole float structs)
+26,005e6de0,FUN_005e6de0,near_miss,22,the product and the base value are in each other's registers
+26,005e7b88,FUN_005e7b88,near_miss,39,the game copies the color through float registers (compiler: whole float structs)
+26,005e7c70,FUN_005e7c70,near_miss,1,the game tests the byte with teq where this form uses cmp
+26,005eda04,FUN_005eda04,near_miss,,whole structs of floats are copied through float registers (compiler: whole float structs)
+26,005ee498,FUN_005ee498,near_miss,32,the game clamps each part with a copy of the limit
+26,005fe2bc,FUN_005fe2bc,near_miss,46,the game reads the texture again for each size
+26,00603738,FUN_00603738,near_miss,,whole structs of floats are copied through float registers (compiler: whole float structs)
+26,0060fa50,FUN_0060fa50,near_miss,3,the random bits are in another register
+26,0060faa8,FUN_0060faa8,near_miss,3,the random bits are in another register
+26,0060fb34,FUN_0060fb34,near_miss,3,the random bits are in another register
+26,00611168,FUN_00611168,near_miss,4,two float registers are exchanged
+26,00614270,FUN_00614270,near_miss,4,two float registers are exchanged
+26,00614398,FUN_00614398,near_miss,4,two float registers are exchanged
+26,006142dc,FUN_006142dc,near_miss,10,the game branches on the window where this form tests both at once
+26,00614424,FUN_00614424,near_miss,11,the game branches on the window where this form tests both at once
+26,006144dc,FUN_006144dc,near_miss,11,the game branches on the window where this form tests both at once
+26,006145d8,FUN_006145d8,near_miss,11,the game branches on the window where this form tests both at once
+26,00616a68,FUN_00616a68,skipped,,table row: it starts in the middle of a function
+26,00618608,FUN_00618608,near_miss,5,the two objects are in each other's registers
+26,0061c0c4,FUN_0061c0c4,near_miss,28,the game keeps the camera's three field addresses in registers
+26,00618bcc,FUN_00618bcc,skipped,,compiler-made: a static initialiser for a global object
+26,00618c20,FUN_00618c20,skipped,,compiler-made: a static initialiser for a global object
+26,00618c74,FUN_00618c74,skipped,,compiler-made: a static initialiser for a global object
+26,00618d1c,FUN_00618d1c,skipped,,compiler-made: a static initialiser for a global object
+26,00619968,FUN_00619968,skipped,,compiler-made: a static initialiser for a global object
+26,006199f0,FUN_006199f0,skipped,,compiler-made: a static initialiser for a global object
+26,00619a8c,FUN_00619a8c,skipped,,compiler-made: a static initialiser for a global object
+26,0061a49c,FUN_0061a49c,skipped,,compiler-made: a static initialiser for a global object
+26,0061a9b0,FUN_0061a9b0,skipped,,compiler-made: a static initialiser for a global object
+26,0061ae1c,FUN_0061ae1c,skipped,,compiler-made: a static initialiser for a global object
+26,0061af88,FUN_0061af88,skipped,,compiler-made: a static initialiser for a global object
+26,0061b654,FUN_0061b654,skipped,,compiler-made: a static initialiser for a global object

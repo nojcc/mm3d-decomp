@@ -20,6 +20,7 @@ typedef struct EnTalk {
 
 void func_80BDE090(EnTalk* self, PlayState* play); // 0x58A648
 void func_80BDE058(EnTalk* self, PlayState* play); // 0x585978
+void FUN_005676b0(EnTalk* self, PlayState* play);  // 0x5676B0
 
 #ifdef __cplusplus
 }

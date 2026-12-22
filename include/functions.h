@@ -1179,6 +1179,9 @@ void FUN_00491bf8(struct Unk491BF8* self);
 void FUN_003bf7ac(struct Unk491BF8* self, struct PlayState* play);
 void FUN_004166a0(struct Unk491BF8* self, struct PlayState* play);
 void FUN_004c3180(void* arg0, s32 limbIndex, MtxF* mtx, Actor* self);
+void FUN_004e2d64(struct Actor* thisx, struct PlayState* play);
+void FUN_004e29b0(struct Unk3D3CB4* self, struct PlayState* play);
+void FUN_003ea8b0(struct Unk491BF8* self, struct PlayState* play);
 
 #ifdef __cplusplus
 }

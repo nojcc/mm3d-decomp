@@ -45,9 +45,12 @@ typedef struct EnSuttari {
     /* 0xAF0 */ u8 scheduleResult;
     /* 0xAF1 */ char unk_AF1[0x1];
     /* 0xAF2 */ s16 timePathTimeSpeed;
-    /* 0xAF4 */ s32 unk42C; // mm's name, after its offset there
-    /* 0xAF8 */ s32 unk430; // mm's name, after its offset there
-    /* 0xAFC */ char unk_AFC[0x1C];
+    /* 0xAF4 */ s32 unk42C;   // mm's name, after its offset there
+    /* 0xAF8 */ s32 unk430;   // mm's name, after its offset there
+    /* 0xAFC */ s16 unk434;   // mm's name, after its offset there
+    /* 0xAFE */ s16 unk436;   // mm's name, after its offset there
+    /* 0xB00 */ Vec3f unk438; // mm's name, after its offset there
+    /* 0xB0C */ Vec3f unk444; // mm's name, after its offset there
     /* 0xB18 */ s32 animIndex;
     /* 0xB1C */ char unk_B1C[0x2];
     /* 0xB1E */ s16 csIdList[2];
@@ -89,6 +92,8 @@ void func_80BAC2FC(EnSuttari* self, PlayState* play); // 0x471FB0
 
 void func_80BABA90(EnSuttari* self, s32 arg1, u8 arg2);                              // 0x547B78
 s32 func_80BABF64(EnSuttari* self, PlayState* play, ScheduleOutput* scheduleOutput); // 0x419CE4
+
+s32 FUN_00529ef4(Actor* thisx, PlayState* play); // 0x529EF4, mm's func_80BAC220
 
 #ifdef __cplusplus
 }

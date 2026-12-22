@@ -25,6 +25,7 @@ typedef struct BgKeikokuSaku {
 
 void BgKeikokuSaku_Init(Actor* thisx, PlayState* play);   // 0x4B46B4
 void func_80A5389C(BgKeikokuSaku* self, PlayState* play); // 0x571FBC, mm's name
+void FUN_005664e4(BgKeikokuSaku* self, PlayState* play);  // 0x5664E4
 
 #ifdef __cplusplus
 }

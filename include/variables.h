@@ -66,7 +66,9 @@ typedef struct UnkData_006890F4Table {
     /* 0x04 */ char unk_04[0xC];
     /* 0x10 */ f32 unk_10;
     /* 0x14 */ f32 unk_14;
-    /* 0x18 */ char unk_18[0xC];
+    /* 0x18 */ char unk_18[0x4];
+    /* 0x1C */ f32 unk_1C;
+    /* 0x20 */ f32 unk_20;
     /* 0x24 */ f32 unk_24;
     /* 0x28 */ f32 unk_28;
 } UnkData_006890F4Table;

@@ -10,6 +10,7 @@
 #include "z3Dlayout.h"
 
 struct Unk63CAA0 : Unk63C814 {
+    Unk63CAA0();           // 0x6011A0
     virtual ~Unk63CAA0() { // [0] 0x6011F8, [1] 0 (--vfe removed the deleting one)
     } //
     virtual void vfunc_08(Vec3f v);   // [2] 0x600BEC
@@ -23,7 +24,7 @@ struct Unk63CAA0 : Unk63C814 {
 
     /* 0x170 */ f32 unk_170;
     /* 0x174 */ f32 unk_174;
-    /* 0x178 */ u8 unk_178[3];
+    /* 0x178 */ u8 unk_178[4];
     /* 0x17C */ f32 unk_17C;
     /* 0x180 */ f32 unk_180;
     /* 0x184 */ s32 unk_184;
