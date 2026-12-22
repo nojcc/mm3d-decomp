@@ -9233,3 +9233,54 @@ run,address,name,outcome,words_off,reason
 24,0043f25c,FUN_0043f25c,match,0,frees the 10 models from +0xF8C with FUN_00208e4c; in src/game/unsorted/free_model_arrays.cpp
 24,0039a808,FUN_0039a808,match,0,releases each of the 3 models from +0x278 that is set with FUN_00511728; in src/game/unsorted/free_model_arrays.cpp
 24,00467ce4,FUN_00467ce4,match,0,frees each of the 4 models from +0x208 that is set with func_0048E654; in src/game/unsorted/free_model_arrays.cpp
+24,0019fb44,FUN_0019fb44,skipped,,"hand-written assembly: a texture copy loop that uses r4 to r9 without saving them and returns with mov pc, lr"
+24,001a046c,FUN_001a046c,skipped,,"hand-written assembly: a texture copy loop that uses r4 to r9 without saving them and returns with mov pc, lr"
+24,001a06c8,FUN_001a06c8,skipped,,"hand-written assembly: a texture copy loop that uses r4 to r9 without saving them and returns with mov pc, lr"
+24,001a6144,FUN_001a6144,skipped,,"hand-written assembly: a texture copy loop that uses r4 to r9 without saving them and returns with mov pc, lr"
+24,001a6a6c,FUN_001a6a6c,skipped,,"hand-written assembly: a texture copy loop that uses r4 to r9 without saving them and returns with mov pc, lr"
+24,001a6cc8,FUN_001a6cc8,skipped,,"hand-written assembly: a texture copy loop that uses r4 to r9 without saving them and returns with mov pc, lr"
+24,001ac744,FUN_001ac744,skipped,,"hand-written assembly: a texture copy loop that uses r4 to r9 without saving them and returns with mov pc, lr"
+24,001ad06c,FUN_001ad06c,skipped,,"hand-written assembly: a texture copy loop that uses r4 to r9 without saving them and returns with mov pc, lr"
+24,001ad2c8,FUN_001ad2c8,skipped,,"hand-written assembly: a texture copy loop that uses r4 to r9 without saving them and returns with mov pc, lr"
+24,001a0814,FUN_001a0814,skipped,,"hand-written assembly: a texture copy loop that uses r4 to r9 without saving them and returns with mov pc, lr"
+24,001a6e14,FUN_001a6e14,skipped,,"hand-written assembly: a texture copy loop that uses r4 to r9 without saving them and returns with mov pc, lr"
+24,001ad414,FUN_001ad414,skipped,,"hand-written assembly: a texture copy loop that uses r4 to r9 without saving them and returns with mov pc, lr"
+24,0013f1f8,FUN_0013f1f8,skipped,,hand-written assembly: an exclusive load and store (ldrex/strex) loop
+24,00193a10,FUN_00193a10,near_miss,7,calls FUN_001b56ec with its two arguments on four entries; the game keeps the arguments in the other registers
+24,001d615c,FUN_001d615c,near_miss,5,calls a function with a word of each of 24 objects; the game forms the array element's address in full before loading it
+24,001d6308,FUN_001d6308,near_miss,5,calls a function with a word of each of 24 objects; the game forms the array element's address in full before loading it
+24,001bb184,FUN_001bb184,near_miss,17,"returns the index of the entry with the given id, or 0xFF; armcc unrolls the search loop by two, the game does not"
+24,001947f8,FUN_001947f8,near_miss,11,calls FUN_001b5ef8 on the object of each link in the list at +8; the game recomputes the list head each time round
+24,0015e97c,FUN_0015e97c,near_miss,,walks to the end of each of 12 lists without using the result; armcc removes a loop with no effect
+24,001a0308,FUN_001a0308,skipped,,"hand-written assembly: a texture copy loop that uses r4 to r9 without saving them and returns with mov pc, lr"
+24,001a08fc,FUN_001a08fc,skipped,,"hand-written assembly: a texture copy loop that uses r4 to r9 without saving them and returns with mov pc, lr"
+24,001a6908,FUN_001a6908,skipped,,"hand-written assembly: a texture copy loop that uses r4 to r9 without saving them and returns with mov pc, lr"
+24,001a6efc,FUN_001a6efc,skipped,,"hand-written assembly: a texture copy loop that uses r4 to r9 without saving them and returns with mov pc, lr"
+24,001acf08,FUN_001acf08,skipped,,"hand-written assembly: a texture copy loop that uses r4 to r9 without saving them and returns with mov pc, lr"
+24,001ad4fc,FUN_001ad4fc,skipped,,"hand-written assembly: a texture copy loop that uses r4 to r9 without saving them and returns with mov pc, lr"
+24,0019f6f0,FUN_0019f6f0,skipped,,"hand-written assembly: a texture copy loop that uses r4 to r9 without saving them and returns with mov pc, lr"
+24,0019fa3c,FUN_0019fa3c,skipped,,"hand-written assembly: a texture copy loop that uses r4 to r9 without saving them and returns with mov pc, lr"
+24,001a0174,FUN_001a0174,skipped,,"hand-written assembly: a texture copy loop that uses r4 to r9 without saving them and returns with mov pc, lr"
+24,001a5cf0,FUN_001a5cf0,skipped,,"hand-written assembly: a texture copy loop that uses r4 to r9 without saving them and returns with mov pc, lr"
+24,001a603c,FUN_001a603c,skipped,,"hand-written assembly: a texture copy loop that uses r4 to r9 without saving them and returns with mov pc, lr"
+24,001a6774,FUN_001a6774,skipped,,"hand-written assembly: a texture copy loop that uses r4 to r9 without saving them and returns with mov pc, lr"
+24,001ac2f0,FUN_001ac2f0,skipped,,"hand-written assembly: a texture copy loop that uses r4 to r9 without saving them and returns with mov pc, lr"
+24,001ac63c,FUN_001ac63c,skipped,,"hand-written assembly: a texture copy loop that uses r4 to r9 without saving them and returns with mov pc, lr"
+24,001acd74,FUN_001acd74,skipped,,"hand-written assembly: a texture copy loop that uses r4 to r9 without saving them and returns with mov pc, lr"
+24,0017cf58,FUN_0017cf58,near_miss,,calls a function on the object of each link in the list at +4; the game recomputes the list head each time round (as 0x1947F8)
+24,001c1f28,FUN_001c1f28,near_miss,,calls a function on the object of each link in the list at +4; the game recomputes the list head each time round (as 0x1947F8)
+24,001cc00c,FUN_001cc00c,near_miss,,calls a function on the object of each link in the list at +4; the game recomputes the list head each time round (as 0x1947F8)
+24,004896f4,FUN_004896f4,near_miss,,"frees its models; the game sets up arguments it never uses, left by an inlined empty function"
+24,00145588,FUN_00145588,near_miss,,"copies an empty string into each of four 0x40-byte names with FUN_00100380, then clears two words; the copy routine is Thumb code, which the game reaches with blx"
+24,0038fe14,FUN_0038fe14,near_miss,6,"destroys a collider, runs FUN_001fd148 and frees 15 models; the game keeps self and the counter in the other registers"
+24,00239564,FUN_00239564,near_miss,16,counts up one of two halfwords at +0x210 of D_007761D8 by type; the game updates them as one word with pkhbt
+24,00112400,FUN_00112400,match,0,clears the word and sets the byte to 3 in each of the 22 eight-byte entries from +4; in src/game/unsorted/reset_entry_table_22.cpp
+24,00112434,FUN_00112434,match,0,clears the word and sets the byte to 3 in each of the 22 eight-byte entries from +4; in src/game/unsorted/reset_entry_table_22.cpp
+24,001f581c,SeqPlayerMgr::FUN_001f581c,match,0,stops the sequence on each of the five players over the given frames; in src/game/unsorted/stop_five_sequences.cpp
+24,0050d024,FUN_0050d024,match,0,"moves the byte at +2 up by 7 to at most 135 when the signed byte at +1 is above 30, else down by 9 to at least 0; in src/game/unsorted/step_byte_by_level.cpp"
+24,003423e0,FUN_003423e0,match,0,"moves the byte at +0x216 up by 7 to at most 255 at night, else down by 7 to at least 0; in src/game/unsorted/step_byte_by_level.cpp"
+24,001112bc,FUN_001112bc,match,0,"runs FUN_001332c0 on the three 0x408-byte entries at +4 and on the one at +8, then clears +0xC; in src/game/unsorted/clear_entries_408.cpp"
+24,00112f58,FUN_00112f58,match,0,calls FUN_00112e9c on each of the count at +0x10 0x7C-byte entries at +0x1C; in src/game/unsorted/each_entry_112e9c.cpp
+24,005dfc60,FUN_005dfc60,match,0,calls FUN_005dc840 on each of the count at +4 objects in the array at +8; returns 0; in src/game/unsorted/each_object_5dc840.cpp
+24,00198784,FUN_00198784,match,0,queues each of the two models from +0xC8 that is set with FUN_001eea40's singleton and its argument; in src/game/unsorted/queue_two_models.cpp
+24,001cc548,FUN_001cc548,match,0,"calls FUN_001d6870 with its argument on each set object of its array, for the count at +8; in src/game/unsorted/each_object_1d6870.cpp"
