@@ -219,7 +219,8 @@ typedef struct MessageWindow {
 
 // Its vtable (0x63D48C) gives the values of the messages' variables (src/game/grezzo/class_0063d48c.cpp).
 typedef struct MessageMgr {
-    /* 0x000 */ char unk_000[MESSAGE_MGR_WINDOW];
+    /* 0x000 */ char unk_000[0x28];
+    /* 0x028 */ s32 unk_028; // an index FUN_0017ea60 reads
     /* 0x02C */ MessageWindow* window;
     /* 0x030 */ struct UiLayout* layout; // Play_UiUpdated runs UiLayout_Calc on it
     /* 0x034 */ char unk_034[0x84];

@@ -8833,3 +8833,103 @@ run,address,name,outcome,words_off,reason
 24,00508fa8,FUN_00508fa8,match,0,"returns 0 unless bit 0 of the byte at +0x2F of its third argument is set, and otherwise whether FUN_004a7b1c gives a value other than 0 for its +0x40, its fourth and fifth arguments; in src/game/unsorted/byte_2f_bit0_test.cpp"
 24,005bfd68,FUN_005bfd68,match,0,"when its third argument differs from the byte at +0x9F, calls its slot 26 with its second argument, the old byte, the new one and its fourth argument, and stores the new one; in src/game/unsorted/byte_9f_slot_26.cpp"
 24,00132b34,FUN_00132b34,match,0,"stores the size at +0x10, copies its source to the buffer at +4 and, when the byte at +0x18 is set, to the buffer at +8 too; in src/game/unsorted/copy_to_both_buffers.cpp"
+24,00241888,FUN_00241888,skipped,,"runtime library: part of the floating-point routines, in Thumb code"
+24,0010052c,FUN_0010052c,skipped,,compiler-made: a Thumb interworking veneer behind a mid-function NOP
+24,001d0614,FUN_001d0614,near_miss,0,table row: a mid-function NOP joins two functions in one row
+24,0058afe0,FUN_0058afe0,near_miss,4,points speakData at entry 5 of sEnTest3SpeakData and returns EnTest3_HandleSchedule_CanTalk; the two literal-pool words sit in the other order
+24,001d67d0,FUN_001d67d0,near_miss,4,"hands the low byte of a word to FUN_001d99bc with D_007C1754; the game loads the whole word and masks it, armcc loads the byte"
+24,00162294,FUN_00162294,near_miss,2,"calls a reader and FUN_001622ec when its result is negative; the game tests bit 31 with lsrs, armcc with cmp or tst (as 0x192E1C's callers)"
+24,001635a0,FUN_001635a0,near_miss,2,"calls a reader and FUN_001622ec when its result is negative; the game tests bit 31 with lsrs, armcc with cmp or tst (as 0x192E1C's callers)"
+24,001636ac,FUN_001636ac,near_miss,2,"calls a reader and FUN_001622ec when its result is negative; the game tests bit 31 with lsrs, armcc with cmp or tst (as 0x192E1C's callers)"
+24,001636c8,FUN_001636c8,near_miss,2,"calls a reader and FUN_001622ec when its result is negative; the game tests bit 31 with lsrs, armcc with cmp or tst (as 0x192E1C's callers)"
+24,001636e4,FUN_001636e4,near_miss,2,"calls a reader and FUN_001622ec when its result is negative; the game tests bit 31 with lsrs, armcc with cmp or tst (as 0x192E1C's callers)"
+24,00163700,FUN_00163700,near_miss,2,"calls a reader and FUN_001622ec when its result is negative; the game tests bit 31 with lsrs, armcc with cmp or tst (as 0x192E1C's callers)"
+24,00163744,FUN_00163744,near_miss,2,"calls a reader and FUN_001622ec when its result is negative; the game tests bit 31 with lsrs, armcc with cmp or tst (as 0x192E1C's callers)"
+24,00163760,FUN_00163760,near_miss,2,"calls a reader and FUN_001622ec when its result is negative; the game tests bit 31 with lsrs, armcc with cmp or tst (as 0x192E1C's callers)"
+24,0016377c,FUN_0016377c,near_miss,2,"calls a reader and FUN_001622ec when its result is negative; the game tests bit 31 with lsrs, armcc with cmp or tst (as 0x192E1C's callers)"
+24,001637d8,FUN_001637d8,near_miss,2,"calls a reader and FUN_001622ec when its result is negative; the game tests bit 31 with lsrs, armcc with cmp or tst (as 0x192E1C's callers)"
+24,001637f4,FUN_001637f4,near_miss,2,"calls a reader and FUN_001622ec when its result is negative; the game tests bit 31 with lsrs, armcc with cmp or tst (as 0x192E1C's callers)"
+24,00163810,FUN_00163810,near_miss,2,"calls a reader and FUN_001622ec when its result is negative; the game tests bit 31 with lsrs, armcc with cmp or tst (as 0x192E1C's callers)"
+24,0010431c,FUN_0010431c,near_miss,2,"calls four start-up functions in turn; the game calls the last with bl and returns, armcc tail-calls it"
+24,0015a79c,FUN_0015a79c,near_miss,2,"returns 4 plus four bytes per entry, rounded up to 4; armcc folds 4 + 3 into 7"
+24,00514bd0,FUN_00514bd0,near_miss,4,"calls FUN_004f9374 with its first argument, -1, 0, 300 and its second; the argument set-up is in another order"
+24,001c1968,FUN_001c1968,near_miss,4,sets or clears bit 1 of the byte at +7 and hands it on; the game loads the byte after the test
+24,005a95c8,FUN_005a95c8,near_miss,3,calls FUN_00193e1c with entry i of the array at +0x4CC when it is set; the game moves the argument before the test
+24,0011b008,FUN_0011b008,near_miss,,table row: the row runs past the function's last instruction into five unreferenced pool words
+24,0013024c,FUN_0013024c,near_miss,,runs three start-up functions and reports a fatal error with the pc when the last fails; the game tests bit 31 with lsrs (as FUN_00192e1c's other callers)
+24,0013f728,FUN_0013f728,near_miss,,runs three start-up functions and reports a fatal error with the pc when the last fails; the game tests bit 31 with lsrs (as FUN_00192e1c's other callers)
+24,001345cc,FUN_001345cc,near_miss,6,"sets the byte at +8 to 3 inside the critical section at +0x17C; the game loads 3 into a saved register before entering, as an inlined setter would"
+24,001219b4,FUN_001219b4,near_miss,,"reports a fatal error with the pc when FUN_001219dc fails; the game tests bit 31 twice, the second with lsrs"
+24,001352c0,FUN_001352c0,near_miss,,"table row: the row starts mid-function, after another function's push"
+24,0016371c,FUN_0016371c,near_miss,,"returns FUN_0017b568's result when it is 0xC9405001, else calls FUN_001622ec when it is negative and returns 0; the game tests bit 31 with lsrs"
+24,001da14c,FUN_001da14c,near_miss,,hands the low byte of a word to FUN_001dcc18 with D_007C1754 and sets the byte at +0xC; the game loads the whole word and masks it (as 0x1D67D0)
+24,001d698c,FUN_001d698c,near_miss,2,"calls FUN_001dcec4 with entry i and its value, storing the value at +0x1C when its flag is set; the game saves the two arguments in the other order"
+24,00223eb4,FUN_00223eb4,near_miss,2,"writes its model to entry i with FUN_001c10e0, then updates the model; the game swaps the arguments through r4 before indexing"
+24,00260c04,FUN_00260c04,near_miss,9,copies each limb's saved matrix from the array at +0x176C and returns 0; the game computes the address before its push
+24,002d3304,FUN_002d3304,near_miss,3,mm's Interface_SetPerfectLetters: sets perfectLettersOn and calls FUN_005f5798 with the perfect layout; register allocation differs
+24,00112d44,FUN_00112d44,match,0,"calls FUN_0013c20c with the name ""data:""; in src/game/unsorted/name_data_call.cpp"
+24,005ffe98,FUN_005ffe98,match,0,"calls FUN_001b83b8 on the object at +0x178 with its argument, -1 and 0; in src/game/unsorted/object_178_call_1b83b8.cpp"
+24,0016e688,FUN_0016e688,match,0,"calls FUN_00196c6c with +0x290, its argument and the signed byte at +0x440F; in src/game/unsorted/call_196c6c_byte_440f.cpp"
+24,001cd398,FUN_001cd398,match,0,returns bit 0x1000 of what FUN_001c66fc returns for +0x39C; in src/game/unsorted/bits_of_1c66fc_39c.cpp
+24,001cd3ac,FUN_001cd3ac,match,0,returns bit 0x4000 of what FUN_001c66fc returns for +0x39C; in src/game/unsorted/bits_of_1c66fc_39c.cpp
+24,001cd3c0,FUN_001cd3c0,match,0,returns bit 0x40000000 of what FUN_001c66fc returns for +0x39C; in src/game/unsorted/bits_of_1c66fc_39c.cpp
+24,00138cf8,FUN_00138cf8,match,0,"calls FUN_0014efd0, then FUN_00145a84 on the heap at DAT_0072f7f0; in src/game/unsorted/heap_call_after_14efd0.cpp"
+24,0019347c,FUN_0019347c,match,0,"stores two words in entry i of the arrays at +0x14 and +0x1C, then hands all three to FUN_001c18fc with D_007C92B8; in src/game/unsorted/entry_pair_store_1c18fc.cpp"
+24,001cb960,FUN_001cb960,match,0,"clears entry i of the arrays at +0x14 and +0x1C, then hands it to FUN_001c18fc with D_007C92B8; in src/game/unsorted/entry_pair_store_1c18fc.cpp"
+24,00500404,FUN_00500404,match,0,"calls FUN_00237624 with its arguments, then plays sound 0x10001EF; in src/game/unsorted/call_then_sfx_10001ef.cpp"
+24,0050d4b4,FUN_0050d4b4,match,0,"spawns shield particles with its arguments, then plays sound 0x10001EF; in src/game/unsorted/call_then_sfx_10001ef.cpp"
+24,0050f718,FUN_0050f718,match,0,"calls FUN_00237958 with its arguments, then plays sound 0x10001EF; in src/game/unsorted/call_then_sfx_10001ef.cpp"
+24,0012fe74,FUN_0012fe74,match,0,"calls FUN_0012f878 with 0, FUN_0012fc2c with 1, then FUN_0012fe90; in src/game/unsorted/three_start_calls_12fe74.cpp"
+24,00135f04,FUN_00135f04,match,0,"returns 0 when the word at +0x10 is 0, and otherwise what FUN_00143764 returns for it with bit 0 flipped; in src/game/unsorted/flip_143764_result.cpp"
+24,0017ea60,FUN_0017ea60,match,0,returns the word at +0x1A8 of its array entry the message manager's index at +0x28 picks; in src/game/unsorted/message_index_entry.cpp
+24,0018f094,FUN_0018f094,match,0,calls FUN_001bb014 with its arguments when the byte at +0x440E is set; in src/game/unsorted/byte_440e_call_1bb014.cpp
+24,002d925c,FUN_002d925c,match,0,"runs FUN_001fdb54 on +0x950 and FUN_001fd148 on the skeleton, in the game's order; in src/game/unsorted/free_part_then_skeleton.cpp"
+24,0031e3a8,FUN_0031e3a8,match,0,"runs FUN_001fdb54 on +0x2F0 and FUN_001fd148 on the skeleton, in the game's order; in src/game/unsorted/free_part_then_skeleton.cpp"
+24,00329218,FUN_00329218,match,0,"runs FUN_001fdb54 on +0x8A0 and FUN_001fd148 on the skeleton, in the game's order; in src/game/unsorted/free_part_then_skeleton.cpp"
+24,002d95e8,FUN_002d95e8,match,0,"runs FUN_001fdb54 on +0xCC4 and FUN_001fd148 on the skeleton, in the game's order; in src/game/unsorted/free_part_then_skeleton.cpp"
+24,0031abcc,FUN_0031abcc,match,0,"runs FUN_001fdb54 on +0xB74 and FUN_001fd148 on the skeleton, in the game's order; in src/game/unsorted/free_part_then_skeleton.cpp"
+24,0031b5b4,FUN_0031b5b4,match,0,"runs FUN_001fdb54 on +0xAA4 and FUN_001fd148 on the skeleton, in the game's order; in src/game/unsorted/free_part_then_skeleton.cpp"
+24,003217d8,FUN_003217d8,match,0,"runs FUN_001fdb54 on +0x9CC and FUN_001fd148 on the skeleton, in the game's order; in src/game/unsorted/free_part_then_skeleton.cpp"
+24,00321fb4,FUN_00321fb4,match,0,"runs FUN_001fdb54 on +0xA94 and FUN_001fd148 on the skeleton, in the game's order; in src/game/unsorted/free_part_then_skeleton.cpp"
+24,00323794,FUN_00323794,match,0,"runs FUN_001fdb54 on +0x89C and FUN_001fd148 on the skeleton, in the game's order; in src/game/unsorted/free_part_then_skeleton.cpp"
+24,0045de38,FUN_0045de38,match,0,"runs FUN_001fdb54 on +0xBEC and FUN_001fd148 on the skeleton, in the game's order; in src/game/unsorted/free_part_then_skeleton.cpp"
+24,0049cb88,FUN_0049cb88,match,0,"runs FUN_001fdb54 on +0x834 and FUN_001fd148 on the skeleton, in the game's order; in src/game/unsorted/free_part_then_skeleton.cpp"
+24,004b6d04,FUN_004b6d04,match,0,"runs FUN_001fdb54 on +0x96C and FUN_001fd148 on the skeleton, in the game's order; in src/game/unsorted/free_part_then_skeleton.cpp"
+24,00592378,FUN_00592378,match,0,"runs FUN_001fdb54 on +0xCD8 and FUN_001fd148 on the skeleton, in the game's order; in src/game/unsorted/free_part_then_skeleton.cpp"
+24,00589bfc,FUN_00589bfc,match,0,"changes Obj_Um's animation to OBJ_UM_ANIM_IDLE, then updates its skeleton; in src/game/unsorted/obj_um_idle_update.cpp"
+24,0011e4ec,FUN_0011e4ec,near_miss,0,"stores FUN_0013618c's buffer at +0x30 of sKankyoData; matches, but declaring that field changes Environment_NewDay's code"
+24,00124dc8,FUN_00124dc8,match,0,"calls FUN_0016209c on +0xC and returns 2 when FUN_001303c0 returns a value other than 0, else 1; in src/game/unsorted/two_or_one_after_303c0.cpp"
+24,00165438,FUN_00165438,match,0,"calls its slot 2 with its first two arguments, 0 and its third, and returns the low byte; in src/game/unsorted/slot_2_low_byte.cpp"
+24,001807b8,FUN_001807b8,match,0,"returns -1 when the word at +0x38 is 0, and otherwise what FUN_00199030 returns for it with 1 and its argument; in src/game/unsorted/word_38_call_199030.cpp"
+24,0038ddec,FUN_0038ddec,match,0,releases the model at +0x614 with FUN_0020b8b8 and clears it; in src/game/unsorted/release_model_and_clear.cpp
+24,003a3410,FUN_003a3410,match,0,releases the model at +0xE2C with FUN_0020b8b8 and clears it; in src/game/unsorted/release_model_and_clear.cpp
+24,0040a040,FUN_0040a040,match,0,releases the model at +0x1F8 with FUN_0020b8b8 and clears it; in src/game/unsorted/release_model_and_clear.cpp
+24,0034f82c,FUN_0034f82c,match,0,"releases the model at +0x23C with FUN_0020b8b8, clears it, then calls FUN_00511728 on +0x238; in src/game/unsorted/release_model_and_clear.cpp"
+24,00403ee0,FUN_00403ee0,match,0,"runs FUN_001fd148 on the skeleton at +0x3EC, then hands the model at +0x6E8 to FUN_001ee4b4; in src/game/unsorted/skeleton_then_model_6e8.cpp"
+24,00519eb4,FUN_00519eb4,match,0,returns a random whole number from -range to range - 1; in src/game/unsorted/random_signed_range.cpp
+24,005c51b0,FUN_005c51b0,match,0,"calls FUN_005c55e8 with entry i of the array at +0x14, when it is set, with 0 and -1; in src/game/unsorted/entry_14_call_5c55e8.cpp"
+24,00616ab0,FUN_00616ab0,match,0,"calls FUN_00140804 on +0xD4 of what FUN_001d6f7c returns, when it returns something; in src/game/unsorted/object_d4_call_140804.cpp"
+24,00129264,FUN_00129264,match,0,"calls FUN_0011add0 with its second argument, then FUN_00129288 with the entry its signed byte at +1 indexes; in src/game/unsorted/call_11add0_then_entry.cpp"
+24,00136240,FUN_00136240,match,0,"returns the word at +0x170, read inside the critical section at +0x17C; in src/game/unsorted/locked_word_170.cpp"
+24,00165378,FUN_00165378,match,0,"stores its argument at +4 and what FUN_001804e0 returns for it at +0x10C, then sets up the critical section at +0x110; in src/game/unsorted/store_and_init_lock_110.cpp"
+24,0016a3f8,FUN_0016a3f8,match,0,"looks up entry 31 of the table at +0x14 with FUN_001bd83c and returns its value, or -1 when there is none; in src/game/unsorted/table_entry_values.cpp"
+24,00180520,FUN_00180520,match,0,"looks up entry 1 of the table at +0x14 with FUN_001bd83c and returns its value, or 0 when there is none; in src/game/unsorted/table_entry_values.cpp"
+24,00180570,FUN_00180570,match,0,"looks up entry 17 of the table at +0x14 with FUN_001bd83c and returns its value, or 0 when there is none; in src/game/unsorted/table_entry_values.cpp"
+24,0060bc04,FUN_0060bc04,match,0,"looks up entry 2 of the table at +0x0 with FUN_001bd83c and returns its low byte, or 0x40 when there is none; in src/game/unsorted/table_entry_values.cpp"
+24,0060bdc4,FUN_0060bdc4,match,0,"looks up entry 0 of the table at +0x0 with FUN_001bd83c and returns its low byte, or 0x40 when there is none; in src/game/unsorted/table_entry_values.cpp"
+24,001805c0,FUN_001805c0,match,0,"looks up entry 2 of the table at +0x14 with FUN_001bd83c and returns its low byte, or 0x40 when there is none; in src/game/unsorted/table_entry_values.cpp"
+24,00198c94,FUN_00198c94,match,0,"looks up entry 0 of the table at +0x4 with FUN_001bd83c and returns its low byte, or 0x40 when there is none; in src/game/unsorted/table_entry_values.cpp"
+24,00198ce8,FUN_00198ce8,match,0,"looks up entry 2 of the table at +0x4 with FUN_001bd83c and returns its low byte, or 0x40 when there is none; in src/game/unsorted/table_entry_values.cpp"
+24,00198d84,FUN_00198d84,match,0,"looks up entry 1 of the table at +0x4 with FUN_001bd83c and returns its low byte, or 0x60 when there is none; in src/game/unsorted/table_entry_values.cpp"
+24,001bd5b8,FUN_001bd5b8,match,0,"looks up entry 0 of the table at +0x8 with FUN_001bd83c and returns its low byte, or 0x40 when there is none; in src/game/unsorted/table_entry_values.cpp"
+24,001bd6ac,FUN_001bd6ac,match,0,"looks up entry 1 of the table at +0xC with FUN_001bd83c and returns its low byte, or 0x40 when there is none; in src/game/unsorted/table_entry_values.cpp"
+24,0016ab64,FUN_0016ab64,match,0,"returns what FUN_0017be2c returns for its first word and 32, less 24 and rounded down to 32, or 0 when it is below 24; in src/game/unsorted/aligned_count_17be2c.cpp"
+24,00248370,FUN_00248370,match,0,copies each limb's matrix into the array at +0x176C and returns 0; in src/game/unsorted/save_limb_matrices_176c.cpp
+24,00516e78,FUN_00516e78,match,0,"calls FUN_00237958 with its first two arguments and 8, then plays sound 0x10001EF at its third; in src/game/unsorted/collision_call_sfx_at_pos.cpp"
+24,00516e9c,FUN_00516e9c,match,0,"calls FUN_00237958 with its first two arguments and 8, then plays sound 0x100024E at its third; in src/game/unsorted/collision_call_sfx_at_pos.cpp"
+24,005171ec,FUN_005171ec,match,0,"calls FUN_00237624 with its first two arguments and 8, then plays sound 0x100024E at its third; in src/game/unsorted/collision_call_sfx_at_pos.cpp"
+24,001090e0,FUN_001090e0,match,0,"runs FUN_00121530, then stores the CRC of its first 0x408 bytes at +0x408; in src/game/unsorted/crc_after_121530.cpp"
+24,00136624,FUN_00136624,match,0,"stores 0x1C00 through its argument, sets bit 16 and bit 12 and clears bit 13 of the word at +0x770 of D_006A44E4, then hands it to FUN_00146e3c; in src/game/unsorted/set_word_770_bits.cpp"
+24,0015550c,FUN_0015550c,match,0,returns the 0x5C-byte entry of the array at +0x1C that FUN_0016a300's low 24 bits pick; in src/game/unsorted/entry_5c_by_id.cpp
+24,001f4990,FUN_001f4990,match,0,"frees the buffer at +8 of entry i (0xAC bytes each) from the heap at DAT_0072f7f0, when it is set; in src/game/unsorted/free_entry_buffer_ac.cpp"
+24,004c2298,FUN_004c2298,match,0,"calls FUN_0022c284 with its arguments and 0x219, then stores 0x8000 in the halfword at +0x11DF8 of its second; in src/game/unsorted/set_halfword_11df8.cpp"
