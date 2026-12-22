@@ -8169,3 +8169,142 @@ run,address,name,outcome,words_off,reason
 24,0060a7e0,FUN_0060a7e0,match,0,the halfword at +2 of the 8-byte entry the signed halfword at +0x40 picks; in src/game/unsorted/entry_by_index_40.cpp
 24,0060a7fc,FUN_0060a7fc,match,0,the byte at +1 of the 8-byte entry the signed halfword at +0x40 picks; in src/game/unsorted/entry_by_index_40.cpp
 24,006122f8,FUN_006122f8,match,0,bit 0 of the byte at +0x84 of the object at +0x17C; in src/game/unsorted/sub_17c_bit_0.cpp
+24,00609f34,FUN_00609f34,near_miss,3,"clears the word at +0x10D8; the game loads 0x10D8 from its literal pool and stores through a register offset, armcc adds 0x1000 and stores at +0xD8"
+24,005eb74c,FUN_005eb74c,near_miss,3,"stores a halfword in entry M (0x18 bytes) at +0x130 of row N (0x180 bytes) of the rows at +4; the game computes the entry offset after the row address, armcc before"
+24,005eb7b0,FUN_005eb7b0,near_miss,2,stores the word its fourth argument points to in entry M (0x18 bytes) at +0xF8 of row N (0x180 bytes) of the rows at +4; register choice for the entry offset differs
+24,0023bd80,FUN_0023bd80,near_miss,8,"sets upgrade N of the save's upgrades to its second argument, through gUpgradeShifts and the masks at 0x626CDC; the game loads the shift before the mask"
+24,004c17b0,FUN_004c17b0,near_miss,2,"copies three words of its third argument to +0x76C..+0x774 of its fourth unless byte N of the table at 0x622586 is its second argument; the game indexes the table as [index, base]"
+24,001ccd78,FUN_001ccd78,near_miss,2,"calls FUN_001b4e1c with its first argument, that plus 4 and its second plus 4; destination argument first: the game computes r1 before r2"
+24,002ff250,FUN_002ff250,near_miss,2,"FUN_00300bb8's string, 4 bytes on; the game adds with adds, which sets the flags"
+24,003022e0,FUN_003022e0,near_miss,4,"calls FUN_0016ae7c with 0; the game calls it and returns, with movs, where armcc tail-calls"
+24,001066e4,FUN_001066e4,skipped,,hand-written assembly: an SVC 0x38 wrapper
+24,0010fdc8,FUN_0010fdc8,skipped,,hand-written assembly: an SVC 0x21 wrapper
+24,0010fde0,FUN_0010fde0,skipped,,hand-written assembly: an SVC 0x37 wrapper
+24,0011d868,FUN_0011d868,skipped,,hand-written assembly: an SVC 0x2D wrapper
+24,0011d8a4,FUN_0011d8a4,skipped,,hand-written assembly: an SVC 0x27 wrapper
+24,0012a17c,FUN_0012a17c,skipped,,hand-written assembly: an SVC 0x35 wrapper
+24,001bed60,FUN_001bed60,skipped,,hand-written assembly: an SVC 0x17 wrapper
+24,0012a11c,FUN_0012a11c,skipped,,hand-written assembly: an SVC 0x22 wrapper
+24,0019c328,FUN_0019c328,skipped,,hand-written assembly: a jump through a pc-relative table
+24,001a2928,FUN_001a2928,skipped,,hand-written assembly: a jump through a pc-relative table
+24,001a8f28,FUN_001a8f28,skipped,,hand-written assembly: a jump through a pc-relative table
+24,00300bc4,FUN_00300bc4,skipped,,runtime library: __aeabi_lmul
+24,00141b30,FUN_00141b30,near_miss,0,table row: a mid-function NOP joins two functions in one row
+24,001634e4,FUN_001634e4,near_miss,0,table row: a mid-function NOP joins two functions in one row
+24,001c44fc,FUN_001c44fc,near_miss,0,table row: a mid-function NOP joins two functions in one row
+24,00167210,FUN_00167210,near_miss,0,table row: a mid-function NOP joins two functions in one row
+24,00592814,FUN_00592814,near_miss,0,table row: a mid-function NOP joins two functions in one row
+24,0060ce48,FUN_0060ce48,near_miss,0,table row: a mid-function NOP joins two functions in one row
+24,0060cf3c,FUN_0060cf3c,near_miss,0,table row: a mid-function NOP joins two functions in one row
+24,00125960,FUN_00125960,near_miss,0,table row: a mid-function NOP joins two functions in one row
+24,00157364,FUN_00157364,near_miss,0,table row: a mid-function NOP joins two functions in one row
+24,00157548,FUN_00157548,near_miss,0,table row: a mid-function NOP joins two functions in one row
+24,001d8804,FUN_001d8804,skipped,,hand-written assembly: an SVC 0x1E wrapper
+24,001066c0,FUN_001066c0,skipped,,hand-written assembly: an SVC 0x01 wrapper
+24,0011d880,FUN_0011d880,skipped,,hand-written assembly: an SVC 0x08 wrapper
+24,00182534,FUN_00182534,skipped,,hand-written assembly: an SVC 0x25 wrapper
+24,001320a0,FUN_001320a0,near_miss,9,"sets the byte at +5 to 2; the game keeps the address +0xAC in r0 and tests a constant 1 from an inlined call, which armcc folds away"
+24,0042e95c,FUN_0042e95c,near_miss,8,"frees the model at +0x254; the game first sets up arguments for an inlined call (play, +0x1FC) that returns a constant, which armcc folds away"
+24,0015b908,FUN_0015b908,near_miss,0,table row: a mid-function NOP joins two functions in one row
+24,0015ba8c,FUN_0015ba8c,near_miss,0,table row: a mid-function NOP joins two functions in one row
+24,00132c84,FUN_00132c84,near_miss,1,stores its second argument at +0x28 of FUN_0015aa4c's entry when the entry's halfword at +4 is 0x229; the game zero-extends the halfword again (uxth) after loading it
+24,004da8cc,FUN_004da8cc,near_miss,8,"kills the actor when the play state's byte at +0x883B is set, then sets the function at +0x1FC; the game reaches the byte with add 0x8000, armcc loads 0x883B from the literal pool"
+24,003e3120,FUN_003e3120,near_miss,5,changes En_Gm's animation to 13 and sets the function at +0xEF0; register order: the game keeps self in r4 and the 1 it returns in r5
+24,0048eb04,FUN_0048eb04,near_miss,5,changes En_Gm's animation to 10 and sets the function at +0xEF0; register order: the game keeps self in r4 and the 1 it returns in r5
+24,00155050,FUN_00155050,near_miss,4,"calls FUN_001b4ddc with +0xC of its first argument and +0x104 of its second, then FUN_00155078 with both; register order of the two saved arguments differs"
+24,00167970,FUN_00167970,near_miss,10,stores the byte at +4 of its second argument at +0xD8 and passes that address on; the game keeps the frame and copies of an inlined call that armcc drops
+24,00109208,FUN_00109208,near_miss,11,points its first word at +8 and clears five words; the game saves r4 and keeps a copy of its argument for an inlined call that armcc drops
+24,005a9408,FUN_005a9408,near_miss,,"sets up arguments for an inlined call (play, +0x654) that returns a constant, as 0x42E95C does, which armcc folds away; then calls FUN_005a9430 with +0x1F8"
+24,0060141c,FUN_0060141c,near_miss,2,constructs into its second argument when that is set and returns it (a placement new); matches only with the pointer copied to a local first
+24,00601434,FUN_00601434,near_miss,2,constructs into its second argument when that is set and returns it (a placement new); matches only with the pointer copied to a local first
+24,006014b0,FUN_006014b0,near_miss,2,constructs into its second argument when that is set and returns it (a placement new); matches only with the pointer copied to a local first
+24,00601510,FUN_00601510,near_miss,2,constructs into its second argument when that is set and returns it (a placement new); matches only with the pointer copied to a local first
+24,006015a4,FUN_006015a4,near_miss,2,constructs into its second argument when that is set and returns it (a placement new); matches only with the pointer copied to a local first
+24,006015ec,FUN_006015ec,near_miss,2,constructs into its second argument when that is set and returns it (a placement new); matches only with the pointer copied to a local first
+24,00601634,FUN_00601634,near_miss,2,constructs into its second argument when that is set and returns it (a placement new); matches only with the pointer copied to a local first
+24,00601694,FUN_00601694,near_miss,2,constructs into its second argument when that is set and returns it (a placement new); matches only with the pointer copied to a local first
+24,006016dc,FUN_006016dc,near_miss,2,constructs into its second argument when that is set and returns it (a placement new); matches only with the pointer copied to a local first
+24,0060173c,FUN_0060173c,near_miss,2,constructs into its second argument when that is set and returns it (a placement new); matches only with the pointer copied to a local first
+24,006012d4,FUN_006012d4,near_miss,2,constructs into its second argument when that is set and returns it (a placement new); matches only with the pointer copied to a local first
+24,006012fc,FUN_006012fc,near_miss,2,constructs into its second argument when that is set and returns it (a placement new); matches only with the pointer copied to a local first
+24,00601324,FUN_00601324,near_miss,2,constructs into its second argument when that is set and returns it (a placement new); matches only with the pointer copied to a local first
+24,0060134c,FUN_0060134c,near_miss,2,constructs into its second argument when that is set and returns it (a placement new); matches only with the pointer copied to a local first
+24,0039aba8,FUN_0039aba8,near_miss,5,"deletes the BgActor whose id is at +0x1F8 and returns 1; the game holds the 1 in r4 across the call, which armcc does only for a constant held in a variable"
+24,003cee20,FUN_003cee20,near_miss,5,"deletes the BgActor whose id is at +0x1F8 and returns 1; the game holds the 1 in r4 across the call, which armcc does only for a constant held in a variable"
+24,004b82f0,FUN_004b82f0,near_miss,5,"deletes the BgActor whose id is at +0x1F8 and returns 1; the game holds the 1 in r4 across the call, which armcc does only for a constant held in a variable"
+24,003fbfc8,FUN_003fbfc8,near_miss,5,"draws the model at +0x214 with the matrix at +0x14C and returns 1; the game holds the 1 in r4 across the call, which armcc does only for a constant held in a variable"
+24,00427600,FUN_00427600,near_miss,5,"draws the model at +0x214 with the matrix at +0x14C and returns 1; the game holds the 1 in r4 across the call, which armcc does only for a constant held in a variable"
+24,00616a48,FUN_00616a48,near_miss,2,"calls FUN_001ccda4 with +4 and its second argument when that is set; the game computes +4 before the test, which needs the address in a local first"
+24,00427810,FUN_00427810,near_miss,,"sets up arguments for an inlined call that returns a constant, as 0x42E95C does, which armcc folds away"
+24,004e0f70,FUN_004e0f70,near_miss,,"sets up arguments for an inlined call that returns a constant, as 0x42E95C does, which armcc folds away"
+24,005116fc,FUN_005116fc,near_miss,,"sets up arguments for an inlined call that returns a constant, as 0x42E95C does, which armcc folds away"
+24,002df5d0,FUN_002df5d0,near_miss,,"sets up arguments for an inlined call that returns a constant, as 0x42E95C does, which armcc folds away"
+24,0031d4f8,FUN_0031d4f8,near_miss,,"sets up arguments for an inlined call that returns a constant, as 0x42E95C does, which armcc folds away"
+24,004d1718,FUN_004d1718,near_miss,,"sets up arguments for an inlined call that returns a constant, as 0x42E95C does, which armcc folds away"
+24,005dadc4,FUN_005dadc4,near_miss,22,"reads a code from a byte list: 0xFE and a big-endian halfword with bit 0 set, else 1; armcc reads the halfword with ldrh and rev16, the game with two ldrb and an orr"
+24,0017ff3c,FUN_0017ff3c,near_miss,23,"the offset of item M plus the base, through two levels of offset lists; armcc loads the fields early and saves r4 and r5, the game reuses r0-r3 and ip"
+24,0041b88c,FUN_0041b88c,near_miss,0,table row: a mid-function NOP joins two functions in one row
+24,004c0a8c,FUN_004c0a8c,near_miss,0,table row: a mid-function NOP joins two functions in one row
+24,003b0c9c,FUN_003b0c9c,near_miss,5,removes the light at +0x270 and destroys the spheres collider at +0x1F8; register order: the game keeps play in r4 and self in r5
+24,0061a00c,FUN_0061a00c,near_miss,10,"sets the five bytes of D_006B0984 to 0x7F; the game holds 0x7F in r4 and saves it, armcc uses r1"
+24,0061adb4,FUN_0061adb4,near_miss,10,"sets the five bytes of D_006B0990 to 0x7F; the game holds 0x7F in r4 and saves it, armcc uses r1"
+24,001c3e60,FUN_001c3e60,match,0,stores its second argument in halfword N of D_007C4B24; in src/game/unsorted/global_7c4b24_store.cpp
+24,00231ac8,FUN_00231ac8,match,0,the first halfword of entry N (8 bytes each) of the table at 0x622E38; in src/game/unsorted/table_622e38_first.cpp
+24,00233274,FUN_00233274,match,0,"packs its three arguments into a halfword: the first from bit 9, the second from bit 4, the third below; in src/game/unsorted/pack_9_4_0.cpp"
+24,004c1028,FUN_004c1028,match,0,sets the bits of its second argument in the word at +0x15FC; in src/game/unsorted/bits_15fc.cpp
+24,004de2e8,FUN_004de2e8,match,0,clears the bits of its second argument in the word at +0x15FC; in src/game/unsorted/bits_15fc.cpp
+24,004c1364,FUN_004c1364,match,0,sets the player's state flag 1 0x1000000; in src/game/unsorted/player_state1_1000000.cpp
+24,00593e4c,FUN_00593e4c,match,0,signed halfword N of the table at 0x620808; in src/game/unsorted/table_620808.cpp
+24,00601b64,FUN_00601b64,match,0,sets the frame of the item icon at +0x1C0 of the object in slot N of the pointer array at +0x188; in src/game/unsorted/slot_item_icon_frame.cpp
+24,0060eec0,FUN_0060eec0,match,0,"the address of entry N (12 bytes each) of the array at +0x10, where N is the halfword at +6; in src/game/unsorted/entries_at_10.cpp"
+24,0060ee54,FUN_0060ee54,match,0,"the address of entry N (12 bytes each) of the array at +0x10, where N is the sum of the halfwords at +6 and +8; in src/game/unsorted/entries_at_10.cpp"
+24,001449a8,FUN_001449a8,match,0,sets bit 0x02 of the word at +0x14 of entry N (0x18 bytes each) of the array at +0x30; in src/game/unsorted/entry_18_at_30_bit.cpp
+24,00146484,FUN_00146484,match,0,word [N][M] of the 65-word rows at +0x1838; in src/game/unsorted/rows_of_65_at_1838.cpp
+24,0015dbbc,FUN_0015dbbc,match,0,"its second argument plus half the word at +0x18, plus that word times the word at +8 of the object at +0; in src/game/unsorted/half_plus_product.cpp"
+24,002183e4,FUN_002183e4,match,0,doubles D_006A0160; in src/game/unsorted/double_6a0160.cpp
+24,0021b614,FUN_0021b614,match,0,clears the bits of its second argument in the halfword at +0x170 and returns 1; in src/game/unsorted/clear_bits_170.cpp
+24,003791e4,FUN_003791e4,match,0,whether word N of the array at +0x12540 of its second argument is set; in src/game/unsorted/slot_12540_set.cpp
+24,003c034c,FUN_003c034c,match,0,"sets week event flag 64, 0x20; in src/game/unsorted/week_event_64_20_set.cpp"
+24,00464950,FUN_00464950,match,0,sets the bits of its argument in the word at +0x10 of D_006890F4; in src/game/unsorted/global_6890f4_bits.cpp
+24,004a79cc,FUN_004a79cc,match,0,clears the bits of its argument in the word at +0x10 of D_006890F4; in src/game/unsorted/global_6890f4_bits.cpp
+24,005495b8,FUN_005495b8,match,0,whether the low 4 bits of the byte at +0x1C of its third argument are 8; in src/game/unsorted/low_bits_1c_are_8.cpp
+24,005a95b0,FUN_005a95b0,match,0,whether the first word of entry N (0x30 bytes each) of the array at +0x4FC is set; in src/game/unsorted/entry_30_at_4fc_set.cpp
+24,00618740,FUN_00618740,match,0,fills the two words its first argument points to with its second argument's low byte; in src/game/unsorted/fill_two_words_byte.cpp
+24,001272a8,FUN_001272a8,match,0,"the signed byte at +0x324 of the object at +0 when the byte at +4 is set, else -1; in src/game/unsorted/sub_byte_324_or_minus_1.cpp"
+24,00146094,FUN_00146094,match,0,the address of entry N (0x24 bytes each) at +0xC of the table the word at +0x30 of the object at +4 gives the offset of; in src/game/unsorted/table_entry_24.cpp
+24,00152070,FUN_00152070,match,0,"the word at +0x3C times the byte at +0x55 times 0x280, plus 0x20; in src/game/unsorted/product_280_plus_20.cpp"
+24,001565c0,FUN_001565c0,match,0,"calls FUN_001565dc with its second argument, N and word N of the array at +0x1E0; in src/game/unsorted/call_1565dc_with_1e0.cpp"
+24,001987c4,FUN_001987c4,match,0,"the bytes in N rows of its second argument's 3-byte pixels, each row padded to 4 bytes; in src/game/unsorted/padded_row_bytes.cpp"
+24,002ed188,FUN_002ed188,match,0,"moves the word at +0xC down by its second argument within the mask of its third, and returns it (BgCheck_Allocate calls it); in src/game/unsorted/masked_cursor_down.cpp"
+24,006150a8,FUN_006150a8,match,0,"bit 1 of the byte at +0x34 of the object at +0x2D4, or 1 when there is none; in src/game/unsorted/sub_2d4_bit_1.cpp"
+24,00132ba0,FUN_00132ba0,match,0,whether its argument is 0x2601; in src/game/unsorted/id_is_2601.cpp
+24,0054b890,FUN_0054b890,match,0,"whether week event flag 33, 0x80 or 21, 0x01 is set; in src/game/unsorted/week_event_33_80_or_21_1.cpp"
+24,005d61cc,FUN_005d61cc,match,0,"stores its second argument in the byte at +0x2C and sets bit 0x08 of the halfword at +0x20, when it changes; in src/game/unsorted/byte_set_and_flag_8.cpp"
+24,005d61ec,FUN_005d61ec,match,0,"stores its second argument in the byte at +0x2D and sets bit 0x08 of the halfword at +0x20, when it changes; in src/game/unsorted/byte_set_and_flag_8.cpp"
+24,0060ed88,FUN_0060ed88,match,0,"the address entry N of the table at +0x14 gives the offset of, from that table, or NULL past its count; in src/game/unsorted/offset_table_entry.cpp"
+24,0011b02c,FUN_0011b02c,match,0,"stores its two arguments in the arrays at +0x134 and +0x140 of D_007B2700, at the index in its word at +0x124; in src/game/unsorted/global_7b2700_index_stores.cpp"
+24,0020af18,FUN_0020af18,match,0,"stores its second argument in the halfword at +0x570, setting bit 0x04 of the byte at +0x4FA when it changes; in src/game/unsorted/halfword_570_changed.cpp"
+24,006182cc,FUN_006182cc,match,0,"sets the byte at +0x40 to whether it or its second argument is set, and clears the word at +0x2C; in src/game/unsorted/byte_40_or_and_clear_2c.cpp"
+24,00136164,FUN_00136164,match,0,"the first word at +0x18, or when the byte at +0x14 is 1, the one of two the low bit of the byte at +0x15 does not pick; in src/game/unsorted/word_by_byte_14.cpp"
+24,001807e0,FUN_001807e0,match,0,"the first word at +0x1C, or when the byte at +0x18 is 1, the one of two the low bit of the byte at +0x19 does not pick; in src/game/unsorted/word_by_byte_14.cpp"
+24,0015b934,FUN_0015b934,match,0,clears the two words of D_006A40C4 and sets the word at +8 of D_007B377C to -1; in src/game/unsorted/global_6a40c4_reset.cpp
+24,0016ae54,FUN_0016ae54,match,0,"where N more 2-byte entries would start, from 96 back, when they fit below 85 bytes after the words at +0xB68 and +0xB6C, else -1; in src/game/unsorted/entries_fit_below_85.cpp"
+24,0016eb0c,FUN_0016eb0c,match,0,"when the byte at +7 of its second argument is set, calls the function at +0xC of entry N (16 bytes each) of the table at 0x69B098, where N is its byte at +0x14A; in src/game/unsorted/table_69b098_call.cpp"
+24,0025f534,FUN_0025f534,match,0,"raises the byte at +0x1FA by 3, to at most 100, while it is below 100; in src/game/unsorted/raise_1fa_to_100.cpp"
+24,001175b8,FUN_001175b8,match,0,"the word the pointer in slot N (of 32) of the array at +0x828 of D_006A3DC8 points to, or 0; in src/game/unsorted/global_6a3dc8_slot.cpp"
+24,004f6c30,FUN_004f6c30,match,0,"sets bit 0x02 of the byte at +0x18 of the object at +0x18 of D_006890F4 to week event flag 14, 0x04; in src/game/unsorted/scene_flag_bits.cpp"
+24,00507a54,FUN_00507a54,match,0,"sets bit 0x08 (and clears 0x04) of the scene flag byte at +0 when week event flag 135, 0x01 is set, else the other way round; in src/game/unsorted/scene_flag_bits.cpp"
+24,00507abc,FUN_00507abc,match,0,"sets bit 0x02 (and clears 0x01) of the scene flag byte at +0 when week event flag 20, 0x02 is set, else the other way round; in src/game/unsorted/scene_flag_bits.cpp"
+24,00507af4,FUN_00507af4,match,0,"sets bit 0x02 (and clears 0x01) of the scene flag byte at +8 when week event flag 20, 0x02 is set, else the other way round; in src/game/unsorted/scene_flag_bits.cpp"
+24,0050c85c,FUN_0050c85c,match,0,"sets bit 0x02 (and clears 0x01) of the scene flag byte at +8 when week event flag 33, 0x80 is set, else the other way round; in src/game/unsorted/scene_flag_bits.cpp"
+24,0052a704,FUN_0052a704,match,0,"1 before day 2, then whether week event flag 22, 0x01 is set; in src/game/unsorted/before_day_2_or_22_1.cpp"
+24,0060b5cc,FUN_0060b5cc,match,0,"stores the halfword count from +0 to +4 and the start through its second argument and returns 0, or returns 0xE0E046C7 when there are more than 256; in src/game/unsorted/halfword_count_out.cpp"
+24,0060b650,FUN_0060b650,match,0,"stores the halfword count from +0 to +4 and the start through its second argument and returns 0, or returns 0xE0E046C8 when there are more than 256; in src/game/unsorted/halfword_count_out.cpp"
+24,0013620c,FUN_0013620c,match,0,"word N of the array at +0x3D4, where N is the word at +0x4E0, when the byte at +0x178 is 0 or 6 and the one at +0x179 is set, else -1; in src/game/unsorted/word_by_4e0.cpp"
+24,00219a90,FUN_00219a90,match,0,"copies the Vec3f its third argument points to into entry N of the array at +0x12BEC, when N is not negative. The game copies through core registers, so the copies are CopyF32; in src/game/unsorted/vec3f_slot_12bec.cpp"
+24,0052a6d0,FUN_0052a6d0,match,0,"adds 1 to the low 4 bits of the halfword at +0x1C when week event flag 12, 0x01 is set, and returns 1; in src/game/unsorted/week_event_12_1_count.cpp"
+24,005ec808,FUN_005ec808,match,0,"its first argument times 1 for 0x1400 and 0x1401, times 2 for 0x1402 and 0x1403, times 4 for 0x1406, else 0; in src/game/unsorted/size_by_type_1400.cpp"
+24,0018044c,FUN_0018044c,match,0,"copies the 8 bytes entry N of the table at +8 gives the offset of into its second argument and returns 1, or returns 0 when there is no table, N is past its count or the offset is 0; in src/game/unsorted/offset_table_copy.cpp"
+24,00180808,FUN_00180808,match,0,the address +0x30 into the object in slot N of the pointer array at +4; in src/game/unsorted/slot_object_30.cpp
+24,00474de0,FUN_00474de0,match,0,calls the function at +0x16F8 of its first argument with its two arguments; in src/game/unsorted/call_16f8.cpp
+24,001464bc,FUN_001464bc,match,0,"word N of the table at 0x6566F0, where N is the word at +0x28; in src/game/unsorted/table_6566f0_by_28.cpp"
