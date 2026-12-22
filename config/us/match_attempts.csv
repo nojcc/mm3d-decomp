@@ -9033,3 +9033,103 @@ run,address,name,outcome,words_off,reason
 24,00483460,FUN_00483460,match,0,runs the function at +0x210 and plays sound 0x100027B at the actor's position unless the byte at +0x38 is 5; in src/game/unsorted/action_then_sfx_27b.cpp
 24,004a57a8,FUN_004a57a8,match,0,"clears bit 0 of the byte at +0x28F of D_007761D8, then runs FUN_001fd148 on the skeleton and FUN_001fdb54 on +0x8AC; in src/game/unsorted/clear_bit_then_skeleton.cpp"
 24,004c6c64,FUN_004c6c64,match,0,"calls FUN_001d2ec8 with its arguments, FUN_0049199c and 0, sets bit 29 of the word at +0x11DB0 of the play state and clears its word at +0x144; in src/game/unsorted/spawn_then_flags_11db0.cpp"
+24,00601540,FUN_00601540,near_miss,,placement new: clears 0x198 bytes and runs the constructor when given memory; the game keeps the pointer in r4 across the test (as 0x601664)
+24,006189f4,FUN_006189f4,skipped,,compiler-made: a static initialiser for a global object
+24,00618a70,FUN_00618a70,skipped,,compiler-made: a static initialiser for a global object
+24,0061a8e0,FUN_0061a8e0,skipped,,compiler-made: a static initialiser for a global object
+24,0061ad64,FUN_0061ad64,skipped,,compiler-made: a static initialiser for a global object
+24,0061b5f8,FUN_0061b5f8,skipped,,compiler-made: a static initialiser for a global object
+24,00162be0,FUN_00162be0,near_miss,0,table row: the row runs past the function's return into the next function (0x162C08)
+24,003d2944,FUN_003d2944,near_miss,,"frees or deletes its parts; the game sets up arguments it never uses, left by an inlined empty function"
+24,0042c258,FUN_0042c258,near_miss,,"frees or deletes its parts; the game sets up arguments it never uses, left by an inlined empty function"
+24,004656fc,FUN_004656fc,near_miss,,"frees or deletes its parts; the game sets up arguments it never uses, left by an inlined empty function"
+24,0013f3c4,FUN_0013f3c4,near_miss,8,clears the byte at D_006A3E14 and calls two functions when its argument is set; the game holds the second call's 0 in a saved register
+24,001ae168,FUN_001ae168,near_miss,8,returns a byte at +0x34 masked by the message window's state; the game takes both field addresses before the calls
+24,0042d3e8,FUN_0042d3e8,near_miss,6,sets a model's matrix and queues it; the game loads the model into r2 first
+24,004beda0,FUN_004beda0,near_miss,3,draws a model with a copy of a matrix; the game saves self before setting up the copy
+24,0059dbe0,FUN_0059dbe0,near_miss,2,copies count 16-byte entries to the buffer at +0x24D4 when count fits the square of a size; the game compares the other way round
+24,00541018,FUN_00541018,near_miss,6,counts a signed byte down and stops the cutscene and kills the actor at 0; register allocation differs
+24,005d8238,FUN_005d8238,near_miss,7,gets an object when FUN_001d0fac says so and hands three addresses to FUN_001b4e1c; the game saves self before the test
+24,0013c784,FUN_0013c784,near_miss,,checks a result and calls FUN_001622ec or reports a fatal error when it is negative; the game tests bit 31 with lsrs
+24,0013d418,FUN_0013d418,near_miss,,checks a result and calls FUN_001622ec or reports a fatal error when it is negative; the game tests bit 31 with lsrs
+24,001635bc,FUN_001635bc,near_miss,,checks a result and calls FUN_001622ec or reports a fatal error when it is negative; the game tests bit 31 with lsrs
+24,001635f8,FUN_001635f8,near_miss,,checks a result and calls FUN_001622ec or reports a fatal error when it is negative; the game tests bit 31 with lsrs
+24,00163634,FUN_00163634,near_miss,,checks a result and calls FUN_001622ec or reports a fatal error when it is negative; the game tests bit 31 with lsrs
+24,00163670,FUN_00163670,near_miss,,checks a result and calls FUN_001622ec or reports a fatal error when it is negative; the game tests bit 31 with lsrs
+24,0019c47c,FUN_0019c47c,skipped,,hand-written assembly: a fragment of the decompressor with no entry of its own
+24,001a2a7c,FUN_001a2a7c,skipped,,hand-written assembly: a fragment of the decompressor with no entry of its own
+24,001a907c,FUN_001a907c,skipped,,hand-written assembly: a fragment of the decompressor with no entry of its own
+24,002e6f04,FUN_002e6f04,near_miss,,"runs FUN_001fd148 on the skeleton; the game first sets up arguments it never uses, left by an inlined empty function"
+24,0031d9a8,FUN_0031d9a8,near_miss,,"runs FUN_001fd148 on the skeleton; the game first sets up arguments it never uses, left by an inlined empty function"
+24,001081d4,FUN_001081d4,near_miss,,reads a value with FUN_0010fdc8 into D_006B08A4 the first time; the game masks bit 31 and compares it signed
+24,001835f8,FUN_001835f8,near_miss,,"formats a message into a stack buffer and calls FUN_001622f4; the formatter is Thumb code, which the game reaches with blx"
+24,001d9f94,FUN_001d9f94,near_miss,,"hands the low byte of its first word and the halfword at +4 to FUN_001dcc6c when bit 15 of +0x6C is set, then clears it; the game loads the whole word and masks it (as 0x1D67D0)"
+24,003a4140,FUN_003a4140,near_miss,10,"draws the skeleton when the byte at +0x3B0 is set; the game pushes before the test, armcc tests first"
+24,00199314,FUN_00199314,near_miss,8,"looks up an entry and copies three of its values out; the game keeps the output in r4, armcc in r5"
+24,00165028,FUN_00165028,near_miss,3,"hands the entry FUN_0017bca4 finds, or D_007C9340, to FUN_001b4ddc and clears +0x14; the game sets up the first argument before the second"
+24,001991c8,FUN_001991c8,near_miss,3,returns whether a block's word at an offset is 'CWAT'; the game loads the constant before the word
+24,004ec220,FUN_004ec220,near_miss,6,"for one limb, transforms a position by the limb's matrix into +0x34C; the game pushes before the limb test, armcc tests first"
+24,004ec25c,FUN_004ec25c,near_miss,6,"for one limb, transforms a position by the limb's matrix into +0x34C; the game pushes before the limb test, armcc tests first"
+24,004f6a5c,FUN_004f6a5c,near_miss,6,"for one limb, transforms a position by the limb's matrix into +0x34C; the game pushes before the limb test, armcc tests first"
+24,004fd1a4,FUN_004fd1a4,near_miss,6,"for one limb, transforms a position by the limb's matrix into +0x34C; the game pushes before the limb test, armcc tests first"
+24,0050dfd4,FUN_0050dfd4,near_miss,6,"for one limb, transforms a position by the limb's matrix into +0x34C; the game pushes before the limb test, armcc tests first"
+24,00140600,FUN_00140600,near_miss,5,calls FUN_001561f0 inside the critical section at +4; the game keeps its two arguments in the other registers
+24,001405c0,FUN_001405c0,near_miss,2,"releases its object and clears it; the game clears it through r1, armcc through r0"
+24,0014db3c,FUN_0014db3c,near_miss,13,calls FUN_00193e1c on its object when its id matches D_006A0DE4's and sets a flag; the game tests the object twice with conditional loads
+24,005a9954,FUN_005a9954,near_miss,,"looks up a link at +0x4CC of entry i and returns FUN_00180404's result for it, or -1; the game sets up the entry address before its push"
+24,005b3aa4,FUN_005b3aa4,near_miss,0,table row: a mid-function NOP joins two functions in one row
+24,006163b0,FUN_006163b0,near_miss,0,table row: a mid-function NOP joins two functions in one row
+24,00129efc,FUN_00129efc,near_miss,0,table row: a mid-function NOP joins two functions in one row
+24,0013c47c,FUN_0013c47c,near_miss,,calls FUN_00151760 and reports a fatal error with the pc for most negative results; the game tests bit 31 with lsrs
+24,001313dc,FUN_001313dc,near_miss,,"constructor: sets the vtable and clears its fields, then sets up the critical section; the game computes the object's address back from FUN_001405a8's result"
+24,0013fd48,FUN_0013fd48,near_miss,3,"calls FUN_00154e20 when FUN_00154e98 returns 0xC9405001; the game compares with cmp, armcc with cmn and the negated constant"
+24,00106700,FUN_00106700,near_miss,10,"sets two functions and a flag, then sets up its part at +0x148; the game loads the first function's address after saving self"
+24,0061761c,FUN_0061761c,near_miss,,a method reached through a second base class (self is 4 bytes in) that calls a virtual function of its object at +0x34; needs the class with its virtual slots declared
+24,00617d6c,FUN_00617d6c,near_miss,,a method reached through a second base class (self is 4 bytes in) that calls a virtual function of its object at +0x34; needs the class with its virtual slots declared
+24,0061817c,FUN_0061817c,near_miss,,a method reached through a second base class (self is 4 bytes in) that calls a virtual function of its object at +0x34; needs the class with its virtual slots declared
+24,002bedc8,FUN_002bedc8,near_miss,3,draws its model with a copy of the actor's matrix; the game saves self before setting up the copy (as 0x4BEDA0)
+24,0039fecc,FUN_0039fecc,near_miss,3,draws its model with a copy of the actor's matrix; the game saves self before setting up the copy (as 0x4BEDA0)
+24,003a15d8,FUN_003a15d8,near_miss,3,draws its model with a copy of the actor's matrix; the game saves self before setting up the copy (as 0x4BEDA0)
+24,00155f14,FUN_00155f14,near_miss,6,stores a value from FUN_0017d6b8 and its two arguments the first time; the game keeps the arguments in the other registers
+24,0017abcc,FUN_0017abcc,near_miss,6,"sets its output to -1 and hands it to FUN_00192d9c when D_006A3EA4 has an object; returns 0xC8A0A7F8, which the game loads before the call"
+24,003f0fe4,BgLotus_Draw,near_miss,3,BgLotus_Draw: draws the model with a copy of the actor's matrix; the game saves self before setting up the copy (as 0x4BEDA0)
+24,0014e664,FUN_0014e664,near_miss,0,table row: a mid-function NOP joins two functions in one row
+24,0031fb5c,FUN_0031fb5c,near_miss,0,table row: a mid-function NOP joins two functions in one row
+24,00163798,FUN_00163798,near_miss,,checks a result and calls FUN_001622ec or reports a fatal error when it is negative; the game tests bit 31 with lsrs
+24,001cabe4,FUN_001cabe4,near_miss,,checks a result and calls FUN_001622ec or reports a fatal error when it is negative; the game tests bit 31 with lsrs
+24,0016e4e0,FUN_0016e4e0,skipped,,runtime library: __aeabi_memclr
+24,002dfdcc,FUN_002dfdcc,near_miss,,"frees or deletes its parts; the game sets up arguments it never uses, left by an inlined empty function"
+24,0031e8bc,FUN_0031e8bc,near_miss,,"frees or deletes its parts; the game sets up arguments it never uses, left by an inlined empty function"
+24,003d7680,FUN_003d7680,near_miss,,"frees or deletes its parts; the game sets up arguments it never uses, left by an inlined empty function"
+24,00364018,FUN_00364018,near_miss,,"draws the skeleton when a byte is set; the game pushes before the test, armcc tests first (as 0x3A4140)"
+24,0017bf64,FUN_0017bf64,near_miss,,calls virtual functions of an object whose class isn't declared; needs the class with its virtual slots
+24,0019189c,FUN_0019189c,near_miss,,calls virtual functions of an object whose class isn't declared; needs the class with its virtual slots
+24,001c6a00,FUN_001c6a00,near_miss,,calls virtual functions of an object whose class isn't declared; needs the class with its virtual slots
+24,00199204,FUN_00199204,near_miss,7,returns an address in entry i's data at an offset FUN_001bd474 gives; the game loads the entry's data before adding the offset
+24,0060c6bc,FUN_0060c6bc,match,0,looks up entry 0 of the table at +0x18 with FUN_001bd83c and returns whether its second byte is 1; in src/game/unsorted/table_entry_tests.cpp
+24,0060ea20,FUN_0060ea20,match,0,"looks up entry 9 of the table at +4 with FUN_001bd83c and returns the address its offset and the word there give, or D_006B0984 when there is none; in src/game/unsorted/table_entry_tests.cpp"
+24,00144970,FUN_00144970,match,0,"calls FUN_00158ae0 and, when the byte at +4 is set, hands its result to FUN_001594a4 and resets the fields at +4 to +0x10; in src/game/unsorted/reset_after_158ae0.cpp"
+24,003b4c94,FUN_003b4c94,match,0,"frees the model slots from +0x1FC with FUN_004d196c, then deletes the object at +0x200 and clears it; in src/game/unsorted/free_models_and_delete.cpp"
+24,0031b114,FUN_0031b114,match,0,"runs FUN_001fd148 on the skeleton, then frees the model slots from +0xC44 and +0xC48 with FUN_004d196c; in src/game/unsorted/free_models_and_delete.cpp"
+24,0041d2e8,FUN_0041d2e8,match,0,"steps the skeleton with FUN_004cfab0, runs the function at +0x50C and counts the halfword at +0x532 up; in src/game/unsorted/step_action_count_532.cpp"
+24,004733e4,FUN_004733e4,match,0,"runs FUN_001fd148 on the skeleton at +0x1FC and FUN_001fdb54 on +0x12B0, then releases the model at +0x12A8; in src/game/unsorted/skeleton_part_model_12a8.cpp"
+24,005e6600,FUN_005e6600,match,0,"calls FUN_001486cc when FUN_00146354 says so for +8, then reads a word with FUN_00136c28 for 0x208 and hands it to FUN_00132c2c for +8 with 0x10000; in src/game/unsorted/read_208_after_146354.cpp"
+24,005f7fc0,FUN_005f7fc0,match,0,"reads the state of the object at +0x1AC with FUN_0060ad44 and sets the animation at +0x238, or none, on the player at +0x228 by whether it has the bits given; returns the state; in src/game/unsorted/anim_by_state_bits.cpp"
+24,0060a15c,FUN_0060a15c,match,0,"returns minus the word 16 bytes before its block plus 0x40, read inside the critical section at +0x58, or 0 when there is no block; in src/game/unsorted/locked_block_size.cpp"
+24,00107ecc,FUN_00107ecc,match,0,"calls FUN_001131e0 with the name ""rom:"" and its five arguments; in src/game/unsorted/name_rom_call.cpp"
+24,001f4fb0,FUN_001f4fb0,match,0,"calls FUN_001fc314, clears the halfword at +4 of entry i (0xAC bytes each) and frees its object at +0x10 with FUN_001de154; in src/game/unsorted/clear_entry_ac_object.cpp"
+24,00464554,FUN_00464554,match,0,"when the byte at +0x28C is set, calls FUN_003e3018 on +0x1FC, clears the fields at +0x28C, +0x28D and +0x2A0 and bit 0 of the actor's flags; in src/game/unsorted/clear_28c_flags.cpp"
+24,0046c0dc,FUN_0046c0dc,match,0,"when the timer at +0x226 is 0, stops the cutscene at +0x224 and sets the action to func_80BC4530; then counts the timer down; in src/game/unsorted/timer_226_stop_cutscene.cpp"
+24,00495e94,FUN_00495e94,match,0,"runs the function at +0x2C0 and counts the halfword at +0x2BE down, putting the actor back at its home height when it is done; in src/game/unsorted/action_timer_home_y.cpp"
+24,004cf2d0,FUN_004cf2d0,match,0,"releases the object at +0x258 through FUN_00110220's manager when there is one, then destroys the cylinder at +0x1F8; in src/game/unsorted/release_then_cylinder.cpp"
+24,0060ce0c,FUN_0060ce0c,near_miss,0,"table row: matches, but it tail-calls 0x60C60C, which sits inside the row of 0x60C5E4"
+24,00110280,FUN_00110280,match,0,"steps the part at +0x148 with FUN_001421c8 and, once the count at +0x1A0 reaches the one at +0x14C, clears the byte at +0x13C and sets the next step to FUN_001102c0 with 0x150; in src/game/unsorted/step_part_148.cpp"
+24,00128564,FUN_00128564,match,0,stores its argument in D_006A3DAC and sets up four of its parts in turn; returns 0; in src/game/unsorted/setup_four_parts_6a3dac.cpp
+24,0012a1a0,FUN_0012a1a0,match,0,"returns 0 when the halfword at +0x148 is 62, else whether FUN_00177ab8 returns a negative value for the low half of D_007781D8's word at +0x518; in src/game/unsorted/negative_177ab8_unless_62.cpp"
+24,0013d300,FUN_0013d300,match,0,returns 0xE0A04FF8 when the byte at D_006A3F0D is clear; otherwise calls FUN_00161fa4 inside the critical section at D_007B2D7C and returns 0; in src/game/unsorted/locked_161fa4.cpp
+24,001659fc,FUN_001659fc,match,0,"calls FUN_0017c73c when the byte at +0x15 is set and FUN_00151b44, then closes the handle at +0x0, when it is set, and clears it; returns its argument; in src/game/unsorted/close_handle_after_17c73c.cpp"
+24,001796a4,FUN_001796a4,match,0,"when the id at +0x94C changes, calls FUN_00188294 with 8 for id 0x1000001, hands the id to FUN_001918dc and stores it; in src/game/unsorted/change_id_94c.cpp"
+24,00182288,FUN_00182288,match,0,"returns 1 with no object, 14 when FUN_00199ec8 finds nothing for its word at +4 or the result has nothing at +0x10, 20 when FUN_001976ac fails on that, else 0; in src/game/unsorted/status_of_199ec8.cpp"
+24,001d645c,FUN_001d645c,near_miss,0,"copies words into a ring buffer and moves its index on; the code matches, but armcc calls __aeabi_memcpy4 for word pointers where the game calls __aeabi_memcpy"
+24,0029835c,FUN_0029835c,match,0,"unless bit 2 of D_007761D8's byte at +0x266 is set, sets bit 1 of the halfword at +0x4E4 the first time, and afterwards plays sound 0x1000552 at +0x24; in src/game/unsorted/flag_or_sfx_552.cpp"
+24,003c70e8,FUN_003c70e8,match,0,"runs FUN_001fd148 on the skeleton and releases the model at +0x284, when there is one, with func_0048E654 for type 3 and FUN_00511728 otherwise; in src/game/unsorted/skeleton_then_release_by_type.cpp"

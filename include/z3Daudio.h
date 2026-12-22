@@ -120,7 +120,9 @@ class SeqPlayerMgr {
     /* 0x905 */ u8 unk_905;
     /* 0x906 */ u8 unk_906; // 0 from the constructor
     /* 0x907 */ u8 unk_907; // StopSequence leaves sequence 0x3A alone while it is set
-    /* 0x908 */ char unk_908[0x60];
+    /* 0x908 */ char unk_908[0x44];
+    /* 0x94C */ s32 unk_94C; // FUN_001796a4 keeps its id here
+    /* 0x950 */ char unk_950[0x18];
     /* 0x968 */ s32 unk_968; // -1 for none; FUN_00179578 sets it once
     /* 0x96C */ char unk_96C[0x4];
     /* 0x970 */ u8 unk_970;
