@@ -14,6 +14,6 @@ extern char D_007C92B8;
 
 void FUN_00193494(Unk193494* self, u8 value) {
     self->unk_26 = value;
-    FUN_00162ee4(&D_007C92B8);
+    FUN_00162ee4(&D_007C92B8, value);
 }
 }

@@ -9436,3 +9436,103 @@ run,address,name,outcome,words_off,reason
 25,005e221c,FUN_005e221c,near_miss,13,register order of the two loops
 25,005e6308,FUN_005e6308,skipped,,destructor with its members' destructors inlined
 25,00601220,FUN_00601220,near_miss,,four words more than the game: the loop is unrolled another way
+25,00615728,FUN_00615728,near_miss,3,"the game adjusts self before it loads the event, armcc copies it to r1 first"
+25,00616540,FUN_00616540,near_miss,2,"the game adjusts self into r1 before the test, armcc after it"
+25,00616c64,FUN_00616c64,near_miss,25,the game keeps the list's new size in a register past the command's constructor; armcc reuses it for the vtable
+25,00616ce8,FUN_00616ce8,near_miss,25,the game keeps the list's new size in a register past the command's constructor; armcc reuses it for the vtable
+25,00616d68,FUN_00616d68,near_miss,25,the game keeps the list's new size in a register past the command's constructor; armcc reuses it for the vtable
+25,00616fb8,FUN_00616fb8,near_miss,12,the game keeps the list's new size in a register past the command's constructor; armcc reuses it for the vtable
+25,00617214,FUN_00617214,near_miss,17,the game keeps the list's new size in a register past the command's constructor; armcc reuses it for the vtable
+25,006173f8,FUN_006173f8,near_miss,25,the game keeps the list's new size in a register past the command's constructor; armcc reuses it for the vtable
+25,0061a1c0,FUN_0061a1c0,skipped,,static initialiser: stores ten vtable pointers in a row of objects; the classes are not declared
+25,0061aa28,FUN_0061aa28,skipped,,static initialiser with constructors and atexit
+25,0061b9b0,Camera_SetFocalActor,near_miss,,"needs the record class of FUN_001ae1c8, which is declared inside record_return.cpp"
+25,00105ea0,FUN_00105ea0,near_miss,7,the count and the first size are in the other two registers
+25,00108728,FUN_00108728,skipped,,a call to an inlined empty function sets up arguments it does not use
+25,00112ca4,FUN_00112ca4,near_miss,9,"the game reaches the last eight words from +0x6400, armcc from +0x6000"
+25,00112e2c,FUN_00112e2c,skipped,,starts partway through a function
+25,00112f94,FUN_00112f94,near_miss,21,the game builds the three addresses first and stores them with one stm
+25,00116138,FUN_00116138,near_miss,17,"the game stores the first words with two stm, armcc one at a time"
+25,00117558,FUN_00117558,near_miss,,the game stores the command's two words with one stm; armcc stores them apart
+25,0011ef14,FUN_0011ef14,near_miss,6,"the game loads the object before it stores the value on the stack, armcc after"
+25,0011ef60,FUN_0011ef60,near_miss,6,"the game loads the object before it stores the value on the stack, armcc after"
+25,0011efac,FUN_0011efac,near_miss,8,"the game loads the object before it stores the value on the stack, armcc after"
+25,00129910,FUN_00129910,near_miss,2,"the game subtracts 0x600 and 1 from the name in two steps, armcc adds 255 and subtracts 0x700"
+25,0013664c,FUN_0013664c,near_miss,9,"the game saves r4 before the test of the allocator, armcc after it"
+25,00138dd0,FUN_00138dd0,near_miss,42,armcc unrolls the loop that the game keeps
+25,00138e20,FUN_00138e20,near_miss,,"needs TwoHeadArena, which is declared inside TwoHeadArena.cpp"
+25,0014974c,FUN_0014974c,near_miss,,"the game loads the fields one at a time, armcc with ldm and a moving pointer"
+25,0015112c,FUN_0015112c,near_miss,16,the game stores two of the words with one stm
+25,0016a300,FUN_0016a300,near_miss,5,the game keeps the argument in r1 up to the virtual call; armcc reloads it from r5
+25,0017b150,FUN_0017b150,near_miss,3,"the game returns 0 through the shared exit, armcc with a return of its own"
+25,0017f3b0,FUN_0017f3b0,near_miss,23,the game stores the first four words with one stm and folds the offsets another way
+25,001801f0,FUN_001801f0,near_miss,8,the saved arguments are in other registers
+25,001803ac,FUN_001803ac,near_miss,8,the saved arguments are in other registers
+25,0018073c,FUN_0018073c,near_miss,21,one word fewer than the game: the loop's address
+25,00194cc8,FUN_00194cc8,near_miss,6,self is in r6 and the value in r5; armcc has them the other way round
+25,00198aac,FUN_00198aac,near_miss,8,the saved arguments are in other registers
+25,001b4778,FUN_001b4778,near_miss,11,"the game loads the index of the current copy as a halfword, armcc narrows the load to a byte for the test of bit 0"
+25,001b4ae0,FUN_001b4ae0,near_miss,6,"the game loads the index of the current copy as a halfword, armcc narrows the load to a byte for the test of bit 0"
+25,001b4b38,FUN_001b4b38,near_miss,7,"the game loads the index of the current copy as a halfword, armcc narrows the load to a byte for the test of bit 0"
+25,001b4b98,FUN_001b4b98,near_miss,16,"the game loads the index of the current copy as a halfword, armcc narrows the load to a byte for the test of bit 0"
+25,001b8d7c,FUN_001b8d7c,near_miss,8,"the game stores the four words after the vtable with one stm, armcc splits them"
+25,001b8dcc,FUN_001b8dcc,near_miss,8,"the game stores the four words after the vtable with one stm, armcc splits them"
+25,001b8f74,FUN_001b8f74,near_miss,,"the game stores the three words after the first two with one stm, armcc splits them"
+25,001b8fc8,FUN_001b8fc8,near_miss,14,the constructor's stores of the vtable and of -1 come in another order
+25,001c1254,FUN_001c1254,skipped,,hand-written assembly: svc
+25,001c6698,FUN_001c6698,skipped,,inlined 128-bit conversion of system ticks
+25,001c66fc,FUN_001c66fc,near_miss,,"the game keeps the looked-up value in r0 until the call, armcc moves it to r2 at once"
+25,001cbddc,FUN_001cbddc,near_miss,,table row: the row holds more than one function
+25,001d0950,FUN_001d0950,near_miss,,table row: the row holds more than one function
+25,001d5cbc,FUN_001d5cbc,near_miss,,"the game loads the last two arguments with ldrd, armcc with ldm"
+25,001d9928,FUN_001d9928,near_miss,11,"the game loads the index of the current copy as a halfword, armcc as a byte; it also clears the low byte before the flag"
+25,001d9a30,FUN_001d9a30,near_miss,3,"the game loads the index of the current copy as a halfword, armcc narrows the load to a byte for the test of bit 0"
+25,001dcc18,FUN_001dcc18,near_miss,8,"the game loads the index of the current copy as a halfword, armcc narrows the load to a byte for the test of bit 0"
+25,001dcc6c,FUN_001dcc6c,near_miss,6,"the game loads the index of the current copy as a halfword, armcc narrows the load to a byte for the test of bit 0"
+25,001dcf68,FUN_001dcf68,near_miss,6,the bit count's masks are in other registers
+25,001de1bc,FUN_001de1bc,near_miss,3,"the game loads the index of the current copy as a halfword, armcc narrows the load to a byte for the test of bit 0"
+25,0021e2bc,FUN_0021e2bc,near_miss,1,the last comparison has its operands the other way round
+25,0021e314,FUN_0021e314,near_miss,,"the game stores the health again after each limit, armcc keeps it in a register"
+25,0024f53c,FUN_0024f53c,near_miss,19,self's address and the timer are in r2 and r3; armcc has them the other way round
+25,0026f430,FUN_0026f430,near_miss,2,the first test's branch comes before the call's argument
+25,00284c50,FUN_00284c50,near_miss,8,the player's address and the shop's constants are in other registers
+25,002b4c10,FUN_002b4c10,near_miss,2,the game sets 9 and 8 before its one branch; armcc orders the two another way
+25,002d1ba8,FUN_002d1ba8,near_miss,15,the scene's flags and their address are in other registers
+25,002f1958,FUN_002f1958,skipped,,starts partway through a function
+25,00109dd8,FUN_00109dd8,match,0,constructor: stores its vtable and clears its count and its sixteen entries; in src/game/unsorted/construct_sixteen_entries.cpp
+25,00111008,FUN_00111008,match,0,draws both of its screens' objects at +0x204 when it is on; in src/game/unsorted/draw_both_screens.cpp
+25,0011be28,FUN_0011be28,match,0,"switches between the screens 0x700, 0x701 and 0x702, with their widths 400, 800 and 400; in src/game/unsorted/screen_mode_width.cpp"
+25,001226d4,FUN_001226d4,match,0,"stores a range by its kind: the lower end at least 40 or 36, the upper end at most 145; in src/game/unsorted/clamp_range_by_kind.cpp"
+25,00129f3c,FUN_00129f3c,match,0,"calls its callback with 0x400, when there is one, and counts the calls, wrapping at 0x7FFFFFFF; in src/game/unsorted/count_callback_calls.cpp"
+25,00129f80,FUN_00129f80,match,0,"calls its callback with 0x401, when there is one, and counts the calls, wrapping at 0x7FFFFFFF; in src/game/unsorted/count_callback_calls.cpp"
+25,00132bc0,FUN_00132bc0,match,0,"the index of a value in the 6-entry table at 0x630988, 0 when it is not there; in src/game/unsorted/table_index_630988.cpp"
+25,00132cbc,FUN_00132cbc,match,0,"the index of a value in the 4-entry table at 0x6309A0, 2 when it is not there; in src/game/unsorted/table_index_630988.cpp"
+25,00139098,FUN_00139098,match,0,"clears the week event flags 55_02, 90_01, 89_40, 89_08 and 85_80; in src/game/unsorted/clear_five_week_events.cpp"
+25,00151698,FUN_00151698,match,0,sets a material's colors to their defaults and clears its words; in src/game/unsorted/material_defaults.cpp
+25,00162990,FUN_00162990,match,0,"clears its three groups of four bytes, then hands what FUN_001b466c returns to FUN_001629d4; in src/game/unsorted/clear_twelve_then_call.cpp"
+25,00164c48,FUN_00164c48,match,0,"copies two colors, keeping the byte at +3 as it is: the other three in the same order when it is asked to, else turned round; in src/game/unsorted/copy_two_colors.cpp"
+25,00171be0,FUN_00171be0,match,0,"runs the draw function of the scene's configuration for the current room and the one before, then draws the current room's models; in src/game/unsorted/room_config_draws.cpp"
+25,0017ace8,FUN_0017ace8,match,0,"takes an object out of the list, whose links are at the offset the list keeps; in src/game/unsorted/unlink_at_offset.cpp"
+25,0017b108,FUN_0017b108,match,0,stores the main halfword at +0x1A and marks it changed; returns whether the voices are up; in src/game/unsorted/voice_main_halfword.cpp
+25,0018ba2c,FUN_0018ba2c,match,0,takes the functions of its kind from the table at 0x687CE8; in src/game/unsorted/take_functions_by_kind.cpp
+25,00199b0c,FUN_00199b0c,match,0,"reads the character at the cursor, storing the bytes it takes when asked to; 0 without a reader or a text; in src/game/unsorted/char_cursor_read.cpp"
+25,001cd324,FUN_001cd324,match,0,"reads the character at the cursor and moves the cursor past it, storing the bytes it took when asked to; 0 without a reader or a text; in src/game/unsorted/char_cursor_read.cpp"
+25,001b16d0,FUN_001b16d0,match,0,"starts the exit to the entrance already set, with the setup 5 and no music; in src/game/unsorted/exit_with_setup_5.cpp"
+25,001b2b98,FUN_001b2b98,match,0,whether the current entry of D_006890F4's table has none of the bits 2 of its flags; in src/game/unsorted/entry_flags_clear.cpp
+25,001b2d44,FUN_001b2d44,match,0,whether the current entry of D_006890F4's table has none of the bits 10 of its flags; in src/game/unsorted/entry_flags_clear.cpp
+25,001b45c4,FUN_001b45c4,match,0,"whether it may be used: always when its byte at +0xE is set, else when the counter at 0x7C2A6D is on and at most 2 past its own; in src/game/unsorted/counter_within_two.cpp"
+25,001b460c,FUN_001b460c,match,0,"whether it may be used: always when its byte at +0xE is set, else when the counter at 0x7C2A6D is on and at most 2 past its own; in src/game/unsorted/counter_within_two.cpp"
+25,001b5788,FUN_001b5788,match,0,stops it when it is running and its voice is not in the states 1 or 2: calls its callback with 0 and clears its flags; in src/game/unsorted/stop_by_callback.cpp
+25,001bb0d0,FUN_001bb0d0,match,0,"frees a tree's node and the ones under it with its function at +0x20, the root apart; in src/game/unsorted/free_tree_nodes.cpp"
+25,001c7338,FUN_001c7338,match,0,"destroys what it holds when it is the last link to it, else unlinks itself from the others; returns itself; in src/game/unsorted/release_shared_link.cpp"
+25,002105e4,FUN_002105e4,match,0,whether the player's view cannot change to the camera's mode 13: false while climbing or with the view locked; in src/game/unsorted/view_mode_13_check.cpp
+25,0025f55c,FUN_0025f55c,match,0,"plays the sounds of a spin attack without magic, and goes away unless the player is charging one; in src/game/unsorted/spin_sound_or_kill.cpp"
+25,002631e8,FUN_002631e8,match,0,"what stops the purchase of an upgrade of the bomb bag: 5 with a big one already, 4 when the rupees do not cover the price, 1 when nothing does; in src/game/unsorted/bomb_bag_big_check.cpp"
+25,00283910,FUN_00283910,match,0,"goes away while the player has the state 2, or after three frames; in src/game/unsorted/kill_after_three.cpp"
+25,00299988,FUN_00299988,match,0,when its timer is out starts the clock and leaves for the entrance 0x9C20; in src/game/unsorted/timed_exits.cpp
+25,002999ec,FUN_002999ec,match,0,when no rupees are left to count plays its sound and leaves for the entrance 0x9C10; in src/game/unsorted/timed_exits.cpp
+25,002e3fe4,FUN_002e3fe4,match,0,"leaves for the entrance 0x54D0 when its state is 3, else for 0x6480; in src/game/unsorted/exit_by_state_3.cpp"
+25,00141c00,FUN_00141c00,match,0,"the index of a texture unit's name (0x84C0 to 0x84C3), 0 when it is none of them; in src/game/unsorted/constant_indexes.cpp"
+25,00141c44,FUN_00141c44,match,0,"the index of a combiner constant's name (0x62C0 to 0x62C3), 0 when it is none of them; in src/game/unsorted/constant_indexes.cpp"
+25,00157bc8,FUN_00157bc8,match,0,"the index of a name from 0x62A0 to 0x62A5, 0 when it is none of them; in src/game/unsorted/constant_indexes.cpp"
+25,001bd62c,FUN_001bd62c,match,0,"copies the first four values of its table, -1 for the ones it does not have; in src/game/unsorted/table_four_or_none.cpp"

@@ -1,0 +1,15 @@
+/* armcc 5.04 b82 matched TU. */
+/* FUN_00139098 (0x139098): clears the week event flags 55_02, 90_01, 89_40, 89_08 and 85_80. Written from the game's
+ * code. */
+#include "global.h"
+
+extern "C" {
+
+void FUN_00139098(void) {
+    CLEAR_WEEKEVENTREG(PACK_WEEKEVENTREG_FLAG(55, 0x02));
+    CLEAR_WEEKEVENTREG(PACK_WEEKEVENTREG_FLAG(90, 0x01));
+    CLEAR_WEEKEVENTREG(PACK_WEEKEVENTREG_FLAG(89, 0x40));
+    CLEAR_WEEKEVENTREG(PACK_WEEKEVENTREG_FLAG(89, 0x08));
+    CLEAR_WEEKEVENTREG(PACK_WEEKEVENTREG_FLAG(85, 0x80));
+}
+}

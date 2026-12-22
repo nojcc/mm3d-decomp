@@ -1041,7 +1041,7 @@ void FUN_00151b44(struct Unk5C718C* self); // 0x151B44: not read yet
 void FUN_00160b9c(struct Unk160B9C* self, struct Unk160B9CDst* dst); // 0x160B9C: allocates dst's buffer
 void FUN_0016239c(struct Unk16239C* self);                      // 0x16239C: releases and clears the pointer at +0x18
 void FUN_00162ec0(struct Unk162EC0* self, s32 value);           // 0x162EC0: stores value, kept to 2 or 3
-void FUN_00162ee4(void* arg0);                                  // 0x162EE4: does not read its argument
+void FUN_00162ee4(void* arg0, u16 value);                       // 0x162EE4: does not read arg0
 s32 FUN_0016a3f8(struct Unk16A3F8* self);                       // 0x16A3F8: the word found for the key at +0x14, or -1
 void FUN_0017e218(struct Unk17E218* self);                      // 0x17E218: clears two bytes
 void FUN_0019347c(struct Unk19347C* self, s32 i, u32 a, u32 b); // 0x19347C: stores a pair of words
@@ -1095,6 +1095,13 @@ void FUN_00500e44(void);
 void FUN_0052dea0(void);
 void FUN_00124688(u32 arg0, u32 arg1);
 void AnimPlayerList_Update(void* list);
+struct Unk198784;
+void FUN_00198784(struct Unk198784* self, s32 arg);
+void FUN_0018a728(s32 arg);
+char* FUN_001b466c(void);
+void FUN_001629d4(char* self);
+s32 Camera_CheckValidMode(Camera* camera, s16 mode);
+
 #ifdef __cplusplus
 }
 

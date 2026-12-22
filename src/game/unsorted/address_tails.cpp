@@ -1,6 +1,7 @@
 /* armcc 5.04 b82 matched TU. */
 /* Loads an address and tail-calls. No assert string names the file. */
 #include "global.h"
+#include "unk_voices.h"
 
 extern "C" {
 
@@ -16,7 +17,6 @@ uint32_t FUN_0017adec(char* self);
 void FUN_0016209c(char* arg);
 void FUN_0017a82c(char* arg);
 void FUN_0017adcc(char* arg);
-void FUN_0017b108(char* arg);
 void FUN_005cfdf0(char* arg);
 void FUN_005d03e4(char* arg);
 
@@ -44,8 +44,8 @@ void FUN_00162984(void) {
     FUN_0017adcc(&D_007C1704);
 }
 
-void FUN_00162ee4(void* arg0) {
-    FUN_0017b108(&D_007C1754);
+void FUN_00162ee4(void* arg0, u16 value) {
+    FUN_0017b108((UnkVoices*)&D_007C1754, value);
 }
 
 void FUN_00162ef0(void) {

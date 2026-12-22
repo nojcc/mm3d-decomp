@@ -98,6 +98,7 @@ extern UnkData_006890F4 D_006890F4;
 
 extern u8 D_0079BBB9[8][2];
 extern InitChainEntry D_0068B830[];
+extern char D_0063CD48; // the vtable FUN_00109dd8 stores
 #ifdef __cplusplus
 }
 #endif
