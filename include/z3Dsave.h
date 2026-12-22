@@ -52,7 +52,9 @@ typedef struct SaveData {
     /* 0x0021 */ uint8_t stoneSetFlag;  // the N64 game's gSaveContext.unk_1014, "stone_set_flag"
     /* 0x0022 */ uint8_t bButtonStatus; // mm's gSaveContext.bButtonStatus: BUTTON_DISABLED hides B's item
     /* 0x0023 */ uint8_t eventInf[8];   // the N64 game's gSaveContext.eventInf, "event_inf" (MsgEvent_SetEventInf)
-    /* 0x002B */ char unk_002B[0x107];
+    /* 0x002B */ char unk_002B[0xF5];
+    /* 0x0120 */ uint16_t playerName[8]; // mm's saveInfo.playerData.playerName, UTF-16 here (FUN_002ed0cc)
+    /* 0x0130 */ char unk_0130[0x2];
     /* 0x0132 */ int16_t healthCapacity; // 0x10 a heart
     /* 0x0134 */ int16_t health;
     /* 0x0136 */ uint8_t magicLevel; // mm's playerData.magicLevel (Item_DropCollectible)
@@ -61,7 +63,8 @@ typedef struct SaveData {
     /* 0x013A */ char unk_013A[0x4];
     /* 0x013E */ uint8_t magicAcquired;       // the meter is drawn
     /* 0x013F */ uint8_t doubleMagicAcquired; // the meter is twice as long
-    /* 0x0140 */ char unk_0140[0x2];
+    /* 0x0140 */ uint8_t doubleDefense;       // mm's saveInfo.playerData.doubleDefense (FUN_0021e314)
+    /* 0x0141 */ char unk_0141[0x1];
     /* 0x0142 */ uint8_t owlWarpId; // mm's saveInfo.playerData.owlWarpId; 0xFF none (Sram_ActivateOwl)
     /* 0x0143 */ char unk_0143[0x1];
     /* 0x0144 */ uint16_t owlActivationFlags; // mm's saveInfo.playerData.owlActivationFlags, a bit by owl warp
@@ -77,8 +80,8 @@ typedef struct SaveData {
     /* 0x01F4 */ uint8_t dungeonItems[10];
     /* 0x01FE */ int8_t dungeonKeys[9]; // by DUNGEON_INDEX_*; -1 none yet
     /* 0x0207 */ char unk_0207[0x1];
-    /* 0x0208 */ int8_t strayFairies[10]; // mm's inventory.strayFairies, by dungeon
-    /* 0x0212 */ char unk_0212[0x36];
+    /* 0x0208 */ int8_t strayFairies[10];                      // mm's inventory.strayFairies, by dungeon
+    /* 0x0212 */ uint16_t dekuPlaygroundPlayerName[3][9];      // mm's saveInfo.dekuPlaygroundPlayerName, by day
     /* 0x0248 */ PermanentSceneFlags permanentSceneFlags[120]; // by scene; mm's count
     /* 0x1148 */ char unk_1148[0x60];
     /* 0x11A8 */ uint32_t dekuPlaygroundHighScores[3]; // mm's saveInfo.dekuPlaygroundHighScores, by day
@@ -236,7 +239,9 @@ typedef struct CommonData {
     /* 0x0354E */ char unk_0354E[0x2];
     /* 0x03550 */ int64_t timerCurTimes[TIMER_ID_MAX]; // by TIMER_ID_*
     /* 0x03588 */ int64_t timerTimeLimits[TIMER_ID_MAX];
-    /* 0x035C0 */ char unk_035C0[0xA8];
+    /* 0x035C0 */ char unk_035C0[0x38];
+    /* 0x035F8 */ int64_t timerStopTimes[TIMER_ID_MAX];
+    /* 0x03630 */ int64_t timerPausedOsTimes[TIMER_ID_MAX]; // mm's, as is timerStopTimes
     /* 0x03668 */ int16_t timerX[TIMER_ID_MAX];
     /* 0x03676 */ int16_t timerY[TIMER_ID_MAX];
     /* 0x03684 */ int16_t magicState; // MAGIC_STATE_*; this and the next six are mm's, in mm's order
@@ -246,7 +251,7 @@ typedef struct CommonData {
     /* 0x0368C */ int16_t magicFillTarget;
     /* 0x0368E */ int16_t magicToConsume;
     /* 0x03690 */ int16_t magicToAdd;
-    /* 0x03692 */ char unk_03692[0x2];
+    /* 0x03692 */ int16_t unk_03692;      // FUN_003be418 sets it to 320
     /* 0x03694 */ uint16_t sunsSongState; // SUNSSONG_*: the N64 game's gSaveContext.sunsSongState
     /* 0x03696 */ char unk_03696[0x2];
     /* 0x03698 */ uint16_t minigameScore; // mm's gSaveContext.minigameScore

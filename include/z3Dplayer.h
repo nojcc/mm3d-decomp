@@ -274,7 +274,9 @@ typedef struct Player {
     /* 0x11DB0 */ u32 stateFlags1; // PLAYER_STATE1_*
     /* 0x11DB4 */ u32 stateFlags2; // PLAYER_STATE2_*
     /* 0x11DB8 */ u32 stateFlags3; // PLAYER_STATE3_*
-    /* 0x11DBC */ char unk_11DBC[0xC];
+    /* 0x11DBC */ char unk_11DBC[0x4];
+    /* 0x11DC0 */ Actor* unk_11DC0; // the thrown boomerang (FUN_00353e54)
+    /* 0x11DC4 */ char unk_11DC4[0x4];
     /* 0x11DC8 */ Actor* tatlActor;
     /* 0x11DCC */ s16 tatlTextId;
     /* 0x11DCE */ s8 unk_11DCE; // MM3D's: a cutscene id set with tatlTextId (CS_ID_GLOBAL_TALK when unset; EnYb_Update)

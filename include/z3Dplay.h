@@ -89,6 +89,12 @@ typedef struct EntranceEntry {
     /* 0x1 */ u8 room;
 } EntranceEntry;
 
+// What PlayState +0xF0E4 points to, as far as FUN_004e1528 reads it.
+typedef struct UnkPlayF0E4 {
+    /* 0x0000 */ char unk_0000[0x6798];
+    /* 0x6798 */ u16 unk_6798;
+} UnkPlayF0E4;
+
 typedef struct GameState {
     /* 0x00 */ char unk_00[0x28];
     /* 0x28 */ Input input[1]; // the pad's; mm has four
@@ -210,7 +216,8 @@ typedef struct PlayState {
     /* 0x013D */ uint8_t unk_13D; // 4 in play: the screens check it before treating the game state as play
     /* 0x013E */ char unk_013E[0xA];
     /* 0x0148 */ int16_t sceneNum;
-    /* 0x014A */ char unk_014A[0xAE];
+    /* 0x014A */ u8 sceneConfig; // mm's play->sceneConfig (Scene_UpdateRoomAnims)
+    /* 0x014B */ char unk_014B[0xAD];
     /* 0x01F8 */ View view; // the eye is where the frame is drawn from (docs/actors.md)
     /* 0x02A0 */ char unk_02A0[0x168];
     /* 0x0408 */ Camera mainCamera;
@@ -250,7 +257,9 @@ typedef struct PlayState {
     /* 0x8672 */ int16_t aButtonAlpha; // PlayActionIcon_Update fades the A button toward it; not run
     /* 0x8674 */ char unk_8674[0x1A];
     /* 0x868E */ u8 minigameState; // mm's interfaceCtx.minigameState: MINIGAME_STATE_*
-    /* 0x868F */ char unk_868F[0x7];
+    /* 0x868F */ char unk_868F[0x5];
+    /* 0x8694 */ u8 unk_8694; // EnMttag's Init sets it
+    /* 0x8695 */ char unk_8695[0x1];
     /* 0x8696 */ u16 perfectLettersOn; // mm's interfaceCtx.perfectLettersOn
     /* 0x8698 */ char unk_8698[0x10];
     /* 0x86A8 */ u8 unk_86A8; // a message variable's value (FUN_0061312c)
@@ -361,7 +370,8 @@ typedef struct PlayState {
     /* 0xCAB8 */ char unk_CAB8[0x1F2];
     /* 0xCCAA */ u16 unk_CCAA;     // MM3D's: Scene_SetExitFade leaves the transition type alone while it is set
     /* 0xCCAC */ uint8_t unk_CCAC; // the screen at 0x63A8AC clears it in its build
-    /* 0xCCAD */ char unk_CCAD[0xC];
+    /* 0xCCAD */ char unk_CCAD[0xB];
+    /* 0xCCB8 */ u8 unk_CCB8;      // FUN_003be418 sets it to 211
     /* 0xCCB9 */ uint8_t unk_CCB9; // the screen at 0x63A8AC clears it in its slot 10
     /* 0xCCBA */ char unk_CCBA[0x6];
     /* 0xCCC0 */ uint8_t unk_CCC0; // the object at 0x63A90C sets it and clears unk_CCC1 in its slots 2 and 3
@@ -405,7 +415,8 @@ typedef struct PlayState {
     /* 0xCDAE */ s16 kibakoRotY;       // where MM3D keeps ObjKibako's file-level D_8092738C
     /* 0xCDB0 */ char unk_CDB0[0x10];
     /* 0xCDC0 */ s32 unk_CDC0; // where MM3D keeps EnLookNuts's file-level D_80A6862C, a guard has caught the player
-    /* 0xCDC4 */ char unk_CDC4[0x8];
+    /* 0xCDC4 */ u16 unk_CDC4; // FUN_0031e3c4 numbers its actors with it
+    /* 0xCDC6 */ char unk_CDC6[0x6];
     /* 0xCDCC */ s32 unk_CDCC; // where MM3D keeps EnGuardNuts's file-level D_80ABBE20, the guards' shared state
     /* 0xCDD0 */ s16 ishiThrownXRotationVel; // where MM3D keeps EnIshi's file-level sIshiThrownXRotationVel
     /* 0xCDD2 */ s16 ishiThrownYRotationVel; // where MM3D keeps EnIshi's file-level sIshiThrownYRotationVel
@@ -417,7 +428,11 @@ typedef struct PlayState {
     /* 0xCDDE */ s16 unk_CDDE; // where MM3D keeps EffKamejimaWave's file-level sVtxAlpha, the wave's alpha
     /* 0xCDE0 */ char unk_CDE0[0xC];
     /* 0xCDEC */ s16 unk_CDEC; // where MM3D keeps EnDinofos's file-level count of Dinolfos breathing fire
-    /* 0xCDEE */ char unk_CDEE[0x16];
+    /* 0xCDEE */ char unk_CDEE[0xA];
+    /* 0xCDF8 */ u16 unk_CDF8; // FUN_002cd774 sets it by the cue of its channel
+    /* 0xCDFA */ char unk_CDFA[0x2];
+    /* 0xCDFC */ u16 unk_CDFC; // and this one for the cue 10
+    /* 0xCDFE */ char unk_CDFE[0x6];
     /* 0xCE04 */ s32 unk_CE04; // where MM3D keeps EnEncount3's file-level D_809AD810, a Garo is out
     /* 0xCE08 */ u8 unk_CE08;
     /* 0xCE09 */ u8 unk_CE09;     // where MM3D keeps BgDblueMovebg's file-level D_80A2BBF4.unk_01
@@ -473,7 +488,11 @@ typedef struct PlayState {
     /* 0xF0D6 */ u8 sIsInGiantMode; // where MM3D keeps Boss02's file-level sIsInGiantMode (FUN_00333c4c)
     /* 0xF0D7 */ char unk_F0D7[0x1];
     /* 0xF0D8 */ f32 sGiantModeScaleFactor; // and its sGiantModeScaleFactor
-    /* 0xF0DC */ char unk_F0DC[0x1EE8];
+    /* 0xF0DC */ char unk_F0DC[0x8];
+    /* 0xF0E4 */ struct UnkPlayF0E4* unk_F0E4;
+    /* 0xF0E8 */ char unk_F0E8[0x1E0C];
+    /* 0x10EF4 */ u8 unk_10EF4;
+    /* 0x10EF5 */ char unk_10EF5[0xCF];
     /* 0x10FC4 */ void* unk_10FC4;
     /* 0x10FC8 */ char unk_10FC8[0x24];
     /* 0x10FEC */ u16 sMa4CueId; // where MM3D keeps EnMa4's file-level sCueId

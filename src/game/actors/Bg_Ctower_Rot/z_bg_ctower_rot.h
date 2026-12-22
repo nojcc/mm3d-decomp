@@ -36,6 +36,7 @@ void BgCtowerRot_CorridorRotate(BgCtowerRot* self, PlayState* play); // 0x27F4A8
 void BgCtowerRot_DoorIdle(BgCtowerRot* self, PlayState* play);       // 0x304A74
 void BgCtowerRot_SetupDoorClose(BgCtowerRot* self, PlayState* play); // 0x3E7B78
 void BgCtowerRot_Init(Actor* thisx, PlayState* play);                // 0x472F0C
+void BgCtowerRot_Draw(Actor* thisx, PlayState* play);                // 0x4B1B1C
 
 #ifdef __cplusplus
 }

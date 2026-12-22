@@ -7,8 +7,9 @@
 typedef struct UnkInterfaceVars {
     /* 0x00 */ char unk_00[0x2];
     /* 0x02 */ s16 pictoState; // mm's sPictoState: nonzero while the pictograph box's view is up
-    /* 0x04 */ char unk_04[0x8];
-    /* 0x0C */ s16 envTimerActive; // mm's sEnvTimerActive
+    /* 0x04 */ char unk_04[0x6];
+    /* 0x0A */ s16 postmanTimerBunnyHoodState; // mm's sPostmanTimerBunnyHoodState
+    /* 0x0C */ s16 envTimerActive;             // mm's sEnvTimerActive
 } UnkInterfaceVars;
 
 extern "C" UnkInterfaceVars D_0068D300;

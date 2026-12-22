@@ -37,6 +37,7 @@ typedef struct EnEncount4 {
     /* 0x208 */ EnBsb* captainKeeta;
 } EnEncount4;
 
+void func_809C42A8(EnEncount4* self, PlayState* play);
 void func_809C464C(EnEncount4* self, PlayState* play); // 0x2F9AB4
 void func_809C4078(EnEncount4* self, PlayState* play); // 0x37A394
 void func_809C4598(EnEncount4* self, PlayState* play); // 0x56F578

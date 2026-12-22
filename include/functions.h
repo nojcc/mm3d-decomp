@@ -1077,6 +1077,24 @@ void UiAnimPlayer_SetFrame(void* player, f32 frame);                   // 0x1929
 f32 FUN_00224454(f32 x, f32 y); // 0x224454: the remainder of x over y, as fmodf (UiAnimPlayer_SetFrame)
 void UiWidget_SetMessage(void* self, void* widget, s32 arg, s32 id, s32 a, s32 b, s32 c); // 0x169170
 
+struct Player* FUN_002f3c4c(struct PlayState* play); // 0x2F3C4C
+s32 FUN_001c12b0(void);
+void FUN_0026991c(void* value);
+void FUN_0011ea34(void);
+void FUN_0011ee4c(void);
+s32 FUN_0011e700(void);
+void FUN_0011ed3c(void);
+void FUN_0011e720(void);
+void FUN_0011e88c(void);
+void FUN_002cb3e8(void);
+u16 FUN_00233274(s32 a, s32 b, s32 c); // 0x233274: packs three numbers of 7, 5 and 4 bits
+void FUN_0046bfb8(void);
+void FUN_002d296c(char* self);
+void EffectSsSolderSrchBall_Update(struct PlayState* play, u32 index, struct EffectSs* self);
+void FUN_00500e44(void);
+void FUN_0052dea0(void);
+void FUN_00124688(u32 arg0, u32 arg1);
+void AnimPlayerList_Update(void* list);
 #ifdef __cplusplus
 }
 

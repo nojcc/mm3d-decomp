@@ -9336,3 +9336,103 @@ run,address,name,outcome,words_off,reason
 25,004ec82c,FUN_004ec82c,match,0,draws the model with a copy of the actor's matrix (Mtx34's inline copy constructor); in src/game/unsorted/draw_model_matrix_copy.cpp
 25,004eff74,FUN_004eff74,match,0,draws the model with a copy of the actor's matrix (Mtx34's inline copy constructor); mm's BgHakuginElvpole_Draw; in src/game/actors/Bg_Hakugin_Elvpole/z_bg_hakugin_elvpole.cpp
 25,00507dd4,FUN_00507dd4,match,0,draws the model with a copy of the actor's matrix (Mtx34's inline copy constructor); in src/game/unsorted/draw_model_matrix_copy.cpp
+25,00157908,FUN_00157908,match,0,"the index of a value in the 10-entry table at 0x6308A0, 0xFF when it is not there; in src/game/unsorted/table_index_630898.cpp"
+25,001579a0,FUN_001579a0,match,0,"the index of a value in the 10-entry table at 0x6308C8, 0xFF when it is not there; in src/game/unsorted/table_index_630898.cpp"
+25,00157a38,FUN_00157a38,match,0,"the index of a value in the 14-entry table at 0x630930, 0xFF when it is not there; in src/game/unsorted/table_index_630898.cpp"
+25,00157b18,FUN_00157b18,match,0,"the index of a value in the 8-entry table at 0x630968, 0xFF when it is not there; in src/game/unsorted/table_index_630898.cpp"
+25,00195028,FUN_00195028,match,0,"the index of a value in the 8-entry table at 0x630A08, 0 when it is not there; in src/game/unsorted/table_index_630898.cpp"
+25,001950c8,FUN_001950c8,match,0,"the index of a value in the 8-entry table at 0x630A18, 0 when it is not there; in src/game/unsorted/table_index_630898.cpp"
+25,00141b7c,FUN_00141b7c,match,0,"the index of a combiner constant (0x62B0 to 0x62B7), 0 when it is none of them; in src/game/unsorted/combiner_constant_index.cpp"
+25,00110eb4,FUN_00110eb4,match,0,"adds six functions to its table of twenty, each when there is room; in src/game/unsorted/add_six_functions.cpp"
+25,001150bc,FUN_001150bc,match,0,"registers its handler, then clears the functions and arguments of D_006A3E14's events 0 to 12 and 15; in src/game/unsorted/clear_graphics_events.cpp"
+25,00139824,FUN_00139824,match,0,"joins a free block with the block after it and the block before it when they touch, frees the block that is joined, and returns the block that is left; in src/game/unsorted/free_block_join.cpp"
+25,00171c44,Scene_UpdateRoomAnims,match,0,"updates the animations of the two rooms and runs the scene's function for each, unless the room has none or the update is stopped; in src/game/unsorted/scene_update_room_anims.cpp"
+25,001ae0d8,FUN_001ae0d8,match,0,"when a week event flag is set and neither 28_08 nor 28_10 is, sets 28_08 or 28_10 by the bits 4 and 8 of byte 91, each with 90_08 and 51_02; in src/game/unsorted/week_event_28_from_91.cpp"
+25,00223edc,Model_Update,match,0,updates the parts the model has; in src/game/unsorted/model_update.cpp
+25,00226c98,Play_SetupRespawnPoint,match,0,"mm's Play_SetupRespawnPoint: records the player's position, the entrance and the room's flags to respawn at, except in the scene 7. Play_SetRespawnData is inlined. CopyF32 copies a float where the game copies it through a core register; in src/game/unsorted/play_setup_respawn_point.cpp"
+25,00241ccc,FUN_00241ccc,match,0,"what stops a shot: 6 without a quiver, 7 with a full one, 4 when the rupees do not cover the price, 1 when nothing does; in src/game/unsorted/arrow_purchase_checks.cpp"
+25,00545fa0,FUN_00545fa0,match,0,"what stops a purchase of arrows: 5 without a quiver, 2 with a full one, 4 when the rupees do not cover the price, 1 when nothing does; in src/game/unsorted/arrow_purchase_checks.cpp"
+25,00257f1c,FUN_00257f1c,match,0,"mm's EnGe2_CapturePlayer: turns to its home angle, and when its timer is out leaves for the entrance its parameters name; in src/game/unsorted/capture_player_exit.cpp"
+25,002bd528,FUN_002bd528,match,0,"stores the position of a limb's matrix in the next slot of the list at +0x2E0, for limbs 2 to 16, while the halfword at +0xAAC is set. CopyF32 copies a float where the game copies it through a core register; in src/game/unsorted/limb_position_lists.cpp"
+25,002f36ac,FUN_002f36ac,match,0,"stores the position of a limb's matrix in the next slot of the list at +0x2E4, for limbs 2 to 16, while the halfword at +0xA9E is set. CopyF32 copies a float where the game copies it through a core register; in src/game/unsorted/limb_position_lists.cpp"
+25,002cd774,FUN_002cd774,match,0,"while its cue on channel 135 starts, sets the play state's halfword at +0xCDFC for the cue 10, and for the others the one at +0xCDF8, with a sound; clears both without a cue; in src/game/unsorted/cue_135_play_halfwords.cpp"
+25,0033ef78,FUN_0033ef78,match,0,"when its cue on channel 135 starts with the id 2, sets week event 20_02 and goes to its next action; in src/game/unsorted/cue_135_week_event.cpp"
+25,002f4990,FUN_002f4990,match,0,whether any byte of the eight pairs at 0x79BBB9 is set; in src/game/unsorted/any_of_eight_pairs.cpp
+25,003b37b8,FUN_003b37b8,match,0,"reads its four parameter fields, goes away unless they are in range, and starts with FUN_002d296c; in src/game/unsorted/params_fields_init.cpp"
+25,003f0ec4,FUN_003f0ec4,match,0,"removes its collision, takes itself out of the play state's three ice floes, and frees its model; in src/game/actors/Bg_Icefloe/z_bg_icefloe_2.cpp"
+25,003fad2c,func_80B52430,match,0,"turns to the player, and once its message has been read shows the next one or goes to its next action by its text; in src/game/actors/En_Gk/z_en_gk_2.cpp"
+25,00412ae4,FUN_00412ae4,match,0,"changes to the animation 17, then to 18 once it has ended, and goes to its next action; in src/game/actors/En_Gm/z_en_gm_2.cpp"
+25,00450820,FUN_00450820,match,0,"frees its seven models, or the first alone when its type is 1; in src/game/unsorted/free_models_by_type.cpp"
+25,004b3b88,FUN_004b3b88,match,0,"frees the models its type set up, and removes its collision for the types 1 and 2; in src/game/unsorted/free_models_by_type.cpp"
+25,004648ac,FUN_004648ac,match,0,"mm's Lights_BindDirectional: takes the next of ten lights for a directional light that is not black, and copies its colors and direction; in src/game/unsorted/lights_bind_directional.cpp"
+25,004e1528,FUN_004e1528,match,0,"draws with its draw function and gives it a round shadow, except outside a cutscene state while its flag is clear, when it has no shadow and is not drawn; in src/game/unsorted/draw_with_round_shadow.cpp"
+25,004f947c,FUN_004f947c,match,0,"mm's EffectSsSolderSrchBall_Init: sets the effect up from its parameters, for ten frames. CopyF32 copies a float where the game copies it through a core register; in src/game/unsorted/eff_ss_solder_srch_ball_init.cpp"
+25,00520b48,FUN_00520b48,match,0,"the first time, halts the player and leaves for the entrance 0xBC30; returns 0; in src/game/unsorted/scripted_exits.cpp"
+25,0052d9bc,FUN_0052d9bc,match,0,"leaves for the entrance 0xA820 the first time and 0xA810 after, clears 90_40, starts the clock and goes to FUN_0052dea0; in src/game/unsorted/scripted_exits.cpp"
+25,005315f4,func_80A50D40,match,0,"halts the player and leaves for the entrance 0xC60 or 0x8460 by eventInf[3], clearing 90_40 and the first bit of eventInf[5]; in src/game/unsorted/scripted_exits.cpp"
+25,00521e00,FUN_00521e00,match,0,"skips its first step with the mask 2 on or with 55_20, else waits a step with a flag set; then changes to the animation 20; in src/game/actors/En_An/z_en_an_2.cpp"
+25,0056f578,func_809C4598,match,0,"mm's func_809C4598: spawns at once when its switch is set or enough have been beaten, setting the switch; otherwise goes back to func_809C42A8 when none are left; in src/game/actors/En_Encount4/z_en_encount4_3.cpp"
+25,005c13fc,FUN_005c13fc,match,0,stores where the cursor was and is: the cells' sizes and positions; in src/game/unsorted/cursor_cell_bounds.cpp
+25,005eb50c,FUN_005eb50c,match,0,"adds a vertex: its position, its color and its index. CopyF32 copies a float where the game copies it through a core register; in src/game/unsorted/add_vertex.cpp"
+25,001063c4,FUN_001063c4,near_miss,4,"the game loads the entry count and the offset with two ldr, armcc with one ldrd"
+25,0010894c,FUN_0010894c,near_miss,16,the game keeps the zero in r5 and passes the heap's end first; armcc orders the stores another way
+25,00108e90,FUN_00108e90,skipped,,inlined 128-bit conversion of system ticks
+25,00129390,FUN_00129390,near_miss,22,"the game keeps the width in r9 and the format in r8, armcc in other registers, and shares the return"
+25,0012d7c4,FUN_0012d7c4,skipped,,constructor of a class with three members that have vtables of their own; the classes are not declared
+25,00134cd0,FUN_00134cd0,near_miss,17,the game keeps the pool address in r6 and the state's in r4; armcc folds +0x2464 another way
+25,00135f48,FUN_00135f48,near_miss,35,the game loads the corners with two ldm and saves r4 and r5; armcc loads them in another order
+25,00137a0c,FUN_00137a0c,near_miss,,register order of the loop's counters
+25,001410bc,FUN_001410bc,near_miss,,the game keeps the zero in r4 and self in r0 across the constructor; armcc saves self for the call
+25,0014f480,FUN_0014f480,skipped,,inlined 128-bit conversion of system ticks
+25,001563c0,FUN_001563c0,near_miss,,the game keeps the zero in r4 and self in r0 across the constructor; armcc saves self for the call
+25,0015839c,FUN_0015839c,near_miss,,the loop's address arithmetic is in other registers
+25,0015a0f8,FUN_0015a0f8,near_miss,20,the bit count's masks are in other registers (r4 and r6)
+25,0015bb38,FUN_0015bb38,near_miss,31,the game's jump table cases all branch to one store at the end; armcc copies the store into each case
+25,00162494,FUN_00162494,skipped,,inlined 128-bit conversion of system ticks
+25,0016722c,FUN_0016722c,near_miss,1,"table row: the code matches, but the local table's address at 0x6309B0 is not placed"
+25,00180080,FUN_00180080,near_miss,25,"armcc saves three registers where the game saves one, in the half-float conversion"
+25,0019a180,FUN_0019a180,near_miss,9,self is in r6 and the zero in r7; armcc has them the other way round
+25,0019e0cc,FUN_0019e0cc,skipped,,hand-written assembly
+25,001a46cc,FUN_001a46cc,skipped,,hand-written assembly
+25,001aaccc,FUN_001aaccc,skipped,,hand-written assembly
+25,001af144,FUN_001af144,skipped,,reads a header with its bytes turned round and 64-bit shifts of zero in it; the inlined reader is not known
+25,001de374,FUN_001de374,near_miss,29,"the bank and voice indexes are computed in another order, and the bank index is loaded as a byte"
+25,0023fdbc,FUN_0023fdbc,near_miss,16,the condition's order and the shared tail differ
+25,002ed0cc,FUN_002ed0cc,near_miss,22,the game adds the timer's address in two steps and divides the day in other registers
+25,00311b44,FUN_00311b44,near_miss,22,table row: the row holds a second function at +0x58
+25,0031e3c4,FUN_0031e3c4,near_miss,,register order after the call
+25,00353e54,FUN_00353e54,near_miss,21,the game keeps the constants 1 and 0 in r0 before each test
+25,00388b00,FUN_00388b00,near_miss,34,six words more than the game: the conditions are not merged
+25,00395bc0,FUN_00395bc0,near_miss,,"the game stores the two functions with two str, armcc with one stm"
+25,003be418,FUN_003be418,near_miss,23,self and play are in r6 and r4; armcc has them the other way round
+25,003c04c0,FUN_003c04c0,near_miss,,the game loads the player's flags into other registers and adds the float constants as immediates
+25,003c7568,FUN_003c7568,near_miss,12,two words more than the game: a reload after the call
+25,003d2d68,FUN_003d2d68,near_miss,30,the game keeps play in r1 until the last call; armcc saves it at the start
+25,003f40b4,FUN_003f40b4,near_miss,24,two words more than the game: a reload of the actor's field
+25,0040afe0,FUN_0040afe0,near_miss,,"self's address for the collision is taken from r6, armcc takes it from r1"
+25,0041ca4c,FUN_0041ca4c,near_miss,14,register order of the two copied vectors
+25,00438980,FUN_00438980,near_miss,10,three words more than the game: the shared return is not merged
+25,004390e8,FUN_004390e8,near_miss,,destination argument first: the game computes the sound id before the position; the callee's id is declared s8
+25,0043f1a0,FUN_0043f1a0,near_miss,,one word more than the game: the transition's store order
+25,0044cf9c,FUN_0044cf9c,near_miss,,one word fewer than the game: the shared tail
+25,004523e8,FUN_004523e8,near_miss,9,register order of the parameters' fields
+25,00486c6c,Play_SetRespawnData,near_miss,30,one word more than the game: the timer's test
+25,004c2434,FUN_004c2434,near_miss,34,"the game keeps the alpha in r0 and loads it in each branch, armcc loads it once"
+25,004d2818,FUN_004d2818,near_miss,12,register order of the two flags
+25,004ffa2c,FUN_004ffa2c,near_miss,,register order around the message calls
+25,00502c14,FUN_00502c14,near_miss,45,the game loads all the bytes before the stores; armcc stores each at once
+25,00507bbc,FUN_00507bbc,near_miss,31,eight words more than the game: the shared exit is copied
+25,0050ad84,FUN_0050ad84,near_miss,12,register order of the exit's constants
+25,0050e568,FUN_0050e568,near_miss,20,three words fewer than the game: the exit's stores are merged
+25,00519a18,FUN_00519a18,near_miss,12,register order of the exit's constants
+25,0058c1a4,FUN_0058c1a4,near_miss,,the last three constants are loaded in another order
+25,005a15d8,ItemScreen_StepColumn,near_miss,,register order of the cell's address
+25,005adde4,FUN_005adde4,near_miss,17,the game loads D_00656010 before it tests whether it was pressed
+25,005bcc80,FUN_005bcc80,near_miss,10,register order of the slot and the item's row
+25,005bcf04,FUN_005bcf04,near_miss,10,register order of the slot and the item's row
+25,005c46bc,FUN_005c46bc,near_miss,,one word fewer than the game: the two states share their stores
+25,005c5c5c,FUN_005c5c5c,near_miss,,one word more than the game: self is moved once more
+25,005d00e0,FUN_005d00e0,near_miss,18,one word fewer than the game: the list's end is computed once
+25,005e221c,FUN_005e221c,near_miss,13,register order of the two loops
+25,005e6308,FUN_005e6308,skipped,,destructor with its members' destructors inlined
+25,00601220,FUN_00601220,near_miss,,four words more than the game: the loop is unrolled another way

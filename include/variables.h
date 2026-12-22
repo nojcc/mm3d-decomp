@@ -96,6 +96,8 @@ typedef struct UnkData_006890F4 {
 } UnkData_006890F4;
 extern UnkData_006890F4 D_006890F4;
 
+extern u8 D_0079BBB9[8][2];
+extern InitChainEntry D_0068B830[];
 #ifdef __cplusplus
 }
 #endif

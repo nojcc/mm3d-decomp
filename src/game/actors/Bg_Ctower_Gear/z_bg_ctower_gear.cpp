@@ -34,4 +34,17 @@ void BgCtowerGear_UpdateOrgan(Actor* thisx, PlayState* play) {
     }
 }
 #endif
+
+// 0x4C7334, mm's BgCtowerGear_Draw: the draw slot of the profile (0x65C6D8) of the other actor that uses the clock
+// tower's object, a prop as mm's gears are. Draws the model, when there is one, with a copy of the actor's matrix.
+void FUN_004c7334(Actor* thisx, PlayState* play) {
+    BgCtowerGear* self = (BgCtowerGear*)thisx;
+    MtxF mtx;
+
+    FUN_001fe8a0(&mtx, &self->dyna.actor.modelMtx);
+    if (self->model != NULL) {
+        FUN_001fe898(self->model, &mtx);
+        FUN_0020a898(self->model, 0);
+    }
+}
 }

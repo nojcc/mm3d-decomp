@@ -90,15 +90,15 @@ void ObjKibako2_Update(Actor* thisx, PlayState* play) {
 }
 #endif
 
-// 0x4884C0: the draw slot of the profile that holds ObjKibako2_Update (0x68B408): draws the model at +0x26C with a
-// copy of the actor's matrix.
+// 0x4884C0, mm's ObjKibako2_Draw by the draw slot of the actor's profile (0x68B408): draws the model with a copy of
+// the actor's matrix.
 void FUN_004884c0(Actor* thisx, PlayState* play) {
     ObjKibako2* self = (ObjKibako2*)thisx;
     Mtx34 mtx(self->dyna.actor.modelMtx);
 
-    if (self->unk_26C != NULL) {
-        FUN_001fe898(self->unk_26C, &mtx);
-        FUN_0020a898(self->unk_26C, 0);
+    if (self->model != NULL) {
+        FUN_001fe898(self->model, &mtx);
+        FUN_0020a898(self->model, 0);
     }
 }
 }
