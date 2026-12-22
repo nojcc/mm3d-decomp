@@ -9799,3 +9799,103 @@ run,address,name,outcome,words_off,reason
 26,00256d5c,FUN_00256d5c,near_miss,15,the game keeps the frame reader's address in r6 across the call
 26,0025fed4,FUN_0025fed4,near_miss,7,the game copies self to r1 for the draw function's store and before the call
 26,00269c68,FUN_00269c68,near_miss,15,the loop's pointer and constants are in other registers
+26,0028a954,FUN_0028a954,match,0,moves an actor's home to a point and says whether it is out of reach of it at 2000 times the giant's scale; in src/game/unsorted/out_of_2000_range.cpp
+26,0029aa10,FUN_0029aa10,match,0,"a PostLimbDraw: scales limbs 1, 4 and 7 by the actor's scale of each once it is at 4 or more; in src/game/unsorted/limbs_1_4_7_scaled.cpp"
+26,002a2e50,EnMa4_ChangeAnim,match,0,plays one of the actor's animations; in src/game/actors/En_Ma4/z_en_ma4_3.cpp
+26,002ab688,FUN_002ab688,match,0,"grows the actor until 0.175, then sets its switch and removes it; in src/game/unsorted/grow_until_0_175.cpp"
+26,002ac9c0,FUN_002ac9c0,match,0,"walks on for its timer with a sound every 17 frames, then changes state; in src/game/actors/En_Nwc/z_en_nwc_3.cpp"
+26,002af84c,FUN_002af84c,match,0,"a vector of a length, a pitch and a yaw; in src/game/unsorted/vector_of_length_and_angles.cpp"
+26,002b16b8,func_80BACE4C,match,0,stops the thief once 100 away from the player; puts it back where it stood when it leaves the floor; in src/game/actors/En_Suttari/z_en_suttari_6.cpp
+26,002c315c,FUN_002c315c,match,0,has the actor float where it is for a while; in src/game/unsorted/float_for_a_while.cpp
+26,002d6c64,FUN_002d6c64,match,0,closes the message once it is done and leaves by the exit 0xA810; in src/game/unsorted/exit_a810_after_message.cpp
+26,002ea5bc,FUN_002ea5bc,match,0,mixes two values by how far the actor's angle is between 45 and 60; in src/game/unsorted/mix_by_angle_45_60.cpp
+26,002effd0,FUN_002effd0,match,0,"an OverrideLimbDraw: turns limbs 14 and 7 by the head's and the torso's rotation, halved about z; in src/game/unsorted/limb_rotations_by_actor.cpp"
+26,002f0e74,FUN_002f0e74,match,0,an OverrideLimbDraw: turns limbs 14 and 7 by two rotations about y and half of the head's about z; in src/game/unsorted/limb_rotations_by_actor.cpp
+26,002f026c,FUN_002f026c,match,0,"an OverrideLimbDraw: turns the head, and the torso unless one of two animations plays; in src/game/unsorted/limb_rotations_by_actor.cpp"
+26,002f033c,FUN_002f033c,match,0,"an OverrideLimbDraw: turns the head, about z only while one of two animations plays, and the torso; in src/game/unsorted/limb_rotations_by_actor.cpp"
+26,002f0b70,FUN_002f0b70,match,0,"an OverrideLimbDraw: turns limb 14, or limb 9 of the other kind, by the head's rotation; in src/game/unsorted/limb_rotations_by_actor.cpp"
+26,00330fb8,FUN_00330fb8,match,0,an OverrideLimbDraw: turns limb 14 by the head's rotation; in src/game/unsorted/limb_rotations_by_actor.cpp
+26,003e4a54,FUN_003e4a54,match,0,"an OverrideLimbDraw: turns limbs 14, 16 and 17; in src/game/unsorted/limb_rotations_by_actor.cpp"
+26,002f2380,FUN_002f2380,match,0,an OverrideLimbDraw: shrinks limb 11 as the actor's timer runs above 5; in src/game/unsorted/limb_11_shrinks.cpp
+26,002f71f4,FUN_002f71f4,match,0,"plays one of the actor's animations, the second from its last frame; in src/game/unsorted/animation_tables.cpp"
+26,002f7280,FUN_002f7280,match,0,plays one of the actor's animations; 2 and 3 give way to 8 or to one still playing; in src/game/unsorted/animation_tables.cpp
+26,003ed6fc,FUN_003ed6fc,match,0,plays one of the actor's 12 animations; in src/game/unsorted/animation_tables.cpp
+26,003edca4,FUN_003edca4,match,0,plays one of the actor's animations; in src/game/unsorted/animation_tables.cpp
+26,002f73c4,EnStoneheishi_ChangeAnim,match,0,"plays one of the actor's animations, the sixth from frame 55; in src/game/actors/En_Stone_Heishi/z_en_stone_heishi_2.cpp"
+26,002f9fd4,FUN_002f9fd4,match,0,"shrinks the wolfos and gathers speed for its timer, then hides it; in src/game/actors/En_Wf/z_en_wf_2.cpp"
+26,0030b5d0,FUN_0030b5d0,match,0,has the wolfos stand for a random time; in src/game/actors/En_Wf/z_en_wf_2.cpp
+26,0030cbf8,FUN_0030cbf8,match,0,has the actor walk where it faces with its animation 10; in src/game/unsorted/walk_with_animation_10.cpp
+26,0030ecc4,FUN_0030ecc4,match,0,"grows the light for its timer, then has it shrink; in src/game/actors/Demo_Effect/z_demo_effect_3.cpp"
+26,00324dec,FUN_00324dec,match,0,"removes the letter once it was read, else sets it up for reading; in src/game/actors/En_Mm2/z_en_mm2_3.cpp"
+26,0032d014,FUN_0032d014,match,0,"has the horse rear, with its neigh; in src/game/actors/En_Horse/z_en_horse_6.cpp"
+26,0032d604,EnMaYto_ChangeAnim,match,0,plays one of the actor's animations; in src/game/actors/En_Ma_Yto/z_en_ma_yto_5.cpp
+26,0032f3c8,FUN_0032f3c8,match,0,"pays for the goods once the player has them, else goes on giving them; in src/game/actors/En_S_Goro/z_en_s_goro_2.cpp"
+26,00334a14,EnMaYts_ChangeAnim,match,0,plays one of the actor's animations; in src/game/actors/En_Ma_Yts/z_en_ma_yts_2.cpp
+26,00334d28,FUN_00334d28,match,0,"waits for the animation's end, then plays the one its flag asks for; in src/game/unsorted/animation_99_or_44.cpp"
+26,0033ae58,FUN_0033ae58,match,0,has the scarecrow rise when the player is near with the scarecrow's song played; in src/game/actors/En_Kakasi/z_en_kakasi_5.cpp
+26,003481b0,FUN_003481b0,match,0,"plays the actor's animation 2, then 3 once that is over; in src/game/unsorted/animation_2_then_3.cpp"
+26,0036bc78,FUN_0036bc78,match,0,"initializes the actor and finds its object's slot, one id later in scene 114; in src/game/unsorted/slot_of_object_294.cpp"
+26,0037837c,FUN_0037837c,match,0,"sways for its timer, then plays the second animation; in src/game/unsorted/sway_then_animate.cpp"
+26,003794b0,FUN_003794b0,match,0,plays one of three animations at random and waits for a random time; in src/game/unsorted/random_animation_and_wait.cpp
+26,00379a28,FUN_00379a28,match,0,has the actor fly at the player for 8 frames; in src/game/unsorted/fly_at_player_8_frames.cpp
+26,0037ca7c,FUN_0037ca7c,match,0,has the actor run away from the player for 150 frames; in src/game/unsorted/run_away_150_frames.cpp
+26,00380d54,FUN_00380d54,match,0,stops for a random time with its animation 8 and a sound; in src/game/unsorted/stop_with_animation_8.cpp
+26,00389958,FUN_00389958,match,0,"a PostLimbDraw: keeps where the body parts are, and two points 1000 to either side of limb 10; in src/game/unsorted/body_parts_and_limb_10_ends.cpp"
+26,003b8ac4,FUN_003b8ac4,match,0,"a PostLimbDraw: keeps where the body parts are, and two points 1000 to either side of limb 10; in src/game/unsorted/body_parts_and_limb_10_ends.cpp"
+26,003a89c0,FUN_003a89c0,match,0,"initializes the actor, with other flags for some kinds and in scene 80; in src/game/unsorted/flags_by_params_and_scene.cpp"
+26,003b6174,FUN_003b6174,match,0,stops the player and starts the wind fish's playback; in src/game/actors/En_Toto/z_en_toto_6.cpp
+26,003b8b84,FUN_003b8b84,match,0,goes back to waiting unless the player talks to it; in src/game/unsorted/wait_unless_talked_to.cpp
+26,003bb144,FUN_003bb144,match,0,"has the Snapper turn for its timer, then sends it off, along the wall if it is at one; in src/game/actors/En_Bigpamet/z_en_bigpamet_9.cpp"
+26,003c18ec,FUN_003c18ec,match,0,"shrinks the bean over its last 30 frames, then removes it; in src/game/actors/Obj_Bean/z_obj_bean_11.cpp"
+26,003c1a0c,FUN_003c1a0c,match,0,"plays the actor's animation again once it ends, and flags that; in src/game/unsorted/replay_animation_and_flag.cpp"
+26,003c1f50,FUN_003c1f50,match,0,"puts the actor's target far away from it, on the way to a point; in src/game/unsorted/target_far_ahead.cpp"
+26,003c7128,DmChar06_Init,match,0,makes the cutscene model and sets a week event flag; in src/game/actors/Dm_Char06/z_dm_char06_2.cpp
+26,003de148,FUN_003de148,match,0,"swings the actor's offset by its angle, turned as the player faces; in src/game/unsorted/offset_swings_by_angle.cpp"
+26,003e3648,FUN_003e3648,match,0,plays one of the Great Fairy's animations with two sounds and stops it; in src/game/actors/Bg_Dy_Yoseizo/z_bg_dy_yoseizo_4.cpp
+26,003e8170,FUN_003e8170,match,0,stops the weather once the player is out of the actor's range; in src/game/unsorted/stop_weather_out_of_range.cpp
+26,003e8714,FUN_003e8714,match,0,has the actor idle for a random time; in src/game/unsorted/idle_with_animation_48.cpp
+26,003ed910,EnKbt_ChangeAnim,match,0,plays one of Zubora's animations; in src/game/actors/En_Kbt/z_en_kbt_2.cpp
+26,003c8188,FUN_003c8188,match,0,makes the actor's model with its material animation; in src/game/unsorted/model_with_looping_material.cpp
+26,00345fec,FUN_00345fec,match,0,"once flagged, plays the first animation and turns to the next path point; in src/game/unsorted/turn_to_path_point.cpp"
+26,0028a378,FUN_0028a378,near_miss,27,copies the position as integers through a second register where this form copies floats
+26,002d4b2c,FUN_002d4b2c,near_miss,4,"the copied word is held in r3 in the game, and the range's square keeps its register"
+26,002998d0,FUN_002998d0,near_miss,12,"r4 is saved before the tests in the game and the return is a branch, not conditional"
+26,002a3e40,FUN_002a3e40,near_miss,5,the end frame is stored through the address of the animation in the game
+26,002a65ec,FUN_002a65ec,near_miss,4,the game copies one constant from the other's register
+26,002aca4c,FUN_002aca4c,near_miss,2,"the constant for the last store is held in r2 in the game, r3 here"
+26,002ec758,FUN_002ec758,near_miss,7,the registers are saved before the early test in the game
+26,002f64e8,EnMuto_ChangeAnim,near_miss,14,the game keeps the animation table's address and derives the modes' from it
+26,002f6778,EnBaisen_ChangeAnim,near_miss,8,the game keeps the animations' address and derives the modes' from it
+26,002f7078,EnBomjimb_ChangeAnim,near_miss,10,a flag is held in r2 and the start frame copied last in the game
+26,002f750c,EnPr_ChangeAnim,near_miss,13,"the tables are addressed from the animations' in the game, as statics of one file"
+26,002ff744,FUN_002ff744,near_miss,11,the last stores are ordered differently: the end frame and speed come after the actor's angle
+26,003045cc,EnPr2_SetupIdle,near_miss,12,"the game addresses all its tables from one base, as statics of one file"
+26,002f6234,FUN_002f6234,near_miss,,whole float structs: the game copies them through core registers and reads them back as floats
+26,00312a38,FUN_00312a38,near_miss,6,the second offset is its own constant in the game and derived from the first here
+26,00332980,FUN_00332980,near_miss,29,the start and end points are read and converted in another order
+26,00343d3c,FUN_00343d3c,near_miss,5,the distance is read before the call's argument here and after it in the game
+26,003466e0,FUN_003466e0,near_miss,18,the matrix is filled with integer constants through a stored block in the game
+26,003796bc,FUN_003796bc,near_miss,17,the timer test keeps the actor in r0 in the game
+26,003871c0,FUN_003871c0,near_miss,11,the timer's base is made before the skeleton's in the game
+26,00388b80,FUN_00388b80,near_miss,6,the angle is turned with conditional instructions in the game and a branch here
+26,00388e84,FUN_00388e84,near_miss,,whole float structs: the game copies them through core registers and reads them back as floats
+26,0038f168,FUN_0038f168,near_miss,4,two pairs of stores are ordered the other way
+26,003b8bec,FUN_003b8bec,near_miss,,whole float structs: the game copies them through core registers and reads them back as floats
+26,003bfef0,FUN_003bfef0,near_miss,9,the missing entry is chosen with conditional instructions in the game and a branch here
+26,003c1350,FUN_003c1350,near_miss,8,the zero and the float are loaded in another order
+26,003c1e7c,FUN_003c1e7c,near_miss,10,the scale factors are held in other float registers
+26,003c24e4,FUN_003c24e4,near_miss,4,the player is read before the flag test in the game
+26,003c2f40,FUN_003c2f40,near_miss,7,the range is squared before the point's distance here and after its first term in the game
+26,003c59f8,FUN_003c59f8,near_miss,11,two floats next to each other are loaded together here and separately in the game
+26,003da870,EnFsn_UpdateCursorPos,near_miss,26,the unit vector's parts are computed in another order
+26,003dd494,EnTrt_UpdateCursorPos,near_miss,22,the unit vector's parts are computed in another order
+26,003e09e0,FUN_003e09e0,near_miss,11,the model's address is kept with a write-back here; the counter's registers are swapped
+26,003e8a24,FUN_003e8a24,near_miss,4,the actor is saved after the first loads in the game
+26,003ecda4,EnPametfrog_PostLimbDraw,near_miss,11,the interpolation factor and the position are held in other float registers
+26,003ed39c,FUN_003ed39c,near_miss,15,the distance is compared as a float in the game and as an integer here
+26,003f04f4,OLib_Vec3fDistNormalize,near_miss,24,the limits are loaded after the square root in the game and before it here
+26,003f3b14,EffectSsKFire_Init,near_miss,32,three vectors are copied word by word through one register in the game
+26,003f9528,EnFall2_Draw,near_miss,3,the first load comes before the constant here; the last test's condition is the other form
+26,003fc758,FUN_003fc758,near_miss,,whole float structs: the game copies them through core registers and reads them back as floats
+26,00400594,FUN_00400594,skipped,,the row starts inside the function before it: it uses r4 and restores d8 without saving them
+26,00403f00,FUN_00403f00,near_miss,9,two floats are stored together in the game and separately here

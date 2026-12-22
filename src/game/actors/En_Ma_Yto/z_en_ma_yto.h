@@ -69,10 +69,20 @@ void EnMaYto_PostMilkRunWaitDialogueEnd(EnMaYto* self, PlayState* play);  // 0x3
 void EnMaYto_PostMilkRunGiveReward(EnMaYto* self, PlayState* play);       // 0x45BB78
 void EnMaYto_PostMilkRunExplainReward(EnMaYto* self, PlayState* play);    // 0x4B9958
 void EnMaYto_WarmFuzzyFeelingCs(EnMaYto* self, PlayState* play);          // 0x2E3E80
-void EnMaYto_ChangeAnim(EnMaYto* self, s32 animIndex);                    // 0x32D604
-void EnMaYto_SetupDefaultWait(EnMaYto* self);                             // 0x4F5684
-void EnMaYto_BeginWarmFuzzyFeelingCs(EnMaYto* self, PlayState* play);     // 0x42D170
-void EnMaYto_DefaultWait(EnMaYto* self, PlayState* play);                 // 0x4B9620
+// What EnMaYto_ChangeAnim plays: an animation by index, its mode and its morph frames.
+typedef struct EnMaYtoAnimInfo {
+    /* 0x0 */ u8 animation;
+    /* 0x1 */ u8 mode;
+    /* 0x4 */ f32 playSpeed;
+    /* 0x8 */ f32 morphFrames;
+} EnMaYtoAnimInfo; // size = 0xC
+
+extern EnMaYtoAnimInfo D_0067CF5C[];
+
+void EnMaYto_ChangeAnim(EnMaYto* self, s32 animIndex);                // 0x32D604
+void EnMaYto_SetupDefaultWait(EnMaYto* self);                         // 0x4F5684
+void EnMaYto_BeginWarmFuzzyFeelingCs(EnMaYto* self, PlayState* play); // 0x42D170
+void EnMaYto_DefaultWait(EnMaYto* self, PlayState* play);             // 0x4B9620
 
 extern u16 sEnMaYtoCueId; // 0x0067CF14, mm's sCueId
 

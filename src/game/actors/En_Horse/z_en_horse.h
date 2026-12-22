@@ -52,13 +52,18 @@ typedef struct EnHorse {
     /* 0xF5C */ u8 animIndex; // ENHORSE_ANIM_*
     /* 0xF5D */ char unk_F5D[0x3];
     /* 0xF60 */ f32 curFrame;
-    /* 0xF64 */ char unk_F64[0x3C];
+    /* 0xF64 */ char unk_F64[0x4];
+    /* 0xF68 */ Vec3f unk_21C; // mm's names, after their offsets there
+    /* 0xF74 */ Vec3f unk_228;
+    /* 0xF80 */ char unk_F80[0x20];
     /* 0xFA0 */ s16 followTimer;
     /* 0xFA2 */ char unk_FA2[0x12];
     /* 0xFB4 */ u8 unk_FB4; // MM3D's; cleared by EnHorse_StartMountedIdle
     /* 0xFB5 */ char unk_FB5[0x145];
     /* 0x10FA */ s16 unk_10FA; // MM3D's; cleared by EnHorse_StartMountedIdle
-    /* 0x10FC */ char unk_10FC[0x8];
+    /* 0x10FC */ char unk_10FC[0x6];
+    /* 0x1102 */ u8 cutsceneAction;
+    /* 0x1103 */ char unk_1103[0x1];
     /* 0x1104 */ u16 cutsceneFlags;
     /* 0x1106 */ char unk_1106[0x2];
     /* 0x1108 */ s32 inRace;

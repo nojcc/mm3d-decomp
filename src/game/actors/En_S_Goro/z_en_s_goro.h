@@ -21,6 +21,8 @@ typedef struct EnSGoro {
     /* 0x4D8 */ u16 actionFlags;
     /* 0x4DA */ char unk_4DA[0x7FE];
     /* 0xCD8 */ u16 textId;
+    /* 0xCDA */ char unk_CDA[0x6];
+    /* 0xCE0 */ s16 powderKegPrice;
 } EnSGoro;
 
 #define EN_S_GORO_ACTIONFLAG_ENGAGED (1 << 4)
@@ -30,6 +32,7 @@ void EnSGoro_ShopGoron_Talk(EnSGoro* self, PlayState* play);         // 0x29ADF0
 u16 EnSGoro_ShrineGoron_NextTextId(EnSGoro* self, PlayState* play);  // 0x4688F0
 void EnSGoro_SpringShrineGoron_Idle(EnSGoro* self, PlayState* play); // 0x29B14C
 void EnSGoro_WinterShrineGoron_Idle(EnSGoro* self, PlayState* play); // 0x26A0A0
+void EnSGoro_ShopGoron_FinishTransaction(EnSGoro* self, PlayState* play);
 
 #ifdef __cplusplus
 }

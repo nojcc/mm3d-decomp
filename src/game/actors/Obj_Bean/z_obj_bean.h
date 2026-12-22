@@ -23,7 +23,8 @@ typedef struct ObjBean {
     /* 0x26C */ s16 unk_1B0;
     /* 0x26E */ s16 unk_1B2;
     /* 0x270 */ s8 unk_1B4;
-    /* 0x271 */ char unk_271[0x7];
+    /* 0x271 */ char unk_271[0x3];
+    /* 0x274 */ f32 unk_274;
     /* 0x278 */ Vec3f unk_1BC;
     /* 0x284 */ f32 unk_1C8;
     /* 0x288 */ f32 unk_1CC;

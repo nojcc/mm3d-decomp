@@ -497,7 +497,8 @@ typedef struct PlayState {
     /* 0xF0D6 */ u8 sIsInGiantMode; // where MM3D keeps Boss02's file-level sIsInGiantMode (FUN_00333c4c)
     /* 0xF0D7 */ char unk_F0D7[0x1];
     /* 0xF0D8 */ f32 sGiantModeScaleFactor; // and its sGiantModeScaleFactor
-    /* 0xF0DC */ char unk_F0DC[0x8];
+    /* 0xF0DC */ char unk_F0DC[0x4];
+    /* 0xF0E0 */ struct Actor* unk_F0E0; // FUN_003c1f50 compares its actor with it
     /* 0xF0E4 */ struct UnkPlayF0E4* unk_F0E4;
     /* 0xF0E8 */ char unk_F0E8[0x1E0C];
     /* 0x10EF4 */ u8 unk_10EF4;

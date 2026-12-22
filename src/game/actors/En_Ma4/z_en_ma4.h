@@ -37,6 +37,16 @@ typedef struct EnMa4 {
 #define ENMA4_ANIM_7 7
 #define ENMA4_ANIM_15 15
 
+// What EnMa4_ChangeAnim plays: an animation by index, its mode and its morph frames.
+typedef struct EnMa4AnimInfo {
+    /* 0x0 */ u8 animation;
+    /* 0x1 */ u8 mode;
+    /* 0x4 */ f32 playSpeed;
+    /* 0x8 */ f32 morphFrames;
+} EnMa4AnimInfo; // size = 0xC
+
+extern EnMa4AnimInfo D_0067C8DC[];
+
 void EnMa4_ChangeAnim(EnMa4* self, s32 animIndex);          // 0x2A2E50
 void EnMa4_DialogueHandler(EnMa4* self, PlayState* play);   // 0x2E32B8
 void EnMa4_EndEponasSongCs(EnMa4* self, PlayState* play);   // 0x4E3400

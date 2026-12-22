@@ -29,6 +29,7 @@ typedef struct EnNwc {
 
 void EnNwc_ChangeState(EnNwc* self, s16 newState); // 0x26BC1C
 void EnNwc_Turn(EnNwc* self, PlayState* play);     // 0x286B44
+void EnNwc_ToggleState(EnNwc* self);
 
 #ifdef __cplusplus
 }

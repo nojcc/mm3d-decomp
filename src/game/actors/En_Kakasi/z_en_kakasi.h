@@ -79,6 +79,7 @@ void EnKakasi_OcarinaRemark(EnKakasi* self, PlayState* play);          // 0x4D25
 void EnKakasi_TeachingSong(EnKakasi* self, PlayState* play);           // 0x4FF3F4
 void EnKakasi_PostSongLearnDialogue(EnKakasi* self, PlayState* play);  // 0x4ADD3C
 void EnKakasi_PostSongLearnTwirl(EnKakasi* self, PlayState* play);     // 0x50B304
+void EnKakasi_SetupRiseOutOfGround(EnKakasi* self, PlayState* play);
 
 #ifdef __cplusplus
 }

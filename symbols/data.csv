@@ -35,7 +35,13 @@ vaddr,name,unit
 006250f8,gEenoThrowAnim,
 00625100,gEenoSnowPileMoveAnim,
 00625178,sEnSthAnimations,
+00625180,D_00625180,
+0062518c,D_0062518C,
+006251bc,D_006251BC,
+006251e8,D_006251E8,
+006251f4,D_006251F4,
 00625298,sEnTest2ModelIndices,
+00625380,D_00625380,
 00626260,D_00626260,
 00626c54,gUpgradeShifts,
 00626c5c,gBitFlags,
@@ -283,6 +289,7 @@ vaddr,name,unit
 0065e108,sBgOpenShutterInitChain,
 0065e438,sBoss01DustPrimColor,
 0065e43c,sBoss01DustEnvColor,
+006600a2,D_006600A2,
 006600a9,sDustPrimColor,src/game/actors/Boss_07/z_boss_07
 006600ad,sDustEnvColor,src/game/actors/Boss_07/z_boss_07
 00667848,D_00667848,
@@ -432,6 +439,7 @@ vaddr,name,unit
 00675c18,sEnFish2AnimationModes,
 00675c58,sEnFish2Animations,
 00675cfc,D_808D3900,src/game/actors/En_Floormas/z_en_floormas
+00675d38,D_00675D38,
 00675f14,D_80964C24,src/game/actors/En_Fu/z_en_fu
 00675f18,_ZGVD_80964C34,src/game/actors/En_Fu/z_en_fu
 00675f1c,_ZGVD_80964C28,src/game/actors/En_Fu/z_en_fu
@@ -459,6 +467,8 @@ vaddr,name,unit
 00678b18,sEnHgoAnimationInfo,
 00678bc0,sEnHgoCylinderInit,
 00678bf8,sEnHgoColChkInfoInit,
+00678c74,D_00678C74,
+00678c98,D_00678C98,
 00678db4,sEnHintSkbAnimationInfo,
 00678f9c,sCylinderInit,src/game/actors/En_Hit_Tag/z_en_hit_tag
 00678ff4,sEnHollActionFuncs,
@@ -546,6 +556,8 @@ vaddr,name,unit
 0067bcd4,sHurtCylinderInit,src/game/actors/En_Karebaba/z_en_karebaba
 0067bd0c,sAttackCylinderInit,src/game/actors/En_Karebaba/z_en_karebaba
 0067bd44,sDamageTable,src/game/actors/En_Karebaba/z_en_karebaba
+0067bd88,sAnimations,src/game/actors/En_Kbt/z_en_kbt_2
+0067bdc0,sMorphFrames,src/game/actors/En_Kbt/z_en_kbt_2
 0067c010,sDustPrimColor,src/game/actors/En_Knight/z_en_knight
 0067c014,sDustEnvColor,src/game/actors/En_Knight/z_en_knight
 0067c334,D_80936CD8,src/game/actors/En_Kusa/z_en_kusa
@@ -570,9 +582,12 @@ vaddr,name,unit
 0067c81c,D_0067C81C,src/game/actors/En_Look_Nuts/z_en_look_nuts
 0067c820,sCylinderInit,src/game/actors/En_Look_Nuts/z_en_look_nuts
 0067c858,sDamageTable,src/game/actors/En_Look_Nuts/z_en_look_nuts
+0067c8dc,D_0067C8DC,
 0067ca54,sShapesAfterMeleeWeaponAnimations,
 0067cf14,sEnMaYtoCueId,
+0067cf5c,D_0067CF5C,
 0067d0a8,sEnMaYtsCueId,
+0067d0f0,D_0067D0F0,
 0067d3a0,sColChkInfoInit,src/game/actors/En_Minislime/z_en_minislime
 0067d3a8,sCylinderInit,src/game/actors/En_Minislime/z_en_minislime
 0067d3e0,sDamageTable,src/game/actors/En_Minislime/z_en_minislime
@@ -704,6 +719,8 @@ vaddr,name,unit
 00683cca,sSthFirstOceansideSpiderHouseGreet2TextIds,
 00683cd0,sSthFirstOceansideSpiderHouseGreet1TextIds,
 00683cd8,sEnSthCylinderInit,
+00683db0,D_00683DB0,
+00683dbc,D_00683DBC,
 00683fd0,sEnSuttariAnimationInfo,
 006840a8,sCylinderInit,src/game/actors/En_Suttari/z_en_suttari
 006840e0,sColChkInfoInit2,src/game/actors/En_Suttari/z_en_suttari
@@ -727,6 +744,7 @@ vaddr,name,unit
 00684f46,D_80ADFB50,
 00684f90,sEnTalkGibudAnimationInfo,
 006854b8,sDamageTable,src/game/actors/En_Tanron6/z_en_tanron6
+006855b4,D_006855B4,
 006855c4,sEnTest2ObjectIds,
 006855cc,sEnTest3SpeakData,
 0068560c,sEnTest3ScheduleScript,
@@ -775,6 +793,7 @@ vaddr,name,unit
 00686c70,sDmAhAnimationInfo,
 00686cd8,sPrimColor,src/game/actors/En_Vm/z_en_vm
 00686cdc,sEnvColor,src/game/actors/En_Vm/z_en_vm
+00686e10,D_00686E10,
 00686e40,D_809C1000,
 00686e48,sEnWarptagInitChain,
 00687754,sEnRuCylinderInit,
@@ -787,6 +806,7 @@ vaddr,name,unit
 00687c2c,D_00687C2C,
 00687ce8,D_00687CE8,
 00687ddc,D_00687DDC,
+006881cc,D_006881CC,
 00688580,gHorsePlayedEponasSong,
 006885a4,sInitChain,src/game/actors/Item_B_Heart/z_item_b_heart
 00688648,sKankyoData,

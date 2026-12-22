@@ -109,6 +109,21 @@ extern char D_006A406C;
 extern const f32 D_00632840[];
 struct DistortionRequest;
 extern struct DistortionRequest sDistortionRequest; // src/game/z_quake.cpp
+extern struct AnimationHeader** D_00678C74[];
+extern u8 D_00678C98[];
+extern u8 D_006251E8[];
+extern f32 D_006251F4[];
+extern u8 D_00625180[];
+extern f32 D_0062518C[];
+extern u8 D_006251BC[];
+extern u8 D_00683DB0[];
+extern f32 D_00683DBC[];
+extern struct InitChainEntry D_006881CC[];
+extern u8 D_006600A2[];
+extern s8 D_00686E10[];
+extern struct InitChainEntry D_006855B4[];
+extern s8 D_00675D38[];
+extern const u8 D_00625380[][4];
 #ifdef __cplusplus
 }
 #endif

@@ -1139,6 +1139,35 @@ struct Unk135790Mgr;
 struct Unk135790Layout;
 void FUN_001694d8(struct Unk135790Mgr* mgr, struct Unk135790Layout* layout);
 struct Unk135790Layout* FUN_001694d0(struct Unk135790Mgr* mgr, u16 id, u32 flags);
+struct Unk2C315C;
+void FUN_0024f320(struct Unk2C315C* self, struct PlayState* play);
+void FUN_0053c7f8(struct Unk2C315C* self, struct PlayState* play);
+void FUN_0021d250(MtxF* mtx, s32 mode, f32 x, f32 y, f32 z);
+struct Unk2F2380;
+void FUN_0054cd08(struct Unk2F2380* self, struct PlayState* play);
+struct Unk30CBF8;
+void FUN_0057389c(struct Unk30CBF8* self, struct PlayState* play);
+struct Unk334D28;
+void FUN_002f77e4(struct Unk334D28* self, struct PlayState* play);
+struct Unk37837C;
+void FUN_00411e94(struct Unk37837C* self, struct PlayState* play);
+struct Unk3794B0;
+void FUN_0026fa2c(struct Unk3794B0* self, struct PlayState* play);
+struct Unk379A28;
+void FUN_00275684(struct Unk379A28* self, struct PlayState* play);
+struct Unk37CA7C;
+void FUN_0027b74c(struct Unk37CA7C* self, struct PlayState* play);
+void FUN_0032d9e8(s32 arg0);
+struct Unk3B8B84;
+void FUN_002dd394(struct Unk3B8B84* self, struct PlayState* play);
+void FUN_0017e63c(uint8_t value);
+struct Unk3E8170;
+void FUN_002fca7c(struct Unk3E8170* self, struct PlayState* play);
+struct Unk3E8714;
+void FUN_002c5c54(struct Unk3E8714* self, struct PlayState* play);
+struct Unk345FEC;
+void FUN_00345f2c(struct Unk345FEC* self, struct PlayState* play);
+void FUN_00411fbc(struct Unk345FEC* self, struct PlayState* play);
 
 #ifdef __cplusplus
 }

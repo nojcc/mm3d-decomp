@@ -40,6 +40,8 @@ void func_8099149C(EnWf* self, PlayState* play);          // 0x2A6310
 void func_8099177C(EnWf* self, PlayState* play);          // 0x33B868
 void func_80992A74(EnWf* self, PlayState* play);          // 0x414CC8
 void func_80992B8C(EnWf* self, PlayState* play);          // 0x305CB4
+void FUN_003796bc(EnWf* self, PlayState* play);           // 0x3796BC
+void FUN_0056b854(EnWf* self, PlayState* play);           // 0x56B854
 
 #ifdef __cplusplus
 }

@@ -12,7 +12,8 @@ extern "C" {
 // MM3D's offsets.
 typedef struct EnKbt {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x898];
+    /* 0x1F8 */ SkelAnime skelAnime;
+    /* 0x284 */ char unk_284_pad[0x80C];
     /* 0xA90 */ u16 unk_27C; // mm's names, after their offsets there
     /* 0xA92 */ char unk_A92[0x1];
     /* 0xA93 */ u8 unk_27F;

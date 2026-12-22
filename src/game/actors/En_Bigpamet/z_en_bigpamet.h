@@ -54,6 +54,7 @@ void func_80A28EE8(EnBigpamet* self, PlayState* play);                          
 #define GEKKO_ON_SNAPPER 3
 #define GEKKO_RETURN_TO_SNAPPER 7
 #define GEKKO_JUMP_ON_SNAPPER 8
+void FUN_00273440(EnBigpamet* self, PlayState* play); // 0x273440
 
 #ifdef __cplusplus
 }

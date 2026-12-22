@@ -51,8 +51,18 @@ typedef struct EnMaYts {
 
 extern u16 sEnMaYtsCueId; // 0x0067D0A8, mm's sCueId (an s16 there)
 
-void EnMaYts_StartDialogue(EnMaYts* self, PlayState* play);     // 0x42D420
-void EnMaYts_DialogueHandler(EnMaYts* self, PlayState* play);   // 0x39EE1C
+void EnMaYts_StartDialogue(EnMaYts* self, PlayState* play);   // 0x42D420
+void EnMaYts_DialogueHandler(EnMaYts* self, PlayState* play); // 0x39EE1C
+// What EnMaYts_ChangeAnim plays: an animation by index, its mode and its morph frames.
+typedef struct EnMaYtsAnimInfo {
+    /* 0x0 */ u8 animation;
+    /* 0x1 */ u8 mode;
+    /* 0x4 */ f32 playSpeed;
+    /* 0x8 */ f32 morphFrames;
+} EnMaYtsAnimInfo; // size = 0xC
+
+extern EnMaYtsAnimInfo D_0067D0F0[];
+
 void EnMaYts_ChangeAnim(EnMaYts* self, s32 animIndex);          // 0x334A14
 void EnMaYts_EndCreditsHandler(EnMaYts* self, PlayState* play); // 0x2E4044
 

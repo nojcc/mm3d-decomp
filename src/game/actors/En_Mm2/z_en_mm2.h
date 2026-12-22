@@ -15,7 +15,7 @@ typedef void (*EnMm2ActionFunc)(struct EnMm2*, PlayState*);
 
 typedef struct EnMm2 {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x4];
+    /* 0x1F8 */ struct Model* model;
     /* 0x1FC */ EnMm2ActionFunc actionFunc;
 } EnMm2;
 
