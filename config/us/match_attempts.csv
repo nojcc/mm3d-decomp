@@ -8308,3 +8308,59 @@ run,address,name,outcome,words_off,reason
 24,00180808,FUN_00180808,match,0,the address +0x30 into the object in slot N of the pointer array at +4; in src/game/unsorted/slot_object_30.cpp
 24,00474de0,FUN_00474de0,match,0,calls the function at +0x16F8 of its first argument with its two arguments; in src/game/unsorted/call_16f8.cpp
 24,001464bc,FUN_001464bc,match,0,"word N of the table at 0x6566F0, where N is the word at +0x28; in src/game/unsorted/table_6566f0_by_28.cpp"
+24,0016155c,FUN_0016155c,match,0,"word N of the table at 0x6A0DEC, where N is its second argument's low byte; in src/game/unsorted/table_6a0dec_by_byte.cpp"
+24,005d44e0,FUN_005d44e0,match,0,sets the word at +0x10 to word N of the table at 0x6395DC; in src/game/unsorted/table_6395dc_store.cpp
+24,00612308,FUN_00612308,match,0,"byte N of the table at 0x6563CB, where N is the word at +0x174; in src/game/unsorted/table_6563cb_by_174.cpp"
+24,00618310,FUN_00618310,match,0,the first word of entry N (8 bytes each) at +4 of the object at +0x20; in src/game/unsorted/entry_8_at_4_of_20.cpp
+24,0014f3e4,FUN_0014f3e4,match,0,stores its first argument at +0x154 of its third and its second at +0x30 of the object at +0xCABC of its third; in src/game/unsorted/stores_through_cabc.cpp
+24,0014f3fc,FUN_0014f3fc,match,0,stores its first argument at +0x158 of its third and its second at +0x64 of the object at +0xCABC of its third; in src/game/unsorted/stores_through_cabc.cpp
+24,0017ff7c,FUN_0017ff7c,match,0,"the first word of entry N (16 bytes each) of the array at +0xC, where N is the word at +0x34, or 0 when that is -1; in src/game/unsorted/entry_16_by_index_or_0.cpp"
+24,0017ff94,FUN_0017ff94,match,0,"the first word of entry N (16 bytes each) of the array at +0xC, where N is the word at +0x20, or 0 when that is -1; in src/game/unsorted/entry_16_by_index_or_0.cpp"
+24,0032ce1c,FUN_0032ce1c,match,0,sets the halfword at +0x250 of its second argument to 1 and clears its word at +0x144; in src/game/unsorted/halfword_250_and_144.cpp
+24,0032ce34,FUN_0032ce34,match,0,clears the halfword at +0x250 of its second argument and sets its function at +0x144 to FUN_003fac1c; in src/game/unsorted/halfword_250_and_144.cpp
+24,00472df8,FUN_00472df8,match,0,"sArrowDmgFlags[N], or 0 for N of 9 or more; in src/game/unsorted/arrow_dmg_flags.cpp"
+24,0045a2fc,FUN_0045a2fc,match,0,calls the function the table at 0x67A138 holds for bits 4-7 of the actor's params; in src/game/unsorted/call_67a138_by_params.cpp
+24,00565ae8,FUN_00565ae8,match,0,sets the word at +0x7C4 to the one at +0x7C8 when the halfword at +0x11E is zero; in src/game/unsorted/word_7c4_from_7c8.cpp
+24,00127394,FUN_00127394,match,0,the layout at the order and index its bytes at +4 and +5 give in the draw list at +0 (LayoutDrawManager_DrawQueue calls it); in src/game/unsorted/layout_at_order_index.cpp
+24,004f9aa8,FUN_004f9aa8,match,0,"calls the function the table at 0x679580 holds for the byte at +0x20C, when there is one; in src/game/unsorted/call_table_by_20c.cpp"
+24,0050938c,FUN_0050938c,match,0,"calls the function the table at 0x6795A8 holds for the byte at +0x20C, when there is one; in src/game/unsorted/call_table_by_20c.cpp"
+24,005664e4,FUN_005664e4,match,0,"FUN_005664e4 (0x5664E4), mm's func_80A53994. From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0), commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_Bg_Keikoku_Saku/z_bg_keikoku_saku.c. As mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d; in src/game/actors/Bg_Keikoku_Saku/z_bg_keikoku_saku_2.cpp"
+24,00613fe0,FUN_00613fe0,match,0,"swaps its third argument into slot N of the words at +4 of the object at +0x20C and returns the old one, or returns 0 when there is no object; in src/game/unsorted/swap_slot_20c.cpp"
+24,001991a0,FUN_001991a0,match,0,"the first word of entry N (12 bytes each) at +0xC of the object at +4 when the byte at +0xC is set, else 0; in src/game/unsorted/entry_12_when_byte_c.cpp"
+24,005dfe88,FUN_005dfe88,match,0,appends its argument to the word array at +0xC while the count at +8 is below the capacity at +4; in src/game/unsorted/word_array_append.cpp
+24,0046921c,FUN_0046921c,match,0,"copies the byte at +6 and the halfwords at +2 and +4 of its third argument to +0xC264, +0xC2BC and +0xC2BE of its second, and returns 1; in src/game/unsorted/copy_to_c264.cpp"
+24,0030c4c0,FUN_0030c4c0,match,0,"clears the halfword at +0x230, sets the one at +0x11A to 0x5A54 and the function at +0x1F8 to FUN_005726d8; in src/game/unsorted/set_230_11a_1f8.cpp"
+24,004ee1f4,FUN_004ee1f4,match,0,"moves the signed byte at +0xE on by one while it is below the count at +4 of the object at +4 of the one at +8 less 1, and stores the byte of the list at +0 of that object it then names at +0xF; in src/game/unsorted/byte_list_step.cpp"
+24,0012947c,FUN_0012947c,match,0,"sets the byte at +0x3C of the object at +0x9C of D_007B2700 for N of -1, else the byte at +1 of entry N (0x1C bytes each) of the array at +0x18 one entry back, when there is one; in src/game/unsorted/global_7b2700_entry_byte.cpp"
+24,001dd088,FUN_001dd088,match,0,"the signed byte at +0x1FB less 2, when that is 1 to 3 and the player is not form 1 and has not mask 20 on; else 0; in src/game/unsorted/held_item_minus_2.cpp"
+24,004939d8,FUN_004939d8,match,0,whether the player has state flag 2 0x80000 and the signed byte at +0x11E4C is 1 or 3; in src/game/unsorted/player_state2_80000_av1.cpp
+24,00180818,FUN_00180818,match,0,calls FUN_002ff590 with its argument and the stack address; in src/game/unsorted/alloc_with_stack_tag.cpp
+24,00193494,FUN_00193494,match,0,"stores its second argument in the byte at +0x26, then calls FUN_00162ee4 with D_007C92B8; in src/game/unsorted/byte_26_then_162ee4.cpp"
+24,004095ec,FUN_004095ec,match,0,frees the model slots at +0x208 and +0x20C; in src/game/unsorted/free_model_slot_pairs.cpp
+24,00409768,FUN_00409768,match,0,frees the model slots at +0x20C and +0x210; in src/game/unsorted/free_model_slot_pairs.cpp
+24,00451764,FUN_00451764,match,0,frees the model slots at +0x204 and +0x200; in src/game/unsorted/free_model_slot_pairs.cpp
+24,00125a14,FUN_00125a14,match,0,"calls FUN_00141a34 on the buffer at +0 with 4, 4 and its second argument; in src/game/unsorted/call_141a34_4_4.cpp"
+24,0012f8f4,FUN_0012f8f4,match,0,whether FUN_0013f438 returns 1; in src/game/unsorted/13f438_is_1.cpp
+24,001413e0,FUN_001413e0,match,0,calls FUN_00156b38 with its five arguments; in src/game/unsorted/call_156b38.cpp
+24,0049660c,FUN_0049660c,match,0,deletes the BgActor whose id is at +0x1F8 from the play state's DynaPoly; in src/game/unsorted/delete_bg_actor_1f8.cpp
+24,004e8554,FUN_004e8554,match,0,draws the model at +0x26C with the matrix at +0x14C; in src/game/unsorted/draw_model_at_14c.cpp
+24,004f85e4,FUN_004f85e4,match,0,draws the model at +0x2CC with the matrix at +0x14C; in src/game/unsorted/draw_model_at_14c.cpp
+24,00145d48,FUN_00145d48,match,0,calls FUN_00155014 on the object at +0x18 and returns its argument; in src/game/unsorted/call_155014_at_18.cpp
+24,0016296c,FUN_0016296c,match,0,calls FUN_001b4654 on D_007C1704 with its three arguments; in src/game/unsorted/call_1b4654_7c1704.cpp
+24,00247c7c,FUN_00247c7c,match,0,calls FUN_0022cd1c with its third argument and the matrix at +0x3D4 when its second argument is 1; in src/game/unsorted/limb_1_matrix_3d4.cpp
+24,003a8a24,FUN_003a8a24,match,0,frees the model at +0x1FC when there is one; in src/game/unsorted/free_model_1fc.cpp
+24,003e4fe0,FUN_003e4fe0,match,0,whether Map_GetDungeonSceneIndex gives a dungeon (not -1); in src/game/unsorted/in_dungeon_scene.cpp
+24,004eaf94,FUN_004eaf94,match,0,kills the actor when the byte at +0x5CA of the object at +0x4A8 is 11; in src/game/unsorted/kill_when_5ca_is_11.cpp
+24,00508fe0,FUN_00508fe0,match,0,hands its argument to FUN_001ee4b4 with FUN_001f19e8's object; in src/game/unsorted/hand_model_to_1f19e8.cpp
+24,005390b0,FUN_005390b0,match,0,counts the word at +0x6AC down and kills the actor when it reaches 0; in src/game/unsorted/kill_when_6ac_runs_out.cpp
+24,001b676c,FUN_001b676c,match,0,"calls FUN_001b3074 with 1 on the object at +0, when its word at +0x2C8 is set; in src/game/unsorted/call_1b3074_when_2c8.cpp"
+24,005ef494,FUN_005ef494,match,0,"calls FUN_001b3074 with 1 on the object at +0, when its word at +0x2C8 is set; in src/game/unsorted/call_1b3074_when_2c8.cpp"
+24,005ef920,FUN_005ef920,match,0,"calls FUN_001b3074 with 1 on the object at +0, when its word at +0x2C8 is set; in src/game/unsorted/call_1b3074_when_2c8.cpp"
+24,0021296c,FUN_0021296c,match,0,"updates the skeleton at +0x200, then moves the actor with gravity; in src/game/unsorted/skel_200_and_gravity.cpp"
+24,002234c0,FUN_002234c0,match,0,"stores its second argument at +0x2C and hands it to FUN_0020af54 with the object at +0x34, when there is one; in src/game/unsorted/store_2c_and_hand_on.cpp"
+24,002852d0,FUN_002852d0,match,0,"kills the actor when week event flag 55, 0x80 is set; in src/game/unsorted/kill_on_week_event.cpp"
+24,003e93e4,FUN_003e93e4,match,0,"kills the actor when week event flag 26, 0x08 is set; in src/game/unsorted/kill_on_week_event.cpp"
+24,002ed274,FUN_002ed274,match,0,clears the player's state flag 1 0x20 and kills the actor; in src/game/unsorted/clear_state1_20_and_kill.cpp
+24,005d88f4,FUN_005d88f4,match,0,"calls FUN_001d6f20 when its second argument is 2, then clears the word at +0x9C of its third; in src/game/unsorted/call_1d6f20_when_2.cpp"
+24,001159dc,FUN_001159dc,match,0,hands its argument to slot 2 of the object FUN_001d6f7c returns; in src/game/unsorted/slot_2_of_1d6f7c.cpp
+24,00140ba4,FUN_00140ba4,match,0,allocates its second argument's size from FUN_001ccdb4's allocator; in src/game/unsorted/alloc_from_1ccdb4.cpp
