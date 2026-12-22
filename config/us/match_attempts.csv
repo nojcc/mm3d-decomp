@@ -7929,3 +7929,103 @@ run,address,name,outcome,words_off,reason
 24,005e6638,FUN_005e6638,match,0,stores its second argument in the halfword D_006A3A1E; in src/game/unsorted/global_halfword_6a3a1e.cpp
 24,0013c46c,FUN_0013c46c,near_miss,0,"table row: two functions in one row. 0x13C46C is only a tail call to the next function, a branch --branchnop made a NOP; that function (0x13C470) returns &D_007C13A0"
 24,0020417c,FUN_0020417c,near_miss,6,"turns the player's focus to its model's yaw, levelling it, and clears the two Vec3s at +0x11E06 and +0x11E0C (Player padding): armcc forms the +0x11E00 base before the focus stores and holds the yaw in r3, the game forms it after them and reuses r2; tried void and s32 returns"
+24,001142cc,FUN_001142cc,near_miss,0,table row: two functions in one row. 0x1142CC is bx r0 (calls its argument as a tail call); the next function (0x1142D0) stores its argument in D_006A404C
+24,0012f794,FUN_0012f794,near_miss,0,"table row: two functions in one row. 0x12F794 is only a tail call to the next function, a branch --branchnop made a NOP; that function (0x12F798) returns the word at +0xC of D_006B0818"
+24,0012f730,FUN_0012f730,near_miss,0,"table row: two functions in one row. 0x12F730 is only a tail call to the next function, a branch --branchnop made a NOP; that function (0x12F734) returns the signed byte at +0x75 of the object at +0x1C of D_006B0818"
+24,001332cc,FUN_001332cc,skipped,,"a constructor: stores the vtable 0x63C0C8 at +0 and clears +4; its class is not declared, and placing it needs the vtable placed"
+24,003eb3e4,func_80BD5828,near_miss,4,"mm's func_80BD5828 (sets the action function, copies home.pos.y to world.pos.y through core registers): armcc loads the action function before the copy's store and stores with writeback, the game keeps the two statements apart; tried both statement orders"
+24,0046bfb8,FUN_0046bfb8,near_miss,6,"clears the byte at +0xF2E, sets the function at +0xEF0 to FUN_0043f760 and returns 1: the game moves its argument to r1 first and holds 0 in r2, armcc stores through r0 with 0 in r1; tried s32 and bool returns"
+24,00619704,FUN_00619704,near_miss,4,"sets letterboxSize of sGlobalCutsceneEntries 3, 6 and 7 to the byte D_006A0140: the game's literal pool has D_006A0140 first, armcc's has sGlobalCutsceneEntries first; tried a local, both declaration orders and direct loads"
+24,00131754,FUN_00131754,skipped,,"a constructor: stores a vtable at +0 (literal 0x0063bac4) and initialises the fields after it; its class is not declared, and placing it needs the vtable placed"
+24,001314e4,FUN_001314e4,skipped,,"a constructor: stores a vtable at +0 (literal 0x0063ba64) and initialises the fields after it; its class is not declared, and placing it needs the vtable placed"
+24,00194b94,FUN_00194b94,skipped,,"a constructor: stores a vtable at +0 (literal 0x0063ba64) and initialises the fields after it; its class is not declared, and placing it needs the vtable placed"
+24,005ef734,FUN_005ef734,skipped,,"a constructor: stores a vtable at +0 (literal 0x0063c104) and initialises the fields after it; its class is not declared, and placing it needs the vtable placed"
+24,00109e5c,FUN_00109e5c,skipped,,"a constructor: stores a vtable at +0 (literal 0x0063cd58) and initialises the fields after it; its class is not declared, and placing it needs the vtable placed"
+24,001353e8,FUN_001353e8,skipped,,"a constructor: stores a vtable at +0 (literal 0x0063d460) and initialises the fields after it; its class is not declared, and placing it needs the vtable placed"
+24,00116404,FUN_00116404,skipped,,"a constructor: stores a vtable at +0 (literal 0x0063cb60) and initialises the fields after it; its class is not declared, and placing it needs the vtable placed"
+24,0061a134,FUN_0061a134,skipped,,a static initialiser: stores two vtables (0x63AAFC and 0x63AAE8) into the object at 0x655FD0; its class is not declared
+24,0012a0f4,FUN_0012a0f4,skipped,,"not one function: the virtual call through D_006A404C's object loads lr with 0x12A174, outside its row, so the call returns into other code"
+24,002ac360,func_80A9CE00,near_miss,5,"mm's func_80A9CE00 (sets the action function, copies unk_168 to unk_16C): the game stores the action function with writeback and then unk_16C at +0x10 from it; armcc stores both at their own offsets; tried CopyF32 and a plain copy, in both orders"
+24,0015d010,FUN_0015d010,near_miss,16,"sets a byte, three words of D_007881D8 and the function and word at +0x10C: armcc orders the three stores by address and needs r4, the game stores +0x738 first and writes back to +0x61C; tried both statement orders and a local pointer"
+24,00619f6c,FUN_00619f6c,near_miss,12,"sets two doublewords at D_006A3EC8 and D_006A3ED0: the game addresses both from one base and stores each with strd, as for data in the same unit; armcc loads each address and stores with stm"
+24,0061a3e4,FUN_0061a3e4,near_miss,10,"copies the word D_0068D1D8 into five words of D_007ABD70: the game holds the source address in r1 and the destination in r0, armcc the other way round; tried a local, both declaration orders and a chained assignment"
+24,00395ba0,FUN_00395ba0,skipped,,"table row: the code runs on past its 16-byte row into the next one (0x395BB0), which begins with push and a conditional call, so neither row is a whole function"
+24,00607960,FUN_00607960,skipped,,"a constructor: stores a vtable at +0 (literal 0x0063d1a0) and initialises the fields after it; its class is not declared, and placing it needs the vtable placed"
+24,00109d18,FUN_00109d18,skipped,,"a constructor: stores a vtable at +0 (literal 0x000f02c0) and initialises the fields after it; its class is not declared, and placing it needs the vtable placed"
+24,0012ca7c,FUN_0012ca7c,skipped,,"a constructor: stores a vtable at +0 (literal 0x0063aa90) and initialises the fields after it; its class is not declared, and placing it needs the vtable placed"
+24,00194028,FUN_00194028,skipped,,"a constructor: stores a vtable at +0 (literal 0x0063b28c) and initialises the fields after it; its class is not declared, and placing it needs the vtable placed"
+24,00105e54,FUN_00105e54,skipped,,"a constructor: stores a vtable at +0 (literal 0x0063bb04) and initialises the fields after it; its class is not declared, and placing it needs the vtable placed"
+24,00132a2c,FUN_00132a2c,skipped,,"a constructor: stores a vtable at +0 (literal 0x0063be78) and initialises the fields after it; its class is not declared, and placing it needs the vtable placed"
+24,00618aa8,FUN_00618aa8,near_miss,12,"clears D_006A3EB8 and sets five words of D_007B2928: the game stores the pairs at +4 and +0xC each with stm from their own base, as for data in the same unit; armcc writes back through one pointer; tried flat fields, declaration order and two 8-byte members"
+24,0018d8d8,FUN_0018d8d8,near_miss,4,"whether the word at +0x758 of D_007881D8 is nonzero: the game loads the address into r1 and sets r0 to 0 before the load, armcc loads the address into r0; tried a bool, an s32 result set in an if, and a local pointer"
+24,001d8a10,FUN_001d8a10,near_miss,8,"its argument when it is from 3 to 8, else 0: the game subtracts 2 and tests the two bounds with branches, armcc folds them into one unsigned compare; tried an or, an and and a switch"
+24,0061408c,FUN_0061408c,near_miss,5,"stores its argument at +0x2C4 and copies the word at +0x38 there when it is 11: the game addresses the second pair from its argument minus 12 (+0x44 and +0x2D0), as through a containing object; tried the plain form"
+24,004c15b0,EnBigpamet_PostLimbDraw1,near_miss,3,"mm's EnBigpamet_PostLimbDraw1 (copies the limb matrix's yw for limb 0): the game branches over the copy, armcc makes the load and store conditional; tried CopyF32, a plain copy and an early return. Needs EnBigpamet's +0xCDC as f32 unk_2AC"
+24,00123770,FUN_00123770,match,0,stores its two arguments in the words at +0x2C and +0x6C of D_006A3E14; in src/game/unsorted/global_6a3e14_word_pairs.cpp
+24,00123838,FUN_00123838,match,0,stores its two arguments in the words at +0x20 and +0x60 of D_006A3E14; in src/game/unsorted/global_6a3e14_word_pairs.cpp
+24,005d0398,FUN_005d0398,match,0,stores its two arguments in the words at +0x14 and +0x54 of D_006A3E14; in src/game/unsorted/global_6a3e14_word_pairs.cpp
+24,00188100,FUN_00188100,match,0,"returns sDistortionRequest's type, as mm's Distortion_GetType does; in src/game/unsorted/distortion_type.cpp"
+24,001d5ca8,FUN_001d5ca8,match,0,returns the byte at +8 of the object at +0xC of D_006B0970; in src/game/unsorted/byte_8_of_6b0970_sub.cpp
+24,0040bc28,FUN_0040bc28,match,0,stores the low byte of the saved isNight at +0x1F8; in src/game/unsorted/byte_1f8_is_night.cpp
+24,0015e8fc,FUN_0015e8fc,match,0,sets D_0065C1C8 to 595; in src/game/unsorted/global_65c1c8_595.cpp
+24,00261274,FUN_00261274,match,0,sets the function at +0x140 of its second argument to FUN_0046f518 and clears the word after it; in src/game/unsorted/func_140_46f518.cpp
+24,002ed16c,FUN_002ed16c,match,0,mm's TGSw_Init; in src/game/actors/TG_Sw/z_tg_sw_3.cpp
+24,003fbfb0,FUN_003fbfb0,match,0,clears the byte at +0x544 of D_007781D8 and returns 1; in src/game/unsorted/clear_7781d8_544.cpp
+24,00619a74,FUN_00619a74,match,0,clears the doubleword D_0068D338; in src/game/unsorted/clear_68d338.cpp
+24,0061a290,FUN_0061a290,match,0,"constructs D_006B0918, a holder of a pointer, around D_006B091C; in src/game/unsorted/pointer_holder_6b0918.cpp"
+24,0061a2bc,FUN_0061a2bc,match,0,"constructs D_006B0914, a holder of a pointer, around D_006A4088; in src/game/unsorted/pointer_holder_6b0914.cpp"
+24,0061ad9c,FUN_0061ad9c,match,0,"constructs D_006A40A0, a holder of a pointer, around D_006A4088; in src/game/unsorted/pointer_holder_6a40a0.cpp"
+24,0061a940,FUN_0061a940,match,0,"constructs D_006A40B8, a holder of a pointer, around D_006A4088; in src/game/unsorted/pointer_holder_6a40b8.cpp"
+24,00415040,FUN_00415040,match,0,mm's func_80A97C24; in src/game/actors/En_Az/z_en_az_4.cpp
+24,0061a038,FUN_0061a038,match,0,"sets the three words of D_007C92AC to 3040, 3680 and 2080; in src/game/unsorted/three_words_7c92ac.cpp"
+24,0015e8c8,FUN_0015e8c8,match,0,mm's CutsceneManager_ClearWaiting; in src/game/unsorted/clear_waiting_cutscenes.cpp
+24,004ac7f4,FUN_004ac7f4,match,0,clears the byte at +0x13C and sets the function at +0x10C to FUN_0014c2a0 and the word after it to 912; in src/game/unsorted/func_10c_14c2a0_912.cpp
+24,00619924,FUN_00619924,match,0,empties the LinkList D_007C9340; in src/game/unsorted/link_list_7c9340_init.cpp
+24,005b506c,ScheduleData_ClearAlarm,match,0,clears the notebook's alarm in the save; in src/game/unsorted/schedule_clear_alarm.cpp
+24,003bed80,FUN_003bed80,match,0,mm's ObjLightswitch_SetupIdle; in src/game/actors/Obj_Lightswitch/z_obj_lightswitch_2.cpp
+24,001110f4,FUN_001110f4,match,0,clears the byte at +0x15 of its argument when the argument is not null; in src/game/unsorted/clear_byte_15_if_set.cpp
+24,00136264,FUN_00136264,match,0,whether the byte at +0xC is 1; in src/game/unsorted/byte_c_is_one.cpp
+24,00136274,FUN_00136274,match,0,whether the byte at +0xC is nonzero; in src/game/unsorted/byte_c_nonzero.cpp
+24,00157b08,FUN_00157b08,match,0,whether its argument is not 0x8579; in src/game/unsorted/not_8579.cpp
+24,0034826c,FUN_0034826c,match,0,whether the word at +0x12C of its second argument is nonzero; in src/game/unsorted/word_12c_of_second_set.cpp
+24,0043e640,FUN_0043e640,match,0,sets the byte at +8 to whether its second argument is 1; in src/game/unsorted/byte_8_is_one.cpp
+24,0048c868,FUN_0048c868,match,0,whether the byte at +0x14 is nonzero; in src/game/unsorted/byte_14_nonzero.cpp
+24,005f0960,FUN_005f0960,match,0,stores its third argument in entry index of the bytes at +0x2D8 when index is below 5; in src/game/unsorted/byte_2d8_index_below_5.cpp
+24,001361e0,FUN_001361e0,match,0,"the byte at +0x179 when the byte at +0x178 is 0, else 0; in src/game/unsorted/byte_179_when_178.cpp"
+24,001361f4,FUN_001361f4,match,0,"the byte at +0x179 when the byte at +0x178 is 0 or 6, else 0; in src/game/unsorted/byte_179_when_178.cpp"
+24,001460d8,FUN_001460d8,match,0,whether the word at +0x44 of the object at +4 is nonzero; in src/game/unsorted/word_44_of_sub_4.cpp
+24,0017bf50,FUN_0017bf50,match,0,"clears the word at +0x20 of the object its argument points to, when there is one; in src/game/unsorted/clear_word_20_of_pointee.cpp"
+24,0038164c,ObjTokeidai_TerminaFieldWalls_Collapse,match,0,mm's ObjTokeidai_TerminaFieldWalls_Collapse; in src/game/actors/Obj_Tokeidai/z_obj_tokeidai_8.cpp
+24,0041a440,FUN_0041a440,match,0,whether the word at +0x12C of its second argument is zero; in src/game/unsorted/word_12c_of_second_clear.cpp
+24,0043a8f0,FUN_0043a8f0,match,0,whether the words at +4 and +8 are equal; in src/game/unsorted/words_4_8_equal.cpp
+24,0046bb44,FUN_0046bb44,match,0,"clears the word at +0x12C of the object at +0x128, when there is one; in src/game/unsorted/clear_word_12c_of_sub_128.cpp"
+24,005a13b8,FUN_005a13b8,match,0,whether its argument is from 50 to 73; in src/game/unsorted/from_50_to_73.cpp
+24,005f230c,FUN_005f230c,match,0,whether the word at +0xC of the object at +0x23C is nonzero; in src/game/unsorted/word_c_of_sub_23c.cpp
+24,00602e94,FUN_00602e94,match,0,stores its second argument at +4 and at +0x200 of the object at +8 when there is one; in src/game/unsorted/word_4_and_sub_200.cpp
+24,0060d2d8,FUN_0060d2d8,match,0,"1 when the word at +0 is zero, else the byte at +0x50; in src/game/unsorted/byte_50_unless_empty.cpp"
+24,00107e38,FUN_00107e38,match,0,whether the word D_006A3EDC is nonzero; in src/game/unsorted/global_6a3edc_set.cpp
+24,001299ec,FUN_001299ec,match,0,"stores its argument at +0x38 of the object at +0x9C of D_007B2700, when there is one; in src/game/unsorted/word_38_of_7b2700_sub.cpp"
+24,0012f940,FUN_0012f940,match,0,stores its argument in the word at +8 of D_006A4530 when that word is zero; in src/game/unsorted/word_8_of_6a4530_if_empty.cpp
+24,00152058,FUN_00152058,match,0,stores its second and third arguments at +0x14 and +0x18 unless the second is zero; in src/game/unsorted/two_words_14_if_set.cpp
+24,001806a4,FUN_001806a4,match,0,"the word the pointer at +4 points to when the byte at +0xC is set, else 0; in src/game/unsorted/word_of_pointer_4_if_set.cpp"
+24,002cc53c,FUN_002cc53c,match,0,sets the function at +0x20C to FUN_0054b5a0 when the byte at +0x4D6 is set; in src/game/unsorted/func_when_byte_set.cpp
+24,002d1374,FUN_002d1374,match,0,sets the function at +0x288 to FUN_00311b44 when the byte at +0x2B4 is set; in src/game/unsorted/func_when_byte_set.cpp
+24,0048eb70,FUN_0048eb70,match,0,sets the running cutscene's length in sCutsceneMgr; in src/game/unsorted/cutscene_manager_length_actor.cpp
+24,002f4974,FUN_002f4974,match,0,"the running cutscene's actor in sCutsceneMgr, or NULL; in src/game/unsorted/cutscene_manager_length_actor.cpp"
+24,0057b004,FUN_0057b004,match,0,mm's BgF40Switch_IdlePressed; in src/game/actors/Bg_F40_Switch/z_bg_f40_switch.cpp
+24,0058da2c,FUN_0058da2c,match,0,mm's BgF40Switch_IdleUnpressed; in src/game/actors/Bg_F40_Switch/z_bg_f40_switch.cpp
+24,00602634,FUN_00602634,match,0,whether the byte at +8 of the object at +0x170 is zero; in src/game/unsorted/byte_8_of_sub_170_zero.cpp
+24,0060eab0,FUN_0060eab0,match,0,"the address +8 of its argument when the word at +4 is 0x21F, else NULL; in src/game/unsorted/word_8_address_if_21f.cpp"
+24,0010e7b8,FUN_0010e7b8,match,0,clears the word D_006A44E4 when it is set; in src/game/unsorted/clear_word_if_set.cpp
+24,0010edbc,FUN_0010edbc,match,0,clears the word D_006A3DAC when it is set; in src/game/unsorted/clear_word_if_set.cpp
+24,001ad9f4,FUN_001ad9f4,match,0,mm's CutsceneCamera_SetState; in src/game/unsorted/cutscene_camera_set_state.cpp
+24,00287594,FUN_00287594,match,0,mm's EnTest7_WarpCsWait; in src/game/actors/En_Test7/z_en_test7_2.cpp
+24,0033fc88,FUN_0033fc88,match,0,sets the action function at +0xB90 to FUN_0034382c once no cutscene runs; in src/game/unsorted/action_func_b90_no_cutscene.cpp
+24,00343d20,FUN_00343d20,match,0,sets the action function at +0xB90 to FUN_00343d3c once no cutscene runs; in src/game/unsorted/action_func_b90_no_cutscene.cpp
+24,0040a4b8,FUN_0040a4b8,match,0,steps the timer at +0x250 down to 0 and runs the action function; in src/game/unsorted/timer_then_action_func.cpp
+24,0047cab8,FUN_0047cab8,match,0,steps the timer at +0x204 down to 0 and runs the action function; in src/game/unsorted/timer_then_action_func.cpp
+24,0043a904,FUN_0043a904,match,0,stores its 64-bit argument at +8 and returns 1 when it is no more than the word at +4; in src/game/unsorted/word_8_if_not_above_4.cpp
+24,0048a73c,FUN_0048a73c,match,0,stores its argument at +0xC and returns 1 when the words at +4 and +8 leave room for it; in src/game/unsorted/word_c_if_room.cpp
+24,0054b8b0,FUN_0054b8b0,match,0,"whether week event flag 55, 0x80 is clear; in src/game/unsorted/week_event_55_80_clear.cpp"
+24,00486e2c,FUN_00486e2c,match,0,stores its third argument at +8 of D_006890F4 and its second at +0xE; in src/game/unsorted/global_6890f4_stores.cpp
+24,004cde68,FUN_004cde68,match,0,stores its two arguments at +0x4C and +0x4E of D_006890F4; in src/game/unsorted/global_6890f4_stores.cpp

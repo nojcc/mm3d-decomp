@@ -60,12 +60,15 @@ typedef struct UnkData_006890F4Table {
 typedef struct UnkData_006890F4 {
     /* 0x00 */ UnkData_006890F4Table* table;
     /* 0x04 */ struct UnkData_006890F4Room* rooms; // FUN_004e47dc stores a room's unk_4
-    /* 0x08 */ char unk_08[0x4];
+    /* 0x08 */ u32 unk_08;                         // FUN_00486e2c sets it with unk_0E
     /* 0x0C */ u16 roomCount;
-    /* 0x0E */ char unk_0E[0x36];
+    /* 0x0E */ s16 unk_0E;
+    /* 0x10 */ char unk_10[0x34];
     /* 0x44 */ f32 unk_44; // FUN_001e4388 sets it with unk_48 when asked
     /* 0x48 */ f32 unk_48;
-    /* 0x4C */ char unk_4C[0x8];
+    /* 0x4C */ s16 unk_4C; // FUN_004cde68 sets it with unk_4E
+    /* 0x4E */ s16 unk_4E;
+    /* 0x50 */ char unk_50[0x4];
     /* 0x54 */ s8 index;
     /* 0x55 */ char unk_55[0x1];
     /* 0x56 */ s8 unk_56;
