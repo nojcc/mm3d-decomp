@@ -134,6 +134,10 @@ typedef struct ItemIcon {
     /* 0x184 */ UiAnimPlayer* framePlayer;
 } ItemIcon; // size = 0x188 (at least)
 
+extern "C" {
+void ItemIcon_SetFrame(ItemIcon* self, s32 frame); // 0x601B78
+}
+
 // Joker.Main.Play.ItemIconButton: an Items or Masks screen's cell.
 typedef struct ItemIconButton {
     /* 0x000 */ UiLayout layout;

@@ -105,7 +105,9 @@ typedef struct SaveData {
     /* 0x1378 */ int8_t lotteryCodes[3][3];       // mm's saveInfo.lotteryCodes
     /* 0x1381 */ uint8_t spiderHouseMaskOrder[6]; // mm's saveInfo.spiderHouseMaskOrder: the fence's mask code
     /* 0x1387 */ int8_t bomberCode[5];            // mm's saveInfo.bomberCode
-    /* 0x138C */ char unk_138C[0x157];
+    /* 0x138C */ char unk_138C[0x154];
+    /* 0x14E0 */ int8_t unk_14E0; // FUN_00370af0 takes from it, to no less than 0
+    /* 0x14E1 */ char unk_14E1[0x2];
     /* 0x14E3 */ uint8_t unk_14E3; // the Ocarina screen sets bit (1 << the player's form) when it closes in play
     /* 0x14E4 */ ScheduleEventState scheduleEvents[64]; // by ScheduleEvent
     /* 0x17E4 */ char unk_17E4[0xC0];

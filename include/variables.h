@@ -50,6 +50,16 @@ typedef struct UnkData_006890F4Room {
 } UnkData_006890F4Room;
 
 // What D_006890F4 points to at +0: the table of entries.
+// Bytes of bits FUN_004f6c30, FUN_00507a54 and others set from week event flags.
+typedef struct UnkData_006890F4Flags {
+    /* 0x00 */ u8 unk_00;
+    /* 0x01 */ u8 unk_01;
+    /* 0x02 */ char unk_02[0x6];
+    /* 0x08 */ u8 unk_08;
+    /* 0x09 */ u8 unk_09;
+    /* 0x0A */ char unk_0A[0xE];
+    /* 0x18 */ u8 unk_18;
+} UnkData_006890F4Flags;
 typedef struct UnkData_006890F4Table {
     /* 0x0 */ UnkData_006890F4Entry* entries;
 } UnkData_006890F4Table;
@@ -63,7 +73,10 @@ typedef struct UnkData_006890F4 {
     /* 0x08 */ u32 unk_08;                         // FUN_00486e2c sets it with unk_0E
     /* 0x0C */ u16 roomCount;
     /* 0x0E */ s16 unk_0E;
-    /* 0x10 */ char unk_10[0x34];
+    /* 0x10 */ u32 unk_10; // FUN_00464950 sets bits in it and FUN_004a79cc clears them
+    /* 0x14 */ char unk_14[0x4];
+    /* 0x18 */ struct UnkData_006890F4Flags* flags; // bytes of bits the week event flags set (FUN_004f6c30)
+    /* 0x1C */ char unk_1C[0x28];
     /* 0x44 */ f32 unk_44; // FUN_001e4388 sets it with unk_48 when asked
     /* 0x48 */ f32 unk_48;
     /* 0x4C */ s16 unk_4C; // FUN_004cde68 sets it with unk_4E

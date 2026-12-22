@@ -392,7 +392,7 @@ void FUN_0059b4f8(void* self, UiScreenContext* context); // 0x59B4F8
 // The owner's step for whatever it keeps at 0x00 and its state byte at 0x159; unread.
 void FUN_005a1c88(UiOwner* owner); // 0x5A1C88
 // A bool through to what D_00729000 keeps at 0x10D8 (its eor makes it the opposite); unread.
-void FUN_0010845c(void* obj, s32 arg1); // 0x10845C
+void FUN_0010845c(void* obj, bool arg1); // 0x10845C
 }
 
 // The touch screen's changes, an empty class reached through an inline getter: its static is the game's COMDAT

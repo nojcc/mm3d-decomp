@@ -8029,3 +8029,143 @@ run,address,name,outcome,words_off,reason
 24,0054b8b0,FUN_0054b8b0,match,0,"whether week event flag 55, 0x80 is clear; in src/game/unsorted/week_event_55_80_clear.cpp"
 24,00486e2c,FUN_00486e2c,match,0,stores its third argument at +8 of D_006890F4 and its second at +0xE; in src/game/unsorted/global_6890f4_stores.cpp
 24,004cde68,FUN_004cde68,match,0,stores its two arguments at +0x4C and +0x4E of D_006890F4; in src/game/unsorted/global_6890f4_stores.cpp
+24,0060c5c8,FUN_0060c5c8,near_miss,2,"the address the word at +8 gives from its argument when the halfword at +4 is 0x101, else NULL: the game tests 0x101 with sub and subs, armcc with mvn and cmn; tried an early return, an if and a switch"
+24,0060c6a0,FUN_0060c6a0,near_miss,2,"the same as FUN_0060c5c8 for another caller: the game tests 0x101 with sub and subs, armcc with mvn and cmn; tried an early return, an if and a switch"
+24,001668e8,FUN_001668e8,near_miss,6,"calls the function at +0x1E8 with the word at +0x1EC when there is one: the game copies its argument to r1 and loads the function into r0 to test it, armcc tests it in r1; tried an if, an early return and a two-word callback struct"
+24,002bba18,FUN_002bba18,near_miss,6,"a post-limb-draw copying limb 0's matrix translation to the Vec3f at +0xD64: armcc copies through r1, the game through r0 (as FUN_002bc4a4 does for limb 10, which matches); tried an if, an early return and a PlayState first argument"
+24,00161f78,FUN_00161f78,near_miss,9,"calls slot 3 (+0xC) of its second argument with its first, or returns 0xE0E046BC when either is missing: the game tests the first with movs and moves the object to r0 before testing it; armcc tests in another order of registers; tried an or, an and and two ifs"
+24,003c1d04,FUN_003c1d04,near_miss,2,"stores whether the halfword at +0xC33A is zero into a byte three objects down from its second argument: the game sets 0 with movne before 1 with moveq, armcc the other way round; tried == 0, ! and a conditional"
+24,005d41a8,FUN_005d41a8,near_miss,7,"calls slot 3 (+0xC) of the object at +0 with the word at +0xC and its argument: the game keeps its argument in r2 and self in r3 from the start, armcc moves them later; tried an if, a local and an early return"
+24,001c6a40,FUN_001c6a40,near_miss,15,"calls slot 5 (+0x14) of its second argument with its third when their words at +4 are equal: the game first moves its second and third arguments to r0 and r1, as an inlined call would; tried an early return, an if and an s32 result"
+24,005c5880,FUN_005c5880,near_miss,0,table row: two functions in one row. 0x5C5880 stores its argument and a second word at +0x154 and +0x158 (0 when the argument is 0); the next one (0x5C5894) does the same at +0x15C and +0x160
+24,0018efa4,FUN_0018efa4,near_miss,0,table row: two functions in one row. 0x18EFA4 returns the word at +0x48 of the object its argument points to; the next one (0x18EFB0) clears sCutsceneMgr.play's word at +0x98C when it holds its argument
+24,0016a348,FUN_0016a348,near_miss,3,"the word after whichever entry at +0x14, +0x20 or +0x2C has the type it looks for: the game loads the type constant first, armcc after the first halfword load; tried an if chain, an array of entries and an inline lookup (and a loop for FUN_0016a348)"
+24,0060c1c4,FUN_0060c1c4,near_miss,3,"the word after whichever entry at +0x14, +0x20 or +0x2C has the type it looks for: the game loads the type constant first, armcc after the first halfword load; tried an if chain, an array of entries and an inline lookup (and a loop for FUN_0016a348)"
+24,0060c23c,FUN_0060c23c,near_miss,3,"the word after whichever entry at +0x14, +0x20 or +0x2C has the type it looks for: the game loads the type constant first, armcc after the first halfword load; tried an if chain, an array of entries and an inline lookup (and a loop for FUN_0016a348)"
+24,00198dac,FUN_00198dac,near_miss,3,"the address the word after whichever entry at +0x14 or +0x20 is 0x6801 gives: the game loads the type constant first, armcc after the first halfword load; tried an if chain, an array of entries and an inline lookup"
+24,005a4868,FUN_005a4868,near_miss,2,"sets the byte at +0x63 from the byte at +0x62 (4 up to 1, 6 for 2 and 3, 5 above): the game sets 6 before testing for above 3, armcc after; tried two if chains and a switch"
+24,0011be70,FUN_0011be70,near_miss,3,"stores its second argument at +0x15C and/or +0x160 of D_007B2700 for 0x400, 0x401 and 0x402: the game subtracts 0x400 before 1, armcc 1 before 0x400; tried a switch, an if chain and a switch with returns"
+24,0019138c,FUN_0019138c,near_miss,5,"steps a word toward a target by at most a step (ShrinkWindow_Update calls it): the game compares the target with the word, armcc the other way round; tried both branch orders"
+24,005a1b18,FUN_005a1b18,near_miss,10,calls slot 21 (+0x54) of its object when the signed bytes at +0x1A and +0x1B differ from those at +0x18 and +0x19: the game loads three bytes before the first compare and chains with cmpeq; tried an or and a negated and
+24,00129a04,FUN_00129a04,near_miss,3,"stores its second argument at +0x2C, or whether it is set at +0x3D, of the object at +0x9C of D_007B2700 for 0x200 and 0x20F: the game reuses r0 for id - 0x200, armcc uses r3; tried an if chain and a switch"
+24,004a7a8c,FUN_004a7a8c,near_miss,7,"clears the byte at +0x57 of D_006890F4 and sets the byte at +0x523 of D_007781D8 to 3 or the byte before it: the game loads both addresses and the condition first and stores last; tried a conditional, a local and an if"
+24,006141e4,FUN_006141e4,near_miss,22,"clears two words of the object 0xC before its argument when a word, a byte and D_00656554 are set: the game moves its argument back 0xC after the first load; tried plain fields and a base-class pointer"
+24,0012f7f0,FUN_0012f7f0,near_miss,2,"the low 3 bits of the word at +0x18 of D_006A3DF8: the game loads the whole word, armcc a byte; tried a mask, a 3-bit field and a local"
+24,00155f54,FUN_00155f54,near_miss,3,"(its second argument + 1) * 0x1B8: the game sets 0x1B8 first and adds in place, armcc adds first; tried both operand orders and an increment"
+24,0015dba8,FUN_0015dba8,near_miss,3,"its second argument plus the word at +0x18 times the word at +8 of the object at +0: the game loads +0x18 first, armcc the pointer first; tried both orders and a local"
+24,001157f8,FUN_001157f8,near_miss,9,"sets the word at +8 to -1 and clears six others: armcc stores with post-increment and stm, the game with plain offsets; tried two store orders"
+24,0012e06c,FUN_0012e06c,near_miss,7,"sets bit 0 of the halfword at +0x36 and returns the old bit: armcc loads a byte for the bit; tried a 1-bit field, masks and a pointer to the part"
+24,0011508c,FUN_0011508c,near_miss,2,"whether the low 3 bits of the word at +0x18 of D_006A3DF8 are 6: the game loads the whole word, armcc a byte; tried u32 and s32 fields"
+24,00146170,FUN_00146170,near_miss,2,"12 times the word at +0xC of the object at +0, or 48 when it is 0: the game adds the product to a 0 it sets first; tried a product and an entry address from NULL"
+24,001d6854,FUN_001d6854,near_miss,0,"table row: two functions in one row. It loads the word at +0x68 and falls into the next function, which sets bits of the halfword at +0x1E"
+24,001d6870,FUN_001d6870,near_miss,0,"table row: two functions in one row. It loads the word at +0x68 and falls into the next function, which sets bits of the halfword at +0x1E"
+24,005c771c,FUN_005c771c,near_miss,0,"table row: two functions in one row. It loads the word at +0x68 and falls into the next function, which sets bits of the halfword at +0x1E"
+24,005c773c,FUN_005c773c,near_miss,0,"table row: two functions in one row. It loads the word at +0x68 and falls into the next function, which sets bits of the halfword at +0x1E"
+24,0016e4b8,FUN_0016e4b8,skipped,,"a 64-bit arithmetic right shift, the C library's __aeabi_lasr"
+24,0014979c,FUN_0014979c,near_miss,12,"sets the byte at +0x2A to the leading zeros of the lowest set bit of the word at +0x70, the word at +0x50 to that word shifted down by the rest, and the word at +0x54 to +0x6C minus +0: armcc loads +0x6C and +0x70 with ldm; tried __clz on the field and on a local"
+24,00122ecc,FUN_00122ecc,near_miss,8,"0xBD4 plus 49 times its argument for 1 to 0xFFF, 0xBD4 for 0, else 0: the game loads 0xBD4 first and adds x*33 to 0xBD4 + x*16; tried x * 49 and the two products"
+24,00109e30,FUN_00109e30,near_miss,13,"sets up a heap from a start and size, rounded to 4 and 8: armcc needs r4 and saves it, the game fits in four registers; tried two statement orders"
+24,00193ffc,FUN_00193ffc,near_miss,3,"sets three words from a start rounded up to 32 and an end, or returns 0 when it passes the end: the game rounds in place in r1, armcc into r3; tried a local end and adding into the size"
+24,001b87cc,FUN_001b87cc,near_miss,4,adds a layout to an order of a LayoutDrawList: the game computes the row before the count's address; tried a 2D index and a row pointer
+24,004062a4,FUN_004062a4,near_miss,5,whether the 64-bit values at +0x18 and +0x20 are equal: armcc loads with ldm; tried a compare of fields and of locals
+24,001ad930,FUN_001ad930,near_miss,7,"sets bit N of the halfword array at +0xC500: the game sets 1 in r3 late, armcc early; tried an index and a pointer"
+24,0060ee94,FUN_0060ee94,near_miss,8,"the address past three runs of entries counted by halfwords at +6, +8, +0xC and +0xA, from +0x10: armcc adds in another register order; tried a direct sum and a data pointer"
+24,003737e0,FUN_003737e0,near_miss,9,sets the byte at +1 of D_006A0DE4 when its word at +4 is an object's id: armcc loads D_006A0DE4's address first; tried a conditional and an if
+24,0017be2c,FUN_0017be2c,near_miss,6,the space left after a word rounded up to an alignment: armcc loads with writeback; tried a field and a local
+24,0016bd28,FUN_0016bd28,near_miss,10,"sets three fields from four others: armcc loads +0x34C as a byte because only its low byte is stored, the game a word; tried one form"
+24,00302650,FUN_00302650,skipped,,the C library's __aeabi_llsl (64-bit left shift)
+24,001c6a90,FUN_001c6a90,skipped,,"the C library's float classification (called from __hardfp_expf, __hardfp_powf and others)"
+24,0030001c,FUN_0030001c,skipped,,the C library's unsigned divide by 10
+24,0019c438,FUN_0019c438,skipped,,"hand-written assembly: returns with mov pc, lr from the middle and keeps state in r9, r10 and r6 across calls"
+24,001a2a38,FUN_001a2a38,skipped,,"hand-written assembly: returns with mov pc, lr from the middle and keeps state in r9, r10 and r6 across calls"
+24,001a9038,FUN_001a9038,skipped,,"hand-written assembly: returns with mov pc, lr from the middle and keeps state in r9, r10 and r6 across calls"
+24,004f6bf0,FUN_004f6bf0,near_miss,13,"sets bit 0x02 of two scene flag bytes to week event flag 14, 0x04: the game loads both bytes before the test and sets or clears both with conditional instructions; tried an if on the fields, a pointer and locals"
+24,00507c54,FUN_00507c54,near_miss,13,"sets bit 0x02 of two scene flag bytes to week event flag 14, 0x04: as FUN_004f6bf0; tried an if on the fields, a pointer and locals"
+24,005c6fd8,FUN_005c6fd8,near_miss,9,clears bit N of D_006B08A0 when N is below 16 and the bit is set: the game keeps its argument in r0 and loads N into r1; tried one form
+24,0060c298,FUN_0060c298,near_miss,5,"an entry's address from a typed offset table when the type is 0x4101: the game loads 0x4101 from the pool before the count test, armcc builds it with mvn after; tried one form"
+24,00198c1c,FUN_00198c1c,near_miss,7,an entry's address from a typed offset table when the type is 0x4902: as FUN_0060c298; tried one form
+24,0060eed4,FUN_0060eed4,near_miss,10,"the address past five runs of entries counted by halfwords at +6, +8, +0xC and +0xA, from +0x10: armcc adds in another order; tried one form"
+24,004c3cb4,FUN_004c3cb4,near_miss,11,"sets bits of the halfword at +0xEB0, clears +0xEEC, sets a function at +0xEF0 and returns 1: the game sets the 1 in r0 first and keeps its argument in r1; tried one form"
+24,005b510c,FUN_005b510c,near_miss,6,sets schedule event N's bit 0x800 and returns 1 when it was clear: the game loads gCommonData before scaling N and extracts the bit with shifts; tried a mask and a shift
+24,005b50cc,FUN_005b50cc,near_miss,4,moves schedule event N from state 1 to 2: the game loads gCommonData before scaling N; tried one form
+24,001c0c8c,FUN_001c0c8c,near_miss,4,"marks schedule step N known unless known, heard of or failed: the game tests bits 0 and 7 apart, armcc together; tried masks and a shift"
+24,0016bcec,FUN_0016bcec,near_miss,12,sets four words from the ones at +0x310 to +0x320: armcc loads in another order; tried one form
+24,004ab9d0,FUN_004ab9d0,near_miss,14,"sets the player's state flag 1 0x8, a halfword to -2 or -1 by the mask, and clears another: armcc addresses the fields from other bases; tried one form"
+24,004c4e1c,FUN_004c4e1c,near_miss,9,"sets two functions and bits 0x10009 of the word at +4 when week event flag 22, 0x01 is set: armcc orders the stores and loads differently; tried one form"
+24,005c76e4,FUN_005c76e4,near_miss,0,"table row: two functions in one row. It stores its argument, or 0 when negative, at +0x18 and falls into the next function, which does the same at +0x20 of the object at +0x68"
+24,005f1848,FUN_005f1848,match,0,whether the word at +0xC of the object at +0x250 equals the word at +0x264; in src/game/unsorted/sub_word_c_equals_word.cpp
+24,005f3c00,FUN_005f3c00,match,0,whether the word at +0xC of the object at +0x1A0 equals the word at +0x1B4; in src/game/unsorted/sub_word_c_equals_word.cpp
+24,00612b0c,FUN_00612b0c,match,0,"the word at +0x28 when the word at +4 and the byte at +0x50 are both set, else 0; in src/game/unsorted/word_28_when_set.cpp"
+24,00136290,FUN_00136290,match,0,"whether any of the words at +4, +0x10 and +0x1C is set; in src/game/unsorted/any_of_three_words.cpp"
+24,0018eb1c,FUN_0018eb1c,match,0,clears the focal actor of sCutsceneMgr.play's third sub-camera when it is its argument; in src/game/unsorted/sub_camera_focal_actor_clear.cpp
+24,002cf5b0,FUN_002cf5b0,match,0,"sets the function at +0x70C to FUN_002cf530 when event flag 3, 0x08 is set; in src/game/unsorted/event_inf_3_8_functions.cpp"
+24,0038250c,FUN_0038250c,match,0,"sets the function at +0x70C to FUN_002cf530 and the one at +0x144 to FUN_00464170 when event flag 3, 0x08 is set; in src/game/unsorted/event_inf_3_8_functions.cpp"
+24,0030f384,FUN_0030f384,match,0,sets the action function at +0x20C to FUN_00341f54 when the actor is less than 120 from the player; in src/game/unsorted/action_func_near_player.cpp
+24,00377150,FUN_00377150,match,0,"clears the links between its object and the objects at +0x128 and +0x12C, which point back at it; in src/game/unsorted/unlink_pair_128.cpp"
+24,004ec7ac,FUN_004ec7ac,match,0,stores its second argument at +0x2C of D_007B1558 for 0x20000 or at +0x58 for 0x30000; in src/game/unsorted/global_7b1558_stores.cpp
+24,004ed7ec,FUN_004ed7ec,match,0,sets the saved form to Fierce Deity when the player is in another form; in src/game/unsorted/saved_form_set.cpp
+24,004f7a98,FUN_004f7a98,match,0,sets the saved form to Deku when the player is in another form; in src/game/unsorted/saved_form_set.cpp
+24,0058b9f0,FUN_0058b9f0,match,0,"FUN_0058b9f0 (0x58B9F0), mm's func_80B23910. From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0), commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Hanabi/z_en_hanabi.c. As mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d; in src/game/actors/En_Hanabi/z_en_hanabi_3.cpp"
+24,005c66fc,FUN_005c66fc,match,0,"calls slot 4 (+0x10) of its object's vtable, or returns 0xE0E046BC when there is no object; in src/game/unsorted/vcall_or_error_code.cpp"
+24,005c671c,FUN_005c671c,match,0,"calls slot 6 (+0x18) of its object's vtable, or returns 0xE0E046BC when there is no object; in src/game/unsorted/vcall_or_error_code.cpp"
+24,005da600,FUN_005da600,match,0,"adds its argument to the word at +0x168, capped at the word at +0x16C; in src/game/unsorted/add_capped_168.cpp"
+24,0060a518,FUN_0060a518,match,0,whether the halfword at +0x12AEA is set (not -1) and differs from its second argument; in src/game/unsorted/halfword_12aea_differs.cpp
+24,0060cd9c,FUN_0060cd9c,near_miss,5,whether the word at +8 of the object at +0 is at most 0x2010000; matches only with the word copied to a local first
+24,0060cc98,FUN_0060cc98,match,0,whether the header its second argument points to starts with 'CSTM' and its word at +8 is from 0x2000000 to 0x2020000; in src/game/unsorted/cstm_header_check.cpp
+24,0060d2b8,FUN_0060d2b8,match,0,whether the object at +0 exists and its byte at +4 is zero; 0 when there is none; in src/game/unsorted/sub_byte_4_zero.cpp
+24,001314c0,FUN_001314c0,match,0,sets the byte at +8 once the word at +4 of the object at +4 is 3; in src/game/unsorted/byte_8_when_state_3.cpp
+24,00246b14,FUN_00246b14,match,0,"CANBUY_RESULT_NEED_RUPEES when the player has fewer rupees than the price, else CANBUY_RESULT_SUCCESS_1; in src/game/actors/En_GirlA/z_en_girla_7.cpp"
+24,003500d0,FUN_003500d0,match,0,"CANBUY_RESULT_NEED_RUPEES (4) when the player has fewer rupees than the price, else 0, as FUN_00246b14 does for EnGirlA; in src/game/unsorted/rupees_below_price.cpp"
+24,002bc4a4,FUN_002bc4a4,match,0,"a post-limb-draw: copies the translation of limb 10's matrix to the Vec3f at +0x3C. The game copies through core registers, so the copies are CopyF32; in src/game/unsorted/post_limb_draw_translation.cpp"
+24,002bc998,FUN_002bc998,match,0,"a post-limb-draw: copies the translation of limb 14's matrix to the Vec3f at +0x3C. The game copies through core registers, so the copies are CopyF32; in src/game/unsorted/post_limb_draw_translation.cpp"
+24,002bcc60,FUN_002bcc60,match,0,"a post-limb-draw: copies the translation of limb 12's matrix to the Vec3f at +0x3C. The game copies through core registers, so the copies are CopyF32; in src/game/unsorted/post_limb_draw_translation.cpp"
+24,002bcc84,FUN_002bcc84,match,0,"a post-limb-draw: copies the translation of limb 12's matrix to the Vec3f at +0x3C. The game copies through core registers, so the copies are CopyF32; in src/game/unsorted/post_limb_draw_translation.cpp"
+24,003ba604,FUN_003ba604,match,0,"a post-limb-draw: copies the translation of limb 16's matrix to the Vec3f at +0x3C. The game copies through core registers, so the copies are CopyF32; in src/game/unsorted/post_limb_draw_translation.cpp"
+24,004acd0c,FUN_004acd0c,match,0,"a post-limb-draw: copies the translation of limb 12's matrix to the Vec3f at +0x3C. The game copies through core registers, so the copies are CopyF32; in src/game/unsorted/post_limb_draw_translation.cpp"
+24,004688cc,FUN_004688cc,match,0,"stores the address of the next entry, the word at +0 plus the word at +8, through its second argument and returns 1, or returns 0 when the words at +4 and +8 are equal; in src/game/unsorted/buffer_cursor.cpp"
+24,004e6584,FUN_004e6584,match,0,"adds its argument to the word at +8 and returns 1 when the words at +4 and +8 leave room for it, else returns 0; in src/game/unsorted/buffer_cursor.cpp"
+24,0046bb58,FUN_0046bb58,match,0,"when the cutscene state is 3, clears the cutscene context's byte at +0x265 and returns 1, else returns 0; in src/game/unsorted/cutscene_state_3_clear.cpp"
+24,005d5e84,FUN_005d5e84,match,0,clears the three words at +0 and the byte at +0xC when that byte is set; in src/game/unsorted/clear_three_words_if_byte.cpp
+24,0017ede4,FUN_0017ede4,match,0,"1 when the word at +0x3DC is zero or the word at +0x3F4 is from 0x100 to 0x1FF, else 0 (Play_Update calls it); in src/game/unsorted/word_3f4_range.cpp"
+24,001ae1a0,FUN_001ae1a0,match,0,sets sCurCsCamera's state to 0 unless it is 999 or 3 (Cutscene_ProcessCommands calls it); in src/game/unsorted/cutscene_camera_reset_state.cpp
+24,001bd4a4,FUN_001bd4a4,match,0,the word after whichever of the halfwords at +0x14 and +0x20 is 0x6800; in src/game/unsorted/typed_entry_6800.cpp
+24,001c6238,FUN_001c6238,match,0,clears the words at +0x10F4 and +0x10F8 when they hold its two arguments; in src/game/unsorted/clear_10f4_pair.cpp
+24,00370af0,FUN_00370af0,match,0,"takes its argument from the signed byte at save +0x14E0 and returns 1, or sets it to 0 and returns 0 when that would go below 0; in src/game/unsorted/save_14e0_take.cpp"
+24,003d2e18,FUN_003d2e18,match,0,sets the byte at +0x544 of D_007781D8 to 5 unless the byte at +0x44 of D_007786D8 is 6; in src/game/unsorted/global_7781d8_544_5.cpp
+24,004889b0,FUN_004889b0,match,0,sets the byte at +0x544 of D_007781D8 to 5 when the actor's params are not 0x1FF and the signed byte at +0x44 of D_007786D8 is positive; in src/game/unsorted/global_7781d8_544_5.cpp
+24,005f3138,FUN_005f3138,match,0,"stores its argument at +0x184 of the object at +0x170 and calls that object's slot 10 (+0x28) with 0, when there is one; in src/game/unsorted/sub_170_store_and_call.cpp"
+24,00610cf8,FUN_00610cf8,match,0,whether the object at +0x1A8 exists and its word at +0xC differs from the word at +0x1D8; in src/game/unsorted/sub_1a8_word_c_differs.cpp
+24,005a832c,FUN_005a832c,match,0,"whether the object at +0x18 exists, its word at +0xC equals the word at +0x10 and its byte at +8 is zero; in src/game/unsorted/sub_18_ready.cpp"
+24,0028f850,FUN_0028f850,match,0,"whether week event flag 9, 0x80 is set and flag 23, 0x20 is clear; in src/game/unsorted/week_event_9_80_not_23_20.cpp"
+24,003c9434,FUN_003c9434,match,0,"lowers the halfword at +0x46 of its third argument by 13, to no less than 0, while the halfword at +0x5C is below 15; in src/game/unsorted/lower_46_while_5c.cpp"
+24,00167aa4,FUN_00167aa4,match,0,"1 for 5, 2 for 6, 3 for 4 and 0x6010, else 0; in src/game/unsorted/id_to_dungeon_index.cpp"
+24,001dddf8,FUN_001dddf8,match,0,"its second argument minus 2 when that is from 1 to 3, else 0; 0 also for the Goron form or mask 20; in src/game/unsorted/value_minus_2_unless_goron.cpp"
+24,0059c06c,FUN_0059c06c,match,0,whether the player's action function is FUN_0021ba40 and its melee weapon state is 1; in src/game/unsorted/player_action_21ba40_swing.cpp
+24,001159fc,FUN_001159fc,match,0,"counts calls with 0x400 in the word at +0x10 of D_006A39F8, then calls its function at +8 with the argument and the word at +0xC, when there is one; in src/game/unsorted/global_6a39f8_callback.cpp"
+24,00141b48,FUN_00141b48,match,0,"1 for 0x62C9, 2 for 0x62CA, else 0; in src/game/unsorted/id_62c9_index.cpp"
+24,004ada0c,FUN_004ada0c,match,0,whether the player is in human form with the shield in the right hand and the mirror shield equipped; in src/game/unsorted/player_mirror_shield.cpp
+24,0013ef14,FUN_0013ef14,match,0,"converts an address in 0x14000000-0x1C000000 or 0x1F000000-0x1F600000 to its physical one, else 0; in src/game/unsorted/virtual_to_physical.cpp"
+24,001273b4,FUN_001273b4,match,0,"0 when its two arguments have the same bytes at +5 and +4 and the same word at +0, else 1 (LayoutDrawManager_DrawQueue calls it); in src/game/unsorted/layout_entry_differs.cpp"
+24,0010845c,FUN_0010845c,match,0,calls FUN_0010846c on the object at +0x10D8 with the opposite of its second argument; in src/game/unsorted/bool_opposite_10d8.cpp
+24,0011f4d4,FUN_0011f4d4,match,0,clears bit 0x02 of the byte at +0x2E0; in src/game/unsorted/clear_bit_2_of_2e0.cpp
+24,0015a9ac,FUN_0015a9ac,match,0,the address of entry N (0xA0 bytes each) of the array at +0x28; in src/game/unsorted/entry_a0_at_28.cpp
+24,0015abf8,FUN_0015abf8,match,0,the word at +0xC of entry N (0x18 bytes each) of the array at +0x30; in src/game/unsorted/entry_18_at_30.cpp
+24,0015ac08,FUN_0015ac08,match,0,the word at +0x4 of entry N (0x18 bytes each) of the array at +0x30; in src/game/unsorted/entry_18_at_30.cpp
+24,0015ac90,FUN_0015ac90,match,0,the halfword at +0x2 of entry N (0x18 bytes each) of the array at +0x30; in src/game/unsorted/entry_18_at_30.cpp
+24,00146470,FUN_00146470,match,0,bit 0 of the byte at +0x14 of entry N (0x18 bytes each) of the array at +0x30; in src/game/unsorted/entry_18_at_30.cpp
+24,001c0f40,FUN_001c0f40,match,0,the address of entry N (0x18 bytes each) of the array at +8; in src/game/unsorted/entry_18_at_8.cpp
+24,001765d4,FUN_001765d4,match,0,bits 8-12 of the halfword at +0xC of its second argument (Play_Update calls it); in src/game/unsorted/halfword_c_bits_8_12.cpp
+24,001b4f24,FUN_001b4f24,match,0,sets the word at +0 to -1 and the one at +4 to 0; in src/game/unsorted/word_pair_init.cpp
+24,001b83a8,FUN_001b83a8,match,0,"calls FUN_001b83b8 on the object at +0x1E0 with its second argument, -1 and 0; in src/game/unsorted/call_1b83b8_with_1e0.cpp"
+24,001c2564,FUN_001c2564,match,0,stores its third argument in halfword N of the array at +0x10C; in src/game/unsorted/halfword_10c_store.cpp
+24,001f8e18,FUN_001f8e18,match,0,the player's state flag 1 0x8; in src/game/unsorted/player_state1_8.cpp
+24,0021b494,FUN_0021b494,match,0,the signed halfword at +0x170 masked with its second argument; in src/game/unsorted/mask_170.cpp
+24,004de2d8,FUN_004de2d8,match,0,the word at +0x15FC masked with its second argument; in src/game/unsorted/mask_15fc.cpp
+24,005f17ec,FUN_005f17ec,match,0,the address +0x3C into the object in slot N of the pointer array at +0x1AC; in src/game/unsorted/slot_object_3c.cpp
+24,005f7dc8,FUN_005f7dc8,match,0,the address +0x3C into the object in slot N of the pointer array at +0x1E8; in src/game/unsorted/slot_object_3c.cpp
+24,0060a640,FUN_0060a640,match,0,bit 1 of the byte at +0x1C; in src/game/unsorted/bits_of_1c.cpp
+24,0060a9a8,FUN_0060a9a8,match,0,bit 9 of the halfword at +0x1C; in src/game/unsorted/bits_of_1c.cpp
+24,0060a7d0,FUN_0060a7d0,match,0,the word at +4 of the 8-byte entry the signed halfword at +0x40 picks; in src/game/unsorted/entry_by_index_40.cpp
+24,0060a7e0,FUN_0060a7e0,match,0,the halfword at +2 of the 8-byte entry the signed halfword at +0x40 picks; in src/game/unsorted/entry_by_index_40.cpp
+24,0060a7fc,FUN_0060a7fc,match,0,the byte at +1 of the 8-byte entry the signed halfword at +0x40 picks; in src/game/unsorted/entry_by_index_40.cpp
+24,006122f8,FUN_006122f8,match,0,bit 0 of the byte at +0x84 of the object at +0x17C; in src/game/unsorted/sub_17c_bit_0.cpp
