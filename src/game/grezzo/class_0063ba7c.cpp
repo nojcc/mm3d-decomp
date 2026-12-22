@@ -1,6 +1,5 @@
 /* armcc 5.04 b82 matched TU. */
-/* The constructor of the room model node (include/grezzo/class_0063ba7c.h). No assert string names the file.
- * D_006A3A48.unk_04 is a word in include/variables.h, so its getter's result is cast to the object it points to. */
+/* The constructor of the room model node (include/grezzo/class_0063ba7c.h). No assert string names the file. */
 #include "grezzo/class_0063ba7c.h"
 
 Unk63BA7C::Unk63BA7C() {
@@ -23,5 +22,5 @@ Unk63BA7C::Unk63BA7C() {
     unk_40 = 0;
     unk_44 = 0;
     unk_48 = 0;
-    unk_30 = ((Unk1D6F7C*)FUN_001d6f7c())->unk_190;
+    unk_30 = FUN_001d6f7c()->unk_190;
 }

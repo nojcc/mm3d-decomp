@@ -15,7 +15,7 @@ typedef void (*BgIkanaRayActionFunc)(struct BgIkanaRay*, PlayState*);
 
 typedef struct BgIkanaRay {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x58];
+    /* 0x1F8 */ ColliderCylinder collision;
     /* 0x250 */ BgIkanaRayActionFunc actionFunc;
 } BgIkanaRay;
 

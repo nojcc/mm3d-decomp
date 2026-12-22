@@ -13,7 +13,7 @@
  * FUN_004b6d04 (0x4B6D04): runs FUN_001fdb54 on +0x96C and FUN_001fd148 on the skeleton, in the game's order.
  * FUN_00592378 (0x592378): runs FUN_001fdb54 on +0xCD8 and FUN_001fd148 on the skeleton, in the game's order.
  * Written from the game's code. */
-#include "global.h"
+#include "game/actors/En_Invadepoh_Demo/z_en_invadepoh_demo.h"
 
 typedef struct Unk2D925C {
     /* 0x000 */ Actor actor;
@@ -103,14 +103,6 @@ typedef struct Unk4B6D04 {
     /* 0x96C */ char unk_96C[4];
 } Unk4B6D04;
 
-typedef struct Unk592378 {
-    /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x2C];
-    /* 0x224 */ SkelAnime skelAnime;
-    /* 0x2B0 */ char unk_2B0[0xA28];
-    /* 0xCD8 */ char unk_CD8[4];
-} Unk592378;
-
 extern "C" {
 
 void FUN_001fdb54(void* arg); // 0x1FDB54
@@ -199,7 +191,7 @@ void FUN_004b6d04(Unk4B6D04* self) {
 
 void FUN_001fdb54(void* arg); // 0x1FDB54
 
-void FUN_00592378(Unk592378* self) {
+void FUN_00592378(EnInvadepohDemo* self, PlayState* play) {
     FUN_001fdb54(self->unk_CD8);
     FUN_001fd148(&self->skelAnime);
 }

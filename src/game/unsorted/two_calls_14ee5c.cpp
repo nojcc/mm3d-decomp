@@ -6,7 +6,6 @@
 extern "C" {
 
 void FUN_00167c8c(u8* p);     // 0x167C8C
-void FUN_001421c8(u8* p);     // 0x1421C8
 void FUN_0014ee5c(s32 value); // 0x14EE5C
 
 void FUN_0014ee28(u8* self) {

@@ -5,7 +5,7 @@
  * FUN_0060c638 (0x60C638): reads a word with FUN_001bd83c from +0x18 (with 2), returning it, or 0 when it fails.
  * FUN_0060c658 (0x60C658): reads a word with FUN_001bd83c from +0x18 (with 1), returning it, or 0 when it fails.
  * Written from the game's code. */
-#include "global.h"
+#include "unk_1c6798.h"
 
 typedef struct Unk1BD60C {
     /* 0x0 */ char unk_0[0x8];
@@ -16,11 +16,6 @@ typedef struct Unk1BD68C {
     /* 0x0 */ char unk_0[0xC];
     /* 0xC */ u32 unk_C;
 } Unk1BD68C;
-
-typedef struct Unk1C6798 {
-    /* 0x0 */ char unk_0[0x4];
-    /* 0x4 */ u32 unk_4;
-} Unk1C6798;
 
 typedef struct Unk60C638 {
     /* 0x0 */ char unk_0[0x18];

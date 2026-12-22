@@ -7,7 +7,6 @@ extern "C" {
 void FUN_00151f44(void* address, void* self);
 void FUN_00162100(void* address, void* self);
 void FUN_001cb900(void* address, void* self);
-void FUN_001cb960(void* address, void* self);
 void FUN_001d9860(void* address, void* self);
 
 extern char D_007B2E14;
@@ -23,8 +22,8 @@ void FUN_0013d3f8(void* self) {
     FUN_00151f44(&D_007C1704, self);
 }
 
-void FUN_0013d408(void* self) {
-    FUN_00151f50(&D_007C1704, self);
+void FUN_0013d408(s32 value) {
+    FUN_00151f50(&D_007C1704, value);
 }
 
 void FUN_00162268(void* self) {
@@ -35,8 +34,8 @@ void FUN_001c1520(void* self) {
     FUN_001cb900(&D_007C1704, self);
 }
 
-void FUN_001c17e8(void* self) {
-    FUN_001cb960(&D_007C1704, self);
+void FUN_001c17e8(s32 i) {
+    FUN_001cb960((struct Unk19347C*)&D_007C1704, i);
 }
 
 void FUN_001d67c0(void* self) {

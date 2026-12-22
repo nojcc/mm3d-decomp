@@ -22,7 +22,7 @@ typedef struct Unk40A040 {
 
 typedef struct Unk34F82C {
     /* 0x0 */ char unk_0[0x238];
-    /* 0x238 */ char unk_238[4];
+    /* 0x238 */ void* unk_238;
     /* 0x23C */ void* model;
 } Unk34F82C;
 
@@ -54,11 +54,10 @@ void FUN_0040a040(Unk40A040* self) {
 
 char* FUN_001f1398(void);                  // 0x1F1398
 void FUN_0020b8b8(char* mgr, void* model); // 0x20B8B8
-void FUN_00511728(char* arg);              // 0x511728
 
 void FUN_0034f82c(Unk34F82C* self) {
     FUN_0020b8b8(FUN_001f1398(), self->model);
     self->model = NULL;
-    FUN_00511728(self->unk_238);
+    FUN_00511728(&self->unk_238);
 }
 }

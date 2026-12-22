@@ -10,10 +10,8 @@ typedef struct Unk329004 {
 
 extern "C" {
 
-void FUN_00370a8c(SkelAnime* skelAnime); // 0x370A8C
-
-void FUN_00329004(Unk329004* self) {
-    FUN_00370a8c(&self->skelAnime);
+void FUN_00329004(Unk329004* self, PlayState* play) {
+    FUN_00370a8c(&self->skelAnime, play);
     FUN_001fd148(&self->skelAnime);
 }
 }

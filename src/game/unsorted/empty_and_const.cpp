@@ -160,7 +160,7 @@ void FUN_002b9dd4(void) {
 void FUN_002b9dd8(void) {
 }
 
-void FUN_002bca38(void) {
+void FUN_002bca38(void* arg0, s32 limbIndex, MtxF* mtx, Actor* actor) {
 }
 
 void FUN_002d0a48(void) {

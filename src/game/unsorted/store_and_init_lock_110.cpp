@@ -13,8 +13,7 @@ typedef struct Unk165378 {
 
 extern "C" {
 
-u32 FUN_001804e0(void* arg);              // 0x1804E0
-void FUN_0013c6ac(OsCriticalSection* cs); // 0x13C6AC
+u32 FUN_001804e0(void* arg); // 0x1804E0
 
 void FUN_00165378(Unk165378* self, void* arg) {
     self->unk_004 = arg;

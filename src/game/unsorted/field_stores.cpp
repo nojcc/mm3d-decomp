@@ -65,7 +65,7 @@ void FUN_00193dc8(char* self) {
     *(uint32_t*)(self + 20) = 0;
 }
 
-void FUN_00193e10(char* self) {
+void FUN_00193e10(char* self, void* arg1) {
     *(uint32_t*)(self + 24) = 0;
 }
 

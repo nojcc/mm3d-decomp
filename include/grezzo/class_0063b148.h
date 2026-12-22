@@ -27,8 +27,10 @@ struct Unk63B148 {
     virtual Unk63B148Child* vfunc_10(void* mem, u32 size, s32 arg2, s32 arg3);
 
     /* 0x004 */ char unk_004[0x118];
-    /* 0x11C */ char unk_11C[0x74]; // passed to each child
-    /* 0x190 */ u8 unk_190;         // set when children can be built
+    /* 0x11C */ char unk_11C[0x64]; // passed to each child
+    /* 0x180 */ void* unk_180;      // FUN_005d5784 stores it under the lock
+    /* 0x184 */ OsCriticalSection cs;
+    /* 0x190 */ u8 unk_190; // set when children can be built
 };
 
 #endif

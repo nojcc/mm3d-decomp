@@ -78,8 +78,7 @@ void FUN_00208e20(Unk208E20* self) {
     FUN_00208e4c(&self->model);
 }
 
-void FUN_001fdb54(void* arg);                             // 0x1FDB54
-void FUN_00370a8c(SkelAnime* skelAnime, PlayState* play); // 0x370A8C
+void FUN_001fdb54(void* arg); // 0x1FDB54
 
 void FUN_002969b4(Unk2969B4* self, PlayState* play) {
     FUN_001fdb54(self->unk_D20);

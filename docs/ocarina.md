@@ -38,8 +38,8 @@ order; the Goron Lullaby's intro is bit 24, and the two other ways to play the S
 with its bit (read from 0x1E124C).
 
 ## Notes
-The message object (`gMessageObject`, a pointer at 0x6B372C) holds the ocarina mode at
-`MESSAGE_OCARINA_MODE` (+0x42C): 0xD in free play (live, ctl-mm4).
+The message object (`gMessageObject`, a pointer at 0x6B372C) holds the message mode at
+`msgMode` (+0x42C): `MSGMODE_OCARINA_PLAYING` (0xD) in free play (live, ctl-mm4).
 
 The pad update (0x116630) ORs `gPadInjected` (0x72A0DC) into the pad's held word and clears it,
 then maps the held word to notes (read). Live (ctl-mm7): a note's pad button written there once a

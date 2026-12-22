@@ -11,7 +11,6 @@ typedef struct Unk193494 {
 extern "C" {
 
 extern char D_007C92B8;
-void FUN_00162ee4(void* arg0); // 0x162EE4
 
 void FUN_00193494(Unk193494* self, u8 value) {
     self->unk_26 = value;

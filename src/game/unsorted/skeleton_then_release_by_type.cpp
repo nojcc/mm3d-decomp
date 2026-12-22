@@ -11,15 +11,13 @@ typedef struct Unk3C70E8 {
 
 extern "C" {
 
-void FUN_00511728(char* p); // 0x511728
-
 void FUN_003c70e8(Unk3C70E8* self) {
     FUN_001fd148(&self->skelAnime);
     if (self->model != NULL) {
         if (self->actor.params == 3) {
             func_0048E654(&self->model);
         } else {
-            FUN_00511728((char*)&self->model);
+            FUN_00511728(&self->model);
         }
     }
 }

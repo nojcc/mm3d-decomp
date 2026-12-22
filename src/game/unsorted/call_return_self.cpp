@@ -4,13 +4,12 @@
 
 extern "C" {
 
-void FUN_00155014(void* self);
 void FUN_00165028(void* self);
 void FUN_0017f85c(void* self);
 void __aeabi_memcpy(void* dst, const void* src, size_t n); // 0x30009C
 
-void* FUN_00130a2c(void* self) {
-    FUN_00155014(self);
+OcarinaMgrUnk00* FUN_00130a2c(OcarinaMgrUnk00* self) {
+    self->FUN_00155014();
     return self;
 }
 

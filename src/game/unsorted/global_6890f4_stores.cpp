@@ -6,12 +6,12 @@
 
 extern "C" {
 
-void FUN_00486e2c(void* arg0, s16 arg1, u32 arg2) {
+void FUN_00486e2c(void* arg0, u16 arg1, u32 arg2) {
     D_006890F4.unk_08 = arg2;
     D_006890F4.unk_0E = arg1;
 }
 
-void FUN_004cde68(s16 arg0, s16 arg1) {
+void FUN_004cde68(u16 arg0, u16 arg1) {
     D_006890F4.unk_4C = arg0;
     D_006890F4.unk_4E = arg1;
 }

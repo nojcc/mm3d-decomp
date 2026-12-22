@@ -7,10 +7,9 @@ extern "C" {
 
 extern char D_0079C874;
 extern u8 D_006890E0;
-void FUN_0016239c(void* heap); // 0x16239C
 
 void FUN_0014e9f0(void) {
-    FUN_0016239c(&D_0079C874);
+    FUN_0016239c((struct Unk16239C*)&D_0079C874);
     D_006890E0 = 0;
 }
 }

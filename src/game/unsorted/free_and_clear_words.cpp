@@ -17,11 +17,10 @@ typedef struct Unk194E44 {
 
 extern "C" {
 
-u32 FUN_001d6f7c(void);                    // 0x1D6F7C
-void FUN_00140bc4(u32 allocator, void* p); // 0x140BC4
+void FUN_00140bc4(struct Unk1D6F7C* allocator, void* p); // 0x140BC4
 
 Unk132B70* FUN_00132b70(Unk132B70* self) {
-    u32 allocator = FUN_001d6f7c();
+    struct Unk1D6F7C* allocator = FUN_001d6f7c();
 
     if (self->unk_0 != NULL) {
         FUN_00140bc4(allocator, self->unk_0);

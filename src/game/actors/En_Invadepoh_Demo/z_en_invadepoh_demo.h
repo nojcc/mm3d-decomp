@@ -85,7 +85,8 @@ typedef struct EnInvadepohDemo {
     /* 0x21C */ s32 cueIdOffset;
     /* 0x220 */ char unk_220[0x4];
     /* 0x224 */ SkelAnime skelAnime;
-    /* 0x2B0 */ char unk_2B0[0xC18];
+    /* 0x2B0 */ char unk_2B0[0xA28];
+    /* 0xCD8 */ char unk_CD8[0x1F0]; // FUN_00592378 passes it to FUN_001fdb54
     /* 0xEC8 */ s16 ufoRotZ;
     /* 0xECC */ struct Model* model; // MM3D's: the UFO's flash
     /* 0xED0 */ char unk_ED0[0x10];

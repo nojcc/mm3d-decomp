@@ -5,8 +5,6 @@
 extern "C" {
 
 void FUN_0017a900(char* arg);
-void FUN_0013c6ac(char* arg);
-void FUN_00511728(char* arg);
 void FUN_005a9430(char* arg);
 
 void FUN_00124dc0(char* self) {
@@ -14,7 +12,7 @@ void FUN_00124dc0(char* self) {
 }
 
 void FUN_00155d7c(char* self) {
-    FUN_0013c6ac(self + 452);
+    FUN_0013c6ac((OsCriticalSection*)(self + 452));
 }
 
 void FUN_001cc85c(void* self) {
@@ -90,7 +88,7 @@ void FUN_004248f4(char* self) {
 }
 
 void FUN_00450224(char* self) {
-    FUN_00511728(self + 516);
+    FUN_00511728((void**)(self + 516));
 }
 
 void FUN_00450a18(char* self) {
@@ -114,7 +112,7 @@ void FUN_0048865c(char* self) {
 }
 
 void FUN_0048e6d0(char* self) {
-    FUN_00511728(self + 524);
+    FUN_00511728((void**)(self + 524));
 }
 
 void FUN_004a9428(char* self) {

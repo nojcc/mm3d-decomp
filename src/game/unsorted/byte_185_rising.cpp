@@ -5,14 +5,12 @@
 
 typedef struct Unk169AC0 {
     /* 0x0 */ char unk_0[0x180];
-    /* 0x180 */ void* unk_180;
+    /* 0x180 */ struct Unk17E218* unk_180;
     /* 0x184 */ char unk_184[0x1];
     /* 0x185 */ u8 unk_185;
 } Unk169AC0;
 
 extern "C" {
-
-void FUN_0017e218(void* p); // 0x17E218
 
 void FUN_00169ac0(Unk169AC0* self, u8 value) {
     if (self->unk_185 == 0 && value != 0) {

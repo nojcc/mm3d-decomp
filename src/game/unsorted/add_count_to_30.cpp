@@ -11,10 +11,9 @@ typedef struct Unk1D6430 {
 extern "C" {
 
 extern char D_007C1754;
-s32 FUN_001d9984(void* p); // 0x1D9984
 
 void FUN_001d6430(Unk1D6430* self) {
-    s32 value = FUN_001d9984(&D_007C1754);
+    s32 value = FUN_001d9984((struct Unk1D9984*)&D_007C1754);
 
     if (value >= 0) {
         self->unk_30 += value;

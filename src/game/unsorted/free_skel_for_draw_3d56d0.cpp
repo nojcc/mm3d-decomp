@@ -10,8 +10,6 @@ typedef struct Unk368590 {
 
 extern "C" {
 
-void FUN_003d56d0(Actor* thisx, PlayState* play); // 0x3D56D0
-
 void FUN_00368590(Unk368590* self) {
     if (self->actor.draw == FUN_003d56d0) {
         FUN_001fd148(&self->skelAnime);

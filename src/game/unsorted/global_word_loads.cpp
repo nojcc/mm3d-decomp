@@ -67,7 +67,7 @@ uint32_t FUN_001d2088(void) {
     return *(uint32_t*)(&D_00656B8C + 4);
 }
 
-uint32_t FUN_001d6f7c(void) {
+struct Unk1D6F7C* FUN_001d6f7c(void) {
     return D_006A3A48.unk_04;
 }
 

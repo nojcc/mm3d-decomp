@@ -6,8 +6,6 @@
 
 #include "global.h"
 
-extern "C" uint32_t FUN_001d6f7c(void); // 0x1D6F7C: D_006A3A48.unk_04 (src/game/unsorted/global_word_loads.cpp)
-
 // A growable list of 12-byte items; 0x137CF8 pushes one, allocating through FUN_001ccdb4's allocator.
 struct Unk137CF8 {
     /* 0x00 */ char unk_00[0x20];
@@ -19,9 +17,15 @@ struct Unk156568Node {
     /* 0x4 */ void* ptr;
 };
 
-// What D_006A3A48.unk_04 points to, as far as the constructor and FUN_00156568 read it.
+// What D_006A3A48.unk_04 points to (FUN_001d6f7c returns it), as far as matched code reads it.
 struct Unk1D6F7C {
-    /* 0x000 */ char unk_000[0xF0];
+    virtual void vfunc_00();
+    virtual void vfunc_04();
+    virtual void vfunc_08(void* p); // FUN_001159dc calls it
+
+    /* 0x004 */ char unk_004[0xD0];
+    /* 0x0D4 */ u32 unk_D4; // FUN_00616ab0 passes its address to FUN_00140804
+    /* 0x0D8 */ char unk_0D8[0x18];
     /* 0x0F0 */ Unk137CF8 list; // FUN_00156568 pushes onto it
     /* 0x110 */ char unk_110[0x80];
     /* 0x190 */ u32 unk_190; // copied into each new Unk63BA7C's unk_30

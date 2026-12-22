@@ -7,8 +7,6 @@
 extern "C" {
 // Returns the entry of the block whose id (kind 1 in the top byte, an index below) it is given, or NULL.
 void* FUN_00198de0(void* block, u32 id); // 0x198DE0
-// Returns the word found for the entry's key at +0x14, or -1.
-s32 FUN_0016a3f8(void* entry); // 0x16A3F8
 }
 
 struct Unk15A98C {
@@ -18,7 +16,7 @@ struct Unk15A98C {
 
 extern "C" {
 s32 FUN_0015a98c(Unk15A98C* self, u32 id) {
-    void* entry = FUN_00198de0(self->block, id);
+    struct Unk16A3F8* entry = (struct Unk16A3F8*)FUN_00198de0(self->block, id);
 
     if (entry != NULL) {
         return FUN_0016a3f8(entry);

@@ -9,25 +9,25 @@ extern "C" {
 
 void FUN_004fd8a4(PlayState* play) {
     if (Flags_GetSwitch(play, 37)) {
-        D_006890F4.flags->unk_03 |= 2;
+        D_006890F4.flags[0].unk_3 |= 2;
     } else {
-        D_006890F4.flags->unk_03 &= ~2;
+        D_006890F4.flags[0].unk_3 &= ~2;
     }
 }
 
 void FUN_00507a8c(PlayState* play) {
     if (Flags_GetSwitch(play, 0x7F)) {
-        D_006890F4.flags->unk_00 &= ~2;
+        D_006890F4.flags[0].unk_0 &= ~2;
     } else {
-        D_006890F4.flags->unk_00 |= 2;
+        D_006890F4.flags[0].unk_0 |= 2;
     }
 }
 
 void FUN_00507b2c(PlayState* play) {
     if (Flags_GetSwitch(play, 8)) {
-        D_006890F4.flags->unk_12 |= 2;
+        D_006890F4.flags[2].unk_2 |= 2;
     } else {
-        D_006890F4.flags->unk_12 &= ~2;
+        D_006890F4.flags[2].unk_2 &= ~2;
     }
 }
 }

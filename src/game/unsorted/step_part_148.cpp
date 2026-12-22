@@ -20,7 +20,6 @@ typedef struct Unk110280 {
 
 extern "C" {
 
-void FUN_001421c8(char* p);         // 0x1421C8
 void FUN_001102c0(Unk110280* self); // 0x1102C0
 
 void FUN_00110280(Unk110280* self) {

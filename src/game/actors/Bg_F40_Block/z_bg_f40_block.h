@@ -23,6 +23,8 @@ typedef struct BgF40Block {
     /* 0x218 */ s32 unk_168;
     /* 0x21C */ char unk_21C[0x4];
     /* 0x220 */ BgF40BlockActionFunc actionFunc;
+    /* 0x224 */ s16 csId; // FUN_0046c0dc stops it when timer runs out
+    /* 0x226 */ u16 timer;
 } BgF40Block;
 
 void func_80BC4344(BgF40Block* self, PlayState* play);          // 0x416EEC
@@ -32,6 +34,7 @@ void func_80BC41AC(BgF40Block* self, PlayState* play);          // 0x2AC378
 void func_80BC4228(BgF40Block* self, PlayState* play);          // 0x2AC3E0
 void func_80BC43CC(BgF40Block* self, PlayState* play);          // 0x2D0A5C
 void func_80BC4448(BgF40Block* self, PlayState* play);          // 0x2D0AC4
+void func_80BC4530(BgF40Block* self, PlayState* play);          // 0x2AC50C
 
 #ifdef __cplusplus
 }

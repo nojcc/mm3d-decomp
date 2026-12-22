@@ -43,8 +43,6 @@ void FUN_0043f25c(Unk43F25C* self) {
     }
 }
 
-void FUN_00511728(void** model); // 0x511728
-
 void FUN_0039a808(Unk39A808* self) {
     s32 i;
 

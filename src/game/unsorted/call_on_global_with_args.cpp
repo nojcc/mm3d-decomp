@@ -35,10 +35,9 @@ void FUN_001cbb20(void* a, void* b) {
 }
 
 extern char D_007C1704;
-void FUN_0019347c(void* self, void* a, void* b, void* c); // 0x19347C
 
-void FUN_001938f0(void* a, void* b, void* c) {
-    FUN_0019347c(&D_007C1704, a, b, c);
+void FUN_001938f0(s32 i, u32 a, u32 b) {
+    FUN_0019347c((struct Unk19347C*)&D_007C1704, i, a, b);
 }
 
 extern char D_007C2D58;

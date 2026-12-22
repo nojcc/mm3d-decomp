@@ -1006,7 +1006,7 @@ void FUN_0043f288(struct PlayState* play, struct Actor* actor, MtxF* mtx, Vec3f 
                   f32 effectScale, f32 frozenSteamScale, f32 effectAlpha, u8 type); // 0x43F288
 void Sram_IncrementDay(void);                                                       // 0x138C50
 /* Small functions in src/game/unsorted/ that another file there calls. */
-void FUN_00151f50(void* address, void* self);         // 0x151F50: the body ignores both arguments
+void FUN_00151f50(void* address, s32 value);          // 0x151F50: passes value to FUN_00162ec0
 void FUN_00156b1c(char* self);                        // 0x156B1C
 void* FUN_001b8b28(void* p);                          // 0x1B8B28: clears three words, returns p
 struct Unk63BB04* FUN_001ccdb4(void);                 // 0x1CCDB4: returns the allocator at 0x6A3A48
@@ -1034,6 +1034,42 @@ void FUN_0059c0c0(struct Player* player, s32 flags);               // 0x59C0C0
 void FUN_0041245c(struct PlayState* play, void* model, MtxF* mtx); // 0x41245C: draws the model with the matrix
 void FUN_005018c8(void* arg0, void* arg1, void* arg2);             // 0x5018C8: not read yet
 void FUN_00182468(void* arg0, s32 arg1);                           // 0x182468: not read yet
+void FUN_00132c2c(struct Unk132C2C* self, u32 arg1, u32 arg2);     // 0x132C2C: stores three words
+void FUN_0013c6ac(OsCriticalSection* cs);                          // 0x13C6AC: initialises the critical section
+s32 FUN_0013d300(void);                    // 0x13D300: runs FUN_00161fa4 under a lock; 0 or an error code
+void FUN_001421c8(void* self);             // 0x1421C8: not read yet
+void FUN_001486cc(u32 amount);             // 0x1486CC: adds to a global
+void FUN_00151b44(struct Unk5C718C* self); // 0x151B44: not read yet
+void FUN_00160b9c(struct Unk160B9C* self, struct Unk160B9CDst* dst); // 0x160B9C: allocates dst's buffer
+void FUN_0016239c(struct Unk16239C* self);                      // 0x16239C: releases and clears the pointer at +0x18
+void FUN_00162ec0(struct Unk162EC0* self, s32 value);           // 0x162EC0: stores value, kept to 2 or 3
+void FUN_00162ee4(void* arg0);                                  // 0x162EE4: does not read its argument
+s32 FUN_0016a3f8(struct Unk16A3F8* self);                       // 0x16A3F8: the word found for the key at +0x14, or -1
+void FUN_0017e218(struct Unk17E218* self);                      // 0x17E218: clears two bytes
+void FUN_0019347c(struct Unk19347C* self, s32 i, u32 a, u32 b); // 0x19347C: stores a pair of words
+void FUN_00193e10(char* self, void* arg1);        // 0x193E10: clears the word at +0x18; does not read arg1
+u32 FUN_001c6798(struct Unk1C6798* self);         // 0x1C6798: the word found for the key at +0x4, or 0
+void FUN_001cb960(struct Unk19347C* self, s32 i); // 0x1CB960: clears a pair of words
+struct Unk1D6F7C* FUN_001d6f7c(void);             // 0x1D6F7C: D_006A3A48.unk_04
+s32 FUN_001d9984(struct Unk1D9984* self);         // 0x1D9984: a halfword of the current slot, or -1
+void FUN_00237624(struct PlayState* play, Vec3f* pos, u32 arg2); // 0x237624: not read yet
+void FUN_00237958(struct PlayState* play, Vec3f* pos, u32 arg2); // 0x237958: not read yet
+void FUN_00370a8c(SkelAnime* skelAnime, struct PlayState* play); // 0x370A8C: does not read play
+void FUN_003d56d0(struct Actor* thisx, struct PlayState* play);  // 0x3D56D0: an actor's draw
+void FUN_004ec774(struct PlayState* play);              // 0x4EC774: this and the next five set D_006890F4.flags bits
+void FUN_00507a54(void);                                // 0x507A54
+void FUN_00507a8c(struct PlayState* play);              // 0x507A8C
+void FUN_00507abc(void);                                // 0x507ABC
+void FUN_00507af4(void);                                // 0x507AF4
+void FUN_0050c85c(void);                                // 0x50C85C
+void FUN_00511728(void** model);                        // 0x511728: frees the model and clears the pointer
+struct Unk5C713C* FUN_005c713c(struct Unk5C713C* self); // 0x5C713C: closes the handle at +0
+/* Limb callbacks that do nothing: four override callbacks and a SkelAnimePostLimbDrawMtx. */
+uint32_t FUN_0026b50c(void);                                                  // 0x26B50C
+uint32_t FUN_002f0b68(void);                                                  // 0x2F0B68
+uint32_t FUN_002f0bec(void);                                                  // 0x2F0BEC
+uint32_t FUN_003cf534(void);                                                  // 0x3CF534
+void FUN_002bca38(void* arg0, s32 limbIndex, MtxF* mtx, struct Actor* actor); // 0x2BCA38
 /* Called from several of Grezzo's classes in include/grezzo/. */
 void* UiLayout_FindPlayer(void* layout, const char* name);             // 0x151270
 void* UiLayout_FindAnim(void* layout, const char* name);               // 0x169CF4

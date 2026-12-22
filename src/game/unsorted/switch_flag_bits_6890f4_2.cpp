@@ -7,9 +7,9 @@ extern "C" {
 
 void FUN_004ec774(PlayState* play) {
     if (Flags_GetSwitch(play, 10)) {
-        D_006890F4.flags->unk_08 &= ~2;
+        D_006890F4.flags[1].unk_0 &= ~2;
     } else {
-        D_006890F4.flags->unk_00 |= 2;
+        D_006890F4.flags[0].unk_0 |= 2;
     }
 }
 }

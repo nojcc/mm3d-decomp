@@ -3,12 +3,15 @@
  * code. */
 #include "global.h"
 
+struct Unk145D48 {
+    /* 0x00 */ char unk_00[0x18];
+    /* 0x18 */ OcarinaMgrUnk00 unk_18;
+};
+
 extern "C" {
 
-void FUN_00155014(void* self); // 0x155014
-
-u8* FUN_00145d48(u8* self) {
-    FUN_00155014(self + 0x18);
+Unk145D48* FUN_00145d48(Unk145D48* self) {
+    self->unk_18.FUN_00155014();
     return self;
 }
 }

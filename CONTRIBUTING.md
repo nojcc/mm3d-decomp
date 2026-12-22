@@ -286,7 +286,9 @@ A function can be named before anyone writes it in C, if the evidence holds:
      C that a programmer would have written, no codegen tricks.
 7. **No bulk generation.** Every function is written or ported on its own, from its own code.
    Writing one body per byte shape and applying it across many addresses, by script or by hand,
-   is not accepted, unless it is explicitly allowed for a named set of functions. The
+   is not accepted, unless it is explicitly allowed for a named set of functions. Functions
+   that share a pattern may be written from it when each one is a distinct function, written
+   against its own disassembly and scored separately. The
    placeholder matches already in `src/game/unsorted/` were written that way; when a function's
    real source file or class is ported, it moves there with named fields
    ([Step 2](#step-2-write-it)).

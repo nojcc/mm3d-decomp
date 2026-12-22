@@ -6,7 +6,6 @@
 extern "C" {
 
 s32 FUN_001ee25c(void);         // 0x1EE25C
-void FUN_0013d300(void);        // 0x13D300
 bool FUN_00162550(void);        // 0x162550
 s32 FUN_00192f1c(s32 a, s32 b); // 0x192F1C
 

@@ -1,18 +1,11 @@
 /* armcc 5.04 b82 matched TU. */
-/* FUN_002201d0 (0x2201D0): sets an actor's cylinder at +0x1F8 as an attack collider (CollisionCheck_SetAT).
+/* FUN_002201d0 (0x2201D0): sets BgIkanaRay's cylinder as an attack collider (CollisionCheck_SetAT).
  * Written from the game's code. */
-#include "global.h"
-
-typedef struct Unk2201D0 {
-    /* 0x000 */ Actor actor;
-    /* 0x1F8 */ ColliderCylinder collider;
-} Unk2201D0;
+#include "game/actors/Bg_Ikana_Ray/z_bg_ikana_ray.h"
 
 extern "C" {
 
-void FUN_002201d0(Actor* thisx, PlayState* play) {
-    Unk2201D0* self = (Unk2201D0*)thisx;
-
-    CollisionCheck_SetAT(play, &play->colChkCtx, &self->collider.base);
+void FUN_002201d0(BgIkanaRay* self, PlayState* play) {
+    CollisionCheck_SetAT(play, &play->colChkCtx, &self->collision.base);
 }
 }

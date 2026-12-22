@@ -116,7 +116,6 @@ void FUN_0036b380(Unk36B380* self, PlayState* play) {
     SkelAnime_DrawOpa(&self->skelAnime, &self->actor.modelMtx, (void*)FUN_005361dc, FUN_00534bc4, &self->actor, 0);
 }
 
-void FUN_002f0b68(void);                                               // 0x2F0B68
 void FUN_002bd384(void* arg0, s32 limbIndex, MtxF* mtx, Actor* actor); // 0x2BD384
 
 void FUN_003a69bc(Unk362A54* self, PlayState* play) {
@@ -130,14 +129,14 @@ void FUN_003cd448(Unk362A54* self, PlayState* play) {
     SkelAnime_DrawOpa(&self->skelAnime, &self->actor.modelMtx, (void*)FUN_002ef3e8, FUN_002bbb00, &self->actor, 0);
 }
 
-void FUN_002f0bec(void);                                               // 0x2F0BEC
 void FUN_002bd454(void* arg0, s32 limbIndex, MtxF* mtx, Actor* actor); // 0x2BD454
 
-void FUN_003d56d0(Unk3D3484* self, PlayState* play) {
+void FUN_003d56d0(Actor* thisx, PlayState* play) {
+    Unk3D3484* self = (Unk3D3484*)thisx;
+
     SkelAnime_DrawOpa(&self->skelAnime, &self->actor.modelMtx, (void*)FUN_002f0bec, FUN_002bd454, &self->actor, 0);
 }
 
-void FUN_0026b50c(void);                                               // 0x26B50C
 void FUN_002bcb28(void* arg0, s32 limbIndex, MtxF* mtx, Actor* actor); // 0x2BCB28
 
 void FUN_003fdf34(Unk3D3484* self, PlayState* play) {
@@ -158,15 +157,13 @@ void FUN_0042440c(Unk3D3CB4* self, PlayState* play) {
     SkelAnime_DrawOpa(&self->skelAnime, &self->actor.modelMtx, (void*)FUN_003f9064, FUN_003f924c, &self->actor, 0);
 }
 
-void FUN_003cf534(void);                                               // 0x3CF534
 void FUN_003fbff4(void* arg0, s32 limbIndex, MtxF* mtx, Actor* actor); // 0x3FBFF4
 
 void FUN_00427c54(Unk3D3484* self, PlayState* play) {
     SkelAnime_DrawOpa(&self->skelAnime, &self->actor.modelMtx, (void*)FUN_003cf534, FUN_003fbff4, &self->actor, 0);
 }
 
-void FUN_002f0084(void);                                               // 0x2F0084
-void FUN_002bca38(void* arg0, s32 limbIndex, MtxF* mtx, Actor* actor); // 0x2BCA38
+void FUN_002f0084(void); // 0x2F0084
 
 void FUN_0047f5c0(Unk362A54* self, PlayState* play) {
     SkelAnime_DrawOpa(&self->skelAnime, &self->actor.modelMtx, (void*)FUN_002f0084, FUN_002bca38, &self->actor, 0);

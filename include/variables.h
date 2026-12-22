@@ -24,7 +24,7 @@ extern s16 gDungeonBossWarpSceneId;                 // 0x006688AA, the boss room
 // for each word after it. Its size is not known; the next symbol is at 0x006A3DD8.
 typedef struct UnkData_006A3A48 {
     /* 0x00 */ struct Unk63BB04* unk_00; // the allocator
-    /* 0x04 */ u32 unk_04;
+    /* 0x04 */ struct Unk1D6F7C* unk_04; // include/grezzo/class_0063ba7c.h
     /* 0x08 */ u32 unk_08;
     /* 0x0C */ u32 unk_0C;
     /* 0x10 */ char unk_10[0x4];
@@ -49,21 +49,18 @@ typedef struct UnkData_006890F4Room {
     /* 0x6 */ char unk_6[0x6];
 } UnkData_006890F4Room;
 
-// What D_006890F4 points to at +0: the table of entries.
-// Bytes of bits FUN_004f6c30, FUN_00507a54 and others set from week event flags.
+// An entry of D_006890F4's flags (+0x18), 8 bytes: bits that week event and switch flags set (FUN_004f6c30,
+// FUN_00507a8c). What an entry stands for is not known.
 typedef struct UnkData_006890F4Flags {
-    /* 0x00 */ u8 unk_00;
-    /* 0x01 */ u8 unk_01;
-    /* 0x02 */ char unk_02[0x1];
-    /* 0x03 */ u8 unk_03;
-    /* 0x04 */ char unk_04[0x4];
-    /* 0x08 */ u8 unk_08;
-    /* 0x09 */ u8 unk_09;
-    /* 0x0A */ char unk_0A[0x8];
-    /* 0x12 */ u8 unk_12;
-    /* 0x13 */ char unk_13[0x5];
-    /* 0x18 */ u8 unk_18;
-} UnkData_006890F4Flags;
+    /* 0x0 */ u8 unk_0;
+    /* 0x1 */ u8 unk_1;
+    /* 0x2 */ u8 unk_2;
+    /* 0x3 */ u8 unk_3;
+    /* 0x4 */ u8 unk_4;
+    /* 0x5 */ char unk_5[0x3];
+} UnkData_006890F4Flags; // size = 0x8
+
+// What D_006890F4 points to at +0: the table of entries.
 typedef struct UnkData_006890F4Table {
     /* 0x0 */ UnkData_006890F4Entry* entries;
 } UnkData_006890F4Table;
@@ -76,15 +73,15 @@ typedef struct UnkData_006890F4 {
     /* 0x04 */ struct UnkData_006890F4Room* rooms; // FUN_004e47dc stores a room's unk_4
     /* 0x08 */ u32 unk_08;                         // FUN_00486e2c sets it with unk_0E
     /* 0x0C */ u16 roomCount;
-    /* 0x0E */ s16 unk_0E;
+    /* 0x0E */ u16 unk_0E;
     /* 0x10 */ u32 unk_10; // FUN_00464950 sets bits in it and FUN_004a79cc clears them
     /* 0x14 */ char unk_14[0x4];
-    /* 0x18 */ struct UnkData_006890F4Flags* flags; // bytes of bits the week event flags set (FUN_004f6c30)
+    /* 0x18 */ struct UnkData_006890F4Flags* flags; // an array; 0x4BD5A8 allocates it
     /* 0x1C */ char unk_1C[0x28];
     /* 0x44 */ f32 unk_44; // FUN_001e4388 sets it with unk_48 when asked
     /* 0x48 */ f32 unk_48;
-    /* 0x4C */ s16 unk_4C; // FUN_004cde68 sets it with unk_4E
-    /* 0x4E */ s16 unk_4E;
+    /* 0x4C */ u16 unk_4C; // FUN_004cde68 sets it with unk_4E
+    /* 0x4E */ u16 unk_4E;
     /* 0x50 */ char unk_50[0x4];
     /* 0x54 */ s8 index;
     /* 0x55 */ char unk_55[0x1];

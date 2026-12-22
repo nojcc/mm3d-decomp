@@ -60,9 +60,10 @@ typedef struct MessageContext {
                   // PlayState's aButtonDoAction at 0x864A; whether the two bytes at PlayState 0x8648 end this
                   // struct or start PlayState's next field is not known.
 
-#define MSGMODE_NONE 0            // MessageContext.msgMode: no message
-#define MSGMODE_TEXT_START 1      // mm's: a message is starting (Message_StartTextbox)
-#define MSGMODE_TEXT_CONTINUING 5 // mm's: the next message in the same box (Message_ContinueTextbox)
+#define MSGMODE_NONE 0              // MessageContext.msgMode: no message
+#define MSGMODE_TEXT_START 1        // mm's: a message is starting (Message_StartTextbox)
+#define MSGMODE_TEXT_CONTINUING 5   // mm's: the next message in the same box (Message_ContinueTextbox)
+#define MSGMODE_OCARINA_PLAYING 0xD // mm's: the ocarina in free play (MessageWindow.msgMode, docs/ocarina.md)
 
 // MessageContext.ocarinaMode; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64ocarina.h, as far as
 // it is used.
@@ -183,10 +184,6 @@ typedef struct MessagePrinter {
 // is the box's middle (200, 195 in play), on queue 3.
 #define MESSAGE_MGR_DRAW_WINDOW_CALL 0x60
 
-// The message object's ocarina mode word, and its value in free play.
-#define MESSAGE_OCARINA_MODE 0x42C
-#define MESSAGE_OCARINA_MODE_FREE_PLAY 0xD
-
 extern void* gMessageObject; // 0x006B372C
 
 // The face reaction tables Text_GetFaceReaction reads; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
@@ -220,7 +217,7 @@ typedef struct MessageWindow {
 // Its vtable (0x63D48C) gives the values of the messages' variables (src/game/grezzo/class_0063d48c.cpp).
 typedef struct MessageMgr {
     /* 0x000 */ char unk_000[0x28];
-    /* 0x028 */ s32 unk_028; // an index FUN_0017ea60 reads
+    /* 0x028 */ s32 language; // FUN_0017ea60 picks a message's entry by it
     /* 0x02C */ MessageWindow* window;
     /* 0x030 */ struct UiLayout* layout; // Play_UiUpdated runs UiLayout_Calc on it
     /* 0x034 */ char unk_034[0x84];

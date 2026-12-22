@@ -5,8 +5,7 @@
 
 extern "C" {
 
-void FUN_001b4ddc(void* a, void* b);       // 0x1B4DDC
-void FUN_00193e10(char* self, void* arg1); // 0x193E10
+void FUN_001b4ddc(void* a, void* b); // 0x1B4DDC
 
 void FUN_00193dec(void* a, char* b) {
     FUN_001b4ddc(a, b + 0x10C);

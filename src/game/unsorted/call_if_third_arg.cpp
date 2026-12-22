@@ -4,28 +4,21 @@
 
 extern "C" {
 
-void FUN_004ec774(void* a, void* b, void* c);
-
 void FUN_004f6bf0(void* a, void* b, void* c);
 void FUN_004fd8d4(void* a, void* b, void* c);
 void FUN_00502a3c(void* a, void* b, void* c);
 void FUN_00502bc8(void* a, void* b, void* c);
-void FUN_00507a54(void* a, void* b, void* c);
-void FUN_00507a8c(void* a, void* b, void* c);
-void FUN_00507abc(void* a, void* b, void* c);
-void FUN_00507af4(void* a, void* b, void* c);
 void FUN_00507b5c(void* a, void* b, void* c);
 void FUN_00507bbc(void* a, void* b, void* c);
 void FUN_00507c54(void* a, void* b, void* c);
 void FUN_0050ad84(void* a, void* b, void* c);
-void FUN_0050c85c(void* a, void* b, void* c);
 void FUN_0050c894(void* a, void* b, void* c);
 void FUN_0050c8ec(void* a, void* b, void* c);
 void FUN_0050e568(void* a, void* b, void* c);
 
-void FUN_0034663c(void* a, void* b, void* c) {
+void FUN_0034663c(PlayState* play, void* b, void* c) {
     if (c != NULL) {
-        FUN_004ec774(a, b, c);
+        FUN_004ec774(play);
     }
 }
 
@@ -55,25 +48,25 @@ void FUN_003ed464(void* a, void* b, void* c) {
 
 void FUN_00418f84(void* a, void* b, void* c) {
     if (c != NULL) {
-        FUN_00507a54(a, b, c);
+        FUN_00507a54();
     }
 }
 
-void FUN_00418f94(void* a, void* b, void* c) {
+void FUN_00418f94(PlayState* play, void* b, void* c) {
     if (c != NULL) {
-        FUN_00507a8c(a, b, c);
+        FUN_00507a8c(play);
     }
 }
 
 void FUN_004190d8(void* a, void* b, void* c) {
     if (c != NULL) {
-        FUN_00507abc(a, b, c);
+        FUN_00507abc();
     }
 }
 
 void FUN_004190e8(void* a, void* b, void* c) {
     if (c != NULL) {
-        FUN_00507af4(a, b, c);
+        FUN_00507af4();
     }
 }
 
@@ -103,7 +96,7 @@ void FUN_0044a334(void* a, void* b, void* c) {
 
 void FUN_0046f66c(void* a, void* b, void* c) {
     if (c != NULL) {
-        FUN_0050c85c(a, b, c);
+        FUN_0050c85c();
     }
 }
 
