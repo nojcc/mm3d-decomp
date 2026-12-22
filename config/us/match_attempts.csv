@@ -8629,3 +8629,107 @@ run,address,name,outcome,words_off,reason
 24,00416ec0,func_80A9CD00,match,0,"func_80A9CD00 (0x416EC0). From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0), commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_Bg_Hakugin_Post/z_bg_hakugin_post.c. As mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's FUN_00169118 call first, which sets bit 13 of entry 0 of FUN_00169074's flags; in src/game/actors/Bg_Hakugin_Post/z_bg_hakugin_post_5.cpp"
 24,001bb118,FUN_001bb118,match,0,"calls FUN_00198708 on itself, stores its second argument in the byte at +0x19 and sets register 185 to 1; in src/game/unsorted/reg_185_after_198708.cpp"
 24,003c2f8c,FUN_003c2f8c,match,0,"calls FUN_001d2ec8 with its arguments, FUN_003ef3a8 and 0, then FUN_0021e194 with them and 155; in src/game/unsorted/d2ec8_then_21e194.cpp"
+24,00114b20,FUN_00114b20,near_miss,0,table row: a mid-function NOP joins two functions in one row
+24,001572a0,FUN_001572a0,near_miss,0,table row: a mid-function NOP joins two functions in one row
+24,0015cfdc,FUN_0015cfdc,near_miss,0,table row: a mid-function NOP joins two functions in one row
+24,0017deac,FUN_0017deac,near_miss,0,table row: a mid-function NOP joins two functions in one row
+24,0017f1f4,FUN_0017f1f4,near_miss,,"a constructor: builds an array with __aeabi_vec_ctor_nocookie_nodtor, then runs FUN_001d7194 on a member; the class is not declared"
+24,005a4838,FUN_005a4838,near_miss,7,copies the three words FUN_005e2fb8 returns to +0x64 and clears the halfword at +0x60; armcc loads the zero before the copies
+24,00507a24,FUN_00507a24,near_miss,5,"calls FUN_004bd7d8, frees its first argument into the heap at D_006F8180 and calls FUN_003ba41c with its third; the game saves the first argument after the call's set-up"
+24,00125980,FUN_00125980,near_miss,8,"hands a value and its object's word at +8 to another function, then the object and the result to FUN_00167498; the game reloads the object, armcc keeps it"
+24,005e63b0,FUN_005e63b0,near_miss,8,"hands a value and its object's word at +8 to another function, then the object and the result to FUN_00167498; the game reloads the object, armcc keeps it"
+24,0012faf0,FUN_0012faf0,near_miss,9,sends request 5 with a word and a byte through FUN_0013f59c; the request's stack layout differs
+24,0014dee4,FUN_0014dee4,near_miss,6,destination argument first: calls FUN_0013cb38 on the heap at D_0079C874; the game loads the heap before moving the arguments
+24,0019416c,FUN_0019416c,near_miss,,"a constructor: runs the base constructor, stores the vtable and clears members; the class is not declared"
+24,00194b14,FUN_00194b14,near_miss,,"a constructor: runs the base constructor, stores the vtable and clears members; the class is not declared"
+24,001114a4,FUN_001114a4,near_miss,,"a constructor: runs the base constructor, stores the vtable and clears members; the class is not declared"
+24,001e1174,FUN_001e1174,near_miss,,a destructor: destroys the member array through 0x10039C and stores the base vtables
+24,00618e1c,FUN_00618e1c,skipped,,compiler-made: a static initialiser for a global object
+24,006195ac,FUN_006195ac,skipped,,compiler-made: a static initialiser for a global object
+24,00619fd4,FUN_00619fd4,skipped,,compiler-made: a static initialiser for a global object
+24,0061aab0,FUN_0061aab0,skipped,,compiler-made: a static initialiser for a global object
+24,004a57dc,EnTalkGibud_SetupIdle,near_miss,6,"mm's EnTalkGibud_SetupIdle with MM3D's clear of skelAnime.unk_89: the game clears it through the skeleton's address after computing it, armcc through the actor"
+24,001352e8,FUN_001352e8,near_miss,10,"saves +0x10 to +0xC, sets +0x10 to 0x1FF02C1, clears +0x90 and copies 0x90 bytes; armcc merges the two stores with stm and uses another register order"
+24,00114420,FUN_00114420,near_miss,12,fills the request at D_007B2940 and hands it to FUN_00121bfc; the game moves its first argument aside and keeps the request in r0
+24,002b427c,FUN_002b427c,near_miss,15,"calls FUN_0013cb60 on the heap at D_0079C874 with its argument, 4 and three zeros; the game builds the stacked zeros from a saved register"
+24,0017ad48,FUN_0017ad48,near_miss,11,returns FUN_00192e4c's two-word result for the same arguments; the game copies the stacked argument and the result through its own frame
+24,00167464,FUN_00167464,near_miss,0,table row: a mid-function NOP joins two functions in one row
+24,005e67dc,FUN_005e67dc,near_miss,0,table row: a mid-function NOP joins two functions in one row
+24,005e6858,FUN_005e6858,near_miss,0,table row: a mid-function NOP joins two functions in one row
+24,005e6648,FUN_005e6648,near_miss,0,table row: a mid-function NOP joins two functions in one row
+24,0013fcc4,FUN_0013fcc4,near_miss,0,table row: a mid-function NOP joins two functions in one row
+24,0017f228,FUN_0017f228,near_miss,,"a destructor: runs FUN_001d7400 on a member, then destroys the array through 0x10039C"
+24,001fdb18,FUN_001fdb18,near_miss,,frees the skeleton at +0x1FC and hands +0x288 on; dead inlined-call set-up (two unused argument loads) that armcc does not leave
+24,00618e70,FUN_00618e70,skipped,,compiler-made: a static initialiser for a global object
+24,00619680,FUN_00619680,skipped,,compiler-made: a static initialiser for a global object
+24,0061ade0,FUN_0061ade0,skipped,,compiler-made: a static initialiser for a global object
+24,00619060,FUN_00619060,skipped,,compiler-made: a static initialiser for a global object
+24,00499540,FUN_00499540,near_miss,8,"calls slot 6 of the object at +0x468 through its vtable, clears +0x4D5 and deletes the actor's collision; armcc calls the slot of an embedded object directly"
+24,00162ba0,FUN_00162ba0,near_miss,18,calls FUN_0017adf4 with what FUN_001934a4 returns for its stacked argument and its arguments; the game loads the stacked argument into registers before the first call
+24,0060138c,FUN_0060138c,near_miss,2,"constructs an object in place at its second argument when it is not NULL and returns it; the game moves the pointer to r0 before saving it, as a C++ placement new of a class with that constructor would, and the class is not declared"
+24,006013a4,FUN_006013a4,near_miss,2,"constructs an object in place at its second argument when it is not NULL and returns it; the game moves the pointer to r0 before saving it, as a C++ placement new of a class with that constructor would, and the class is not declared"
+24,006013bc,FUN_006013bc,near_miss,2,"constructs an object in place at its second argument when it is not NULL and returns it; the game moves the pointer to r0 before saving it, as a C++ placement new of a class with that constructor would, and the class is not declared"
+24,006013d4,FUN_006013d4,near_miss,2,"constructs an object in place at its second argument when it is not NULL and returns it; the game moves the pointer to r0 before saving it, as a C++ placement new of a class with that constructor would, and the class is not declared"
+24,006013ec,FUN_006013ec,near_miss,2,"constructs an object in place at its second argument when it is not NULL and returns it; the game moves the pointer to r0 before saving it, as a C++ placement new of a class with that constructor would, and the class is not declared"
+24,00601404,FUN_00601404,near_miss,2,"constructs an object in place at its second argument when it is not NULL and returns it; the game moves the pointer to r0 before saving it, as a C++ placement new of a class with that constructor would, and the class is not declared"
+24,00601480,FUN_00601480,near_miss,2,"constructs an object in place at its second argument when it is not NULL and returns it; the game moves the pointer to r0 before saving it, as a C++ placement new of a class with that constructor would, and the class is not declared"
+24,00601498,FUN_00601498,near_miss,2,"constructs an object in place at its second argument when it is not NULL and returns it; the game moves the pointer to r0 before saving it, as a C++ placement new of a class with that constructor would, and the class is not declared"
+24,006014c8,FUN_006014c8,near_miss,2,"constructs an object in place at its second argument when it is not NULL and returns it; the game moves the pointer to r0 before saving it, as a C++ placement new of a class with that constructor would, and the class is not declared"
+24,006014e0,FUN_006014e0,near_miss,2,"constructs an object in place at its second argument when it is not NULL and returns it; the game moves the pointer to r0 before saving it, as a C++ placement new of a class with that constructor would, and the class is not declared"
+24,006014f8,FUN_006014f8,near_miss,2,"constructs an object in place at its second argument when it is not NULL and returns it; the game moves the pointer to r0 before saving it, as a C++ placement new of a class with that constructor would, and the class is not declared"
+24,00601528,FUN_00601528,near_miss,2,"constructs an object in place at its second argument when it is not NULL and returns it; the game moves the pointer to r0 before saving it, as a C++ placement new of a class with that constructor would, and the class is not declared"
+24,00601574,FUN_00601574,near_miss,2,"constructs an object in place at its second argument when it is not NULL and returns it; the game moves the pointer to r0 before saving it, as a C++ placement new of a class with that constructor would, and the class is not declared"
+24,0060158c,FUN_0060158c,near_miss,2,"constructs an object in place at its second argument when it is not NULL and returns it; the game moves the pointer to r0 before saving it, as a C++ placement new of a class with that constructor would, and the class is not declared"
+24,006015bc,FUN_006015bc,near_miss,2,"constructs an object in place at its second argument when it is not NULL and returns it; the game moves the pointer to r0 before saving it, as a C++ placement new of a class with that constructor would, and the class is not declared"
+24,006015d4,FUN_006015d4,near_miss,2,"constructs an object in place at its second argument when it is not NULL and returns it; the game moves the pointer to r0 before saving it, as a C++ placement new of a class with that constructor would, and the class is not declared"
+24,00601604,FUN_00601604,near_miss,2,"constructs an object in place at its second argument when it is not NULL and returns it; the game moves the pointer to r0 before saving it, as a C++ placement new of a class with that constructor would, and the class is not declared"
+24,0060161c,FUN_0060161c,near_miss,2,"constructs an object in place at its second argument when it is not NULL and returns it; the game moves the pointer to r0 before saving it, as a C++ placement new of a class with that constructor would, and the class is not declared"
+24,0060164c,FUN_0060164c,near_miss,2,"constructs an object in place at its second argument when it is not NULL and returns it; the game moves the pointer to r0 before saving it, as a C++ placement new of a class with that constructor would, and the class is not declared"
+24,003d3484,FUN_003d3484,match,0,"draws the skeleton at +0x1F8 with the actor's matrix, with FUN_003630c0 for each limb before; in src/game/unsorted/skeleton_draws_at_model_matrix.cpp"
+24,003d3cb4,FUN_003d3cb4,match,0,"draws the skeleton at +0x1FC with the actor's matrix, with FUN_004ba690 for each limb after; in src/game/unsorted/skeleton_draws_at_model_matrix.cpp"
+24,00480be4,FUN_00480be4,match,0,"draws the skeleton at +0x1FC with the actor's matrix, with FUN_004305ac for each limb before; in src/game/unsorted/skeleton_draws_at_model_matrix.cpp"
+24,004b6384,FUN_004b6384,match,0,"draws the skeleton at +0x1F8 with the actor's matrix, with FUN_00477e20 for each limb before; in src/game/unsorted/skeleton_draws_at_model_matrix.cpp"
+24,004e2980,FUN_004e2980,match,0,"draws the skeleton at +0x1FC with the actor's matrix, with FUN_004d1748 for each limb before; in src/game/unsorted/skeleton_draws_at_model_matrix.cpp"
+24,00360aa0,FUN_00360aa0,match,0,"draws the skeleton at +0x258 with the actor's matrix, FUN_002eff14 for each limb before and FUN_002bc78c after; in src/game/unsorted/skeleton_draws_at_model_matrix.cpp"
+24,00362a54,FUN_00362a54,match,0,"draws the skeleton at +0x250 with the actor's matrix, FUN_002f0404 for each limb before and FUN_002bcca8 after; in src/game/unsorted/skeleton_draws_at_model_matrix.cpp"
+24,0036b380,FUN_0036b380,match,0,"draws the skeleton at +0x200 with the actor's matrix, FUN_005361dc for each limb before and FUN_00534bc4 after; in src/game/unsorted/skeleton_draws_at_model_matrix.cpp"
+24,003a69bc,FUN_003a69bc,match,0,"draws the skeleton at +0x250 with the actor's matrix, FUN_002f0b68 for each limb before and FUN_002bd384 after; in src/game/unsorted/skeleton_draws_at_model_matrix.cpp"
+24,003cd448,FUN_003cd448,match,0,"draws the skeleton at +0x250 with the actor's matrix, FUN_002ef3e8 for each limb before and FUN_002bbb00 after; in src/game/unsorted/skeleton_draws_at_model_matrix.cpp"
+24,003d56d0,FUN_003d56d0,match,0,"draws the skeleton at +0x1F8 with the actor's matrix, FUN_002f0bec for each limb before and FUN_002bd454 after; in src/game/unsorted/skeleton_draws_at_model_matrix.cpp"
+24,003fdf34,FUN_003fdf34,match,0,"draws the skeleton at +0x1F8 with the actor's matrix, FUN_0026b50c for each limb before and FUN_002bcb28 after; in src/game/unsorted/skeleton_draws_at_model_matrix.cpp"
+24,004213e8,FUN_004213e8,match,0,"draws the skeleton at +0x1F8 with the actor's matrix, FUN_003cb3b4 for each limb before and FUN_004215bc after; in src/game/unsorted/skeleton_draws_at_model_matrix.cpp"
+24,0042440c,FUN_0042440c,match,0,"draws the skeleton at +0x1FC with the actor's matrix, FUN_003f9064 for each limb before and FUN_003f924c after; in src/game/unsorted/skeleton_draws_at_model_matrix.cpp"
+24,00427c54,FUN_00427c54,match,0,"draws the skeleton at +0x1F8 with the actor's matrix, FUN_003cf534 for each limb before and FUN_003fbff4 after; in src/game/unsorted/skeleton_draws_at_model_matrix.cpp"
+24,0047f5c0,FUN_0047f5c0,match,0,"draws the skeleton at +0x250 with the actor's matrix, FUN_002f0084 for each limb before and FUN_002bca38 after; in src/game/unsorted/skeleton_draws_at_model_matrix.cpp"
+24,004cce04,FUN_004cce04,match,0,"draws the skeleton at +0x1F8 with the actor's matrix, FUN_004a5344 for each limb before and FUN_004bbdc8 after; in src/game/unsorted/skeleton_draws_at_model_matrix.cpp"
+24,004dfb34,FUN_004dfb34,match,0,"draws the skeleton at +0x1F8 with the actor's matrix, FUN_002f0150 for each limb before and FUN_002bca3c after; in src/game/unsorted/skeleton_draws_at_model_matrix.cpp"
+24,004e29b0,FUN_004e29b0,match,0,"draws the skeleton at +0x1FC with the actor's matrix, FUN_004d1784 for each limb before and FUN_004c3180 after; in src/game/unsorted/skeleton_draws_at_model_matrix.cpp"
+24,00360ef0,FUN_00360ef0,match,0,"draws the skeleton at +0x1FC with the actor's matrix, with FUN_00247624 for each limb after; in src/game/unsorted/skeleton_draws_at_model_matrix.cpp"
+24,00397298,FUN_00397298,match,0,"draws the skeleton at +0x1FC with the actor's matrix, with FUN_0043f670 for each limb after; in src/game/unsorted/skeleton_draws_at_model_matrix.cpp"
+24,003cf0a4,FUN_003cf0a4,match,0,"draws the skeleton at +0x20C with the actor's matrix, with FUN_0024ae74 for each limb before; in src/game/unsorted/skeleton_draws_at_model_matrix.cpp"
+24,00397eac,EnDrs_Draw,near_miss,0,"MM3D's: draws the skeleton with the actor's matrix, with FUN_00532d60 for each limb after; matches, but its name needs evidence in its own file, and the Init that sets it is in another"
+24,00424d18,EnElforg_Draw,near_miss,0,"MM3D's: draws the skeleton with the actor's matrix, with FUN_00247c7c for each limb after; matches, but its name needs evidence in its own file, and the Init that sets it is in another"
+24,004dadd0,EnSyatekiCrow_Draw,near_miss,0,"MM3D's: draws the skeleton with the actor's matrix, FUN_004c28a0 for each limb before and FUN_004c2978 after; matches, but its name needs evidence in its own file, and the Init that sets it is in another"
+24,0042762c,FUN_0042762c,match,0,"calls FUN_002a2a28 with itself, its second argument, the skeleton at +0x1FC, 0x2C0CF0, FUN_00412480 and 1; in src/game/unsorted/skeleton_call_2a2a28.cpp"
+24,0014ee28,FUN_0014ee28,match,0,"calls FUN_00167c8c on +0xCB1C and FUN_001421c8 on +0xCAC0, then FUN_0014ee5c with 1 and with 0; in src/game/unsorted/two_calls_14ee5c.cpp"
+24,00191824,FUN_00191824,match,0,frees the buffers at +4 and +8 into the heap at DAT_0072f7f0 and clears both pointers; in src/game/unsorted/free_buffers_4_8_heap.cpp
+24,001c119c,FUN_001c119c,match,0,"calls FUN_001cac24 with the five words at +0x14 of D_007C0F78, then sets the byte at +3 of D_006B0840 to 5; in src/game/unsorted/call_1cac24_set_6b0840.cpp"
+24,004e8160,FUN_004e8160,match,0,"calls FUN_0017de20 with 1 and FUN_0017deac with 0x202, 0 and 255 on the object at +0x17C of its second argument, and returns 1; in src/game/unsorted/text_box_calls_17de20.cpp"
+24,00136bec,FUN_00136bec,match,0,calls FUN_00148e8c with the word at +0x9C of D_007B2700 and its five arguments; in src/game/unsorted/call_148e8c_with_global.cpp
+24,0015e814,FUN_0015e814,match,0,"stores FUN_001720e8 and FUN_00174264 at +0x104 and +0x108, calls FUN_0015e728, then FUN_00160b9c with +0x358, and sets the byte at +0x13C to 2; in src/game/unsorted/set_funcs_104_108.cpp"
+24,001f45dc,FUN_001f45dc,match,0,"fills the four function words of D_006919AC with FUN_001f5c78, FUN_001f6fdc, FUN_001f9c70 and FUN_001f8e28, then calls the first with its two arguments; in src/game/unsorted/fill_6919ac_funcs.cpp"
+24,0023d4e0,FUN_0023d4e0,match,0,"calls slots 15, 3 and 14 of the object at +8; in src/game/unsorted/virtual_slots_15_3_14.cpp"
+24,00503534,FUN_00503534,match,0,"copies its second argument, as many bytes as its first, to the address FUN_00146190 and FUN_001807d8 give for D_00687DDC; in src/game/unsorted/memcpy_to_687ddc_offset.cpp"
+24,0020343c,FUN_0020343c,match,0,"calls FUN_0020bea8, FUN_00211734 and FUN_001dd0e0 (with 92) with itself and the word at +0x20DC, and returns 1; in src/game/unsorted/three_calls_with_20dc.cpp"
+24,005e6818,FUN_005e6818,match,0,"calls FUN_005ecc3c with itself, the halfwords at +0xD4 and +0xD6 and the signed bytes at +0xD8 to +0xDB, +0xD2 and +0xD3; in src/game/unsorted/call_5ecc3c_with_bytes.cpp"
+24,00612778,FUN_00612778,match,0,"transforms a copy of the vector its first argument points to by the matrix in its third, and stores its x and y in its second; in src/game/unsorted/transform_vec_keep_xy.cpp"
+24,004c3660,FUN_004c3660,match,0,calls FUN_004e1938 with its argument when it is not NULL; in src/game/unsorted/conditional_tail_calls.cpp
+24,001c0390,FUN_001c0390,match,0,"stores its second argument at +0xC4 and, when it is not 0, calls FUN_00130c2c with both; in src/game/unsorted/conditional_tail_calls.cpp"
+24,001da138,FUN_001da138,match,0,calls FUN_001dccc4 when the byte at +0xD is 0; in src/game/unsorted/conditional_tail_calls.cpp
+24,00491be4,FUN_00491be4,match,0,calls FUN_00491bf8 when the byte at +0xEA0 is set; in src/game/unsorted/conditional_tail_calls.cpp
+24,004a7014,FUN_004a7014,match,0,calls FUN_004fa744 when the byte at +0x28C is set; in src/game/unsorted/conditional_tail_calls.cpp
+24,0050301c,FUN_0050301c,match,0,calls FUN_00503030 when the word at +0x254 is 0; in src/game/unsorted/conditional_tail_calls.cpp
+24,004d28f0,FUN_004d28f0,match,0,calls FUN_0041505c when the byte at +0xBB of the object at +0xBD0 is 0; in src/game/unsorted/conditional_tail_calls.cpp
+24,005ef2a4,FUN_005ef2a4,match,0,calls FUN_005dfd24 on its first word when the byte at +4 is set; in src/game/unsorted/conditional_tail_calls.cpp
+24,005ef304,FUN_005ef304,match,0,calls FUN_005dfddc with its first word and its argument when the byte at +4 is set; in src/game/unsorted/conditional_tail_calls.cpp
+24,001ccdc4,FUN_001ccdc4,match,0,"stores the message mode in the window unless it is MSGMODE_TEXT_CLOSING, when it closes the window with FUN_001d1800 instead; in src/game/unsorted/message_window_set_mode.cpp"

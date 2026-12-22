@@ -208,7 +208,8 @@ typedef struct MessageWindow {
     /* 0x3DC */ s32 msgLength; // mm's msgCtx.msgLength, read as a word (func_8096B174)
     /* 0x3E0 */ char unk_3E0[0x14];
     /* 0x3F4 */ s32 textId; // MessageWindow_SetText's id (it stores a word): mm's msgCtx.currentTextId
-    /* 0x3F8 */ char unk_3F8[0x38];
+    /* 0x3F8 */ char unk_3F8[0x34];
+    /* 0x42C */ s32 msgMode;     // FUN_001ccdc4 stores it unless it is MSGMODE_TEXT_CLOSING
     /* 0x430 */ s32 choiceIndex; // mm's msgCtx.choiceIndex; MessageWindow_SetText stores a word
     /* 0x434 */ char unk_434[0x7];
     /* 0x43B */ u8 unk_43B; // Message_CloseTextbox plays its sound only when it is set
