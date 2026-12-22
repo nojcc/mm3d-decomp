@@ -8529,3 +8529,103 @@ run,address,name,outcome,words_off,reason
 24,005fb550,FUN_005fb550,match,0,"calls FUN_005fb3ac, then returns +0x280 of its argument; in src/game/unsorted/call_5fb3ac_return_280.cpp"
 24,001c164c,FUN_001c164c,match,0,"hands its argument to FUN_001934a4, then FUN_001c1664 with the result and the argument; in src/game/unsorted/call_1934a4_then_1c1664.cpp"
 24,0052b9f0,FUN_0052b9f0,match,0,"turns the shape's yaw towards the world yaw, by a third at most 0x2AA8 a step; in src/game/unsorted/approach_shape_yaw.cpp"
+24,005f387c,FUN_005f387c,near_miss,,"hides the widget at +0x8C of the object at +0x190 through UiWidget_SetVisible, which is static in item_icon.cpp"
+24,00614724,FUN_00614724,skipped,,compiler-made thunk: adjusts this to a base class and calls its method with the caller's arguments
+24,00615134,FUN_00615134,skipped,,compiler-made thunk: adjusts this to a base class and calls its method with the caller's arguments
+24,0061529c,FUN_0061529c,skipped,,compiler-made thunk: adjusts this to a base class and calls its method with the caller's arguments
+24,00615894,FUN_00615894,skipped,,compiler-made thunk: adjusts this to a base class and calls its method with the caller's arguments
+24,0061ce64,FUN_0061ce64,near_miss,,"table row: a data word follows the call, so the row is not one function"
+24,00130c80,FUN_00130c80,near_miss,,a constructor: runs FUN_00140338 on itself and stores the vtable 0x63B148; the classes are not declared
+24,005c5f98,FUN_005c5f98,near_miss,,a constructor: stores the vtable 0x63AC50 and runs UiWidget_Ctor on the member at +4; the classes are not declared
+24,00618eac,FUN_00618eac,near_miss,,"destination argument first: the game loads the first argument (a global) into r0 before the others, armcc after"
+24,00162278,FUN_00162278,near_miss,,"destination argument first: the game loads the first argument (a global) into r0 before the others, armcc after"
+24,005c71b8,FUN_005c71b8,near_miss,,"destination argument first: the game loads the first argument (a global) into r0 before the others, armcc after"
+24,00137e78,FUN_00137e78,near_miss,5,"calls FUN_00125a14 with its arguments, then FUN_00137e98 with +0x18 and its second; register order: the game keeps the second argument in r4 and self in r5"
+24,001d5348,FUN_001d5348,near_miss,,"destroys an array of class objects through the runtime's array destructor (0x10039C), as armcc does for a member array; the class is not declared"
+24,001f2674,FUN_001f2674,near_miss,,"destroys an array of class objects through the runtime's array destructor (0x10039C), as armcc does for a member array; the class is not declared"
+24,005a1d5c,FUN_005a1d5c,near_miss,,"destroys an array of class objects through the runtime's array destructor (0x10039C), as armcc does for a member array; the class is not declared"
+24,0061a410,FUN_0061a410,skipped,,compiler-made: clears a static object and registers its destructor with __aeabi_atexit
+24,0061a8bc,FUN_0061a8bc,skipped,,compiler-made: clears a static object and registers its destructor with __aeabi_atexit
+24,00193670,FUN_00193670,near_miss,0,table row: a mid-function NOP joins two functions in one row
+24,0032659c,FUN_0032659c,near_miss,,"frees the skeleton at +0x1FC, then calls slot 6 of the object embedded at +0x630 through its vtable; armcc calls an embedded object's method directly"
+24,00607b20,FUN_00607b20,near_miss,,a base-class method: calls a virtual of the object at +0x30 and hands the result to the next function with this moved back 4 bytes; the classes are not declared
+24,00607bf0,FUN_00607bf0,near_miss,,a base-class method: calls a virtual of the object at +0x30 and hands the result to the next function with this moved back 4 bytes; the classes are not declared
+24,00607f48,FUN_00607f48,near_miss,,a base-class method: calls a virtual of the object at +0x30 and hands the result to the next function with this moved back 4 bytes; the classes are not declared
+24,003f9584,FUN_003f9584,near_miss,4,"runs the function at +0x204, then turns the shape's yaw by 0x444 and copies it to the world yaw; the game does the sum in r1, armcc in r0"
+24,00165a3c,FUN_00165a3c,near_miss,3,calls FUN_0016bc8c and FUN_0016bcc8 on +0x38 and returns 0x38 bytes before the second's result; the game adds 0x38 before the push
+24,00192c18,FUN_00192c18,near_miss,6,stores its third argument 12 bytes before its second inside the critical section at +0x58; register order differs
+24,00160a90,FUN_00160a90,near_miss,7,"calls FUN_00175c74 with its third argument, +0x86B0 of it, 0 and its first two; argument set-up order differs"
+24,005eae88,FUN_005eae88,near_miss,9,stores its third argument at +4 and FUN_0016722c's result for its second and third at +0x20; the game keeps the third in r5 and stores through +4 with writeback
+24,0043e1a8,FUN_0043e1a8,near_miss,10,"calls FUN_001d2ec8 with the byte at +0x392 of its second argument cleared, then restores it; the game restores it through +0x370, as an inlined accessor would"
+24,00608240,FUN_00608240,near_miss,,a base-class method: calls a virtual of the object at +0x30 and hands the result to the next function with this moved back 4 bytes; the classes are not declared
+24,00617d44,FUN_00617d44,near_miss,,a base-class method: calls a virtual of the object at +0x30 and hands the result to the next function with this moved back 4 bytes; the classes are not declared
+24,00617da8,FUN_00617da8,near_miss,,a base-class method: calls a virtual of the object at +0x30 and hands the result to the next function with this moved back 4 bytes; the classes are not declared
+24,00617dd0,FUN_00617dd0,near_miss,,a base-class method: calls a virtual of the object at +0x30 and hands the result to the next function with this moved back 4 bytes; the classes are not declared
+24,00617e6c,FUN_00617e6c,near_miss,,a base-class method: calls a virtual of the object at +0x30 and hands the result to the next function with this moved back 4 bytes; the classes are not declared
+24,00618104,FUN_00618104,near_miss,,a base-class method: calls a virtual of the object at +0x30 and hands the result to the next function with this moved back 4 bytes; the classes are not declared
+24,0061812c,FUN_0061812c,near_miss,,a base-class method: calls a virtual of the object at +0x30 and hands the result to the next function with this moved back 4 bytes; the classes are not declared
+24,00618154,FUN_00618154,near_miss,,a base-class method: calls a virtual of the object at +0x30 and hands the result to the next function with this moved back 4 bytes; the classes are not declared
+24,006181b8,FUN_006181b8,near_miss,,a base-class method: calls a virtual of the object at +0x30 and hands the result to the next function with this moved back 4 bytes; the classes are not declared
+24,006181e0,FUN_006181e0,near_miss,,a base-class method: calls a virtual of the object at +0x30 and hands the result to the next function with this moved back 4 bytes; the classes are not declared
+24,00618208,FUN_00618208,near_miss,,a base-class method: calls a virtual of the object at +0x30 and hands the result to the next function with this moved back 4 bytes; the classes are not declared
+24,0061827c,FUN_0061827c,near_miss,,a base-class method: calls a virtual of the object at +0x30 and hands the result to the next function with this moved back 4 bytes; the classes are not declared
+24,006182a4,FUN_006182a4,near_miss,,a base-class method: calls a virtual of the object at +0x30 and hands the result to the next function with this moved back 4 bytes; the classes are not declared
+24,006189ac,FUN_006189ac,skipped,,compiler-made: constructs a static object and registers its destructor with __aeabi_atexit
+24,00618a48,FUN_00618a48,skipped,,compiler-made: constructs a static object and registers its destructor with __aeabi_atexit
+24,00618b90,FUN_00618b90,skipped,,compiler-made: constructs a static object and registers its destructor with __aeabi_atexit
+24,00618df4,FUN_00618df4,skipped,,compiler-made: constructs a static object and registers its destructor with __aeabi_atexit
+24,006197d8,FUN_006197d8,skipped,,compiler-made: constructs a static object and registers its destructor with __aeabi_atexit
+24,00619800,FUN_00619800,skipped,,compiler-made: constructs a static object and registers its destructor with __aeabi_atexit
+24,0061a918,FUN_0061a918,skipped,,compiler-made: constructs a static object and registers its destructor with __aeabi_atexit
+24,0061aa00,FUN_0061aa00,skipped,,compiler-made: constructs a static object and registers its destructor with __aeabi_atexit
+24,0061af3c,FUN_0061af3c,skipped,,compiler-made: constructs a static object and registers its destructor with __aeabi_atexit
+24,0061b6e8,FUN_0061b6e8,skipped,,compiler-made: constructs a static object and registers its destructor with __aeabi_atexit
+24,00113174,FUN_00113174,near_miss,2,"stores its argument at +0x10 of D_006A3EE8 and sends it through FUN_00121248; matches only with the local assigned after the store, not initialized"
+24,00105b14,FUN_00105b14,near_miss,3,"calls FUN_0010f5d0 and FUN_0010894c with D_007B2DC4 and its argument; the game loads +8 before moving the argument, armcc after"
+24,0050b2dc,FUN_0050b2dc,near_miss,7,"copies the 8 bytes at +8 of FUN_00219b44's object to +0x38 of D_0068D300 and sets its first byte; the game copies with ldm and strd, armcc with ldm and stm"
+24,005bbdd4,FUN_005bbdd4,near_miss,,"a constructor: stores two vtables of 0x63A570, runs FUN_00603030 on the member at +0x64 and clears a byte; the classes are not declared"
+24,00617f74,FUN_00617f74,near_miss,,a base-class method: calls a virtual of the object at +0x30 and hands the result to the next function with this moved back 4 bytes; the classes are not declared
+24,00617fa0,FUN_00617fa0,near_miss,,a base-class method: calls a virtual of the object at +0x30 and hands the result to the next function with this moved back 4 bytes; the classes are not declared
+24,00617fcc,FUN_00617fcc,near_miss,,a base-class method: calls a virtual of the object at +0x30 and hands the result to the next function with this moved back 4 bytes; the classes are not declared
+24,00617ff8,FUN_00617ff8,near_miss,,a base-class method: calls a virtual of the object at +0x30 and hands the result to the next function with this moved back 4 bytes; the classes are not declared
+24,0016bc98,FUN_0016bc98,near_miss,,"calls FUN_0016bc8c and FUN_0016bcc8 on +0xB4 and again on 0xB4 bytes before the result; the same shape as 0x165A3C, whose add order armcc does not give"
+24,00157270,FUN_00157270,near_miss,13,"writes an id and a header to the command block at +8 of its object and hands the object and the block's data to FUN_00167498; the game reloads the object after the stores and uses stm, armcc keeps it and uses strd"
+24,00167a54,FUN_00167a54,near_miss,13,"writes an id and a header to the command block at +8 of its object and hands the object and the block's data to FUN_00167498; the game reloads the object after the stores and uses stm, armcc keeps it and uses strd"
+24,0012fc2c,FUN_0012fc2c,near_miss,9,sends request 7 with its argument through FUN_0013f59c; argument set-up order differs
+24,0012fe90,FUN_0012fe90,near_miss,11,"sends request 4 with no data through FUN_0013f59c; the game builds the zeros from r1, armcc from r0"
+24,001547a8,FUN_001547a8,near_miss,4,calls FUN_00164f4c between FUN_0013f6f4 and FUN_0013f74c; register order: the game keeps the first argument in r4 and the second in r5
+24,0041a9d4,FUN_0041a9d4,near_miss,6,"runs the function at +0x2D8, then copies the vector at +0x2AC to +0x2B8 through core registers; the game copies through r1, armcc through r0"
+24,001b5c88,FUN_001b5c88,near_miss,7,"stores D_0063B4F8 in FUN_001b5740's object and clears its words at +0x48 and +0x4C; the game stores the vtable with writeback to +0x48, as an inlined member constructor would"
+24,00398120,FUN_00398120,near_miss,6,"runs the function at +0x5F8, then sets the shape's yaw from +0x5E4 and counts +0x5E6 up; the game uses r1 for the base, armcc r0"
+24,00177b84,FUN_00177b84,near_miss,12,stores its first two arguments at +4 and +8 of its third and calls FUN_001d4614; argument set-up order differs
+24,00360ef0,FUN_00360ef0,near_miss,5,"draws the skeleton with the actor's matrix through SkelAnime_DrawOpa, passing the actor and the play state; the game builds the zero argument in r1 first and copies it, armcc loads it straight into place"
+24,00397298,FUN_00397298,near_miss,5,"draws the skeleton with the actor's matrix through SkelAnime_DrawOpa, passing the actor and the play state; the game builds the zero argument in r1 first and copies it, armcc loads it straight into place"
+24,00397eac,EnDrs_Draw,near_miss,5,"draws the skeleton with the actor's matrix through SkelAnime_DrawOpa, passing the actor and the play state; the game builds the zero argument in r1 first and copies it, armcc loads it straight into place"
+24,003cf0a4,FUN_003cf0a4,near_miss,5,"draws the skeleton with the actor's matrix through SkelAnime_DrawOpa, passing the actor and the play state; the game builds the zero argument in r1 first and copies it, armcc loads it straight into place"
+24,005d6be0,FUN_005d6be0,match,0,unregisters its argument from the guarded static object FUN_0019405c returns; in src/game/unsorted/unregister_guarded_static.cpp
+24,001082e4,FUN_001082e4,match,0,"calls FUN_001081d4, FUN_00108314, FUN_001082d0, FUN_001082bc and FUN_00108300; in src/game/unsorted/call_five_1081d4_chain.cpp"
+24,001939f4,FUN_001939f4,match,0,hands its first three arguments and the rest as a va_list to FUN_001bdfc4; in src/game/unsorted/va_list_forward_1bdfc4.cpp
+24,001ccd88,FUN_001ccd88,match,0,"hands +0x84 to FUN_001b4dd4 with what FUN_001ccd24 returns for it, and returns its argument; in src/game/unsorted/b4dd4_with_ccd24.cpp"
+24,001f5684,FUN_001f5684,match,0,"hands the matrix its second argument points to and the one its first does to FUN_001e0064, and returns 0; in src/game/unsorted/matrix_pair_e0064.cpp"
+24,002041bc,FUN_002041bc,match,0,"frees the skeleton at +0x1F8, then the model at +0x298; in src/game/unsorted/free_skel_1f8_model_298.cpp"
+24,0023ffd0,FUN_0023ffd0,match,0,"calls FUN_001d2ec8 with its two arguments swapped, FUN_002312e8 and 1; in src/game/unsorted/d2ec8_swapped_args.cpp"
+24,00329004,FUN_00329004,match,0,"calls FUN_00370a8c on the skeleton at +0x250, then frees it; in src/game/unsorted/free_skel_250_after_370a8c.cpp"
+24,005fbe68,FUN_005fbe68,match,0,calls slot 6 of the object FUN_001b87fc gives for the word at +0x43C; in src/game/unsorted/slot6_of_b87fc_object.cpp
+24,0011e700,FUN_0011e700,match,0,"calls FUN_0013540c on the message manager with DAT_0072f7f0 and 1, and returns 3; in src/game/unsorted/message_manager_call_3.cpp"
+24,00126100,FUN_00126100,match,0,"calls FUN_0013470c with +8, the words at +0x1C and +0x20, itself and its argument; in src/game/unsorted/call_13470c_with_fields.cpp"
+24,00134fe0,FUN_00134fe0,match,0,calls FUN_00137e98 on +0xC44 and sets the byte at +0xD49; in src/game/unsorted/byte_d49_after_137e98.cpp
+24,00141408,FUN_00141408,match,0,stores D_0063BE00 in the first word of FUN_001563c0's object and clears its byte at +0x18C; in src/game/unsorted/vtable_store_after_base.cpp
+24,00223d74,FUN_00223d74,match,0,stores D_0063A4D8 in the first word of FUN_0022904c's object and clears its words at +0x8C to +0x94 and +0x9C; in src/game/unsorted/vtable_store_after_base.cpp
+24,00151ce4,FUN_00151ce4,match,0,frees its second argument into the list at +0x18 of the heap and counts the heap's allocations down; in src/game/unsorted/heap_list_free_count.cpp
+24,0014e9f0,FUN_0014e9f0,match,0,calls FUN_0016239c on the heap at D_0079C874 and clears the byte at D_006890E0; in src/game/unsorted/heap_9c874_clear_90e0.cpp
+24,001669f0,FUN_001669f0,match,0,"calls FUN_00156158 on itself, FUN_00164f98 on its first word with 3, and FUN_00166a14 on itself; in src/game/unsorted/call_chain_156158.cpp"
+24,001c5ba0,FUN_001c5ba0,match,0,"calls FUN_001cd704 with its first three arguments, 0, 0 and its fourth; in src/game/unsorted/cd704_with_zeros.cpp"
+24,00107228,FUN_00107228,match,0,"calls FUN_00116630 on D_00729000 with +0x28 and 0, then Input_ReadTouch on itself; in src/game/unsorted/input_touch_after_116630.cpp"
+24,00107e50,FUN_00107e50,match,0,calls FUN_00112ff0 with its three arguments and a zeroed 12-byte block; in src/game/unsorted/zeroed_block_to_112ff0.cpp
+24,002a3120,MainScreen_DrawMinimap,match,0,draws the minimap at the four halfwords of D_006891EC; in src/game/grezzo/main_screen_2.cpp
+24,0059e024,FUN_0059e024,match,0,runs FUN_00593128 on +4 and +0x30 and clears its first byte; returns itself; in src/game/unsorted/run_593128_twice.cpp
+24,0011ee20,FUN_0011ee20,match,0,"calls FUN_001338a8 on the object at +0x148, frees it into the heap at DAT_0072f7f0 and clears the pointer; in src/game/unsorted/free_object_148_heap.cpp"
+24,001986a0,FUN_001986a0,match,0,"hands its first word to FUN_001bb0d0, then points the words at +0, +0xC, +0x14 and +0x18 at +4 and clears +0x1C; in src/game/unsorted/list_head_points_to_self.cpp"
+24,00416ec0,func_80A9CD00,match,0,"func_80A9CD00 (0x416EC0). From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0), commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_Bg_Hakugin_Post/z_bg_hakugin_post.c. As mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's FUN_00169118 call first, which sets bit 13 of entry 0 of FUN_00169074's flags; in src/game/actors/Bg_Hakugin_Post/z_bg_hakugin_post_5.cpp"
+24,001bb118,FUN_001bb118,match,0,"calls FUN_00198708 on itself, stores its second argument in the byte at +0x19 and sets register 185 to 1; in src/game/unsorted/reg_185_after_198708.cpp"
+24,003c2f8c,FUN_003c2f8c,match,0,"calls FUN_001d2ec8 with its arguments, FUN_003ef3a8 and 0, then FUN_0021e194 with them and 155; in src/game/unsorted/d2ec8_then_21e194.cpp"
