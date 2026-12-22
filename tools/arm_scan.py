@@ -88,6 +88,25 @@ def string_words(code, base, start, size):
     return out
 
 
+def block_words(code, base, start, size):
+    """Offsets (from start, in words) of the constants an LDM in [start, start+size) reads through an ADR just
+    before it. armcc copies a local array's initializer that way, from the function's literal pool."""
+    out = set()
+    end = start + size - size % 4
+    for a in range(start, end, 4):
+        t = adr_target(word(code, base, a), a)
+        if t is None or not start <= t < end:
+            continue
+        rn = (word(code, base, a) >> 12) & 0xF
+        for x in range(a + 4, min(a + 4 * 9, end), 4):
+            w = word(code, base, x)
+            if (w >> 28) != 0xF and (w & 0x0FDF0000) == 0x08900000 | (rn << 16):  # LDMIA rn{!}, {...}
+                n = bin(w & 0xFFFF).count("1")
+                out.update(k for k in range((t - start) // 4, (t - start) // 4 + n) if k < size // 4)
+                break
+    return out
+
+
 def vfp_literal(w):
     """VLDR from a PC-relative address (a float or double constant)."""
     return (w >> 28) != 0xF and (w & 0x0F3F0E00) == 0x0D1F0A00

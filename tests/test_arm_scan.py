@@ -65,3 +65,21 @@ def test_code_size_keeps_the_pool_after_an_inline_string():
     )
     assert arm_scan.string_words(code, BASE, BASE, 28) == {4, 5}
     assert arm_scan.code_size(code, BASE, BASE, 28) == 28
+
+
+def test_block_words_are_the_constants_an_ldm_reads():
+    code = image(
+        0xE28F3010,  # add r3, pc, #16 -> 0x100018
+        0xE1A04001,  # mov r4, r1
+        0xE893000F,  # ldm r3, {r0, r1, r2, r3}
+        0xE88D000F,  # stm sp, {r0, r1, r2, r3}
+        0xE8940003,  # ldm r4, {r0, r1}: not through the ADR
+        0xE12FFF1E,  # bx lr
+        0x00020000,
+        0x00000002,
+        0x02000000,
+        0x00000002,
+        0x3F800000,
+    )
+    assert arm_scan.block_words(code, BASE, BASE, 44) == {6, 7, 8, 9}
+    assert arm_scan.block_words(code[:24], BASE, BASE, 24) == set()

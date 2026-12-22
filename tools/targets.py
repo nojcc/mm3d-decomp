@@ -92,7 +92,7 @@ class Targets:
         out += ["\t.arm", "%s:" % name]
         pool = arm_scan.pool_words(self.code, self.base, addr, size)
         strings = arm_scan.string_words(self.code, self.base, addr, size)  # string literals an ADR points at
-        pool |= strings
+        pool |= strings | arm_scan.block_words(self.code, self.base, addr, size)  # a local array's initializer
         end = addr + size
         nxt = self.rows.get(end)
         if (
