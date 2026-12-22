@@ -450,6 +450,7 @@ address,name,unit
 00169cf4,UiLayout_FindAnim,src/game/unsorted/ui_layout
 00169e74,FUN_00169e74,src/game/unsorted/layout_entry_kind
 00169eb8,LayoutManager_FindId,src/game/grezzo/layout_project
+0016a300,FUN_0016a300,src/game/unsorted/value_from_archive_or_file
 0016a388,FUN_0016a388,src/game/unsorted/entry_type_2000
 0016a3f8,FUN_0016a3f8,src/game/unsorted/table_entry_values
 0016ab64,FUN_0016ab64,src/game/unsorted/aligned_count_17be2c
@@ -4706,6 +4707,7 @@ address,name,unit
 005ebe04,FUN_005ebe04,src/game/grezzo/class_0063be00
 005ebe70,FUN_005ebe70,src/game/unsorted/empty_and_const
 005ebe74,FUN_005ebe74,src/game/grezzo/class_0063be00
+005ebf00,FUN_005ebf00,src/game/unsorted/state_bytes_default
 005ec03c,FUN_005ec03c,src/game/unsorted/field_stores
 005ec048,FUN_005ec048,src/game/grezzo/class_0063be8c
 005ec04c,FUN_005ec04c,src/game/grezzo/class_0063be8c
@@ -4728,6 +4730,7 @@ address,name,unit
 005ec754,FUN_005ec754,src/game/grezzo/anim_player_factories
 005ec764,FUN_005ec764,src/game/grezzo/anim_player_factories
 005ec808,FUN_005ec808,src/game/unsorted/size_by_type_1400
+005ec924,FUN_005ec924,src/game/unsorted/index_of_name_6309fc
 005ec9e8,FUN_005ec9e8,src/game/unsorted/empty_and_const
 005edad4,FUN_005edad4,src/game/grezzo/class_0063bfe4
 005ee47c,FUN_005ee47c,src/game/grezzo/class_0063c030
@@ -4754,14 +4757,17 @@ address,name,unit
 005f004c,FUN_005f004c,src/game/grezzo/class_0063c138
 005f0960,FUN_005f0960,src/game/unsorted/byte_2d8_index_below_5
 005f0a78,FUN_005f0a78,src/game/grezzo/class_0063c168
+005f1410,FUN_005f1410,src/game/unsorted/call_v28_of_four
 005f1754,FUN_005f1754,src/game/unsorted/clear_three_ui_anims
 005f17ec,FUN_005f17ec,src/game/unsorted/slot_object_3c
 005f1848,FUN_005f1848,src/game/unsorted/sub_word_c_equals_word
 005f2284,FUN_005f2284,src/game/unsorted/player_anim_from_290
+005f22bc,FUN_005f22bc,src/game/unsorted/cell_holds_own_object
 005f230c,FUN_005f230c,src/game/unsorted/word_c_of_sub_23c
 005f23d8,FUN_005f23d8,src/game/unsorted/adds_and_zero_stores
 005f23e4,FUN_005f23e4,src/game/unsorted/adds_and_zero_stores
 005f23f0,FUN_005f23f0,src/game/unsorted/adds_and_zero_stores
+005f2488,FUN_005f2488,src/game/unsorted/cell_holds_own_object
 005f27bc,FUN_005f27bc,src/game/unsorted/adds_and_zero_stores
 005f2900,FUN_005f2900,src/game/unsorted/fd870_vtable_stores_2
 005f2940,Unk63C168_Dtor,src/game/grezzo/class_0063c168
@@ -4857,6 +4863,7 @@ address,name,unit
 005f9cb4,Unk63C644_Dtor,src/game/grezzo/class_0063c644
 005f9e50,Unk63C674_Dtor,src/game/grezzo/class_0063c674
 005fa544,Unk63C6A4_Dtor,src/game/grezzo/class_0063c6a4
+005fb1c4,FUN_005fb1c4,src/game/unsorted/fd870_objects_with_190
 005fb210,Unk63C6D8_Dtor,src/game/grezzo/class_0063c6d8
 005fb26c,Unk63C70C_vfunc_28,src/game/grezzo/class_0063c70c
 005fb2a0,FUN_005fb2a0,src/game/grezzo/class_0063c70c
@@ -4913,6 +4920,7 @@ address,name,unit
 006020f8,FUN_006020f8,src/game/unsorted/empty_getters_00600000
 006020fc,FUN_006020fc,src/game/unsorted/table_word_returns
 006023c4,Unk63CC7C_Dtor,src/game/grezzo/class_0063cc7c
+006024d8,FUN_006024d8,src/game/unsorted/fd870_objects_with_190
 0060252c,Unk63CCAC_Dtor,src/game/grezzo/class_0063ccac
 006025a4,FUN_006025a4,src/game/grezzo/class_0063ccdc
 00602634,FUN_00602634,src/game/unsorted/byte_8_of_sub_170_zero
@@ -4945,6 +4953,7 @@ address,name,unit
 00604094,FUN_00604094,src/game/unsorted/empty_getters_00600000
 00604098,FUN_00604098,src/game/unsorted/empty_getters_00600000
 006065fc,FUN_006065fc,src/game/unsorted/id_table_byte
+006069f4,FUN_006069f4,src/game/unsorted/text_and_event_flag_131_40
 00606a58,FUN_00606a58,src/game/unsorted/id_table_byte
 00606a7c,FUN_00606a7c,src/game/unsorted/id_table_byte
 00607618,FUN_00607618,src/game/unsorted/empty_getters_00600000
@@ -5197,6 +5206,10 @@ address,name,unit
 00611208,FUN_00611208,src/game/unsorted/entry_idle_170
 00611230,FUN_00611230,src/game/unsorted/near_00611000
 00611308,FUN_00611308,src/game/unsorted/near_00611000
+0061137c,FUN_0061137c,src/game/unsorted/cell_by_entry_kind
+006113d4,FUN_006113d4,src/game/unsorted/cell_by_entry_kind
+0061142c,FUN_0061142c,src/game/unsorted/cell_by_entry_kind
+00611484,FUN_00611484,src/game/unsorted/cell_by_entry_kind
 00611c50,FUN_00611c50,src/game/unsorted/table_flag_get
 00611e78,FUN_00611e78,src/game/grezzo/class_0063c844
 00612004,FUN_00612004,src/game/grezzo/class_0063c864
@@ -5212,6 +5225,7 @@ address,name,unit
 006127ec,FUN_006127ec,src/game/unsorted/empty_and_const
 006128f8,Unk63CFD8_Decode,src/game/grezzo/class_0063cfd8
 0061293c,Unk63CFD8_Encode,src/game/grezzo/class_0063cfd8
+0061295c,FUN_0061295c,src/game/unsorted/script_by_199900
 006129e0,FUN_006129e0,src/game/grezzo/message_elements
 006129fc,FUN_006129fc,src/game/unsorted/empty_and_const
 00612a04,FUN_00612a04,src/game/grezzo/message_elements
@@ -5321,12 +5335,15 @@ address,name,unit
 00614410,FUN_00614410,src/game/unsorted/word_1ac_add
 00614420,FUN_00614420,src/game/unsorted/empty_and_const
 006144d8,FUN_006144d8,src/game/unsorted/empty_and_const
+0061468c,FUN_0061468c,src/game/unsorted/offer_event_to_three
 006150a8,FUN_006150a8,src/game/unsorted/sub_2d4_bit_1
 006150c4,FUN_006150c4,src/game/unsorted/empty_and_const
 006152b4,FUN_006152b4,src/game/grezzo/class_0063a994
+006153c0,FUN_006153c0,src/game/unsorted/take_pressed_button
 006154b4,FUN_006154b4,src/game/unsorted/empty_and_const
 006154b8,FUN_006154b8,src/game/unsorted/empty_and_const
 00615574,FUN_00615574,src/game/unsorted/sfx_mgr_wrappers
+00615728,FUN_00615728,src/game/unsorted/select_button_in_state_4
 006169d0,FUN_006169d0,src/game/unsorted/empty_and_const
 006169d4,FUN_006169d4,src/game/unsorted/empty_and_const
 006169d8,FUN_006169d8,src/game/unsorted/empty_and_const

@@ -9636,3 +9636,51 @@ run,address,name,outcome,words_off,reason
 25,005a1258,FUN_005a1258,match,0,calls its method at +0x50 with each of its two pairs of bytes; in src/game/unsorted/byte_pair_methods.cpp
 25,005a12b0,FUN_005a12b0,match,0,calls its method at +0x54 with each of its two pairs of bytes; in src/game/unsorted/byte_pair_methods.cpp
 25,005eb490,FUN_005eb490,match,0,"adds a vertex: its position, its pair of coordinates and its index; in src/game/unsorted/add_vertex_with_index.cpp"
+25,005eb7d4,FUN_005eb7d4,near_miss,15,the game computes the first index before it loads the table
+25,005ec1d4,FUN_005ec1d4,near_miss,,table row: the row holds more than one function
+25,005f30b0,FUN_005f30b0,near_miss,12,the vtable is in r2 and 0xFFFF is loaded before it is stored
+25,005f58e0,FUN_005f58e0,near_miss,4,"the game copies the value with the test, armcc tests it in place"
+25,005f61e8,FUN_005f61e8,near_miss,4,"the game copies the value with the test, armcc tests it in place"
+25,005fa500,FUN_005fa500,near_miss,4,the vtable is in r3 and the offset 400 in ip; armcc has them the other way round
+25,0060e9a4,FUN_0060e9a4,near_miss,9,"the table's address is in r2 in the game, in r0 in armcc's"
+25,00616afc,FUN_00616afc,near_miss,,the shape of FUN_00616b78: the game keeps the list's new size in a register past the command's constructor
+25,00616b78,FUN_00616b78,near_miss,2,the game keeps the list's new size in a register past the command's constructor; armcc reuses it for the vtable
+25,00616bec,FUN_00616bec,near_miss,,the shape of FUN_00616b78: the game keeps the list's new size in a register past the command's constructor
+25,00616de8,FUN_00616de8,near_miss,,the shape of FUN_00616b78: the game keeps the list's new size in a register past the command's constructor
+25,00616e5c,FUN_00616e5c,near_miss,,the shape of FUN_00616b78: the game keeps the list's new size in a register past the command's constructor
+25,00616f44,FUN_00616f44,near_miss,,the shape of FUN_00616b78: the game keeps the list's new size in a register past the command's constructor
+25,00617038,FUN_00617038,near_miss,,the shape of FUN_00616b78: the game keeps the list's new size in a register past the command's constructor
+25,006170b8,FUN_006170b8,near_miss,,the shape of FUN_00616b78: the game keeps the list's new size in a register past the command's constructor
+25,0061712c,FUN_0061712c,near_miss,,the shape of FUN_00616b78: the game keeps the list's new size in a register past the command's constructor
+25,006171a0,FUN_006171a0,near_miss,,the shape of FUN_00616b78: the game keeps the list's new size in a register past the command's constructor
+25,0061729c,FUN_0061729c,near_miss,,the shape of FUN_00616b78: the game keeps the list's new size in a register past the command's constructor
+25,00617310,FUN_00617310,near_miss,2,the game keeps the list's new size in a register past the command's constructor; armcc reuses it for the vtable
+25,00617384,FUN_00617384,near_miss,,the shape of FUN_00616b78: the game keeps the list's new size in a register past the command's constructor
+25,00617478,FUN_00617478,near_miss,,the shape of FUN_00616b78: the game keeps the list's new size in a register past the command's constructor
+25,006174ec,FUN_006174ec,near_miss,,the shape of FUN_00616b78: the game keeps the list's new size in a register past the command's constructor
+25,00617658,FUN_00617658,near_miss,,the shape of FUN_00616b78: the game keeps the list's new size in a register past the command's constructor
+25,00617860,FUN_00617860,near_miss,,the shape of FUN_00616b78: the game keeps the list's new size in a register past the command's constructor
+25,006178d4,FUN_006178d4,near_miss,,the shape of FUN_00616b78: the game keeps the list's new size in a register past the command's constructor
+25,00617df8,FUN_00617df8,near_miss,,the shape of FUN_00616b78: the game keeps the list's new size in a register past the command's constructor
+25,00618d78,FUN_00618d78,skipped,,static initialiser
+25,00618ee8,FUN_00618ee8,skipped,,static initialiser
+25,006191fc,FUN_006191fc,skipped,,static initialiser
+25,00619828,FUN_00619828,skipped,,static initialiser
+25,0061b6a0,FUN_0061b6a0,skipped,,static initialiser
+25,005ebf00,FUN_005ebf00,match,0,sets its state bytes to their defaults; in src/game/unsorted/state_bytes_default.cpp
+25,005ec924,FUN_005ec924,match,0,"the index of a name in the table at 0x6309FC, 0 when it is not there; in src/game/unsorted/index_of_name_6309fc.cpp"
+25,005f1410,FUN_005f1410,match,0,calls the method at +0x28 of each of its four objects with 0; in src/game/unsorted/call_v28_of_four.cpp
+25,005f22bc,FUN_005f22bc,match,0,whether one of its two cells is on and holds its own object; in src/game/unsorted/cell_holds_own_object.cpp
+25,005f2488,FUN_005f2488,match,0,whether one of its two cells is on and holds its own object; in src/game/unsorted/cell_holds_own_object.cpp
+25,005fb1c4,FUN_005fb1c4,match,0,FUN_005fd870's object with the vtable at 0x63C6D8: clears its fields and sets the halfword at +0x190 to 10; in src/game/unsorted/fd870_objects_with_190.cpp
+25,006024d8,FUN_006024d8,match,0,FUN_005fd870's object with the vtable at 0x63CCAC: clears its 14 words; in src/game/unsorted/fd870_objects_with_190.cpp
+25,006069f4,FUN_006069f4,match,0,starts the text 0x1B8A or 0x1BAE by its argument and the week event flag 131_40; in src/game/unsorted/text_and_event_flag_131_40.cpp
+25,0061137c,FUN_0061137c,match,0,"the cell an entry leads to, by whether its kind is the one asked for; NULL when it leads to none; in src/game/unsorted/cell_by_entry_kind.cpp"
+25,006113d4,FUN_006113d4,match,0,"the cell an entry leads to, by whether its kind is the one asked for; NULL when it leads to none; in src/game/unsorted/cell_by_entry_kind.cpp"
+25,0061142c,FUN_0061142c,match,0,"the cell an entry leads to, by whether its kind is the one asked for; NULL when it leads to none; in src/game/unsorted/cell_by_entry_kind.cpp"
+25,00611484,FUN_00611484,match,0,"the cell an entry leads to, by whether its kind is the one asked for; NULL when it leads to none; in src/game/unsorted/cell_by_entry_kind.cpp"
+25,0061295c,FUN_0061295c,match,0,"the script of the text for what FUN_00199900 returns: 0x6761 for 0 and 1, 0x1401 for 2, 0x6760 for 3, else 0; in src/game/unsorted/script_by_199900.cpp"
+25,0061468c,FUN_0061468c,match,0,"offers an event to its child, to FUN_0060ca2c and to its owner's method at +0x10; returns whether one took it; in src/game/unsorted/offer_event_to_three.cpp"
+25,006153c0,FUN_006153c0,match,0,"takes a pressed button as the current one, letting go of the one before; returns whether it did; in src/game/unsorted/take_pressed_button.cpp"
+25,0016a300,FUN_0016a300,match,0,"the value of an id from its archive in use, or from its file when the archive has none; in src/game/unsorted/value_from_archive_or_file.cpp"
+25,00615728,FUN_00615728,match,0,makes a button the current one when it can be pressed: gives it the state 2 and the one before it the state 0; returns whether it did; in src/game/unsorted/select_button_in_state_4.cpp
