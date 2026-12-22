@@ -1150,6 +1150,7 @@ void FUN_0057389c(struct Unk30CBF8* self, struct PlayState* play);
 struct Unk334D28;
 void FUN_002f77e4(struct Unk334D28* self, struct PlayState* play);
 struct Unk37837C;
+void FUN_0037837c(struct Unk37837C* self, struct PlayState* play);
 void FUN_00411e94(struct Unk37837C* self, struct PlayState* play);
 struct Unk3794B0;
 void FUN_0026fa2c(struct Unk3794B0* self, struct PlayState* play);
@@ -1168,6 +1169,16 @@ void FUN_002c5c54(struct Unk3E8714* self, struct PlayState* play);
 struct Unk345FEC;
 void FUN_00345f2c(struct Unk345FEC* self, struct PlayState* play);
 void FUN_00411fbc(struct Unk345FEC* self, struct PlayState* play);
+struct Unk4196CC;
+void FUN_0027a3c0(struct Unk4196CC* self, struct PlayState* play);
+struct Unk443E5C;
+void FUN_003e8a74(struct Unk443E5C* self, struct PlayState* play);
+void FUN_0046cd90(struct Unk443E5C* self, struct PlayState* play);
+struct Unk491BF8;
+void FUN_00491bf8(struct Unk491BF8* self);
+void FUN_003bf7ac(struct Unk491BF8* self, struct PlayState* play);
+void FUN_004166a0(struct Unk491BF8* self, struct PlayState* play);
+void FUN_004c3180(void* arg0, s32 limbIndex, MtxF* mtx, Actor* self);
 
 #ifdef __cplusplus
 }

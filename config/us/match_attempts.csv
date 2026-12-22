@@ -9899,3 +9899,103 @@ run,address,name,outcome,words_off,reason
 26,003fc758,FUN_003fc758,near_miss,,whole float structs: the game copies them through core registers and reads them back as floats
 26,00400594,FUN_00400594,skipped,,the row starts inside the function before it: it uses r4 and restores d8 without saving them
 26,00403f00,FUN_00403f00,near_miss,9,two floats are stored together in the game and separately here
+26,0040ce5c,FUN_0040ce5c,match,0,a point's signed distance from a collision triangle's plane; in src/game/unsorted/distance_from_triangle_plane.cpp
+26,0040e4cc,FUN_0040e4cc,match,0,"swings the actor's offset by its two angles, each of which turns at its own speed; in src/game/unsorted/offset_turns_by_angles.cpp"
+26,0043d6e4,FUN_0043d6e4,match,0,"moves the actor's offset around a ring by its two angles, each of which turns at its own speed; in src/game/unsorted/offset_turns_by_angles.cpp"
+26,0040e6e4,FUN_0040e6e4,match,0,updates the player's animation and has the player fall at a speed set by a debug value; in src/game/unsorted/player_falls_at_debug_speed.cpp
+26,00411ae4,FUN_00411ae4,match,0,an OverrideLimbDraw: turns limbs 9 and 10 about z; in src/game/unsorted/limbs_9_10_8_rotations.cpp
+26,00458fa4,FUN_00458fa4,match,0,an OverrideLimbDraw: turns limbs 9 and 8 by the head's and the torso's rotation; in src/game/unsorted/limbs_9_10_8_rotations.cpp
+26,00419384,EnZov_ChangeAnim,match,0,plays one of Lulu's 16 animations unless it already loops; in src/game/actors/En_Zov/z_en_zov_4.cpp
+26,004196cc,FUN_004196cc,match,0,"keeps the actor 110 or 170 in front of the player, nearer while the player is on the ground; in src/game/unsorted/stay_110_or_170_from_player.cpp"
+26,0041a374,FUN_0041a374,match,0,has the wolfos run at the player with its howl; in src/game/actors/En_Wf/z_en_wf_3.cpp
+26,0043eec0,func_80A26B74,match,0,"draws the ice block, or its water once that has risen; in src/game/actors/Obj_Iceblock/z_obj_iceblock_4.cpp"
+26,00442db4,FUN_00442db4,match,0,"turns the head to the player and offers to talk, with another message for one mask; in src/game/actors/En_Dt/z_en_dt_3.cpp"
+26,00443e5c,FUN_00443e5c,match,0,"faces the player until the animation ends, then plays animation 5; in src/game/unsorted/next_action_at_animation_end.cpp"
+26,00443ee8,FUN_00443ee8,match,0,changes the actor's action once the animation ends; in src/game/unsorted/next_action_at_animation_end.cpp
+26,004e7aec,FUN_004e7aec,match,0,"once the animation ends, stops the actor for 180 frames with animation 8; in src/game/unsorted/next_action_at_animation_end.cpp"
+26,004eeb08,FUN_004eeb08,match,0,"once the animation ends, plays animation 5; in src/game/unsorted/next_action_at_animation_end.cpp"
+26,0044a760,FUN_0044a760,match,0,puts the actor's target far away in a random direction; in src/game/unsorted/target_far_away_at_random.cpp
+26,00464a3c,FUN_00464a3c,match,0,"gives a vector the length 1 and returns the length it had, 0 for one too short; in src/game/unsorted/normalize_and_length.cpp"
+26,0046c118,FUN_0046c118,match,0,"starts an object's first material animation, looping and stopped, on a model of type 1; in src/game/unsorted/model_type_1_material_animation.cpp"
+26,004763e0,FUN_004763e0,match,0,"while an effect's life is short, steps its scale and fades its alpha, both down to 0 at the least; in src/game/unsorted/effect_shrinks_and_fades.cpp"
+26,0048ea2c,FUN_0048ea2c,match,0,"plays Gorman's animation 14, then 15 and the next action once that reaches its end; in src/game/actors/En_Gm/z_en_gm_3.cpp"
+26,004ad1cc,FUN_004ad1cc,match,0,"plays Gorman's animation 20 with a sound, then 21 and the next action once that reaches its end; in src/game/actors/En_Gm/z_en_gm_3.cpp"
+26,00491bf8,FUN_00491bf8,match,0,"plays animation 5, turns the part at +0xF34 back to rest and waits 200 to 400 frames; in src/game/unsorted/part_f34_to_rest.cpp"
+26,004c4dc4,FUN_004c4dc4,match,0,plays animation 6 and turns the part at +0xF34 back to rest; in src/game/unsorted/part_f34_to_rest.cpp
+26,004920ac,FUN_004920ac,match,0,updates the monkey's and its rope's animations and offers to talk; in src/game/actors/En_Mnk/z_en_mnk_3.cpp
+26,004b0f90,FUN_004b0f90,match,0,"plays one of the monkey's three tied animations, on the monkey and on its rope; in src/game/actors/En_Mnk/z_en_mnk_3.cpp"
+26,004b103c,FUN_004b103c,match,0,"plays one of the monkey's nine hanging animations, on the monkey and on its rope; in src/game/actors/En_Mnk/z_en_mnk_3.cpp"
+26,0049bfb4,FUN_0049bfb4,match,0,"removes the actor once the player is past it on a set week event, and keeps the smallest z of those removed; in src/game/unsorted/kill_when_player_is_past.cpp"
+26,004ac618,FUN_004ac618,match,0,"turns the player to a point and walks there, filling the screen in one kind of room; in src/game/unsorted/player_walks_to_point.cpp"
+26,004ed5d4,FUN_004ed5d4,match,0,has the player walk to a point 180 units ahead; in src/game/unsorted/player_walks_to_point.cpp
+26,004b9d20,FUN_004b9d20,match,0,plays an animation once on a skeleton that it makes the actor's own; in src/game/unsorted/play_animation_on_skeleton.cpp
+26,004c2854,FUN_004c2854,match,0,an actor search's test: keeps the nearest other actor whose parameters end in 3; in src/game/unsorted/nearest_actor_with_params_3.cpp
+26,004c3180,FUN_004c3180,match,0,a PostLimbDraw: puts the actor's focus 20 units along limb 7; in src/game/unsorted/limb_7_focus.cpp
+26,004e15a8,FUN_004e15a8,match,0,scales the actor and its cylinder with the giant's mode and runs its action; in src/game/unsorted/scale_with_giant_mode.cpp
+26,004e7edc,FUN_004e7edc,match,0,whether the player's raised weapon is within a range of a point and not under it; in src/game/unsorted/point_in_weapon_range.cpp
+26,004ebf90,FUN_004ebf90,match,0,whether the part's owner holds another part near this one; counts up while it does; in src/game/unsorted/near_a_held_part.cpp
+26,004ec068,FUN_004ec068,match,0,"like FUN_004ebf90, for a held part of type 17; in src/game/unsorted/near_a_held_part.cpp"
+26,004f6618,FUN_004f6618,match,0,"like FUN_004ebf90, for a held part under 40 high; in src/game/unsorted/near_a_held_part.cpp"
+26,004f690c,FUN_004f690c,match,0,"like FUN_004ebf90, for a held part under 50 high; in src/game/unsorted/near_a_held_part.cpp"
+26,004f3984,EffectSsEnIce_Update,match,0,"slows an ice effect's roll, 2/3 as much a frame as the N64's; in src/game/effects/Effect_Ss_En_Ice/z_eff_ss_en_ice_2.cpp"
+26,004f6b18,FUN_004f6b18,match,0,"where a point of the map is on the screen, at one of two zooms; in src/game/unsorted/map_point_on_screen.cpp"
+26,0050ac74,FUN_0050ac74,match,0,"the map x at the middle of the bottom screen, for the map's width; in src/game/unsorted/map_point_on_screen.cpp"
+26,0050acb8,FUN_0050acb8,match,0,"the map y at the middle of the bottom screen, for the map's height; in src/game/unsorted/map_point_on_screen.cpp"
+26,004fe1a8,FUN_004fe1a8,match,0,"whether two spheres touch, with their overlap and the distance of their centers; in src/game/unsorted/spheres_touch.cpp"
+26,00503628,FUN_00503628,match,0,offers the player item 186 until the player takes it; in src/game/actors/En_Sth/z_en_sth_4.cpp
+26,00411e94,FUN_00411e94,match,0,"repeats the actor's animation while its timer runs, then plays the third and starts to sway; in src/game/unsorted/animation_twice_or_sway.cpp"
+26,00411fbc,FUN_00411fbc,match,0,"plays frames 21 to 36 of the actor's animation again once it ends, and flags that; in src/game/unsorted/animation_frames_21_to_36.cpp"
+26,0040bb38,FUN_0040bb38,near_miss,5,the game multiplies and adds in two instructions where this form makes one
+26,00412090,FUN_00412090,near_miss,24,the game loads its values in another order
+26,00415aa0,FUN_00415aa0,near_miss,8,two registers are exchanged
+26,00416bd8,FUN_00416bd8,near_miss,9,the game keeps a value in a register that this form loads again
+26,00417794,FUN_00417794,near_miss,22,the scaled direction is computed in another order
+26,00417888,FUN_00417888,near_miss,29,the scaled direction is computed in another order
+26,0041b8bc,FUN_0041b8bc,near_miss,23,"the game reads the actor's rotation again after each store, in another order"
+26,00436330,Math3D_CylVsCylOverlap,near_miss,14,the game tests the state in another order
+26,00439ce4,FUN_00439ce4,near_miss,5,the constants are loaded in another order
+26,0043a360,EnOssan_UpdateCursorPos,near_miss,21,the unit vector's parts are computed in another order
+26,0043e200,FUN_0043e200,near_miss,17,the game holds the position's parts in other registers
+26,0043e904,FUN_0043e904,near_miss,11,the stores are made in another order
+26,0043ece4,FUN_0043ece4,near_miss,30,the game computes the model's address once more for each call
+26,00446968,func_809A4744,near_miss,2,the action's address is held in ip in the game
+26,0044ad30,FUN_0044ad30,near_miss,32,"the game reads the actor's rotation again after each store, in another order"
+26,00461cc0,FUN_00461cc0,near_miss,6,two registers are exchanged
+26,0046485c,FUN_0046485c,near_miss,,"a whole float structure is copied with integer instructions, which this compiler setting does not make"
+26,0046c3f8,EnDt_UpdateAppearance,near_miss,13,the two animation tables are reached from one address in the game
+26,0046e92c,FUN_0046e92c,near_miss,8,the table's address is held in another register
+26,00475ebc,FUN_00475ebc,near_miss,13,the scale's constants are loaded in another order
+26,0047b088,FUN_0047b088,near_miss,7,the game keeps the actor's address in another register
+26,00486e40,Math3D_SphVsCylOverlap,near_miss,18,the spheres' fields are loaded in another order
+26,0048a688,EnSob1_UpdateCursorPos,near_miss,25,the unit vector's parts are computed in another order
+26,004945e0,EnSyatekiCrow_SetupWaitForSignal,near_miss,25,the copied words go through another register
+26,0049a264,FUN_0049a264,near_miss,26,the game copies the last arguments through float registers
+26,004a4bf4,FUN_004a4bf4,near_miss,13,the element's address is loaded in another register
+26,004ac0c0,FUN_004ac0c0,near_miss,10,the stores are made in another order
+26,004ac134,FUN_004ac134,near_miss,17,the stores are made in another order
+26,004ac3d4,FUN_004ac3d4,near_miss,36,the player's fields are reached from another base address
+26,004ac978,FUN_004ac978,near_miss,15,the player's fields are reached from another base address
+26,004ada40,FUN_004ada40,near_miss,4,the timer's constant is loaded in another order
+26,004ae7d8,FUN_004ae7d8,near_miss,3,the stored position is reached from another base address
+26,004afb1c,FUN_004afb1c,near_miss,31,the function saves its registers after the first load in the game
+26,004afefc,FUN_004afefc,near_miss,4,the second call's first two arguments are set in the other order
+26,004b4df4,FUN_004b4df4,near_miss,1,one product's operands are exchanged
+26,004b5f34,FUN_004b5f34,near_miss,6,two registers are exchanged
+26,004c4d64,FUN_004c4d64,near_miss,4,the last field's offset is loaded earlier and in another register
+26,004c9cd4,FUN_004c9cd4,near_miss,5,the frame is not extended again after its store in the game
+26,004cde7c,Math3D_SphVsCylOverlapCenterDist,near_miss,23,the fields are held in other float registers
+26,004cf900,FUN_004cf900,near_miss,3,the speed is read unsigned here and the collider's address is kept one instruction earlier
+26,004d1c88,FUN_004d1c88,near_miss,26,the two animation tables are reached from one address in the game
+26,004d30c0,FUN_004d30c0,near_miss,17,two registers are exchanged
+26,004d7380,func_800B12F0,near_miss,23,the game copies the last arguments through float registers
+26,004dfe0c,FUN_004dfe0c,near_miss,8,the constants are loaded in another order
+26,004e22b8,FUN_004e22b8,near_miss,2,the field's offset is loaded in another register
+26,004e5854,FUN_004e5854,near_miss,5,the field is reached from another base address
+26,004ea120,FUN_004ea120,near_miss,3,"the timer is held in one register, not two"
+26,004eed10,FUN_004eed10,near_miss,2,"the end frame is read through the skeleton's address, computed twice"
+26,004f2f14,FUN_004f2f14,near_miss,22,the game copies the last arguments through float registers
+26,004f39d0,FUN_004f39d0,near_miss,5,the scale's constants are held in other registers
+26,00500d8c,FUN_00500d8c,near_miss,14,the game copies the last arguments through float registers
+26,00500f4c,EnBigpo_RevealedFire,near_miss,11,the light's address is computed in another order
+26,00503698,FUN_00503698,near_miss,19,two registers are exchanged
+26,00504e18,FUN_00504e18,near_miss,22,the game copies the last arguments through float registers

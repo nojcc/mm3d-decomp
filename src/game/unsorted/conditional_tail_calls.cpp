@@ -19,10 +19,10 @@ typedef struct Unk1DA138 {
     /* 0xD */ u8 unk_D;
 } Unk1DA138;
 
-typedef struct Unk491BE4 {
+typedef struct Unk491BF8 {
     /* 0x0 */ char unk_0[0xEA0];
     /* 0xEA0 */ u8 unk_EA0;
-} Unk491BE4;
+} Unk491BF8;
 
 typedef struct Unk4A7014 {
     /* 0x0 */ char unk_0[0x28C];
@@ -76,9 +76,7 @@ void FUN_001da138(Unk1DA138* self) {
     }
 }
 
-void FUN_00491bf8(Unk491BE4* self); // 0x491BF8
-
-void FUN_00491be4(Unk491BE4* self) {
+void FUN_00491be4(Unk491BF8* self) {
     if (self->unk_EA0) {
         FUN_00491bf8(self);
     }

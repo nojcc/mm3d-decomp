@@ -322,7 +322,9 @@ typedef struct Player {
     /* 0x11EE2 */ s16 unk_B76;
     /* 0x11EE4 */ f32 unk_B78;
     /* 0x11EE8 */ f32 unk_B7C;
-    /* 0x11EEC */ char unk_11EEC[0xB8];
+    /* 0x11EEC */ char unk_11EEC[0x20];
+    /* 0x11F0C */ Vec3f unk_11F0C; // FUN_004e7edc takes a point's offset from it
+    /* 0x11F18 */ char unk_11F18[0x8C];
     /* 0x11FA4 */ MtxF unk_11FA4;
     /* 0x11FD4 */ MtxF shieldMf;
     /* 0x12004 */ char unk_12004[0x4C];

@@ -9,21 +9,42 @@
 extern "C" {
 #endif
 
+struct EnGm;
+
+typedef s32 (*EnGmMsgScriptCallback)(struct EnGm*, PlayState*); // mm's MsgScriptCallback
+
+// Its unk_ names are mm's, after their offsets there, 0xB0C bytes earlier.
 typedef struct EnGm {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ char unk_1F8[0x4];
     /* 0x1FC */ SkelAnime skelAnime;
-    /* 0x288 */ char unk_288[0x2E6];
+    /* 0x288 */ char unk_288[0x29C];
+    /* 0x524 */ f32 unk_524;
+    /* 0x528 */ char unk_528[0x46];
     /* 0x56E */ s8 objectSlot;
-    /* 0x56F */ char unk_56F[0x945];
+    /* 0x56F */ char unk_56F[0x941];
+    /* 0xEB0 */ u16 unk_3A4;
+    /* 0xEB2 */ char unk_EB2[0x2];
     /* 0xEB4 */ f32 animPlaySpeed;
-    /* 0xEB8 */ char unk_EB8[0x3C];
+    /* 0xEB8 */ char unk_EB8[0x1C];
+    /* 0xED4 */ s16 unk_3C8;
+    /* 0xED6 */ s16 unk_3CA;
+    /* 0xED8 */ s16 unk_3CC;
+    /* 0xEDA */ s16 unk_3CE;
+    /* 0xEDC */ char unk_EDC[0x10];
+    /* 0xEEC */ s16 unk_3E0;
+    /* 0xEEE */ char unk_EEE[0x2];
+    /* 0xEF0 */ EnGmMsgScriptCallback msgScriptCallback;
     /* 0xEF4 */ s32 animIndex;
+    /* 0xEF8 */ char unk_EF8[0x30];
+    /* 0xF28 */ void* unk_F28;
 } EnGm;
 
 extern AnimationInfoS sEnGmAnimationInfo[]; // 0x00677B68, mm's sAnimationInfo
 
 s32 EnGm_ChangeAnim(EnGm* self, PlayState* play, s32 animIndex); // 0x299B24
+s32 FUN_0041294c(EnGm* self, PlayState* play);                   // 0x41294C
+s32 FUN_004ad154(EnGm* self, PlayState* play);                   // 0x4AD154
 
 #ifdef __cplusplus
 }

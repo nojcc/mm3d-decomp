@@ -17,7 +17,9 @@ typedef struct EnMnk {
     /* 0x000 */ Actor actor; // mm's picto.actor
     /* 0x1F8 */ char unk_1F8[0x8];
     /* 0x200 */ SkelAnime skelAnime;
-    /* 0x28C */ char unk_28C[0x9AE];
+    /* 0x28C */ char unk_28C[0x6E8];
+    /* 0x974 */ SkelAnime propSkelAnime;
+    /* 0xA00 */ char unk_A00[0x23A];
     /* 0xC3A */ s16 animIndex;
     /* 0xC3C */ char unk_C3C[0x20];
     /* 0xC5C */ s32 unk_3E0; // mm's name
@@ -29,6 +31,7 @@ extern u8 sMonkeyAnimations[]; // 0x67D75A: the animations by index, an index ea
 
 void EnMnk_Monkey_ChangeAnim(EnMnk* self, s32 animIndex, u8 animMode, f32 morphFrames); // 0x3EDA48
 void EnMnk_Monkey_TalkAfterSaved(EnMnk* self, PlayState* play);                         // 0x445A6C
+void FUN_003ebea0(EnMnk* self, PlayState* play);                                        // 0x3EBEA0
 
 #ifdef __cplusplus
 }

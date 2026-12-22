@@ -48,7 +48,10 @@ typedef struct ObjIceblock {
     /* 0x35E */ char unk_35E[0xE];
     /* 0x36C */ s8 unk_2B0;
     /* 0x36D */ s8 spawnCutsceneTimer;
-    /* 0x36E */ char unk_36E[0x16];
+    /* 0x36E */ char unk_36E[0x2];
+    /* 0x370 */ struct Model* model; // MM3D's own, like waterModel
+    /* 0x374 */ char unk_374[0xC];
+    /* 0x380 */ struct Model* waterModel;
     /* 0x384 */ f32 unk_2B4;
 } ObjIceblock;
 

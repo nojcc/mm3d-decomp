@@ -62,7 +62,13 @@ typedef struct UnkData_006890F4Flags {
 
 // What D_006890F4 points to at +0: the table of entries.
 typedef struct UnkData_006890F4Table {
-    /* 0x0 */ UnkData_006890F4Entry* entries;
+    /* 0x00 */ UnkData_006890F4Entry* entries;
+    /* 0x04 */ char unk_04[0xC];
+    /* 0x10 */ f32 unk_10;
+    /* 0x14 */ f32 unk_14;
+    /* 0x18 */ char unk_18[0xC];
+    /* 0x24 */ f32 unk_24;
+    /* 0x28 */ f32 unk_28;
 } UnkData_006890F4Table;
 
 // A global object at 0x006890F4 whose type is not known yet. The fields are the ones matched code reads or writes:
@@ -77,7 +83,13 @@ typedef struct UnkData_006890F4 {
     /* 0x10 */ u32 unk_10; // FUN_00464950 sets bits in it and FUN_004a79cc clears them
     /* 0x14 */ char unk_14[0x4];
     /* 0x18 */ struct UnkData_006890F4Flags* flags; // an array; 0x4BD5A8 allocates it
-    /* 0x1C */ char unk_1C[0x28];
+    /* 0x1C */ f32 unk_1C;
+    /* 0x20 */ f32 unk_20; // FUN_004f6b18's zoom, or unk_24
+    /* 0x24 */ f32 unk_24;
+    /* 0x28 */ char unk_28[0x4];
+    /* 0x2C */ f32 unk_2C;
+    /* 0x30 */ f32 unk_30;
+    /* 0x34 */ char unk_34[0x10];
     /* 0x44 */ f32 unk_44; // FUN_001e4388 sets it with unk_48 when asked
     /* 0x48 */ f32 unk_48;
     /* 0x4C */ u16 unk_4C; // FUN_004cde68 sets it with unk_4E
@@ -92,7 +104,7 @@ typedef struct UnkData_006890F4 {
     /* 0x5A */ s8 unk_5A;
     /* 0x5B */ char unk_5B[0x2];
     /* 0x5D */ u8 unk_5D;
-    /* 0x5E */ u8 unk_5E;
+    /* 0x5E */ s8 unk_5E;
 } UnkData_006890F4;
 extern UnkData_006890F4 D_006890F4;
 
@@ -124,6 +136,9 @@ extern s8 D_00686E10[];
 extern struct InitChainEntry D_006855B4[];
 extern s8 D_00675D38[];
 extern const u8 D_00625380[][4];
+extern Vec3f D_00788800;
+extern u8 D_0067D6FC[2][3];
+extern f32 D_0065DA68;
 #ifdef __cplusplus
 }
 #endif

@@ -44,6 +44,8 @@ typedef struct EnDt {
     /* 0xA60 */ Actor* npcEnBaisen;
     /* 0xA64 */ Actor* targetActor;
     /* 0xA68 */ s32 appearancePhase;
+    /* 0xA6C */ Vec3s headRotValue;
+    /* 0xA72 */ Vec3s headRotTarget;
 } EnDt;
 
 void EnDt_UpdateMeetingCutscene(EnDt* self, PlayState* play);       // 0x5677D0
@@ -53,6 +55,7 @@ void EnDt_UpdateAppearance(EnDt* self);                             // 0x46C3F8
 void EnDt_FinishMeetingCutscene(EnDt* self, PlayState* play);       // 0x2C6368
 void EnDt_TriggerMeetingRewardEvent(EnDt* self, PlayState* play);   // 0x2C4310
 void EnDt_TriggerMeetingNotebookEvent(EnDt* self, PlayState* play); // 0x443B7C
+void FUN_00442cb0(EnDt* self, PlayState* play);                     // 0x442CB0
 
 #ifdef __cplusplus
 }
