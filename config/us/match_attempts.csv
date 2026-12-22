@@ -8364,3 +8364,68 @@ run,address,name,outcome,words_off,reason
 24,005d88f4,FUN_005d88f4,match,0,"calls FUN_001d6f20 when its second argument is 2, then clears the word at +0x9C of its third; in src/game/unsorted/call_1d6f20_when_2.cpp"
 24,001159dc,FUN_001159dc,match,0,hands its argument to slot 2 of the object FUN_001d6f7c returns; in src/game/unsorted/slot_2_of_1d6f7c.cpp
 24,00140ba4,FUN_00140ba4,match,0,allocates its second argument's size from FUN_001ccdb4's allocator; in src/game/unsorted/alloc_from_1ccdb4.cpp
+24,004388dc,FUN_004388dc,near_miss,,"sets up arguments for an inlined call that returns a constant, as 0x42E95C does, which armcc folds away"
+24,00474070,FUN_00474070,near_miss,,"sets up arguments for an inlined call that returns a constant, as 0x42E95C does, which armcc folds away"
+24,004c7d54,FUN_004c7d54,near_miss,,"sets up arguments for an inlined call that returns a constant, as 0x42E95C does, which armcc folds away"
+24,004c82cc,FUN_004c82cc,near_miss,,"sets up arguments for an inlined call that returns a constant, as 0x42E95C does, which armcc folds away"
+24,006186bc,FUN_006186bc,near_miss,,"calls slot 12 of the Unk63C030 its second argument points to, by FUN_00610a88; the class declares slots up to 10 only, and adding slots to a base class in a core header could shift its derived classes'"
+24,006186f8,FUN_006186f8,near_miss,,"calls slot 12 of the Unk63C030 its second argument points to, by FUN_00610a88; the class declares slots up to 10 only, and adding slots to a base class in a core header could shift its derived classes'"
+24,004ab100,FUN_004ab100,near_miss,6,"draws the model at a field with the actor's matrix, when there is one; the game loads the model into r2 first and copies it to r0, armcc loads it into r0"
+24,004bff20,FUN_004bff20,near_miss,6,"draws the model at a field with the actor's matrix, when there is one; the game loads the model into r2 first and copies it to r0, armcc loads it into r0"
+24,004d6380,FUN_004d6380,near_miss,6,"draws the model at a field with the actor's matrix, when there is one; the game loads the model into r2 first and copies it to r0, armcc loads it into r0"
+24,004e168c,FUN_004e168c,near_miss,6,"draws the model at a field with the actor's matrix, when there is one; the game loads the model into r2 first and copies it to r0, armcc loads it into r0"
+24,00403fa4,EnTest2_Draw,near_miss,6,"draws the model at a field with the actor's matrix, when there is one; the game loads the model into r2 first and copies it to r0, armcc loads it into r0"
+24,003c4214,FUN_003c4214,near_miss,2,"deletes the BgActor when bit 0x08 of the byte at +0x210 is set, then frees the model at +0x240; argument set-up order differs"
+24,00473bcc,FUN_00473bcc,near_miss,6,"deletes the BgActor, destroys a collider and frees a model; register order: the game keeps play in r4 and self in r5"
+24,004b4940,FUN_004b4940,near_miss,6,"deletes the BgActor, destroys a collider and frees a model; register order: the game keeps play in r4 and self in r5"
+24,004333a4,FUN_004333a4,near_miss,9,"deletes the BgActor when the actor has a draw function, then frees the model at +0x214; the game tests the draw function in r1 and moves play to r3 first"
+24,005d9ed0,FUN_005d9ed0,near_miss,9,calls slot 2 of the object at +0x80 with its arguments; argument set-up order differs
+24,00193a94,FUN_00193a94,near_miss,8,"stores itself at +8 of its second argument, calls FUN_001b4e1c and counts +0x38 up; the game sets up the arguments in the order of an inlined call"
+24,00122780,FUN_00122780,near_miss,10,"copies 0x30 bytes into +0x18; the game copies with ldm/stm of eight words then four, armcc differently"
+24,00587918,FUN_00587918,near_miss,,"updates the skeleton at +0x1F8 while the halfword at +0xA4A is below 9, else calls its slot 8; the skeleton's class has no vtable declared"
+24,001092cc,FUN_001092cc,near_miss,,"a constructor: stores the vtable 0x63BC80 and runs its members' constructors FUN_00114280 and FUN_0012593c, which are written as C functions"
+24,00179910,FUN_00179910,match,0,"calls FUN_00179930 with FUN_00175a88's object, 6, the word at +0x828 and 2; in src/game/unsorted/call_179930_with_828.cpp"
+24,001ee494,FUN_001ee494,match,0,"hands its argument to FUN_001ee4b4 with FUN_001f19e8's object, when it is set; in src/game/unsorted/hand_on_when_set_1f19e8.cpp"
+24,00367d50,FUN_00367d50,match,0,counts the halfword at +0xFC8 up and kills the actor once it was above 27; in src/game/unsorted/count_fc8_then_kill.cpp
+24,004a9968,FUN_004a9968,match,0,"frees the model slots at +0x258, +0x25C and +0x260; in src/game/unsorted/free_model_slots_258.cpp"
+24,004e0c0c,FUN_004e0c0c,match,0,"draws the model at +0x280 with the matrix at +0x14C, when there is one; in src/game/unsorted/draw_model_280.cpp"
+24,005f3ee4,FUN_005f3ee4,match,0,stores D_0063C2B8 in the first word of FUN_005fd870's object and 0xFF in its byte at +0x178; in src/game/unsorted/fd870_vtable_stores.cpp
+24,005f8acc,FUN_005f8acc,match,0,stores D_0063C598 in the first word of FUN_005fd870's object and clears its byte at +0x170; in src/game/unsorted/fd870_vtable_stores.cpp
+24,005f5030,FUN_005f5030,match,0,stores D_0063C2F0 in the first word of FUN_005fd870's object and clears its words at +0x170 and +0x174; in src/game/unsorted/fd870_vtable_stores.cpp
+24,005f9c90,FUN_005f9c90,match,0,"stores D_0063C644 in the first word of FUN_005fd870's object, clears its byte at +0x170 and its word at +0x174; in src/game/unsorted/fd870_vtable_stores.cpp"
+24,005f3dd0,FUN_005f3dd0,match,0,"stores D_0063C288 in the first word of FUN_005fd870's object, clears its byte at +0x170 and its words at +0x174 and +0x178; in src/game/unsorted/fd870_vtable_stores.cpp"
+24,005f5748,FUN_005f5748,match,0,"stores D_0063C35C in the first word of FUN_005fd870's object, clears its bytes at +0x170 and +0x171 and its words at +0x174 and +0x178; in src/game/unsorted/fd870_vtable_stores.cpp"
+24,005f5850,FUN_005f5850,match,0,stores D_0063C38C in the first word of FUN_005fd870's object and clears its words at +0x170 to +0x17C; in src/game/unsorted/fd870_vtable_stores.cpp
+24,005f88b8,FUN_005f88b8,match,0,stores D_0063C568 in the first word of FUN_005fd870's object and clears its words at +0x170 to +0x180; in src/game/unsorted/fd870_vtable_stores.cpp
+24,00149508,FUN_00149508,match,0,"calls FUN_0013c6ac on the critical section at +0x2C, then FUN_0014952c with +0x38, +0x6C and 32; in src/game/unsorted/lock_then_14952c.cpp"
+24,00193dec,FUN_00193dec,match,0,"calls FUN_001b4ddc with its first argument and +0x10C of its second, then FUN_00193e10 with its second and first; in src/game/unsorted/call_1b4ddc_then_193e10.cpp"
+24,0031193c,FUN_0031193c,match,0,"FUN_0031193c (0x31193C), mm's func_809A54B4. From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0), commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_Obj_Armos/z_obj_armos.c. As mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and unk_266, cleared with memset (armcc's __ARM_common_memclr4_8); in src/game/actors/Obj_Armos/z_obj_armos_2.cpp"
+24,004180cc,FUN_004180cc,match,0,"mm's func_80A25CF4, same code: clears unk_26E with memset and sets the action; in src/game/actors/Obj_Iceblock/z_obj_iceblock_3.cpp"
+24,004467c0,FUN_004467c0,match,0,"mm's func_80A25FA0, same code: clears unk_26E with memset and sets the action; in src/game/actors/Obj_Iceblock/z_obj_iceblock_3.cpp"
+24,0041ae70,FUN_0041ae70,match,0,"resets magic, then frees the model slot at +0x218; in src/game/unsorted/magic_reset_free_218.cpp"
+24,005f2284,FUN_005f2284,match,0,"sets the animation of the player at +0x23C to the one at +0x290 when its second argument is set, else to none; in src/game/unsorted/player_anim_from_290.cpp"
+24,00135f20,FUN_00135f20,match,0,"whether the word at +8 is set, or else the first word of FUN_0018efd0's schedule data; in src/game/unsorted/word_8_or_schedule.cpp"
+24,00160b9c,FUN_00160b9c,match,0,allocates 0x13618 bytes from the tail of the arena at +0x114 into the word at +8 of its second argument and clears its halfword at +0x10; in src/game/unsorted/arena_tail_alloc_13618.cpp
+24,00199244,FUN_00199244,match,0,"stores the first word of FUN_001bd4cc's entry for its second argument, from the block at +0x3C, through its third, and returns 1; or returns 0; in src/game/unsorted/entry_word_from_3c.cpp"
+24,0044e174,FUN_0044e174,match,0,"frees the model slots at +0x1F8 and +0x1FC, one at a time; in src/game/unsorted/free_model_slots_1f8.cpp"
+24,004ae7b0,FUN_004ae7b0,match,0,clears bit 0 of the actor's flags and kills it when the halfword at +0x1FE is 0; in src/game/unsorted/clear_flag_kill_when_1fe.cpp
+24,005c713c,FUN_005c713c,match,0,"closes the handle in its first word, when it is set, and clears it; returns its argument; in src/game/unsorted/close_handle_word.cpp"
+24,005c7164,FUN_005c7164,match,0,"closes the handle in its first word, when it is set, and clears it; returns its argument; in src/game/unsorted/close_handle_word.cpp"
+24,00322768,FUN_00322768,match,0,"sets the vector at +0x244 to the focus's x, the position's y and the focus's z, then sets the collider at +0x1F8 in the collision check context; in src/game/unsorted/focus_vec_and_collider.cpp"
+24,0043875c,FUN_0043875c,match,0,"kills the actor when the week event flag its params name is set, else runs its function at +0x1F8; in src/game/unsorted/kill_on_params_flag.cpp"
+24,004dbea4,FUN_004dbea4,match,0,"frees the models at +0x250, +0x254, +0x258 and +0x25C; in src/game/unsorted/free_models_250.cpp"
+24,00540f60,FUN_00540f60,match,0,counts the byte at +0x2C4 up and kills the actor once it reaches the word at 0x671C3C; in src/game/unsorted/count_2c4_then_kill.cpp
+24,001ad960,FUN_001ad960,match,0,whether a cutscene is playing or sCutsceneMgr has one; in src/game/unsorted/cutscene_playing.cpp
+24,001fbe88,FUN_001fbe88,match,0,"deletes the BgActor whose id is at +0x1F8, then calls FUN_001fbeb8 with the word at +0x20C and 0; in src/game/unsorted/delete_bg_then_1fbeb8.cpp"
+24,003b2df8,FUN_003b2df8,match,0,destroys the tris collider at +0x1F8 and frees the models at +0x460 and +0x464; in src/game/unsorted/tris_and_two_models.cpp
+24,003d51e0,FUN_003d51e0,match,0,deletes the BgActor whose id is at +0x1F8 and frees the models at +0x214 and +0x218; in src/game/unsorted/delete_bg_two_models.cpp
+24,003eb5ec,FUN_003eb5ec,match,0,"sets the draw function to FUN_004951a0, or to none when the switch flag at +0x215 is set; in src/game/unsorted/draw_unless_switch_215.cpp"
+24,004fd8a4,FUN_004fd8a4,match,0,"sets bit 0x02 of flag byte 3 of D_006890F4 when switch flag 37 is set, else clears it; in src/game/unsorted/switch_flag_bits_6890f4.cpp"
+24,00507a8c,FUN_00507a8c,match,0,"clears bit 0x02 of the first flag byte of D_006890F4 when switch flag 0x7F is set, else sets it; in src/game/unsorted/switch_flag_bits_6890f4.cpp"
+24,00507b2c,FUN_00507b2c,match,0,"sets bit 0x02 of flag byte 0x12 of D_006890F4 when switch flag 8 is set, else clears it; in src/game/unsorted/switch_flag_bits_6890f4.cpp"
+24,006185d4,FUN_006185d4,match,0,"calls slot 11 of its second argument with +0x17C, +0x1DC and +0x28 of the object at +4; in src/game/unsorted/slot_11_of_arg.cpp"
+24,001419ec,FUN_001419ec,match,0,"flips the buffer of its second argument, then stores its word at +0xC, its current buffer twice and the object itself in its first argument's four words; in src/game/unsorted/flip_buffer_record.cpp"
+24,00232048,FUN_00232048,match,0,"stores 5 at +0x20, the byte at +8 of D_006A0158 at +8, its second argument at +9 and its next three at +0xC; in src/game/unsorted/record_type_5_4.cpp"
+24,002320e0,FUN_002320e0,match,0,"stores 4 at +0x20, the byte at +8 of D_006A0158 at +8, its second argument at +9 and its next three at +0xC; in src/game/unsorted/record_type_5_4.cpp"
+24,00311314,FUN_00311314,match,0,MM3D's action for Deku Flower platforms with no switch to wait for (include in z_obj_raillift.h): switches to ObjRaillift_Move once the player stands on the platform or on the actor it holds; in src/game/actors/Obj_Raillift/z_obj_raillift_2.cpp
+24,004ab500,FUN_004ab500,match,0,"draws the model at +0x208 with the matrix at +0x14C, then calls FUN_004ab534; in src/game/unsorted/draw_208_then_4ab534.cpp"

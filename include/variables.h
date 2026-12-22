@@ -54,10 +54,14 @@ typedef struct UnkData_006890F4Room {
 typedef struct UnkData_006890F4Flags {
     /* 0x00 */ u8 unk_00;
     /* 0x01 */ u8 unk_01;
-    /* 0x02 */ char unk_02[0x6];
+    /* 0x02 */ char unk_02[0x1];
+    /* 0x03 */ u8 unk_03;
+    /* 0x04 */ char unk_04[0x4];
     /* 0x08 */ u8 unk_08;
     /* 0x09 */ u8 unk_09;
-    /* 0x0A */ char unk_0A[0xE];
+    /* 0x0A */ char unk_0A[0x8];
+    /* 0x12 */ u8 unk_12;
+    /* 0x13 */ char unk_13[0x5];
     /* 0x18 */ u8 unk_18;
 } UnkData_006890F4Flags;
 typedef struct UnkData_006890F4Table {
