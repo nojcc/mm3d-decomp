@@ -39,13 +39,6 @@ void FUN_001393b8(char* self) {
     *(uint32_t*)(self + 12) = 0;
 }
 
-void FUN_00141b0c(char* self) {
-    *(uint32_t*)self = 0;
-    *(uint32_t*)(self + 4) = 0;
-    *(uint32_t*)(self + 8) = 0;
-    *(uint32_t*)(self + 12) = 0;
-}
-
 void FUN_0014554c(char* self) {
     *(uint32_t*)(self + 4) = 0;
     *(uint32_t*)(self + 8) = 0;

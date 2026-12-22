@@ -119,7 +119,7 @@ void FUN_003b0f04(u8 targetVolume, u8 volumeFadeTimer) {
     SeqPlayerMgr::Get().FUN_001f5850(0, volumeFadeTimer, targetVolume / 127.0f);
 }
 
-void Audio_PlayObjSoundBgm(Vec3f* pos, s8 seqId) {
+void Audio_PlayObjSoundBgm(Vec3f* pos, u32 seqId) {
     SeqPlayerMgr::Get().FUN_005a9650(0, seqId, pos);
 }
 

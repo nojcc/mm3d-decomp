@@ -9684,3 +9684,18 @@ run,address,name,outcome,words_off,reason
 25,006153c0,FUN_006153c0,match,0,"takes a pressed button as the current one, letting go of the one before; returns whether it did; in src/game/unsorted/take_pressed_button.cpp"
 25,0016a300,FUN_0016a300,match,0,"the value of an id from its archive in use, or from its file when the archive has none; in src/game/unsorted/value_from_archive_or_file.cpp"
 25,00615728,FUN_00615728,match,0,makes a button the current one when it can be pressed: gives it the state 2 and the one before it the state 0; returns whether it did; in src/game/unsorted/select_button_in_state_4.cpp
+26,00112f94,FUN_00112f94,match,0,"a constructor: sets its four vtable pointers (the first is 0x63ABB0, include/grezzo/class_0063abb0.h) and clears its fields; in src/game/grezzo/unk_112f94.cpp"
+26,0015112c,FUN_0015112c,match,0,"a constructor: sets its vtable (0x63AAA4, include/grezzo/class_0063aa90.h), clears its fields and builds its two members; in src/game/grezzo/unk_15112c.cpp"
+26,0059bfd0,FUN_0059bfd0,match,0,a constructor: sets its two vtable pointers (the first is 0x639E64) and its fields' first values; in src/game/grezzo/unk_59bfd0.cpp
+26,005b4aec,FUN_005b4aec,match,0,"a constructor: sets its two vtable pointers (the first is 0x63A3DC), clears a field and copies the four pairs at 0x620F48; in src/game/grezzo/unk_5b4aec.cpp"
+26,005c5c5c,FUN_005c5c5c,match,0,"a constructor: sets its two vtable pointers (the first is 0x63AB4C, include/grezzo/package.h), gives it the id -1 and clears its fields; in src/game/grezzo/unk_5c5c5c.cpp"
+26,001410bc,FUN_001410bc,match,0,"a constructor: sets its vtable (0x63BCE4, include/grezzo/class_0063bce4.h), keeps its argument and clears its fields; in src/game/grezzo/unk_1410bc.cpp"
+26,001563c0,FUN_001563c0,match,0,"a constructor: sets its vtable (0x63BBB4, include/grezzo/class_0063bbb4.h), keeps its argument and clears its fields; in src/game/grezzo/unk_1563c0.cpp"
+26,00141b0c,FUN_00141b0c,match,0,a constructor: clears its four words; in src/game/grezzo/unk_141b0c.cpp
+26,001b8f74,FUN_001b8f74,match,0,"makes an object (vtable 0x63D8EC) of kind 4 and type 2 with an id, in memory it gets from its owner; in src/game/grezzo/unk_1b8f74.cpp"
+26,0019a180,FUN_0019a180,match,0,"destroys what it holds, unlinks it from its list and passes it on to its owner; in src/game/unsorted/destroy_and_unlink.cpp"
+26,00138dd0,FUN_00138dd0,match,0,clears the first byte of its sixteen entries from +0x26A0; in src/game/unsorted/clear_16_entries_26a0.cpp
+26,004390e8,FUN_004390e8,match,0,"plays its sound at the player or at itself, or its sequence, and in the daytime of the first scenes a second sound; in src/game/unsorted/sound_at_self_or_player.cpp"
+26,0015bb38,FUN_0015bb38,match,0,"turns a texture format of the file into the one GL takes, and tells whether it is one of those it knows; in src/game/unsorted/gl_texture_format.cpp"
+26,0021e314,FUN_0021e314,match,0,"mm's Health_ChangeBy: changes the player's health, halving damage with double defense; returns whether any is left; in src/game/unsorted/change_health.cpp"
+26,00138e20,FUN_00138e20,match,0,"gives its arena a new block of a size, after freeing the one it had, or none when there is no room; in src/game/unsorted/replace_arena_block.cpp"

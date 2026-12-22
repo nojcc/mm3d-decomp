@@ -4,14 +4,7 @@
  * game state's arena setup calls it after GameAlloc_Malloc, as mm's GameState_InitArena does), with TwoHeadArena from
  * include/tha.h and ALIGN_MASK written out. THA_Reset is inlined. MM3D's THA_Init has no bzero of the arena first;
  * the other bodies are unchanged. */
-#include "global.h"
-
-typedef struct TwoHeadArena {
-    /* 0x0 */ size_t size;
-    /* 0x4 */ void* start;
-    /* 0x8 */ void* head;
-    /* 0xC */ void* tail;
-} TwoHeadArena; // size = 0x10
+#include "tha.h"
 
 extern "C" {
 

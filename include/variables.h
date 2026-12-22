@@ -103,6 +103,8 @@ extern char D_0063C6D8;                        // the vtable FUN_005fb1c4 stores
 extern char D_0063CCAC;                        // the vtable FUN_006024d8 stores
 extern s16 D_00669CE0[];                       // object ids, by an actor's parameters less 5 (FUN_003eaaec)
 extern struct AnimationSpeedInfo D_00686024[]; // FUN_00490f24's animations
+extern s32 D_00620F48[];                       // eight words, copied by the constructor at 0x5B4AEC
+extern s32 D_00625050[];                       // sound ids, by an actor's parameters (FUN_004390e8)
 #ifdef __cplusplus
 }
 #endif

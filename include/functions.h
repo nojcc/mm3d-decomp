@@ -251,7 +251,7 @@ void Animation_ChangeImpl(SkelAnime* skelAnime, struct AnimationHeader* animatio
 void Actor_WorldToActorCoords(struct Actor* actor, Vec3f* offset, Vec3f* point); // 0x514CFC
 void Actor_UpdateBgCheckInfo(struct PlayState* play, struct Actor* actor, f32 wallCheckHeight, f32 wallCheckRadius,
                              f32 ceilingCheckHeight, u32 updBgCheckInfoFlags); // 0x1E5DB4
-void Audio_PlayObjSoundBgm(Vec3f* pos, s8 seqId);                              // 0x3B0F84
+void Audio_PlayObjSoundBgm(Vec3f* pos, u32 seqId);                             // 0x3B0F84
 void SubS_SetOfferMode(u16* flags, u16 offerMode, u16 mask);                   // 0x388800
 #define HAHEN_OBJECT_DEFAULT -1
 #define HAHEN_XLU (1 << 1)
@@ -1128,6 +1128,8 @@ u32 FUN_00199900(struct Unk199900* self);
 char* FUN_001b466c(void);
 void FUN_001629d4(char* self);
 s32 Camera_CheckValidMode(Camera* camera, s16 mode);
+void FUN_001393b8(char* self);                       // 0x1393B8: clears its four words
+void FUN_0014d774(struct Unk14D774* self, u8* data); // 0x14D774
 
 #ifdef __cplusplus
 }
