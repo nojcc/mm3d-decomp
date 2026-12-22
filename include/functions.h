@@ -1013,23 +1013,27 @@ struct Unk63BB04* FUN_001ccdb4(void);                 // 0x1CCDB4: returns the a
 void FUN_00151ce4(struct Unk63AF88* heap, void* ptr); // 0x151CE4: frees ptr into the heap
 void FUN_005d4ad4(char* self);                        // 0x5D4AD4
 /* Functions in src/game/unsorted/, or not read yet, that Grezzo's classes and other files call. */
-void FUN_00125d3c(void* self);                                    // 0x125D3C: clears four words at +4
-struct UiOwner* FUN_0013908c(void);                               // 0x13908C: the game's system
-s32 FUN_001517c0(void* obj);                                      // 0x1517C0: nonzero while obj is busy
-void* FUN_00175a88(void);                                         // 0x175A88
-void FUN_001c2074(void* obj);                                     // 0x1C2074: initialises a 0x10-byte record
-void FUN_001cc85c(void* self);                                    // 0x1CC85C
-s32 FUN_0022b62c(struct Player* self);                            // 0x22B62C: mm's Player_FriendlyLockOnOrParallel
-void FUN_001de070(struct Player* self, struct PlayState* play);   // 0x1DE070: a player action's change, not read yet
-void FUN_005a1410(struct ItemScreen* self);                       // 0x5A1410: empty
-void FUN_005a15a8(struct ItemScreen* self);                       // 0x5A15A8: clears cursorsShown
-struct Unk63B5E0* FUN_005d8da4(void* block);                      // 0x5D8DA4: builds one in block
-void FUN_005e4f24(void* self, u32 mode);                          // 0x5E4F24
-void FUN_005e5c64(void* self);                                    // 0x5E5C64
-void FUN_005e8324(void* self, void* part, void* arg2, s32 level); // 0x5E8324
-void FUN_005e840c(void* self, void* arg1, void* arg2, s32 level); // 0x5E840C
-void FUN_005e84e0(void* self, void* arg1, void* arg2, s32 level); // 0x5E84E0
-void FUN_005eac24(void* self, u32 mode);                          // 0x5EAC24
+void FUN_00125d3c(void* self);                                     // 0x125D3C: clears four words at +4
+struct UiOwner* FUN_0013908c(void);                                // 0x13908C: the game's system
+s32 FUN_001517c0(void* obj);                                       // 0x1517C0: nonzero while obj is busy
+void* FUN_00175a88(void);                                          // 0x175A88
+void FUN_001c2074(void* obj);                                      // 0x1C2074: initialises a 0x10-byte record
+void FUN_001cc85c(void* self);                                     // 0x1CC85C
+s32 FUN_0022b62c(struct Player* self);                             // 0x22B62C: mm's Player_FriendlyLockOnOrParallel
+void FUN_001de070(struct Player* self, struct PlayState* play);    // 0x1DE070: a player action's change, not read yet
+void FUN_005a1410(struct ItemScreen* self);                        // 0x5A1410: empty
+void FUN_005a15a8(struct ItemScreen* self);                        // 0x5A15A8: clears cursorsShown
+struct Unk63B5E0* FUN_005d8da4(void* block);                       // 0x5D8DA4: builds one in block
+void FUN_005e4f24(void* self, u32 mode);                           // 0x5E4F24
+void FUN_005e5c64(void* self);                                     // 0x5E5C64
+void FUN_005e8324(void* self, void* part, void* arg2, s32 level);  // 0x5E8324
+void FUN_005e840c(void* self, void* arg1, void* arg2, s32 level);  // 0x5E840C
+void FUN_005e84e0(void* self, void* arg1, void* arg2, s32 level);  // 0x5E84E0
+void FUN_005eac24(void* self, u32 mode);                           // 0x5EAC24
+void FUN_0059c0c0(struct Player* player, s32 flags);               // 0x59C0C0
+void FUN_0041245c(struct PlayState* play, void* model, MtxF* mtx); // 0x41245C: draws the model with the matrix
+void FUN_005018c8(void* arg0, void* arg1, void* arg2);             // 0x5018C8: not read yet
+void FUN_00182468(void* arg0, s32 arg1);                           // 0x182468: not read yet
 /* Called from several of Grezzo's classes in include/grezzo/. */
 void* UiLayout_FindPlayer(void* layout, const char* name);             // 0x151270
 void* UiLayout_FindAnim(void* layout, const char* name);               // 0x169CF4

@@ -19,7 +19,8 @@ typedef struct EnDs2n {
     /* 0x1F8 */ ColliderCylinder collider; // unused
     /* 0x250 */ SkelAnime skelAnime;
     /* 0x2DC */ EnDs2nActionFunc actionFunc;
-    /* 0x2E0 */ char unk_2E0[0x88];
+    /* 0x2E0 */ s16 fidgetTableY[34]; // one per limb; EnDs2n_Idle steps both (SubS_UpdateFidgetTables)
+    /* 0x324 */ s16 fidgetTableZ[34];
     /* 0x368 */ Vec3s headRot;
     /* 0x36E */ Vec3s torsoRot;
     /* 0x374 */ s16 blinkState;

@@ -104,11 +104,11 @@ stale.
 | Tier | Functions | Code bytes |
 |---|---|---|
 | named | 46 | 3956 |
-| internal | 19 | 1958 |
-| unknown | 189 | 16872 |
+| internal | 18 | 1950 |
+| unknown | 190 | 16880 |
 | **all Thumb** | **254** | **22786** |
 
-Confirmed library (named and internal): **65 of 254** Thumb functions, 5914 of 22786 code bytes. Still unknown: **189**.
+Confirmed library (named and internal): **64 of 254** Thumb functions, 5906 of 22786 code bytes. Still unknown: **190**.
 
 ### ARM functions
 
@@ -225,7 +225,6 @@ Confirmed library (named and internal): **65 of 254** Thumb functions, 5914 of 2
 | `0x00100fd4` | 32 | 1 Thumb runtime | `_sgetc`: sscanf's input callback: reads the next byte of the string source. |
 | `0x00100ff4` | 36 | 1 Thumb runtime | `_sbackspace`: sscanf's push-back callback: steps the string source back one byte. |
 | `0x00101220` | 208 | 1 Thumb runtime | `_scanf_wstring`: %ls/%l[ with wide input stores 16-bit chars |
-| `0x0010142c` | 8 | 1 Thumb runtime | Two-instruction wrapper calling std::terminate; its only reference is as the fallback new-handler inside operator new at 0x302688. |
 | `0x00102568` | 368 | 1 Thumb runtime | `__rw::__rw_vfmtwhat`: Reads RWSTDERR (default rwstderr:1), opens the catalog via the messages facet, fetches message id and formats it with the va_list. |
 | `0x00102b90` | 136 | 1 Thumb runtime | Rogue Wave exception what() formatter: catalog text or __rw_errors[id] (23 strings), formatted with args and appended to the existing what. |
 | `0x00102c18` | 20 | 1 Thumb runtime | `__rw::__rw_exception::__rw_exception`: Runs the std::exception ctor, then sets a vtable whose what() returns the +4 string and clears that string pointer. |
@@ -272,6 +271,7 @@ Confirmed library (named and internal): **65 of 254** Thumb functions, 5914 of 2
 | `0x00101018` | 288 | 1 Thumb runtime | `_scanf_mbtowc`: %ls/%l[ with narrow input: converts each byte via the locale mbrtowc helper and stores 16-bit wide chars plus terminator. |
 | `0x00101138` | 232 | 1 Thumb runtime | `_scanf_wctomb`: %s/%[ with wide input: matches chars against a wide charset list, converts each via the wcrtomb helper and stores bytes. |
 | `0x001012f0` | 316 | none found | `_initio`: Opens stdin, stdout and stderr through freopen at startup. |
+| `0x0010142c` | 8 | 1 Thumb runtime | Two-instruction wrapper calling std::terminate; its only reference is as the fallback new-handler inside operator new at 0x302688. |
 | `0x00101450` | 724 | 1 ARM game | `_printf_fp_hex_real`: %a formatter: hexadecimal floating point. |
 | `0x00101abc` | 532 | 1 Thumb game | Converts a sign plus 0xFF-terminated decimal digit buffer and exponent to a double using _btod_etento and extended mul/div; sets errno ERANGE on overflow. |
 | `0x00101cd0` | 708 | 1 ARM runtime | `_scanf_really_real`: scanf floating conversion: sign, inf/nan and hex sub-parsers, locale decimal point, digit/exponent collection, stores float or double. |
@@ -371,7 +371,7 @@ Confirmed library (named and internal): **65 of 254** Thumb functions, 5914 of 2
 | `0x00301ff8` | 12 | 1 Thumb game |  |
 | `0x00302004` | 76 | 1 Thumb game | `setvbuf`: Sets a stream's buffer and buffering mode. |
 | `0x00302050` | 80 | 2 Thumb game | `fclose`: Flushes and closes a stream, freeing its buffer. |
-| `0x003020a8` | 28 | 1 ARM game, 2 Thumb runtime | `std::terminate`: Gets the EH globals (0x1002aa), calls a one-shot handler at +16 (cleared first) or the terminate handler at +8, then abort. |
+| `0x003020a8` | 28 | 1 ARM game, 1 Thumb game, 1 Thumb runtime | `std::terminate`: Gets the EH globals (0x1002aa), calls a one-shot handler at +16 (cleared first) or the terminate handler at +8, then abort. |
 | `0x003024ac` | 158 | 2 Thumb game | Builds the locale name string for a category mask: the single category's name, or '*' plus 5x8 hex words of the __rt_locale pointers. |
 | `0x0030254a` | 106 | 1 Thumb game | `_setlocale_r`: (buffer, category mask 1..31, name): NULL name queries; a '*' name decodes the hex encoding back into __rt_locale; otherwise applies the named locale. |
 | `0x003025b4` | 156 | 1 Thumb game | Applies a named locale per category bit, calling _get_lc_ctype/_get_lc_numeric (others linked out as nops) into __rt_locale, then builds the result name. |

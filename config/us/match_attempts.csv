@@ -7829,3 +7829,103 @@ run,address,name,outcome,words_off,reason
 23,002f2198,EnTest4_GetBellTimeAndShrinkScreenBeforeDay3,near_miss,0,"pending header batch, not placed: 0 off in build/work/c23/f2f2198.cpp with batch 11 (z3Dsave.h screenScaleFlag/screenScale, z3Dplay.h enTest4CsIdList, z_en_test4.h daytimeIndex); Grezzo's < 0 for mm's <= CS_ID_NONE"
 23,002f2198,EnTest4_GetBellTimeAndShrinkScreenBeforeDay3,match,0,"added later: placed with its header fields; z3Dsave.h screenScaleFlag/screenScale, z3Dplay.h enTest4CsIdList, z_en_test4.h daytimeIndex; Grezzo's < 0 for mm's <= CS_ID_NONE"
 23,00135ff8,FUN_00135ff8,match,0,"written from the game's code: whether the byte at +0x9D is 1 or 2 (Unk135FF8; called twice from 0x191A18); in src/game/unsorted/byte_9d_one_or_two.cpp"
+24,0018ac84,FUN_0018ac84,match,0,returns the signed byte at +0x65 of the object at +0x2628 of its argument; in src/game/unsorted/sub_byte_2628_65.cpp
+24,001c6228,FUN_001c6228,match,0,stores its two arguments in the words at +0x10F4 and +0x10F8; in src/game/unsorted/word_pair_10f4.cpp
+24,00231fb8,FUN_00231fb8,match,0,calls FUN_00231fc8 on the player with 4; in src/game/unsorted/player_call_4_231fb8.cpp
+24,0030008c,FUN_0030008c,match,0,"copies n bytes, with the source as its first argument; in src/game/unsorted/copy_source_first.cpp"
+24,00500c8c,FUN_00500c8c,match,0,copies a Vec3f into +0x50; in src/game/unsorted/vec3f_copy_50.cpp
+24,0059c0b0,FUN_0059c0b0,match,0,calls FUN_0059c0c0 on the player with 4; in src/game/unsorted/player_flags_call_4.cpp
+24,0060a538,FUN_0060a538,match,0,returns the halfword at +0x12AEA; in src/game/unsorted/halfword_12aea.cpp
+24,00141a20,FUN_00141a20,match,0,"loads four vectors into the vertex shader's float uniforms from index 0, through the GPU command buffer at +0; in src/game/unsorted/gpu_four_uniforms.cpp"
+24,0022452c,FUN_0022452c,match,0,multiplies a vector by a matrix (FUN_00224540) with the matrix first; in src/game/unsorted/mtx_mult_vec3f_mtx_first.cpp
+24,002c1568,FUN_002c1568,match,0,takes away the rupees in the word at +0x83A8 (Rupees_ChangeBy); in src/game/unsorted/rupees_take_83a8.cpp
+24,00412448,FUN_00412448,match,0,draws the model at +0x254 with the matrix at +0x14C (FUN_0041245c); in src/game/unsorted/model_draw_254.cpp
+24,001f1078,FUN_001f1078,match,0,an actor's destroy function that removes its light at +0x1FC (FUN_001f1090); in src/game/unsorted/actor_destroy_light_1fc.cpp
+24,002201d0,FUN_002201d0,match,0,sets an actor's cylinder at +0x1F8 as an attack collider (CollisionCheck_SetAT); in src/game/unsorted/actor_set_at_cylinder.cpp
+24,00529d24,EnDs2n_Idle,match,0,mm's EnDs2n_Idle: steps the fidget tables (SubS_UpdateFidgetTables); z_en_ds2n.h's fidgetTableY and fidgetTableZ carved from unk_2E0; in src/game/actors/En_Ds2n/z_en_ds2n_3.cpp
+24,002ea8c0,FUN_002ea8c0,match,0,"an actor's update function: puts its focus at its position, then runs its action function at +0x1F8; in src/game/unsorted/actor_update_focus_action.cpp"
+24,005018ac,FUN_005018ac,match,0,"calls FUN_005018c8 on the fields at +0x4F4, +0x4FC and +0x504; in src/game/unsorted/call_three_fields_4f4.cpp"
+24,00110270,FUN_00110270,match,0,"points the words at +0x10, +0 and +4 at the object itself; in src/game/unsorted/self_pointers_10.cpp"
+24,001b4e08,FUN_001b4e08,near_miss,2,"appends the node at +4 of an object to the LinkList at +0x1DC (PushBack): the game forms the end iterator from the list pointer (add r1, r0, #4), armcc from the object (add r1, r0, #0x1E0); also tried a local list pointer and an inline getter"
+24,0021b62c,FUN_0021b62c,near_miss,4,"passes its third argument first to FUN_0021b640: the same three moves in another order (the game saves r0 first, armcc r2); tried void* and s32 arguments"
+24,005c673c,FUN_005c673c,near_miss,3,"clears three words: the game stores them with one stm from three registers, armcc with three str; tried field stores, a zeroed local copied in, and a constructor"
+24,0012e05c,FUN_0012e05c,match,0,sets the halfword at +0x10 of the member at +0x24 and returns its old value; in src/game/unsorted/sub_halfword_exchange_24.cpp
+24,0012e08c,FUN_0012e08c,match,0,sets the signed byte at +0x14 of the member at +0x24 and returns its old value; in src/game/unsorted/sub_byte_exchange_24.cpp
+24,00132c2c,FUN_00132c2c,match,0,stores its first argument at +4 and +8 and its second at +0; in src/game/unsorted/word_triple_store_132c2c.cpp
+24,00146f04,FUN_00146f04,match,0,stores the halfword at +0x160 and returns 1; in src/game/unsorted/halfword_160_set_true.cpp
+24,0014f43c,FUN_0014f43c,match,0,clears the halfwords at +2 and +0; in src/game/unsorted/clear_halfwords_2_0.cpp
+24,0017e218,FUN_0017e218,match,0,clears the bytes at +0x91 and +0x90; in src/game/unsorted/clear_bytes_91_90.cpp
+24,001913c0,FUN_001913c0,match,0,clears the halfwords at +4 and +0xC; in src/game/unsorted/clear_halfwords_4_c.cpp
+24,001c10e0,FUN_001c10e0,match,0,"writes its third argument and a 0 byte through its second, and returns 0; in src/game/unsorted/out_word_flag_false.cpp"
+24,001cc680,FUN_001cc680,match,0,stores a start at +0x1C and start plus size at +0x20; in src/game/unsorted/range_start_end_1c.cpp
+24,001cfcf4,FUN_001cfcf4,match,0,"writes its third argument and a 1 byte through its second, and returns 1; in src/game/unsorted/out_word_flag_true.cpp"
+24,003b5358,FUN_003b5358,match,0,adds 500 to the halfword at +0xC2; in src/game/unsorted/halfword_c2_add_500.cpp
+24,0041b578,FUN_0041b578,match,0,"sets the byte at +0x1D7 to 2, then runs the function at +0x20C; in src/game/unsorted/byte_1d7_two_then_20c.cpp"
+24,004cf49c,FUN_004cf49c,match,0,"sets the byte at +0x1D7 to 2, then runs the function at +0x478; in src/game/unsorted/byte_1d7_two_then_478.cpp"
+24,005b4b80,FUN_005b4b80,match,0,decrements the halfword at +0x40; in src/game/unsorted/halfword_40_decrement.cpp
+24,005b5988,FUN_005b5988,match,0,stores its fourth argument at +0x2A0 and sets the byte at +0x28D to 1; in src/game/unsorted/word_2a0_flag_28d.cpp
+24,005d8270,FUN_005d8270,match,0,clears the word at +0 and the byte at +4; in src/game/unsorted/clear_word_byte_4.cpp
+24,005e6c20,FUN_005e6c20,match,0,flips the signed byte at +1 between 0 and 1; in src/game/unsorted/byte_1_flip.cpp
+24,00614410,FUN_00614410,match,0,adds its argument to the word at +0x1AC; in src/game/unsorted/word_1ac_add.cpp
+24,001380b4,FUN_001380b4,match,0,clears the halfword at the start of the member at +0x86AC; in src/game/unsorted/clear_halfword_86ac.cpp
+24,0017dee0,FUN_0017dee0,near_miss,0,"table row: two functions in one row. 0x17DEE0 forms the address of the member at +0x574 and tail-calls the next function, a branch --branchnop made a NOP; that function (0x17DEEC) stores the byte at +0xB. C for the row as one function can't have the NOP"
+24,00182454,FUN_00182454,match,0,"sets the byte at +0x28 to 1, then calls FUN_00182468 on the member at +0x38 with 0; in src/game/unsorted/flag_28_then_182468.cpp"
+24,001c20a4,FUN_001c20a4,match,0,clears the words at +0 and +4 and the byte at +8; in src/game/unsorted/clear_two_words_byte_8.cpp
+24,003d7898,FUN_003d7898,match,0,decrements the byte at +0xCD56 of its second argument; in src/game/unsorted/byte_cd56_decrement.cpp
+24,00489b5c,FUN_00489b5c,match,0,"adds 624 to the halfword at +0xC2, then runs the function at +0x204; in src/game/unsorted/halfword_c2_add_624_then_204.cpp"
+24,004d76e8,FUN_004d76e8,match,0,adds the halfword at +0x44 of its third argument to the one at +0x40; in src/game/unsorted/halfword_40_add_44.cpp
+24,00545c24,FUN_00545c24,match,0,turns an actor's model to its world rotation (shape.rot = world.rot); in src/game/unsorted/actor_shape_rot_from_world.cpp
+24,005e2a04,FUN_005e2a04,match,0,stores its argument at +4 and +8 and clears the byte at +0x10; in src/game/unsorted/word_4_8_clear_byte_10.cpp
+24,0011f870,FUN_0011f870,match,0,stores its first argument at +0xC and copies two halfwords from its second to +0x74; in src/game/unsorted/word_c_halfword_pair_74.cpp
+24,0012e09c,FUN_0012e09c,match,0,stores its argument in the halfword at +0xA and clears the words at +0 and +4 and the halfword at +8; in src/game/unsorted/halfword_a_clear_rest.cpp
+24,001551dc,FUN_001551dc,match,0,"clears the word at +4, sets the byte at +0xC to 47 and clears the byte at +0xD; in src/game/unsorted/byte_c_47.cpp"
+24,001c20b8,FUN_001c20b8,match,0,"clears the words at +0, +4 and +8 and the byte at +0xC; in src/game/unsorted/clear_three_words_byte_c.cpp"
+24,005c72f8,FUN_005c72f8,match,0,"clears the words at +0, +4 and +8 and the byte at +0xC; in src/game/unsorted/clear_three_words_byte_c_2.cpp"
+24,006140a8,FUN_006140a8,match,0,"sets the word at +0x1AC to 32, copies the word at +0x1A8 to +0x2C8 and stores its argument at +0x2CC; in src/game/unsorted/word_1ac_32_copy_1a8.cpp"
+24,001405a8,FUN_001405a8,near_miss,4,"clears the word at +0 and empties the LinkList at +4: the game stores the count and head.next with one strd (r2 0, r3 &head), armcc with separate stores; tried field stores, a local list pointer and a chained assignment"
+24,004c0abc,FUN_004c0abc,near_miss,4,"stores its first argument plus the word at +4 of its third at +0xC4F8 of its second and returns 1: the game forms the store's base (add r3, r1, #0xC000) before the load, armcc after it; tried both operand orders and an inline setter"
+24,004cfa3c,FUN_004cfa3c,near_miss,4,stores its first argument plus the word at +4 of its third at +0xC4E8 of its second and returns 1: the same scheduling difference as 0x4C0ABC (the base formed after the load)
+24,004dd764,FUN_004dd764,near_miss,4,stores its first argument plus the word at +4 of its third at +0xC4E4 of its second and returns 1: the same scheduling difference as 0x4C0ABC (the base formed after the load)
+24,005d5e6c,FUN_005d5e6c,near_miss,0,table row: two functions in one row. 0x5D5E6C passes the member at +4 to the next function in a tail call --branchnop made a NOP; that function (0x5D5E74) clears the two words of its argument
+24,0061bb64,FUN_0061bb64,near_miss,6,copies the 6 bytes at +0x14E of its second argument into its first: the game loads the unaligned word at +0x14E with one ldr; a Vec3s assignment calls a copy helper and field copies use three ldrh
+24,00157c94,Unk157C94_Ctor,near_miss,1,"table row: the constructor's 24 bytes match (clears its four bytes, the last first), but the row is 28 bytes and also holds the bx lr at 0x157CAC"
+24,00115dfc,FUN_00115dfc,match,0,"clears the bytes at +0 and +1 and the words at +0x24, +8, +4 and +0xC; in src/game/unsorted/clear_bytes_words_115dfc.cpp"
+24,00160a74,FUN_00160a74,match,0,clears the Vec3s at +0x36 of the member at +0x8628; in src/game/unsorted/clear_vec3s_8628_36.cpp
+24,004dd700,FUN_004dd700,match,0,"stores the byte at +1 of its third argument at +0x87F4 of its second and its first argument plus the word at +4 of its third at +0x87F8, and returns 1; in src/game/unsorted/byte_87f4_base_87f8.cpp"
+24,00503108,FUN_00503108,match,0,"stores the byte at +1 of its third argument at +0xC4D0 of its second and its first argument plus the word at +4 of its third at +0xC4D4, and returns 1; in src/game/unsorted/byte_c4d0_base_c4d4.cpp"
+24,00168284,FUN_00168284,match,0,clears six words and the halfword at +0x18; in src/game/unsorted/clear_six_words_halfword.cpp
+24,004e65a8,FUN_004e65a8,match,0,"copies the four bytes at +4 of its third argument to +0x86C6, +0x86C7, +0x86C8 and +0x8916 of its second, and returns 1; in src/game/unsorted/four_bytes_86c6.cpp"
+24,001668b8,FUN_001668b8,match,0,"clears its words at +0xC, +0x58, +0x5C, +0 and +4, its bytes at +0x14 to +0x17 and its halfword at +0x20; in src/game/unsorted/clear_fields_1668b8.cpp"
+24,00140cc0,FUN_00140cc0,match,0,sets the word at +8 to 0x10000 and clears the rest; in src/game/unsorted/word_8_0x10000_clear_rest.cpp
+24,001328cc,FUN_001328cc,match,0,sets the word at +8 to 0x10000 and clears the rest; in src/game/unsorted/word_8_0x10000_clear_rest_2.cpp
+24,001122f0,FUN_001122f0,match,0,copies two word pairs from its arguments to +0xC and +0x14 and clears its other fields; in src/game/unsorted/two_word_pairs_c_14.cpp
+24,0040d338,FUN_0040d338,match,0,"copies the byte at +1 of the object at +0x9D4 to +0x9CD, and returns 0; in src/game/unsorted/byte_9cd_from_9d4.cpp"
+24,0013c68c,FUN_0013c68c,near_miss,3,"clears its first fields, then initialises the OsCriticalSection at +0x10 (FUN_0013c6ac) in a tail call: armcc stores with post-indexed writeback or forms +0x10 in r2 first, the game stores at plain offsets and adds 0x10 to r0 last; tried three forms"
+24,00140480,FUN_00140480,near_miss,5,"empties the LinkList at +0 and sets the word at +0xC to 1: register allocation, the game holds 0 in r2 and 1 in r1, armcc 0 in r3 and 1 in r2; tried field stores, a head pointer and other types"
+24,001582b0,FUN_001582b0,near_miss,4,"points the two words at +0x2C and +0x30 of each of three 0x34-byte entries at +8 at the entry: armcc stores the last entry's pointers with writeback (str r1, [r0, #104]!), the game with plain offsets; tried a loop, explicit stores and an inline Init per entry"
+24,00162900,Unk162900_Ctor,near_miss,2,"clears three words and three bytes and sets the byte at +0xD to 255 (Unk7CD980_Ctor calls it): register allocation, the game holds 255 in r3, armcc in r2; tried as a function, a constructor and with an s8 -1"
+24,005d0cd0,Unk5D0CD0_Ctor,near_miss,10,"clears three words, two bytes and four halfwords: register allocation, the game holds 0 in r2, armcc in r1, so every store differs; tried as a function and a constructor (as 0x162900)"
+24,00618424,FUN_00618424,near_miss,7,"copies the Vec3fs at +0x10 and +0x1C and the word at +0xC into its second argument: the game copies each Vec3f with its own base (the second stored with str and strd), armcc chains them with ldm/stm writeback; tried assignments, pointers and locals"
+24,005e29c8,FUN_005e29c8,near_miss,0,"table row: two functions in one row. 0x5E29C8 loads the pointer at +0x90 and tail-calls the next function, a branch --branchnop made a NOP; that function (0x5E29D0) stores its second argument in the halfword at +0x26"
+24,0060b680,FUN_0060b680,near_miss,0,"table row: two functions in one row. 0x60B680 loads the pointer at +0x68 and tail-calls the next function, a branch --branchnop made a NOP; that function (0x60B688) returns the word at +8"
+24,001a4134,FUN_001a4134,skipped,,"not C: hand-written assembly that stores through fp with post-indexing and returns with mov pc, lr"
+24,004939c4,FUN_004939c4,match,0,sets the player's unk_B2B (at +0x11E91); in src/game/unsorted/player_unk_b2b_set.cpp
+24,005a1894,FUN_005a1894,match,0,calls slot 21 (+0x54) of its object's vtable with its argument and the signed bytes at +0x18 and +0x19; in src/game/unsorted/vcall_54_bytes_18.cpp
+24,00120750,FUN_00120750,match,0,calls slot 4 (+0x10) of its object's vtable with the member at +0x94 and 4; in src/game/unsorted/vcall_10_draw_top.cpp
+24,00120768,FUN_00120768,match,0,calls slot 4 (+0x10) of its object's vtable with the member at +4 and 18; in src/game/unsorted/vcall_10_draw_top.cpp
+24,003c2f28,FUN_003c2f28,match,0,"copies the byte at +1 of the object at +0x12CB8 to +0x12CCC, and returns 0; in src/game/unsorted/byte_12ccc_from_12cb8.cpp"
+24,0043e1d0,FUN_0043e1d0,match,0,calls slot 8 (+0x20) of the second base class (at +0x334) of its second argument with its first; in src/game/unsorted/second_base_vcall_20.cpp
+24,0043e1e8,FUN_0043e1e8,match,0,calls slot 8 (+0x20) of the second base class (at +0x334) of its second argument with its first; in src/game/unsorted/second_base_vcall_20_2.cpp
+24,00618654,FUN_00618654,match,0,calls slot 7 (+0x1C) of its second argument's vtable with the member at +4 of its first; in src/game/unsorted/vcall_1c_member_4.cpp
+24,005f4b30,FUN_005f4b30,match,0,stores its argument at +0x184 of each of the three objects at +0x194; in src/game/unsorted/word_184_of_three.cpp
+24,0059dc4c,FUN_0059dc4c,match,0,copies four words into +0x180 of the object at +0x24C4; in src/game/unsorted/four_words_into_24c4.cpp
+24,0059dc8c,FUN_0059dc8c,match,0,copies four words into +0x190 of the object at +0x24C4; in src/game/unsorted/four_words_into_24c4.cpp
+24,00124688,FUN_00124688,match,0,stores its two arguments in the words at +4 and +8 of D_006A4514; in src/game/unsorted/global_6a4514_pair.cpp
+24,0019137c,FUN_0019137c,match,0,calls the function at +4 of D_006A40C4 with its argument; in src/game/unsorted/global_6a40c4_calls.cpp
+24,001ad5c0,FUN_001ad5c0,match,0,calls the function at +0 of D_006A40C4 with its argument; in src/game/unsorted/global_6a40c4_calls.cpp
+24,001f4e0c,FUN_001f4e0c,match,0,calls the function at +0xC of D_006919AC with its two arguments; in src/game/unsorted/global_6919ac_calls.cpp
+24,001f4e1c,FUN_001f4e1c,match,0,calls the function at +8 of D_006919AC with its two arguments; in src/game/unsorted/global_6919ac_calls.cpp
+24,0043a8d4,FUN_0043a8d4,match,0,calls the function at +4 of D_006919AC with its two arguments; in src/game/unsorted/global_6919ac_calls.cpp
+24,005e6638,FUN_005e6638,match,0,stores its second argument in the halfword D_006A3A1E; in src/game/unsorted/global_halfword_6a3a1e.cpp
+24,0013c46c,FUN_0013c46c,near_miss,0,"table row: two functions in one row. 0x13C46C is only a tail call to the next function, a branch --branchnop made a NOP; that function (0x13C470) returns &D_007C13A0"
+24,0020417c,FUN_0020417c,near_miss,6,"turns the player's focus to its model's yaw, levelling it, and clears the two Vec3s at +0x11E06 and +0x11E0C (Player padding): armcc forms the +0x11E00 base before the focus stores and holds the yaw in r3, the game forms it after them and reuses r2; tried void and s32 returns"
