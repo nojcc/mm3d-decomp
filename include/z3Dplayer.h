@@ -320,7 +320,8 @@ typedef struct Player {
     /* 0x11EE2 */ s16 unk_B76;
     /* 0x11EE4 */ f32 unk_B78;
     /* 0x11EE8 */ f32 unk_B7C;
-    /* 0x11EEC */ char unk_11EEC[0xE8];
+    /* 0x11EEC */ char unk_11EEC[0xB8];
+    /* 0x11FA4 */ MtxF unk_11FA4;
     /* 0x11FD4 */ MtxF shieldMf;
     /* 0x12004 */ char unk_12004[0x4C];
     /* 0x12050 */ u8 unk_D57;   // mm's (func_800BC270)

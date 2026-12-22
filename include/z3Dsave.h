@@ -17,8 +17,9 @@ typedef struct EquipmentData {
 typedef struct PermanentSceneFlags {
     /* 0x00 */ char unk_00[0x14];
     /* 0x14 */ uint32_t unk_14; // varies by scene (mm: for dungeons, the floors visited)
-    /* 0x18 */ char unk_18[0x8];
-} PermanentSceneFlags; // size = 0x20
+    /* 0x18 */ char unk_18[0x4];
+    /* 0x1C */ uint32_t unk_1C; // bits tested by FUN_004e478c
+} PermanentSceneFlags;          // size = 0x20
 
 // SaveData.scheduleEvents: an event's state in the notebook (docs/ui.md "The notebook's data").
 typedef struct ScheduleEventState {

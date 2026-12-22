@@ -1,6 +1,7 @@
 address,name,unit
 001054e0,FUN_001054e0,src/game/unsorted/empty_and_const
 00105aec,FUN_00105aec,src/game/unsorted/global_byte_loads
+00105afc,FUN_00105afc,src/game/unsorted/call_on_global_with_args
 00105e34,FUN_00105e34,src/game/unsorted/global_byte_loads
 00105e44,FUN_00105e44,src/game/unsorted/global_word_loads
 00105e90,FUN_00105e90,src/game/unsorted/global_byte_loads
@@ -8,6 +9,9 @@ address,name,unit
 00106740,FUN_00106740,src/game/unsorted/field_stores
 00107250,FUN_00107250,src/game/unsorted/ui_common_layouts_users
 00107e38,FUN_00107e38,src/game/unsorted/global_6a3edc_set
+001082bc,FUN_001082bc,src/game/unsorted/startup_call_chains
+001082d0,FUN_001082d0,src/game/unsorted/startup_call_chains
+00108300,FUN_00108300,src/game/unsorted/startup_call_chains
 00108450,FUN_00108450,src/game/unsorted/pooled_returns
 0010845c,FUN_0010845c,src/game/unsorted/bool_opposite_10d8
 00108a8c,FUN_00108a8c,src/game/unsorted/global_signed_byte_loads
@@ -23,6 +27,7 @@ address,name,unit
 00110268,FUN_00110268,src/game/unsorted/fnptr_call_260
 00110270,FUN_00110270,src/game/unsorted/self_pointers_10
 00110e70,GameAlloc_Cleanup,src/game/gamealloc_2
+00111078,FUN_00111078,src/game/unsorted/call_on_global_with_args
 001110f4,FUN_001110f4,src/game/unsorted/clear_byte_15_if_set
 001122f0,FUN_001122f0,src/game/unsorted/two_word_pairs_c_14
 001129a4,FUN_001129a4,src/game/unsorted/const_arg_tails
@@ -69,6 +74,7 @@ address,name,unit
 00121dd4,FUN_00121dd4,src/game/unsorted/pooled_returns
 0012264c,FUN_0012264c,src/game/unsorted/empty_and_const
 00123750,FUN_00123750,src/game/unsorted/global_word_loads
+00123760,FUN_00123760,src/game/unsorted/call_12f940_6a450c
 00123770,FUN_00123770,src/game/unsorted/global_6a3e14_word_pairs
 00123784,FUN_00123784,src/game/unsorted/global_byte_loads
 00123838,FUN_00123838,src/game/unsorted/global_6a3e14_word_pairs
@@ -172,6 +178,7 @@ address,name,unit
 00136290,FUN_00136290,src/game/unsorted/any_of_three_words
 0013653c,FUN_0013653c,src/game/unsorted/field_stores
 001366b4,FUN_001366b4,src/game/unsorted/global_take_word
+001376bc,FUN_001376bc,src/game/unsorted/pass_args_plus_one
 00137f28,Effect_Init,src/game/z_effect
 001380b4,FUN_001380b4,src/game/unsorted/clear_halfword_86ac
 001380c8,Distortion_Init,src/game/z_quake
@@ -265,6 +272,7 @@ address,name,unit
 00151f50,FUN_00151f50,src/game/unsorted/address_tails
 00152058,FUN_00152058,src/game/unsorted/two_words_14_if_set
 00152070,FUN_00152070,src/game/unsorted/product_280_plus_20
+0015208c,FUN_0015208c,src/game/unsorted/startup_call_chains
 00154010,FUN_00154010,src/game/unsorted/global_signed_byte_loads
 00154244,FUN_00154244,src/game/unsorted/global_signed_byte_loads
 00154254,FUN_00154254,src/game/unsorted/global_word_loads
@@ -281,6 +289,7 @@ address,name,unit
 00155d68,FUN_00155d68,src/game/unsorted/zero_stores_byte_tests
 00155d7c,FUN_00155d7c,src/game/unsorted/offset_tails
 00156568,FUN_00156568,src/game/grezzo/class_0063ba7c_list
+001565ac,FUN_001565ac,src/game/unsorted/pass_args_plus_one
 001565c0,FUN_001565c0,src/game/unsorted/call_1565dc_with_1e0
 00156ab0,FUN_00156ab0,src/game/unsorted/toggle_14
 00156b18,FUN_00156b18,src/game/unsorted/zero_stores_byte_tests_2
@@ -473,6 +482,7 @@ address,name,unit
 00192c60,FUN_00192c60,src/game/unsorted/global_word_loads
 0019346c,FUN_0019346c,src/game/unsorted/global_word_loads
 00193494,FUN_00193494,src/game/unsorted/byte_26_then_162ee4
+001938f0,FUN_001938f0,src/game/unsorted/call_on_global_with_args
 00193908,FUN_00193908,src/game/unsorted/owner_record_float
 00193dbc,FUN_00193dbc,src/game/unsorted/field_stores
 00193dc8,FUN_00193dc8,src/game/unsorted/field_stores
@@ -500,6 +510,7 @@ address,name,unit
 00199024,FUN_00199024,src/game/unsorted/self_plus_word
 001991a0,FUN_001991a0,src/game/unsorted/entry_12_when_byte_c
 00199244,FUN_00199244,src/game/unsorted/entry_word_from_3c
+001992d8,FUN_001992d8,src/game/unsorted/table_entry_copy_3c
 00199584,FUN_00199584,src/game/unsorted/self_plus_word
 001998e0,FUN_001998e0,src/game/unsorted/load_or_zero
 001998f0,FUN_001998f0,src/game/unsorted/load_or_zero
@@ -601,6 +612,7 @@ address,name,unit
 001c151c,FUN_001c151c,src/game/unsorted/empty_and_const
 001c1520,FUN_001c1520,src/game/unsorted/swapped_arg_calls
 001c15fc,FUN_001c15fc,src/game/unsorted/pooled_returns
+001c164c,FUN_001c164c,src/game/unsorted/call_1934a4_then_1c1664
 001c17e8,FUN_001c17e8,src/game/unsorted/swapped_arg_calls
 001c20a4,FUN_001c20a4,src/game/unsorted/clear_two_words_byte_8
 001c20b8,FUN_001c20b8,src/game/unsorted/clear_three_words_byte_c
@@ -621,6 +633,8 @@ address,name,unit
 001c902c,FUN_001c902c,src/game/unsorted/seq_player_mgr_wrappers
 001c9cbc,FUN_001c9cbc,src/game/unsorted/ocarina_mgr_wrappers
 001ca5ac,FUN_001ca5ac,src/game/grezzo/ocarina_mgr
+001cbb0c,FUN_001cbb0c,src/game/unsorted/call_on_global_with_args
+001cbb20,FUN_001cbb20,src/game/unsorted/call_on_global_with_args
 001cc1e0,FUN_001cc1e0,src/game/unsorted/zero_stores_byte_tests
 001cc680,FUN_001cc680,src/game/unsorted/range_start_end_1c
 001cc690,FUN_001cc690,src/game/unsorted/reset_78_80
@@ -645,6 +659,7 @@ address,name,unit
 001d3f5c,Math3D_TriLineIntersect,src/game/sys_math3d
 001d41d4,Math3D_PointRelativeToCubeVertices,src/game/sys_math3d
 001d5ca8,FUN_001d5ca8,src/game/unsorted/byte_8_of_6b0970_sub
+001d60d0,FUN_001d60d0,src/game/unsorted/call_on_global_with_args
 001d6780,FUN_001d6780,src/game/unsorted/unk_1d6628
 001d67c0,FUN_001d67c0,src/game/unsorted/swapped_arg_calls
 001d6f20,FUN_001d6f20,src/game/grezzo/class_0063b520_node
@@ -656,6 +671,7 @@ address,name,unit
 001d9028,FUN_001d9028,src/game/sys_math3d
 001d90bc,FUN_001d90bc,src/game/sys_math3d
 001d9918,FUN_001d9918,src/game/unsorted/global_signed_byte_loads
+001d9984,FUN_001d9984,src/game/unsorted/slot_halfword_by_131c
 001da234,FUN_001da234,src/game/unsorted/global_word_loads
 001dae18,FUN_001dae18,src/game/z_inventory
 001dbef8,Inventory_GetSkullTokenCount,src/game/z_inventory
@@ -1009,6 +1025,7 @@ address,name,unit
 0024e448,BossHakugin_Throw,src/game/actors/Boss_Hakugin/z_boss_hakugin
 0024e620,EnLookNuts_RunToPlayer,src/game/actors/En_Look_Nuts/z_en_look_nuts
 0024f134,func_808D0F80,src/game/actors/En_Floormas/z_en_floormas
+0024f5b8,FUN_0024f5b8,src/game/unsorted/timer_220_count_224_kill
 0024f5f0,EnWdhand_FailedToGrabPlayer,src/game/actors/En_Wdhand/z_en_wdhand_2
 002509c8,EnKnight_Dead,src/game/actors/En_Knight/z_en_knight_6
 00250a08,EnKame_BurstIntoFlames,src/game/actors/En_Kame/z_en_kame_3
@@ -1194,6 +1211,7 @@ address,name,unit
 002848e0,ObjLightSwitch_Enabled,src/game/actors/Obj_Lightswitch/z_obj_lightswitch
 002849cc,func_809A57F4,src/game/actors/Obj_Armos/z_obj_armos
 00284e0c,EnYb_WaitForMidnight,src/game/actors/En_Yb/z_en_yb_4
+00284fb0,FUN_00284fb0,src/game/unsorted/set_144_final_hours
 002851cc,EnAni_HangInTree,src/game/actors/En_Ani/z_en_ani_3
 002852d0,FUN_002852d0,src/game/unsorted/kill_on_week_event
 002852ec,EnYb_TeachingDanceFinish,src/game/actors/En_Yb/z_en_yb_3
@@ -1769,6 +1787,7 @@ address,name,unit
 00332084,ObjUm_StartCs,src/game/actors/Obj_Um/z_obj_um
 0033212c,func_80A3A4AC,src/game/actors/En_Elfgrp/z_en_elfgrp_4
 003327b8,func_80A0B184,src/game/actors/Bg_Dy_Yoseizo/z_bg_dy_yoseizo
+003334a0,FUN_003334a0,src/game/unsorted/limb_update_spheres_a48
 003335a0,EnAni_DefaultBlink,src/game/actors/En_Ani/z_en_ani
 003335f0,FUN_003335f0,src/game/actors/En_Tab/z_en_tab
 003335f4,Inventory_HasEmptyBottle,src/game/z_parameter
@@ -1911,6 +1930,7 @@ address,name,unit
 00367d50,FUN_00367d50,src/game/unsorted/count_fc8_then_kill
 00367d70,func_8099599C,src/game/actors/En_Skb/z_en_skb
 00368e40,FUN_00368e40,src/game/unsorted/empty_and_const
+0036a21c,FUN_0036a21c,src/game/unsorted/delete_bg_free_models
 0036b8c8,FUN_0036b8c8,src/game/actors/En_GirlA/z_en_girla_4
 0036c7c0,func_80967148,src/game/actors/En_Weather_Tag/z_en_weather_tag
 0036cb04,FUN_0036cb04,src/game/unsorted/final_hours_check
@@ -1941,6 +1961,8 @@ address,name,unit
 00377004,FUN_00377004,src/game/actors/En_In/z_en_in
 00377090,SubS_AngleDiffLessEqual,src/game/z_sub_s
 00377150,FUN_00377150,src/game/unsorted/unlink_pair_128
+0037721c,FUN_0037721c,src/game/unsorted/destroy_cylinder_ea4
+0037747c,FUN_0037747c,src/game/unsorted/free_model_fe8_clear_10fc4
 003791e4,FUN_003791e4,src/game/unsorted/slot_12540_set
 003791fc,ObjMine_GetUnitVec3f,src/game/actors/Obj_Mine/z_obj_mine
 00379764,func_80A4EE48,src/game/actors/En_Mkk/z_en_mkk
@@ -2236,6 +2258,7 @@ address,name,unit
 003cc57c,FUN_003cc57c,src/game/unsorted/empty_and_const
 003cc8c4,FUN_003cc8c4,src/game/unsorted/empty_and_const
 003cc8c8,FUN_003cc8c8,src/game/unsorted/empty_and_const
+003cd220,FUN_003cd220,src/game/unsorted/limb_draws_at_matrix
 003cdb24,FUN_003cdb24,src/game/unsorted/empty_and_const
 003ce664,func_80963630,src/game/actors/En_Fu/z_en_fu
 003ce860,FUN_003ce860,src/game/unsorted/empty_and_const
@@ -2423,6 +2446,7 @@ address,name,unit
 004095fc,func_80B3C260,src/game/actors/Obj_Ghaka/z_obj_ghaka_2
 00409674,FUN_00409674,src/game/unsorted/empty_and_const
 00409768,FUN_00409768,src/game/unsorted/free_model_slot_pairs
+004098a0,FUN_004098a0,src/game/unsorted/delete_bg_free_models
 004098e0,ObjHgdoor_StopCs,src/game/actors/Obj_Hgdoor/z_obj_hgdoor_2
 00409e34,ObjKibako_Init,src/game/actors/Obj_Kibako/z_obj_kibako
 0040a17c,FUN_0040a17c,src/game/unsorted/empty_and_const
@@ -2730,6 +2754,7 @@ address,name,unit
 004626d0,FUN_004626d0,src/game/unsorted/empty_and_const
 004626d4,EnTanron6_Update,src/game/actors/En_Tanron6/z_en_tanron6_2
 004636f8,EnTuboTrap_Init,src/game/actors/En_Tubo_Trap/z_en_tubo_trap
+00464130,FUN_00464130,src/game/unsorted/delete_bg_free_models
 004645e4,FUN_004645e4,src/game/unsorted/empty_and_const
 004645f8,FUN_004645f8,src/game/unsorted/global_signed_byte_loads
 00464668,FUN_00464668,src/game/actors/En_Horse/z_en_horse_3
@@ -2746,6 +2771,7 @@ address,name,unit
 00464ec0,FUN_00464ec0,src/game/unsorted/empty_and_const
 0046590c,ObjHariko_Update,src/game/actors/Obj_Hariko/z_obj_hariko
 00465950,ObjHariko_BobHead,src/game/actors/Obj_Hariko/z_obj_hariko
+004659ec,FUN_004659ec,src/game/unsorted/draw_two_models
 00465a28,ObjHgdoor_Update,src/game/actors/Obj_Hgdoor/z_obj_hgdoor
 00465c6c,ObjIcePoly_Init,src/game/actors/Obj_Ice_Poly/z_obj_ice_poly
 00465ebc,ObjIcePoly_Destroy,src/game/actors/Obj_Ice_Poly/z_obj_ice_poly
@@ -2828,6 +2854,7 @@ address,name,unit
 004726fc,func_80893A9C,src/game/actors/En_Tite/z_en_tite_2
 00472804,Actor_PlaySfx_FlaggedCentered2,src/game/z_actor
 00472df8,FUN_00472df8,src/game/unsorted/arrow_dmg_flags
+004735fc,FUN_004735fc,src/game/unsorted/delete_bg_free_models
 0047363c,FUN_0047363c,src/game/unsorted/empty_and_const
 00473640,FUN_00473640,src/game/unsorted/empty_and_const
 00473fb0,FUN_00473fb0,src/game/unsorted/empty_and_const
@@ -2915,6 +2942,7 @@ address,name,unit
 004939c4,FUN_004939c4,src/game/unsorted/player_unk_b2b_set
 004939d8,FUN_004939d8,src/game/unsorted/player_state2_80000_av1
 00493a18,func_800A817C,src/game/z_en_item00
+00493d28,FUN_00493d28,src/game/unsorted/call_4740d4_62737c
 00493d38,FUN_00493d38,src/game/unsorted/empty_and_const
 00493d3c,FUN_00493d3c,src/game/unsorted/call_if_third_arg
 00493f48,FUN_00493f48,src/game/unsorted/empty_and_const
@@ -3029,6 +3057,7 @@ address,name,unit
 004b1700,Actor_PlaySfx_FlaggedTimer,src/game/z_actor
 004b1a88,BgCraceMovebg_Destroy,src/game/actors/Bg_Crace_Movebg/z_bg_crace_movebg
 004b1b1c,ObjKibako2_Draw,src/game/actors/Obj_Kibako2/z_obj_kibako2_2
+004b29d0,FUN_004b29d0,src/game/unsorted/draw_two_models
 004b2c24,FUN_004b2c24,src/game/unsorted/empty_and_const
 004b2c28,FUN_004b2c28,src/game/unsorted/empty_and_const
 004b2c2c,func_80B40100,src/game/actors/Bg_Goron_Oyu/z_bg_goron_oyu_2
@@ -3230,6 +3259,7 @@ address,name,unit
 004e3a30,FUN_004e3a30,src/game/unsorted/address_float_halfword_stores
 004e3b8c,FUN_004e3b8c,src/game/actors/En_Rail_Skb/z_en_rail_skb
 004e46c8,func_80169AFC,src/game/z_play
+004e478c,FUN_004e478c,src/game/unsorted/scene_flags_1c_bit
 004e47dc,FUN_004e47dc,src/game/unsorted/map_room_value
 004e4e3c,Math3D_LineClosestToPoint,src/game/sys_math3d
 004e5274,Math3D_SphVsSphOverlap,src/game/sys_math3d
@@ -3277,6 +3307,7 @@ address,name,unit
 004eb9c8,FUN_004eb9c8,src/game/unsorted/address_float_halfword_stores
 004ebf80,FUN_004ebf80,src/game/unsorted/address_float_halfword_stores
 004ec6cc,FUN_004ec6cc,src/game/unsorted/global_signed_byte_loads
+004ec774,FUN_004ec774,src/game/unsorted/switch_flag_bits_6890f4_2
 004ec7ac,FUN_004ec7ac,src/game/unsorted/global_7b1558_stores
 004ec7cc,DynaPolyActor_IsPlayerAbove,src/game/z_bg_item
 004ec7dc,FUN_004ec7dc,src/game/z_bg_item
@@ -3489,6 +3520,7 @@ address,name,unit
 0052a924,EnZo_TreadWater,src/game/actors/En_Zo/z_en_zo
 0052abd0,EnBjt_Talk,src/game/actors/En_Bjt/z_en_bjt
 0052af34,FUN_0052af34,src/game/actors/En_GirlA/z_en_girla
+0052b9f0,FUN_0052b9f0,src/game/unsorted/approach_shape_yaw
 0052bddc,func_80A50F38,src/game/actors/En_Dnh/z_en_dnh_2
 0052be40,func_80B3D338,src/game/actors/En_Dnp/z_en_dnp
 0052c2e0,func_80B3D558,src/game/actors/En_Dnp/z_en_dnp_3
@@ -3518,6 +3550,7 @@ address,name,unit
 005306f8,EnTruMt_ChangeAnim,src/game/actors/En_Tru_Mt/z_en_tru_mt
 00531054,EnInvadepohDemo_Cow_FollowPath,src/game/actors/En_Invadepoh_Demo/z_en_invadepoh_demo
 005319b8,FUN_005319b8,src/game/unsorted/empty_and_const
+00532d60,FUN_00532d60,src/game/unsorted/limb_draws_at_matrix
 00535138,FUN_00535138,src/game/unsorted/empty_and_const
 005354ec,FUN_005354ec,src/game/unsorted/empty_and_const
 00535538,FUN_00535538,src/game/unsorted/empty_and_const
@@ -3760,6 +3793,7 @@ address,name,unit
 005890a4,EnTsn_Fisherman_Idle,src/game/actors/En_Tsn/z_en_tsn
 005897ec,FUN_005897ec,src/game/unsorted/empty_and_const
 00589b7c,func_80BDD79C,src/game/actors/En_Zow/z_en_zow
+0058a250,FUN_0058a250,src/game/unsorted/sfx_when_268c_and_148
 0058a648,func_80BDE090,src/game/actors/En_Talk/z_en_talk
 0058ab5c,func_8096EFD0,src/game/actors/Elf_Msg2/z_elf_msg2_2
 0058abc0,FUN_0058abc0,src/game/unsorted/empty_and_const
@@ -3817,8 +3851,10 @@ address,name,unit
 0059bd7c,FUN_0059bd7c,src/game/unsorted/empty_and_const
 0059c038,FUN_0059c038,src/game/unsorted/empty_and_const
 0059c06c,FUN_0059c06c,src/game/unsorted/player_action_21ba40_swing
+0059c09c,FUN_0059c09c,src/game/unsorted/player_matrix_copies
 0059c0b0,FUN_0059c0b0,src/game/unsorted/player_flags_call_4
 0059c0c0,FUN_0059c0c0,src/game/unsorted/player_flags_12aed
+0059c32c,FUN_0059c32c,src/game/unsorted/player_matrix_copies
 0059c4d8,FUN_0059c4d8,src/game/unsorted/player_talk_actor_id
 0059c4f0,FUN_0059c4f0,src/game/unsorted/player_talk_actor_id
 0059dc18,FUN_0059dc18,src/game/unsorted/cs_color_target
@@ -3923,6 +3959,7 @@ address,name,unit
 005b5090,FUN_005b5090,src/game/unsorted/schedule_steps
 005b5144,FUN_005b5144,src/game/unsorted/schedule_steps
 005b5160,FUN_005b5160,src/game/unsorted/zero_stores_byte_tests
+005b52d0,FUN_005b52d0,src/game/unsorted/map_flag_shown
 005b5988,FUN_005b5988,src/game/unsorted/word_2a0_flag_28d
 005b5998,FUN_005b5998,src/game/unsorted/empty_and_const
 005b59e8,FUN_005b59e8,src/game/unsorted/empty_and_const
@@ -4052,6 +4089,7 @@ address,name,unit
 005c77fc,FUN_005c77fc,src/game/unsorted/empty_and_const
 005d0394,FUN_005d0394,src/game/unsorted/empty_and_const
 005d0398,FUN_005d0398,src/game/unsorted/global_6a3e14_word_pairs
+005d0b10,FUN_005d0b10,src/game/unsorted/pass_args_plus_one
 005d0e28,FUN_005d0e28,src/game/unsorted/address_tails
 005d1608,FUN_005d1608,src/game/unsorted/empty_and_const
 005d1dc4,Unk63B1DC_Seek,src/game/grezzo/class_0063b1dc
@@ -4206,6 +4244,7 @@ address,name,unit
 005e6b10,Unk63BC70_Dtor,src/game/grezzo/class_0063bc70
 005e6c20,FUN_005e6c20,src/game/unsorted/byte_1_flip
 005e6ec0,FUN_005e6ec0,src/game/unsorted/copy_quad_1c0
+005e7d24,FUN_005e7d24,src/game/unsorted/store_4fc_copy_matrix_540
 005e7db4,FUN_005e7db4,src/game/unsorted/field_stores
 005e7dc0,FUN_005e7dc0,src/game/unsorted/field_stores
 005e8754,FUN_005e8754,src/game/grezzo/class_0063bd58
@@ -4277,6 +4316,7 @@ address,name,unit
 005f004c,FUN_005f004c,src/game/grezzo/class_0063c138
 005f0960,FUN_005f0960,src/game/unsorted/byte_2d8_index_below_5
 005f0a78,FUN_005f0a78,src/game/grezzo/class_0063c168
+005f1754,FUN_005f1754,src/game/unsorted/clear_three_ui_anims
 005f17ec,FUN_005f17ec,src/game/unsorted/slot_object_3c
 005f1848,FUN_005f1848,src/game/unsorted/sub_word_c_equals_word
 005f2284,FUN_005f2284,src/game/unsorted/player_anim_from_290
@@ -4285,6 +4325,7 @@ address,name,unit
 005f23e4,FUN_005f23e4,src/game/unsorted/adds_and_zero_stores
 005f23f0,FUN_005f23f0,src/game/unsorted/adds_and_zero_stores
 005f27bc,FUN_005f27bc,src/game/unsorted/adds_and_zero_stores
+005f2900,FUN_005f2900,src/game/unsorted/fd870_vtable_stores_2
 005f2940,Unk63C168_Dtor,src/game/grezzo/class_0063c168
 005f2988,FUN_005f2988,src/game/unsorted/unk_play_ccc4
 005f2a68,FUN_005f2a68,src/game/unsorted/unk_play_ccc4
@@ -4301,6 +4342,7 @@ address,name,unit
 005f3328,Unk63C1F8_Dtor,src/game/grezzo/class_0063c1f8
 005f3350,FUN_005f3350,src/game/grezzo/class_0063c228
 005f3374,Unk63C228_vfunc_1C,src/game/grezzo/class_0063c228
+005f3478,FUN_005f3478,src/game/unsorted/fd870_vtable_stores_2
 005f34b0,Unk63C228_Dtor,src/game/grezzo/class_0063c228
 005f37d4,FUN_005f37d4,src/game/grezzo/class_0063c258
 005f3c00,FUN_005f3c00,src/game/unsorted/sub_word_c_equals_word
@@ -4342,6 +4384,7 @@ address,name,unit
 005f587c,Unk63C38C_Dtor,src/game/grezzo/class_0063c38c
 005f5ae8,Unk63C3BC_vfunc_20,src/game/grezzo/class_0063c3bc
 005f6b94,Unk63C3BC_vfunc_0C,src/game/grezzo/class_0063c3bc
+005f6b98,FUN_005f6b98,src/game/unsorted/fd870_vtable_stores_2
 005f6bd0,Unk63C3BC_Dtor,src/game/grezzo/class_0063c3bc
 005f6c80,FUN_005f6c80,src/game/unsorted/store_into_returned
 005f6c98,Unk63C3F0_Dtor,src/game/grezzo/class_0063c3f0
@@ -4357,6 +4400,7 @@ address,name,unit
 005f834c,Unk63C4A4_vfunc_28,src/game/grezzo/class_0063c4a4
 005f839c,FUN_005f839c,src/game/grezzo/class_0063c4a4
 005f8434,Unk63C4A4_vfunc_0C,src/game/grezzo/class_0063c4a4
+005f8438,FUN_005f8438,src/game/unsorted/fd870_vtable_stores_2
 005f846c,Unk63C4A4_Dtor,src/game/grezzo/class_0063c4a4
 005f86c8,Unk63C4D8_Dtor,src/game/grezzo/class_0063c4d8
 005f874c,FUN_005f874c,src/game/unsorted/store_into_returned
@@ -4382,6 +4426,7 @@ address,name,unit
 005fb2e0,FUN_005fb2e0,src/game/unsorted/store_into_returned
 005fb2f8,Unk63C70C_Dtor,src/game/grezzo/class_0063c70c
 005fb378,FUN_005fb378,src/game/unsorted/map_layout_entry
+005fb550,FUN_005fb550,src/game/unsorted/call_5fb3ac_return_280
 005fb598,FUN_005fb598,src/game/unsorted/shifted_pointer_calls
 005fb5ac,FUN_005fb5ac,src/game/unsorted/empty_and_const
 005fbf78,Unk63C770_vfunc_20,src/game/grezzo/class_0063c770
@@ -4421,6 +4466,7 @@ address,name,unit
 00601b78,ItemIcon_SetFrame,src/game/unsorted/item_icon
 00601cac,FUN_00601cac,src/game/grezzo/class_0063cc30
 00601f74,ItemIcon_FrameOf,src/game/unsorted/item_icon
+00602094,FUN_00602094,src/game/unsorted/fd870_vtable_stores_2
 006020c8,Unk63CC30_Dtor,src/game/grezzo/class_0063cc30
 006020cc,FUN_006020cc,src/game/grezzo/class_0063cc60
 006020f8,FUN_006020f8,src/game/unsorted/empty_getters_00600000
@@ -4561,6 +4607,7 @@ address,name,unit
 00609d8c,FUN_00609d8c,src/game/unsorted/adds_and_zero_stores
 00609e2c,FUN_00609e2c,src/game/unsorted/empty_and_const
 00609e5c,FUN_00609e5c,src/game/unsorted/empty_and_const
+0060a194,FUN_0060a194,src/game/unsorted/release_object_58
 0060a214,FUN_0060a214,src/game/unsorted/play_11008_entry
 0060a4b8,FUN_0060a4b8,src/game/unsorted/self_plus_word
 0060a518,FUN_0060a518,src/game/unsorted/halfword_12aea_differs

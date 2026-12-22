@@ -8429,3 +8429,103 @@ run,address,name,outcome,words_off,reason
 24,002320e0,FUN_002320e0,match,0,"stores 4 at +0x20, the byte at +8 of D_006A0158 at +8, its second argument at +9 and its next three at +0xC; in src/game/unsorted/record_type_5_4.cpp"
 24,00311314,FUN_00311314,match,0,MM3D's action for Deku Flower platforms with no switch to wait for (include in z_obj_raillift.h): switches to ObjRaillift_Move once the player stands on the platform or on the actor it holds; in src/game/actors/Obj_Raillift/z_obj_raillift_2.cpp
 24,004ab500,FUN_004ab500,match,0,"draws the model at +0x208 with the matrix at +0x14C, then calls FUN_004ab534; in src/game/unsorted/draw_208_then_4ab534.cpp"
+24,0010fdf8,FUN_0010fdf8,skipped,,"hand-written assembly: an SVC 0x02 wrapper, with SVC 0x0A after it"
+24,0015ba3c,FUN_0015ba3c,near_miss,0,table row: a mid-function NOP joins two functions in one row
+24,0010846c,FUN_0010846c,near_miss,0,table row: a mid-function NOP joins two functions in one row
+24,00129968,FUN_00129968,near_miss,0,table row: a mid-function NOP joins two functions in one row
+24,003d8100,FUN_003d8100,near_miss,,"sets up arguments for an inlined call that returns a constant, as 0x42E95C does, which armcc folds away"
+24,003f7c0c,FUN_003f7c0c,near_miss,,"sets up arguments for an inlined call that returns a constant, as 0x42E95C does, which armcc folds away"
+24,0048e534,FUN_0048e534,near_miss,,"sets up arguments for an inlined call that returns a constant, as 0x42E95C does, which armcc folds away"
+24,0048e56c,FUN_0048e56c,near_miss,,"sets up arguments for an inlined call that returns a constant, as 0x42E95C does, which armcc folds away"
+24,004f8580,FUN_004f8580,near_miss,6,"draws the model at +0x214 with the actor's matrix, when there is one; the game loads the model into r2 first and copies it to r0, armcc loads it into r0"
+24,0046bedc,FUN_0046bedc,near_miss,3,"when no cutscene is running, sets bit 0x20 of the byte at save+0x12CB and kills the actor; the byte is past weekEventReg and the save has no field for it"
+24,0021a184,FUN_0021a184,near_miss,13,"stores itself at +0x68 of its second argument and calls FUN_0021a1c8 when the byte at +0x6BC is set, else FUN_0021a1bc; the game sets up the arguments of an inlined call"
+24,004aa580,FUN_004aa580,near_miss,6,"deletes the BgActor, destroys a tris collider and frees a model; register order: the game keeps play in r4 and self in r5"
+24,001986cc,FUN_001986cc,near_miss,13,"points the words at +0 to +0x18 at +4, clears +0x10 and +0x1C and stores its argument at +0x20; the game computes +4 twice, as two inlined constructors would"
+24,002e4f4c,FUN_002e4f4c,near_miss,,"sets up arguments for an inlined call that returns a constant, as 0x42E95C does, which armcc folds away"
+24,003ae700,FUN_003ae700,near_miss,,"sets up arguments for an inlined call that returns a constant, as 0x42E95C does, which armcc folds away"
+24,003b3a00,FUN_003b3a00,near_miss,,"sets up arguments for an inlined call that returns a constant, as 0x42E95C does, which armcc folds away"
+24,003d2b44,FUN_003d2b44,near_miss,,"sets up arguments for an inlined call that returns a constant, as 0x42E95C does, which armcc folds away"
+24,001cdbe0,FUN_001cdbe0,near_miss,0,table row: a mid-function NOP joins two functions in one row
+24,004e0020,FUN_004e0020,near_miss,,table row: the row starts inside the function before it (an Actor_Kill tail and its pool)
+24,0030052c,FUN_0030052c,skipped,,"runtime library: classifies the double on the stack (zero, subnormal, infinite or NaN)"
+24,00130c9c,FUN_00130c9c,near_miss,,a constructor: stores two vtables and runs Unk63B464_Ctor on a member; the classes are not declared
+24,00472ed0,FUN_00472ed0,near_miss,4,"deletes the BgActor when the params are 0, then frees the model slots at +0x268; the game moves play to r0 before loading the id, armcc after"
+24,005c2a00,FUN_005c2a00,near_miss,6,"stores D_0063A7FC and D_0063A7FC + 0x9C at +0 and +0x20 of FUN_005a1bfc's object, likely two vtables of one class; armcc loads the second address from the pool"
+24,001eccb0,FUN_001eccb0,near_miss,9,"for type 15, sets the function at +0x524 and kills the actor unless the player has a state flag in 0x300006C0; armcc swaps the registers holding the player and the mask"
+24,006129a4,FUN_006129a4,near_miss,4,"0x6756 when FUN_00199900 gives 0 to 2, 0x6758 for 3, else 0; the game loads 0x6756 before the compares"
+24,0044e19c,FUN_0044e19c,near_miss,8,"draws the model at +0x21C when the word at +0x1F8 is not -1 and there is a model; the game keeps the loads in r1 and r2, armcc in r0"
+24,004332d4,FUN_004332d4,near_miss,7,"clears the byte at +0xCD57 of the play state when its word at +0x138 changed since D_00686C54, then runs the function at +0x1F8; armcc swaps r2 and r3"
+24,001608ec,FUN_001608ec,near_miss,7,"frees the model its argument points to, counting D_0064FB70's +0xC down; armcc returns early before the push, the game tests with movs after it"
+24,004ab4c0,FUN_004ab4c0,near_miss,,"sets up arguments for an inlined call that returns a constant, as 0x42E95C does, which armcc folds away"
+24,005d4138,FUN_005d4138,near_miss,0,table row: a mid-function NOP joins two functions in one row
+24,0018072c,FUN_0018072c,near_miss,0,table row: a mid-function NOP joins two functions in one row
+24,00123650,FUN_00123650,near_miss,0,table row: the row starts with the NOP that ends the function before it
+24,00100000,FUN_00100000,skipped,,"runtime startup: the entry point, which calls the startup routines and switches to Thumb"
+24,00100014,FUN_00100014,skipped,,runtime startup: runs the startup routines after the entry point
+24,0061ce0c,FUN_0061ce0c,skipped,,runtime library: builds a quiet NaN double through 0x61CE90
+24,00395bb0,FUN_00395bb0,near_miss,,"calls 0x609F48 on a condition its caller set (bleq with no compare), then returns 0; C cannot express it"
+24,005c76a4,FUN_005c76a4,near_miss,4,"closes the handles at +4 and +0, clearing each, and returns its argument; the game keeps the address +4 in r5, as an inlined member destructor would, and armcc does not with a helper or a destructor"
+24,004c7750,FUN_004c7750,near_miss,2,"deletes the BgActor, then frees a model slot list when its first slot is set; the game moves self to r0 before the branch, armcc after"
+24,004cf8c0,FUN_004cf8c0,near_miss,2,"deletes the BgActor, then frees a model slot list when its first slot is set; the game moves self to r0 before the branch, armcc after"
+24,005c6038,FUN_005c6038,near_miss,3,"destination argument first: reports 0xC88044AA with its pc through FUN_00192e1c; the game loads the result before taking the pc, armcc after"
+24,005f146c,FUN_005f146c,near_miss,,hands its second argument to UiWidget_SetVisible for the widget at +0x3C of an object it points to; UiWidget_SetVisible is static in item_icon.cpp
+24,005f22a8,FUN_005f22a8,near_miss,,hands its second argument to UiWidget_SetVisible for the widget at +0x3C of an object it points to; UiWidget_SetVisible is static in item_icon.cpp
+24,005f3858,FUN_005f3858,near_miss,,hands its second argument to UiWidget_SetVisible for the widget at +0x3C of an object it points to; UiWidget_SetVisible is static in item_icon.cpp
+24,00261418,FUN_00261418,near_miss,3,destination argument first: frees its argument into the heap at D_0079C874; the game loads the heap before moving the pointer
+24,00162874,FUN_00162874,near_miss,3,"closes the handle in D_006B08A8 and replaces it with D_006306D8, returning a failed result; the game tests the result's sign with lsrs, armcc with cmp"
+24,001dadf4,FUN_001dadf4,near_miss,,"table row: a data word follows the call, so the row is not one function"
+24,001c3cbc,FUN_001c3cbc,near_miss,1,"calls FUN_001ce5f0 with its two arguments and a 64-bit word of D_00632330, without a tail call; the game loads the table into r2, armcc into r3"
+24,001c3d58,FUN_001c3d58,near_miss,1,"calls FUN_001ce5f0 with its two arguments and a 64-bit word of D_00632330, without a tail call; the game loads the table into r2, armcc into r3"
+24,001c3d84,FUN_001c3d84,near_miss,1,"calls FUN_001ce5f0 with its two arguments and a 64-bit word of D_00632330, without a tail call; the game loads the table into r2, armcc into r3"
+24,001c3d9c,FUN_001c3d9c,near_miss,1,"calls FUN_001ce5f0 with its two arguments and a 64-bit word of D_00632330, without a tail call; the game loads the table into r2, armcc into r3"
+24,001c3e48,FUN_001c3e48,near_miss,1,"calls FUN_001ce5f0 with its two arguments and a 64-bit word of D_00632330, without a tail call; the game loads the table into r2, armcc into r3"
+24,001c3f94,FUN_001c3f94,near_miss,1,"calls FUN_001ce5f0 with its two arguments and a 64-bit word of D_00632330, without a tail call; the game loads the table into r2, armcc into r3"
+24,00506804,FUN_00506804,near_miss,8,"kills the actor unless the play state's word at +0x10FC4 and the actor's parent are set, else updates the skeleton; the game reaches +0x10FC4 as +0x10000 then +0xFC4, armcc through the pool"
+24,0058a250,FUN_0058a250,match,0,plays sound 0x100037F when the byte at +0x268C of its second argument is set and its halfword at +0x148 is 25; in src/game/unsorted/sfx_when_268c_and_148.cpp
+24,005f8438,FUN_005f8438,match,0,stores D_0063C4A4 in the first word of FUN_005fd870's object and clears some of its fields; in src/game/unsorted/fd870_vtable_stores_2.cpp
+24,00602094,FUN_00602094,match,0,stores D_0063CC30 in the first word of FUN_005fd870's object and clears some of its fields; in src/game/unsorted/fd870_vtable_stores_2.cpp
+24,005f3478,FUN_005f3478,match,0,stores D_0063C228 in the first word of FUN_005fd870's object and clears some of its fields; in src/game/unsorted/fd870_vtable_stores_2.cpp
+24,005f6b98,FUN_005f6b98,match,0,stores D_0063C3BC in the first word of FUN_005fd870's object and clears some of its fields; in src/game/unsorted/fd870_vtable_stores_2.cpp
+24,005f2900,FUN_005f2900,match,0,stores D_0063C168 in the first word of FUN_005fd870's object and clears some of its fields; in src/game/unsorted/fd870_vtable_stores_2.cpp
+24,001d9984,FUN_001d9984,match,0,"-1 when FUN_001c12b0 gives 0, else the halfword at +2 of the object in slot N (of the array at +0x10A8), where N is the halfword at +0x131C; in src/game/unsorted/slot_halfword_by_131c.cpp"
+24,0024f5b8,FUN_0024f5b8,match,0,"when the timer at +0x220 is 0, sets it to 3 and counts the halfword at +0x224 up, killing the actor once it passes 5; in src/game/unsorted/timer_220_count_224_kill.cpp"
+24,003cd220,FUN_003cd220,match,0,"draws the model at +0xAA4 of its fourth argument with the matrix its third points to, for limb 8 when the word at +0xACC is 3; in src/game/unsorted/limb_draws_at_matrix.cpp"
+24,00532d60,FUN_00532d60,match,0,"draws the model at +0x284 of its fourth argument with the matrix its third points to, for limb 1 while week event flag 87, 0x02 is clear; in src/game/unsorted/limb_draws_at_matrix.cpp"
+24,004ec774,FUN_004ec774,match,0,"clears bit 0x02 of flag byte 8 of D_006890F4 when switch flag 10 is set, else sets bit 0x02 of flag byte 0; in src/game/unsorted/switch_flag_bits_6890f4_2.cpp"
+24,0060a194,FUN_0060a194,match,0,"sets the word at +8 of the object at +0x58 to -1 and frees it, when there is one, and clears the pointer; returns its argument; in src/game/unsorted/release_object_58.cpp"
+24,001992d8,FUN_001992d8,match,0,looks up the entry for its second argument in the block at +0x3C and copies its first two words and its data address to its third argument; whether there was one; in src/game/unsorted/table_entry_copy_3c.cpp
+24,00284fb0,FUN_00284fb0,match,0,"sets the function at +0x144 to FUN_004ab100 in the final hours or once week event flag 8, 0x40 is set, else clears it; in src/game/unsorted/set_144_final_hours.cpp"
+24,0036a21c,FUN_0036a21c,match,0,"deletes the BgActor whose id is at +0x1F8 and frees the model at +0x23C when there is one, clearing it; in src/game/unsorted/delete_bg_free_models.cpp"
+24,004098a0,FUN_004098a0,match,0,deletes the BgActor whose id is at +0x1F8 and frees the model slots at +0x218 and +0x21C; in src/game/unsorted/delete_bg_free_models.cpp
+24,00464130,FUN_00464130,match,0,deletes the BgActor whose id is at +0x1F8 and frees the model slots at +0x21C and +0x220; in src/game/unsorted/delete_bg_free_models.cpp
+24,004735fc,FUN_004735fc,match,0,deletes the BgActor whose id is at +0x1F8 and frees the model slots at +0x20C and +0x210; in src/game/unsorted/delete_bg_free_models.cpp
+24,0037747c,FUN_0037747c,match,0,"frees the model at +0xFE8, when there is one, clearing it, and clears the play state's word at +0x10FC4; in src/game/unsorted/free_model_fe8_clear_10fc4.cpp"
+24,004659ec,FUN_004659ec,match,0,"sets the actor's matrix on the models at +0x218 and +0x21C, then draws both; in src/game/unsorted/draw_two_models.cpp"
+24,004b29d0,FUN_004b29d0,match,0,draws the models at +0x20C and +0x210 with the actor's matrix; in src/game/unsorted/draw_two_models.cpp
+24,005b52d0,FUN_005b52d0,match,0,"whether the map flag word in its second argument is shown: type 5 always, type 4 while its switch flag is clear; in src/game/unsorted/map_flag_shown.cpp"
+24,005f1754,FUN_005f1754,match,0,"clears the animations of the players at +0x230, +0x238 and +0x234 when its argument is 0, then stores it in the byte at +0x2DE; in src/game/unsorted/clear_three_ui_anims.cpp"
+24,004e478c,FUN_004e478c,match,0,"whether bit 4 - N of the scene flags word at +0x1C of the original scene's entry is set, where N is its second argument; in src/game/unsorted/scene_flags_1c_bit.cpp"
+24,00123760,FUN_00123760,match,0,hands the word at +4 of D_006A450C to FUN_0012f940; in src/game/unsorted/call_12f940_6a450c.cpp
+24,0015208c,FUN_0015208c,match,0,"calls FUN_001082e4, then FUN_0015209c; in src/game/unsorted/startup_call_chains.cpp"
+24,001082bc,FUN_001082bc,match,0,calls FUN_0011bea4 on D_007C9204 with 0xE000000 and 0x2000000; in src/game/unsorted/startup_call_chains.cpp
+24,001082d0,FUN_001082d0,match,0,calls FUN_0011bea4 on D_007C16E0 with 0x10000000 and 0x4000000; in src/game/unsorted/startup_call_chains.cpp
+24,00108300,FUN_00108300,match,0,"calls FUN_00121904, FUN_00121950 and FUN_0012a0e8; in src/game/unsorted/startup_call_chains.cpp"
+24,003334a0,FUN_003334a0,match,0,"updates the spheres collider at +0xA48 of its fourth argument for the limb, with the matrix its third points to; in src/game/unsorted/limb_update_spheres_a48.cpp"
+24,00493d28,FUN_00493d28,match,0,"calls FUN_004740d4 with its argument, 0 and D_0062737C; in src/game/unsorted/call_4740d4_62737c.cpp"
+24,005e7d24,FUN_005e7d24,match,0,stores its second argument at +0x4FC and copies the matrix its third points to into +0x540; in src/game/unsorted/store_4fc_copy_matrix_540.cpp
+24,00111078,FUN_00111078,match,0,calls FUN_0011f3ec on D_007B1558 with its two arguments; in src/game/unsorted/call_on_global_with_args.cpp
+24,001cbb0c,FUN_001cbb0c,match,0,calls FUN_001d0360 on D_007C1704 with its two arguments; in src/game/unsorted/call_on_global_with_args.cpp
+24,001cbb20,FUN_001cbb20,match,0,calls FUN_001d0404 on D_007C1704 with its two arguments; in src/game/unsorted/call_on_global_with_args.cpp
+24,001938f0,FUN_001938f0,match,0,calls FUN_0019347c on D_007C1704 with its three arguments; in src/game/unsorted/call_on_global_with_args.cpp
+24,001d60d0,FUN_001d60d0,match,0,calls FUN_001d96d0 on D_007C2D58 with its three arguments; in src/game/unsorted/call_on_global_with_args.cpp
+24,00105afc,FUN_00105afc,match,0,calls FUN_00108328 on D_007B2D30 with the word at +8 of D_0062BCA4; in src/game/unsorted/call_on_global_with_args.cpp
+24,001376bc,FUN_001376bc,match,0,calls FUN_0013ecec with its four arguments and 1; in src/game/unsorted/pass_args_plus_one.cpp
+24,001565ac,FUN_001565ac,match,0,calls FUN_00156f98 with its five arguments; in src/game/unsorted/pass_args_plus_one.cpp
+24,005d0b10,FUN_005d0b10,match,0,calls FUN_005c700c with its four arguments and 3; in src/game/unsorted/pass_args_plus_one.cpp
+24,0037721c,FUN_0037721c,match,0,destroys the cylinder collider at +0xEA4; in src/game/unsorted/destroy_cylinder_ea4.cpp
+24,0059c09c,FUN_0059c09c,match,0,copies the player's matrix at +0x11FA4 into the matrix its second argument points to; in src/game/unsorted/player_matrix_copies.cpp
+24,0059c32c,FUN_0059c32c,match,0,copies the player's shield matrix into the matrix its second argument points to; in src/game/unsorted/player_matrix_copies.cpp
+24,005fb550,FUN_005fb550,match,0,"calls FUN_005fb3ac, then returns +0x280 of its argument; in src/game/unsorted/call_5fb3ac_return_280.cpp"
+24,001c164c,FUN_001c164c,match,0,"hands its argument to FUN_001934a4, then FUN_001c1664 with the result and the argument; in src/game/unsorted/call_1934a4_then_1c1664.cpp"
+24,0052b9f0,FUN_0052b9f0,match,0,"turns the shape's yaw towards the world yaw, by a third at most 0x2AA8 a step; in src/game/unsorted/approach_shape_yaw.cpp"
