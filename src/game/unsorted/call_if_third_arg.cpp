@@ -7,7 +7,6 @@ extern "C" {
 void FUN_004f6bf0(void* a, void* b, void* c);
 void FUN_004fd8d4(void* a, void* b, void* c);
 void FUN_00502a3c(void* a, void* b, void* c);
-void FUN_00502bc8(void* a, void* b, void* c);
 void FUN_00507b5c(void* a, void* b, void* c);
 void FUN_00507bbc(void* a, void* b, void* c);
 void FUN_00507c54(void* a, void* b, void* c);
@@ -40,9 +39,9 @@ void FUN_003ed454(void* a, void* b, void* c) {
     }
 }
 
-void FUN_003ed464(void* a, void* b, void* c) {
+void FUN_003ed464(PlayState* play, void* b, void* c) {
     if (c != NULL) {
-        FUN_00502bc8(a, b, c);
+        FUN_00502bc8(play);
     }
 }
 

@@ -44,8 +44,8 @@ typedef struct MessageContext {
     /* 0x34A */ u16 lastPlayedSong; // OCARINA_SONG_*
     /* 0x34C */ char unk_34C[0x10];
     /* 0x35C */ struct Actor* talkActor; // mm's msgCtx.talkActor (Message_StartTextbox)
-    /* 0x360 */ char unk_360[0x2];
-    /* 0x362 */ s16 blockSunsSong; // mm's msgCtx.blockSunsSong
+    /* 0x360 */ u16 unk_360;             // a bit of the room behavior command (FUN_0043aa2c)
+    /* 0x362 */ s16 blockSunsSong;       // mm's msgCtx.blockSunsSong
     /* 0x364 */ char unk_364[0x24];
     /* 0x388 */ s32 firstChoicePrice; // a shop item's price (EnGirlA's CanBuy functions)
     /* 0x38C */ char unk_38C[0x8];

@@ -74,7 +74,10 @@ typedef struct EnGirlA {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ char unk_1F8[0x40];
     /* 0x238 */ EnGirlAActionFunc actionFunc;
-    /* 0x23C */ char unk_23C[0xC];
+    /* 0x23C */ s8 objectSlot; // mm's objectSlot
+    /* 0x23D */ char unk_23D[0x3];
+    /* 0x240 */ EnGirlAActionFunc mainActionFunc; // mm's mainActionFunc
+    /* 0x244 */ char unk_244[0x4];
     /* 0x248 */ u16 choiceTextId;
     /* 0x24A */ char unk_24A[0x2];
     /* 0x24C */ s32 getItemId;
@@ -88,6 +91,13 @@ typedef struct EnGirlA {
     /* 0x262 */ char unk_262[0x10];
     /* 0x272 */ s16 itemParams;
 } EnGirlA;
+
+typedef struct ShopItemEntry {
+    /* 0x00 */ s16 objectId;
+    /* 0x02 */ char unk_02[0x1A];
+} ShopItemEntry; // size = 0x1C
+
+extern ShopItemEntry D_00676EF4[]; // mm's sShopItemEntries
 
 typedef enum {
     /* 0 */ CANBUY_RESULT_SUCCESS_1,

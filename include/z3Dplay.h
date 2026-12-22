@@ -297,11 +297,15 @@ typedef struct PlayState {
     /* 0x8815 */ char unk_8815[0xF];
     /* 0x8824 */ f32 lightBlend;             // mm's envCtx.lightBlend
     /* 0x8828 */ uint8_t lightBlendOverride; // mm's envCtx.lightBlendOverride
-    /* 0x8829 */ char unk_8829[0x3];
+    /* 0x8829 */ char unk_8829[0x1];
+    /* 0x882A */ u8 unk_882A; // a bit of the room behavior command (FUN_0043aa2c)
+    /* 0x882B */ char unk_882B[0x1];
     /* 0x882C */ u8 timeSeqState; // mm's envCtx.timeSeqState: TIMESEQ_*
     /* 0x882D */ char unk_882D[0x5];
     /* 0x8832 */ u8 sandstormState; // mm's envCtx.sandstormState
-    /* 0x8833 */ char unk_8833[0xB];
+    /* 0x8833 */ char unk_8833[0x9];
+    /* 0x883C */ u8 unk_883C; // moves to unk_883D by 2 every 16 frames (FUN_00311348)
+    /* 0x883D */ u8 unk_883D;
     /* 0x883E */ u8 unk_883E; // FUN_004da8f4 clears it before FUN_001736ac
     /* 0x883F */ char unk_883F[0xFA];
     /* 0x8939 */ u8 unk_8939; // MM3D's: EnTest7_WarpCsPart5 clears it after Play_DisableMotionBlur
@@ -309,11 +313,15 @@ typedef struct PlayState {
     /* 0x9438 */ ObjectContext objectCtx; // SubS_GetObjectSlot passes it to Object_GetSlot
     /* 0x94E8 */ char unk_94E8[0x2D78];
     /* 0xC260 */ int8_t roomNum; // the room in play
-    /* 0xC261 */ char unk_C261[0x2];
-    /* 0xC263 */ u8 roomType; // mm's roomCtx.curRoom.type: ROOM_TYPE_* (EnKusa_Update)
+    /* 0xC261 */ char unk_C261[0x1];
+    /* 0xC262 */ u8 roomEnvironmentType; // mm's roomCtx.curRoom.environmentType
+    /* 0xC263 */ u8 roomType;            // mm's roomCtx.curRoom.type: ROOM_TYPE_* (EnKusa_Update)
     /* 0xC264 */ char unk_C264[0x1];
     /* 0xC265 */ u8 lensMode; // mm's roomCtx.curRoom.lensMode: LENS_MODE_*
-    /* 0xC266 */ char unk_C266[0x6];
+    /* 0xC266 */ u8 unk_C266; // the room behavior command's top byte (FUN_0043aa2c)
+    /* 0xC267 */ char unk_C267[0x1];
+    /* 0xC268 */ u16 unk_C268;
+    /* 0xC26A */ char unk_C26A[0x2];
     /* 0xC26C */ u8* unk_C26C; // its first byte: FUN_001b2c0c tests it against 1 (mm's ROOM_SHAPE_TYPE_IMAGE?)
     /* 0xC270 */ char unk_C270[0x54];
     /* 0xC2C4 */ int8_t prevRoomNum; // mm's roomCtx.prevRoom.num, the room left last
@@ -458,7 +466,8 @@ typedef struct PlayState {
     /* 0xCEC4 */ char unk_CEC4[0x17C];
     /* 0xD040 */ struct Actor*
         sFirstHitBgIkanaDharma; // where MM3D keeps BgIkanaDharma's file-level static of that name
-    /* 0xD044 */ char unk_D044[0x82C];
+    /* 0xD044 */ char unk_D044[0x828];
+    /* 0xD86C */ s32 unk_D86C;                         // a count FUN_00403c48 lowers when its actor goes
     /* 0xD870 */ struct EnKnight* sIgosInstance;       // where MM3D keeps Boss06's file-level sIgosInstance
     /* 0xD874 */ struct EnKnight* sThinKnightInstance; // where MM3D keeps Boss06's file-level sThinKnightInstance
     /* 0xD878 */ struct EnKnight* sWideKnightInstance; // where MM3D keeps Boss06's file-level sWideKnightInstance
@@ -494,7 +503,9 @@ typedef struct PlayState {
     /* 0x10EF4 */ u8 unk_10EF4;
     /* 0x10EF5 */ char unk_10EF5[0xCF];
     /* 0x10FC4 */ void* unk_10FC4;
-    /* 0x10FC8 */ char unk_10FC8[0x24];
+    /* 0x10FC8 */ char unk_10FC8[0xA];
+    /* 0x10FD2 */ u8 unk_10FD2; // set once no message is open (FUN_00384274)
+    /* 0x10FD3 */ char unk_10FD3[0x19];
     /* 0x10FEC */ u16 sMa4CueId; // where MM3D keeps EnMa4's file-level sCueId
     /* 0x10FEE */ char unk_10FEE[0x1A];
     /* 0x11008 */ struct Unk60A214* unk_11008; // entries of 0x2594 bytes, FUN_0060a214 indexes it

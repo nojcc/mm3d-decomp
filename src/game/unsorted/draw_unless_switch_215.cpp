@@ -11,8 +11,6 @@ typedef struct Unk3EB5EC {
 
 extern "C" {
 
-void FUN_004951a0(Actor* thisx, PlayState* play); // 0x4951A0
-
 void FUN_003eb5ec(Unk3EB5EC* self, PlayState* play) {
     if (Flags_GetSwitch(play, self->switchFlag)) {
         self->actor.draw = NULL;

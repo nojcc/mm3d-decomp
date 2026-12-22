@@ -20,7 +20,7 @@ void BgCtowerGear_UpdateOrgan(Actor* thisx, PlayState* play) {
                 break;
 
             case 2:
-                self->dyna.actor.draw = BgCtowerGear_DrawOrgan;
+                self->dyna.actor.draw = FUN_00500314;
                 FUN_004e9810(play, &play->colCtx.dyna, self->dyna.bgId);
                 break;
 

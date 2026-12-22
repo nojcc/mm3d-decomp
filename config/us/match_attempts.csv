@@ -9536,3 +9536,103 @@ run,address,name,outcome,words_off,reason
 25,00141c44,FUN_00141c44,match,0,"the index of a combiner constant's name (0x62C0 to 0x62C3), 0 when it is none of them; in src/game/unsorted/constant_indexes.cpp"
 25,00157bc8,FUN_00157bc8,match,0,"the index of a name from 0x62A0 to 0x62A5, 0 when it is none of them; in src/game/unsorted/constant_indexes.cpp"
 25,001bd62c,FUN_001bd62c,match,0,"copies the first four values of its table, -1 for the ones it does not have; in src/game/unsorted/table_four_or_none.cpp"
+25,00311348,FUN_00311348,match,0,moves the byte at +0x883C two towards the one at +0x883D every sixteen frames; in src/game/unsorted/step_byte_every_16_frames.cpp
+25,0035d14c,FUN_0035d14c,near_miss,6,the entry's address and the table are in each other's registers
+25,003781b4,FUN_003781b4,near_miss,9,"the game loads the player by one offset and keeps play + 0xC000, armcc splits the offsets another way"
+25,00384274,FUN_00384274,match,0,sets the byte at +0x10FD2 when no message is open or the open one waits; in src/game/unsorted/flag_10fd2_without_message.cpp
+25,003b3e48,FUN_003b3e48,near_miss,1,"destination argument first: the second argument is built from r5, armcc uses r1"
+25,003e24e4,FUN_003e24e4,near_miss,6,the constants 6 and 222 are in each other's registers
+25,003e2d34,FUN_003e2d34,near_miss,6,"the game keeps self + 0x400 for all the fields, armcc uses the offsets"
+25,003f2054,FUN_003f2054,near_miss,2,destination argument first: the game copies play before the test and builds the second argument from the copy
+25,00403c48,FUN_00403c48,match,0,counts itself out of the scene and frees its model by its parameters; in src/game/unsorted/free_model_lower_count.cpp
+25,0040a564,FUN_0040a564,near_miss,2,destination argument first: the game copies play before the test and builds the second argument from the copy
+25,0040a6a8,FUN_0040a6a8,near_miss,2,destination argument first: the only difference is the order of the two arguments built from play
+25,00438114,FUN_00438114,near_miss,2,destination argument first: the only difference is the order of the two arguments built from play
+25,0043a920,FUN_0043a920,near_miss,5,"the flags stay in r1 and the offset is loaded over them; armcc keeps the flags and loads the offset into r3"
+25,00449f00,FUN_00449f00,near_miss,11,the game keeps the first digit in r3 and saves r4; armcc needs one register fewer
+25,0044cf48,FUN_0044cf48,near_miss,5,the address of the player and its flags' mask are in each other's registers
+25,0044d06c,FUN_0044d06c,near_miss,2,destination argument first: the only difference is the order of the two arguments built from play
+25,0044d9fc,FUN_0044d9fc,near_miss,10,"the game reads the state twice, armcc once"
+25,00468130,FUN_00468130,match,0,"stays at the camera's eye for 150 frames, then removes itself; in src/game/unsorted/follow_eye_then_kill.cpp"
+25,004739dc,FUN_004739dc,near_miss,2,destination argument first: the game copies play before the test and builds the second argument from the copy
+25,0047eed4,FUN_0047eed4,near_miss,19,register order of self and play
+25,00489d3c,FUN_00489d3c,match,0,"stays at the camera's eye for 150 frames, then removes itself; in src/game/unsorted/follow_eye_then_kill.cpp"
+25,00489d8c,FUN_00489d8c,match,0,"stays at the camera's eye for 150 frames, then removes itself; in src/game/unsorted/follow_eye_then_kill.cpp"
+25,00489fa4,FUN_00489fa4,match,0,"stays at the camera's eye for 75 frames, then removes itself; in src/game/unsorted/follow_eye_then_kill.cpp"
+25,0048a20c,FUN_0048a20c,match,0,"stays at the camera's eye for 150 frames, then removes itself; in src/game/unsorted/follow_eye_then_kill.cpp"
+25,0048a424,FUN_0048a424,match,0,"stays at the camera's eye for 150 frames, then removes itself; in src/game/unsorted/follow_eye_then_kill.cpp"
+25,0048a63c,FUN_0048a63c,match,0,"stays at the camera's eye for 150 frames, then removes itself; in src/game/unsorted/follow_eye_then_kill.cpp"
+25,0048ae98,FUN_0048ae98,near_miss,7,the loaded word goes to r2 in the game and to r0 in armcc's
+25,00495360,FUN_00495360,near_miss,2,destination argument first: the game copies play before the test and builds the second argument from the copy
+25,0049f184,FUN_0049f184,near_miss,10,the game loads both words of the time with one ldm
+25,004a4860,FUN_004a4860,match,0,reads its path and keeps its points and their count; in src/game/unsorted/path_by_params_high_byte.cpp
+25,004a6c20,FUN_004a6c20,near_miss,2,"the game loads the action function before it saves play, armcc after"
+25,004ad28c,FUN_004ad28c,near_miss,24,the game returns the zero it sets first in r0; self moves to r2
+25,004b4a4c,BgOpenShutter_Destroy,near_miss,5,the game folds the entry's offset 4 into the index
+25,004bf068,FUN_004bf068,match,0,destroys the collider and frees the model and the other two when there are any; in src/game/unsorted/free_sphere_and_three_models.cpp
+25,004cf9f0,FUN_004cf9f0,near_miss,8,the flags and the offset are in r3 and play in ip; armcc has them the other way round
+25,004ea5f0,EnHorseGameCheck_Init,near_miss,5,"the game stores the zero and loads it back, armcc keeps it in a register"
+25,004ea634,EnHorseGameCheck_Destroy,match,0,mm's EnHorseGameCheck_Destroy: runs the type's destroy and frees the model; in src/game/actors/En_Horse_Game_Check/z_en_horse_game_check_2.cpp
+25,004eb484,FUN_004eb484,skipped,,starts partway through a function
+25,004f81e4,FUN_004f81e4,near_miss,17,the game reads the ready byte by one offset and saves one register more
+25,00507b5c,FUN_00507b5c,near_miss,10,"the game loads the table's address again for the second byte, armcc keeps it"
+25,0050c8ec,FUN_0050c8ec,near_miss,26,the game loads the three bytes before the branch
+25,0058da44,FUN_0058da44,near_miss,16,the game sets the return value first; self + 0x100 goes to r1
+25,00593084,FUN_00593084,near_miss,21,the zero is in r2 and the addresses in r1; armcc has them the other way round
+25,0059bfd0,FUN_0059bfd0,near_miss,7,the game stores the two vtables with one stm at the start
+25,005b4aec,FUN_005b4aec,near_miss,19,the game stores the two vtables with one stm and copies the words upwards from the first pair
+25,005b4b90,FUN_005b4b90,near_miss,25,the zero is in r3 and the addresses in r1 and r2; armcc has them the other way round
+25,005c6ea0,FUN_005c6ea0,near_miss,,64-bit times kept at addresses that are not multiples of 8: the type is not known
+25,005c70d4,FUN_005c70d4,near_miss,6,the game passes the handle's own address to both closings
+25,005d0ec4,FUN_005d0ec4,near_miss,1,"the subtraction's unused result is in r4 in the game, in ip in armcc's"
+25,005d10ac,FUN_005d10ac,near_miss,2,the first comparison has its operands the other way round
+25,005d5b8c,FUN_005d5b8c,near_miss,,the vtables at 0x63B4A8 and 0x63B4C8 belong to a class that is not declared; stored after the call of its member's constructor
+25,005d5e20,FUN_005d5e20,near_miss,6,the object is in r4 and the file in r5; armcc has them the other way round
+25,005d9e14,FUN_005d9e14,near_miss,12,the game moves the event to r0 before the test
+25,005eb76c,FUN_005eb76c,near_miss,15,the game computes the first index before it loads the table
+25,00500314,FUN_00500314,match,0,draws the organ's two models at the actor's matrix; in src/game/actors/Bg_Ctower_Gear/z_bg_ctower_gear_2.cpp
+25,004e835c,FUN_004e835c,match,0,"draws the switch's model with its matrix, unless it is gone; in src/game/actors/Bg_Hakugin_Switch/z_bg_hakugin_switch_2.cpp"
+25,00389494,EnTest3_HandleTalk_Wait,match,0,"mm's EnTest3_HandleTalk_Wait: when its timer is out, shows the message of its speak data; in src/game/actors/En_Test3/z_en_test3_5.cpp"
+25,00487348,ObjBigicicle_Destroy,match,0,destroys the two colliders and frees the four models; in src/game/actors/Obj_Bigicicle/z_obj_bigicicle_2.cpp
+25,0039a7a8,FUN_0039a7a8,match,0,"mm's EnGirlA_InitObjIndex, inlined in its Init: finds the shop item's object, or removes the actor; in src/game/actors/En_GirlA/z_en_girla_8.cpp"
+25,0030f338,FUN_0030f338,match,0,"waits for the player to come within 120, turning to face away until then; in src/game/unsorted/face_away_until_near.cpp"
+25,00343004,FUN_00343004,match,0,"once its timer is out, takes the exit of its parameters and sets week event 25 0x08; in src/game/unsorted/exit_sets_25_08.cpp"
+25,00362780,FUN_00362780,match,0,"destroys the collider and frees the model, or both when it draws with FUN_004cb21c; in src/game/unsorted/free_colliders_and_models.cpp"
+25,0039dc80,FUN_0039dc80,match,0,"destroys the collider when it has one, frees the model and the ten at +0x298; in src/game/unsorted/free_colliders_and_models.cpp"
+25,003b0e60,FUN_003b0e60,match,0,destroys the three colliders and frees the model; in src/game/unsorted/free_colliders_and_models.cpp
+25,003b1ea0,FUN_003b1ea0,match,0,"deletes the collision and the collider and, unless its kind is 2, frees the three models; in src/game/unsorted/free_colliders_and_models.cpp"
+25,003b1fe8,FUN_003b1fe8,match,0,deletes the collision and the two colliders and frees the four models; in src/game/unsorted/free_colliders_and_models.cpp
+25,003c3d48,FUN_003c3d48,match,0,"clears flag 0x2000 of its other actor, destroys the collider and frees the two models; in src/game/unsorted/free_colliders_and_models.cpp"
+25,004094b4,FUN_004094b4,match,0,frees each of its two models when there is one; in src/game/unsorted/free_colliders_and_models.cpp
+25,0044d874,FUN_0044d874,match,0,"deletes the collision, returns the animated model to its manager and frees the other; in src/game/unsorted/free_colliders_and_models.cpp"
+25,00467548,FUN_00467548,match,0,destroys the collider and frees the three models and the two at +0x2E4; in src/game/unsorted/free_colliders_and_models.cpp
+25,004ab0ac,FUN_004ab0ac,match,0,deletes the collision and frees the seven models; in src/game/unsorted/free_colliders_and_models.cpp
+25,00362894,FUN_00362894,match,0,leaves for entrance 0x6400; in src/game/unsorted/exits_6400_68d0.cpp
+25,0049fe9c,FUN_0049fe9c,match,0,leaves for entrance 0x6400; in src/game/unsorted/exits_6400_68d0.cpp
+25,0039c884,FUN_0039c884,match,0,leaves for entrance 0x68D0; in src/game/unsorted/exits_6400_68d0.cpp
+25,0050392c,FUN_0050392c,match,0,leaves for the entrance 0x6400 with the cutscene 0xFFF3 and does nothing after; in src/game/unsorted/exits_6400_68d0.cpp
+25,00367bdc,FUN_00367bdc,match,0,"draws its two models with its matrix, the second when there is one; in src/game/unsorted/draw_models_if_present.cpp"
+25,00464e70,FUN_00464e70,match,0,draws each of its two models with its matrix when there is one; in src/game/unsorted/draw_models_if_present.cpp
+25,00474ee8,FUN_00474ee8,match,0,draws the model of its kind while its object is the one drawn with; in src/game/unsorted/draw_models_if_present.cpp
+25,004951a0,FUN_004951a0,match,0,runs its kind's function and draws its two models with its matrix; in src/game/unsorted/draw_models_if_present.cpp
+25,00385a30,FUN_00385a30,match,0,"shrinks by three a frame with a sound, and removes itself after 90 frames; in src/game/unsorted/shrink_then_kill.cpp"
+25,0037a338,FUN_0037a338,match,0,updates the animation and plays a sound every 100 to 150 frames; in src/game/unsorted/sound_every_100.cpp
+25,003eaaec,FUN_003eaaec,match,0,"waits for its object, then goes to FUN_00311bc8; in src/game/unsorted/wait_for_object_669ce0.cpp"
+25,00410288,FUN_00410288,match,0,starts the state its first byte asks for; in src/game/unsorted/start_state_by_byte.cpp
+25,004390a0,FUN_004390a0,match,0,hands its position to FUN_00486fdc with its parameters once the picture box is out and one of two events is set; in src/game/unsorted/position_after_picto_box.cpp
+25,0043aa2c,FUN_0043aa2c,match,0,"takes a room's behavior from the scene command: its type, its lens mode and the bytes around them; in src/game/unsorted/room_behavior_command.cpp"
+25,0043e680,FUN_0043e680,match,0,"unpacks the byte: with bit 0x80 its four fields, otherwise only whether it is 1; in src/game/unsorted/unpack_byte_fields.cpp"
+25,0043f760,FUN_0043f760,match,0,"changes to animation 19, then to 15 once it is done; returns whether it did the last; in src/game/unsorted/gm_animation_pairs.cpp"
+25,004ad154,FUN_004ad154,match,0,"changes to animation 22, then to 10 with its blink once it is done; returns whether it did the last; in src/game/unsorted/gm_animation_pairs.cpp"
+25,0044d9a8,FUN_0044d9a8,match,0,finds which of its three actors has the collision asked for; in src/game/unsorted/three_actors_by_collision.cpp
+25,004d5924,FUN_004d5924,match,0,sets bit 0 of the halfword at +0x216 in each of its three actors; in src/game/unsorted/three_actors_by_collision.cpp
+25,00490f24,FUN_00490f24,match,0,"turns to its target angle, and once there starts its animation 3 and its action 0x3BD6C4; in src/game/unsorted/turn_then_animate.cpp"
+25,004ac5c8,FUN_004ac5c8,match,0,"updates its animation, and once the player's form is not its own clears the save's first byte, stops drawing and updates with FUN_001f17d0; in src/game/unsorted/update_until_form_changes.cpp"
+25,004c2804,FUN_004c2804,match,0,"updates its animation, and once the player's form is not its own clears the save's first byte, stops drawing and updates with FUN_001f17d0; in src/game/unsorted/update_until_form_changes.cpp"
+25,004d63b4,FUN_004d63b4,match,0,"shows itself and its collision, or hides them, by its parameters and what FUN_004de2d8 returns; in src/game/unsorted/collision_by_params.cpp"
+25,004f7a14,FUN_004f7a14,match,0,"in a room of the type 5, unless its byte at +0x1FF is 4, sets the registers 0x22A to 0x22E and plays a sound; in src/game/unsorted/room_type_5_registers.cpp"
+25,00502bc8,FUN_00502bc8,match,0,"in the room 5 sets the bit 2 of D_006890F4's flags 5 while the player is at 80 or higher, and clears it below; in src/game/unsorted/flag_by_player_height.cpp"
+25,0051ba08,FUN_0051ba08,match,0,"while its bit 12 at +0xE14 is set, goes to func_80967148 and sets its byte at +0x1D7 to 3 when its actor at +0x570 is an actor 0x144 with the bit 0, or its byte at +0xBD is 2; in src/game/unsorted/weather_tag_state_3.cpp"
+25,005a1258,FUN_005a1258,match,0,calls its method at +0x50 with each of its two pairs of bytes; in src/game/unsorted/byte_pair_methods.cpp
+25,005a12b0,FUN_005a12b0,match,0,calls its method at +0x54 with each of its two pairs of bytes; in src/game/unsorted/byte_pair_methods.cpp
+25,005eb490,FUN_005eb490,match,0,"adds a vertex: its position, its pair of coordinates and its index; in src/game/unsorted/add_vertex_with_index.cpp"

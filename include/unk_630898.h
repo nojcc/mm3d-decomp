@@ -24,6 +24,10 @@ typedef struct Unk630898Words14 {
     /* 0x0 */ u32 values[14];
 } Unk630898Words14;
 
+typedef struct Unk630898Halves6 {
+    /* 0x0 */ u16 values[6];
+} Unk630898Halves6;
+
 typedef struct Unk630898Halves8 {
     /* 0x0 */ u16 values[8];
 } Unk630898Halves8;
@@ -33,7 +37,8 @@ typedef struct Unk630898 {
     /* 0x0D0 */ Unk630898Words8 unk_0D0;
     /* 0x0F0 */ Unk630898Words6 unk_0F0;
     /* 0x108 */ Unk630898Words4 unk_108;
-    /* 0x118 */ char unk_118[0x58];
+    /* 0x118 */ char unk_118[0x4C];
+    /* 0x164 */ Unk630898Halves6 unk_164;
     /* 0x170 */ Unk630898Halves8 unk_170;
     /* 0x180 */ Unk630898Halves8 unk_180;
 } Unk630898;

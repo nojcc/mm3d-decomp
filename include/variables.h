@@ -98,7 +98,11 @@ extern UnkData_006890F4 D_006890F4;
 
 extern u8 D_0079BBB9[8][2];
 extern InitChainEntry D_0068B830[];
-extern char D_0063CD48; // the vtable FUN_00109dd8 stores
+extern char D_0063CD48;                        // the vtable FUN_00109dd8 stores
+extern char D_0063C6D8;                        // the vtable FUN_005fb1c4 stores
+extern char D_0063CCAC;                        // the vtable FUN_006024d8 stores
+extern s16 D_00669CE0[];                       // object ids, by an actor's parameters less 5 (FUN_003eaaec)
+extern struct AnimationSpeedInfo D_00686024[]; // FUN_00490f24's animations
 #ifdef __cplusplus
 }
 #endif

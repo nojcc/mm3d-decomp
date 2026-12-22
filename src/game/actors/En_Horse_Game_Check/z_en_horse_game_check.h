@@ -22,7 +22,8 @@ typedef struct EnHorseGameCheck {
 #define ENHORSEGAMECHECK_FF_7 7
 #define ENHORSEGAMECHECK_FF_8 8
 
-extern InitChainEntry sEnHorseGameCheckInitChain[]; // 0x00679528
+extern InitChainEntry sEnHorseGameCheckInitChain[];         // 0x00679528
+extern void (*D_808F9C34[])(EnHorseGameCheck*, PlayState*); // 0x00679558
 
 s32 func_808F96E4(EnHorseGameCheck* self, PlayState* play); // 0x4B8158
 s32 func_808F987C(EnHorseGameCheck* self, PlayState* play); // 0x39AB04
