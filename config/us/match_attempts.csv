@@ -8733,3 +8733,103 @@ run,address,name,outcome,words_off,reason
 24,005ef2a4,FUN_005ef2a4,match,0,calls FUN_005dfd24 on its first word when the byte at +4 is set; in src/game/unsorted/conditional_tail_calls.cpp
 24,005ef304,FUN_005ef304,match,0,calls FUN_005dfddc with its first word and its argument when the byte at +4 is set; in src/game/unsorted/conditional_tail_calls.cpp
 24,001ccdc4,FUN_001ccdc4,match,0,"stores the message mode in the window unless it is MSGMODE_TEXT_CLOSING, when it closes the window with FUN_001d1800 instead; in src/game/unsorted/message_window_set_mode.cpp"
+24,00601664,FUN_00601664,near_miss,2,"constructs an object in place at its second argument when it is not NULL and returns it; the game moves the pointer to r0 before saving it, as a C++ placement new of a class with that constructor would, and the class is not declared"
+24,0060167c,FUN_0060167c,near_miss,2,"constructs an object in place at its second argument when it is not NULL and returns it; the game moves the pointer to r0 before saving it, as a C++ placement new of a class with that constructor would, and the class is not declared"
+24,006016ac,FUN_006016ac,near_miss,2,"constructs an object in place at its second argument when it is not NULL and returns it; the game moves the pointer to r0 before saving it, as a C++ placement new of a class with that constructor would, and the class is not declared"
+24,006016c4,FUN_006016c4,near_miss,2,"constructs an object in place at its second argument when it is not NULL and returns it; the game moves the pointer to r0 before saving it, as a C++ placement new of a class with that constructor would, and the class is not declared"
+24,006016f4,FUN_006016f4,near_miss,2,"constructs an object in place at its second argument when it is not NULL and returns it; the game moves the pointer to r0 before saving it, as a C++ placement new of a class with that constructor would, and the class is not declared"
+24,0060170c,FUN_0060170c,near_miss,2,"constructs an object in place at its second argument when it is not NULL and returns it; the game moves the pointer to r0 before saving it, as a C++ placement new of a class with that constructor would, and the class is not declared"
+24,00601724,FUN_00601724,near_miss,2,"constructs an object in place at its second argument when it is not NULL and returns it; the game moves the pointer to r0 before saving it, as a C++ placement new of a class with that constructor would, and the class is not declared"
+24,00601754,FUN_00601754,near_miss,2,"constructs an object in place at its second argument when it is not NULL and returns it; the game moves the pointer to r0 before saving it, as a C++ placement new of a class with that constructor would, and the class is not declared"
+24,0060176c,FUN_0060176c,near_miss,2,"constructs an object in place at its second argument when it is not NULL and returns it; the game moves the pointer to r0 before saving it, as a C++ placement new of a class with that constructor would, and the class is not declared"
+24,004192f4,FUN_004192f4,near_miss,4,"calls FUN_003c1e7c with +0x14 of its second argument when the halfword at +0x20 passes a test; the game computes +0x14 before the test, armcc after"
+24,00419310,FUN_00419310,near_miss,4,"calls FUN_003c1e7c with +0x14 of its second argument when the halfword at +0x20 passes a test; the game computes +0x14 before the test, armcc after"
+24,005f24d8,FUN_005f24d8,near_miss,,"calls UiWidget_SetVisible, which is static in item_icon.cpp and cannot be called from another file"
+24,00223118,FUN_00223118,near_miss,,"calls UiWidget_SetVisible, which is static in item_icon.cpp and cannot be called from another file"
+24,00140d18,FUN_00140d18,near_miss,0,table row: a mid-function NOP joins two functions in one row
+24,0017ae84,FUN_0017ae84,near_miss,0,table row: a mid-function NOP joins two functions in one row
+24,001806d8,FUN_001806d8,near_miss,0,table row: a mid-function NOP joins two functions in one row
+24,00140cf0,FUN_00140cf0,near_miss,2,"calls FUN_0015b4c4 with 2 or 1 by a byte of itself, and itself; the game moves itself into the second argument first"
+24,00140e5c,FUN_00140e5c,near_miss,2,"calls FUN_0015b4c4 with 2 or 1 by a byte of itself, and itself; the game moves itself into the second argument first"
+24,003fd348,FUN_003fd348,near_miss,6,transforms the zero vector by limb 3's matrix into +0x2B8 of the actor; register allocation of the arguments differs
+24,0060af44,FUN_0060af44,near_miss,6,"returns the word at +4, reporting a fatal error with the pc first when it is 0; the game reports it with conditional instructions, armcc branches"
+24,0060af8c,FUN_0060af8c,near_miss,6,"returns the word at +4, reporting a fatal error with the pc first when it is 0; the game reports it with conditional instructions, armcc branches"
+24,00154020,FUN_00154020,near_miss,0,table row: a mid-function NOP joins two functions in one row
+24,003b7a54,FUN_003b7a54,near_miss,,"calls FUN_004ac3d4 when its third argument is set, then slot 8 of the table at +0x334 of its second argument with that object and its first; the call goes through a table of function pointers the C would have to write by hand"
+24,00241994,FUN_00241994,near_miss,,"tests bit 30 of the first words of two three-word values and calls FUN_002419c4 and another routine; uses fp as a general register, as hand-written library code does"
+24,003004fc,FUN_003004fc,near_miss,,"tests bit 30 of the first words of two three-word values and calls FUN_002419c4 and another routine; uses fp as a general register, as hand-written library code does"
+24,001d688c,FUN_001d688c,near_miss,6,"stores a byte, calls FUN_001d67e8 when it is 1, then FUN_001d68b8; register order: the game keeps itself in r5 and the value in r4"
+24,005c70a8,FUN_005c70a8,near_miss,3,"calls FUN_001c1254, then closes the handle at +0x14 and clears it; the game reaches the handle through a pointer it moves back to return itself, as an inlined member function would"
+24,005e29d8,FUN_005e29d8,near_miss,2,"returns whether FUN_001005ac gives 0 for D_006A3A84, its argument and 3; the callee is Thumb code, which the game reaches with blx"
+24,003028f8,FUN_003028f8,near_miss,4,"copies its string to +0x1C, calling FUN_002ff57c first when it is 128 bytes or longer; the game branches over the call, armcc makes it conditional"
+24,00162344,FUN_00162344,near_miss,6,"returns what a function returns for the object at +8 of D_006A3EA4 and its argument, or 0xC8A0A7F8 when there is none; the game loads the failure value before the test and keeps it"
+24,00162370,FUN_00162370,near_miss,6,"returns what a function returns for the object at +8 of D_006A3EA4 and its argument, or 0xC8A0A7F8 when there is none; the game loads the failure value before the test and keeps it"
+24,0017aa38,FUN_0017aa38,near_miss,6,"returns what a function returns for the object at +8 of D_006A3EA4 and its argument, or 0xC8A0A7F8 when there is none; the game loads the failure value before the test and keeps it"
+24,001ccc6c,FUN_001ccc6c,near_miss,0,table row: a mid-function NOP joins two functions in one row
+24,001f1958,FUN_001f1958,near_miss,0,table row: a mid-function NOP joins two functions in one row
+24,00120bac,FUN_00120bac,near_miss,0,table row: a mid-function NOP joins two functions in one row
+24,005a07ec,FUN_005a07ec,near_miss,0,table row: the row runs past the function's return into the next function (0x5A0814)
+24,0060a234,FUN_0060a234,near_miss,,"frees the object at +0x11008 with FUN_003028d8 and clears it; the callee is Thumb code, which the game reaches with blx"
+24,0017aa64,FUN_0017aa64,near_miss,,"returns what a function returns for the object at +8 of D_006A3EA4 and its arguments, or 0xC8A0A7F8 when there is none; the game loads the failure value before the test and keeps it (as 0x162344)"
+24,0017acb4,FUN_0017acb4,near_miss,,"returns what a function returns for the object at +8 of D_006A3EA4 and its arguments, or 0xC8A0A7F8 when there is none; the game loads the failure value before the test and keeps it (as 0x162344)"
+24,0012d9d8,FUN_0012d9d8,near_miss,,"reports the fatal error 0xE0A046DB with the pc when D_006A3EDC is 0, then returns the word at +4 of D_006A3ED8; the game reports it with conditional instructions, armcc branches (as 0x60AF44)"
+24,002bd074,FUN_002bd074,near_miss,6,updates the collider's spheres for each limb and copies limb 14's matrix; register order: the game keeps the limb in r6 and the matrix in r4
+24,001262e0,FUN_001262e0,near_miss,8,stores in D_006A3A88 what FUN_00144b70 returns when either of two words is set; register allocation differs
+24,001de188,FUN_001de188,near_miss,8,"clamps its argument to 0 to 0x7FFF, stores it at +0x20 and hands it on; the game holds the bound in a register for the compare"
+24,001776d4,FUN_001776d4,near_miss,4,"the first time, copies a 64-bit value from FUN_00219b44's object to +0x38 of D_0068D300 and sets its flag; armcc loads the 1 before the copy"
+24,00180404,FUN_00180404,match,0,"returns 0 when the byte at +0x98 is 0, and otherwise what FUN_00146004 returns for +0x114; in src/game/unsorted/byte_98_calls_on_114.cpp"
+24,001c677c,FUN_001c677c,match,0,"returns 0 when the byte at +0x98 is 0, and otherwise what FUN_001cdc6c returns for +0x114 and its argument; in src/game/unsorted/byte_98_calls_on_114.cpp"
+24,001bd60c,FUN_001bd60c,match,0,"reads a word with FUN_001bd83c from +0x8 (with 1), returning it, or 0 when it fails; in src/game/unsorted/table_entry_words.cpp"
+24,001bd68c,FUN_001bd68c,match,0,"reads a word with FUN_001bd83c from +0xC (with 0), returning it, or 0 when it fails; in src/game/unsorted/table_entry_words.cpp"
+24,001c6798,FUN_001c6798,match,0,"reads a word with FUN_001bd83c from +0x4 (with 1), returning it, or 0 when it fails; in src/game/unsorted/table_entry_words.cpp"
+24,0060c638,FUN_0060c638,match,0,"reads a word with FUN_001bd83c from +0x18 (with 2), returning it, or 0 when it fails; in src/game/unsorted/table_entry_words.cpp"
+24,0060c658,FUN_0060c658,match,0,"reads a word with FUN_001bd83c from +0x18 (with 1), returning it, or 0 when it fails; in src/game/unsorted/table_entry_words.cpp"
+24,0060c6f0,FUN_0060c6f0,match,0,"reads an offset with FUN_001bd83c from +0x14 (with 8) and returns its argument plus it, or NULL when that fails; in src/game/unsorted/table_entry_addresses.cpp"
+24,0060bd14,FUN_0060bd14,match,0,"finds entry 9 of the table at +0x0 with FUN_001bd83c and returns the address its offset word points to, or D_006B0990 when there is none; in src/game/unsorted/table_entry_addresses.cpp"
+24,00198c58,FUN_00198c58,match,0,"finds entry 9 of the table at +0x4 with FUN_001bd83c and returns the address its offset word points to, or D_006B0990 when there is none; in src/game/unsorted/table_entry_addresses.cpp"
+24,0046b8f4,FUN_0046b8f4,match,0,copies limb 3's matrix to +0xBF8 of the actor; in src/game/unsorted/limb_matrix_callbacks.cpp
+24,0043e5f0,FUN_0043e5f0,match,0,updates the spheres of the collider at +0x424 with the actor's matrix for limb 0; in src/game/unsorted/limb_matrix_callbacks.cpp
+24,002f38a0,FUN_002f38a0,match,0,"for limb 3, sets the actor's focus to the limb's position and updates the spheres of the collider at +0x5C8; in src/game/unsorted/limb_matrix_callbacks.cpp"
+24,002bc46c,FUN_002bc46c,match,0,copies limb 9's matrix to +0x2E4 and sets the actor's focus to limb 10's position; in src/game/unsorted/limb_matrix_callbacks.cpp
+24,0060cc2c,FUN_0060cc2c,match,0,"returns 0 when the word at +4 is 0, and otherwise runs FUN_0060ccc8 on +4 with its argument and returns 1; in src/game/unsorted/word_4_guarded_calls.cpp"
+24,0060cc50,FUN_0060cc50,match,0,"returns 0 when the word at +4 is 0, and otherwise the word FUN_001d1dfc returns the address of for the word at +8; in src/game/unsorted/word_4_guarded_calls.cpp"
+24,0060cc74,FUN_0060cc74,match,0,"returns 0 when the word at +4 is 0, and otherwise runs FUN_0060cdbc on +4 with its arguments and returns 1; in src/game/unsorted/word_4_guarded_calls.cpp"
+24,00603c64,FUN_00603c64,match,0,"calls FUN_00603cb4 with its first argument, 0, its second and its third, or a buffer of its own when the third is NULL; in src/game/unsorted/call_603cb4_with_buffer.cpp"
+24,00603c8c,FUN_00603c8c,match,0,"calls FUN_00603cb4 with its first argument, 1, its second and its third, or a buffer of its own when the third is NULL; in src/game/unsorted/call_603cb4_with_buffer.cpp"
+24,001d0344,FUN_001d0344,match,0,calls FUN_001d649c on D_007C92B8 when the byte its argument points to is set; in src/game/unsorted/byte_ptr_call_1d649c.cpp
+24,004e9924,FUN_004e9924,match,0,calls FUN_0050e900 with its first and third arguments and 0 when the halfword at +0x48 of the third is 0; in src/game/unsorted/halfword_48_zero_call.cpp
+24,005e80a4,FUN_005e80a4,match,0,"calls FUN_005e7dcc with both arguments unless they are the same, and returns the first; in src/game/unsorted/copy_unless_same.cpp"
+24,0013f39c,FUN_0013f39c,match,0,"sets the byte at D_006A3E14 and, when its argument is set, calls FUN_0012fe90; in src/game/unsorted/set_byte_6a3e14.cpp"
+24,001d0f8c,FUN_001d0f8c,match,0,"calls FUN_001d698c with the object at +0x30, 0 and its two arguments when there is one; in src/game/unsorted/object_30_call_1d698c.cpp"
+24,00224718,FUN_00224718,match,0,returns whether FUN_00236bb0 gives a value other than 0 for its arguments swapped; in src/game/unsorted/swapped_test_236bb0.cpp
+24,00368590,FUN_00368590,match,0,frees the skeleton at +0x1F8 when the actor's draw function is FUN_003d56d0; in src/game/unsorted/free_skel_for_draw_3d56d0.cpp
+24,005c6e80,FUN_005c6e80,match,0,"calls FUN_001622ec when D_006A3F08 is 0, and returns D_006A3F08; in src/game/unsorted/required_6a3f08.cpp"
+24,00162ec0,FUN_00162ec0,match,0,"stores its second argument, clamped to 2 to 3, in the halfword at +0x32 and hands it to FUN_0017b0c4 with D_007C1754; in src/game/unsorted/clamp_2_3_halfword_32.cpp"
+24,004da8f4,FUN_004da8f4,match,0,clears the play state's byte at +0x883E and calls FUN_001736ac when it is set; in src/game/unsorted/play_byte_883e.cpp
+24,005acd10,FUN_005acd10,match,0,"calls FUN_005b3ae0, then returns whether the byte at +8 of the object at +0x25C is 0; in src/game/unsorted/object_25c_byte_8_zero.cpp"
+24,0012fe4c,FUN_0012fe4c,match,0,"returns 0 when the byte at +1 of D_006A3DD8 is 0, and otherwise clears it and returns what FUN_0013f164 returns; in src/game/unsorted/take_byte_1_6a3dd8.cpp"
+24,0013cb38,FUN_0013cb38,match,0,"calls FUN_00114458 on +0x18 with its arguments, FUN_001622ec when that fails, and clears the word at +0x54; in src/game/unsorted/call_114458_or_error.cpp"
+24,0016239c,FUN_0016239c,match,0,"runs FUN_0016241c on +0x18 and clears it, when it is set; in src/game/unsorted/run_and_clear_18.cpp"
+24,0041a34c,FUN_0041a34c,match,0,"calls FUN_001f09c0 when the word at +0x22C of D_0068D59C is 0 and the byte at +0x1FF is 2, and returns 0; in src/game/unsorted/check_68d59c_call_1f09c0.cpp"
+24,001101f4,FUN_001101f4,match,0,"calls FUN_0011e4ec with its arguments, then the function at +0x6C of its second argument, when it is set, with it and the word at +0x70; in src/game/unsorted/call_11e4ec_then_6c.cpp"
+24,00158150,FUN_00158150,match,0,"frees the buffer its argument points to into the heap at DAT_0072f7f0, when there is one, and clears the pointer; in src/game/unsorted/free_into_72f7f0.cpp"
+24,00169ac0,FUN_00169ac0,match,0,"calls FUN_0017e218 on the word at +0x180 when the byte at +0x185 goes from 0 to set, and stores its argument there; in src/game/unsorted/byte_185_rising.cpp"
+24,001d6430,FUN_001d6430,match,0,"adds what FUN_001d9984 returns for D_007C1754 to the word at +0x30, unless it is negative; in src/game/unsorted/add_count_to_30.cpp"
+24,005c718c,FUN_005c718c,match,0,"calls FUN_00151b44, then closes the handle at +0x0, when it is set, and clears it; returns its argument; in src/game/unsorted/close_handle_after_151b44.cpp"
+24,005d1148,FUN_005d1148,match,0,"takes the first entry off the list at +0x18 with FUN_00154fac and returns its owner (0x1C bytes before its link), or NULL when the list is empty; in src/game/unsorted/list_18_first_owner.cpp"
+24,00609e30,FUN_00609e30,match,0,"calls FUN_005ed1a4 with the word at +0x164 and 0x30000 and sets the byte at +0x184 to 1, unless its bit 0 is set; in src/game/unsorted/call_5ed1a4_unless_bit0.cpp"
+24,00126cc0,FUN_00126cc0,match,0,"frees the buffer at +4 into the heap at DAT_0072f7f0, when there is one, clears its first two words and returns itself; in src/game/unsorted/free_buffer_4_clear.cpp"
+24,0014d774,FUN_0014d774,match,0,"unlinks the entry whose data its second argument points to (0x10 bytes after its links), resets the word at +0x10 to the one at +4 and frees the entry into the heap at DAT_0072f7f0; in src/game/unsorted/unlink_entry_reset_10.cpp"
+24,001bb148,FUN_001bb148,match,0,"returns 0 unless register 185 is 8, when it calls FUN_00198708 on itself and returns 1; in src/game/unsorted/register_185_is_8.cpp"
+24,001bd80c,FUN_001bd80c,match,0,"looks up its argument with FUN_001c67b8 in the object at +0x3C and, when found, stores the entry's first word and FUN_001c6798's value for it in its output and returns 1; otherwise 0; in src/game/unsorted/lookup_3c_store_entry.cpp"
+24,001bfde4,FUN_001bfde4,match,0,returns whether the cutscene manager's cutscene is the entrance cutscene and is not -1; in src/game/unsorted/entrance_cutscene_running.cpp
+24,00477df0,FUN_00477df0,match,0,"counts the halfword at +0x6C0 of its parent down to 0 while the parent is updating, then frees the skeleton at +0x1F8; in src/game/unsorted/parent_countdown_then_free.cpp"
+24,005aaec0,FUN_005aaec0,match,0,"queues the touch screen's layout touchB on 5, when there is one; in src/game/unsorted/queue_touch_b_layout.cpp"
+24,005d4178,FUN_005d4178,match,0,"stores its argument in the byte at +0x99, hands itself to FUN_00155050 with the object at +0x10 when there is one, and calls its slot 9; in src/game/unsorted/byte_99_slot_9.cpp"
+24,005ef0fc,FUN_005ef0fc,match,0,"queues the model at +0x58, when there is one, with FUN_001eea40's singleton and its argument; in src/game/unsorted/queue_model_58.cpp"
+24,0010827c,FUN_0010827c,match,0,"runs FUN_0011bea4 on D_007B2E14 with its arguments the first time it is called, setting the byte at D_006A4048; in src/game/unsorted/once_11bea4.cpp"
+24,001350c8,FUN_001350c8,match,0,"frees the buffer at +0xC into the heap at +0x14, when there is one, and clears the words at +4 to +0x14; in src/game/unsorted/free_buffer_c_clear.cpp"
+24,00108a54,FUN_00108a54,match,0,"calls the functions at +0x40 and +0x44 of D_006A3E14, when they are set, with the words at +0x80 and +0x84; in src/game/unsorted/call_pair_6a3e14.cpp"
+24,00508fa8,FUN_00508fa8,match,0,"returns 0 unless bit 0 of the byte at +0x2F of its third argument is set, and otherwise whether FUN_004a7b1c gives a value other than 0 for its +0x40, its fourth and fifth arguments; in src/game/unsorted/byte_2f_bit0_test.cpp"
+24,005bfd68,FUN_005bfd68,match,0,"when its third argument differs from the byte at +0x9F, calls its slot 26 with its second argument, the old byte, the new one and its fourth argument, and stores the new one; in src/game/unsorted/byte_9f_slot_26.cpp"
+24,00132b34,FUN_00132b34,match,0,"stores the size at +0x10, copies its source to the buffer at +4 and, when the byte at +0x18 is set, to the buffer at +8 too; in src/game/unsorted/copy_to_both_buffers.cpp"

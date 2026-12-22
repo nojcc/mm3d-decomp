@@ -292,7 +292,9 @@ typedef struct PlayState {
     /* 0x882C */ u8 timeSeqState; // mm's envCtx.timeSeqState: TIMESEQ_*
     /* 0x882D */ char unk_882D[0x5];
     /* 0x8832 */ u8 sandstormState; // mm's envCtx.sandstormState
-    /* 0x8833 */ char unk_8833[0x106];
+    /* 0x8833 */ char unk_8833[0xB];
+    /* 0x883E */ u8 unk_883E; // FUN_004da8f4 clears it before FUN_001736ac
+    /* 0x883F */ char unk_883F[0xFA];
     /* 0x8939 */ u8 unk_8939; // MM3D's: EnTest7_WarpCsPart5 clears it after Play_DisableMotionBlur
     /* 0x893A */ char unk_893A[0xAFE];
     /* 0x9438 */ ObjectContext objectCtx; // SubS_GetObjectSlot passes it to Object_GetSlot
