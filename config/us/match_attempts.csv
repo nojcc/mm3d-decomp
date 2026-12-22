@@ -9699,3 +9699,103 @@ run,address,name,outcome,words_off,reason
 26,0015bb38,FUN_0015bb38,match,0,"turns a texture format of the file into the one GL takes, and tells whether it is one of those it knows; in src/game/unsorted/gl_texture_format.cpp"
 26,0021e314,FUN_0021e314,match,0,"mm's Health_ChangeBy: changes the player's health, halving damage with double defense; returns whether any is left; in src/game/unsorted/change_health.cpp"
 26,00138e20,FUN_00138e20,match,0,"gives its arena a new block of a size, after freeing the one it had, or none when there is no room; in src/game/unsorted/replace_arena_block.cpp"
+26,001115b0,FUN_001115b0,match,0,"gives its model a scale of 1 and its alpha, and draws it, in every state but the first two; in src/game/unsorted/draw_model_with_alpha.cpp"
+26,00132d08,FUN_00132d08,match,0,keeps a value from -16 to 16 as the graphics chip's 13-bit fixed-point number; in src/game/unsorted/fixed_point_13_bit.cpp
+26,001951b8,FUN_001951b8,match,0,a value from -2 to 2 as the graphics chip's 13-bit fixed-point number; in src/game/unsorted/fixed_point_13_bit_2.cpp
+26,00195168,FUN_00195168,match,0,a value from 0 to 1 as an 11-bit fraction; in src/game/unsorted/fraction_11_bit.cpp
+26,001331f8,FUN_001331f8,match,0,"turns a color of floats into one of bytes, each held between 0 and 255; in src/game/unsorted/color_to_bytes.cpp"
+26,00156a58,FUN_00156a58,match,0,"sets its scales, its limits and its counts to their first values; in src/game/unsorted/first_scales_and_limits.cpp"
+26,001628b0,FUN_001628b0,match,0,sets its counts and scales to their first values; in src/game/unsorted/first_limits_60_4000.cpp
+26,00157c2c,FUN_00157c2c,match,0,"the id of a scale: 1, 2, 4, 8, 1/4 or 1/2; in src/game/unsorted/scale_id.cpp"
+26,00159a54,FUN_00159a54,match,0,"a texture's 2x3 matrix from an offset, a scale and a 3x3 matrix; in src/game/unsorted/texture_matrix_2x3.cpp"
+26,0015ae18,FUN_0015ae18,match,0,a texture's 2x3 matrix from its own offset and scale and a matrix; in src/game/unsorted/texture_matrix_2x3.cpp
+26,001844bc,FUN_001844bc,match,0,"mm's View_LookAt: sets the eye, the point looked at and the up direction; in src/game/unsorted/view_look_at.cpp"
+26,001894f8,FUN_001894f8,match,0,asks for a distortion of type 2 for a time given at 20 frames a second; in src/game/unsorted/distortion_type_2.cpp
+26,001b6ba0,FUN_001b6ba0,match,0,"plays its button's animation for when it is shown or hidden, when it is the one playing; in src/game/unsorted/button_animation_by_state.cpp"
+26,001b6be4,FUN_001b6be4,match,0,"plays its button's animation for when it is pressed, when it is not the one playing; in src/game/unsorted/button_animation_by_state.cpp"
+26,001c2294,FUN_001c2294,match,0,a table's value for a level of decibels; in src/game/unsorted/decibel_table.cpp
+26,001c2310,FUN_001c2310,match,0,"sets a value one higher than its argument, not under 0, and marks it as changed; in src/game/unsorted/value_plus_one_flag_8.cpp"
+26,001c40cc,FUN_001c40cc,match,0,"moves one of its two values on by some, while it is on; in src/game/unsorted/add_to_one_of_two.cpp"
+26,001cdb18,FUN_001cdb18,match,0,"a parameter's value as a float, by the type of the parameter: a float, a bool or an integer; in src/game/unsorted/parameter_as_float.cpp"
+26,001d85a0,MessagePrinter_Reset,match,0,"puts the printer back to its first state, at the start of the text and with the first speed; in src/game/unsorted/message_printer_start.cpp"
+26,001d862c,MessagePrinter_Start,match,0,"starts printing from the start of the text, when there is a pad to ask; in src/game/unsorted/message_printer_start.cpp"
+26,001df8c8,FUN_001df8c8,match,0,wraps an angle in radians into -pi to pi; in src/game/unsorted/wrap_radians.cpp
+26,001efa00,FUN_001efa00,match,0,"mm's Lib_GetControlStickData: how far the stick is held, up to 60, and its angle; in src/game/unsorted/stick_magnitude_and_angle.cpp"
+26,001fc0ec,FUN_001fc0ec,match,0,mm's Actor_UpdateVelocityWithGravity: turns the speed into a velocity and adds the gravity; in src/game/unsorted/velocity_with_gravity.cpp
+26,0022d32c,FUN_0022d32c,match,0,"sets the skeleton's animation and its last frame, when the file has that animation; in src/game/unsorted/set_animation_if_present.cpp"
+26,00236814,FUN_00236814,match,0,"a frame of an animation made from a frame of another length, wrapped into the animation; in src/game/unsorted/frame_of_other_length.cpp"
+26,0023690c,FUN_0023690c,match,0,whether two spheres overlap; in src/game/unsorted/spheres_overlap.cpp
+26,0023a404,FUN_0023a404,match,0,the height of a collision polygon's plane over a point; in src/game/unsorted/plane_height_at.cpp
+26,0023cbac,FUN_0023cbac,match,0,steps a value by two thirds of a step until it has passed a target; returns whether it has; in src/game/unsorted/step_until_passed.cpp
+26,0025839c,FUN_0025839c,match,0,"mm's ArmsHook_Wait: once it has no parent, fires at speed 20 for 39 frames with the player as its parent; in src/game/unsorted/arms_hook_wait.cpp"
+26,0026b51c,FUN_0026b51c,match,0,an actor's OverrideLimbDraw: turns the head and the torso by what the actor looks at; in src/game/unsorted/head_and_torso_limbs_8_9.cpp
+26,00281c84,FUN_00281c84,match,0,"slows to a stop, and when its timer is out starts its next animation, with a sound, for a time of its own; in src/game/unsorted/stop_then_animate.cpp"
+26,00114f14,FUN_00114f14,match,0,gets a frustum's near and far planes and its edges back from its projection matrix; in src/game/unsorted/frustum_from_projection.cpp
+26,0012e8dc,FUN_0012e8dc,match,0,"how far a value is through the range its type gives, from 0 to 1; in src/game/unsorted/share_of_range_by_type.cpp"
+26,00135790,FUN_00135790,match,0,"takes a layout project's message window and telop, letting go of the ones it had; in src/game/unsorted/message_window_layouts.cpp"
+26,001155e8,FUN_001155e8,match,0,"a constructor: no turn, no offset, a scale of 1, and its first settings; in src/game/grezzo/unk_1155e8.cpp"
+26,00193f34,FUN_00193f34,match,0,"a constructor: sets its vtable (0x63B250), its scales to 1 and the rest to 0; in src/game/grezzo/unk_193f34.cpp"
+26,0027af84,FUN_0027af84,match,0,mm's func_80C0E480: moves the captain back over his start by what he had sunk; in src/game/actors/En_Bsb/z_en_bsb_5.cpp
+26,002693e4,FUN_002693e4,match,0,"mm's func_80B10924: gives the piece of heart, or a purple rupee once it has been given; in src/game/actors/En_Gb2/z_en_gb2_2.cpp"
+26,00109234,_ZN9Unk109234C1Ev,near_miss,29,writes through a moving pointer where the game keeps the object in r0
+26,00114d4c,FUN_00114d4c,near_miss,56,the eye is read with vldmia in the game; the products are ordered differently after it
+26,00115590,FUN_00115590,near_miss,17,table row: the row holds two functions; the first 8 bytes pass self + 0x3C on to the one at 0x115598
+26,0011f798,_ZN9Unk11F798C1Ev,near_miss,3,"three members have constructors that are plain functions elsewhere (0x12C024, 0x1F202C and 0x1407C0)"
+26,00121280,_ZN9Unk121280C1Ev,near_miss,20,the game keeps 240 and 400 in r4 and ip and pushes r4 and r5; armcc uses r2 and r3
+26,00122efc,FUN_00122efc,near_miss,41,the rows are read and negated in another order
+26,00122fe8,FUN_00122fe8,near_miss,25,the three divisions and the zeros are ordered differently
+26,0012271c,FUN_0012271c,near_miss,8,the game reuses r1 for each constant after the first two
+26,00124914,FUN_00124914,near_miss,45,whole float struct copies through float registers (docs/compiler.md)
+26,0013bab4,FUN_0013bab4,near_miss,,whole float struct copies through float registers (docs/compiler.md)
+26,001568a4,FUN_001568a4,near_miss,33,the game loads all four floats of the color before it stores any
+26,0015766c,FUN_0015766c,near_miss,7,the table's pointer is in r3 in the game and in r1 from armcc
+26,001582e8,FUN_001582e8,near_miss,5,the flags are set through ldrd in one case and through a moving pointer in the other
+26,00159f2c,FUN_00159f2c,near_miss,16,whole float struct copies through float registers (docs/compiler.md)
+26,00159f88,FUN_00159f88,near_miss,14,whole float struct copies through float registers (docs/compiler.md)
+26,0016677c,FUN_0016677c,near_miss,23,whole float struct copies through float registers (docs/compiler.md)
+26,00166838,FUN_00166838,near_miss,11,whole float struct copies through float registers (docs/compiler.md)
+26,00167b10,FUN_00167b10,near_miss,42,the float registers and the order of the sums differ
+26,0019048c,FUN_0019048c,near_miss,39,the game multiplies the fourth column by a 1.0f that armcc leaves out
+26,00190d48,FUN_00190d48,near_miss,9,the order in which the arguments are saved differs
+26,00193ac8,_ZN9Unk193AC8C1Ev,near_miss,11,the four lists' pointers are made in another order
+26,001b2c2c,FUN_001b2c2c,near_miss,,whole float struct copies through float registers (docs/compiler.md)
+26,001b37c0,FUN_001b37c0,near_miss,27,the two differences are read and scaled in another order
+26,001b47e0,FUN_001b47e0,near_miss,3,the page is read as a halfword in the game and as a byte by armcc
+26,001bffac,FUN_001bffac,near_miss,11,the game keeps the flag in r5 and pushes r4 and r5
+26,001c2378,FUN_001c2378,near_miss,9,the game keeps whether anything changed in r2; armcc turns it into branches
+26,001c6830,FUN_001c6830,near_miss,15,the last case's product is placed before the function call's in armcc's code
+26,001ca088,FUN_001ca088,near_miss,3,the zero bytes are stored in another order
+26,001ca37c,FUN_001ca37c,near_miss,,whole float struct copies through float registers (docs/compiler.md)
+26,001cbe28,FUN_001cbe28,near_miss,,"table row: the row holds three functions; the first passes self + 0xC on to the one at 0x1CBE50, and the third starts at 0x1CBE78"
+26,001cebc0,FUN_001cebc0,near_miss,12,the float registers of the two weights are swapped
+26,001d0bcc,FUN_001d0bcc,near_miss,2,the register of the table's pointer differs
+26,001d2468,FUN_001d2468,near_miss,26,the four values are held in other float registers
+26,001dec28,FUN_001dec28,near_miss,5,the offset 0x11DAC is loaded into r2 in the game and into r0 by armcc
+26,001e4a8c,FUN_001e4a8c,near_miss,,whole float struct copies through float registers (docs/compiler.md)
+26,001ee210,FUN_001ee210,near_miss,19,the game copies the 0x44 bytes a word at a time; armcc calls __aeabi_memcpy4
+26,00208a8c,FUN_00208a8c,near_miss,27,the game multiplies the fourth column by a 1.0f that armcc leaves out
+26,00208db4,FUN_00208db4,near_miss,2,the 2/3 is loaded one instruction earlier
+26,0020b9ec,FUN_0020b9ec,near_miss,10,the two flag words are written through a moving pointer in the game
+26,0021b95c,FUN_0021b95c,near_miss,20,the products are in other float registers
+26,0021ff64,FUN_0021ff64,near_miss,30,the game multiplies the fourth column by a 1.0f that armcc leaves out
+26,00223db8,FUN_00223db8,near_miss,32,the game loads all four floats of the color before it stores any
+26,0022457c,FUN_0022457c,near_miss,6,the two multiplies are in another order
+26,00228510,FUN_00228510,near_miss,5,the constants 2.0f and 1/3 are in other float registers
+26,002285c0,FUN_002285c0,near_miss,5,the constants 2.0f and 1/3 are in other float registers
+26,00228f54,FUN_00228f54,near_miss,3,the file is held in r3 in the game and in r0 by armcc
+26,0022904c,_ZN9Unk22904CC1Ev,near_miss,7,a byte set to 1 and then to 0: armcc leaves the first store out
+26,00229d98,FUN_00229d98,near_miss,21,the colors are read with vldmia in the game
+26,00229f8c,FUN_00229f8c,near_miss,11,the two flag words are written through a moving pointer in the game
+26,0022ac64,FUN_0022ac64,near_miss,28,the game pushes r4 to r6 around the tail call; armcc needs no push
+26,002389a0,FUN_002389a0,near_miss,3,the file is held in r3 in the game and in r0 by armcc
+26,0023d51c,FUN_0023d51c,near_miss,15,the game copies the speed to s1 before it loads 1.0f; armcc does not
+26,0023e14c,FUN_0023e14c,near_miss,2,50.0f is loaded one instruction later in the game
+26,0023e230,FUN_0023e230,near_miss,2,50.0f is loaded one instruction later in the game
+26,00240194,FUN_00240194,near_miss,27,the products are in other float registers
+26,00241238,FUN_00241238,near_miss,48,"a matrix sum on twelve registers loaded at once (vldmia s0-s11), as hand-written assembly does it"
+26,001248a4,_ZN9Unk1248A4C1Ev,near_miss,15,the list is written through its own pointer in the game
+26,0024998c,FUN_0024998c,near_miss,6,the position's words pass through r0 in the game and through r1 from armcc
+26,0024a378,FUN_0024a378,near_miss,14,s16 and s17 are swapped
+26,00256d5c,FUN_00256d5c,near_miss,15,the game keeps the frame reader's address in r6 across the call
+26,0025fed4,FUN_0025fed4,near_miss,7,the game copies self to r1 for the draw function's store and before the call
+26,00269c68,FUN_00269c68,near_miss,15,the loop's pointer and constants are in other registers

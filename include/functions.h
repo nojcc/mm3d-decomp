@@ -1130,6 +1130,15 @@ void FUN_001629d4(char* self);
 s32 Camera_CheckValidMode(Camera* camera, s16 mode);
 void FUN_001393b8(char* self);                       // 0x1393B8: clears its four words
 void FUN_0014d774(struct Unk14D774* self, u8* data); // 0x14D774
+void Actor_SetSpeeds(struct Actor* actor, f32 speed);
+struct Unk25839C;
+void FUN_0057fc40(struct Unk25839C* self, struct PlayState* play); // 0x57FC40
+struct Unk281C84;
+void FUN_00281d48(struct Unk281C84* self, struct PlayState* play); // 0x281D48
+struct Unk135790Mgr;
+struct Unk135790Layout;
+void FUN_001694d8(struct Unk135790Mgr* mgr, struct Unk135790Layout* layout);
+struct Unk135790Layout* FUN_001694d0(struct Unk135790Mgr* mgr, u16 id, u32 flags);
 
 #ifdef __cplusplus
 }

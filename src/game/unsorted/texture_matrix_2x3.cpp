@@ -1,0 +1,31 @@
+/* armcc 5.04 b82 matched TU. */
+/* FUN_00159a54 (0x159A54): a texture's 2x3 matrix from an offset, a scale and a 3x3 matrix. FUN_0015ae18 (0x15AE18):
+ * a texture's 2x3 matrix from its own offset and scale and a matrix. Written from the game's code. */
+#include "global.h"
+
+typedef struct Unk15AE18 {
+    /* 0x00 */ char unk_00[0x28];
+    /* 0x28 */ f32 offset[2];
+    /* 0x30 */ f32 scale[2];
+} Unk15AE18;
+
+extern "C" {
+
+void FUN_00159a54(f32* dest, const f32* offset, const f32* scale, const f32* mtx) {
+    dest[0] = mtx[0] * scale[0];
+    dest[1] = mtx[1] * scale[1];
+    dest[2] = mtx[0] * offset[0] + mtx[1] * offset[1] + mtx[2];
+    dest[3] = mtx[3] * scale[0];
+    dest[4] = mtx[4] * scale[1];
+    dest[5] = mtx[3] * offset[0] + mtx[4] * offset[1] + mtx[5];
+}
+
+void FUN_0015ae18(Unk15AE18* self, f32* dest, const f32* mtx) {
+    dest[0] = mtx[0] * self->scale[0];
+    dest[1] = mtx[1] * self->scale[1];
+    dest[2] = mtx[0] * self->offset[0] + mtx[1] * self->offset[1] + mtx[2];
+    dest[3] = mtx[3] * self->scale[0];
+    dest[4] = mtx[4] * self->scale[1];
+    dest[5] = mtx[3] * self->offset[0] + mtx[4] * self->offset[1] + mtx[5];
+}
+}

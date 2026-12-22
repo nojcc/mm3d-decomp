@@ -145,7 +145,8 @@ typedef struct MessagePrinter {
     /* 0x34 */ int32_t unk_34; // set by unk_64
     /* 0x38 */ int32_t unk_38; // set by unk_64
     /* 0x3C */ uint32_t unk_3C;
-    /* 0x40 */ char unk_40[0x8];
+    /* 0x40 */ int32_t unk_40;
+    /* 0x44 */ int32_t unk_44;
     /* 0x48 */ uint8_t unk_48;
     /* 0x49 */ char unk_49[0x3];
     /* 0x4C */ float delay;   // seconds left of a code 0x29
@@ -154,9 +155,9 @@ typedef struct MessagePrinter {
     /* 0x52 */ uint8_t instant; // the rest of the box prints in this update
     /* 0x53 */ uint8_t choice;  // code 0x2F
     /* 0x54 */ uint8_t unk_54;
-    /* 0x55 */ char unk_55[0x1];
+    /* 0x55 */ uint8_t unk_55;
     /* 0x56 */ uint8_t unk_56;
-    /* 0x57 */ char unk_57[0x1];
+    /* 0x57 */ uint8_t unk_57;
     /* 0x58 */ uint8_t unk_58;
     /* 0x59 */ char unk_59[0x3];
 } MessagePrinter; // size = 0x5C

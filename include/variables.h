@@ -105,6 +105,10 @@ extern s16 D_00669CE0[];                       // object ids, by an actor's para
 extern struct AnimationSpeedInfo D_00686024[]; // FUN_00490f24's animations
 extern s32 D_00620F48[];                       // eight words, copied by the constructor at 0x5B4AEC
 extern s32 D_00625050[];                       // sound ids, by an actor's parameters (FUN_004390e8)
+extern char D_006A406C;
+extern const f32 D_00632840[];
+struct DistortionRequest;
+extern struct DistortionRequest sDistortionRequest; // src/game/z_quake.cpp
 #ifdef __cplusplus
 }
 #endif

@@ -43,9 +43,11 @@ typedef struct EnBsb {
     /* 0xBA2 */ char unk_BA2[0x2];
     /* 0xBA4 */ s16 switchFlag1;
     /* 0xBA6 */ s16 switchFlag2;
-    /* 0xBA8 */ char unk_BA8[0x8];
+    /* 0xBA8 */ char unk_BA8[0x4];
+    /* 0xBAC */ f32 unk_02C0; // mm's name
     /* 0xBB0 */ f32 animEndFrame;
-    /* 0xBB4 */ char unk_BB4[0x4];
+    /* 0xBB4 */ char unk_BB4[0x2];
+    /* 0xBB6 */ s16 alpha;
     /* 0xBB8 */ s16 csId;
     /* 0xBBA */ char unk_BBA[0xA];
     /* 0xBC4 */ s32 animIndex;
@@ -77,8 +79,9 @@ void func_80C0D384(EnBsb* self, PlayState* play);                   // 0x252068
 s32 func_80C0E9CC(EnBsb* self, PlayState* play);                    // 0x2CCE2C
 void func_80C0D9B4(EnBsb* self, PlayState* play);                   // 0x250E38
 
-#define NA_SE_EN_KITA_BREAK 0x1000712     // SFX_FLAG folded in
-#define NA_SE_SY_PIECE_OF_HEART 0x1000773 // MM3D's id
+#define NA_SE_EN_KITA_BREAK 0x1000712            // SFX_FLAG folded in
+#define NA_SE_SY_PIECE_OF_HEART 0x1000773        // MM3D's id
+void FUN_0027aff4(EnBsb* self, PlayState* play); // 0x27AFF4
 
 #ifdef __cplusplus
 }
