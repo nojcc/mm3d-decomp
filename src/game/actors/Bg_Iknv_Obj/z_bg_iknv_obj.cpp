@@ -152,4 +152,16 @@ void func_80BD7F4C(BgIknvObj* self, PlayState* play) {
     FUN_002130a4(play, &play->colChkCtx, &self->collider.base);
 }
 #endif
+
+// 0x473644, mm's BgIknvObj_Draw by the draw slot of the actor's profile (0x65D9CC): draws the model with a
+// copy of the actor's matrix.
+void FUN_00473644(Actor* thisx, PlayState* play) {
+    BgIknvObj* self = (BgIknvObj*)thisx;
+    Mtx34 mtx(self->dyna.actor.modelMtx);
+
+    if (self->model != NULL) {
+        FUN_001fe898(self->model, &mtx);
+        FUN_0020a898(self->model, 0);
+    }
+}
 }

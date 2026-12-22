@@ -32,4 +32,16 @@ void BgHakuginElvpole_Init(Actor* thisx, PlayState* play) {
     }
 }
 #endif
+
+// 0x4EFF74, mm's BgHakuginElvpole_Draw by the draw slot of the actor's profile (0x65D034): draws the model with a
+// copy of the actor's matrix.
+void FUN_004eff74(Actor* thisx, PlayState* play) {
+    BgHakuginElvpole* self = (BgHakuginElvpole*)thisx;
+    Mtx34 mtx(self->dyna.actor.modelMtx);
+
+    if (self->model != NULL) {
+        FUN_001fe898(self->model, &mtx);
+        FUN_0020a898(self->model, 0);
+    }
+}
 }

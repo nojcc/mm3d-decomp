@@ -29,6 +29,7 @@ typedef struct ObjKibako2 {
     /* 0x264 */ ObjKibako2ActionFunc actionFunc;
     /* 0x268 */ u8 unk_1AC;
     /* 0x269 */ s8 skulltulaNoiseTimer;
+    /* 0x26C */ void* unk_26C; // the model FUN_004884c0 draws
 } ObjKibako2;
 
 void ObjKibako2_Update(Actor* thisx, PlayState* play);   // 0x488500

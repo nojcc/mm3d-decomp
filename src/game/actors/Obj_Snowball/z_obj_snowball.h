@@ -21,9 +21,10 @@ typedef struct ObjSnowball {
     /* 0x1F8 */ char unk_1F8[0x70];
     /* 0x268 */ ObjSnowballActionFunc actionFunc; // mm's 0x1A4
     /* 0x26C */ char unk_26C[0x69];
-    /* 0x2D5 */ s8 unk_211; // mm's names, after their offsets there
-    /* 0x2D6 */ s8 unk_2D6; // MM3D's; ObjSnowball_Update draws no shadow while it is set
-} ObjSnowball;              // size = 0x2D8 (at least)
+    /* 0x2D5 */ s8 unk_211;  // mm's names, after their offsets there
+    /* 0x2D6 */ s8 unk_2D6;  // MM3D's; ObjSnowball_Update draws no shadow while it is set
+    /* 0x2D8 */ void* model; // MM3D's
+} ObjSnowball;               // size = 0x2DC (at least)
 
 void func_80B04350(ObjSnowball* self, PlayState* play); // 0x581964
 void ObjSnowball_Update(Actor* thisx, PlayState* play); // 0x4AA1A0

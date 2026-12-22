@@ -19,8 +19,8 @@
  * - EnIshi_Kill tests csId < 0 where mm tests csId <= CS_ID_NONE.
  * EnIshi_InitCollider, EnIshi_SnapToFloor, EnIshi_DropItem, EnIshi_ApplyGravity, EnIshi_SetVelocity,
  * EnIshi_SpawnBugs, EnIshi_IsUnderwater and the Setup functions are static: MM3D inlines them.
- * The draw functions EnIshi_DrawGameplayKeepSmallRock (0x5183E0), EnIshi_DrawGameplayKeepBoulder (0x534FF4) and
- * EnIshi_DrawIshiObject (0x3FC7C8) draw MM3D models and are not in C; the profile is left out: nothing places it yet.
+ * The draw functions EnIshi_DrawGameplayKeepSmallRock (0x5183E0) and EnIshi_DrawGameplayKeepBoulder (0x534FF4) draw
+ * MM3D models and are not in C; the profile is left out: nothing places it yet.
  * The functions that do not match yet are NON_MATCHING: the file's context, which keeps every static of the file in
  * its .data at the game's offsets.
  * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6). */
@@ -52,7 +52,7 @@ void EnIshi_Kill(EnIshi* self, PlayState* play);
 void EnIshi_DrawGameplayKeepSmallRock(EnIshi* self, PlayState* play);
 void EnIshi_DrawGameplayKeepBoulder(EnIshi* self, PlayState* play);
 void FUN_003d02c0(Actor* thisx, PlayState* play);
-void EnIshi_DrawIshiObject(Actor* thisx, PlayState* play);
+void FUN_003fc7c8(Actor* thisx, PlayState* play); // mm's EnIshi_DrawIshiObject
 
 static f32 sIshiSizes[] = { 0.1f, 0.4f };
 
@@ -504,7 +504,7 @@ void EnIshi_WaitForObject(EnIshi* self, PlayState* play) {
             self->smallRockXluModel = func_003B9C2C(&self->actor, play, 9, 1);
             self->boulderModel = func_003B9C2C(&self->actor, play, 7, 1);
         } else {
-            self->actor.draw = EnIshi_DrawIshiObject;
+            self->actor.draw = FUN_003fc7c8;
             self->ishiSmallRockModel = func_003B9C2C(&self->actor, play, 0, 1);
         }
         EnIshi_SetupIdle(self);
@@ -779,5 +779,17 @@ void FUN_003d02c0(Actor* thisx, PlayState* play) {
     EnIshi* self = (EnIshi*)thisx;
 
     sIshiGameplayKeepObjectDrawFuncs[ENISHI_GET_SIZE_FLAG(&self->actor)](self, play);
+}
+
+// 0x3FC7C8, mm's EnIshi_DrawIshiObject (EnIshi_WaitForObject sets it): draws object_ishi's rock with a copy of the
+// actor's matrix.
+void FUN_003fc7c8(Actor* thisx, PlayState* play) {
+    EnIshi* self = (EnIshi*)thisx;
+    Mtx34 mtx(self->actor.modelMtx);
+
+    if (self->ishiSmallRockModel != NULL) {
+        FUN_001fe898(self->ishiSmallRockModel, &mtx);
+        FUN_0020a898(self->ishiSmallRockModel, 0);
+    }
 }
 }

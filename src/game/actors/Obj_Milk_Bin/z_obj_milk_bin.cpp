@@ -49,4 +49,18 @@ void FUN_00466b88(Actor* thisx, PlayState* play) {
     Collider_DestroyCylinder(play, &self->collider);
     func_0048E654(&self->unk_25C);
 }
+
+// 0x4A9620: as mm's, but it draws the model with a copy of the actor's matrix.
+void ObjMilkBin_Draw(Actor* thisx, PlayState* play) {
+    ObjMilkBin* self = (ObjMilkBin*)thisx;
+
+    if (!(self->disableDraw & 1)) {
+        Mtx34 mtx(self->actor.modelMtx);
+
+        if (self->unk_25C != NULL) {
+            FUN_001fe898(self->unk_25C, &mtx);
+            FUN_0020a898(self->unk_25C, 0);
+        }
+    }
+}
 }

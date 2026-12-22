@@ -143,4 +143,15 @@ void BgLotus_Update(Actor* thisx, PlayState* play) {
                                   &self->unk160, &waterBox);
     self->actionFunc(self, play);
 }
+
+// 0x3F0FE4: draws the model with a copy of the actor's matrix, where mm draws display lists.
+void BgLotus_Draw(Actor* thisx, PlayState* play) {
+    BgLotus* self = (BgLotus*)thisx;
+    Mtx34 mtx(self->dyna.actor.modelMtx);
+
+    if (self->model != NULL) {
+        FUN_001fe898(self->model, &mtx);
+        FUN_0020a898(self->model, 0);
+    }
+}
 }

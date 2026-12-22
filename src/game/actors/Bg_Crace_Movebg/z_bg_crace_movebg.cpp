@@ -87,4 +87,16 @@ void BgCraceMovebg_Destroy(Actor* thisx, PlayState* play) {
     }
     func_0048E654(&self->model);
 }
+
+// 0x4D4374, mm's BgCraceMovebg_Draw by the draw slot of the actor's profile (0x65C6B0): draws the model with a
+// copy of the actor's matrix.
+void FUN_004d4374(Actor* thisx, PlayState* play) {
+    BgCraceMovebg* self = (BgCraceMovebg*)thisx;
+    Mtx34 mtx(self->dyna.actor.modelMtx);
+
+    if (self->model != NULL) {
+        FUN_001fe898(self->model, &mtx);
+        FUN_0020a898(self->model, 0);
+    }
+}
 }

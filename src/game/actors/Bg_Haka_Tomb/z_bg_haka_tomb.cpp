@@ -15,4 +15,16 @@ void func_80BD6768(BgHakaTomb* self, PlayState* play) {
         BgHakaTomb_SetupDoNothing(self);
     }
 }
+
+// 0x495A74, mm's BgHakaTomb_Draw by the draw slot of the actor's profile (0x65CF2C): draws the model with a
+// copy of the actor's matrix.
+void FUN_00495a74(Actor* thisx, PlayState* play) {
+    BgHakaTomb* self = (BgHakaTomb*)thisx;
+    Mtx34 mtx(self->dyna.actor.modelMtx);
+
+    if (self->model != NULL) {
+        FUN_001fe898(self->model, &mtx);
+        FUN_0020a898(self->model, 0);
+    }
+}
 }

@@ -19,6 +19,7 @@ typedef enum ObjRotliftType {
 typedef struct ObjRotlift {
     /* 0x000 */ DynaPolyActor dyna;
     /* 0x20C */ DynaPolyActor* dekuFlowers[2]; // ObjEtcetera
+    /* 0x214 */ void* model;                   // MM3D's
 } ObjRotlift;
 
 #ifdef __cplusplus

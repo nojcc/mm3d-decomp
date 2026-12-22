@@ -10,6 +10,11 @@ typedef struct Vec3f {
     /* 0x8 */ float z;
 } Vec3f; // size = 0xC
 
+// mm's MtxF, which is 4x4 there; MM3D's has three rows (DynaPolyActor_UpdateCarriedActorPos's 0x30-byte locals).
+typedef struct MtxF {
+    /* 0x00 */ f32 mf[3][4];
+} MtxF; // size = 0x30
+
 #ifdef __cplusplus
 // A Vec3f built by a constructor. MM3D's function-local static vectors are built at run time on first use, behind
 // C++'s guard (__cxa_guard_acquire, 0x303484), where mm's are constant data; armcc does that only for a static
@@ -43,22 +48,29 @@ struct Mtx23 {
     }
 };
 
-struct Mtx34 {
-    f32 m[3][4];
+// MM3D's MTX34Copy (dest first).
+extern "C" void FUN_001fe8a0(MtxF* dest, const MtxF* src); // 0x1FE8A0
+
+// The copy constructor is inline: a draw that starts from a copy of the actor's matrix calls FUN_001fe8a0 with the
+// local as its destination first (docs/compiler.md, Matrix copies).
+struct Mtx34 : public MtxF {
+    Mtx34(const MtxF& src) {
+        FUN_001fe8a0(this, &src);
+    }
 
     Mtx34(f32 m00, f32 m01, f32 m02, f32 m03, f32 m10, f32 m11, f32 m12, f32 m13, f32 m20, f32 m21, f32 m22, f32 m23) {
-        m[0][0] = m00;
-        m[0][1] = m01;
-        m[0][2] = m02;
-        m[0][3] = m03;
-        m[1][0] = m10;
-        m[1][1] = m11;
-        m[1][2] = m12;
-        m[1][3] = m13;
-        m[2][0] = m20;
-        m[2][1] = m21;
-        m[2][2] = m22;
-        m[2][3] = m23;
+        mf[0][0] = m00;
+        mf[0][1] = m01;
+        mf[0][2] = m02;
+        mf[0][3] = m03;
+        mf[1][0] = m10;
+        mf[1][1] = m11;
+        mf[1][2] = m12;
+        mf[1][3] = m13;
+        mf[2][0] = m20;
+        mf[2][1] = m21;
+        mf[2][2] = m22;
+        mf[2][3] = m23;
     }
     static const Mtx34& Identity() {
         static const Mtx34 sIdentity(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f);
@@ -150,11 +162,6 @@ typedef struct VecGeo {
 
 // zeldaret/mm (CC0-1.0), include/z64math.h: VecSph and VecGeo are one struct.
 typedef VecGeo VecSph;
-
-// mm's MtxF, which is 4x4 there; MM3D's has three rows (DynaPolyActor_UpdateCarriedActorPos's 0x30-byte locals).
-typedef struct MtxF {
-    /* 0x00 */ f32 mf[3][4];
-} MtxF; // size = 0x30
 
 // One entry of the 256-entry table Math_SinU and Math_CosU read (0x62F680), for the angle's top byte: the sine
 // and cosine there, and the step each takes per unit of the angle's low byte over 256.

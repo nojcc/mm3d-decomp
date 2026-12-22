@@ -26,4 +26,15 @@ void BgBotihasira_Update(Actor* thisx, PlayState* play2) {
 }
 #endif
 
+// 0x4B1738, mm's BgBotihasira_Draw by the draw slot of the actor's profile (0x65C4BC): draws the model with a
+// copy of the actor's matrix.
+void FUN_004b1738(Actor* thisx, PlayState* play) {
+    BgBotihasira* self = (BgBotihasira*)thisx;
+    Mtx34 mtx(self->dyna.actor.modelMtx);
+
+    if (self->model != NULL) {
+        FUN_001fe898(self->model, &mtx);
+        FUN_0020a898(self->model, 0);
+    }
+}
 } // extern "C"

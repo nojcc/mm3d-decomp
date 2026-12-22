@@ -36,6 +36,8 @@ typedef struct EnHakurock {
     /* 0x1F8 */ EnHakurockActionFunc actionFunc;
     /* 0x1FC */ s32 timer;
     /* 0x200 */ ColliderCylinder collider;
+    /* 0x258 */ char unk_258[0x4];
+    /* 0x25C */ void* model; // MM3D's
 } EnHakurock;
 
 // mm's EnHakurock_SpawnEffect takes (this, type); MM3D's also takes play.

@@ -537,6 +537,7 @@ void FUN_00512adc(struct PlayState* play, ColliderElement* elem, s32 arg2); // 0
 void FUN_0043f6ec(struct Actor* actor, SkelAnime* skelAnime, AnimationInfo* animationInfo,
                   s32 animIndex);             // 0x43F6EC, MM3D's Actor_ChangeAnimationByInfo with the actor first
 void Audio_PlaySfx_2(u32 sfxId);              // 0x1E997C
+void* FUN_005e80a4(void* dest, void* src);    // 0x5E80A4: FUN_005e7dcc unless they are the same; returns dest
 void* FUN_001f26c8(void* model);              // 0x1F26C8: a model's material (its +0xA0 object's vtable +0x24)
 void FUN_001e4d54(void* material, s32 index); // 0x1E4D54: sets bit index of the material's byte +4
 void FUN_005e7cdc(void* material, s32 index, f32 r, f32 g, f32 b, f32 a); // 0x5E7CDC: sets the material's colour index
@@ -728,8 +729,7 @@ u8 FUN_00151bac(void); // 0x151BAC: a system byte (0x1622B0)
 void Play_FillScreen(struct PlayState* play, s16 fillScreenOn, u8 red, u8 green, u8 blue, u8 alpha); // 0x486C38
 void FUN_0020a72c(struct Player* player, s32 modelGroup); // 0x20A72C: MM3D's Player_SetModels
 void FUN_001f0738(MtxF* mtx, Vec3f pos,
-                  Vec3s* rot);            // 0x1F0738 (mm's Matrix_SetTranslateRotateYXZ on a matrix of the caller's)
-void FUN_001fe8a0(MtxF* dest, MtxF* src); // 0x1FE8A0: copies src into dest (a matrix assignment)
+                  Vec3s* rot); // 0x1F0738 (mm's Matrix_SetTranslateRotateYXZ on a matrix of the caller's)
 void Collider_UpdateSpheres(s32 limb, ColliderJntSph* jntSph, MtxF* mtx); // 0x50D064: mm's, with the limb's matrix
 void Collider_UpdateSpheresElement(ColliderJntSph* jntSph, s32 index, struct Actor* actor); // 0x514D78
 void FUN_002272ec(MtxF* src, Vec3s* dest, s32 flag); // 0x2272EC (mm's Matrix_MtxFToYXZRot)
@@ -835,8 +835,6 @@ typedef struct EffectBlureInit1 {
 } EffectBlureInit1;                                   // size = 0x268
 void FUN_0023004c(void* blure, Vec3f* p1, Vec3f* p2); // 0x23004C (where mm calls EffectBlure_AddVertex)
 void FUN_0045189c(void* blure);                       // 0x45189C (where mm calls EffectBlure_AddSpace)
-// MM3D's MTX34Copy (dest first).
-void FUN_001fe8a0(MtxF* dest, MtxF* src); // 0x1FE8A0
 // Where mm calls Matrix_Translate on the current matrix: dest = src translated by t (EnJso_PostLimbDraw).
 void FUN_0020bba4(MtxF* dest, MtxF* src, Vec3f* t); // 0x20BBA4
 // Where mm calls Actor_SpawnBodyParts (EnJso_PostLimbDraw): the limb's matrix and MM3D's two more arguments.

@@ -230,4 +230,12 @@ void EnKakasi_RisingOutOfGround(EnKakasi* self, PlayState* play) {
         self->actionFunc = EnKakasi_IdleRisen;
     }
 }
+
+// 0x429C5C: draws the skeleton with a copy of the actor's matrix; FUN_003fd348 follows each limb.
+void EnKakasi_Draw(Actor* thisx, PlayState* play) {
+    EnKakasi* self = (EnKakasi*)thisx;
+    Mtx34 mtx(self->actor.modelMtx);
+
+    SkelAnime_DrawOpa(&self->skelAnime, &mtx, NULL, FUN_003fd348, &self->actor, 0);
+}
 }

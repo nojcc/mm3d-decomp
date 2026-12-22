@@ -46,4 +46,17 @@ void BgOpenShutter_Init(Actor* thisx, PlayState* play) {
                            (CollisionHeader*)FUN_00334434(&self->slidingDoor.dyna.actor, play, 0));
     self->actionFunc = func_80ACAD88;
 }
+
+// 0x4D6274, mm's BgOpenShutter_Draw by the draw slot of the actor's profile (0x65E0E8): draws the model with a copy
+// of the actor's matrix, made by a plain call.
+void FUN_004d6274(Actor* thisx, PlayState* play) {
+    BgOpenShutter* self = (BgOpenShutter*)thisx;
+    MtxF mtx;
+
+    FUN_001fe8a0(&mtx, &self->slidingDoor.dyna.actor.modelMtx);
+    if (self->model != NULL) {
+        FUN_001fe898(self->model, &mtx);
+        FUN_0020a898(self->model, 0);
+    }
+}
 }

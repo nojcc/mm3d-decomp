@@ -17,6 +17,7 @@ typedef struct BgBotihasira {
     /* 0x000 */ DynaPolyActor dyna;
     /* 0x20C */ BgBotihasiraActionFunc actionFunc;
     /* 0x210 */ ColliderCylinder collider;
+    /* 0x268 */ void* model; // MM3D's
 } BgBotihasira;
 
 void BgBotihasira_Update(Actor* thisx, PlayState* play2); // 0x4B1778

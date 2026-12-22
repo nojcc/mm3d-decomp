@@ -16,8 +16,8 @@
  *   20, 6, 10), its speed factor is 0.7f to the power 2 / 3 (0.78837353f, in the game's literal pool), it scales the
  * velocity by FUN_00618758 of phi_f0 squared, and steps velocity and position by 2 / 3 of mm's.
  * - The sound ids are MM3D's.
- * func_80B38E20 and ObjSnowball2_Draw are not here: MM3D's use its own matrix calls (a 3x4 copy at 0x1FE8A0,
- * 0x1F0738, and Collider_UpdateSpheres with a matrix, 0x50D064), not declared yet.
+ * func_80B38E20 is not here: MM3D's uses its own matrix calls (a 3x4 copy at 0x1FE8A0, 0x1F0738, and
+ * Collider_UpdateSpheres with a matrix, 0x50D064), not all declared yet.
  * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6).
  */
 #include "game/actors/Obj_Snowball2/z_obj_snowball2.h"
@@ -604,6 +604,18 @@ void ObjSnowball2_Update(Actor* thisx, PlayState* play) {
         }
     } else {
         self->actor.shape.shadowDraw = NULL;
+    }
+}
+
+// 0x4BF234, mm's ObjSnowball2_Draw by the draw slot of the actor's profile (0x68BEB8): draws the model with a
+// copy of the actor's matrix.
+void FUN_004bf234(Actor* thisx, PlayState* play) {
+    ObjSnowball2* self = (ObjSnowball2*)thisx;
+    Mtx34 mtx(self->actor.modelMtx);
+
+    if (self->model != NULL) {
+        FUN_001fe898(self->model, &mtx);
+        FUN_0020a898(self->model, 0);
     }
 }
 }

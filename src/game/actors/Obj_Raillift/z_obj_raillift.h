@@ -53,12 +53,12 @@ void ObjRaillift_DoNothing(ObjRaillift* self, PlayState* play); // 0x284A54
 void ObjRaillift_Move(ObjRaillift* self, PlayState* play);      // 0x58F364
 void FUN_002d1ccc(ObjRaillift* self, PlayState* play); // mm's ObjRaillift_Teleport; byte-identical to FUN_002d1d1c
 // MM3D's action for Deku Flower platforms with no switch to wait for; it switches to ObjRaillift_Move. Mm has none.
-void FUN_00311314(ObjRaillift* self, PlayState* play);                          // 0x311314
-void ObjRaillift_DrawDekuFlowerPlatform(Actor* thisx, PlayState* play);         // 0x4BF1AC
-void ObjRaillift_DrawDekuFlowerPlatformColorful(Actor* thisx, PlayState* play); // 0x4BF1EC
-void ObjRaillift_Init(Actor* thisx, PlayState* play);                           // 0x467018
-void ObjRaillift_Idle(ObjRaillift* self, PlayState* play);                      // 0x3448E0
-void ObjRaillift_StartCutscene(ObjRaillift* self, PlayState* play);             // 0x447930
+void FUN_00311314(ObjRaillift* self, PlayState* play);     // 0x311314
+void FUN_004bf1ac(Actor* thisx, PlayState* play);          // 0x4BF1AC, mm's ObjRaillift_DrawDekuFlowerPlatform
+void FUN_004bf1ec(Actor* thisx, PlayState* play);          // 0x4BF1EC, mm's ObjRaillift_DrawDekuFlowerPlatformColorful
+void ObjRaillift_Init(Actor* thisx, PlayState* play);      // 0x467018
+void ObjRaillift_Idle(ObjRaillift* self, PlayState* play); // 0x3448E0
+void ObjRaillift_StartCutscene(ObjRaillift* self, PlayState* play); // 0x447930
 
 #ifdef __cplusplus
 }

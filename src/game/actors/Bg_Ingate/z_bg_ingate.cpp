@@ -135,4 +135,16 @@ void func_80954340(BgIngate* self, PlayState* play) {
         }
     }
 }
+
+// 0x41B280, mm's BgIngate_Draw by the draw slot of the actor's profile (0x65DA24): draws the model with a
+// copy of the actor's matrix.
+void FUN_0041b280(Actor* thisx, PlayState* play) {
+    BgIngate* self = (BgIngate*)thisx;
+    Mtx34 mtx(self->dyna.actor.modelMtx);
+
+    if (self->model != NULL) {
+        FUN_001fe898(self->model, &mtx);
+        FUN_0020a898(self->model, 0);
+    }
+}
 }

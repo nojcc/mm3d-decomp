@@ -36,6 +36,7 @@ typedef struct BgIngate {
     /* 0x234 */ s32 timePathWaypointTime;
     /* 0x238 */ s32 timePathWaypoint;
     /* 0x23C */ f32 timePathElapsedTime; // MM3D's is a float (stored 0.0f); mm's an s32
+    /* 0x240 */ void* model;             // MM3D's
 } BgIngate;
 
 void func_80953F14(BgIngate* self, PlayState* play); // 0x26F2A8

@@ -99,4 +99,16 @@ void EnTuboTrap_Update(Actor* thisx, PlayState* play) {
     CollisionCheck_SetAT(play, &play->colChkCtx, &self->collider.base);
 }
 #endif
+
+// 0x4A6730, mm's EnTuboTrap_Draw by the draw slot of the actor's profile (0x686BD0): draws the model with a
+// copy of the actor's matrix.
+void FUN_004a6730(Actor* thisx, PlayState* play) {
+    EnTuboTrap* self = (EnTuboTrap*)thisx;
+    Mtx34 mtx(self->actor.modelMtx);
+
+    if (self->model != NULL) {
+        FUN_001fe898(self->model, &mtx);
+        FUN_0020a898(self->model, 0);
+    }
+}
 }

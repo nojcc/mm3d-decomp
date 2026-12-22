@@ -86,4 +86,16 @@ void ObjLupygamelift_Wait(ObjLupygamelift* self, PlayState* play) {
         self->timer--;
     }
 }
+
+// 0x4E5DC4, mm's ObjLupygamelift_Draw by the draw slot of the actor's profile (0x68B634): draws the model with a
+// copy of the actor's matrix.
+void FUN_004e5dc4(Actor* thisx, PlayState* play) {
+    ObjLupygamelift* self = (ObjLupygamelift*)thisx;
+    Mtx34 mtx(self->dyna.actor.modelMtx);
+
+    if (self->model != NULL) {
+        FUN_001fe898(self->model, &mtx);
+        FUN_0020a898(self->model, 0);
+    }
+}
 }

@@ -39,4 +39,16 @@ void BgKeikokuSaku_Update(Actor* thisx, PlayState* play) {
     self->dyna.actor.scale.z = (BREG(12) / 1000.0f) + 0.1f;
     self->actionFunc(self, play);
 }
+
+// 0x4D613C, mm's BgKeikokuSaku_Draw by the draw slot of the actor's profile (0x65DB48): draws the model with a
+// copy of the actor's matrix.
+void FUN_004d613c(Actor* thisx, PlayState* play) {
+    BgKeikokuSaku* self = (BgKeikokuSaku*)thisx;
+    Mtx34 mtx(self->dyna.actor.modelMtx);
+
+    if (self->model != NULL) {
+        FUN_001fe898(self->model, &mtx);
+        FUN_0020a898(self->model, 0);
+    }
+}
 }

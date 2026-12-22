@@ -54,4 +54,16 @@ void ObjRotlift_Update(Actor* thisx, PlayState* play) {
     Audio_PlaySfx_AtPos(&self->dyna.actor.world.pos, 0x1000400);
 }
 #endif
+
+// 0x4889E8, mm's ObjRotlift_Draw by the draw slot of the actor's profile (0x68BC28): draws the model with a
+// copy of the actor's matrix.
+void FUN_004889e8(Actor* thisx, PlayState* play) {
+    ObjRotlift* self = (ObjRotlift*)thisx;
+    Mtx34 mtx(self->dyna.actor.modelMtx);
+
+    if (self->model != NULL) {
+        FUN_001fe898(self->model, &mtx);
+        FUN_0020a898(self->model, 0);
+    }
+}
 }

@@ -11,7 +11,18 @@ void BgIkanaRay_UpdateCheckForActivation(BgIkanaRay* self, PlayState* play) {
     if (Flags_GetSwitch(play, self->actor.params & 0x7F)) {
         self->actionFunc = FUN_002201d0;
         self->actor.flags &= ~ACTOR_FLAG_UPDATE_CULLING_DISABLED;
-        self->actor.draw = FUN_00495de8;
+        self->actor.draw = BgIkanaRay_Draw;
+    }
+}
+
+// 0x495DE8: draws the model with a copy of the actor's matrix, where mm draws display lists.
+void BgIkanaRay_Draw(Actor* thisx, PlayState* play) {
+    BgIkanaRay* self = (BgIkanaRay*)thisx;
+    Mtx34 mtx(self->actor.modelMtx);
+
+    if (self->model != NULL) {
+        FUN_001fe898(self->model, &mtx);
+        FUN_0020a898(self->model, 0);
     }
 }
 }

@@ -98,4 +98,16 @@ void func_80BD5A18(BgIkanaShutter* self, PlayState* play) {
         func_80BD5828(self);
     }
 }
+
+// 0x4E10E4, mm's BgIkanaShutter_Draw by the draw slot of the actor's profile (0x65D8AC): draws the model with a
+// copy of the actor's matrix.
+void FUN_004e10e4(Actor* thisx, PlayState* play) {
+    BgIkanaShutter* self = (BgIkanaShutter*)thisx;
+    Mtx34 mtx(self->dyna.actor.modelMtx);
+
+    if (self->model != NULL) {
+        FUN_001fe898(self->model, &mtx);
+        FUN_0020a898(self->model, 0);
+    }
+}
 }

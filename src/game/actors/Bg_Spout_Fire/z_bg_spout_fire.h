@@ -18,6 +18,8 @@ typedef struct BgSpoutFire {
     /* 0x1F8 */ char unk_1F8[0x14];
     /* 0x20C */ BgSpoutFireActionFunc actionFunc;
     /* 0x210 */ s16 timer;
+    /* 0x212 */ char unk_212[0x5A];
+    /* 0x26C */ void* model; // MM3D's
 } BgSpoutFire;
 
 void func_80A60C94(BgSpoutFire* self, PlayState* play); // 0x570AC4

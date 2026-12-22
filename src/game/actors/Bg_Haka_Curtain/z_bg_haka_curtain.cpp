@@ -54,4 +54,16 @@ void BgHakaCurtain_Update(Actor* thisx, PlayState* play) {
     self->actionFunc(self, play);
 }
 #endif
+
+// 0x4D4B74, mm's BgHakaCurtain_Draw by the draw slot of the actor's profile (0x65CEFC): draws the model with a
+// copy of the actor's matrix.
+void FUN_004d4b74(Actor* thisx, PlayState* play) {
+    BgHakaCurtain* self = (BgHakaCurtain*)thisx;
+    Mtx34 mtx(self->dyna.actor.modelMtx);
+
+    if (self->model != NULL) {
+        FUN_001fe898(self->model, &mtx);
+        FUN_0020a898(self->model, 0);
+    }
+}
 }

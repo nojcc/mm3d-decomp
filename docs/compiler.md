@@ -77,6 +77,19 @@ Start from OoT3D's flags:
   `-O2 -Ospace` 197. The eight probe functions alone were too small to tell.
 - 1.0 and 1.1 use the same build: the probe functions are byte-identical in both.
 
+## Matrix copies
+
+A draw that starts from a copy of its actor's matrix (`FUN_001fe8a0`, at `0x1FE8A0`) has one of two orders in the game:
+
+| The game's first instructions | The C |
+|---|---|
+| `sub sp` / `mov r4, r0` / `add r1, r0, #0x14C` / `mov r0, sp` | `MtxF mtx; FUN_001fe8a0(&mtx, &actor->modelMtx);` |
+| `mov r4, r0` / `sub sp` / `mov r0, sp` / `add r1, r4, #0x14C` | `Mtx34 mtx(actor->modelMtx);` |
+
+The second needs an inline copy: `Mtx34`'s copy constructor (`include/z3Dmath.h`), which calls `FUN_001fe8a0`. An inline
+`operator=` gives the same code, so the two cannot be told apart. An out-of-line copy constructor, reference parameters
+and an inline helper that takes the actor all give the first order. 47 draws of the second order match this way.
+
 ## Pure float copies
 
 Where the game only copies a float (to another field, or into a stack `Vec3f` before a call), it moves it

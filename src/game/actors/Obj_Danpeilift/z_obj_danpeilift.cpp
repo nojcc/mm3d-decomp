@@ -177,4 +177,16 @@ void ObjDanpeilift_Wait(ObjDanpeilift* self, PlayState* play) {
     }
 }
 #endif
+
+// 0x4CE014, mm's ObjDanpeilift_Draw by the draw slot of the actor's profile (0x68A2C8): draws the model with a
+// copy of the actor's matrix.
+void FUN_004ce014(Actor* thisx, PlayState* play) {
+    ObjDanpeilift* self = (ObjDanpeilift*)thisx;
+    Mtx34 mtx(self->dyna.actor.modelMtx);
+
+    if (self->model != NULL) {
+        FUN_001fe898(self->model, &mtx);
+        FUN_0020a898(self->model, 0);
+    }
+}
 }

@@ -136,4 +136,15 @@ void FUN_00487ea4(Actor* thisx, PlayState* play) {
 
     self->actionFunc(self, play);
 }
+
+// 0x487E64: draws the model with a copy of the actor's matrix, where mm draws display lists.
+void ObjHsStump_Draw(Actor* thisx, PlayState* play) {
+    ObjHsStump* self = (ObjHsStump*)thisx;
+    Mtx34 mtx(self->dyna.actor.modelMtx);
+
+    if (self->model != NULL) {
+        FUN_001fe898(self->model, &mtx);
+        FUN_0020a898(self->model, 0);
+    }
+}
 }

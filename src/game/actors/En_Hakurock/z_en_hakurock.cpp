@@ -116,4 +116,18 @@ void EnHakurock_AddRockEffect(BossHakugin* parent, Vec3f* pos, s32 type, s32 arg
         }
     }
 }
+
+// 0x4E21B4: MM3D's; EnHakurock_WaitForSignal sets it. Draws the model with a copy of the actor's matrix, raised by the
+// collider's radius for type 6.
+void FUN_004e21b4(Actor* thisx, PlayState* play) {
+    EnHakurock* self = (EnHakurock*)thisx;
+    MtxF mtx;
+
+    FUN_001fe8a0(&mtx, &self->actor.modelMtx);
+    if (EN_HAKUROCK_GET_TYPE(&self->actor) == 6) {
+        mtx.mf[1][3] += self->collider.dim.radius;
+    }
+    FUN_001fe898(self->model, &mtx);
+    FUN_0020a898(self->model, 0);
+}
 }

@@ -62,4 +62,16 @@ void ObjSnowball_Update(Actor* thisx, PlayState* play) {
     }
 }
 #endif
+
+// 0x4AA160, mm's ObjSnowball_Draw by the draw slot of the actor's profile (0x68BE08): draws the model with a
+// copy of the actor's matrix.
+void FUN_004aa160(Actor* thisx, PlayState* play) {
+    ObjSnowball* self = (ObjSnowball*)thisx;
+    Mtx34 mtx(self->actor.modelMtx);
+
+    if (self->model != NULL) {
+        FUN_001fe898(self->model, &mtx);
+        FUN_0020a898(self->model, 0);
+    }
+}
 }

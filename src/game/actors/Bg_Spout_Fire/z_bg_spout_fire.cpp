@@ -41,4 +41,15 @@ void func_80A60C94(BgSpoutFire* self, PlayState* play) {
         self->actionFunc = func_80A60CDC;
     }
 }
+
+// 0x4B4BA8: draws the model with a copy of the actor's matrix, where mm draws display lists.
+void BgSpoutFire_Draw(Actor* thisx, PlayState* play) {
+    BgSpoutFire* self = (BgSpoutFire*)thisx;
+    Mtx34 mtx(self->actor.modelMtx);
+
+    if (self->model != NULL) {
+        FUN_001fe898(self->model, &mtx);
+        FUN_0020a898(self->model, 0);
+    }
+}
 }

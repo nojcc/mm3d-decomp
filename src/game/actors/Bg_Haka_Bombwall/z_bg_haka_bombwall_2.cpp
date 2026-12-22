@@ -33,4 +33,16 @@ void FUN_004c7c94(Actor* thisx, PlayState* play) {
     Collider_UpdateCylinder(thisx, &self->collider);
     func_80BD6260(self);
 }
+
+// 0x4E0F9C, mm's BgHakaBombwall_Draw by the draw slot of the actor's profile (0x65CE8C): draws the model with a
+// copy of the actor's matrix.
+void FUN_004e0f9c(Actor* thisx, PlayState* play) {
+    BgHakaBombwall* self = (BgHakaBombwall*)thisx;
+    Mtx34 mtx(self->dyna.actor.modelMtx);
+
+    if (self->model != NULL) {
+        FUN_001fe898(self->model, &mtx);
+        FUN_0020a898(self->model, 0);
+    }
+}
 }

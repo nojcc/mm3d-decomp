@@ -52,10 +52,10 @@ void ObjRaillift_Init(Actor* thisx, PlayState* play) {
                            thisx->world.pos.y, thisx->world.pos.z, thisx->shape.rot.x, thisx->shape.rot.y,
                            thisx->shape.rot.z, DEKU_FLOWER_PARAMS(DEKU_FLOWER_TYPE_PINK));
         if (isColorful) {
-            thisx->draw = ObjRaillift_DrawDekuFlowerPlatformColorful;
+            thisx->draw = FUN_004bf1ec;
             self->model = func_003B9C2C(thisx, play, 4, 1);
         } else {
-            thisx->draw = ObjRaillift_DrawDekuFlowerPlatform;
+            thisx->draw = FUN_004bf1ac;
             self->model = func_003B9C2C(thisx, play, 0, 1);
         }
     } else {
@@ -96,6 +96,40 @@ void ObjRaillift_StartCutscene(ObjRaillift* self, PlayState* play) {
         self->actionFunc = ObjRaillift_Move;
     } else {
         CutsceneManager_Queue(self->dyna.actor.csId, 1);
+    }
+}
+
+// 0x4A9E90, mm's ObjRaillift_Draw by the draw slot of the actor's profile (0x68BBD8): draws the model with a
+// copy of the actor's matrix.
+void FUN_004a9e90(Actor* thisx, PlayState* play) {
+    ObjRaillift* self = (ObjRaillift*)thisx;
+    Mtx34 mtx(self->dyna.actor.modelMtx);
+
+    if (self->model != NULL) {
+        FUN_001fe898(self->model, &mtx);
+        FUN_0020a898(self->model, 0);
+    }
+}
+
+// 0x4BF1AC, mm's ObjRaillift_DrawDekuFlowerPlatform (ObjRaillift_Init sets it).
+void FUN_004bf1ac(Actor* thisx, PlayState* play) {
+    ObjRaillift* self = (ObjRaillift*)thisx;
+    Mtx34 mtx(self->dyna.actor.modelMtx);
+
+    if (self->model != NULL) {
+        FUN_001fe898(self->model, &mtx);
+        FUN_0020a898(self->model, 0);
+    }
+}
+
+// 0x4BF1EC, mm's ObjRaillift_DrawDekuFlowerPlatformColorful (ObjRaillift_Init sets it).
+void FUN_004bf1ec(Actor* thisx, PlayState* play) {
+    ObjRaillift* self = (ObjRaillift*)thisx;
+    Mtx34 mtx(self->dyna.actor.modelMtx);
+
+    if (self->model != NULL) {
+        FUN_001fe898(self->model, &mtx);
+        FUN_0020a898(self->model, 0);
     }
 }
 }
