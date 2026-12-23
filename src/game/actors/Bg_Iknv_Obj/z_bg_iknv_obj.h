@@ -38,7 +38,8 @@ void FUN_0058c25c(struct BgIknvObj* self, PlayState* play);               // 0x5
 void FUN_00288524(struct BgIknvObj* self, PlayState* play);               // 0x288524
 void BgIknvObj_UpdateWaterwheel(struct BgIknvObj* self, PlayState* play); // 0x287DBC
 void BgIknvObj_UpdateSakonDoor(struct BgIknvObj* self, PlayState* play);  // 0x25AD90
-void func_80BD7F4C(struct BgIknvObj* self, PlayState* play);              // 0x445864
+void func_80BD8040(struct BgIknvObj* self, PlayState* play);
+void func_80BD7F4C(struct BgIknvObj* self, PlayState* play); // 0x445864
 
 #ifdef __cplusplus
 }

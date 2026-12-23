@@ -11019,3 +11019,103 @@ run,address,name,outcome,words_off,reason
 26,0014a160,FUN_0014a160,skipped,,hand-written assembly: the video decoder's block copy
 26,0014a1bc,FUN_0014a1bc,skipped,,hand-written assembly: the video decoder's block copy
 26,0014a22c,FUN_0014a22c,skipped,,hand-written assembly: the video decoder's block copy
+26,0038c298,FUN_0038c298,match,0,clears the AC hits of its triangles; in src/game/unsorted/triangles_reset_ac.cpp
+26,004dd4bc,FUN_004dd4bc,match,0,frees its colliders and models and stops the sound of each of its walls; in src/game/unsorted/free_models_and_sounds_11x8.cpp
+26,005ffb94,FUN_005ffb94,match,0,"starts its second animation, resetting its six panes; in src/game/unsorted/screen_open_animations.cpp"
+26,005ffc10,FUN_005ffc10,match,0,"starts its first animation, resetting its six panes; in src/game/unsorted/screen_open_animations.cpp"
+26,005ff830,FUN_005ff830,match,0,"opens its screen, with a sound when asked; in src/game/unsorted/screen_open_animations.cpp"
+26,005ff8f0,FUN_005ff8f0,match,0,leaves its screen; in src/game/unsorted/screen_open_animations.cpp
+26,00402f54,FUN_00402f54,match,0,updates its parts or frees their models; in src/game/unsorted/update_or_free_parts.cpp
+26,005b40dc,FUN_005b40dc,match,0,sets up the panes of its page; in src/game/unsorted/page_panes_setup.cpp
+26,00418014,FUN_00418014,match,0,turns to its home angle and offers to talk; in src/game/unsorted/turn_home_then_offer_talk.cpp
+26,0050ded0,FUN_0050ded0,match,0,"the place of its part, in hundredths, from one of two pairs; in src/game/unsorted/part_place_from_two_pairs.cpp"
+26,005ef054,FUN_005ef054,match,0,"passes an event to its children, first to last or last to first; in src/game/unsorted/pass_event_to_children.cpp"
+26,0015631c,FUN_0015631c,match,0,"the value an id has in its table, or NULL; in src/game/unsorted/value_of_id.cpp"
+26,001f3f5c,FUN_001f3f5c,match,0,puts the negative of an id in the first free slot; in src/game/unsorted/claim_free_id_slot.cpp
+26,0043a984,FUN_0043a984,match,0,"sets a list of pairs from a scene command, and points the pairs into the scene once; in src/game/unsorted/scene_pairs_command.cpp"
+26,005c0a7c,FUN_005c0a7c,match,0,steps its layouts; in src/game/unsorted/item_screen_step_layouts.cpp
+26,002003d4,FUN_002003d4,match,0,"the scale of a joint at a frame, between two keys; in src/game/unsorted/joint_scale_between_keys.cpp"
+26,004885a0,FUN_004885a0,match,0,makes its model and loops the material animation; in src/game/unsorted/model_with_looped_material.cpp
+26,0026ed58,FUN_0026ed58,match,0,starts a ripple in the first free entry; in src/game/unsorted/spawn_ripple.cpp
+26,003b7c20,FUN_003b7c20,match,0,moves the pieces of debris until they land; in src/game/actors/En_Fall/z_en_fall_3.cpp
+26,0024a2b8,EnFishing_SpawnDustSplash,match,0,starts a splash of dust in the first free entry; in src/game/actors/En_Fishing/z_en_fishing_2.cpp
+26,0025ad90,BgIknvObj_UpdateSakonDoor,match,0,starts opening Sakon's door when the actor 0xF4 is drawn; in src/game/actors/Bg_Iknv_Obj/z_bg_iknv_obj_3.cpp
+26,001c7da0,FUN_001c7da0,near_miss,14,"the registers r6 and r7 are swapped, and the loop's load steps its base first"
+26,001ce5f0,FUN_001ce5f0,near_miss,16,"the registers of the bits and the index, and the member pointer's constant loaded in two loads"
+26,005d7ac8,FUN_005d7ac8,near_miss,13,"where the argument is saved, and the registers of the loop"
+26,00614004,FUN_00614004,near_miss,22,"the entries are addressed from 12 bytes before the object, with the index in r0"
+26,0018d768,FUN_0018d768,near_miss,29,the C copies the entry's words with one load of many registers; the game copies them one by one
+26,001c3cd4,FUN_001c3cd4,near_miss,17,"the registers of the bits and the index, and the member pointer's constant loaded in two loads"
+26,001c3f10,FUN_001c3f10,near_miss,19,"the registers of the bits and the index, and the member pointer's constant loaded in two loads"
+26,001c403c,FUN_001c403c,near_miss,19,"the registers of the bits and the index, and the member pointer's constant loaded in two loads"
+26,0022313c,FUN_0022313c,near_miss,19,the table is copied to the stack through float registers; the C uses core registers
+26,005e7d34,FUN_005e7d34,near_miss,10,"the index is in r5, not r6"
+26,005f1204,FUN_005f1204,near_miss,14,the registers r4 and r5 are swapped
+26,001c3db4,FUN_001c3db4,near_miss,13,"the registers of the object, the bits and the index"
+26,001c6120,FUN_001c6120,near_miss,15,the order of the first comparison and the registers of the nodes
+26,001c61a4,FUN_001c61a4,near_miss,15,the order of the first comparison and the registers of the nodes
+26,005f12f0,FUN_005f12f0,near_miss,14,the registers r4 and r5 are swapped
+26,001becd8,FUN_001becd8,near_miss,9,"the registers r6 and r7 are swapped, and the loop's load steps its base first"
+26,0021a278,FUN_0021a278,near_miss,29,"the count is tested and the index kept in other registers, and the loop is longer"
+26,00539504,FUN_00539504,near_miss,3,"the save data is addressed from +0x3500, not from a base nearer the last field"
+26,001c3fac,FUN_001c3fac,near_miss,19,"the registers of the bits and the index, and the member pointer's constant loaded in two loads"
+26,001c6974,FUN_001c6974,near_miss,19,"the registers of the arguments, and two registers more are saved"
+26,005b4ed4,FUN_005b4ed4,near_miss,26,the field's address is worked out in another way in both loops
+26,005b4f64,FUN_005b4f64,near_miss,19,the registers of the table's address and the entry
+26,0011f35c,FUN_0011f35c,near_miss,30,table row: the row also holds a second function
+26,0016bb4c,FUN_0016bb4c,near_miss,18,"the registers saved, and the list's two words are loaded one by one"
+26,0048b9d8,FUN_0048b9d8,near_miss,21,"the field near +0x83ED is loaded from a stepped base, not a constant"
+26,004dd668,FUN_004dd668,near_miss,4,the registers of the two arguments are swapped
+26,001461dc,FUN_001461dc,near_miss,25,the game works out the table's size before it reads the flags
+26,001b4e8c,FUN_001b4e8c,near_miss,5,"the type's address is loaded before the loop, and the owner's address is added in two steps"
+26,00155bf8,FUN_00155bf8,near_miss,3,the first flag is loaded in r3 and compared later
+26,001c3e74,FUN_001c3e74,near_miss,25,"the registers of the bits and the index, and the member pointer's constant loaded in two loads"
+26,004d5980,FUN_004d5980,near_miss,77,"the C unrolls the loop, the game does not"
+26,004ec6dc,FUN_004ec6dc,near_miss,28,"the game branches where the C picks a value, and reads the constant later"
+26,005e6c30,FUN_005e6c30,near_miss,9,"two registers more are saved, and the one bit is held in one of them"
+26,00613ea4,FUN_00613ea4,near_miss,40,"the entries are addressed from 12 bytes before the object, and the C repeats the loop"
+26,0012c6a8,FUN_0012c6a8,near_miss,23,the C works out the row's address inside the loop
+26,00163448,FUN_00163448,near_miss,16,"the two first fields are stored in the other order, from registers loaded first"
+26,00289078,FUN_00289078,near_miss,38,"the value the loop finds is not used, so the C drops the whole body"
+26,003dbc0c,FUN_003dbc0c,near_miss,10,zero and the loaded pointer are in each other's registers
+26,005f7c9c,FUN_005f7c9c,near_miss,2,the vtable is loaded in r3 and +0x3C is added; the C starts from the other end
+26,004a79e4,FUN_004a79e4,near_miss,28,"the copy is unrolled by two, from a call the linker removed"
+26,00618384,FUN_00618384,near_miss,19,"where the argument is saved, and the choice of the first value"
+26,003e0694,func_80A3A210,near_miss,19,the registers of the field's base and the constants
+26,004ac48c,FUN_004ac48c,near_miss,5,the call goes through the vtable; the C calls the function directly
+26,004c0ad4,FUN_004c0ad4,near_miss,26,"the registers saved, and the loop's first pass"
+26,005b3ce0,FUN_005b3ce0,near_miss,9,"the game calls the animation lookup once for each name, and the C once for both"
+26,005db6dc,FUN_005db6dc,near_miss,14,the registers r4 and r5 are swapped
+26,005e8000,FUN_005e8000,near_miss,28,"where the argument is saved, and the order the fields are read"
+26,005ffae8,FUN_005ffae8,near_miss,4,"the flag at +0x218 is loaded from a base stepped by 0x200, and the row and index are added in the other order"
+26,001d09bc,FUN_001d09bc,near_miss,5,the registers r6 and r7 are swapped
+26,004b3c60,FUN_004b3c60,near_miss,8,the registers of the two arguments are swapped
+26,001cc8a4,FUN_001cc8a4,near_miss,16,"the inner loop's exit is laid out in another order, and the last product's terms are swapped"
+26,002091d0,FUN_002091d0,near_miss,12,the animation is kept in r7 and compared before it is chosen
+26,0048c344,FUN_0048c344,near_miss,20,"the constants' registers, and the order of the first comparison"
+26,005c7240,FUN_005c7240,near_miss,3,where the string's end is stored
+26,0060e8f0,FUN_0060e8f0,near_miss,27,"the registers of the kind and the offset, and one register more is saved"
+26,0060ebb8,FUN_0060ebb8,near_miss,31,"the registers of the kind and the offset, and one register more is saved"
+26,0010edd8,FUN_0010edd8,near_miss,25,"one register more is saved, and where the first field is stored"
+26,0010f000,FUN_0010f000,near_miss,25,"one register more is saved, and where the first field is stored"
+26,00146270,FUN_00146270,near_miss,15,the game works out the table's size before it reads the flags
+26,00146e3c,FUN_00146e3c,near_miss,32,"the registers saved, and two constants that the game builds without a pool"
+26,0031b150,FUN_0031b150,near_miss,19,"two registers more are saved, and where the player is read"
+26,003d76c0,FUN_003d76c0,near_miss,9,"the scale's words are loaded two and one, and stored in another order"
+26,005a296c,FUN_005a296c,near_miss,10,table row: the row also holds the constructor at +0x90
+26,005fff4c,FUN_005fff4c,near_miss,38,zero and the vtable are in other registers through all of the stores
+26,00611b98,FUN_00611b98,near_miss,17,the registers of the count and the entry
+26,00128ad0,FUN_00128ad0,near_miss,28,"the search's exit, and where the constant is loaded"
+26,0015cb28,FUN_0015cb28,near_miss,35,"the two halves of the name are in each other's registers, and the second search is unrolled in another way"
+26,0015cd7c,FUN_0015cd7c,near_miss,19,the list's end is worked out in another place
+26,0016960c,FUN_0016960c,near_miss,4,the registers r4 and r5 are saved after the early return; the C saves them first
+26,001e7244,FUN_001e7244,near_miss,16,zero and one are in other registers through the stores
+26,004b4e44,FUN_004b4e44,near_miss,28,"the registers saved, and a constant built from one"
+26,005ca3a0,FUN_005ca3a0,near_miss,15,"one register more is saved, for a constant"
+26,001c1a34,FUN_001c1a34,near_miss,27,"where the arguments are saved, and the order of the loop's reads"
+26,001cc79c,FUN_001cc79c,near_miss,30,"one constant and the stack's size, and the list's head is loaded with a stepped base"
+26,004e116c,FUN_004e116c,near_miss,15,where play and the field's base are kept
+26,0061ba80,FUN_0061ba80,skipped,,C library code: frexp
+26,0014a2a0,FUN_0014a2a0,skipped,,hand-written assembly: the video decoder's block copy
+26,0014b4f4,FUN_0014b4f4,skipped,,hand-written assembly: the video decoder's color conversion
+26,0014c040,FUN_0014c040,skipped,,hand-written assembly: the video decoder's color conversion

@@ -302,6 +302,7 @@ typedef struct Unk6A3DC8 {
 extern Unk6A3DC8* D_006A3DC8;       // 0x006A3DC8: the live objects by id
 extern s32 D_0064FB70[4];           // 0x0064FB70: the live models, and the lists that made them; [3]: single models
 extern struct Unk76F924 D_0076F924; // 0x0076F924: the map's chests
+extern InitChainEntry D_0068B62C[]; // 0x0068B62C
 
 #ifdef __cplusplus
 }

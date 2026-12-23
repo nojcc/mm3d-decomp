@@ -1450,6 +1450,12 @@ class Unk5DC840;
 void FUN_005dc840(Unk5DC840* self); // 0x5DC840
 #endif
 void FUN_00501df4(struct Actor* thisx, struct PlayState* play); // 0x501DF4
+struct Unk61232C;
+void FUN_006030a0(struct Unk61232C* self, u32 frame);           // 0x6030A0
+void FUN_00417ebc(struct Actor* thisx, struct PlayState* play); // 0x417EBC
+struct ItemScreen;
+struct UiScreenContext;
+void FUN_005a1358(struct ItemScreen* self, struct UiScreenContext* context); // 0x5A1358
 
 #ifdef __cplusplus
 }
