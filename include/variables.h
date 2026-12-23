@@ -310,6 +310,8 @@ extern const char D_00641830[];     // 0x00641830: a location string (FUN_001359
 extern char D_0072F7F0[];           // 0x0072F7F0: a heap (FUN_001359b4)
 extern Color_RGBA8 D_0068D5FC;      // 0x0068D5FC: the dust's color (FUN_00220374)
 extern Vec3f D_007AE790;            // 0x007AE790: the dust's acceleration (FUN_00220374)
+extern const char D_005B0638[];     // 0x005B0638: "out_btn_map_anim", in FUN_005b05f4's literals (FUN_005acd34)
+extern struct AnimationInfo D_00683330[]; // 0x00683330 (FUN_002e7fa8)
 
 #ifdef __cplusplus
 }

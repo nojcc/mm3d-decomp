@@ -1476,7 +1476,13 @@ void FUN_002bc9bc(void);                                         // 0x2BC9BC, a 
 void FUN_002ac1b4(void);                                         // 0x2AC1B4: empty
 void EffectSsDust_Spawn(struct PlayState* play, u16 drawFlags, Vec3f* pos, Vec3f* velocity, Vec3f* accel,
                         Color_RGBA8* primColor, Color_RGBA8* envColor, s16 scale, s16 scaleStep, s16 life,
-                        u8 updateMode); // 0x209434
+                        u8 updateMode);                            // 0x209434
+void FUN_002b5ccc(struct Actor* thisx, struct PlayState* play);    // 0x2B5CCC: a horse's update, not read yet
+void FUN_004e2bf0(struct Actor* thisx, struct PlayState* play);    // 0x4E2BF0: FUN_00510cc4's update, not read yet
+void FUN_004e2980(struct Unk3D3CB4* self, struct PlayState* play); // 0x4E2980: draws a skeleton
+void FUN_00506804(struct Actor* thisx, struct PlayState* play);    // 0x506804: FUN_00515828's update, not read yet
+void FUN_005067d8(struct Actor* thisx, struct PlayState* play);    // 0x5067D8: FUN_00515828's draw, not read yet
+void FUN_0045e824(void);                                           // 0x45E824, not read yet
 #ifdef __cplusplus
 }
 

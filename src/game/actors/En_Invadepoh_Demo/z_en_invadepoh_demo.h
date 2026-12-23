@@ -83,9 +83,10 @@ typedef struct EnInvadepohDemo {
     /* 0x214 */ s32 objectSlot;
     /* 0x218 */ s32 drawFlags; // only DRAW_FLAG_SHOULD_DRAW
     /* 0x21C */ s32 cueIdOffset;
-    /* 0x220 */ char unk_220[0x4];
+    /* 0x220 */ ZARInfo* zarInfo;
     /* 0x224 */ SkelAnime skelAnime;
-    /* 0x2B0 */ char unk_2B0[0xA28];
+    /* 0x2B0 */ char jointTable[0x514];
+    /* 0x7C4 */ char morphTable[0x514];
     /* 0xCD8 */ char unk_CD8[0x1F0]; // FUN_00592378 passes it to FUN_001fdb54
     /* 0xEC8 */ s16 ufoRotZ;
     /* 0xECC */ struct Model* model; // MM3D's: the UFO's flash
@@ -125,6 +126,7 @@ void EnInvadepohDemo_Alien_PostLimbDraw(void* arg0, s32 limbIndex, MtxF* limbMtx
 void FUN_00249bb8(EnInvadepohDemo* self, PlayState* play); // 0x249BB8
 void FUN_00530378(EnInvadepohDemo* self, PlayState* play); // 0x530378
 void FUN_00592378(EnInvadepohDemo* self, PlayState* play); // 0x592378
+void FUN_00592814(EnInvadepohDemo* self, PlayState* play); // 0x592814: the cow tail's action, not read yet
 void FUN_00538ea4(EnInvadepohDemo* self, PlayState* play); // 0x538EA4
 void FUN_005925ec(EnInvadepohDemo* self, PlayState* play); // 0x5925EC
 void FUN_00247c94(EnInvadepohDemo* self, PlayState* play); // 0x247C94

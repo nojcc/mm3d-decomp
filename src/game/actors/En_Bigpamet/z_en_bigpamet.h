@@ -13,23 +13,33 @@ struct EnBigpamet;
 
 typedef void (*EnBigpametActionFunc)(struct EnBigpamet*, PlayState*);
 
+typedef struct EnBigpametUnkStruct {
+    /* 0x00 */ Vec3f unk_00;
+    /* 0x0C */ Vec3f unk_0C;
+    /* 0x18 */ Vec3s unk_18;
+    /* 0x20 */ f32 unk_20;
+} EnBigpametUnkStruct; // size = 0x24
+
 typedef struct EnBigpamet {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime snapperSkelAnime;
     /* 0x284 */ char unk_284[0x478];
     /* 0x6FC */ SkelAnime spikedSnapperSkelAnime;
-    /* 0x788 */ char unk_788[0x160];
+    /* 0x788 */ char unk_788[0x138];
+    /* 0x8C0 */ void* unk_8C0[10]; // MM3D's models of the ten pieces
     /* 0x8E8 */ FaceAnimations faceAnims;
     /* 0xAD8 */ char unk_AD8[0x1F0];
     /* 0xCC8 */ EnBigpametActionFunc actionFunc;
     /* 0xCCC */ u8 unk_CCC;
     /* 0xCCD */ char unk_CCD[0x1];
     /* 0xCCE */ s16 unk_29E; // mm's name, after its offset there
-    /* 0xCD0 */ char unk_CD0[0x4];
+    /* 0xCD0 */ char unk_CD0[0x2];
+    /* 0xCD2 */ s16 unk_2A2;
     /* 0xCD4 */ f32 unk_CD4; // mm's unk_2A4
     /* 0xCD8 */ f32 unk_CD8; // mm's unk_2A8
     /* 0xCDC */ char unk_CDC[0x4];
     /* 0xCE0 */ ColliderCylinder collider;
+    /* 0xD38 */ EnBigpametUnkStruct unk_D38[10]; // mm's unk_308
 } EnBigpamet;
 
 #define NA_SE_EN_PAMET_CUTTER_ON 0x1000593 // SFX_FLAG folded in

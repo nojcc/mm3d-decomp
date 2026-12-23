@@ -11319,3 +11319,23 @@ run,address,name,outcome,words_off,reason
 26,00332ff0,FUN_00332ff0,near_miss,2,two instructions are exchanged
 26,003cbbfc,FUN_003cbbfc,near_miss,9,"the game keeps the object's constants in other registers, and stores two halfwords later"
 26,002ae924,FUN_002ae924,near_miss,4,the game stores the yaw from r0 after it loads the constant 200
+26,0043c44c,func_80A292A8,match,0,draws its ten pieces; in src/game/actors/En_Bigpamet/z_en_bigpamet_12.cpp
+26,0043edd0,func_80A26BF8,match,0,draws its four flames; in src/game/actors/Obj_Iceblock/z_obj_iceblock_5.cpp
+26,005acd34,FUN_005acd34,match,0,"hides its marks, and plays its leaving animation once; in src/game/unsorted/hide_marks_then_animate.cpp"
+26,0039c234,FUN_0039c234,match,0,sets its skeleton up once its object is loaded; in src/game/actors/En_Horse/z_en_horse_11.cpp
+26,003b7b20,EnInvadepohDemo_CowTail_WaitForObject,match,0,sets the cow tail up once its object is loaded; in src/game/actors/En_Invadepoh_Demo/z_en_invadepoh_demo_2.cpp
+26,004ee530,FUN_004ee530,match,0,"makes the models of a list, and counts them; in src/game/unsorted/models_of_an_index_list.cpp"
+26,00510cc4,FUN_00510cc4,match,0,sets its skeleton up once its object is loaded; in src/game/unsorted/skeleton_once_object_loads.cpp
+26,00515828,FUN_00515828,match,0,sets its skeleton up once its object is loaded; in src/game/unsorted/skeleton_once_object_loads.cpp
+26,002e7fa8,FUN_002e7fa8,match,0,blinks and waits for its message; in src/game/unsorted/blink_and_wait_for_message.cpp
+26,00488870,func_80A85304,match,0,"fades between its two models by height, the nearer one last; in src/game/actors/Obj_Purify/z_obj_purify_3.cpp"
+26,0034c070,FUN_0034c070,near_miss,6,the game loads the zero into r1 and stores it before it computes the address
+26,00346ce4,FUN_00346ce4,near_miss,5,the game loads the byte before it saves the second argument
+26,00543908,FUN_00543908,near_miss,6,the game compares the angle as a float where this form compares it as an integer
+26,00600614,FUN_00600614,near_miss,21,"two registers are exchanged, and the game loads one value fewer"
+26,002aea9c,FUN_002aea9c,near_miss,4,the game stores the yaw from r0 after it loads the constant 200
+26,00477fcc,FUN_00477fcc,near_miss,27,"the game keeps the constant 1 in r7, and shares its stores"
+26,004da038,FUN_004da038,near_miss,13,the index and the entry's pointer are in each other's registers
+26,002d9278,FUN_002d9278,near_miss,4,the game loads the constants of the stack arguments in another order
+26,00412850,FUN_00412850,near_miss,21,the game keeps the signed byte in r0 where this form has it in r1
+26,005869c8,FUN_005869c8,near_miss,17,the game shares the end that closes the message where this form repeats it
