@@ -478,6 +478,7 @@ typedef enum WeekEventRegHorseRaceState {
 #define WEEKEVENTREG_34_20 PACK_WEEKEVENTREG_FLAG(34, 0x20)
 #define WEEKEVENTREG_90_40 PACK_WEEKEVENTREG_FLAG(90, 0x40)
 #define WEEKEVENTREG_100_02 PACK_WEEKEVENTREG_FLAG(100, 0x02)
+#define WEEKEVENTREG_79_01 PACK_WEEKEVENTREG_FLAG(79, 0x01)
 #define GET_PLAYER_FORM (gCommonData.save.playerForm)
 #define CUR_FORM ((gCommonData.save.playerForm == PLAYER_FORM_HUMAN) ? 0 : gCommonData.save.playerForm)
 // From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64save.h, with MM3D's buttons (EQUIP_BUTTON_*).

@@ -870,7 +870,9 @@ s32 Camera_ChangeSetting(Camera* camera, s16 setting);                          
 void Magic_Reset(struct PlayState* play);                                            // 0x1EAAC8
 void Magic_Add(struct PlayState* play, s16 magicToAdd);                              // 0x1EABE4
 void FUN_00223118(void* mainScreen); // 0x223118: takes gUiScreens[UI_SCREEN_MAIN] where mm plays NA_SE_SY_GAUGE_UP
-void FUN_001786f4(void* mainScreen); // 0x1786F4: takes it where mm resets the magic meter outline's colour
+s32 FUN_0020f690(struct PlayState* play, Collider* col); // 0x20F690: mm's Collider_ResetCylinderAC
+void FUN_0020eac4(struct Model* model, s32 constantIndex, s32 arg4, f32 r, f32 g, f32 b, f32 a); // 0x20EAC4
+s32 FUN_001786f4(void* mainScreen); // 0x1786F4: takes it where mm resets the magic meter outline's colour
 s32 Actor_TextboxIsClosing(struct Actor* actor, struct PlayState* play);               // 0x41A454
 void Message_ContinueTextbox(struct PlayState* play, u16 textId);                      // 0x1CEC1C
 void Message_StartTextbox(struct PlayState* play, u16 textId, struct Actor* actor);    // 0x21B8EC
@@ -1280,6 +1282,12 @@ struct Unk396470;
 s32 FUN_005354f4(struct PlayState* play, s32 limbIndex, MtxF* mtx, struct Unk396470* self);
 struct Unk47DB60;
 s32 FUN_004274a4(struct PlayState* play, s32 limbIndex, MtxF* mtx, struct Unk47DB60* self);
+struct Unk389DE0;
+void FUN_0054603c(struct Unk389DE0* self, struct PlayState* play);
+struct Unk3BEEDC;
+void FUN_002ab834(struct Unk3BEEDC* self, struct PlayState* play);
+struct Unk4AE710;
+void FUN_003e6c58(struct Unk4AE710* self, struct PlayState* play);
 
 #ifdef __cplusplus
 }

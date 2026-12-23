@@ -10460,3 +10460,103 @@ run,address,name,outcome,words_off,reason
 26,004c6eec,FUN_004c6eec,near_miss,7,"the game loads two stack words with ldr, the C with ldrd"
 26,004fefdc,FUN_004fefdc,near_miss,1,calls a destructor for a quad collider that has no known address; the rest matches
 26,0059df6c,FUN_0059df6c,near_miss,6,"the game keeps the table's address in r0 and the entry in r1, the C the other way round"
+26,0060a1cc,FUN_0060a1cc,match,0,closes the last screen and keeps two arguments with the size 400 by 240; in src/game/unsorted/screen_with_two_arguments.cpp
+26,002bba3c,FUN_002bba3c,match,0,puts the actor's focus at a point of the limb 14; in src/game/unsorted/focus_at_limb_point.cpp
+26,002bd604,FUN_002bd604,match,0,puts the actor's focus at a point of the limb 8; in src/game/unsorted/focus_at_limb_point.cpp
+26,0043f670,FUN_0043f670,match,0,puts the actor's focus at a point of the limb 0; in src/game/unsorted/focus_at_limb_point.cpp
+26,003b8a70,FUN_003b8a70,match,0,moves the limb 0 by an offset of the actor; in src/game/unsorted/limb_moved_by_offset.cpp
+26,00375510,FUN_00375510,match,0,"moves the limb 0 up, or only at one value of the play state while a flag is set; in src/game/unsorted/limb_moved_by_offset.cpp"
+26,00327314,FUN_00327314,match,0,moves the limb 28 by an offset unless the state is 13; in src/game/unsorted/limb_moved_by_offset.cpp
+26,0029839c,FUN_0029839c,match,0,"as mm's EnHg_ReactToHit: once the animation ends, waits to chase the player; in src/game/actors/En_Hg/z_en_hg_5.cpp"
+26,00300dac,FUN_00300dac,match,0,goes back to idling when the animation ends; in src/game/actors/Boss_07/z_boss_07_2.cpp
+26,00304698,FUN_00304698,match,0,gives it a random speed and starts FUN_00561ec8; in src/game/actors/En_Prz/z_en_prz_2.cpp
+26,0032f698,FUN_0032f698,match,0,starts func_80BCB52C when the animation ends; in src/game/actors/En_Scopenuts/z_en_scopenuts_6.cpp
+26,0034f880,FUN_0034f880,match,0,"as mm's DmNb_Update: runs its action, updates the skeleton and checks the floor; in src/game/actors/Dm_Nb/z_dm_nb_2.cpp"
+26,00386160,FUN_00386160,match,0,"speeds up and falls slower, and removes itself when its timer runs out; in src/game/unsorted/speed_up_then_kill.cpp"
+26,00389de0,FUN_00389de0,match,0,"makes the skeleton, three times as fast, and sets the draw function; in src/game/unsorted/skeleton_at_triple_speed.cpp"
+26,001695b8,FUN_001695b8,match,0,keeps the item and shows its frame of the icon animation; in src/game/unsorted/keep_item_info_and_frame.cpp
+26,00210660,FUN_00210660,match,0,"rotates the matrix by three binary angles: z, then y and x unless they are 0; in src/game/unsorted/rotate_by_three_angles.cpp"
+26,0028f310,FUN_0028f310,match,0,turns the limb 2 by two angles of the actor; in src/game/unsorted/limb_2_two_angles.cpp
+26,004ec1b0,FUN_004ec1b0,match,0,"turns the limbs 3, 4 and 5 by an angle each; in src/game/unsorted/limb_angles_by_group.cpp"
+26,004f69ec,FUN_004f69ec,match,0,"turns the limbs 4, 9 and 11 by an angle each; in src/game/unsorted/limb_angles_by_group.cpp"
+26,004fd134,FUN_004fd134,match,0,"turns the limbs 2, 7 and 11 by an angle each; in src/game/unsorted/limb_angles_by_group.cpp"
+26,0050df60,FUN_0050df60,match,0,"turns the limbs 12, 13 and 14, 15 by an angle each; in src/game/unsorted/limb_angles_by_group.cpp"
+26,002ea614,FUN_002ea614,match,0,starts the next idle animation when the last one ends; in src/game/actors/En_Horse/z_en_horse_8.cpp
+26,00353230,FUN_00353230,match,0,"as mm's pictograph checks: marks the actor when it is in the picture, and returns the result; in src/game/unsorted/pictograph_result_marks.cpp"
+26,0056ba5c,FUN_0056ba5c,match,0,"updates the skeleton at normal speed, and plays a sound at the frame 4; in src/game/unsorted/normal_speed_and_sound_at_4.cpp"
+26,003beedc,FUN_003beedc,match,0,"falls, keeps its focus above itself, and starts FUN_002ab834 when a message is fading; in src/game/unsorted/fall_until_message_fades.cpp"
+26,003f0f44,FUN_003f0f44,match,0,as mm's ObjKepnKoya_Init: sets it up with its model and collision; in src/game/unsorted/model_and_collision_init.cpp
+26,0048021c,FUN_0048021c,match,0,moves to its target and starts FUN_00480414 when it is there or its timer runs out; in src/game/actors/En_Neo_Reeba/z_en_neo_reeba_3.cpp
+26,0045c348,FUN_0045c348,match,0,"stops its hit push when the timer runs out, and sinks once it leaves the sand; in src/game/actors/En_Neo_Reeba/z_en_neo_reeba_3.cpp"
+26,004463e0,FUN_004463e0,match,0,"scales up while its switch is set, and down again; in src/game/unsorted/scale_by_switch.cpp"
+26,00486dc0,FUN_00486dc0,match,0,"a random value from base over range, held within D_006890CC of the centre; in src/game/unsorted/random_near_center.cpp"
+26,00496218,FUN_00496218,match,0,"draws two models, the second a little higher; in src/game/unsorted/draw_two_models_raised.cpp"
+26,004ae710,FUN_004ae710,match,0,"queues its cutscene, stops, and starts FUN_003e6c58 after the current action; in src/game/unsorted/queue_cutscene_then_action.cpp"
+26,004d88a4,FUN_004d88a4,match,0,"as mm's EnEndingHero2_Update: runs its action, falls and checks the floor; in src/game/unsorted/run_action_fall_check_floor.cpp"
+26,004d89b4,FUN_004d89b4,match,0,"as mm's EnEndingHero2_Update: runs its action, falls and checks the floor; in src/game/unsorted/run_action_fall_check_floor.cpp"
+26,004dbb98,FUN_004dbb98,match,0,"runs its action, falls and checks the floor, in one scene and room with one more flag; in src/game/unsorted/run_action_fall_check_floor.cpp"
+26,004e7928,FUN_004e7928,match,0,"waits for the player to talk, then starts func_808F5A94; in src/game/actors/En_In/z_en_in_7.cpp"
+26,004f54b0,FUN_004f54b0,match,0,as mm's EnInvisibleRuppe_Update: runs its action and updates its collider; in src/game/actors/En_Invisible_Ruppe/z_en_invisible_ruppe_2.cpp
+26,004f2c74,FUN_004f2c74,match,0,as mm's EffectSsDtBubble_Update: moves the effect at random while its flag is set; in src/game/unsorted/random_effect_step.cpp
+26,002f48f8,FUN_002f48f8,match,0,places a point at the limb 8 and turns the limb by two angles; in src/game/unsorted/limb_8_point_and_angles.cpp
+26,00495e30,FUN_00495e30,match,0,as mm's EnStream_Draw: draws the model one unit lower on every other frame; in src/game/unsorted/draw_lower_every_other_frame.cpp
+26,00498f9c,FUN_00498f9c,match,0,draws the model with its alpha; in src/game/unsorted/draw_copied_matrix_with_alpha.cpp
+26,004e7794,FUN_004e7794,match,0,updates the skeleton and its collider; in src/game/unsorted/skeleton_and_collider_update.cpp
+26,00508428,FUN_00508428,match,0,"starts FUN_004e7a50, seen from further away; in src/game/actors/En_Bomjimb/z_en_bomjimb_5.cpp"
+26,0045cd6c,FUN_0045cd6c,match,0,"starts the animation 6 when the last one ends, once; in src/game/actors/En_Po_Composer/z_en_po_composer_3.cpp"
+26,001786f4,FUN_001786f4,match,0,"unless its byte at +0x1EB is set, sets an animation at its end and hides the widget; in src/game/unsorted/hide_widget_after_animation.cpp"
+26,004e16c0,FUN_004e16c0,match,0,"runs its action, and changes the light when the player is in an area; in src/game/unsorted/act_then_light_at_height.cpp"
+26,00138954,FUN_00138954,match,0,as mm's Cutscene_InitContext: clears the cutscene context and the cue types; in src/game/unsorted/cutscene_context_init.cpp
+26,00283848,FUN_00283848,match,0,"waits, and once a week event is set starts FUN_002ee9ec; in src/game/actors/En_Zob/z_en_zob_7.cpp"
+26,00618ae4,FUN_00618ae4,skipped,,compiler-made: a static initialiser for a global object
+26,00618b34,FUN_00618b34,skipped,,compiler-made: a static initialiser for a global object
+26,00619614,FUN_00619614,skipped,,compiler-made: a static initialiser for a global object
+26,0061a15c,FUN_0061a15c,skipped,,compiler-made: a static initialiser for a global object
+26,0061aee0,FUN_0061aee0,skipped,,compiler-made: a static initialiser for a global object
+26,00247944,FUN_00247944,near_miss,2,the address of the focus is computed one instruction later in the game
+26,00247be0,FUN_00247be0,near_miss,2,the address of the focus is computed one instruction later in the game
+26,002bcc1c,FUN_002bcc1c,near_miss,2,the address of the focus is computed one instruction later in the game
+26,002bbd5c,FUN_002bbd5c,near_miss,2,the C copies the matrix pointer to one more register
+26,002bbf18,FUN_002bbf18,near_miss,3,the C copies the matrix pointer to one more register
+26,002bd4d4,FUN_002bd4d4,near_miss,3,the C copies the matrix pointer to one more register
+26,0053292c,FUN_0053292c,near_miss,3,the C copies the matrix pointer to one more register
+26,004ca890,FUN_004ca890,near_miss,4,the C copies the matrix pointer to one more register
+26,002477bc,FUN_002477bc,near_miss,15,"the game builds the vector without saving a register, the C saves r4 for the matrix"
+26,002f0a08,FUN_002f0a08,near_miss,2,"the game moves the matrix to r0 at the start, the C after the first test"
+26,002f3640,FUN_002f3640,near_miss,2,"the game moves the matrix to r0 at the start, the C after the first test"
+26,004ec134,FUN_004ec134,near_miss,6,"the game loads the angle's constant before the conversion, the C after it, with the float registers swapped"
+26,002af2cc,FUN_002af2cc,near_miss,6,"the game loads the height before the constant 0 and into r2, the C into r1 after the first store"
+26,00535b7c,FUN_00535b7c,near_miss,5,"the game loads the height into r3 before it moves the matrix to r0, the C after it"
+26,005354f4,FUN_005354f4,near_miss,5,"the game loads the height before the constant 0, the C moves the matrix and stores the first 0 before it"
+26,003f7c44,FUN_003f7c44,near_miss,4,the C copies the matrix pointer to one more register
+26,00469bd0,FUN_00469bd0,near_miss,10,"the C saves the matrix pointer and the actor in the other order, and loads the angles into other registers"
+26,0033106c,FUN_0033106c,near_miss,4,"the game keeps the angle in r1 and sets the mode after the conversion, the C keeps it in r0 and sets the mode first"
+26,0052c3e0,FUN_0052c3e0,near_miss,6,the copied word is in r2 in the game and in ip in the C
+26,0056da18,FUN_0056da18,near_miss,4,the two sides of the second comparison are in each other's float register
+26,003c5c68,FUN_003c5c68,near_miss,6,the order of two constants in the literal pool
+26,004301b4,FUN_004301b4,near_miss,1,"the game tests the flag with tst, the C with ands"
+26,0046cd90,FUN_0046cd90,near_miss,7,"the game loads the field with a constant offset from the actor, the C from the actor's address plus 0x100"
+26,0046fbc8,FUN_0046fbc8,near_miss,18,the game keeps one more constant in a register and copies three floats with vldm
+26,004b111c,FUN_004b111c,near_miss,22,the game keeps two more constants in registers across the calls
+26,0048e6d8,FUN_0048e6d8,near_miss,18,the order in which the arguments on the stack and the constant 1 are set
+26,00500c9c,FUN_00500c9c,near_miss,2,the address of the matrix is in r0 in the game and in r1 in the C
+26,004b16ac,FUN_004b16ac,near_miss,11,"the game keeps the angle limits in two saved registers, the C needs none"
+26,00503570,FUN_00503570,near_miss,5,the C copies the matrix pointer to one more register
+26,00513d28,FUN_00513d28,near_miss,8,"the game copies the table of three words with vldm, the C with ldm"
+26,0051693c,FUN_0051693c,near_miss,10,"the game keeps the constant 0 in a float register across the call, the C loads it again after it"
+26,005fcf30,FUN_005fcf30,near_miss,2,the C copies the play state's pointer to one more register
+26,0017ea10,FUN_0017ea10,near_miss,5,r4 and r5 are swapped
+26,0022c1cc,FUN_0022c1cc,near_miss,2,"the game loads the end frame before it moves an argument, the C after it"
+26,00618324,FUN_00618324,near_miss,4,"the game tests the range's two ends with two branches, the C with one conditional compare"
+26,0037cddc,EnEgol_SlamEnd,near_miss,2,a float constant is loaded one instruction later in the game
+26,0022d688,FUN_0022d688,near_miss,7,"the game reuses the index's and the fraction's registers, the C takes new ones"
+26,002aeb90,FUN_002aeb90,near_miss,11,"the game sets the text id's constant before the first call, the C after it"
+26,0017e5d8,FUN_0017e5d8,near_miss,2,"the game loads the flags with a write-back that leaves the widget's address, the C computes the address on its own"
+26,003dae00,FUN_003dae00,near_miss,13,"the game copies the three corners with vldm, the C with ldm"
+26,00193874,FUN_00193874,near_miss,0,table row: the row starts with a one-instruction function that falls into the next one
+26,004e68f8,FUN_004e68f8,near_miss,0,table row: the row holds two functions
+26,00349f10,FUN_00349f10,near_miss,9,"the game takes the 0 of the arguments from r1, the C from r0 before the actor's address is saved"
+26,00158904,FUN_00158904,near_miss,4,the registers of the frame and the player differ
+26,003b9fa8,FUN_003b9fa8,near_miss,8,"the game keeps a frame and calls the last function with bl, the C with a tail branch and no frame"
+26,0043f6ec,FUN_0043f6ec,near_miss,8,"the game computes the address of the skeleton's inner part for each store, the C stores from the actor"
+26,00161040,FUN_00161040,near_miss,9,the game goes on from the pointer each member's constructor returns; here those are plain functions

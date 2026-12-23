@@ -150,6 +150,20 @@ typedef struct UnkData_00687DDC {
 
 extern UnkData_00687DDC D_00687DDC;
 
+// Two objects FUN_00138954 clears a field of.
+typedef struct Unk6688A0 {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u8 unk_02;
+} Unk6688A0;
+
+typedef struct Unk78A8A4 {
+    /* 0x000 */ char unk_000[0x1AC];
+    /* 0x1AC */ s32 unk_1AC;
+} Unk78A8A4;
+
+extern Unk6688A0 D_006688A0;
+extern Unk78A8A4 D_0078A8A4;
+
 // The global object at 0x007881D8, as far as matched code reads it.
 typedef struct UnkData_007881D8 {
     /* 0x000 */ char unk_000[0x63B];
@@ -193,6 +207,10 @@ extern const char D_0062205C[]; // "ikana_s03.jdb"
 extern char D_00639888;
 extern s32 D_00678C04[];
 extern s32 D_00624480[];
+extern const char D_0017EA50[];
+extern uint32_t D_0061ED78[];
+extern struct InitChainEntry D_0065DFFC[];
+extern f32 D_006890CC;
 #ifdef __cplusplus
 }
 #endif

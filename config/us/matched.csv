@@ -244,6 +244,7 @@ address,name,unit
 00137f28,Effect_Init,src/game/z_effect
 001380b4,FUN_001380b4,src/game/unsorted/clear_halfword_86ac
 001380c8,Distortion_Init,src/game/z_quake
+00138954,FUN_00138954,src/game/unsorted/cutscene_context_init
 00138c50,Sram_IncrementDay,src/game/z_sram
 00138cf8,FUN_00138cf8,src/game/unsorted/heap_call_after_14efd0
 00138d64,FUN_00138d64,src/game/unsorted/zero_stores_byte_tests
@@ -481,6 +482,7 @@ address,name,unit
 00168600,FUN_00168600,src/game/unsorted/zero_stores_byte_tests
 001694d0,FUN_001694d0,src/game/grezzo/layout_manager
 001694d8,FUN_001694d8,src/game/grezzo/layout_manager
+001695b8,FUN_001695b8,src/game/unsorted/keep_item_info_and_frame
 00169ac0,FUN_00169ac0,src/game/unsorted/byte_185_rising
 00169b30,FUN_00169b30,src/game/unsorted/call_return_self
 00169cf4,UiLayout_FindAnim,src/game/unsorted/ui_layout
@@ -531,6 +533,7 @@ address,name,unit
 00177aec,FUN_00177aec,src/game/unsorted/global_float_fields_6890f4
 00177c74,FUN_00177c74,src/game/unsorted/call_return_self
 0017862c,Quake_RemoveRequest,src/game/z_quake
+001786f4,FUN_001786f4,src/game/unsorted/hide_widget_after_animation
 001796a4,FUN_001796a4,src/game/unsorted/change_id_94c
 00179910,FUN_00179910,src/game/unsorted/call_179930_with_828
 00179e40,FUN_00179e40,src/game/unsorted/anim_player_start
@@ -1066,6 +1069,7 @@ address,name,unit
 0020f6d0,FUN_0020f6d0,src/game/z_collision_check
 00210534,Attention_ShouldReleaseLockOn,src/game/z_actor
 002105e4,FUN_002105e4,src/game/unsorted/view_mode_13_check
+00210660,FUN_00210660,src/game/unsorted/rotate_by_three_angles
 00211524,Actor_ChangeCategory,src/game/z_actor
 00211540,Collider_ResetJntSphAT,src/game/z_collision_check
 0021296c,FUN_0021296c,src/game/unsorted/skel_200_and_gravity
@@ -1491,6 +1495,7 @@ address,name,unit
 00282b58,func_80BBC070,src/game/actors/En_Zos/z_en_zos
 00282fbc,func_80BAFB84,src/game/actors/En_Zod/z_en_zod
 002837a4,FUN_002837a4,src/game/unsorted/empty_and_const
+00283848,FUN_00283848,src/game/actors/En_Zob/z_en_zob_7
 002838a0,func_80BAFDB4,src/game/actors/En_Zod/z_en_zod_3
 00283910,FUN_00283910,src/game/unsorted/kill_after_three
 00283958,func_80BD19FC,src/game/actors/En_Zov/z_en_zov
@@ -1527,6 +1532,7 @@ address,name,unit
 00289f98,FUN_00289f98,src/game/unsorted/random_vec_scaled
 0028a954,FUN_0028a954,src/game/unsorted/out_of_2000_range
 0028a9b0,func_80BA2790,src/game/actors/Obj_Nozoki/z_obj_nozoki_2
+0028f310,FUN_0028f310,src/game/unsorted/limb_2_two_angles
 0028f694,ObjOshihiki_CheckWall,src/game/actors/Obj_Oshihiki/z_obj_oshihiki
 0028f850,FUN_0028f850,src/game/unsorted/week_event_9_80_not_23_20
 0028f87c,FUN_0028f87c,src/game/actors/En_Ah/z_en_ah
@@ -1537,6 +1543,7 @@ address,name,unit
 00296adc,Cutscene_IsCueInChannel,src/game/z_demo
 00296cec,EnDg_RunAwayFromGoron,src/game/actors/En_Dg/z_en_dg
 0029835c,FUN_0029835c,src/game/unsorted/flag_or_sfx_552
+0029839c,FUN_0029839c,src/game/actors/En_Hg/z_en_hg_5
 0029992c,func_80B109DC,src/game/actors/En_Gb2/z_en_gb2
 00299988,FUN_00299988,src/game/unsorted/timed_exits
 002999ec,FUN_002999ec,src/game/unsorted/timed_exits
@@ -1680,6 +1687,7 @@ address,name,unit
 002bb588,EnTrt_TryToGiveRedPotionAfterSurprised,src/game/actors/En_Trt/z_en_trt
 002bb654,EnTrt_ItemGiven,src/game/actors/En_Trt/z_en_trt
 002bb7a0,EnTrt_IdleAwake,src/game/actors/En_Trt/z_en_trt
+002bba3c,FUN_002bba3c,src/game/unsorted/focus_at_limb_point
 002bc46c,FUN_002bc46c,src/game/unsorted/limb_matrix_callbacks
 002bc4a4,FUN_002bc4a4,src/game/unsorted/post_limb_draw_translation
 002bc998,FUN_002bc998,src/game/unsorted/post_limb_draw_translation
@@ -1687,6 +1695,7 @@ address,name,unit
 002bcc60,FUN_002bcc60,src/game/unsorted/post_limb_draw_translation
 002bcc84,FUN_002bcc84,src/game/unsorted/post_limb_draw_translation
 002bd528,FUN_002bd528,src/game/unsorted/limb_position_lists
+002bd604,FUN_002bd604,src/game/unsorted/focus_at_limb_point
 002bde90,Camera_BgCheck,src/game/z_camera_5
 002be480,func_80A0B078,src/game/actors/Bg_Dy_Yoseizo/z_bg_dy_yoseizo
 002bedc8,FUN_002bedc8,src/game/unsorted/draw_model_matrix_copy
@@ -1835,6 +1844,7 @@ address,name,unit
 002e9df0,BgUmajump_StopCutscene,src/game/actors/Bg_Umajump/z_bg_umajump
 002ea114,EnFz_Damaged,src/game/actors/En_Fz/z_en_fz
 002ea5bc,FUN_002ea5bc,src/game/unsorted/mix_by_angle_45_60
+002ea614,FUN_002ea614,src/game/actors/En_Horse/z_en_horse_8
 002ea848,FUN_002ea848,src/game/unsorted/empty_and_const
 002ea84c,Math3D_Dist2D,src/game/sys_math3d
 002ea864,EnMs_TalkAfterPurchase,src/game/actors/En_Ms/z_en_ms
@@ -1889,6 +1899,7 @@ address,name,unit
 002f3bd8,SubS_CopyPointFromPathCheckBounds,src/game/z_sub_s
 002f3c4c,FUN_002f3c4c,src/game/unsorted/player_or_kafei_link
 002f4780,FUN_002f4780,src/game/effects/Effect_Ss_Kakera/z_eff_ss_kakera
+002f48f8,FUN_002f48f8,src/game/unsorted/limb_8_point_and_angles
 002f4974,FUN_002f4974,src/game/unsorted/cutscene_manager_length_actor
 002f4990,FUN_002f4990,src/game/unsorted/any_of_eight_pairs
 002f6394,EnRaf_ChangeAnim,src/game/actors/En_Raf/z_en_raf
@@ -1944,9 +1955,11 @@ address,name,unit
 00300bb8,FUN_00300bb8,src/game/unsorted/pooled_returns
 00300bdc,EnMinislime_SetupGrowAndShrink,src/game/actors/En_Minislime/z_en_minislime_2
 00300c80,func_80AF70FC,src/game/actors/Bg_Danpei_Movebg/z_bg_danpei_movebg_3
+00300dac,FUN_00300dac,src/game/actors/Boss_07/z_boss_07_2
 00303968,EnBee_SetupFlyIdle,src/game/actors/En_Bee/z_en_bee
 00303b50,func_80A4E2B8,src/game/actors/En_Mkk/z_en_mkk_3
 00303b94,EnKame_SetupWalk,src/game/actors/En_Kame/z_en_kame
+00304698,FUN_00304698,src/game/actors/En_Prz/z_en_prz_2
 00304a74,BgCtowerRot_DoorIdle,src/game/actors/Bg_Ctower_Rot/z_bg_ctower_rot
 00304adc,ObjWturn_FallingCs,src/game/actors/Obj_Wturn/z_obj_wturn_3
 00305258,EnPametfrog_RearOnSnapperRise,src/game/actors/En_Pametfrog/z_en_pametfrog
@@ -2103,6 +2116,7 @@ address,name,unit
 00327010,FUN_00327010,src/game/unsorted/destroy_cylinder_skeleton_face
 00327088,FUN_00327088,src/game/unsorted/empty_and_const
 003272b4,EnPoh_Destroy,src/game/actors/En_Poh/z_en_poh
+00327314,FUN_00327314,src/game/unsorted/limb_moved_by_offset
 00327c30,EnPr2_Destroy,src/game/actors/En_Pr2/z_en_pr2_2
 00327e7c,FUN_00327e7c,src/game/unsorted/offset_tails
 00328940,EnRd_Dead,src/game/actors/En_Rd/z_en_rd
@@ -2140,6 +2154,7 @@ address,name,unit
 0032efd8,EnOssan_ItemPurchased,src/game/actors/En_Ossan/z_en_ossan
 0032f0b8,func_808FA4F4,src/game/actors/En_Rr/z_en_rr
 0032f3c8,FUN_0032f3c8,src/game/actors/En_S_Goro/z_en_s_goro_2
+0032f698,FUN_0032f698,src/game/actors/En_Scopenuts/z_en_scopenuts_6
 0032fbcc,func_80ADBFA0,src/game/actors/En_Sellnuts/z_en_sellnuts_5
 0032fe24,func_80AD3FF4,src/game/actors/En_Trt2/z_en_trt2
 0032ffbc,IChain_Apply_f32,src/game/z_lib
@@ -2283,12 +2298,14 @@ address,name,unit
 0034ef64,FUN_0034ef64,src/game/unsorted/draw_with_face_frame_from_table
 0034f768,FUN_0034f768,src/game/unsorted/empty_and_const
 0034f82c,FUN_0034f82c,src/game/unsorted/release_model_and_clear
+0034f880,FUN_0034f880,src/game/actors/Dm_Nb/z_dm_nb_2
 0034f8c8,FUN_0034f8c8,src/game/unsorted/empty_and_const
 0034f8cc,FUN_0034f8cc,src/game/unsorted/empty_and_const
 0034fd44,FUN_0034fd44,src/game/unsorted/model_slot_frees
 0034ff1c,EffectSsKFire_Spawn,src/game/z_effect_soft_sprite_old_init
 003500cc,FUN_003500cc,src/game/unsorted/empty_and_const
 003500d0,FUN_003500d0,src/game/unsorted/rupees_below_price
+00353230,FUN_00353230,src/game/unsorted/pictograph_result_marks
 00353f40,FUN_00353f40,src/game/unsorted/empty_and_const
 00353f44,FUN_00353f44,src/game/unsorted/empty_and_const
 00354f60,EnDs2n_Init,src/game/actors/En_Ds2n/z_en_ds2n
@@ -2354,6 +2371,7 @@ address,name,unit
 0037157c,EnToto_HandleTalk_SoundCheck_WaitForPromptTextbox,src/game/actors/En_Toto/z_en_toto
 00373b3c,func_80B7AB78,src/game/actors/Obj_Um/z_obj_um
 00373b8c,func_80A3A484,src/game/actors/En_Elfgrp/z_en_elfgrp
+00375510,FUN_00375510,src/game/unsorted/limb_moved_by_offset
 00376250,Text_GetFaceReaction,src/game/z_face_reaction
 003762a8,EnElfgrp_GetHeldFairiesCount,src/game/actors/En_Elfgrp/z_en_elfgrp_5
 00376320,FUN_00376320,src/game/z_lib_8
@@ -2445,6 +2463,7 @@ address,name,unit
 0038581c,func_80959C94,src/game/actors/En_Mk/z_en_mk
 00385a30,FUN_00385a30,src/game/unsorted/shrink_then_kill
 00385bc0,func_80B975F8,src/game/actors/En_Zot/z_en_zot
+00386160,FUN_00386160,src/game/unsorted/speed_up_then_kill
 003866bc,MsgEvent_CloseText,src/game/z_msgevent
 003866d0,MsgEvent_PlayError,src/game/z_msgevent
 003866e8,FUN_003866e8,src/game/z_msgevent
@@ -2469,6 +2488,7 @@ address,name,unit
 00389b20,Actor_ChangeFocus,src/game/z_actor_12
 00389c88,BgLotus_Init,src/game/actors/Bg_Lotus/z_bg_lotus
 00389d68,func_80919F30,src/game/actors/Bg_Umajump/z_bg_umajump
+00389de0,FUN_00389de0,src/game/unsorted/skeleton_at_triple_speed
 00389e44,DoorWarp1_GetRemains,src/game/actors/Door_Warp1/z_door_warp1_2
 0038c228,FUN_0038c228,src/game/z_collision_check
 0038c260,FUN_0038c260,src/game/z_collision_check
@@ -2600,6 +2620,7 @@ address,name,unit
 003b8884,FUN_003b8884,src/game/unsorted/empty_and_const
 003b8888,FUN_003b8888,src/game/unsorted/zero_stores_byte_tests
 003b88a4,TransitionWipe5_Update,src/game/fbdemos/fbdemo_wipe5/z_fbdemo_wipe5
+003b8a70,FUN_003b8a70,src/game/unsorted/limb_moved_by_offset
 003b8ac4,FUN_003b8ac4,src/game/unsorted/body_parts_and_limb_10_ends
 003b8b84,FUN_003b8b84,src/game/unsorted/wait_unless_talked_to
 003b9094,EnTest3_MoveTowardNextPoint,src/game/actors/En_Test3/z_en_test3
@@ -2649,6 +2670,7 @@ address,name,unit
 003bed80,FUN_003bed80,src/game/actors/Obj_Lightswitch/z_obj_lightswitch_2
 003bedb4,func_80A3A398,src/game/actors/En_Elfgrp/z_en_elfgrp
 003bee88,EnSth_HandlePanicConversation,src/game/actors/En_Sth/z_en_sth
+003beedc,FUN_003beedc,src/game/unsorted/fall_until_message_fades
 003bf4ac,BgIknvDoukutu_FadeInWater,src/game/actors/Bg_Iknv_Doukutu/z_bg_iknv_doukutu
 003bf53c,EnElforg_QuicklyCircleFairyFountain,src/game/actors/En_Elforg/z_en_elforg
 003c0118,func_80BD5894,src/game/actors/Bg_Ikana_Shutter/z_bg_ikana_shutter
@@ -2872,6 +2894,7 @@ address,name,unit
 003f09d0,Actor_OtherIsTargeted,src/game/z_actor
 003f0c50,func_80B40160,src/game/actors/Bg_Goron_Oyu/z_bg_goron_oyu
 003f0ec4,FUN_003f0ec4,src/game/actors/Bg_Icefloe/z_bg_icefloe_2
+003f0f44,FUN_003f0f44,src/game/unsorted/model_and_collision_init
 003f0fe4,BgLotus_Draw,src/game/actors/Bg_Lotus/z_bg_lotus
 003f1024,BgLotus_Update,src/game/actors/Bg_Lotus/z_bg_lotus
 003f1220,FUN_003f1220,src/game/unsorted/empty_and_const
@@ -3181,6 +3204,7 @@ address,name,unit
 0043e87c,TransitionWipe5_SetType,src/game/fbdemos/fbdemo_wipe5/z_fbdemo_wipe5
 0043eec0,func_80A26B74,src/game/actors/Obj_Iceblock/z_obj_iceblock_4
 0043f25c,FUN_0043f25c,src/game/unsorted/free_model_arrays
+0043f670,FUN_0043f670,src/game/unsorted/focus_at_limb_point
 0043f760,FUN_0043f760,src/game/unsorted/gm_animation_pairs
 0043f7c0,BgIknvDoukutu_DoNothing,src/game/actors/Bg_Iknv_Doukutu/z_bg_iknv_doukutu_3
 0043fdc4,FUN_0043fdc4,src/game/unsorted/empty_and_const
@@ -3213,6 +3237,7 @@ address,name,unit
 004459fc,EnAni_FallOverInPain,src/game/actors/En_Ani/z_en_ani
 004462b8,FUN_004462b8,src/game/unsorted/empty_and_const
 00446394,func_80BC44F4,src/game/actors/Bg_F40_Block/z_bg_f40_block
+004463e0,FUN_004463e0,src/game/unsorted/scale_by_switch
 00446430,EnBox_AppearOnRoomClear,src/game/actors/En_Box/z_en_box
 004464a8,func_808A0F88,src/game/actors/Door_Shutter/z_door_shutter
 004467c0,FUN_004467c0,src/game/actors/Obj_Iceblock/z_obj_iceblock_3
@@ -3289,12 +3314,14 @@ address,name,unit
 0045bb78,EnMaYto_PostMilkRunGiveReward,src/game/actors/En_Ma_Yto/z_en_ma_yto
 0045be98,EnMinislime_Init,src/game/actors/En_Minislime/z_en_minislime
 0045c230,FUN_0045c230,src/game/actors/En_Neo_Reeba/z_en_neo_reeba
+0045c348,FUN_0045c348,src/game/actors/En_Neo_Reeba/z_en_neo_reeba_3
 0045c434,EnNimotsu_Update,src/game/actors/En_Nimotsu/z_en_nimotsu
 0045c9cc,FUN_0045c9cc,src/game/unsorted/empty_and_const
 0045c9d0,FUN_0045c9d0,src/game/unsorted/empty_and_const
 0045ccb8,FUN_0045ccb8,src/game/actors/En_Pametfrog/z_en_pametfrog
 0045cce0,FUN_0045cce0,src/game/actors/En_Po_Composer/z_en_po_composer_2
 0045cd14,EnPoComposer_Appear,src/game/actors/En_Po_Composer/z_en_po_composer
+0045cd6c,FUN_0045cd6c,src/game/actors/En_Po_Composer/z_en_po_composer_3
 0045d368,FUN_0045d368,src/game/actors/En_Rail_Skb/z_en_rail_skb_2
 0045d990,FUN_0045d990,src/game/actors/En_Railgibud/z_en_railgibud
 0045de38,FUN_0045de38,src/game/unsorted/free_part_then_skeleton
@@ -3451,6 +3478,7 @@ address,name,unit
 0047f858,EnKujiya_FinishGivePrize,src/game/actors/En_Kujiya/z_en_kujiya
 0047fc24,EnMinifrog_UpdateMissingFrog,src/game/actors/En_Minifrog/z_en_minifrog
 0047ffe0,func_80A6F270,src/game/actors/En_Mm3/z_en_mm3_4
+0048021c,FUN_0048021c,src/game/actors/En_Neo_Reeba/z_en_neo_reeba_3
 00480be4,FUN_00480be4,src/game/unsorted/skeleton_draws_at_model_matrix
 004823c8,func_80B71954,src/game/actors/En_Rail_Skb/z_en_rail_skb
 00483338,FUN_00483338,src/game/actors/En_Talk_Gibud/z_en_talk_gibud
@@ -3458,6 +3486,7 @@ address,name,unit
 00483460,FUN_00483460,src/game/unsorted/action_then_sfx_27b
 00483494,FUN_00483494,src/game/unsorted/draw_model_matrix_copy
 00486c38,Play_FillScreen,src/game/z_play
+00486dc0,FUN_00486dc0,src/game/unsorted/random_near_center
 00486e2c,FUN_00486e2c,src/game/unsorted/global_6890f4_stores
 00486ee4,FUN_00486ee4,src/game/z_bg_item
 00486ef4,DynaPolyActor_IsSwitchPressed,src/game/z_bg_item
@@ -3558,12 +3587,15 @@ address,name,unit
 00495d00,FUN_00495d00,src/game/unsorted/empty_and_const
 00495d04,FUN_00495d04,src/game/unsorted/empty_and_const
 00495de8,BgIkanaRay_Draw,src/game/actors/Bg_Ikana_Ray/z_bg_ikana_ray
+00495e30,FUN_00495e30,src/game/unsorted/draw_lower_every_other_frame
 00495e94,FUN_00495e94,src/game/unsorted/action_timer_home_y
 00495ed0,FUN_00495ed0,src/game/unsorted/empty_and_const
 00495ed4,FUN_00495ed4,src/game/unsorted/empty_and_const
 00495ed8,FUN_00495ed8,src/game/unsorted/empty_and_const
 00495edc,FUN_00495edc,src/game/unsorted/empty_and_const
+00496218,FUN_00496218,src/game/unsorted/draw_two_models_raised
 0049660c,FUN_0049660c,src/game/unsorted/delete_bg_actor_1f8
+00498f9c,FUN_00498f9c,src/game/unsorted/draw_copied_matrix_with_alpha
 0049957c,DynaPoly_DeleteBgActor,src/game/z_bgcheck
 004995f0,CollisionHeader_GetVirtual,src/game/z_bgcheck_3
 00499d4c,EffectSsEnIce_UpdateFlying,src/game/effects/Effect_Ss_En_Ice/z_eff_ss_en_ice
@@ -3652,6 +3684,7 @@ address,name,unit
 004ada0c,FUN_004ada0c,src/game/unsorted/player_mirror_shield
 004adac8,EnNiw_Upset,src/game/actors/En_Niw/z_en_niw_4
 004adcf0,func_80BFEB1C,src/game/actors/En_Bomjima/z_en_bomjima_5
+004ae710,FUN_004ae710,src/game/unsorted/queue_cutscene_then_action
 004ae76c,BossHakugin_SetupCutsceneStart,src/game/actors/Boss_Hakugin/z_boss_hakugin_3
 004ae7b0,FUN_004ae7b0,src/game/unsorted/clear_flag_kill_when_1fe
 004ae908,FUN_004ae908,src/game/unsorted/animation_5_then_3e8a74
@@ -3868,7 +3901,9 @@ address,name,unit
 004d7810,FUN_004d7810,src/game/unsorted/empty_and_const
 004d7818,FUN_004d7818,src/game/unsorted/empty_and_const
 004d80b8,EffectSsFhgFlash_Update,src/game/effects/Effect_Ss_Fhg_Flash/z_eff_ss_fhg_flash
+004d88a4,FUN_004d88a4,src/game/unsorted/run_action_fall_check_floor
 004d8958,FUN_004d8958,src/game/unsorted/draw_with_table_color
+004d89b4,FUN_004d89b4,src/game/unsorted/run_action_fall_check_floor
 004d89f8,FUN_004d89f8,src/game/unsorted/empty_and_const
 004d89fc,FUN_004d89fc,src/game/unsorted/empty_and_const
 004d8b0c,EnGamelupy_FindSharedMemory,src/game/actors/En_Gamelupy/z_en_gamelupy
@@ -3886,6 +3921,7 @@ address,name,unit
 004dba38,FUN_004dba38,src/game/unsorted/global_float_fields_6890f4
 004dba48,FUN_004dba48,src/game/unsorted/global_byte_loads
 004dba58,FUN_004dba58,src/game/unsorted/ocarina_mgr_wrappers
+004dbb98,FUN_004dbb98,src/game/unsorted/run_action_fall_check_floor
 004dbe68,ObjGrassCarry_Update,src/game/actors/Obj_Grass_Carry/z_obj_grass_carry
 004dbea4,FUN_004dbea4,src/game/unsorted/free_models_250
 004dcf34,FUN_004dcf34,src/game/unsorted/empty_and_const
@@ -3924,6 +3960,7 @@ address,name,unit
 004e146c,FUN_004e146c,src/game/unsorted/draw_model_matrix_copy
 004e1528,FUN_004e1528,src/game/unsorted/draw_with_round_shadow
 004e15a8,FUN_004e15a8,src/game/unsorted/scale_with_giant_mode
+004e16c0,FUN_004e16c0,src/game/unsorted/act_then_light_at_height
 004e171c,CollisionCheck_LineOCCheck,src/game/z_collision_check
 004e1934,FUN_004e1934,src/game/unsorted/empty_and_const
 004e1e2c,EnAob01_AfterRace_AfterGivingReward,src/game/actors/En_Aob_01/z_en_aob_01
@@ -3962,7 +3999,9 @@ address,name,unit
 004e739c,func_80A24954,src/game/actors/Obj_Iceblock/z_obj_iceblock_2
 004e7650,FUN_004e7650,src/game/unsorted/empty_and_const
 004e7734,FUN_004e7734,src/game/unsorted/draw_with_eye_frame
+004e7794,FUN_004e7794,src/game/unsorted/skeleton_and_collider_update
 004e7918,SkelAnime_Update,src/game/z_skelanime
+004e7928,FUN_004e7928,src/game/actors/En_In/z_en_in_7
 004e798c,func_80A5C718,src/game/actors/En_Kusa2/z_en_kusa2
 004e7aec,FUN_004e7aec,src/game/unsorted/next_action_at_animation_end
 004e7ca4,FUN_004e7ca4,src/game/unsorted/address_float_halfword_stores
@@ -3999,6 +4038,7 @@ address,name,unit
 004ebf80,FUN_004ebf80,src/game/unsorted/address_float_halfword_stores
 004ebf90,FUN_004ebf90,src/game/unsorted/near_a_held_part
 004ec068,FUN_004ec068,src/game/unsorted/near_a_held_part
+004ec1b0,FUN_004ec1b0,src/game/unsorted/limb_angles_by_group
 004ec6cc,FUN_004ec6cc,src/game/unsorted/global_signed_byte_loads
 004ec774,FUN_004ec774,src/game/unsorted/switch_flag_bits_6890f4_2
 004ec7ac,FUN_004ec7ac,src/game/unsorted/global_7b1558_stores
@@ -4036,12 +4076,14 @@ address,name,unit
 004f029c,CollisionCheck_OC_SphereVsCyl,src/game/z_collision_check
 004f033c,Collider_SetCylinderPosition,src/game/z_collision_check_6
 004f0370,Collider_SetTrisVertices,src/game/z_collision_check
+004f2c74,FUN_004f2c74,src/game/unsorted/random_effect_step
 004f36d4,FUN_004f36d4,src/game/unsorted/empty_and_const
 004f3984,EffectSsEnIce_Update,src/game/effects/Effect_Ss_En_Ice/z_eff_ss_en_ice_2
 004f4000,func_80A2966C,src/game/actors/En_Bigpamet/z_en_bigpamet
 004f404c,EnHorseLinkChild_ActionFunc5,src/game/actors/En_Horse_Link_Child/z_en_horse_link_child
 004f4244,EnHorseLinkChild_WaitForPlayer,src/game/actors/En_Horse_Link_Child/z_en_horse_link_child
 004f4838,EnHorse_Idle,src/game/actors/En_Horse/z_en_horse_2
+004f54b0,FUN_004f54b0,src/game/actors/En_Invisible_Ruppe/z_en_invisible_ruppe_2
 004f5510,EnItem00_WaitForHeartObject,src/game/z_en_item00
 004f5614,EnMa4_BeginEponasSongCs,src/game/actors/En_Ma4/z_en_ma4_2
 004f5684,EnMaYto_SetupDefaultWait,src/game/actors/En_Ma_Yto/z_en_ma_yto
@@ -4051,6 +4093,7 @@ address,name,unit
 004f5ea4,FUN_004f5ea4,src/game/unsorted/address_float_halfword_stores
 004f6618,FUN_004f6618,src/game/unsorted/near_a_held_part
 004f690c,FUN_004f690c,src/game/unsorted/near_a_held_part
+004f69ec,FUN_004f69ec,src/game/unsorted/limb_angles_by_group
 004f6af0,FUN_004f6af0,src/game/unsorted/free_model_arrays
 004f6b18,FUN_004f6b18,src/game/unsorted/map_point_on_screen
 004f6c30,FUN_004f6c30,src/game/unsorted/scene_flag_bits
@@ -4078,6 +4121,7 @@ address,name,unit
 004f9f04,EnLiftNuts_StartGame,src/game/actors/En_Lift_Nuts/z_en_lift_nuts_2
 004f9f88,EnMaYto_DinnerStartDialogue,src/game/actors/En_Ma_Yto/z_en_ma_yto_2
 004fd130,FUN_004fd130,src/game/unsorted/empty_and_const
+004fd134,FUN_004fd134,src/game/unsorted/limb_angles_by_group
 004fd7a0,FUN_004fd7a0,src/game/unsorted/global_float_fields_6890f4
 004fd7b0,FUN_004fd7b0,src/game/unsorted/global_float_fields_6890f4
 004fd8a4,FUN_004fd8a4,src/game/unsorted/switch_flag_bits_6890f4
@@ -4142,6 +4186,7 @@ address,name,unit
 00507b2c,FUN_00507b2c,src/game/unsorted/switch_flag_bits_6890f4
 00507dd4,FUN_00507dd4,src/game/unsorted/draw_model_matrix_copy
 00508328,func_005081C8,src/game/z_schedule
+00508428,FUN_00508428,src/game/actors/En_Bomjimb/z_en_bomjimb_5
 005084e4,EnTest3_ProcessSchedule_BellRung,src/game/actors/En_Test3/z_en_test3_2
 00508544,EnTest3_SetupTalk_CutsceneCheck,src/game/actors/En_Test3/z_en_test3
 005085d4,Player_IsFacingActor,src/game/z_actor
@@ -4179,6 +4224,7 @@ address,name,unit
 0050d024,FUN_0050d024,src/game/unsorted/step_byte_by_level
 0050d4b4,FUN_0050d4b4,src/game/unsorted/call_then_sfx_10001ef
 0050d600,CollisionCheck_SetJntSphHitFX,src/game/z_collision_check
+0050df60,FUN_0050df60,src/game/unsorted/limb_angles_by_group
 0050f550,FUN_0050f550,src/game/z_skelanime_4
 0050f680,func_80A1E394,src/game/actors/Obj_Spinyroll/z_obj_spinyroll
 0050f6b0,Actor_ActorAIsFacingAndNearActorB,src/game/z_actor
@@ -4463,6 +4509,7 @@ address,name,unit
 0056b72c,func_80B5C9C0,src/game/actors/En_Ot/z_en_ot
 0056b730,func_808CC490,src/game/actors/En_Vm/z_en_vm
 0056ba00,EnWarpTag_Unused809C09A0,src/game/actors/En_Warp_Tag/z_en_warp_tag
+0056ba5c,FUN_0056ba5c,src/game/unsorted/normal_speed_and_sound_at_4
 0056bab0,func_80A4E1F0,src/game/actors/En_Mkk/z_en_mkk
 0056be54,EnWiz_Dance,src/game/actors/En_Wiz/z_en_wiz
 0056c150,EnKame_Idle,src/game/actors/En_Kame/z_en_kame
@@ -5486,6 +5533,7 @@ address,name,unit
 00609e5c,FUN_00609e5c,src/game/unsorted/empty_and_const
 0060a15c,FUN_0060a15c,src/game/unsorted/locked_block_size
 0060a194,FUN_0060a194,src/game/unsorted/release_object_58
+0060a1cc,FUN_0060a1cc,src/game/unsorted/screen_with_two_arguments
 0060a214,FUN_0060a214,src/game/unsorted/play_11008_entry
 0060a4b8,FUN_0060a4b8,src/game/unsorted/self_plus_word
 0060a518,FUN_0060a518,src/game/unsorted/halfword_12aea_differs

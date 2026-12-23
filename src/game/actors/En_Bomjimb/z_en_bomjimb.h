@@ -64,7 +64,8 @@ void FUN_00508428(EnBomjimb* self);                   // 0x508428
 void func_80C0201C(EnBomjimb* self, PlayState* play); // 0x38050C
 void func_80C02DAC(EnBomjimb* self, PlayState* play); // 0x575588
 
-s32 func_80C012FC(EnBomjimb* self, PlayState* play);                      // 0x317890
+s32 func_80C012FC(EnBomjimb* self, PlayState* play); // 0x317890
+void FUN_004e7a50(EnBomjimb* self, PlayState* play);
 s32 func_80C013B4(EnBomjimb* self);                                       // 0x2C0BD8
 s32 func_80C013F0(EnBomjimb* self, PlayState* play);                      // 0x3F05F8
 void func_80C0217C(EnBomjimb* self, PlayState* play);                     // 0x557110

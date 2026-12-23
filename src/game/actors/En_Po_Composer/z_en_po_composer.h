@@ -28,7 +28,7 @@ typedef struct EnPoComposer {
     /* 0x3A8 */ char unk_3A8[0x6E8];
     /* 0xA90 */ s16 csIds[SHARP_CS_MAX];
     /* 0xA98 */ s16 actionTimer;
-    /* 0xA9A */ char unk_A9A[0x2];
+    /* 0xA9A */ u16 unk_A9A;
     /* 0xA9C */ s16 inCutscene; // mm's inCutscene, at this offset
 } EnPoComposer;
 
