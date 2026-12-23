@@ -10916,6 +10916,106 @@ run,address,name,outcome,words_off,reason
 26,004d8b4c,func_808819D8,near_miss,81,the play speed is stored through its setter; play and the horse's far fields are in each other's registers
 26,00253b3c,EnFirefly_DisturbDiveAttack,near_miss,3,the play speed is stored through its setter; the sum of the height and 20 is loaded in the other order
 26,002bd6c0,func_808B0208,near_miss,20,the current frame is stored through its setter; the second static guard is tested through its own literal in the game
-26,0033b868,func_8099177C,near_miss,14,the play speed is stored through its setter; registers and the order of a few loads still differ
-26,004150e8,EnPametfrog_SetupWallCrawl,near_miss,32,the play speed is stored through its setter; registers and the order of a few loads still differ
+26,0033b868,func_8099177C,near_miss,16,the play speed is stored through its setter; the turn step's 0.25 and 2000 are in other VFP registers
+26,004150e8,EnPametfrog_SetupWallCrawl,near_miss,32,the play speed is stored through its setter; in the game one arm stores it directly and the vector fields go through a base pointer
 26,00435a4c,EnHorse_CsMoveToPoint,near_miss,15,the play speed is stored through its setter; the turn rate and the position copies go through other registers
+26,003fa874,FUN_003fa874,match,0,removes its floor and frees its seven models; in src/game/actors/En_Fu_Kago/z_en_fu_kago_3.cpp
+26,003fb3a4,FUN_003fb3a4,match,0,"frees its collider, effect and models; in src/game/actors/En_Goroiwa/z_en_goroiwa_4.cpp"
+26,0041f4f4,FUN_0041f4f4,match,0,marks its transition as free again and frees its two models; in src/game/actors/Door_Spiral/z_door_spiral_4.cpp
+26,003ce468,FUN_003ce468,match,0,frees its collider and models; in src/game/unsorted/free_collider_and_parts.cpp
+26,001299a4,FUN_001299a4,match,0,gives the size of the memory region for a kind; in src/game/unsorted/region_size_by_kind.cpp
+26,003ce9f4,FUN_003ce9f4,match,0,"clears a bit of the save data unless its params are of kind 1, and frees its eight models; in src/game/unsorted/save_bit_and_eight_models.cpp"
+26,0059dfb8,FUN_0059dfb8,match,0,frees its five objects; in src/game/unsorted/free_five_objects.cpp
+26,005dc840,FUN_005dc840,match,0,runs its slot 8 and clears the low bit of each of its flags; in src/game/unsorted/clear_low_bits.cpp
+26,005dfddc,FUN_005dfddc,match,0,passes a value to slot 6 of each of its objects; in src/game/unsorted/pass_to_slot_6.cpp
+26,001ada10,FUN_001ada10,match,0,frees up to a number of the slots marked 0xFF; in src/game/unsorted/free_marked_slots.cpp
+26,001f5764,FUN_001f5764,match,0,whether any of its entries has an id; in src/game/unsorted/entry_with_id_9c.cpp
+26,005f8024,FUN_005f8024,match,0,"sets a value on each of its fourteen parts but one of the two that take turns, and on its last; in src/game/unsorted/set_value_of_parts.cpp"
+26,0012eaa8,FUN_0012eaa8,match,0,"moves a value toward a target outside a dead zone, by a rate out of 128; in src/game/unsorted/toward_target_outside_dead_zone.cpp"
+26,00160bc4,FUN_00160bc4,match,0,runs a list of commands up to one of kind 0x14; in src/game/unsorted/command_list.cpp
+26,0014d700,FUN_0014d700,match,0,"runs a list of commands up to one of kind 0x14, counting how deep it is; in src/game/unsorted/command_list.cpp"
+26,001b6714,FUN_001b6714,match,0,passes each shown object's table value to it; in src/game/unsorted/pass_table_value_to_two.cpp
+26,001d93d0,FUN_001d93d0,match,0,"whether a frame is in the range, which may wrap around the end; in src/game/unsorted/frame_in_range.cpp"
+26,003cbce4,FUN_003cbce4,match,0,frees its collider and models; in src/game/unsorted/free_collider_and_22_models.cpp
+26,003d1270,FUN_003d1270,match,0,frees its collider and models; in src/game/unsorted/free_collider_and_13_models.cpp
+26,0060a4c4,FUN_0060a4c4,match,0,whether a free block of a size is left beyond what is in use; in src/game/unsorted/free_block_left.cpp
+26,003b8a18,FUN_003b8a18,match,0,plays one of four sounds for how large it is; in src/game/unsorted/sound_by_size.cpp
+26,004e1938,FUN_004e1938,match,0,"clears its sixteen entries, setting each one's kind to 2; in src/game/unsorted/clear_sixteen_entries.cpp"
+26,001fbeb8,FUN_001fbeb8,match,0,"gives back each model passed, up to NULL; in src/game/unsorted/free_models_and_count.cpp"
+26,00328508,FUN_00328508,match,0,"removes its floor, stops its animation and frees its models; in src/game/unsorted/remove_floor_and_seven_models.cpp"
+26,0036909c,FUN_0036909c,match,0,frees its models and stops its three animations; in src/game/unsorted/free_models_and_animations.cpp
+26,00425220,FUN_00425220,match,0,removes its floor and collider and frees its models; in src/game/unsorted/remove_floor_and_22_models.cpp
+26,00439624,FUN_00439624,match,0,removes its floor and frees its models; in src/game/unsorted/remove_floor_and_41_models.cpp
+26,0020ac94,FUN_0020ac94,match,0,"sets the value of each of its entries of an id that is of kind 2, and says whether there was any; in src/game/unsorted/set_entries_of_id.cpp"
+26,003faa5c,FUN_003faa5c,match,0,removes its floor and collider and frees its models; in src/game/unsorted/remove_floor_collider_and_models.cpp
+26,004661f0,FUN_004661f0,match,0,removes its floor and collider and frees its models; in src/game/unsorted/remove_floor_collider_and_models.cpp
+26,00157cb8,FUN_00157cb8,match,0,runs its tasks until the last is done; in src/game/unsorted/task_list.cpp
+26,0017d788,FUN_0017d788,match,0,runs three slots for each of its parts; in src/game/unsorted/three_slots_per_part.cpp
+26,0017d7f0,FUN_0017d7f0,match,0,passes a value and a speed to each of its objects; in src/game/unsorted/pass_value_and_speed.cpp
+26,00408e44,FUN_00408e44,match,0,removes its floor and frees its models; in src/game/unsorted/remove_floor_and_29_models.cpp
+26,005bfb38,FUN_005bfb38,match,0,counts the map's chests whose switch is not set; in src/game/unsorted/count_unopened_chests.cpp
+26,001d633c,FUN_001d633c,match,0,gives the size of its kind of buffer; in src/game/unsorted/buffer_size_by_kind.cpp
+26,003ed57c,FUN_003ed57c,match,0,remembers the actor 0x169 of its own params and csId; in src/game/unsorted/find_actor_169.cpp
+26,004d43b4,FUN_004d43b4,match,0,"faces the player or turns away in two of its kinds, then acts; in src/game/unsorted/face_or_turn_away.cpp"
+26,0061b8c0,FUN_0061b8c0,match,0,"gives an object's id if it is live and of kind 0, else 0; in src/game/unsorted/objects_by_id.cpp"
+26,0061b930,FUN_0061b930,match,0,"gives an object's id if it is live and of kind 1, else 0; in src/game/unsorted/objects_by_id.cpp"
+26,0015bc10,FUN_0015bc10,match,0,"files a node under its id, in order; in src/game/unsorted/objects_by_id.cpp"
+26,005d0548,FUN_005d0548,match,0,copies four blocks of two by four words; in src/game/unsorted/copy_two_by_four_blocks.cpp
+26,004be9a0,FUN_004be9a0,match,0,frees its collider and models; in src/game/unsorted/free_collider_and_23_models.cpp
+26,00501f54,FUN_00501f54,match,0,"acts, runs its ten effects and draws while any is left; in src/game/unsorted/ten_effects_then_draw.cpp"
+26,005dfd80,FUN_005dfd80,match,0,hides each of its objects that is shown; in src/game/unsorted/hide_shown_objects.cpp
+26,004b364c,FUN_004b364c,match,0,removes its floor and colliders and frees its models; in src/game/unsorted/remove_floor_tris_and_quads.cpp
+26,00120780,_ZN9Unk120780C1Ev,near_miss,6,the class's vtable at 0x63A390 is stored through a second copy of self
+26,0012734c,FUN_0012734c,near_miss,2,the zero stored at the end is in another register
+26,00160ab4,FUN_00160ab4,near_miss,12,the game shifts the id down by 31 and compares it with -1; the C folds that into the load
+26,001c39ac,FUN_001c39ac,near_miss,4,the game takes the address of the byte and masks the value to a byte
+26,00593128,FUN_00593128,near_miss,4,r5 and r6 are swapped
+26,00613f3c,FUN_00613f3c,near_miss,5,ip and r4 are swapped
+26,00109a40,FUN_00109a40,near_miss,9,ip and r3 are swapped
+26,00180034,FUN_00180034,near_miss,5,the count and the sixteen are in each other's registers
+26,00193a48,FUN_00193a48,near_miss,6,the loop reads the limit before the count on each pass
+26,001b834c,FUN_001b834c,near_miss,12,"the loop keeps pointers it steps, and the three floats go through VFP registers"
+26,005d5ae0,FUN_005d5ae0,near_miss,16,the end of the list is worked out again on each pass
+26,00151bcc,FUN_00151bcc,near_miss,1,the game adds 32 to the address where the C loads it as a literal
+26,0050c894,FUN_0050c894,near_miss,5,the literals are loaded in another order
+26,006107ac,FUN_006107ac,near_miss,17,"the first entry is read before the count in the game, and the sum goes through other registers"
+26,00172cc0,FUN_00172cc0,near_miss,10,r4 and r5 are swapped
+26,00183510,FUN_00183510,near_miss,8,ip and r4 are swapped
+26,0020e8e8,FUN_0020e8e8,near_miss,17,the loop steps two pointers and counts down where the C keeps an index
+26,003b69d8,FUN_003b69d8,near_miss,8,the comparison with 9 and the zero are in other places
+26,00613f84,FUN_00613f84,near_miss,15,"the two tables are loaded together with ldrd, after the entry"
+26,00109108,FUN_00109108,near_miss,14,the C's loop is unrolled by two
+26,0013914c,FUN_0013914c,near_miss,17,the loop steps a pointer where the C works out the address from the index
+26,0015ac2c,FUN_0015ac2c,near_miss,12,"r3, r4 and ip are used in another order"
+26,002bcd28,FUN_002bcd28,near_miss,13,the game works from the address of self+0x400
+26,001421c8,FUN_001421c8,near_miss,6,the game tests the count before it saves registers
+26,00199590,FUN_00199590,near_miss,2,the loop compares the count and the index in the other order
+26,00199664,FUN_00199664,near_miss,2,the loop compares the count and the index in the other order
+26,001d1eb8,FUN_001d1eb8,near_miss,2,the loop compares the count and the index in the other order
+26,001d1f8c,FUN_001d1f8c,near_miss,2,the loop compares the count and the index in the other order
+26,0060ec9c,FUN_0060ec9c,near_miss,2,the loop compares the count and the index in the other order
+26,00198b70,FUN_00198b70,near_miss,9,"the block is returned from two places, and self is in another register"
+26,001995f8,FUN_001995f8,near_miss,9,"the block is returned from two places, and self is in another register"
+26,001d1e4c,FUN_001d1e4c,near_miss,9,"the block is returned from two places, and self is in another register"
+26,001d1f20,FUN_001d1f20,near_miss,9,"the block is returned from two places, and self is in another register"
+26,0060ed04,FUN_0060ed04,near_miss,9,"the block is returned from two places, and self is in another register"
+26,00436bdc,FUN_00436bdc,near_miss,2,the game shifts bit 8 of the params down to test it
+26,0046b380,FUN_0046b380,near_miss,5,the test of the entry's address is in another place
+26,001d6924,FUN_001d6924,near_miss,3,the value is masked to a byte before it indexes the table
+26,005c71d4,FUN_005c71d4,near_miss,5,the three stores and the last read are in another order
+26,00194528,FUN_00194528,near_miss,22,the game keeps self in r4 and tests the limit again at the top
+26,001d60e8,FUN_001d60e8,near_miss,4,the product is a mul where the C gives smulbb
+26,0060bde8,FUN_0060bde8,near_miss,24,the C's loop over two bits is unrolled
+26,00198d10,FUN_00198d10,near_miss,28,the C's loop over four bits is unrolled
+26,0060eb1c,FUN_0060eb1c,near_miss,28,the C's loop over four bits is unrolled
+26,0038c314,FUN_0038c314,near_miss,11,the element pointer steps in place where the C keeps offsets
+26,00151d7c,FUN_00151d7c,near_miss,9,the range tests are separate branches with their own return
+26,00156050,FUN_00156050,near_miss,16,self and the block are in other registers
+26,00177a40,FUN_00177a40,near_miss,15,r2 and r3 are swapped
+26,00124cf0,_ZN9Unk124CF0D1Ev,near_miss,4,the vtable is stored before the flag is read
+26,00126b88,FUN_00126b88,near_miss,2,the zero is in r3 where the C uses r2
+26,004dd5ec,FUN_004dd5ec,near_miss,24,the entries' addresses are stepped another way
+26,00355b28,FUN_00355b28,near_miss,6,the base of the array and the zero are in each other's registers
+26,0014a160,FUN_0014a160,skipped,,hand-written assembly: the video decoder's block copy
+26,0014a1bc,FUN_0014a1bc,skipped,,hand-written assembly: the video decoder's block copy
+26,0014a22c,FUN_0014a22c,skipped,,hand-written assembly: the video decoder's block copy

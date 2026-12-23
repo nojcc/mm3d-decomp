@@ -12,8 +12,6 @@ typedef struct Unk1FBE88 {
 
 extern "C" {
 
-void FUN_001fbeb8(Unk1FBE88* self, void* arg1, s32 arg2); // 0x1FBEB8
-
 void FUN_001fbe88(Unk1FBE88* self, PlayState* play) {
     DynaPoly_DeleteBgActor(play, &play->colCtx.dyna, self->bgId);
     FUN_001fbeb8(self, self->unk_20C, 0);

@@ -18,7 +18,6 @@ void FUN_00609e5c(void);
 extern char D_00774164;
 extern char D_0077500C;
 extern char D_0079BBCC;
-extern char D_0079C518;
 extern char D_0079C8CC;
 extern char D_0079CEC0;
 extern char D_007BFF44;
@@ -45,7 +44,7 @@ void FUN_00618e54(void) {
 }
 
 void FUN_00618f64(void) {
-    FUN_001007a8(&D_0079C518, FUN_00609e2c, 0x20, 0xC);
+    FUN_001007a8(D_0079C518, FUN_00609e2c, 0x20, 0xC);
 }
 
 void FUN_006191a0(void) {

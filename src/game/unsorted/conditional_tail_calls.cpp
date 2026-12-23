@@ -45,17 +45,15 @@ typedef struct Unk4D28F0 {
 } Unk4D28F0;
 
 typedef struct Unk5EF2A4 {
-    /* 0x0 */ void* unk_0;
+    /* 0x0 */ Unk5DFDDC* unk_0;
     /* 0x4 */ u8 unk_4;
 } Unk5EF2A4;
 
 extern "C" {
 
-void FUN_004e1938(void* p); // 0x4E1938
-
 void FUN_004c3660(void* p) {
     if (p != NULL) {
-        FUN_004e1938(p);
+        FUN_004e1938((Unk4E1938*)p);
     }
 }
 
@@ -114,9 +112,7 @@ void FUN_005ef2a4(Unk5EF2A4* self) {
     }
 }
 
-void FUN_005dfddc(void* p, void* arg); // 0x5DFDDC
-
-void FUN_005ef304(Unk5EF2A4* self, void* arg) {
+void FUN_005ef304(Unk5EF2A4* self, s32 arg) {
     if (self->unk_4) {
         FUN_005dfddc(self->unk_0, arg);
     }

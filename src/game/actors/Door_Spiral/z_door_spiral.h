@@ -27,6 +27,7 @@ typedef struct DoorSpiral {
     /* 0x1FD */ s8 objectSlot;
     /* 0x1FE */ s16 unk14A;
     /* 0x200 */ DoorSpiralActionFunc actionFunc;
+    /* 0x204 */ void* models[2]; // MM3D's: FUN_0041f4f4 frees them
 } DoorSpiral;
 
 // mm's SpiralInfo; MM3D's entry is 6 bytes, with unk_0B and unk_0C at 0x4 and 0x5.

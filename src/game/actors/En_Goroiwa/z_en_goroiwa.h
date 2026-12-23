@@ -40,6 +40,12 @@ typedef struct EnGoroiwa {
     /* 0x2A0 */ char unk_2A0[0x8];
     /* 0x2A8 */ s8 unk_1E4;
     /* 0x2A9 */ u8 unk_1E5;
+    /* 0x2AA */ char unk_2AA[0x62];
+    /* 0x30C */ s32 effectIndex; // MM3D's fields from here: FUN_003fb3a4 frees them
+    /* 0x310 */ void* unk_310;
+    /* 0x314 */ void* unk_314[2];
+    /* 0x31C */ char unk_31C[0xC];
+    /* 0x328 */ void* unk_328[2];
 } EnGoroiwa;
 
 #define NA_SE_PL_BODY_HIT 0x100003F

@@ -7,8 +7,6 @@
 
 extern "C" {
 
-extern s32 D_0064FB70[4];
-
 void FUN_002041d8(void* model) {
     if (model != NULL) {
         D_0064FB70[3]--;

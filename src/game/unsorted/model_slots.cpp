@@ -9,8 +9,6 @@
 
 extern "C" {
 
-extern s32 D_0064FB70[2]; // the live models, and the lists that made them
-
 void FUN_004d196c(void* owner, ...) {
     void* mgr;
     va_list args;

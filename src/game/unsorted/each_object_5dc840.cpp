@@ -3,15 +3,15 @@
  * from the game's code. */
 #include "global.h"
 
+class Unk5DC840;
+
 typedef struct Unk5DFC60 {
     /* 0x0 */ char unk_0[0x4];
     /* 0x4 */ u32 count;
-    /* 0x8 */ void** objs;
+    /* 0x8 */ Unk5DC840** objs;
 } Unk5DFC60;
 
 extern "C" {
-
-void FUN_005dc840(void* obj); // 0x5DC840
 
 s32 FUN_005dfc60(Unk5DFC60* self) {
     u32 i;

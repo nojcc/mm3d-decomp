@@ -440,6 +440,7 @@ s32 Collider_SetJntSph(struct PlayState* play, ColliderJntSph* collider, struct 
 s32 Collider_InitAndSetJntSph(struct PlayState* play, ColliderJntSph* jntSph, struct Actor* actor,
                               struct ColliderJntSphInit* src, ColliderJntSphElement* elements); // 0x41B978
 s32 Collider_DestroyCylinder(struct PlayState* play, ColliderCylinder* cyl);                    // 0x2969E4
+s32 Collider_DestroyTris(struct PlayState* play, ColliderTris* tris);                           // 0x34EF28
 s32 Collider_SetCylinder(struct PlayState* play, ColliderCylinder* cyl, struct Actor* actor,
                          ColliderCylinderInit* src);                              // 0x2D8FF4
 void Collider_UpdateCylinder(struct Actor* actor, ColliderCylinder* cyl);         // 0x2183FC
@@ -697,7 +698,7 @@ s32 FUN_001bee4c(void);                                           // 0x1BEE4C
 void FUN_0019048c(f32 mf[4][4], Vec3f* src, Vec3f* xyzDest, f32* wDest); // 0x19048C (mm's SkinMatrix_Vec3fMtxFMultXYZW)
 void FUN_00198708(void* arg); // 0x198708: the screens call it with PlayState's unk_11010 when they close
 s32 FUN_00190d48(PlayState* play, Vec3f* projectedPos, f32 distance, f32 scale, f32 downward, f32 w); // 0x190D48
-void FUN_005dfd80(void* arg0);                                                                        // 0x5DFD80
+s32 FUN_005dfd80(void* arg0);                                                                         // 0x5DFD80
 f32 Math_Atan2F_XY(f32 x, f32 y);                                                                     // 0x26B228
 void FUN_003b0f04(u8 targetVolume, u8 volumeFadeTimer);                                               // 0x3B0F04
 void func_80169F78(struct PlayState* play);                                                           // 0x190940
@@ -1432,6 +1433,23 @@ s32 FUN_001300d8(s32, s32);
 void FUN_0012ec88(void);
 void FUN_0013d418(u32* handle);
 void FUN_001622ec(void); // 0x1622EC
+struct Unk5DFEB0;
+void FUN_002041d8(void* model);                                 // 0x2041D8
+void FUN_001b3074(void* model, s32 arg1);                       // 0x1B3074
+void FUN_0057d6e0(struct Actor* thisx, struct PlayState* play); // 0x57D6E0
+s32 FUN_0013f384(void);                                         // 0x13F384
+s32 FUN_001d9918(void);                                         // 0x1D9918
+void FUN_005dfeb0(struct Unk5DFEB0* self, void* item);          // 0x5DFEB0
+void FUN_001fbeb8(void* owner, ...);                            // 0x1FBEB8: the models, up to NULL
+struct Unk4E1938;
+void FUN_004e1938(struct Unk4E1938* self); // 0x4E1938
+struct Unk5DFDDC;
+s32 FUN_005dfddc(struct Unk5DFDDC* self, s32 arg); // 0x5DFDDC
+#ifdef __cplusplus
+class Unk5DC840;
+void FUN_005dc840(Unk5DC840* self); // 0x5DC840
+#endif
+void FUN_00501df4(struct Actor* thisx, struct PlayState* play); // 0x501DF4
 
 #ifdef __cplusplus
 }
