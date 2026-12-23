@@ -10660,3 +10660,103 @@ run,address,name,outcome,words_off,reason
 26,002aa2fc,FUN_002aa2fc,near_miss,2,two float stores are made in the other order
 26,002bf0f4,FUN_002bf0f4,near_miss,4,the address of the later fields uses r0 where the game uses ip
 26,002c128c,FUN_002c128c,near_miss,30,the entry's address and the copied word use other registers
+26,002c718c,FUN_002c718c,match,0,"turns to its angle once its animation is past frame 10, and once it is told to runs away for 150 frames; in src/game/unsorted/start_running_away.cpp"
+26,00334154,FUN_00334154,match,0,"sets up its collider and its object, and is removed before a week event; in src/game/unsorted/cylinder_and_object_slot.cpp"
+26,00377170,FUN_00377170,match,0,"sets up its collider and its object, and is removed without the object; in src/game/unsorted/cylinder_and_object_slot.cpp"
+26,00367c24,FUN_00367c24,match,0,"runs its action, places its collider at the actor and sets it; in src/game/unsorted/focus_and_sphere_after_action.cpp"
+26,00375060,FUN_00375060,match,0,"turns the limbs 6 and 7 back and forth by the animation's frame, while the actor is alive; in src/game/unsorted/tail_limbs_by_frame.cpp"
+26,003793c0,FUN_003793c0,match,0,"slows down and turns to the player, then starts its animation 30 and FUN_0026f858 for 30 to 56 frames; in src/game/unsorted/end_turn_with_animation_30.cpp"
+26,002eac6c,FUN_002eac6c,match,0,"ObjTree_Sway: sways less and less, and stops after 120 frames; in src/game/unsorted/sway_until_timer.cpp"
+26,00369780,FUN_00369780,match,0,"sets the frame of its eyes from a table, hides a part of the model in one state, turns it and draws the skeleton; in src/game/unsorted/skeleton_turned_by_own_yaw.cpp"
+26,00380424,FUN_00380424,match,0,"turns to the player, following them with its head, and then lets the player go; in src/game/unsorted/turn_then_let_player_go.cpp"
+26,00328f54,FUN_00328f54,match,0,"sets up its skeleton, hides a part of its model and starts FUN_00268d40; in src/game/unsorted/skeleton_at_speed_1_5.cpp"
+26,00331468,FUN_00331468,match,0,turns the limb 111 by the actor's three angles; in src/game/unsorted/limb_111_three_angles.cpp
+26,0035930c,FUN_0035930c,match,0,"at its animation's last frame gives its reward and writes it in the notebook, once; in src/game/unsorted/home_effect_at_last_frame.cpp"
+26,003b1f14,FUN_003b1f14,match,0,"makes its four models, its collision and its two sphere colliders; in src/game/unsorted/four_models_two_spheres.cpp"
+26,003c3d8c,FUN_003c3d8c,match,0,"sets itself up to grow, and makes its model with its material animation at twice the speed; in src/game/unsorted/material_animation_at_double_speed.cpp"
+26,0041ad94,FUN_0041ad94,match,0,"sets itself up to grow, and makes its model with its material animation at twice the speed; in src/game/unsorted/material_animation_at_double_speed.cpp"
+26,003dbdd4,FUN_003dbdd4,match,0,picks its first frame at random and makes its model with its looping material animation; in src/game/unsorted/material_animation_random_timer.cpp
+26,003e07f0,FUN_003e07f0,match,0,"updates the player's animation, and at the frame 20 of one gives the notebook its event; in src/game/unsorted/player_animation_and_fanfare.cpp"
+26,003f2ca0,FUN_003f2ca0,match,0,"makes its model with the material animation its type picks, and queues the cutscene 123; in src/game/unsorted/material_animation_by_type.cpp"
+26,00404c6c,FUN_00404c6c,match,0,"runs its action and sets the color it draws with, light or black; in src/game/unsorted/fade_color_by_cutscene.cpp"
+26,00408eac,FUN_00408eac,match,0,"makes its model, and is there only at night, or the third day only without a week event; in src/game/unsorted/model_on_third_night.cpp"
+26,004093c0,FUN_004093c0,match,0,"makes the two models its type names, the second with a looping material animation; in src/game/unsorted/two_models_by_table.cpp"
+26,00411a48,FUN_00411a48,match,0,turns the limb 2 by one angle and the limb 15 by two; in src/game/unsorted/limbs_2_and_15_turned.cpp
+26,0043fb78,FUN_0043fb78,match,0,starts its cutscene and wakes the owl statue once the player stands before it; in src/game/unsorted/owl_cutscene_in_area.cpp
+26,00444054,FUN_00444054,match,0,"lets the player go and queues its cutscene, keeping the action it left; in src/game/unsorted/queue_cutscene_in_new_room.cpp"
+26,0044e360,FUN_0044e360,match,0,"turns around and draws its skeleton, outside of some of the game's states; in src/game/unsorted/skeleton_while_word_is_set.cpp"
+26,00457164,FUN_00457164,match,0,"makes its model the first time it is seen, and draws it; in src/game/unsorted/model_while_alpha.cpp"
+26,00457558,FUN_00457558,match,0,"sinks, bouncing a few times, and is removed far below; in src/game/unsorted/roll_and_bounce_down.cpp"
+26,0045c398,FUN_0045c398,match,0,as mm's EnNimotsu_Draw: draws its model and its shadow; in src/game/unsorted/skeleton_then_circle_shadow.cpp
+26,003b7cdc,FUN_003b7cdc,match,0,"spawns the actor of the song just played at the player, once; in src/game/unsorted/actor_for_played_song.cpp"
+26,00449f4c,Player_UpdateOverrideInput,match,0,Player_UpdateOverrideInput: walks the player along a list of points; in src/game/unsorted/player_override_input.cpp
+26,00412b74,FUN_00412b74,match,0,"starts an entry's animation, to its last frame when the entry gives none; in src/game/unsorted/animation_by_entry.cpp"
+26,002d3224,FUN_002d3224,match,0,"plays animation 3, then animation 2 at its end; in src/game/actors/En_An/z_en_an_4.cpp"
+26,004188e8,FUN_004188e8,match,0,"plays animation 4, then animation 2 at its end; in src/game/actors/En_An/z_en_an_4.cpp"
+26,002fccc4,FUN_002fccc4,match,0,"starts the animation 5 or 60 and FUN_00559838, for 200 frames; in src/game/actors/En_Knight/z_en_knight_8.cpp"
+26,002f77e4,FUN_002f77e4,match,0,"as mm's EnKnight_TelegraphHeavyAttack: turns to the player, then starts the heavy attack; in src/game/actors/En_Knight/z_en_knight_8.cpp"
+26,00376d88,FUN_00376d88,match,0,blocks the player's attack: raises its guard for 30 frames; in src/game/actors/En_Ik/z_en_ik_2.cpp
+26,002c7004,FUN_002c7004,match,0,"changes its animation when it ends, and after 120 frames uncovers its eye and starts FUN_00443fdc; in src/game/actors/En_Egol/z_en_egol_6.cpp"
+26,002c8578,FUN_002c8578,match,0,"as mm's func_80A289C8: shrinks, and once it is half its size changes to its other form; in src/game/actors/En_Bigpamet/z_en_bigpamet_11.cpp"
+26,003038a4,func_80991948,near_miss,0,table row: the row also holds two Thumb functions at +0xB8
+26,00341e58,FUN_00341e58,match,0,"floats up and down facing the player, plays its animation 38 at the last one's end, and leaves when it is hit; in src/game/actors/Dm_Stk/z_dm_stk_7.cpp"
+26,0036a258,FUN_0036a258,match,0,"as mm's EnVm_Draw: shows its eye while it is open, and draws the skeleton; in src/game/actors/En_Vm/z_en_vm_3.cpp"
+26,002d2058,FUN_002d2058,match,0,"as mm's EnElforg_TrappedByBubble: bobs above the bubble that holds it, and is free once the bubble is gone; in src/game/actors/En_Elforg/z_en_elforg_2.cpp"
+26,0035d06c,FUN_0035d06c,match,0,"EnHoll_Init: picks its action by its type, makes its model and finds the side the player is on; in src/game/actors/En_Holl/z_en_holl_2.cpp"
+26,0039814c,FUN_0039814c,match,0,makes its model with its material animation and starts EnFall2_HandleCutscene; in src/game/actors/En_Fall2/z_en_fall2_2.cpp
+26,003d62a4,FUN_003d62a4,match,0,"as mm's EnTite_Draw: draws the skeleton and its damage effects, but not while it hides; in src/game/actors/En_Tite/z_en_tite_5.cpp"
+26,0041364c,FUN_0041364c,match,0,at its animation's end spawns the actor 0x211 and gives it the focus; in src/game/actors/En_Bomjima/z_en_bomjima_6.cpp
+26,0041b588,FUN_0041b588,match,0,as mm's BgTobira01_Init: makes its collision and its model; in src/game/actors/Bg_Tobira01/z_bg_tobira01_2.cpp
+26,0042c290,FUN_0042c290,match,0,"offers its prize, and once it is taken writes it in the notebook; in src/game/actors/En_Kendo_Js/z_en_kendo_js_4.cpp"
+26,00456990,FUN_00456990,match,0,as mm's EnDodongo_Draw: draws the skeleton and its damage effects; in src/game/actors/En_Dodongo/z_en_dodongo_7.cpp
+26,0045da5c,FUN_0045da5c,match,0,"starts its animation 16 and EnRd_Pirouette, for 7 to 23 frames; in src/game/actors/En_Rd/z_en_rd_4.cpp"
+26,0045dc20,FUN_0045dc20,match,0,"starts its animation 17 and FUN_003656d0, for 7 to 23 frames; in src/game/actors/En_Rd/z_en_rd_4.cpp"
+26,003fc680,FUN_003fc680,match,0,"as mm's EnHorse_Inactive: comes when its song is played, and then follows; in src/game/actors/En_Horse/z_en_horse_9.cpp"
+26,0046c508,func_80C0CD04,match,0,"func_80C0CD04: falls once its animation 24 ends, and starts it after the 23; in src/game/actors/En_Bsb/z_en_bsb_6.cpp"
+26,00331f54,FUN_00331f54,near_miss,2,the float constant 1.0f is loaded one slot earlier than the position's y
+26,00347070,FUN_00347070,near_miss,2,"mov r3, #0 and the float constant's load are swapped"
+26,003780c8,FUN_003780c8,near_miss,10,the action function's address is built from another constant
+26,003333a8,FUN_003333a8,near_miss,23,the order the fields are loaded and the registers they take
+26,00327c8c,FUN_00327c8c,near_miss,2,the place of the copy of the play argument
+26,00385d0c,FUN_00385d0c,near_miss,6,"the timer is stored before the animation call's arguments, not after"
+26,00376174,FUN_00376174,near_miss,20,the registers of the loop's pointers and one extra load
+26,00388c30,FUN_00388c30,near_miss,20,the game keeps two more values in registers across the calls
+26,0037081c,FUN_0037081c,near_miss,16,the two base registers are swapped
+26,0030499c,FUN_0030499c,near_miss,8,the float constants' registers
+26,002ea680,FUN_002ea680,near_miss,7,the order of the last stores
+26,0030ee70,FUN_0030ee70,near_miss,2,"the constant 1 is built in r1, not r2"
+26,002d6bc0,FUN_002d6bc0,near_miss,2,"the halfword is loaded into r1, not r0"
+26,002eff14,FUN_002eff14,near_miss,9,one extra register copy before the call
+26,00331d10,FUN_00331d10,near_miss,4,s2 and s3 are swapped
+26,003506f0,FUN_003506f0,near_miss,2,"the zero is built in r0, not r1"
+26,00384e38,FUN_00384e38,near_miss,3,s0 and s2 are swapped in the offset's sum
+26,002fad48,FUN_002fad48,near_miss,8,the game loads one more constant
+26,00300278,FUN_00300278,near_miss,15,r5 and r6 are swapped
+26,0031d454,FUN_0031d454,near_miss,7,the order the arguments are set up
+26,0030f3a4,FUN_0030f3a4,near_miss,4,the destination register of the orr
+26,002cd9ec,FUN_002cd9ec,near_miss,19,the game copies the matrix pointer once more
+26,003898b0,FUN_003898b0,near_miss,21,the game copies the matrix pointer once more before the call
+26,0038e438,EffectSsKakera_Spawn,near_miss,34,the game passes two integer arguments through float registers
+26,003f3338,FUN_003f3338,near_miss,30,the game passes one integer argument through a float register
+26,003b4ccc,FUN_003b4ccc,near_miss,3,"the store comes before the bit test, not after"
+26,003b6914,FUN_003b6914,near_miss,3,"the index is in r1, not r0"
+26,003c22cc,FUN_003c22cc,near_miss,26,the registers of the saved values and one extra load
+26,003d50f4,FUN_003d50f4,near_miss,3,the second table's address is taken from the first
+26,004094fc,FUN_004094fc,near_miss,7,one extra register copy before the call
+26,00409678,FUN_00409678,near_miss,12,the game loads two more constants
+26,003e7bcc,func_80AE9090,near_miss,6,"the order of s4, s5 and s6"
+26,003ed2d8,FUN_003ed2d8,near_miss,23,the game copies the matrix pointer once more before the call
+26,003f0b48,FUN_003f0b48,near_miss,2,the order the two arguments are saved
+26,00414658,FUN_00414658,near_miss,3,"45.0f is loaded into s0, not s1"
+26,00415678,FUN_00415678,near_miss,2,one extra copy of the actor's address
+26,00417ebc,FUN_00417ebc,near_miss,4,"the zero is built in r2, not r1"
+26,0041b7b4,FUN_0041b7b4,near_miss,6,the registers of the two compared values
+26,00420f90,FUN_00420f90,near_miss,5,the two vectors' places on the stack
+26,004215bc,FUN_004215bc,near_miss,19,the game copies the matrix pointer once more before the call
+26,0042e17c,FUN_0042e17c,near_miss,3,the place of one float load
+26,0043fc68,FUN_0043fc68,near_miss,16,the registers of the saved values
+26,0043fd08,FUN_0043fd08,near_miss,27,the game copies the matrix pointer once more before the call
+26,00443d78,FUN_00443d78,near_miss,17,the order of the float loads and one extra instruction
+26,00450bbc,FUN_00450bbc,near_miss,6,the place the arguments and the collider's address are saved
+26,0046560c,FUN_0046560c,near_miss,3,"10.0f is loaded into s0, not s1"
+26,00400500,FUN_00400500,skipped,,table row: its table row holds more than one function

@@ -9,12 +9,17 @@
 extern "C" {
 #endif
 
+struct EnFall2;
+
+typedef void (*EnFall2ActionFunc)(struct EnFall2*, PlayState*);
+
 typedef struct EnFall2 {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x4];
+    /* 0x1F8 */ Model* model;
     /* 0x1FC */ f32 alphaLevel;
     /* 0x200 */ s16 cueId;
     /* 0x202 */ u16 cueType;
+    /* 0x204 */ EnFall2ActionFunc actionFunc;
 } EnFall2;
 
 #define NA_SE_EV_MOON_LIGHT_PILLAR 0x1000344 // SFX_FLAG folded in, as mm's NA_SE_EV_MOON_LIGHT_PILLAR - SFX_FLAG

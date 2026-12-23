@@ -42,7 +42,8 @@ typedef struct MessageContext {
     /* 0x33D */ char unk_33D[0x2];
     /* 0x33F */ u8 stateTimer;      // mm's msgCtx.stateTimer (EnTrt_TryToGiveRedPotion)
     /* 0x340 */ s16 textDelayTimer; // mm's msgCtx.textDelayTimer (Message_StartTextbox)
-    /* 0x342 */ char unk_342[0x4];
+    /* 0x342 */ char unk_342[0x2];
+    /* 0x344 */ u16 unk_344;        // the song FUN_003b7cdc picks an actor by
     /* 0x346 */ u16 ocarinaMode;    // OCARINA_MODE_*
     /* 0x348 */ u16 ocarinaAction;  // OcarinaSongActionId
     /* 0x34A */ u16 lastPlayedSong; // OCARINA_SONG_*
@@ -59,7 +60,8 @@ typedef struct MessageContext {
     /* 0x3AC */ u16 unk_3AC;
     /* 0x3AE */ u16 unk_3AE;
     /* 0x3B0 */ u8 unk_3B0;
-    /* 0x3B1 */ char unk_3B1[0x1C];
+    /* 0x3B1 */ char unk_3B1[0x1B];
+    /* 0x3CC */ u8 unk_3CC;                        // FUN_003b7cdc sets it when it adds a song's actor
     /* 0x3CD */ u8 bombersNotebookEventQueueCount; // read where mm reads it (func_809C5738)
     /* 0x3CE */ u16 bombersNotebookEventQueue[10]; // mm's (a u8 array there)
     /* 0x3E2 */ s16 unk_3E2; // MM3D's: Message_BombersNotebookQueueEvent's third argument, unless -1

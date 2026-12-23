@@ -21,6 +21,7 @@ typedef struct BgTobira01 {
     /* 0x214 */ f32 posY;
     /* 0x218 */ s32 cutsceneRequested;
     /* 0x21C */ s32 unk16C; // mm's name, after its offset there
+    /* 0x220 */ void* model;
 } BgTobira01;
 
 void BgTobira01_Action(BgTobira01* self, PlayState* play); // 0x2BACDC

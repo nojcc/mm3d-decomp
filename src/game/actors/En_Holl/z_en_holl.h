@@ -44,7 +44,10 @@ typedef struct EnHoll {
     /* 0x1FA */ u8 playerSide;
     /* 0x1FB */ u8 bgCoverAlphaActive;
     /* 0x1FC */ EnHollActionFunc actionFunc;
+    /* 0x200 */ void* model;
 } EnHoll;
+
+extern EnHollActionFunc sEnHollActionFuncs[]; // 0x678FF4
 
 void EnHoll_RoomTransitionIdle(EnHoll* self, PlayState* play);  // 0x384EE8
 void EnHoll_VerticalBgCoverIdle(EnHoll* self, PlayState* play); // 0x415B0C

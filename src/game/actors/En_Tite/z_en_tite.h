@@ -71,7 +71,8 @@ typedef struct EnTite {
     /* 0x69E */ s16 unk_2BE;
     /* 0x6A0 */ s32 updBgCheckInfoFlags;
     /* 0x6A4 */ f32 drawDmgEffAlpha;
-    /* 0x6A8 */ char unk_6A8[0x8];
+    /* 0x6A8 */ f32 drawDmgEffScale;
+    /* 0x6AC */ f32 drawDmgEffFrozenSteamScale;
     /* 0x6B0 */ Vec3f bodyPartsPos[ENTITE_BODYPART_MAX];
     /* 0x71C */ Vec3f unk_33C[ENTITE_BODYPART_MAX];
     /* 0x788 */ ColliderSphere collider;

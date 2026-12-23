@@ -1150,6 +1150,11 @@ struct Unk2F2380;
 void FUN_0054cd08(struct Unk2F2380* self, struct PlayState* play);
 struct Unk30CBF8;
 void FUN_0057389c(struct Unk30CBF8* self, struct PlayState* play);
+void FUN_002b9dd8(void); // 0x2B9DD8
+void FUN_00268d40(void); // 0x268D40
+void FUN_002d0a50(void); // 0x2D0A50
+struct Unk4D28F0;
+void FUN_004d28f0(struct Unk4D28F0* self, struct PlayState* play); // 0x4D28F0
 struct Unk334D28;
 void FUN_002f77e4(struct Unk334D28* self, struct PlayState* play);
 struct Unk37837C;
@@ -1339,6 +1344,37 @@ s32 FUN_00146004(struct Unk146004* self);
 void FUN_002661cc(struct EnFsn* self, struct PlayState* play);
 void FUN_002dd104(struct EnFsn* self, struct PlayState* play);
 void FUN_003200fc(struct EnFsn* self, struct PlayState* play);
+void FUN_00559838(struct EnKnight* self, struct PlayState* play);
+void FUN_00515fc4(struct Actor* thisx, struct PlayState* play);
+void FUN_00510dc4(struct Actor* thisx, struct PlayState* play);
+struct Unk3793C0;
+void FUN_0026f858(struct Unk3793C0* self, struct PlayState* play);
+void FUN_00443fdc(struct EnEgol* self, struct PlayState* play);
+void FUN_00478754(struct EnBigpamet* self, struct PlayState* play);
+void FUN_0055e6f0(struct EnWf* self, struct PlayState* play);
+void FUN_003422c8(struct DmStk* self, struct PlayState* play);
+s32 FUN_004ac700(struct PlayState* play, s32 limbIndex, MtxF* mtx, struct Actor* thisx);
+void FUN_0048c7a4(void* arg0, s32 limbIndex, MtxF* mtx, struct Actor* thisx);
+s32 FUN_0028f310(struct PlayState* play, s32 limbIndex, MtxF* mtx, struct Actor* thisx);
+void FUN_0028f380(void* arg0, s32 limbIndex, MtxF* mtx, struct Actor* thisx);
+void FUN_002a3b70(struct EnKnight* self, struct PlayState* play);
+struct Unk35930C;
+void FUN_00266768(struct Unk35930C* self, struct PlayState* play);
+void FUN_0058abc8(void);
+struct Unk3C3D8C;
+void FUN_0058b768(struct Unk3C3D8C* self, struct PlayState* play);
+void FUN_0058c1a4(struct Unk3C3D8C* self, struct PlayState* play);
+struct Unk3F2CA0;
+void FUN_00518828(struct Unk3F2CA0* self, struct PlayState* play);
+void FUN_00451534(struct Actor* thisx, struct PlayState* play);
+struct Unk43FB78;
+void FUN_0043f834(struct Unk43FB78* self, struct PlayState* play);
+void Sram_ActivateOwl(u8 owlWarpId);
+s32 FUN_0040fe44(struct PlayState* play, s32 limbIndex, MtxF* mtx, struct Actor* thisx);
+void FUN_0040fff4(void* arg0, s32 limbIndex, MtxF* mtx, struct Actor* thisx);
+void FUN_004131f0(void* arg0, s32 limbIndex, MtxF* mtx, struct Actor* thisx);
+struct ZARInfo* FUN_001e8010(s16 objectId, struct PlayState* play);
+void func_800BC620(Vec3f* pos, Vec3f* scale, u8 alpha, struct PlayState* play);
 
 #ifdef __cplusplus
 }

@@ -69,7 +69,7 @@ typedef struct EnBomjima {
     /* 0xB7C */ s16 action; // EN_BOMJIMA_ACTION_*
     /* 0xB7E */ s16 unk_2A2;
     /* 0xB80 */ Vec3f unk_2A4;
-    /* 0xB8C */ char unk_B8C[0xC];
+    /* 0xB8C */ Vec3f unk_B8C;
     /* 0xB98 */ s16 unk_2BC;
     /* 0xB9A */ s16 unk_2BE;
     /* 0xB9C */ s16 unk_2C0;
@@ -89,7 +89,8 @@ typedef struct EnBomjima {
     /* 0xBC2 */ s16 unk_2E6;
     /* 0xBC4 */ char unk_BC4[0x4];
     /* 0xBC8 */ s32 animIndex; // ENBOMJIMA_ANIM_*
-    /* 0xBCC */ char unk_BCC[0x6];
+    /* 0xBCC */ char unk_BCC[0x4];
+    /* 0xBD0 */ s16 unk_BD0;
     /* 0xBD2 */ u8 unk_BD2; // MM3D's: set, the update gives the actor a gravity of -3 when off the ground
     /* 0xBD3 */ u8 unk_BD3; // MM3D's: set once the update has checked the ground
     /* 0xBD4 */ ColliderCylinder collider;

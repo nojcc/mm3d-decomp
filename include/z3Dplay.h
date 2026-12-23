@@ -509,7 +509,9 @@ typedef struct PlayState {
     /* 0x10EF4 */ u8 unk_10EF4;
     /* 0x10EF5 */ char unk_10EF5[0xCF];
     /* 0x10FC4 */ void* unk_10FC4;
-    /* 0x10FC8 */ char unk_10FC8[0xA];
+    /* 0x10FC8 */ char unk_10FC8[0x4];
+    /* 0x10FCC */ Actor* unk_10FCC; // the actor FUN_00334154 makes
+    /* 0x10FD0 */ char unk_10FD0[0x2];
     /* 0x10FD2 */ u8 unk_10FD2; // set once no message is open (FUN_00384274)
     /* 0x10FD3 */ char unk_10FD3[0x1];
     /* 0x10FD4 */ s16 unk_10FD4; // a cutscene id (FUN_004ff9ac)

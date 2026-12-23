@@ -22,9 +22,11 @@ typedef struct DmStk {
     /* 0x1F8 */ SkelAnime skelAnime;
     /* 0x284 */ char unk_284[0x9C8];
     /* 0xC4C */ DmStkActionFunc actionFunc;
-    /* 0xC50 */ char unk_C50[0x58];
+    /* 0xC50 */ ColliderCylinder collider;
     /* 0xCA8 */ s16 animIndex;
-    /* 0xCAA */ char unk_CAA[0x4B];
+    /* 0xCAA */ char unk_CAA[0x48];
+    /* 0xCF2 */ s16 unk_CF2; // the angle it bobs by (FUN_00341e58)
+    /* 0xCF4 */ char unk_CF4[0x1];
     /* 0xCF5 */ u8 handType;
 } DmStk;
 

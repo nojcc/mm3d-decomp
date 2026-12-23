@@ -150,6 +150,24 @@ typedef struct UnkData_00687DDC {
 
 extern UnkData_00687DDC D_00687DDC;
 extern u32 D_006A0DEC[];
+// One animation table's entry, as far as FUN_0035930c reads it.
+typedef struct Unk67746C {
+    /* 0x00 */ u16 animation;
+    /* 0x02 */ char unk_02[0x16];
+} Unk67746C; // size = 0x18
+extern Unk67746C D_0067746C[];
+typedef struct Unk689F98 {
+    /* 0x0 */ CollisionCheckInfoInit2 info;
+    /* 0xA */ DamageTable damageTable;
+} Unk689F98;
+extern Unk689F98 D_00689F98;
+// The models and the animation FUN_004093c0 gives its actor, by its parameter; -1 for none.
+typedef struct Unk68A768 {
+    /* 0x0 */ s32 model1;
+    /* 0x4 */ s32 model2;
+    /* 0x8 */ s32 anim;
+} Unk68A768; // size = 0xC
+extern Unk68A768 D_0068A768[];
 
 // Two objects FUN_00138954 clears a field of.
 typedef struct Unk6688A0 {
@@ -225,6 +243,22 @@ extern u8 D_0068924C;
 extern u8 D_006919C6[];
 extern struct LightInfo D_0079C698;
 extern struct LightInfo D_0079C6B0;
+extern struct InitChainEntry D_0067A120[];
+extern struct ColliderCylinderInit D_00679FC4;
+extern struct InitChainEntry D_0067A108[];
+extern struct ColliderCylinderInit D_00679FFC;
+extern struct AnimationInfo D_0066A374[];
+extern s32 D_00686248[];
+extern struct AnimationInfo D_006828BC[];
+extern struct InitChainEntry D_00679008[];
+extern struct ColliderSphereInit D_00689F28;
+extern struct ColliderSphereInit D_00689F60;
+extern struct InitChainEntry D_0065C308[];
+extern struct InitChainEntry D_0065C32C[];
+extern s32 D_0066BBDC[];
+extern struct InitChainEntry D_0068A764[];
+extern s16 D_0068977E[];
+extern s32 D_0068979C[];
 #ifdef __cplusplus
 }
 #endif

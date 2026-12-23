@@ -40,6 +40,7 @@ void func_808CC490(EnVm* self, PlayState* play); // 0x56B730
 void func_808CC610(EnVm* self, PlayState* play); // 0x3BA8EC
 void func_808CC820(EnVm* self, PlayState* play); // 0x270B90
 void func_808CCB50(EnVm* self, PlayState* play); // 0x2FC9A8
+void func_808CCCF0(EnVm* self, PlayState* play);
 
 #ifdef __cplusplus
 }

@@ -9,14 +9,23 @@
 extern "C" {
 #endif
 
+struct EnIk;
+
+typedef void (*EnIkActionFunc)(struct EnIk*, PlayState*);
+
 typedef struct EnIk {
     /* 0x0000 */ Actor actor;
     /* 0x01F8 */ SkelAnime skelAnime;
-    /* 0x0284 */ char unk_284[0xBFA];
+    /* 0x0284 */ char unk_284[0xBF4];
+    /* 0x0E78 */ EnIkActionFunc actionFunc;
+    /* 0x0E7C */ u8 unk_E7C;
+    /* 0x0E7D */ char unk_E7D[0x1];
     /* 0x0E7E */ s16 timer;
     /* 0x0E80 */ char unk_E80[0x190];
     /* 0x1010 */ ColliderTris colliderTris;
 } EnIk;
+
+void EnIk_Block(EnIk* self, PlayState* play);
 
 // mm's EnIk_CheckActions by EnIk_Block's call; FUN_00444140 (src/game/actor_unknown_00444140.cpp) calls it too.
 void FUN_00376e60(EnIk* self, PlayState* play); // 0x376E60

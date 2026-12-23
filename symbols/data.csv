@@ -256,6 +256,8 @@ vaddr,name,unit
 006574fc,gAttentionRanges,
 006576e0,sArrowDmgFlags,
 0065c1c8,D_0065C1C8,
+0065c308,D_0065C308,
+0065c32c,D_0065C32C,
 0065c33c,sWallFlags,
 0065c3bc,sSurfaceSfxOffsets,
 0065c534,D_0065C534,
@@ -338,6 +340,7 @@ vaddr,name,unit
 00669ce0,D_00669CE0,
 00669ecc,sDmNbAnimationInfo,
 00669fe4,sDmStkAnimationInfo,
+0066a374,D_0066A374,
 0066a774,sAnimationInfo,
 0066a874,sDoorAnaEntrances,
 0066a8c4,D_808A2180,
@@ -359,6 +362,7 @@ vaddr,name,unit
 0066abfc,sPrimColor,src/game/z_effect_soft_sprite_old_init
 0066ac00,sEnvColor,src/game/z_effect_soft_sprite_old_init
 0066ac08,sEnIceFlyingColors,
+0066bbdc,D_0066BBDC,
 0066c26c,D_8097EAE4,src/game/effects/Effect_Ss_Kakera/z_eff_ss_kakera
 0066d09c,sScores,src/game/effects/Effect_Ss_Extra/z_eff_ss_extra
 0066e7e4,sInitChain,src/game/actors/Elf_Msg2/z_elf_msg2
@@ -478,6 +482,7 @@ vaddr,name,unit
 00676b20,sEnGg2AnimationInfo,
 00676e5c,sEnGinkoManAnimationInfo,
 00676ef4,D_00676EF4,
+0067746c,D_0067746C,
 00677b68,sEnGmAnimationInfo,
 0067839c,D_80942DFC,
 0067844c,sEnGrasshopperAnimations,
@@ -497,6 +502,7 @@ vaddr,name,unit
 00678db4,sEnHintSkbAnimationInfo,
 00678f9c,sCylinderInit,src/game/actors/En_Hit_Tag/z_en_hit_tag
 00678ff4,sEnHollActionFuncs,
+00679008,D_00679008,
 00679120,sEnHorseCsParams,
 0067914c,sIdleAnimIndices,
 00679174,sAnimationHeaders,
@@ -515,6 +521,10 @@ vaddr,name,unit
 006798c8,sEnIgCylinderInit,
 00679900,sEnIgSphereInit,
 00679938,sEnIgColChkInfoInit,
+00679fc4,D_00679FC4,
+00679ffc,D_00679FFC,
+0067a108,D_0067A108,
+0067a120,D_0067A120,
 0067a138,D_0067A138,
 0067a170,D_0067A170,
 0067a418,sAlienEyeBeamOffsetX,src/game/actors/En_Invadepoh_Demo/z_en_invadepoh_demo
@@ -720,6 +730,7 @@ vaddr,name,unit
 00681f94,sEnRailgibudAnimationInfo,
 0068221c,sEnRailSkbAnimationInfo,
 006825b0,D_006825B0,
+006828bc,D_006828BC,
 00682a60,D_8091FACC,src/game/actors/En_Fish/z_en_fish
 00682a66,D_8091FAD4,src/game/actors/En_Fish/z_en_fish
 00682c9c,sRupeeInfo,
@@ -796,6 +807,7 @@ vaddr,name,unit
 00685fbc,sLimbToBodyParts1,src/game/actors/En_Tite/z_en_tite_4
 00685fc6,sLimbToBodyParts2,src/game/actors/En_Tite/z_en_tite_4
 00686024,D_00686024,
+00686248,D_00686248,
 00686298,sEnTorchChestContents,
 006862c0,D_006862C0,
 006862c4,D_006862C4,
@@ -857,9 +869,14 @@ vaddr,name,unit
 00689230,sBossSceneIds,src/game/z_map_exp
 0068924c,D_0068924C,
 006894d4,gBombersNotebookWeekEventFlags,
+0068977e,D_0068977E,
+0068979c,D_0068979C,
 00689b08,sMsgScriptCmdHandlers,
 00689be4,sMsgScriptCmdSizes,
 00689e28,sObjArmosInitChain,
+00689f28,D_00689F28,
+00689f60,D_00689F60,
+00689f98,D_00689F98,
 00689fe4,D_80AE9894,src/game/actors/Obj_Bigicicle/z_obj_bigicicle
 00689fe8,D_80AE9898,src/game/actors/Obj_Bigicicle/z_obj_bigicicle
 00689fec,sInitChain,src/game/actors/Obj_Bigicicle/z_obj_bigicicle
@@ -875,6 +892,8 @@ vaddr,name,unit
 0068a2a8,sObjCombJntSphInit,
 0068a2b8,sObjCombInitChain,
 0068a2e8,sObjDanpeiliftInitChain,
+0068a764,D_0068A764,
+0068a768,D_0068A768,
 0068a8e4,sJntSphElementsInit,src/game/actors/Obj_Flowerpot/z_obj_flowerpot
 0068a944,D_80A1DA38,src/game/actors/Obj_Flowerpot/z_obj_flowerpot
 0068a946,D_80A1DA3A,src/game/actors/Obj_Flowerpot/z_obj_flowerpot

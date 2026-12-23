@@ -61,7 +61,11 @@ typedef struct EnHorse {
     /* 0xFA0 */ s16 followTimer;
     /* 0xFA2 */ char unk_FA2[0x12];
     /* 0xFB4 */ u8 unk_FB4; // MM3D's; cleared by EnHorse_StartMountedIdle
-    /* 0xFB5 */ char unk_FB5[0x145];
+    /* 0xFB5 */ char unk_FB5[0x17];
+    /* 0xFCC */ ColliderCylinder collider1;
+    /* 0x1024 */ ColliderCylinder collider2;
+    /* 0x107C */ ColliderJntSph colliderJntSph;
+    /* 0x109C */ char unk_109C[0x5E];
     /* 0x10FA */ s16 unk_10FA; // MM3D's; cleared by EnHorse_StartMountedIdle
     /* 0x10FC */ char unk_10FC[0x6];
     /* 0x1102 */ u8 cutsceneAction;

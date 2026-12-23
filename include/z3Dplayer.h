@@ -316,8 +316,9 @@ typedef struct Player {
     /* 0x11E74 */ char unk_11E74[0x18];
     /* 0x11E8C */ s16 unk_B28; // mm's name, at mm's offset plus 0x11364 like unk_B08 (FUN_0023bd34 tests it for 0)
     /* 0x11E8E */ char unk_11E8E[0x3];
-    /* 0x11E91 */ u8 unk_B2B; // mm's: EnOt's func_80B5CEC8 sets 29 near the seahorse
-    /* 0x11E92 */ char unk_11E92[0x34];
+    /* 0x11E91 */ u8 unk_B2B;    // mm's: EnOt's func_80B5CEC8 sets 29 near the seahorse
+    /* 0x11E92 */ s16 unk_11E92; // FUN_003e07f0 sets it to 58
+    /* 0x11E94 */ char unk_11E94[0x32];
     /* 0x11EC6 */ u8 textboxBtnCooldownTimer; // mm's is an s8
     /* 0x11EC7 */ char unk_11EC7[0x19];
     /* 0x11EE0 */ u8 unk_B74; // mm's names, after their offsets there (func_800B8D50)

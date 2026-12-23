@@ -91,6 +91,7 @@ void EnRd_SetupIdle(EnRd* self);                                                
 void EnRd_EndPirouetteWhenPlayerIsClose(EnRd* self, PlayState* play);                // 0x45DB18
 void EnRd_EndClappingOrSquattingDanceWhenPlayerIsClose(EnRd* self, PlayState* play); // 0x4A4688
 void EnRd_StandUp(EnRd* self, PlayState* play);                                      // 0x36587C
+void EnRd_Pirouette(EnRd* self, PlayState* play);
 
 #ifdef __cplusplus
 }
