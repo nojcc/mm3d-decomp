@@ -19,7 +19,8 @@ typedef struct EnDeath {
     /* 0x01F8 */ SkelAnime skelAnime;
     /* 0x0284 */ char unk_0284[0x8A28];
     /* 0x8CAC */ EnDeathActionFunc actionFunc;
-    /* 0x8CB0 */ char unk_8CB0[0x920];
+    /* 0x8CB0 */ u8 unk_8CB0; // FUN_00271f84 clears it
+    /* 0x8CB1 */ char unk_8CB1[0x91F];
     /* 0x95D0 */ s16 actionTimer;
     /* 0x95D2 */ char unk_95D2[0x6];
     /* 0x95D8 */ s16 coreRotation;
@@ -32,6 +33,8 @@ typedef struct EnDeath {
     /* 0x95F4 */ char unk_95F4[0x30];
     /* 0x9624 */ Vec3f camEyeTarget;
     /* 0x9630 */ Vec3f camAtTarget;
+    /* 0x963C */ char unk_963C[0x71C];
+    /* 0x9D58 */ u8 unk_9D58; // FUN_00271f84 clears its bit 0
 } EnDeath;
 
 void EnDeath_BatSwarm(EnDeath* self, PlayState* play);           // 0x54D030

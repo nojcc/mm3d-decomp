@@ -19,6 +19,7 @@ typedef struct ObjFireshield {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ char unk_1F8[0x58];
     /* 0x250 */ ObjFireshieldActionFunc actionFunc;
+    /* 0x254 */ s32 timer;
 } ObjFireshield;
 
 void func_80A4CC54(ObjFireshield* self);                  // 0x4ED8DC

@@ -615,6 +615,7 @@ f32 FUN_001ee2a0(f32 idx);                            // 0x1EE2A0
 f32 FUN_0022de58(f32 x);                              // 0x22DE58 (mm's Math_FAcosF where EnBomChu calls it)
 void FUN_0043f6b4(struct PlayState* play, u32 seqId); // 0x43F6B4
 void FUN_0015d050(u32 seqId);                         // 0x15D050
+void FUN_0020e884(s32 arg);                           // 0x20E884
 // Where EnRz plays NA_BGM_ROSA_SISTERS from its position within maxDist (mm's sequence call at a position).
 void FUN_0018d7e8(s32 seqPlayerIndex, Vec3f* pos, s32 seqId, f32 maxDist); // 0x18D7E8
 void Actor_RequestQuakeAndRumble(struct Actor* actor, struct PlayState* play, s16 quakeY,
@@ -1288,6 +1289,56 @@ struct Unk3BEEDC;
 void FUN_002ab834(struct Unk3BEEDC* self, struct PlayState* play);
 struct Unk4AE710;
 void FUN_003e6c58(struct Unk4AE710* self, struct PlayState* play);
+void FUN_00474f74(struct Actor* thisx, struct PlayState* play);
+struct Unk2D138C;
+void FUN_002d1ba8(struct Unk2D138C* self, struct PlayState* play);
+void FUN_00531d20(void* arg0, s32 limbIndex, MtxF* mtx, struct Actor* thisx);
+void FUN_00532150(void* arg0, s32 limbIndex, MtxF* mtx, struct Actor* thisx);
+struct Unk354FF0;
+s32 FUN_0031f05c(struct PlayState* play, s32 limbIndex, MtxF* mtx, struct Unk354FF0* self);
+void FUN_00536b68(void* arg0, s32 limbIndex, MtxF* mtx, struct Actor* thisx);
+struct Unk38FE54;
+s32 FUN_00452490(struct PlayState* play, s32 limbIndex, MtxF* mtx, struct Unk38FE54* self);
+void FUN_00452720(void* arg0, s32 limbIndex, MtxF* mtx, struct Actor* thisx);
+struct Unk3996F8;
+s32 FUN_002ef854(struct PlayState* play, s32 limbIndex, MtxF* mtx, struct Unk3996F8* self);
+void FUN_002bbf18(void* arg0, s32 limbIndex, MtxF* mtx, struct Actor* thisx);
+struct Unk42EB84;
+s32 FUN_002f08a4(struct PlayState* play, s32 limbIndex, MtxF* mtx, struct Unk42EB84* self);
+void FUN_002bcff4(void* arg0, s32 limbIndex, MtxF* mtx, struct Actor* thisx);
+struct Unk432EAC;
+s32 FUN_002b28cc(struct PlayState* play, s32 limbIndex, MtxF* mtx, struct Unk432EAC* self);
+void FUN_002b23c0(void* arg0, s32 limbIndex, MtxF* mtx, struct Actor* thisx);
+struct Unk4DAB74;
+s32 FUN_004bbbdc(struct PlayState* play, s32 limbIndex, MtxF* mtx, struct Unk4DAB74* self);
+void FUN_004ccd10(void* arg0, s32 limbIndex, MtxF* mtx, struct Actor* thisx);
+struct Unk3B9E44;
+s32 FUN_0053603c(struct PlayState* play, s32 limbIndex, MtxF* mtx, struct Unk3B9E44* self);
+void FUN_00534804(void* arg0, s32 limbIndex, MtxF* mtx, struct Actor* thisx);
+s32 FUN_002f026c(struct PlayState* play, s32 limbIndex, MtxF* mtx, struct Actor* thisx);
+struct Unk2BC998;
+void FUN_002bcc60(void* arg0, s32 limbIndex, MtxF* mtx, struct Unk2BC998* self);
+s32 FUN_002f075c(struct PlayState* play, s32 limbIndex, MtxF* mtx, struct Actor* thisx);
+void FUN_002bcf68(void* arg0, s32 limbIndex, MtxF* mtx, struct Actor* thisx);
+void FUN_00425a58(struct EnFsn* self, struct PlayState* play);
+void FUN_0057200c(struct EnStoneheishi* self, struct PlayState* play);
+struct Unk3EB540;
+void FUN_00382138(struct Unk3EB540* self, struct PlayState* play);
+void FUN_00355f28(struct EnFsn* self, struct PlayState* play);
+struct Unk3B7A80;
+void FUN_00446650(struct Unk3B7A80* self, struct PlayState* play);
+struct Unk4FF9AC;
+void FUN_004f8064(struct Unk4FF9AC* self, struct PlayState* play);
+bool FUN_005f7ff8(struct Unk5F7FF8* self);
+bool FUN_005f8074(struct Unk5F8074* self);
+void EnSob1_Idle(struct EnSob1* self, struct PlayState* play);
+s32 FUN_002ef9e8(struct PlayState* play, s32 limbIndex, MtxF* mtx, struct Actor* thisx);
+void FUN_002bc1b8(void* arg0, s32 limbIndex, MtxF* mtx, struct Actor* thisx);
+struct Unk146004;
+s32 FUN_00146004(struct Unk146004* self);
+void FUN_002661cc(struct EnFsn* self, struct PlayState* play);
+void FUN_002dd104(struct EnFsn* self, struct PlayState* play);
+void FUN_003200fc(struct EnFsn* self, struct PlayState* play);
 
 #ifdef __cplusplus
 }

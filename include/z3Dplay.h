@@ -219,7 +219,9 @@ typedef struct PlayState {
     /* 0x014A */ u8 sceneConfig; // mm's play->sceneConfig (Scene_UpdateRoomAnims)
     /* 0x014B */ char unk_014B[0xAD];
     /* 0x01F8 */ View view; // the eye is where the frame is drawn from (docs/actors.md)
-    /* 0x02A0 */ char unk_02A0[0x168];
+    /* 0x02A0 */ char unk_02A0[0x134];
+    /* 0x03D4 */ MtxF billboardMtxF;
+    /* 0x0404 */ char unk_404[0x4];
     /* 0x0408 */ Camera mainCamera;
     /* 0x05A0 */ Camera subCameras[CAMERA_COUNT - 1];
     /* 0x0A68 */ Camera* cameraPtrs[CAMERA_COUNT]; // the main camera first
@@ -509,7 +511,8 @@ typedef struct PlayState {
     /* 0x10FC4 */ void* unk_10FC4;
     /* 0x10FC8 */ char unk_10FC8[0xA];
     /* 0x10FD2 */ u8 unk_10FD2; // set once no message is open (FUN_00384274)
-    /* 0x10FD3 */ char unk_10FD3[0x3];
+    /* 0x10FD3 */ char unk_10FD3[0x1];
+    /* 0x10FD4 */ s16 unk_10FD4; // a cutscene id (FUN_004ff9ac)
     /* 0x10FD6 */ s16 unk_10FD6; // a cutscene id (FUN_00503994)
     /* 0x10FD8 */ char unk_10FD8[0x14];
     /* 0x10FEC */ u16 sMa4CueId; // where MM3D keeps EnMa4's file-level sCueId

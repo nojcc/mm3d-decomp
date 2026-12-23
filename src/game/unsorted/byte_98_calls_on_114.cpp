@@ -13,13 +13,11 @@ typedef struct Unk180404 {
 
 extern "C" {
 
-s32 FUN_00146004(u32* p); // 0x146004
-
 s32 FUN_00180404(Unk180404* self) {
     if (self->unk_98 == 0) {
         return 0;
     }
-    return FUN_00146004(&self->unk_114);
+    return FUN_00146004((struct Unk146004*)&self->unk_114);
 }
 
 s32 FUN_001cdc6c(u32* p, void* arg); // 0x1CDC6C

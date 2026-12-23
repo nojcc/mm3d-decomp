@@ -18,7 +18,11 @@ vaddr,name,unit
 00621314,D_00621314,
 00621f70,.constdata,src/game/actors/Bg_Ctower_Rot/z_bg_ctower_rot
 0062205c,D_0062205C,
+00622b08,D_00622B08,
 00622e38,D_00622E38,
+00623fc4,D_00623FC4,
+00624048,D_00624048,
+00624068,D_00624068,
 0062413c,sEnBombersAnimations,src/game/actors/En_Bombers/z_en_bombers_3
 0062414e,sEnBombersAnimationModes,src/game/actors/En_Bombers/z_en_bombers_3
 006241a4,sEnBombers2Anims,
@@ -281,12 +285,14 @@ vaddr,name,unit
 0065d228,_ZGVsAccel,src/game/actors/Bg_Icicle/z_bg_icicle
 0065d22c,sPrimColor,src/game/actors/Bg_Icicle/z_bg_icicle
 0065d230,sEnvColor,src/game/actors/Bg_Icicle/z_bg_icicle
+0065d2bc,D_0065D2BC,
 0065d2f4,sBgIkanaBombwallCylinder1,
 0065d32c,sBgIkanaBombwallCylinder2,
 0065d364,sBgIkanaBombwallInitChain,
 0065d8cc,sBgIkanaShutterInitChain,
 0065d908,sBgIkninsideCylinderInit,
 0065d940,sBgIkninsideCylinderInit2,
+0065d998,D_0065D998,
 0065d9ec,sBgIknvObjCylinderInit,
 0065da68,D_0065DA68,
 0065dbb8,sBgHakaBombwallCylinderInit,
@@ -743,6 +749,7 @@ vaddr,name,unit
 00683cca,sSthFirstOceansideSpiderHouseGreet2TextIds,
 00683cd0,sSthFirstOceansideSpiderHouseGreet1TextIds,
 00683cd8,sEnSthCylinderInit,
+00683d94,D_00683D94,
 00683db0,D_00683DB0,
 00683dbc,D_00683DBC,
 00683fd0,sEnSuttariAnimationInfo,
@@ -790,6 +797,8 @@ vaddr,name,unit
 00685fc6,sLimbToBodyParts2,src/game/actors/En_Tite/z_en_tite_4
 00686024,D_00686024,
 00686298,sEnTorchChestContents,
+006862c0,D_006862C0,
+006862c4,D_006862C4,
 00686328,sSpotlightIndexToForm,
 00686334,sOcarinaActionWindFishPrompts,
 006863b0,sSoundCheckSpeakData,
@@ -846,6 +855,7 @@ vaddr,name,unit
 006891f8,sDungeonAndBossSceneIds,src/game/z_map_exp
 0068921c,sDungeonSceneIds,src/game/z_map_exp
 00689230,sBossSceneIds,src/game/z_map_exp
+0068924c,D_0068924C,
 006894d4,gBombersNotebookWeekEventFlags,
 00689b08,sMsgScriptCmdHandlers,
 00689be4,sMsgScriptCmdSizes,
@@ -952,6 +962,7 @@ vaddr,name,unit
 0068fafc,D_0068FAFC,
 0069159c,sPlayerDListGroups,
 006919ac,D_006919AC,
+006919c6,D_006919C6,
 00691a34,D_801F59E0,
 00691c29,gPlayerModelTypes,
 006926b0,sQuakeUnused,src/game/z_quake
@@ -1131,12 +1142,16 @@ vaddr,name,unit
 0079bbb9,D_0079BBB9,
 0079bbcc,D_0079BBCC,
 0079c518,D_0079C518,
+0079c698,D_0079C698,
+0079c6b0,D_0079C6B0,
 0079c6ec,sLightsBuffer,src/game/z_lights
 0079c874,D_0079C874,
 0079c8cc,D_0079C8CC,
 0079cec0,D_0079CEC0,
 007ab994,D_80AE987C,
+007ab9d8,D_80A4D884,
 007ab9d8,D_80A4D884,src/game/actors/Obj_Fireshield/z_obj_fireshield
+007ab9e8,D_80A4D894,
 007ab9e8,D_80A4D894,src/game/actors/Obj_Fireshield/z_obj_fireshield
 007ab9f8,D_80A1D408,src/game/actors/Obj_Flowerpot/z_obj_flowerpot
 007aba04,D_80A1D838,src/game/actors/Obj_Flowerpot/z_obj_flowerpot

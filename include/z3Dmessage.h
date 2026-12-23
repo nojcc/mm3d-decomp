@@ -31,11 +31,15 @@ typedef enum TextState {
 } TextState;
 
 typedef struct MessageContext {
-    /* 0x000 */ char unk_000[0x22C];
+    /* 0x000 */ char unk_000[0x220];
+    /* 0x220 */ u16 textId;
+    /* 0x222 */ char unk_222[0xA];
     /* 0x22C */ s32 msgLength; // mm's msgCtx.msgLength (Message_ContinueTextbox clears it)
     /* 0x230 */ char unk_230[0xE];
     /* 0x23E */ u8 msgMode; // read where mm reads msgCtx.msgMode (EnBomBowlMan's func_809C5738); MSGMODE_NONE
-    /* 0x23F */ char unk_23F[0x100];
+    /* 0x23F */ char unk_23F[0xFD];
+    /* 0x33C */ u8 unk_33C;
+    /* 0x33D */ char unk_33D[0x2];
     /* 0x33F */ u8 stateTimer;      // mm's msgCtx.stateTimer (EnTrt_TryToGiveRedPotion)
     /* 0x340 */ s16 textDelayTimer; // mm's msgCtx.textDelayTimer (Message_StartTextbox)
     /* 0x342 */ char unk_342[0x4];
@@ -51,7 +55,11 @@ typedef struct MessageContext {
     /* 0x38C */ char unk_38C[0x8];
     /* 0x394 */ s32 rupeesSelected; // mm's msgCtx.rupeesSelected, the word before rupeesTotal in mm too
     /* 0x398 */ s32 rupeesTotal;    // mm's msgCtx.rupeesTotal: the bank's balance (EnGinkoMan_Stamp)
-    /* 0x39C */ char unk_39C[0x31];
+    /* 0x39C */ char unk_39C[0x10];
+    /* 0x3AC */ u16 unk_3AC;
+    /* 0x3AE */ u16 unk_3AE;
+    /* 0x3B0 */ u8 unk_3B0;
+    /* 0x3B1 */ char unk_3B1[0x1C];
     /* 0x3CD */ u8 bombersNotebookEventQueueCount; // read where mm reads it (func_809C5738)
     /* 0x3CE */ u16 bombersNotebookEventQueue[10]; // mm's (a u8 array there)
     /* 0x3E2 */ s16 unk_3E2; // MM3D's: Message_BombersNotebookQueueEvent's third argument, unless -1

@@ -149,6 +149,7 @@ typedef struct UnkData_00687DDC {
 } UnkData_00687DDC;
 
 extern UnkData_00687DDC D_00687DDC;
+extern u32 D_006A0DEC[];
 
 // Two objects FUN_00138954 clears a field of.
 typedef struct Unk6688A0 {
@@ -211,6 +212,19 @@ extern const char D_0017EA50[];
 extern uint32_t D_0061ED78[];
 extern struct InitChainEntry D_0065DFFC[];
 extern f32 D_006890CC;
+extern s32 D_00622B08[];
+extern u8 D_00623FC4[];
+extern s32 D_00624048[];
+extern s32 D_00624068[];
+extern u16 D_00683D94[];
+extern struct InitChainEntry D_006862C0[];
+extern struct ColliderCylinderInit D_006862C4;
+extern struct InitChainEntry D_0065D2BC[];
+extern struct InitChainEntry D_0065D998[];
+extern u8 D_0068924C;
+extern u8 D_006919C6[];
+extern struct LightInfo D_0079C698;
+extern struct LightInfo D_0079C6B0;
 #ifdef __cplusplus
 }
 #endif

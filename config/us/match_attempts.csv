@@ -10560,3 +10560,103 @@ run,address,name,outcome,words_off,reason
 26,003b9fa8,FUN_003b9fa8,near_miss,8,"the game keeps a frame and calls the last function with bl, the C with a tail branch and no frame"
 26,0043f6ec,FUN_0043f6ec,near_miss,8,"the game computes the address of the skeleton's inner part for each store, the C stores from the actor"
 26,00161040,FUN_00161040,near_miss,9,the game goes on from the pointer each member's constructor returns; here those are plain functions
+26,005f5924,FUN_005f5924,match,0,"plays one of two animations, from its start or its end, unless it is playing; in src/game/unsorted/ui_anim_of_two.cpp"
+26,005f5a1c,FUN_005f5a1c,match,0,"plays one of two animations, from its start or its end, unless it is playing; in src/game/unsorted/ui_anim_of_two.cpp"
+26,005f5b88,FUN_005f5b88,match,0,"plays one of two animations, from its start or its end, unless it is playing; in src/game/unsorted/ui_anim_of_two.cpp"
+26,005f5cac,FUN_005f5cac,match,0,"plays one of two animations, from its start or its end, unless it is playing; in src/game/unsorted/ui_anim_of_two.cpp"
+26,005f6180,FUN_005f6180,match,0,"plays one of two animations, from its start or its end, unless it is playing; in src/game/unsorted/ui_anim_of_two.cpp"
+26,005f5a84,FUN_005f5a84,match,0,"plays an animation, from its start or its end, unless it is playing; in src/game/unsorted/ui_anim_or_its_end.cpp"
+26,005f5b14,FUN_005f5b14,match,0,"plays an animation, from its start or its end, unless it is playing; in src/game/unsorted/ui_anim_or_its_end.cpp"
+26,005af56c,FUN_005af56c,match,0,"calls FUN_00133b0c, and restarts the animation when it is the one playing; in src/game/unsorted/ui_next_anim_at_anim.cpp"
+26,005f27c8,FUN_005f27c8,match,0,"shows or hides the widget icon_fairy_comp, and sets no animation when it is shown; in src/game/unsorted/fairy_icon_visibility.cpp"
+26,001cfa74,FUN_001cfa74,match,0,"sets the magic bar's two players to the magic and to the magic to consume, by the capacity; in src/game/unsorted/magic_meter_frames.cpp"
+26,0025bb48,FUN_0025bb48,match,0,"follows its cutscene cue, and appears and fades in by the cue's id; in src/game/unsorted/fade_in_at_cue.cpp"
+26,0057a3e0,FUN_0057a3e0,match,0,"follows its cutscene cue, and appears and fades in by the cue's id; in src/game/unsorted/fade_in_at_cue.cpp"
+26,002d138c,FUN_002d138c,match,0,"starts its cutscene, or stops the one the player set and queues its own; in src/game/unsorted/stop_cutscene_after_timer.cpp"
+26,0034f32c,FUN_0034f32c,match,0,sets the frames of its eyes from a table and draws the skeleton; in src/game/unsorted/skeleton_with_eye_frames.cpp
+26,003500f4,FUN_003500f4,match,0,draws the skeleton with the frames of its eyes and mouth while its byte at +0x2E8 is set; in src/game/unsorted/skeleton_with_eye_frames.cpp
+26,0038f244,FUN_0038f244,match,0,sets the frames of its eyes and mouth from two tables and draws the skeleton; in src/game/unsorted/skeleton_with_eye_frames.cpp
+26,003b9e44,FUN_003b9e44,match,0,"hides a part of the model, sets the frame of its eyes from a table and draws the skeleton; in src/game/unsorted/skeleton_with_eye_frames.cpp"
+26,00399ec4,FUN_00399ec4,match,0,sets the frame of its eyes and draws the skeleton while it is in view or its byte at +0xCB0 is 1; in src/game/unsorted/skeleton_with_eye_frames.cpp
+26,00354ff0,FUN_00354ff0,match,0,sets the frames of its eyes and mouth and draws the skeleton; in src/game/unsorted/skeleton_with_eyes_and_mouth.cpp
+26,004ca9a4,FUN_004ca9a4,match,0,sets the frames of its eyes and mouth and draws the skeleton; in src/game/unsorted/skeleton_with_eyes_and_mouth.cpp
+26,0042eb84,FUN_0042eb84,match,0,sets the frames of its face and draws the skeleton; in src/game/unsorted/skeleton_with_eyes_and_mouth.cpp
+26,0038fe54,FUN_0038fe54,match,0,"shows or hides a part of the model, sets the frame of its eyes and draws the skeleton; in src/game/unsorted/skeleton_with_meshes_hidden.cpp"
+26,003996f8,FUN_003996f8,match,0,"sets the frame of its eyes, hides three parts of the model and draws the skeleton; in src/game/unsorted/skeleton_with_meshes_hidden.cpp"
+26,00432eac,FUN_00432eac,match,0,"shows one part of the model and hides another, sets the frame of its eyes and draws the skeleton; in src/game/unsorted/skeleton_with_meshes_hidden.cpp"
+26,004dab74,FUN_004dab74,match,0,"shows the part of the model for its state, with its color, and draws the skeleton; in src/game/unsorted/skeleton_with_meshes_hidden.cpp"
+26,0042cef0,FUN_0042cef0,match,0,"draws a second model after a week event, sets the frames of its face and draws the skeleton; in src/game/unsorted/model_then_skeleton.cpp"
+26,003a2808,FUN_003a2808,match,0,sets the frame of the eyes of one of its two faces and draws the skeleton; in src/game/unsorted/one_of_two_faces.cpp
+26,004d5fe0,FUN_004d5fe0,match,0,draws its two models with the lights of the actor; in src/game/unsorted/two_models_with_lights.cpp
+26,002d9d3c,FUN_002d9d3c,match,0,"frees a cylinder, the skeleton, the face animations and five models; in src/game/unsorted/destroy_skeleton_and_faces.cpp"
+26,00325cdc,FUN_00325cdc,match,0,"frees a cylinder, the face animations and two skeletons, and gives an item for one of its kinds; in src/game/unsorted/destroy_skeleton_and_faces.cpp"
+26,004a8598,FUN_004a8598,match,0,"changes the light on a floor of its own kind, runs its action and updates its collider; in src/game/unsorted/light_setting_of_floor.cpp"
+26,003eb540,FUN_003eb540,match,0,"starts the third additional cutscene, removes its collision and starts FUN_00382138, or queues it; in src/game/unsorted/cutscene_then_delete_collision.cpp"
+26,0028fd28,FUN_0028fd28,match,0,"whether the player can buy the ammo of the slot 7: 5 without its bag, 2 when it is full, 4 without the rupees; in src/game/unsorted/bombchu_purchase_check.cpp"
+26,003b7a80,FUN_003b7a80,match,0,"updates both skeletons, and once its message is advanced ends its cutscene and starts FUN_00446650; in src/game/unsorted/close_message_end_cutscene.cpp"
+26,0013bfd0,FUN_0013bfd0,match,0,sets its id to -1 and clears its other fields; in src/game/unsorted/layout_entry_defaults.cpp
+26,003d6c5c,FUN_003d6c5c,match,0,"sets up its collider, its flags by its params and the object its params pick; in src/game/unsorted/cylinder_and_model_by_type.cpp"
+26,00412c0c,FUN_00412c0c,match,0,"resets the message fields and starts the window on the text, 0x1705 instead of 0x1709 for player form 3; in src/game/unsorted/open_ocarina_message.cpp"
+26,004ff9ac,FUN_004ff9ac,match,0,"counts down, then starts the room's cutscene and FUN_004f8064, or queues it; in src/game/unsorted/play_cutscene_id_then_wait.cpp"
+26,002138a0,FUN_002138a0,match,0,places the player's shield quad by the limb's matrix and sets it as AC and AT; in src/game/unsorted/shield_quad_vertices.cpp
+26,00520bcc,EnMttag_ExitRace,match,0,"leaves the race for the entrance 0xD020, and closes the message; in src/game/actors/En_Mt_tag/z_en_mt_tag_4.cpp"
+26,005a763c,OcarinaScreen_Draw,match,0,"draws its layouts: the first always, then the one its byte picks; in src/game/unsorted/ocarina_screen_draw.cpp"
+26,001b3094,FUN_001b3094,match,0,adds the object to the lists its owner points to and gives it the default values; in src/game/unsorted/copy_texture_state.cpp
+26,00146004,FUN_00146004,match,0,"under the lock, the word at +0x74 while the object is on, 0 before its byte at +0x51 is set, or -1; in src/game/unsorted/value_74_in_lock.cpp"
+26,0018ba88,FUN_0018ba88,match,0,adds two point lights beside the player; in src/game/unsorted/environment_two_point_lights.cpp
+26,001d746c,FUN_001d746c,match,0,"shows the item's icon, or hides it for an item without one; in src/game/unsorted/item_icon_set_item.cpp"
+26,0017ea7c,MessageMgr_DrawWindow,match,0,"queues the window's two layouts, the first only outside a cutscene for text 0x5E6; in src/game/unsorted/message_mgr_draw_window.cpp"
+26,002a14f4,FUN_002a14f4,match,0,sets the height of a position to the floor between the heights of three points of a path; in src/game/unsorted/height_between_path_points.cpp
+26,005a9b54,FUN_005a9b54,match,0,"plays the sequence on player 0 unless it is the one playing, keeping that one's id by its flags; in src/game/unsorted/seq_player_replace_sequence.cpp"
+26,004cef9c,ObjMoonStone_Draw,match,0,"draws its three models, the last one facing the camera; in src/game/actors/Obj_Moon_Stone/z_obj_moon_stone_2.cpp"
+26,002ea084,FUN_002ea084,match,0,"as mm's EnFsn_EndInteraction: stops the cutscene, closes the message and goes back to idle; in src/game/actors/En_Fsn/z_en_fsn_2.cpp"
+26,00266210,FUN_00266210,match,0,"as mm's EnFsn_BeginInteraction: once its cutscene starts, goes on by the player's mask and what there is to sell; in src/game/actors/En_Fsn/z_en_fsn_2.cpp"
+26,003da7dc,FUN_003da7dc,match,0,"answers the player's A press with the text for the day, and writes it in the notebook; in src/game/actors/En_Fsn/z_en_fsn_3.cpp"
+26,0030c418,FUN_0030c418,match,0,"goes back to its first action, with the animation and text for what the player has done; in src/game/actors/En_Stone_Heishi/z_en_stone_heishi_3.cpp"
+26,00495d08,FUN_00495d08,match,0,"sets up its collision and model, and starts func_80B7F034; in src/game/actors/Bg_Ikana_Block/z_bg_ikana_block_6.cpp"
+26,004c8020,FUN_004c8020,match,0,"sets up its looping material animation and collision, and starts FUN_005780e4; in src/game/actors/Bg_Iknin_Susceil/z_bg_iknin_susceil_4.cpp"
+26,004dea30,FUN_004dea30,match,0,"counts down, clearing its first switch flag at 30, then ends its cutscene and clears the second; in src/game/actors/Obj_Fireshield/z_obj_fireshield_2.cpp"
+26,004e7a50,FUN_004e7a50,match,0,"turns its head toward the player while it is near and in front, and waits for them to talk; in src/game/actors/En_Bomjimb/z_en_bomjimb_6.cpp"
+26,00251c20,FUN_00251c20,match,0,"once its animation ends, turns to the player's angle and circles them; in src/game/actors/En_Jso2/z_en_jso2_5.cpp"
+26,0026b808,FUN_0026b808,match,0,now and then adds a feather at the limb's place; in src/game/actors/En_Test7/z_en_test7_3.cpp
+26,00271f84,FUN_00271f84,match,0,as mm's EnDeath_EndSwingAttack: ends the swing and goes back to approaching the player; in src/game/actors/En_Death/z_en_death_3.cpp
+26,0029c824,FUN_0029c824,match,0,"plays animation 6, then animation 2 at its end; in src/game/actors/En_An/z_en_an_3.cpp"
+26,002acaa8,FUN_002acaa8,match,0,"stands still, lowers its shadow while it sinks and starts func_80B94A00 at step 5; in src/game/actors/En_Zog/z_en_zog_2.cpp"
+26,002eb000,FUN_002eb000,match,0,"as mm's EnSob1_EndInteraction: once the message ends, closes it and goes back to idle; in src/game/actors/En_Sob1/z_en_sob1_4.cpp"
+26,0029d278,FUN_0029d278,match,0,turns the limb by the actor's angles when it is the one the actor turns; in src/game/unsorted/limb_turned_by_own_angles.cpp
+26,00593300,FUN_00593300,near_miss,8,the C copies a pointer to the stack to one more register
+26,0060470c,FUN_0060470c,near_miss,8,the C keeps one more value in the core registers across the call
+26,0016092c,FUN_0016092c,near_miss,7,"the flag's byte is loaded into a different register, before the comparison"
+26,001c1af8,FUN_001c1af8,near_miss,12,"the game saves its registers after the first test, the C before it"
+26,001d649c,FUN_001d649c,near_miss,4,the third argument is saved one instruction later in the game
+26,00235048,FUN_00235048,near_miss,4,the animation's speed and duration use each other's registers
+26,002bbccc,FUN_002bbccc,near_miss,12,the C saves its arguments in a different order and in one more register
+26,002bebac,FUN_002bebac,near_miss,1,the C extends the angle again where the game only copies it
+26,002cfbf8,FUN_002cfbf8,near_miss,2,the constant 100 is loaded one instruction earlier in the C
+26,0034f8d0,FUN_0034f8d0,near_miss,2,the byte load adds its base and index in the other order
+26,00355e54,FUN_00355e54,near_miss,19,the actor and its later fields' address use each other's registers
+26,00367588,FUN_00367588,near_miss,17,the game keeps one more value in a register
+26,00382138,FUN_00382138,near_miss,18,the constant 1 and the copied word use other registers
+26,003965f0,FUN_003965f0,near_miss,14,"the C keeps its arguments in registers across the switch, the game does not"
+26,003992a0,FUN_003992a0,near_miss,23,the collider's address is computed before the copied position in the C
+26,0039de20,FUN_0039de20,near_miss,16,the address of the later fields uses another register
+26,003f2bc0,FUN_003f2bc0,near_miss,2,the address of the later fields is computed at another place
+26,0043f0a8,FUN_0043f0a8,near_miss,5,the text id's address and the flag's byte use each other's registers
+26,00491c80,FUN_00491c80,near_miss,22,the game stores under conditions where the C branches
+26,004cb5e0,FUN_004cb5e0,near_miss,6,the function's address and the element's address use other registers
+26,004cb670,FUN_004cb670,near_miss,6,the function's address and the element's address use other registers
+26,004cd0a8,FUN_004cd0a8,near_miss,9,"the constant 2 uses another register, and one store is made earlier"
+26,004e7030,FUN_004e7030,near_miss,1,the two tables are 16 bytes apart in z_obj_fireshield.cpp; the game reaches the second from the first
+26,004ee150,FUN_004ee150,near_miss,3,the first sound's constant and offset use each other's registers
+26,00588990,FUN_00588990,near_miss,25,the two angles are loaded into r0 and r1 where the game uses r1 and r2
+26,005d4af8,FUN_005d4af8,near_miss,14,"the game loads the item's pointer twice, the C once"
+26,00190c90,FUN_00190c90,near_miss,17,the floats are held in other registers
+26,001b3a28,FUN_001b3a28,near_miss,8,the game stores the constant 2 through another address
+26,001c04bc,FUN_001c04bc,near_miss,2,"the game chooses the float with a conditional move, the C with a conditional load"
+26,0025fa7c,FUN_0025fa7c,near_miss,18,the C saves the second argument in one more register
+26,0027ac5c,FUN_0027ac5c,near_miss,2,two float constants are loaded in the other order
+26,00286be0,FUN_00286be0,near_miss,10,the table's address and the constant 1 are loaded earlier in the C
+26,00296e94,EnDg_Held,near_miss,10,the byte at the play state's 0xCD85 is reached through another base
+26,002aa2fc,FUN_002aa2fc,near_miss,2,two float stores are made in the other order
+26,002bf0f4,FUN_002bf0f4,near_miss,4,the address of the later fields uses r0 where the game uses ip
+26,002c128c,FUN_002c128c,near_miss,30,the entry's address and the copied word use other registers

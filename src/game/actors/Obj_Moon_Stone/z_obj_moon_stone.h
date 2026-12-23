@@ -17,7 +17,11 @@ typedef struct ObjMoonStone {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ char unk_1F8[0x58];
     /* 0x250 */ ObjMoonStoneActionFunc actionFunc;
-} ObjMoonStone; // size = 0x254 (at least)
+    /* 0x254 */ char unk_254[0x4];
+    /* 0x258 */ void* model1;
+    /* 0x25C */ void* model2; // drawn facing the camera
+    /* 0x260 */ void* model3;
+} ObjMoonStone; // size = 0x264 (at least)
 
 void func_80C0662C(ObjMoonStone* self);                  // 0x4FE3F0
 void ObjMoonStone_Draw(Actor* thisx, PlayState* play);   // 0x4CEF9C

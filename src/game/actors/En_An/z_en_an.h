@@ -28,9 +28,13 @@ typedef enum EnAnAnimation {
 typedef struct EnAn {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x284 */ char unk_284[0xD00];
+    /* 0x284 */ char unk_284[0xCF8];
+    /* 0xF7C */ u16 stateFlags;
+    /* 0xF7E */ char unk_F7E[0x6];
     /* 0xF84 */ f32 animPlaySpeed;
-    /* 0xF88 */ char unk_F88[0x30];
+    /* 0xF88 */ char unk_F88[0x2A];
+    /* 0xFB2 */ s16 unk_FB2; // the step of the animations FUN_0029c824 plays
+    /* 0xFB4 */ char unk_FB4[0x4];
     /* 0xFB8 */ s32 animIndex;
 } EnAn;
 

@@ -263,7 +263,9 @@ typedef struct Player {
     /* 0x954 */ char unk_954[0x68];
     /* 0x9BC */ ColliderCylinder cylinder;        // EnWallmas_Drop reads dim.height
     /* 0xA14 */ ColliderQuad meleeWeaponQuads[4]; // MM3D's 2 and 3 copy 0 and 1 for the player alone
-    /* 0xC14 */ char unk_C14[0xD8];
+    /* 0xC14 */ char unk_C14[0x14];
+    /* 0xC28 */ u8 unk_C28; // D_006919C6's byte for the shield (FUN_002138a0)
+    /* 0xC29 */ char unk_C29[0xC3];
     /* 0xCEC */ ColliderJntSph unk_CEC; // three spheres that take the melee weapon's damage too
     /* 0xD0C */ char unk_D0C[0xF0];
     /* 0xDFC */ Actor* focusActor; // the actor locked on to

@@ -27,9 +27,9 @@ void FUN_002b9aa0(EnMttag* self, PlayState* play);                      // 0x2B9
 void EnMttag_WaitForIntroCutsceneToEnd(EnMttag* self, PlayState* play); // 0x2B9A64
 void EnMttag_RaceStart(EnMttag* self, PlayState* play);                 // 0x52E8D4
 void EnMttag_HandleCantWinChoice(EnMttag* self, PlayState* play);       // 0x52E1A8
-void EnMttag_ExitRace(PlayState* play, s32 transitionType, s32 nextTransitionType); // 0x520BCC
-void EnMttag_PotentiallyRestartRace(EnMttag* self, PlayState* play);                // 0x52EB28
-void EnMttag_Race(EnMttag* self, PlayState* play);                                  // 0x52E2FC
+s32 EnMttag_ExitRace(PlayState* play, s32 transitionType, s32 nextTransitionType); // 0x520BCC
+void EnMttag_PotentiallyRestartRace(EnMttag* self, PlayState* play);               // 0x52EB28
+void EnMttag_Race(EnMttag* self, PlayState* play);                                 // 0x52E2FC
 
 // The Goron race's weekEventReg and eventInf flags; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
 // include/z64save.h.

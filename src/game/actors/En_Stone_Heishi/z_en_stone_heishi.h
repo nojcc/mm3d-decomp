@@ -24,6 +24,9 @@ typedef struct EnStoneheishi {
     /* 0x91C */ char unk_91C[0x4];
     /* 0x920 */ f32 animEndFrame;
     /* 0x924 */ s16 action;
+    /* 0x926 */ s16 textIdIndex;
+    /* 0x928 */ char unk_928[0x7E];
+    /* 0x9A6 */ u8 unk_9A6;
 } EnStoneheishi;
 
 #define EN_STONE_ACTION_1 1

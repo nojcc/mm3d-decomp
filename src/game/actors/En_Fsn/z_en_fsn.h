@@ -26,16 +26,27 @@ typedef struct EnFsn {
     /* 0x1F8 */ char unk_1F8[0xE4];
     /* 0x2DC */ EnFsnActionFunc actionFunc;
     /* 0x2E0 */ EnFsnActionFunc prevActionFunc; // Used to return to correct browsing function
-    /* 0x2E4 */ char unk_2E4[0x794];
+    /* 0x2E4 */ char unk_2E4[0x588];
+    /* 0x86C */ s32 unk_86C;
+    /* 0x870 */ char unk_870[0x208];
     /* 0xA78 */ s16 cutsceneState;
     /* 0xA7A */ s16 csId;
     /* 0xA7C */ s16 lookToShopkeeperCsId;
     /* 0xA7E */ s16 lookToShelfCsId;
-    /* 0xA80 */ char unk_A80[0x9];
+    /* 0xA80 */ char unk_A80[0x2];
+    /* 0xA82 */ s16 unk_A82;
+    /* 0xA84 */ char unk_A84[0x4];
+    /* 0xA88 */ u8 isSelling;
     /* 0xA89 */ u8 cursorIndex;
     /* 0xA8A */ char unk_A8A[0x16];
     /* 0xAA0 */ EnGirlA* items[3];
-    /* 0xAAC */ char unk_AAC[0xB2];
+    /* 0xAAC */ char unk_AAC[0x2D];
+    /* 0xAD9 */ u8 drawCursor;
+    /* 0xADA */ char unk_ADA[0x36];
+    /* 0xB10 */ s32 unk_B10;
+    /* 0xB14 */ char unk_B14[0x34];
+    /* 0xB48 */ s32 unk_B48;
+    /* 0xB4C */ char unk_B4C[0x12];
     /* 0xB5E */ u16 flags;
 } EnFsn;
 
