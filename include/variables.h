@@ -158,6 +158,16 @@ typedef struct UnkData_0065694C {
 } UnkData_0065694C; // size = 0x8
 
 extern UnkData_0065694C D_0065694C[];
+
+// The three words at 0x006A0158, which FUN_00229128 and FUN_00238ff8 read through one address.
+typedef struct UnkData_006A0158 {
+    /* 0x0 */ u32 unk_0;
+    /* 0x4 */ u32 unk_4;
+    /* 0x8 */ u32 unk_8;
+} UnkData_006A0158;
+
+extern UnkData_006A0158 D_006A0158;
+extern InitChainEntry D_0068805C[]; // FUN_0046451c's
 extern u8 D_0067D6FC[2][3];
 extern f32 D_0065DA68;
 extern char D_0068FAFC;

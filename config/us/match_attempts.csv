@@ -10242,3 +10242,103 @@ run,address,name,outcome,words_off,reason
 26,0061aebc,FUN_0061aebc,skipped,,compiler-made: a static initialiser for a global object
 26,0061af64,FUN_0061af64,skipped,,compiler-made: a static initialiser for a global object
 26,0061b630,FUN_0061b630,skipped,,compiler-made: a static initialiser for a global object
+26,005ec418,FUN_005ec418,match,0,calls the virtual at +0x3C with 0 and clears the byte at +0x1A; in src/game/unsorted/slot_3c_zero_and_byte_1a.cpp
+26,005f5204,FUN_005f5204,match,0,"plays the animation at +0x1B4 on the player at +0x198, unless it is that one already; in src/game/unsorted/play_anim_unless_current.cpp"
+26,005f5290,FUN_005f5290,match,0,"plays the animation at +0x1B8 on the player at +0x198, unless it is that one already; in src/game/unsorted/play_anim_unless_current.cpp"
+26,005f5620,FUN_005f5620,match,0,"plays the animation at +0x1BC on the player at +0x198, unless it is that one already; in src/game/unsorted/play_anim_unless_current.cpp"
+26,005f564c,FUN_005f564c,match,0,"plays the animation at +0x1C0 on the player at +0x198, unless it is that one already; in src/game/unsorted/play_anim_unless_current.cpp"
+26,005f325c,FUN_005f325c,match,0,"plays the animation at +0x174 on the player at +0x170, unless it is that one already; in src/game/unsorted/play_anim_170_unless_current.cpp"
+26,005f3288,FUN_005f3288,match,0,"plays the animation at +0x178 on the player at +0x170, unless it is that one already; in src/game/unsorted/play_anim_unless_current.cpp"
+26,005f7eac,FUN_005f7eac,match,0,"plays the animation at +0x230 on the player at +0x224, unless it is that one already; in src/game/unsorted/play_anim_unless_current.cpp"
+26,005f7f38,FUN_005f7f38,match,0,"plays the animation at +0x234 on the player at +0x224, unless it is that one already; in src/game/unsorted/play_anim_unless_current.cpp"
+26,005f59f0,FUN_005f59f0,match,0,"plays one of the animations at +0x218 on the player at +0x1B4, unless it is that one already; in src/game/unsorted/play_anim_unless_current_by_index.cpp"
+26,006025d4,FUN_006025d4,match,0,plays the animation at +0x184 on the player at +0x170 and clears that of the one at +0x178; in src/game/unsorted/play_anim_and_clear_other.cpp
+26,00602604,FUN_00602604,match,0,plays the animation at +0x190 on the player at +0x170 and clears that of the one at +0x178; in src/game/unsorted/play_anim_and_clear_other.cpp
+26,00602794,FUN_00602794,match,0,plays the animation at +0x17C on the player at +0x170 and clears that of the one at +0x178; in src/game/unsorted/play_anim_and_clear_other.cpp
+26,001c24f0,FUN_001c24f0,match,0,"sets one of the floats at +0x48, not below 0, and their bit when it changes; in src/game/unsorted/float_48_24_dirty.cpp"
+26,001c252c,FUN_001c252c,match,0,"sets the float at +0x24, not below 0, and its bit when it changes; in src/game/unsorted/float_48_24_dirty.cpp"
+26,003b884c,FUN_003b884c,match,0,"adds a thirtieth to the float at +0xC, up to 1, where it sets the byte at +0x13; in src/game/unsorted/thirtieth_up_to_one.cpp"
+26,002f064c,FUN_002f064c,match,0,turns the limb 8 by the angle at +0x5C0; in src/game/unsorted/limb_8_by_5c0.cpp
+26,00318768,FUN_00318768,match,0,turns the limb 9 by the angle at +0x2F6; in src/game/unsorted/limb_9_by_2f6.cpp
+26,003ef090,FUN_003ef090,match,0,turns the limb 4 by the angle at +0x930; in src/game/unsorted/limb_4_by_930.cpp
+26,00411b50,FUN_00411b50,match,0,turns the limb 1 by the angle at +0xE4E; in src/game/unsorted/limb_1_by_e4e.cpp
+26,004d1748,FUN_004d1748,match,0,turns the limb 3 by the shape's rotation; in src/game/unsorted/limb_3_by_shape.cpp
+26,002b5014,FUN_002b5014,match,0,turns the limb 14 by the angle at +0x2F6; in src/game/unsorted/limb_14_by_2f6.cpp
+26,002f0150,FUN_002f0150,match,0,turns the limb 4 by the angle at +0xADE; in src/game/unsorted/limb_4_by_ade.cpp
+26,0048b8dc,FUN_0048b8dc,match,0,scales the limbs 3 to 8 by the float at +0x248; in src/game/unsorted/limbs_3_to_8_scale.cpp
+26,0030bdb8,FUN_0030bdb8,match,0,sets the timers and floats of a state and the function at +0xB68; in src/game/unsorted/state_with_56de74.cpp
+26,005f5bf0,FUN_005f5bf0,match,0,sets the frame of the player at +0x1C0 to 0 or 1; in src/game/unsorted/frame_from_not_flag.cpp
+26,0017ffac,FUN_0017ffac,match,0,sets the frame of the player at +0x45C; in src/game/unsorted/player_45c_frame.cpp
+26,005f6238,FUN_005f6238,match,0,stops the player at +0x1CC and passes it to FUN_0019294c; in src/game/unsorted/stop_player_1cc.cpp
+26,002230e8,Motion_GetLook,match,0,"gives the direction a motion looks in, from the roll's sine and cosine; in src/game/unsorted/motion_look.cpp"
+26,001c6744,FUN_001c6744,match,0,"returns 0 while it is off and the float at +0x10 is 0, else a tenth of the one at +4; in src/game/unsorted/tenth_unless_off.cpp"
+26,0040c900,FUN_0040c900,match,0,"a scene command: sets the wind's direction and speed, and returns 1; in src/game/unsorted/scene_cmd_wind.cpp"
+26,003bb2dc,FUN_003bb2dc,match,0,"moves the actor to its parent's focus, 5 a frame; in src/game/unsorted/step_to_parent_focus.cpp"
+26,003ece6c,FUN_003ece6c,match,0,"sets the scale's x to 0.1f unless the switch at +0x215 is set, and returns true; in src/game/unsorted/scale_by_switch_215.cpp"
+26,003887c4,FUN_003887c4,match,0,"stops the actor's drawing while the switch at +0x215 is set, sets the scale to 0.1f and returns true; in src/game/unsorted/scale_by_switch_215.cpp"
+26,001cfa3c,FUN_001cfa3c,match,0,plays the animation at +0xBC on the player at +0xB4 unless it plays or the byte at +0x1EB is set; in src/game/unsorted/play_anim_unless_playing_or_1eb.cpp
+26,0046451c,FUN_0046451c,match,0,"runs the init chain at D_0068805C, sets up the shape and clears the byte at +0x28C; in src/game/unsorted/init_with_68805c.cpp"
+26,0046b7ec,FUN_0046b7ec,match,0,"starts a fade: from 0 to 1, or from 1 to 0; in src/game/unsorted/fade_start_by_byte_14.cpp"
+26,005f6b54,FUN_005f6b54,match,0,sets the frame of the player at +0x1C4 to one more than its argument; in src/game/unsorted/frame_index_plus_one.cpp
+26,001c2074,FUN_001c2074,match,0,"sets up its fields: 0, 6.25f, 0 and the bytes 1, 0 and 0; in src/game/unsorted/record_10_start.cpp"
+26,0061232c,FUN_0061232c,match,0,whether the player at +0x1C0 exists and is past frame 0; in src/game/unsorted/player_1c0_frame.cpp
+26,006030a0,FUN_006030a0,match,0,"sets the frame of the player at +0x1C0, if it has one; in src/game/unsorted/player_1c0_frame.cpp"
+26,0026f724,FUN_0026f724,match,0,makes a bubble at the actor on the frames a mask picks; in src/game/unsorted/bubble_on_masked_frames.cpp
+26,005f5798,FUN_005f5798,match,0,plays the animation at +0x170 on the player at +0x17C and clears the word after it; in src/game/unsorted/play_anim_170_then_zero.cpp
+26,0014fc80,FUN_0014fc80,match,0,"clears the byte at +0x978 when it is set, with two pairs of floats; in src/game/unsorted/clear_978_with_floats.cpp"
+26,005c7664,FUN_005c7664,match,0,sets the first word and clears three groups of four floats; in src/game/unsorted/three_float_groups_zero.cpp
+26,005f6b70,FUN_005f6b70,match,0,sets the player at +0x1D0 to frame 0 and passes it to FUN_001c1184; in src/game/unsorted/player_1d0_rewind.cpp
+26,005f9bd8,FUN_005f9bd8,match,0,rewinds the player at +0x174 once it has stopped; in src/game/unsorted/player_174_rewind.cpp
+26,00179e40,FUN_00179e40,match,0,"sets an animation player up: no animation, frame 0 and speed 1; in src/game/unsorted/anim_player_start.cpp"
+26,002ad104,FUN_002ad104,match,0,moves the float at +0x2060 towards 0; in src/game/unsorted/smooth_2060_to_zero.cpp
+26,001c1118,FUN_001c1118,match,0,"shows a frame of the animation at +0x28C, or none for a negative one; in src/game/unsorted/show_frame_or_none.cpp"
+26,00114fac,FUN_00114fac,match,0,"sets the float at +0x48, reporting a negative one; in src/game/unsorted/float_48_not_negative.cpp"
+26,002fe044,FUN_002fe044,match,0,"starts the animation 9, sets the function at +0x1F8 and clears the halfword at +0x200; in src/game/unsorted/animation_9_then_55b558.cpp"
+26,00436cc4,FUN_00436cc4,match,0,runs its function and puts the focus 60 above the position; in src/game/unsorted/focus_60_above.cpp
+26,00238ff8,FUN_00238ff8,match,0,sets up a request of kind 3; in src/game/unsorted/request_kind_3.cpp
+26,0061c08c,FUN_0061c08c,match,0,whether the 3D slider is up and the display is not in 2D; in src/game/unsorted/slider_3d_on.cpp
+26,005c6f90,FUN_005c6f90,match,0,converts a float to 16 bits; in src/game/unsorted/float_to_half.cpp
+26,004f7a70,FUN_004f7a70,match,0,starts an animation at two thirds of its speed and clears the byte at +0x3BD; in src/game/unsorted/player_anim_two_thirds.cpp
+26,00503484,FUN_00503484,match,0,starts an animation at two thirds of its speed and clears the byte at +0x3BD; in src/game/unsorted/player_anim_two_thirds.cpp
+26,004ae908,FUN_004ae908,match,0,starts the animation 5 and sets the function at +0x5E24 to FUN_003e8a74; in src/game/unsorted/animation_5_then_3e8a74.cpp
+26,00610d20,FUN_00610d20,match,0,gives the pane's part at +0x28 a position; in src/game/unsorted/pane_part_position.cpp
+26,0021eff4,FUN_0021eff4,match,0,"resets a triangle's hit info and its distance, and returns true; in src/game/unsorted/tris_element_reset.cpp"
+26,00611130,FUN_00611130,match,0,places a point from 0 to 1 in the rectangle of the pane at +0x258; in src/game/unsorted/point_in_pane_rect.cpp
+26,0011f758,FUN_0011f758,match,0,moves the state 1 on to 3; in src/game/unsorted/fade_state_1_to_3.cpp
+26,0023af14,FUN_0023af14,match,0,spawns the soft sprite EFFECT_SS_STICK at a position; in src/game/unsorted/soft_sprite_spawns.cpp
+26,003f3708,FUN_003f3708,match,0,spawns the soft sprite EFFECT_SS_STONE1 at a position; in src/game/unsorted/soft_sprite_spawns.cpp
+26,0021fda4,FUN_0021fda4,match,0,"sets the halfword at +0x864C of the play state when it changes, marks it and clears the float at +0x8650; in src/game/unsorted/action_word_change.cpp"
+26,00247908,FUN_00247908,match,0,places the actor's focus at the limb 8; in src/game/unsorted/focus_at_limb_8.cpp
+26,00443f30,FUN_00443f30,match,0,starts the stand up animation and sets the function func_808D0C58; in src/game/actors/En_Floormas/z_en_floormas_9.cpp
+26,004c41e4,FUN_004c41e4,match,0,swaps bit 2 of the halfword at +0x222 for bit 0x10 and sets the function at +0x20C; in src/game/actors/Obj_Hunsui/z_obj_hunsui_2.cpp
+26,005be378,_ZN9Unk63A6ECC1Ev,match,0,the constructor of the class at vtable 0x63A6EC; in src/game/grezzo/class_0063a6ec.cpp
+26,005c5f64,_ZN9Unk63AC40C1Ev,match,0,the constructor of the class at vtable 0x63AC40; in src/game/grezzo/class_0063ac40.cpp
+26,00603030,_ZN9Unk63CD68C1Ev,match,0,the constructor of the class at vtable 0x63CD68; in src/game/grezzo/class_0063cd68.cpp
+26,005f868c,_ZN9Unk63C4D8C1Ev,match,0,the constructor of the class at vtable 0x63C4D8; in src/game/grezzo/class_0063c4d8_2.cpp
+26,001ec0e8,FUN_001ec0e8,near_miss,7,the squares and their sum are in other float registers
+26,001ec11c,FUN_001ec11c,near_miss,7,the squares and their sum are in other float registers
+26,001fd5a8,FUN_001fd5a8,near_miss,7,"the game keeps the index's float in s0, the C in s2, and loads the entry's two floats in the other order"
+26,00219f3c,FUN_00219f3c,near_miss,3,"the game stores the first float with a writeback vstm, the C with a plain store"
+26,005e300c,FUN_005e300c,near_miss,2,the last two stores use another base register
+26,00229fdc,FUN_00229fdc,near_miss,2,"the game copies the last vector with core registers, the C with float registers"
+26,006027c4,FUN_006027c4,near_miss,5,"the game loads the player before the animation, the C after it"
+26,0048e9f4,FUN_0048e9f4,near_miss,13,the game stores the constants 0 and 1.0f from core registers
+26,004dfdd0,FUN_004dfdd0,near_miss,13,the game stores the constants 0 and 1.0f from core registers
+26,0028a914,FUN_0028a914,near_miss,2,the product with 20 is kept in s3 in the game and in s1 in the C
+26,0060ccc8,FUN_0060ccc8,near_miss,9,"the game copies the floats with vldm and vstm, the C with ldm and stm (struct-vfp)"
+26,001cdbb0,FUN_001cdbb0,near_miss,9,"the game copies the floats with vldm and vstm, the C with ldm and stm (struct-vfp)"
+26,001f19f8,FUN_001f19f8,near_miss,13,"the game copies the floats with vldm and vstm, the C with ldm and stm (struct-vfp)"
+26,001c4f94,FUN_001c4f94,near_miss,9,"the game copies the floats with vldm and vstm, the C with ldm and stm (struct-vfp)"
+26,003c5c34,Collider_InitAndSetTris,near_miss,8,the game passes stack arguments through float registers (int-vfp)
+26,0041b978,Collider_InitAndSetJntSph,near_miss,8,the game passes stack arguments through float registers (int-vfp)
+26,0022053c,Actor_Spawn,near_miss,12,the game passes three stack arguments through float registers (int-vfp)
+26,00443fdc,FUN_00443fdc,near_miss,2,"the game compares the end frame with the current one, the C in the other order"
+26,00601c34,FUN_00601c34,near_miss,1,the game compares the animation with NULL and doesn't use the result
+26,005d15d0,FUN_005d15d0,near_miss,3,the game computes the address of the floats two instructions later than the C
+26,005a9b18,FUN_005a9b18,near_miss,10,the game computes the address of the last fields later than the C
+26,0061a958,FUN_0061a958,skipped,,compiler-made: a static initialiser for a global object
+26,00618fc8,FUN_00618fc8,skipped,,compiler-made: a static initialiser for a global object
+26,006199b8,FUN_006199b8,skipped,,compiler-made: a static initialiser for a global object
+26,0061afd4,FUN_0061afd4,skipped,,compiler-made: a static initialiser for a global object
+26,0061b710,FUN_0061b710,skipped,,compiler-made: a static initialiser for a global object
+26,0016e478,FUN_0016e478,skipped,,"data, not code: the row covers a table"

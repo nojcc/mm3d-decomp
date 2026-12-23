@@ -113,6 +113,7 @@ typedef struct UiAnimPlayer {
     /* 0x0B */ char unk_0B[0x1];
     /* 0x0C */ void* anim;  // UiAnimPlayer_Play's second argument
     /* 0x10 */ float frame; // UiAnimPlayer_SetFrame's
+    /* 0x14 */ float speed; // 1 from FUN_00179e40
 } UiAnimPlayer;
 
 // Joker.Main.Play.AActionIcon and BActionIcon.

@@ -5,12 +5,6 @@
  * counterpart. No assert string names the file, so the name is a placeholder. */
 #include "global.h"
 
-typedef struct Unk6A0158 {
-    /* 0x0 */ u32 unk_0;
-    /* 0x4 */ u32 unk_4;
-    /* 0x8 */ u32 unk_8;
-} Unk6A0158;
-
 typedef struct Unk229128 {
     /* 0x00 */ char unk_00[0x8];
     /* 0x08 */ u8 unk_08;
@@ -24,8 +18,6 @@ typedef struct Unk229128 {
 } Unk229128;
 
 extern "C" {
-
-extern Unk6A0158 D_006A0158;
 
 void FUN_0023d2ac(Unk229128* self, u8 arg1, s32 arg2, s32 arg3, s32 arg4, f32 arg5) {
     self->unk_20 = 2;

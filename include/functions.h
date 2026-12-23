@@ -1191,6 +1191,14 @@ struct Unk17BFA4Entry* FUN_0017bfa4(struct Unk17BFA4* self, u32 handle);
 void FUN_00130c10(struct Unk17BFA4Entry* self, f32 value);
 struct Unk30B8EC;
 void FUN_0056cba4(struct Unk30B8EC* self, struct PlayState* play);
+s32 FUN_004d1748(struct PlayState* play, s32 limbIndex, MtxF* mtx, struct Actor* thisx);
+struct Unk2F0150;
+s32 FUN_002f0150(struct PlayState* play, s32 limbIndex, MtxF* mtx, struct Unk2F0150* self);
+struct Unk30BDB8;
+void FUN_0056de74(struct Unk30BDB8* self, struct PlayState* play);
+void FUN_001c1184(struct Unk1C1184* self);
+struct Unk2FE044;
+void FUN_0055b558(struct Unk2FE044* self, struct PlayState* play);
 
 #ifdef __cplusplus
 }

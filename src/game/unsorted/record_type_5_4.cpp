@@ -4,11 +4,6 @@
  * argument at +9 and its next three at +0xC. Written from the game's code. */
 #include "global.h"
 
-typedef struct Unk232048Global {
-    /* 0x0 */ char unk_0[0x8];
-    /* 0x8 */ u8 unk_8;
-} Unk232048Global;
-
 typedef struct Unk232048 {
     /* 0x0 */ char unk_0[0x8];
     /* 0x8 */ u8 unk_8;
@@ -23,8 +18,6 @@ typedef struct Unk232048 {
 
 extern "C" {
 
-extern Unk232048Global D_006A0158;
-
 void FUN_00232048(Unk232048* self, u8 arg1, u32 a, u32 b, u32 c) {
     self->type = 5;
     self->unk_8 = D_006A0158.unk_8;
@@ -33,8 +26,6 @@ void FUN_00232048(Unk232048* self, u8 arg1, u32 a, u32 b, u32 c) {
     self->unk_10 = b;
     self->unk_14 = c;
 }
-
-extern Unk232048Global D_006A0158;
 
 void FUN_002320e0(Unk232048* self, u8 arg1, u32 a, u32 b, u32 c) {
     self->type = 4;

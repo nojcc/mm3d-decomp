@@ -13,6 +13,7 @@ void func_00179AE8(void* obj, s32 lane, const Color_RGBAf* color, s32 order); //
 
 // The object at vtable 0x63CD68, as far as Unk63A708 uses it. Its slots are not known.
 struct Unk63CD68 {
+    Unk63CD68(); // 0x603030
     virtual ~Unk63CD68();
 
     void FUN_00602800(); // Unk63A708 calls it when it builds, after FUN_00602890
@@ -20,7 +21,14 @@ struct Unk63CD68 {
     void FUN_00602a80(); // Unk63A708 calls it when it draws
     void FUN_00602ea8(); // Unk63A708 calls it when it closes, and its destructor does too
 
-    /* 0x04 */ char unk_04[0x18];
+    /* 0x04 */ s32 unk_04;
+    /* 0x08 */ s32 unk_08;
+    /* 0x0C */ u8 unk_0C;
+    /* 0x0D */ char unk_0D[0x3];
+    /* 0x10 */ f32 unk_10;
+    /* 0x14 */ u8 unk_14;
+    /* 0x15 */ char unk_15[0x3];
+    /* 0x18 */ s32 unk_18;
 };
 
 struct Unk63A708 : Unk63A054 {
