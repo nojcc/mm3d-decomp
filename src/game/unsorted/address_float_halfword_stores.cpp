@@ -9,7 +9,6 @@ void FUN_0046e618(void);
 void FUN_0047f6b8(void);
 void FUN_00481db4(void);
 void FUN_00491c80(void);
-void FUN_00528848(void);
 void FUN_005703dc(void);
 void ObjMure_CulledState(void);
 void ObjWturn_Idle(void);

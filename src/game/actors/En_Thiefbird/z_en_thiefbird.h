@@ -31,7 +31,8 @@ typedef struct EnThiefbird {
     /* 0x1F8 */ SkelAnime skelAnime;
     /* 0x284 */ char unk_284[0x6A0];
     /* 0x924 */ EnThiefbirdActionFunc actionFunc;
-    /* 0x928 */ char unk_928[0x2];
+    /* 0x928 */ u8 drawDmgEffType;
+    /* 0x929 */ char unk_929[0x1];
     /* 0x92A */ s16 unk_18E;
     /* 0x92C */ s16 unk_190;
     /* 0x92E */ s16 unk_192;
@@ -41,7 +42,8 @@ typedef struct EnThiefbird {
     /* 0x940 */ ColliderJntSph collider;
     /* 0x960 */ ColliderJntSphElement colliderElements[3];
     /* 0xA50 */ Vec3f bodyPartsPos[EN_THIEFBIRD_BODYPART_MAX];
-    /* 0xAD4 */ char unk_AD4[0xC];
+    /* 0xAD4 */ f32 drawDmgEffAlpha;
+    /* 0xAD8 */ char unk_AD8[0x8];
     /* 0xAE0 */ f32 unk_3E0;
     /* 0xAE4 */ struct EnItem00* unk_3EC; // mm's name, after its offset there
     /* 0xAE8 */ EnThiefbirdUnkStruct unk_3F0[6];

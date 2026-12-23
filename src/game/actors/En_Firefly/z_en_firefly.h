@@ -25,6 +25,8 @@ typedef struct EnFirefly {
     /* 0x76E */ s16 pitchTarget;
     /* 0x770 */ f32 maxAltitude;
     /* 0x774 */ f32 drawDmgEffAlpha;
+    /* 0x778 */ char unk_778[0x98];
+    /* 0x810 */ s16 unk_810; // the yaw it hangs at (FUN_0056ec70)
 } EnFirefly;
 
 void EnFirefly_SetupFlyIdle(EnFirefly* self);             // 0x2C307C

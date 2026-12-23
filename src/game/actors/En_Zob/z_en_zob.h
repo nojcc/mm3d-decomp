@@ -42,6 +42,7 @@ typedef struct EnZob {
     /* 0xB84 */ s16 cueId;
     /* 0xB86 */ s16 unk_312; // mm's name
     /* 0xB88 */ EnZobActionFunc actionFunc;
+    /* 0xB8C */ u8 unk_B8C; // FUN_00575780 sets it
 } EnZob;
 
 void func_80BA00BC(EnZob* self, PlayState* play); // 0x25A764

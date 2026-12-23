@@ -180,8 +180,6 @@ void FUN_004dfb34(Unk3D3484* self, PlayState* play) {
     SkelAnime_DrawOpa(&self->skelAnime, &self->actor.modelMtx, (void*)FUN_002f0150, FUN_002bca3c, &self->actor, 0);
 }
 
-void FUN_004d1784(void); // 0x4D1784
-
 void FUN_004e29b0(Unk3D3CB4* self, PlayState* play) {
     SkelAnime_DrawOpa(&self->skelAnime, &self->actor.modelMtx, (void*)FUN_004d1784, FUN_004c3180, &self->actor, 0);
 }

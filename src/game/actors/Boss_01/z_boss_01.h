@@ -22,7 +22,8 @@ typedef struct Boss01 {
     /* 0x0202 */ s16 timers[3];
     /* 0x0208 */ f32 animMorphFrames1;
     /* 0x020C */ f32 animMorphFrames2;
-    /* 0x0210 */ char unk_0210[0x5];
+    /* 0x0210 */ s16 unk_0210; // FUN_0055b618 sets it to 2
+    /* 0x0212 */ char unk_0212[0x3];
     /* 0x0215 */ u8 landedFromJump;
     /* 0x0216 */ char unk_0216[0x1];
     /* 0x0217 */ u8 lookAtPlayer;

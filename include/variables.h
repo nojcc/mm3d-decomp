@@ -259,6 +259,12 @@ extern s32 D_0066BBDC[];
 extern struct InitChainEntry D_0068A764[];
 extern s16 D_0068977E[];
 extern s32 D_0068979C[];
+extern struct InitChainEntry D_0065CD9C[];
+extern s16 D_0065E168;
+extern struct InitChainEntry D_0068BDC0[];
+extern struct InitChainEntry D_0065DAC0[];
+extern struct CollisionCheckInfoInit D_0065DA6C;
+extern struct ColliderCylinderInit D_0065DA74;
 #ifdef __cplusplus
 }
 #endif

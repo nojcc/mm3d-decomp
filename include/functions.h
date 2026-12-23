@@ -1375,6 +1375,28 @@ void FUN_0040fff4(void* arg0, s32 limbIndex, MtxF* mtx, struct Actor* thisx);
 void FUN_004131f0(void* arg0, s32 limbIndex, MtxF* mtx, struct Actor* thisx);
 struct ZARInfo* FUN_001e8010(s16 objectId, struct PlayState* play);
 void func_800BC620(Vec3f* pos, Vec3f* scale, u8 alpha, struct PlayState* play);
+s32 FUN_004d1784(struct PlayState* play, s32 limbIndex, MtxF* mtx, struct Actor* thisx);
+struct BgF40Switch;
+void FUN_0058da2c(struct BgF40Switch* self, struct PlayState* play);
+void FUN_00571060(char* self);
+s32 Actor_TrackNone(Vec3s* headRot, Vec3s* torsoRot);
+struct Unk4AEF90;
+void FUN_003e973c(struct Unk4AEF90* self, struct PlayState* play);
+struct Unk4B4AA0;
+void FUN_00555e70(struct Unk4B4AA0* self, struct PlayState* play);
+struct Unk4C3D18;
+void FUN_0028999c(struct Unk4C3D18* self, struct PlayState* play);
+struct Unk2A89D8;
+void FUN_002a89d8(struct Unk2A89D8* self, struct PlayState* play);
+struct Unk57BBE8;
+void FUN_00587078(struct Unk57BBE8* self, struct PlayState* play);
+void FUN_003d49ac(struct EnRd* self, struct PlayState* play);
+struct Unk4C8100;
+void FUN_00528848(struct Unk4C8100* self, struct PlayState* play);
+void FUN_003306a0(struct EnZos* self, struct PlayState* play);
+void FUN_00556fb8(struct EnThiefbird* self, struct PlayState* play);
+void EnFirefly_DisturbDiveAttack(struct EnFirefly* self, struct PlayState* play);
+void EnKitan_WaitForPrizeTextboxClosed(struct EnKitan* self, struct PlayState* play);
 
 #ifdef __cplusplus
 }

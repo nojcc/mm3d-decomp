@@ -463,7 +463,9 @@ typedef struct PlayState {
     /* 0xCE50 */ s32 unk_CE50; // where MM3D keeps EnFish2's file-level D_80B2B2EC
     /* 0xCE54 */ char unk_CE54[0x4];
     /* 0xCE58 */ struct Actor* unk_CE58; // where MM3D keeps EnFish2's file-level D_80B2B2F4
-    /* 0xCE5C */ char unk_CE5C[0x64];
+    /* 0xCE5C */ char unk_CE5C[0x5C];
+    /* 0xCEB8 */ u32 unk_CEB8; // the gameplayFrames when FUN_00473530 first set up its actor
+    /* 0xCEBC */ s32 unk_CEBC; // and whether it has
     /* 0xCEC0 */ s32 unk_CEC0; // where MM3D keeps EnBat's file-level sNumberAttacking, the bats diving at the player
     /* 0xCEC4 */ char unk_CEC4[0x17C];
     /* 0xD040 */ struct Actor*
@@ -485,7 +487,8 @@ typedef struct PlayState {
     /* 0xF028 */ s32 D_80C009F4; // where MM3D keeps EnBomjima's file-level D_80C009F4, the dazed Bomber's stage
     /* 0xF02C */ char unk_F02C[0x2C];
     /* 0xF058 */ s32 unk_F058; // where MM3D keeps ObjSkateblock's file-level D_80A22A10, the blocks the player is on
-    /* 0xF05C */ char unk_F05C[0x8];
+    /* 0xF05C */ s32 unk_F05C; // the next block's number in unk_F058, 0 to 31 (FUN_004aa088)
+    /* 0xF060 */ char unk_F060[0x4];
     /* 0xF064 */ s32 unk_F064; // where MM3D keeps EnBal's file-level sGetItemPending, a map is being given
     /* 0xF068 */ char unk_F068[0x14];
     /* 0xF07C */ s32 sCurrentRing; // where MM3D keeps EnTwig's file-level sCurrentRing, the ring to fly through
