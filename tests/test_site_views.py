@@ -12,15 +12,15 @@ sys.path.insert(0, os.path.join(ROOT, "tools", "site"))
 import callgraph  # noqa: E402
 import views  # noqa: E402
 
-import build as site  # noqa: E402
-
 
 @pytest.fixture(scope="module")
 def built(tmp_path_factory):
     out = str(tmp_path_factory.mktemp("site"))
-    with open(os.path.join(ROOT, site.REPORT)) as f:
+    with open(os.path.join(ROOT, "progress", "report.json")) as f:
         report = json.load(f)
-    point = dict(site.headline(report), commit="0" * 40, date="2026-01-01T00:00:00+00:00")
+    m = report["measures"]
+    point = dict(commit="0" * 40, date="2026-01-01T00:00:00+00:00", total_code=int(m["total_code"]))
+    point.update(matched_code=int(m["matched_code"]), matched_functions=m["matched_functions"])
     views.write(out, ROOT, [point], "owner/repo")
     open(os.path.join(out, "index.html"), "w").close()  # the project site's page, which the views link to
     return os.path.join(out, "views"), report
