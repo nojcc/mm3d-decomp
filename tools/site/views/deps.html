@@ -1,0 +1,15 @@
+<h1>File dependency map</h1>
+<p class="sub">One node per source file (an actor's folder counts as one file), or per group. Lines are calls between them, thicker for more calls. Code not in any file yet is grouped by category and 512 KB of addresses. Hover a node to see what it calls and what calls it.</p>
+<div class="card">
+ <div class="row">
+  <button id="mFiles" class="on">Files</button><button id="mGroups">Groups</button>
+  <label>Hide lines under <select id="thr"><option>1</option><option>3</option><option>10</option><option selected>30</option><option>100</option></select> calls</label>
+  <label><input type="checkbox" id="cross" checked> Only lines between different groups</label>
+ </div>
+ <div class="legend" id="legend"></div>
+</div>
+<div style="display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap">
+ <div class="card" style="flex:3;min-width:600px;position:relative"><canvas id="cv"></canvas></div>
+ <div class="card" style="flex:1;min-width:280px" id="side"><div class="note">Hover a node for its biggest dependencies.</div></div>
+</div>
+<div class="card"><div class="note" style="margin-bottom:8px">Calls from each group (row) into each group (column), counting each caller–callee pair once.</div><div id="mat" style="overflow:auto"></div></div>

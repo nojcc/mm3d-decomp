@@ -6,6 +6,8 @@ name: Site
 # committed progress/report.json, in one build, so the badges and the site always show the
 # same figures. The history
 # chart reads that file at each commit that changed it, hence the full checkout.
+# The code views (views/, tools/site/views.py) also read the tables in config/us/ and symbols/, so
+# each push redraws them.
 # Reads no game data and needs no compiler.
 
 on:

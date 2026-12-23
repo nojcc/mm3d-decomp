@@ -1,0 +1,7 @@
+<h1>The pyramid</h1>
+<p class="sub">Every function by call-graph height: 0 is a leaf that calls nothing, and each level up calls something one level below. Bars are split by status, by bytes of code on the left and by function count on the right.</p>
+<div class="card">
+ <div class="row"><label><input type="checkbox" id="rt"> Include runtime and SDK code</label><div class="legend" id="legend"></div></div>
+ <div style="display:flex;gap:24px;flex-wrap:wrap"><div style="flex:1;min-width:min(420px,100%)"><div class="note">Bytes of code</div><svg id="b" style="display:block;width:100%"></svg></div><div style="flex:1;min-width:min(420px,100%)"><div class="note">Functions</div><svg id="c" style="display:block;width:100%"></svg></div></div>
+</div>
+<div class="card"><details><summary>Table</summary><div id="tbl" style="margin-top:8px;overflow:auto"></div></details></div>

@@ -1,0 +1,7 @@
+<h1>Size vs callers</h1>
+<p class="sub">Every function: code bytes across, number of distinct callers up (both on log scales; functions called from nowhere directly sit on the bottom line). The untried game functions under 1 KB called from 10 or more places are ringed in white. Click a point to open it in the call graph explorer.</p>
+<div class="card">
+ <div class="row"><label><input type="checkbox" id="only"> Fade everything except the ringed functions</label><span id="toggles" class="legend"></span></div>
+ <canvas id="cv"></canvas>
+</div>
+<div class="card"><details><summary>The ringed functions (<span id="lcn"></span>)</summary><div id="lc" style="margin-top:8px;max-height:420px;overflow:auto"></div></details></div>

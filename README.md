@@ -155,7 +155,9 @@ tools/progress.sh
 The [project site](https://nojcc.github.io/mm3d-decomp/) and the progress badges above are
 built from this one file by [`tools/site/build.py`](./tools/site/build.py) (`pages.yml`, on every
 push to `main`), so they always agree with it and with each other. The site also charts the
-report's history and lists every function with its status.
+report's history and lists every function with its status, and its
+[code views](https://nojcc.github.io/mm3d-decomp/views/) draw the call graph and the code that is left
+([`tools/site/views.py`](./tools/site/views.py)).
 
 On every push to `main`, [`progress.yml`](./.github/workflows/progress.yml) also uploads the report
 as the `us_report` artifact, the form [decomp.fun](https://decomp.fun) reads.

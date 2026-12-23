@@ -2,6 +2,13 @@
 
 Shared by tools/runtime_library.py and tools/progress_categories.py.
 
+    python3 tools/callgraph.py          # write config/us/call_graph.csv
+    python3 tools/callgraph.py --check  # is it current?
+
+config/us/call_graph.csv is the graph of direct calls, addresses only, for what runs without the game's code
+(tools/site/views.py): each function that calls another, and the functions it calls, branches to or reaches
+through a veneer. tools/progress.sh rewrites it. Exit codes: 0 pass, 1 stale, 77 no orig/us/code.bin.
+
 A function's references are every way code or data gets to its entry:
 
   call       ARM BL/BLX, Thumb BL/BLX
@@ -24,11 +31,14 @@ import collections
 import csv
 import os
 import struct
+import sys
 
 import arm_scan
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = 0x100000
+CODE = os.path.join(ROOT, "orig", "us", "code.bin")
+GRAPH = os.path.join(ROOT, "config", "us", "call_graph.csv")
 
 
 def load_table():
@@ -187,3 +197,50 @@ def closure(table, refs, data, seeds, barrier=(), untrusted=(), glue=()):
             cats[f] = "runtime" if thumb[f] or all(cats[s] == "runtime" for s in srcs) else "sdk"
             changed = True
     return cats
+
+
+def direct_calls(refs):
+    """{function: the functions it calls, branches to or reaches through a veneer}, from references()."""
+    calls = collections.defaultdict(set)
+    for target, sources in refs.items():
+        for source, kind in sources:
+            if kind in ("call", "branch", "veneer") and source != target:
+                calls[source].add(target)
+    return calls
+
+
+def render(calls):
+    rows = ["%08x,%s" % (a, " ".join("%08x" % t for t in sorted(calls[a]))) for a in sorted(calls)]
+    return "\n".join(["address,calls"] + rows) + "\n"
+
+
+def load_calls(path=GRAPH):
+    """{function: [functions it calls]} from config/us/call_graph.csv."""
+    with open(path) as f:
+        return {int(r["address"], 16): [int(t, 16) for t in r["calls"].split()] for r in csv.DictReader(f)}
+
+
+def main(argv):
+    if not os.path.exists(CODE):
+        print("callgraph: no orig/us/code.bin")
+        return 77
+    with open(CODE, "rb") as f:
+        refs, _data = references(f.read(), load_table())
+    text = render(direct_calls(refs))
+    old = None
+    if os.path.exists(GRAPH):
+        with open(GRAPH) as f:
+            old = f.read()
+    if "--check" in argv:
+        if text != old:
+            print("callgraph: config/us/call_graph.csv is stale; run python3 tools/callgraph.py")
+            return 1
+    elif text != old:
+        with open(GRAPH, "w") as f:
+            f.write(text)
+    print("callgraph: %d functions make direct calls" % (text.count("\n") - 1))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

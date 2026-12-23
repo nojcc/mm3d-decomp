@@ -337,7 +337,7 @@ tools/docker-build.sh python3 tools/check.py --fix --quick  # format C and Pytho
 | `matched` | every function matched at the last commit (`config/us/matched.csv`) is still placed by the build; any that is lost is named, with its file (needs your `code.bin`) |
 | `game-bytes` | no file in the project, added or not, holds bytes of your `code.bin` |
 | `locations` | the source-location symbols, the code layout, the runtime-library page and the progress categories are current (needs your `code.bin`) |
-| `report-fresh` | the committed progress report is what `tools/progress.sh` makes |
+| `report-fresh` | the committed progress report and call graph (`config/us/call_graph.csv`) are what `tools/progress.sh` makes |
 
 **The git hooks** (`sh tools/install_hooks.sh`) run the formatting and lint checks before each
 commit and every check before each push. Before each commit the hook also compares the latest

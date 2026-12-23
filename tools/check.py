@@ -37,8 +37,8 @@ Checks, in order:
                 layout and runtime-library pages and the progress categories are current; and, where
                 the Ghidra export is present, gen_functions.py --check: config/us/functions.csv is
                 what the generator writes (needs your code.bin)
-  report-fresh  tools/progress.sh regenerates the report; it and config/us/matched.csv must equal the
-                committed ones, and its matched code must be exactly the placed C functions'
+  report-fresh  tools/progress.sh regenerates the report and config/us/call_graph.csv; they and
+                config/us/matched.csv must equal the committed ones, and its matched code must be exactly the placed C functions'
                 (code_progress.py)
 
 The tools are pinned in docker/requirements.txt, and their versions are checked: a
@@ -259,12 +259,12 @@ def report_fresh(fix):
     have_game()
     run(["sh", "tools/progress.sh"])
     run([sys.executable, "tools/checks/matched_kept.py", "--write"])
-    fresh = ["progress/report.json", "objdiff.json", "config/us/matched.csv"]
+    fresh = ["progress/report.json", "objdiff.json", "config/us/matched.csv", "config/us/call_graph.csv"]
     r = subprocess.run(["git", "diff", "--quiet", "--", *fresh], cwd=ROOT)
     if r.returncode != 0:
         raise Fail(
-            "tools/progress.sh changed progress/report.json, objdiff.json or config/us/matched.csv: the "
-            "committed files are stale. Commit the regenerated files."
+            "tools/progress.sh changed one of %s: the committed files are stale. Commit the regenerated files."
+            % ", ".join(fresh)
         )
     return "the committed report is current; " + run([sys.executable, "tools/checks/code_progress.py"]).splitlines()[-1]
 

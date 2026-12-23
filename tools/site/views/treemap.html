@@ -1,0 +1,12 @@
+<h1>Where the remaining work is</h1>
+<p class="sub">Every function not matched yet, sized by its bytes of code, grouped by where it lives and by its call-graph layer (0 is a leaf; higher layers call longer chains of other functions).</p>
+<div class="card">
+ <div class="row">
+  <label>Nest by <select id="nest"><option value="gl">group, then layer</option><option value="lg">layer, then group</option></select></label>
+  <label>Colour by <select id="col"><option value="layer">layer</option><option value="status">status</option></select></label>
+  <span class="note" id="total"></span>
+ </div>
+ <div class="legend" id="legend"></div>
+</div>
+<div class="card"><canvas id="cv"></canvas><canvas id="ov" style="position:absolute;pointer-events:none"></canvas></div>
+<div class="card"><details><summary>Table</summary><div id="tbl" style="margin-top:8px;overflow:auto"></div></details></div>

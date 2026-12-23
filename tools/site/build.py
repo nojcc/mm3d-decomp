@@ -21,6 +21,7 @@ Writes:
   badges/code.json     shields.io endpoint badges (https://shields.io/badges/endpoint-badge):
   badges/functions.json  the code decompiled, and functions matched out of all of them
   style.css, site.js, functions.js
+  views/               the code views: the call graph and the remaining work, drawn (tools/site/views.py)
 
 Reads no game data and needs nothing outside the standard library.
 """
@@ -33,6 +34,8 @@ import os
 import shutil
 import subprocess
 import sys
+
+import views
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -118,6 +121,11 @@ def history(root):
             continue
         points.append(dict(commit=sha, date=date, subject=subject, **h))
     return points
+
+
+def head_commit(root):
+    r = subprocess.run(["git", "rev-parse", "HEAD"], cwd=root, capture_output=True, text=True)
+    return r.stdout.strip() or None
 
 
 def load_rows(root):
@@ -320,7 +328,7 @@ def badges(h):
 
 
 def page(title, body, repo, active, scripts=()):
-    nav = [("index.html", "Progress"), ("functions.html", "Functions")]
+    nav = [("index.html", "Progress"), ("functions.html", "Functions"), ("views/index.html", "Code views")]
     links = "".join(
         '<a href="%s"%s>%s</a>' % (href, ' aria-current="page"' if href == active else "", label) for href, label in nav
     )
@@ -619,6 +627,7 @@ def build(out, root=ROOT, repo=None):
     rows = load_rows(root)
     funcs = functions(report, rows, load_names(root), load_symbols(root))
     points = history(root)
+    committed = list(points)
     if not points or points[-1]["matched_code"] != h["matched_code"]:
         # an uncommitted report: show it as the latest point
         points.append(dict(commit="HEAD", date="(uncommitted)", subject="working tree", **h))
@@ -685,6 +694,7 @@ def build(out, root=ROOT, repo=None):
     for name, b in badges(h).items():
         write(name, json.dumps(b, indent=1))
     write(".nojekyll", "")
+    views.write(out, root, committed, repo, head_commit(root))
     return h, funcs
 
 
