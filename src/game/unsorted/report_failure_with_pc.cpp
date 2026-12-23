@@ -12,29 +12,29 @@ static inline void FatalIfFailed(Result result, u32 pc) {
 
 extern "C" {
 
-void FUN_0013024c(void) {
+void APT_ReplySleepNotificationComplete_Locked(void) {
     FUN_0013f6f4();
-    FatalIfFailed(FUN_0013fc8c(FUN_0013f458()), __current_pc());
+    FatalIfFailed(APT_ReplySleepNotificationComplete(FUN_0013f458()), __current_pc());
     FUN_0013f74c();
 }
 
-void FUN_0013f728(void) {
+void APT_NotifyToWait_Locked(void) {
     FUN_0013f6f4();
-    FatalIfFailed(FUN_0013f954(FUN_0013f458()), __current_pc());
+    FatalIfFailed(APT_NotifyToWait(FUN_0013f458()), __current_pc());
     FUN_0013f74c();
 }
 
-void FUN_0013f85c(void* arg0) {
+void APT_ReplySleepQuery_Locked(void* arg0) {
     FUN_0013f6f4();
-    FatalIfFailed(FUN_0013fb20(FUN_0013f458(), arg0), __current_pc());
+    FatalIfFailed(APT_ReplySleepQuery(FUN_0013f458(), arg0), __current_pc());
     FUN_0013f74c();
 }
 
-s8 FUN_005d03e4(s32 arg0) {
+s8 APT_IsRegistered_Locked(s32 arg0) {
     s8 out;
 
     FUN_0013f6f4();
-    FatalIfFailed(FUN_001549d4(arg0, &out), __current_pc());
+    FatalIfFailed(APT_IsRegistered(arg0, &out), __current_pc());
     FUN_0013f74c();
     return out;
 }

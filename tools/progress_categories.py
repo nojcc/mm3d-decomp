@@ -127,8 +127,21 @@ LIBRARY_OPERATORS = ("_Znw", "_Zna", "_Zdl", "_Zda")
 AUTO_NAME = re.compile(r"^FUN_[0-9a-f]{8}$")
 
 
+# Names from libctru (docs/sdk.md, "Service commands and system calls"): system calls, service commands by their
+# service, and the functions that open, close or submit to a service.
+LIBCTRU_NAME = re.compile(
+    r"^(svc[A-Z]|srv[A-Z]|gsp[A-Z]|(cfgu|dsp|hid|ndmu|ptmu|y2r)(Init|Exit)|threadCreate$"
+    r"|(APT|CAMU|CFGU|DSP|ERRF|FSFILE|FSUSER|GSPGPU|GX|HIDUSER|NDMU|PTMU|Y2RU)_"
+    r"|(LightEvent|LightLock|LightSemaphore|RecursiveLock)_)"
+)
+
+
 def is_sdk_name(name, mangled=""):
-    return name.startswith(("nn", *SDK_CLASSES)) or mangled.startswith(("_ZN2nn", *SDK_MANGLED))
+    return bool(
+        LIBCTRU_NAME.match(name)
+        or name.startswith(("nn", *SDK_CLASSES))
+        or mangled.startswith(("_ZN2nn", *SDK_MANGLED))
+    )
 
 
 def game_functions():
@@ -136,7 +149,7 @@ def game_functions():
     (config/us/source_attribution.csv), or named in symbols/functions.csv with a name that is
     not the SDK's and not a library operator (every matched C function is named). A FUN_<address> row for a function
     that is not matched (config/us/matched.csv) says nothing: it is there so that placed code can call it, and an SDK
-    or library routine placed code calls is still theirs. The SDK's inline functions (svc
+    or library routine placed code calls is still theirs. Nor does one whose candidate name is libctru's. The SDK's inline functions (svc
     SleepThread, svc GetSystemTick, the TLS read) compile into game code, so a marker alone
     does not make a function the SDK's: these are never seeds and never join."""
     out = set()
@@ -148,6 +161,7 @@ def game_functions():
         r["vaddr"]
         for r in symbols.load()
         if not is_sdk_name(r["name"], r["mangled"])
+        and not LIBCTRU_NAME.match(r["candidate"])
         and not r["mangled"].startswith(LIBRARY_OPERATORS)
         and (r["vaddr"] in matched or not AUTO_NAME.match(r["name"]))
     }

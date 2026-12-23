@@ -19,7 +19,7 @@ void FUN_0017adcc(char* arg);
 void FUN_005cfdf0(char* arg);
 
 void FUN_001514c4(void) {
-    FUN_0013d418((u32*)&D_006A4080);
+    y2rExit((u32*)&D_006A4080);
 }
 
 void FUN_00151f50(void* address, s32 value) {
@@ -51,7 +51,7 @@ void FUN_00162ef0(void) {
 }
 
 void FUN_005d0e28(void) {
-    FUN_005d03e4(0x408);
+    APT_IsRegistered_Locked(0x408);
 }
 
 void FUN_005fcf80(void) {

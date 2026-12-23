@@ -1,5 +1,6 @@
 """symbols: symbols/functions.csv's mangled column, and the demangler the checks use."""
 
+import progress_categories
 import pytest
 
 import symbols
@@ -33,3 +34,21 @@ def test_the_committed_mangled_names_demangle():
     for r in symbols.load():
         if r["mangled"]:
             assert symbols.demangle(r["mangled"]), r
+
+
+@pytest.mark.parametrize(
+    "name,sdk",
+    [
+        ("svcCreateThread", True),
+        ("srvGetServiceHandle", True),
+        ("APT_SendParameter", True),
+        ("LightEvent_Signal", True),
+        ("threadCreate", True),
+        ("nngxRunCmdlist", True),
+        ("FUN_00192c40", False),
+        ("Actor_UpdateAll", False),
+        ("Camera_Init", False),
+    ],
+)
+def test_sdk_names_are_told_from_the_games(name, sdk):
+    assert progress_categories.is_sdk_name(name) == sdk

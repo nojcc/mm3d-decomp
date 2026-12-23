@@ -7,7 +7,8 @@ symbols/functions.csv has five columns:
   mangled   for a C++ function, the symbol armcc gives it (_ZN14AnimPlayerList6UpdateEv);
             empty for a function compiled with C linkage
   candidate           for a FUN_<address> whose code matches a zeldaret function too ambiguous to
-                      name it by (tools/checks/name_evidence.py), that function's name
+                      name it by (tools/checks/name_evidence.py), that function's name; or libctru's
+                      name for an SDK function (docs/sdk.md)
   candidate_evidence  why it is a candidate and what evidence is missing
 
 A function's *symbol* is its mangled name if it has one, else its name: that is what compiled
@@ -26,12 +27,18 @@ FUNCTIONS = os.path.join(ROOT, "symbols", "functions.csv")
 
 
 def load(path=FUNCTIONS):
-    """[{vaddr, name, mangled}] in file order; missing file: []."""
+    """[{vaddr, name, mangled, candidate}] in file order; missing file: []."""
     if not os.path.exists(path):
         return []
     with open(path) as f:
         return [
-            dict(vaddr=int(r["vaddr"], 16), name=r["name"], mangled=r.get("mangled") or "") for r in csv.DictReader(f)
+            dict(
+                vaddr=int(r["vaddr"], 16),
+                name=r["name"],
+                mangled=r.get("mangled") or "",
+                candidate=r.get("candidate") or "",
+            )
+            for r in csv.DictReader(f)
         ]
 
 

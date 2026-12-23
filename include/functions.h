@@ -730,7 +730,7 @@ s32 Math3D_PointInSquare2D(f32 upperLeftX, f32 lowerRightX, f32 upperLeftY, f32 
 void Environment_StopTime(void);                                                                            // 0x2EDA6C
 void FUN_004de8a4(s16 camId);                                                                               // 0x4DE8A4
 void Lib_Vec3f_TranslateAndRotateY(Vec3f* translation, s16 rotAngle, Vec3f* src, Vec3f* dst);               // 0x22AF68
-u8 FUN_00151bac(void); // 0x151BAC: a system byte (0x1622B0)
+u8 CFGU_SecureInfoGetRegion_ByValue(void); // 0x151BAC: a system byte (0x1622B0)
 void Play_FillScreen(struct PlayState* play, s16 fillScreenOn, u8 red, u8 green, u8 blue, u8 alpha); // 0x486C38
 void FUN_0020a72c(struct Player* player, s32 modelGroup); // 0x20A72C: MM3D's Player_SetModels
 void FUN_001f0738(MtxF* mtx, Vec3f pos,
@@ -1401,37 +1401,37 @@ void FUN_003306a0(struct EnZos* self, struct PlayState* play);
 void FUN_00556fb8(struct EnThiefbird* self, struct PlayState* play);
 void EnFirefly_DisturbDiveAttack(struct EnFirefly* self, struct PlayState* play);
 void EnKitan_WaitForPrizeTextboxClosed(struct EnKitan* self, struct PlayState* play);
-s32 FUN_0017ad80();
-s32 FUN_0017b2d8();
-s32 FUN_0017b314(u32 handle, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-s32 FUN_0017b370(u32 handle, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-s32 FUN_0017b3cc(u32 handle, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-s32 FUN_0017b428(u32 handle, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-s32 FUN_0017b484();
-s32 FUN_0017b4c0();
-s32 FUN_0017b4fc();
-s32 FUN_0017b52c();
-s32 FUN_0017b598(s8* out);
-s32 FUN_0017b5d4();
-s32 FUN_0017b610();
-s32 FUN_0017b64c(u32* out);
-s32 FUN_0017b688();
-s32 FUN_0017b6c4();
-s32 FUN_0017b700();
+s32 PTMU_GetStepHistory();
+s32 Y2RU_SetRotation();
+s32 Y2RU_SetSendingU(u32 handle, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+s32 Y2RU_SetSendingV(u32 handle, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+s32 Y2RU_SetSendingY(u32 handle, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+s32 Y2RU_SetReceiving(u32 handle, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+s32 Y2RU_SetInputLines();
+s32 Y2RU_SetInputFormat();
+s32 Y2RU_StopConversion();
+s32 Y2RU_SetOutputFormat();
+s32 Y2RU_IsBusyConversion(s8* out);
+s32 Y2RU_SetBlockAlignment();
+s32 Y2RU_SetInputLineWidth();
+s32 Y2RU_GetTransferEndEvent(u32* out);
+s32 Y2RU_SetStandardCoefficient();
+s32 Y2RU_SetTransferEndInterrupt();
+s32 Y2RU_SetAlpha();
 void FUN_0013caf0(s32 result, u32 pc);
 void FUN_0013f6f4(void);
 u32 FUN_0013f458(void);
 void FUN_0013f74c(void);
-s32 FUN_0013fc8c(u32);
-s32 FUN_0013fb20(u32, void*);
-s32 FUN_0013f954(u32);
-s32 FUN_001549d4(s32, s8* out);
-s8 FUN_005d03e4(s32 arg0);
-s32 FUN_0012dc84(void* out, u32 size, u32 id);
+s32 APT_ReplySleepNotificationComplete(u32);
+s32 APT_ReplySleepQuery(u32, void*);
+s32 APT_NotifyToWait(u32);
+s32 APT_IsRegistered(s32, s8* out);
+s8 APT_IsRegistered_Locked(s32 arg0);
+s32 CFGU_GetConfigInfoBlk2(void* out, u32 size, u32 id);
 s32 FUN_005d07fc(s32);
 s32 FUN_001300d8(s32, s32);
-void FUN_0012ec88(void);
-void FUN_0013d418(u32* handle);
+void Y2RU_DriverFinalize(void);
+void y2rExit(u32* handle);
 void FUN_001622ec(void); // 0x1622EC
 struct Unk5DFEB0;
 void FUN_002041d8(void* model);                                 // 0x2041D8

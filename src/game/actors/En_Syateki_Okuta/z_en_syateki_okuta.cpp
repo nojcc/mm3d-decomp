@@ -13,12 +13,11 @@
  * The file's data is MM3D's: sCylinderInit's dims are floats, and sAnimationInfo names the animations by index.
  * EnSyatekiOkuta_Init (NON_MATCHING) builds the skeleton from the object's archive (Actor_GetObjectZARInfo,
  * ZARInfo_GetCMBByIndex and FUN_0046bf14) where mm calls SkelAnime_Init, then makes the circle and cross models
- * (FUN_001f4fec; models 5 and 6 with material animations 3 and 4 when FUN_00151bac returns 1 or 2, else 3 and 4
- * with 1 and 2) and starts each model's material animation through its AnimPlayer (at the model's +0x98) at speed
- * 1 with no loop; it inlines EnSyatekiOkuta_SetupAttachToShootingGalleryMan. EnSyatekiOkuta_Destroy frees the two
- * models (FUN_004d196c) and the skeleton (FUN_001fd148); Collider_DestroyCylinder is a one-instruction function
- * the linker put in place.
- * EnSyatekiOkuta_AttachToShootingGalleryMan inlines the static EnSyatekiOkuta_SetupDoNothing.
+ * (FUN_001f4fec; models 5 and 6 with material animations 3 and 4 when CFGU_SecureInfoGetRegion_ByValue returns 1 or 2,
+ * else 3 and 4 with 1 and 2) and starts each model's material animation through its AnimPlayer (at the model's +0x98)
+ * at speed 1 with no loop; it inlines EnSyatekiOkuta_SetupAttachToShootingGalleryMan. EnSyatekiOkuta_Destroy frees the
+ * two models (FUN_004d196c) and the skeleton (FUN_001fd148); Collider_DestroyCylinder is a one-instruction function the
+ * linker put in place. EnSyatekiOkuta_AttachToShootingGalleryMan inlines the static EnSyatekiOkuta_SetupDoNothing.
  * EnSyatekiOkuta_Die: sBubbleAccel is built on first use (a function-local static behind C++'s guard) where mm has
  * constant data; the frame checks are FUN_004cfac0's; the death timer's thresholds are 5, 9 and 17 (mm's 3, 6 and
  * 11, times 1.5) and each scale step reads the timer times 2/3 (mm's 20 frames a second), past one more frame of
@@ -88,7 +87,7 @@ void EnSyatekiOkuta_Init(Actor* thisx, PlayState* play) {
     zarInfo = Actor_GetObjectZARInfo(&self->actor, play);
     FUN_0046bf14(zarInfo, play, &self->skelAnime, ZARInfo_GetCMBByIndex(zarInfo, 0, 1), self->actor.unk_17C,
                  SG_OCTO_ANIM_APPEAR, self->jointTable, self->morphTable, OCTOROK_LIMB_MAX);
-    if ((FUN_00151bac() == 2) || (FUN_00151bac() == 1)) {
+    if ((CFGU_SecureInfoGetRegion_ByValue() == 2) || (CFGU_SecureInfoGetRegion_ByValue() == 1)) {
         circleModel = 5;
         crossModel = 6;
         circleAnim = 3;

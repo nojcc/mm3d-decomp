@@ -8,9 +8,9 @@ __svc(0x23) s32 Unk13D418_CloseHandle(u32 handle);
 
 extern "C" {
 
-void FUN_0013d418(u32* handle) {
+void y2rExit(u32* handle) {
     if (D_006A407D) {
-        FUN_0012ec88();
+        Y2RU_DriverFinalize();
         if (Result(Unk13D418_CloseHandle(*handle)).IsFailure()) {
             FUN_001622ec();
         }
@@ -18,7 +18,7 @@ void FUN_0013d418(u32* handle) {
     }
 }
 
-s32 FUN_00162874(void) {
+s32 ptmuExit(void) {
     if (D_006B08A8 != 0) {
         Result result(Unk13D418_CloseHandle(D_006B08A8));
 

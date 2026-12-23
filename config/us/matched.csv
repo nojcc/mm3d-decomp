@@ -191,7 +191,7 @@ address,name,unit
 0012ff98,FUN_0012ff98,src/game/unsorted/global_byte_loads
 001300b4,FUN_001300b4,src/game/unsorted/global_byte_loads
 001300c4,FUN_001300c4,src/game/unsorted/global_byte_loads
-0013024c,FUN_0013024c,src/game/unsorted/report_failure_with_pc
+0013024c,APT_ReplySleepNotificationComplete_Locked,src/game/unsorted/report_failure_with_pc
 001303c0,FUN_001303c0,src/game/unsorted/global_signed_byte_loads
 00130a20,FUN_00130a20,src/game/unsorted/field_stores
 00130a2c,FUN_00130a2c,src/game/unsorted/call_return_self
@@ -271,13 +271,13 @@ address,name,unit
 0013c17c,FUN_0013c17c,src/game/grezzo/class_0063acdc
 0013c6ac,FUN_0013c6ac,src/game/unsorted/os_critical_section
 0013c774,FUN_0013c774,src/game/unsorted/swapped_arg_calls
-0013c784,FUN_0013c784,src/game/unsorted/byte_of_block_a0002
+0013c784,CFGU_GetSystemLanguage,src/game/unsorted/byte_of_block_a0002
 0013cb38,FUN_0013cb38,src/game/unsorted/call_114458_or_error
 0013ce48,FUN_0013ce48,src/game/unsorted/s16_clamps
 0013d300,FUN_0013d300,src/game/unsorted/locked_161fa4
 0013d3f8,FUN_0013d3f8,src/game/unsorted/swapped_arg_calls
 0013d408,FUN_0013d408,src/game/unsorted/swapped_arg_calls
-0013d418,FUN_0013d418,src/game/unsorted/close_handle_or_fail
+0013d418,y2rExit,src/game/unsorted/close_handle_or_fail
 0013ecc8,FUN_0013ecc8,src/game/unsorted/clear_b10
 0013ef14,FUN_0013ef14,src/game/unsorted/virtual_to_physical
 0013ef4c,FUN_0013ef4c,src/game/unsorted/service_request_guarded
@@ -289,8 +289,8 @@ address,name,unit
 0013f448,FUN_0013f448,src/game/unsorted/global_byte_loads
 0013f458,FUN_0013f458,src/game/unsorted/global_word_loads
 0013f668,FUN_0013f668,src/game/unsorted/global_byte_loads
-0013f728,FUN_0013f728,src/game/unsorted/report_failure_with_pc
-0013f85c,FUN_0013f85c,src/game/unsorted/report_failure_with_pc
+0013f728,APT_NotifyToWait_Locked,src/game/unsorted/report_failure_with_pc
+0013f85c,APT_ReplySleepQuery_Locked,src/game/unsorted/report_failure_with_pc
 00140328,FUN_00140328,src/game/unsorted/global_byte_loads
 00140448,Unk63B464_Ctor,src/game/grezzo/class_0063b464
 00140640,FUN_00140640,src/game/unsorted/global_word_loads
@@ -471,7 +471,7 @@ address,name,unit
 00162294,FUN_00162294,src/game/unsorted/fatal_on_failure
 0016239c,FUN_0016239c,src/game/unsorted/run_and_clear_18
 00162550,FUN_00162550,src/game/unsorted/unk_6b0840_class
-00162874,FUN_00162874,src/game/unsorted/close_handle_or_fail
+00162874,ptmuExit,src/game/unsorted/close_handle_or_fail
 001628b0,FUN_001628b0,src/game/unsorted/first_limits_60_4000
 0016296c,FUN_0016296c,src/game/unsorted/call_1b4654_7c1704
 00162984,FUN_00162984,src/game/unsorted/address_tails
@@ -480,7 +480,7 @@ address,name,unit
 00162ee4,FUN_00162ee4,src/game/unsorted/address_tails
 00162ef0,FUN_00162ef0,src/game/unsorted/address_tails
 00163420,FUN_00163420,src/game/unsorted/record_250_04_05
-0016356c,FUN_0016356c,src/game/unsorted/service_request_0016356c
+0016356c,srvGetServiceHandle,src/game/unsorted/service_request_0016356c
 001635a0,FUN_001635a0,src/game/unsorted/fatal_on_failure
 001635bc,FUN_001635bc,src/game/unsorted/fatal_on_failure
 001635f8,FUN_001635f8,src/game/unsorted/fatal_on_failure
@@ -490,10 +490,10 @@ address,name,unit
 001636c8,FUN_001636c8,src/game/unsorted/fatal_on_failure
 001636e4,FUN_001636e4,src/game/unsorted/fatal_on_failure
 00163700,FUN_00163700,src/game/unsorted/fatal_on_failure
-00163744,FUN_00163744,src/game/unsorted/fatal_on_failure
+00163744,Y2RU_IsBusyConversion_ByValue,src/game/unsorted/fatal_on_failure
 00163760,FUN_00163760,src/game/unsorted/fatal_on_failure
 0016377c,FUN_0016377c,src/game/unsorted/fatal_on_failure
-00163798,FUN_00163798,src/game/unsorted/fatal_on_failure
+00163798,Y2RU_GetTransferEndEvent_ToEvent,src/game/unsorted/fatal_on_failure
 001637d8,FUN_001637d8,src/game/unsorted/fatal_on_failure
 001637f4,FUN_001637f4,src/game/unsorted/fatal_on_failure
 00163810,FUN_00163810,src/game/unsorted/fatal_on_failure
@@ -5233,7 +5233,7 @@ address,name,unit
 005c77fc,FUN_005c77fc,src/game/unsorted/empty_and_const
 005d0394,FUN_005d0394,src/game/unsorted/empty_and_const
 005d0398,FUN_005d0398,src/game/unsorted/global_6a3e14_word_pairs
-005d03e4,FUN_005d03e4,src/game/unsorted/report_failure_with_pc
+005d03e4,APT_IsRegistered_Locked,src/game/unsorted/report_failure_with_pc
 005d0548,FUN_005d0548,src/game/unsorted/copy_two_by_four_blocks
 005d0b10,FUN_005d0b10,src/game/unsorted/pass_args_plus_one
 005d0cfc,FUN_005d0cfc,src/game/unsorted/record_clear_5d0cfc

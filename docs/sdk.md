@@ -50,13 +50,13 @@ python3 tools/progress_categories.py --stats
 
 | Set | Functions | Code bytes |
 |---|---|---|
-| contain an `svc` or read the TLS register (`mrc p15, 0, rX, c13, c0, 3`) | 262 | 60,500 |
-| of them, the game's own (below) | 21 | 24,152 |
-| of them, only system calls the SDK's inline wrappers make | 91 | 25,676 |
-| of them, a strong marker | 150 | 10,672 |
-| named as the SDK's | 11 | 4,800 |
-| **seeds** (strong markers and named) | **161** | **15,472** |
-| **`sdk` category** (the seeds and the closure) | **176** | **18,220** |
+| contain an `svc` or read the TLS register (`mrc p15, 0, rX, c13, c0, 3`) | 262 | 59,256 |
+| of them, the game's own (below) | 68 | 39,316 |
+| of them, only system calls the SDK's inline wrappers make | 50 | 11,112 |
+| of them, a strong marker | 144 | 8,828 |
+| named as the SDK's | 176 | 15,580 |
+| **seeds** (strong markers and named) | **210** | **17,712** |
+| **`sdk` category** (the seeds and the closure) | **218** | **19,752** |
 
 **The marker alone is not proof.** The first version of this page counted all 262 as SDK. But
 the SDK's header-inline wrappers compile system calls into the game's own code: `Game_Loop` and
@@ -66,19 +66,19 @@ the SDK's header-inline wrappers compile system calls into the game's own code: 
 - **The game's own** functions are never SDK: those a location string anchors to a game source
   file, those the project names (except the SDK's names, below), and every function whose code
   reaches one of them (calls, branches to, takes the address of), transitively, since the SDK
-  does not call the game. 21 of the 262 are such.
+  does not call the game. 68 of the 262 are such.
 - **Inline system calls** (SleepThread 0x0A, ReleaseMutex 0x14, SignalEvent 0x18, ClearEvent
-  0x19, CloseHandle 0x23, WaitSynchronization1 0x24, GetSystemTick 0x28) do not make a seed. The
-  21 game functions use these and no others.
+  0x19, CloseHandle 0x23, WaitSynchronization1 0x24, GetSystemTick 0x28) do not make a seed. 62
+  of the 68 use these and no others.
 - **Strong markers** do: any other system call, or the TLS read (an IPC request, `svc 0x32`,
   builds its command in the thread-local buffer; 122 functions have both).
 - **Named** SDK functions are seeds whoever calls them: an `nn` C name (`nngxRunCmdlist`), a
   method of an `nn::hid` class the project names functions after (`GyroscopeReader_*`,
   `TouchPanelReader_*`, [`motion.md`](./motion.md), [`ui.md`](./ui.md)), a mangled `nn::` name,
-  or a function that loads a string naming `nn::` (none in USA 1.1).
+  one of libctru's names (below), or a function that loads a string naming `nn::` (none in USA 1.1).
 
 From the seeds, the closure ([`runtime_library.md`](./runtime_library.md), "How each function is
-classified") adds the functions only SDK or runtime code reaches: 15, among them the HID ring
+classified") adds the functions only SDK or runtime code reaches: 8, among them the HID ring
 buffer readers (`0x1306DC` takes up to 32 gyroscope samples, `0x130568` up to 7 touch samples)
 and the gyroscope's calibration and matrix code.
 
@@ -94,7 +94,7 @@ Spot check of 10 added functions, picked at random (seed 5) and read in the disa
 | `0x12EA1C` | `GyroscopeReader_ReadLocal` | scales 16-bit samples to floats | yes |
 | `0x130568` | `TouchPanelReader_ReadLatest` | reads up to 7 entries of a shared-memory ring | yes |
 | `0x1306DC` | `GyroscopeReader_ReadLocal` | the same for up to 32 entries | yes |
-| `0x13C578` | an SDK seed | atomic decrement-if-positive (`ldrex`/`strex`): a semaphore's try-acquire | yes |
+| `0x13C578` | an SDK seed | takes a lock without waiting (`ldrex`/`strex`): negates a positive lock word | yes |
 | `0x13CF28` | `0x12E958` only | subtracts the calibration offsets from a 3-axis sample | yes |
 
 An earlier version of the closure failed this check, and the rules above are what fixed it:
@@ -102,6 +102,307 @@ seeded with every `svc`, it reached `Game_Loop` and the whole game; with only th
 named game functions as a barrier, it still added game code behind functions with an inlined
 `CloseHandle`, and behind ARM rows that hold two functions (an IPC wrapper at `0x1D9684` whose
 row runs on into the code after it). A reference from such a row no longer counts.
+
+## Service commands and system calls
+
+The SDK reaches the system by system calls and by commands to its services. A command is a header word written to
+the thread's command buffer (`mrc p15, 0, rX, c13, c0, 3`, +0x80) and sent with `svc 0x32` on the service's handle;
+the header holds the command's number and its parameter counts. The names below are
+[libctru](https://github.com/devkitPro/libctru)'s, which documents the same services openly (read at `b6a1487`).
+They are not the SDK's own names. Read from the image, not run.
+
+A function has a full name when all three hold:
+
+- the header word, system call number or GPU command number is in its code, or in the one function it wraps;
+- the handle is known to be the service's: the code opens it by the service's name;
+- libctru has that number with the same parameter counts under that service.
+
+One command can have several functions. The one that sends it has libctru's name, and a wrapper adds a suffix of
+this project's: `_Locked` (holds the APT lock), `_WithSession` (fills in the session handle), `_CheckResult` (tests
+the result), `_ByValue` (returns the answer) and `_ToEvent` (stores the handle in an event object).
+
+How each handle is known:
+
+| Service | Handle | Opened by |
+|---|---|---|
+| APT | `0x6A454C` | `0x11545C`, with the name at `0x6A4534` (`APT:A`) |
+| `cfg:u` | `0x6A455C` | `0x1219DC` |
+| `dsp::DSP` | `0x6A3EB8` | `0x13C860` |
+| `fs:USER` | `0x6A3EDC` | `0x107D7C` |
+| `gsp::Gpu` | `0x6B082C` | `0x12F430`; `0x154264` returns its address |
+| `hid:USER` | `0x6B0838` | `0x108328`, with the name at `0x62BCAC` |
+| `ir:USER` | `0x6B09B0` | `0x1D536C` |
+| `ndm:u` | `0x6B09B4` | `0x114B88` |
+| `ptm:u` | `0x6B08A8` | `0x162568` |
+| `srv:` | `0x6B08C8` | `0x15209C`, a port |
+| `y2r:u` | `0x6A4080` | `0x13D454` |
+
+The `fs file` commands go to the handle an open file holds (`0x60AF8C` returns it).
+
+### Named functions
+
+| Address | Name | Service | Command | Traced through |
+|---|---|---|---|---|
+| `0x1066C0` | `svcControlMemory` | system call | `svc 0x01` | only this system call |
+| `0x1066E4` | `svcGetResourceLimit` | system call | `svc 0x38` | only this system call |
+| `0x108910` | `srvRegisterClient` | `srv:` | `0x00010002` | sends it |
+| `0x108C00` | `APT_CloseApplication` | APT | `0x00270044` | sends it |
+| `0x108C54` | `APT_PrepareToCloseApplication` | APT | `0x00220040` | sends it |
+| `0x10FDC8` | `svcCreateAddressArbiter` | system call | `svc 0x21` | only this system call |
+| `0x10FDE0` | `svcGetThreadId` | system call | `svc 0x37` | only this system call |
+| `0x113174` | `FSUSER_InitializeWithSdkVersion_WithSession` | `fs:USER` | `0x08610042` | `0x121248`, with the fs session and SDK version filled in |
+| `0x1131A0` | `FSUSER_SetPriority` | `fs:USER` | `0x08620040` | sends it |
+| `0x114A78` | `HIDUSER_GetHandles` | `hid:USER` | `0x000a0000` | sends it |
+| `0x114AF0` | `HIDUSER_EnableGyroscope` | `hid:USER` | `0x00130000` | sends it |
+| `0x114B88` | `ndmuInit` | `ndm:u` | `0x00050100` | opens `ndm:u` once through `0x16356C` |
+| `0x114D10` | `srvEnableNotification` | `srv:` | `0x00020000` | sends it |
+| `0x115374` | `APT_Initialize` | APT | `0x00020080` | sends it |
+| `0x1153C4` | `APT_GetLockHandle` | APT | `0x00010040` | sends it |
+| `0x11D868` | `svcConnectToPort` | system call | `svc 0x2d` | only this system call |
+| `0x11D880` | `svcCreateThread` | system call | `svc 0x08` | only this system call |
+| `0x11D8A4` | `svcDuplicateHandle` | system call | `svc 0x27` | only this system call |
+| `0x1211F0` | `FSUSER_FormatSaveData` | `fs:USER` | `0x084c0242` | sends it |
+| `0x121248` | `FSUSER_InitializeWithSdkVersion` | `fs:USER` | `0x08610042` | sends it |
+| `0x1219B4` | `cfguInit_CheckResult` | `cfg:u` | `0x00050100` | `0x1219DC`, then tests the result |
+| `0x1219DC` | `cfguInit` | `cfg:u` | `0x00050100` | opens `cfg:u` through `0x16356C`; counts its users |
+| `0x121B8C` | `cfguExit` | `cfg:u` | `svc 0x23` | drops a user; the last one closes the handle |
+| `0x122A84` | `HIDUSER_EnableAccelerometer` | `hid:USER` | `0x00110000` | sends it |
+| `0x122B10` | `HIDUSER_GetGyroscopeRawToDpsCoefficient` | `hid:USER` | `0x00150000` | sends it |
+| `0x122B50` | `NDMU_SuspendDaemons` | `ndm:u` | `0x00060040` | sends it |
+| `0x122BC4` | `srvReceiveNotification` | `srv:` | `0x000b0000` | sends it |
+| `0x12A11C` | `svcArbitrateAddressNoTimeout` | system call | `svc 0x22` | only this system call |
+| `0x12A17C` | `svcGetProcessId` | system call | `svc 0x35` | only this system call |
+| `0x12A194` | `svcGetSystemTick` | system call | `svc 0x28` | only this system call |
+| `0x12D8A8` | `FSUSER_OpenArchive` | `fs:USER` | `0x080c00c2` | sends it |
+| `0x12D908` | `FSUSER_CloseArchive` | `fs:USER` | `0x080e0080` | sends it |
+| `0x12D938` | `FSUSER_OpenFileDirectly` | `fs:USER` | `0x08030204` | sends it |
+| `0x12DC84` | `CFGU_GetConfigInfoBlk2` | `cfg:u` | `0x00010082` | sends it |
+| `0x12EC2C` | `srvGetServiceHandleDirect` | `srv:` | `0x00050100` | sends it |
+| `0x12EC88` | `Y2RU_DriverFinalize` | `y2r:u` | `0x002c0000` | sends it |
+| `0x12ECB8` | `Y2RU_DriverInitialize` | `y2r:u` | `0x002b0000` | sends it |
+| `0x12F538` | `GSPGPU_WriteHWRegs_WithSession` | `gsp::Gpu` | `0x00010082` | `0x13F234`, with the gsp session filled in |
+| `0x12F5C8` | `GSPGPU_FlushDataCache_WithSession` | `gsp::Gpu` | `0x00080082` | `0x13F2E8`, with the gsp session filled in |
+| `0x12F6FC` | `GSPGPU_WriteHWRegsWithMask_WithSession` | `gsp::Gpu` | `0x00020084` | `0x13F324`, with the gsp session filled in |
+| `0x12F7A8` | `GSPGPU_UnregisterInterruptRelayQueue` | `gsp::Gpu` | `0x00140000` | sends it |
+| `0x12FB24` | `APT_CancelParameter_Locked` | APT | `0x000f0100` | `0x13FA38`, holding the APT lock (`0x13F6F4`, `0x13F74C`) |
+| `0x12FB78` | `APT_GetAppletManInfo_Locked` | APT | `0x00050040` | `0x13FB64`, holding the APT lock (`0x13F6F4`, `0x13F74C`) |
+| `0x13024C` | `APT_ReplySleepNotificationComplete_Locked` | APT | `0x003f0040` | `0x13FC8C`, holding the APT lock (`0x13F6F4`, `0x13F74C`) |
+| `0x130270` | `APT_SleepSystem` | APT | `0x00420080` | sends it |
+| `0x1302A8` | `APT_InquireNotification` | APT | `0x000b0040` | sends it |
+| `0x1302EC` | `APT_Enable` | APT | `0x00030040` | sends it |
+| `0x130324` | `APT_GlanceParameter_Locked` | APT | `0x000e0080` | `0x13FA94`, holding the APT lock (`0x13F6F4`, `0x13F74C`) |
+| `0x13C100` | `FSUSER_GetPriority_WithSession` | `fs:USER` | `0x08630000` | `0x1515F4`, with the fs session filled in |
+| `0x13C784` | `CFGU_GetSystemLanguage` | `cfg:u` | `0x00010082` | `0x12DC84`, one byte of config block 0xA0002 |
+| `0x13D418` | `y2rExit` | `y2r:u` | `0x002c0000` | `0x12EC88`, then closes the handle |
+| `0x13D454` | `y2rInit` | `y2r:u` | `0x002b0000` | opens the service, then `0x12ECB8`; closes it if that fails |
+| `0x13ECEC` | `GX_RequestDma` | `gsp::Gpu` | `GX command 0` | through `0x153F18` |
+| `0x13ED6C` | `GX_MemoryFill` | `gsp::Gpu` | `GX command 2` | through `0x153F18` |
+| `0x13EDDC` | `GX_ProcessCommandList` | `gsp::Gpu` | `GX command 1` | through `0x153F18`, after a cache flush (GX command 5) |
+| `0x13EEAC` | `GX_TextureCopy` | `gsp::Gpu` | `GX command 4` | through `0x153F18` |
+| `0x13F164` | `GSPGPU_RestoreVramSysArea_WithSession` | `gsp::Gpu` | `0x001a0000` | `0x1541CC`, with the gsp session filled in |
+| `0x13F18C` | `GX_DisplayTransfer` | `gsp::Gpu` | `GX command 3` | through `0x153F18` |
+| `0x13F234` | `GSPGPU_WriteHWRegs` | `gsp::Gpu` | `0x00010082` | sends it |
+| `0x13F27C` | `GSPGPU_AcquireRight` | `gsp::Gpu` | `0x00160042` | sends it |
+| `0x13F2C0` | `GSPGPU_ReleaseRight` | `gsp::Gpu` | `0x00170000` | sends it |
+| `0x13F2E8` | `GSPGPU_FlushDataCache` | `gsp::Gpu` | `0x00080082` | sends it |
+| `0x13F324` | `GSPGPU_WriteHWRegsWithMask` | `gsp::Gpu` | `0x00020084` | sends it |
+| `0x13F59C` | `APT_AppletUtility_Locked` | APT | `0x004b00c2` | `0x154A18`, holding the APT lock (`0x13F6F4`, `0x13F74C`) |
+| `0x13F728` | `APT_NotifyToWait_Locked` | APT | `0x00430040` | `0x13F954`, holding the APT lock (`0x13F6F4`, `0x13F74C`) |
+| `0x13F85C` | `APT_ReplySleepQuery_Locked` | APT | `0x003e0080` | `0x13FB20`, holding the APT lock (`0x13F6F4`, `0x13F74C`) |
+| `0x13F954` | `APT_NotifyToWait` | APT | `0x00430040` | sends it |
+| `0x13F98C` | `APT_SendParameter` | APT | `0x000c0104` | sends it |
+| `0x13F9E4` | `APT_JumpToHomeMenu` | APT | `0x002c0044` | sends it |
+| `0x13FA38` | `APT_CancelParameter` | APT | `0x000f0100` | sends it |
+| `0x13FA94` | `APT_GlanceParameter` | APT | `0x000e0080` | sends it |
+| `0x13FB20` | `APT_ReplySleepQuery` | APT | `0x003e0080` | sends it |
+| `0x13FB64` | `APT_GetAppletManInfo` | APT | `0x00050040` | sends it |
+| `0x13FBD4` | `APT_StartSystemApplet` | APT | `0x001f0084` | sends it |
+| `0x13FC24` | `APT_PrepareToJumpToHomeMenu` | APT | `0x002b0000` | sends it |
+| `0x13FC54` | `APT_PrepareToStartSystemApplet` | APT | `0x00190040` | sends it |
+| `0x13FC8C` | `APT_ReplySleepNotificationComplete` | APT | `0x003f0040` | sends it |
+| `0x1515F4` | `FSUSER_GetPriority` | `fs:USER` | `0x08630000` | sends it |
+| `0x15162C` | `FSUSER_ControlArchive` | `fs:USER` | `0x080d0144` | sends it |
+| `0x151BAC` | `CFGU_SecureInfoGetRegion_ByValue` | `cfg:u` | `0x00020000` | `0x1622B0`, returning the region |
+| `0x151C24` | `DSP_LoadComponent` | `dsp::DSP` | `0x001100c2` | sends it |
+| `0x151C84` | `DSP_UnloadComponent` | `dsp::DSP` | `0x00120000` | sends it |
+| `0x15209C` | `srvInit` | `srv:` | `0x00010002` | connects to the port `srv:`, then `0x108910`; counts its users |
+| `0x153E90` | `GSPGPU_ReadHWRegs_WithSession` | `gsp::Gpu` | `0x00040080` | `0x164E98`, with the gsp session filled in |
+| `0x153F18` | `gspSubmitGxCommand` | `gsp::Gpu` | `0x000c0000` | writes 8 words to the 15-slot command queue, then `0x164F24` for the first |
+| `0x154020` | `GSPGPU_SetLcdForceBlack_WithSession` | `gsp::Gpu` | `0x000b0040` | `0x164EEC`, with the gsp session filled in |
+| `0x1541A4` | `GSPGPU_SaveVramSysArea` | `gsp::Gpu` | `0x00190000` | sends it |
+| `0x1541CC` | `GSPGPU_RestoreVramSysArea` | `gsp::Gpu` | `0x001a0000` | sends it |
+| `0x1541F4` | `GSPGPU_RegisterInterruptRelayQueue` | `gsp::Gpu` | `0x00130042` | sends it |
+| `0x1547A8` | `APT_SendCaptureBufferInfo_Locked` | APT | `0x00400042` | `0x164F4C`, holding the APT lock (`0x13F6F4`, `0x13F74C`) |
+| `0x1549D4` | `APT_IsRegistered` | APT | `0x00090040` | sends it |
+| `0x154A18` | `APT_AppletUtility` | APT | `0x004b00c2` | sends it |
+| `0x154A94` | `APT_ReceiveParameter` | APT | `0x000d0080` | sends it |
+| `0x1622B0` | `CFGU_SecureInfoGetRegion` | `cfg:u` | `0x00020000` | sends it |
+| `0x162344` | `DSP_SetSemaphoreMask_WithSession` | `dsp::DSP` | `0x00170040` | `0x17AC0C`, with the dsp session filled in |
+| `0x162370` | `DSP_GetSemaphoreHandle_WithSession` | `dsp::DSP` | `0x00160000` | `0x17AC44`, with the dsp session filled in |
+| `0x162568` | `ptmuInit` | `ptm:u` | `0x00050100` | opens `ptm:u` once through `0x16356C` |
+| `0x162874` | `ptmuExit` | `ptm:u` | `svc 0x23` | closes the handle `0x162568` opened |
+| `0x16356C` | `srvGetServiceHandle` | `srv:` | `0x00050100` | `0x12EC2C`, after testing that srv: is open and the name fits |
+| `0x16371C` | `Y2RU_StartConversion_CheckResult` | `y2r:u` | `0x00260000` | `0x17B568`, then tests the result |
+| `0x163744` | `Y2RU_IsBusyConversion_ByValue` | `y2r:u` | `0x00280000` | `0x17B598`, returning the answer |
+| `0x163798` | `Y2RU_GetTransferEndEvent_ToEvent` | `y2r:u` | `0x000f0000` | `0x17B64C`, storing the handle in an event object |
+| `0x164E98` | `GSPGPU_ReadHWRegs` | `gsp::Gpu` | `0x00040080` | sends it |
+| `0x164EEC` | `GSPGPU_SetLcdForceBlack` | `gsp::Gpu` | `0x000b0040` | sends it |
+| `0x164F24` | `GSPGPU_TriggerCmdReqQueue` | `gsp::Gpu` | `0x000c0000` | sends it |
+| `0x164F4C` | `APT_SendCaptureBufferInfo` | APT | `0x00400042` | sends it |
+| `0x17AA38` | `DSP_SetSemaphore_WithSession` | `dsp::DSP` | `0x00070040` | `0x192C70`, with the dsp session filled in |
+| `0x17AA64` | `DSP_RecvDataIsReady_WithSession` | `dsp::DSP` | `0x00020040` | `0x192CA8`, with the dsp session filled in |
+| `0x17AA98` | `DSP_WriteProcessPipe_WithSession` | `dsp::DSP` | `0x000d0082` | `0x192CEC`, with the dsp session filled in |
+| `0x17AAE0` | `DSP_ReadPipeIfPossible_WithSession` | `dsp::DSP` | `0x001000c0` | `0x192D34`, with the dsp session filled in |
+| `0x17AB34` | `DSP_RegisterInterruptEvents_WithSession` | `dsp::DSP` | `0x00150082` | `0x17AC78`, with the dsp session filled in |
+| `0x17ABCC` | `DSP_ConvertProcessAddressFromDspDram_WithSession` | `dsp::DSP` | `0x000c0040` | `0x192D9C`, with the dsp session filled in |
+| `0x17AC0C` | `DSP_SetSemaphoreMask` | `dsp::DSP` | `0x00170040` | sends it |
+| `0x17AC44` | `DSP_GetSemaphoreHandle` | `dsp::DSP` | `0x00160000` | sends it |
+| `0x17AC78` | `DSP_RegisterInterruptEvents` | `dsp::DSP` | `0x00150082` | sends it |
+| `0x17ACB4` | `DSP_RecvData_WithSession` | `dsp::DSP` | `0x00010040` | `0x192DD8`, with the dsp session filled in |
+| `0x17AD80` | `PTMU_GetStepHistory` | `ptm:u` | `0x000b00c2` | sends it |
+| `0x17B2D8` | `Y2RU_SetRotation` | `y2r:u` | `0x00050040` | sends it |
+| `0x17B314` | `Y2RU_SetSendingU` | `y2r:u` | `0x00110102` | sends it |
+| `0x17B370` | `Y2RU_SetSendingV` | `y2r:u` | `0x00120102` | sends it |
+| `0x17B3CC` | `Y2RU_SetSendingY` | `y2r:u` | `0x00100102` | sends it |
+| `0x17B428` | `Y2RU_SetReceiving` | `y2r:u` | `0x00180102` | sends it |
+| `0x17B484` | `Y2RU_SetInputLines` | `y2r:u` | `0x001c0040` | sends it |
+| `0x17B4C0` | `Y2RU_SetInputFormat` | `y2r:u` | `0x00010040` | sends it |
+| `0x17B4FC` | `Y2RU_StopConversion` | `y2r:u` | `0x00270000` | sends it |
+| `0x17B52C` | `Y2RU_SetOutputFormat` | `y2r:u` | `0x00030040` | sends it |
+| `0x17B568` | `Y2RU_StartConversion` | `y2r:u` | `0x00260000` | sends it |
+| `0x17B598` | `Y2RU_IsBusyConversion` | `y2r:u` | `0x00280000` | sends it |
+| `0x17B5D4` | `Y2RU_SetBlockAlignment` | `y2r:u` | `0x00070040` | sends it |
+| `0x17B610` | `Y2RU_SetInputLineWidth` | `y2r:u` | `0x001a0040` | sends it |
+| `0x17B64C` | `Y2RU_GetTransferEndEvent` | `y2r:u` | `0x000f0000` | sends it |
+| `0x17B688` | `Y2RU_SetStandardCoefficient` | `y2r:u` | `0x00200040` | sends it |
+| `0x17B6C4` | `Y2RU_SetTransferEndInterrupt` | `y2r:u` | `0x000d0040` | sends it |
+| `0x17B700` | `Y2RU_SetAlpha` | `y2r:u` | `0x00220040` | sends it |
+| `0x17BB6C` | `GSPGPU_ImportDisplayCaptureInfo` | `gsp::Gpu` | `0x00180000` | sends it |
+| `0x182534` | `svcWaitSynchronizationN` | system call | `svc 0x25` | only this system call |
+| `0x192C70` | `DSP_SetSemaphore` | `dsp::DSP` | `0x00070040` | sends it |
+| `0x192CA8` | `DSP_RecvDataIsReady` | `dsp::DSP` | `0x00020040` | sends it |
+| `0x192CEC` | `DSP_WriteProcessPipe` | `dsp::DSP` | `0x000d0082` | sends it |
+| `0x192D34` | `DSP_ReadPipeIfPossible` | `dsp::DSP` | `0x001000c0` | sends it |
+| `0x192D9C` | `DSP_ConvertProcessAddressFromDspDram` | `dsp::DSP` | `0x000c0040` | sends it |
+| `0x192DD8` | `DSP_RecvData` | `dsp::DSP` | `0x00010040` | sends it |
+| `0x193954` | `srvPublishToSubscriber` | `srv:` | `0x000c0080` | sends it |
+| `0x1B4448` | `DSP_FlushDataCache_WithSession` | `dsp::DSP` | `0x00130082` | `0x1B4484`, with the dsp session filled in |
+| `0x1B4484` | `DSP_FlushDataCache` | `dsp::DSP` | `0x00130082` | sends it |
+| `0x1BED60` | `svcCreateEvent` | system call | `svc 0x17` | only this system call |
+| `0x1D8804` | `svcCreateMemoryBlock` | system call | `svc 0x1e` | only this system call |
+| `0x5C6C08` | `FSUSER_DeleteFile` | `fs:USER` | `0x08040142` | sends it |
+| `0x5C6C58` | `FSUSER_OpenFile` | `fs:USER` | `0x080201c2` | sends it |
+| `0x5C6CCC` | `FSFILE_SetPriority` | fs file | `0x080a0040` | sends it |
+| `0x5C6CFC` | `FSFILE_OpenLinkFile` | fs file | `0x080c0000` | sends it |
+| `0x5C6D34` | `FSFILE_Read` | fs file | `0x080200c2` | sends it |
+| `0x5C6D8C` | `FSFILE_Close` | fs file | `0x08080000` | sends it |
+| `0x5C6DB8` | `FSFILE_Write` | fs file | `0x08030102` | sends it |
+| `0x5C6E18` | `FSFILE_GetSize` | fs file | `0x08040000` | sends it |
+| `0x5C6E50` | `FSFILE_SetSize` | fs file | `0x08050080` | sends it |
+| `0x5D03E4` | `APT_IsRegistered_Locked` | APT | `0x00090040` | `0x1549D4`, holding the APT lock (`0x13F6F4`, `0x13F74C`) |
+| `0x5D0C10` | `APT_StartLibraryApplet` | APT | `0x001e0084` | sends it |
+| `0x5D0C98` | `APT_PrepareToStartLibraryApplet` | APT | `0x00180040` | sends it |
+
+### Candidates
+
+These keep `FUN_<address>`; the name is in the `candidate` column of `symbols/functions.csv`. The first group does
+what a libctru function does, step for step, but no command or single system call identifies it.
+
+| Address | Candidate | What agrees |
+|---|---|---|
+| `0x108328` | `hidInit` | opens hid:USER, gets its handles and maps the 0x2B0-byte shared memory |
+| `0x12DA10` | `RecursiveLock_TryLock` | as the lock, without waiting; it returns 1 for success where libctru returns 0 |
+| `0x12DD38` | `ERRF_Throw` | sends 0x00010800 with a 0x80-byte record to err:f |
+| `0x12F430` | `gspInit` | opens gsp::Gpu, takes the GPU right and sets up the interrupt queue |
+| `0x13C524` | `LightLock_Unlock` | negates the lock word and wakes one waiter (svc 0x22, type 0) if any |
+| `0x13C578` | `LightLock_TryLock` | negates a positive lock word without waiting; it returns 1 for success where libctru returns 0 |
+| `0x13C5A8` | `LightLock_Lock` | negates a positive lock word, or counts itself as waiting and waits on it (svc 0x22, type 1) |
+| `0x13C860` | `dspInit` | opens dsp::DSP once and clears its state |
+| `0x1517C0` | `LightEvent_TryWait` | true at 1, or when it takes 0 back to -1 |
+| `0x151810` | `LightSemaphore_Acquire` | takes one from the count, or counts itself at +4 and waits (svc 0x22); its count is always 1 |
+| `0x1518C4` | `LightSemaphore_Release` | adds up to the maximum at +6 and wakes waiters (svc 0x22) |
+| `0x16209C` | `LightEvent_Clear` | 1 to -2 under the lock at +4, 0 to -1 |
+| `0x162168` | `threadCreate` | aligns the stack, stores the entry and argument on it and calls svcCreateThread (0x11D880) |
+| `0x17A7F8` | `LightEvent_Init` | sets the state to -2 (cleared, sticky) or -1 (cleared, one-shot) |
+| `0x17A82C` | `LightEvent_Wait` | returns at 1, takes 0 back to -1, otherwise waits (svc 0x22, type 1) |
+| `0x17A900` | `LightEvent_Signal` | -1 to 0, -2 to 1 under the lock at +4, and wakes waiters (svc 0x22) |
+| `0x192BE0` | `RecursiveLock_Lock` | locks unless the thread-storage tag at +4 is its own, then counts at +8 |
+| `0x192C40` | `RecursiveLock_Unlock` | drops the count at +8; at 0 it clears the tag at +4 and unlocks |
+
+Camera commands go to the handle at `0x6B094C`. No service name is loaded for it, but of libctru's services only
+`cam` has all four numbers (libctru's code leaves out the second one's parameter; its comment gives this header).
+
+| Address | Candidate | Command |
+|---|---|---|
+| `0x154DE4` | `CAMU_GetSleepCamera` | `0x003c0000` |
+| `0x154E20` | `CAMU_SetSleepCamera` | `0x003d0040` |
+| `0x154E5C` | `CAMU_GetActivatedCamera` | `0x003b0000` |
+| `0x154E98` | `CAMU_Activate` | `0x00130040` |
+
+These are matched, and traced as the named functions are, but other functions compile to the same shape and no named
+placed function calls them, so the `names` check does not accept a full name.
+
+| Address | Candidate | Service | Command | Traced through |
+|---|---|---|---|---|
+| `0x13EF4C` | `GSPGPU_SaveVramSysArea_WithSession` | `gsp::Gpu` | `0x00190000` | `0x1541A4`, with the gsp session filled in |
+| `0x162294` | `PTMU_GetStepHistory_CheckResult` | `ptm:u` | `0x000b00c2` | `0x17AD80`, then tests the result |
+| `0x1635A0` | `Y2RU_SetRotation_CheckResult` | `y2r:u` | `0x00050040` | `0x17B2D8`, then tests the result |
+| `0x1635BC` | `Y2RU_SetSendingU_CheckResult` | `y2r:u` | `0x00110102` | `0x17B314`, for the current process, then tests the result |
+| `0x1635F8` | `Y2RU_SetSendingV_CheckResult` | `y2r:u` | `0x00120102` | `0x17B370`, for the current process, then tests the result |
+| `0x163634` | `Y2RU_SetSendingY_CheckResult` | `y2r:u` | `0x00100102` | `0x17B3CC`, for the current process, then tests the result |
+| `0x163670` | `Y2RU_SetReceiving_CheckResult` | `y2r:u` | `0x00180102` | `0x17B428`, for the current process, then tests the result |
+| `0x1636AC` | `Y2RU_SetInputLines_CheckResult` | `y2r:u` | `0x001c0040` | `0x17B484`, then tests the result |
+| `0x1636C8` | `Y2RU_SetInputFormat_CheckResult` | `y2r:u` | `0x00010040` | `0x17B4C0`, then tests the result |
+| `0x1636E4` | `Y2RU_StopConversion_CheckResult` | `y2r:u` | `0x00270000` | `0x17B4FC`, then tests the result |
+| `0x163700` | `Y2RU_SetOutputFormat_CheckResult` | `y2r:u` | `0x00030040` | `0x17B52C`, then tests the result |
+| `0x163760` | `Y2RU_SetBlockAlignment_CheckResult` | `y2r:u` | `0x00070040` | `0x17B5D4`, then tests the result |
+| `0x16377C` | `Y2RU_SetInputLineWidth_CheckResult` | `y2r:u` | `0x001a0040` | `0x17B610`, then tests the result |
+| `0x1637D8` | `Y2RU_SetStandardCoefficient_CheckResult` | `y2r:u` | `0x00200040` | `0x17B688`, then tests the result |
+| `0x1637F4` | `Y2RU_SetTransferEndInterrupt_CheckResult` | `y2r:u` | `0x000d0040` | `0x17B6C4`, then tests the result |
+| `0x163810` | `Y2RU_SetAlpha_CheckResult` | `y2r:u` | `0x00220040` | `0x17B700`, then tests the result |
+
+### Commands without a name
+
+libctru has no function for these numbers under their service.
+
+| Address | Service | Command |
+|---|---|---|
+| `0x108C90` | APT | `0x00550040` |
+| `0x114FF0` | `gsp::Gpu` | `0x001e0080` |
+| `0x115420` | APT | `0x003b0040` |
+| `0x122AB4` | `hid:USER` | `0x00160000` |
+| `0x122B88` | `ndm:u` | `0x00140040` |
+| `0x151700` | `ir:USER` | `0x00090000` |
+| `0x151730` | `ir:USER` | `0x00020000` |
+| `0x151760` | `ir:USER` | `0x00040000` |
+| `0x151790` | `ir:USER` | `0x00030000` |
+| `0x151CAC` | `dsp::DSP` | `0x00200040` |
+| `0x1D5D98` | `ir:USER` | `0x000b0000` |
+| `0x1D5DD4` | `ir:USER` | `0x00190040` |
+| `0x1D5E0C` | `ir:USER` | `0x00180182` |
+| `0x1D9588` | `ir:USER` | `0x000e0042` |
+| `0x1D95D0` | `ir:USER` | `0x000a0000` |
+| `0x1D960C` | `ir:USER` | `0x00060040` |
+| `0x1D9648` | `ir:USER` | `0x000c0000` |
+| `0x1D9684` | `ir:USER` | `0x000d0042` |
+| `0x5D0C60` | APT | `0x00160040` |
+
+### Purpose known, name not known
+
+| Address | What it does |
+|---|---|
+| `0x13F6F4`, `0x13F74C` | take the APT lock (the mutex at `0x6A453C`) and open its session; close the session and release the lock |
+| `0x13CAF0`, `0x192E1C` | report a failed result to `err:f`; the first ignores results of levels 1 and 7 |
+| `0x14867C`, `0x1299A4` | the start and size of a video memory bank |
+| `0x136B5C` | empties the bound GPU command list |
+| `0x180AEC`, `0x1486E4`, `0x16AE84`, `0x1368B4` | add a DMA (0), command list (1), display transfer (3) or texture copy (4) request to the bound list; `0x148FAC` sends the next request through `GX_*` |
+| `0x15CCB4`, `0x15CC28` | take the oldest entry of a message queue, waiting for one or not |
+| `0x182468`, `0x16BC0C` | add an entry to a message queue, waiting for room or not |
+| `0x151B44` | waits once for a thread to end |
+| `0x1345CC`, `0x136240`, `0x146360`, `0x159408` | read or set one field of an object under its lock at +0x17C; nothing else marks them as the SDK's |
+
+The graphics library's own functions reach the GPU only through these lists. libctru has no counterpart to compare
+them with.
 
 ## Progress categories
 

@@ -1,5 +1,5 @@
 /* armcc 5.04 b82 matched TU. */
-/* FUN_0015208c (0x15208C): calls FUN_001082e4, then FUN_0015209c. FUN_001082bc (0x1082BC): calls FUN_0011bea4 on
+/* FUN_0015208c (0x15208C): calls FUN_001082e4, then srvInit. FUN_001082bc (0x1082BC): calls FUN_0011bea4 on
  * D_007C9204 with 0xE000000 and 0x2000000. FUN_001082d0 (0x1082D0): calls FUN_0011bea4 on D_007C16E0 with 0x10000000
  * and 0x4000000. FUN_00108300 (0x108300): calls FUN_00121904, FUN_00121950 and FUN_0012a0e8. Written from the game's
  * code. */
@@ -8,11 +8,11 @@
 extern "C" {
 
 void FUN_001082e4(void); // 0x1082E4
-void FUN_0015209c(void); // 0x15209C
+void srvInit(void);      // 0x15209C
 
 void FUN_0015208c(void) {
     FUN_001082e4();
-    FUN_0015209c();
+    srvInit();
 }
 
 extern char D_007C9204;

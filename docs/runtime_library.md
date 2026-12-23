@@ -150,7 +150,7 @@ Confirmed library (named and internal): **64 of 254** Thumb functions, 5906 of 2
 | `0x00300da8` | 4 | 1 Thumb runtime |  |
 | `0x003020c4` | 540 | 70 ARM game, 2 Thumb game | `__aeabi_idivmod`: ARM: signed division returning quotient in r0 and remainder in r1 by an unrolled shift-and-subtract ladder, the RVCT library routine armcc calls for / and % on ints; 72 game callers |
 | `0x00302650` | 40 | 1 ARM game, 1 Thumb game | `__aeabi_llsl`: ARM: 64-bit left shift by r2, with the case of 32 and up |
-| `0x00302828` | 92 | 24 ARM game, 4 Thumb game, 1 Thumb runtime | `strlen`: ARM: hand-written; word-at-a-time with uqsub8 against 0x01010101 for the zero byte, returns the length |
+| `0x00302828` | 92 | 20 ARM game, 4 ARM sdk, 4 Thumb game, 1 Thumb runtime | `strlen`: ARM: hand-written; word-at-a-time with uqsub8 against 0x01010101 for the zero byte, returns the length |
 | `0x00302928` | 100 | 1 ARM game, 1 Thumb game, 1 Thumb runtime | `strcpy`: ARM: hand-written; copies words while uqsub8 finds no zero byte, then bytes up to and with the zero; returns dst |
 | `0x00302cd8` | 172 | 3 ARM game, 1 ARM runtime, 2 Thumb game | `__aeabi_memmove`: ARM: hand-written; a tail branch to __aeabi_memcpy unless dst overlaps src from above, then copies backwards |
 | `0x00302d84` | 240 | 30 ARM game, 1 Thumb game | `strcmp`: ARM: hand-written; word-at-a-time compare with uqsub8 against 0x01010101 for the end of the string |
