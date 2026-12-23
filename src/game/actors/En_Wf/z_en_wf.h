@@ -30,7 +30,8 @@ typedef struct EnWf {
 
 #define NA_SE_EN_WOLFOS_CRY 0x10004A6 // SFX_FLAG folded in
 
-#define EN_WF_ANIM_RUN ((struct AnimationHeader*)1) // mm's gWolfosRunAnim
+#define EN_WF_ANIM_RUN ((struct AnimationHeader*)1)      // mm's gWolfosRunAnim
+#define EN_WF_ANIM_SIDESTEP ((struct AnimationHeader*)2) // mm's gWolfosSidestepAnim
 
 s32 func_8099408C(PlayState* play, EnWf* self);           // 0x52F9FC
 s32 func_80990948(PlayState* play, EnWf* self, s16 arg2); // 0x519FDC

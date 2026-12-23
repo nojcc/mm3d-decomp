@@ -9833,7 +9833,7 @@ run,address,name,outcome,words_off,reason
 26,00334a14,EnMaYts_ChangeAnim,match,0,plays one of the actor's animations; in src/game/actors/En_Ma_Yts/z_en_ma_yts_2.cpp
 26,00334d28,FUN_00334d28,match,0,"waits for the animation's end, then plays the one its flag asks for; in src/game/unsorted/animation_99_or_44.cpp"
 26,0033ae58,FUN_0033ae58,match,0,has the scarecrow rise when the player is near with the scarecrow's song played; in src/game/actors/En_Kakasi/z_en_kakasi_5.cpp
-26,003481b0,FUN_003481b0,match,0,"plays the actor's animation 2, then 3 once that is over; in src/game/unsorted/animation_2_then_3.cpp"
+26,003481b0,FUN_003481b0,match,0,"plays the actor's animation 2, then 3 once that is over; in src/game/actors/En_Ah/z_en_ah_2.cpp"
 26,0036bc78,FUN_0036bc78,match,0,"initializes the actor and finds its object's slot, one id later in scene 114; in src/game/unsorted/slot_of_object_294.cpp"
 26,0037837c,FUN_0037837c,match,0,"sways for its timer, then plays the second animation; in src/game/unsorted/sway_then_animate.cpp"
 26,003794b0,FUN_003794b0,match,0,plays one of three animations at random and waits for a random time; in src/game/unsorted/random_animation_and_wait.cpp
@@ -10094,3 +10094,151 @@ run,address,name,outcome,words_off,reason
 26,0061ae1c,FUN_0061ae1c,skipped,,compiler-made: a static initialiser for a global object
 26,0061af88,FUN_0061af88,skipped,,compiler-made: a static initialiser for a global object
 26,0061b654,FUN_0061b654,skipped,,compiler-made: a static initialiser for a global object
+26,0010894c,FUN_0010894c,near_miss,10,"tried constructing the heap object with its lock and list members, and several constructor orders; the game computes the end of the range and handles a null result differently"
+26,00129390,FUN_00129390,near_miss,12,"tried the condition as an if, a switch and an early return, and both multiplication orders; the first and third arguments are saved in swapped registers"
+26,00134cd0,FUN_00134cd0,near_miss,9,"tried s8 and bool fields and inline setters for the next state; the game keeps zero in r1, the C in r0"
+26,00135f48,FUN_00135f48,near_miss,22,tried nested conditionals and inline clamp and pack helpers; the game loads the four values in two pairs
+26,00137a0c,FUN_00137a0c,near_miss,23,"tried a switch, an if chain and a pointer to the entry; the game adds the entry's base and offset, the C uses a pre-indexed load"
+26,0015839c,FUN_0015839c,near_miss,17,"tried direct field addresses, one entry pointer, a loop and inline getters; the game computes the same address twice"
+26,0015a0f8,FUN_0015a0f8,near_miss,16,"tried an inline entry size, both operand orders and a split statement; the C saves one more register for the mask"
+26,00180080,FUN_00180080,near_miss,25,tried u16 and u32 results for the 16-bit float helper and a local exponent; the saved registers and the exponent test differ
+26,001de374,FUN_001de374,near_miss,25,"tried inline getters, both orders and a local index; the game loads the two index halfwords in the other order"
+26,0023fdbc,FUN_0023fdbc,near_miss,16,tried CLAMP macros and conditionals; the game saves two more registers and compares the extended values
+26,002ed0cc,FUN_002ed0cc,near_miss,2,tried several inline getters for the time; the game adds the offset 0x550 before the load
+26,0031e3c4,FUN_0031e3c4,near_miss,8,"tried a local type, an actor parameter and an inline helper; the game keeps the type in r1 and moves the actor before each call"
+26,00353e54,FUN_00353e54,near_miss,7,tried a local child and repeated reads; the game keeps the child in r2
+26,00388b00,FUN_00388b00,near_miss,26,"tried chained assignment, a comparison result, a conditional and an inline timer setter; the game stores the 64-bit values with strd"
+26,00395bc0,FUN_00395bc0,near_miss,10,"tried the actor and the wider type as the pointer, and several store orders; the game uses single stores where the C uses stm"
+26,003c04c0,FUN_003c04c0,near_miss,17,"tried the range test as an expression, as branches and as an inline helper; the registers are shifted by one"
+26,003c7568,FUN_003c7568,near_miss,2,"tried the actor and the wider type as the pointer, and an inline collision helper by value and by pointer; the game copies play to r3 first"
+26,0040afe0,FUN_0040afe0,near_miss,1,"tried an inline helper by value and by pointer, and a direct call; the game adds to r6, the C to r1"
+26,0041ca4c,FUN_0041ca4c,near_miss,9,"tried inline collision setters and a wrapper; the game loads through r0 and r1, the C through r1 and r3"
+26,0044cf9c,FUN_0044cf9c,near_miss,27,tried a local type and repeated masks of params; play and params are in other registers from the start
+26,00486c6c,Play_SetRespawnData,near_miss,20,"tried an inline helper, the body written out and an inline entrance; the game computes the respawn address once"
+26,004c2434,FUN_004c2434,near_miss,4,"tried a void pointer, an inline draw, a local fade pointer and both comparisons; the game loads the address into r1, the C into ip"
+26,004ffa2c,FUN_004ffa2c,near_miss,26,"tried the actor and the wider type as the pointer, and an inline leave helper; the constants are in other registers"
+26,00502c14,FUN_00502c14,near_miss,29,"tried separate variables, whole bytes per flag and conditionals; the game loads every byte before it stores"
+26,0058c1a4,FUN_0058c1a4,near_miss,5,tried several store orders and an inline setup; the game stores the alpha earlier than the C
+26,005a15d8,ItemScreen_StepColumn,near_miss,9,"tried a helper with several argument orders, references and member functions; first, last and step are in other registers"
+26,005c46bc,FUN_005c46bc,near_miss,13,"tried a setter method, a bool local, a bool field and an s32 switch; the game keeps 1 in r5 across the switch"
+26,005d00e0,FUN_005d00e0,near_miss,18,"tried an inline alignment, a combined size and sizes as functions; the halfwords are loaded in another order"
+26,005e221c,FUN_005e221c,near_miss,13,"tried the sum from the file's fields, from its own fields and as a member; the total and the size are in swapped registers"
+26,00601220,FUN_00601220,near_miss,13,"tried a constructor default, an inverted condition and a static helper; the default case ends in another call form"
+26,0061b9b0,Camera_SetFocalActor,near_miss,18,"tried a by-value position, an out pointer and a class with a copy constructor; the two copies use another base register"
+26,00112ca4,FUN_00112ca4,near_miss,9,"tried integer and float zeros, a loop, chained assignment and member arrays; the game stores zeros from a core register"
+26,00116138,FUN_00116138,near_miss,9,"tried void and returned self, chained -1 and a constructor; the stores are grouped in other stm instructions"
+26,00117558,FUN_00117558,near_miss,12,"tried a local end, a moving cursor and a header with and without a constructor; the zero and the command are built in another order"
+26,0014974c,FUN_0014974c,near_miss,20,"tried __ror, a mask and local sizes; the game uses a pre-indexed ldm"
+26,0017f3b0,FUN_0017f3b0,near_miss,23,"tried a four-word member with a constructor, s8 fields and an inline reset; the zeros are in several registers for stm"
+26,001803ac,FUN_001803ac,near_miss,8,"tried |=, bool results, a member and a wrapper; self and out are saved in swapped registers"
+26,0018073c,FUN_0018073c,near_miss,21,"tried a conditional, an inverted if and an inline helper; r1 and r2 are swapped in the halfword loop"
+26,00194cc8,FUN_00194cc8,near_miss,6,tried inline range and heap helpers and a buffer class; self and the size are in swapped registers
+26,001b8d7c,FUN_001b8d7c,near_miss,5,tried class and base-class constructors and a struct member; the vtable is stored at another point
+26,001b8dcc,FUN_001b8dcc,near_miss,5,tried class and base-class constructors and a struct member; the vtable and -1 are in other registers
+26,001b8fc8,FUN_001b8fc8,near_miss,5,tried class and base-class constructors and a struct member; the game stores the vtable and the kind with one stm
+26,001d5cbc,FUN_001d5cbc,near_miss,12,"tried pointers, branches for the entry and a bool parameter; the game loads the stack arguments with ldrd"
+26,001dcf68,FUN_001dcf68,near_miss,4,"tried compound and separate statements, a local count and inline steps; the mask is in r2, in the C in r1"
+26,005c6ea0,FUN_005c6ea0,near_miss,10,"tried split, packed and __packed 64-bit fields and a sign test; the game sets the flags with ands and stores conditionally"
+26,005d5b8c,FUN_005d5b8c,near_miss,5,tried a class with bases and one with members; the two vtable words are in swapped registers
+26,001272c4,FUN_001272c4,match,0,"returns a size's ratio, height over width, with the two of them; in src/game/unsorted/ratio_of_two_lengths.cpp"
+26,00198690,FUN_00198690,match,0,sets the two halfwords and the float between them; in src/game/unsorted/record_two_halfwords_float.cpp
+26,004fd7b0,FUN_004fd7b0,match,0,returns D_006890F4's float at +0x30; in src/game/unsorted/global_float_fields_6890f4.cpp
+26,004fd7a0,FUN_004fd7a0,match,0,returns D_006890F4's float at +0x2C; in src/game/unsorted/global_float_fields_6890f4.cpp
+26,0051101c,FUN_0051101c,match,0,returns D_006890F4's halfword at +0x50 as a float; in src/game/unsorted/global_float_fields_6890f4.cpp
+26,00511034,FUN_00511034,match,0,returns D_006890F4's halfword at +0x52 as a float; in src/game/unsorted/global_float_fields_6890f4.cpp
+26,001775bc,FUN_001775bc,match,0,sets D_006890F4's float at +0x24; in src/game/unsorted/global_float_fields_6890f4.cpp
+26,004dba38,FUN_004dba38,match,0,returns D_006890F4's float at +0x24; in src/game/unsorted/global_float_fields_6890f4.cpp
+26,00177aec,FUN_00177aec,match,0,"returns the float at +0x18 of D_006890F4's table, or 1 without one; in src/game/unsorted/global_float_fields_6890f4.cpp"
+26,005f386c,FUN_005f386c,match,0,returns the color at +0x128 of the object at +0x190; in src/game/unsorted/node_color.cpp
+26,00191e74,FUN_00191e74,match,0,plays the animation at +0x184 on the player at +0x174 up to a frame; in src/game/unsorted/anim_frame_from_int.cpp
+26,0018a704,FUN_0018a704,match,0,"sets the two floats at +0x80, with 1.0f after them, and returns 1; in src/game/unsorted/vec_at_80.cpp"
+26,0017f7f0,FUN_0017f7f0,match,0,sets all three floats at +0x80 of the object at +0x180; in src/game/unsorted/vec_at_80.cpp
+26,003e09c8,FUN_003e09c8,match,0,stops the player: clears speedXZ and the actor's speed; in src/game/unsorted/player_speed_zero.cpp
+26,006122e0,FUN_006122e0,match,0,returns the frame of the player at +0x190 as a byte; in src/game/unsorted/player_frame_as_byte.cpp
+26,00195d60,FUN_00195d60,match,0,plays one of the animations at +0x170 on the player at +0x180; in src/game/unsorted/play_anim_by_index.cpp
+26,005f51e8,FUN_005f51e8,match,0,plays one of the animations at +0x1C8 on that index's player at +0x1A0; in src/game/unsorted/play_anim_by_index.cpp
+26,0015a714,FUN_0015a714,match,0,returns the position in the matrix at +0xE0; in src/game/unsorted/matrix_translation.cpp
+26,001089fc,FUN_001089fc,match,0,clears the floats at +0x50 and +0x5C; in src/game/unsorted/two_float_zeros_50_5c.cpp
+26,004a50b4,FUN_004a50b4,match,0,clears the speed and sets the function at +0x348 to 0x3D5438; in src/game/unsorted/speed_zero_then_3d5438.cpp
+26,001f59d0,FUN_001f59d0,match,0,sets the float at +0x10E4 to 0.159f and a bit of the byte at +0x10F0; in src/game/unsorted/float_10e4_and_flag.cpp
+26,00517210,FUN_00517210,match,0,sets the float at +0x5C to the product of those at +0x4C and +0x60; in src/game/unsorted/product_of_two_floats.cpp
+26,00220270,FUN_00220270,match,0,returns D_0068FAFC's byte at +0x6C as a float; in src/game/unsorted/global_byte_as_float.cpp
+26,00130c10,FUN_00130c10,match,0,"sets the float at +0x3C, not below 0; in src/game/unsorted/entry_5c_float.cpp"
+26,00130bec,FUN_00130bec,match,0,sets the volume of the entry behind the handle at +0xA8; in src/game/unsorted/entry_5c_float_by_handle.cpp
+26,0027cd90,FUN_0027cd90,match,0,sets the floats at +0x29C to 13 and 100; in src/game/unsorted/floats_100_and_13.cpp
+26,005c5f48,FUN_005c5f48,match,0,sets the float at +4 and the four words after it; in src/game/unsorted/record_float_and_four_words.cpp
+26,0018ac94,FUN_0018ac94,match,0,sets the vector at +0x74 and returns 1; in src/game/unsorted/vec_at_74.cpp
+26,004dea20,FUN_004dea20,match,0,returns the float at +0x8 of D_00687DDC; in src/game/unsorted/global_float_687ddc.cpp
+26,005dca2c,FUN_005dca2c,match,0,sets the float at +0x20 to a thousand times its argument; in src/game/unsorted/seconds_to_ms_at_20.cpp
+26,005da5e8,FUN_005da5e8,match,0,scales 0 to 127 to 0 to 1; in src/game/unsorted/byte_over_127.cpp
+26,0016681c,FUN_0016681c,match,0,returns 0 below 0.5f and 1 from there; in src/game/unsorted/half_step_and_sine_of_turns.cpp
+26,0016689c,FUN_0016689c,match,0,returns the sine of an angle in turns; in src/game/unsorted/half_step_and_sine_of_turns.cpp
+26,002fdac8,FUN_002fdac8,match,0,sets the speed to 2.5f and the function at +0x698 to 0x55A12C; in src/game/unsorted/speed_then_55a12c.cpp
+26,005d411c,FUN_005d411c,match,0,"sets the float at +0xC4, not below 0; in src/game/unsorted/float_c4_not_negative.cpp"
+26,00192974,UiTitleBar_SetDay,match,0,sets the frame of the player at +0x174 to a day; in src/game/unsorted/title_bar_day.cpp
+26,005da6a8,FUN_005da6a8,match,0,"sets a float, a word and a byte and clears the word between them; in src/game/unsorted/float_164_and_words.cpp"
+26,005d442c,FUN_005d442c,match,0,clears the first byte and sets the float at +4 to ten times its argument; in src/game/unsorted/byte_zero_and_ten_times.cpp
+26,0019a150,FUN_0019a150,match,0,clears two floats and two words; in src/game/unsorted/four_zero_words_two_floats.cpp
+26,001c02e4,FUN_001c02e4,match,0,"sets the float at +0xD8 from 0 up, the one at +0xCC unless it is 1, and the byte at +0xE5; in src/game/unsorted/float_d8_cc_when_set.cpp"
+26,002183b8,FUN_002183b8,match,0,whether the C-Stick is near its center; in src/game/unsorted/stick_neutral.cpp
+26,00221870,FUN_00221870,match,0,whether the stick at +0x40 is near its center; in src/game/unsorted/stick_neutral.cpp
+26,00161d28,FUN_00161d28,match,0,sets the float at +4 to 60 and clears the four words after it; in src/game/unsorted/float_60_then_zeros.cpp
+26,00241174,FUN_00241174,match,0,"sets the byte at +0x63 to 1, or 2 when the one before it is over 1, and clears the float at +0x40; in src/game/unsorted/byte_63_from_62.cpp"
+26,00163420,FUN_00163420,match,0,"sets up its fields: 250, 0.4f, 0.5f and 0; in src/game/unsorted/record_250_04_05.cpp"
+26,0059de18,FUN_0059de18,match,0,"sets bit 8 of the byte at +0x2593 for anything but 0, else clears it; in src/game/unsorted/flag_8_from_float.cpp"
+26,00601f4c,FUN_00601f4c,match,0,stops the player at +0x1B0 when the byte at +0x170 is set; in src/game/unsorted/play_no_anim_while_set.cpp
+26,001952f4,FUN_001952f4,match,0,"sets the flag at +0x22C and, if asked, the float after it to 1 or 0; in src/game/unsorted/flag_22c_and_blend.cpp"
+26,005b3d84,FUN_005b3d84,match,0,plays the animation at +0x5D0 or +0x5C8 on the player at +0x5C4; in src/game/unsorted/play_anim_when_selected.cpp
+26,005d12d8,FUN_005d12d8,match,0,"clears the three words at +0x18, sets the float after them to 0.5f and the bytes to 1 and 0; in src/game/unsorted/fields_18_to_29_start.cpp"
+26,005f7e84,FUN_005f7e84,match,0,whether the float at +0x80 of one of the objects at +0x1B0 is over 0; in src/game/unsorted/node_float_positive.cpp
+26,001dd060,FUN_001dd060,match,0,"gives the target at +0x2DC and its position, or false without one; in src/game/unsorted/target_and_pos_copy.cpp"
+26,005e6cc8,FUN_005e6cc8,match,0,copies a color to +0x1E0; in src/game/unsorted/four_color_setters.cpp
+26,005e6cd8,FUN_005e6cd8,match,0,copies a color to +0x1D0; in src/game/unsorted/four_color_setters.cpp
+26,005e6dc0,FUN_005e6dc0,match,0,copies a color to +0x1F0; in src/game/unsorted/four_color_setters.cpp
+26,005e6dd0,FUN_005e6dd0,match,0,copies a color to +0x200; in src/game/unsorted/four_color_setters.cpp
+26,005dadfc,FUN_005dadfc,match,0,"clears its fields from +0x10 on, but for 1.0f at +0x18; in src/game/unsorted/fields_10_to_1d_start.cpp"
+26,004cfb98,FUN_004cfb98,match,0,sets the player's float at +0x11E70 to 1 and clears the halfword at +0x11E8C; in src/game/unsorted/player_b0c_one_b28_zero.cpp
+26,00610ab0,FUN_00610ab0,match,0,"returns the ratio of the floats at +0x40 and +0x38 while the byte at +0x85 is set, else 1; in src/game/unsorted/ratio_when_byte_85.cpp"
+26,00126314,FUN_00126314,match,0,sets the vector at +0xCB4 and marks it set; in src/game/unsorted/vec_cb4_and_dirty_byte.cpp
+26,001c667c,FUN_001c667c,match,0,"returns the word at +0xC of the object at +0xC as a float, or 0 without one; in src/game/unsorted/node_word_as_float.cpp"
+26,0030b8ec,FUN_0030b8ec,match,0,"goes to the height at +0x504, clears the speed and sets the function at +0x4EC to 0x56CBA4; in src/game/unsorted/height_from_504_then_56cba4.cpp"
+26,001c4b40,FUN_001c4b40,match,0,"sets the flag at +0x11B and the float after it to 49 or 0, and clears the next one; in src/game/unsorted/frame_from_switch.cpp"
+26,001d7440,FUN_001d7440,match,0,"sets the flag at +0x11B and the float after it to 30 or 0, and clears the next one; in src/game/unsorted/frame_from_switch.cpp"
+26,0061bb48,FUN_0061bb48,match,0,"returns the float at +0x128 while bit 0x100 of the halfword at +0x160 is set, else -32000; in src/game/unsorted/float_when_bit_100.cpp"
+26,005bcf04,FUN_005bcf04,match,0,shows the cell the cursor leaves: the state 4 for an item without ammo and 0 for the others; in src/game/unsorted/item_cell_state.cpp
+26,005bcc80,FUN_005bcc80,match,0,shows the cell the cursor comes to: the state 5 for an item without ammo and 2 for the others; in src/game/unsorted/item_cell_state.cpp
+26,003bed64,FUN_003bed64,match,0,sets the y velocity to 5 and the function at +0x210 to func_80C0AD64; in src/game/actors/Bg_Iknin_Susceil/z_bg_iknin_susceil_3.cpp
+26,00313b64,FUN_00313b64,match,0,sets the speed to 2 / 3 and the function at +0x254 to func_809A48AC; in src/game/actors/Obj_Toge/z_obj_toge_2.cpp
+26,004440e0,FUN_004440e0,match,0,starts the animation 2 and sets the function at +0xCFC to func_8099177C; in src/game/actors/En_Wf/z_en_wf_4.cpp
+26,002ad390,FUN_002ad390,match,0,starts the animation 7 in the scene 0x12 and 11 elsewhere; in src/game/actors/En_Toto/z_en_toto_7.cpp
+26,00140960,FUN_00140960,match,0,"*dest = *src, and returns dest; in src/game/grezzo/class_0063bce4_3.cpp"
+26,001f1e9c,FUN_001f1e9c,near_miss,4,"the game calls FUN_001331f8 and returns with a pop, the C jumps to it"
+26,0021a1d4,FUN_0021a1d4,near_miss,5,"the game copies the floats with vldm and vstm, the C with ldm and stm (struct-vfp)"
+26,00141d44,FUN_00141d44,near_miss,5,"the game copies the floats with vldm and vstm, the C with ldm and stm (struct-vfp)"
+26,001b263c,FUN_001b263c,near_miss,5,"the game copies the floats with vldm and vstm, the C with ldm and stm (struct-vfp)"
+26,0020af3c,FUN_0020af3c,near_miss,6,"the game copies the matrix with vldm and vstm in groups of eight and four, the C with ldm and stm (struct-vfp)"
+26,00223da0,FUN_00223da0,near_miss,6,"the game copies the matrix with vldm and vstm in groups of eight and four, the C with ldm and stm (struct-vfp)"
+26,00107d60,FUN_00107d60,near_miss,5,"the game copies the floats with vldm and vstm, the C with ldm and stm (struct-vfp)"
+26,00137e98,FUN_00137e98,near_miss,3,"the game returns early before the copy, the C makes the copy conditional"
+26,001fe8a0,FUN_001fe8a0,near_miss,6,"the game copies the matrix in two groups of six floats, the C in one of twelve words (struct-vfp)"
+26,002411ec,FUN_002411ec,near_miss,5,"the game copies the floats in groups of five and four, the C in other groups (struct-vfp)"
+26,001b2be4,FUN_001b2be4,near_miss,5,the game branches where the C uses conditional instructions
+26,005d9b04,FUN_005d9b04,near_miss,10,the game loads a stack argument through a float register (int-vfp)
+26,005fb570,FUN_005fb570,near_miss,2,table row: the row also holds the one-instruction function at 0x5FB590; a float constant is loaded one instruction later than in the C
+26,005fb644,FUN_005fb644,near_miss,2,table row: the row also holds the one-instruction function at 0x5FB664; a float constant is loaded one instruction later than in the C
+26,00618cfc,FUN_00618cfc,skipped,,compiler-made: a static initialiser for a global object
+26,00618ec8,FUN_00618ec8,skipped,,compiler-made: a static initialiser for a global object
+26,006195e0,FUN_006195e0,skipped,,compiler-made: a static initialiser for a global object
+26,00619660,FUN_00619660,skipped,,compiler-made: a static initialiser for a global object
+26,0061a4ec,FUN_0061a4ec,skipped,,compiler-made: a static initialiser for a global object
+26,0061ae7c,FUN_0061ae7c,skipped,,compiler-made: a static initialiser for a global object
+26,0061ae9c,FUN_0061ae9c,skipped,,compiler-made: a static initialiser for a global object
+26,006196bc,FUN_006196bc,skipped,,compiler-made: a static initialiser for a global object
+26,006196e0,FUN_006196e0,skipped,,compiler-made: a static initialiser for a global object
+26,00619944,FUN_00619944,skipped,,compiler-made: a static initialiser for a global object
+26,0061a078,FUN_0061a078,skipped,,compiler-made: a static initialiser for a global object
+26,0061a50c,FUN_0061a50c,skipped,,compiler-made: a static initialiser for a global object
+26,0061a98c,FUN_0061a98c,skipped,,compiler-made: a static initialiser for a global object
+26,0061aebc,FUN_0061aebc,skipped,,compiler-made: a static initialiser for a global object
+26,0061af64,FUN_0061af64,skipped,,compiler-made: a static initialiser for a global object
+26,0061b630,FUN_0061b630,skipped,,compiler-made: a static initialiser for a global object

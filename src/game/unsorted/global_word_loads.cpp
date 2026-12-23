@@ -6,7 +6,6 @@ extern "C" {
 
 extern char D_00656B8C;
 extern char D_0066AB3C;
-extern char D_00687DDC;
 extern char D_0068FAFC;
 extern char D_006A3DF8;
 extern char D_006A403C;
@@ -96,7 +95,7 @@ uint32_t FUN_002371a4(void) {
 }
 
 uint32_t FUN_0048c858(void) {
-    return *(uint32_t*)(&D_00687DDC + 4);
+    return D_00687DDC.unk_4;
 }
 
 uint32_t FUN_004db804(void) {

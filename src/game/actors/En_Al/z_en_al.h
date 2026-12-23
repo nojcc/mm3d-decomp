@@ -28,11 +28,17 @@ typedef struct EnAl {
     /* 0x1F8 */ SkelAnime skelAnime;
     /* 0x284 */ char unk_284[0xC98];
     /* 0xF1C */ f32 animPlaySpeed;
-    /* 0xF20 */ char unk_F20[0x2C];
+    /* 0xF20 */ char unk_F20[0x18];
+    /* 0xF38 */ s16 unk_4E4; // mm's unk_4E4
+    /* 0xF3A */ char unk_F3A[0x12];
     /* 0xF4C */ s32 animIndex;
-} EnAl;
+    /* 0xF50 */ char unk_F50[0x4];
+} EnAl; // size = 0xF54
 
 extern AnimationInfoS sEnAlAnimationInfo[]; // 0x0066EE00, mm's sAnimationInfo
+
+s32 FUN_0028f8dc(EnAl* self, s32 animIndex);    // 0x28F8DC, mm's EnAl_ChangeAnim
+void FUN_00330798(EnAl* self, PlayState* play); // 0x330798, mm's func_80BDEFE4
 
 #ifdef __cplusplus
 }

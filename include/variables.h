@@ -66,7 +66,7 @@ typedef struct UnkData_006890F4Table {
     /* 0x04 */ char unk_04[0xC];
     /* 0x10 */ f32 unk_10;
     /* 0x14 */ f32 unk_14;
-    /* 0x18 */ char unk_18[0x4];
+    /* 0x18 */ f32 unk_18;
     /* 0x1C */ f32 unk_1C;
     /* 0x20 */ f32 unk_20;
     /* 0x24 */ f32 unk_24;
@@ -96,7 +96,8 @@ typedef struct UnkData_006890F4 {
     /* 0x48 */ f32 unk_48;
     /* 0x4C */ u16 unk_4C; // FUN_004cde68 sets it with unk_4E
     /* 0x4E */ u16 unk_4E;
-    /* 0x50 */ char unk_50[0x4];
+    /* 0x50 */ s16 unk_50;
+    /* 0x52 */ s16 unk_52;
     /* 0x54 */ s8 index;
     /* 0x55 */ char unk_55[0x1];
     /* 0x56 */ s8 unk_56;
@@ -139,8 +140,27 @@ extern struct InitChainEntry D_006855B4[];
 extern s8 D_00675D38[];
 extern const u8 D_00625380[][4];
 extern Vec3f D_00788800;
+
+// The global object at 0x00687DDC, as far as matched code reads it.
+typedef struct UnkData_00687DDC {
+    /* 0x0 */ void* unk_0; // FUN_001807d8 and FUN_00146190 take it
+    /* 0x4 */ u32 unk_4;
+    /* 0x8 */ f32 unk_8;
+} UnkData_00687DDC;
+
+extern UnkData_00687DDC D_00687DDC;
+
+// An entry of the table at 0x0065694C, one for each row of the item screen's sixth column.
+typedef struct UnkData_0065694C {
+    /* 0x0 */ char unk_0[0x5];
+    /* 0x5 */ u8 slot;
+    /* 0x6 */ char unk_6[0x2];
+} UnkData_0065694C; // size = 0x8
+
+extern UnkData_0065694C D_0065694C[];
 extern u8 D_0067D6FC[2][3];
 extern f32 D_0065DA68;
+extern char D_0068FAFC;
 #ifdef __cplusplus
 }
 #endif

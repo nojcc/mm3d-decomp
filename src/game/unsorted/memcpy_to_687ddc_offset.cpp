@@ -5,13 +5,12 @@
 
 extern "C" {
 
-extern void* D_00687DDC;
 u32 FUN_001807d8(void* p);   // 0x1807D8
 void* FUN_00146190(void* p); // 0x146190
 
 void FUN_00503534(u32 size, void* src) {
-    u32 offset = FUN_001807d8(D_00687DDC);
+    u32 offset = FUN_001807d8(D_00687DDC.unk_0);
 
-    memcpy((u8*)FUN_00146190(D_00687DDC) + offset, src, size);
+    memcpy((u8*)FUN_00146190(D_00687DDC.unk_0) + offset, src, size);
 }
 }

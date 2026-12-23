@@ -8,7 +8,9 @@
 // A screen's title bar (FileSelectScreen's, ItemScreen's titleBar): FUN_005f8934 says whether `player` is playing.
 typedef struct UiTitleBarLayout {
     /* 0x000 */ UiLayout layout;
-    /* 0x170 */ char unk_170[0x1C];
+    /* 0x170 */ char unk_170[0x4];
+    /* 0x174 */ UiAnimPlayer* dayPlayer; // UiTitleBar_SetDay sets its frame
+    /* 0x178 */ char unk_178[0x14];
     /* 0x18C */ UiAnimPlayer* framePlayer; // FUN_00133acc sets its frame
     /* 0x190 */ char unk_190[0x8];
     /* 0x198 */ UiAnimPlayer* player;

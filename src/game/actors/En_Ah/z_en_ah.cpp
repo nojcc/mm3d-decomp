@@ -2,8 +2,8 @@
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Ah/z_en_ah.c.
  * MM3D's: EnAh_GetMsgScript is static, so it is inlined; the day is gCommonData.save.day; unk_2F4 is 30
- * (mm's 20, scaled by 3 / 2). FUN_0028f87c (mm's EnAh_ChangeAnim) passes the skeleton plus 4 to
- * SubS_ChangeAnimationByInfoS. The shape is shared, so the symbol is FUN_.
+ * (mm's 20, scaled by 3 / 2). FUN_0028f87c is mm's EnAh_ChangeAnim;
+ * its shape is shared, so the symbol is FUN_.
  * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6). */
 #include "game/actors/En_Ah/z_en_ah.h"
 
@@ -64,9 +64,8 @@ s32 FUN_0028f87c(EnAh* self, s32 animIndex) {
 
     if (changeAnim) {
         self->animIndex = animIndex;
-        didAnimChange =
-            SubS_ChangeAnimationByInfoS((SkelAnime*)((char*)&self->skelAnime + 4), sEnAhAnimationInfo, animIndex);
-        CopyF32(&self->animPlaySpeed, &self->skelAnime.startFrame);
+        didAnimChange = SubS_ChangeAnimationByInfoS(&self->skelAnime, sEnAhAnimationInfo, animIndex);
+        CopyF32(&self->animPlaySpeed, &self->skelAnime.playSpeed);
     }
 
     return didAnimChange;

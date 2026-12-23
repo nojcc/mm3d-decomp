@@ -1182,6 +1182,15 @@ void FUN_004c3180(void* arg0, s32 limbIndex, MtxF* mtx, Actor* self);
 void FUN_004e2d64(struct Actor* thisx, struct PlayState* play);
 void FUN_004e29b0(struct Unk3D3CB4* self, struct PlayState* play);
 void FUN_003ea8b0(struct Unk491BF8* self, struct PlayState* play);
+void FUN_00191e88(void* player, void* anim, f32 frame);
+struct Unk4A50B4;
+void FUN_003d5438(struct Unk4A50B4* self, struct PlayState* play);
+struct Unk2FDAC8;
+void FUN_0055a12c(struct Unk2FDAC8* self, struct PlayState* play);
+struct Unk17BFA4Entry* FUN_0017bfa4(struct Unk17BFA4* self, u32 handle);
+void FUN_00130c10(struct Unk17BFA4Entry* self, f32 value);
+struct Unk30B8EC;
+void FUN_0056cba4(struct Unk30B8EC* self, struct PlayState* play);
 
 #ifdef __cplusplus
 }

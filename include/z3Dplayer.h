@@ -310,7 +310,8 @@ typedef struct Player {
     } av2; // mm's av2 (BossHakugin_Throw)
     /* 0x11E50 */ char unk_11E50[0x1C];
     /* 0x11E6C */ f32 unk_B08; // mm's name; the great fairy's training compares it with 0.85f
-    /* 0x11E70 */ char unk_11E70[0x1C];
+    /* 0x11E70 */ f32 unk_B0C; // mm's name, at mm's offset plus 0x11364 like unk_B08
+    /* 0x11E74 */ char unk_11E74[0x18];
     /* 0x11E8C */ s16 unk_B28; // mm's name, at mm's offset plus 0x11364 like unk_B08 (FUN_0023bd34 tests it for 0)
     /* 0x11E8E */ char unk_11E8E[0x3];
     /* 0x11E91 */ u8 unk_B2B; // mm's: EnOt's func_80B5CEC8 sets 29 near the seahorse
