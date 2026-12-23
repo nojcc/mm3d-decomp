@@ -10342,3 +10342,21 @@ run,address,name,outcome,words_off,reason
 26,0061afd4,FUN_0061afd4,skipped,,compiler-made: a static initialiser for a global object
 26,0061b710,FUN_0061b710,skipped,,compiler-made: a static initialiser for a global object
 26,0016e478,FUN_0016e478,skipped,,"data, not code: the row covers a table"
+26,0026b70c,FUN_0026b70c,match,0,moves the limb 0 by the vector at +0x61C; in src/game/unsorted/limb_0_offset_61c.cpp
+26,00289f98,FUN_00289f98,match,0,"sets a vector to three random numbers, each times a scale; in src/game/unsorted/random_vec_scaled.cpp"
+26,005f28c4,FUN_005f28c4,match,0,"shows a frame of the animation at +0x288, or none for a negative one; in src/game/unsorted/show_frame_or_none_2.cpp"
+26,005f0920,FUN_005f0920,match,0,"shows the frame after the given one of the animation at +0x2A4, or none for a negative one; in src/game/unsorted/show_frame_or_none_2.cpp"
+26,005dae28,FUN_005dae28,match,0,"sets a record up with FUN_001c2074, then the fields after it; in src/game/unsorted/record_then_fields_10_to_1d.cpp"
+26,003b6a30,FUN_003b6a30,match,0,turns the limb 18 by the angle at +0x56BC; in src/game/unsorted/limb_18_by_56bc.cpp
+26,001dd020,FUN_001dd020,match,0,"shows a frame of the layout's animation ""number""; in src/game/unsorted/number_anim_frame.cpp"
+26,002bcf2c,FUN_002bcf2c,near_miss,3,"the C keeps the matrix in another register across the zero vector's stores, one instruction more than the game"
+26,002bd384,FUN_002bd384,near_miss,3,"the C keeps the matrix in another register across the zero vector's stores, one instruction more than the game"
+26,002bd5c8,FUN_002bd5c8,near_miss,3,"the C keeps the matrix in another register across the zero vector's stores, one instruction more than the game"
+26,00534b88,FUN_00534b88,near_miss,3,"the C keeps the matrix in another register across the zero vector's stores, one instruction more than the game"
+26,00364a18,FUN_00364a18,near_miss,3,"the C keeps the matrix in another register across the zero vector's stores, one instruction more than the game"
+26,001e86d8,FUN_001e86d8,near_miss,14,the game passes three stack arguments through float registers (int-vfp)
+26,001ecd54,FUN_001ecd54,near_miss,14,the game passes three stack arguments through float registers (int-vfp)
+26,004e3bdc,EnRailgibud_SetupWalkInCircles,near_miss,4,"the game stores the byte through the animation's address, the C through the actor's"
+26,001c312c,FUN_001c312c,near_miss,2,the count and the mask are stepped in the other order
+26,001c31a0,FUN_001c31a0,near_miss,2,the count and the mask are stepped in the other order
+26,001c396c,FUN_001c396c,near_miss,2,the count and the mask are stepped in the other order
