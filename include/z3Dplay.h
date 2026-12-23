@@ -255,7 +255,9 @@ typedef struct PlayState {
     /* 0x865C */ s16 bButtonInterfaceDoAction;       // mm's interfaceCtx field
     /* 0x865E */ char unk_865E[0xA];
     /* 0x8668 */ int16_t minigamePoints; // mm's interfaceCtx.minigamePoints (EffectSsExtra_Update)
-    /* 0x866A */ char unk_866A[0x8];
+    /* 0x866A */ char unk_866A[0x2];
+    /* 0x866C */ uint16_t minigameAmmo; // mm's interfaceCtx.minigameAmmo (func_808305BC)
+    /* 0x866E */ char unk_866E[0x4];
     /* 0x8672 */ int16_t aButtonAlpha; // PlayActionIcon_Update fades the A button toward it; not run
     /* 0x8674 */ char unk_8674[0x1A];
     /* 0x868E */ u8 minigameState; // mm's interfaceCtx.minigameState: MINIGAME_STATE_*
@@ -269,7 +271,9 @@ typedef struct PlayState {
     /* 0x86AC */ u16 gameOverState; // mm's gameOverCtx.state, where EnItem00_Update reads it (read, not run)
     /* 0x86AE */ char unk_86AE[0x6];
     /* 0x86B4 */ Vec3f sunPos; // mm's envCtx.sunPos (ShotSun_UpdateHyliaSun)
-    /* 0x86C0 */ char unk_86C0[0x46];
+    /* 0x86C0 */ char unk_86C0[0x44];
+    /* 0x8704 */ uint8_t lightMode;             // mm's envCtx.lightMode (Environment_ChangeLightSetting)
+    /* 0x8705 */ uint8_t lightConfig;           // mm's envCtx.lightConfig
     /* 0x8706 */ uint8_t changeLightNextConfig; // mm's envCtx.changeLightNextConfig (func_80966BF4)
     /* 0x8707 */ uint8_t changeLightEnabled;    // mm's envCtx.changeLightEnabled
     /* 0x8708 */ uint16_t changeLightTimer;     // mm's envCtx.changeLightTimer

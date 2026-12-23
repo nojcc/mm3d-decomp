@@ -11119,3 +11119,103 @@ run,address,name,outcome,words_off,reason
 26,0014a2a0,FUN_0014a2a0,skipped,,hand-written assembly: the video decoder's block copy
 26,0014b4f4,FUN_0014b4f4,skipped,,hand-written assembly: the video decoder's color conversion
 26,0014c040,FUN_0014c040,skipped,,hand-written assembly: the video decoder's color conversion
+26,00455d68,FUN_00455d68,match,0,"plays its animation, picks the next once it has ended, and runs its action; in src/game/unsorted/anim_then_next_then_action.cpp"
+26,001c5a00,FUN_001c5a00,match,0,reads a number stored in up to four bytes of seven bits; in src/game/unsorted/seven_bit_number.cpp
+26,0021c2c0,Environment_ChangeLightSetting,match,0,"changes the light setting, or keeps the current one to go back to. mm's function of that name, written from the game's code; in src/game/z_kankyo_3.cpp"
+26,00379554,FUN_00379554,match,0,"starts its last animation, then either follows the player at 110 or turns to its shape's heading; in src/game/unsorted/last_animation_then_turn.cpp"
+26,00476078,FUN_00476078,match,0,"fades an effect's two alphas by its speeds, scaled to the frame rate; in src/game/unsorted/effect_two_alphas.cpp"
+26,0022f5bc,FUN_0022f5bc,match,0,"finds the item and the arrow the player shoots, and how many are left; in src/game/unsorted/shot_item_and_ammo.cpp"
+26,003ca67c,FUN_003ca67c,match,0,"ends the race once 14 dogs are in, or 10 and the timer is out; in src/game/actors/En_Aob_01/z_en_aob_01_3.cpp"
+26,00541050,FUN_00541050,match,0,"turns to its heading, speeds up, holds its height within 1000 of its base, and goes away when far; in src/game/unsorted/speed_up_and_hold_height.cpp"
+26,0038a66c,FUN_0038a66c,match,0,"counts its timers down, runs its action and slides by its push; in src/game/unsorted/timers_action_and_push.cpp"
+26,002c2270,FUN_002c2270,match,0,"finds its owner, and makes its twelve models once the owner's object is loaded; in src/game/unsorted/twelve_models_of_owner.cpp"
+26,005b51d0,FUN_005b51d0,match,0,"draws a list's models and panes, the models' near or far part; in src/game/unsorted/draw_list_of_models.cpp"
+26,0015aea4,FUN_0015aea4,near_miss,32,"the size test's arithmetic, and the fill loop is unrolled in another shape"
+26,001b3df8,FUN_001b3df8,near_miss,40,the registers are saved and the two arrays addressed in another order
+26,005b0f84,FUN_005b0f84,near_miss,8,the game loads each name in its own branch; the C picks one with conditional adds
+26,00109a8c,FUN_00109a8c,near_miss,45,the game unrolls the inner loop with float block copies; the C copies through core registers
+26,00129fd4,FUN_00129fd4,near_miss,20,"the registers of the search loop, which the game leaves in the middle"
+26,0014b42c,FUN_0014b42c,skipped,,hand-written assembly
+26,0014bf78,FUN_0014bf78,skipped,,hand-written assembly
+26,001c0bbc,ScheduleData_ResetCycle,near_miss,9,"the byte is reached with a different split of its offset, and the flag's row offset is kept in a register"
+26,002a264c,FUN_002a264c,near_miss,8,"which float registers hold the constants, and when they are loaded"
+26,004b3060,FUN_004b3060,near_miss,2,destination argument first: the order of the call's first two arguments
+26,005d5d50,FUN_005d5d50,near_miss,15,the source address is computed in another order
+26,006138a0,FUN_006138a0,near_miss,30,"the registers, and the C keeps a constant 2 where the game keeps 0"
+26,00116cec,FUN_00116cec,near_miss,39,the size is rounded before the object is loaded
+26,001c4110,FUN_001c4110,near_miss,19,the registers r5 and r8 are swapped
+26,002eee8c,FUN_002eee8c,near_miss,19,when the addresses of the two animation fields are computed
+26,005c1f28,FUN_005c1f28,near_miss,25,the game keeps two constant arguments in registers across the loop
+26,0014abf4,FUN_0014abf4,skipped,,hand-written assembly
+26,0014bbe0,FUN_0014bbe0,skipped,,hand-written assembly
+26,00176998,FUN_00176998,near_miss,17,"the registers of the delay and alpha, and the order of the constants"
+26,0029a940,FUN_0029a940,near_miss,27,"the registers r4 and r5 are swapped, and the change test's branches"
+26,002f38d4,FUN_002f38d4,near_miss,5,the constant and the converted value are in each other's registers
+26,004cf05c,FUN_004cf05c,near_miss,6,"when the distance constant is loaded, and the order of a subtraction"
+26,005d59bc,FUN_005d59bc,near_miss,32,the game reloads the limit and saves fewer registers
+26,0014a408,FUN_0014a408,skipped,,hand-written assembly
+26,0014a4e0,FUN_0014a4e0,skipped,,hand-written assembly
+26,0017c58c,FUN_0017c58c,near_miss,18,the list ends are computed in another order
+26,00299a50,FUN_00299a50,near_miss,10,the order of the two branches that choose the item and text
+26,003b8758,FUN_003b8758,near_miss,11,"the constant 2 is loaded after the speed, and the divisor's conversion"
+26,0058bcec,FUN_0058bcec,near_miss,13,the order the constants are stored
+26,005dca4c,FUN_005dca4c,near_miss,17,the stack frame: one more saved register and 4 bytes less
+26,006119f0,FUN_006119f0,near_miss,24,the entry's address is computed once in the game and twice in the C
+26,00611ac4,FUN_00611ac4,near_miss,24,the entry's address is computed once in the game and twice in the C
+26,00114014,FUN_00114014,near_miss,36,the three fill loops are unrolled in another shape
+26,0014acc4,FUN_0014acc4,skipped,,hand-written assembly
+26,0014b354,FUN_0014b354,skipped,,hand-written assembly
+26,0014bcb0,FUN_0014bcb0,skipped,,hand-written assembly
+26,00154ed4,FUN_00154ed4,near_miss,0,table row: the row does not hold one whole function
+26,005303bc,FUN_005303bc,near_miss,27,the inlined animation change loads its table fields in another order
+26,00149370,FUN_00149370,near_miss,6,"the test of the packed 16 bit halves, and one missing reload"
+26,0014ab18,FUN_0014ab18,skipped,,hand-written assembly
+26,0014bb04,FUN_0014bb04,skipped,,hand-written assembly
+26,001dca60,FUN_001dca60,near_miss,10,the minimum is chosen with movhi where the game has movls
+26,005b2dc0,FUN_005b2dc0,near_miss,34,the loop counter and the constant are in other registers
+26,0014a328,FUN_0014a328,skipped,,hand-written assembly
+26,0014be98,FUN_0014be98,skipped,,hand-written assembly
+26,00155078,FUN_00155078,near_miss,32,the game saves more registers and computes the list's end first
+26,00207950,FUN_00207950,near_miss,34,the inlined button test and the sword's lookup
+26,005d05b8,FUN_005d05b8,near_miss,12,the game loads whole words where the C loads halfwords
+26,005ec844,FUN_005ec844,near_miss,17,"the exponent's test sets the flags in the C, and more registers are saved"
+26,0015c86c,FUN_0015c86c,near_miss,2,the two tests joined with cmpne where the game branches
+26,001e85a4,FUN_001e85a4,near_miss,8,a pair of floats copied through a core register
+26,004b2240,FUN_004b2240,near_miss,6,when the addresses of two arguments are computed
+26,005e24f0,FUN_005e24f0,near_miss,26,"the registers saved, and the order of the two loads"
+26,0014e4f8,FUN_0014e4f8,near_miss,35,the registers of the pointer and the counter
+26,002c0cf0,FUN_002c0cf0,near_miss,18,the order of the constants of an address
+26,003c05bc,FUN_003c05bc,near_miss,11,"when two addresses are loaded, and a zero loaded early"
+26,005c12dc,FUN_005c12dc,near_miss,8,the icon's frame is chosen out of line in the game and inline in the C
+26,00155f64,FUN_00155f64,near_miss,26,the registers r4 and r5 are swapped
+26,00608d88,FUN_00608d88,near_miss,39,"the registers of the arguments, and two values the C loads early"
+26,00123548,FUN_00123548,near_miss,36,the registers of the loop's constants
+26,0019f730,FUN_0019f730,skipped,,hand-written assembly
+26,001a5d30,FUN_001a5d30,skipped,,hand-written assembly
+26,001ac330,FUN_001ac330,skipped,,hand-written assembly
+26,001d9a80,FUN_001d9a80,near_miss,30,"the registers of the loop, and the order of two loads"
+26,0043d49c,FUN_0043d49c,near_miss,7,"when two constants are loaded, and the branches of the closest point's test"
+26,005be6fc,FUN_005be6fc,near_miss,22,"the flag words are stored with one block store, and in other registers"
+26,005cab20,FUN_005cab20,near_miss,46,the game keeps the coordinates on the stack and loads the 16 bit mask
+26,0020e9c8,FUN_0020e9c8,near_miss,22,"the registers of the button loop, and a constant loaded early"
+26,002413f0,FUN_002413f0,skipped,,hand-written assembly
+26,00389ec0,FUN_00389ec0,near_miss,28,a vector copied with a block load where the game copies word by word
+26,005c88c0,FUN_005c88c0,near_miss,31,the order the three colours are computed in
+26,005c89c4,FUN_005c89c4,near_miss,35,the order the three colours are computed in
+26,005ca198,FUN_005ca198,near_miss,15,"two constants are in each other's registers, and the row offset is computed early"
+26,005ca29c,FUN_005ca29c,near_miss,32,"the registers, and the row offset is computed early"
+26,005cb3d8,FUN_005cb3d8,near_miss,41,the game keeps the shift on the stack and loads the 16 bit mask
+26,005e3ab8,FUN_005e3ab8,near_miss,42,the inlined list code saves fewer registers in the C
+26,0014a6c8,FUN_0014a6c8,skipped,,hand-written assembly
+26,001b6788,FUN_001b6788,near_miss,21,"the inlined list code, which the game keeps in one copy"
+26,001d42d4,_ZN10OcarinaMgr15SetPlaybackSongEaa,near_miss,20,"a constant loaded early, and the register of an address"
+26,0046bfd8,FUN_0046bfd8,near_miss,46,the game reloads the save's table each time; the C keeps it in registers
+26,005ca73c,FUN_005ca73c,near_miss,26,the game keeps the coordinates on the stack and loads the 16 bit mask
+26,005cc3cc,FUN_005cc3cc,near_miss,29,the order the three colours are computed in
+26,005ec308,_ZN10AnimPlayer4StepEv,near_miss,1,"a call the linker removed, on a local object"
+26,0014b6c8,FUN_0014b6c8,skipped,,hand-written assembly
+26,0019f09c,FUN_0019f09c,skipped,,hand-written assembly
+26,0019f3f0,FUN_0019f3f0,skipped,,hand-written assembly
+26,001a569c,FUN_001a569c,skipped,,hand-written assembly
+26,001a59f0,FUN_001a59f0,skipped,,hand-written assembly
+26,001abc9c,FUN_001abc9c,skipped,,hand-written assembly

@@ -25,7 +25,9 @@ typedef struct EnRacedog {
     /* 0x7DC */ s32 currentPoint;
     /* 0x7E0 */ char unk_7E0[0xA];
     /* 0x7EA */ s16 selectedDogIndex;
-    /* 0x7EC */ char unk_7EC[0xC];
+    /* 0x7EC */ char unk_7EC[0x8];
+    /* 0x7F4 */ u16 raceStatus; // 3 once the dog is in
+    /* 0x7F6 */ char unk_7F6[0x2];
     /* 0x7F8 */ Vec3f prevRot;
     /* 0x804 */ Vec3f curRot;
 } EnRacedog;

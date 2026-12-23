@@ -254,10 +254,10 @@ typedef struct CommonData {
     /* 0x0368C */ int16_t magicFillTarget;
     /* 0x0368E */ int16_t magicToConsume;
     /* 0x03690 */ int16_t magicToAdd;
-    /* 0x03692 */ int16_t unk_03692;      // FUN_003be418 sets it to 320
-    /* 0x03694 */ uint16_t sunsSongState; // SUNSSONG_*: the N64 game's gSaveContext.sunsSongState
-    /* 0x03696 */ char unk_03696[0x2];
-    /* 0x03698 */ uint16_t minigameScore; // mm's gSaveContext.minigameScore
+    /* 0x03692 */ int16_t unk_03692;       // FUN_003be418 sets it to 320
+    /* 0x03694 */ uint16_t sunsSongState;  // SUNSSONG_*: the N64 game's gSaveContext.sunsSongState
+    /* 0x03696 */ uint16_t minigameStatus; // mm's gSaveContext.minigameStatus: 1 is active (func_808305BC)
+    /* 0x03698 */ uint16_t minigameScore;  // mm's gSaveContext.minigameScore
     /* 0x0369A */ char unk_0369A[0x4];
     /* 0x0369E */ uint16_t nextCutsceneIndex; // the N64 game's gSaveContext.nextCutsceneIndex (DmTag)
     /* 0x036A0 */ char unk_036A0[0x4];

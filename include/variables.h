@@ -303,6 +303,7 @@ extern Unk6A3DC8* D_006A3DC8;       // 0x006A3DC8: the live objects by id
 extern s32 D_0064FB70[4];           // 0x0064FB70: the live models, and the lists that made them; [3]: single models
 extern struct Unk76F924 D_0076F924; // 0x0076F924: the map's chests
 extern InitChainEntry D_0068B62C[]; // 0x0068B62C
+extern s32 D_0062549C[];            // 0x0062549C: model indexes by set of 12, -1 none (FUN_002c2270)
 
 #ifdef __cplusplus
 }

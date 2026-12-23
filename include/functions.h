@@ -1456,6 +1456,11 @@ void FUN_00417ebc(struct Actor* thisx, struct PlayState* play); // 0x417EBC
 struct ItemScreen;
 struct UiScreenContext;
 void FUN_005a1358(struct ItemScreen* self, struct UiScreenContext* context); // 0x5A1358
+s32 FUN_0018eab8(s32 seqPlayerIndex);                                        // 0x18EAB8: mm's AudioSeq_GetActiveSeqId
+void FUN_004196cc(struct Unk4196CC* self, struct PlayState* play);           // 0x4196CC
+void FUN_00270570(void);                                                     // 0x270570, not read yet
+void FUN_004ba8b8(struct Actor* thisx, struct PlayState* play);              // 0x4BA8B8, a draw function
+void FUN_005726d8(void);                                                     // 0x5726D8, not read yet
 
 #ifdef __cplusplus
 }
