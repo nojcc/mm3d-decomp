@@ -109,13 +109,14 @@ The SDK reaches the system by system calls and by commands to its services. A co
 the thread's command buffer (`mrc p15, 0, rX, c13, c0, 3`, +0x80) and sent with `svc 0x32` on the service's handle;
 the header holds the command's number and its parameter counts. The names below are
 [libctru](https://github.com/devkitPro/libctru)'s, which documents the same services openly (read at `b6a1487`).
-They are not the SDK's own names. Read from the image, not run.
+Commands libctru has no function for are named from the Azahar emulator ("Names from Azahar", below).
+Neither gives the SDK's own names. Read from the image, not run.
 
 A function has a full name when all three hold:
 
 - the header word, system call number or GPU command number is in its code, or in the one function it wraps;
 - the handle is known to be the service's: the code opens it by the service's name;
-- libctru has that number with the same parameter counts under that service.
+- libctru, or Azahar where libctru has no function, has that number with the same parameter counts under that service.
 
 One command can have several functions. The one that sends it has libctru's name, and a wrapper adds a suffix of
 this project's: `_Locked` (holds the APT lock), `_WithSession` (fills in the session handle), `_CheckResult` (tests
@@ -344,6 +345,7 @@ what a libctru function does, step for step, but no command or single system cal
 
 Camera commands go to the handle at `0x6B094C`. No service name is loaded for it, but of libctru's services only
 `cam` has all four numbers (libctru's code leaves out the second one's parameter; its comment gives this header).
+Azahar gives the four the same names, in its camera services only, but cannot settle which service the handle is for.
 
 | Address | Candidate | Command |
 |---|---|---|
@@ -374,31 +376,47 @@ placed function calls them, so the `names` check does not accept a full name.
 | `0x1637F4` | `Y2RU_SetTransferEndInterrupt_CheckResult` | `y2r:u` | `0x000d0040` | `0x17B6C4`, then tests the result |
 | `0x163810` | `Y2RU_SetAlpha_CheckResult` | `y2r:u` | `0x00220040` | `0x17B700`, then tests the result |
 
-### Commands without a name
+### Names from Azahar
 
-libctru has no function for these numbers under their service.
+libctru has no function for these commands. The [Azahar](https://github.com/azahar-emu/azahar) emulator implements the
+services and lists their commands by number and name (`src/core/hle/service`, read at `47578f8e`). Only its names are
+used, with libctru's prefix for the service; `IRUSER_` is this project's, after `HIDUSER_`. A name is full when Azahar
+also gives the command's parameters and they are the ones the header in the game's code counts.
 
-| Address | Service | Command |
-|---|---|---|
-| `0x108C90` | APT | `0x00550040` |
-| `0x114FF0` | `gsp::Gpu` | `0x001e0080` |
-| `0x115420` | APT | `0x003b0040` |
-| `0x122AB4` | `hid:USER` | `0x00160000` |
-| `0x122B88` | `ndm:u` | `0x00140040` |
-| `0x151700` | `ir:USER` | `0x00090000` |
-| `0x151730` | `ir:USER` | `0x00020000` |
-| `0x151760` | `ir:USER` | `0x00040000` |
-| `0x151790` | `ir:USER` | `0x00030000` |
-| `0x151CAC` | `dsp::DSP` | `0x00200040` |
-| `0x1D5D98` | `ir:USER` | `0x000b0000` |
-| `0x1D5DD4` | `ir:USER` | `0x00190040` |
-| `0x1D5E0C` | `ir:USER` | `0x00180182` |
-| `0x1D9588` | `ir:USER` | `0x000e0042` |
-| `0x1D95D0` | `ir:USER` | `0x000a0000` |
-| `0x1D960C` | `ir:USER` | `0x00060040` |
-| `0x1D9648` | `ir:USER` | `0x000c0000` |
-| `0x1D9684` | `ir:USER` | `0x000d0042` |
-| `0x5D0C60` | APT | `0x00160040` |
+| Address | Name | Service | Command | Traced through |
+|---|---|---|---|---|
+| `0x108C90` | `APT_SetScreenCapturePostPermission` | APT | `0x00550040` | sends it |
+| `0x114FF0` | `GSPGPU_SetInternalPriorities` | `gsp::Gpu` | `0x001e0080` | sends it |
+| `0x115420` | `APT_CancelLibraryApplet` | APT | `0x003b0040` | sends it |
+| `0x122AB4` | `HIDUSER_GetGyroscopeLowCalibrateParam` | `hid:USER` | `0x00160000` | sends it |
+| `0x122B88` | `NDMU_OverrideDefaultDaemons` | `ndm:u` | `0x00140040` | sends it |
+| `0x151700` | `IRUSER_Disconnect` | `ir:USER` | `0x00090000` | sends it |
+| `0x151730` | `IRUSER_FinalizeIrNop` | `ir:USER` | `0x00020000` | sends it |
+| `0x151CAC` | `DSP_ForceHeadphoneOut` | `dsp::DSP` | `0x00200040` | sends it |
+| `0x1CABE4` | `IRUSER_Disconnect_CheckResult` | `ir:USER` | `0x00090000` | `0x151700`, then tests the result |
+| `0x1CFD04` | `IRUSER_GetSendEvent_ToEvent` | `ir:USER` | `0x000b0000` | `0x1D5D98`, then stores the handle in the caller's event object |
+| `0x1D55AC` | `IRUSER_GetReceiveEvent_ToEvent` | `ir:USER` | `0x000a0000` | `0x1D95D0`, then stores the handle in the caller's event object |
+| `0x1D5D00` | `IRUSER_GetConnectionStatusEvent_ToEvent` | `ir:USER` | `0x000c0000` | `0x1D9648`, then stores the handle in the caller's event object |
+| `0x1D5D98` | `IRUSER_GetSendEvent` | `ir:USER` | `0x000b0000` | sends it |
+| `0x1D5DD4` | `IRUSER_ReleaseReceivedData` | `ir:USER` | `0x00190040` | sends it |
+| `0x1D5E0C` | `IRUSER_InitializeIrNopShared` | `ir:USER` | `0x00180182` | sends it |
+| `0x1D95D0` | `IRUSER_GetReceiveEvent` | `ir:USER` | `0x000a0000` | sends it |
+| `0x1D960C` | `IRUSER_RequireConnection` | `ir:USER` | `0x00060040` | sends it |
+| `0x1D9648` | `IRUSER_GetConnectionStatusEvent` | `ir:USER` | `0x000c0000` | sends it |
+| `0x1D9684` | `IRUSER_SendIrNop` | `ir:USER` | `0x000d0042` | sends it |
+| `0x5D0C60` | `APT_PreloadLibraryApplet` | APT | `0x00160040` | sends it |
+
+For `DSP_ForceHeadphoneOut` Azahar's table and code agree with the game (0x20, one parameter); the header in its comment
+(`0x00020040`) is a misprint.
+
+For these Azahar has only the number and the name, so they are candidates and keep `FUN_<address>`. All are `ir:USER`'s.
+
+| Address | Candidate | Command | Traced through |
+|---|---|---|---|
+| `0x13C47C` | `IRUSER_ClearSendBuffer_CheckResult` | `0x00040000` | `0x151760`, then tests the result |
+| `0x151760` | `IRUSER_ClearSendBuffer` | `0x00040000` | sends it |
+| `0x151790` | `IRUSER_ClearReceiveBuffer` | `0x00030000` | sends it |
+| `0x1D9588` | `IRUSER_SendIrNopLarge` | `0x000e0042` | sends it; `0x1D5D44` calls it for more than 252 bytes and `IRUSER_SendIrNop` for the rest |
 
 ### Purpose known, name not known
 

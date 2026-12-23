@@ -37,6 +37,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00108a8c,FUN_00108a8c,,,
 00108c00,APT_CloseApplication,,,
 00108c54,APT_PrepareToCloseApplication,,,
+00108c90,APT_SetScreenCapturePostPermission,,,
 001090e0,FUN_001090e0,,,
 001091f8,FUN_001091f8,,,
 00109340,FUN_00109340,,,
@@ -96,12 +97,14 @@ vaddr,name,mangled,candidate,candidate_evidence
 00114f14,FUN_00114f14,,,
 00114fac,FUN_00114fac,,,
 00114fdc,FUN_00114fdc,,,
+00114ff0,GSPGPU_SetInternalPriorities,,,
 001150ac,FUN_001150ac,,,
 001150bc,FUN_001150bc,,,
 00115150,FUN_00115150,,,
 001151ac,FUN_001151ac,,,
 00115374,APT_Initialize,,,
 001153c4,APT_GetLockHandle,,,
+00115420,APT_CancelLibraryApplet,,,
 001155e8,FUN_001155e8,_ZN9Unk1155E8C1Ev,,
 001156f4,FUN_001156f4,,,
 001159dc,FUN_001159dc,,,
@@ -155,8 +158,10 @@ vaddr,name,mangled,candidate,candidate_evidence
 00122650,TouchPanelReader_ReadLatest,,,
 001226d4,FUN_001226d4,,,
 00122a84,HIDUSER_EnableAccelerometer,,,
+00122ab4,HIDUSER_GetGyroscopeLowCalibrateParam,,,
 00122b10,HIDUSER_GetGyroscopeRawToDpsCoefficient,,,
 00122b50,NDMU_SuspendDaemons,,,
+00122b88,NDMU_OverrideDefaultDaemons,,,
 00122bc4,srvReceiveNotification,,,
 00123750,FUN_00123750,,,
 00123760,FUN_00123760,,,
@@ -369,6 +374,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0013c100,FSUSER_GetPriority_WithSession,,,
 0013c17c,FUN_0013c17c,_ZN9Unk63ACDC8vfunc_28EPiPvj,,
 0013c184,FUN_0013c184,_ZN13Unk13C184File4ReadEPiPvj,,
+0013c47c,FUN_0013c47c,,IRUSER_ClearSendBuffer_CheckResult,Azahar: names ir:USER command 0x00040000 but gives no parameters to compare
 0013c524,FUN_0013c524,,LightLock_Unlock,"libctru: negates the lock word and wakes one waiter (svc 0x22, type 0) if any"
 0013c578,FUN_0013c578,,LightLock_TryLock,libctru: negates a positive lock word without waiting; it returns 1 for success where libctru returns 0
 0013c5a8,FUN_0013c5a8,,LightLock_Lock,"libctru: negates a positive lock word, or counts itself as waiting and waits on it (svc 0x22, type 1)"
@@ -514,12 +520,17 @@ vaddr,name,mangled,candidate,candidate_evidence
 001515f4,FSUSER_GetPriority,,,
 0015162c,FSUSER_ControlArchive,,,
 00151698,FUN_00151698,,,
+00151700,IRUSER_Disconnect,,,
+00151730,IRUSER_FinalizeIrNop,,,
+00151760,FUN_00151760,,IRUSER_ClearSendBuffer,Azahar: names ir:USER command 0x00040000 but gives no parameters to compare
+00151790,FUN_00151790,,IRUSER_ClearReceiveBuffer,Azahar: names ir:USER command 0x00030000 but gives no parameters to compare
 001517c0,FUN_001517c0,,LightEvent_TryWait,"libctru: true at 1, or when it takes 0 back to -1"
 00151810,FUN_00151810,,LightSemaphore_Acquire,"libctru: takes one from the count, or counts itself at +4 and waits (svc 0x22); its count is always 1"
 001518c4,FUN_001518c4,,LightSemaphore_Release,libctru: adds up to the maximum at +6 and wakes waiters (svc 0x22)
 00151bac,CFGU_SecureInfoGetRegion_ByValue,,,
 00151c24,DSP_LoadComponent,,,
 00151c84,DSP_UnloadComponent,,,
+00151cac,DSP_ForceHeadphoneOut,,,
 00151ce4,FUN_00151ce4,,,
 00151d04,FUN_00151d04,,,
 00151f44,FUN_00151f44,,,
@@ -1225,6 +1236,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 001ca5ac,FUN_001ca5ac,_ZN10OcarinaMgrD1Ev,,
 001ca5c0,ScheduleData_StepKnown,,,
 001ca7bc,ScheduleData_StepDone,,,
+001cabe4,IRUSER_Disconnect_CheckResult,,,
 001cb900,FUN_001cb900,,,
 001cb960,FUN_001cb960,,,
 001cbb0c,FUN_001cbb0c,,,
@@ -1258,6 +1270,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 001cfa74,FUN_001cfa74,,,
 001cfb14,OcarinaMgr_SetInstrument,_ZN10OcarinaMgr13SetInstrumentEh,,
 001cfcf4,FUN_001cfcf4,,,
+001cfd04,IRUSER_GetSendEvent_ToEvent,,,
 001d0344,FUN_001d0344,,,
 001d0f28,FUN_001d0f28,,,
 001d0f8c,FUN_001d0f8c,,,
@@ -1281,7 +1294,12 @@ vaddr,name,mangled,candidate,candidate_evidence
 001d42d4,OcarinaMgr_SetPlaybackSong,_ZN10OcarinaMgr15SetPlaybackSongEaa,,
 001d5318,Unk7CDB30_Ctor,_ZN9Unk7CDB30C1Ev,,
 001d5348,Unk7CDB30_Dtor,_ZN9Unk7CDB30D1Ev,,
+001d55ac,IRUSER_GetReceiveEvent_ToEvent,,,
 001d5ca8,FUN_001d5ca8,,,
+001d5d00,IRUSER_GetConnectionStatusEvent_ToEvent,,,
+001d5d98,IRUSER_GetSendEvent,,,
+001d5dd4,IRUSER_ReleaseReceivedData,,,
+001d5e0c,IRUSER_InitializeIrNopShared,,,
 001d60d0,FUN_001d60d0,,,
 001d633c,FUN_001d633c,,,
 001d6430,FUN_001d6430,,,
@@ -1312,6 +1330,11 @@ vaddr,name,mangled,candidate,candidate_evidence
 001d9028,FUN_001d9028,,Math3D_PointDistSqToLineXY,"byte match with this counterpart; ambiguous: 0 zeldaret functions and 3 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 001d90bc,FUN_001d90bc,,Math3D_PointDistSqToLineYZ,"byte match with this counterpart; ambiguous: 0 zeldaret functions and 3 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 001d93d0,FUN_001d93d0,,,
+001d9588,FUN_001d9588,,IRUSER_SendIrNopLarge,Azahar: names ir:USER command 0x000e0042 but gives no parameters to compare
+001d95d0,IRUSER_GetReceiveEvent,,,
+001d960c,IRUSER_RequireConnection,,,
+001d9648,IRUSER_GetConnectionStatusEvent,,,
+001d9684,IRUSER_SendIrNop,,,
 001d9860,FUN_001d9860,,,
 001d9918,FUN_001d9918,,,
 001d9984,FUN_001d9984,,,
@@ -7359,6 +7382,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 005d0548,FUN_005d0548,,,
 005d0b10,FUN_005d0b10,,,
 005d0c10,APT_StartLibraryApplet,,,
+005d0c60,APT_PreloadLibraryApplet,,,
 005d0c98,APT_PrepareToStartLibraryApplet,,,
 005d0cfc,FUN_005d0cfc,,,
 005d0df8,FUN_005d0df8,,,

@@ -8,7 +8,7 @@ symbols/functions.csv has five columns:
             empty for a function compiled with C linkage
   candidate           for a FUN_<address> whose code matches a zeldaret function too ambiguous to
                       name it by (tools/checks/name_evidence.py), that function's name; or libctru's
-                      name for an SDK function (docs/sdk.md)
+                      or Azahar's name for an SDK function (docs/sdk.md)
   candidate_evidence  why it is a candidate and what evidence is missing
 
 A function's *symbol* is its mangled name if it has one, else its name: that is what compiled

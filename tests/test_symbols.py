@@ -46,6 +46,7 @@ def test_the_committed_mangled_names_demangle():
         ("threadCreate", True),
         ("ndspChnWaveBufAdd", True),
         ("__sync_init", True),
+        ("IRUSER_SendIrNop", True),
         ("nngxRunCmdlist", True),
         ("FUN_00192c40", False),
         ("Actor_UpdateAll", False),
