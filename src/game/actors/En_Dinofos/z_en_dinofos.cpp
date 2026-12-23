@@ -501,14 +501,11 @@ void EnDinofos_Walk(EnDinofos* self, PlayState* play) {
     }
 }
 
-#ifdef NON_MATCHING
-// 19 off, one short. The playSpeed store uses the combined skelAnime offset; the game hoists the base and stores
-// through it. FUN_004f7144 stays a call (1 off) and the game inlined the store.
 void EnDinofos_DodgeProjectile(EnDinofos* self, PlayState* play) {
     Math_ScaledStepToS(&self->actor.shape.rot.y, self->actor.yawTowardsPlayer, 0xBB8);
     Math_StepToF(&self->actor.speed, 0.0f, 2.0f);
-    self->skelAnime.playSpeed =
-        (1.0f + fabsf(self->actor.speed * (1.0f / 15.0f))) * ((self->actor.speed >= 0.0f) ? 1.0f : -1.0f);
+    FUN_004f7144(&self->skelAnime,
+                 (1.0f + fabsf(self->actor.speed * (1.0f / 15.0f))) * ((self->actor.speed >= 0.0f) ? 1.0f : -1.0f));
     self->actor.world.rot.y = BINANG_ADD(self->actor.shape.rot.y, 0x4000);
     SkelAnime_Update(&self->skelAnime);
     if (self->sidestepTimer != 0) {
@@ -520,7 +517,6 @@ void EnDinofos_DodgeProjectile(EnDinofos* self, PlayState* play) {
         Actor_PlaySfx(&self->actor, NA_SE_EN_RIZA_WALK);
     }
 }
-#endif
 
 // Inlined into EnDinofos_ChooseJump.
 static void EnDinofos_SetupJump(EnDinofos* self) {

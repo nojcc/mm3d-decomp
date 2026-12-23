@@ -390,6 +390,9 @@ s32 FUN_0022dc64(SkelAnime* skelAnime, f32 frame, f32 arg2); // 0x22DC64: what F
 f32 FUN_004ab850(SkelAnime* skelAnime); // 0x4AB850
 // Sets the skeleton's play speed; MM3D calls it where mm stores skelAnime.playSpeed (func_80B2D140).
 void FUN_004f7144(SkelAnime* skelAnime, f32 playSpeed); // 0x4F7144
+f32 SkelAnime_GetPlaySpeed(SkelAnime* skelAnime);
+void SkelAnime_SetCurFrame(SkelAnime* skelAnime, f32 curFrame);
+f32 SkelAnime_GetStartFrame(SkelAnime* skelAnime);
 // A second one-store playSpeed setter, which the game calls (EnRat_Revive).
 void FUN_00503620(SkelAnime* skelAnime, f32 playSpeed); // 0x503620
 u8 func_001F3D5C(u8 item);          // 0x1F3B4C: mm's INV_CONTENT(item), the item in item's inventory slot
@@ -1397,6 +1400,38 @@ void FUN_003306a0(struct EnZos* self, struct PlayState* play);
 void FUN_00556fb8(struct EnThiefbird* self, struct PlayState* play);
 void EnFirefly_DisturbDiveAttack(struct EnFirefly* self, struct PlayState* play);
 void EnKitan_WaitForPrizeTextboxClosed(struct EnKitan* self, struct PlayState* play);
+s32 FUN_0017ad80();
+s32 FUN_0017b2d8();
+s32 FUN_0017b314(u32 handle, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+s32 FUN_0017b370(u32 handle, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+s32 FUN_0017b3cc(u32 handle, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+s32 FUN_0017b428(u32 handle, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+s32 FUN_0017b484();
+s32 FUN_0017b4c0();
+s32 FUN_0017b4fc();
+s32 FUN_0017b52c();
+s32 FUN_0017b598(s8* out);
+s32 FUN_0017b5d4();
+s32 FUN_0017b610();
+s32 FUN_0017b64c(u32* out);
+s32 FUN_0017b688();
+s32 FUN_0017b6c4();
+s32 FUN_0017b700();
+void FUN_0013caf0(s32 result, u32 pc);
+void FUN_0013f6f4(void);
+u32 FUN_0013f458(void);
+void FUN_0013f74c(void);
+s32 FUN_0013fc8c(u32);
+s32 FUN_0013fb20(u32, void*);
+s32 FUN_0013f954(u32);
+s32 FUN_001549d4(s32, s8* out);
+s8 FUN_005d03e4(s32 arg0);
+s32 FUN_0012dc84(void* out, u32 size, u32 id);
+s32 FUN_005d07fc(s32);
+s32 FUN_001300d8(s32, s32);
+void FUN_0012ec88(void);
+void FUN_0013d418(u32* handle);
+void FUN_001622ec(void); // 0x1622EC
 
 #ifdef __cplusplus
 }

@@ -12,16 +12,14 @@ extern char D_007C1754;
 extern char D_007C8F24;
 extern char D_007C92B8;
 
-void FUN_0013d418(char* arg);
 uint32_t FUN_0017adec(char* self);
 void FUN_0016209c(char* arg);
 void FUN_0017a82c(char* arg);
 void FUN_0017adcc(char* arg);
 void FUN_005cfdf0(char* arg);
-void FUN_005d03e4(char* arg);
 
 void FUN_001514c4(void) {
-    FUN_0013d418(&D_006A4080);
+    FUN_0013d418((u32*)&D_006A4080);
 }
 
 void FUN_00151f50(void* address, s32 value) {
@@ -53,7 +51,7 @@ void FUN_00162ef0(void) {
 }
 
 void FUN_005d0e28(void) {
-    FUN_005d03e4((char*)0x408);
+    FUN_005d03e4(0x408);
 }
 
 void FUN_005fcf80(void) {

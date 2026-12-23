@@ -8,17 +8,14 @@
 
 extern "C" {
 
-#ifdef NON_MATCHING
-// 14 off, two short. The play-speed store is predicated, where the game branches and rebuilds the skeleton base.
 void func_808D0CE4(EnFloormas* self) {
     if (self->actionFunc != func_808D0F80) {
         FUN_0051719c(&self->skelAnime, FLOORMAS_ANIM_WALK, 1.5f);
     } else {
-        self->skelAnime.playSpeed = 1.5f;
+        FUN_004f7144(&self->skelAnime, 1.5f);
     }
     self->unk_18E = FUN_001f7488(2, 4);
     self->actor.speed = 1.5f;
     self->actionFunc = func_808D0D70;
 }
-#endif
 }

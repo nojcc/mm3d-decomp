@@ -13,7 +13,6 @@ typedef struct Unk13CB38 {
 extern "C" {
 
 s32 FUN_00114458(u32* p, void* a, void* b, u16 c); // 0x114458
-void FUN_001622ec(void);                           // 0x1622EC
 
 void FUN_0013cb38(Unk13CB38* self, void* a, void* b, u32 c) {
     if (FUN_00114458(&self->unk_18, a, b, c) == 0) {

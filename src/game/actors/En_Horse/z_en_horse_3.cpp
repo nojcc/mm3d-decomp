@@ -103,10 +103,7 @@ void EnHorse_CsMoveToPoint(EnHorse* self, PlayState* play, CsCmdActorCue* cue) {
 }
 #endif
 
-#ifdef NON_MATCHING
-// 15 words off, two short. The playSpeed store folds skelAnime + 0x4C into one vstr; the game adds the skel base,
-// stores through it, adds the base again and has a nop before SkelAnime_Update. The moving speeds are 1.5 times
-// mm's (0.75, 0.375, 0.3), and ENHORSE_ANIM_9 shares the gallop speed.
+// The moving speeds are 1.5 times mm's (0.75, 0.375, 0.3), and ENHORSE_ANIM_9 shares the gallop speed.
 void EnHorse_UpdateIngoRace(EnHorse* self, PlayState* play) {
     f32 playSpeed;
 
@@ -133,11 +130,10 @@ void EnHorse_UpdateIngoRace(EnHorse* self, PlayState* play) {
     } else {
         playSpeed = 1.0f;
     }
-    self->skelAnime.playSpeed = playSpeed;
+    FUN_004f7144(&self->skelAnime, playSpeed);
 
     if (SkelAnime_Update(&self->skelAnime) || ((self->animIndex == ENHORSE_ANIM_IDLE) && (self->actor.speed != 0.0f))) {
         EnHorse_UpdateIngoHorseAnim(self);
     }
 }
-#endif
 }

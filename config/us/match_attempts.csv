@@ -10849,3 +10849,73 @@ run,address,name,outcome,words_off,reason
 26,00612580,FUN_00612580,near_miss,15,"the box's far corner is added after both terms are loaded, with z copied as a word"
 26,00612690,FUN_00612690,near_miss,26,"the box's far corner is added after both terms are loaded, with z copied as a word"
 26,006154bc,FUN_006154bc,near_miss,0,"it reads data at +0x158 of the table at 0x61F8D4, which src/game/unsorted/id_table_byte.cpp declares with another type"
+26,00162294,FUN_00162294,match,0,"calls FUN_0017ad80 and passes a failure on to FUN_001622ec, tested through Result::IsFailure; in src/game/unsorted/fatal_on_failure.cpp"
+26,001635a0,FUN_001635a0,match,0,"calls FUN_0017b2d8 and passes a failure on to FUN_001622ec, tested through Result::IsFailure; in src/game/unsorted/fatal_on_failure.cpp"
+26,001635bc,FUN_001635bc,match,0,"calls FUN_0017b314 and passes a failure on to FUN_001622ec, tested through Result::IsFailure; in src/game/unsorted/fatal_on_failure.cpp"
+26,001635f8,FUN_001635f8,match,0,"calls FUN_0017b370 and passes a failure on to FUN_001622ec, tested through Result::IsFailure; in src/game/unsorted/fatal_on_failure.cpp"
+26,00163634,FUN_00163634,match,0,"calls FUN_0017b3cc and passes a failure on to FUN_001622ec, tested through Result::IsFailure; in src/game/unsorted/fatal_on_failure.cpp"
+26,00163670,FUN_00163670,match,0,"calls FUN_0017b428 and passes a failure on to FUN_001622ec, tested through Result::IsFailure; in src/game/unsorted/fatal_on_failure.cpp"
+26,001636ac,FUN_001636ac,match,0,"calls FUN_0017b484 and passes a failure on to FUN_001622ec, tested through Result::IsFailure; in src/game/unsorted/fatal_on_failure.cpp"
+26,001636c8,FUN_001636c8,match,0,"calls FUN_0017b4c0 and passes a failure on to FUN_001622ec, tested through Result::IsFailure; in src/game/unsorted/fatal_on_failure.cpp"
+26,001636e4,FUN_001636e4,match,0,"calls FUN_0017b4fc and passes a failure on to FUN_001622ec, tested through Result::IsFailure; in src/game/unsorted/fatal_on_failure.cpp"
+26,00163700,FUN_00163700,match,0,"calls FUN_0017b52c and passes a failure on to FUN_001622ec, tested through Result::IsFailure; in src/game/unsorted/fatal_on_failure.cpp"
+26,00163744,FUN_00163744,match,0,"calls FUN_0017b598 and passes a failure on to FUN_001622ec, tested through Result::IsFailure; in src/game/unsorted/fatal_on_failure.cpp"
+26,00163760,FUN_00163760,match,0,"calls FUN_0017b5d4 and passes a failure on to FUN_001622ec, tested through Result::IsFailure; in src/game/unsorted/fatal_on_failure.cpp"
+26,0016377c,FUN_0016377c,match,0,"calls FUN_0017b610 and passes a failure on to FUN_001622ec, tested through Result::IsFailure; in src/game/unsorted/fatal_on_failure.cpp"
+26,00163798,FUN_00163798,match,0,"calls FUN_0017b64c and passes a failure on to FUN_001622ec, tested through Result::IsFailure; in src/game/unsorted/fatal_on_failure.cpp"
+26,001637d8,FUN_001637d8,match,0,"calls FUN_0017b688 and passes a failure on to FUN_001622ec, tested through Result::IsFailure; in src/game/unsorted/fatal_on_failure.cpp"
+26,001637f4,FUN_001637f4,match,0,"calls FUN_0017b6c4 and passes a failure on to FUN_001622ec, tested through Result::IsFailure; in src/game/unsorted/fatal_on_failure.cpp"
+26,00163810,FUN_00163810,match,0,"calls FUN_0017b700 and passes a failure on to FUN_001622ec, tested through Result::IsFailure; in src/game/unsorted/fatal_on_failure.cpp"
+26,0013024c,FUN_0013024c,match,0,"reports a failure to FUN_0013caf0 with the pc, tested through Result::IsFailure; in src/game/unsorted/report_failure_with_pc.cpp"
+26,0013f728,FUN_0013f728,match,0,"reports a failure to FUN_0013caf0 with the pc, tested through Result::IsFailure; in src/game/unsorted/report_failure_with_pc.cpp"
+26,0013f85c,FUN_0013f85c,match,0,"reports a failure to FUN_0013caf0 with the pc, tested through Result::IsFailure; in src/game/unsorted/report_failure_with_pc.cpp"
+26,005d03e4,FUN_005d03e4,match,0,"reports a failure to FUN_0013caf0 with the pc, tested through Result::IsFailure; in src/game/unsorted/report_failure_with_pc.cpp"
+26,0013c784,FUN_0013c784,match,0,"returns the byte FUN_0012dc84 gives for the block 0xA0002, reporting a failure tested through Result::IsFailure; in src/game/unsorted/byte_of_block_a0002.cpp"
+26,005d0df8,FUN_005d0df8,match,0,"passes any failure but 0xC8A0CFFC on to FUN_001622ec, tested through Result::IsFailure; in src/game/unsorted/fatal_unless_c8a0cffc.cpp"
+26,005d0e34,FUN_005d0e34,match,0,"passes any failure but 0xC8A0CFFC on to FUN_001622ec, tested through Result::IsFailure; in src/game/unsorted/fatal_unless_c8a0cffc.cpp"
+26,0013d418,FUN_0013d418,match,0,"ends FUN_0012ec88 and closes its handle if D_006A407D is set, testing the result through Result::IsFailure; in src/game/unsorted/close_handle_or_fail.cpp"
+26,00162874,FUN_00162874,match,0,"closes the handle in D_006B08A8, or returns the failure, tested through Result::IsFailure; in src/game/unsorted/close_handle_or_fail.cpp"
+26,002bf0f4,FUN_002bf0f4,match,0,"turns the jaw, head and arm limbs by the actor's angles; Z is turned by direct calls, Y through Matrix_RotateYS; in src/game/unsorted/limb_angles_c2c_ce8_d88.cpp"
+26,0033106c,FUN_0033106c,match,0,"turns the limb 22 by two angles of the actor; X is turned by a direct call, Y through Matrix_RotateYS; in src/game/unsorted/limb_22_angles_36c.cpp"
+26,00303c60,func_808D0CE4,match,0,"the play speed is stored through its setter, FUN_004f7144; in src/game/actors/En_Floormas/z_en_floormas_6.cpp"
+26,0033a884,func_808D0C58,match,0,"the play speed is stored through its setter, FUN_004f7144; in src/game/actors/En_Floormas/z_en_floormas_5.cpp"
+26,00334e74,EnDinofos_DodgeProjectile,match,0,"the play speed is stored through its setter, FUN_004f7144; in src/game/actors/En_Dinofos/z_en_dinofos.cpp"
+26,004ea1a0,EnHorse_UpdateIngoRace,match,0,"the play speed is stored through its setter, FUN_004f7144; in src/game/actors/En_Horse/z_en_horse_3.cpp"
+26,00270b90,func_808CC820,match,0,the current frame is stored through its setter; in src/game/actors/En_Vm/z_en_vm.cpp
+26,0030ab4c,func_808D108C,match,0,the play speed is read and stored through its accessors; in src/game/actors/En_Floormas/z_en_floormas_4.cpp
+26,0037e7d0,EnDekubaba_Sway,match,0,"the play speed is stored through its setter, FUN_004f7144; in src/game/actors/En_Dekubaba/z_en_dekubaba.cpp"
+26,0048ffec,EnDekubaba_SetupPrepareLunge,match,0,"the play speed is stored through its setter, FUN_004f7144; in src/game/actors/En_Dekubaba/z_en_dekubaba.cpp"
+26,00560a78,func_808D0D70,match,0,"the play speed is stored through its setter, FUN_004f7144; in src/game/actors/En_Floormas/z_en_floormas_10.cpp"
+26,00305a0c,EnDinofos_CircleAroundPlayer,match,0,"the play speed is stored through its setter, FUN_004f7144; in src/game/actors/En_Dinofos/z_en_dinofos_4.cpp"
+26,0050dc9c,func_808848C8,match,0,"the play speed is stored through its setter, FUN_004f7144; in src/game/actors/En_Horse/z_en_horse_10.cpp"
+26,0027a164,func_80C1215C,match,0,"the play speed is stored through its setter, FUN_004f7144; in src/game/actors/En_Thiefbird/z_en_thiefbird_4.cpp"
+26,005c600c,_ZN9Unk63ACDC8vfunc_0CExi,match,0,"seeks the file, passing a failure tested through Result::IsFailure to FUN_00192e1c with the pc; in src/game/grezzo/class_0063acdc.cpp"
+26,0060aef0,_ZN9Unk63ACDC8vfunc_24Ev,match,0,"gives the file's size, passing a failure tested through Result::IsFailure to FUN_00192e1c with the pc; in src/game/grezzo/class_0063acdc.cpp"
+26,0016371c,FUN_0016371c,near_miss,2,the failure is tested through Result::IsFailure; the game compares with cmn where the C uses cmp for 0xC9405001
+26,0013c47c,FUN_0013c47c,near_miss,2,the failure is tested through Result::IsFailure; the second comparison is cmnne in the game and cmpne in the C
+26,001cabe4,FUN_001cabe4,near_miss,2,the failure is tested through Result::IsFailure; the second comparison is cmnne in the game and cmpne in the C
+26,0013c7c0,FUN_0013c7c0,near_miss,2,the failure is tested through Result::IsFailure; the game loads r4 only when the call fails
+26,001219b4,FUN_001219b4,near_miss,1,the failure is tested through Result::IsFailure; the game keeps the masked result (ands) where the C only tests it
+26,001b3f98,FUN_001b3f98,near_miss,10,the failure is tested through Result::IsFailure; the level bits are extracted in another order
+26,001c1090,FUN_001c1090,near_miss,5,the failure is tested through Result::IsFailure; the table base is loaded before the index is multiplied by 3
+26,005b510c,FUN_005b510c,near_miss,5,the failure is tested through Result::IsFailure; the table base is loaded before the index is multiplied by 3
+26,002d6bc0,FUN_002d6bc0,near_miss,2,"X and Z are turned by direct calls, Y through Matrix_RotateYS; the first angle is read into r1 where the game reuses r0"
+26,003b6914,FUN_003b6914,near_miss,3,"X and Z are turned by direct calls, Y through Matrix_RotateYS; the table entry is read into r1 where the game reuses r0"
+26,00474df0,FUN_00474df0,near_miss,9,"X and Z are turned by direct calls, Y through Matrix_RotateYS; the matrix address is in r1 first where the game has it in r0"
+26,004e630c,FUN_004e630c,near_miss,20,"X and Z are turned by direct calls, Y through Matrix_RotateYS; the game writes the translation matrix through core registers"
+26,00535bc8,FUN_00535bc8,near_miss,9,"X and Z are turned by direct calls, Y through Matrix_RotateYS; the flags are read into ip where the game uses r0"
+26,0024e25c,func_808D22C8,near_miss,14,the play speed is stored through its setter; the game loads its own address from a literal where the C computes it from the pc
+26,002a3e40,FUN_002a3e40,near_miss,2,the play speed is stored through its setter; the cleared byte is stored from r2 where the game uses r0
+26,00565dbc,EnDekubaba_Frozen,near_miss,2,the play speed is stored through its setter; the animation handle comes from the unit's own data (base + 4)
+26,0047a74c,EnDekubaba_Update,near_miss,3,the play speed is stored through its setter; the effect scale is computed in s0 where the game uses s1
+26,004f99e0,func_80881290,near_miss,4,the current frame is stored through its setter; the start height and the cleared function pointer are in each other's registers
+26,0050d744,FUN_0050d744,near_miss,4,the current frame is stored through its setter; the start height and the cleared function pointer are in each other's registers
+26,0050d80c,FUN_0050d80c,near_miss,4,the current frame is stored through its setter; the start height and the cleared function pointer are in each other's registers
+26,00512210,EnHorse_StartBraking,near_miss,4,the current frame is stored through its setter; the position is copied through r1 where the game uses r2
+26,00515674,EnHorse_StartRearing,near_miss,2,the current frame is stored through its setter; one sound id is computed an instruction earlier
+26,004d8b4c,func_808819D8,near_miss,81,the play speed is stored through its setter; play and the horse's far fields are in each other's registers
+26,00253b3c,EnFirefly_DisturbDiveAttack,near_miss,3,the play speed is stored through its setter; the sum of the height and 20 is loaded in the other order
+26,002bd6c0,func_808B0208,near_miss,20,the current frame is stored through its setter; the second static guard is tested through its own literal in the game
+26,0033b868,func_8099177C,near_miss,14,the play speed is stored through its setter; registers and the order of a few loads still differ
+26,004150e8,EnPametfrog_SetupWallCrawl,near_miss,32,the play speed is stored through its setter; registers and the order of a few loads still differ
+26,00435a4c,EnHorse_CsMoveToPoint,near_miss,15,the play speed is stored through its setter; the turn rate and the position copies go through other registers

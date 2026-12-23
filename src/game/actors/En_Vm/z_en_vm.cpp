@@ -84,17 +84,14 @@ void func_808CC610(EnVm* self, PlayState* play) {
     }
 }
 
-#ifdef NON_MATCHING
-// 15 words off, 3 short: the game reads startFrame and stores curFrame each through its own add of &skelAnime and
-// branches around them, where this reads and stores at the field's offset from self with two conditional
-// instructions. MM3D's beam lasts while unk_214 is at most 450 (mm's 300).
+// MM3D's beam lasts while unk_214 is at most 450 (mm's 300).
 void func_808CC820(EnVm* self, PlayState* play) {
     Player* player = GET_PLAYER(play);
     s16 sp32;
     f32 temp_f2;
 
     if (FUN_004cfab0(&self->skelAnime)) {
-        self->skelAnime.curFrame = self->skelAnime.startFrame;
+        SkelAnime_SetCurFrame(&self->skelAnime, SkelAnime_GetStartFrame(&self->skelAnime));
     }
 
     sp32 = Math_Vec3f_Pitch(&self->actor.focus.pos, &player->actor.world.pos);
@@ -135,7 +132,6 @@ void func_808CC820(EnVm* self, PlayState* play) {
         }
     }
 }
-#endif
 
 static void func_808CCB08(EnVm* self) {
     FUN_0050f550(&self->skelAnime, ENVM_ANIM_BEAMOS);

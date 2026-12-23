@@ -73,19 +73,14 @@ void EnDekubaba_Retract(EnDekubaba* self, PlayState* play) {
 }
 #endif
 
-#ifdef NON_MATCHING
-// EnDekubaba_Sway is 25 words off: MM3D sets the skeleton's playSpeed through &skelAnime (add r0, r4, #0x1F8, then
-// vstr at +0x4C) with a nop after the action load in the lunge branch, where this stores at self + 0x244 directly.
-// EnDekubaba_SetupPrepareLunge itself does the same and is 11 of 14 words off. EnDekubaba_Recover is 4 words off:
-// the handle comes from the unit's section base (base + 4), as in EnDekubaba_Lunge below.
 void EnDekubaba_SetupPrepareLunge(EnDekubaba* self) {
     self->timer = 12;
-    self->skelAnime.playSpeed = 0.0f;
+    FUN_004f7144(&self->skelAnime, 0.0f);
     self->actionFunc = EnDekubaba_PrepareLunge;
 }
 
 static void EnDekubaba_SetupRecover(EnDekubaba* self) {
-    self->skelAnime.playSpeed = -1.0f;
+    FUN_004f7144(&self->skelAnime, -1.0f);
     self->timer = 14;
     self->collider.base.acFlags |= AC_ON;
     self->actionFunc = EnDekubaba_Recover;
@@ -94,7 +89,7 @@ static void EnDekubaba_SetupRecover(EnDekubaba* self) {
 void EnDekubaba_Sway(EnDekubaba* self, PlayState* play) {
     s16 angleToVertical;
 
-    SkelAnime_Update(&self->skelAnime);
+    FUN_004cfab0(&self->skelAnime);
     Math_ScaledStepToS(&self->actor.shape.rot.x, self->stemSectionAngle[0], 0x71C);
     Math_ScaledStepToS(self->stemSectionAngle, self->stemSectionAngle[1], 0x71C);
     Math_ScaledStepToS(&self->stemSectionAngle[1], self->stemSectionAngle[2], 0x71C);
@@ -115,6 +110,9 @@ void EnDekubaba_Sway(EnDekubaba* self, PlayState* play) {
     EnDekubaba_UpdateHeadPosition(self);
 }
 
+#ifdef NON_MATCHING
+// EnDekubaba_Recover is 4 words off: MM3D loads gEnDekubabaFastChompAnim from the unit's section base (base + 4), as
+// in EnDekubaba_Lunge below.
 static void EnDekubaba_SetupDecideLunge(EnDekubaba* self) {
     self->timer = FUN_00240c08(&self->skelAnime, gEnDekubabaFastChompAnim) * 2 * 3.0f / 2.0f + 0.5f;
     FUN_005153c0(&self->skelAnime, &gEnDekubabaFastChompAnim, -3.0f);

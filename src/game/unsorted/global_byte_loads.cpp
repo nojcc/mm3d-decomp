@@ -33,7 +33,6 @@ extern char D_006A455C;
 extern char D_006B0818;
 extern char D_006B0838;
 extern char D_006B0840;
-extern char D_006B08A8;
 extern char D_006B08AC;
 extern char D_006B08B0;
 extern char D_006B08B4;

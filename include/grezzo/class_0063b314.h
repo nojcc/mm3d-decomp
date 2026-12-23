@@ -6,8 +6,6 @@
 #include "global.h"
 
 extern "C" {
-// Called when the handle's low bit is set; unread.
-void FUN_001622ec(); // 0x1622EC
 // Calls slot 12 of obj's vtable when obj is not NULL.
 void FUN_001515dc(void* obj); // 0x1515DC
 }
