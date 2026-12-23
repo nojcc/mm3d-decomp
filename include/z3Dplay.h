@@ -463,7 +463,7 @@ typedef struct PlayState {
     /* 0xCE38 */ char unk_CE38[0xC];
     /* 0xCE44 */ s32 unk_CE44; // where MM3D keeps EnFish2's file-level D_80B2B2E0
     /* 0xCE48 */ s32 unk_CE48; // where MM3D keeps EnFish2's file-level D_80B2B2E4
-    /* 0xCE4C */ char unk_CE4C[0x4];
+    /* 0xCE4C */ s32 unk_CE4C; // set once EnFish2 has found the other fish (FUN_003bd64c)
     /* 0xCE50 */ s32 unk_CE50; // where MM3D keeps EnFish2's file-level D_80B2B2EC
     /* 0xCE54 */ char unk_CE54[0x4];
     /* 0xCE58 */ struct Actor* unk_CE58; // where MM3D keeps EnFish2's file-level D_80B2B2F4

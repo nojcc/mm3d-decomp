@@ -1462,6 +1462,21 @@ void FUN_00270570(void);                                                     // 
 void FUN_004ba8b8(struct Actor* thisx, struct PlayState* play);              // 0x4BA8B8, a draw function
 void FUN_005726d8(void);                                                     // 0x5726D8, not read yet
 
+void FUN_005d43b4(struct Unk5D43B4* self, s32 n); // 0x5D43B4: sets a decay rate from its number
+s32 FUN_0026b51c(struct PlayState* play, s32 limbIndex, MtxF* mtx, struct Actor* thisx); // 0x26B51C
+void FUN_00247944(void);                                         // 0x247944, a PostLimbDraw, not read yet
+void FUN_0014554c(char* self);                                   // 0x14554C
+void FUN_003e2d88(void* model);                                  // 0x3E2D88: frees a model given directly
+void FUN_003c2d50(void);                                         // 0x3C2D50, an OverrideLimbDraw, not read yet
+void FUN_003c2e1c(void);                                         // 0x3C2E1C, a PostLimbDraw, not read yet
+void FUN_00589c18(void);                                         // 0x589C18, not read yet
+void FUN_00516e9c(struct PlayState* play, Vec3f* v, Vec3f* pos); // 0x516E9C
+void FUN_005171ec(struct PlayState* play, Vec3f* v, Vec3f* pos); // 0x5171EC
+void FUN_002bc9bc(void);                                         // 0x2BC9BC, a PostLimbDraw, not read yet
+void FUN_002ac1b4(void);                                         // 0x2AC1B4: empty
+void EffectSsDust_Spawn(struct PlayState* play, u16 drawFlags, Vec3f* pos, Vec3f* velocity, Vec3f* accel,
+                        Color_RGBA8* primColor, Color_RGBA8* envColor, s16 scale, s16 scaleStep, s16 life,
+                        u8 updateMode); // 0x209434
 #ifdef __cplusplus
 }
 

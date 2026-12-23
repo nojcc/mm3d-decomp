@@ -17,6 +17,7 @@ vaddr,name,unit
 00620808,D_00620808,
 00620f48,D_00620F48,
 00621314,D_00621314,
+00621f34,.constdata,src/game/unsorted/three_kinds_of_models
 00621f70,.constdata,src/game/actors/Bg_Ctower_Rot/z_bg_ctower_rot
 0062205c,D_0062205C,
 00622b08,D_00622B08,
@@ -39,6 +40,7 @@ vaddr,name,unit
 00624e58,sEnOtAnimationSpeedInfo,
 00624ed8,.constdata,src/game/actors/En_Pametfrog/z_en_pametfrog
 00624f90,.constdata,src/game/actors/En_Pp/z_en_pp
+0062501c,D_0062501C,
 00625050,D_00625050,
 006250e4,gEenoEmergeAnim,
 006250e8,gEenoIdleAnim,
@@ -53,6 +55,8 @@ vaddr,name,unit
 006251bc,D_006251BC,
 006251e8,D_006251E8,
 006251f4,D_006251F4,
+00625254,D_00625254,
+00625264,D_00625264,
 00625298,sEnTest2ModelIndices,
 00625380,D_00625380,
 0062549c,D_0062549C,
@@ -223,6 +227,7 @@ vaddr,name,unit
 0063d938,_ZTV9Unk63D940,
 0063dd2c,D_0063DD2C,
 00640ca4,.conststring,src/game/grezzo/class_0063c2b8
+00641830,D_00641830,
 0064fb70,D_0064FB70,
 00650328,D_00650328,
 00651064,D_00651064,
@@ -989,6 +994,7 @@ vaddr,name,unit
 0068d55c,D_0068D55C,
 0068d588,sPlayerCsIdToCsCamId,src/game/z_play
 0068d59c,D_0068D59C,
+0068d5fc,D_0068D5FC,
 0068e024,D_0068E024,
 0068ee68,D_0068EE68,
 0068fafc,D_0068FAFC,
@@ -1100,6 +1106,7 @@ vaddr,name,unit
 0072f444,D_0072F444,
 0072f5bc,gUiScreenContext,
 0072f7e0,D_0072F7E0,
+0072f7f0,D_0072F7F0,
 0072f8c4,D_0072F8C4,
 0076f51c,gZeroVec3f,
 0076f624,D_80B40780,
@@ -1194,6 +1201,7 @@ vaddr,name,unit
 007abc68,sIceSmokeAccel,src/game/actors/Obj_HsStump/z_obj_hsstump
 007abd10,D_80B3A92C,src/game/actors/Obj_Snowball2/z_obj_snowball2
 007abd64,sSubCamUp,src/game/actors/Obj_Wturn/z_obj_wturn_3
+007ae790,D_007AE790,
 007ae9e8,D_007AE9E8,
 007aeb58,sQuakeRequests,src/game/z_quake
 007aebd8,sDistortionRequest,

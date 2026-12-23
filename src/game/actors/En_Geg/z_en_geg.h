@@ -23,7 +23,9 @@ typedef struct EnGeg {
     /* 0xA48 */ ZARInfo* unk_A48; // and while it is not
     /* 0xA4C */ char unk_A4C[0x1F0];
     /* 0xC3C */ EnGegActionFunc actionFunc;
-    /* 0xC40 */ char unk_C40[0xD8];
+    /* 0xC40 */ char unk_C40[0xC0];
+    /* 0xD00 */ s16 unk_D00;
+    /* 0xD02 */ char unk_D02[0x16];
     /* 0xD18 */ s32 unk_D18;
     /* 0xD1C */ char unk_D1C[0x226];
     /* 0xF42 */ u16 unk_496; // mm's name, after its offset there
@@ -42,6 +44,7 @@ extern AnimationInfoS sEnGegAnimationInfo[]; // 0x006766D8, mm's sAnimationInfo
 extern Vec3f D_80BB4044[];                   // 0x00676808, func_80BB3318's static waypoints
 
 void EnGeg_ChangeAnim(EnGeg* self, PlayState* play); // 0x2B7E7C
+void FUN_0052d584(EnGeg* self, PlayState* play);     // 0x52D584
 void func_80BB27D4(EnGeg* self, PlayState* play);    // 0x547588
 void func_80BB30B4(EnGeg* self, PlayState* play);    // 0x2B7F70
 void func_80BB3318(EnGeg* self, PlayState* play);    // 0x245ABC

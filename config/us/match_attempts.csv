@@ -11219,3 +11219,103 @@ run,address,name,outcome,words_off,reason
 26,001a569c,FUN_001a569c,skipped,,hand-written assembly
 26,001a59f0,FUN_001a59f0,skipped,,hand-written assembly
 26,001abc9c,FUN_001abc9c,skipped,,hand-written assembly
+26,00422838,FUN_00422838,match,0,"frees its cylinder, face, two skeletons and ten models; in src/game/unsorted/destroy_model_arrays.cpp"
+26,00463468,FUN_00463468,match,0,"frees its spheres, skeleton, a model if it has one and six more; in src/game/unsorted/destroy_model_arrays.cpp"
+26,00398494,FUN_00398494,match,0,"frees its two cylinders, spheres, skeleton and twenty models; in src/game/unsorted/destroy_model_arrays.cpp"
+26,00326040,FUN_00326040,match,0,"frees its cylinder if it has one, twenty models and its skeleton; in src/game/unsorted/destroy_model_arrays.cpp"
+26,002e8844,FUN_002e8844,match,0,"frees its cylinder, ten models and skeleton; in src/game/unsorted/destroy_model_arrays.cpp"
+26,003cd1c0,FUN_003cd1c0,match,0,"frees its cylinder, skeleton, fifty models and one more; in src/game/unsorted/destroy_model_arrays.cpp"
+26,003ffcb4,FUN_003ffcb4,match,0,"frees its cylinder, skeleton and four models; in src/game/unsorted/destroy_model_arrays.cpp"
+26,004eaf34,FUN_004eaf34,match,0,"frees its cylinder, skeleton and the models it has; in src/game/unsorted/destroy_model_arrays.cpp"
+26,002da8f8,FUN_002da8f8,match,0,"frees its cylinder, skeleton, face and models; in src/game/unsorted/destroy_model_arrays.cpp"
+26,0032e860,FUN_0032e860,match,0,"frees all it made, and stops its sounds; in src/game/unsorted/destroy_model_arrays.cpp"
+26,002df27c,FUN_002df27c,match,0,"frees its cylinders, trail, models, face and skeleton; in src/game/unsorted/destroy_model_arrays.cpp"
+26,0037c700,FUN_0037c700,match,0,"leaves once all of its fifteen parts are done, and tells them to go; in src/game/unsorted/leave_when_fifteen_parts_fade.cpp"
+26,00177c88,FUN_00177c88,match,0,draws the models it has; in src/game/unsorted/draw_models_in_parts.cpp
+26,00503094,FUN_00503094,match,0,draws its seven models at their places; in src/game/unsorted/draw_seven_models_at_places.cpp
+26,003ad81c,FUN_003ad81c,match,0,"draws itself with its eyes, and fades in or out; in src/game/unsorted/draw_with_eyes_or_held_model.cpp"
+26,00482e58,FUN_00482e58,match,0,"draws itself with its eyes, by the player's form; in src/game/unsorted/draw_with_eyes_or_held_model.cpp"
+26,0039cfd4,FUN_0039cfd4,match,0,"draws itself, holding one of two things; in src/game/unsorted/draw_with_eyes_or_held_model.cpp"
+26,003a863c,FUN_003a863c,match,0,"draws itself, with or without what it holds; in src/game/unsorted/draw_with_eyes_or_held_model.cpp"
+26,00487764,FUN_00487764,match,0,draws one of its three models; in src/game/unsorted/draw_one_of_three_models.cpp
+26,00521eb8,FUN_00521eb8,match,0,"waits, then sets its leaves back and starts to grow; in src/game/actors/En_Raf/z_en_raf_3.cpp"
+26,005d7a74,FUN_005d7a74,match,0,"stops the ones that are playing, over the time it is given if there is one; in src/game/unsorted/stop_playing_nodes.cpp"
+26,001d0f28,FUN_001d0f28,match,0,"stops the ones that are playing, and lets go of all of them; in src/game/unsorted/stop_playing_nodes.cpp"
+26,003bd64c,FUN_003bd64c,match,0,looks for the other fish; in src/game/actors/En_Fish2/z_en_fish2_5.cpp
+26,004c15c4,FUN_004c15c4,match,0,makes a model of the object it has; in src/game/unsorted/model_of_an_object.cpp
+26,0016083c,FUN_0016083c,match,0,"makes a model of an object, and counts it; in src/game/unsorted/model_of_an_object.cpp"
+26,001454b8,FUN_001454b8,match,0,destroys its parts and clears itself; in src/game/unsorted/clear_after_parts.cpp
+26,0017ee0c,FUN_0017ee0c,match,0,destroys its parts and starts again; in src/game/unsorted/restart_after_parts.cpp
+26,003b6f10,func_8098D8C8,match,0,lets out what was in it; in src/game/actors/Obj_Comb/z_obj_comb_2.cpp
+26,0012d0b8,FUN_0012d0b8,match,0,"frees the entries in use, and says whether all of them went; in src/game/unsorted/free_layout_entries.cpp"
+26,005aba34,ScheduleScreen_DrawEntry,match,0,draws its layouts; in src/game/grezzo/schedule_screen_draw_entry.cpp
+26,001ee4ec,FUN_001ee4ec,match,0,"sets the door the camera is to look at, and goes to its setting; in src/game/z_camera_8.cpp"
+26,005edf74,FUN_005edf74,match,0,"copies the matrices it is asked for, moved by an offset if there is one; in src/game/unsorted/copy_matrices_with_offset.cpp"
+26,001359b4,FUN_001359b4,match,0,lists the parts of a file; in src/game/unsorted/list_parts_of_file.cpp
+26,004e7dd8,FUN_004e7dd8,match,0,goes on by which item is used; in src/game/unsorted/script_branch_by_item.cpp
+26,0052d408,FUN_0052d408,match,0,sets itself up once its object is loaded; in src/game/actors/En_Geg/z_en_geg_2.cpp
+26,005f8f44,FUN_005f8f44,match,0,takes the layouts of its slots away; in src/game/unsorted/clear_eight_slots.cpp
+26,005f5c04,FUN_005f5c04,match,0,"plays its other animation, at its end if asked; in src/game/unsorted/play_other_animation.cpp"
+26,00298278,func_80B3B21C,match,0,stands until its player is near and sees it; in src/game/actors/En_Gg2/z_en_gg2_4.cpp
+26,0032feb8,FUN_0032feb8,match,0,"takes a mushroom, or says why not; in src/game/actors/En_Trt/z_en_trt_13.cpp"
+26,0034fc68,FUN_0034fc68,match,0,makes its model and starts its animation; in src/game/unsorted/make_model_and_animate.cpp
+26,005115e4,FUN_005115e4,match,0,hits from the first of its spheres that was touched; in src/game/unsorted/hit_from_first_touched_sphere.cpp
+26,005f04f0,FUN_005f04f0,match,0,shows its entries for a count and an offset; in src/game/unsorted/show_entries_for_count.cpp
+26,003eab38,FUN_003eab38,match,0,"makes its models once its object is loaded, and picks what it does; in src/game/actors/Bg_Numa_Hana/z_bg_numa_hana_3.cpp"
+26,00220374,FUN_00220374,match,0,"makes dust at both feet, by the floor; in src/game/unsorted/dust_at_both_feet.cpp"
+26,0059debc,FUN_0059debc,match,0,makes the models of its kind; in src/game/unsorted/three_kinds_of_models.cpp
+26,001abff0,FUN_001abff0,skipped,,hand-written assembly
+26,0012ece8,FUN_0012ece8,near_miss,6,the game tests the range once at the end of the loop where this form tests it in two places
+26,002234dc,FUN_002234dc,near_miss,2,destination argument first: the game copies the second argument to r1 after loading the others
+26,004e39d8,FUN_004e39d8,near_miss,2,the game branches back to a shared store and tail that this form repeats
+26,00151d1c,FUN_00151d1c,near_miss,23,"a destructor: its members' classes are not declared, so only an empty body was compared"
+26,001994bc,FUN_001994bc,near_miss,7,the game keeps the end pointer in its own register where this form updates one with the load
+26,005edc08,FUN_005edc08,near_miss,4,destination argument first: the game copies the object to r1 after computing r2
+26,0012a73c,FUN_0012a73c,near_miss,5,"the game computes the store address in each iteration, and adds to the index before storing"
+26,001390dc,FUN_001390dc,near_miss,5,"the game computes the store address in each iteration, and adds to the index before storing"
+26,00137ebc,FUN_00137ebc,skipped,,strncpy: the C library's code
+26,001d67e8,FUN_001d67e8,near_miss,2,the game copies the address to r2 before its last store
+26,003221f0,func_80B35250,near_miss,14,the game repeats the clear of skelAnime's byte after each animation where this form keeps the zero in r6
+26,001c4ba8,FUN_001c4ba8,near_miss,13,the game keeps the compared flag in its own register and saves r4 to r6
+26,003296d8,FUN_003296d8,near_miss,15,the game's branches fall through in another order
+26,00179e7c,FUN_00179e7c,near_miss,3,the game multiplies in another order
+26,00108880,FUN_00108880,near_miss,21,the game keeps the table's address in its own register where this form updates it with the load
+26,002bcf68,FUN_002bcf68,near_miss,13,"the game computes the second value out of line, and copies the index later"
+26,0046a640,FUN_0046a640,near_miss,10,"two registers are exchanged, and the game masks the second argument in place"
+26,003a0108,FUN_003a0108,near_miss,24,"the game loads the model before saving the second argument, and places its switch differently"
+26,0045aba4,FUN_0045aba4,near_miss,19,the game keeps no registers for the constants 0 and 1
+26,002c14c4,FUN_002c14c4,near_miss,21,two registers are exchanged
+26,00358130,FUN_00358130,near_miss,23,the game saves one more register and keeps 12 bytes of stack
+26,001dcec4,FUN_001dcec4,near_miss,0,table row: the row holds more than one function
+26,0037b154,FUN_0037b154,near_miss,10,"the game adds to the pointer before it loads, where this form loads the offset"
+26,003d5210,FUN_003d5210,near_miss,11,two registers are exchanged
+26,00465a64,FUN_00465a64,near_miss,5,the game loads the second address again where this form loads both first
+26,001d6580,FUN_001d6580,near_miss,18,the game tests the byte after it computes the offset
+26,004e3358,FUN_004e3358,near_miss,9,two registers are exchanged
+26,0042d1e0,FUN_0042d1e0,near_miss,4,the model is in r6 where this form has it in r5
+26,004ad2fc,FUN_004ad2fc,near_miss,9,"the game keeps the loop's test at its end, and saves two more registers"
+26,004ee478,FUN_004ee478,near_miss,2,the game loads the fifth argument before saving r1
+26,002f3588,FUN_002f3588,near_miss,25,struct-vfp: the game copies the vectors through VFP registers
+26,0037b208,func_80BFEA94,near_miss,3,"the game loads the constant into r0, and the halfword into r2"
+26,0044659c,FUN_0044659c,near_miss,4,the game stores the counter before it loads the byte it tests
+26,004cbe84,FUN_004cbe84,near_miss,31,"two registers are exchanged, and the game stores its arguments with stm"
+26,003627d8,FUN_003627d8,near_miss,6,the game reuses the actor's register for its skeleton
+26,003d55e8,FUN_003d55e8,near_miss,6,the game loads the first argument last in three calls
+26,00381eb4,FUN_00381eb4,near_miss,31,the game keeps the state in r1 where this form uses r0
+26,0045d8c8,FUN_0045d8c8,near_miss,21,"the game reuses the actor's register, and loads its constants later"
+26,00533a60,FUN_00533a60,near_miss,18,the game's vectors are in another order on the stack
+26,005ff5e4,FUN_005ff5e4,near_miss,21,the game loads the second pointer after it computes the first
+26,001542a4,FUN_001542a4,near_miss,4,"the game keeps the address in its own register, and stores the result after the next load"
+26,00158078,FUN_00158078,near_miss,35,the game stores the list's fields in another order
+26,0049eef4,FUN_0049eef4,near_miss,2,the game loads the model before it saves the actor
+26,004ee22c,FUN_004ee22c,near_miss,1,the game masks the byte it already has where this form loads it again
+26,005b7a3c,FUN_005b7a3c,near_miss,2,two instructions are exchanged
+26,001df7dc,FUN_001df7dc,near_miss,11,the game computes the address where this form loads the two words
+26,002db650,FUN_002db650,near_miss,3,the game keeps the flags in r1 and stores them one instruction later
+26,0039e250,FUN_0039e250,near_miss,4,the model is in r6 where this form has it in r5
+26,004ee300,FUN_004ee300,near_miss,6,"the game keeps the zero in r1, and a byte in r2"
+26,005b6308,FUN_005b6308,near_miss,18,the game compares with the constant directly where this form copies it first
+26,002c70a4,FUN_002c70a4,near_miss,12,struct-vfp: the game copies the vectors through VFP registers
+26,00332ff0,FUN_00332ff0,near_miss,2,two instructions are exchanged
+26,003cbbfc,FUN_003cbbfc,near_miss,9,"the game keeps the object's constants in other registers, and stores two halfwords later"
+26,002ae924,FUN_002ae924,near_miss,4,the game stores the yaw from r0 after it loads the constant 200

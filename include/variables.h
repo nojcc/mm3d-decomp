@@ -304,6 +304,12 @@ extern s32 D_0064FB70[4];           // 0x0064FB70: the live models, and the list
 extern struct Unk76F924 D_0076F924; // 0x0076F924: the map's chests
 extern InitChainEntry D_0068B62C[]; // 0x0068B62C
 extern s32 D_0062549C[];            // 0x0062549C: model indexes by set of 12, -1 none (FUN_002c2270)
+extern s32 D_00625254[];            // 0x00625254: eye frames (FUN_00482e58)
+extern s32 D_00625264[];            // 0x00625264: eye frames for the Deku and human forms (FUN_00482e58)
+extern const char D_00641830[];     // 0x00641830: a location string (FUN_001359b4)
+extern char D_0072F7F0[];           // 0x0072F7F0: a heap (FUN_001359b4)
+extern Color_RGBA8 D_0068D5FC;      // 0x0068D5FC: the dust's color (FUN_00220374)
+extern Vec3f D_007AE790;            // 0x007AE790: the dust's acceleration (FUN_00220374)
 
 #ifdef __cplusplus
 }

@@ -320,8 +320,9 @@ typedef struct Player {
     /* 0x11E92 */ s16 unk_11E92; // FUN_003e07f0 sets it to 58
     /* 0x11E94 */ char unk_11E94[0x32];
     /* 0x11EC6 */ u8 textboxBtnCooldownTimer; // mm's is an s8
-    /* 0x11EC7 */ char unk_11EC7[0x19];
-    /* 0x11EE0 */ u8 unk_B74; // mm's names, after their offsets there (func_800B8D50)
+    /* 0x11EC7 */ char unk_11EC7[0x15];
+    /* 0x11EDC */ s32 unk_11EDC; // the floor's kind: FUN_00220374 picks its dust by it
+    /* 0x11EE0 */ u8 unk_B74;    // mm's names, after their offsets there (func_800B8D50)
     /* 0x11EE1 */ u8 unk_B75;
     /* 0x11EE2 */ s16 unk_B76;
     /* 0x11EE4 */ f32 unk_B78;

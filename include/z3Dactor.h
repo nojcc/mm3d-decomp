@@ -488,6 +488,8 @@ typedef struct AnimationSpeedInfo {
 #define ACTOR_EN_DOOR 0x5         // SubS_FindScheduleDoor's search
 #define ACTOR_BG_IKNV_OBJ 0x1EB   // mm's 0x25C (EnTest3_SetupTalk_CutsceneCheck)
 #define ACTOR_EN_COL_MAN 0x16A    // mm's 0x1D9 (EnJso2_BlowUp's bomb)
+#define ACTOR_EN_FISH2 0x181      // mm's 0x1F1 (FUN_003bd64c's search)
+#define ACTOR_EN_BEE 0x193        // mm's 0x204 (func_8098D8C8's spawns)
 
 // Actor.audioFlags; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64actor.h.
 #define ACTOR_AUDIO_FLAG_SFX_ACTOR_POS_1 (1 << 0)

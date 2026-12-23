@@ -9,7 +9,8 @@
 struct Unk63B520Node {
     void FUN_001d6f38(); // 0x1D6F38
 
-    /* 0x000 */ char unk_000[0x135];
+    /* 0x000 */ char unk_000[0x94];
+    /* 0x094 */ char unk_094[0xA1]; // what FUN_005d43b4 sets a decay rate in
     /* 0x135 */ u8 unk_135;
     /* 0x136 */ char unk_136[0x6A];
     /* 0x1A0 */ void* unk_1A0; // cleared with unk_1A4 by FUN_001d6f20

@@ -33,6 +33,12 @@ typedef struct BgNumaHana {
     /* 0x412 */ s16 outerPetalAngularVelocityZ;
     /* 0x414 */ s16 flowerAngularVelocity;
     /* 0x416 */ s16 transitionTimer;
+    /* 0x418 */ s32 unk_418;   // 1 to 3: what it does once its models are made (FUN_003eab38)
+    /* 0x41C */ s32 unk_41C;   // its object's slot
+    /* 0x420 */ void* unk_420; // MM3D's models
+    /* 0x424 */ void* unk_424[6];
+    /* 0x43C */ void* unk_43C[6];
+    /* 0x454 */ void* unk_454;
 } BgNumaHana;
 
 #define NA_SE_EV_FLOWERPETAL_MOVE 0x100034D // SFX_FLAG folded in

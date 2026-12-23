@@ -21,7 +21,12 @@ typedef struct CameraCollision {
 // A camera (docs/camera.md). Camera_Follow reads the eye back from eyeNext every update, so a turn
 // of eyeNext around at is kept.
 typedef struct Camera {
-    /* 0x000 */ char unk_000[0x14];
+    /* 0x000 */ void* doorActor; // this and the next five are FUN_001ee4ec's, by mm's doorParams
+    /* 0x004 */ int16_t doorCsCamIndex;
+    /* 0x006 */ int16_t doorTimer1;
+    /* 0x008 */ int16_t unk_008;
+    /* 0x00A */ int16_t unk_00A;
+    /* 0x00C */ char unk_00C[0x8];
     /* 0x014 */ int16_t yawRate; // Camera_Follow: the C-stick's turn this update, eased
     /* 0x016 */ int16_t pitchRate;
     /* 0x018 */ char unk_018[0x38];
@@ -62,9 +67,11 @@ typedef struct Camera {
     /* 0x15E */ int16_t behaviorFlags; // CAM_BEHAVIOR_*
     /* 0x160 */ int16_t stateFlags;    // CAM_STATE_*
     /* 0x162 */ int16_t childCamId;
-    /* 0x164 */ char unk_164[0x4];
+    /* 0x164 */ int16_t unk_164; // FUN_001ee4ec's doorTimer1
+    /* 0x166 */ char unk_166[0x2];
     /* 0x168 */ int16_t prevSetting;
-    /* 0x16A */ char unk_16A[0x4];
+    /* 0x16A */ int16_t unk_16A; // FUN_001ee4ec's doorCsCamIndex
+    /* 0x16C */ char unk_16C[0x2];
     /* 0x16E */ int16_t roll;      // Play_SetCameraRoll's
     /* 0x170 */ int16_t viewFlags; // CAM_VIEW_*
     /* 0x172 */ int16_t animState; // the camera function's step

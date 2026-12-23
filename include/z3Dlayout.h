@@ -313,7 +313,7 @@ typedef struct LayoutProjectEntry {
 
 extern "C" {
 int FUN_0012cebc(LayoutProjectEntry* entry, s32 arg); // 0x12CEBC: LayoutProject::FUN_001512d4's work
-void FUN_00161b7c(LayoutProjectEntry* entry);         // 0x161B7C: LayoutProject::FUN_00161b6c's work
+s32 FUN_00161b7c(LayoutProjectEntry* entry);          // 0x161B7C: LayoutProject::FUN_00161b6c's work
 }
 
 // The layout project rom:/layout/Joker.mfpj (LayoutManager's +4), as far as the C uses it: an entry of 0x7C bytes
