@@ -315,6 +315,19 @@ Force-pushing to `main` and deleting it are blocked. Only the maintainer can byp
 - **Open an issue first** for new tools or workflow changes.
 - Names and doc fixes need no issue.
 
+### AI-assisted work
+
+AI tools are allowed. The person who submits the work answers for it, however it was made:
+
+- **Review it yourself first.** Read, check and understand anything AI helped make before you
+  hand it to someone else: code, docs, issues, pull request descriptions, review comments.
+  Reviewers should not be the first to read it.
+- **Be thoughtful and open about AI-written communication.** Say so when AI wrote a message or a
+  substantial part of it. Keep it short and accurate, and be ready to answer questions about it
+  yourself.
+- **Commits belong to people.** No commit is attributed to an AI agent. Its author is the human
+  responsible for it, and its message has no AI co-author lines.
+
 ### Checks
 
 Every check is in one command, `tools/check.py`. Run it in the build image, where the pinned

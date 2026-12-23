@@ -97,6 +97,8 @@ The leak guard catches files, not pasted text.
 every review thread resolved (CONTRIBUTING.md, "Submitting work"). CI cannot check that it
 matches: approve only after section 1.
 
+- [ ] Every commit's author is the human responsible for it. No commit, squash message included,
+      is attributed to an AI agent or has an AI co-author line.
 - Squash only if the commits are noise. Otherwise keep them, so each focused change stays its
   own commit.
 - After merging a match, the site and badge update by themselves on the push to `main`.
