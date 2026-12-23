@@ -20,6 +20,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00107e38,FUN_00107e38,,,
 00107e50,FUN_00107e50,,,
 00107ecc,FUN_00107ecc,,,
+001081d4,FUN_001081d4,,__sync_init,"libctru: creates the address arbiter the locks and events wait on (0x6B08A4, svcCreateAddressArbiter), once"
 0010827c,FUN_0010827c,,,
 001082bc,FUN_001082bc,,,
 001082d0,FUN_001082d0,,,
@@ -50,6 +51,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0010fda8,FUN_0010fda8,,,
 0010fdc8,svcCreateAddressArbiter,,,
 0010fde0,svcGetThreadId,,,
+0010fdf8,svcQueryMemory,,,
 001101f4,FUN_001101f4,,,
 00110220,FUN_00110220,,,
 00110268,FUN_00110268,,,
@@ -243,6 +245,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0012f538,GSPGPU_WriteHWRegs_WithSession,,,
 0012f5c8,GSPGPU_FlushDataCache_WithSession,,,
 0012f6fc,GSPGPU_WriteHWRegsWithMask_WithSession,,,
+0012f748,FUN_0012f748,,gspSetEventCallback,libctru: stores a callback for one of 7 GPU events; it also takes the lock and returns the old callback
 0012f7a8,GSPGPU_UnregisterInterruptRelayQueue,,,
 0012f804,FUN_0012f804,,,
 0012f858,FUN_0012f858,,,
@@ -373,6 +376,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0013c774,FUN_0013c774,,,
 0013c784,CFGU_GetSystemLanguage,,,
 0013c860,FUN_0013c860,,dspInit,libctru: opens dsp::DSP once and clears its state
+0013c92c,DSP_LoadComponent_BuiltIn,,,
 0013cb38,FUN_0013cb38,,,
 0013ce48,FUN_0013ce48,,,
 0013d300,FUN_0013d300,,,
@@ -424,6 +428,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00140650,Unk63BA7C_Ctor,_ZN9Unk63BA7CC1Ev,,
 001406cc,Texture_Load,,,
 001407c0,FUN_001407c0,,,
+00140804,FUN_00140804,,RecursiveLock_Unlock_Thunk,"libctru: only a branch to 0x192C40, itself a candidate"
 00140960,FUN_00140960,,,
 00140b10,Graph_RunBoundCmdlist,,,
 00140ba4,FUN_00140ba4,,,
@@ -535,8 +540,8 @@ vaddr,name,mangled,candidate,candidate_evidence
 00154264,FUN_00154264,,,
 00154290,FUN_00154290,,,
 00154294,FUN_00154294,,,
-00154560,FUN_00154560,,,
-0015456c,FUN_0015456c,,,
+00154560,FUN_00154560,,LightEvent_Clear_AptEvent,"libctru: 0x16209C, itself a candidate, on the event at 0x6A4528, which the APT parameter code waits on"
+0015456c,FUN_0015456c,,LightEvent_Wait_AptEvent,"libctru: 0x17A82C, itself a candidate, on the event at 0x6A4528, which the APT parameter code waits on"
 001547a8,APT_SendCaptureBufferInfo_Locked,,,
 001547d4,FUN_001547d4,,,
 001549d4,APT_IsRegistered,,,
@@ -1228,7 +1233,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 001cc548,FUN_001cc548,,,
 001cc680,FUN_001cc680,,,
 001cc690,FUN_001cc690,,,
-001cc85c,FUN_001cc85c,,,
+001cc85c,FUN_001cc85c,,LightEvent_Signal_Member,"libctru: 0x17A900, itself a candidate, on the event at +4 of its argument"
 001ccd88,FUN_001ccd88,,,
 001ccda4,FUN_001ccda4,_ZN17Unk63B6C0FreeList4PushEPv,,"a free list's push: the block's first word takes the head, the head takes the block"
 001ccdb4,FUN_001ccdb4,,AnimPlayer_GetTargetFactory,"returns the pointer at 0x6A3A48; SetAnim calls it and then slot 6 of that object. No assert names it"
@@ -1283,6 +1288,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 001d6628,FUN_001d6628,,,
 001d6780,FUN_001d6780,,,
 001d67c0,FUN_001d67c0,,,
+001d67e8,FUN_001d67e8,,ndspChnWaveBufClear,"libctru: marks each queued buffer done, clears the queue and its counts, adds 1 to the sync count and sets its flag"
 001d6aec,FUN_001d6aec,_ZN9Unk63B52012FUN_001d6aecEv,,
 001d6e84,FUN_001d6e84,,,
 001d6f20,FUN_001d6f20,,,
@@ -1309,6 +1315,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 001d9860,FUN_001d9860,,,
 001d9918,FUN_001d9918,,,
 001d9984,FUN_001d9984,,,
+001d9fd0,FUN_001d9fd0,,ndspiReadChnState,"libctru: one channel's pass of its loop: tests the sync count, swaps the halves of the sample position, then moves finished buffers to done"
 001da138,FUN_001da138,,,
 001da234,FUN_001da234,,,
 001daaf8,FUN_001daaf8,_ZN18LayoutManagerUnk3C12FUN_001daaf8EP8UiLayout,,
@@ -1321,6 +1328,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 001dc0e0,SeqPlayerMgr_StopSequence,_ZN12SeqPlayerMgr12StopSequenceEiii,,
 001dc1c0,FUN_001dc1c0,_ZN12SeqPlayerMgr12FUN_001dc1c0Eijii,,
 001dc9bc,FUN_001dc9bc,,,
+001dcec4,FUN_001dcec4,,ndspChnWaveBufAdd,"libctru: appends a buffer to the queue under the lock and gives it the next sequence number, never 0; it does not test whether the buffer is already queued"
 001dd020,FUN_001dd020,,,
 001dd060,FUN_001dd060,,,
 001dd088,FUN_001dd088,,,

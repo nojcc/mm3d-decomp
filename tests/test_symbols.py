@@ -44,6 +44,8 @@ def test_the_committed_mangled_names_demangle():
         ("APT_SendParameter", True),
         ("LightEvent_Signal", True),
         ("threadCreate", True),
+        ("ndspChnWaveBufAdd", True),
+        ("__sync_init", True),
         ("nngxRunCmdlist", True),
         ("FUN_00192c40", False),
         ("Actor_UpdateAll", False),

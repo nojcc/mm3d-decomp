@@ -119,7 +119,9 @@ A function has a full name when all three hold:
 
 One command can have several functions. The one that sends it has libctru's name, and a wrapper adds a suffix of
 this project's: `_Locked` (holds the APT lock), `_WithSession` (fills in the session handle), `_CheckResult` (tests
-the result), `_ByValue` (returns the answer) and `_ToEvent` (stores the handle in an event object).
+the result), `_ByValue` (returns the answer), `_ToEvent` (stores the handle in an event object) and `_BuiltIn` (passes the
+program image the executable holds). The candidates use three more: `_Thunk` (only a branch), `_AptEvent` (on APT's
+parameter event) and `_Member` (on an event inside its argument).
 
 How each handle is known:
 
@@ -150,6 +152,7 @@ The `fs file` commands go to the handle an open file holds (`0x60AF8C` returns i
 | `0x108C54` | `APT_PrepareToCloseApplication` | APT | `0x00220040` | sends it |
 | `0x10FDC8` | `svcCreateAddressArbiter` | system call | `svc 0x21` | only this system call |
 | `0x10FDE0` | `svcGetThreadId` | system call | `svc 0x37` | only this system call |
+| `0x10FDF8` | `svcQueryMemory` | system call | `svc 0x02` | only this system call; its row also holds a sleep function (`svc 0x0a`) at +0x30 |
 | `0x113174` | `FSUSER_InitializeWithSdkVersion_WithSession` | `fs:USER` | `0x08610042` | `0x121248`, with the fs session and SDK version filled in |
 | `0x1131A0` | `FSUSER_SetPriority` | `fs:USER` | `0x08620040` | sends it |
 | `0x114A78` | `HIDUSER_GetHandles` | `hid:USER` | `0x000a0000` | sends it |
@@ -193,6 +196,7 @@ The `fs file` commands go to the handle an open file holds (`0x60AF8C` returns i
 | `0x130324` | `APT_GlanceParameter_Locked` | APT | `0x000e0080` | `0x13FA94`, holding the APT lock (`0x13F6F4`, `0x13F74C`) |
 | `0x13C100` | `FSUSER_GetPriority_WithSession` | `fs:USER` | `0x08630000` | `0x1515F4`, with the fs session filled in |
 | `0x13C784` | `CFGU_GetSystemLanguage` | `cfg:u` | `0x00010082` | `0x12DC84`, one byte of config block 0xA0002 |
+| `0x13C92C` | `DSP_LoadComponent_BuiltIn` | `dsp::DSP` | `0x001100c2` | `0x151C24`, with the program image at `0x6A4590` (0xC288 bytes) |
 | `0x13D418` | `y2rExit` | `y2r:u` | `0x002c0000` | `0x12EC88`, then closes the handle |
 | `0x13D454` | `y2rInit` | `y2r:u` | `0x002b0000` | opens the service, then `0x12ECB8`; closes it if that fails |
 | `0x13ECEC` | `GX_RequestDma` | `gsp::Gpu` | `GX command 0` | through `0x153F18` |
@@ -310,17 +314,22 @@ what a libctru function does, step for step, but no command or single system cal
 
 | Address | Candidate | What agrees |
 |---|---|---|
+| `0x1081D4` | `__sync_init` | creates the address arbiter the locks and events wait on (`0x6B08A4`, svcCreateAddressArbiter), once |
 | `0x108328` | `hidInit` | opens hid:USER, gets its handles and maps the 0x2B0-byte shared memory |
 | `0x12DA10` | `RecursiveLock_TryLock` | as the lock, without waiting; it returns 1 for success where libctru returns 0 |
 | `0x12DD38` | `ERRF_Throw` | sends 0x00010800 with a 0x80-byte record to err:f |
 | `0x12F430` | `gspInit` | opens gsp::Gpu, takes the GPU right and sets up the interrupt queue |
+| `0x12F748` | `gspSetEventCallback` | stores a callback for one of 7 GPU events; it also takes the lock and returns the old callback |
 | `0x13C524` | `LightLock_Unlock` | negates the lock word and wakes one waiter (svc 0x22, type 0) if any |
 | `0x13C578` | `LightLock_TryLock` | negates a positive lock word without waiting; it returns 1 for success where libctru returns 0 |
 | `0x13C5A8` | `LightLock_Lock` | negates a positive lock word, or counts itself as waiting and waits on it (svc 0x22, type 1) |
 | `0x13C860` | `dspInit` | opens dsp::DSP once and clears its state |
+| `0x140804` | `RecursiveLock_Unlock_Thunk` | only a branch to `0x192C40`, itself a candidate |
 | `0x1517C0` | `LightEvent_TryWait` | true at 1, or when it takes 0 back to -1 |
 | `0x151810` | `LightSemaphore_Acquire` | takes one from the count, or counts itself at +4 and waits (svc 0x22); its count is always 1 |
 | `0x1518C4` | `LightSemaphore_Release` | adds up to the maximum at +6 and wakes waiters (svc 0x22) |
+| `0x154560` | `LightEvent_Clear_AptEvent` | `0x16209C`, itself a candidate, on the event at `0x6A4528`, which the APT parameter code waits on |
+| `0x15456C` | `LightEvent_Wait_AptEvent` | `0x17A82C`, itself a candidate, on the event at `0x6A4528`, which the APT parameter code waits on |
 | `0x16209C` | `LightEvent_Clear` | 1 to -2 under the lock at +4, 0 to -1 |
 | `0x162168` | `threadCreate` | aligns the stack, stores the entry and argument on it and calls svcCreateThread (0x11D880) |
 | `0x17A7F8` | `LightEvent_Init` | sets the state to -2 (cleared, sticky) or -1 (cleared, one-shot) |
@@ -328,6 +337,10 @@ what a libctru function does, step for step, but no command or single system cal
 | `0x17A900` | `LightEvent_Signal` | -1 to 0, -2 to 1 under the lock at +4, and wakes waiters (svc 0x22) |
 | `0x192BE0` | `RecursiveLock_Lock` | locks unless the thread-storage tag at +4 is its own, then counts at +8 |
 | `0x192C40` | `RecursiveLock_Unlock` | drops the count at +8; at 0 it clears the tag at +4 and unlocks |
+| `0x1CC85C` | `LightEvent_Signal_Member` | `0x17A900`, itself a candidate, on the event at +4 of its argument |
+| `0x1D67E8` | `ndspChnWaveBufClear` | marks each queued buffer done, clears the queue and its counts, adds 1 to the sync count and sets its flag |
+| `0x1D9FD0` | `ndspiReadChnState` | one channel's pass of its loop: tests the sync count, swaps the halves of the sample position, then moves finished buffers to done |
+| `0x1DCEC4` | `ndspChnWaveBufAdd` | appends a buffer to the queue under the lock and gives it the next sequence number, never 0; it does not test whether the buffer is already queued |
 
 Camera commands go to the handle at `0x6B094C`. No service name is loaded for it, but of libctru's services only
 `cam` has all four numbers (libctru's code leaves out the second one's parameter; its comment gives this header).
@@ -399,10 +412,42 @@ libctru has no function for these numbers under their service.
 | `0x15CCB4`, `0x15CC28` | take the oldest entry of a message queue, waiting for one or not |
 | `0x182468`, `0x16BC0C` | add an entry to a message queue, waiting for room or not |
 | `0x151B44` | waits once for a thread to end |
-| `0x1345CC`, `0x136240`, `0x146360`, `0x159408` | read or set one field of an object under its lock at +0x17C; nothing else marks them as the SDK's |
+| `0x10590C` | returns how much memory the process has committed (`svc 0x3A` on its resource limit) |
+| `0x105960` | grows or shrinks the linear heap to a size (`svcControlMemory`; base and size at `0x6A403C`) |
+| `0x13C6C8`, `0x5D0B10` | reserve an address range and map shared memory there (`svc 0x1F`); the second passes read and write access to `0x5C700C`, which does it |
+| `0x12DA54`, `0x1C1254` | unmap shared memory (`svc 0x20`), release its range and close its handle |
+| `0x151994`, `0x162278`, `0x1218F0` | reserve an address range, first fit in a list of blocks; the same in the pool at `0x7B2E14`; release a range of that pool |
+| `0x13C9BC` | calls up to 8 callbacks, then unloads the DSP program (`0x151C84`) |
+| `0x13FCD8`, `0x13FCC4` | save which cameras are on and turn them off; turn them on again (`0x13FD48`) when the argument is not 0 |
+| `0x124488` | shuts the application down: prepares to close through APT, retrying while it is busy, closes, then exits the process (`svc 0x03`) |
+| `0x108314` | stores the main thread's thread-storage address at `0x6A4050` |
+| `0x121904` | clears a new thread's 16 storage slots |
+| `0x121950` | fills a new thread's C++ exception globals (thread storage +0x60, pointer at +0x5C) as `__cxa_get_globals` (`0x1002AA`) does |
+| `0x15AF6C` | returns the address of that pointer; `__cxa_get_globals` calls it |
+| `0x108880`, `0x1542A4` | add an entry to a linked list under a lock; the second keeps its list in order of the word at +0x10 |
+| `0x123650` | waits for the event the GPU interrupt object holds at +0x64 |
+| `0x137634` | waits until a frame counter changes: the one at `0x7B2854` for 0x400, `0x7B2858` for 0x401, both for 0x402 |
+| `0x12F7D0`, `0x12F7E0` | take and release the graphics library's lock (`0x7C0F50`) |
+| `0x1D688C`, `0x1D698C` | set a sound voice's state, clearing its buffers for state 1; queue a buffer on one of a group's voices |
+| `0x1D9860`, `0x1D67C0` | free a sound voice: stop it and unlink it from the list in priority order; the same on the list at `0x7C2D58` |
+| `0x1DE188` | sets a sound voice's priority (0 to 0x7FFF) and moves it in that list |
+| `0x1D0344` | passes mixed sound to the callback of one effect bus (`0x1D649C`), when its flag is set |
 
 The graphics library's own functions reach the GPU only through these lists. libctru has no counterpart to compare
 them with.
+
+### Not the SDK's
+
+These only take a lock, so the call graph alone cannot tell them from the SDK's. Their callers do.
+
+| Address | What it does | Whose |
+|---|---|---|
+| `0x192C18`, `0x60A020`, `0x60A15C`, `0x116DB8` | set a heap block's tag, find a block by its key and count a user, a block's size, the largest value over the blocks | the game's heap, whose blocks record the source line that asked for them (`fileUtility.cpp`, `fileEntity.cpp`) |
+| `0x1345CC`, `0x136240`, `0x146360`, `0x159408` | set or read the movie player's state (+8), read its word at +0x170 | `MoviePlayer.cpp`'s object |
+| `0x16B574`, `0x16B5AC` | the number of queued movie frames; drop the oldest | the movie player, or a video library under it |
+| `0x155C90`, `0x166718` | collect finished command lists of the sound thread; wait for one | probably the sound library over the driver, which plays the `.bcsar` archives |
+| `0x155D84` | sets a buffer under a lock while the sound starts | the same |
+| `0x1D0D28`, `0x1D0F8C`, `0x1DE6E0` | stop, feed or set the priority of a sound's group of voices | the same |
 
 ## Progress categories
 

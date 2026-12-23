@@ -130,7 +130,7 @@ AUTO_NAME = re.compile(r"^FUN_[0-9a-f]{8}$")
 # Names from libctru (docs/sdk.md, "Service commands and system calls"): system calls, service commands by their
 # service, and the functions that open, close or submit to a service.
 LIBCTRU_NAME = re.compile(
-    r"^(svc[A-Z]|srv[A-Z]|gsp[A-Z]|(cfgu|dsp|hid|ndmu|ptmu|y2r)(Init|Exit)|threadCreate$"
+    r"^(svc[A-Z]|srv[A-Z]|gsp[A-Z]|ndspi?[A-Z]|__sync_init$|(cfgu|dsp|hid|ndmu|ptmu|y2r)(Init|Exit)|threadCreate$"
     r"|(APT|CAMU|CFGU|DSP|ERRF|FSFILE|FSUSER|GSPGPU|GX|HIDUSER|NDMU|PTMU|Y2RU)_"
     r"|(LightEvent|LightLock|LightSemaphore|RecursiveLock)_)"
 )
