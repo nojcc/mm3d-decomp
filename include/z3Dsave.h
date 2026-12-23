@@ -103,7 +103,8 @@ typedef struct SaveData {
     /* 0x12CD */ uint8_t unk_12CD; // MM3D's flags; func_80B5CD40 (EnOt) sets 0x02 after the seahorse's first talk
     /* 0x12CE */ char unk_12CE[0x3];
     /* 0x12D1 */ u8 unk_12D1; // bit 2: EnTrt_ShopkeeperGone's text id 0x84A, and EnTrt_Hello's text id 0x835
-    /* 0x12D2 */ char unk_12D2[0xA0];
+    /* 0x12D2 */ u8 unk_12D2; // bit 5: FUN_0052b980 has played its first cutscene
+    /* 0x12D3 */ char unk_12D3[0x9F];
     /* 0x1372 */ int8_t bombersCaughtNum; // the Bombers caught in the hide-and-seek (mm's saveInfo.bombersCaughtNum)
     /* 0x1373 */ uint8_t bombersCaughtOrder[5];   // mm's saveInfo.bombersCaughtOrder; Sram_IncrementDay clears it
     /* 0x1378 */ int8_t lotteryCodes[3][3];       // mm's saveInfo.lotteryCodes

@@ -33,7 +33,10 @@ typedef void (*EnKameActionFunc)(struct EnKame*, PlayState*);
 typedef struct EnKame {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime snapperSkelAnime;
-    /* 0x284 */ char unk_284[0xA1C];
+    /* 0x284 */ char unk_284[0x478];
+    /* 0x6FC */ SkelAnime spikedSnapperSkelAnime;
+    /* 0x788 */ char unk_788[0x328];
+    /* 0xAB0 */ FaceAnimations faceAnims;
     /* 0xCA0 */ EnKameActionFunc actionFunc;
     /* 0xCA4 */ u8 eyeIndex;
     /* 0xCA5 */ u8 drawDmgEffType;

@@ -10360,3 +10360,103 @@ run,address,name,outcome,words_off,reason
 26,001c312c,FUN_001c312c,near_miss,2,the count and the mask are stepped in the other order
 26,001c31a0,FUN_001c31a0,near_miss,2,the count and the mask are stepped in the other order
 26,001c396c,FUN_001c396c,near_miss,2,the count and the mask are stepped in the other order
+26,0038c788,FUN_0038c788,match,0,sets the frame of its eyes and draws the skeleton; in src/game/unsorted/draw_with_eye_frame.cpp
+26,0039938c,FUN_0039938c,match,0,sets the frame of its eyes and draws the skeleton; in src/game/unsorted/draw_with_eye_frame.cpp
+26,003994d4,FUN_003994d4,match,0,sets the frame of its eyes and draws the skeleton; in src/game/unsorted/draw_with_eye_frame.cpp
+26,003a6a1c,FUN_003a6a1c,match,0,sets the frame of its eyes and draws the skeleton; in src/game/unsorted/draw_with_eye_frame.cpp
+26,00422e14,FUN_00422e14,match,0,sets the frame of its eyes and draws the skeleton; in src/game/unsorted/draw_with_eye_frame.cpp
+26,004cd03c,FUN_004cd03c,match,0,sets the frame of its eyes and draws the skeleton; in src/game/unsorted/draw_with_eye_frame.cpp
+26,004e7734,FUN_004e7734,match,0,sets the frame of its eyes and draws the skeleton; in src/game/unsorted/draw_with_eye_frame.cpp
+26,0049e240,FUN_0049e240,match,0,sets the frame of its eyes and draws the skeleton; in src/game/unsorted/draw_with_eye_frame.cpp
+26,0038f340,FUN_0038f340,match,0,sets the frame of its eyes and draws the skeleton; in src/game/unsorted/draw_with_eye_frame.cpp
+26,0035e2f0,FUN_0035e2f0,match,0,sets the frame of its eyes and draws the skeleton while a flag is set; in src/game/unsorted/draw_with_eye_frame.cpp
+26,003ab3c8,FUN_003ab3c8,match,0,sets the frame of its eyes and draws the skeleton; in src/game/unsorted/draw_with_eye_frame.cpp
+26,005485cc,FUN_005485cc,match,0,sets the frame of its eyes and draws the skeleton; in src/game/unsorted/draw_with_eye_frame.cpp
+26,0049f960,FUN_0049f960,match,0,"draws the skeleton, then sets the frame of its eyes; in src/game/unsorted/draw_with_eye_frame.cpp"
+26,0034ef64,FUN_0034ef64,match,0,sets the frames of the face animations and draws the skeleton; in src/game/unsorted/draw_with_face_frame_from_table.cpp
+26,0039add0,FUN_0039add0,match,0,sets the frame of its eyes from a table and draws the skeleton; in src/game/unsorted/draw_with_face_frame_from_table.cpp
+26,00396470,FUN_00396470,match,0,sets the frame of its eyes from a table and draws the skeleton; in src/game/unsorted/draw_with_face_frame_from_table.cpp
+26,0039ff14,FUN_0039ff14,match,0,sets the frame of its mouth from a table and draws the skeleton; in src/game/unsorted/draw_with_face_frame_from_table.cpp
+26,00396ae0,FUN_00396ae0,match,0,sets the frame of its eyes from a table and draws the skeleton while a flag is set; in src/game/unsorted/draw_with_face_frame_from_table.cpp
+26,004a4744,FUN_004a4744,match,0,sets the frame of its eyes from a table and draws the skeleton; in src/game/unsorted/draw_with_face_frame_from_table.cpp
+26,004d9dac,FUN_004d9dac,match,0,sets the frames of its eyes and mouth and draws the skeleton; in src/game/unsorted/draw_with_eye_and_mouth_frames.cpp
+26,004d9e1c,FUN_004d9e1c,match,0,sets the frames of its eyes and mouth and draws the skeleton; in src/game/unsorted/draw_with_eye_and_mouth_frames.cpp
+26,003f7cc0,FUN_003f7cc0,match,0,sets the color of the skeleton's material from a table and draws it; in src/game/unsorted/draw_with_table_color.cpp
+26,004d8958,FUN_004d8958,match,0,sets the color of the skeleton's material from a table and draws it; in src/game/unsorted/draw_with_table_color.cpp
+26,003631d4,FUN_003631d4,match,0,"draws the skeleton while a flag is set, and the layout; in src/game/unsorted/draw_skeleton_and_layout.cpp"
+26,0035df54,FUN_0035df54,match,0,shows or hides the joint 2 by its parameter and draws the skeleton; in src/game/unsorted/draw_joint_2_by_params.cpp
+26,0044d95c,FUN_0044d95c,match,0,draws its model at the actor's matrix unless it runs FUN_0024c920; in src/game/unsorted/draw_model_unless_24c920.cpp
+26,002dec40,FUN_002dec40,match,0,"frees the cylinder, a model, the face animations and the skeleton; in src/game/unsorted/destroy_cylinder_model_face.cpp"
+26,00324230,FUN_00324230,match,0,"frees the cylinder, clears a week event and frees a model, the face animations and the skeleton; in src/game/unsorted/destroy_cylinder_model_face.cpp"
+26,003d248c,FUN_003d248c,match,0,"frees the cylinder, a model, the face animations and the skeleton; in src/game/unsorted/destroy_cylinder_model_face.cpp"
+26,0032c198,FUN_0032c198,match,0,"clears a week event and frees a model, the face animations and the skeleton; in src/game/unsorted/destroy_cylinder_model_face.cpp"
+26,002e080c,FUN_002e080c,match,0,"frees the cylinder, the skeleton, six models and the face animations; in src/game/unsorted/destroy_cylinder_skeleton_face.cpp"
+26,0031efc4,FUN_0031efc4,match,0,"frees the cylinder, the skeleton, the face animations and a model; in src/game/unsorted/destroy_cylinder_skeleton_face.cpp"
+26,00321cdc,FUN_00321cdc,match,0,"frees two cylinders, an effect, the face animations, the skeleton and a model; in src/game/unsorted/destroy_cylinder_skeleton_face.cpp"
+26,00325060,FUN_00325060,match,0,"clears a week event and frees the cylinder, the face animations and the skeleton; in src/game/unsorted/destroy_cylinder_skeleton_face.cpp"
+26,0032a700,FUN_0032a700,match,0,"frees the face animations, the skeleton and the cylinder, then hands a part to FUN_004c2270; in src/game/unsorted/destroy_cylinder_skeleton_face.cpp"
+26,00395b58,FUN_00395b58,match,0,"frees the cylinder, the skeleton and a model; in src/game/unsorted/destroy_cylinder_skeleton_face.cpp"
+26,003ca488,FUN_003ca488,match,0,"clears a week event unless a flag is set, and frees the cylinder, the skeleton and the face animations; in src/game/unsorted/destroy_cylinder_skeleton_face.cpp"
+26,0045a6d0,FUN_0045a6d0,match,0,"frees the cylinder, clears a week event and frees the skeleton and the face animations; in src/game/unsorted/destroy_cylinder_skeleton_face.cpp"
+26,0045b1f0,FUN_0045b1f0,match,0,"frees the cylinder, the skeleton, a model and the face animations; in src/game/unsorted/destroy_cylinder_skeleton_face.cpp"
+26,0047db1c,FUN_0047db1c,match,0,"frees the cylinder, the skeleton, a model and the face animations; in src/game/unsorted/destroy_cylinder_skeleton_face.cpp"
+26,00327010,FUN_00327010,match,0,"frees the cylinder of one kind, two skeletons, a model and two sets of face animations; in src/game/unsorted/destroy_cylinder_skeleton_face.cpp"
+26,003ce078,FUN_003ce078,match,0,"frees the cylinder of one kind, the skeleton and the face animations; in src/game/unsorted/destroy_cylinder_skeleton_face.cpp"
+26,001ef690,FUN_001ef690,match,0,"frees the skeleton, four cylinders and an effect; in src/game/unsorted/destroy_cylinder_skeleton_face.cpp"
+26,002033c0,FUN_002033c0,match,0,"frees the skeleton, the face animations, two cylinders and a sphere collider; in src/game/unsorted/destroy_cylinder_skeleton_face.cpp"
+26,0048e74c,FUN_0048e74c,match,0,"frees two cylinders, the face animations, the skeleton and three models; in src/game/unsorted/destroy_cylinder_skeleton_face.cpp"
+26,003b3770,FUN_003b3770,match,0,"frees the sphere collider, three models and the skeleton; in src/game/unsorted/destroy_spheres_skeleton.cpp"
+26,003d3438,FUN_003d3438,match,0,"frees the sphere collider, takes itself off a count and frees the skeleton; in src/game/unsorted/destroy_spheres_skeleton.cpp"
+26,003d7be4,FUN_003d7be4,match,0,"frees the sphere collider, the skeleton and four models; in src/game/unsorted/destroy_spheres_skeleton.cpp"
+26,00424190,FUN_00424190,match,0,"frees the sphere collider, the skeleton and five models; in src/game/unsorted/destroy_spheres_skeleton.cpp"
+26,0034cdc0,FUN_0034cdc0,match,0,removes its collision for three kinds and frees two skeletons; in src/game/unsorted/destroy_collision_skeleton.cpp
+26,003c7b54,FUN_003c7b54,match,0,"removes its collision if any and frees a model, the face animations and the skeleton; in src/game/unsorted/destroy_collision_skeleton.cpp"
+26,00323c54,FUN_00323c54,match,0,"removes its light, then frees two models and the skeleton; in src/game/unsorted/destroy_light_models_skeleton.cpp"
+26,002e7688,FUN_002e7688,match,0,"frees the two cylinders, lets go of the player it holds and frees the skeleton; in src/game/unsorted/destroy_release_player.cpp"
+26,003a7dc4,FUN_003a7dc4,match,0,"frees the cylinder, an effect object and three models; in src/game/unsorted/destroy_effect_object_models.cpp"
+26,003187a8,FUN_003187a8,match,0,makes the skeleton and its face animations and sets the draw function; in src/game/unsorted/make_skeleton_and_face.cpp
+26,0032cc68,FUN_0032cc68,match,0,"makes the skeleton and its face animations, hides a joint and sets the draw function; in src/game/unsorted/make_skeleton_and_face.cpp"
+26,002171b4,FUN_002171b4,match,0,as mm's Actor_SetFeetPos: puts a foot at a point of its limb when the limb is that foot's; in src/game/unsorted/set_feet_pos.cpp
+26,002a89d8,FUN_002a89d8,match,0,"once its timer runs out, stops the cutscene, closes the message and removes itself; in src/game/unsorted/timer_then_close_message.cpp"
+26,002f9a14,FUN_002f9a14,match,0,stops its cutscene and removes itself unless one of three week events is set; in src/game/unsorted/kill_unless_week_events.cpp
+26,003e6adc,FUN_003e6adc,match,0,"plays the actor's cutscene and sets the week event of its parameters, or queues the cutscene; in src/game/unsorted/cutscene_then_week_event.cpp"
+26,004d1c10,FUN_004d1c10,match,0,"plays the cutscene of its index, clears a flag and starts FUN_0043fc68, or queues the cutscene; in src/game/unsorted/cutscene_then_next_action.cpp"
+26,00503994,FUN_00503994,match,0,"plays the cutscene of the play state's index and starts FUN_004ffa2c, or queues the cutscene; in src/game/unsorted/cutscene_then_next_action.cpp"
+26,0052b980,FUN_0052b980,match,0,"plays its cutscene, or the one after it once it has played, and marks it played; in src/game/unsorted/cutscene_or_additional.cpp"
+26,001f3b78,FUN_001f3b78,match,0,"sets the respawn point up for no argument, else clears a byte; in src/game/unsorted/respawn_point_or_clear.cpp"
+26,0047b120,FUN_0047b120,match,0,"counts its timer down, plays a sound, runs its action and moves; in src/game/unsorted/timer_sfx_then_action.cpp"
+26,001d6e84,FUN_001d6e84,match,0,"takes the first entry of the list off if it is due, runs its callback and returns its word; in src/game/unsorted/pop_due_entry.cpp"
+26,00592fbc,FUN_00592fbc,match,0,"has the object visit FUN_001dd0c4's object, appends it to the list and calls FUN_001dd0c4; in src/game/unsorted/visit_then_append.cpp"
+26,0011f000,FUN_0011f000,match,0,has the object visit FUN_001dd0c4's object and appends it to the list; in src/game/unsorted/visit_then_append.cpp
+26,0011125c,FUN_0011125c,match,0,"has its object visited twice, by one visitor with the matrix and by another; in src/game/unsorted/visit_scene_twice.cpp"
+26,005aa368,ScheduleScreen_DrawList,match,0,"queues the list, and its cursor while the list has items and the cursors show; in src/game/unsorted/schedule_screen_draw.cpp"
+26,005ab9d4,ScheduleScreen_DrawTouchA,match,0,"queues the touch screen's layout, and its overlay while it shows; in src/game/unsorted/schedule_screen_draw.cpp"
+26,005d0cfc,FUN_005d0cfc,match,0,clears the record to its first values; in src/game/unsorted/record_clear_5d0cfc.cpp
+26,005a1c1c,FUN_005a1c1c,match,0,"makes the model of a new request, or keeps the request's index unless it is the current one; in src/game/unsorted/request_model_59c.cpp"
+26,00344eb8,FUN_00344eb8,match,0,"once its timer runs out, has the player's fairy say a message chosen by its parameters; in src/game/unsorted/fairy_message_after_timer.cpp"
+26,00159fdc,FUN_00159fdc,match,0,adds an entry to the list if there is room; in src/game/unsorted/append_entry_50.cpp
+26,005f3b8c,FUN_005f3b8c,match,0,shows or hides two widgets; in src/game/unsorted/show_two_widgets.cpp
+26,00332028,FUN_00332028,match,0,"as mm's func_80B7A0E0: keeps the player on the cart until the time changes, then starts FUN_00248704; in src/game/actors/Obj_Um/z_obj_um_2.cpp"
+26,0034226c,FUN_0034226c,match,0,as mm's func_80C07230: stops the cutscene 125 or starts 124 with func_80C072D0; in src/game/actors/Bg_Ikninside/z_bg_ikninside_3.cpp
+26,00357f90,FUN_00357f90,match,0,"starts the animation 22 when the player is near while the animation 18 plays, then goes on with FUN_003cea40; in src/game/actors/En_Gg2/z_en_gg2_3.cpp"
+26,0039c330,FUN_0039c330,match,0,"closes the message once it is read and goes on with EnJg_FrozenIdle, and forgets the ice when it is gone; in src/game/actors/En_Jg/z_en_jg_9.cpp"
+26,00478754,FUN_00478754,match,0,"sets the frame of the snapper's face, draws the snapper and calls func_80A292A8; in src/game/actors/En_Bigpamet/z_en_bigpamet_10.cpp"
+26,004bc028,EnSyatekiWf_Draw,match,0,sets the frame of its eyes from a table and draws the skeleton; in src/game/actors/En_Syateki_Wf/z_en_syateki_wf_3.cpp
+26,004cb1b0,EnKame_DrawSpikedSnapper,match,0,sets the frame of its eyes and draws the skeleton of its spiked form; in src/game/actors/En_Kame/z_en_kame_9.cpp
+26,003834fc,FUN_003834fc,match,0,goes back to EnAni_IdleInPain when the message 0x6DE closes; in src/game/actors/En_Ani/z_en_ani_6.cpp
+26,0043f7c0,BgIknvDoukutu_DoNothing,match,0,"plays its sound, and at a frame of the cutscene ikana_s03.jdb another, and marks the play state; in src/game/actors/Bg_Iknv_Doukutu/z_bg_iknv_doukutu_3.cpp"
+26,00466bac,FUN_00466bac,match,0,"draws its model, at the wall's height while func_80BA2AB4 runs; in src/game/actors/Obj_Nozoki/z_obj_nozoki_3.cpp"
+26,002d583c,FUN_002d583c,match,0,"as mm's func_80A871E0: starts func_80A87880 when one of two items is shown, and returns what was shown; in src/game/actors/En_Tru/z_en_tru_2.cpp"
+26,0047db60,FUN_0047db60,match,0,sets the frames of its eyes and mouth and draws the skeleton; in src/game/unsorted/draw_with_one_face_frame.cpp
+26,005ef2bc,FUN_005ef2bc,near_miss,0,table row: the row holds two functions
+26,00121b8c,FUN_00121b8c,near_miss,1,table row: the row starts with a one-instruction function that falls into the next one; the rest matches
+26,0012f748,FUN_0012f748,near_miss,8,table row: the row starts with a one-instruction function that falls into the next one; the registers of the list and the entry also differ
+26,0013c7c0,FUN_0013c7c0,near_miss,3,"the game tests the sign of a copy of the result with lsrs, the C tests the result with tst"
+26,00155d84,FUN_00155d84,near_miss,6,"the game computes the address of the critical section before the test and returns twice, the C returns once"
+26,001cdc6c,FUN_001cdc6c,near_miss,2,the game copies its two arguments to registers in the other order
+26,0045ab58,FUN_0045ab58,near_miss,7,"the game keeps the play state's block in the register of the play state, the C in a new one"
+26,00493a30,FUN_00493a30,near_miss,9,"the game loads the constant's address after the call, the C before it"
+26,004b4b44,FUN_004b4b44,near_miss,3,"destination argument first: the game sets r0 before the other arguments of a call, the C after them"
+26,004c6eec,FUN_004c6eec,near_miss,7,"the game loads two stack words with ldr, the C with ldrd"
+26,004fefdc,FUN_004fefdc,near_miss,1,calls a destructor for a quad collider that has no known address; the rest matches
+26,0059df6c,FUN_0059df6c,near_miss,6,"the game keeps the table's address in r0 and the entry in r1, the C the other way round"

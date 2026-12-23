@@ -18,9 +18,12 @@ typedef struct EnBigpamet {
     /* 0x1F8 */ SkelAnime snapperSkelAnime;
     /* 0x284 */ char unk_284[0x478];
     /* 0x6FC */ SkelAnime spikedSnapperSkelAnime;
-    /* 0x788 */ char unk_788[0x540];
+    /* 0x788 */ char unk_788[0x160];
+    /* 0x8E8 */ FaceAnimations faceAnims;
+    /* 0xAD8 */ char unk_AD8[0x1F0];
     /* 0xCC8 */ EnBigpametActionFunc actionFunc;
-    /* 0xCCC */ char unk_CCC[0x2];
+    /* 0xCCC */ u8 unk_CCC;
+    /* 0xCCD */ char unk_CCD[0x1];
     /* 0xCCE */ s16 unk_29E; // mm's name, after its offset there
     /* 0xCD0 */ char unk_CD0[0x4];
     /* 0xCD4 */ f32 unk_CD4; // mm's unk_2A4

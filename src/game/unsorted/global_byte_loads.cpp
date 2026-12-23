@@ -46,7 +46,6 @@ extern char D_006B09B0;
 extern char D_006B09B4;
 extern char D_007761D8;
 extern char D_007781D8;
-extern char D_007881D8;
 void FUN_00105aec(uint8_t value) {
     *(uint8_t*)&D_006A4030 = value;
 }
@@ -264,7 +263,7 @@ uint32_t FUN_001b8398(void) {
 }
 
 void FUN_0026991c(void* value) {
-    *(void**)(&D_007881D8 + 1880) = value;
+    D_007881D8.unk_758 = value;
 }
 
 void FUN_002af714(void* value) {

@@ -138,7 +138,7 @@ Statuses: ✅ re-verified · 🟡 re-partial (honest gap) · 🔬 in-progress ·
 ### camera.follow — the player's camera and the C-stick's turn
 - status: re-partial
 - deps: actors.player
-- evidence: Camera_Follow (0x46FC2C), Input_CStickNeutral (0x2183B8) and the two OLib VecGeo functions read in the disassembly; live at South Clock Town's owl statue, a turn of mainCamera.eyeNext around at, made at Camera_Follow's entry while Input_CStickNeutral reads as not neutral, turns the camera's direction by the turn within 2% (z3d-mods runs mm-q-mouse7, mm-q-mouse8)
+- evidence: Camera_Follow (0x46FC2C), FUN_002183b8 and the two OLib VecGeo functions read in the disassembly; live at South Clock Town's owl statue, a turn of mainCamera.eyeNext around at, made at Camera_Follow's entry while FUN_002183b8 reads as not neutral, turns the camera's direction by the turn within 2% (z3d-mods runs mm-q-mouse7, mm-q-mouse8)
 - where: docs/camera.md, include/z3Dcamera.h, symbols/functions.csv
 - gap: the stick floats at play + 0x80 / + 0x84 and the input block behind play + 0x14 are not checked live; the default follow function (0x448140) and the camera's other modes are unread
 - notes: 

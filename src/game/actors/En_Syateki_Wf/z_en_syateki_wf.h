@@ -18,13 +18,17 @@ typedef void (*EnSyatekiWfActionFunc)(struct EnSyatekiWf*, PlayState*);
 typedef struct EnSyatekiWf {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x284 */ char unk_284[0xA7C];
+    /* 0x284 */ char unk_284[0x888];
+    /* 0xB0C */ FaceAnimations faceAnims;
+    /* 0xCFC */ char unk_CFC[0x4];
     /* 0xD00 */ EnSyatekiWfActionFunc actionFunc;
     /* 0xD04 */ s16 isActive;
     /* 0xD06 */ s16 timer;
     /* 0xD08 */ s16 waitTimer;
     /* 0xD0C */ Vec3s* pathPoints;
     /* 0xD10 */ s16 currentPointIndex;
+    /* 0xD12 */ char unk_D12[0xA];
+    /* 0xD1C */ u8 eyeIndex;
 } EnSyatekiWf;
 
 #define SG_WOLFOS_ANIM_RUN 1

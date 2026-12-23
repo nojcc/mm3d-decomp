@@ -27,7 +27,7 @@ typedef struct ObjNozoki {
     /* 0x20E */ s8 unk_15E;
     /* 0x20F */ s8 csId;
     /* 0x210 */ ObjNozokiActionFunc actionFunc;
-    /* 0x214 */ char unk_214[0x4];
+    /* 0x214 */ void* model;       // MM3D's own
     /* 0x218 */ f32 wallPosY;      // MM3D's own: the closing wall's height, given to world.pos.y when it gives way
     /* 0x21C */ s8 slideSfxPlayed; // MM3D's own: the wall's sliding sound plays once per slide home
 } ObjNozoki;

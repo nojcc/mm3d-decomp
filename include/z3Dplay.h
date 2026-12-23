@@ -475,7 +475,9 @@ typedef struct PlayState {
     /* 0xD880 */ Actor* unk_D880;                      // the actor FUN_0055d560 keeps here while it stops
     /* 0xD884 */ char unk_D884[0x177A];
     /* 0xEFFE */ s16 sOdolwaBugCount; // where MM3D keeps Boss01's file-level sOdolwaBugCount
-    /* 0xF000 */ char unk_F000[0x20];
+    /* 0xF000 */ char unk_F000[0x16];
+    /* 0xF016 */ u16 unk_F016; // whether the shared memory entry 0x163 has been freed (FUN_0045ab58)
+    /* 0xF018 */ char unk_F018[0x8];
     /* 0xF020 */ s32 sEnLiftNutsMinigameState; // EnLiftNuts's file-level sMinigameState
     /* 0xF024 */ s32 D_80C009F0; // where MM3D keeps EnBomjima's file-level D_80C009F0, the Bombers who have lined up
     /* 0xF028 */ s32 D_80C009F4; // where MM3D keeps EnBomjima's file-level D_80C009F4, the dazed Bomber's stage
@@ -507,7 +509,9 @@ typedef struct PlayState {
     /* 0x10FC4 */ void* unk_10FC4;
     /* 0x10FC8 */ char unk_10FC8[0xA];
     /* 0x10FD2 */ u8 unk_10FD2; // set once no message is open (FUN_00384274)
-    /* 0x10FD3 */ char unk_10FD3[0x19];
+    /* 0x10FD3 */ char unk_10FD3[0x3];
+    /* 0x10FD6 */ s16 unk_10FD6; // a cutscene id (FUN_00503994)
+    /* 0x10FD8 */ char unk_10FD8[0x14];
     /* 0x10FEC */ u16 sMa4CueId; // where MM3D keeps EnMa4's file-level sCueId
     /* 0x10FEE */ char unk_10FEE[0x1A];
     /* 0x11008 */ struct Unk60A214* unk_11008; // entries of 0x2594 bytes, FUN_0060a214 indexes it

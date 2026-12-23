@@ -150,6 +150,16 @@ typedef struct UnkData_00687DDC {
 
 extern UnkData_00687DDC D_00687DDC;
 
+// The global object at 0x007881D8, as far as matched code reads it.
+typedef struct UnkData_007881D8 {
+    /* 0x000 */ char unk_000[0x63B];
+    /* 0x63B */ u8 unk_63B;
+    /* 0x63C */ char unk_63C[0x11C];
+    /* 0x758 */ void* unk_758;
+} UnkData_007881D8;
+
+extern UnkData_007881D8 D_007881D8;
+
 // An entry of the table at 0x0065694C, one for each row of the item screen's sixth column.
 typedef struct UnkData_0065694C {
     /* 0x0 */ char unk_0[0x5];
@@ -171,6 +181,18 @@ extern InitChainEntry D_0068805C[]; // FUN_0046451c's
 extern u8 D_0067D6FC[2][3];
 extern f32 D_0065DA68;
 extern char D_0068FAFC;
+extern s32 D_00668C90[];
+extern s32 D_0067107C[];
+extern u8 D_0067D5A0[];
+extern struct Color_RGBAf D_006243E0[];
+extern s32 D_006244B0[];
+extern u8 D_006825B0[];
+extern s32 D_00684AB4[];
+extern struct Color_RGBAf D_006246EC[];
+extern const char D_0062205C[]; // "ikana_s03.jdb"
+extern char D_00639888;
+extern s32 D_00678C04[];
+extern s32 D_00624480[];
 #ifdef __cplusplus
 }
 #endif

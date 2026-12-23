@@ -15,7 +15,7 @@ Addresses are USA 1.1. Live checks were made on the 1.0 layout under Project Res
 
 - Standing or walking with the C-stick neutral, the player's camera runs the default follow
   function at 0x448140.
-- `Input_CStickNeutral` (0x2183B8) takes play + 0x14 and tests the two floats at its +0x58 and
+- `FUN_002183b8` takes play + 0x14 and tests the two floats at its +0x58 and
   +0x5C. When it returns false, the player's camera switches to mode 0x1F, whose function is
   `Camera_Follow` (0x46FC2C).
 - `Camera_Follow` reads the floats at play + 0x80 and + 0x84 as the stick's turn. Read from the
@@ -35,7 +35,7 @@ Addresses are USA 1.1. Live checks were made on the 1.0 layout under Project Res
 ## Checking it
 
 z3d-mods' mouse camera (`patch/mm3d/mouse_camera.cpp`) does this. At South Clock Town's owl
-statue the patch makes `Input_CStickNeutral` read as not neutral while a turn is pending, then
+statue the patch makes `FUN_002183b8` read as not neutral while a turn is pending, then
 turns eyeNext at the start of `Camera_Follow`. Runs `mm-q-mouse7` and `mm-q-mouse8` measured
 this. A turn of 3641 binary angles right moved the direction at +0x148 by -3626 in yaw, and
 the same turn back moved it by +3642. A turn of 1820 up moved its pitch by +1789.
