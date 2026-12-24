@@ -15,6 +15,11 @@ void Unk63C2F0::vfunc_0C() {
     Unk63C814::vfunc_0C();
 }
 
+Unk63C2F0::Unk63C2F0() {
+    slots[0] = NULL;
+    slots[1] = NULL;
+}
+
 Unk63C2F0::~Unk63C2F0() {
     vfunc_0C();
 }

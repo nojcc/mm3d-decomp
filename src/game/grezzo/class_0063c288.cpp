@@ -4,5 +4,11 @@
  * vtable; --vfe removed the deleting destructor (symbols/vtable_zeros.csv). */
 #include "grezzo/class_0063c288.h"
 
+Unk63C288::Unk63C288() {
+    ready = false;
+    players[0] = NULL;
+    players[1] = NULL;
+}
+
 Unk63C288::~Unk63C288() {
 }

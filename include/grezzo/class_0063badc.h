@@ -13,7 +13,7 @@ struct Unk63BADC {
     ~Unk63BADC();                                 // 0x166D30
     virtual void vfunc_00();                      // [0] 0x1406CC
     virtual void vfunc_04();                      // [1] 0x1562F0
-    virtual void vfunc_08();                      // [2] 0x6106E4
+    virtual bool vfunc_08();                      // [2] 0x6106E4: whether unk_4C is set
 
     /* 0x04 */ u32 header[0x12]; // the ctxb file's header
     /* 0x4C */ u32 unk_4C;

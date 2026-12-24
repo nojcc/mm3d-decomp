@@ -10,8 +10,6 @@ struct Unk63BE00 : Unk63BBB4 {
     virtual void vfunc_50();                      // [20] 0x5EBE74
     virtual void vfunc_64(Unk63BBB4Shape* shape); // [25] 0x5EBE04: the same code as Unk63BBB4's
 
-    /* 0x144 */ char unk_144[0x1C];
-    /* 0x160 */ u8 unk_160; // vfunc_50 sets it
     /* 0x161 */ char unk_161[0x2B];
     /* 0x18C */ u8 unk_18C; // vfunc_50 clears it
 };

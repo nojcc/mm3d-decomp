@@ -11,8 +11,8 @@ extern "C" {
 void FUN_00451cf4(void) {
     for (s32 i = 0; i < 6; i++) {
         if (sModels[i] != NULL) {
-            FUN_001720e8(sModels[i]);
-            FUN_001720e8(sModels[i]);
+            RemovedCall(sModels[i]);
+            RemovedCall(sModels[i]);
             FUN_001dace8(D_0072F7F0, sModels[i]);
             sModels[i] = NULL;
         }

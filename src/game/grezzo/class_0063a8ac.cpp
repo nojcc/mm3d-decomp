@@ -26,7 +26,7 @@ void Unk63A8AC::DrawCursor() {
 void Unk63A8AC::vfunc_30(UiScreenContext* context) {
     PlayState* play;
 
-    Unk63A0DC::vfunc_30(context);
+    RemovedCall(this);
     play = context->owner->gameState;
     if (play != NULL && play->unk_13D == 4) {
         play->unk_0100->unk_186 = false;

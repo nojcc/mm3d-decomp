@@ -10,7 +10,6 @@ struct Unk63B9FC : Unk63B768Base {
     void FUN_005e0d54(Vec3f* pos); // [9] 0x5E0D54
     void FUN_005e0d38(Vec3f* pos); // [11] 0x5E0D38
 
-    /* 0x2C */ char unk_2C[0x30];
     /* 0x5C */ Vec3f unk_5C;
     /* 0x68 */ char unk_68[0xC];
     /* 0x74 */ Vec3f unk_74;

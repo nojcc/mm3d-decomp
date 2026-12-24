@@ -33,6 +33,8 @@ struct Unk63BBB4Shape {
     /* 0x00 */ Unk63BBB4ShapeData* data;
 };
 
+struct Unk63BCE4Owner; // include/grezzo/class_0063bce4.h
+
 struct Unk63BBB4 {
     virtual ~Unk63BBB4();                          // [0] 0x5E526C, [1] 0 (--vfe removed the deleting one)
     virtual void vfunc_08();                       // [2] 0
@@ -41,15 +43,15 @@ struct Unk63BBB4 {
     virtual void FUN_005e3a9c(s32 index);          // sets jointShown[index] if index < jointCount; [5] 0x5E3A9C
     virtual void FUN_005e4084(s32 index);          // clears it; [6] 0x5E4084
     virtual s8 FUN_006106fc(s32 index);            // returns it, 0 past jointCount; [7] 0x6106FC
-    virtual void vfunc_20();                       // [8] 0x6106F4
-    virtual void vfunc_24();                       // [9] 0x610800
+    virtual s32 vfunc_20();                        // [8] 0x6106F4: jointCount
+    virtual Unk63BBB4Resource* vfunc_24();         // [9] 0x610800 (Unk63BCE4's slot 9 too): res
     virtual void vfunc_28(Unk63BBB4Resource* res); // [10] 0x5E5ACC (Unk63BCE4's slot 10 too): swaps res, counting users
-    virtual void vfunc_2C();                       // [11] 0x5E3980
-    virtual void vfunc_30();                       // [12] 0x610808
-    virtual void vfunc_34();                       // [13] 0x5E5ABC
-    virtual void vfunc_38();                       // [14] 0x5E5B00
-    virtual void vfunc_3C();                       // [15] 0x5E5AC4
-    virtual void vfunc_40();                       // [16] 0x5E3734
+    virtual void vfunc_2C();                       // [11] 0x5E3980: clears unk_160
+    virtual Unk63BCE4Owner* vfunc_30();            // [12] 0x610808: unk_04; Unk63BCE4 shares slots 12 to 15
+    virtual void vfunc_34(void* arg);              // [13] 0x5E5ABC: sets unk_08
+    virtual void vfunc_38(void* arg);              // [14] 0x5E5B00: sets unk_0C
+    virtual void vfunc_3C(void* arg);              // [15] 0x5E5AC4: sets unk_14
+    virtual void vfunc_40(u8 arg);                 // [16] 0x5E3734: sets unk_19
     virtual void vfunc_44();                       // [17] 0x610714
     virtual void vfunc_48();                       // [18] 0x5E48B8
     virtual void vfunc_4C();                       // [19] 0x5E3BAC
@@ -61,14 +63,20 @@ struct Unk63BBB4 {
     virtual void vfunc_64(Unk63BBB4Shape* shape);  // [25] 0x5E4EB0: sets flags bits 2 and 3 from the shape's type
     virtual void vfunc_68();                       // [26] 0x5E373C
 
-    /* 0x04 */ char unk_04[0xC];
+    /* 0x04 */ Unk63BCE4Owner* unk_04;
+    /* 0x08 */ void* unk_08;
+    /* 0x0C */ void* unk_0C;
     /* 0x10 */ Unk63BBB4Resource* res;
     /* 0x14 */ void* unk_14; // what vfunc_58 hands res->unk_68
-    /* 0x18 */ char unk_18[0x28];
+    /* 0x18 */ char unk_18[0x1];
+    /* 0x19 */ u8 unk_19;
+    /* 0x1A */ char unk_1A[0x26];
     /* 0x40 */ s32 jointCount;
     /* 0x44 */ s8* jointShown; // jointCount flags
     /* 0x48 */ char unk_48[0xF8];
     /* 0x140 */ u32 flags;
+    /* 0x144 */ char unk_144[0x1C];
+    /* 0x160 */ u8 unk_160; // slot 20 reads it, Unk63BE00's sets it
 };
 
 extern "C" {

@@ -22,10 +22,8 @@ void EnBaba_GaveBlastMask(EnBaba* self, PlayState* play) {
     }
 }
 static s32 EnBaba_FindBombShopkeeper(EnBaba* self, PlayState* play) {
-    //! The bomb shopkeeper is an EnSob1, but initializes itself with id `ACTOR_EN_OSSAN`
-    //! Note if there are other `EnOssan` actors, it may find that instance instead
-    //! in which case `EnSob1` struct acceses would be incorrect
-    self->bombShopkeeper = (EnSob1*)SubS_FindActor(play, &self->bombShopkeeper->actor, ACTORCAT_NPC, ACTOR_EN_OSSAN);
+    // MM3D looks for EnSob1's own number. mm's EnSob1 has EnOssan's by mistake, and mm looks for that.
+    self->bombShopkeeper = (EnSob1*)SubS_FindActor(play, &self->bombShopkeeper->actor, ACTORCAT_NPC, ACTOR_EN_SOB1);
 
     if (self->bombShopkeeper != NULL) {
         return true;

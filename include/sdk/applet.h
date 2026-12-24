@@ -20,6 +20,41 @@ typedef struct AppletState {
 
 extern AppletState D_006A3DD8;
 
+// The rest of the applet library's state, after AppletState and its lock.
+typedef struct Unk6A3DF8 {
+    /* 0x00 */ s8 unk_00;
+    /* 0x01 */ s8 unk_01;
+    /* 0x02 */ u8 unk_02;
+    /* 0x03 */ u8 unk_03;
+    /* 0x04 */ u8 unk_04;
+    /* 0x05 */ u8 unk_05;
+    /* 0x06 */ u8 unk_06;
+    /* 0x07 */ s8 unk_07;
+    /* 0x08 */ s8 unk_08;
+    /* 0x09 */ s8 unk_09;
+    /* 0x0A */ u8 unk_0A;
+    /* 0x0B */ u8 unk_0B;
+    /* 0x0C */ u8 unk_0C;
+    /* 0x0D */ s8 unk_0D;
+    /* 0x0E */ char unk_0E[0x2];
+    /* 0x10 */ u32 unk_10; // FUN_00123d38 sets it to 6 or 7
+    /* 0x14 */ u32 appId;  // this application's, which it passes to APT_NotifyToWait
+    /* 0x18 */ u32 unk_18; // FUN_00108a9c's; only its low 3 bits are read, as one number
+} Unk6A3DF8;               // size 0x1C
+
+extern Unk6A3DF8 D_006A3DF8;
+
+// What the last wait for an applet (FUN_00124090) gave; FUN_00124784 stores it.
+typedef struct Unk6A4540 {
+    /* 0x0 */ u8 unk_0; // 1 once there is an answer
+    /* 0x1 */ u8 unk_1; // what FUN_00124090 returned
+    /* 0x2 */ char unk_2[0x2];
+    /* 0x4 */ u32 unk_4;
+    /* 0x8 */ u32 unk_8;
+} Unk6A4540; // size 0xC
+
+extern Unk6A4540 D_006A4540;
+
 SdkResult APT_PreloadLibraryApplet(u32 appId);
 SdkResult APT_CancelParameter(u32 checkSender, u32 sender, u32 checkReceiver, u32 receiver, s8* canceled);
 SdkResult APT_PrepareToStartLibraryApplet(u32 appId);
@@ -36,7 +71,7 @@ SdkResult FUN_001246d8(bool cancel);            // 0x1246D8
 SdkResult FUN_001300d8(bool all, bool* closed); // 0x1300D8
 void FUN_0013f39c(s32 value);                   // 0x13F39C
 void FUN_0013f3c4(s32 value);                   // 0x13F3C4
-void FUN_0013f448(u8 value);                    // 0x13F448: sets the byte at 0x6A3DDB
+void FUN_0013f448(u8 value);                    // 0x13F448: sets the byte at 0x6A3E03
 void FUN_0012f814(s32 reply);                   // 0x12F814: answers a sleep query
 void APT_ReplySleepQuery_Locked(s32 reply);
 bool FUN_0013f3fc(void);           // 0x13F3FC

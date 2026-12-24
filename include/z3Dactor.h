@@ -427,7 +427,8 @@ typedef struct AnimationSpeedInfo {
 #define ACTOR_FLAG_CAN_PRESS_SWITCHES (1 << 26)
 #define ACTOR_FLAG_OCARINA_INTERACTION (1 << 29) // an ocarina interaction is already offered
 #define ACTOR_FLAG_MINIMAP_ICON_ENABLED (1 << 31)
-// MM3D's actor ids, as far as the C compares them (func_800BC444); mm's names, MM3D's numbers.
+// MM3D's actor ids, as far as the C compares them (func_800BC444); mm's names, MM3D's numbers (docs/actors.md, "Actor
+// numbers").
 #define ACTOR_EN_MARUTA 0x188 // mm's 0x1F8 (EnKendoJs_SpawnLog)
 #define ACTOR_EN_BOM 0x9
 #define ACTOR_EN_OKUTA 0x8
@@ -439,7 +440,7 @@ typedef struct AnimationSpeedInfo {
 #define ACTOR_BG_FU_MIZU 0x150   // MM3D's id (EnFu_Init)
 #define ACTOR_OBJ_OSHIHIKI 0x54  // mm's 0x7A
 #define ACTOR_EN_HONOTRAP 0x61   // mm's 0x8C
-#define ACTOR_EN_OSSAN 0xD4      // mm's 0x2A (EnBaba_FindBombShopkeeper)
+#define ACTOR_EN_SOB1 0xD4       // mm's 0x135 (EnBaba_FindBombShopkeeper)
 #define ACTOR_EN_AN 0x192        // mm's 0x202 (DmTag's search)
 #define ACTOR_EN_OT 0x194        // mm's 0x205 (BgSinkaiKabe_Init's seahorse)
 #define ACTOR_EN_DRAGON 0x195    // mm's 0x206 (BgSinkaiKabe_Init's Deep Python)

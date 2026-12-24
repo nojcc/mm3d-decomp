@@ -1,5 +1,6 @@
 // Message elements (docs/message.md: an element calls the method of its control code on the printer). Each has
-// its own vtable: an empty destructor in slot 0 (slot 1, the deleting one, is 0), a slot 2 that returns 0, slot 3
+// its own vtable: an empty destructor in slot 0 (slot 1, the deleting one, is 0), a slot 2 that returns 0 (the
+// length of its text, for a run of characters), slot 3
 // at 0, and in slot 4 a call of one MessagePrinter method with the element's argument. No assert string names the
 // file or the classes, so the names are placeholders, by vtable address point. Their destructors (the key
 // functions) are not defined, so no file emits their vtables.
@@ -81,6 +82,16 @@ struct Unk63D500 : UnkMessageElement {
     virtual s32 vfunc_08();                         // [2] 0x613434
     virtual bool vfunc_10(MessagePrinter* printer); // [4] 0x613418
 }; // size = 0x4
+
+// A run of plain characters.
+struct Unk63D51C : UnkMessageElement {
+    virtual ~Unk63D51C();                           // [0] 0x608C44
+    virtual s32 vfunc_08();                         // [2] 0x6134B8: length
+    virtual bool vfunc_10(MessagePrinter* printer); // [4] 0x61343C
+
+    /* 0x04 */ UnkEncodedString text;
+    /* 0x10 */ s32 length; // FUN_00613968's count of text (0x60874C)
+}; // size = 0x14
 
 struct Unk63D538 : UnkMessageElement {
     virtual ~Unk63D538();                           // [0] 0x608C48

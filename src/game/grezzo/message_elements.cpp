@@ -1,6 +1,6 @@
 /* armcc 5.04 b82 matched TU. */
-/* Message elements' slot 4 (include/grezzo/message_elements.h). No assert string names the file, so the name is a
- * placeholder (docs/grezzo_classes.md). No zeldaret counterpart. */
+/* Message elements' slot 4, and slot 2 of the one that holds text (include/grezzo/message_elements.h). No assert string
+ * names the file, so the name is a placeholder (docs/grezzo_classes.md). No zeldaret counterpart. */
 #include "grezzo/message_elements.h"
 
 bool Unk63CF98::vfunc_10(MessagePrinter* printer) {
@@ -46,6 +46,10 @@ bool Unk63D470::vfunc_10(MessagePrinter* printer) {
 bool Unk63D500::vfunc_10(MessagePrinter* printer) {
     printer->vtable->unk_08(printer);
     return true;
+}
+
+s32 Unk63D51C::vfunc_08() {
+    return length;
 }
 
 bool Unk63D538::vfunc_10(MessagePrinter* printer) {

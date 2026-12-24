@@ -1,24 +1,18 @@
 /* armcc 5.04 b82 matched TU. */
 /* Loads one word from a global. No assert string names the file. */
 #include "global.h"
+#include "sdk/applet.h"
 #include "unk_6a41c4.h"
+#include "unk_7c2a54.h"
 
 extern "C" {
-
-extern char D_00656B8C;
-extern char D_0068FAFC;
-extern char D_006A3DF8;
-extern char D_006A403C;
-extern char D_006A404C;
-extern char D_006B0818;
-extern char D_007C2754;
 
 uint32_t FUN_00105e44(void) {
     return D_006A3A48.unk_18;
 }
 
-uint32_t FUN_00114328(void) {
-    return *(uint32_t*)(&D_006A404C + 4);
+void* FUN_00114328(void) {
+    return D_006A404C.unk_4;
 }
 
 uint32_t FUN_001156f4(void) {
@@ -26,7 +20,7 @@ uint32_t FUN_001156f4(void) {
 }
 
 uint32_t FUN_00123750(void) {
-    return *(uint32_t*)(&D_006A3DF8 + 24);
+    return D_006A3DF8.unk_18;
 }
 
 uint32_t FUN_00132b0c(void) {
@@ -34,35 +28,35 @@ uint32_t FUN_00132b0c(void) {
 }
 
 uint32_t FUN_0013f458(void) {
-    return *(uint32_t*)(&D_006A3DF8 + 20);
+    return D_006A3DF8.appId;
 }
 
 uint32_t FUN_00140640(void) {
     return D_006A3A48.unk_08;
 }
 
-uint32_t FUN_00154254(void) {
-    return *(uint32_t*)(&D_006B0818 + 28);
+void* FUN_00154254(void) {
+    return D_006B0818.unk_1C;
 }
 
 uint32_t FUN_00154294(void) {
-    return *(uint32_t*)(&D_006A3DF8 + 16);
+    return D_006A3DF8.unk_10;
 }
 
-uint32_t FUN_0017a9b8(void) {
-    return *(uint32_t*)&D_006A403C;
+void* FUN_0017a9b8(void) {
+    return D_006A403C.linear;
 }
 
 uint32_t FUN_00192c60(void) {
-    return *(uint32_t*)(&D_006A403C + 4);
+    return D_006A403C.linearSize;
 }
 
 uint32_t FUN_0019346c(void) {
-    return *(uint32_t*)(&D_007C2754 + 812);
+    return D_007C2754.unk_32C;
 }
 
-uint32_t FUN_001d2088(void) {
-    return *(uint32_t*)(&D_00656B8C + 4);
+void* FUN_001d2088(void) {
+    return D_00656B8C.unk_4;
 }
 
 struct Unk1D6F7C* FUN_001d6f7c(void) {
@@ -85,8 +79,8 @@ uint32_t FUN_001fc258(void) {
     return (uint32_t)D_0066AB3C.unk_0;
 }
 
-uint32_t FUN_0021fddc(void) {
-    return *(uint32_t*)(&D_0068FAFC + 104);
+s32 FUN_0021fddc(void) {
+    return sPlayerItemChangeInfo[PLAYER_ITEM_CHG_13].anim;
 }
 
 uint32_t FUN_002371a4(void) {

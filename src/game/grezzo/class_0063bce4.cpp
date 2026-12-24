@@ -20,6 +20,10 @@ void Unk63BCE4::FUN_005e9c60(s32 index) {
     }
 }
 
+void Unk63BCE4::vfunc_40(u8 arg) {
+    unk_19 = arg;
+}
+
 void Unk63BCE4::vfunc_2C() {
     unk_164 = false;
     res->unk_6F = false;

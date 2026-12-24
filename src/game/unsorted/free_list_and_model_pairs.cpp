@@ -8,8 +8,8 @@ extern "C" {
 
 void FUN_00475924(void) {
     if (D_0066C584.model != NULL) {
-        FUN_001720e8(D_0066C584.model);
-        FUN_001720e8(D_0066C584.model);
+        RemovedCall(D_0066C584.model);
+        RemovedCall(D_0066C584.model);
         FUN_001dace8(D_0072F7F0, D_0066C584.model);
         D_0066C584.model = NULL;
     }
@@ -23,8 +23,8 @@ void FUN_00475924(void) {
 
 void FUN_00475c24(void) {
     if (D_0066C6BC.model != NULL) {
-        FUN_001720e8(D_0066C6BC.model);
-        FUN_001720e8(D_0066C6BC.model);
+        RemovedCall(D_0066C6BC.model);
+        RemovedCall(D_0066C6BC.model);
         FUN_001dace8(D_0072F7F0, D_0066C6BC.model);
         D_0066C6BC.model = NULL;
     }
@@ -38,8 +38,8 @@ void FUN_00475c24(void) {
 
 void FUN_00476740(void) {
     if (D_0066D440.model != NULL) {
-        FUN_001720e8(D_0066D440.model);
-        FUN_001720e8(D_0066D440.model);
+        RemovedCall(D_0066D440.model);
+        RemovedCall(D_0066D440.model);
         FUN_001dace8(D_0072F7F0, D_0066D440.model);
         D_0066D440.model = NULL;
     }

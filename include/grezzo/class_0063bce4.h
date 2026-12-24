@@ -38,13 +38,13 @@ struct Unk63BCE4 {
     virtual void FUN_005e9c60(s32 index);          // clears it; [6] 0x5E9C60
     virtual s8 FUN_00610860(s32 index);            // returns it, 0 past jointCount; [7] 0x610860
     virtual s32 FUN_00610858();                    // returns jointCount; [8] 0x610858
-    virtual void vfunc_24();                       // [9] 0x610800
+    virtual Unk63BBB4Resource* vfunc_24();         // [9] 0x610800, shared with Unk63BBB4: res
     virtual void vfunc_28(Unk63BBB4Resource* res); // [10] 0x5E5ACC, shared with Unk63BBB4
     virtual void vfunc_2C();                       // [11] 0x5E95A4
-    virtual Unk63BCE4Owner* vfunc_30();            // [12] 0x610808: returns unk_04
-    virtual void vfunc_34();                       // [13] 0x5E5ABC
-    virtual void vfunc_38();                       // [14] 0x5E5B00
-    virtual void vfunc_3C();                       // [15] 0x5E5AC4
+    virtual Unk63BCE4Owner* vfunc_30();            // [12] 0x610808: unk_04; slots 12 to 15 are Unk63BBB4's too
+    virtual void vfunc_34(void* arg);              // [13] 0x5E5ABC: sets unk_08
+    virtual void vfunc_38(void* arg);              // [14] 0x5E5B00: sets unk_0C
+    virtual void vfunc_3C(void* arg);              // [15] 0x5E5AC4: sets unk_14
     virtual void vfunc_40(u8 arg);                 // [16] 0x5E94FC: stores arg at +0x19 (FUN_005ec12c)
     virtual void vfunc_44();                       // [17] 0x5EAD98
     virtual void vfunc_48();                       // [18] 0x5E6704
@@ -52,10 +52,11 @@ struct Unk63BCE4 {
 
     /* 0x04 */ Unk63BCE4Owner* unk_04;
     /* 0x08 */ void* unk_08;
-    /* 0x0C */ char unk_0C[0x4];
+    /* 0x0C */ void* unk_0C;
     /* 0x10 */ Unk63BBB4Resource* res;
     /* 0x14 */ Unk63BCE4Model* unk_14; // what slot 19 hands res->unk_68
-    /* 0x18 */ char unk_18[0x2];
+    /* 0x18 */ char unk_18[0x1];
+    /* 0x19 */ u8 unk_19;
     /* 0x1A */ u8 unk_1A; // slot 17 calls FUN_005e95d4 while it is set
     /* 0x1B */ char unk_1B[0x21];
     /* 0x3C */ s32 jointCount;

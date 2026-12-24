@@ -27,6 +27,15 @@ void Unk63C4A4::vfunc_0C() {
     Unk63C814::vfunc_0C();
 }
 
+Unk63C4A4::Unk63C4A4() {
+    slots[0] = NULL;
+    slots[1] = NULL;
+    slots[2] = NULL;
+    slots[3] = NULL;
+    slots[4] = NULL;
+    slots[5] = NULL;
+}
+
 Unk63C4A4::~Unk63C4A4() {
     vfunc_0C();
 }

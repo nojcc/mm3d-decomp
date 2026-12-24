@@ -156,8 +156,4 @@ void FUN_0057c440(char* self) {
 void FUN_001fe898(void* model, MtxF* mtx) {
     FUN_001fe8a0((MtxF*)((char*)model + 0x18), mtx);
 }
-
-void FUN_005dcb24(char* self, MtxF* src) {
-    FUN_001fe8a0((MtxF*)(self + 44), src);
-}
 }

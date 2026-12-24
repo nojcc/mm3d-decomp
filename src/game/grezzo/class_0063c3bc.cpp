@@ -35,6 +35,16 @@ void Unk63C3BC::vfunc_0C() {
     Unk63C814::vfunc_0C();
 }
 
+Unk63C3BC::Unk63C3BC() {
+    layout = NULL;
+    widget = NULL;
+    unk_260 = 0;
+    slots[0] = NULL;
+    slots[1] = NULL;
+    slots[2] = NULL;
+    slots[3] = NULL;
+}
+
 Unk63C3BC::~Unk63C3BC() {
     vfunc_0C();
 }

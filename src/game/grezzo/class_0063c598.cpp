@@ -4,5 +4,9 @@
  * vtable; --vfe removed the deleting destructor and slot 3 (symbols/vtable_zeros.csv). */
 #include "grezzo/class_0063c598.h"
 
+Unk63C598::Unk63C598() {
+    ready = false;
+}
+
 Unk63C598::~Unk63C598() {
 }

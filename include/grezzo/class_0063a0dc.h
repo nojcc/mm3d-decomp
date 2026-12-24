@@ -94,8 +94,8 @@ s32 FUN_0059e30c(ItemScreen* self, UiLayout* layout, s32* column, s32* row); // 
 s32 FUN_0059e4d4(ItemScreen* self, s32 item, s32* column, s32* row);         // 0x59E4D4: Items' slot 36
 s32 FUN_0059f410(ItemScreen* self, UiLayout* layout, s32* column, s32* row); // 0x59F410: Masks' slot 35
 s32 FUN_0059f6d0(ItemScreen* self, s32 item, s32* column, s32* row);         // 0x59F6D0: Masks' slot 36
-// The Items screens' base calls Unk63A0DC's slots 16 and 17 as FUN_005a1410 (empty, so armlink's --inline makes each
-// call a NOP) and FUN_005a15a8 (include/functions.h).
+// The Items screens' base calls Unk63A0DC's slot 17 as FUN_005a15a8 (include/functions.h). Its slot 16 starts with a
+// call the linker removed, probably to Unk63A0DC's own empty slot 16, FUN_005a1410 (symbols/removed.csv, RemovedCall).
 // 0x5C280C: the Items screens' base's slot 6, whether the play state's archive at +0x11010 is loaded
 s32 FUN_005c280c(ItemScreen* self, UiScreenContext* context);
 s32 FUN_0059fbec(ItemScreen* self, UiScreenContext* context);  // 0x59FBEC: Masks' slot 6, the base's

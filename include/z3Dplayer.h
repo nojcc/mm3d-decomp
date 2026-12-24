@@ -191,6 +191,31 @@ typedef struct PlayerOverrideInputEntry {
 #define PLAYER_MODELTYPE_SHEATH_15 15
 
 // From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64player.h: PlayerModelIndices.
+// mm's, its enum and its struct. The animation is an index in MM3D, where mm has a pointer.
+typedef enum ItemChangeType {
+    /*  0 */ PLAYER_ITEM_CHG_0,
+    /*  1 */ PLAYER_ITEM_CHG_1,
+    /*  2 */ PLAYER_ITEM_CHG_2,
+    /*  3 */ PLAYER_ITEM_CHG_3,
+    /*  4 */ PLAYER_ITEM_CHG_4,
+    /*  5 */ PLAYER_ITEM_CHG_5,
+    /*  6 */ PLAYER_ITEM_CHG_6,
+    /*  7 */ PLAYER_ITEM_CHG_7,
+    /*  8 */ PLAYER_ITEM_CHG_8,
+    /*  9 */ PLAYER_ITEM_CHG_9,
+    /* 10 */ PLAYER_ITEM_CHG_10,
+    /* 11 */ PLAYER_ITEM_CHG_11,
+    /* 12 */ PLAYER_ITEM_CHG_12,
+    /* 13 */ PLAYER_ITEM_CHG_13,
+    /* 14 */ PLAYER_ITEM_CHG_14,
+    /* 15 */ PLAYER_ITEM_CHG_MAX
+} ItemChangeType;
+
+typedef struct ItemChangeInfo {
+    /* 0x0 */ s32 anim;
+    /* 0x4 */ u8 changeFrame;
+} ItemChangeInfo; // size = 0x8
+
 typedef struct PlayerModelIndices {
     /* 0x0 */ u8 modelAnimType; // PLAYER_ANIMTYPE_*
     /* 0x1 */ u8 leftHandType;  // PLAYER_MODELTYPE_*

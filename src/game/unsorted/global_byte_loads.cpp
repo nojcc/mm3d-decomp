@@ -1,6 +1,7 @@
 /* armcc 5.04 b82 matched TU. */
 /* Global byte loads and pooled stores. No assert string names the file. */
 #include "global.h"
+#include "sdk/applet.h"
 #include "unk_6b0840.h"
 
 extern "C" {
@@ -15,18 +16,12 @@ extern char D_0063B9A0;
 extern char D_0063B9B8;
 extern char D_0063CC14;
 extern char D_0063CCDC;
-extern char D_00656B44;
-extern char D_00656B8C;
-extern char D_00667848;
 extern char D_00685A50;
-extern char D_006A3DF8;
 extern char D_006A4030;
 extern char D_006A4080;
 extern char D_006A41B4;
 extern char D_006A453C;
-extern char D_006A4540;
 extern char D_006A454C;
-extern char D_006B0818;
 extern char D_006B0838;
 extern char D_006B08AC;
 extern char D_006B08B0;
@@ -59,15 +54,15 @@ void FUN_001142b0(void* value) {
 }
 
 void FUN_00114fdc(void) {
-    *(uint8_t*)(&D_006B0818 + 1) = 1;
+    D_006B0818.unk_01 = 1;
 }
 
-void FUN_001150ac(void* value) {
-    *(void**)(&D_006A3DF8 + 24) = value;
+void FUN_001150ac(u32 value) {
+    D_006A3DF8.unk_18 = value;
 }
 
-void FUN_00115150(void* value) {
-    *(void**)(&D_006A3DF8 + 20) = value;
+void FUN_00115150(u32 value) {
+    D_006A3DF8.appId = value;
 }
 
 void FUN_001151ac(void* value) {
@@ -83,27 +78,27 @@ void FUN_0011643c(char* self) {
 }
 
 uint32_t FUN_00123784(void) {
-    return *(uint8_t*)(&D_006A3DF8 + 10);
+    return D_006A3DF8.unk_0A;
 }
 
 uint32_t FUN_00124698(void) {
-    return *(uint8_t*)(&D_006A3DF8 + 5);
+    return D_006A3DF8.unk_05;
 }
 
 void FUN_001246a8(uint8_t value) {
-    *(uint8_t*)(&D_006A3DF8 + 5) = value;
+    D_006A3DF8.unk_05 = value;
 }
 
 uint32_t FUN_001246b8(void) {
-    return *(uint8_t*)(&D_006A3DF8 + 6);
+    return D_006A3DF8.unk_06;
 }
 
 void FUN_001246c8(uint8_t value) {
-    *(uint8_t*)(&D_006A3DF8 + 6) = value;
+    D_006A3DF8.unk_06 = value;
 }
 
 void FUN_00124830(void) {
-    *(uint8_t*)(&D_006A3DF8 + 1) = 1;
+    D_006A3DF8.unk_01 = 1;
 }
 
 void FUN_00126558(char* self) {
@@ -115,87 +110,87 @@ void FUN_00126568(char* self) {
 }
 
 void FUN_0012f858(uint8_t value) {
-    *(uint8_t*)(&D_006A3DF8 + 10) = value;
+    D_006A3DF8.unk_0A = value;
 }
 
 uint32_t FUN_0012f868(void) {
-    return *(uint8_t*)(&D_006A3DF8 + 12);
+    return D_006A3DF8.unk_0C;
 }
 
 void FUN_0012f878(uint8_t value) {
-    *(uint8_t*)(&D_006A3DF8 + 12) = value;
+    D_006A3DF8.unk_0C = value;
 }
 
 void FUN_0012f888(void) {
-    *(uint8_t*)(&D_006A3DF8 + 8) = 1;
+    D_006A3DF8.unk_08 = 1;
 }
 
 void FUN_0012f8ac(void) {
-    *(uint8_t*)(&D_006A3DF8 + 8) = 0;
+    D_006A3DF8.unk_08 = 0;
 }
 
 void FUN_0012f8d0(uint8_t value) {
-    *(uint8_t*)(&D_006A3DF8 + 13) = value;
+    D_006A3DF8.unk_0D = value;
 }
 
 void FUN_0012f8e0(void) {
-    *(uint8_t*)(&D_006A3DF8 + 7) = 1;
+    D_006A3DF8.unk_07 = 1;
 }
 
 void FUN_0012f918(void) {
-    *(uint8_t*)(&D_006A3DF8 + 7) = 0;
+    D_006A3DF8.unk_07 = 0;
 }
 
 void FUN_0012f92c(void) {
-    *(uint8_t*)(&D_006A3DF8 + 9) = 1;
+    D_006A3DF8.unk_09 = 1;
 }
 
 uint32_t FUN_0012fbfc(void) {
-    return *(uint8_t*)(&D_006A3DF8 + 3);
+    return D_006A3DF8.unk_03;
 }
 
 void FUN_0012fc0c(uint8_t value) {
-    *(uint8_t*)(&D_006A3DF8 + 4) = value;
+    D_006A3DF8.unk_04 = value;
 }
 
 void FUN_0012fc1c(uint8_t value) {
-    *(uint8_t*)(&D_006A3DF8 + 3) = value;
+    D_006A3DF8.unk_03 = value;
 }
 
 void FUN_0012fe38(void) {
-    *(uint8_t*)(&D_006A3DF8 + 3) = 0;
+    D_006A3DF8.unk_03 = 0;
 }
 
-void FUN_0012febc(void* value) {
-    *(void**)(&D_006A4540 + 8) = value;
+void FUN_0012febc(u32 value) {
+    D_006A4540.unk_8 = value;
 }
 
 void FUN_0012fecc(void) {
-    *(uint8_t*)&D_006A4540 = 1;
+    D_006A4540.unk_0 = 1;
 }
 
 void FUN_0012feec(uint8_t value) {
-    *(uint8_t*)(&D_006A4540 + 1) = value;
+    D_006A4540.unk_1 = value;
 }
 
-void FUN_0012ff88(void* value) {
-    *(void**)(&D_006A4540 + 4) = value;
+void FUN_0012ff88(u32 value) {
+    D_006A4540.unk_4 = value;
 }
 
 uint32_t FUN_0012ff98(void) {
-    return *(uint8_t*)(&D_006A3DF8 + 2);
+    return D_006A3DF8.unk_02;
 }
 
 void FUN_001300b4(uint8_t value) {
-    *(uint8_t*)(&D_006A3DF8 + 2) = value;
+    D_006A3DF8.unk_02 = value;
 }
 
 void FUN_001300c4(void) {
-    *(uint8_t*)(&D_006A3DF8 + 2) = 0;
+    D_006A3DF8.unk_02 = 0;
 }
 
 void FUN_00139208(void) {
-    *(uint8_t*)&D_00656B8C = 1;
+    D_00656B8C.unk_0 = 1;
 }
 
 void FUN_00139390(uint8_t value) {
@@ -206,20 +201,20 @@ void FUN_001393d0(u32 value) {
     D_00656B9C = value;
 }
 
-void FUN_0013f428(void* value) {
-    *(void**)(&D_006A3DF8 + 16) = value;
+void FUN_0013f428(u32 value) {
+    D_006A3DF8.unk_10 = value;
 }
 
 uint32_t FUN_0013f438(void) {
-    return *(uint8_t*)(&D_006A3DF8 + 11);
+    return D_006A3DF8.unk_0B;
 }
 
 void FUN_0013f448(uint8_t value) {
-    *(uint8_t*)(&D_006A3DF8 + 11) = value;
+    D_006A3DF8.unk_0B = value;
 }
 
 void FUN_0013f668(void) {
-    *(uint8_t*)(&D_006A3DF8 + 1) = 0;
+    D_006A3DF8.unk_01 = 0;
 }
 
 void FUN_00140328(char* self) {
@@ -231,11 +226,11 @@ void FUN_0015e8e8(void) {
 }
 
 void FUN_0015e92c(void) {
-    *(uint8_t*)((char*)&sKankyoData + 13) = 0;
+    sKankyoData.unk_0D = 0;
 }
 
 void FUN_00170514(void* value) {
-    *(void**)(&D_00656B44 + 24) = value;
+    D_00656B44.unk_18 = value;
 }
 
 uint32_t FUN_0017a7e8(void) {
@@ -243,19 +238,19 @@ uint32_t FUN_0017a7e8(void) {
 }
 
 void FUN_0017e63c(uint8_t value) {
-    *(uint8_t*)((char*)&sKankyoData + 2) = value;
+    sKankyoData.unk_02 = value;
 }
 
 uint32_t FUN_001b8398(void) {
-    return *(uint8_t*)((char*)&sKankyoData + 2);
+    return sKankyoData.unk_02;
 }
 
 void FUN_0026991c(void* value) {
     D_007881D8.unk_758 = value;
 }
 
-void FUN_002af714(void* value) {
-    *(void**)(&D_00667848 + 16) = value;
+void FUN_002af714(s32 value) {
+    D_00667848.unk_10 = value;
 }
 
 uint32_t FUN_004a79bc(void) {

@@ -87,9 +87,9 @@ python3 tools/progress_categories.py --stats
 | of them, the game's own (below) | 70 | 39,076 |
 | of them, only system calls the SDK's inline wrappers make | 48 | 11,352 |
 | of them, a strong marker | 144 | 8,828 |
-| named as the SDK's | 197 | 18,128 |
-| **seeds** (strong markers and named) | **215** | **19,348** |
-| **`sdk` category** (the seeds and the closure) | **222** | **20,784** |
+| named or known as the SDK's | 202 | 19,740 |
+| **seeds** (strong markers and named) | **220** | **20,960** |
+| **`sdk` category** (the seeds and the closure) | **227** | **22,396** |
 
 **The marker alone is not proof.** The first version of this page counted all 262 as SDK. But
 the SDK's header-inline wrappers compile system calls into the game's own code: `Game_Loop` and
@@ -108,7 +108,8 @@ the SDK's header-inline wrappers compile system calls into the game's own code: 
 - **Named** SDK functions are seeds whoever calls them: an `nn` C name (`nngxRunCmdlist`), a
   method of its gyroscope or touch panel reader (`GyroscopeReader_*`, and five methods with no confirmed name;
   [`motion.md`](./motion.md), [`ui.md`](./ui.md)), a mangled `nn::` name,
-  one of libctru's names (below), or a function that loads a string naming `nn::` (none in USA 1.1).
+  one of libctru's names (below), or a function that loads a string naming `nn::` (none in USA 1.1). So are the five
+  functions of its stereo camera code, which have no confirmed name ("Purpose known, name not known").
 
 From the seeds, the closure ([`runtime_library.md`](./runtime_library.md), "How each function is
 classified") adds the functions only SDK or runtime code reaches: 7, among them the HID ring
@@ -524,6 +525,13 @@ symbols have the class name (its constructor, `0x41B868`). Sizes are in instruct
 | `0x148A14` | waits while the byte at `0x7B2711` is set, and calls a function if that takes longer than a limit in system ticks |
 | `0x12F814`, `0x13F3C4` | answer a sleep query; clear the flag at `0x6A3E14`, and answer with 0 when asked to |
 | `0x19410C`, `0x140600` | take or look at the first entry of one of three queues; call `0x1561F0` under a lock |
+
+| `0x12308C`, `0x123414` | set the stereo camera from the scene camera's view matrix: the second inverts it and gives the camera's position and three unit axes, the first stores them |
+| `0x1230DC`, `0x122FE8`, `0x122EFC` | work out the two eyes' projection and view matrices from that camera, a depth and the 3D slider (`0x1FF81080`, in the shared page); the second builds a projection matrix and the third turns it for the screen |
+
+The stereo camera's five functions are the SDK's by their place: they follow the service functions (`HIDUSER_*`, `NDMU_*`,
+`srvReceiveNotification`) and end where the C++ library starts (`0x123548`), only the first and `0x1230DC` are called from
+outside, and `0x12308C` matches with RVCT 4.1 and not with 5.04.
 
 The graphics library's own functions reach the GPU only through these lists. libctru has no counterpart to compare
 them with.

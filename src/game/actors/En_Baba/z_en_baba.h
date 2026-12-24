@@ -16,7 +16,7 @@ typedef void (*EnBabaActionFunc)(struct EnBaba*, PlayState*);
 
 typedef struct EnBaba {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ EnSob1* bombShopkeeper; // an EnSob1 that inits itself as ACTOR_EN_OSSAN
+    /* 0x1F8 */ EnSob1* bombShopkeeper;
     /* 0x1FC */ EnBabaActionFunc actionFunc;
     /* 0x200 */ char unk_200[0x4];
     /* 0x204 */ SkelAnime skelAnime;

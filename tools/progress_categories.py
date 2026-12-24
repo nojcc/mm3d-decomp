@@ -92,7 +92,7 @@ def sdk_names(code, table):
     whose literal pool points at a string naming nn:: (USA 1.1's image has no such string)."""
     entries = {r["address"] for r in table}
     out = {r["vaddr"] for r in symbols.load() if is_sdk_name(r["name"], r["mangled"])}
-    out |= set(SDK_UNNAMED_METHODS)
+    out |= set(SDK_UNNAMED_METHODS) | set(SDK_STEREO_CAMERA)
     out &= entries
     strings = set()
     i = code.find(b"nn::")
@@ -115,6 +115,10 @@ SDK_CLASSES = ("GyroscopeReader_", "TouchPanelReader_")
 
 # Methods of those two readers that have no confirmed name (docs/sdk.md, "Purpose known, name not known").
 SDK_UNNAMED_METHODS = (0x108500, 0x10850C, 0x114618, 0x1144EC, 0x122650)
+
+# The SDK's stereo camera code, none of it with a confirmed name (docs/sdk.md, the same section): it sits among the
+# service functions, and 0x1230DC reads the 3D slider from the shared page.
+SDK_STEREO_CAMERA = (0x122EFC, 0x122FE8, 0x12308C, 0x1230DC, 0x123414)
 
 # The SDK's functions named from OoT3D's code that belong to no class (docs/sdk.md, "Names from OoT3D's code").
 SDK_FUNCTIONS = ("OrthonormalizeDirection",)

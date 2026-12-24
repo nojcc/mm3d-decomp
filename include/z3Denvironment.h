@@ -50,10 +50,12 @@ typedef struct EnvironmentContext {
 
 // z_kankyo's .data. sInitSkyboxConfig is the byte at +0x12; sTimeJump is the u16 at +0x14.
 typedef struct {
-    /* 0x00 */ char unk_00[0xA];
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u8 unk_02; // FUN_0017e63c sets it and FUN_001b8398 returns it
+    /* 0x03 */ char unk_03[0x7];
     /* 0x0A */ u8 unk_0A; // the light setting to go back to, 0xFF none (Environment_ChangeLightSetting)
     /* 0x0B */ char unk_0B[0x1];
-    /* 0x0C */ u8 isTimeStopped; // mm's sEnvIsTimeStopped
+    /* 0x0C */ s8 isTimeStopped; // mm's sEnvIsTimeStopped, a u8 there
     /* 0x0D */ u8 unk_0D;        // Environment_ChangeLightSetting goes back to unk_0A while it is set
     /* 0x0E */ u8 unk_0E;        // FUN_0018ba88 clears it
     /* 0x0F */ char unk_0F[0x3];

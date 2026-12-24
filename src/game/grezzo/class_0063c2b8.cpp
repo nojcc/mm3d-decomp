@@ -25,6 +25,10 @@ void Unk63C2B8::vfunc_0C() {
     Unk63C814::vfunc_0C();
 }
 
+Unk63C2B8::Unk63C2B8() {
+    unk_178 = 0xFF;
+}
+
 Unk63C2B8::~Unk63C2B8() {
     vfunc_0C();
 }

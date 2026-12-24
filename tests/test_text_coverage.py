@@ -39,6 +39,13 @@ def test_constructor_with_an_initialiser_list(tmp_path):
     assert not text_coverage.defines(str(src), "_ZN3BarC1Ev")
 
 
+def test_a_second_bases_copy_counts_as_its_functions(tmp_path):
+    src = tmp_path / "a.cpp"
+    src.write_text("void Foo::vfunc_10(s32 arg) {\n}\n\nvoid Foo::vfunc_14(s32 arg);\n")
+    assert text_coverage.defines(str(src), "_ZThn4_N3Foo8vfunc_10Ei")
+    assert not text_coverage.defines(str(src), "_ZThn4_N3Foo8vfunc_14Ei")
+
+
 def test_allocation_operators(tmp_path):
     src = tmp_path / "a.cpp"
     src.write_text(

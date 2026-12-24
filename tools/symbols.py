@@ -81,12 +81,16 @@ def _source_names(s, i):
     return out, i
 
 
+# The copy of a virtual function that the compiler puts in a second base's vtable: _ZThn4_N3Foo3getEv for Foo::get.
+_THUNK = re.compile(r"^_ZThn?\d+_")
 _OPERATORS = {"nw": "operator new", "na": "operator new[]", "dl": "operator delete", "da": "operator delete[]"}
 
 
 def demangle(sym):
     """Class::Method for _ZN[K]<names>E..., name for _Z<name>...; constructors and destructors as
-    Class::Class and Class::~Class. None for anything else."""
+    Class::Class and Class::~Class; a second base's copy of a virtual function as the function it copies. None for
+    anything else."""
+    sym = _THUNK.sub("_Z", sym)
     if not sym.startswith("_Z"):
         return None
     i = 2

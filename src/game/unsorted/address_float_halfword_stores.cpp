@@ -92,10 +92,6 @@ void FUN_005d8114(char* self, float value) {
     *(float*)(self + 8) = value;
 }
 
-void FUN_005ec5b4(char* self, float value) {
-    *(float*)(self + 20) = value;
-}
-
 void FUN_004eb9a8(char* self) {
     *(uint16_t*)(self + 0x2FE) = 1;
 }

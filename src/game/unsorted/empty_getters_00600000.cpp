@@ -17,36 +17,8 @@ uint32_t FUN_0060bb88(char* self) {
     return *(uint32_t*)(self + 68);
 }
 
-uint32_t FUN_006106f4(char* self) {
-    return *(uint32_t*)(self + 64);
-}
-
-uint32_t FUN_00610800(char* self) {
-    return *(uint32_t*)(self + 16);
-}
-
-uint32_t FUN_00610808(char* self) {
-    return *(uint32_t*)(self + 4);
-}
-
 uint32_t FUN_0061241c(char* self) {
     return *(uint32_t*)(self + 16);
-}
-
-uint32_t FUN_00612d4c(char* self) {
-    return *(uint32_t*)(self + 44);
-}
-
-uint32_t FUN_00612db0(char* self) {
-    return *(uint32_t*)(self + 520);
-}
-
-uint32_t FUN_006134b8(char* self) {
-    return *(uint32_t*)(self + 16);
-}
-
-uint32_t FUN_00613510(char* self) {
-    return *(uint32_t*)(self + 20);
 }
 
 void FUN_006020f8(void) {

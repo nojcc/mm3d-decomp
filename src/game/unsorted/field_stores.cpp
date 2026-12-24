@@ -165,34 +165,6 @@ void FUN_005d9ec4(char* self) {
     *(uint8_t*)(self + 13) = 1;
 }
 
-void FUN_005dca40(char* self) {
-    *(uint32_t*)(self + 8) = 0;
-}
-
-void FUN_005e272c(char* self, uint32_t value) {
-    *(uint32_t*)(self + 4) = value;
-}
-
-void FUN_005e3734(char* self, uint8_t value) {
-    *(uint8_t*)(self + 25) = value;
-}
-
-void FUN_005e3980(char* self) {
-    *(uint8_t*)(self + 352) = 0;
-}
-
-void FUN_005e5abc(char* self, uint32_t value) {
-    *(uint32_t*)(self + 8) = value;
-}
-
-void FUN_005e5ac4(char* self, uint32_t value) {
-    *(uint32_t*)(self + 20) = value;
-}
-
-void FUN_005e5b00(char* self, uint32_t value) {
-    *(uint32_t*)(self + 12) = value;
-}
-
 void FUN_005e5c64(void* self) {
     *(uint8_t*)((char*)self + 7) = 1;
 }
@@ -203,10 +175,6 @@ void FUN_005e7db4(char* self) {
 
 void FUN_005e7dc0(char* self) {
     *(uint8_t*)(self + 1268) = 0;
-}
-
-void FUN_005e94fc(char* self, uint8_t value) {
-    *(uint8_t*)(self + 25) = value;
 }
 
 void FUN_005ec03c(char* self) {
@@ -267,10 +235,6 @@ void FUN_00609500(char* self) {
 
 void FUN_0060950c(char* self) {
     *(uint32_t*)(self + 4) += 1;
-}
-
-void FUN_006170ac(char* self) {
-    *(uint8_t*)(self + 64) = 1;
 }
 
 void FUN_00618300(char* self) {

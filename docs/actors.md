@@ -18,6 +18,26 @@ Addresses are USA 1.1. Structures are in `include/z3Dactor.h`.
   the N64 game's ids: South Clock Town's owl statue (actor id 0x1B2, category 7) holds 0xC01, its
   save prompt. Written to 0x22 before the check, the statue shows "You got the Hero's Bow!".
 
+## Actor numbers
+MM3D keeps mm's order of actors, not its numbers. mm's table (`tables/actor_table.h`) has 690 rows, 113 of them unused.
+MM3D's is at `0x657768` and has 595 rows of 0x20 bytes, all used, with the profile's address at +0x14. **MM3D's number N is
+the Nth actor, from 0, of mm's table with the unused rows left out.** So mm's 0x2A (En_Ossan) is 0x25, and mm's 0x135
+(En_Sob1) is 0xD4: a number from MM3D's code or data has to be converted, and looking it up in mm's table as it is gives
+another actor. 0x241 to 0x252 are MM3D's own, after mm's last (En_Rsn, 0x2B1, which is 0x240).
+
+The unused rows are those of mm's Japanese version: Bg_Heavy_Block (mm's 0x4E), which its US version leaves out, has a row.
+
+Checked on the 577 actors both games have, with mm's source:
+
+- **The profiles agree.** The category is the same for 576 (Obj_Chan's is 6, mm's 1), and so is which callbacks are
+  empty for 575 (En_Ru has none left, En_Fishing no draw). Read as mm's own numbers, 110 of 481 categories agree.
+- **So does a mistake.** Two of mm's profiles hold another actor's number: Dm_Al's says En_Al and En_Sob1's says
+  En_Ossan. MM3D's Dm_Al (0x22C) still says En_Al's, 0x1F1. En_Sob1's is put right, and `EnBaba` looks for 0xD4.
+- **The numbers the code compares fit,** all 63 in `include/z3Dactor.h`, and so does the owl statue above: 0x1B2 is mm's
+  Obj_Warpstone.
+
+A callback's actor is therefore known from the row its profile is in, whatever its code resembles.
+
 ## The view
 `PlayState` +0x220 is the eye the frame is drawn from and +0x22C the point it looks at, three
 floats each. Seen in the Astral Observatory (entrance 0x4C10): with Link at (-6, -129, 103) the

@@ -102,10 +102,6 @@ char* FUN_0060fb2c(char* self) {
     return self + 116;
 }
 
-uint32_t FUN_006106e4(char* self) {
-    return *(uint32_t*)(self + 76) != 0;
-}
-
 char* FUN_006109ac(char* self) {
     return self + 4;
 }

@@ -4,6 +4,13 @@
  * vtable; --vfe removed the deleting destructor and slot 3 (symbols/vtable_zeros.csv). */
 #include "grezzo/class_0063c35c.h"
 
+Unk63C35C::Unk63C35C() {
+    unk_170 = 0;
+    unk_171 = 0;
+    player = NULL;
+    anim = NULL;
+}
+
 Unk63C35C::~Unk63C35C() {
 }
 

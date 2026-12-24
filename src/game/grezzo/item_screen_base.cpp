@@ -14,7 +14,7 @@ UiLayout* FUN_005bfda0(ItemScreen* self, s32 column, s32 row) {
 }
 
 void FUN_005c13cc(ItemScreen* self) {
-    FUN_005a1410(self);
+    RemovedCall(self);
     FUN_00133adc(self->titleBar);
     UiAnimPlayer_Play(self->player, self->inAnim, 0, 0.0f);
 }

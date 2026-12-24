@@ -8,6 +8,10 @@
 
 extern "C" {
 
+u32 FUN_00612db0(MessageMgr* mgr) {
+    return mgr->unk_208;
+}
+
 s32 FUN_00612fd8(MessageMgr* mgr) {
     return mgr->window->play->msgCtx.rupeesSelected;
 }

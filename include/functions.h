@@ -1568,10 +1568,11 @@ void FUN_00607c18(void* self, s32 arg1);                                    // 0
 void FUN_0011aee8(s32 count, u32* names);                                   // 0x11AEE8
 void FUN_001455c8(void* self);                                              // 0x1455C8
 void FUN_00148ab0(GxCmdlist* list, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i, s32 j,
-                  s32 k);                                                                      // 0x148AB0
-void FUN_00148d58(GxCmdlist* list, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h);    // 0x148D58
-void FUN_001c4514(void* self);                                                                 // 0x1C4514
-void FUN_001720e8(void* self);                                                                 // 0x1720E8
+                  s32 k);                                                                   // 0x148AB0
+void FUN_00148d58(GxCmdlist* list, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h); // 0x148D58
+void FUN_001c4514(void* self);                                                              // 0x1C4514
+void FUN_001720e8(void* self);                                                              // 0x1720E8
+void RemovedCall(void* arg); // stands for a call the linker made a NOP, whose callee is not known (symbols/removed.csv)
 void FUN_001c449c(void* self);                                                                 // 0x1C449C
 void* FUN_00158ae0(void);                                                                      // 0x158AE0
 char* FUN_0017b7d8(void* a, void* b, const void* c, s32 d, s32 e, s32 f);                      // 0x17B7D8
@@ -1688,6 +1689,7 @@ struct Unk182288Entry* FUN_00199ec8(u32 id);                                    
 void* FUN_00199ea8(void* self);                                                   // 0x199EA8
 void FUN_001b62a4(MtxF* m, Vec3f* a, Vec3f* b, Vec3f* c);                         // 0x1B62A4
 void FUN_001e0064(MtxF* dest, MtxF* src);                                         // 0x1E0064
+void FUN_00123414(MtxF* viewMtx, Vec3f* position, Vec3f* axes);                   // 0x123414: a view matrix's camera
 void FUN_00170514(void* value);                                                   // 0x170514
 void FUN_001f1a94(struct Unk79CEC0* s);                                           // 0x1F1A94
 void FUN_0017d9c4(struct Unk79CEC0* s);                                           // 0x17D9C4

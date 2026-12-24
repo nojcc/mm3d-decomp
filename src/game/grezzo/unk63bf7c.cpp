@@ -11,6 +11,10 @@ void Unk63BF7C::Step() {
     }
 }
 
+void Unk63BF7C::SetSpeed(f32 speed) {
+    this->speed = speed;
+}
+
 #ifdef NON_MATCHING
 // 3 words off: armcc materialises the zero for `done` at the end; the game loads it into r3 before the first branch.
 void Unk63BF7C::SetAnim(CsabResource* anim) {

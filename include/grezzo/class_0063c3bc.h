@@ -6,6 +6,7 @@
 #include "grezzo/class_0063c814.h"
 
 struct Unk63C3BC : Unk63C814 {
+    Unk63C3BC();                               // 0x5F6B98
     virtual ~Unk63C3BC();                      // [0] 0x5F6BD0, [1] 0 (--vfe removed the deleting one)
     virtual void vfunc_08(Vec3f v);            // [2] 0x5F5880
     virtual void vfunc_0C();                   // [3] 0x5F6B94
@@ -17,6 +18,8 @@ struct Unk63C3BC : Unk63C814 {
     /* 0x180 */ char unk_180[0xB8];
     /* 0x238 */ void* layout;
     /* 0x23C */ void* widget;
+    /* 0x240 */ char unk_240[0x20];
+    /* 0x260 */ u8 unk_260;
 };
 
 #endif

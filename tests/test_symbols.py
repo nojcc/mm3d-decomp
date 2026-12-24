@@ -14,6 +14,7 @@ import symbols
         ("_ZN2ns5Outer5InnerC1Ev", "ns::Outer::Inner::Inner"),
         ("_ZN3FooD0Ev", "Foo::~Foo"),
         ("_Z8freefuncv", "freefunc"),
+        ("_ZThn4_N3Foo3getEi", "Foo::get"),
         ("Math_Vec3f_Copy", None),
         ("_ZTV10AnimPlayer", None),
     ],

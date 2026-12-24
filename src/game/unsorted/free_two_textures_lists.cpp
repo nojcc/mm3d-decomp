@@ -24,7 +24,7 @@ void FUN_0014e5e4(Unk14E5E4* self) {
 
         FUN_001b6574(heap, self->a->texture);
         FUN_001c449c(self->a);
-        FUN_001720e8(self->a->y);
+        RemovedCall(self->a->y);
         self->a->unk_234 = NULL;
         FUN_001b6574(heap, self->b->texture);
         FUN_001c449c(self->b);

@@ -189,6 +189,8 @@ vaddr,name,mangled,candidate,candidate_evidence
 00122b88,NDMU_OverrideDefaultDaemons,,,
 00122bc4,srvReceiveNotification,,,
 00122ecc,FUN_00122ecc,,,
+0012308c,FUN_0012308c,,,
+00123414,FUN_00123414,,,
 00123750,FUN_00123750,,,
 00123760,FUN_00123760,,,
 00123770,FUN_00123770,,,
@@ -7848,9 +7850,9 @@ vaddr,name,mangled,candidate,candidate_evidence
 005dc840,FUN_005dc840,,,
 005dca28,FUN_005dca28,,,
 005dca2c,FUN_005dca2c,,,
-005dca40,FUN_005dca40,,,
+005dca40,FUN_005dca40,_ZN13Unk63B768Base12FUN_005dca40Ev,,
 005dcb20,FUN_005dcb20,,,
-005dcb24,FUN_005dcb24,,,
+005dcb24,FUN_005dcb24,_ZN13Unk63B768Base12FUN_005dcb24EP4MtxF,,
 005dcd40,FUN_005dcd40,_ZN9Unk63B76812FUN_005dcd40Ev,,"slot 5 of the vtable at 0x63B768: the object at 0x954's slot 0 with unk_950"
 005dd610,FUN_005dd610,,,
 005dd620,FUN_005dd620,,,
@@ -7902,13 +7904,13 @@ vaddr,name,mangled,candidate,candidate_evidence
 005e1af0,FUN_005e1af0,_ZN9Unk63BA688vfunc_00Ev,,
 005e1b04,FUN_005e1b04,_ZN9Unk63BA688vfunc_14Ev,,
 005e25d4,FUN_005e25d4,_ZN9Unk63BA688vfunc_30Ev,,
-005e272c,FUN_005e272c,,,
+005e272c,FUN_005e272c,_ZN9Unk63BAC48vfunc_00EPv,,
 005e29d8,FUN_005e29d8,,,
 005e2a04,FUN_005e2a04,,,
 005e2be0,FUN_005e2be0,_ZN9Unk63BB044FreeEPv,Unk63BB04_Free,
 005e2fb8,FUN_005e2fb8,,,
-005e3734,FUN_005e3734,,,
-005e3980,FUN_005e3980,,,
+005e3734,FUN_005e3734,_ZN9Unk63BBB48vfunc_40Eh,,slot 16 of the vtables at 0x63BBB4 and 0x63BE00
+005e3980,FUN_005e3980,_ZN9Unk63BBB48vfunc_2CEv,,slot 11 of the vtables at 0x63BBB4 and 0x63BE00
 005e3a9c,FUN_005e3a9c,_ZN9Unk63BBB412FUN_005e3a9cEi,Unk63BBB4_ShowJoint,"slot 5 of the vtable at 0x63BBB4; ambiguous: 4 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 005e4084,FUN_005e4084,_ZN9Unk63BBB412FUN_005e4084Ei,Unk63BBB4_HideJoint,"slot 6 of the vtable at 0x63BBB4; ambiguous: 4 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 005e4eb0,FUN_005e4eb0,_ZN9Unk63BBB48vfunc_64EP14Unk63BBB4Shape,,"slot 25 of the vtable at 0x63BBB4"
@@ -7918,10 +7920,10 @@ vaddr,name,mangled,candidate,candidate_evidence
 005e5260,FUN_005e5260,,,
 005e52e8,FUN_005e52e8,,,
 005e5678,FUN_005e5678,_ZN9Unk63BC308vfunc_0CEv,,"slot 3 of the vtable at 0x63BC30"
-005e5abc,FUN_005e5abc,,,
-005e5ac4,FUN_005e5ac4,,,
+005e5abc,FUN_005e5abc,_ZN9Unk63BBB48vfunc_34EPv,,"slot 13 of the vtables at 0x63BBB4, 0x63BCE4 and 0x63BE00"
+005e5ac4,FUN_005e5ac4,_ZN9Unk63BBB48vfunc_3CEPv,,"slot 15 of the vtables at 0x63BBB4, 0x63BCE4 and 0x63BE00"
 005e5acc,FUN_005e5acc,_ZN9Unk63BBB48vfunc_28EP17Unk63BBB4Resource,,"slot 10 of the vtables at 0x63BBB4, 0x63BCE4 and 0x63BE00"
-005e5b00,FUN_005e5b00,,,
+005e5b00,FUN_005e5b00,_ZN9Unk63BBB48vfunc_38EPv,,"slot 14 of the vtables at 0x63BBB4, 0x63BCE4 and 0x63BE00"
 005e5b08,FUN_005e5b08,,,
 005e5c64,FUN_005e5c64,,,
 005e6140,FUN_005e6140,_ZN9Unk63BC4C8vfunc_10Ev,,"slot 4 of the vtable at 0x63BC4C"
@@ -7949,7 +7951,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 005e8b78,FUN_005e8b78,_ZN9Unk63BD588vfunc_2CEv,,
 005e8b7c,Unk63BC9C_vfunc_2C,_ZN9Unk63BC9C8vfunc_2CEv,,
 005e94a8,FUN_005e94a8,,,
-005e94fc,FUN_005e94fc,,,
+005e94fc,FUN_005e94fc,_ZN9Unk63BCE48vfunc_40Eh,,
 005e95a4,FUN_005e95a4,_ZN9Unk63BCE48vfunc_2CEv,,"slot 11 of the vtable at 0x63BCE4"
 005e95b8,FUN_005e95b8,_ZN9Unk63BCE412FUN_005e95b8Ei,Unk63BCE4_ShowJoint,"slot 5 of the vtable at 0x63BCE4; ambiguous: 4 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 005e9c60,FUN_005e9c60,_ZN9Unk63BCE412FUN_005e9c60Ei,Unk63BCE4_HideJoint,"slot 6 of the vtable at 0x63BCE4; ambiguous: 4 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
@@ -7997,7 +7999,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 005ec4cc,FUN_005ec4cc,_ZN9Unk63BF7C8SetFrameEf,,"slot 6 of the vtable at 0x63BF7C"
 005ec4d4,FUN_005ec4d4,_ZN9Unk63BF7C12FUN_005ec4d4Ev,Unk63BF7C_ClampFrame,"wraps or holds a Unk63BF7C's frame; SetFrame (0x5EC4CC) falls into it and Step tail-calls it; inside config/us/functions.csv's row at 0x5EC4CC"
 005ec584,Unk63BF7C_Step,_ZN9Unk63BF7C4StepEv,,
-005ec5b4,FUN_005ec5b4,,,
+005ec5b4,FUN_005ec5b4,_ZN9Unk63BF7C8SetSpeedEf,,
 005ec6b4,Unk63BF7C_SetAnim,_ZN9Unk63BF7C7SetAnimEP12CsabResource,,
 005ec70c,Unk63BF7C_Ctor,_ZN9Unk63BF7CC1EPv,,
 005ec750,FUN_005ec750,,,
@@ -8071,7 +8073,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 005f27bc,FUN_005f27bc,,,
 005f27c8,FUN_005f27c8,,,
 005f28c4,FUN_005f28c4,,,
-005f2900,FUN_005f2900,,,
+005f2900,FUN_005f2900,_ZN9Unk63C168C1Ev,,
 005f2940,Unk63C168_Dtor,_ZN9Unk63C168D1Ev,,
 005f2968,Unk63C198_vfunc_08,_ZN9Unk63C1988vfunc_08E5Vec3f,,
 005f2988,FUN_005f2988,,,
@@ -8094,7 +8096,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 005f3328,Unk63C1F8_Dtor,_ZN9Unk63C1F8D1Ev,,
 005f3350,FUN_005f3350,_ZN9Unk63C2288vfunc_20Ev,,
 005f3374,Unk63C228_vfunc_1C,_ZN9Unk63C2288vfunc_1CEv,,
-005f3478,FUN_005f3478,,,
+005f3478,FUN_005f3478,_ZN9Unk63C228C1Ev,,
 005f34b0,Unk63C228_Dtor,_ZN9Unk63C228D1Ev,,
 005f34b4,Unk63C258_vfunc_08,_ZN9Unk63C2588vfunc_08E5Vec3f,,
 005f37d4,FUN_005f37d4,_ZN9Unk63C2588vfunc_20Ev,,
@@ -8109,14 +8111,14 @@ vaddr,name,mangled,candidate,candidate_evidence
 005f3ca8,Unk63C258_Dtor,_ZN9Unk63C258D1Ev,,
 005f3cb8,Unk63C288_vfunc_08,_ZN9Unk63C2888vfunc_08E5Vec3f,,
 005f3ce8,Unk63C288_vfunc_1C,_ZN9Unk63C2888vfunc_1CEv,,
-005f3dd0,FUN_005f3dd0,,,
+005f3dd0,FUN_005f3dd0,_ZN9Unk63C288C1Ev,,
 005f3df8,Unk63C288_Dtor,_ZN9Unk63C288D1Ev,,
 005f3dfc,Unk63C2B8_vfunc_08,_ZN9Unk63C2B88vfunc_08E5Vec3f,,
 005f3e54,Unk63C2B8_vfunc_28,_ZN9Unk63C2B88vfunc_28Eii,,
 005f3e88,FUN_005f3e88,_ZN9Unk63C2B88vfunc_20Ev,,
 005f3e8c,Unk63C2B8_vfunc_1C,_ZN9Unk63C2B88vfunc_1CEv,,
 005f3ee0,Unk63C2B8_vfunc_0C,_ZN9Unk63C2B88vfunc_0CEv,,
-005f3ee4,FUN_005f3ee4,,,
+005f3ee4,FUN_005f3ee4,_ZN9Unk63C2B8C1Ev,,
 005f3f04,Unk63C2B8_Dtor,_ZN9Unk63C2B8D1Ev,,
 005f3f2c,Unk63C2F0_vfunc_08,_ZN9Unk63C2F08vfunc_08E5Vec3f,,
 005f3f84,Unk63C2F0_vfunc_28,_ZN9Unk63C2F08vfunc_28Eii,,
@@ -8137,7 +8139,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 005f4c94,FUN_005f4c94,,,
 005f4ca0,FUN_005f4ca0,,,
 005f502c,Unk63C2F0_vfunc_0C,_ZN9Unk63C2F08vfunc_0CEv,,
-005f5030,FUN_005f5030,,,
+005f5030,FUN_005f5030,_ZN9Unk63C2F0C1Ev,,
 005f5054,Unk63C2F0_Dtor,_ZN9Unk63C2F0D1Ev,,
 005f507c,Unk63C328_vfunc_08,_ZN9Unk63C3288vfunc_08E5Vec3f,,
 005f50d4,FUN_005f50d4,_ZN9Unk63C32812FUN_005f50d4Ei,Unk63C328_vfunc_28,"byte match with this counterpart; ambiguous: 0 zeldaret functions and 3 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
@@ -8156,12 +8158,12 @@ vaddr,name,mangled,candidate,candidate_evidence
 005f5694,Unk63C328_Dtor,_ZN9Unk63C328D1Ev,,
 005f56bc,Unk63C35C_vfunc_08,_ZN9Unk63C35C8vfunc_08E5Vec3f,,
 005f56ec,Unk63C35C_vfunc_1C,_ZN9Unk63C35C8vfunc_1CEv,,
-005f5748,FUN_005f5748,,,
+005f5748,FUN_005f5748,_ZN9Unk63C35CC1Ev,,
 005f5774,Unk63C35C_Dtor,_ZN9Unk63C35CD1Ev,,
 005f5778,Unk63C38C_vfunc_08,_ZN9Unk63C38C8vfunc_08E5Vec3f,,
 005f5798,FUN_005f5798,,,
 005f57c4,Unk63C38C_vfunc_1C,_ZN9Unk63C38C8vfunc_1CEv,,
-005f5850,FUN_005f5850,,,
+005f5850,FUN_005f5850,_ZN9Unk63C38CC1Ev,,
 005f587c,Unk63C38C_Dtor,_ZN9Unk63C38CD1Ev,,
 005f5880,Unk63C3BC_vfunc_08,_ZN9Unk63C3BC8vfunc_08E5Vec3f,,
 005f5924,FUN_005f5924,,,
@@ -8181,7 +8183,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 005f6b54,FUN_005f6b54,,,
 005f6b70,FUN_005f6b70,,,
 005f6b94,Unk63C3BC_vfunc_0C,_ZN9Unk63C3BC8vfunc_0CEv,,
-005f6b98,FUN_005f6b98,,,
+005f6b98,FUN_005f6b98,_ZN9Unk63C3BCC1Ev,,
 005f6bd0,Unk63C3BC_Dtor,_ZN9Unk63C3BCD1Ev,,
 005f6bf8,Unk63C3F0_vfunc_08,_ZN9Unk63C3F08vfunc_08E5Vec3f,,
 005f6c18,Unk63C3F0_vfunc_1C,_ZN9Unk63C3F08vfunc_1CEv,,
@@ -8210,7 +8212,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 005f839c,FUN_005f839c,_ZN9Unk63C4A48vfunc_20Ev,,
 005f83a0,Unk63C4A4_vfunc_1C,_ZN9Unk63C4A48vfunc_1CEv,,
 005f8434,Unk63C4A4_vfunc_0C,_ZN9Unk63C4A48vfunc_0CEv,,
-005f8438,FUN_005f8438,,,
+005f8438,FUN_005f8438,_ZN9Unk63C4A4C1Ev,,
 005f846c,Unk63C4A4_Dtor,_ZN9Unk63C4A4D1Ev,,
 005f8494,Unk63C4D8_vfunc_08,_ZN9Unk63C4D88vfunc_08E5Vec3f,,
 005f84d4,FUN_005f84d4,,,
@@ -8225,13 +8227,13 @@ vaddr,name,mangled,candidate,candidate_evidence
 005f8810,Unk63C538_Dtor,_ZN9Unk63C538D1Ev,,
 005f8814,Unk63C568_vfunc_08,_ZN9Unk63C5688vfunc_08E5Vec3f,,
 005f8834,Unk63C568_vfunc_1C,_ZN9Unk63C5688vfunc_1CEv,,
-005f88b8,FUN_005f88b8,,,
+005f88b8,FUN_005f88b8,_ZN9Unk63C568C1Ev,,
 005f88e8,Unk63C568_Dtor,_ZN9Unk63C568D1Ev,,
 005f88ec,Unk63C598_vfunc_08,_ZN9Unk63C5988vfunc_08E5Vec3f,,
 005f8934,FUN_005f8934,,,
 005f8940,FUN_005f8940,,,
 005f899c,Unk63C598_vfunc_1C,_ZN9Unk63C5988vfunc_1CEv,,
-005f8acc,FUN_005f8acc,,,
+005f8acc,FUN_005f8acc,_ZN9Unk63C598C1Ev,,
 005f8aec,Unk63C598_Dtor,_ZN9Unk63C598D1Ev,,
 005f8d7c,FUN_005f8d7c,,,
 005f8f44,FUN_005f8f44,,,
@@ -8240,7 +8242,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 005f9bb4,Unk63C644_vfunc_08,_ZN9Unk63C6448vfunc_08E5Vec3f,,
 005f9bd8,FUN_005f9bd8,,,
 005f9c0c,Unk63C644_vfunc_1C,_ZN9Unk63C6448vfunc_1CEv,,
-005f9c90,FUN_005f9c90,,,
+005f9c90,FUN_005f9c90,_ZN9Unk63C644C1Ev,,
 005f9cb4,Unk63C644_Dtor,_ZN9Unk63C644D1Ev,,
 005f9cb8,Unk63C674_vfunc_08,_ZN9Unk63C6748vfunc_08E5Vec3f,,
 005f9cd8,Unk63C674_vfunc_1C,_ZN9Unk63C6748vfunc_1CEv,,
@@ -8337,7 +8339,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00601f4c,FUN_00601f4c,,,
 00601f74,ItemIcon_FrameOf,,,
 00601ff4,ItemIcon_SetCount,,,
-00602094,FUN_00602094,,,
+00602094,FUN_00602094,_ZN9Unk63CC30C1Ev,,
 006020c8,Unk63CC30_Dtor,_ZN9Unk63CC30D1Ev,,
 006020cc,FUN_006020cc,_ZN9Unk63CC6012FUN_006020ccEii,,"slot 4 of the vtable at 0x63CC60; byte-identical to 0x5E15A0 and 0x5E15CC"
 006020f8,FUN_006020f8,,,
@@ -8638,12 +8640,12 @@ vaddr,name,mangled,candidate,candidate_evidence
 0060fb24,FUN_0060fb24,,,
 0060fb2c,FUN_0060fb2c,,,
 00610040,FUN_00610040,,,
-006106e4,FUN_006106e4,,,
-006106f4,FUN_006106f4,,,
+006106e4,FUN_006106e4,_ZN9Unk63BADC8vfunc_08Ev,,
+006106f4,FUN_006106f4,_ZN9Unk63BBB48vfunc_20Ev,,slot 8 of the vtables at 0x63BBB4 and 0x63BE00
 006106fc,FUN_006106fc,_ZN9Unk63BBB412FUN_006106fcEi,Unk63BBB4_IsJointShown,"slot 7 of the vtable at 0x63BBB4; ambiguous: 2 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 006107ac,FUN_006107ac,_ZN9Unk63BE0C12FUN_006107acEv,,
-00610800,FUN_00610800,,,
-00610808,FUN_00610808,,,
+00610800,FUN_00610800,_ZN9Unk63BBB48vfunc_24Ev,,"slot 9 of the vtables at 0x63BBB4, 0x63BCE4 and 0x63BE00"
+00610808,FUN_00610808,_ZN9Unk63BBB48vfunc_30Ev,,"slot 12 of the vtables at 0x63BBB4, 0x63BCE4 and 0x63BE00"
 0061081c,FUN_0061081c,,,
 00610830,FUN_00610830,,,
 00610858,FUN_00610858,_ZN9Unk63BCE412FUN_00610858Ev,,"slot 8 of the vtable at 0x63BCE4"
@@ -8718,7 +8720,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00612ae0,FUN_00612ae0,_ZN9Unk63D1848vfunc_10EP14MessagePrinter,,"ambiguous: 7 game functions share its code shape, and no placed caller, table or literal pool names it (its vtable, 0x63D184, is not placed)"
 00612b04,FUN_00612b04,,,
 00612b0c,FUN_00612b0c,,,
-00612d4c,FUN_00612d4c,,,
+00612d4c,FUN_00612d4c,_ZN9Unk63D2248vfunc_00Ev,,
 00612d54,FUN_00612d54,_ZN9Unk63D2248vfunc_04Ei,,
 00612d60,FUN_00612d60,_ZN9Unk63D4448vfunc_10EP14MessagePrinter,,"ambiguous: the message elements' slot-4 functions share a code shape, and no placed caller, table or literal pool names it (its vtable, 0x63D444, is not placed)"
 00612d84,FUN_00612d84,,,
@@ -8745,12 +8747,12 @@ vaddr,name,mangled,candidate,candidate_evidence
 00613404,FUN_00613404,,,
 00613418,FUN_00613418,_ZN9Unk63D5008vfunc_10EP14MessagePrinter,,"ambiguous: the message elements' slot-4 functions share a code shape, and no placed caller, table or literal pool names it (its vtable, 0x63D500, is not placed)"
 00613434,FUN_00613434,,,
-006134b8,FUN_006134b8,,,
+006134b8,FUN_006134b8,_ZN9Unk63D51C8vfunc_08Ev,,
 006134c0,FUN_006134c0,_ZN9Unk63D5388vfunc_10EP14MessagePrinter,,"ambiguous: the message elements' slot-4 functions share a code shape, and no placed caller, table or literal pool names it (its vtable, 0x63D538, is not placed)"
 006134e4,FUN_006134e4,,,
 006134ec,FUN_006134ec,_ZN9Unk63D5548vfunc_10EP14MessagePrinter,,"ambiguous: the message elements' slot-4 functions share a code shape, and no placed caller, table or literal pool names it (its vtable, 0x63D554, is not placed)"
 00613508,FUN_00613508,,,
-00613510,FUN_00613510,,,
+00613510,FUN_00613510,_ZN9Unk63D5708vfunc_00Ev,,
 00613530,FUN_00613530,_ZN9Unk63D6088vfunc_10EP14MessagePrinter,,"ambiguous: the message elements' slot-4 functions share a code shape, and no placed caller, table or literal pool names it (its vtable, 0x63D608, is not placed)"
 0061354c,FUN_0061354c,,,
 00613554,Unk63D624_Decode,_ZN9Unk63D6246DecodeEPKvjPj,,
@@ -8840,9 +8842,10 @@ vaddr,name,mangled,candidate,candidate_evidence
 00616a48,FUN_00616a48,,,
 00616ab0,FUN_00616ab0,,,
 00616ad0,FUN_00616ad0,,,
-006170ac,FUN_006170ac,,,
+006170ac,FUN_006170ac,_ZThn4_N9Unk63D2249vfunc_10CEv,,slot 63 of the vtable at 0x63D33C
 00618230,FUN_00618230,,,
-006182cc,FUN_006182cc,,,
+006182cc,FUN_006182cc,_ZThn4_N9Unk63D2248vfunc_14Ei,,slot 1 of the vtable at 0x63D33C
+006182f0,FUN_006182f0,_ZThn4_N9Unk63D2248vfunc_10Ei,,slot 0 of the vtable at 0x63D33C
 00618300,FUN_00618300,,,
 00618310,FUN_00618310,,,
 006185b8,FUN_006185b8,,,

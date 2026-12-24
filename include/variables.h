@@ -215,7 +215,65 @@ extern UnkData_006A0158 D_006A0158;
 extern InitChainEntry D_0068805C[]; // FUN_0046451c's
 extern u8 D_0067D6FC[2][3];
 extern f32 D_0065DA68;
-extern char D_0068FAFC;
+extern ItemChangeInfo sPlayerItemChangeInfo[PLAYER_ITEM_CHG_MAX]; // 0x68FAFC: mm's, with its 15 change frames
+
+// The linear memory and the heap FUN_00105960 and FUN_00105a40 map (svcControlMemory).
+typedef struct UnkData_006A403C {
+    /* 0x0 */ void* linear; // NULL while its size is 0
+    /* 0x4 */ u32 linearSize;
+    /* 0x8 */ u32 heapSize;
+} UnkData_006A403C;
+
+extern UnkData_006A403C D_006A403C;
+
+typedef struct UnkData_006A404C {
+    /* 0x0 */ void* unk_0; // an object FUN_0012a0f4 calls through its vtable
+    /* 0x4 */ void* unk_4; // the thread local storage of the thread that called FUN_00108314
+} UnkData_006A404C;
+
+extern UnkData_006A404C D_006A404C;
+
+typedef struct UnkData_006A40A8 {
+    /* 0x0 */ char unk_0[0x1];
+    /* 0x1 */ s8 unk_1;
+} UnkData_006A40A8;
+
+extern UnkData_006A40A8 D_006A40A8;
+
+// The graphics service's state.
+typedef struct UnkData_006B0818 {
+    /* 0x00 */ s8 unk_00; // set while the service is open (FUN_00115024 closes it)
+    /* 0x01 */ s8 unk_01;
+    /* 0x02 */ s8 unk_02;
+    /* 0x03 */ char unk_03[0x19];
+    /* 0x1C */ void* unk_1C; // the object GX_RequestDma and GX_MemoryFill queue their commands in, at +0x58
+} UnkData_006B0818;
+
+extern UnkData_006B0818 D_006B0818;
+
+// Six guards of src/game/unsorted/singletons_656b44.cpp's statics, then a pointer reached from the first one.
+typedef struct UnkData_00656B44 {
+    /* 0x00 */ u32 guards[6];
+    /* 0x18 */ void* unk_18; // FUN_001dd0c4 returns it, or 0x72F5D0 when it is NULL
+} UnkData_00656B44;
+
+extern UnkData_00656B44 D_00656B44;
+
+typedef struct UnkData_00656B8C {
+    /* 0x0 */ u8 unk_0;
+    /* 0x4 */ void* unk_4; // 0x14 bytes Game_Loop allocates while unk_0 is set
+} UnkData_00656B8C;
+
+extern UnkData_00656B8C D_00656B8C;
+
+// The start of z_camera's .data. sGlobalCamDataSettingsPtr is its word at +0x8, sCameraSettings starts at +0x4C.
+typedef struct UnkData_00667848 {
+    /* 0x00 */ char unk_00[0x10];
+    /* 0x10 */ s32 unk_10; // 2 at first
+} UnkData_00667848;
+
+extern UnkData_00667848 D_00667848;
+
 // A draw list and the model it draws, which the actors of one object share.
 struct UnkListAndModel {
     /* 0x0 */ void* list;
