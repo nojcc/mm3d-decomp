@@ -31,6 +31,13 @@ sys.path.insert(0, os.path.join(ROOT, "tools"))
 import symbols  # noqa: E402
 
 VERSION = "us"
+# The allocation operators' mangled names, and how a source file spells them.
+OPERATORS = (
+    ("_Znw", r"operator new"),
+    ("_Zna", r"operator new\[\]"),
+    ("_Zdl", r"operator delete"),
+    ("_Zda", r"operator delete\[\]"),
+)
 
 
 def load_table(path):
@@ -67,9 +74,12 @@ def defines(source, name):
         # armcc's dynamic initialiser for the file's statics built by a constructor (docs/compiler.md, "File-scope
         # dynamic initialisers"): the unit emits it without naming it, and its name carries the file's
         return os.path.basename(source) == m.group(1) + ".cpp"
+    operator = next((o for prefix, o in OPERATORS if name.startswith(prefix)), None)
     name = symbols.demangle(name) or name
     with open(source) as f:
         text = f.read()
+    if operator:
+        return re.search(r"\b%s\s*\([^;{)]*\)\s*(throw\(\)\s*)?\{" % operator, text) is not None
     if has_body(text, name):
         return True
     # a method defined in its class's body, in a header the file includes (docs/grezzo_classes.md: a derived class

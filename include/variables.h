@@ -216,16 +216,53 @@ extern InitChainEntry D_0068805C[]; // FUN_0046451c's
 extern u8 D_0067D6FC[2][3];
 extern f32 D_0065DA68;
 extern char D_0068FAFC;
+// A draw list and the model it draws, which the actors of one object share.
+struct UnkListAndModel {
+    /* 0x0 */ void* list;
+    /* 0x4 */ void* model;
+};
+extern struct UnkListAndModel D_0066C584;
+extern struct UnkListAndModel D_0066C6BC;
+extern struct UnkListAndModel D_0066D440;
+// Draw lists, each followed by the model it draws, kept as globals of their own.
+extern void* D_0066BD5C;
+extern void* D_0066BD60;
+extern void* D_0066C0FC;
+extern void* D_0066C100;
+extern void* D_0066CA7C;
+extern void* D_0066CA80;
+extern void* D_0066CBB0;
+extern void* D_0066CBB4;
+extern void* D_0066D094;
+extern void* D_0066D098;
+extern void* D_0066D1D0;
+extern void* D_0066D1D4;
+extern void* D_0066DAE4;
+extern void* D_0066DAE8;
+extern void* D_0066DF74;
+extern void* D_0066DF78;
+extern void* D_0066E0BC;
+extern void* D_0066E0C0;
+extern void* D_0066E218;
+extern void* D_0066E21C;
+// Three loaders; FUN_0014ed64 makes the second and the third.
+struct Unk66AB3C {
+    /* 0x0 */ void* unk_0;
+    /* 0x4 */ void* unk_4;
+    /* 0x8 */ void* unk_8;
+};
+extern struct Unk66AB3C D_0066AB3C;
 extern s32 D_00668C90[];
 extern s32 D_0067107C[];
 extern u8 D_0067D5A0[];
+extern const char D_00644348[];
+extern const char D_006442EC[];
 extern struct Color_RGBAf D_006243E0[];
 extern s32 D_006244B0[];
 extern u8 D_006825B0[];
 extern s32 D_00684AB4[];
 extern struct Color_RGBAf D_006246EC[];
 extern const char D_0062205C[]; // "ikana_s03.jdb"
-extern char D_00639888;
 extern s32 D_00678C04[];
 extern s32 D_00624480[];
 extern const char D_0017EA50[];

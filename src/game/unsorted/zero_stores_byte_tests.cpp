@@ -78,7 +78,9 @@ uint32_t FUN_0015ac18(char* self) {
     return *(uint8_t*)(self + 12) == 4;
 }
 
-void FUN_00168600(char* self) {
+void* FUN_00168600(void* p) {
+    char* self = (char*)p;
+
     *(uint32_t*)self = 0;
     *(uint32_t*)(self + 4) = 0;
     *(uint32_t*)(self + 8) = 0;
@@ -95,6 +97,7 @@ void FUN_00168600(char* self) {
     *(uint32_t*)(self + 52) = 0;
     *(uint32_t*)(self + 56) = 0;
     *(uint32_t*)(self + 60) = 0;
+    return p;
 }
 
 void FUN_0017e4a4(char* self) {

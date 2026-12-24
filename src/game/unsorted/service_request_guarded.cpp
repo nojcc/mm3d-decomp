@@ -8,7 +8,6 @@
 extern "C" {
 
 s32 FUN_00154010(void);                   // 0x154010
-char* FUN_00154264(void);                 // 0x154264
 s32 GSPGPU_SaveVramSysArea(void* handle); // 0x1541A4
 
 s32 FUN_0013ef4c(void) {

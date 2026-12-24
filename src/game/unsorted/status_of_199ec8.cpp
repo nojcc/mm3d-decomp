@@ -15,8 +15,7 @@ typedef struct Unk182288 {
 
 extern "C" {
 
-Unk182288Entry* FUN_00199ec8(u32 id); // 0x199EC8
-s32 FUN_001976ac(void* p);            // 0x1976AC
+s32 FUN_001976ac(void* p); // 0x1976AC
 
 s32 FUN_00182288(Unk182288* self) {
     Unk182288Entry* entry;

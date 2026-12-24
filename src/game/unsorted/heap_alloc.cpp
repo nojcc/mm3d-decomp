@@ -1,13 +1,9 @@
 /* armcc 5.04 b82 matched TU. */
-/* FUN_002ff590 (0x2FF590): an allocation entry that hands the size to FUN_002ff594, which follows it, so armlink's
- * --branchnop made the tail branch a NOP and the function one word. Its callers pass a second argument in r1 and test
- * the result for NULL before running a constructor, as a nothrow operator new would; with no name to prove that, it
- * keeps its FUN_ name. Written from the game's code. No assert string names the file, so the name is a placeholder. */
+/* 0x2FF590: operator new with std::nothrow: what `new T` calls. It hands the size to FUN_002ff594, which follows it, so
+ * armlink's --branchnop made the tail branch a NOP and the function one word. Written from the game's code. */
 #include "grezzo/locked_heap.h"
+#include <new>
 
-extern "C" {
-
-void* FUN_002ff590(u32 size, const void* tag) {
+void* operator new(size_t size, const std::nothrow_t&) throw() {
     return FUN_002ff594(size);
-}
 }

@@ -4,16 +4,7 @@
  * Written from the game's code. */
 #include "global.h"
 
-struct UnkListAndModel {
-    void* list;
-    void* model;
-};
-
 extern "C" {
-
-extern UnkListAndModel D_0066C584;
-extern UnkListAndModel D_0066C6BC;
-extern UnkListAndModel D_0066D440;
 
 void FUN_00475924(void) {
     if (D_0066C584.model != NULL) {

@@ -21,7 +21,7 @@ void FUN_005ed1a4(Unk5ED1A4* self, s32 size) {
     self->unk_1A44 = size;
     FUN_005ed700(self);
     FUN_005ed380(self);
-    FUN_005e52e8(self->unk_00E4, size);
-    FUN_005e52e8(self->unk_0D74, size);
+    FUN_005e52e8((struct Unk5E52E8*)self->unk_00E4, size);
+    FUN_005e52e8((struct Unk5E52E8*)self->unk_0D74, size);
 }
 }

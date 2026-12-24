@@ -37,3 +37,14 @@ def test_constructor_with_an_initialiser_list(tmp_path):
     src.write_text("Foo::Foo() : unk_00(0), ptr(&unk_00) {\n}\n\nBar::Bar();\n")
     assert text_coverage.defines(str(src), "_ZN3FooC1Ev")
     assert not text_coverage.defines(str(src), "_ZN3BarC1Ev")
+
+
+def test_allocation_operators(tmp_path):
+    src = tmp_path / "a.cpp"
+    src.write_text(
+        "void* operator new(size_t size, const std::nothrow_t&) throw() {\n}\n\n"
+        "void* operator new[](size_t size, const std::nothrow_t&) throw();\n"
+    )
+    assert text_coverage.defines(str(src), "_ZnwjRKSt9nothrow_t")
+    assert not text_coverage.defines(str(src), "_ZnajRKSt9nothrow_t")
+    assert not text_coverage.defines(str(src), "_ZdlPv")

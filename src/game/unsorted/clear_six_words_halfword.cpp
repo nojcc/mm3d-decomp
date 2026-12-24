@@ -1,5 +1,6 @@
 /* armcc 5.04 b82 matched TU. */
-/* FUN_00168284 (0x168284): clears six words and the halfword at +0x18. Written from the game's code. */
+/* FUN_00168284 (0x168284): clears six words and the halfword at +0x18, and returns the object. Written from the game's
+ * code. */
 #include "global.h"
 
 typedef struct Unk168284 {
@@ -14,7 +15,7 @@ typedef struct Unk168284 {
 
 extern "C" {
 
-void FUN_00168284(Unk168284* self) {
+void* FUN_00168284(Unk168284* self) {
     self->unk_00 = 0;
     self->unk_04 = 0;
     self->unk_08 = 0;
@@ -22,5 +23,6 @@ void FUN_00168284(Unk168284* self) {
     self->unk_10 = 0;
     self->unk_14 = 0;
     self->unk_18 = 0;
+    return self;
 }
 }

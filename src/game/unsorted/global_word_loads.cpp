@@ -6,7 +6,6 @@
 extern "C" {
 
 extern char D_00656B8C;
-extern char D_0066AB3C;
 extern char D_0068FAFC;
 extern char D_006A3DF8;
 extern char D_006A403C;
@@ -83,7 +82,7 @@ Unk1097F4* FUN_001f19e8(void) {
 }
 
 uint32_t FUN_001fc258(void) {
-    return *(uint32_t*)&D_0066AB3C;
+    return (uint32_t)D_0066AB3C.unk_0;
 }
 
 uint32_t FUN_0021fddc(void) {
@@ -91,7 +90,7 @@ uint32_t FUN_0021fddc(void) {
 }
 
 uint32_t FUN_002371a4(void) {
-    return *(uint32_t*)(&D_0066AB3C + 4);
+    return (uint32_t)D_0066AB3C.unk_4;
 }
 
 uint32_t FUN_0048c858(void) {
@@ -99,6 +98,6 @@ uint32_t FUN_0048c858(void) {
 }
 
 uint32_t FUN_004db804(void) {
-    return *(uint32_t*)(&D_0066AB3C + 8);
+    return (uint32_t)D_0066AB3C.unk_8;
 }
 }

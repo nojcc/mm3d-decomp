@@ -1,27 +1,24 @@
 /* armcc 5.04 b82 matched TU. */
-/* FUN_00154378 (0x154378): copies the display's capture information, one field at a time. Written from the game's code.
- */
+/* FUN_00154378 (0x154378): copies the display's capture information, one field at a time. Written from the game's
+ * code. */
 #include "global.h"
-
-struct Unk154378 {
-    u32 v[8];
-};
+#include "sdk/gsp_capture.h"
 
 extern "C" {
 
-void FUN_00154378(Unk154378* out) {
+void FUN_00154378(GspCaptureInfo* out) {
     if (out != NULL) {
-        Unk154378 t;
+        GspCaptureInfo info;
 
-        FUN_00164e24(&t);
-        out->v[0] = t.v[0];
-        out->v[1] = t.v[1];
-        out->v[4] = t.v[4];
-        out->v[5] = t.v[5];
-        out->v[2] = t.v[2];
-        out->v[6] = t.v[6];
-        out->v[3] = t.v[3];
-        out->v[7] = t.v[7];
+        FUN_00164e24(&info);
+        out->top.framebuf0 = info.top.framebuf0;
+        out->top.framebuf1 = info.top.framebuf1;
+        out->bottom.framebuf0 = info.bottom.framebuf0;
+        out->bottom.framebuf1 = info.bottom.framebuf1;
+        out->top.format = info.top.format;
+        out->bottom.format = info.bottom.format;
+        out->top.stride = info.top.stride;
+        out->bottom.stride = info.bottom.stride;
     }
 }
 }
