@@ -11516,3 +11516,4 @@ run,address,name,outcome,words_off,reason
 27,00135a6c,FUN_00135a6c,near_miss,81,the sound system setup: 14 allocations through one inline function whose zero arguments are kept apart
 27,00108328,FUN_00108328,near_miss,24,"the five shared memory addresses are computed in another order, with one kept in ip"
 27,0013c860,FUN_0013c860,near_miss,41,the callback table is cleared by one counted loop over three arrays; the C unrolls it
+28,0012f7a8,FUN_0012f7a8,match,0,"a request with header 0x140000 that returns its result; built with RVCT 4.1 b1049; in src/sdk/gspgpu.cpp"

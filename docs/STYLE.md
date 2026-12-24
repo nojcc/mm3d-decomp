@@ -47,7 +47,7 @@ better-evidenced name supersedes an older one; otherwise leave the existing name
   name it (`z_actor.cpp`). Where the game never names the file, use the N64 game's or
   OoT3D's name for the same code (`z_lib.cpp`, `sys_math3d.cpp`). Rules for a file are in
   [`src/README.md`](../src/README.md).
-- **First line:** `/* armcc 5.04 b82 matched TU. */`
+- **First line:** `/* armcc 5.04 b82 matched TU. */`, or `/* RVCT 4.1 b1049 matched TU. */` in `src/sdk/`
 - **Then a credit comment** for any C taken from another project: its repository and license,
   the commit, the file, and what changed. For example:
 

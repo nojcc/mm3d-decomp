@@ -4,6 +4,7 @@
 Pipeline (USA 1.1, `us`):
 
     1. each src/**/*.c / *.cpp  -> armcc 5.04 b82 (under wibo)  -> build/us/obj/*.o
+       (src/sdk/ with RVCT 4.1 b1049; the SDK was built with 4.1: docs/sdk.md)
        with -DNON_MATCHING: C that does not match yet is compiled as context (docs/build_pipeline.md)
        and never placed; a file that has such C is also compiled without it, into build/us/obj_plain/
     2. every byte of orig/us/code.bin that no C function replaces
@@ -63,6 +64,10 @@ ORIG = ROOT / "orig" / VERSION / "code.bin"
 BUILD = ROOT / "build" / VERSION
 BASE_ADDR = 0x100000
 ARMCC = ROOT / "tools_cache" / "armcc" / "5.04" / "b82" / "bin" / "armcc.exe"
+# Nintendo's SDK was built with RVCT 4.1 (docs/sdk.md, "The compiler"): its files are in src/sdk/ and use it, with
+# the same flags.
+SDK_ARMCC = ROOT / "tools_cache" / "armcc" / "4.1" / "b1049" / "bin" / "armcc.exe"
+SDK_SRC = ROOT / "src" / "sdk"
 # docs/compiler.md. --multibyte-chars --locale=japanese are left out: wibo cannot set
 # up the locale, and they only change how string literals are read.
 CFLAGS = (
@@ -220,8 +225,13 @@ def plain_path(src):
     return object_path(src, "plain") if has_context(src) else object_path(src)
 
 
+def armcc_for(src):
+    """The compiler a source file is built with: RVCT 4.1 for the SDK's (src/sdk/), else 5.04 b82."""
+    return SDK_ARMCC if SDK_SRC in src.parents else ARMCC
+
+
 def compile_cmd(src, obj, variant):
-    cmd = ["wibo", str(ARMCC), "-c", *CFLAGS]
+    cmd = ["wibo", str(armcc_for(src)), "-c", *CFLAGS]
     if variant == "context":
         cmd.append("-DNON_MATCHING")
     for inc in INCLUDES:
@@ -967,7 +977,7 @@ def main():
         return 0
     if not in_container():
         return subprocess.call([str(ROOT / "tools" / "docker-build.sh"), "python3", "compile.py", *sys.argv[1:]])
-    if not ARMCC.exists():
+    if not (ARMCC.exists() and SDK_ARMCC.exists()):
         raise BuildError("no compiler; run tools/setup_toolchain.sh")
     if not ORIG.exists() and not (args.objects or args.context_deps):
         raise BuildError(

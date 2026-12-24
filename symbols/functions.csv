@@ -259,7 +259,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0012f5c8,GSPGPU_FlushDataCache_WithSession,,,
 0012f6fc,GSPGPU_WriteHWRegsWithMask_WithSession,,,
 0012f748,FUN_0012f748,,gspSetEventCallback,libctru: stores a callback for one of 7 GPU events; it also takes the lock and returns the old callback
-0012f7a8,GSPGPU_UnregisterInterruptRelayQueue,,,
+0012f7a8,FUN_0012f7a8,,GSPGPU_UnregisterInterruptRelayQueue,"libctru: sends gsp::Gpu command 0x00140000; other functions compile to the same shape"
 0012f804,FUN_0012f804,,,
 0012f858,FUN_0012f858,,,
 0012f868,FUN_0012f868,,,

@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 11.162831,
+    "fuzzy_match_percent": 11.163584,
     "total_code": "5311950",
-    "matched_code": "592964",
-    "matched_code_percent": 11.162831,
+    "matched_code": "593004",
+    "matched_code_percent": 11.163584,
     "matched_data_percent": 100.0,
     "total_functions": 17574,
-    "matched_functions": 6312,
-    "matched_functions_percent": 35.916695,
+    "matched_functions": 6313,
+    "matched_functions_percent": 35.922386,
     "complete_data_percent": 100.0,
-    "total_units": 2956
+    "total_units": 2957
   },
   "units": [
     {
@@ -167994,6 +167994,57 @@
       }
     },
     {
+      "name": "src/sdk/gspgpu",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "40",
+        "matched_code": "40",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".bss",
+          "metadata": {}
+        },
+        {
+          "name": ".data",
+          "metadata": {}
+        },
+        {
+          "name": ".text",
+          "metadata": {}
+        },
+        {
+          "name": "i.FUN_0012f7a8",
+          "size": "40",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "FUN_0012f7a8",
+          "size": "40",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/sdk/gspgpu.cpp",
+        "progress_categories": [
+          "sdk"
+        ],
+        "auto_generated": false
+      }
+    },
+    {
       "name": "asm/text_100000",
       "measures": {
         "total_code": "58532",
@@ -238788,9 +238839,9 @@
     {
       "name": "asm/sdk/text_120000",
       "measures": {
-        "total_code": "6040",
+        "total_code": "6000",
         "matched_data_percent": 100.0,
-        "total_functions": 37,
+        "total_functions": 36,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -238809,7 +238860,7 @@
         },
         {
           "name": "i",
-          "size": "6152",
+          "size": "6112",
           "metadata": {}
         }
       ],
@@ -238899,142 +238950,136 @@
           "address": "1120"
         },
         {
-          "name": "GSPGPU_UnregisterInterruptRelayQueue",
-          "size": "40",
-          "metadata": {},
-          "address": "1168"
-        },
-        {
           "name": "GSPGPU_WriteHWRegsWithMask_WithSession",
           "size": "52",
           "metadata": {},
-          "address": "1208"
+          "address": "1168"
         },
         {
           "name": "GSPGPU_WriteHWRegs_WithSession",
           "size": "44",
           "metadata": {},
-          "address": "1260"
+          "address": "1220"
         },
         {
           "name": "GyroscopeReader_CalculateAxis",
           "size": "444",
           "metadata": {},
-          "address": "1304"
+          "address": "1264"
         },
         {
           "name": "GyroscopeReader_ReadLocal",
           "size": "1732",
           "metadata": {},
-          "address": "1748"
+          "address": "1708"
         },
         {
           "name": "GyroscopeReader_ReviseDirection",
           "size": "1128",
           "metadata": {},
-          "address": "3480"
+          "address": "3440"
         },
         {
           "name": "GyroscopeReader_UpdateDirection",
           "size": "460",
           "metadata": {},
-          "address": "4608"
+          "address": "4568"
         },
         {
           "name": "HIDUSER_EnableAccelerometer",
           "size": "44",
           "metadata": {},
-          "address": "5068"
+          "address": "5028"
         },
         {
           "name": "HIDUSER_GetGyroscopeLowCalibrateParam",
           "size": "88",
           "metadata": {},
-          "address": "5116"
+          "address": "5076"
         },
         {
           "name": "HIDUSER_GetGyroscopeRawToDpsCoefficient",
           "size": "56",
           "metadata": {},
-          "address": "5208"
+          "address": "5168"
         },
         {
           "name": "NDMU_OverrideDefaultDaemons",
           "size": "52",
           "metadata": {},
-          "address": "5268"
+          "address": "5228"
         },
         {
           "name": "NDMU_SuspendDaemons",
           "size": "48",
           "metadata": {},
-          "address": "5328"
+          "address": "5288"
         },
         {
           "name": "TouchPanelReader_ReadLatest",
           "size": "132",
           "metadata": {},
-          "address": "5384"
+          "address": "5344"
         },
         {
           "name": "Y2RU_DriverFinalize",
           "size": "44",
           "metadata": {},
-          "address": "5516"
+          "address": "5476"
         },
         {
           "name": "Y2RU_DriverInitialize",
           "size": "44",
           "metadata": {},
-          "address": "5564"
+          "address": "5524"
         },
         {
           "name": "cfguExit",
           "size": "100",
           "metadata": {},
-          "address": "5612"
+          "address": "5572"
         },
         {
           "name": "cfguInit",
           "size": "156",
           "metadata": {},
-          "address": "5724"
+          "address": "5684"
         },
         {
           "name": "cfguInit_CheckResult",
           "size": "40",
           "metadata": {},
-          "address": "5900"
+          "address": "5860"
         },
         {
           "name": "srvGetServiceHandleDirect",
           "size": "84",
           "metadata": {},
-          "address": "5940"
+          "address": "5900"
         },
         {
           "name": "srvReceiveNotification",
           "size": "56",
           "metadata": {},
-          "address": "6032"
+          "address": "5992"
         },
         {
           "name": "svcArbitrateAddressNoTimeout",
           "size": "24",
           "metadata": {},
-          "address": "6092"
+          "address": "6052"
         },
         {
           "name": "svcGetProcessId",
           "size": "24",
           "metadata": {},
-          "address": "6116"
+          "address": "6076"
         },
         {
           "name": "svcGetSystemTick",
           "size": "12",
           "metadata": {},
-          "address": "6140"
+          "address": "6100"
         }
       ],
       "metadata": {
@@ -240421,16 +240466,16 @@
       "id": "sdk",
       "name": "Nintendo SDK",
       "measures": {
-        "fuzzy_match_percent": 2.2944932,
+        "fuzzy_match_percent": 2.4940143,
         "total_code": "20048",
-        "matched_code": "460",
-        "matched_code_percent": 2.2944932,
+        "matched_code": "500",
+        "matched_code_percent": 2.4940145,
         "matched_data_percent": 100.0,
         "total_functions": 221,
-        "matched_functions": 11,
-        "matched_functions_percent": 4.9773755,
+        "matched_functions": 12,
+        "matched_functions_percent": 5.4298644,
         "complete_data_percent": 100.0,
-        "total_units": 22
+        "total_units": 23
       }
     }
   ]

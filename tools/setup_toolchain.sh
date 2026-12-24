@@ -4,7 +4,7 @@
 # armcc comes from the decompme/compilers GitHub releases, the public archive the
 # decomp community maintains; nothing here is committed or redistributed by this
 # project. The archive holds every 3DS armcc build decomp.me offers; MM3D uses
-# 5.04 build 82 (docs/compiler.md).
+# 5.04 build 82 (docs/compiler.md), and RVCT 4.1 build 1049 for the SDK (docs/sdk.md).
 #
 #   tools/setup_toolchain.sh          # fetch and unpack, skipping what is present
 set -eu
@@ -13,8 +13,9 @@ CACHE="$REPO/tools_cache"
 URL=https://github.com/decompme/compilers/releases/download/compilers/armcc.zip
 SHA256=bda0cea5b13a9c3f08322fa76f9f9dcda59bda290f57f1a06e05cd80044fafdb
 COMPILER="$CACHE/armcc/5.04/b82/bin/armcc.exe"
+SDK_COMPILER="$CACHE/armcc/4.1/b1049/bin/armcc.exe"
 
-if [ -f "$COMPILER" ]; then
+if [ -f "$COMPILER" ] && [ -f "$SDK_COMPILER" ]; then
     echo "armcc present: $COMPILER"
     exit 0
 fi

@@ -33,10 +33,37 @@ calls are inlined.
 
 - **The SDK was built with another compiler.** `FatalErr::Throw` agrees with RVCT 4.1 (build 713 or
   later) and not with 5.04 build 82, which builds the game ([`compiler.md`](./compiler.md)). Nintendo
-  shipped the SDK as prebuilt libraries, so this is expected. Matching SDK functions would need a
-  second compiler setting per function.
+  shipped the SDK as prebuilt libraries, so this is expected. "The compiler", below, has the evidence
+  from MM3D's own code and how SDK files are built.
 - **No free progress.** No OoT3D SDK function compiles to an MM3D function exactly, and there are
   too few of them to matter.
+
+## The compiler
+
+RVCT 4.1, with the game's flags. 30 small SDK functions were written in C from their own code and compiled with
+all 15 armcc builds the project has:
+
+| Build | Match |
+|---|---|
+| 4.1 b713, b791, b844, b894, b921, b1049, b1440, b1454 | 26 of 30 |
+| 5.04 b27, b82 | 17 of 30 |
+| 4.0 (four builds), 4.1 b561 | 15 of 30 |
+
+- **Nothing in the sample needs another build.** The four that 4.1 misses match with none.
+- **The mark of 4.1** is a result tested with `and r1, r0, #0x80000000` / `cmp r1, #0`. 4.1 gives it for
+  `(value & 0x80000000) != 0`. 5.04 gives it only when the masked value is compared as signed, and then the request
+  functions still differ. 107 functions in the image have it, and none of them has matched with 5.04.
+- **The build number.** The eight 4.1 builds in the first row give the same code for the sample, so it cannot tell
+  them apart. The project uses b1049.
+- **Flags.** `-O3 -Otime`, as the game: `-O2` or `-Ospace` match fewer.
+
+`compile.py` builds the files in `src/sdk/` with 4.1 b1049 and everything else with 5.04 b82 (`armcc_for`). An SDK
+function that also matches with 5.04 can stay where it is. SDK inline functions compiled into the game's own files were
+built with 5.04, so those files stay in `src/game/`.
+
+`include/sdk/result.h` has the result class for these files. 4.1 compiles the failure test differently at
+different depths of inline functions, so it has two: `IsFailure()` for a request that returns its result, and
+`SdkResult_Failed()` for a caller that reports the failure (`lsrs r1, r0, #31`).
 
 ## How much of the image is SDK
 
@@ -187,7 +214,6 @@ The `fs file` commands go to the handle an open file holds (`0x60AF8C` returns i
 | `0x12F538` | `GSPGPU_WriteHWRegs_WithSession` | `gsp::Gpu` | `0x00010082` | `0x13F234`, with the gsp session filled in |
 | `0x12F5C8` | `GSPGPU_FlushDataCache_WithSession` | `gsp::Gpu` | `0x00080082` | `0x13F2E8`, with the gsp session filled in |
 | `0x12F6FC` | `GSPGPU_WriteHWRegsWithMask_WithSession` | `gsp::Gpu` | `0x00020084` | `0x13F324`, with the gsp session filled in |
-| `0x12F7A8` | `GSPGPU_UnregisterInterruptRelayQueue` | `gsp::Gpu` | `0x00140000` | sends it |
 | `0x12FB24` | `APT_CancelParameter_Locked` | APT | `0x000f0100` | `0x13FA38`, holding the APT lock (`0x13F6F4`, `0x13F74C`) |
 | `0x12FB78` | `APT_GetAppletManInfo_Locked` | APT | `0x00050040` | `0x13FB64`, holding the APT lock (`0x13F6F4`, `0x13F74C`) |
 | `0x13024C` | `APT_ReplySleepNotificationComplete_Locked` | APT | `0x003f0040` | `0x13FC8C`, holding the APT lock (`0x13F6F4`, `0x13F74C`) |
@@ -359,6 +385,7 @@ placed function calls them, so the `names` check does not accept a full name.
 
 | Address | Candidate | Service | Command | Traced through |
 |---|---|---|---|---|
+| `0x12F7A8` | `GSPGPU_UnregisterInterruptRelayQueue` | `gsp::Gpu` | `0x00140000` | sends it |
 | `0x13EF4C` | `GSPGPU_SaveVramSysArea_WithSession` | `gsp::Gpu` | `0x00190000` | `0x1541A4`, with the gsp session filled in |
 | `0x162294` | `PTMU_GetStepHistory_CheckResult` | `ptm:u` | `0x000b00c2` | `0x17AD80`, then tests the result |
 | `0x1635A0` | `Y2RU_SetRotation_CheckResult` | `y2r:u` | `0x00050040` | `0x17B2D8`, then tests the result |

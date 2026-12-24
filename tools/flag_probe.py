@@ -41,7 +41,7 @@ def compile_variant(srcs, opt, outdir, armcc=None):
     def one(src):
         obj = outdir / (src.relative_to(ROOT).as_posix().replace("/", "__") + ".o")
         # as the build: every file with NON_MATCHING defined, so its context C keeps the data layout
-        cmd = ["wibo", str(armcc or build.ARMCC), "-c", *flags, "-DNON_MATCHING"]
+        cmd = ["wibo", str(armcc or build.armcc_for(src)), "-c", *flags, "-DNON_MATCHING"]
         for inc in build.INCLUDES:
             cmd += ["-I", str(ROOT / inc)]
         if armcc is None:

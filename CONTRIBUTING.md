@@ -16,7 +16,8 @@ by evidence.
 ## 1. How the project works
 
 - **The build** (`compile.py`) compiles every file in `src/` with armcc 5.04 build 82
-  ([`docs/compiler.md`](./docs/compiler.md)), puts each C function back at its address in your
+  ([`docs/compiler.md`](./docs/compiler.md)), or RVCT 4.1 for the SDK's in `src/sdk/`
+  ([`docs/sdk.md`](./docs/sdk.md#the-compiler)), puts each C function back at its address in your
   own copy of the game's `code.bin`, and checks the md5 of the result
   ([`docs/build_pipeline.md`](./docs/build_pipeline.md) has the details). If a C function is not
   byte-identical to the original, the md5 fails. Nothing from the game is in the repository:

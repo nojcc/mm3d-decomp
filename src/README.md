@@ -1,6 +1,7 @@
 # `src/`: the decompiled C
 
-Every file here compiles with armcc 5.04 b82 (`docs/compiler.md`), and every function
+Every file here compiles with armcc 5.04 b82 (`docs/compiler.md`), or RVCT 4.1 b1049 for Nintendo's SDK in `sdk/`
+(`docs/sdk.md`), and every function
 in it compiles to exactly the bytes of the function it replaces in USA 1.1's
 `code.bin`. `compile.py` puts each one back at its address and checks the md5 of the
 result.
