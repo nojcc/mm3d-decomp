@@ -6,7 +6,6 @@
 
 extern "C" {
 // Returns the entry of the block whose id (kind 1 in the top byte, an index below) it is given, or NULL.
-void* FUN_00198de0(void* block, u32 id); // 0x198DE0
 }
 
 struct Unk15A98C {

@@ -32,7 +32,8 @@ struct Unk1F202C {
 
     /* 0x0 */ s32 unk_0;
     /* 0x4 */ s32 unk_4;
-};
+    /* 0x8 */ char unk_8[0x24];
+}; // size = 0x2C
 
 struct Unk63C740 : Unk63C814 {
     Unk63C740();                    // 0x5FBE84

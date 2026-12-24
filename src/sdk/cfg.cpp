@@ -3,6 +3,7 @@
  * configuration block (docs/sdk.md). No assert
  * string names the file, so the name is a placeholder. Written from the game's code. */
 #include "global.h"
+#include "sdk/cfg.h"
 #include "sdk/error.h"
 #include "sdk/srv.h"
 
@@ -11,13 +12,7 @@ typedef struct CfgUsers {
     /* 0x4 */ s32 count;
 } CfgUsers; // size 0x8
 
-typedef struct CfgServiceName {
-    /* 0x0 */ u32 closedHandle;
-    /* 0x4 */ const char* name;
-} CfgServiceName; // size 0x8
-
 extern "C" {
-extern CfgServiceName D_00630AA8; // "cfg:u"
 extern CfgServiceName D_00639498; // "cfg:i"
 extern CfgServiceName D_006394A0; // "cfg:s"
 extern CfgUsers D_006A4554;       // of cfg:u
@@ -82,6 +77,33 @@ SdkResult FUN_0012db88(void) {
     }
     D_006B0954.count++;
     return 0;
+}
+
+// Ends a use of cfg:s, and closes its session with the last one.
+void FUN_0012dac0(void) {
+    if (D_006B0954.count > 0) {
+        D_006B0954.count--;
+    }
+    if (D_006B0954.count == 0 && D_006B0954.isOpen) {
+        D_006B0954.isOpen = false;
+        SdkResult result(FUN_0013c7c0(&D_006B09AC));
+        if (!result.IsFailure()) {
+            D_006A455C = D_006394A0.closedHandle;
+        }
+    }
+}
+
+// Ends a use of cfg:i, and closes its session with the last one.
+void FUN_0012db28(void) {
+    if (D_006B0950 > 0) {
+        D_006B0950--;
+    }
+    if (D_006B0950 == 0) {
+        SdkResult result(FUN_0013c7c0(&D_006B09A8));
+        if (!result.IsFailure()) {
+            D_006B09AC = D_006A455C = D_00639498.closedHandle;
+        }
+    }
 }
 
 SdkResult FUN_0012dc04(void) {

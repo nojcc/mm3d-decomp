@@ -11828,3 +11828,104 @@ run,address,name,outcome,words_off,reason
 29,003f219c,FUN_003f219c,near_miss,2,"the grotto door's update: the action function's load and the constant it is compared with are in the other order; RVCT 4.1 gives the game's order, but this is an actor's code"
 29,004f01b0,FUN_004f01b0,near_miss,3,a line against a sphere: the copies of the two points use other registers
 29,00151ff0,FUN_00151ff0,match,0,restarts the sound frames with the console's output mode; in src/game/unsorted/sound_frame_state.cpp
+29,004f8a10,FUN_004f8a10,match,0,"whether the line hits the triangle at +0x40, while it is on; in src/game/unsorted/line_hits_triangle.cpp"
+29,005b2c44,FUN_005b2c44,near_miss,2,the two animation names' loads are in the other order
+29,005d4034,FUN_005d4034,match,0,copies the block into the heap it names and keeps its description; in src/game/unsorted/copy_into_named_heap.cpp
+29,005e5808,FUN_005e5808,near_miss,6,the new object and the arguments are kept in other registers
+29,005e6948,FUN_005e6948,match,0,brings the state up to date with the info's; in src/game/unsorted/follow_info_66c.cpp
+29,0060cef0,FUN_0060cef0,match,0,"copies the entry of that id, and returns whether it is there; in src/game/unsorted/copy_entry_60c6f0.cpp"
+29,006198c0,FUN_006198c0,skipped,,the static constructor of an object other files use by name
+29,0010590c,FUN_0010590c,near_miss,5,the zero and the address of the limit are built in the other order
+29,0012308c,FUN_0012308c,near_miss,12,"the three rows' copies; only RVCT 4.1 gives the game's order, but the callers are the game's drawing code"
+29,00124d6c,Texture_InitFromCtxb,match,0,the texture object's constructor from a ctxb file's bytes; in src/game/unsorted/texture_from_bytes_ctor.cpp
+29,0012f660,FUN_0012f660,near_miss,4,two registers are swapped
+29,00138d10,FUN_00138d10,near_miss,5,the object and the slot's address are in each other's registers
+29,00140d84,FUN_00140d84,near_miss,3,the game moves the list through one more register before the call
+29,0016a2b0,FUN_0016a2b0,near_miss,5,two registers are swapped: the answer and the object
+29,0017d878,FUN_0017d878,near_miss,3,the allocator's vtable is loaded before its first argument in the game
+29,0019c3e8,FUN_0019c3e8,skipped,,hand-written assembly of the video decoder
+29,001a29e8,FUN_001a29e8,skipped,,hand-written assembly of the video decoder
+29,001a8fe8,FUN_001a8fe8,skipped,,hand-written assembly of the video decoder
+29,001c4648,FUN_001c4648,near_miss,7,the game reaches the light's byte from the block before it
+29,001cbfa4,FUN_001cbfa4,near_miss,4,the order of the last two stores
+29,001cdc1c,FUN_001cdc1c,near_miss,2,two arguments are saved in the other order
+29,001d69b4,FUN_001d69b4,match,0,ends a voice: takes it off the list and tells its owner; in src/game/unsorted/end_voice_and_tell_owner.cpp
+29,00209598,FUN_00209598,near_miss,8,the float argument stays on the stack in the game
+29,00231bd4,FUN_00231bd4,near_miss,8,the order of the first stores
+29,00232114,FUN_00232114,skipped,,the table row holds two functions
+29,0023a450,FUN_0023a450,match,0,starts the player's action FUN_00239c2c with the animation for what is held; in src/game/unsorted/start_player_239c2c.cpp
+29,00302050,FUN_00302050,skipped,,"data and Thumb code, not a function the C can produce"
+29,00378078,SkelAnime_DrawOpaEx,near_miss,4,the stack argument is stored before the vector in the game
+29,0040c664,FUN_0040c664,near_miss,4,the entry's offset is loaded after the base in the game
+29,0046bc78,FUN_0046bc78,near_miss,4,the stack argument is stored before the vector in the game
+29,004727b4,FUN_004727b4,near_miss,2,the speed's store comes one instruction later in the game
+29,0049d98c,FUN_0049d98c,match,0,"the actor's destroy: frees its spheres, its second model and its skeleton; in src/game/unsorted/free_spheres_model_skeleton.cpp"
+29,00504a50,FUN_00504a50,match,0,"whether the capsule from the two points hits the sphere at +0x50, while it is on; in src/game/unsorted/capsule_hits_sphere.cpp"
+29,005b4bf8,FUN_005b4bf8,near_miss,9,the game keeps the member's address in a register for the inlined destructor
+29,005b517c,FUN_005b517c,match,0,destroys the frame's two parts; in src/game/unsorted/destroy_two_parts.cpp
+29,005d46d4,FUN_005d46d4,near_miss,7,the four values are stored with one stm in the game; best on RVCT 4.1
+29,005daa34,FUN_005daa34,match,0,pauses the player's voices once and sets its state to 4; in src/game/unsorted/pause_voices_state_4.cpp
+29,005daf7c,FUN_005daf7c,near_miss,12,the arguments are kept in other registers
+29,005ed1a4,FUN_005ed1a4,match,0,sets the text's size to 0x20000 or 0x30000 and passes it to its two parts; in src/game/unsorted/text_size_for_two_parts.cpp
+29,005f3808,FUN_005f3808,match,0,"shows the entry's widgets, or hides both; in src/game/unsorted/show_or_hide_entry_widgets.cpp"
+29,0060cdbc,FUN_0060cdbc,near_miss,2,two arguments are saved in the other order
+29,001084a8,FUN_001084a8,near_miss,7,the 64-bit value and the byte before it are written in the other order
+29,00124e60,FUN_00124e60,match,0,the constructor of the two screens' drawers; in src/game/unsorted/screen_drawers_ctor.cpp
+29,0012fb24,APT_CancelParameter_Locked,match,0,with RVCT 4.1 and --fpu=softvfp: cancels the applet's parameter with the applet lock held; in src/sdk/applet_cancel_parameter.cpp
+29,001369a0,FUN_001369a0,match,0,"sets the entry on both command lists, and returns the current one; in src/game/unsorted/set_entry_on_both_lists.cpp"
+29,0015193c,FUN_0015193c,match,0,"with RVCT 4.1 and --fpu=softvfp: grows the heap to a page boundary, and reports a failure; in src/sdk/grow_heap_pages.cpp"
+29,00155188,FUN_00155188,match,0,clears a voice's settings; in src/game/unsorted/clear_voice_settings.cpp
+29,001617f0,FUN_001617f0,match,0,"clears every entry of the list, then the draw flags; in src/game/unsorted/clear_entries_24.cpp"
+29,0017f804,FUN_0017f804,match,0,sets up the two entries from the table at 0x621646; in src/game/unsorted/two_entries_from_621646.cpp
+29,001c3c68,FUN_001c3c68,near_miss,14,the vector is copied two words and one in the game
+29,001e4518,FUN_001e4518,near_miss,6,the compare with the default comes after the stores in the game
+29,0021463c,FUN_0021463c,match,0,"eases the angle to 0 by a tenth of itself, between 400 and 4000; in src/game/unsorted/ease_angle_to_zero.cpp"
+29,00223534,FUN_00223534,near_miss,7,the game keeps the function that adds the record inlined
+29,00247c24,FUN_00247c24,match,0,draws limb 0's model at the actor's matrix; in src/game/unsorted/draw_at_limb_0.cpp
+29,0024c920,FUN_0024c920,match,0,shrinks a spark until its timer runs out; in src/game/unsorted/shrink_spark.cpp
+29,003330dc,FUN_003330dc,near_miss,5,the brightness is in another register
+29,003bda1c,FUN_003bda1c,match,0,"starts the talk when the player is close, and waits for it; in src/game/unsorted/start_talk_46d4f8.cpp"
+29,005a0700,FUN_005a0700,near_miss,11,table row: the row starts with a short function of its own (0x5A0700 to 0x5A070C)
+29,005d5a8c,FUN_005d5a8c,match,0,whether a voice of the given priority may start; in src/game/unsorted/voice_may_start.cpp
+29,005d620c,FUN_005d620c,near_miss,6,the counters are in other registers; best on RVCT 4.1
+29,005e2fb8,FUN_005e2fb8,match,0,"the shared zero position, by a constructor; in src/game/unsorted/shared_zero_position.cpp"
+29,005f16f4,FUN_005f16f4,match,0,moves to the nearest earlier entry that is shown; in src/game/unsorted/previous_shown_entry.cpp
+29,005f9df4,FUN_005f9df4,near_miss,5,the order of the zero stores; best on RVCT 4.1
+29,001008cc,FUN_001008cc,skipped,,not ARM code
+29,001162b4,FUN_001162b4,match,0,frees the three buffers that are done; in src/game/unsorted/free_finished_buffers.cpp
+29,00126dd4,FUN_00126dd4,near_miss,11,the failure test and the copy of the two words
+29,0012dac0,FUN_0012dac0,match,0,"with RVCT 4.1 and --fpu=softvfp: ends a use of cfg:s, and closes its session with the last one; in src/sdk/cfg.cpp"
+29,001379b4,FUN_001379b4,match,0,with RVCT 4.1 and --fpu=softvfp: returns the block after the header's words to its heap; in src/sdk/end_command_list_request.cpp
+29,0014fa88,FUN_0014fa88,near_miss,9,the new object is kept in another register
+29,00157860,FUN_00157860,near_miss,14,the game copies the four words with two float loads and two integer loads
+29,001623c4,FUN_001623c4,match,0,with RVCT 4.1 and --fpu=softvfp: finds the smallest entry whose range holds the address; in src/sdk/find_containing_heap.cpp
+29,00162b40,FUN_00162b40,near_miss,6,the slot's address is written back in the game
+29,00179b44,FUN_00179b44,near_miss,6,the game tests the mask at the end of the loop
+29,00180248,FUN_00180248,near_miss,8,the answer and the arguments are in other registers
+29,001802fc,FUN_001802fc,near_miss,8,the answer and the arguments are in other registers
+29,00180354,FUN_00180354,near_miss,8,the answer and the arguments are in other registers
+29,00192ebc,FUN_00192ebc,near_miss,11,64-bit arithmetic: the order of the multiplies; best on RVCT 4.1
+29,00193008,FUN_00193008,near_miss,3,"the game branches past the second test, the C makes it conditional"
+29,00194fd0,FUN_00194fd0,near_miss,7,the object and the counter are in each other's registers
+29,00197774,FUN_00197774,match,0,registers the four message handlers; in src/game/unsorted/register_four_handlers.cpp
+29,001da174,FUN_001da174,near_miss,9,the object and the counter are in each other's registers
+29,0023fe44,FUN_0023fe44,match,0,"returns the player to standing, and keeps the angle; in src/game/unsorted/player_back_to_standing.cpp"
+29,0023ffec,FUN_0023ffec,match,0,"hides, unless the player is near; in src/game/unsorted/player_back_unless_near.cpp"
+29,0039d40c,FUN_0039d40c,near_miss,2,two loads of the last call's arguments are in the other order
+29,003dada4,FUN_003dada4,match,0,starts the horse's stopping animation; in src/game/unsorted/start_horse_stop_anim.cpp
+29,004439cc,FUN_004439cc,match,0,starts the warp's cutscene when it is next in the queue; in src/game/unsorted/start_warp_cutscene.cpp
+29,004cf998,FUN_004cf998,near_miss,4,the count and the offset are in each other's registers
+29,004ebebc,FUN_004ebebc,match,0,tells the actor whether the player wears mask 15; in src/game/unsorted/wears_mask_15.cpp
+29,005095e4,FUN_005095e4,near_miss,2,a repeated move of the actor before two calls
+29,00512a84,FUN_00512a84,near_miss,8,the arguments of the call are set in another order
+29,005a9500,FUN_005a9500,near_miss,7,the arguments are kept in other registers; best on RVCT 4.1
+29,005a9558,FUN_005a9558,near_miss,7,the arguments are kept in other registers; best on RVCT 4.1
+29,0060b6d8,FUN_0060b6d8,near_miss,8,the answer and the arguments are in other registers
+29,0060b730,FUN_0060b730,near_miss,8,the answer and the arguments are in other registers
+29,0060b788,FUN_0060b788,near_miss,8,the answer and the arguments are in other registers
+29,0060b7e0,FUN_0060b7e0,near_miss,8,the answer and the arguments are in other registers
+29,001099d8,FUN_001099d8,near_miss,15,the command words are copied through float registers in the game
+29,00116258,FUN_00116258,near_miss,2,the game returns after a removed last call
+29,00120e14,FUN_00120e14,match,0,a 64-bit position; in src/game/unsorted/call_with_position_64.cpp
+29,0012db28,FUN_0012db28,match,0,"with RVCT 4.1 and --fpu=softvfp: ends a use of cfg:i, and closes its session with the last one; in src/sdk/cfg.cpp"
+29,0013c7c0,FUN_0013c7c0,match,0,closes a session of a configuration service; in src/sdk/cfg_close_session.cpp

@@ -21,6 +21,7 @@ typedef struct AppletState {
 extern AppletState D_006A3DD8;
 
 SdkResult APT_PreloadLibraryApplet(u32 appId);
+SdkResult APT_CancelParameter(u32 checkSender, u32 sender, u32 checkReceiver, u32 receiver, s8* canceled);
 SdkResult APT_PrepareToStartLibraryApplet(u32 appId);
 SdkResult APT_PrepareToStartSystemApplet(u32 appId);
 SdkResult APT_PrepareToJumpToHomeMenu(void);

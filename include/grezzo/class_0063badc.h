@@ -8,10 +8,11 @@
 #include "grezzo/class_0063ba7c.h"
 
 struct Unk63BADC {
-    Unk63BADC();             // 0x166CF0
-    virtual void vfunc_00(); // [0] 0x1406CC
-    virtual void vfunc_04(); // [1] 0x1562F0
-    virtual void vfunc_08(); // [2] 0x6106E4
+    Unk63BADC();                                  // 0x166CF0
+    Unk63BADC(void* data, u32 unk50, bool unk54); // Texture_InitFromCtxb, 0x124D6C
+    virtual void vfunc_00();                      // [0] 0x1406CC
+    virtual void vfunc_04();                      // [1] 0x1562F0
+    virtual void vfunc_08();                      // [2] 0x6106E4
 
     /* 0x04 */ u32 header[0x12]; // the ctxb file's header
     /* 0x4C */ u32 unk_4C;

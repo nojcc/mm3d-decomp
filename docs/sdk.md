@@ -456,6 +456,7 @@ For these Azahar has only the number and the name, so they are candidates and ke
 | Address | What it does |
 |---|---|
 | `0x13F6F4`, `0x13F74C` | take the APT lock (the mutex at `0x6A453C`) and open its session; close the session and release the lock |
+| `0x12DAC0`, `0x12DB28`, `0x13C7C0` | end a use of `cfg:s` and of `cfg:i`, closing the session with the last one; close one of these sessions |
 | `0x13CAF0`, `0x192E1C` | report a failed result to `err:f`; the first ignores results of levels 1 and 7 |
 | `0x14867C`, `0x1299A4` | the start and size of a video memory bank |
 | `0x136B5C` | empties the bound GPU command list |

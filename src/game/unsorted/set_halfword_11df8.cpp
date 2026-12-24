@@ -10,10 +10,8 @@ typedef struct Unk4C2298 {
 
 extern "C" {
 
-void FUN_0022c284(void* a, Unk4C2298* b, s32 c); // 0x22C284
-
-void FUN_004c2298(void* a, Unk4C2298* b) {
-    FUN_0022c284(a, b, 0x219);
+void FUN_004c2298(PlayState* a, Unk4C2298* b) {
+    FUN_0022c284(a, (Player*)b, 0x219);
     b->unk_11DF8 = 0x8000;
 }
 }
