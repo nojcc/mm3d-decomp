@@ -2,6 +2,7 @@
 /* FUN_0017aeac (0x17AEAC): when FUN_001c12b0 allows it, stores a value at +2 and passes it to FUN_0017b07c with
  * D_007C1754. Written from the game's code. */
 #include "global.h"
+#include "unk_voices.h"
 
 struct Unk17AEAC {
     void Set(s32 value) {

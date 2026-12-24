@@ -317,7 +317,6 @@ extern struct AnimationInfo D_00683330[];      // 0x00683330 (FUN_002e7fa8)
 extern u16 D_006A3A1E;                         // 0x006A3A1E (FUN_005e6638 sets it)
 extern u32 D_006A3A88;                         // 0x006A3A88 (FUN_001262e0)
 extern void* D_006A3A84;                       // 0x006A3A84 (FUN_005e29d8)
-extern char D_007C1754;                        // 0x007C1754 (FUN_0017aeac)
 extern u8 D_006A0140;                          // 0x006A0140: a letterbox size (FUN_00619704)
 extern SceneCutsceneInfo sSceneCutsceneInfo;   // 0x00687B8C
 extern CutsceneManager sCutsceneMgr;           // 0x00687C14

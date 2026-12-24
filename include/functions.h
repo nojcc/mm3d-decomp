@@ -1508,7 +1508,14 @@ void FUN_00415f8c(struct Unk4C4D64* self, struct PlayState* play); // 0x415F8C: 
 void FUN_0024c368(struct Unk4DA8CC* self, struct PlayState* play); // 0x24C368: the action FUN_004da8cc sets
 void FUN_005681fc(struct Unk56D150* self, struct PlayState* play); // 0x5681FC: FUN_0056d150's next action
 s32 FUN_0060d2ec(s32* arg0, s32 arg1);                             // 0x60D2EC
-void FUN_0017a82c(char* arg);                                      // 0x17A82C
+void FUN_0016209c(OsLightEvent* event);                            // 0x16209C: clears it
+void FUN_0017a7f8(OsLightEvent* event, bool sticky);               // 0x17A7F8: sets it up, cleared
+void FUN_0017a82c(OsLightEvent* event);                            // 0x17A82C: waits for it
+void FUN_0017a900(OsLightEvent* event);                            // 0x17A900: signals it
+void FUN_00140804(OsCriticalSection* cs);                          // 0x140804: FUN_00192c40
+u32 FUN_001246b8(void);                                            // 0x1246B8
+s32 FUN_0012384c(void);                                            // 0x12384C
+void FUN_00124784(void* arg);                                      // 0x124784
 void FUN_00192bdc(void* arg);                                      // 0x192BDC
 #ifdef __cplusplus
 }

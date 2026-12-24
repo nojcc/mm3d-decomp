@@ -24,8 +24,9 @@ struct Unk1D6F7C {
     virtual void vfunc_08(void* p); // FUN_001159dc calls it
 
     /* 0x004 */ char unk_004[0xD0];
-    /* 0x0D4 */ u32 unk_D4; // FUN_00616ab0 passes its address to FUN_00140804
-    /* 0x0D8 */ char unk_0D8[0x18];
+    /* 0x0D4 */ OsCriticalSection unk_D4;
+    /* 0x0E0 */ OsLightEvent unk_E0;
+    /* 0x0E8 */ char unk_0E8[0x8];
     /* 0x0F0 */ Unk137CF8 list; // FUN_00156568 pushes onto it
     /* 0x110 */ char unk_110[0x80];
     /* 0x190 */ u32 unk_190; // copied into each new Unk63BA7C's unk_30

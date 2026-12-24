@@ -5,8 +5,6 @@
 
 extern "C" {
 
-void FUN_00140804(u32* p); // 0x140804
-
 void FUN_00616ab0(void) {
     Unk1D6F7C* p = FUN_001d6f7c();
 

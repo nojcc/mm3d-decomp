@@ -3,15 +3,10 @@
  * Written from the game's code. */
 #include "sdk/sound.h"
 
-typedef struct Unk193494 {
-    /* 0x0 */ char unk_0[0x26];
-    /* 0x26 */ u8 unk_26;
-} Unk193494;
-
 extern "C" {
 
-void FUN_00193494(Unk193494* self, u8 value) {
-    self->unk_26 = value;
-    FUN_00162ee4(&D_007C92B8, value);
+void FUN_00193494(Unk19347C* self, u8 mode) {
+    self->unk_26 = mode;
+    FUN_00162ee4(&D_007C92B8, mode);
 }
 }

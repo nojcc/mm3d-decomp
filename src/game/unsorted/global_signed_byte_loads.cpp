@@ -10,7 +10,6 @@ extern "C" {
 
 extern char D_0068D540;
 extern char D_006A3DF8;
-extern char D_006A405C;
 extern char D_006A40A8;
 extern char D_006B0818;
 extern char D_006B083C;
@@ -89,10 +88,6 @@ s32 FUN_001c12b0(void) {
 
 s32 FUN_001ceff4(void) {
     return *(s8*)((char*)&sKankyoData + 12);
-}
-
-s32 FUN_001d9918(void) {
-    return *(s8*)(&D_006A405C + 4);
 }
 
 s32 FUN_004645f8(void) {

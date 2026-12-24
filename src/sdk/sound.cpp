@@ -3,6 +3,7 @@
  * so the name is a placeholder. Written from the game's code. */
 #include "sdk/sound.h"
 #include "grezzo/os_scoped_lock.h"
+#include "unk_voices.h"
 
 #define SOUND_SAMPLES 160 // in each channel of a mix
 

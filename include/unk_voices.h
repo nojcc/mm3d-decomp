@@ -46,14 +46,22 @@ typedef struct UnkVoices {
     /* 0x10A0 */ UnkVoiceMain* main[4];
     /* 0x10B0 */ UnkVoiceData* data[2][24];
     /* 0x1170 */ UnkVoiceStatus* status[2][24];
-    /* 0x1230 */ char unk_1230[0xEA];
+    /* 0x1230 */ char unk_1230[0xC0];
+    /* 0x12F0 */ s32* unk_12F0[2][2]; // the samples of each channel, by statusIndex
+    /* 0x1300 */ char unk_1300[0x1A];
     /* 0x131A */ u16 dataIndex;
     /* 0x131C */ u16 statusIndex;
     /* 0x131E */ u16 mainIndex;
 } UnkVoices;
 
 extern "C" {
-bool FUN_0017b108(UnkVoices* self, u16 value); // 0x17B108
+extern UnkVoices D_007C1754;
+
+void FUN_0016332c(UnkVoices* self, bool arg1);       // 0x16332C
+bool FUN_0017b108(UnkVoices* self, u16 value);       // 0x17B108
+void FUN_001d0760(UnkVoices* self);                  // 0x1D0760
+bool FUN_001d0868(UnkVoices* self, s64 nanoseconds); // 0x1D0868: waits for a frame, for that long at most
+void FUN_001d08f0(UnkVoices* self);                  // 0x1D08F0: waits for a frame
 }
 
 #endif

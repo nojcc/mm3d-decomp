@@ -17,7 +17,7 @@ s32 FUN_00124df0(Unk124DF0* self) {
     if (FUN_0012f8f4() && FUN_0012da10(self)) {
         FUN_0013d300();
         FUN_0012f814(1);
-        FUN_0017a82c(self->unk_0C);
+        FUN_0017a82c(&self->unk_0C);
         FUN_00192c40(&self->lock);
         FUN_001320a0(self->unk_14);
         if (self->unk_18 != NULL) {

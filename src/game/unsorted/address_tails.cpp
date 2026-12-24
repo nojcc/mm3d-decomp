@@ -7,12 +7,10 @@
 extern "C" {
 
 extern char D_006A4080;
-extern char D_006A4528;
-extern char D_007C1754;
+extern OsLightEvent D_006A4528;
 extern char D_007C8F24;
 
 uint32_t FUN_0017adec(char* self);
-void FUN_0016209c(char* arg);
 void FUN_0017adcc(char* arg);
 void FUN_005cfdf0(char* arg);
 
@@ -41,7 +39,7 @@ void FUN_00162984(void) {
 }
 
 void FUN_00162ee4(void* arg0, u16 value) {
-    FUN_0017b108((UnkVoices*)&D_007C1754, value);
+    FUN_0017b108(&D_007C1754, value);
 }
 
 void FUN_00162ef0(void) {

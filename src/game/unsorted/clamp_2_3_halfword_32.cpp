@@ -2,10 +2,10 @@
 /* FUN_00162ec0 (0x162EC0): stores its second argument, clamped to 2 to 3, in the halfword at +0x32 and hands it to
  * FUN_0017b0c4 with D_007C1754. Written from the game's code. */
 #include "sdk/sound.h"
+#include "unk_voices.h"
 
 extern "C" {
 
-extern char D_007C1754;
 void FUN_0017b0c4(void* p, s32 value); // 0x17B0C4
 
 void FUN_00162ec0(Unk162EC0* self, s32 value) {

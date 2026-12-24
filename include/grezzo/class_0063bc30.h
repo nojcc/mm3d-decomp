@@ -14,7 +14,7 @@ struct Unk124DF0Obj {
 // A thread with its lock and event, which FUN_00124df0 ends.
 struct Unk124DF0 {
     /* 0x00 */ OsCriticalSection lock;
-    /* 0x0C */ char unk_0C[0x8];
+    /* 0x0C */ OsLightEvent unk_0C;
     /* 0x14 */ void* unk_14;
     /* 0x18 */ Unk124DF0Obj* unk_18;
 }; // size = 0x1C
@@ -34,8 +34,10 @@ struct Unk63BC30 {
 };
 
 extern "C" {
-s8 FUN_0061c08c(void);             // 0x61C08C
-s32 FUN_00124df0(Unk124DF0* self); // 0x124DF0
+s8 FUN_0061c08c(void);              // 0x61C08C
+void FUN_00124dc0(Unk124DF0* self); // 0x124DC0: signals the event
+s32 FUN_00124dc8(Unk124DF0* self);  // 0x124DC8
+s32 FUN_00124df0(Unk124DF0* self);  // 0x124DF0
 }
 
 #endif

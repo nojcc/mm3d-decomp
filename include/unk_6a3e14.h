@@ -29,6 +29,9 @@ extern "C" {
 
 extern Unk6A3E14 D_006A3E14;
 
+void FUN_00123770(Unk6A3E14Func func, void* arg); // 0x123770
+void FUN_00123838(Unk6A3E14Func func, void* arg); // 0x123838
+
 #ifdef __cplusplus
 }
 #endif

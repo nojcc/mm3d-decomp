@@ -1,14 +1,14 @@
 /* armcc 5.04 b82 matched TU. */
 /* Wrappers that add a constant to the first argument and tail-call. No assert string names the file. */
 #include "global.h"
+#include "grezzo/class_0063bc30.h"
 
 extern "C" {
 
-void FUN_0017a900(char* arg);
 void FUN_005a9430(char* arg);
 
-void FUN_00124dc0(char* self) {
-    FUN_0017a900(self + 12);
+void FUN_00124dc0(Unk124DF0* self) {
+    FUN_0017a900(&self->unk_0C);
 }
 
 void FUN_00155d7c(char* self) {
@@ -16,7 +16,7 @@ void FUN_00155d7c(char* self) {
 }
 
 void FUN_001cc85c(void* self) {
-    FUN_0017a900((char*)self + 4);
+    FUN_0017a900((OsLightEvent*)((char*)self + 4));
 }
 
 void FUN_002d9370(char* self) {

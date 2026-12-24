@@ -28,10 +28,13 @@ struct Unk19347CEntry {
 
 // The object at 0x7C1704: the two effects the mixes pass through, by their index.
 struct Unk19347C {
-    /* 0x00 */ char unk_00[0x14];
+    /* 0x00 */ u8 unk_00;
+    /* 0x01 */ char unk_01[0x13];
     /* 0x14 */ SoundMixFunc unk_14[2];
     /* 0x1C */ void* unk_1C[2];
-    /* 0x24 */ char unk_24[0x10];
+    /* 0x24 */ char unk_24[0x2];
+    /* 0x26 */ u8 unk_26; // the output mode
+    /* 0x27 */ char unk_27[0xD];
     /* 0x34 */ Unk19347CEntry unk_34[2];
     /* 0x44 */ OsCriticalSection lock;
 };
@@ -41,9 +44,11 @@ extern Unk162EC0 D_007C92B8;
 extern Unk19347C D_007C1704;
 
 void FUN_0019347c(Unk19347C* self, s32 i, SoundMixFunc func, void* arg); // 0x19347C
+void FUN_00193494(Unk19347C* self, u8 mode);                             // 0x193494
 void FUN_001b470c(void* self, s32 i, s32 on);                            // 0x1B470C
 void FUN_001c18fc(Unk162EC0* self, s32 i, SoundMixFunc func, void* arg); // 0x1C18FC
 void FUN_001cb900(Unk19347C* self, s32 i);                               // 0x1CB900
+void FUN_001d0344(Unk19347C* self, s32 i, s32* samples);                 // 0x1D0344
 bool FUN_001d0360(Unk19347C* self, s32 i, Unk1D6628* effect);            // 0x1D0360
 bool FUN_001d0404(Unk19347C* self, s32 i, Unk1D6780* effect);            // 0x1D0404
 void FUN_001d63bc(Unk19347C* self, s32 i, s32* samples);                 // 0x1D63BC
