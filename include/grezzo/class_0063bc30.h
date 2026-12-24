@@ -5,6 +5,20 @@
 
 #include "global.h"
 
+struct Unk124DF0Obj {
+    virtual void vfunc_00();
+    virtual void vfunc_04();
+    virtual void vfunc_08();
+};
+
+// A thread with its lock and event, which FUN_00124df0 ends.
+struct Unk124DF0 {
+    /* 0x00 */ OsCriticalSection lock;
+    /* 0x0C */ char unk_0C[0x8];
+    /* 0x14 */ void* unk_14;
+    /* 0x18 */ Unk124DF0Obj* unk_18;
+}; // size = 0x1C
+
 struct Unk63BC30 {
     virtual void vfunc_00(); // [0] 0x5E56B8
     virtual void vfunc_04(); // [1] 0x5E6B68
@@ -16,12 +30,12 @@ struct Unk63BC30 {
     /* 0x0C5 */ s8 state; // FUN_0061c08c's last result
     /* 0x0C6 */ s8 timer;
     /* 0x0C7 */ char unk_C7[0xD];
-    /* 0x0D4 */ char unk_D4[0x1C]; // an object that starts with an OsCriticalSection (FUN_00124df0 leaves it)
+    /* 0x0D4 */ Unk124DF0 unk_D4;
 };
 
 extern "C" {
-s8 FUN_0061c08c(void);       // 0x61C08C
-s32 FUN_00124df0(void* obj); // 0x124DF0
+s8 FUN_0061c08c(void);             // 0x61C08C
+s32 FUN_00124df0(Unk124DF0* self); // 0x124DF0
 }
 
 #endif

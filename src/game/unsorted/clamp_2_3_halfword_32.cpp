@@ -1,12 +1,7 @@
 /* armcc 5.04 b82 matched TU. */
 /* FUN_00162ec0 (0x162EC0): stores its second argument, clamped to 2 to 3, in the halfword at +0x32 and hands it to
  * FUN_0017b0c4 with D_007C1754. Written from the game's code. */
-#include "global.h"
-
-typedef struct Unk162EC0 {
-    /* 0x0 */ char unk_0[0x32];
-    /* 0x32 */ s16 unk_32;
-} Unk162EC0;
+#include "sdk/sound.h"
 
 extern "C" {
 

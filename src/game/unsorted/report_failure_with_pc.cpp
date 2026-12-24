@@ -24,9 +24,9 @@ void APT_NotifyToWait_Locked(void) {
     FUN_0013f74c();
 }
 
-void APT_ReplySleepQuery_Locked(void* arg0) {
+void APT_ReplySleepQuery_Locked(s32 reply) {
     FUN_0013f6f4();
-    FatalIfFailed(APT_ReplySleepQuery(FUN_0013f458(), arg0), __current_pc());
+    FatalIfFailed(APT_ReplySleepQuery(FUN_0013f458(), reply), __current_pc());
     FUN_0013f74c();
 }
 

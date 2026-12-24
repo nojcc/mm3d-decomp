@@ -1045,17 +1045,18 @@ void FUN_001421c8(void* self);             // 0x1421C8: not read yet
 void FUN_001486cc(u32 amount);             // 0x1486CC: adds to a global
 void FUN_00151b44(struct Unk5C718C* self); // 0x151B44: not read yet
 void FUN_00160b9c(struct Unk160B9C* self, struct Unk160B9CDst* dst); // 0x160B9C: allocates dst's buffer
-void FUN_0016239c(struct Unk16239C* self);                      // 0x16239C: releases and clears the pointer at +0x18
-void FUN_00162ec0(struct Unk162EC0* self, s32 value);           // 0x162EC0: stores value, kept to 2 or 3
-void FUN_00162ee4(void* arg0, u16 value);                       // 0x162EE4: does not read arg0
-s32 FUN_0016a3f8(struct Unk16A3F8* self);                       // 0x16A3F8: the word found for the key at +0x14, or -1
-void FUN_0017e218(struct Unk17E218* self);                      // 0x17E218: clears two bytes
-void FUN_0019347c(struct Unk19347C* self, s32 i, u32 a, u32 b); // 0x19347C: stores a pair of words
-void FUN_00193e10(char* self, void* arg1);        // 0x193E10: clears the word at +0x18; does not read arg1
-u32 FUN_001c6798(struct Unk1C6798* self);         // 0x1C6798: the word found for the key at +0x4, or 0
-void FUN_001cb960(struct Unk19347C* self, s32 i); // 0x1CB960: clears a pair of words
-struct Unk1D6F7C* FUN_001d6f7c(void);             // 0x1D6F7C: D_006A3A48.unk_04
-s32 FUN_001d9984(struct Unk1D9984* self);         // 0x1D9984: a halfword of the current slot, or -1
+void FUN_0016239c(struct Unk16239C* self);            // 0x16239C: releases and clears the pointer at +0x18
+void FUN_00162ec0(struct Unk162EC0* self, s32 value); // 0x162EC0: stores value, kept to 2 or 3
+void FUN_00162ee4(void* arg0, u16 value);             // 0x162EE4: does not read arg0
+s32 FUN_0016a3f8(struct Unk16A3F8* self);             // 0x16A3F8: the word found for the key at +0x14, or -1
+void FUN_0017e218(struct Unk17E218* self);            // 0x17E218: clears two bytes
+void FUN_00193e10(char* self, void* arg1);            // 0x193E10: clears the word at +0x18; does not read arg1
+u32 FUN_001c6798(struct Unk1C6798* self);             // 0x1C6798: the word found for the key at +0x4, or 0
+void FUN_001cb960(struct Unk19347C* self, s32 i);     // 0x1CB960: clears a pair of words
+void FUN_001081d4(void);                              // 0x1081D4: probably libctru's __sync_init
+void FUN_00154fac(void** list, u8* link);             // 0x154FAC: takes the link off the list
+struct Unk1D6F7C* FUN_001d6f7c(void);                 // 0x1D6F7C: D_006A3A48.unk_04
+s32 FUN_001d9984(struct Unk1D9984* self);             // 0x1D9984: a halfword of the current slot, or -1
 void FUN_00237624(struct PlayState* play, Vec3f* pos, u32 arg2); // 0x237624: not read yet
 void FUN_00237958(struct PlayState* play, Vec3f* pos, u32 arg2); // 0x237958: not read yet
 void FUN_00370a8c(SkelAnime* skelAnime, struct PlayState* play); // 0x370A8C: does not read play
@@ -1415,7 +1416,7 @@ s32 Y2RU_SetBlockAlignment();
 s32 Y2RU_SetInputLineWidth();
 s32 Y2RU_GetTransferEndEvent(u32* out);
 s32 Y2RU_SetStandardCoefficient();
-s32 Y2RU_SetTransferEndInterrupt();
+s32 Y2RU_SetTransferEndInterrupt(bool enable);
 s32 Y2RU_SetAlpha();
 void FUN_0013caf0(s32 result, u32 pc);
 void FUN_00192e1c(s32 result, u32 pc); // 0x192E1C: a fatal error report, through 0x121BFC
@@ -1423,7 +1424,7 @@ void FUN_0013f6f4(void);
 u32 FUN_0013f458(void);
 void FUN_0013f74c(void);
 s32 APT_ReplySleepNotificationComplete(u32);
-s32 APT_ReplySleepQuery(u32, void*);
+s32 APT_ReplySleepQuery(u32 appId, s32 reply);
 s32 APT_NotifyToWait(u32);
 s32 APT_IsRegistered(s32, s8* out);
 s8 APT_IsRegistered_Locked(s32 arg0);

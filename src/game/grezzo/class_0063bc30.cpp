@@ -15,5 +15,5 @@ void Unk63BC30::vfunc_0C() {
 }
 
 s32 Unk63BC30::vfunc_10() {
-    return FUN_00124df0(unk_D4);
+    return FUN_00124df0(&unk_D4);
 }

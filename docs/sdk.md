@@ -489,6 +489,13 @@ For these Azahar has only the number and the name, so they are candidates and ke
 | `0x1D9860`, `0x1D67C0` | free a sound voice: stop it and unlink it from the list in priority order; the same on the list at `0x7C2D58` |
 | `0x1DE188` | sets a sound voice's priority (0 to 0x7FFF) and moves it in that list |
 | `0x1D0344` | passes mixed sound to the callback of one effect bus (`0x1D649C`), when its flag is set |
+| `0x1C18FC`, `0x1D649C` | set the callback of one of two mixes, or turn it off for NULL; pass the mix's four channels of 160 samples to it |
+| `0x1D0360`, `0x1D0404`, `0x1CB900` | put an effect of the first or second kind on a mix, removing the ones there; remove both |
+| `0x1D63BC` | passes a mix's four channels to its effect |
+| `0x114338`, `0x1143B0` | bit 0 of byte 1, and byte 2, of configuration block `0x130000`; 0 when bit 0 of the shared page's byte at `0x1FF80014` is set |
+| `0x148A14` | waits while the byte at `0x7B2711` is set, and calls a function if that takes longer than a limit in system ticks |
+| `0x12F814`, `0x13F3C4` | answer a sleep query; clear the flag at `0x6A3E14`, and answer with 0 when asked to |
+| `0x19410C`, `0x140600` | take or look at the first entry of one of three queues; call `0x1561F0` under a lock |
 
 The graphics library's own functions reach the GPU only through these lists. libctru has no counterpart to compare
 them with.

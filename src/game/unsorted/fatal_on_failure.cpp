@@ -124,8 +124,8 @@ void FUN_001637d8(void) {
     }
 }
 
-void FUN_001637f4(void) {
-    if (Result(Y2RU_SetTransferEndInterrupt()).IsFailure()) {
+void FUN_001637f4(bool enable) {
+    if (Result(Y2RU_SetTransferEndInterrupt(enable)).IsFailure()) {
         FUN_001622ec();
     }
 }

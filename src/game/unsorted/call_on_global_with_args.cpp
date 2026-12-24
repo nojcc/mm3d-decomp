@@ -5,6 +5,7 @@
  * FUN_001d60d0 (0x1D60D0): calls FUN_001d96d0 on D_007C2D58 with its three arguments. FUN_00105afc (0x105AFC): calls
  * FUN_00108328 on D_007B2D30 with the word at +8 of D_0062BCA4. Written from the game's code. */
 #include "global.h"
+#include "sdk/sound.h"
 
 typedef struct Unk105AFCGlobal {
     /* 0x0 */ char unk_0[0x8];
@@ -20,24 +21,16 @@ void FUN_00111078(u32 a, u32 b) {
     FUN_0011f3ec(&D_007B1558, a, b);
 }
 
-extern char D_007C1704;
-void FUN_001d0360(void* self, void* a, void* b); // 0x1D0360
-
-void FUN_001cbb0c(void* a, void* b) {
-    FUN_001d0360(&D_007C1704, a, b);
+void FUN_001cbb0c(s32 i, Unk1D6628* effect) {
+    FUN_001d0360(&D_007C1704, i, effect);
 }
 
-extern char D_007C1704;
-void FUN_001d0404(void* self, void* a, void* b); // 0x1D0404
-
-void FUN_001cbb20(void* a, void* b) {
-    FUN_001d0404(&D_007C1704, a, b);
+void FUN_001cbb20(s32 i, Unk1D6780* effect) {
+    FUN_001d0404(&D_007C1704, i, effect);
 }
 
-extern char D_007C1704;
-
-void FUN_001938f0(s32 i, u32 a, u32 b) {
-    FUN_0019347c((struct Unk19347C*)&D_007C1704, i, a, b);
+void FUN_001938f0(s32 i, SoundMixFunc func, void* arg) {
+    FUN_0019347c(&D_007C1704, i, func, arg);
 }
 
 extern char D_007C2D58;

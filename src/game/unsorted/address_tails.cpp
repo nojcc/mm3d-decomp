@@ -1,16 +1,15 @@
 /* armcc 5.04 b82 matched TU. */
 /* Loads an address and tail-calls. No assert string names the file. */
 #include "global.h"
+#include "sdk/sound.h"
 #include "unk_voices.h"
 
 extern "C" {
 
 extern char D_006A4080;
 extern char D_006A4528;
-extern char D_007C1704;
 extern char D_007C1754;
 extern char D_007C8F24;
-extern char D_007C92B8;
 
 uint32_t FUN_0017adec(char* self);
 void FUN_0016209c(char* arg);
@@ -22,7 +21,7 @@ void FUN_001514c4(void) {
 }
 
 void FUN_00151f50(void* address, s32 value) {
-    FUN_00162ec0((struct Unk162EC0*)&D_007C92B8, value);
+    FUN_00162ec0(&D_007C92B8, value);
 }
 
 void FUN_00154560(void) {
@@ -38,7 +37,7 @@ void FUN_001547d4(void) {
 }
 
 void FUN_00162984(void) {
-    FUN_0017adcc(&D_007C1704);
+    FUN_0017adcc((char*)&D_007C1704);
 }
 
 void FUN_00162ee4(void* arg0, u16 value) {
@@ -46,7 +45,7 @@ void FUN_00162ee4(void* arg0, u16 value) {
 }
 
 void FUN_00162ef0(void) {
-    FUN_0017adec(&D_007C1704);
+    FUN_0017adec((char*)&D_007C1704);
 }
 
 void FUN_005d0e28(void) {

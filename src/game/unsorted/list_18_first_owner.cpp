@@ -11,8 +11,6 @@ typedef struct Unk5D1148 {
 
 extern "C" {
 
-void FUN_00154fac(void** list, u8* link); // 0x154FAC
-
 void* FUN_005d1148(Unk5D1148* self) {
     void* owner;
 

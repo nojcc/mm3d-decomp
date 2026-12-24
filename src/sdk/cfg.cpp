@@ -1,5 +1,6 @@
 /* RVCT 4.1 b1049 matched TU. */
-/* Opens the configuration services, cfg:u, cfg:i and cfg:s, and counts the users of each (docs/sdk.md). No assert
+/* Opens the configuration services, cfg:u, cfg:i and cfg:s, and counts the users of each; reads two bytes of one
+ * configuration block (docs/sdk.md). No assert
  * string names the file, so the name is a placeholder. Written from the game's code. */
 #include "global.h"
 #include "sdk/error.h"
@@ -39,7 +40,22 @@ static inline SdkResult OpenService(u32* session, const char* name) {
     return 0xD8A103F9;
 }
 
+// Four bytes of block 0x130000.
+typedef struct CfgBlock130000 {
+    /* 0x0 */ u8 unk_0;
+    /* 0x1 */ u8 unk_1;
+    /* 0x2 */ u8 unk_2;
+    /* 0x3 */ u8 unk_3;
+} CfgBlock130000; // size 0x4
+
+static inline SdkResult ReadBlock130000(CfgBlock130000* block) {
+    return CFGU_GetConfigInfoBlk2(block, sizeof(CfgBlock130000), 0x130000);
+}
+
 extern "C" {
+
+SdkResult FUN_00121b24(u8* out); // 0x121B24
+void FUN_00121a8c(u8 value);     // 0x121A8C
 
 SdkResult cfguInit(void) {
     if (D_006A4554.count == 0) {
@@ -80,5 +96,38 @@ SdkResult FUN_0012dc04(void) {
     }
     D_006B0950++;
     return 0;
+}
+
+u8 FUN_00114338(void) {
+    if (*(u8*)0x1FF80014 & 1) {
+        return 0;
+    }
+    CfgBlock130000 block;
+    u8 previous;
+    SdkResult result(FUN_00121b24(&previous));
+    if (result.IsFailure()) {
+        Sdk_ThrowIfFailed(result, __current_pc());
+    }
+    Sdk_ThrowIfFailed(ReadBlock130000(&block), __current_pc());
+    FUN_00121a8c(previous);
+    if (block.unk_1 & 1) {
+        return 1;
+    }
+    return 0;
+}
+
+u8 FUN_001143b0(void) {
+    if (*(u8*)0x1FF80014 & 1) {
+        return 0;
+    }
+    CfgBlock130000 block;
+    u8 previous;
+    SdkResult result(FUN_00121b24(&previous));
+    if (result.IsFailure()) {
+        Sdk_ThrowIfFailed(result, __current_pc());
+    }
+    Sdk_ThrowIfFailed(ReadBlock130000(&block), __current_pc());
+    FUN_00121a8c(previous);
+    return block.unk_2;
 }
 }

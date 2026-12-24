@@ -2,7 +2,7 @@
 /* The resets of the two objects FUN_001cb900 clears (include/grezzo/unk_1d6628.h). Written from the game's code; no
  * assert string names the file. */
 #include "global.h"
-#include "grezzo/unk_1d6628.h"
+#include "sdk/sound.h"
 
 extern "C" {
 

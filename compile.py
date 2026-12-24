@@ -248,7 +248,7 @@ def compile_cmd(src, obj, variant):
 # Incremental builds. Each object has a stamp beside it (<object>.stamp, JSON): the command that built it and the
 # SHA-1 of every file the compile read (the source and each header armcc's --depend lists). An object is rebuilt
 # when its stamp is missing, the command differs, or any of those files is gone or has other contents. Contents,
-# not times: git, the git-off rename and Docker's file sharing all move times without changing a byte.
+# not times: git and Docker's file sharing move times without changing a byte.
 _hashes = {}
 _hash_lock = threading.Lock()
 

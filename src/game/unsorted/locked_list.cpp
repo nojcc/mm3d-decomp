@@ -8,7 +8,7 @@
 extern "C" {
 
 void FUN_00162100(LockedList* list, LockedListNode* node) {
-    OsScopedLock lock(&list->lock);
+    OsScopedLockArg lock(&list->lock);
 
     if (node->next == node) {
         list->head = NULL;

@@ -35,11 +35,14 @@ SdkResult FUN_001246d8(bool cancel);            // 0x1246D8
 SdkResult FUN_001300d8(bool all, bool* closed); // 0x1300D8
 void FUN_0013f39c(s32 value);                   // 0x13F39C
 void FUN_0013f3c4(s32 value);                   // 0x13F3C4
-bool FUN_0013f3fc(void);                        // 0x13F3FC
-s32 FUN_0013f418(void);                         // 0x13F418
-void FUN_0013f67c(s32 enable);                  // 0x13F67C
-SdkResult FUN_005d07fc(u32 appId);              // 0x5D07FC
-SdkResult FUN_005d0b24(u32 appId);              // 0x5D0B24
+void FUN_0013f448(u8 value);                    // 0x13F448: sets the byte at 0x6A3DDB
+void FUN_0012f814(s32 reply);                   // 0x12F814: answers a sleep query
+void APT_ReplySleepQuery_Locked(s32 reply);
+bool FUN_0013f3fc(void);           // 0x13F3FC
+s32 FUN_0013f418(void);            // 0x13F418
+void FUN_0013f67c(s32 enable);     // 0x13F67C
+SdkResult FUN_005d07fc(u32 appId); // 0x5D07FC
+SdkResult FUN_005d0b24(u32 appId); // 0x5D0B24
 }
 
 // The three results after which a request is sent again.

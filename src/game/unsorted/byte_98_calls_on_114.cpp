@@ -3,6 +3,7 @@
  * +0x114. FUN_001c677c (0x1C677C): returns 0 when the byte at +0x98 is 0, and otherwise what FUN_001cdc6c returns
  * for +0x114 and its argument. Written from the game's code. */
 #include "global.h"
+#include "unk_146004.h"
 
 typedef struct Unk180404 {
     /* 0x0 */ char unk_0[0x98];
@@ -20,12 +21,10 @@ s32 FUN_00180404(Unk180404* self) {
     return FUN_00146004((struct Unk146004*)&self->unk_114);
 }
 
-s32 FUN_001cdc6c(u32* p, void* arg); // 0x1CDC6C
-
-s32 FUN_001c677c(Unk180404* self, void* arg) {
+s32 FUN_001c677c(Unk180404* self, Unk1CDC6C* out) {
     if (self->unk_98 == 0) {
         return 0;
     }
-    return FUN_001cdc6c(&self->unk_114, arg);
+    return FUN_001cdc6c((struct Unk146004*)&self->unk_114, out);
 }
 }
