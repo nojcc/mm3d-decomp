@@ -8,9 +8,9 @@ extern "C" {
 
 void FUN_004ec7ac(s32 id, u32 value) {
     if (id == 0x20000) {
-        D_007B1558.unk_2C = value;
+        D_007B1558.unk_04.unk_28 = value;
     } else if (id == 0x30000) {
-        D_007B1558.unk_58 = value;
+        D_007B1558.unk_30.unk_28 = value;
     }
 }
 }

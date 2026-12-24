@@ -17,7 +17,7 @@ extern "C" {
 void FUN_001594a4(void* p); // 0x1594A4
 
 void FUN_00144970(Unk144970* self) {
-    void* p = FUN_00158ae0(self);
+    void* p = FUN_00158ae0();
 
     if (self->unk_4) {
         FUN_001594a4(p);

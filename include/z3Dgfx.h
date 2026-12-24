@@ -21,8 +21,11 @@ typedef struct {
     /* 0x10 */ char unk_10[0x8];
     /* 0x18 */ GxRequest* requests;
     /* 0x1C */ uint32_t requestCapacity;
-    /* 0x20 */ uint32_t requestCount;
-    /* 0x24 */ char unk_24[0x14];
+    /* 0x20 */ int32_t requestCount;
+    /* 0x24 */ char unk_24[0x4];
+    /* 0x28 */ int32_t requestsDone; // the next request to run
+    /* 0x2C */ uint32_t state;       // nngxRunCmdlist starts the requests when it is 0x300
+    /* 0x30 */ char unk_30[0x8];
     /* 0x38 */ uint32_t unk_38; // FUN_001299ec sets it
     /* 0x3C */ uint8_t unk_3C;  // FUN_0012947c sets it
     /* 0x3D */ char unk_3D[0x7];
@@ -34,9 +37,11 @@ typedef struct {
     /* 0x008 */ s32 width;
     /* 0x00C */ char unk_00C[0x5];
     /* 0x011 */ u8 unk_011; // FUN_00148a14 waits while it is set
-    /* 0x012 */ char unk_012[0x8A];
-    /* 0x09C */ GxCmdlist* boundCmdlist; // the list nngxBindCmdlist (0x1369F4) bound, which draws append to
-    /* 0x0A0 */ char unk_0A0[0x84];
+    /* 0x012 */ u8 unk_012; // nngxRunCmdlist sets it
+    /* 0x013 */ char unk_013[0x89];
+    /* 0x09C */ GxCmdlist* boundCmdlist;   // the list nngxBindCmdlist (0x1369F4) bound, which draws append to
+    /* 0x0A0 */ GxCmdlist* runningCmdlist; // the list nngxRunCmdlist started
+    /* 0x0A4 */ char unk_0A4[0x80];
     /* 0x124 */ s32 unk_124; // the index FUN_0011b02c stores at
     /* 0x128 */ char unk_128[0xC];
     /* 0x134 */ u32 unk_134[3];

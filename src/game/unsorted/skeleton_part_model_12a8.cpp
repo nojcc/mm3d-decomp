@@ -15,8 +15,6 @@ typedef struct Unk4733E4 {
 
 extern "C" {
 
-void FUN_001fdb54(void* arg); // 0x1FDB54
-
 void FUN_004733e4(Unk4733E4* self) {
     FUN_001fd148(&self->skelAnime);
     FUN_001fdb54(self->unk_12B0);

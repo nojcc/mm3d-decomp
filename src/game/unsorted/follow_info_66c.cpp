@@ -22,7 +22,7 @@ extern "C" {
 void FUN_005e6948(Unk5E6948* self, Unk5E6948Info* info) {
     FUN_005ece98(self, info, info->unk_01C != NULL);
     if (self->unk_EC != info->unk_66C) {
-        FUN_005ecf30(self, info->unk_06C);
+        FUN_005ecf30((struct Unk5ECF30*)self, info->unk_06C);
         self->unk_EC = info->unk_66C;
     }
 }

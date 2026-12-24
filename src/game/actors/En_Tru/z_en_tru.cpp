@@ -11,7 +11,8 @@
  * The particle spawners run at 30 fps: func_80A85620 and func_80A85AA4 give each particle 3/2 of mm's frames
  * (rounded), and func_80A85E2C takes its count as a float. The unit's .data starts with the guards of the
  * function-local statics (func_80A85620's D_80A8B250, then func_80A86674's three, in reverse); the rest of it
- * (OverrideLimbDraw's guard, the message scripts, sAnimationInfo) is not ported yet.
+ * (the message scripts, sAnimationInfo) is not ported yet. FUN_0053617c, an OverrideLimbDraw by its place in the unit,
+ * only builds its static position and returns 0.
  * func_80A87880, giving Koume the red potion: MM3D does not set unk_34E's 0x10 when she takes it, sets Link's models
  * through FUN_0020a72c (mm's Player_SetModels), plays sound 0x1000760 at frame 13 of the take, and calls
  * func_80A85E2C out of line (MM3D inlines func_80A86674 into it).
@@ -380,5 +381,11 @@ void func_80A881E0(EnTru* self, PlayState* play) {
         self->msgScriptPos = 0;
         self->actionFunc = func_80A87FD0;
     }
+}
+
+s32 FUN_0053617c(void) {
+    static Vec3fCtor sPos(3000.0f, -800.0f, 0.0f);
+
+    return 0;
 }
 }

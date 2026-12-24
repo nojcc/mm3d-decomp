@@ -4,11 +4,17 @@
 
 #include "global.h"
 
+// One of its two heaps.
+typedef struct Unk7B1558Heap {
+    /* 0x00 */ char unk_00[0x28];
+    /* 0x28 */ u32 unk_28;
+} Unk7B1558Heap; // size = 0x2C
+
 typedef struct Unk7B1558 {
-    /* 0x00 */ char unk_00[0x2C];
-    /* 0x2C */ u32 unk_2C;
-    /* 0x30 */ char unk_30[0x28];
-    /* 0x58 */ u32 unk_58;
+    /* 0x00 */ u8 isReady; // FUN_00110f94 has set the heaps up
+    /* 0x01 */ char unk_01[0x3];
+    /* 0x04 */ Unk7B1558Heap unk_04; // for 0x20000
+    /* 0x30 */ Unk7B1558Heap unk_30; // for 0x30000
 } Unk7B1558;
 
 #ifdef __cplusplus

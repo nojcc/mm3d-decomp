@@ -13,9 +13,8 @@
 
 extern "C" {
 
-void FUN_001ff064(void* model, s8 materialIndex, s32 constantIndex, Color_RGBAf* color, s32 arg4); // 0x1FF064
-void FUN_001e4adc(void* model, Color_RGBAf* color, s32 arg2, s32 arg3);                            // 0x1E4ADC
-void* FUN_005ec1c4(void* model);                                                                   // 0x5EC1C4
+void FUN_001e4adc(void* model, Color_RGBAf* color, s32 arg2, s32 arg3); // 0x1E4ADC
+void* FUN_005ec1c4(void* model);                                        // 0x5EC1C4
 
 void FUN_001e4d54(void* material, s32 index) {
     ModelMaterial* self = (ModelMaterial*)material;

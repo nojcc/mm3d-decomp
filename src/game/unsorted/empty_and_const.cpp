@@ -58,7 +58,7 @@ void FUN_0016ae80(void) {
 void FUN_0016bc08(void) {
 }
 
-void FUN_001720e8(void) {
+void FUN_001720e8(void* self) {
 }
 
 uint32_t FUN_0017adec(char* self) {

@@ -7,8 +7,6 @@
 
 extern "C" {
 
-void FUN_001fdb54(void* arg);
-
 void EnZot_Destroy(Actor* thisx, PlayState* play) {
     EnZot* self = (EnZot*)thisx;
 

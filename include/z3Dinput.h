@@ -73,7 +73,13 @@ typedef struct MotionState {
 #define GYRO_READER_SCALE 0x888         // double[3]: the HID sample times this, rounded, is the reader's raw unit
 #define GYRO_READER_DRIFT_BIAS 0x8A0    // float[3], raw units
 
-extern MotionState gMotionState; // 0x006B1DF8
+#ifdef __cplusplus
+extern "C" {
+#endif
+MotionState* Motion_Get(void); // 0x1F57B8: gMotionState (0x006B1DF8), its function-local static
+#ifdef __cplusplus
+}
+#endif
 
 // The game's stylus read (Input_ReadTouch): it calls nn::hid::TouchPanelReader::ReadLatest at
 // INPUT_READ_TOUCH_CALL into a TouchPanelStatus and keeps it in its input at +0x14.

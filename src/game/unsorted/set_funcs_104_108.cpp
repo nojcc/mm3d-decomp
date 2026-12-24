@@ -5,7 +5,6 @@
 
 extern "C" {
 
-void FUN_001720e8(void); // 0x1720E8
 void FUN_00174264(void); // 0x174264
 void FUN_0015e728(void); // 0x15E728
 

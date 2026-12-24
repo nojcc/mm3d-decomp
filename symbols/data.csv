@@ -146,6 +146,7 @@ vaddr,name,unit
 0063b878,D_0063B878,
 0063b9a0,D_0063B9A0,
 0063b9b8,D_0063B9B8,
+0063b9e0,_ZTV9Unk115704,
 0063ba60,_ZTV9Unk63BA68,
 0063ba74,_ZTV9Unk63BA7C,
 0063baa4,_ZTV9Unk63BAAC,
@@ -248,6 +249,7 @@ vaddr,name,unit
 00640ca4,.conststring,src/game/grezzo/class_0063c2b8
 00641830,D_00641830,
 0064fb70,D_0064FB70,
+00650324,_ZGVgMotionState,src/game/unsorted/motion_get
 00650328,D_00650328,
 00651064,D_00651064,
 00651da0,D_00651DA0,
@@ -399,7 +401,10 @@ vaddr,name,unit
 0066ac08,sEnIceFlyingColors,
 0066bbdc,D_0066BBDC,
 0066c26c,D_8097EAE4,src/game/effects/Effect_Ss_Kakera/z_eff_ss_kakera
+0066c584,D_0066C584,
+0066c6bc,D_0066C6BC,
 0066d09c,sScores,src/game/effects/Effect_Ss_Extra/z_eff_ss_extra
+0066d440,D_0066D440,
 0066e7e4,sInitChain,src/game/actors/Elf_Msg2/z_elf_msg2
 0066e80c,sInitChain,src/game/actors/Elf_Msg3/z_elf_msg3
 0066e8d0,D_80BD3DE8,
@@ -864,6 +869,7 @@ vaddr,name,unit
 00686768,_ZGVD_80A8B3F0,src/game/actors/En_Tru/z_en_tru
 0068676c,_ZGVD_80A8B3E4,src/game/actors/En_Tru/z_en_tru
 00686770,_ZGVD_80A8B3D8,src/game/actors/En_Tru/z_en_tru
+00686774,_ZGVsPos,src/game/actors/En_Tru/z_en_tru
 00686a18,sEnTruMtAnimationInfo,
 00686b80,sTransformationHeight,
 00686b88,sEnTuboTrapCylinderInit,
@@ -1037,6 +1043,8 @@ vaddr,name,unit
 006a0158,D_006A0158,
 006a0160,D_006A0160,
 006a09a4,D_006A09A4,
+006a0dcc,D_006A0DCC,
+006a0dd8,D_006A0DD8,
 006a0dec,D_006A0DEC,
 006a2af6,gOcarinaSongButtons,
 006a39ec,D_006A39EC,
@@ -1131,6 +1139,7 @@ vaddr,name,unit
 006b0b00,_ZGVZN13LayoutManager3GetEvE9sInstance,
 006b0b48,_ZGVZN10SfxPlayMgr3GetEvE9sInstance,
 006b0b4c,_ZGVZN9Unk7CE4583GetEvE9sInstance,
+006b1df8,gMotionState,src/game/unsorted/motion_get
 006b7b74,sInstance,src/game/unsorted/unk_63a230_instance
 006b7b94,gUiCommonLayouts,
 0071b000,sInstance,src/game/unsorted/unk_63a44c_instance
@@ -1208,6 +1217,7 @@ vaddr,name,unit
 0079ba20,D_80A8B3D8,src/game/actors/En_Tru/z_en_tru
 0079ba2c,D_80A8B3E4,src/game/actors/En_Tru/z_en_tru
 0079ba38,D_80A8B3F0,src/game/actors/En_Tru/z_en_tru
+0079ba44,sPos,src/game/actors/En_Tru/z_en_tru
 0079ba68,D_80AC10D0,src/game/actors/En_Twig/z_en_twig
 0079ba74,sKiraVel,src/game/actors/En_Twig/z_en_twig
 0079ba80,sKiraAccel,src/game/actors/En_Twig/z_en_twig

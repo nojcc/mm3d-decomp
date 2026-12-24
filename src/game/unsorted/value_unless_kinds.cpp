@@ -11,7 +11,7 @@ typedef struct Unk1272F4 {
 extern "C" {
 
 u32 FUN_001272f4(Unk1272F4* self) {
-    void* mgr = FUN_00158ae0((struct Unk144970*)self);
+    void* mgr = FUN_00158ae0();
 
     if (self->kind == 2 || self->kind == 3) {
         return 0;

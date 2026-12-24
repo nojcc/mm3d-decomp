@@ -105,91 +105,65 @@ typedef struct Unk4B6D04 {
 
 extern "C" {
 
-void FUN_001fdb54(void* arg); // 0x1FDB54
-
 void FUN_002d925c(Unk2D925C* self) {
     FUN_001fdb54(self->unk_950);
     FUN_001fd148(&self->skelAnime);
 }
-
-void FUN_001fdb54(void* arg); // 0x1FDB54
 
 void FUN_0031e3a8(Unk31E3A8* self) {
     FUN_001fd148(&self->skelAnime);
     FUN_001fdb54(self->unk_2F0);
 }
 
-void FUN_001fdb54(void* arg); // 0x1FDB54
-
 void FUN_00329218(Unk329218* self) {
     FUN_001fd148(&self->skelAnime);
     FUN_001fdb54(self->unk_8A0);
 }
-
-void FUN_001fdb54(void* arg); // 0x1FDB54
 
 void FUN_002d95e8(Unk2D95E8* self) {
     FUN_001fdb54(self->unk_CC4);
     FUN_001fd148(&self->skelAnime);
 }
 
-void FUN_001fdb54(void* arg); // 0x1FDB54
-
 void FUN_0031abcc(Unk31ABCC* self) {
     FUN_001fdb54(self->unk_B74);
     FUN_001fd148(&self->skelAnime);
 }
-
-void FUN_001fdb54(void* arg); // 0x1FDB54
 
 void FUN_0031b5b4(Unk31B5B4* self) {
     FUN_001fdb54(self->unk_AA4);
     FUN_001fd148(&self->skelAnime);
 }
 
-void FUN_001fdb54(void* arg); // 0x1FDB54
-
 void FUN_003217d8(Unk3217D8* self) {
     FUN_001fdb54(self->unk_9CC);
     FUN_001fd148(&self->skelAnime);
 }
-
-void FUN_001fdb54(void* arg); // 0x1FDB54
 
 void FUN_00321fb4(Unk321FB4* self) {
     FUN_001fdb54(self->unk_A94);
     FUN_001fd148(&self->skelAnime);
 }
 
-void FUN_001fdb54(void* arg); // 0x1FDB54
-
 void FUN_00323794(Unk323794* self) {
     FUN_001fdb54(self->unk_89C);
     FUN_001fd148(&self->skelAnime);
 }
-
-void FUN_001fdb54(void* arg); // 0x1FDB54
 
 void FUN_0045de38(Unk45DE38* self) {
     FUN_001fdb54(self->unk_BEC);
     FUN_001fd148(&self->skelAnime);
 }
 
-void FUN_001fdb54(void* arg); // 0x1FDB54
-
 void FUN_0049cb88(Unk49CB88* self) {
     FUN_001fdb54(self->unk_834);
     FUN_001fd148(&self->skelAnime);
 }
 
-void FUN_001fdb54(void* arg); // 0x1FDB54
-
 void FUN_004b6d04(Unk4B6D04* self) {
     FUN_001fd148(&self->skelAnime);
     FUN_001fdb54(self->unk_96C);
 }
-
-void FUN_001fdb54(void* arg); // 0x1FDB54
 
 void FUN_00592378(EnInvadepohDemo* self, PlayState* play) {
     FUN_001fdb54(self->unk_CD8);

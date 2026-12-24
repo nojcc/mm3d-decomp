@@ -12,8 +12,6 @@ typedef struct Unk4A57A8 {
 
 extern "C" {
 
-void FUN_001fdb54(void* arg); // 0x1FDB54
-
 void FUN_004a57a8(Unk4A57A8* self) {
     CLEAR_WEEKEVENTREG(PACK_WEEKEVENTREG_FLAG(63, 0x01));
     FUN_001fd148(&self->skelAnime);

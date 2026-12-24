@@ -7,8 +7,6 @@
 
 extern "C" {
 
-void FUN_001fdb54(void* arg);
-
 void EnTakaraya_Destroy(Actor* thisx, PlayState* play) {
     EnTakaraya* self = (EnTakaraya*)thisx;
 

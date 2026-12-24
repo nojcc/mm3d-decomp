@@ -10,7 +10,6 @@ SeqPlayerHandle::~SeqPlayerHandle() {
 extern "C" {
 
 void FUN_00165028(void* self);
-void FUN_0017f85c(void* self);
 void __aeabi_memcpy(void* dst, const void* src, size_t n); // 0x30009C
 
 void* FUN_001413f4(void* self) {

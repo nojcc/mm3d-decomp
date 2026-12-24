@@ -10,8 +10,6 @@ typedef struct Unk149508 {
 
 extern "C" {
 
-void FUN_0014952c(void* a, void* b, s32 size); // 0x14952C
-
 void FUN_00149508(Unk149508* self) {
     FUN_0013c6ac(&self->cs);
     FUN_0014952c((u8*)self + 0x38, (u8*)self + 0x6C, 32);

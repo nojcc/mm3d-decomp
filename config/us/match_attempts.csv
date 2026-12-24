@@ -11929,3 +11929,105 @@ run,address,name,outcome,words_off,reason
 29,00120e14,FUN_00120e14,match,0,a 64-bit position; in src/game/unsorted/call_with_position_64.cpp
 29,0012db28,FUN_0012db28,match,0,"with RVCT 4.1 and --fpu=softvfp: ends a use of cfg:i, and closes its session with the last one; in src/sdk/cfg.cpp"
 29,0013c7c0,FUN_0013c7c0,match,0,closes a session of a configuration service; in src/sdk/cfg_close_session.cpp
+29,001309c4,FUN_001309c4,near_miss,9,the game steps to the matrices and back; the C keeps the stepped address for the later stores
+29,001391a8,FUN_001391a8,match,0,"clears the byte of D_006A0DCC when the object the field points to is the one it is waiting for, and has got no further than it asks; in src/game/unsorted/clear_waits_6a0dcc.cpp"
+29,0014c394,FUN_0014c394,near_miss,16,the constants are built in other registers and the stores come in another order
+29,00155b9c,FUN_00155b9c,match,0,starts the player's two filters over the buffer; in src/game/unsorted/start_two_filters.cpp
+29,00159808,FUN_00159808,match,0,closes the file unless its state is already final; in src/game/unsorted/close_file_unless_done.cpp
+29,0015bab8,nngxRunCmdlist,match,0,starts running the bound command list; in src/sdk/run_command_list.cpp
+29,001666bc,FUN_001666bc,near_miss,8,the command's number is loaded before the store above it; 4 words off on RVCT 4.1
+29,00179930,FUN_00179930,near_miss,11,the game keeps the row's address in one more saved register
+29,001802a0,FUN_001802a0,near_miss,5,the answer and the object are in each other's registers
+29,001823b0,FUN_001823b0,near_miss,10,the game keeps the freed pointer in r0 and copies it only when needed
+29,001bfd84,FUN_001bfd84,match,0,"clears the byte of D_006A0DD8 when the object the field points to is the one it is waiting for, and has got no further than it asks; in src/game/unsorted/clear_waits_6a0dcc.cpp"
+29,001d0d28,FUN_001d0d28,match,0,clears the sound's waves when it was started; in src/game/unsorted/clear_started_waves.cpp
+29,0020d6c4,Collider_InitAndSetQuad,near_miss,21,the game copies the default values through the float registers
+29,0023efd8,FUN_0023efd8,near_miss,0,"table row: the code matches, but the row of 0x232114 also holds FUN_00232144, which it calls"
+29,0029acd4,FUN_0029acd4,match,0,"waits for the player to talk, then shows message 0x23A; in src/game/unsorted/wait_for_talk_23a.cpp"
+29,00508484,FUN_00508484,match,0,"sets the player's PLAYER_STATE1_100000 once in a minigame, after FUN_001dd0e0; in src/game/unsorted/player_minigame_state.cpp"
+29,0059b390,FUN_0059b390,match,0,"resets the two fades, and plays the widget's animation; in src/game/unsorted/reset_fades_start_widget.cpp"
+29,005a3094,FUN_005a3094,match,0,empties the message window's text; in src/game/unsorted/empty_message_text.cpp
+29,005d3dc0,FUN_005d3dc0,near_miss,7,the player's address goes through one more register in the game; 2 words off on RVCT 4.1
+29,005d3e1c,FUN_005d3e1c,near_miss,7,the player's address goes through one more register in the game; 2 words off on RVCT 4.1
+29,005d4080,FUN_005d4080,near_miss,7,the player's address goes through one more register in the game; 2 words off on RVCT 4.1
+29,005d4970,FUN_005d4970,near_miss,13,the four values are stored with one stm in the game
+29,005e68ec,FUN_005e68ec,near_miss,16,the game keeps an inlined call's arguments in registers of their own
+29,005ec98c,FUN_005ec98c,near_miss,6,the float is moved to a core register earlier in the game
+29,005ecf30,FUN_005ecf30,match,0,sets the two registers' values for the shader; in src/game/unsorted/set_two_registers.cpp
+29,005f1790,FUN_005f1790,match,0,"moves the selection to the next entry that is shown, and returns whether there was one; in src/game/unsorted/next_shown_entry.cpp"
+29,00107734,FUN_00107734,near_miss,7,"the count is tested twice in the game, and the address of the second block kept"
+29,00124844,FUN_00124844,near_miss,14,"the constant 1 is loaded later in the game, which changes the registers"
+29,00125150,FUN_00125150,near_miss,6,the float passed on the stack is widened to a double by the C
+29,00125d54,UiTitleBar_SetTime,match,0,shows a time of day on the title bar; in src/game/unsorted/title_bar_time.cpp
+29,0012f5f8,FUN_0012f5f8,near_miss,6,the game keeps a zero in a saved register across the calls
+29,00131970,FUN_00131970,match,0,"ends the frame's command list, and swaps the two lists; in src/game/unsorted/end_frame_lists.cpp"
+29,00131ca0,FUN_00131ca0,near_miss,6,the float passed on the stack is widened to a double by the C
+29,001338a8,FUN_001338a8,near_miss,10,the game keeps this object's address through the members' destructors; one member's call was removed
+29,0013eeac,GX_TextureCopy,near_miss,22,the command's words are built in other registers
+29,00145b5c,FUN_00145b5c,near_miss,5,the 64-bit clear is one strd in the C
+29,0014ef68,FUN_0014ef68,match,0,"the word at +0x2C of the entrance cutscene's script as an entrance, or -1; in src/game/unsorted/entrance_script_entrance.cpp"
+29,0014f70c,FUN_0014f70c,match,0,frees the graph's parts and its block; in src/game/unsorted/free_graph_parts.cpp
+29,0017be5c,FUN_0017be5c,match,0,ends the clip ranges of the bone's four tracks once; in src/game/unsorted/end_bone_tracks.cpp
+29,0017c978,FUN_0017c978,near_miss,12,the game tests the file's address as it moves it to r0
+29,0017cf94,FUN_0017cf94,near_miss,5,the game branches around the last store and returns twice
+29,0017ffd4,FUN_0017ffd4,match,0,applies the animation to every member of the layout's group; in src/game/unsorted/animate_group.cpp
+29,0023af40,FUN_0023af40,near_miss,20,the 64-bit stores use other registers and another order
+29,003026b0,FUN_003026b0,skipped,,"data and Thumb code, not a function the C can produce"
+29,0040623c,FUN_0040623c,match,0,"frees the actor's models, face and skeleton; in src/game/unsorted/free_models_face_skeleton.cpp"
+29,00464608,FUN_00464608,match,0,starts the horse's walking animation; in src/game/unsorted/start_horse_walk_anim.cpp
+29,00474f74,FUN_00474f74,match,0,draws the actor's model at its alpha; in src/game/unsorted/draw_model_alpha_1f8.cpp
+29,004fff10,FUN_004fff10,match,0,speeds the actor back up when it sinks; in src/game/unsorted/speed_from_floor_height.cpp
+29,00503030,FUN_00503030,near_miss,1,the game has a nop between the loop's test and its branch
+29,0052f23c,FUN_0052f23c,near_miss,2,the result's sign is tested with a shift in the game
+29,0053617c,FUN_0053617c,match,0,builds its static position and returns 0; in src/game/actors/En_Tru/z_en_tru.cpp
+29,005c662c,FUN_005c662c,match,0,"reads from the file, if everything asked for is there; in src/sdk/read_file_checked.cpp"
+29,005fbe04,FUN_005fbe04,near_miss,2,two loads are in the other order
+29,006169e4,FUN_006169e4,near_miss,17,the arguments on the stack are stored in another order
+29,0011108c,FUN_0011108c,near_miss,0,"table row: the code matches, but the row of 0x11F35C also holds FUN_0011f3a0, which it calls"
+29,0014f2ec,FUN_0014f2ec,match,0,"clears the scene's 36 effects, and adds the first; in src/game/unsorted/clear_36_effects.cpp"
+29,00154378,FUN_00154378,match,0,copies the display's capture information, one field at a time; in src/game/unsorted/copy_two_captures.cpp
+29,00160a08,FUN_00160a08,near_miss,15,the game computes the entry's row from the table before it clears the entry
+29,00165890,FUN_00165890,near_miss,5,the result's sign is tested with a shift in the game
+29,00166718,FUN_00166718,near_miss,19,the game finds the last message without a loop
+29,0017bbc8,FUN_0017bbc8,near_miss,8,the global is loaded later in the game
+29,00191ad4,FUN_00191ad4,near_miss,15,the game keeps the row's address in one more saved register
+29,00192e4c,FUN_00192e4c,near_miss,25,the 64-bit products are built in other registers
+29,001aef00,FUN_001aef00,match,0,FUN_001ff064 on every material of the model: sets one of its constant colors; in src/game/unsorted/set_all_material_colors.cpp
+29,001b38e8,FUN_001b38e8,match,0,"the position FUN_001c677c gives for one of the handles at +0x4CC, or 0; in src/game/unsorted/position_of_handle.cpp"
+29,001c0280,FUN_001c0280,match,0,stops the sound at +0xC0 and starts another in its place; in src/game/unsorted/restart_sound_c0.cpp
+29,001c284c,FUN_001c284c,near_miss,7,the track's number and its address are in each other's registers
+29,001c28b0,FUN_001c28b0,near_miss,7,the track's number and its address are in each other's registers
+29,001f1a30,FUN_001f1a30,near_miss,5,the flag is stored after the next call's arguments in the game
+29,001f57b8,Motion_Get,match,0,the one motion state, a function-local static; in src/game/unsorted/motion_get.cpp
+29,0023207c,FUN_0023207c,near_miss,4,two registers are swapped
+29,0027ed28,FUN_0027ed28,match,0,"spawns the ice at the animation's cue, and turns the actor to face forward; in src/game/unsorted/spawn_ice_on_cue.cpp"
+29,00374008,FUN_00374008,near_miss,4,the game keeps the constant 28 in a saved register across the call
+29,00475924,FUN_00475924,match,0,frees the model and the draw list at D_0066C584; in src/game/unsorted/free_list_and_model_pairs.cpp
+29,00475c24,FUN_00475c24,match,0,frees the model and the draw list at D_0066C6BC; in src/game/unsorted/free_list_and_model_pairs.cpp
+29,00476740,FUN_00476740,match,0,frees the model and the draw list at D_0066D440; in src/game/unsorted/free_list_and_model_pairs.cpp
+29,004d1908,FUN_004d1908,match,0,removes the light and frees the skeleton and the model; in src/game/unsorted/remove_light_free_skeleton.cpp
+29,004d5b68,FUN_004d5b68,match,0,"draws the glow at the object's place, then its model; in src/game/unsorted/draw_glow_then_model.cpp"
+29,005a1cf0,FUN_005a1cf0,match,0,the constructor of the button's state; in src/game/unsorted/button_state_ctor.cpp
+29,005b4ff4,ScheduleData_SetAlarm,near_miss,3,the address of the static's guard is formed from the other end
+29,005d1bb8,FUN_005d1bb8,near_miss,10,the two stack arguments are loaded with one ldrd in the game
+29,005d6260,FUN_005d6260,match,0,sets the output mode of every voice in the list; in src/game/unsorted/set_voices_output_mode.cpp
+29,006150cc,FUN_006150cc,match,0,slot 0 of the button's handler: starts the window's sound when it is the current window; in src/game/unsorted/start_current_window_sound.cpp
+29,00619728,FUN_00619728,skipped,,the static constructor of an object other files use by name
+29,0061b00c,FUN_0061b00c,skipped,,the static constructor of an object other files use by name
+29,00115704,FUN_00115704,match,0,the constructor of a table of rows by columns; in src/game/unsorted/cell_table_ctor.cpp
+29,001282c8,FUN_001282c8,near_miss,6,the constants 1 and 0 are loaded in the other order
+29,00132788,FUN_00132788,near_miss,2,the second argument is set one instruction later in the game
+29,0013b9dc,FUN_0013b9dc,near_miss,7,the constants are stored in another order
+29,0013f18c,GX_DisplayTransfer,near_miss,19,the command's words are built in other registers
+29,00157118,FUN_00157118,near_miss,10,"two registers are swapped, and the command's words are written in another order"
+29,0017bebc,FUN_0017bebc,near_miss,2,the second argument is set one instruction later in the game
+29,0017ed7c,FUN_0017ed7c,near_miss,4,the product's rounding comes before the address in the game
+29,0019398c,FUN_0019398c,skipped,,Mtx23's inline Identity (include/z3Dmath.h) compiled out of line; no file's code makes the compiler emit it
+29,0019527c,FUN_0019527c,near_miss,15,the game keeps the description's address and this object's in each other's registers
+29,001d68b8,FUN_001d68b8,match,0,"sets the voice's state, and tells the sound processor's voices; in src/sdk/set_voice_state.cpp"
+29,00377f9c,FUN_00377f9c,match,0,sets one of the constant colors of every material of a skeleton's model; in src/game/unsorted/set_all_material_colors.cpp
+29,003c2fbc,FUN_003c2fbc,near_miss,2,"the code matches, but its first two constants are in the other order"
+29,003cf03c,FUN_003cf03c,near_miss,4,this object's address is copied to one register in the game and two in the C
+29,004072a8,FUN_004072a8,match,0,"plays a sound at a volume lowered by the rate, which is at most 1; in src/game/unsorted/play_sound_by_rate.cpp"
+29,004f01b0,FUN_004f01b0,match,0,"whether the line hits the sphere at +0x50, while it is on; in src/game/unsorted/line_hits_sphere_50.cpp"
+29,005a030c,FUN_005a030c,match,0,clears the ocarina's state and its flags; in src/game/grezzo/ocarina_mgr_3.cpp

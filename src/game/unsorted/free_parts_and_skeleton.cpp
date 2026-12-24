@@ -70,23 +70,17 @@ typedef struct Unk34C654 {
 
 extern "C" {
 
-void FUN_001fdb54(void* arg); // 0x1FDB54
-
 void FUN_00208e20(Unk208E20* self) {
     FUN_001fdb54(self->unk_AA4);
     FUN_001fd148(&self->skelAnime);
     FUN_00208e4c(&self->model);
 }
 
-void FUN_001fdb54(void* arg); // 0x1FDB54
-
 void FUN_002969b4(Unk2969B4* self, PlayState* play) {
     FUN_001fdb54(self->unk_D20);
     FUN_00370a8c(&self->skelAnime, play);
     Collider_DestroyCylinder(play, &self->collider);
 }
-
-void FUN_001fdb54(void* arg); // 0x1FDB54
 
 void FUN_0031bb48(Unk31BB48* self, PlayState* play) {
     Collider_InitJntSph(play, &self->collider);
@@ -100,16 +94,12 @@ void FUN_003db990(Unk3DB990* self, PlayState* play) {
     FUN_00208e4c(&self->model);
 }
 
-void FUN_001fdb54(void* arg); // 0x1FDB54
-
 void FUN_002de910(Unk2DE910* self) {
     FUN_001fdb54(self->unk_A98);
     FUN_001fd148(&self->skelAnime);
     FUN_0020b8b8(FUN_001f1398(), self->model);
     self->model = NULL;
 }
-
-void FUN_001fdb54(void* arg); // 0x1FDB54
 
 void FUN_00326834(Unk326834* self) {
     if (self->model != NULL) {

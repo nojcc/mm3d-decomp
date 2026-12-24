@@ -28,7 +28,8 @@ typedef enum CutsceneState {
 } CutsceneState;
 
 typedef struct CsScriptEntry {
-    /* 0x0 */ char unk_00[0x6];
+    /* 0x0 */ void* script; // FUN_0014ef68 reads its +0x2C
+    /* 0x4 */ char unk_04[0x2];
     /* 0x6 */ s8 spawn;
     /* 0x7 */ char unk_07[0x1];
 } CsScriptEntry; // size = 0x8
