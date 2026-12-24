@@ -12131,3 +12131,89 @@ run,address,name,outcome,words_off,reason
 29,00194bd4,FUN_00194bd4,match,0,readies an empty list of draw commands from this description; in src/game/unsorted/draw_list_from_desc.cpp
 29,00198708,FUN_00198708,match,0,frees everything the title made; in src/game/unsorted/free_title_parts.cpp
 29,001b4170,FUN_001b4170,match,0,passes two values to FUN_0017d170 for each player from the range's high four bits to its low four; in src/game/unsorted/tell_players_in_range.cpp
+29,001bd798,FUN_001bd798,near_miss,2,the last answer shares the first test's return in the game
+29,001c11d0,FUN_001c11d0,near_miss,17,the result's sign is tested with a mask in the game
+29,001c2638,FUN_001c2638,near_miss,10,the last call is not a tail call in the game
+29,001cc160,FUN_001cc160,match,0,"reads a pattern's file, if it is one this code can read; in src/game/unsorted/read_pattern_file.cpp"
+29,001d99bc,FUN_001d99bc,near_miss,4,this object's address is saved one instruction earlier in the game
+29,0022f6d4,FUN_0022f6d4,near_miss,3,the second test is a branch of its own in the game
+29,0023db30,FUN_0023db30,match,0,lets go of the item once it is put away; in src/game/unsorted/put_item_away.cpp
+29,00259cb8,FUN_00259cb8,near_miss,10,the constants are loaded into another register
+29,002f32e8,FUN_002f32e8,near_miss,2,the offset is loaded into another register
+29,003222d0,FUN_003222d0,match,0,starts the next animation once this one ends; in src/game/unsorted/next_anim_at_end.cpp
+29,00378004,FUN_00378004,near_miss,2,the index is narrowed one instruction later in the game
+29,0039922c,EnGb2_Draw,match,0,draws the actor at the alpha in unk_28A; in src/game/actors/En_Gb2/z_en_gb2_3.cpp
+29,0061473c,FUN_0061473c,near_miss,13,"the game steps back from the handler's address without testing it, and keeps that address too"
+29,006149a8,FUN_006149a8,near_miss,13,"the game steps back from the handler's address without testing it, and keeps that address too"
+29,00616ed0,FUN_00616ed0,near_miss,19,the game keeps the constant 1 in a saved register from before the test
+29,00115820,FUN_00115820,near_miss,4,the game keeps this object's address in one more register
+29,00115ce0,FUN_00115ce0,near_miss,19,the constructor's stores come in another order
+29,0014c2a0,FUN_0014c2a0,near_miss,10,the constants are stored in another order
+29,00150e5c,FUN_00150e5c,match,0,destroys the layouts that a widget and the widgets below it stand for; in src/game/grezzo/layout_manager_2.cpp
+29,00166fb4,FUN_00166fb4,near_miss,7,the address is stepped by other amounts through the members
+29,0017e3c4,FUN_0017e3c4,match,0,"makes this model's animation player, and gives it the animation; in src/game/unsorted/start_model_anim_player.cpp"
+29,00180aec,FUN_00180aec,match,0,adds a request to the command list; in src/sdk/add_dma_request.cpp
+29,00199824,FUN_00199824,near_miss,23,the game keeps the arguments in other registers
+29,001e1078,SfxStopMgr_StopById,near_miss,3,the C turns the answer into 0 or 1 again
+29,002116b8,Player_ResetLook,match,0,turns the player's look back to where they face; in src/game/unsorted/reset_player_look.cpp
+29,00247624,FUN_00247624,near_miss,3,the third argument is saved after the guard's address is loaded in the game
+29,002bcba4,FUN_002bcba4,near_miss,5,two arguments are saved in each other's registers
+29,002bd648,FUN_002bd648,near_miss,5,two arguments are saved in each other's registers
+29,003288c8,FUN_003288c8,near_miss,4,this object's address is saved after the first load in the game
+29,0034d100,FUN_0034d100,near_miss,10,the zero is built in another register
+29,00355fc0,FUN_00355fc0,match,0,offers to talk while the player is near; in src/game/unsorted/offer_talk_while_near.cpp
+29,003d1cb4,FUN_003d1cb4,near_miss,6,this object and the play state are in each other's registers
+29,003e2cbc,FUN_003e2cbc,match,0,"frees the actor's collider, parts and model, and clears its place in the play state; in src/game/unsorted/free_collider_parts_model.cpp"
+29,0041e40c,FUN_0041e40c,match,0,draws the actor's model at its alpha; in src/game/unsorted/draw_model_copy_at_alpha.cpp
+29,00465b14,FUN_00465b14,near_miss,12,the sound's pitch is worked out in other registers
+29,0046bf14,FUN_0046bf14,near_miss,18,the arguments on the stack are copied one by one through the float registers in the game
+29,004c3b88,FUN_004c3b88,near_miss,18,the arguments on the stack are copied one by one through the float registers in the game
+29,004ce20c,FUN_004ce20c,match,0,draws the actor's model at its alpha; in src/game/unsorted/draw_model_copy_at_alpha.cpp
+29,005326e0,FUN_005326e0,near_miss,6,the arguments are saved in other registers
+29,0058b96c,FUN_0058b96c,near_miss,15,the event's byte is read from a stepped address in the game
+29,00592398,FUN_00592398,match,0,"sets the actor up to roll, with its scale and its talk offer; in src/game/unsorted/set_goron_rolling.cpp"
+29,0059c3f0,FUN_0059c3f0,match,0,where the actor's hand is; in src/game/unsorted/position_of_hand.cpp
+29,005d5214,FUN_005d5214,near_miss,18,the arguments are kept in other registers
+29,005ecab0,FUN_005ecab0,near_miss,17,the command's words are built in other registers
+29,0060a264,FUN_0060a264,near_miss,13,the count and the block's address are in each other's registers
+29,00115678,FUN_00115678,near_miss,9,the constant is loaded after the comparison's values in the game
+29,0012ea1c,FUN_0012ea1c,near_miss,10,the game returns early before it saves any register
+29,001329a8,FUN_001329a8,near_miss,1,"the constructor of one member was removed, and which one it was is not known"
+29,0013470c,FUN_0013470c,match,0,opens the movie's file and keeps who to tell; in src/game/unsorted/open_movie_file.cpp
+29,0013ecec,GX_RequestDma,near_miss,17,the command's words are built in other registers
+29,0014e5e4,FUN_0014e5e4,match,0,frees the two textures and their lists; in src/game/unsorted/free_two_textures_lists.cpp
+29,001658f4,FUN_001658f4,near_miss,9,the handle is stored on the failing path only in the game
+29,0016bd54,FUN_0016bd54,skipped,,hand-written assembly of the video decoder
+29,0017d23c,FUN_0017d23c,near_miss,8,the 64-bit time is stored with strd in the game
+29,00183490,FUN_00183490,near_miss,2,the byte's address is split at another offset in the game
+29,00191d3c,FUN_00191d3c,near_miss,8,the game saves the registers after the first test
+29,002231c0,FUN_002231c0,match,0,"the joint's place at this frame, or at the animation's end; in src/game/unsorted/joint_place_at_frame.cpp"
+29,0024769c,FUN_0024769c,near_miss,7,the static's guard is not the first in its file
+29,002bc9bc,FUN_002bc9bc,near_miss,6,the arguments are saved in other registers
+29,002bcb28,FUN_002bcb28,near_miss,7,the static's guard is not the first in its file
+29,002e7230,FUN_002e7230,match,0,"frees the colliders, the effect, the models and the skeleton; in src/game/unsorted/free_colliders_effect_models.cpp"
+29,00315ddc,FUN_00315ddc,near_miss,2,the address is formed one instruction later in the game
+29,00325250,FUN_00325250,near_miss,7,the static's guard is not the first in its file
+29,00451cf4,FUN_00451cf4,match,0,frees the models and the draw lists this object's actors share; in src/game/unsorted/free_lists_and_models_451cf4.cpp
+29,0048ae18,FUN_0048ae18,match,0,sets the cutscene's data up and starts it; in src/game/unsorted/start_cutscene_data.cpp
+29,0049a188,FUN_0049a188,match,0,frees the models and the draw lists this object's actors share; in src/game/unsorted/free_lists_and_models_49a188.cpp
+29,004ac1d4,FUN_004ac1d4,match,0,"takes the item out, with the animation for this form; in src/game/unsorted/take_item_out.cpp"
+29,004acd30,FUN_004acd30,near_miss,2,the static's guard is not the first in its file
+29,004b503c,FUN_004b503c,match,0,frees the models and the draw lists this object's actors share; in src/game/unsorted/free_lists_and_models_4b503c.cpp
+29,004c99cc,FUN_004c99cc,match,0,frees the models and the draw lists this object's actors share; in src/game/unsorted/free_lists_and_models_4c99cc.cpp
+29,004ca2ac,FUN_004ca2ac,match,0,frees the models and the draw lists this object's actors share; in src/game/unsorted/free_lists_and_models_4ca2ac.cpp
+29,004ca478,FUN_004ca478,match,0,frees the models and the draw lists this object's actors share; in src/game/unsorted/free_lists_and_models_4ca478.cpp
+29,004ca678,FUN_004ca678,match,0,frees the models and the draw lists this object's actors share; in src/game/unsorted/free_lists_and_models_4ca678.cpp
+29,004d719c,FUN_004d719c,match,0,frees the models and the draw lists this object's actors share; in src/game/unsorted/free_lists_and_models_4d719c.cpp
+29,004d7540,FUN_004d7540,match,0,frees the models and the draw lists this object's actors share; in src/game/unsorted/free_lists_and_models_4d7540.cpp
+29,004e14ac,FUN_004e14ac,near_miss,4,the alpha's two constants are loaded in the other order
+29,00516990,BgCheck_EntityLineTest3,near_miss,14,the arguments on the stack are loaded into other registers
+29,0052220c,FUN_0052220c,near_miss,7,the address of the last animation's values is formed twice in the game
+29,0059c8d8,FUN_0059c8d8,near_miss,7,the two branches share one call in the game
+29,0059ce44,FUN_0059ce44,near_miss,7,the two branches share one call in the game
+29,005a084c,FUN_005a084c,near_miss,17,the four numbers are converted in another order
+29,005d7b44,FUN_005d7b44,match,0,"counts every voice's delay down, and starts the ones that are due; in src/game/unsorted/count_voice_delays.cpp"
+29,005eca2c,FUN_005eca2c,near_miss,0,"table row: the code matches, but the row of 0x167464 also holds the function at +0x34, which it calls"
+29,00600704,FUN_00600704,near_miss,6,the flags are loaded into another register
+29,00612160,FUN_00612160,near_miss,11,the inlined string compare uses other registers
+29,00614f9c,FUN_00614f9c,match,0,"the page's next step, by its state; in src/game/unsorted/page_next_step.cpp"

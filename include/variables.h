@@ -255,6 +255,8 @@ extern struct Unk66AB3C D_0066AB3C;
 extern s32 D_00668C90[];
 extern s32 D_0067107C[];
 extern u8 D_0067D5A0[];
+extern const char D_0063E238[];
+extern const char D_0063E294[];
 extern const char D_00644348[];
 extern const char D_006442EC[];
 extern struct Color_RGBAf D_006243E0[];

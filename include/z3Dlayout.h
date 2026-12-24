@@ -348,6 +348,7 @@ class LayoutManagerUnk3C {
   public:
     UiLayout* FUN_0013bb04(u32 id, u32 flags);
     void FUN_001daaf8(UiLayout* layout);
+    void FUN_00150e5c(UiWidget* widget); // 0x150E5C: destroys the layouts a widget and those below it stand for
 };
 
 // LayoutManager.cpp's: the layout project and the layouts made from it. Its static is the game's COMDAT static at

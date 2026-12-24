@@ -21,7 +21,8 @@ typedef void (*EnGb2ActionFunc)(struct EnGb2*, PlayState*);
 
 typedef struct EnGb2 {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x49C];
+    /* 0x1F8 */ SkelAnime skelAnime;
+    /* 0x284 */ char unk_284[0x410];
     /* 0x694 */ EnGb2ActionFunc actionFunc;
     /* 0x698 */ ColliderCylinder collider;
     /* 0x6F0 */ Actor* unk_268;
@@ -30,7 +31,7 @@ typedef struct EnGb2 {
     /* 0x6F8 */ char unk_6F8[0x12];
     /* 0x70A */ s16 csIdList[3];
     /* 0x710 */ s16 unk_288;
-    /* 0x712 */ u8 unk_28A;
+    /* 0x712 */ u8 unk_28A; // the alpha EnGb2_Draw draws at
     /* 0x714 */ s32 unk_28C;
     /* 0x718 */ s16 csIdIndex;
 } EnGb2;

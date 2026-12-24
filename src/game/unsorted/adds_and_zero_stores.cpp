@@ -26,9 +26,12 @@ uint32_t FUN_0017c72c(char* self) {
     return *(uint32_t*)(self + 12) != 0;
 }
 
-void FUN_0017de10(char* self) {
+void* FUN_0017de10(void* p) {
+    char* self = (char*)p;
+
     *(uint32_t*)(self + 0) = 0;
     *(uint32_t*)(self + 4) = 0;
+    return p;
 }
 
 void FUN_001b5730(char* self) {
