@@ -2,6 +2,7 @@
 /* FUN_0013f39c (0x13F39C): sets the byte at D_006A3E14 and, when its argument is set, calls FUN_0012fe90. Written from
  * the game's code. */
 #include "global.h"
+#include "sdk/applet.h"
 
 extern "C" {
 

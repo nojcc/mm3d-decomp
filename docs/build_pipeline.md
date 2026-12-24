@@ -58,7 +58,7 @@ Every `.c` and `.cpp` file under `src/` is compiled separately with armcc 5.04 b
 under [wibo](https://github.com/decompals/wibo), with the flags in `compile.py` (`CFLAGS`,
 explained in [`compiler.md`](./compiler.md)). `--split_sections` puts each function in its own
 section, `i.<name>`, with its literal pool. Objects go to `build/us/obj/`. Files under `src/sdk/` use RVCT 4.1
-b1049 instead, with the same flags: Nintendo's SDK was built with 4.1 ([`sdk.md`](./sdk.md#the-compiler)).
+b1049 instead, with the same flags and `--fpu=softvfp`: Nintendo's SDK was built with 4.1 ([`sdk.md`](./sdk.md#the-compiler)).
 
 The compile is incremental. Beside each object is a stamp (`<object>.stamp`) holding the command
 that built it and the SHA-1 of every file armcc read for it: the source, and each header its

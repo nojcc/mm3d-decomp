@@ -3,11 +3,12 @@
  * from the game's code. */
 #include "global.h"
 #include "grezzo/result.h"
+#include "sdk/applet.h"
 
 extern "C" {
 
 void FUN_005d0df8(void) {
-    Result result(FUN_005d07fc(0x408));
+    Result result(FUN_005d07fc(0x408).value);
 
     if (result.IsFailure() && result.value != (s32)0xC8A0CFFC) {
         FUN_001622ec();
@@ -15,7 +16,7 @@ void FUN_005d0df8(void) {
 }
 
 void FUN_005d0e34(void) {
-    Result result(FUN_001300d8(0, 0));
+    Result result(FUN_001300d8(false, NULL).value);
 
     if (result.IsFailure() && result.value != (s32)0xC8A0CFFC) {
         FUN_001622ec();

@@ -18,6 +18,13 @@ class SdkResult {
     bool IsFailure() const {
         return (value & 0x80000000) != 0;
     }
+    // Bits 27 to 31, signed.
+    s32 GetLevel() const {
+        if (value & 0x80000000) {
+            return (s32)((u32)value >> 27) - 32;
+        }
+        return (u32)value >> 27;
+    }
 
     /* 0x0 */ s32 value;
 };

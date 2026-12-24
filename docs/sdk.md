@@ -40,7 +40,7 @@ calls are inlined.
 
 ## The compiler
 
-RVCT 4.1, with the game's flags. 30 small SDK functions were written in C from their own code and compiled with
+RVCT 4.1, with the game's flags and `--fpu=softvfp`. 30 small SDK functions were written in C from their own code and compiled with
 all 15 armcc builds the project has:
 
 | Build | Match |
@@ -55,9 +55,15 @@ all 15 armcc builds the project has:
   functions still differ. 107 functions in the image have it, and none of them has matched with 5.04.
 - **The build number.** The eight 4.1 builds in the first row give the same code for the sample, so it cannot tell
   them apart. The project uses b1049.
-- **Flags.** `-O3 -Otime`, as the game: `-O2` or `-Ospace` match fewer.
+- **Flags.** `-O3 -Otime`, as the game: `-O2` or `-Ospace` match fewer. `--fpu=softvfp`, which the game's files do not
+  have, changes which registers functions without any floating point use. `FUN_005d0b24` (216 bytes) is 8 words off
+  without it and matches with it, and `cfguInit` goes from 14 words off to 6 (its return type, below, gives the
+  rest). `--fpu=softvfp+vfpv2`, `--fpu=vfpv2` and leaving out `--fpmode=fast` do not have this effect.
+- **Results are returned as the class.** A function returning `SdkResult` rather than `s32`, and calling functions that
+  do, compiles differently: `FUN_0012fefc`, `FUN_005d07fc` and `cfguInit` match only that way.
 
-`compile.py` builds the files in `src/sdk/` with 4.1 b1049 and everything else with 5.04 b82 (`armcc_for`). An SDK
+`compile.py` builds the files in `src/sdk/` with 4.1 b1049 and `--fpu=softvfp`, and everything else with 5.04 b82
+(`armcc_for`, `cflags_for`). An SDK
 function that also matches with 5.04 can stay where it is. SDK inline functions compiled into the game's own files were
 built with 5.04, so those files stay in `src/game/`.
 
@@ -463,6 +469,12 @@ For these Azahar has only the number and the name, so they are candidates and ke
 | `0x12DA54`, `0x1C1254` | unmap shared memory (`svc 0x20`), release its range and close its handle |
 | `0x151994`, `0x162278`, `0x1218F0` | reserve an address range, first fit in a list of blocks; the same in the pool at `0x7B2E14`; release a range of that pool |
 | `0x13C9BC` | calls up to 8 callbacks, then unloads the DSP program (`0x151C84`) |
+| `0x12FEFC`, `0x12FFA8`, `0x5D07FC`, `0x5D0B24` | prepare to jump to the HOME Menu, prepare to start a system applet, preload a library applet, prepare to start one: each sends its `APT_*` request under the APT lock, every 10 ms while the service is busy |
+| `0x1246D8` | prepares to close the application the same way, and reports a failure |
+| `0x12DB88`, `0x12DC04` | open `cfg:s` and `cfg:i` through `0x13C804` and count their users, as `cfguInit` does `cfg:u` |
+| `0x13C804` | starts the service manager and opens a session to a named service |
+| `0x1D5D44` | sends through `IRUSER_SendIrNop`, or `0x1D9588` for more than 252 bytes, and reports a failure |
+| `0x1D016C` | releases the infrared packets that have been read, when connected |
 | `0x13FCD8`, `0x13FCC4` | save which cameras are on and turn them off; turn them on again (`0x13FD48`) when the argument is not 0 |
 | `0x124488` | shuts the application down: prepares to close through APT, retrying while it is busy, closes, then exits the process (`svc 0x03`) |
 | `0x108314` | stores the main thread's thread-storage address at `0x6A4050` |

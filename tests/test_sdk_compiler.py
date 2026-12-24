@@ -17,8 +17,8 @@ def test_other_files_use_504():
     assert build.armcc_for(build.ROOT / "src/game/sdk/a.cpp") == build.ARMCC
 
 
-def test_only_the_compiler_differs():
+def test_only_the_compiler_and_fpu_differ():
     game = build.compile_cmd(build.ROOT / "src/game/a.cpp", "a.o", "plain")
     sdk = build.compile_cmd(build.ROOT / "src/sdk/a.cpp", "a.o", "plain")
     assert game[1] == str(build.ARMCC) and sdk[1] == str(build.SDK_ARMCC)
-    assert game[2:-3] == sdk[2:-3]
+    assert sdk[2:-3] == game[2 : 3 + len(build.CFLAGS)] + ["--fpu=softvfp"] + game[3 + len(build.CFLAGS) : -3]

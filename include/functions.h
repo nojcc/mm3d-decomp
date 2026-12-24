@@ -1418,6 +1418,7 @@ s32 Y2RU_SetStandardCoefficient();
 s32 Y2RU_SetTransferEndInterrupt();
 s32 Y2RU_SetAlpha();
 void FUN_0013caf0(s32 result, u32 pc);
+void FUN_00192e1c(s32 result, u32 pc); // 0x192E1C: a fatal error report, through 0x121BFC
 void FUN_0013f6f4(void);
 u32 FUN_0013f458(void);
 void FUN_0013f74c(void);
@@ -1427,8 +1428,6 @@ s32 APT_NotifyToWait(u32);
 s32 APT_IsRegistered(s32, s8* out);
 s8 APT_IsRegistered_Locked(s32 arg0);
 s32 CFGU_GetConfigInfoBlk2(void* out, u32 size, u32 id);
-s32 FUN_005d07fc(s32);
-s32 FUN_001300d8(s32, s32);
 void Y2RU_DriverFinalize(void);
 void y2rExit(u32* handle);
 void FUN_001622ec(void);                                                      // 0x1622EC
@@ -1493,8 +1492,6 @@ void FUN_00506804(struct Actor* thisx, struct PlayState* play);    // 0x506804: 
 void FUN_005067d8(struct Actor* thisx, struct PlayState* play);    // 0x5067D8: FUN_00515828's draw, not read yet
 void FUN_0045e824(void);                                           // 0x45E824, not read yet
 u32 FUN_00144b70(struct Unk1262E0* self, u32 value, u32 arg2);     // 0x144B70
-void FUN_0013fcd8(void* self);                                     // 0x13FCD8 (docs/sdk.md)
-void FUN_0013fd48(void* self);                                     // 0x13FD48
 void FUN_0015b4c4(s32 type, void* obj);                            // 0x15B4C4
 void FUN_00157270(void* arg0, s32 arg1, void* arg2);               // 0x157270
 void FUN_00157118(void* arg0, void* arg1, u16 arg2);               // 0x157118

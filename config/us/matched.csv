@@ -106,6 +106,7 @@ address,name,unit
 00120c08,FUN_00120c08,src/game/unsorted/const_arg_tails
 00120c10,FUN_00120c10,src/game/unsorted/const_arg_tails
 001218f0,FUN_001218f0,src/game/unsorted/release_if_8
+001219dc,cfguInit,src/sdk/cfg
 00121dd4,FUN_00121dd4,src/game/unsorted/pooled_returns
 0012264c,FUN_0012264c,src/game/unsorted/empty_and_const
 001226d4,FUN_001226d4,src/game/unsorted/clamp_range_by_kind
@@ -121,6 +122,7 @@ address,name,unit
 001246a8,FUN_001246a8,src/game/unsorted/global_byte_loads
 001246b8,FUN_001246b8,src/game/unsorted/global_byte_loads
 001246c8,FUN_001246c8,src/game/unsorted/global_byte_loads
+001246d8,FUN_001246d8,src/sdk/applet
 00124830,FUN_00124830,src/game/unsorted/global_byte_loads
 00124cd8,FUN_00124cd8,src/game/unsorted/zero_stores_byte_tests
 00124dc0,FUN_00124dc0,src/game/unsorted/offset_tails
@@ -161,6 +163,8 @@ address,name,unit
 0012c7dc,FUN_0012c7dc,src/game/unsorted/ui_common_layouts_users
 0012c88c,FUN_0012c88c,src/game/grezzo/class_0063aa60
 0012d0b8,FUN_0012d0b8,src/game/unsorted/free_layout_entries
+0012db88,FUN_0012db88,src/sdk/cfg
+0012dc04,FUN_0012dc04,src/sdk/cfg
 0012e05c,FUN_0012e05c,src/game/unsorted/sub_halfword_exchange_24
 0012e08c,FUN_0012e08c,src/game/unsorted/sub_byte_exchange_24
 0012e09c,FUN_0012e09c,src/game/unsorted/halfword_a_clear_rest
@@ -194,8 +198,10 @@ address,name,unit
 0012fecc,FUN_0012fecc,src/game/unsorted/global_byte_loads
 0012fee0,FUN_0012fee0,src/game/unsorted/pooled_returns
 0012feec,FUN_0012feec,src/game/unsorted/global_byte_loads
+0012fefc,FUN_0012fefc,src/sdk/applet
 0012ff88,FUN_0012ff88,src/game/unsorted/global_byte_loads
 0012ff98,FUN_0012ff98,src/game/unsorted/global_byte_loads
+0012ffa8,FUN_0012ffa8,src/sdk/applet
 001300b4,FUN_001300b4,src/game/unsorted/global_byte_loads
 001300c4,FUN_001300c4,src/game/unsorted/global_byte_loads
 0013024c,APT_ReplySleepNotificationComplete_Locked,src/game/unsorted/report_failure_with_pc
@@ -280,6 +286,7 @@ address,name,unit
 0013c6ac,FUN_0013c6ac,src/game/unsorted/os_critical_section
 0013c774,FUN_0013c774,src/game/unsorted/swapped_arg_calls
 0013c784,CFGU_GetSystemLanguage,src/game/unsorted/byte_of_block_a0002
+0013c804,FUN_0013c804,src/sdk/open_service
 0013c9bc,FUN_0013c9bc,src/game/unsorted/dsp_program_sleep
 0013ca24,FUN_0013ca24,src/game/unsorted/dsp_program_sleep
 0013cb38,FUN_0013cb38,src/game/unsorted/call_114458_or_error
@@ -299,9 +306,12 @@ address,name,unit
 0013f448,FUN_0013f448,src/game/unsorted/global_byte_loads
 0013f458,FUN_0013f458,src/game/unsorted/global_word_loads
 0013f668,FUN_0013f668,src/game/unsorted/global_byte_loads
+0013f67c,FUN_0013f67c,src/sdk/applet
 0013f728,APT_NotifyToWait_Locked,src/game/unsorted/report_failure_with_pc
 0013f85c,APT_ReplySleepQuery_Locked,src/game/unsorted/report_failure_with_pc
 0013fcc4,FUN_0013fcc4,src/game/unsorted/cameras_save_or_restore
+0013fcd8,FUN_0013fcd8,src/sdk/camera
+0013fd48,FUN_0013fd48,src/sdk/camera
 00140328,FUN_00140328,src/game/unsorted/global_byte_loads
 00140448,Unk63B464_Ctor,src/game/grezzo/class_0063b464
 00140640,FUN_00140640,src/game/unsorted/global_word_loads
@@ -506,6 +516,7 @@ address,name,unit
 001636c8,FUN_001636c8,src/game/unsorted/fatal_on_failure
 001636e4,FUN_001636e4,src/game/unsorted/fatal_on_failure
 00163700,FUN_00163700,src/game/unsorted/fatal_on_failure
+0016371c,Y2RU_StartConversion_CheckResult,src/sdk/y2r
 00163744,Y2RU_IsBusyConversion_ByValue,src/game/unsorted/fatal_on_failure
 00163760,FUN_00163760,src/game/unsorted/fatal_on_failure
 0016377c,FUN_0016377c,src/game/unsorted/fatal_on_failure
@@ -950,6 +961,7 @@ address,name,unit
 001cfa3c,FUN_001cfa3c,src/game/unsorted/play_anim_unless_playing_or_1eb
 001cfa74,FUN_001cfa74,src/game/unsorted/magic_meter_frames
 001cfcf4,FUN_001cfcf4,src/game/unsorted/out_word_flag_true
+001d016c,FUN_001d016c,src/sdk/infrared
 001d0344,FUN_001d0344,src/game/unsorted/byte_ptr_call_1d649c
 001d0f28,FUN_001d0f28,src/game/unsorted/stop_playing_nodes
 001d0f8c,FUN_001d0f8c,src/game/unsorted/object_30_call_1d698c
@@ -963,6 +975,7 @@ address,name,unit
 001d41d4,Math3D_PointRelativeToCubeVertices,src/game/sys_math3d
 001d5348,Unk7CDB30_Dtor,src/game/unsorted/unk_7cdb30_dtor
 001d5ca8,FUN_001d5ca8,src/game/unsorted/byte_8_of_6b0970_sub
+001d5d44,FUN_001d5d44,src/sdk/infrared
 001d60d0,FUN_001d60d0,src/game/unsorted/call_on_global_with_args
 001d633c,FUN_001d633c,src/game/unsorted/buffer_size_by_kind
 001d6430,FUN_001d6430,src/game/unsorted/add_count_to_30
@@ -5323,7 +5336,9 @@ address,name,unit
 005d0398,FUN_005d0398,src/game/unsorted/global_6a3e14_word_pairs
 005d03e4,APT_IsRegistered_Locked,src/game/unsorted/report_failure_with_pc
 005d0548,FUN_005d0548,src/game/unsorted/copy_two_by_four_blocks
+005d07fc,FUN_005d07fc,src/sdk/applet
 005d0b10,FUN_005d0b10,src/game/unsorted/pass_args_plus_one
+005d0b24,FUN_005d0b24,src/sdk/applet
 005d0cfc,FUN_005d0cfc,src/game/unsorted/record_clear_5d0cfc
 005d0df8,FUN_005d0df8,src/game/unsorted/fatal_unless_c8a0cffc
 005d0e28,FUN_005d0e28,src/game/unsorted/address_tails

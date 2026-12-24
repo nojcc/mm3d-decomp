@@ -65,7 +65,7 @@ BUILD = ROOT / "build" / VERSION
 BASE_ADDR = 0x100000
 ARMCC = ROOT / "tools_cache" / "armcc" / "5.04" / "b82" / "bin" / "armcc.exe"
 # Nintendo's SDK was built with RVCT 4.1 (docs/sdk.md, "The compiler"): its files are in src/sdk/ and use it, with
-# the same flags.
+# the same flags and SDK_CFLAGS.
 SDK_ARMCC = ROOT / "tools_cache" / "armcc" / "4.1" / "b1049" / "bin" / "armcc.exe"
 SDK_SRC = ROOT / "src" / "sdk"
 # docs/compiler.md. --multibyte-chars --locale=japanese are left out: wibo cannot set
@@ -75,6 +75,7 @@ CFLAGS = (
     "--cpp --arm --force_new_nothrow --signed_chars --data-reorder --split_sections "
     "--forceinline -O3 -Otime"
 ).split()
+SDK_CFLAGS = ["--fpu=softvfp"]
 INCLUDES = ["include", "src"]
 AUTO_NAME = re.compile(r"^(FUN|DAT|LAB|PTR)_([0-9a-fA-F]{8})$")
 # Sections of an armcc object that never reach the image.
@@ -230,8 +231,13 @@ def armcc_for(src):
     return SDK_ARMCC if SDK_SRC in src.parents else ARMCC
 
 
+def cflags_for(src):
+    """The compile options of a source file."""
+    return CFLAGS + SDK_CFLAGS if SDK_SRC in src.parents else CFLAGS
+
+
 def compile_cmd(src, obj, variant):
-    cmd = ["wibo", str(armcc_for(src)), "-c", *CFLAGS]
+    cmd = ["wibo", str(armcc_for(src)), "-c", *cflags_for(src)]
     if variant == "context":
         cmd.append("-DNON_MATCHING")
     for inc in INCLUDES:

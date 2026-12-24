@@ -28,7 +28,7 @@ Options:
   --min-ratio R     report candidates scoring at least R (default 0.8)
   --top K           candidates per function (default 3)
   --unnamed         only candidates with no name in symbols/functions.csv yet
-  --sdk             compile with the SDK's compiler, RVCT 4.1 b1049 (docs/sdk.md)
+  --sdk             compile with the SDK's compiler and options (docs/sdk.md)
   --json            machine-readable output
 
 Exit codes: 0 done, 1 a compile failed or no function was read, 77 no code.bin or
@@ -185,9 +185,8 @@ def compile_sources(sources, includes, outdir, sdk=False):
         print("near_match: no compiler; run tools/setup_toolchain.sh")
         sys.exit(77)
     tag = "/".join(armcc.parts[-4:-2])  # 5.04/b82
-    compiler_probe.compile_all(
-        sources, [tag], " ".join(build.CFLAGS), [os.path.relpath(i, ROOT) for i in includes], outdir
-    )
+    flags = build.CFLAGS + build.SDK_CFLAGS if sdk else build.CFLAGS
+    compiler_probe.compile_all(sources, [tag], " ".join(flags), [os.path.relpath(i, ROOT) for i in includes], outdir)
     objs = []
     for src in sources:
         stem = os.path.splitext(os.path.basename(src))[0]
@@ -209,7 +208,7 @@ def main():
     ap.add_argument("--min-ratio", type=float, default=0.8)
     ap.add_argument("--top", type=int, default=3)
     ap.add_argument("--unnamed", action="store_true")
-    ap.add_argument("--sdk", action="store_true", help="compile with the SDK's compiler, RVCT 4.1 b1049")
+    ap.add_argument("--sdk", action="store_true", help="compile with the SDK's compiler and options")
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args()
     if not args.sources and not args.objects:

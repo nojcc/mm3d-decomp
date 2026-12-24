@@ -6,11 +6,6 @@
 
 #include "global.h"
 
-extern "C" {
-// Sends result and pc in the request at 0x7B2940 (0xD798) through 0x121BFC: a fatal error report.
-void FUN_00192e1c(s32 result, u32 pc); // 0x192E1C
-}
-
 // A failed result (bit 31 set) goes to FUN_00192e1c with the caller's pc, taken before the test.
 inline void Unk63ACDC_FatalIfFailed(s32 result, u32 pc) {
     if (result & 0x80000000) {

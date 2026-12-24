@@ -505,7 +505,7 @@ python3 tools/probes/run.py    # compiles both probes with three builds, compare
 
 ## The SDK
 
-Nintendo's SDK code in the image was not built with 5.04 build 82 but with RVCT 4.1, with the same flags. Files in
+Nintendo's SDK code in the image was not built with 5.04 build 82 but with RVCT 4.1, with the same flags and `--fpu=softvfp`. Files in
 `src/sdk/` are compiled with 4.1 b1049 ([`sdk.md`](./sdk.md#the-compiler)).
 
 ## Getting it

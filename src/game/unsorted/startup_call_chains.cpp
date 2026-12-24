@@ -4,11 +4,11 @@
  * and 0x4000000. FUN_00108300 (0x108300): calls FUN_00121904, FUN_00121950 and FUN_0012a0e8. Written from the game's
  * code. */
 #include "global.h"
+#include "sdk/srv.h"
 
 extern "C" {
 
 void FUN_001082e4(void); // 0x1082E4
-void srvInit(void);      // 0x15209C
 
 void FUN_0015208c(void) {
     FUN_001082e4();

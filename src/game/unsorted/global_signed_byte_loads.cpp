@@ -1,12 +1,12 @@
 /* armcc 5.04 b82 matched TU. */
 /* Returns a signed byte from a global. No assert string names the file. */
 #include "global.h"
+#include "sdk/applet.h"
 #include "unk_6a3ea4.h"
 
 extern "C" {
 
 extern char D_0068D540;
-extern char D_006A3DD8;
 extern char D_006A3DF8;
 extern char D_006A3E14;
 extern char D_006A4048;
@@ -30,7 +30,7 @@ s32 FUN_0012ea98(void) {
 }
 
 s32 FUN_0012f804(void) {
-    return *(s8*)(&D_006A3DD8 + 2);
+    return D_006A3DD8.unk_2;
 }
 
 s32 FUN_0012f89c(void) {
