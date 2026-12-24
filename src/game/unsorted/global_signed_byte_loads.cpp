@@ -1,6 +1,7 @@
 /* armcc 5.04 b82 matched TU. */
 /* Returns a signed byte from a global. No assert string names the file. */
 #include "global.h"
+#include "unk_6a3ea4.h"
 
 extern "C" {
 
@@ -8,7 +9,6 @@ extern char D_0068D540;
 extern char D_006A3DD8;
 extern char D_006A3DF8;
 extern char D_006A3E14;
-extern char D_006A3EA4;
 extern char D_006A4048;
 extern char D_006A405C;
 extern char D_006A40A8;
@@ -86,7 +86,7 @@ s32 FUN_001b2650(void) {
 }
 
 s32 FUN_001c12b0(void) {
-    return *(s8*)(&D_006A3EA4 + 1);
+    return D_006A3EA4.loaded;
 }
 
 s32 FUN_001ceff4(void) {

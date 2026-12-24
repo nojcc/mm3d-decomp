@@ -7,10 +7,9 @@ extern "C" {
 
 extern char D_00729000;
 void FUN_00116630(void* a, void* b, s32 c); // 0x116630
-void Input_ReadTouch(u8* self);             // 0x11618C
 
 void FUN_00107228(u8* self) {
     FUN_00116630(&D_00729000, self + 0x28, 0);
-    Input_ReadTouch(self);
+    Input_ReadTouch((TouchInput*)self);
 }
 }

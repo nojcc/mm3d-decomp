@@ -41,7 +41,6 @@ extern char D_006B091C;
 extern char D_006B094C;
 extern char D_006B09A8;
 extern char D_006B09AC;
-extern char D_006B09B0;
 extern char D_006B09B4;
 extern char D_007761D8;
 extern char D_007781D8;

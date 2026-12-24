@@ -62,6 +62,7 @@ address,name,unit
 00114328,FUN_00114328,src/game/unsorted/global_word_loads
 001149d8,FUN_001149d8,src/game/unsorted/pooled_returns
 001149e4,FUN_001149e4,src/game/unsorted/field_stores
+001149f0,FUN_001149f0,src/game/unsorted/accelerometer_reader_init
 00114f14,FUN_00114f14,src/game/unsorted/frustum_from_projection
 00114fac,FUN_00114fac,src/game/unsorted/float_48_not_negative
 00114fdc,FUN_00114fdc,src/game/unsorted/global_byte_loads
@@ -75,6 +76,7 @@ address,name,unit
 001159fc,FUN_001159fc,src/game/unsorted/global_6a39f8_callback
 00115dfc,FUN_00115dfc,src/game/unsorted/clear_bytes_words_115dfc
 00116050,FUN_00116050,src/game/unsorted/field_stores
+0011618c,Input_ReadTouch,src/game/unsorted/input_read_touch
 0011642c,FUN_0011642c,src/game/unsorted/global_byte_loads
 0011643c,FUN_0011643c,src/game/unsorted/global_byte_loads
 001164e0,FUN_001164e0,src/game/unsorted/byte_writer_append
@@ -277,6 +279,8 @@ address,name,unit
 0013c6ac,FUN_0013c6ac,src/game/unsorted/os_critical_section
 0013c774,FUN_0013c774,src/game/unsorted/swapped_arg_calls
 0013c784,CFGU_GetSystemLanguage,src/game/unsorted/byte_of_block_a0002
+0013c9bc,FUN_0013c9bc,src/game/unsorted/dsp_program_sleep
+0013ca24,FUN_0013ca24,src/game/unsorted/dsp_program_sleep
 0013cb38,FUN_0013cb38,src/game/unsorted/call_114458_or_error
 0013ce48,FUN_0013ce48,src/game/unsorted/s16_clamps
 0013d300,FUN_0013d300,src/game/unsorted/locked_161fa4
@@ -916,6 +920,7 @@ address,name,unit
 001c902c,FUN_001c902c,src/game/unsorted/seq_player_mgr_wrappers
 001c9cbc,FUN_001c9cbc,src/game/unsorted/ocarina_mgr_wrappers
 001ca5ac,FUN_001ca5ac,src/game/grezzo/ocarina_mgr
+001cb5f4,FUN_001cb5f4,src/game/unsorted/finalize_infrared
 001cb960,FUN_001cb960,src/game/unsorted/entry_pair_store_1c18fc
 001cbb0c,FUN_001cbb0c,src/game/unsorted/call_on_global_with_args
 001cbb20,FUN_001cbb20,src/game/unsorted/call_on_global_with_args
@@ -5302,6 +5307,7 @@ address,name,unit
 005c7164,FUN_005c7164,src/game/unsorted/close_handle_word
 005c718c,FUN_005c718c,src/game/unsorted/close_handle_after_151b44
 005c72f8,FUN_005c72f8,src/game/unsorted/clear_three_words_byte_c_2
+005c741c,FUN_005c741c,src/game/unsorted/dsp_program_sleep
 005c7534,FUN_005c7534,src/game/unsorted/empty_and_const
 005c7538,FUN_005c7538,src/game/unsorted/empty_and_const
 005c7660,FUN_005c7660,src/game/unsorted/empty_and_const

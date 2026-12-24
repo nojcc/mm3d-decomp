@@ -11475,3 +11475,44 @@ run,address,name,outcome,words_off,reason
 26,00588f40,EnMm2_WaitForRead,near_miss,2,the compare stays in r2 where the game uses r1; only a second copy of self gives the game's
 26,006032e8,Unk63CDBC_vfunc_28,near_miss,3,self and the index are in each other's registers; only a copy of the index gives the game's
 26,00603738,FUN_00603738,near_miss,9,the game copies the colors through core registers; only a loop counting down with the colors in locals gives that
+27,001149f0,FUN_001149f0,match,0,"an accelerometer reader is cleared, started and read once; in src/game/unsorted/accelerometer_reader_init.cpp"
+27,0011618c,Input_ReadTouch,match,0,"the stylus position with held, pressed, released and repeat; in src/game/unsorted/input_read_touch.cpp"
+27,001cb5f4,FUN_001cb5f4,match,0,finalizes the infrared service and closes its handle; in src/game/unsorted/finalize_infrared.cpp
+27,0013c9bc,FUN_0013c9bc,match,0,unloads the DSP program for sleep after its callbacks; in src/game/unsorted/dsp_program_sleep.cpp
+27,0013ca24,FUN_0013ca24,match,0,loads the DSP program again after sleep; in src/game/unsorted/dsp_program_sleep.cpp
+27,005c741c,FUN_005c741c,match,0,"as FUN_0013c9bc, keeping whether it unloaded the program; in src/game/unsorted/dsp_program_sleep.cpp"
+27,001d5d44,FUN_001d5d44,near_miss,2,the same C matches exactly with armcc 4.1 b1454; compares the result with 0xF9610C02 loaded whole; armcc 5.04 loads its negation and uses cmn
+27,0013c47c,FUN_0013c47c,near_miss,2,1 word off with armcc 4.1 b1454; compares the result with 0xF9610C02 loaded whole; armcc 5.04 loads its negation and uses cmn
+27,001d5a00,FUN_001d5a00,near_miss,2,1 word off with armcc 4.1 b1454; compares the result with 0xF9610C02 loaded whole; armcc 5.04 loads its negation and uses cmn
+27,0013c4bc,FUN_0013c4bc,near_miss,14,"the success test is ands with bpl, and the failure block follows it; compares the result with 0xF9610C02 loaded whole; armcc 5.04 loads its negation and uses cmn"
+27,001d016c,FUN_001d016c,near_miss,25,"the success test is and, cmp #0, movge as armcc 4.1 writes it; compares the result with 0xF9610C02 loaded whole; armcc 5.04 loads its negation and uses cmn"
+27,001d5e64,FUN_001d5e64,near_miss,27,"the success tests are ands with bmi and and, cmp #0, strge as armcc 4.1 writes them; compares the result with 0xF9610C02 loaded whole; armcc 5.04 loads its negation and uses cmn"
+27,001d536c,FUN_001d536c,near_miss,47,"the success test is ands with bpl, and the shared memory object is addressed apart; compares the result with 0xF9610C02 loaded whole; armcc 5.04 loads its negation and uses cmn"
+27,00161fa4,FUN_00161fa4,near_miss,12,"compares the result with 0xD8606408 loaded whole, where armcc 5.04 uses cmn unless the constant is on the left; the thread object is addressed twice"
+27,001cac24,FUN_001cac24,near_miss,438,"the infrared thread loop: atomic stores of every field, and the result tests as armcc 4.1 writes them; far from the game in block order and stack layout"
+27,00108518,FUN_00108518,near_miss,72,a gyroscope reader constructor: the tick constant arithmetic and the block order differ
+27,00219400,Motion_Update,near_miss,190,the rotation matrix built from three sine and cosine lookups: the lookups share one loop pair in the game
+27,00105644,Motion_Init,near_miss,5,"an inline function returning the reader early gives the out-of-line block that creates it; the game also reads the reader again after the test, where the C reuses the value"
+27,001d55f0,FUN_001d55f0,near_miss,67,"the 64-bit wait time is an unsigned multiply with a zero high word, and nops surround the inlined calls"
+27,001d57ac,FUN_001d57ac,near_miss,108,the reply packet copy and the retry loop: the stack objects and the exit order differ
+27,0013c120,FUN_0013c120,near_miss,14,the game saves r4 for the zero and builds the two arguments with strd
+27,001514d0,FUN_001514d0,near_miss,21,the path object is built with strd and stored in a different order
+27,00121130,FUN_00121130,near_miss,19,"the archive handle is loaded before the object is tested for NULL, in other registers"
+27,00112ff0,FUN_00112ff0,near_miss,60,the size sum and the two failure blocks: the block order differs
+27,005c6a8c,FUN_005c6a8c,near_miss,7,the 64-bit handle is cleared with two word stores of a saved zero; the C clears it with strd
+27,005c6750,FUN_005c6750,near_miss,12,the path is copied with one more saved register for the zero argument
+27,005c6864,FUN_005c6864,near_miss,13,the pool pointer and its lock are in each other's registers
+27,005c6914,FUN_005c6914,near_miss,19,the option word is built with one bit field more than the C gives
+27,00107d7c,FUN_00107d7c,near_miss,15,"the session global is addressed again for each use, and the last failure is a branch out of the function"
+27,005c69cc,FUN_005c69cc,near_miss,19,"the zero and the output pointer are in each other's registers, and the path is copied with its flags in one stm"
+27,0012d26c,FUN_0012d26c,near_miss,169,the four section readers: the order of the member stores and the stack layout differ
+27,00120fd0,FUN_00120fd0,near_miss,71,"the success test is and, cmp #0 as armcc 4.1 writes it; the block order differs"
+27,0016332c,FUN_0016332c,near_miss,44,the game loads the sleep time inside the loop; the C keeps it in a saved register
+27,001cb784,FUN_001cb784,near_miss,10,"the constant 4 and the 0.95 limit are in each other's registers, and so are the two converted gains"
+27,001930ec,FUN_001930ec,near_miss,82,the buffer addresses are swapped by halfword inline; the size tests and registers differ
+27,00163080,FUN_00163080,near_miss,85,the table of 15 output pointers is built on the stack in another order
+27,00162efc,FUN_00162efc,near_miss,39,the event creation is inlined with its own result; the success tests are ands with bpl and bmi
+27,0013d340,FUN_0013d340,near_miss,4,the signed byte at 0x1FF810C0 is read with ldrsb and stored after the next argument; the C uses ldrb
+27,00135a6c,FUN_00135a6c,near_miss,81,the sound system setup: 14 allocations through one inline function whose zero arguments are kept apart
+27,00108328,FUN_00108328,near_miss,24,"the five shared memory addresses are computed in another order, with one kept in ip"
+27,0013c860,FUN_0013c860,near_miss,41,the callback table is cleared by one counted loop over three arrays; the C unrolls it

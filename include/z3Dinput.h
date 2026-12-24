@@ -81,7 +81,21 @@ typedef struct TouchPanelStatus {
     /* 0x0 */ uint16_t x; // the touch screen's pixel, 0 to 319
     /* 0x2 */ uint16_t y;
     /* 0x4 */ uint8_t touched;
+    /* 0x5 */ char unk_5[0x3];
 } TouchPanelStatus; // size = 0x8
+
+// The touch part of the input, kept by Input_ReadTouch. The masks have bit 0 for the stylus.
+typedef struct TouchInput {
+    /* 0x00 */ char unk_00[0x10];
+    /* 0x10 */ void* reader; // the SDK's TouchPanelReader
+    /* 0x14 */ TouchPanelStatus status;
+    /* 0x1C */ uint16_t held;
+    /* 0x1E */ uint16_t pressed;
+    /* 0x20 */ uint16_t released;
+    /* 0x22 */ uint16_t holdTimer;   // reads held for, up to 12
+    /* 0x24 */ uint16_t repeatTimer; // then counts the 3 reads between repeats
+    /* 0x26 */ uint16_t repeat;      // pressed, then held again at each repeat
+} TouchInput;                        // size = 0x28
 #define INPUT_READ_TOUCH_CALL 0x14
 // Pad buttons ORed into the next pad update's held word, then cleared (docs/ocarina.md).
 extern uint32_t gPadInjected; // 0x0072A0DC

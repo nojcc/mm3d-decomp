@@ -1431,7 +1431,17 @@ s32 FUN_005d07fc(s32);
 s32 FUN_001300d8(s32, s32);
 void Y2RU_DriverFinalize(void);
 void y2rExit(u32* handle);
-void FUN_001622ec(void); // 0x1622EC
+void FUN_001622ec(void);                                                      // 0x1622EC
+void Input_ReadTouch(struct TouchInput* self);                                // 0x11618C
+bool TouchPanelReader_ReadLatest(void* reader, struct TouchPanelStatus* out); // 0x122650
+struct Unk1149F0;
+struct Unk1149F0Sample;
+s32 HIDUSER_EnableAccelerometer(void);
+void FUN_001227b4(struct Unk1149F0* self);                                                        // 0x1227B4
+void FUN_0012285c(struct Unk1149F0* self, struct Unk1149F0Sample* out, s32* count, s32 maxCount); // 0x12285C
+s32 IRUSER_FinalizeIrNop(void);                                                                   // 0x151730
+s32 FUN_001c1254(void* self); // 0x1C1254: unmaps shared memory and closes its handle
+s32 FUN_001c1af8(void);       // 0x1C1AF8
 struct Unk5DFEB0;
 void FUN_002041d8(void* model);                                 // 0x2041D8
 void FUN_001b3074(void* model, s32 arg1);                       // 0x1B3074
