@@ -80,4 +80,12 @@ void DemoGetitem_PerformCutsceneActions(DemoGetitem* self, PlayState* play) {
     }
 }
 #endif
+
+// 0x450224, mm's DemoGetitem_Destroy by the destroy slot of the actor's profile (0x668918); mm's is empty, MM3D's frees
+// the model.
+void FUN_00450224(Actor* thisx, PlayState* play) {
+    DemoGetitem* self = (DemoGetitem*)thisx;
+
+    FUN_00511728(&self->model);
+}
 }

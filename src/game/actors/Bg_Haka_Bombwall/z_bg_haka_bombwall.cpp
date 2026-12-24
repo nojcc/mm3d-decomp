@@ -1,19 +1,17 @@
 /* armcc 5.04 b82 matched TU. */
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
- * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_Bg_Haka_Bombwall/z_bg_haka_bombwall.c.
- * Function body as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's: the collision
- * header comes from the actor's object through FUN_0048e800 and FUN_0060a6f8, Init sets the focus 60 units up and makes
- * the actor model (func_003B9C2C) last, and func_80BD6260 is inlined. sBgHakaBombwallInitChain and
- * sBgHakaBombwallCylinderInit are placed at their addresses (symbols/data.csv). */
+ * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_Bg_Haka_Bombwall/z_bg_haka_bombwall.c:
+ * BgHakaBombwall_Init, the init slot of the actor's profile (0x65CE8C). Body as mm's but for `this`, which is `self` in
+ * C++ as in zeldaret/oot3d, and MM3D's: Init makes the actor model (func_003B9C2C) right after the switch check and
+ * takes the collision header from the actor's object through FUN_00334434, and Collider_UpdateCylinder is passed thisx
+ * where mm passes &this->dyna.actor (the same pointer; the game sets up the arguments in that order). func_80BD6260 is
+ * static: MM3D inlines it. */
 #include "game/actors/Bg_Haka_Bombwall/z_bg_haka_bombwall.h"
 
 extern "C" {
 
-#ifdef NON_MATCHING
-// 9 words off: the actionFunc store and the argument setup for func_003B9C2C are scheduled the other way round,
-// and the collision header call's argument setup differs around the game's nop.
 static void func_80BD6260(BgHakaBombwall* self) {
-    self->actionFunc = func_80BD6274;
+    self->actionFunc = FUN_00583730;
 }
 
 void BgHakaBombwall_Init(Actor* thisx, PlayState* play) {
@@ -28,12 +26,22 @@ void BgHakaBombwall_Init(Actor* thisx, PlayState* play) {
         return;
     }
 
-    DynaPolyActor_LoadMesh(play, &self->dyna, FUN_0060a6f8(FUN_0048e800(&self->dyna.actor, play), 0));
+    self->model = func_003B9C2C(&self->dyna.actor, play, 0, 1);
+    DynaPolyActor_LoadMesh(play, &self->dyna, (CollisionHeader*)FUN_00334434(&self->dyna.actor, play, 0));
     Collider_SetCylinder(play, &self->collider, &self->dyna.actor, &sBgHakaBombwallCylinderInit);
-    Collider_UpdateCylinder(&self->dyna.actor, &self->collider);
-    Actor_SetFocus(&self->dyna.actor, 60.0f);
+    Collider_UpdateCylinder(thisx, &self->collider);
     func_80BD6260(self);
-    self->model = func_003B9C2C(&self->dyna.actor, play, 1, 1);
 }
-#endif
+
+// 0x4E0F9C, mm's BgHakaBombwall_Draw by the draw slot of the actor's profile (0x65CE8C): draws the model with a
+// copy of the actor's matrix.
+void FUN_004e0f9c(Actor* thisx, PlayState* play) {
+    BgHakaBombwall* self = (BgHakaBombwall*)thisx;
+    Mtx34 mtx(self->dyna.actor.modelMtx);
+
+    if (self->model != NULL) {
+        FUN_001fe898(self->model, &mtx);
+        FUN_0020a898(self->model, 0);
+    }
+}
 }

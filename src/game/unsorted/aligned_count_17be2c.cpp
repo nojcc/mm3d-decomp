@@ -5,9 +5,9 @@
 
 extern "C" {
 
-u32 FUN_0017be2c(u32 a, s32 b); // 0x17BE2C
+u32 FUN_0017be2c(void* a, s32 b); // 0x17BE2C
 
-u32 FUN_0016ab64(u32* self) {
+u32 FUN_0016ab64(void** self) {
     u32 n = FUN_0017be2c(*self, 32);
 
     if (n < 24) {

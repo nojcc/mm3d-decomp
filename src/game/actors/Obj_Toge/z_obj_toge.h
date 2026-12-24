@@ -21,7 +21,8 @@ typedef void (*ObjTogeActionFunc)(struct ObjToge*, PlayState*);
 // MM3D's offsets.
 typedef struct ObjToge {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x5C];
+    /* 0x1F8 */ void* model; // MM3D's
+    /* 0x1FC */ ColliderCylinder collider;
     /* 0x254 */ ObjTogeActionFunc actionFunc;
     /* 0x258 */ s32 unk_194;
     /* 0x25C */ Vec3f unk_198[2];
@@ -36,6 +37,7 @@ extern f32 D_809A4D0C[]; // 0x0068C8C0
 void func_809A4744(ObjToge* self);                  // 0x446968
 void func_809A481C(ObjToge* self, PlayState* play); // 0x491D60
 void func_809A48AC(ObjToge* self, PlayState* play); // 0x58EAFC
+void FUN_003b3cd8(Actor* thisx, PlayState* play);   // 0x3B3CD8, mm's ObjToge_Destroy
 
 #ifdef __cplusplus
 }

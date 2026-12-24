@@ -16,13 +16,13 @@ void FUN_00164e24(GspCaptureInfo* out) {
         out->top.format &= 7;
     }
     out->bottom.format &= 7;
-    if (out->top.framebuf0 == 0) {
+    if (out->top.framebuf0 == NULL) {
         out->top.format = -1;
     }
-    if (out->top.framebuf1 == 0) {
+    if (out->top.framebuf1 == NULL) {
         out->top.format = -1;
     }
-    if (out->bottom.framebuf0 == 0) {
+    if (out->bottom.framebuf0 == NULL) {
         out->bottom.format = -1;
     }
     out->bottom.framebuf1 = out->bottom.framebuf0;

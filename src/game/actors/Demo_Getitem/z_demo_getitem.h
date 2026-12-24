@@ -27,12 +27,14 @@ typedef struct DemoGetitem {
     /* 0x1FC */ u8 objectSlot;
     /* 0x1FD */ char unk_1FD[0x3];
     /* 0x200 */ DemoGetitemActionFunc actionFunc;
-} DemoGetitem;
+    /* 0x204 */ void* model; // MM3D's
+} DemoGetitem;               // size = 0x208
 
 void DemoGetitem_Wait(DemoGetitem* self, PlayState* play);                   // 0x25F178
 void DemoGetitem_Init(Actor* thisx, PlayState* play);                        // 0x450184
 void DemoGetitem_Draw(Actor* thisx, PlayState* play);                        // 0x498E70
 void DemoGetitem_PerformCutsceneActions(DemoGetitem* self, PlayState* play); // 0x58CCEC
+void FUN_00450224(Actor* thisx, PlayState* play);                            // 0x450224, mm's DemoGetitem_Destroy
 
 #ifdef __cplusplus
 }

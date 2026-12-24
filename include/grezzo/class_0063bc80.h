@@ -37,6 +37,7 @@ struct Unk12593C {
     /* 0x18 */ u8 unk_18;
 }; // size = 0x1C
 
+struct Unk140E10;
 struct Unk63BC80 {
     Unk63BC80();                      // 0x1092CC
     virtual void vfunc_00();          // [0] 0
@@ -52,8 +53,8 @@ struct Unk63BC80 {
 };
 
 extern "C" {
-uint32_t FUN_00140640(void);                // 0x140640: D_006A3A48.unk_08 (src/game/unsorted/global_word_loads.cpp)
-void FUN_00140e10(uint32_t obj, void* arg); // 0x140E10
+uint32_t FUN_00140640(void); // 0x140640: D_006A3A48.unk_08 (src/game/unsorted/global_word_loads.cpp)
+void FUN_00140e10(struct Unk140E10* self, Unk12593C* arg1); // 0x140E10
 }
 
 #endif

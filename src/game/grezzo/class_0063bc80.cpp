@@ -6,5 +6,5 @@
 #include "grezzo/class_0063bc80.h"
 
 void Unk63BC80::vfunc_10() {
-    FUN_00140e10(FUN_00140640(), &unk_D0);
+    FUN_00140e10((Unk140E10*)FUN_00140640(), &unk_D0);
 }

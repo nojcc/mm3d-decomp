@@ -26,7 +26,7 @@ u8 FUN_001c0280(Unk1C0280* self, s32 id, s32 arg) {
     if (self->sound != NULL) {
         FUN_00193e1c(self->sound, 0);
     }
-    s32 ok = FUN_0017bf64(self, (s32)&self->sound, id, arg);
+    s32 ok = FUN_0017bf64(self, &self->sound, id, arg);
     self->unk_DC = id;
     self->unk_E4 = 0;
     if (self->unk_EC != NULL) {

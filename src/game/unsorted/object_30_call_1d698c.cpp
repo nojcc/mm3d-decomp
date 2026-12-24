@@ -10,9 +10,9 @@ typedef struct Unk1D0F8C {
 
 extern "C" {
 
-void FUN_001d698c(void* p, s32 c, u32 a, u32 b); // 0x1D698C
+void FUN_001d698c(void* p, s32 c, void* a, u32 b); // 0x1D698C
 
-void FUN_001d0f8c(Unk1D0F8C* self, u32 a, u32 b) {
+void FUN_001d0f8c(Unk1D0F8C* self, void* a, u32 b) {
     if (self->unk_30 != NULL) {
         FUN_001d698c(self->unk_30, 0, a, b);
     }

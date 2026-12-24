@@ -11,8 +11,8 @@ typedef struct Unk464608 {
 
 extern "C" {
 
-void FUN_00464608(Unk464608* self, void* play, s32 a) {
-    FUN_0032d0f0(self, a);
+void FUN_00464608(Unk464608* self, PlayState* play, CsCmdActorCue* cue) {
+    FUN_0032d0f0(self, cue);
     self->unk_1160 = 4;
     FUN_0046bf8c(&self->skel, (AnimationHeader*)17, 1.0f, 0.0f, FUN_00240c08(&self->skel, (AnimationHeader*)17), 2,
                  -3.0f);

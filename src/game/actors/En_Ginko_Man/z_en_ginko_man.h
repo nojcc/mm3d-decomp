@@ -50,6 +50,7 @@ void EnGinkoMan_SetupIdle(EnGinkoMan* self);                   // 0x4E9E5C
 void FUN_0049d314(EnGinkoMan* self, PlayState* play);          // 0x49D314, mm's EnGinkoMan_Idle
 void EnGinkoMan_BankAward2(EnGinkoMan* self, PlayState* play); // 0x4CAC04
 void EnGinkoMan_Stamp(EnGinkoMan* self, PlayState* play);      // 0x3CEAA0
+void FUN_00458f9c(Actor* thisx, PlayState* play);              // 0x458F9C, mm's EnGinkoMan_Destroy
 
 #ifdef __cplusplus
 }

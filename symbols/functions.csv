@@ -1807,7 +1807,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0021aa14,FUN_0021aa14,,,
 0021b098,FUN_0021b098,_ZN14FaceAnimations12FUN_0021b098EP9PlayState,,
 0021b124,FUN_0021b124,_ZN14FaceAnimations12FUN_0021b124Eii,,
-0021b168,FUN_0021b168,_ZN9Unk7CE45812FUN_0021b168Eiiif,,
+0021b168,FUN_0021b168,_ZN9Unk7CE45812FUN_0021b168EP5Vec3fjif,,
 0021b404,FUN_0021b404,,,
 0021b484,FUN_0021b484,,,
 0021b494,FUN_0021b494,,,
@@ -2431,7 +2431,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00283cf8,ObjTokeidai_TowerOpening_DropCounterweight,,,
 00283fd8,EnFall_StoppedClosedMouthMoon_PerformCutsceneActions,,,
 00284140,func_8089F218,,,
-0028428c,FUN_0028428c,,,
+0028428c,FUN_0028428c,,func_80BD4F9C,"the action BgIkanaBombwall_Init sets for one of its two tiles; ambiguous: the game has 3 functions with its code shape, and no placed caller, table or literal pool names it"
 00284310,BgIkanaDharma_WaitForCutsceneToEnd,,,
 002848e0,ObjLightSwitch_Enabled,
 002849cc,func_809A57F4,,,
@@ -2926,11 +2926,11 @@ vaddr,name,mangled,candidate,candidate_evidence
 002d8ff4,Collider_SetCylinder,,,
 002d9090,DmAh_Init,,,
 002d925c,FUN_002d925c,,,
-002d9370,FUN_002d9370,,,
+002d9370,FUN_002d9370,,DmAl_Destroy,"destroy slot of the actor's profile at 0x668CA4; ambiguous: the game has 49 functions with its code shape, and no placed caller, table or literal pool names it"
 002d9378,DmAn_Init,,,
 002d93b0,FUN_002d93b0,,,
 002d93b4,FUN_002d93b4,,,
-002d94b0,FUN_002d94b0,,,
+002d94b0,FUN_002d94b0,,DmNb_Destroy,"destroy slot of the actor's profile at 0x669EAC; ambiguous: the game has 49 functions with its code shape, and no placed caller, table or literal pool names it"
 002d94b8,FUN_002d94b8,,,
 002d94bc,FUN_002d94bc,,,
 002d94c0,DmZl_Init,,,
@@ -2938,7 +2938,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 002d9964,EnAm_Init,,,
 002d9d3c,FUN_002d9d3c,,,
 002da8f8,FUN_002da8f8,,,
-002db72c,FUN_002db72c,,,
+002db72c,FUN_002db72c,,EnBh_Destroy,"destroy slot of the actor's profile at 0x670EB4; ambiguous: the game has 49 functions with its code shape, and no placed caller, table or literal pool names it"
 002db734,FUN_002db734,,,
 002db738,FUN_002db738,,,
 002dc340,EnDg_Talk,,,
@@ -2981,8 +2981,8 @@ vaddr,name,mangled,candidate,candidate_evidence
 002e7fa8,FUN_002e7fa8,,,
 002e81fc,EnSt_Init,,,
 002e8844,FUN_002e8844,,,
-002e8ec4,EnEgol_Destroy,,,
-002e9670,EnRu_Init,,,
+002e8ec4,EnVm_Destroy,,,
+002e9670,EnZo_Init,,,
 002e9df0,BgUmajump_StopCutscene,,,
 002ea084,FUN_002ea084,,,
 002ea114,EnFz_Damaged,,,
@@ -3390,14 +3390,14 @@ vaddr,name,mangled,candidate,candidate_evidence
 00324230,FUN_00324230,,,
 00324ac4,EnMaruta_WaitToFlatten,,,
 00324dec,FUN_00324dec,,,
-00324e48,FUN_00324e48,,,
+00324e48,FUN_00324e48,,EnMm2_Destroy,"destroy slot of the actor's profile at 0x67D560; ambiguous: the game has 49 functions with its code shape, and no placed caller, table or literal pool names it"
 00324e50,func_80A6FE30,,,
 00324ed8,EnMm3_Init,,,
 00325060,FUN_00325060,,,
 00325cdc,FUN_00325cdc,,,
 00326040,FUN_00326040,,,
 0032623c,EnNnh_Init,,,
-003262d8,FUN_003262d8,,BgHidanFirewall_Destroy,"byte match with this counterpart; ambiguous: another game copy shares its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
+003262d8,FUN_003262d8,,EnNnh_Destroy,"destroy slot of the actor's profile at 0x67F57C; ambiguous: the game has 11 functions with its code shape, and no placed caller, table or literal pool names it"
 00326304,EnNnh_Dialogue,,,
 0032659c,FUN_0032659c,,,
 00326834,FUN_00326834,,,
@@ -3408,7 +3408,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 003272b4,EnPoh_Destroy,,,
 00327314,FUN_00327314,,,
 00327c30,EnPr2_Destroy,,,
-00327e7c,FUN_00327e7c,,,
+00327e7c,FUN_00327e7c,,EnPrz_Destroy,"destroy slot of the actor's profile at 0x6818AC; ambiguous: the game has 49 functions with its code shape, and no placed caller, table or literal pool names it"
 00328508,FUN_00328508,,,
 00328940,EnRd_Dead,,,
 00328ac4,EnRd_AttemptPlayerFreeze,,,
@@ -3979,13 +3979,13 @@ vaddr,name,mangled,candidate,candidate_evidence
 0038e978,ElfMsg2_Init,,,
 0038ea08,FUN_0038ea08,,,
 0038ea0c,ElfMsg3_Init,,,
-0038eb5c,FUN_0038eb5c,,,
+0038eb5c,FUN_0038eb5c,,ElfMsg3_Destroy,"destroy slot of the actor's profile at 0x66E7EC; ambiguous: the game has 49 functions with its code shape, and no placed caller, table or literal pool names it"
 0038ecbc,FUN_0038ecbc,,,
 0038edb8,FUN_0038edb8,,,
 0038f164,FUN_0038f164,,,
 0038f23c,FUN_0038f23c,,,
 0038f244,FUN_0038f244,,,
-0038f2d0,func_80C1D458,,,
+0038f2d0,EnAnd_Update,,,
 0038f340,FUN_0038f340,,,
 0038f394,EnAni_Update,,,
 0038fe54,FUN_0038fe54,,,
@@ -4018,7 +4018,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 003996f8,FUN_003996f8,,,
 0039978c,EnGe3_Update,,,
 00399ec4,FUN_00399ec4,,,
-0039a7a0,FUN_0039a7a0,,,
+0039a7a0,FUN_0039a7a0,,EnGiant_Destroy,"destroy slot of the actor's profile at 0x676D90; ambiguous: the game has 49 functions with its code shape, and no placed caller, table or literal pool names it"
 0039a7a8,FUN_0039a7a8,,,
 0039a808,FUN_0039a808,,,
 0039ab04,func_808F987C,,,
@@ -4061,7 +4061,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 003a525c,EnRat_Draw,,,
 003a66d8,EnRd_WalkToHome,,,
 003a69bc,FUN_003a69bc,,,
-003a69f0,EnRailgibud_Cutscene_Update,,,
+003a69f0,EnRsn_Update,,,
 003a6a14,FUN_003a6a14,,,
 003a6a18,FUN_003a6a18,,,
 003a6a1c,FUN_003a6a1c,,,
@@ -4105,17 +4105,17 @@ vaddr,name,mangled,candidate,candidate_evidence
 003b2a94,ObjDemo_Init,,,
 003b2df8,FUN_003b2df8,,,
 003b3178,func_80B149C0,,,
-003b31f4,FUN_003b31f4,,,
+003b31f4,FUN_003b31f4,,ObjHana_Destroy,"destroy slot of the actor's profile at 0x68ACBC; ambiguous: the game has 49 functions with its code shape, and no placed caller, table or literal pool names it"
 003b31fc,FUN_003b31fc,,,
 003b3200,FUN_003b3200,,,
 003b3770,FUN_003b3770,,,
 003b37b8,FUN_003b37b8,,,
 003b3848,FUN_003b3848,,,
 003b384c,ObjTaru_Init,,,
-003b3cd8,FUN_003b3cd8,,,
-003b4b7c,FUN_003b4b7c,,,
+003b3cd8,FUN_003b3cd8,,ObjToge_Destroy,"destroy slot of the actor's profile at 0x68C8A0; ambiguous: the game has 11 functions with its code shape, and no placed caller, table or literal pool names it"
+003b4b7c,FUN_003b4b7c,,ObjWind_Destroy,"destroy slot of the actor's profile at 0x68CF14; ambiguous: the game has 49 functions with its code shape, and no placed caller, table or literal pool names it"
 003b4c94,FUN_003b4c94,,,
-003b4d68,FUN_003b4d68,,BgDkjailIvy_Destroy,"byte match with this counterpart; ambiguous: 19 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
+003b4d68,FUN_003b4d68,,ObjYasi_Destroy,"destroy slot of the actor's profile at 0x68D160; ambiguous: the game has 19 functions with its code shape, and no placed caller, table or literal pool names it"
 003b4d98,EnSob1_BuyItemWithFanfare,,,
 003b4df4,FUN_003b4df4,,EnSob1_LookToShelf,"byte match with this counterpart; ambiguous: 0 zeldaret functions and 3 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 003b4ecc,EnSob1_FaceShopkeeper,,,
@@ -4291,26 +4291,26 @@ vaddr,name,mangled,candidate,candidate_evidence
 003c3d48,FUN_003c3d48,,,
 003c3d8c,FUN_003c3d8c,,,
 003c4248,BgLadder_Init,,,
-003c473c,FUN_003c473c,,ObjBell_Destroy,"byte match with this counterpart; ambiguous: 0 zeldaret functions and 2 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
+003c473c,FUN_003c473c,,BgSpdweb_Destroy,"destroy slot of the actor's profile at 0x65E1D4; ambiguous: the game has 2 functions with its code shape, and no placed caller, table or literal pool names it"
 003c59dc,FUN_003c59dc,,,
 003c5a9c,Collider_SetTris,,,
 003c5c34,Collider_InitAndSetTris,,,
 003c5ce4,FUN_003c5ce4,,,
 003c70e8,FUN_003c70e8,,,
 003c7128,DmChar06_Init,,,
-003c7188,FUN_003c7188,,,
+003c7188,FUN_003c7188,,DmChar06_Destroy,"destroy slot of the actor's profile at 0x669CF0; ambiguous: the game has 49 functions with its code shape, and no placed caller, table or literal pool names it"
 003c7b54,FUN_003c7b54,,,
 003c7cf8,FUN_003c7cf8,,,
 003c802c,DmHina_Update,,,
 003c8180,FUN_003c8180,,,
 003c8184,FUN_003c8184,,,
 003c8188,FUN_003c8188,,,
-003c8200,FUN_003c8200,,,
+003c8200,FUN_003c8200,,DmStatue_Destroy,"destroy slot of the actor's profile at 0x669F40; ambiguous: the game has 49 functions with its code shape, and no placed caller, table or literal pool names it"
 003c8480,FUN_003c8480,,,
 003c93d0,EffectSsExtra_Spawn,,,
 003c9434,FUN_003c9434,,,
 003c97f0,EffectSsKFire_Update,,,
-003c9a6c,FUN_003c9a6c,,,
+003c9a6c,FUN_003c9a6c,,EnAObj_Destroy,"destroy slot of the actor's profile at 0x670704; ambiguous: the game has 11 functions with its code shape, and no placed caller, table or literal pool names it"
 003c9a98,func_80BEF770,,,
 003c9b88,func_80BEF83C,,,
 003c9d3c,func_80BEEB20,,,
@@ -4381,7 +4381,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 003d49ac,FUN_003d49ac,,EnRd_SquattingDance,same code as FUN_003656d0; mm's EnRd_SquattingDance and EnRd_ClappingDance have the same body
 003d51e0,FUN_003d51e0,,,
 003d52b4,FUN_003d52b4,,func_80995DC4,"byte match with this counterpart; ambiguous: the game has two byte-identical copies (0x2B72F4 and 0x3D52B4), both mm's func_80995DC4 (at the end of the animation, func_80994DA8); 0x2B6FF8 sets 0x2B72F4 as the action and MM3D's func_80994DA8 sets 0x3D52B4, and no placed caller, table or literal pool names either yet"
-003d56a4,FUN_003d56a4,,BgHidanFirewall_Destroy,"byte match with this counterpart; ambiguous: the same body as FUN_003262d8, and 2 game functions share its code shape"
+003d56a4,FUN_003d56a4,,EnSnowwd_Destroy,"destroy slot of the actor's profile at 0x6837BC; ambiguous: the game has 11 functions with its code shape, and no placed caller, table or literal pool names it"
 003d56d0,FUN_003d56d0,,,
 003d58f4,FUN_003d58f4,,,
 003d58f8,FUN_003d58f8,,,
@@ -4417,7 +4417,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 003dbdd4,FUN_003dbdd4,,,
 003dbe7c,FUN_003dbe7c,,,
 003dbed8,ObjSound_Destroy,,,
-003dc0d4,FUN_003dc0d4,,,
+003dc0d4,FUN_003dc0d4,,ObjWturn_Init,"init slot of the actor's profile at 0x68D080; ambiguous: the game has 53 functions with its code shape, and no placed caller, table or literal pool names it"
 003dc0e4,EnSob1_SetupItemPurchased,,,
 003dc190,FUN_003dc190,,EnSob1_CannotBuy,"byte match with this counterpart; ambiguous: 2 zeldaret functions and 3 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 003dc1ec,EnSob1_LookToShopkeeperFromShelf,,,
@@ -4657,11 +4657,11 @@ vaddr,name,mangled,candidate,candidate_evidence
 00402560,EnSnowman_Init,,,
 00402b08,EnSnowman_Destroy,,,
 00402b64,EnSuttari_Init,,,
-00402cdc,FUN_00402cdc,,,
+00402cdc,FUN_00402cdc,,EnTagObj_Init,"init slot of the actor's profile at 0x684EE0; ambiguous: the game has 17 functions with its code shape, and no placed caller, table or literal pool names it"
 00402ce8,FUN_00402ce8,,,
 00402f54,FUN_00402f54,,,
 00403548,FUN_00403548,,,
-0040384c,FUN_0040384c,,,
+0040384c,FUN_0040384c,,EnTanron4_Destroy,"destroy slot of the actor's profile at 0x685340; ambiguous: the game has 49 functions with its code shape, and no placed caller, table or literal pool names it"
 00403c48,FUN_00403c48,,,
 00403c98,EnTanron6_Init,,,
 00403cf4,FUN_00403cf4,,,
@@ -4865,7 +4865,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0041f3a0,FUN_0041f3a0,,,
 0041f3a4,DoorSpiral_Init,,,
 0041f4f4,FUN_0041f4f4,,,
-0041f83c,FUN_0041f83c,,,
+0041f83c,FUN_0041f83c,,EffLastday_Destroy,"destroy slot of the actor's profile at 0x66C32C; ambiguous: the game has 49 functions with its code shape, and no placed caller, table or literal pool names it"
 00420444,EffectSsBomb2_SpawnLayered,,,
 004208dc,EffectSsDFire_Spawn,,,
 00420a2c,EffectSsExtra_Update,,,
@@ -4902,7 +4902,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00424404,FUN_00424404,,,
 00424408,FUN_00424408,,,
 0042440c,FUN_0042440c,,,
-004248f4,FUN_004248f4,,,
+004248f4,FUN_004248f4,,EnDyExtra_Destroy,"destroy slot of the actor's profile at 0x675074; ambiguous: the game has 49 functions with its code shape, and no placed caller, table or literal pool names it"
 004248fc,EnFall_Fireball_Draw,,,
 00424a00,EnFall_Fireball_Update,,,
 00424ca0,EnElfbub_Update,,,
@@ -5142,7 +5142,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0044fd00,EffectSsSibuki_SpawnBurst,,,
 0044fe0c,Cutscene_ActorTranslateAndYawSmooth,,,
 00450184,DemoGetitem_Init,,,
-00450224,FUN_00450224,,,
+00450224,FUN_00450224,,DemoGetitem_Destroy,"destroy slot of the actor's profile at 0x668918; ambiguous: the game has 49 functions with its code shape, and no placed caller, table or literal pool names it"
 00450820,FUN_00450820,,,
 00450a18,FUN_00450a18,,,
 00450e60,DmOpstage_Update,,,
@@ -5171,7 +5171,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00457634,FUN_00457634,,,
 004581d4,EnFuKago_Update,,,
 0045843c,func_809616E0,,,
-00458f9c,FUN_00458f9c,,,
+00458f9c,FUN_00458f9c,,EnGinkoMan_Destroy,"destroy slot of the actor's profile at 0x676E3C; ambiguous: the game has 49 functions with its code shape, and no placed caller, table or literal pool names it"
 00458fa4,FUN_00458fa4,,,
 00459058,FUN_00459058,,,
 0045a06c,EnHg_SetupChasePlayer,,,
@@ -5212,7 +5212,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0045dc20,FUN_0045dc20,,,
 0045de38,FUN_0045de38,,,
 0045e030,FUN_0045e030,,,
-0045e168,FUN_0045e168,,,
+0045e168,FUN_0045e168,,EnScopecoin_Destroy,"destroy slot of the actor's profile at 0x682B74; ambiguous: the game has 49 functions with its code shape, and no placed caller, table or literal pool names it"
 0045e528,FUN_0045e528,,,
 0045e874,EnSnowman_Draw,,,
 0045f6cc,FUN_0045f6cc,,,
@@ -5228,7 +5228,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00464608,FUN_00464608,,,
 00464668,FUN_00464668,,EnHorse_CsRearing,"byte match with this counterpart; ambiguous: 2 game copies share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 004647a0,ItemBHeart_Init,,,
-00464848,FUN_00464848,,,
+00464848,FUN_00464848,,ItemBHeart_Destroy,"destroy slot of the actor's profile at 0x688584; ambiguous: the game has 49 functions with its code shape, and no placed caller, table or literal pool names it"
 00464850,FUN_00464850,,ItemInbox_Draw,"byte match with this counterpart; ambiguous: 672 game copies share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 00464854,FUN_00464854,,ItemInbox_Update,"byte match with this counterpart; ambiguous: 89 game copies share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 004648ac,FUN_004648ac,,,
@@ -5421,7 +5421,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0047cab8,FUN_0047cab8,,,
 0047ce68,FUN_0047ce68,,,
 0047ce6c,FUN_0047ce6c,,,
-0047d7a0,EnNnh_Update,,,
+0047d7a0,EnGamelupy_Update,,,
 0047db1c,FUN_0047db1c,,,
 0047db60,FUN_0047db60,,,
 0047e9ec,func_80C2077C,,,
@@ -5527,7 +5527,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0048e008,FUN_0048e008,,,
 0048e010,func_80A23F90,,,
 0048e104,FUN_0048e104,,func_80A25238,"byte match with this counterpart; ambiguous: 2 zeldaret functions and 1 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
-0048e6d0,FUN_0048e6d0,,,
+0048e6d0,FUN_0048e6d0,,ItemEtcetera_Destroy,"destroy slot of the actor's profile at 0x6885B4; ambiguous: the game has 49 functions with its code shape, and no placed caller, table or literal pool names it"
 0048e74c,FUN_0048e74c,,,
 0048e7ac,func_0048E654,,,
 0048e800,FUN_0048e800,
@@ -5704,7 +5704,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 004a88e8,ObjGrassUnit_Init,,,
 004a8ca0,func_80B1456C,,,
 004a8f58,ObjIceblock_Draw,,,
-004a9428,FUN_004a9428,,,
+004a9428,FUN_004a9428,,ObjJgGakki_Update,"update slot of the actor's profile at 0x68B16C; ambiguous: the game has 49 functions with its code shape, and no placed caller, table or literal pool names it"
 004a9620,ObjMilkBin_Draw,,,
 004a9968,FUN_004a9968,,,
 004a9988,func_80C06768,,,
@@ -5713,7 +5713,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 004a9dbc,func_809A3F0C,,,
 004a9dfc,func_809A3E58,,,
 004a9e90,FUN_004a9e90,,ObjRaillift_Draw,"draw slot of the actor's profile at 0x68BBD8; ambiguous: the game has 46 functions with its code shape, and no placed caller, table or literal pool names it"
-004a9ed0,FUN_004a9ed0,,,
+004a9ed0,FUN_004a9ed0,,ObjRaillift_Update,"update slot of the actor's profile at 0x68BBD8; ambiguous: the game has 2 functions with its code shape, and no placed caller, table or literal pool names it"
 004aa088,FUN_004aa088,,,
 004aa130,FUN_004aa130,,ObjSkateblock_Destroy,"byte match with this counterpart; ambiguous: 0 zeldaret functions and 19 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 004aa160,FUN_004aa160,,ObjSnowball_Draw,"draw slot of the actor's profile at 0x68BE08; ambiguous: the game has 46 functions with its code shape, and no placed caller, table or literal pool names it"
@@ -5830,10 +5830,10 @@ vaddr,name,mangled,candidate,candidate_evidence
 004b6880,FUN_004b6880,,,
 004b6d04,FUN_004b6d04,,,
 004b6d24,FUN_004b6d24,,,
-004b703c,FUN_004b703c,,,
-004b7160,FUN_004b7160,,,
-004b72d4,FUN_004b72d4,,,
-004b74f0,FUN_004b74f0,,,
+004b703c,FUN_004b703c,,EnEndingHero2_Destroy,"destroy slot of the actor's profile at 0x67584C; ambiguous: the game has 49 functions with its code shape, and no placed caller, table or literal pool names it"
+004b7160,FUN_004b7160,,EnEndingHero3_Destroy,"destroy slot of the actor's profile at 0x67586C; ambiguous: the game has 49 functions with its code shape, and no placed caller, table or literal pool names it"
+004b72d4,FUN_004b72d4,,EnEndingHero4_Destroy,"destroy slot of the actor's profile at 0x67588C; ambiguous: the game has 49 functions with its code shape, and no placed caller, table or literal pool names it"
+004b74f0,FUN_004b74f0,,EnEndingHero5_Destroy,"destroy slot of the actor's profile at 0x6758AC; ambiguous: the game has 49 functions with its code shape, and no placed caller, table or literal pool names it"
 004b74f8,FUN_004b74f8,,,
 004b74fc,FUN_004b74fc,,,
 004b7f94,EnGuardNuts_Update,,,
@@ -5939,7 +5939,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 004c7334,FUN_004c7334,,BgCtowerGear_Draw,"draw slot of the profile at 0x65C6D8, the only actor beside BgCtowerRot that uses its object, and a prop as mm's; ambiguous: the game has 3 functions with its code shape, and no placed caller, table or literal pool names it"
 004c76fc,BgDanpeiMovebg_Init,,,
 004c7bdc,BgDblueBalance_Destroy,,,
-004c7c94,FUN_004c7c94,,BgHakaBombwall_Init,"byte match with this counterpart but for MM3D's model and collision header; ambiguous: 0x4C81F4 is named BgHakaBombwall_Init too, and this one's profile (0x65CE8C, id 0x1E7, object_haka_obj) is not yet tied to mm's"
+004c7c94,BgHakaBombwall_Init,,,
 004c7d88,FUN_004c7d88,,,
 004c7d8c,FUN_004c7d8c,,,
 004c7d90,FUN_004c7d90,,func_80B7F564,"byte match with this counterpart; ambiguous: 0 zeldaret functions and 32 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
@@ -5950,7 +5950,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 004c81e4,FUN_004c81e4,,,
 004c81ec,FUN_004c81ec,,,
 004c81f0,FUN_004c81f0,,,
-004c81f4,BgHakaBombwall_Init,
+004c81f4,BgKin2Bombwall_Init,,,
 004c8300,FUN_004c8300,,,
 004c8694,CollisionCheck_HitEffects,,,
 004c99cc,FUN_004c99cc,,,
@@ -6603,8 +6603,8 @@ vaddr,name,mangled,candidate,candidate_evidence
 00519fdc,func_80990948,,,
 0051a454,FUN_0051a454,,,
 0051a458,func_80BD3768,,,
-0051a588,FUN_0051a588,,DmAh_HandleCutscene,"same shape as FUN_0051a74c with the cue, anim and playing flag at 0x92E, 0x944 and 0x94C and the table at 0x668C70; ambiguous: 2 game functions share its code shape"
-0051a74c,FUN_0051a74c,,DmAh_HandleCutscene,"byte match with this counterpart; ambiguous: 0 zeldaret functions and 2 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
+0051a588,DmAh_HandleCutscene,,,
+0051a74c,FUN_0051a74c,,DmAl_HandleCutscene,"the action the actor's init (0x2D9278, the init slot of its profile at 0x668CA4) sets; ambiguous: the game has 2 functions with its code shape, and no placed caller, table or literal pool names it"
 0051a874,FUN_0051a874,,,
 0051a878,DmAn_WaitForObject,,,
 0051af98,EnFz_Disappear,,,
@@ -6678,7 +6678,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0052a6d0,FUN_0052a6d0,,,
 0052a704,FUN_0052a704,,,
 0052a734,FUN_0052a734,,,
-0052a880,EnRu_DoNothing,,,
+0052a880,EnZo_Walk,,,
 0052a924,EnZo_TreadWater,,,
 0052abd0,EnBjt_Talk,,,
 0052ac7c,EnBjt_FollowSchedule,,,
@@ -6699,7 +6699,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0052d05c,EnDrs_Setup,,,
 0052d1c0,EnDrs_Idle,,,
 0052d1c4,FUN_0052d1c4,,EnFr_Init,"mm's body, without a placed table"
-0052d218,FUN_0052d218,,,
+0052d218,FUN_0052d218,,EnFr_Destroy,"destroy slot of the actor's profile at 0x675D48; ambiguous: the game has 49 functions with its code shape, and no placed caller, table or literal pool names it"
 0052d2ac,EnFz_Die,,,
 0052d408,FUN_0052d408,,,
 0052d9bc,FUN_0052d9bc,,,
@@ -7160,7 +7160,8 @@ vaddr,name,mangled,candidate,candidate_evidence
 00583480,FUN_00583480,,,
 00583484,BgIkanaDharma_WaitForHit,,,
 005836d8,FUN_005836d8,,BgAstrBombwall_Standing,"byte match with this counterpart; ambiguous: 2 zeldaret functions and 2 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
-005837b4,func_80BD6274,
+00583730,FUN_00583730,,func_80BD6274,"the action BgHakaBombwall_Init sets; ambiguous: the game has 3 functions with its code shape, and no placed caller, table or literal pool names it"
+005837b4,BgKin2Bombwall_Wait,,,
 00583838,BgDblueElevator_Pause,,,
 00583f90,func_80B818C8,,,
 005843ec,EnTsn_Seahorse_Idle,,,
@@ -7450,9 +7451,9 @@ vaddr,name,mangled,candidate,candidate_evidence
 005a9650,FUN_005a9650,_ZN12SeqPlayerMgr12FUN_005a9650EijP5Vec3f,,
 005a98b0,FUN_005a98b0,_ZN12SeqPlayerMgr12FUN_005a98b0Eii,,
 005a9990,FUN_005a9990,_ZN12SeqPlayerMgr12FUN_005a9990Ev,,
-005a9b18,FUN_005a9b18,_ZN12SeqPlayerMgr12FUN_005a9b18Eiif,,
+005a9b18,FUN_005a9b18,_ZN12SeqPlayerMgr12FUN_005a9b18EP5Vec3fif,,
 005a9b54,FUN_005a9b54,_ZN12SeqPlayerMgr12FUN_005a9b54Ei,,
-005a9bc4,FUN_005a9bc4,_ZN12SeqPlayerMgr12FUN_005a9bc4Eii,,
+005a9bc4,FUN_005a9bc4,_ZN12SeqPlayerMgr12FUN_005a9bc4EP5Vec3fi,,
 005a9c9c,FUN_005a9c9c,_ZN12SeqPlayerMgr12FUN_005a9c9cEv,,
 005a9d4c,FUN_005a9d4c,_ZN12SeqPlayerMgr12FUN_005a9d4cEif,,
 005aa018,ScheduleScreen_DrawTopA,,,

@@ -48,9 +48,6 @@ void ObjDanpeilift_Wait(ObjDanpeilift* self, PlayState* play); // 0x2856CC
 // mm's ObjDanpeilift_DoNothing: a bare `bx lr` in MM3D, of which the game has many.
 void FUN_00284a58(ObjDanpeilift* self, PlayState* play); // 0x284A58
 
-// mm's ObjDanpeilift_Update; the game has two copies of its code (0x4A9ED0, 0x4CE054).
-void FUN_004a9ed0(Actor* thisx, PlayState* play); // 0x4A9ED0
-
 #ifdef __cplusplus
 }
 #endif

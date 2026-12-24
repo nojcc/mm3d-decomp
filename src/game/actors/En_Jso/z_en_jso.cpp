@@ -191,8 +191,8 @@ void EnJso_Init(Actor* thisx, PlayState* play) {
     ActorShape_Init(&self->actor.shape, 0.0f, ActorShadow_DrawCircle, 0.0f);
     self->actor.colChkInfo.damageTable = &sDamageTable;
     self->actor.shape.shadowScale = 0.0f;
-    FUN_00222064(&self->actor, play, &self->skelAnime, 0, (s32)OBJECT_JSO_ANIM_APPEAR, (s32)self->jointTable,
-                 (s32)self->morphTable, EN_JSO_LIMB_COUNT);
+    FUN_00222064(&self->actor, play, &self->skelAnime, 0, (s32)OBJECT_JSO_ANIM_APPEAR, self->jointTable,
+                 self->morphTable, EN_JSO_LIMB_COUNT);
 
     zarInfo = Actor_GetObjectZARInfo(&self->actor, play);
     for (i = 0; i < EN_JSO_AFTERIMAGE_COUNT; i++) {

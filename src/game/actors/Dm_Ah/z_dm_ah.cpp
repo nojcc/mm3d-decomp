@@ -4,7 +4,7 @@
  * `this` is `self`. DmAh_ChangeAnim and DmAh_FindAnjuActor are static: MM3D inlines them. MM3D's DmAh_Init builds
  * the skeleton from the object's archive (Actor_GetObjectZARInfo, ZARInfo_GetCMBByIndex and FUN_004c3b88, with no
  * animation, -1) where mm calls SkelAnime_InitFlex, then sets up the face animations at 0x950. sAnimationInfo is not
- * from C yet (sDmAhAnimationInfo, an extern); mm's DoNothing and HandleCutscene are FUN_0051a454 and FUN_0051a588. */
+ * from C yet (sDmAhAnimationInfo, an extern); mm's DoNothing is FUN_0051a454. */
 #include "game/actors/Dm_Ah/z_dm_ah.h"
 
 extern "C" {
@@ -62,7 +62,7 @@ void DmAh_Init(Actor* thisx, PlayState* play) {
         DmAh_ChangeAnim(self, DMAH_ANIM_1);
         self->actionFunc = FUN_0051a454;
     } else {
-        self->actionFunc = FUN_0051a588;
+        self->actionFunc = DmAh_HandleCutscene;
     }
 }
 #endif

@@ -6,9 +6,9 @@
 
 // One screen's frame buffers.
 typedef struct GspCaptureInfoEntry {
-    /* 0x0 */ u32 framebuf0; // the left eye's on the top screen
-    /* 0x4 */ u32 framebuf1; // the right eye's
-    /* 0x8 */ s32 format;    // -1 when a frame buffer is missing
+    /* 0x0 */ void* framebuf0; // the left eye's on the top screen
+    /* 0x4 */ void* framebuf1; // the right eye's
+    /* 0x8 */ s32 format;      // -1 when a frame buffer is missing
     /* 0xC */ u32 stride;
 } GspCaptureInfoEntry; // size = 0x10
 

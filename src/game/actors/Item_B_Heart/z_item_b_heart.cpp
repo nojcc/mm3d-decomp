@@ -30,7 +30,7 @@ void ItemBHeart_Init(Actor* thisx, PlayState* play) {
         self->baseScale = BHEART_SCALE_NORMAL;
     }
     self->actor.world.pos.y += 20.0f * self->baseScale;
-    self->unk_220 = func_003B9C2C(thisx, play, 1, 1);
+    self->model = func_003B9C2C(thisx, play, 1, 1);
 }
 #ifdef NON_MATCHING
 // 3 words off: the scales' address for the VLDM goes to r0 in the game, r1 here.
@@ -55,4 +55,12 @@ void ItemBHeart_Update(Actor* thisx, PlayState* play) {
     }
 }
 #endif
+
+// 0x464848, mm's ItemBHeart_Destroy by the destroy slot of the actor's profile (0x688584); mm's is empty, MM3D's frees
+// the model.
+void FUN_00464848(Actor* thisx, PlayState* play) {
+    ItemBHeart* self = (ItemBHeart*)thisx;
+
+    func_0048E654(&self->model);
+}
 }

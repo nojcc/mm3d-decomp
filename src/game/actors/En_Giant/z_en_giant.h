@@ -58,6 +58,7 @@ void EnGiant_PlaySound(EnGiant* self);                               // 0x26DB00
 void EnGiant_PlayAndUpdateAnimation(EnGiant* self);                  // 0x33218C
 void EnGiant_Draw(Actor* thisx, PlayState* play);                    // 0x3FAAC0
 void EnGiant_Update(Actor* thisx, PlayState* play);                  // 0x3FAB94
+void FUN_0039a7a0(Actor* thisx, PlayState* play);                    // 0x39A7A0, mm's EnGiant_Destroy
 
 #ifdef __cplusplus
 }

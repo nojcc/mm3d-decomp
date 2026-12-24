@@ -1,6 +1,7 @@
 /* armcc 5.04 b82 matched TU. */
 /* Actor 0x249's Init (0x4C8100), which sets up its scale, collider, shadow and model, and the draw it stores at +0x254
- * (0x508664), which sets the model's matrix and draws it. Written from the game's code. */
+ * (0x508664), which sets the model's matrix and draws it; and its destroy (0x4C81E4), which frees the model. Written
+ * from the game's code. */
 #include "game/actors/Actor_249/z_actor_249.h"
 
 extern "C" {
@@ -25,5 +26,11 @@ void FUN_004c8100(Unk4C8100* self, PlayState* play) {
 void FUN_00508664(Unk4C8100* self, PlayState* play) {
     FUN_001fe898(self->model, &self->actor.modelMtx);
     FUN_0020a898(self->model, 0);
+}
+
+void FUN_004c81e4(Actor* thisx, PlayState* play) {
+    Unk4C8100* self = (Unk4C8100*)thisx;
+
+    func_0048E654(&self->model);
 }
 }

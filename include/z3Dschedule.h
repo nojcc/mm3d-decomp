@@ -72,7 +72,7 @@ typedef struct ScheduleScreen {
     /* 0x518 */ char unk_518[0x84];
     /* 0x59C */ int32_t unk_59C;
     /* 0x5A0 */ char unk_5A0[0x98];
-    /* 0x638 */ uint8_t* dim; // its float at +0xD0 is _DrawTopA's and _DrawTopB's black's alpha
+    /* 0x638 */ struct UiWidget* dim; // its unk_08C.alpha is _DrawTopA's and _DrawTopB's black's alpha
     /* 0x63C */ char unk_63C[0x74];
     /* 0x6B0 */ struct UiLayout* touchOverlay; // queue 5
     /* 0x6B4 */ char unk_6B4[0xDC];

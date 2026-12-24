@@ -27,7 +27,7 @@ void FUN_004390e8(Actor* thisx, PlayState* play) {
     }
     if ((gCommonData.save.eventInf[4] & 2) || (gCommonData.save.eventInf[3] & 0x20)) {
         if (play->sceneNum == 0 || play->sceneNum == 69) {
-            FUN_00486fdc((s32)&thisx->world.pos, 0x100000E);
+            FUN_00486fdc(&thisx->world.pos, 0x100000E);
         }
     }
 }

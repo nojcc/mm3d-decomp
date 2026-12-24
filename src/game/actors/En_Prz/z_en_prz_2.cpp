@@ -11,4 +11,12 @@ void FUN_00304698(EnPrz* self) {
     self->unk_1EA = 1;
     self->actionFunc = FUN_00561ec8;
 }
+
+// 0x327E7C, mm's EnPrz_Destroy by the destroy slot of the actor's profile (0x6818AC); mm's is empty, MM3D's frees the
+// skeleton.
+void FUN_00327e7c(Actor* thisx, PlayState* play) {
+    EnPrz* self = (EnPrz*)thisx;
+
+    FUN_001fd148(&self->skelAnime);
+}
 }

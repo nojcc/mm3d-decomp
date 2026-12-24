@@ -12,4 +12,12 @@ void EnGinkoMan_SetupIdle(EnGinkoMan* self) {
     Actor_ChangeAnimationByInfo2(&self->skelAnime, sEnGinkoManAnimationInfo, GINKO_ANIM_SITTING);
     self->actionFunc = FUN_0049d314;
 }
+
+// 0x458F9C, mm's EnGinkoMan_Destroy by the destroy slot of the actor's profile (0x676E3C); mm's is empty, MM3D's frees
+// the skeleton.
+void FUN_00458f9c(Actor* thisx, PlayState* play) {
+    EnGinkoMan* self = (EnGinkoMan*)thisx;
+
+    FUN_001fd148(&self->skelAnime);
+}
 }

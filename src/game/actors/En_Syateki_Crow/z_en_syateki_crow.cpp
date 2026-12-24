@@ -76,8 +76,7 @@ void EnSyatekiCrow_Init(Actor* thisx, PlayState* play2) {
     }
 
     Actor_ProcessInitChain(&self->actor, sEnSyatekiCrowInitChain);
-    FUN_00222064(&self->actor, play, &self->skelAnime, 0, 0, (s32)self->jointTable, (s32)self->morphTable,
-                 SG_GUAY_LIMB_COUNT);
+    FUN_00222064(&self->actor, play, &self->skelAnime, 0, 0, self->jointTable, self->morphTable, SG_GUAY_LIMB_COUNT);
     Collider_InitJntSph(play, &self->collider);
     Collider_SetJntSph(play, &self->collider, &self->actor, &sEnSyatekiCrowJntSphInit, self->colliderElements);
     CopyF32(&self->collider.elements[0].dim.worldSphere.radius,

@@ -19,7 +19,7 @@ typedef struct EnSi {
     /* 0x1FC */ ColliderSphere collider;
     /* 0x264 */ void* unk_264; // FUN_00504ce8's first result
     /* 0x268 */ void* unk_268; // FUN_00504ce8's second result
-} EnSi;
+} EnSi;                        // size = 0x26C
 
 #define ENSI_GET_CHEST_FLAG(thisx) (((thisx)->params & 0xFC) >> 2)
 
@@ -27,9 +27,6 @@ typedef struct EnSi {
 
 void EnSi_DraggedByHookshot(EnSi* self, PlayState* play); // 0x52A0CC
 void EnSi_Init(Actor* thisx, PlayState* play);            // 0x2E7F14
-
-extern ColliderSphereInit sEnSiSphereInit;          // 0x006832B4, mm's sSphereInit
-extern CollisionCheckInfoInit2 sEnSiColChkInfoInit; // 0x006832EC; mm's sDamageTable follows it
 
 #ifdef __cplusplus
 }

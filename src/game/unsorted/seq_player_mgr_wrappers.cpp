@@ -145,16 +145,16 @@ void FUN_0043660c(void) {
     SeqPlayerMgr::Get().FUN_005a9990();
 }
 
-void FUN_00464b7c(s32 arg0, s32 arg1, f32 arg2) {
-    SeqPlayerMgr::Get().FUN_005a9b18(arg0, arg1, arg2);
+void FUN_00464b7c(Vec3f* pos, s32 arg1, f32 arg2) {
+    SeqPlayerMgr::Get().FUN_005a9b18(pos, arg1, arg2);
 }
 
 void FUN_00464bf8(s32 arg) {
     SeqPlayerMgr::Get().FUN_005a9b54(arg);
 }
 
-void FUN_00486fdc(s32 arg0, s32 arg1) {
-    SeqPlayerMgr::Get().FUN_005a9bc4(arg0, arg1);
+void FUN_00486fdc(Vec3f* pos, s32 arg1) {
+    SeqPlayerMgr::Get().FUN_005a9bc4(pos, arg1);
 }
 
 void Audio_MuteSeqPlayerBgmSub(s8 isMuted) {

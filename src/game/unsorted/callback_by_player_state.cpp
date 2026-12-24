@@ -8,7 +8,7 @@ extern "C" {
 void FUN_0023d728(Player* player, void* arg1) {
     void* func;
 
-    if (FUN_0022af58((char*)player) != 0) {
+    if (FUN_0022af58(player) != 0) {
         func = (void*)FUN_001dd828;
     } else if (FUN_0022b62c(player) != 0) {
         func = (void*)FUN_00203500;

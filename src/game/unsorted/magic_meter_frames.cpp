@@ -6,7 +6,7 @@
 
 typedef struct Unk1CFA74 {
     /* 0x000 */ char unk_000[0x18];
-    /* 0x018 */ char* widget;
+    /* 0x018 */ UiWidget* widget;
     /* 0x01C */ char unk_01C[0x88];
     /* 0x0A4 */ void* player;
     /* 0x0A8 */ void* player2;
@@ -27,7 +27,7 @@ s32 FUN_001cfa74(Unk1CFA74* self) {
         }
         UiAnimPlayer_SetFrame(self->player, magic);
         UiAnimPlayer_SetFrame(self->player2, magicToConsume);
-        UiWidget_SetVisible((UiWidgetPlace*)(self->widget + 0x3C), true);
+        UiWidget_SetVisible(&self->widget->place, true);
     }
 }
 }

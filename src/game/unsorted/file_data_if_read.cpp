@@ -18,7 +18,7 @@ typedef struct Unk182048D {
 
 typedef struct Unk182048 {
     /* 0x00 */ char unk_00[0x4];
-    /* 0x04 */ u32 id;
+    /* 0x04 */ void* unk_04; // what FUN_00199ec8 looks up
 } Unk182048;
 
 extern "C" {
@@ -28,7 +28,7 @@ s32 FUN_00182048(Unk182048* self, u32 unused, void** out) {
         *out = NULL;
         return 1;
     }
-    Unk182048D* d = (Unk182048D*)((Unk182048F*)FUN_00199ec8(self->id))->unk_10;
+    Unk182048D* d = (Unk182048D*)((Unk182048F*)FUN_00199ec8(self->unk_04))->unk_10;
 
     if (d == NULL || d->data == NULL) {
         *out = NULL;

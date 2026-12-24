@@ -3,14 +3,14 @@
  * FUN_001d0360 on D_007C1704 with its two arguments. FUN_001cbb20 (0x1CBB20): calls FUN_001d0404 on D_007C1704 with
  * its two arguments. FUN_001938f0 (0x1938F0): calls FUN_0019347c on D_007C1704 with its three arguments.
  * FUN_001d60d0 (0x1D60D0): calls FUN_001d96d0 on D_007C2D58 with its three arguments. FUN_00105afc (0x105AFC): calls
- * FUN_00108328 on D_007B2D30 with the word at +8 of D_0062BCA4. Written from the game's code. */
+ * FUN_00108328 on D_007B2D30 with the service name at +8 of D_0062BCA4. Written from the game's code. */
 #include "global.h"
 #include "sdk/sound.h"
 #include "unk_7b1558.h"
 
 typedef struct Unk105AFCGlobal {
     /* 0x0 */ char unk_0[0x8];
-    /* 0x8 */ u32 unk_8;
+    /* 0x8 */ const char* serviceName;
 } Unk105AFCGlobal;
 
 extern "C" {
@@ -42,9 +42,9 @@ void FUN_001d60d0(void* a, void* b, void* c) {
 
 extern Unk105AFCGlobal D_0062BCA4;
 extern char D_007B2D30;
-void FUN_00108328(void* self, u32 value); // 0x108328
+void FUN_00108328(void* self, const char* serviceName); // 0x108328: hands the name to srvGetServiceHandle
 
 void FUN_00105afc(void) {
-    FUN_00108328(&D_007B2D30, D_0062BCA4.unk_8);
+    FUN_00108328(&D_007B2D30, D_0062BCA4.serviceName);
 }
 }

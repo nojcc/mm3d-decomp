@@ -9,6 +9,8 @@
 extern "C" {
 #endif
 
+#define SG_GUAY_LIMB_COUNT 8
+
 struct EnSyatekiCrow;
 
 typedef void (*EnSyatekiCrowActionFunc)(struct EnSyatekiCrow*, PlayState*);
@@ -26,8 +28,8 @@ typedef struct EnSyatekiCrow {
     /* 0x2C4 */ Vec3s* pathPoints;
     /* 0x2C8 */ s16 currentPointIndex;
     /* 0x2CA */ s16 maxPointIndex;
-    /* 0x2CC */ char jointTable[0x1A0];
-    /* 0x46C */ char morphTable[0x1A0];
+    /* 0x2CC */ SkelJoint jointTable[SG_GUAY_LIMB_COUNT];
+    /* 0x46C */ SkelJoint morphTable[SG_GUAY_LIMB_COUNT];
     /* 0x60C */ ColliderJntSph collider;
     /* 0x62C */ ColliderJntSphElement colliderElements[1];
 } EnSyatekiCrow;
@@ -35,8 +37,6 @@ typedef struct EnSyatekiCrow {
 #define SG_GUAY_GET_INDEX(thisx) (((thisx)->params & 0xFF00) >> 8)
 #define SG_GUAY_GET_WAIT_MOD(thisx) ((thisx)->params & 0xF)
 #define SG_GUAY_GET_SPEED_MOD(thisx) (((thisx)->params & 0xF0) >> 4)
-
-#define SG_GUAY_LIMB_COUNT 8
 
 extern InitChainEntry sEnSyatekiCrowInitChain[];    // 0x006843B0, mm's sInitChain
 extern ColliderJntSphInit sEnSyatekiCrowJntSphInit; // 0x006843A0, mm's sJntSphInit

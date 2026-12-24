@@ -11,9 +11,7 @@ extern "C" {
 
 typedef struct ObjBell {
     /* 0x000 */ DynaPolyActor dyna;
-    /* 0x20C */ char pad_20C[0xC];
-    /* 0x218 */ ColliderTris colliderTris;
-    /* 0x238 */ char unk_238[0x3C];
+    /* 0x20C */ ColliderSphere collider1;
     /* 0x274 */ ColliderSphere collider2;
     /* 0x2DC */ s16 unk_20C; // mm's names, after their offsets there
     /* 0x2DE */ s16 unk_20E;
@@ -23,9 +21,8 @@ typedef struct ObjBell {
     /* 0x2E6 */ char unk_216[0x6];
     /* 0x2EC */ f32 unk_21C;
     /* 0x2F0 */ f32 unk_220;
-    /* 0x2F4 */ char unk_2F4[0xB8];
-    /* 0x3AC */ void* model;
-} ObjBell;
+    /* 0x2F4 */ char unk_2F4[0x14];
+} ObjBell; // size = 0x308
 
 s32 func_80A35510(ObjBell* self, s32 arg1); // 0x29CC68
 

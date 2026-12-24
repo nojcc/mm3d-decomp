@@ -37,7 +37,7 @@ class Unk7CE458 {
     void FUN_00145c8c(s32 arg); // 0x145C8C
     // Where mm calls AudioSfx_PlaySfx: MM3D passes the frequency and volume scales by value.
     void PlaySfx(u32 sfxId, Vec3f* pos, s32 token, f32 freqScale, f32 volume, s32 arg5, s32 arg6); // 0x1FDC20
-    void FUN_0021b168(s32 arg0, s32 arg1, s32 arg2, f32 arg3);                                     // 0x21B168
+    void FUN_0021b168(Vec3f* pos, u32 sfxId, s32 arg2, f32 arg3);                                  // 0x21B168
     void FUN_0023d51c(f32 arg);                                                                    // 0x23D51C
 
     /* 0x00 */ char unk_00[0x4];

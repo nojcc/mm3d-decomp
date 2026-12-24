@@ -141,7 +141,7 @@ void EnFu_Init(Actor* thisx, PlayState* play) {
         s32 i;
 
         ActorShape_Init(&self->actor.shape, 0.0f, ActorShadow_DrawCircle, 36.0f);
-        FUN_00222064(&self->actor, play, &self->skelAnime, 0, 0, (s32)self->jointTable, (s32)self->morphTable,
+        FUN_00222064(&self->actor, play, &self->skelAnime, 0, 0, self->jointTable, self->morphTable,
                      HONEY_AND_DARLING_LIMB_MAX);
         for (i = 0; i < ARRAY_COUNT(self->models); i++) {
             self->models[i] = FUN_00203a30(&self->actor, play, 135, 1, 1);

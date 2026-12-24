@@ -128,4 +128,12 @@ void EnGiant_Update(Actor* thisx, PlayState* play) {
     }
 }
 #endif
+
+// 0x39A7A0, mm's EnGiant_Destroy by the destroy slot of the actor's profile (0x676D90); mm's is empty, MM3D's frees the
+// skeleton.
+void FUN_0039a7a0(Actor* thisx, PlayState* play) {
+    EnGiant* self = (EnGiant*)thisx;
+
+    FUN_001fd148(&self->skelAnime);
+}
 }

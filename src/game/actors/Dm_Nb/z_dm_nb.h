@@ -29,7 +29,8 @@ typedef struct DmNb {
 
 extern AnimationInfoS sDmNbAnimationInfo[]; // 0x00669ECC
 
-void FUN_0051dc20(DmNb* self, PlayState* play); // 0x51DC20, mm's DmNb_HandleCutscene
+void FUN_0051dc20(DmNb* self, PlayState* play);   // 0x51DC20, mm's DmNb_HandleCutscene
+void FUN_002d94b0(Actor* thisx, PlayState* play); // 0x2D94B0, mm's DmNb_Destroy
 
 #ifdef __cplusplus
 }

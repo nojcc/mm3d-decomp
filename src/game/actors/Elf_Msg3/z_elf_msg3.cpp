@@ -2,7 +2,7 @@
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_Elf_Msg3/z_elf_msg3.c.
  * Function body as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and the second argument MM3D's
  * CutsceneManager_IsNext and CutsceneManager_Queue take (include/functions.h). ElfMsg3_Init (NON_MATCHING) clears
- * MM3D's unk_1FC first and inlines func_80A2CD1C and ElfMsg3_SetupAction (static). func_80A2CF7C inlines func_80A2CF50,
+ * MM3D's model first and inlines func_80A2CD1C and ElfMsg3_SetupAction (static). func_80A2CF7C inlines func_80A2CF50,
  * which is static here, and tests player->actor.world.pos.y >= world.pos.y where mm tests world.pos.y <= the player's.
  */
 #include "game/actors/Elf_Msg3/z_elf_msg3.h"
@@ -52,7 +52,7 @@ static s32 func_80A2CD1C(ElfMsg3* self, PlayState* play) {
 void ElfMsg3_Init(Actor* thisx, PlayState* play) {
     ElfMsg3* self = (ElfMsg3*)thisx;
 
-    self->unk_1FC = 0;
+    self->model = NULL;
     if (!func_80A2CD1C(self, play)) {
         Actor_ProcessInitChain(&self->actor, sInitChain);
         if (ABS_ALT(self->actor.home.rot.x) == 0) {
@@ -112,4 +112,11 @@ void func_80A2CF7C(ElfMsg3* self, PlayState* play) {
 }
 #endif
 
+// 0x38EB5C, mm's ElfMsg3_Destroy by the destroy slot of the actor's profile (0x66E7EC); mm's is empty, MM3D's frees the
+// model.
+void FUN_0038eb5c(Actor* thisx, PlayState* play) {
+    ElfMsg3* self = (ElfMsg3*)thisx;
+
+    func_0048E654(&self->model);
+}
 } // extern "C"

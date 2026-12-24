@@ -16,7 +16,7 @@ struct Unk63BE0C {
     /* 0x00 */ void* vtable;
     /* 0x04 */ char unk_04[0x38];
     /* 0x3C */ s32 unk_3C;
-    /* 0x40 */ u32 unk_40;
+    /* 0x40 */ void* unk_40; // the table; it starts at the next word boundary
 };
 
 #endif

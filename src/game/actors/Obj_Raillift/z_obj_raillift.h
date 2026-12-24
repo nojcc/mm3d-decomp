@@ -19,6 +19,7 @@ typedef void (*ObjRailliftActionFunc)(struct ObjRaillift*, PlayState*);
 #define OBJRAILLIFT_GET_PATH_INDEX(thisx) ((thisx)->params & 0x7F)
 #define OBJRAILLIFT_GET_STARTING_POINT(thisx) (((thisx)->params >> 7) & 0x1F)
 #define OBJRAILLIFT_GET_SPEED(thisx) ((thisx)->home.rot.z * 0.1f)
+#define OBJRAILLIFT_REACT_TO_PLAYER_ON_TOP(thisx) (((thisx)->params >> 0xE) & 1)
 
 typedef enum {
     /* 0 */ OOT_WATER_TEMPLE_WATERFALL_PLATFORM,
@@ -59,6 +60,7 @@ void FUN_004bf1ec(Actor* thisx, PlayState* play);          // 0x4BF1EC, mm's Obj
 void ObjRaillift_Init(Actor* thisx, PlayState* play);      // 0x467018
 void ObjRaillift_Idle(ObjRaillift* self, PlayState* play); // 0x3448E0
 void ObjRaillift_StartCutscene(ObjRaillift* self, PlayState* play); // 0x447930
+void FUN_004a9ed0(Actor* thisx, PlayState* play);                   // 0x4A9ED0, mm's ObjRaillift_Update
 
 #ifdef __cplusplus
 }

@@ -184,7 +184,7 @@ byte at +8 is set, `promptLayout` on 2 at order 1. The update (0x5B48CC) runs th
 | `ScheduleScreen_DrawTouchB` (0x5AAEC0) | `touchB` on 5 | 0x5ABB94 | not seen |
 
 `topA` and `topB` are one layout, as are `touchA` and `touchB`. The black is
-`func_0017998C(func_00175A88(), 4, {0, 0, 0, alpha}, 0)` while `dim`'s float at +0xD0 is above 0.
+`func_0017998C(func_00175A88(), 4, {0, 0, 0, alpha}, 0)` while `dim`'s alpha (`unk_08C.alpha`, +0xD0) is above 0.
 The list's rows run past the top screen's bottom edge and scroll up under the title bar; the
 entry page parks a stamp below the touch screen's bottom edge. In an empty notebook the entry's
 update takes B alone: a touch on Return does nothing there with or without our patch (nbtouch);

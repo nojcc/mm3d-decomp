@@ -21,10 +21,13 @@ typedef struct EnDyExtra {
     /* 0x200 */ s16 timer;
     /* 0x202 */ char unk_202[0x2];
     /* 0x204 */ f32 alphaScale;
-} EnDyExtra;
+    /* 0x208 */ char unk_208[0x18];
+    /* 0x220 */ void* model; // MM3D's
+} EnDyExtra;                 // size = 0x224
 
 void EnDyExtra_WaitForTrigger(EnDyExtra* self, PlayState* play); // 0x56F448
 void EnDyExtra_Fall(EnDyExtra* self, PlayState* play);           // 0x55085C
+void FUN_004248f4(Actor* thisx, PlayState* play);                // 0x4248F4, mm's EnDyExtra_Destroy
 
 #ifdef __cplusplus
 }

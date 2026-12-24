@@ -17,7 +17,7 @@ typedef struct Unk389DE0 {
 extern "C" {
 
 void FUN_00389de0(Unk389DE0* self, PlayState* play) {
-    FUN_00222064(&self->actor, play, &self->skelAnime, 0, 3, (s32)self->jointTable, (s32)self->morphTable, 15);
+    FUN_00222064(&self->actor, play, &self->skelAnime, 0, 3, self->jointTable, self->morphTable, 15);
     self->skelAnime.playSpeed = 3.0f;
     self->skelAnime.unk_89 = 1;
     self->actor.draw = (ActorFunc)FUN_0054603c;

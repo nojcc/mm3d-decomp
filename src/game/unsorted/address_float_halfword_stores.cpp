@@ -11,7 +11,6 @@ void FUN_00481db4(void);
 void FUN_00491c80(void);
 void FUN_005703dc(void);
 void ObjMure_CulledState(void);
-void ObjWturn_Idle(void);
 void ObjSwitch_EyeSwitchClosing(void);
 void ObjSwitch_LargeFloorSwitchRiseUp(void);
 void func_80ACF9A8(void);
@@ -26,10 +25,6 @@ void FUN_002d296c(char* self) {
 
 void FUN_0030c358(char* self) {
     *(void**)(self + 524) = (void*)FUN_005703dc;
-}
-
-void FUN_003dc0d4(char* self) {
-    *(void**)(self + 504) = (void*)ObjWturn_Idle;
 }
 
 void FUN_003ec8fc(char* self) {

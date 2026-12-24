@@ -15,11 +15,12 @@ typedef void (*EnMm2ActionFunc)(struct EnMm2*, PlayState*);
 
 typedef struct EnMm2 {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ struct Model* model;
+    /* 0x1F8 */ void* model;
     /* 0x1FC */ EnMm2ActionFunc actionFunc;
 } EnMm2;
 
 void EnMm2_WaitForRead(EnMm2* self, PlayState* play); // 0x588F40
+void FUN_00324e48(Actor* thisx, PlayState* play);     // 0x324E48, mm's EnMm2_Destroy
 
 #ifdef __cplusplus
 }

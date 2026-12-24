@@ -16,8 +16,9 @@ float FUN_0022a39c(char* self) {
     return *(s16*)(self + 0x26);
 }
 
-uint32_t FUN_0022af58(char* play) {
-    return *(uint32_t*)(play + 0x11DB8) & 0x80000000;
+// mm's Player_CheckHostileLockOn.
+uint32_t FUN_0022af58(Player* self) {
+    return self->stateFlags3 & PLAYER_STATE3_HOSTILE_LOCK_ON;
 }
 
 // mm's Player_FriendlyLockOnOrParallel.

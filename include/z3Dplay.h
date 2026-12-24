@@ -181,6 +181,15 @@ typedef struct TransitionActorEntry {
     /* 0x0E */ u16 params;
 } TransitionActorEntry; // size = 0x10
 
+// From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, src/overlays/actors/ovl_En_Invadepoh/z_en_invadepoh.c.
+// FUN_00501f54 runs PlayState's and FUN_00501df4 draws them.
+typedef struct EnInvadepohEffect {
+    /* 0x0 */ s8 type;
+    /* 0x1 */ s8 timer;
+    /* 0x2 */ u8 alpha;
+    /* 0x4 */ Vec3f pos;
+} EnInvadepohEffect; // size = 0x10
+
 typedef struct SoundSource {
     /* 0x00 */ u8 countdown;
     /* 0x01 */ u8 playSfxEachFrame;
@@ -274,7 +283,11 @@ typedef struct PlayState {
     /* 0x86AC */ u16 gameOverState; // mm's gameOverCtx.state, where EnItem00_Update reads it (read, not run)
     /* 0x86AE */ char unk_86AE[0x6];
     /* 0x86B4 */ Vec3f sunPos; // mm's envCtx.sunPos (ShotSun_UpdateHyliaSun)
-    /* 0x86C0 */ char unk_86C0[0x44];
+    /* 0x86C0 */ char unk_86C0[0x6];
+    /* 0x86C6 */ u8 skyboxDisabled; // mm's envCtx.skyboxDisabled
+    /* 0x86C7 */ u8 sunDisabled;    // mm's envCtx.sunDisabled
+    /* 0x86C8 */ u8 unk_86C8;       // MM3D's: set with the two before it and unk_8916 by a scene command
+    /* 0x86C9 */ char unk_86C9[0x3B];
     /* 0x8704 */ uint8_t lightMode;             // mm's envCtx.lightMode (Environment_ChangeLightSetting)
     /* 0x8705 */ uint8_t lightConfig;           // mm's envCtx.lightConfig
     /* 0x8706 */ uint8_t changeLightNextConfig; // mm's envCtx.changeLightNextConfig (func_80966BF4)
@@ -292,8 +305,10 @@ typedef struct PlayState {
     /* 0x87E2 */ char unk_87E2[0x6];
     /* 0x87E8 */ Vec3s windDirection; // mm's envCtx.windDirection (EnHata_Update)
     /* 0x87EE */ char unk_87EE[0x2];
-    /* 0x87F0 */ f32 windSpeed; // mm's envCtx.windSpeed (EnHata_Update)
-    /* 0x87F4 */ char unk_87F4[0x9];
+    /* 0x87F0 */ f32 windSpeed;           // mm's envCtx.windSpeed (EnHata_Update)
+    /* 0x87F4 */ u8 numLightSettings;     // mm's envCtx.numLightSettings
+    /* 0x87F8 */ void* lightSettingsList; // mm's envCtx.lightSettingsList
+    /* 0x87FC */ char unk_87FC[0x1];
     /* 0x87FD */ uint8_t lightSetting;         // mm's envCtx.lightSetting
     /* 0x87FE */ uint8_t prevLightSetting;     // mm's envCtx.prevLightSetting
     /* 0x87FF */ uint8_t lightSettingOverride; // mm's envCtx.lightSettingOverride
@@ -321,7 +336,9 @@ typedef struct PlayState {
     /* 0x883C */ u8 unk_883C; // moves to unk_883D by 2 every 16 frames (FUN_00311348)
     /* 0x883D */ u8 unk_883D;
     /* 0x883E */ u8 unk_883E; // FUN_004da8f4 clears it before FUN_001736ac
-    /* 0x883F */ char unk_883F[0xFA];
+    /* 0x883F */ char unk_883F[0xD7];
+    /* 0x8916 */ u8 unk_8916; // MM3D's: a byte of the skybox command (FUN_004e65a8)
+    /* 0x8917 */ char unk_8917[0x22];
     /* 0x8939 */ u8 unk_8939; // MM3D's: EnTest7_WarpCsPart5 clears it after Play_DisableMotionBlur
     /* 0x893A */ char unk_893A[0xAFE];
     /* 0x9438 */ ObjectContext objectCtx; // SubS_GetObjectSlot passes it to Object_GetSlot
@@ -330,14 +347,17 @@ typedef struct PlayState {
     /* 0xC261 */ char unk_C261[0x1];
     /* 0xC262 */ u8 roomEnvironmentType; // mm's roomCtx.curRoom.environmentType
     /* 0xC263 */ u8 roomType;            // mm's roomCtx.curRoom.type: ROOM_TYPE_* (EnKusa_Update)
-    /* 0xC264 */ char unk_C264[0x1];
-    /* 0xC265 */ u8 lensMode; // mm's roomCtx.curRoom.lensMode: LENS_MODE_*
-    /* 0xC266 */ u8 unk_C266; // the room behavior command's top byte (FUN_0043aa2c)
+    /* 0xC264 */ s8 echo;                // mm's roomCtx.curRoom.echo
+    /* 0xC265 */ u8 lensMode;            // mm's roomCtx.curRoom.lensMode: LENS_MODE_*
+    /* 0xC266 */ u8 unk_C266;            // the room behavior command's top byte (FUN_0043aa2c)
     /* 0xC267 */ char unk_C267[0x1];
     /* 0xC268 */ u16 unk_C268;
     /* 0xC26A */ char unk_C26A[0x2];
     /* 0xC26C */ u8* unk_C26C; // its first byte: FUN_001b2c0c tests it against 1 (mm's ROOM_SHAPE_TYPE_IMAGE?)
-    /* 0xC270 */ char unk_C270[0x54];
+    /* 0xC270 */ char unk_C270[0x4C];
+    /* 0xC2BC */ u16 unk_C2BC; // MM3D's: with unk_C2BE, the halfwords of the echo command (FUN_0046921c)
+    /* 0xC2BE */ u16 unk_C2BE;
+    /* 0xC2C0 */ char unk_C2C0[0x4];
     /* 0xC2C4 */ int8_t prevRoomNum; // mm's roomCtx.prevRoom.num, the room left last
     /* 0xC2C5 */ char unk_C2C5[0x6B];
     /* 0xC330 */ s32 roomCtxStatus; // mm's roomCtx.status: 0 once a room change has finished
@@ -355,7 +375,9 @@ typedef struct PlayState {
     /* 0xC4C0 */ char unk_C4C0[0x8];
     /* 0xC4C8 */ u8 soaringCsOrSoTCsPlaying; // mm's: the Song of Soaring or Song of Time cutscene is playing
     /* 0xC4C9 */ u8 haltAllActors;
-    /* 0xC4CA */ char unk_C4CA[0xE];
+    /* 0xC4CA */ char unk_C4CA[0x6];
+    /* 0xC4D0 */ u8 roomListCount; // mm's roomList.count
+    /* 0xC4D4 */ void* roomList;   // mm's roomList.romFiles
     /* 0xC4D8 */ struct ActorEntry* linkActorEntry;
     /* 0xC4DC */ char unk_C4DC[0x4];
     /* 0xC4E0 */ ActorCsCamInfo* actorCsCamList;
@@ -372,7 +394,7 @@ typedef struct PlayState {
     /* 0xC52A */ char unk_C52A[0x2];
     /* 0xC52C */ s16 bgCoverAlpha; // mm's bgCoverAlpha
     /* 0xC52E */ uint16_t nextEntrance;
-    /* 0xC530 */ char unk_C530[0x1];
+    /* 0xC530 */ u8 unk_C530; // the region command's byte (FUN_00469248)
     /* 0xC531 */ s8 bButtonAmmoPlusOne;
     /* 0xC532 */ u8 unk_C532;       // mm's unk_1887D
     /* 0xC533 */ u8 unk_C533;       // mm's unk_1887E
@@ -389,7 +411,9 @@ typedef struct PlayState {
     /* 0xC860 */ TransitionContext transitionCtx;
     /* 0xCA98 */ char unk_CA98[0x14];
     /* 0xCAAC */ TransitionFade transitionFadeFlash; // drawn by TransitionFade_Draw after the transition
-    /* 0xCAB8 */ char unk_CAB8[0x1F2];
+    /* 0xCAB8 */ char unk_CAB8[0x1EC];
+    /* 0xCCA4 */ s32 unk_CCA4; // MM3D's: how many command lists are being run (FUN_0014d700)
+    /* 0xCCA8 */ char unk_CCA8[0x2];
     /* 0xCCAA */ u16 unk_CCAA;     // MM3D's: Scene_SetExitFade leaves the transition type alone while it is set
     /* 0xCCAC */ uint8_t unk_CCAC; // the screen at 0x63A8AC clears it in its build
     /* 0xCCAD */ char unk_CCAD[0xB];
@@ -524,7 +548,8 @@ typedef struct PlayState {
     /* 0xF0E4 */ struct UnkPlayF0E4* unk_F0E4;
     /* 0xF0E8 */ char unk_F0E8[0x1E0C];
     /* 0x10EF4 */ u8 unk_10EF4;
-    /* 0x10EF5 */ char unk_10EF5[0xCF];
+    /* 0x10EF5 */ char unk_10EF5[0x2F];
+    /* 0x10F24 */ EnInvadepohEffect invadepohEffects[10]; // where MM3D keeps EnInvadepoh's file-level sEffects
     /* 0x10FC4 */ void* unk_10FC4;
     /* 0x10FC8 */ char unk_10FC8[0x4];
     /* 0x10FCC */ Actor* unk_10FCC; // the actor FUN_00334154 makes

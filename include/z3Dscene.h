@@ -60,6 +60,110 @@ typedef struct SceneTableEntry {
 
 extern SceneTableEntry gSceneTable[SCENE_TABLE_COUNT]; // 0x0069B340
 
+// A scene or room file's commands: a list that FUN_00160bc4 runs up to code 0x14, each through its handler in
+// D_00692758. From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64scene.h, as far as the matched handlers read
+// them. Where mm has a segmented address, MM3D has an offset from the file's first command.
+#define SCENE_CMD_FLAG_RELOCATED (1 << 0) // the file's offsets that the command leads to are addresses by now
+
+typedef struct SCmdBase {
+    /* 0x0 */ u8 code;
+    /* 0x1 */ u8 data1;
+    /* 0x2 */ u16 flags; // SCENE_CMD_FLAG_*
+    /* 0x4 */ u32 data2;
+} SCmdBase; // size = 0x8
+
+typedef struct SCmdRoomList {
+    /* 0x0 */ u8 code;
+    /* 0x1 */ u8 num;
+    /* 0x4 */ u32 offset;
+} SCmdRoomList; // size = 0x8
+
+typedef struct SCmdWindSettings {
+    /* 0x0 */ u8 code;
+    /* 0x1 */ u8 data1;
+    /* 0x2 */ char unk_2[0x2];
+    /* 0x4 */ s8 x;
+    /* 0x5 */ s8 y;
+    /* 0x6 */ s8 z;
+    /* 0x7 */ u8 speed;
+} SCmdWindSettings; // size = 0x8
+
+typedef struct SCmdRoomBehavior {
+    /* 0x0 */ u8 code;
+    /* 0x1 */ u8 gpFlag1;
+    /* 0x2 */ u16 unk_2; // MM3D's
+    /* 0x4 */ u32 gpFlag2;
+} SCmdRoomBehavior; // size = 0x8
+
+typedef struct SCmdLightSettingList {
+    /* 0x0 */ u8 code;
+    /* 0x1 */ u8 num;
+    /* 0x4 */ u32 offset;
+} SCmdLightSettingList; // size = 0x8
+
+typedef struct SCmdSkyboxDisables {
+    /* 0x0 */ u8 code;
+    /* 0x1 */ u8 data1;
+    /* 0x2 */ char unk_2[0x2];
+    /* 0x4 */ u8 unk_4;
+    /* 0x5 */ u8 unk_5;
+    /* 0x6 */ u8 unk_6; // MM3D's
+    /* 0x7 */ u8 unk_7; // MM3D's
+} SCmdSkyboxDisables;   // size = 0x8
+
+typedef struct SCmdSoundSettings {
+    /* 0x0 */ u8 code;
+    /* 0x1 */ u8 specId;
+    /* 0x2 */ u8 ambienceId;
+    /* 0x4 */ u32 seqId;
+} SCmdSoundSettings; // size = 0x8
+
+typedef struct SCmdEchoSettings {
+    /* 0x0 */ u8 code;
+    /* 0x1 */ u8 data1;
+    /* 0x2 */ u16 unk_2; // MM3D's
+    /* 0x4 */ u16 unk_4; // MM3D's
+    /* 0x6 */ u8 echo;
+} SCmdEchoSettings; // size = 0x8
+
+typedef struct SCmdCsScriptList {
+    /* 0x0 */ u8 code;
+    /* 0x1 */ u8 scriptListCount;
+    /* 0x2 */ u16 flags;  // SCENE_CMD_FLAG_*
+    /* 0x4 */ u32 offset; // to CsScriptEntry's
+} SCmdCsScriptList;       // size = 0x8
+
+typedef struct SCmdRegionVisited {
+    /* 0x0 */ u8 code;
+    /* 0x1 */ u8 unk_1;
+    /* 0x2 */ char unk_2[0x6];
+} SCmdRegionVisited; // size = 0x8
+
+typedef struct MapDataScene {
+    /* 0x0 */ void* rooms; // an offset until the command is relocated
+} MapDataScene;
+
+typedef struct SCmdMapData {
+    /* 0x0 */ u8 code;
+    /* 0x1 */ u8 data1;
+    /* 0x2 */ u16 flags;          // SCENE_CMD_FLAG_*
+    /* 0x4 */ MapDataScene* data; // an offset until the command is relocated
+} SCmdMapData;                    // size = 0x8
+
+typedef union SceneCmd {
+    /* any  */ SCmdBase base;
+    /* 0x04 */ SCmdRoomList roomList;
+    /* 0x05 */ SCmdWindSettings windSettings;
+    /* 0x08 */ SCmdRoomBehavior roomBehavior;
+    /* 0x0F */ SCmdLightSettingList lightSettingList;
+    /* 0x12 */ SCmdSkyboxDisables skyboxDisables;
+    /* 0x15 */ SCmdSoundSettings soundSettings;
+    /* 0x16 */ SCmdEchoSettings echoSettings;
+    /* 0x17 */ SCmdCsScriptList scriptList;
+    /* 0x19 */ SCmdRegionVisited regionVisited;
+    /* 0x1C */ SCmdMapData mapData;
+} SceneCmd; // size = 0x8
+
 // SaveData.dungeonKeys' index, and the scenes of each dungeon (PlayState.sceneNum).
 #define DUNGEON_INDEX_WOODFALL_TEMPLE 0
 #define DUNGEON_INDEX_SNOWHEAD_TEMPLE 1

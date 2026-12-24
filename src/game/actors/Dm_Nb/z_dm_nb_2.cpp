@@ -13,4 +13,12 @@ void FUN_0034f880(Actor* thisx, PlayState* play2) {
     SkelAnime_Update(&self->skelAnime);
     Actor_UpdateBgCheckInfo(play, &self->actor, 30.0f, 12.0f, 0.0f, 4);
 }
+
+// 0x2D94B0, mm's DmNb_Destroy by the destroy slot of the actor's profile (0x669EAC); mm's is empty, MM3D's frees the
+// skeleton.
+void FUN_002d94b0(Actor* thisx, PlayState* play) {
+    DmNb* self = (DmNb*)thisx;
+
+    FUN_001fd148(&self->skelAnime);
+}
 }

@@ -7,8 +7,8 @@ typedef void (*Unk49CABCActionFunc)(struct Unk49CABC* self, PlayState* play);
 typedef struct Unk49CABC {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x284 */ u32 jointTable[182];
-    /* 0x55C */ u32 morphTable[182];
+    /* 0x284 */ SkelJoint jointTable[14];
+    /* 0x55C */ SkelJoint morphTable[14];
     /* 0x834 */ FaceAnimations faceAnims;
     /* 0xA24 */ Unk49CABCActionFunc actionFunc;
     /* 0xA28 */ char unk_A28[0x4];
@@ -22,7 +22,7 @@ void FUN_0049cabc(Unk49CABC* self, PlayState* play) {
     Actor_SetScale(&self->actor, 0.01f);
     self->actor.attentionRangeType = 6;
     self->actor.gravity = -3.0f;
-    FUN_00222064(&self->actor, play, &self->skelAnime, 0, 2, (s32)self->jointTable, (s32)self->morphTable, 14);
+    FUN_00222064(&self->actor, play, &self->skelAnime, 0, 2, self->jointTable, self->morphTable, 14);
     SkelAnime_SetFaceAnimations(&self->faceAnims, &self->skelAnime, 0, 1, -1);
     ActorShape_Init(&self->actor.shape, 0.0f, ActorShadow_DrawCircle, 25.0f);
     self->unk_A2C = 1;

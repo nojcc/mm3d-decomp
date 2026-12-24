@@ -13,8 +13,8 @@ typedef struct Unk145880 {
 
 extern "C" {
 
-s32 FUN_00145880(Unk145880* self, s32 arg1, s32 arg2) {
-    s32 ret = FUN_0017bf64(self->unk_530, arg1, arg2, 0);
+s32 FUN_00145880(Unk145880* self, void** handle, s32 arg2) {
+    s32 ret = FUN_0017bf64(self->unk_530, handle, arg2, 0);
 
     self->unk_6E8 = arg2;
     self->unk_6E4 = 1.0f;

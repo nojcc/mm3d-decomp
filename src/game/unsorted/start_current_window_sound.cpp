@@ -28,7 +28,7 @@ struct Unk6150CC : Unk6150CCBase, Unk6150CCHandler {};
 extern "C" {
 
 static inline s32 Press(Unk6150CCHandler& handler, void* current, Unk6150CCWindow* window, s32 pressed) {
-    if (FUN_005bc0fc(&static_cast<Unk6150CC&>(handler), window, 0, 0) == 0 && pressed != 0 && current == window) {
+    if (FUN_005bc0fc(&static_cast<Unk6150CC&>(handler), window, NULL, NULL) == 0 && pressed != 0 && current == window) {
         window->v10(2);
         return 1;
     }

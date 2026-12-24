@@ -382,18 +382,18 @@ typedef struct Unk61D3E4 {
     /* 0x018 */ char unk_018[0x148];
 } Unk61D3E4;                    // size = 0x160
 extern Unk61D3E4 D_0061D3E4[2]; // 0x0061D3E4
-struct Unk160BC4Cmd;
-extern s32 (*D_00692758[32])(void*, void*, struct Unk160BC4Cmd*); // 0x00692758: by the kind of the command
-struct Unk501F54Effect;
-extern void (*D_00679F64[])(struct Unk501F54Effect*); // 0x00679F64: by the kind of the effect
+union SceneCmd;
+extern s32 (*D_00692758[32])(char* scene, struct PlayState* play, union SceneCmd* cmd); // 0x00692758: by its code
+struct EnInvadepohEffect;
+extern void (*D_00679F64[])(struct EnInvadepohEffect*); // 0x00679F64: by the type of the effect
 typedef struct Unk6A3DC8Node {
-    /* 0x0 */ u32 object;
+    /* 0x0 */ void* object;
     /* 0x4 */ s32 kind;
     /* 0x8 */ u32 id;
     /* 0xC */ struct Unk6A3DC8Node* next;
 } Unk6A3DC8Node; // size = 0x10
 typedef struct Unk6A3DC8 {
-    /* 0x000 */ u32 current[4];
+    /* 0x000 */ void* current[4];
     /* 0x010 */ Unk6A3DC8Node* buckets[512]; // by the low 9 bits of the id, in order of id
     /* 0x810 */ char unk_810[0x18];
     /* 0x828 */ u32* unk_828[32];

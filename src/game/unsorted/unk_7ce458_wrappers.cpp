@@ -55,8 +55,8 @@ void Audio_PlaySfx_2(u32 sfxId) {
     Unk7CE458::Get().PlaySfx(sfxId, NULL, 0, 1.0f, 1.0f, 0, -1);
 }
 
-void FUN_0020347c(s32 arg0, s32 arg1, s32 arg2, f32 arg3) {
-    Unk7CE458::Get().FUN_0021b168(arg0, arg1, arg2, arg3);
+void FUN_0020347c(Vec3f* pos, u32 sfxId, s32 arg2, f32 arg3) {
+    Unk7CE458::Get().FUN_0021b168(pos, sfxId, arg2, arg3);
 }
 
 void Audio_PlaySfx_AtPos(Vec3f* pos, u32 sfxId) {

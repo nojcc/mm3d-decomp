@@ -21,6 +21,7 @@ typedef struct Unk4C8100 {
 } Unk4C8100; // size = 0x264
 
 void FUN_004c8100(Unk4C8100* self, PlayState* play); // 0x4C8100: Init
+void FUN_004c81e4(Actor* thisx, PlayState* play);    // 0x4C81E4: Destroy
 void FUN_00508664(Unk4C8100* self, PlayState* play); // 0x508664: draws the model
 
 #ifdef __cplusplus

@@ -31,4 +31,11 @@ void ObjJgGakki_Init(Actor* thisx, PlayState* play) {
     Actor_SetScale(&self->actor, 0.01f);
 }
 #endif
+
+// 0x4A9428, mm's ObjJgGakki_Update by the update slot of the actor's profile (0x68B16C); the body is mm's.
+void FUN_004a9428(Actor* thisx, PlayState* play) {
+    ObjJgGakki* self = (ObjJgGakki*)thisx;
+
+    SkelAnime_Update(&self->skelAnime);
+}
 }

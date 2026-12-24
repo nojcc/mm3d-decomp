@@ -13,7 +13,7 @@ void FUN_004390a0(Actor* thisx, PlayState* play) {
     Unk4390A0* self = (Unk4390A0*)thisx;
 
     if (FUN_0017697c() && ((gCommonData.save.eventInf[4] & 2) || (gCommonData.save.eventInf[3] & 0x20))) {
-        FUN_00486fdc((s32)&self->actor.world.pos, thisx->params | 0x1000000);
+        FUN_00486fdc(&self->actor.world.pos, thisx->params | 0x1000000);
     }
 }
 }

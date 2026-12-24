@@ -154,9 +154,9 @@ class SeqPlayerMgr {
     void FUN_005a9650(s32 arg0, u32 seqId, Vec3f* pos);          // 0x5A9650
     void FUN_005a98b0(s32 arg0, s32 arg1);                       // 0x5A98B0
     void FUN_005a9990(void);                                     // 0x5A9990
-    void FUN_005a9b18(s32 arg0, s32 arg1, f32 arg2);             // 0x5A9B18
+    void FUN_005a9b18(Vec3f* pos, s32 arg1, f32 arg2);           // 0x5A9B18
     void FUN_005a9b54(s32 arg);                                  // 0x5A9B54
-    void FUN_005a9bc4(s32 arg0, s32 arg1);                       // 0x5A9BC4
+    void FUN_005a9bc4(Vec3f* pos, s32 arg1);                     // 0x5A9BC4
     s32 FUN_005a9c9c(void);                                      // 0x5A9C9C
     void FUN_005a9d4c(s32 arg0, f32 arg1);                       // 0x5A9D4C
 

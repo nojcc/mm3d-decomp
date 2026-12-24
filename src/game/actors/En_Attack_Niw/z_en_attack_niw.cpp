@@ -175,7 +175,7 @@ void EnAttackNiw_Init(Actor* thisx, PlayState* play) {
 
     Actor_ProcessInitChain(&self->actor, sEnAttackNiwInitChain);
     ActorShape_Init(&self->actor.shape, 0.0f, ActorShadow_DrawCircle, 25.0f);
-    FUN_00222064(&self->actor, play, &self->skelAnime, 0, 0, (s32)self->jointTable, (s32)self->morphTable, 9);
+    FUN_00222064(&self->actor, play, &self->skelAnime, 0, 0, self->jointTable, self->morphTable, 9);
     self->actor.unk_020[0] |= 8;
 
     if (self->actor.params < 0) {

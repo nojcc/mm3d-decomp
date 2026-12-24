@@ -10,7 +10,7 @@ typedef struct Unk182288Entry {
 
 typedef struct Unk182288 {
     /* 0x0 */ char unk_0[0x4];
-    /* 0x4 */ u32 unk_4;
+    /* 0x4 */ void* unk_4;
 } Unk182288;
 
 extern "C" {

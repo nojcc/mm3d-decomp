@@ -19,7 +19,6 @@ typedef struct BgDkjailIvy {
     /* 0x264 */ BgDkjailIvyActionFunc actionFunc;
 } BgDkjailIvy;
 
-void FUN_003b4d68(Actor* thisx, PlayState* play);                   // 0x3B4D68 mm's BgDkjailIvy_Destroy
 void BgDkjailIvy_WaitForCut(BgDkjailIvy* self, PlayState* play);    // 0x2CC4A0
 void BgDkjailIvy_BeginCutscene(BgDkjailIvy* self, PlayState* play); // 0x340724
 

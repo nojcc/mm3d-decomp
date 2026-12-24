@@ -31,15 +31,18 @@ typedef struct EnVm {
     /* 0x50C */ f32 unk_224;   // likewise
     /* 0x510 */ Vec3f unk_228; // likewise
     /* 0x51C */ Vec3f unk_234; // likewise
-    /* 0x528 */ char unk_528[0xC0];
+    /* 0x528 */ ColliderJntSph colliderJntSph;
+    /* 0x548 */ ColliderJntSphElement colliderJntSphElements[2];
     /* 0x5E8 */ ColliderTris colliderTris;
-} EnVm; // mm's offsets + 0x2E8 from actionFunc on
+    /* 0x608 */ ColliderTrisElement colliderTrisElements[1];
+} EnVm; // size = 0x664; mm's offsets + 0x2E8 from actionFunc to colliderJntSph
 
-void func_808CC420(EnVm* self);                  // 0x30B580
-void func_808CC490(EnVm* self, PlayState* play); // 0x56B730
-void func_808CC610(EnVm* self, PlayState* play); // 0x3BA8EC
-void func_808CC820(EnVm* self, PlayState* play); // 0x270B90
-void func_808CCB50(EnVm* self, PlayState* play); // 0x2FC9A8
+void EnVm_Destroy(Actor* thisx, PlayState* play); // 0x2E8EC4
+void func_808CC420(EnVm* self);                   // 0x30B580
+void func_808CC490(EnVm* self, PlayState* play);  // 0x56B730
+void func_808CC610(EnVm* self, PlayState* play);  // 0x3BA8EC
+void func_808CC820(EnVm* self, PlayState* play);  // 0x270B90
+void func_808CCB50(EnVm* self, PlayState* play);  // 0x2FC9A8
 void func_808CCCF0(EnVm* self, PlayState* play);
 
 #ifdef __cplusplus

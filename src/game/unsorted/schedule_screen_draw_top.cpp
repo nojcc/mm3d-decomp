@@ -14,7 +14,7 @@ void ScheduleScreen_DrawTopA(ScheduleScreen* self) {
     if (self->topOverlayShown) {
         LayoutDrawManager_Draw(LayoutDrawManager_Get(), self->topOverlay, 2, 0);
     }
-    f32 alpha = *(f32*)(self->dim + 0xD0);
+    f32 alpha = self->dim->unk_08C.alpha;
     if (alpha > 0.0f) {
         Color_RGBAf color;
 
@@ -34,7 +34,7 @@ void ScheduleScreen_DrawTopB(ScheduleScreen* self) {
         }
         LayoutDrawManager_Draw(LayoutDrawManager_Get(), self->topOverlay, 2, 0);
     }
-    f32 alpha = *(f32*)(self->dim + 0xD0);
+    f32 alpha = self->dim->unk_08C.alpha;
     if (alpha > 0.0f) {
         Color_RGBAf color;
 

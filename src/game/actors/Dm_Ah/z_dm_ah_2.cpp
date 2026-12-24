@@ -1,8 +1,7 @@
 /* armcc 5.04 b82 matched TU. */
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0), commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69,
- * src/overlays/actors/ovl_Dm_Ah/z_dm_ah.c: FUN_0051a74c, mm's DmAh_HandleCutscene. Its own file so DmAh_ChangeAnim
- * inlines here and stays inlined in z_dm_ah.cpp. `this` is `self`. The cue command is 0x232. The animation table is at
- * 0x668CC4. */
+ * src/overlays/actors/ovl_Dm_Ah/z_dm_ah.c: DmAh_HandleCutscene, the action DmAh_Init sets. `this` is `self`.
+ * DmAh_ChangeAnim is static because MM3D inlines it. The cue command is 0x232. */
 #include "game/actors/Dm_Ah/z_dm_ah.h"
 
 extern "C" {
@@ -14,12 +13,12 @@ static s32 DmAh_ChangeAnim(DmAh* self, s32 animIndex) {
 
     if (self->animIndex != animIndex) {
         self->animIndex = animIndex;
-        didAnimChange = SubS_ChangeAnimationByInfoS(&self->skelAnime, sDmAhCsAnimationInfo, animIndex);
+        didAnimChange = SubS_ChangeAnimationByInfoS(&self->skelAnime, sDmAhAnimationInfo, animIndex);
     }
     return didAnimChange;
 }
 
-void FUN_0051a74c(DmAh* self, PlayState* play) {
+void DmAh_HandleCutscene(DmAh* self, PlayState* play) {
     s32 csAnimIndex[] = {
         DMAH_ANIM_0, DMAH_ANIM_0, DMAH_ANIM_0, DMAH_ANIM_0, DMAH_ANIM_0,
     };

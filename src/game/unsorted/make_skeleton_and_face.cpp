@@ -16,13 +16,13 @@ typedef struct Unk3187A8 {
 extern "C" {
 
 void FUN_003187a8(Unk3187A8* self, PlayState* play) {
-    FUN_00222064(&self->actor, play, &self->skelAnime, 0, 11, (s32)self->jointTable, (s32)self->morphTable, 15);
+    FUN_00222064(&self->actor, play, &self->skelAnime, 0, 11, self->jointTable, self->morphTable, 15);
     SkelAnime_SetFaceAnimations(&self->faceAnims, &self->skelAnime, 0, -1, -1);
     self->actor.draw = (ActorFunc)FUN_0052ab44;
 }
 
 void FUN_0032cc68(Unk3187A8* self, PlayState* play) {
-    FUN_00222064(&self->actor, play, &self->skelAnime, 0, 8, (s32)self->jointTable, (s32)self->morphTable, 17);
+    FUN_00222064(&self->actor, play, &self->skelAnime, 0, 8, self->jointTable, self->morphTable, 17);
     FUN_0021aa14(self->skelAnime.model, 2);
     SkelAnime_SetFaceAnimations(&self->faceAnims, &self->skelAnime, 0, -1, -1);
     self->actor.draw = (ActorFunc)FUN_0052d220;

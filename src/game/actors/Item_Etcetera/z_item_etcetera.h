@@ -13,9 +13,13 @@ typedef struct ItemEtcetera {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ char unk_1F8[0x6];
     /* 0x1FE */ s16 getItemId;
-} ItemEtcetera;
+    /* 0x200 */ char unk_200[0xC];
+    /* 0x20C */ void* model; // MM3D's
+} ItemEtcetera;              // size = 0x210
 
 #define ITEMETCETERA_GET_TREASUREFLAG(thisx) (((thisx)->params >> 8) & 0x1F)
+
+void FUN_0048e6d0(Actor* thisx, PlayState* play); // 0x48E6D0, mm's ItemEtcetera_Destroy
 
 #ifdef __cplusplus
 }

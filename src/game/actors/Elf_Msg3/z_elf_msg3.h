@@ -20,11 +20,12 @@ typedef void (*ElfMsg3ActionFunc)(struct ElfMsg3*, PlayState*);
 typedef struct ElfMsg3 {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ ElfMsg3ActionFunc actionFunc;
-    /* 0x1FC */ s32 unk_1FC; // MM3D's: ElfMsg3_Init clears it
+    /* 0x1FC */ void* model; // MM3D's: ElfMsg3_Init clears it
 } ElfMsg3;
 
 void func_80A2CF7C(ElfMsg3* self, PlayState* play); // 0x543394
 void ElfMsg3_Init(Actor* thisx, PlayState* play);   // 0x38EA0C
+void FUN_0038eb5c(Actor* thisx, PlayState* play);   // 0x38EB5C, mm's ElfMsg3_Destroy
 
 #ifdef __cplusplus
 }

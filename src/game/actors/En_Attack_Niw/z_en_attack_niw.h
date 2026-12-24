@@ -24,8 +24,8 @@ typedef void (*EnAttackNiwActionFunc)(struct EnAttackNiw*, PlayState*);
 typedef struct EnAttackNiw {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x284 */ char jointTable[0x1D4];
-    /* 0x458 */ char morphTable[0x1D4];
+    /* 0x284 */ SkelJoint jointTable[9];
+    /* 0x458 */ SkelJoint morphTable[9];
     /* 0x62C */ EnAttackNiwActionFunc actionFunc;
     /* 0x630 */ s16 unkTimer24C;
     /* 0x632 */ s16 unusedTimer24E;

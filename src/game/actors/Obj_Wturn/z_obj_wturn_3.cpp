@@ -30,4 +30,12 @@ void ObjWturn_FallingCs(ObjWturn* self, PlayState* play) {
         play->transitionTrigger = TRANS_TRIGGER_START;
     }
 }
+
+// 0x3DC0D4, mm's ObjWturn_Init by the init slot of the actor's profile (0x68D080); mm's ObjWturn_SetupIdle is
+// inlined.
+void FUN_003dc0d4(Actor* thisx, PlayState* play) {
+    ObjWturn* self = (ObjWturn*)thisx;
+
+    self->actionFunc = ObjWturn_Idle;
+}
 }

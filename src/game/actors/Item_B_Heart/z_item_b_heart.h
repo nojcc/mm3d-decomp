@@ -24,8 +24,10 @@ typedef struct ItemBHeart {
     /* 0x1F8 */ char unk_144[0x20];
     /* 0x218 */ f32 variableScale;
     /* 0x21C */ f32 baseScale;
-    /* 0x220 */ void* unk_220; // func_003B9C2C's, MM3D's
-} ItemBHeart;                  // size = 0x224
+    /* 0x220 */ void* model; // func_003B9C2C's, MM3D's
+} ItemBHeart;                // size = 0x224
+
+void FUN_00464848(Actor* thisx, PlayState* play); // 0x464848, mm's ItemBHeart_Destroy
 
 #ifdef __cplusplus
 }

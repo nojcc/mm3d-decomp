@@ -20,21 +20,15 @@ typedef struct BgHakaBombwall {
     /* 0x20C */ ColliderCylinder collider;
     /* 0x264 */ BgHakaBombwallActionFunc actionFunc;
     /* 0x268 */ s8 csTimer;
-    /* 0x26C */ void* model; // func_003B9C2C's
-} BgHakaBombwall;
+    /* 0x269 */ char unk_269[0x3];
+    /* 0x26C */ void* model; // MM3D's: func_003B9C2C's
+} BgHakaBombwall;            // size = 0x270
 
-extern InitChainEntry sBgHakaBombwallInitChain[];        // 0x0065DC00, mm's sInitChain
-extern ColliderCylinderInit sBgHakaBombwallCylinderInit; // 0x0065DBB8, mm's sCylinderInit
+extern InitChainEntry sBgHakaBombwallInitChain[];        // 0x0065CEEC, mm's sInitChain
+extern ColliderCylinderInit sBgHakaBombwallCylinderInit; // 0x0065CEB4, mm's sCylinderInit
 
-void func_80BD6274(BgHakaBombwall* self, PlayState* play); // 0x5837B4
-void BgHakaBombwall_Init(Actor* thisx, PlayState* play);   // 0x4C81F4
-
-// The actor of the profile at 0x65CE8C (id 0x1E7, object_haka_obj): its Init, the init chain and cylinder it reads,
-// and the action function it sets.
-extern InitChainEntry D_0065CEEC[];
-extern ColliderCylinderInit D_0065CEB4;
-void FUN_004c7c94(Actor* thisx, PlayState* play);         // 0x4C7C94, mm's BgHakaBombwall_Init
-void FUN_00583730(BgHakaBombwall* self, PlayState* play); // 0x583730
+void BgHakaBombwall_Init(Actor* thisx, PlayState* play);  // 0x4C7C94
+void FUN_00583730(BgHakaBombwall* self, PlayState* play); // 0x583730, mm's func_80BD6274: the action Init sets
 
 #ifdef __cplusplus
 }

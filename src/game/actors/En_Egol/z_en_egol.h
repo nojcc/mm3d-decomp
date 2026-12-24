@@ -75,11 +75,7 @@ typedef enum EyegoreAnimation {
 typedef struct EnEgol {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x284 */ char unk_284[0x2A4];
-    /* 0x528 */ ColliderJntSph unk_528;
-    /* 0x548 */ char unk_548[0xA0];
-    /* 0x5E8 */ ColliderTris unk_5E8;
-    /* 0x608 */ char unk_608[0x614];
+    /* 0x284 */ char unk_284[0x998];
     /* 0xC1C */ EnEgolActionFunc actionFunc;
     /* 0xC20 */ Path* path;
     /* 0xC24 */ s16 waypoint;
@@ -118,7 +114,6 @@ typedef struct EnEgol {
 } EnEgol; // size = 0x2854; mm's offsets + 0x974 up to bodyCollider, + 0x9E4 from subCamId on
 
 void EnEgol_FootstepEffects(EnEgol* self, PlayState* play, f32 leftFootFrame, f32 rightFootFrame); // 0x248B3C
-void EnEgol_Destroy(Actor* thisx, PlayState* play);                                                // 0x2E8EC4
 void EnEgol_ChangeAnim(EnEgol* self, s32 animIndex);                                               // 0x2F76A8
 void EnEgol_Retreat(EnEgol* self, PlayState* play);                                                // 0x2F7F8C
 void EnEgol_SetupStop(EnEgol* self);                                                               // 0x30AC58

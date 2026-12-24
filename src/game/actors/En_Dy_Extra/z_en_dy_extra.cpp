@@ -35,4 +35,12 @@ void EnDyExtra_Fall(EnDyExtra* self, PlayState* play) {
         self->actor.velocity.y = 0.0f;
     }
 }
+
+// 0x4248F4, mm's EnDyExtra_Destroy by the destroy slot of the actor's profile (0x675074); mm's is empty, MM3D's frees
+// the model.
+void FUN_004248f4(Actor* thisx, PlayState* play) {
+    EnDyExtra* self = (EnDyExtra*)thisx;
+
+    func_0048E654(&self->model);
+}
 }

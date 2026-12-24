@@ -13,6 +13,14 @@ void FUN_00324dec(Actor* thisx, PlayState* play) {
     }
     Actor_SetScale(thisx, 0.015f);
     self->actionFunc = EnMm2_WaitForRead;
-    self->model = (struct Model*)func_003B9C2C(&self->actor, play, 4, 1);
+    self->model = func_003B9C2C(&self->actor, play, 4, 1);
+}
+
+// 0x324E48, mm's EnMm2_Destroy by the destroy slot of the actor's profile (0x67D560); mm's is empty, MM3D's frees the
+// model.
+void FUN_00324e48(Actor* thisx, PlayState* play) {
+    EnMm2* self = (EnMm2*)thisx;
+
+    func_0048E654(&self->model);
 }
 }

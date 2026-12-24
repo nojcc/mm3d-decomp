@@ -26,7 +26,7 @@ void FaceAnimations::FUN_0021b124(s32 index, s32 frame) {
 void FaceAnimations::FUN_0021b098(PlayState* play) {
     u32 i;
 
-    paused = (play != NULL && (*((u8*)play + 0xAAC) & 1)) ? true : false;
+    paused = (play != NULL && (play->unk_0AAC & 1)) ? true : false;
     for (i = 0; i < 3; i++) {
         if (present[i]) {
             if (paused) {

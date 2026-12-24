@@ -54,6 +54,7 @@ void EnPrz_ChangeAnim(EnPrz* self, s32 animIndex); // 0x2F7638
 void FUN_00561ec8(EnPrz* self, PlayState* play);   // 0x561EC8
 void func_80A76B14(EnPrz* self, PlayState* play);  // 0x551884
 void EnPrz_Update(Actor* thisx, PlayState* play);  // 0x268A70
+void FUN_00327e7c(Actor* thisx, PlayState* play);  // 0x327E7C, mm's EnPrz_Destroy
 
 #ifdef __cplusplus
 }

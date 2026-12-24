@@ -13,7 +13,11 @@ extern "C" {
 
 typedef struct EnScopecoin {
     /* 0x000 */ Actor actor;
-} EnScopecoin; // size = 0x1F8 (at least)
+    /* 0x1F8 */ char unk_1F8[0x8];
+    /* 0x200 */ void* model; // MM3D's
+} EnScopecoin;               // size = 0x204
+
+void FUN_0045e168(Actor* thisx, PlayState* play); // 0x45E168, mm's EnScopecoin_Destroy
 
 #ifdef __cplusplus
 }

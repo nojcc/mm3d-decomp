@@ -7,6 +7,6 @@
 // 7 words off, order only: the game loads unk_40 and adds the table before it loads unk_3C; armcc loads unk_3C first
 // (with writeback), in the integer, typed-pointer and inline-getter forms alike.
 Unk63BE0CBlock* Unk63BE0C::FUN_00610980() {
-    return &((Unk63BE0CBlock*)((u32*)((unk_40 + 3) & ~3) + FUN_006107ac()))[unk_3C];
+    return &((Unk63BE0CBlock*)((u32*)(((u32)unk_40 + 3) & ~3) + FUN_006107ac()))[unk_3C];
 }
 #endif
