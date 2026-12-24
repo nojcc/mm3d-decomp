@@ -92,6 +92,7 @@ def sdk_names(code, table):
     whose literal pool points at a string naming nn:: (USA 1.1's image has no such string)."""
     entries = {r["address"] for r in table}
     out = {r["vaddr"] for r in symbols.load() if is_sdk_name(r["name"], r["mangled"])}
+    out |= set(SDK_UNNAMED_METHODS)
     out &= entries
     strings = set()
     i = code.find(b"nn::")
@@ -111,6 +112,12 @@ def sdk_names(code, table):
 # Classes of the SDK's nn::hid the project names functions after (docs/motion.md, docs/ui.md):
 # their methods are the SDK's, whoever calls them.
 SDK_CLASSES = ("GyroscopeReader_", "TouchPanelReader_")
+
+# Methods of those two readers that have no confirmed name (docs/sdk.md, "Purpose known, name not known").
+SDK_UNNAMED_METHODS = (0x108500, 0x10850C, 0x114618, 0x1144EC, 0x122650)
+
+# The SDK's functions named from OoT3D's code that belong to no class (docs/sdk.md, "Names from OoT3D's code").
+SDK_FUNCTIONS = ("OrthonormalizeDirection",)
 
 # Classes of the SDK's the project declares under placeholder names, by the start of their methods' mangled names:
 # nn::fs's file (vtable 0x63AE28) and its IPC client, whose commands are the FS service's (0x0802 read, 0x0804 and
@@ -140,6 +147,7 @@ def is_sdk_name(name, mangled=""):
     return bool(
         LIBCTRU_NAME.match(name)
         or name.startswith(("nn", *SDK_CLASSES))
+        or name in SDK_FUNCTIONS
         or mangled.startswith(("_ZN2nn", *SDK_MANGLED))
     )
 

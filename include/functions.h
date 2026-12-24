@@ -612,7 +612,7 @@ void* FUN_001fd6f4(void* arg0, void* cmb, void* arg2);          // 0x1FD6F4 (MM3
 struct CmabResource* FUN_001f269c(ZARInfo* zarInfo, s32 index); // 0x1F269C: an archive's material animation by index
 void FUN_00224540(Vec3f* dest, MtxF* mtx, Vec3f* src); // 0x224540 (Matrix_MultVec3f on a matrix of the caller's)
 void FUN_0022d578(MtxF* mtx, Vec3f* axis, f32 angle);  // 0x22D578 (Matrix_RotateAxisF into a matrix of the caller's)
-// nn::math's table-based functions, in 128ths of pi: Atan2FIdx, CosFIdx and SinFIdx (En_Pametfrog).
+// The SDK's table-based arctangent of y / x, cosine and sine, with angles in 128ths of pi (En_Pametfrog).
 f32 FUN_001ee31c(f32 y, f32 x);                       // 0x1EE31C
 f32 FUN_0022d688(f32 idx);                            // 0x22D688
 f32 FUN_001ee2a0(f32 idx);                            // 0x1EE2A0
@@ -689,6 +689,9 @@ void FUN_001fe898(void* model, MtxF* mtx); // 0x1FE898: sets a model's matrix (F
 void FUN_0020a898(void* model, s32 arg1);  // 0x20A898: draws a model (FUN_004f85b4)
 // 0x1EEA40: returns the singleton at 0x727598, built on first use by 0x11F04C (which passes SceneGraph.cpp's location).
 void* FUN_001eea40(void);
+void* FUN_0018bd54(void); // 0x18BD54: the same for the object at 0x7275A8
+void* FUN_0011ece0(void); // 0x11ECE0: the same for the object at 0x72768C
+void* FUN_001882f8(void); // 0x1882F8: the same for the object at 0x727970
 void FUN_0020a8b8(void* mgr, void* model,
                   s32 arg1); // 0x20A8B8: queues the model with that singleton, then Model_Update
 void FUN_001b3094(void* mgr, void* model, s32 arg1);              // 0x1B3094
@@ -1430,9 +1433,9 @@ s8 APT_IsRegistered_Locked(s32 arg0);
 s32 CFGU_GetConfigInfoBlk2(void* out, u32 size, u32 id);
 void Y2RU_DriverFinalize(void);
 void y2rExit(u32* handle);
-void FUN_001622ec(void);                                                      // 0x1622EC
-void Input_ReadTouch(struct TouchInput* self);                                // 0x11618C
-bool TouchPanelReader_ReadLatest(void* reader, struct TouchPanelStatus* out); // 0x122650
+void FUN_001622ec(void);                                       // 0x1622EC
+void Input_ReadTouch(struct TouchInput* self);                 // 0x11618C
+bool FUN_00122650(void* reader, struct TouchPanelStatus* out); // 0x122650
 struct Unk1149F0;
 struct Unk1149F0Sample;
 s32 HIDUSER_EnableAccelerometer(void);
@@ -1518,7 +1521,7 @@ void FUN_00124784(void* arg);                                      // 0x124784
 void FUN_00192bdc(void* arg);                                      // 0x192BDC
 void FUN_001c12c0(s32* year, s32* month, s32* day, s32 days);      // 0x1C12C0
 u32 FUN_00136240(struct Unk136240* self);                          // 0x136240
-void FUN_001369f4(u32 list);                                       // 0x1369F4
+void nngxBindCmdlist(u32 list);                                    // 0x1369F4
 void nngxRunCmdlist(void);
 void FUN_00132b1c(u32 value);                               // 0x132B1C
 u32 FUN_00146354(struct Unk132C2C* p);                      // 0x146354
@@ -1761,7 +1764,6 @@ void FUN_002246a0(struct Player* p, s32 id);                                    
 void FUN_00208db4(struct PlayState* play, struct Player* p, s32 anim, f32 speed); // 0x208DB4
 void FUN_005daa34(struct Unk5DAA34* self);                                        // 0x5DAA34
 void FUN_005da600(struct Unk5DA600* self, s32 amount);                            // 0x5DA600
-void FUN_00167498(void* b, u32* end);                                             // 0x167498
 s32 FUN_006042b8(void* s, s32 i);                                                 // 0x6042B8
 s32 FUN_00607284(void* s, s32 a);                                                 // 0x607284
 s32 FUN_0060476c(void* s);                                                        // 0x60476C

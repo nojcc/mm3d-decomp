@@ -11,13 +11,6 @@ void FUN_00109564(char* self) {
     *(uint32_t*)(self + 12) = 0;
 }
 
-void FUN_00124cd8(char* self) {
-    *(uint32_t*)self = 0;
-    *(uint32_t*)(self + 4) = 0;
-    *(uint32_t*)(self + 8) = 0;
-    *(uint32_t*)(self + 12) = 0;
-}
-
 void FUN_00125d3c(void* self) {
     *(uint32_t*)((char*)self + 4) = 0;
     *(uint32_t*)((char*)self + 8) = 0;

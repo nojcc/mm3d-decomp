@@ -8,7 +8,7 @@ extern "C" {
 void Input_ReadTouch(TouchInput* self) {
     TouchPanelStatus status;
 
-    if (TouchPanelReader_ReadLatest(self->reader, &status)) {
+    if (FUN_00122650(self->reader, &status)) {
         if (status.touched) {
             self->status.x = status.x;
             self->status.y = status.y;

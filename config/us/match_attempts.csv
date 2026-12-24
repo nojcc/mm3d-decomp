@@ -6481,7 +6481,7 @@ run,address,name,outcome,words_off,reason
 21,00173ad4,ShrinkWindow_Update,near_miss,4,"mm's with a float step (30.0f / div / 3.0f + 0.5f) and FUN_0019138c for Math_StepToIGet; the step and the data base swap r4 and r5; NON_MATCHING in z_shrink_window.cpp"
 21,00173974,ShrinkWindow_Draw,near_miss,58,"MM3D draws the bars as rectangles (FUN_001798f4) with a float colour; the game stores the colour twice ((1,0,1,0), then red, blue and alpha) and armcc drops the first stores; two forms; NON_MATCHING in z_shrink_window.cpp"
 21,00388c04,Actor_ChangeAnimationByInfo,skipped,,"not mm's: calls Actor_ChangeAnimationByInfo2 and then sets a byte at skelAnime+0x89 from the table's first animation (0 or 16); SkelAnime is declared as 0x88 bytes and actors embed it, so the field can't be added without settling its size"
-21,0022d578,FUN_0022d578,skipped,,"nn::math's rotation about an axis (MTX34RotAxisRad with 128/pi and pi/128 index scaling); SDK code"
+21,0022d578,FUN_0022d578,skipped,,"nn::math's rotation of a 3x4 matrix about an axis (with 128/pi and pi/128 index scaling); SDK code"
 21,001b2468,,skipped,,"a search of a 16-byte-entry list (0x688B8C) for an 8-word key through play+0x2698; no counterpart and unknown structs"
 21,0013f6f4,,skipped,,"an svc 0x24 wrapper (WaitSynchronization); SDK"
 21,00160e94,,skipped,,"a wait loop with svc 0xA (SleepThread); SDK"
@@ -6513,7 +6513,7 @@ run,address,name,outcome,words_off,reason
 21,004d7334,,skipped,,"another dust wrapper copying stack words through VFP registers (compiler: int-vfp, as func_800B0EB0)"
 21,001598a0,FUN_001598a0,match,0,"a recursive find by name over a layout's entries (+0x154, count +0x158); written with the file's ((Unk63AB30*)layout)-> casts: a self local swaps r5 and r6; adds Unk63AB30Entry.name"
 21,0013caf0,,skipped,,"an SDK result check (level bits of a Result) that fills a static error block and tail-calls 0x121BFC; SDK"
-21,001e87b4,,skipped,,"nn::math's sine and cosine from its table (SinCosFIdx); SDK"
+21,001e87b4,,skipped,,"nn::math's sine and cosine of one angle from its table; SDK"
 21,003e2dc8,FUN_003e2dc8,match,0,"unk_1EE over unk_1EF (10 when unset), two of MM3D's actor bytes; 21 actors call it; new unit unsorted/actor_byte_ratio.cpp; adds Actor.unk_1EE and unk_1EF"
 21,001807d8,,skipped,,"a tail call (branch NOP) into 0x1807E0 with a member of an unknown class"
 21,001cdb04,,skipped,,"a synchronisation object's wait (0x14E9D4) then its byte at +0x18; SDK-like, unknown class"
@@ -6973,7 +6973,7 @@ run,address,name,outcome,words_off,reason
 22,005bddb8,,near_miss,15,"retry (type declared: UiWidget): slot 20 of Unk63A650 (vtable 0x63A6A0): FUN_0023d784(gCommonData.save.maskGrid[(u8)row][(u8)column]), FUN_0060a8fc(this, context, mask), then slot 11 of the cell unk_50[row * 6 + column] (an ItemIconButton, Unk63CDBC::vfunc_2C) with 2 or 5; with the state in a local only the registers differ (the game keeps this in r4, column in r6, row in r5 and indexes the grid with row first); three forms tried; not placed"
 22,005be04c,,near_miss,15,"retry (type declared: UiWidget): slot 21 of Unk63A650 (vtable 0x63A6A4), the same body as slot 20 with states 0 and 4; the same register difference (this, column and row allocated r6, r5, r4 against the game's r4, r6, r5); one compile; not placed"
 22,005febbc,FUN_005febbc,near_miss,11,"retry (type declared: UiLayout): no caller or pointer to it in the image; through LayoutManager::Get() it walks group 0's files (count from project.groups->count, each from LayoutManager slot 1, 0x60AEAC) and returns the data (+0x0C) of the one named parts.ctxb, else NULL; LayoutManager's vtable is now declared as it is (slot 0 removed, slot 1 GetFile, slot 2 the destructor), with LayoutFile and project.groups; only the loop index and the file swap registers (game: index r5, file r4); two forms; not placed"
-22,001619a0,UiLayout_Calc,match,0,"retry (type declared: UiLayout): calls the layout's slot 4 with Mtx34::Identity(), D_0061D7E4, Mtx23::Identity(), the step and 7; the two identities are COMDAT function-local statics (Mtx23 and Mtx34, placeholder names for Grezzo's matrices, now in z3Dmath.h) with data.csv rows; slot 4's last parameter is an integer (7 on the stack), so UiLayout::vfunc_10, UiWidget::vfunc_14 and the overriders' signatures now take s32 (symbol rows renamed ...fi); in grezzo/class_0063ab30.cpp beside slot 4"
+22,001619a0,UiLayout_Calc,match,0,"retry (type declared: UiLayout): calls the layout's slot 4 with Mtx34::Identity(), D_0061D7E4, Matrix2x3::Identity(), the step and 7; the two identities are COMDAT function-local statics (Matrix2x3 and Mtx34, placeholder names for Grezzo's matrices, now in z3Dmath.h) with data.csv rows; slot 4's last parameter is an integer (7 on the stack), so UiLayout::vfunc_10, UiWidget::vfunc_14 and the overriders' signatures now take s32 (symbol rows renamed ...fi); in grezzo/class_0063ab30.cpp beside slot 4"
 22,00161ab4,Unk63AB30_vfunc_10,near_miss,19,"retry (a field's type changed: its last parameter is an s32, as UiLayout_Calc passes 7 on the stack): the game keeps that integer in s17 across the calls and passes it on with vstr, armcc keeps it in fp; compiler: int-vfp; NON_MATCHING comment updated"
 22,005a9478,Unk63A3B8_Ctor,match,0,"retry (type declared: Unk63A3B8): the constructor: the limb callback member built by an inline Unk63A9A4 constructor (its vtable and five NULLs), then the fields slot 2 also clears (frames 0, unk_4C 0.5f, unk_5A and unk_5B 1); Unk63A9A4 now declares its slot 4 (removed) and its destructor (slot 5, 0x5C3504); new unit grezzo/class_0063a3b8.cpp"
 22,005a9430,FUN_005a9430,match,0,"retry (type declared: Unk63A3B8): slot 6: deletes the model through FUN_001ee4b4(FUN_001f19e8(), model) and destroys the limb callback through its virtual destructor (slot 5), clearing each pointer; the symbol row keeps FUN_005a9430 (offset_tails.cpp calls it by that name) with the member's mangled name"
@@ -12022,7 +12022,7 @@ run,address,name,outcome,words_off,reason
 29,00157118,FUN_00157118,near_miss,10,"two registers are swapped, and the command's words are written in another order"
 29,0017bebc,FUN_0017bebc,near_miss,2,the second argument is set one instruction later in the game
 29,0017ed7c,FUN_0017ed7c,near_miss,4,the product's rounding comes before the address in the game
-29,0019398c,FUN_0019398c,skipped,,Mtx23's inline Identity (include/z3Dmath.h) compiled out of line; no file's code makes the compiler emit it
+29,0019398c,FUN_0019398c,skipped,,Matrix2x3's inline Identity (include/z3Dmath.h) compiled out of line; no file's code makes the compiler emit it
 29,0019527c,FUN_0019527c,near_miss,15,the game keeps the description's address and this object's in each other's registers
 29,001d68b8,FUN_001d68b8,match,0,"sets the voice's state, and tells the sound processor's voices; in src/sdk/set_voice_state.cpp"
 29,00377f9c,FUN_00377f9c,match,0,sets one of the constant colors of every material of a skeleton's model; in src/game/unsorted/set_all_material_colors.cpp
@@ -12217,3 +12217,12 @@ run,address,name,outcome,words_off,reason
 29,00600704,FUN_00600704,near_miss,6,the flags are loaded into another register
 29,00612160,FUN_00612160,near_miss,11,the inlined string compare uses other registers
 29,00614f9c,FUN_00614f9c,match,0,"the page's next step, by its state; in src/game/unsorted/page_next_step.cpp"
+29,0011ece0,FUN_0011ece0,near_miss,3,the static is held by an inline accessor of its class; the guard is still loaded from its own address
+29,0011ece0,FUN_0011ece0,match,0,"returns the one object at 0x72768C, built on first use; the game reaches its guard from the first of six getters' guards, so all six are one file's statics; in src/game/unsorted/singletons_656b44.cpp"
+29,001eea40,FUN_001eea40,match,0,"returns the one object at 0x727598, built on first use; in src/game/unsorted/singletons_656b44.cpp"
+29,0018bd54,FUN_0018bd54,match,0,"returns the one object at 0x7275A8, built on first use; in src/game/unsorted/singletons_656b44.cpp"
+29,00110220,FUN_00110220,match,0,"returns the one object at 0x72765C, built on first use; in src/game/unsorted/singletons_656b44.cpp"
+29,001882f8,FUN_001882f8,match,0,"returns the one object at 0x727970, built on first use; in src/game/unsorted/singletons_656b44.cpp"
+29,0023efd8,FUN_0023efd8,match,0,"adds a record with the actor's two sizes to the play state's list; FUN_00232144, which it calls, now has its own table row; in src/game/unsorted/add_record_23efd8.cpp"
+29,0011108c,FUN_0011108c,match,0,"frees a block of the memory area the caller names; FUN_0011f3a0, which it calls, now has its own table row; in src/game/unsorted/free_in_memory_area.cpp"
+29,005eca2c,FUN_005eca2c,match,0,"writes the stencil's state to the command buffer, whose write pointer it reads through the buffer's getter (one load, which the linker put in place of the call); FUN_00167498, which it calls, now has its own table row; in src/game/unsorted/write_stencil_state.cpp"

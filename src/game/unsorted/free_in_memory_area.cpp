@@ -6,9 +6,6 @@
 
 extern "C" {
 
-#ifdef NON_MATCHING
-// The code is the game's, but config/us/functions.csv keeps FUN_0011f3a0, which it calls, inside another function's
-// row.
 void FUN_0011108c(s32 area, u32 aim, u32 id, void* ptr) {
     Unk7B1558* heaps = &D_007B1558;
 
@@ -24,5 +21,4 @@ void FUN_0011108c(s32 area, u32 aim, u32 id, void* ptr) {
             break;
     }
 }
-#endif
 }

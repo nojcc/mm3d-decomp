@@ -28,13 +28,13 @@ struct Vec3fCtor : Vec3f {
     }
 };
 
-// 2x3 and 3x4 float matrices with constructors, as the SDK's nn::math::MTX23 and MTX34 have; the names are
-// placeholders. Each Identity() builds its matrix on first use behind C++'s guard, a COMDAT static (docs/compiler.md,
-// Function-local statics): Mtx23's at 0x7CDB98 (guard 0x6B0AB4), Mtx34's at 0x7CDC44 (guard 0x6B0AC4).
-struct Mtx23 {
+// 2x3 and 3x4 float matrices with constructors, as the SDK's nn::math::MTX34 has; the names are placeholders. Each
+// Identity() builds its matrix on first use behind C++'s guard, a COMDAT static (docs/compiler.md, Function-local
+// statics): Matrix2x3's at 0x7CDB98 (guard 0x6B0AB4), Mtx34's at 0x7CDC44 (guard 0x6B0AC4).
+struct Matrix2x3 {
     f32 m[2][3];
 
-    Mtx23(f32 m00, f32 m01, f32 m02, f32 m10, f32 m11, f32 m12) {
+    Matrix2x3(f32 m00, f32 m01, f32 m02, f32 m10, f32 m11, f32 m12) {
         m[0][0] = m00;
         m[0][1] = m01;
         m[0][2] = m02;
@@ -42,8 +42,8 @@ struct Mtx23 {
         m[1][1] = m11;
         m[1][2] = m12;
     }
-    static const Mtx23& Identity() {
-        static const Mtx23 sIdentity(1.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f);
+    static const Matrix2x3& Identity() {
+        static const Matrix2x3 sIdentity(1.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f);
         return sIdentity;
     }
 };

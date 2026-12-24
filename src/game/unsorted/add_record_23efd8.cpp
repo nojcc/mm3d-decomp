@@ -30,9 +30,6 @@ typedef struct Unk23EFD8P {
 
 extern "C" {
 
-#ifdef NON_MATCHING
-// The code is the game's, but config/us/functions.csv keeps FUN_00232144, which it calls, inside another function's
-// row.
 void FUN_0023efd8(Unk23EFD8* self, Unk23EFD8P* play) {
     void* record = FUN_00232168(play->unk_8D28, self);
     s32 a = ((Unk23EFD8V*)self)->v9();
@@ -40,5 +37,4 @@ void FUN_0023efd8(Unk23EFD8* self, Unk23EFD8P* play) {
 
     FUN_00232144(record, self->unk_7C, b, a);
 }
-#endif
 }

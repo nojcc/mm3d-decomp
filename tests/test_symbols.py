@@ -48,6 +48,8 @@ def test_the_committed_mangled_names_demangle():
         ("__sync_init", True),
         ("IRUSER_SendIrNop", True),
         ("nngxRunCmdlist", True),
+        ("GyroscopeReader_Reset", True),
+        ("OrthonormalizeDirection", True),
         ("FUN_00192c40", False),
         ("Actor_UpdateAll", False),
         ("Camera_Init", False),

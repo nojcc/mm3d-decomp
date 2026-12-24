@@ -6,12 +6,12 @@ Offsets on the player are from the player actor.
 ## The path
 
 1. `GyroscopeReader_ReadLocal` (0x121F88, the SDK's reader) takes up to 32 new HID samples (the
-   HID service makes about 100 a second). Per sample and axis `GyroscopeReader_CalculateAxis`
-   (0x12E2B0) turns the raw value into a speed, `GyroscopeReader_UpdateDirection` (0x12E0E4) turns
+   HID service makes about 100 a second). Per sample and axis `GyroscopeReader_CalculateGyroscopeAxisStatus`
+   (0x12E2B0) turns the raw value into a speed, `GyroscopeReader_CalculateDirection` (0x12E0E4) turns
    the reader's direction matrix by it, and the angle sums it. Once per call, with the
-   accelerometer, `GyroscopeReader_ReviseDirection` (0x12E46C) pulls the matrix toward gravity.
+   accelerometer, `GyroscopeReader_ReviseDirection_Acceleration` (0x12E46C) pulls the matrix toward gravity.
 2. `Motion_Update` (0x219400), once a game frame from the main loop, reads the latest status
-   (`GyroscopeReader_Read`, 0x1144EC) and takes only the direction matrix: yaw from the matrix's
+   (`FUN_001144ec`, probably the reader's `ReadLatest`) and takes only the direction matrix: yaw from the matrix's
    first row projected on the horizontal plane, pitch from what is left after that yaw is undone.
    It stores them in degrees in `gMotionState`, unwrapped, minus a reference taken at the last
    reset. Roll is always 0. The speed and angle of the status are not used.
@@ -85,9 +85,9 @@ Speeds are in units of 360 degrees a second. Other fields: +0x7E0 speed x, y, z;
   Azahar it is 13455/13400, so 14.375 units are 1.0041 degrees a second. One unit is a speed of
   +0x838 = 1/5175 (1 / (14.375 * 360)), so at a scale of 1 a sample of n units turns the
   direction n/1437.5 degrees.
-- `GyroscopeReader_UpdateDirection` turns the matrix to first order. Per axis a = +0x850 * s *
+- `GyroscopeReader_CalculateDirection` turns the matrix to first order. Per axis a = +0x850 * s *
   (1 + 0.0001 * (+0x84C * s)^2), with s the speed and +0x84C = 3.6, which is close to the tangent
-  of the angle; then M becomes (I + [a]x) M from the old rows, and 0x13D0A4 makes it orthonormal
+  of the angle; then M becomes (I + [a]x) M from the old rows, and `OrthonormalizeDirection` (0x13D0A4) makes it orthonormal
   again (rows normalised and averaged with their cross products until it settles). A turn on
   one axis comes out right; a sample that turns on two axes at once is off in the second order
   of its angle (a 14 degree sample around an axis between y and z: 0.14% short, and 0.1 degrees

@@ -11,11 +11,11 @@ typedef struct Unk140B10 {
 extern "C" {
 
 void Graph_RunBoundCmdlist(Unk140B10* self) {
-    FUN_001369f4(self->lists[self->index]);
+    nngxBindCmdlist(self->lists[self->index]);
     nngxRunCmdlist();
     D_006A39EC.unk_4 = self->index;
     self->index = 1 - self->index;
-    FUN_001369f4(self->lists[self->index]);
+    nngxBindCmdlist(self->lists[self->index]);
     FUN_00132b1c(0x7FFFFFFF);
 }
 }

@@ -15,8 +15,8 @@ installed base mod, loaded at 0x100000). The engine's shape is OoT3D's (decomp/o
 - `Graph_DrawFrame` turns the tick's draws into the PICA command list; its last call, at +0xA04
   (0x107154, `GRAPH_DRAW_FRAME_END_CALL`), is the frame end, `Graph_FrameEnd` (0x124EC0), a direct
   call here where OoT3D's is virtual. The frame end ends with `Graph_RunBoundCmdlist` (0x140B10),
-  which runs the bound command list (`nngxRunCmdlist` 0x15BAB8, the same 12 words as OoT3D's
-  0x3118A0). Two more calls of the frame end come from 0x1250C4.
+  which runs the bound command list (`nngxRunCmdlist` 0x15BAB8, the same 23 instructions as OoT3D's
+  at 0x311954, apart from the addresses they use). Two more calls of the frame end come from 0x1250C4.
 - `Graph_RunBoundCmdlist` takes a pair at the frame end's `this` + 0xAC: an index and two list
   ids. It binds the indexed one (`nngxBindCmdlist` 0x1369F4), runs it, flips the index and binds
   the other: the command lists are double-buffered, as in OoT3D.

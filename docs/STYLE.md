@@ -15,7 +15,7 @@ Strongest evidence first:
    [`docs/oot3d_shared.md`](./oot3d_shared.md) lists every one so far.
 2. **The game's own strings.** Assert strings name the original source files
    (`z_player.cpp(28254)`), and RomFS names layouts and widgets.
-3. **Structural alignment** with an N64 function: the same calls, constants, struct offsets
+3. **Structural alignment** with an N64 function, or one zeldaret/oot3d names: the same calls, constants, struct offsets
    and control flow, point for point. One resemblance is not enough.
 4. **Otherwise a placeholder:** `FUN_<address>`, `DAT_<address>`, `unk_<offset>`.
 

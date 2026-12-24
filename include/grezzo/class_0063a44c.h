@@ -17,6 +17,7 @@ struct Unk63A44C {
     /* 0x0C */ void* unk_0C;
     /* 0x10 */ char unk_10[0x24];
     /* 0x34 */ void* unk_34;
-}; // size = 0x38 (at least)
+    /* 0x38 */ char unk_38[0xC560];
+}; // size = 0xC598: the same file's next object is at 0x727598
 
 #endif

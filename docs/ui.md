@@ -133,7 +133,7 @@ clamped), asks file select to write the file (its +0x5D1) and writes file select
 off the screen against the byte while stepping every plate through its choices (z3d-mods gopt1).
 
 The stylus is read by `Input_ReadTouch` (0x11618C), whose call at +0x14 of
-`TouchPanelReader_ReadLatest` (0x122650) fills a `TouchPanelStatus` (x, y, touched) on the stack
+`FUN_00122650` (probably the SDK reader's `ReadLatest`) fills a `TouchPanelStatus` (x, y, touched) on the stack
 that it keeps in its input at +0x14; every touch the menus test comes from there (a touch's x,
 scaled there, chose Options drawn past the touch screen's width; z3d-mods fs14).
 

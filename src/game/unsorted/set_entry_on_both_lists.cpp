@@ -11,12 +11,12 @@ struct Unk1369A0 {
 extern "C" {
 
 void FUN_001369a0(Unk1369A0* self, s32 index, u32 value) {
-    FUN_001369f4(self->lists[0]);
+    nngxBindCmdlist(self->lists[0]);
     FUN_0012947c(index);
     FUN_001299ec(value);
-    FUN_001369f4(self->lists[1]);
+    nngxBindCmdlist(self->lists[1]);
     FUN_0012947c(index);
     FUN_001299ec(value);
-    FUN_001369f4(self->lists[self->current]);
+    nngxBindCmdlist(self->lists[self->current]);
 }
 }

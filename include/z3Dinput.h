@@ -82,7 +82,7 @@ void Motion_Reset(MotionState* motion); // 0x228C4C
 }
 #endif
 
-// The game's stylus read (Input_ReadTouch): it calls nn::hid::TouchPanelReader::ReadLatest at
+// The game's stylus read (Input_ReadTouch): it calls the SDK's touch panel reader (0x122650) at
 // INPUT_READ_TOUCH_CALL into a TouchPanelStatus and keeps it in its input at +0x14.
 typedef struct TouchPanelStatus {
     /* 0x0 */ uint16_t x; // the touch screen's pixel, 0 to 319

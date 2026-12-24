@@ -17,10 +17,10 @@ void FUN_00131970(Unk131970* self) {
     FUN_001486e4();
     FUN_00136c28(0x202, &size);
     self->longest = self->longest >= size ? self->longest : size;
-    FUN_001369f4(self->lists[1 - self->current]);
+    nngxBindCmdlist(self->lists[1 - self->current]);
     FUN_001366b4();
     FUN_00148a14();
     FUN_00136b5c();
-    FUN_001369f4(self->lists[self->current]);
+    nngxBindCmdlist(self->lists[self->current]);
 }
 }

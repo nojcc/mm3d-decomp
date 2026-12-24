@@ -1167,8 +1167,8 @@ void EnPametfrog_TransitionGekkoSnapper(EnPametfrog* self, PlayState* play) {
 // center in s17/s16 for the whole helper and clamps z with a float compare, where armcc keeps other registers and
 // compares the bits. MM3D's: the fall spins at 2 pi / 9 a frame over a timer in ninths (mm's pi / 3, sixths), and
 // the curFrame reads are FUN_004d19ec.
-// MM3D only: pushes the Gekko out of the circle of radius 100 around (1230.89, -764) (nn::math's Atan2Rad, CosRad
-// and SinRad, inlined).
+// MM3D only: pushes the Gekko out of the circle of radius 100 around (1230.89, -764) (the SDK's
+// arctangent, cosine and sine of radians, inlined).
 static void EnPametfrog_KeepOutOfCircle(EnPametfrog* self) {
     f32 dx = self->actor.world.pos.x - 1230.89f;
     f32 dz = self->actor.world.pos.z - -764.0f;

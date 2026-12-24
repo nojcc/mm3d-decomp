@@ -38,6 +38,7 @@ address,name,unit
 0010fd98,FUN_0010fd98,src/game/unsorted/copy_if_nonnull
 0010fda8,FUN_0010fda8,src/game/unsorted/fnptr_calls
 001101f4,FUN_001101f4,src/game/unsorted/call_11e4ec_then_6c
+00110220,FUN_00110220,src/game/unsorted/singletons_656b44
 00110268,FUN_00110268,src/game/unsorted/fnptr_call_260
 00110270,FUN_00110270,src/game/unsorted/self_pointers_10
 00110280,FUN_00110280,src/game/unsorted/step_part_148
@@ -46,6 +47,7 @@ address,name,unit
 00110f94,FUN_00110f94,src/game/unsorted/set_up_two_heaps
 00111008,FUN_00111008,src/game/unsorted/draw_both_screens
 00111078,FUN_00111078,src/game/unsorted/call_on_global_with_args
+0011108c,FUN_0011108c,src/game/unsorted/free_in_memory_area
 001110f4,FUN_001110f4,src/game/unsorted/clear_byte_15_if_set
 0011125c,FUN_0011125c,src/game/unsorted/visit_scene_twice
 001112bc,FUN_001112bc,src/game/unsorted/clear_entries_408
@@ -101,6 +103,7 @@ address,name,unit
 0011d6d4,FUN_0011d6d4,src/game/unsorted/empty_and_const
 0011e304,FUN_0011e304,src/game/unsorted/unk_7ce458_wrappers
 0011e700,FUN_0011e700,src/game/unsorted/message_manager_call_3
+0011ece0,FUN_0011ece0,src/game/unsorted/singletons_656b44
 0011ee20,FUN_0011ee20,src/game/unsorted/free_object_148_heap
 0011f000,FUN_0011f000,src/game/unsorted/visit_then_append
 0011f4d4,FUN_0011f4d4,src/game/unsorted/clear_bit_2_of_2e0
@@ -134,7 +137,7 @@ address,name,unit
 001246c8,FUN_001246c8,src/game/unsorted/global_byte_loads
 001246d8,FUN_001246d8,src/sdk/applet
 00124830,FUN_00124830,src/game/unsorted/global_byte_loads
-00124cd8,FUN_00124cd8,src/game/unsorted/zero_stores_byte_tests
+00124cd8,FUN_00124cd8,src/game/unsorted/unk_72765c_ctor
 00124d6c,Texture_InitFromCtxb,src/game/unsorted/texture_from_bytes_ctor
 00124dc0,FUN_00124dc0,src/game/unsorted/offset_tails
 00124dc8,FUN_00124dc8,src/game/unsorted/two_or_one_after_303c0
@@ -659,7 +662,7 @@ address,name,unit
 00173d20,SoundSource_UpdateAll,src/game/z_sound_source
 00175828,Play_CreateSubCamera,src/game/z_play
 00175a50,Play_ClearCamera,src/game/z_play
-00175a88,FUN_00175a88,src/game/unsorted/unk_63a44c_instance
+00175a88,FUN_00175a88,src/game/unsorted/singletons_656b44
 00175ae0,FUN_00175ae0,src/game/unsorted/play_or_halfword_148_test
 00175c58,Player_MountHorse,src/game/z_actor_10
 001765d4,FUN_001765d4,src/game/unsorted/halfword_c_bits_8_12
@@ -760,6 +763,7 @@ address,name,unit
 00188100,FUN_00188100,src/game/unsorted/distortion_type
 00188248,Actor_GetWorldPosShapeRot,src/game/z_actor_13
 00188294,FUN_00188294,src/game/unsorted/unk_7cdb30_wrappers
+001882f8,FUN_001882f8,src/game/unsorted/singletons_656b44
 001894f8,FUN_001894f8,src/game/unsorted/distortion_type_2
 0018953c,Lights_DirectionalSetInfo,src/game/z_lights
 0018a704,FUN_0018a704,src/game/unsorted/vec_at_80
@@ -769,6 +773,7 @@ address,name,unit
 0018b4c0,CutsceneCamera_Init,src/game/cutscene_camera
 0018ba2c,FUN_0018ba2c,src/game/unsorted/take_functions_by_kind
 0018ba88,FUN_0018ba88,src/game/unsorted/environment_two_point_lights
+0018bd54,FUN_0018bd54,src/game/unsorted/singletons_656b44
 0018bdb0,Environment_IsFinalHours,src/game/z_kankyo
 0018d7e8,FUN_0018d7e8,src/game/unsorted/seq_player_mgr_wrappers
 0018d86c,FUN_0018d86c,src/game/unsorted/seq_player_mgr_wrappers
@@ -1185,6 +1190,7 @@ address,name,unit
 001ee4b4,FUN_001ee4b4,src/game/grezzo/anim_player_factories
 001ee4ec,FUN_001ee4ec,src/game/z_camera_8
 001ee5e0,Color_RGB8_Lerp,src/game/z_lib
+001eea40,FUN_001eea40,src/game/unsorted/singletons_656b44
 001ef690,FUN_001ef690,src/game/unsorted/destroy_cylinder_skeleton_face
 001ef6ec,Effect_Destroy,src/game/z_effect
 001efa00,FUN_001efa00,src/game/unsorted/stick_magnitude_and_angle
@@ -1494,6 +1500,7 @@ address,name,unit
 0023e314,func_800B72F8,src/game/z_actor_17
 0023e748,func_800A640C,src/game/z_en_item00
 0023ea10,Math3D_GetSphVsTriIntersectPoint,src/game/sys_math3d
+0023efd8,FUN_0023efd8,src/game/unsorted/add_record_23efd8
 0023fe44,FUN_0023fe44,src/game/unsorted/player_back_to_standing
 0023ffd0,FUN_0023ffd0,src/game/unsorted/d2ec8_swapped_args
 0023ffec,FUN_0023ffec,src/game/unsorted/player_back_unless_near
@@ -5825,6 +5832,7 @@ address,name,unit
 005ec808,FUN_005ec808,src/game/unsorted/size_by_type_1400
 005ec924,FUN_005ec924,src/game/unsorted/index_of_name_6309fc
 005ec9e8,FUN_005ec9e8,src/game/unsorted/empty_and_const
+005eca2c,FUN_005eca2c,src/game/unsorted/write_stencil_state
 005ecf30,FUN_005ecf30,src/game/unsorted/set_two_registers
 005ed1a4,FUN_005ed1a4,src/game/unsorted/text_size_for_two_parts
 005edad4,FUN_005edad4,src/game/grezzo/class_0063bfe4

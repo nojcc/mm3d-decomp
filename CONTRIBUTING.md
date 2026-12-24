@@ -221,7 +221,8 @@ A function can be named before anyone writes it in C, if the evidence holds:
    ambiguous match needs independent evidence ([`docs/STYLE.md`](./docs/STYLE.md)), which the
    `names` check (`tools/checks/name_evidence.py`) enforces. Until it turns up, the function is
    `FUN_<address>` and its counterpart stays in the `candidate` and `candidate_evidence` columns
-   of `symbols/functions.csv`, so the name can be restored.
+   of `symbols/functions.csv`, so the name can be restored. zeldaret/3ds_sdk may supply candidate
+   names only, never full names: it is almost all declarations, with no code to compare.
 2. **No game data.** Never commit the game, `code.bin`, the exheader, RomFS files, extracted
    assets, the compiler, or build output. `.gitignore` covers the usual paths; check
    `git status` before you commit.

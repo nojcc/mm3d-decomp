@@ -133,7 +133,7 @@ Confirmed library (named and internal): **64 of 254** Thumb functions, 5906 of 2
 | `0x001d2000` | 16 | 1 ARM runtime |  |
 | `0x001d8820` | 48 | 45 ARM game | `__aeabi_uidivmod`: ARM: unsigned division by the shift-and-subtract ladder inside __aeabi_idivmod (0x3020c4), which it branches into; quotient in r0, remainder in r1 |
 | `0x001e4d68` | 628 | 31 ARM game | `__hardfp_atan2f`: ARM: the C library atan2f for --fpu hard-float: two float arguments, quadrant results from +-pi/2 and +-pi constants, y/x through __ARM_fpclassifyf (0x1c6a90) and __mathlib_flt_underflow (0x1c6abc) when the quotient is subnormal |
-| `0x001f26d8` | 116 | 101 ARM game, 2 ARM runtime, 2 ARM sdk | `__aeabi_memcpy4`: ARM: word-aligned copy in 32-byte LDM/STM blocks with PLD prefetch, then 16, 8, 4, 2 and 1-byte tails; hand-written RVCT library code, 105 game callers |
+| `0x001f26d8` | 116 | 100 ARM game, 2 ARM runtime, 3 ARM sdk | `__aeabi_memcpy4`: ARM: word-aligned copy in 32-byte LDM/STM blocks with PLD prefetch, then 16, 8, 4, 2 and 1-byte tails; hand-written RVCT library code, 105 game callers |
 | `0x00224454` | 216 | 6 ARM game | `__hardfp_fmodf`: ARM: the C library fmodf: the IEEE remainder from _frem (0x149624), corrected to x's sign by adding \|y\|; __set_errno(EDOM) and 0/0 for an infinite x or zero y |
 | `0x0022a024` | 376 | 304 ARM game | `__hardfp_cosf`: ARM: the C library cosf for --fpu hard-float: polynomial on reduced arguments, __mathlib_rredf2 (0x1bdd44) for large ones, and __set_errno (0x10065e, EDOM) for infinities; include/functions.h declares it as cosf |
 | `0x0022a19c` | 456 | 309 ARM game | `__hardfp_sinf`: ARM: the C library sinf for --fpu hard-float: polynomial on reduced arguments, __mathlib_rredf2 (0x1bdd44) for large ones, __ARM_fpclassifyf and __mathlib_flt_underflow for tiny ones, and __set_errno (0x10065e, EDOM) for infinities; include/functions.h declares it as sinf |
@@ -144,7 +144,7 @@ Confirmed library (named and internal): **64 of 254** Thumb functions, 5906 of 2
 | `0x0030001c` | 44 | 2 Thumb game | `__rt_udiv10`: ARM: unsigned division by 10 by shifts and adds, remainder in r1; the integer printf formatter and the %e/%f formatter call it |
 | `0x0030009c` | 136 | 81 ARM game, 2 ARM runtime, 2 Thumb game, 1 Thumb runtime | `__aeabi_memcpy`: ARM: hand-written (conditional byte copies until r0 is word-aligned, then a tail branch to __aeabi_memcpy4 when r1 is too, else a word loop); takes dst, src, n and returns nothing |
 | `0x00300158` | 220 | 2 Thumb game | `_ll_udiv10`: ARM: the same division by 10 on 64 bits; _printf_longlong_dec's digit loop and _fp_digits call it |
-| `0x00300304` | 84 | 98 ARM game, 3 Thumb game | `__aeabi_memclr4`: ARM: hand-written clear in 32-byte conditional stmia blocks, then 16, 8, 4, 2 and 1-byte tails; its second instruction is where __aeabi_memclr and memset join it |
+| `0x00300304` | 84 | 97 ARM game, 1 ARM sdk, 3 Thumb game | `__aeabi_memclr4`: ARM: hand-written clear in 32-byte conditional stmia blocks, then 16, 8, 4, 2 and 1-byte tails; its second instruction is where __aeabi_memclr and memset join it |
 | `0x0030052c` | 60 | 2 Thumb game | `__ARM_fpclassify`: ARM: __ARM_fpclassifyf for a double; the two floating-point printf formatters call it |
 | `0x00300bc4` | 24 | 1 Thumb game, 1 Thumb runtime | `__aeabi_lmul`: ARM: the low 64 bits of a 64-bit product (umull and two mla) |
 | `0x00300da8` | 4 | 1 Thumb runtime |  |
@@ -182,7 +182,7 @@ Confirmed library (named and internal): **64 of 254** Thumb functions, 5906 of 2
 | `0x0010065e` | `__set_errno` | 3 ARM game, 7 ARM runtime | Stores its argument into errno via the errno-address routine 0x2ff570; the math routines pass it 1 (EDOM) and 2 (ERANGE) |
 | `0x0010066c` | `strtol` | 1 Thumb game | Skips ctype spaces, handles sign, calls the unsigned core 0x1006dc, and on overflow sets errno 2 (ERANGE) and returns 0x7fffffff or 0x80000000 |
 | `0x00100784` | `strncat` | 1 ARM game | Appends at most n bytes of src at dst's NUL, stopping at src's NUL, and terminates; returns dst |
-| `0x001007b0` | `__aeabi_vec_ctor_nocookie_nodtor` | 104 ARM game, 1 ARM sdk | (array, ctor, size, count): calls ctor on each element in forward order and returns the array; 95 ARM callers |
+| `0x001007b0` | `__aeabi_vec_ctor_nocookie_nodtor` | 103 ARM game, 2 ARM sdk | (array, ctor, size, count): calls ctor on each element in forward order and returns the array; 95 ARM callers |
 | `0x001007d2` | `__aeabi_vec_cctor_nocookie_nodtor` | 3 ARM game | (dst, src, size, count, cctor): calls cctor(dst, src) pairwise if cctor is non-NULL, returns dst |
 | `0x0010099c` | `wcsncpy` | 1 ARM game | Copies exactly n 16-bit chars, padding with zeros after src's NUL; returns dst |
 | `0x001009b8` | `wcsncmp` | 2 ARM game | Compares up to n 16-bit chars stopping at the first NUL or difference; returns the difference |

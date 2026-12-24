@@ -84,12 +84,12 @@ python3 tools/progress_categories.py --stats
 | Set | Functions | Code bytes |
 |---|---|---|
 | contain an `svc` or read the TLS register (`mrc p15, 0, rX, c13, c0, 3`) | 262 | 59,256 |
-| of them, the game's own (below) | 68 | 39,316 |
-| of them, only system calls the SDK's inline wrappers make | 50 | 11,112 |
+| of them, the game's own (below) | 70 | 39,076 |
+| of them, only system calls the SDK's inline wrappers make | 48 | 11,352 |
 | of them, a strong marker | 144 | 8,828 |
-| named as the SDK's | 176 | 15,580 |
-| **seeds** (strong markers and named) | **210** | **17,712** |
-| **`sdk` category** (the seeds and the closure) | **218** | **19,752** |
+| named as the SDK's | 197 | 18,128 |
+| **seeds** (strong markers and named) | **215** | **19,348** |
+| **`sdk` category** (the seeds and the closure) | **222** | **20,784** |
 
 **The marker alone is not proof.** The first version of this page counted all 262 as SDK. But
 the SDK's header-inline wrappers compile system calls into the game's own code: `Game_Loop` and
@@ -99,21 +99,21 @@ the SDK's header-inline wrappers compile system calls into the game's own code: 
 - **The game's own** functions are never SDK: those a location string anchors to a game source
   file, those the project names (except the SDK's names, below), and every function whose code
   reaches one of them (calls, branches to, takes the address of), transitively, since the SDK
-  does not call the game. 68 of the 262 are such.
+  does not call the game. 70 of the 262 are such.
 - **Inline system calls** (SleepThread 0x0A, ReleaseMutex 0x14, SignalEvent 0x18, ClearEvent
-  0x19, CloseHandle 0x23, WaitSynchronization1 0x24, GetSystemTick 0x28) do not make a seed. 62
-  of the 68 use these and no others.
+  0x19, CloseHandle 0x23, WaitSynchronization1 0x24, GetSystemTick 0x28) do not make a seed. 64
+  of the 70 use these and no others.
 - **Strong markers** do: any other system call, or the TLS read (an IPC request, `svc 0x32`,
   builds its command in the thread-local buffer; 122 functions have both).
 - **Named** SDK functions are seeds whoever calls them: an `nn` C name (`nngxRunCmdlist`), a
-  method of an `nn::hid` class the project names functions after (`GyroscopeReader_*`,
-  `TouchPanelReader_*`, [`motion.md`](./motion.md), [`ui.md`](./ui.md)), a mangled `nn::` name,
+  method of its gyroscope or touch panel reader (`GyroscopeReader_*`, and five methods with no confirmed name;
+  [`motion.md`](./motion.md), [`ui.md`](./ui.md)), a mangled `nn::` name,
   one of libctru's names (below), or a function that loads a string naming `nn::` (none in USA 1.1).
 
 From the seeds, the closure ([`runtime_library.md`](./runtime_library.md), "How each function is
-classified") adds the functions only SDK or runtime code reaches: 8, among them the HID ring
+classified") adds the functions only SDK or runtime code reaches: 7, among them the HID ring
 buffer readers (`0x1306DC` takes up to 32 gyroscope samples, `0x130568` up to 7 touch samples)
-and the gyroscope's calibration and matrix code.
+and the gyroscope's calibration code.
 
 Spot check of 10 added functions, picked at random (seed 5) and read in the disassembly:
 
@@ -125,7 +125,7 @@ Spot check of 10 added functions, picked at random (seed 5) and read in the disa
 | `0x12A0F4` | an SDK seed | virtual call with the return address set to an `svc` stub | yes |
 | `0x12E958` | `GyroscopeReader_ReadLocal` | reads the raw samples through the reader's objects | yes |
 | `0x12EA1C` | `GyroscopeReader_ReadLocal` | scales 16-bit samples to floats | yes |
-| `0x130568` | `TouchPanelReader_ReadLatest` | reads up to 7 entries of a shared-memory ring | yes |
+| `0x130568` | `FUN_00122650`, the touch panel reader's | reads up to 7 entries of a shared-memory ring | yes |
 | `0x1306DC` | `GyroscopeReader_ReadLocal` | the same for up to 32 entries | yes |
 | `0x13C578` | an SDK seed | takes a lock without waiting (`ldrex`/`strex`): negates a positive lock word | yes |
 | `0x13CF28` | `0x12E958` only | subtracts the calibration offsets from a 3-axis sample | yes |
@@ -150,6 +150,9 @@ A function has a full name when all three hold:
 - the header word, system call number or GPU command number is in its code, or in the one function it wraps;
 - the handle is known to be the service's: the code opens it by the service's name;
 - libctru, or Azahar where libctru has no function, has that number with the same parameter counts under that service.
+
+A function that sends no command has a full name only when its code matches one zeldaret/oot3d names ("Names from
+OoT3D's code", below).
 
 One command can have several functions. The one that sends it has libctru's name, and a wrapper adds a suffix of
 this project's: `_Locked` (holds the APT lock), `_WithSession` (fills in the session handle), `_CheckResult` (tests
@@ -451,10 +454,34 @@ For these Azahar has only the number and the name, so they are candidates and ke
 | `0x151790` | `IRUSER_ClearReceiveBuffer` | `0x00030000` | sends it |
 | `0x1D9588` | `IRUSER_SendIrNopLarge` | `0x000e0042` | sends it; `0x1D5D44` calls it for more than 252 bytes and `IRUSER_SendIrNop` for the rest |
 
+### Names from OoT3D's code
+
+These send no command, so libctru has nothing to compare them with. zeldaret/oot3d names their counterparts in OoT3D
+(`disassembly/oot3d.cfg`, read at `3a4fc4f`) but has no C for them. Each pair was compared instruction by instruction in
+the two games' disassembly, and the name is used because the code does the same work in the same order on the same
+fields. Of the 9,942 OoT3D functions compared, each counterpart is also the one that shares the most instructions with
+its MM3D function (registers left out, rarer instructions weighted more). `GyroscopeReader_` is kept because OoT3D's
+symbols have the class name (its constructor, `0x41B868`). Sizes are in instructions.
+
+| Address | Name | OoT3D | Sizes | What agrees |
+|---|---|---|---|---|
+| `0x108518` | `GyroscopeReader_Ctor` | `0x41B868` | 126, 135 | builds 32 samples of 60 bytes, takes the accelerometer, enables the gyroscope, calls Reset, reads the first samples through ReadLocal into the same 1,936-byte frame, and counts the reader's users |
+| `0x114870` | `GyroscopeReader_Reset` | `0x4230A4` | 79, 83 | the same constants (0.005, 0.03, 0.4, 0.01, 3.6, 0.0628319, 1.0) in the same fields; clears three rings of 255 entries; ends in the calibration set-up |
+| `0x121F88` | `GyroscopeReader_ReadLocal` | `0x2FE0F0` | 422, 440 | the tick check, up to 32 samples, three axis calls, the direction, then the accelerometer's correction; OoT3D has the ring read inline |
+| `0x12E0E4` | `GyroscopeReader_CalculateDirection` | `0x436354` | 112, 123 | turns the 3x3 matrix at +0x7F8 axis by axis with 1, 0.0001 and 2.999, then calls the next row's function |
+| `0x13D0A4` | `OrthonormalizeDirection` | `0x2EA458` | 149, 133 | normalises the three rows and averages each with a cross product until their lengths reach the limit; called from the same place |
+| `0x12E2B0` | `GyroscopeReader_CalculateGyroscopeAxisStatus` | `0x2FA5EC` | 108, 112 | the same fields from +0x854 to +0x8AC, a backward scan of a 256-entry ring and the 32nd-power weight |
+| `0x12E46C` | `GyroscopeReader_ReviseDirection_Acceleration` | `0x4367DC` | 277, 297 | the same limits at +0x868 and +0x86C, default tables, cross products and rotation matrix; called from the same place in ReadLocal |
+| `0x15BAB8` | `nngxRunCmdlist` | `0x311954` | 23, 23 | every instruction, apart from the addresses |
+| `0x1369F4` | `nngxBindCmdlist` | `0x3120D4` | 86, 89 | finds the list by its id's low five bits, allocates it when missing (0x44 bytes, 0x3C in OoT3D), inserts it in order and stores it at +0x9C |
+
 ### Purpose known, name not known
 
 | Address | What it does |
 |---|---|
+| `0x1144EC`, `0x122650` | read the gyroscope reader's and the touch panel reader's newest sample; candidates `GyroscopeReader_ReadLatest` and `TouchPanelReader_ReadLatest`, from zeldaret/3ds_sdk's declarations only; their OoT3D counterparts, `0x41B6C0` and `0x436C98`, have no name either |
+| `0x114618` | sets the gyroscope reader's drift correction for a mode, kept at +0x785: +0x85C and +0x864 are 0.02 and 0.04 (mode 0), 0.01 and 0.02 (mode 1) or 0.005 and 0.01 (mode 2), and +0x860 is 100 |
+| `0x108500`, `0x10850C` | set the gyroscope reader's flag at +0x854 (small speeds count as 0) and at +0x855 (drift is corrected) |
 | `0x13F6F4`, `0x13F74C` | take the APT lock (the mutex at `0x6A453C`) and open its session; close the session and release the lock |
 | `0x12DAC0`, `0x12DB28`, `0x13C7C0` | end a use of `cfg:s` and of `cfg:i`, closing the session with the last one; close one of these sessions |
 | `0x13CAF0`, `0x192E1C` | report a failed result to `err:f`; the first ignores results of levels 1 and 7 |

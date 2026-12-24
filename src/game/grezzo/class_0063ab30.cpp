@@ -39,7 +39,7 @@ Unk63AB30::~Unk63AB30() {
 }
 
 extern "C" void UiLayout_Calc(UiLayout* layout, f32 step) {
-    layout->vfunc_10((void*)&Mtx34::Identity(), D_0061D7E4, (void*)&Mtx23::Identity(), step, 7);
+    layout->vfunc_10((void*)&Mtx34::Identity(), D_0061D7E4, (void*)&Matrix2x3::Identity(), step, 7);
 }
 
 #ifdef NON_MATCHING
