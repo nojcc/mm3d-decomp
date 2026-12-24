@@ -1,14 +1,13 @@
 /* armcc 5.04 b82 matched TU. */
-/* FUN_00193dec (0x193DEC): calls FUN_001b4ddc with its first argument and +0x10C of its second, then FUN_00193e10 with
- * its second and first. Written from the game's code. */
+/* FUN_00193dec (0x193DEC): takes an object out of the list its unk_018 holds it in and clears unk_018. FUN_005d41ec
+ * (0x5D41EC) calls it. Written from the game's code. */
 #include "global.h"
+#include "grezzo/class_0063b378.h"
 
 extern "C" {
 
-void FUN_001b4ddc(void* a, void* b); // 0x1B4DDC
-
-void FUN_00193dec(void* a, char* b) {
-    FUN_001b4ddc(a, b + 0x10C);
-    FUN_00193e10(b, a);
+void FUN_00193dec(LinkList* list, Unk63B378Base* obj) {
+    list->Remove(&obj->unk_10C);
+    FUN_00193e10(obj, list);
 }
 }

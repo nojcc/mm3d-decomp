@@ -12,8 +12,8 @@ extern "C" {
 void FUN_00165028(void* self);
 void __aeabi_memcpy(void* dst, const void* src, size_t n); // 0x30009C
 
-void* FUN_001413f4(void* self) {
-    FUN_00156b1c((char*)self);
+struct Unk156B1C* FUN_001413f4(struct Unk156B1C* self) {
+    FUN_00156b1c(self);
     return self;
 }
 
@@ -32,8 +32,9 @@ void* FUN_00177c74(void* dst, const void* src, size_t n) {
     return dst;
 }
 
-void* FUN_005d4ae4(void* self) {
-    FUN_005d4ad4((char*)self);
+// The destructor 0x61A918 registers for the object at 0x6A40B0.
+struct Unk6A40B0* FUN_005d4ae4(struct Unk6A40B0* self) {
+    FUN_005d4ad4(self);
     return self;
 }
 

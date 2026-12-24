@@ -11,12 +11,11 @@ struct Unk63C228 : Unk63C814 {
     virtual void vfunc_1C(); // [7] 0x5F3374
     virtual void vfunc_20(); // [8] 0x5F3350
 
-    /* 0x170 */ void* players[3];
+    /* 0x170 */ UiAnimPlayer* players[3];
     /* 0x17C */ void* anims[4];
 };
 
 extern "C" {
-void FUN_00161958(char* self);   // 0x161958
 extern const char* D_00656564[]; // "main", "blink", "shape"
 extern const char* D_00656570[]; // "blink_ani", "fall_ani00", "rise_ani00", "deform_ani00"
 }

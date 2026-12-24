@@ -253,7 +253,7 @@ typedef struct SkelAnime {
     /* 0x04 */ struct ZARInfo* zarInfo; // the skeleton's object's archive (SkelAnime_SetFaceAnimations)
     /* 0x08 */ void* cmb;               // the CMB manager its model is made from
     /* 0x0C */ char unk_0C[0x20];       // its limb callback object, a Unk63A7D4 (include/grezzo/class_0063a7d4.h)
-    /* 0x2C */ void* unk_2C;            // points to the one above once the model is made; cleared with it
+    /* 0x2C */ struct Unk63BDE4* limbCallback; // the model's: the one above, or what FUN_002234c0 was given
     /* 0x30 */ char unk_30[0x4];
     /* 0x34 */ struct Model* model; // what SkelAnime_DrawOpa queues
     /* 0x38 */ int32_t unk_38;

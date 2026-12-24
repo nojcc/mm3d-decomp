@@ -22,7 +22,9 @@ struct Unk63C030Child {
     virtual void vfunc_0C();
     virtual void vfunc_10();
 
-    /* 0x004 */ char unk_004[0x7];
+    /* 0x004 */ char unk_004[0x3];
+    /* 0x007 */ u8 unk_007; // FUN_005e5c64 sets it when the level changes
+    /* 0x008 */ char unk_008[0x3];
     /* 0x00B */ u8 unk_00B; // FUN_005e5b08 clears it
     /* 0x00C */ char unk_00C[0x580];
     /* 0x58C */ struct Unk63C030ChildState* unk_58C;

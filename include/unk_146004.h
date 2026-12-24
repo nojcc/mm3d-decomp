@@ -33,7 +33,7 @@ struct Unk1CDC6C {
 };
 
 inline OsCriticalSection* GetLock() {
-    return (OsCriticalSection*)((char*)FUN_001b5c30() + 0x1C4);
+    return &FUN_001b5c30()->lock;
 }
 
 struct Unk146004Lock {

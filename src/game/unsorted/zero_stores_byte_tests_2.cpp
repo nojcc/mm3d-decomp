@@ -5,7 +5,7 @@
 
 extern "C" {
 
-void FUN_00156b18(char* self) {
+void FUN_00156b18(struct Unk156B1C* self) {
     FUN_00156b1c(self);
 }
 }

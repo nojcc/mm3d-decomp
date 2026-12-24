@@ -1,7 +1,15 @@
 /* armcc 5.04 b82 matched TU. */
 /* Adds, zeroing stores, and a nonzero test. No assert string names the file. */
 #include "global.h"
+#include "grezzo/anim_player_factories.h"
 #include "grezzo/class_0063c740.h"
+#include "unk_60b690.h"
+
+// The object at 0x6A40B0; 0x140064 stores a block and its size in it.
+struct Unk6A40B0 {
+    /* 0x0 */ void* block;
+    /* 0x4 */ u32 size;
+};
 
 // FUN_001f202c (0x1F202C)
 Unk1F202C::Unk1F202C() : unk_0(0), unk_4(0) {
@@ -18,20 +26,18 @@ uint32_t FUN_00135ef4(char* self) {
     return *(uint32_t*)(self + 0) != 0;
 }
 
-uint32_t FUN_0015a78c(char* self) {
-    return *(uint32_t*)(self + 4) != 0;
+u32 FUN_0015a78c(Unk60B690* self) {
+    return self->unk_04 != NULL;
 }
 
-uint32_t FUN_0017c72c(char* self) {
-    return *(uint32_t*)(self + 12) != 0;
+u32 FUN_0017c72c(OcarinaMgrUnk00Owner* self) {
+    return self->unk_0C != NULL;
 }
 
-void* FUN_0017de10(void* p) {
-    char* self = (char*)p;
-
-    *(uint32_t*)(self + 0) = 0;
-    *(uint32_t*)(self + 4) = 0;
-    return p;
+Unk17DE10* FUN_0017de10(Unk17DE10* self) {
+    self->unk_0 = NULL;
+    self->unk_4 = NULL;
+    return self;
 }
 
 void FUN_001b5730(char* self) {
@@ -39,22 +45,21 @@ void FUN_001b5730(char* self) {
     *(uint32_t*)(self + 4) = 0;
 }
 
-void FUN_0020af54(char* self, uint32_t value) {
-    char* p = *(char**)(self + 144);
-    *(uint32_t*)(p + 64) = value;
+void FUN_0020af54(Model* model, Unk63BDE4* callback) {
+    model->skeleton->limbCallback = callback;
 }
 
-uint32_t FUN_005d41dc(char* self) {
-    return *(uint32_t*)(self + 8) != 0;
+u32 FUN_005d41dc(OcarinaMgrUnk00Owner* self) {
+    return self->unk_08 != NULL;
 }
 
 char* FUN_005d4880(char* self) {
     return self + 276;
 }
 
-void FUN_005d4ad4(char* self) {
-    *(uint32_t*)(self + 0) = 0;
-    *(uint32_t*)(self + 4) = 0;
+void FUN_005d4ad4(Unk6A40B0* self) {
+    self->block = NULL;
+    self->size = 0;
 }
 
 char* FUN_005d51fc(char* self) {

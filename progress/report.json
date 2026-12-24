@@ -1,13 +1,13 @@
 {
   "measures": {
-    "fuzzy_match_percent": 11.7234535,
+    "fuzzy_match_percent": 11.725411,
     "total_code": "5311950",
-    "matched_code": "622744",
-    "matched_code_percent": 11.7234535,
+    "matched_code": "622848",
+    "matched_code_percent": 11.725411,
     "matched_data_percent": 100.0,
     "total_functions": 17577,
-    "matched_functions": 6603,
-    "matched_functions_percent": 37.56614,
+    "matched_functions": 6604,
+    "matched_functions_percent": 37.571827,
     "complete_data_percent": 100.0,
     "total_units": 3193
   },
@@ -69510,15 +69510,15 @@
       }
     },
     {
-      "name": "src/game/grezzo/class_0063c0c8",
+      "name": "src/game/grezzo/class_0063c0e0",
       "measures": {
         "fuzzy_match_percent": 100.0,
-        "total_code": "156",
-        "matched_code": "156",
+        "total_code": "260",
+        "matched_code": "260",
         "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 3,
-        "matched_functions": 3,
+        "total_functions": 4,
+        "matched_functions": 4,
         "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
@@ -69538,42 +69538,51 @@
         },
         {
           "name": "i",
-          "size": "160",
+          "size": "264",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "_ZN9Unk63C0C88vfunc_24EPv",
+          "name": "_ZN9Unk63C0E08vfunc_0CEPv",
           "size": "100",
           "fuzzy_match_percent": 100.0,
           "metadata": {
-            "demangled_name": "Unk63C0C8::vfunc_24(void*)"
+            "demangled_name": "Unk63C0E0::vfunc_0C(void*)"
           },
           "address": "0"
         },
         {
-          "name": "_ZN9Unk63C0C88vfunc_2CEv",
-          "size": "28",
+          "name": "_ZN9Unk63C0E08vfunc_10Ev",
+          "size": "104",
           "fuzzy_match_percent": 100.0,
           "metadata": {
-            "demangled_name": "Unk63C0C8::vfunc_2C()"
+            "demangled_name": "Unk63C0E0::vfunc_10()"
           },
           "address": "104"
         },
         {
-          "name": "_ZN9Unk63C0C88vfunc_30Ev",
+          "name": "_ZN9Unk63C0E08vfunc_14Ev",
           "size": "28",
           "fuzzy_match_percent": 100.0,
           "metadata": {
-            "demangled_name": "Unk63C0C8::vfunc_30()"
+            "demangled_name": "Unk63C0E0::vfunc_14()"
           },
-          "address": "132"
+          "address": "208"
+        },
+        {
+          "name": "_ZN9Unk63C0E08vfunc_18Ev",
+          "size": "28",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {
+            "demangled_name": "Unk63C0E0::vfunc_18()"
+          },
+          "address": "236"
         }
       ],
       "metadata": {
-        "source_path": "src/game/grezzo/class_0063c0c8.cpp",
+        "source_path": "src/game/grezzo/class_0063c0e0.cpp",
         "progress_categories": [
           "game"
         ],
@@ -241688,9 +241697,9 @@
     {
       "name": "asm/text_5e0000",
       "measures": {
-        "total_code": "58220",
+        "total_code": "58116",
         "matched_data_percent": 100.0,
-        "total_functions": 212,
+        "total_functions": 211,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -241709,7 +241718,7 @@
         },
         {
           "name": "i",
-          "size": "58520",
+          "size": "58416",
           "metadata": {}
         }
       ],
@@ -243005,14 +243014,6 @@
             "demangled_name": "Unk63C030::vfunc_34()"
           },
           "address": "58316"
-        },
-        {
-          "name": "_ZN9Unk63C0C88vfunc_28Ev",
-          "size": "104",
-          "metadata": {
-            "demangled_name": "Unk63C0C8::vfunc_28()"
-          },
-          "address": "58416"
         }
       ],
       "metadata": {
@@ -251342,14 +251343,14 @@
       "id": "game",
       "name": "Game",
       "measures": {
-        "fuzzy_match_percent": 11.789628,
+        "fuzzy_match_percent": 11.791599,
         "total_code": "5274772",
-        "matched_code": "621876",
-        "matched_code_percent": 11.789628,
+        "matched_code": "621980",
+        "matched_code_percent": 11.791599,
         "matched_data_percent": 100.0,
         "total_functions": 17247,
-        "matched_functions": 6586,
-        "matched_functions_percent": 38.18635,
+        "matched_functions": 6587,
+        "matched_functions_percent": 38.19215,
         "complete_data_percent": 100.0,
         "total_units": 3147
       }

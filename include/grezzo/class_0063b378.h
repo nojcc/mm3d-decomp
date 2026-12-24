@@ -54,7 +54,9 @@ struct Unk63B378Base {
     }
     void FUN_005d41ec(); // 0x5D41EC
 
-    /* 0x004 */ char unk_004[0x4C];
+    /* 0x004 */ char unk_004[0x14];
+    /* 0x018 */ void* unk_018; // what holds unk_10C's list; FUN_00193e10 clears it
+    /* 0x01C */ char unk_01C[0x34];
     /* 0x050 */ s32 unk_50;
     /* 0x054 */ char unk_054[0x18];
     /* 0x06C */ Unk63B378Counter unk_6C;
@@ -67,7 +69,8 @@ struct Unk63B378Base {
     /* 0x0BC */ Unk63B378Counter unk_BC;
     /* 0x0C4 */ char unk_0C4[0x30];
     /* 0x0F4 */ LinkNode link;
-    /* 0x0FC */ char unk_0FC[0x18];
+    /* 0x0FC */ char unk_0FC[0x10];
+    /* 0x10C */ LinkNode unk_10C; // the link FUN_00193dec takes out of unk_018's list
     /* 0x114 */ s32 unk_114;
     /* 0x118 */ Unk63B378Owner* owner;
     /* 0x11C */ u8 unk_11C;

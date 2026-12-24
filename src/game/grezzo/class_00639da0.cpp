@@ -13,8 +13,8 @@ static void Accept(Unk639DA0Obj* obj) {
 
 void Unk639DA0::vfunc_00(Unk639DA0Obj* obj) {
     Accept(obj);
-    FUN_00224104(lists->list0, obj);
+    FUN_00224104(&lists[0], obj);
     if (count - 1 > 0) {
-        FUN_00224104(lists->list1, obj);
+        FUN_00224104(&lists[2], obj);
     }
 }

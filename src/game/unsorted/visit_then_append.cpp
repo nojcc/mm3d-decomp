@@ -7,7 +7,7 @@
 
 struct Unk592FBC {
     /* 0x0 */ char unk_0[0x8];
-    /* 0x8 */ Unk639DA0Lists* lists;
+    /* 0x8 */ Unk63C0C8* list;
 };
 
 static void Accept(Unk639DA0Obj* obj) {
@@ -18,14 +18,14 @@ static void Accept(Unk639DA0Obj* obj) {
 
 struct Unk11F000 {
     /* 0x0 */ char unk_0[0x8];
-    /* 0x8 */ void* list;
+    /* 0x8 */ Unk63C0C8* list;
 };
 
 extern "C" {
 
 void FUN_00592fbc(Unk592FBC* self, Unk639DA0Obj* obj) {
     Accept(obj);
-    FUN_00224104(self->lists, obj);
+    FUN_00224104(self->list, obj);
     FUN_001dd0c4();
 }
 

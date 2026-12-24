@@ -2,6 +2,7 @@
 /* Constant returns, byte and word loads, and empty functions. No assert string names the file,
  * so the name is a placeholder. Each is FUN_ because these shapes are shared. */
 #include "global.h"
+#include "sdk/sound.h"
 
 extern "C" {
 
@@ -61,8 +62,8 @@ void FUN_0016bc08(void) {
 void FUN_001720e8(void* self) {
 }
 
-uint32_t FUN_0017adec(char* self) {
-    return *(uint8_t*)(self + 3);
+u32 FUN_0017adec(Unk19347C* self) {
+    return self->unk_03;
 }
 
 void FUN_0018244c(void) {

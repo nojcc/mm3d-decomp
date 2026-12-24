@@ -2,6 +2,12 @@
 /* self plus a word, and a byte masked with a constant. No assert string names the file. */
 #include "global.h"
 
+// A file with the offset of its data, from its start, at +4 (FUN_00180420's).
+struct Unk199584 {
+    /* 0x0 */ u32 unk_0;
+    /* 0x4 */ u32 dataOffset;
+};
+
 extern "C" {
 
 uint32_t FUN_00126db0(char* self) {
@@ -24,8 +30,8 @@ char* FUN_00199024(char* self) {
     return self + *(uint32_t*)(self + 44);
 }
 
-char* FUN_00199584(char* self) {
-    return self + *(uint32_t*)(self + 4);
+char* FUN_00199584(Unk199584* file) {
+    return (char*)file + file->dataOffset;
 }
 
 char* FUN_001bd5ac(char* self) {

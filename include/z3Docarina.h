@@ -171,6 +171,13 @@ struct OcarinaMgrUnk00Owner {
     /* 0xC */ OcarinaMgrUnk00* unk_0C;
 };
 
+extern "C" {
+u32 FUN_0017c72c(OcarinaMgrUnk00Owner* self);  // 0x17C72C: whether unk_0C is set
+void FUN_0015500c(OcarinaMgrUnk00Owner* self); // 0x15500C: calls FUN_00155014 on unk_0C
+u32 FUN_005d41dc(OcarinaMgrUnk00Owner* self);  // 0x5D41DC: whether unk_08 is set
+void FUN_005d41d0(OcarinaMgrUnk00Owner* self); // 0x5D41D0: calls FUN_00155014 on unk_08
+}
+
 // The singleton behind mm's AudioOcarina_* calls, which in MM3D call its methods: the game's COMDAT static at
 // 0x7CB2D0 (guard 0x6B0A30). It holds what mm keeps in file statics (sOcarinaFlags, the three staffs). Its name is not
 // known.

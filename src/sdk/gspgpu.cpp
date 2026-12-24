@@ -6,10 +6,16 @@
 
 __svc(0x32) s32 Gspgpu_SendSyncRequest(u32 session);
 
-static inline u32* GetCommandBuffer(void) {
-    register u32 tls __asm("cp15:0:c13:c0:3");
+// A thread's local storage.
+struct ThreadLocalStorage {
+    /* 0x00 */ char unk_00[0x80];
+    /* 0x80 */ u32 commandBuffer[64]; // where a request to a service is written and its answer read
+};
 
-    return (u32*)(tls + 0x80);
+static inline u32* GetCommandBuffer(void) {
+    register ThreadLocalStorage* tls __asm("cp15:0:c13:c0:3");
+
+    return tls->commandBuffer;
 }
 
 extern "C" {

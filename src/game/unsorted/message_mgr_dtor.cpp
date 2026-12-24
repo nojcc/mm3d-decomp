@@ -2,7 +2,9 @@
 /* FUN_00126c74 (0x126C74): a destructor: the parts at +0x98, +0x84 and +0x38 after its base. Written from the
  * game's code. */
 #include "global.h"
+#include "grezzo/class_0063c128.h"
 
+// A Unk63C128, whose destructor is inline here.
 typedef struct Unk126C74Part {
     /* 0x00 */ const void* vtable;
     /* 0x04 */ char unk_04[0x10];
@@ -33,7 +35,7 @@ Unk126C74::~Unk126C74() {
     vtable = D_0063D48C;
     FUN_001455c8(this);
     unk_98.vtable = D_0063C128;
-    FUN_00125d3c(&unk_98);
+    FUN_00125d3c((Unk63C128*)&unk_98);
     unk_84.vtable = D_0063C128;
-    FUN_00125d3c(&unk_84);
+    FUN_00125d3c((Unk63C128*)&unk_84);
 }

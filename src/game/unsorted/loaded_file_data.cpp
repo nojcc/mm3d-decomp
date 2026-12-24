@@ -6,11 +6,9 @@
 
 extern "C" {
 
-char* FUN_00199584(char* self); // 0x199584
-
 struct Unk180420 {
     /* 0x0 */ char unk_0[0x4];
-    /* 0x4 */ char* file;
+    /* 0x4 */ struct Unk199584* file;
     /* 0x8 */ u8 isLoaded;
 };
 

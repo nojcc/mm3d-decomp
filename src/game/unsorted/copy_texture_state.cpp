@@ -20,29 +20,22 @@ class Unk1B3094Object {
     virtual void vfunc_2C(void* arg0, void* arg1, void* arg2);
 };
 
-typedef struct Unk1B3094 {
-    /* 0x0 */ s32 unk_0;
-    /* 0x4 */ char* unk_4;
-    /* 0x8 */ s32 unk_8;
-    /* 0xC */ s32 count;
-} Unk1B3094;
-
 extern "C" {
 
 void FUN_001b3094(void* mgr, void* model, s32 arg1) {
-    Unk1B3094* self = (Unk1B3094*)mgr;
+    Unk639DA0* self = (Unk639DA0*)mgr;
     Unk1B3094Object* obj = (Unk1B3094Object*)model;
     char* defaults;
 
     if (arg1) {
-        FUN_00224104(self->unk_4 + 0x408, obj);
+        FUN_00224104(&self->lists[1], obj);
         if (self->count - 1 > 1) {
-            FUN_00224104(self->unk_4 + 0x810, obj);
+            FUN_00224104(&self->lists[2], obj);
         }
     } else {
-        FUN_00224104(self->unk_4, obj);
+        FUN_00224104(&self->lists[0], obj);
         if (self->count - 1 > 0) {
-            FUN_00224104(self->unk_4 + 0x810, obj);
+            FUN_00224104(&self->lists[2], obj);
         }
     }
     defaults = (char*)FUN_001dd0c4();

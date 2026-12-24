@@ -686,7 +686,8 @@ void FUN_001f13a4(struct ObjectContext* objectCtx, s32 objectSlot); // 0x1F13A4
 void FUN_0013c524(OsCriticalSection* cs);  // 0x13C524: signals one of the critical section's waiters
 void FUN_001218d8(s32* event);             // 0x1218D8: stores 1 with ldrex/strex
 void FUN_001fe898(void* model, MtxF* mtx); // 0x1FE898: sets a model's matrix (FUN_004f85b4)
-void FUN_0020a898(void* model, s32 arg1);  // 0x20A898: draws a model (FUN_004f85b4)
+void FUN_0020af54(struct Model* model, struct Unk63BDE4* callback); // 0x20AF54: sets its skeleton's limb callback
+void FUN_0020a898(void* model, s32 arg1);                           // 0x20A898: draws a model (FUN_004f85b4)
 // 0x1EEA40: returns the singleton at 0x727598, built on first use by 0x11F04C (which passes SceneGraph.cpp's location).
 void* FUN_001eea40(void);
 void* FUN_0018bd54(void); // 0x18BD54: the same for the object at 0x7275A8
@@ -1014,13 +1015,13 @@ void FUN_0043f288(struct PlayState* play, struct Actor* actor, MtxF* mtx, Vec3f 
 void Sram_IncrementDay(void);                                                       // 0x138C50
 /* Small functions in src/game/unsorted/ that another file there calls. */
 void FUN_00151f50(void* address, s32 value);          // 0x151F50: passes value to FUN_00162ec0
-void FUN_00156b1c(char* self);                        // 0x156B1C
+void FUN_00156b1c(struct Unk156B1C* self);            // 0x156B1C: clears its five words
 void* FUN_001b8b28(void* p);                          // 0x1B8B28: clears three words, returns p
 struct Unk63BB04* FUN_001ccdb4(void);                 // 0x1CCDB4: returns the allocator at 0x6A3A48
 void FUN_00151ce4(struct Unk63AF88* heap, void* ptr); // 0x151CE4: frees ptr into the heap
-void FUN_005d4ad4(char* self);                        // 0x5D4AD4
+void FUN_005d4ad4(struct Unk6A40B0* self);            // 0x5D4AD4: clears its two words
 /* Functions in src/game/unsorted/, or not read yet, that Grezzo's classes and other files call. */
-void FUN_00125d3c(void* self);                                     // 0x125D3C: clears four words at +4
+void FUN_00125d3c(struct Unk63C128* self);                         // 0x125D3C: clears its four words
 struct UiOwner* FUN_0013908c(void);                                // 0x13908C: the game's system
 s32 FUN_001517c0(void* obj);                                       // 0x1517C0: nonzero while obj is busy
 void* FUN_00175a88(void);                                          // 0x175A88
@@ -1032,7 +1033,7 @@ void FUN_005a1410(struct ItemScreen* self);                        // 0x5A1410: 
 void FUN_005a15a8(struct ItemScreen* self);                        // 0x5A15A8: clears cursorsShown
 struct Unk63B5E0* FUN_005d8da4(void* block);                       // 0x5D8DA4: builds one in block
 void FUN_005e4f24(void* self, u32 mode);                           // 0x5E4F24
-void FUN_005e5c64(void* self);                                     // 0x5E5C64
+void FUN_005e5c64(struct Unk63C030Child* self);                    // 0x5E5C64: sets unk_007
 void FUN_005e8324(void* self, void* part, void* arg2, s32 level);  // 0x5E8324
 void FUN_005e840c(void* self, void* arg1, void* arg2, s32 level);  // 0x5E840C
 void FUN_005e84e0(void* self, void* arg1, void* arg2, s32 level);  // 0x5E84E0
@@ -1048,18 +1049,19 @@ void FUN_001421c8(void* self);             // 0x1421C8: not read yet
 void FUN_001486cc(u32 amount);             // 0x1486CC: adds to a global
 void FUN_00151b44(struct Unk5C718C* self); // 0x151B44: not read yet
 void FUN_00160b9c(struct Unk160B9C* self, struct Unk160B9CDst* dst); // 0x160B9C: allocates dst's buffer
-void FUN_0016239c(struct Unk16239C* self);            // 0x16239C: releases and clears the pointer at +0x18
-void FUN_00162ec0(struct Unk162EC0* self, s32 value); // 0x162EC0: stores value, kept to 2 or 3
-void FUN_00162ee4(void* arg0, s32 value);             // 0x162EE4: does not read arg0
-s32 FUN_0016a3f8(struct Unk16A3F8* self);             // 0x16A3F8: the word found for the key at +0x14, or -1
-void FUN_0017e218(struct Unk17E218* self);            // 0x17E218: clears two bytes
-void FUN_00193e10(char* self, void* arg1);            // 0x193E10: clears the word at +0x18; does not read arg1
-u32 FUN_001c6798(struct Unk1C6798* self);             // 0x1C6798: the word found for the key at +0x4, or 0
-void FUN_001cb960(struct Unk19347C* self, s32 i);     // 0x1CB960: clears a pair of words
-void FUN_001081d4(void);                              // 0x1081D4: probably libctru's __sync_init
-void FUN_00154fac(void** list, u8* link);             // 0x154FAC: takes the link off the list
-struct Unk1D6F7C* FUN_001d6f7c(void);                 // 0x1D6F7C: D_006A3A48.unk_04
-s32 FUN_001d9984(struct Unk1D9984* self);             // 0x1D9984: a halfword of the current slot, or -1
+char* FUN_00199584(struct Unk199584* file);                // 0x199584: the data of the file, from the offset at +4
+void FUN_0016239c(struct Unk16239C* self);                 // 0x16239C: releases and clears the pointer at +0x18
+void FUN_00162ec0(struct Unk162EC0* self, s32 value);      // 0x162EC0: stores value, kept to 2 or 3
+void FUN_00162ee4(void* arg0, s32 value);                  // 0x162EE4: does not read arg0
+s32 FUN_0016a3f8(struct Unk16A3F8* self);                  // 0x16A3F8: the word found for the key at +0x14, or -1
+void FUN_0017e218(struct Unk17E218* self);                 // 0x17E218: clears two bytes
+void FUN_00193e10(struct Unk63B378Base* self, void* arg1); // 0x193E10: clears unk_018; does not read arg1
+u32 FUN_001c6798(struct Unk1C6798* self);                  // 0x1C6798: the word found for the key at +0x4, or 0
+void FUN_001cb960(struct Unk19347C* self, s32 i);          // 0x1CB960: clears a pair of words
+void FUN_001081d4(void);                                   // 0x1081D4: probably libctru's __sync_init
+void FUN_00154fac(void** list, u8* link);                  // 0x154FAC: takes the link off the list
+struct Unk1D6F7C* FUN_001d6f7c(void);                      // 0x1D6F7C: D_006A3A48.unk_04
+s32 FUN_001d9984(struct Unk1D9984* self);                  // 0x1D9984: a halfword of the current slot, or -1
 void FUN_00237624(struct PlayState* play, Vec3f* pos, u32 arg2); // 0x237624: not read yet
 void FUN_00237958(struct PlayState* play, Vec3f* pos, u32 arg2); // 0x237958: not read yet
 void FUN_00370a8c(SkelAnime* skelAnime, struct PlayState* play); // 0x370A8C: does not read play
@@ -1084,6 +1086,7 @@ void* UiLayout_FindAnim(void* layout, const char* name);               // 0x169C
 void UiAnimPlayer_Play(void* player, void* anim, s32 mode, f32 frame); // 0x191EAC
 void UiAnimPlayer_SetAnim(void* player, void* anim);                   // 0x1C1154
 void UiAnimPlayer_SetFrame(void* player, f32 frame);                   // 0x192984
+void FUN_00161958(struct UiAnimPlayer* player);                        // 0x161958: clears playing
 f32 FUN_00224454(f32 x, f32 y); // 0x224454: the remainder of x over y, as fmodf (UiAnimPlayer_SetFrame)
 void UiWidget_SetMessage(void* self, void* widget, s32 arg, s32 id, s32 a, s32 b, s32 c); // 0x169170
 
@@ -1137,7 +1140,6 @@ u32 FUN_00199900(struct Unk199900* self);
 char* FUN_001b466c(void);
 void FUN_001629d4(char* self);
 s32 Camera_CheckValidMode(Camera* camera, s16 mode);
-void FUN_001393b8(char* self);                       // 0x1393B8: clears its four words
 void FUN_0014d774(struct Unk14D774* self, u8* data); // 0x14D774
 void Actor_SetSpeeds(struct Actor* actor, f32 speed);
 struct Unk25839C;
@@ -1475,7 +1477,7 @@ void FUN_005726d8(void);                                                     // 
 void FUN_005d43b4(struct Unk5D43B4* self, s32 n); // 0x5D43B4: sets a decay rate from its number
 s32 FUN_0026b51c(struct PlayState* play, s32 limbIndex, MtxF* mtx, struct Actor* thisx); // 0x26B51C
 void FUN_00247944(void);                                         // 0x247944, a PostLimbDraw, not read yet
-void FUN_0014554c(char* self);                                   // 0x14554C
+void FUN_0014554c(struct Unk63D460* self);                       // 0x14554C: clears its four words
 void FUN_003e2d88(void* model);                                  // 0x3E2D88: frees a model given directly
 void FUN_003c2d50(void);                                         // 0x3C2D50, an OverrideLimbDraw, not read yet
 void FUN_003c2e1c(void);                                         // 0x3C2E1C, a PostLimbDraw, not read yet
@@ -1679,11 +1681,11 @@ char* FUN_0014867c(s32 area);                                                   
 void* FUN_0017d650(void);                                                         // 0x17D650
 char* FUN_00154264(void);                                                         // 0x154264
 void* FUN_001efc7c(LightContext* lightCtx, struct PlayUnk100* arg1, s32 arg2);    // 0x1EFC7C
-void* FUN_00168600(void* self);                                                   // 0x168600
-void FUN_001682a8(void* self, void* heap);                                        // 0x1682A8
-void FUN_00168400(void* self, s32 arg1);                                          // 0x168400
+struct Unk168600* FUN_00168600(struct Unk168600* self);                           // 0x168600
+void FUN_001682a8(struct Unk168600* self, struct PlayState* play);                // 0x1682A8
+void FUN_00168400(struct Unk168600* self, s32 id);                                // 0x168400: adds an entry for id
 void* FUN_00168284(struct Unk168284* self);                                       // 0x168284
-void FUN_00168050(void* self, void* heap);                                        // 0x168050
+void FUN_00168050(void* self, struct PlayState* play);                            // 0x168050
 const char* FUN_001d1eb8(const void* file);                                       // 0x1D1EB8
 struct Unk182288Entry* FUN_00199ec8(void* self);                                  // 0x199EC8
 void* FUN_00199ea8(void* self);                                                   // 0x199EA8
@@ -1743,8 +1745,8 @@ void FUN_0017c668(struct UnkWeakRef* r);                                        
 const char* FUN_001d1e4c(const void* f);                                          // 0x1D1E4C
 void* FUN_0021b430(void* self, s32 index);                                        // 0x21B430
 const void* FUN_001d1f8c(const void* file);                                       // 0x1D1F8C
-void* FUN_0017de10(void* self);                                                   // 0x17DE10
-void FUN_0021a278(void* self, void* model);                                       // 0x21A278
+struct Unk17DE10* FUN_0017de10(struct Unk17DE10* self);                           // 0x17DE10: clears its two words
+void FUN_0021a278(struct Unk17DE10* self, void* model);                           // 0x21A278
 void FUN_00228f54(void* a, struct PlayState* p, s32 item);                        // 0x228F54
 void FUN_00240a58(void);                                                          // 0x240A58
 void FUN_0023bca0(void* s, struct PlayState* p);                                  // 0x23BCA0

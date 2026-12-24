@@ -306,7 +306,7 @@ extern void* D_0066E21C;
 // Three loaders; FUN_0014ed64 makes the second and the third.
 struct Unk66AB3C {
     /* 0x0 */ void* unk_0;
-    /* 0x4 */ void* unk_4;
+    /* 0x4 */ struct Unk168600* unk_4;
     /* 0x8 */ void* unk_8;
 };
 extern struct Unk66AB3C D_0066AB3C;

@@ -1,36 +1,31 @@
-// The class whose vtable address point is 0x63C0C8 (header at 0x63C0C0). No assert string names it.
-// The destructor (slot 0, 0x1332E0) is the key function and is not defined here, so the vtable is
-// not emitted. The two methods below are slots 11 and 12; the virtuals between are not declared yet.
+// The class whose vtable address point is 0x63C0C8 (header at 0x63C0C0): a list of up to 256 objects. The singleton at
+// 0x727598 (include/grezzo/class_00639da0.h) keeps four of them. FUN_001332cc (0x1332CC) constructs one. The destructor
+// is the key function and is not defined yet, so the vtable is not emitted. No assert string names it.
 #ifndef MM3D_CLASS_0063C0C8_H
 #define MM3D_CLASS_0063C0C8_H
 
 #include "global.h"
 
+struct Unk63C0C8List {
+    void Add(void* item) {
+        items[count++] = item;
+    }
+
+    /* 0x000 */ s32 count;
+    /* 0x004 */ void* items[256];
+};
+
 struct Unk63C0C8 {
-    virtual ~Unk63C0C8();
-    virtual void vfunc_24(void* arg); // [9] 0x5FD138
-    virtual void vfunc_28();          // [10] 0x5EF198
-    virtual void vfunc_2C();          // [11] 0x5EF17C
-    virtual void vfunc_30();          // [12] 0x5EF160
+    virtual ~Unk63C0C8();                            // [0] 0x1332E0: empties it; [1] 0
+    virtual void vfunc_08(void* visitor, s32 order); // [2] 0x5EF054: passes it to each item, last first if order is 1
+    virtual void vfunc_0C(void* compare);            // [3] 0x5EEFC8: sorts the items by slot 0 of its argument
 
-    /* 0x04 */ f32* unk_04;
-    /* 0x08 */ f32* unk_08;
-    /* 0x0C */ u32 unk_0C;
-    /* 0x10 */ u8 unk_10;
-    /* 0x11 */ char unk_11[0xF];
-    /* 0x20 */ f32 unk_20;
-};
-
-struct Unk63C0C8_Four {
-    u32 a;
-    u32 b;
-    u32 c;
-    u32 d;
-};
+    /* 0x004 */ Unk63C0C8List list;
+}; // size = 0x408
 
 extern "C" {
-void FUN_005fcfac(Unk63C0C8* self, void* arg, void* p, u32 n, Unk63C0C8_Four* tmp, u32 flag); // 0x5FCFAC
-extern Unk63C0C8_Four D_00621314;
+void FUN_001332c0(Unk63C0C8* self);             // 0x1332C0: empties the list
+void FUN_00224104(Unk63C0C8* self, void* item); // 0x224104: appends item to the list
 }
 
 #endif

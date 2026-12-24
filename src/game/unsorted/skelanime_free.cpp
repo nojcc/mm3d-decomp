@@ -7,7 +7,7 @@ extern "C" {
 
 void FUN_001fd148(SkelAnime* self) {
     if (self->model != NULL) {
-        self->unk_2C = NULL;
+        self->limbCallback = NULL;
     }
     if (self->ownsTables) {
         FUN_001dace8(DAT_0072f7f0, self->jointTable);

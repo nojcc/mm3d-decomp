@@ -10,7 +10,6 @@ extern char D_006A4080;
 extern OsLightEvent D_006A4528;
 extern char D_007C8F24;
 
-uint32_t FUN_0017adec(char* self);
 void FUN_0017adcc(char* arg);
 void FUN_005cfdf0(char* arg);
 
@@ -43,7 +42,7 @@ void FUN_00162ee4(void* arg0, s32 value) {
 }
 
 void FUN_00162ef0(void) {
-    FUN_0017adec((char*)&D_007C1704);
+    FUN_0017adec(&D_007C1704);
 }
 
 void FUN_005d0e28(void) {

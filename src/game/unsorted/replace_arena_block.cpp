@@ -17,7 +17,7 @@ void FUN_00138e20(Unk138E20* self, size_t size) {
     GameAlloc* alloc = &self->alloc;
     void* block = self->arena.start;
 
-    FUN_001393b8((char*)&self->arena);
+    FUN_001393b8(&self->arena);
     FUN_0014d774((struct Unk14D774*)alloc, (u8*)block);
     block = GameAlloc_Malloc(alloc, size);
     if (block != NULL) {

@@ -58,6 +58,13 @@ struct Unk63BF7C {
     /* 0x1B */ u8 autoStep;
 };
 
+// What a material animation plays on; FUN_001fd6f4 makes one for each model it builds. FUN_0021a278 (0x21A278) fills it
+// in.
+struct Unk17DE10 {
+    /* 0x0 */ void* unk_0; // FUN_0021a278's argument
+    /* 0x4 */ void* unk_4; // 0x180 bytes for each entry the argument's file counts
+}; // size = 0x8
+
 // The class whose vtable address point is 0x63BF08: constructs a Unk63C018.
 struct Unk63BF08 {
     virtual ~Unk63BF08();                            // [0] and [1] 0

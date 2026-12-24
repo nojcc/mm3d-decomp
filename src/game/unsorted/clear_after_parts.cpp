@@ -1,6 +1,7 @@
 /* armcc 5.04 b82 matched TU. */
 /* FUN_001454b8 (0x1454B8): destroys its parts and clears itself. Written from the game's code. */
 #include "global.h"
+#include "grezzo/class_0063d460.h"
 
 class Unk1454B8Part {
   public:
@@ -9,7 +10,7 @@ class Unk1454B8Part {
 
 struct Unk1454B8 {
     /* 0x00 */ char unk_00[0x8];
-    /* 0x08 */ char unk_08[0x14];
+    /* 0x08 */ Unk63D460 unk_08;
     /* 0x1C */ void* buf;
     /* 0x20 */ u32 size;
     /* 0x24 */ s32 unk_24;
@@ -37,7 +38,7 @@ void FUN_001454b8(Unk1454B8* self) {
         self->unk_24 = 0;
         self->count = 0;
     }
-    FUN_0014554c(self->unk_08);
+    FUN_0014554c(&self->unk_08);
     self->buf = NULL;
     self->size = 0;
     self->unk_24 = 0;

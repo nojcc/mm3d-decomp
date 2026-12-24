@@ -22,7 +22,7 @@ void Unk63C228::vfunc_1C() {
 
     Unk63C814::vfunc_1C();
     for (i = 0; i < 3; i++) {
-        players[i] = UiLayout_FindPlayer(this, D_00656564[i]);
+        players[i] = (UiAnimPlayer*)UiLayout_FindPlayer(this, D_00656564[i]);
     }
     for (i = 0; i < 4; i++) {
         anims[i] = UiLayout_FindAnim(this, D_00656570[i]);
@@ -30,7 +30,7 @@ void Unk63C228::vfunc_1C() {
     UiAnimPlayer_Play(players[1], anims[0], 1, 0.0f);
     UiAnimPlayer_Play(players[2], anims[3], 0, 0.0f);
     UiAnimPlayer_SetFrame(players[2], 0.0f);
-    FUN_00161958((char*)players[2]);
+    FUN_00161958(players[2]);
 }
 
 void Unk63C228::vfunc_20() {

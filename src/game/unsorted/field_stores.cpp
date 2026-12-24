@@ -2,6 +2,9 @@
 /* Field stores and increments. No assert string names the file, so the name is a placeholder.
  * Each is FUN_ because an 8- to 16-byte store is shared. */
 #include "global.h"
+#include "grezzo/class_0063b378.h"
+#include "grezzo/class_0063c030.h"
+#include "grezzo/class_0063c0c8.h"
 
 extern "C" {
 
@@ -33,24 +36,24 @@ void FUN_001332b4(char* self) {
     *(uint32_t*)(self + 4) = 0;
 }
 
-void FUN_001332c0(char* self) {
-    *(uint32_t*)(self + 4) = 0;
+void FUN_001332c0(Unk63C0C8* self) {
+    self->list.count = 0;
 }
 
 void FUN_00135368(char* self) {
     *(uint32_t*)(self + 4) = 0;
 }
 
-void FUN_0013653c(char* self) {
-    *(uint32_t*)(self + 0) = 1;
+void FUN_0013653c(u32* out) {
+    *out = 1;
 }
 
 void FUN_0015a5a4(char* self) {
     *(uint8_t*)(self + 448) = 1;
 }
 
-void FUN_00161958(char* self) {
-    *(uint8_t*)(self + 8) = 0;
+void FUN_00161958(UiAnimPlayer* player) {
+    player->playing = 0;
 }
 
 void FUN_0017bbbc(char* self) {
@@ -65,8 +68,8 @@ void FUN_00193dc8(char* self) {
     *(uint32_t*)(self + 20) = 0;
 }
 
-void FUN_00193e10(char* self, void* arg1) {
-    *(uint32_t*)(self + 24) = 0;
+void FUN_00193e10(Unk63B378Base* self, void* arg1) {
+    self->unk_018 = NULL;
 }
 
 void FUN_0021a1bc(char* self) {
@@ -161,8 +164,8 @@ void FUN_005d9ec4(char* self) {
     *(uint8_t*)(self + 13) = 1;
 }
 
-void FUN_005e5c64(void* self) {
-    *(uint8_t*)((char*)self + 7) = 1;
+void FUN_005e5c64(Unk63C030Child* self) {
+    self->unk_007 = 1;
 }
 
 void FUN_005e7db4(char* self) {

@@ -42,6 +42,6 @@ void FUN_0057c440(char* self) {
 // Sets a model's matrix (+0x18). The game's tail branch to FUN_001fe8a0, the next function, is a NOP
 // (armlink's --branchnop).
 void FUN_001fe898(void* model, MtxF* mtx) {
-    FUN_001fe8a0((MtxF*)((char*)model + 0x18), mtx);
+    FUN_001fe8a0(&((Model*)model)->unk_18, mtx);
 }
 }

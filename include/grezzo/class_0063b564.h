@@ -5,12 +5,21 @@
 #define MM3D_CLASS_0063B564_H
 
 #include "global.h"
+#include "grezzo/link_list.h"
+
+// The object FUN_001b5c30 returns, as far as the C reads it.
+struct Unk1B5C30 {
+    /* 0x000 */ char unk_000[0x1C4];
+    /* 0x1C4 */ OsCriticalSection lock; // FUN_00155d7c initialises it
+    /* 0x1D0 */ char unk_1D0[0xC];
+    /* 0x1DC */ LinkList unk_1DC; // FUN_001b4e08 adds to it and FUN_001d0f1c removes
+};
 
 extern "C" {
 // Sets the byte at 0x17 to the flag and, on a change, bit 1 of the halfword at 0x20; unread.
 void FUN_005d62c4(void* obj, s8 flag); // 0x5D62C4
 // Returns a function-local static object (guarded); unread.
-void* FUN_001b5c30(); // 0x1B5C30
+Unk1B5C30* FUN_001b5c30(); // 0x1B5C30
 // Unlinks entry's node (at entry + 4) from the list at list + 0x1DC.
 void FUN_001d0f1c(void* list, void* entry); // 0x1D0F1C
 }

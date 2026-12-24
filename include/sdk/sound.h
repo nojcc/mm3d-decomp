@@ -29,7 +29,9 @@ struct Unk19347CEntry {
 // The object at 0x7C1704: the two effects the mixes pass through, by their index.
 struct Unk19347C {
     /* 0x00 */ u8 unk_00;
-    /* 0x01 */ char unk_01[0x13];
+    /* 0x01 */ char unk_01[0x2];
+    /* 0x03 */ u8 unk_03;
+    /* 0x04 */ char unk_04[0x10];
     /* 0x14 */ SoundMixFunc unk_14[2];
     /* 0x1C */ void* unk_1C[2];
     /* 0x24 */ char unk_24[0x2];
@@ -43,6 +45,7 @@ extern "C" {
 extern Unk162EC0 D_007C92B8;
 extern Unk19347C D_007C1704;
 
+u32 FUN_0017adec(Unk19347C* self);                                       // 0x17ADEC: unk_03
 void FUN_0019347c(Unk19347C* self, s32 i, SoundMixFunc func, void* arg); // 0x19347C
 void FUN_00193494(Unk19347C* self, s32 mode);                            // 0x193494
 void FUN_001b470c(void* self, s32 i, s32 on);                            // 0x1B470C
