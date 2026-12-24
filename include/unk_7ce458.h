@@ -7,8 +7,11 @@
 
 #include "types.h"
 #include "z3Dmath.h"
+#include "z3Docarina.h"
 
 struct Unk7CE458Unk04 {
+    ~Unk7CE458Unk04(); // 0x145D48
+
     /* 0x00 */ char unk_00[0xE];
     /* 0x0E */ u8 unk_0E;
     /* 0x10 */ f32 unk_10;
@@ -16,9 +19,12 @@ struct Unk7CE458Unk04 {
     /* 0x15 */ u8 unk_15;
     /* 0x16 */ u8 unk_16;
     /* 0x17 */ s8 unk_17;
-    /* 0x18 */ void* unk_18; // FUN_002b9ae4 takes a UnkWeakRef to it
+    /* 0x18 */ OcarinaMgrUnk00 unk_18; // FUN_002b9ae4 takes a UnkWeakRef to it
     /* 0x1C */ char unk_1C[0x8];
-}; // size = 0x24
+    /* 0x24 */ u8 unk_24;
+    /* 0x25 */ s8 unk_25;
+    /* 0x26 */ char unk_26[0x6];
+}; // size = 0x2C
 
 class Unk7CE458 {
   public:
@@ -35,9 +41,7 @@ class Unk7CE458 {
     void FUN_0023d51c(f32 arg);                                                                    // 0x23D51C
 
     /* 0x00 */ char unk_00[0x4];
-    /* 0x04 */ Unk7CE458Unk04 unk_04;
-    /* 0x28 */ u8 unk_28;
-    /* 0x29 */ s8 unk_29;
+    /* 0x04 */ Unk7CE458Unk04 unk_04[1]; // the constructor and the destructor go through it as an array
 };
 
 #endif

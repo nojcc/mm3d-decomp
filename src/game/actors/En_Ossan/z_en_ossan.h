@@ -93,6 +93,8 @@ void EnOssan_CursorUpDown(EnOssan* self);                                      /
 #define ANI_ANIM_APOLOGY_LOOP 9
 #define FSN_ANIM_SLAM_COUNTER_LOOP 11
 
+void EnOssan_Idle(EnOssan* self, PlayState* play); // 0x40C4C0
+
 extern s16 sEnOssanObjectIds[];                     // 0x0067F844, mm's sObjectIds
 extern InitChainEntry sEnOssanInitChain[];          // 0x0067F848, mm's sInitChain
 extern AnimationInfoS* sEnOssanAnimationInfoList[]; // 0x0067F850, mm's sAnimationInfoList

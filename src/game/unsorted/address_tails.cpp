@@ -14,7 +14,6 @@ extern char D_007C92B8;
 
 uint32_t FUN_0017adec(char* self);
 void FUN_0016209c(char* arg);
-void FUN_0017a82c(char* arg);
 void FUN_0017adcc(char* arg);
 void FUN_005cfdf0(char* arg);
 

@@ -8,11 +8,11 @@
 extern "C" {
 
 void FUN_0011e304(s8 arg) {
-    Unk7CE458::Get().unk_29 = arg;
+    Unk7CE458::Get().unk_04[0].unk_25 = arg;
 }
 
 s8 FUN_0016ea5c(void) {
-    return Unk7CE458::Get().unk_29;
+    return Unk7CE458::Get().unk_04[0].unk_25;
 }
 
 void FUN_0018a728(s32 arg) {
@@ -25,22 +25,22 @@ void FUN_0018a728(s32 arg) {
 void FUN_001fbe14(u8 arg0, u8 arg1) {
     Unk7CE458& mgr = Unk7CE458::Get();
 
-    mgr.unk_04.unk_15 = arg1;
-    mgr.unk_04.unk_16 = arg0;
-    mgr.unk_04.unk_14 = 1;
+    mgr.unk_04[0].unk_15 = arg1;
+    mgr.unk_04[0].unk_16 = arg0;
+    mgr.unk_04[0].unk_14 = 1;
 }
 #endif
 
 f32 FUN_00224738(void) {
-    return Unk7CE458::Get().unk_04.unk_10;
+    return Unk7CE458::Get().unk_04[0].unk_10;
 }
 
 void FUN_0036f1d8(void) {
-    Unk7CE458::Get().unk_04.unk_0E = 0;
+    Unk7CE458::Get().unk_04[0].unk_0E = 0;
 }
 
 void FUN_004070c4(u8 arg) {
-    Unk7CE458::Get().unk_28 = arg;
+    Unk7CE458::Get().unk_04[0].unk_24 = arg;
 }
 
 #ifdef NON_MATCHING
@@ -76,7 +76,7 @@ void FUN_00226094(Vec3f* pos, u32 sfxId) {
 // The game sets up the call's arguments first and calls with blne; armcc branches around the call. An inline helper
 // doing the NULL test gets the blne, but armcc then sets the 0 argument with movne where the game uses mov.
 u16 FUN_002b9ae4(void) {
-    UnkWeakRef ref(&Unk7CE458::Get().unk_04.unk_18);
+    UnkWeakRef ref((void**)&Unk7CE458::Get().unk_04[0].unk_18.owner);
     s16 value;
 
     if (ref.obj != NULL) {
@@ -112,7 +112,7 @@ void FUN_003db538(Vec3f* pos, u32 sfxId) {
 #ifdef NON_MATCHING
 // The game stores -0x80 (mvn) through the address of unk_04 (0x7CE45C); b82 stores 0x80 through the object's address.
 void FUN_00464b0c(s32 arg) {
-    Unk7CE458::Get().unk_04.unk_17 = arg ? 0x80 : 0;
+    Unk7CE458::Get().unk_04[0].unk_17 = arg ? 0x80 : 0;
 }
 #endif
 }

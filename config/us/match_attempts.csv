@@ -11339,3 +11339,139 @@ run,address,name,outcome,words_off,reason
 26,002d9278,FUN_002d9278,near_miss,4,the game loads the constants of the stack arguments in another order
 26,00412850,FUN_00412850,near_miss,21,the game keeps the signed byte in r0 where this form has it in r1
 26,005869c8,FUN_005869c8,near_miss,17,the game shares the end that closes the message where this form repeats it
+26,001092cc,FUN_001092cc,match,0,the constructor of the class at vtable 0x63BC80: its two members' and two words cleared; in src/game/grezzo/class_0063bc80_2.cpp
+26,0011e4ec,FUN_0011e4ec,near_miss,0,"stores the buffer's depth attachment at sKankyoData+0x30; the C matches, but a struct with that field makes armcc share its address in Environment_NewDay, which then does not match"
+26,00122ecc,FUN_00122ecc,match,0,the bytes an object takes for a count below 0x1000; in src/game/unsorted/size_for_count_bd4.cpp
+26,001262e0,FUN_001262e0,match,0,passes D_006A3A88 through FUN_00144b70 with the word at +0xC3C or +0xC40; in src/game/unsorted/pass_6a3a88_through.cpp
+26,0012c03c,FUN_0012c03c,match,0,calls slot 2 of each of the 17 screens; in src/game/unsorted/screens_slot_2.cpp
+26,00130c80,Unk63B148_Ctor,match,0,Unk63B148's constructor: its base's with 0; in src/game/grezzo/class_0063b148_2.cpp
+26,0013fcc4,FUN_0013fcc4,match,0,"calls FUN_0013fcd8 for NULL, else FUN_0013fd48; in src/game/unsorted/cameras_save_or_restore.cpp"
+26,00140cf0,FUN_00140cf0,match,0,calls FUN_0015b4c4 with 2 or 1 by the byte at +0x14 and returns its argument; in src/game/unsorted/call_15b4c4_by_byte.cpp
+26,00140d18,FUN_00140d18,match,0,"calls FUN_00157270 when its second argument is 0, else FUN_00157118 with D_006A3A1E; in src/game/unsorted/call_157270_or_157118.cpp"
+26,00140e5c,FUN_00140e5c,match,0,calls FUN_0015b4c4 with 2 or 1 by the byte at +0x18 and returns its argument; in src/game/unsorted/call_15b4c4_by_byte.cpp
+26,00145588,FUN_00145588,match,0,empties the name the index at +0x200 picks and clears the index; in src/game/unsorted/clear_names_f8.cpp
+26,0015a94c,FUN_0015a94c,match,0,the word at +8 of the first entry of type 0x2001; in src/game/unsorted/entry_by_type.cpp
+26,0016a348,FUN_0016a348,match,0,the word at +4 of the first entry of type 0x2001; in src/game/unsorted/entry_by_type.cpp
+26,0016f82c,FUN_0016f82c,match,0,calls FUN_0018bb78 in the game over states 2 to 19 and 21 to 23; in src/game/unsorted/game_over_lights.cpp
+26,0017aeac,FUN_0017aeac,match,0,stores a value at +2 and passes it on when FUN_001c12b0 allows it; in src/game/unsorted/byte_2_and_7c1754.cpp
+26,0017e938,FUN_0017e938,match,0,a widget's element when its type is 3; in src/game/unsorted/widget_element_by_type.cpp
+26,0017f1f4,FUN_0017f1f4,match,0,Unk17F1F4's constructor: its members'; in src/game/unsorted/unk_17f1f4.cpp
+26,0017f228,FUN_0017f228,match,0,Unk17F1F4's destructor: its members'; in src/game/unsorted/unk_17f1f4.cpp
+26,001804e0,FUN_001804e0,match,0,the word at +4 of the first entry of type 0x2002; in src/game/unsorted/entry_by_type.cpp
+26,00198dac,FUN_00198dac,match,0,"the word at +4, added to the object's address of the first entry of type 0x6801; in src/game/unsorted/entry_by_type.cpp"
+26,001b87fc,FUN_001b87fc,match,0,a widget's element when its type is 4 to 7; in src/game/unsorted/widget_element_by_type.cpp
+26,001bd474,FUN_001bd474,match,0,the word at +4 of the first entry of type 0x6801; in src/game/unsorted/entry_by_type.cpp
+26,001c6a00,FUN_001c6a00,match,0,calls slot 6 and copies the argument's word at +0x14 when slot 4 returns true; in src/game/unsorted/slot_6_then_word_14.cpp
+26,001d5348,Unk7CDB30_Dtor,match,0,Unk7CDB30's destructor: its 16 sound handles'; in src/game/unsorted/unk_7cdb30_dtor.cpp
+26,001d8a10,FUN_001d8a10,match,0,"the melee weapon (1 to 6) of an item action, 0 for none; in src/game/unsorted/melee_weapon_from_action.cpp"
+26,001e0050,FUN_001e0050,match,0,clears two words and the halfword after them; in src/game/unsorted/clear_two_words_halfword.cpp
+26,001f2674,FUN_001f2674,match,0,Unk7CE458's destructor: its member's; in src/game/unsorted/unk_7ce458_dtor.cpp
+26,001f54a4,FUN_001f54a4,match,0,moves the fog's start and the far plane towards targets; in src/game/unsorted/environment_fog_lerp.cpp
+26,001fd148,FUN_001fd148,match,0,"frees a skeleton's tables when it owns them, and its model; in src/game/unsorted/skelanime_free.cpp"
+26,002105d4,FUN_002105d4,match,0,stores an inventory slot's item; in src/game/z_inventory_2.cpp
+26,0021b9e8,FUN_0021b9e8,match,0,"the melee weapon (1 to 6) of the action the player holds, 0 for none; in src/game/unsorted/melee_weapon_from_action.cpp"
+26,0023bd34,FUN_0023bd34,match,0,updates the player's skeleton and changes the action when it ends; in src/game/unsorted/player_animation_updates.cpp
+26,0023bd80,FUN_0023bd80,match,0,stores an upgrade's level in the save's upgrades; in src/game/z_inventory_2.cpp
+26,002add20,ObjOshihiki_SetupFall,match,0,"ObjOshihiki_SetupFall: sets the fall flag and gravity, stops the block and finds its ground; the stores are in Grezzo's order, not mm's; in src/game/actors/Obj_Oshihiki/z_obj_oshihiki_2.cpp"
+26,002bba18,FUN_002bba18,match,0,a limb callback that keeps the first limb's position at +0xD64; in src/game/unsorted/limb_0_position_d64.cpp
+26,00311c68,FUN_00311c68,match,0,"offers to talk to a player within 100 who faces it, and moves on once talked to; in src/game/unsorted/talk_action_near_100.cpp"
+26,0032659c,FUN_0032659c,match,0,frees an actor's skeleton and the object at +0x630; in src/game/unsorted/free_skeleton_and_630.cpp
+26,0033b35c,func_80A28E98,match,0,"func_80A28E98: starts the retreat once the animation ends; the stores are in Grezzo's order, not mm's; in src/game/actors/En_Bigpamet/z_en_bigpamet_2.cpp"
+26,0034f2e4,FUN_0034f2e4,match,0,"runs its action, updates the skeleton and checks the floor; in src/game/unsorted/run_action_skeleton_floor.cpp"
+26,0036ffec,EnOssan_EndInteraction,match,0,EnOssan_EndInteraction: closes the message window and goes back to EnOssan_Idle; in src/game/actors/En_Ossan/z_en_ossan_3.cpp
+26,00382330,FUN_00382330,match,0,runs func_80B93A48 and moves on once bit 2 of unk_30A is clear; in src/game/actors/En_Zog/z_en_zog_3.cpp
+26,00397edc,FUN_00397edc,match,0,"runs its action, and updates the skeleton and the collider while it is drawn; in src/game/actors/En_Drs/z_en_drs_2.cpp"
+26,003b7a04,FUN_003b7a04,match,0,updates the player's skeleton and sets a state flag; in src/game/unsorted/player_animation_updates.cpp
+26,003bbd18,func_80BE6CFC,match,0,"func_80BE6CFC: changes the animation and moves to func_80BE6D40; the stores are in Grezzo's order, not mm's; in src/game/actors/En_Daiku2/z_en_daiku2_6.cpp"
+26,003c1d04,FUN_003c1d04,match,0,sets the byte at +0x19 to whether the halfword at +0xC33A is 0; in src/game/unsorted/flag_19_unless_c33a.cpp
+26,003d8294,FUN_003d8294,match,0,"sets a flame's state, scale and size step; in src/game/unsorted/fire_state_set.cpp"
+26,004192f4,FUN_004192f4,match,0,calls FUN_003c1e7c on the list at +0x14 with 0 when it has an entry; in src/game/unsorted/list_at_14_calls.cpp
+26,00419310,FUN_00419310,match,0,calls FUN_003c1e7c on the list at +0x14 with 1 when it has two entries; in src/game/unsorted/list_at_14_calls.cpp
+26,0043eca8,CutsceneManager_GetAdditionalCsId,match,0,the additional id of a cutscene's entry; in src/game/z_eventmgr_7.cpp
+26,0046bedc,FUN_0046bedc,match,0,sets 0x20 in the save's unk_12CB and removes its actor once no cutscene runs; in src/game/unsorted/save_flag_12cb_and_kill.cpp
+26,0046e484,FUN_0046e484,match,0,"turns back, jumps and moves on when its timer runs out; in src/game/actors/En_Minifrog/z_en_minifrog_3.cpp"
+26,0047d7a0,EnNnh_Update,match,0,EnNnh_Update: runs its action and sets its collider; in src/game/actors/En_Nnh/z_en_nnh_2.cpp
+26,00482724,FUN_00482724,match,0,"runs its action, sets its collider and checks the floor; in src/game/unsorted/run_action_collider_floor.cpp"
+26,004834d4,FUN_004834d4,match,0,"sets the culling distance to 1000, runs its action and sets its collider; in src/game/unsorted/run_action_collider_culling.cpp"
+26,0048ae98,FUN_0048ae98,match,0,a scene command: stores its word and a byte in the play state; in src/game/unsorted/scene_command_a80.cpp
+26,00499540,FUN_00499540,match,0,frees the object at +0x468 and removes its collision; in src/game/unsorted/free_468_and_collision.cpp
+26,004a6c20,FUN_004a6c20,match,0,runs its action and turns its collision off or on by the play state's unk_10FF4; in src/game/unsorted/run_action_collision_toggle.cpp
+26,004ac250,FUN_004ac250,match,0,updates the player's skeleton and stops cutscene 125 when it ends; in src/game/unsorted/player_animation_updates.cpp
+26,004c4d64,FUN_004c4d64,match,0,starts animation 11 and moves to FUN_00415f8c; in src/game/unsorted/animation_11_reset_f34.cpp
+26,004d254c,EnKakasi_OcarinaRemark,match,0,EnKakasi_OcarinaRemark: opens the ocarina staff and queues or starts its cutscene; in src/game/actors/En_Kakasi/z_en_kakasi_2.cpp
+26,004d8834,FUN_004d8834,match,0,"runs its action, falls and checks the floor; in src/game/unsorted/run_action_fall_check_floor_2.cpp"
+26,004d8914,FUN_004d8914,match,0,"runs its action, falls and checks the floor; in src/game/unsorted/run_action_fall_check_floor_2.cpp"
+26,004da8cc,FUN_004da8cc,match,0,"sets its action, and removes the actor while the play state's unk_883B is set; in src/game/unsorted/action_24c368_unless_883b.cpp"
+26,004eaa5c,func_80BD8CCC,match,0,"func_80BD8CCC: stops, starts animation 3 and moves to func_80BD8D1C; the stores are in Grezzo's order, not mm's; in src/game/actors/En_Pamera/z_en_pamera_8.cpp"
+26,004ec86c,FUN_004ec86c,match,0,runs its action and checks the floor; in src/game/unsorted/run_action_check_floor_only.cpp
+26,00500fd4,EnBigpo_UpdateFire,match,0,EnBigpo_UpdateFire: turns to the camera's yaw and runs its action; in src/game/actors/En_Bigpo/z_en_bigpo_4.cpp
+26,00506804,FUN_00506804,match,0,"updates the skeleton and keeps whether the animation ended, or removes its actor; in src/game/unsorted/animation_done_ea0.cpp"
+26,0052d1c4,FUN_0052d1c4,match,0,"makes its model, and removes the actor when its switch is set; in src/game/unsorted/model_kill_by_switch.cpp"
+26,00548878,func_80AD4550,match,0,func_80AD4550: looks around for a transformed player and closes the message; in src/game/actors/En_Trt2/z_en_trt2_3.cpp
+26,0056d150,FUN_0056d150,match,0,"offers to talk when the player is in front, or behind when the parameters are 1; in src/game/unsorted/talk_facing_or_behind.cpp"
+26,00592814,FUN_00592814,match,0,updates the skeleton and removes the actor once its parent is gone; in src/game/actors/En_Invadepoh_Demo/z_en_invadepoh_demo_3.cpp
+26,005a1d5c,FUN_005a1d5c,match,0,the destructor of an object with two 0x9C-byte members: theirs; in src/game/unsorted/unk_5a1d5c_dtor.cpp
+26,005a95c8,FUN_005a95c8,match,0,stops the sound one of the handles holds; in src/game/unsorted/seq_player_handle_stop.cpp
+26,005bbdd4,FUN_005bbdd4,match,0,the file select screen's constructor; in src/game/grezzo/class_0063a570.cpp
+26,005c2a00,FUN_005c2a00,match,0,the Items screens' base's constructor; in src/game/grezzo/class_0063a7fc_2.cpp
+26,005c58a8,FUN_005c58a8,match,0,the pane of a layout with a name; in src/game/grezzo/class_0063ac50.cpp
+26,005c5f98,FUN_005c5f98,match,0,Unk63AC50's constructor: its widget's; in src/game/grezzo/class_0063ac50.cpp
+26,005e17c4,FUN_005e17c4,match,0,stores a word at +0x11C and sets or clears flags at +0x1C; in src/game/unsorted/flags_80_400_800.cpp
+26,005e29d8,FUN_005e29d8,match,0,whether the first three bytes D_006A3A84 points to equal the argument's; in src/game/unsorted/three_bytes_equal.cpp
+26,005e7900,FUN_005e7900,match,0,stores a value in the words at +0x1B0 and whether it is not 0 at +0x164; in src/game/unsorted/word_1b0_and_flag_164.cpp
+26,0060a234,FUN_0060a234,match,0,frees the entries PlayState's unk_11008 holds; in src/game/unsorted/play_11008_free.cpp
+26,0060bbc4,FUN_0060bbc4,match,0,"gives the halfword FUN_0060d2ec returns, or -1; in src/game/unsorted/variable_or_minus_1.cpp"
+26,0060c1c4,FUN_0060c1c4,match,0,the word at +4 of the first entry of type 0x4002; in src/game/unsorted/entry_by_type.cpp
+26,0060c23c,FUN_0060c23c,match,0,the word at +4 of the first entry of type 0x4001; in src/game/unsorted/entry_by_type.cpp
+26,00616a48,FUN_00616a48,match,0,gives a block back to the free list at +4; in src/game/unsorted/free_list_at_4_push.cpp
+26,00616ad0,FUN_00616ad0,match,0,calls FUN_0017a82c and FUN_00192bdc on parts of the object FUN_001d6f7c returns; in src/game/unsorted/calls_on_d4_and_e0.cpp
+26,006186bc,FUN_006186bc,match,0,calls slot 12 when FUN_00610a88 is true; in src/game/grezzo/class_0063c030_slot_12.cpp
+26,006186f8,FUN_006186f8,match,0,calls slot 12 when FUN_00610a88 is false; in src/game/grezzo/class_0063c030_slot_12.cpp
+26,00619704,FUN_00619704,match,0,sets three global cutscene entries' letterbox size; in src/game/unsorted/cutscene_letterbox_sizes.cpp
+26,0061bb2c,FUN_0061bb2c,match,0,copies a camera's quake offset; in src/game/unsorted/camera_quake_offset.cpp
+26,00112ca4,FUN_00112ca4,near_miss,9,"the game stores the zeros from a core register, armcc from a float register"
+26,00146170,FUN_00146170,near_miss,2,"the game adds the product to a 0 it sets first, armcc uses the product"
+26,00165a3c,FUN_00165a3c,near_miss,3,"the game adds 0x38 before the push, armcc after it"
+26,0016bc98,FUN_0016bc98,near_miss,6,"the game adds 0xB4 before the push, armcc after it"
+26,0017af24,FUN_0017af24,near_miss,2,"the game copies the first argument before the second, armcc the second first"
+26,0017afbc,FUN_0017afbc,near_miss,2,"the game copies the first argument before the second, armcc the second first"
+26,0017b150,FUN_0017b150,near_miss,2,"the game returns 0 through the shared exit, armcc with a return of its own"
+26,0019138c,FUN_0019138c,near_miss,3,"the game compares the target with the word, armcc the word with the target"
+26,00193ee8,FUN_00193ee8,near_miss,2,"the tween's address is computed in r0 and copied to r4 in the game, the other way round here"
+26,001adc54,Environment_LerpColor,near_miss,5,"the constant is in r0 and the color in r1 in the game, the other way round here"
+26,001b263c,FUN_001b263c,near_miss,5,"the game copies the floats with vldm and vstm, armcc with ldm and stm"
+26,001bb184,FUN_001bb184,near_miss,16,"armcc unrolls the search loop by two, the game does not"
+26,001c0770,FUN_001c0770,near_miss,5,"the entry's address is in r4 and its position in ip in the game, the other way round here"
+26,001cda58,FUN_001cda58,near_miss,4,"the game copies the parent through s0, armcc through a core register"
+26,001cdaa4,FUN_001cdaa4,near_miss,4,"the game copies the parent through s0, armcc through a core register"
+26,001e1174,SfxStopMgr_Dtor,near_miss,6,"the game stores the vtables after it destroys the member array, armcc before"
+26,001eccb0,FUN_001eccb0,near_miss,3,the registers of the player and of the flag mask are swapped
+26,0021d230,Inventory_SetAmmo,near_miss,1,"the game reaches the ammo from the items' address, armcc from its own"
+26,0023b2cc,Player_GetStrength,near_miss,1,"the game indexes the table as [index, base], armcc as [base, index]"
+26,002ac360,func_80A9CE00,near_miss,4,"the game stores the action with writeback and unk_16C from there, armcc both at their own offsets"
+26,002b7df0,func_80B111AC,near_miss,5,the degree conversion's registers are swapped
+26,002bcd28,FUN_002bcd28,near_miss,12,the game works from the address of self+0x400
+26,00340088,EnElforg_TrappedByEnemy,near_miss,3,30.0f and the enemy's y are in each other's registers; only a constant held in a variable gives the game's
+26,003e3120,FUN_003e3120,near_miss,5,the game keeps the 1 it returns in r5; only a constant held in a variable gives that
+26,003f9528,EnFall2_Draw,near_miss,8,"the first load comes before the constant, and the last test's condition is the other form"
+26,003fbfc8,FUN_003fbfc8,near_miss,5,the game holds the 1 it returns in r4 across the call
+26,00427600,FUN_00427600,near_miss,5,the game holds the 1 it returns in r4 across the call
+26,00439d34,FUN_00439d34,near_miss,2,play is saved to r4 and copied to r0 in the other order
+26,0044cf48,FUN_0044cf48,near_miss,3,the player's address and the mask for its flags are in each other's registers
+26,0048e9f4,FUN_0048e9f4,near_miss,13,the game stores 0 and 1.0f from core registers
+26,0048eb04,FUN_0048eb04,near_miss,4,the game keeps the 1 it returns in r5
+26,00496284,FUN_00496284,near_miss,6,play and self are in each other's registers
+26,004c17b0,FUN_004c17b0,near_miss,1,"the game indexes the table as [index, base], armcc as [base, index]"
+26,00500c9c,FUN_00500c9c,near_miss,2,the matrix's address is in r0 in the game and in r1 here
+26,00519a18,FUN_00519a18,near_miss,13,register order of the exit's constants
+26,005354f4,FUN_005354f4,near_miss,6,the game loads the height before the constant 0
+26,005c2ae8,FUN_005c2ae8,near_miss,3,the address and the zero are in each other's registers
+26,005f40d8,FUN_005f40d8,near_miss,6,the game loads minute before targetMinute for the second test
+26,0060cbd0,FUN_0060cbd0,near_miss,44,"the game unrolls the search by two, armcc completely"
+26,0061408c,FUN_0061408c,near_miss,5,the game addresses the second pair from its argument minus 12
+26,00141d44,FUN_00141d44,near_miss,5,the game copies the floats with vldm and vstm; only reading each one into a local first gives that
+26,0021a1d4,FUN_0021a1d4,near_miss,5,the game copies the floats with vldm and vstm; only reading each one into a local first gives that
+26,0052f978,EnKaizoku_DodgeRanged,near_miss,4,the actor id stays in another register; only reading it again from the actor after keeping it in a local gives the game's
+26,00588f40,EnMm2_WaitForRead,near_miss,2,the compare stays in r2 where the game uses r1; only a second copy of self gives the game's
+26,006032e8,Unk63CDBC_vfunc_28,near_miss,3,self and the index are in each other's registers; only a copy of the index gives the game's
+26,00603738,FUN_00603738,near_miss,9,the game copies the colors through core registers; only a loop counting down with the colors in locals gives that

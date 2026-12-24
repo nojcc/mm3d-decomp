@@ -13,7 +13,7 @@ struct Unk63AC50 {
     void Init(void* layout, void* data); // 0x5C525C: the widget's
     virtual void vfunc_00();
 
-    /* 0x004 */ char widget[0x13C];
+    /* 0x004 */ UiWidget widget;
 };
 
 // The 0x18-byte object slot 7 builds (vtable 0x63AAC8).

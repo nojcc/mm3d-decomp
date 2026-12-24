@@ -126,7 +126,7 @@ void EnInvadepohDemo_Alien_PostLimbDraw(void* arg0, s32 limbIndex, MtxF* limbMtx
 void FUN_00249bb8(EnInvadepohDemo* self, PlayState* play); // 0x249BB8
 void FUN_00530378(EnInvadepohDemo* self, PlayState* play); // 0x530378
 void FUN_00592378(EnInvadepohDemo* self, PlayState* play); // 0x592378
-void FUN_00592814(EnInvadepohDemo* self, PlayState* play); // 0x592814: the cow tail's action, not read yet
+void FUN_00592814(EnInvadepohDemo* self, PlayState* play); // 0x592814: the cow tail's action
 void FUN_00538ea4(EnInvadepohDemo* self, PlayState* play); // 0x538EA4
 void FUN_005925ec(EnInvadepohDemo* self, PlayState* play); // 0x5925EC
 void FUN_00247c94(EnInvadepohDemo* self, PlayState* play); // 0x247C94

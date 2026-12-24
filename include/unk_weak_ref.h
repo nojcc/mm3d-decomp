@@ -24,7 +24,7 @@ struct UnkWeakRefTarget {
 
 extern "C" {
 void FUN_0017d170(void* obj, s32 arg1, s32 arg2); // 0x17D170: called on a UnkWeakRef's object
-void FUN_0060bbc4(void* obj, s32 arg1, s16* out); // 0x60BBC4: likewise
+s32 FUN_0060bbc4(void* obj, s32 arg1, s16* out);  // 0x60BBC4: likewise; always returns true
 }
 
 #endif

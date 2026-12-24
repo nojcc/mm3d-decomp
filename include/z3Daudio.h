@@ -7,22 +7,62 @@
 
 #include "types.h"
 #include "z3Dmath.h"
+#include "z3Dgfx.h"
+#include "z3Docarina.h"
 
 #ifdef __cplusplus
 #define SEQ_PLAYER_COUNT 5
 
+extern "C" void FUN_00193e1c(void* sound, s32 frames); // 0x193E1C
+
 // A sound handle: 0x193E1C stops what it holds, 0x193EE8 fades it.
 // SeqPlayerMgr's constructor builds each with 0x130A20 (sound = NULL) through __aeabi_vec_ctor_nocookie_nodtor.
 struct SeqPlayerHandle {
-    /* 0x0 */ void* sound; // NULL when nothing plays
+    ~SeqPlayerHandle(); // 0x130A2C
+
+    void Stop(s32 frames) {
+        if (sound.owner != NULL) {
+            FUN_00193e1c(sound.owner, frames);
+        }
+    }
+
+    /* 0x0 */ OcarinaMgrUnk00 sound; // its owner is NULL when nothing plays
 };
 
-// SeqPlayerMgr's first three members, as far as its constructor shows them: each has a constructor.
-struct SeqPlayerMgrUnk000 {
-    SeqPlayerMgrUnk000(); // 0x130C80
+struct Unk63B148Child;
 
-    /* 0x000 */ char unk_000[0x194];
+// The base of the class below (vtable address point 0x63B444). Its constructor's argument goes to +0x191.
+struct Unk63B444 {
+    Unk63B444(s32 arg); // 0x140338
+    virtual void vfunc_00();
+    virtual void vfunc_04();
+    virtual void vfunc_08();
+    virtual void vfunc_0C();
+    virtual Unk63B148Child* vfunc_10(void* mem, u32 size, s32 arg2, s32 arg3);
+
+    /* 0x004 */ char unk_004[0x118];
+    /* 0x11C */ char unk_11C[0x64]; // passed to each child
+    /* 0x180 */ void* unk_180;      // FUN_005d5784 stores it under the lock
+    /* 0x184 */ OsCriticalSection cs;
+    /* 0x190 */ u8 unk_190; // set when children can be built
+    /* 0x191 */ u8 unk_191;
+    /* 0x192 */ char unk_192[0x2];
+}; // size = 0x194
+
+// The class whose vtable address point is 0x63B148 (header at 0x63B140), SeqPlayerMgr's first member: slot 0 is
+// 0x1403C8, slot 2 0x60C940, slot 4 (0x5D571C) builds an Unk63B148Child in the caller's memory, slot 5 0x60C824. No
+// assert string names it.
+struct Unk63B148 : Unk63B444 {
+    Unk63B148();             // 0x130C80
+    virtual void vfunc_00(); // [0] 0x1403C8
+    virtual void vfunc_04(); // [1] 0
+    virtual void vfunc_08(); // [2] 0x60C940
+    virtual void vfunc_0C(); // [3] 0
+    // [4] 0x5D571C: builds an Unk63B148Child in mem when the object is ready and size is enough; NULL if not
+    virtual Unk63B148Child* vfunc_10(void* mem, u32 size, s32 arg2, s32 arg3);
 };
+
+// SeqPlayerMgr's next two members, as far as its constructor shows them: each has a constructor.
 
 struct SeqPlayerMgrUnk194 {
     SeqPlayerMgrUnk194(); // 0x130C9C
@@ -93,6 +133,7 @@ class SeqPlayerMgr {
     void FUN_00239034(u32 seqId, s32 arg1, s32 arg2);            // 0x239034
     void FUN_005a9500(s32 arg0, s32 arg1, s32 arg2);             // 0x5A9500
     void FUN_005a9558(s32 arg0, s32 arg1, s32 arg2);             // 0x5A9558
+    void FUN_005a95c8(s32 index, s32 frames);                    // 0x5A95C8: stops a handle's sound
     void FUN_005a9650(s32 arg0, u32 seqId, Vec3f* pos);          // 0x5A9650
     void FUN_005a98b0(s32 arg0, s32 arg1);                       // 0x5A98B0
     void FUN_005a9990(void);                                     // 0x5A9990
@@ -104,7 +145,7 @@ class SeqPlayerMgr {
 
     // The constructor makes the three members in unk_000, unk_194 and unk_3B4 (0x130C80, 0x130C9C, 0x130D5C), then the
     // handles. Its size is not known: at most 0x980 (the next static).
-    /* 0x000 */ SeqPlayerMgrUnk000 unk_000;
+    /* 0x000 */ Unk63B148 unk_000;
     /* 0x194 */ SeqPlayerMgrUnk194 unk_194;
     /* 0x3B4 */ SeqPlayerMgrUnk3B4 unk_3B4;
     /* 0x4CC */ SeqPlayerHandle handles[SEQ_PLAYER_COUNT];

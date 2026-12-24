@@ -1,10 +1,10 @@
 /* armcc 5.04 b82 matched TU. */
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/code/z_inventory.c, with MM3D's own inventory accessors
- * (Inventory_GetSlotItem, FUN_0023d784, FUN_002105d4, Inventory_SetAmmo, Inventory_GetAmmo and FUN_001dae18), which the
- * game calls out of line. MM3D differences: Inventory_DeleteEquipment tests and clears the shield with the mask 0xF0 as
- * a constant. Inventory_GetBtnBItem: Grezzo adds a case: with SaveData.unk_0000 at 20, B's do action 38 gives 77 and
- * any other gives ITEM_NONE. */
+ * (Inventory_GetSlotItem, FUN_0023d784, FUN_002105d4 in z_inventory_2.cpp, Inventory_SetAmmo, Inventory_GetAmmo and
+ * FUN_001dae18), which the game calls out of line. MM3D differences: Inventory_DeleteEquipment tests and clears the
+ * shield with the mask 0xF0 as a constant. Inventory_GetBtnBItem: Grezzo adds a case: with SaveData.unk_0000 at 20, B's
+ * do action 38 gives 77 and any other gives ITEM_NONE. */
 #include "global.h"
 
 extern "C" {
@@ -18,12 +18,8 @@ u8 FUN_0023d784(s32 slot) {
 }
 
 #ifdef NON_MATCHING
-// Both: the game stores through one literal for the items' address (strb [r2, r0], and the ammo at +0x3C from it);
-// armcc adds the index to gCommonData's address and stores at +0x17C (or uses the ammo's address).
-void FUN_002105d4(s16 slot, u8 item) {
-    gCommonData.save.items[slot] = item;
-}
-
+// The game stores through one literal for the items' address (the ammo at +0x3C from it); armcc uses the ammo's
+// address.
 void Inventory_SetAmmo(u8 item, s8 count) {
     gCommonData.save.ammo[gItemSlots[item]] = count;
 }

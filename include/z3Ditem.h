@@ -102,6 +102,7 @@
 
 extern uint8_t sItemIconFrames[ITEM_ICON_COUNT];                   // 0x006562F0
 extern uint8_t gUpgradeShifts[UPGRADE_COUNT];                      // 0x00626C54
+extern uint32_t gUpgradeNegMasks[UPGRADE_COUNT];                   // 0x00626CDC
 extern uint16_t gEquipMasks[];                                     // 0x00626D4C
 extern uint8_t gEquipShifts[];                                     // 0x00626D7C
 extern uint32_t gBitFlags[32];                                     // 0x00626C5C

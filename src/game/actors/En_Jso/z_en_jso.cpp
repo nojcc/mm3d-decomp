@@ -37,6 +37,8 @@
  */
 #include "game/actors/En_Jso/z_en_jso.h"
 #include "source_locations.h"
+#include "unk_17f1f4.h"
+#include <new>
 
 extern "C" {
 
@@ -197,7 +199,7 @@ void EnJso_Init(Actor* thisx, PlayState* play) {
         void* model = FUN_001df978(DAT_0072f7f0, 0x59C, LOC_z_en_jso_cpp_354);
 
         if (model != NULL) {
-            model = FUN_001d7194(model);
+            model = new (model) Unk1D7194();
         }
         self->afterimageModels[i] = model;
         *(void**)self->afterimageModels[i] = FUN_001da234();

@@ -848,7 +848,6 @@ void FUN_004a27b4(struct Actor* actor, struct PlayState* play, s32 type, s32 lim
 // MM3D's allocator with a source location (docs/source_file_attribution.md), the model constructor 0x1D7194 that
 // EnJso_Init runs on what it allocates, and the value it stores first in each model.
 void* FUN_001df978(void* heap, u32 size, const char* loc); // 0x1DF978
-void* FUN_001d7194(void* model);                           // 0x1D7194
 void* FUN_001da234(void);                                  // 0x1DA234
 extern char DAT_0072f7f0[];                                // the heap EnJso_Init allocates its afterimage models from
 // Called where EnJso_FallDownAndTalk opens the hint (MM3D only).
@@ -1480,9 +1479,29 @@ void EffectSsDust_Spawn(struct PlayState* play, u16 drawFlags, Vec3f* pos, Vec3f
 void FUN_002b5ccc(struct Actor* thisx, struct PlayState* play);    // 0x2B5CCC: a horse's update, not read yet
 void FUN_004e2bf0(struct Actor* thisx, struct PlayState* play);    // 0x4E2BF0: FUN_00510cc4's update, not read yet
 void FUN_004e2980(struct Unk3D3CB4* self, struct PlayState* play); // 0x4E2980: draws a skeleton
-void FUN_00506804(struct Actor* thisx, struct PlayState* play);    // 0x506804: FUN_00515828's update, not read yet
+void FUN_00506804(struct Actor* thisx, struct PlayState* play);    // 0x506804: FUN_00515828's update
 void FUN_005067d8(struct Actor* thisx, struct PlayState* play);    // 0x5067D8: FUN_00515828's draw, not read yet
 void FUN_0045e824(void);                                           // 0x45E824, not read yet
+u32 FUN_00144b70(struct Unk1262E0* self, u32 value, u32 arg2);     // 0x144B70
+void FUN_0013fcd8(void* self);                                     // 0x13FCD8 (docs/sdk.md)
+void FUN_0013fd48(void* self);                                     // 0x13FD48
+void FUN_0015b4c4(s32 type, void* obj);                            // 0x15B4C4
+void FUN_00157270(void* arg0, s32 arg1, void* arg2);               // 0x157270
+void FUN_00157118(void* arg0, void* arg1, u16 arg2);               // 0x157118
+void FUN_0018bb78(struct PlayState* play);                         // 0x18BB78: the game over's lights fade in
+void FUN_0017b07c(void* arg0, s32 value);                          // 0x17B07C
+u32 FUN_001804e0(void* self);                                      // 0x1804E0
+struct Unk17E938* FUN_001b87fc(struct UiWidget* widget);           // 0x1B87FC: a widget's element of types 4 to 7
+void FUN_001dace8(void* heap, void* ptr);                          // 0x1DACE8
+void FUN_0058635c(struct Unk311C68* self, struct PlayState* play); // 0x58635C: FUN_00311c68's next action
+void FUN_003c1e7c(struct Unk3C1E7C* self, s32 index);              // 0x3C1E7C
+void FUN_00407310(s32 arg);                                        // 0x407310
+void FUN_00415f8c(struct Unk4C4D64* self, struct PlayState* play); // 0x415F8C: the action FUN_004c4d64 sets
+void FUN_0024c368(struct Unk4DA8CC* self, struct PlayState* play); // 0x24C368: the action FUN_004da8cc sets
+void FUN_005681fc(struct Unk56D150* self, struct PlayState* play); // 0x5681FC: FUN_0056d150's next action
+s32 FUN_0060d2ec(s32* arg0, s32 arg1);                             // 0x60D2EC
+void FUN_0017a82c(char* arg);                                      // 0x17A82C
+void FUN_00192bdc(void* arg);                                      // 0x192BDC
 #ifdef __cplusplus
 }
 

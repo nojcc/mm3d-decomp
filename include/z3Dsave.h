@@ -99,7 +99,9 @@ typedef struct SaveData {
     /* 0x1244 */ char unk_1244[0x4];
     /* 0x1248 */ uint8_t weekEventReg[100]; // flag n is byte n / 8, bit n % 8
     /* 0x12AC */ uint8_t unk_12AC;          // MM3D's flags; func_80BE8AAC (EnBaisen) tests 0x02 to change its dialogue
-    /* 0x12AD */ char unk_12AD[0x20];
+    /* 0x12AD */ char unk_12AD[0x1E];
+    /* 0x12CB */ uint8_t unk_12CB; // MM3D's flags; FUN_0046bedc sets 0x20
+    /* 0x12CC */ char unk_12CC[0x1];
     /* 0x12CD */ uint8_t unk_12CD; // MM3D's flags; func_80B5CD40 (EnOt) sets 0x02 after the seahorse's first talk
     /* 0x12CE */ char unk_12CE[0x3];
     /* 0x12D1 */ u8 unk_12D1; // bit 2: EnTrt_ShopkeeperGone's text id 0x84A, and EnTrt_Hello's text id 0x835

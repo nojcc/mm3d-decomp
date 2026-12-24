@@ -288,7 +288,7 @@ typedef struct MapScreen {
     /* 0x018 */ struct UiLayout* page; // the loupe or the arrows, A's button, the place name, Return
     /* 0x01C */ struct UiLayout* info; // the top screen's place name and X's prompt
     /* 0x020 */ char unk_020[0x4C];
-    /* 0x06C */ void* model; // slot 2 makes it (FUN_001d7194)
+    /* 0x06C */ void* model; // slot 2 makes it (Unk1D7194, include/unk_17f1f4.h)
     /* 0x070 */ char unk_070[0x6EC];
     /* 0x75C */ float loupeX; // the touch point, x clamped to 244
     /* 0x760 */ float loupeY;
@@ -325,7 +325,8 @@ typedef struct OcarinaScreen {
 
 extern UiScreenContext gUiScreenContext; // 0x0072F5BC
 // The table goes on past UI_SCREEN_COUNT: [8] is gOptionsUiScreen, [12] gFileSelectUiScreen, [13] gTitleUiScreen.
-extern void* gUiScreens[]; // 0x00656B00
+// Each is an Unk63A0DC (include/grezzo/class_0063a0dc.h).
+extern struct Unk63A0DC* gUiScreens[]; // 0x00656B00
 // The touch screens of the title (PRESS START) and of file select, outside gUiScreens: activeScreen
 // points at one of them outside play (docs/ui.md).
 extern TitleScreen gTitleUiScreen;           // 0x006F7FBC

@@ -16,14 +16,12 @@ class Unk5FBE68Obj {
 
 typedef struct Unk5FBE68 {
     /* 0x0 */ char unk_0[0x43C];
-    /* 0x43C */ void* unk_43C;
+    /* 0x43C */ UiWidget* unk_43C;
 } Unk5FBE68;
 
 extern "C" {
 
-Unk5FBE68Obj* FUN_001b87fc(void* arg); // 0x1B87FC
-
 void FUN_005fbe68(Unk5FBE68* self) {
-    FUN_001b87fc(self->unk_43C)->vfunc_18();
+    ((Unk5FBE68Obj*)FUN_001b87fc(self->unk_43C))->vfunc_18();
 }
 }

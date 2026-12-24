@@ -8,17 +8,11 @@
 
 extern "C" {
 
-#ifdef NON_MATCHING
-// 18 words off, same size. The twirl check, the message test and the three cutscene paths match. The game puts the
-// global-talk path next to the early return and branches the recording path back to a shared action store; armcc
-// returns from the recording path and branches the global-talk path back. Reversing the cutscene test leaves 14.
 void EnKakasi_OcarinaRemark(EnKakasi* self, PlayState* play) {
-    if (self->animIndex == ENKAKASI_ANIM_TWIRL) {
-        if (FUN_0022dc60(&self->skelAnime, self->skelAnime.endFrame, 2.0f / 3)) {
-            EnKakasi_ChangeAnim(self, 9);
-        }
+    if (self->animIndex == ENKAKASI_ANIM_TWIRL &&
+        FUN_0022dc60(&self->skelAnime, self->skelAnime.endFrame, 2.0f / 3.0f)) {
+        EnKakasi_ChangeAnim(self, 9);
     }
-
     if ((Message_GetState(&play->msgCtx) == TEXT_STATE_EVENT) && Message_ShouldAdvance(play)) {
         Message_DisplayOcarinaStaff(play, OCARINA_ACTION_SCARECROW_SPAWN_RECORDING);
         self->unkState1A8 = 0;
@@ -26,17 +20,17 @@ void EnKakasi_OcarinaRemark(EnKakasi* self, PlayState* play) {
             CutsceneManager_Stop(CS_ID_GLOBAL_TALK);
             CutsceneManager_Queue(self->csIdList[0], 1);
             self->actionFunc = EnKakasi_TeachingSong;
-        } else if (!CutsceneManager_IsNext(self->csIdList[0], 0)) {
-            CutsceneManager_Queue(self->csIdList[0], 1);
-            self->actionFunc = EnKakasi_TeachingSong;
-        } else {
+            return;
+        }
+        if (CutsceneManager_IsNext(self->csIdList[0], 0)) {
             self->unkState1A8 = 1;
             CutsceneManager_StartWithPlayerCs(self->csIdList[0], &self->actor);
             self->subCamId = CutsceneManager_GetCurrentSubCamId(self->actor.csId);
             Math_Vec3f_Copy(&self->unk22C, &self->actor.home.pos);
-            self->actionFunc = EnKakasi_TeachingSong;
+        } else {
+            CutsceneManager_Queue(self->csIdList[0], 1);
         }
+        self->actionFunc = EnKakasi_TeachingSong;
     }
 }
-#endif
 }

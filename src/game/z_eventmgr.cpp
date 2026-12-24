@@ -62,27 +62,27 @@ typedef struct {
     /* 0x04 */ CutsceneEntry* list;
     /* 0x08 */ char unk_08[0x80];
     /* 0x88 */ CutsceneManager mgr;
-} SceneCutsceneInfo;
+} SceneCutsceneInfoMgr;
 
-extern SceneCutsceneInfo sSceneCutsceneInfo; // 0x00687B8C
+#define sSceneCsInfoMgr (*(SceneCutsceneInfoMgr*)&sSceneCutsceneInfo)
 
 s16 CutsceneManager_FindEntranceCsId(void) {
     s32 csId;
 
-    for (csId = 0; csId < sSceneCutsceneInfo.count; csId++) {
-        if (sSceneCutsceneInfo.list[csId].scriptIndex != -1) {
-            PlayState* play = sSceneCutsceneInfo.mgr.play;
+    for (csId = 0; csId < sSceneCsInfoMgr.count; csId++) {
+        if (sSceneCsInfoMgr.list[csId].scriptIndex != -1) {
+            PlayState* play = sSceneCsInfoMgr.mgr.play;
 
-            if ((sSceneCutsceneInfo.list[csId].scriptIndex < play->csCtx.scriptListCount) &&
-                (play->curSpawn == play->csCtx.scriptList[sSceneCutsceneInfo.list[csId].scriptIndex].spawn)) {
+            if ((sSceneCsInfoMgr.list[csId].scriptIndex < play->csCtx.scriptListCount) &&
+                (play->curSpawn == play->csCtx.scriptList[sSceneCsInfoMgr.list[csId].scriptIndex].spawn)) {
                 return csId;
             }
         }
     }
 
-    for (csId = 0; csId < sSceneCutsceneInfo.count; csId++) {
-        if ((sSceneCutsceneInfo.list[csId].customValue >= 100) &&
-            (sSceneCutsceneInfo.list[csId].customValue == (sSceneCutsceneInfo.mgr.play->curSpawn + 100))) {
+    for (csId = 0; csId < sSceneCsInfoMgr.count; csId++) {
+        if ((sSceneCsInfoMgr.list[csId].customValue >= 100) &&
+            (sSceneCsInfoMgr.list[csId].customValue == (sSceneCsInfoMgr.mgr.play->curSpawn + 100))) {
             return csId;
         }
     }

@@ -63,6 +63,7 @@ void func_80B9451C(EnZog* self, PlayState* play); // 0x3C0364
 void func_80B943C0(EnZog* self, PlayState* play); // 0x3EB494
 void func_80B94E34(EnZog* self, PlayState* play); // 0x57D9DC
 void func_80B948A8(EnZog* self, PlayState* play); // 0x2ACF2C
+void FUN_00259cb8(EnZog* self, PlayState* play);  // 0x259CB8: the action FUN_00382330 sets
 
 #ifdef __cplusplus
 }

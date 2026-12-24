@@ -5,6 +5,7 @@
 #define MM3D_UNK_7CDB30_H
 
 #include "types.h"
+#include "z3Daudio.h"
 
 class Unk7CDB30 {
   public:
@@ -17,7 +18,9 @@ class Unk7CDB30 {
     void FUN_00179cbc(s32 arg); // 0x179CBC
 
   private:
-    char unk_00[0x10]; // its size is not known
+    /* 0x00 */ SeqPlayerHandle unk_00[16];
+    /* 0x40 */ u8 unk_40;  // 0 from the constructor
+    /* 0x44 */ f32 unk_44; // 1 from the constructor
 };
 
 #endif

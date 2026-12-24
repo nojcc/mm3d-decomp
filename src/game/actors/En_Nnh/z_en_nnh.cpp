@@ -47,18 +47,6 @@ void EnNnh_Dialogue(EnNnh* self, PlayState* play) {
     }
 }
 
-#ifdef NON_MATCHING
-// 4 words off: the game loads actionFunc before it saves play in r5; this saves play first.
-void EnNnh_Update(Actor* thisx, PlayState* play) {
-    EnNnh* self = (EnNnh*)thisx;
-    s32 pad;
-
-    self->actionFunc(self, play);
-    Collider_UpdateCylinder(&self->actor, &self->collider);
-    FUN_002130a4(play, &play->colChkCtx, &self->collider.base);
-}
-#endif
-
 // 0x3A15D8, mm's EnNnh_Draw by the draw slot of the actor's profile (0x67F57C): draws the model with a
 // copy of the actor's matrix.
 void FUN_003a15d8(Actor* thisx, PlayState* play) {

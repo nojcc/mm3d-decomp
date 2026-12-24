@@ -226,7 +226,10 @@ typedef struct PlayState {
     /* 0x05A0 */ Camera subCameras[CAMERA_COUNT - 1];
     /* 0x0A68 */ Camera* cameraPtrs[CAMERA_COUNT]; // the main camera first
     /* 0x0A78 */ int16_t activeCamId;              // the index of the camera the view follows
-    /* 0x0A7A */ char unk_0A7A[0xE];
+    /* 0x0A7A */ char unk_0A7A[0x6];
+    /* 0x0A80 */ u32 unk_0A80; // FUN_0048ae98 sets it and unk_0A84 from a scene command
+    /* 0x0A84 */ u8 unk_0A84;
+    /* 0x0A85 */ char unk_0A85[0x3];
     /* 0x0A88 */ LightContext lightCtx; // FUN_001e77c4's second argument
     /* 0x0AA0 */ char unk_0AA0[0xC];
     /* 0x0AAC */ uint16_t unk_0AAC; // the screen at 0x63A8AC sets it to 1 in its build
@@ -285,7 +288,8 @@ typedef struct PlayState {
     /* 0x87D2 */ int16_t adjLight2Color[3];  // mm's envCtx.adjLightSettings.light2Color
     /* 0x87D8 */ int16_t adjFogColor[3];     // mm's envCtx.adjLightSettings.fogColor
     /* 0x87DE */ int16_t adjFogNear;         // mm's envCtx.adjLightSettings.fogNear
-    /* 0x87E0 */ char unk_87E0[0x8];
+    /* 0x87E0 */ int16_t adjZFar;            // mm's envCtx.adjLightSettings.zFar
+    /* 0x87E2 */ char unk_87E2[0x6];
     /* 0x87E8 */ Vec3s windDirection; // mm's envCtx.windDirection (EnHata_Update)
     /* 0x87EE */ char unk_87EE[0x2];
     /* 0x87F0 */ f32 windSpeed; // mm's envCtx.windSpeed (EnHata_Update)
@@ -300,7 +304,10 @@ typedef struct PlayState {
     /* 0x880C */ char unk_880C[0x3];
     /* 0x880F */ uint8_t light2Color[3]; // mm's envCtx.lightSettings.light2Color
     /* 0x8812 */ uint8_t fogColor[3];    // mm's envCtx.lightSettings.fogColor
-    /* 0x8815 */ char unk_8815[0xF];
+    /* 0x8815 */ char unk_8815[0x1];
+    /* 0x8816 */ u16 fogNear; // mm's envCtx.lightSettings.fogNear
+    /* 0x8818 */ f32 zFar;    // mm's envCtx.lightSettings.zFar, a float here
+    /* 0x881C */ char unk_881C[0x8];
     /* 0x8824 */ f32 lightBlend;             // mm's envCtx.lightBlend
     /* 0x8828 */ uint8_t lightBlendOverride; // mm's envCtx.lightBlendOverride
     /* 0x8829 */ char unk_8829[0x1];
@@ -309,7 +316,8 @@ typedef struct PlayState {
     /* 0x882C */ u8 timeSeqState; // mm's envCtx.timeSeqState: TIMESEQ_*
     /* 0x882D */ char unk_882D[0x5];
     /* 0x8832 */ u8 sandstormState; // mm's envCtx.sandstormState
-    /* 0x8833 */ char unk_8833[0x9];
+    /* 0x8833 */ char unk_8833[0x8];
+    /* 0x883B */ u8 unk_883B; // FUN_004da8cc removes its actor while it is set
     /* 0x883C */ u8 unk_883C; // moves to unk_883D by 2 every 16 frames (FUN_00311348)
     /* 0x883D */ u8 unk_883D;
     /* 0x883E */ u8 unk_883E; // FUN_004da8f4 clears it before FUN_001736ac
@@ -525,9 +533,12 @@ typedef struct PlayState {
     /* 0x10FD6 */ s16 unk_10FD6; // a cutscene id (FUN_00503994)
     /* 0x10FD8 */ char unk_10FD8[0x14];
     /* 0x10FEC */ u16 sMa4CueId; // where MM3D keeps EnMa4's file-level sCueId
-    /* 0x10FEE */ char unk_10FEE[0x1A];
+    /* 0x10FEE */ char unk_10FEE[0x6];
+    /* 0x10FF4 */ u8 unk_10FF4; // whether FUN_004a6c20 turns its actor's collision off
+    /* 0x10FF5 */ char unk_10FF5[0x13];
     /* 0x11008 */ struct Unk60A214* unk_11008; // entries of 0x2594 bytes, FUN_0060a214 indexes it
-    /* 0x1100C */ char unk_1100C[0x4];
+    /* 0x1100C */ u8 unk_1100C;                // FUN_0060a234 clears it when it frees unk_11008
+    /* 0x1100D */ char unk_1100D[0x3];
     /* 0x11010 */ char unk_11010[0x4]; // the screen at 0x63A924 passes it to FUN_00198708 when it closes
 } PlayState;
 

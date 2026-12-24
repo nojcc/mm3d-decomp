@@ -1,5 +1,5 @@
 /* armcc 5.04 b82 matched TU. */
-/* The class at vtable 0x63B148 (include/grezzo/class_0063b148.h): slot 4. Slot 0 is not defined here, so this file
+/* The class at vtable 0x63B148 (include/z3Daudio.h): slot 4. Slot 0 is not defined here, so this file
  * does not emit the vtable. No assert string names the file, so the name is a placeholder (docs/grezzo_classes.md). No
  * zeldaret counterpart. */
 #include "grezzo/class_0063b148.h"

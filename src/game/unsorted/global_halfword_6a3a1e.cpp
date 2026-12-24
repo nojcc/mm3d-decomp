@@ -4,8 +4,6 @@
 
 extern "C" {
 
-extern s16 D_006A3A1E;
-
 void FUN_005e6638(void* arg0, s16 value) {
     D_006A3A1E = value;
 }

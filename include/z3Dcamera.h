@@ -33,8 +33,9 @@ typedef struct Camera {
     /* 0x050 */ Vec3f at;
     /* 0x05C */ Vec3f eye; // after collision
     /* 0x068 */ Vec3f up;
-    /* 0x074 */ Vec3f eyeNext; // before collision
-    /* 0x080 */ char unk_080[0x20];
+    /* 0x074 */ Vec3f eyeNext;     // before collision
+    /* 0x080 */ Vec3f quakeOffset; // mm's name; FUN_0061bb2c copies it
+    /* 0x08C */ char unk_08C[0x14];
     /* 0x0A0 */ struct PlayState* play;
     /* 0x0A4 */ struct Actor* focalActor; // what the camera follows, most often the player
     /* 0x0A8 */ PosRot focalActorPosRot;

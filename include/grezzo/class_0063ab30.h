@@ -46,8 +46,8 @@ struct Unk63AB30 {
 
     /* 0x04 */ void* unk_04;
     /* 0x08 */ UiWidget root;
-    /* 0x144 */ void* unk_144;
-    /* 0x148 */ s32 unk_148;
+    /* 0x144 */ struct Unk63AC50** unk_144; // the panes (include/grezzo/class_0063aa60.h)
+    /* 0x148 */ s32 unk_148;                // how many
     /* 0x14C */ Unk63AB30Part** parts;
     /* 0x150 */ s32 partCount;
     /* 0x154 */ Unk63AB30Entry** entries;

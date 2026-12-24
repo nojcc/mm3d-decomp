@@ -5,12 +5,14 @@
 #include "global.h"
 #include "grezzo/class_0063a0dc.h"
 #include "source_locations.h"
+#include "unk_17f1f4.h"
+#include <new>
 
 void FUN_00593178(MapScreen* self) {
     void* model = FUN_001df978(DAT_0072f7f0, 0x59C, LOC_MenuMapState_cpp_101);
 
     if (model != NULL) {
-        model = FUN_001d7194(model);
+        model = new (model) Unk1D7194();
     }
     self->model = model;
 }

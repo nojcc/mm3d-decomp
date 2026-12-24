@@ -192,6 +192,13 @@ typedef struct CutsceneEntry {
     /* 0xF */ u8 letterboxSize;
 } CutsceneEntry; // size = 0x10
 
+// The scene's cutscene count and list (mm's sSceneCutsceneCount and sSceneCutsceneList).
+typedef struct SceneCutsceneInfo {
+    /* 0x00 */ s16 count;
+    /* 0x02 */ s16 unk_02;
+    /* 0x04 */ CutsceneEntry* list;
+} SceneCutsceneInfo;
+
 // The global camera settings a cutscene entry's csCamId can name; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
 // include/z64cutscene.h, as far as it is used.
 #define CS_CAM_ID_GLOBAL_WARP_PAD_ENTRANCE -16
