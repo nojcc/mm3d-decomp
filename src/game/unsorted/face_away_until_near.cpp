@@ -2,14 +2,7 @@
 /* FUN_0030f338 (0x30F338): waits for the player to come within 120, turning to face away until then. Written from the
  * game's code. */
 #include "global.h"
-
-typedef void (*Unk30F384ActionFunc)(struct Unk30F384*, PlayState*);
-
-typedef struct Unk30F384 {
-    /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x14];
-    /* 0x20C */ Unk30F384ActionFunc actionFunc;
-} Unk30F384;
+#include "unk_30f384.h"
 
 extern "C" {
 

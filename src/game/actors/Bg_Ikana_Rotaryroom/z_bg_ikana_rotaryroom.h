@@ -5,6 +5,7 @@
 #define MM3D_Z_BG_IKANA_ROTARYROOM_H
 
 #include "global.h"
+#include "game/actors/En_Torch2/z_en_torch2.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -21,12 +22,6 @@ typedef struct {
     /* 0x00 */ Actor* unk_00;
     /* 0x04 */ char unk_04[0x30]; // mm's MtxF; MM3D's matrix is 3x4
 } BgIkanaRotaryroomStruct1;       // size = 0x34
-
-// The Elegy statue (EnTorch2) as far as the room reads it; mm's z_en_torch2.h, MM3D's offset.
-typedef struct EnTorch2 {
-    /* 0x000 */ char unk_000[0x250];
-    /* 0x250 */ u8 state;
-} EnTorch2;
 
 typedef struct BgIkanaRotaryroom {
     /* 0x000 */ DynaPolyActor dyna;

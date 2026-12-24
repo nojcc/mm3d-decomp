@@ -4,18 +4,7 @@
  * D_006A0158 as FUN_00229128 reads it (callers 0x23CF44 and 0x23ED9C). Written from the game's code: no zeldaret
  * counterpart. No assert string names the file, so the name is a placeholder. */
 #include "global.h"
-
-typedef struct Unk229128 {
-    /* 0x00 */ char unk_00[0x8];
-    /* 0x08 */ u8 unk_08;
-    /* 0x09 */ u8 unk_09;
-    /* 0x0C */ s32 unk_0C;
-    /* 0x10 */ s32 unk_10;
-    /* 0x14 */ s32 unk_14;
-    /* 0x18 */ f32 unk_18;
-    /* 0x1C */ char unk_1C[0x4];
-    /* 0x20 */ u8 unk_20;
-} Unk229128;
+#include "unk_229128.h"
 
 extern "C" {
 

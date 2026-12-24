@@ -24,19 +24,6 @@ typedef struct QuakeRequest {
     /* 0x1E */ s16 camId;
 } QuakeRequest; // size = 0x20
 
-typedef struct DistortionRequest {
-    /* 0x0 */ PlayState* play;
-    /* 0x4 */ s32 type;
-    /* 0x8 */ s16 timer;
-    /* 0xA */ s16 state;
-} DistortionRequest; // size = 0xC
-
-typedef enum DistortionState {
-    /* 0 */ DISTORTION_INACTIVE,
-    /* 1 */ DISTORTION_ACTIVE,
-    /* 2 */ DISTORTION_SETUP
-} DistortionState;
-
 // The camera shake a request gives (mm's ShakeInfo); the callbacks only pass it on.
 typedef struct ShakeInfo ShakeInfo;
 

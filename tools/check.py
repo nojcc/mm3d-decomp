@@ -13,6 +13,9 @@ Checks, in order:
   format-py     ruff format (ruff.toml)
   lint-py       ruff check
   lint-sh       shellcheck on the shell scripts and git hooks
+  types         tools/checks/duplicate_types.py: no new type defined twice, global declared with two types or
+                field reached by a fixed byte offset, and config/duplicate_types.csv, the cases there already
+                are, did not grow since $DIFF_BASE (below)
   tests         the pytest suite
   game-data     the leak guard (tools/checks/ci_no_game_data.sh) on the changes since
                 $DIFF_BASE, by default the upstream branch or origin/main
@@ -141,6 +144,11 @@ def lint_sh(fix):
     files = tracked("*.sh", ".githooks/*")
     run([sc, *files])
     return "%d files" % len(files)
+
+
+def types(fix):
+    cmd = [sys.executable, "tools/checks/duplicate_types.py", "--base", diff_base()]
+    return run(cmd + (["--write"] if fix else [])).splitlines()[-1]
 
 
 def tests(fix):
@@ -274,6 +282,7 @@ CHECKS = [
     ("format-py", format_py, True),
     ("lint-py", lint_py, True),
     ("lint-sh", lint_sh, True),
+    ("types", types, True),
     ("tests", tests, False),
     ("game-data", game_data, False),
     ("report", report, False),

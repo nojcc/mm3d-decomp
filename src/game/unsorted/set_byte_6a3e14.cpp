@@ -3,14 +3,14 @@
  * the game's code. */
 #include "global.h"
 #include "sdk/applet.h"
+#include "unk_6a3e14.h"
 
 extern "C" {
 
-extern u8 D_006A3E14;
 void FUN_0012fe90(void); // 0x12FE90
 
 void FUN_0013f39c(s32 value) {
-    D_006A3E14 = 1;
+    D_006A3E14.unk_00 = 1;
     if (value != 0) {
         FUN_0012fe90();
     }

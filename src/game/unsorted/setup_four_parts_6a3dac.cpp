@@ -12,7 +12,6 @@ typedef struct Unk128564 {
 
 extern "C" {
 
-extern Unk128564* D_006A3DAC;
 void FUN_00136624(u32* out);   // 0x136624
 void FUN_0013653c(char* self); // 0x13653C
 void FUN_0012833c(char* p);    // 0x12833C

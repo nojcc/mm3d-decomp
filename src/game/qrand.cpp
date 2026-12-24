@@ -9,8 +9,6 @@ extern "C" {
 #define RAND_MULTIPLIER 1664525
 #define RAND_INCREMENT 1013904223
 
-extern u32 D_00656B9C; // mm's sRandInt
-
 u32 Rand_Next(void) {
     D_00656B9C = (D_00656B9C * RAND_MULTIPLIER) + RAND_INCREMENT;
 

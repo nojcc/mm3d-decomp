@@ -192,6 +192,19 @@ typedef struct CutsceneEntry {
     /* 0xF */ u8 letterboxSize;
 } CutsceneEntry; // size = 0x10
 
+// The cutscene that is playing; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, src/code/z_eventmgr.c.
+typedef struct CutsceneManager {
+    /* 0x00 */ s16 csId;
+    /* 0x02 */ s16 length;
+    /* 0x04 */ s16 endCsId;
+    /* 0x06 */ s16 subCamId;
+    /* 0x08 */ struct Actor* targetActor;
+    /* 0x0C */ s32 startMethod;
+    /* 0x10 */ struct PlayState* play;
+    /* 0x14 */ s16 retCamId;
+    /* 0x16 */ s16 isCameraStored;
+} CutsceneManager; // size = 0x18
+
 // The scene's cutscene count and list (mm's sSceneCutsceneCount and sSceneCutsceneList).
 typedef struct SceneCutsceneInfo {
     /* 0x00 */ s16 count;

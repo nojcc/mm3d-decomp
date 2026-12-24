@@ -4,6 +4,7 @@
 #define MM3D_Z_EN_ENCOUNT4_H
 
 #include "global.h"
+#include "game/actors/En_Bsb/z_en_bsb.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -16,11 +17,6 @@ extern "C" {
 #define ENCOUNT4_SWITCH_FLAG_NONE 0x7F
 
 #define ENSKB_PARAM_0 0 // mm's EnSkb params, from ovl_En_Skb/z_en_skb.h
-
-// The captain Keeta (mm's ovl_En_Bsb), as far as func_809C42A8 reads it.
-typedef struct EnBsb {
-    /* 0x000 */ Actor actor;
-} EnBsb;
 
 struct EnEncount4;
 

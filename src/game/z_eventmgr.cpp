@@ -10,20 +10,6 @@
 
 extern "C" {
 
-typedef struct CutsceneManager {
-    /* 0x00 */ s16 csId;
-    /* 0x02 */ s16 length;
-    /* 0x04 */ s16 endCsId;
-    /* 0x06 */ s16 subCamId;
-    /* 0x08 */ Actor* targetActor;
-    /* 0x0C */ s32 startMethod;
-    /* 0x10 */ PlayState* play;
-    /* 0x14 */ s16 retCamId;
-    /* 0x16 */ s16 isCameraStored;
-} CutsceneManager; // size = 0x18
-
-extern CutsceneManager sCutsceneMgr; // 0x00687C14
-
 s32 func_800F22C4(s16 csId, Actor* actor) {
     f32 dist;
     s16 screenPosX;

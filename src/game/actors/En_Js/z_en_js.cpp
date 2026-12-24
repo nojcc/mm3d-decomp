@@ -11,10 +11,11 @@
  * where mm sets msgLength 0 and respawnFlag -2. func_8096933C and func_80969494 are static: MM3D inlines them.
  */
 #include "game/actors/En_Js/z_en_js.h"
+#include "grezzo/class_0063a0dc.h"
 
 // The masks screen (gUiScreens[UI_SCREEN_10]), as far as func_80969898 writes it.
-struct UiScreenMasks {
-    /* 0x000 */ char unk_000[0x263];
+struct UiScreenMasks : Unk63A0DC {
+    /* 0x01E */ char unk_01E[0x245];
     /* 0x263 */ u8 unk_263; // set before the Moon's children change to the screen
 };
 

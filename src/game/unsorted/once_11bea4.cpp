@@ -5,7 +5,6 @@
 
 extern "C" {
 
-extern u8 D_006A4048;
 extern char D_007B2E14;
 void FUN_0011bea4(void* self, u32 a, u32 b); // 0x11BEA4
 

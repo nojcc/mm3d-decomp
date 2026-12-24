@@ -21,10 +21,6 @@ typedef struct EffectSpark {
     /* 0x000 */ u32 unk_000[0x54C / 4];
 } EffectSpark; // size = 0x54C
 
-typedef struct EffectBlure {
-    /* 0x000 */ u32 unk_000[0x288 / 4];
-} EffectBlure; // size = 0x288
-
 typedef struct EffectShieldParticle {
     /* 0x000 */ u32 unk_000[0x1DC / 4];
 } EffectShieldParticle; // size = 0x1DC

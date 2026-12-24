@@ -46,6 +46,13 @@ typedef struct DmAh {
 
 #define ACTOR_DM_AN 0x22D // MM3D's id (DmAh_Init's search)
 
+typedef enum {
+    /* -1 */ DMAH_ANIM_NONE = -1,
+    /*  0 */ DMAH_ANIM_0,
+    /*  1 */ DMAH_ANIM_1,
+    /*  2 */ DMAH_ANIM_MAX
+} DmAhAnimation;
+
 extern AnimationInfoS sDmAhAnimationInfo[];      // 0x00686C70, mm's sAnimationInfo; not from C yet
 extern AnimationInfoS sDmAhCsAnimationInfo[];    // 0x00668CC4, the table FUN_0051a74c passes
 extern AnimationInfoS sDmAhEarlyAnimationInfo[]; // 0x00668C70, the table FUN_0051a588 passes

@@ -9,13 +9,6 @@
 
 extern "C" {
 
-typedef enum {
-    /* -1 */ DMAH_ANIM_NONE = -1,
-    /*  0 */ DMAH_ANIM_0,
-    /*  1 */ DMAH_ANIM_1,
-    /*  2 */ DMAH_ANIM_MAX
-} DmAhAnimation;
-
 static s32 DmAh_ChangeAnim(DmAh* self, s32 animIndex) {
     s32 didAnimChange = false;
 

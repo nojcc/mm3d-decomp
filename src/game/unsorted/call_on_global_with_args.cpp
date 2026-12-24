@@ -6,6 +6,7 @@
  * FUN_00108328 on D_007B2D30 with the word at +8 of D_0062BCA4. Written from the game's code. */
 #include "global.h"
 #include "sdk/sound.h"
+#include "unk_7b1558.h"
 
 typedef struct Unk105AFCGlobal {
     /* 0x0 */ char unk_0[0x8];
@@ -14,7 +15,6 @@ typedef struct Unk105AFCGlobal {
 
 extern "C" {
 
-extern char D_007B1558;
 void FUN_0011f3ec(void* self, u32 a, u32 b); // 0x11F3EC
 
 void FUN_00111078(u32 a, u32 b) {

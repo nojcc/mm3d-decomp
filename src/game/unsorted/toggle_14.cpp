@@ -2,14 +2,7 @@
  * FUN_0015aa4c (0x15AA4C) returns the current one of its two buffers at +4 plus an offset; its class has no header
  * (0x1419EC calls both). Written from the game's code: no zeldaret counterpart. */
 #include "global.h"
-
-typedef struct Unk156AB0 {
-    /* 0x00 */ char unk_00[0x4];
-    /* 0x04 */ u8* unk_04[2];
-    /* 0x0C */ char unk_0C[0x8];
-    /* 0x14 */ s32 unk_14; // 0 or 1
-    /* 0x18 */ u8 unk_18;
-} Unk156AB0;
+#include "unk_156ab0.h"
 
 extern "C" {
 

@@ -31,7 +31,9 @@ typedef struct BgHakuginSwitch {
     /* 0x276 */ s8 unk_1BE;
     /* 0x277 */ s8 unk_1BF;
     /* 0x278 */ s8 unk_1C0;
-} BgHakuginSwitch; // size = 0x27C (at least)
+    /* 0x279 */ char unk_279[0xB];
+    /* 0x284 */ void* model; // MM3D's
+} BgHakuginSwitch;           // size = 0x288
 
 typedef struct {
     /* 0x00 */ f32 unk_0;

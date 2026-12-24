@@ -1,18 +1,7 @@
 /* armcc 5.04 b82 matched TU. */
 /* FUN_0037837c (0x37837C): sways for its timer, then plays the second animation. Written from the game's code. */
 #include "global.h"
-
-typedef void (*Unk37837CFunc)(Unk37837C* self, PlayState* play);
-
-struct Unk37837C {
-    /* 0x0000 */ Actor actor;
-    /* 0x01F8 */ char unk_01F8[0x11E8];
-    /* 0x13E0 */ SkelAnime* skelAnime;
-    /* 0x13E4 */ char unk_13E4[0x16];
-    /* 0x13FA */ s16 timer;
-    /* 0x13FC */ char unk_13FC[0x28];
-    /* 0x1424 */ Unk37837CFunc actionFunc;
-}; // size = 0x1428
+#include "unk_37837c.h"
 
 extern "C" {
 

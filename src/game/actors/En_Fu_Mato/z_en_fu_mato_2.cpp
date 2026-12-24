@@ -31,7 +31,7 @@ void func_80ACE51C(EnFuMato* self, PlayState* play) {
     self->dyna.actor.shape.rot.y = Math_Vec3f_Yaw(&self->dyna.actor.world.pos, &self->dyna.actor.parent->world.pos);
     Actor_MoveWithGravity(&self->dyna.actor);
 
-    if (fu->unk_106E != 0) {
+    if (fu->unk_54A != 0) {
         func_80ACE4B4(self);
     }
 }

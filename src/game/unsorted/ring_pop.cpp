@@ -17,8 +17,6 @@ struct Unk16B5AC {
 
 extern "C" {
 
-extern OsCriticalSection D_007B377C;
-
 s32 FUN_0016b574(Unk16B5AC* self, s32* count) {
     if (self == NULL) {
         return false;

@@ -320,7 +320,15 @@ extern void* D_006A3A84;                       // 0x006A3A84 (FUN_005e29d8)
 extern char D_007C1754;                        // 0x007C1754 (FUN_0017aeac)
 extern u8 D_006A0140;                          // 0x006A0140: a letterbox size (FUN_00619704)
 extern SceneCutsceneInfo sSceneCutsceneInfo;   // 0x00687B8C
+extern CutsceneManager sCutsceneMgr;           // 0x00687C14
 extern CutsceneEntry sGlobalCutsceneEntries[]; // 0x00687B94: the entries of ids 120 and up
+extern u32 D_00656760;                         // 0x00656760: the event of a color conversion's end (FUN_001512fc)
+extern u32 D_00656B9C;                         // 0x00656B9C: mm's sRandInt (src/game/qrand.cpp)
+extern struct Unk128564* D_006A3DAC;           // 0x006A3DAC (FUN_00128564)
+extern void* D_006A3F08;                       // 0x006A3F08 (FUN_005c6e80)
+extern s8 D_006A4048;                          // 0x006A4048: set once FUN_0010827c has run
+extern struct Unk136624* D_006A44E4;           // 0x006A44E4 (FUN_00136624)
+extern OsCriticalSection D_007B377C;           // 0x007B377C: a ring's lock (FUN_0016b5ac)
 
 #ifdef __cplusplus
 }

@@ -343,6 +343,7 @@ tools/docker-build.sh python3 tools/check.py --fix --quick  # format C and Pytho
 | Check | What it does |
 |---|---|
 | `format-c`, `format-py`, `lint-py`, `lint-sh` | clang-format, ruff and shellcheck ([`docs/STYLE.md`](./docs/STYLE.md#formatting)) |
+| `types` | each type is defined once, each global has one type, and no new field is reached by a byte offset ([`docs/STYLE.md`](./docs/STYLE.md#headers-include)); the cases there already are, in `config/duplicate_types.csv`, may only get fewer |
 | `tests` | the pytest suite |
 | `game-data` | the leak guard: no game data, compiler, build output or binary file in your changes |
 | `report` | the report's headline agrees with its detail; the function table covers `.text` |

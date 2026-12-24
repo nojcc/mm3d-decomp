@@ -13,7 +13,7 @@ static void func_80ACE508(EnFuMato* self) {
 void func_80ACE4C8(EnFuMato* self, PlayState* play) {
     EnFu* fu = (EnFu*)self->dyna.actor.parent;
 
-    if ((fu->unk_106E == 0) && (fu->unk_1066 == 0)) {
+    if ((fu->unk_54A == 0) && (fu->unk_542 == 0)) {
         func_80ACE508(self);
     }
 }

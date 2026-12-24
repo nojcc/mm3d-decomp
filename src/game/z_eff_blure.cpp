@@ -9,18 +9,6 @@
 
 extern "C" {
 
-typedef struct EffectBlureElement {
-    /* 0x00 */ s32 state;
-    /* 0x04 */ s32 timer;
-    /* 0x08 */ char unk_08[0x1C];
-} EffectBlureElement; // size = 0x24
-
-typedef struct EffectBlure {
-    /* 0x000 */ EffectBlureElement elements[16];
-    /* 0x240 */ char unk_240[0x20];
-    /* 0x260 */ u8 numElements;
-} EffectBlure;
-
 void FUN_0045189c(void* thisx) {
     EffectBlure* self = (EffectBlure*)thisx;
     s32 numElements;

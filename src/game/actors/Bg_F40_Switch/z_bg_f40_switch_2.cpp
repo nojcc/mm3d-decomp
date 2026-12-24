@@ -1,17 +1,7 @@
 /* armcc 5.04 b82 matched TU. */
 /* FUN_00473530 (0x473530): mm's BgF40Switch_Init by the actor's profile: sets up its scale, collision and two models.
  * Written from the game's code. */
-#include "global.h"
-
-typedef void (*BgF40SwitchActionFunc)(struct BgF40Switch* self, PlayState* play);
-
-typedef struct BgF40Switch {
-    /* 0x000 */ DynaPolyActor dyna;
-    /* 0x20C */ void* model1;
-    /* 0x210 */ void* model2;
-    /* 0x214 */ char unk_214[0x8];
-    /* 0x21C */ BgF40SwitchActionFunc actionFunc;
-} BgF40Switch;
+#include "game/actors/Bg_F40_Switch/z_bg_f40_switch.h"
 
 extern "C" {
 

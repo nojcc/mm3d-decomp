@@ -41,8 +41,12 @@ tools/docker-build.sh python3 tools/check.py   # everything, including the build
 - [ ] C under `#ifdef NON_MATCHING` says what still differs, and does what the original does.
 - [ ] A file-and-line argument is a `LOC_` symbol from `include/source_locations.h`, not a string
       literal.
-- [ ] No data defined in C (strings, tables, statics): the build does not place data yet, so it
-      must be `extern`, with its address in `symbols/data.csv`.
+- [ ] Data a file defines (tables, statics, its own globals) has each object's address in
+      `symbols/data.csv` with the file as its `unit`: the build places it there and compares it with the
+      game ([`docs/build_pipeline.md`](./docs/build_pipeline.md#data-units)). A global no C file defines
+      yet is `extern`, with its address there too.
+- [ ] `config/duplicate_types.csv` has no new entry and no larger count: each type is defined once,
+      each global has one type, and fields are reached by name.
 
 ## 3. Code from other projects
 

@@ -1,6 +1,7 @@
 /* armcc 5.04 b82 matched TU. */
 /* Loads one word from a global. No assert string names the file. */
 #include "global.h"
+#include "unk_6a41c4.h"
 
 extern "C" {
 
@@ -10,7 +11,6 @@ extern char D_0068FAFC;
 extern char D_006A3DF8;
 extern char D_006A403C;
 extern char D_006A404C;
-extern char D_006A41C4;
 extern char D_006B0818;
 extern char D_007C2754;
 
@@ -31,7 +31,7 @@ uint32_t FUN_00123750(void) {
 }
 
 uint32_t FUN_00132b0c(void) {
-    return *(uint32_t*)(&D_006A41C4 + 4);
+    return D_006A41C4.unk_4;
 }
 
 uint32_t FUN_0013f458(void) {

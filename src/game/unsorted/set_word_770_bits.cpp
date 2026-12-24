@@ -10,7 +10,6 @@ typedef struct Unk136624 {
 
 extern "C" {
 
-extern Unk136624* D_006A44E4;
 void FUN_00146e3c(u32 value); // 0x146E3C
 
 void FUN_00136624(u32* out) {

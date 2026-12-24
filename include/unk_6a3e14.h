@@ -12,13 +12,15 @@ typedef struct Unk6A3E14Node {
     /* 0x10 */ s32 unk_10; // the list is in order of this
 } Unk6A3E14Node;
 
+typedef void (*Unk6A3E14Func)(void* arg);
+
 typedef struct Unk6A3E14 {
-    /* 0x00 */ u8 unk_00;
+    /* 0x00 */ s8 unk_00;
     /* 0x01 */ char unk_01[0x3];
     /* 0x04 */ Unk6A3E14Node* head;
     /* 0x08 */ Unk6A3E14Node* tail;
-    /* 0x0C */ void* funcs[16];
-    /* 0x4C */ u32 args[16];
+    /* 0x0C */ Unk6A3E14Func funcs[16];
+    /* 0x4C */ void* args[16];
 } Unk6A3E14;
 
 #ifdef __cplusplus

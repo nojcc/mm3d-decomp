@@ -3,13 +3,7 @@
  * Written from the game's code. */
 #include "global.h"
 
-typedef struct CutsceneManager {
-    /* 0x00 */ s16 csId;
-} CutsceneManager;
-
 extern "C" {
-
-extern CutsceneManager sCutsceneMgr;
 
 s32 FUN_001bfde4(void) {
     s16 csId = sCutsceneMgr.csId;

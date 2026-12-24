@@ -136,6 +136,32 @@ typedef struct {
     /* 0x2C */ u8 type;
 } EffectSsFhgFlashInitParams; // size = 0x30
 
+typedef struct EffectSsEnIceInitParams {
+    /* 0x00 */ struct Actor* actor;
+    /* 0x04 */ Vec3f pos;
+    /* 0x10 */ f32 scale;
+    /* 0x14 */ Vec3f velocity;
+    /* 0x20 */ Vec3f accel;
+    /* 0x2C */ Color_RGBA8 primColor;
+    /* 0x30 */ Color_RGBA8 envColor;
+    /* 0x34 */ s32 life;
+    /* 0x38 */ s16 type;
+} EffectSsEnIceInitParams; // size = 0x3C
+
+// The trail effect; mm's EffectBlure, with MM3D's sizes (sEffectInfoTable) and the fields its functions read.
+typedef struct EffectBlureElement {
+    /* 0x00 */ s32 state;
+    /* 0x04 */ s32 timer;
+    /* 0x08 */ char unk_08[0x1C];
+} EffectBlureElement; // size = 0x24
+
+typedef struct EffectBlure {
+    /* 0x000 */ EffectBlureElement elements[16];
+    /* 0x240 */ char unk_240[0x20];
+    /* 0x260 */ u8 numElements;
+    /* 0x261 */ char unk_261[0x27];
+} EffectBlure; // size = 0x288
+
 typedef struct {
     /* 0x00 */ Vec3f pos;
     /* 0x0C */ f32 yPosOffset;

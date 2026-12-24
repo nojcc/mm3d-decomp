@@ -329,18 +329,6 @@ void EffectSsDeadDd_Spawn(PlayState* play, Vec3f* pos, Vec3f* velocity, Vec3f* a
 #ifdef NON_MATCHING
 #define NA_SE_PL_FREEZE_S 0x1000075
 
-typedef struct EffectSsEnIceInitParams {
-    /* 0x00 */ Actor* actor;
-    /* 0x04 */ Vec3f pos;
-    /* 0x10 */ f32 scale;
-    /* 0x14 */ Vec3f velocity;
-    /* 0x20 */ Vec3f accel;
-    /* 0x2C */ Color_RGBA8 primColor;
-    /* 0x30 */ Color_RGBA8 envColor;
-    /* 0x34 */ s32 life;
-    /* 0x38 */ s16 type;
-} EffectSsEnIceInitParams;
-
 extern Color_RGBA8 sEnIceFlyingColors[2]; // 0x0066AC08, prim { 150, 150, 150, 250 } then env
 
 void func_800B2B44(PlayState* play, Actor* actor, Vec3f* pos, f32 scale) {

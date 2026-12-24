@@ -8,12 +8,7 @@
  * FUN_005f3288 (0x5F3288): plays the animation at +0x178 on the player at +0x170, unless it is that one already.
  * Written from the game's code. */
 #include "global.h"
-
-// A player and the animations it plays.
-typedef struct Unk5F5204Anims {
-    /* 0x0 */ UiAnimPlayer* player;
-    /* 0x4 */ void* anims[1]; // as many as the layout has
-} Unk5F5204Anims;
+#include "unk_5f325c.h"
 
 typedef struct Unk5F5204 {
     /* 0x000 */ char unk_000[0x198];
@@ -24,11 +19,6 @@ typedef struct Unk5F7EAC {
     /* 0x000 */ char unk_000[0x224];
     /* 0x224 */ Unk5F5204Anims unk_224;
 } Unk5F7EAC;
-
-typedef struct Unk5F325C {
-    /* 0x000 */ char unk_000[0x170];
-    /* 0x170 */ Unk5F5204Anims unk_170;
-} Unk5F325C;
 
 extern "C" {
 

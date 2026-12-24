@@ -11,20 +11,6 @@
 
 extern "C" {
 
-typedef struct CutsceneManager {
-    /* 0x00 */ s16 csId;
-    /* 0x02 */ s16 length;
-    /* 0x04 */ s16 endCsId;
-    /* 0x06 */ s16 subCamId;
-    /* 0x08 */ Actor* targetActor;
-    /* 0x0C */ s32 startMethod;
-    /* 0x10 */ PlayState* play;
-    /* 0x14 */ s16 retCamId;
-    /* 0x16 */ s16 isCameraStored;
-} CutsceneManager;
-
-extern CutsceneManager sCutsceneMgr;
-
 #ifdef NON_MATCHING
 // 19 off, one short. The id test compares with -1 where the game tests the sign, and a scene entry is
 // loaded from sSceneCutsceneInfo where the game subtracts 0x88 from the manager.

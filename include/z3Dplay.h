@@ -482,7 +482,9 @@ typedef struct PlayState {
     /* 0xCEC4 */ char unk_CEC4[0x17C];
     /* 0xD040 */ struct Actor*
         sFirstHitBgIkanaDharma; // where MM3D keeps BgIkanaDharma's file-level static of that name
-    /* 0xD044 */ char unk_D044[0x828];
+    /* 0xD044 */ char unk_D044[0x3B0];
+    /* 0xD3F4 */ Vec3f unk_D3F4[11][8]; // sound positions, which FUN_004dd4bc stops
+    /* 0xD814 */ char unk_D814[0x58];
     /* 0xD86C */ s32 unk_D86C;                         // a count FUN_00403c48 lowers when its actor goes
     /* 0xD870 */ struct EnKnight* sIgosInstance;       // where MM3D keeps Boss06's file-level sIgosInstance
     /* 0xD874 */ struct EnKnight* sThinKnightInstance; // where MM3D keeps Boss06's file-level sThinKnightInstance

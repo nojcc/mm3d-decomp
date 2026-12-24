@@ -3,13 +3,7 @@
  * FUN_005a1a54 (0x5A1A54): sets the scale of the node at +0xC when it changes, with its dirty and zero bits. Written
  * from the game's code. */
 #include "global.h"
-
-struct XformNode {
-    /* 0x00 */ Vec3f scale;
-    /* 0x0C */ char unk_0C[0x3C];
-    /* 0x48 */ u32 dirtyFlags;
-    /* 0x4C */ u32 zeroFlags;
-}; // size = 0x50
+#include "grezzo/xform_node.h"
 
 struct Unk5A1674Part {
     /* 0x00 */ char unk_00[0x44];

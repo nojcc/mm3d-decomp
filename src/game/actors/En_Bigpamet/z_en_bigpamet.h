@@ -37,7 +37,7 @@ typedef struct EnBigpamet {
     /* 0xCD2 */ s16 unk_2A2;
     /* 0xCD4 */ f32 unk_CD4; // mm's unk_2A4
     /* 0xCD8 */ f32 unk_CD8; // mm's unk_2A8
-    /* 0xCDC */ char unk_CDC[0x4];
+    /* 0xCDC */ f32 unk_2AC; // mm's name, after its offset there
     /* 0xCE0 */ ColliderCylinder collider;
     /* 0xD38 */ EnBigpametUnkStruct unk_D38[10]; // mm's unk_308
 } EnBigpamet;
@@ -63,10 +63,20 @@ void func_80A28D0C(EnBigpamet* self, PlayState* play);                          
 void func_80A28DC0(EnBigpamet* self, PlayState* play);                                // 0x37F4E8
 void func_80A28EE8(EnBigpamet* self, PlayState* play);                                // 0x550748
 
-#define GEKKO_INIT_SNAPPER 2 // mm's EnPametfrog state, which the snapper writes to its parent's params
-#define GEKKO_ON_SNAPPER 3
-#define GEKKO_RETURN_TO_SNAPPER 7
-#define GEKKO_JUMP_ON_SNAPPER 8
+// mm's EnPametfrog states: the snapper writes them to its parent's params.
+typedef enum EnPametfrogParam {
+    /* 0 */ GEKKO_PRE_SNAPPER,
+    /* 1 */ GEKKO_GET_SNAPPER,
+    /* 2 */ GEKKO_INIT_SNAPPER,
+    /* 3 */ GEKKO_ON_SNAPPER,
+    /* 4 */ GEKKO_REAR_ON_SNAPPER,
+    /* 5 */ GEKKO_CUTSCENE,
+    /* 6 */ GEKKO_FALL_OFF_SNAPPER,
+    /* 7 */ GEKKO_RETURN_TO_SNAPPER,
+    /* 8 */ GEKKO_JUMP_ON_SNAPPER,
+    /* 9 */ GEKKO_DEFEAT
+} EnPametfrogParam;
+
 void FUN_00273440(EnBigpamet* self, PlayState* play); // 0x273440
 
 #ifdef __cplusplus

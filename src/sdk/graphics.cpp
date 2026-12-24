@@ -4,7 +4,6 @@
 #include "global.h"
 #include "grezzo/os_scoped_lock.h"
 #include "unk_6a3e14.h"
-#include "unk_7b2700.h"
 
 extern "C" {
 extern OsCriticalSection D_007B28B0;
@@ -55,16 +54,16 @@ void FUN_001542a4(Unk6A3E14Node* node) {
 void FUN_00148a14(void) {
     s64 start = 0;
 
-    if (D_007B2700.unk_178 != 0) {
+    if (gNngxState.unk_178 != 0) {
         start = svcGetSystemTick();
     }
     for (;;) {
-        if (!D_007B2700.unk_011) {
+        if (!gNngxState.unk_011) {
             return;
         }
-        if (D_007B2700.unk_178 != 0 && D_007B2700.unk_178 < svcGetSystemTick() - start) {
-            if (D_007B2700.unk_170 != NULL) {
-                D_007B2700.unk_170();
+        if (gNngxState.unk_178 != 0 && gNngxState.unk_178 < svcGetSystemTick() - start) {
+            if (gNngxState.unk_170 != NULL) {
+                gNngxState.unk_170();
             }
             return;
         }

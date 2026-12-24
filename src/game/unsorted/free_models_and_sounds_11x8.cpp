@@ -10,11 +10,6 @@ struct Unk4DD4BC { /* 0x000 */
     ColliderCylinder collider;
     ColliderCylinder collider2;
 };
-struct Unk4DD4BCPlay {
-    char p[0xD3F4];
-    Vec3f pos[11][8];
-};
-
 extern "C" {
 
 void FUN_004dd4bc(Unk4DD4BC* self, PlayState* play) {
@@ -26,7 +21,7 @@ void FUN_004dd4bc(Unk4DD4BC* self, PlayState* play) {
     for (i = 0; i < 11; i++) {
         for (j = 0; j < 8; j++) {
             FUN_004d196c(&self->actor, &self->models[i][j], NULL);
-            AudioSfx_StopByPos(&((Unk4DD4BCPlay*)play)->pos[i][j]);
+            AudioSfx_StopByPos(&play->unk_D3F4[i][j]);
         }
     }
 }

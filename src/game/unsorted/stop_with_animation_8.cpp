@@ -1,19 +1,7 @@
 /* armcc 5.04 b82 matched TU. */
 /* FUN_00380d54 (0x380D54): stops for a random time with its animation 8 and a sound. Written from the game's code. */
 #include "global.h"
-
-struct Unk281C84;
-typedef void (*Unk281C84Func)(Unk281C84* self, PlayState* play);
-
-struct Unk281C84 {
-    /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x1A];
-    /* 0x212 */ s16 timer;
-    /* 0x214 */ char unk_214[0xC];
-    /* 0x220 */ Unk281C84Func actionFunc;
-    /* 0x224 */ char unk_224[0x5FC];
-    /* 0x820 */ SkelAnime skelAnime;
-}; // size = 0x8AC
+#include "unk_281c84.h"
 
 extern "C" {
 

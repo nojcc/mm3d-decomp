@@ -5,8 +5,6 @@
 
 extern "C" {
 
-extern void* D_006A3F08;
-
 void* FUN_005c6e80(void) {
     if (D_006A3F08 == NULL) {
         FUN_001622ec();

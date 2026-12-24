@@ -2,11 +2,7 @@
 /* FUN_001419ec (0x1419EC): flips the buffer of its second argument, then stores its word at +0xC, its current buffer
  * twice and the object itself in its first argument's four words. Written from the game's code. */
 #include "global.h"
-
-typedef struct Unk156AB0 {
-    /* 0x0 */ char unk_0[0xC];
-    /* 0xC */ u32 unk_C;
-} Unk156AB0;
+#include "unk_156ab0.h"
 
 typedef struct Unk1419EC {
     /* 0x0 */ u32 unk_0;
@@ -25,7 +21,7 @@ void FUN_001419ec(Unk1419EC* self, Unk156AB0* buf) {
 
     FUN_00156ab0(buf);
     p = FUN_0015aa4c(buf, 0);
-    self->unk_0 = buf->unk_C;
+    self->unk_0 = buf->unk_0C;
     self->unk_4 = p;
     self->unk_8 = p;
     self->unk_C = buf;

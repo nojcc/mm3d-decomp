@@ -4,15 +4,9 @@
  * Graph_RunBoundCmdlist). Written from the game's code: no zeldaret counterpart. No assert string names the file, so
  * the name is a placeholder. */
 #include "global.h"
-
-typedef struct Unk6A41C4 {
-    /* 0x0 */ s8 unk_0;
-    /* 0x4 */ u32 unk_4;
-} Unk6A41C4;
+#include "unk_6a41c4.h"
 
 extern "C" {
-
-extern Unk6A41C4 D_006A41C4;
 
 void FUN_00132b1c(u32 value) {
     D_006A41C4.unk_4 = value;

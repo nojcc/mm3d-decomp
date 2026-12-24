@@ -6,7 +6,7 @@
 
 static inline void ClearEvent(Unk6A3E14* self, s32 event) {
     self->funcs[event] = NULL;
-    self->args[event] = 0;
+    self->args[event] = NULL;
 }
 
 extern "C" {

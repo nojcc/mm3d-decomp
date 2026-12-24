@@ -1159,8 +1159,8 @@ void FUN_00268d40(void); // 0x268D40
 void FUN_002d0a50(void); // 0x2D0A50
 struct Unk4D28F0;
 void FUN_004d28f0(struct Unk4D28F0* self, struct PlayState* play); // 0x4D28F0
-struct Unk334D28;
-void FUN_002f77e4(struct Unk334D28* self, struct PlayState* play);
+struct EnKnight;
+void FUN_002f77e4(struct EnKnight* self, struct PlayState* play);
 struct Unk37837C;
 void FUN_0037837c(struct Unk37837C* self, struct PlayState* play);
 void FUN_00411e94(struct Unk37837C* self, struct PlayState* play);

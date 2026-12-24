@@ -34,9 +34,7 @@ static inline void EnKnight_SetupHeavyAttack(EnKnight* self) {
     self->actionFunc = FUN_002a3b70;
 }
 
-void FUN_002f77e4(struct Unk334D28* thisx, PlayState* play) {
-    EnKnight* self = (EnKnight*)thisx;
-
+void FUN_002f77e4(EnKnight* self, PlayState* play) {
     FUN_004cfab0(&self->skelAnime);
     Math_ApproachS(&self->actor.world.rot.y, self->yawToPlayer, 2, 0x500);
     if (self->timers[0] == 0) {

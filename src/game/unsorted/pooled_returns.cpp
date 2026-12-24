@@ -1,6 +1,7 @@
 /* armcc 5.04 b82 matched TU. */
 /* Returns a pooled constant or an address. No assert string names the file. */
 #include "global.h"
+#include "unk_pointer_holders.h"
 
 extern "C" {
 
@@ -8,12 +9,7 @@ extern char D_0061FBEC;
 extern char D_0061FC0C;
 extern char D_0063DD2C;
 extern char D_00656738;
-extern char D_00656760;
-extern char D_006A4088;
-extern char D_006A40A0;
-extern char D_006A40B8;
 extern char D_006B082C;
-extern char D_006B0914;
 extern char D_0072B000;
 extern UiOwner D_0072F444;
 extern char D_0072F7E0;
@@ -59,7 +55,7 @@ char* FUN_0014f0a8(void) {
     return &D_0072F8C4;
 }
 
-char* FUN_001514b8(void) {
+u32* FUN_001514b8(void) {
     return &D_00656760;
 }
 
@@ -139,19 +135,19 @@ char* FUN_0060ad1c(void) {
     return &D_0063DD2C;
 }
 
-char* FUN_0060bb38(void) {
+u32* FUN_0060bb38(void) {
     return &D_006A4088;
 }
 
-char* FUN_0060bb5c(void) {
+Unk006A40B8* FUN_0060bb5c(void) {
     return &D_006A40B8;
 }
 
-char* FUN_0060bbec(void) {
+Unk006A40A0* FUN_0060bbec(void) {
     return &D_006A40A0;
 }
 
-char* FUN_0060eddc(void) {
+Unk006B0914* FUN_0060eddc(void) {
     return &D_006B0914;
 }
 }

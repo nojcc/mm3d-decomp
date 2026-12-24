@@ -7,7 +7,9 @@
 // nn::gx's command list (docs/frame.md), OoT3D's layout: a buffer of PICA commands and the
 // requests the frame end hands the GSP in order.
 typedef struct {
-    /* 0x00 */ uint32_t type;    // the GSP GX command it becomes (docs/frame.md "Requests"), in the low byte
+    /* 0x00 */ uint8_t type;   // the GSP GX command it becomes (docs/frame.md "Requests")
+    /* 0x01 */ uint8_t unk_01; // FUN_0012947c sets it
+    /* 0x02 */ char unk_02[0x2];
     /* 0x04 */ uint32_t args[6]; // nngx's encoding of its parameters, not the GSP command's
 } GxRequest;                     // size = 0x1C
 
@@ -20,12 +22,35 @@ typedef struct {
     /* 0x18 */ GxRequest* requests;
     /* 0x1C */ uint32_t requestCapacity;
     /* 0x20 */ uint32_t requestCount;
-    /* 0x24 */ char unk_24[0x20];
+    /* 0x24 */ char unk_24[0x14];
+    /* 0x38 */ uint32_t unk_38; // FUN_001299ec sets it
+    /* 0x3C */ uint8_t unk_3C;  // FUN_0012947c sets it
+    /* 0x3D */ char unk_3D[0x7];
 } GxCmdlist; // size = 0x44
 
+// nngx's state: the bound command list, and the screens' width, mode and callbacks.
 typedef struct {
-    /* 0x00 */ char unk_00[0x9C];
-    /* 0x9C */ GxCmdlist* boundCmdlist; // the list nngxBindCmdlist (0x1369F4) bound, which draws append to
+    /* 0x000 */ char unk_000[0x8];
+    /* 0x008 */ s32 width;
+    /* 0x00C */ char unk_00C[0x5];
+    /* 0x011 */ u8 unk_011; // FUN_00148a14 waits while it is set
+    /* 0x012 */ char unk_012[0x8A];
+    /* 0x09C */ GxCmdlist* boundCmdlist; // the list nngxBindCmdlist (0x1369F4) bound, which draws append to
+    /* 0x0A0 */ char unk_0A0[0x84];
+    /* 0x124 */ s32 unk_124; // the index FUN_0011b02c stores at
+    /* 0x128 */ char unk_128[0xC];
+    /* 0x134 */ u32 unk_134[3];
+    /* 0x140 */ u32 unk_140[3];
+    /* 0x14C */ char unk_14C[0x8];
+    /* 0x154 */ s32 unk_154; // how many times unk_15C was due
+    /* 0x158 */ s32 unk_158; // how many times unk_160 was due
+    /* 0x15C */ void (*unk_15C)(u32 name);
+    /* 0x160 */ void (*unk_160)(u32 name);
+    /* 0x164 */ u32 mode;
+    /* 0x168 */ char unk_168[0x8];
+    /* 0x170 */ void (*unk_170)(void); // called when the wait takes longer than unk_178
+    /* 0x174 */ char unk_174[0x4];
+    /* 0x178 */ s64 unk_178; // system ticks; 0 for no limit
 } NngxState;
 extern NngxState gNngxState; // 0x007B2700
 

@@ -2,14 +2,7 @@
 /* FUN_00411fbc (0x411FBC): plays frames 21 to 36 of the actor's animation again once it ends, and flags that. Written
  * from the game's code. */
 #include "global.h"
-
-struct Unk345FEC {
-    /* 0x0000 */ Actor actor;
-    /* 0x01F8 */ char unk_01F8[0x11E8];
-    /* 0x13E0 */ SkelAnime* skelAnime;
-    /* 0x13E4 */ char unk_13E4[0x14];
-    /* 0x13F8 */ u16 flags;
-}; // size = 0x13FC
+#include "unk_345fec.h"
 
 extern "C" {
 

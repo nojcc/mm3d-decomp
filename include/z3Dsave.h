@@ -239,7 +239,7 @@ typedef struct CommonData {
     /* 0x0352D */ uint8_t freeCameraInvert; // the Free Camera option: CAMERA_INVERT_*
     /* 0x0352E */ uint8_t volume;           // the Adjust Volume option: VOLUME_*, applied by Audio_SetVolumeSetting
     /* 0x0352F */ char unk_0352F[0x11];
-    /* 0x03540 */ uint8_t timerStates[TIMER_ID_MAX];     // TIMER_STATE_*, by TIMER_ID_*; mm's are u16
+    /* 0x03540 */ int8_t timerStates[TIMER_ID_MAX];      // TIMER_STATE_*, by TIMER_ID_*; mm's are u16
     /* 0x03547 */ uint8_t timerDirections[TIMER_ID_MAX]; // TIMER_COUNT_*; mm's are u16
     /* 0x0354E */ char unk_0354E[0x2];
     /* 0x03550 */ int64_t timerCurTimes[TIMER_ID_MAX]; // by TIMER_ID_*

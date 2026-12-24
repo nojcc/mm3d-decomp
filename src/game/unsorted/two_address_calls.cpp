@@ -1,6 +1,6 @@
 /* armcc 5.04 b82 matched TU. */
 /* Passes two addresses and two small constants. No assert string names the file. */
-#include "global.h"
+#include "game/actors/En_Fall/z_en_fall.h"
 
 extern "C" {
 
@@ -21,7 +21,6 @@ extern char D_0079BBCC;
 extern char D_0079C8CC;
 extern char D_0079CEC0;
 extern char D_007BFF44;
-extern char debrisEffects[];
 
 void FUN_00241c78(void) {
     FUN_00100394(&D_0079C8CC, FUN_005eaec0, 0x2C, 0x2);

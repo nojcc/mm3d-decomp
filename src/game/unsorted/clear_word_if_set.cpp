@@ -5,15 +5,11 @@
 
 extern "C" {
 
-extern void* D_006A44E4;
-
 void FUN_0010e7b8(void) {
     if (D_006A44E4 != NULL) {
         D_006A44E4 = NULL;
     }
 }
-
-extern void* D_006A3DAC;
 
 void FUN_0010edbc(void) {
     if (D_006A3DAC != NULL) {

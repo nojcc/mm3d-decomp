@@ -2,20 +2,18 @@
 /* Returns a signed byte from a global. No assert string names the file. */
 #include "global.h"
 #include "sdk/applet.h"
+#include "unk_6a3e14.h"
 #include "unk_6a3ea4.h"
+#include "unk_6a41c4.h"
 
 extern "C" {
 
 extern char D_0068D540;
 extern char D_006A3DF8;
-extern char D_006A3E14;
-extern char D_006A4048;
 extern char D_006A405C;
 extern char D_006A40A8;
-extern char D_006A41C4;
 extern char D_006B0818;
 extern char D_006B083C;
-extern char D_007765D8;
 
 s32 FUN_00108a8c(void) {
     return *(s8*)&D_006A3DF8;
@@ -50,7 +48,7 @@ s32 FUN_001303c0(void) {
 }
 
 s32 FUN_00132afc(void) {
-    return *(s8*)&D_006A41C4;
+    return D_006A41C4.unk_0;
 }
 
 s32 FUN_0013f384(void) {
@@ -58,7 +56,7 @@ s32 FUN_0013f384(void) {
 }
 
 s32 FUN_0013f418(void) {
-    return *(s8*)&D_006A3E14;
+    return D_006A3E14.unk_00;
 }
 
 s32 FUN_00154010(void) {
@@ -70,7 +68,7 @@ s32 FUN_00154244(void) {
 }
 
 s32 FUN_00162258(void) {
-    return *(s8*)&D_006A4048;
+    return D_006A4048;
 }
 
 s32 FUN_0016528c(void) {
@@ -98,7 +96,7 @@ s32 FUN_001d9918(void) {
 }
 
 s32 FUN_004645f8(void) {
-    return *(s8*)(&D_007765D8 + 232);
+    return gCommonData.save.unk_14E0;
 }
 
 s32 FUN_004bd588(void) {

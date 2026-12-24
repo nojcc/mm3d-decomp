@@ -1,6 +1,7 @@
 /* armcc 5.04 b82 matched TU. */
 /* Global byte loads and pooled stores. No assert string names the file. */
 #include "global.h"
+#include "unk_6b0840.h"
 
 extern "C" {
 
@@ -16,31 +17,24 @@ extern char D_0063CC14;
 extern char D_0063CCDC;
 extern char D_00656B44;
 extern char D_00656B8C;
-extern char D_00656B9C;
 extern char D_00667848;
 extern char D_00685A50;
 extern char D_006A39EC;
 extern char D_006A3DF8;
-extern char D_006A3F08;
 extern char D_006A4030;
 extern char D_006A4080;
-extern char D_006A4088;
 extern char D_006A41B4;
 extern char D_006A453C;
 extern char D_006A4540;
 extern char D_006A454C;
 extern char D_006B0818;
 extern char D_006B0838;
-extern char D_006B0840;
 extern char D_006B08AC;
 extern char D_006B08B0;
 extern char D_006B08B4;
 extern char D_006B08B8;
-extern char D_006B091C;
 extern char D_006B094C;
 extern char D_006B09B4;
-extern char D_007761D8;
-extern char D_007781D8;
 void FUN_00105aec(uint8_t value) {
     *(uint8_t*)&D_006A4030 = value;
 }
@@ -58,11 +52,11 @@ void FUN_001091f8(void* value) {
 }
 
 void FUN_001131d0(void* value) {
-    *(void**)&D_006A3F08 = value;
+    D_006A3F08 = value;
 }
 
 void FUN_001142b0(void* value) {
-    *(void**)(&D_006B0840 + 12) = value;
+    D_006B0840.unk_C = value;
 }
 
 void FUN_00114fdc(void) {
@@ -209,8 +203,8 @@ void FUN_00139390(uint8_t value) {
     *(uint8_t*)&D_00685A50 = value;
 }
 
-void FUN_001393d0(void* value) {
-    *(void**)&D_00656B9C = value;
+void FUN_001393d0(u32 value) {
+    D_00656B9C = value;
 }
 
 void FUN_0013f428(void* value) {
@@ -234,7 +228,7 @@ void FUN_00140328(char* self) {
 }
 
 void FUN_0015e8e8(void) {
-    *(uint8_t*)(&D_007761D8 + 1256) = 255;
+    gCommonData.save.unk_14E0 = -1;
 }
 
 void FUN_0015e92c(void) {
@@ -246,7 +240,7 @@ void FUN_00170514(void* value) {
 }
 
 uint32_t FUN_0017a7e8(void) {
-    return *(uint8_t*)(&D_006B0840 + 3);
+    return D_006B0840.unk_3;
 }
 
 void FUN_0017e63c(uint8_t value) {
@@ -274,7 +268,7 @@ void FUN_004bd598(uint8_t value) {
 }
 
 uint32_t FUN_004dba18(void) {
-    return *(uint8_t*)(&D_007781D8 + 1315);
+    return gCommonData.unk_03523;
 }
 
 void FUN_004dba48(uint8_t value) {

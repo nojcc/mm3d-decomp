@@ -6,15 +6,6 @@
 
 extern "C" {
 
-typedef struct DistortionRequest {
-    /* 0x0 */ PlayState* play;
-    /* 0x4 */ s32 type;
-    /* 0x8 */ s16 timer;
-    /* 0xA */ s16 state;
-} DistortionRequest; // size = 0xC
-
-extern DistortionRequest sDistortionRequest;
-
 s16 FUN_00188100(void) {
     return sDistortionRequest.type;
 }

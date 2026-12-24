@@ -3,13 +3,6 @@
  * game's code. */
 #include "global.h"
 
-typedef struct DistortionRequest {
-    /* 0x0 */ PlayState* play;
-    /* 0x4 */ s32 type;
-    /* 0x8 */ s16 timer;
-    /* 0xA */ s16 state;
-} DistortionRequest; // size = 0xC
-
 extern "C" {
 
 void FUN_001894f8(s32 duration) {

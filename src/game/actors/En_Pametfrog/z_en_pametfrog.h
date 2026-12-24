@@ -4,6 +4,7 @@
 #define MM3D_Z_EN_PAMETFROG_H
 
 #include "global.h"
+#include "game/actors/En_Bigpamet/z_en_bigpamet.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -64,26 +65,6 @@ typedef struct EnPametfrog {
     /* 0xBE8 */ ColliderJntSph collider;
     /* 0xC08 */ ColliderJntSphElement colElement[2];
 } EnPametfrog; // size = 0xCA8
-
-// The Snapper, as far as the Gekko reads it.
-typedef struct EnBigpamet {
-    /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0xAE4];
-    /* 0xCDC */ f32 unk_2AC; // mm's name, after its offset there
-} EnBigpamet;
-
-typedef enum EnPametfrogParam {
-    /* 0 */ GEKKO_PRE_SNAPPER,
-    /* 1 */ GEKKO_GET_SNAPPER,
-    /* 2 */ GEKKO_INIT_SNAPPER,
-    /* 3 */ GEKKO_ON_SNAPPER,
-    /* 4 */ GEKKO_REAR_ON_SNAPPER,
-    /* 5 */ GEKKO_CUTSCENE,
-    /* 6 */ GEKKO_FALL_OFF_SNAPPER,
-    /* 7 */ GEKKO_RETURN_TO_SNAPPER,
-    /* 8 */ GEKKO_JUMP_ON_SNAPPER,
-    /* 9 */ GEKKO_DEFEAT
-} EnPametfrogParam;
 
 #define ACTOR_EN_MINIFROG 0x20
 #define ACTOR_EN_BIGPAMET 0xE0

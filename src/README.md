@@ -42,8 +42,10 @@ which the N64 decompilation keeps for stack layout, is left out.
   `FUN_<address>` (8 lowercase hex digits), and the build places it there.
 - Everything the C refers to must have an address: functions in
   `symbols/functions.csv`, globals in `symbols/data.csv`, or `FUN_`/`DAT_<address>`.
-- Data (strings, tables, statics) is not placed yet: declare it `extern` and name its
-  address in `symbols/data.csv`.
+- The build places the data a file defines (tables, statics, its own globals) and compares it with
+  the game: name each object's address in `symbols/data.csv`, with the file as its `unit`
+  ([`docs/build_pipeline.md`](../docs/build_pipeline.md#data-units)). Declare a global no C file
+  defines yet `extern`, with its address there too.
 - A function must be no larger than the original; the build stops if it is.
 
 ## Where the C comes from

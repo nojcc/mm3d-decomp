@@ -4,8 +4,7 @@
  * stops the actor for 180 frames with animation 8. FUN_004eeb08 (0x4EEB08): once the animation ends, plays animation
  * 5. Written from the game's code. */
 #include "global.h"
-
-typedef void (*Unk443E5CFunc)(Unk443E5C* self, PlayState* play);
+#include "unk_443e5c.h"
 
 // The animation's state inside a SkelAnime, from +0x3C. The game takes its address by itself.
 struct AnimState {
@@ -17,16 +16,6 @@ struct AnimState {
     /* 0x14 */ f32 startFrame;
     /* 0x18 */ f32 endFrame;
 }; // size = 0x1C
-
-struct Unk443E5C {
-    /* 0x0000 */ Actor actor;
-    /* 0x01F8 */ char unk_01F8[6];
-    /* 0x01FE */ s16 timer;
-    /* 0x0200 */ char unk_0200[0x4B80];
-    /* 0x4D80 */ SkelAnime skelAnime;
-    /* 0x4E0C */ char unk_4E0C[0x1018];
-    /* 0x5E24 */ Unk443E5CFunc actionFunc;
-}; // size = 0x5E28
 
 extern "C" {
 

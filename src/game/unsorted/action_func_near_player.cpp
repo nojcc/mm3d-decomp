@@ -2,15 +2,7 @@
 /* FUN_0030f384 (0x30F384): sets the action function at +0x20C to FUN_00341f54 when the actor is less than 120 from the
  * player. Written from the game's code. */
 #include "global.h"
-
-struct Unk30F384;
-typedef void (*Unk30F384ActionFunc)(struct Unk30F384*, PlayState*);
-
-typedef struct Unk30F384 {
-    /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x14];
-    /* 0x20C */ Unk30F384ActionFunc actionFunc;
-} Unk30F384;
+#include "unk_30f384.h"
 
 extern "C" {
 

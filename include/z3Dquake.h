@@ -6,6 +6,7 @@
 #include "types.h"
 
 struct Camera;
+struct PlayState;
 
 typedef enum QuakeType {
     /* 0 */ QUAKE_TYPE_NONE,
@@ -16,6 +17,20 @@ typedef enum QuakeType {
     /* 5 */ QUAKE_TYPE_5, // Periodic, sustaining
     /* 6 */ QUAKE_TYPE_6
 } QuakeType;
+
+// mm's, in z_quake.c.
+typedef struct DistortionRequest {
+    /* 0x0 */ struct PlayState* play;
+    /* 0x4 */ s32 type;
+    /* 0x8 */ s16 timer;
+    /* 0xA */ s16 state; // DistortionState
+} DistortionRequest;     // size = 0xC
+
+typedef enum DistortionState {
+    /* 0 */ DISTORTION_INACTIVE,
+    /* 1 */ DISTORTION_ACTIVE,
+    /* 2 */ DISTORTION_SETUP
+} DistortionState;
 
 #ifdef __cplusplus
 extern "C" {

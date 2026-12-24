@@ -4,12 +4,15 @@
 
 #include "global.h"
 
+struct Unk16EB0C;
+struct Unk16EB0CArg;
+
 typedef struct Unk69B098 {
     /* 0x0 */ void* unk_0;
     /* 0x4 */ void (*update)(struct PlayState* play, void* room, s32 isCurrent);
     /* 0x8 */ void (*draw)(struct PlayState* play, void* room, s32 isCurrent);
-    /* 0xC */ char unk_C[0x4];
-} Unk69B098; // size = 0x10
+    /* 0xC */ void (*unk_C)(struct Unk16EB0C* self, struct Unk16EB0CArg* arg); // called by FUN_0016eb0c
+} Unk69B098;                                                                   // size = 0x10
 
 #ifdef __cplusplus
 extern "C" {

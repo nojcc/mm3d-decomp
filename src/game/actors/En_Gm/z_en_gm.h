@@ -38,7 +38,9 @@ typedef struct EnGm {
     /* 0xEF4 */ s32 animIndex;
     /* 0xEF8 */ char unk_EF8[0x30];
     /* 0xF28 */ void* unk_F28;
-} EnGm;
+    /* 0xF2C */ char unk_F2C[0x2];
+    /* 0xF2E */ u8 unk_F2E;
+} EnGm; // size = 0xF30
 
 extern AnimationInfoS sEnGmAnimationInfo[]; // 0x00677B68, mm's sAnimationInfo
 
