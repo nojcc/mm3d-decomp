@@ -2559,7 +2559,7 @@ address,name,unit
 0036b380,FUN_0036b380,src/game/unsorted/skeleton_draws_at_model_matrix
 0036b8c8,FUN_0036b8c8,src/game/actors/En_GirlA/z_en_girla_4
 0036bc78,FUN_0036bc78,src/game/unsorted/slot_of_object_294
-0036c7c0,func_80967148,src/game/actors/En_Weather_Tag/z_en_weather_tag
+0036c7c0,EnGo_AwaitThaw,src/game/actors/En_Go/z_en_go
 0036cb04,FUN_0036cb04,src/game/unsorted/final_hours_check
 0036cc68,func_80883F98,src/game/actors/En_Horse/z_en_horse_5
 0036f1d8,FUN_0036f1d8,src/game/unsorted/unk_7ce458_wrappers
@@ -4171,7 +4171,7 @@ address,name,unit
 004c7d90,FUN_004c7d90,src/game/actors/Bg_Ikana_Block/z_bg_ikana_block
 004c7e9c,BgIkanaShutter_Init,src/game/actors/Bg_Ikana_Shutter/z_bg_ikana_shutter_2
 004c8020,FUN_004c8020,src/game/actors/Bg_Iknin_Susceil/z_bg_iknin_susceil_4
-004c8100,FUN_004c8100,src/game/actors/Item_B_Heart/z_item_b_heart_3
+004c8100,FUN_004c8100,src/game/actors/Actor_249/z_actor_249
 004c81e4,FUN_004c81e4,src/game/unsorted/offset_tails
 004c81ec,FUN_004c81ec,src/game/unsorted/empty_and_const
 004c81f0,FUN_004c81f0,src/game/unsorted/empty_and_const
@@ -4227,8 +4227,8 @@ address,name,unit
 004d2670,func_80B5CCA0,src/game/actors/En_Ot/z_en_ot
 004d28f0,FUN_004d28f0,src/game/unsorted/conditional_tail_calls
 004d2c4c,func_80967060,src/game/actors/En_Weather_Tag/z_en_weather_tag_2
-004d2cf0,FUN_004d2cf0,src/game/actors/En_Weather_Tag/z_en_weather_tag_3
-004d2d3c,FUN_004d2d3c,src/game/actors/En_Weather_Tag/z_en_weather_tag_3
+004d2cf0,func_80967148,src/game/actors/En_Weather_Tag/z_en_weather_tag_2
+004d2d3c,EnWeatherTag_DoNothing,src/game/actors/En_Weather_Tag/z_en_weather_tag_2
 004d2ed4,func_808B9524,src/game/actors/Door_Warp1/z_door_warp1
 004d2f1c,EnMinifrog_NextFrogReturned,src/game/actors/En_Minifrog/z_en_minifrog_2
 004d3234,MsgEvent_CheckWeekEventReg,src/game/z_msgevent
@@ -4571,7 +4571,7 @@ address,name,unit
 00508544,EnTest3_SetupTalk_CutsceneCheck,src/game/actors/En_Test3/z_en_test3
 005085d4,Player_IsFacingActor,src/game/z_actor
 00508644,func_80B8330C,src/game/actors/Bg_Dblue_Balance/z_bg_dblue_balance
-00508664,FUN_00508664,src/game/actors/Item_B_Heart/z_item_b_heart_2
+00508664,FUN_00508664,src/game/actors/Actor_249/z_actor_249
 005089d8,FUN_005089d8,src/game/z_collision_check
 00508a4c,FUN_00508a4c,src/game/z_collision_check
 00508ac0,CollisionCheck_SetTrisHitFX,src/game/z_collision_check
@@ -4663,7 +4663,8 @@ address,name,unit
 0051b00c,EnFz_Melt,src/game/actors/En_Fz/z_en_fz_2
 0051b0b0,EnFz_Appear,src/game/actors/En_Fz/z_en_fz
 0051b174,EnFz_Wait,src/game/actors/En_Fz/z_en_fz
-0051ba08,FUN_0051ba08,src/game/unsorted/weather_tag_state_3
+0051ba08,EnGo_Frozen,src/game/actors/En_Go/z_en_go
+0051c2d4,EnGo_Thaw,src/game/actors/En_Go/z_en_go
 0051cff0,func_80BF2BD4,src/game/actors/En_Ig/z_en_ig
 0051dc20,FUN_0051dc20,src/game/actors/Dm_Nb/z_dm_nb
 0051e1d8,EnSb_Open,src/game/actors/En_Sb/z_en_sb_2
@@ -6338,6 +6339,7 @@ address,name,unit
 006189d8,FUN_006189d8,src/game/unsorted/two_address_calls
 00618e54,FUN_00618e54,src/game/unsorted/two_address_calls
 00618f64,FUN_00618f64,src/game/unsorted/two_address_calls
+00619000,__sti___27_duplicate_thread_handle_cpp_7a688c05,src/game/unsorted/duplicate_thread_handle
 006191a0,FUN_006191a0,src/game/unsorted/two_address_calls
 006191bc,FUN_006191bc,src/game/unsorted/two_address_calls
 006191d8,__sti___15_z_en_tite_4_cpp_cd4019a2,src/game/actors/En_Tite/z_en_tite_4

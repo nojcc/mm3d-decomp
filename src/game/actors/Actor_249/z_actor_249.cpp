@@ -1,17 +1,7 @@
 /* armcc 5.04 b82 matched TU. */
-/* FUN_004c8100 (0x4C8100): sets up its scale, collider, shadow and model. Written from the game's code. */
-#include "game/actors/Item_B_Heart/z_item_b_heart.h"
-
-typedef void (*Unk4C8100ActionFunc)(struct Unk4C8100* self, PlayState* play);
-
-typedef struct Unk4C8100 {
-    /* 0x000 */ Actor actor;
-    /* 0x1F8 */ ColliderCylinder collider;
-    /* 0x250 */ Unk4C8100ActionFunc actionFunc;
-    /* 0x254 */ Unk4C8100ActionFunc drawFunc;
-    /* 0x258 */ char unk_258[0x8];
-    /* 0x260 */ void* model;
-} Unk4C8100;
+/* Actor 0x249's Init (0x4C8100), which sets up its scale, collider, shadow and model, and the draw it stores at +0x254
+ * (0x508664), which sets the model's matrix and draws it. Written from the game's code. */
+#include "game/actors/Actor_249/z_actor_249.h"
 
 extern "C" {
 
@@ -29,6 +19,11 @@ void FUN_004c8100(Unk4C8100* self, PlayState* play) {
     self->actor.shape.yOffset = 1100.0f;
     self->model = func_003B9C2C(&self->actor, play, 0, 1);
     self->actionFunc = FUN_00528848;
-    self->drawFunc = (Unk4C8100ActionFunc)FUN_00508664;
+    self->drawFunc = FUN_00508664;
+}
+
+void FUN_00508664(Unk4C8100* self, PlayState* play) {
+    FUN_001fe898(self->model, &self->actor.modelMtx);
+    FUN_0020a898(self->model, 0);
 }
 }

@@ -25,11 +25,7 @@ typedef struct ItemBHeart {
     /* 0x218 */ f32 variableScale;
     /* 0x21C */ f32 baseScale;
     /* 0x220 */ void* unk_220; // func_003B9C2C's, MM3D's
-    /* 0x224 */ char unk_224[0x3C];
-    /* 0x260 */ void* model; // oot3d's skelAnimModel
-} ItemBHeart;
-
-void FUN_00508664(Actor* thisx, PlayState* play); // 0x508664, oot3d's ItemBHeart_Draw
+} ItemBHeart;                  // size = 0x224
 
 #ifdef __cplusplus
 }
