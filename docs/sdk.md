@@ -408,6 +408,9 @@ placed function calls them, so the `names` check does not accept a full name.
 | `0x1637D8` | `Y2RU_SetStandardCoefficient_CheckResult` | `y2r:u` | `0x00200040` | `0x17B688`, then tests the result |
 | `0x1637F4` | `Y2RU_SetTransferEndInterrupt_CheckResult` | `y2r:u` | `0x000d0040` | `0x17B6C4`, then tests the result |
 | `0x163810` | `Y2RU_SetAlpha_CheckResult` | `y2r:u` | `0x00220040` | `0x17B700`, then tests the result |
+| `0x1CFD04` | `IRUSER_GetSendEvent_ToEvent` | `ir:USER` | `0x000b0000` | `0x1D5D98`, then stores the handle in the caller's event object |
+| `0x1D55AC` | `IRUSER_GetReceiveEvent_ToEvent` | `ir:USER` | `0x000a0000` | `0x1D95D0`, then stores the handle in the caller's event object |
+| `0x1D5D00` | `IRUSER_GetConnectionStatusEvent_ToEvent` | `ir:USER` | `0x000c0000` | `0x1D9648`, then stores the handle in the caller's event object |
 
 ### Names from Azahar
 
@@ -427,9 +430,6 @@ also gives the command's parameters and they are the ones the header in the game
 | `0x151730` | `IRUSER_FinalizeIrNop` | `ir:USER` | `0x00020000` | sends it |
 | `0x151CAC` | `DSP_ForceHeadphoneOut` | `dsp::DSP` | `0x00200040` | sends it |
 | `0x1CABE4` | `IRUSER_Disconnect_CheckResult` | `ir:USER` | `0x00090000` | `0x151700`, then tests the result |
-| `0x1CFD04` | `IRUSER_GetSendEvent_ToEvent` | `ir:USER` | `0x000b0000` | `0x1D5D98`, then stores the handle in the caller's event object |
-| `0x1D55AC` | `IRUSER_GetReceiveEvent_ToEvent` | `ir:USER` | `0x000a0000` | `0x1D95D0`, then stores the handle in the caller's event object |
-| `0x1D5D00` | `IRUSER_GetConnectionStatusEvent_ToEvent` | `ir:USER` | `0x000c0000` | `0x1D9648`, then stores the handle in the caller's event object |
 | `0x1D5D98` | `IRUSER_GetSendEvent` | `ir:USER` | `0x000b0000` | sends it |
 | `0x1D5DD4` | `IRUSER_ReleaseReceivedData` | `ir:USER` | `0x00190040` | sends it |
 | `0x1D5E0C` | `IRUSER_InitializeIrNopShared` | `ir:USER` | `0x00180182` | sends it |

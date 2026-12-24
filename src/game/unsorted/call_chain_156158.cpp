@@ -10,7 +10,6 @@ typedef struct Unk1669F0 {
 } Unk1669F0;
 void FUN_00156158(Unk1669F0* self); // 0x156158
 void FUN_00164f98(void* a, s32 b);  // 0x164F98
-void FUN_00166a14(Unk1669F0* self); // 0x166A14
 
 void FUN_001669f0(Unk1669F0* self) {
     FUN_00156158(self);

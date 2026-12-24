@@ -38,7 +38,7 @@ void FUN_00162984(void) {
     FUN_0017adcc((char*)&D_007C1704);
 }
 
-void FUN_00162ee4(void* arg0, u16 value) {
+void FUN_00162ee4(void* arg0, s32 value) {
     FUN_0017b108(&D_007C1754, value);
 }
 

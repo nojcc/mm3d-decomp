@@ -33,9 +33,8 @@ struct Unk63B148Child;
 
 // The base of the class below (vtable address point 0x63B444). Its constructor's argument goes to +0x191.
 struct Unk63B444 {
-    Unk63B444(s32 arg); // 0x140338
-    virtual void vfunc_00();
-    virtual void vfunc_04();
+    Unk63B444(s32 arg);   // 0x140338
+    virtual ~Unk63B444(); // [0] and [1]
     virtual void vfunc_08();
     virtual void vfunc_0C();
     virtual Unk63B148Child* vfunc_10(void* mem, u32 size, s32 arg2, s32 arg3);
@@ -54,8 +53,7 @@ struct Unk63B444 {
 // assert string names it.
 struct Unk63B148 : Unk63B444 {
     Unk63B148();             // 0x130C80
-    virtual void vfunc_00(); // [0] 0x1403C8
-    virtual void vfunc_04(); // [1] 0
+    virtual ~Unk63B148();    // [0] 0x1403C8, [1] 0 (--vfe removed the deleting one)
     virtual void vfunc_08(); // [2] 0x60C940
     virtual void vfunc_0C(); // [3] 0
     // [4] 0x5D571C: builds an Unk63B148Child in mem when the object is ready and size is enough; NULL if not
@@ -64,14 +62,24 @@ struct Unk63B148 : Unk63B444 {
 
 // SeqPlayerMgr's next two members, as far as its constructor shows them: each has a constructor.
 
-struct SeqPlayerMgrUnk194 {
-    SeqPlayerMgrUnk194(); // 0x130C9C
+struct SeqPlayerMgrUnk1A0 {
+    SeqPlayerMgrUnk1A0();
+    ~SeqPlayerMgrUnk1A0(); // 0x14046C
 
-    /* 0x000 */ char unk_000[0x220];
+    /* 0x000 */ char unk_000[0x214];
+};
+
+struct SeqPlayerMgrUnk194 {
+    SeqPlayerMgrUnk194();  // 0x130C9C
+    ~SeqPlayerMgrUnk194(); // 0x130CDC
+
+    /* 0x000 */ char unk_000[0xC];
+    /* 0x00C */ SeqPlayerMgrUnk1A0 unk_00C;
 };
 
 struct SeqPlayerMgrUnk3B4 {
-    SeqPlayerMgrUnk3B4(); // 0x130D5C
+    SeqPlayerMgrUnk3B4();  // 0x130D5C
+    ~SeqPlayerMgrUnk3B4(); // 0x130EC0
 
     /* 0x000 */ char unk_000[0x118];
 };
@@ -97,6 +105,15 @@ struct SeqPlayerFade {
     /* 0x4 */ s32 frames;
     /* 0x8 */ f32 volume;
 }; // size = 0xC
+
+// Lets go of its sound when the manager is destroyed.
+struct SeqPlayerMgrUnk4E0 {
+    ~SeqPlayerMgrUnk4E0() {
+        sound.FUN_00155014();
+    }
+
+    /* 0x0 */ OcarinaMgrUnk00 sound;
+};
 
 struct SeqPlayerMgrUnk974 {
     /* 0x000 */ char unk_000[0xAAC];
@@ -149,7 +166,7 @@ class SeqPlayerMgr {
     /* 0x194 */ SeqPlayerMgrUnk194 unk_194;
     /* 0x3B4 */ SeqPlayerMgrUnk3B4 unk_3B4;
     /* 0x4CC */ SeqPlayerHandle handles[SEQ_PLAYER_COUNT];
-    /* 0x4E0 */ s32 unk_4E0; // 0 from the constructor
+    /* 0x4E0 */ SeqPlayerMgrUnk4E0 unk_4E0; // 0 from the constructor
     /* 0x4E4 */ char unk_4E4[0x4];
     /* 0x4E8 */ s32 unk_4E8; // FUN_00179578 passes it on
     /* 0x4EC */ char unk_4EC[0x10];

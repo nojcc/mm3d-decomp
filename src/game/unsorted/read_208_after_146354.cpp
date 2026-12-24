@@ -10,9 +10,6 @@ typedef struct Unk5E6600 {
 
 extern "C" {
 
-u32 FUN_00146354(Unk132C2C* p);      // 0x146354
-void FUN_00136c28(u32 id, u32* out); // 0x136C28
-
 void FUN_005e6600(void* model) {
     Unk5E6600* self = (Unk5E6600*)model;
     u32 value;

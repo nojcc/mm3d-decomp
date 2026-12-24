@@ -5,7 +5,7 @@
 
 extern "C" {
 
-void FUN_00193494(Unk19347C* self, u8 mode) {
+void FUN_00193494(Unk19347C* self, s32 mode) {
     self->unk_26 = mode;
     FUN_00162ee4(&D_007C92B8, mode);
 }

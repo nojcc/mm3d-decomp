@@ -1,6 +1,11 @@
 /* armcc 5.04 b82 matched TU. */
 /* Adds, zeroing stores, and a nonzero test. No assert string names the file. */
 #include "global.h"
+#include "grezzo/class_0063c740.h"
+
+// FUN_001f202c (0x1F202C)
+Unk1F202C::Unk1F202C() : unk_0(0), unk_4(0) {
+}
 
 extern "C" {
 
@@ -27,11 +32,6 @@ void FUN_0017de10(char* self) {
 }
 
 void FUN_001b5730(char* self) {
-    *(uint32_t*)(self + 0) = 0;
-    *(uint32_t*)(self + 4) = 0;
-}
-
-void FUN_001f202c(char* self) {
     *(uint32_t*)(self + 0) = 0;
     *(uint32_t*)(self + 4) = 0;
 }

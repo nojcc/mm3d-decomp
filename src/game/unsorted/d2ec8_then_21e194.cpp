@@ -5,9 +5,8 @@
 
 extern "C" {
 
-void FUN_001d2ec8(void* a, void* b, void* c, int d); // 0x1D2EC8
-void FUN_003ef3a8(void);                             // 0x3EF3A8
-void FUN_0021e194(void* a, void* b, s32 c);          // 0x21E194
+void FUN_003ef3a8(void);                    // 0x3EF3A8
+void FUN_0021e194(void* a, void* b, s32 c); // 0x21E194
 
 void FUN_003c2f8c(void* a, void* b) {
     FUN_001d2ec8(a, b, (void*)FUN_003ef3a8, 0);

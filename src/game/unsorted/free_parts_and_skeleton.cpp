@@ -100,9 +100,7 @@ void FUN_003db990(Unk3DB990* self, PlayState* play) {
     FUN_00208e4c(&self->model);
 }
 
-void FUN_001fdb54(void* arg);              // 0x1FDB54
-char* FUN_001f1398(void);                  // 0x1F1398
-void FUN_0020b8b8(char* mgr, void* model); // 0x20B8B8
+void FUN_001fdb54(void* arg); // 0x1FDB54
 
 void FUN_002de910(Unk2DE910* self) {
     FUN_001fdb54(self->unk_A98);
@@ -111,9 +109,7 @@ void FUN_002de910(Unk2DE910* self) {
     self->model = NULL;
 }
 
-void FUN_001fdb54(void* arg);              // 0x1FDB54
-char* FUN_001f1398(void);                  // 0x1F1398
-void FUN_0020b8b8(char* mgr, void* model); // 0x20B8B8
+void FUN_001fdb54(void* arg); // 0x1FDB54
 
 void FUN_00326834(Unk326834* self) {
     if (self->model != NULL) {

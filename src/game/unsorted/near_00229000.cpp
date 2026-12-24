@@ -33,7 +33,6 @@ void FUN_0022af3c(uint32_t index) {
 }
 
 void FUN_0022ed3c(void);
-void FUN_001d2ec8(void* a, void* b, void* c, int d);
 
 void FUN_0022a96c(void* a, void* b) {
     FUN_001d2ec8(a, b, (void*)FUN_0022ed3c, 0);

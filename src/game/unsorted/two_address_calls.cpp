@@ -7,7 +7,6 @@ extern "C" {
 void FUN_00100394(void* data, void (*fn)(void), uint32_t count, uint32_t mode);
 void FUN_001007a8(void* data, void (*fn)(void), uint32_t count, uint32_t mode);
 
-void FUN_001c4514(void);
 void FUN_00593170(void);
 void FUN_005a08c8(void);
 void FUN_005eaec0(void);
@@ -27,7 +26,7 @@ void FUN_00241c78(void) {
 }
 
 void FUN_00241c94(void) {
-    FUN_00100394(&D_0079CEC0, FUN_001c4514, 0x204, 0x2);
+    FUN_00100394(&D_0079CEC0, (void (*)(void))FUN_001c4514, 0x204, 0x2);
 }
 
 void FUN_00241cb0(void) {

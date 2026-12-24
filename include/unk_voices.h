@@ -57,8 +57,10 @@ typedef struct UnkVoices {
 extern "C" {
 extern UnkVoices D_007C1754;
 
+void FUN_00162efc(UnkVoices* self, bool on);         // 0x162EFC
 void FUN_0016332c(UnkVoices* self, bool arg1);       // 0x16332C
-bool FUN_0017b108(UnkVoices* self, u16 value);       // 0x17B108
+bool FUN_0017b108(UnkVoices* self, s32 value);       // 0x17B108
+void FUN_001d0628(UnkVoices* self);                  // 0x1D0628
 void FUN_001d0760(UnkVoices* self);                  // 0x1D0760
 bool FUN_001d0868(UnkVoices* self, s64 nanoseconds); // 0x1D0868: waits for a frame, for that long at most
 void FUN_001d08f0(UnkVoices* self);                  // 0x1D08F0: waits for a frame

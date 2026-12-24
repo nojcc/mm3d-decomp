@@ -1567,9 +1567,6 @@ void FUN_00592410(void) {
 void FUN_00592df8(void) {
 }
 
-void FUN_00592dfc(void) {
-}
-
 void FUN_00592ef0(void) {
 }
 

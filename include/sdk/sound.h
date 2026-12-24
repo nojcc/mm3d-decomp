@@ -44,7 +44,7 @@ extern Unk162EC0 D_007C92B8;
 extern Unk19347C D_007C1704;
 
 void FUN_0019347c(Unk19347C* self, s32 i, SoundMixFunc func, void* arg); // 0x19347C
-void FUN_00193494(Unk19347C* self, u8 mode);                             // 0x193494
+void FUN_00193494(Unk19347C* self, s32 mode);                            // 0x193494
 void FUN_001b470c(void* self, s32 i, s32 on);                            // 0x1B470C
 void FUN_001c18fc(Unk162EC0* self, s32 i, SoundMixFunc func, void* arg); // 0x1C18FC
 void FUN_001cb900(Unk19347C* self, s32 i);                               // 0x1CB900

@@ -327,7 +327,11 @@ extern struct Unk128564* D_006A3DAC;           // 0x006A3DAC (FUN_00128564)
 extern void* D_006A3F08;                       // 0x006A3F08 (FUN_005c6e80)
 extern s8 D_006A4048;                          // 0x006A4048: set once FUN_0010827c has run
 extern struct Unk136624* D_006A44E4;           // 0x006A44E4 (FUN_00136624)
-extern OsCriticalSection D_007B377C;           // 0x007B377C: a ring's lock (FUN_0016b5ac)
+extern struct Unk6A39EC {
+    /* 0x0 */ void* unk_0;           // FUN_00105e90 sets it
+    /* 0x4 */ s32 unk_4;             // the command list being filled (Graph_RunBoundCmdlist)
+} D_006A39EC;                        // 0x006A39EC
+extern OsCriticalSection D_007B377C; // 0x007B377C: a ring's lock (FUN_0016b5ac)
 
 #ifdef __cplusplus
 }

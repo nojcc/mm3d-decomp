@@ -1047,7 +1047,7 @@ void FUN_00151b44(struct Unk5C718C* self); // 0x151B44: not read yet
 void FUN_00160b9c(struct Unk160B9C* self, struct Unk160B9CDst* dst); // 0x160B9C: allocates dst's buffer
 void FUN_0016239c(struct Unk16239C* self);            // 0x16239C: releases and clears the pointer at +0x18
 void FUN_00162ec0(struct Unk162EC0* self, s32 value); // 0x162EC0: stores value, kept to 2 or 3
-void FUN_00162ee4(void* arg0, u16 value);             // 0x162EE4: does not read arg0
+void FUN_00162ee4(void* arg0, s32 value);             // 0x162EE4: does not read arg0
 s32 FUN_0016a3f8(struct Unk16A3F8* self);             // 0x16A3F8: the word found for the key at +0x14, or -1
 void FUN_0017e218(struct Unk17E218* self);            // 0x17E218: clears two bytes
 void FUN_00193e10(char* self, void* arg1);            // 0x193E10: clears the word at +0x18; does not read arg1
@@ -1517,6 +1517,66 @@ u32 FUN_001246b8(void);                                            // 0x1246B8
 s32 FUN_0012384c(void);                                            // 0x12384C
 void FUN_00124784(void* arg);                                      // 0x124784
 void FUN_00192bdc(void* arg);                                      // 0x192BDC
+void FUN_001c12c0(s32* year, s32* month, s32* day, s32 days);      // 0x1C12C0
+u32 FUN_00136240(struct Unk136240* self);                          // 0x136240
+void FUN_001369f4(u32 list);                                       // 0x1369F4
+void nngxRunCmdlist(void);
+void FUN_00132b1c(u32 value);                               // 0x132B1C
+u32 FUN_00146354(struct Unk132C2C* p);                      // 0x146354
+void FUN_00156acc(s32 arg0);                                // 0x156ACC
+void FUN_00136c28(u32 id, u32* out);                        // 0x136C28
+s32 FUN_0017bf64(void* self, s32 arg1, s32 arg2, s32 arg3); // 0x17BF64
+s32 FUN_0016a2b0(void* arg, struct Unk15A91CInfo* out);     // 0x16A2B0
+s32 FUN_0017bda0(void* arg0, s32 arg1);                     // 0x17BDA0
+s32 FUN_00166a14(struct Unk1669F0* self);                   // 0x166A14
+void FUN_0017bcfc(void* arg0, s32 arg1);                    // 0x17BCFC
+s32 FUN_0017f3b0(void* self, s32 arg1, s32 arg2, s32 arg3); // 0x17F3B0
+s32 FUN_0017f264(void* self);                               // 0x17F264
+s32 FUN_001c5ba0(void* a, void* b, void* c, void* d);       // 0x1C5BA0
+s32 FUN_001c5ae8(void* a, void* b, void* c, void* d);       // 0x1C5AE8
+void FUN_001b4e08(void* mgr, void* arg1);                   // 0x1B4E08
+void FUN_001d6854(void* self, u8 value);                    // 0x1D6854
+s32 IRUSER_GetSendEvent(u32* event);
+s32 IRUSER_GetReceiveEvent(u32* event);
+s32 IRUSER_GetConnectionStatusEvent(u32* event);
+void FUN_001da174(void* self, s32 arg1);             // 0x1DA174
+uint32_t FUN_0022af58(char* play);                   // 0x22AF58
+void FUN_001d2ec8(void* a, void* b, void* c, int d); // 0x1D2EC8
+// Callbacks passed to FUN_001d2ec8.
+void FUN_001dd828(void);                                                    // 0x1DD828
+void FUN_001fc924(void);                                                    // 0x1FC924
+void FUN_00203500(void);                                                    // 0x203500
+void FUN_0012a3b4(void* model, s16 value);                                  // 0x12A3B4
+s32 FUN_002bdf58(void* a, void* b, void* c);                                // 0x2BDF58
+void FUN_002f6dcc(void* self, s32 index);                                   // 0x2F6DCC
+void FUN_0056d4a4(struct Unk30BC30* self, struct PlayState* play);          // 0x56D4A4
+void FUN_0020b8b8(char* mgr, void* model);                                  // 0x20B8B8
+void FUN_005ef2bc(void* self);                                              // 0x5EF2BC
+uint32_t FUN_001df8b8(void);                                                // 0x1DF8B8
+void FUN_001b6574(s32 arg0, void* arg1);                                    // 0x1B6574
+void FUN_0040e820(struct PlayState* play, struct Player* player, s32 arg2); // 0x40E820
+s32 FUN_00448140(void* self);                                               // 0x448140
+s32 FUN_00595e70(struct PlayState* play, s32 scene);                        // 0x595E70
+void FUN_00502948(void);                                                    // 0x502948
+void FUN_005d69cc(void* self);                                              // 0x5D69CC
+void FUN_005ffe98(struct Unk5FFE98* self, s32 arg);                         // 0x5FFE98
+void FUN_005ffea8(void* self, s32 arg);                                     // 0x5FFEA8
+void FUN_005ff830(struct Unk5FF8F0* self, u8 arg1, s32 sound);              // 0x5FF830
+void FUN_00607c18(void* self, s32 arg1);                                    // 0x607C18
+void FUN_0011aee8(s32 count, u32* names);                                   // 0x11AEE8
+void FUN_001455c8(void* self);                                              // 0x1455C8
+void FUN_00148ab0(GxCmdlist* list, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i, s32 j,
+                  s32 k);                                                                   // 0x148AB0
+void FUN_00148d58(GxCmdlist* list, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h); // 0x148D58
+void FUN_001c4514(void* self);                                                              // 0x1C4514
+void* FUN_00158ae0(struct Unk144970* self);                                                 // 0x158AE0
+char* FUN_0017b7d8(void* a, void* b, const void* c, s32 d, s32 e, s32 f);                   // 0x17B7D8
+u32 FUN_001807d8(void* p);                                                                  // 0x1807D8
+char* FUN_001f1398(void);                                                                   // 0x1F1398
+void* FUN_0060ce0c(void* self, s32 arg);                                                    // 0x60CE0C
+s32 FUN_00492a50(void* self);                                                               // 0x492A50
+s32 FUN_0043b0a4(void* self);                                                               // 0x43B0A4
+void FUN_0013e958(s32 arg0);                                                                // 0x13E958
 #ifdef __cplusplus
 }
 

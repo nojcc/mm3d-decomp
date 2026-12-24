@@ -11724,3 +11724,107 @@ run,address,name,outcome,words_off,reason
 28,005d69cc,FUN_005d69cc,near_miss,15,"5 forms; frees every item of a list: the loop's saved registers are swapped"
 28,005d8c1c,FUN_005d8c1c,near_miss,14,"5 forms; stops a voice: two saved registers are swapped"
 28,005da2a0,FUN_005da2a0,near_miss,30,"5 forms; stops a voice's channels: the object and the counter are in swapped registers"
+29,001b4678,FUN_001b4678,near_miss,27,"the zero that the barrier instruction takes is loaded before the loop; only a constant held in a variable there gives that"
+29,00108a10,FUN_00108a10,skipped,,"the table row holds two functions, and the first ends where the call to the next one was removed"
+29,00126c74,FUN_00126c74,match,0,"a destructor: the parts at +0x98, +0x84 and +0x38 after its base; in src/game/unsorted/message_mgr_dtor.cpp"
+29,001272f4,FUN_001272f4,match,0,"returns the word FUN_00136240 reads, or 0 while the kind is one of 1, 2, 3, 6 and 7; in src/game/unsorted/value_unless_kinds.cpp"
+29,00135324,FUN_00135324,near_miss,4,register choice
+29,00140e10,FUN_00140e10,match,0,drops what the block at +8 holds and sets it from the id 0x208; in src/game/unsorted/restart_block_208.cpp
+29,00145880,FUN_00145880,match,0,starts the player at +0x530 and keeps its argument; returns whether it failed; in src/game/unsorted/start_player_530.cpp
+29,0014ede4,FUN_0014ede4,near_miss,4,register choice
+29,001552b4,FUN_001552b4,match,0,"44 times the sum of three counts, or 0 when there are none; in src/game/unsorted/sum_of_three_counts.cpp"
+29,001669ac,FUN_001669ac,near_miss,2,the block's address is computed at another place; best on RVCT 4.1
+29,00169aec,FUN_00169aec,match,0,a constructor: clears the block; in src/game/unsorted/clear_1ec_block.cpp
+29,0016b878,FUN_0016b878,match,0,"opens the object at +4 and starts it: 1 without a self, 19 or 9 when a step fails; in src/game/unsorted/start_player_checked.cpp"
+29,00179c74,Unk7CD980_Ctor,match,0,the constructor of the singleton at 0x7CD980: builds its members and clears its last three bytes; in src/game/unsorted/unk_7cd980_ctor.cpp
+29,0019989c,FUN_0019989c,match,0,copies up to the capacity from the object at +0x90; in src/game/unsorted/copy_up_to_capacity.cpp
+29,001b56ec,FUN_001b56ec,near_miss,8,the wait's stack layout; best on RVCT 4.1
+29,001cc504,FUN_001cc504,match,0,"passes a byte on to every voice, and keeps it; in src/game/unsorted/byte_to_every_voice.cpp"
+29,001cfd04,FUN_001cfd04,match,0,"gets the event to send on, and keeps it in place of the handle there; in src/game/unsorted/infrared_events.cpp"
+29,001d55ac,FUN_001d55ac,match,0,"gets the event to receive on, and keeps it in place of the handle there; in src/game/unsorted/infrared_events.cpp"
+29,001d5d00,FUN_001d5d00,match,0,"gets the event for the connection's status, and keeps it in place of the handle there; in src/game/unsorted/infrared_events.cpp"
+29,001d6f38,FUN_001d6f38,match,0,"stops the player, and FUN_001da174's object with it unless its byte at +0x138 is set; in src/game/unsorted/stop_with_1da174.cpp"
+29,001e1030,SeqPlayerMgr_Dtor,match,0,the sequence player manager's destructor: destroys its members; in src/game/unsorted/seq_player_mgr_dtor.cpp
+29,0031cff8,FUN_0031cff8,match,0,"frees the collision, the model at +0x410, the block at +0x420 and the skeleton; in src/game/unsorted/free_collision_model_410.cpp"
+29,0038db98,FUN_0038db98,match,0,"the grotto hole's destroy: frees the cylinder, the block at +0x258 and the model; in src/game/actors/Door_Ana/z_door_ana_2.cpp"
+29,003987e4,FUN_003987e4,match,0,"frees the model at +0xFD0, the sphere collider unless its kind is 1, and the skeleton; in src/game/unsorted/free_models_fd0.cpp"
+29,003b9ff4,FUN_003b9ff4,near_miss,12,the order of the vector's loads and stores
+29,0044c4d8,FUN_0044c4d8,match,0,"runs FUN_00448140, and keeps the value at +0x60 at 5 or more for the kind 70; in src/game/unsorted/keep_at_least_5.cpp"
+29,0044c51c,FUN_0044c51c,match,0,"runs FUN_00492a50, and keeps the value at +0x60 at 5 or more for the kind 70; in src/game/unsorted/keep_at_least_5.cpp"
+29,0044c560,FUN_0044c560,match,0,"runs FUN_0043b0a4, and keeps the value at +0x60 at 5 or more for the kind 70; in src/game/unsorted/keep_at_least_5.cpp"
+29,00469248,FUN_00469248,match,0,a scene command: keeps its byte at +0xC530 of the play state and marks the entrance's region as visited; in src/game/unsorted/region_visited_command.cpp
+29,004dd720,FUN_004dd720,near_miss,4,the order of two calls' arguments; best on RVCT 4.1
+29,00530378,FUN_00530378,match,0,"frees the two models at +0xECC, the model at +0xED4 and the skeleton; in src/game/unsorted/free_models_ecc.cpp"
+29,005930e4,FUN_005930e4,near_miss,4,register choice
+29,005d630c,FUN_005d630c,match,0,clears the object; in src/game/unsorted/clear_sound_object.cpp
+29,005db13c,FUN_005db13c,near_miss,7,the loop's registers differ; best on RVCT 4.1
+29,005fbe84,FUN_005fbe84,match,0,the constructor of the class at vtable 0x63C740; in src/game/grezzo/class_0063c740.cpp
+29,00602a38,FUN_00602a38,match,0,"opens the screen: its layout, its sound and its state; in src/game/unsorted/open_screen_5743.cpp"
+29,006106a0,FUN_006106a0,near_miss,4,register choice
+29,0011ece0,FUN_0011ece0,near_miss,3,a singleton's getter: the game reaches its guard from the address of another singleton's in the same file
+29,00126294,FUN_00126294,near_miss,9,the order of the stores and the registers they use
+29,00132c3c,FUN_00132c3c,near_miss,9,the order of the stores and the registers they use
+29,00136868,FUN_00136868,match,0,passes its arguments on to FUN_00148ab0 with the bound command list; in src/sdk/gl_draw_calls.cpp
+29,00136954,FUN_00136954,match,0,passes its arguments on to FUN_00148d58 with the bound command list; in src/sdk/gl_draw_calls.cpp
+29,0013e910,FUN_0013e910,match,0,"clears the state but its five words at +0x4C, sets the size to 160 by 120 and calls FUN_0013e958; in src/game/unsorted/start_160_by_120.cpp"
+29,0014c34c,FUN_0014c34c,near_miss,4,register choice
+29,00156acc,FUN_00156acc,near_miss,2,the two sides of a compare are swapped
+29,00166c7c,FUN_00166c7c,match,0,"reads the previous entry when FUN_0017bda0 and FUN_00166a14 allow it, or -1; in src/game/unsorted/previous_entry.cpp"
+29,0017d1e0,FUN_0017d1e0,skipped,,a singleton's getter: its guard is reached from the address of another singleton's in the same file
+29,001882f8,FUN_001882f8,skipped,,a singleton's getter: its guard is reached from the address of another singleton's in the same file
+29,0018bd54,FUN_0018bd54,skipped,,a singleton's getter: its guard is reached from the address of another singleton's in the same file
+29,00193b54,FUN_00193b54,near_miss,3,the order of the field loads; best on RVCT 4.1
+29,001b2cf8,FUN_001b2cf8,match,0,passes its arguments to FUN_001c5ba0 or FUN_001c5ae8; in src/game/unsorted/pass_with_flags.cpp
+29,001bd15c,FUN_001bd15c,match,0,the day of a time in milliseconds; in src/game/unsorted/date_from_time.cpp
+29,001bd21c,FUN_001bd21c,match,0,the year of a time in milliseconds; in src/game/unsorted/date_from_time.cpp
+29,001bd274,FUN_001bd274,match,0,the month of a time in milliseconds; in src/game/unsorted/date_from_time.cpp
+29,001c29b4,FUN_001c29b4,match,0,"keeps the two blocks, and passes the part at +0x50 to the object FUN_001b5c30 returns; in src/game/unsorted/keep_info_and_range.cpp"
+29,001de6e0,FUN_001de6e0,near_miss,8,the loop's registers differ
+29,0020a414,FUN_0020a414,near_miss,2,passes the arguments of a float call on: two registers are set in the other order
+29,002213b8,FUN_002213b8,near_miss,2,passes the arguments of a float call on: two registers are set in the other order
+29,0023d728,FUN_0023d728,match,0,calls FUN_001d2ec8 with a callback chosen by the player's state; in src/game/unsorted/callback_by_player_state.cpp
+29,002499d8,FUN_002499d8,match,0,draws the model with its animation's frame while the Lens of Truth's mask is drawn; in src/game/unsorted/draw_under_lens_mask.cpp
+29,002ec7b0,FUN_002ec7b0,skipped,,the table row is only the start of a longer function: its branches run into 0x2EC920
+29,00303f44,FUN_00303f44,skipped,,"Thumb code and data, not a function the C can produce"
+29,0030bc30,FUN_0030bc30,match,0,"sets its animation by the halfword at +0x8AA, and its next function; in src/game/unsorted/start_action_0056d4a4.cpp"
+29,00373fc0,FUN_00373fc0,match,0,"calls FUN_0040e820 with a clear argument, or updates the player's skeleton; in src/game/unsorted/animate_or_40e820.cpp"
+29,0040c1c0,FUN_0040c1c0,near_miss,1,"calls an actor's magic reset: the game passes the play state from its saved register, where the C passes it from the first argument's"
+29,0041f244,FUN_0041f244,near_miss,5,register choice and one instruction's place
+29,00436c40,FUN_00436c40,near_miss,4,register choice
+29,00439c98,FUN_00439c98,near_miss,1,Magic_Reset's argument comes from the saved register in the game
+29,00439e90,FUN_00439e90,near_miss,1,Magic_Reset's argument comes from the saved register in the game
+29,0043a02c,FUN_0043a02c,near_miss,1,Magic_Reset's argument comes from the saved register in the game
+29,0043a1a0,FUN_0043a1a0,near_miss,1,Magic_Reset's argument comes from the saved register in the game
+29,0043a314,FUN_0043a314,near_miss,1,Magic_Reset's argument comes from the saved register in the game
+29,004947f4,FUN_004947f4,near_miss,6,register choice and the order of the stores
+29,004d072c,FUN_004d072c,near_miss,5,register choice and one instruction's place
+29,004f6ba0,FUN_004f6ba0,match,0,"moves the map's position by a distance on the screen, while the option is 1 and the map is up; in src/game/unsorted/move_map.cpp"
+29,005a4478,FUN_005a4478,match,0,"adds to a number that wraps at a count, for a step of either sign; in src/game/unsorted/wrapped_step.cpp"
+29,005a9d4c,FUN_005a9d4c,near_miss,2,two instructions are in the other order
+29,0060b364,FUN_0060b364,near_miss,9,the shape of the branches differs
+29,0060b690,FUN_0060b690,match,0,"asks the object at +8 first, while it is on, and then FUN_0060ce0c; in src/game/unsorted/ask_object_first.cpp"
+29,00614590,FUN_00614590,near_miss,2,two registers are swapped
+29,00618230,FUN_00618230,match,0,"passes on the value within a day that the object at +0x34 returns, as steps of 1440; in src/game/unsorted/value_within_a_day.cpp"
+29,00619158,__sti___18_entries_771de8_cpp_64e85da1,match,0,the static constructor of the 150 entries at 0x771DE8 and the three floats after them; in src/game/unsorted/entries_771de8.cpp
+29,001042c8,FUN_001042c8,near_miss,1,0x4000000 comes from the literal pool in the game; the C builds it with a mov
+29,001091ac,FUN_001091ac,match,0,a destructor: deletes its two textures; in src/game/unsorted/delete_two_textures.cpp
+29,00129eac,FUN_00129eac,skipped,,the C library's square root with its error check
+29,0012db28,FUN_0012db28,near_miss,2,the game tests a sign with ands and bmi; best on RVCT 4.1
+29,00130cf0,FUN_00130cf0,near_miss,11,the order of the stores in the constructor
+29,00140b10,Graph_RunBoundCmdlist,match,0,runs the bound command list and binds the other one; in src/game/unsorted/swap_command_lists.cpp
+29,001572d4,FUN_001572d4,near_miss,11,the command buffer's pointer is kept in another register
+29,001622f4,FUN_001622f4,near_miss,8,the loop's registers differ
+29,00164bf8,FUN_00164bf8,match,0,returns the block after what FUN_0017b7d8 makes; in src/game/unsorted/block_past_17b7d8.cpp
+29,0016b620,FUN_0016b620,near_miss,5,register choice and one instruction's place
+29,0017aae0,DSP_ReadPipeIfPossible_WithSession,match,0,"reads a pipe of the program's session, or fails without one; in src/game/unsorted/read_dsp_pipe.cpp"
+29,00194ac0,FUN_00194ac0,match,0,"the constructor of the class at vtable 0x63B5F4: its bases, words set to zero and eight parts; RVCT 4.1; in src/sdk/unk_63b5f4_ctor.cpp"
+29,001b41fc,FUN_001b41fc,near_miss,12,the order of the member set-up
+29,001cbaa0,FUN_001cbaa0,near_miss,42,"matches in a file of its own, but the state it uses is defined with FUN_001d04a8, which is then inlined into it"
+29,002268f0,FUN_002268f0,near_miss,2,changes the player's function and keeps the skeleton's byte at +0x5E: the game reaches it from a pointer to skelAnime + 0x3C
+29,0023d494,FUN_0023d494,near_miss,5,register choice and one instruction's place
+29,002bdf0c,FUN_002bdf0c,match,0,passes a copy of the point to FUN_002bdf58 and copies the result back; in src/game/unsorted/copy_point_through_2bdf58.cpp
+29,0038df00,FUN_0038df00,match,0,frees the object at +0x610 and the block at +0x60C; in src/game/unsorted/free_model_610.cpp
+29,003c8480,FUN_003c8480,match,0,frees the object at +0x270 and the block at +0x26C; in src/game/unsorted/free_model_270.cpp
+29,003f219c,FUN_003f219c,near_miss,2,"the grotto door's update: the action function's load and the constant it is compared with are in the other order; RVCT 4.1 gives the game's order, but this is an actor's code"
+29,004f01b0,FUN_004f01b0,near_miss,3,a line against a sphere: the copies of the two points use other registers
+29,00151ff0,FUN_00151ff0,match,0,restarts the sound frames with the console's output mode; in src/game/unsorted/sound_frame_state.cpp

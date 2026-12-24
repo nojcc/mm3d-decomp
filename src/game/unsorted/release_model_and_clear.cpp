@@ -28,32 +28,20 @@ typedef struct Unk34F82C {
 
 extern "C" {
 
-char* FUN_001f1398(void);                  // 0x1F1398
-void FUN_0020b8b8(char* mgr, void* model); // 0x20B8B8
-
 void FUN_0038ddec(Unk38DDEC* self) {
     FUN_0020b8b8(FUN_001f1398(), self->unk_614);
     self->unk_614 = NULL;
 }
-
-char* FUN_001f1398(void);                  // 0x1F1398
-void FUN_0020b8b8(char* mgr, void* model); // 0x20B8B8
 
 void FUN_003a3410(Unk3A3410* self) {
     FUN_0020b8b8(FUN_001f1398(), self->unk_E2C);
     self->unk_E2C = NULL;
 }
 
-char* FUN_001f1398(void);                  // 0x1F1398
-void FUN_0020b8b8(char* mgr, void* model); // 0x20B8B8
-
 void FUN_0040a040(Unk40A040* self) {
     FUN_0020b8b8(FUN_001f1398(), self->unk_1F8);
     self->unk_1F8 = NULL;
 }
-
-char* FUN_001f1398(void);                  // 0x1F1398
-void FUN_0020b8b8(char* mgr, void* model); // 0x20B8B8
 
 void FUN_0034f82c(Unk34F82C* self) {
     FUN_0020b8b8(FUN_001f1398(), self->model);

@@ -12,8 +12,7 @@ typedef struct Unk4C6C64 {
 
 extern "C" {
 
-void FUN_001d2ec8(void* a, void* b, void* c, int d); // 0x1D2EC8
-void FUN_0049199c(void);                             // 0x49199C
+void FUN_0049199c(void); // 0x49199C
 
 void FUN_004c6c64(void* self, Unk4C6C64* play) {
     FUN_001d2ec8(self, play, (void*)FUN_0049199c, 0);

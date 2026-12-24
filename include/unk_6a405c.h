@@ -16,6 +16,8 @@ typedef struct Unk6A405C {
 extern "C" {
 extern Unk6A405C D_006A405C;
 extern OsLightEvent D_006A4064; // signalled when the frames start again
+
+void FUN_001d04a8(void); // 0x1D04A8
 }
 
 #endif

@@ -14,8 +14,6 @@ typedef struct Unk26E4A4 {
 
 extern "C" {
 
-void FUN_0012a3b4(void* model, s16 value); // 0x12A3B4
-
 void FUN_0026e4a4(Unk26E4A4* self) {
     FUN_0012a3b4(self->model, self->unk_1FC);
     FUN_001fe898(self->model, &self->mtx);

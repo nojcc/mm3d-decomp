@@ -3,6 +3,7 @@
 #define MM3D_UNK_6A3EA4_H
 
 #include "types.h"
+#include "grezzo/result.h"
 
 typedef struct Unk6A3EA4 {
     /* 0x00 */ s8 unk_00; // FUN_005c741c: whether it unloaded the program
@@ -26,6 +27,8 @@ s32 DSP_LoadComponent(void* session, const void* component, u32 size, u16 progra
                       s8* loaded);                  // 0x151C24
 s32 DSP_UnloadComponent(void* session);             // 0x151C84
 s32 DSP_ForceHeadphoneOut(void* session, s8 force); // 0x151CAC
+Result DSP_ReadPipeIfPossible(void* session, s32 channel, s32 peer, void* buffer, u32 size,
+                              u16* read); // 0x192D34
 }
 
 #endif

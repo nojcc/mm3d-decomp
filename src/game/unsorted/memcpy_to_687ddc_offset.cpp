@@ -5,7 +5,6 @@
 
 extern "C" {
 
-u32 FUN_001807d8(void* p);   // 0x1807D8
 void* FUN_00146190(void* p); // 0x146190
 
 void FUN_00503534(u32 size, void* src) {

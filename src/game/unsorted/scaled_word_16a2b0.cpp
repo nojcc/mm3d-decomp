@@ -11,8 +11,6 @@ typedef struct Unk15A91CInfo {
 
 extern "C" {
 
-s32 FUN_0016a2b0(void* arg, Unk15A91CInfo* out); // 0x16A2B0
-
 u32 FUN_0015a91c(void* self, void* arg) {
     Unk15A91CInfo info;
     u32 count = 0;

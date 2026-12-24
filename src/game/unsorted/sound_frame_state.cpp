@@ -1,12 +1,15 @@
 /* armcc 5.04 b82 matched TU. */
 /* FUN_00151f6c, FUN_00151fa8 and FUN_001d04a8 (0x151F6C, 0x151FA8, 0x1D04A8): restart and stop the sound frames, and
- * wait for the next one. FUN_001d9918 (0x1D9918) returns the output mode. The file defines their state and event: the
- * code reaches one from the other's address. No assert string names the file, so the name is a placeholder. Written
- * from the game's code. */
+ * wait for the next one. FUN_00151ff0 (0x151FF0) restarts them with the console's output mode, which FUN_001d9918
+ * (0x1D9918) returns. The file defines their state and event: the code reaches one from the other's address. No assert
+ * string names the file, so the name is a placeholder. Written from the game's code. */
 #include "global.h"
+#include "sdk/sound.h"
 #include "sdk/time.h"
 #include "unk_6a405c.h"
 #include "unk_voices.h"
+
+#define OS_SHARED_SOUND_MODE (*(volatile s8*)0x1FF810C0)
 
 // A data synchronisation barrier.
 static inline void DataSyncBarrier(void) {
@@ -38,6 +41,21 @@ void FUN_00151fa8(void) {
         D_006A405C.stopping = true;
         FUN_0016332c(&D_007C1754, true);
         D_006A405C.stopped = true;
+    }
+}
+
+void FUN_00151ff0(void) {
+    if (D_006A405C.active & D_006A405C.stopped) {
+        s32 mode;
+
+        FUN_00162efc(&D_007C1754, true);
+        mode = OS_SHARED_SOUND_MODE;
+        D_006A405C.mode = mode;
+        FUN_00193494(&D_007C1704, mode);
+        D_006A405C.stopped = false;
+        D_006A405C.stopping = false;
+        DataSyncBarrier();
+        FUN_0017a900(&D_006A4064);
     }
 }
 

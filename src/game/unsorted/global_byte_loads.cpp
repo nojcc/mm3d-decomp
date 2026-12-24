@@ -19,7 +19,6 @@ extern char D_00656B44;
 extern char D_00656B8C;
 extern char D_00667848;
 extern char D_00685A50;
-extern char D_006A39EC;
 extern char D_006A3DF8;
 extern char D_006A4030;
 extern char D_006A4080;
@@ -44,7 +43,7 @@ void FUN_00105e34(Unk63BB04* value) {
 }
 
 void FUN_00105e90(void* value) {
-    *(void**)&D_006A39EC = value;
+    D_006A39EC.unk_0 = value;
 }
 
 void FUN_001091f8(void* value) {
