@@ -4,13 +4,13 @@
  * func_80BAD004 in its own unit. `this` is `self`. Its own copy of the schedule, so the matched functions
  * keep theirs. The talk distance is 200, and the text is 0x2A3A. Where mm calls Actor_MoveWithGravity, the
  * game sets unk_B30 and copies world.pos to unk_B24.
- * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6). */
+ * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6), and CopyVec3f
+ * a whole vector. */
 #include "game/actors/En_Suttari/z_en_suttari.h"
+#include "copy_vec3f.h"
 
 extern "C" {
 
-#ifdef NON_MATCHING
-// 2 words off, same size. The game sets unk_B30 through r0; armcc uses r1. The three position copies match.
 void func_80BAD004(EnSuttari* self, PlayState* play) {
     ScheduleOutput scheduleOutput;
 
@@ -31,9 +31,6 @@ void func_80BAD004(EnSuttari* self, PlayState* play) {
         Actor_OfferTalkNearColChkInfoCylinder(&self->actor, play);
     }
     self->unk_B30 = true;
-    CopyF32(&self->unk_B24.x, &self->actor.world.pos.x);
-    CopyF32(&self->unk_B24.y, &self->actor.world.pos.y);
-    CopyF32(&self->unk_B24.z, &self->actor.world.pos.z);
+    CopyVec3f(&self->unk_B24, &self->actor.world.pos);
 }
-#endif
 }

@@ -258,9 +258,10 @@ A function can be named before anyone writes it in C, if the evidence holds:
    - **The float-copy exception: `CopyF32`.** Where the game's bytes copy a float through a
      core register (`ldr`/`str`, the `core-copy` pattern of `tools/float_copies.py`), write that
      copy as `CopyF32(&dst, &src)` (`include/functions.h`); a Vec3f copied that way is three
-     `CopyF32`, one per float. Everywhere else a float is copied by plain assignment. The game
-     copies floats both ways: 1,029 functions copy one through core registers, 115 only through
-     VFP, and 52 do both. No armcc 5.04 build reproduces the core-register copy from plain C
+     `CopyF32`, one per float, or one `CopyVec3f` (`include/copy_vec3f.h`) where the game's bytes
+     match only when the whole vector goes through one inline function. Everywhere else a float is
+     copied by plain assignment. The game copies floats both ways: 1,029 functions copy one through
+     core registers, 115 only through VFP, and 52 do both. No armcc 5.04 build reproduces the core-register copy from plain C
      (b82, which matches everything else, and b27 copy through VFP; RVCT 4.1 copies through core
      registers but changes most other code), and a helper used throughout a file breaks placed
      functions that copy through VFP (`.plans/COPY_HELPER_REPORT.md` locally;

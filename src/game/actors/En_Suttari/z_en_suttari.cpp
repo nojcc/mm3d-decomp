@@ -15,9 +15,11 @@
  * R_TIME_SPEED + timeSpeedOffset drops mm's `(void)0,`. func_80BAB434 (inlined) steps unk3F4 by 0x2AB (mm's 0x400,
  * scaled by 2 / 3 for 30 frames a second). EnSuttari_GetActorById, func_80BAB374 and func_80BAB434 are static: MM3D
  * inlines them. mm's D_80BAE820 is sEnSuttariScheduleScript, data at 0x0068412A.
- * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6).
+ * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6), and CopyVec3f
+ * a whole vector.
  */
 #include "game/actors/En_Suttari/z_en_suttari.h"
+#include "copy_vec3f.h"
 #include "game/actors/En_Elf/z_en_elf.h"
 
 extern "C" {
@@ -419,8 +421,6 @@ void func_80BAD2B4(EnSuttari* self, PlayState* play) {
     func_80BAB374(self, play);
 }
 
-#ifdef NON_MATCHING
-// 2 words off: the game sets unk_B30 through r0 (mov r0, #1; strb r0), armcc through r1.
 void func_80BAD5F8(EnSuttari* self, PlayState* play) {
     ScheduleOutput scheduleOutput;
     s32 endFrame = FUN_00240c08(&self->skelAnime, sEnSuttariAnimationInfo[self->animIndex].animation);
@@ -454,14 +454,9 @@ void func_80BAD5F8(EnSuttari* self, PlayState* play) {
         }
     }
     self->unk_B30 = true;
-    CopyF32(&self->unk_B24.x, &self->actor.world.pos.x);
-    CopyF32(&self->unk_B24.y, &self->actor.world.pos.y);
-    CopyF32(&self->unk_B24.z, &self->actor.world.pos.z);
+    CopyVec3f(&self->unk_B24, &self->actor.world.pos);
 }
-#endif
 
-#ifdef NON_MATCHING
-// 2 words off: the game sets unk_B30 through r0 (mov r0, #1; strb r0), armcc through r1.
 void func_80BAD7F8(EnSuttari* self, PlayState* play) {
     ScheduleOutput scheduleOutput;
     s32 endFrame = FUN_00240c08(&self->skelAnime, sEnSuttariAnimationInfo[self->animIndex].animation);
@@ -497,12 +492,9 @@ void func_80BAD7F8(EnSuttari* self, PlayState* play) {
             }
         }
         self->unk_B30 = true;
-        CopyF32(&self->unk_B24.x, &self->actor.world.pos.x);
-        CopyF32(&self->unk_B24.y, &self->actor.world.pos.y);
-        CopyF32(&self->unk_B24.z, &self->actor.world.pos.z);
+        CopyVec3f(&self->unk_B24, &self->actor.world.pos);
     }
 }
-#endif
 
 void func_80BADA08(EnSuttari* self, PlayState* play) {
     if (Actor_TalkOfferAccepted(&self->actor, &play->state)) {

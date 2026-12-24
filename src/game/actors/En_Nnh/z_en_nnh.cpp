@@ -4,14 +4,12 @@
  * Function bodies unchanged but for `this`, which is `self` in C++ as in zeldaret/oot3d.
  * EnNnh_Init makes the model with FUN_001f4fec(actor, play, &model, 0, NULL) and stores EnNnh_WaitForDialogue
  * directly (mm's EnNnh_SetupWaitForDialogue, inlined here).
- * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6). */
+ * CopyVec3f copies a vector where the game's bytes copy it through core registers (CONTRIBUTING section 6). */
 #include "game/actors/En_Nnh/z_en_nnh.h"
+#include "copy_vec3f.h"
 
 extern "C" {
 
-#ifdef NON_MATCHING
-// 17 words off, one short: the three CopyF32 of focus.pos become one ldm, and the y store is dropped
-// before the add. The game copies x, y and z one word at a time and reloads y for the add.
 void EnNnh_Init(Actor* thisx, PlayState* play) {
     EnNnh* self = (EnNnh*)thisx;
 
@@ -20,13 +18,10 @@ void EnNnh_Init(Actor* thisx, PlayState* play) {
     Collider_InitCylinder(play, &self->collider);
     Collider_SetCylinder(play, &self->collider, &self->actor, &sEnNnhCylinderInit);
     self->actor.attentionRangeType = ATTENTION_RANGE_1;
-    CopyF32(&self->actor.focus.pos.x, &self->actor.world.pos.x);
-    CopyF32(&self->actor.focus.pos.y, &self->actor.world.pos.y);
-    CopyF32(&self->actor.focus.pos.z, &self->actor.world.pos.z);
+    CopyVec3f(&self->actor.focus.pos, &self->actor.world.pos);
     self->actor.focus.pos.y += 30.0f;
     self->actionFunc = EnNnh_WaitForDialogue;
 }
-#endif
 
 static void EnNnh_SetupDialogue(EnNnh* self) {
     self->actionFunc = EnNnh_Dialogue;

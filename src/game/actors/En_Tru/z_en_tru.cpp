@@ -18,9 +18,11 @@
  * func_80A87B48 (NON_MATCHING context, for its static's guard): the hover waits for the end of animation 12 within 20
  * frames, the white fade lasts 30 frames with its alpha scaled by 2/3, and Tatl's exchange item is cleared from
  * Link's byte at +0x11DCF.
- * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6).
+ * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6), and CopyVec3f
+ * a whole vector.
  */
 #include "game/actors/En_Tru/z_en_tru.h"
+#include "copy_vec3f.h"
 
 extern "C" {
 
@@ -73,9 +75,6 @@ static void func_80A85AA4(EnTruUnkStruct* arg0, Vec3f* arg1, f32 arg2, f32 arg3,
     }
 }
 
-#ifdef NON_MATCHING
-// 20 words off: the game keeps arg2 in r5 and arg3 in r6 (armcc the reverse) and copies the vectors through r1
-// (armcc r0).
 void func_80A85E2C(EnTruUnkStruct* arg0, Vec3f* arg1, Vec3f* arg2, Vec3f* arg3, f32 arg4, f32 arg5, f32 arg6,
                    s32 arg7) {
     s32 i;
@@ -85,27 +84,21 @@ void func_80A85E2C(EnTruUnkStruct* arg0, Vec3f* arg1, Vec3f* arg2, Vec3f* arg3, 
             arg0->unk_02 = Rand_ZeroFloat(4.0f) + arg6;
             arg0->unk_01 = arg0->unk_02;
             arg0->unk_00 = arg7;
-            CopyF32(&arg0->unk_04.x, &arg1->x);
-            CopyF32(&arg0->unk_04.y, &arg1->y);
-            CopyF32(&arg0->unk_04.z, &arg1->z);
-            CopyF32(&arg0->unk_1C.x, &arg3->x);
-            CopyF32(&arg0->unk_1C.y, &arg3->y);
-            CopyF32(&arg0->unk_1C.z, &arg3->z);
-            CopyF32(&arg0->unk_10.x, &arg2->x);
-            CopyF32(&arg0->unk_10.y, &arg2->y);
-            CopyF32(&arg0->unk_10.z, &arg2->z);
+            CopyVec3f(&arg0->unk_04, arg1);
+            CopyVec3f(&arg0->unk_1C, arg3);
+            CopyVec3f(&arg0->unk_10, arg2);
             arg0->unk_28 = arg4;
             arg0->unk_2C = arg5;
             break;
         }
     }
 }
-#endif
 
 #ifdef NON_MATCHING
-// 66 words off: register allocation (the game keeps 0x1FFE and the inlined func_80A85E2C's constants in other
-// registers, and computes Rand_ZeroOne() * 4.0f + 12.0f with the operands the other way round). The game inlines
-// func_80A85E2C here, so this needs func_80A85E2C in the file.
+// About 84 words off: the game inlines func_80A85E2C here, and armcc calls it now that its copies are CopyVec3f. With
+// it inlined (three CopyF32 a copy) it was 66 off: register allocation (the game keeps 0x1FFE and the inlined
+// func_80A85E2C's constants in other registers, and computes Rand_ZeroOne() * 4.0f + 12.0f with the operands the other
+// way round). The game inlines func_80A85E2C here, so this needs func_80A85E2C in the file.
 s32 func_80A86460(EnTru* self) {
     s32 i;
     Vec3f spB0;

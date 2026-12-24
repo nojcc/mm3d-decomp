@@ -11517,3 +11517,12 @@ run,address,name,outcome,words_off,reason
 27,00108328,FUN_00108328,near_miss,24,"the five shared memory addresses are computed in another order, with one kept in ip"
 27,0013c860,FUN_0013c860,near_miss,41,the callback table is cleared by one counted loop over three arrays; the C unrolls it
 28,0012f7a8,FUN_0012f7a8,match,0,"a request with header 0x140000 that returns its result; built with RVCT 4.1 b1049; in src/sdk/gspgpu.cpp"
+28,003edf30,func_80BAD7F8,match,0,the position saved in unk_B24 is copied as one vector (CopyVec3f)
+28,003c25e0,func_80BAD5F8,match,0,the position saved in unk_B24 is copied as one vector (CopyVec3f)
+28,00347190,func_80BAD004,match,0,the position saved in unk_B24 is copied as one vector (CopyVec3f)
+28,002b1f74,func_80A85E2C,match,0,the particle's three vectors are each copied whole (CopyVec3f)
+28,0032623c,EnNnh_Init,match,0,the focus position is copied as one vector (CopyVec3f)
+28,003837e8,func_80B4296C,near_miss,6,"with CopyVec3f only the registers of the zubora's textId are swapped; an s32 textId parameter gives them but breaks func_80B41CBC, which needs u16"
+28,002d06f4,func_80B42D28,near_miss,6,"with CopyVec3f and actionFunc set before textId: the first two copied floats go through r1 where the game uses r2, and actionFunc is stored one instruction early"
+28,003a0804,EnNeoReeba_ChooseAction,near_miss,4,"with CopyVec3f and EnNeoReeba_SetupMove setting playSpeed and speed first: the game stores playSpeed through a kept skelAnime + 0x3C, armcc through self"
+28,00551f3c,EnJso2_BlowUp,near_miss,28,"the bomb's position set in an inline function with CopyVec3f: the game reads self->bomb again before y and z, which no core-register copy tried does; plain assignment does but copies through VFP (8 off)"
