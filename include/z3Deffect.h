@@ -157,9 +157,14 @@ typedef struct EffectBlureElement {
 
 typedef struct EffectBlure {
     /* 0x000 */ EffectBlureElement elements[16];
-    /* 0x240 */ char unk_240[0x20];
+    /* 0x240 */ char unk_240[0x10];
+    /* 0x250 */ u8 p1StartColor[4];
+    /* 0x254 */ u8 p2StartColor[4];
+    /* 0x258 */ u8 p1EndColor[4];
+    /* 0x25C */ u8 p2EndColor[4];
     /* 0x260 */ u8 numElements;
-    /* 0x261 */ char unk_261[0x27];
+    /* 0x261 */ u8 elemDuration;
+    /* 0x262 */ char unk_262[0x26];
 } EffectBlure; // size = 0x288
 
 typedef struct {

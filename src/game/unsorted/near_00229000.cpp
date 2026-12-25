@@ -39,8 +39,8 @@ void FUN_0022a96c(void* a, void* b) {
     FUN_001d2ec8(a, b, (void*)FUN_0022ed3c, 0);
 }
 
-float FUN_0022dd30(char* self, float value) {
-    return *(float*)(self + 0x48) - value;
+f32 FUN_0022dd30(SkelAnime* skelAnime, f32 frame) {
+    return skelAnime->curFrame - frame;
 }
 
 u32 FUN_0022ccbc(CollisionContext* colCtx, CollisionPoly* poly, s32 bgId) {

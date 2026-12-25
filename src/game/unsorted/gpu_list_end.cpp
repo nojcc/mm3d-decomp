@@ -3,14 +3,10 @@
  * the buffer is on a 16-byte boundary, so that the list ends on one. Written from the game's code. */
 #include "grezzo/gpu_command_buffer.h"
 
-typedef struct Unk140D84 {
-    /* 0x0 */ GpuCommandBuffer* buf;
-} Unk140D84;
-
 extern "C" {
 
-void FUN_00140d84(Unk140D84* self) {
-    GpuCommandBuffer* buf = self->buf;
+void FUN_00140d84(Unk140E10* self) {
+    GpuCommandBuffer* buf = self->cur;
     u32* cur = GpuCommandBuffer_GetCur(buf);
 
     if (!(FUN_00146354(buf) & 15)) {

@@ -257,6 +257,19 @@ void EffectSsHitmark_SpawnFixedScale(PlayState* play, s32 type, Vec3f* pos) {
     EffectSsHitmark_Spawn(play, type, 300, pos);
 }
 
+// mm's EffectSsHitmark_SpawnCustomScale with one more argument: MM3D has three marks for each kind.
+void FUN_004f9374(PlayState* play, s32 type, s32 kind, s32 scale, Vec3f* pos) {
+    kind *= 3;
+    if (type >= 0) {
+        kind += type % 3;
+        EffectSsHitmark_Spawn(play, kind, scale, pos);
+    } else {
+        EffectSsHitmark_Spawn(play, kind, scale, pos);
+        EffectSsHitmark_Spawn(play, -1, scale, pos);
+        EffectSsHitmark_Spawn(play, -1, scale, pos);
+    }
+}
+
 void EffectSsBomb2_SpawnLayered(PlayState* play, Vec3f* pos, Vec3f* velocity, Vec3f* accel, s16 scale, s16 scaleStep) {
     EffectSsBomb2InitParams initParams;
 

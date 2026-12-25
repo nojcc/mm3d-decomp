@@ -7,6 +7,13 @@
 
 #include "global.h"
 
+// The identity the layouts' code hands to a layout's slot 4: a COMDAT static of its own, apart from
+// Mtx34::Identity()'s.
+inline const Mtx34& UiLayout_IdentityMtx() {
+    static const Mtx34 sIdentity(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f);
+    return sIdentity;
+}
+
 // The word at +0x20 of an entry is a class whose virtual at offset 0x24 takes the argument.
 struct Unk63AB30Child {
     virtual void vfunc_00();

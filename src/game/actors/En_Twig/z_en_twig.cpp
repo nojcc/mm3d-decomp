@@ -5,7 +5,7 @@
  * sRingCount and sRingNotCollected are PlayState's; the function-local Vec3f statics (D_80AC10D0, sKiraVel and
  * sKiraAccel) are built at run time on first use (Vec3fCtor; mm's are constant data). func_80AC0AC8 turns the ring
  * every 6 frames (unk_17A counts to 5, mm's 3), adding 0x2000 before it clears the counter, and reads the player's
- * waist through FUN_0022323c; FUN_0024a378 is mm's SubS_ConstructPlane, FUN_001d8ce4 its Math3D_LineSegVsPlane,
+ * waist through FUN_0022323c; FUN_0024a378 is mm's SubS_ConstructPlane,
  * FUN_004e9810 and FUN_004d66a0 its DynaPoly_EnableCollision and DynaPoly_DisableCollision. func_80AC0CC4 is
  * static (MM3D inlines it). func_80AC0D2C turns and shrinks by 2 / 3 of mm's steps (30 frames a second) and calls
  * FUN_001e8770, a copy of Rand_Centered. */
@@ -37,8 +37,8 @@ void func_80AC0AC8(EnTwig* self, PlayState* play) {
     }
     FUN_0024a378(&self->dyna.actor.world.pos, &D_80AC10D0, &self->dyna.actor.shape.rot, &sp4C);
     if ((play->sCurrentRing == RACERING_GET_PARAM_FE0(&self->dyna.actor)) &&
-        FUN_001d8ce4(sp4C.normal.x, sp4C.normal.y, sp4C.normal.z, sp4C.originDist, &self->unk_180,
-                     FUN_0022323c(player, PLAYER_BODYPART_WAIST), &sp40, 0)) {
+        Math3D_LineSegVsPlane(sp4C.normal.x, sp4C.normal.y, sp4C.normal.z, sp4C.originDist, &self->unk_180,
+                              FUN_0022323c(player, PLAYER_BODYPART_WAIST), &sp40, 0)) {
         if (Math3D_Vec3fDistSq(&self->dyna.actor.world.pos, &sp40) <= SQ(self->dyna.actor.scale.x * 0.345f * 40.0f)) {
             func_80AC0CC4(self, play);
             return;

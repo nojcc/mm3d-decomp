@@ -74,6 +74,13 @@ typedef struct MessageContext {
 #define MSGMODE_TEXT_START 1        // mm's: a message is starting (Message_StartTextbox)
 #define MSGMODE_TEXT_CONTINUING 5   // mm's: the next message in the same box (Message_ContinueTextbox)
 #define MSGMODE_OCARINA_PLAYING 0xD // mm's: the ocarina in free play (MessageWindow.msgMode, docs/ocarina.md)
+#define MSGMODE_SONG_DEMONSTRATION_DONE 0x1B
+#define MSGMODE_OCARINA_AWAIT_INPUT 0x20
+#define MSGMODE_21 0x21
+#define MSGMODE_37 0x37
+#define MSGMODE_3A 0x3A
+#define MSGMODE_3D 0x3D
+#define MSGMODE_40 0x40
 
 // MessageContext.ocarinaMode; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64ocarina.h, as far as
 // it is used.
@@ -212,16 +219,24 @@ typedef enum FaceReactionSet {
 
 // The message window (gMessageObject) and MessageMgr_Get's manager, as far as the C reads them.
 typedef struct MessageWindow {
-    /* 0x000 */ char unk_000[0x3DC];
-    /* 0x3DC */ s32 msgLength; // mm's msgCtx.msgLength, read as a word (func_8096B174)
+    /* 0x000 */ char unk_000[0x3B8];
+    /* 0x3B8 */ u8 unk_3B8; // the kind of the number to enter: 7 and 8 rupees, 9 the bombers' code, 10 the lottery's
+    /* 0x3B9 */ char unk_3B9[0x23];
+    /* 0x3DC */ s32
+        msgLength; // read where mm reads msgCtx.msgLength (func_8096B174): the window's state, 0 when closed
     /* 0x3E0 */ char unk_3E0[0x14];
-    /* 0x3F4 */ s32 textId; // MessageWindow_SetText's id (it stores a word): mm's msgCtx.currentTextId
-    /* 0x3F8 */ char unk_3F8[0x34];
+    /* 0x3F4 */ s32 textId;     // MessageWindow_SetText's id (it stores a word): mm's msgCtx.currentTextId
+    /* 0x3F8 */ s32 nextTextId; // the message that follows, or -1 (FUN_001c4e2c), as mm's msgCtx.nextTextId
+    /* 0x3FC */ char unk_3FC[0x8];
+    /* 0x404 */ s32 unk_404; // the page shown (FUN_001c4e2c)
+    /* 0x408 */ s32 unk_408; // the count of pages
+    /* 0x40C */ char unk_40C[0x20];
     /* 0x42C */ s32 msgMode;     // FUN_001ccdc4 stores it unless it is MSGMODE_TEXT_CLOSING
     /* 0x430 */ s32 choiceIndex; // mm's msgCtx.choiceIndex; MessageWindow_SetText stores a word
     /* 0x434 */ char unk_434[0x7];
     /* 0x43B */ u8 unk_43B; // Message_CloseTextbox plays its sound only when it is set
-    /* 0x43C */ char unk_43C[0x8];
+    /* 0x43C */ char unk_43C[0x4];
+    /* 0x440 */ s32 stateTimer;         // read where mm reads msgCtx.stateTimer (FUN_001c4e2c)
     /* 0x444 */ struct PlayState* play; // read by the manager's message variables (class_0063d48c.cpp)
 } MessageWindow;
 

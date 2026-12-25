@@ -34,6 +34,7 @@
 #define NA_SE_EV_KID_HORSE_RUN 0x1000299
 #define NA_SE_EV_HORSE_GROAN 0x100026C
 #define NA_SE_EV_HORSE_NEIGH 0x100025B
+#define NA_SE_EV_KID_HORSE_LAND2 0x1000281
 #define NA_SE_EV_KID_HORSE_SANDDUST 0x1000282
 
 #define ENHORSE_ANIM_LINK_CHILD_00BDE0 ((struct AnimationHeader*)21) // mm's object_horse_link_child_Anim_00BDE0

@@ -18,6 +18,8 @@ struct Actor;
 #define FLOOR_TYPE_5 5
 #define FLOOR_TYPE_8 8
 #define FLOOR_TYPE_9 9
+#define FLOOR_TYPE_14 14
+#define FLOOR_TYPE_15 15
 // A wall type's flags (sWallFlags, SurfaceType_GetWallFlags)
 #define WALL_FLAG_0 (1 << 0)
 #define WALL_FLAG_1 (1 << 1)

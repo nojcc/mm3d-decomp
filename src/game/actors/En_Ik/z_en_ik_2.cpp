@@ -1,5 +1,7 @@
 /* armcc 5.04 b82 matched TU. */
-/* FUN_00376d88 (0x376D88): blocks the player's attack: raises its guard for 30 frames. Written from the game's code. */
+/* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0), commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69,
+ * src/overlays/actors/ovl_En_Ik/z_en_ik.c: EnIk_IsChangingAction, with EnIk_SetupBlock inlined. MM3D's differences: the
+ * animation is an index, and the guard lasts 30 frames (mm's 20). */
 #include "game/actors/En_Ik/z_en_ik.h"
 
 extern "C" {
@@ -12,8 +14,8 @@ static inline void EnIk_SetupBlock(EnIk* self) {
     self->actionFunc = EnIk_Block;
 }
 
-s32 FUN_00376d88(EnIk* self, PlayState* play) {
-    if (self->unk_E7C != 0 && self->actionFunc != EnIk_Block &&
+s32 EnIk_IsChangingAction(EnIk* self, PlayState* play) {
+    if (self->drawArmorFlags != 0 && self->actionFunc != EnIk_Block &&
         func_800BE184(play, &self->actor, 100.0f, 0x2710, 0x4000, self->actor.shape.rot.y)) {
         EnIk_SetupBlock(self);
         return true;

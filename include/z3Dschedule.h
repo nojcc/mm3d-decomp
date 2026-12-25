@@ -408,6 +408,7 @@ extern "C" {
 
 s32 Schedule_RunScript(struct PlayState* play, ScheduleScript* script, ScheduleOutput* output); // 0x3DCB88
 ScheduleData* FUN_0018efd0(void);                                                               // 0x18EFD0
+ScheduleStepLinks* FUN_001c6260(ScheduleData* self, s32 step);                                  // 0x1C6260
 ScheduleEventQueue* FUN_001cfcac(void);       // 0x1CFCAC: returns the queue at 0x6B7C58, built on first use
 s32 FUN_001bb178(ScheduleEventQueue* queue);  // 0x1BB178: whether it is empty
 void FUN_00112998(ScheduleEventQueue* queue); // 0x112998: empties it

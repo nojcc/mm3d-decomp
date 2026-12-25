@@ -352,6 +352,7 @@ vaddr,name,unit
 0065e3b4,sBgSpoutFireCylinderInit,
 0065e438,sBoss01DustPrimColor,
 0065e43c,sBoss01DustEnvColor,
+0065ebc0,D_0065EBC0,
 006600a2,D_006600A2,
 006600a9,sDustPrimColor,src/game/actors/Boss_07/z_boss_07
 006600ad,sDustEnvColor,src/game/actors/Boss_07/z_boss_07
@@ -929,6 +930,9 @@ vaddr,name,unit
 00686e10,D_00686E10,
 00686e40,D_809C1000,
 00686e48,sEnWarptagInitChain,
+0068718c,_ZGVsAccel,src/game/actors/En_Wf/z_en_wf_5
+00687190,D_809942E8,src/game/actors/En_Wf/z_en_wf_5
+00687194,D_809942EC,src/game/actors/En_Wf/z_en_wf_5
 00687578,sPlatformIndex,src/game/actors/En_Wiz_Brock/z_en_wiz_brock
 00687754,sEnZoCylinderInit,
 0068778c,sEnZoColChkInfoInit,
@@ -1070,9 +1074,11 @@ vaddr,name,unit
 0068d59c,D_0068D59C,
 0068d5fc,D_0068D5FC,
 0068dfea,D_0068DFEA,
+0068dffd,D_0068DFFD,
 0068e024,D_0068E024,
 0068ee68,D_0068EE68,
 0068fafc,sPlayerItemChangeInfo,
+006908d1,D_006908D1,
 0069159c,sPlayerDListGroups,
 006919ac,D_006919AC,
 006919c6,D_006919C6,
@@ -1180,7 +1186,8 @@ vaddr,name,unit
 006b0a4c,_ZGVZN15UiCommonLayouts3GetEvE9sInstance,
 006b0a50,_ZZN15UiCommonLayouts3GetEvE9sInstance,
 006b0ab4,_ZGVZN9Matrix2x38IdentityEvE9sIdentity,
-006b0ac4,_ZGVZN5Mtx348IdentityEvE9sIdentity,
+006b0abc,_ZGVZN5Mtx348IdentityEvE9sIdentity,
+006b0ac4,_ZGVZ20UiLayout_IdentityMtxvE9sIdentity,
 006b0af0,D_006B0AF0,
 006b0af5,D_006B0AF5,
 006b0b00,_ZGVZN13LayoutManager3GetEvE9sInstance,
@@ -1288,6 +1295,7 @@ vaddr,name,unit
 0079ba74,sKiraVel,src/game/actors/En_Twig/z_en_twig
 0079ba80,sKiraAccel,src/game/actors/En_Twig/z_en_twig
 0079ba98,sEnWaterEffectZeroVec,
+0079babc,sAccel,src/game/actors/En_Wf/z_en_wf_5
 0079bae0,sEnZoDamageTable,
 0079bba8,sWaitingCutsceneList,
 0079bbb9,D_0079BBB9,
@@ -1356,7 +1364,8 @@ vaddr,name,unit
 007cd980,_ZZN9Unk7CD9803GetEvE9sInstance,
 007cdb30,_ZZN9Unk7CDB303GetEvE9sInstance,
 007cdb98,_ZZN9Matrix2x38IdentityEvE9sIdentity,
-007cdc44,_ZZN5Mtx348IdentityEvE9sIdentity,
+007cdbd4,_ZZN5Mtx348IdentityEvE9sIdentity,
+007cdc44,_ZZ20UiLayout_IdentityMtxvE9sIdentity,
 007cdc9c,_ZZN13LayoutManager3GetEvE9sInstance,
 007cdd68,_ZZN10SfxPlayMgr3GetEvE9sInstance,
 007ce458,_ZZN9Unk7CE4583GetEvE9sInstance,

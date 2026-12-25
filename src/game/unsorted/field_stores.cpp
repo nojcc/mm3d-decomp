@@ -160,12 +160,12 @@ void FUN_005e5c64(Unk63C030Child* self) {
     self->unk_007 = 1;
 }
 
-void FUN_005e7db4(char* self) {
-    *(uint8_t*)(self + 1268) = 1;
+void FUN_005e7db4(ModelMaterial* self) {
+    self->unk_4F4 = true;
 }
 
-void FUN_005e7dc0(char* self) {
-    *(uint8_t*)(self + 1268) = 0;
+void FUN_005e7dc0(ModelMaterial* self) {
+    self->unk_4F4 = false;
 }
 
 void FUN_005ec03c(char* self) {

@@ -44,7 +44,7 @@ void Unk63B5FC::FUN_005d93dc() {
         }
     }
     if (unk_0D) {
-        FUN_001d0f1c(FUN_001b5c30(), unk_044);
+        FUN_001d0f1c(FUN_001b5c30(), &unk_044);
         unk_0D = 0;
     }
 }

@@ -1,6 +1,7 @@
 /* armcc 5.04 b82 matched TU. */
-/* The movie player's heap: each function makes the player on first use, then takes or gives back a block. The location
- * string of its allocation names MoviePlayer.cpp. Written from the game's code. No zeldaret counterpart. */
+/* The movie player's heap: each function makes the player on first use, then takes or gives back a block; FUN_00158ae0
+ * (0x158AE0) returns the player. The location string of its allocation names MoviePlayer.cpp. Written from the game's
+ * code. No zeldaret counterpart. */
 #include "grezzo/locked_heap.h"
 #include "source_locations.h"
 
@@ -29,6 +30,10 @@ static inline MoviePlayer* GetMoviePlayer(void) {
 }
 
 extern "C" {
+
+MoviePlayer* FUN_00158ae0(void) {
+    return GetMoviePlayer();
+}
 
 void* FUN_00158b28(u32 size) {
     return GetMoviePlayer()->heap.Alloc(size, 0x80);

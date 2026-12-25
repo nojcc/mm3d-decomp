@@ -19,7 +19,7 @@ void FUN_004d5b68(Actor* thisx, PlayState* play) {
     Unk4D5B68* self = (Unk4D5B68*)thisx;
     Mtx34 mtx(self->actor.modelMtx);
 
-    FUN_0059c0d4(GET_PLAYER(play), self->actor.unk_17C, &self->actor.world.pos, 0.0f);
+    FUN_0059c0d4(GET_PLAYER(play), (ModelMaterial*)self->actor.unk_17C, &self->actor.world.pos, 0.0f);
     if (self->model != NULL) {
         FUN_001fe898(self->model, &mtx);
         FUN_0020a898(self->model, 0);

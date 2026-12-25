@@ -160,10 +160,11 @@ typedef struct View {
 } View; // size = 0xA8 (at least)
 
 #define CAMERA_COUNT 4
-#define CAM_ID_MAIN 0      // the index of the main camera
-#define CAM_ID_SUB_FIRST 1 // the index of the first sub camera
-#define CAM_ID_NONE -1     // no camera; some functions take it for the active one
-#define SUB_CAM_ID_DONE 0  // a sub camera id once the cutscene is over
+#define CAM_ID_MAIN 0         // the index of the main camera
+#define CAM_MODE_BOWARROW 0xD // aiming an item (Camera_CheckValidMode); mm's
+#define CAM_ID_SUB_FIRST 1    // the index of the first sub camera
+#define CAM_ID_NONE -1        // no camera; some functions take it for the active one
+#define SUB_CAM_ID_DONE 0     // a sub camera id once the cutscene is over
 
 // A camera setting (Camera_ChangeSetting); from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64camera.h,
 // as far as it is used.

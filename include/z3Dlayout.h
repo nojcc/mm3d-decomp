@@ -3,6 +3,7 @@
 #define MM3D_Z3DLAYOUT_H
 
 #include "types.h"
+#include "color.h"
 #include "z3Dmath.h"
 
 // PlayState.aButtonDoAction: a word cell of the action sheet, or none (docs/hud.md).
@@ -17,6 +18,7 @@
 #define UI_WIDGET_VISIBLE_CHANGED 0x20000 // flags: set by a change; activeFlags: set while visible
 #define UI_WIDGET_TRANSLATE_X 0x100       // flags: translate.x was set; activeFlags: it is the default, 0
 #define UI_WIDGET_TRANSLATE_Y 0x200
+#define UI_WIDGET_TRANSLATE_Z 0x400
 #define UI_WIDGET_SCALE_X 0x800 // flags: scale.x was set; activeFlags: it is the default, 1
 #define UI_WIDGET_SCALE_Y 0x1000
 #define UI_WIDGET_FLAGS_HIDDEN 0x0FFFFF0E
@@ -31,6 +33,71 @@ typedef struct UiWidgetPlace {
     /* 0x48 */ uint32_t flags; // UI_WIDGET_*
     /* 0x4C */ uint32_t activeFlags;
 } UiWidgetPlace; // size = 0x50
+
+#ifdef __cplusplus
+// What a pane draws: a text or a picture (docs/ui.md "Elements"), as far as the C reads it.
+struct UiElement {
+    virtual void vfunc_00();
+    virtual void vfunc_04();
+    virtual void vfunc_08();
+    virtual void vfunc_0C();
+    virtual bool vfunc_10(float* bounds, s32 arg1, f32 x, f32 y); // [4] whether the point is in it
+};
+
+// A glyph's quad, as TextElement_AddGlyph writes it.
+struct TextGlyph {
+    /* 0x00 */ void* record; // the glyph's record in the font
+    /* 0x04 */ char unk_04[0x8];
+    /* 0x0C */ s32 width;
+    /* 0x10 */ s32 height;
+    /* 0x14 */ f32 x;
+    /* 0x18 */ f32 y;
+    /* 0x1C */ f32 scale;
+    /* 0x20 */ char unk_20[0x18];
+    /* 0x38 */ s32 color;
+}; // size = 0x3C
+
+// How a text is laid out and coloured, as far as the C and docs/ui.md read it.
+struct TextStyle {
+    /* 0x00 */ struct Unk199900* texture;
+    /* 0x04 */ struct Unk199900* texture2;
+    /* 0x08 */ struct Unk196A58* unk_08;
+    /* 0x0C */ Vec2f shadow;
+    /* 0x14 */ s32 alignment; // TEXT_ALIGN_*
+    /* 0x18 */ s32 vertical;
+    /* 0x1C */ s32 color; // the colour code it starts with
+    /* 0x20 */ s32 spacing;
+    /* 0x24 */ char unk_24[0x2C];
+    /* 0x50 */ Color_RGBAf colors[10]; // by colour code
+    /* 0xF0 */ char unk_F0[0xC];
+}; // size = 0xFC
+
+// Where a text's print has got to.
+struct TextPrint {
+    /* 0x000 */ char unk_000[0x94];
+    /* 0x094 */ s32 penX;
+    /* 0x098 */ s32 penY;
+    /* 0x09C */ char unk_09C[0x110];
+    /* 0x1AC */ s32 color;
+    /* 0x1B0 */ char unk_1B0[0x28];
+}; // size = 0x1D8
+
+// The text element, whose vtable address point is 0x63C864.
+struct TextElement : public UiElement {
+    /* 0x004 */ char unk_004[0xC];
+    /* 0x010 */ Vec3f offset;
+    /* 0x01C */ Vec2f box;
+    /* 0x024 */ void* heap;
+    /* 0x028 */ TextStyle style;
+    /* 0x124 */ TextPrint print;
+    /* 0x2FC */ TextGlyph* glyphs;
+    /* 0x300 */ s32 glyphCount;
+    /* 0x304 */ s32 glyphRoom;
+    /* 0x308 */ s32 unk_308; // the count of the glyphs once laid out (0x195E78)
+}; // size = 0x30C (at least)
+
+extern "C" void FUN_0016929c(TextElement* self, const TextElement* other); // 0x16929C: copies a text
+#endif
 
 // The class whose vtable address point is 0x63AB10 (header at 0x63AB08); its constructor is 0x5C5770.
 typedef struct UiWidget {
@@ -54,7 +121,7 @@ typedef struct UiWidget {
     /* 0x020 */ struct UiLayout* layout; // the layout a widget stands for, or NULL
     /* 0x024 */ int16_t unk_024;         // -1 to start with
     /* 0x026 */ char unk_026[0x2];
-    /* 0x028 */ void* element;   // what the pane draws: a text or a picture (docs/ui.md "Elements")
+    /* 0x028 */ struct UiElement* element;
     /* 0x02C */ float bounds[4]; // left, top, right, bottom on the screen, as last drawn
     /* 0x03C */ UiWidgetPlace place;
     /* 0x08C */ UiWidgetPlace unk_08C; // a second place block, set to the same start (0x5C4DA4)
@@ -136,7 +203,13 @@ typedef struct ItemIcon {
 } ItemIcon; // size = 0x188 (at least)
 
 extern "C" {
-void ItemIcon_SetFrame(ItemIcon* self, s32 frame); // 0x601B78
+bool FUN_0060ad44(UiWidget* self, s32 arg1, f32 x, f32 y); // 0x60AD44: whether a point is in a widget's tree
+void ItemIcon_SetFrame(ItemIcon* self, s32 frame);         // 0x601B78
+void ItemIcon_SetCountColor(ItemIcon* self, s32 color);    // 0x601B54: ITEM_ICON_COUNT_*
+void ItemScreen_CountColor(ItemIcon* self, u8 item);       // 0x5A1738
+#define ITEM_ICON_COUNT_NORMAL 0
+#define ITEM_ICON_COUNT_FULL 1
+#define ITEM_ICON_COUNT_EMPTY 2
 }
 
 // Joker.Main.Play.ItemIconButton: an Items or Masks screen's cell.

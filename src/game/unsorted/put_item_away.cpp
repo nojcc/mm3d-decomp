@@ -25,7 +25,7 @@ bool FUN_0023db30(Unk23DB30* self, PlayState* play) {
         self->unk_11DF2 = 0;
     }
     if (self->item == 0x2BA) {
-        FUN_0023bca0(self, play);
+        func_80831010((Player*)self, play);
     }
     return true;
 }

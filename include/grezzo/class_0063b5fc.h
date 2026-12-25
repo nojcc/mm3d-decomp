@@ -32,7 +32,7 @@ struct Unk63B5FC : Unk63B5C4 {
     void FUN_005d93dc();          // [3] 0x5D93DC
     void FUN_005d9454(bool flag); // [4] 0x5D9454
 
-    /* 0x044 */ char unk_044[0xC];
+    /* 0x044 */ Unk1D0F1C unk_044;
     /* 0x050 */ u8 unk_050;
     /* 0x051 */ char unk_051[0x1];
     /* 0x052 */ u8 unk_052;

@@ -18,7 +18,7 @@ void Unk63B564::FUN_005d8950(bool flag) {
 void Unk63B564::FUN_005d8910() {
     unk_0F = 1;
     if (unk_A2) {
-        FUN_001d0f1c(FUN_001b5c30(), unk_50);
+        FUN_001d0f1c(FUN_001b5c30(), &unk_50);
         unk_A2 = 0;
     }
     if (unk_0D) {

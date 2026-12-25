@@ -19,7 +19,7 @@ places C by it, objdiff's targets are cut by it, and the progress denominator is
 |---|---|---|
 | pool entries | an entry on another function's literal pool word: moved past the pool, or merged into the piece before | 3 moved, 21 merged |
 | merged functions | two functions in one piece: a `push {.., lr}` after a return, a tail branch, the pool, padding, or a `pop {.., lr}` and NOP | 47 split (15 of them in the 54 pieces of 4 KB or more) |
-| called NOPs | a NOP that is called starts the function after it | 1 merged |
+| called NOPs | a NOP that is called starts the function after it, unless that function has a name: the NOP is then a function of its own, `b <the next function>` before armlink's `--branchnop` | 1 merged |
 | misread entries | a piece that starts on a conditional branch (flags are undefined on entry, AAPCS) is the middle of the function before; a Thumb `push` read as ARM | 8 merged, 1 marked Thumb |
 | jump tables | an entry inside a switch's table of case addresses (`ldr pc, [pc, rN, lsl #2]`), or on one of its cases, is the middle of the switch's function | 10 merged |
 | fall-through pieces | a piece that runs into the next (no branch, return or other write of `pc` at its end) is part of it: Ghidra started the function at its `push` when armcc scheduled loads before it, or cut it at a 64 KB boundary | 623 merged |

@@ -17,24 +17,38 @@ struct Unk156568Node {
     /* 0x4 */ void* ptr;
 };
 
+// The frame's two command lists; FUN_00131970 swaps them.
+struct Unk131970 {
+    /* 0x00 */ s32 current;
+    /* 0x04 */ u32 lists[2];
+    /* 0x0C */ char unk_0C[0x8];
+    /* 0x14 */ u32 longest;
+}; // size = 0x18
+
 // What D_006A3A48.unk_04 points to (FUN_001d6f7c returns it), as far as matched code reads it.
 struct Unk1D6F7C {
     virtual void vfunc_00();
     virtual void vfunc_04();
     virtual void vfunc_08(void* p); // FUN_001159dc calls it
 
-    /* 0x004 */ char unk_004[0xD0];
+    /* 0x004 */ char unk_004[0xA8];
+    /* 0x0AC */ Unk131970 unk_AC;
+    /* 0x0C4 */ char unk_0C4[0x10];
     /* 0x0D4 */ OsCriticalSection unk_D4;
     /* 0x0E0 */ OsLightEvent unk_E0;
     /* 0x0E8 */ char unk_0E8[0x8];
-    /* 0x0F0 */ Unk137CF8 list; // FUN_00156568 pushes onto it
-    /* 0x110 */ char unk_110[0x80];
+    /* 0x0F0 */ Unk137CF8 list;    // FUN_00156568 pushes onto it
+    /* 0x110 */ Unk137CF8 unk_110; // FUN_001251b0 pushes onto it
+    /* 0x130 */ char unk_130[0x60];
     /* 0x190 */ u32 unk_190; // copied into each new Unk63BA7C's unk_30
 };
 
 extern "C" {
 void FUN_00137cf8(Unk137CF8* list, Unk156568Node** node); // 0x137CF8: pushes *node
 void FUN_00156568(Unk1D6F7C* self, void* ptr);            // 0x156568
+void FUN_001251b0(Unk1D6F7C* self, void* ptr);            // 0x1251B0: the same for the list at +0x110
+void FUN_00131968(Unk1D6F7C* self);                       // 0x131968: ends the frame's command list
+void FUN_00131970(Unk131970* self);                       // 0x131970
 }
 
 struct Unk63BA7C {

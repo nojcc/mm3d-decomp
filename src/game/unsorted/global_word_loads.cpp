@@ -15,7 +15,7 @@ void* FUN_00114328(void) {
     return D_006A404C.unk_4;
 }
 
-uint32_t FUN_001156f4(void) {
+void* FUN_001156f4(void) {
     return D_006A3A48.unk_0C;
 }
 
@@ -31,7 +31,7 @@ uint32_t FUN_0013f458(void) {
     return D_006A3DF8.appId;
 }
 
-uint32_t FUN_00140640(void) {
+struct Unk140E10* FUN_00140640(void) {
     return D_006A3A48.unk_08;
 }
 

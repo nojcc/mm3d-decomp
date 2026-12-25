@@ -30,7 +30,8 @@ struct Vec3fCtor : Vec3f {
 
 // 2x3 and 3x4 float matrices with constructors, as the SDK's nn::math::MTX34 has; the names are placeholders. Each
 // Identity() builds its matrix on first use behind C++'s guard, a COMDAT static (docs/compiler.md, Function-local
-// statics): Matrix2x3's at 0x7CDB98 (guard 0x6B0AB4), Mtx34's at 0x7CDC44 (guard 0x6B0AC4).
+// statics): Matrix2x3's at 0x7CDB98 (guard 0x6B0AB4), Mtx34's at 0x7CDBD4 (guard 0x6B0ABC). The layouts have a second
+// 3x4 one of their own (UiLayout_IdentityMtx, include/grezzo/class_0063ab30.h).
 struct Matrix2x3 {
     f32 m[2][3];
 
@@ -51,10 +52,13 @@ struct Matrix2x3 {
 // MM3D's MTX34Copy (dest first).
 extern "C" void FUN_001fe8a0(MtxF* dest, const MtxF* src); // 0x1FE8A0
 
-// The copy constructor is inline: a draw that starts from a copy of the actor's matrix calls FUN_001fe8a0 with the
+// The copy constructors are inline: a draw that starts from a copy of the actor's matrix calls FUN_001fe8a0 with the
 // local as its destination first (docs/compiler.md, Matrix copies).
 struct Mtx34 : public MtxF {
     Mtx34(const MtxF& src) {
+        FUN_001fe8a0(this, &src);
+    }
+    Mtx34(const Mtx34& src) {
         FUN_001fe8a0(this, &src);
     }
 
@@ -77,6 +81,17 @@ struct Mtx34 : public MtxF {
         return sIdentity;
     }
 };
+
+// A 4x4 float matrix, whose copy constructor is inline too. The name is a placeholder.
+struct Mtx44;
+extern "C" void FUN_00137e98(Mtx44* dest, const Mtx44* src); // 0x137E98: copies src to dest unless they are the same
+struct Mtx44 {
+    /* 0x00 */ f32 m[4][4];
+
+    Mtx44(const Mtx44& src) {
+        FUN_00137e98(this, &src);
+    }
+}; // size = 0x40
 #endif
 
 // zeldaret/mm's z64math.h: an x and a z.

@@ -507,9 +507,9 @@ void EnSnowman_Melt(EnSnowman* self, PlayState* play) {
     Vec3f smokePos;
 
     self->work.timer--;
-    FUN_001e4d54(FUN_001f26c8(self->skelAnime.model), 4);
+    FUN_001e4d54((ModelMaterial*)FUN_001f26c8(self->skelAnime.model), 4);
     FUN_005e7cdc(FUN_001f26c8(self->skelAnime.model), 4, 0.0f, 0.0f, 0.0f, self->work.timer * (1.0f / 75.0f));
-    FUN_001e4d54(FUN_001f26c8(self->snowPileSkelAnime.model), 4);
+    FUN_001e4d54((ModelMaterial*)FUN_001f26c8(self->snowPileSkelAnime.model), 4);
     FUN_005e7cdc(FUN_001f26c8(self->snowPileSkelAnime.model), 4, 0.0f, 0.0f, 0.0f, self->work.timer * (1.0f / 75.0f));
     if ((self->work.timer >= 57) && !(self->work.timer & 1)) {
         smokeVelocity.y = (self->work.timer - 57) * (1.0f / 18.0f);

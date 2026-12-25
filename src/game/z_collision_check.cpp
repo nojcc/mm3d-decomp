@@ -89,6 +89,17 @@ s32 Collider_DestroyJntSph(PlayState* play, ColliderJntSph* jntSph) {
     return 1;
 }
 
+static s32 Collider_DestroyCylinderDim(PlayState* play, Cylinderf* dim) {
+    return 1;
+}
+
+s32 Collider_DestroyCylinder(PlayState* play, ColliderCylinder* cyl) {
+    Collider_DestroyBase(play, &cyl->base);
+    Collider_DestroyElement(play, &cyl->elem);
+    Collider_DestroyCylinderDim(play, &cyl->dim);
+    return 1;
+}
+
 s32 Collider_DestroyTris(PlayState* play, ColliderTris* tris) {
     ColliderTrisElement* trisElem;
 
@@ -560,6 +571,19 @@ static s32 Collider_ResetJntSphElementOC(PlayState* play, ColliderJntSphElement*
 
 static s32 Collider_ResetTrisElementOC(PlayState* play, ColliderTrisElement* trisElem) {
     Collider_ResetOCElement(play, &trisElem->base);
+    return 1;
+}
+
+static void Collider_ResetQuadACDist(PlayState* play, ColliderQuadDim* dim) {
+    dim->acDist = 1.0e38f;
+}
+
+s32 Collider_ResetQuadAT(PlayState* play, Collider* col) {
+    ColliderQuad* quad = (ColliderQuad*)col;
+
+    Collider_ResetATBase(play, &quad->base);
+    Collider_ResetATElement(play, &quad->elem);
+    Collider_ResetQuadACDist(play, &quad->dim);
     return 1;
 }
 

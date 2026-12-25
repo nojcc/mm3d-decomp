@@ -63,7 +63,7 @@ cutscene, 2026-11-18), per tick:
     0x13F2E8): one from `Graph_DrawFrame` +0x9EC (0x10713C, through 0x12F5C4, the size from
     0x192C60) just before the frame end, and two from 0x1379E4, a buffer upload (0x1BDE88 through
     0x16B9B8).
-  - two `SleepThread`s (0x10FE28, through `nn::os::Thread::Sleep` 0x151B7C) of 100 us each:
+  - two `SleepThread`s (0x10FE28, through 0x151B7C, which takes a time in nanoseconds) of 100 us each:
     0x1996CC binds a vertex buffer (0x16AF44, target 0x8892), uploads to it (0x1BDE88) and then
     sleeps, unconditionally. Its caller, 0x1971E0 (reached through a pointer), blends two byte
     arrays by a float into the buffer (the loop at 0x1972F8) and uploads twice a tick.

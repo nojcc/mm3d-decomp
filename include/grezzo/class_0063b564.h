@@ -7,6 +7,12 @@
 #include "global.h"
 #include "grezzo/link_list.h"
 
+// What the list at Unk1B5C30's +0x1DC holds. The name is a placeholder.
+struct Unk1D0F1C {
+    /* 0x0 */ u32 unk_0;
+    /* 0x4 */ LinkNode node;
+}; // size = 0xC
+
 // The object FUN_001b5c30 returns, as far as the C reads it.
 struct Unk1B5C30 {
     /* 0x000 */ char unk_000[0x1C4];
@@ -20,8 +26,8 @@ extern "C" {
 void FUN_005d62c4(void* obj, s8 flag); // 0x5D62C4
 // Returns a function-local static object (guarded); unread.
 Unk1B5C30* FUN_001b5c30(); // 0x1B5C30
-// Unlinks entry's node (at entry + 4) from the list at list + 0x1DC.
-void FUN_001d0f1c(void* list, void* entry); // 0x1D0F1C
+// Unlinks the entry from the list at +0x1DC.
+void FUN_001d0f1c(Unk1B5C30* self, Unk1D0F1C* entry); // 0x1D0F1C
 }
 
 // A node of the lists FUN_005d7a0c walks (next at 0x1AC); slot 4 of 0x63B564 sets one.
@@ -79,7 +85,7 @@ struct Unk63B564 : Unk63B5C4 {
     void FUN_005d8950(bool flag); // [4] 0x5D8950
 
     /* 0x44 */ char unk_44[0xC];
-    /* 0x50 */ char unk_50[0xC];
+    /* 0x50 */ Unk1D0F1C unk_50;
     /* 0x5C */ u8 unk_5C;
     /* 0x5D */ u8 unk_5D;
     /* 0x5E */ u8 unk_5E;

@@ -28,8 +28,8 @@ extern s16 gDungeonBossWarpSceneId;                 // 0x006688AA, the boss room
 typedef struct UnkData_006A3A48 {
     /* 0x00 */ struct Unk63BB04* unk_00; // the allocator
     /* 0x04 */ struct Unk1D6F7C* unk_04; // include/grezzo/class_0063ba7c.h
-    /* 0x08 */ u32 unk_08;
-    /* 0x0C */ u32 unk_0C;
+    /* 0x08 */ struct Unk140E10* unk_08; // include/grezzo/gpu_command_buffer.h
+    /* 0x0C */ void* unk_0C;             // FUN_005e6aec stores a fill colour in it
     /* 0x10 */ char unk_10[0x4];
     /* 0x14 */ void* unk_14;
     /* 0x18 */ u32 unk_18;

@@ -116,6 +116,15 @@ def test_held_names_are_named_and_inside_the_piece_they_say():
     assert not set(g.HELD_NAMES) & g.named_addresses()
 
 
+def test_a_called_nop_joins_the_next_function_unless_that_is_named(monkeypatch):
+    code = image(0xE1A00000, 0xE12FFF1E)  # `b <next>` that --branchnop made a NOP, then bx lr
+    entries, rows, calls = [BASE, BASE + 4], {BASE: False, BASE + 4: False}, {BASE: True}
+    monkeypatch.setattr(g, "named_addresses", lambda: {BASE})
+    assert g.merge_called_nops(code, BASE, entries, rows, calls, set()) == [BASE]
+    monkeypatch.setattr(g, "named_addresses", lambda: {BASE, BASE + 4})
+    assert g.merge_called_nops(code, BASE, entries, rows, calls, set()) == [BASE, BASE + 4]
+
+
 def test_a_lone_nop_is_a_function_only_where_a_pointer_reaches_it():
     code = image(0xE1A00000, 0xE12FFF1E)  # a vtable slot's `b <next>` that --branchnop made a NOP, then bx lr
     assert g.classify(code, BASE, BASE, 4, False, (), {BASE}) == "func"

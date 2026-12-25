@@ -3,6 +3,7 @@
 #define MM3D_Z3DACTOR_H
 
 #include "types.h"
+#include "color.h"
 #include "z3Dmath.h"
 
 struct CollisionPoly;
@@ -706,11 +707,23 @@ class FaceAnimations {
     /* 0x04 */ AnimPlayer players[3];
 }; // size = 0x1F0
 
-// What FUN_001f26c8 returns for a model, as far as FUN_001e4d54 reads it (EnSnowman_Melt fades a skeleton's model
-// through it).
+// What FUN_001f26c8 returns for a model, and what an actor keeps at +0x17C, as far as the functions on it read it
+// (EnSnowman_Melt fades a skeleton's model through it).
 typedef struct ModelMaterial {
-    /* 0x00 */ char unk_00[0x4];
-    /* 0x04 */ uint8_t flags; // FUN_001e4d54 sets bit index
+    /* 0x000 */ char unk_000[0x4];
+    /* 0x004 */ uint8_t flags; // FUN_001e4d54 sets bit index
+    /* 0x005 */ char unk_005[0x3];
+    /* 0x008 */ Color_RGBAf colors[6]; // its constant colours: FUN_00610830 reads one, FUN_001e4a8c sets one
+    /* 0x068 */ char unk_068[0x4];
+    /* 0x06C */ uint8_t unk_06C; // four bits: FUN_001e884c sets one, FUN_001fd5e8 clears one, FUN_0061081c tests one
+    /* 0x06D */ char unk_06D[0x485];
+    /* 0x4F2 */ bool unk_4F2; // FUN_001e4a8c takes the alpha's effect on the drawing only while it is set
+    /* 0x4F3 */ bool unk_4F3; // FUN_0059c1e0 keeps unk_4F2 here meanwhile
+    /* 0x4F4 */ bool unk_4F4; // FUN_005e7db4 sets it, FUN_005e7dc0 clears it
+    /* 0x4F5 */ char unk_4F5[0x7];
+    /* 0x4FC */ u32 unk_4FC; // FUN_005e7d24 sets it, and unk_540
+    /* 0x500 */ char unk_500[0x40];
+    /* 0x540 */ MtxF unk_540;
 } ModelMaterial;
 
 // A model's material animations, updated together by AnimPlayerList_Update.

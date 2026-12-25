@@ -26,20 +26,20 @@ struct Unk63A0DC {
     virtual int vfunc_2C(UiScreenContext* context);  // [11] 0x5A1BAC: returns 1
     virtual void vfunc_30(UiScreenContext* context); // [12] 0x5A1BA4: empty
     virtual void vfunc_34() = 0;
-    virtual void vfunc_38(UiScreenContext* context); // [14] 0x5A1358: steps its layouts
-    virtual void vfunc_3C();                         // [15] 0
-    virtual void vfunc_40();                         // [16] 0x5A1410
-    virtual void vfunc_44();                         // [17] 0x5A15A8
-    virtual void vfunc_48();                         // [18] 0
-    virtual void vfunc_4C() = 0;
-    virtual void vfunc_50() = 0;
-    virtual void vfunc_54() = 0;
+    virtual void vfunc_38(UiScreenContext* context);                          // [14] 0x5A1358: steps its layouts
+    virtual void vfunc_3C();                                                  // [15] 0
+    virtual void vfunc_40();                                                  // [16] 0x5A1410
+    virtual void vfunc_44();                                                  // [17] 0x5A15A8
+    virtual void vfunc_48();                                                  // [18] 0
+    virtual Vec3f* vfunc_4C(s32 column, s32 row) = 0;                         // [19] a cell's place
+    virtual void vfunc_50(UiScreenContext* context, s32 column, s32 row) = 0; // [20] the cursor enters a cell
+    virtual void vfunc_54(UiScreenContext* context, s32 column, s32 row) = 0; // [21] it leaves one
 
     /* 0x04 */ UiLayout* touchBackground; // queue 4
     /* 0x08 */ UiLayout* cursors[2];      // queue 5, cursors[i] while bit i of cursorsShown is set
     /* 0x10 */ void* cursorPlayers[2];    // each cursor's "main" player (vfunc_08)
-    /* 0x18 */ uint8_t unk_18[2];         // FUN_005a15b4 swaps it with unk_1A
-    /* 0x1A */ uint8_t unk_1A[2];
+    /* 0x18 */ s8 cell[2];                // the cursor's column and row; FUN_005a15b4 swaps them with unk_1A
+    /* 0x1A */ s8 unk_1A[2];
     /* 0x1C */ uint8_t cursorsShown;
     /* 0x1D */ uint8_t unk_1D;
 };
@@ -47,6 +47,10 @@ struct Unk63A0DC {
 extern "C" {
 void FUN_005a15b4(Unk63A0DC* self);             // 0x5A15B4
 void FUN_005a1b00(Unk63A0DC* self, bool shown); // 0x5A1B00: cursorsShown's bit 1
+void FUN_005a1674(Unk63A0DC* self, Vec3f* pos); // 0x5A1674: places the first cursor
+void FUN_005a1a54(Unk63A0DC* self, Vec3f* pos); // 0x5A1A54: places the second
+// 0x5A1414: moves the cursor to a cell, telling slots 20 and 21 when notify is set
+void FUN_005a1414(Unk63A0DC* self, UiScreenContext* context, s8 column, s8 row, s32 notify);
 }
 
 // The Items and Masks screens past ItemScreen's fields: each cell's place, by row and column (the item buttons'
@@ -107,7 +111,5 @@ void FUN_00133af4(ItemScreen* self); // 0x133AF4: the Items screens' base's slot
 // The window that is current (Unk63A994's slot 0 compares one with it). Cleared by Unk63A0DC's slot 10 before it closes
 // the message window.
 extern void* D_00656010;
-// An object the code at 0x59B4F8 passes to FUN_0010845c; unread.
-extern char D_00729000[];
 
 #endif

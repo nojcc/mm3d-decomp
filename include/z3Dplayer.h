@@ -33,6 +33,8 @@
 #define PLAYER_VIEW_MODE 0x11DF1     // u8, PLAYER_VIEW_* (docs/hud.md "The view icon")
 #define PLAYER_VIEW_NONE 0
 #define PLAYER_VIEW_FIRST_PERSON 1
+#define PLAYER_VIEW_3 3              // mm's PLAYER_UNKAA5_3: aiming an item
+#define PLAYER_VIEW_4 4              // mm's PLAYER_UNKAA5_4: Player_StartCsAction starts one
 #define PLAYER_VIEW_5 5              // mm's PLAYER_UNKAA5_5: Player_InCsMode counts it as a cutscene
 #define PLAYER_LOOK_BASE 0x125B8     // s16[3]: focus.rot at the last motion reset
 #define PLAYER_LOOK_FLAGS 0x129BC    // u32, PLAYER_LOOK_*
@@ -145,6 +147,7 @@ typedef struct PlayerOverrideInputEntry {
 #define PLAYER_STATE1_200000 (1 << 21)
 #define PLAYER_STATE1_400000 (1 << 22)
 #define PLAYER_STATE1_800000 (1 << 23)
+#define PLAYER_STATE1_USING_ZORA_BOOMERANG (1 << 24)
 #define PLAYER_STATE1_8000000 (1 << 27)
 #define PLAYER_STATE1_10000000 (1 << 28)
 #define PLAYER_STATE1_20000000 (1 << 29)
@@ -158,6 +161,7 @@ typedef struct PlayerOverrideInputEntry {
 #define PLAYER_STATE2_40 (1 << 6)
 #define PLAYER_STATE2_80 (1 << 7)
 #define PLAYER_STATE2_LOCK_ON_WITH_SWITCH (1 << 13)
+#define PLAYER_STATE2_20000 (1 << 17)
 #define PLAYER_STATE2_40000 (1 << 18)
 #define PLAYER_STATE2_USING_OCARINA (1 << 27)
 #define PLAYER_STATE2_20000000 (1 << 29)
@@ -236,6 +240,38 @@ typedef struct PlayerAgeProperties {
     /* 0xF8 */ s32 voiceSfxIdOffset;
 } PlayerAgeProperties;
 
+// From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64player.h: WeaponInfo. MM3D also keeps the tip and the
+// base of the time before.
+typedef struct WeaponInfo {
+    /* 0x00 */ s32 active;
+    /* 0x04 */ Vec3f tip;
+    /* 0x10 */ Vec3f prevTip;
+    /* 0x1C */ Vec3f base;
+    /* 0x28 */ Vec3f prevBase;
+} WeaponInfo; // size = 0x34
+
+// From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, src/overlays/actors/ovl_player_actor/z_player.c: BlureColors.
+typedef struct BlureColors {
+    /* 0x0 */ u8 p1StartColor[4];
+    /* 0x4 */ u8 p2StartColor[4];
+    /* 0x8 */ u8 p1EndColor[4];
+    /* 0xC */ u8 p2EndColor[4];
+} BlureColors; // size = 0x10
+
+// mm's PlayerActionInterruptResult (Player_TryActionInterrupt).
+#define PLAYER_INTERRUPT_NONE (-1)
+#define PLAYER_INTERRUPT_NEW_ACTION 0
+#define PLAYER_INTERRUPT_MOVE 1
+
+// mm's: the speed follows the stick along a curve (Player_GetMovementSpeedAndYaw's speedMode).
+#define SPEED_MODE_CURVED 0.018f
+
+// The player code's static variables, as far as the C reads them.
+typedef struct PlayerStatics {
+    /* 0x000 */ char unk_000[0x22C];
+    /* 0x22C */ s32 upperBodyIsBusy; // mm's sUpperBodyIsBusy (Player_TryActionInterrupt)
+} PlayerStatics;
+
 // The player actor, as far as it is known; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64player.h.
 // The offsets are MM3D's, from the functions that read each field.
 typedef struct Player {
@@ -294,7 +330,8 @@ typedef struct Player {
     /* 0xCEC */ ColliderJntSph unk_CEC; // three spheres that take the melee weapon's damage too
     /* 0xD0C */ char unk_D0C[0xF0];
     /* 0xDFC */ Actor* focusActor; // the actor locked on to
-    /* 0xE00 */ char unk_E00[0x14];
+    /* 0xE00 */ char unk_E00[0x8];
+    /* 0xE08 */ s32 meleeWeaponEffectIndex[3];
     /* 0xE14 */ void (*actionFunc)(struct Player* self, struct PlayState* play);
     /* 0xE18 */ char unk_E18[0x10F94];
     /* 0x11DAC */ PlayerAgeProperties* ageProperties;
@@ -352,9 +389,8 @@ typedef struct Player {
     /* 0x11EE2 */ s16 unk_B76;
     /* 0x11EE4 */ f32 unk_B78;
     /* 0x11EE8 */ f32 unk_B7C;
-    /* 0x11EEC */ char unk_11EEC[0x20];
-    /* 0x11F0C */ Vec3f unk_11F0C; // FUN_004e7edc takes a point's offset from it
-    /* 0x11F18 */ char unk_11F18[0x8C];
+    /* 0x11EEC */ char unk_11EEC[0x1C];
+    /* 0x11F08 */ WeaponInfo meleeWeaponInfo[3];
     /* 0x11FA4 */ MtxF unk_11FA4;
     /* 0x11FD4 */ MtxF shieldMf;
     /* 0x12004 */ char unk_12004[0x4C];
@@ -367,7 +403,11 @@ typedef struct Player {
     /* 0x129BC */ u32 lookFlags; // PLAYER_LOOK_* (PLAYER_LOOK_FLAGS)
     /* 0x129C0 */ char unk_129C0[0x10];
     /* 0x129D0 */ u8* unk_129D0; // FUN_001e0eb0 tests its first byte's bit 3
-    /* 0x129D4 */ char unk_129D4[0x116];
+    /* 0x129D4 */ char unk_129D4[0x68];
+    /* 0x12A3C */ MtxF* unk_12A3C; // FUN_0059c1e0 lights materials through it
+    /* 0x12A40 */ char unk_12A40[0x54];
+    /* 0x12A94 */ f32 unk_12A94; // how far that reaches
+    /* 0x12A98 */ char unk_12A98[0x52];
     /* 0x12AEA */ s16 unk_12AEA; // an actor id; FUN_0059c4f0 resets it to -1 when it matches
     /* 0x12AEC */ char unk_12AEC[0x1];
     /* 0x12AED */ u8 unk_12AED; // flags FUN_00231fc8 ORs in (8 from the cutscene manager)
@@ -376,5 +416,10 @@ typedef struct Player {
     // and Goht's flashes pick one of 17 where mm picks one of 18.
     /* 0x12BEC */ Vec3f bodyPartsPos[PLAYER_BODYPART_MAX - 1];
 } Player; // size = 0x12CB8
+
+extern PlayerStatics D_0068D59C;
+extern s8 D_0068DFEA[];          // mm's sActionHandlerList4
+extern s8 D_0068DFFD[];          // mm's sActionHandlerListIdle
+extern BlureColors D_006908D1[]; // mm's D_8085CF88
 
 #endif

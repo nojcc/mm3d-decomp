@@ -9,7 +9,7 @@
 | | |
 |---|---|
 | `.text` | `0x00100000`-`0x0061d000` (5361664 bytes) |
-| Functions | 17581 (17326 ARM, 255 Thumb), 5361644 bytes |
+| Functions | 17589 (17334 ARM, 255 Thumb), 5361644 bytes |
 | Source files named by location strings | 106 |
 | Files with an anchored function | 106 |
 
@@ -29,8 +29,8 @@ end buckets addresses only to help plan where to look.
 | Tier | Rule | Functions | Share | Bytes |
 |---|---|---|---|---|
 | anchored | loads a location string naming the file | 155 | 0.88% | 108652 |
-| helper | called by anchored functions of exactly one file (ARM calls only) | 437 | 2.49% | 86952 |
-| unknown | no evidence | 16989 | 96.63% | 5166040 |
+| helper | called by anchored functions of exactly one file (ARM calls only) | 437 | 2.48% | 86952 |
+| unknown | no evidence | 16997 | 96.63% | 5166040 |
 
 Callers of anchored functions are not counted: shared code such as the archive reader is
 called from everywhere, and would be credited to whichever file happened to call it.
@@ -68,17 +68,17 @@ called from everywhere, and would be credited to whichever file happened to call
 |---|---|---|---|
 | `0x00100000`-`0x00110000` | 334 | 7 | `graph.cpp` (2), `DisplayBoardManager.cpp` (1), `fileEntityContainer.cpp` (1), `LayoutDrawManager.cpp` (1), `main.cpp` (1), `z_movie.cpp` (1) |
 | `0x00110000`-`0x00120000` | 217 | 7 | `imageHelper.cpp` (2), `SceneGraph.cpp` (2), `first_game.cpp` (1), `homeRejectIcon.cpp` (1), `ScreenCapture.cpp` (1) |
-| `0x00120000`-`0x00130000` | 346 | 5 | `Package.cpp` (2), `fileUtility.cpp` (1), `ScreenCapture.cpp` (1), `z_play.cpp` (1) |
+| `0x00120000`-`0x00130000` | 347 | 5 | `Package.cpp` (2), `fileUtility.cpp` (1), `ScreenCapture.cpp` (1), `z_play.cpp` (1) |
 | `0x00130000`-`0x00140000` | 343 | 6 | `gamealloc.cpp` (1), `LayoutBuilder.cpp` (1), `LayoutManager.cpp` (1), `MessageManager.cpp` (1), `TbdRes.cpp` (1), `z_effect_soft_sprite.cpp` (1) |
-| `0x00140000`-`0x00150000` | 290 | 10 | `fileUtility.cpp` (2), `LayoutFactory.cpp` (1), `LayoutMenuHintPlayer.cpp` (1), `MessageManager.cpp` (1), `MoviePlayer.cpp` (1), `SaveDataMaintainer.cpp` (1), `z_effect_soft_sprite.cpp` (1), `z_fbdemo_wipe3.cpp` (1), `z_visfbuf.cpp` (1) |
+| `0x00140000`-`0x00150000` | 291 | 10 | `fileUtility.cpp` (2), `LayoutFactory.cpp` (1), `LayoutMenuHintPlayer.cpp` (1), `MessageManager.cpp` (1), `MoviePlayer.cpp` (1), `SaveDataMaintainer.cpp` (1), `z_effect_soft_sprite.cpp` (1), `z_fbdemo_wipe3.cpp` (1), `z_visfbuf.cpp` (1) |
 | `0x00150000`-`0x00160000` | 322 | 9 | `MoviePlayer.cpp` (4), `ActorMultiEffect.cpp` (1), `EnemyBasicEffectContainer.cpp` (1), `helper_Resource.h` (1), `Luminary.cpp` (1), `z_daytelop.cpp` (1) |
-| `0x00160000`-`0x00170000` | 337 | 7 | `MultiTorchModelContainer.cpp` (2), `actor_util.cpp` (1), `FragmentEffectContainer.cpp` (1), `HintMovieManager.cpp` (1), `TextSprite.cpp` (1), `z_lights.cpp` (1) |
+| `0x00160000`-`0x00170000` | 340 | 7 | `MultiTorchModelContainer.cpp` (2), `actor_util.cpp` (1), `FragmentEffectContainer.cpp` (1), `HintMovieManager.cpp` (1), `TextSprite.cpp` (1), `z_lights.cpp` (1) |
 | `0x00170000`-`0x00180000` | 277 | 1 | `EffectMaterialUpdater.cpp` (1) |
 | `0x00180000`-`0x00190000` | 146 | 2 | `z_kankyo.cpp` (1), `z_sram.cpp` (1) |
-| `0x00190000`-`0x001a0000` | 311 | 2 | `Luminary.cpp` (1), `VRBox.cpp` (1) |
+| `0x00190000`-`0x001a0000` | 312 | 2 | `Luminary.cpp` (1), `VRBox.cpp` (1) |
 | `0x001a0000`-`0x001b0000` | 299 | 0 | none |
 | `0x001b0000`-`0x001c0000` | 218 | 1 | `HintMovieManager.cpp` (1) |
-| `0x001c0000`-`0x001d0000` | 299 | 0 | none |
+| `0x001c0000`-`0x001d0000` | 301 | 0 | none |
 | `0x001d0000`-`0x001e0000` | 244 | 1 | `ObjectBankArchive.cpp` (1) |
 | `0x001e0000`-`0x001f0000` | 151 | 0 | none |
 | `0x001f0000`-`0x00200000` | 152 | 4 | `ObjectBankArchive.cpp` (2), `z_actor.cpp` (1), `z_player.cpp` (1) |

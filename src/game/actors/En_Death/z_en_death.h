@@ -35,6 +35,8 @@ typedef struct EnDeath {
     /* 0x9630 */ Vec3f camAtTarget;
     /* 0x963C */ char unk_963C[0x71C];
     /* 0x9D58 */ u8 unk_9D58; // FUN_00271f84 clears its bit 0
+    /* 0x9D59 */ char unk_9D59[0xD7];
+    /* 0x9E30 */ ColliderTris weaponSpinningCollider;
 } EnDeath;
 
 void EnDeath_BatSwarm(EnDeath* self, PlayState* play);           // 0x54D030
@@ -42,6 +44,7 @@ void EnDeath_Dead(EnDeath* self, PlayState* play);               // 0x5394D0
 void EnDeath_SetupApproachPlayer(EnDeath* self);                 // 0x2C2F8C
 void EnDeath_IntroCutscenePart3(EnDeath* self, PlayState* play); // 0x2C7B10
 void EnDeath_UpdateCoreVelocityAndRotation(EnDeath* self);       // 0x4E6A7C
+void EnDeath_UpdateSpinAttackTris(EnDeath* self);                // 0x40E5A4
 
 #define EVENTINF_INTRO_CS_WATCHED_GOMESS 0x63
 #define NA_SE_EN_DEATH_APPEAR 0x100071D // MM3D's id, with the flag folded in

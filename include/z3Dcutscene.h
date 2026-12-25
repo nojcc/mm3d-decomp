@@ -98,7 +98,16 @@ typedef struct {
     /* 0x2E */ char unk_2E[0x9A];
 } CutsceneCameraInterp; // size = 0xC8 (mm's is 0x30)
 
+#define CS_CAM_INTERP_NONE 0
 #define CS_CAM_GROUP_PENDING 8
+
+typedef struct {
+    /* 0x0 */ s8 interpType; // MM3D reads it signed (mm: u8)
+    /* 0x1 */ u8 weight;
+    /* 0x2 */ s16 duration;
+    /* 0x4 */ Vec3s pos;
+    /* 0xA */ s16 relativeTo;
+} CsCmdCamPoint; // size = 0xC
 
 typedef struct {
     /* 0x000 */ int16_t splineIndex;

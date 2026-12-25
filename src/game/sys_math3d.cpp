@@ -12,8 +12,9 @@
  * result lands in s1, not s0).
  * Math3D_TriChkPointParaX, Math3D_TriChkPointParaY and Math3D_TriChkPointParaZ are static here: MM3D inlines them
  * into Math3D_TriLineIntersect; they pass detMax 10.0f to the Para*Impl check where mm passes 300.0f.
- * Math3D_TriLineIntersect calls FUN_001d8ce4 where mm calls Math3D_LineSegVsPlane, and copies linePointB to
- * intersect one float at a time through core registers (mm: a struct copy).
+ * Math3D_TriLineIntersect copies linePointB to intersect one float at a time through core registers (mm: a struct
+ * copy). Math3D_LineSegVsPlane copies its points one float at a time too (mm: struct copies), the y and z through core
+ * registers; the x is already in a float register. Math3D_LineSegFindPlaneIntersect is static (MM3D inlines it).
  * Math3D_GetSphVsTriIntersectPoint: the sphere is MM3D's Spheref (mm: Sphere16); mm's two function statics are
  * locals; it calls Math_Vec3f_DistXYZ where mm calls Math3D_Vec3f_DistXYZ, and copies the sphere's center and the
  * result one float at a time through core registers.
@@ -297,6 +298,60 @@ s32 Math3D_PointRelativeToCubeVertices(Vec3f* point, Vec3f* min, Vec3f* max) {
 f32 Math3D_PlaneF(f32 nx, f32 ny, f32 nz, f32 originDist, Vec3f* pointOnPlane) {
     return (nx * pointOnPlane->x) + (ny * pointOnPlane->y) + (nz * pointOnPlane->z) + originDist;
 }
+
+#ifdef NON_MATCHING
+// 16 words off: the game keeps the copy after each of the first two tests apart, where armcc merges them.
+static s32 Math3D_LineSegFindPlaneIntersect(f32 pointADist, f32 pointBDist, Vec3f* pointA, Vec3f* pointB,
+                                            Vec3f* intersect) {
+    f32 distDiff = pointADist - pointBDist;
+
+    if (IS_ZERO(distDiff)) {
+        // both points lie on the plane.
+        intersect->x = pointB->x;
+        CopyF32(&intersect->y, &pointB->y);
+        CopyF32(&intersect->z, &pointB->z);
+        return false;
+    }
+
+    if (pointADist == 0.0f) {
+        // pointA is on the plane
+        intersect->x = pointA->x;
+        CopyF32(&intersect->y, &pointA->y);
+        CopyF32(&intersect->z, &pointA->z);
+    } else if (pointBDist == 0.0f) {
+        // pointB is on the plane
+        intersect->x = pointB->x;
+        CopyF32(&intersect->y, &pointB->y);
+        CopyF32(&intersect->z, &pointB->z);
+    } else {
+        // place the point at the intersection point.
+        Math3D_LineSplitRatio(pointA, pointB, pointADist / distDiff, intersect);
+    }
+    return true;
+}
+
+s32 Math3D_LineSegVsPlane(f32 nx, f32 ny, f32 nz, f32 originDist, Vec3f* linePointA, Vec3f* linePointB,
+                          Vec3f* intersect, s32 fromFront) {
+    f32 pointADist = Math3D_PlaneF(nx, ny, nz, originDist, linePointA);
+    f32 pointBDist = Math3D_PlaneF(nx, ny, nz, originDist, linePointB);
+
+    if ((pointADist * pointBDist) > 0.0f) {
+        intersect->x = linePointB->x;
+        CopyF32(&intersect->y, &linePointB->y);
+        CopyF32(&intersect->z, &linePointB->z);
+        return false;
+    }
+
+    if (fromFront && (pointADist < 0.0f) && (pointBDist > 0.0f)) {
+        intersect->x = linePointB->x;
+        CopyF32(&intersect->y, &linePointB->y);
+        CopyF32(&intersect->z, &linePointB->z);
+        return false;
+    }
+
+    return Math3D_LineSegFindPlaneIntersect(pointADist, pointBDist, linePointA, linePointB, intersect);
+}
+#endif
 
 f32 Math3D_DistPlaneToPos(f32 nx, f32 ny, f32 nz, f32 originDist, Vec3f* p) {
     f32 normMagnitude = sqrtf(SQ(nx) + SQ(ny) + SQ(nz));
@@ -642,7 +697,7 @@ static s32 Math3D_TriChkPointParaZ(Vec3f* v0, Vec3f* v1, Vec3f* v2, f32 nx, f32 
 s32 Math3D_TriLineIntersect(Vec3f* v0, Vec3f* v1, Vec3f* v2, f32 nx, f32 ny, f32 nz, f32 originDist, Vec3f* linePointA,
                             Vec3f* linePointB, Vec3f* intersect, s32 fromFront) {
 
-    if (!FUN_001d8ce4(nx, ny, nz, originDist, linePointA, linePointB, intersect, fromFront)) {
+    if (!Math3D_LineSegVsPlane(nx, ny, nz, originDist, linePointA, linePointB, intersect, fromFront)) {
         return false;
     }
 

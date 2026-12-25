@@ -4,6 +4,7 @@
  * is not written yet, so self is void*. */
 #include "global.h"
 #include "grezzo/class_0063a0dc.h"
+#include "grezzo/unk_00729000.h"
 
 void FUN_0059b4f8(void* self, UiScreenContext* context) {
     PlayState* play = context->owner->gameState;
@@ -12,5 +13,5 @@ void FUN_0059b4f8(void* self, UiScreenContext* context) {
         play->unk_0AAC = 3;
         play->unk_CCAC = false;
     }
-    FUN_0010845c(D_00729000, 0);
+    FUN_0010845c(&D_00729000, 0);
 }

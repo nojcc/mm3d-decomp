@@ -22,6 +22,6 @@ void FUN_0020d880(Player* player, PlayState* play) {
     if (((Unk374008S*)&player->skelAnime)->Update(play) && GET_PLAYER(play) == player) {
         FUN_0021f044(play, player);
     }
-    FUN_0022a4e4(player, &player->speedXZ, player->actor.shape.rot.y, 0.0f);
+    func_8084748C(player, &player->speedXZ, player->actor.shape.rot.y, 0.0f);
 }
 }

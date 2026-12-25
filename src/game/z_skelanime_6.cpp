@@ -16,4 +16,8 @@ void SkelAnime_SetCurFrame(SkelAnime* skelAnime, f32 curFrame) {
 f32 SkelAnime_GetStartFrame(SkelAnime* skelAnime) {
     return skelAnime->startFrame;
 }
+
+f32 SkelAnime_GetEndFrame(SkelAnime* skelAnime) {
+    return skelAnime->endFrame;
+}
 }

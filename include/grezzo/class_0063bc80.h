@@ -53,7 +53,7 @@ struct Unk63BC80 {
 };
 
 extern "C" {
-uint32_t FUN_00140640(void); // 0x140640: D_006A3A48.unk_08 (src/game/unsorted/global_word_loads.cpp)
+struct Unk140E10* FUN_00140640(void); // 0x140640: D_006A3A48.unk_08 (src/game/unsorted/global_word_loads.cpp)
 void FUN_00140e10(struct Unk140E10* self, Unk12593C* arg1); // 0x140E10
 }
 

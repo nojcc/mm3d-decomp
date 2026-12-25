@@ -42,4 +42,17 @@ struct LinkList {
     /* 0x04 */ LinkNode head;
 }; // size = 0xC
 
+// The list's iterator over nodes that start a T.
+template <typename T> struct LinkListIterator : LinkList::Iterator {
+    LinkListIterator(const LinkList::Iterator& it) : LinkList::Iterator(it) {
+    }
+    LinkListIterator& operator--() {
+        node = node->prev;
+        return *this;
+    }
+    T& operator*() const {
+        return *(T*)node;
+    }
+};
+
 #endif

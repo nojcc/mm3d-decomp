@@ -33,7 +33,7 @@ void Unk63A0DC::vfunc_08() {
     if (cursorPlayers[1] != NULL) {
         UiAnimPlayer_Play(cursorPlayers[1], UiLayout_FindAnim(cursors[1], "replace_frame_anim"), 0, 0.0f);
     }
-    unk_18[0] = unk_18[1] = unk_1A[0] = unk_1A[1] = 0;
+    cell[0] = cell[1] = unk_1A[0] = unk_1A[1] = 0;
 }
 
 void Unk63A0DC::vfunc_10() {
@@ -88,13 +88,13 @@ void Unk63A0DC::vfunc_38(UiScreenContext* context) {
 }
 
 void FUN_005a15b4(Unk63A0DC* self) {
-    u8 x = self->unk_1A[0];
-    u8 y = self->unk_1A[1];
+    s8 x = self->unk_1A[0];
+    s8 y = self->unk_1A[1];
 
-    self->unk_1A[0] = self->unk_18[0];
-    self->unk_1A[1] = self->unk_18[1];
-    self->unk_18[0] = x;
-    self->unk_18[1] = y;
+    self->unk_1A[0] = self->cell[0];
+    self->unk_1A[1] = self->cell[1];
+    self->cell[0] = x;
+    self->cell[1] = y;
 }
 
 void FUN_005a1b00(Unk63A0DC* self, bool shown) {

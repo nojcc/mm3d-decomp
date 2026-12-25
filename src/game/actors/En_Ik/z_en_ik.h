@@ -18,17 +18,26 @@ typedef struct EnIk {
     /* 0x01F8 */ SkelAnime skelAnime;
     /* 0x0284 */ char unk_284[0xBF4];
     /* 0x0E78 */ EnIkActionFunc actionFunc;
-    /* 0x0E7C */ u8 unk_E7C;
+    /* 0x0E7C */ u8 drawArmorFlags;
     /* 0x0E7D */ char unk_E7D[0x1];
     /* 0x0E7E */ s16 timer;
-    /* 0x0E80 */ char unk_E80[0x190];
+    /* 0x0E80 */ char unk_E80[0x4];
+    /* 0x0E84 */ u8 unk_E84; // MM3D's; EnIk_SetupWalk and EnIk_CheckActions clear it
+    /* 0x0E85 */ char unk_E85[0x18B];
     /* 0x1010 */ ColliderTris colliderTris;
 } EnIk;
 
-void EnIk_Block(EnIk* self, PlayState* play);
+#define NA_SE_EN_TWINROBA_SHOOT_VOICE 0x1000747 // MM3D's id, with the flag folded in
 
-// mm's EnIk_CheckActions by EnIk_Block's call; FUN_00444140 (src/game/actor_unknown_00444140.cpp) calls it too.
-void FUN_00376e60(EnIk* self, PlayState* play); // 0x376E60
+void EnIk_Block(EnIk* self, PlayState* play);           // 0x2A4598
+s32 EnIk_IsChangingAction(EnIk* self, PlayState* play); // 0x376D88
+void EnIk_CheckActions(EnIk* self, PlayState* play);    // 0x376E60
+void EnIk_SetupWalk(EnIk* self);                        // 0x30CBF8
+void EnIk_TakeOutAxe(EnIk* self, PlayState* play);      // 0x46C9E0
+void FUN_00444140(EnIk* self, PlayState* play);         // 0x444140: mm's EnIk_EndHorizontalAttack
+s32 FUN_00333f3c(EnIk* self);                           // 0x333F3C: mm's EnIk_ChooseAttack
+void FUN_0053fdac(EnIk* self, PlayState* play);         // 0x53FDAC: mm's EnIk_RunTowardsPlayer
+void FUN_0057389c(EnIk* self, PlayState* play);         // 0x57389C: mm's EnIk_WalkTowardsPlayer
 
 #ifdef __cplusplus
 }

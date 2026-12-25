@@ -16,15 +16,11 @@ struct Unk37CA7C {
     /* 0xB34 */ s16 unk_B34;
 }; // size = 0xB38
 
-static inline void EnSkel_SetUnk89(SkelAnime* skelAnime, u8 value) {
-    skelAnime->unk_89 = value;
-}
-
 extern "C" {
 
 void FUN_0037ca7c(Unk37CA7C* self) {
     Animation_MorphToLoop(&self->skelAnime, (struct AnimationHeader*)13, -2.0f);
-    EnSkel_SetUnk89(&self->skelAnime, 0);
+    SkelAnime_SetUnk89(&self->skelAnime, 0);
     self->actor.speed = 8.0f;
     self->unk_B1E = 150;
     self->actor.world.rot.y = self->unk_B34;

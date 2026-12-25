@@ -12404,3 +12404,107 @@ run,address,name,outcome,words_off,reason
 32,00610510,FUN_00610510,near_miss,3,"retry (closest by words off): with the value read through an inline function, or the loop as a do-while, it is the same; three other forms are further off. Left: the track's offset is loaded into another register; not placed"
 32,00610580,FUN_00610580,near_miss,3,"retry (closest by words off): with the value read through an inline function, or the loop as a do-while, it is the same; three other forms are further off. Left: the track's offset is loaded into another register; not placed"
 32,006105f0,FUN_006105f0,near_miss,3,"retry (closest by words off): with the value read through an inline function, or the loop as a do-while, it is the same; three other forms are further off. Left: the track's offset is loaded into another register; not placed"
+33,00156158,FUN_00156158,match,0,"drops every frame of a list, last one first, making its callbacks before it goes; matches only on RVCT 4.1; in src/sdk/drop_frames.cpp"
+33,00199148,FUN_00199148,match,0,"a wave of an archive by its index, from the table of pointers or from its offset in the data block; matches only on RVCT 4.1; in src/sdk/wave_archive.cpp"
+33,001ca030,CutsceneCamera_Interp_None,match,0,mm's CutsceneCamera_Interp_None: the switch that 0x1BF9F8 belongs to picks it for a group's type 0; MM3D passes one more pointer before the point; in src/game/cutscene_camera.cpp
+33,0016929c,FUN_0016929c,match,0,"copies a text element: its glyphs, into room for as many, and its layout; the location string names the file; in src/game/TextSprite.cpp"
+33,0034664c,FUN_0034664c,match,0,"called by the functions of actor 0xCC, mm's Boss_02; mm has no counterpart; in src/game/actors/Boss_02/z_boss_02.cpp"
+33,002d376c,FUN_002d376c,match,0,"called by the functions of actor 0xCC, mm's Boss_02; mm has no counterpart; in src/game/actors/Boss_02/z_boss_02_2.cpp"
+33,0040e5a4,EnDeath_UpdateSpinAttackTris,match,0,"mm's EnDeath_UpdateSpinAttackTris, with the three points in an array and each x and z one expression; in src/game/actors/En_Death/z_en_death_4.cpp"
+33,004e2758,EnHorse_IdleAnimSounds,match,0,mm's EnHorse_IdleAnimSounds; the idle sound comes at a frame the animation reaches; the two equal arms are mm's; in src/game/actors/En_Horse/z_en_horse_12.cpp
+33,00376e60,EnIk_CheckActions,match,0,mm's EnIk_CheckActions with EnIk_SetupRun inlined; three matched functions took mm's names with it; in src/game/actors/En_Ik/z_en_ik_4.cpp
+33,00376d88,EnIk_IsChangingAction,match,0,"named from mm's EnIk_CheckActions, which calls it; in src/game/actors/En_Ik/z_en_ik_2.cpp"
+33,0030cbf8,EnIk_SetupWalk,match,0,"named from mm's EnIk_CheckActions, which calls it; in src/game/actors/En_Ik/z_en_ik_3.cpp"
+33,0046c9e0,EnIk_TakeOutAxe,match,0,"named from mm's EnIk_TakeOutAxe, which calls EnIk_CheckActions as it does; in src/game/actors/En_Ik/z_en_ik_3.cpp"
+33,00444140,FUN_00444140,match,0,"mm's EnIk_EndHorizontalAttack, kept as the candidate name until it can be confirmed; in src/game/actors/En_Ik/z_en_ik_3.cpp"
+33,002a249c,func_80990C6C,match,0,"mm's func_80990C6C, with sAccel built on first use and the animations as indices; in src/game/actors/En_Wf/z_en_wf_5.cpp"
+33,0052f9fc,func_8099408C,match,0,"mm's func_8099408C; the block lasts 15 frames, set after the speed, and the yaw adds unk_29E before the difference; in src/game/actors/En_Wf/z_en_wf_5.cpp"
+33,001e996c,FUN_001e996c,match,0,calls FUN_001eeaa8 with 1 between its two last arguments; in src/game/unsorted/bind_two_lights.cpp
+33,00180158,FUN_00180158,match,0,divides a signed 64-bit number by a constant given as a multiplier and a shift; in src/game/unsorted/divide_by_magic_number.cpp
+33,00131968,FUN_00131968,match,0,ends the command list of the frame of FUN_001d6f7c's object; in src/game/unsorted/end_frame_lists_2.cpp
+33,00190d2c,FUN_00190d2c,match,0,hands a colour to FUN_001b171c unless its alpha is 0; in src/game/unsorted/fill_unless_clear.cpp
+33,005fd7c0,FUN_005fd7c0,match,0,finds a layout's animation players by their names; in src/game/unsorted/find_layout_players.cpp
+33,0016b9b8,FUN_0016b9b8,match,0,writes a block of the data cache back to memory; in src/game/unsorted/flush_data_cache.cpp
+33,00124cc8,FUN_00124cc8,match,0,returns D_006A3A48.unk_0C; in src/game/unsorted/global_word_load_124cc8.cpp
+33,00141b28,FUN_00141b28,match,0,sets the command buffer the draw code writes to; in src/game/unsorted/gpu_buffer_in_use.cpp
+33,00140e54,FUN_00140e54,match,0,goes back to the command writer's own buffer; in src/game/unsorted/gpu_buffer_in_use_2.cpp
+33,00141b24,FUN_00141b24,match,0,"calls the function that follows it, so its tail branch is a NOP in the game; in src/game/unsorted/gpu_buffer_in_use_2.cpp"
+33,001259b4,FUN_001259b4,match,0,"calls the function that follows it, so its tail branch is a NOP in the game; in src/game/unsorted/gpu_buffer_in_use_2.cpp"
+33,0016787c,FUN_0016787c,match,0,"calls the function that follows it, so its tail branch is a NOP in the game; in src/game/unsorted/gpu_buffer_in_use_2.cpp"
+33,00167910,FUN_00167910,match,0,"calls the function that follows it, so its tail branch is a NOP in the game; in src/game/unsorted/gpu_buffer_in_use_2.cpp"
+33,001259b8,FUN_001259b8,match,0,"loads vectors into the vertex shader's float uniforms from 20 on, at most 30 with one command; in src/game/unsorted/gpu_matrix_uniforms.cpp"
+33,00167914,FUN_00167914,match,0,loads a matrix's rows into the vertex shader's float uniforms; in src/game/unsorted/gpu_matrix_uniforms.cpp
+33,001565dc,FUN_001565dc,match,0,writes a texture unit's registers from what its third argument has at +8; in src/game/unsorted/gpu_texture_unit.cpp
+33,005a1738,ItemScreen_CountColor,match,0,"colours an item icon's count by the item's ammo: empty, full, or neither; in src/game/unsorted/item_screen_count_color.cpp"
+33,001b6b2c,FUN_001b6b2c,match,0,shows a frame of the animation at +0x17C on the player at +0x174; in src/game/unsorted/layout_players_170.cpp
+33,001d74f4,FUN_001d74f4,match,0,"takes the animations off the players at +0x170, +0x174 and +0x178; in src/game/unsorted/layout_players_170.cpp"
+33,0059c1e0,FUN_0059c1e0,match,0,fades a material's constant colour 3 with the distance to what the player keeps at 0x12A3C; the distance and its share of the reach are two locals; in src/game/unsorted/material_alpha_by_distance.cpp
+33,001c4e2c,FUN_001c4e2c,match,0,the message window's TEXT_STATE_*; its first tests are mm's Message_GetState's; in src/game/unsorted/message_window_state.cpp
+33,00166cc4,FUN_00166cc4,match,0,"hands the block at +0x4C to FUN_00156568 to release, and forgets it; in src/game/unsorted/release_block_4c.cpp"
+33,001c6260,FUN_001c6260,match,0,returns a step's links in the schedule data; in src/game/unsorted/schedule_step_links.cpp
+33,005a1414,FUN_005a1414,match,0,"moves a screen's cursor to a cell, unless it is there; in src/game/unsorted/screen_cursor_to_cell.cpp"
+33,002240f8,FUN_002240f8,match,0,sets a model's scale; in src/game/unsorted/set_model_scale.cpp
+33,0017def4,FUN_0017def4,match,0,"sets the animation of the model's skeleton player, if it has one; in src/game/unsorted/set_model_skel_player_anim.cpp"
+33,00196a58,FUN_00196a58,match,0,"hands FUN_001b8b3c an area's size and those of two textures, in blocks of eight pixels; in src/game/unsorted/texture_block_counts.cpp"
+33,001d0f1c,FUN_001d0f1c,match,0,unlinks an entry from the list at +0x1DC; in src/game/unsorted/unlink_from_1dc.cpp
+33,005e1ae4,FUN_005e1ae4,match,0,"sets the first array of the object 0x5E17F8 fills, and the count of its entries; in src/game/unsorted/vertex_array_setters.cpp"
+33,005e17b8,FUN_005e17b8,match,0,"sets the indices of the object 0x5E17F8 fills, and their count; in src/game/unsorted/vertex_array_setters.cpp"
+33,0013ef10,FUN_0013ef10,match,0,"calls FUN_0013ef14, the function after it, so its tail branch is a NOP in the game; in src/game/unsorted/virtual_to_physical_2.cpp"
+33,00148678,FUN_00148678,match,0,the graphics code's call to FUN_0013ef14; in src/game/unsorted/virtual_to_physical_3.cpp
+33,0060ad44,FUN_0060ad44,match,0,whether a point is in what a widget or one of its children draws; in src/game/unsorted/widget_hit_test.cpp
+33,00224d98,Player_OverrideBlureColors,match,0,mm's Player_OverrideBlureColors; a Deku's trail lasts 12; in src/game/z_player_2.cpp
+33,0023bca0,func_80831010,match,0,"mm's func_80831010, with Player_IsZTargeting written out; in src/game/z_player_2.cpp"
+33,00227e24,Player_TryActionInterrupt,match,0,mm's Player_TryActionInterrupt; the frames left come from FUN_0022dd30; in src/game/z_player_2.cpp
+33,001d2098,Player_StartCsAction,match,0,"mm's Player_StartCsAction, with Player_StopCutscene and func_8082DC38 inlined; in src/game/z_player_2.cpp"
+33,0022a4e4,func_8084748C,match,0,mm's func_8084748C; the frame comes from FUN_0022dd30 and the yaw is the third parameter; in src/game/z_player_2.cpp
+33,00158ae0,FUN_00158ae0,match,0,"returns the movie player, made on first use; in src/game/grezzo/movie_player.cpp"
+33,001251b0,FUN_001251b0,match,0,"puts a pointer on the list at +0x110 of FUN_001d6f7c's object, as FUN_00156568 does for +0xF0; in src/game/grezzo/class_0063ba7c_list.cpp"
+33,005c4d5c,FUN_005c4d5c,match,0,"sets a widget's x scale when it changes, as FUN_001dc9bc does for all three; in src/game/unsorted/xform_scale.cpp"
+33,002969e4,Collider_DestroyCylinder,match,0,mm's Collider_DestroyCylinder; in src/game/z_collision_check.cpp
+33,004f9374,FUN_004f9374,match,0,"mm's EffectSsHitmark_Spawn with its caller's arguments, out of line; in src/game/z_effect_soft_sprite_old_init.cpp"
+33,00216328,func_80126440,match,0,mm's func_80126440; MM3D keeps the tip and the base of the time before too; in src/game/z_player_lib_3.cpp
+33,0049272c,func_80A69388,near_miss,4,"mm's func_80A69388 with the identity matrix copied to the stack; tried the identity as Mtx34's and as a type of its own. Left: the address of one field is built from +0x400, here from +0x600; under NON_MATCHING in src/game/actors/En_Mushi2/z_en_mushi2_2.cpp"
+33,00235a0c,func_8083E404,near_miss,7,"mm's func_8083E404; it is 0 off only with 1.0f - temp taken before the first test, which has no other reason, so that form is not used; under NON_MATCHING in src/game/z_player_2.cpp"
+33,001d8ce4,Math3D_LineSegVsPlane,near_miss,28,"mm's Math3D_LineSegVsPlane; it is 0 off only with a copy helper of its own that copies x one way and y and z another, so that form is not used; under NON_MATCHING in src/game/sys_math3d.cpp"
+33,0013c184,FUN_0013c184,near_miss,28,"reads a file until the size is reached or nothing comes; tried a function and a member, with the position as one 64-bit field and put together from its halves. Left: the game keeps one more register; not placed"
+33,001440d0,FUN_001440d0,near_miss,21,"sets a page button's state by the page; tried a switch and two ifs, the count's test as a bool, an if and an inlined setter, and the state cleared first or last. Left: the order of the first test and load, and how count > 1 becomes a bool; not placed"
+33,001517c0,FUN_001517c0,near_miss,16,takes a flag with ldrex and strex; tried two inlined compare-and-swaps and the loop in place. Left: the game branches where this uses conditional instructions; not placed
+33,00164f98,FUN_00164f98,near_miss,4,"frees an allocator's front, back or both; tried the start as a local, the records' loop as a for and a while, and the two parts as members. Left: one register for a load, and the last branch, which is a NOP in the game; not placed"
+33,00165628,FUN_00165628,near_miss,5,"starts a sound's fade in or out when it is paused or resumed; tried the fade as a member call, through a pointer, a reference and helpers, and written in place. Left: two moves come in the other order; not placed"
+33,00166600,FUN_00166600,near_miss,33,"queues a command and flushes; tried the first part inlined as a member and in place, and the last part as a helper. Left: the game branches out of its first tests where this returns; not placed"
+33,00167030,FUN_00167030,near_miss,13,"makes two objects with new, a third if none was given, and links them; tried an early return and nested tests, a member function, and the third object in a local. Left: the registers of two arguments; not placed"
+33,001805e8,FUN_001805e8,near_miss,13,"fills a record from three sound tables; tried the entry as a pointer and as a struct, and the lookups inlined as members and in place; 4.1 is 13 off too. Left: the first argument is saved later than here; not placed"
+33,00194668,FUN_00194668,near_miss,38,"the constructor of a wave archive's reader; tried it as a function and as a constructor, the second test as one condition and as an if, and the table's address in two ways; 4.1 is 25 off. Left: the game branches at each test and copies the archive's address once more; not placed"
+33,001bdc70,FUN_001bdc70,near_miss,18,"a binary search in a message table; tried the search and the entry's address inlined as members and in place, the bounds as a conditional and as an if, and the middle set before the loop and in it. Left: the game loads the size and base with conditional instructions; not placed"
+33,001c9d18,FUN_001c9d18,near_miss,18,"copies each scene's flags to the save; tried the fields by index and by pointer, the loop as a for, a do and a while, an s16 counter and an inlined helper. Left: the game counts up, this counts down, and one address is built earlier; not placed"
+33,001c9efc,FUN_001c9efc,near_miss,16,"mm's OLib_Vec3fAdd; tried mm's OLib_AddVecGeoToVec3f through helpers that return the sum, write it or take the point by value, and the sum's terms both ways round. Left: two registers and the order of two loads; not placed"
+33,001cc6ac,FUN_001cc6ac,near_miss,13,"stops a player's effect slots and clears its list; tried the slots as a switch and as ifs, the two halves inlined as members, and the list's loop as a for and a while. Left: the second argument's register, and where one address is built; not placed"
+33,001ccca8,FUN_001ccca8,near_miss,2,"frees an object's sixteen slots; tried the slot's getter, the loop's body and the whole loop inlined, and the loop as a for, a do and a while. Left: one branch to the next instruction that the game does not have; not placed"
+33,001ccddc,FUN_001ccddc,near_miss,6,"shows a text in a message window, continuing the one on screen when it can; tried the message context as a pointer and in place, play in a local, and one test or two. Left: the context's address and the text id are in each other's registers; not placed"
+33,001dbb74,Camera_ResetActionFuncState,near_miss,26,"mm's Camera_ResetActionFuncState with the motion sensor's angles; tried the vector as an assignment, by CopyVec3f and by element, and the zeros in one statement. Left: the game loads and stores the elements one at a time; not placed"
+33,001ee910,FUN_001ee910,near_miss,28,"mm's func_80834D50 with func_80834CD0 inlined; tried the blend flag in place and through a helper, and mm's inlined parts as functions of their own. Left: the registers of two arguments, and a zero kept in a register; not placed"
+33,001f01f4,FUN_001f01f4,near_miss,26,gives up the item in hand for a cutscene action; tried the focus angle and the state flag set in three orders. Left: play and a zero are in each other's registers; not placed
+33,00219e34,FUN_00219e34,near_miss,52,"a rotation matrix about an axis; tried the products in place and as locals, the axis by field and in locals, and the sine and cosine through a helper. Left: the order of the float work; not placed"
+33,0021d0cc,FUN_0021d0cc,near_miss,5,"mm's Collider_SetQuad with its four parts inlined; tried the four points one by one, in a loop and by field. Left: the loop's address and the registers around it; not placed"
+33,002377e4,FUN_002377e4,near_miss,23,"mm's BgCheck_EntityLineTest2; tried the flags through mm's inlined helper and in place, the first one as a conditional, and the check arguments unsigned. Left: the game copies three arguments through float registers; not placed"
+33,00237868,CollisionCheck_SpawnShieldParticles,near_miss,40,"mm's CollisionCheck_SpawnShieldParticles; tried mm's body, the two products as a division and as a multiplication, and set in another order. Left: the order of the float work; not placed"
+33,0023a4a8,FUN_0023a4a8,near_miss,3,"mm's func_8083C62C, with the offset from the player's age properties; tried the offset as an initialiser, by field, by CopyF32 and through a pointer to the properties. Left: two constants come in the other order; not placed"
+33,0026ec48,FUN_0026ec48,near_miss,27,"starts a splash's effect in a free slot; tried the counters as s16, s32 and u8, the two scales as fields, locals and in place, and the first arm's stores in three orders. Left: which value is loaded before the loop, and the alpha's conversion; not placed"
+33,00299b94,FUN_00299b94,near_miss,16,"changes a Goron's animation, with its object; tried the speed and the loop flag through helpers and in place, a switch, and the flag as a bool set first. Left: the order of two moves around the call, and one address; not placed"
+33,00334b18,FUN_00334b18,near_miss,6,"starts an escape to a point 200 ahead; tried its last four stores in twelve orders, and the point's sums in place and through a helper. Left: one constant is loaded earlier in the game; not placed"
+33,003ee464,FUN_003ee464,near_miss,9,"turns an actor and sets its speed and its animation's; tried the sine and the frame as locals, the factors in another order, and the speed through a helper. Left: the registers of two constants; not placed"
+33,00419424,EnRz_ChangeAnim,near_miss,37,"mm's EnRz_ChangeAnim; tried mm's body, the loop flag through a helper and both ways round, the speed as a conditional and as an if, and the animation through a pointer. Left: the registers of play and the index; not placed"
+33,0046f564,FUN_0046f564,near_miss,37,"puts the camera's eye past the player, away from the actor; tried plain floats, vector operators that return a plain or a constructed vector, and the direction scaled in place. Left: the order of the float work; not placed"
+33,004d76fc,FUN_004d76fc,near_miss,33,"spawns a hit mark, or three; tried mm's EffectSsHitmark_Spawn inlined with its scale as an s16, an s32 and a constant, and through EffectSsHitmark_SpawnFixedScale. Left: the room on the stack; not placed"
+33,004eb8ac,FUN_004eb8ac,near_miss,14,"makes a splash at the water's surface; tried the position by CopyVec3f and by field, and the time as a local and read back. Left: the registers of one comparison, and one copy through a core register; not placed"
+33,004edcb0,BgNumaHana_UpdatePetalPosRots,near_miss,58,"mm's BgNumaHana_UpdatePetalPosRots; tried mm's body, the petals by index and through pointers set in three places, and the angle passed as s16 and as u16. Left: the registers of the loop's addresses; not placed"
+33,004f6c60,FUN_004f6c60,near_miss,20,"shows a title card by the language; tried mm's fields set in place and through a helper, the language's switch as a helper, and the texture and its size as locals. Left: the game builds the card's address at the end; not placed"
+33,00504ce8,FUN_00504ce8,near_miss,43,"makes a model from a table of objects; tried its two parts inlined with their arguments in several orders, and one return or two. Left: which register holds which argument; not placed"
+33,00514b20,FUN_00514b20,near_miss,18,"a hit's effect by the damage's flag; tried the position by field, as an initialiser, as a constructor and through helpers. Left: the game copies the element's pointer later; not placed"
+33,0059d144,FUN_0059d144,near_miss,12,"queues a rectangle with a colour; tried the vectors as initialisers and as constructors, the colour as a struct and as four floats, and the depth as a product and a quotient. Left: the registers of two float conversions; not placed"
+33,005ec778,FUN_005ec778,near_miss,2,"allocates a buffer, doubled when asked, and fills it; tried the alignment inlined, in place and in two steps, and the size as a conditional and an if. Left: self and data are in each other's registers; RVCT 4.1 is 0 off, but FUN_005ec6b4 next to it matches only on 5.04, so its compiler is not settled; not placed"
+33,005ff9b0,FUN_005ff9b0,near_miss,44,"opens a page of a menu; tried the lower bound as an if and a conditional, and its steps inlined as helpers and in place. Left: the registers after the count is set; not placed"
+33,005ffea8,FUN_005ffea8,near_miss,20,"shows another page of a menu; tried the fields in place and as a class with setters, and the table as structs and as pairs. Left: the kind's register and the order of two addresses; not placed"
+33,00602800,FUN_00602800,near_miss,4,"starts a check of whether a service is there; tried the test both ways round, through Result and through inlined bools. Left: where a zero is made and stored in one arm; not placed"
+33,00610078,FUN_00610078,near_miss,22,"a texture's matrix from its scale, turn and offset; tried the products in two orders, the fields and the sums as locals, and the zeros in place. Left: the registers of the float work; not placed"
+33,00610b90,FUN_00610b90,near_miss,41,"finds a glyph by its code in a font, else the fallback's; tried the map's address inlined and in place, the code signed and unsigned, and the font as a local. Left: the game loads the table's size and base inside the loop; not placed"

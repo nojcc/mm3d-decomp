@@ -5,11 +5,6 @@
 #include "grezzo/gpu_command_buffer.h"
 #include "grezzo/class_0063bc80.h"
 
-typedef struct Unk140E10 {
-    /* 0x00 */ char unk_00[0x8];
-    /* 0x08 */ GpuCommandBuffer buf;
-} Unk140E10;
-
 extern "C" {
 
 void FUN_00140e10(Unk140E10* self, Unk12593C* arg1) {

@@ -9,7 +9,7 @@ s32 FUN_004e7edc(PlayState* play, Vec3f* pos, f32 xzRange, f32 yRange) {
     Player* player = GET_PLAYER(play);
     Vec3f diff;
     if (player->heldItemAction == 7 && player->unk_B28 != 0) {
-        Math_Vec3f_Diff(&player->unk_11F0C, pos, &diff);
+        Math_Vec3f_Diff(&player->meleeWeaponInfo[0].tip, pos, &diff);
         f32 distSq = SQ(diff.x) + SQ(diff.z);
         if (distSq <= SQ(xzRange) && diff.y >= 0.0f && diff.y <= yRange) {
             return true;

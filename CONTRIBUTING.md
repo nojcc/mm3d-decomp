@@ -243,8 +243,9 @@ A function can be named before anyone writes it in C, if the evidence holds:
      cast to their type (`TransitionFade* this = (TransitionFade*)thisx;`) and mm's
      `PlayState* play = play2;` alias. Cast as mm casts, with `this` renamed `self`.
    - **A function may take play as `play2`** with mm's alias if every call that takes play whole
-     gets `play2` and fields are read through `play`, or if mm's own version of that function uses
-     the names that way. Choosing the name call by call to fit the game's bytes is steering.
+     gets `play2` and fields are read through `play`. When mm's own version of that function has
+     the alias, passing `play` in every call is consistent too, and so is using the names exactly
+     as mm does. Mixing the two call by call to fit the game's bytes is steering.
    - **Grezzo's edits are allowed.** Where MM3D's code differs from mm's, write what MM3D
      does, in a form a programmer would write: a reversed comparison, a changed constant, an
      added or dropped term, a different call. Each difference from mm is noted in the file's

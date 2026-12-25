@@ -146,7 +146,11 @@ def split_merged(code, text_lo, text_hi, entries, rows):
 
 
 def merge_called_nops(code, text_lo, entries, rows, calls, ptrs):
-    """A lone NOP that is called starts the function after it: merge the two pieces."""
+    """A lone NOP that is called starts the function after it: merge the two pieces.
+
+    A named function after it keeps its own piece: the NOP is then a function whose one instruction was
+    `b <the next function>`, which armlink's --branchnop made a NOP."""
+    named = named_addresses()
     drop = set()
     for i, a in enumerate(entries[:-1]):
         nxt = entries[i + 1]
@@ -157,6 +161,7 @@ def merge_called_nops(code, text_lo, entries, rows, calls, ptrs):
             and a in calls
             and nxt not in calls
             and nxt not in ptrs
+            and nxt not in named
         ):
             drop.add(nxt)
     print("called NOPs: %d merged with the function after them" % len(drop))
