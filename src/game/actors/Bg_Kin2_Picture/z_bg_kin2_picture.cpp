@@ -5,20 +5,20 @@
  * BgKin2Picture_IsSkulltulaCollected and BgKin2Picture_SetupWait are static (MM3D inlines them); the mesh is the
  * object's collision header 1 (FUN_0060a6f8 on FUN_0048e800); DynaPoly_DisableCollision is FUN_004d66a0; the
  * vertices go through a matrix of the function's own (FUN_001f0738 and FUN_00224540, mm's
- * Matrix_SetTranslateRotateYXZ and Matrix_MultVec3f); the flag's u8 cast comes before its shift
+ * Matrix_SetTranslateRotateYXZ and Matrix_MultVec3f); the flag is bits 2 to 7 of the parameters
  * (BG_KIN2_PICTURE_GET_3FC); and BgKin2Picture_Init makes MM3D's model (func_003B9C2C, model 2) at the end. */
 #include "game/actors/Bg_Kin2_Picture/z_bg_kin2_picture.h"
 
 extern "C" {
 
 #ifdef NON_MATCHING
-// BgKin2Picture_Init, with BgKin2Picture_IsSkulltulaCollected and BgKin2Picture_SetupWait inlined: 46 words off. The
-// game's frame is 16 bytes larger (vertices at sp+16, the matrix at sp+56), it loads world.pos for FUN_001f0738 with
-// one vldmia, and takes the flag as lsl 24 and lsr 26 with no sign test (armcc: lsr 2, ands 63, bmi).
+// BgKin2Picture_Init, with BgKin2Picture_IsSkulltulaCollected and BgKin2Picture_SetupWait inlined: 15 words off. The
+// game's frame is 8 bytes larger, it loads world.pos for FUN_001f0738 with one vldmia, and the vertex loop's addresses
+// are in other registers.
 static bool BgKin2Picture_IsSkulltulaCollected(PlayState* play, s32 skulltulaParams) {
     s32 flag = -1;
 
-    if ((u8)skulltulaParams & 3) {
+    if (skulltulaParams & 3) {
         flag = BG_KIN2_PICTURE_GET_3FC(skulltulaParams);
     }
 
@@ -30,7 +30,6 @@ static void BgKin2Picture_SetupWait(BgKin2Picture* self) {
 }
 
 void BgKin2Picture_Init(Actor* thisx, PlayState* play) {
-    s32 pad;
     BgKin2Picture* self = (BgKin2Picture*)thisx;
     s32 skulltulaParams;
     Vec3f vertices[3];
@@ -39,13 +38,13 @@ void BgKin2Picture_Init(Actor* thisx, PlayState* play) {
     ColliderTrisElementInit* element;
     MtxF mtx;
 
-    Actor_ProcessInitChain(&self->dyna.actor, sBgKin2PictureInitChain);
+    Actor_ProcessInitChain(thisx, sBgKin2PictureInitChain);
     DynaPolyActor_Init(&self->dyna, 0);
-    DynaPolyActor_LoadMesh(play, &self->dyna, FUN_0060a6f8(FUN_0048e800(&self->dyna.actor, play), 1));
+    DynaPolyActor_LoadMesh(play, &self->dyna, FUN_0060a6f8(FUN_0048e800(thisx, play), 1));
     FUN_004d66a0(play, &play->colCtx.dyna, self->dyna.bgId);
     Collider_InitTris(play, &self->colliderTris);
-    Collider_SetTris(play, &self->colliderTris, &self->dyna.actor, &sBgKin2PictureTrisInit, self->colliderElement);
-    FUN_001f0738(&mtx, self->dyna.actor.world.pos, &self->dyna.actor.shape.rot);
+    Collider_SetTris(play, &self->colliderTris, thisx, &sBgKin2PictureTrisInit, self->colliderElement);
+    FUN_001f0738(&mtx, thisx->world.pos, &thisx->shape.rot);
 
     for (i = 0; i < 2; i++) {
         for (j = 0; j < ARRAY_COUNT(vertices); j++) {
@@ -55,16 +54,15 @@ void BgKin2Picture_Init(Actor* thisx, PlayState* play) {
         Collider_SetTrisVertices(&self->colliderTris, i, &vertices[0], &vertices[1], &vertices[2]);
     }
 
-    Actor_SetFocus(&self->dyna.actor, 23.0f);
-    skulltulaParams = BG_KIN2_PICTURE_SKULLTULA_SPAWN_PARAM(&self->dyna.actor);
+    Actor_SetFocus(thisx, 23.0f);
+    skulltulaParams = BG_KIN2_PICTURE_SKULLTULA_SPAWN_PARAM(thisx);
 
-    if (BG_KIN2_PICTURE_SKULLTULA_COLLECTED(&self->dyna.actor) ||
-        BgKin2Picture_IsSkulltulaCollected(play, skulltulaParams)) {
+    if (BG_KIN2_PICTURE_SKULLTULA_COLLECTED(thisx) || BgKin2Picture_IsSkulltulaCollected(play, skulltulaParams)) {
         self->skulltulaNoiseTimer = -1;
     }
 
     BgKin2Picture_SetupWait(self);
-    self->model = func_003B9C2C(&self->dyna.actor, play, 2, 1);
+    self->model = func_003B9C2C(thisx, play, 2, 1);
 }
 #endif
 }

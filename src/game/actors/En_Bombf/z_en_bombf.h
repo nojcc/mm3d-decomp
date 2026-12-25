@@ -33,6 +33,11 @@ typedef struct EnBombf {
     /* 0x2D8 */ void* models[3]; // MM3D's: func_003B9C2C's
 } EnBombf;
 
+extern ColliderCylinderInit sEnBombfCylinderInit; // 0x006718D4, mm's sCylinderInit
+extern ColliderJntSphInit sEnBombfJntSphInit;     // 0x0067190C, mm's sJntSphInit
+
+void EnBombf_Init(Actor* thisx, PlayState* play);   // 0x3AE510
+void func_808AEAE0(EnBombf* self, PlayState* play); // 0x4EAFAC
 void func_808AEE3C(EnBombf* self, PlayState* play); // 0x2F14D4
 
 #ifdef __cplusplus

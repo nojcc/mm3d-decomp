@@ -7,15 +7,15 @@
  * where mm's loads gWoodenLadder12RungCol and the others; FUN_004d66a0 and FUN_004e9810 are mm's
  * DynaPoly_DisableCollision and DynaPoly_EnableCollision; CutsceneManager_Queue and CutsceneManager_IsNext take MM3D's
  * second argument (1 and 0). BgLadder_Draw is not ported.
+ * BgLadder_Init takes play as play2, with mm's usual alias for it (mm's own has none): play2 goes to the model, mesh
+ * and FUN_004d66a0 calls. Size is an s32 because a C++ conversion to mm's BgLadderSize reads params as a byte.
  */
 #include "game/actors/Bg_Ladder/z_bg_ladder.h"
 
 extern "C" {
 
-#ifdef NON_MATCHING
-// 2 words off: the game sets up FUN_004d66a0's play argument (mov r0) before &play->colCtx.dyna (add r1); armcc
-// sets r1 first. Size is an s32 (mm's BgLadderSize: a C++ enum conversion reads params with ldrb).
-void BgLadder_Init(Actor* thisx, PlayState* play) {
+void BgLadder_Init(Actor* thisx, PlayState* play2) {
+    PlayState* play = play2;
     BgLadder* self = (BgLadder*)thisx;
     s32 size;
 
@@ -27,21 +27,21 @@ void BgLadder_Init(Actor* thisx, PlayState* play) {
     size = thisx->params;
 
     if (size == LADDER_SIZE_12RUNG) {
-        self->model = func_003B9C2C(&self->dyna.actor, play, LADDER_SIZE_12RUNG, 1);
+        self->model = func_003B9C2C(&self->dyna.actor, play2, LADDER_SIZE_12RUNG, 1);
         DynaPolyActor_LoadMesh(play, &self->dyna,
-                               (CollisionHeader*)FUN_00334434(&self->dyna.actor, play, LADDER_SIZE_12RUNG));
+                               (CollisionHeader*)FUN_00334434(&self->dyna.actor, play2, LADDER_SIZE_12RUNG));
     } else if (size == LADDER_SIZE_16RUNG) {
-        self->model = func_003B9C2C(&self->dyna.actor, play, LADDER_SIZE_16RUNG, 1);
+        self->model = func_003B9C2C(&self->dyna.actor, play2, LADDER_SIZE_16RUNG, 1);
         DynaPolyActor_LoadMesh(play, &self->dyna,
-                               (CollisionHeader*)FUN_00334434(&self->dyna.actor, play, LADDER_SIZE_16RUNG));
+                               (CollisionHeader*)FUN_00334434(&self->dyna.actor, play2, LADDER_SIZE_16RUNG));
     } else if (size == LADDER_SIZE_20RUNG) {
-        self->model = func_003B9C2C(&self->dyna.actor, play, LADDER_SIZE_20RUNG, 1);
+        self->model = func_003B9C2C(&self->dyna.actor, play2, LADDER_SIZE_20RUNG, 1);
         DynaPolyActor_LoadMesh(play, &self->dyna,
-                               (CollisionHeader*)FUN_00334434(&self->dyna.actor, play, LADDER_SIZE_20RUNG));
+                               (CollisionHeader*)FUN_00334434(&self->dyna.actor, play2, LADDER_SIZE_20RUNG));
     } else if (size == LADDER_SIZE_24RUNG) {
-        self->model = func_003B9C2C(&self->dyna.actor, play, LADDER_SIZE_24RUNG, 1);
+        self->model = func_003B9C2C(&self->dyna.actor, play2, LADDER_SIZE_24RUNG, 1);
         DynaPolyActor_LoadMesh(play, &self->dyna,
-                               (CollisionHeader*)FUN_00334434(&self->dyna.actor, play, LADDER_SIZE_24RUNG));
+                               (CollisionHeader*)FUN_00334434(&self->dyna.actor, play2, LADDER_SIZE_24RUNG));
     } else {
         Actor_Kill(&self->dyna.actor);
         return;
@@ -55,12 +55,11 @@ void BgLadder_Init(Actor* thisx, PlayState* play) {
     } else {
         // Otherwise, the ladder doesn't draw; wait for the flag to be set
         self->alpha = 5;
-        FUN_004d66a0(play, &play->colCtx.dyna, self->dyna.bgId);
+        FUN_004d66a0(play2, &play->colCtx.dyna, self->dyna.bgId);
         thisx->draw = NULL;
         self->action = BgLadder_Wait;
     }
 }
-#endif
 
 void BgLadder_Wait(BgLadder* self, PlayState* play) {
     // Wait for the flag to be set, then trigger the cutscene

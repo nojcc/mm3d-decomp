@@ -3,7 +3,7 @@
  * src/overlays/actors/ovl_En_Mm/z_en_mm.c.
  * EnMm_SetupAction is static: MM3D inlines it. gSaveContext.unk_1014 is
  * gCommonData.save.stoneSetFlag. After the shadow, MM3D stores the model func_003B9C2C makes (index 0x53).
- * EnMm_Init does not match yet (NON_MATCHING). */
+ * EnMm_Init tests csId >= 0 where mm tests csId > CS_ID_NONE. */
 #include "game/actors/En_Mm/z_en_mm.h"
 
 extern "C" {
@@ -33,8 +33,6 @@ void EnMm_Update(Actor* thisx, PlayState* play) {
     Actor_SetFocus(&self->actor, 20.0f);
 }
 
-#ifdef NON_MATCHING
-// 3 off, same length. csId > CS_ID_NONE is cmn #1 and ldrgt; the game compares with cmp #0 and ldrge.
 void EnMm_Init(Actor* thisx, PlayState* play) {
     EnMm* self = (EnMm*)thisx;
     EnMmActionFunc action;
@@ -53,12 +51,11 @@ void EnMm_Init(Actor* thisx, PlayState* play) {
         func_80965BBC(self);
         return;
     }
-    if (self->actor.csId > CS_ID_NONE) {
+    if (self->actor.csId >= 0) {
         action = func_80965D3C;
     } else {
         action = func_80965DB4;
     }
     EnMm_SetupAction(self, action);
 }
-#endif
 }

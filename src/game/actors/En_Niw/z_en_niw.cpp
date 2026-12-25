@@ -15,6 +15,9 @@
  *   when picked up it zeroes speed after unk2EC (mm: last).
  * - EnNiw_AnimateWingHead (NON_MATCHING): the timers are x1.5 (5, 3, 8; the random one Rand_ZeroFloat(30.0f) times
  *   3.0f / 2.0f, rounded) and it ends after the switch; mm's tempOne is dropped.
+ * - EnNiw_Init (NON_MATCHING): MM3D sets the skeleton up in place (Actor_GetObjectZARInfo, ZARInfo_GetCMBByIndex and
+ *   FUN_004c3b88, with skeleton and animation 0), makes a model for each of the twenty feathers and sets bit 3 of the
+ *   byte at actor+0x20; sfxTimer1 and heldTimer are 45 (30), and D_808934C4 is a local.
  * EnNiw_Swimming is in z_en_niw_2.cpp. */
 #include "game/actors/En_Niw/z_en_niw.h"
 
@@ -61,6 +64,73 @@ void EnNiw_SetupIdle(EnNiw* self) {
     self->niwState = NIW_STATE_IDLE;
     self->actionFunc = EnNiw_Idle;
 }
+
+#ifdef NON_MATCHING
+// 9 words off, registers only: the game has play in r7 and the zero in r8, this the other way round.
+void EnNiw_Init(Actor* thisx, PlayState* play) {
+    EnNiw* self = (EnNiw*)thisx;
+    Vec3f D_808934C4;
+    ZARInfo* zarInfo;
+    s32 i;
+
+    D_808934C4.z = D_808934C4.y = D_808934C4.x = 90000.0f;
+
+    if (self->actor.params < 0) { // all scene spawned cucco are (-1)
+        self->actor.params = NIW_TYPE_REGULAR;
+    }
+
+    Math_Vec3f_Copy(&self->unk2BC, &D_808934C4);
+
+    self->niwType = self->actor.params;
+    Actor_ProcessInitChain(&self->actor, sEnNiwInitChain);
+
+    self->actor.flags |= ACTOR_FLAG_ATTENTION_ENABLED;
+
+    ActorShape_Init(&self->actor.shape, 0.0f, ActorShadow_DrawCircle, 25.0f);
+
+    zarInfo = Actor_GetObjectZARInfo(&self->actor, play);
+    FUN_004c3b88(zarInfo, play, &self->skelAnime, ZARInfo_GetCMBByIndex(zarInfo, 0, 1), self->actor.unk_17C,
+                 (struct AnimationHeader*)0, self->jointTable, self->morphTable, NIW_LIMB_MAX);
+    for (i = 0; i < ARRAY_COUNT(self->featherModels); i++) {
+        self->featherModels[i] = func_003B9C2C(&self->actor, play, 1, 1);
+    }
+    self->unk_6D4 = -1;
+    thisx->unk_020[0] |= 8;
+    Math_Vec3f_Copy(&self->unk2A4, &self->actor.world.pos);
+    Math_Vec3f_Copy(&self->unk2B0, &self->actor.world.pos);
+
+    self->unk308 = 10.0f;
+    Actor_SetScale(&self->actor, 0.01f);
+
+    if (self->niwType == NIW_TYPE_UNK1) {
+        Actor_SetScale(&self->actor, (BREG(86) / 10000.0f) + 0.004f);
+    }
+
+    // random health between 10-20
+    // health at zero triggers cucco storm not death
+    self->actor.colChkInfo.health = Rand_ZeroFloat(9.99f) + 10.0f;
+    self->actor.colChkInfo.mass = MASS_IMMOVABLE;
+
+    if (self->niwType == NIW_TYPE_REGULAR) {
+        Collider_InitAndSetCylinder(play, &self->collider, thisx, &sEnNiwCylinderInit);
+    }
+
+    if (self->niwType == NIW_TYPE_HELD) {
+        Actor_PlaySfx(&self->actor, NA_SE_EV_CHICKEN_CRY_M);
+        self->sfxTimer1 = 45;
+        self->actor.speed = 0.0f;
+        self->heldTimer = 45;
+        self->actor.flags &= ~ACTOR_FLAG_ATTENTION_ENABLED;
+        self->unk2BC.z = 0.0f;
+        self->actor.velocity.y = 0.0f;
+        self->actor.gravity = 0.0f;
+        self->niwState = NIW_STATE_HELD;
+        self->actionFunc = EnNiw_Held;
+    } else {
+        EnNiw_SetupIdle(self);
+    }
+}
+#endif
 
 static void EnNiw_SetupRunAway(EnNiw* self) {
     FUN_0046bf8c(&self->skelAnime, NIW_SKELANIM_RUN_AWAY, 1.0f, 0.0f,

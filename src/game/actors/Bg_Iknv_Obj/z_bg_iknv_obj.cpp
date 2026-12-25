@@ -10,17 +10,15 @@
  * Sakon's door case falls through to the raised door's. BgIknvObj_UpdateWaterwheel turns the wheel by 200 a frame
  * (mm's 0x64) and plays the door sound at cutscene frame 2243 (mm's 1495, for 30 frames a second).
  * func_80BD7E0C is static because MM3D inlines it.
+ * BgIknvObj_Init reaches the actor through thisx but for Actor_SetFocus, and takes play as play2, with mm's usual alias
+ * where mm's own has `s32 pad;`: play2 goes to the model, mesh and DynaPoly_SetBgActor calls.
  */
 #include "game/actors/Bg_Iknv_Obj/z_bg_iknv_obj.h"
 
 extern "C" {
 
-#ifdef NON_MATCHING
-// 6 words off: for each DynaPoly_SetBgActor the game sets r0 (play) before r1 (&play->colCtx.dyna), armcc after;
-// and the game loads gCommonData's address before the mass store (armcc after). With self for Actor_SetFocus alone,
-// 4 off; with self for every actor field as mm's, 24.
-void BgIknvObj_Init(Actor* thisx, PlayState* play) {
-    s32 pad;
+void BgIknvObj_Init(Actor* thisx, PlayState* play2) {
+    PlayState* play = play2;
     BgIknvObj* self = (BgIknvObj*)thisx;
     CollisionHeader* colHeader = NULL;
 
@@ -28,32 +26,32 @@ void BgIknvObj_Init(Actor* thisx, PlayState* play) {
     self->actionFunc = FUN_0058c25c;
     switch (thisx->params & 0xF) {
         case IKNV_OBJ_WATERWHEEL:
-            self->model = func_003B9C2C(thisx, play, 10, 1);
+            self->model = func_003B9C2C(thisx, play2, 10, 1);
             self->actionFunc = BgIknvObj_UpdateWaterwheel;
             thisx->flags |= ACTOR_FLAG_FREEZE_EXCEPTION;
             thisx->flags |= ACTOR_FLAG_UPDATE_CULLING_DISABLED | ACTOR_FLAG_DRAW_CULLING_DISABLED;
             break;
 
         case IKNV_OBJ_RAISED_DOOR:
-            self->model = func_003B9C2C(thisx, play, 7, 1);
+            self->model = func_003B9C2C(thisx, play2, 7, 1);
             DynaPolyActor_Init(&self->dyna, 0);
-            CollisionHeader_GetVirtual(FUN_00334434(thisx, play, 1), &colHeader);
-            self->dyna.bgId = DynaPoly_SetBgActor(play, &play->colCtx.dyna, thisx, colHeader);
+            CollisionHeader_GetVirtual(FUN_00334434(thisx, play2, 1), &colHeader);
+            self->dyna.bgId = DynaPoly_SetBgActor(play2, &play->colCtx.dyna, thisx, colHeader);
             self->actionFunc = FUN_00288524;
             thisx->world.pos.y = thisx->home.pos.y + 120.0f;
             break;
 
         case IKNV_OBJ_SAKON_DOOR:
-            self->model = func_003B9C2C(thisx, play, 12, 1);
+            self->model = func_003B9C2C(thisx, play2, 12, 1);
             self->actionFunc = BgIknvObj_UpdateSakonDoor;
             DynaPolyActor_Init(&self->dyna, 0);
-            CollisionHeader_GetVirtual(FUN_00334434(thisx, play, 3), &colHeader);
-            self->dyna.bgId = DynaPoly_SetBgActor(play, &play->colCtx.dyna, thisx, colHeader);
+            CollisionHeader_GetVirtual(FUN_00334434(thisx, play2, 3), &colHeader);
+            self->dyna.bgId = DynaPoly_SetBgActor(play2, &play->colCtx.dyna, thisx, colHeader);
             Collider_InitAndSetCylinder(play, &self->collider, thisx, &sBgIknvObjCylinderInit);
             Collider_UpdateCylinder(thisx, &self->collider);
             thisx->colChkInfo.mass = MASS_IMMOVABLE;
             CLEAR_WEEKEVENTREG(WEEKEVENTREG_51_10);
-            Actor_SetFocus(thisx, IREG(88));
+            Actor_SetFocus(&self->dyna.actor, IREG(88));
             break;
 
         default:
@@ -61,7 +59,6 @@ void BgIknvObj_Init(Actor* thisx, PlayState* play) {
             return;
     }
 }
-#endif
 
 #ifdef NON_MATCHING
 // 3 words off by wo.sh, one of them the Collider_DestroyCylinder call armlink inlines to mov r0, #1: for

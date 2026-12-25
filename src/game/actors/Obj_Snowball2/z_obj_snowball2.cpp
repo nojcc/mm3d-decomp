@@ -3,7 +3,7 @@
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_Obj_Snowball2/z_obj_snowball2.c.
  * Function bodies as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's:
  * - Init makes the actor model (func_003B9C2C) right after the init chain, func_80B39C78 is inlined, and it sets
- *   bit 3 of the byte at actor+0x20, which mm's Actor does not have.
+ *   bit 3 of the byte at actor+0x20, which mm's Actor does not have, through thisx.
  * - Destroy frees the model (func_0048E654) after the collider.
  * - D_80B3A91C holds model indices (9, 10, 11, 11) where mm's has display lists, as MM3D's EffectSsKakera_Spawn
  *   takes; D_80B3A92C is func_80B39108's, built on first use (Vec3fCtor; mm's is a constant global).
@@ -289,8 +289,6 @@ static InitChainEntry sInitChain[] = {
     ICHAIN_VEC3F_DIV1000(scale, 25, ICHAIN_STOP),
 };
 
-#ifdef NON_MATCHING
-// 10 words off: the stores after func_80B38E20 (mass, room, flags, unk_1AD, actionFunc) are scheduled in another order.
 static void func_80B39C78(ObjSnowball2* self) {
     self->actor.flags |= ACTOR_FLAG_UPDATE_CULLING_DISABLED;
     self->unk_1AD = 0;
@@ -313,9 +311,8 @@ void ObjSnowball2_Init(Actor* thisx, PlayState* play) {
     self->actor.colChkInfo.mass = MASS_IMMOVABLE;
     self->unk_1AF = self->actor.room;
     func_80B39C78(self);
-    self->actor.unk_020[0] |= 8;
+    thisx->unk_020[0] |= 8;
 }
-#endif
 
 void FUN_00488bf0(Actor* thisx, PlayState* play) {
     ObjSnowball2* self = (ObjSnowball2*)thisx;

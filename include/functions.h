@@ -727,9 +727,10 @@ void Collider_SetTrisVertices(ColliderTris* tris, s32 elemIndex, Vec3f* a, Vec3f
 void* FUN_00203a30(
     struct Actor* actor, struct PlayState* play, s16 objectId, s32 cmbIndex,
     s32 arg4); // 0x203A30: a model from another object's archive (func_003B9C2C's form taking an object id)
-void Interface_SetAButtonDoAction(struct PlayState* play, u16 action);                                      // 0x21FDA4
-s32 Inventory_HasItemInBottle(u8 item);                                                                     // 0x1E7858
-s32 FUN_004e04f4(struct PlayState* play);                                                                   // 0x4E04F4
+void Interface_SetAButtonDoAction(struct PlayState* play, u16 action); // 0x21FDA4
+s32 Inventory_HasItemInBottle(u8 item);                                // 0x1E7858
+void FUN_0041a3e0(struct PlayState* play);                             // 0x41A3E0, mm's Interface_InitMinigame
+s32 FUN_004e04f4(struct PlayState* play);                              // 0x4E04F4
 s32 Math3D_PointInSquare2D(f32 upperLeftX, f32 lowerRightX, f32 upperLeftY, f32 lowerRightY, f32 x, f32 y); // 0x435C78
 void Environment_StopTime(void);                                                                            // 0x2EDA6C
 void FUN_004de8a4(s16 camId);                                                                               // 0x4DE8A4
@@ -915,7 +916,9 @@ s32 DynaPoly_SetBgActor(struct PlayState* play, struct DynaCollisionContext* dyn
 void FUN_004d66a0(struct PlayState* play, struct DynaCollisionContext* dyna,
                   s32 bgId); // 0x4D66A0, mm's DynaPoly_DisableCollision
 void FUN_004e9810(struct PlayState* play, struct DynaCollisionContext* dyna,
-                  s32 bgId);                                                  // 0x4E9810, mm's DynaPoly_EnableCollision
+                  s32 bgId); // 0x4E9810, mm's DynaPoly_EnableCollision
+void FUN_004e983c(struct PlayState* play, struct DynaCollisionContext* dyna,
+                  s32 bgId); // 0x4E983C, mm's DynaPoly_DisableFloorCollision
 void DynaPolyActor_Init(struct DynaPolyActor* dynaActor, s32 transformFlags); // 0x547B50
 void DynaPolyActor_LoadMesh(struct PlayState* play, struct DynaPolyActor* dynaActor,
                             struct CollisionHeader* meshHeader); // 0x2466E4

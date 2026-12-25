@@ -492,20 +492,21 @@ static void EnIshi_SetupWaitForObject(EnIshi* self) {
 }
 
 #ifdef NON_MATCHING
-// play and self + 0x200 in r5/r6 the other way round; the draw store is scheduled after the first argument registers in
-// the game.
+// 6 words off, all in the last branch: the game sets func_003B9C2C's actor and play before it stores draw, this after.
 void EnIshi_WaitForObject(EnIshi* self, PlayState* play) {
+    Actor* thisx = &self->actor;
+
     if (Object_IsLoaded(&play->objectCtx, self->objectSlot)) {
         self->actor.objectSlot = self->objectSlot;
         self->actor.flags &= ~ACTOR_FLAG_UPDATE_CULLING_DISABLED;
         if (!ENISHI_GET_USE_OBJECT(&self->actor)) {
             self->actor.draw = FUN_003d02c0;
-            self->smallRockModel = func_003B9C2C(&self->actor, play, 8, 1);
-            self->smallRockXluModel = func_003B9C2C(&self->actor, play, 9, 1);
-            self->boulderModel = func_003B9C2C(&self->actor, play, 7, 1);
+            self->smallRockModel = func_003B9C2C(thisx, play, 8, 1);
+            self->smallRockXluModel = func_003B9C2C(thisx, play, 9, 1);
+            self->boulderModel = func_003B9C2C(thisx, play, 7, 1);
         } else {
             self->actor.draw = FUN_003fc7c8;
-            self->ishiSmallRockModel = func_003B9C2C(&self->actor, play, 0, 1);
+            self->ishiSmallRockModel = func_003B9C2C(thisx, play, 0, 1);
         }
         EnIshi_SetupIdle(self);
     }

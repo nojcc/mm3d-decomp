@@ -1,3 +1,4 @@
+/* armcc 5.04 b82 matched TU. */
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_Obj_Raillift/z_obj_raillift.c.
  * Function bodies as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's edits:
@@ -7,7 +8,8 @@
  * FUN_00311314 where mm's starts in ObjRaillift_Move. ObjRaillift_StartCutscene's cutscene timer is 75 (mm's 50,
  * 30 frames a second), and CutsceneManager_Queue and CutsceneManager_IsNext take MM3D's extra argument. FUN_004ec7dc
  * and FUN_004e9810 are mm's DynaPolyActor_IsPlayerOnTop and DynaPoly_EnableCollision; ObjRaillift_UpdatePosition is
- * static: MM3D inlines it. */
+ * static: MM3D inlines it. ObjRaillift_Init takes play as play2, with mm's usual alias where mm's own has `s32 pad;`:
+ * play2 goes to every call that takes play whole. */
 #include "game/actors/Obj_Raillift/z_obj_raillift.h"
 
 extern "C" {
@@ -24,12 +26,9 @@ void FUN_002d1ccc(ObjRaillift* self, PlayState* play) {
     }
 }
 
-#ifdef NON_MATCHING
-// 12 words off: the game loads the spawn's rotations y, x, z and stores them to the stack as {x, y} then {z, params}
-// before loading the position, where this loads x, z, y, stores x then {y, z, params} and loads the position first.
-void ObjRaillift_Init(Actor* thisx, PlayState* play) {
+void ObjRaillift_Init(Actor* thisx, PlayState* play2) {
     ObjRaillift* self = (ObjRaillift*)thisx;
-    s32 pad;
+    PlayState* play = play2;
     Path* path;
     s32 type = OBJRAILLIFT_GET_TYPE(thisx);
     s32 isColorful = false;
@@ -41,22 +40,22 @@ void ObjRaillift_Init(Actor* thisx, PlayState* play) {
     thisx->shape.rot.z = 0;
     thisx->world.rot.z = 0;
     DynaPolyActor_Init(&self->dyna, DYNA_TRANSFORM_POS);
-    DynaPolyActor_LoadMesh(play, &self->dyna, (CollisionHeader*)FUN_00334434(thisx, play, 0));
+    DynaPolyActor_LoadMesh(play2, &self->dyna, (CollisionHeader*)FUN_00334434(thisx, play2, 0));
     self->speed = OBJRAILLIFT_GET_SPEED(thisx);
     if (self->speed < 0.0f) {
         self->speed = -self->speed;
         isColorful = true;
     }
     if (type == DEKU_FLOWER_PLATFORM) {
-        Actor_SpawnAsChild(&play->actorCtx, thisx, play, ACTOR_OBJ_ETCETERA_MM3D, thisx->world.pos.x,
+        Actor_SpawnAsChild(&play->actorCtx, thisx, play2, ACTOR_OBJ_ETCETERA_MM3D, thisx->world.pos.x,
                            thisx->world.pos.y, thisx->world.pos.z, thisx->shape.rot.x, thisx->shape.rot.y,
                            thisx->shape.rot.z, DEKU_FLOWER_PARAMS(DEKU_FLOWER_TYPE_PINK));
         if (isColorful) {
             thisx->draw = FUN_004bf1ec;
-            self->model = func_003B9C2C(thisx, play, 4, 1);
+            self->model = func_003B9C2C(thisx, play2, 4, 1);
         } else {
             thisx->draw = FUN_004bf1ac;
-            self->model = func_003B9C2C(thisx, play, 0, 1);
+            self->model = func_003B9C2C(thisx, play2, 0, 1);
         }
     } else {
         self->model = NULL;
@@ -70,7 +69,7 @@ void ObjRaillift_Init(Actor* thisx, PlayState* play) {
         self->direction = 1;
         self->pathPoints = (Vec3s*)Lib_SegmentedToVirtual(path->points);
         ObjRaillift_UpdatePosition(self, self->curPoint);
-        if (OBJRAILLIFT_HAS_FLAG(thisx) && !Flags_GetSwitch(play, OBJRAILLIFT_GET_SWITCH_FLAG(thisx))) {
+        if (OBJRAILLIFT_HAS_FLAG(thisx) && !Flags_GetSwitch(play2, OBJRAILLIFT_GET_SWITCH_FLAG(thisx))) {
             self->actionFunc = ObjRaillift_Idle;
         } else if (OBJRAILLIFT_GET_TYPE(thisx) != DEKU_FLOWER_PLATFORM) {
             self->actionFunc = ObjRaillift_Move;
@@ -79,7 +78,6 @@ void ObjRaillift_Init(Actor* thisx, PlayState* play) {
         }
     }
 }
-#endif
 
 void ObjRaillift_Idle(ObjRaillift* self, PlayState* play) {
     if (Flags_GetSwitch(play, OBJRAILLIFT_GET_SWITCH_FLAG(&self->dyna.actor))) {

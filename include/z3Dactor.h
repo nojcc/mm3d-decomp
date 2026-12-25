@@ -510,6 +510,7 @@ typedef struct AnimationSpeedInfo {
 #define TATL_HINT_ID_OCTOROK 0x42
 #define TATL_HINT_ID_REDEAD 0x2A
 #define TATL_HINT_ID_GIBDO 0x2D
+#define TATL_HINT_ID_WALLMASTER 0x30
 #define TATL_HINT_ID_NONE 0xFF
 
 // An actor with dynamic collision (a platform, a block); the N64 game's DynaPolyActor, laid out as

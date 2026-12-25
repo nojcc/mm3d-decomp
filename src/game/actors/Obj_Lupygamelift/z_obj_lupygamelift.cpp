@@ -8,6 +8,8 @@
  * Flower is MM3D's actor 0x11B, and the rupee is spawned as the Deku Flower's child (when it spawned), at its
  * position and rotation, where mm spawns it with Actor_Spawn at home.pos with no rotation.
  * ObjLupygamelift_SetupWait and ObjLupygamelift_SetupMove are static because MM3D inlines them.
+ * ObjLupygamelift_Init takes play as play2, with mm's usual alias where mm's own has `s32 pad;`: play2 goes to every
+ * call that takes play whole.
  * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6).
  */
 #include "game/actors/Obj_Lupygamelift/z_obj_lupygamelift.h"
@@ -19,12 +21,8 @@ static void ObjLupygamelift_SetupWait(ObjLupygamelift* self) {
     self->actionFunc = ObjLupygamelift_Wait;
 }
 
-#ifdef NON_MATCHING
-// 32 words off, as ObjRaillift_Init: the game loads the Deku Flower spawn's rotations y, x, z and stores them to the
-// stack as {x, y} then {z, params}, where this loads x, y, z and stores x then {y, z, params}; the rupee spawn's
-// differ the same way. Also Lib_SegmentedToVirtual and the literal pool's order, which the build resolves.
-void ObjLupygamelift_Init(Actor* thisx, PlayState* play) {
-    s32 pad;
+void ObjLupygamelift_Init(Actor* thisx, PlayState* play2) {
+    PlayState* play = play2;
     ObjLupygamelift* self = (ObjLupygamelift*)thisx;
     Path* path;
     s32 params;
@@ -36,11 +34,11 @@ void ObjLupygamelift_Init(Actor* thisx, PlayState* play) {
     self->dyna.actor.shape.rot.z = 0;
     self->dyna.actor.world.rot.z = 0;
     self->timer = 0;
-    Actor_UpdateBgCheckInfo(play, thisx, 0.0f, 0.0f, 0.0f, UPDBGCHECKINFO_FLAG_4);
+    Actor_UpdateBgCheckInfo(play2, thisx, 0.0f, 0.0f, 0.0f, UPDBGCHECKINFO_FLAG_4);
     ActorShape_Init(&thisx->shape, 0.0f, FUN_003f0940, 0.0f);
-    self->model = func_003B9C2C(thisx, play, 4, 1);
+    self->model = func_003B9C2C(thisx, play2, 4, 1);
     DynaPolyActor_Init(&self->dyna, DYNA_TRANSFORM_POS);
-    DynaPolyActor_LoadMesh(play, &self->dyna, (CollisionHeader*)FUN_00334434(thisx, play, 0));
+    DynaPolyActor_LoadMesh(play2, &self->dyna, (CollisionHeader*)FUN_00334434(thisx, play2, 0));
     self->targetSpeedXZ = thisx->home.rot.z * 0.1f;
     if (self->targetSpeedXZ < 0.0f) {
         self->targetSpeedXZ = -self->targetSpeedXZ;
@@ -56,7 +54,7 @@ void ObjLupygamelift_Init(Actor* thisx, PlayState* play) {
         self->pointIndex = 0;
     }
     self->pathPoints = (Vec3s*)Lib_SegmentedToVirtual(path->points);
-    Actor_SpawnAsChild(&play->actorCtx, &self->dyna.actor, play, ACTOR_OBJ_ETCETERA_MM3D, self->dyna.actor.world.pos.x,
+    Actor_SpawnAsChild(&play->actorCtx, &self->dyna.actor, play2, ACTOR_OBJ_ETCETERA_MM3D, self->dyna.actor.world.pos.x,
                        self->dyna.actor.world.pos.y, self->dyna.actor.world.pos.z, self->dyna.actor.shape.rot.x,
                        self->dyna.actor.shape.rot.y, self->dyna.actor.shape.rot.z, 0);
     if (OBJLUPYGAMELIFT_GET_RUPEE_COLOR(thisx) != ENGAMELUPY_TYPE_GREEN) {
@@ -64,15 +62,13 @@ void ObjLupygamelift_Init(Actor* thisx, PlayState* play) {
     } else {
         params = ENGAMELUPY_TYPE_GREEN;
     }
-    if (self->dyna.actor.child != NULL) {
-        Actor_SpawnAsChild(&play->actorCtx, self->dyna.actor.child, play, ACTOR_EN_GAMELUPY,
-                           self->dyna.actor.child->world.pos.x, self->dyna.actor.child->world.pos.y,
-                           self->dyna.actor.child->world.pos.z, self->dyna.actor.child->shape.rot.x,
-                           self->dyna.actor.child->shape.rot.y, self->dyna.actor.child->shape.rot.z, params);
+    if (thisx->child != NULL) {
+        Actor_SpawnAsChild(&play->actorCtx, thisx->child, play2, ACTOR_EN_GAMELUPY, thisx->child->world.pos.x,
+                           thisx->child->world.pos.y, thisx->child->world.pos.z, thisx->child->shape.rot.x,
+                           thisx->child->shape.rot.y, thisx->child->shape.rot.z, params);
     }
     ObjLupygamelift_SetupWait(self);
 }
-#endif
 
 static void ObjLupygamelift_SetupMove(ObjLupygamelift* self) {
     self->actionFunc = ObjLupygamelift_Move;

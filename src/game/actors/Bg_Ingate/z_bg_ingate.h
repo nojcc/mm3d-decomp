@@ -21,6 +21,9 @@ typedef void (*BgIngateActionFunc)(struct BgIngate*, PlayState*);
 #define CHECK_EVENTINF(flag) (gCommonData.save.eventInf[(flag) >> 4] & (1 << ((flag) & 0xF)))
 #define SET_EVENTINF(flag) (gCommonData.save.eventInf[(flag) >> 4] |= (1 << ((flag) & 0xF)))
 
+#define ACTOR_BG_INGATE 0x77 // mm's 0xA7
+#define BGINGATE_GET_PATH_INDEX(thisx) ((thisx)->params & 0xFF)
+
 typedef struct BgIngate {
     /* 0x000 */ DynaPolyActor dyna;
     /* 0x20C */ BgIngateActionFunc actionFunc;
@@ -39,6 +42,7 @@ typedef struct BgIngate {
     /* 0x240 */ void* model;             // MM3D's
 } BgIngate;
 
+void BgIngate_Init(Actor* thisx, PlayState* play);   // 0x3C3FE8
 void func_80953F14(BgIngate* self, PlayState* play); // 0x26F2A8
 void func_80953EA4(BgIngate* self, PlayState* play); // 0x26F3D0
 void func_80953F9C(BgIngate* self, PlayState* play); // 0x52DA50

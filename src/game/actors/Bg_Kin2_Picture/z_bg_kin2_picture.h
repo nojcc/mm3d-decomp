@@ -14,8 +14,8 @@ struct BgKin2Picture;
 typedef void (*BgKin2PictureActionFunc)(struct BgKin2Picture*, PlayState*);
 
 #define BG_KIN2_PICTURE_SKULLTULA_COLLECTED(thisx) (((thisx)->params >> 5) & 1)
-// MM3D's: the u8 cast comes before the shift (mm's ((u8)(((thisx & 0x3FC)) >> 2)) keeps bits 8 and 9).
-#define BG_KIN2_PICTURE_GET_3FC(thisx) (((u8)((thisx) & 0x3FC)) >> 2)
+// MM3D's takes bits 2 to 7 (mm's ((u8)(((thisx & 0x3FC)) >> 2)) keeps bits 8 and 9 too).
+#define BG_KIN2_PICTURE_GET_3FC(thisx) (((thisx) & 0xFC) >> 2)
 #define BG_KIN2_PICTURE_SKULLTULA_SPAWN_PARAM(thisx) ((((thisx)->params & 0x1F) << 2) | 0xFF03)
 
 typedef struct BgKin2Picture {

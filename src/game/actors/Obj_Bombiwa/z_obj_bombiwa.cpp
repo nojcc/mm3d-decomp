@@ -6,7 +6,7 @@
  * object_bombiwa_DL_0009E0; func_80939EF4 hits for 8 frames where mm's hit for 5, and the large boulder's pieces fall
  * for 120 frames, mm's 80. sColChkInfoInit is declared before D_8093A998 (the game's data has it first); the file's
  * statics are placed at their addresses (symbols/data.csv). func_80939EF4 is context: it keeps D_8093A9D0 in the
- * file's data.
+ * file's data. ObjBombiwa_Init has mm's usual `play = play2` where mm's own has `s32 pad;`.
  * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6). */
 #include "game/actors/Obj_Bombiwa/z_obj_bombiwa.h"
 
@@ -157,44 +157,46 @@ static void func_80939EE0(ObjBombiwa* self) {
     self->actionFunc = func_80939EF4;
 }
 
-void ObjBombiwa_Init(Actor* thisx, PlayState* play) {
-    s32 pad;
+// 12 words off, all in the inlined func_80939594: the height sum's two halves, sp28's address and its copies are in
+// other registers.
+void ObjBombiwa_Init(Actor* thisx, PlayState* play2) {
+    PlayState* play = play2;
     ObjBombiwa* self = (ObjBombiwa*)thisx;
-    s32 sp34 = OBJBOMBIWA_GET_100(&self->actor);
+    s32 sp34 = OBJBOMBIWA_GET_100(thisx);
     ObjBombiwaStruct2* ptr = &D_8093A998[sp34];
     s32 i;
 
-    Actor_ProcessInitChain(&self->actor, sInitChain);
+    Actor_ProcessInitChain(thisx, sInitChain);
     Collider_InitCylinder(play, &self->collider);
 
     if (sp34 != OBJBOMBIWA_100_0) {
-        self->largeModels[0] = func_003B9C2C(&self->actor, play, 2, 1);
-        self->largeModels[1] = func_003B9C2C(&self->actor, play, 0, 1);
+        self->largeModels[0] = func_003B9C2C(thisx, play, 2, 1);
+        self->largeModels[1] = func_003B9C2C(thisx, play, 0, 1);
         for (i = 0; i < ARRAY_COUNT(self->fragmentModels); i++) {
-            self->fragmentModels[i] = func_003B9C2C(&self->actor, play, 4, 1);
+            self->fragmentModels[i] = func_003B9C2C(thisx, play, 4, 1);
         }
     } else {
-        self->model = func_003B9C2C(&self->actor, play, 6, 1);
+        self->model = func_003B9C2C(thisx, play, 6, 1);
     }
 
-    if (Flags_GetSwitch(play, OBJBOMBIWA_GET_SWITCH_FLAG(&self->actor))) {
-        Actor_Kill(&self->actor);
+    if (Flags_GetSwitch(play, OBJBOMBIWA_GET_SWITCH_FLAG(thisx))) {
+        Actor_Kill(thisx);
         return;
     }
 
-    Collider_SetCylinder(play, &self->collider, &self->actor, ptr->collider);
-    Collider_UpdateCylinder(&self->actor, &self->collider);
-    CollisionCheck_SetInfo(&self->actor.colChkInfo, NULL, &sColChkInfoInit);
+    Collider_SetCylinder(play, &self->collider, thisx, ptr->collider);
+    Collider_UpdateCylinder(thisx, &self->collider);
+    CollisionCheck_SetInfo(&thisx->colChkInfo, NULL, &sColChkInfoInit);
 
     if (sp34 == OBJBOMBIWA_100_0) {
-        if (self->actor.shape.rot.y == 0) {
-            self->actor.shape.rot.y = self->actor.world.rot.y = Rand_Next() >> 0x10;
+        if (thisx->shape.rot.y == 0) {
+            thisx->shape.rot.y = thisx->world.rot.y = Rand_Next() >> 0x10;
         }
         func_80939594(self, play);
     }
-    ActorShape_Init(&self->actor.shape, -200.0f, ptr->unk_04, 9.8f);
-    self->actor.world.pos.y = self->actor.home.pos.y + 20.0f;
-    self->actor.draw = ptr->unk_08;
+    ActorShape_Init(&thisx->shape, -200.0f, ptr->unk_04, 9.8f);
+    thisx->world.pos.y = thisx->home.pos.y + 20.0f;
+    thisx->draw = ptr->unk_08;
     if (ObjBombiwa_IsUnderwater(self, play)) {
         self->unk_203 |= 1;
     }

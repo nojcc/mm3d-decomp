@@ -469,7 +469,7 @@ typedef struct PlayState {
     /* 0xCDD4 */ s16 D_80A1D3F8; // where MM3D keeps ObjFlowerpot's file-level D_80A1D3F8, the thrown pot's x spin
     /* 0xCDD6 */ s16 D_80A1D3FC; // where MM3D keeps ObjFlowerpot's file-level D_80A1D3FC, the thrown pot's y spin
     /* 0xCDD8 */ s16 D_80A1D400; // where MM3D keeps ObjFlowerpot's file-level D_80A1D400, the pots' count
-    /* 0xCDDA */ u8 D_80A1D404;  // where MM3D keeps ObjFlowerpot's file-level D_80A1D404, sway not yet set
+    /* 0xCDDA */ s8 D_80A1D404;  // where MM3D keeps ObjFlowerpot's file-level D_80A1D404, sway not yet set
     /* 0xCDDB */ char unk_CDDB[0x3];
     /* 0xCDDE */ s16 unk_CDDE; // where MM3D keeps EffKamejimaWave's file-level sVtxAlpha, the wave's alpha
     /* 0xCDE0 */ char unk_CDE0[0xC];

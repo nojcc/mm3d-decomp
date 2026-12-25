@@ -390,29 +390,28 @@ static void func_80A1C62C(ObjFlowerpot* self, PlayState* play) {
 }
 
 #ifdef NON_MATCHING
-// Register choice: the game reaches PlayState's D_80A1D400/D_80A1D404 from play + 0xCD00 and gameplayFrames from
-// play + 0xC000 (armcc the other way round), and keeps r0 free through the inlined func_80A1C818's stores.
-void ObjFlowerpot_Init(Actor* thisx, PlayState* play) {
-    s32 pad;
+// 9 words off: the game loads home.pos for FUN_001f0738 with one vldmia, this with a vldr and a vldmia, and shape.rot.y
+// is tested in another register.
+void ObjFlowerpot_Init(Actor* thisx, PlayState* play2) {
+    PlayState* play = play2;
     ObjFlowerpot* self = (ObjFlowerpot*)thisx;
-    MtxF mtx;
     s32 i;
     s32 j;
 
-    Actor_ProcessInitChain(&self->actor, sInitChain);
+    Actor_ProcessInitChain(thisx, sInitChain);
 
     self->play = play;
-    self->model1 = func_003B9C2C(&self->actor, play, 1, 1);
-    self->model3 = func_003B9C2C(&self->actor, play, 3, 1);
+    self->model1 = func_003B9C2C(thisx, play2, 1, 1);
+    self->model3 = func_003B9C2C(thisx, play2, 3, 1);
 
-    if (self->actor.shape.rot.y == 0) {
-        self->actor.shape.rot.y = self->actor.world.rot.y = Rand_Next() >> 0x10;
+    if (thisx->shape.rot.y == 0) {
+        thisx->shape.rot.y = thisx->world.rot.y = Rand_Next() >> 0x10;
     }
 
-    Collider_InitJntSph(play, &self->collider);
-    Collider_SetJntSph(play, &self->collider, &self->actor, &sJntSphInit, self->colliderElements);
-    FUN_001fe8a0(&mtx, &self->actor.modelMtx);
-    FUN_001f0738(&mtx, self->actor.home.pos, &self->actor.shape.rot);
+    Collider_InitJntSph(play2, &self->collider);
+    Collider_SetJntSph(play2, &self->collider, thisx, &sJntSphInit, self->colliderElements);
+    Mtx34 mtx(thisx->modelMtx);
+    FUN_001f0738(&mtx, thisx->home.pos, &thisx->shape.rot);
     for (j = 0; j < 3; j++) {
         for (i = 0; i < 3; i++) {
             mtx.mf[i][j] *= 0.1f;
@@ -421,8 +420,8 @@ void ObjFlowerpot_Init(Actor* thisx, PlayState* play) {
     Collider_UpdateSpheres(0, &self->collider, &mtx);
     Collider_UpdateSpheres(1, &self->collider, &mtx);
 
-    self->actor.colChkInfo.mass = MASS_IMMOVABLE;
-    self->unk_1EC = self->actor.room;
+    thisx->colChkInfo.mass = MASS_IMMOVABLE;
+    self->unk_1EC = thisx->room;
     func_80A1C818(self);
 
     if (play->D_80A1D404) {
@@ -437,7 +436,7 @@ void ObjFlowerpot_Init(Actor* thisx, PlayState* play) {
     }
     self->unk_1EB = play->D_80A1D400 & 7;
     play->D_80A1D400++;
-    self->actor.unk_020[0] |= 8;
+    thisx->unk_020[0] |= 8;
 }
 #endif
 

@@ -346,6 +346,8 @@ vaddr,name,unit
 0065e020,sBgLotusInitChain,
 0065e108,sBgOpenShutterInitChain,
 0065e168,D_0065E168,
+0065e3ac,sBgSpoutFireColChkInfoInit,
+0065e3b4,sBgSpoutFireCylinderInit,
 0065e438,sBoss01DustPrimColor,
 0065e43c,sBoss01DustEnvColor,
 006600a2,D_006600A2,
@@ -487,9 +489,12 @@ vaddr,name,unit
 006714f0,sCylinderInit,src/game/actors/En_Bjt/z_en_bjt
 00671528,sColChkInfoInit,src/game/actors/En_Bjt/z_en_bjt
 00671534,sAnimationInfo,src/game/actors/En_Bjt/z_en_bjt
+006717b4,sEnBombalCylinderInit,
 00671864,sEnBombers2AnimModes,
 0067186c,sEnBombers2TextIds,
 0067187c,sEnBombers2CylinderInit,
+006718d4,sEnBombfCylinderInit,
+0067190c,sEnBombfJntSphInit,
 00671984,sEnBomjimaCylinderInit,
 006719bc,D_80C00A54,
 006719d6,D_80C00A70,
@@ -724,6 +729,8 @@ vaddr,name,unit
 0067f480,sDamageAnimYScales,src/game/actors/En_Neo_Reeba/z_en_neo_reeba
 0067f4cc,sNimotsuCylinderInit,
 0067f52c,sEnNiwRunningAngles,
+0067f538,sEnNiwCylinderInit,
+0067f570,sEnNiwInitChain,
 0067f59c,sEnNnhCylinderInit,
 0067f844,sEnOssanObjectIds,
 0067f848,sEnOssanInitChain,
@@ -909,6 +916,10 @@ vaddr,name,unit
 00686c20,sColorYellow,src/game/actors/En_Twig/z_en_twig
 00686cd8,sPrimColor,src/game/actors/En_Vm/z_en_vm
 00686cdc,sEnvColor,src/game/actors/En_Vm/z_en_vm
+00686d90,sColChkInfoInit,src/game/actors/En_Wallmas/z_en_wallmas_2
+00686d98,sCylinderInit,src/game/actors/En_Wallmas/z_en_wallmas_2
+00686dd0,sDamageTable,src/game/actors/En_Wallmas/z_en_wallmas_2
+00686df0,sInitChain,src/game/actors/En_Wallmas/z_en_wallmas_2
 00686e10,D_00686E10,
 00686e40,D_809C1000,
 00686e48,sEnWarptagInitChain,
@@ -1042,6 +1053,8 @@ vaddr,name,unit
 0068ce18,D_80A3D4DC,
 0068ce4c,D_80A3D478,
 0068d0a0,_ZGVsSubCamUp,src/game/actors/Obj_Wturn/z_obj_wturn_3
+0068d0e4,sShutterInfo,src/game/actors/Obj_Y2shutter/z_obj_y2shutter
+0068d12c,sInitChain,src/game/actors/Obj_Y2shutter/z_obj_y2shutter
 0068d300,D_0068D300,
 0068d338,D_0068D338,
 0068d540,D_0068D540,

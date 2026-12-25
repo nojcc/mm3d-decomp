@@ -42,13 +42,19 @@ typedef enum NiwState {
 } NiwState;
 
 typedef enum NiwType {
-    /* 0 */ NIW_TYPE_REGULAR
+    /* 0 */ NIW_TYPE_REGULAR,
+    /* 1 */ NIW_TYPE_UNK1,
+    /* 2 */ NIW_TYPE_HELD
 } NiwType;
+
+#define NIW_LIMB_MAX 9
 
 typedef struct EnNiw {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x284 */ char unk_284[0x3F8];
+    /* 0x284 */ SkelJoint jointTable[NIW_LIMB_MAX];
+    /* 0x458 */ SkelJoint morphTable[NIW_LIMB_MAX];
+    /* 0x62C */ void* featherModels[20]; // MM3D's: func_003B9C2C's
     /* 0x67C */ EnNiwActionFunc actionFunc;
     /* 0x680 */ s16 unkTimer24C;
     /* 0x682 */ s16 unkTimer24E;
@@ -81,7 +87,8 @@ typedef struct EnNiw {
     /* 0x6CE */ s16 unk29E; // three states 0/1/2
     /* 0x6D0 */ s16 isStormActive;
     /* 0x6D2 */ s16 niwType;
-    /* 0x6D4 */ char unk_6D4[0x4];
+    /* 0x6D4 */ s16 unk_6D4; // MM3D's
+    /* 0x6D6 */ char unk_6D6[0x2];
     /* 0x6D8 */ Vec3f unk2A4;
     /* 0x6E4 */ Vec3f unk2B0;
     /* 0x6F0 */ Vec3f unk2BC; // init from data (90000 on all three)
@@ -92,12 +99,16 @@ typedef struct EnNiw {
     /* 0x722 */ char unk_722[0x12];
     /* 0x734 */ f32 unk300;
     /* 0x738 */ f32 unk304;
-    /* 0x73C */ char unk_73C[0x8];
+    /* 0x73C */ f32 unk308;
+    /* 0x740 */ char unk_740[0x4];
     /* 0x744 */ ColliderCylinder collider;
 } EnNiw;
 
-extern f32 sEnNiwRunningAngles[]; // 0x0067F52C, mm's sRunningAngles
+extern f32 sEnNiwRunningAngles[];               // 0x0067F52C, mm's sRunningAngles
+extern ColliderCylinderInit sEnNiwCylinderInit; // 0x0067F538, mm's sCylinderInit
+extern InitChainEntry sEnNiwInitChain[];        // 0x0067F570, EnNiw_Init's sInitChain in mm
 
+void EnNiw_Init(Actor* thisx, PlayState* play);                           // 0x325D60
 void EnNiw_Upset(EnNiw* self, PlayState* play);                           // 0x4ADAC8
 void EnNiw_SpawnAttackNiw(EnNiw* self, PlayState* play);                  // 0x3334B0
 void EnNiw_AnimateWingHead(EnNiw* self, PlayState* play, s16 animIndex);  // 0x3C0834
