@@ -533,10 +533,9 @@ static void EnBigokuta_CheckOneHitKill(EnBigokuta* self, PlayState* play) {
 }
 
 #ifdef NON_MATCHING
-// 102 words off: the game keeps two copies of self (r4 for the inlined helpers, r7 for the rest) and spills play to
+// 51 words off: the game keeps two copies of self (r4 for the inlined helpers, r7 for the rest) and spills play to
 // the stack (push {r0, r1}); armcc keeps one, so every register after differs.
-void EnBigokuta_Update(Actor* thisx, PlayState* play2) {
-    PlayState* play = play2;
+void EnBigokuta_Update(Actor* thisx, PlayState* play) {
     EnBigokuta* self = (EnBigokuta*)thisx;
 
     if (!EnBigokuta_IsInWater(self, play)) {

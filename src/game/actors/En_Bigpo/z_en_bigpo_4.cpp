@@ -10,6 +10,6 @@ void EnBigpo_UpdateFire(Actor* thisx, PlayState* play2) {
     EnBigpo* self = (EnBigpo*)thisx;
 
     self->actor.shape.rot.y = BINANG_ROT180(Camera_GetCamDirYaw(GET_ACTIVE_CAM(play)));
-    self->actionFunc(self, play);
+    self->actionFunc(self, play2);
 }
 }

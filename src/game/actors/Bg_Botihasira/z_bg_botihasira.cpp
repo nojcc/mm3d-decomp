@@ -9,7 +9,7 @@ extern "C" {
 #ifdef NON_MATCHING
 // BgBotihasira_Update: scheduling. armcc loads the action function before saving self in r4 and sets up
 // Collider_UpdateCylinder's first argument after the cosine's constant; declaring self before play leaves only the
-// second, and passing thisx to Collider_UpdateCylinder matches, but that alias is chosen only for the registers.
+// second. With the actor reached through thisx throughout, only the first is left (2 words).
 void BgBotihasira_Update(Actor* thisx, PlayState* play2) {
     PlayState* play = play2;
     BgBotihasira* self = (BgBotihasira*)thisx;

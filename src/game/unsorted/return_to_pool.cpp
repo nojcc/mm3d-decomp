@@ -3,6 +3,7 @@
  * 13, then puts it back on the free list of the pool it came from: the one at 0x7B2A6C, its owner's, or the one
  * D_006A3EE8 points to. No assert string names the file, so the name is a placeholder. Written from the game's code. */
 #include "global.h"
+#include "sdk/fs.h"
 #include "grezzo/os_scoped_lock.h"
 
 struct PoolNode {
@@ -52,13 +53,7 @@ struct Unk5C6260 : Unk5C67AC {
     /* 0x4 */ Unk5C6260Owner* owner;
 };
 
-typedef struct Unk6A3EE8 {
-    /* 0x0 */ s32 unk_0;
-    /* 0x4 */ Unk5C67ACPool* pool;
-} Unk6A3EE8;
-
 extern "C" {
-extern Unk6A3EE8 D_006A3EE8;
 extern Unk5C67ACPool D_007B2A6C;
 
 void FUN_005c6260(Unk5C6260* self) {

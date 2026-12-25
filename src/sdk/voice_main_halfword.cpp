@@ -11,7 +11,7 @@ bool FUN_0017b108(UnkVoices* self, s32 value) {
         return false;
     }
     UnkVoiceMain* voice = self->main[self->mainIndex];
-    voice->unk_1A = value;
+    voice->data.unk_16 = value;
     voice->flags |= 0x10000000;
     return true;
 }

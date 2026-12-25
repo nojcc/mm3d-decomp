@@ -33,13 +33,46 @@ typedef struct UnkVoiceStatus {
     /* 0x8 */ u16 unk_8;
 } UnkVoiceStatus;
 
-typedef struct UnkVoiceMain {
-    /* 0x00 */ u32 flags;
-    /* 0x04 */ char unk_04[0x16];
+// One of the main record's two parts, and what FUN_001b4840 copies into it; the flags say which fields to take.
+typedef struct UnkVoiceMainPart {
+    /* 0x00 */ u16 flags;
+    /* 0x02 */ u16 unk_02;
+    /* 0x04 */ char unk_04[0x2];
+    /* 0x06 */ u16 unk_06;
+    /* 0x08 */ u32 unk_08;
+    /* 0x0C */ u16 unk_0C;
+    /* 0x0E */ u16 unk_0E;
+    /* 0x10 */ u16 unk_10;
+    /* 0x12 */ u16 unk_12;
+} UnkVoiceMainPart; // size = 0x14
+
+// What the main record's flags are about.
+typedef struct UnkVoiceMainData {
+    /* 0x00 */ char unk_00[0x16];
+    /* 0x16 */ u16 unk_16;
+    /* 0x18 */ char unk_18[0x2];
     /* 0x1A */ u16 unk_1A;
     /* 0x1C */ char unk_1C[0x2];
     /* 0x1E */ u16 unk_1E;
+    /* 0x20 */ char unk_20[0x8];
+    /* 0x28 */ UnkVoiceMainPart parts[2];
+    /* 0x50 */ char unk_50[0x68];
+    /* 0xB8 */ u16 unk_B8;
+    /* 0xBA */ char unk_BA[0x2];
+    /* 0xBC */ u32 unk_BC; // more flags
+} UnkVoiceMainData;
+
+typedef struct UnkVoiceMain {
+    /* 0x00 */ u32 flags;
+    /* 0x04 */ UnkVoiceMainData data;
 } UnkVoiceMain;
+
+struct Unk1DA138; // a voice
+
+typedef struct Unk1D615C {
+    /* 0x00 */ char unk_00[0x68];
+    /* 0x68 */ struct Unk1DA138* voice;
+} Unk1D615C;
 
 typedef struct UnkVoices {
     /* 0x0000 */ char unk_0000[0x10A0];
@@ -52,18 +85,29 @@ typedef struct UnkVoices {
     /* 0x131A */ u16 dataIndex;
     /* 0x131C */ u16 statusIndex;
     /* 0x131E */ u16 mainIndex;
+    /* 0x1320 */ char unk_1320[0x2BC];
+    /* 0x15DC */ Unk1D615C* unk_15DC[24];
 } UnkVoices;
 
 extern "C" {
 extern UnkVoices D_007C1754;
 
-void FUN_00162efc(UnkVoices* self, bool on);         // 0x162EFC
-void FUN_0016332c(UnkVoices* self, bool arg1);       // 0x16332C
-bool FUN_0017b108(UnkVoices* self, s32 value);       // 0x17B108
-void FUN_001d0628(UnkVoices* self);                  // 0x1D0628
-void FUN_001d0760(UnkVoices* self);                  // 0x1D0760
+void FUN_00162efc(UnkVoices* self, bool on);                           // 0x162EFC
+void FUN_0016332c(UnkVoices* self, bool arg1);                         // 0x16332C
+void FUN_0017aee0(UnkVoices* self, s32 value);                         // 0x17AEE0
+bool FUN_0017af24(UnkVoices* self, u32 value);                         // 0x17AF24
+bool FUN_0017b108(UnkVoices* self, s32 value);                         // 0x17B108
+bool FUN_0017b150(UnkVoices* self, u32 value);                         // 0x17B150
+bool FUN_001b4840(UnkVoices* self, s32 index, UnkVoiceMainPart* part); // 0x1B4840
+void FUN_001cbb40(struct Unk1DA138* voice);                            // 0x1CBB40
+void FUN_001d0628(UnkVoices* self);                                    // 0x1D0628
+void FUN_001d0760(UnkVoices* self);                                    // 0x1D0760
 bool FUN_001d0868(UnkVoices* self, s64 nanoseconds); // 0x1D0868: waits for a frame, for that long at most
 void FUN_001d08f0(UnkVoices* self);                  // 0x1D08F0: waits for a frame
+void FUN_001d615c(UnkVoices* self);                  // 0x1D615C
+void FUN_001d6308(UnkVoices* self);                  // 0x1D6308
+void FUN_001da138(struct Unk1DA138* voice);          // 0x1DA138
+bool FUN_001de1bc(UnkVoices* self, s32 voice);       // 0x1DE1BC
 }
 
 #endif

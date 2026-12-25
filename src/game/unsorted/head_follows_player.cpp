@@ -1,4 +1,4 @@
-/* armcc 5.04 b82 matched TU. */
+/* armcc 5.04 b82. */
 /* FUN_0049d264 (0x49D264): updates its skeleton and has its head follow the player. Written from the game's code. */
 #include "global.h"
 
@@ -21,9 +21,10 @@ static inline void Vec3f_CopyWords(Vec3f* dest, const Vec3f* src) {
 
 extern "C" {
 
-void FUN_0049d264(Actor* thisx, PlayState* play2) {
+#ifdef NON_MATCHING
+// 2 words off: the game saves play to r5 one instruction later, after its next instruction.
+void FUN_0049d264(Actor* thisx, PlayState* play) {
     Unk49D264* self = (Unk49D264*)thisx;
-    PlayState* play = play2;
 
     self->actionFunc(self, play);
     Vec3f_CopyWords(&self->actor.focus.pos, &self->actor.world.pos);
@@ -35,4 +36,5 @@ void FUN_0049d264(Actor* thisx, PlayState* play2) {
         Actor_TrackNone(&self->headRot, &self->torsoRot);
     }
 }
+#endif
 }

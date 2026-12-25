@@ -19,6 +19,9 @@ typedef struct ObjRoomtimer {
     /* 0x1FC */ s32 switchFlag;
 } ObjRoomtimer;
 
+#define ROOMTIMER_GET_SWITCH_FLAG(thisx) (((thisx)->params >> 9) & 0x7F)
+
+void func_80973CD8(ObjRoomtimer* self, PlayState* play); // 0x570F50
 void func_80973D3C(ObjRoomtimer* self, PlayState* play); // 0x24F49C
 void func_80973DE0(ObjRoomtimer* self, PlayState* play); // 0x3E7D20
 

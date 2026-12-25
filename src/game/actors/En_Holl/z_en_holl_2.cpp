@@ -15,9 +15,10 @@ static inline void EnHoll_SetPlayerSide(PlayState* play, EnHoll* self, Vec3f* re
     self->playerSide = (rel->z < 0.0f) ? 0 : 1;
 }
 
-void FUN_0035d06c(Actor* thisx, PlayState* play2) {
+#ifdef NON_MATCHING
+// 8 words off: play and the zero are in each other's registers (r5 and r6).
+void FUN_0035d06c(Actor* thisx, PlayState* play) {
     EnHoll* self = (EnHoll*)thisx;
-    PlayState* play = play2;
     Vec3f rel;
 
     Actor_ProcessInitChain(thisx, D_00679008);
@@ -38,4 +39,5 @@ void FUN_0035d06c(Actor* thisx, PlayState* play2) {
     self->alpha = 255;
     EnHoll_SetPlayerSide(play, self, &rel);
 }
+#endif
 }

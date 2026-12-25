@@ -80,7 +80,7 @@ cutscene, 2026-11-18), per tick:
 
 ## The GSP interrupt lock
 
-- `gGspInterruptLock` (0x7C0F50) is an nn::os critical section (`OsCriticalSection`): a light
+- `gGspInterruptLock` (0x7C0F50) is a lock its holder can take again (`OsCriticalSection`): a light
   event, the holder's TLS address and its nested entries. Enter (0x192BE0) takes the event unless
   the caller holds it already (0x13C5A8 tries it, then waits with ArbitrateAddress WaitIfLessThan
   0, the call at 0x13C654); leave (0x192C40) gives it back at the last entry (0x13C524 signals one

@@ -4,7 +4,7 @@
 
 #include "types.h"
 
-// nn::gx's command list (docs/frame.md), OoT3D's layout: a buffer of PICA commands and the
+// nngx's command list (docs/frame.md), OoT3D's layout: a buffer of PICA commands and the
 // requests the frame end hands the GSP in order.
 typedef struct {
     /* 0x00 */ uint8_t type;   // the GSP GX command it becomes (docs/frame.md "Requests")
@@ -28,8 +28,19 @@ typedef struct {
     /* 0x30 */ char unk_30[0x8];
     /* 0x38 */ uint32_t unk_38; // FUN_001299ec sets it
     /* 0x3C */ uint8_t unk_3C;  // FUN_0012947c sets it
-    /* 0x3D */ char unk_3D[0x7];
+    /* 0x3D */ uint8_t unk_3D;  // FUN_00129a04 sets it
+    /* 0x3E */ char unk_3E[0x6];
 } GxCmdlist; // size = 0x44
+
+// A screen's buffer, which FUN_00129390 allocates; its format, size and place are OpenGL's and nngx's numbers.
+typedef struct {
+    /* 0x00 */ u32 name;
+    /* 0x04 */ void* data;
+    /* 0x08 */ u32 format;
+    /* 0x0C */ s32 width;
+    /* 0x10 */ s32 height;
+    /* 0x14 */ u32 location;
+} NngxDisplayBuffer; // size = 0x18
 
 // nngx's state: the bound command list, and the screens' width, mode and callbacks.
 typedef struct {
@@ -43,7 +54,7 @@ typedef struct {
     /* 0x0A0 */ GxCmdlist* runningCmdlist; // the list nngxRunCmdlist started
     /* 0x0A4 */ char unk_0A4[0x80];
     /* 0x124 */ s32 unk_124; // the index FUN_0011b02c stores at
-    /* 0x128 */ char unk_128[0xC];
+    /* 0x128 */ NngxDisplayBuffer* unk_128[3];
     /* 0x134 */ u32 unk_134[3];
     /* 0x140 */ u32 unk_140[3];
     /* 0x14C */ char unk_14C[0x8];
@@ -59,7 +70,15 @@ typedef struct {
 } NngxState;
 extern NngxState gNngxState; // 0x007B2700
 
-// nn::os::CriticalSection (docs/frame.md "The GSP interrupt lock"): enter 0x192BE0, leave 0x192C40.
+// The functions nngx allocates and frees with.
+typedef struct {
+    /* 0x0 */ void* (*alloc)(u32 location, u32 kind, u32 name, u32 size);
+    /* 0x4 */ void (*free)(u32 location, u32 kind, u32 name, void* data);
+} NngxAllocator;
+extern NngxAllocator D_006A3DB0; // 0x006A3DB0
+
+// A lock its holder can take again, as libctru's RecursiveLock (docs/frame.md "The GSP interrupt lock"): enter
+// 0x192BE0, leave 0x192C40.
 typedef struct {
     /* 0x00 */ int32_t event;     // a light event: 1 free, -1 held, one lower for each thread waiting
     /* 0x04 */ uint32_t ownerTls; // the holding thread's TLS address

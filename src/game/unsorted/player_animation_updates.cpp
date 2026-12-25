@@ -11,9 +11,7 @@ static inline s32 PlayerAnimation_Update(PlayState* play, SkelAnime* skelAnime) 
 
 extern "C" {
 
-void FUN_0023bd34(Player* self, PlayState* play2) {
-    PlayState* play = play2;
-
+void FUN_0023bd34(Player* self, PlayState* play) {
     if (PlayerAnimation_Update(play, &self->skelAnime) && (self->unk_B28 == 0)) {
         FUN_001de070(self, play);
     }

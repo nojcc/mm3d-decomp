@@ -30,7 +30,7 @@ void FUN_003eb540(Actor* thisx, PlayState* play2) {
         CutsceneManager_Start(csId, &self->dyna.actor);
         SET_WEEKEVENTREG(PACK_WEEKEVENTREG_FLAG(53, 0x20));
         SET_WEEKEVENTREG(PACK_WEEKEVENTREG_FLAG(138, 0x40));
-        DynaPoly_DeleteBgActor(play, &play->colCtx.dyna, self->dyna.bgId);
+        DynaPoly_DeleteBgActor(play2, &play->colCtx.dyna, self->dyna.bgId);
         self->actionFunc = FUN_00382138;
     } else {
         CutsceneManager_Queue(csId, 1);

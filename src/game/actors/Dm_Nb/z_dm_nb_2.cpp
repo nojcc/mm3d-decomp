@@ -5,14 +5,16 @@
 
 extern "C" {
 
-void FUN_0034f880(Actor* thisx, PlayState* play2) {
+#ifdef NON_MATCHING
+// 2 words off: the game saves play to r5 one instruction later, after loading the action.
+void FUN_0034f880(Actor* thisx, PlayState* play) {
     DmNb* self = (DmNb*)thisx;
-    PlayState* play = play2;
 
     self->actionFunc(self, play);
     SkelAnime_Update(&self->skelAnime);
     Actor_UpdateBgCheckInfo(play, &self->actor, 30.0f, 12.0f, 0.0f, 4);
 }
+#endif
 
 // 0x2D94B0, mm's DmNb_Destroy by the destroy slot of the actor's profile (0x669EAC); mm's is empty, MM3D's frees the
 // skeleton.

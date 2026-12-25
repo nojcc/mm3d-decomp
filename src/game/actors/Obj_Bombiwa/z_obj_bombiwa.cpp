@@ -6,7 +6,7 @@
  * object_bombiwa_DL_0009E0; func_80939EF4 hits for 8 frames where mm's hit for 5, and the large boulder's pieces fall
  * for 120 frames, mm's 80. sColChkInfoInit is declared before D_8093A998 (the game's data has it first); the file's
  * statics are placed at their addresses (symbols/data.csv). func_80939EF4 is context: it keeps D_8093A9D0 in the
- * file's data. ObjBombiwa_Init has mm's usual `play = play2` where mm's own has `s32 pad;`.
+ * file's data.
  * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6). */
 #include "game/actors/Obj_Bombiwa/z_obj_bombiwa.h"
 
@@ -159,8 +159,7 @@ static void func_80939EE0(ObjBombiwa* self) {
 
 // 12 words off, all in the inlined func_80939594: the height sum's two halves, sp28's address and its copies are in
 // other registers.
-void ObjBombiwa_Init(Actor* thisx, PlayState* play2) {
-    PlayState* play = play2;
+void ObjBombiwa_Init(Actor* thisx, PlayState* play) {
     ObjBombiwa* self = (ObjBombiwa*)thisx;
     s32 sp34 = OBJBOMBIWA_GET_100(thisx);
     ObjBombiwaStruct2* ptr = &D_8093A998[sp34];

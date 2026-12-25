@@ -5,8 +5,8 @@
  * register (CONTRIBUTING section 6). D_809A4060's entries hold MM3D's collision header and model indices in place of
  * mm's pointers. func_809A3A48 clears unk_16E with one memset where mm zeroes [1], [2], [3] and [0] in turn.
  * ObjPzlblock_Update: MM3D also makes the block's model (func_003B9C2C, kept in self->model), takes the collision
- * header from the actor's object through FUN_00334434, and stores the object slot through thisx where mm writes
- * this->dyna.actor (the same pointer; the game keeps that argument register for it). */
+ * header from the actor's object through FUN_00334434. It reaches the actor through thisx throughout, where mm writes
+ * this->dyna.actor. */
 #include "game/actors/Obj_Pzlblock/z_obj_pzlblock.h"
 
 extern "C" {
@@ -26,19 +26,18 @@ void ObjPzlblock_Update(Actor* thisx, PlayState* play) {
     s32 pad;
     ObjPzlblock* self = (ObjPzlblock*)thisx;
 
-    CopyF32(&self->dyna.actor.world.pos.y, &self->dyna.actor.home.pos.y);
-    Actor_UpdateBgCheckInfo(play, &self->dyna.actor, 15.0f, 30.0f, 0.0f, UPDBGCHECKINFO_FLAG_4);
+    CopyF32(&thisx->world.pos.y, &thisx->home.pos.y);
+    Actor_UpdateBgCheckInfo(play, thisx, 15.0f, 30.0f, 0.0f, UPDBGCHECKINFO_FLAG_4);
 
     if (Object_IsLoaded(&play->objectCtx, self->objectSlot)) {
-        ObjPzlblockStruct* sp2C = &D_809A4060[OBJPZLBLOCK_GET_1000(&self->dyna.actor)];
+        ObjPzlblockStruct* sp2C = &D_809A4060[OBJPZLBLOCK_GET_1000(thisx)];
 
         thisx->objectSlot = self->objectSlot;
-        Actor_SetObjectDependency(play, &self->dyna.actor);
-        self->model = func_003B9C2C(&self->dyna.actor, play, sp2C->modelIndex, 1);
-        DynaPolyActor_LoadMesh(play, &self->dyna,
-                               (CollisionHeader*)FUN_00334434(&self->dyna.actor, play, sp2C->colHeaderIndex));
-        self->dyna.actor.update = func_809A3E58;
-        self->dyna.actor.draw = func_809A3F0C;
+        Actor_SetObjectDependency(play, thisx);
+        self->model = func_003B9C2C(thisx, play, sp2C->modelIndex, 1);
+        DynaPolyActor_LoadMesh(play, &self->dyna, (CollisionHeader*)FUN_00334434(thisx, play, sp2C->colHeaderIndex));
+        thisx->update = func_809A3E58;
+        thisx->draw = func_809A3F0C;
     }
 }
 

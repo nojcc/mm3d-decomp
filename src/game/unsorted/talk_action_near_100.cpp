@@ -11,8 +11,7 @@ typedef struct Unk311C68 {
 
 extern "C" {
 
-void FUN_00311c68(Actor* thisx, PlayState* play2) {
-    PlayState* play = play2;
+void FUN_00311c68(Actor* thisx, PlayState* play) {
     Unk311C68* self = (Unk311C68*)thisx;
 
     if (Actor_TalkOfferAccepted(&self->actor, &play->state)) {

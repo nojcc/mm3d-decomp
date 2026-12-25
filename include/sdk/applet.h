@@ -56,12 +56,17 @@ typedef struct Unk6A4540 {
 extern Unk6A4540 D_006A4540;
 
 SdkResult APT_PreloadLibraryApplet(u32 appId);
+s32 APT_SendCaptureBufferInfo(const void* info, u32 size);
+s32 APT_SendCaptureBufferInfo_Locked(const void* info, u32 size);
 SdkResult APT_CancelParameter(u32 checkSender, u32 sender, u32 checkReceiver, u32 receiver, s8* canceled);
 SdkResult APT_PrepareToStartLibraryApplet(u32 appId);
 SdkResult APT_PrepareToStartSystemApplet(u32 appId);
 SdkResult APT_PrepareToJumpToHomeMenu(void);
 SdkResult APT_PrepareToCloseApplication(bool cancelPreload);
 
+bool FUN_0011508c(void);                        // 0x11508C
+u32 FUN_0012f7f0(void);                         // 0x12F7F0
+bool FUN_00154270(void);                        // 0x154270
 void FUN_0012f858(u8 value);                    // 0x12F858: sets the byte at 0x6A3E02
 SdkResult FUN_0012f5f8(void);                   // 0x12F5F8
 SdkResult FUN_0012f660(void);                   // 0x12F660

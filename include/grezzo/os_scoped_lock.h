@@ -1,5 +1,5 @@
-// nn::os's critical section entered for a scope (include/z3Dgfx.h OsCriticalSection): the constructor enters it and
-// the destructor leaves it, both inlined to the two calls.
+// The SDK's lock (include/z3Dgfx.h OsCriticalSection) held for a scope: the constructor enters it and the destructor
+// leaves it, both inlined to the two calls.
 #ifndef MM3D_GREZZO_OS_SCOPED_LOCK_H
 #define MM3D_GREZZO_OS_SCOPED_LOCK_H
 

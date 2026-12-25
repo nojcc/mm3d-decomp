@@ -1,13 +1,14 @@
-/* armcc 5.04 b82 matched TU. */
+/* armcc 5.04 b82. */
 /* FUN_0041b588 (0x41B588): as mm's BgTobira01_Init: makes its collision and its model. Written from the game's code. */
 #include "global.h"
 #include "game/actors/Bg_Tobira01/z_bg_tobira01.h"
 
 extern "C" {
 
-void FUN_0041b588(Actor* thisx, PlayState* play2) {
+#ifdef NON_MATCHING
+// 9 words off: play and the zero are in each other's registers (r5 and r6), and play is saved first.
+void FUN_0041b588(Actor* thisx, PlayState* play) {
     BgTobira01* self = (BgTobira01*)thisx;
-    PlayState* play = play2;
 
     DynaPolyActor_Init(&self->dyna, 1);
     DynaPolyActor_LoadMesh(play, &self->dyna, (struct CollisionHeader*)FUN_00334434(&self->dyna.actor, play, 0));
@@ -18,4 +19,5 @@ void FUN_0041b588(Actor* thisx, PlayState* play2) {
     self->posYTick = 0;
     self->actionFunc = BgTobira01_Action;
 }
+#endif
 }

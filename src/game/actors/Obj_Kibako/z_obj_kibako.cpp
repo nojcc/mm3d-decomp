@@ -149,9 +149,8 @@ void ObjKibako_AirBreak(ObjKibako* self, PlayState* play) {
     func_800BBFB0(play, worldPos, 40.0f, 2, 0x14, 0x50, 1);
 }
 
-// 46 words off: register allocation in both loops; the ripple's x and z are core-register copies (CopyF32).
-void ObjKibako_WaterBreak(ObjKibako* self, PlayState* play2) {
-    PlayState* play = play2;
+// 37 words off: register allocation in both loops; the ripple's x and z are core-register copies (CopyF32).
+void ObjKibako_WaterBreak(ObjKibako* self, PlayState* play) {
     s16 angle;
     s32 i;
     Vec3f* worldPos = &self->actor.world.pos;

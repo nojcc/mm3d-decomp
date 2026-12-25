@@ -331,8 +331,8 @@ aggregate initialiser of a plain struct is constant data however it is written (
 in it, a cast, a value-initialised `Vec3f()` all fold), so the C form is a constructor:
 `static Vec3fCtor sAccel(0.0f, 0.3f, 0.0f);` (`include/z3Dmath.h`; `Vec3fCtor` is a `Vec3f`
 with a constructor, so `&sAccel` is a `Vec3f*`). Grezzo's own vector type presumably has
-constructors (the SDK's `nn::math::VEC3` does); `Vec3f` cannot get one here without making every
-`Vec3f` aggregate initialiser in the C an error.
+constructors; `Vec3f` cannot get one here without making every `Vec3f` aggregate initialiser in
+the C an error.
 
 What the build needs, all in place:
 

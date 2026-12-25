@@ -1,4 +1,4 @@
-/* armcc 5.04 b82 matched TU. */
+/* armcc 5.04 b82. */
 /* FUN_00457558 (0x457558): sinks, bouncing a few times, and is removed far below. Written from the game's code. */
 #include "global.h"
 
@@ -14,9 +14,10 @@ typedef struct Unk457558 {
 
 extern "C" {
 
-void FUN_00457558(Actor* thisx, PlayState* play2) {
+#ifdef NON_MATCHING
+// 9 words off: the game computes the player's address in r1 with play kept in r0; this keeps play in r3.
+void FUN_00457558(Actor* thisx, PlayState* play) {
     Unk457558* self = (Unk457558*)thisx;
-    PlayState* play = play2;
 
     if ((GET_PLAYER(play)->stateFlags3 & 0x10000000) || self->unk_1400 - 1000.0f > thisx->world.pos.y) {
         Actor_Kill(thisx);
@@ -36,4 +37,5 @@ void FUN_00457558(Actor* thisx, PlayState* play2) {
     self->unk_13E8 += self->unk_13EA;
     self->unk_13EA -= self->unk_13E8 >> 6;
 }
+#endif
 }

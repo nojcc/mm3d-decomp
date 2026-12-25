@@ -11,7 +11,7 @@ apart, so the game's percentage counts only code Grezzo wrote:
             read of the thread-local-storage register (mrc p15, 0, rX, c13, c0, 3), less the
             game's own functions, and
             functions whose name marks them as the SDK's (an `nn` C name such as
-            nngxRunCmdlist, an nn::hid class's method, a mangled nn:: name, or a string naming
+            nngxRunCmdlist, a method of its input readers, a mangled nn:: name, or a string naming
             nn::).
   game      everything else.
 
@@ -88,7 +88,7 @@ def sdk_markers(code, table, strong_only=False):
 
 def sdk_names(code, table):
     """Functions the SDK's own names identify: an `nn` C name (nngx..., nnsnd...), a method of an
-    nn::hid class (SDK_CLASSES) or a mangled nn:: name in symbols/functions.csv, or a function
+    input reader class (SDK_CLASSES) or a mangled nn:: name in symbols/functions.csv, or a function
     whose literal pool points at a string naming nn:: (USA 1.1's image has no such string)."""
     entries = {r["address"] for r in table}
     out = {r["vaddr"] for r in symbols.load() if is_sdk_name(r["name"], r["mangled"])}
@@ -109,7 +109,7 @@ def sdk_names(code, table):
     return out
 
 
-# Classes of the SDK's nn::hid the project names functions after (docs/motion.md, docs/ui.md):
+# The SDK's input reader classes the project names functions after (docs/motion.md, docs/ui.md):
 # their methods are the SDK's, whoever calls them.
 SDK_CLASSES = ("GyroscopeReader_", "TouchPanelReader_")
 
@@ -124,7 +124,7 @@ SDK_STEREO_CAMERA = (0x122EFC, 0x122FE8, 0x12308C, 0x1230DC, 0x123414)
 SDK_FUNCTIONS = ("OrthonormalizeDirection",)
 
 # Classes of the SDK's the project declares under placeholder names, by the start of their methods' mangled names:
-# nn::fs's file (vtable 0x63AE28) and its IPC client, whose commands are the FS service's (0x0802 read, 0x0804 and
+# the file class (vtable 0x63AE28) and its IPC client, whose commands are the FS service's (0x0802 read, 0x0804 and
 # 0x0805 size, 0x080A priority).
 SDK_MANGLED = ("_ZN9Unk63AE28", "_ZN15Unk63AE28Client")
 

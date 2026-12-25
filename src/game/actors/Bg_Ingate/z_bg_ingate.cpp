@@ -10,8 +10,8 @@
  * call Environment_StopTime after func_80953F14 (mm does).
  * BgIngate_Init (NON_MATCHING), the init slot of the actor's profile (0x65DA24, actor 0x77): MM3D's mesh is
  * FUN_00334434(actor, play, 0) and it makes a model (func_003B9C2C(actor, play, 0, 1)); mm's Interface_InitMinigame
- * and func_80953F8C are FUN_0041a3e0 and FUN_0052dea0. Its play2 and play are mm's; play2 goes to the mesh and model
- * calls. BgIngate_FindActor is static because MM3D inlines it.
+ * and func_80953F8C are FUN_0041a3e0 and FUN_0052dea0. Its play2 and play are mm's; play2 goes to every call that
+ * takes play whole. BgIngate_FindActor is static because MM3D inlines it.
  * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6).
  */
 #include "game/actors/Bg_Ingate/z_bg_ingate.h"
@@ -175,7 +175,7 @@ void BgIngate_Init(Actor* thisx, PlayState* play2) {
     Vec3f sp2C;
     Vec3f sp20;
 
-    if (BgIngate_FindActor(self, play, ACTORCAT_BG, ACTOR_BG_INGATE) == NULL) {
+    if (BgIngate_FindActor(self, play2, ACTORCAT_BG, ACTOR_BG_INGATE) == NULL) {
         DynaPolyActor_Init(&self->dyna, DYNA_TRANSFORM_POS | DYNA_TRANSFORM_ROT_Y);
         DynaPolyActor_LoadMesh(play2, &self->dyna, (CollisionHeader*)FUN_00334434(thisx, play2, 0));
         self->model = func_003B9C2C(thisx, play2, 0, 1);
@@ -183,7 +183,7 @@ void BgIngate_Init(Actor* thisx, PlayState* play2) {
         self->unk160 |= 0x8;
         self->unk160 |= 0x10;
         Actor_SetScale(thisx, 1.0f);
-        self->timePath = SubS_GetAdditionalPath(play, BGINGATE_GET_PATH_INDEX(thisx), 0);
+        self->timePath = SubS_GetAdditionalPath(play2, BGINGATE_GET_PATH_INDEX(thisx), 0);
         thisx->room = -1;
         if (CHECK_WEEKEVENTREG(WEEKEVENTREG_CLEARED_WOODFALL_TEMPLE)) {
             CLEAR_WEEKEVENTREG(WEEKEVENTREG_90_40);
@@ -194,9 +194,9 @@ void BgIngate_Init(Actor* thisx, PlayState* play2) {
             self->actionFunc = func_809541B8;
         } else if (play->curSpawn == 6) {
             phi_a2 = 0;
-            func_80953F14(self, play);
+            func_80953F14(self, play2);
             if (CHECK_EVENTINF(EVENTINF_35)) {
-                FUN_0041a3e0(play);
+                FUN_0041a3e0(play2);
             } else {
                 SET_EVENTINF(EVENTINF_41);
             }
@@ -204,7 +204,7 @@ void BgIngate_Init(Actor* thisx, PlayState* play2) {
             phi_a2 = 0;
             self->actionFunc = (BgIngateActionFunc)FUN_0052dea0;
         }
-        self->timePath = SubS_GetAdditionalPath(play, BGINGATE_GET_PATH_INDEX(thisx), phi_a2);
+        self->timePath = SubS_GetAdditionalPath(play2, BGINGATE_GET_PATH_INDEX(thisx), phi_a2);
         if (self->timePath != NULL) {
             sp38 = (Vec3s*)Lib_SegmentedToVirtual(self->timePath->points);
             Math_Vec3s_ToVec3f(&sp2C, &sp38[0]);
@@ -215,7 +215,7 @@ void BgIngate_Init(Actor* thisx, PlayState* play2) {
             thisx->world.pos.y = -15.0f;
             CopyF32(&thisx->world.pos.z, &sp2C.z);
         }
-        self->timePath = SubS_GetAdditionalPath(play, BGINGATE_GET_PATH_INDEX(thisx), 0);
+        self->timePath = SubS_GetAdditionalPath(play2, BGINGATE_GET_PATH_INDEX(thisx), 0);
     } else {
         Actor_Kill(thisx);
     }

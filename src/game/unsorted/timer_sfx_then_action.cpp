@@ -1,4 +1,4 @@
-/* armcc 5.04 b82 matched TU. */
+/* armcc 5.04 b82. */
 /* FUN_0047b120 (0x47B120): counts its timer down, plays a sound, runs its action and moves. Written from the game's
  * code. */
 #include "global.h"
@@ -15,9 +15,10 @@ typedef struct Unk47B120 {
 
 extern "C" {
 
-void FUN_0047b120(Actor* thisx, PlayState* play2) {
+#ifdef NON_MATCHING
+// 3 words off: the timer is read and written back in r1 in the game, in r2 and r1 here.
+void FUN_0047b120(Actor* thisx, PlayState* play) {
     Unk47B120* self = (Unk47B120*)thisx;
-    PlayState* play = play2;
 
     if (self->timer != 0) {
         self->timer--;
@@ -26,4 +27,5 @@ void FUN_0047b120(Actor* thisx, PlayState* play2) {
     self->actionFunc(self, play);
     Actor_MoveWithGravity(thisx);
 }
+#endif
 }

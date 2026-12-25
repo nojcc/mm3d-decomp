@@ -254,11 +254,13 @@ void func_80A25BBC(ObjIceblock* self, PlayState* play) {
 }
 #endif
 
-void ObjIceblock_Draw(Actor* thisx, PlayState* play2) {
-    PlayState* play = play2;
+#ifdef NON_MATCHING
+// 7 words off: play and the inlined loop's counter are in each other's registers (r5 and r6).
+void ObjIceblock_Draw(Actor* thisx, PlayState* play) {
     ObjIceblock* self = (ObjIceblock*)thisx;
 
     self->extendedDrawFunc(self, play);
     func_80A24AA8(self, play);
 }
+#endif
 }

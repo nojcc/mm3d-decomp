@@ -169,7 +169,7 @@ class Targets:
 
     def unit_category(self, name, addrs=()):
         """The progress category of a unit: asm/<category>/... for the library and the SDK, and for a source file the
-        category its functions share (nn::fs's file class in src/game/grezzo/class_0063ae28.cpp is the SDK's)."""
+        category its functions share (the file class in src/game/grezzo/class_0063ae28.cpp is the SDK's)."""
         parts = name.split("/")
         if parts[0] == "asm" and len(parts) == 3:
             return parts[1]

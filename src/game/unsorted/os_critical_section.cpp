@@ -1,8 +1,8 @@
 /* armcc 5.04 b82 matched TU. */
-/* nn::os's critical section (OsCriticalSection, include/z3Dgfx.h; docs/frame.md "The GSP interrupt lock"): its
- * initialisation (FUN_0013c6ac) frees the event and clears the holder; leave gives the event back at the holder's last
- * nested entry. Written from the game's code. No assert string names the
- * file, so the name is a placeholder. */
+/* The SDK's lock that its holder can take again (OsCriticalSection, include/z3Dgfx.h; docs/frame.md "The GSP interrupt
+ * lock"): its initialisation (FUN_0013c6ac) frees the event and clears the holder; leave gives the event back at the
+ * holder's last nested entry. Written from the game's code. No assert string names the file, so the name is a
+ * placeholder. */
 #include "global.h"
 
 extern "C" {

@@ -204,23 +204,27 @@ void FUN_0035e2f0(Actor* thisx, PlayState* play) {
     SkelAnime_DrawOpa(&self->skelAnime, &thisx->modelMtx, (void*)FUN_005357b4, FUN_00533650, thisx, 0);
 }
 
-void FUN_003ab3c8(Actor* thisx, PlayState* play2) {
+#ifdef NON_MATCHING
+// 2 words off: the game saves play to r5 one instruction later, after its first load.
+void FUN_003ab3c8(Actor* thisx, PlayState* play) {
     Unk3AB3C8* self = (Unk3AB3C8*)thisx;
-    PlayState* play = play2;
 
     self->faceAnims.FUN_0021b124(0, self->eyeIndex);
     self->faceAnims.FUN_0021b098(play);
     SkelAnime_DrawOpa(&self->skelAnime, &self->actor.modelMtx, (void*)FUN_002f0e74, FUN_002bd5c8, &self->actor, 0);
 }
+#endif
 
-void FUN_005485cc(Actor* thisx, PlayState* play2) {
+#ifdef NON_MATCHING
+// 2 words off: the game saves play to r5 one instruction later, after its first load.
+void FUN_005485cc(Actor* thisx, PlayState* play) {
     Unk5485CC* self = (Unk5485CC*)thisx;
-    PlayState* play = play2;
 
     self->faceAnims.FUN_0021b124(0, self->eyeIndex);
     self->faceAnims.FUN_0021b098(play);
     SkelAnime_DrawOpa(&self->skelAnime, &self->actor.modelMtx, (void*)FUN_002d6bc0, FUN_002d6838, &self->actor, 0);
 }
+#endif
 
 void FUN_0049f960(Actor* thisx, PlayState* play) {
     Unk49F960* self = (Unk49F960*)thisx;

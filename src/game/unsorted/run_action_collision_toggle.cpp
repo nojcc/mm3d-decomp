@@ -1,4 +1,4 @@
-/* armcc 5.04 b82 matched TU. */
+/* armcc 5.04 b82. */
 /* FUN_004a6c20 (0x4A6C20): runs its action, then turns its collision off while the play state's unk_10FF4 is set,
  * and on otherwise. Written from the game's code. */
 #include "global.h"
@@ -14,9 +14,10 @@ typedef struct Unk4A6C20 {
 
 extern "C" {
 
-void FUN_004a6c20(Actor* thisx, PlayState* play2) {
+#ifdef NON_MATCHING
+// 6 words off: self and play are in each other's registers (r4 and r5).
+void FUN_004a6c20(Actor* thisx, PlayState* play) {
     Unk4A6C20* self = (Unk4A6C20*)thisx;
-    PlayState* play = play2;
 
     self->actionFunc(self, play);
     if (play->unk_10FF4 != 0) {
@@ -25,4 +26,5 @@ void FUN_004a6c20(Actor* thisx, PlayState* play2) {
         FUN_004d66a0(play, &play->colCtx.dyna, self->dyna.bgId);
     }
 }
+#endif
 }

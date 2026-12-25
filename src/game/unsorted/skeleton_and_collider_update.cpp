@@ -17,10 +17,10 @@ void FUN_004e7794(Actor* thisx, PlayState* play2) {
     PlayState* play = play2;
 
     SkelAnime_Update(&self->skelAnime);
-    FUN_0020f690(play, &self->collider.base);
+    FUN_0020f690(play2, &self->collider.base);
     Collider_UpdateCylinder(thisx, &self->collider);
-    FUN_002130a4(play, &play->colChkCtx, &self->collider.base);
-    CollisionCheck_SetAC(play, &play->colChkCtx, &self->collider.base);
+    FUN_002130a4(play2, &play->colChkCtx, &self->collider.base);
+    CollisionCheck_SetAC(play2, &play->colChkCtx, &self->collider.base);
     Actor_SetFocus(thisx, 40.0f);
 }
 }

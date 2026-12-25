@@ -10,8 +10,7 @@ typedef struct Unk56D150 {
 
 extern "C" {
 
-void FUN_0056d150(Actor* thisx, PlayState* play2) {
-    PlayState* play = play2;
+void FUN_0056d150(Actor* thisx, PlayState* play) {
     Unk56D150* self = (Unk56D150*)thisx;
 
     if (Actor_TalkOfferAccepted(&self->actor, &play->state)) {

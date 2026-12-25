@@ -1,4 +1,4 @@
-/* armcc 5.04 b82 matched TU. */
+/* armcc 5.04 b82. */
 /* FUN_004a8598 (0x4A8598): changes the light on a floor of its own kind, runs its action and updates its collider.
  * Written from the game's code. */
 #include "global.h"
@@ -18,9 +18,10 @@ typedef struct Unk4A8598 {
 
 extern "C" {
 
-void FUN_004a8598(Actor* thisx, PlayState* play2) {
+#ifdef NON_MATCHING
+// 2 words off: the game saves play to r5 one instruction later, after loading floorBgId.
+void FUN_004a8598(Actor* thisx, PlayState* play) {
     Unk4A8598* self = (Unk4A8598*)thisx;
-    PlayState* play = play2;
 
     if (thisx->floorBgId == 50) {
         if (thisx->floorPoly != NULL) {
@@ -34,4 +35,5 @@ void FUN_004a8598(Actor* thisx, PlayState* play2) {
         CollisionCheck_SetAC(play, &play->colChkCtx, &self->collider.base);
     }
 }
+#endif
 }

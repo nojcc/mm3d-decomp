@@ -28,10 +28,10 @@ struct Vec3fCtor : Vec3f {
     }
 };
 
-// 2x3 and 3x4 float matrices with constructors, as the SDK's nn::math::MTX34 has; the names are placeholders. Each
-// Identity() builds its matrix on first use behind C++'s guard, a COMDAT static (docs/compiler.md, Function-local
-// statics): Matrix2x3's at 0x7CDB98 (guard 0x6B0AB4), Mtx34's at 0x7CDBD4 (guard 0x6B0ABC). The layouts have a second
-// 3x4 one of their own (UiLayout_IdentityMtx, include/grezzo/class_0063ab30.h).
+// 2x3 and 3x4 float matrices with constructors; the names are placeholders. Each Identity() builds its matrix on first
+// use behind C++'s guard, a COMDAT static (docs/compiler.md, Function-local statics): Matrix2x3's at 0x7CDB98 (guard
+// 0x6B0AB4), Mtx34's at 0x7CDBD4 (guard 0x6B0ABC). The layouts have a second 3x4 one of their own
+// (UiLayout_IdentityMtx, include/grezzo/class_0063ab30.h).
 struct Matrix2x3 {
     f32 m[2][3];
 

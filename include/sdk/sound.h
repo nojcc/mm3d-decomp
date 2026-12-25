@@ -48,6 +48,12 @@ struct Unk7C16F8 {
     /* 0x0 */ u8 taken[6][2];
 }; // size = 0xC
 
+// A group's voices; FUN_001d698c keeps the last buffer.
+struct Unk1D698C {
+    /* 0x00 */ void* voices[7];
+    /* 0x1C */ void* buffer;
+};
+
 // An effect that takes one of the two indices.
 struct Unk193008 {
     /* 0x00 */ char unk_00[0xC];
@@ -70,6 +76,7 @@ Unk7C16F8* FUN_001c15fc(void);                                           // 0x1C
 bool FUN_001c1608(Unk7C16F8* self, s32 kind, s32 index);                 // 0x1C1608
 void FUN_001c1628(Unk19347C* self, s32 i, f32 value);                    // 0x1C1628
 void FUN_001c18fc(Unk162EC0* self, s32 i, SoundMixFunc func, void* arg); // 0x1C18FC
+bool FUN_001cb8ec(Unk7C16F8* self, s32 kind, s32 index);                 // 0x1CB8EC: frees an index
 void FUN_001cb900(Unk19347C* self, s32 i);                               // 0x1CB900
 void FUN_001cba7c(Unk162EC0* self, s32 i, f32 value);                    // 0x1CBA7C
 void FUN_001d0344(Unk19347C* self, s32 i, s32* samples);                 // 0x1D0344
@@ -82,8 +89,10 @@ void FUN_001d6580(Unk1D6628* self);                                      // 0x1D
 void FUN_001d6628(Unk1D6628* self);                                      // 0x1D6628
 void FUN_001d6674(Unk1D6780* self);                                      // 0x1D6674
 void FUN_001d6780(Unk1D6780* self);                                      // 0x1D6780
+void FUN_001d698c(Unk1D698C* self, s32 i, void* buffer, s32 keep);       // 0x1D698C
 void FUN_001d9a80(Unk1D6628* self, s32** channels);                      // 0x1D9A80
 void FUN_001d9b70(Unk1D6780* self, s32** channels);                      // 0x1D9B70
+void FUN_001dcec4(void* voice, void* buffer);                            // 0x1DCEC4
 }
 
 #endif

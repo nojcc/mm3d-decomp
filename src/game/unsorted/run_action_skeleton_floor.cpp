@@ -1,4 +1,4 @@
-/* armcc 5.04 b82 matched TU. */
+/* armcc 5.04 b82. */
 /* FUN_0034f2e4 (0x34F2E4): runs its action, updates the skeleton and checks the floor. The profile that holds it
  * (id 0x1F1) is not named yet. Written from the game's code. */
 #include "global.h"
@@ -16,12 +16,14 @@ typedef struct Unk34F2E4 {
 
 extern "C" {
 
-void FUN_0034f2e4(Actor* thisx, PlayState* play2) {
+#ifdef NON_MATCHING
+// 2 words off: the game saves play to r5 one instruction later, after loading the action.
+void FUN_0034f2e4(Actor* thisx, PlayState* play) {
     Unk34F2E4* self = (Unk34F2E4*)thisx;
-    PlayState* play = play2;
 
     self->actionFunc(self, play);
     SkelAnime_Update(&self->skelAnime);
     Actor_UpdateBgCheckInfo(play, &self->actor, 30.0f, 12.0f, 0.0f, 4);
 }
+#endif
 }

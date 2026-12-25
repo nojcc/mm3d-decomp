@@ -17,7 +17,15 @@ typedef struct BgDkjailIvy {
     /* 0x000 */ DynaPolyActor dyna;
     /* 0x20C */ ColliderCylinder collider;
     /* 0x264 */ BgDkjailIvyActionFunc actionFunc;
+    /* 0x268 */ s8 fadeOutTimer;
+    /* 0x269 */ u8 alpha;
+    /* 0x26C */ struct Model* model; // MM3D's, filled by FUN_001f4fec
 } BgDkjailIvy;
+
+#define BG_DKJAIL_GET_SWITCH_FLAG(thisx) ((thisx)->params & 0x7F)
+
+extern ColliderCylinderInit sBgDkjailIvyCylinderInit; // 0x0065CB18, mm's sCylinderInit
+extern InitChainEntry sBgDkjailIvyInitChain[];        // 0x0065CB50, mm's sInitChain
 
 void BgDkjailIvy_WaitForCut(BgDkjailIvy* self, PlayState* play);    // 0x2CC4A0
 void BgDkjailIvy_BeginCutscene(BgDkjailIvy* self, PlayState* play); // 0x340724
