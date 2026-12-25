@@ -5,11 +5,14 @@
  * actor model (func_003B9C2C) after setting the scale, the collision header comes from the actor's object through
  * FUN_00334434, and unk_15E starts at 150 (mm's 100, 30 frames a second). Its last branch lowers the actor before
  * setting unk_15E (mm's after). It takes play as play2, with mm's usual alias where mm's own has `s32 pad;`: play2 goes
- * to the model, mesh and DynaPoly_SetBgActor calls. */
+ * to every call that takes play whole. */
 #include "game/actors/Bg_Hakugin_Elvpole/z_bg_hakugin_elvpole.h"
 
 extern "C" {
 
+#ifdef NON_MATCHING
+// 15 words off, one word shorter: the game keeps play in two registers, r5 for the model, mesh and DynaPoly_SetBgActor
+// calls and r6 for &play->colCtx.dyna and the switch flag test, where this keeps one.
 void BgHakuginElvpole_Init(Actor* thisx, PlayState* play2) {
     PlayState* play = play2;
     CollisionHeader* colHeader = NULL;
@@ -24,13 +27,14 @@ void BgHakuginElvpole_Init(Actor* thisx, PlayState* play2) {
     self->unk_15C = 0;
     self->unk_160 = false;
     if ((BGHAKUGINELVPOLE_GET_SWITCH_FLAG(&self->dyna.actor) != 0x7F) &&
-        Flags_GetSwitch(play, BGHAKUGINELVPOLE_GET_SWITCH_FLAG(&self->dyna.actor))) {
+        Flags_GetSwitch(play2, BGHAKUGINELVPOLE_GET_SWITCH_FLAG(&self->dyna.actor))) {
         self->unk_15E = 150;
     } else {
         self->dyna.actor.world.pos.y = self->dyna.actor.home.pos.y - 320.0f;
         self->unk_15E = -1;
     }
 }
+#endif
 
 // 0x4EFF74, mm's BgHakuginElvpole_Draw by the draw slot of the actor's profile (0x65D034): draws the model with a
 // copy of the actor's matrix.

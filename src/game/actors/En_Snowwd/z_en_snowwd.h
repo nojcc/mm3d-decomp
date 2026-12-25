@@ -9,15 +9,22 @@
 extern "C" {
 #endif
 
+#define SNOWWD_GET_DROP_TABLE(thisx) (((thisx)->params & 0xF80) >> 7)
+#define SNOWWD_DROPPED_COLLECTIBLE(thisx) ((thisx)->home.rot.z)
+
+#define DROP_TABLE_SIZE 16 // mm's z_en_item00.h
+#define NA_SE_IT_REFLECTION_WOOD 0x100021E
+
 typedef struct EnSnowwd {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ ColliderCylinder collider;
-    /* 0x250 */ char unk_250[0x4];
+    /* 0x250 */ s16 timer;
     /* 0x254 */ void* model; // MM3D's
     /* 0x258 */ char unk_258[0x4];
 } EnSnowwd; // size = 0x25C
 
-void FUN_003d56a4(Actor* thisx, PlayState* play); // 0x3D56A4, mm's EnSnowwd_Destroy
+void FUN_003d56a4(Actor* thisx, PlayState* play);    // 0x3D56A4, mm's EnSnowwd_Destroy
+void EnSnowwd_Idle(EnSnowwd* self, PlayState* play); // 0x58BA10
 
 #ifdef __cplusplus
 }

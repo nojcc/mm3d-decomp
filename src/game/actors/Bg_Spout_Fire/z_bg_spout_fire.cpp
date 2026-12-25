@@ -23,7 +23,7 @@ void BgSpoutFire_Init(Actor* thisx, PlayState* play) {
     CopyF32(&self->collider.dim.pos.y, &self->dyna.actor.world.pos.y);
     CollisionCheck_SetInfo(&self->dyna.actor.colChkInfo, NULL, &sBgSpoutFireColChkInfoInit);
     DynaPolyActor_LoadMesh(play, &self->dyna, (CollisionHeader*)FUN_00334434(&self->dyna.actor, play, 0));
-    self->model = func_003B9C2C(thisx, play, 2, 1);
+    self->model = func_003B9C2C(&self->dyna.actor, play, 2, 1);
     self->dyna.actor.world.pos.y = -80.0f;
     self->actionFunc = func_80A60C94;
 }

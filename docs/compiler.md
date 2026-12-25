@@ -369,8 +369,8 @@ Two kinds of static that once blocked guarded functions are built now, each in i
 statics of inline functions shared across files, and file-scope objects built by a constructor.
 
 ```bash
-sh build/work/wo.sh FILE.cpp SYM 0xADDR SIZE   # a guarded function scores 2 words off per static
-                                               # (the blx and the NOP) until it is linked
+python3 tools/words_off.py OBJ SYMBOL [ADDR [SIZE]]   # a guarded function scores 2 words off per static
+                                                      # (the blx and the NOP) until it is linked
 ```
 
 ### Statics of inline functions shared across files

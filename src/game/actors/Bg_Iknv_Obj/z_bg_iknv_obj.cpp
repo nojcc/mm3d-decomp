@@ -10,13 +10,15 @@
  * Sakon's door case falls through to the raised door's. BgIknvObj_UpdateWaterwheel turns the wheel by 200 a frame
  * (mm's 0x64) and plays the door sound at cutscene frame 2243 (mm's 1495, for 30 frames a second).
  * func_80BD7E0C is static because MM3D inlines it.
- * BgIknvObj_Init reaches the actor through thisx but for Actor_SetFocus, and takes play as play2, with mm's usual alias
- * where mm's own has `s32 pad;`: play2 goes to the model, mesh and DynaPoly_SetBgActor calls.
+ * BgIknvObj_Init reaches the actor through thisx throughout, and takes play as play2, with mm's usual alias where mm's
+ * own has `s32 pad;`: play2 goes to every call that takes play whole.
  */
 #include "game/actors/Bg_Iknv_Obj/z_bg_iknv_obj.h"
 
 extern "C" {
 
+#ifdef NON_MATCHING
+// 2 words off: the game writes the waterwheel's collision mass from r2, this from r1.
 void BgIknvObj_Init(Actor* thisx, PlayState* play2) {
     PlayState* play = play2;
     BgIknvObj* self = (BgIknvObj*)thisx;
@@ -47,11 +49,11 @@ void BgIknvObj_Init(Actor* thisx, PlayState* play2) {
             DynaPolyActor_Init(&self->dyna, 0);
             CollisionHeader_GetVirtual(FUN_00334434(thisx, play2, 3), &colHeader);
             self->dyna.bgId = DynaPoly_SetBgActor(play2, &play->colCtx.dyna, thisx, colHeader);
-            Collider_InitAndSetCylinder(play, &self->collider, thisx, &sBgIknvObjCylinderInit);
+            Collider_InitAndSetCylinder(play2, &self->collider, thisx, &sBgIknvObjCylinderInit);
             Collider_UpdateCylinder(thisx, &self->collider);
             thisx->colChkInfo.mass = MASS_IMMOVABLE;
             CLEAR_WEEKEVENTREG(WEEKEVENTREG_51_10);
-            Actor_SetFocus(&self->dyna.actor, IREG(88));
+            Actor_SetFocus(thisx, IREG(88));
             break;
 
         default:
@@ -59,9 +61,10 @@ void BgIknvObj_Init(Actor* thisx, PlayState* play2) {
             return;
     }
 }
+#endif
 
 #ifdef NON_MATCHING
-// 3 words off by wo.sh, one of them the Collider_DestroyCylinder call armlink inlines to mov r0, #1: for
+// 3 words off, one of them the Collider_DestroyCylinder call armlink inlines to mov r0, #1: for
 // DynaPoly_DeleteBgActor the game sets r0 (play) before r1 (&play->colCtx.dyna), armcc after. mm's nested ifs, with
 // the model freed on each path: 11 off.
 void BgIknvObj_Destroy(Actor* thisx, PlayState* play) {

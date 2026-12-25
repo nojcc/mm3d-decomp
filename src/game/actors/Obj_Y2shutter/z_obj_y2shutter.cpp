@@ -48,7 +48,7 @@ void ObjY2shutter_Init(Actor* thisx, PlayState* play) {
     DynaPolyActor_Init(&self->dyna, 0);
     sShutterInfo[0].openTimer = 240;
     sShutterInfo[1].openTimer = 240;
-    self->model = func_003B9C2C(thisx, play, info->modelIndex, 1);
+    self->model = func_003B9C2C(&self->dyna.actor, play, info->modelIndex, 1);
     DynaPolyActor_LoadMesh(play, &self->dyna, (CollisionHeader*)FUN_00334434(&self->dyna.actor, play, info->meshIndex));
     if (Flags_GetSwitch(play, OBJY2SHUTTER_GET_SWITCH_FLAG(thisx))) {
         thisx->world.pos.y = thisx->home.pos.y + info->openedOffsetY;
@@ -56,7 +56,7 @@ void ObjY2shutter_Init(Actor* thisx, PlayState* play) {
         self->isStationary = true;
         self->settleTimer = info->openEndAndCloseSettleTimer;
         if (OBJY2SHUTTER_GET_TYPE(thisx)) {
-            Actor_PlaySfx(thisx, NA_SE_EV_METALDOOR_STOP);
+            Actor_PlaySfx(&self->dyna.actor, NA_SE_EV_METALDOOR_STOP);
         }
         self->openTimer = info->openTimer;
     }

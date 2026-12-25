@@ -21,6 +21,9 @@ static void ObjLupygamelift_SetupWait(ObjLupygamelift* self) {
     self->actionFunc = ObjLupygamelift_Wait;
 }
 
+#ifdef NON_MATCHING
+// 30 words off, one word longer: the rotations that the two Actor_SpawnAsChild calls pass are loaded and stored in
+// another order.
 void ObjLupygamelift_Init(Actor* thisx, PlayState* play2) {
     PlayState* play = play2;
     ObjLupygamelift* self = (ObjLupygamelift*)thisx;
@@ -62,13 +65,15 @@ void ObjLupygamelift_Init(Actor* thisx, PlayState* play2) {
     } else {
         params = ENGAMELUPY_TYPE_GREEN;
     }
-    if (thisx->child != NULL) {
-        Actor_SpawnAsChild(&play->actorCtx, thisx->child, play2, ACTOR_EN_GAMELUPY, thisx->child->world.pos.x,
-                           thisx->child->world.pos.y, thisx->child->world.pos.z, thisx->child->shape.rot.x,
-                           thisx->child->shape.rot.y, thisx->child->shape.rot.z, params);
+    if (self->dyna.actor.child != NULL) {
+        Actor_SpawnAsChild(&play->actorCtx, self->dyna.actor.child, play2, ACTOR_EN_GAMELUPY,
+                           self->dyna.actor.child->world.pos.x, self->dyna.actor.child->world.pos.y,
+                           self->dyna.actor.child->world.pos.z, self->dyna.actor.child->shape.rot.x,
+                           self->dyna.actor.child->shape.rot.y, self->dyna.actor.child->shape.rot.z, params);
     }
     ObjLupygamelift_SetupWait(self);
 }
+#endif
 
 static void ObjLupygamelift_SetupMove(ObjLupygamelift* self) {
     self->actionFunc = ObjLupygamelift_Move;

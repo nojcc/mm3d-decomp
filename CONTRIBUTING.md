@@ -242,6 +242,9 @@ A function can be named before anyone writes it in C, if the evidence holds:
      bytes (`MsgScript*`/`ScheduleScript*` cast to the command's struct), `void*` instances
      cast to their type (`TransitionFade* this = (TransitionFade*)thisx;`) and mm's
      `PlayState* play = play2;` alias. Cast as mm casts, with `this` renamed `self`.
+   - **A function may take play as `play2`** with mm's alias if every call that takes play whole
+     gets `play2` and fields are read through `play`, or if mm's own version of that function uses
+     the names that way. Choosing the name call by call to fit the game's bytes is steering.
    - **Grezzo's edits are allowed.** Where MM3D's code differs from mm's, write what MM3D
      does, in a form a programmer would write: a reversed comparison, a changed constant, an
      added or dropped term, a different call. Each difference from mm is noted in the file's
@@ -265,9 +268,9 @@ A function can be named before anyone writes it in C, if the evidence holds:
      core registers, 115 only through VFP, and 52 do both. No armcc 5.04 build reproduces the core-register copy from plain C
      (b82, which matches everything else, and b27 copy through VFP; RVCT 4.1 copies through core
      registers but changes most other code), and a helper used throughout a file breaks placed
-     functions that copy through VFP (`.plans/COPY_HELPER_REPORT.md` locally;
-     [`docs/compiler.md`](./docs/compiler.md#pure-float-copies)). So placement follows the game's
-     bytes, site by site: never apply `CopyF32` file-wide or where the game copies through VFP.
+     functions that copy through VFP ([`docs/compiler.md`](./docs/compiler.md#pure-float-copies)).
+     So placement follows the game's bytes, site by site: never apply `CopyF32` file-wide or where
+     the game copies through VFP.
      It covers only the core-copy pattern; `struct-vfp` and `int-vfp` stay compiler gaps. Each
      file that uses `CopyF32` says so in its header comment.
    - **`NON_MATCHING` C is context, and follows this rule too.** The build compiles every file
