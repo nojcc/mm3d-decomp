@@ -268,7 +268,8 @@ typedef struct SkelAnime {
     /* 0x58 */ float animLength; // oot3d's name, after endFrame; FUN_004ab850 wraps a negative frame by it
     /* 0x5C */ int8_t taper;     // what a tapered morph was given (Animation_ChangeImpl's argument)
     /* 0x5D */ uint8_t unk_5D;   // slots 2 and 4 store an argument
-    /* 0x5E */ char unk_5E[0x4];
+    /* 0x5E */ uint8_t unk_5E;   // flags: with 4 set, 1 is for the root's x and z and 2 for its y (0x22D3B4)
+    /* 0x5F */ char unk_5F[0x3];
     /* 0x62 */ uint8_t mode;   // the ANIMMODE_* it was started with
     /* 0x63 */ uint8_t update; // which update slot 8 runs, where mm keeps a function pointer
     /* 0x64 */ char unk_64[0x18];

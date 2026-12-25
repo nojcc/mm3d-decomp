@@ -136,29 +136,32 @@ class SeqPlayerMgr {
     void FUN_001796a4(s32 arg0, s32 arg1);                       // 0x1796A4
     void FUN_0019189c(void);                                     // 0x19189C
     void FUN_001b3a28(s32 arg0, Vec3f* pos, s32 arg2, f32 arg3); // 0x1B3A28
-    void FUN_001c03a4(s32 arg);                                  // 0x1C03A4
-    void FUN_001c0438(s32 arg);                                  // 0x1C0438
-    void FUN_001c04bc(s32 arg0, s32 arg1, s32 arg2);             // 0x1C04BC
-    void FUN_001dbf14(s32 arg0, s32 arg1);                       // 0x1DBF14
-    void FUN_001dc1c0(s32 arg0, u32 arg1, s32 arg2, s32 arg3);   // 0x1DC1C0
-    s32 FUN_001e0f84(s32 arg);                                   // 0x1E0F84
-    void FUN_001f581c(s32 arg);                                  // 0x1F581C
-    void FUN_001f5850(s32 arg0, s32 arg1, f32 arg2);             // 0x1F5850
-    s32 FUN_001f58f0(u32 seqId);                                 // 0x1F58F0
-    void FUN_00223588(s32 arg);                                  // 0x223588
-    void FUN_00223790(f32 arg);                                  // 0x223790
-    void FUN_00239034(u32 seqId, s32 arg1, s32 arg2);            // 0x239034
-    void FUN_005a9500(s32 arg0, s32 arg1, s32 arg2);             // 0x5A9500
-    void FUN_005a9558(s32 arg0, s32 arg1, s32 arg2);             // 0x5A9558
-    void FUN_005a95c8(s32 index, s32 frames);                    // 0x5A95C8: stops a handle's sound
-    void FUN_005a9650(s32 arg0, u32 seqId, Vec3f* pos);          // 0x5A9650
-    void FUN_005a98b0(s32 arg0, s32 arg1);                       // 0x5A98B0
-    void FUN_005a9990(void);                                     // 0x5A9990
-    void FUN_005a9b18(Vec3f* pos, s32 arg1, f32 arg2);           // 0x5A9B18
-    void FUN_005a9b54(s32 arg);                                  // 0x5A9B54
-    void FUN_005a9bc4(Vec3f* pos, s32 arg1);                     // 0x5A9BC4
-    s32 FUN_005a9c9c(void);                                      // 0x5A9C9C
-    void FUN_005a9d4c(s32 arg0, f32 arg1);                       // 0x5A9D4C
+    // Sets the fade [stopped][started][0] of fades.
+    void FUN_001b3ba4(s32 stopped, s32 started, s32 frames, f32 volume); // 0x1B3BA4
+    void FUN_001c03a4(s32 arg);                                          // 0x1C03A4
+    void FUN_001c0438(s32 arg);                                          // 0x1C0438
+    void FUN_001c04bc(s32 arg0, s32 arg1, s32 arg2);                     // 0x1C04BC
+    void FUN_001dbf14(s32 arg0, s32 arg1);                               // 0x1DBF14
+    void FUN_001dc1c0(s32 arg0, u32 arg1, s32 arg2, s32 arg3);           // 0x1DC1C0
+    s32 FUN_001e0f84(s32 arg);                                           // 0x1E0F84
+    void FUN_001f581c(s32 arg);                                          // 0x1F581C
+    void FUN_001f5850(s32 playerIndex, f32 volume, s32 frames);          // 0x1F5850
+    s32 FUN_001f58f0(u32 seqId);                                         // 0x1F58F0
+    void FUN_00223588(s32 arg);                                          // 0x223588
+    void FUN_00223790(f32 arg);                                          // 0x223790
+    void FUN_00239034(u32 seqId, s32 arg1, s32 arg2);                    // 0x239034
+    void FUN_005a9500(s32 arg0, s32 arg1, s32 arg2);                     // 0x5A9500
+    void FUN_005a9558(s32 arg0, s32 arg1, s32 arg2);                     // 0x5A9558
+    void FUN_005a95c8(s32 index, s32 frames);                            // 0x5A95C8: stops a handle's sound
+    void FUN_005a9650(s32 arg0, u32 seqId, Vec3f* pos);                  // 0x5A9650
+    void FUN_005a98b0(s32 arg0, s32 arg1);                               // 0x5A98B0
+    void FUN_005a9990(void);                                             // 0x5A9990
+    void FUN_005a9b18(Vec3f* pos, s32 arg1, f32 arg2);                   // 0x5A9B18
+    void FUN_005a9b54(s32 arg);                                          // 0x5A9B54
+    void FUN_005a9bc4(Vec3f* pos, s32 arg1);                             // 0x5A9BC4
+    void FUN_005a9c80(s32 stopped, s32 started); // 0x5A9C80: turns on fades [stopped][started][1]
+    s32 FUN_005a9c9c(void);                      // 0x5A9C9C
+    void FUN_005a9d4c(s32 arg0, f32 arg1);       // 0x5A9D4C
 
     // The constructor makes the three members in unk_000, unk_194 and unk_3B4 (0x130C80, 0x130C9C, 0x130D5C), then the
     // handles. Its size is not known: at most 0x980 (the next static).
@@ -174,8 +177,10 @@ class SeqPlayerMgr {
     /* 0x5EC */ SeqPlayerFade fades[SEQ_PLAYER_COUNT][SEQ_PLAYER_COUNT][2]; // StopSequence starts the stopped player's
     /* 0x844 */ char unk_844[0xA4];
     /* 0x8E8 */ s32 unk_8E8; // whether FUN_001dbf14 has the volumes lowered
-    /* 0x8EC */ char unk_8EC[0x19];
-    /* 0x905 */ u8 unk_905;
+    /* 0x8EC */ char unk_8EC[0x14];
+    /* 0x900 */ s32 unk_900; // FUN_001ea718 sets it to 1 before it calls FUN_001f581c
+    /* 0x904 */ char unk_904[0x1];
+    /* 0x905 */ bool unk_905;
     /* 0x906 */ u8 unk_906; // 0 from the constructor
     /* 0x907 */ u8 unk_907; // StopSequence leaves sequence 0x3A alone while it is set
     /* 0x908 */ char unk_908[0x44];
@@ -203,6 +208,7 @@ class SfxStopMgr {
     void StopById(u32 sfxId);                   // 0x1E1078
     void StopByPos(Vec3f* pos);                 // 0x1B3EE4
     void StopByPosAndId(u32 sfxId, Vec3f* pos); // 0x5B4D10
+    void FUN_001c1e8c(s32 frames);              // 0x1C1E8C
 
     char unk_00[0x1B24];
     s32 unk_1B24;

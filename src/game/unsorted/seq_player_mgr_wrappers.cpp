@@ -62,7 +62,7 @@ SeqPlayerMgr* FUN_001b3890(void) {
     return &SeqPlayerMgr::Get();
 }
 
-void FUN_001bfefc(u8 arg) {
+void FUN_001bfefc(bool arg) {
     SeqPlayerMgr::Get().unk_905 = arg;
 }
 
@@ -116,7 +116,7 @@ u8 FUN_003b0ea4(void) {
 
 // mm's Audio_SetMainBgmVolume.
 void FUN_003b0f04(u8 targetVolume, u8 volumeFadeTimer) {
-    SeqPlayerMgr::Get().FUN_001f5850(0, volumeFadeTimer, targetVolume / 127.0f);
+    SeqPlayerMgr::Get().FUN_001f5850(0, targetVolume / 127.0f, volumeFadeTimer);
 }
 
 void Audio_PlayObjSoundBgm(Vec3f* pos, u32 seqId) {

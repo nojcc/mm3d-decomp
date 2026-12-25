@@ -5,6 +5,7 @@
 #define MM3D_Z_EN_MINISLIME_H
 
 #include "global.h"
+#include "game/actors/En_Bigslime/z_en_bigslime.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -13,11 +14,6 @@ extern "C" {
 struct EnMinislime;
 
 typedef void (*EnMinislimeActionFunc)(struct EnMinislime*, PlayState*);
-
-// From zeldaret/mm's z_en_bigslime.h: the Gekko room's top.
-#define GBT_ROOM_5_CENTER_Y -390.0f
-#define GBT_ROOM_5_MAX_Y (GBT_ROOM_5_CENTER_Y + 300.0f)
-#define GBT_ROOM_5_MIN_Y (GBT_ROOM_5_CENTER_Y - 300.0f)
 
 typedef enum {
     /* 0x0 */ MINISLIME_DISAPPEAR, // Either Bigslime is active or Gekko is defeated
@@ -33,23 +29,6 @@ typedef enum {
     /* 0xA */ MINISLIME_SETUP_GEKKO_THROW,
     /* 0xB */ MINISLIME_GEKKO_THROW
 } MinislimeState;
-
-// EnBigslime, as far as EnMinislime_AddIceShardEffect reads it; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
-// src/overlays/actors/ovl_En_Bigslime/z_en_bigslime.h, at MM3D's offsets.
-#define BIGSLIME_NUM_VTX 162
-
-typedef struct EnBigslimeIceShardEffect {
-    /* 0x00 */ Vec3f pos;
-    /* 0x0C */ Vec3f velocity;
-    /* 0x18 */ s16 isEnabled;
-    /* 0x1A */ Vec3s rot;
-    /* 0x20 */ f32 scale;
-} EnBigslimeIceShardEffect; // size = 0x24
-
-typedef struct EnBigslime {
-    /* 0x0000 */ char unk_0000[0x1348];
-    /* 0x1348 */ EnBigslimeIceShardEffect iceShardEffect[BIGSLIME_NUM_VTX + 150];
-} EnBigslime;
 
 typedef struct EnMinislime {
     /* 0x000 */ Actor actor;

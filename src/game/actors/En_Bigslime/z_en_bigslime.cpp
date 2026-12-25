@@ -1,0 +1,44 @@
+/* armcc 5.04 b82 matched TU. */
+/* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
+ * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Bigslime/z_en_bigslime.c.
+ * EnBigslime_CheckVtxWallBoundaries. MM3D's differences: the vertices are floats in the actor, each has a second copy,
+ * and the vertex pointers never move on, so every pass of the loop checks the first vertex (a bug of MM3D's). */
+#include "game/actors/En_Bigslime/z_en_bigslime.h"
+
+extern "C" {
+
+void EnBigslime_CheckVtxWallBoundaries(EnBigslime* self) {
+    Vec3f* dynamicVtx = self->dynamicVtx[self->dynamicVtxState];
+    Vec3f* dynamicVtxCopy = self->unk_4DA0[self->dynamicVtxState];
+    s32 i;
+
+    for (i = 0; i < BIGSLIME_NUM_VTX; i++) {
+        s32 collisionCounter = 0;
+        f32 vtxX = dynamicVtx->x * self->actor.scale.x;
+        f32 vtxZ = dynamicVtx->z * self->actor.scale.z;
+
+        vtxX = self->actor.world.pos.x + vtxX;
+        if (vtxX > GBT_ROOM_5_MAX_X) {
+            collisionCounter = 1;
+            dynamicVtxCopy->x = dynamicVtx->x = (GBT_ROOM_5_MAX_X - self->actor.world.pos.x) / self->actor.scale.x;
+        } else if (vtxX < GBT_ROOM_5_MIN_X) {
+            collisionCounter = 1;
+            dynamicVtxCopy->x = dynamicVtx->x = (GBT_ROOM_5_MIN_X - self->actor.world.pos.x) / self->actor.scale.x;
+        }
+
+        vtxZ = self->actor.world.pos.z + vtxZ;
+        if (vtxZ > GBT_ROOM_5_MAX_Z) {
+            collisionCounter++;
+            dynamicVtxCopy->z = dynamicVtx->z = (GBT_ROOM_5_MAX_Z - self->actor.world.pos.z) / self->actor.scale.z;
+        } else if (vtxZ < GBT_ROOM_5_MIN_Z) {
+            collisionCounter++;
+            dynamicVtxCopy->z = dynamicVtx->z = (GBT_ROOM_5_MIN_Z - self->actor.world.pos.z) / self->actor.scale.z;
+        }
+
+        if (dynamicVtx->y != -BIGSLIME_RADIUS_F) {
+            dynamicVtx->y += collisionCounter * 100.0f;
+            dynamicVtxCopy->y = dynamicVtx->y;
+        }
+    }
+}
+}

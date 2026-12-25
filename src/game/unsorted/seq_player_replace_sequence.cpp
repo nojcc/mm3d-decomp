@@ -17,7 +17,7 @@ void SeqPlayerMgr::FUN_005a9b54(s32 seqId) {
             unk_950 = current;
         }
         FUN_0015d050(seqId);
-        FUN_001f5850(0, 0, 1.0f);
+        FUN_001f5850(0, 1.0f, 0);
     }
 }
 }

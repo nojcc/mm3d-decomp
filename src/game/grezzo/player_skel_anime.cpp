@@ -1,0 +1,49 @@
+/* armcc 5.04 b82. */
+/* PlayerSkelAnime::vfunc_1C (0x22D3B4), slot 7 of the vtable at 0x63A4D8: starts an animation on the player's skeleton,
+ * then, when a morph goes from an animation without FUN_0022dd70's top bit to one with it, scales the root's
+ * translation in the morph's start pose by the age properties' unk_08 and copies it to the pose. The Giant's Mask
+ * alone does this. No assert string names the file, so the name is a placeholder. No zeldaret counterpart. */
+#include "grezzo/player_skel_anime.h"
+
+#ifdef NON_MATCHING
+// 1 word off: the game reads the flags once for the last pair of tests, where this reads them twice.
+void PlayerSkelAnime::vfunc_1C(PlayState* play, AnimationHeader* animation, uint8_t mode, float playSpeed,
+                               float startFrame, float endFrame, float morphFrames) {
+    Player* player = this->player;
+
+    unk_98 = false;
+    SkelAnime::vfunc_1C(play, animation, mode, playSpeed, startFrame, endFrame, morphFrames);
+    if (player == NULL || player->currentMask != PLAYER_MASK_GIANT) {
+        unk_94 = FUN_0022dd70(this, (u32)animation);
+        return;
+    }
+
+    u32 prev = unk_94;
+    u32 next = FUN_0022dd70(this, (u32)animation);
+
+    if (update != 3 && morphWeight != 0.0f) {
+        if (!(prev & 0x80000000)) {
+            if (next & 0x80000000) {
+                f32 value;
+
+                if (!(unk_5E & 4) || (unk_5E & 1)) {
+                    vfunc_2C()[1].mtx[0][3] *= player->ageProperties->unk_08;
+                    vfunc_2C()[1].mtx[2][3] *= player->ageProperties->unk_08;
+                    CopyF32(&value, &vfunc_2C()[1].mtx[0][3]);
+                    CopyF32(&vfunc_24()[1].mtx[0][3], &value);
+                    CopyF32(&value, &vfunc_2C()[1].mtx[2][3]);
+                    CopyF32(&vfunc_24()[1].mtx[2][3], &value);
+                }
+                if (!(unk_5E & 4) || (unk_5E & 2)) {
+                    vfunc_2C()[1].mtx[1][3] *= player->ageProperties->unk_08;
+                    CopyF32(&value, &vfunc_2C()[1].mtx[1][3]);
+                    CopyF32(&vfunc_24()[1].mtx[1][3], &value);
+                }
+            }
+        } else if (!(next & 0x80000000)) {
+            unk_98 = true;
+        }
+    }
+    unk_94 = next;
+}
+#endif

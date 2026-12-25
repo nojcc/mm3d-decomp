@@ -9,7 +9,7 @@
 #ifdef NON_MATCHING
 // Its bytes match, but config/us/functions.csv has one 216-byte piece at 0x1F5850 that also holds FUN_001f58f0
 // (0x1F58F0, which seq_player_mgr_wrappers.cpp calls), so the build cannot place it alone.
-void SeqPlayerMgr::FUN_001f5850(s32 playerIndex, s32 frames, f32 volume) {
+void SeqPlayerMgr::FUN_001f5850(s32 playerIndex, f32 volume, s32 frames) {
     if (unk_978 == 1) {
         return;
     }

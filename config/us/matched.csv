@@ -391,8 +391,9 @@ address,name,unit
 00141b7c,FUN_00141b7c,src/game/unsorted/combiner_constant_index
 00141c00,FUN_00141c00,src/game/unsorted/constant_indexes
 00141c44,FUN_00141c44,src/game/unsorted/constant_indexes
+00141d58,FUN_00141d58,src/game/unsorted/convert_combiner_stages
 00142060,Unk63C070_Ctor,src/game/grezzo/class_0063c070
-00143760,FUN_00143760,src/game/unsorted/empty_and_const
+00143760,FUN_00143760,src/game/grezzo/class_0063c114
 00144970,FUN_00144970,src/game/unsorted/reset_after_158ae0
 001449a8,FUN_001449a8,src/game/unsorted/entry_18_at_30_bit
 00144b40,FUN_00144b40,src/game/unsorted/slot_1_then_reset_2480
@@ -690,6 +691,7 @@ address,name,unit
 001722c8,Quake_Init,src/game/z_quake
 0017230c,View_ClearDistortion,src/game/z_view
 001725a8,CollisionCheck_OC,src/game/z_collision_check
+001736ac,FUN_001736ac,src/game/unsorted/stop_storm_nature_ambience
 00173d20,SoundSource_UpdateAll,src/game/z_sound_source
 00175828,Play_CreateSubCamera,src/game/z_play
 00175a50,Play_ClearCamera,src/game/z_play
@@ -1242,6 +1244,7 @@ address,name,unit
 001e9978,FUN_001e9978,src/game/unsorted/unk_7ce458_wrappers_2
 001e997c,Audio_PlaySfx_2,src/game/unsorted/unk_7ce458_wrappers
 001e9a04,Lights_PointNoGlowSetInfo,src/game/z_lights
+001ea718,FUN_001ea718,src/game/unsorted/fade_all_sequences
 001eaa88,OceffSpot_Destroy,src/game/actors/Oceff_Spot/z_oceff_spot_2
 001eaac8,Magic_Reset,src/game/z_parameter
 001eabe4,Magic_Add,src/game/z_parameter
@@ -1575,6 +1578,7 @@ address,name,unit
 0023d728,FUN_0023d728,src/game/unsorted/callback_by_player_state
 0023d77c,FUN_0023d77c,src/game/grezzo/mask_screen
 0023d784,FUN_0023d784,src/game/z_inventory
+0023d848,Player_CanSpinAttack,src/game/z_player_3
 0023db30,FUN_0023db30,src/game/unsorted/put_item_away
 0023e314,func_800B72F8,src/game/z_actor_17
 0023e748,func_800A640C,src/game/z_en_item00
@@ -3465,6 +3469,7 @@ address,name,unit
 004070c4,FUN_004070c4,src/game/unsorted/unk_7ce458_wrappers
 004072a8,FUN_004072a8,src/game/unsorted/play_sound_by_rate
 00407310,FUN_00407310,src/game/unsorted/seq_player_mgr_wrappers
+004073d8,Audio_PlaySubBgm,src/game/unsorted/play_sub_bgm
 00407658,FUN_00407658,src/game/unsorted/unk_7ce458_wrappers
 00408460,FUN_00408460,src/game/unsorted/draw_model_matrix_copy
 00408750,FUN_00408750,src/game/unsorted/empty_and_const
@@ -4128,6 +4133,7 @@ address,name,unit
 0048c880,FUN_0048c880,src/game/unsorted/empty_and_const
 0048e008,FUN_0048e008,src/game/unsorted/empty_and_const
 0048e104,FUN_0048e104,src/game/actors/Obj_Iceblock/z_obj_iceblock
+0048e378,EnInvadepoh_ModelInfo_Update,src/game/actors/En_Invadepoh/z_en_invadepoh
 0048e6d0,FUN_0048e6d0,src/game/actors/Item_Etcetera/z_item_etcetera
 0048e74c,FUN_0048e74c,src/game/unsorted/destroy_cylinder_skeleton_face
 0048e7ac,func_0048E654,src/game/unsorted/model_slots
@@ -4276,6 +4282,7 @@ address,name,unit
 004aba0c,FUN_004aba0c,src/game/unsorted/empty_and_const
 004aba10,EnToto_HandleTalk_StartCutscene,src/game/actors/En_Toto/z_en_toto
 004aba60,FUN_004aba60,src/game/actors/En_Toto/z_en_toto_5
+004abc38,EnBigslime_CheckVtxWallBoundaries,src/game/actors/En_Bigslime/z_en_bigslime
 004abf80,FUN_004abf80,src/game/unsorted/limb_turned_by_timer
 004ac024,func_808B9B30,src/game/actors/Door_Warp1/z_door_warp1
 004ac1d4,FUN_004ac1d4,src/game/unsorted/take_item_out
@@ -6216,6 +6223,7 @@ address,name,unit
 006027fc,FUN_006027fc,src/game/unsorted/empty_getters_00600000
 00602a38,FUN_00602a38,src/game/unsorted/open_screen_5743
 00602e94,FUN_00602e94,src/game/unsorted/word_4_and_sub_200
+00602ea8,FUN_00602ea8,src/game/grezzo/class_0063cd68_2
 00603030,FUN_00603030,src/game/grezzo/class_0063cd68
 006030a0,FUN_006030a0,src/game/unsorted/player_1c0_frame
 006031b0,Unk63CD78_vfunc_28,src/game/grezzo/class_0063cd78

@@ -1,0 +1,46 @@
+// The Gekko and its big jelly. From zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
+// src/overlays/actors/ovl_En_Bigslime/z_en_bigslime.h, as far as it is used, at MM3D's offsets.
+#ifndef MM3D_Z_EN_BIGSLIME_H
+#define MM3D_Z_EN_BIGSLIME_H
+
+#include "global.h"
+
+#define BIGSLIME_NUM_VTX 162      // Number of vertices
+#define BIGSLIME_RADIUS_F 1000.0f // Radius of reference sphere float
+
+#define GBT_ROOM_5_CENTER_X 1338.0f
+#define GBT_ROOM_5_CENTER_Y -390.0f
+#define GBT_ROOM_5_CENTER_Z -2492.0f
+#define GBT_ROOM_5_MIN_X (GBT_ROOM_5_CENTER_X - 480.0f)
+#define GBT_ROOM_5_MAX_X (GBT_ROOM_5_CENTER_X + 480.0f)
+#define GBT_ROOM_5_MIN_Y (GBT_ROOM_5_CENTER_Y - 300.0f)
+#define GBT_ROOM_5_MAX_Y (GBT_ROOM_5_CENTER_Y + 300.0f)
+#define GBT_ROOM_5_MIN_Z (GBT_ROOM_5_CENTER_Z - 480.0f)
+#define GBT_ROOM_5_MAX_Z (GBT_ROOM_5_CENTER_Z + 480.0f)
+
+typedef struct EnBigslimeIceShardEffect {
+    /* 0x00 */ Vec3f pos;
+    /* 0x0C */ Vec3f velocity;
+    /* 0x18 */ s16 isEnabled;
+    /* 0x1A */ Vec3s rot;
+    /* 0x20 */ f32 scale;
+} EnBigslimeIceShardEffect; // size = 0x24
+
+// MM3D keeps the vertices in the actor, as floats, where mm has file-level arrays of Vtx.
+typedef struct EnBigslime {
+    /* 0x0000 */ Actor actor;
+    /* 0x01F8 */ char unk_01F8[0x91D];
+    /* 0x0B15 */ u8 dynamicVtxState; // Toggles between two states of dynamic Vtx
+    /* 0x0B16 */ char unk_0B16[0xE6];
+    /* 0x0BFC */ f32 vtxSurfacePerturbation[BIGSLIME_NUM_VTX];
+    /* 0x0E84 */ char unk_0E84[0x4C4];
+    /* 0x1348 */ EnBigslimeIceShardEffect iceShardEffect[BIGSLIME_NUM_VTX + 150];
+    /* 0x3F28 */ char unk_3F28[0x634];
+    /* 0x455C */ u8 vtxIndex[BIGSLIME_NUM_VTX]; // MM3D's: which model vertex each of mm's vertices is
+    /* 0x45FE */ char unk_45FE[0x2];
+    /* 0x4600 */ Vec3f staticVtx[BIGSLIME_NUM_VTX];
+    /* 0x4D98 */ Vec3f* dynamicVtx[2]; // by dynamicVtxState
+    /* 0x4DA0 */ Vec3f* unk_4DA0[2];   // a second copy of each; every function that moves a vertex writes both
+} EnBigslime;
+
+#endif

@@ -9,7 +9,7 @@
 | | |
 |---|---|
 | `.text` | `0x00100000`-`0x0061d000` (5361664 bytes) |
-| Functions | 17589 (17334 ARM, 255 Thumb), 5361644 bytes |
+| Functions | 17590 (17335 ARM, 255 Thumb), 5361644 bytes |
 | Source files named by location strings | 106 |
 | Files with an anchored function | 106 |
 
@@ -30,7 +30,7 @@ end buckets addresses only to help plan where to look.
 |---|---|---|---|---|
 | anchored | loads a location string naming the file | 155 | 0.88% | 108652 |
 | helper | called by anchored functions of exactly one file (ARM calls only) | 437 | 2.48% | 86952 |
-| unknown | no evidence | 16997 | 96.63% | 5166040 |
+| unknown | no evidence | 16998 | 96.63% | 5166040 |
 
 Callers of anchored functions are not counted: shared code such as the archive reader is
 called from everywhere, and would be credited to whichever file happened to call it.
@@ -120,7 +120,7 @@ called from everywhere, and would be credited to whichever file happened to call
 | `0x00510000`-`0x00520000` | 174 | 1 | `z_eff_shield_particle.cpp` (1) |
 | `0x00520000`-`0x00590000` | 991 | 0 | none |
 | `0x00590000`-`0x005a0000` | 187 | 5 | `MenuMapState.cpp` (3), `fileEntity.cpp` (1), `WaterSurface.cpp` (1) |
-| `0x005a0000`-`0x005b0000` | 236 | 3 | `actor_util.cpp` (1), `MenuOptionState.cpp` (1), `MenuScheduleState.cpp` (1) |
+| `0x005a0000`-`0x005b0000` | 237 | 3 | `actor_util.cpp` (1), `MenuOptionState.cpp` (1), `MenuScheduleState.cpp` (1) |
 | `0x005b0000`-`0x005c0000` | 195 | 3 | `MenuFileSelecterState.cpp` (2), `MenuScheduleState.cpp` (1) |
 | `0x005c0000`-`0x005d0000` | 293 | 5 | `LayoutClass.cpp` (2), `Package.cpp` (2), `Project.cpp` (1) |
 | `0x005d0000`-`0x005e0000` | 360 | 0 | none |

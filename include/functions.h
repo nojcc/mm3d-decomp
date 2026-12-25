@@ -1527,6 +1527,14 @@ void FUN_001dace8(void* heap, void* ptr);                          // 0x1DACE8
 void FUN_0058635c(struct Unk311C68* self, struct PlayState* play); // 0x58635C: FUN_00311c68's next action
 void FUN_003c1e7c(struct Unk3C1E7C* self, s32 index);              // 0x3C1E7C
 void FUN_00407310(s32 arg);                                        // 0x407310
+// The GPU's number for an OpenGL enum of the texture combiner (FUN_00141d58).
+u32 FUN_00156e64(u32 value);                                       // 0x156E64: a scale
+u32 FUN_00156e8c(u32 value);                                       // 0x156E8C: a source
+s32 FUN_00157908(u32 value);                                       // 0x157908: a color combine mode
+s32 FUN_001579a0(u32 value);                                       // 0x1579A0: an alpha combine mode
+s32 FUN_00157a38(u32 value);                                       // 0x157A38: a color operand
+s32 FUN_00157b08(s32 value);                                       // 0x157B08: whether it is not 0x8579
+s32 FUN_00157b18(u32 value);                                       // 0x157B18: an alpha operand
 void FUN_00415f8c(struct Unk4C4D64* self, struct PlayState* play); // 0x415F8C: the action FUN_004c4d64 sets
 void FUN_0024c368(struct Unk4DA8CC* self, struct PlayState* play); // 0x24C368: the action FUN_004da8cc sets
 void FUN_005681fc(struct Unk56D150* self, struct PlayState* play); // 0x5681FC: FUN_0056d150's next action
@@ -1536,6 +1544,7 @@ void FUN_0017a7f8(OsLightEvent* event, bool sticky);               // 0x17A7F8: 
 void FUN_0017a82c(OsLightEvent* event);                            // 0x17A82C: waits for it
 void FUN_0017a900(OsLightEvent* event);                            // 0x17A900: signals it
 void FUN_00140804(OsCriticalSection* cs);                          // 0x140804: FUN_00192c40
+void FUN_00388814(Vec3s* dest, Vec3f* src);                        // 0x388814: mm's Math_Vec3f_ToVec3s
 u32 FUN_001246b8(void);                                            // 0x1246B8
 s32 FUN_0012384c(void);                                            // 0x12384C
 void FUN_00124784(void* arg);                                      // 0x124784

@@ -236,7 +236,9 @@ typedef struct PlayerModelIndices {
 // From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64player.h: PlayerAgeProperties, as far as it is known.
 // MM3D's voiceSfxIdOffset is a word (Player_AnimSfx_PlayVoice reads it with LDR).
 typedef struct PlayerAgeProperties {
-    /* 0x00 */ char unk_00[0xF8];
+    /* 0x00 */ char unk_00[0x8];
+    /* 0x08 */ f32 unk_08; // mm's name: what the root's translation is scaled by
+    /* 0x0C */ char unk_0C[0xEC];
     /* 0xF8 */ s32 voiceSfxIdOffset;
 } PlayerAgeProperties;
 
@@ -364,7 +366,11 @@ typedef struct Player {
     /* 0x11E38 */ char unk_11E38[0x2];
     /* 0x11E3A */ s8 meleeWeaponAnimation; // PLAYER_MWA_*; the game reads it signed (LDRSB), as mm declares it
     /* 0x11E3B */ s8 meleeWeaponState;
-    /* 0x11E3C */ char unk_11E3C[0x10];
+    /* 0x11E3C */ char unk_11E3C[0x2];
+    /* 0x11E3E */ u8 controlStickDataIndex; // where controlStickSpinAngles was written last
+    /* 0x11E3F */ char unk_11E3F[0x1];
+    /* 0x11E40 */ s8 controlStickSpinAngles[6]; // mm keeps 4; its frames are shorter
+    /* 0x11E46 */ char unk_11E46[0x6];
     /* 0x11E4C */ union {
         s8 actionVar1;
     } av1; // mm's av1 (EnToto_SoundCheck)

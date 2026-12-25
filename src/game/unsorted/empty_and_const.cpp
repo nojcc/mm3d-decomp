@@ -27,9 +27,6 @@ void FUN_0012264c(void) {
 void FUN_00134d74(void) {
 }
 
-void FUN_00143760(void) {
-}
-
 void FUN_0014db7c(void) {
 }
 
