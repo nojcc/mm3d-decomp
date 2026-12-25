@@ -270,7 +270,9 @@ typedef struct CommonData {
     /* 0x036C0 */ uint8_t screenScaleFlag; // mm's gSaveContext.screenScaleFlag
     /* 0x036C1 */ char unk_036C1[0x3];
     /* 0x036C4 */ float screenScale; // mm's gSaveContext.screenScale
-    /* 0x036C8 */ char unk_036C8[0xFF54];
+    /* 0x036C8 */ char unk_036C8[0xFF50];
+    /* 0x13618 */ int16_t fileNum; // mm's gSaveContext.fileNum: which save<n>.bin SaveFile_StartWrite writes
+    /* 0x1361A */ char unk_1361A[0x2];
     /* 0x1361C */ int32_t setup;       // 1 on the title screen, 0 in play
     /* 0x13620 */ int32_t sceneLayer;  // the N64 game's gSaveContext.sceneLayer
     /* 0x13624 */ int32_t respawnFlag; // n > 0: the next scene load starts from respawn[n - 1], then it is 0
@@ -294,7 +296,7 @@ typedef struct CommonData {
 
 // Writes a built file to save<n>.bin as a job; SaveFile_UpdateWrite frees the job once done.
 typedef struct SaveWriter {
-    /* 0x00 */ void* job;
+    /* 0x00 */ struct Unk639D78* job;
     /* 0x04 */ char unk_04[0x4];
     /* 0x08 */ void* buffer; // the file's 0x13618 bytes
     /* 0x0C */ char unk_0C[0x4];
@@ -302,6 +304,7 @@ typedef struct SaveWriter {
     /* 0x12 */ char unk_12[0x2];
 } SaveWriter; // size = 0x14
 
+#define SAVE_FILE_SIZE 0x13618
 #define SAVE_WRITER_IDLE 0
 #define SAVE_WRITER_WRITING 2
 

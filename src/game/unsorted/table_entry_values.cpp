@@ -13,12 +13,7 @@
  * (0x1BD5B8): looks up entry 0 of the table at +0x8 with FUN_001bd83c and returns its low byte, or 0x40 when there
  * is none. FUN_001bd6ac (0x1BD6AC): looks up entry 1 of the table at +0xC with FUN_001bd83c and returns its low
  * byte, or 0x40 when there is none. Written from the game's code. */
-#include "global.h"
-
-typedef struct Unk16A3F8 {
-    /* 0x0 */ char unk_0[0x14];
-    /* 0x14 */ u32 unk_14;
-} Unk16A3F8;
+#include "sdk/sound_archive.h"
 
 typedef struct Unk60BC04 {
     /* 0x0 */ u32 unk_0;
@@ -29,21 +24,11 @@ typedef struct Unk198C94 {
     /* 0x4 */ u32 unk_4;
 } Unk198C94;
 
-typedef struct Unk1BD5B8 {
-    /* 0x0 */ char unk_0[0x8];
-    /* 0x8 */ u32 unk_8;
-} Unk1BD5B8;
-
-typedef struct Unk1BD6AC {
-    /* 0x0 */ char unk_0[0xC];
-    /* 0xC */ u32 unk_C;
-} Unk1BD6AC;
-
 extern "C" {
 
 s32 FUN_001bd83c(u32* p, u32* out, s32 key); // 0x1BD83C
 
-s32 FUN_0016a3f8(Unk16A3F8* self) {
+s32 FUN_0016a3f8(Unk198DE0* self) {
     u32 value;
 
     if (!FUN_001bd83c(&self->unk_14, &value, 31)) {
@@ -54,7 +39,7 @@ s32 FUN_0016a3f8(Unk16A3F8* self) {
 
 s32 FUN_001bd83c(u32* p, u32* out, s32 key); // 0x1BD83C
 
-u8 FUN_00180520(Unk16A3F8* self) {
+u8 FUN_00180520(Unk198DE0* self) {
     u32 value;
 
     if (!FUN_001bd83c(&self->unk_14, &value, 1)) {
@@ -65,7 +50,7 @@ u8 FUN_00180520(Unk16A3F8* self) {
 
 s32 FUN_001bd83c(u32* p, u32* out, s32 key); // 0x1BD83C
 
-bool FUN_00180570(Unk16A3F8* self) {
+bool FUN_00180570(Unk198DE0* self) {
     u32 value;
 
     if (!FUN_001bd83c(&self->unk_14, &value, 17)) {
@@ -98,7 +83,7 @@ u8 FUN_0060bdc4(Unk60BC04* self) {
 
 s32 FUN_001bd83c(u32* p, u32* out, s32 key); // 0x1BD83C
 
-u8 FUN_001805c0(Unk16A3F8* self) {
+u8 FUN_001805c0(Unk198DE0* self) {
     u32 value;
 
     if (!FUN_001bd83c(&self->unk_14, &value, 2)) {
@@ -142,7 +127,7 @@ u8 FUN_00198d84(Unk198C94* self) {
 
 s32 FUN_001bd83c(u32* p, u32* out, s32 key); // 0x1BD83C
 
-u8 FUN_001bd5b8(Unk1BD5B8* self) {
+u8 FUN_001bd5b8(Unk1BD780* self) {
     u32 value;
 
     if (!FUN_001bd83c(&self->unk_8, &value, 0)) {
@@ -153,7 +138,7 @@ u8 FUN_001bd5b8(Unk1BD5B8* self) {
 
 s32 FUN_001bd83c(u32* p, u32* out, s32 key); // 0x1BD83C
 
-u8 FUN_001bd6ac(Unk1BD6AC* self) {
+u8 FUN_001bd6ac(Unk1BD78C* self) {
     u32 value;
 
     if (!FUN_001bd83c(&self->unk_C, &value, 1)) {

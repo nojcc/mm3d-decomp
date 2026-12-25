@@ -61,7 +61,7 @@ typedef struct MessageContext {
     /* 0x3AE */ u16 unk_3AE;
     /* 0x3B0 */ u8 unk_3B0;
     /* 0x3B1 */ char unk_3B1[0x1B];
-    /* 0x3CC */ u8 unk_3CC;                        // FUN_003b7cdc sets it when it adds a song's actor
+    /* 0x3CC */ u8 ocarinaSongEffectActive;        // mm's: set with a song's actor, cleared by Oceff_Wipe's Destroy
     /* 0x3CD */ u8 bombersNotebookEventQueueCount; // read where mm reads it (func_809C5738)
     /* 0x3CE */ u16 bombersNotebookEventQueue[10]; // mm's (a u8 array there)
     /* 0x3E2 */ s16 unk_3E2; // MM3D's: Message_BombersNotebookQueueEvent's third argument, unless -1
@@ -245,7 +245,8 @@ typedef struct MessageMgr {
 extern "C" {
 #endif
 
-MessageMgr* MessageMgr_Get(void); // 0x1C4FC8
+MessageMgr* MessageMgr_Get(void);    // 0x1C4FC8
+void FUN_00116528(MessageMgr* self); // 0x116528: not read yet; FUN_00116258 calls it when a game state ends
 // Sets the window's mode (mm's msgCtx.msgMode); MSGMODE_TEXT_CLOSING (0x43) closes it instead. 5 callers.
 void FUN_001ccdc4(MessageWindow* window, struct MessageContext* msgCtx, s32 msgMode); // 0x1CCDC4
 #define MSGMODE_TEXT_CLOSING 0x43

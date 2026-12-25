@@ -1,39 +1,25 @@
 /* armcc 5.04 b82 matched TU. */
-/* FUN_0060cef0 (0x60CEF0): copies the entry of that id, and returns whether it is there. Written from the game's
- * code. */
-#include "global.h"
-
-typedef struct Unk60CEF0Entry {
-    /* 0x00 */ u32 unk_00;
-    /* 0x04 */ u32 unk_04;
-    /* 0x08 */ u8 unk_08;
-    /* 0x09 */ u8 unk_09;
-} Unk60CEF0Entry;
-
-typedef struct Unk60CEF0 {
-    /* 0x00 */ char unk_00[0x3C];
-    /* 0x3C */ void* unk_3C;
-} Unk60CEF0;
+/* FUN_0060cef0 (0x60CEF0): copies what the entry of that id has there, and returns whether it is there. Written from
+ * the game's code. */
+#include "sdk/sound_archive.h"
 
 extern "C" {
 
-Unk60CEF0Entry* FUN_0060c6f0(void* self);
+s32 FUN_0060cef0(Unk1BD798* self, u32 id, Unk60C6F0* out) {
+    Unk198DE0Ref ref = FUN_00198de0(self->info, id);
+    Unk60C6F0* data;
 
-s32 FUN_0060cef0(Unk60CEF0* self, u32 id, Unk60CEF0Entry* out) {
-    void* block = FUN_00198de0(self->unk_3C, id);
-    Unk60CEF0Entry* entry;
-
-    if (block == NULL) {
+    if (ref.entry == NULL) {
         return 0;
     }
-    entry = FUN_0060c6f0(block);
-    if (entry == NULL) {
+    data = FUN_0060c6f0(ref.entry);
+    if (data == NULL) {
         return 0;
     }
-    out->unk_00 = entry->unk_00;
-    out->unk_04 = entry->unk_04;
-    out->unk_08 = entry->unk_08;
-    out->unk_09 = entry->unk_09;
+    out->unk_0 = data->unk_0;
+    out->unk_4 = data->unk_4;
+    out->unk_8 = data->unk_8;
+    out->unk_9 = data->unk_9;
     return 1;
 }
 }

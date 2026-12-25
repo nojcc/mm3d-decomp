@@ -12276,3 +12276,131 @@ run,address,name,outcome,words_off,reason
 31,003f1b20,Cutscene_ActorTranslate,near_miss,10,"retry (CONTRIBUTING section 6's rule for play2): play is only read through here, so play2 is only the alias. Left: s17 and s18 are swapped, and the game stores z with vstr and x and y with vstmia; not placed"
 31,003ee974,EnSyatekiOkuta_Die,near_miss,19,"retry (CONTRIBUTING section 6's rule for play2): play is only passed whole here, so the form is the one with one name, as in the file. Left: the game keeps play in r6 and the zero it stores in r7, this the reverse, and s0 and s1 are swapped; under NON_MATCHING in src/game/actors/En_Syateki_Okuta/z_en_syateki_okuta.cpp"
 31,004c0000,ObjY2shutter_Update,near_miss,34,"retry (CONTRIBUTING section 6's rule for play2): play is only passed whole here, so the form is the one with one name; the function starts at 0x4BFF54 and this row's address is inside it (172 and 788 bytes in the table, 960 together). Left: sl and fp are swapped, isStationary is tested and set in r1 in the game, r0 here, and one word is missing, which shifts the rest; not placed"
+32,001bd798,FUN_001bd798,match,0,"retry (an entry is a one-pointer struct returned by value): copies what a sound's entry leads to, for the two kinds of entry FUN_001bd508 finds; in src/sdk/sound_archive.cpp"
+32,0019926c,FUN_0019926c,match,0,retry (an entry is a one-pointer struct returned by value): copies the fields of an entry of kind 3; the block's type goes through FUN_00199118; in src/sdk/sound_archive.cpp
+32,0019944c,FUN_0019944c,match,0,retry (an entry is a one-pointer struct returned by value): copies the fields of an entry of kind 1; in src/sdk/sound_archive.cpp
+32,0060d1e8,FUN_0060d1e8,match,0,"retry (an entry is a one-pointer struct returned by value): copies the fields of an entry of kind 2, each optional one with its default; in src/sdk/sound_archive.cpp"
+32,00199118,FUN_00199118,match,0,"retry (RVCT 4.1): the block type 0x2201, 0x2202 or 0x2203 as 2, 3 or 1, else 0; the test chain is 4.1's; in src/sdk/sound_archive_info.cpp"
+32,001bd708,FUN_001bd708,match,0,"what an entry leads to when its type is 0x220D, else NULL; matches only on RVCT 4.1; in src/sdk/sound_archive_info.cpp"
+32,001bd734,FUN_001bd734,match,0,"0 or 1 for an entry of type 0x220C or 0x220D, else 2; matches only on RVCT 4.1; in src/sdk/sound_archive_info.cpp"
+32,001bd758,FUN_001bd758,match,0,"what an entry leads to when its type is 0x220C, else NULL; matches only on RVCT 4.1; in src/sdk/sound_archive_info.cpp"
+32,001d1dfc,FUN_001d1dfc,match,0,"retry (RVCT 4.1): the entry's data when its type halfword is 0x101, else NULL; the test is 4.1's sub and subs; in src/sdk/sound_typed_table.cpp"
+32,0060c27c,FUN_0060c27c,match,0,"retry (RVCT 4.1): the block's data when its type halfword is 0x101, else NULL; the test is 4.1's sub and subs; in src/sdk/sound_typed_table.cpp"
+32,001d1e18,FUN_001d1e18,match,0,"retry (one inline helper takes the type): the entry of type 0x4102 at an index, or NULL; in src/sdk/sound_typed_table.cpp"
+32,0060c298,FUN_0060c298,match,0,"retry (one inline helper takes the type): the entry of type 0x4101 at an index, or NULL; in src/sdk/sound_typed_table.cpp"
+32,00198c1c,FUN_00198c1c,match,0,"retry (one inline helper takes the type): the entry of type 0x4902 at an index, or NULL; in src/sdk/sound_typed_table.cpp"
+32,001cdc1c,FUN_001cdc1c,match,0,retry (the second record is copied as a 6-byte struct): copies the two records of a wave's channel; matches only on RVCT 4.1; in src/sdk/sound_wave_channel.cpp
+32,0060cdbc,FUN_0060cdbc,match,0,retry (the second record is copied as a 6-byte struct): copies the two records of a wave's channel; matches only on RVCT 4.1; in src/sdk/sound_wave_channel.cpp
+32,0022a010,__ARM_common_memcpy4_6,match,0,"retry (named): armcc's own copy of a 6-byte struct, __ARM_common_memcpy4_6, which comes with the struct assignments in this file; in src/sdk/sound_wave_channel.cpp"
+32,001bd4cc,FUN_001bd4cc,match,0,"moved with the archive's other functions, with their types; matches on RVCT 4.1 as well; in src/sdk/sound_archive_info.cpp"
+32,001bd508,FUN_001bd508,match,0,"moved with the archive's other functions, with their types; matches on RVCT 4.1 as well; in src/sdk/sound_archive_info.cpp"
+32,001bd534,FUN_001bd534,match,0,"moved with the archive's other functions, with their types; matches on RVCT 4.1 as well; in src/sdk/sound_archive_info.cpp"
+32,001bd780,FUN_001bd780,match,0,"moved with the archive's other functions, with their types; matches on RVCT 4.1 as well; in src/sdk/sound_archive_info.cpp"
+32,001bd78c,FUN_001bd78c,match,0,"moved with the archive's other functions, with their types; matches on RVCT 4.1 as well; in src/sdk/sound_archive_info.cpp"
+32,0060c718,FUN_0060c718,match,0,"moved with the archive's other functions, with their types; matches on RVCT 4.1 as well; in src/sdk/sound_archive_info.cpp"
+32,0060c724,FUN_0060c724,match,0,"moved with the archive's other functions, with their types; matches on RVCT 4.1 as well; in src/sdk/sound_archive_info.cpp"
+32,00198be8,FUN_00198be8,match,0,"moved with the archive's other functions, with their types; matches on RVCT 4.1 as well; in src/sdk/sound_typed_table.cpp"
+32,001d1dcc,FUN_001d1dcc,match,0,"moved with the archive's other functions, with their types; matches on RVCT 4.1 as well; in src/sdk/sound_typed_table.cpp"
+32,001d1de4,FUN_001d1de4,match,0,"moved with the archive's other functions, with their types; matches on RVCT 4.1 as well; in src/sdk/sound_typed_table.cpp"
+32,0014f778,Unk639D78_Dtor,match,0,retry (the request class is known): the base destructor waits until the request is done and frees its data if it owns it; in src/game/grezzo/class_00639d78.cpp
+32,001786b4,Unk639D78_Ctor,match,0,"retry (the request class is known): the base constructor; the result is a class-typed member, set with the others in the constructor's list; in src/game/grezzo/class_00639d78.cpp"
+32,00592e00,FUN_00592e00,match,0,moved to its class: slot 0x10 of the vtable at 0x639D78; in src/game/grezzo/class_00639d78.cpp
+32,00592e0c,FUN_00592e0c,match,0,moved to its class: slot 0x0C of the vtable at 0x639D78; in src/game/grezzo/class_00639d78.cpp
+32,0012c024,FUN_0012c024,match,0,moved to its class: the constructor of the class at vtable 0x63A094; in src/game/grezzo/class_0063a094.cpp
+32,001b3878,Unk63A240_Ctor,match,0,moved to its class: the constructor of the class at vtable 0x63A240; in src/game/grezzo/class_0063a094.cpp
+32,005a5370,FUN_005a5370,match,0,moved to its class: the constructor of the class at vtable 0x63A268; in src/game/grezzo/class_0063a094.cpp
+32,0014f774,FUN_0014f774,match,0,"retry (the request class is known): the destructor of the class at vtable 0x63A094: only the base class's, which the linker lets it fall into or branch to; in src/game/grezzo/class_0063a094.cpp"
+32,005a517c,FUN_005a517c,match,0,"the destructor of the class at vtable 0x63A240: only the base class's, which the linker lets it fall into or branch to; in src/game/grezzo/class_0063a094.cpp"
+32,005a5388,FUN_005a5388,match,0,"the destructor of the class at vtable 0x63A268: only the base class's, which the linker lets it fall into or branch to; in src/game/grezzo/class_0063a094.cpp"
+32,005a0d68,FUN_005a0d68,match,0,moved to its class: slot 0x18 of 0x63A094; in src/game/grezzo/class_0063a094.cpp
+32,005a0d6c,FUN_005a0d6c,match,0,moved to its class: slot 0x1C of 0x63A094; in src/game/grezzo/class_0063a094.cpp
+32,0060a638,FUN_0060a638,match,0,moved to its class: slot 0x08 of 0x63A094; in src/game/grezzo/class_0063a094.cpp
+32,005a4e98,FUN_005a4e98,match,0,moved to its class: slot 0x14 of 0x63A240; in src/game/grezzo/class_0063a094.cpp
+32,005a5178,FUN_005a5178,match,0,moved to its class: slot 0x1C of 0x63A240; in src/game/grezzo/class_0063a094.cpp
+32,0060a68c,FUN_0060a68c,match,0,moved to its class: slot 0x08 of 0x63A240; in src/game/grezzo/class_0063a094.cpp
+32,005a5180,FUN_005a5180,match,0,moved to its class: slot 0x14 of 0x63A268; in src/game/grezzo/class_0063a094.cpp
+32,005a5184,FUN_005a5184,match,0,moved to its class: slot 0x18 of 0x63A268; in src/game/grezzo/class_0063a094.cpp
+32,0060a694,FUN_0060a694,match,0,moved to its class: slot 0x08 of 0x63A268; in src/game/grezzo/class_0063a094.cpp
+32,00160e94,FUN_00160e94,match,0,"retry (the request class is known): waits, sleeping, until the request is done; in src/game/grezzo/file_request.cpp"
+32,00178690,FUN_00178690,match,0,retry (the request class is known): gives the request the bytes to write; the two flags are bits of one byte; in src/game/grezzo/file_request.cpp
+32,001cdb04,FUN_001cdb04,match,0,"retry (the request class is known): tells whether the request is done, under its lock; in src/game/grezzo/file_request.cpp"
+32,001de154,FUN_001de154,match,0,"retry (the request class is known): deletes a request: its destructor, then the heap; in src/game/grezzo/file_request.cpp"
+32,001f1990,FUN_001f1990,match,0,"retry (the request class is known): adds a request to the queue, trying again each time it is full: a member that calls another, both inlined; in src/game/grezzo/file_request.cpp"
+32,0024115c,FUN_0024115c,match,0,deletes a request and clears the pointer to it; in src/game/grezzo/file_request.cpp
+32,003028f8,FUN_003028f8,match,0,"retry (the request class is known): copies the path in; a path that is too long ends in abort, which never returns, so armcc branches over the call; in src/game/grezzo/file_request.cpp"
+32,0012b214,FUN_0012b214,near_miss,4,"retry (the request class is known): frees the request's data: the game tests the pointer in r0 and loads it again into r1 for the call, this loads it once; not placed: under NON_MATCHING in src/game/grezzo/file_request.cpp"
+32,0020a9dc,FUN_0020a9dc,match,0,retry (the request class is known): makes a request to read a whole file; in src/game/fileUtility.cpp
+32,0014fa40,FUN_0014fa40,match,0,makes a request to read a whole file whose path is of wide characters; in src/game/fileUtility.cpp
+32,0014fa88,FUN_0014fa88,match,0,"retry (armcc inlines the shorter function of the same file): makes a request to read a file into a buffer, its path of wide characters; in src/game/fileUtility.cpp"
+32,0012b24c,FUN_0012b24c,match,0,retry (armcc inlines the shorter function of the same file): makes a request to read a file into a buffer; in src/game/fileUtility.cpp
+32,00240de0,FUN_00240de0,match,0,retry (the request class is known): queues the three files of a model; in src/game/grezzo/class_0063c104.cpp
+32,0052f23c,FUN_0052f23c,match,0,"retry (the request class is known): reads an entry's file, waits, and returns its data: mm's Play_LoadFile with a request; in src/game/unsorted/load_file_entry.cpp"
+32,005b4e24,ScheduleData_Load,match,0,"retry (the request class is known): starts reading the schedule and, unless the caller will not wait, finds its tables; in src/game/unsorted/load_schedule_tables.cpp"
+32,0043e970,SaveFile_StartWriteSlot,match,0,"retry (the request class is known): queues the write of a save file, for a slot; the location string is z_sram.cpp's line 138; in src/game/z_sram.cpp"
+32,0018d8f4,SaveFile_StartWrite,match,0,queues the write of the save file in play (gCommonData.fileNum); the location string is z_sram.cpp's line 138; in src/game/z_sram.cpp
+32,0018abe8,SaveFile_UpdateWrite,near_miss,5,"retry (the request class is known): ends a write once its request is done and tells whether the writer is idle; tried the answer as a bool, an s32, a comparison, an else, a switch, an inlined step and one local. Left: the game branches to its last return, this makes the last mov conditional; not placed"
+32,002246a0,FUN_002246a0,near_miss,8,retry (the request class is known): swaps in an object's file for the player; an inlined member with the entry's address first is the closest. Left: the file's number and its entry are in each other's registers; not placed
+32,005a1c88,FUN_005a1c88,near_miss,4,"retry (the request class is known): starts the next page once the last one is read; tried a chained store, an inlined flip and an inlined pair. Left: the game loads the flag into r1 and keeps 142 in r0, this the other way round; not placed"
+32,0040c1c0,FUN_0040c1c0,match,0,"retry (play goes to Magic_Reset as play2): play is mm's play2 with its usual alias, and the one field is read through play; the destroy slot of the actor's profile; in src/game/actors/Oceff_Wipe/z_oceff_wipe.cpp"
+32,00439c98,FUN_00439c98,match,0,"retry (play goes to Magic_Reset as play2): play is mm's play2 with its usual alias, and the one field is read through play; the destroy slot of the actor's profile; in src/game/actors/Oceff_Wipe2/z_oceff_wipe2.cpp"
+32,00439e90,FUN_00439e90,match,0,"retry (play goes to Magic_Reset as play2): play is mm's play2 with its usual alias, and the one field is read through play; the destroy slot of the actor's profile; in src/game/actors/Oceff_Wipe4/z_oceff_wipe4.cpp"
+32,0043a02c,FUN_0043a02c,match,0,"retry (play goes to Magic_Reset as play2): play is mm's play2 with its usual alias, and the one field is read through play; the destroy slot of the actor's profile; in src/game/actors/Oceff_Wipe5/z_oceff_wipe5.cpp"
+32,0043a1a0,FUN_0043a1a0,match,0,"retry (play goes to Magic_Reset as play2): play is mm's play2 with its usual alias, and the one field is read through play; the destroy slot of the actor's profile; in src/game/actors/Oceff_Wipe6/z_oceff_wipe6.cpp"
+32,0043a314,FUN_0043a314,match,0,"retry (play goes to Magic_Reset as play2): play is mm's play2 with its usual alias, and the one field is read through play; the destroy slot of the actor's profile; in src/game/actors/Oceff_Wipe7/z_oceff_wipe7.cpp"
+32,00439d34,FUN_00439d34,match,0,"retry (play goes to Magic_Reset as play2): play is mm's play2 with its usual alias, and the one field is read through play; the destroy slot of the actor's profile; in src/game/actors/Oceff_Wipe3/z_oceff_wipe3.cpp"
+32,00468130,FUN_00468130,match,0,"moved to its actor, with the actor's fields reached through self and thisx passed to Actor_Kill; the update slot of the actor's profile; in src/game/actors/Oceff_Wipe/z_oceff_wipe.cpp"
+32,00489d3c,FUN_00489d3c,match,0,"moved to its actor, with the actor's fields reached through self and thisx passed to Actor_Kill; the update slot of the actor's profile; in src/game/actors/Oceff_Wipe2/z_oceff_wipe2.cpp"
+32,00489d8c,FUN_00489d8c,match,0,"moved to its actor, with the actor's fields reached through self and thisx passed to Actor_Kill; the update slot of the actor's profile; in src/game/actors/Oceff_Wipe3/z_oceff_wipe3.cpp"
+32,00489fa4,FUN_00489fa4,match,0,"moved to its actor, with the actor's fields reached through self and thisx passed to Actor_Kill; the update slot of the actor's profile; in src/game/actors/Oceff_Wipe4/z_oceff_wipe4.cpp"
+32,0048a20c,FUN_0048a20c,match,0,"moved to its actor, with the actor's fields reached through self and thisx passed to Actor_Kill; the update slot of the actor's profile; in src/game/actors/Oceff_Wipe5/z_oceff_wipe5.cpp"
+32,0048a424,FUN_0048a424,match,0,"moved to its actor, with the actor's fields reached through self and thisx passed to Actor_Kill; the update slot of the actor's profile; in src/game/actors/Oceff_Wipe6/z_oceff_wipe6.cpp"
+32,0048a63c,FUN_0048a63c,match,0,"moved to its actor, with the actor's fields reached through self and thisx passed to Actor_Kill; the update slot of the actor's profile; in src/game/actors/Oceff_Wipe7/z_oceff_wipe7.cpp"
+32,001c10f0,FUN_001c10f0,match,0,"sets bit 2 of a camera's flag word, which FUN_001c1104 clears; in src/game/unsorted/camera_flag_144.cpp"
+32,001c1104,FUN_001c1104,match,0,moved next to the function that sets the same bit; in src/game/unsorted/camera_flag_144.cpp
+32,00378004,FUN_00378004,match,0,retry (the index is an s32): sets one color of every material of a skeleton's model from four floats; in src/game/unsorted/set_all_material_colors.cpp
+32,00140d84,FUN_00140d84,match,0,"retry (the buffer's type is shared): ends a command list, padded to 16 bytes; FUN_00146354 gives its size; in src/game/unsorted/gpu_list_end.cpp"
+32,00146354,FUN_00146354,match,0,retry (the buffer's type is shared): the number of bytes in a command buffer; in src/game/unsorted/word_triple_store_132c2c.cpp
+32,001de070,FUN_001de070,match,0,"retry (mm's own inline): mm's func_80836A5C, whose call to func_808369F4 is inlined; in src/game/unsorted/player_stand_for_lock_on.cpp"
+32,00183490,FUN_00183490,match,0,"retry (the byte is a bool): hands on two numbers and their weight, and their quarters within 24; in src/game/unsorted/blend_two_of_24.cpp"
+32,00116258,FUN_00116258,match,0,"retry (its last call is to an empty function of one instruction): ends a game state, as mm's GameState_Destroy; in src/game/unsorted/end_game_state.cpp"
+32,001162b0,FUN_001162b0,match,0,an empty function; the only call to it is the last one of FUN_00116258; in src/game/unsorted/empty_and_const.cpp
+32,001cfcac,FUN_001cfcac,match,0,"retry (the queue's type is known): the notebook's queue of events, built on first use; in src/game/unsorted/schedule_event_queue.cpp"
+32,001bb178,FUN_001bb178,match,0,retry (the queue's type is known): whether the queue is empty; in src/game/unsorted/schedule_event_queue.cpp
+32,00112998,FUN_00112998,match,0,empties the queue; in src/game/unsorted/schedule_event_queue.cpp
+32,002ff57c,abort,skipped,,"one tail call to FUN_001622ec, which matches; 89 functions have the same shape, and no placed function with a trusted name calls it yet, so its name has no independent evidence and it is not placed"
+32,00193008,FUN_00193008,match,0,retry (the first test was the wrong way round): an effect that is on and has no index takes index 0 or 1; in src/game/unsorted/effect_index.cpp
+32,001cba7c,FUN_001cba7c,match,0,sets the output's value for an index and passes it on to the voices; in src/game/unsorted/effect_index.cpp
+32,001c1608,FUN_001c1608,match,0,takes an index for one kind of user if it is free; in src/game/unsorted/taken_index.cpp
+32,001c1628,FUN_001c1628,match,0,sets the object's value for an index and passes it on to the output; in src/game/unsorted/taken_index.cpp
+32,001cbafc,FUN_001cbafc,match,0,calls FUN_001c1628 on D_007C1704 with its two arguments; in src/game/unsorted/call_on_global_with_args.cpp
+32,0039d40c,FUN_0039d40c,near_miss,3,"retry (closest by words off): En_Kitan's destroy, with the sound manager's lock taken by an inlined member. Left: the game reads two words of a temporary that nothing uses; volatile members give that and match, but nothing else says they are volatile; not placed"
+32,001b2574,FUN_001b2574,near_miss,3,"retry (the manager's type is known): sets a byte of the sound manager through a temporary of its class. Left: the game reads two words of the temporary that nothing uses; volatile members give that and match, but nothing else says they are volatile; not placed"
+32,001329a8,FUN_001329a8,near_miss,1,"retry (closest by words off): the constructor of the class at vtable 0x63BDA0 over its base at 0x63C094; it matches with stand-ins for the types of four members, which are not known yet; not placed"
+32,0020a414,FUN_0020a414,near_miss,2,"retry (closest by words off): passes a float call's arguments on: the integer argument is kept in s16 in the game, the int-vfp gap (docs/compiler.md); not placed"
+32,005b2c44,FUN_005b2c44,near_miss,4,"retry (closest by words off): tried the queue's test inline, one call for both names and a table of the two names. Left: the two animation names' loads are in the other order; not placed"
+32,00156acc,FUN_00156acc,near_miss,2,"retry (closest by words off): Left: the two sides of a compare are swapped; a one-element array for the value on the stack gives the game's order, but nothing says it is an array; not placed"
+32,002f32e8,FUN_002f32e8,near_miss,2,"retry (closest by words off): tried the offset as a member, an array element and an inlined call. Left: the offset is loaded into another register; not placed"
+32,002268f0,FUN_002268f0,near_miss,2,"retry (closest by words off): changes the player's action and keeps the skeleton's byte at +0x5E. Left: the game reaches it from a pointer to skelAnime + 0x3C; a struct there matches, but SkelAnime has none yet; not placed"
+32,003f219c,FUN_003f219c,near_miss,4,retry (closest by words off): the grotto door's update: the action's load and the constant it is compared with are in the other order; not placed
+32,00193b54,FUN_00193b54,near_miss,7,"retry (closest by words off): the field loads are in another order, on both compilers; not placed"
+32,005a9d4c,FUN_005a9d4c,near_miss,1,"retry (closest by words off): the game's linker put a one-instruction function in place of a conditional call, which this project's build does only for unconditional ones; everything else matches; not placed"
+32,00247624,FUN_00247624,near_miss,6,retry (closest by words off): Left: the third argument is saved after the guard's address is loaded in the game; not placed
+32,003c2fbc,FUN_003c2fbc,near_miss,4,"retry (closest by words off): with the right field offset the code matches except for its first two constants, which are in the other order; not placed"
+32,00614590,FUN_00614590,near_miss,2,retry (closest by words off): Left: two registers are swapped; not placed
+32,0017d878,FUN_0017d878,near_miss,3,retry (closest by words off): Left: the allocator's vtable is loaded before its first argument in the game; not placed
+32,004acd30,FUN_004acd30,near_miss,11,"retry (closest by words off): with the static as its own, everything matches but the guard's place: En_Invadepoh's data at 0x679F58 is not placed yet, and this is not its first static; not placed"
+32,0010f5d0,FUN_0010f5d0,near_miss,2,"retry (closest by words off): Left: two arguments are set in the other order, on both compilers; not placed"
+32,001669ac,FUN_001669ac,near_miss,2,retry (closest by words off): Left: the block's address is computed at another place; best on RVCT 4.1; not placed
+32,003c1d28,FUN_003c1d28,near_miss,4,"retry (the field is an s16, read whole): the field's test now matches. Left: the game saves the registers before the first test, this after it; not placed"
+32,0044a12c,FUN_0044a12c,near_miss,4,"retry (the field is an s16, read whole): FUN_003c1d28 for limb 1, with the same difference left; not placed"
+32,0060ce64,FUN_0060ce64,near_miss,11,"looks up an entry's file and stores the file's id and size: the game keeps the first argument in r6 and copies the id from r0 to r1, this keeps it in r5 and loads the id into r1; the same on both compilers; not placed"
+32,0060ccf8,FUN_0060ccf8,near_miss,5,"copies an entry's four bytes and up to two of its values: the game adds the index to the values' address, this adds it to the offset; best on RVCT 4.1; not placed"
+32,0012ec2c,srvGetServiceHandleDirect,near_miss,4,"asks srv: for a service's handle: the game computes the name's address in r2 and moves it to r0 for the copy, this computes it in r0; best on RVCT 4.1; not placed"
+32,00132788,FUN_00132788,near_miss,2,retry (a member function may order the arguments as the game does): the view's setter as a member function gives the same code. Left: the second argument is set one instruction later in the game; not placed
+32,0017bebc,FUN_0017bebc,near_miss,2,"retry (a member function may order the arguments as the game does): with each track's reset as a member function it is 12 words off, so the plain call stays the closest. Left: the second argument is set one instruction later in the game; not placed"
+32,004727b4,FUN_004727b4,near_miss,4,"retry (closest by words off): with both speeds set in one statement it is 5 words off, so two statements stay the closest. Left: the first speed's store comes one instruction later in the game; not placed"
+32,005fbe04,FUN_005fbe04,near_miss,2,"retry (closest by words off): the row table as a function's own static, or read through an inline function, gives the same code. Left: two loads are in the other order; not placed"
+32,00610434,FUN_00610434,near_miss,3,"retry (closest by words off): with a constructor that takes the base and the offset, or an inline function for the address, it is 11 words off or more. Left: the track's offset is loaded into another register; not placed"
+32,00610510,FUN_00610510,near_miss,3,"retry (closest by words off): with the value read through an inline function, or the loop as a do-while, it is the same; three other forms are further off. Left: the track's offset is loaded into another register; not placed"
+32,00610580,FUN_00610580,near_miss,3,"retry (closest by words off): with the value read through an inline function, or the loop as a do-while, it is the same; three other forms are further off. Left: the track's offset is loaded into another register; not placed"
+32,006105f0,FUN_006105f0,near_miss,3,"retry (closest by words off): with the value read through an inline function, or the loop as a do-while, it is the same; three other forms are further off. Left: the track's offset is loaded into another register; not placed"

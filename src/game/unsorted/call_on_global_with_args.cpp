@@ -3,7 +3,8 @@
  * FUN_001d0360 on D_007C1704 with its two arguments. FUN_001cbb20 (0x1CBB20): calls FUN_001d0404 on D_007C1704 with
  * its two arguments. FUN_001938f0 (0x1938F0): calls FUN_0019347c on D_007C1704 with its three arguments.
  * FUN_001d60d0 (0x1D60D0): calls FUN_001d96d0 on D_007C2D58 with its three arguments. FUN_00105afc (0x105AFC): calls
- * FUN_00108328 on D_007B2D30 with the service name at +8 of D_0062BCA4. Written from the game's code. */
+ * FUN_00108328 on D_007B2D30 with the service name at +8 of D_0062BCA4. FUN_001cbafc (0x1CBAFC): calls FUN_001c1628
+ * on D_007C1704 with its two arguments. Written from the game's code. */
 #include "global.h"
 #include "sdk/sound.h"
 #include "unk_7b1558.h"
@@ -19,6 +20,10 @@ void FUN_0011f3ec(void* self, u32 a, u32 b); // 0x11F3EC
 
 void FUN_00111078(u32 a, u32 b) {
     FUN_0011f3ec(&D_007B1558, a, b);
+}
+
+void FUN_001cbafc(s32 i, f32 value) {
+    FUN_001c1628(&D_007C1704, i, value);
 }
 
 void FUN_001cbb0c(s32 i, Unk1D6628* effect) {

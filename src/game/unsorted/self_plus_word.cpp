@@ -38,14 +38,6 @@ char* FUN_001bd5ac(char* self) {
     return self + *(uint32_t*)(self + 12);
 }
 
-char* FUN_001bd780(char* self) {
-    return self + *(uint32_t*)(self + 16);
-}
-
-char* FUN_001bd78c(char* self) {
-    return self + *(uint32_t*)(self + 16);
-}
-
 char* FUN_001d1ff4(char* self) {
     return self + *(uint32_t*)(self + 16);
 }
@@ -68,14 +60,6 @@ char* FUN_0060c5b0(char* self) {
 
 char* FUN_0060c5bc(char* self) {
     return self + *(uint32_t*)(self + 20);
-}
-
-char* FUN_0060c718(char* self) {
-    return self + *(uint32_t*)(self + 16);
-}
-
-char* FUN_0060c724(char* self) {
-    return self + *(uint32_t*)(self + 16);
 }
 
 char* FUN_0060e9e8(char* self) {

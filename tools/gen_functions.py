@@ -747,7 +747,7 @@ def main():
     # names must sit on an entry: add any named address Ghidra did not list
     added = [a for a in sorted(named_addresses()) if a not in rows]
     for a in added:
-        rows[a] = False
+        rows[a] = bool(a & 3)  # an ARM function starts on a word, so one that does not is Thumb
     print("named entries: %d added, %d held" % (len(added), len(HELD_NAMES)))
     entries = sorted(rows)
     if entries[0] != text_lo:

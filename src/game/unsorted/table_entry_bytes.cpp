@@ -15,31 +15,16 @@
  * byte, or 0 when there is none. FUN_0060e9f4 (0x60E9F4): looks up entry 4 of the table at +0x4 with FUN_001bd83c
  * and returns its second byte, or 0 when there is none. FUN_0060eac8 (0x60EAC8): looks up entry 4 of the table at
  * +0x4 with FUN_001bd83c and returns its third byte, or 0 when there is none. Written from the game's code. */
-#include "global.h"
+#include "sdk/sound_archive.h"
 
 typedef struct Unk60BD4C {
     /* 0x0 */ u32 unk_0;
 } Unk60BD4C;
 
-typedef struct Unk60C678 {
-    /* 0x0 */ char unk_0[0x18];
-    /* 0x18 */ u32 unk_18;
-} Unk60C678;
-
 typedef struct Unk60EA5C {
     /* 0x0 */ char unk_0[0x4];
     /* 0x4 */ u32 unk_4;
 } Unk60EA5C;
-
-typedef struct Unk180544 {
-    /* 0x0 */ char unk_0[0x14];
-    /* 0x14 */ u32 unk_14;
-} Unk180544;
-
-typedef struct Unk1BD5E0 {
-    /* 0x0 */ char unk_0[0x8];
-    /* 0x8 */ u32 unk_8;
-} Unk1BD5E0;
 
 extern "C" {
 
@@ -78,7 +63,7 @@ s8 FUN_0060bd9c(Unk60BD4C* self) {
 
 s32 FUN_001bd83c(u32* p, u32* out, s32 key); // 0x1BD83C
 
-u8 FUN_0060c678(Unk60C678* self) {
+u8 FUN_0060c678(Unk60C724* self) {
     u32 value;
 
     if (!FUN_001bd83c(&self->unk_18, &value, 0)) {
@@ -122,7 +107,7 @@ u8 FUN_0060eb90(Unk60EA5C* self) {
 
 s32 FUN_001bd83c(u32* p, u32* out, s32 key); // 0x1BD83C
 
-u8 FUN_00180544(Unk180544* self) {
+u8 FUN_00180544(Unk198DE0* self) {
     u32 value;
 
     if (!FUN_001bd83c(&self->unk_14, &value, 1)) {
@@ -133,7 +118,7 @@ u8 FUN_00180544(Unk180544* self) {
 
 s32 FUN_001bd83c(u32* p, u32* out, s32 key); // 0x1BD83C
 
-u8 FUN_00180594(Unk180544* self) {
+u8 FUN_00180594(Unk198DE0* self) {
     u32 value;
 
     if (!FUN_001bd83c(&self->unk_14, &value, 2)) {
@@ -155,7 +140,7 @@ u8 FUN_00198cbc(Unk60EA5C* self) {
 
 s32 FUN_001bd83c(u32* p, u32* out, s32 key); // 0x1BD83C
 
-u8 FUN_001bd5e0(Unk1BD5E0* self) {
+u8 FUN_001bd5e0(Unk1BD780* self) {
     u32 value;
 
     if (!FUN_001bd83c(&self->unk_8, &value, 0)) {

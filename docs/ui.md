@@ -273,7 +273,8 @@ has part 1) it belongs to.
   a step in two parts is two bars, the pendant's on days 1 and 2.
 
 The state lives in `SaveData` (include/z3Dsave.h), set through `ScheduleData_Event` (0x1C0FB0:
-data, kind, operation, step), which for kind 0 runs operation 0 `ScheduleData_StepKnown`
+queue, kind, operation, step), which appends the event to the queue at 0x6B7C58
+(`ScheduleEventQueue`) and for kind 0 runs operation 0 `ScheduleData_StepKnown`
 (0x1CA5C0), 1 `ScheduleData_StepHeard` (0x1C0EA0) and 3 `ScheduleData_StepDone` (0x1CA7BC);
 `ScheduleData_StepFailed` (0x1C0CC8) and the cycle's reset (0x1C0BBC) are called directly.
 - `scheduleSteps[122]`: 0x01 known (StepKnown, which also clears 0x80), 0x80 heard of

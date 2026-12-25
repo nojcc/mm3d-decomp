@@ -1,13 +1,10 @@
 /* armcc 5.04 b82 matched TU. */
-/* FUN_0013ba44 (0x13BA44): loads the schedule's file and finds its three tables. Written from the game's code. */
+/* ScheduleData_Load (0x5B4E24): starts reading the schedule's file, and unless the caller will not wait, waits for it
+ * and finds its three tables. FUN_0013ba44 (0x13BA44): finds the tables once the file is there. Written from the game's
+ * code. */
 #include "global.h"
 #include "z3Dschedule.h"
-#include "grezzo/class_0063c104.h"
-
-typedef struct Unk13BA44File {
-    /* 0x00 */ char unk_00[0x14];
-    /* 0x14 */ u8* data;
-} Unk13BA44File;
+#include "grezzo/class_00639d78.h"
 
 typedef struct ScheduleFileHeader {
     /* 0x0 */ u8 magic[4];
@@ -17,9 +14,33 @@ typedef struct ScheduleFileHeader {
 
 extern "C" {
 
+void ScheduleData_Load(ScheduleData* self, const char* path, s32 async) {
+    self->header = NULL;
+    self->events = NULL;
+    self->steps = NULL;
+    self->people = NULL;
+
+    Unk639D78* request = FUN_0020a9dc(path);
+
+    FUN_001f1990(&D_006F8180, request);
+    if (async) {
+        self->file = request;
+    } else {
+        self->file = NULL;
+        FUN_00160e94(request);
+        Sdk_PanicIfFailed(request->GetResult());
+        self->header = (u8*)request->GetData();
+        self->events = ((ScheduleFileHeader*)self->header)->events;
+        self->steps = (ScheduleStep*)(self->events + self->header[4]);
+        self->people = (SchedulePerson*)(self->steps + self->header[5]);
+        FUN_001de154(request);
+        ScheduleData_Link(self);
+    }
+}
+
 void FUN_0013ba44(ScheduleData* self) {
     if (self->file != NULL && FUN_001cdb04(self->file)) {
-        self->header = ((Unk13BA44File*)self->file)->data;
+        self->header = (u8*)self->file->data;
         self->events = ((ScheduleFileHeader*)self->header)->events;
         self->steps = (ScheduleStep*)(self->events + self->header[4]);
         self->people = (SchedulePerson*)(self->steps + self->header[5]);

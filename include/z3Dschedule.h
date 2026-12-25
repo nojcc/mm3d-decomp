@@ -155,14 +155,31 @@ typedef struct ScheduleStepLinks {
     /* 0x04 */ uint8_t people[4];
 } ScheduleStepLinks; // size = 0x8
 typedef struct ScheduleData {
-    /* 0x00 */ void* file;
-    /* 0x04 */ uint8_t* header; // "scd", version, then the three counts
+    /* 0x00 */ struct Unk639D78* file; // the request that loads the data; NULL once it has
+    /* 0x04 */ uint8_t* header;        // "scd", version, then the three counts
     /* 0x08 */ ScheduleEvent* events;
     /* 0x0C */ ScheduleStep* steps;
     /* 0x10 */ SchedulePerson* people;
     /* 0x14 */ ScheduleStepLinks links[122]; // by step, from ScheduleData_Link
 } ScheduleData;
 extern ScheduleData gScheduleData; // 0x0072F060
+
+// The events waiting for the notebook: ScheduleData_Event appends one and 0x1B3BCC sorts them.
+typedef struct ScheduleQueuedEvent {
+    /* 0x0 */ uint8_t kind; // to unk_4: ScheduleData_Event's arguments after the queue
+    /* 0x1 */ uint8_t operation;
+    /* 0x2 */ uint16_t step;
+    /* 0x4 */ float unk_4;
+} ScheduleQueuedEvent; // size = 0x8
+typedef struct ScheduleEventQueue {
+    /* 0x00 */ ScheduleQueuedEvent events[8];
+    /* 0x40 */ int16_t last; // events' last one in use; -1 while empty
+#ifdef __cplusplus
+    ScheduleEventQueue() {
+        last = -1;
+    }
+#endif
+} ScheduleEventQueue; // size = 0x44
 #define SCHEDULE_EVENT_COUNT 64
 #define SCHEDULE_STEP_COUNT 122
 #define SCHEDULE_PERSON_COUNT 28
@@ -391,6 +408,9 @@ extern "C" {
 
 s32 Schedule_RunScript(struct PlayState* play, ScheduleScript* script, ScheduleOutput* output); // 0x3DCB88
 ScheduleData* FUN_0018efd0(void);                                                               // 0x18EFD0
+ScheduleEventQueue* FUN_001cfcac(void);       // 0x1CFCAC: returns the queue at 0x6B7C58, built on first use
+s32 FUN_001bb178(ScheduleEventQueue* queue);  // 0x1BB178: whether it is empty
+void FUN_00112998(ScheduleEventQueue* queue); // 0x112998: empties it
 
 #ifdef __cplusplus
 }

@@ -12,7 +12,8 @@ typedef void (*SoundMixFunc)(s32** channels, s32 count, void* arg);
 // The output at 0x7C92B8.
 struct Unk162EC0 {
     /* 0x00 */ u8 unk_00;
-    /* 0x01 */ char unk_01[0x13];
+    /* 0x01 */ char unk_01[0xB];
+    /* 0x0C */ f32 unk_0C[2]; // by index
     /* 0x14 */ SoundMixFunc unk_14[2];
     /* 0x1C */ void* unk_1C[2];
     /* 0x24 */ char unk_24[0xC];
@@ -31,7 +32,8 @@ struct Unk19347C {
     /* 0x00 */ u8 unk_00;
     /* 0x01 */ char unk_01[0x2];
     /* 0x03 */ u8 unk_03;
-    /* 0x04 */ char unk_04[0x10];
+    /* 0x04 */ char unk_04[0x8];
+    /* 0x0C */ f32 unk_0C[2]; // by index
     /* 0x14 */ SoundMixFunc unk_14[2];
     /* 0x1C */ void* unk_1C[2];
     /* 0x24 */ char unk_24[0x2];
@@ -41,16 +43,35 @@ struct Unk19347C {
     /* 0x44 */ OsCriticalSection lock;
 };
 
+// The object at 0x7C16F8: which index is taken, for each kind of user.
+struct Unk7C16F8 {
+    /* 0x0 */ u8 taken[6][2];
+}; // size = 0xC
+
+// An effect that takes one of the two indices.
+struct Unk193008 {
+    /* 0x00 */ char unk_00[0xC];
+    /* 0x0C */ u8 unk_0C;
+    /* 0x0D */ s8 index; // -1 while it has none
+};
+
 extern "C" {
 extern Unk162EC0 D_007C92B8;
 extern Unk19347C D_007C1704;
+extern Unk7C16F8 D_007C16F8;
 
 u32 FUN_0017adec(Unk19347C* self);                                       // 0x17ADEC: unk_03
+bool FUN_00193008(Unk193008* self, s32 index);                           // 0x193008
 void FUN_0019347c(Unk19347C* self, s32 i, SoundMixFunc func, void* arg); // 0x19347C
 void FUN_00193494(Unk19347C* self, s32 mode);                            // 0x193494
 void FUN_001b470c(void* self, s32 i, s32 on);                            // 0x1B470C
+void FUN_001b4924(void* self, s32 i, f32 value);                         // 0x1B4924
+Unk7C16F8* FUN_001c15fc(void);                                           // 0x1C15FC
+bool FUN_001c1608(Unk7C16F8* self, s32 kind, s32 index);                 // 0x1C1608
+void FUN_001c1628(Unk19347C* self, s32 i, f32 value);                    // 0x1C1628
 void FUN_001c18fc(Unk162EC0* self, s32 i, SoundMixFunc func, void* arg); // 0x1C18FC
 void FUN_001cb900(Unk19347C* self, s32 i);                               // 0x1CB900
+void FUN_001cba7c(Unk162EC0* self, s32 i, f32 value);                    // 0x1CBA7C
 void FUN_001d0344(Unk19347C* self, s32 i, s32* samples);                 // 0x1D0344
 bool FUN_001d0360(Unk19347C* self, s32 i, Unk1D6628* effect);            // 0x1D0360
 bool FUN_001d0404(Unk19347C* self, s32 i, Unk1D6780* effect);            // 0x1D0404

@@ -9,8 +9,9 @@
 extern "C" {
 #endif
 
-extern u32 D_006B09B0;  // 0x6B09B0: a service handle, closed by FUN_001cb5f4
-extern char D_007C9088; // 0x7C9088: a shared memory block, released by FUN_001cb5f4
+extern u32 D_006B09B0;           // 0x6B09B0: a service handle, closed by FUN_001cb5f4
+extern char D_007C9088;          // 0x7C9088: a shared memory block, released by FUN_001cb5f4
+extern const char* D_006A09A4[]; // 0x6A09A4: the save files' paths, save0.bin to save2.bin
 extern Color_RGBA8 gWhiteColor;
 extern Vec3f gZeroVec3f; // 0x0076F51C
 extern Vec3s gZeroVec3s; // 0x00656BA4

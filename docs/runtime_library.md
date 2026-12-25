@@ -88,9 +88,10 @@ with confidence `confirmed`, the same as Thumb seeds:
   (`0x300158`).
 - **Others:** `__aeabi_atexit` (`0x303498`, a no-op), `__ARM_fpclassify` (`0x30052C`) and `frexp` (`0x61BA80`).
 
-Still `game`: the allocator behind `0x2FF594` and `0x300238` (probably `malloc` and `free`) and `abort`, which may be
-Nintendo's retargeting of the library rather than ARM's, and scanf's number conversions (`0x3022F0`, `0x61B7C8` and
-the extended-precision helpers at `0x3004CC`), which only unconfirmed Thumb code reaches.
+Still `game`: the allocator behind `0x2FF594` and `0x300238` (probably `malloc` and `free`) and `abort` (`0x2FF57C`, one
+branch to `0x1622EC`), which may be Nintendo's retargeting of the library rather than ARM's, and scanf's number
+conversions (`0x3022F0`, `0x61B7C8` and the extended-precision helpers at `0x3004CC`), which only unconfirmed Thumb code
+reaches.
 
 ## The classification
 
@@ -103,12 +104,12 @@ stale.
 
 | Tier | Functions | Code bytes |
 |---|---|---|
-| named | 46 | 3956 |
+| named | 47 | 3956 |
 | internal | 18 | 1950 |
 | unknown | 190 | 16880 |
-| **all Thumb** | **254** | **22786** |
+| **all Thumb** | **255** | **22786** |
 
-Confirmed library (named and internal): **64 of 254** Thumb functions, 5906 of 22786 code bytes. Still unknown: **190**.
+Confirmed library (named and internal): **65 of 255** Thumb functions, 5906 of 22786 code bytes. Still unknown: **190**.
 
 ### ARM functions
 
@@ -195,6 +196,7 @@ Confirmed library (named and internal): **64 of 254** Thumb functions, 5906 of 2
 | `0x00101f94` | `fwrite` | 1 Thumb game | (ptr,size,nmemb,FILE): copies size*nmemb bytes into the stream buffer with memcpy, falls back to __flsbuf per byte, returns nmemb. |
 | `0x001026e4` | `__rw::__rw_throw_proc` | 1 data pointer | Default handler stored in the throw-proc pointer: prints Exception: %s. to stderr, or exception/unexpected/bad_alloc text by id, then aborts. |
 | `0x0010319c` | `__cxa_vec_new2` | 1 Thumb runtime | Args (count, size, padding, ctor, dtor, alloc, dealloc); allocates count*size+padding, writes ARM cookie {size, count} at -8 and runs ctor per element. |
+| `0x0010323e` | `__cxa_pure_virtual` | 77 data pointers | The pure virtual slots of the game's vtables hold its Thumb address, 0x10323F; armcc gives them this name. |
 | `0x00103248` | `__cxa_vec_new` | 1 Thumb runtime | Forwards (count, size, padding, ctor, dtor) to __cxa_vec_new2 with default allocation and the delete function. |
 | `0x002ff1d0` | `_printf_pre_padding` | 7 Thumb game, 1 Thumb runtime | Unless left-justify flag set, emits width count of '0' (zero-pad flag) or ' ' through the putc callback, counting output. |
 | `0x002ff1fc` | `_printf_post_padding` | 7 Thumb game, 1 Thumb runtime | If left-justify flag set, emits width count spaces through the putc callback, counting output. |

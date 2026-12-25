@@ -1,25 +1,11 @@
 /* armcc 5.04 b82 matched TU. */
 /* FUN_001bd62c (0x1BD62C): copies the first four values of its table, -1 for the ones it does not have. Written from
  * the game's code. */
-#include "global.h"
-
-typedef struct Unk1BD62CTable {
-    /* 0x0 */ u32 count;
-    /* 0x4 */ s32 values[4];
-} Unk1BD62CTable;
-
-typedef struct Unk1BD62C {
-    /* 0x0 */ char unk_0[0x4];
-    /* 0x4 */ u32 offset;
-
-    Unk1BD62CTable* GetTable() {
-        return (Unk1BD62CTable*)((char*)this + offset);
-    }
-} Unk1BD62C;
+#include "sdk/sound_archive.h"
 
 extern "C" {
 
-void FUN_001bd62c(Unk1BD62C* self, s32* out) {
+void FUN_001bd62c(Unk1BD78C* self, s32* out) {
     Unk1BD62CTable* table = self->GetTable();
 
     if (table->count <= 0) {

@@ -12,6 +12,9 @@ void FUN_001054e0(void) {
 void FUN_001066fc(void) {
 }
 
+void FUN_001162b0(void* gameState) {
+}
+
 void FUN_0011d6d0(void) {
 }
 
@@ -1641,12 +1644,6 @@ void FUN_005a0848(void) {
 void FUN_005a08c8(void) {
 }
 
-void FUN_005a0d68(void) {
-}
-
-void FUN_005a0d6c(void) {
-}
-
 void FUN_005a1410(ItemScreen* self) {
 }
 
@@ -1683,18 +1680,6 @@ uint32_t FUN_005a4764(char* self) {
 }
 
 void FUN_005a4800(void) {
-}
-
-void FUN_005a4e98(void) {
-}
-
-void FUN_005a5178(void) {
-}
-
-void FUN_005a5180(void) {
-}
-
-void FUN_005a5184(void) {
 }
 
 void FUN_005a6f00(void) {
@@ -2158,20 +2143,8 @@ void FUN_00609e2c(void) {
 void FUN_00609e5c(void) {
 }
 
-uint32_t FUN_0060a638(void) {
-    return 0;
-}
-
 uint32_t FUN_0060a670(void) {
     return 0;
-}
-
-uint32_t FUN_0060a68c(void) {
-    return 1;
-}
-
-uint32_t FUN_0060a694(void) {
-    return 2;
 }
 
 uint32_t FUN_0060b9ec(void) {

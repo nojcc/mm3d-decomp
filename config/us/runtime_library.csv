@@ -98,6 +98,7 @@ address,name,confidence,evidence
 00103180,,unknown,Destructor that destroys a std::string member at +16; referenced from a facet vtable.
 00103190,std::exception::exception,probable,Only stores a vtable pointer; called first by the Rogue Wave exception ctor.
 0010319c,__cxa_vec_new2,confirmed,"Args (count, size, padding, ctor, dtor, alloc, dealloc); allocates count*size+padding, writes ARM cookie {size, count} at -8 and runs ctor per element."
+0010323e,__cxa_pure_virtual,confirmed,"The pure virtual slots of the game's vtables hold its Thumb address, 0x10323F; armcc gives them this name."
 00103248,__cxa_vec_new,confirmed,"Forwards (count, size, padding, ctor, dtor) to __cxa_vec_new2 with default allocation and the delete function."
 001033a0,,unknown,Destructor that frees the data pointer at +0 of a vector-like holder; used for the locale implementation's facet array.
 001033bc,,unknown,Returns &data[i] for a word array (data at +0); identical to 0x302cd0.

@@ -120,14 +120,6 @@ void FUN_0050b0b8(char* self, uint32_t value) {
     *(uint32_t*)(self + 4) = value;
 }
 
-void FUN_00592e00(char* self) {
-    *(uint8_t*)(self + 24) = 1;
-}
-
-void FUN_00592e0c(char* self, uint32_t value) {
-    *(uint32_t*)(self + 4) = value;
-}
-
 void FUN_005a15a8(ItemScreen* self) {
     self->cursorsShown = 0;
 }

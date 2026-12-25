@@ -11,7 +11,7 @@ void FUN_003b7cdc(PlayState* play) {
 
     if (msgCtx->unk_344 <= 22 && msgCtx->unk_344 != 14 &&
         !(msgCtx->ocarinaAction >= 67 && msgCtx->ocarinaAction <= 70)) {
-        msgCtx->unk_3CC = 1;
+        msgCtx->ocarinaSongEffectActive = true;
         if (msgCtx->unk_344 == 22) {
             Actor_Spawn(&play->actorCtx, play, 165, player->actor.world.pos.x, player->actor.world.pos.y,
                         player->actor.world.pos.z, 0, 0, 0, 0, 1);

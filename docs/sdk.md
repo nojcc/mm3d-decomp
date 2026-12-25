@@ -190,7 +190,8 @@ The `fs file` commands go to the handle an open file holds (`0x60AF8C` returns i
 | `0x108C54` | `APT_PrepareToCloseApplication` | APT | `0x00220040` | sends it |
 | `0x10FDC8` | `svcCreateAddressArbiter` | system call | `svc 0x21` | only this system call |
 | `0x10FDE0` | `svcGetThreadId` | system call | `svc 0x37` | only this system call |
-| `0x10FDF8` | `svcQueryMemory` | system call | `svc 0x02` | only this system call; its row also holds a sleep function (`svc 0x0a`) at +0x30 |
+| `0x10FDF8` | `svcQueryMemory` | system call | `svc 0x02` | only this system call |
+| `0x10FE28` | `svcSleepThread` | system call | `svc 0x0a` | only this system call; the linker put it at the calls |
 | `0x113174` | `FSUSER_InitializeWithSdkVersion_WithSession` | `fs:USER` | `0x08610042` | `0x121248`, with the fs session and SDK version filled in |
 | `0x1131A0` | `FSUSER_SetPriority` | `fs:USER` | `0x08620040` | sends it |
 | `0x114A78` | `HIDUSER_GetHandles` | `hid:USER` | `0x000a0000` | sends it |
@@ -521,6 +522,9 @@ symbols have the class name (its constructor, `0x41B868`). Sizes are in instruct
 | `0x1C18FC`, `0x1D649C` | set the callback of one of two mixes, or turn it off for NULL; pass the mix's four channels of 160 samples to it |
 | `0x1D0360`, `0x1D0404`, `0x1CB900` | put an effect of the first or second kind on a mix, removing the ones there; remove both |
 | `0x1D63BC` | passes a mix's four channels to its effect |
+| `0x193008`, `0x1C1608` | give an effect index 0 or 1, if no other of its kind has it (`0x7C16F8`) |
+| `0x1BD4CC`, `0x1BD508`, `0x1BD534`, `0x198DE0`, `0x19926C`, `0x19944C`, `0x1BD798`, `0x60D1E8` | read a sound archive: find an id's entry in its block of information; copy what the entry leads to |
+| `0x1CDC1C`, `0x60CDBC` | copy the two records of a wave's channel |
 | `0x114338`, `0x1143B0` | bit 0 of byte 1, and byte 2, of configuration block `0x130000`; 0 when bit 0 of the shared page's byte at `0x1FF80014` is set |
 | `0x148A14` | waits while the byte at `0x7B2711` is set, and calls a function if that takes longer than a limit in system ticks |
 | `0x12F814`, `0x13F3C4` | answer a sleep query; clear the flag at `0x6A3E14`, and answer with 0 when asked to |
@@ -532,6 +536,10 @@ symbols have the class name (its constructor, `0x41B868`). Sizes are in instruct
 The stereo camera's five functions are the SDK's by their place: they follow the service functions (`HIDUSER_*`, `NDMU_*`,
 `srvReceiveNotification`) and end where the C++ library starts (`0x123548`), only the first and `0x1230DC` are called from
 outside, and `0x12308C` matches with RVCT 4.1 and not with 5.04.
+
+The sound archive's reader is in `src/sdk/sound_archive.cpp` and the files next to it. Its functions match with RVCT 4.1,
+and nine of them do not with 5.04: `0x199118`, `0x1BD708`, `0x1BD734`, `0x1BD758`, `0x1CDC1C`, `0x1D1DFC`, `0x60C27C`,
+`0x60CDBC` and `0x60D1E8`.
 
 The graphics library's own functions reach the GPU only through these lists. libctru has no counterpart to compare
 them with.
