@@ -25,7 +25,7 @@ Columns:
   counterpart  the found zeldaret/mm or oot3d counterpart in config/us/candidates.csv, if any
   file         that counterpart's source file
 
-The list goes stale as functions are tried: regenerate it when a run is reviewed.
+The list goes stale as functions are tried: regenerate it once new attempts are logged.
 
 Reads: orig/us/code.bin (not committed), config/us/functions.csv, config/us/matched.csv,
 config/us/match_attempts.csv, config/us/progress_categories.csv, config/us/candidates.csv,

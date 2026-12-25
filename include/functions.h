@@ -297,7 +297,7 @@ f32 Math_SinF(f32 angle);                      // 0x1F5AC8
 // with 0 where mm clears roomCtx.curRoom.segment.
 void FUN_001f5998(void* roomCtx, u8 arg1); // 0x1F5998
 f32 Math_CosF(f32 angle);                  // 0x1F5AAC
-// A copy of SubS_HasReachedPoint's shape, EnScopenuts_HasReachedPoint in mm (one of five; run-3 log).
+// A copy of SubS_HasReachedPoint's shape, EnScopenuts_HasReachedPoint in mm (one of five).
 s32 FUN_003883d4(struct Actor* actor, struct Path* path, s32 pointIndex); // 0x3883D4
 // The same code, EnSellnuts_HasReachedPoint in mm.
 s32 FUN_00388524(struct Actor* actor, struct Path* path, s32 pointIndex); // 0x388524

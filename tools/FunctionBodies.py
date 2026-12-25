@@ -9,7 +9,7 @@
 #     call a correct attribution wrong. This file is what makes the check possible.
 #  2. Settle the 6 claims that a flat size-based check flagged, by asking Ghidra's own model.
 #
-# The disputed claim set is fixed below: each was flagged by scratch/mm3d_attr/verify_rows.py.
+# The disputed claim set is fixed below: each was flagged by a check of `size` alone.
 import os
 
 prog = currentProgram

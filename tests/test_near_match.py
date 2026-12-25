@@ -77,5 +77,5 @@ def test_wrong_pairings_come_from_the_log():
     import candidates
     import near_match
 
-    # run 3 skipped 0x388134 as SubS_HasReachedPoint, a wrong pairing; the runner-up is offered instead
+    # the log skips 0x388134 as SubS_HasReachedPoint, a wrong pairing; the runner-up is offered instead
     assert near_match.plain_name("SubS_HasReachedPoint") in candidates.wrong_pairings()[0x388134]

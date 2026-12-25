@@ -29,12 +29,12 @@ ROOT = os.path.dirname(HERE)
 CAUSES = [
     (
         "wrong or unconfirmed counterpart",
-        r"counterpart|mislabel|wrong address|not on the list|a copy of|second copy"
+        r"counterpart|mislabel|wrong address|a copy of|second copy"
         r"|already (placed|matched)|not [\w ]{0,30}'s\b|candidate names|is not mm's|lookalike|look-alike|the list's"
         r"|mid-function|same shape|same-shaped|-shaped|shape of|not this function|wrong pairing|identical copy"
         r"|not [a-z]\w+_\w+:",
     ),
-    ("matches only with a form the rules exclude", r"steer|alias|fake|rules? excludes?|ruled|judge whether"),
+    ("matches only with a form the rules exclude", r"steer|alias|fake|rules? excludes?|ruled"),
     ("Vec3f passed or returned by value", r"vec3f.{0,20}(return|by value|passed)|by.value|hidden return"),
     (
         "earlier unit data or COMDAT not placed",
@@ -84,9 +84,9 @@ CAUSES = [
     ("condition or compare form", r"compare|range check|cmp|branch|condition|tst|test"),
     ("permuter found no natural form", r"permuter"),
     (
-        "too large or out of time",
-        r"too large|over \d ?kb|\d+ ?b, not|\d+ bytes,|budget|out of time|not retried"
-        r"|time.?box|not attempted|not tried|not reattempted|run stopped|no c written",
+        "too large or not attempted",
+        r"too large|over \d ?kb|\d+ ?b, not|\d+ bytes,|not retried"
+        r"|not attempted|not tried|not reattempted|no c written",
     ),
     ("unidentified MM3D function or field", r"unidentified|unknown|not identified|unnamed|no name"),
 ]

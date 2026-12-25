@@ -29,7 +29,7 @@ emit `00 00 00`s — they're copying from the still-zero dictionary region.
   via that call graph.
 - **Body-heuristic LZ77 scan** over all 13598 functions — top candidates were 3DS texture
   format converters and CMB attribute unpackers (byte-oriented loops matching the LDRB+STRB
-  fingerprint but no LZ77 semantics). Kept CSV at `scratch/mm3d-decomp/build/mm3d_lz77_bodyheur.csv`.
+  fingerprint but no LZ77 semantics).
 
 The static-reversing route was viable but slow; the Scarlet lookup made it moot.
 

@@ -155,6 +155,7 @@ directly. They are now `UiAnimPlayer_Play`, `UiAnimPlayer_SetFrame` and `UiAnimP
 ## Using m2c as a reading aid
 
 The 3DS armcc fork of m2c (`-t ctr`, github.com/ShiromiyaG/m2c, branch `armcc`) drafts readable C from a
-function's disassembly. In a trial outside the repo, on AnimPlayer and eight matched controls, its types, float handling and calling convention were right when it was
-given the callees' prototypes. Without them it dropped arguments that a function only passes through. Use its
-output to read a function, then write the C++ by hand under the rules. Never paste it in.
+function's disassembly. On AnimPlayer and eight matched functions, its types, float handling and calling
+convention were right when it was given the callees' prototypes. Without them it dropped arguments that a
+function only passes through. Use its output to read a function, then write the C++ by hand under the rules.
+Never paste it in.

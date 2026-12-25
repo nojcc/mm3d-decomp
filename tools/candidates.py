@@ -59,14 +59,14 @@ it is at least WEAK_RATIO with two more agreeing calls, constants or the file. T
 a find that is neither exact nor by name: fewer than half the immediates agreeing below a ratio
 of IMM_RATIO with at most one agreeing call; a counterpart already placed elsewhere below
 PLACED_RATIO; and another unmatched game function fitting the same counterpart better (a counterpart
-is one function; `fits`). Over every run's attempts before the first two were added, they undid 15 of
+is one function; `fits`). Over the attempts logged before the first two were added, they undid 15 of
 the 38 pairings a skip later called mislabeled (another function, or another copy) and 7 of the 278
-that matched. Over runs 1 to 14, the third undid 22 of the 66 wrong pairings the first two let
+that matched. Over those logged before the third, it undid 22 of the 66 wrong pairings the first two let
 through, and 15 of the 1,090 pairings that matched, scored as they stood before the match. The shape alone (immediates and offsets masked) says little about a short
 function; two agreeing calls say more than its constants, which MM3D changes (its frame counts). The list is
 ranked: blocked rows last; above them, rows already tried (a near miss, then a skip, gate or block as the
 function's last logged outcome) below every untried row; then found first, exact before the rest, then by expected
-bytes per attempt, the function's size times its size band's match rate (band_rates: every run's attempts in
+bytes per attempt, the function's size times its size band's match rate (band_rates: every attempt in
 config/us/match_attempts.csv, each function by its last outcome, recomputed at every rank), then by ratio. The
 `attempt` column gives the last logged outcome (run, outcome, words off). Nothing from the game goes in
 the CSV: addresses, sizes, names and scores only.

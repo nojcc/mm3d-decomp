@@ -56,7 +56,7 @@ void ObjDanpeilift_Init(Actor* thisx, PlayState* play) {
 #ifdef NON_MATCHING
 // 42 words off: the game loads 0.1f/2.0f before 0.03f for the slow-down target, adds the scaled velocity with
 // vldmia/vstmia on the whole position (compiler: struct-vfp), and swaps the registers of the teleport compare.
-// isTeleporting is computed before the curPoint step (in mm's order: 93 off), as run 8 found for ObjRaillift_Move.
+// isTeleporting is computed before the curPoint step (in mm's order: 93 off), as the game does in ObjRaillift_Move.
 void ObjDanpeilift_Move(ObjDanpeilift* self, PlayState* play) {
     Actor* thisx = &self->dyna.actor;
     Vec3f nextPoint;

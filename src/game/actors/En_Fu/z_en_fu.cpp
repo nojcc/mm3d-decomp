@@ -597,7 +597,7 @@ static void func_809632D0(EnFu* self) {
     self->actor.flags |= ACTOR_FLAG_ATTENTION_ENABLED;
 }
 
-// Context: places D_80964B00. 123 words off when last compared (run 10): the game holds &timerCurTimes[MINIGAME_2] in
+// Context: places D_80964B00. 123 words off when last compared: the game holds &timerCurTimes[MINIGAME_2] in
 // r9 across the function where armcc addresses it from the save context's base, so registers differ throughout.
 // MM3D's edits: after the 0x288B textbox it changes to animation 9 and sets unk_2D9; func_80961E88 also kills the
 // ITEMACTION actors with id 15; the end textbox is 0x2888 while the timer is above zero (mm: 0x2885 at zero).

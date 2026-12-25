@@ -239,7 +239,7 @@ Confirmed library (named and internal): **64 of 254** Thumb functions, 5906 of 2
 |---|---|---|---|
 | `0x00100144` | 38 | 1 ARM game | `_printf_charcount`: %n: stores the count of characters written so far through the argument pointer; reached through an ARM veneer. |
 | `0x001001a8` | 88 | 3 Thumb game | `_printf_longlong_hex`: Hex printf conversion of a 64-bit value using digit table "0123456789ABCDEF@0X", 0x/0X prefix for #, then the int-common routine; holds hex int/ll/%p entries |
-| `0x00100200` | 28 | 1 ARM game, 3 data pointers | printf hex conversion of an int (agent reading; exact RVCT name not pinned). |
+| `0x00100200` | 28 | 1 ARM game, 3 data pointers | printf hex conversion of an int (from reading the code; exact RVCT name not pinned). |
 | `0x0010021c` | 10 | 1 ARM game | printf hex conversion of a long long, sharing the hex digit loop. |
 | `0x00100226` | 26 | 1 ARM game | printf hex conversion of a pointer; reached through an ARM veneer. |
 | `0x00100260` | 68 | 1 ARM game, 1 Thumb game | `__ARM_exceptions_buffer_init`: Allocates a 0x88-byte emergency exception buffer with an in-use byte; adjacent entries allocate (size <= 128, returns buf+8) and free it |
@@ -314,8 +314,8 @@ Confirmed library (named and internal): **64 of 254** Thumb functions, 5906 of 2
 | `0x00102d9c` | 8 | 1 data pointer |  |
 | `0x00102da4` | 8 | 1 data pointer |  |
 | `0x00102dac` | 8 | 1 data pointer |  |
-| `0x00102db4` | 784 | 4 ARM game | ios_base::Init constructor (agent reading). |
-| `0x001030c4` | 176 | 4 ARM game | ios_base::Init destructor (agent reading). |
+| `0x00102db4` | 784 | 4 ARM game | ios_base::Init constructor (from reading the code). |
+| `0x001030c4` | 176 | 4 ARM game | ios_base::Init destructor (from reading the code). |
 | `0x00103174` | 12 | 1 data pointer |  |
 | `0x00103180` | 16 | 1 Thumb game, 1 data pointer | Destructor that destroys a std::string member at +16; referenced from a facet vtable. |
 | `0x001032bc` | 72 | 1 ARM game, 1 Thumb game |  |

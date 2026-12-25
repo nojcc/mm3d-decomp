@@ -302,7 +302,7 @@ slot 2. So the vector is a by-value argument on the stack, behind three core-reg
 | `Vec3f` held in s0-s2, passed to a variadic function | the stack | `vstmia` from s0-s2 |
 
 None gives the game's `vldmia` from the incoming stack area. About 12 functions in that hierarchy wait
-on this (run 19's attempts log, `compiler: Vec3f by value`).
+on this (`compiler: Vec3f by value` in `config/us/match_attempts.csv`).
 
 ## Function-local statics
 

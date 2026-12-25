@@ -5,7 +5,7 @@
 
 ADDR defaults to SYMBOL's row in symbols/functions.csv and SIZE to the code size in config/us/functions.csv.
 
-The method of God Hand's .review/variant.sh, for ARM: both sides become lists of 32-bit words, aligned with
+God Hand's word count, for ARM: both sides become lists of 32-bit words, aligned with
 difflib.SequenceMatcher; each block that is not equal counts its longer side. Relocated words are reduced to
 their opcode on both sides, at the compiled side's relocation offsets: a call or jump to "bl"/"b" (with its
 condition), a data word to "word". A branch whose target leaves the function is reduced the same way on the

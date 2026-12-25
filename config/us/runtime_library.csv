@@ -8,7 +8,7 @@ address,name,confidence,evidence
 0010016a,mbsinit,confirmed,Returns 1 if the state pointer is NULL or the state word is zero; shares its 9 ARM callers with mbrtowc and mbrlen
 0010017c,mbrlen,confirmed,"(s, n, ps): calls mbrtowc(NULL, s, n, ps or the internal state); the internal-state fetch is a weak call stubbed to NOPs"
 001001a8,_printf_longlong_hex,probable,"Hex printf conversion of a 64-bit value using digit table ""0123456789ABCDEF@0X"", 0x/0X prefix for #, then the int-common routine; holds hex int/ll/%p entries"
-00100200,,probable,printf hex conversion of an int (agent reading; exact RVCT name not pinned).
+00100200,,probable,printf hex conversion of an int (from reading the code; exact RVCT name not pinned).
 0010021c,,probable,"printf hex conversion of a long long, sharing the hex digit loop."
 00100226,,probable,printf hex conversion of a pointer; reached through an ARM veneer.
 00100240,strcat,confirmed,Finds the NUL at the end of dst then copies src byte by byte including its NUL; returns dst
@@ -93,8 +93,8 @@ address,name,confidence,evidence
 00102b90,,unknown,"Rogue Wave exception what() formatter: catalog text or __rw_errors[id] (23 strings), formatted with args and appended to the existing what."
 00102c18,__rw::__rw_exception::__rw_exception,probable,"Runs the std::exception ctor, then sets a vtable whose what() returns the +4 string and clears that string pointer."
 00102c48,,unknown,Default ctor of the 8-byte catalog-table element: catd = -1 plus a copy of locale::classic(); used when the table grows.
-00102db4,,probable,ios_base::Init constructor (agent reading).
-001030c4,,probable,ios_base::Init destructor (agent reading).
+00102db4,,probable,ios_base::Init constructor (from reading the code).
+001030c4,,probable,ios_base::Init destructor (from reading the code).
 00103180,,unknown,Destructor that destroys a std::string member at +16; referenced from a facet vtable.
 00103190,std::exception::exception,probable,Only stores a vtable pointer; called first by the Rogue Wave exception ctor.
 0010319c,__cxa_vec_new2,confirmed,"Args (count, size, padding, ctor, dtor, alloc, dealloc); allocates count*size+padding, writes ARM cookie {size, count} at -8 and runs ctor per element."
