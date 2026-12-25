@@ -36,6 +36,7 @@ vaddr,name,unit
 00624440,sTalkAngles,src/game/actors/En_Daiku/z_en_daiku
 00624480,D_00624480,
 006244b0,D_006244B0,
+006245f0,.constdata,src/game/actors/En_Elf/z_en_elf
 006246ec,D_006246EC,
 00624800,sEnFuKagoModelIndices,
 00624ad4,.constdata,src/game/actors/En_Horse/z_en_horse
@@ -537,6 +538,12 @@ vaddr,name,unit
 00674f2c,sCutsceneFocusTargetTable,src/game/actors/En_Dt/z_en_dt
 00674f8c,sStringIdCsIndexTable,src/game/actors/En_Dt/z_en_dt
 006752b0,sEnEgolAnims,
+00675578,sInitChain,src/game/actors/En_Elf/z_en_elf
+0067557c,_ZGVsSparkleAccel,src/game/actors/En_Elf/z_en_elf
+00675580,_ZGVsSparkleVelocity,src/game/actors/En_Elf/z_en_elf
+00675584,sInnerColors,src/game/actors/En_Elf/z_en_elf
+006755b4,sOuterColors,src/game/actors/En_Elf/z_en_elf
+006755e4,sColorFlags,src/game/actors/En_Elf/z_en_elf
 00675638,sEnElfbubCylinderInit,
 0067573c,sEnEncount1ActorIds,
 00675744,sEnEncount1ActorParams,
@@ -1230,6 +1237,7 @@ vaddr,name,unit
 00775354,D_00775354,
 007881d8,D_007881D8,
 00788800,D_00788800,
+007891d8,D_007891D8,
 0078a8a4,D_0078A8A4,
 0078aa58,sCueTypeList,
 0078aab4,sVelocity,src/game/actors/Door_Warp1/z_door_warp1
@@ -1252,6 +1260,8 @@ vaddr,name,unit
 00799d88,D_80AC45A4,src/game/actors/En_Bigokuta/z_en_bigokuta
 00799d94,D_80A2977C,src/game/actors/En_Bigpamet/z_en_bigpamet
 00799ddc,sColliderBasePos,src/game/actors/En_Bjt/z_en_bjt
+0079a1f4,sSparkleVelocity,src/game/actors/En_Elf/z_en_elf
+0079a200,sSparkleAccel,src/game/actors/En_Elf/z_en_elf
 0079a23c,debrisEffects,
 0079a63c,D_80964C28,src/game/actors/En_Fu/z_en_fu
 0079a648,D_80964C34,src/game/actors/En_Fu/z_en_fu

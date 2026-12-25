@@ -43,9 +43,9 @@ typedef struct SaveData {
     /* 0x0008 */ int32_t timeSpeedOffset; // added to R_TIME_SPEED (Environment_GetTimeSpeed)
     /* 0x000C */ int32_t day;
     /* 0x0010 */ int32_t totalDay;
-    /* 0x0014 */ int32_t cutsceneIndex; // mm's gSaveContext.save.cutsceneIndex; 0xFFF0 and up run a script
-    /* 0x0018 */ uint16_t time;         // 0x4000 is 6:00, 0xC000 is 18:00
-    /* 0x001A */ char unk_001A[0x2];
+    /* 0x0014 */ int32_t cutsceneIndex;    // mm's gSaveContext.save.cutsceneIndex; 0xFFF0 and up run a script
+    /* 0x0018 */ uint16_t time;            // 0x4000 is 6:00, 0xC000 is 18:00
+    /* 0x001A */ uint16_t jinxTimer;       // mm's gSaveContext.jinxTimer (EnElf_Init)
     /* 0x001C */ int16_t rupeeAccumulator; // mm's gSaveContext.rupeeAccumulator (Rupees_ChangeBy)
     /* 0x001E */ uint8_t playerForm;       // PLAYER_FORM_*
     /* 0x001F */ char unk_001F[0x2];
@@ -60,7 +60,8 @@ typedef struct SaveData {
     /* 0x0136 */ uint8_t magicLevel; // mm's playerData.magicLevel (Item_DropCollectible)
     /* 0x0137 */ int8_t magic;       // 0x30 fills the single meter (s8 as in mm: Magic_Add loads it signed)
     /* 0x0138 */ int16_t rupees;
-    /* 0x013A */ char unk_013A[0x4];
+    /* 0x013A */ char unk_013A[0x2];
+    /* 0x013C */ uint16_t tatlTimer;          // mm's saveInfo.playerData.tatlTimer (EnElf_Init)
     /* 0x013E */ uint8_t magicAcquired;       // the meter is drawn
     /* 0x013F */ uint8_t doubleMagicAcquired; // the meter is twice as long
     /* 0x0140 */ uint8_t doubleDefense;       // mm's saveInfo.playerData.doubleDefense (FUN_0021e314)

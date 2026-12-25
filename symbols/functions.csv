@@ -3473,6 +3473,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0031ed88,EnDns_Init,,,
 0031efc4,FUN_0031efc4,,,
 0031f00c,EnDrs_Init,,,
+0031f130,EnElf_Init,,,
 003209a0,func_80ACF9A8,,,
 00320a30,func_80ACE718,,,
 00320b38,func_80ACE4C8,,,
@@ -3601,6 +3602,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 003335a0,EnAni_DefaultBlink,,,
 003335f0,FUN_003335f0,,func_80BE0D38,"byte match with this counterpart; ambiguous: 64 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 003335f4,Inventory_HasEmptyBottle,,,
+003337f8,FUN_003337f8,,func_8088CC48,"called by EnElf_Init (0x31F130) for the types that call it in mm"
 00333954,Camera_GetFloorYLayer,,,
 00333bdc,SubS_FillCutscenesList,,,
 00333c4c,FUN_00333c4c,,,
@@ -4719,6 +4721,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 003f9010,EnDodongo_Destroy,,,
 003f9318,FUN_003f9318,,,
 003f931c,FUN_003f931c,,,
+003f9320,func_8088F5F4,,,
 003f9484,EnFall_OpenMouthMoon_Draw,,,
 003f9528,EnFall2_Draw,,,
 003f9f2c,func_80B289DC,,,
@@ -5774,6 +5777,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0049bfb4,FUN_0049bfb4,,,
 0049c7e4,FUN_0049c7e4,,,
 0049c7e8,FUN_0049c7e8,,,
+0049c7ec,FUN_0049c7ec,,func_8088C51C,"called by EnElf_Init (0x31F130) where mm calls it, with mm's arguments 0 and 6"
 0049cabc,FUN_0049cabc,,,
 0049cb88,FUN_0049cb88,,,
 0049cba8,FUN_0049cba8,,,

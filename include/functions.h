@@ -279,6 +279,9 @@ void Actor_SpawnIceEffects(struct PlayState* play, struct Actor* actor, Vec3f bo
                            s32 effectsPerBodyPart, f32 scale, f32 scaleRange); // 0x3F0720
 void EffectSsKirakira_SpawnDispersed(struct PlayState* play, Vec3f* pos, Vec3f* velocity, Vec3f* accel,
                                      Color_RGBA8* primColor, Color_RGBA8* envColor, s16 scale, s32 life); // 0x22C90C
+void FUN_00509054(struct PlayState* play, Vec3f* pos, Vec3f* velocity, Vec3f* accel, Color_RGB8* color, s16 scale,
+                  s32 life); // 0x509054: the fairies' sparkle
+void FUN_004f9854(void* arg0, struct PlayState* play, void* arg2, void* arg3, void* arg4, s32 arg5); // 0x4F9854
 void EffectSsKirakira_SpawnSmall(struct PlayState* play, Vec3f* pos, Vec3f* velocity, Vec3f* accel,
                                  Color_RGBA8* primColor, Color_RGBA8* envColor);                           // 0x23FE9C
 void EffectSsKirakira_SpawnSmallYellow(struct PlayState* play, Vec3f* pos, Vec3f* velocity, Vec3f* accel); // 0x4E9C04
@@ -1578,7 +1581,7 @@ void FUN_001d2ec8(void* a, void* b, void* c, int d); // 0x1D2EC8
 void FUN_001dd828(void);                                                    // 0x1DD828
 void FUN_001fc924(void);                                                    // 0x1FC924
 void FUN_00203500(void);                                                    // 0x203500
-void FUN_0012a3b4(void* model, s16 value);                                  // 0x12A3B4
+void FUN_0012a3b4(struct Model* model, s16 value);                          // 0x12A3B4
 s32 FUN_002bdf58(void* a, void* b, void* c);                                // 0x2BDF58
 void FUN_002f6dcc(void* self, s32 index);                                   // 0x2F6DCC
 void FUN_0056d4a4(struct Unk30BC30* self, struct PlayState* play);          // 0x56D4A4

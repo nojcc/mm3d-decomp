@@ -9,7 +9,7 @@ typedef struct Unk26E4A4 {
     /* 0x17C */ char unk_17C[0x80];
     /* 0x1FC */ s16 unk_1FC;
     /* 0x1FE */ char unk_1FE[0xE];
-    /* 0x20C */ void* model;
+    /* 0x20C */ Model* model;
 } Unk26E4A4;
 
 extern "C" {

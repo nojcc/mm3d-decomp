@@ -8,7 +8,7 @@ typedef struct Unk2499D8 {
     /* 0x1F8 */ char unk_1F8[0x4];
     /* 0x1FC */ s16 unk_1FC;
     /* 0x1FE */ char unk_1FE[0xE];
-    /* 0x20C */ void* model;
+    /* 0x20C */ Model* model;
 } Unk2499D8;
 
 extern "C" {
