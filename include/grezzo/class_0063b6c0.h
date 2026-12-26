@@ -27,6 +27,7 @@ struct Unk63B5E0 : Unk63B520 {
 struct Unk63B6C0FreeList {
     void* Pop();            // 0x1D0FAC: the first block, unlinked (NULL when empty)
     void Push(void* block); // 0x1CCDA4: links the block in first
+    s32 GetCount() const;   // 0x60EC74: how many blocks it has
 
     void Free(Unk63B5E0* obj) {
         if (obj != NULL) {
@@ -39,8 +40,9 @@ struct Unk63B6C0FreeList {
 };
 
 struct Unk63B6C0 {
-    Unk63B5E0* Create(Unk5D7AC8Listener* listener); // [0] 0x5DA574
-    void Destroy(Unk63B5E0* obj);                   // [1] 0x5DA5AC
+    Unk63B5E0* Create(Unk1B5E04* voice); // [0] 0x5DA574
+    void Destroy(Unk63B5E0* obj);        // [1] 0x5DA5AC
+    s32 GetFreeCount() const;            // [2] 0x60EC6C
 
     /* 0x00 */ void* vtable;
     /* 0x04 */ s32 unk_04;

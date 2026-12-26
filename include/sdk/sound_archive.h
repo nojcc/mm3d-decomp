@@ -47,16 +47,29 @@ struct Unk1BD4CCEntry {
 };
 
 struct Unk1BD4CCTable {
+    const void* Get(u32 index) const {
+        if (index >= count) {
+            return NULL;
+        }
+        return (const u8*)this + entries[index].offset;
+    }
+
     /* 0x0 */ u32 count;
     /* 0x4 */ Unk1BD4CCEntry entries[1];
 };
 
 struct Unk1BD4CC {
+    const Unk1BD4CCTable* GetTable6() const {
+        return (const Unk1BD4CCTable*)((const u8*)this + table6Offset);
+    }
+
     /* 0x00 */ char unk_00[0xC];
     /* 0x0C */ u32 table0Offset;
     /* 0x10 */ char unk_10[0x4];
     /* 0x14 */ u32 tableOffset;
-    /* 0x18 */ char unk_18[0x1C];
+    /* 0x18 */ char unk_18[0xC];
+    /* 0x24 */ u32 table6Offset;
+    /* 0x28 */ char unk_28[0xC];
     /* 0x34 */ u32 table2Offset;
 };
 
@@ -64,7 +77,8 @@ struct Unk1BD4CC {
 struct Unk1BD798 {
     /* 0x00 */ char unk_00[0x8];
     /* 0x08 */ u32 version; // FUN_0060d1e8 compares it with 0x2030100
-    /* 0x0C */ char unk_0C[0x30];
+    /* 0x0C */ char unk_0C[0x2C];
+    /* 0x38 */ struct Unk60C60C* names;
     /* 0x3C */ Unk1BD4CC* info;
 };
 
@@ -177,6 +191,23 @@ struct Unk1D1DE4Ref {
     /* 0x0 */ Unk1D1DE4Data* data;
 };
 
+// A sound's wave: whether it loops back, and two values. What entry FUN_0060c724 or FUN_0060c718 leads to gives them.
+struct Unk60D1E8Out {
+    /* 0x0 */ bool unk_0;
+    /* 0x4 */ u32 unk_4;
+    /* 0x8 */ u32 unk_8;
+};
+
+// What FUN_0060ccf8 gives for one of a wave information's channels.
+struct Unk60CCF8Out {
+    /* 0x0 */ u8 unk_0;
+    /* 0x1 */ u8 unk_1;
+    /* 0x2 */ u8 unk_2;
+    /* 0x3 */ u8 unk_3;
+    /* 0x4 */ u8 count;
+    /* 0x5 */ u8 channels[2];
+};
+
 // A wave's reader: its two blocks.
 struct Unk1CDC1C {
     /* 0x0 */ void* unk_0;
@@ -184,37 +215,50 @@ struct Unk1CDC1C {
 };
 
 extern "C" {
-void* FUN_001bd4cc(Unk1BD4CC* self, u32 id);           // 0x1BD4CC: the entry of an id of kind 3
-void* FUN_001bd534(Unk1BD4CC* self, u32 id);           // 0x1BD534: the entry of an id of kind 2
-Unk1BD508Ref FUN_001bd508(Unk1BD4CC* self, u32 id);    // 0x1BD508: the entry of an id, whatever its kind
-s32 FUN_001bd734(Unk1BD508Ref ref);                    // 0x1BD734: 0 or 1 for the entry's kind, else 2
-void* FUN_001bd708(Unk1BD508Ref ref);                  // 0x1BD708: the data of kind 1
-Unk1BD758* FUN_001bd758(Unk1BD508Ref ref);             // 0x1BD758: the data of kind 0
-s32 FUN_00199118(Unk198DE0Ref ref);                    // 0x199118: 1 to 3 for the entry's kind, else 0
-Unk60C6F0* FUN_0060c6f0(Unk198DE0* self);              // 0x60C6F0
-Unk1BD78C* FUN_001bd78c(Unk198DE0Ref ref);             // 0x1BD78C: the data of kind 1
-Unk60C724* FUN_0060c724(Unk198DE0Ref ref);             // 0x60C724: the data of kind 2, up to version 0x2030100
-void* FUN_0060c718(Unk198DE0Ref ref);                  // 0x60C718: the data of kind 2, from then on
-Unk1BD780* FUN_001bd780(Unk198DE0Ref ref);             // 0x1BD780: the data of kind 3
-u8 FUN_001bd5b8(Unk1BD780* self);                      // 0x1BD5B8
-u8 FUN_001bd5e0(Unk1BD780* self);                      // 0x1BD5E0
-void FUN_001bd62c(Unk1BD78C* self, s32* out);          // 0x1BD62C: the four values, -1 for the missing ones
-u32 FUN_001bd68c(Unk1BD78C* self);                     // 0x1BD68C
-u8 FUN_001bd6ac(Unk1BD78C* self);                      // 0x1BD6AC
-bool FUN_001bd6d4(Unk1BD78C* self);                    // 0x1BD6D4
-u32 FUN_0060c638(Unk60C724* self);                     // 0x60C638
-u32 FUN_0060c658(Unk60C724* self);                     // 0x60C658
-bool FUN_0060c6bc(Unk60C724* self);                    // 0x60C6BC
-struct Unk60C5E4* FUN_0060c5e4(void* p);               // 0x60C5E4
-void* FUN_00198be8(Unk198BE8* self, u32 index);        // 0x198BE8: the entry of type 0x4900
-void* FUN_00198c1c(Unk198BE8* self, u32 index);        // 0x198C1C: the entry of type 0x4902
-void* FUN_0060c298(Unk1D1E18* table, u32 index);       // 0x60C298: the entry of type 0x4101
-Unk1D1DCC* FUN_001d1e18(Unk1D1E18* table, u32 index);  // 0x1D1E18: the entry of type 0x4102
-Unk1D1DCCRef FUN_001d1dcc(Unk1D1DCC* self);            // 0x1D1DCC: the data of type 0x300
-Unk1D1DE4Ref FUN_001d1de4(Unk1D1DCC* self);            // 0x1D1DE4: the data of type 0x4100
-Unk1D1E18* FUN_001d1dfc(void* p);                      // 0x1D1DFC: the table of type 0x101 that p's +0x10 gives
-Unk1D1E18* FUN_0060c27c(void* p);                      // 0x60C27C: the same at +0x8
-s32 FUN_0060ccc8(Unk1CDC1C* self, Unk1D1DE4Data* out); // 0x60CCC8: copies the data of type 0x4100
+void* FUN_001bd4cc(Unk1BD4CC* self, u32 id);                 // 0x1BD4CC: the entry of an id of kind 3
+void* FUN_001bd534(Unk1BD4CC* self, u32 id);                 // 0x1BD534: the entry of an id of kind 2
+Unk1BD508Ref FUN_001bd508(Unk1BD4CC* self, u32 id);          // 0x1BD508: the entry of an id, whatever its kind
+s32 FUN_001bd734(Unk1BD508Ref ref);                          // 0x1BD734: 0 or 1 for the entry's kind, else 2
+void* FUN_001bd708(Unk1BD508Ref ref);                        // 0x1BD708: the data of kind 1
+Unk1BD758* FUN_001bd758(Unk1BD508Ref ref);                   // 0x1BD758: the data of kind 0
+s32 FUN_00199118(Unk198DE0Ref ref);                          // 0x199118: 1 to 3 for the entry's kind, else 0
+Unk60C6F0* FUN_0060c6f0(Unk198DE0* self);                    // 0x60C6F0
+Unk1BD78C* FUN_001bd78c(Unk198DE0Ref ref);                   // 0x1BD78C: the data of kind 1
+Unk60C724* FUN_0060c724(Unk198DE0Ref ref);                   // 0x60C724: the data of kind 2, up to version 0x2030100
+void* FUN_0060c718(Unk198DE0Ref ref);                        // 0x60C718: the data of kind 2, from then on
+Unk1BD780* FUN_001bd780(Unk198DE0Ref ref);                   // 0x1BD780: the data of kind 3
+u8 FUN_001bd5b8(Unk1BD780* self);                            // 0x1BD5B8
+u8 FUN_001bd5e0(Unk1BD780* self);                            // 0x1BD5E0
+void FUN_001bd62c(Unk1BD78C* self, s32* out);                // 0x1BD62C: the four values, -1 for the missing ones
+u32 FUN_001bd68c(Unk1BD78C* self);                           // 0x1BD68C
+u8 FUN_001bd6ac(Unk1BD78C* self);                            // 0x1BD6AC
+bool FUN_001bd6d4(Unk1BD78C* self);                          // 0x1BD6D4
+u32 FUN_0060c638(Unk60C724* self);                           // 0x60C638
+u32 FUN_0060c658(Unk60C724* self);                           // 0x60C658
+bool FUN_0060c6bc(Unk60C724* self);                          // 0x60C6BC
+struct Unk60C5E4* FUN_0060c5e4(void* p);                     // 0x60C5E4
+void* FUN_00198be8(Unk198BE8* self, u32 index);              // 0x198BE8: the entry of type 0x4900
+void* FUN_00198c1c(Unk198BE8* self, u32 index);              // 0x198C1C: the entry of type 0x4902
+void* FUN_0060c298(Unk1D1E18* table, u32 index);             // 0x60C298: the entry of type 0x4101
+Unk1D1DCC* FUN_001d1e18(Unk1D1E18* table, u32 index);        // 0x1D1E18: the entry of type 0x4102
+Unk1D1DCCRef FUN_001d1dcc(Unk1D1DCC* self);                  // 0x1D1DCC: the data of type 0x300
+Unk1D1DE4Ref FUN_001d1de4(Unk1D1DCC* self);                  // 0x1D1DE4: the data of type 0x4100
+Unk1D1E18* FUN_001d1dfc(void* p);                            // 0x1D1DFC: the table of type 0x101 that p's +0x10 gives
+Unk1D1E18* FUN_0060c27c(void* p);                            // 0x60C27C: the same at +0x8
+s32 FUN_0060ccc8(Unk1CDC1C* self, Unk1D1DE4Data* out);       // 0x60CCC8: copies the data of type 0x4100
+char* FUN_0060c5a4(char* self);                              // 0x60C5A4: the table of kind 6 of the information
+char* FUN_0060c5b0(char* self);                              // 0x60C5B0: the table of kind 5
+const void* FUN_0060c328(const Unk1BD4CC* self, u32 id);     // 0x60C328: the entry of an id of kind 6
+s32 FUN_0060c364(Unk1BD4CC* self, u32 id);                   // 0x60C364: the index of an id's name, -1 for none
+const char* FUN_0060c60c(struct Unk60C60C* self, s32 index); // 0x60C60C: the name of an index
+const char* FUN_0060ce0c(Unk1BD798* self, u32 id);           // 0x60CE0C: the name of an id, or NULL
+u32 FUN_0060ce50(Unk1BD798* self);                           // 0x60CE50: how many entries of kind 6 there are
+u32 FUN_0060cf44(Unk1BD798* self);                           // 0x60CF44: how many of kind 5
+bool FUN_0060ce64(Unk1BD798* self, u32 id, struct Unk60B6D8Out* out); // 0x60CE64: an entry of kind 6
+bool FUN_0060cef0(Unk1BD798* self, u32 id, Unk60C6F0* out);           // 0x60CEF0: a sound's 3D part
+bool FUN_0060cf58(Unk1BD798* self, u32 id, void* out);                // 0x60CF58
+bool FUN_0060d1e8(Unk1BD798* self, u32 id, Unk60D1E8Out* out);        // 0x60D1E8: a sound that is a wave
+bool FUN_0060ccf8(Unk1CDC1C* self, Unk60CCF8Out* out, s32 index);     // 0x60CCF8: one of a wave information's channels
 bool FUN_0060cdbc(Unk1CDC1C* self, Unk1CDC1CInfo* info, Unk1CDC1CLoop* loop, u32 index); // 0x60CDBC
 }
 

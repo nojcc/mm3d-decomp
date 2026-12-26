@@ -59,7 +59,7 @@ of all 289 functions compiled so far: OoT3D's matched C, the N64 game's `z_lib.c
 
 ## Today
 
-17575 pieces: 17319 ARM and 254 Thumb functions (5,311,950 bytes of code), no padding pieces
+17606 pieces: 17350 ARM and 254 Thumb functions (5,311,950 bytes of code), no padding pieces
 and 2 data pieces (`0x10009C`, `0x5F87E0`).
 
 ## Rows and the report's function count
@@ -71,7 +71,7 @@ prints the sum:
 
 ```bash
 python3 tools/checks/text_coverage.py
-# text_coverage: 17575 rows in config/us/functions.csv = 17573 func (the report's 17573 functions) + 0 pad + 2 data
+# text_coverage: 17606 rows in config/us/functions.csv = 17604 func (the report's 17604 functions) + 0 pad + 2 data
 ```
 
 The file has one more line than it has rows: its header.

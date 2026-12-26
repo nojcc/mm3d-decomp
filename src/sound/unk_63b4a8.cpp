@@ -15,3 +15,31 @@ s32 Unk63B4A8::vfunc_10(s32 key) {
     }
     return 0;
 }
+
+void Unk63B4A8::vfunc_08() {
+    for (s32 i = 0; i < 9; i++) {
+        pairs[i].key = -1;
+        pairs[i].value = 0;
+    }
+}
+
+s32 Unk63B4A8::Base2_vfunc_08(s32 key, s32 value) {
+    s32 i;
+
+    for (i = 0; i < 9; i++) {
+        if (pairs[i].key == key) {
+            s32 old = pairs[i].value;
+
+            pairs[i].value = value;
+            return old;
+        }
+    }
+    for (i = 0; i < 9; i++) {
+        if (pairs[i].key == -1) {
+            pairs[i].key = key;
+            pairs[i].value = value;
+            return 0;
+        }
+    }
+    return 0;
+}

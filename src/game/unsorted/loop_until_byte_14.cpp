@@ -2,9 +2,9 @@
 /* FUN_00165970 (0x165970): a sound thread's loop, until the byte at +0x14 is set. No assert string names the file, so
  * the name is a placeholder. Written from the game's code. */
 #include "global.h"
-#include "grezzo/class_0063b5fc.h"
 #include "grezzo/os_scoped_lock.h"
 #include "sound/command.h"
+#include "sound/loader.h"
 
 typedef struct Unk165970 {
     /* 0x00 */ char unk_00[0x8];

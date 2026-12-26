@@ -182,4 +182,11 @@ struct SoundCommand56 : SoundCommand {
     /* 0x10 */ u32 flags;
 }; // size = 0x14
 
+typedef void (*Unk5DAE64Callback)(u32 arg0, u32 arg1);
+
+extern "C" {
+void* FUN_005dae64(struct Unk5DAE64** self, u32 size, Unk5DAE64Callback callback, void* arg); // 0x5DAE64
+void FUN_005db13c(u32 arg0, u32 arg1);                                                        // 0x5DB13C
+}
+
 #endif

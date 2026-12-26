@@ -87,9 +87,9 @@ typedef struct {
 
 // A light event, as libctru's LightEvent: threads wait on it without a kernel object.
 typedef struct {
-    /* 0x0 */ s32 state; // -2 clear and -1 cleared for one waiter, 0 signalled for one, 1 signalled for all
-    /* 0x4 */ s32 lock;  // held while a sticky event changes
-} OsLightEvent;          // size = 0x8
+    /* 0x0 */ volatile s32 state; // -2 clear and -1 cleared for one waiter, 0 signalled for one, 1 signalled for all
+    /* 0x4 */ s32 lock;           // held while a sticky event changes
+} OsLightEvent;                   // size = 0x8
 
 // nngx's GSP interrupt dispatcher's lock, which its interrupt thread holds while it runs a callback.
 extern OsCriticalSection gGspInterruptLock; // 0x007C0F50

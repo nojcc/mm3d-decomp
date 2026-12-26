@@ -7,11 +7,11 @@ void FUN_005daa34(Unk63B520Node* self) {
     if (self->unk_139 != 0) {
         return;
     }
-    if (self->unk_094[0] != 4) {
+    if (self->unk_094.unk_00 != 4) {
         if (self->unk_1A8 != NULL && self->unk_138 == 0) {
             FUN_001da174(self->unk_1A8, 1);
         }
-        self->unk_094[0] = 4;
+        self->unk_094.unk_00 = 4;
     }
     self->unk_134 = 0;
 }

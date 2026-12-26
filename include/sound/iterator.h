@@ -31,6 +31,14 @@ template <class T, int offset> struct SoundListIterator {
     LinkNode* node;
 };
 
+// A node that starts out of any list.
+struct SoundListNode : LinkNode {
+    SoundListNode() {
+        next = NULL;
+        prev = NULL;
+    }
+};
+
 // A list of T, linked through their node at offset.
 template <class T, int offset> struct SoundList {
     typedef SoundListIterator<T, offset> Iterator;

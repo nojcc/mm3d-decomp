@@ -4,7 +4,7 @@
  * placeholders. Written from the game's code. */
 #include "sound/loader.h"
 
-static inline void Free(Unk63B6C0FreeList* freeList, Unk5D69CCTask* task) {
+static inline void Free(Unk63B6C0FreeList* freeList, Unk63B4F8* task) {
     if (task != NULL) {
         task->vfunc_00();
         freeList->Push(task);
@@ -15,12 +15,12 @@ static inline void Free(Unk63B6C0FreeList* freeList, Unk5D69CCTask* task) {
 // 2 words off: the game takes the list's address before the node's for the Remove. The same with the task's node taken
 // from the position, and with the position stepped by itself.
 void Unk5D6350::FUN_005d69cc() {
-    typedef SoundList<Unk5D69CCTask, 0x48>::Iterator Iterator;
+    typedef SoundList<Unk63B4F8, 0x48>::Iterator Iterator;
 
     FUN_0017a82c(&event);
     for (Iterator it = tasks.list.head.next; it != Iterator(&tasks.list.head);) {
         Iterator cur = it++;
-        Unk5D69CCTask* task = cur.Get();
+        Unk63B4F8* task = cur.Get();
 
         FUN_0017a82c(&task->event);
         tasks.Remove(task);

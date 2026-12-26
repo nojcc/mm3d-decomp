@@ -6,6 +6,7 @@
 #include "global.h"
 
 struct Unk63B28C {
+    Unk63B28C();                   // 0x194028
     virtual void vfunc_00();       // [0] 0
     virtual void vfunc_04();       // [1] 0
     virtual void* Alloc(u32 size); // [2] 0x5D4514: NULL when the block is used up
@@ -13,9 +14,14 @@ struct Unk63B28C {
     virtual void vfunc_10();       // [4] 0
     virtual void* vfunc_14();      // [5] 0x60BB5C
 
-    /* 0x04 */ char unk_04[0xC];
+    /* 0x04 */ u32 unk_04;
+    /* 0x08 */ u32 unk_08;
+    /* 0x0C */ u32 unk_0C;
     /* 0x10 */ u32 end;
     /* 0x14 */ u32 cur;
-};
+    /* 0x18 */ u8 unk_18;
+    /* 0x1C */ u32 unk_1C;
+    /* 0x20 */ u32 unk_20;
+}; // size = 0x24
 
 #endif

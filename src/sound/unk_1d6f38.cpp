@@ -4,13 +4,13 @@
 #include "sound/track.h"
 
 void Unk63B520Node::FUN_001d6f38() {
-    if (unk_094[0] != 4) {
+    if (unk_094.unk_00 != 4) {
         if (unk_1A8 != NULL) {
             if (unk_138 == 0) {
                 FUN_001da174(unk_1A8, 1);
             }
         }
-        unk_094[0] = 4;
+        unk_094.unk_00 = 4;
     }
     unk_134 = 0;
 }

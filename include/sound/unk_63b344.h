@@ -52,6 +52,18 @@ struct Unk63B35CItem {
 struct Unk63B344 {
     void FUN_0061c3bc(); // [0] 0x61C3BC
 
+    // Takes an item back: at once when it has finished, and later otherwise.
+    void Free(Unk63B344Item* item) {
+        if (!FUN_001517c0(item->unk_0C)) {
+            activeList.PushBack(item);
+            return;
+        }
+        if (item->unk_3C != NULL) {
+            FUN_005d1114(item->unk_24, item->unk_3C);
+        }
+        freeList.PushBack(item);
+    }
+
     /* 0x00 */ void* vtable;
     /* 0x04 */ char unk_04[0x10];
     /* 0x14 */ SoundList<Unk63B344Item, 0x44> freeList;

@@ -3,8 +3,8 @@
 #define MM3D_UNK_146004_H
 
 #include "global.h"
-#include "grezzo/class_0063b564.h"
 #include "grezzo/os_scoped_lock.h"
+#include "sound/unk_1b5c30.h"
 
 struct Unk146004 {
     /* 0x0000 */ char unk_0000[0xC];

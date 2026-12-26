@@ -29,7 +29,7 @@ bool Unk17C7AC::vfunc_14() {
     if (!unk_98) {
         return false;
     }
-    return unk_0114.unk_051;
+    return unk_0114.unk_51;
 }
 
 void Unk17C7AC::vfunc_1C() {

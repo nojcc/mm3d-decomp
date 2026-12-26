@@ -2,7 +2,7 @@
 /* FUN_001d6e84 (0x1D6E84): takes the first entry of the list off if it is due, runs its callback and returns its word.
  * Written from the game's code. */
 #include "global.h"
-#include "grezzo/class_0063b5fc.h"
+#include "sound/voice.h"
 
 struct Unk1D6E84Node;
 typedef void (*Unk1D6E84Callback)(struct Unk1D6E84Node* node, s32 event, void* arg);

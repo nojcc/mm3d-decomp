@@ -19,7 +19,7 @@ struct Unk63B4A8Base {
 struct Unk63B4A8Base2 {
     virtual void Base2_vfunc_00();
     virtual void Base2_vfunc_04();
-    virtual void Base2_vfunc_08(s32 key, s32 value);
+    virtual s32 Base2_vfunc_08(s32 key, s32 value);
     virtual void Base2_vfunc_0C();
     virtual s32 Base2_vfunc_10(s32 key);
 };
@@ -30,10 +30,11 @@ struct Unk63B4A8Pair {
 };
 
 struct Unk63B4A8 : Unk63B4A8Base, Unk63B4A8Base2 {
-    virtual void vfunc_08();                         // [2] 0x5D5B2C: clears the pairs
-    virtual s32 vfunc_10(s32 key);                   // [4] 0x60CBD0: the value of key, else 0
-    virtual void Base2_vfunc_08(s32 key, s32 value); // [2] of the second vtable: 0x614004
-    virtual s32 Base2_vfunc_10(s32 key);             // [4] of the second vtable: 0x6146F0
+    virtual void vfunc_00();                        // [0] 0x5D5BD0
+    virtual void vfunc_08();                        // [2] 0x5D5B2C: clears the pairs
+    virtual s32 vfunc_10(s32 key);                  // [4] 0x60CBD0: the value of key, else 0
+    virtual s32 Base2_vfunc_08(s32 key, s32 value); // [2] of the second vtable, 0x614004: sets it, gives the old one
+    virtual s32 Base2_vfunc_10(s32 key);            // [4] of the second vtable: 0x6146F0
 
     /* 0x010 */ char unk_010[0x208];
     /* 0x218 */ Unk63B4A8Pair pairs[9];

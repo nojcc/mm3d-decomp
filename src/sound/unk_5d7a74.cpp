@@ -13,7 +13,7 @@ void FUN_005d7a74(Unk63B520* self, s32 frames) {
     for (node = self->nodes; node != NULL; node = node->next) {
         if (node->unk_135) {
             if (frames >= 0) {
-                FUN_005d43b4((Unk5D43B4*)node->unk_094, (u8)frames);
+                FUN_005d43b4(&node->unk_094, (u8)frames);
             }
             node->FUN_001d6f38();
         }

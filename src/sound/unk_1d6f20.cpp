@@ -6,7 +6,7 @@
 
 void FUN_001d6f20(Unk63B520Node* node) {
     if (node != NULL) {
-        node->unk_1A0 = NULL;
-        node->unk_1A4 = NULL;
+        node->callback = NULL;
+        node->callbackArg = NULL;
     }
 }

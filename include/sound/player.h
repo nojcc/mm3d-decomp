@@ -8,6 +8,7 @@
 #include "grezzo/link_list.h"
 #include "sound/command.h"
 #include "sound/iterator.h"
+#include "sound/voice.h"
 #include "z3Docarina.h"
 
 struct Unk193F34Transform {
@@ -59,7 +60,6 @@ struct Unk19A150 {
 }; // size = 0x10
 
 struct Unk193F34;
-struct Unk1B5D68;
 
 // v, kept from min to max.
 template <class T> inline T SoundClamp(T v, T min, T max) {
@@ -228,52 +228,6 @@ struct Unk193F34Owner {
     /* 0x14 */ SoundList<Unk193F34, 0xF4> list2;
 };
 
-struct Unk1B5D68 {
-    Unk1B5D68(); // 0x1B5D68
-    virtual void vfunc_00();
-    virtual void vfunc_04();
-    virtual void vfunc_08();
-    virtual void vfunc_0C();
-    virtual void vfunc_10();
-    virtual void vfunc_14();
-    virtual void vfunc_18();
-    virtual void vfunc_1C();
-    virtual void vfunc_20();
-
-    /* 0x04 */ OsLightEvent event; // set once the sound thread has let go of it
-    /* 0x0C */ char unk_0C[0x38];
-};
-
-struct Unk63B624 {
-    Unk63B624() : unk_4(0), unk_8(0) {
-    }
-    virtual void vfunc_24();
-
-    /* 0x4 */ u32 unk_4;
-    /* 0x8 */ u32 unk_8;
-};
-
-struct Unk1B5CB4 {
-    Unk1B5CB4(); // 0x1B5CB4
-
-    /* 0x000 */ char unk_000[0x340];
-};
-
-struct Unk63B5F4 : Unk1B5D68, Unk63B624 {
-    Unk63B5F4(); // 0x194AC0
-    virtual void vfunc_00();
-    virtual void vfunc_24();
-
-    /* 0x050 */ char unk_050[0x1];
-    /* 0x051 */ bool unk_051;
-    /* 0x052 */ char unk_052[0xAA];
-    /* 0x0FC */ u32 unk_0FC;
-    /* 0x100 */ char unk_100[0x110];
-    /* 0x210 */ u32 unk_210;
-    /* 0x214 */ u32 unk_214;
-    /* 0x218 */ Unk1B5CB4 unk_218[8];
-};
-
 struct Unk194780 {
     Unk194780(); // 0x194780
 
@@ -313,7 +267,7 @@ struct Unk17C7AC : Unk193F34 {
     void FUN_005d4970(u32 arg1, u32 arg2, u32 arg3); // 0x5D4970
 
     /* 0x0114 */ Unk63B5F4 unk_0114;
-    /* 0x1D2C */ char unk_1D2C[0x194];
+    /* 0x1DBC */ char unk_1DBC[0x104];
     /* 0x1EC0 */ Unk194780 unk_1EC0;
     /* 0x2AF4 */ Unk17C7ACLinkHolder linkHolder;
     /* 0x2AF8 */ Unk193F34Owner* owner;
@@ -362,9 +316,7 @@ struct Unk19416C : Unk193F34 {
     /* 0x11C */ u8 unk_11C;
     /* 0x11D */ u8 unk_11D;
     /* 0x120 */ char unk_120[0x4];
-    /* 0x124 */ Unk1B5D68 unk_124; // of the class whose constructor is FUN_001b5e04
-    /* 0x168 */ char unk_168[0x120];
-    /* 0x288 */ u8 unk_288;
+    /* 0x124 */ Unk1B5E04 unk_124;
 };
 
 struct Unk194B14 : Unk193F34 {
@@ -387,9 +339,7 @@ struct Unk194B14 : Unk193F34 {
     /* 0x118 */ Unk193F34Owner* owner;
     /* 0x11C */ u8 unk_11C;
     /* 0x11D */ u8 unk_11D;
-    /* 0x120 */ Unk1B5D68 unk_120; // of the class whose constructor is FUN_001b5cd8
-    /* 0x164 */ char unk_164[0x5C];
-    /* 0x1C0 */ u8 unk_1C0;
+    /* 0x120 */ Unk1B5CD8 unk_120;
 };
 
 extern "C" {

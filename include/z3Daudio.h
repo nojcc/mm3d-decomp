@@ -29,22 +29,21 @@ struct SeqPlayerHandle {
     /* 0x0 */ OcarinaMgrUnk00 sound; // its owner is NULL when nothing plays
 };
 
-struct Unk63B148Child;
-
 // The base of the class below (vtable address point 0x63B444). Its constructor's argument goes to +0x191.
 struct Unk63B444 {
     Unk63B444(s32 arg);   // 0x140338
     virtual ~Unk63B444(); // [0] and [1]
     virtual void vfunc_08();
     virtual void vfunc_0C();
-    virtual Unk63B148Child* vfunc_10(void* mem, u32 size, s32 arg2, s32 arg3);
+    virtual struct Unk63B148Child* vfunc_10(void* mem, u32 size, s32 arg2, s32 arg3);
+    virtual void* vfunc_14(void* mem, u32 size, const char* path, s32 arg3, s32 arg4, s32 kind); // [5] 0x60C824
 
     /* 0x004 */ char unk_004[0x118];
     /* 0x11C */ char unk_11C[0x64]; // passed to each child
     /* 0x180 */ void* unk_180;      // FUN_005d5784 stores it under the lock
     /* 0x184 */ OsCriticalSection cs;
-    /* 0x190 */ u8 unk_190; // set when children can be built
-    /* 0x191 */ u8 unk_191;
+    /* 0x190 */ bool unk_190; // set when children can be built
+    /* 0x191 */ s8 unk_191;
     /* 0x192 */ char unk_192[0x2];
 }; // size = 0x194
 
@@ -57,7 +56,7 @@ struct Unk63B148 : Unk63B444 {
     virtual void vfunc_08(); // [2] 0x60C940
     virtual void vfunc_0C(); // [3] 0
     // [4] 0x5D571C: builds an Unk63B148Child in mem when the object is ready and size is enough; NULL if not
-    virtual Unk63B148Child* vfunc_10(void* mem, u32 size, s32 arg2, s32 arg3);
+    virtual struct Unk63B148Child* vfunc_10(void* mem, u32 size, s32 arg2, s32 arg3);
 };
 
 // SeqPlayerMgr's next two members, as far as its constructor shows them: each has a constructor.

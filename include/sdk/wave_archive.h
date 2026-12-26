@@ -27,6 +27,9 @@ struct Unk199148Data {
 };
 
 struct Unk199148 {
+    Unk199148(void* file, s8 hasWaves); // 0x194668
+    bool Has(u32 index);
+
     /* 0x0 */ void* file;
     /* 0x4 */ Unk199148Table* table;
     /* 0x8 */ void** waves; // where each wave is, when the file has room for that; else NULL
@@ -34,7 +37,16 @@ struct Unk199148 {
 }; // size = 0x10
 
 extern "C" {
-void* FUN_00199148(Unk199148* self, u32 index); // 0x199148: a wave, or NULL
+void* FUN_00199148(Unk199148* self, u32 index);             // 0x199148: a wave, or NULL
+void* FUN_001945e4(Unk199148* self, u32 index, void* wave); // 0x1945E4: puts a wave in its place, gives the old one
+}
+
+// Whether a wave can be read.
+inline bool Unk199148::Has(u32 index) {
+    if (!isValid) {
+        return false;
+    }
+    return FUN_00199148(this, index) != NULL;
 }
 
 #endif

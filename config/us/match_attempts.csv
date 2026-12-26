@@ -13187,3 +13187,74 @@ run,address,name,outcome,words_off,reason
 43,0060ccc8,FUN_0060ccc8,match,0,"retry (the sound library's compiler setting is known now): copies the 56 bytes of a wave's information, with the struct assignment that gives vldmia and vstmia"
 43,0061c3bc,_ZN9Unk63B34412FUN_0061c3bcEv,match,0,retry (the sound library's compiler setting is known now): slot 0 of the vtable at 0x63B344: moves the finished items to the free list
 43,0061c420,_ZN9Unk63B35C12FUN_0061c420Ev,match,0,retry (the sound library's compiler setting is known now): slot 0 of the vtable at 0x63B35C: moves the finished items to the free list
+44,001551f4,_ZN9Unk63B0D4C2Ev,near_miss,5,"retry (the sound library's compiler setting is known now): NON_MATCHING: the archive's constructor; 28 forms, the closest 3 words off with the two pointers in a struct of their own that clears them. The game clears +0x110 before it makes the -1"
+44,00194028,_ZN9Unk63B28CC1Ev,match,0,"retry (the sound library's compiler setting is known now): the constructor of the class at vtable 0x63B28C, which hands out memory from a block: clears its fields"
+44,0019474c,FUN_0019474c,match,0,"retry (the sound library's compiler setting is known now): puts an entry last in the list at +0x1D0, in its critical section"
+44,001b5c88,_ZN9Unk63B4F8C1Ev,match,0,retry (the sound library's compiler setting is known now): the constructor of the loader's task at vtable 0x63B4F8
+44,001b5cb4,_ZN9Unk1B5CB4C1Ev,match,0,the constructor of one channel of a stream: that of each of its 32 blocks
+44,001b5d68,_ZN9Unk1B5D68C2Ev,match,0,"retry (the sound library's compiler setting is known now): the constructor of the voices' base class: sets up its event and list node, clears its flags"
+44,005d0ec4,_ZN9Unk5D0E6412FUN_005d0ec4Ei,near_miss,8,"retry (the class it belongs to is known now): NON_MATCHING: moves a stream's position on, within its size; seven forms. Registers only: the game keeps the zero in r2 and loads the two fields into r3, armcc swaps them"
+44,005d1304,_ZN9Unk63B0F48vfunc_0CEPvPK9Unk5D156CS0_,match,0,retry (the sound library's compiler setting is known now): slot 3 of the vtable at 0x63B0F4: asks slot 4 for a sound's priority alone
+44,005d156c,_ZN9Unk63B0F48vfunc_08EPvPK9Unk5D156CS0_P12Unk5D137COut,match,0,retry (the sound library's compiler setting is known now): slot 2 of the vtable at 0x63B0F4: asks slot 4 for what a sound uses
+44,005d15d0,_ZN9Unk63B0F4C1Ev,near_miss,5,"retry (the sound library's compiler setting is known now): NON_MATCHING: the constructor of the class at vtable 0x63B0F4; ten forms. The code is the same, but the game keeps the vtable's address before the four numbers and armcc after them"
+44,005d1680,_ZN9Unk63B1688vfunc_08Ejj,match,0,"slot 2 of the vtable at 0x63B168: forgets the files in a range of memory, then the waves in it of each archive that loads them one by one"
+44,005d1ab4,FUN_005d1ab4,match,0,retry (the sound library's compiler setting is known now): a value that grows with the distance from a listener
+44,005d1d34,_ZN9Unk63B2048vfunc_10EPvjjj,match,0,retry (the sound library's compiler setting is known now): slot 4 of the vtable at 0x63B204: builds the stream over a part of the archive in the memory it is given
+44,005d41d0,FUN_005d41d0,match,0,the handle that points at a sound lets go of it
+44,005d436c,FUN_005d436c,match,0,retry (the sound library's compiler setting is known now): sets a channel's envelope up
+44,005d44f4,FUN_005d44f4,match,0,"sets an envelope up from the constant at 0x6394D8, and returns it"
+44,005d4b78,_ZN14Unk63B148Child8vfunc_24EPvj,match,0,"slot 9 of the vtable at 0x63B2DC: reads a part of a file into a buffer, no further than the part's end"
+44,005d56d8,_ZN9Unk63B3D0C1EP13Unk63B3D0Base,match,0,"retry (the sound library's compiler setting is known now): the constructor of the class at vtable 0x63B3D0, which reads a wave through another stream"
+44,005d592c,FUN_005d592c,match,0,loads the wave of a wave sound into a pool; the two readers in one scope and in their own
+44,005d5b2c,_ZN9Unk63B4A88vfunc_08Ev,match,0,retry (the sound library's compiler setting is known now): slot 2 of the vtable at 0x63B4A8: empties its nine pairs
+44,005d5f2c,_ZN9Unk5D5F2C12FUN_005d5f2cEPaPKvP9Unk63B0D4P15Unk63B168Lookup,match,0,finds the file of a bank's first wave and checks that its waves are there; the wave reader's test in a class of its own and in the reader's
+44,005d6054,FUN_005d6054,match,0,"a wave sound's wave, or NULL when its file is not in memory"
+44,005d84f4,_ZN9Unk1B5CD88vfunc_08Ev,near_miss,9,"retry (the sound library's compiler setting is known now): NON_MATCHING: slot 2 of the vtable at 0x63B55C: a voice's first settings; six forms, the closest 4 words off. Registers only: the game builds the 127 in r0 just before it is stored"
+44,005d8570,_ZN9Unk1B5CD812FUN_005d8570Ev,match,0,"gets a channel for a voice that plays one wave, and starts it"
+44,005d8910,_ZN9Unk1B5CD88vfunc_14Ev,match,0,retry (the sound library's compiler setting is known now): slot 5 of the vtable at 0x63B55C: stops the voice
+44,005d8950,_ZN9Unk1B5CD88vfunc_18Eb,match,0,retry (the sound library's compiler setting is known now): slot 6 of the vtable at 0x63B55C: pauses the voice or lets it go on
+44,005d8c1c,_ZN9Unk1B5CD88vfunc_0CEv,match,0,retry (the sound library's compiler setting is known now): slot 3 of the vtable at 0x63B55C: lets go of the voice's channel
+44,005d8dbc,_ZN9Unk63B5F48vfunc_08Ev,match,0,retry (the sound library's compiler setting is known now): slot 2 of the vtable at 0x63B5F4: the voice's first settings
+44,005d93dc,_ZN9Unk63B5F48vfunc_14Ev,match,0,retry (the sound library's compiler setting is known now): slot 5 of the vtable at 0x63B5F4: stops the voice's outputs
+44,005d9454,_ZN9Unk63B5F48vfunc_18Eb,match,0,retry (the sound library's compiler setting is known now): slot 6 of the vtable at 0x63B5F4: pauses the voice's outputs or lets them go on; the two flags in one test and in two
+44,005d94d4,_ZN9Unk63B5F48vfunc_10Ev,match,0,slot 4 of the vtable at 0x63B5F4: starts the voice
+44,005d97cc,_ZN9Unk63B5F48vfunc_0CEv,match,0,retry (the sound library's compiler setting is known now): slot 3 of the vtable at 0x63B5F4: gives the voice's blocks and outputs back
+44,005d9e14,_ZN9Unk1B5E0412FUN_005d9e14EtP9Unk63B520,match,0,"retry (the sound library's compiler setting is known now): calls the sequence's callback with the variables it can use, and keeps the flag it leaves"
+44,005d9e84,_ZN9Unk1B5E048vfunc_18Eb,match,0,retry (the sound library's compiler setting is known now): slot 6 of the vtable at 0x63B654: pauses each of the voice's tracks or lets them go on
+44,005da620,FUN_005da620,match,0,takes a channel from its pool and gives it an output; without one the channel goes back
+44,005da98c,_ZN13Unk63B520Node12FUN_005da98cEPK13Unk5D60F8Infoii,match,0,"starts a channel, its modulations, its envelope and its output"
+44,005db180,FUN_005db180,match,0,"retry (the sound library's compiler setting is known now): takes memory from the sound memory's pool, in its critical section"
+44,0060b680,FUN_0060b680,match,0,retry (the table row was two functions): the word at +8 of the object at +0x68; its tail call to 0x60B688 is a nop in the image
+44,0060b688,FUN_0060b688,match,0,the word at +8
+44,0060b6d8,_ZN9Unk63B0D412FUN_0060b6d8EjP12Unk60B6D8Out,match,0,"retry (the sound library's compiler setting is known now): asks the archive's reader which file an item of kind 6 is, then what is in front of it"
+44,0060b730,_ZN9Unk63B0D412FUN_0060b730EjP9Unk60C6F0,match,0,"retry (the sound library's compiler setting is known now): the values of a sound's 3D part, from the archive's reader, then what is in front of it"
+44,0060b788,_ZN9Unk63B0D412FUN_0060b788EjPv,match,0,"retry (the sound library's compiler setting is known now): the values that 0x60CF58 gives for a sound, from the archive's reader, then what is in front of it"
+44,0060b7e0,_ZN9Unk63B0D412FUN_0060b7e0EjP12Unk60D1E8Out,match,0,"retry (the sound library's compiler setting is known now): the values of a sound that is a wave, from the archive's reader, then what is in front of it"
+44,0060b89c,_ZN9Unk63B16812FUN_0060b89cEj,match,0,calls slot 5 of its own vtable
+44,0060b8d4,_ZN9Unk63B2048vfunc_14EPvjPKciii,match,0,retry (the sound library's compiler setting is known now): slot 5 of the vtable at 0x63B204: builds a stream over a file in the memory it is given
+44,0060ba04,_ZN9Unk63B2048vfunc_08Ej,match,0,"slot 2 of the vtable at 0x63B204: a file's data, or that of the one with its id in a group in the archive"
+44,0060c18c,FUN_0060c18c,match,0,"the size of the block of type 0x4000, one of a file's three"
+44,0060c328,FUN_0060c328,match,0,the entry of an id of kind 6
+44,0060c5c8,FUN_0060c5c8,match,0,retry (the sound library's compiler setting is known now): the block of type 0x101 at an offset
+44,0060c5e4,FUN_0060c5e4,match,0,"retry (the table row was two functions): the values of a sound that is a wave, when they are of type 0x2210"
+44,0060c60c,FUN_0060c60c,match,0,the name of an index
+44,0060c6a0,FUN_0060c6a0,match,0,"retry (the sound library's compiler setting is known now): the block of type 0x101 at an offset, for another caller"
+44,0060c738,FUN_0060c738,match,0,the id of a name; the search as a loop over the tree's nodes
+44,0060c824,_ZN9Unk63B4448vfunc_14EPvjPKciii,match,0,"retry (the sound library's compiler setting is known now): slot 5 of the vtable at 0x63B444: builds a stream over a file in the memory it is given, with a second stream over it when there is room"
+44,0060c948,_ZN15Unk63B168Lookup12FUN_0060c948Ej,match,0,"the file that an item is in, or NULL"
+44,0060ccf8,FUN_0060ccf8,match,0,retry (the sound library's compiler setting is known now): one of a wave information's channels
+44,0060ce0c,FUN_0060ce0c,match,0,"retry (the sound library's compiler setting is known now): the name that a sound archive has for an id, when the archive has names"
+44,0060ce48,_ZN9Unk63B0D412FUN_0060ce48Ev,match,0,retry (the table row was two functions): the archive reader's count of kind 6; its tail call to 0x60CE50 is a nop in the image
+44,0060ce50,FUN_0060ce50,match,0,how many entries of kind 6 an archive's reader has
+44,0060cf3c,_ZN9Unk63B0D412FUN_0060cf3cEv,match,0,retry (the table row was two functions): the archive reader's count of kind 5; its tail call to 0x60CF44 is a nop in the image
+44,0060cf44,FUN_0060cf44,match,0,how many entries of kind 5 an archive's reader has
+44,0060d2a4,FUN_0060d2a4,match,0,"the word that 0x60B688 reads, or 0 without a file"
+44,0060d2ec,FUN_0060d2ec,match,0,reads one of a voice's variables
+44,0060e7a0,FUN_0060e7a0,match,0,"reads an argument of a sequence's command, by its kind; the byte read into a local of its own, and in the call"
+44,0060ec6c,_ZNK9Unk63B6C012GetFreeCountEv,match,0,retry (the table row was two functions): slot 2 of the vtable at 0x63B6C0: the count of its free list; its tail call to 0x60EC74 is a nop in the image
+44,0060ec74,_ZNK17Unk63B6C0FreeList8GetCountEv,match,0,counts the free list's blocks
+44,0060ec9c,FUN_0060ec9c,match,0,"retry (the sound library's compiler setting is known now): the block of type 0x7001 of a wave file, or NULL without one"
+44,0060ed7c,FUN_0060ed7c,match,0,where the samples at an offset of a wave file are
+44,00614004,_ZThn12_N9Unk63B4A814Base2_vfunc_08Eii,match,0,"retry (the sound library's compiler setting is known now): slot 2 of the vtable at 0x63B4C8: gives a key a new value and returns the old one, or puts the pair in a free place; the index declared for each loop and once for both"
+44,00618324,_ZThn68_N9Unk1B5CD814Range_vfunc_08Ejj,match,0,retry (the sound library's compiler setting is known now): slot 2 of the vtable at 0x63B58C: stops the voice when its wave is in the memory that goes away
+44,00618384,_ZThn68_N9Unk1B5E0414Range_vfunc_08Ejj,match,0,retry (the sound library's compiler setting is known now): slot 2 of the vtable at 0x63B688: stops the voice when its data is in the memory that goes away; the index declared for each loop and once for both

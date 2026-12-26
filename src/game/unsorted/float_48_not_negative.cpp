@@ -1,6 +1,6 @@
 /* armcc 5.04 b82 matched TU. */
 /* FUN_00114fac (0x114FAC): sets the float at +0x48, reporting a negative one. Written from the game's code. */
-#include "grezzo/class_0063b314.h"
+#include "global.h"
 
 typedef struct Unk114FAC {
     /* 0x00 */ char unk_00[0x48];

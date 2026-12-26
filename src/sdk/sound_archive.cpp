@@ -33,12 +33,6 @@ struct Unk60C5E4 {
     /* 0x8 */ u32 unk_8;
 };
 
-struct Unk60D1E8Out {
-    /* 0x0 */ bool unk_0;
-    /* 0x4 */ u32 unk_4;
-    /* 0x8 */ u32 unk_8;
-};
-
 extern "C" {
 
 bool FUN_0019926c(Unk1BD798* self, u32 id, Unk19926COut* out) {

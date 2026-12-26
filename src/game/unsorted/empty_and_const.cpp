@@ -78,9 +78,6 @@ void FUN_00183c28(void) {
 void FUN_0019a14c(void) {
 }
 
-void FUN_001c151c(void) {
-}
-
 void FUN_0023cbfc(void) {
 }
 
@@ -1848,9 +1845,6 @@ void FUN_005d6304(void) {
 }
 
 void FUN_005d6308(void) {
-}
-
-void FUN_005d9e10(void) {
 }
 
 void FUN_005daef8(void) {

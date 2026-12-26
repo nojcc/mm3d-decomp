@@ -4,5 +4,5 @@
  * vtable. Written from the game's code. */
 #include "sound/player.h"
 
-Unk63B5F4::Unk63B5F4() : unk_0FC(0), unk_210(0), unk_214(0) {
+Unk63B5F4::Unk63B5F4() : unk_FC(0), channelCount(0), trackCount(0) {
 }

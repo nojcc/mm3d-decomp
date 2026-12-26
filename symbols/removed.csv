@@ -120,3 +120,7 @@ _ZN9Unk63A9248OnButtonEP13UiStateLayoutffbbP15UiScreenContext,"unused: the vtabl
 _ZN9Unk63D0F48vfunc_00Ev,"unused: the vtable at 0x63D0F4 does not have it; the game only has the copy for the second base (0x615018, slot 0 of the vtable at 0x63D14C)"
 _ZN16UnkEncodedStringC1EP11UnkEncodingPKvj,"one instruction (stm r0, {r1, r2, r3}): armlink's --inline put it at the calls (Unk63D224::AddNumber at 0x607BC0), whose moves into r1 to r3 show the call; no copy: the image's four stm r0, {r1, r2, r3}; bx lr pairs are the ends of other functions"
 _ZN9Unk63B4A814Base2_vfunc_10Ei,"unused: the vtable at 0x63B4A8 does not have it; the game only has the copy for the second base (0x6146F0, slot 4 of the vtable at 0x63B4C8)"
+_ZN9Unk5D43B48SetUnk18Eh,"one instruction (strb r1, [r0, #24]; the name is ours): armlink's --inline put the store in place of the call in Unk1B5CD8's FUN_005d8570 (0x5D8670), where the moves into r0 and r1 are still in front of it; no copy can be told apart: the image has four strb r1, [r0, #24]; bx lr"
+_ZN9Unk1B5CD814Range_vfunc_08Ejj,"unused: the vtable at 0x63B55C does not have it; the game only has the copy for the second base (0x618324, slot 2 of the vtable at 0x63B58C)"
+_ZN9Unk1B5E0414Range_vfunc_08Ejj,"unused: the vtable at 0x63B654 does not have it; the game only has the copy for the second base (0x618384, slot 2 of the vtable at 0x63B688)"
+_ZN9Unk63B4A814Base2_vfunc_08Eii,"unused: the vtable at 0x63B4A8 does not have it; the game only has the copy for the second base (0x614004, slot 2 of the vtable at 0x63B4C8)"

@@ -6,7 +6,7 @@
 extern "C" {
 
 static inline void Release(Unk63B520Node* node, Unk63B520* track) {
-    if (node->delay == 0 && node->unk_094[0] != 4 && track->unk_082 == 0) {
+    if (node->delay == 0 && node->unk_094.unk_00 != 4 && track->unk_082 == 0) {
         FUN_005daa34(node);
     }
 }

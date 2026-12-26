@@ -149,14 +149,6 @@ void FUN_005d7a6c(char* self, uint8_t value) {
     *(uint8_t*)(self + 240) = value;
 }
 
-void FUN_005d898c(char* self) {
-    *(uint8_t*)(self + 13) = 1;
-}
-
-void FUN_005d9ec4(char* self) {
-    *(uint8_t*)(self + 13) = 1;
-}
-
 void FUN_005e5c64(Unk63C030Child* self) {
     self->unk_007 = 1;
 }

@@ -28,7 +28,7 @@ void Unk19416C::vfunc_24() {
 #endif
 
 bool Unk19416C::vfunc_14() {
-    return unk_11D || (unk_98 && unk_288 >= 3);
+    return unk_11D || (unk_98 && unk_124.unk_164 >= 3);
 }
 
 void Unk19416C::FUN_0017d170(u32 arg1, u32 arg2) {
@@ -119,7 +119,7 @@ void Unk194B14::vfunc_24() {
 #endif
 
 bool Unk194B14::vfunc_14() {
-    return unk_11D || (unk_98 && unk_1C0 >= 3);
+    return unk_11D || (unk_98 && unk_120.unk_A0 >= 3);
 }
 
 #ifdef NON_MATCHING

@@ -7,6 +7,7 @@
 
 extern "C" {
 u32 strlen(const char* s);
+s32 strncmp(const char* a, const char* b, u32 n);
 SdkResult srvInit(void);                                                                // 0x15209C
 SdkResult srvGetServiceHandle(u32* out, const char* name, s32 length, s32 flags);       // 0x16356C
 SdkResult srvGetServiceHandleDirect(u32* out, const char* name, s32 length, s32 flags); // 0x12EC2C, the request

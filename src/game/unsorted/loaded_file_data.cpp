@@ -3,14 +3,9 @@
  * gives for the file pointer at +0x4: the file plus its own offset word at +0x4. Called from 0x165E84 and 0x16639C.
  * Written from the game's code; no assert string names the file. */
 #include "global.h"
+#include "sound/archive.h"
 
 extern "C" {
-
-struct Unk180420 {
-    /* 0x0 */ char unk_0[0x4];
-    /* 0x4 */ struct Unk199584* file;
-    /* 0x8 */ u8 isLoaded;
-};
 
 char* FUN_00180420(Unk180420* self) {
     if (!self->isLoaded) {

@@ -2,7 +2,7 @@
 /* The sound library's tracks (include/sound/track.h): their settings, the steps that read their commands, and letting
  * go of their voices. Written from the game's code; no assert string names the file. */
 #include "global.h"
-#include "sound/track.h"
+#include "sound/voice.h"
 
 void Unk63B520::FUN_005d77e0(bool arg1, s32 ms) {
     unk_07B = arg1;
@@ -31,7 +31,7 @@ s32 Unk63B520::FUN_005d788c(s32 arg) {
             return 1;
         }
     }
-    if (unk_020 != 0) {
+    if (reader.position != NULL) {
         s32 i = 0;
 
         while (wait == 0 && !unk_080) {
@@ -62,8 +62,8 @@ void FUN_005d7ac8(Unk63B520Node* node, u32 reason, Unk63B520* track) {
     if (reason == 0 || reason == 2) {
         FUN_001d6f20(node);
     }
-    if (track->unk_12C != NULL) {
-        track->unk_12C->vfunc_20(node);
+    if (track->voice != NULL) {
+        track->voice->vfunc_20(node);
     }
     if (track->nodes == node) {
         track->nodes = node->next;
