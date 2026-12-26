@@ -13,10 +13,6 @@ struct Unk60CD9CHeader {
     /* 0x8 */ u32 version;
 };
 
-typedef struct Unk60CD9C {
-    /* 0x0 */ Unk60CD9CHeader* header;
-} Unk60CD9C;
-
 typedef struct Unk60EA84 {
     /* 0x0 */ char unk_0[0x4];
     /* 0x4 */ u32 unk_4;
@@ -31,8 +27,8 @@ s32 FUN_001cbff8(s32 encoding) {
     return 3;
 }
 
-bool FUN_0060cd9c(Unk60CD9C* self) {
-    return self->header->GetVersion() <= 0x2010000;
+bool FUN_0060cd9c(Unk1CDC1C* self) {
+    return ((Unk60CD9CHeader*)self->unk_0)->GetVersion() <= 0x2010000;
 }
 
 bool FUN_0060ea84(Unk60EA84* self) {

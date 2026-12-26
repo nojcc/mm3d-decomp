@@ -12,7 +12,7 @@ void Unk63B344::FUN_0061c3bc() {
 
         if (!cur->FUN_005d84c0()) {
             cur->FUN_005d84dc();
-            activeList.Remove(cur.Get());
+            activeList.Erase(cur);
             freeList.PushBack(cur.Get());
         }
     }
@@ -26,7 +26,7 @@ void Unk63B35C::FUN_0061c420() {
 
         if (!cur->FUN_005d9ad0()) {
             cur->FUN_005d9aec();
-            activeList.Remove(cur.Get());
+            activeList.Erase(cur);
             freeList.PushBack(cur.Get());
         }
     }

@@ -46,8 +46,14 @@ template <class T, int offset> struct SoundList {
     static LinkNode* ToNode(T* item) {
         return (LinkNode*)((u8*)item + offset);
     }
+    void Erase(Iterator it) {
+        list.Remove(it.node);
+    }
     void Remove(T* item) {
-        list.Remove(ToNode(item));
+        Erase(Iterator(ToNode(item)));
+    }
+    void Insert(Iterator pos, T* item) {
+        list.Insert(LinkList::Iterator(pos.node), ToNode(item));
     }
     T* GetFirst() const {
         return Iterator(list.head.next).Get();

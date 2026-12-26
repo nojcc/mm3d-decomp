@@ -55,3 +55,11 @@ def test_allocation_operators(tmp_path):
     assert text_coverage.defines(str(src), "_ZnwjRKSt9nothrow_t")
     assert not text_coverage.defines(str(src), "_ZnajRKSt9nothrow_t")
     assert not text_coverage.defines(str(src), "_ZdlPv")
+
+
+def test_a_static_initialiser_belongs_to_its_file(tmp_path):
+    src = tmp_path / "unk_a.cpp"
+    src.write_text("static Foo sFoo;\n")
+    assert text_coverage.defines(str(src), "__sti___9_unk_a_cpp_b44da2cb")
+    assert text_coverage.defines(str(src), "__sti___9_unk_a_cpp")
+    assert not text_coverage.defines(str(src), "__sti___9_unk_b_cpp")

@@ -202,8 +202,11 @@ struct Unk1D1DCC {
 
 // The data of type 0x300: a channel's information, two records one after the other.
 struct Unk1CDC1CInfo {
-    /* 0x00 */ u8 unk_00[0x26];
-};
+    /* 0x00 */ u16 unk_00[16];
+    /* 0x20 */ u16 unk_20;
+    /* 0x22 */ u16 unk_22;
+    /* 0x24 */ u16 unk_24;
+}; // size = 0x26
 
 struct Unk1CDC1CLoop {
     /* 0x0 */ u16 unk_0;
@@ -224,7 +227,7 @@ struct Unk1D1DCCRef {
 struct Unk1D1DE4Data {
     /* 0x00 */ u8 encoding; // FUN_001cbff8 turns it into 1 to 3
     /* 0x01 */ u8 unk_01[0x3];
-    /* 0x04 */ u32 unk_04[13];
+    /* 0x04 */ u32 unk_04[13]; // [0] its rate, [1] and [2] where it loops from and ends
 }; // size = 0x38
 
 struct Unk1D1DE4Ref {
@@ -240,6 +243,10 @@ struct Unk60D1E8Out {
 
 // What FUN_0060ccf8 gives for one of a wave information's channels.
 struct Unk60CCF8Out {
+    Unk60CCF8Out() : unk_0(0), unk_1(0), unk_2(0), unk_3(0), count(0) {
+        memset(channels, 0, sizeof(channels));
+    }
+
     /* 0x0 */ u8 unk_0;
     /* 0x1 */ u8 unk_1;
     /* 0x2 */ u8 unk_2;
@@ -328,6 +335,9 @@ bool FUN_0060cf58(Unk1BD798* self, u32 id, void* out);                // 0x60CF5
 bool FUN_0060d1e8(Unk1BD798* self, u32 id, Unk60D1E8Out* out);        // 0x60D1E8: a sound that is a wave
 bool FUN_0060ccf8(Unk1CDC1C* self, Unk60CCF8Out* out, s32 index);     // 0x60CCF8: one of a wave information's channels
 bool FUN_0060cdbc(Unk1CDC1C* self, Unk1CDC1CInfo* info, Unk1CDC1CLoop* loop, u32 index); // 0x60CDBC
+s32 FUN_001cbff8(s32 encoding);     // 0x1CBFF8: 0 and 1 as they are, 3 for any other
+bool FUN_0060cd9c(Unk1CDC1C* self); // 0x60CD9C: whether the file's version is at most 2.1.0.0
+u32 FUN_0060c1c4(void* self);       // 0x60C1C4: the offset of the file's block of type 0x4002
 }
 
 #endif

@@ -1,19 +1,8 @@
 /* RVCT 4.1 b1049 matched TU. */
-/* FUN_00241c58 (0x241C58): clears two words. The constructor of the array elements in FUN_005d8280 and FUN_0061b1c8,
- * whose addresses those hand to __aeabi_vec_ctor_nocookie_nodtor. Written from the game's code. */
-#include "global.h"
+/* Unk241C58's constructor (0x241C58; include/sound/unk_7b2e70.h) clears both words. FUN_005d8280 and the static
+ * initialiser at 0x61B1C8 hand its address to __aeabi_vec_ctor_nocookie_nodtor. Written from the game's code. */
+#include "sound/unk_7b2e70.h"
 
-struct Unk241C58 {
-    Unk241C58(void* unk_0, void* unk_4) : unk_0(unk_0), unk_4(unk_4) {
-    }
-
-    /* 0x0 */ void* unk_0;
-    /* 0x4 */ void* unk_4;
-};
-
-extern "C" {
-
-void FUN_00241c58(Unk241C58* self) {
-    *self = Unk241C58(NULL, NULL);
-}
+Unk241C58::Unk241C58() {
+    *this = Unk241C58(NULL, NULL);
 }

@@ -54,10 +54,10 @@ void Unk17C7AC::vfunc_10() {
 #endif
 
 #ifdef NON_MATCHING
-// 13 words off: registers, and the game takes the player's link before the list for the Insert, RVCT after. The same
+// 10 words off: registers, and the game takes the player's link before the list for the Insert, RVCT after. The same
 // with the priority worked out in the helper. Going through a local pointer to the list for the Insert alone is 7 off.
 void Unk17C7AC::vfunc_24() {
-    owner->Sort(this, GetPriority());
+    owner->Sort(this);
 }
 #endif
 

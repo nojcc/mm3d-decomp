@@ -3,6 +3,6 @@
  * in the game. Written from the game's code. */
 #include "sound/loader.h"
 
-extern "C" void FUN_005d5e6c(Unk5D5E6C* self) {
-    FUN_005d5e74(&self->unk_4);
+extern "C" void FUN_005d5e6c(Unk60CC2C* self) {
+    FUN_005d5e74(&self->reader);
 }

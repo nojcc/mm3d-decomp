@@ -3,7 +3,7 @@
  * from the game's code. */
 #include "sound/loader.h"
 
-extern "C" void FUN_005d5e74(Unk5D5E74* self) {
-    self->unk_0 = 0;
-    self->unk_4 = 0;
+extern "C" void FUN_005d5e74(Unk1CDC1C* self) {
+    self->unk_0 = NULL;
+    self->unk_4 = NULL;
 }

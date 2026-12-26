@@ -13347,3 +13347,34 @@ run,address,name,outcome,words_off,reason
 46,00165458,FUN_00165458,near_miss,50,"divides the player's memory among what it keeps; ten forms. The game keeps the memory's end in a register and the size on the stack, RVCT the reverse"
 46,005d1174,FUN_005d1174,near_miss,15,slot 4 of the vtables at 0x63B09C and 0x639DCC; about 20 forms. Registers of the item and its list
 46,005d1d8c,Unk63B1C8_Read,near_miss,5,retry (the sound library's compiler setting is known now): about ten forms; the order of the stores. 4 words off with the game's compiler
+47,005d6350,_ZN9Unk5D635012FUN_005d6350EP14SoundCommand41,match,0,"reads a stream file's header, checks it and gives the command what the channels need; about 20 forms before the one that matches"
+47,00130ee8,_ZN9Unk193F3412FUN_00130ee8Ev,match,0,"one step of a player: its fades, what they come to, and what that gives its voice; about 30 forms before the one that matches"
+47,00193e1c,_ZN9Unk193F3412FUN_00193e1cEi,match,0,"stops a player, after a fade when it has steps to take"
+47,00193ee8,_ZN9Unk193F3412FUN_00193ee8Efi,match,0,starts a fade of a player over a number of steps
+47,00155050,_ZN9Unk5D413812FUN_00155050EP9Unk193F34,match,0,gives a player's owner a new priority for it; in src/sound/unk_193f34.cpp
+47,005d4138,_ZN9Unk5D413812FUN_005d4138EP9Unk193F34,match,0,retry (the function it leads to has its own row): puts a player in its owner's list by priority
+47,005d69cc,_ZN9Unk5D635012FUN_005d69ccEv,match,0,retry (taking an entry out of a list goes through a position): waits for a stream's tasks and closes its file
+47,005d4178,_ZN9Unk193F3412FUN_005d4178Eh,match,0,a player's byte at +0x99; now a method in src/sound/unk_193f34.cpp
+47,005d4a44,_ZN9Unk19405C12FUN_005d4a44EPv,match,0,retry (the next function has its own row): hands its object to 0x5D4A48; in src/sound/unk_5d4a44.cpp
+47,001ccca4,_ZN9Unk1B5E048vfunc_14Ev,match,0,slot 5 of a sequence's voice: calls the method after it; in src/sound/unk_1ccca4.cpp
+47,0061b1c8,__sti___14_unk_61b1c8_cpp,match,0,"the library's static initialiser: seven pairs, five curve objects and the object at 0x7B2E70; twelve forms of how the pair after the seven is cleared"
+47,005d5d50,FUN_005d5d50,match,0,reads two halfwords for each channel of one block; about 50 forms of the offset and the loop before the one that matches
+47,00155078,_ZN9Unk5D413812FUN_00155078EP9Unk193F34,near_miss,20,"puts a player where its priority belongs in its owner's list; 14 forms. How the player's own priority is limited, and registers"
+47,0060cf58,FUN_0060cf58,near_miss,39,"a wave sound's settings and its tracks, from the archive's information, with defaults for an older file; 26 forms. The order of the two halves for the file's version, and of the shifted bytes of a word"
+47,005d7bc0,FUN_005d7bc0,near_miss,21,"starts a note on a sequence's track, or changes the one that is tied; about 40 forms. The order of the first product's loads, and which words of the note's information are copied together"
+47,005d674c,_ZN9Unk5D635012FUN_005d674cEP14SoundCommand41,near_miss,11,retry (its types are known now): reads a stream's header into its command; the game reads a field again before each loop and takes a remainder in other registers
+47,005d7370,_ZN9Unk5D635012FUN_005d7370EP14SoundCommand42PPvjj,near_miss,23,"retry (its types are known now): reads a block of the second kind of stream; about 20 forms. A field read again between two stores, and how the last loop is unrolled"
+47,005d1e68,FUN_005d1e68,near_miss,10,"starts a wave sound: finds its file and its waves, or asks for them to be loaded; about 40 forms. A flag and the wave in each other's registers, and one stack slot"
+47,005d47d8,_ZN9Unk17C7AC8vfunc_24Ev,near_miss,10,"retry (a position can take an entry out of its list): registers only, the player and its new priority"
+47,005d5170,_ZN9Unk19416C8vfunc_24Ev,near_miss,26,"retry (a position can take an entry out of its list): the game limits the first priority with usat, RVCT with two compares"
+47,005dafcc,_ZN9Unk194B148vfunc_24Ev,near_miss,26,"retry (a position can take an entry out of its list): as 0x5D5170, for the wave player"
+47,005d3e84,_ZN9Unk193F348vfunc_30Ev,near_miss,40,"retry (a position can take an entry out of its list): the order the values are read in, and registers"
+47,005d3050,FUN_005d3050,near_miss,284,starts a wave's voice with its four tracks; eleven forms. The game keeps pointers to several fields across the loop and puts every argument on the stack
+47,005d3668,FUN_005d3668,near_miss,120,starts a sequence's voice with its banks and waves; 58 forms. The code is within six words of the game's length; the places on the stack differ
+47,005d6bf8,_ZN9Unk5D635012FUN_005d6bf8EP14SoundCommand42PPvjj,near_miss,136,"reads a block of the first kind of stream, with its loops; 13 forms, 476 words of 478. Values read again around the loop's step, and registers"
+47,0060e224,FUN_0060e224,near_miss,6,"reads one command of a sequence's track; about 1,000 forms. Two values that hold 0 are set in another order, and two registers in the note's part"
+47,005d54e8,_ZN9Unk63B3A8D1Ev,match,0,"slot 0 of the vtable at 0x63B3A8, its empty destructor: the static initialiser at 0x61B1C8 registers it; now in src/game/grezzo/class_0063b3a8.cpp"
+47,005d54ec,_ZN9Unk63B3BCD1Ev,match,0,"slot 0 of the vtable at 0x63B3BC, its empty destructor: the static initialiser at 0x61B1C8 registers it; now in src/game/grezzo/class_0063b3a8.cpp"
+47,005d5718,_ZN9Unk63B430D1Ev,match,0,"slot 0 of the vtable at 0x63B430, its empty destructor: the static initialiser at 0x61B1C8 registers it; now in src/game/grezzo/class_0063b3a8.cpp"
+47,005d59b4,_ZN9Unk63B480D1Ev,match,0,"slot 0 of the vtable at 0x63B480, its empty destructor: the static initialiser at 0x61B1C8 registers it; now in src/game/grezzo/class_0063b3a8.cpp"
+47,005d59b8,_ZN9Unk63B494D1Ev,match,0,"slot 0 of the vtable at 0x63B494, its empty destructor: the static initialiser at 0x61B1C8 registers it; now in src/game/grezzo/class_0063b3a8.cpp"

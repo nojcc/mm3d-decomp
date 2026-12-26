@@ -1826,21 +1826,6 @@ void FUN_005d41d8(void) {
 void FUN_005d50c4(void) {
 }
 
-void FUN_005d54e8(void) {
-}
-
-void FUN_005d54ec(void) {
-}
-
-void FUN_005d5718(void) {
-}
-
-void FUN_005d59b4(void) {
-}
-
-void FUN_005d59b8(void) {
-}
-
 void FUN_005d6304(void) {
 }
 

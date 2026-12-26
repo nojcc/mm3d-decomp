@@ -1,21 +1,22 @@
 /* RVCT 4.1 b1049 matched TU. */
-/* The settings several sound players share (include/sound/player.h): takes a player out of both lists, and tells
- * whether another can be added. Its own file, as Unk193F34::vfunc_10 calls the first out of line. The names are
- * placeholders. Written from the game's code. */
+/* The settings several sound players share (include/sound/player.h): takes a player out of both lists, moves
+ * one to its place in the second, and tells whether another can be added. Its own file, as Unk193F34's methods call the
+ * first two out of line. The names are placeholders. Written from the game's code. */
 #include "sound/player.h"
 
-#ifdef NON_MATCHING
-// 4 words off: the order of the two arguments of each Remove. The same calling the list directly. With the lists in
-// local pointers the saved registers swap as well.
 void Unk5D4138::FUN_005d4138(Unk193F34* player) {
     unk_0C.Remove(player);
     unk_00.Remove(player);
     FUN_005d416c(player, this);
 }
-#endif
+
+void Unk5D4138::FUN_00155050(Unk193F34* player) {
+    unk_0C.Remove(player);
+    FUN_00155078(player);
+}
 
 static inline s32 GetClampedPriority(const Unk193F34* player) {
-    return CLAMP(player->unk_99 + player->unk_50, 0, 127);
+    return CLAMP(player->unk_99 + player->unk_30.unk_20, 0, 127);
 }
 
 bool Unk5D4138::FUN_005d10ac(s32 priority) {

@@ -11,8 +11,22 @@
 #include "sound/voice.h"
 #include "z3Docarina.h"
 
+// What a sound is played with, apart from its player's own values: volume, pitch and the rest.
 struct Unk193F34Transform {
-    Unk193F34Transform() : a(1.0f), b(1.0f), c(0.0f), d(0.0f), e(0.0f) {
+    Unk193F34Transform()
+        : a(1.0f), b(1.0f), c(0.0f), d(0.0f), e(0.0f), unk_14(0.0f), unk_18(0.0f), unk_1C(0), unk_20(0), unk_24(0) {
+    }
+    void operator=(const Unk193F34Transform& other) {
+        a = other.a;
+        b = other.b;
+        c = other.c;
+        d = other.d;
+        e = other.e;
+        unk_14 = other.unk_14;
+        unk_18 = other.unk_18;
+        unk_1C = other.unk_1C;
+        unk_20 = other.unk_20;
+        unk_24 = other.unk_24;
     }
 
     /* 0x00 */ f32 a;
@@ -20,7 +34,22 @@ struct Unk193F34Transform {
     /* 0x08 */ f32 c;
     /* 0x0C */ f32 d;
     /* 0x10 */ f32 e;
-}; // size = 0x14
+    /* 0x14 */ f32 unk_14;
+    /* 0x18 */ f32 unk_18;
+    /* 0x1C */ s32 unk_1C;
+    /* 0x20 */ s32 unk_20;
+    /* 0x24 */ s32 unk_24;
+}; // size = 0x28
+
+// Three more of a player's values: a volume, a pitch and one that is added.
+struct Unk193F34Values {
+    Unk193F34Values() : volume(1.0f), pitch(1.0f), unk_8(0.0f) {
+    }
+
+    /* 0x0 */ f32 volume;
+    /* 0x4 */ f32 pitch;
+    /* 0x8 */ f32 unk_8;
+}; // size = 0xC
 
 // A value that goes from one float to another in limit steps.
 struct Unk19A150 {
@@ -45,12 +74,22 @@ struct Unk19A150 {
         limit = steps;
         count = 0;
     }
+    // The same, with Get out of line.
+    void FadeTo(f32 value, s32 steps) {
+        from = FUN_00137e3c();
+        to = value;
+        limit = steps;
+        count = 0;
+    }
     f32 FUN_00137e3c() const;             // 0x137E3C: Get, out of line
     void FUN_001c6acc(f32 to, s32 limit); // 0x1C6ACC: starts from where it is now
     void Step() {
         if (count < limit) {
             count++;
         }
+    }
+    bool IsDone() const {
+        return count >= limit;
     }
 
     /* 0x0 */ f32 from;
@@ -87,6 +126,8 @@ extern u32 D_006A4084; // the number the next player set up gets
 
 // What a player's unk_10 leads to: the settings that several players share, with two lists of them.
 struct Unk5D4138 {
+    void FUN_00155050(Unk193F34* player); // 0x155050: moves the player to its place in the second list
+    void FUN_00155078(Unk193F34* player); // 0x155078: puts the player in its place, by priority, in the second list
     void FUN_005d4138(Unk193F34* player); // 0x5D4138: takes the player out of both lists
     bool FUN_005d10ac(s32 priority);      // 0x5D10AC: whether a player of that priority can be added
 
@@ -102,7 +143,7 @@ struct Unk5D4138 {
     /* 0x4C */ f32 unk_4C;
     /* 0x50 */ f32 unk_50;
     /* 0x54 */ f32 unk_54;
-    /* 0x58 */ u8 unk_58; // set: a new player needs more than the lowest priority, not as much
+    /* 0x58 */ s8 unk_58; // set: a new player needs more than the lowest priority, not as much
 };
 
 extern "C" void FUN_005d416c(Unk193F34* player, Unk5D4138* settings); // 0x5D416C: the player has no settings any more
@@ -114,6 +155,25 @@ struct Unk193F34Block {
 
     /* 0x0 */ void* start;
     /* 0x4 */ u32 size;
+};
+
+// Where a player's values come from, when it has one of these.
+struct Unk193F34Source {
+    /* 0x00 */ char unk_00[0x48];
+    /* 0x48 */ Unk193F34Values values;
+};
+
+// What a player calls at each update.
+struct Unk193F34Callback1C {
+    virtual void vfunc_00();
+    virtual void vfunc_04();
+    virtual void vfunc_08(void* block, s32 id, Unk193F34Transform* transform); // changes the transform
+};
+
+struct Unk193F34Callback20 {
+    virtual void vfunc_00();
+    virtual void vfunc_04();
+    virtual void vfunc_08(void* block, Unk193F34* player);
 };
 
 struct Unk193F34 {
@@ -132,36 +192,33 @@ struct Unk193F34 {
     virtual void vfunc_2C();           // [11] 0x5D4030
     virtual void vfunc_30();           // [12] 0x5D3E84: sends the volume, pitch and the rest to the sound thread
 
-    // unk_50 plus unk_99, from 0 to 127: the lists are kept in this order.
+    // unk_30.unk_20 plus unk_99, from 0 to 127: the lists are kept in this order.
     s32 GetPriority() const {
-        return SoundClamp<s32>(unk_99 + unk_50, 0, 127);
+        return SoundClamp<s32>(unk_99 + unk_30.unk_20, 0, 127);
     }
 
-    void FUN_005d3dc0(bool arg1);         // 0x5D3DC0
-    void FUN_005d3e1c(bool arg1);         // 0x5D3E1C
-    void FUN_005d3e78(u8 arg1, s32 arg2); // 0x5D3E78: sets the two parts of the priority
-    void FUN_005d4080(bool arg1);         // 0x5D4080
+    void FUN_00130ee8();                      // 0x130EE8: the player's update
+    void FUN_00193e1c(s32 steps);             // 0x193E1C: stops it, after a fade of that many steps
+    void FUN_00193ee8(f32 volume, s32 steps); // 0x193EE8: fades it to that volume
+    void FUN_005d4178(u8 priority);           // 0x5D4178: sets the part of the priority at unk_99
+    void FUN_005d3dc0(bool arg1);             // 0x5D3DC0
+    void FUN_005d3e1c(bool arg1);             // 0x5D3E1C
+    void FUN_005d3e78(u8 arg1, s32 arg2);     // 0x5D3E78: sets the two parts of the priority
+    void FUN_005d4080(bool arg1);             // 0x5D4080
 
     /* 0x004 */ u32 unk_04;
     /* 0x008 */ Unk193F34HandleRef unk_08; // the two handles that lead to this player
     /* 0x00C */ Unk193F34HandleRef unk_0C;
     /* 0x010 */ Unk5D4138* unk_10;
-    /* 0x014 */ s32 unk_14;
+    /* 0x014 */ Unk193F34Source* unk_14;
     /* 0x018 */ LinkList* unk_18; // the list that holds unk_10C; FUN_00193e10 clears it
-    /* 0x01C */ s32 unk_1C;
-    /* 0x020 */ s32 unk_20;
+    /* 0x01C */ Unk193F34Callback1C* unk_1C;
+    /* 0x020 */ Unk193F34Callback20* unk_20;
     /* 0x024 */ struct Unk193F34Pool* pool; // where unk_28 came from
     /* 0x028 */ void* unk_28;
     /* 0x02C */ s32 unk_2C;
     /* 0x030 */ Unk193F34Transform unk_30;
-    /* 0x044 */ f32 unk_44;
-    /* 0x048 */ f32 unk_48;
-    /* 0x04C */ s32 unk_4C;
-    /* 0x050 */ s32 unk_50;
-    /* 0x054 */ s32 unk_54;
-    /* 0x058 */ f32 unk_58;
-    /* 0x05C */ f32 unk_5C;
-    /* 0x060 */ f32 unk_60;
+    /* 0x058 */ Unk193F34Values unk_58;
     /* 0x064 */ Unk19A150 unk_64;
     /* 0x074 */ Unk19A150 unk_74;
     /* 0x084 */ Unk19A150 unk_84;
@@ -218,8 +275,10 @@ struct Unk193F34Owner {
     }
 
     // Moves the player to its place by priority in the first list.
-    void Sort(Unk193F34* player, s32 priority) {
-        list1.list.Remove(&player->link);
+    void Sort(Unk193F34* player) {
+        s32 priority = player->GetPriority();
+
+        list1.Remove(player);
 
         SoundListIterator<Unk193F34, 0xF4> it = list1.list.head.next;
 
@@ -228,7 +287,7 @@ struct Unk193F34Owner {
                 break;
             }
         }
-        list1.list.Insert(it.node, &player->link);
+        list1.Insert(it, player);
     }
 
     /* 0x00 */ u8* memory;

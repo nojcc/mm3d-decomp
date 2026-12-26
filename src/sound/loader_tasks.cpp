@@ -11,9 +11,6 @@ static inline void Free(Unk63B6C0FreeList* freeList, Unk63B4F8* task) {
     }
 }
 
-#ifdef NON_MATCHING
-// 2 words off: the game takes the list's address before the node's for the Remove. The same with the task's node taken
-// from the position, and with the position stepped by itself.
 void Unk5D6350::FUN_005d69cc() {
     typedef SoundList<Unk63B4F8, 0x48>::Iterator Iterator;
 
@@ -31,15 +28,13 @@ void Unk5D6350::FUN_005d69cc() {
         file = NULL;
     }
 }
-#endif
 
 void Unk63B4F8::vfunc_08() {
     Unk5D6350* loader = this->loader;
-    Unk5D6BF8Args args;
+    void** buffers = this->buffers;
+    u32 arg2 = unk_3C;
+    u32 skip = this->skip;
 
-    args.unk_0 = unk_1C;
-    args.unk_4 = unk_3C;
-    args.unk_8 = unk_40;
     if (!loader->unk_55) {
         SoundCommandList* list = FUN_0017d1e0();
         SoundCommand42* command = NewSoundCommand<SoundCommand42>(list);
@@ -48,10 +43,10 @@ void Unk63B4F8::vfunc_08() {
         command->id = 42;
         switch (loader->kind) {
             case 0:
-                ok = loader->FUN_005d6bf8(command, args);
+                ok = loader->FUN_005d6bf8(command, buffers, arg2, skip);
                 break;
             case 1:
-                ok = loader->FUN_005d7370(command, args);
+                ok = loader->FUN_005d7370(command, buffers, arg2, skip);
                 break;
             default:
                 ok = false;

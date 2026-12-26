@@ -26,10 +26,10 @@ void Unk19416C::vfunc_10() {
 }
 
 #ifdef NON_MATCHING
-// About 27 words off: the game limits the player's own priority with a usat, though the ones in the loop with compares,
+// About 26 words off: the game limits the player's own priority with a usat, though the ones in the loop with compares,
 // and keeps the player in r0 through the loop. CLAMP gives the usat, but then the walk is not inlined.
 void Unk19416C::vfunc_24() {
-    owner->Sort(this, GetPriority());
+    owner->Sort(this);
 }
 #endif
 
@@ -117,10 +117,10 @@ void Unk194B14::vfunc_10() {
 }
 
 #ifdef NON_MATCHING
-// About 27 words off: the game limits the player's own priority with a usat, though the ones in the loop with compares,
+// About 26 words off: the game limits the player's own priority with a usat, though the ones in the loop with compares,
 // and keeps the player in r0 through the loop. CLAMP gives the usat, but then the walk is not inlined.
 void Unk194B14::vfunc_24() {
-    owner->Sort(this, GetPriority());
+    owner->Sort(this);
 }
 #endif
 
