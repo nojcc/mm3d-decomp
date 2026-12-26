@@ -9,12 +9,7 @@
 #include "sound/archive_stream.h"
 
 // Which file an item of the archive is in. An id is a kind in the top byte and an index below; what else a lookup gives
-// depends on the kind.
-struct Unk180248Out { // kind 1: a sound
-    /* 0x00 */ u32 fileId;
-    /* 0x04 */ char unk_04[0x18];
-}; // size = 0x1C
-
+// depends on the kind. Unk180248Out (include/sdk/sound_archive.h) is the one for a sound.
 struct Unk1801F0Out { // kind 3: a bank
     Unk1801F0Out() : fileId(0xFFFFFFFF) {
     }
@@ -37,16 +32,6 @@ struct Unk60B6D8Out { // kind 6: a group
 
     /* 0x0 */ u32 fileId;
     /* 0x4 */ u32 unk_4;
-};
-
-// Where a file is in the archive.
-struct Unk1802A0Out {
-    Unk1802A0Out() : unk_0(0xFFFFFFFF), offset(0xFFFFFFFF), size(0) {
-    }
-
-    /* 0x0 */ u32 unk_0;
-    /* 0x4 */ u32 offset; // from the archive's block of files
-    /* 0x8 */ u32 size;
 };
 
 // What can be put in front of an archive. While it is on, each lookup asks it as well.
@@ -81,6 +66,9 @@ struct Unk60B6D8Override {
     }
     s32 Get2C(u32 id, void* out) {
         return isOn ? vfunc_2C(id, out) : 0;
+    }
+    s32 Get30(u32 id, void* out, s32 arg3 = 0) {
+        return isOn ? vfunc_30(id, out, arg3) : 0;
     }
     s32 Get38(u32 id, void* out) {
         return isOn ? vfunc_38(id, out) : 0;
@@ -241,6 +229,30 @@ struct Unk5D5F2C {
     /* 0x0 */ u32 fileId;
     /* 0x4 */ const void* data;
 }; // size = 0x8
+
+// What a wave's voice is to load: a sound's file, and what it belongs to.
+struct Unk1B5CD8Files {
+    Unk1B5CD8Files() : archive(NULL), files(NULL), owner(NULL), unk_14(NULL) {
+    }
+
+    /* 0x00 */ Unk63B0D4* archive;
+    /* 0x04 */ struct Unk63B168* files;
+    /* 0x08 */ struct Unk5D1114* owner;
+    /* 0x0C */ Unk5D5F2C item;
+    /* 0x14 */ void* unk_14;
+}; // size = 0x18
+
+// The same for a sequence, with its banks.
+struct Unk1B5E04Files {
+    Unk1B5E04Files() : archive(NULL), files(NULL), owner(NULL) {
+    }
+
+    /* 0x00 */ Unk63B0D4* archive;
+    /* 0x04 */ struct Unk63B168* files;
+    /* 0x08 */ struct Unk5D1114* owner;
+    /* 0x0C */ Unk5D5F2C sequence;
+    /* 0x14 */ Unk5D5F2C banks[4];
+}; // size = 0x34
 
 // A reader of a wave sound file, "CWSD", and what it gives for one of the sounds.
 struct Unk17CF94 {

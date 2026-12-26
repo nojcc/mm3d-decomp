@@ -695,6 +695,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0015550c,FUN_0015550c,,,
 00155534,FUN_00155534,,,
 00155b9c,FUN_00155b9c,,,
+00155cfc,FUN_00155cfc,_ZN16SoundCommandListC1Ev,,
 00155d54,FUN_00155d54,,,
 00155d68,FUN_00155d68,,,
 00155d7c,FUN_00155d7c,,,
@@ -931,6 +932,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0016bbec,FUN_0016bbec,,,
 0016bbfc,FUN_0016bbfc,,,
 0016bc08,FUN_0016bc08,,,
+0016bc98,FUN_0016bc98,_ZN16SoundCommandListD1Ev,,
 0016bcd4,FUN_0016bcd4,,,
 0016e4b8,__aeabi_lasr,,,
 0016e4e0,__aeabi_memclr,,,
@@ -1223,10 +1225,12 @@ vaddr,name,mangled,candidate,candidate_evidence
 00194028,FUN_00194028,_ZN9Unk63B28CC1Ev,,
 0019405c,FUN_0019405c,_ZN9Unk19405C12FUN_0019405cEv,,"returns a guarded function-local static object"
 0019410c,FUN_0019410c,,,
+0019416c,FUN_0019416c,_ZN9Unk19416CC1EP14Unk193F34Owner,,
 001945e4,FUN_001945e4,,,
 00194668,FUN_00194668,_ZN9Unk199148C1EPva,,
 00194780,FUN_00194780,_ZN9Unk194780C1Ev,,
 00194ac0,FUN_00194ac0,_ZN9Unk63B5F4C1Ev,,
+00194b14,FUN_00194b14,_ZN9Unk194B14C1EP14Unk193F34Owner,,
 00194b4c,AnimPlayerList_Update,_ZN14AnimPlayerList6UpdateEv,,
 00194bb4,FUN_00194bb4,,,
 00194bd4,FUN_00194bd4,,,
@@ -1369,6 +1373,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 001b5788,FUN_001b5788,,,
 001b5c88,FUN_001b5c88,_ZN9Unk63B4F8C1Ev,,
 001b5cb4,FUN_001b5cb4,_ZN9Unk1B5CB4C1Ev,,
+001b5cd8,FUN_001b5cd8,_ZN9Unk1B5CD8C1Ev,,
 001b5d68,FUN_001b5d68,_ZN9Unk1B5D68C2Ev,,
 001b5e04,FUN_001b5e04,_ZN9Unk1B5E04C1Ev,,
 001b6518,FUN_001b6518,,,
@@ -1482,7 +1487,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 001c24f0,FUN_001c24f0,,,
 001c252c,FUN_001c252c,,,
 001c2564,FUN_001c2564,,,
-001c29b4,FUN_001c29b4,_ZN9Unk1B5CD812FUN_001c29b4EPK13Unk1C29B4InfoPK14Unk1C29B4Range,,
+001c29b4,FUN_001c29b4,_ZN9Unk1B5CD812FUN_001c29b4EPK13Unk1C29B4InfoPK14Unk1B5CD8Files,,
 001c3d70,FUN_001c3d70,,,
 001c3e60,FUN_001c3e60,,,
 001c40cc,FUN_001c40cc,,,
@@ -8057,6 +8062,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 005d5b60,FUN_005d5b60,_ZN9Unk63B4A812FUN_005d5b60Ev,,
 005d5b8c,FUN_005d5b8c,_ZN9Unk63B4A8C1Ev,,
 005d5bd0,FUN_005d5bd0,_ZN9Unk63B4A8D1Ev,,
+005d5e6c,FUN_005d5e6c,,,
 005d5e74,FUN_005d5e74,,,"""a function of its own: 0x5D5E6C ends in a tail call to it, which --branchnop made a NOP"""
 005d5e84,FUN_005d5e84,,,
 005d5ea8,FUN_005d5ea8,,,
@@ -8112,6 +8118,8 @@ vaddr,name,mangled,candidate,candidate_evidence
 005d8910,FUN_005d8910,_ZN9Unk1B5CD88vfunc_14Ev,,"slot 3 of the vtable at 0x63B564"
 005d8950,FUN_005d8950,_ZN9Unk1B5CD88vfunc_18Eb,,"slot 4 of the vtable at 0x63B564"
 005d898c,FUN_005d898c,_ZN9Unk1B5CD88vfunc_10Ev,,
+005d8998,FUN_005d8998,_ZThn80_N9Unk1B5CD814Entry_vfunc_08Ev,,slot 2 of the vtable at 0x63B5A0
+005d89a0,FUN_005d89a0,_ZN9Unk1B5CD814Entry_vfunc_08Ev,,
 005d8c1c,FUN_005d8c1c,_ZN9Unk1B5CD88vfunc_0CEv,,
 005d8d3c,FUN_005d8d3c,_ZN9Unk1B5D688vfunc_08Ev,,"slot 0 of the vtable at 0x63B5C4 (initialises the base of 0x63B564)"
 005d8da4,FUN_005d8da4,,,
@@ -8123,13 +8131,17 @@ vaddr,name,mangled,candidate,candidate_evidence
 005d9890,FUN_005d9890,_ZN9Unk63B6408vfunc_08Ev,,
 005d9ad0,FUN_005d9ad0,_ZN9Unk63B64012FUN_005d9ad0Ev,,"whether an item of 0x63B35C's lists has finished"
 005d9aec,FUN_005d9aec,_ZN9Unk63B64012FUN_005d9aecEv,,"stops an item of 0x63B35C's lists"
+005d9c0c,FUN_005d9c0c,_ZN9Unk1B5E0412FUN_005d9c0cEv,,
 005d9de4,FUN_005d9de4,,,
 005d9e10,FUN_005d9e10,_ZN9Unk1B5E048vfunc_20EP13Unk63B520Node,,
 005d9e14,FUN_005d9e14,_ZN9Unk1B5E0412FUN_005d9e14EtP9Unk63B520,,
 005d9e84,FUN_005d9e84,_ZN9Unk1B5E048vfunc_18Eb,,"slot 4 of the vtable at 0x63B65C"
 005d9ec4,FUN_005d9ec4,_ZN9Unk1B5E048vfunc_10Ev,,
 005d9ed0,FUN_005d9ed0,,,
+005d9f00,FUN_005d9f00,_ZThn80_N9Unk1B5E0414Entry_vfunc_08Ev,,slot 2 of the vtable at 0x63B69C
+005d9f08,FUN_005d9f08,_ZN9Unk1B5E0414Entry_vfunc_08Ev,,
 005da2a0,FUN_005da2a0,_ZN9Unk1B5E048vfunc_0CEv,,
+005da384,FUN_005da384,_ZN9Unk1B5E0412FUN_005da384Ev,,
 005da574,FUN_005da574,_ZN9Unk63B6C06CreateEP9Unk1B5E04,,"slot 0 of the vtable at 0x63B6C0: builds a 0x63B5E0 object in a block from the free list"
 005da5ac,FUN_005da5ac,_ZN9Unk63B6C07DestroyEP9Unk63B5E0,,"slot 1 of the vtable at 0x63B6C0: destroys the object and pushes its block"
 005da5e8,FUN_005da5e8,,,

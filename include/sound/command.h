@@ -16,6 +16,9 @@ struct SoundCommand {
 
 // The game has two, at 0x7C47E0 (FUN_001665a8) and 0x7C4970 (FUN_0017d1e0).
 struct SoundCommandList {
+    SoundCommandList();  // 0x155CFC
+    ~SoundCommandList(); // 0x16BC98
+
     /* 0x000 */ char unk_000[0xB4];
     /* 0x0B4 */ char unk_0B4[0xB8]; // the queue of finished batches
     /* 0x16C */ SoundCommand* first;

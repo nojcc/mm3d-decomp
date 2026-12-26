@@ -59,17 +59,57 @@ struct Unk1BD4CCTable {
 };
 
 struct Unk1BD4CC {
-    const Unk1BD4CCTable* GetTable6() const {
-        return (const Unk1BD4CCTable*)((const u8*)this + table6Offset);
+    // The entry of an id, or NULL for one of another kind.
+    const void* GetEntry1(u32 id) const {
+        if (id >> 24 != 1) {
+            return NULL;
+        }
+        return ((const Unk1BD4CCTable*)((const u8*)this + table1Offset))->Get(id & 0xFFFFFF);
+    }
+    const void* GetEntry2(u32 id) const {
+        if (id >> 24 != 2) {
+            return NULL;
+        }
+        return ((const Unk1BD4CCTable*)((const u8*)this + table0Offset))->Get(id & 0xFFFFFF);
+    }
+    const void* GetEntry3(u32 id) const {
+        if (id >> 24 != 3) {
+            return NULL;
+        }
+        return ((const Unk1BD4CCTable*)((const u8*)this + tableOffset))->Get(id & 0xFFFFFF);
+    }
+    const void* GetEntry4(u32 id) const {
+        if (id >> 24 != 4) {
+            return NULL;
+        }
+        return ((const Unk1BD4CCTable*)((const u8*)this + table4Offset))->Get(id & 0xFFFFFF);
+    }
+    const void* GetEntry5(u32 id) const {
+        if (id >> 24 != 5) {
+            return NULL;
+        }
+        return ((const Unk1BD4CCTable*)((const u8*)this + table5Offset))->Get(id & 0xFFFFFF);
+    }
+    const void* GetEntry6(u32 id) const {
+        if (id >> 24 != 6) {
+            return NULL;
+        }
+        return ((const Unk1BD4CCTable*)((const u8*)this + table6Offset))->Get(id & 0xFFFFFF);
     }
 
-    /* 0x00 */ char unk_00[0xC];
+    /* 0x00 */ char unk_00[0x4];
+    /* 0x04 */ u32 table1Offset;
+    /* 0x08 */ char unk_08[0x4];
     /* 0x0C */ u32 table0Offset;
     /* 0x10 */ char unk_10[0x4];
     /* 0x14 */ u32 tableOffset;
-    /* 0x18 */ char unk_18[0xC];
+    /* 0x18 */ char unk_18[0x4];
+    /* 0x1C */ u32 table5Offset;
+    /* 0x20 */ char unk_20[0x4];
     /* 0x24 */ u32 table6Offset;
-    /* 0x28 */ char unk_28[0xC];
+    /* 0x28 */ char unk_28[0x4];
+    /* 0x2C */ u32 table4Offset;
+    /* 0x30 */ char unk_30[0x4];
     /* 0x34 */ u32 table2Offset;
 };
 
@@ -214,9 +254,37 @@ struct Unk1CDC1C {
     /* 0x4 */ void* unk_4;
 };
 
+// What FUN_0016aaf0 gives for a sound.
+struct Unk180248Out {
+    /* 0x00 */ u32 fileId;
+    /* 0x04 */ u32 unk_04;
+    /* 0x08 */ u32 unk_08;
+    /* 0x0C */ u32 unk_0C;
+    /* 0x10 */ u32 unk_10;
+    /* 0x14 */ u8 unk_14;
+    /* 0x15 */ u8 unk_15;
+    /* 0x16 */ u8 unk_16;
+    /* 0x18 */ char unk_18[0x4];
+}; // size = 0x1C
+
+// Where a file is: in the archive, or outside it with a path.
+struct Unk1802A0Out {
+    Unk1802A0Out() : size(0xFFFFFFFF), offset(0xFFFFFFFF), path(NULL) {
+    }
+
+    /* 0x0 */ u32 size;
+    /* 0x4 */ s32 offset; // from the archive's block of files, -1 for none
+    /* 0x8 */ const void* path;
+};
+
 extern "C" {
-void* FUN_001bd4cc(Unk1BD4CC* self, u32 id);                 // 0x1BD4CC: the entry of an id of kind 3
-void* FUN_001bd534(Unk1BD4CC* self, u32 id);                 // 0x1BD534: the entry of an id of kind 2
+s32 FUN_001bd83c(u32* p, u32* out, s32 key);                             // 0x1BD83C: a key's value in a list of them
+bool FUN_0016aaf0(Unk1BD798* self, u32 id, Unk180248Out* out);           // 0x16AAF0: an entry of kind 1
+s32 FUN_00199244(Unk1BD798* self, u32 id, u32* fileId);                  // 0x199244: one of kind 3
+bool FUN_00199314(Unk1BD798* self, u32 id, struct Unk198B04Out* out);    // 0x199314: one of kind 5
+bool FUN_001bd798(Unk1BD798* self, u32 id, Unk1802A0Out* out, s32 arg3); // 0x1BD798: where a file is
+void* FUN_001bd4cc(Unk1BD4CC* self, u32 id);                             // 0x1BD4CC: the entry of an id of kind 3
+void* FUN_001bd534(Unk1BD4CC* self, u32 id);                             // 0x1BD534: the entry of an id of kind 2
 Unk1BD508Ref FUN_001bd508(Unk1BD4CC* self, u32 id);          // 0x1BD508: the entry of an id, whatever its kind
 s32 FUN_001bd734(Unk1BD508Ref ref);                          // 0x1BD734: 0 or 1 for the entry's kind, else 2
 void* FUN_001bd708(Unk1BD508Ref ref);                        // 0x1BD708: the data of kind 1

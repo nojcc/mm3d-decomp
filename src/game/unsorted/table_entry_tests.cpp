@@ -11,8 +11,6 @@ typedef struct Unk60EA20 {
 
 extern "C" {
 
-s32 FUN_001bd83c(u32* p, u32* out, s32 key); // 0x1BD83C
-
 bool FUN_0060c6bc(Unk60C724* self) {
     u32 value;
 
@@ -23,8 +21,6 @@ bool FUN_0060c6bc(Unk60C724* self) {
 }
 
 extern char D_006B0984;
-s32 FUN_001bd83c(u32* p, u32* out, s32 key); // 0x1BD83C
-
 void* FUN_0060ea20(Unk60EA20* self) {
     u32 offset;
     u8* p;

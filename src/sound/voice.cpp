@@ -34,7 +34,7 @@ void Unk1B5CD8::vfunc_08() {
     unk_5C = 0;
     channel = NULL;
     unk_5F = -1;
-    unk_A0 = 0;
+    state = 0;
     unk_A2 = 0;
     unk_A1 = 1;
 }
@@ -67,10 +67,86 @@ void Unk1B5CD8::vfunc_0C() {
         FUN_001cc85c(this);
         unk_A1 = 0;
     }
-    if (unk_A8 != NULL) {
-        pool->Free(unk_A8);
-        unk_A8 = NULL;
+    if (task != NULL) {
+        pool->Free(task);
+        task = NULL;
     }
+}
+
+inline Unk1B5CD8Loaded Unk1B5CD8::GetLoaded() const {
+    Unk1B5CD8Loaded loaded;
+
+    loaded.unk_0 = task->unk_34;
+    loaded.unk_4 = task->unk_38;
+    return loaded;
+}
+
+void Unk1B5CD8::Entry_vfunc_08() {
+    switch (state) {
+        case 1: {
+            if (pool == NULL) {
+                return;
+            }
+
+            Unk63B548* item = pool->Alloc();
+
+            if (item == NULL) {
+                return;
+            }
+            task = item;
+            state = 2;
+            item->Start(files);
+        }
+        // fallthrough
+        case 2: {
+            Unk63B548* item = task;
+
+            if (item->entry == NULL) {
+                Unk5D1114Entry* entry = FUN_005d1148(item->files.owner);
+
+                item->entry = entry;
+                if (entry == NULL) {
+                    return;
+                }
+                FUN_005d4540(entry);
+            }
+            switch (item->unk_14) {
+                case 0:
+                    FUN_001d0a6c(Unk19405C::FUN_0019405c(), item, 1);
+                    return;
+                case 3:
+                case 4:
+                    break;
+                default:
+                    return;
+            }
+            if (!task->ok) {
+                Finish();
+                return;
+            }
+            SetFiles(GetLoaded());
+        }
+        default:
+            break;
+    }
+    if (!unk_0C) {
+        return;
+    }
+    if (!unk_0D) {
+        return;
+    }
+    if (!unk_0E) {
+        if (unk_5C) {
+            if (channel == NULL) {
+                Finish();
+                return;
+            }
+        } else if (!FUN_005d8570()) {
+            Finish();
+            return;
+        }
+    }
+    FUN_005d86cc();
 }
 
 bool Unk1B5CD8::FUN_005d8570() {
@@ -114,11 +190,11 @@ bool Unk1B5CD8::FUN_005d8570() {
             return false;
         }
     }
-    FUN_005d44e0(&node->unk_094, unk_88.unk_04[0]);
-    FUN_005d4448(&node->unk_094, unk_88.unk_04[3]);
-    FUN_005d4468(&node->unk_094, unk_88.unk_04[1]);
-    node->unk_094.SetUnk18(unk_88.unk_04[2]);
-    FUN_005d43b4(&node->unk_094, unk_88.unk_04[4]);
+    FUN_005d44e0(&node->unk_094, unk_88.envelope.unk_0);
+    FUN_005d4448(&node->unk_094, unk_88.envelope.unk_3);
+    FUN_005d4468(&node->unk_094, unk_88.envelope.unk_1);
+    node->unk_094.SetUnk18(unk_88.envelope.unk_2);
+    FUN_005d43b4(&node->unk_094, unk_88.envelope.unk_4);
     node->unk_138 = unk_5D;
     FUN_001cc504(node->unk_1A8, unk_14.unk_1A);
     node->FUN_005da98c(&info, -1, start);
@@ -264,9 +340,9 @@ void Unk1B5E04::vfunc_0C() {
         FUN_001cc85c(this);
         unk_165 = 0;
     }
-    if (unk_178 != NULL) {
-        pool->Free(unk_178);
-        unk_178 = NULL;
+    if (task != NULL) {
+        pool->Free(task);
+        task = NULL;
     }
 }
 

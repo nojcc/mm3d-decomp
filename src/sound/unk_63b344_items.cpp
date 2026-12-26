@@ -13,7 +13,7 @@ bool Unk63B548::FUN_005d84c0() {
 
 void Unk63B548::FUN_005d84dc() {
     if (entry != NULL) {
-        FUN_005d1114(owner, entry);
+        FUN_005d1114(files.owner, entry);
     }
 }
 
@@ -26,6 +26,6 @@ bool Unk63B640::FUN_005d9ad0() {
 
 void Unk63B640::FUN_005d9aec() {
     if (entry != NULL) {
-        FUN_005d1114(owner, entry);
+        FUN_005d1114(files.owner, entry);
     }
 }

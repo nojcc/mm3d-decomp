@@ -87,7 +87,7 @@ struct Unk1B5D68 {
 // What a voice's wave information gives it.
 struct Unk60CB10 {
     /* 0x00 */ f32 unk_00;
-    /* 0x04 */ u8 unk_04[5]; // the envelope's numbers
+    /* 0x04 */ Unk1805E8Envelope envelope;
     /* 0x09 */ u8 unk_09;
     /* 0x0A */ u8 unk_0A;
     /* 0x0B */ u8 unk_0B;
@@ -105,11 +105,15 @@ struct Unk1C29B4Info {
     /* 0x8 */ s32 start;
 };
 
-// Two positions that it keeps.
-struct Unk1C29B4Range {
-    /* 0x00 */ Vec3f a;
-    /* 0x0C */ Vec3f b;
-}; // size = 0x18
+// The files of a wave's voice, once they are in memory.
+struct Unk1B5CD8Loaded {
+    Unk1B5CD8Loaded() : unk_8(0) {
+    }
+
+    /* 0x0 */ void* unk_0; // the wave information's
+    /* 0x4 */ void* unk_4; // the wave's
+    /* 0x8 */ s8 unk_8;
+};
 
 // A voice that plays one wave.
 struct Unk1B5CD8 : Unk1B5D68, Unk63B58C, Unk1D0F1C {
@@ -139,7 +143,22 @@ struct Unk1B5CD8 : Unk1B5D68, Unk63B58C, Unk1D0F1C {
         }
     }
 
-    void FUN_001c29b4(const Unk1C29B4Info* info, const Unk1C29B4Range* range); // 0x1C29B4: what to play
+    // Starts with the files that were loaded.
+    void SetFiles(const Unk1B5CD8Loaded& loaded) {
+        if (unk_0C) {
+            Finish();
+        }
+        state = 3;
+        unk_64 = loaded.unk_0;
+        unk_68 = loaded.unk_4;
+        unk_5F = loaded.unk_8;
+        unk_0C = 1;
+        FUN_001ccd78(FUN_001ccd24(), this);
+    }
+
+    inline Unk1B5CD8Loaded GetLoaded() const; // what its task loaded
+
+    void FUN_001c29b4(const Unk1C29B4Info* info, const Unk1B5CD8Files* files); // 0x1C29B4: what to play
 
     /* 0x5C */ bool unk_5C; // set once it has a channel
     /* 0x5D */ u8 unk_5D;
@@ -152,12 +171,12 @@ struct Unk1B5CD8 : Unk1B5D68, Unk63B58C, Unk1D0F1C {
     /* 0x78 */ Unk1C2074 unk_78;
     /* 0x88 */ Unk60CB10 unk_88;
     /* 0x9C */ Unk63B520Node* channel;
-    /* 0xA0 */ u8 unk_A0;
+    /* 0xA0 */ u8 state; // 1: no task yet, 2: a task loads its files, 3: they are loaded
     /* 0xA1 */ u8 unk_A1;
     /* 0xA2 */ u8 unk_A2; // set while the sound thread has it in its list
     /* 0xA4 */ struct Unk63B344* pool;
-    /* 0xA8 */ struct Unk63B548* unk_A8;
-    /* 0xAC */ Unk1C29B4Range range;
+    /* 0xA8 */ struct Unk63B548* task; // what loads its files
+    /* 0xAC */ Unk1B5CD8Files files;
 }; // size = 0xC4
 
 // One channel of a stream, and its blocks.
@@ -299,17 +318,12 @@ struct Unk5D5E84 {
     /* 0xC */ u8 unk_C;
 }; // size = 0x10
 
-// What it is to load: a sequence and its banks.
-struct Unk1B5E04Files {
-    Unk1B5E04Files() : unk_0(NULL), unk_4(NULL), unk_8(NULL) {
-    }
-
-    /* 0x00 */ void* unk_0;
-    /* 0x04 */ void* unk_4;
-    /* 0x08 */ void* unk_8;
-    /* 0x0C */ Unk5D5F2C sequence;
-    /* 0x14 */ Unk5D5F2C banks[4];
-}; // size = 0x34
+// Where a sequence starts.
+struct Unk1B5E04Start {
+    /* 0x0 */ u32 offset; // in its data
+    /* 0x4 */ u8 unit;    // 0: position is in ticks, 1: in milliseconds
+    /* 0x8 */ s32 position;
+};
 
 // The variables that a sequence's callback can use: the voice's, those of all voices and the track's.
 struct Unk5D9E14Info {
@@ -336,7 +350,26 @@ struct Unk1B5E04 : Unk1B5D68, Unk63B58C, Unk1D0F1C {
     virtual void Entry_vfunc_08(); // [2] of the third vtable: 0x5D9F00
     virtual void Entry_vfunc_0C(); // [3] of the third vtable: 0x5D6304
 
-    void FUN_001ccca8(); // 0x1CCCA8
+    void FUN_001ccca8();                                        // 0x1CCCA8
+    void FUN_005d9c0c();                                        // 0x5D9C0C: one step
+    void FUN_005da384();                                        // 0x5DA384: steps it until it is where it starts
+    inline bool Alloc();                                        // gets a task to load its files
+    inline bool Load();                                         // whether the task has finished; queues it
+    inline void SetFiles(const struct Unk5D9F08Loaded& loaded); // starts with what was loaded
+    inline void SetFiles(const struct Unk63B640* loaded);
+    void Skip(u8 unit, s32 position) {
+        if (!unk_0C) {
+            return;
+        }
+        switch (unit) {
+            case 0:
+                unk_6C += position;
+                break;
+            case 1:
+                unk_70 += position;
+                break;
+        }
+    }
     s16* GetVariable(Unk63B520* track, s32 index);
     Unk63B520* GetTrack(s32 i) {
         if (i > 15) {
@@ -348,7 +381,10 @@ struct Unk1B5E04 : Unk1B5D68, Unk63B58C, Unk1D0F1C {
     // 0x5D9E14: hands the variables to the callback, when there is one, from one of the tracks
     void FUN_005d9e14(u16 arg1, Unk63B520* track);
 
-    /* 0x05C */ char unk_5C[0x1C];
+    /* 0x05C */ char unk_5C[0x10];
+    /* 0x06C */ u32 unk_6C; // how far it still has to go to where it starts, in ticks
+    /* 0x070 */ f32 unk_70; // the same in milliseconds
+    /* 0x074 */ char unk_74[0x4];
     /* 0x078 */ Unk5D788CFade unk_78;
     /* 0x07E */ char unk_7E[0xA];
     /* 0x088 */ Unk5D9E14Callback callback;
@@ -358,12 +394,12 @@ struct Unk1B5E04 : Unk1B5D68, Unk63B58C, Unk1D0F1C {
     /* 0x0F0 */ char unk_F0[0x4];
     /* 0x0F4 */ Unk5D5E84 unk_F4[4];
     /* 0x134 */ Unk5D5420 unk_134[4];
-    /* 0x164 */ u8 unk_164;
+    /* 0x164 */ u8 state; // as a wave's voice
     /* 0x165 */ u8 unk_165;
     /* 0x166 */ u8 unk_166; // set while the sound thread has it in its list
-    /* 0x168 */ char unk_168[0xC];
+    /* 0x168 */ Unk1B5E04Start start;
     /* 0x174 */ struct Unk63B35C* pool;
-    /* 0x178 */ struct Unk63B640* unk_178; // what loads its files
+    /* 0x178 */ struct Unk63B640* task; // what loads its files
     /* 0x17C */ Unk1B5E04Files files;
 }; // size = 0x1B0
 

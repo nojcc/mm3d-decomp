@@ -32,6 +32,24 @@ struct SoundCommand42 : SoundCommand { // a block was read
     /* 0x15 */ char unk_15[0x3B];
 }; // size = 0x50
 
+extern "C" void FUN_001d0a6c(Unk19405C* self, struct Unk63B4E4* task, s32 priority); // 0x1D0A6C: queues a task
+
+// Two words that FUN_005d5e74 clears.
+struct Unk5D5E74 {
+    /* 0x0 */ u32 unk_0;
+    /* 0x4 */ u32 unk_4;
+};
+
+struct Unk5D5E6C {
+    /* 0x0 */ u32 unk_0;
+    /* 0x4 */ Unk5D5E74 unk_4;
+};
+
+extern "C" {
+void FUN_005d5e6c(Unk5D5E6C* self); // 0x5D5E6C: clears its member at +4
+void FUN_005d5e74(Unk5D5E74* self); // 0x5D5E74
+}
+
 // Which block to read, and where to.
 struct Unk5D6BF8Args {
     /* 0x0 */ void* unk_0;

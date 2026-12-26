@@ -13320,3 +13320,30 @@ run,address,name,outcome,words_off,reason
 45,005d4d68,FUN_005d4d68,skipped,,"starts a stream on its thread: opens a file stream with a virtual base (vtable table at 0x63AC9C), whose class has no C yet"
 45,005d4ef0,FUN_005d4ef0,skipped,,the same for a stream's header: needs the same file stream class
 45,00140338,FUN_00140338,skipped,,a destructor of a class with a file stream member: needs the same file stream class
+46,00180248,_ZN9Unk63B0D412FUN_00180248EjP12Unk180248Out,match,0,"retry (the sound library's compiler setting is known now): asks the archive's reader for a sound, and then what is in front of it"
+46,001801f0,_ZN9Unk63B0D412FUN_001801f0EjP12Unk1801F0Out,match,0,retry (the sound library's compiler setting is known now): the same for an item of kind 3
+46,00198b04,_ZN9Unk63B0D412FUN_00198b04EjP12Unk198B04Out,match,0,retry (the sound library's compiler setting is known now): the same for one of kind 5
+46,001802a0,_ZN9Unk63B0D412FUN_001802a0EjP12Unk1802A0Out,match,0,retry (the sound library's compiler setting is known now): where a file is; what is in front of the archive is asked only when the reader has it
+46,001bd83c,FUN_001bd83c,match,0,retry (the sound library's compiler setting is known now): a key's value in a list that starts with a bit for each key it has
+46,0060c364,FUN_0060c364,match,0,"the index of the name of an id's entry, for each of the six kinds; in src/sound/archive_reader.cpp"
+46,0019416c,_ZN9Unk19416CC1EP14Unk193F34Owner,match,0,retry (the class is declared now): the constructor of the sequence player
+46,00194b14,_ZN9Unk194B14C1EP14Unk193F34Owner,match,0,retry (the class is declared now): the constructor of the wave player
+46,001b5cd8,_ZN9Unk1B5CD8C1Ev,match,0,"retry (the record it copies has its real type now): the constructor of a wave's voice, with the small ones it inlines in the same file"
+46,001c29b4,_ZN9Unk1B5CD812FUN_001c29b4EPK13Unk1C29B4InfoPK14Unk1B5CD8Files,match,0,retry (the record it copies has its real type now): still 0 words off; in src/sound/unk_1c29b4.cpp
+46,005d89a0,_ZN9Unk1B5CD814Entry_vfunc_08Ev,match,0,"the step of a wave's voice: gets a task that loads its files, starts with them, and hands its settings to its channel"
+46,005d8998,_ZThn80_N9Unk1B5CD814Entry_vfunc_08Ev,match,0,retry (the method it leads to is placed): the same slot as its third base has it
+46,001665a8,FUN_001665a8,match,0,retry (the class has its constructor and destructor): makes the sound thread's command list the first time
+46,0017d1e0,FUN_0017d1e0,match,0,retry (the class has its constructor and destructor): makes the loading thread's command list the first time
+46,005d5e6c,FUN_005d5e6c,match,0,retry (the next function has its own row): passes its member at +4 to 0x5D5E74
+46,005d5e74,FUN_005d5e74,match,0,clears its two words; in src/sound/unk_5d5e74.cpp
+46,0060e1e8,_ZN9Unk63B6F08vfunc_04EPviiii,match,0,retry (the sound library's compiler setting is known now): passes its arguments on to 0x5D7BC0; in src/sound/unk_63b6f0.cpp
+46,005d1148,FUN_005d1148,match,0,retry (the owner and the entry have real types): still 0 words off; in src/sound/list_18_first_owner.cpp
+46,005d9f08,_ZN9Unk1B5E0414Entry_vfunc_08Ev,near_miss,9,"the step of a sequence's voice; about 90 forms with stand-in types and six with the real ones. The game multiplies a bank's index in r0, and clears a word of the record just before it is set"
+46,00194780,FUN_00194780,near_miss,5,"retry (the sound library's compiler setting is known now): the loader's constructor; ten forms with the list, the free list and the 32 tasks as members, and as one pool. The game keeps the list's address across the array's constructor and steps back from it"
+46,005d8e84,FUN_005d8e84,near_miss,38,"frees a stream's played blocks, adds their lengths and reads the next; about 25 forms. The registers of the block pointers and the 64-bit product"
+46,005d912c,FUN_005d912c,near_miss,26,hands a stream's settings to a track's channels; about 35 forms. The order of the volume's and pitch's loads and of the constants
+46,005d674c,_ZN9Unk5D635012FUN_005d674cEP14SoundCommand41,near_miss,13,"reads a stream's header into its command; about 45 forms. A stack slot's place, a remainder's register and a byte array's address in a loop"
+46,0017c1b0,FUN_0017c1b0,near_miss,22,makes the pools of a kind of player from memory; 28 forms. Registers around the loop
+46,00165458,FUN_00165458,near_miss,50,"divides the player's memory among what it keeps; ten forms. The game keeps the memory's end in a register and the size on the stack, RVCT the reverse"
+46,005d1174,FUN_005d1174,near_miss,15,slot 4 of the vtables at 0x63B09C and 0x639DCC; about 20 forms. Registers of the item and its list
+46,005d1d8c,Unk63B1C8_Read,near_miss,5,retry (the sound library's compiler setting is known now): about ten forms; the order of the stores. 4 words off with the game's compiler

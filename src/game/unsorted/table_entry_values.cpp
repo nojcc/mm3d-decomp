@@ -26,8 +26,6 @@ typedef struct Unk198C94 {
 
 extern "C" {
 
-s32 FUN_001bd83c(u32* p, u32* out, s32 key); // 0x1BD83C
-
 s32 FUN_0016a3f8(Unk198DE0* self) {
     u32 value;
 
@@ -36,8 +34,6 @@ s32 FUN_0016a3f8(Unk198DE0* self) {
     }
     return value;
 }
-
-s32 FUN_001bd83c(u32* p, u32* out, s32 key); // 0x1BD83C
 
 u8 FUN_00180520(Unk198DE0* self) {
     u32 value;
@@ -48,8 +44,6 @@ u8 FUN_00180520(Unk198DE0* self) {
     return value;
 }
 
-s32 FUN_001bd83c(u32* p, u32* out, s32 key); // 0x1BD83C
-
 bool FUN_00180570(Unk198DE0* self) {
     u32 value;
 
@@ -58,8 +52,6 @@ bool FUN_00180570(Unk198DE0* self) {
     }
     return value & 1;
 }
-
-s32 FUN_001bd83c(u32* p, u32* out, s32 key); // 0x1BD83C
 
 u8 FUN_0060bc04(Unk60BC04* self) {
     u32 value;
@@ -70,8 +62,6 @@ u8 FUN_0060bc04(Unk60BC04* self) {
     return value;
 }
 
-s32 FUN_001bd83c(u32* p, u32* out, s32 key); // 0x1BD83C
-
 u8 FUN_0060bdc4(Unk60BC04* self) {
     u32 value;
 
@@ -80,8 +70,6 @@ u8 FUN_0060bdc4(Unk60BC04* self) {
     }
     return value;
 }
-
-s32 FUN_001bd83c(u32* p, u32* out, s32 key); // 0x1BD83C
 
 u8 FUN_001805c0(Unk198DE0* self) {
     u32 value;
@@ -92,8 +80,6 @@ u8 FUN_001805c0(Unk198DE0* self) {
     return value;
 }
 
-s32 FUN_001bd83c(u32* p, u32* out, s32 key); // 0x1BD83C
-
 u8 FUN_00198c94(Unk198C94* self) {
     u32 value;
 
@@ -102,8 +88,6 @@ u8 FUN_00198c94(Unk198C94* self) {
     }
     return value;
 }
-
-s32 FUN_001bd83c(u32* p, u32* out, s32 key); // 0x1BD83C
 
 u8 FUN_00198ce8(Unk198C94* self) {
     u32 value;
@@ -114,8 +98,6 @@ u8 FUN_00198ce8(Unk198C94* self) {
     return value;
 }
 
-s32 FUN_001bd83c(u32* p, u32* out, s32 key); // 0x1BD83C
-
 u8 FUN_00198d84(Unk198C94* self) {
     u32 value;
 
@@ -125,8 +107,6 @@ u8 FUN_00198d84(Unk198C94* self) {
     return value;
 }
 
-s32 FUN_001bd83c(u32* p, u32* out, s32 key); // 0x1BD83C
-
 u8 FUN_001bd5b8(Unk1BD780* self) {
     u32 value;
 
@@ -135,8 +115,6 @@ u8 FUN_001bd5b8(Unk1BD780* self) {
     }
     return value;
 }
-
-s32 FUN_001bd83c(u32* p, u32* out, s32 key); // 0x1BD83C
 
 u8 FUN_001bd6ac(Unk1BD78C* self) {
     u32 value;

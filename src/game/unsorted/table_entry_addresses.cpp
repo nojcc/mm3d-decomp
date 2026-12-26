@@ -17,8 +17,6 @@ typedef struct Unk198C58 {
 
 extern "C" {
 
-s32 FUN_001bd83c(u32* p, u32* out, s32 arg); // 0x1BD83C
-
 Unk60C6F0* FUN_0060c6f0(Unk198DE0* self) {
     u32 offset;
 
@@ -29,8 +27,6 @@ Unk60C6F0* FUN_0060c6f0(Unk198DE0* self) {
 }
 
 extern u8 D_006B0990;
-s32 FUN_001bd83c(u32* p, u32* out, s32 arg); // 0x1BD83C
-
 u8* FUN_0060bd14(Unk60BD14* self) {
     u32 offset;
     u8* entry;
@@ -43,8 +39,6 @@ u8* FUN_0060bd14(Unk60BD14* self) {
 }
 
 extern u8 D_006B0990;
-s32 FUN_001bd83c(u32* p, u32* out, s32 arg); // 0x1BD83C
-
 u8* FUN_00198c58(Unk198C58* self) {
     u32 offset;
     u8* entry;

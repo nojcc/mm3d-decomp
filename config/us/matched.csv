@@ -648,6 +648,7 @@ address,name,unit
 00165438,FUN_00165438,src/game/unsorted/slot_2_low_byte
 00165970,FUN_00165970,src/game/unsorted/loop_until_byte_14
 001659fc,FUN_001659fc,src/game/unsorted/close_handle_after_17c73c
+001665a8,FUN_001665a8,src/sound/command_lists
 001666bc,FUN_001666bc,src/sound/commands
 00166718,FUN_00166718,src/sound/command_list
 0016681c,FUN_0016681c,src/game/unsorted/half_step_and_sine_of_turns
@@ -771,6 +772,7 @@ address,name,unit
 0017c7ac,FUN_0017c7ac,src/sound/unk_17c7ac
 0017d170,FUN_0017d170,src/sound/unk_19416c
 0017d1bc,FUN_0017d1bc,src/sound/command_list
+0017d1e0,FUN_0017d1e0,src/sound/command_lists
 0017d710,FUN_0017d710,src/game/unsorted/remake_anim_players
 0017d788,FUN_0017d788,src/game/unsorted/three_slots_per_part
 0017d7f0,FUN_0017d7f0,src/game/unsorted/pass_value_and_speed
@@ -800,6 +802,9 @@ address,name,unit
 0017ffac,FUN_0017ffac,src/game/unsorted/player_45c_frame
 0017ffd4,FUN_0017ffd4,src/game/unsorted/animate_group
 00180158,FUN_00180158,src/game/unsorted/divide_by_magic_number
+001801f0,FUN_001801f0,src/sound/archive
+00180248,FUN_00180248,src/sound/archive
+001802a0,FUN_001802a0,src/sound/archive
 00180404,FUN_00180404,src/game/unsorted/byte_98_calls_on_114
 00180420,FUN_00180420,src/game/unsorted/loaded_file_data
 0018043c,FUN_0018043c,src/game/unsorted/load_or_zero
@@ -899,9 +904,11 @@ address,name,unit
 00193f34,FUN_00193f34,src/sound/unk_193f34
 00194028,FUN_00194028,src/sound/unk_63b28c
 0019410c,FUN_0019410c,src/sdk/first_of_queue
+0019416c,FUN_0019416c,src/sound/unk_19416c
 001945e4,FUN_001945e4,src/game/unsorted/slot_exchange
 0019474c,FUN_0019474c,src/sound/unk_1b5c30
 00194ac0,FUN_00194ac0,src/sound/unk_63b5f4
+00194b14,FUN_00194b14,src/sound/unk_19416c
 00194b4c,AnimPlayerList_Update,src/game/anim_player
 00194bb4,FUN_00194bb4,src/game/unsorted/slot_set
 00194bd4,FUN_00194bd4,src/game/unsorted/draw_list_from_desc
@@ -929,6 +936,7 @@ address,name,unit
 001987e0,FUN_001987e0,src/game/z_zar
 0019880c,FUN_0019880c,src/game/z_zar
 001988e8,FUN_001988e8,src/game/grezzo/layout_project
+00198b04,FUN_00198b04,src/sound/archive
 00198b5c,FUN_00198b5c,src/game/unsorted/get_214_if_98
 00198bdc,FUN_00198bdc,src/game/unsorted/self_plus_word
 00198be8,FUN_00198be8,src/sdk/sound_typed_table
@@ -1022,12 +1030,13 @@ address,name,unit
 001b4e1c,FUN_001b4e1c,src/game/grezzo/link_list
 001b4e40,FUN_001b4e40,src/sound/unk_17c7ac
 001b4e50,FUN_001b4e50,src/sound/unk_17c7ac_link
-001b4f24,FUN_001b4f24,src/sound/unk_63b640
+001b4f24,FUN_001b4f24,src/sound/unk_5dae28
 001b5730,FUN_001b5730,src/game/unsorted/adds_and_zero_stores
 001b5740,FUN_001b5740,src/sound/unk_63b4e4
 001b5788,FUN_001b5788,src/game/unsorted/stop_by_callback
 001b5c88,FUN_001b5c88,src/sound/unk_63b4f8
 001b5cb4,FUN_001b5cb4,src/sound/unk_1b5cb4
+001b5cd8,FUN_001b5cd8,src/sound/unk_5dae28
 001b5d68,FUN_001b5d68,src/sound/unk_1b5d68
 001b6518,FUN_001b6518,src/game/unsorted/model_material_flags
 001b654c,FUN_001b654c,src/game/unsorted/model_material_flags
@@ -1076,6 +1085,7 @@ address,name,unit
 001bd78c,FUN_001bd78c,src/sdk/sound_archive_info
 001bd798,FUN_001bd798,src/sdk/sound_archive
 001bd80c,FUN_001bd80c,src/game/unsorted/lookup_3c_store_entry
+001bd83c,FUN_001bd83c,src/sound/keyed_values
 001bd8b8,FUN_001bd8b8,src/game/unsorted/load_or_zero
 001bd8c8,FUN_001bd8c8,src/game/unsorted/load_or_zero
 001bdcfc,FUN_001bdcfc,src/game/unsorted/picto_photo_state
@@ -5803,7 +5813,7 @@ address,name,unit
 005d0fc0,FUN_005d0fc0,src/game/unsorted/attach_and_link_back
 005d10ac,FUN_005d10ac,src/sound/unk_5d4138
 005d1114,FUN_005d1114,src/sound/unk_5d1114
-005d1148,FUN_005d1148,src/game/unsorted/list_18_first_owner
+005d1148,FUN_005d1148,src/sound/list_18_first_owner
 005d12d8,FUN_005d12d8,src/game/unsorted/fields_18_to_29_start
 005d1304,FUN_005d1304,src/sound/unk_63b0f4
 005d156c,FUN_005d156c,src/sound/unk_63b0f4
@@ -5878,6 +5888,8 @@ address,name,unit
 005d5b2c,FUN_005d5b2c,src/sound/unk_63b4a8
 005d5b60,FUN_005d5b60,src/sound/unk_5d5b60
 005d5b8c,FUN_005d5b8c,src/sound/unk_63b4a8
+005d5e6c,FUN_005d5e6c,src/sound/unk_5d5e6c
+005d5e74,FUN_005d5e74,src/sound/unk_5d5e74
 005d5e84,FUN_005d5e84,src/sound/unk_5d5420
 005d5ea8,FUN_005d5ea8,src/game/unsorted/global_byte_loads_2
 005d5eac,FUN_005d5eac,src/game/unsorted/global_byte_loads
@@ -5926,6 +5938,8 @@ address,name,unit
 005d8910,FUN_005d8910,src/sound/voice
 005d8950,FUN_005d8950,src/sound/voice
 005d898c,FUN_005d898c,src/sound/voice
+005d8998,FUN_005d8998,src/sound/voice
+005d89a0,FUN_005d89a0,src/sound/voice
 005d8c1c,FUN_005d8c1c,src/sound/voice
 005d8d3c,FUN_005d8d3c,src/sound/unk_1b5d68
 005d8da4,FUN_005d8da4,src/game/unsorted/store_into_returned
@@ -6685,6 +6699,7 @@ address,name,unit
 0060c308,FUN_0060c308,src/game/unsorted/virtual_tails
 0060c318,FUN_0060c318,src/game/unsorted/virtual_tails
 0060c328,FUN_0060c328,src/sound/archive_reader
+0060c364,FUN_0060c364,src/sound/archive_reader
 0060c5a4,FUN_0060c5a4,src/game/unsorted/self_plus_word
 0060c5b0,FUN_0060c5b0,src/game/unsorted/self_plus_word
 0060c5bc,FUN_0060c5bc,src/game/unsorted/self_plus_word
@@ -6727,6 +6742,7 @@ address,name,unit
 0060d2b8,FUN_0060d2b8,src/sound/unk_60d2a4
 0060d2d8,FUN_0060d2d8,src/game/unsorted/byte_50_unless_empty
 0060d2ec,FUN_0060d2ec,src/sound/sequence_variables
+0060e1e8,FUN_0060e1e8,src/sound/unk_63b6f0
 0060e210,FUN_0060e210,src/game/grezzo/class_0063b5e0
 0060e7a0,FUN_0060e7a0,src/sound/unk_60e7a0
 0060e9e8,FUN_0060e9e8,src/game/unsorted/self_plus_word

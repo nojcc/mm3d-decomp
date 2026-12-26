@@ -3,6 +3,12 @@
  * them, so the names are placeholders. Written from the game's code. */
 #include "sound/player.h"
 
+Unk19416C::Unk19416C(Unk193F34Owner* arg) : owner(arg), unk_11C(false), unk_11D(false) {
+}
+
+Unk194B14::Unk194B14(Unk193F34Owner* arg) : owner(arg), unk_11C(false), unk_11D(false) {
+}
+
 void Unk19416C::vfunc_0C() {
     Unk193F34::vfunc_0C();
     unk_114 = NULL;
@@ -28,7 +34,7 @@ void Unk19416C::vfunc_24() {
 #endif
 
 bool Unk19416C::vfunc_14() {
-    return unk_11D || (unk_98 && unk_124.unk_164 >= 3);
+    return unk_11D || (unk_98 && unk_124.state >= 3);
 }
 
 void Unk19416C::FUN_0017d170(u32 arg1, u32 arg2) {
@@ -119,7 +125,7 @@ void Unk194B14::vfunc_24() {
 #endif
 
 bool Unk194B14::vfunc_14() {
-    return unk_11D || (unk_98 && unk_120.unk_A0 >= 3);
+    return unk_11D || (unk_98 && unk_120.state >= 3);
 }
 
 #ifdef NON_MATCHING

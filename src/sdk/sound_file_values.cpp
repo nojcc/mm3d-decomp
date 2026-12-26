@@ -24,8 +24,6 @@ typedef struct Unk60EA84 {
 
 extern "C" {
 
-s32 FUN_001bd83c(u32* p, u32* out, s32 key); // 0x1BD83C
-
 s32 FUN_001cbff8(s32 encoding) {
     if (encoding == 0 || encoding == 1) {
         return encoding;

@@ -21,12 +21,6 @@ struct Unk19944COut {
     /* 0x19 */ bool unk_19;
 };
 
-struct Unk1BD798Out {
-    /* 0x0 */ u32 unk_0;
-    /* 0x4 */ s32 offset;
-    /* 0x8 */ void* unk_8;
-};
-
 struct Unk60C5E4 {
     /* 0x0 */ u32 unk_0;
     /* 0x4 */ u32 unk_4;
@@ -74,7 +68,7 @@ bool FUN_0019944c(Unk1BD798* self, u32 id, Unk19944COut* out) {
     return true;
 }
 
-bool FUN_001bd798(Unk1BD798* self, u32 id, Unk1BD798Out* out) {
+bool FUN_001bd798(Unk1BD798* self, u32 id, Unk1802A0Out* out, s32 arg3) {
     Unk1BD508Ref ref = FUN_001bd508(self->info, id);
 
     if (ref.entry == NULL) {
@@ -84,12 +78,12 @@ bool FUN_001bd798(Unk1BD798* self, u32 id, Unk1BD798Out* out) {
         case 0: {
             Unk1BD758* data = FUN_001bd758(ref);
 
-            out->unk_0 = data->unk_8;
+            out->size = data->unk_8;
             out->offset = data->offset != -1 ? data->offset + 8 : data->offset;
             break;
         }
         case 1:
-            out->unk_8 = FUN_001bd708(ref);
+            out->path = FUN_001bd708(ref);
             break;
         case 2:
             return false;

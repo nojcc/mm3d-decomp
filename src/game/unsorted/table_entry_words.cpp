@@ -10,8 +10,6 @@
 
 extern "C" {
 
-s32 FUN_001bd83c(u32* p, u32* out, s32 arg); // 0x1BD83C
-
 u32 FUN_001bd60c(Unk1BD780* self) {
     u32 value;
 
@@ -20,8 +18,6 @@ u32 FUN_001bd60c(Unk1BD780* self) {
     }
     return 0;
 }
-
-s32 FUN_001bd83c(u32* p, u32* out, s32 arg); // 0x1BD83C
 
 u32 FUN_001bd68c(Unk1BD78C* self) {
     u32 value;
@@ -32,8 +28,6 @@ u32 FUN_001bd68c(Unk1BD78C* self) {
     return 0;
 }
 
-s32 FUN_001bd83c(u32* p, u32* out, s32 arg); // 0x1BD83C
-
 u32 FUN_001c6798(Unk1C6798* self) {
     u32 value;
 
@@ -43,8 +37,6 @@ u32 FUN_001c6798(Unk1C6798* self) {
     return 0;
 }
 
-s32 FUN_001bd83c(u32* p, u32* out, s32 arg); // 0x1BD83C
-
 u32 FUN_0060c638(Unk60C724* self) {
     u32 value;
 
@@ -53,8 +45,6 @@ u32 FUN_0060c638(Unk60C724* self) {
     }
     return 0;
 }
-
-s32 FUN_001bd83c(u32* p, u32* out, s32 arg); // 0x1BD83C
 
 u32 FUN_0060c658(Unk60C724* self) {
     u32 value;

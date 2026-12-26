@@ -1,6 +1,7 @@
 /* RVCT 4.1 b1049 matched TU. */
 /* The parts of a sound archive's file that its reader (include/sdk/sound_archive.h) goes through:
  *   FUN_0060c328 (0x60C328)   the entry of an id of kind 6
+ *   FUN_0060c364 (0x60C364)   the index of the name of an id's entry
  *   FUN_0060c5c8 (0x60C5C8)   the block of type 0x101 at an offset
  *   FUN_0060c5e4 (0x60C5E4)   the values of a sound that is a wave, when they are of type 0x2210
  *   FUN_0060c60c (0x60C60C)   the name of an index
@@ -87,13 +88,81 @@ struct Unk60CCF8Entry {
     /* 0x8 */ u32 offset;
 };
 
+// An entry of the information, whose values start at the offset. Key 0 is the index of its name.
+template <int offset> struct Unk60C364Entry {
+    s32 GetName() {
+        u32 index;
+
+        if (!FUN_001bd83c(&values, &index, 0)) {
+            return -1;
+        }
+        return index;
+    }
+
+    char unk_0[offset];
+    u32 values;
+};
+
 extern "C" {
 
 const void* FUN_0060c328(const Unk1BD4CC* self, u32 id) {
-    if (id >> 24 != 6) {
-        return NULL;
+    return self->GetEntry6(id);
+}
+
+s32 FUN_0060c364(Unk1BD4CC* self, u32 id) {
+    s32 name = -1;
+
+    switch (id >> 24) {
+        case 1: {
+            Unk60C364Entry<0x14>* entry = (Unk60C364Entry<0x14>*)self->GetEntry1(id);
+
+            if (entry != NULL) {
+                name = entry->GetName();
+            }
+            break;
+        }
+        case 3: {
+            Unk60C364Entry<0xC>* entry = (Unk60C364Entry<0xC>*)self->GetEntry3(id);
+
+            if (entry != NULL) {
+                name = entry->GetName();
+            }
+            break;
+        }
+        case 5: {
+            Unk60C364Entry<0x8>* entry = (Unk60C364Entry<0x8>*)self->GetEntry5(id);
+
+            if (entry != NULL) {
+                name = entry->GetName();
+            }
+            break;
+        }
+        case 2: {
+            Unk60C364Entry<0x18>* entry = (Unk60C364Entry<0x18>*)self->GetEntry2(id);
+
+            if (entry != NULL) {
+                name = entry->GetName();
+            }
+            break;
+        }
+        case 6: {
+            Unk60C364Entry<0x4>* entry = (Unk60C364Entry<0x4>*)self->GetEntry6(id);
+
+            if (entry != NULL) {
+                name = entry->GetName();
+            }
+            break;
+        }
+        case 4: {
+            Unk60C364Entry<0x4>* entry = (Unk60C364Entry<0x4>*)self->GetEntry4(id);
+
+            if (entry != NULL) {
+                name = entry->GetName();
+            }
+            break;
+        }
     }
-    return self->GetTable6()->Get(id & 0xFFFFFF);
+    return name;
 }
 
 const void* FUN_0060c5c8(const Unk60C5C8* self) {

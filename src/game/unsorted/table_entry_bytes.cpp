@@ -28,8 +28,6 @@ typedef struct Unk60EA5C {
 
 extern "C" {
 
-s32 FUN_001bd83c(u32* p, u32* out, s32 key); // 0x1BD83C
-
 u8 FUN_0060bd4c(Unk60BD4C* self) {
     u32 value;
 
@@ -38,8 +36,6 @@ u8 FUN_0060bd4c(Unk60BD4C* self) {
     }
     return value >> 8;
 }
-
-s32 FUN_001bd83c(u32* p, u32* out, s32 key); // 0x1BD83C
 
 u8 FUN_0060bd74(Unk60BD4C* self) {
     u32 value;
@@ -50,8 +46,6 @@ u8 FUN_0060bd74(Unk60BD4C* self) {
     return value >> 16;
 }
 
-s32 FUN_001bd83c(u32* p, u32* out, s32 key); // 0x1BD83C
-
 s8 FUN_0060bd9c(Unk60BD4C* self) {
     u32 value;
 
@@ -60,8 +54,6 @@ s8 FUN_0060bd9c(Unk60BD4C* self) {
     }
     return value >> 8;
 }
-
-s32 FUN_001bd83c(u32* p, u32* out, s32 key); // 0x1BD83C
 
 u8 FUN_0060c678(Unk60C724* self) {
     u32 value;
@@ -72,8 +64,6 @@ u8 FUN_0060c678(Unk60C724* self) {
     return value;
 }
 
-s32 FUN_001bd83c(u32* p, u32* out, s32 key); // 0x1BD83C
-
 u8 FUN_0060ea5c(Unk60EA5C* self) {
     u32 value;
 
@@ -82,8 +72,6 @@ u8 FUN_0060ea5c(Unk60EA5C* self) {
     }
     return value;
 }
-
-s32 FUN_001bd83c(u32* p, u32* out, s32 key); // 0x1BD83C
 
 u8 FUN_0060eaf4(Unk60EA5C* self) {
     u32 value;
@@ -94,8 +82,6 @@ u8 FUN_0060eaf4(Unk60EA5C* self) {
     return value;
 }
 
-s32 FUN_001bd83c(u32* p, u32* out, s32 key); // 0x1BD83C
-
 u8 FUN_0060eb90(Unk60EA5C* self) {
     u32 value;
 
@@ -104,8 +90,6 @@ u8 FUN_0060eb90(Unk60EA5C* self) {
     }
     return value;
 }
-
-s32 FUN_001bd83c(u32* p, u32* out, s32 key); // 0x1BD83C
 
 u8 FUN_00180544(Unk198DE0* self) {
     u32 value;
@@ -116,8 +100,6 @@ u8 FUN_00180544(Unk198DE0* self) {
     return value >> 8;
 }
 
-s32 FUN_001bd83c(u32* p, u32* out, s32 key); // 0x1BD83C
-
 u8 FUN_00180594(Unk198DE0* self) {
     u32 value;
 
@@ -126,8 +108,6 @@ u8 FUN_00180594(Unk198DE0* self) {
     }
     return value >> 8;
 }
-
-s32 FUN_001bd83c(u32* p, u32* out, s32 key); // 0x1BD83C
 
 u8 FUN_00198cbc(Unk60EA5C* self) {
     u32 value;
@@ -138,8 +118,6 @@ u8 FUN_00198cbc(Unk60EA5C* self) {
     return value >> 8;
 }
 
-s32 FUN_001bd83c(u32* p, u32* out, s32 key); // 0x1BD83C
-
 u8 FUN_001bd5e0(Unk1BD780* self) {
     u32 value;
 
@@ -149,8 +127,6 @@ u8 FUN_001bd5e0(Unk1BD780* self) {
     return value >> 8;
 }
 
-s32 FUN_001bd83c(u32* p, u32* out, s32 key); // 0x1BD83C
-
 u8 FUN_0060e9f4(Unk60EA5C* self) {
     u32 value;
 
@@ -159,8 +135,6 @@ u8 FUN_0060e9f4(Unk60EA5C* self) {
     }
     return value >> 8;
 }
-
-s32 FUN_001bd83c(u32* p, u32* out, s32 key); // 0x1BD83C
 
 u8 FUN_0060eac8(Unk60EA5C* self) {
     u32 value;
