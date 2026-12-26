@@ -4,11 +4,11 @@
  * file does not emit the vtable. */
 #include "grezzo/class_0063c138.h"
 
-void Unk63C138::vfunc_1C() {
+void Unk63C138::vfunc_1C(void* arg) {
     void* player;
     void* anim;
 
-    Unk63C814::vfunc_1C();
+    Unk63C814::vfunc_1C(arg);
     player = UiLayout_FindPlayer(this, D_006B0AF0);
     anim = FUN_00169cfc(unk_04, D_006B0AF5);
     UiAnimPlayer_Play(player, anim, 1, 0.0f);

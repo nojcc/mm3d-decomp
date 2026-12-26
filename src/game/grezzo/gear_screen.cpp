@@ -38,3 +38,32 @@ void FUN_005a6f04(GearScreen* self, UiScreenContext* context) {
     FUN_005a1c88(context->owner);
     FUN_001d17fc(MessageMgr_Get()->window, 0);
 }
+
+static inline void CalcLayout(UiLayout* layout) {
+    if (layout != NULL) {
+        UiLayout_Calc(layout, 1.0f / 30.0f);
+    }
+}
+
+// Slot 11: steps the layouts; done once the title bar, the pictograph and the player have stopped.
+bool FUN_005a61f4(GearScreen* self, UiScreenContext* context) {
+    CalcLayout(self->titleBar);
+    CalcLayout(self->picture);
+    CalcLayout(self->page);
+    CalcLayout(self->touchBackground);
+    CalcLayout(self->cursor);
+
+    PlayState* play = context->owner->gameState;
+
+    if (play != NULL && play->unk_13D != 4) {
+        play = NULL;
+    }
+    Play_UiUpdated(play);
+    if (FUN_005f8934(self->titleBar)) {
+        return false;
+    }
+    if (!FUN_001bd8d8(self->picture)) {
+        return false;
+    }
+    return !(self->player != NULL && self->player->playing);
+}

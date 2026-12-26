@@ -17,8 +17,8 @@ s32 FUN_005a8540(TitleScreen* self, UiScreenContext* context) {
 }
 
 void FUN_005a85a8(TitleScreen* self) {
-    if (!self->animPlayer->playing && self->animPlayer->anim == self->introAnim) {
-        UiAnimPlayer_Play(self->animPlayer, self->loopAnim, 1, 0.0f);
+    if (!self->animPlayer->playing && self->animPlayer->anim == self->anims[TITLE_ANIM_IN]) {
+        UiAnimPlayer_Play(self->animPlayer, self->anims[TITLE_ANIM_IDLE], 1, 0.0f);
     }
     UiLayout_Calc(self->touchBackground, 1.0f / 30);
     UiLayout_Calc(self->pressStart, 1.0f / 30);
@@ -39,3 +39,16 @@ void FUN_005a8610(TitleScreen* self) {
     }
 }
 #endif
+
+// Slot 7: makes the layout, finds its three animations by name and starts its player.
+void FUN_005a8400(TitleScreen* self) {
+    LayoutManager& manager = LayoutManager::Get();
+
+    self->touchBackground = UiCommonLayouts::Get().GetLayout(3);
+    self->pressStart = manager.Create(manager.project.FindId("Joker.Main.Startup.MenuStartup"), LAYOUT_CREATE_FLAGS);
+    for (u32 i = 0; i < 3; i++) {
+        self->anims[i] = UiLayout_FindAnim(self->pressStart, D_00656AF0[i]);
+    }
+    self->animPlayer = (UiAnimPlayer*)UiLayout_FindPlayer(self->pressStart, "main");
+    FUN_00179e40(self->animPlayer);
+}

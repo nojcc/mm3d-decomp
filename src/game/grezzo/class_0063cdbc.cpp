@@ -7,10 +7,10 @@
 Unk63CDBC::~Unk63CDBC() {
 }
 
-void Unk63CDBC::vfunc_1C() {
+void Unk63CDBC::vfunc_1C(void* arg) {
     s32 i;
 
-    Unk63C814::vfunc_1C();
+    Unk63C814::vfunc_1C(arg);
     icons = (Unk63CC30*)FUN_001598a0(this, "item_icon_l", 0);
     for (i = 0; i < 4; i++) {
         panes[i] = &icons->root;

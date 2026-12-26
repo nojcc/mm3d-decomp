@@ -52,3 +52,22 @@ void Unk63BCE4::vfunc_4C() {
         FUN_005e6948(unk_14, res->GetUnk68());
     }
 }
+
+// Slot 18, one shape with its material's index. FUN_005e67dc follows it, so armlink's --branchnop makes the last branch
+// a NOP.
+void Unk63BCE4::vfunc_48(Unk63BBB4Shape* shape, s32 index) {
+    FUN_0016756c(unk_14, shape->data->unk_002 && res->GetUnk05());
+    FUN_00140e10((Unk140E10*)unk_14, &unk_154[index]);
+    vfunc_5C(shape, index);
+    FUN_005e9c7c(this, shape, index);
+
+    Unk5E6C30* state = &unk_24[index];
+
+    FUN_005e6c30(state, res);
+
+    Unk63BCE4Material* material = &unk_0C->list->materials[index];
+
+    FUN_005e6ee4(state, res, material);
+    FUN_005e6648(unk_14, state);
+    FUN_005e67dc(unk_14, state);
+}

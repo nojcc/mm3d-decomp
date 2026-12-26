@@ -16,6 +16,11 @@ typedef struct ScheduleScreenUnk07C {
     /* 0x179 */ uint8_t unk_179; // FUN_005aa648 clears it with unk_178 = 0xFF
 } ScheduleScreenUnk07C;
 
+struct ScheduleScreen;
+struct UiScreenContext;
+struct UiAnimPlayer;
+typedef void (ScheduleScreen::*ScheduleScreenDrawFunc)(UiScreenContext* context);
+
 typedef struct ScheduleScreen {
     /* 0x000 */ void* vtable;
     /* 0x004 */ char unk_004[0x8];
@@ -43,7 +48,7 @@ typedef struct ScheduleScreen {
     /* 0x04C */ int32_t prompt;             // 0xFF without one
     /* 0x050 */ char unk_050[0x4];
     /* 0x054 */ struct UiLayout* promptLayout;
-    /* 0x058 */ uint8_t* promptState; // its byte at +8 set also keeps promptLayout queued
+    /* 0x058 */ struct UiAnimPlayer* promptState; // promptLayout stays queued while it plays
     /* 0x05C */ char unk_05C[0xC];
     /* 0x068 */ uint16_t* listItems; // the list's items, headings included: SCHEDULE_ITEM_*
     /* 0x06C */ char unk_06C[0x7];
@@ -78,8 +83,8 @@ typedef struct ScheduleScreen {
     /* 0x6B4 */ char unk_6B4[0xDC];
     /* 0x790 */ void* updateTop[2]; // pointers to member functions, as drawTop: the update runs them
     /* 0x798 */ void* updateTouch[2];
-    /* 0x7A0 */ void* drawTop[2]; // a pointer to member function: the function, then this's adjustment times 2
-    /* 0x7A8 */ void* drawTouch[2];
+    /* 0x7A0 */ ScheduleScreenDrawFunc drawTop;
+    /* 0x7A8 */ ScheduleScreenDrawFunc drawTouch;
 } ScheduleScreen; // size = 0x7B0 (at least)
 // ScheduleScreen_Draw draws only while its context's +4 points at an object whose +0x16C points at
 // one with 4 in its byte at +0x13D.

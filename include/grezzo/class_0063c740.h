@@ -36,13 +36,13 @@ struct Unk1F202C {
 }; // size = 0x2C
 
 struct Unk63C740 : Unk63C814 {
-    Unk63C740();                    // 0x5FBE84
-    virtual ~Unk63C740();           // [0] 0x5FBED0, [1] 0 (--vfe removed the deleting one)
-    virtual void vfunc_08(Vec3f v); // [2] 0x5FB320
-    virtual void vfunc_0C();        // [3] 0x5EAEB0
-    virtual void vfunc_10();        // [4] 0x161AB4
-    virtual void vfunc_1C();        // [7] 0x5FB66C
-    virtual void vfunc_20();        // [8] 0x5FB5AC
+    Unk63C740();                      // 0x5FBE84
+    virtual ~Unk63C740();             // [0] 0x5FBED0, [1] 0 (--vfe removed the deleting one)
+    virtual void vfunc_08(Vec3f v);   // [2] 0x5FB320
+    virtual void vfunc_0C();          // [3] 0x5EAEB0
+    virtual void vfunc_10();          // [4] 0x161AB4
+    virtual void vfunc_1C(void* arg); // [7] 0x5FB66C
+    virtual void vfunc_20();          // [8] 0x5FB5AC
 
     /* 0x170 */ Unk5FB598 unk_170[8];
     /* 0x430 */ char unk_430[0x44];

@@ -15,7 +15,7 @@ extern "C" {
 extern Unk2A3120Rect D_006891EC;
 void Minimap_Draw(void* arg, s32 x, s32 y, s32 width, s32 height); // 0x36DE84
 
-void MainScreen_DrawMinimap(void* arg) {
-    Minimap_Draw(arg, D_006891EC.x, D_006891EC.y, D_006891EC.width, D_006891EC.height);
+void MainScreen_DrawMinimap(PlayState* play) {
+    Minimap_Draw(play, D_006891EC.x, D_006891EC.y, D_006891EC.width, D_006891EC.height);
 }
 }

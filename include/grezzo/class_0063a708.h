@@ -19,8 +19,9 @@ struct Unk63CD68 {
 
     void FUN_00602800(); // Unk63A708 calls it when it builds, after FUN_00602890
     void FUN_00602890(PlayState* play);
-    void FUN_00602a80(); // Unk63A708 calls it when it draws
-    void FUN_00602ea8(); // Unk63A708 calls it when it closes, and its destructor does too
+    void FUN_00602a80();         // Unk63A708 calls it when it draws
+    void FUN_00602ac0(f32 step); // Unk63A708 calls it when it updates
+    void FUN_00602ea8();         // Unk63A708 calls it when it closes, and its destructor does too
 
     /* 0x04 */ s32 unk_04;
     /* 0x08 */ UiLayout* unk_08; // FUN_00602ea8 gives it back to the layout manager

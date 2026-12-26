@@ -3,6 +3,22 @@
  * (docs/grezzo_classes.md). No zeldaret counterpart. The destructor is defined here, so this file emits the
  * vtable; --vfe removed the deleting destructor (symbols/vtable_zeros.csv). */
 #include "grezzo/class_0063cd18.h"
+#include "grezzo/layout_names.h"
 
 Unk63CD18::~Unk63CD18() {
+}
+
+// The names are externs because the game keeps them in another order than the table (include/grezzo/layout_names.h).
+void Unk63CD18::vfunc_1C(void* arg) {
+    const char* names[] = { D_0063EA24, D_0063F2E4, D_0063F2D4 };
+
+    FUN_005fd7c0(this, names, players, 3);
+    anims[0] = UiLayout_FindAnim(this, "show");
+    anims[3] = UiLayout_FindAnim(this, "button_icon");
+    anims[1] = UiLayout_FindAnim(this, "example");
+    anims[2] = UiLayout_FindAnim(this, "example_to_show");
+    anims[4] = UiLayout_FindAnim(this, "switch_note_icon");
+    anims[5] = UiLayout_FindAnim(this, "success");
+    Unk63C814::vfunc_1C(arg);
+    unk_194 = 0;
 }

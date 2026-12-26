@@ -223,6 +223,7 @@ typedef struct CsabHeader {
 typedef struct CsabResource {
     /* 0x0 */ void* vtable;
     /* 0x4 */ CsabHeader* file;
+    /* 0x8 */ uint8_t kind; // Unk63BF7C's Update: 0 poses the joints from it, 1 gives their matrices
 } CsabResource;
 
 // An actor's skeleton (docs/actors.md "Skeletons"); the player's is at +0x334. A C++ class with the vtable pointer at

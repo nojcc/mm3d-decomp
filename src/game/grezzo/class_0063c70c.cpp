@@ -12,8 +12,8 @@ void Unk63C70C::vfunc_20() {
 }
 
 // armcc keeps the string in the function's symbol, up to its terminating zero byte.
-void Unk63C70C::vfunc_1C() {
-    Unk63C814::vfunc_1C();
+void Unk63C70C::vfunc_1C(void* arg) {
+    Unk63C814::vfunc_1C(arg);
     textPane = UiLayout_FindWidget(this, "e_category_text_pane");
 }
 

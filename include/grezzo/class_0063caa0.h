@@ -16,7 +16,7 @@ struct Unk63CAA0 : Unk63C814 {
     virtual void vfunc_08(Vec3f v);   // [2] 0x600BEC
     virtual void vfunc_0C();          // [3] 0: --vfe removed it
     virtual void vfunc_14();          // [5] 0x600C98
-    virtual void vfunc_1C();          // [7] 0x60103C
+    virtual void vfunc_1C(void* arg); // [7] 0x60103C
     virtual void vfunc_28(s32 index); // [10] 0x601114
 
     bool FUN_00600c78(u8 index, const char* name); // 0x600C78

@@ -10,7 +10,7 @@ struct Unk63C770 : Unk63C814 {
     virtual void vfunc_08(Vec3f v); // [2] 0x5FBF00
     virtual void vfunc_0C();        // [3] 0: --vfe removed it
     virtual void vfunc_10(void* a, void* b, void* c, f32 speed, s32 extra); // [4] 0x5FCCD0
-    virtual void vfunc_1C();                                                // [7] 0x5FC0B4
+    virtual void vfunc_1C(void* arg);                                       // [7] 0x5FC0B4
     virtual void vfunc_20();                                                // [8] 0x5FBF78
 
     /* 0x170 */ char unk_170[0x390];

@@ -6,16 +6,27 @@
 #include "grezzo/class_0063c814.h"
 
 struct Unk63C470 : Unk63C814 {
-    virtual ~Unk63C470();           // [0] 0x5F82CC, [1] 0 (--vfe removed the deleting one)
-    virtual void vfunc_08(Vec3f v); // [2] 0x5F7D3C
-    virtual void vfunc_0C();        // [3] 0x5F82B0
-    virtual void vfunc_14();        // [5] 0x5F7DD8
-    virtual void vfunc_1C();        // [7] 0x5F80A0
-    virtual void vfunc_20();        // [8] 0x5F7E80
-    virtual void vfunc_28(s32 arg); // [10] 0x5F7D94
+    virtual ~Unk63C470();             // [0] 0x5F82CC, [1] 0 (--vfe removed the deleting one)
+    virtual void vfunc_08(Vec3f v);   // [2] 0x5F7D3C
+    virtual void vfunc_0C();          // [3] 0x5F82B0
+    virtual void vfunc_14();          // [5] 0x5F7DD8
+    virtual void vfunc_1C(void* arg); // [7] 0x5F80A0
+    virtual void vfunc_20();          // [8] 0x5F7E80
+    virtual void vfunc_28(s32 arg);   // [10] 0x5F7D94
 
-    /* 0x170 */ char unk_170[0xB0];
+    /* 0x170 */ void* songs[14]; // the layouts songWidgets stand for
+    /* 0x1A8 */ void* quitButton;
+    /* 0x1AC */ void* instrumentButton;
+    /* 0x1B0 */ void* songWidgets[14];
+    /* 0x1E8 */ void* songPositions[14];
     /* 0x220 */ void* widget;
+    /* 0x224 */ void* player;
+    /* 0x228 */ void* switchPlayer;
+    /* 0x22C */ void* imagePlayer;
+    /* 0x230 */ void* inAnim;
+    /* 0x234 */ void* outAnim;
+    /* 0x238 */ void* pressedAnim;
+    /* 0x23C */ void* imageAnim;
 };
 
 #endif

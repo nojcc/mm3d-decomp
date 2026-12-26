@@ -23,7 +23,7 @@ struct Unk63AB30Child {
     virtual void vfunc_10();
     virtual void vfunc_14();
     virtual void vfunc_18();
-    virtual void vfunc_1C();
+    virtual void vfunc_1C(void* arg);
     virtual void vfunc_20();
     virtual void vfunc_24(void* arg);
 };

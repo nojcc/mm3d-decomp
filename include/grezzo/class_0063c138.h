@@ -6,8 +6,8 @@
 #include "grezzo/class_0063c814.h"
 
 struct Unk63C138 : Unk63C814 {
-    virtual ~Unk63C138();    // [0] 0x5FD890 (a pad row: a tail call to the base's destructor)
-    virtual void vfunc_1C(); // [7] 0x5F004C
+    virtual ~Unk63C138();             // [0] 0x5FD890 (a pad row: a tail call to the base's destructor)
+    virtual void vfunc_1C(void* arg); // [7] 0x5F004C
 };
 
 extern "C" {

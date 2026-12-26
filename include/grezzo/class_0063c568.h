@@ -6,11 +6,11 @@
 #include "grezzo/class_0063c814.h"
 
 struct Unk63C568 : Unk63C814 {
-    Unk63C568();                    // 0x5F88B8
-    virtual ~Unk63C568();           // [0] 0x5F88E8, [1] 0 (--vfe removed the deleting one)
-    virtual void vfunc_08(Vec3f v); // [2] 0x5F8814
-    virtual void vfunc_0C();        // [3] 0: --vfe removed it
-    virtual void vfunc_1C();        // [7] 0x5F8834
+    Unk63C568();                      // 0x5F88B8
+    virtual ~Unk63C568();             // [0] 0x5F88E8, [1] 0 (--vfe removed the deleting one)
+    virtual void vfunc_08(Vec3f v);   // [2] 0x5F8814
+    virtual void vfunc_0C();          // [3] 0: --vfe removed it
+    virtual void vfunc_1C(void* arg); // [7] 0x5F8834
 
     /* 0x170 */ void* anims[4];
     /* 0x180 */ void* player;

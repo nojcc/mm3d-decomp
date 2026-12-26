@@ -4,8 +4,8 @@
 
 Unk63C4D8::Unk63C4D8() {
     unk_170 = 0;
-    unk_174 = 0;
-    unk_178 = 0;
+    bar = NULL;
+    player = NULL;
     unk_17C.x = 0.0f;
     unk_17C.y = 0.0f;
     unk_17C.z = 0.0f;

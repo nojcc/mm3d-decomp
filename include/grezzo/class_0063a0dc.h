@@ -57,13 +57,19 @@ void FUN_005a1414(Unk63A0DC* self, UiScreenContext* context, s8 column, s8 row, 
 // column last).
 typedef struct ItemsScreen {
     /* 0x000 */ const ItemScreenVtable* vtable;
-    /* 0x004 */ char unk_004[0x1BC]; // ItemScreen's fields, then its 20 cells
+    /* 0x004 */ char unk_004[0xCC];  // ItemScreen's fields
+    /* 0x0D0 */ UiLayout* cells[20]; // ItemScreen's cells
+    /* 0x120 */ UiWidget* spots[20]; // where each cell goes in the page
+    /* 0x170 */ UiLayout* slots[20]; // what the spots hold in state 1
     /* 0x1C0 */ Vec3f cellPos[4][6];
 } ItemsScreen;
 
 typedef struct MasksScreen {
     /* 0x000 */ const ItemScreenVtable* vtable;
-    /* 0x004 */ char unk_004[0x1EC]; // ItemScreen's fields, then its 24 cells
+    /* 0x004 */ char unk_004[0xCC];  // ItemScreen's fields
+    /* 0x0D0 */ UiLayout* cells[24]; // ItemScreen's cells
+    /* 0x130 */ UiWidget* spots[24]; // where each cell goes in the page
+    /* 0x190 */ UiLayout* slots[24]; // what the spots hold in state 1
     /* 0x1F0 */ Vec3f cellPos[4][7];
 } MasksScreen;
 

@@ -8,8 +8,8 @@ Unk63C1C8::~Unk63C1C8() {
 }
 
 // armcc keeps the strings in the function's symbol, up to the last one's terminating zero byte (116 bytes).
-void Unk63C1C8::vfunc_1C() {
-    Unk63C814::vfunc_1C();
+void Unk63C1C8::vfunc_1C(void* arg) {
+    Unk63C814::vfunc_1C(arg);
     unk_170 = FUN_001598a0(this, "btn_file_plate", 1);
     unk_174 = UiLayout_FindPlayer(this, "disable_player");
     unk_178 = UiLayout_FindAnim(this, "disabled_ani");

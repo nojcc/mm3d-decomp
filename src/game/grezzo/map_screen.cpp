@@ -6,6 +6,7 @@
 #include "grezzo/class_0063a0dc.h"
 #include "source_locations.h"
 #include "unk_17f1f4.h"
+#include "z3Dmessage.h"
 #include <new>
 
 void FUN_00593178(MapScreen* self) {
@@ -20,4 +21,44 @@ void FUN_00593178(MapScreen* self) {
 void FUN_00599a54(MapScreen* self, UiScreenContext* context) {
     D_00656010 = 0;
     FUN_005a1c88(context->owner);
+}
+
+static inline void CalcLayout(UiLayout* layout) {
+    if (layout != NULL) {
+        UiLayout_Calc(layout, 1.0f / 30.0f);
+    }
+}
+
+// Slot 11: steps the layouts; done once the three layouts' players and the message window have stopped.
+bool FUN_005975cc(MapScreen* self, UiScreenContext* context) {
+    CalcLayout(self->unk_020);
+    CalcLayout(self->info);
+    CalcLayout(self->unk_014);
+    CalcLayout(self->page);
+    if (context->owner != NULL) {
+        PlayState* play = context->owner->gameState;
+        if (play != NULL && play->unk_13D == 4) {
+            Play_UiUpdated(play);
+            if (!self->unk_78E) {
+                FUN_00183634(play);
+            }
+        }
+    }
+    self->unk_750--;
+    if (self->unk_750 <= 0) {
+        self->unk_750 = 0;
+    }
+    FUN_0059415c(self, context);
+
+    MessageWindow* window = MessageMgr_Get()->window;
+    if (!FUN_001df924(window)) {
+        FUN_00606b1c(window, 0);
+    }
+    s32 done = FUN_005f17fc(self->page) ^ 1;
+    done &= FUN_005f8934(self->unk_020) ^ 1;
+    done &= FUN_005f3894(self->info) ^ 1;
+    done &= FUN_001df924(window);
+    done &= self->unk_750 <= 0;
+    self->unk_754 += done;
+    return self->unk_754 >= 1;
 }

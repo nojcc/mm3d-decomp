@@ -10,12 +10,25 @@ struct Unk63C328 : Unk63C814 {
     virtual void vfunc_08(Vec3f v);     // [2] 0x5F507C
     virtual void vfunc_0C();            // [3] 0x5F5678
     virtual void vfunc_14();            // [5] 0x5F5108
-    virtual void vfunc_1C();            // [7] 0x5F53A4
+    virtual void vfunc_1C(void* arg);   // [7] 0x5F53A4
     virtual void vfunc_20();            // [8] 0x5F51E4
     virtual void FUN_005f50d4(s32 arg); // [10] 0x5F50D4
 
-    /* 0x170 */ char unk_170[0x1C];
+    /* 0x170 */ void* buttons[5]; // L, R, Y, X and A
+    /* 0x184 */ void* quitButton;
+    /* 0x188 */ void* musicButton;
     /* 0x18C */ void* widget;
+    /* 0x190 */ void* quitWidget;
+    /* 0x194 */ void* musicWidget;
+    /* 0x198 */ void* player;
+    /* 0x19C */ void* instrumentPlayer;
+    /* 0x1A0 */ void* buttonPlayers[5];
+    /* 0x1B4 */ void* inAnim;
+    /* 0x1B8 */ void* outAnim;
+    /* 0x1BC */ void* switchFromAnim;
+    /* 0x1C0 */ void* switchToAnim;
+    /* 0x1C4 */ void* instrumentAnim;
+    /* 0x1C8 */ void* blinkAnims[5];
 };
 
 #endif

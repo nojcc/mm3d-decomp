@@ -244,7 +244,11 @@ typedef struct MainScreen {
     /* 0x20 */ UiWidget* camChange;  // cam_change: the eye, "View"
     /* 0x24 */ UiWidget* camPicture; // cam_picture: the pictograph box
     /* 0x28 */ UiWidget* camReturn;  // cam_return: the camera, "Return"
-} MainScreen;                        // size = 0x2C (at least)
+    /* 0x2C */ char unk_2C[0xC];
+    /* 0x38 */ struct UiLayout* unk_38; // queue 5
+    /* 0x3C */ struct UiLayout* unk_3C; // queue 4
+    /* 0x40 */ struct UiLayout* unk_40; // queue 4, with the minimap, on the way to the Map screen
+} MainScreen;                           // size = 0x44 (at least)
 
 // gUiCommonLayouts.
 #define UI_LAYOUT_TOUCH_PANEL 0 // Joker.Main.Play.TouchPanel: the main touch screen's HUD

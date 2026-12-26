@@ -83,14 +83,16 @@ typedef struct FileSelectList {
 } FileSelectList;                              // size = 0x6E8 (at least)
 
 // The title's screen (docs/ui.md "Title and file select"): its draw (FUN_005a835c) queues pressStart.
+// TitleScreen.anims: FUN_005a85a8 plays the idle one once the first has stopped.
+#define TITLE_ANIM_IDLE 0   // "idle_start_logo_anim"
+#define TITLE_ANIM_SELECT 1 // "select_start_logo_anim"
+#define TITLE_ANIM_IN 2     // "in_anim"
 typedef struct TitleScreen {
     /* 0x00 */ void* vtable;
     /* 0x04 */ uint16_t archiveId; // Joker.Main.Startup.gar's, found by its slot 2
     /* 0x06 */ char unk_06[0x2];
     /* 0x08 */ struct UiLayout* pressStart; // PRESS START, queue 5
-    /* 0x0C */ void* loopAnim;              // FUN_005a85a8 plays it once introAnim has stopped
-    /* 0x10 */ char unk_10[0x4];
-    /* 0x14 */ void* introAnim;
+    /* 0x0C */ void* anims[3];              // TITLE_ANIM_*, found by D_00656AF0's names
     /* 0x18 */ UiAnimPlayer* animPlayer;
     /* 0x1C */ struct UiLayout* touchBackground; // queue 4
 } TitleScreen;                                   // size = 0x20 (at least)
@@ -128,7 +130,9 @@ typedef struct FileSelectScreen {
 // 0x5A1F9C puts the cursor's root at its place for the plate chosen.
 #define OPTIONS_CURSOR_PLACES 8
 typedef struct OptionsScreen {
-    /* 0x000 */ char unk_00[0xA];
+    /* 0x000 */ char unk_00[0x8];
+    /* 0x008 */ uint8_t unk_08; // the cursor shows only in 2 and 4
+    /* 0x009 */ uint8_t unk_09; // and only while this is clear
     /* 0x00A */ uint8_t choice; // the plate chosen, an index of cursorPlaces
     /* 0x00B */ char unk_0B[0x1];
     /* 0x00C */ uint16_t archiveId; // its archive's, found by its slot 2
@@ -138,7 +142,8 @@ typedef struct OptionsScreen {
     /* 0x18 */ struct UiLayout* cursor;          // the frame on the plate chosen, its root moved there; queue 5
     /* 0x1C */ struct UiLayout* topBackground;   // queue 0
     /* 0x20 */ struct UiLayout* titleBar;        // "Options" with the clock; queue 2
-    /* 0x24 */ char unk_24[0x128];
+    /* 0x24 */ char unk_24[0xFC];
+    /* 0x120 */ char unk_120[0x2C];                        // a Unk63CD68 (include/grezzo/class_0063a708.h) at its start
     /* 0x14C */ Vec3f cursorPlaces[OPTIONS_CURSOR_PLACES]; // the cursor's root on each plate, both pages
     /* 0x1AC */ uint8_t unk_1AC;
     /* 0x1AD */ uint8_t unk_1AD;
@@ -213,7 +218,8 @@ typedef struct ItemScreen {
     /* 0x10 */ char unk_10[0x8];
     /* 0x18 */ int8_t cursorColumn; // buttonColumn on the item buttons' column
     /* 0x19 */ int8_t cursorRow;
-    /* 0x1A */ char unk_1A[0x2];
+    /* 0x1A */ int8_t unk_1A; // a second cell's column and row (Unk63A0DC's unk_1A)
+    /* 0x1B */ int8_t unk_1B;
     /* 0x1C */ uint8_t cursorsShown; // bit n draws cursors[n]
     /* 0x1D */ char unk_1D[0x7];
     /* 0x24 */ struct UiLayout* titleBar;       // the top screen's title and clock, queue 3
@@ -233,7 +239,8 @@ typedef struct ItemScreen {
     /* 0xA3 */ uint8_t buttonColumn; // 5 on Items, 6 on Masks
     /* 0xA4 */ char unk_A4[0x10];
     /* 0xB4 */ struct UiLayout* held[2]; // cells or icons being moved, drawn over the rest
-    /* 0xBC */ char unk_BC[0x4];
+    /* 0xBC */ uint16_t unk_BC;          // each screen's slot 26 sets it to 1 as state 10 ends
+    /* 0xBE */ char unk_BE[0x2];
     /* 0xC0 */ struct UiLayout* page; // grid, tabs, item buttons' column and Return, queue 5
     /* 0xC4 */ char unk_C4[0x4];
     /* 0xC8 */ void* unk_C8;              // the animation the Items screen's slot 10 plays on unk_CC
@@ -267,7 +274,9 @@ typedef struct GearScreen {
     /* 0x010 */ struct UiLayout* picture;  // the top screen's pictograph
     /* 0x014 */ struct UiLayout* page;     // the gear, the event items, Options and Return
     /* 0x018 */ struct UiLayout* touchBackground;
-    /* 0x01C */ char unk_01C[0x114];
+    /* 0x01C */ char unk_01C[0xC];
+    /* 0x028 */ UiAnimPlayer* player; // its slot 11 waits for it to stop
+    /* 0x02C */ char unk_02C[0x104];
     /* 0x130 */ struct UiLayout* cursor; // its root carries its place
     /* 0x134 */ char unk_134[0x61];
     /* 0x195 */ uint8_t unk_195; // its slot 2 sets it to 4
@@ -284,15 +293,22 @@ typedef struct GearScreen {
 // touch backdrops on 4, page on 5 and info on 2, and draws the maps itself.
 typedef struct MapScreen {
     /* 0x000 */ void* vtable;
-    /* 0x004 */ char unk_004[0x14];
-    /* 0x018 */ struct UiLayout* page; // the loupe or the arrows, A's button, the place name, Return
-    /* 0x01C */ struct UiLayout* info; // the top screen's place name and X's prompt
-    /* 0x020 */ char unk_020[0x4C];
+    /* 0x004 */ char unk_004[0x10];
+    /* 0x014 */ struct UiLayout* unk_014;
+    /* 0x018 */ struct UiLayout* page;    // the loupe or the arrows, A's button, the place name, Return
+    /* 0x01C */ struct UiLayout* info;    // the top screen's place name and X's prompt
+    /* 0x020 */ struct UiLayout* unk_020; // a title bar's kind (FUN_005f8934)
+    /* 0x024 */ char unk_024[0x48];
     /* 0x06C */ void* model; // slot 2 makes it (Unk1D7194, include/unk_17f1f4.h)
-    /* 0x070 */ char unk_070[0x6EC];
+    /* 0x070 */ char unk_070[0x6E0];
+    /* 0x750 */ int32_t unk_750; // its slot 11 counts it down to 0
+    /* 0x754 */ int32_t unk_754; // the frames its slot 11 has found it done
+    /* 0x758 */ char unk_758[0x4];
     /* 0x75C */ float loupeX; // the touch point, x clamped to 244
     /* 0x760 */ float loupeY;
-} MapScreen; // size = 0x764 (at least)
+    /* 0x764 */ char unk_764[0x2A];
+    /* 0x78E */ uint8_t unk_78E;
+} MapScreen; // size = 0x78F (at least)
 // MapScreen_Draw's calls of LayoutDrawManager_Draw for page and info, from its start.
 #define MAP_SCREEN_DRAW_PAGE_CALL 0x74
 #define MAP_SCREEN_DRAW_INFO_CALL 0xE8
@@ -351,11 +367,27 @@ extern uint8_t gOcarinaListSongs[OCARINA_LIST_SONGS];            // 0x00620D64
 extern "C" UiScreenContext* UiScreenContext_Get(void); // 0x1B01B4: &gUiScreenContext
 // The screens' slots: 2 finds the archive, 4 loads it, 6 says whether it is loaded, and the title's 12 lets it go.
 extern "C" {
-void FUN_005c0a7c(ItemScreen* self, UiScreenContext* context);       // 0x5C0A7C: the Items screens' base's slot 14
-s32 FUN_005c2620(ItemScreen* self, UiScreenContext* context);        // 0x5C2620: the Items screens' base's slot 11
-void FUN_005c2858(ItemScreen* self, UiScreenContext* context);       // 0x5C2858: the Items screens' base's slot 4
-void FUN_005c2944(ItemScreen* self, UiScreenContext* context);       // 0x5C2944: the Items screens' base's slot 10
-void FUN_005c2248(ItemScreen* self, s32 arg1);                       // 0x5C2248
+void FUN_005c0a7c(ItemScreen* self, UiScreenContext* context);          // 0x5C0A7C: the Items screens' base's slot 14
+s32 FUN_005c2620(ItemScreen* self, UiScreenContext* context);           // 0x5C2620: the Items screens' base's slot 11
+void FUN_005c2858(ItemScreen* self, UiScreenContext* context);          // 0x5C2858: the Items screens' base's slot 4
+void FUN_005c2944(ItemScreen* self, UiScreenContext* context);          // 0x5C2944: the Items screens' base's slot 10
+void FUN_005c2248(ItemScreen* self, s32 arg1);                          // 0x5C2248
+void FUN_005bfcbc(ItemScreen* self);                                    // 0x5BFCBC: the Items screens' base's slot 2
+void FUN_0059fffc(ItemScreen* self, UiScreenContext* context);          // 0x59FFFC: Masks' slot 10
+void FUN_005c21a0(ItemScreen* self);                                    // 0x5C21A0
+u32 FUN_0060a640(ItemScreen* self);                                     // 0x60A640
+void ItemScreen_DrawBase(ItemScreen* self, UiScreenContext* context);   // 0x5C22CC
+void ItemScreen_Draw(ItemScreen* self, UiScreenContext* context);       // 0x59E554: Items' slot 9
+void MaskScreen_Draw(ItemScreen* self, UiScreenContext* context);       // 0x59F750: Masks' slot 9
+void OptionsScreen_Draw(OptionsScreen* self, UiScreenContext* context); // 0x5A332C: Options' slot 9
+void ItemScreen_FillSlots(ItemScreen* self);                            // 0x59EE68
+void FUN_0059e3a4(ItemScreen* self);                                    // 0x59E3A4
+void FUN_0059f49c(ItemScreen* self);                                    // 0x59F49C
+void FUN_005a008c(ItemScreen* self);                                    // 0x5A008C
+// Slot 26, a change of state from last: the base's, Items' and Masks'.
+void FUN_005c0620(ItemScreen* self, UiScreenContext* context, u32 state, u32 last, s32 arg4);         // 0x5C0620
+void FUN_0059e084(struct ItemsScreen* self, UiScreenContext* context, u32 state, u32 last, s32 arg4); // 0x59E084
+void FUN_0059f184(struct MasksScreen* self, UiScreenContext* context, u32 state, u32 last, s32 arg4); // 0x59F184
 void FUN_0059e17c(ItemScreen* self, UiScreenContext* context);       // 0x59E17C: Items' slot 14
 s32 FUN_0059e704(ItemScreen* self, UiScreenContext* context);        // 0x59E704: Items' slot 11
 void FUN_0059ed58(ItemScreen* self, UiScreenContext* context);       // 0x59ED58: Items' slot 4
@@ -365,6 +397,8 @@ s32 FUN_0059f904(ItemScreen* self, UiScreenContext* context);        // 0x59F904
 void FUN_005a1ef0(OptionsScreen* self);                              // 0x5A1EF0: slot 2
 void FUN_005a43dc(OptionsScreen* self);                              // 0x5A43DC: slot 4
 void FUN_005a6f38(OcarinaScreen* self);                              // 0x5A6F38: slot 2
+extern const char* D_00656AF0[3];                                    // TitleScreen.anims' names
+void FUN_005a8400(TitleScreen* self);                                // 0x5A8400: slot 7
 void FUN_005a8278(TitleScreen* self);                                // 0x5A8278: slot 2
 void FUN_005a8610(TitleScreen* self);                                // 0x5A8610: slot 4
 void FUN_005bbd38(FileSelectScreen* self);                           // 0x5BBD38: slot 4
@@ -374,6 +408,7 @@ bool FUN_005ba500(FileSelectScreen* self, UiScreenContext* context); // 0x5BA500
 s32 FUN_005a3e68(OptionsScreen* self, UiScreenContext* context);     // 0x5A3E68
 void FUN_005a538c(GearScreen* self);                                 // 0x5A538C: slot 2
 s32 FUN_005a6c48(GearScreen* self, UiScreenContext* context);        // 0x5A6C48
+bool FUN_005a61f4(GearScreen* self, UiScreenContext* context);       // 0x5A61F4: slot 11
 void FUN_005a6134(GearScreen* self, UiScreenContext* context);       // 0x5A6134: slot 12
 s32 FUN_005a7c98(OcarinaScreen* self, UiScreenContext* context);     // 0x5A7C98
 void FUN_005a7704(OcarinaScreen* self, UiScreenContext* context);    // 0x5A7704: slot 12
@@ -387,6 +422,8 @@ void FUN_005a835c(TitleScreen* self); // 0x5A835C
 void FUN_00599a54(MapScreen* self, UiScreenContext* context);     // 0x599A54
 void FUN_00593178(MapScreen* self);                               // 0x593178: the Map screen's slot 2, makes model
 void FUN_005a4464(OptionsScreen* self, UiScreenContext* context); // 0x5A4464
+void FUN_0059415c(MapScreen* self, UiScreenContext* context);     // 0x59415C
+bool FUN_005975cc(MapScreen* self, UiScreenContext* context);     // 0x5975CC: the Map screen's slot 11
 void FUN_005a6f04(GearScreen* self, UiScreenContext* context);    // 0x5A6F04
 // The main screen's (MainScreen_Draw's) slot 12; its struct is not written yet.
 void FUN_0059b4f8(void* self, UiScreenContext* context); // 0x59B4F8
@@ -407,6 +444,11 @@ class UiScreenMgr {
     UiScreenMgr() {
     }
     ~UiScreenMgr(); // 0x1DF7D8
+    // Whether two screens are the same one. A function, because the game has the first of the two in a register before
+    // the getter's static is checked, as an argument is.
+    static bool IsSame(void* screen, void* other) {
+        return screen == other;
+    }
     // The Items screen's slots 4 and 10 read a gUiScreens entry after the getter, with nothing else between.
     void* GetScreen(s32 index) {
         return gUiScreens[index];

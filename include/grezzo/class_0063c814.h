@@ -14,7 +14,7 @@ struct Unk63C814 : Unk63AB30 {
     virtual void vfunc_0C();          // [3] 0x5FD858
     virtual void vfunc_14();          // [5] 0x5FD558
     virtual void vfunc_18();          // [6] 0x5FD594
-    virtual void vfunc_1C();          // [7] 0x5FD750
+    virtual void vfunc_1C(void* arg); // [7] 0x5FD750
     virtual void vfunc_20();          // [8] 0x5FD590
     virtual void vfunc_24(void* arg); // [9] 0x5FD7FC
 

@@ -9,7 +9,7 @@
 struct Unk63CDBC : Unk63CAA0 {
     virtual ~Unk63CDBC();             // [0] 0x603360, [1] 0 (--vfe removed the deleting one)
     virtual void vfunc_08(Vec3f v);   // [2] 0x603224
-    virtual void vfunc_1C();          // [7] 0x603244
+    virtual void vfunc_1C(void* arg); // [7] 0x603244
     virtual void vfunc_28(s32 index); // [10] 0x6032E8
     virtual void vfunc_2C(s32 index); // [11] 0x603308
 

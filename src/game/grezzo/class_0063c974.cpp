@@ -14,7 +14,7 @@ Unk63C974::~Unk63C974() {
 #ifdef NON_MATCHING
 // The code matches, but armcc's symbol is 140 bytes: it keeps the two array addresses after "main" in the
 // symbol, while the function table's code column for 0x5FEFE4 is 132 and leaves them out.
-void Unk63C974::vfunc_1C() {
+void Unk63C974::vfunc_1C(void* arg) {
     s32 i;
 
     player = UiLayout_FindPlayer(this, "main");

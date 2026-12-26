@@ -6,8 +6,12 @@
 #include "grezzo/class_0063c814.h"
 
 struct Unk63CD18 : Unk63C814 {
-    virtual ~Unk63CD18();    // [0] 0x6027F8, [1] 0 (--vfe removed the deleting one)
-    virtual void vfunc_1C(); // [7] 0x602674
+    virtual ~Unk63CD18();             // [0] 0x6027F8, [1] 0 (--vfe removed the deleting one)
+    virtual void vfunc_1C(void* arg); // [7] 0x602674
+
+    /* 0x170 */ void* players[3];
+    /* 0x17C */ void* anims[6];
+    /* 0x194 */ u8 unk_194;
 };
 
 #endif

@@ -39,3 +39,18 @@ void Unk63C814::vfunc_24(void* arg) {
         }
     }
 }
+
+void Unk63C814::vfunc_1C(void* arg) {
+    s32 i;
+    Unk63AB30Entry** list = entries;
+
+    for (i = 0; i < entryCount; i++) {
+        if (list[i] != NULL && FUN_00169e74(list[i]) == 1) {
+            Unk63AB30Child* child = list[i]->child;
+
+            if (child != NULL) {
+                child->vfunc_1C(arg);
+            }
+        }
+    }
+}

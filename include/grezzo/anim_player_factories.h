@@ -9,6 +9,21 @@
 
 struct Unk63BDE4; // a limb callback object, include/grezzo/class_0063a7d4.h
 
+// The file a model's skeleton is made from, as far as the count of its joints.
+struct Unk63C018Header {
+    /* 0x0 */ char unk_0[0x8];
+    /* 0x8 */ s32 jointCount;
+};
+
+struct Unk63C018File {
+    /* 0x0 */ Unk63C018Header* header;
+};
+
+// One joint's pose.
+struct Unk63C018Pose {
+    /* 0x00 */ char unk_00[0x24];
+}; // size = 0x24
+
 // The class whose vtable address point is 0x63C018: a model's skeleton (Model's +0x90). Its constructor takes the
 // joints from arg's +0x24 and makes the tables below, 0xF0 bytes a joint, in one block from the allocator.
 struct Unk63C018 {
@@ -16,14 +31,19 @@ struct Unk63C018 {
     virtual ~Unk63C018();             // [0] 0x5EE33C, [1] 0 (--vfe removed the deleting one)
     virtual void vfunc_08(MtxF* mtx); // [2] 0x5EDDAC: Model_Update passes the model's unk_48
 
+    // A function, because the game reads poses before Unk63BF7C's Update tests its animation.
+    Unk63C018Pose* GetPoses() {
+        return poses;
+    }
+
     /* 0x04 */ s32 unk_04; // the constructor sets 1
     /* 0x08 */ void* unk_08;
-    /* 0x0C */ void* file;      // arg's +0x24: its first word points to the header, with the joint count at +0x08
-    /* 0x10 */ void* unk_10;    // 0x30 bytes a joint
-    /* 0x14 */ void* unk_14;    // 0x24 bytes a joint: the pose
-    /* 0x18 */ MtxF* unk_18;    // one per joint
-    /* 0x1C */ MtxF* jointMtxs; // one per joint (FUN_00239320)
-    /* 0x20 */ Vec3f* unk_20;   // one per joint, set to 1, 1, 1: scales
+    /* 0x0C */ Unk63C018File* file;  // arg's +0x24
+    /* 0x10 */ void* unk_10;         // 0x30 bytes a joint
+    /* 0x14 */ Unk63C018Pose* poses; // one per joint
+    /* 0x18 */ MtxF* unk_18;         // one per joint
+    /* 0x1C */ MtxF* jointMtxs;      // one per joint (FUN_00239320)
+    /* 0x20 */ Vec3f* unk_20;        // one per joint, set to 1, 1, 1: scales
     /* 0x24 */ void* unk_24;
     /* 0x28 */ char unk_28[0x8];
     /* 0x30 */ void* block; // what the tables are in
@@ -48,7 +68,7 @@ struct Unk63BF7C {
     void FUN_005ec4d4();                      // 0x5EC4D4: wraps or holds the frame; inside the table's row at 0x5EC4CC
 
     /* 0x04 */ s32 unk_04;
-    /* 0x08 */ void* model;
+    /* 0x08 */ Unk63C018* skeleton; // what the constructor is given
     /* 0x0C */ CsabResource* anim;
     /* 0x10 */ f32 frame;
     /* 0x14 */ f32 speed;
@@ -113,5 +133,13 @@ struct Unk1097F4 {
     /* 0x4C */ Unk63BFCC factory1;
     /* 0x50 */ Unk63BFB4 factory2;
 }; // size = 0x54
+
+extern "C" {
+void FUN_005edb7c(Unk63C018* skeleton);                                 // 0x5EDB7C
+void FUN_0021aa24(Unk63C018* skeleton, Unk63C018Pose* poses);           // 0x21AA24
+void FUN_005e2734(CsabResource* anim, Unk63C018Pose* poses, f32 frame); // 0x5E2734: every joint's pose at the frame
+// 0x22956C: one joint's pose and matrix at the frame; Update passes 7 for the last.
+void FUN_0022956c(CsabResource* anim, s32 joint, Unk63C018Pose* pose, MtxF* mtx, f32 frame, s32 arg5);
+}
 
 #endif

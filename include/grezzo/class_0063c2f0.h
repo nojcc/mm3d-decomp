@@ -11,7 +11,7 @@ struct Unk63C2F0 : Unk63C814 {
     virtual void vfunc_08(Vec3f v);            // [2] 0x5F3F2C
     virtual void vfunc_0C();                   // [3] 0x5F502C
     virtual void vfunc_14();                   // [5] 0x5F4020
-    virtual void vfunc_1C();                   // [7] 0x5F44B4
+    virtual void vfunc_1C(void* arg);          // [7] 0x5F44B4
     virtual void vfunc_20();                   // [8] 0x5F4120
     virtual void vfunc_28(s32 index, s32 arg); // [10] 0x5F3F84
     virtual void vfunc_2C();                   // [11] 0: --vfe removed it

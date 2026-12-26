@@ -3,6 +3,7 @@
  * a placeholder (docs/grezzo_classes.md). No zeldaret counterpart. */
 #include "global.h"
 #include "grezzo/class_0063a0dc.h"
+#include "grezzo/class_0063c814.h"
 
 void FUN_0059f27c(ItemScreen* self, UiScreenContext* context) {
     f32 step = context->owner->step;
@@ -97,11 +98,89 @@ s32 FUN_0059f6d0(ItemScreen* self, s32 item, s32* column, s32* row) {
 }
 #endif
 
-#ifdef NON_MATCHING
-// 12 words off, as the Items screen's FUN_0059ed58: the game loads the context's screen before the getter's guard and
-// compares it first (cmp r4, r0).
 void FUN_0059ff7c(ItemScreen* self, UiScreenContext* context) {
     FUN_005c2858(self, context);
-    FUN_005c2248(self, context->activeScreen != UiScreenMgr::Get().GetScreen(UI_SCREEN_ITEMS));
+    FUN_005c2248(self, !UiScreenMgr::IsSame(context->activeScreen, UiScreenMgr::Get().GetScreen(UI_SCREEN_ITEMS)));
 }
-#endif
+
+void FUN_0059fffc(ItemScreen* self, UiScreenContext* context) {
+    FUN_005c2944(self, context);
+    if (UiScreenMgr::IsSame(context->nextScreen, UiScreenMgr::Get().GetScreen(UI_SCREEN_MAIN))) {
+        UiAnimPlayer_Play(self->unk_CC, self->unk_C8, 0, 0.0f);
+    }
+}
+
+// Slot 26: puts the cells, or in state 1 the slots, at their places in the page as the state changes from last.
+void FUN_0059f184(MasksScreen* self, UiScreenContext* context, u32 state, u32 last, s32 arg4) {
+    u32 i;
+
+    FUN_005c0620((ItemScreen*)self, context, state, last, arg4);
+    switch (last) {
+        case 1:
+        case 11:
+            for (i = 0; i < 24; i++) {
+                UiWidget_SetLayout(self->spots[i], self->cells[i]);
+            }
+            break;
+        case 10:
+            ((ItemScreen*)self)->unk_BC = 1;
+            break;
+        case 0:
+        case 2:
+        case 3:
+        case 4:
+        case 5:
+        case 6:
+        case 7:
+        case 8:
+        case 9:
+            break;
+    }
+    switch (state) {
+        case 1:
+            for (i = 0; i < 24; i++) {
+                UiWidget_SetLayout(self->spots[i], self->slots[i]);
+            }
+            break;
+        case 5:
+        case 6:
+        case 7:
+        case 8:
+            FUN_005a008c((ItemScreen*)self);
+            break;
+        case 9:
+            break;
+        default:
+            return;
+    }
+    FUN_0059f49c((ItemScreen*)self);
+}
+
+void MaskScreen_Draw(ItemScreen* self, UiScreenContext* context) {
+    u32 i;
+
+    ItemScreen_DrawBase(self, context);
+    LayoutDrawManager_Draw(LayoutDrawManager_Get(), self->page, 5, 1);
+    if (self->state != 1 && self->state != 11) {
+        for (i = 0; i < 24; i++) {
+            UiLayout* cell = self->cells[i];
+            ItemIcon* icon = ((ItemIconButton*)cell)->icon;
+
+            if (self->held[0] != (UiLayout*)icon && self->held[1] != (UiLayout*)icon) {
+                s32 order;
+
+                if (cell == D_00656010) {
+                    order = 7;
+                } else if ((UiLayout*)self->vtable->getCell(self, self->cursorColumn, self->cursorRow) == cell) {
+                    order = 4;
+                } else if (FUN_0060a640(self) &&
+                           (UiLayout*)self->vtable->getCell(self, self->unk_1A, self->unk_1B) == cell) {
+                    order = 3;
+                } else {
+                    order = 2;
+                }
+                LayoutDrawManager_Draw(LayoutDrawManager_Get(), cell, 5, order);
+            }
+        }
+    }
+}

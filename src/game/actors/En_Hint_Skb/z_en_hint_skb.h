@@ -55,6 +55,7 @@ extern AnimationInfo sEnHintSkbAnimationInfo[]; // 0x00678DB4
 void func_80C1FE20(EnHintSkb* self, PlayState* play); // 0x35CF38
 void func_80C1FE80(EnHintSkb* self, PlayState* play); // 0x35CF3C
 void func_80C1FF88(EnHintSkb* self, PlayState* play); // 0x3CF53C
+void FUN_003cfa74(EnHintSkb* self, PlayState* play);  // 0x3CFA74
 void FUN_0049ddd0(EnHintSkb* self, PlayState* play);  // 0x49DDD0
 void func_80C2016C(EnHintSkb* self, PlayState* play); // 0x4280C0
 void func_80C204F0(EnHintSkb* self, PlayState* play); // 0x35CEFC

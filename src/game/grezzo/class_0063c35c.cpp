@@ -14,14 +14,13 @@ Unk63C35C::Unk63C35C() {
 Unk63C35C::~Unk63C35C() {
 }
 
-#ifdef NON_MATCHING
-// 6 words off. The game puts the two strings' addresses in r5 and r6 before the base call; armcc
-// builds each one where it is passed.
-void Unk63C35C::vfunc_1C() {
-    Unk63C814::vfunc_1C();
-    player = UiLayout_FindPlayer(this, "main");
-    anim = UiLayout_FindAnim(this, "dim_anim");
+void Unk63C35C::vfunc_1C(void* arg) {
+    const char* playerName = "main";
+    const char* animName = "dim_anim";
+
+    Unk63C814::vfunc_1C(arg);
+    player = UiLayout_FindPlayer(this, playerName);
+    anim = UiLayout_FindAnim(this, animName);
     unk_171 = true;
     unk_170 = true;
 }
-#endif

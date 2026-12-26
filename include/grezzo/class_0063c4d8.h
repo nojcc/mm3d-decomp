@@ -6,17 +6,17 @@
 #include "grezzo/class_0063c814.h"
 
 struct Unk63C4D8 : Unk63C814 {
-    Unk63C4D8();                    // 0x5F868C
-    virtual ~Unk63C4D8();           // [0] 0x5F86C8, [1] 0 (--vfe removed the deleting one)
-    virtual void vfunc_08(Vec3f v); // [2] 0x5F8494
-    virtual void vfunc_0C();        // [3] 0: --vfe removed it
-    virtual void vfunc_1C();        // [7] 0x5F8588
+    Unk63C4D8();                      // 0x5F868C
+    virtual ~Unk63C4D8();             // [0] 0x5F86C8, [1] 0 (--vfe removed the deleting one)
+    virtual void vfunc_08(Vec3f v);   // [2] 0x5F8494
+    virtual void vfunc_0C();          // [3] 0: --vfe removed it
+    virtual void vfunc_1C(void* arg); // [7] 0x5F8588
 
     /* 0x170 */ u8 unk_170;
     /* 0x171 */ char unk_171[0x3];
-    /* 0x174 */ s32 unk_174;
-    /* 0x178 */ s32 unk_178;
-    /* 0x17C */ Vec3f unk_17C;
+    /* 0x174 */ UiWidget* bar;
+    /* 0x178 */ UiAnimPlayer* player;
+    /* 0x17C */ Vec3f unk_17C; // the gauge's height, the value it shows and its most
 };
 
 #endif

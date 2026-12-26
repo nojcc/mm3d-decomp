@@ -1520,8 +1520,8 @@ void FUN_005067d8(struct Actor* thisx, struct PlayState* play);    // 0x5067D8: 
 void FUN_0045e824(void);                                           // 0x45E824, not read yet
 u32 FUN_00144b70(struct Unk1262E0* self, u32 value, u32 arg2);     // 0x144B70
 void FUN_0015b4c4(s32 type, void* obj);                            // 0x15B4C4
-void FUN_00157270(void* arg0, s32 arg1, void* arg2);               // 0x157270
-void FUN_00157118(void* arg0, void* arg1, u16 arg2);               // 0x157118
+void FUN_00157270(void* arg0, s32 arg1, u32 cullFace);             // 0x157270
+void FUN_00157118(void* arg0, u32 cullFace, u16 arg2);             // 0x157118
 void FUN_0018bb78(struct PlayState* play);                         // 0x18BB78: the game over's lights fade in
 void FUN_0017b07c(void* arg0, s32 value);                          // 0x17B07C
 u32 FUN_001804e0(void* self);                                      // 0x1804E0
@@ -1542,19 +1542,32 @@ void FUN_00415f8c(struct Unk4C4D64* self, struct PlayState* play); // 0x415F8C: 
 void FUN_0024c368(struct Unk4DA8CC* self, struct PlayState* play); // 0x24C368: the action FUN_004da8cc sets
 void FUN_005681fc(struct Unk56D150* self, struct PlayState* play); // 0x5681FC: FUN_0056d150's next action
 s32 FUN_0060d2ec(s32* arg0, s32 arg1);                             // 0x60D2EC
-void FUN_0016209c(OsLightEvent* event);                            // 0x16209C: clears it
-void FUN_0017a7f8(OsLightEvent* event, bool sticky);               // 0x17A7F8: sets it up, cleared
-void FUN_0017a82c(OsLightEvent* event);                            // 0x17A82C: waits for it
-void FUN_0017a900(OsLightEvent* event);                            // 0x17A900: signals it
-void FUN_00140804(OsCriticalSection* cs);                          // 0x140804: FUN_00192c40
-void FUN_00388814(Vec3s* dest, Vec3f* src);                        // 0x388814: mm's Math_Vec3f_ToVec3s
-u32 FUN_001246b8(void);                                            // 0x1246B8
-s32 FUN_0012384c(void);                                            // 0x12384C
-void FUN_00124784(void* arg);                                      // 0x124784
-void FUN_00192bdc(void* arg);                                      // 0x192BDC
-void FUN_001c12c0(s32* year, s32* month, s32* day, s32 days);      // 0x1C12C0
-u32 FUN_00136240(struct Unk136240* self);                          // 0x136240
-void nngxBindCmdlist(u32 list);                                    // 0x1369F4
+struct UiAnimPlayer;
+void FUN_00179e40(struct UiAnimPlayer* player); // 0x179E40: sets it up, with no animation, at frame 0 and speed 1
+s32 FUN_001ee25c(void);                         // 0x1EE25C: the class of FUN_0017a7e8's byte, 0 to 2
+struct Unk610CC8;
+bool FUN_00610cc8(struct Unk610CC8* self);           // 0x610CC8
+void MainScreen_DrawMinimap(struct PlayState* play); // 0x2A3120
+void FUN_00183634(struct PlayState* play);           // 0x183634
+void FUN_005f35b0(void* self, s32 a);                // 0x5F35B0
+void FUN_005f84d4(void* self, f32 value, f32 max);   // 0x5F84D4: places a gauge's bar and sets its length
+bool FUN_001bd8d8(
+    struct UiLayout* layout); // 0x1BD8D8: the gear screen's pictograph's state, which its slot 11 waits for
+bool FUN_005f17fc(struct UiLayout* layout); // 0x5F17FC: the Map screen's page's, as FUN_005f8934 for a title bar
+bool FUN_005f3894(struct UiLayout* layout); // 0x5F3894: its info's
+void FUN_0016209c(OsLightEvent* event);     // 0x16209C: clears it
+void FUN_0017a7f8(OsLightEvent* event, bool sticky);          // 0x17A7F8: sets it up, cleared
+void FUN_0017a82c(OsLightEvent* event);                       // 0x17A82C: waits for it
+void FUN_0017a900(OsLightEvent* event);                       // 0x17A900: signals it
+void FUN_00140804(OsCriticalSection* cs);                     // 0x140804: FUN_00192c40
+void FUN_00388814(Vec3s* dest, Vec3f* src);                   // 0x388814: mm's Math_Vec3f_ToVec3s
+u32 FUN_001246b8(void);                                       // 0x1246B8
+s32 FUN_0012384c(void);                                       // 0x12384C
+void FUN_00124784(void* arg);                                 // 0x124784
+void FUN_00192bdc(void* arg);                                 // 0x192BDC
+void FUN_001c12c0(s32* year, s32* month, s32* day, s32 days); // 0x1C12C0
+u32 FUN_00136240(struct Unk136240* self);                     // 0x136240
+void nngxBindCmdlist(u32 list);                               // 0x1369F4
 void nngxRunCmdlist(void);
 void FUN_00132b1c(u32 value); // 0x132B1C
 struct Unk12593C;

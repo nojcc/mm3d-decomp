@@ -11,7 +11,7 @@ struct Unk63C4A4 : Unk63C814 {
     virtual ~Unk63C4A4();                      // [0] 0x5F846C, [1] 0 (--vfe removed the deleting one)
     virtual void vfunc_08(Vec3f v);            // [2] 0x5F82F4
     virtual void vfunc_0C();                   // [3] 0x5F8434
-    virtual void vfunc_1C();                   // [7] 0x5F83A0
+    virtual void vfunc_1C(void* arg);          // [7] 0x5F83A0
     virtual void vfunc_20();                   // [8] 0x5F839C
     virtual void vfunc_28(s32 index, s32 arg); // [10] 0x5F834C
 

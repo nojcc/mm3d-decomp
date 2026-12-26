@@ -17,10 +17,10 @@ Unk63C228::Unk63C228() {
 Unk63C228::~Unk63C228() {
 }
 
-void Unk63C228::vfunc_1C() {
+void Unk63C228::vfunc_1C(void* arg) {
     s32 i;
 
-    Unk63C814::vfunc_1C();
+    Unk63C814::vfunc_1C(arg);
     for (i = 0; i < 3; i++) {
         players[i] = (UiAnimPlayer*)UiLayout_FindPlayer(this, D_00656564[i]);
     }

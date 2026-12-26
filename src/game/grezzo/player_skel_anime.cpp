@@ -1,8 +1,9 @@
-/* armcc 5.04 b82. */
+/* armcc 5.04 b82 matched TU. */
 /* PlayerSkelAnime::vfunc_1C (0x22D3B4), slot 7 of the vtable at 0x63A4D8: starts an animation on the player's skeleton,
  * then, when a morph goes from an animation without FUN_0022dd70's top bit to one with it, scales the root's
  * translation in the morph's start pose by the age properties' unk_08 and copies it to the pose. The Giant's Mask
- * alone does this. No assert string names the file, so the name is a placeholder. No zeldaret counterpart. */
+ * alone does this. PlayerSkelAnime::vfunc_20 (0x229154), slot 8, takes the scale off again once a morph from such an
+ * animation is over. No assert string names the file, so the name is a placeholder. No zeldaret counterpart. */
 #include "grezzo/player_skel_anime.h"
 
 #ifdef NON_MATCHING
@@ -47,3 +48,22 @@ void PlayerSkelAnime::vfunc_1C(PlayState* play, AnimationHeader* animation, uint
     unk_94 = next;
 }
 #endif
+
+s32 PlayerSkelAnime::vfunc_20(PlayState* play) {
+    Player* player = this->player;
+
+    if (player != NULL && player->currentMask == PLAYER_MASK_GIANT && morphWeight == 1.0f && unk_98) {
+        if (!(unk_5E & 4) || (unk_5E & 1)) {
+            vfunc_2C()[1].mtx[0][3] *= 1.0f / player->ageProperties->unk_08;
+            vfunc_2C()[1].mtx[2][3] *= 1.0f / player->ageProperties->unk_08;
+        }
+
+        u8 flags = unk_5E;
+
+        if (!(flags & 4) || (flags & 2)) {
+            vfunc_2C()[1].mtx[1][3] *= 1.0f / player->ageProperties->unk_08;
+        }
+    }
+    unk_98 = false;
+    return SkelAnime::vfunc_20(play);
+}

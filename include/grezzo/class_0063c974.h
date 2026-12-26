@@ -16,7 +16,7 @@ struct Unk63C974 : Unk63C814 {
     virtual void vfunc_08(Vec3f v); // [2] 0x5FEF8C
     virtual void vfunc_0C();        // [3] 0x5FF110
     virtual void vfunc_10(void* a, void* b, void* c, f32 speed, s32 extra); // [4] 0x5FF070
-    virtual void vfunc_1C();                                                // [7] 0x5FEFE4
+    virtual void vfunc_1C(void* arg);                                       // [7] 0x5FEFE4
 
     /* 0x170 */ void* player;
     /* 0x174 */ void* anims[4];

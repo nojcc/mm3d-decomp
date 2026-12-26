@@ -26,3 +26,27 @@ void Unk63BF7C::SetAnim(CsabResource* anim) {
     done = false;
 }
 #endif
+
+void Unk63BF7C::Update() {
+    FUN_005edb7c(skeleton);
+
+    Unk63C018Pose* poses = skeleton->GetPoses();
+
+    if (anim == NULL) {
+        return;
+    }
+    if (autoStep) {
+        Step();
+    }
+    if (anim->kind == 1) {
+        for (s32 i = 0; i < skeleton->file->header->jointCount; i++) {
+            MtxF mtx;
+
+            FUN_0022956c(anim, i, &poses[i], &mtx, frame, 7);
+            FUN_001fe8a0(&skeleton->unk_18[i], &mtx);
+        }
+    } else if (anim->kind == 0) {
+        FUN_005e2734(anim, poses, frame);
+        FUN_0021aa24(skeleton, poses);
+    }
+}

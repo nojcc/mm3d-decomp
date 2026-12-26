@@ -3,6 +3,7 @@
  * (docs/grezzo_classes.md). No zeldaret counterpart. The destructor is defined here, so this file emits the
  * vtable; --vfe removed the deleting destructor (symbols/vtable_zeros.csv). */
 #include "grezzo/class_0063c4a4.h"
+#include "grezzo/layout_names.h"
 
 void Unk63C4A4::vfunc_28(s32 index, s32 arg) {
     s32 a = 0;
@@ -38,4 +39,17 @@ Unk63C4A4::Unk63C4A4() {
 
 Unk63C4A4::~Unk63C4A4() {
     vfunc_0C();
+}
+
+// The names are externs because the game keeps them in another order than the table (include/grezzo/layout_names.h).
+void Unk63C4A4::vfunc_1C(void* arg) {
+    s32 i;
+    const char* names[] = { D_00640144, D_00640134, D_0064011C, D_00640128, D_00640154, D_0064015C };
+
+    Unk63C814::vfunc_1C(arg);
+    for (i = 0; i < 6; i++) {
+        slots[i] = UiLayout_FindWidget(this, names[i]);
+    }
+    pictogram = UiLayout_FindWidget(this, "pictogram");
+    detail = UiLayout_FindWidget(this, "quest_list_detail");
 }

@@ -3,6 +3,7 @@
  * placeholder (docs/grezzo_classes.md). No zeldaret counterpart. */
 #include "global.h"
 #include "grezzo/class_0063a0dc.h"
+#include "grezzo/class_0063c814.h"
 
 void FUN_0059e17c(ItemScreen* self, UiScreenContext* context) {
     f32 step;
@@ -21,23 +22,6 @@ void FUN_0059e17c(ItemScreen* self, UiScreenContext* context) {
 s32 FUN_0059e704(ItemScreen* self, UiScreenContext* context) {
     return FUN_005c2620(self, context) && !self->unk_CC->playing;
 }
-
-#ifdef NON_MATCHING
-// Both: the game loads the context's screen before the getter's guard and compares it first (cmp r4, r0). An inline
-// helper taking the screen as its argument loads it first too, but armcc still compares the gUiScreens entry first,
-// whichever side of == it is written on.
-void FUN_0059ed58(ItemScreen* self, UiScreenContext* context) {
-    FUN_005c2858(self, context);
-    FUN_005c2248(self, context->activeScreen != UiScreenMgr::Get().GetScreen(UI_SCREEN_MASKS));
-}
-
-void FUN_0059edd8(ItemScreen* self, UiScreenContext* context) {
-    FUN_005c2944(self, context);
-    if (context->nextScreen == UiScreenMgr::Get().GetScreen(UI_SCREEN_MAIN)) {
-        UiAnimPlayer_Play(self->unk_CC, self->unk_C8, 0, 0.0f);
-    }
-}
-#endif
 
 void FUN_0060a548(ItemScreen* self, s32 column, s32 row, f32* width, f32* height) {
     *width = (column == 5) ? 50.0f : 48.0f;
@@ -102,3 +86,92 @@ s32 FUN_0059e4d4(ItemScreen* self, s32 item, s32* column, s32* row) {
     return false;
 }
 #endif
+
+void FUN_0059ed58(ItemScreen* self, UiScreenContext* context) {
+    FUN_005c2858(self, context);
+    FUN_005c2248(self, !UiScreenMgr::IsSame(context->activeScreen, UiScreenMgr::Get().GetScreen(UI_SCREEN_MASKS)));
+}
+
+void FUN_0059edd8(ItemScreen* self, UiScreenContext* context) {
+    FUN_005c2944(self, context);
+    if (UiScreenMgr::IsSame(context->nextScreen, UiScreenMgr::Get().GetScreen(UI_SCREEN_MAIN))) {
+        UiAnimPlayer_Play(self->unk_CC, self->unk_C8, 0, 0.0f);
+    }
+}
+
+// Slot 26: puts the cells, or in state 1 the slots, at their places in the page as the state changes from last.
+void FUN_0059e084(ItemsScreen* self, UiScreenContext* context, u32 state, u32 last, s32 arg4) {
+    u32 i;
+
+    FUN_005c0620((ItemScreen*)self, context, state, last, arg4);
+    switch (last) {
+        case 1:
+        case 11:
+            for (i = 0; i < 20; i++) {
+                UiWidget_SetLayout(self->spots[i], self->cells[i]);
+            }
+            break;
+        case 10:
+            ((ItemScreen*)self)->unk_BC = 1;
+            break;
+        case 0:
+        case 2:
+        case 3:
+        case 4:
+        case 5:
+        case 6:
+        case 7:
+        case 8:
+        case 9:
+            break;
+    }
+    switch (state) {
+        case 1:
+            for (i = 0; i < 20; i++) {
+                UiWidget_SetLayout(self->spots[i], self->slots[i]);
+            }
+            break;
+        case 5:
+        case 6:
+        case 7:
+        case 8:
+            ItemScreen_FillSlots((ItemScreen*)self);
+            break;
+        case 9:
+            break;
+        default:
+            return;
+    }
+    FUN_0059e3a4((ItemScreen*)self);
+}
+
+// The cell of D_00656010 is drawn over the rest, then the one under the cursor, then the second cell's.
+void ItemScreen_Draw(ItemScreen* self, UiScreenContext* context) {
+    u32 i;
+
+    ItemScreen_DrawBase(self, context);
+    LayoutDrawManager* mgr = LayoutDrawManager_Get();
+    LayoutDrawManager_Draw(mgr, self->page, 5, 1);
+    if (self->state != 1 && self->state != 11) {
+        for (i = 0; i < 20; i++) {
+            UiLayout* cell = self->cells[i];
+            ItemIcon* icon = ((ItemIconButton*)cell)->icon;
+
+            if (self->held[0] != (UiLayout*)icon && self->held[1] != (UiLayout*)icon) {
+                s32 order;
+
+                if (cell == D_00656010) {
+                    order = 7;
+                } else if ((UiLayout*)self->vtable->getCell(self, self->cursorColumn, self->cursorRow) == cell) {
+                    order = 4;
+                } else if (FUN_0060a640(self) &&
+                           (UiLayout*)self->vtable->getCell(self, self->unk_1A, self->unk_1B) == cell) {
+                    order = 3;
+                } else {
+                    order = 2;
+                }
+                LayoutDrawManager_Draw(mgr, cell, 5, order);
+            }
+        }
+    }
+}

@@ -13,3 +13,34 @@ Unk63C258::~Unk63C258() {
 
 void Unk63C258::vfunc_20() {
 }
+
+void Unk63C258::vfunc_1C(void* arg) {
+    const char* names[] = { "disp_text_whole", "disp_text_detail" };
+    s32 i;
+
+    Unk63C814::vfunc_1C(arg);
+    placeNamePane = UiLayout_FindWidget(this, "place_name_pane");
+    mulPlaceNamePane = UiLayout_FindWidget(this, "mul_place_name_pane");
+    placeNameData = ((UiWidget*)UiLayout_FindWidget(this, "place_name_data_pane"))->layout;
+    placeNameBase = UiLayout_FindWidget(this, "place_name_base");
+    placeNameG = UiLayout_FindWidget(this, "place_name_g");
+    FUN_005f35b0(this, 0);
+    for (i = 0; i < 2; i++) {
+        texts[i] = UiLayout_FindWidget(this, names[i]);
+    }
+    warpSelect = UiLayout_FindWidget(this, "disp_warp_select");
+    blackboard = UiLayout_FindWidget(this, "blackboard_g");
+    player = UiLayout_FindPlayer(this, "main");
+    detailMaskAnim = UiLayout_FindAnim(this, "map_detail_mask_anim");
+    wholeMaskAnim = UiLayout_FindAnim(this, "map_whole_mask_anim");
+    UiAnimPlayer_SetAnim(player, detailMaskAnim);
+    inOutPlayer = UiLayout_FindPlayer(this, "in_out_anim_player");
+    inAnim = UiLayout_FindAnim(this, "in_wmap_hud_anim");
+    outAnim = UiLayout_FindAnim(this, "out_wmap_hud_anim");
+    blackPlayer = UiLayout_FindPlayer(this, "black_anim_player");
+    inBlackboardAnim = UiLayout_FindAnim(this, "in_blackbord_anim");
+    outBlackboardAnim = UiLayout_FindAnim(this, "out_blackbord_anim");
+    UiAnimPlayer_Play(blackPlayer, outBlackboardAnim, 0, ((UiAnim*)outBlackboardAnim)->frameCount);
+    FUN_005f350c(this, 0, 0);
+    unk_171 = true;
+}

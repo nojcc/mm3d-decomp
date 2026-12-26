@@ -5,6 +5,8 @@
 
 #include "global.h"
 #include "grezzo/class_0063bbb4.h"
+#include "grezzo/class_0063bc80.h"
+#include "grezzo/gpu_command_buffer.h"
 
 // A 3x4 matrix, as the 0x30-byte copy at 0x140960 moves it.
 struct Unk63BCE4Mtx {
@@ -29,6 +31,26 @@ struct Unk63BCE4Owner {
     /* 0x14 */ Unk63BCE4Materials** materials;
 };
 
+// What a Unk63BCE4 keeps for each of its materials: FUN_005e6c30 fills it from the resource.
+struct Unk5E6C30 {
+    /* 0x000 */ char unk_000[0x224];
+}; // size = 0x224
+
+// A material of a model's file, as FUN_005e6ee4 is handed it.
+struct Unk63BCE4Material {
+    /* 0x000 */ char unk_000[0x180];
+}; // size = 0x180
+
+struct Unk63BCE4MaterialList {
+    /* 0x0 */ char unk_0[0x4];
+    /* 0x4 */ Unk63BCE4Material materials[1]; // one per material
+};
+
+struct Unk63BCE4MaterialFile {
+    /* 0x0 */ char unk_0[0x4];
+    /* 0x4 */ Unk63BCE4MaterialList* list;
+};
+
 struct Unk63BCE4 {
     virtual ~Unk63BCE4();                          // [0] 0x5EAE10, [1] 0 (--vfe removed the deleting one)
     virtual void vfunc_08();                       // [2] 0
@@ -47,29 +69,43 @@ struct Unk63BCE4 {
     virtual void vfunc_3C(void* arg);              // [15] 0x5E5AC4: sets unk_14
     virtual void vfunc_40(u8 arg);                 // [16] 0x5E94FC: stores arg at +0x19 (FUN_005ec12c)
     virtual void vfunc_44();                       // [17] 0x5EAD98
-    virtual void vfunc_48();                       // [18] 0x5E6704
-    virtual void vfunc_4C();                       // [19] 0x5EAD60: Unk63BBB4's slot 22
+    virtual void vfunc_48(Unk63BBB4Shape* shape, s32 index); // [18] 0x5E6704
+    virtual void vfunc_4C();                                 // [19] 0x5EAD60: Unk63BBB4's slot 22
+    virtual void vfunc_50();                                 // [20] 0x5EA6EC
+    virtual void vfunc_54();                                 // [21] 0x5EAA5C
+    virtual void vfunc_58();                                 // [22] 0x5EABB0
+    virtual void vfunc_5C(Unk63BBB4Shape* shape, s32 index); // [23] 0x5EA250
 
     /* 0x04 */ Unk63BCE4Owner* unk_04;
     /* 0x08 */ void* unk_08;
-    /* 0x0C */ void* unk_0C;
+    /* 0x0C */ Unk63BCE4MaterialFile* unk_0C;
     /* 0x10 */ Unk63BBB4Resource* res;
     /* 0x14 */ Unk63BCE4Model* unk_14; // what slot 19 hands res->unk_68
     /* 0x18 */ char unk_18[0x1];
     /* 0x19 */ u8 unk_19;
     /* 0x1A */ u8 unk_1A; // slot 17 calls FUN_005e95d4 while it is set
-    /* 0x1B */ char unk_1B[0x21];
+    /* 0x1B */ char unk_1B[0x9];
+    /* 0x24 */ Unk5E6C30* unk_24; // one per material
+    /* 0x28 */ char unk_28[0x14];
     /* 0x3C */ s32 jointCount;
     /* 0x40 */ s8* jointShown; // jointCount flags
-    /* 0x44 */ char unk_44[0x120];
+    /* 0x44 */ char unk_44[0x110];
+    /* 0x154 */ Unk12593C* unk_154; // one per material
+    /* 0x158 */ char unk_158[0xC];
     /* 0x164 */ u8 unk_164; // slot 11 clears it
 };
 
 extern "C" {
-Unk63BCE4Mtx* FUN_00140960(Unk63BCE4Mtx* dest, const Unk63BCE4Mtx* src); // 0x140960: *dest = *src, returns dest
-void FUN_005e8000(Unk63BBB4Resource* res, Unk63BCE4Mtx* mtx);            // 0x5E8000
-void FUN_005e95d4(struct Unk63BCE4* self);                               // 0x5E95D4
-void FUN_005edc08(void* arg, Unk63BCE4Mtx* mtx);                         // 0x5EDC08
+Unk63BCE4Mtx* FUN_00140960(Unk63BCE4Mtx* dest, const Unk63BCE4Mtx* src);     // 0x140960: *dest = *src, returns dest
+void FUN_0016756c(void* model, bool arg1);                                   // 0x16756C
+void FUN_005e9c7c(struct Unk63BCE4* self, Unk63BBB4Shape* shape, s32 index); // 0x5E9C7C
+void FUN_005e6c30(Unk5E6C30* self, Unk63BBB4Resource* res);                  // 0x5E6C30
+void FUN_005e6ee4(Unk5E6C30* self, Unk63BBB4Resource* res, void* arg2);      // 0x5E6EE4
+void FUN_005e6648(void* model, Unk5E6C30* arg1);                             // 0x5E6648
+void FUN_005e67dc(void* model, Unk5E6C30* arg1);                             // 0x5E67DC
+void FUN_005e8000(Unk63BBB4Resource* res, Unk63BCE4Mtx* mtx);                // 0x5E8000
+void FUN_005e95d4(struct Unk63BCE4* self);                                   // 0x5E95D4
+void FUN_005edc08(void* arg, Unk63BCE4Mtx* mtx);                             // 0x5EDC08
 }
 
 #endif

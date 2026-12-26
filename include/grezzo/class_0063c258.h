@@ -6,11 +6,31 @@
 #include "grezzo/class_0063c814.h"
 
 struct Unk63C258 : Unk63C814 {
-    virtual ~Unk63C258();           // [0] 0x5F3CA8, [1] 0 (--vfe removed the deleting one)
-    virtual void vfunc_08(Vec3f v); // [2] 0x5F34B4
-    virtual void vfunc_0C();        // [3] 0x5F3C8C
-    virtual void vfunc_1C();        // [7] 0x5F38C0
-    virtual void vfunc_20();        // [8] 0x5F37D4
+    virtual ~Unk63C258();             // [0] 0x5F3CA8, [1] 0 (--vfe removed the deleting one)
+    virtual void vfunc_08(Vec3f v);   // [2] 0x5F34B4
+    virtual void vfunc_0C();          // [3] 0x5F3C8C
+    virtual void vfunc_1C(void* arg); // [7] 0x5F38C0
+    virtual void vfunc_20();          // [8] 0x5F37D4
+
+    /* 0x170 */ char unk_170[0x1];
+    /* 0x171 */ u8 unk_171; // set by vfunc_1C
+    /* 0x174 */ void* texts[2];
+    /* 0x17C */ void* placeNamePane;
+    /* 0x180 */ void* mulPlaceNamePane;
+    /* 0x184 */ void* placeNameG;
+    /* 0x188 */ void* placeNameBase;
+    /* 0x18C */ void* warpSelect;
+    /* 0x190 */ void* blackboard;
+    /* 0x194 */ void* placeNameData; // the layout "place_name_data_pane" stands for
+    /* 0x198 */ void* player;
+    /* 0x19C */ void* inOutPlayer;
+    /* 0x1A0 */ void* blackPlayer;
+    /* 0x1A4 */ void* inAnim;
+    /* 0x1A8 */ void* outAnim;
+    /* 0x1AC */ void* detailMaskAnim;
+    /* 0x1B0 */ void* wholeMaskAnim;
+    /* 0x1B4 */ void* inBlackboardAnim;
+    /* 0x1B8 */ void* outBlackboardAnim;
 };
 
 #endif

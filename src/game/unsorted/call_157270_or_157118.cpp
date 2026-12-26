@@ -5,11 +5,11 @@
 
 extern "C" {
 
-void FUN_00140d18(void* arg0, s32 arg1, void* arg2) {
+void FUN_00140d18(void* arg0, s32 arg1, u32 cullFace) {
     if (arg1 == 0) {
-        FUN_00157270(arg0, arg1, arg2);
+        FUN_00157270(arg0, arg1, cullFace);
         return;
     }
-    FUN_00157118(arg0, arg2, D_006A3A1E);
+    FUN_00157118(arg0, cullFace, D_006A3A1E);
 }
 }

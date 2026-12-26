@@ -3,6 +3,7 @@
  * Each is FUN_ because an 8- to 16-byte store is shared. */
 #include "global.h"
 #include "grezzo/class_0063b378.h"
+#include "grezzo/class_0063be00.h"
 #include "grezzo/class_0063c030.h"
 #include "grezzo/class_0063c0c8.h"
 
@@ -168,8 +169,8 @@ void FUN_005e7dc0(ModelMaterial* self) {
     self->unk_4F4 = false;
 }
 
-void FUN_005ec03c(char* self) {
-    *(uint32_t*)(self + 0) = 0;
+void FUN_005ec03c(Unk167970* self) {
+    self->unk_00 = 0;
 }
 
 void FUN_005ff118(char* self) {

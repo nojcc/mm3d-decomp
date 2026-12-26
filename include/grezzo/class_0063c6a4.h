@@ -9,8 +9,14 @@ struct Unk63C6A4 : Unk63C814 {
     virtual ~Unk63C6A4();                   // [0] 0x5FA544, [1] 0 (--vfe removed the deleting one)
     virtual void vfunc_08(Vec3f v);         // [2] 0x5F9E54
     virtual void vfunc_0C();                // [3] 0: --vfe removed it
-    virtual void vfunc_1C();                // [7] 0x5FA3F0
+    virtual void vfunc_1C(void* arg);       // [7] 0x5FA3F0
     virtual void vfunc_28(PlayState* play); // [10] 0x5F9E74 (PlayActionIcon_Update)
+
+    /* 0x170 */ void* widgets[3];
+    /* 0x17C */ void* textAnims[2];
+    /* 0x184 */ void* players[3];
+    /* 0x190 */ u16 unk_190;
+    /* 0x192 */ u8 unk_192;
 };
 
 #endif
