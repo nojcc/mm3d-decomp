@@ -246,6 +246,10 @@ A function can be named before anyone writes it in C, if the evidence holds:
      gets `play2` and fields are read through `play`. When mm's own version of that function has
      the alias, passing `play` in every call is consistent too, and so is using the names exactly
      as mm does. Mixing the two call by call to fit the game's bytes is steering.
+   - **The same goes for `thisx` and `self`.** When mm's function takes `Actor* thisx`, calls that
+     take the whole actor may take `thisx` while fields are read and written through `self`, if
+     it is the same throughout the function. Using the two names exactly as mm does is fine too.
+     When mm's function takes the typed actor, there is no `thisx`.
    - **Grezzo's edits are allowed.** Where MM3D's code differs from mm's, write what MM3D
      does, in a form a programmer would write: a reversed comparison, a changed constant, an
      added or dropped term, a different call. Each difference from mm is noted in the file's
