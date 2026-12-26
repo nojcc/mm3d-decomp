@@ -155,3 +155,17 @@ def test_a_lone_nop_is_a_function_only_where_a_pointer_reaches_it():
     assert g.classify(code, BASE, BASE, 4, False, (), {BASE}) == "func"
     assert g.classify(code, BASE, BASE, 4, False, (), ()) == "pad"
     assert g.classify(image(0), BASE, BASE, 4, False, (), {BASE}) == "pad"  # a zero word is not code
+
+
+def test_thumb_code_behind_an_arm_functions_pool_is_a_piece_when_thumb_code_calls_it():
+    words = [
+        0xE59F0000,  # ldr r0, [pc, #0]: the word at 0x8
+        0xE12FFF1E,  # bx lr
+        0x00001234,  # the literal pool
+        0xBD10B510,  # Thumb: push {r4, lr}; pop {r4, pc}
+        0xFFFCF7FF,  # Thumb: bl 0xc
+    ]
+    code = b"".join(w.to_bytes(4, "little") for w in words)
+    bounds = [(0, 0x10), (0x10, 0x14)]
+    assert g.thumb_behind_arm(code, 0, bounds, {0: False, 0x10: True}) == {0xC}
+    assert g.thumb_behind_arm(code, 0, bounds, {0: False, 0x10: False}) == set()

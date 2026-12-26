@@ -612,6 +612,27 @@ def split_after_pool(code, text_lo, text_hi, entries, rows, cases, calls, ptrs):
     return sorted(set(out)), whole
 
 
+def thumb_behind_arm(code, text_lo, bounds, rows):
+    """The first Thumb routine behind the literal pool of each ARM piece that holds one: a push {.., lr}
+    right after a pool word, which a BL in a Thumb piece calls."""
+    called = set()
+    for a, end in bounds:
+        if rows[a]:
+            called |= arm_scan.thumb_calls(code, text_lo, a, end - a)
+    out = set()
+    for a, end in bounds:
+        if rows[a] or a & 3:
+            continue
+        inside = sorted(
+            t for t in called if a < t < end and t % 4 == 0 and arm_scan.thumb_push(arm_scan.half(code, text_lo, t))
+        )
+        if not inside:
+            continue
+        pool = arm_scan.pool_words(code, text_lo, a, end - a)
+        out |= set([t for t in inside if (t - a) // 4 - 1 in pool and (t - a) // 4 not in pool][:1])
+    return out
+
+
 def thumb_entries(code, text_lo, text_hi, entries, rows, ptrs, whole=frozenset()):
     """Entries of the Thumb runtime library (docs/runtime_library.md).
 
@@ -628,7 +649,9 @@ def thumb_entries(code, text_lo, text_hi, entries, rows, ptrs, whole=frozenset()
     - an address with the Thumb bit held in a word anywhere in the image, when it starts after a
       return or a branch, or with a push (a pointer alone is too common to trust otherwise);
     - a push {.., lr} right after a return or a branch (not in a literal pool), as split_merged
-      does for ARM.
+      does for ARM;
+    - in an ARM piece, a push {.., lr} right after the literal pool that a Thumb BL calls: the
+      Thumb code from there on is a piece, which the rules above then split (EnBb_SetupFlyIdle's).
 
     A Thumb entry nothing reaches, right after an instruction that does not end the flow, is the
     middle of the routine before it: merged back.
@@ -649,6 +672,10 @@ def thumb_entries(code, text_lo, text_hi, entries, rows, ptrs, whole=frozenset()
     def data_like(x):
         return half(x) in (0, 0xFFFF)
 
+    behind = thumb_behind_arm(code, text_lo, bounds(), rows)
+    for x in behind:
+        rows[x] = True
+    entries = sorted(set(entries) | behind)
     add_thumb, add_arm = set(), set()
     calls = set()
     for a, end in bounds():
@@ -712,7 +739,7 @@ def thumb_entries(code, text_lo, text_hi, entries, rows, ptrs, whole=frozenset()
             merged += 1
             continue
         out.append(a)
-    print("Thumb library: %d entries added, %d mid-routine entries merged" % (added, merged))
+    print("Thumb library: %d entries added, %d mid-routine entries merged" % (added + len(behind), merged))
     return out
 
 

@@ -13,6 +13,9 @@ struct EnBb;
 
 typedef void (*EnBbActionFunc)(struct EnBb*, PlayState*);
 
+// A per-frame step of the 20 fps game for MM3D's 30 fps, rounded to nearest.
+#define STEP_30FPS(x) (((x) > 0) ? (s32)((x) * 2.0f / 3.0f + 0.5f) : (s32)((x) * 2.0f / 3.0f - 0.5f))
+
 #define BUBBLE_BODYPART_MAX 5
 #define BB_BODY_PART_DRAW_STATUS_ALIVE 0
 #define BB_BODY_PART_DRAW_STATUS_DEAD 1
@@ -32,7 +35,10 @@ typedef struct EnBb {
     /* 0x564 */ s16 timer;
     /* 0x566 */ s16 attackWaitTimer; // Cannot start attacking the player if this is non-zero
     /* 0x568 */ s16 targetYRotation;
-    /* 0x56A */ char unk_56A[0xE];
+    /* 0x56A */ s16 bobPhase;
+    /* 0x56C */ f32 maxSpeed;
+    /* 0x570 */ f32 flyHeightMod;
+    /* 0x574 */ f32 attackRange;
     /* 0x578 */ f32 flameScaleX;
     /* 0x57C */ f32 flameScaleY;
     /* 0x580 */ f32 drawDmgEffAlpha;
@@ -43,6 +49,8 @@ typedef struct EnBb {
 } EnBb;
 
 void EnBb_SetupFlyIdle(EnBb* self);                   // 0x30349C
+void EnBb_FlyIdle(EnBb* self, PlayState* play);       // 0x55E470
+void EnBb_Attack(EnBb* self, PlayState* play);        // 0x2708D0
 void EnBb_Down(EnBb* self, PlayState* play);          // 0x24C52C
 void EnBb_Damage(EnBb* self, PlayState* play);        // 0x277870
 void EnBb_Revive(EnBb* self, PlayState* play);        // 0x26FB50

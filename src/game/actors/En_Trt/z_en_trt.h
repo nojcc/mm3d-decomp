@@ -66,6 +66,7 @@ typedef struct EnTrt {
 #define ENTRT_FULLY_AWAKE (1 << 0)
 #define ENTRT_TALKED (1 << 2)
 #define CURSOR_INVALID 0xFF
+#define NA_SE_EN_KOTAKE_SLEEP 0x1000667 // SFX_FLAG folded in
 
 void EnTrt_Hello(EnTrt* self, PlayState* play);                      // 0x29C230
 void EnTrt_Surprised(EnTrt* self, PlayState* play);                  // 0x29C378
@@ -80,8 +81,9 @@ void FUN_0026acb0(EnTrt* self, PlayState* play);                     // 0x26ACB0
 void EnTrt_StartRedPotionConversation(EnTrt* self, PlayState* play); // 0x2ED8A4
 void EnTrt_SetupItemGiven(EnTrt* self, PlayState* play);             // 0x2ED3A0
 
-#define TRT_ANIM_SLEEPING 2 // mm's TrtAnimation
-#define TRT_ANIM_WAKE_UP 3  // mm's TrtAnimation
+#define TRT_ANIM_HALF_AWAKE 1 // mm's TrtAnimation
+#define TRT_ANIM_SLEEPING 2   // mm's TrtAnimation
+#define TRT_ANIM_WAKE_UP 3    // mm's TrtAnimation
 #define TRT_ANIM_SURPRISED 4
 #define TRT_ANIM_HANDS_ON_COUNTER 5
 #define KOTAKE_ANIM_WAKE_UP ((struct AnimationHeader*)4) // mm's gKotakeWakeUpAnim, an index into the skeleton's
@@ -114,6 +116,7 @@ void EnTrt_PositionSelectedItem(EnTrt* self);                       // 0x3B563C
 void FUN_0026b174(EnTrt* self);                                     // 0x26B174: mm's EnTrt_EyesClosed
 void EnTrt_BeginInteraction(EnTrt* self, PlayState* play);          // 0x247134
 void EnTrt_IdleSleeping(EnTrt* self, PlayState* play);              // 0x2ED5CC
+void EnTrt_IdleAwake(EnTrt* self, PlayState* play);                 // 0x2BB7A0
 void EnTrt_PayForMushroom(EnTrt* self, PlayState* play);            // 0x5489F4
 
 #ifdef __cplusplus

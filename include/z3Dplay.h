@@ -546,7 +546,9 @@ typedef struct PlayState {
     /* 0xF0DC */ char unk_F0DC[0x4];
     /* 0xF0E0 */ struct Actor* unk_F0E0; // FUN_003c1f50 compares its actor with it
     /* 0xF0E4 */ struct UnkPlayF0E4* unk_F0E4;
-    /* 0xF0E8 */ char unk_F0E8[0x1E0C];
+    /* 0xF0E8 */ char unk_F0E8[0x1E04];
+    /* 0x10EEC */ s32 sPoolHitByIceArrow; // where MM3D keeps EnWizFire's file-level sPoolHitByIceArrow
+    /* 0x10EF0 */ char unk_10EF0[0x4];
     /* 0x10EF4 */ u8 unk_10EF4;
     /* 0x10EF5 */ char unk_10EF5[0x2F];
     /* 0x10F24 */ EnInvadepohEffect invadepohEffects[10]; // where MM3D keeps EnInvadepoh's file-level sEffects

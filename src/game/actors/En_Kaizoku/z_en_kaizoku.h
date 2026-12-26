@@ -81,6 +81,7 @@ void EnKaizoku_Slash(EnKaizoku* self, PlayState* play);
 #define KAIZOKU_ACTION_SPIN_DODGE 2
 #define KAIZOKU_ACTION_CIRCLE 3
 #define KAIZOKU_ACTION_ADVANCE 4
+#define KAIZOKU_ACTION_ROLL_FORWARD 5
 #define KAIZOKU_ACTION_JUMP 6
 #define KAIZOKU_ACTION_BLOCK 12
 #define KAIZOKU_ACTION_ROLL_BACK 7
@@ -92,6 +93,7 @@ void EnKaizoku_Slash(EnKaizoku* self, PlayState* play);
 
 #define KAIZOKU_ANIM_BLOCK 7
 #define KAIZOKU_ANIM_FLIP 8
+#define KAIZOKU_ANIM_SLASH_ATTCK 9 // the spelling is mm's
 #define KAIZOKU_ANIM_SPIN_ATTACK 10
 #define KAIZOKU_ANIM_LOWER_WEAPONS 14
 #define KAIZOKU_ANIM_15 15 // MM3D's; mm has no animation between the lowered weapons and the sword swing here
@@ -105,6 +107,7 @@ void EnKaizoku_Slash(EnKaizoku* self, PlayState* play);
 #define NA_SE_EN_LAST2_SHOUT 0x1000621   // SFX_FLAG folded in
 #define NA_SE_EN_PIRATE_BREATH 0x100061F // SFX_FLAG folded in
 #define NA_SE_EN_PIRATE_DEAD 0x1000602
+#define NA_SE_EN_GERUDOFT_WALK 0x1000608
 
 extern u16 sKaizokuTextIds[]; // 0x0067B2D4
 
@@ -117,8 +120,9 @@ void EnKaizoku_SpinAttack(EnKaizoku* self, PlayState* play);      // 0x37D658
 #define KAIZOKU_ANIM_SIDESTEP 3
 #define KAIZOKU_ANIM_FIGHTING_IDLE 0
 
-void EnKaizoku_Ready(EnKaizoku* self, PlayState* play);     // 0x56AFB0
-void EnKaizoku_SpinDodge(EnKaizoku* self, PlayState* play); // 0x53ADAC
+void EnKaizoku_Ready(EnKaizoku* self, PlayState* play);       // 0x56AFB0
+void EnKaizoku_SpinDodge(EnKaizoku* self, PlayState* play);   // 0x53ADAC
+void EnKaizoku_RollForward(EnKaizoku* self, PlayState* play); // 0x2A7CEC
 
 #ifdef __cplusplus
 }

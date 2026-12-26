@@ -498,10 +498,13 @@ void* Actor_FreeSharedMemoryEntry(struct PlayState* play, s16 id);              
 void func_800B0DE0(struct PlayState* play, Vec3f* pos, Vec3f* velocity, Vec3f* accel, Color_RGBA8* primColor,
                    Color_RGBA8* envColor, s16 scale, s16 scaleStep); // 0x49A218
 void func_800B0EB0(struct PlayState* play, Vec3f* pos, Vec3f* velocity, Vec3f* accel, Color_RGBA8* primColor,
-                   Color_RGBA8* envColor, s16 scale, s16 scaleStep, s16 life);              // 0x1F5548
-void func_800B8C20(struct Actor* actorA, struct Actor* actorB, struct PlayState* play);     // 0x3C3210
-void Actor_KillAllWithMissingObject(struct PlayState* play, struct ActorContext* actorCtx); // 0x4E0AD4
-s32 Actor_OtherIsTargeted(struct PlayState* play, struct Actor* actor);                     // 0x3F09D0
+                   Color_RGBA8* envColor, s16 scale, s16 scaleStep, s16 life);                        // 0x1F5548
+void func_800B8C20(struct Actor* actorA, struct Actor* actorB, struct PlayState* play);               // 0x3C3210
+void Actor_KillAllWithMissingObject(struct PlayState* play, struct ActorContext* actorCtx);           // 0x4E0AD4
+s32 Actor_OtherIsTargeted(struct PlayState* play, struct Actor* actor);                               // 0x3F09D0
+s32 Actor_IsTargeted(struct PlayState* play, struct Actor* actor);                                    // 0x3C3C8C
+s16 Actor_TestFloorInDirection(struct Actor* actor, struct PlayState* play, f32 distance, s16 angle); // 0x2D8250
+bool Player_HasMirrorShieldEquipped(struct PlayState* play);                                          // 0x41335C
 struct Actor* Actor_FindNearby(struct PlayState* play, struct Actor* inActor, s16 actorId, u8 actorCategory,
                                f32 distance); // 0x26142C
 // Show and hide one joint of a model (slots 5 and 6 of its unk_A0); EnHgo_Init hides joint 2 of skelAnime.model.
@@ -634,8 +637,7 @@ void func_800B2B44(struct PlayState* play, struct Actor* actor, Vec3f* pos, f32 
 struct Unk1097F4* FUN_001f19e8(void);                           // 0x1F19E8 (MM3D only: what makes the models)
 void* FUN_001fd6f4(void* arg0, void* cmb, void* arg2);          // 0x1FD6F4 (MM3D only: makes a model of a CMB manager)
 struct CmabResource* FUN_001f269c(ZARInfo* zarInfo, s32 index); // 0x1F269C: an archive's material animation by index
-void FUN_00224540(Vec3f* dest, MtxF* mtx, Vec3f* src); // 0x224540 (Matrix_MultVec3f on a matrix of the caller's)
-void FUN_0022d578(MtxF* mtx, Vec3f* axis, f32 angle);  // 0x22D578 (Matrix_RotateAxisF into a matrix of the caller's)
+void FUN_0022d578(MtxF* mtx, Vec3f* axis, f32 angle); // 0x22D578 (Matrix_RotateAxisF into a matrix of the caller's)
 // The SDK's table-based arctangent of y / x, cosine and sine, with angles in 128ths of pi (En_Pametfrog).
 f32 FUN_001ee31c(f32 y, f32 x);                       // 0x1EE31C
 f32 FUN_0022d688(f32 idx);                            // 0x22D688

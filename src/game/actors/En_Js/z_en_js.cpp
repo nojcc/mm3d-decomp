@@ -2,7 +2,7 @@
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Js/z_en_js.c.
  * Function bodies unchanged but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's animation
- * indices. EnJsSkeleton_MorphToLoop, func_80969688 and func_809696EC are
+ * indices. func_80969688 and func_809696EC are
  * static: MM3D inlines them into func_8096A1E8.
  * func_80969898 changes to the masks screen (EnJs_ChangeToMaskScreen) where mm opens text 0xFF, so cases
  * 0x2210 to 0x2212 fall through into case 0x220E; it tests text 0x2215 with a switch where mm compares it. Its
@@ -53,11 +53,6 @@ s32 func_809692A8(s32 arg0) {
         default:
             return false;
     }
-}
-
-static void EnJsSkeleton_MorphToLoop(SkelAnime* skeleton, struct AnimationHeader* animation, f32 morphFrames) {
-    Animation_MorphToLoop(skeleton, animation, morphFrames);
-    skeleton->unk_89 = 0;
 }
 
 static void func_80969688(EnJs* self) {

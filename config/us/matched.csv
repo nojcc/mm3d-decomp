@@ -1816,6 +1816,7 @@ address,name,unit
 00269b14,EnOssan_WaitForBlink,src/game/actors/En_Ossan/z_en_ossan
 00269b3c,EnRat_IsOnCollisionPoly,src/game/actors/En_Rat/z_en_rat_2
 00269ff8,EnSGoro_WinterShrineGoron_Talk,src/game/actors/En_S_Goro/z_en_s_goro
+0026a0a0,EnSGoro_WinterShrineGoron_Idle,src/game/actors/En_S_Goro/z_en_s_goro_3
 0026a2f8,EnSb_Lunge,src/game/actors/En_Sb/z_en_sb
 0026a3c8,EnSb_Bounce,src/game/actors/En_Sb/z_en_sb_2
 0026aa18,func_80AD3CEC,src/game/actors/En_Trt2/z_en_trt2
@@ -1992,7 +1993,7 @@ address,name,unit
 0029a8c0,EnSob1_Blink,src/game/actors/En_Sob1/z_en_sob1
 0029aa10,FUN_0029aa10,src/game/unsorted/limbs_1_4_7_scaled
 0029aabc,EnRuppecrow_FlyToDespawn,src/game/actors/En_Ruppecrow/z_en_ruppecrow
-0029acd4,FUN_0029acd4,src/game/unsorted/wait_for_talk_23a
+0029acd4,EnSGoro_Sleep,src/game/actors/En_S_Goro/z_en_s_goro_4
 0029ad38,EnSGoro_SpringShrineGoron_Talk,src/game/actors/En_S_Goro/z_en_s_goro
 0029b4b4,FUN_0029b4b4,src/game/unsorted/empty_and_const
 0029bc54,EnTrt_EndConversation,src/game/actors/En_Trt/z_en_trt_5
@@ -2018,6 +2019,7 @@ address,name,unit
 002a5b94,EnJso2_Teleport,src/game/actors/En_Jso2/z_en_jso2
 002a5cb4,EnKame_RetreatIntoShell,src/game/actors/En_Kame/z_en_kame_2
 002a5e20,func_80A2855C,src/game/actors/En_Bigpamet/z_en_bigpamet
+002a5ef0,EnKaizoku_Advance,src/game/actors/En_Kaizoku/z_en_kaizoku_9
 002a6654,func_808B05C8,src/game/actors/En_Am/z_en_am
 002a66bc,EnBigokuta_RiseOutOfWater,src/game/actors/En_Bigokuta/z_en_bigokuta
 002a6b8c,EnDinofos_JumpSlash,src/game/actors/En_Dinofos/z_en_dinofos
@@ -2335,6 +2337,7 @@ address,name,unit
 002ed3a0,EnTrt_SetupItemGiven,src/game/actors/En_Trt/z_en_trt
 002ed448,EnTrt_CannotBuy,src/game/actors/En_Trt/z_en_trt_3
 002ed4ec,EnTrt_EndInteraction,src/game/actors/En_Trt/z_en_trt_11
+002ed5cc,EnTrt_IdleSleeping,src/game/actors/En_Trt/z_en_trt_14
 002ed8a4,EnTrt_StartRedPotionConversation,src/game/actors/En_Trt/z_en_trt
 002eda6c,Environment_StopTime,src/game/z_kankyo
 002eda80,EnToto_HandleTalk_SoundCheck_EndWindFishCutscene,src/game/actors/En_Toto/z_en_toto_3
@@ -2427,6 +2430,7 @@ address,name,unit
 00300c80,func_80AF70FC,src/game/actors/Bg_Danpei_Movebg/z_bg_danpei_movebg_3
 00300dac,FUN_00300dac,src/game/actors/Boss_07/z_boss_07_2
 003028f8,FUN_003028f8,src/game/grezzo/file_request
+0030349c,EnBb_SetupFlyIdle,src/game/actors/En_Bb/z_en_bb_4
 00303968,EnBee_SetupFlyIdle,src/game/actors/En_Bee/z_en_bee
 00303b50,func_80A4E2B8,src/game/actors/En_Mkk/z_en_mkk_3
 00303b94,EnKame_SetupWalk,src/game/actors/En_Kame/z_en_kame
@@ -2452,6 +2456,7 @@ address,name,unit
 0030ac58,EnEgol_SetupStop,src/game/actors/En_Egol/z_en_egol_2
 0030ade0,EnKnight_SetupWait,src/game/actors/En_Knight/z_en_knight_2
 0030ae60,EnDinofos_SetupIdle,src/game/actors/En_Dinofos/z_en_dinofos
+0030aefc,EnKaizoku_Circle,src/game/actors/En_Kaizoku/z_en_kaizoku_10
 0030b2dc,EnKaizoku_SetupReady,src/game/actors/En_Kaizoku/z_en_kaizoku_8
 0030b324,func_808AFF9C,src/game/actors/En_Am/z_en_am_2
 0030b580,func_808CC420,src/game/actors/En_Vm/z_en_vm_2
@@ -2502,6 +2507,7 @@ address,name,unit
 0030f338,FUN_0030f338,src/game/unsorted/face_away_until_near
 0030f384,FUN_0030f384,src/game/unsorted/action_func_near_player
 0030f744,EnSth_SwampSpiderHouseIdle,src/game/actors/En_Sth/z_en_sth_2
+0030f8d0,func_8096A2C0,src/game/actors/En_Js/z_en_js_3
 0030ff84,EnMinifrog_EndChoir,src/game/actors/En_Minifrog/z_en_minifrog
 003104e0,func_80BA2BA4,src/game/actors/Obj_Nozoki/z_obj_nozoki
 00310554,FUN_00310554,src/game/actors/En_Sth/z_en_sth
@@ -3393,6 +3399,7 @@ address,name,unit
 003e04d0,FUN_003e04d0,src/game/unsorted/empty_and_const
 003e07f0,FUN_003e07f0,src/game/unsorted/player_animation_and_fanfare
 003e09c8,FUN_003e09c8,src/game/unsorted/player_speed_zero
+003e1a24,EnTest7_AddFeather,src/game/actors/En_Test7/z_en_test7_4
 003e252c,TransitionCircle_Update,src/game/z_fbdemo_circle
 003e2a24,func_80B22C80,src/game/actors/En_Hanabi/z_en_hanabi
 003e2bb8,FUN_003e2bb8,src/game/unsorted/empty_and_const
@@ -4031,6 +4038,7 @@ address,name,unit
 004698a8,EnToto_SetupTalk_StopCutsceneAndResetTimer,src/game/actors/En_Toto/z_en_toto
 004698c8,SubS_FindActorCustom,src/game/z_sub_s
 0046abb0,EnDekubaba_UpdateHeadPosition,src/game/actors/En_Dekubaba/z_en_dekubaba_2
+0046b040,EnDinofos_ChooseAction,src/game/actors/En_Dinofos/z_en_dinofos_5
 0046b768,ObjTokeiTobira_StartCutscene,src/game/actors/Obj_Tokei_Tobira/z_obj_tokei_tobira
 0046b7c8,FUN_0046b7c8,src/game/unsorted/empty_and_const
 0046b7cc,TransitionCircle_SetType,src/game/z_fbdemo_circle
@@ -5125,6 +5133,7 @@ address,name,unit
 005390b0,FUN_005390b0,src/game/unsorted/kill_when_6ac_runs_out
 0053934c,func_80A4EF74,src/game/actors/En_Mkk/z_en_mkk_2
 005394d0,EnDeath_Dead,src/game/actors/En_Death/z_en_death_2
+0053adac,EnKaizoku_SpinDodge,src/game/actors/En_Kaizoku/z_en_kaizoku_11
 0053b060,EnBat_FlyIdle,src/game/actors/En_Bat/z_en_bat
 0053b8c8,EnBigpo_IdleFlying,src/game/actors/En_Bigpo/z_en_bigpo
 0053c498,EnMinideath_CrowdParent,src/game/actors/En_Minideath/z_en_minideath
@@ -5236,6 +5245,7 @@ address,name,unit
 0055f5ec,EnBbfall_Fly,src/game/actors/En_Bbfall/z_en_bbfall
 00560a0c,func_80A2844C,src/game/actors/En_Bigpamet/z_en_bigpamet_5
 00560a78,func_808D0D70,src/game/actors/En_Floormas/z_en_floormas_10
+00560c38,EnWiz_MoveMagicProjectile,src/game/actors/En_Wiz_Fire/z_en_wiz_fire_3
 005612c4,BgCtowerRot_DoorClose,src/game/actors/Bg_Ctower_Rot/z_bg_ctower_rot
 00561390,FUN_00561390,src/game/actors/Bg_Keikoku_Saku/z_bg_keikoku_saku_3
 00562a0c,FUN_00562a0c,src/game/unsorted/empty_and_const

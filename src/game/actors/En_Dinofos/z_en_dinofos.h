@@ -90,6 +90,7 @@ typedef struct EnDinofos {
 #define NA_SE_EN_DODO_J_FIRE 0x100046A   // MM3D's id, flag folded in
 
 // mm's gDinolfosJumpAnim and gDinolfosAttackAnim, indices
+#define EN_DINOFOS_ANIM_WALK ((struct AnimationHeader*)0) // mm's gDinolfosWalkAnim
 #define EN_DINOFOS_ANIM_JUMP ((struct AnimationHeader*)5)
 #define EN_DINOFOS_ANIM_ATTACK ((struct AnimationHeader*)6)
 #define EN_DINOFOS_ANIM_IDLE ((struct AnimationHeader*)7)       // mm's gDinolfosIdleAnim
@@ -121,6 +122,9 @@ void EnDinofos_DodgeProjectile(EnDinofos* self, PlayState* play);               
 void EnDinofos_SetupCircleAroundPlayer(EnDinofos* self, PlayState* play);         // 0x414B7C
 void EnDinofos_Jump(EnDinofos* self, PlayState* play);                            // 0x55A4F0
 void EnDinofos_ChooseJump(EnDinofos* self, PlayState* play);                      // 0x337B04
+void EnDinofos_Slash(EnDinofos* self, PlayState* play);                           // 0x27077C
+void EnDinofos_TurnToPlayer(EnDinofos* self, PlayState* play);                    // 0x27ED8C
+void EnDinofos_EnableBumperCollision(EnDinofos* self);                            // 0x4E6F74
 
 #ifdef __cplusplus
 }

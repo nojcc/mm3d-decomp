@@ -70,6 +70,7 @@ typedef struct EnTest7 {
     /* 0x2F74 */ ActorFunc playerDrawFunc;
 } EnTest7;
 
+void EnTest7_AddFeather(OwlWarpFeather* feather, Vec3f* pos, s32 isPosYRand);                            // 0x3E1A24
 void EnTest7_AddAndChooseFeather(PlayState* play, OwlWarpFeather* feathers, Vec3f* pos, s32 isPosYRand); // 0x3E1C48
 void EnTest7_WarpCsPart6(EnTest7* self, PlayState* play);                                                // 0x287498
 void EnTest7_ArriveCsPart2(EnTest7* self, PlayState* play);                                              // 0x34334C

@@ -243,7 +243,15 @@ typedef struct SkelAnimeUnk3C {
     /* 0x23 */ char unk_23[0x3];
     /* 0x26 */ uint8_t mode;   // the ANIMMODE_* it was started with
     /* 0x27 */ uint8_t update; // which update slot 8 runs, where mm keeps a function pointer
-} SkelAnimeUnk3C;              // size = 0x28
+
+    // Inlined where the game reads the frame and the speed again for each test (EnKaizoku_Advance). The names are ours.
+    float GetCurFrame() const {
+        return curFrame;
+    }
+    float GetPlaySpeed() const {
+        return playSpeed;
+    }
+} SkelAnimeUnk3C; // size = 0x28
 
 // An actor's skeleton (docs/actors.md "Skeletons"); the player's is at +0x334. A C++ class with the vtable pointer at
 // +0x00; its vtable's address point is 0x63A1D8 and its constructor is 0x22904C. Its size is the step between
@@ -450,6 +458,7 @@ typedef struct AnimationSpeedInfo {
 #define ACTOR_EN_HONOTRAP 0x61   // mm's 0x8C
 #define ACTOR_EN_SOB1 0xD4       // mm's 0x135 (EnBaba_FindBombShopkeeper)
 #define ACTOR_EN_AN 0x192        // mm's 0x202 (DmTag's search)
+#define ACTOR_EN_GK 0x191        // mm's 0x201 (EnSGoro_FindGoronChild)
 #define ACTOR_EN_OT 0x194        // mm's 0x205 (BgSinkaiKabe_Init's seahorse)
 #define ACTOR_EN_DRAGON 0x195    // mm's 0x206 (BgSinkaiKabe_Init's Deep Python)
 #define ACTOR_EN_AH 0x1E2        // mm's 0x253

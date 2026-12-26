@@ -106,10 +106,10 @@ stale.
 |---|---|---|
 | named | 47 | 3956 |
 | internal | 18 | 1950 |
-| unknown | 190 | 16880 |
-| **all Thumb** | **255** | **22786** |
+| unknown | 201 | 17700 |
+| **all Thumb** | **266** | **23606** |
 
-Confirmed library (named and internal): **65 of 255** Thumb functions, 5906 of 22786 code bytes. Still unknown: **190**.
+Confirmed library (named and internal): **65 of 266** Thumb functions, 5906 of 23606 code bytes. Still unknown: **201**.
 
 ### ARM functions
 
@@ -320,8 +320,8 @@ Confirmed library (named and internal): **65 of 255** Thumb functions, 5906 of 2
 | `0x001030c4` | 176 | 4 ARM game | ios_base::Init destructor (from reading the code). |
 | `0x00103174` | 12 | 1 data pointer |  |
 | `0x00103180` | 16 | 1 Thumb game, 1 data pointer | Destructor that destroys a std::string member at +16; referenced from a facet vtable. |
-| `0x001032bc` | 72 | 1 ARM game, 1 Thumb game |  |
-| `0x00103304` | 156 | 1 ARM game |  |
+| `0x001032bc` | 72 | 2 Thumb game |  |
+| `0x00103304` | 156 | 1 Thumb game |  |
 | `0x001033a0` | 14 | 1 Thumb game | Destructor that frees the data pointer at +0 of a vector-like holder; used for the locale implementation's facet array. |
 | `0x001033bc` | 8 | 1 Thumb game | Returns &data[i] for a word array (data at +0); identical to 0x302cd0. |
 | `0x001033c4` | 128 | 1 Thumb game | Resizes the catalog table: allocates new 8-byte elements, copy-constructs old ones, default-fills the rest, frees the old array. |
@@ -333,10 +333,10 @@ Confirmed library (named and internal): **65 of 255** Thumb functions, 5906 of 2
 | `0x00103534` | 380 | 1 Thumb game | `std::string::replace`: Rogue Wave basic_string replace(pos1, n1, s, slen, pos2, n2); raises error 9 out_of_range and 8 length_error, reallocates or memmoves in place. |
 | `0x001036b0` | 80 | 1 Thumb game | `std::string::operator=`: assign(const char*): strlen then replace, or clears/unshares for an empty string; image range also spans filebuf code. |
 | `0x00103700` | 294 | 1 data pointer |  |
-| `0x00103826` | 110 | 1 data pointer |  |
+| `0x00103826` | 110 | 1 Thumb game, 1 data pointer |  |
 | `0x00103894` | 376 | 1 data pointer |  |
 | `0x00103a0c` | 302 | 1 data pointer |  |
-| `0x00103b3a` | 110 | 1 data pointer |  |
+| `0x00103b3a` | 110 | 1 Thumb game, 1 data pointer |  |
 | `0x00103ba8` | 380 | 1 data pointer |  |
 | `0x00103d24` | 22 | 1 Thumb game |  |
 | `0x00103d3a` | 18 | 1 Thumb game |  |
@@ -356,7 +356,7 @@ Confirmed library (named and internal): **65 of 255** Thumb functions, 5906 of 2
 | `0x002ff504` | 22 | 1 Thumb game | `_printf_truncate_signed`: Sign-extends the value to 8 or 16 bits according to the hh / h printf flags. |
 | `0x002ff51a` | 22 | 3 Thumb game | `_printf_truncate_unsigned`: Zero-extends the value to 8 or 16 bits according to the hh / h printf flags. |
 | `0x002ff530` | 64 | 2 Thumb game, 1 Thumb runtime | Single byte to wide char: uses the locale ctype table, or calls the locale's own mbrtowc hook when the multibyte flag is set; returns 1 or -1. |
-| `0x002ff5f8` | 20 | 2 Thumb game | `_seterr`: Marks a FILE as errored: sets the error flag bit 0x80, clears a mode bit and zeroes the buffer count and pointer. |
+| `0x002ff5f8` | 20 | 3 Thumb game | `_seterr`: Marks a FILE as errored: sets the error flag bit 0x80, clears a mode bit and zeroes the buffer count and pointer. |
 | `0x002ff60c` | 76 | 2 Thumb game, 1 Thumb runtime | `_writebuf`: Writes a FILE buffer to the device: optional seek first (0x15b4b4), then the write call (0x15b4bc); on failure marks the stream errored. |
 | `0x002ff658` | 76 | 2 Thumb game | `_fflush`: Flushes pending output of a FILE through _writebuf and resets the buffer pointers; used by fclose and the read/write switch. |
 | `0x002ff6a4` | 68 | 1 Thumb game | `_deferredlazyseek`: Clears a pending-seek flag, flushes and resyncs the buffer position when the saved position differs; called from __flsbuf. |
@@ -374,6 +374,7 @@ Confirmed library (named and internal): **65 of 255** Thumb functions, 5906 of 2
 | `0x00302004` | 76 | 1 Thumb game | `setvbuf`: Sets a stream's buffer and buffering mode. |
 | `0x00302050` | 80 | 2 Thumb game | `fclose`: Flushes and closes a stream, freeing its buffer. |
 | `0x003020a8` | 28 | 1 ARM game, 1 Thumb game, 1 Thumb runtime | `std::terminate`: Gets the EH globals (0x1002aa), calls a one-shot handler at +16 (cleared first) or the terminate handler at +8, then abort. |
+| `0x003023b8` | 244 | 2 Thumb game |  |
 | `0x003024ac` | 158 | 2 Thumb game | Builds the locale name string for a category mask: the single category's name, or '*' plus 5x8 hex words of the __rt_locale pointers. |
 | `0x0030254a` | 106 | 1 Thumb game | `_setlocale_r`: (buffer, category mask 1..31, name): NULL name queries; a '*' name decodes the hex encoding back into __rt_locale; otherwise applies the named locale. |
 | `0x003025b4` | 156 | 1 Thumb game | Applies a named locale per category bit, calling _get_lc_ctype/_get_lc_numeric (others linked out as nops) into __rt_locale, then builds the result name. |
@@ -382,7 +383,7 @@ Confirmed library (named and internal): **65 of 255** Thumb functions, 5906 of 2
 | `0x00302718` | 56 | 2 Thumb game, 1 Thumb runtime | `std::string::string`: Construct from C string: strlen, allocate rep, memcpy; null-rep when empty. Overload (const char*, const allocator&). |
 | `0x00302750` | 60 | 1 Thumb game, 1 Thumb runtime | `std::string::string`: Copy ctor: shares the rep by bumping its refcount, or deep-copies when the rep is unshareable (refcount -1). |
 | `0x0030278c` | 12 | 5 Thumb game, 1 Thumb runtime | `std::string::~string`: Calls the rep unlink (refcount drop and free); used as the element destructor in __aeabi_vec_new_cookie calls. |
-| `0x00302798` | 36 | 1 Thumb game, 1 Thumb runtime | `std::locale::locale`: Default ctor: copies the global locale implementation pointer (initialising it first if null) and increments its refcount at +28. |
+| `0x00302798` | 36 | 3 Thumb game, 1 Thumb runtime | `std::locale::locale`: Default ctor: copies the global locale implementation pointer (initialising it first if null) and increments its refcount at +28. |
 | `0x003027bc` | 20 | 1 Thumb game, 1 Thumb runtime | Destroys the locale implementation's string-name array via __aeabi_vec_delete with the string destructor. |
 | `0x0030289c` | 60 | 1 Thumb game | `std::string::operator=`: Assignment from another string: shares the rep (refcount++) after unlinking, or copies via replace when the rep is unshareable. |
 | `0x003028e4` | 20 | 2 Thumb game | `setlocale`: setlocale(category, name) wrapper forwarding to the C library worker with its locale state block. |
@@ -395,15 +396,23 @@ Confirmed library (named and internal): **65 of 255** Thumb functions, 5906 of 2
 | `0x00302bc0` | 72 | 2 Thumb game | Resizes a facet-pointer vector: new[] array, copies old entries, fills the rest with a value, frees the old array. |
 | `0x00302c08` | 36 | 2 Thumb game | `std::locale::locale`: Constructs a locale from an implementation pointer: ensures locale init, stores it and increments its refcount. |
 | `0x00302c2c` | 128 | 1 Thumb game | Installs a facet into a locale implementation: assigns the facet id from a global counter, grows the array, releases the old facet. |
-| `0x00302cac` | 36 | 4 Thumb game | `std::locale::~locale`: Decrements the implementation refcount at +28 and destroys/deletes the implementation when it reaches zero. |
+| `0x00302cac` | 36 | 6 Thumb game | `std::locale::~locale`: Decrements the implementation refcount at +28 and destroys/deletes the implementation when it reaches zero. |
 | `0x00302cd0` | 8 | 1 Thumb game | Returns &data[i] for a word array; identical to 0x1033bc. |
 | `0x003031a4` | 16 | 2 Thumb game, 1 Thumb runtime | `std::ctype<char>::is`: Returns (table[c] & mask) != 0 using the 16-bit mask table at +20 |
 | `0x003031b4` | 40 | 2 Thumb game, 1 data pointer |  |
-| `0x003031dc` | 12 | 1 Thumb game | `std::locale::locale`: Copy ctor: copies the implementation pointer and increments its refcount at +28. |
+| `0x003031dc` | 12 | 3 Thumb game | `std::locale::locale`: Copy ctor: copies the implementation pointer and increments its refcount at +28. |
 | `0x003032e4` | 20 | 1 Thumb game |  |
 | `0x003032f8` | 232 | 1 Thumb game | Locale implementation ctor: facet array of n slots, a 6-entry string-name array (vec_new_cookie), copied locale name, refcount. |
 | `0x003033e0` | 28 | 3 Thumb game | Locale implementation dtor: frees the name, the facet array and the category-name strings. |
 | `0x003033fc` | 136 | 3 Thumb game | One-time locale init: builds the classic (C) implementation with category names and a second one, and sets the global locale pointer. |
+| `0x00303664` | 124 | 1 Thumb game |  |
+| `0x003036e0` | 16 | 2 Thumb game |  |
+| `0x003036f0` | 96 | 2 Thumb game |  |
+| `0x00303750` | 52 | 1 Thumb game |  |
+| `0x00303784` | 124 | 1 Thumb game |  |
+| `0x00303800` | 16 | 2 Thumb game |  |
+| `0x00303810` | 96 | 2 Thumb game |  |
+| `0x00303870` | 52 | 1 Thumb game |  |
 | `0x00303ac8` | 136 | 1 Thumb game |  |
 | `0x00303b80` | 20 | 1 Thumb game | Copy ctor of the 8-byte catalog-table element (catd, locale): copies catd and assigns the locale. |
 | `0x00303c48` | 10 | 2 Thumb game |  |
@@ -414,7 +423,7 @@ Confirmed library (named and internal): **65 of 255** Thumb functions, 5906 of 2
 | `0x00303f8c` | 20 | 2 Thumb game | String rep add-reference: increments the refcount unless the rep is the shared null rep. |
 | `0x00303fa0` | 24 | 2 Thumb game | `std::string::replace`: Overload forwarding (pos, n1, s, n) to the 6-argument replace 0x103534 |
 | `0x00303fb8` | 28 | 2 Thumb game |  |
-| `0x00303fd4` | 10 | 4 Thumb game |  |
+| `0x00303fd4` | 10 | 6 Thumb game |  |
 | `0x00303fde` | 22 | 2 Thumb game |  |
 | `0x00303ff4` | 28 | 2 Thumb game |  |
 | `0x00304010` | 20 | 4 Thumb game |  |
@@ -422,12 +431,14 @@ Confirmed library (named and internal): **65 of 255** Thumb functions, 5906 of 2
 | `0x00304474` | 28 | 2 Thumb game | `std::fpos<mbstate_t>::operator+`: Copies the position, adds a streamoff to its offset and copies the result out; called from filebuf seek code. |
 | `0x00304490` | 30 | 2 Thumb game |  |
 | `0x003044ae` | 16 | 2 Thumb game |  |
-| `0x003044be` | 126 | 2 Thumb game |  |
+| `0x003044be` | 32 | 2 Thumb game |  |
+| `0x003044de` | 26 | 2 Thumb game |  |
+| `0x003044f8` | 68 | 2 Thumb game |  |
 | `0x0030453c` | 20 | 2 Thumb game |  |
 | `0x00304550` | 28 | 2 Thumb game |  |
 | `0x0030456c` | 24 | 2 Thumb game |  |
 | `0x00304584` | 30 | 2 Thumb game |  |
-| `0x003045a2` | 42 | 2 Thumb game |  |
-| `0x00304674` | 36 | none found |  |
+| `0x003045a2` | 42 | 4 Thumb game |  |
+| `0x00304674` | 36 | 2 Thumb game |  |
 
 <!-- end of generated section -->

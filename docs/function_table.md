@@ -25,7 +25,7 @@ places C by it, objdiff's targets are cut by it, and the progress denominator is
 | switches | an entry between a switch's jump and its last case, when the jump is in the piece before, is a block that the cases share, as 0x60D740 is in 0x60D484 | 7 merged |
 | fall-through pieces | a piece that runs into the next (no branch, return or other write of `pc` at its end) is part of it: Ghidra started the function at its `push` when armcc scheduled loads before it, or cut it at a 64 KB boundary | 623 merged |
 | functions after a return | an instruction after an unconditional return or branch that nothing reaches (no branch anywhere, no table, no load) starts a function Ghidra missed: one reached only through a pointer | 230 split off |
-| Thumb library | the Thumb runtime library ([`runtime_library.md`](./runtime_library.md)): an entry on each veneer's target (`add ip, pc, #n; bx ip`, and the long `ldr pc, [pc, #-4]` kind, each its own ARM piece), on each Thumb `BL`/`BLX`, ARM `BLX` or address-take (`adr`+1, `ldr`+`add rD, pc`) target and each `push {.., lr}` after a return that starts like a function, and on each pointer with the Thumb bit that follows a return or starts with a `push`; a Thumb entry nothing reaches, in the middle of a routine, merged back | 114 added, 4 merged |
+| Thumb library | the Thumb runtime library ([`runtime_library.md`](./runtime_library.md)): an entry on each veneer's target (`add ip, pc, #n; bx ip`, and the long `ldr pc, [pc, #-4]` kind, each its own ARM piece), on each Thumb `BL`/`BLX`, ARM `BLX` or address-take (`adr`+1, `ldr`+`add rD, pc`) target and each `push {.., lr}` after a return that starts like a function, on each pointer with the Thumb bit that follows a return or starts with a `push`, and on a `push {.., lr}` behind an ARM function's literal pool that a Thumb `BL` calls; a Thumb entry nothing reaches, in the middle of a routine, merged back | 123 added, 4 merged |
 | kinds | a lone NOP that a pointer reaches (a vtable slot, an actor's table) is a function: its one instruction was `b <the next function>`, which armlink's `--branchnop` made a NOP. Other NOP or zero pieces nobody branches to are `pad`; a piece that is never code is `data` | 38 such functions, 0 pad, 2 data |
 
 The fall-through rule keeps an entry apart when a `BL` calls it, when it is named, when a NOP
@@ -60,7 +60,7 @@ of all 289 functions compiled so far: OoT3D's matched C, the N64 game's `z_lib.c
 
 ## Today
 
-17605 pieces: 17349 ARM and 254 Thumb functions (5,311,950 bytes of code), no padding pieces
+17616 pieces: 17348 ARM and 266 Thumb functions (5,311,934 bytes of code), no padding pieces
 and 2 data pieces (`0x10009C`, `0x5F87E0`).
 
 ## Rows and the report's function count
@@ -72,7 +72,7 @@ prints the sum:
 
 ```bash
 python3 tools/checks/text_coverage.py
-# text_coverage: 17605 rows in config/us/functions.csv = 17603 func (the report's 17603 functions) + 0 pad + 2 data
+# text_coverage: 17616 rows in config/us/functions.csv = 17614 func (the report's 17614 functions) + 0 pad + 2 data
 ```
 
 The file has one more line than it has rows: its header.

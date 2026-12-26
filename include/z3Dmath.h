@@ -51,6 +51,8 @@ struct Matrix2x3 {
 
 // MM3D's MTX34Copy (dest first).
 extern "C" void FUN_001fe8a0(MtxF* dest, const MtxF* src); // 0x1FE8A0
+extern "C" void FUN_00224540(Vec3f* dest, MtxF* mtx,
+                             Vec3f* src); // 0x224540 (Matrix_MultVec3f on a matrix of the caller's)
 
 // The copy constructors are inline: a draw that starts from a copy of the actor's matrix calls FUN_001fe8a0 with the
 // local as its destination first (docs/compiler.md, Matrix copies).
@@ -60,6 +62,10 @@ struct Mtx34 : public MtxF {
     }
     Mtx34(const Mtx34& src) {
         FUN_001fe8a0(this, &src);
+    }
+    // mm's Matrix_MultVec3f, on this matrix (EnWiz_MoveMagicProjectile).
+    void MultVec3f(Vec3f* src, Vec3f* dest) {
+        FUN_00224540(dest, this, src);
     }
 
     Mtx34(f32 m00, f32 m01, f32 m02, f32 m03, f32 m10, f32 m11, f32 m12, f32 m13, f32 m20, f32 m21, f32 m22, f32 m23) {
