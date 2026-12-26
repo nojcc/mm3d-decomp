@@ -22,6 +22,10 @@ typedef struct Unk140E10 {
     /* 0x00 */ GpuCommandBuffer* cur; // the buffer in use: its own, or the one FUN_00141b24 was given
     /* 0x04 */ char unk_04[0x4];
     /* 0x08 */ GpuCommandBuffer buf; // its own
+    /* 0x14 */ char unk_14[0x44];
+    /* 0x58 */ MtxF mtx; // slots 17 of Unk63BCE4 and 20 of Unk63BBB4 hand copies of it on
+    /* 0x88 */ char unk_88[0x54];
+    /* 0xDC */ s32 unk_DC[4]; // the id of the table each unit has (FUN_005e68ec)
 } Unk140E10;
 
 // Writes count float vectors (x, y, z, w each) to the vertex shader's float uniforms from index on, as the
@@ -52,6 +56,31 @@ void FUN_001675b0(Unk140E10* self, s32 unit, void* arg2);             // 0x1675B
 void FUN_001565dc(Unk140E10* self, s32 unit, struct Unk1565DC* arg2); // 0x1565DC: the same for what arg2 has at +8
 
 #ifdef __cplusplus
+}
+
+// A table of commands with an id; the models keep arrays of them. GetState is one instruction (bx lr), so armlink's
+// --inline put a NOP at each call (symbols/removed.csv).
+struct Unk109108 {
+    Unk109108(); // 0x109108
+    const Unk109108* GetState() const;
+
+    void Clear() {
+        for (s32 i = 0; i < 512; i++) {
+            values[i] = 0.0f;
+        }
+    }
+
+    /* 0x000 */ u32 commands[0x102];
+    /* 0x408 */ s32 id;
+    /* 0x40C */ s32 unk_40C;
+    /* 0x410 */ f32 values[512];
+}; // size = 0xC10
+
+extern "C" {
+u8 FUN_00157ba8(s32 kind);                                             // 0x157BA8: a kind's first unit
+void FUN_001572d4(Unk140E10* self, u8 unit, const Unk109108* table);   // 0x1572D4: copies the commands to the buffer
+void FUN_001572a0(Unk140E10* self, s32 kind, const Unk109108* table);  // 0x1572A0
+void FUN_005e68ec(Unk140E10* self, s32 index, const Unk109108* table); // 0x5E68EC: only if the unit has another table
 }
 #endif
 

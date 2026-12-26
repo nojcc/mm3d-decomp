@@ -1,0 +1,59 @@
+/* armcc 5.04 b82 matched TU. */
+/* FUN_005e6648 (0x5E6648), FUN_005e67dc (0x5E67DC), FUN_005e6858 (0x5E6858) and FUN_005e6894 (0x5E6894): write a
+ * model's material as register commands through the buffer in use (include/grezzo/class_0063bce4.h). FUN_005e68ec
+ * (0x5E68EC) and FUN_001572a0 (0x1572A0) write a table of them for a unit. Written from the game's code. */
+#include "grezzo/class_0063bce4.h"
+
+extern "C" {
+
+void FUN_005e6648(Unk140E10* self, const Unk5E6C30* material) {
+    const Unk5E6C30* state = material->GetState();
+    GpuCommandBuffer* buf = self->cur;
+
+    FUN_00167498(buf, FUN_0060afb4(state, GpuCommandBuffer_GetCur(buf), 1));
+}
+
+void FUN_005e67dc(Unk140E10* self, const Unk5E6C30* material) {
+    const Unk5E6C30* state = material->GetState();
+    GpuCommandBuffer* buf = self->cur;
+
+    FUN_00167498(buf, FUN_0060b364(state, GpuCommandBuffer_GetCur(buf)));
+}
+
+void FUN_005e6858(Unk140E10* self, const Unk5E6C30* material) {
+    const Unk5E6C30* state = material->GetState();
+    GpuCommandBuffer* buf = self->cur;
+
+    FUN_00167498(buf, FUN_0060b224(state, GpuCommandBuffer_GetCur(buf)));
+}
+
+// Register 0x1C0, a color of 10 bits each.
+void FUN_005e6894(Unk140E10* self, const Unk5E6C30* material) {
+    const Unk5E6C30* state = material->GetState();
+    GpuCommandBuffer* buf = self->cur;
+    u32* cur = GpuCommandBuffer_GetCur(buf);
+
+    *cur++ = state->g << 10 | state->r << 20 | state->b;
+    *cur++ = 0xF01C0;
+    FUN_00167498(buf, cur);
+}
+
+static inline void WriteTable(Unk140E10* self, s32 kind, s32 index, const Unk109108* table) {
+    const Unk109108* state = table->GetState();
+
+    FUN_001572d4(self, FUN_00157ba8(kind) + index, state);
+}
+
+void FUN_005e68ec(Unk140E10* self, s32 index, const Unk109108* table) {
+    if (self->unk_DC[index] != table->id) {
+        WriteTable(self, 7, index, table);
+        self->unk_DC[index] = table->id;
+    }
+}
+
+void FUN_001572a0(Unk140E10* self, s32 kind, const Unk109108* table) {
+    const Unk109108* state = table->GetState();
+
+    FUN_001572d4(self, FUN_00157ba8(kind), state);
+}
+}

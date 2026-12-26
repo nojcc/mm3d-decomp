@@ -13,9 +13,10 @@ struct Unk63CAA0 : Unk63C814 {
     Unk63CAA0();           // 0x6011A0
     virtual ~Unk63CAA0() { // [0] 0x6011F8, [1] 0 (--vfe removed the deleting one)
     } //
-    virtual void vfunc_08(Vec3f v);   // [2] 0x600BEC
-    virtual void vfunc_0C();          // [3] 0: --vfe removed it
-    virtual void vfunc_14();          // [5] 0x600C98
+    virtual void vfunc_08(Vec3f v); // [2] 0x600BEC
+    virtual void vfunc_0C();        // [3] 0: --vfe removed it
+    virtual bool vfunc_14(f32 step, f32 x, f32 y, bool pressed, bool held, bool arg5, UiScreenContext* context,
+                          bool arg7); // [5] 0x600C98
     virtual void vfunc_1C(void* arg); // [7] 0x60103C
     virtual void vfunc_28(s32 index); // [10] 0x601114
 

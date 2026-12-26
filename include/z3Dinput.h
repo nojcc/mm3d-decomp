@@ -104,6 +104,15 @@ typedef struct TouchInput {
     /* 0x26 */ uint16_t repeat;      // pressed, then held again at each repeat
 } TouchInput;                        // size = 0x28
 #define INPUT_READ_TOUCH_CALL 0x14
+#ifdef __cplusplus
+extern "C" {
+#endif
+// One load each, so armlink's --inline put the load at every call (symbols/removed.csv).
+uint16_t TouchInput_GetHeld(const TouchInput* self);
+uint16_t TouchInput_GetPressed(const TouchInput* self);
+#ifdef __cplusplus
+}
+#endif
 // Pad buttons ORed into the next pad update's held word, then cleared (docs/ocarina.md).
 extern uint32_t gPadInjected; // 0x0072A0DC
 // The touch item buttons as the pad update leaves them: held, and pressed this frame.

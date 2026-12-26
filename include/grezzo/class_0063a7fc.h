@@ -5,6 +5,7 @@
 #define MM3D_CLASS_0063A7FC_H
 
 #include "grezzo/class_0063a0dc.h"
+#include "grezzo/class_0063c814.h"
 
 // Its second base (vtable address point 0x63A898), at +0x20.
 struct Unk63A7FCBase2 {
@@ -32,7 +33,10 @@ struct Unk63A7FC : Unk63A0DC, Unk63A7FCBase2 {
     virtual void vfunc_8C();
     virtual void vfunc_90();
 
-    /* 0x24 */ char unk_24[0x7A];
+    s8 GetUnk9D() const; // no copy in the game (symbols/removed.csv)
+
+    /* 0x24 */ char unk_24[0x79];
+    /* 0x9D */ s8 unk_9D; // ItemScreen's fields from here on
     /* 0x9E */ u8 unk_9E;
     /* 0x9F */ u8 unk_9F;
     /* 0xA0 */ u8 unk_A0;
@@ -40,6 +44,45 @@ struct Unk63A7FC : Unk63A0DC, Unk63A7FCBase2 {
     /* 0xA3 */ u8 unk_A3; // 0xFF to start with
     /* 0xA4 */ char unk_A4[0x2];
     /* 0xA6 */ u8 unk_A6;
+    /* 0xA7 */ char unk_A7[0x15];
+    /* 0xBC */ u16 unk_BC;
+    /* 0xC0 */ UiLayout* page;
+    /* 0xC4 */ void* unk_C4;
+    /* 0xC8 */ void* unk_C8;
+    /* 0xCC */ UiAnimPlayer* unk_CC;
+}; // size = 0xD0
+
+// The Items screen (vtable 0x639EE4) and the Masks screen (0x639F94): each cell's place, by row and column (the item
+// buttons' column last).
+struct ItemsScreen : Unk63A7FC {
+    void InitLayouts(UiScreenContext* context); // [7] 0x59E734
+
+    void SetCellPos(s32 column, s32 row, UiWidget* spot) {
+        cellPos[row][column] = ((PlaceElement*)spot->element)->pos;
+    }
+
+    /* 0x0D0 */ UiLayout* cells[20]; // ItemScreen's cells
+    /* 0x120 */ UiWidget* spots[20]; // where each cell goes in the page
+    /* 0x170 */ UiLayout* slots[20]; // what the spots hold in state 1
+    /* 0x1C0 */ Vec3f cellPos[4][6];
+};
+
+struct MasksScreen : Unk63A7FC {
+    void InitLayouts(UiScreenContext* context); // [7] 0x59F934
+
+    void SetCellPos(s32 column, s32 row, UiWidget* spot) {
+        cellPos[row][column] = ((PlaceElement*)spot->element)->pos;
+    }
+    void FindSpots() {
+        MaskSpotNames names = D_00620CE8;
+
+        FUN_00159864(page, names.names, (void**)spots, 24);
+    }
+
+    /* 0x0D0 */ UiLayout* cells[24]; // ItemScreen's cells
+    /* 0x130 */ UiWidget* spots[24]; // where each cell goes in the page
+    /* 0x190 */ UiLayout* slots[24]; // what the spots hold in state 1
+    /* 0x1F0 */ Vec3f cellPos[4][7];
 };
 
 #endif

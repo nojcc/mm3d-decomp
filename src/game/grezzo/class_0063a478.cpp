@@ -3,6 +3,40 @@
  * placeholder (docs/grezzo_classes.md). No zeldaret counterpart. The destructor is not defined here, so this file
  * does not emit the vtable. */
 #include "grezzo/class_0063a478.h"
+#include "grezzo/class_0063c2f0.h"
+
+static inline void SetHud(PlayState* play, u16 unk_0AAC, u8 unk_CCAC) {
+    play->unk_0AAC = unk_0AAC;
+    play->unk_CCAC = unk_CCAC;
+}
+
+void Unk63A478::Init(UiScreenContext* context) {
+    PlayState* play = context->owner->gameState;
+
+    if (play != NULL && play->unk_13D != 4) {
+        play = NULL;
+    }
+    unk_0C = UiCommonLayouts::Get().GetLayout(6);
+    FUN_00133acc(unk_0C, 12);
+    UiTitleBar_SetDay((UiTitleBarLayout*)unk_0C, Play_ClockStopped(play) ? 0 : gCommonData.save.day);
+    UiTitleBar_SetTime(unk_0C, gCommonData.save.time);
+    unk_14 = UiCommonLayouts::Get().GetLayout(3);
+    unk_10 = LayoutManager::Get().CreateByName("Joker.Main.Play.SubMenu.LapTimeSong");
+
+    u16 time = gCommonData.save.time;
+
+    FUN_005f4c68(unk_10, gCommonData.save.day - 1);
+    FUN_005f4b4c(unk_10, time, gCommonData.save.isNight != 0);
+    FUN_005f3fb4(unk_10, time, gCommonData.save.isNight != 0);
+    ((Unk63C2F0*)unk_10)->vfunc_28(0, 0x1BAF);
+    ((Unk63C2F0*)unk_10)->vfunc_28(1, 0x1BB0);
+    FUN_005f4b30((UiTimeLayout*)unk_10, (u32)unk_04);
+    FUN_00133adc(unk_0C);
+    FUN_005f4370(unk_10);
+    SetHud(play, 0, true);
+    unk_18 = 0;
+    Audio_PlaySfx(0x100076C);
+}
 
 void Unk63A478::DrawCursor() {
     if (unk_14 != NULL) {

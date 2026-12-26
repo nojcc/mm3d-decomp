@@ -30,23 +30,23 @@ void Unk63BCE4::vfunc_2C() {
     res->unk_6F = false;
 }
 
-#ifdef NON_MATCHING
-// 0x5EAD98, slot 17. Two words longer: after each matrix copy armcc loads the callee's first argument into r2 and
-// moves it to r0, where the game moves the copy's result to r1 and loads r0 directly. Writing the copy as a copy
-// constructor, the callee as a member, or the matrix as a by-value argument changes nothing.
+// The matrix of what the model is drawn through.
+static inline const MtxF* GetWorldMtx(const Unk63BCE4* self) {
+    return &self->unk_14->mtx;
+}
+
 void Unk63BCE4::vfunc_44() {
-    Unk63BCE4Mtx mtx;
+    MtxF mtx;
 
     if (!unk_164) {
-        FUN_005e8000(res, FUN_00140960(&mtx, &unk_14->mtx));
+        FUN_005e8000(res, FUN_00140960(&mtx, GetWorldMtx(this)));
         if (unk_1A) {
             FUN_005e95d4(this);
         }
-        FUN_005edc08(unk_08, FUN_00140960(&mtx, &unk_14->mtx));
+        FUN_005edc08(unk_08, FUN_00140960(&mtx, GetWorldMtx(this)));
         unk_164 = true;
     }
 }
-#endif
 
 void Unk63BCE4::vfunc_4C() {
     if (res->GetUnk05()) {
@@ -58,7 +58,7 @@ void Unk63BCE4::vfunc_4C() {
 // a NOP.
 void Unk63BCE4::vfunc_48(Unk63BBB4Shape* shape, s32 index) {
     FUN_0016756c(unk_14, shape->data->unk_002 && res->GetUnk05());
-    FUN_00140e10((Unk140E10*)unk_14, &unk_154[index]);
+    FUN_00140e10(unk_14, &unk_154[index]);
     vfunc_5C(shape, index);
     FUN_005e9c7c(this, shape, index);
 

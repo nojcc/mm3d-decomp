@@ -21,10 +21,11 @@ struct Unk63A478 {
     virtual int vfunc_2C(UiScreenContext* context);  // [11] 0x5B5ACC
     virtual void vfunc_30(UiScreenContext* context); // [12] 0x5B5A5C
 
-    /* 0x04 */ char unk_04[0x8];
+    /* 0x04 */ char unk_04[0x8]; // Init gives its address to unk_10's three at +0x194
     /* 0x0C */ UiLayout* unk_0C; // queue 2
     /* 0x10 */ UiLayout* unk_10; // queue 5; vfunc_30 destroys it
     /* 0x14 */ UiLayout* unk_14; // queue 4
+    /* 0x18 */ u8 unk_18;
 };
 
 #endif

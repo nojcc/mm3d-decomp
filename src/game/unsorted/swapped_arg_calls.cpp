@@ -1,6 +1,7 @@
 /* armcc 5.04 b82 matched TU. */
 /* Passes an address and the caller's argument, swapped. No assert string names the file. */
 #include "global.h"
+#include "grezzo/locked_list.h"
 #include "sdk/sound.h"
 
 extern "C" {
@@ -10,7 +11,6 @@ void FUN_00162100(void* address, void* self);
 void FUN_001d9860(void* address, void* self);
 
 extern char D_007B2E14;
-extern char D_007C16E0;
 extern char D_007C2D58;
 
 void FUN_0013c774(void* self) {

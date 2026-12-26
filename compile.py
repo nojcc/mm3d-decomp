@@ -771,7 +771,13 @@ def leaf_instruction(body):
         w = words[0]
         if (w >> 28) != 0xE or (w & 0x0E000000) in (0x0A000000, 0x08000000):  # conditional, a branch, ldm/stm
             return None
-        regs = {(w >> 16) & 0xF, (w >> 12) & 0xF, w & 0xF}
+        regs = {(w >> 16) & 0xF, (w >> 12) & 0xF}
+        # The low four bits are a register unless they are part of an immediate: a word or byte transfer's offset
+        # (bit 25 clear), a data processing immediate (bit 25 set), or a halfword or signed one's offset (bit 22).
+        kind = (w >> 25) & 7
+        halfword = kind == 0 and (w & 0x90) == 0x90 and (w & 0x60) != 0
+        if kind == 3 or (kind == 0 and not (halfword and w & 0x00400000)) or kind > 3:
+            regs.add(w & 0xF)
         if regs & {13, 14, 15}:
             return None
         return w

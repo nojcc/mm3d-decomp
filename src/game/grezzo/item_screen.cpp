@@ -2,8 +2,7 @@
 /* The Items screen (ItemScreen, include/z3Dui.h; vtable 0x639EE4). No assert string names the file, so the name is a
  * placeholder (docs/grezzo_classes.md). No zeldaret counterpart. */
 #include "global.h"
-#include "grezzo/class_0063a0dc.h"
-#include "grezzo/class_0063c814.h"
+#include "grezzo/class_0063a7fc.h"
 
 void FUN_0059e17c(ItemScreen* self, UiScreenContext* context) {
     f32 step;
@@ -37,7 +36,7 @@ Vec3f* FUN_0060a570(ItemsScreen* self, s32 column, s32 row) {
 }
 
 u8 FUN_0060a5a8(ItemsScreen* self, s32 column, s32 row) {
-    return self->vtable->getGridItem(self, column, row);
+    return ((ItemScreen*)self)->vtable->getGridItem(self, column, row);
 }
 
 u8 FUN_00200e48(ItemScreen* self, s32 slot) {
@@ -198,5 +197,60 @@ void FUN_0059e3a4(ItemScreen* self) {
         }
     end:
         FUN_005c1ea4(self, i, found, &((ItemsScreen*)self)->cellPos[r][c]);
+    }
+}
+
+static inline UiLayout* GetLayout(UiWidget* widget) {
+    return widget->layout;
+}
+
+static inline void SetListener(UiLayout* cell, Unk63A7FCBase2* listener) {
+    ((ItemIconButton*)cell)->listener = listener;
+}
+
+void ItemsScreen::InitLayouts(UiScreenContext* context) {
+    LayoutManager& layoutMgr = LayoutManager::Get();
+
+    page = layoutMgr.CreateByName("Joker.Main.Play.SubMenu.MenuItem");
+    if (page != NULL) {
+        UiLayout_Calc(page, 1.0f / 30.0f);
+        unk_CC = (UiAnimPlayer*)UiLayout_FindPlayer(page, "leftPaneTransition");
+        unk_C4 = UiLayout_FindAnim(page, "in_menu_item_anim");
+        unk_C8 = UiLayout_FindAnim(page, "out_menu_item_anim");
+        FUN_005c0f74((ItemScreen*)this, page, this);
+    }
+    FUN_00159864(page, D_0065696C, (void**)spots, 20);
+    for (s32 i = 0; i < 20; i++) {
+        slots[i] = GetLayout(spots[i]);
+    }
+
+    u16 id = layoutMgr.FindId("Joker.Main.Play.ItemIconButton");
+
+    for (u32 i = 0; i < 20; i++) {
+        cells[i] = layoutMgr.Create(id, LAYOUT_CREATE_FLAGS);
+        SetListener(cells[i], this);
+        SetCellPos((s32)i % 5, (s32)i / 5, spots[i]);
+    }
+    unk_BC = 0;
+    ItemScreen_FillSlots((ItemScreen*)this);
+    FUN_005c2674((ItemScreen*)this, context);
+    if (GetUnk9D()) {
+        UiAnimPlayer_Play(unk_CC, unk_C4, 0, 0.0f);
+        FUN_005bfd68((ItemScreen*)this, context, 1, 0);
+    } else {
+        FUN_00191e88(unk_CC, unk_C8, 0.0f);
+        FUN_0059e3a4((ItemScreen*)this);
+        FUN_005bfd68((ItemScreen*)this, context, 2, 0);
+    }
+}
+
+void FUN_0059e1dc(ItemScreen* self, UiScreenContext* context, const TouchInput* touch, f32 step) {
+    if (self->page != NULL) {
+        UiLayout_StepTouch(self->page, context, touch, step);
+    }
+    for (u32 i = 0; i < 20; i++) {
+        if (self->cells[i] != NULL) {
+            UiLayout_StepTouch(self->cells[i], context, touch, step);
+        }
     }
 }

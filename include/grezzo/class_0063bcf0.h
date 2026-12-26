@@ -5,11 +5,6 @@
 
 #include "grezzo/class_0063bbb4.h"
 
-extern "C" {
-// A count read from the resource's header (through obj + 4 and the offset at + 0x2C).
-s32 FUN_0015a9bc(void* obj); // 0x15A9BC
-}
-
 struct Unk63BCF0ResCount {
     /* 0x00 */ char unk_00[0x8];
     /* 0x08 */ s32 count;

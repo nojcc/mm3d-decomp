@@ -6,10 +6,11 @@
 #include "grezzo/class_0063c814.h"
 
 struct Unk63C470 : Unk63C814 {
-    virtual ~Unk63C470();             // [0] 0x5F82CC, [1] 0 (--vfe removed the deleting one)
-    virtual void vfunc_08(Vec3f v);   // [2] 0x5F7D3C
-    virtual void vfunc_0C();          // [3] 0x5F82B0
-    virtual void vfunc_14();          // [5] 0x5F7DD8
+    virtual ~Unk63C470();           // [0] 0x5F82CC, [1] 0 (--vfe removed the deleting one)
+    virtual void vfunc_08(Vec3f v); // [2] 0x5F7D3C
+    virtual void vfunc_0C();        // [3] 0x5F82B0
+    virtual bool vfunc_14(f32 step, f32 x, f32 y, bool pressed, bool held, bool arg5, UiScreenContext* context,
+                          bool arg7); // [5] 0x5F7DD8
     virtual void vfunc_1C(void* arg); // [7] 0x5F80A0
     virtual void vfunc_20();          // [8] 0x5F7E80
     virtual void vfunc_28(s32 arg);   // [10] 0x5F7D94

@@ -18,4 +18,11 @@ struct LockedList {
     /* 0x0C */ OsCriticalSection lock;
 };
 
+extern LockedList D_007C16E0;
+
+extern "C" {
+void* FUN_00151994(LockedList* self, void* node, u32 size, u32 align); // 0x151994: takes size bytes for a node
+void* FUN_005c71b8(void* node, u32 size);                              // 0x5C71B8: on D_007C16E0, by 0x1000
+}
+
 #endif

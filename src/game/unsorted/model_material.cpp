@@ -45,7 +45,7 @@ void FUN_0061867c(void* self, Model* model) {
 void FUN_0020eac4(Model* model, s32 constantIndex, s32 arg4, f32 r, f32 g, f32 b, f32 a) {
     Color_RGBAf color = { r, g, b, a };
     s32 i;
-    s32 count = model->unk_A0->vfunc_30()->materials[0]->count;
+    s32 count = model->unk_A0->vfunc_30()->shapes->materials->count;
 
     for (i = 0; i < count; i++) {
         FUN_001ff064(model, i, constantIndex, &color, arg4);

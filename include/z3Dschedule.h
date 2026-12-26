@@ -76,7 +76,9 @@ typedef struct ScheduleScreen {
     /* 0x514 */ struct UiLayout* topOverlay2; // queue 2, while unk_59C
     /* 0x518 */ char unk_518[0x84];
     /* 0x59C */ int32_t unk_59C;
-    /* 0x5A0 */ char unk_5A0[0x98];
+    /* 0x5A0 */ char unk_5A0[0x80];
+    /* 0x620 */ struct UiWidget* unk_620[3]; // FUN_005ae8e0 shows one
+    /* 0x62C */ char unk_62C[0xC];
     /* 0x638 */ struct UiWidget* dim; // its unk_08C.alpha is _DrawTopA's and _DrawTopB's black's alpha
     /* 0x63C */ char unk_63C[0x74];
     /* 0x6B0 */ struct UiLayout* touchOverlay; // queue 5
@@ -150,7 +152,7 @@ typedef struct SchedulePersonStep {
 typedef struct SchedulePerson {
     /* 0x00 */ char unk_00[0x1];
     /* 0x01 */ uint8_t code; // SCHEDULE_PERSON_CODE_FIRST + the face's frame
-    /* 0x02 */ char unk_02[0x2];
+    /* 0x02 */ uint16_t id;  // FUN_001bb184 finds a person by it
     /* 0x04 */ uint32_t name;
     /* 0x08 */ uint32_t description;
     /* 0x0C */ SchedulePersonStep steps[8];
@@ -414,6 +416,8 @@ extern "C" {
 s32 Schedule_RunScript(struct PlayState* play, ScheduleScript* script, ScheduleOutput* output); // 0x3DCB88
 ScheduleData* FUN_0018efd0(void);                                                               // 0x18EFD0
 ScheduleStepLinks* FUN_001c6260(ScheduleData* self, s32 step);                                  // 0x1C6260
+s32 FUN_001bb184(ScheduleData* self, u16 id); // 0x1BB184: the index of the person with an id, 0xFF without one
+void FUN_005ae8e0(ScheduleScreen* self);      // 0x5AE8E0
 ScheduleEventQueue* FUN_001cfcac(void);       // 0x1CFCAC: returns the queue at 0x6B7C58, built on first use
 s32 FUN_001bb178(ScheduleEventQueue* queue);  // 0x1BB178: whether it is empty
 void FUN_00112998(ScheduleEventQueue* queue); // 0x112998: empties it

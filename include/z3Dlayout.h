@@ -44,6 +44,13 @@ struct UiElement {
     virtual bool vfunc_10(float* bounds, s32 arg1, f32 x, f32 y); // [4] whether the point is in it
 };
 
+// The element of a pane that marks a place in a page ("item_set_pos00"), as far as the C reads it. The name is a
+// placeholder.
+struct PlaceElement : public UiElement {
+    /* 0x04 */ char unk_04[0x8];
+    /* 0x0C */ Vec3f pos;
+};
+
 // A glyph's quad, as TextElement_AddGlyph writes it.
 struct TextGlyph {
     /* 0x00 */ void* record; // the glyph's record in the font
@@ -261,7 +268,9 @@ void ItemScreen_CountColor(ItemIcon* self, u8 item);       // 0x5A1738
 // Joker.Main.Play.ItemIconButton: an Items or Masks screen's cell.
 typedef struct ItemIconButton {
     /* 0x000 */ UiLayout layout;
-    /* 0x170 */ char unk_170[0x50];
+    /* 0x170 */ char unk_170[0x14];
+    /* 0x184 */ struct Unk63A7FCBase2* listener; // the screen's second base
+    /* 0x188 */ char unk_188[0x38];
     /* 0x1C0 */ ItemIcon* icon; // ITEM_ICON_BUTTON_ICON
 } ItemIconButton;               // size = 0x1C4 (at least)
 

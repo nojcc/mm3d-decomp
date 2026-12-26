@@ -30,11 +30,11 @@ void Unk63BBB4::FUN_005e4084(s32 index) {
 }
 
 void Unk63BBB4::vfunc_34(void* arg) {
-    unk_08 = arg;
+    unk_08 = (Unk5EDC08*)arg;
 }
 
 void Unk63BBB4::vfunc_3C(void* arg) {
-    unk_14 = arg;
+    unk_14 = (Unk140E10*)arg;
 }
 
 void Unk63BBB4::vfunc_28(Unk63BBB4Resource* res) {
@@ -55,6 +55,57 @@ void Unk63BBB4::vfunc_58() {
     if (res->GetUnk05()) {
         FUN_005e6948(unk_14, res->GetUnk68());
         FUN_005e6600(unk_14);
+    }
+}
+
+// The model's matrix, and a copy of it for its resource and its skeleton.
+static inline const MtxF* GetWorldMtx(const Unk63BBB4* self) {
+    return &self->unk_14->mtx;
+}
+
+static inline void SetResourceMtx(const Unk63BBB4* self, MtxF* mtx) {
+    FUN_005e7d34(self->res, mtx);
+}
+
+static inline void SetSkeletonMtx(const Unk63BBB4* self, MtxF* mtx) {
+    FUN_005edc08(self->unk_08, mtx);
+}
+
+void Unk63BBB4::vfunc_50() {
+    MtxF mtx;
+    MtxF first;
+
+    if (!unk_160) {
+        FUN_005e44bc(this);
+        SetResourceMtx(this, FUN_00140960(&mtx, GetWorldMtx(this)));
+        if (unk_1B) {
+            FUN_005e3ab8(this);
+        }
+        FUN_005e4364(this);
+        SetSkeletonMtx(this, FUN_00140960(&mtx, GetWorldMtx(this)));
+        if (res->unk_4F4) {
+            Unk63BCE4Shapes* shapes = unk_04->shapes;
+
+            for (s32 i = 0; i < FUN_0015a9bc(unk_04); i++) {
+                s32 joint = res->unk_4FC;
+
+                if (shapes->jointSets[i].list->count > joint && shapes->jointSets[i].GetJoint(joint)->kind == 4) {
+                    FUN_001fe8a0(&unk_38[i].joints[joint], &res->unk_540);
+                }
+            }
+        }
+        if (res->unk_4F1) {
+            FUN_00140960(&first, &res->unk_4E4->unk_44);
+
+            Unk63BCE4Shapes* shapes = unk_04->shapes;
+
+            for (s32 i = 0; i < FUN_0015a9bc(unk_04); i++) {
+                if (shapes->jointSets[i].list->count > 0) {
+                    FUN_001fe8a0(&unk_38[i].joints[0], &first);
+                }
+            }
+        }
+        unk_160 = true;
     }
 }
 

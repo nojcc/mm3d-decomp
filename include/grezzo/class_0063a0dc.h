@@ -55,25 +55,10 @@ void FUN_005a1414(Unk63A0DC* self, UiScreenContext* context, s8 column, s8 row, 
 void FUN_005a1910(Unk63A0DC* self, UiScreenContext* context, s8 column, s8 row, s32 notify, s32 place);
 }
 
-// The Items and Masks screens past ItemScreen's fields: each cell's place, by row and column (the item buttons'
-// column last).
-typedef struct ItemsScreen {
-    /* 0x000 */ const ItemScreenVtable* vtable;
-    /* 0x004 */ char unk_004[0xCC];  // ItemScreen's fields
-    /* 0x0D0 */ UiLayout* cells[20]; // ItemScreen's cells
-    /* 0x120 */ UiWidget* spots[20]; // where each cell goes in the page
-    /* 0x170 */ UiLayout* slots[20]; // what the spots hold in state 1
-    /* 0x1C0 */ Vec3f cellPos[4][6];
-} ItemsScreen;
-
-typedef struct MasksScreen {
-    /* 0x000 */ const ItemScreenVtable* vtable;
-    /* 0x004 */ char unk_004[0xCC];  // ItemScreen's fields
-    /* 0x0D0 */ UiLayout* cells[24]; // ItemScreen's cells
-    /* 0x130 */ UiWidget* spots[24]; // where each cell goes in the page
-    /* 0x190 */ UiLayout* slots[24]; // what the spots hold in state 1
-    /* 0x1F0 */ Vec3f cellPos[4][7];
-} MasksScreen;
+// The Items and Masks screens (include/grezzo/class_0063a7fc.h) and their second base.
+struct ItemsScreen;
+struct MasksScreen;
+struct Unk63A7FCBase2;
 
 extern "C" {
 LayoutDrawManager* LayoutDrawManager_Get(void);                                              // 0x1696C8
@@ -113,11 +98,25 @@ s32 FUN_005c280c(ItemScreen* self, UiScreenContext* context);
 s32 FUN_0059fbec(ItemScreen* self, UiScreenContext* context);  // 0x59FBEC: Masks' slot 6, the base's
 void FUN_0059ff7c(ItemScreen* self, UiScreenContext* context); // 0x59FF7C: Masks' slot 4
 void FUN_005c13cc(ItemScreen* self); // 0x5C13CC: the Items screens' base's slot 16, opening the title bar
+// The screens' builds: 0x5C0F74 sets the item buttons' column up in a page, with the screen's second base; 0x5C2674 is
+// the base's.
+void FUN_005c0f74(ItemScreen* self, UiLayout* page, Unk63A7FCBase2* listener);
+void FUN_005c2674(ItemScreen* self, UiScreenContext* context);
+void FUN_005bfd68(ItemScreen* self, UiScreenContext* context, u8 state, s32 arg3); // 0x5BFD68: changes the state
+void FUN_0059e1dc(ItemScreen* self, UiScreenContext* context, const TouchInput* touch, f32 step); // 0x59E1DC: Items'
+void FUN_0059f2dc(ItemScreen* self, UiScreenContext* context, const TouchInput* touch, f32 step); // 0x59F2DC: Masks'
 void FUN_00133af4(ItemScreen* self); // 0x133AF4: the Items screens' base's slot 17, closing it
 }
 
 // The window that is current (Unk63A994's slot 0 compares one with it). Cleared by Unk63A0DC's slot 10 before it closes
 // the message window.
 extern void* D_00656010;
+
+// The names of the panes that mark each cell's place, by index.
+extern const char* D_0065696C[20];
+struct MaskSpotNames {
+    const char* names[24];
+};
+extern const MaskSpotNames D_00620CE8;
 
 #endif

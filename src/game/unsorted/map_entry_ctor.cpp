@@ -3,12 +3,7 @@
  * code. */
 #include "global.h"
 #include "grezzo/class_0063c740.h"
-
-struct Unk109108 {
-    Unk109108(); // 0x109108
-
-    /* 0x000 */ char unk_000[0xC10];
-}; // size = 0xC10
+#include "grezzo/gpu_command_buffer.h"
 
 struct Unk59DE40 {
     Unk59DE40();

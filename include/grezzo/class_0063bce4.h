@@ -8,32 +8,15 @@
 #include "grezzo/class_0063bc80.h"
 #include "grezzo/gpu_command_buffer.h"
 
-// A 3x4 matrix, as the 0x30-byte copy at 0x140960 moves it.
-struct Unk63BCE4Mtx {
-    f32 m[3][4];
-};
-
-// What a model's +0x14 points to.
-struct Unk63BCE4Model {
-    /* 0x00 */ char unk_00[0x58];
-    /* 0x58 */ Unk63BCE4Mtx mtx; // slot 17 hands copies of it on
-};
-
-// What a Unk63BCE4's +0x04 points to, as far as FUN_0020eac4 reads it: its +0x14 points to a pointer to an object
-// whose +0x08 is the count of materials.
-struct Unk63BCE4Materials {
-    /* 0x00 */ char unk_00[0x8];
-    /* 0x08 */ s32 count;
-};
-
-struct Unk63BCE4Owner {
-    /* 0x00 */ char unk_00[0x14];
-    /* 0x14 */ Unk63BCE4Materials** materials;
-};
-
 // What a Unk63BCE4 keeps for each of its materials: FUN_005e6c30 fills it from the resource.
+// GetState is one instruction (bx lr), so armlink's --inline put a NOP at each call (symbols/removed.csv).
 struct Unk5E6C30 {
-    /* 0x000 */ char unk_000[0x224];
+    const Unk5E6C30* GetState() const;
+
+    /* 0x000 */ u8 r;
+    /* 0x001 */ u8 g;
+    /* 0x002 */ u8 b;
+    /* 0x003 */ char unk_003[0x221];
 }; // size = 0x224
 
 // A material of a model's file, as FUN_005e6ee4 is handed it.
@@ -90,10 +73,10 @@ struct Unk63BCE4 {
     virtual void vfunc_5C(Unk63BBB4Shape* shape, s32 index); // [23] 0x5EA250
 
     /* 0x04 */ Unk63BCE4Owner* unk_04;
-    /* 0x08 */ void* unk_08;
+    /* 0x08 */ Unk5EDC08* unk_08;
     /* 0x0C */ Unk63BCE4MaterialFile* unk_0C;
     /* 0x10 */ Unk63BBB4Resource* res;
-    /* 0x14 */ Unk63BCE4Model* unk_14; // what slot 19 hands res->unk_68
+    /* 0x14 */ Unk140E10* unk_14; // what slot 19 hands res->unk_68
     /* 0x18 */ char unk_18[0x1];
     /* 0x19 */ u8 unk_19;
     /* 0x1A */ u8 unk_1A; // slot 17 calls FUN_005e95d4 while it is set
@@ -112,17 +95,24 @@ struct Unk63BCE4 {
 };
 
 extern "C" {
-Unk63BCE4Mtx* FUN_00140960(Unk63BCE4Mtx* dest, const Unk63BCE4Mtx* src);     // 0x140960: *dest = *src, returns dest
 u32* FUN_001565e4(Unk1565E4* self, u32* cur);                                // 0x1565E4: returns the new cur
 void FUN_0016756c(void* model, bool arg1);                                   // 0x16756C
 void FUN_005e9c7c(struct Unk63BCE4* self, Unk63BBB4Shape* shape, s32 index); // 0x5E9C7C
 void FUN_005e6c30(Unk5E6C30* self, Unk63BBB4Resource* res);                  // 0x5E6C30
 void FUN_005e6ee4(Unk5E6C30* self, Unk63BBB4Resource* res, void* arg2);      // 0x5E6EE4
-void FUN_005e6648(void* model, Unk5E6C30* arg1);                             // 0x5E6648
-void FUN_005e67dc(void* model, Unk5E6C30* arg1);                             // 0x5E67DC
-void FUN_005e8000(Unk63BBB4Resource* res, Unk63BCE4Mtx* mtx);                // 0x5E8000
+void FUN_005e8000(Unk63BBB4Resource* res, MtxF* mtx);                        // 0x5E8000
 void FUN_005e95d4(struct Unk63BCE4* self);                                   // 0x5E95D4
-void FUN_005edc08(void* arg, Unk63BCE4Mtx* mtx);                             // 0x5EDC08
+
+// Write a material's registers through the buffer in use.
+void FUN_005e6648(Unk140E10* self, const Unk5E6C30* material); // 0x5E6648
+void FUN_005e67dc(Unk140E10* self, const Unk5E6C30* material); // 0x5E67DC
+void FUN_005e6858(Unk140E10* self, const Unk5E6C30* material); // 0x5E6858
+void FUN_005e6894(Unk140E10* self, const Unk5E6C30* material); // 0x5E6894: its color
+
+// What those write, except the last. Each returns the new cur.
+u32* FUN_0060afb4(const Unk5E6C30* self, u32* cur, s32 arg2); // 0x60AFB4
+u32* FUN_0060b364(const Unk5E6C30* self, u32* cur);           // 0x60B364
+u32* FUN_0060b224(const Unk5E6C30* self, u32* cur);           // 0x60B224
 }
 
 #endif

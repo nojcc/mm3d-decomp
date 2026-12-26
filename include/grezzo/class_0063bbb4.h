@@ -4,6 +4,7 @@
 #define MM3D_CLASS_0063BBB4_H
 
 #include "global.h"
+#include "grezzo/gpu_command_buffer.h"
 
 // A resource's +0x4E4. FUN_00610ab0 returns unk_40 / unk_38 while unk_85 is set, else 1.
 struct Unk610AB0 {
@@ -12,7 +13,8 @@ struct Unk610AB0 {
     /* 0x38 */ f32 unk_38;
     /* 0x3C */ f32 unk_3C;
     /* 0x40 */ f32 unk_40;
-    /* 0x44 */ char unk_44[0x41];
+    /* 0x44 */ MtxF unk_44;
+    /* 0x74 */ char unk_74[0x11];
     /* 0x85 */ s8 unk_85;
 };
 
@@ -27,10 +29,16 @@ struct Unk63BBB4Resource {
     /* 0x06F */ u8 unk_6F; // Unk63BCE4's slot 11 clears it
     /* 0x070 */ char unk_070[0x474];
     /* 0x4E4 */ Unk610AB0* unk_4E4;
-    /* 0x4E8 */ char unk_4E8[0xD];
+    /* 0x4E8 */ char unk_4E8[0x9];
+    /* 0x4F1 */ u8 unk_4F1; // slot 20 gives each shape's first joint unk_4E4's matrix while it is set
+    /* 0x4F2 */ char unk_4F2[0x2];
+    /* 0x4F4 */ u8 unk_4F4; // slot 20 gives joint unk_4FC the matrix unk_540 while it is set
     /* 0x4F5 */ u8 useCount;
     /* 0x4F6 */ s8 unk_4F6; // for each shape's unk_135 while unk_06 is set
-    /* 0x4F7 */ char unk_4F7[0x79];
+    /* 0x4F7 */ char unk_4F7[0x5];
+    /* 0x4FC */ s32 unk_4FC;
+    /* 0x500 */ char unk_500[0x40];
+    /* 0x540 */ MtxF unk_540;
     /* 0x570 */ u16 unk_570; // for D_006A3A1E while a shape is drawn, unless 0
 
     // One instruction each, so armlink's --inline put the instruction at every call and --remove dropped them.
@@ -93,7 +101,71 @@ struct Unk5E373CEntry {
     /* 0x10 */ Unk610810 unk_10;
 }; // size = 0x1C
 
-struct Unk63BCE4Owner; // include/grezzo/class_0063bce4.h
+// A joint of a shape, and what a shape's joints start with.
+struct Unk63BBB4Joint {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u8 kind; // slot 20 tells 4 apart
+    /* 0x03 */ char unk_03[0x15];
+}; // size = 0x18
+
+struct Unk63BBB4JointList {
+    /* 0x00 */ char unk_00[0x8];
+    /* 0x08 */ s32 count;
+    /* 0x0C */ s32 jointCount;
+    /* 0x10 */ char unk_10[0x48];
+    /* 0x58 */ Unk63BBB4Joint joints[1];
+};
+
+struct Unk63BBB4JointSet {
+    const Unk63BBB4Joint* GetJoint(s32 index) const {
+        return index < list->jointCount ? &list->joints[index] : NULL;
+    }
+
+    /* 0x0 */ const Unk63BBB4JointList* list;
+    /* 0x4 */ char unk_4[0x8];
+}; // size = 0xC
+
+// What a model keeps for each of its materials' joints.
+struct Unk63BBB4Pose {
+    /* 0x00 */ char unk_00[0xAC];
+    /* 0xAC */ MtxF joints[3];
+}; // size = 0x13C
+
+// What a model's +0x04 points to. FUN_0020eac4 reads the count of materials at the first word's +0x08.
+struct Unk63BCE4Materials {
+    /* 0x00 */ char unk_00[0x8];
+    /* 0x08 */ s32 count;
+};
+
+struct Unk63BCE4Shapes {
+    /* 0x0 */ Unk63BCE4Materials* materials;
+    /* 0x4 */ char unk_4[0x4];
+    /* 0x8 */ Unk63BBB4JointSet* jointSets; // FUN_0015a9bc says how many
+};
+
+struct Unk63BCE4Owner {
+    /* 0x00 */ char unk_00[0x14];
+    /* 0x14 */ Unk63BCE4Shapes* shapes;
+};
+
+// A skeleton's matrices, a count of them and the model's.
+struct Unk5EDC08List {
+    /* 0x0 */ char unk_0[0x8];
+    /* 0x8 */ s32 count;
+};
+
+struct Unk5EDC08File {
+    /* 0x0 */ Unk5EDC08List* list;
+};
+
+struct Unk5EDC08 {
+    /* 0x00 */ char unk_00[0xC];
+    /* 0x0C */ Unk5EDC08File* file;
+    /* 0x10 */ char unk_10[0xC];
+    /* 0x1C */ MtxF* unk_1C;
+    /* 0x20 */ char unk_20[0x4];
+    /* 0x24 */ MtxF* unk_24; // the model's matrix times each of unk_1C
+};
 
 struct Unk63BBB4 {
     virtual ~Unk63BBB4();                          // [0] 0x5E526C, [1] 0 (--vfe removed the deleting one)
@@ -124,15 +196,18 @@ struct Unk63BBB4 {
     virtual void vfunc_68(Unk63BBB4Shape* shape, s32 index); // [26] 0x5E373C
 
     /* 0x04 */ Unk63BCE4Owner* unk_04;
-    /* 0x08 */ void* unk_08;
+    /* 0x08 */ Unk5EDC08* unk_08;
     /* 0x0C */ void* unk_0C;
     /* 0x10 */ Unk63BBB4Resource* res;
-    /* 0x14 */ void* unk_14; // what vfunc_58 hands res->unk_68
+    /* 0x14 */ Unk140E10* unk_14; // what vfunc_58 hands res->unk_68
     /* 0x18 */ char unk_18[0x1];
     /* 0x19 */ u8 unk_19;
-    /* 0x1A */ char unk_1A[0x1A];
+    /* 0x1A */ char unk_1A[0x1];
+    /* 0x1B */ u8 unk_1B; // slot 20 calls FUN_005e3ab8 while it is set
+    /* 0x1C */ char unk_1C[0x18];
     /* 0x34 */ Unk5E373CEntry* unk_34; // by vfunc_68's index
-    /* 0x38 */ char unk_38[0x8];
+    /* 0x38 */ Unk63BBB4Pose* unk_38;  // one per joint set
+    /* 0x3C */ char unk_3C[0x4];
     /* 0x40 */ s32 jointCount;
     /* 0x44 */ s8* jointShown; // jointCount flags
     /* 0x48 */ char unk_48[0xF8];
@@ -142,13 +217,20 @@ struct Unk63BBB4 {
 };
 
 extern "C" {
-void FUN_005e6948(void* model, void* arg);       // 0x5E6948
-void FUN_005e6600(void* model);                  // 0x5E6600
-void FUN_00157328(void* model, u32 flags);       // 0x157328
-f32 FUN_00610ab0(Unk610AB0* self);               // 0x610AB0
-void FUN_005e6638(void* model, u16 value);       // 0x5E6638: sets D_006A3A1E
-Unk610810* FUN_00610810(Unk63BBB4Resource* res); // 0x610810
-void FUN_005ec9ec(void* model, Unk610810* arg1); // 0x5EC9EC
+MtxF* FUN_00140960(MtxF* dest, const MtxF* src); // 0x140960: *dest = *src, returns dest
+s32 FUN_0015a9bc(void* obj); // 0x15A9BC: a count read from its header (through obj + 4 and the offset at +0x2C)
+void FUN_005e3ab8(struct Unk63BBB4* self);            // 0x5E3AB8
+void FUN_005e4364(struct Unk63BBB4* self);            // 0x5E4364
+void FUN_005e44bc(struct Unk63BBB4* self);            // 0x5E44BC
+void FUN_005e7d34(Unk63BBB4Resource* res, MtxF* mtx); // 0x5E7D34
+void FUN_005edc08(Unk5EDC08* self, const MtxF* mtx);  // 0x5EDC08
+void FUN_005e6948(void* model, void* arg);            // 0x5E6948
+void FUN_005e6600(void* model);                       // 0x5E6600
+void FUN_00157328(void* model, u32 flags);            // 0x157328
+f32 FUN_00610ab0(Unk610AB0* self);                    // 0x610AB0
+void FUN_005e6638(void* model, u16 value);            // 0x5E6638: sets D_006A3A1E
+Unk610810* FUN_00610810(Unk63BBB4Resource* res);      // 0x610810
+void FUN_005ec9ec(void* model, Unk610810* arg1);      // 0x5EC9EC
 }
 
 #endif

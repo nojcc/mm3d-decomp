@@ -194,7 +194,8 @@ typedef struct ItemScreen {
     /* 0x1A */ int8_t unk_1A; // a second cell's column and row (Unk63A0DC's unk_1A)
     /* 0x1B */ int8_t unk_1B;
     /* 0x1C */ uint8_t cursorsShown; // bit n draws cursors[n]
-    /* 0x1D */ char unk_1D[0x7];
+    /* 0x1D */ char unk_1D[0x3];
+    /* 0x20 */ void* unk_20;                    // the second base's vtable (Unk63A7FCBase2)
     /* 0x24 */ struct UiLayout* titleBar;       // the top screen's title and clock, queue 3
     /* 0x28 */ struct UiLayout* topDim;         // over play on the top screen, queue 0
     /* 0x2C */ struct UiLayout* buttonIcons[4]; // in the item buttons' column, queue 5
@@ -205,7 +206,8 @@ typedef struct ItemScreen {
     /* 0x68 */ struct UiLayout* unk_68; // queue 5
     /* 0x6C */ char unk_6C[0x4];
     /* 0x70 */ struct UiLayout* unk_70; // queue 5 while unk_9E is set
-    /* 0x74 */ char unk_74[0x2A];
+    /* 0x74 */ char unk_74[0x29];
+    /* 0x9D */ int8_t unk_9D; // the Items and Masks builds open the page with it, else show it open
     /* 0x9E */ uint8_t unk_9E;
     /* 0x9F */ uint8_t state; // 2 while browsing
     /* 0xA0 */ char unk_A0[0x3];
@@ -214,8 +216,8 @@ typedef struct ItemScreen {
     /* 0xB4 */ struct UiLayout* held[2]; // cells or icons being moved, drawn over the rest
     /* 0xBC */ uint16_t unk_BC;          // each screen's slot 26 sets it to 1 as state 10 ends
     /* 0xBE */ char unk_BE[0x2];
-    /* 0xC0 */ struct UiLayout* page; // grid, tabs, item buttons' column and Return, queue 5
-    /* 0xC4 */ char unk_C4[0x4];
+    /* 0xC0 */ struct UiLayout* page;     // grid, tabs, item buttons' column and Return, queue 5
+    /* 0xC4 */ void* unk_C4;              // the one the builds play on it
     /* 0xC8 */ void* unk_C8;              // the animation the Items screen's slot 10 plays on unk_CC
     /* 0xCC */ UiAnimPlayer* unk_CC;      // the Items and Masks screens' slot 11 waits for it to stop
     /* 0xD0 */ struct UiLayout* cells[1]; // 20 on Items, 24 on Masks, queue 5 (the array runs on)

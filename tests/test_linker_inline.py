@@ -38,3 +38,13 @@ def test_conditional_or_branch_or_pc_sp_lr_are_not_inlined():
 
 def test_not_a_return():
     assert build.leaf_instruction(body(0xE2800001, 0xE1A00000)) is None
+
+
+def test_an_offset_is_not_a_register():
+    for word in (0xE1D001BE, 0xE1D009DD, 0xE5D0000E, 0xE3A0000F):  # ldrh #30, ldrsb #157, ldrb #14, mov #15
+        assert build.leaf_instruction(body(word, BX_LR)) == word
+
+
+def test_a_register_offset_is_a_register():
+    assert build.leaf_instruction(body(0xE19000BE, BX_LR)) is None  # ldrh r0, [r0, lr]
+    assert build.leaf_instruction(body(0xE790000E, BX_LR)) is None  # ldr r0, [r0, lr]

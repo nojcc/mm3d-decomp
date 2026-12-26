@@ -6,11 +6,12 @@
 #include "grezzo/class_0063c814.h"
 
 struct Unk63C168 : Unk63C814 {
-    Unk63C168();                      // 0x5F2900
-    virtual ~Unk63C168();             // [0] 0x5F2940, [1] 0 (--vfe removed the deleting one)
-    virtual void vfunc_08(Vec3f v);   // [2] 0x5F0098
-    virtual void vfunc_0C();          // [3] 0x5FD854: a tail call to the base's slot 3
-    virtual void vfunc_14();          // [5] 0x5F0970
+    Unk63C168();                    // 0x5F2900
+    virtual ~Unk63C168();           // [0] 0x5F2940, [1] 0 (--vfe removed the deleting one)
+    virtual void vfunc_08(Vec3f v); // [2] 0x5F0098
+    virtual void vfunc_0C();        // [3] 0x5FD854: a tail call to the base's slot 3
+    virtual bool vfunc_14(f32 step, f32 x, f32 y, bool pressed, bool held, bool arg5, UiScreenContext* context,
+                          bool arg7); // [5] 0x5F0970
     virtual void vfunc_1C(void* arg); // [7] 0x5F1864
     virtual void vfunc_20();          // [8] 0x5F0A78
 

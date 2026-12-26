@@ -7498,7 +7498,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0059e4d4,FUN_0059e4d4,,,"slot 36 of the Items screen's vtable (0x639EE4): an item's cell"
 0059e554,ItemScreen_Draw,,,
 0059e704,FUN_0059e704,,,
-0059e734,ItemScreen_InitLayouts,,,
+0059e734,ItemScreen_InitLayouts,_ZN11ItemsScreen11InitLayoutsEP15UiScreenContext,,
 0059ed58,FUN_0059ed58,,,
 0059edd8,FUN_0059edd8,,,
 0059ee68,ItemScreen_FillSlots,,,
@@ -7510,6 +7510,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0059f6d0,FUN_0059f6d0,,,"slot 36 of the Masks screen's vtable (0x639F94): an item's cell"
 0059f750,MaskScreen_Draw,,,
 0059f904,FUN_0059f904,,,
+0059f934,FUN_0059f934,_ZN11MasksScreen11InitLayoutsEP15UiScreenContext,,"slot 7 of the vtable at 0x639F94"
 0059fbec,FUN_0059fbec,,,
 0059ff7c,FUN_0059ff7c,,,"slot 4 of the Masks screen's vtable (0x639F94)"
 0059fffc,FUN_0059fffc,,,"slot 10 of the vtable at 0x639F94"
@@ -7702,6 +7703,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 005b59ec,FUN_005b59ec,_ZN9Unk63A47810DrawCursorEv,,
 005b5a5c,FUN_005b5a5c,_ZN9Unk63A4788vfunc_30EP15UiScreenContext,,
 005b5acc,FUN_005b5acc,_ZN9Unk63A4788vfunc_2CEP15UiScreenContext,,
+005b5b5c,FUN_005b5b5c,_ZN9Unk63A4784InitEP15UiScreenContext,,"slot 7 of the vtable at 0x63A478"
 005b5dc0,FUN_005b5dc0,,,
 005b62ac,FUN_005b62ac,,,
 005b62b0,FUN_005b62b0,,,
@@ -8066,6 +8068,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 005de64c,FUN_005de64c,,,
 005de654,FUN_005de654,,,
 005de728,FUN_005de728,,,
+005de738,FUN_005de738,_ZN9Unk63B8908vfunc_08EPK15Unk63B890EffectPK13Unk63B890Part,,"slot 2 of the vtable at 0x63B890"
 005de96c,FUN_005de96c,_ZN9Unk63B890C1EPviiS0_i,,
 005dea14,FUN_005dea14,,,
 005dea18,FUN_005dea18,,,
@@ -8124,6 +8127,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 005e4f1c,FUN_005e4f1c,_ZN9Unk63BBB48vfunc_0CEv,,"slot 3 of the vtable at 0x63BBB4: FUN_005e4f24(this, 0)"
 005e4f24,FUN_005e4f24,,,
 005e5060,FUN_005e5060,_ZN9Unk63BBB48vfunc_58Ev,,"slot 22 of the vtable at 0x63BBB4"
+005e50a0,FUN_005e50a0,_ZN9Unk63BBB48vfunc_50Ev,,"slot 20 of the vtable at 0x63BBB4"
 005e5260,FUN_005e5260,,,
 005e52e8,FUN_005e52e8,,,
 005e5678,FUN_005e5678,_ZN9Unk63BC308vfunc_0CEv,,"slot 3 of the vtable at 0x63BC30"
@@ -8259,7 +8263,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 005f04f0,FUN_005f04f0,,,
 005f0920,FUN_005f0920,,,
 005f0960,FUN_005f0960,,,
-005f0970,Unk63C168_vfunc_14,_ZN9Unk63C1688vfunc_14Ev,,
+005f0970,Unk63C168_vfunc_14,_ZN9Unk63C1688vfunc_14EfffbbbP15UiScreenContextb,,
 005f0a78,FUN_005f0a78,_ZN9Unk63C1688vfunc_20Ev,,
 005f0a7c,FUN_005f0a7c,,,
 005f0b38,FUN_005f0b38,,,
@@ -8336,7 +8340,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 005f3f2c,Unk63C2F0_vfunc_08,_ZN9Unk63C2F08vfunc_08E5Vec3f,,
 005f3f84,Unk63C2F0_vfunc_28,_ZN9Unk63C2F08vfunc_28Eii,,
 005f3fb4,FUN_005f3fb4,,,
-005f4020,Unk63C2F0_vfunc_14,_ZN9Unk63C2F08vfunc_14Ev,,
+005f4020,Unk63C2F0_vfunc_14,_ZN9Unk63C2F08vfunc_14EfffbbbP15UiScreenContextb,,
 005f40d8,FUN_005f40d8,,,
 005f4120,FUN_005f4120,_ZN9Unk63C2F08vfunc_20Ev,,
 005f4320,FUN_005f4320,,,
@@ -8356,7 +8360,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 005f5054,Unk63C2F0_Dtor,_ZN9Unk63C2F0D1Ev,,
 005f507c,Unk63C328_vfunc_08,_ZN9Unk63C3288vfunc_08E5Vec3f,,
 005f50d4,FUN_005f50d4,_ZN9Unk63C32812FUN_005f50d4Ei,Unk63C328_vfunc_28,"byte match with this counterpart; ambiguous: 0 zeldaret functions and 3 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
-005f5108,Unk63C328_vfunc_14,_ZN9Unk63C3288vfunc_14Ev,,
+005f5108,Unk63C328_vfunc_14,_ZN9Unk63C3288vfunc_14EfffbbbP15UiScreenContextb,,
 005f51e4,FUN_005f51e4,_ZN9Unk63C3288vfunc_20Ev,,
 005f51e8,FUN_005f51e8,,,
 005f5204,FUN_005f5204,,,
@@ -8412,7 +8416,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 005f7d3c,Unk63C470_vfunc_08,_ZN9Unk63C4708vfunc_08E5Vec3f,,
 005f7d94,Unk63C470_vfunc_28,_ZN9Unk63C4708vfunc_28Ei,,
 005f7dc8,FUN_005f7dc8,,,
-005f7dd8,Unk63C470_vfunc_14,_ZN9Unk63C4708vfunc_14Ev,,
+005f7dd8,Unk63C470_vfunc_14,_ZN9Unk63C4708vfunc_14EfffbbbP15UiScreenContextb,,
 005f7e80,FUN_005f7e80,_ZN9Unk63C4708vfunc_20Ev,,
 005f7e84,FUN_005f7e84,,,
 005f7eac,FUN_005f7eac,,,
@@ -8505,7 +8509,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 005fcf8c,FUN_005fcf8c,_ZN9Unk63C7E48vfunc_04Ev,,
 005fd138,Unk63C0E0_vfunc_0C,_ZN9Unk63C0E08vfunc_0CEPv,,
 005fd538,Unk63C814_vfunc_08,_ZN9Unk63C8148vfunc_08E5Vec3f,,
-005fd558,Unk63C814_vfunc_14,_ZN9Unk63C8148vfunc_14Ev,,
+005fd558,Unk63C814_vfunc_14,_ZN9Unk63C8148vfunc_14EfffbbbP15UiScreenContextb,,
 005fd590,FUN_005fd590,_ZN9Unk63C8148vfunc_20Ev,,
 005fd594,FUN_005fd594,_ZN9Unk63C8148vfunc_18Ev,,
 005fd74c,Unk63C508_vfunc_1C,_ZN9Unk63C5088vfunc_1CEPv,,
@@ -8534,7 +8538,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 005ffe98,FUN_005ffe98,,,
 00600bec,Unk63CAA0_vfunc_08,_ZN9Unk63CAA08vfunc_08E5Vec3f,,
 00600c78,FUN_00600c78,_ZN9Unk63CAA012FUN_00600c78EhPKc,,
-00600c98,Unk63CAA0_vfunc_14,_ZN9Unk63CAA08vfunc_14Ev,,
+00600c98,Unk63CAA0_vfunc_14,_ZN9Unk63CAA08vfunc_14EfffbbbP15UiScreenContextb,,
 0060101c,FUN_0060101c,_ZN9Unk63CAA012FUN_0060101cEhPKc,,
 0060103c,Unk63CAA0_vfunc_1C,_ZN9Unk63CAA08vfunc_1CEPv,,
 00601114,Unk63CAA0_vfunc_28,_ZN9Unk63CAA08vfunc_28Ei,,

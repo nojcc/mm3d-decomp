@@ -8,11 +8,12 @@
 #include "grezzo/class_0063ab30.h"
 
 struct Unk63C814 : Unk63AB30 {
-    Unk63C814();                      // 0x5FD870
-    virtual ~Unk63C814();             // [0] 0x5FD894, [1] 0 (--vfe removed the deleting one)
-    virtual void vfunc_08(Vec3f v);   // [2] 0x5FD538
-    virtual void vfunc_0C();          // [3] 0x5FD858
-    virtual void vfunc_14();          // [5] 0x5FD558
+    Unk63C814();                    // 0x5FD870
+    virtual ~Unk63C814();           // [0] 0x5FD894, [1] 0 (--vfe removed the deleting one)
+    virtual void vfunc_08(Vec3f v); // [2] 0x5FD538
+    virtual void vfunc_0C();        // [3] 0x5FD858
+    virtual bool vfunc_14(f32 step, f32 x, f32 y, bool pressed, bool held, bool arg5, UiScreenContext* context,
+                          bool arg7); // [5] 0x5FD558
     virtual void vfunc_18();          // [6] 0x5FD594
     virtual void vfunc_1C(void* arg); // [7] 0x5FD750
     virtual void vfunc_20();          // [8] 0x5FD590
@@ -21,11 +22,31 @@ struct Unk63C814 : Unk63AB30 {
     /* 0x16C */ u32 unk_16C;
 }; // size = 0x170
 
+static inline f32 TouchInput_X(const TouchInput* touch) {
+    s32 x = touch->status.x;
+
+    return x;
+}
+
+static inline f32 TouchInput_Y(const TouchInput* touch) {
+    s32 y = touch->status.y;
+
+    return y;
+}
+
+// Steps a layout with the touch screen (slot 5).
+static inline void UiLayout_StepTouch(UiLayout* layout, UiScreenContext* context, const TouchInput* touch, f32 step) {
+    ((Unk63C814*)layout)
+        ->vfunc_14(step, TouchInput_X(touch), TouchInput_Y(touch), TouchInput_GetPressed(touch) != 0,
+                   TouchInput_GetHeld(touch) != 0, true, context, true);
+}
+
 extern "C" {
-void* UiLayout_FindWidget(void* layout, const char* name);    // 0x13BE50
-void FUN_0019294c(void* player);                              // 0x19294C
-void UiWidget_SetLayout(void* widget, void* layout);          // 0x15120C
-void* FUN_001598a0(void* layout, const char* name, s32 flag); // 0x1598A0
+void* UiLayout_FindWidget(void* layout, const char* name);                      // 0x13BE50
+void FUN_0019294c(void* player);                                                // 0x19294C
+void UiWidget_SetLayout(void* widget, void* layout);                            // 0x15120C
+void FUN_00159864(void* layout, const char** names, void** widgets, s32 count); // 0x159864
+void* FUN_001598a0(void* layout, const char* name, s32 flag);                   // 0x1598A0
 }
 
 #endif
