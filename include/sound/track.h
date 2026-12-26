@@ -5,9 +5,12 @@
 #define MM3D_SOUND_TRACK_H
 
 #include "grezzo/link_list.h"
+#include "sound/unk_1b5c30.h"
 
 // A value on its way from one level to another over a number of steps.
 struct Unk5D77E0Fade {
+    Unk5D77E0Fade() : from(0), to(0), limit(0), count(0) {
+    }
     u8 Get() const {
         if (count >= limit) {
             return to;
@@ -30,6 +33,12 @@ struct Unk5D77E0Fade {
 // The same with signed counts, as a track keeps it.
 struct Unk5D788CFade {
     Unk5D788CFade() : from(0), to(0), limit(0), count(0) {
+    }
+    Unk5D788CFade(u8 value) {
+        limit = 0;
+        count = 0;
+        from = value;
+        to = value;
     }
     void Set(u8 value) {
         from = value;
@@ -63,6 +72,7 @@ struct Unk1C2074 {
 
 // A channel's envelope.
 struct Unk5D43B4 {
+    Unk5D43B4();             // 0x5D44F4
     void SetUnk18(u8 value); // the linker put its one instruction in place of the calls
 
     /* 0x00 */ u8 unk_00; // 0 at the start, 4 once released
@@ -78,6 +88,8 @@ struct Unk5D43B4 {
 
 // One of a channel's four modulations.
 struct Unk5DAE28 {
+    Unk5DAE28(); // 0x5DAE28
+
     /* 0x00 */ Unk1C2074 unk_00;
     /* 0x10 */ s32 unk_10;
     /* 0x14 */ f32 unk_14;
@@ -143,7 +155,17 @@ struct Unk63B520Node;
 // took it.
 typedef void (*Unk63B520NodeCallback)(Unk63B520Node* node, s32 why, void* arg);
 
+// What tells a channel that memory goes away (vtable address point 0x63B6D4).
+struct Unk63B6D4 : Unk63B58C {
+    Unk63B6D4(Unk63B520Node* node) : node(node) {
+    }
+    virtual void Range_vfunc_08(u32 lo, u32 hi); // [2] 0x5DAA84
+
+    /* 0xC */ Unk63B520Node* node;
+}; // size = 0x10
+
 struct Unk63B520Node {
+    Unk63B520Node(); // 0x5DAD28
     bool IsPaused() {
         return unk_134;
     }
@@ -157,7 +179,9 @@ struct Unk63B520Node {
     void FUN_005da98c(const Unk5D60F8Info* info, s32 delay, s32 arg2); // 0x5DA98C: starts it
     void FUN_001d6f38();                                               // 0x1D6F38: stops it
 
-    /* 0x000 */ char unk_000[0x94];
+    /* 0x000 */ Unk1C151C blocks[4];
+    /* 0x060 */ char unk_060[0x24];
+    /* 0x084 */ Unk63B6D4 unk_084;
     /* 0x094 */ Unk5D43B4 unk_094;
     /* 0x0B0 */ Unk5DAE28 unk_0B0[4];
     /* 0x130 */ char unk_130[0x4];
@@ -185,7 +209,7 @@ struct Unk63B520Node {
     /* 0x1A4 */ void* callbackArg;
     /* 0x1A8 */ Unk5D60F8* unk_1A8;
     /* 0x1AC */ Unk63B520Node* next;
-    /* 0x1B0 */ LinkNode link; // in the list of the pool it came from
+    /* 0x1B0 */ SoundListNode link; // in the list of the pool it came from
 };
 
 // What tells the owner of a channel that it is over.
@@ -214,6 +238,29 @@ struct Unk63B520Reader {
     /* 0xA */ bool unk_A;
     /* 0xB */ bool unk_B;
 }; // size = 0xC
+
+// What a track is doing: where it reads, what it waits for, and its values that move by steps.
+struct Unk63B520State {
+    /* 0x00 */ Unk63B520Reader reader;
+    /* 0x0C */ char unk_0C[0x50];
+    /* 0x5C */ u8 unk_5C;
+    /* 0x5D */ char unk_5D[0x1];
+    /* 0x5E */ u8 unk_5E;
+    /* 0x5F */ u8 unk_5F;
+    /* 0x60 */ s32 wait;  // steps left before the next command
+    /* 0x64 */ u8 unk_64; // set: it waits until its voices are gone
+    /* 0x65 */ u8 unk_65;
+    /* 0x66 */ u8 unk_66;
+    /* 0x67 */ u8 unk_67;
+    /* 0x68 */ u32 unk_68;
+    /* 0x6C */ f32 unk_6C;
+    /* 0x70 */ Unk5D788CFade unk_70;
+    /* 0x76 */ Unk5D788CFade unk_76;
+    /* 0x7C */ Unk5D788CFade unk_7C;
+    /* 0x82 */ Unk5D788CFade unk_82;
+    /* 0x88 */ Unk5D788CFade unk_88;
+    /* 0x90 */ Unk1C2074 unk_90[4];
+}; // size = 0xD0
 
 struct Unk63B520 {
     Unk63B520(); // 0x5D811C
@@ -244,7 +291,7 @@ struct Unk63B520 {
             }
         }
         FreeNodes();
-        unk_07A = 1;
+        state.unk_5E = 1;
     }
     void DropNodes() {
         for (Unk63B520Node* node = nodes; node != NULL; node = node->next) {
@@ -252,7 +299,7 @@ struct Unk63B520 {
             FUN_005da91c(node);
         }
         nodes = NULL;
-        unk_07A = 1;
+        state.unk_5E = 1;
     }
 
     /* 0x004 */ u8 unk_004;
@@ -263,22 +310,7 @@ struct Unk63B520 {
     /* 0x010 */ f32 unk_010;
     /* 0x014 */ f32 unk_014;
     /* 0x018 */ f32 unk_018;
-    /* 0x01C */ Unk63B520Reader reader;
-    /* 0x028 */ char unk_028[0x50];
-    /* 0x078 */ u8 unk_078;
-    /* 0x079 */ char unk_079[0x1];
-    /* 0x07A */ u8 unk_07A;
-    /* 0x07B */ u8 unk_07B;
-    /* 0x07C */ s32 wait;   // steps left before the next command
-    /* 0x080 */ u8 unk_080; // set: it waits until its voices are gone
-    /* 0x081 */ u8 unk_081;
-    /* 0x082 */ u8 unk_082;
-    /* 0x083 */ u8 unk_083;
-    /* 0x084 */ u32 unk_084;
-    /* 0x088 */ f32 unk_088;
-    /* 0x08C */ Unk5D788CFade unk_08C[5];
-    /* 0x0AA */ char unk_0AA[0x2];
-    /* 0x0AC */ Unk1C2074 unk_0AC[4];
+    /* 0x01C */ Unk63B520State state;
     /* 0x0EC */ u8 unk_0EC[4];
     /* 0x0F0 */ u8 unk_0F0;
     /* 0x0F1 */ u8 unk_0F1;

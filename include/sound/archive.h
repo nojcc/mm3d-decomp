@@ -189,19 +189,24 @@ struct Unk63B204 : Unk63B0D4 {
     /* 0x174 */ s8 unk_174;
 };
 
-// What finds a file by its id, once it is in memory: the second base of the class at 0x63B168.
+// What finds a file by its id, once it is in memory: the second base of the classes at 0x63B168 and 0x63B4A8. Its own
+// vtable's address point is 0x63B464 (header at 0x63B45C), with one slot that is not 0. No assert string names it.
 struct Unk63B168Lookup {
-    virtual void vfunc_00();
+    Unk63B168Lookup();       // 0x140448
+    virtual void vfunc_00(); // [0] 0x14046C
     virtual void Lookup_vfunc_04();
-    virtual void Lookup_vfunc_08();
+    virtual void* vfunc_0C(u32 fileId, void* file); // [2]: sets it, and gives the old one
     virtual void Lookup_vfunc_0C();
     virtual void* Lookup_vfunc_10(u32 fileId); // [4]: the file, or NULL
 
     void* Find(u32 index);      // 0x60CA2C: the archive's slot 2, or NULL without one
     void* FUN_0060c948(u32 id); // 0x60C948: the file that the item is in, or NULL
 
-    /* 0x4 */ Unk63B0D4* source;
-};
+    /* 0x004 */ Unk63B0D4* source;
+    /* 0x008 */ char unk_008[0x200];
+    /* 0x208 */ u16 unk_208;
+    /* 0x20A */ u8 unk_20A;
+}; // size = 0x20C
 
 // One of a bank's waves: which archive has it, and its number there.
 struct Unk5D5F2CEntry {
@@ -224,6 +229,7 @@ struct Unk5D5F2CTable {
 
 // Which file a wave is in, and where that is in memory.
 struct Unk5D5F2C {
+    Unk5D5F2C(); // 0x1B4F24
     void Set(u32 id, const void* file) {
         fileId = id;
         data = file;
@@ -301,7 +307,10 @@ extern "C" {
 char* FUN_00180420(Unk180420* self);                                    // 0x180420: what a bank plays, a Unk5D5F2CTable
 bool FUN_0018048c(Unk18048C* self, Unk18048CResult* result, u32 index); // 0x18048C: a file of a group
 s32 FUN_001805e8(Unk17CF94* self, Unk1805E8Out* out, s32 index, s32 arg3); // 0x1805E8
-bool FUN_005d592c(void* self, const void* file, s32 index, void* pool);    // 0x5D592C: loads the wave of a wave sound
+// 0x155954: loads the item and what it uses, up to kind, for the entry
+bool FUN_00155954(Unk63B168Lookup* self, u32 id, struct Unk5D1114Entry* entry, s32 kind, s32 arg4);
+bool FUN_005d580c(Unk63B168Lookup* self, const void* bank, struct Unk5D1114Entry* entry); // 0x5D580C: a bank's waves
+bool FUN_005d592c(void* self, const void* file, s32 index, void* pool); // 0x5D592C: loads the wave of a wave sound
 void* FUN_005d6054(const void* file, s32 index, Unk63B0D4* archive, Unk63B168Lookup* lookup); // 0x5D6054: that wave
 s32 FUN_0017cbe0(void* self, u32 archiveId, u32 waveIndex, void* pool, s32 arg4, void* arg5); // 0x17CBE0: loads a wave
 }

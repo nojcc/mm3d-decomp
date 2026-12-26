@@ -107,6 +107,15 @@ struct Unk5D4138 {
 
 extern "C" void FUN_005d416c(Unk193F34* player, Unk5D4138* settings); // 0x5D416C: the player has no settings any more
 
+// Memory a player keeps for its caller.
+struct Unk193F34Block {
+    Unk193F34Block() : start(NULL), size(0) {
+    }
+
+    /* 0x0 */ void* start;
+    /* 0x4 */ u32 size;
+};
+
 struct Unk193F34 {
     Unk193F34();                       // 0x193F34
     virtual void vfunc_00();           // [0] 0x60BB38
@@ -183,8 +192,7 @@ struct Unk193F34 {
     /* 0x0DC */ f32 unk_DC;
     /* 0x0E0 */ f32 unk_E0;
     /* 0x0E4 */ f32 unk_E4;
-    /* 0x0E8 */ void* unk_E8; // unk_EC bytes, cleared when the player is set up
-    /* 0x0EC */ u32 unk_EC;
+    /* 0x0E8 */ Unk193F34Block block; // cleared when the player is set up
     /* 0x0F0 */ void (*unk_F0)(void); // called once when it stops
     /* 0x0F4 */ LinkNode link;
     /* 0x0FC */ LinkNode unk_FC;
@@ -223,7 +231,8 @@ struct Unk193F34Owner {
         list1.list.Insert(it.node, &player->link);
     }
 
-    /* 0x00 */ char unk_00[0x8];
+    /* 0x00 */ u8* memory;
+    /* 0x04 */ u32 memorySize;
     /* 0x08 */ SoundList<Unk193F34, 0xF4> list1;
     /* 0x14 */ SoundList<Unk193F34, 0xF4> list2;
 };

@@ -5,7 +5,7 @@
 
 void Unk1B5E04::FUN_005d9e14(u16 arg1, Unk63B520* track) {
     if (callback != NULL) {
-        Unk63B520Reader* reader = &track->reader;
+        Unk63B520Reader* reader = &track->state.reader;
         Unk5D9E14Info info;
 
         info.voiceVariables = unk_D0;

@@ -515,7 +515,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00140328,FUN_00140328,,,
 00140338,FUN_00140338,_ZN9Unk63B444C1Ei,,
 001403c8,FUN_001403c8,_ZN9Unk63B148D1Ev,,
-00140448,Unk63B464_Ctor,_ZN9Unk63B464C1Ev,,
+00140448,Unk63B464_Ctor,_ZN15Unk63B168LookupC1Ev,,
 0014046c,FUN_0014046c,_ZN18SeqPlayerMgrUnk1A0D1Ev,,
 00140600,FUN_00140600,,,
 00140640,FUN_00140640,,,
@@ -1043,6 +1043,9 @@ vaddr,name,mangled,candidate,candidate_evidence
 0017bf24,FUN_0017bf24,,,
 0017bf50,FUN_0017bf50,,,
 0017bfa4,FUN_0017bfa4,,,
+0017bfbc,FUN_0017bfbc,_ZN9Unk63B23812FUN_0017bfbcEiPPhS0_,,
+0017c35c,FUN_0017c35c,_ZN9Unk63B23812FUN_0017c35cEiPPhS0_,,
+0017c58c,FUN_0017c58c,_ZN9Unk63B23812FUN_0017c58cEPPhS0_j,,
 0017c668,FUN_0017c668,_ZN10UnkWeakRefD1Ev,,
 0017c69c,FUN_0017c69c,_ZN10UnkWeakRefC1EPPv,,
 0017c72c,FUN_0017c72c,,,
@@ -1360,13 +1363,14 @@ vaddr,name,mangled,candidate,candidate_evidence
 001b4e40,FUN_001b4e40,_ZN9Unk17C7AC8vfunc_1CEv,,"slot 7 of the vtable at 0x63B2A0"
 001b4e50,FUN_001b4e50,,,
 001b4e8c,FUN_001b4e8c,_ZN13Unk1B38E8LinkC1EPj,,
-001b4f24,FUN_001b4f24,,,
+001b4f24,FUN_001b4f24,_ZN9Unk5D5F2CC1Ev,,
 001b5730,FUN_001b5730,,,
 001b5740,FUN_001b5740,_ZN9Unk63B4E4C1Ev,,
 001b5788,FUN_001b5788,,,
 001b5c88,FUN_001b5c88,_ZN9Unk63B4F8C1Ev,,
 001b5cb4,FUN_001b5cb4,_ZN9Unk1B5CB4C1Ev,,
 001b5d68,FUN_001b5d68,_ZN9Unk1B5D68C2Ev,,
+001b5e04,FUN_001b5e04,_ZN9Unk1B5E04C1Ev,,
 001b6518,FUN_001b6518,,,
 001b654c,FUN_001b654c,,,
 001b6714,FUN_001b6714,,,
@@ -1467,8 +1471,8 @@ vaddr,name,mangled,candidate,candidate_evidence
 001c18fc,FUN_001c18fc,,,
 001c1e8c,FUN_001c1e8c,_ZN10SfxStopMgr12FUN_001c1e8cEi,,
 001c2074,FUN_001c2074,,,
-001c20a4,FUN_001c20a4,,,
-001c20b8,FUN_001c20b8,,,
+001c20a4,FUN_001c20a4,_ZN9Unk5D5420C1Ev,,
+001c20b8,FUN_001c20b8,_ZN9Unk5D5E84C1Ev,,
 001c2294,FUN_001c2294,,,
 001c22ec,FUN_001c22ec,,,
 001c2310,FUN_001c2310,,,
@@ -1532,6 +1536,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 001cc680,FUN_001cc680,,,
 001cc690,FUN_001cc690,,,
 001cc85c,FUN_001cc85c,,LightEvent_Signal_Member,"libctru: 0x17A900, itself a candidate, on the event at +4 of its argument"
+001ccca8,FUN_001ccca8,_ZN9Unk1B5E0412FUN_001ccca8Ev,,
 001ccd88,FUN_001ccd88,,,
 001ccda4,FUN_001ccda4,_ZN17Unk63B6C0FreeList4PushEPv,,"a free list's push: the block's first word takes the head, the head takes the block"
 001ccdb4,FUN_001ccdb4,,AnimPlayer_GetTargetFactory,"returns the pointer at 0x6A3A48; SetAnim calls it and then slot 6 of that object. No assert names it"
@@ -7979,6 +7984,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 005d1e08,FUN_005d1e08,,,
 005d1e38,FUN_005d1e38,_ZN9Unk63B2388vfunc_08EPvS0_ii,,
 005d20cc,FUN_005d20cc,_ZN9Unk63B23812FUN_005d20ccEPvS0_S0_P9Unk63B07Cii,,
+005d35e4,FUN_005d35e4,_ZN9Unk63B2248vfunc_08EP9Unk1B5E04iPv,,
 005d3c1c,FUN_005d3c1c,_ZN9Unk193F348vfunc_0CEv,,
 005d3dc0,FUN_005d3dc0,_ZN9Unk193F3412FUN_005d3dc0Eb,,
 005d3e1c,FUN_005d3e1c,_ZN9Unk193F3412FUN_005d3e1cEb,,
@@ -8001,6 +8007,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 005d4448,FUN_005d4448,,,
 005d4468,FUN_005d4468,,,
 005d44e0,FUN_005d44e0,,,
+005d44f4,FUN_005d44f4,_ZN9Unk5D43B4C1Ev,,
 005d4514,FUN_005d4514,_ZN9Unk63B28C5AllocEj,,
 005d454c,FUN_005d454c,_ZN9Unk17C7AC8vfunc_0CEv,,
 005d4610,FUN_005d4610,_ZN9Unk17C7AC8vfunc_30Ev,,
@@ -8021,7 +8028,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 005d4d18,FUN_005d4d18,_ZN14Unk63B148Child8vfunc_38Ev,,"slot 0 of the vtable at 0x63B314: releases the tagged handle at 0x34"
 005d4d68,FUN_005d4d68,_ZN14Unk63B148ChildC1EPKcPvjaPFvS2_S2_ES2_,,
 005d4ef0,FUN_005d4ef0,_ZN14Unk63B148ChildC1EPviiPFvS0_S0_ES0_,,
-005d508c,FUN_005d508c,,,
+005d508c,FUN_005d508c,_ZN9Unk1C2074C1Ev,,
 005d50a0,FUN_005d50a0,_ZN9Unk19416C8vfunc_0CEv,,
 005d50c4,FUN_005d50c4,,,
 005d50c8,FUN_005d50c8,_ZN9Unk19416C12FUN_005d50c8EPK13Unk5D50C8ArgsPK9Unk5DB074,,
@@ -8041,12 +8048,15 @@ vaddr,name,mangled,candidate,candidate_evidence
 005d5718,FUN_005d5718,,,
 005d571c,FUN_005d571c,_ZN9Unk63B1488vfunc_10EPvjii,,
 005d5784,FUN_005d5784,,,
+005d57b4,FUN_005d57b4,_ZN9Unk63B4A812FUN_005d57b4EP9Unk63B0D4,,
 005d5804,FUN_005d5804,,,
 005d59b4,FUN_005d59b4,,,
 005d59b8,FUN_005d59b8,,,
 005d5a8c,FUN_005d5a8c,,,
 005d5b2c,FUN_005d5b2c,_ZN9Unk63B4A88vfunc_08Ev,,
-005d5b60,FUN_005d5b60,,,
+005d5b60,FUN_005d5b60,_ZN9Unk63B4A812FUN_005d5b60Ev,,
+005d5b8c,FUN_005d5b8c,_ZN9Unk63B4A8C1Ev,,
+005d5bd0,FUN_005d5bd0,_ZN9Unk63B4A8D1Ev,,
 005d5e74,FUN_005d5e74,,,"""a function of its own: 0x5D5E6C ends in a tail call to it, which --branchnop made a NOP"""
 005d5e84,FUN_005d5e84,,,
 005d5ea8,FUN_005d5ea8,,,
@@ -8087,13 +8097,14 @@ vaddr,name,mangled,candidate,candidate_evidence
 005d7ec8,FUN_005d7ec8,,,
 005d7ed0,FUN_005d7ed0,_ZN9Unk63B52012FUN_005d7ed0Ei,,
 005d7f94,FUN_005d7f94,,,
+005d7f9c,FUN_005d7f9c,_ZN9Unk63B52012FUN_005d7f9cEv,,
 005d8114,FUN_005d8114,,,
-005d811c,FUN_005d811c,,,
+005d811c,FUN_005d811c,_ZN9Unk63B520C2Ev,,
 005d81bc,FUN_005d81bc,_ZN9Unk63B5E0D1Ev,,
 005d81c0,FUN_005d81c0,_ZN9Unk63B520D2Ev,,
 005d8270,FUN_005d8270,,,
-005d84c0,FUN_005d84c0,_ZN13Unk63B344Item12FUN_005d84c0Ev,,"whether an item of 0x63B344's lists has finished"
-005d84dc,FUN_005d84dc,_ZN13Unk63B344Item12FUN_005d84dcEv,,"stops an item of 0x63B344's lists"
+005d84c0,FUN_005d84c0,_ZN9Unk63B54812FUN_005d84c0Ev,,"whether an item of 0x63B344's lists has finished"
+005d84dc,FUN_005d84dc,_ZN9Unk63B54812FUN_005d84dcEv,,"stops an item of 0x63B344's lists"
 005d84f4,FUN_005d84f4,_ZN9Unk1B5CD88vfunc_08Ev,,"slot 0 of the vtable at 0x63B564: base init, then its own fields"
 005d8570,FUN_005d8570,_ZN9Unk1B5CD812FUN_005d8570Ev,,
 005d86cc,FUN_005d86cc,_ZN9Unk1B5CD812FUN_005d86ccEv,,
@@ -8109,14 +8120,16 @@ vaddr,name,mangled,candidate,candidate_evidence
 005d9454,FUN_005d9454,_ZN9Unk63B5F48vfunc_18Eb,,"slot 4 of the vtable at 0x63B5FC"
 005d94d4,FUN_005d94d4,_ZN9Unk63B5F48vfunc_10Ev,,
 005d97cc,FUN_005d97cc,_ZN9Unk63B5F48vfunc_0CEv,,"slot 1 of the vtable at 0x63B5FC"
-005d9ad0,FUN_005d9ad0,_ZN13Unk63B35CItem12FUN_005d9ad0Ev,,"whether an item of 0x63B35C's lists has finished"
-005d9aec,FUN_005d9aec,_ZN13Unk63B35CItem12FUN_005d9aecEv,,"stops an item of 0x63B35C's lists"
+005d9890,FUN_005d9890,_ZN9Unk63B6408vfunc_08Ev,,
+005d9ad0,FUN_005d9ad0,_ZN9Unk63B64012FUN_005d9ad0Ev,,"whether an item of 0x63B35C's lists has finished"
+005d9aec,FUN_005d9aec,_ZN9Unk63B64012FUN_005d9aecEv,,"stops an item of 0x63B35C's lists"
 005d9de4,FUN_005d9de4,,,
 005d9e10,FUN_005d9e10,_ZN9Unk1B5E048vfunc_20EP13Unk63B520Node,,
 005d9e14,FUN_005d9e14,_ZN9Unk1B5E0412FUN_005d9e14EtP9Unk63B520,,
 005d9e84,FUN_005d9e84,_ZN9Unk1B5E048vfunc_18Eb,,"slot 4 of the vtable at 0x63B65C"
 005d9ec4,FUN_005d9ec4,_ZN9Unk1B5E048vfunc_10Ev,,
 005d9ed0,FUN_005d9ed0,,,
+005da2a0,FUN_005da2a0,_ZN9Unk1B5E048vfunc_0CEv,,
 005da574,FUN_005da574,_ZN9Unk63B6C06CreateEP9Unk1B5E04,,"slot 0 of the vtable at 0x63B6C0: builds a 0x63B5E0 object in a block from the free list"
 005da5ac,FUN_005da5ac,_ZN9Unk63B6C07DestroyEP9Unk63B5E0,,"slot 1 of the vtable at 0x63B6C0: destroys the object and pushes its block"
 005da5e8,FUN_005da5e8,,,
@@ -8126,8 +8139,9 @@ vaddr,name,mangled,candidate,candidate_evidence
 005da91c,FUN_005da91c,,,
 005da98c,FUN_005da98c,_ZN13Unk63B520Node12FUN_005da98cEPK13Unk5D60F8Infoii,,
 005daa34,FUN_005daa34,,,
+005dad28,FUN_005dad28,_ZN13Unk63B520NodeC1Ev,,
 005dadfc,FUN_005dadfc,,,
-005dae28,FUN_005dae28,,,
+005dae28,FUN_005dae28,_ZN9Unk5DAE28C1Ev,,
 005daed4,FUN_005daed4,_ZN9Unk194B148vfunc_0CEv,,
 005daef8,FUN_005daef8,,,
 005daefc,FUN_005daefc,_ZN9Unk194B1412FUN_005daefcEPK13Unk5DAEFCArgsPK9Unk5DB074,,
@@ -8980,7 +8994,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0060ca2c,FUN_0060ca2c,_ZN15Unk63B168Lookup4FindEj,,
 0060ca48,FUN_0060ca48,_ZN9Unk63B4808vfunc_08EiP14Unk63B3A8Entryf,,
 0060caac,FUN_0060caac,_ZN9Unk63B4948vfunc_08EiP14Unk63B3A8Entryf,,
-0060cbd0,FUN_0060cbd0,_ZN9Unk63B4A88vfunc_10Ei,,
+0060cbd0,FUN_0060cbd0,_ZN9Unk63B4A88vfunc_10Ej,,
 0060cc2c,FUN_0060cc2c,,,
 0060cc50,FUN_0060cc50,,,
 0060cc74,FUN_0060cc74,,,
@@ -9190,7 +9204,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00613ea0,FUN_00613ea0,,,
 00613fdc,FUN_00613fdc,,,
 00613fe0,FUN_00613fe0,,,
-00614004,FUN_00614004,_ZThn12_N9Unk63B4A814Base2_vfunc_08Eii,,slot 2 of the vtable at 0x63B4C8
+00614004,FUN_00614004,_ZThn12_N9Unk63B4A88vfunc_0CEjPv,,slot 2 of the vtable at 0x63B4C8
 00614080,FUN_00614080,,,
 00614084,FUN_00614084,,,
 00614088,FUN_00614088,,,
@@ -9208,7 +9222,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00614420,FUN_00614420,,,
 006144d8,FUN_006144d8,,,
 0061468c,FUN_0061468c,,,
-006146f0,FUN_006146f0,_ZThn12_N9Unk63B4A814Base2_vfunc_10Ei,,slot 4 of the vtable at 0x63B4C8
+006146f0,FUN_006146f0,_ZThn12_N9Unk63B4A815Lookup_vfunc_10Ej,,slot 4 of the vtable at 0x63B4C8
 006146fc,FUN_006146fc,_ZThn32_N9Unk63A7FC8vfunc_04EP13UiStateLayoutffbP15UiScreenContext,,slot 1 of the vtable at 0x63A898
 00614724,FUN_00614724,_ZThn32_N9Unk63A7FC8OnButtonEP13UiStateLayoutffbbP15UiScreenContext,,slot 2 of the vtable at 0x63A898
 00614c70,FUN_00614c70,,,

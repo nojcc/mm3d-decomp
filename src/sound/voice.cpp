@@ -249,6 +249,27 @@ void Unk63B5F4::vfunc_14() {
     }
 }
 
+void Unk1B5E04::vfunc_0C() {
+    unk_0F = 1;
+    FUN_001ccca8();
+    if (unk_0C) {
+        FUN_001b4dd4(FUN_001ccd24(), this);
+        unk_0C = 0;
+    }
+    for (u32 i = 0; i < 4; i++) {
+        FUN_005d5420(&unk_134[i]);
+        FUN_005d5e84(&unk_F4[i]);
+    }
+    if (unk_165) {
+        FUN_001cc85c(this);
+        unk_165 = 0;
+    }
+    if (unk_178 != NULL) {
+        pool->Free(unk_178);
+        unk_178 = NULL;
+    }
+}
+
 void Unk1B5E04::vfunc_10() {
     unk_0D = 1;
 }
@@ -275,7 +296,7 @@ void Unk1B5E04::Range_vfunc_08(u32 lo, u32 hi) {
             Unk63B520* track = GetTrack(i);
 
             if (track != NULL) {
-                u32 data = track->reader.data;
+                u32 data = track->state.reader.data;
 
                 if (lo <= data && data <= hi) {
                     vfunc_0C();

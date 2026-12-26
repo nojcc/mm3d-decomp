@@ -3,43 +3,46 @@
  * placeholder (docs/grezzo_classes.md). No zeldaret counterpart. */
 #include "sound/unk_63b4a8.h"
 
-s32 Unk63B4A8::Base2_vfunc_10(s32 key) {
-    return vfunc_10(key);
+Unk63B4A8::Unk63B4A8() : unk_260(0), unk_261(1) {
 }
 
-s32 Unk63B4A8::vfunc_10(s32 key) {
+void* Unk63B4A8::Lookup_vfunc_10(u32 fileId) {
+    return vfunc_10(fileId);
+}
+
+void* Unk63B4A8::vfunc_10(u32 fileId) {
     for (s32 i = 0; i < 9; i++) {
-        if (pairs[i].key == key) {
-            return pairs[i].value;
+        if (pairs[i].fileId == fileId) {
+            return pairs[i].file;
         }
     }
-    return 0;
+    return NULL;
 }
 
 void Unk63B4A8::vfunc_08() {
     for (s32 i = 0; i < 9; i++) {
-        pairs[i].key = -1;
-        pairs[i].value = 0;
+        pairs[i].fileId = 0xFFFFFFFF;
+        pairs[i].file = NULL;
     }
 }
 
-s32 Unk63B4A8::Base2_vfunc_08(s32 key, s32 value) {
+void* Unk63B4A8::vfunc_0C(u32 fileId, void* file) {
     s32 i;
 
     for (i = 0; i < 9; i++) {
-        if (pairs[i].key == key) {
-            s32 old = pairs[i].value;
+        if (pairs[i].fileId == fileId) {
+            void* old = pairs[i].file;
 
-            pairs[i].value = value;
+            pairs[i].file = file;
             return old;
         }
     }
     for (i = 0; i < 9; i++) {
-        if (pairs[i].key == -1) {
-            pairs[i].key = key;
-            pairs[i].value = value;
-            return 0;
+        if (pairs[i].fileId == 0xFFFFFFFF) {
+            pairs[i].fileId = fileId;
+            pairs[i].file = file;
+            return NULL;
         }
     }
-    return 0;
+    return NULL;
 }

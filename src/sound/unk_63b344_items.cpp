@@ -4,28 +4,28 @@
  * counterpart. */
 #include "sound/unk_63b344.h"
 
-bool Unk63B344Item::FUN_005d84c0() {
-    if (FUN_001517c0(unk_0C)) {
+bool Unk63B548::FUN_005d84c0() {
+    if (FUN_001517c0(&event)) {
         return false;
     }
     return true;
 }
 
-void Unk63B344Item::FUN_005d84dc() {
-    if (unk_3C != NULL) {
-        FUN_005d1114(unk_24, unk_3C);
+void Unk63B548::FUN_005d84dc() {
+    if (entry != NULL) {
+        FUN_005d1114(owner, entry);
     }
 }
 
-bool Unk63B35CItem::FUN_005d9ad0() {
-    if (FUN_001517c0(unk_0C)) {
+bool Unk63B640::FUN_005d9ad0() {
+    if (FUN_001517c0(&event)) {
         return false;
     }
     return true;
 }
 
-void Unk63B35CItem::FUN_005d9aec() {
-    if (unk_78 != NULL) {
-        FUN_005d1114(unk_24, unk_78);
+void Unk63B640::FUN_005d9aec() {
+    if (entry != NULL) {
+        FUN_005d1114(owner, entry);
     }
 }

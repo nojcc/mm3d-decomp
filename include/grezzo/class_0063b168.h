@@ -29,16 +29,15 @@ struct Unk63B168Base {
 }; // size = 0xC
 
 struct Unk63B168 : Unk63B168Base, Unk63B168Lookup {
-    virtual void vfunc_00();               // [0] 0x130CDC
-    virtual void vfunc_04();               // [1] 0
-    virtual void vfunc_08(u32 lo, u32 hi); // [2] 0x5D1680: forgets the files and waves from lo to hi
-    virtual void vfunc_0C();               // [3] 0
-    virtual void* vfunc_10(u32 index);     // [4] 0x60B8A8: NULL without a table or past its end
-    virtual void* vfunc_14(u32 index);     // [5] 0x60B838
+    virtual void vfunc_00();                        // [0] 0x130CDC
+    virtual void vfunc_04();                        // [1] 0
+    virtual void vfunc_08(u32 lo, u32 hi);          // [2] 0x5D1680: forgets the files and waves from lo to hi
+    virtual void* vfunc_0C(u32 fileId, void* file); // [3] 0
+    virtual void* vfunc_10(u32 index);              // [4] 0x60B8A8: NULL without a table or past its end
+    virtual void* vfunc_14(u32 index);              // [5] 0x60B838
 
     void* FUN_0060b89c(u32 index); // 0x60B89C: slot 5
 
-    /* 0x014 */ char unk_014[0x204];
     /* 0x218 */ Unk63B168Table* table;
     /* 0x21C */ Unk63B168Handler* handler;
 };

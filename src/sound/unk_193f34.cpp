@@ -9,7 +9,7 @@ void FUN_00193dec(LinkList* list, Unk193F34* player); // 0x193DEC: takes the pla
 
 Unk193F34::Unk193F34()
     : unk_44(0.0f), unk_48(0.0f), unk_4C(0), unk_50(0), unk_54(0), unk_58(1.0f), unk_5C(1.0f), unk_60(0.0f), unk_9B(0),
-      unk_E8(NULL), unk_EC(0), unk_F0(NULL) {
+      unk_F0(NULL) {
     link.next = NULL;
     link.prev = NULL;
     unk_FC.next = NULL;
@@ -73,8 +73,8 @@ void Unk193F34::vfunc_0C() {
     unk_5C = 1.0f;
     unk_58 = 1.0f;
     unk_60 = 0.0f;
-    if (unk_EC != 0) {
-        memset(unk_E8, 0, unk_EC);
+    if (block.size != 0) {
+        memset(block.start, 0, block.size);
     }
     Unk1B5D68* target = vfunc_20();
     SoundCommandList* list = FUN_001665a8();

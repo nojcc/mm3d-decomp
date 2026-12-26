@@ -13258,3 +13258,65 @@ run,address,name,outcome,words_off,reason
 44,00614004,_ZThn12_N9Unk63B4A814Base2_vfunc_08Eii,match,0,"retry (the sound library's compiler setting is known now): slot 2 of the vtable at 0x63B4C8: gives a key a new value and returns the old one, or puts the pair in a free place; the index declared for each loop and once for both"
 44,00618324,_ZThn68_N9Unk1B5CD814Range_vfunc_08Ejj,match,0,retry (the sound library's compiler setting is known now): slot 2 of the vtable at 0x63B58C: stops the voice when its wave is in the memory that goes away
 44,00618384,_ZThn68_N9Unk1B5E0414Range_vfunc_08Ejj,match,0,retry (the sound library's compiler setting is known now): slot 2 of the vtable at 0x63B688: stops the voice when its data is in the memory that goes away; the index declared for each loop and once for both
+45,005d35e4,FUN_005d35e4,match,0,"retry (the sound library's types and setting are known now): slot 2 of the vtable at 0x63B224: starts one of a voice's banks when there is an archive, and counts it at +0x1FC of the sound thread's object"
+45,005d811c,FUN_005d811c,match,0,"the constructor of a sequence's track: its state is a member with its own constructor, then it is reset"
+45,005dad28,FUN_005dad28,match,0,"the constructor of a channel: four blocks, four modulations and a fade, then it is put in the list of what wants to know that memory goes away"
+45,005da2a0,FUN_005da2a0,match,0,"retry (the sound library's types and setting are known now): slot 3 of the voice's vtable: stops the voice and gives back its banks, waves and loading task"
+45,005d9890,FUN_005d9890,match,0,"slot 2 of the vtable at 0x63B640: finds or loads a sequence, its four banks and their waves, and hands them over as a result record"
+45,001ccd78,FUN_001ccd78,match,0,retry (the sound library's types and setting are known now): puts an entry last in a list
+45,0017c58c,FUN_0017c58c,match,0,retry (the sound library's types and setting are known now): gives every player of three pools a block of memory for its caller; the block is a member record of the player
+45,005d5b8c,FUN_005d5b8c,match,0,"retry (the sound library's types and setting are known now): the constructor of the class at vtable 0x63B4A8, with the class at 0x63B464 as its second base"
+45,005d5804,FUN_005d5804,match,0,sets the archive that the class at 0x63B464 looks in
+45,00140448,Unk63B464_Ctor,match,0,"retry (the class it belongs to is known now): the constructor of the class at vtable 0x63B464; in src/sound now, as the second base of the classes at 0x63B168 and 0x63B4A8"
+45,001b4f24,FUN_001b4f24,match,0,"retry (the class it belongs to is known now): the constructor of a file's id and address, an array element's; in src/sound now"
+45,001c20a4,FUN_001c20a4,match,0,retry (the class it belongs to is known now): the constructor of what a voice keeps of a bank; in src/sound now
+45,001c20b8,FUN_001c20b8,match,0,retry (the class it belongs to is known now): the constructor of what a voice keeps of a bank's waves; in src/sound now
+45,005d508c,FUN_005d508c,match,0,retry (the class it belongs to is known now): the constructor of the record a modulation starts with; in src/sound now
+45,005d5b60,FUN_005d5b60,match,0,retry (the class it belongs to is known now): ends the task-local file lookup: clears its archive; in src/sound now
+45,005d5e84,FUN_005d5e84,match,0,retry (the class it belongs to is known now): lets go of a bank's waves; in src/sound now
+45,001b5e04,FUN_001b5e04,near_miss,4,"the voice's constructor, NON_MATCHING: the second and third bases' vtables are stored in the other order; 28 store orders of its fade and 16 other forms tried"
+45,0017bfbc,FUN_0017bfbc,near_miss,20,"makes the players of wave sounds and their loading tasks in the memory it is given: the size of the second block is in another register, and the task's constructor works from its parts' addresses in the game"
+45,0017c35c,FUN_0017c35c,near_miss,19,the same for sequences: the task's constructor stores its result record through that record's address in the game
+45,005da384,FUN_005da384,near_miss,24,"steps a sequence by the frame's ticks: the game loads the tempo after it has the product, the C before"
+45,005d9c0c,FUN_005d9c0c,near_miss,44,"steps a sequence by a given time, with 64-bit tick counts: the registers of self and the constants, and the order of two products"
+45,005d8280,FUN_005d8280,near_miss,37,"the constructor of the object at the end of a static initialiser, with six arrays: the game saves two registers more and clears the members in another order"
+45,005d17c8,FUN_005d17c8,near_miss,10,"left-right and front-back position of a sound from its angle: the last product is multiplied and added with vmla in the game, with the two halves in the other order"
+45,005d19f0,FUN_005d19f0,near_miss,18,"a sound's angle and distance, kept inside a radius: the float registers of the two arguments, from the entry on"
+45,005d86cc,FUN_005d86cc,near_miss,27,"works out what a wave voice plays with (volume, pitch, position): the order in which the fields are read between the products"
+45,005da6c0,FUN_005da6c0,near_miss,60,sets up a channel's wave voices from the data of each: the game keeps the pointers in registers that RVCT spills
+45,005d137c,FUN_005d137c,near_miss,32,"adds up a sound's volume, position and filter for every listener: the registers of the sound and its position"
+45,005d1af8,FUN_005d1af8,near_miss,13,retry (the sound library's types and setting are known now): a sound's volume and priority from its distance: the floats are read in another order
+45,005d1bb8,FUN_005d1bb8,near_miss,11,retry (the sound library's types and setting are known now): the two stack arguments are loaded with one ldrd in the game
+45,005d1c1c,FUN_005d1c1c,near_miss,35,"the filter of a sound that comes nearer or goes away, from both speeds along the line between them: the vector is read before the constant, and one multiply-add"
+45,005d9b30,FUN_005d9b30,near_miss,24,"retry (the sound library's types and setting are known now): resets a voice: the constants are made where they are stored in the game, before the stores in RVCT"
+45,005daa84,FUN_005daa84,near_miss,1,slot 2 of the vtable at 0x63B6D4: stops a channel whose samples are in the memory that goes away; the operands of one compare are in the other order
+45,005d4a48,FUN_005d4a48,near_miss,3,takes an owner's entries out of three lists: the game compares the iterator with the end once more
+45,0060cb10,FUN_0060cb10,near_miss,4,"reads a wave archive item's volume, pan and pitch: the game shares the last store between the two paths"
+45,005d57b4,FUN_005d57b4,near_miss,5,retry (the sound library's types and setting are known now): starts the lookup and clears its nine pairs: the registers of the loop's counter and constant
+45,005d5ae0,FUN_005d5ae0,near_miss,5,retry (the sound library's types and setting are known now): the end of the list is worked out again on each pass
+45,005d9b04,FUN_005d9b04,near_miss,9,"retry (the sound library's types and setting are known now): the game loads a stack argument through a float register, in two more places than RVCT does"
+45,0060e8f0,FUN_0060e8f0,near_miss,14,"retry (the sound library's types and setting are known now): looks a key up in a bank's table: the registers of the kind and the offset, and one register more is saved"
+45,0060ebb8,FUN_0060ebb8,near_miss,30,"retry (the sound library's types and setting are known now): looks a velocity up in a bank's table: the registers of the kind and the offset, and one register more is saved"
+45,0060bde8,FUN_0060bde8,near_miss,9,retry (the sound library's types and setting are known now): the loop over a bitmask's fields: the shift and the count are in each other's registers
+45,0060eb1c,FUN_0060eb1c,near_miss,10,retry (the sound library's types and setting are known now): reads an optional field of a bank's sound: the registers of the bit count and the mask
+45,005dae64,FUN_005dae64,near_miss,5,retry (the sound library's types and setting are known now): the size is rounded up in other registers
+45,001b5cd8,FUN_001b5cd8,near_miss,7,"the constructor of a wave voice: the order of the byte and word stores, and an inlined base's vtable"
+45,0060ce64,FUN_0060ce64,near_miss,12,retry (the sound library's types and setting are known now): looks up an entry's file and stores the file's id and size: the registers of the entry
+45,0060bc28,FUN_0060bc28,near_miss,18,"reads a list of tracks from a file, with a default without one: the unrolled loop's compare and shift are unsigned in the game"
+45,001cc588,FUN_001cc588,near_miss,29,gives a voice its channels and registers it: the registers of self and the channel list
+45,0060bfe4,FUN_0060bfe4,near_miss,21,reads a wave's channels from its header: the registers of the output and the loop
+45,005d59bc,FUN_005d59bc,near_miss,9,retry (the sound library's types and setting are known now): makes room in a list by priority: the game keeps the limit in a register for its first test
+45,005d4af8,FUN_005d4af8,near_miss,4,retry (the sound library's types and setting are known now): the game loads the item's pointer twice
+45,0017cff8,FUN_0017cff8,near_miss,10,"allocates command memory, and works off finished commands until there is some: the register of the command's next pointer, used twice"
+45,0060d2f8,FUN_0060d2f8,near_miss,11,"gets a channel for one of a bank's sounds, sets it up and starts it: the zero is in another register, and a byte is read one instruction later"
+45,005d9628,FUN_005d9628,near_miss,12,slot 5 of a voice: takes finished tracks out and stops when nothing is left: the order of two reads around the iterator's step
+45,005d580c,FUN_005d580c,near_miss,7,loads every wave archive a bank uses: the flag's zero and the loop's counter share a register in the game
+45,0017cbe0,FUN_0017cbe0,near_miss,31,"loads an item's file by its id, with a default for the archive's own: the registers of the arguments and a constant kept in one"
+45,001552f8,FUN_001552f8,near_miss,26,"sets up a table of files in the memory it is given, and registers it: the size's sum is worked out in another order"
+45,005d83a4,FUN_005d83a4,near_miss,16,retry (the sound library's types and setting are known now): loads a wave sound's archive entry and its data: the id's bank number is kept in a register for longer
+45,005dabec,FUN_005dabec,near_miss,9,starts a channel with a callback: the address of the callback's record is kept in a register in the game
+45,005d528c,FUN_005d528c,near_miss,51,"sends two commands with a voice's settings: the bytes are put together with shifts in the game, as a packed argument"
+45,0060be58,FUN_0060be58,near_miss,29,"reads all of a bank's sound for a program, key and velocity: the registers of the found entry and its wave index"
+45,005d4d68,FUN_005d4d68,skipped,,"starts a stream on its thread: opens a file stream with a virtual base (vtable table at 0x63AC9C), whose class has no C yet"
+45,005d4ef0,FUN_005d4ef0,skipped,,the same for a stream's header: needs the same file stream class
+45,00140338,FUN_00140338,skipped,,a destructor of a class with a file stream member: needs the same file stream class

@@ -23,6 +23,7 @@ void FUN_001d0cc0(void* output);                               // 0x1D0CC0: give
 void FUN_001cc864(void* pool, void* block);                    // 0x1CC864: gives a block back to its pool
 void FUN_005d88f4(Unk63B520Node* node, s32 reason, void* arg); // 0x5D88F4: its channel lets go of the voice
 void FUN_005d5420(Unk5D5420* self);                            // 0x5D5420: lets go of the bank
+void FUN_005d5e84(struct Unk5D5E84* self);                     // 0x5D5E84
 void FUN_005d7a0c(Unk63B520* track, bool flag);                // 0x5D7A0C: pauses each of a track's voices
 }
 
@@ -155,7 +156,7 @@ struct Unk1B5CD8 : Unk1B5D68, Unk63B58C, Unk1D0F1C {
     /* 0xA1 */ u8 unk_A1;
     /* 0xA2 */ u8 unk_A2; // set while the sound thread has it in its list
     /* 0xA4 */ struct Unk63B344* pool;
-    /* 0xA8 */ struct Unk63B344Item* unk_A8;
+    /* 0xA8 */ struct Unk63B548* unk_A8;
     /* 0xAC */ Unk1C29B4Range range;
 }; // size = 0xC4
 
@@ -281,10 +282,34 @@ struct Unk63B5F4 : Unk1B5D68, Unk1D0F1C {
 
 // What a sequence's voice keeps of a bank: where it is.
 struct Unk5D5420 {
+    Unk5D5420(); // 0x1C20A4
+
     /* 0x0 */ void* unk_0;
     /* 0x4 */ void* unk_4;
     /* 0x8 */ u8 active;
 }; // size = 0xC
+
+// What it keeps of a bank's waves.
+struct Unk5D5E84 {
+    Unk5D5E84(); // 0x1C20B8
+
+    /* 0x0 */ u32 unk_0;
+    /* 0x4 */ u32 unk_4;
+    /* 0x8 */ u32 unk_8;
+    /* 0xC */ u8 unk_C;
+}; // size = 0x10
+
+// What it is to load: a sequence and its banks.
+struct Unk1B5E04Files {
+    Unk1B5E04Files() : unk_0(NULL), unk_4(NULL), unk_8(NULL) {
+    }
+
+    /* 0x00 */ void* unk_0;
+    /* 0x04 */ void* unk_4;
+    /* 0x08 */ void* unk_8;
+    /* 0x0C */ Unk5D5F2C sequence;
+    /* 0x14 */ Unk5D5F2C banks[4];
+}; // size = 0x34
 
 // The variables that a sequence's callback can use: the voice's, those of all voices and the track's.
 struct Unk5D9E14Info {
@@ -305,12 +330,13 @@ struct Unk1B5E04 : Unk1B5D68, Unk63B58C, Unk1D0F1C {
     virtual void vfunc_10();                     // [4] 0x5D9EC4
     virtual void vfunc_14();                     // [5] 0x1CCCA4
     virtual void vfunc_18(bool flag);            // [6] 0x5D9E84
-    virtual void vfunc_1C();                     // [7] 0
-    virtual void vfunc_20(Unk63B520Node* node);  // [8] 0x5D9E10: a voice left one of its tracks
     virtual void Range_vfunc_08(u32 lo, u32 hi); // [2] of the second vtable: 0x618384
-    virtual void Entry_vfunc_08();               // [2] of the third vtable: 0x5D9F00
-    virtual void Entry_vfunc_0C();               // [3] of the third vtable: 0x5D6304
+    // [8] 0x5D9E10: a voice left one of its tracks
+    virtual void vfunc_20(Unk63B520Node* node);
+    virtual void Entry_vfunc_08(); // [2] of the third vtable: 0x5D9F00
+    virtual void Entry_vfunc_0C(); // [3] of the third vtable: 0x5D6304
 
+    void FUN_001ccca8(); // 0x1CCCA8
     s16* GetVariable(Unk63B520* track, s32 index);
     Unk63B520* GetTrack(s32 i) {
         if (i > 15) {
@@ -322,18 +348,24 @@ struct Unk1B5E04 : Unk1B5D68, Unk63B58C, Unk1D0F1C {
     // 0x5D9E14: hands the variables to the callback, when there is one, from one of the tracks
     void FUN_005d9e14(u16 arg1, Unk63B520* track);
 
-    /* 0x05C */ char unk_5C[0x2C];
+    /* 0x05C */ char unk_5C[0x1C];
+    /* 0x078 */ Unk5D788CFade unk_78;
+    /* 0x07E */ char unk_7E[0xA];
     /* 0x088 */ Unk5D9E14Callback callback;
     /* 0x08C */ void* callbackArg;
     /* 0x090 */ Unk63B520* tracks[16];
     /* 0x0D0 */ s16 unk_D0[16]; // its variables
-    /* 0x0F0 */ char unk_F0[0x44];
+    /* 0x0F0 */ char unk_F0[0x4];
+    /* 0x0F4 */ Unk5D5E84 unk_F4[4];
     /* 0x134 */ Unk5D5420 unk_134[4];
     /* 0x164 */ u8 unk_164;
     /* 0x165 */ u8 unk_165;
     /* 0x166 */ u8 unk_166; // set while the sound thread has it in its list
-    /* 0x168 */ char unk_168[0x4];
-}; // size = 0x16C (at least)
+    /* 0x168 */ char unk_168[0xC];
+    /* 0x174 */ struct Unk63B35C* pool;
+    /* 0x178 */ struct Unk63B640* unk_178; // what loads its files
+    /* 0x17C */ Unk1B5E04Files files;
+}; // size = 0x1B0
 
 extern "C" {
 extern s16 D_007C4B24[16];               // the variables that all voices share

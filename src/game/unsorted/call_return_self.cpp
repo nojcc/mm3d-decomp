@@ -37,9 +37,4 @@ struct Unk6A40B0* FUN_005d4ae4(struct Unk6A40B0* self) {
     FUN_005d4ad4(self);
     return self;
 }
-
-void* FUN_005d508c(void* self) {
-    FUN_001c2074(self);
-    return self;
-}
 }

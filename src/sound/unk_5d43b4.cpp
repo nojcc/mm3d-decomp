@@ -6,7 +6,7 @@
  *   FUN_005d4448 (0x5D4448)   stores (n + 1) squared, divided by 4
  *   FUN_005d4468 (0x5D4468)   sets the rate at +8 from its number
  *   FUN_005d44e0 (0x5D44E0)   sets the word at +0x10 to word N of the table at 0x6395DC
- *   FUN_005d44f4 (0x5D44F4)   sets it up from the constant at 0x6394D8, and returns it
+ *   Unk5D43B4 (0x5D44F4)      the constructor: sets it up from the constant at 0x6394D8
  * Written from the game's code. */
 #include "sound/track.h"
 
@@ -58,9 +58,8 @@ void FUN_005d436c(Unk5D43B4* self, f32 value) {
     FUN_005d43b4(self, 127);
     FUN_005d442c(self, value);
 }
-
-Unk5D43B4* FUN_005d44f4(Unk5D43B4* self) {
-    FUN_005d436c(self, D_006394D8);
-    return self;
 }
+
+Unk5D43B4::Unk5D43B4() {
+    FUN_005d436c(this, D_006394D8);
 }

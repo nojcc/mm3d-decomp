@@ -5,7 +5,7 @@
 #include "sound/unk_63b344.h"
 
 void Unk63B344::FUN_0061c3bc() {
-    typedef SoundList<Unk63B344Item, 0x44>::Iterator Iterator;
+    typedef SoundList<Unk63B548, 0x44>::Iterator Iterator;
 
     for (Iterator it = activeList.list.head.next; it != Iterator(&activeList.list.head);) {
         Iterator cur = it++;
@@ -19,7 +19,7 @@ void Unk63B344::FUN_0061c3bc() {
 }
 
 void Unk63B35C::FUN_0061c420() {
-    typedef SoundList<Unk63B35CItem, 0x80>::Iterator Iterator;
+    typedef SoundList<Unk63B640, 0x80>::Iterator Iterator;
 
     for (Iterator it = activeList.list.head.next; it != Iterator(&activeList.list.head);) {
         Iterator cur = it++;
