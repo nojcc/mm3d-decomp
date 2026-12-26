@@ -1527,6 +1527,12 @@ void FUN_0017b07c(void* arg0, s32 value);                          // 0x17B07C
 u32 FUN_001804e0(void* self);                                      // 0x1804E0
 struct Unk17E938* FUN_001b87fc(struct UiWidget* widget);           // 0x1B87FC: a widget's element of types 4 to 7
 void FUN_001dace8(void* heap, void* ptr);                          // 0x1DACE8
+s32 FUN_0014fb38(s32 count, s32 max);                              // 0x14FB38: ITEM_ICON_COUNT_* for a count
+void FUN_00188354(struct PlayState* play);                         // 0x188354
+void FUN_004cde68(u16 arg0, u16 arg1);                             // 0x4CDE68: D_006890F4's unk_4C and unk_4E
+void FUN_004dba48(uint8_t value);                                  // 0x4DBA48
+s32 Play_ClockStopped(struct PlayState* play);                     // 0x613E68: whether it is one of the moon's scenes
+f32 FUN_001c667c(struct UiAnimPlayer* player);                     // 0x1C667C: its animation's last frame, or 0
 void FUN_0058635c(struct Unk311C68* self, struct PlayState* play); // 0x58635C: FUN_00311c68's next action
 void FUN_003c1e7c(struct Unk3C1E7C* self, s32 index);              // 0x3C1E7C
 void FUN_00407310(s32 arg);                                        // 0x407310

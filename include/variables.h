@@ -204,6 +204,7 @@ typedef struct UnkData_0065694C {
 } UnkData_0065694C; // size = 0x8
 
 extern UnkData_0065694C D_0065694C[];
+extern u16 D_006568D8[]; // 0x006568D8: by mask, masksGivenOnMoon's byte above its bit
 
 // The three words at 0x006A0158, which FUN_00229128 and FUN_00238ff8 read through one address.
 typedef struct UnkData_006A0158 {

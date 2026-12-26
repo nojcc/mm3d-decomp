@@ -51,6 +51,19 @@ struct Unk63BCE4MaterialFile {
     /* 0x4 */ Unk63BCE4MaterialList* list;
 };
 
+// What slot 23 fills for a shape's material before FUN_001565e4 writes it as commands.
+struct Unk1565E4 {
+    /* 0x00 */ s8 unk_00;
+    /* 0x01 */ char unk_01[0x2];
+    /* 0x03 */ s8 unk_03;
+    /* 0x04 */ char unk_04[0x1];
+    /* 0x05 */ s8 unk_05;
+    /* 0x06 */ char unk_06[0x6];
+    /* 0x0C */ void* unk_0C;
+    /* 0x10 */ char unk_10[0x6];
+    /* 0x16 */ u16 unk_16;
+}; // size = 0x18
+
 struct Unk63BCE4 {
     virtual ~Unk63BCE4();                          // [0] 0x5EAE10, [1] 0 (--vfe removed the deleting one)
     virtual void vfunc_08();                       // [2] 0
@@ -86,17 +99,21 @@ struct Unk63BCE4 {
     /* 0x1A */ u8 unk_1A; // slot 17 calls FUN_005e95d4 while it is set
     /* 0x1B */ char unk_1B[0x9];
     /* 0x24 */ Unk5E6C30* unk_24; // one per material
-    /* 0x28 */ char unk_28[0x14];
+    /* 0x28 */ char unk_28[0x8];
+    /* 0x30 */ Unk5E373CEntry* unk_30; // one per material, as Unk63BBB4's unk_34
+    /* 0x34 */ char unk_34[0x8];
     /* 0x3C */ s32 jointCount;
     /* 0x40 */ s8* jointShown; // jointCount flags
     /* 0x44 */ char unk_44[0x110];
     /* 0x154 */ Unk12593C* unk_154; // one per material
-    /* 0x158 */ char unk_158[0xC];
-    /* 0x164 */ u8 unk_164; // slot 11 clears it
+    /* 0x158 */ char unk_158[0x8];
+    /* 0x160 */ Unk1565E4* unk_160; // one per material
+    /* 0x164 */ u8 unk_164;         // slot 11 clears it
 };
 
 extern "C" {
 Unk63BCE4Mtx* FUN_00140960(Unk63BCE4Mtx* dest, const Unk63BCE4Mtx* src);     // 0x140960: *dest = *src, returns dest
+u32* FUN_001565e4(Unk1565E4* self, u32* cur);                                // 0x1565E4: returns the new cur
 void FUN_0016756c(void* model, bool arg1);                                   // 0x16756C
 void FUN_005e9c7c(struct Unk63BCE4* self, Unk63BBB4Shape* shape, s32 index); // 0x5E9C7C
 void FUN_005e6c30(Unk5E6C30* self, Unk63BBB4Resource* res);                  // 0x5E6C30

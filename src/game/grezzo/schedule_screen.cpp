@@ -29,3 +29,56 @@ extern "C" void ScheduleScreen_Draw(ScheduleScreen* self, UiScreenContext* conte
         LayoutDrawManager_Draw(LayoutDrawManager_Get(), self->promptLayout, 2, 1);
     }
 }
+
+static inline bool IsPlaying(PlayState* play) {
+    return play != NULL && play->unk_13D == 4;
+}
+
+// Slot 8. The title bar shows no day, and 6:00, while the clock is stopped.
+void ScheduleScreen_Update(ScheduleScreen* self, UiScreenContext* context) {
+    UiOwner* owner = context->owner;
+    f32 step = owner->step;
+
+    if (owner->gameState != NULL) {
+        u32 latched = self->latched;
+        u32 latch = self->latch;
+
+        self->latch = 0;
+        self->latchedNew = latch & ~latched;
+        self->latched = latch;
+        if (self->topBackground != NULL) {
+            UiLayout_Calc(self->topBackground, step);
+        }
+        if (self->touchBackground != NULL) {
+            UiLayout_Calc(self->touchBackground, step);
+        }
+        if (self->updateTop != NULL) {
+            (self->*self->updateTop)(context);
+        }
+        if (self->updateTouch != NULL) {
+            (self->*self->updateTouch)(context);
+        }
+        ScheduleScreen_UpdateCommon(self, context);
+
+        PlayState* play = owner->gameState;
+
+        if (IsPlaying(play)) {
+            if (self->titleBar != NULL) {
+                s32 day = gCommonData.save.day;
+                s32 time = gCommonData.save.time;
+
+                if (day <= 0 || Play_ClockStopped(play)) {
+                    day = 0;
+                    time = SCHEDULE_CLOCK_STOPPED_TIME;
+                }
+                UiTitleBar_SetDay((UiTitleBarLayout*)self->titleBar, day);
+                UiTitleBar_SetTime(self->titleBar, time);
+                UiLayout_Calc(self->titleBar, step);
+            }
+            Play_UiUpdated(play);
+        }
+    }
+    if (self->topOverlay2Hidden && self->overlayTimer != 0.0f) {
+        self->overlayTimer -= step;
+    }
+}

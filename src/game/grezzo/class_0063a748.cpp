@@ -32,7 +32,7 @@ void Unk63A748::DrawCursor() {
     LayoutDrawManager_Draw(LayoutDrawManager_Get(), unk_08, LAYOUT_DRAW_QUEUE_TOUCH_5, 1);
 }
 
-void Unk63A748::FUN_005be7ec(f32 step) {
+void Unk63A748::FUN_005be7ec(UiScreenContext* context, f32 step) {
     s32 frame;
 
     UiLayout_Calc(touchBackground, step);
@@ -58,4 +58,29 @@ void Unk63A748::FUN_005be7ec(f32 step) {
 void Unk63A748::vfunc_30(UiScreenContext* context) {
     LayoutManager::Get().Destroy(unk_08);
     unk_08 = NULL;
+}
+
+void Unk63A748::FUN_005be884(s16 value) {
+    if (this->value == value) {
+        return;
+    }
+    this->value = value;
+    if (value >= 1000) {
+        value = 999;
+    }
+
+    s16 hundreds = value / 100;
+    s16 tens = value % 100 / 10;
+
+    UiWidgetPlace_SetVisible(&digits[1]->root.place, value >= 10);
+    UiWidgetPlace_SetVisible(&digits[2]->root.place, value >= 100);
+    FUN_001b6b2c(digits[0], value % 10);
+    FUN_001b6b2c(digits[1], tens);
+    FUN_001b6b2c(digits[2], hundreds);
+
+    s32 color = FUN_0014fb38(this->value, CUR_CAPACITY(4));
+
+    FUN_001582d8(digits[0], color);
+    FUN_001582d8(digits[1], color);
+    FUN_001582d8(digits[2], color);
 }

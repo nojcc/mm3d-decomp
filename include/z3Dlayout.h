@@ -150,6 +150,44 @@ static inline void UiWidget_Hide(UiWidgetPlace* place) {
     }
 }
 
+// UiWidget_SetVisible's body (0x1E11AC), which Grezzo's layouts also inline.
+static inline void UiWidgetPlace_SetVisible(UiWidgetPlace* place, bool visible) {
+    u32 bit = visible ? UI_WIDGET_VISIBLE : 0;
+
+    if ((place->flags & UI_WIDGET_VISIBLE) != bit) {
+        place->flags &= ~UI_WIDGET_VISIBLE;
+        place->flags |= bit;
+        place->flags |= UI_WIDGET_VISIBLE_CHANGED;
+        place->activeFlags &= ~UI_WIDGET_VISIBLE_CHANGED;
+        if (visible) {
+            place->activeFlags |= UI_WIDGET_VISIBLE_CHANGED;
+        }
+    }
+}
+
+// Moves a widget, unless it is there: each axis' dirty bit, and in activeFlags whether it is the default, 0.
+static inline void UiWidgetPlace_SetTranslate(UiWidgetPlace* place, const Vec3f* translate) {
+    if ((place->translate.x != translate->x) || (place->translate.y != translate->y) ||
+        (place->translate.z != translate->z)) {
+        place->translate = *translate;
+        place->flags |= UI_WIDGET_TRANSLATE_X | UI_WIDGET_TRANSLATE_Y | UI_WIDGET_TRANSLATE_Z;
+        place->activeFlags &= ~(UI_WIDGET_TRANSLATE_X | UI_WIDGET_TRANSLATE_Y | UI_WIDGET_TRANSLATE_Z);
+        if (translate->x == 0.0f) {
+            place->activeFlags |= UI_WIDGET_TRANSLATE_X;
+        }
+        if (translate->y == 0.0f) {
+            place->activeFlags |= UI_WIDGET_TRANSLATE_Y;
+        }
+        if (translate->z == 0.0f) {
+            place->activeFlags |= UI_WIDGET_TRANSLATE_Z;
+        }
+    }
+}
+
+static inline void UiWidget_SetTranslate(UiWidget* widget, const Vec3f& translate) {
+    UiWidgetPlace_SetTranslate(&widget->place, &translate);
+}
+
 // The class at 0x63AB30; include/grezzo/class_0063ab30.h has it as the base of Grezzo's layout classes.
 typedef struct UiLayout {
 #ifdef __cplusplus
@@ -195,16 +233,24 @@ typedef struct PlayActionIcon {
 typedef struct ItemIcon {
     /* 0x000 */ UiLayout layout;
     /* 0x170 */ char unk_170[0x4];
-    /* 0x174 */ s32 frame; // ItemIcon_SetFrame's: a frame of the item sheet, or ITEM_ICON_NONE
-    /* 0x178 */ char unk_178[0x4];
+    /* 0x174 */ s32 frame;       // ItemIcon_SetFrame's: a frame of the item sheet, or ITEM_ICON_NONE
+    /* 0x178 */ s32 number;      // ItemIcon_SetCount's
     /* 0x17C */ UiWidget* count; // the count's two digits
-    /* 0x180 */ char unk_180[0x4];
+    /* 0x180 */ UiWidget* tens;  // the first of them, hidden below 10
     /* 0x184 */ UiAnimPlayer* framePlayer;
-} ItemIcon; // size = 0x188 (at least)
+    /* 0x188 */ UiAnimPlayer* tensPlayer; // each digit is its player's frame
+    /* 0x18C */ UiAnimPlayer* onesPlayer;
+    /* 0x190 */ UiAnimPlayer* colorPlayer; // its frame is ITEM_ICON_COUNT_* (FUN_006122e0)
+} ItemIcon;                                // size = 0x194 (at least)
 
 extern "C" {
 bool FUN_0060ad44(UiWidget* self, s32 arg1, f32 x, f32 y); // 0x60AD44: whether a point is in a widget's tree
 void ItemIcon_SetFrame(ItemIcon* self, s32 frame);         // 0x601B78
+void FUN_00601bf0(ItemIcon* self, bool show);              // 0x601BF0: shows or hides its count
+void ItemIcon_SetCount(ItemIcon* self, s32 count);         // 0x601FF4
+s32 ItemIcon_GetCount(ItemIcon* self);                     // no copy in the game (symbols/removed.csv)
+u32 FUN_006122f8(ItemIcon* self);                          // 0x6122F8: whether its count shows
+u8 FUN_006122e0(ItemIcon* self);                           // 0x6122E0: its count's color, ITEM_ICON_COUNT_*
 void ItemIcon_SetCountColor(ItemIcon* self, s32 color);    // 0x601B54: ITEM_ICON_COUNT_*
 void ItemScreen_CountColor(ItemIcon* self, u8 item);       // 0x5A1738
 #define ITEM_ICON_COUNT_NORMAL 0
@@ -248,7 +294,21 @@ typedef struct MainScreen {
     /* 0x38 */ struct UiLayout* unk_38; // queue 5
     /* 0x3C */ struct UiLayout* unk_3C; // queue 4
     /* 0x40 */ struct UiLayout* unk_40; // queue 4, with the minimap, on the way to the Map screen
-} MainScreen;                           // size = 0x44 (at least)
+    /* 0x44 */ char unk_44[0x38];
+    /* 0x7C */ ItemIcon* unk_7C;
+    /* 0x80 */ char unk_80[0x14];
+    /* 0x94 */ UiAnimPlayer* unk_94; // unk_38's; FUN_0059b644 plays "in_menu_top_anim" on it
+    /* 0x98 */ char unk_98[0x20];
+    /* 0xB8 */ UiAnimPlayer* unk_B8;
+    /* 0xBC */ char unk_BC[0x124];
+    /* 0x1E0 */ s16 unk_1E0; // FUN_0059b644 sets this and the next three to -1
+    /* 0x1E2 */ s16 unk_1E2;
+    /* 0x1E4 */ s16 unk_1E4;
+    /* 0x1E6 */ s8 unk_1E6;
+    /* 0x1E7 */ char unk_1E7[0x7];
+    /* 0x1EE */ u8 unk_1EE;
+    /* 0x1EF */ s8 unk_1EF;
+} MainScreen; // size = 0x1F0 (at least)
 
 // gUiCommonLayouts.
 #define UI_LAYOUT_TOUCH_PANEL 0 // Joker.Main.Play.TouchPanel: the main touch screen's HUD
@@ -444,6 +504,27 @@ class LayoutManager {
     virtual ~LayoutManager();               // [2] 0x169534
     UiLayout* Create(u32 id, u32 flags);    // 0x1694D0 (LayoutManager_Create)
     void Destroy(UiLayout* layout);         // 0x1694D8
+
+    // What the screens inline: an archive by its name, a layout's id by its name, and the archive's loading. Each keeps
+    // the manager in a register of its own at the call.
+    u16 LoadArchive(const char* name) {
+        return project.FUN_0015a724(name);
+    }
+    u16 FindId(const char* name) {
+        return project.FindId(name);
+    }
+    int IsLoaded(u16 id) {
+        return project.FUN_001988e8(id);
+    }
+    int Load(u16 id, s32 arg) {
+        return project.FUN_001512d4(id, arg);
+    }
+    void Free(u16 id) {
+        project.FUN_00161b6c(id);
+    }
+    UiLayout* CreateByName(const char* name) {
+        return Create(FindId(name), LAYOUT_CREATE_FLAGS);
+    }
 
     /* 0x04 */ LayoutProject project;
     /* 0x3C */ LayoutManagerUnk3C unk_3C;

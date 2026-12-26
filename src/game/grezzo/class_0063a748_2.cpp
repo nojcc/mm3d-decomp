@@ -4,6 +4,6 @@
 #include "grezzo/class_0063a748.h"
 
 int Unk63A748::vfunc_2C(UiScreenContext* context) {
-    FUN_005be7ec(1.0f / 30.0f);
+    FUN_005be7ec(context, 1.0f / 30.0f);
     return !unk_30->playing;
 }

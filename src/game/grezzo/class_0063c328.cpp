@@ -31,8 +31,8 @@ void Unk63C328::vfunc_1C(void* arg) {
         blinkAnims[i] = UiLayout_FindAnim(this, animNames[i]);
         buttonPlayers[i] = UiLayout_FindPlayer(this, playerNames[i]);
     }
-    quitWidget = UiLayout_FindWidget(this, "btn_quit_g");
-    musicWidget = UiLayout_FindWidget(this, "btn_music_g");
+    quitWidget = (UiWidget*)UiLayout_FindWidget(this, "btn_quit_g");
+    musicWidget = (UiWidget*)UiLayout_FindWidget(this, "btn_music_g");
     quitButton = FUN_001598a0(this, "btn_quit_l", 1);
     musicButton = FUN_001598a0(this, "btn_music_l", 1);
     widget = UiLayout_FindWidget(this, "e_message_pane");
@@ -41,7 +41,27 @@ void Unk63C328::vfunc_1C(void* arg) {
     switchFromAnim = UiLayout_FindAnim(this, "switch_screen_from_anim");
     switchToAnim = UiLayout_FindAnim(this, "switch_screen_to_anim");
     instrumentAnim = UiLayout_FindAnim(this, "switch_instrument_anim");
-    player = UiLayout_FindPlayer(this, "main");
+    player = (UiAnimPlayer*)UiLayout_FindPlayer(this, "main");
     instrumentPlayer = UiLayout_FindPlayer(this, "change_inst_image_player");
     UiAnimPlayer_SetAnim(instrumentPlayer, instrumentAnim);
+}
+
+extern "C" {
+
+// 0x5F52BC: whether inAnim or switchFromAnim is playing.
+bool FUN_005f52bc(Unk63C328* self) {
+    UiAnimPlayer* player = self->player;
+
+    return (player->anim == self->inAnim || player->anim == self->switchFromAnim) && player->playing;
+}
+
+// 0x5F532C: shows or hides the quit button.
+void FUN_005f532c(Unk63C328* self, bool visible) {
+    UiWidgetPlace_SetVisible(&self->quitWidget->place, visible);
+}
+
+// 0x5F55DC: shows or hides the music button.
+void FUN_005f55dc(Unk63C328* self, bool visible) {
+    UiWidgetPlace_SetVisible(&self->musicWidget->place, visible);
+}
 }

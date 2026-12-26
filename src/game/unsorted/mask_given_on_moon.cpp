@@ -6,8 +6,6 @@
  */
 #include "global.h"
 
-extern "C" u16 D_006568D8[];
-
 extern "C" bool FUN_005a13cc(s32 item) {
     if ((u32)(item - 24) < 24) {
         if (gCommonData.masksGivenOnMoon[D_006568D8[item - 24] >> 8] & (u8)D_006568D8[item - 24]) {

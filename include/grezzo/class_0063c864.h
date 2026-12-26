@@ -7,9 +7,8 @@
 #include "global.h"
 #include "grezzo/class_0063cf28.h"
 
-struct Unk63C864 {
-    virtual void vfunc_00(); // [0] 0x5FEEE0
-    virtual void vfunc_04(); // [1] 0
+struct Unk63C864 : Unk63CC14Obj {
+    virtual ~Unk63C864();    // [0] 0x5FEEE0, [1] 0
     virtual void vfunc_08(); // [2] 0
     virtual void vfunc_0C(); // [3] 0x61206C
     // [4] 0x612004: whether (x, y) is inside rect, grown by margin on each side; false while unk_024 is 0
@@ -40,8 +39,13 @@ struct Unk63C864 {
     virtual void vfunc_70(); // [28] 0x5FECEC
     virtual void vfunc_74(); // [29] 0x5FEC84
 
-    /* 0x004 */ char unk_004[0x20];
+    /* 0x00C */ char unk_00C[0x18];
     /* 0x024 */ void* unk_024;
 };
+
+extern "C" {
+void FUN_005fedf0(Unk63C864* self);                               // 0x5FEDF0: its constructor
+void FUN_005fdc60(Unk63C864* self, const void* data, void* heap); // 0x5FDC60: sets it up from its data
+}
 
 #endif

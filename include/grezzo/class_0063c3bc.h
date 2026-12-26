@@ -15,10 +15,16 @@ struct Unk63C3BC : Unk63C814 {
     virtual void vfunc_28(s32 index, s32 arg); // [10] 0x5F598C
 
     /* 0x170 */ void* slots[4];
-    /* 0x180 */ char unk_180[0xB8];
+    /* 0x180 */ char unk_180[0x4C];
+    /* 0x1CC */ struct Unk5F6B48* unk_1CC; // FUN_005f6b48 reads its byte at +8
+    /* 0x1D0 */ char unk_1D0[0x60];
+    /* 0x230 */ UiWidget* unk_230;
+    /* 0x234 */ char unk_234[0x4];
     /* 0x238 */ void* layout;
     /* 0x23C */ void* widget;
-    /* 0x240 */ char unk_240[0x20];
+    /* 0x240 */ char unk_240[0x8];
+    /* 0x248 */ UiWidget* unk_248;
+    /* 0x24C */ char unk_24C[0x14];
     /* 0x260 */ u8 unk_260;
 };
 

@@ -7,8 +7,13 @@
  * shifted as unsigned. Scene_SetExitFade sets the transition type only while PlayState.unk_CCAA is 0, and clears
  * unk_C535 with it (MM3D's); its Entrance_GetTransitionFlags is FUN_0018e58c. */
 #include "global.h"
+#include "grezzo/class_00639d78.h"
+#include "sdk/result.h"
 
 extern "C" {
+
+extern const char D_006927E4[][52]; // 0x006927E4: the objects' files, by id
+void FUN_001d4614(ZARInfo* zarInfo, s32 objectId, void* data, u32 size, s32 arg4); // 0x1D4614
 
 s32 Object_GetSlot(ObjectContext* objectCtx, s16 objectId) {
     s32 i;
@@ -37,5 +42,44 @@ void Scene_SetExitFade(PlayState* play) {
         play->transitionType = FUN_0018e58c(play->nextEntrance) & 0x7F;
         play->unk_C535 = 0;
     }
+}
+
+// 0x1758A4: MM3D's Object_UpdateEntries. Asks for the file of each object whose id is negative, sets the object up once
+// the file is read, and returns whether nothing is left to load.
+bool FUN_001758a4(ObjectContext* objectCtx) {
+    s32 i = 0;
+    ObjectEntry* entry = objectCtx->slots;
+    bool done = true;
+
+    for (; i < objectCtx->numEntries; i++) {
+        if (entry->id < 0) {
+            s32 id = -entry->id;
+            const char* path = D_006927E4[id];
+
+            if (entry->request == NULL) {
+                entry->segment = NULL;
+                entry->size = 0;
+                entry->request = FUN_0020a9dc(path);
+                entry->request->SetUnk0C(id | 0x40000000);
+                FUN_001f1990(&D_006F8180, entry->request);
+                done = false;
+            } else if (!FUN_001cdb04(entry->request)) {
+                done = false;
+            } else {
+                s16 loaded = id;
+
+                entry->id = loaded;
+                if (!SdkResult_IsFailure(entry->request->GetResult())) {
+                    entry->segment = entry->request->GetData();
+                    entry->size = entry->request->GetSize();
+                    FUN_001d4614(&entry->zarInfo, loaded, entry->segment, entry->size, 0);
+                }
+                FUN_001de154(entry->request);
+                entry->request = NULL;
+            }
+        }
+        entry++;
+    }
+    return done;
 }
 }

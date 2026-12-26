@@ -48,3 +48,27 @@ Unk63C3BC::Unk63C3BC() {
 Unk63C3BC::~Unk63C3BC() {
     vfunc_0C();
 }
+
+// What unk_1CC points to: a player's `playing` is at +8 too, but it is read unsigned.
+struct Unk5F6B48 {
+    /* 0x0 */ char unk_0[0x8];
+    /* 0x8 */ s8 unk_8;
+};
+
+extern "C" {
+
+// 0x5F58E0
+void FUN_005f58e0(Unk63C3BC* self, bool visible) {
+    UiWidgetPlace_SetVisible(&self->unk_248->place, visible);
+}
+
+// 0x5F61E8
+void FUN_005f61e8(Unk63C3BC* self, bool visible) {
+    UiWidgetPlace_SetVisible(&self->unk_230->place, visible);
+}
+
+// 0x5F6B48
+s32 FUN_005f6b48(Unk63C3BC* self) {
+    return self->unk_1CC->unk_8;
+}
+}

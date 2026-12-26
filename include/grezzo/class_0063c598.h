@@ -14,7 +14,7 @@ struct Unk63C598 : Unk63C814 {
 
     /* 0x170 */ u8 ready; // set by vfunc_1C, cleared by vfunc_08
     /* 0x174 */ void* players[7];
-    /* 0x190 */ void* iconComp;
+    /* 0x190 */ UiWidget* iconComp;
     /* 0x194 */ void* tenHour;
     /* 0x198 */ void* inOutPlayer;
     /* 0x19C */ void* inOutAnims[2];

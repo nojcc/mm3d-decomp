@@ -51,6 +51,8 @@ void FUN_005a1674(Unk63A0DC* self, Vec3f* pos); // 0x5A1674: places the first cu
 void FUN_005a1a54(Unk63A0DC* self, Vec3f* pos); // 0x5A1A54: places the second
 // 0x5A1414: moves the cursor to a cell, telling slots 20 and 21 when notify is set
 void FUN_005a1414(Unk63A0DC* self, UiScreenContext* context, s8 column, s8 row, s32 notify);
+// 0x5A1910: the same for the second cursor and unk_1A, placing it only when place is set
+void FUN_005a1910(Unk63A0DC* self, UiScreenContext* context, s8 column, s8 row, s32 notify, s32 place);
 }
 
 // The Items and Masks screens past ItemScreen's fields: each cell's place, by row and column (the item buttons'

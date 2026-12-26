@@ -26,17 +26,14 @@ void FUN_00111104(void) {
 }
 #endif
 
-#ifdef NON_MATCHING
-// The game keeps the names in r6 and gUiCommonLayouts in r7; b82 swaps them.
 void FUN_0012c744(void) {
     LayoutManager& layoutMgr = LayoutManager::Get();
     s32 i;
 
     for (i = 0; i < 48; i++) {
-        gUiCommonLayouts[i] = layoutMgr.Create(layoutMgr.project.FindId(D_006567F0[i]), LAYOUT_CREATE_FLAGS);
+        gUiCommonLayouts[i] = layoutMgr.CreateByName(D_006567F0[i]);
     }
 }
-#endif
 
 void FUN_0012c7dc(void) {
     LayoutManager& layoutMgr = LayoutManager::Get();

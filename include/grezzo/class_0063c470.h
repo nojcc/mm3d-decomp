@@ -17,8 +17,8 @@ struct Unk63C470 : Unk63C814 {
     /* 0x170 */ void* songs[14]; // the layouts songWidgets stand for
     /* 0x1A8 */ void* quitButton;
     /* 0x1AC */ void* instrumentButton;
-    /* 0x1B0 */ void* songWidgets[14];
-    /* 0x1E8 */ void* songPositions[14];
+    /* 0x1B0 */ UiWidget* songWidgets[14];
+    /* 0x1E8 */ UiWidget* songPositions[14];
     /* 0x220 */ void* widget;
     /* 0x224 */ void* player;
     /* 0x228 */ void* switchPlayer;
@@ -28,5 +28,10 @@ struct Unk63C470 : Unk63C814 {
     /* 0x238 */ void* pressedAnim;
     /* 0x23C */ void* imageAnim;
 };
+
+extern "C" {
+Vec3f* FUN_005f7dc8(Unk63C470* self, u8 song); // 0x5F7DC8: where the cursor goes for a song
+bool FUN_005f7e84(Unk63C470* self, u8 song);   // 0x5F7E84: whether a song's widget is not clear
+}
 
 #endif

@@ -124,7 +124,7 @@ void FUN_005f2320(Unk5F1378* self, s32 animate) {
     self->unk_2DF = false;
 }
 
-void FUN_005f23fc(Unk5F1378* self, s32 visible) {
+void FUN_005f23fc(Unk5F1378* self, bool visible) {
     UiWidget_SetVisible(&((UiWidget*)UiLayout_FindWidget(self, "item_set_base01"))->place, visible);
     if (visible) {
         self->unk_2C2 = 6;

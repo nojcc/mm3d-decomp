@@ -29,6 +29,9 @@ struct Unk63BBB4Resource {
     /* 0x4E4 */ Unk610AB0* unk_4E4;
     /* 0x4E8 */ char unk_4E8[0xD];
     /* 0x4F5 */ u8 useCount;
+    /* 0x4F6 */ s8 unk_4F6; // for each shape's unk_135 while unk_06 is set
+    /* 0x4F7 */ char unk_4F7[0x79];
+    /* 0x570 */ u16 unk_570; // for D_006A3A1E while a shape is drawn, unless 0
 
     // One instruction each, so armlink's --inline put the instruction at every call and --remove dropped them.
     s8 GetUnk05(); // vfunc_58's test
@@ -46,14 +49,49 @@ struct Unk63BBB4ShapeData {
     /* 0x008 */ char unk_008[0x4];
     /* 0x00C */ u16 type;
     /* 0x00E */ s16 count;
-    /* 0x010 */ char unk_010[0x121];
+    /* 0x010 */ char unk_010[0x120];
+    /* 0x130 */ s8 unk_130;
     /* 0x131 */ u8 unk_131; // out of 255
     /* 0x132 */ u16 unk_132;
+    /* 0x134 */ s8 unk_134;
+    /* 0x135 */ s8 unk_135;
+    /* 0x136 */ u16 unk_136;
 };
 
 struct Unk63BBB4Shape {
     /* 0x00 */ Unk63BBB4ShapeData* data;
 };
+
+// What a model keeps for each shape's index, two objects in a row. FUN_00167970 reads the first as an Unk167970
+// (include/grezzo/class_0063be00.h). The accessors are one instruction each, so armlink's --inline put the instruction,
+// or a NOP, at every call (symbols/removed.csv).
+struct Unk5E373CState {
+    s8 GetUnk04() const;
+    void SetUnk04(s8 value);
+
+    /* 0x0 */ s32 unk_0;
+    /* 0x4 */ s8 unk_4;
+    /* 0x5 */ char unk_5[0xB];
+}; // size = 0x10
+
+struct Unk610810 {
+    virtual void vfunc_00();
+    virtual void vfunc_04();
+    virtual void* vfunc_08();
+
+    s8 GetUnk04() const;
+
+    /* 0x4 */ s8 unk_4;
+    /* 0x5 */ char unk_5[0x7];
+}; // size = 0xC
+
+struct Unk5E373CEntry {
+    Unk5E373CState* GetState();
+    Unk610810* GetUnk10();
+
+    /* 0x00 */ Unk5E373CState state;
+    /* 0x10 */ Unk610810 unk_10;
+}; // size = 0x1C
 
 struct Unk63BCE4Owner; // include/grezzo/class_0063bce4.h
 
@@ -83,7 +121,7 @@ struct Unk63BBB4 {
     virtual void vfunc_5C();                                 // [23] 0x5E495C
     virtual void vfunc_60();                                 // [24] 0x5E4D5C
     virtual void vfunc_64(Unk63BBB4Shape* shape); // [25] 0x5E4EB0: sets flags bits 2 and 3 from the shape's type
-    virtual void vfunc_68();                      // [26] 0x5E373C
+    virtual void vfunc_68(Unk63BBB4Shape* shape, s32 index); // [26] 0x5E373C
 
     /* 0x04 */ Unk63BCE4Owner* unk_04;
     /* 0x08 */ void* unk_08;
@@ -92,7 +130,9 @@ struct Unk63BBB4 {
     /* 0x14 */ void* unk_14; // what vfunc_58 hands res->unk_68
     /* 0x18 */ char unk_18[0x1];
     /* 0x19 */ u8 unk_19;
-    /* 0x1A */ char unk_1A[0x26];
+    /* 0x1A */ char unk_1A[0x1A];
+    /* 0x34 */ Unk5E373CEntry* unk_34; // by vfunc_68's index
+    /* 0x38 */ char unk_38[0x8];
     /* 0x40 */ s32 jointCount;
     /* 0x44 */ s8* jointShown; // jointCount flags
     /* 0x48 */ char unk_48[0xF8];
@@ -102,10 +142,13 @@ struct Unk63BBB4 {
 };
 
 extern "C" {
-void FUN_005e6948(void* model, void* arg); // 0x5E6948
-void FUN_005e6600(void* model);            // 0x5E6600
-void FUN_00157328(void* model, u32 flags); // 0x157328
-f32 FUN_00610ab0(Unk610AB0* self);         // 0x610AB0
+void FUN_005e6948(void* model, void* arg);       // 0x5E6948
+void FUN_005e6600(void* model);                  // 0x5E6600
+void FUN_00157328(void* model, u32 flags);       // 0x157328
+f32 FUN_00610ab0(Unk610AB0* self);               // 0x610AB0
+void FUN_005e6638(void* model, u16 value);       // 0x5E6638: sets D_006A3A1E
+Unk610810* FUN_00610810(Unk63BBB4Resource* res); // 0x610810
+void FUN_005ec9ec(void* model, Unk610810* arg1); // 0x5EC9EC
 }
 
 #endif

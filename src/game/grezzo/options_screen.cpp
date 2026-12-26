@@ -6,19 +6,42 @@
 #include "grezzo/class_0063a708.h"
 #include "z3Dmessage.h"
 
-#ifdef NON_MATCHING
-// The game zeroes the fields through r1 and loads the project's address before the store of -1; armcc uses r0.
 void FUN_005a1ef0(OptionsScreen* self) {
     LayoutManager& layoutMgr = LayoutManager::Get();
 
     self->unk_1AC = 0;
     self->unk_1B0 = 0.0f;
-    self->unk_1B8 = 0;
+    self->unk_1B8 = NULL;
     self->unk_1AD = 0;
     self->unk_1B4 = -1;
-    self->archiveId = layoutMgr.project.FUN_0015a724("Joker.Main.Play.Option.gar");
+    self->archiveId = layoutMgr.LoadArchive("Joker.Main.Play.Option.gar");
 }
-#endif
+
+void FUN_005a3488(OptionsScreen* self) {
+    LayoutManager& layoutMgr = LayoutManager::Get();
+
+    D_00656010 = NULL;
+    if (self->unk_1B8 != NULL) {
+        Unk63C114::Get().Remove(self->unk_1B8);
+        self->unk_1B8->vfunc_00();
+        FUN_001dace8(D_0072F7F0, self->unk_1B8);
+        self->unk_1B8 = NULL;
+    }
+    ((Unk63CD68*)self->unk_120)->FUN_00602ea8();
+    if (self->topBackground != NULL) {
+        layoutMgr.Destroy(self->topBackground);
+        self->topBackground = NULL;
+    }
+    if (self->cursor != NULL) {
+        layoutMgr.Destroy(self->cursor);
+        self->cursor = NULL;
+    }
+    if (self->list != NULL) {
+        layoutMgr.Destroy(self->list);
+        self->list = NULL;
+    }
+    layoutMgr.project.FUN_00161b6c(self->archiveId);
+}
 
 s32 FUN_005a3e68(OptionsScreen* self, UiScreenContext* context) {
     return LayoutManager::Get().project.FUN_001988e8(self->archiveId);
@@ -28,16 +51,13 @@ void FUN_005a4464(OptionsScreen* self, UiScreenContext* context) {
     D_00656010 = 0;
 }
 
-#ifdef NON_MATCHING
-// Register swap: the game keeps self in r5 and the manager in r4, armcc the other way round.
 void FUN_005a43dc(OptionsScreen* self) {
     LayoutManager& layoutMgr = LayoutManager::Get();
 
-    if (!layoutMgr.project.FUN_001988e8(self->archiveId)) {
-        layoutMgr.project.FUN_001512d4(self->archiveId, 1);
+    if (!layoutMgr.IsLoaded(self->archiveId)) {
+        layoutMgr.Load(self->archiveId, 1);
     }
 }
-#endif
 
 // Slot 9: dims the top screen in play, or shows the message window there while it is up.
 void OptionsScreen_Draw(OptionsScreen* self, UiScreenContext* context) {

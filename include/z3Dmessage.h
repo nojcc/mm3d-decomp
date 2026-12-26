@@ -230,7 +230,8 @@ typedef struct MessageWindow {
     /* 0x3FC */ char unk_3FC[0x8];
     /* 0x404 */ s32 unk_404; // the page shown (FUN_001c4e2c)
     /* 0x408 */ s32 unk_408; // the count of pages
-    /* 0x40C */ char unk_40C[0x20];
+    /* 0x40C */ char unk_40C[0x1C];
+    /* 0x428 */ s32 unk_428;     // FUN_006069f4 sets it to 255
     /* 0x42C */ s32 msgMode;     // FUN_001ccdc4 stores it unless it is MSGMODE_TEXT_CLOSING
     /* 0x430 */ s32 choiceIndex; // mm's msgCtx.choiceIndex; MessageWindow_SetText stores a word
     /* 0x434 */ char unk_434[0x7];

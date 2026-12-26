@@ -56,8 +56,10 @@ void FUN_005f3fb4(UiLayout* layout, u16 time,
 void FUN_005f4370(UiLayout* layout); // 0x5F4370
 void FUN_005f43d8(UiLayout* layout); // 0x5F43D8
 u16 FUN_005f4424(UiLayout* layout);  // 0x5F4424
-void UiWidget_SetVisible(UiWidgetPlace* place, s32 visible); // 0x1E11AC
-void FUN_005f4ca0(UiLayout* layout, s32 hour, s32 minute);   // 0x5F4CA0: sets the time shown
+void UiWidget_SetVisible(UiWidgetPlace* place, bool visible); // 0x1E11AC
+void FUN_005f4ca0(UiLayout* layout, s32 hour, s32 minute);    // 0x5F4CA0: sets the time shown
+void UiTitleBar_SetDay(UiTitleBarLayout* self, s32 day);      // 0x192974
+void UiTitleBar_SetTime(void* self, u16 time);                // 0x125D54
 }
 
 #endif

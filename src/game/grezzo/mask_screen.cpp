@@ -78,16 +78,15 @@ s32 FUN_0059f410(ItemScreen* self, UiLayout* layout, s32* column, s32* row) {
     return false;
 }
 
-#ifdef NON_MATCHING
-// 7 words off: the game loads the grid byte before the slot's function pointer, as a C++ virtual call evaluates its
-// argument first; through ItemScreen's C vtable armcc loads the pointer first.
 s32 FUN_0059f6d0(ItemScreen* self, s32 item, s32* column, s32* row) {
     s32 r;
     s32 c;
 
     for (r = 0; r < 4; r++) {
         for (c = 0; c < 6; c++) {
-            if (self->vtable->getSlotItem(self, gCommonData.save.maskGrid[r][c]) == item) {
+            s32 slot = gCommonData.save.maskGrid[r][c];
+
+            if (self->vtable->getSlotItem(self, slot) == item) {
                 *column = c;
                 *row = r;
                 return true;
@@ -96,7 +95,6 @@ s32 FUN_0059f6d0(ItemScreen* self, s32 item, s32* column, s32* row) {
     }
     return false;
 }
-#endif
 
 void FUN_0059ff7c(ItemScreen* self, UiScreenContext* context) {
     FUN_005c2858(self, context);
@@ -182,5 +180,39 @@ void MaskScreen_Draw(ItemScreen* self, UiScreenContext* context) {
                 LayoutDrawManager_Draw(LayoutDrawManager_Get(), cell, 5, order);
             }
         }
+    }
+}
+
+// Whether the mask in a slot (from 0) has not been given away on the moon.
+static inline bool HasMask(s32 slot) {
+    u16 given = D_006568D8[slot];
+
+    return (gCommonData.masksGivenOnMoon[given >> 8] & given) == 0;
+}
+
+// Puts each item button's icon at its mask's cell, for the masks.
+void FUN_0059f49c(ItemScreen* self) {
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        s32 c = 0;
+        s32 r = 0;
+        bool found = false;
+        s32 item = GET_CUR_FORM_BTN_ITEM(i + 1);
+
+        if (item >= ITEM_MASK_DEKU && item <= ITEM_MASK_DEKU + 23) {
+            s32 slot = (u8)(GET_CUR_FORM_BTN_SLOT(i + 1) - 24);
+
+            for (r = 0; r < 4; r++) {
+                for (c = 0; c < 6; c++) {
+                    if (gCommonData.save.maskGrid[r][c] == slot) {
+                        found = HasMask(slot);
+                        goto end;
+                    }
+                }
+            }
+        }
+    end:
+        FUN_005c1ea4(self, i, found, &((MasksScreen*)self)->cellPos[r][c]);
     }
 }

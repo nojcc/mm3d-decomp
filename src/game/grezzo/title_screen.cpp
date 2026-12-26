@@ -29,16 +29,13 @@ void FUN_005a835c(TitleScreen* self) {
     LayoutDrawManager_Draw(LayoutDrawManager_Get(), self->pressStart, LAYOUT_DRAW_QUEUE_TOUCH_5, 0);
 }
 
-#ifdef NON_MATCHING
-// Register swap: the game keeps self in r5 and the manager in r4, armcc the other way round.
 void FUN_005a8610(TitleScreen* self) {
     LayoutManager& layoutMgr = LayoutManager::Get();
 
-    if (!layoutMgr.project.FUN_001988e8(self->archiveId)) {
-        layoutMgr.project.FUN_001512d4(self->archiveId, 0);
+    if (!layoutMgr.IsLoaded(self->archiveId)) {
+        layoutMgr.Load(self->archiveId, 0);
     }
 }
-#endif
 
 // Slot 7: makes the layout, finds its three animations by name and starts its player.
 void FUN_005a8400(TitleScreen* self) {

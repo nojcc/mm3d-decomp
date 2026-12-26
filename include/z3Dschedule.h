@@ -81,8 +81,8 @@ typedef struct ScheduleScreen {
     /* 0x63C */ char unk_63C[0x74];
     /* 0x6B0 */ struct UiLayout* touchOverlay; // queue 5
     /* 0x6B4 */ char unk_6B4[0xDC];
-    /* 0x790 */ void* updateTop[2]; // pointers to member functions, as drawTop: the update runs them
-    /* 0x798 */ void* updateTouch[2];
+    /* 0x790 */ ScheduleScreenDrawFunc updateTop; // the update runs them
+    /* 0x798 */ ScheduleScreenDrawFunc updateTouch;
     /* 0x7A0 */ ScheduleScreenDrawFunc drawTop;
     /* 0x7A8 */ ScheduleScreenDrawFunc drawTouch;
 } ScheduleScreen; // size = 0x7B0 (at least)

@@ -421,7 +421,7 @@ An `ItemIconButton` holds its `ItemIcon` at `ITEM_ICON_BUTTON_ICON`. `ItemIcon_S
 (0x601B78: icon, frame; 0xFF hides it) shows a frame of the item sheet through the icon's frame
 player (+0x184), and `ItemIcon_FrameOf` (0x601F74) reads an item's frame from `sItemIconFrames`.
 `ItemIcon_SetCount` (0x601FF4) sets the count's two digits, which show as two empty boxes until
-it is set (probe1), `ItemIcon_ShowCount` (0x601BF0) shows or hides them, and `ItemIcon_SetCountColor` (0x601B54) colours them 0 normal, 1 full or 2 empty.
+it is set (probe1), `FUN_00601bf0` shows or hides them, and `ItemIcon_SetCountColor` (0x601B54) colours them 0 normal, 1 full or 2 empty.
 `ItemScreen_CountColor` (0x5A1738) picks the colour from the item's ammo and its upgrade's
 capacity. `ItemScreen_FillSlots` (0x59EE68) sets each of the item screen's slots this way: a
 cell's inventory slot from `itemGrid`, its item from `Inventory_GetSlotItem`; an empty slot shows

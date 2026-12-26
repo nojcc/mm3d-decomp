@@ -12762,3 +12762,91 @@ run,address,name,outcome,words_off,reason
 37,00340b3c,ObjLightblock_PlayCutscene,near_miss,2,"retry (one consistent use of thisx): 0 off with the actor taken as thisx, passed whole to CutsceneManager_StartWithPlayerCs, while the fields go through self, but mm's function takes the ObjLightblock itself and has no thisx, so that form is not used; mm's body stays 2 off"
 37,003f1060,FUN_003f1060,near_miss,2,retry (one consistent use of thisx): with thisx passed whole and every field read through self it is 9 off: the params are loaded and masked in another order; mm's mix stays 2 off
 37,0058f158,FUN_0058f158,near_miss,39,"retry (one consistent use of thisx): with the actor as thisx and every field through self it is 39 off: the game reloads unk_168, unk_160 and pathPoints after the speed store where armcc keeps them"
+38,001e11ac,UiWidget_SetVisible,match,0,"retry (UiWidget_SetVisible's own form): shows or hides a widget and marks the change: the flag's bit is read into a local before the test, and each flag has a statement of its own"
+38,00601bf0,FUN_00601bf0,match,0,retry (UiWidget_SetVisible's own form): shows or hides an item icon's count
+38,005f532c,FUN_005f532c,match,0,retry (UiWidget_SetVisible's own form): shows or hides the layout's quit button
+38,005f55dc,FUN_005f55dc,match,0,retry (UiWidget_SetVisible's own form): shows or hides the layout's music button
+38,005f58e0,FUN_005f58e0,match,0,retry (UiWidget_SetVisible's own form): shows or hides the widget at +0x248
+38,005f61e8,FUN_005f61e8,match,0,retry (UiWidget_SetVisible's own form): shows or hides the widget at +0x230
+38,005f8958,FUN_005f8958,match,0,retry (UiWidget_SetVisible's own form): shows or hides the layout's iconComp
+38,00158448,FUN_00158448,match,0,retry (UiWidget_SetVisible's own form): shows the widgets for the previous and the next page while there is one
+38,00601ff4,ItemIcon_SetCount,match,0,"retry (UiWidget_SetVisible's own form): sets an item icon's two digits, hiding the first below 10"
+38,005ff5e4,FUN_005ff5e4,match,0,"retry (UiWidget_SetVisible's own form): shows the prompts' cursor while there are two or more buttons, and plays its animation"
+38,005be884,FUN_005be884,match,0,shows a value of up to three digits in their color
+38,005f6b48,FUN_005f6b48,match,0,returns the byte at +8 of the object at +0x1CC
+38,0060f82c,FUN_0060f82c,match,0,"a vector at a frame: three animation tracks, plus three more or a random offset"
+38,001b6b40,FUN_001b6b40,match,0,gives a layout's left and right picture panes their textures
+38,005f86ec,FUN_005f86ec,match,0,gives the layout's left and right picture panes their textures
+38,0016ac60,FUN_0016ac60,match,0,"one of six byte colors as floats, or black past the last"
+38,005f52bc,FUN_005f52bc,match,0,whether inAnim or switchFromAnim is playing
+38,00603438,FUN_00603438,match,0,sets a picture up from its data with a texture and one color
+38,00603574,FUN_00603574,match,0,sets a picture up from its data with a texture and four colors
+38,005f94ac,FUN_005f94ac,match,0,calls slot 5 of twelve buttons and three more parts and ands the results
+38,0059e3a4,FUN_0059e3a4,match,0,puts each item button's icon at its item's cell
+38,0059f49c,FUN_0059f49c,match,0,"puts each item button's icon at its mask's cell, unless the mask was given away on the moon"
+38,001758a4,FUN_001758a4,match,0,asks for the file of each object that is loading and sets it up once it is read; mm's Object_UpdateEntries in shape
+38,005a80a0,FUN_005a80a0,match,0,"moves the song list's cursor, and shows the song's message and notes"
+38,006018b4,Unk63CC14_vfunc_04,match,0,"builds a point, circle, rectangle, text or picture element in the memory it is given"
+38,005a3488,FUN_005a3488,match,0,"OptionsScreen's slot 12: frees its list item, layouts and archive"
+38,005b6590,FUN_005b6590,match,0,FileSelectScreen's slot 2: finds its archive and its layouts by name
+38,005ba370,FUN_005ba370,match,0,"FileSelectScreen's slot 12: frees its layouts, and its archive unless the options are next"
+38,005ff6ac,UiDialogLayout_vfunc_1C,match,0,"UiDialogLayout's slot 7: finds its buttons, players and animations by name"
+38,005bf800,Unk63A748_Update,match,0,"slot 8: counts the buttons' counts and the value down, and steps the layouts"
+38,0059b644,FUN_0059b644,match,0,the main screen's slot 7: resets its HUD values and steps it once
+38,005b48cc,ScheduleScreen_Update,match,0,"ScheduleScreen's slot 8: latches the buttons, runs the two update functions and sets the title bar's day and time"
+38,005ea250,Unk63BCE4_vfunc_5C,match,0,"Unk63BCE4's slot 23: one shape's state, written as a block of commands"
+38,005e373c,Unk63BBB4_vfunc_68,match,0,"Unk63BBB4's slot 26: one shape's state, sent register by register"
+38,005a1910,FUN_005a1910,match,0,"moves a screen's second cursor to a cell, unless it is there"
+38,00603958,FUN_00603958,match,0,copies an outlined text to its four edges and places them
+38,005f10f8,FUN_005f10f8,match,0,"shows a message in the outlined text at +0x1E4, and returns whether it did"
+38,001587fc,FUN_001587fc,match,0,shows a message in the outlined text at +0x14
+38,005a1ef0,FUN_005a1ef0,match,0,retry (the manager's inline methods): OptionsScreen's slot 2
+38,005a43dc,FUN_005a43dc,match,0,retry (the manager's inline methods): OptionsScreen's slot 4
+38,005a8610,FUN_005a8610,match,0,retry (the manager's inline methods): TitleScreen's slot 4
+38,005bbd38,FUN_005bbd38,match,0,retry (the manager's inline methods): FileSelectScreen's slot 4
+38,0012c744,FUN_0012c744,match,0,retry (the manager's inline methods): creates the 48 common layouts by name
+38,0059e4d4,FUN_0059e4d4,match,0,retry (slot read into a named local): finds an item's cell on the Items screen
+38,0059f6d0,FUN_0059f6d0,match,0,retry (slot read into a named local): finds a mask's cell on the Masks screen
+38,00602428,Unk63CCAC_vfunc_18,near_miss,5,"retry (UiWidget_SetVisible's own form): with the setter's own form 5 words are left: the language and the loop's index are in each other's registers; over 25 forms, not placed"
+38,001c4ba8,FUN_001c4ba8,near_miss,19,"retry (UiWidget_SetVisible's own form): with the setter's own form 19 words are left, in the registers of the inlined setter; over 20 forms, not placed"
+38,005be6fc,FUN_005be6fc,near_miss,10,"retry (UiWidget_SetVisible's own form): with the setter's own form 10 words are left, in the registers of the inlined setter; 13 forms, not placed"
+38,00600008,FUN_00600008,near_miss,26,"shows or hides two widgets found by index: other registers from the first line on; 12 forms, not placed"
+38,005c1ea4,FUN_005c1ea4,near_miss,16,"retry (UiWidget_SetVisible's own form): with the setter's own form 16 words are left, in its registers; 7 forms, not placed"
+38,005ad060,FUN_005ad060,near_miss,21,"resets the schedule screen's list: the game copies two pairs of floats with LDRD from one base; 13 forms, not placed"
+38,005bd2b4,FUN_005bd2b4,near_miss,17,"uses the item in the cursor's cell and plays the button's animation: two registers are swapped; 14 forms, not placed"
+38,005b3dac,FUN_005b3dac,near_miss,30,"builds the schedule's lists of steps: other registers from the first loop on; 6 forms, not placed"
+38,005c1cc8,FUN_005c1cc8,near_miss,54,"moves the held item with the stylus and marks the cell under it: the stack frame is smaller in the game; 4 forms, not placed"
+38,00600214,FUN_00600214,near_miss,45,"finds a layout's widgets, player and animation by name: the game moves each result to r1 before it computes the slot's address; 5 forms, not placed"
+38,005e56b8,FUN_005e56b8,near_miss,47,"updates a timer from the system tick and calls its callback: the 64-bit multiply is laid out differently; 3 forms, not placed"
+38,005a7704,FUN_005a7704,near_miss,5,"retry (the manager's inline methods): with the archive freed through the manager's method, only gCommonData's address and the player's form are loaded in the other order; 3 forms"
+38,00168898,FUN_00168898,near_miss,8,retry (the manager's inline methods): with the archive freed through the manager's method the guard's address and 0xFFFF are still in each other's registers; 3 forms
+38,001687b4,FUN_001687b4,near_miss,8,retry (the manager's inline methods): with the archive freed through the manager's method the guard's address and 0xFFFF are still in each other's registers; 3 forms
+38,005c1ff8,FUN_005c1ff8,near_miss,50,"eases the two held cells to their places: the game copies the place as x and a pair (VLDM); 3 forms, not placed"
+38,005a0fc8,FUN_005a0fc8,near_miss,8,"moves the first cursor's row, wrapping: the parameters are saved in another order; 9 forms, not placed"
+38,00611c90,FUN_00611c90,near_miss,4,"finds layouts by name: a name goes to its register before it is spilled; 10 forms, not placed"
+38,0021a1e4,FUN_0021a1e4,near_miss,16,"makes four copies of a color, white if there is none, and passes them on: its float arguments are loaded in another order; 6 forms, not placed"
+38,005e856c,FUN_005e856c,near_miss,49,"places each part and orders them by depth: the matrix's zeros come from a core register in the game; 14 forms, not placed"
+38,005e44bc,FUN_005e44bc,near_miss,48,"copies five colors for each material, and their bytes: the loops' counters are kept differently; 6 forms, not placed"
+38,005e398c,FUN_005e398c,near_miss,9,"sets a shape's matrices: three registers are rotated; 18 forms, not placed"
+38,005e429c,FUN_005e429c,near_miss,28,"sets seven flags of a material: 0 and 1 are in each other's registers; 21 forms, not placed"
+38,005f8ff0,FUN_005f8ff0,near_miss,31,"the song list's button input: the tests of the directions are laid out differently; 6 forms, not placed"
+38,006034d0,FUN_006034d0,near_miss,14,"sets a picture up from its data with one color: the game sets the constants up before the first copy; 12 forms, not placed"
+38,0060360c,FUN_0060360c,near_miss,14,"sets a picture up from its data with four colors: the game sets the constants up before the first copy; 12 forms, not placed"
+38,005f6e84,FUN_005f6e84,near_miss,7,"adds a button to a list: two floats are loaded in the other order in the inlined place setter, and 0 comes from a register; over 20 forms, not placed"
+38,0059ee68,ItemScreen_FillSlots,near_miss,4,"fills the Items screen's cells: the place's address is in another register; over 20 forms, not placed"
+38,005a008c,FUN_005a008c,near_miss,18,"fills the Masks screen's cells: the cell and the place are in each other's registers; over 20 forms, not placed"
+38,005f6c9c,FUN_005f6c9c,near_miss,23,"moves a button list's cursor to a button: other registers; over 20 forms, not placed"
+38,005a1f9c,FUN_005a1f9c,near_miss,88,"retry (the setters' own forms): switches the options screen's tab: armcc unrolls the loop over the seven rows, the game doesn't; 9 forms, not placed"
+38,00603a48,Unk63CEF8_vfunc_1C,near_miss,3,retry (0x603958 is its second loop as a method): only the first loop's store is left: the game moves the found widget to r1 before it computes the slot's address; not placed
+38,005f76f8,FUN_005f76f8,near_miss,3,"finds its widgets, players and animations by name: in the animations' loop the game moves the result to r1 before it computes the slot's address; 19 forms, not placed"
+38,005e6198,FUN_005e6198,near_miss,4,"sends a model's changed state: the operands of one address are in each other's registers; 7 forms, not placed"
+38,00408d18,FUN_00408d18,near_miss,5,"actor 0x173's init: the last loop's registers; over 10 forms, not placed"
+38,005dc88c,FUN_005dc88c,near_miss,18,"starts and updates a pool of entries: the game keeps 1 in a register and tests a flag with BICS; 13 forms, not placed"
+38,005dcd58,FUN_005dcd58,near_miss,27,"sets a picture's four corners and its matrix: the game copies through a core register between the float adds; 9 forms, not placed"
+38,005b4410,FUN_005b4410,near_miss,5,"steps the schedule screen's closing and returns whether it is done: two values are in each other's registers; 11 forms, not placed"
+38,005c2674,FUN_005c2674,near_miss,19,"sets the item screen's title bar, cursors and cells up when it opens: other registers; 8 forms, not placed"
+38,005c5d9c,FUN_005c5d9c,near_miss,47,"allocates and clears three tables: the clearing loops are laid out differently; 7 forms, not placed"
+38,005be21c,FUN_005be21c,near_miss,71,"makes a part's matrix from its place, turn and scale: the products are computed in another order; 3 forms, not placed"
+38,005c2440,FUN_005c2440,near_miss,17,"frees the screen's layouts and archive: the guard's address and the next screen are in each other's registers; 10 forms, not placed"
+38,005fe4b4,TextElement_Print,near_miss,65,"lays out a line of glyphs: the pen's floats are added in another order and in other registers; 7 forms, not placed"
+38,005ffc8c,FUN_005ffc8c,skipped,,"it holds its last integer argument in a VFP register across its calls, which armcc never does here"

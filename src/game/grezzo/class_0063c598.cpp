@@ -32,7 +32,12 @@ void Unk63C598::vfunc_1C(void* arg) {
             inOutAnims[i] = UiLayout_FindAnim(this, inOutNames[i]);
         }
     }
-    iconComp = UiLayout_FindWidget(this, "icon_comp");
+    iconComp = (UiWidget*)UiLayout_FindWidget(this, "icon_comp");
     tenHour = UiLayout_FindWidget(this, "ten_hour");
     ready = true;
+}
+
+// 0x5F8958: shows or hides iconComp.
+extern "C" void FUN_005f8958(Unk63C598* self, bool visible) {
+    UiWidgetPlace_SetVisible(&self->iconComp->place, visible);
 }

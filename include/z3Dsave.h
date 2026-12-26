@@ -109,7 +109,9 @@ typedef struct SaveData {
     /* 0x12D2 */ u8 unk_12D2; // bit 5: FUN_0052b980 has played its first cutscene
     /* 0x12D3 */ char unk_12D3[0x15];
     /* 0x12E8 */ uint32_t regionsVisited; // mm's saveInfo.regionsVisited, a bit for each region (FUN_00469248)
-    /* 0x12EC */ char unk_12EC[0x86];
+    /* 0x12EC */ char unk_12EC[0x5];
+    /* 0x12F1 */ uint8_t unk_12F1; // while 0, the song list shows no notes for item 33 (FUN_005a80a0)
+    /* 0x12F2 */ char unk_12F2[0x80];
     /* 0x1372 */ int8_t bombersCaughtNum; // the Bombers caught in the hide-and-seek (mm's saveInfo.bombersCaughtNum)
     /* 0x1373 */ uint8_t bombersCaughtOrder[5];   // mm's saveInfo.bombersCaughtOrder; Sram_IncrementDay clears it
     /* 0x1378 */ int8_t lotteryCodes[3][3];       // mm's saveInfo.lotteryCodes
@@ -496,6 +498,7 @@ typedef enum WeekEventRegHorseRaceState {
 #define C_SLOT_EQUIP(form, button) (gCommonData.save.equipment.buttonSlots[form][button])
 #define GET_CUR_FORM_BTN_ITEM(btn) \
     ((u8)((btn) == EQUIP_BUTTON_B ? BUTTON_ITEM_EQUIP(CUR_FORM, btn) : BUTTON_ITEM_EQUIP(0, btn)))
+#define GET_CUR_FORM_BTN_SLOT(btn) ((u8)((btn) == EQUIP_BUTTON_B ? C_SLOT_EQUIP(CUR_FORM, btn) : C_SLOT_EQUIP(0, btn)))
 #define SET_CUR_FORM_BTN_ITEM(btn, item)             \
     if ((btn) == EQUIP_BUTTON_B) {                   \
         BUTTON_ITEM_EQUIP(CUR_FORM, (btn)) = (item); \

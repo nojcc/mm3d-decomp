@@ -18,9 +18,9 @@ struct Unk63C328 : Unk63C814 {
     /* 0x184 */ void* quitButton;
     /* 0x188 */ void* musicButton;
     /* 0x18C */ void* widget;
-    /* 0x190 */ void* quitWidget;
-    /* 0x194 */ void* musicWidget;
-    /* 0x198 */ void* player;
+    /* 0x190 */ UiWidget* quitWidget;
+    /* 0x194 */ UiWidget* musicWidget;
+    /* 0x198 */ UiAnimPlayer* player;
     /* 0x19C */ void* instrumentPlayer;
     /* 0x1A0 */ void* buttonPlayers[5];
     /* 0x1B4 */ void* inAnim;

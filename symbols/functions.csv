@@ -716,6 +716,8 @@ vaddr,name,mangled,candidate,candidate_evidence
 00157c94,Unk157C94_Ctor,_ZN9Unk157C94C1Ev,,
 00157cb8,FUN_00157cb8,,,
 00158150,FUN_00158150,,,
+00158448,FUN_00158448,,,
+001587fc,FUN_001587fc,,,
 00158a6c,FUN_00158a6c,,,
 00158ae0,FUN_00158ae0,,,
 00158b28,FUN_00158b28,,,
@@ -901,6 +903,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0016ab64,FUN_0016ab64,,,
 0016ab88,FUN_0016ab88,,,
 0016abf4,FUN_0016abf4,,,
+0016ac60,FUN_0016ac60,,,
 0016ad24,FUN_0016ad24,,,
 0016ae54,FUN_0016ae54,,,
 0016ae7c,FUN_0016ae7c,,,
@@ -943,6 +946,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00174040,Cutscene_BeginScript,,,
 001744e4,Actor_UpdateAll,,,
 00175828,Play_CreateSubCamera,,,
+001758a4,FUN_001758a4,,,
 00175a50,Play_ClearCamera,,,
 00175a88,FUN_00175a88,,,
 00175ae0,FUN_00175ae0,,,
@@ -1340,6 +1344,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 001b6714,FUN_001b6714,,,
 001b676c,FUN_001b676c,,,
 001b6b2c,FUN_001b6b2c,,,
+001b6b40,FUN_001b6b40,,,
 001b6ba0,FUN_001b6ba0,,,
 001b6be4,FUN_001b6be4,,,
 001b8398,FUN_001b8398,,,
@@ -7456,6 +7461,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0059b390,FUN_0059b390,,,
 0059b3ec,MainScreen_Draw,,,
 0059b4f8,FUN_0059b4f8,,,"the main screen's slot 12"
+0059b644,FUN_0059b644,,,
 0059b808,FUN_0059b808,,,
 0059bd7c,FUN_0059bd7c,,,
 0059bfd0,FUN_0059bfd0,_ZN9Unk59BFD0C1Ev,,
@@ -7488,6 +7494,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0059e084,FUN_0059e084,,,"slot 26 of the vtable at 0x639EE4"
 0059e17c,FUN_0059e17c,,,
 0059e30c,FUN_0059e30c,,,"slot 35 of the Items screen's vtable (0x639EE4): a layout's cell"
+0059e3a4,FUN_0059e3a4,,,
 0059e4d4,FUN_0059e4d4,,,"slot 36 of the Items screen's vtable (0x639EE4): an item's cell"
 0059e554,ItemScreen_Draw,,,
 0059e704,FUN_0059e704,,,
@@ -7498,6 +7505,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0059f184,FUN_0059f184,,,"slot 26 of the vtable at 0x639F94"
 0059f27c,FUN_0059f27c,,,
 0059f410,FUN_0059f410,,,"slot 35 of the Masks screen's vtable (0x639F94): a layout's cell"
+0059f49c,FUN_0059f49c,,,
 0059f6ac,FUN_0059f6ac,,,"slot 34 of the Masks screen's vtable (0x639F94): a cell's layout"
 0059f6d0,FUN_0059f6d0,,,"slot 36 of the Masks screen's vtable (0x639F94): an item's cell"
 0059f750,MaskScreen_Draw,,,
@@ -7545,6 +7553,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 005a1738,ItemScreen_CountColor,,,
 005a1894,FUN_005a1894,,,
 005a18a8,ItemScreen_SlotUsable,,,
+005a1910,FUN_005a1910,,,
 005a1a54,FUN_005a1a54,,,
 005a1b00,FUN_005a1b00,,,
 005a1b44,FUN_005a1b44,_ZN9Unk63A8AC10DrawCursorEv,,
@@ -7566,6 +7575,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 005a2a28,FUN_005a2a28,,,
 005a3094,FUN_005a3094,,,
 005a332c,OptionsScreen_Draw,,,
+005a3488,FUN_005a3488,,,
 005a3640,OptionsScreen_Commit,,,
 005a377c,FUN_005a377c,,,
 005a3784,OptionsScreen_Init,,,
@@ -7609,6 +7619,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 005a7704,FUN_005a7704,,,
 005a7c98,FUN_005a7c98,,,
 005a7d00,OcarinaScreen_Update,,,
+005a80a0,FUN_005a80a0,,,
 005a8274,FUN_005a8274,,,
 005a8278,FUN_005a8278,,,
 005a832c,FUN_005a832c,,,
@@ -7700,8 +7711,10 @@ vaddr,name,mangled,candidate,candidate_evidence
 005b63f0,FUN_005b63f0,,,
 005b6538,FUN_005b6538,,,
 005b653c,FUN_005b653c,_ZN9Unk63A5548vfunc_08EiP4MtxF,,"slot 2 of the vtable at 0x63A554"
+005b6590,FUN_005b6590,,,
 005b838c,FileSelectScreen_UpdateStart,,,
 005ba24c,FileSelectScreen_Draw,,,
+005ba370,FUN_005ba370,,,
 005ba500,FUN_005ba500,,,
 005ba52c,FileSelectScreen_Init,,,
 005bb548,FUN_005bb548,,,
@@ -7736,11 +7749,13 @@ vaddr,name,mangled,candidate,candidate_evidence
 005be578,FUN_005be578,_ZN9Unk63A7086UpdateEP15UiScreenContext,,"slot 8 of the vtable at 0x63A708"
 005be654,FUN_005be654,,,
 005be688,FUN_005be688,_ZN9Unk63A7488vfunc_08Ev,,
-005be7ec,FUN_005be7ec,_ZN9Unk63A74812FUN_005be7ecEf,,
+005be7ec,FUN_005be7ec,_ZN9Unk63A74812FUN_005be7ecEP15UiScreenContextf,,
+005be884,FUN_005be884,_ZN9Unk63A74812FUN_005be884Es,,
 005bebe0,FUN_005bebe0,_ZN9Unk63A74810DrawCursorEv,,
 005bec14,FUN_005bec14,_ZN9Unk63A7488vfunc_30EP15UiScreenContext,,
 005bec80,FUN_005bec80,_ZN9Unk63A7488vfunc_2CEP15UiScreenContext,,
 005bf7f8,FUN_005bf7f8,,,
+005bf800,Unk63A748_Update,_ZN9Unk63A7486UpdateEP15UiScreenContext,,
 005bf980,FUN_005bf980,,,
 005bf984,FUN_005bf984,_ZN9Unk63A7488vfunc_28EP15UiScreenContext,,
 005bfa14,FUN_005bfa14,,,
@@ -8101,6 +8116,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 005e2be0,FUN_005e2be0,_ZN9Unk63BB044FreeEPv,Unk63BB04_Free,
 005e2fb8,FUN_005e2fb8,,,
 005e3734,FUN_005e3734,_ZN9Unk63BBB48vfunc_40Eh,,slot 16 of the vtables at 0x63BBB4 and 0x63BE00
+005e373c,Unk63BBB4_vfunc_68,_ZN9Unk63BBB48vfunc_68EP14Unk63BBB4Shapei,,
 005e3980,FUN_005e3980,_ZN9Unk63BBB48vfunc_2CEv,,slot 11 of the vtables at 0x63BBB4 and 0x63BE00
 005e3a9c,FUN_005e3a9c,_ZN9Unk63BBB412FUN_005e3a9cEi,Unk63BBB4_ShowJoint,"slot 5 of the vtable at 0x63BBB4; ambiguous: 4 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 005e4084,FUN_005e4084,_ZN9Unk63BBB412FUN_005e4084Ei,Unk63BBB4_HideJoint,"slot 6 of the vtable at 0x63BBB4; ambiguous: 4 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
@@ -8147,6 +8163,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 005e95a4,FUN_005e95a4,_ZN9Unk63BCE48vfunc_2CEv,,"slot 11 of the vtable at 0x63BCE4"
 005e95b8,FUN_005e95b8,_ZN9Unk63BCE412FUN_005e95b8Ei,Unk63BCE4_ShowJoint,"slot 5 of the vtable at 0x63BCE4; ambiguous: 4 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 005e9c60,FUN_005e9c60,_ZN9Unk63BCE412FUN_005e9c60Ei,Unk63BCE4_HideJoint,"slot 6 of the vtable at 0x63BCE4; ambiguous: 4 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
+005ea250,Unk63BCE4_vfunc_5C,_ZN9Unk63BCE48vfunc_5CEP14Unk63BBB4Shapei,,
 005eabb0,FUN_005eabb0,_ZN9Unk63BCF012FUN_005eabb0EP14Unk63BBB4Shape,,"slot 19 of the vtable at 0x63BCF0: sets flag bits 2 and 3 from the resource header"
 005eac1c,FUN_005eac1c,_ZN9Unk63BCE48vfunc_0CEv,,"slot 3 of the vtable at 0x63BCE4: FUN_005eac24(this, 0)"
 005eac24,FUN_005eac24,,,
@@ -8246,6 +8263,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 005f0a78,FUN_005f0a78,_ZN9Unk63C1688vfunc_20Ev,,
 005f0a7c,FUN_005f0a7c,,,
 005f0b38,FUN_005f0b38,,,
+005f10f8,FUN_005f10f8,,,
 005f1378,FUN_005f1378,,,
 005f1410,FUN_005f1410,,,
 005f1648,FUN_005f1648,,,
@@ -8343,9 +8361,12 @@ vaddr,name,mangled,candidate,candidate_evidence
 005f51e8,FUN_005f51e8,,,
 005f5204,FUN_005f5204,,,
 005f5290,FUN_005f5290,,,
+005f52bc,FUN_005f52bc,,,
 005f52f0,FUN_005f52f0,,,
+005f532c,FUN_005f532c,,,
 005f5370,FUN_005f5370,,,
 005f53a4,Unk63C328_vfunc_1C,_ZN9Unk63C3288vfunc_1CEPv,,
+005f55dc,FUN_005f55dc,,,
 005f5620,FUN_005f5620,,,
 005f564c,FUN_005f564c,,,
 005f5678,Unk63C328_vfunc_0C,_ZN9Unk63C3288vfunc_0CEv,,
@@ -8361,6 +8382,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 005f5850,FUN_005f5850,_ZN9Unk63C38CC1Ev,,
 005f587c,Unk63C38C_Dtor,_ZN9Unk63C38CD1Ev,,
 005f5880,Unk63C3BC_vfunc_08,_ZN9Unk63C3BC8vfunc_08E5Vec3f,,
+005f58e0,FUN_005f58e0,,,
 005f5924,FUN_005f5924,,,
 005f598c,Unk63C3BC_vfunc_28,_ZN9Unk63C3BC8vfunc_28Eii,,
 005f59f0,FUN_005f59f0,,,
@@ -8373,8 +8395,10 @@ vaddr,name,mangled,candidate,candidate_evidence
 005f5c04,FUN_005f5c04,,,
 005f5cac,FUN_005f5cac,,,
 005f6180,FUN_005f6180,,,
+005f61e8,FUN_005f61e8,,,
 005f6238,FUN_005f6238,,,
 005f6460,Unk63C3BC_vfunc_1C,_ZN9Unk63C3BC8vfunc_1CEPv,,
+005f6b48,FUN_005f6b48,,,
 005f6b54,FUN_005f6b54,,,
 005f6b70,FUN_005f6b70,,,
 005f6b94,Unk63C3BC_vfunc_0C,_ZN9Unk63C3BC8vfunc_0CEv,,
@@ -8415,6 +8439,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 005f868c,FUN_005f868c,_ZN9Unk63C4D8C1Ev,,
 005f86c8,Unk63C4D8_Dtor,_ZN9Unk63C4D8D1Ev,,
 005f86cc,Unk63C508_vfunc_08,_ZN9Unk63C5088vfunc_08E5Vec3f,,
+005f86ec,FUN_005f86ec,,,
 005f874c,FUN_005f874c,,,
 005f8764,Unk63C508_Dtor,_ZN9Unk63C508D1Ev,,
 005f8768,Unk63C538_vfunc_08,_ZN9Unk63C5388vfunc_08E5Vec3f,,
@@ -8427,11 +8452,13 @@ vaddr,name,mangled,candidate,candidate_evidence
 005f88ec,Unk63C598_vfunc_08,_ZN9Unk63C5988vfunc_08E5Vec3f,,
 005f8934,FUN_005f8934,,,
 005f8940,FUN_005f8940,,,
+005f8958,FUN_005f8958,,,
 005f899c,Unk63C598_vfunc_1C,_ZN9Unk63C5988vfunc_1CEPv,,
 005f8acc,FUN_005f8acc,_ZN9Unk63C598C1Ev,,
 005f8aec,Unk63C598_Dtor,_ZN9Unk63C598D1Ev,,
 005f8d7c,FUN_005f8d7c,,,
 005f8f44,FUN_005f8f44,,,
+005f94ac,FUN_005f94ac,,,
 005f95d0,FUN_005f95d0,,,
 005f9ad0,FUN_005f9ad0,,,
 005f9bb4,Unk63C644_vfunc_08,_ZN9Unk63C6448vfunc_08E5Vec3f,,
@@ -8498,6 +8525,8 @@ vaddr,name,mangled,candidate,candidate_evidence
 005ff114,Unk63C974_Dtor,_ZN9Unk63C974D1Ev,,
 005ff118,FUN_005ff118,,,
 005ff540,UiDialogLayout_vfunc_20,_ZN14UiDialogLayout8vfunc_20Ev,,
+005ff5e4,FUN_005ff5e4,,,
+005ff6ac,UiDialogLayout_vfunc_1C,_ZN14UiDialogLayout8vfunc_1CEPv,,
 005ff830,FUN_005ff830,,,
 005ff8f0,FUN_005ff8f0,,,
 005ffb94,FUN_005ffb94,,,
@@ -8523,12 +8552,13 @@ vaddr,name,mangled,candidate,candidate_evidence
 00601860,FUN_00601860,_ZN9Unk63CB948vfunc_4CEv,,
 00601878,FUN_00601878,_ZN9Unk63CB948vfunc_0CEi,,
 0060189c,FUN_0060189c,_ZN9Unk63CB948vfunc_50Ev,,
+006018b4,Unk63CC14_vfunc_04,_ZN9Unk63CC148vfunc_04EPvjP15Unk6036B0SourceiPKvS4_,,
 00601ad8,FUN_00601ad8,_ZN9Unk63CC148vfunc_08EP12Unk63CC14Obj,,
 00601af0,Unk63CC30_vfunc_08,_ZN9Unk63CC308vfunc_08E5Vec3f,,
 00601b54,ItemIcon_SetCountColor,,,
 00601b64,FUN_00601b64,,,
 00601b78,ItemIcon_SetFrame,,,
-00601bf0,ItemIcon_ShowCount,,,
+00601bf0,FUN_00601bf0,,ItemIcon_ShowCount,"what its code does: it shows or hides the icon's count; no named function that is placed calls it"
 00601c70,FUN_00601c70,_ZN9Unk63CC3012FUN_00601c70Ei,,
 00601cac,FUN_00601cac,_ZN9Unk63CC3012FUN_00601cacEv,,
 00601cd4,Unk63CC30_vfunc_1C,_ZN9Unk63CC308vfunc_1CEPv,,
@@ -8581,8 +8611,11 @@ vaddr,name,mangled,candidate,candidate_evidence
 0060340c,FUN_0060340c,_ZN9Unk63CE908vfunc_08Ev,,
 00603420,FUN_00603420,_ZN9Unk63CE908vfunc_0CEv,,
 00603434,FUN_00603434,,,
+00603438,FUN_00603438,,,
+00603574,FUN_00603574,,,
 006038d0,FUN_006038d0,_ZN9Unk63CEDC8vfunc_08EPv,,
 0060390c,FUN_0060390c,_ZN9Unk63CEDC8vfunc_0CEv,,
+00603958,FUN_00603958,,,
 00603a48,Unk63CEF8_vfunc_1C,_ZN9Unk63CEF88vfunc_1CEPv,,
 00603b98,Unk63CEF8_Dtor,_ZN9Unk63CEF8D1Ev,,
 00603bc8,Unk63CF48_vfunc_1C,_ZN9Unk63CF488vfunc_1CEPv,,
@@ -8837,6 +8870,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0060ee54,FUN_0060ee54,,,
 0060eec0,FUN_0060eec0,,,
 0060f008,FUN_0060f008,_ZN13Unk63B768Base12FUN_0060f008Ev,,"slot 7 of the vtables at 0x63B768 and 0x63B9FC"
+0060f82c,FUN_0060f82c,,,
 0060fb0c,FUN_0060fb0c,,,
 0060fb14,FUN_0060fb14,,,
 0060fb1c,FUN_0060fb1c,,,

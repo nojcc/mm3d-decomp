@@ -22,6 +22,7 @@
 #define UI_SCREEN_MASKS 6
 #define UI_SCREEN_OCARINA 7
 #define UI_SCREEN_COUNT 8
+#define UI_SCREEN_OPTIONS 8 // gOptionsUiScreen, past the screens in play
 // gUiScreens[9] (0x6F750C): func_80BEE274 (En_Akindonuts) changes to it where mm opens text 0xFF.
 #define UI_SCREEN_9 9
 // gUiScreens[10] (0x6F772C): the masks screen, which func_80969898 (En_Js) changes to where mm opens text 0xFF.
@@ -29,48 +30,7 @@
 // gUiScreens[11] (0x6F7990): func_80B98728 (En_Zot) changes to it where mm opens text 0xFF.
 #define UI_SCREEN_11 11
 
-// A screen's prompts over the touch screen (vtable 0x63CA20): the window, its buttons, and the
-// black that dims the screen behind it (docs/ui.md "Title and file select").
-// Its slots 2, 3, 5, 6 and 9 are Unk63C814's, as Unk63C420's are (include/grezzo/class_0063c420.h); +0x170 holds a
-// second base's vtable pointer (offset to top -0x170), which slot 7 gives the widgets it finds.
-typedef struct UiDialogLayout {
-    virtual void vfunc_00(); // [0] 0x600004
-    virtual void vfunc_04(); // [1] 0
-    virtual void vfunc_08(); // [2] 0x5FD538 (Unk63C814_vfunc_08)
-    virtual void vfunc_0C(); // [3] 0x5FD858
-    virtual void vfunc_10(); // [4] 0x5FFC8C
-    virtual void vfunc_14(); // [5] 0x5FD558
-    virtual void vfunc_18(); // [6] 0x5FD594
-    virtual void vfunc_1C(); // [7] 0x5FF6AC: finds its widgets, players and animations by name
-    virtual void vfunc_20(); // [8] 0x5FF540: clears them and the fields after them
-    virtual void vfunc_24(); // [9] 0x5FD7FC
-
-    /* 0x004 */ char unk_004[0x170];
-    /* 0x174 */ uint8_t unk_174;
-    /* 0x175 */ uint8_t unk_175;
-    /* 0x176 */ uint8_t unk_176;
-    /* 0x177 */ char unk_177[0x1];
-    /* 0x178 */ void* unk_178;    // 0x12CAE0's
-    /* 0x17C */ void* unk_17C[6]; // the word at +0x20 of six widgets slot 7 finds by name
-    /* 0x194 */ void* players[3]; // UiLayout_FindPlayer's
-    /* 0x1A0 */ void* anims[22];  // UiLayout_FindAnim's
-    /* 0x1F8 */ void* unk_1F8;    // UiLayout_FindWidget's
-    /* 0x1FC */ void* unk_1FC;    // UiLayout_FindWidget's
-    /* 0x200 */ int32_t unk_200;
-    /* 0x204 */ int32_t unk_204;
-    /* 0x208 */ int32_t unk_208;
-    /* 0x20C */ int32_t unk_20C;
-    /* 0x210 */ f32 unk_210;
-    /* 0x214 */ uint8_t unk_214;
-    /* 0x215 */ uint8_t unk_215;
-    /* 0x216 */ uint8_t unk_216;
-    /* 0x217 */ uint8_t unk_217;
-    /* 0x218 */ uint8_t unk_218;
-    /* 0x219 */ char unk_219[0x19B];
-    /* 0x3B4 */ struct UiWidget* window; // window_g
-    /* 0x3B8 */ char unk_3B8[0x3C];
-    /* 0x3F4 */ struct UiWidget* blackScreen; // black_screen_g, the touch screen's 320x240 from its top left
-} UiDialogLayout;                             // size = 0x3F8 (at least)
+struct UiDialogLayout; // include/grezzo/class_0063ca20.h
 
 // File select's list on the touch screen (vtable 0x63C814). Its groups and panes are found by name
 // (UiLayout_FindWidget): start_g holds the Start page's btn_start_g, btn_copy_g, btn_delete_g and
@@ -102,21 +62,34 @@ typedef struct FileSelectScreen {
     /* 0x000 */ void* vtable;
     /* 0x004 */ char unk_04[0xC];
     /* 0x010 */ uint16_t archiveId; // its archive's
-    /* 0x012 */ char unk_12[0xA];
+    /* 0x012 */ uint16_t filesId;   // its layouts', found by name in its slot 2
+    /* 0x014 */ uint16_t plateId;   // a file's plate, one in each of plates
+    /* 0x016 */ uint16_t detailsId;
+    /* 0x018 */ uint16_t topBackgroundId;
+    /* 0x01A */ uint16_t dialogsId;
     /* 0x1C */ FileSelectList* files; // the touch screen's list, the file's Start, Copy and Erase, Return; queue 5
     /* 0x20 */ struct UiLayout* touchBackground; // queue 4
     /* 0x24 */ struct UiLayout* details;         // the top screen's plate of the file under the cursor; queue 2
     /* 0x28 */ struct UiLayout* topBackground;   // queue 0
     /* 0x2C */ struct UiLayout* titleBar;        // "Select File" and the clock; queue 2
-    /* 0x30 */ UiDialogLayout* dialogs;          // the touch screen's prompts ("Saving...", yes and no); queue 5
-    /* 0x34 */ char unk_34[0x588];
+    /* 0x30 */ struct UiDialogLayout* dialogs;   // the touch screen's prompts ("Saving...", yes and no); queue 5
+    /* 0x034 */ char unk_034[0x30];
+    /* 0x064 */ char unk_064[0x4C]; // a Unk63CD68 (include/grezzo/class_0063a708.h) at its start
+    /* 0x0B0 */ struct UiLayout* plates[3];
+    /* 0x0BC */ struct UiWidget* spots[3]; // the widgets the plates stand in for
+    /* 0x0C8 */ char unk_0C8[0x15C];
+    /* 0x224 */ struct UiLayout* spotLayouts[3]; // the spots' own, given back when the screen closes
+    /* 0x230 */ char unk_230[0x38C];
     /* 0x5BC */ uint8_t page;     // FILE_SELECT_PAGE_*, set once the slide to it ends
     /* 0x5BD */ uint8_t nextPage; // the page being slid to, or page
     /* 0x5BE */ char unk_5BE[0xA];
     /* 0x5C8 */ int32_t startChoice; // FILE_START_CHOICE_*: the Start page's button under the cursor
     /* 0x5CC */ char unk_5CC[0x4];
     /* 0x5D0 */ uint8_t unk_5D0; // its slot 11 is done at once while it is 4
-} FileSelectScreen;              // size = 0x5D1 (at least)
+    /* 0x5D1 */ uint8_t unk_5D1;
+    /* 0x5D2 */ char unk_5D2[0xA];
+    /* 0x5DC */ void* unk_5DC;
+} FileSelectScreen; // size = 0x5E0 (at least)
 #define FILE_SELECT_PAGE_FILES 0
 #define FILE_SELECT_PAGE_START 1 // the file's Start, Copy, Erase and Options
 #define FILE_SELECT_PAGE_COPY 2
@@ -150,8 +123,8 @@ typedef struct OptionsScreen {
     /* 0x1AE */ char unk_1AE[0x2];
     /* 0x1B0 */ f32 unk_1B0;
     /* 0x1B4 */ s32 unk_1B4;
-    /* 0x1B8 */ s32 unk_1B8;
-} OptionsScreen; // size = 0x1BC (at least)
+    /* 0x1B8 */ struct Unk63C114Item* unk_1B8; // on the heap; slot 12 takes it off Unk63C114's list and frees it
+} OptionsScreen;                               // size = 0x1BC (at least)
 // The options' working copies, by plate: L-Targeting, First-Person Camera, Motion Controls,
 // Swimming Controls, Adjust Volume, Circle Pad Pro, Free Camera; OptionsScreen_Init reads them from
 // gCommonData and OptionsScreen_Commit writes them back.
@@ -324,7 +297,8 @@ typedef struct OcarinaScreen {
     /* 0x10 */ struct UiLayout* playLayout; // the prompt, the notes' buttons, the list's button, Cancel
     /* 0x14 */ struct UiLayout* listLayout; // the staff, the songs, the instrument's button, Cancel
     /* 0x18 */ struct UiLayout* cursor;     // on the song under it, its root carries its place
-    /* 0x1C */ char unk_1C[0x24];
+    /* 0x1C */ struct Unk63CD18* notes[8];  // the notes of the song under the cursor
+    /* 0x3C */ char unk_3C[0x4];
     /* 0x40 */ int32_t playPage;   // 1 on "Play your instrument", 0 on the song list
     /* 0x44 */ int32_t songCursor; // the song list's entry, five to a row
 } OcarinaScreen;                   // size = 0x48 (at least)
@@ -362,6 +336,7 @@ extern ScheduleScreen gScheduleUiScreen; // 0x006F6B44
 
 extern uint8_t gOcarinaSongButtons[][OCARINA_SONG_BUTTONS_SIZE]; // 0x006A2AF6
 extern uint8_t gOcarinaListSongs[OCARINA_LIST_SONGS];            // 0x00620D64
+extern const u16 D_00620D48[OCARINA_LIST_SONGS];                 // 0x00620D48: the songs' messages
 
 #ifdef __cplusplus
 extern "C" UiScreenContext* UiScreenContext_Get(void); // 0x1B01B4: &gUiScreenContext
@@ -384,37 +359,42 @@ void ItemScreen_FillSlots(ItemScreen* self);                            // 0x59E
 void FUN_0059e3a4(ItemScreen* self);                                    // 0x59E3A4
 void FUN_0059f49c(ItemScreen* self);                                    // 0x59F49C
 void FUN_005a008c(ItemScreen* self);                                    // 0x5A008C
+void FUN_005c1ea4(ItemScreen* self, s32 row, bool found, Vec3f* place); // 0x5C1EA4: an item button's icon
 // Slot 26, a change of state from last: the base's, Items' and Masks'.
 void FUN_005c0620(ItemScreen* self, UiScreenContext* context, u32 state, u32 last, s32 arg4);         // 0x5C0620
 void FUN_0059e084(struct ItemsScreen* self, UiScreenContext* context, u32 state, u32 last, s32 arg4); // 0x59E084
 void FUN_0059f184(struct MasksScreen* self, UiScreenContext* context, u32 state, u32 last, s32 arg4); // 0x59F184
-void FUN_0059e17c(ItemScreen* self, UiScreenContext* context);       // 0x59E17C: Items' slot 14
-s32 FUN_0059e704(ItemScreen* self, UiScreenContext* context);        // 0x59E704: Items' slot 11
-void FUN_0059ed58(ItemScreen* self, UiScreenContext* context);       // 0x59ED58: Items' slot 4
-void FUN_0059edd8(ItemScreen* self, UiScreenContext* context);       // 0x59EDD8: Items' slot 10
-void FUN_0059f27c(ItemScreen* self, UiScreenContext* context);       // 0x59F27C: Masks' slot 14
-s32 FUN_0059f904(ItemScreen* self, UiScreenContext* context);        // 0x59F904: Masks' slot 11
-void FUN_005a1ef0(OptionsScreen* self);                              // 0x5A1EF0: slot 2
-void FUN_005a43dc(OptionsScreen* self);                              // 0x5A43DC: slot 4
-void FUN_005a6f38(OcarinaScreen* self);                              // 0x5A6F38: slot 2
-extern const char* D_00656AF0[3];                                    // TitleScreen.anims' names
-void FUN_005a8400(TitleScreen* self);                                // 0x5A8400: slot 7
-void FUN_005a8278(TitleScreen* self);                                // 0x5A8278: slot 2
-void FUN_005a8610(TitleScreen* self);                                // 0x5A8610: slot 4
-void FUN_005bbd38(FileSelectScreen* self);                           // 0x5BBD38: slot 4
-bool FUN_005bb548(FileSelectScreen* self, UiScreenContext* context); // 0x5BB548: slot 6
-void FUN_005bbdc0(FileSelectScreen* self, UiScreenContext* context); // 0x5BBDC0: slot 10
-bool FUN_005ba500(FileSelectScreen* self, UiScreenContext* context); // 0x5BA500: slot 11
-s32 FUN_005a3e68(OptionsScreen* self, UiScreenContext* context);     // 0x5A3E68
-void FUN_005a538c(GearScreen* self);                                 // 0x5A538C: slot 2
-s32 FUN_005a6c48(GearScreen* self, UiScreenContext* context);        // 0x5A6C48
-bool FUN_005a61f4(GearScreen* self, UiScreenContext* context);       // 0x5A61F4: slot 11
-void FUN_005a6134(GearScreen* self, UiScreenContext* context);       // 0x5A6134: slot 12
-s32 FUN_005a7c98(OcarinaScreen* self, UiScreenContext* context);     // 0x5A7C98
-void FUN_005a7704(OcarinaScreen* self, UiScreenContext* context);    // 0x5A7704: slot 12
-s32 FUN_005a8540(TitleScreen* self, UiScreenContext* context);       // 0x5A8540
-void FUN_005a8390(TitleScreen* self, UiScreenContext* context);      // 0x5A8390
-void FUN_005a85a8(TitleScreen* self);                                // 0x5A85A8
+void FUN_0059e17c(ItemScreen* self, UiScreenContext* context);              // 0x59E17C: Items' slot 14
+s32 FUN_0059e704(ItemScreen* self, UiScreenContext* context);               // 0x59E704: Items' slot 11
+void FUN_0059ed58(ItemScreen* self, UiScreenContext* context);              // 0x59ED58: Items' slot 4
+void FUN_0059edd8(ItemScreen* self, UiScreenContext* context);              // 0x59EDD8: Items' slot 10
+void FUN_0059f27c(ItemScreen* self, UiScreenContext* context);              // 0x59F27C: Masks' slot 14
+s32 FUN_0059f904(ItemScreen* self, UiScreenContext* context);               // 0x59F904: Masks' slot 11
+void FUN_005a1ef0(OptionsScreen* self);                                     // 0x5A1EF0: slot 2
+void FUN_005a43dc(OptionsScreen* self);                                     // 0x5A43DC: slot 4
+void FUN_005a3488(OptionsScreen* self);                                     // 0x5A3488: slot 12
+void FUN_005a6f38(OcarinaScreen* self);                                     // 0x5A6F38: slot 2
+void FUN_005a80a0(OcarinaScreen* self, UiScreenContext* context, s32 song); // 0x5A80A0
+extern const char* D_00656AF0[3];                                           // TitleScreen.anims' names
+void FUN_005a8400(TitleScreen* self);                                       // 0x5A8400: slot 7
+void FUN_005a8278(TitleScreen* self);                                       // 0x5A8278: slot 2
+void FUN_005a8610(TitleScreen* self);                                       // 0x5A8610: slot 4
+void FUN_005b6590(FileSelectScreen* self);                                  // 0x5B6590: slot 2
+void FUN_005ba370(FileSelectScreen* self);                                  // 0x5BA370: slot 12
+void FUN_005bbd38(FileSelectScreen* self);                                  // 0x5BBD38: slot 4
+bool FUN_005bb548(FileSelectScreen* self, UiScreenContext* context);        // 0x5BB548: slot 6
+void FUN_005bbdc0(FileSelectScreen* self, UiScreenContext* context);        // 0x5BBDC0: slot 10
+bool FUN_005ba500(FileSelectScreen* self, UiScreenContext* context);        // 0x5BA500: slot 11
+s32 FUN_005a3e68(OptionsScreen* self, UiScreenContext* context);            // 0x5A3E68
+void FUN_005a538c(GearScreen* self);                                        // 0x5A538C: slot 2
+s32 FUN_005a6c48(GearScreen* self, UiScreenContext* context);               // 0x5A6C48
+bool FUN_005a61f4(GearScreen* self, UiScreenContext* context);              // 0x5A61F4: slot 11
+void FUN_005a6134(GearScreen* self, UiScreenContext* context);              // 0x5A6134: slot 12
+s32 FUN_005a7c98(OcarinaScreen* self, UiScreenContext* context);            // 0x5A7C98
+void FUN_005a7704(OcarinaScreen* self, UiScreenContext* context);           // 0x5A7704: slot 12
+s32 FUN_005a8540(TitleScreen* self, UiScreenContext* context);              // 0x5A8540
+void FUN_005a8390(TitleScreen* self, UiScreenContext* context);             // 0x5A8390
+void FUN_005a85a8(TitleScreen* self);                                       // 0x5A85A8
 // Slot 9, the draw: the touch background on queue 4, PRESS START on queue 5.
 void FUN_005a835c(TitleScreen* self); // 0x5A835C
 // Slot 10 of the Map, Options and Gear screens: each clears D_00656010; Map's and Gear's then step the owner (Gear's
@@ -425,8 +405,16 @@ void FUN_005a4464(OptionsScreen* self, UiScreenContext* context); // 0x5A4464
 void FUN_0059415c(MapScreen* self, UiScreenContext* context);     // 0x59415C
 bool FUN_005975cc(MapScreen* self, UiScreenContext* context);     // 0x5975CC: the Map screen's slot 11
 void FUN_005a6f04(GearScreen* self, UiScreenContext* context);    // 0x5A6F04
-// The main screen's (MainScreen_Draw's) slot 12; its struct is not written yet.
-void FUN_0059b4f8(void* self, UiScreenContext* context); // 0x59B4F8
+void ScheduleScreen_Update(ScheduleScreen* self, UiScreenContext* context);       // 0x5B48CC: slot 8
+void ScheduleScreen_UpdateCommon(ScheduleScreen* self, UiScreenContext* context); // 0x5AB0FC
+// The main screen's: slots 7 and 12, and what its slots call.
+void FUN_0059b644(MainScreen* self, UiScreenContext* context);             // 0x59B644: slot 7
+void FUN_0059b4f8(MainScreen* self, UiScreenContext* context);             // 0x59B4F8: slot 12
+void MainScreen_UpdateButtons(MainScreen* self, UiScreenContext* context); // 0x59A9E4
+void FUN_0059aca8(MainScreen* self);                                       // 0x59ACA8
+void FUN_0059b1b0(MainScreen* self, UiOwner* owner);                       // 0x59B1B0
+void FUN_0059b040(MainScreen* self);                                       // 0x59B040
+void FUN_0059ae2c(MainScreen* self);                                       // 0x59AE2C
 // The owner's step for whatever it keeps at 0x00 and its state byte at 0x159; unread.
 void FUN_005a1c88(UiOwner* owner); // 0x5A1C88
 }

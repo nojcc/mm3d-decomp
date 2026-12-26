@@ -18,3 +18,14 @@ void Unk63C470::vfunc_0C() {
 Unk63C470::~Unk63C470() {
     vfunc_0C();
 }
+
+extern "C" {
+
+Vec3f* FUN_005f7dc8(Unk63C470* self, u8 song) {
+    return &self->songPositions[song]->place.translate;
+}
+
+bool FUN_005f7e84(Unk63C470* self, u8 song) {
+    return self->songWidgets[song]->place.alpha > 0.0f;
+}
+}

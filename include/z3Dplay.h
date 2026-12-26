@@ -139,10 +139,10 @@ typedef struct ObjectEntry {
     /* 0x00 */ s16 id; // negative while it loads
     /* 0x02 */ char unk_02[0x2];
     /* 0x04 */ void* segment;
-    /* 0x08 */ void* unk_08; // nonzero once the object is loaded (FUN_0048e800)
-    /* 0x0C */ char unk_0C[0x4];
-    /* 0x10 */ ZARInfo zarInfo; // at 0x10 of oot3d's ObjectStatus too
-} ObjectEntry;                  // size = 0xAC
+    /* 0x08 */ u32 size;                  // the file's, nonzero once the object is loaded (FUN_0048e800)
+    /* 0x0C */ struct Unk63A094* request; // the read, until it is done (include/grezzo/class_00639d78.h)
+    /* 0x10 */ ZARInfo zarInfo;           // at 0x10 of oot3d's ObjectStatus too
+} ObjectEntry;                            // size = 0xAC
 
 #define OBJECT_SLOT_MAX 36 // MM3D's: FUN_0048e800 takes no slot from 36 on
 
@@ -579,7 +579,7 @@ static inline ObjectEntry* Object_GetLoadedEntry(PlayState* play, u8 slot) {
     if (slot >= OBJECT_SLOT_MAX) {
         return NULL;
     }
-    if (play->objectCtx.slots[slot].unk_08 == NULL) {
+    if (play->objectCtx.slots[slot].size == 0) {
         return NULL;
     }
     return &play->objectCtx.slots[slot];

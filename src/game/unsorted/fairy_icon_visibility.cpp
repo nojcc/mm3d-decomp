@@ -12,7 +12,7 @@ typedef struct Unk5F27C8 {
 
 extern "C" {
 
-void FUN_005f27c8(Unk5F27C8* self, s32 visible) {
+void FUN_005f27c8(Unk5F27C8* self, bool visible) {
     UiWidget* widget = (UiWidget*)UiLayout_FindWidget(self, "icon_fairy_comp");
 
     UiWidget_SetVisible(&widget->place, visible);

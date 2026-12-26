@@ -14,4 +14,9 @@ struct Unk63CD18 : Unk63C814 {
     /* 0x194 */ u8 unk_194;
 };
 
+extern "C" {
+void FUN_0060276c(Unk63CD18* self, u8 note); // 0x60276C: shows a note
+void FUN_001d74f4(Unk63CD18* self);          // 0x1D74F4: shows none
+}
+
 #endif

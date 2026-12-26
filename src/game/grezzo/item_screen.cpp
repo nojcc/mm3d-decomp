@@ -67,16 +67,15 @@ s32 FUN_0059e30c(ItemScreen* self, UiLayout* layout, s32* column, s32* row) {
     return false;
 }
 
-#ifdef NON_MATCHING
-// 7 words off: the game loads the grid byte before the slot's function pointer, as a C++ virtual call evaluates its
-// argument first; through ItemScreen's C vtable armcc loads the pointer first.
 s32 FUN_0059e4d4(ItemScreen* self, s32 item, s32* column, s32* row) {
     s32 r;
     s32 c;
 
     for (r = 0; r < 4; r++) {
         for (c = 0; c < 5; c++) {
-            if (self->vtable->getSlotItem(self, gCommonData.save.itemGrid[r][c]) == item) {
+            s32 slot = gCommonData.save.itemGrid[r][c];
+
+            if (self->vtable->getSlotItem(self, slot) == item) {
                 *column = c;
                 *row = r;
                 return true;
@@ -85,7 +84,6 @@ s32 FUN_0059e4d4(ItemScreen* self, s32 item, s32* column, s32* row) {
     }
     return false;
 }
-#endif
 
 void FUN_0059ed58(ItemScreen* self, UiScreenContext* context) {
     FUN_005c2858(self, context);
@@ -173,5 +171,32 @@ void ItemScreen_Draw(ItemScreen* self, UiScreenContext* context) {
                 LayoutDrawManager_Draw(mgr, cell, 5, order);
             }
         }
+    }
+}
+
+// Puts each item button's icon at its item's cell, for the items on this screen.
+void FUN_0059e3a4(ItemScreen* self) {
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        s32 c = 0;
+        s32 r = 0;
+        bool found = false;
+        s32 item = GET_CUR_FORM_BTN_ITEM(i + 1);
+
+        if (item != ITEM_NONE && !((u32)(item - ITEM_MASK_DEKU) < 24)) {
+            s32 slot = GET_CUR_FORM_BTN_SLOT(i + 1);
+
+            for (r = 0; r < 4; r++) {
+                for (c = 0; c < 5; c++) {
+                    if (gCommonData.save.itemGrid[r][c] == slot) {
+                        found = true;
+                        goto end;
+                    }
+                }
+            }
+        }
+    end:
+        FUN_005c1ea4(self, i, found, &((ItemsScreen*)self)->cellPos[r][c]);
     }
 }

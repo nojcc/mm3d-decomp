@@ -6,3 +6,8 @@
 
 Unk63CEF8::~Unk63CEF8() {
 }
+
+// 0x603958
+extern "C" void FUN_00603958(Unk63CEF8* self) {
+    self->UpdateEdges();
+}

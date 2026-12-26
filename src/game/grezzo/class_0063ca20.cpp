@@ -1,15 +1,15 @@
 /* armcc 5.04 b82 matched TU. */
-/* UiDialogLayout, the class at vtable 0x63CA20 (include/z3Dui.h): the touch screen's prompts. No assert string names
- * the file, so the name is a placeholder (docs/grezzo_classes.md). No zeldaret counterpart. Its key function, slot 0,
- * is not defined here, so this file does not emit the vtable. vfunc_20 clears the widgets, players and animations
- * slot 7 finds by name, and the fields after them. */
-#include "global.h"
+/* UiDialogLayout, the class at vtable 0x63CA20 (include/grezzo/class_0063ca20.h): the touch screen's prompts. No assert
+ * string names the file, so the name is a placeholder (docs/grezzo_classes.md). No zeldaret counterpart. Its key
+ * function, slot 0, is not defined here, so this file does not emit the vtable. vfunc_20 clears the widgets, players
+ * and animations slot 7 finds by name, and the fields after them. */
+#include "grezzo/class_0063ca20.h"
 
 void UiDialogLayout::vfunc_20() {
     s32 i;
 
     for (i = 0; i < 6; i++) {
-        unk_17C[i] = NULL;
+        buttons[i] = NULL;
     }
     for (i = 0; i < 3; i++) {
         players[i] = NULL;
@@ -20,8 +20,8 @@ void UiDialogLayout::vfunc_20() {
     unk_214 = 0;
     unk_215 = 0;
     unk_178 = NULL;
-    unk_1F8 = NULL;
-    unk_1FC = NULL;
+    touchRect = NULL;
+    cursor = NULL;
     unk_174 = 0;
     unk_175 = 0;
     unk_176 = 0;
@@ -32,4 +32,56 @@ void UiDialogLayout::vfunc_20() {
     unk_210 = 0.0f;
     unk_216 = 0;
     unk_217 = 0;
+}
+
+void UiDialogLayout::vfunc_1C(void* arg) {
+    s32 i;
+
+    Unk63C814::vfunc_1C(arg);
+    for (i = 0; i < 6; i++) {
+        buttons[i] = (UiDialogButton*)((UiWidget*)UiLayout_FindWidget(this, D_006564D8[i]))->layout;
+        buttons[i]->SetHandler(this);
+    }
+    for (i = 0; i < 3; i++) {
+        players[i] = (UiAnimPlayer*)UiLayout_FindPlayer(this, D_006564F0[i]);
+    }
+    for (i = 0; i < 22; i++) {
+        anims[i] = UiLayout_FindAnim(this, D_006564FC[i]);
+    }
+    unk_214 = 0;
+    unk_215 = 0;
+    unk_178 = FUN_0012cae0(this, "e_message");
+    touchRect = (UiWidget*)UiLayout_FindWidget(this, "window_touch_rect_n");
+    cursor = (UiWidget*)UiLayout_FindWidget(this, "cursor_g");
+    UiAnimPlayer_Play(players[0], anims[0], 0, 0.0f);
+    FUN_00161958(players[0]);
+    UiAnimPlayer_Play(players[2], anims[8], 1, 0.0f);
+    unk_174 = 0;
+    unk_175 = 0;
+    unk_176 = 0;
+    unk_200 = 0;
+    unk_204 = D_0061EEC8;
+    unk_208 = 0;
+    unk_20C = 0;
+    unk_210 = 0.0f;
+    unk_216 = 0;
+    unk_217 = 0;
+    unk_218 = 0;
+}
+
+extern "C" void FUN_005ff5e4(UiDialogLayout* self, s32 toEnd) {
+    UiAnimPlayer* player = self->players[1];
+    UiWidgetPlace* place = &self->cursor->place;
+
+    UiWidgetPlace_SetVisible(place, self->unk_204 >= 2);
+    if (self->unk_204 >= 2) {
+        if (self->unk_208 == 1) {
+            UiAnimPlayer_Play(player, self->anims[6], 0, 0.0f);
+        } else {
+            UiAnimPlayer_Play(player, self->anims[7], 0, 0.0f);
+        }
+        if (toEnd) {
+            UiAnimPlayer_SetFrame(player, FUN_001c667c(player));
+        }
+    }
 }
