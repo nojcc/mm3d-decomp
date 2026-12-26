@@ -5,15 +5,16 @@
 #define MM3D_CLASS_0063C420_H
 
 #include "global.h"
+#include "grezzo/class_0063c814.h"
 
 // One of the 14 entries slot 8 clears, 0x30 bytes.
 struct Unk63C420Entry {
-    /* 0x00 */ s32 unk_00;
+    /* 0x00 */ Unk63C814* layout; // the button
     /* 0x04 */ s32 unk_04;
     /* 0x08 */ s32 unk_08;
     /* 0x0C */ s32 unk_0C;
     /* 0x10 */ s32 unk_10;
-    /* 0x14 */ s32 unk_14;
+    /* 0x14 */ UiWidget* unk_14; // touched instead of a button without a song
     /* 0x18 */ f32 unk_18;
     /* 0x1C */ f32 unk_1C;
     /* 0x20 */ f32 unk_20;
@@ -21,6 +22,14 @@ struct Unk63C420Entry {
     /* 0x28 */ s32 unk_28;
     /* 0x2C */ char unk_2C[0x4];
 }; // size = 0x30
+
+struct Unk63C420;
+
+extern "C" {
+void FUN_005f6c9c(Unk63C420* self, s32 index, bool sound); // 0x5F6C9C: moves the cursor to a button
+// 0x5F78B4: steps the buttons; whether none was touched, or arg3
+bool FUN_005f78b4(Unk63C420* self, bool pressed, bool held, bool arg3, f32 step, f32 x, f32 y);
+}
 
 struct Unk63C420 {
     virtual void vfunc_00(); // [0] 0x5F7D38

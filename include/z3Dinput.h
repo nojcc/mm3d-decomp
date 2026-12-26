@@ -32,9 +32,10 @@
 // docs/ui.md); mm's Input, as far as known.
 typedef struct Input {
     /* 0x00 */ char unk_00[0x8];
-    /* 0x08 */ uint32_t buttonsHeld;    // pad bits; bit 12 passes through from the pad
-    /* 0x0C */ uint32_t buttonsPressed; // pressed this frame; bit 3 is Start
-    /* 0x10 */ char unk_10[0x54];
+    /* 0x08 */ uint32_t buttonsHeld;     // pad bits; bit 12 passes through from the pad
+    /* 0x0C */ uint32_t buttonsPressed;  // pressed this frame; bit 3 is Start
+    /* 0x10 */ uint32_t buttonsReleased; // let go this frame
+    /* 0x14 */ char unk_14[0x50];
     /* 0x64 */ uint32_t buttonsPressed2; // the notebook's list reads it ORed with buttonsPressed (docs/ui.md)
     /* 0x68 */ char unk_68[0x4];
 } Input; // size = 0x6C
@@ -110,6 +111,7 @@ extern "C" {
 // One load each, so armlink's --inline put the load at every call (symbols/removed.csv).
 uint16_t TouchInput_GetHeld(const TouchInput* self);
 uint16_t TouchInput_GetPressed(const TouchInput* self);
+uint16_t TouchInput_GetReleased(const TouchInput* self);
 #ifdef __cplusplus
 }
 #endif

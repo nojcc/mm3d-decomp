@@ -38,11 +38,9 @@ void FUN_00167970(void* model, Unk167970* arg1);                 // 0x167970
 void FUN_001578bc(void* model);                                  // 0x1578BC
 void FUN_001578fc(void* model, s32 index, s32 count, s32* data); // 0x1578FC
 void FUN_00157860(void* model, s32 arg1);                        // 0x157860
-void FUN_001677d0(void* model, s32 arg1, s32 arg2, s32 arg3);    // 0x1677D0
 void FUN_005ecbc0(void* model, s32 arg1, f32 arg2, f32 arg3);    // 0x5ECBC0
 u32 FUN_006103f8(Unk63BBB4Shape* shape);                         // 0x6103F8: its GL cull face
 void FUN_00140d18(void* model, s32 arg1, u32 cullFace);          // 0x140D18
-void FUN_005ecb30(void* model, s32 arg1, s32 arg2, s32 arg3);    // 0x5ECB30
 void FUN_001570a4(void* model, s32 arg1, f32 arg2, u16 arg3);    // 0x1570A4
 void FUN_005ecd3c(void* model, s32 arg1);                        // 0x5ECD3C
 void FUN_005ecda4(void* model, f32 arg1);                        // 0x5ECDA4

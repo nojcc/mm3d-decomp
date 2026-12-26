@@ -3,6 +3,7 @@
  * name is a placeholder (docs/grezzo_classes.md). No zeldaret counterpart. */
 #include "global.h"
 #include "grezzo/class_0063a0dc.h"
+#include "grezzo/class_0063c328.h"
 #include "grezzo/class_0063c470.h"
 #include "grezzo/class_0063cd18.h"
 
@@ -43,6 +44,86 @@ void FUN_005a7704(OcarinaScreen* self, UiScreenContext* context) {
     layoutMgr.Free(self->archiveId);
 }
 #endif
+
+// Asks for a change of screen while Game_Loop would make one.
+static inline void ChangeScreen(UiScreenContext* context, void* screen) {
+    if (context->unk_10 && context->unk_11) {
+        context->nextScreen = screen;
+    }
+}
+
+void OcarinaScreen_Update(OcarinaScreen* self, UiScreenContext* context) {
+    PlayState* play = context->owner->gameState;
+
+    if (play != NULL && play->unk_13D != 4) {
+        play = NULL;
+    }
+    if (self->touchBackground != NULL) {
+        UiLayout_Calc(self->touchBackground, 1.0f / 30.0f);
+    }
+
+    MessageWindow* window = MessageMgr_Get()->window;
+
+    FUN_005f55dc((Unk63C328*)self->playLayout, FUN_00606a7c(window));
+    FUN_005f532c((Unk63C328*)self->playLayout, FUN_00606a58(window));
+    if (self->changingPage) {
+        if (self->playPage) {
+            if (FUN_005f5370((struct Unk5F5370*)self->playLayout)) {
+                UiLayout_Calc(self->playLayout, 1.0f / 30.0f);
+                if (!FUN_005f5370((struct Unk5F5370*)self->playLayout)) {
+                    self->playPage = !self->playPage;
+                    FUN_005f7eac((struct Unk5F7EAC*)self->listLayout);
+                    UiLayout_Calc(self->listLayout, 1.0f / 30.0f);
+                }
+            } else {
+                UiLayout_Calc(self->playLayout, 1.0f / 30.0f);
+                if (!FUN_005f52bc((Unk63C328*)self->playLayout)) {
+                    self->changingPage = false;
+                }
+            }
+        } else {
+            if (FUN_005f8074((struct Unk5F8074*)self->listLayout)) {
+                UiLayout_Calc(self->listLayout, 1.0f / 30.0f);
+                if (!FUN_005f8074((struct Unk5F8074*)self->listLayout)) {
+                    self->playPage = !self->playPage;
+                    FUN_005f5620((struct Unk5F5204*)self->playLayout);
+                    UiLayout_Calc(self->playLayout, 1.0f / 30.0f);
+                }
+            } else {
+                UiLayout_Calc(self->listLayout, 1.0f / 30.0f);
+                if (!FUN_005f7ff8((struct Unk5F7FF8*)self->listLayout)) {
+                    self->changingPage = false;
+
+                    void* anim = UiLayout_FindAnim(self->cursor, "blink_frame_anim");
+
+                    UiAnimPlayer_Play(UiLayout_FindPlayer(self->cursor, "main"), anim, 1, 0.0f);
+                }
+            }
+        }
+        return;
+    }
+    if (!(play->msgCtx.ocarinaMode != OCARINA_MODE_END && play->msgCtx.ocarinaMode != OCARINA_MODE_NONE &&
+          FUN_006065d8(window))) {
+        if (self->playPage) {
+            FUN_005f5290((struct Unk5F5204*)self->playLayout);
+        } else {
+            FUN_005f7f38((struct Unk5F7EAC*)self->listLayout);
+        }
+
+        MainScreen* mainScreen = (MainScreen*)UiScreenMgr::Get().GetScreen(UI_SCREEN_MAIN);
+
+        if (play->msgCtx.unk_402 == 0) {
+            mainScreen->unk_1EF = 0;
+        } else {
+            Audio_PlaySfx(0x100076D);
+        }
+        ChangeScreen(context, self->unk_3C);
+    } else if (self->playPage) {
+        FUN_005a6fc0(self, context);
+    } else {
+        FUN_005a7258(self, context);
+    }
+}
 
 static inline UiWidget* GetRoot(UiLayout* layout) {
     return &layout->root;

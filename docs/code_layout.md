@@ -9,7 +9,7 @@
 | | |
 |---|---|
 | `.text` | `0x00100000`-`0x0061d000` (5361664 bytes) |
-| Functions | 17590 (17335 ARM, 255 Thumb), 5361644 bytes |
+| Functions | 17595 (17340 ARM, 255 Thumb), 5361644 bytes |
 | Source files named by location strings | 106 |
 | Files with an anchored function | 106 |
 
@@ -30,7 +30,7 @@ end buckets addresses only to help plan where to look.
 |---|---|---|---|---|
 | anchored | loads a location string naming the file | 155 | 0.88% | 108652 |
 | helper | called by anchored functions of exactly one file (ARM calls only) | 437 | 2.48% | 86952 |
-| unknown | no evidence | 16998 | 96.63% | 5166040 |
+| unknown | no evidence | 17003 | 96.64% | 5166040 |
 
 Callers of anchored functions are not counted: shared code such as the archive reader is
 called from everywhere, and would be credited to whichever file happened to call it.
@@ -72,7 +72,7 @@ called from everywhere, and would be credited to whichever file happened to call
 | `0x00130000`-`0x00140000` | 343 | 6 | `gamealloc.cpp` (1), `LayoutBuilder.cpp` (1), `LayoutManager.cpp` (1), `MessageManager.cpp` (1), `TbdRes.cpp` (1), `z_effect_soft_sprite.cpp` (1) |
 | `0x00140000`-`0x00150000` | 291 | 10 | `fileUtility.cpp` (2), `LayoutFactory.cpp` (1), `LayoutMenuHintPlayer.cpp` (1), `MessageManager.cpp` (1), `MoviePlayer.cpp` (1), `SaveDataMaintainer.cpp` (1), `z_effect_soft_sprite.cpp` (1), `z_fbdemo_wipe3.cpp` (1), `z_visfbuf.cpp` (1) |
 | `0x00150000`-`0x00160000` | 322 | 9 | `MoviePlayer.cpp` (4), `ActorMultiEffect.cpp` (1), `EnemyBasicEffectContainer.cpp` (1), `helper_Resource.h` (1), `Luminary.cpp` (1), `z_daytelop.cpp` (1) |
-| `0x00160000`-`0x00170000` | 340 | 7 | `MultiTorchModelContainer.cpp` (2), `actor_util.cpp` (1), `FragmentEffectContainer.cpp` (1), `HintMovieManager.cpp` (1), `TextSprite.cpp` (1), `z_lights.cpp` (1) |
+| `0x00160000`-`0x00170000` | 342 | 7 | `MultiTorchModelContainer.cpp` (2), `actor_util.cpp` (1), `FragmentEffectContainer.cpp` (1), `HintMovieManager.cpp` (1), `TextSprite.cpp` (1), `z_lights.cpp` (1) |
 | `0x00170000`-`0x00180000` | 277 | 1 | `EffectMaterialUpdater.cpp` (1) |
 | `0x00180000`-`0x00190000` | 146 | 2 | `z_kankyo.cpp` (1), `z_sram.cpp` (1) |
 | `0x00190000`-`0x001a0000` | 312 | 2 | `Luminary.cpp` (1), `VRBox.cpp` (1) |
@@ -120,13 +120,13 @@ called from everywhere, and would be credited to whichever file happened to call
 | `0x00510000`-`0x00520000` | 174 | 1 | `z_eff_shield_particle.cpp` (1) |
 | `0x00520000`-`0x00590000` | 991 | 0 | none |
 | `0x00590000`-`0x005a0000` | 187 | 5 | `MenuMapState.cpp` (3), `fileEntity.cpp` (1), `WaterSurface.cpp` (1) |
-| `0x005a0000`-`0x005b0000` | 237 | 3 | `actor_util.cpp` (1), `MenuOptionState.cpp` (1), `MenuScheduleState.cpp` (1) |
+| `0x005a0000`-`0x005b0000` | 238 | 3 | `actor_util.cpp` (1), `MenuOptionState.cpp` (1), `MenuScheduleState.cpp` (1) |
 | `0x005b0000`-`0x005c0000` | 195 | 3 | `MenuFileSelecterState.cpp` (2), `MenuScheduleState.cpp` (1) |
 | `0x005c0000`-`0x005d0000` | 293 | 5 | `LayoutClass.cpp` (2), `Package.cpp` (2), `Project.cpp` (1) |
 | `0x005d0000`-`0x005e0000` | 360 | 0 | none |
-| `0x005e0000`-`0x005f0000` | 344 | 4 | `ActorMultiEffect.cpp` (2), `MajoraEffect.cpp` (2) |
+| `0x005e0000`-`0x005f0000` | 345 | 4 | `ActorMultiEffect.cpp` (2), `MajoraEffect.cpp` (2) |
 | `0x005f0000`-`0x00600000` | 393 | 3 | `MoviePlayer.cpp` (2), `TextSprite.cpp` (1) |
-| `0x00600000`-`0x00610000` | 565 | 2 | `ExtraPadCheckDialog.cpp` (1), `TbdRes.cpp` (1) |
+| `0x00600000`-`0x00610000` | 566 | 2 | `ExtraPadCheckDialog.cpp` (1), `TbdRes.cpp` (1) |
 | `0x00610000`-`0x00620000` | 593 | 1 | `Project.cpp` (1) |
 
 ## Files with no anchored function

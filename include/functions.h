@@ -550,10 +550,10 @@ void Horse_RotateToPoint(struct Actor* actor, Vec3f* pos, s16 turnAmount);      
 s32 Horse_IsActive(struct PlayState* play, struct ActorContext* actorCtx);         // 0x435B80
 void FUN_00512adc(struct PlayState* play, ColliderElement* elem, s32 arg2); // 0x512ADC, MM3D's: called after a hit
 void FUN_0043f6ec(struct Actor* actor, SkelAnime* skelAnime, AnimationInfo* animationInfo,
-                  s32 animIndex);          // 0x43F6EC, MM3D's Actor_ChangeAnimationByInfo with the actor first
-void Audio_PlaySfx_2(u32 sfxId);           // 0x1E997C
-void* FUN_005e80a4(void* dest, void* src); // 0x5E80A4: FUN_005e7dcc unless they are the same; returns dest
-void* FUN_001f26c8(void* model);           // 0x1F26C8: a model's material (its +0xA0 object's vtable +0x24)
+                  s32 animIndex);                // 0x43F6EC, MM3D's Actor_ChangeAnimationByInfo with the actor first
+void Audio_PlaySfx_2(u32 sfxId);                 // 0x1E997C
+void* FUN_005e80a4(void* dest, void* src);       // 0x5E80A4: FUN_005e7dcc unless they are the same; returns dest
+struct ModelMaterial* FUN_001f26c8(void* model); // 0x1F26C8: a model's material (its +0xA0 object's vtable +0x24)
 struct ModelMaterial;
 void FUN_001e4d54(struct ModelMaterial* material, s32 index); // 0x1E4D54: sets bit index of the material's flags
 void FUN_00610830(struct ModelMaterial* material, s32 index, Color_RGBAf* out);   // 0x610830: its constant colour index
@@ -562,7 +562,10 @@ void FUN_005e7db4(struct ModelMaterial* material);                              
 void FUN_005e7dc0(struct ModelMaterial* material);                                // 0x5E7DC0
 void FUN_005e7d24(struct ModelMaterial* material, u32 value, MtxF* mtx);          // 0x5E7D24
 void FUN_0059c1e0(struct Player* player, struct ModelMaterial* material, f32 distance); // 0x59C1E0
-void FUN_005e7cdc(void* material, s32 index, f32 r, f32 g, f32 b, f32 a); // 0x5E7CDC: sets the material's colour index
+// 0x5E7CDC: sets the material's colour index
+void FUN_005e7cdc(struct ModelMaterial* self, s32 index, f32 r, f32 g, f32 b, f32 a);
+void FUN_005e7c70(struct ModelMaterial* self, s32 index, f32 a); // 0x5E7C70: sets its alpha, from 0 to 1
+void FUN_001b6518(struct ModelMaterial* self, s8 value);         // 0x1B6518
 void EffectSsIceSmoke_Spawn(struct PlayState* play, Vec3f* pos, Vec3f* velocity, Vec3f* accel, s16 scale); // 0x4B5EA4
 void Audio_MuteSeqPlayerBgmSub(s8 isMuted);                                                                // 0x487048
 // A copy of FUN_004ab850: the skeleton's current frame, wrapped forward by 0x58 when negative (MM3D only).
@@ -688,8 +691,8 @@ s32 FUN_004e7848(struct Actor* actor, struct PlayState* play, SkelAnime* skelAni
 void SkelAnime_SetFaceAnimations(void* faceAnims, SkelAnime* skelAnime, s32 index0, s32 index1,
                                  s32 index2); // 0x609E60
 
-void FUN_001b654c(void* arg0, s32 arg1);  // 0x1B654C (MM3D only; EnKusa_Init passes 0)
-s32 FUN_00406344(struct PlayState* play); // 0x406344 (MM3D only: 3 once every 30 frames, else 1)
+void FUN_001b654c(struct ModelMaterial* self, s8 value); // 0x1B654C (MM3D only; EnKusa_Init passes 0)
+s32 FUN_00406344(struct PlayState* play);                // 0x406344 (MM3D only: 3 once every 30 frames, else 1)
 void FUN_003f3338(struct PlayState* play, Vec3f* pos, Vec3f* velocity, Vec3f* arg3, s16 gravity, s16 arg5, s16 arg6,
                   s16 arg7, s16 arg8, s16 scale, s16 arg10, s16 arg11, s32 life, s16 colorIdx,
                   s32 arg14); // 0x3F3338 (MM3D's leaf fragment spawner, EnKusa_SpawnFragments)
@@ -1069,6 +1072,8 @@ void FUN_0041245c(struct PlayState* play, void* model, MtxF* mtx); // 0x41245C: 
 void FUN_005018c8(void* arg0, void* arg1, void* arg2);             // 0x5018C8: not read yet
 void FUN_00182468(void* arg0, s32 arg1);                           // 0x182468: not read yet
 void FUN_0013c6ac(OsCriticalSection* cs);                          // 0x13C6AC: initialises the critical section
+void Audio_SetVolumeSetting(s32 volume);                           // 0x14EB84
+void FUN_005d0df8(void);                                           // 0x5D0DF8
 s32 FUN_0013d300(void);                    // 0x13D300: runs FUN_00161fa4 under a lock; 0 or an error code
 void FUN_001421c8(void* self);             // 0x1421C8: not read yet
 void FUN_001486cc(u32 amount);             // 0x1486CC: adds to a global
@@ -1364,6 +1369,27 @@ struct Unk3B7A80;
 void FUN_00446650(struct Unk3B7A80* self, struct PlayState* play);
 struct Unk4FF9AC;
 void FUN_004f8064(struct Unk4FF9AC* self, struct PlayState* play);
+struct Unk5F5204;
+struct Unk5F5370;
+struct Unk5F7EAC;
+bool FUN_005f5370(struct Unk5F5370* self);
+void FUN_005f5290(struct Unk5F5204* self);
+void FUN_005f5620(struct Unk5F5204* self);
+void FUN_005f7eac(struct Unk5F7EAC* self);
+void FUN_005f7f38(struct Unk5F7EAC* self);
+struct Unk1B6BA0;
+struct Unk5A1C1C;
+struct Unk610CC8;
+void FUN_001b6ba0(struct Unk1B6BA0* self, s32 arg1);
+void FUN_001b6be4(struct Unk1B6BA0* self, s32 arg1);
+void FUN_005a1c1c(struct Unk5A1C1C* self, s32 index);
+bool FUN_00611208(struct Unk610CC8* self);
+f32 FUN_004fd7a0(void); // 0x4FD7A0: D_006890F4's two floats at +0x2C and +0x30
+f32 FUN_004fd7b0(void); // 0x4FD7B0
+f32 FUN_0050ac74(void);
+f32 FUN_0050acb8(void);
+f32 FUN_0050acfc(void); // 0x50ACFC: the map x at the middle of the bottom screen
+f32 FUN_0050ad40(void); // 0x50AD40: the map y there
 bool FUN_005f7ff8(struct Unk5F7FF8* self);
 bool FUN_005f8074(struct Unk5F8074* self);
 void EnSob1_Idle(struct EnSob1* self, struct PlayState* play);

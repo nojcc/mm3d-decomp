@@ -55,7 +55,7 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "tools"))
 import progress_categories  # noqa: E402
 import targets  # noqa: E402
-from elf import SHN_UNDEF, STT_FUNC, Elf  # noqa: E402
+from elf import SHN_UNDEF, SHT_REL, SHT_RELA, SHT_SYMTAB, STT_FUNC, Elf  # noqa: E402
 
 import symbols  # noqa: E402
 
@@ -291,6 +291,41 @@ def read_depend(d_path, src):
     return deps or [str(src)]
 
 
+R_ARM_NONE = 0
+STB_WEAK = 2
+
+
+def drop_link_requests(data):
+    """An object without armcc's requests to armlink. For a call to sprintf, armcc also names the parts of printf the
+    format string needs (_printf_d for %d), with R_ARM_NONE relocations: they change no bytes, but objdiff cannot read
+    them and ld has no address for the names. The names become weak, so that ld leaves them undefined."""
+    e = Elf(data)
+    out = bytearray(data)
+    asked, used = set(), set()
+    for s in e.sections:
+        if s["type"] not in (SHT_REL, SHT_RELA):
+            continue
+        n = 8 if s["type"] == SHT_REL else 12
+        entries = [data[o : o + n] for o in range(s["off"], s["off"] + s["size"], n)]
+        kept = []
+        for entry in entries:
+            info = struct.unpack_from("<I", entry, 4)[0]
+            if info & 0xFF == R_ARM_NONE:
+                asked.add(info >> 8)
+            else:
+                used.add(info >> 8)
+                kept.append(entry)
+        if len(kept) != len(entries):
+            body = b"".join(kept)
+            out[s["off"] : s["off"] + len(body)] = body
+            struct.pack_into("<I", out, e.section_header(s["index"]) + 20, len(body))  # sh_size
+    symtab = next((s for s in e.sections if s["type"] == SHT_SYMTAB), None)
+    for y in e.symbols():
+        if y["index"] in asked - used and y["shndx"] == SHN_UNDEF:
+            out[symtab["off"] + y["index"] * 16 + 12] = STB_WEAK << 4 | y["type"]  # st_info
+    return bytes(out)
+
+
 def compile_one(job):
     """Compile one source (job: (src, variant)); return True if it was compiled, False if its object was current."""
     src, variant = job
@@ -305,6 +340,7 @@ def compile_one(job):
     ).hexdigest()  # before the compile: an edit made during it rebuilds next time
     d_path = obj.with_name(obj.name + ".d")
     run(cmd + ["--depend=%s" % d_path, "--depend_format=unix_escaped"], cwd=ROOT)
+    obj.write_bytes(drop_link_requests(obj.read_bytes()))
     deps = {p: file_hash(p) for p in read_depend(d_path, src)}
     deps[str(src)] = src_hash
     d_path.unlink(missing_ok=True)
@@ -649,7 +685,7 @@ def write_base_and_script(
         # NON_MATCHING context: at its address for the references to it, but never written to the image
         lines.append("  .x_%08x 0x%08x (NOLOAD) : { %s(%s) }" % (addr, addr, os.path.relpath(obj, BUILD), sec))
     removed = "".join(" *(i.%s)" % n for n in sorted(REMOVED | VTABLE_ZEROS))
-    lines.append("  /DISCARD/ : { *(.ARM.exidx*) *(.debug*) *(.comment) *(.arm_vfe_header)%s }" % removed)
+    lines.append("  /DISCARD/ : { *(.ARM.exidx*) *(.debug*) *(.comment) *(.arm_vfe_*)%s }" % removed)
     lines.append("}")
     # absolute addresses for everything the C refers to
     missing = []

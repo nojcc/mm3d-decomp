@@ -183,7 +183,7 @@ typedef struct Actor {
     /* 0x144 */ ActorFunc draw;
     /* 0x148 */ char unk_148[0x4];
     /* 0x14C */ MtxF modelMtx; // MM3D's: the actor's model matrix (ObjFlowerpot_Init, EnIshi's draws)
-    /* 0x17C */ void* unk_17C; // MM3D's; EnKusa_Init passes it to FUN_001b654c
+    /* 0x17C */ void* unk_17C; // MM3D's; EnKusa_Init passes it to FUN_001b654c, a ModelMaterial
     /* 0x180 */ char unk_180[0x56];
     /* 0x1D6 */ u8 unk_1D6; // MM3D's: FUN_001f4fec sets it when it makes the actor's models
     /* 0x1D7 */ u8 unk_1D7; // MM3D's: EnBigokuta_Update sets 2 each frame and 1 on an arrow hit
@@ -714,7 +714,9 @@ class FaceAnimations {
 typedef struct ModelMaterial {
     /* 0x000 */ char unk_000[0x4];
     /* 0x004 */ uint8_t flags; // FUN_001e4d54 sets bit index
-    /* 0x005 */ char unk_005[0x3];
+    /* 0x005 */ char unk_005[0x1];
+    /* 0x006 */ s8 unk_006; // FUN_001b6518 sets it
+    /* 0x007 */ char unk_007[0x1];
     /* 0x008 */ Color_RGBAf colors[6]; // its constant colours: FUN_00610830 reads one, FUN_001e4a8c sets one
     /* 0x068 */ char unk_068[0x4];
     /* 0x06C */ uint8_t unk_06C; // four bits: FUN_001e884c sets one, FUN_001fd5e8 clears one, FUN_0061081c tests one
@@ -722,7 +724,10 @@ typedef struct ModelMaterial {
     /* 0x4F2 */ bool unk_4F2; // FUN_001e4a8c takes the alpha's effect on the drawing only while it is set
     /* 0x4F3 */ bool unk_4F3; // FUN_0059c1e0 keeps unk_4F2 here meanwhile
     /* 0x4F4 */ bool unk_4F4; // FUN_005e7db4 sets it, FUN_005e7dc0 clears it
-    /* 0x4F5 */ char unk_4F5[0x7];
+    /* 0x4F5 */ char unk_4F5[0x1];
+    /* 0x4F6 */ s8 unk_4F6; // FUN_001b654c sets it
+    /* 0x4F7 */ char unk_4F7[0x3];
+    /* 0x4FA */ u8 unk_4FA;  // bit 0: unk_006 or unk_4F6 has changed
     /* 0x4FC */ u32 unk_4FC; // FUN_005e7d24 sets it, and unk_540
     /* 0x500 */ char unk_500[0x40];
     /* 0x540 */ MtxF unk_540;

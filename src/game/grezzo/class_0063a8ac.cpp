@@ -49,15 +49,18 @@ void Unk63A8AC::Init(UiScreenContext* context) {
 }
 #endif
 
-#ifdef NON_MATCHING
-// 3 words off: the game puts play + 0xC000 in r1 and the zero in r0, armcc the other way round.
-void Unk63A8AC::vfunc_28(UiScreenContext* context) {
-    PlayState* play;
+static inline void SetUnkCCB9(PlayState* play, s32 value) {
+    bool on = value;
 
+    play->unk_CCB9 = on;
+}
+
+void Unk63A8AC::vfunc_28(UiScreenContext* context) {
     Unk63A0DC::vfunc_28(context);
-    play = context->owner->gameState;
+
+    PlayState* play = context->owner->gameState;
+
     if (play != NULL && play->unk_13D == 4) {
-        play->unk_CCB9 = false;
+        SetUnkCCB9(play, 0);
     }
 }
-#endif

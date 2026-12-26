@@ -51,6 +51,10 @@ struct Unk63CEB8 : Unk63CC14Obj {
     virtual void vfunc_14(); // [5] 0x61235C
     virtual void vfunc_18(); // [6] 0x61241C
 
+    void SetTexture(void* value) {
+        texture = value;
+    }
+
     /* 0x0C */ u8 unk_0C;
     /* 0x10 */ void* texture; // PICTURE_TEXTURE
 };

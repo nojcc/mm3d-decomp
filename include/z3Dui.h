@@ -29,6 +29,7 @@
 #define UI_SCREEN_10 10
 // gUiScreens[11] (0x6F7990): func_80B98728 (En_Zot) changes to it where mm opens text 0xFF.
 #define UI_SCREEN_11 11
+#define UI_SCREEN_FILE_SELECT 12 // gFileSelectUiScreen
 
 struct UiDialogLayout; // include/grezzo/class_0063ca20.h
 
@@ -102,29 +103,7 @@ typedef struct FileSelectScreen {
 // File select's Options screen: OptionsScreen_Draw queues each layout it holds; the function at
 // 0x5A1F9C puts the cursor's root at its place for the plate chosen.
 #define OPTIONS_CURSOR_PLACES 8
-typedef struct OptionsScreen {
-    /* 0x000 */ char unk_00[0x8];
-    /* 0x008 */ uint8_t unk_08; // the cursor shows only in 2 and 4
-    /* 0x009 */ uint8_t unk_09; // and only while this is clear
-    /* 0x00A */ uint8_t choice; // the plate chosen, an index of cursorPlaces
-    /* 0x00B */ char unk_0B[0x1];
-    /* 0x00C */ uint16_t archiveId; // its archive's, found by its slot 2
-    /* 0x00E */ char unk_0E[0x2];
-    /* 0x10 */ struct UiLayout* list; // the touch screen's option plates on two pages, their tabs, Return; queue 5
-    /* 0x14 */ struct UiLayout* touchBackground; // queue 4
-    /* 0x18 */ struct UiLayout* cursor;          // the frame on the plate chosen, its root moved there; queue 5
-    /* 0x1C */ struct UiLayout* topBackground;   // queue 0
-    /* 0x20 */ struct UiLayout* titleBar;        // "Options" with the clock; queue 2
-    /* 0x24 */ char unk_24[0xFC];
-    /* 0x120 */ char unk_120[0x2C];                        // a Unk63CD68 (include/grezzo/class_0063a708.h) at its start
-    /* 0x14C */ Vec3f cursorPlaces[OPTIONS_CURSOR_PLACES]; // the cursor's root on each plate, both pages
-    /* 0x1AC */ uint8_t unk_1AC;
-    /* 0x1AD */ uint8_t unk_1AD;
-    /* 0x1AE */ char unk_1AE[0x2];
-    /* 0x1B0 */ f32 unk_1B0;
-    /* 0x1B4 */ s32 unk_1B4;
-    /* 0x1B8 */ struct Unk63C114Item* unk_1B8; // on the heap; slot 12 takes it off Unk63C114's list and frees it
-} OptionsScreen;                               // size = 0x1BC (at least)
+typedef struct OptionsScreen OptionsScreen; // include/grezzo/class_0063a13c.h
 // The options' working copies, by plate: L-Targeting, First-Person Camera, Motion Controls,
 // Swimming Controls, Adjust Volume, Circle Pad Pro, Free Camera; OptionsScreen_Init reads them from
 // gCommonData and OptionsScreen_Commit writes them back.
@@ -176,7 +155,9 @@ typedef struct UiScreenContext {
 // Their vtables as the C reads them: slot 29 gives the save's grid byte under a cell, slot 32 the item in an
 // inventory slot, slot 34 the cell.
 typedef struct ItemScreenVtable {
-    /* 0x00 */ void* unk_00[29];
+    /* 0x00 */ void* unk_00[27];
+    /* 0x6C */ void (*setCellPos)(void* self, int32_t column, int32_t row, struct Vec3f* pos); // where a cell goes
+    /* 0x70 */ void* unk_70;
     /* 0x74 */ uint8_t (*getGridItem)(void* self, int32_t column, int32_t row);
     /* 0x78 */ void* unk_78[2];
     /* 0x80 */ uint8_t (*getSlotItem)(void* self, int32_t slot); // the item in an inventory slot
@@ -199,20 +180,23 @@ typedef struct ItemScreen {
     /* 0x24 */ struct UiLayout* titleBar;       // the top screen's title and clock, queue 3
     /* 0x28 */ struct UiLayout* topDim;         // over play on the top screen, queue 0
     /* 0x2C */ struct UiLayout* buttonIcons[4]; // in the item buttons' column, queue 5
-    /* 0x3C */ char unk_3C[0x20];
-    /* 0x5C */ void* inAnim;            // the base's slot 16 plays it on player
-    /* 0x60 */ void* outAnim;           // the base's slot 15 sets it on player, stopped
-    /* 0x64 */ UiAnimPlayer* player;    // the base's slot 18 says whether it is playing
-    /* 0x68 */ struct UiLayout* unk_68; // queue 5
-    /* 0x6C */ char unk_6C[0x4];
-    /* 0x70 */ struct UiLayout* unk_70; // queue 5 while unk_9E is set
-    /* 0x74 */ char unk_74[0x29];
+    /* 0x3C */ struct UiWidget* buttonSpots[4]; // where they go in the page
+    /* 0x4C */ struct UiLayout* buttonSlots[4]; // what those hold in the page's own layout
+    /* 0x5C */ void* inAnim;                    // the base's slot 16 plays it on player
+    /* 0x60 */ void* outAnim;                   // the base's slot 15 sets it on player, stopped
+    /* 0x64 */ UiAnimPlayer* player;            // the base's slot 18 says whether it is playing
+    /* 0x68 */ struct UiLayout* unk_68;         // Joker.Main.Play.SubMenu.DropSpot, queue 5
+    /* 0x6C */ struct UiLayout* unk_6C;         // an ItemIcon, as unk_70 is
+    /* 0x70 */ struct UiLayout* unk_70;         // queue 5 while unk_9E is set
+    /* 0x74 */ struct UiWidget* buttonFrames[4];
+    /* 0x84 */ char unk_84[0x19];
     /* 0x9D */ int8_t unk_9D; // the Items and Masks builds open the page with it, else show it open
     /* 0x9E */ uint8_t unk_9E;
     /* 0x9F */ uint8_t state; // 2 while browsing
     /* 0xA0 */ char unk_A0[0x3];
     /* 0xA3 */ uint8_t buttonColumn; // 5 on Items, 6 on Masks
-    /* 0xA4 */ char unk_A4[0x10];
+    /* 0xA4 */ char unk_A4[0x4];
+    /* 0xA8 */ struct UiLayout* tabs[3]; // Return, Items and Masks
     /* 0xB4 */ struct UiLayout* held[2]; // cells or icons being moved, drawn over the rest
     /* 0xBC */ uint16_t unk_BC;          // each screen's slot 26 sets it to 1 as state 10 ends
     /* 0xBE */ char unk_BE[0x2];
@@ -251,15 +235,19 @@ typedef struct GearScreen {
     /* 0x018 */ struct UiLayout* touchBackground;
     /* 0x01C */ char unk_01C[0xC];
     /* 0x028 */ UiAnimPlayer* player; // its slot 11 waits for it to stop
-    /* 0x02C */ char unk_02C[0x104];
+    /* 0x02C */ char unk_02C[0x4];
+    /* 0x030 */ void* outAnim; // player plays it when the screen closes
+    /* 0x034 */ char unk_034[0xFC];
     /* 0x130 */ struct UiLayout* cursor; // its root carries its place
     /* 0x134 */ char unk_134[0x61];
-    /* 0x195 */ uint8_t unk_195; // its slot 2 sets it to 4
+    /* 0x195 */ uint8_t unk_195; // the button under the cursor; its slot 2 sets it to 4, the pictograph
     /* 0x196 */ uint8_t cursorShown;
     /* 0x197 */ uint8_t unk_197;
-    /* 0x198 */ char unk_198[0xC];
-    /* 0x1A4 */ uint8_t unk_1A4;
-} GearScreen; // size = 0x1A5 (at least)
+    /* 0x198 */ uint32_t held;     // whether the Options button is held, gathered since the last update
+    /* 0x19C */ uint32_t heldPrev; // at the last update
+    /* 0x1A0 */ uint32_t pressed;
+    /* 0x1A4 */ uint8_t unk_1A4; // set when it leaves for the Options screen
+} GearScreen;                    // size = 0x1A5 (at least)
 // GearScreen_Draw's calls of LayoutDrawManager_Draw for page and cursor, from its start.
 #define GEAR_SCREEN_DRAW_PAGE_CALL 0xB4
 #define GEAR_SCREEN_DRAW_CURSOR_CALL 0xD4
@@ -273,7 +261,12 @@ typedef struct MapScreen {
     /* 0x018 */ struct UiLayout* page;    // the loupe or the arrows, A's button, the place name, Return
     /* 0x01C */ struct UiLayout* info;    // the top screen's place name and X's prompt
     /* 0x020 */ struct UiLayout* unk_020; // a title bar's kind (FUN_005f8934)
-    /* 0x024 */ char unk_024[0x48];
+    /* 0x024 */ char unk_024[0x10];
+    /* 0x034 */ struct UiWidget* unk_034; // the four FUN_00595f38 shows while the map goes on past the screen
+    /* 0x038 */ struct UiWidget* unk_038;
+    /* 0x03C */ struct UiWidget* unk_03C;
+    /* 0x040 */ struct UiWidget* unk_040;
+    /* 0x044 */ char unk_044[0x28];
     /* 0x06C */ void* model; // slot 2 makes it (Unk1D7194, include/unk_17f1f4.h)
     /* 0x070 */ char unk_070[0x6E0];
     /* 0x750 */ int32_t unk_750; // its slot 11 counts it down to 0
@@ -300,8 +293,10 @@ typedef struct OcarinaScreen {
     /* 0x14 */ struct UiLayout* listLayout; // the staff, the songs, the instrument's button, Cancel
     /* 0x18 */ struct UiLayout* cursor;     // on the song under it, its root carries its place
     /* 0x1C */ struct Unk63CD18* notes[8];  // the notes of the song under the cursor
-    /* 0x3C */ char unk_3C[0x4];
-    /* 0x40 */ int32_t playPage;   // 1 on "Play your instrument", 0 on the song list
+    /* 0x3C */ void* unk_3C;                // the gUiScreens entry it goes to after a song
+    /* 0x40 */ bool playPage;               // on "Play your instrument"; else on the song list
+    /* 0x41 */ bool changingPage;           // while one page leaves and the other arrives
+    /* 0x42 */ char unk_42[0x2];
     /* 0x44 */ int32_t songCursor; // the song list's entry, five to a row
 } OcarinaScreen;                   // size = 0x48 (at least)
 // OcarinaScreen_Draw's calls of LayoutDrawManager_Draw for playLayout, listLayout and cursor, from
@@ -393,6 +388,9 @@ s32 FUN_005a6c48(GearScreen* self, UiScreenContext* context);               // 0
 bool FUN_005a61f4(GearScreen* self, UiScreenContext* context);              // 0x5A61F4: slot 11
 void FUN_005a6134(GearScreen* self, UiScreenContext* context);              // 0x5A6134: slot 12
 s32 FUN_005a7c98(OcarinaScreen* self, UiScreenContext* context);            // 0x5A7C98
+void FUN_005a7258(OcarinaScreen* self, UiScreenContext* context);           // 0x5A7258: the song list's buttons
+void FUN_005a6fc0(OcarinaScreen* self, UiScreenContext* context);           // 0x5A6FC0: the playing page's
+void OcarinaScreen_Update(OcarinaScreen* self, UiScreenContext* context);   // 0x5A7D00
 void FUN_005a7704(OcarinaScreen* self, UiScreenContext* context);           // 0x5A7704: slot 12
 s32 FUN_005a8540(TitleScreen* self, UiScreenContext* context);              // 0x5A8540
 void FUN_005a8390(TitleScreen* self, UiScreenContext* context);             // 0x5A8390
@@ -405,8 +403,12 @@ void FUN_00599a54(MapScreen* self, UiScreenContext* context);     // 0x599A54
 void FUN_00593178(MapScreen* self);                               // 0x593178: the Map screen's slot 2, makes model
 void FUN_005a4464(OptionsScreen* self, UiScreenContext* context); // 0x5A4464
 void FUN_0059415c(MapScreen* self, UiScreenContext* context);     // 0x59415C
+void FUN_00595f38(MapScreen* self);                               // 0x595F38
 bool FUN_005975cc(MapScreen* self, UiScreenContext* context);     // 0x5975CC: the Map screen's slot 11
 void FUN_005a6f04(GearScreen* self, UiScreenContext* context);    // 0x5A6F04
+void FUN_005a5448(GearScreen* self, UiScreenContext* context);    // 0x5A5448: opens the pictograph
+void FUN_005a580c(GearScreen* self, UiScreenContext* context);    // 0x5A580C: moves the cursor
+void FUN_005a58e8(GearScreen* self, UiScreenContext* context);    // 0x5A58E8: the buttons, while nothing is open
 void ScheduleScreen_Update(ScheduleScreen* self, UiScreenContext* context);       // 0x5B48CC: slot 8
 void ScheduleScreen_UpdateCommon(ScheduleScreen* self, UiScreenContext* context); // 0x5AB0FC
 // The main screen's: slots 7 and 12, and what its slots call.

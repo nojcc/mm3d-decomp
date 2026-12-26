@@ -138,9 +138,9 @@ void Unk63BBB4::vfunc_68(Unk63BBB4Shape* shape, s32 index) {
     FUN_00167970(unk_14, (Unk167970*)entry->GetState());
     entry->GetState()->SetUnk04(saved);
 
-    s8 unk_135 = !res->unk_06 ? shape->data->unk_135 : res->unk_4F6;
+    bool depthWrite = !res->unk_06 ? shape->data->depthWrite : res->unk_4F6;
 
-    FUN_005ecb30(unk_14, shape->data->unk_134, shape->data->unk_136, unk_135);
+    FUN_005ecb30(unk_14, shape->data->depthTest, shape->data->unk_136, depthWrite);
     FUN_005ec9ec(unk_14, FUN_00610810(res));
     FUN_005ecd3c(unk_14, 0x6030);
     FUN_005e6818((struct Unk5E6818*)unk_14);

@@ -1,0 +1,57 @@
+/* armcc 5.04 b82 matched TU. */
+/* FUN_00167580 (0x167580), FUN_001677d4 (0x1677D4), FUN_00167a54 (0x167A54) and FUN_005ecb6c (0x5ECB6C): write PICA200
+ * registers through the buffer in use (include/grezzo/gpu_command_buffer.h); gpu_state_writers_2.cpp calls them.
+ * Written from the game's code: no zeldaret counterpart. */
+#include "grezzo/gpu_command_buffer.h"
+
+extern "C" {
+
+void FUN_00167580(Unk140E10* self) {
+    u32* cur = GpuCommandBuffer_GetCur(self->cur);
+
+    cur[0] = 0;
+    cur[1] = 0x100E0;
+    cur += 2;
+    FUN_00167498(self->cur, cur);
+}
+
+void FUN_001677d4(Unk140E10* self, s32 arg1, s32 arg2, s32 arg3) {
+    s32 kind0 = FUN_0016722c(0, arg1);
+    s32 kind1 = FUN_0016722c(1, arg2);
+    s32 kind2 = FUN_0016722c(2, arg3);
+    u32 value = (kind0 != 5) | (kind1 != 0) << 1 | (kind2 != 0) << 2 | 0x11000;
+    u32* cur = GpuCommandBuffer_GetCur(self->cur);
+
+    *cur++ = value;
+    *cur++ = 0x30080;
+    *cur++ = value;
+    *cur++ = 0x40080;
+    *cur++ = value;
+    *cur++ = 0x10080;
+    FUN_00167498(self->cur, cur);
+}
+
+void FUN_00167a54(Unk140E10* self) {
+    u32* cur = GpuCommandBuffer_GetCur(self->cur);
+
+    cur[0] = 5;
+    cur[1] = 0x100E0;
+    cur += 2;
+    FUN_00167498(self->cur, cur);
+}
+
+void FUN_005ecb6c(Unk140E10* self, s32 func) {
+    u32 value = func << 8;
+
+    value |= 0x10;
+
+    u32 op = FUN_00167a84(1) << 24;
+    u32* cur = GpuCommandBuffer_GetCur(self->cur);
+
+    *cur++ = value;
+    *cur++ = 0x30107;
+    *cur++ = op;
+    *cur++ = 0x80126;
+    FUN_00167498(self->cur, cur);
+}
+}

@@ -299,7 +299,7 @@ void EnKusa_Init(Actor* thisx, PlayState* play) {
     }
     self->kusaMtxIdx = play->D_809366B0 & 7;
     play->D_809366B0++;
-    FUN_001b654c(self->actor.unk_17C, 0);
+    FUN_001b654c((ModelMaterial*)self->actor.unk_17C, 0);
 }
 
 // 9 words off: the room and actionFunc stores take r0/r1 where the game's take r1/r2, and pos.y's add takes

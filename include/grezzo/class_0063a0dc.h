@@ -114,6 +114,9 @@ extern void* D_00656010;
 
 // The names of the panes that mark each cell's place, by index.
 extern const char* D_0065696C[20];
+extern const char* D_006568B8[4]; // 0x006568B8: the item buttons' spots
+extern const char* D_006568C8[4]; // 0x006568C8: their frames
+
 struct MaskSpotNames {
     const char* names[24];
 };

@@ -22,6 +22,11 @@ struct Unk63C814 : Unk63AB30 {
     /* 0x16C */ u32 unk_16C;
 }; // size = 0x170
 
+// A layout of its kind that shows a state (a button up or pressed, a tab chosen). Which class it is isn't known.
+struct UiStateLayout : Unk63C814 {
+    virtual void SetState(s32 state); // [10]
+};
+
 static inline f32 TouchInput_X(const TouchInput* touch) {
     s32 x = touch->status.x;
 
@@ -42,8 +47,11 @@ static inline void UiLayout_StepTouch(UiLayout* layout, UiScreenContext* context
 }
 
 extern "C" {
-void* UiLayout_FindWidget(void* layout, const char* name);                      // 0x13BE50
-void FUN_0019294c(void* player);                                                // 0x19294C
+void* UiLayout_FindWidget(void* layout, const char* name); // 0x13BE50
+void FUN_00191df4(UiWidgetPlace* place, f32 alpha);        // 0x191DF4: UiWidgetPlace_SetAlpha
+void FUN_00611c90(void* layout, const char** names, void** widgets, s32 count,
+                  s32 arg4);     // 0x611C90: the same as FUN_00159864, by a widget's own name or layout
+void FUN_0019294c(void* player); // 0x19294C
 void UiWidget_SetLayout(void* widget, void* layout);                            // 0x15120C
 void FUN_00159864(void* layout, const char** names, void** widgets, s32 count); // 0x159864
 void* FUN_001598a0(void* layout, const char* name, s32 flag);                   // 0x1598A0

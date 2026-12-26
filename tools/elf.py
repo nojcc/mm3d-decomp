@@ -19,6 +19,7 @@ class Elf:
         self.d = data
         (shoff,) = struct.unpack_from("<I", data, 0x20)
         shentsize, shnum, shstrndx = struct.unpack_from("<HHH", data, 0x2E)
+        self.shoff, self.shentsize = shoff, shentsize
         self.sections = []
         for i in range(shnum):
             name, typ, flags, addr, off, size, link, info, align, entsize = struct.unpack_from(
@@ -50,6 +51,10 @@ class Elf:
     def _str(self, sec, off):
         start = sec["off"] + off
         return self.d[start : self.d.index(b"\0", start)].decode("latin-1")
+
+    def section_header(self, index):
+        """The file offset of a section's header."""
+        return self.shoff + index * self.shentsize
 
     def data(self, index):
         s = self.sections[index]

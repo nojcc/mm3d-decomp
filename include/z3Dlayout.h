@@ -21,6 +21,7 @@
 #define UI_WIDGET_TRANSLATE_Z 0x400
 #define UI_WIDGET_SCALE_X 0x800 // flags: scale.x was set; activeFlags: it is the default, 1
 #define UI_WIDGET_SCALE_Y 0x1000
+#define UI_WIDGET_ALPHA_CHANGED 0x4000000
 #define UI_WIDGET_FLAGS_HIDDEN 0x0FFFFF0E
 #define UI_WIDGET_ACTIVE_FLAGS_HIDDEN 0x0FFDFF00
 
@@ -173,6 +174,18 @@ static inline void UiWidgetPlace_SetVisible(UiWidgetPlace* place, bool visible) 
 }
 
 // Moves a widget, unless it is there: each axis' dirty bit, and in activeFlags whether it is the default, 0.
+// FUN_00191df4's body, which the layouts also inline.
+static inline void UiWidgetPlace_SetAlpha(UiWidgetPlace* place, float alpha) {
+    if (place->alpha != alpha) {
+        place->alpha = alpha;
+        place->flags |= UI_WIDGET_ALPHA_CHANGED;
+        place->activeFlags &= ~UI_WIDGET_ALPHA_CHANGED;
+        if (alpha == 1.0f) {
+            place->activeFlags |= UI_WIDGET_ALPHA_CHANGED;
+        }
+    }
+}
+
 static inline void UiWidgetPlace_SetTranslate(UiWidgetPlace* place, const Vec3f* translate) {
     if ((place->translate.x != translate->x) || (place->translate.y != translate->y) ||
         (place->translate.z != translate->z)) {
@@ -254,6 +267,7 @@ extern "C" {
 bool FUN_0060ad44(UiWidget* self, s32 arg1, f32 x, f32 y); // 0x60AD44: whether a point is in a widget's tree
 void ItemIcon_SetFrame(ItemIcon* self, s32 frame);         // 0x601B78
 void FUN_00601bf0(ItemIcon* self, bool show);              // 0x601BF0: shows or hides its count
+bool FUN_00601c34(ItemIcon* self, s32 index);              // 0x601C34: plays one of its animations
 void ItemIcon_SetCount(ItemIcon* self, s32 count);         // 0x601FF4
 s32 ItemIcon_GetCount(ItemIcon* self);                     // no copy in the game (symbols/removed.csv)
 u32 FUN_006122f8(ItemIcon* self);                          // 0x6122F8: whether its count shows
@@ -286,10 +300,10 @@ typedef struct PlayHud {
     /* 0x188 */ char unk_188[0x20];
     /* 0x1A8 */ PlayActionIcon* aActionIcon;
     /* 0x1AC */ PlayActionIcon* bActionIcon;
-    /* 0x1B0 */ char unk_1B0[0x54];
-    /* 0x204 */ UiWidget* lastTimerGroup; // last_timer_g: the final hours' countdown
-    /* 0x208 */ UiWidget* gameTimerGroup; // game_timer_g: the clock, its day bar and frame
-    /* 0x20C */ char unk_20C[0x24];
+    /* 0x1B0 */ char unk_1B0[0x58];
+    /* 0x208 */ UiWidget* lastTimerGroup; // last_timer_g: the final hours' countdown
+    /* 0x20C */ UiWidget* gameTimerGroup; // game_timer_g: the clock, its day bar and frame
+    /* 0x210 */ char unk_210[0x20];
     /* 0x230 */ float opacity; // set every frame; PlayHud_Draw draws nothing at 0
 } PlayHud;                     // size = 0x234 (at least)
 

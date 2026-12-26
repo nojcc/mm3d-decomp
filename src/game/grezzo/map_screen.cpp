@@ -62,3 +62,14 @@ bool FUN_005975cc(MapScreen* self, UiScreenContext* context) {
     self->unk_754 += done;
     return self->unk_754 >= 1;
 }
+
+// Shows each of the four widgets while the map goes on past that side of the screen.
+void FUN_00595f38(MapScreen* self) {
+    f32 x = FUN_004fd7a0();
+    f32 y = FUN_004fd7b0();
+
+    UiWidgetPlace_SetVisible(&self->unk_034->place, FUN_0050ad40() < y);
+    UiWidgetPlace_SetVisible(&self->unk_038->place, FUN_0050acb8() > y);
+    UiWidgetPlace_SetVisible(&self->unk_03C->place, FUN_0050ac74() > x);
+    UiWidgetPlace_SetVisible(&self->unk_040->place, FUN_0050acfc() < x);
+}

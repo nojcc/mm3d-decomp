@@ -3,6 +3,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00100394,FUN_00100394,,,
 0010039c,__aeabi_vec_dtor,,,
 001005ac,memcmp,,,
+00100620,__2sprintf,,,
 001007a8,FUN_001007a8,,,
 001007b0,__aeabi_vec_ctor_nocookie_nodtor,,,
 0010323e,__cxa_pure_virtual,,,
@@ -380,6 +381,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00133adc,FUN_00133adc,,,
 00133af4,FUN_00133af4,,,"slot 17 of the Items and Masks screens' vtables: clears the cursors and plays the title bar's out animation"
 00133b0c,FUN_00133b0c,,,
+00133c68,FUN_00133c68,,,
 0013470c,FUN_0013470c,,,
 00134d74,FUN_00134d74,,,
 00134fe0,FUN_00134fe0,,,
@@ -548,6 +550,9 @@ vaddr,name,mangled,candidate,candidate_evidence
 00141c44,FUN_00141c44,,,
 00142060,Unk63C070_Ctor,_ZN9Unk63C070C1Ev,,
 00143760,FUN_00143760,_ZN9Unk63C114D1Ev,Unk63C114_Dtor,"Unk63C114's destructor (D1), slot 0 of the vtable at 0x63C114; ambiguous: an empty function is shared, and the vtable holds no other named function"
+00143ab8,FUN_00143ab8,,,
+00143d14,FUN_00143d14,,,
+00143df0,FUN_00143df0,,,
 00144970,FUN_00144970,,,
 001449a8,FUN_001449a8,,,
 00144b40,FUN_00144b40,,,
@@ -717,6 +722,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00157cb8,FUN_00157cb8,,,
 00158150,FUN_00158150,,,
 00158448,FUN_00158448,,,
+001584f8,FUN_001584f8,,,
 001587fc,FUN_001587fc,,,
 00158a6c,FUN_00158a6c,,,
 00158ae0,FUN_00158ae0,,,
@@ -796,6 +802,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00161d28,FUN_00161d28,,,
 00161f60,FUN_00161f60,,,
 00161f6c,FUN_00161f6c,,,
+00161f78,FUN_00161f78,,,
 0016209c,FUN_0016209c,,LightEvent_Clear,"libctru: 1 to -2 under the lock at +4, 0 to -1"
 00162100,FUN_00162100,,,
 00162168,FUN_00162168,,threadCreate,"libctru: aligns the stack, stores the entry and argument on it and calls svcCreateThread (0x11D880)"
@@ -868,10 +875,15 @@ vaddr,name,mangled,candidate,candidate_evidence
 00166d6c,FUN_00166d6c,,,
 00167498,FUN_00167498,,,
 001674a0,FUN_001674a0,,,
+0016756c,FUN_0016756c,,,
+00167580,FUN_00167580,,,
+001677d0,FUN_001677d0,,,
+001677d4,FUN_001677d4,,,
 0016787c,FUN_0016787c,,,
 00167880,FUN_00167880,,,
 00167910,FUN_00167910,,,
 00167914,FUN_00167914,,,
+00167a54,FUN_00167a54,,,
 00167a84,FUN_00167a84,,,
 00167aa4,FUN_00167aa4,,,
 00167ad4,FUN_00167ad4,,,
@@ -1340,6 +1352,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 001b5788,FUN_001b5788,,,
 001b5cb4,FUN_001b5cb4,_ZN9Unk1B5CB4C1Ev,,
 001b5d68,FUN_001b5d68,_ZN9Unk1B5D68C1Ev,,
+001b6518,FUN_001b6518,,,
 001b654c,FUN_001b654c,,,
 001b6714,FUN_001b6714,,,
 001b676c,FUN_001b676c,,,
@@ -7452,6 +7465,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00593174,FUN_00593174,,,
 00593178,FUN_00593178,,,
 00593e4c,FUN_00593e4c,,,
+00595f38,FUN_00595f38,,,
 00596d90,MapScreen_Draw,,,
 005975cc,FUN_005975cc,,,"slot 11 of the vtable at 0x639E04"
 005994e4,FUN_005994e4,,,
@@ -7572,9 +7586,11 @@ vaddr,name,mangled,candidate,candidate_evidence
 005a1c1c,FUN_005a1c1c,,,
 005a1cf0,FUN_005a1cf0,_ZN9Unk5A1CF0C1Ev,,
 005a1d5c,FUN_005a1d5c,_ZN9Unk5A1D5CD1Ev,,
+005a1d84,FUN_005a1d84,,,
 005a1ef0,FUN_005a1ef0,,,
 005a2a28,FUN_005a2a28,,,
 005a3094,FUN_005a3094,,,
+005a31d4,FUN_005a31d4,,,
 005a332c,OptionsScreen_Draw,,,
 005a3488,FUN_005a3488,,,
 005a3640,OptionsScreen_Commit,,,
@@ -7608,6 +7624,8 @@ vaddr,name,mangled,candidate,candidate_evidence
 005a5370,FUN_005a5370,_ZN9Unk63A268C1Ev,Unk63A268_Ctor,"Unk63A268's constructor (C1); ambiguous: the game has 14 functions with its code shape, and no caller with a name of its own, table or literal pool names it"
 005a5388,FUN_005a5388,_ZN9Unk63A268D1Ev,Unk63A268_Dtor,"Unk63A268's destructor (D1); ambiguous: the game has 89 functions with its code shape, and its vtable, 0x63A268, holds no other named function"
 005a538c,FUN_005a538c,,,
+005a580c,FUN_005a580c,,,
+005a58e8,FUN_005a58e8,,,
 005a604c,GearScreen_Draw,,,
 005a6134,FUN_005a6134,,,
 005a61f4,FUN_005a61f4,,,"slot 11 of the vtable at 0x63A290"
@@ -7777,6 +7795,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 005bfdc4,FUN_005bfdc4,,,"the Items screens' button column icon getter; slot 34 of both screens calls it"
 005c0a7c,FUN_005c0a7c,,,
 005c0f5c,FUN_005c0f5c,,,"slot 33 of the Items screens' base (both vtables): the icon of the cell slot 34 gives"
+005c0f74,FUN_005c0f74,,,
 005c13cc,FUN_005c13cc,,,"slot 16 of the Items and Masks screens' vtables (0x639EE4, 0x639F94): plays the title bar's and the screen's in animations"
 005c13fc,FUN_005c13fc,,,
 005c1498,ItemScreen_Update,,,
@@ -8152,6 +8171,8 @@ vaddr,name,mangled,candidate,candidate_evidence
 005e6dd0,FUN_005e6dd0,,,
 005e6ec0,FUN_005e6ec0,,,
 005e7900,FUN_005e7900,,,
+005e7c70,FUN_005e7c70,,,
+005e7cdc,FUN_005e7cdc,,,
 005e7d24,FUN_005e7d24,,,
 005e7db4,FUN_005e7db4,,,
 005e7dc0,FUN_005e7dc0,,,
@@ -8225,6 +8246,8 @@ vaddr,name,mangled,candidate,candidate_evidence
 005ec924,FUN_005ec924,,,
 005ec9e8,FUN_005ec9e8,,,
 005eca2c,FUN_005eca2c,,,
+005ecb30,FUN_005ecb30,,,
+005ecb6c,FUN_005ecb6c,,,
 005ecf30,FUN_005ecf30,,,
 005ed1a4,FUN_005ed1a4,,,
 005ed96c,FUN_005ed96c,_ZN9Unk63BFF012FUN_005ed96cEP4MtxF,,"slot 4 of the vtable at 0x63BFF0"
@@ -8295,6 +8318,8 @@ vaddr,name,mangled,candidate,candidate_evidence
 005f2968,Unk63C198_vfunc_08,_ZN9Unk63C1988vfunc_08E5Vec3f,,
 005f2988,FUN_005f2988,,,
 005f2a68,FUN_005f2a68,,,
+005f2b48,Unk63C198_SetupMinigame,_ZN9Unk63C19813SetupMinigameEv,,
+005f2c28,Unk63C198_SetupTimers,_ZN9Unk63C19811SetupTimersEv,,
 005f2d4c,Unk63C198_vfunc_1C,_ZN9Unk63C1988vfunc_1CEPv,,
 005f3114,Unk63C198_Dtor,_ZN9Unk63C198D1Ev,,
 005f3118,Unk63C1C8_vfunc_08,_ZN9Unk63C1C88vfunc_08E5Vec3f,,
@@ -8413,6 +8438,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 005f6c80,FUN_005f6c80,,,
 005f6c98,Unk63C3F0_Dtor,_ZN9Unk63C3F0D1Ev,,
 005f71c8,Unk63C420_vfunc_20,_ZN9Unk63C4208vfunc_20Ev,,
+005f78b4,FUN_005f78b4,,,
 005f7d3c,Unk63C470_vfunc_08,_ZN9Unk63C4708vfunc_08E5Vec3f,,
 005f7d94,Unk63C470_vfunc_28,_ZN9Unk63C4708vfunc_28Ei,,
 005f7dc8,FUN_005f7dc8,,,
@@ -8633,7 +8659,9 @@ vaddr,name,mangled,candidate,candidate_evidence
 00604090,FUN_00604090,,,
 00604094,FUN_00604094,,,
 00604098,FUN_00604098,,,
+006065d8,FUN_006065d8,,,
 006065fc,FUN_006065fc,,,
+00606620,Unk63D0F4_vfunc_1C,_ZN9Unk63D0F48vfunc_1CEPv,,
 006069f4,FUN_006069f4,,,
 00606a58,FUN_00606a58,,,
 00606a7c,FUN_00606a7c,,,
@@ -8786,6 +8814,8 @@ vaddr,name,mangled,candidate,candidate_evidence
 0060ad28,FUN_0060ad28,_ZN9Unk63AAE812FUN_0060ad28Ev,,"slot 0 of the vtable at 0x63AAE8: returns 0x13C, the size of a UiWidget; a mov-and-return many functions share"
 0060ad30,FUN_0060ad30,_ZN9Unk63AAFC12FUN_0060ad30EPv,Unk63AAFC_GetSize,"slot 0 of the vtable at 0x63AAFC: returns 364, the size of a Unk63AB30; a mov-and-return many functions share"
 0060ad44,FUN_0060ad44,,,
+0060ade8,FUN_0060ade8,,,
+0060adf0,FUN_0060adf0,,,
 0060aebc,FUN_0060aebc,_ZN9Unk63ABB012FUN_0060aebcEii,,"slot 1 of the vtable at 0x63ABB0"
 0060aee4,FUN_0060aee4,_ZN9Unk63ABB012FUN_0060aee4Ei,,"slot 0 of the vtable at 0x63ABB0"
 0060aef0,FUN_0060aef0,_ZN9Unk63ACDC8vfunc_24Ev,,
@@ -9074,6 +9104,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 006154b8,FUN_006154b8,,,
 00615574,FUN_00615574,,,
 00615728,FUN_00615728,,,
+006159d8,FUN_006159d8,_ZThn4_N13OptionsScreen8OnButtonEP13UiStateLayoutiiP15UiScreenContext,,slot 2 of the vtable at 0x63A188
 006169d0,FUN_006169d0,,,
 006169d4,FUN_006169d4,,,
 006169d8,FUN_006169d8,,,

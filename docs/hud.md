@@ -163,7 +163,7 @@ for this frame.
 |---|---|---|
 | Top screen: clock, A and B buttons, chat alert | `PlayHud_Draw` (0x19531C), called from 0x170670 with `PlayState` + 0xCCC4; queues the layout while `PlayHud.opacity` > 0 | live: the root widget hidden (below) leaves the top screen without clock or A (mmre-hud7, play_hidden). `opacity` is written back every frame |
 | A button alone | the widget `PlayHud.aActionButton` (+0x180) | live: hidden, the clock stays (mmre-hud5, hideA2) |
-| Clock alone | `PlayHud.gameTimerGroup` (+0x208, `game_timer_g`) and the final hours' `lastTimerGroup` (+0x204, `last_timer_g`) | live: each of the group's seven children hidden leaves no clock, no day bar and no frame (z3d-mods clk6, all); the group's own flags are written back every frame, so hiding it changes nothing (mmre-hud5, mmre-hud6; clk-083be8c8) |
+| Clock alone | `PlayHud.gameTimerGroup` (+0x20C, `game_timer_g`) and the final hours' `lastTimerGroup` (+0x208, `last_timer_g`) | live: each of the group's seven children hidden leaves no clock, no day bar and no frame (z3d-mods clk6, all); the group's own flags are written back every frame, so hiding it changes nothing (mmre-hud5, mmre-hud6; clk-083be8c8) |
 | Touch screen's main HUD | `MainScreen_Draw` (0x59B3EC, `gUiScreens[1]`'s vtable slot 9) queues the bottom background, `BackGround` and the touch panel | live: the touch panel's root widget hidden leaves the background alone (mmre-hud6, touchRoot; mmre-hud7) |
 
 A widget names itself (`name`, +0x10) and holds its children (`children`, `childCount`); a child

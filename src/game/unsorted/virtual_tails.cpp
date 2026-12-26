@@ -42,8 +42,8 @@ struct H160 {
     VCall* obj;
 };
 
-void* FUN_001f26c8(void* model) {
-    return ((H160*)model)->obj->v9();
+ModelMaterial* FUN_001f26c8(void* model) {
+    return (ModelMaterial*)((H160*)model)->obj->v9();
 }
 
 void* FUN_0021b484(H160* self) {

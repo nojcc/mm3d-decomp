@@ -12906,3 +12906,77 @@ run,address,name,outcome,words_off,reason
 39,0014115c,FUN_0014115c,near_miss,40,"draws a model: three saved registers trade places, all else is the same; 26 forms, not placed"
 39,005a6fc0,FUN_005a6fc0,near_miss,39,"steps the song page: the game keeps play in a second register and makes a NULL early; 19 forms, not placed"
 39,005ff128,FUN_005ff128,near_miss,16,"a dialog's input: the pad, the touch point and the layout trade registers; 26 forms, not placed"
+40,001677d0,FUN_001677d0,match,0,"calls the function after it, 0x1677D4, which the linker made a NOP"
+40,001677d4,FUN_001677d4,match,0,writes which kind of texture each of the three units has
+40,0016756c,FUN_0016756c,match,0,"by its flag, calls 0x167A54 or the function after it, 0x167580, which the linker made a NOP"
+40,00167580,FUN_00167580,match,0,sets the low byte of register 0xE0 to 0
+40,00167a54,FUN_00167a54,match,0,retry (the stepped cursor form of 0x167580): sets the low byte of register 0xE0 to 5
+40,005ecb30,FUN_005ecb30,match,0,"keeps the depth test's state and writes it; with the test off it goes on into the function after it, 0x5ECB6C"
+40,005ecb6c,FUN_005ecb6c,match,0,writes the depth test turned off
+40,0060ade8,FUN_0060ade8,match,0,"passes a layout's root to the function after it, 0x60ADF0, which the linker made a NOP"
+40,0060adf0,FUN_0060adf0,match,0,"looks for a widget by name in a widget's children and theirs, with one level written out"
+40,006065d8,FUN_006065d8,match,0,the fifth byte of the message window's entry for its mode
+40,00595f38,FUN_00595f38,match,0,map screen: shows each of four widgets while the map goes on past that side of the screen
+40,005f78b4,FUN_005f78b4,match,0,"steps the layouts of the items the player has, and a press on an empty one moves the choice to it"
+40,00161f78,FUN_00161f78,match,0,"retry (the SDK's compiler): a file's size through its slot 3, or 0xE0E046BC without a file or somewhere to put it"
+40,005a1d84,FUN_005a1d84,match,0,"options screen: goes to a page, or returns false when it is already there"
+40,005a31d4,FUN_005a31d4,match,0,"options screen: sets the Free Camera option, which stays as it is while the Circle Pad Pro is off"
+40,006159d8,FUN_006159d8,match,0,"options screen: what its buttons do when they are pressed, through its second base"
+40,005a3640,OptionsScreen_Commit,match,0,options screen: keeps the seven values in the save and leaves for the screen it came from
+40,005a58e8,FUN_005a58e8,match,0,"gear screen: its step, with the picture box, the buttons and the way to the other screens"
+40,005a7d00,OcarinaScreen_Update,match,0,"ocarina screen: its step, by the message window's mode"
+40,005c2ae8,FUN_005c2ae8,match,0,"retry (the flag setter with an s32 parameter): the base's slot, then clears a play flag"
+40,005c0f74,FUN_005c0f74,match,0,"item and mask screens: builds the buttons' column, its tabs, the drop spot and the two icons being moved"
+40,00606620,Unk63D0F4_vfunc_1C,match,0,"message window: finds its layout's widgets, players and animations by name"
+40,005f2d4c,Unk63C198_vfunc_1C,match,0,"top screen: finds its widgets, starts its players, then sets up the timers and the minigame's counter"
+40,005f2c28,Unk63C198_SetupTimers,match,0,top screen: starts the 17 timer animations and makes the two timer groups transparent
+40,005f2b48,Unk63C198_SetupMinigame,match,0,"top screen: starts the minigame counter's animation, finds its digits and hides it"
+40,00143ab8,FUN_00143ab8,match,0,the pages of a book: the buttons while a page is up
+40,001584f8,FUN_001584f8,match,0,"the pages of a book: starts to close, or closes at once when the book is gone"
+40,00143d14,FUN_00143d14,match,0,the pages of a book: frees the file and the textures
+40,00143df0,FUN_00143df0,match,0,"the pages of a book: once the file is read, loads each page's texture and opens on the first"
+40,00133c68,FUN_00133c68,match,0,retry (the negated answer kept in a bool): draws the page and its controls
+40,001b6518,FUN_001b6518,match,0,retry (the difference kept in a local): sets a material's byte at +0x6 and notes a change
+40,001b654c,FUN_001b654c,match,0,retry (the difference kept in a local): sets a material's byte at +0x4F6 and notes a change
+40,005e7cdc,FUN_005e7cdc,match,0,"retry (the difference kept in a local): sets one of a material's colors and, by its alpha, the byte at +0x6"
+40,005e7c70,FUN_005e7c70,match,0,"retry (the difference kept in a local): sets the alpha of one of a material's colors and, by it, the byte at +0x6"
+40,005e333c,FUN_005e333c,near_miss,38,"gives a shape its textures, and the first unit its shadow settings: the saved registers rotate; 129 forms, not placed"
+40,005a2198,FUN_005a2198,near_miss,1,"options screen: moves the cursor up or down: one cmp has its operands the other way round; 23 forms, not placed"
+40,005a2c38,FUN_005a2c38,near_miss,2,"options screen: its buttons: one of the three stores of the axis is scheduled differently. A setter used for only that store gives the game's code, but nothing else points to it; 33 forms, not placed"
+40,005a30f0,FUN_005a30f0,near_miss,1,"options screen: sets the Circle Pad Pro option: the constant 1 is loaded before the test; 26 forms, not placed"
+40,005a25a8,FUN_005a25a8,near_miss,3,"options screen: puts seven values in its rows: the first row's address; 10 forms, not placed"
+40,005a22bc,FUN_005a22bc,near_miss,24,"options screen: steps a row's option: registers in the inlined setters; 21 forms, not placed"
+40,005a2f50,FUN_005a2f50,near_miss,27,"options screen: left and right: the row's pointer and the flags are in each other's registers; 6 forms, not placed"
+40,005a3274,FUN_005a3274,near_miss,21,"retry (the screen's class): options screen: starts to close: two saved registers are swapped; 9 forms, not placed"
+40,005a2a2c,FUN_005a2a2c,near_miss,24,"retry (the screen's class): options screen: shows the hint for a row's choice: the game keeps -1 in a register from before the tests; 39 forms, not placed"
+40,005a26f0,FUN_005a26f0,near_miss,7,"retry (the input's getters): options screen: the touch screen: the virtual call's argument is in another register; 17 forms, not placed"
+40,001570a4,FUN_001570a4,near_miss,3,"writes the alpha test: the order of one load. The row starts with a 4-byte function that goes on into the rest; 28 forms, not placed"
+40,005ecbc0,FUN_005ecbc0,near_miss,12,"writes texture unit 0's shadow settings: the exponent is in another register. The row starts with a 4-byte function that goes on into the rest; 11 forms, not placed"
+40,0017a738,FUN_0017a738,near_miss,12,"moves a file's position from its start, the position or the end: the offset's register pair; the count is with the SDK's compiler, and it is 29 with the game's; 17 forms, not placed"
+40,005c6ee8,FUN_005c6ee8,near_miss,32,"writes to a file until all is written: the game saves registers it does not use; 6 forms, not placed"
+40,005f8dcc,FUN_005f8dcc,near_miss,37,"moves a list's choice and turns the page when it has to: self and the force flag are in each other's registers; 27 forms, not placed"
+40,005e5b1c,FUN_005e5b1c,near_miss,55,"copies four lights to a block for the GPU: the game copies a Vec3f with VLDM; 4 forms, not placed"
+40,00192a2c,FUN_00192a2c,near_miss,12,"sets a file's position, checking its size: the size's halves are stored apart; the count is with the SDK's compiler, and it is 23 with the game's; 13 forms, not placed"
+40,005a5188,FUN_005a5188,near_miss,83,opens a file and waits until a second has passed: the ticks become milliseconds through a 64 by 64 bit multiply; tried a division and the multiply as a function and as a class; not placed
+40,005e80c0,FUN_005e80c0,near_miss,55,"reads a file through the file stream class: the steps are the same, but the registers and one pointer copy differ; 76 forms, not placed"
+40,00139694,FUN_00139694,near_miss,21,"retry (the file stream's class): a file's size by its path: five registers rotate; 106 forms, not placed"
+40,006099b0,FUN_006099b0,near_miss,68,"a destructor with an array and a queue of linked handles, with the SDK's compiler: only the registers differ; 82 forms, not placed"
+40,005fe108,FUN_005fe108,near_miss,9,"adds a glyph to a text: the move that picks the font's texture is from another register; 52 forms, not placed"
+40,001b6880,FUN_001b6880,near_miss,13,"a minigame's counter: the digit and the shown flag are in each other's registers; 35 forms, not placed"
+40,005f91c8,FUN_005f91c8,near_miss,8,"sets up a list of twelve entries: the entry's and the table's pointers are in each other's registers; 27 forms, not placed"
+40,005fc0b4,Unk63C770_vfunc_1C,near_miss,38,"sets up a calendar from its widgets' names: the registers in one number's parse; 73 forms, not placed"
+40,005c4994,FUN_005c4994,near_miss,10,"sets up a layout's parts and its four arrays: one array's size and offset are in each other's registers; 12 forms, not placed"
+40,005fd1a0,FUN_005fd1a0,near_miss,54,"a button's step with the touch screen: the game keeps 0, 1 and 2 in registers; 26 forms, not placed"
+40,005fa3f0,Unk63C6A4_vfunc_1C,near_miss,3,"retry (the source file it shares with four others): slot 7: armcc loads the player into r2 and copies it to r0, where the game loads it into r0; its tables now sit where the game has them"
+40,005f9cd8,Unk63C674_vfunc_1C,near_miss,13,retry (the source file it shares with four others): slot 7: the game copies the six names with one register fewer saved and makes room for them first; its table now sits where the game has it
+40,005b45b4,FUN_005b45b4,near_miss,4,"the schedule screen's opening: the flags and the masked value are in each other's registers; 54 forms, not placed"
+40,005bc8ac,FUN_005bc8ac,near_miss,6,"the item choice's step: the layout and the constant 1 are in each other's registers. A helper that takes a flag by const reference gives the game's code, but nothing else points to it; 150 forms, not placed"
+40,005bd9d8,FUN_005bd9d8,near_miss,6,"the mask choice's step: the order of one load; 170 forms, not placed"
+40,005c2a84,FUN_005c2a84,near_miss,5,retry (the HUD setter): the address and the zero are in each other's registers; 4 forms
+40,0059721c,FUN_0059721c,near_miss,5,"the map screen's close: the saved field of view passes through a float register; 216 forms, not placed"
+40,00133d94,FUN_00133d94,near_miss,51,"the pages of a book: its step: the registers rotate in the opening; 74 forms, not placed"
+40,005fd558,Unk63C814_vfunc_14,blocked,,"compiler: a float that arrives on the stack and is passed on is held in a VFP register, which this compiler does not do"
+40,005f0970,Unk63C168_vfunc_14,blocked,,"compiler: a float that arrives on the stack and is passed on is held in a VFP register, as in 0x5FD558"
+40,00600c98,Unk63CAA0_vfunc_14,blocked,,"compiler: a float that arrives on the stack and is passed on is held in a VFP register, as in 0x5FD558"
+40,005f96a8,FUN_005f96a8,blocked,,"compiler: the last stack argument is held in s16, as in 0x5FD558"
+40,005fb66c,FUN_005fb66c,blocked,,compiler: copies two tables of eight names with VLDM and VSTM

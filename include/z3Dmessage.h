@@ -65,7 +65,9 @@ typedef struct MessageContext {
     /* 0x3CD */ u8 bombersNotebookEventQueueCount; // read where mm reads it (func_809C5738)
     /* 0x3CE */ u16 bombersNotebookEventQueue[10]; // mm's (a u8 array there)
     /* 0x3E2 */ s16 unk_3E2; // MM3D's: Message_BombersNotebookQueueEvent's third argument, unless -1
-    /* 0x3E4 */ char unk_3E4[0x244];
+    /* 0x3E4 */ char unk_3E4[0x1E];
+    /* 0x402 */ u8 unk_402; // OcarinaScreen_Update plays its closing sound while it is set
+    /* 0x403 */ char unk_403[0x225];
 } MessageContext; // size = 0x628: unverified. Matched code checks only firstChoicePrice's word at 0x388 and
                   // PlayState's aButtonDoAction at 0x864A; whether the two bytes at PlayState 0x8648 end this
                   // struct or start PlayState's next field is not known.
@@ -268,6 +270,9 @@ void FUN_001ccdc4(MessageWindow* window, struct MessageContext* msgCtx, s32 msgM
 #define MSGMODE_TEXT_CLOSING 0x43
 // Closes the window; where mm sets msgCtx.msgMode to MSGMODE_TEXT_CLOSING and msgCtx.stateTimer to 4. 110 callers.
 void FUN_001d17fc(MessageWindow* window, s32 arg1); // 0x1D17FC
+bool FUN_00606a58(MessageWindow* window);           // 0x606A58: bytes of D_0061F8D4's entry for its mode
+bool FUN_00606a7c(MessageWindow* window);           // 0x606A7C
+s32 FUN_006065d8(MessageWindow* window);            // 0x6065D8
 // Message_GetState's body, which Message_GetState calls with MessageMgr_Get()->window: a TEXT_STATE_*.
 u8 FUN_001c4e2c(MessageWindow* window, struct MessageContext* msgCtx); // 0x1C4E2C
 

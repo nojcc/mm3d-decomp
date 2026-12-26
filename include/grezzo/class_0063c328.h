@@ -32,4 +32,10 @@ struct Unk63C328 : Unk63C814 {
     /* 0x1C8 */ void* blinkAnims[5];
 };
 
+extern "C" {
+bool FUN_005f52bc(Unk63C328* self);
+void FUN_005f532c(Unk63C328* self, bool visible);
+void FUN_005f55dc(Unk63C328* self, bool visible);
+}
+
 #endif

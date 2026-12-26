@@ -34,7 +34,7 @@ struct Unk63BBB4Resource {
     /* 0x4F2 */ char unk_4F2[0x2];
     /* 0x4F4 */ u8 unk_4F4; // slot 20 gives joint unk_4FC the matrix unk_540 while it is set
     /* 0x4F5 */ u8 useCount;
-    /* 0x4F6 */ s8 unk_4F6; // for each shape's unk_135 while unk_06 is set
+    /* 0x4F6 */ bool unk_4F6; // for each shape's depthWrite while unk_06 is set
     /* 0x4F7 */ char unk_4F7[0x5];
     /* 0x4FC */ s32 unk_4FC;
     /* 0x500 */ char unk_500[0x40];
@@ -61,8 +61,8 @@ struct Unk63BBB4ShapeData {
     /* 0x130 */ s8 unk_130;
     /* 0x131 */ u8 unk_131; // out of 255
     /* 0x132 */ u16 unk_132;
-    /* 0x134 */ s8 unk_134;
-    /* 0x135 */ s8 unk_135;
+    /* 0x134 */ bool depthTest;  // FUN_005ecb30's
+    /* 0x135 */ bool depthWrite; // its too
     /* 0x136 */ u16 unk_136;
 };
 

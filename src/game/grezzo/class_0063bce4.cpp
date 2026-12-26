@@ -79,7 +79,7 @@ void Unk63BCE4::vfunc_5C(Unk63BBB4Shape* shape, s32 index) {
 
     Unk5E373CEntry* entry = &unk_30[index];
     s8 saved = entry->GetState()->GetUnk04();
-    s8 unk_135 = shape->data->unk_135;
+    s8 unk_135 = shape->data->depthWrite;
     s8 unk_130 = shape->data->unk_130;
 
     if (res->unk_06) {

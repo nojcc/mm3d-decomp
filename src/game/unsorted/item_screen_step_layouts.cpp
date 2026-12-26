@@ -16,7 +16,7 @@ void FUN_005c0a7c(ItemScreen* self, UiScreenContext* context) {
         }
     }
     UiLayout_Calc(self->unk_68, step);
-    UiLayout_Calc(*(UiLayout**)self->unk_6C, step);
+    UiLayout_Calc(self->unk_6C, step);
     if (self->unk_9E != 0) {
         UiLayout_Calc(self->unk_70, step);
     }

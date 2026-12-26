@@ -2,9 +2,49 @@
 /* The options screen (OptionsScreen, include/z3Dui.h; vtable 0x63A13C). No assert string names the file, so the
  * name is a placeholder (docs/grezzo_classes.md). No zeldaret counterpart. */
 #include "global.h"
-#include "grezzo/class_0063a0dc.h" // D_00656010
-#include "grezzo/class_0063a708.h"
+#include "grezzo/class_0063a13c.h"
 #include "z3Dmessage.h"
+
+static inline bool IsSecondPageChoice(u8 choice) {
+    switch (choice) {
+        case 0:
+        case 1:
+        case 2:
+        case 3:
+            return false;
+        case 4:
+        case 5:
+        case 6:
+        case 7:
+            return true;
+        default:
+            return false;
+    }
+}
+
+bool FUN_005a1d84(OptionsScreen* self, UiScreenContext* context, u8 page) {
+    if (self->IsSecondPage() == page) {
+        return false;
+    }
+    if (page == 1) {
+        if (IsSecondPageChoice(self->choice)) {
+            Audio_PlaySfx(0x100076C);
+            UiAnimPlayer_Play(self->pagePlayer, self->pageAnims[3], 0, 0.0f);
+            self->unk_08 = 3;
+        } else {
+            FUN_005a1f9c(self, context, 4, true, false);
+        }
+    } else {
+        if (IsSecondPageChoice(self->choice)) {
+            FUN_005a1f9c(self, context, 0, true, false);
+        } else {
+            Audio_PlaySfx(0x100076C);
+            UiAnimPlayer_Play(self->pagePlayer, self->pageAnims[4], 0, 0.0f);
+            self->unk_08 = 5;
+        }
+    }
+    return true;
+}
 
 void FUN_005a1ef0(OptionsScreen* self) {
     LayoutManager& layoutMgr = LayoutManager::Get();
@@ -17,6 +57,18 @@ void FUN_005a1ef0(OptionsScreen* self) {
     self->archiveId = layoutMgr.LoadArchive("Joker.Main.Play.Option.gar");
 }
 
+void FUN_005a31d4(OptionsScreen* self, UiScreenContext* context, u8 value, bool notify) {
+    if (self->values[5] == 0) {
+        self->rows[2].SetFrame(D_00620DAB[self->values[6]]);
+        return;
+    }
+    self->rows[2].SetFrame(D_00620DAB[value]);
+    self->values[6] = value;
+    if (self->choice == 2 && notify) {
+        FUN_005a2a2c(self, context, 2, value, 0.0f);
+    }
+}
+
 void FUN_005a3488(OptionsScreen* self) {
     LayoutManager& layoutMgr = LayoutManager::Get();
 
@@ -27,7 +79,7 @@ void FUN_005a3488(OptionsScreen* self) {
         FUN_001dace8(D_0072F7F0, self->unk_1B8);
         self->unk_1B8 = NULL;
     }
-    ((Unk63CD68*)self->unk_120)->FUN_00602ea8();
+    self->unk_120.FUN_00602ea8();
     if (self->topBackground != NULL) {
         layoutMgr.Destroy(self->topBackground);
         self->topBackground = NULL;
@@ -41,6 +93,37 @@ void FUN_005a3488(OptionsScreen* self) {
         self->list = NULL;
     }
     layoutMgr.project.FUN_00161b6c(self->archiveId);
+}
+
+// Asks for a change of screen while Game_Loop would make one.
+static inline void ChangeScreen(UiScreenContext* context, void* screen) {
+    if (context->unk_10 && context->unk_11) {
+        context->nextScreen = screen;
+    }
+}
+
+// Writes the options back and leaves for the screen it was opened from.
+void OptionsScreen_Commit(OptionsScreen* self, UiScreenContext* context) {
+    u8* values = self->values;
+
+    gCommonData.targetHold = values[0];
+    gCommonData.firstPersonInvert = values[1];
+    gCommonData.motionOff = values[2];
+    gCommonData.swimInvert = values[3];
+    gCommonData.volume = values[4];
+    gCommonData.circlePadPro = values[5];
+    gCommonData.freeCameraInvert = values[6];
+    Audio_SetVolumeSetting(values[4]);
+    self->unk_08 = 0;
+    if (self->unk_1AC) {
+        FileSelectScreen* screen = (FileSelectScreen*)UiScreenMgr::Get().GetScreen(UI_SCREEN_FILE_SELECT);
+
+        ChangeScreen(context, screen);
+        screen->unk_5D1 = 1;
+        self->unk_1AC = 0;
+    } else {
+        ChangeScreen(context, UiScreenMgr::Get().GetScreen(UI_SCREEN_GEAR));
+    }
 }
 
 s32 FUN_005a3e68(OptionsScreen* self, UiScreenContext* context) {
@@ -89,5 +172,54 @@ void OptionsScreen_Draw(OptionsScreen* self, UiScreenContext* context) {
     if (self->titleBar != NULL) {
         LayoutDrawManager_Draw(LayoutDrawManager_Get(), self->titleBar, 2, 0);
     }
-    ((Unk63CD68*)self->unk_120)->FUN_00602a80();
+    self->unk_120.FUN_00602a80();
+}
+
+static inline GameState* GetGameState(UiScreenContext* context) {
+    return &context->owner->gameState->state;
+}
+
+bool OptionsScreen::OnButton(UiStateLayout* button, s32 arg1, s32 arg2, UiScreenContext* context) {
+    GameState* gameState = GetGameState(context);
+
+    if (gameState->input[0].buttonsHeld == 0 && gameState->input[0].buttonsReleased == 0) {
+        repeatStep = 0;
+        repeatAxis = 0;
+        if (unk_09 == 0 && (unk_08 == 2 || unk_08 == 4) && D_00656010 == button) {
+            if (arg1 == 0) {
+                D_00656010 = NULL;
+                if (arg2 == 0) {
+                    if (tabs[0] == button || tabs[1] == button || tabs[4] == button) {
+                        FUN_005a3274(this);
+                    } else if (tabs[3] == button) {
+                        FUN_005a1d84(this, context, 0);
+                    } else if (tabs[2] == button) {
+                        FUN_005a1d84(this, context, 1);
+                    } else if (tabs[5] == button) {
+                        Audio_PlaySfx(0x1000774);
+                        FUN_005a1f9c(this, context, 3, false, false);
+                        if (values[5] != 0) {
+                            FUN_0013d300();
+                            FUN_005d0df8();
+                            unk_09 = 3;
+                        }
+                    } else {
+                        for (s32 i = 0; i < OPTIONS_SCREEN_VALUE_COUNT; i++) {
+                            if (button == Left(i)) {
+                                FUN_005a22bc(this, context, i, -1);
+                                break;
+                            }
+                            if (button == Right(i)) {
+                                FUN_005a22bc(this, context, i, 1);
+                                break;
+                            }
+                        }
+                    }
+                }
+            }
+            button->SetState(0);
+            return true;
+        }
+    }
+    return false;
 }

@@ -24,7 +24,11 @@ typedef struct Unk140E10 {
     /* 0x08 */ GpuCommandBuffer buf; // its own
     /* 0x14 */ char unk_14[0x44];
     /* 0x58 */ MtxF mtx; // slots 17 of Unk63BCE4 and 20 of Unk63BBB4 hand copies of it on
-    /* 0x88 */ char unk_88[0x54];
+    /* 0x88 */ char unk_88[0x4E];
+    /* 0xD6 */ u16 unk_D6;
+    /* 0xD8 */ char unk_D8[0x2];
+    /* 0xDA */ u8 depthTest;  // FUN_005ecb30's
+    /* 0xDB */ u8 depthWrite; // FUN_005ecb30's
     /* 0xDC */ s32 unk_DC[4]; // the id of the table each unit has (FUN_005e68ec)
 } Unk140E10;
 
@@ -52,6 +56,16 @@ void FUN_00167880(Unk140E10* self, s32 index, const Color_RGBAf* color); // 0x16
 void FUN_0016787c(Unk140E10* self, s32 index, const Color_RGBAf* color); // 0x16787C: calls it
 
 struct Unk1565DC;
+void FUN_0016756c(Unk140E10* self, bool arg1);                        // 0x16756C: one of the next two
+void FUN_00167580(Unk140E10* self);                                   // 0x167580: register 0xE0's low byte to 0
+void FUN_00167a54(Unk140E10* self);                                   // 0x167A54: to 5
+void FUN_001677d0(Unk140E10* self, s32 arg1, s32 arg2, s32 arg3);     // 0x1677D0: calls the next one
+void FUN_001677d4(Unk140E10* self, s32 arg1, s32 arg2, s32 arg3);     // 0x1677D4: each texture unit's kind
+void FUN_005ecb30(Unk140E10* self, bool test, s32 func, bool write);  // 0x5ECB30: the depth test
+void FUN_005ecb6c(Unk140E10* self, s32 func);                         // 0x5ECB6C: with the test off
+void FUN_005ecab0(Unk140E10* self, s32 func, s32 write, s32 arg3);    // 0x5ECAB0: with it on
+s32 FUN_0016722c(s32 unit, u16 kind);                                 // 0x16722C
+s32 FUN_00167a84(s32 type);                                           // 0x167A84
 void FUN_001675b0(Unk140E10* self, s32 unit, void* arg2);             // 0x1675B0: writes texture unit registers
 void FUN_001565dc(Unk140E10* self, s32 unit, struct Unk1565DC* arg2); // 0x1565DC: the same for what arg2 has at +8
 
