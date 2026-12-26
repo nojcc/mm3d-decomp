@@ -22,12 +22,12 @@ void PlayerSkelAnime::vfunc_1C(PlayState* play, AnimationHeader* animation, uint
     u32 prev = unk_94;
     u32 next = FUN_0022dd70(this, (u32)animation);
 
-    if (update != 3 && morphWeight != 0.0f) {
+    if (unk_3C.update != 3 && unk_3C.morphWeight != 0.0f) {
         if (!(prev & 0x80000000)) {
             if (next & 0x80000000) {
                 f32 value;
 
-                if (!(unk_5E & 4) || (unk_5E & 1)) {
+                if (!(unk_3C.unk_22 & 4) || (unk_3C.unk_22 & 1)) {
                     vfunc_2C()[1].mtx[0][3] *= player->ageProperties->unk_08;
                     vfunc_2C()[1].mtx[2][3] *= player->ageProperties->unk_08;
                     CopyF32(&value, &vfunc_2C()[1].mtx[0][3]);
@@ -35,7 +35,7 @@ void PlayerSkelAnime::vfunc_1C(PlayState* play, AnimationHeader* animation, uint
                     CopyF32(&value, &vfunc_2C()[1].mtx[2][3]);
                     CopyF32(&vfunc_24()[1].mtx[2][3], &value);
                 }
-                if (!(unk_5E & 4) || (unk_5E & 2)) {
+                if (!(unk_3C.unk_22 & 4) || (unk_3C.unk_22 & 2)) {
                     vfunc_2C()[1].mtx[1][3] *= player->ageProperties->unk_08;
                     CopyF32(&value, &vfunc_2C()[1].mtx[1][3]);
                     CopyF32(&vfunc_24()[1].mtx[1][3], &value);
@@ -52,13 +52,13 @@ void PlayerSkelAnime::vfunc_1C(PlayState* play, AnimationHeader* animation, uint
 s32 PlayerSkelAnime::vfunc_20(PlayState* play) {
     Player* player = this->player;
 
-    if (player != NULL && player->currentMask == PLAYER_MASK_GIANT && morphWeight == 1.0f && unk_98) {
-        if (!(unk_5E & 4) || (unk_5E & 1)) {
+    if (player != NULL && player->currentMask == PLAYER_MASK_GIANT && unk_3C.morphWeight == 1.0f && unk_98) {
+        if (!(unk_3C.unk_22 & 4) || (unk_3C.unk_22 & 1)) {
             vfunc_2C()[1].mtx[0][3] *= 1.0f / player->ageProperties->unk_08;
             vfunc_2C()[1].mtx[2][3] *= 1.0f / player->ageProperties->unk_08;
         }
 
-        u8 flags = unk_5E;
+        u8 flags = unk_3C.unk_22;
 
         if (!(flags & 4) || (flags & 2)) {
             vfunc_2C()[1].mtx[1][3] *= 1.0f / player->ageProperties->unk_08;

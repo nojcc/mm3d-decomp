@@ -24,7 +24,7 @@ void func_80ADF7CC(EnTakaraya* self, PlayState* play) {
                 Message_BombersNotebookQueueEvent(play, 24, -1);
                 Message_CloseTextbox(play);
                 CLEAR_WEEKEVENTREG(PACK_WEEKEVENTREG_FLAG(63, 0x03));
-                if (self->skelAnime.animation == (struct AnimationHeader*)9) {
+                if (self->skelAnime.unk_3C.animation == (struct AnimationHeader*)9) {
                     FUN_00515538(&self->skelAnime, (struct AnimationHeader*)12, 5.0f);
                 }
                 self->actionFunc = EnTakaraya_Wait;

@@ -153,7 +153,7 @@ void EnPoh_Init(Actor* thisx, PlayState* play) {
     self->unk_197 = 0;
     self->actor.flags &= ~ACTOR_FLAG_ATTENTION_ENABLED;
     FUN_00516e28(&self->skelAnime, (struct AnimationHeader*)1, 0.0f);
-    self->skelAnime.playSpeed = 1.0f;
+    self->skelAnime.unk_3C.playSpeed = 1.0f;
     self->skelAnime.unk_89 = 0;
     self->actionFunc = func_80B2D140;
 }
@@ -354,7 +354,7 @@ void func_80B2DD2C(EnPoh* self, PlayState* play) {
 // s0.
 static void func_80B2CEC8(EnPoh* self) {
     Animation_MorphToLoop(&self->skelAnime, (struct AnimationHeader*)3, -6.0f);
-    self->skelAnime.playSpeed = 1.5f;
+    self->skelAnime.unk_3C.playSpeed = 1.5f;
     self->skelAnime.unk_89 = 1;
     self->unk_18E = 18;
     self->actor.speed = 0.0f;
@@ -399,7 +399,7 @@ void func_80B2CD64(EnPoh* self, PlayState* play) {
 // Inlined in the game: func_80B2D6EC (z_en_poh_2.cpp) and func_80B2CBBC call it.
 static void func_80B2CD14(EnPoh* self) {
     FUN_00512ba4(&self->skelAnime, 2);
-    self->skelAnime.playSpeed = 1.0f;
+    self->skelAnime.unk_3C.playSpeed = 1.0f;
     self->skelAnime.unk_89 = 0;
     self->actionFunc = func_80B2CD64;
     self->unk_18E = 0;
@@ -413,7 +413,7 @@ static void func_80B2CD14(EnPoh* self) {
 // func_80B2CD14, func_80B2D694 and func_80B2CA4C.
 static void func_80B2CA4C(EnPoh* self) {
     FUN_00512ba4(&self->skelAnime, 0);
-    self->skelAnime.playSpeed = 1.0f;
+    self->skelAnime.unk_3C.playSpeed = 1.0f;
     self->skelAnime.unk_89 = 0;
     self->unk_18E = FUN_001f7488(2, 3);
     self->actionFunc = func_80B2CAA4;
@@ -422,7 +422,7 @@ static void func_80B2CA4C(EnPoh* self) {
 
 static void func_80B2D694(EnPoh* self) {
     FUN_00512ba4(&self->skelAnime, 0);
-    self->skelAnime.playSpeed = 1.0f;
+    self->skelAnime.unk_3C.playSpeed = 1.0f;
     self->skelAnime.unk_89 = 0;
     self->unk_192 = BINANG_ROT180(self->actor.world.rot.y);
     self->actionFunc = func_80B2D6EC;
@@ -471,7 +471,7 @@ void func_80B2D140(EnPoh* self, PlayState* play) {
         self->unk_197 = (FUN_004ab850(&self->skelAnime) - 10.0f) * 0.05f * 255.0f;
     }
 
-    if ((self->skelAnime.playSpeed < 0.5f) && (self->actor.xzDistToPlayer < 280.0f)) {
+    if ((self->skelAnime.unk_3C.playSpeed < 0.5f) && (self->actor.xzDistToPlayer < 280.0f)) {
         Actor_PlaySfx(&self->actor, NA_SE_EN_STALKIDS_APPEAR);
         FUN_004f7144(&self->skelAnime, 1.5f);
     }
@@ -493,7 +493,7 @@ static void func_80B2D2C0(EnPoh* self) {
 
 static void func_80B2DAD0(EnPoh* self) {
     Animation_MorphToLoop(&self->skelAnime, (struct AnimationHeader*)5, -5.0f);
-    self->skelAnime.playSpeed = 1.0f;
+    self->skelAnime.unk_3C.playSpeed = 1.0f;
     self->skelAnime.unk_89 = 0;
     self->actor.speed = 5.0f;
     self->actor.world.rot.y = BINANG_ROT180(self->actor.shape.rot.y);

@@ -8,7 +8,7 @@ extern "C" {
 
 void FUN_00357f90(EnGg2* self, PlayState* play) {
     if (self->actor.xzDistToPlayer < 100.0f && (self->actor.flags & 0x80)) {
-        if (self->skelAnime.animation == (AnimationHeader*)18) {
+        if (self->skelAnime.unk_3C.animation == (AnimationHeader*)18) {
             Actor_ChangeAnimationByInfo2(&self->skelAnime, sEnGg2AnimationInfo, 22);
         }
         self->actionFunc = FUN_003cea40;

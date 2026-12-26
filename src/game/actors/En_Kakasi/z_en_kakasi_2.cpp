@@ -10,7 +10,7 @@ extern "C" {
 
 void EnKakasi_OcarinaRemark(EnKakasi* self, PlayState* play) {
     if (self->animIndex == ENKAKASI_ANIM_TWIRL &&
-        FUN_0022dc60(&self->skelAnime, self->skelAnime.endFrame, 2.0f / 3.0f)) {
+        FUN_0022dc60(&self->skelAnime, self->skelAnime.unk_3C.endFrame, 2.0f / 3.0f)) {
         EnKakasi_ChangeAnim(self, 9);
     }
     if ((Message_GetState(&play->msgCtx) == TEXT_STATE_EVENT) && Message_ShouldAdvance(play)) {

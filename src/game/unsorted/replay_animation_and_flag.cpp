@@ -17,8 +17,8 @@ void FUN_003c1a0c(Unk3C1A0C* self) {
     if (!SkelAnime_Update(self->skelAnime)) {
         self->unk_13F8 &= ~1;
     } else {
-        FUN_0046bf8c(self->skelAnime, self->skelAnime->animation, 1.0f, 0.0f,
-                     FUN_00240c08(self->skelAnime, self->skelAnime->animation), 2, 0.0f);
+        FUN_0046bf8c(self->skelAnime, self->skelAnime->unk_3C.animation, 1.0f, 0.0f,
+                     FUN_00240c08(self->skelAnime, self->skelAnime->unk_3C.animation), 2, 0.0f);
         self->unk_13F8 |= 1;
     }
 }

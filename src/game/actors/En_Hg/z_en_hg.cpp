@@ -68,7 +68,7 @@ void EnHg_HandleCutscene(EnHg* self, PlayState* play) {
                 default:
                     break;
             }
-        } else if (FUN_0022dc60(&self->skelAnime, self->skelAnime.endFrame, 2.0f / 3)) {
+        } else if (FUN_0022dc60(&self->skelAnime, self->skelAnime.unk_3C.endFrame, 2.0f / 3)) {
             switch (self->animIndex) {
                 case HG_ANIM_LEAN_FORWARD:
                     self->animIndex = HG_ANIM_REACH_FORWARD;

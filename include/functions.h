@@ -263,7 +263,8 @@ void Actor_ChangeAnimationByInfo(SkelAnime* skelAnime, struct AnimationInfo* ani
 // A second copy of Actor_ChangeAnimationByInfo; most of MM3D's actors call this one.
 void Actor_ChangeAnimationByInfo2(SkelAnime* skelAnime, struct AnimationInfo* animationInfo, s32 animIndex); // 0x2F4A40
 void FUN_00512ba4(SkelAnime* skelAnime, s32 animIndex);                                                      // 0x512BA4
-// Returns skelAnime->animation, as one instruction: the linker puts that instruction at every call (EnToto_SoundCheck).
+// Returns skelAnime->unk_3C.animation, as one instruction: the linker puts that instruction at every call
+// (EnToto_SoundCheck).
 struct AnimationHeader* FUN_00610858(SkelAnime* skelAnime); // 0x610858
 s16 FaceChange_UpdateBlinking(FaceChange* faceChange, s16 blinkIntervalBase, s16 blinkIntervalRandRange,
                               s16 blinkDuration); // 0x213988

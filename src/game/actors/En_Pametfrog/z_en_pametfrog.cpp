@@ -424,12 +424,15 @@ void EnPametfrog_MeleeAttack(EnPametfrog* self, PlayState* play) {
         }
     }
 
-    if (((self->skelAnime.animation == GEKKO_ANIM_JAB_PUNCH) && FUN_0022dc60(&self->skelAnime, 2.0f, 2.0f / 3)) ||
-        ((self->skelAnime.animation == GEKKO_ANIM_HOOK_PUNCH) && FUN_0022dc60(&self->skelAnime, 13.5f, 2.0f / 3)) ||
-        ((self->skelAnime.animation == GEKKO_ANIM_KICK) && FUN_0022dc60(&self->skelAnime, 2.0f, 2.0f / 3)) ||
-        ((self->skelAnime.animation == GEKKO_ANIM_WINDUP_PUNCH) && FUN_0022dc60(&self->skelAnime, 40.5f, 2.0f / 3))) {
+    if (((self->skelAnime.unk_3C.animation == GEKKO_ANIM_JAB_PUNCH) &&
+         FUN_0022dc60(&self->skelAnime, 2.0f, 2.0f / 3)) ||
+        ((self->skelAnime.unk_3C.animation == GEKKO_ANIM_HOOK_PUNCH) &&
+         FUN_0022dc60(&self->skelAnime, 13.5f, 2.0f / 3)) ||
+        ((self->skelAnime.unk_3C.animation == GEKKO_ANIM_KICK) && FUN_0022dc60(&self->skelAnime, 2.0f, 2.0f / 3)) ||
+        ((self->skelAnime.unk_3C.animation == GEKKO_ANIM_WINDUP_PUNCH) &&
+         FUN_0022dc60(&self->skelAnime, 40.5f, 2.0f / 3))) {
         self->collider.base.atFlags |= AT_ON;
-        if (self->skelAnime.animation == GEKKO_ANIM_KICK) {
+        if (self->skelAnime.unk_3C.animation == GEKKO_ANIM_KICK) {
             Actor_PlaySfx(&self->actor, NA_SE_EN_FROG_KICK);
         } else {
             Actor_PlaySfx(&self->actor, NA_SE_EN_FROG_PUNCH1);
@@ -665,7 +668,7 @@ static void EnPametfrog_SetupDefeatGekko(EnPametfrog* self, PlayState* play) {
 
 void EnPametfrog_FallOnGround(EnPametfrog* self, PlayState* play) {
     if (SkelAnime_Update(&self->skelAnime)) {
-        if (self->skelAnime.animation == GEKKO_ANIM_FALL_ON_GROUND) {
+        if (self->skelAnime.unk_3C.animation == GEKKO_ANIM_FALL_ON_GROUND) {
             if (self->actor.colChkInfo.health == 0) {
                 self->timer--;
                 if (self->timer == 0) {
@@ -948,7 +951,7 @@ static void func_8086A238(EnPametfrog* self) {
 void EnPametfrog_SetupWallCrawl(EnPametfrog* self) {
     if (self->actionFunc == EnPametfrog_JumpToWall) {
         FUN_00512ba4(&self->skelAnime, 6);
-        self->skelAnime.playSpeed = 1.5f;
+        self->skelAnime.unk_3C.playSpeed = 1.5f;
         EnPametfrogSkeleton_SetUnk89(&self->skelAnime, 1);
         self->collider.base.acFlags |= AC_ON;
         CopyF32(&self->actor.world.pos.y, &self->actor.focus.pos.y);

@@ -16,7 +16,7 @@ void func_80995818(EnSkb* self, PlayState* play) {
 
     Math_ApproachF(&self->actor.shape.shadowScale, 25.0f, 1.0f, 2.5f);
     Math_SmoothStepToS(&self->actor.shape.rot.x, 0, 0x10, 0x7D0, 0x64);
-    if (FUN_004cfac0(&self->skelAnime, self->skelAnime.endFrame, 2.0f / 3)) {
+    if (FUN_004cfac0(&self->skelAnime, self->skelAnime.unk_3C.endFrame, 2.0f / 3)) {
         self->actor.gravity = -2.0f;
         self->actor.shape.rot.x = 0;
         func_80995A30(self);
@@ -39,19 +39,19 @@ void func_8099599C(EnSkb* self, PlayState* play) {
 
     Math_ApproachF(&self->actor.shape.shadowScale, 0.0f, 1.0f, 2.5f);
 
-    if (FUN_004cfac0(&self->skelAnime, self->skelAnime.endFrame, 2.0f / 3)) {
+    if (FUN_004cfac0(&self->skelAnime, self->skelAnime.unk_3C.endFrame, 2.0f / 3)) {
         Actor_Kill(&self->actor);
     }
 }
 
 void FUN_002b72f4(EnSkb* self, PlayState* play) {
-    if (FUN_004cfac0(&self->skelAnime, self->skelAnime.endFrame, 2.0f / 3)) {
+    if (FUN_004cfac0(&self->skelAnime, self->skelAnime.unk_3C.endFrame, 2.0f / 3)) {
         func_80994DA8(self, play);
     }
 }
 
 void FUN_003d52b4(EnSkb* self, PlayState* play) {
-    if (FUN_004cfac0(&self->skelAnime, self->skelAnime.endFrame, 2.0f / 3)) {
+    if (FUN_004cfac0(&self->skelAnime, self->skelAnime.unk_3C.endFrame, 2.0f / 3)) {
         func_80994DA8(self, play);
     }
 }
@@ -76,7 +76,7 @@ void func_809960AC(EnSkb* self, PlayState* play) {
     }
 
     Math_SmoothStepToS(&self->actor.shape.rot.x, 0, 0x10, 0x7D0, 0x64);
-    if (FUN_004cfac0(&self->skelAnime, self->skelAnime.endFrame, 2.0f / 3) &&
+    if (FUN_004cfac0(&self->skelAnime, self->skelAnime.unk_3C.endFrame, 2.0f / 3) &&
         (self->actor.bgCheckFlags & BGCHECKFLAG_GROUND)) {
         self->actor.shape.rot.x = 0;
         self->actor.world.rot = self->actor.shape.rot;

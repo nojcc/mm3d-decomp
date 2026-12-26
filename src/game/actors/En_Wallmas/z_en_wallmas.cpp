@@ -3,7 +3,7 @@
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Wallmas/z_en_wallmas.c.
  * Function body as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, the player, which
  * EnWallmas_WaitForProximity reads as the Actor it is rather than through GET_PLAYER's cast to Player, and MM3D's:
- * SkelAnime_Update is FUN_004cfab0, Animation_OnFrame FUN_004cfac0 with its 2/3 step, skelAnime.curFrame is read
+ * SkelAnime_Update is FUN_004cfab0, Animation_OnFrame FUN_004cfac0 with its 2/3 step, skelAnime.unk_3C.curFrame is read
  * through FUN_004ab850, and the animations are indices (Animation_Change is FUN_0046bf8c, with
  * Animation_GetLastFrame FUN_00240c0c; Animation_PlayOnceSetSpeed FUN_00516e28; Animation_MorphToPlayOnce
  * FUN_00515538; Animation_PlayOnce FUN_0050f550). EnWallmas_SetupReturnToCeiling, EnWallmas_ProximityOrSwitchInit,

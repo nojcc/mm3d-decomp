@@ -198,7 +198,7 @@ s32 func_80A87880(Actor* thisx, PlayState* play) {
             break;
 
         case 3:
-            if (FUN_0022dc60(&self->skelAnime, self->skelAnime.endFrame, 2.0f / 3)) {
+            if (FUN_0022dc60(&self->skelAnime, self->skelAnime.unk_3C.endFrame, 2.0f / 3)) {
                 self->unk_364++;
                 EnTru_ChangeAnim(self, KOUME_ANIM_DRINK);
                 self->actor.world.rot.y += 0x4000;
@@ -213,7 +213,7 @@ s32 func_80A87880(Actor* thisx, PlayState* play) {
             break;
 
         case 4:
-            if (FUN_0022dc60(&self->skelAnime, self->skelAnime.endFrame, 2.0f / 3)) {
+            if (FUN_0022dc60(&self->skelAnime, self->skelAnime.unk_3C.endFrame, 2.0f / 3)) {
                 self->unk_364++;
                 EnTru_ChangeAnim(self, KOUME_ANIM_FINISHED_DRINKING);
                 ret = true;
@@ -229,7 +229,7 @@ s32 func_80A87880(Actor* thisx, PlayState* play) {
                 Actor_PlaySfx(&self->actor, NA_SE_EN_KOUME_REGAIN);
             }
 
-            if ((self->skelAnime.curFrame > 140.0f) && (self->skelAnime.curFrame < 145.0f)) {
+            if ((self->skelAnime.unk_3C.curFrame > 140.0f) && (self->skelAnime.unk_3C.curFrame < 145.0f)) {
                 func_80A86674(self);
             }
             break;
@@ -261,7 +261,7 @@ s32 func_80A87B48(Actor* thisx, PlayState* play) {
             break;
 
         case 1:
-            if (FUN_0022dc60(&self->skelAnime, self->skelAnime.endFrame, 2.0f / 3)) {
+            if (FUN_0022dc60(&self->skelAnime, self->skelAnime.unk_3C.endFrame, 2.0f / 3)) {
                 sp3E = BINANG_ROT180(Camera_GetCamDirYaw(GET_ACTIVE_CAM(play)));
                 sp4C.z = 40.0f;
                 Lib_Vec3f_TranslateAndRotateY(&self->actor.world.pos, sp3E, &sp4C, &sp40);
@@ -279,7 +279,7 @@ s32 func_80A87B48(Actor* thisx, PlayState* play) {
 
         case 2:
             if ((self->animIndex == KOUME_ANIM_HOVER1) &&
-                (fabsf(self->skelAnime.endFrame - self->skelAnime.curFrame) > 20.0f)) {
+                (fabsf(self->skelAnime.unk_3C.endFrame - self->skelAnime.unk_3C.curFrame) > 20.0f)) {
                 break;
             }
             if (DECR(self->unk_370) != 0) {
@@ -331,7 +331,7 @@ void func_80A87FD0(EnTru* self, PlayState* play) {
             if (self->animIndex == KOUME_ANIM_TRY_GET_UP) {
                 if (FUN_0022dc60(&self->skelAnime, 22.0f, 2.0f / 3)) {
                     func_80A86460(self);
-                } else if (FUN_0022dc60(&self->skelAnime, self->skelAnime.endFrame, 2.0f / 3)) {
+                } else if (FUN_0022dc60(&self->skelAnime, self->skelAnime.unk_3C.endFrame, 2.0f / 3)) {
                     self->unk_362 = FUN_001f7488(40, 20);
                     EnTru_ChangeAnim(self, KOUME_ANIM_INJURED_LYING_DOWN_MORPH);
                 }

@@ -24,7 +24,7 @@ s32 EnGm_ChangeAnim(EnGm* self, PlayState* play, s32 animIndex) {
         if (objectSlot >= 0) {
             self->animIndex = animIndex;
             didAnimChange = SubS_ChangeAnimationByInfoS(&self->skelAnime, sEnGmAnimationInfo, animIndex);
-            CopyF32(&self->animPlaySpeed, &self->skelAnime.playSpeed);
+            CopyF32(&self->animPlaySpeed, &self->skelAnime.unk_3C.playSpeed);
         }
     }
 

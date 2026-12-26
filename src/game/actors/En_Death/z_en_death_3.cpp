@@ -8,7 +8,7 @@ extern "C" {
 
 void FUN_00271f84(EnDeath* self, PlayState* play) {
     self->actionTimer++;
-    if (FUN_0022dc60(&self->skelAnime, self->skelAnime.endFrame, 2.0f / 3.0f)) {
+    if (FUN_0022dc60(&self->skelAnime, self->skelAnime.unk_3C.endFrame, 2.0f / 3.0f)) {
         self->unk_9D58 &= ~1;
         self->unk_8CB0 = 0;
         Math_ScaledStepToS(&self->actor.shape.rot.x, 0, 0x200);

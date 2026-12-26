@@ -185,7 +185,7 @@ void EnKnight_FlyingHeadDone(EnKnight* self, PlayState* play) {
 
     switch (self->subAction) {
         case KNIGHT_SUB_ACTION_FLYING_HEAD_DONE_1:
-            self->skelAnime.playSpeed = 1.0f;
+            self->skelAnime.unk_3C.playSpeed = 1.0f;
             self->subAction = KNIGHT_SUB_ACTION_FLYING_HEAD_DONE_2;
             self->timers[0] = 60;
         case KNIGHT_SUB_ACTION_FLYING_HEAD_DONE_2:

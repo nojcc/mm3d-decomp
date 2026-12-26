@@ -226,9 +226,27 @@ typedef struct CsabResource {
     /* 0x8 */ uint8_t kind; // Unk63BF7C's Update: 0 poses the joints from it, 1 gives their matrices
 } CsabResource;
 
+// What SkelAnime plays, its object at +0x3C: SkelAnime's update (0x238518) and its steps keep this address in a
+// register and read the fields from it. The field names are mm's SkelAnime's; mm has them in SkelAnime itself.
+typedef struct SkelAnimeUnk3C {
+    /* 0x00 */ struct AnimationHeader* animation; // the playing animation, an index for most (EnDinofos_JumpSlash)
+    /* 0x04 */ float morphWeight;                 // 1 when a morph starts; the update takes morphRate off it
+    /* 0x08 */ float morphRate;                   // 1 / morphFrames
+    /* 0x0C */ float curFrame;
+    /* 0x10 */ float playSpeed;  // EnNeoReeba_SetupSink's 2.0f
+    /* 0x14 */ float startFrame; // what func_808CC820 (EnVm) sets curFrame back to, as mm's sets it to startFrame
+    /* 0x18 */ float endFrame; // the frame EnSyatekiOkuta_Hide asks FUN_004cfac0 about, as mm reads skelAnime.endFrame
+    /* 0x1C */ float animLength; // oot3d's name, after endFrame; FUN_004ab850 wraps a negative frame by it
+    /* 0x20 */ int8_t taper;     // what a tapered morph was given (Animation_ChangeImpl's argument)
+    /* 0x21 */ uint8_t unk_21;   // slots 2 and 4 store an argument
+    /* 0x22 */ uint8_t unk_22;   // flags: with 4 set, 1 is for the root's x and z and 2 for its y (0x22D3B4)
+    /* 0x23 */ char unk_23[0x3];
+    /* 0x26 */ uint8_t mode;   // the ANIMMODE_* it was started with
+    /* 0x27 */ uint8_t update; // which update slot 8 runs, where mm keeps a function pointer
+} SkelAnimeUnk3C;              // size = 0x28
+
 // An actor's skeleton (docs/actors.md "Skeletons"); the player's is at +0x334. A C++ class with the vtable pointer at
-// +0x00; its vtable's address point is 0x63A1D8 and its constructor is 0x22904C. The field names after `model` are
-// mm's SkelAnime's, as Animation_ChangeImpl (0x48E850) and the update (slot 8) use them. Its size is the step between
+// +0x00; its vtable's address point is 0x63A1D8 and its constructor is 0x22904C. Its size is the step between
 // the ten skeletons EnWiz_ChangeAnim (0x2F6428) walks.
 typedef struct SkelAnime {
     virtual void vfunc_00(); // [0] 0x5A476C: puts every field back to what the constructor sets
@@ -259,20 +277,7 @@ typedef struct SkelAnime {
     /* 0x30 */ char unk_30[0x4];
     /* 0x34 */ struct Model* model; // what SkelAnime_DrawOpa queues
     /* 0x38 */ int32_t unk_38;
-    /* 0x3C */ struct AnimationHeader* animation; // the playing animation, an index for most (EnDinofos_JumpSlash)
-    /* 0x40 */ float morphWeight;                 // 1 when a morph starts; the update takes morphRate off it
-    /* 0x44 */ float morphRate;                   // 1 / morphFrames
-    /* 0x48 */ float curFrame;
-    /* 0x4C */ float playSpeed;  // EnNeoReeba_SetupSink's 2.0f
-    /* 0x50 */ float startFrame; // what func_808CC820 (EnVm) sets curFrame back to, as mm's sets it to startFrame
-    /* 0x54 */ float endFrame; // the frame EnSyatekiOkuta_Hide asks FUN_004cfac0 about, as mm reads skelAnime.endFrame
-    /* 0x58 */ float animLength; // oot3d's name, after endFrame; FUN_004ab850 wraps a negative frame by it
-    /* 0x5C */ int8_t taper;     // what a tapered morph was given (Animation_ChangeImpl's argument)
-    /* 0x5D */ uint8_t unk_5D;   // slots 2 and 4 store an argument
-    /* 0x5E */ uint8_t unk_5E;   // flags: with 4 set, 1 is for the root's x and z and 2 for its y (0x22D3B4)
-    /* 0x5F */ char unk_5F[0x3];
-    /* 0x62 */ uint8_t mode;   // the ANIMMODE_* it was started with
-    /* 0x63 */ uint8_t update; // which update slot 8 runs, where mm keeps a function pointer
+    /* 0x3C */ SkelAnimeUnk3C unk_3C;
     /* 0x64 */ char unk_64[0x18];
     /* 0x7C */ uint8_t limbCount;
     /* 0x7D */ uint8_t unk_7D;

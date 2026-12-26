@@ -15,7 +15,7 @@ extern "C" {
 // materialises it in r2, which is the argument, and stores animIndex from there.
 void func_80BDA0FC(EnPamera* self, PlayState* play) {
     if (self->unk_31E == 1) {
-        if (FUN_0022dc60(&self->skelAnime, self->skelAnime.endFrame, 2.0f / 3)) {
+        if (FUN_0022dc60(&self->skelAnime, self->skelAnime.unk_3C.endFrame, 2.0f / 3)) {
             self->unk_31E = 0;
             self->unk_310 = 0;
             self->unk_314 = 0;

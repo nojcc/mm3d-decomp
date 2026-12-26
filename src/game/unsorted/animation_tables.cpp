@@ -60,7 +60,8 @@ void FUN_002f7280(Unk2F7280* self, s32 animIndex, s32 force) {
     if (animIndex == 2 || animIndex == 3) {
         if (self->animIndex == 6 || self->animIndex == 5) {
             animIndex = 8;
-        } else if (self->animIndex == 8 && self->skelAnime.curFrame < self->skelAnime.endFrame && !force) {
+        } else if (self->animIndex == 8 && self->skelAnime.unk_3C.curFrame < self->skelAnime.unk_3C.endFrame &&
+                   !force) {
             return;
         }
     }
@@ -69,7 +70,7 @@ void FUN_002f7280(Unk2F7280* self, s32 animIndex, s32 force) {
     mode = 2;
     if (animIndex >= 2 && animIndex != 4 && animIndex != 8) {
         mode = 0;
-        if (self->skelAnime.animation == (struct AnimationHeader*)D_006251E8[animIndex]) {
+        if (self->skelAnime.unk_3C.animation == (struct AnimationHeader*)D_006251E8[animIndex]) {
             return;
         }
     }

@@ -157,11 +157,11 @@ static void EnBbfall_SetupDown(EnBbfall* self) {
 }
 
 void EnBbfall_Damage(EnBbfall* self, PlayState* play) {
-    if (self->skelAnime.animation == BUBBLE_ANIM_DAMAGE) {
+    if (self->skelAnime.unk_3C.animation == BUBBLE_ANIM_DAMAGE) {
         if (FUN_004cfab0(&self->skelAnime)) {
             Animation_MorphToLoop(&self->skelAnime, BUBBLE_ANIM_FLYING, -2.0f);
         }
-    } else if (self->skelAnime.animation == BUBBLE_ANIM_FLYING) {
+    } else if (self->skelAnime.unk_3C.animation == BUBBLE_ANIM_FLYING) {
         FUN_004cfab0(&self->skelAnime);
     }
 

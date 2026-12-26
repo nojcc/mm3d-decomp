@@ -12,7 +12,7 @@ typedef struct Unk56BA5C {
 extern "C" {
 
 void FUN_0056ba5c(Unk56BA5C* self, PlayState* play) {
-    self->skelAnime.playSpeed = 1.0f;
+    self->skelAnime.unk_3C.playSpeed = 1.0f;
     SkelAnime_Update(&self->skelAnime);
     if (FUN_0022dc60(&self->skelAnime, 4.0f, 2.0f / 3.0f)) {
         Actor_PlaySfx(&self->actor, 0x10004A9);

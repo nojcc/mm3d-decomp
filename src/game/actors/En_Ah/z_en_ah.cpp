@@ -65,7 +65,7 @@ s32 FUN_0028f87c(EnAh* self, s32 animIndex) {
     if (changeAnim) {
         self->animIndex = animIndex;
         didAnimChange = SubS_ChangeAnimationByInfoS(&self->skelAnime, sEnAhAnimationInfo, animIndex);
-        CopyF32(&self->animPlaySpeed, &self->skelAnime.playSpeed);
+        CopyF32(&self->animPlaySpeed, &self->skelAnime.unk_3C.playSpeed);
     }
 
     return didAnimChange;

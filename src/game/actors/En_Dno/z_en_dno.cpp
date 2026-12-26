@@ -38,8 +38,8 @@ void func_80A71B68(EnDno* self, PlayState* play) {
 }
 
 #ifdef NON_MATCHING
-// 28 words off: the game reads skelAnime.endFrame through the skeleton's address in r0 (add r0, r4, #0x1FC) and holds
-// play and &animIndex in the other of r7 and r8.
+// 28 words off: the game reads skelAnime.unk_3C.endFrame through the skeleton's address in r0 (add r0, r4, #0x1FC) and
+// holds play and &animIndex in the other of r7 and r8.
 void func_80A732C8(EnDno* self, PlayState* play) {
     s32 pad;
 
@@ -51,7 +51,7 @@ void func_80A732C8(EnDno* self, PlayState* play) {
                                             &self->animIndex);
         }
     } else if (self->unk_44E == 3) {
-        if (FUN_004cfac0(&self->skelAnime, self->skelAnime.endFrame, 2.0f / 3.0f)) {
+        if (FUN_004cfac0(&self->skelAnime, self->skelAnime.unk_3C.endFrame, 2.0f / 3.0f)) {
             SubS_ChangeAnimationBySpeedInfo(&self->skelAnime, sEnDnoAnimationSpeedInfo, EN_DNO_ANIM_IDLE_WITH_CANDLE,
                                             &self->animIndex);
             func_80A72438(self, play);
@@ -149,7 +149,7 @@ static void func_80A73408(EnDno* self, PlayState* play) {
         Cutscene_ActorTranslateAndYaw(&self->actor, play, cueChannel);
     }
 
-    if (FUN_004cfac0(&self->skelAnime, self->skelAnime.endFrame, 2.0f / 3)) {
+    if (FUN_004cfac0(&self->skelAnime, self->skelAnime.unk_3C.endFrame, 2.0f / 3)) {
         switch (self->animIndex) {
             case EN_DNO_ANIM_SHOCK_START:
                 SubS_ChangeAnimationBySpeedInfo(&self->skelAnime, sEnDnoAnimationSpeedInfo, EN_DNO_ANIM_SHOCK_LOOP,

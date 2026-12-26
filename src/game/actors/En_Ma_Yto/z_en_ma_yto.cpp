@@ -244,7 +244,7 @@ void EnMaYto_Update(Actor* thisx, PlayState* play) {
 
 #ifdef NON_MATCHING
 // 26 words off: the game keeps sCueId's address in r5, play in r6 and cueChannel in r7 (armcc: r7, r5, r6), and
-// reads endFrame through a base of &skelAnime.animation, branching where armcc uses ldreq/cmpeq.
+// reads endFrame through a base of &skelAnime.unk_3C.animation, branching where armcc uses ldreq/cmpeq.
 void EnMaYto_WarmFuzzyFeelingCs(EnMaYto* self, PlayState* play) {
     if (Cutscene_IsCueInChannel(play, CS_CMD_ACTOR_CUE_556)) {
         s32 cueChannel = Cutscene_GetCueChannel(play, CS_CMD_ACTOR_CUE_556);
@@ -279,8 +279,8 @@ void EnMaYto_WarmFuzzyFeelingCs(EnMaYto* self, PlayState* play) {
         }
 
         Cutscene_ActorTranslateAndYaw(&self->actor, play, cueChannel);
-        if ((sEnMaYtoCueId == 2) && (self->skelAnime.animation == CREMIA_ANIM_HUG_START) &&
-            FUN_0022dc60(&self->skelAnime, self->skelAnime.endFrame, 2.0f / 3)) {
+        if ((sEnMaYtoCueId == 2) && (self->skelAnime.unk_3C.animation == CREMIA_ANIM_HUG_START) &&
+            FUN_0022dc60(&self->skelAnime, self->skelAnime.unk_3C.endFrame, 2.0f / 3)) {
             EnMaYto_ChangeAnim(self, CREMIA_ANIM_20);
         }
     } else {

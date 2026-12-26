@@ -30,7 +30,7 @@ void FUN_0049d264(Actor* thisx, PlayState* play) {
     Vec3f_CopyWords(&self->actor.focus.pos, &self->actor.world.pos);
     self->actor.focus.pos.y += 30.0f;
     SkelAnime_Update(&self->skelAnime);
-    if (self->skelAnime.animation != (struct AnimationHeader*)18) {
+    if (self->skelAnime.unk_3C.animation != (struct AnimationHeader*)18) {
         Actor_TrackPlayer(play, &self->actor, &self->headRot, &self->torsoRot, self->actor.focus.pos);
     } else {
         Actor_TrackNone(&self->headRot, &self->torsoRot);

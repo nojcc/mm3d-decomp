@@ -253,7 +253,7 @@ static void func_80926318(ObjKibako* self, PlayState* play) {
     if (self->actor.xzDistToPlayer < 100.0f) {
         angle = self->actor.yawTowardsPlayer - GET_PLAYER(play)->actor.world.rot.y;
         if (ABS_ALT(angle) > 0x5555) {
-            if (!KIBAKO_BANK_INDEX(&self->actor) || ((self->skelAnime.animation == KIBAKO_ANIM_2) &&
+            if (!KIBAKO_BANK_INDEX(&self->actor) || ((self->skelAnime.unk_3C.animation == KIBAKO_ANIM_2) &&
                                                      FUN_0022dc60(&self->skelAnime, self->endFrame, 2.0f / 3))) {
                 Actor_OfferGetItem(&self->actor, play, GI_NONE, 36.0f, 30.0f);
             }
@@ -353,7 +353,8 @@ void ObjKibako_Idle(ObjKibako* self, PlayState* play) {
     if (KIBAKO_BANK_INDEX(&self->actor)) {
         FUN_004cfab0(&self->skelAnime);
         if (self->isOccupied) {
-            if ((self->skelAnime.animation == KIBAKO_ANIM_0) || (self->skelAnime.animation == KIBAKO_ANIM_1)) {
+            if ((self->skelAnime.unk_3C.animation == KIBAKO_ANIM_0) ||
+                (self->skelAnime.unk_3C.animation == KIBAKO_ANIM_1)) {
                 if (FUN_0022dc60(&self->skelAnime, self->endFrame, 2.0f / 3)) {
                     self->endFrame = FUN_00240c08(&self->skelAnime, KIBAKO_ANIM_1);
                     FUN_0046bf8c(&self->skelAnime, KIBAKO_ANIM_1, 1.0f, 0.0f, self->endFrame, ANIMMODE_LOOP, 0.0f);
@@ -362,7 +363,7 @@ void ObjKibako_Idle(ObjKibako* self, PlayState* play) {
                 self->endFrame = FUN_00240c08(&self->skelAnime, KIBAKO_ANIM_0);
                 FUN_0046bf8c(&self->skelAnime, KIBAKO_ANIM_0, 1.0f, 0.0f, self->endFrame, ANIMMODE_ONCE, 0.0f);
             }
-        } else if (self->skelAnime.animation != KIBAKO_ANIM_2) {
+        } else if (self->skelAnime.unk_3C.animation != KIBAKO_ANIM_2) {
             self->endFrame = FUN_00240c08(&self->skelAnime, KIBAKO_ANIM_2);
             FUN_0046bf8c(&self->skelAnime, KIBAKO_ANIM_2, 1.0f, 0.0f, self->endFrame, ANIMMODE_ONCE, -4.0f);
         }

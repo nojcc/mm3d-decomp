@@ -374,7 +374,7 @@ s32 SubS_ArePlayerAndActorFacing(PlayState* play, Actor* actor, void* data) {
 void SubS_ChangeAnimationBySpeedInfo(SkelAnime* skelAnime, AnimationSpeedInfo* animationInfo, s32 nextAnimIndex,
                                      s32* curAnimIndex) {
     AnimationSpeedInfo* animation = &animationInfo[nextAnimIndex];
-    f32 startFrame = skelAnime->curFrame;
+    f32 startFrame = skelAnime->unk_3C.curFrame;
     f32 endFrame;
     f32 morphFrames;
 

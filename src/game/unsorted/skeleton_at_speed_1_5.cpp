@@ -16,7 +16,7 @@ typedef struct Unk328F54 {
 extern "C" {
 
 static inline void SetSpeed(SkelAnime* skelAnime, f32 playSpeed, u8 unk_89) {
-    skelAnime->playSpeed = playSpeed;
+    skelAnime->unk_3C.playSpeed = playSpeed;
     skelAnime->unk_89 = unk_89;
 }
 

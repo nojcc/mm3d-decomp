@@ -14,7 +14,7 @@ void FUN_0029c824(EnAn* self, PlayState* play) {
             self->unk_FB2++;
             break;
         case 1:
-            if (FUN_0022dc60(&self->skelAnime, self->skelAnime.endFrame, 2.0f / 3.0f)) {
+            if (FUN_0022dc60(&self->skelAnime, self->skelAnime.unk_3C.endFrame, 2.0f / 3.0f)) {
                 EnAn_ChangeAnim(self, play, 2);
                 self->stateFlags &= ~0x200;
                 self->stateFlags |= 0x20;

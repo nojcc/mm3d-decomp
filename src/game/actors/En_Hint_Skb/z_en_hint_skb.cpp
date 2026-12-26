@@ -4,7 +4,7 @@
  * Function bodies as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and the MM3D
  * differences below.
  * func_80C1FE0C, func_80C1FE30, func_80C1FF30, func_80C21414, func_80C20484, func_80C20274 and func_80C208BC are
- * static: MM3D inlines them. skelAnime.animation holds the skeleton's index of gStalchildSitLaughAnim
+ * static: MM3D inlines them. skelAnime.unk_3C.animation holds the skeleton's index of gStalchildSitLaughAnim
  * (STALCHILD_ANIM_SIT_LAUGH, 15) where mm holds the animation.
  * func_80C1FF30 (inlined into func_80C2016C) changes to sAnimationInfo entry 15 where the action was FUN_0049ddd0 and
  * to STALCHILD_HINT_ANIM_ATTACK otherwise (mm always to STALCHILD_HINT_ANIM_ATTACK), and clears MM3D's unk_FE4.
@@ -66,7 +66,7 @@ static void func_80C20484(EnHintSkb* self) {
 }
 
 static void func_80C20274(EnHintSkb* self) {
-    if (self->skelAnime.animation == STALCHILD_ANIM_SIT_LAUGH) {
+    if (self->skelAnime.unk_3C.animation == STALCHILD_ANIM_SIT_LAUGH) {
         self->actor.world.rot.y = self->actor.yawTowardsPlayer;
         Actor_ChangeAnimationByInfo(&self->skelAnime, sEnHintSkbAnimationInfo, STALCHILD_HINT_ANIM_STAND_UP_MORPH_8);
         self->actor.gravity = -1.0f;
@@ -99,7 +99,7 @@ void func_80C2016C(EnHintSkb* self, PlayState* play) {
         if (self->actor.colChkInfo.health == 0) {
             SoundSource_PlaySfxAtFixedWorldPos(play, &self->actor.world.pos, 40, NA_SE_EN_STALKID_DEAD);
             func_80C20484(self);
-        } else if (self->skelAnime.animation == STALCHILD_ANIM_SIT_LAUGH) {
+        } else if (self->skelAnime.unk_3C.animation == STALCHILD_ANIM_SIT_LAUGH) {
             func_80C1FE0C(self);
         } else if (func_80C21414(self)) {
             func_80C1FF30(self);
@@ -153,7 +153,7 @@ void func_80C2077C(EnHintSkb* self, PlayState* play) {
         self->actor.flags |= (ACTOR_FLAG_ATTENTION_ENABLED | ACTOR_FLAG_HOSTILE);
         self->actor.hintId = TATL_HINT_ID_STALCHILD;
         self->actor.textId = 0;
-        if (self->skelAnime.animation == STALCHILD_ANIM_SIT_LAUGH) {
+        if (self->skelAnime.unk_3C.animation == STALCHILD_ANIM_SIT_LAUGH) {
             func_80C1FE0C(self);
         } else {
             func_80C1FE30(self);
@@ -167,7 +167,7 @@ void func_80C2077C(EnHintSkb* self, PlayState* play) {
             self->unk_3DC = 1;
             Message_StartTextbox(play, 0x1147, &self->actor);
             self->unk_3E6 = 0x1147;
-            if (self->skelAnime.animation == STALCHILD_ANIM_SIT_LAUGH) {
+            if (self->skelAnime.unk_3C.animation == STALCHILD_ANIM_SIT_LAUGH) {
                 FUN_00606b1c(MessageMgr_Get()->window, 1);
                 self->actor.speed = 2.4f;
                 self->actor.gravity = -1.0f;

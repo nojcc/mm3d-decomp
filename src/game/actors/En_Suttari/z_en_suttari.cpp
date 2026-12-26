@@ -389,7 +389,7 @@ static Actor* EnSuttari_GetActorById(PlayState* play, s16 actorId) {
 }
 
 static void func_80BAB374(EnSuttari* self, PlayState* play) {
-    s16 curFrame = self->skelAnime.curFrame;
+    s16 curFrame = self->skelAnime.unk_3C.curFrame;
     Vec3f sp38;
 
     if ((curFrame % 3) == 0) {

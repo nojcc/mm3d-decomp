@@ -79,9 +79,9 @@ functions confirm the pointer roles: `FUN_00200e64` consumes `+0x210`,
 | `+0x210` | `rightHandDLists` | default per-form right-hand mesh-table pointer |
 | `+0x214` | `leftHandDLists` | default per-form left-hand mesh-table pointer |
 | `+0x218` | `sheathDLists` | default per-form sheath mesh-table pointer |
-| `+0x370` | `skelAnime.animation` identity | both hand selectors compare exact retail animation IDs |
-| `+0x37c` | `skelAnime.curFrame` | bottle in/out thresholds `12.0f`/`36.0f` and Zora guitar threshold `6.0f` |
-| `+0x380` | `skelAnime.endFrame` | sign selects the direction of the bottle item-change threshold |
+| `+0x370` | `skelAnime.unk_3C.animation` identity | both hand selectors compare exact retail animation IDs |
+| `+0x37c` | `skelAnime.unk_3C.curFrame` | bottle in/out thresholds `12.0f`/`36.0f` and Zora guitar threshold `6.0f` |
+| `+0x380` | `skelAnime.unk_3C.playSpeed` | sign selects the direction of the bottle item-change threshold |
 | `+0xe14` | `actionFunc` | Bremen-march, ExchangeItem, and `0x00200764` = typed `Player_Action_95` (Deku spin) callback identities |
 | `+0x11db0` | `stateFlags1` | hand selectors consume typed movement, swim, carry, and Zora-boomerang flags |
 | `+0x11db8` | `stateFlags3` | Deku-stick group 27 is hidden while bit `0x04000000` is set |
@@ -463,7 +463,7 @@ Player + 0x11e4e == 0 &&
 FUN_0022dc64(40.0f, 0.0f, Player + 0x334) != 0
 ```
 
-It then copies `skelAnime.endFrame` (`+0x388`) to `skelAnime.curFrame`
+It then copies `skelAnime.unk_3C.endFrame` (`+0x388`) to `skelAnime.unk_3C.curFrame`
 (`+0x37c`) and ORs bit `0x10000`. The constants are literal-pool values
 `0x42480000` and `0x42200000` (40.0f). The former shares 50.0f's IEEE-754
 encoding, but retail reaches it through an integer `ldr`/signed-`cmp`/`ble`

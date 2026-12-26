@@ -14,7 +14,7 @@ extern "C" {
 // it in r5 and uses r6 for the actor+0x200 base.
 static void func_80B2CD14(EnPoh* self) {
     FUN_00512ba4(&self->skelAnime, 2);
-    self->skelAnime.playSpeed = 1.0f;
+    self->skelAnime.unk_3C.playSpeed = 1.0f;
     self->skelAnime.unk_89 = 0;
     self->actionFunc = func_80B2CD64;
     self->unk_18E = 0;

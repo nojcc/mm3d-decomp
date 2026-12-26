@@ -15,12 +15,12 @@ static inline s32 LastFrame(SkelAnime* skelAnime, struct AnimationHeader* animat
 extern "C" {
 
 void FUN_0022d32c(SkelAnime* skelAnime, struct AnimationHeader* animation) {
-    skelAnime->animation = animation;
+    skelAnime->unk_3C.animation = animation;
     if (skelAnime->zarInfo != NULL && skelAnime->vfunc_18(animation) != NULL) {
         f32 endFrame = LastFrame(skelAnime, animation);
 
-        skelAnime->endFrame = endFrame;
-        skelAnime->animLength = endFrame + 1.0f;
+        skelAnime->unk_3C.endFrame = endFrame;
+        skelAnime->unk_3C.animLength = endFrame + 1.0f;
     }
 }
 }

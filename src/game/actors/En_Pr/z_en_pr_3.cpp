@@ -61,17 +61,17 @@ void func_80A32B20(EnPr* self, PlayState* play) {
     func_80A324E0(self, play);
 
     if (!(player->stateFlags1 & PLAYER_STATE1_8000000)) {
-        self->skelAnime.playSpeed = 1.5f;
+        self->skelAnime.unk_3C.playSpeed = 1.5f;
         self->actor.speed = 1.0f;
         func_80A32854(self);
     } else if (self->unk_2C8 < sqrtf(SQ(player->actor.world.pos.x - self->actor.home.pos.x) +
                                      SQ(player->actor.world.pos.z - self->actor.home.pos.z))) {
-        self->skelAnime.playSpeed = 1.5f;
+        self->skelAnime.unk_3C.playSpeed = 1.5f;
         self->actor.speed = 1.0f;
         func_80A32854(self);
     } else if (!func_80A325E4(self) && (self->actor.xzDistToPlayer < 200.0f) &&
                (fabsf(player->actor.world.pos.y - self->actor.world.pos.y) < 80.0f)) {
-        self->skelAnime.playSpeed = 1.5f;
+        self->skelAnime.unk_3C.playSpeed = 1.5f;
         func_80A32CDC(self);
     }
 }

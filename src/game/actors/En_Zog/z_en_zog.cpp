@@ -272,8 +272,8 @@ void func_80B94A00(EnZog* self, PlayState* play) {
         return;
     }
 
-    if ((self->skelAnime.curFrame >= 35.0f) ||
-        ((self->skelAnime.curFrame >= 10.0f) && (self->skelAnime.curFrame <= 24.0f))) {
+    if ((self->skelAnime.unk_3C.curFrame >= 35.0f) ||
+        ((self->skelAnime.unk_3C.curFrame >= 10.0f) && (self->skelAnime.unk_3C.curFrame <= 24.0f))) {
         self->actor.speed = 0.0f;
     } else {
         self->actor.speed = 1.5f;

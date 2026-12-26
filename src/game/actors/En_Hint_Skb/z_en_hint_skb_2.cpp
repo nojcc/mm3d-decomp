@@ -16,7 +16,7 @@ void func_80C1FE30(EnHintSkb* self); // 0x45A218
 void func_80C1FF30(EnHintSkb* self); // 0x49DD5C
 
 static void func_80C2003C(EnHintSkb* self) {
-    FUN_0046bf8c(&self->skelAnime, STALCHILD_ANIM_ATTACK, -0.4f, self->skelAnime.curFrame - 1.0f, 0.0f,
+    FUN_0046bf8c(&self->skelAnime, STALCHILD_ANIM_ATTACK, -0.4f, self->skelAnime.unk_3C.curFrame - 1.0f, 0.0f,
                  ANIMMODE_ONCE_INTERP, 0.0f);
     self->collider.base.atFlags &= ~AT_BOUNCED;
     self->actionFunc = FUN_003cfa74;
@@ -43,7 +43,7 @@ void func_80C1FF88(EnHintSkb* self, PlayState* play) {
         self->unk_FE4 = 1;
     } else if (FUN_004cfac0(&self->skelAnime, 6.0f, 2.0f / 3)) {
         self->unk_FE4 = 0;
-    } else if (FUN_004cfac0(&self->skelAnime, self->skelAnime.endFrame, 2.0f / 3)) {
+    } else if (FUN_004cfac0(&self->skelAnime, self->skelAnime.unk_3C.endFrame, 2.0f / 3)) {
         if (func_80C21414(self) && (Player_GetMask(play) != PLAYER_MASK_CAPTAIN)) {
             func_80C1FF30(self);
         } else {

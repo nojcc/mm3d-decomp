@@ -51,7 +51,7 @@ static void EnSyatekiDekunuts_SetupLookAround(EnSyatekiDekunuts* self) {
 }
 
 void EnSyatekiDekunuts_Emerge(EnSyatekiDekunuts* self, PlayState* play) {
-    if (FUN_004cfac0(&self->skelAnime, self->skelAnime.endFrame, 2.0f / 3)) {
+    if (FUN_004cfac0(&self->skelAnime, self->skelAnime.unk_3C.endFrame, 2.0f / 3)) {
         EnSyatekiDekunuts_SetupLookAround(self);
     }
 
@@ -85,7 +85,7 @@ void EnSyatekiDekunuts_Burrow(EnSyatekiDekunuts* self, PlayState* play) {
     EnSyatekiMan* syatekiMan = (EnSyatekiMan*)self->actor.parent;
 
     if (syatekiMan->shootingGameState == SG_GAME_STATE_RUNNING) {
-        if ((self->timer > 240) && FUN_004cfac0(&self->skelAnime, self->skelAnime.endFrame, 2.0f / 3)) {
+        if ((self->timer > 240) && FUN_004cfac0(&self->skelAnime, self->skelAnime.unk_3C.endFrame, 2.0f / 3)) {
             self->timer = 0;
             EnSyatekiDekunuts_SetupWaitToEmerge(self);
         } else {

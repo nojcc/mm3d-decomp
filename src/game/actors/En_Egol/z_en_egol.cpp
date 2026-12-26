@@ -265,7 +265,7 @@ void EnEgol_Slam(EnEgol* self, PlayState* play) {
     }
     if (curFrame >= self->animEndFrame) {
         EnEgol_SetupSlamWait(self);
-    } else if ((self->skelAnime.curFrame <= 17.0f) && (self->skelAnime.curFrame >= 10.0f)) {
+    } else if ((self->skelAnime.unk_3C.curFrame <= 17.0f) && (self->skelAnime.unk_3C.curFrame >= 10.0f)) {
         CollisionCheck_SetAT(play, &play->colChkCtx, &self->bodyCollider.base);
     }
 }

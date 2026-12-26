@@ -96,7 +96,7 @@ static void EnInsect_UpdateCrawlSfx(EnInsect* self) {
 
     Actor_PlaySfx(&self->actor, NA_SE_EN_MUSI_WALK);
 
-    self->crawlSoundDelay = 3.0f / CLAMP_MIN(self->skelAnime.playSpeed, 0.1f);
+    self->crawlSoundDelay = 3.0f / CLAMP_MIN(self->skelAnime.unk_3C.playSpeed, 0.1f);
     if (self->crawlSoundDelay < 3) {
         self->crawlSoundDelay = 3;
     }
@@ -125,14 +125,14 @@ static void EnInsect_SetupCaught(EnInsect* self) {
     Actor_SetScale(&self->actor, 0.001f);
     self->actor.draw = NULL;
     self->actor.speed = 0.0f;
-    self->skelAnime.playSpeed = 0.3f * 2.0f / 3.0f;
+    self->skelAnime.unk_3C.playSpeed = 0.3f * 2.0f / 3.0f;
     self->actionFunc = EnInsect_Caught;
     self->insectFlags &= ~INSECT_FLAG_CRAWLING;
 }
 
 static void EnInsect_SetupDig(EnInsect* self) {
     self->actionTimer = 90;
-    self->skelAnime.playSpeed = 1.9f * 2.0f / 3.0f;
+    self->skelAnime.unk_3C.playSpeed = 1.9f * 2.0f / 3.0f;
     Actor_PlaySfx(&self->actor, NA_SE_EN_STALTURA_BOUND);
     Math_Vec3f_Copy(&self->actor.home.pos, &self->actor.world.pos);
     self->actionFunc = EnInsect_Dig;
@@ -217,7 +217,7 @@ void EnInsect_SlowDown(EnInsect* self, PlayState* play) {
     Math_SmoothStepToF(&self->actor.speed, 0.0f, 0.1f, 0.5f, 0.0f);
 
     playSpeed = (Rand_ZeroOne() * 0.8f) + (self->actor.speed * 1.2f);
-    self->skelAnime.playSpeed = CLAMP(playSpeed, 0.0f, 1.9f) * 2.0f / 3.0f;
+    self->skelAnime.unk_3C.playSpeed = CLAMP(playSpeed, 0.0f, 1.9f) * 2.0f / 3.0f;
 
     FUN_004cfab0(&self->skelAnime);
     self->actor.shape.rot.y = self->actor.world.rot.y;
@@ -257,7 +257,7 @@ void EnInsect_Crawl(EnInsect* self, PlayState* play) {
     self->actor.shape.rot.y = self->actor.world.rot.y;
 
     playSpeed = self->actor.speed * 1.4f;
-    self->skelAnime.playSpeed = CLAMP(playSpeed, 0.7f, 1.9f) * 2.0f / 3.0f;
+    self->skelAnime.unk_3C.playSpeed = CLAMP(playSpeed, 0.7f, 1.9f) * 2.0f / 3.0f;
     FUN_004cfab0(&self->skelAnime);
 
     if (self->actionTimer <= 0) {
@@ -305,7 +305,7 @@ void EnInsect_RunFromPlayer(EnInsect* self, PlayState* play) {
     self->actor.shape.rot.y = self->actor.world.rot.y;
 
     playSpeed = self->actor.speed * 1.6f;
-    self->skelAnime.playSpeed = CLAMP(playSpeed, 0.8f, 1.9f) * 2.0f / 3.0f;
+    self->skelAnime.unk_3C.playSpeed = CLAMP(playSpeed, 0.8f, 1.9f) * 2.0f / 3.0f;
     FUN_004cfab0(&self->skelAnime);
 
     if ((self->actionTimer <= 0) || !playerIsClose) {
@@ -388,7 +388,7 @@ void EnInsect_WalkOnWater(EnInsect* self, PlayState* play) {
     self->actor.world.pos.y += self->actor.depthInWater * (2.0f / 3.0f);
 
     playSpeed = self->actionTimer * 0.018f;
-    self->skelAnime.playSpeed = CLAMP(playSpeed, 0.1f, 1.9f) * 2.0f / 3.0f;
+    self->skelAnime.unk_3C.playSpeed = CLAMP(playSpeed, 0.1f, 1.9f) * 2.0f / 3.0f;
     FUN_004cfab0(&self->skelAnime);
 
     if (self->actionTimer > 120) {
@@ -396,11 +396,11 @@ void EnInsect_WalkOnWater(EnInsect* self, PlayState* play) {
         self->unk_310 += FUN_00376320(-300, 600);
     }
 
-    temp = self->skelAnime.playSpeed * 200.0f;
+    temp = self->skelAnime.unk_3C.playSpeed * 200.0f;
     self->unk_30E = CLAMP(self->unk_30E, -temp, temp);
     self->actor.world.rot.y += self->unk_30E;
 
-    temp = self->skelAnime.playSpeed * 1000.0f;
+    temp = self->skelAnime.unk_3C.playSpeed * 1000.0f;
     self->unk_310 = CLAMP(self->unk_310, -temp, temp);
 
     self->actor.shape.rot.y += self->unk_310;

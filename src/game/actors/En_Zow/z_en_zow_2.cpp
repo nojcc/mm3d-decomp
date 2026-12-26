@@ -18,7 +18,7 @@ void func_80BDD350(EnZow* self, PlayState* play) {
         Actor_PlaySfx(&self->actor, NA_SE_EV_DIVE_WATER);
         func_80BDCDA8(self, self->unk_2D0);
         self->actor.flags &= ~ACTOR_FLAG_ATTENTION_ENABLED;
-        self->skelAnime.playSpeed = 0.0f;
+        self->skelAnime.unk_3C.playSpeed = 0.0f;
         self->actor.velocity.y = -4.0f;
     }
 
@@ -35,7 +35,7 @@ void func_80BDD350(EnZow* self, PlayState* play) {
         self->actionFunc = func_80BDD79C;
     }
 
-    if (self->skelAnime.playSpeed <= 0.0f) {
+    if (self->skelAnime.unk_3C.playSpeed <= 0.0f) {
         if (self->unk_2CE > 5) {
             self->unk_2CE -= 5;
             return;

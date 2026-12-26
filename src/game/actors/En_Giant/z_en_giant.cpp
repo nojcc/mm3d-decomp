@@ -64,7 +64,7 @@ static s32 EnGiant_IsImprisoned(EnGiant* self) {
 static void EnGiant_UpdateAlpha(EnGiant* self) {
     switch (self->cueId) {
         case GIANT_CUEID_FALLING_OVER:
-            if ((self->skelAnime.curFrame >= 90.0f) && (self->alpha > 0)) {
+            if ((self->skelAnime.unk_3C.curFrame >= 90.0f) && (self->alpha > 0)) {
                 self->alpha -= 8;
             }
             break;

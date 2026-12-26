@@ -6,17 +6,6 @@
 #include "global.h"
 #include "unk_443e5c.h"
 
-// The animation's state inside a SkelAnime, from +0x3C. The game takes its address by itself.
-struct AnimState {
-    /* 0x00 */ struct AnimationHeader* animation;
-    /* 0x04 */ f32 morphWeight;
-    /* 0x08 */ f32 morphRate;
-    /* 0x0C */ f32 curFrame;
-    /* 0x10 */ f32 playSpeed;
-    /* 0x14 */ f32 startFrame;
-    /* 0x18 */ f32 endFrame;
-}; // size = 0x1C
-
 extern "C" {
 
 void FUN_00443e5c(Unk443E5C* self, PlayState* play) {
@@ -25,7 +14,7 @@ void FUN_00443e5c(Unk443E5C* self, PlayState* play) {
     f32 dz = player->actor.world.pos.z - self->actor.world.pos.z;
     self->actor.world.rot.y = Math_Atan2S(dx, dz);
     SkelAnime* skelAnime = &self->skelAnime;
-    AnimState* state = (AnimState*)&self->skelAnime.animation;
+    SkelAnimeUnk3C* state = &self->skelAnime.unk_3C;
     if (FUN_004cfac0(skelAnime, state->endFrame, 1.0f / 1.5f)) {
         Animation_MorphToLoop(skelAnime, (struct AnimationHeader*)5, 0.0f);
         self->actionFunc = FUN_003e8a74;
@@ -34,7 +23,7 @@ void FUN_00443e5c(Unk443E5C* self, PlayState* play) {
 
 void FUN_00443ee8(Unk443E5C* self) {
     SkelAnime* skelAnime = &self->skelAnime;
-    AnimState* state = (AnimState*)&self->skelAnime.animation;
+    SkelAnimeUnk3C* state = &self->skelAnime.unk_3C;
     if (FUN_004cfac0(skelAnime, state->endFrame, 1.0f / 1.5f)) {
         self->actionFunc = FUN_0046cd90;
     }
@@ -42,7 +31,7 @@ void FUN_00443ee8(Unk443E5C* self) {
 
 void FUN_004e7aec(Unk443E5C* self) {
     SkelAnime* skelAnime = &self->skelAnime;
-    AnimState* state = (AnimState*)&self->skelAnime.animation;
+    SkelAnimeUnk3C* state = &self->skelAnime.unk_3C;
     if (FUN_004cfac0(skelAnime, state->endFrame, 1.0f / 1.5f)) {
         self->timer = 180;
         self->actor.speed = 0.0f;
@@ -53,7 +42,7 @@ void FUN_004e7aec(Unk443E5C* self) {
 
 void FUN_004eeb08(Unk443E5C* self) {
     SkelAnime* skelAnime = &self->skelAnime;
-    AnimState* state = (AnimState*)&self->skelAnime.animation;
+    SkelAnimeUnk3C* state = &self->skelAnime.unk_3C;
     if (FUN_004cfac0(skelAnime, state->endFrame, 1.0f / 1.5f)) {
         Animation_MorphToLoop(skelAnime, (struct AnimationHeader*)5, 0.0f);
         self->actionFunc = FUN_003e8a74;

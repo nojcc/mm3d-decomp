@@ -12,7 +12,7 @@ extern "C" {
 void func_80B71354(EnRailSkb* self); // 0x4A3630
 
 void FUN_004a3690(EnRailSkb* self, PlayState* play) {
-    if (FUN_0022dc60(&self->skelAnime, self->skelAnime.endFrame, 2.0f / 3.0f)) {
+    if (FUN_0022dc60(&self->skelAnime, self->skelAnime.unk_3C.endFrame, 2.0f / 3.0f)) {
         if ((self->actor.xzDistToPlayer > 65.0f) || (Player_GetMask(play) == PLAYER_MASK_CAPTAIN)) {
             FUN_0045d368(self);
         } else {

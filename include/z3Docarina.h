@@ -169,6 +169,8 @@ struct OcarinaMgrUnk00Owner {
     /* 0x0 */ char unk_00[0x8];
     /* 0x8 */ OcarinaMgrUnk00* unk_08;
     /* 0xC */ OcarinaMgrUnk00* unk_0C;
+    /* 0x10 */ char unk_10[0x9C];
+    /* 0xAC */ s32 id; // -1 until it is given one
 };
 
 extern "C" {

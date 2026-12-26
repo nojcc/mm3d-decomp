@@ -18,7 +18,7 @@ void EnIk_SetupWalk(EnIk* self) {
 
 void EnIk_TakeOutAxe(EnIk* self, PlayState* play) {
     if (SkelAnime_Update(&self->skelAnime)) {
-        if (self->skelAnime.animation != (struct AnimationHeader*)1) {
+        if (self->skelAnime.unk_3C.animation != (struct AnimationHeader*)1) {
             FUN_0046bf8c(&self->skelAnime, (struct AnimationHeader*)1, (self->drawArmorFlags == 0) ? 1.0f : 1.5f, 0.0f,
                          FUN_00240c08(&self->skelAnime, (struct AnimationHeader*)1), 3, 0.0f);
         } else {

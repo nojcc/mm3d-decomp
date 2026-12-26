@@ -2,7 +2,7 @@
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0), commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69,
  * src/overlays/actors/ovl_En_Al/z_en_al.c.
  * FUN_0028f8dc (0x28F8DC) is mm's EnAl_ChangeAnim, unchanged; its shape is shared, so the symbol is FUN_.
- * `this` is `self`. It copies skelAnime.playSpeed to animPlaySpeed with CopyF32.
+ * `this` is `self`. It copies skelAnime.unk_3C.playSpeed to animPlaySpeed with CopyF32.
  * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6). */
 #include "game/actors/En_Al/z_en_al.h"
 
@@ -23,7 +23,7 @@ s32 FUN_0028f8dc(EnAl* self, s32 animIndex) {
     if (changeAnim) {
         self->animIndex = animIndex;
         didAnimChange = SubS_ChangeAnimationByInfoS(&self->skelAnime, sEnAlAnimationInfo, animIndex);
-        CopyF32(&self->animPlaySpeed, &self->skelAnime.playSpeed);
+        CopyF32(&self->animPlaySpeed, &self->skelAnime.unk_3C.playSpeed);
     }
 
     return didAnimChange;

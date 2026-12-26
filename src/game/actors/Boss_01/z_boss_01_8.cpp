@@ -15,8 +15,8 @@ void FUN_0055b618(Boss01* self, PlayState* play) {
         Boss01_SetupWait(self, play, 100);
     }
     self->unk_0210 = 2;
-    if (self->skelAnime.curFrame >= 3.0f) {
-        if (self->skelAnime.curFrame <= 8.0f) {
+    if (self->skelAnime.unk_3C.curFrame >= 3.0f) {
+        if (self->skelAnime.unk_3C.curFrame <= 8.0f) {
             self->unk_359 = 1;
         }
     }

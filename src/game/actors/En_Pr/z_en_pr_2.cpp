@@ -13,7 +13,7 @@ extern "C" {
 // func_80A32AF8 also stores playSpeed after unk_206; the game stores playSpeed first.
 static void func_80A32AF8(EnPr* self) {
     self->unk_206 = 4;
-    self->skelAnime.playSpeed = 3.0f;
+    self->skelAnime.unk_3C.playSpeed = 3.0f;
     self->actionFunc = func_80A32B20;
 }
 

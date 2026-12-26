@@ -13386,3 +13386,6 @@ run,address,name,outcome,words_off,reason
 48,005d59bc,FUN_005d59bc,near_miss,9,"retry (the search for the lowest priority is an inline walk): 30 more forms; the game reads the limit before it limits the player's priority, and its loop tests at the top"
 48,005d0fec,FUN_005d0fec,near_miss,16,"retry (the last store is a one-instruction setter): 28 more forms; the limit's read and the loop's test, as in 0x5D59BC"
 48,005d5ae0,FUN_005d5ae0,near_miss,5,"retry (the walk uses the list's iterator): 12 more forms; the game copies the list's address and keeps the answer in r0, RVCT the other way round"
+49,0014db3c,FUN_0014db3c,match,0,retry (the sound's handle has a getter for its id): stops the sound D_006A0DE4 names and sets its byte; in src/game/unsorted/stop_sound_6a0de4.cpp
+49,0023cc00,FUN_0023cc00,near_miss,1,"retry (SkelAnime's object at +0x3C is a member): SkelAnime's step that plays once, mm's SkelAnime_Once; about 70 forms. The first comparison loads the two frames in the other order; it matches only if that one comparison reads them through self and the rest through a reference"
+49,00238518,_ZN9SkelAnime8vfunc_20EP9PlayState,near_miss,2,"retry (SkelAnime's object at +0x3C is a member): SkelAnime's update, mm's update functions inlined in a switch; about 150 forms. The game clears r6 and copies it to r5, RVCT the other way round"

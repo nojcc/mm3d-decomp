@@ -6,7 +6,7 @@
 extern "C" {
 
 s32 FUN_0045cd6c(EnPoComposer* self) {
-    if (self->unk_A9A == 0 && FUN_004cfac0(&self->skelAnime, self->skelAnime.endFrame, 2.0f / 3.0f)) {
+    if (self->unk_A9A == 0 && FUN_004cfac0(&self->skelAnime, self->skelAnime.unk_3C.endFrame, 2.0f / 3.0f)) {
         self->unk_A9A++;
         FUN_004e39d8(&self->skelAnime, sEnPoComposerAnimationInfo, 6);
     }

@@ -28,7 +28,7 @@ static void EnTrt_OpenEyes(EnTrt* self) {
 
 // The frame is read once. That loads the 40.0f constant before curFrame, which is the game's order.
 void EnTrt_OpenThenCloseEyes(EnTrt* self) {
-    f32 curFrame = self->skelAnime.curFrame;
+    f32 curFrame = self->skelAnime.unk_3C.curFrame;
 
     if (curFrame >= 40.0f) {
         EnTrt_CloseEyes(self);
@@ -48,7 +48,7 @@ void FUN_0026b0e8(EnTrt* self) {
 }
 
 void EnTrt_OpenEyesThenSetToBlink(EnTrt* self) {
-    f32 curFrame = self->skelAnime.curFrame;
+    f32 curFrame = self->skelAnime.unk_3C.curFrame;
 
     if (curFrame >= 7.0f) {
         EnTrt_OpenEyes(self);

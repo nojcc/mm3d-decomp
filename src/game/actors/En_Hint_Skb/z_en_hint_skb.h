@@ -23,7 +23,7 @@ typedef void (*EnHintSkbActionFunc)(struct EnHintSkb*, PlayState*);
 #define STALCHILD_HINT_ANIM_STAND_UP_MORPH_8 8
 #define STALCHILD_HINT_ANIM_SALUTE 11
 
-// The skeleton's index of gStalchildSitLaughAnim, which skelAnime.animation holds where mm holds the animation.
+// The skeleton's index of gStalchildSitLaughAnim, which skelAnime.unk_3C.animation holds where mm holds the animation.
 #define STALCHILD_ANIM_SIT_LAUGH ((struct AnimationHeader*)15)
 // The skeleton's index of gStalchildAttackAnim (func_80C2003C).
 #define STALCHILD_ANIM_ATTACK ((struct AnimationHeader*)3)

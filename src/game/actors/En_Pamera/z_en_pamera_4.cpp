@@ -21,7 +21,7 @@ void func_80BDA1C8(EnPamera* self, PlayState* play) {
             FUN_004cfac0(&self->skelAnime, 16.0f, 2.0f / 3)) {
             Actor_PlaySfx(&self->actor, NA_SE_EV_PAMERA_WALK);
         }
-        if (FUN_0022dc60(&self->skelAnime, self->skelAnime.endFrame, 2.0f / 3)) {
+        if (FUN_0022dc60(&self->skelAnime, self->skelAnime.unk_3C.endFrame, 2.0f / 3)) {
             self->unk_31E = 0;
             self->unk_310 = 0;
             self->unk_314 = 0;

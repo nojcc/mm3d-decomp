@@ -317,7 +317,8 @@ void ObjUm_ChangeAnim(ObjUm* self, PlayState* play, s32 animIndex) {
             }
 
             if (changeAnim) {
-                if ((self->skelAnime.animation == gUmLookBackAnim) && (sUmAnims[animIndex].anim == gUmIdleAnim)) {
+                if ((self->skelAnime.unk_3C.animation == gUmLookBackAnim) &&
+                    (sUmAnims[animIndex].anim == gUmIdleAnim)) {
                     FUN_00515538(&self->skelAnime, sUmAnims[animIndex].anim, -6.0f);
                 } else {
                     FUN_00515538(&self->skelAnime, sUmAnims[animIndex].anim, -3.0f);

@@ -499,7 +499,7 @@ void func_808B96B0(DoorWarp1* self, PlayState* play) {
         self->unk_1B4 = 255.0f;
         FUN_0046bf8c(&self->skelAnime, DOORWARP1_ANIM_2, 1.0f, 0.0f, FUN_00240c08(&self->skelAnime, DOORWARP1_ANIM_2),
                      ANIMMODE_LOOP, 0.0f);
-        self->skelAnime.playSpeed = 1.5f;
+        self->skelAnime.unk_3C.playSpeed = 1.5f;
         self->skelAnime.unk_89 = true;
         DoorWarp1_SetupAction(self, func_808B977C);
     }
@@ -550,7 +550,7 @@ void func_808B9BE8(DoorWarp1* self, PlayState* play) {
         self->dyna.actor.parent = NULL;
         FUN_0046bf8c(&self->skelAnime, DOORWARP1_ANIM_2, 1.0f, 0.0f, FUN_00240c08(&self->skelAnime, DOORWARP1_ANIM_2),
                      ANIMMODE_LOOP, 0.0f);
-        self->skelAnime.playSpeed = 1.5f;
+        self->skelAnime.unk_3C.playSpeed = 1.5f;
         self->skelAnime.unk_89 = true;
         if (DoorWarp1_GetRemains(self, play) != DOORWARP1_REMAINS_NONE) {
             self->unk_202 = 1;

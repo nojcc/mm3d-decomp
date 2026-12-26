@@ -127,7 +127,7 @@ void func_80894BC8(EnTite* self, PlayState* play) {
     }
 
     if ((self->actor.speed == 0.0f) && ((self->actor.bgCheckFlags & BGCHECKFLAG_GROUND) || func_80893ADC(self)) &&
-        (self->skelAnime.animation == ENTITE_ANIM_0012E4)) {
+        (self->skelAnime.unk_3C.animation == ENTITE_ANIM_0012E4)) {
         self->actor.world.rot.y = self->actor.shape.rot.y;
         self->collider.base.acFlags |= AC_ON;
         if ((Player_GetMask(play) == PLAYER_MASK_STONE) ||
@@ -492,7 +492,7 @@ void func_80895424(EnTite* self, PlayState* play) {
         self->unk_2B8--;
     } else {
         self->unk_2B8 = Rand_ZeroOne() * 30.0f;
-        self->skelAnime.curFrame = Rand_ZeroOne() * 5.0f;
+        self->skelAnime.unk_3C.curFrame = Rand_ZeroOne() * 5.0f;
     }
 
     SkelAnime_Update(&self->skelAnime);

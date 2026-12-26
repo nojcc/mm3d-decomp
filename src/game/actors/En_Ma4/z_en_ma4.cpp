@@ -66,7 +66,7 @@ void EnMa4_EponasSongCs(EnMa4* self, PlayState* play) {
 
         Cutscene_ActorTranslateAndYaw(&self->actor, play, cueChannel);
         if ((play->sMa4CueId == 2) && (self->animTimer == 0) &&
-            FUN_004cfac0(&self->skelAnime, self->skelAnime.endFrame, 2.0f / 3)) {
+            FUN_004cfac0(&self->skelAnime, self->skelAnime.unk_3C.endFrame, 2.0f / 3)) {
             EnMa4_ChangeAnim(self, ENMA4_ANIM_7);
         }
     } else {

@@ -180,7 +180,7 @@ void EnSyatekiOkuta_Hide(EnSyatekiOkuta* self, PlayState* play) {
     if (FUN_004cfac0(&self->skelAnime, 4.0f, 2.0f / 3)) {
         EnSyatekiOkuta_SpawnSplash(self, play);
         Actor_PlaySfx(&self->actor, NA_SE_EN_DAIOCTA_LAND);
-    } else if (FUN_004cfac0(&self->skelAnime, self->skelAnime.endFrame, 2.0f / 3)) {
+    } else if (FUN_004cfac0(&self->skelAnime, self->skelAnime.unk_3C.endFrame, 2.0f / 3)) {
         EnSyatekiOkuta_SetupDoNothing(self);
     }
 }
@@ -225,7 +225,7 @@ void EnSyatekiOkuta_Appear(EnSyatekiOkuta* self, PlayState* play) {
         Actor_PlaySfx(&self->actor, NA_SE_EN_OCTAROCK_JUMP);
     }
 
-    if (FUN_004cfac0(&self->skelAnime, self->skelAnime.endFrame, 2.0f / 3)) {
+    if (FUN_004cfac0(&self->skelAnime, self->skelAnime.unk_3C.endFrame, 2.0f / 3)) {
         EnSyatekiOkuta_SetupFloat(self);
     }
 }
@@ -254,7 +254,7 @@ void EnSyatekiOkuta_Die(EnSyatekiOkuta* self, PlayState* play) {
         self->hitResultAlpha -= 15;
     }
 
-    if (FUN_004cfac0(&self->skelAnime, self->skelAnime.endFrame, 2.0f / 3)) {
+    if (FUN_004cfac0(&self->skelAnime, self->skelAnime.unk_3C.endFrame, 2.0f / 3)) {
         if (self->deathTimer == 0) {
             CopyF32(&pos.x, &self->actor.world.pos.x);
             pos.y = self->actor.world.pos.y + 40.0f;

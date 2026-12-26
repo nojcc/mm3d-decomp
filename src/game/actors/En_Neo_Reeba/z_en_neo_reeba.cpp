@@ -172,7 +172,7 @@ void EnNeoReeba_SetupWaitUnderground(EnNeoReeba* self) {
 static void EnNeoReeba_SetupRise(EnNeoReeba* self) {
     self->actor.draw = EnNeoReeba_Draw;
     self->sinkRiseRate = 300.0f;
-    self->skelAnime.playSpeed = 2.0f;
+    self->skelAnime.unk_3C.playSpeed = 2.0f;
     self->actor.flags |= ACTOR_FLAG_ATTENTION_ENABLED;
     self->actionFunc = EnNeoReeba_RiseOutOfGround;
 }
@@ -208,7 +208,7 @@ void EnNeoReeba_WaitUnderground(EnNeoReeba* self, PlayState* play) {
 
 static void EnNeoReeba_SetupSink(EnNeoReeba* self) {
     self->sinkRiseRate = 0.0f;
-    self->skelAnime.playSpeed = 2.0f;
+    self->skelAnime.unk_3C.playSpeed = 2.0f;
     Actor_PlaySfx(&self->actor, NA_SE_EN_AKINDONUTS_HIDE);
     self->actionFunc = EnNeoReeba_Sink;
 }
@@ -218,7 +218,7 @@ static void EnNeoReeba_SetupMove(EnNeoReeba* self) {
     self->sfxTimer = 15;
     self->actionTimer = 90;
     self->actionFunc = EnNeoReeba_Move;
-    self->skelAnime.playSpeed = 2.0f;
+    self->skelAnime.unk_3C.playSpeed = 2.0f;
     self->actor.speed = 9.333333f;
 }
 
@@ -301,7 +301,7 @@ void EnNeoReeba_ReturnHome(EnNeoReeba* self, PlayState* play) {
 
 static void EnNeoReeba_SetupDamageAnim(EnNeoReeba* self) {
     self->actionTimer = 10;
-    self->skelAnime.playSpeed = 1.0f;
+    self->skelAnime.unk_3C.playSpeed = 1.0f;
     FUN_0050f550(&self->skelAnime, (struct AnimationHeader*)1);
     self->velToTarget.x = Math_SinS(self->actor.yawTowardsPlayer) * -8.0f;
     self->velToTarget.z = Math_CosS(self->actor.yawTowardsPlayer) * -8.0f;

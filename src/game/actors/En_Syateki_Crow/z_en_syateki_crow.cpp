@@ -49,7 +49,7 @@ void EnSyatekiCrow_Fly(EnSyatekiCrow* self, PlayState* play) {
     }
 
     FUN_004cfab0(&self->skelAnime);
-    self->actor.shape.yOffset = (fabsf(self->skelAnime.curFrame - 3.0f) * 150.0f) + 1700.0f;
+    self->actor.shape.yOffset = (fabsf(self->skelAnime.unk_3C.curFrame - 3.0f) * 150.0f) + 1700.0f;
     if ((syatekiMan->guayAppearTimer % 135) == 0) {
         Actor_PlaySfx(&self->actor, NA_SE_EN_KAICHO_CRY);
     }

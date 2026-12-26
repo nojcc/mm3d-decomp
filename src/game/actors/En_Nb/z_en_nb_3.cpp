@@ -24,7 +24,7 @@ s32 EnNb_ChangeAnim(EnNb* self, s32 animIndex) {
     if (changeAnim) {
         self->animIndex = animIndex;
         didAnimChange = SubS_ChangeAnimationByInfoS(&self->skelAnime, sEnNbAnimationInfo, animIndex);
-        CopyF32(&self->animPlaySpeed, &self->skelAnime.playSpeed);
+        CopyF32(&self->animPlaySpeed, &self->skelAnime.unk_3C.playSpeed);
     }
 
     return didAnimChange;

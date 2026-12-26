@@ -63,11 +63,11 @@ void EnKaizoku_SpinAttack(EnKaizoku* self, PlayState* play) {
         if (self->swordCollider.base.atFlags & AT_BOUNCED) {
             self->swordCollider.base.atFlags &= ~(AT_BOUNCED | AT_HIT);
             self->spinAttackState = 1;
-            self->skelAnime.playSpeed = 1.0f;
+            self->skelAnime.unk_3C.playSpeed = 1.0f;
         }
     }
 
-    if (self->skelAnime.curFrame <= 8.0f) {
+    if (self->skelAnime.unk_3C.curFrame <= 8.0f) {
         self->actor.shape.rot.y = self->actor.world.rot.y = self->actor.yawTowardsPlayer;
     } else if (FUN_004cfac0(&self->skelAnime, 18.6f, 2.0f / 3)) {
         Actor_SpawnFloorDustRing(play, &self->actor, &self->leftFootPos, 3.0f, 2, 2.0f, 0, 0, false);

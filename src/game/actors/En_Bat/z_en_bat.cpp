@@ -15,7 +15,7 @@
 extern "C" {
 
 static void EnBat_StepAnimation(EnBat* self) {
-    self->skelAnime.playSpeed = 1.0f;
+    self->skelAnime.unk_3C.playSpeed = 1.0f;
     SkelAnime_Update(&self->skelAnime);
     if (FUN_0022dc60(&self->skelAnime, 4.0f, 2.0f / 3)) {
         Actor_PlaySfx(&self->actor, NA_SE_EN_BAT_FLY);

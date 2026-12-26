@@ -17,7 +17,7 @@ extern "C" {
 
 void FUN_0027ed28(Unk27ED28* self, PlayState* play) {
     self->unk_A25 = 60;
-    if (FUN_004cfac0(&self->skel, self->skel.endFrame, 2.0f / 3.0f)) {
+    if (FUN_004cfac0(&self->skel, self->skel.unk_3C.endFrame, 2.0f / 3.0f)) {
         self->unk_A1F = 5;
         FUN_00309e28(self, play, 1, 1);
     }

@@ -95,7 +95,7 @@ void func_8091E128(Actor* thisx, PlayState* play) {
         self->unk_24C = 0.0f;
     }
 
-    self->skelAnime.playSpeed = ((thisx->speed * 1.5f) + 0.8f > 4.0f) ? 4.0f : (thisx->speed * 1.5f) + 0.8f;
+    self->skelAnime.unk_3C.playSpeed = ((thisx->speed * 1.5f) + 0.8f > 4.0f) ? 4.0f : (thisx->speed * 1.5f) + 0.8f;
 
     if (self->unk_240 <= 0) {
         func_8091DEE4(self);

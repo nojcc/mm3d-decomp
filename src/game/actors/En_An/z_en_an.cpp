@@ -3,7 +3,7 @@
  * src/overlays/actors/ovl_En_An/z_en_an.c.
  * EnAn_ChangeAnim (0x28FA18). `this` is `self`. MM3D's has no object slots: mm picks Anju's second, third or fourth
  * object by animIndex, returns false when it is not loaded, and switches gSegments[6] around the change; MM3D does
- * none of this and its play parameter is unused. It copies skelAnime.playSpeed to animPlaySpeed with CopyF32.
+ * none of this and its play parameter is unused. It copies skelAnime.unk_3C.playSpeed to animPlaySpeed with CopyF32.
  * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6). */
 #include "game/actors/En_An/z_en_an.h"
 
@@ -45,7 +45,7 @@ s32 EnAn_ChangeAnim(EnAn* self, PlayState* play, s32 animIndex) {
     if (changeAnim) {
         self->animIndex = animIndex;
         didAnimChange = SubS_ChangeAnimationByInfoS(&self->skelAnime, sEnAnAnimationInfo, animIndex);
-        CopyF32(&self->animPlaySpeed, &self->skelAnime.playSpeed);
+        CopyF32(&self->animPlaySpeed, &self->skelAnime.unk_3C.playSpeed);
     }
 
     return didAnimChange;

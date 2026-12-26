@@ -13,7 +13,7 @@ void func_80C1FE30(EnHintSkb* self);
 void func_80C1FF30(EnHintSkb* self);
 
 void FUN_0049ddd0(EnHintSkb* self, PlayState* play) {
-    if (FUN_004cfac0(&self->skelAnime, self->skelAnime.endFrame, 2.0f / 3.0f)) {
+    if (FUN_004cfac0(&self->skelAnime, self->skelAnime.unk_3C.endFrame, 2.0f / 3.0f)) {
         if (Actor_IsFacingPlayer(&self->actor, 0x11C7) && (self->actor.xzDistToPlayer < 60.0f)) {
             func_80C1FF30(self);
         } else {
@@ -23,7 +23,7 @@ void FUN_0049ddd0(EnHintSkb* self, PlayState* play) {
 }
 
 void FUN_003cfa74(EnHintSkb* self, PlayState* play) {
-    if (FUN_004cfac0(&self->skelAnime, self->skelAnime.endFrame, 2.0f / 3.0f)) {
+    if (FUN_004cfac0(&self->skelAnime, self->skelAnime.unk_3C.endFrame, 2.0f / 3.0f)) {
         if (Actor_IsFacingPlayer(&self->actor, 0x11C7) && (self->actor.xzDistToPlayer < 60.0f)) {
             func_80C1FF30(self);
         } else {

@@ -19,7 +19,8 @@ void func_80A95E88(EnAz* self, PlayState* play) {
                              SubS_ActorPathing_SetNextPoint);
     if (self->actor.depthInWater > 8.0f) {
         if (self->unk_374 & 2) {
-            if ((self->skelAnime.curFrame < self->skelAnime.playSpeed) && (self->skelAnime.curFrame >= 0.0f)) {
+            if ((self->skelAnime.unk_3C.curFrame < self->skelAnime.unk_3C.playSpeed) &&
+                (self->skelAnime.unk_3C.curFrame >= 0.0f)) {
                 Actor_PlaySfx(&self->actor, NA_SE_EV_BEAVER_SWIM_HAND);
             }
         } else {

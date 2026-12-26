@@ -40,7 +40,7 @@ void FUN_0022a96c(void* a, void* b) {
 }
 
 f32 FUN_0022dd30(SkelAnime* skelAnime, f32 frame) {
-    return skelAnime->curFrame - frame;
+    return skelAnime->unk_3C.curFrame - frame;
 }
 
 u32 FUN_0022ccbc(CollisionContext* colCtx, CollisionPoly* poly, s32 bgId) {

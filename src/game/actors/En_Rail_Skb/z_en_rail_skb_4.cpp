@@ -20,7 +20,7 @@ static void func_80B71B6C(EnRailSkb* self) {
 void func_80B71A58(EnRailSkb* self, PlayState* play) {
     s16 yaw = Math_Vec3f_Yaw(&self->actor.world.pos, &self->unk_22C->actor.world.pos);
 
-    if (FUN_0022dc60(&self->skelAnime, self->skelAnime.endFrame, 2.0f / 3)) {
+    if (FUN_0022dc60(&self->skelAnime, self->skelAnime.unk_3C.endFrame, 2.0f / 3)) {
         Actor_PlaySfx(&self->actor, NA_SE_EN_STALKID_ATTACK);
         Actor_ChangeAnimationByInfo(&self->skelAnime, &sEnRailSkbAnimationInfo, ENRAILSKB_ANIM_2);
         if (self->unk_22C->actor.colChkInfo.health > self->unk_2E8) {

@@ -61,7 +61,7 @@ bool func_80831010(Player* self, PlayState* play) {
 }
 
 s32 Player_TryActionInterrupt(PlayState* play, Player* self, SkelAnime* skelAnime, f32 frameRange) {
-    if (FUN_0022dd30(skelAnime, skelAnime->endFrame - frameRange) >= 0.0f) {
+    if (FUN_0022dd30(skelAnime, skelAnime->unk_3C.endFrame - frameRange) >= 0.0f) {
         f32 speedTarget;
         s16 yawTarget;
 

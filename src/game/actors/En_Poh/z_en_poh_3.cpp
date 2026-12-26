@@ -11,7 +11,7 @@ extern "C" {
 // Near miss, 2 off: the zero for the byte at 0x281 is made in r0 here and in r1 in the game.
 void func_80B2CB60(EnPoh* self) {
     FUN_00512ba4(&self->skelAnime, 2);
-    self->skelAnime.playSpeed = 1.0f;
+    self->skelAnime.unk_3C.playSpeed = 1.0f;
     self->skelAnime.unk_89 = 0;
     self->unk_18E = FUN_001f7488(15, 3);
     self->colliderCylinder.base.acFlags |= AC_ON;

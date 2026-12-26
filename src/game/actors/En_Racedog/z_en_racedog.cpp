@@ -49,13 +49,13 @@ void EnRacedog_Update(Actor* thisx, PlayState* play) {
 
     if (self->prevRot.x > 0.0f) {
         if ((self->curRot.x < 0.0f) && (self->curRot.x > -0.1f)) {
-            self->skelAnime.curFrame = 4.0f;
+            self->skelAnime.unk_3C.curFrame = 4.0f;
             self->actor.velocity.y = 5.5f;
         }
     }
 
     if (!(self->actor.bgCheckFlags & BGCHECKFLAG_GROUND)) {
-        self->skelAnime.curFrame = 0.0f;
+        self->skelAnime.unk_3C.curFrame = 0.0f;
     }
 
     CopyF32(&self->prevRot.x, &self->curRot.x);

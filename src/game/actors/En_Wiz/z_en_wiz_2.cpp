@@ -39,7 +39,7 @@ void EnWiz_Attack(EnWiz* self, PlayState* play) {
             Actor_PlaySfx(&self->actor, NA_SE_PL_MAGIC_FIRE);
         }
 
-        if ((self->skelAnime.curFrame >= 8.0f) && !self->shouldStartTimer) {
+        if ((self->skelAnime.unk_3C.curFrame >= 8.0f) && !self->shouldStartTimer) {
             self->timer = 5;
             self->shouldStartTimer = true;
         }

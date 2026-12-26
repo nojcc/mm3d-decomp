@@ -200,7 +200,7 @@ void EnMaYts_EndCreditsHandler(EnMaYts* self, PlayState* play) {
 
         Cutscene_ActorTranslateAndYaw(&self->actor, play, cueChannel);
         if ((sEnMaYtsCueId == 2) && (self->endCreditsFlag == 0) &&
-            FUN_004cfac0(&self->skelAnime, self->skelAnime.endFrame, 2.0f / 3)) {
+            FUN_004cfac0(&self->skelAnime, self->skelAnime.unk_3C.endFrame, 2.0f / 3)) {
             self->endCreditsFlag++;
             EnMaYts_ChangeAnim(self, ENMATYS_ANIM_5);
         }

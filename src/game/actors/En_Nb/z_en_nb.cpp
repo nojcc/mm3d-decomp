@@ -104,7 +104,7 @@ void func_80BC0978(EnNb* self, PlayState* play) {
         self->talkFlags &= ~EN_NB_FLAG_20;
         self->talkFlags |= 0x400;
         self->unk_284++;
-    } else if ((self->unk_284 == 1) && FUN_0022dc60(&self->skelAnime, self->skelAnime.endFrame, 2.0f / 3)) {
+    } else if ((self->unk_284 == 1) && FUN_0022dc60(&self->skelAnime, self->skelAnime.unk_3C.endFrame, 2.0f / 3)) {
         EnNb_ChangeAnim(self, EN_NB_ANIM_TALK_LOOP);
         self->talkFlags &= ~0x400;
         self->unk_284++;
@@ -116,7 +116,7 @@ void func_80BC08E0(EnNb* self, PlayState* play) {
         EnNb_ChangeAnim(self, EN_NB_ANIM_TALK_ONCE);
         self->talkFlags |= 0x400;
         self->unk_284++;
-    } else if ((self->unk_284 == 1) && FUN_0022dc60(&self->skelAnime, self->skelAnime.endFrame, 2.0f / 3)) {
+    } else if ((self->unk_284 == 1) && FUN_0022dc60(&self->skelAnime, self->skelAnime.unk_3C.endFrame, 2.0f / 3)) {
         EnNb_ChangeAnim(self, EN_NB_ANIM_1);
         self->talkFlags &= ~0x400;
         self->unk_284++;

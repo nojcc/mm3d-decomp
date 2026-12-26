@@ -18,7 +18,7 @@ void func_80BEF18C(EnAkindonuts* self, PlayState* play) {
 }
 
 void func_80BEEDC0(EnAkindonuts* self, PlayState* play) {
-    if (FUN_0022dc60(&self->skelAnime, self->skelAnime.endFrame, 2.0f / 3.0f)) {
+    if (FUN_0022dc60(&self->skelAnime, self->skelAnime.unk_3C.endFrame, 2.0f / 3.0f)) {
         self->actionFunc = func_80BEEE10;
         FUN_00315444(&self->skelAnime, sEnAkindonutsAnimationInfo, ENAKINDONUTS_ANIM_0);
     }

@@ -18,7 +18,7 @@ void EnGinkoMan_Stamp(EnGinkoMan* self, PlayState* play) {
         Actor_PlaySfx(&self->actor, NA_SE_EV_HANKO); // "stamp"
     }
 
-    if (FUN_004cfac0(&self->skelAnime, self->skelAnime.endFrame, 2.0f / 3)) {
+    if (FUN_004cfac0(&self->skelAnime, self->skelAnime.unk_3C.endFrame, 2.0f / 3)) {
         switch (self->curTextId) {
             case 0x464:
                 Actor_ChangeAnimationByInfo2(&self->skelAnime, sEnGinkoManAnimationInfo, GINKO_ANIM_SITTING);

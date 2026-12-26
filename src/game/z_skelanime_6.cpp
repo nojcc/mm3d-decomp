@@ -6,18 +6,18 @@
 extern "C" {
 
 f32 SkelAnime_GetPlaySpeed(SkelAnime* skelAnime) {
-    return skelAnime->playSpeed;
+    return skelAnime->unk_3C.playSpeed;
 }
 
 void SkelAnime_SetCurFrame(SkelAnime* skelAnime, f32 curFrame) {
-    skelAnime->curFrame = curFrame;
+    skelAnime->unk_3C.curFrame = curFrame;
 }
 
 f32 SkelAnime_GetStartFrame(SkelAnime* skelAnime) {
-    return skelAnime->startFrame;
+    return skelAnime->unk_3C.startFrame;
 }
 
 f32 SkelAnime_GetEndFrame(SkelAnime* skelAnime) {
-    return skelAnime->endFrame;
+    return skelAnime->unk_3C.endFrame;
 }
 }

@@ -22,7 +22,7 @@ typedef struct Unk35930C {
 extern "C" {
 
 void FUN_0035930c(Unk35930C* self, PlayState* play) {
-    s16 curFrame = self->skelAnime.curFrame;
+    s16 curFrame = self->skelAnime.unk_3C.curFrame;
 
     s32 lastFrame = FUN_00240c08(&self->skelAnime, (struct AnimationHeader*)D_0067746C[self->animIndex].animation) - 1;
 

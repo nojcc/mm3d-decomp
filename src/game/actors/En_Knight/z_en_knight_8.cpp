@@ -16,7 +16,7 @@ void FUN_002fccc4(Actor* thisx) {
         animIndex = 5;
     }
     FUN_00515538(&self->skelAnime, (struct AnimationHeader*)animIndex, 0.0f);
-    self->skelAnime.curFrame = 19.0f;
+    self->skelAnime.unk_3C.curFrame = 19.0f;
     self->actionFunc = FUN_00559838;
     self->subAction = 0;
     self->timers[1] = (KREG(77) + 200) * 3.0f * 0.5f + 0.5f;

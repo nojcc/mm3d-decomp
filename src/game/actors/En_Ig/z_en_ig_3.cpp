@@ -12,7 +12,7 @@ void FUN_002eed4c(EnIg* self, PlayState* play) {
     if (self->unk_3F4 == 0) {
         EnIg_ChangeAnim(self, 4);
         self->unk_3F4++;
-    } else if ((self->unk_3F4 == 1) && FUN_004cfac0(&self->skelAnime, self->skelAnime.endFrame, 2.0f / 3.0f)) {
+    } else if ((self->unk_3F4 == 1) && FUN_004cfac0(&self->skelAnime, self->skelAnime.unk_3C.endFrame, 2.0f / 3.0f)) {
         EnIg_ChangeAnim(self, 5);
         self->unk_3F4++;
     }

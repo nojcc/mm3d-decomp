@@ -7,7 +7,7 @@ extern "C" {
 
 void FUN_0032f698(EnScopenuts* self, PlayState* play) {
     FUN_00240c08(&self->skelAnime, sEnAkindonutsAnimationInfo[self->animIndex].animation);
-    if (FUN_0022dc60(&self->skelAnime, self->skelAnime.endFrame, 2.0f / 3.0f)) {
+    if (FUN_0022dc60(&self->skelAnime, self->skelAnime.unk_3C.endFrame, 2.0f / 3.0f)) {
         self->actionFunc = func_80BCB52C;
         FUN_00315444(&self->skelAnime, sEnAkindonutsAnimationInfo, 0);
     }

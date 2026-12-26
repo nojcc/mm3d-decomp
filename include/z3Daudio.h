@@ -20,6 +20,11 @@ extern "C" void FUN_00193e1c(void* sound, s32 frames); // 0x193E1C
 struct SeqPlayerHandle {
     ~SeqPlayerHandle(); // 0x130A2C
 
+    // The id of the sound it holds, -1 for none.
+    s32 Id() const {
+        return sound.owner != NULL ? sound.owner->id : -1;
+    }
+
     void Stop(s32 frames) {
         if (sound.owner != NULL) {
             FUN_00193e1c(sound.owner, frames);

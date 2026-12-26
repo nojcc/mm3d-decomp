@@ -14,7 +14,7 @@ void FUN_00341e58(DmStk* self, PlayState* play) {
     Math_SmoothStepToF(&self->actor.world.pos.y, bob + 160.0f, 0.2f, 1.0f, 0.0001f);
     self->actor.shape.rot.y = self->actor.world.rot.y = Actor_WorldYawTowardActor(&self->actor, &player->actor);
     self->actor.shape.rot.x = self->actor.world.rot.x = 0x1B58;
-    if (FUN_0022dc60(&self->skelAnime, self->skelAnime.endFrame, 2.0f / 3.0f)) {
+    if (FUN_0022dc60(&self->skelAnime, self->skelAnime.unk_3C.endFrame, 2.0f / 3.0f)) {
         self->animIndex = 38;
         DmStk_ChangeAnim(self, play, &self->skelAnime, D_0066A374, 0);
         self->actionFunc = DmStk_ClockTower_Idle;

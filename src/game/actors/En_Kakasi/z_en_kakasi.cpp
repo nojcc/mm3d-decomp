@@ -200,7 +200,7 @@ static void EnKakasi_SetupPostSongLearnDialogue(EnKakasi* self, PlayState* play)
 void EnKakasi_PostSongLearnTwirl(EnKakasi* self, PlayState* play) {
     if ((self->postTeachTimer == 0) && (self->animIndex != ENKAKASI_ANIM_TWIRL)) {
         EnKakasi_ChangeAnim(self, ENKAKASI_ANIM_TWIRL);
-        self->skelAnime.playSpeed = 2.0f;
+        self->skelAnime.unk_3C.playSpeed = 2.0f;
     }
     if ((self->postTeachTimer == 0) && (self->animIndex == ENKAKASI_ANIM_TWIRL) &&
         FUN_0022dc60(&self->skelAnime, self->animEndFrame, 2.0f / 3)) {

@@ -170,7 +170,7 @@ void func_808B0208(EnAm* self, PlayState* play) {
         CopyF32(&self->actor.speed, &self->speed);
     } else if (FUN_004d19ec(&self->skelAnime) > 11.0f) {
         if (!(self->actor.bgCheckFlags & BGCHECKFLAG_GROUND)) {
-            self->skelAnime.curFrame = 11.0f;
+            self->skelAnime.unk_3C.curFrame = 11.0f;
         } else {
             Math_ScaledStepToS(&self->actor.world.rot.y, self->armosYaw, 0x1F40);
             self->actor.speed = 0.0f;

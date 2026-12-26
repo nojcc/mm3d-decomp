@@ -152,6 +152,15 @@ typedef struct UnkData_00687DDC {
 } UnkData_00687DDC;
 
 extern UnkData_00687DDC D_00687DDC;
+
+// The sound FUN_0014db3c stops: it sets the byte once it has.
+typedef struct UnkData_006A0DE4 {
+    /* 0x0 */ u8 stopped;
+    /* 0x1 */ char unk_1[0x3];
+    /* 0x4 */ s32 id;
+} UnkData_006A0DE4;
+
+extern UnkData_006A0DE4 D_006A0DE4;
 extern u32 D_006A0DEC[];
 // One animation table's entry, as far as FUN_0035930c reads it.
 typedef struct Unk67746C {

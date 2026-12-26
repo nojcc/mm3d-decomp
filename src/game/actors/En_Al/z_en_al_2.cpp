@@ -11,7 +11,7 @@ void FUN_00330798(EnAl* self, PlayState* play) {
     if (self->unk_4E4 == 0) {
         FUN_0028f8dc(self, ENAL_ANIM_6);
         self->unk_4E4++;
-    } else if ((self->unk_4E4 == 1) && FUN_0022dc60(&self->skelAnime, self->skelAnime.endFrame, 2.0f / 3)) {
+    } else if ((self->unk_4E4 == 1) && FUN_0022dc60(&self->skelAnime, self->skelAnime.unk_3C.endFrame, 2.0f / 3)) {
         FUN_0028f8dc(self, ENAL_ANIM_5);
         self->unk_4E4++;
     }

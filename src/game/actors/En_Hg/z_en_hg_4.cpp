@@ -16,8 +16,10 @@ void EnHg_ChasePlayer(EnHg* self, PlayState* play) {
 
     self->actor.speed = 1.6f * 2.0f / 3.0f;
     if (!(player->stateFlags2 & PLAYER_STATE2_USING_OCARINA) && (Message_GetState(&play->msgCtx) == TEXT_STATE_NONE)) {
-        if (((self->skelAnime.curFrame > 9.0f * 2.0f / 3.0f) && (self->skelAnime.curFrame < 16.0f * 2.0f / 3.0f)) ||
-            ((self->skelAnime.curFrame > 44.0f * 2.0f / 3.0f) && (self->skelAnime.curFrame < 51.0f * 2.0f / 3.0f))) {
+        if (((self->skelAnime.unk_3C.curFrame > 9.0f * 2.0f / 3.0f) &&
+             (self->skelAnime.unk_3C.curFrame < 16.0f * 2.0f / 3.0f)) ||
+            ((self->skelAnime.unk_3C.curFrame > 44.0f * 2.0f / 3.0f) &&
+             (self->skelAnime.unk_3C.curFrame < 51.0f * 2.0f / 3.0f))) {
             Actor_MoveWithGravity(&self->actor);
             Math_SmoothStepToS(&self->actor.shape.rot.y, self->actor.yawTowardsPlayer, 5, 0x3E8, 0x14);
             self->actor.world.rot.y = self->actor.shape.rot.y;

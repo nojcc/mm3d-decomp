@@ -20,8 +20,8 @@ void EnHata_Update(Actor* thisx, PlayState* play2) {
     s32 pad;
 
     phi_fv0 = CLAMP(play->windSpeed / 120.0f, 0.0f, 1.0f);
-    self->skelAnime.playSpeed = 2.75f * phi_fv0;
-    self->skelAnime.playSpeed += 1.0f + Rand_ZeroFloat(1.25f);
+    self->skelAnime.unk_3C.playSpeed = 2.75f * phi_fv0;
+    self->skelAnime.unk_3C.playSpeed += 1.0f + Rand_ZeroFloat(1.25f);
 
     sp34.x = play->windDirection.x;
     sp34.y = play->windDirection.y + ((1.0f - phi_fv0) * 240.0f);

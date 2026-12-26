@@ -9,7 +9,7 @@
 extern "C" {
 
 void EnSyatekiWf_Howl(EnSyatekiWf* self, PlayState* play) {
-    if (FUN_004cfac0(&self->skelAnime, self->skelAnime.endFrame, 2.0f / 3)) {
+    if (FUN_004cfac0(&self->skelAnime, self->skelAnime.unk_3C.endFrame, 2.0f / 3)) {
         self->timer--;
         if (self->timer == 0) {
             EnSyatekiWf_SetupRun(self);
@@ -18,7 +18,7 @@ void EnSyatekiWf_Howl(EnSyatekiWf* self, PlayState* play) {
 }
 
 void EnSyatekiWf_Land(EnSyatekiWf* self, PlayState* play) {
-    if (FUN_004cfac0(&self->skelAnime, self->skelAnime.endFrame, 2.0f / 3)) {
+    if (FUN_004cfac0(&self->skelAnime, self->skelAnime.unk_3C.endFrame, 2.0f / 3)) {
         EnSyatekiWf_SetupRun(self);
     }
 }

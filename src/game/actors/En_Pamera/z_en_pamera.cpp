@@ -175,7 +175,7 @@ static void func_80BD8D80(EnPamera* self) {
 
 void func_80BD8F60(EnPamera* self, PlayState* play) {
     Math_SmoothStepToS(&self->actor.shape.rot.y, self->actor.yawTowardsPlayer, 0xA, 0x3000, 0x1000);
-    if (FUN_0022dc60(&self->skelAnime, self->skelAnime.endFrame, 2.0f / 3.0f)) {
+    if (FUN_0022dc60(&self->skelAnime, self->skelAnime.unk_3C.endFrame, 2.0f / 3.0f)) {
         EnPamera_ChangeAnim(self, PAMELA_ANIM_2);
         self->actor.speed = 3.0f;
         func_80BD93CC(self, 0, 0);

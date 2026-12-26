@@ -26,7 +26,7 @@ void EnKaizoku_Block(EnKaizoku* self, PlayState* play) {
 
     self->animationsDisabled = true;
     if (self->combatTimer == 0) {
-        self->skelAnime.playSpeed = 1.0f;
+        self->skelAnime.unk_3C.playSpeed = 1.0f;
     }
     if (self->lookTimer == 0) {
         self->animationsDisabled = false;

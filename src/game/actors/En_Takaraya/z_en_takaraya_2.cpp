@@ -20,7 +20,7 @@ static void EnTakaraya_SetupTalk(EnTakaraya* self) {
 
 void EnTakaraya_Wait(EnTakaraya* self, PlayState* play) {
     if (FUN_004cfab0(&self->skelAnime)) {
-        if (self->skelAnime.animation == (struct AnimationHeader*)11) {
+        if (self->skelAnime.unk_3C.animation == (struct AnimationHeader*)11) {
             FUN_00515538(&self->skelAnime, (struct AnimationHeader*)12, 5.0f);
         } else {
             Animation_MorphToLoop(&self->skelAnime, (struct AnimationHeader*)10, -4.0f);

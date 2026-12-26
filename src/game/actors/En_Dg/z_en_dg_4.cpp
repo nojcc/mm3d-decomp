@@ -29,8 +29,8 @@ void EnDg_Thrown(EnDg* self, PlayState* play) {
         }
     }
 
-    if (self->skelAnime.animation == (struct AnimationHeader*)11) {
-        if (self->skelAnime.curFrame >= self->skelAnime.endFrame) {
+    if (self->skelAnime.unk_3C.animation == (struct AnimationHeader*)11) {
+        if (self->skelAnime.unk_3C.curFrame >= self->skelAnime.unk_3C.endFrame) {
             self->grabState = DOG_GRAB_STATE_NONE;
             EnDg_SetupIdleMove(self, play);
             self->actionFunc = EnDg_IdleMove;

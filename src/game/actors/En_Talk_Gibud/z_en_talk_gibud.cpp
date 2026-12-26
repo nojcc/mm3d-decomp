@@ -26,7 +26,7 @@ void FUN_00483338(EnTalkGibud* self, PlayState* play) {
     self->actor.world.rot.y = self->actor.yawTowardsPlayer;
     Math_SmoothStepToS(&self->headRot.y, 0, 1, 0x12C, 0);
     Math_SmoothStepToS(&self->torsoRot.y, 0, 1, 0x12C, 0);
-    if (FUN_004cfac0(&self->skelAnime, self->skelAnime.endFrame, 2.0f / 3)) {
+    if (FUN_004cfac0(&self->skelAnime, self->skelAnime.unk_3C.endFrame, 2.0f / 3)) {
         self->actor.world.rot.y = self->actor.shape.rot.y;
         EnTalkGibud_SetupTurnAwayAndShakeHead(self);
     }

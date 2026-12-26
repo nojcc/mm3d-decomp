@@ -7,7 +7,7 @@
 extern "C" {
 
 void FUN_0029839c(EnHg* self, PlayState* play) {
-    if (FUN_004cfac0(&self->skelAnime, self->skelAnime.endFrame, 2.0f / 3.0f)) {
+    if (FUN_004cfac0(&self->skelAnime, self->skelAnime.unk_3C.endFrame, 2.0f / 3.0f)) {
         FUN_0043f6ec(&self->actor, &self->skelAnime, sEnHgAnimationInfo, 0);
         self->actionFunc = EnHg_ChasePlayerWait;
     }

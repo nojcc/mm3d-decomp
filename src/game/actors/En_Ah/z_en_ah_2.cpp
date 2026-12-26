@@ -14,7 +14,7 @@ void FUN_003481b0(EnAh* self, PlayState* play) {
             self->unk_2FE++;
             break;
         case 1:
-            if (FUN_004cfac0(&self->skelAnime, self->skelAnime.endFrame, 1.0f / 1.5f)) {
+            if (FUN_004cfac0(&self->skelAnime, self->skelAnime.unk_3C.endFrame, 1.0f / 1.5f)) {
                 FUN_0028f87c(self, 3);
                 self->unk_2FE++;
             }

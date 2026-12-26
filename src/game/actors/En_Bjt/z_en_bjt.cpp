@@ -116,7 +116,7 @@ static AnimationInfoS sAnimationInfo[TOILET_HAND_ANIM_MAX] = {
 };
 
 static void EnBjt_UpdateSkelAnime(EnBjt* self) {
-    CopyF32(&self->skelAnime.playSpeed, &self->animPlaySpeed);
+    CopyF32(&self->skelAnime.unk_3C.playSpeed, &self->animPlaySpeed);
     FUN_004cfab0(&self->skelAnime);
 }
 
@@ -135,7 +135,7 @@ s32 EnBjt_ChangeAnim(EnBjt* self, s32 animIndex) {
     if (changeAnim) {
         self->animIndex = animIndex;
         didAnimChange = SubS_ChangeAnimationByInfoS(&self->skelAnime, sAnimationInfo, animIndex);
-        CopyF32(&self->animPlaySpeed, &self->skelAnime.playSpeed);
+        CopyF32(&self->animPlaySpeed, &self->skelAnime.unk_3C.playSpeed);
     }
 
     return didAnimChange;

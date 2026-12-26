@@ -2,7 +2,7 @@
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Floormas/z_en_floormas.c.
  * Function body as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's skeleton calls:
- * SkelAnime_Update is FUN_004cfab0, Animation_OnFrame is FUN_004cfac0 with its 2/3 step, and skelAnime.curFrame
+ * SkelAnime_Update is FUN_004cfab0, Animation_OnFrame is FUN_004cfac0 with its 2/3 step, and skelAnime.unk_3C.curFrame
  * is read through FUN_004ab850. func_808D2A20 and func_808D2AB8 are static: MM3D inlines them, as it does
  * func_808D217C and func_808D08D0. MM3D's func_808D2040 sets speed before unk_18E, which is 75 (mm 50; unk_190 in
  * func_808D08D0 is 60, mm 40: 20 to 30 frames a second), passes grabPlayer a third argument, 0, and then calls
