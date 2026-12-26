@@ -2,7 +2,7 @@
 /* Field stores and increments. No assert string names the file, so the name is a placeholder.
  * Each is FUN_ because an 8- to 16-byte store is shared. */
 #include "global.h"
-#include "grezzo/class_0063b378.h"
+#include "sound/player.h"
 #include "grezzo/class_0063be00.h"
 #include "grezzo/class_0063c030.h"
 #include "grezzo/class_0063c0c8.h"
@@ -69,8 +69,8 @@ void FUN_00193dc8(char* self) {
     *(uint32_t*)(self + 20) = 0;
 }
 
-void FUN_00193e10(Unk63B378Base* self, void* arg1) {
-    self->unk_018 = NULL;
+void FUN_00193e10(Unk193F34* self, void* arg1) {
+    self->unk_18 = NULL;
 }
 
 void FUN_0021a1bc(char* self) {

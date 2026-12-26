@@ -29,6 +29,7 @@ Options:
   --top K           candidates per function (default 3)
   --unnamed         only candidates with no name in symbols/functions.csv yet
   --sdk             compile with the SDK's compiler and options (docs/sdk.md)
+  --sound           compile with the sound library's: the same compiler, hardware floats
   --json            machine-readable output
 
 Exit codes: 0 done, 1 a compile failed or no function was read, 77 no code.bin or
@@ -173,19 +174,19 @@ def best(game, raw, words, masked, min_ratio=0.8, top=3, unnamed=False):
     return found[:top]
 
 
-def compile_sources(sources, includes, outdir, sdk=False):
-    """Compile with compile.py's flags and compiler (the SDK's with sdk), in the build image."""
+def compile_sources(sources, includes, outdir, setting="game"):
+    """Compile with compile.py's flags and compiler for the setting (game, sdk or sound), in the build image."""
     sys.path.insert(0, ROOT)
     import compiler_probe  # noqa: E402
 
     import compile as build  # noqa: E402
 
-    armcc = build.SDK_ARMCC if sdk else build.ARMCC
+    armcc = build.ARMCC if setting == "game" else build.SDK_ARMCC
     if not armcc.exists():
         print("near_match: no compiler; run tools/setup_toolchain.sh")
         sys.exit(77)
     tag = "/".join(armcc.parts[-4:-2])  # 5.04/b82
-    flags = build.CFLAGS + build.SDK_CFLAGS if sdk else build.CFLAGS
+    flags = build.CFLAGS + build.SDK_CFLAGS if setting == "sdk" else build.CFLAGS
     compiler_probe.compile_all(sources, [tag], " ".join(flags), [os.path.relpath(i, ROOT) for i in includes], outdir)
     objs = []
     for src in sources:
@@ -208,7 +209,17 @@ def main():
     ap.add_argument("--min-ratio", type=float, default=0.8)
     ap.add_argument("--top", type=int, default=3)
     ap.add_argument("--unnamed", action="store_true")
-    ap.add_argument("--sdk", action="store_true", help="compile with the SDK's compiler and options")
+    ap.add_argument(
+        "--sdk",
+        dest="setting",
+        action="store_const",
+        const="sdk",
+        default="game",
+        help="compile with the SDK's compiler and options",
+    )
+    ap.add_argument(
+        "--sound", dest="setting", action="store_const", const="sound", help="compile with the sound library's setting"
+    )
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args()
     if not args.sources and not args.objects:
@@ -220,7 +231,7 @@ def main():
     objs = list(args.objects)
     if args.sources:
         objs += compile_sources(
-            [os.path.relpath(os.path.abspath(s), ROOT) for s in args.sources], args.include, args.out, args.sdk
+            [os.path.relpath(os.path.abspath(s), ROOT) for s in args.sources], args.include, args.out, args.setting
         )
     game = Game.load(ROOT)
     results = []

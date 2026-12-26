@@ -4,6 +4,7 @@
 #include "global.h"
 #include "grezzo/class_0063b5fc.h"
 #include "grezzo/os_scoped_lock.h"
+#include "sound/command.h"
 
 typedef struct Unk165970 {
     /* 0x00 */ char unk_00[0x8];
@@ -15,8 +16,6 @@ extern "C" {
 
 void FUN_0017c8f4(Unk19405C* self); // 0x17C8F4
 void FUN_0017c82c(Unk19405C* self); // 0x17C82C
-void* FUN_0017d1e0(void);           // 0x17D1E0: returns a static object
-void FUN_00155c90(void* self);      // 0x155C90: collects the finished command lists
 
 void FUN_00165970(Unk165970* self) {
     while (!self->unk_14) {

@@ -1,0 +1,101 @@
+// What reads a stream's blocks for a sound player, and the tasks that the loading thread runs for it (vtable address
+// points 0x63B4F8 and 0x63B50C). No assert string names any of this, so the names are placeholders.
+#ifndef MM3D_SOUND_LOADER_H
+#define MM3D_SOUND_LOADER_H
+
+#include "global.h"
+#include "grezzo/class_0063b6c0.h"
+#include "sound/command.h"
+#include "sound/iterator.h"
+
+struct SoundCommand41 : SoundCommand { // the stream's header was read
+    /* 0x10 */ u32 unk_10;
+    /* 0x14 */ bool ok;
+    /* 0x15 */ char unk_15[0x27];
+}; // size = 0x3C
+
+struct SoundCommand42 : SoundCommand { // a block was read
+    /* 0x10 */ u32 unk_10;
+    /* 0x14 */ bool ok;
+    /* 0x15 */ char unk_15[0x3B];
+}; // size = 0x50
+
+// Which block to read, and where to.
+struct Unk5D6BF8Args {
+    /* 0x0 */ void* unk_0;
+    /* 0x4 */ u32 unk_4;
+    /* 0x8 */ f32 unk_8;
+};
+
+// A task the loading thread has, as the loader keeps it: linked through +0x48, with an event set once it is finished.
+struct Unk5D69CCTask {
+    virtual void vfunc_00(); // [0]: its destructor
+
+    /* 0x04 */ char unk_04[0x8];
+    /* 0x0C */ OsLightEvent event;
+    /* 0x14 */ char unk_14[0x34];
+    /* 0x48 */ LinkNode link;
+};
+
+// The file it reads from.
+struct Unk5D69CCFile {
+    virtual void vfunc_00();
+    virtual void vfunc_04();
+    virtual void vfunc_08();
+    virtual void vfunc_0C();
+    virtual void vfunc_10();
+    virtual void vfunc_14();
+    virtual void vfunc_18();
+    virtual void vfunc_1C();
+    virtual void vfunc_20();
+    virtual void vfunc_24();
+    virtual void vfunc_28();
+    virtual void vfunc_2C();
+    virtual void vfunc_30();
+    virtual void vfunc_34();
+    virtual void vfunc_38(); // [14]: closes it
+};
+
+struct Unk5D6350 {
+    void FUN_005d69cc();                                            // 0x5D69CC: waits for its tasks and closes the file
+    bool FUN_005d6350(SoundCommand41* command);                     // 0x5D6350: reads the header, kind 0
+    bool FUN_005d674c(SoundCommand41* command);                     // 0x5D674C: kind 1
+    bool FUN_005d6bf8(SoundCommand42* command, Unk5D6BF8Args args); // 0x5D6BF8: reads a block, kind 0
+    bool FUN_005d7370(SoundCommand42* command, Unk5D6BF8Args args); // 0x5D7370: kind 1
+
+    /* 0x00 */ char unk_00[0x10];
+    /* 0x10 */ u32 unk_10;
+    /* 0x14 */ Unk5D69CCFile* file;
+    /* 0x18 */ char unk_18[0x4];
+    /* 0x1C */ u8 kind;
+    /* 0x1D */ char unk_1D[0x38];
+    /* 0x55 */ u8 unk_55; // nothing is read once it is set
+    /* 0x56 */ char unk_56[0x1E];
+    /* 0x74 */ OsLightEvent event;
+    /* 0x7C */ char unk_7C[0xC];
+    /* 0x88 */ SoundList<Unk5D69CCTask, 0x48> tasks;
+    /* 0x94 */ Unk63B6C0FreeList freeList; // where a finished task's block goes
+};
+
+struct Unk63B4F8 {
+    virtual void vfunc_00(); // [0] 0x5D5EA8
+    virtual void vfunc_04(); // [1] 0
+    virtual void vfunc_08(); // [2] 0x5D6A64
+
+    /* 0x04 */ char unk_04[0x18];
+    /* 0x1C */ char unk_1C[0x20];
+    /* 0x3C */ u32 unk_3C;
+    /* 0x40 */ f32 unk_40;
+    /* 0x44 */ Unk5D6350* loader;
+};
+
+struct Unk63B50C {
+    virtual void vfunc_00(); // [0] 0
+    virtual void vfunc_04(); // [1] 0
+    virtual void vfunc_08(); // [2] 0x5D6B4C
+
+    /* 0x04 */ char unk_04[0x18];
+    /* 0x1C */ Unk5D6350* loader;
+};
+
+#endif

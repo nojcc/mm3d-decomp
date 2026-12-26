@@ -13107,3 +13107,83 @@ run,address,name,outcome,words_off,reason
 42,005a4e9c,FUN_005a4e9c,skipped,,"slot 6 of the vtable at 0x63A240: reads through a file stream on the stack, whose class is not declared (its construction table is at 0x63AD0C), and converts ticks as 0x1C6698 does, a near miss"
 42,005dd228,FUN_005dd228,skipped,,"slot 3 of the vtable at 0x63B7B4: holds the sine-table rotation of 0x1D6F8C inline (74 words off there), then fills a grid of texture coordinates"
 42,005df068,FUN_005df068,blocked,,"compiler: int-vfp, the last stack argument, a word it only stores, is held in s18 from start to end; slot 2 of the vtable at 0x63B950, constructs an object of the class at 0x63B878 from up to five tables of a resource, with random offsets"
+43,00115678,FUN_00115678,match,0,"retry (the sound library's compiler setting is known now): starts a timed change of a volume, in steps of 5 ms, and sends it as a command"
+43,001404a0,FUN_001404a0,near_miss,3,"sets a mode from 0 to 2 and sends command 56; the command sent in place, and by two helpers"
+43,00155bf8,FUN_00155bf8,match,0,"retry (the sound library's compiler setting is known now): takes words from the command ring, NULL when there are too few"
+43,0015ccb4,FUN_0015ccb4,near_miss,20,"retry (the sound library's compiler setting is known now): takes the oldest entry of a queue, waiting for one; the lock as a class and as two calls, the counters in two kinds of helper, and the attempt as a member. Registers, and the wait is laid out differently"
+43,00166600,FUN_00166600,near_miss,10,"retry (the sound library's compiler setting is known now): sends the batch of commands off, with an empty command when there is none; the first part in place and in helpers, the last part both ways. The game branches out of its first tests where this returns"
+43,001666bc,FUN_001666bc,match,0,retry (the sound library's compiler setting is known now): sends the batch off and waits for it
+43,00166718,FUN_00166718,match,0,"retry (the sound library's compiler setting is known now): waits until a batch of commands is finished, giving its words back to the ring"
+43,0017d170,_ZN9Unk19416C12FUN_0017d170Ejj,match,0,retry (the sound library's compiler setting is known now): sends command 19 with two words
+43,0017d1bc,FUN_0017d1bc,match,0,retry (the sound library's compiler setting is known now): links a command in last in its batch and returns the batch's number
+43,0017d6b8,FUN_0017d6b8,near_miss,2,"retry (the sound library's compiler setting is known now): threads a free list through a buffer; the head as a pointer and as a node, a while loop and a for loop. The quotient and the index are in other registers"
+43,00182468,FUN_00182468,near_miss,18,"retry (the sound library's compiler setting is known now): adds an entry to a queue, waiting for room; the lock as a class and as two calls, and the attempt as a member that says whether it worked, which is the closest"
+43,00193b54,FUN_00193b54,match,0,retry (the sound library's compiler setting is known now): sends command 1 and reports whether the player could be used
+43,00241c58,FUN_00241c58,match,0,retry (the sound library's compiler setting is known now): clears two words; the constructor of an array's elements in 0x5D8280 and 0x61B1C8
+43,005d0e64,_ZN9Unk5D0E6412FUN_005d0e64Eii,near_miss,6,"retry (the sound library's compiler setting is known now): seeks: whence, then a move kept within 0 and the size; the limits as 64-bit compares, as a 64-bit difference and in a helper. The game subtracts where armcc compares"
+43,005d0ec4,FUN_005d0ec4,near_miss,1,retry (the sound library's compiler setting is known now): moves the position and keeps it within 0 and the size; six forms of the 64-bit limits. The subtraction's unused result is in another register
+43,005d0f08,_ZN9Unk63B07C8vfunc_10EPvS0_iRKa,match,0,retry (the sound library's compiler setting is known now): slot 4 of the vtable at 0x63B07C: hands its arguments to 0x5D1E38
+43,005d0f48,_ZN9Unk63B07C8vfunc_08EPvS0_hi,near_miss,3,"retry (the sound library's compiler setting is known now): slot 2 of the vtable at 0x63B07C, NON_MATCHING: hands its arguments to slot 4; the game stores the byte before it takes its address"
+43,005d0f7c,_ZN9Unk63B07C8vfunc_14EPvS0_iS0_RKa,match,0,retry (the sound library's compiler setting is known now): slot 5 of the vtable at 0x63B07C: hands its arguments to 0x5D20CC
+43,005d0fec,FUN_005d0fec,near_miss,16,"makes room for a player by stopping those of lower priority, then adds it; seven forms of the loop and of the clamped priority. Registers, and the place of one clamp"
+43,005d10ac,_ZN9Unk5D413812FUN_005d10acEi,match,0,"retry (the sound library's compiler setting is known now): tells whether a player of a given priority can be added: too few players, or the first in the list of lower priority"
+43,005d1114,FUN_005d1114,match,0,"retry (the sound library's compiler setting is known now): puts an entry last in one of its owner's two lists, by its kind"
+43,005d160c,_ZN9Unk63B1188vfunc_04EPvS0_,near_miss,6,"retry (the sound library's compiler setting is known now): slot 1 of the vtable at 0x63B118: asks its listener; the test in a helper, returned early and with a result variable. The game moves the arguments into place before the test"
+43,005d1648,_ZN9Unk63B1188vfunc_00EPvS0_S0_,near_miss,3,"retry (the sound library's compiler setting is known now): slot 0 of the vtable at 0x63B118: tells its listener; the test in a helper, returned early and with the listener in a local. The game moves one argument before the test"
+43,005d1af8,FUN_005d1af8,near_miss,15,"a sound's volume and priority from its distance; the fields read in place and first, the volume from a helper and both from one. The floats are in other registers"
+43,005d3bd8,FUN_005d3bd8,match,0,retry (the sound library's compiler setting is known now): the value at x on the line through two points; called by 0x5D17C8
+43,005d3c1c,_ZN9Unk193F348vfunc_0CEv,match,0,retry (the sound library's compiler setting is known now): slot 3 of the players' base class: resets every field and takes the next number
+43,005d3dc0,_ZN9Unk193F3412FUN_005d3dc0Eb,match,0,retry (the sound library's compiler setting is known now): sends a command with a flag for the player
+43,005d3e1c,_ZN9Unk193F3412FUN_005d3e1cEb,match,0,retry (the sound library's compiler setting is known now): sends a command with a flag for the player
+43,005d3e78,_ZN9Unk193F3412FUN_005d3e78Ehi,match,0,stores the state and its count
+43,005d3e84,_ZN9Unk193F348vfunc_30Ev,near_miss,44,"slot 12 of the players' base class, NON_MATCHING: works out ten values and sends them with command 8; each value summed step by step (the closest), in one expression, and all read first. The order of the reads differs"
+43,005d4080,_ZN9Unk193F3412FUN_005d4080Eb,match,0,retry (the sound library's compiler setting is known now): sends a command with a flag for the player
+43,005d4138,_ZN9Unk5D413812FUN_005d4138EP9Unk193F34,near_miss,4,"retry (the sound library's compiler setting is known now): NON_MATCHING: takes a player out of both lists of its settings; the lists' shared helper, the list called directly and through local pointers. The order of the arguments differs; its row is split from 0x5D416C now"
+43,005d416c,FUN_005d416c,match,0,clears a player's settings; the second function in 0x5D4138's old table row
+43,005d41ec,_ZN9Unk193F348vfunc_10Ev,match,0,"slot 4 of the players' base class: stops the player and lets go of its lists, handle and settings"
+43,005d436c,FUN_005d436c,near_miss,13,"sets a fade's fields; the last two stores both ways, and a flag of another type. The game orders the stores in another way"
+43,005d4540,FUN_005d4540,match,0,copies the word at +0xC to +0x14; called by 0x5D89A0 and 0x5D9F08
+43,005d454c,_ZN9Unk17C7AC8vfunc_0CEv,match,0,"retry (the sound library's compiler setting is known now): slot 3 of the vtable at 0x63B2A0: waits for the thread to let go, then resets the loader and the four fades"
+43,005d4610,_ZN9Unk17C7AC8vfunc_30Ev,near_miss,10,"retry (the sound library's compiler setting is known now): slot 12 of the vtable at 0x63B2A0, NON_MATCHING: sends command 43 for each fade whose bit is set; the mask shifted at the end or in the step, read before the list, and the volume first. Registers"
+43,005d46d4,_ZN9Unk17C7AC12FUN_005d46d4Ejjj,match,0,retry (the sound library's compiler setting is known now): sends command 40 with three words
+43,005d4724,_ZN9Unk17C7AC8vfunc_28Ev,match,0,retry (the sound library's compiler setting is known now): slot 10 of the vtable at 0x63B2A0: steps the fades whose bits are set
+43,005d47d8,_ZN9Unk17C7AC8vfunc_24Ev,near_miss,13,"retry (the sound library's compiler setting is known now): slot 9 of the vtable at 0x63B2A0, NON_MATCHING: moves the player to its place by priority; the priority worked out in the helper and before it, the walk breaking out and returning from inside. Registers and the last call's arguments"
+43,005d4888,_ZN9Unk17C7AC8vfunc_18Ev,match,0,retry (the sound library's compiler setting is known now): slot 6 of the vtable at 0x63B2A0: whether it has its link
+43,005d48a0,FUN_005d48a0,near_miss,8,"sends command 38 with two structs and a pair of words, which the game keeps in s17 and s18 across the calls; the structs by reference and by pointer, the pair as words and as a float and a word"
+43,005d4970,_ZN9Unk17C7AC12FUN_005d4970Ejjj,match,0,retry (the sound library's compiler setting is known now): keeps a word in the loader and sends command 39
+43,005d49cc,_ZN9Unk17C7AC8vfunc_10Ev,near_miss,5,"retry (the sound library's compiler setting is known now): slot 4 of the vtable at 0x63B2A0, NON_MATCHING: stops the player once and moves it to the free list; the flag as a byte, as a class and with an early return. The game works out the flag's address twice"
+43,005d50a0,_ZN9Unk19416C8vfunc_0CEv,match,0,retry (the sound library's compiler setting is known now): slot 3 of the vtable at 0x63B2D4's player: clears its own fields after the base class's
+43,005d50c8,_ZN9Unk19416C12FUN_005d50c8EPK13Unk5D50C8ArgsPK9Unk5DB074,match,0,"sends command 14 with the start information, copied from two structs"
+43,005d5170,_ZN9Unk19416C8vfunc_24Ev,near_miss,27,"retry (the sound library's compiler setting is known now): slot 9 of the sequence player, NON_MATCHING: moves the player to its place by priority; four forms of the walk and of the clamp. The game limits the first priority with usat and the others with compares"
+43,005d5214,_ZN9Unk19416C12FUN_005d5214EjjjhaN14SoundCommand134PairE,near_miss,17,"retry (the sound library's compiler setting is known now): NON_MATCHING: sends command 13; the pair as two words and as a float and a word, and other types for the two bytes. The game copies the pair from s16 and s17 with vstmia"
+43,005d53c0,_ZN9Unk19416C8vfunc_10Ev,match,0,retry (the sound library's compiler setting is known now): slot 4 of the sequence player: stops it and moves it to its owner's free list
+43,005d5440,FUN_005d5440,near_miss,6,"opens a wave file: checks the header and its two blocks; seven forms, with the tests nested, joined and returning early, and the header's test in a helper. The game's branches after the NULL tests differ"
+43,005d5504,FUN_005d5504,near_miss,21,retry (the sound library's compiler setting is known now): reads through a buffer; three forms of the buffer tests. Registers
+43,005d5c24,FUN_005d5c24,near_miss,12,"reads a stream file's header into a buffer, through an aligned block on the stack; the aligned address worked out once, twice and in a helper. The stack is 8 bytes larger in the game"
+43,005d5d50,FUN_005d5d50,near_miss,7,retry (the sound library's compiler setting is known now): reads a pair of 16-bit values for each channel of a block; eight forms of the offset and of the loop. The game shifts before it multiplies
+43,005d5e20,FUN_005d5e20,near_miss,8,"retry (the sound library's compiler setting is known now): keeps a stream file once its header is right; eight forms, with the header's test in place and in two helpers. The object and the file have each other's registers"
+43,005d60f8,FUN_005d60f8,near_miss,28,"sets a voice up for each channel; the format's value from a switch with a default, without one, and from a helper, and the NULL test both ways. Registers, and the shape of the switch"
+43,005d620c,FUN_005d620c,match,0,retry (the sound library's compiler setting is known now): decodes samples 14 at a time and keeps only the history
+43,005d69cc,_ZN9Unk5D635012FUN_005d69ccEv,near_miss,2,"retry (the sound library's compiler setting is known now): NON_MATCHING: waits for a loader's tasks, frees them and closes the file; the walk stepped in three ways. The game takes the list's address before the node's; a local pointer to the list for that one call matches, and is not used"
+43,005d6a64,_ZN9Unk63B4F88vfunc_08Ev,match,0,slot 2 of the vtable at 0x63B4F8: reads a stream's block and reports it with command 42
+43,005d6b4c,_ZN9Unk63B50C8vfunc_08Ev,match,0,retry (the sound library's compiler setting is known now): slot 2 of the vtable at 0x63B50C: reads a stream's header and reports it with command 41
+43,005d77e0,_ZN9Unk63B52012FUN_005d77e0Ebi,match,0,"a track's pause, with a fade of the given length"
+43,005d788c,_ZN9Unk63B52012FUN_005d788cEi,match,0,"stops a track with a fade, or at once"
+43,005d79bc,_ZN9Unk63B52012FUN_005d79bcEv,match,0,retry (the sound library's compiler setting is known now): takes a track's finished voices out of its list
+43,005d7a60,_ZN9Unk63B52012FUN_005d7a60Ehf,match,0,sets one of a track's values by its number
+43,005d7ac8,FUN_005d7ac8,match,0,"retry (the sound library's compiler setting is known now): tells a track's listener about a finished voice, and unlinks it"
+43,005d7ed0,_ZN9Unk63B52012FUN_005d7ed0Ei,match,0,"stops a track's voices, by one of four ways"
+43,005d7f9c,FUN_005d7f9c,near_miss,25,"sets every value of a track to its default; two orders of the stores, and the last loop one and two entries at a time. The game copies 127 through core registers"
+43,005d8238,FUN_005d8238,near_miss,1,"retry (the sound library's compiler setting is known now): makes a voice in a pooled block and links it in last; the test both ways round and the list called directly, through its helper and with the end first. The order of two address calculations"
+43,005daed4,_ZN9Unk194B148vfunc_0CEv,match,0,retry (the sound library's compiler setting is known now): slot 3 of the wave player: clears its own fields after the base class's
+43,005daefc,_ZN9Unk194B1412FUN_005daefcEPK13Unk5DAEFCArgsPK9Unk5DB074,match,0,"sends command 35 with the start information, copied from two structs"
+43,005daf7c,_ZN9Unk194B1412FUN_005daf7cEbb,near_miss,8,"retry (the sound library's compiler setting is known now): NON_MATCHING: sends command 37 with two flags; the flags as bool and as u8, stored last and first. Registers"
+43,005dafcc,_ZN9Unk194B148vfunc_24Ev,near_miss,27,"retry (the sound library's compiler setting is known now): slot 9 of the wave player, NON_MATCHING: the same code as the sequence player's 0x5D5170 for another class, and the same four forms"
+43,005db074,_ZN9Unk194B1412FUN_005db074EjjPK9Unk5DB074h,match,0,retry (the sound library's compiler setting is known now): sends command 34 with a wave's information and marks the player started
+43,005db0dc,_ZN9Unk194B148vfunc_10Ev,match,0,retry (the sound library's compiler setting is known now): slot 4 of the wave player: stops it and moves it to its owner's free list
+43,005db13c,FUN_005db13c,match,0,retry (the sound library's compiler setting is known now): sends a command with two words
+43,0060bb44,_ZN9Unk17C7AC8vfunc_14Ev,match,0,retry (the sound library's compiler setting is known now): slot 5 of the vtable at 0x63B2A0: whether the stream has started
+43,0060cbd0,_ZN9Unk63B4A88vfunc_10Ei,match,0,retry (the sound library's compiler setting is known now): slot 4 of the vtable at 0x63B4A8: finds the pair for a number in a table of nine
+43,0060ccc8,FUN_0060ccc8,match,0,"retry (the sound library's compiler setting is known now): copies the 56 bytes of a wave's information, with the struct assignment that gives vldmia and vstmia"
+43,0061c3bc,_ZN9Unk63B34412FUN_0061c3bcEv,match,0,retry (the sound library's compiler setting is known now): slot 0 of the vtable at 0x63B344: moves the finished items to the free list
+43,0061c420,_ZN9Unk63B35C12FUN_0061c420Ev,match,0,retry (the sound library's compiler setting is known now): slot 0 of the vtable at 0x63B35C: moves the finished items to the free list

@@ -4,21 +4,21 @@
 #ifndef MM3D_CLASS_0063B6C0_H
 #define MM3D_CLASS_0063B6C0_H
 
-#include "grezzo/class_0063b520.h"
+#include "sound/track.h"
 
 struct Unk63B5E0;
 
 extern "C" {
 // Reads a command stream from obj's +0x1C; unread (1404 bytes).
-void FUN_0060e224(s32 arg0, Unk63B5E0* obj, void* arg2); // 0x60E224
+s32 FUN_0060e224(s32 arg0, Unk63B5E0* obj, s32 arg2); // 0x60E224
 }
 
 // The pooled object (vtable 0x63B5E0), derived from Unk63B520: its constructor (0x5D8DA4) calls that class's
 // (0x5D811C) first. Its destructor only calls that class's, a tail call armlink's --branchnop made a NOP, as that
 // destructor follows it. Slot 2 (0x60E210) passes unk_134, itself and its argument to FUN_0060e224, likewise.
 struct Unk63B5E0 : Unk63B520 {
-    virtual ~Unk63B5E0();             // [0] 0x5D81BC, [1] 0
-    virtual void vfunc_08(void* arg); // [2] 0x60E210
+    virtual ~Unk63B5E0();          // [0] 0x5D81BC, [1] 0
+    virtual s32 vfunc_08(s32 arg); // [2] 0x60E210
 
     /* 0x134 */ s32 unk_134;
 };
@@ -39,8 +39,8 @@ struct Unk63B6C0FreeList {
 };
 
 struct Unk63B6C0 {
-    Unk63B5E0* Create(void* arg); // [0] 0x5DA574
-    void Destroy(Unk63B5E0* obj); // [1] 0x5DA5AC
+    Unk63B5E0* Create(Unk5D7AC8Listener* listener); // [0] 0x5DA574
+    void Destroy(Unk63B5E0* obj);                   // [1] 0x5DA5AC
 
     /* 0x00 */ void* vtable;
     /* 0x04 */ s32 unk_04;

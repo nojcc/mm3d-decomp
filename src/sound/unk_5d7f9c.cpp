@@ -1,0 +1,91 @@
+/* RVCT 4.1 b1049 matched TU. */
+/* The sound library's tracks (include/sound/track.h): their settings, the steps that read their commands, and letting
+ * go of their voices. Written from the game's code; no assert string names the file. */
+#include "global.h"
+#include "sound/track.h"
+
+void Unk63B520::FUN_005d77e0(bool arg1, s32 ms) {
+    unk_07B = arg1;
+    for (Unk63B520Node* node = nodes; node != NULL; node = node->next) {
+        node->unk_17C.Start(arg1 ? 0 : 255, (u32)(ms + 4) / 5);
+    }
+}
+
+s32 Unk63B520::FUN_005d788c(s32 arg) {
+    if (!unk_005) {
+        return 0;
+    }
+    unk_08C[0].Step();
+    unk_08C[1].Step();
+    unk_08C[2].Step();
+    unk_08C[3].Step();
+    unk_08C[4].Step();
+    if (unk_080) {
+        if (nodes != NULL) {
+            return 1;
+        }
+        unk_080 = 0;
+    }
+    if (wait > 0) {
+        if (--wait > 0) {
+            return 1;
+        }
+    }
+    if (unk_020 != 0) {
+        s32 i = 0;
+
+        while (wait == 0 && !unk_080) {
+            if (++i > 10000) {
+                break;
+            }
+            if (vfunc_08(arg) == 1) {
+                return -1;
+            }
+        }
+    }
+    return 1;
+}
+
+void Unk63B520::FUN_005d79bc() {
+    FreeNodes();
+}
+
+void Unk63B520::FUN_005d7a60(u8 arg1, f32 arg2) {
+    unk_108 = arg2;
+    unk_0FE = arg1;
+}
+
+extern "C" {
+
+// Takes the voice out of the track's list, after letting go of it for two of the reasons.
+void FUN_005d7ac8(Unk63B520Node* node, u32 reason, Unk63B520* track) {
+    if (reason == 0 || reason == 2) {
+        FUN_001d6f20(node);
+    }
+    if (track->unk_12C != NULL) {
+        track->unk_12C->vfunc_20(node);
+    }
+    if (track->nodes == node) {
+        track->nodes = node->next;
+        return;
+    }
+    for (Unk63B520Node* it = track->nodes; it->next != NULL; it = it->next) {
+        if (it->next == node) {
+            it->next = node->next;
+            return;
+        }
+    }
+}
+}
+
+void Unk63B520::FUN_005d7ed0(s32 arg) {
+    if (arg == 0) {
+        unk_07A = 0;
+    } else if (arg == 1) {
+        unk_07A = 1;
+    } else if (arg == 2) {
+        StopNodes();
+    } else if (arg == 3) {
+        DropNodes();
+    }
+}

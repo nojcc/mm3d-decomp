@@ -8,6 +8,6 @@
 Unk63B5E0::~Unk63B5E0() {
 }
 
-void Unk63B5E0::vfunc_08(void* arg) {
-    FUN_0060e224(unk_134, this, arg);
+s32 Unk63B5E0::vfunc_08(s32 arg) {
+    return FUN_0060e224(unk_134, this, arg);
 }

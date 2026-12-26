@@ -1081,19 +1081,19 @@ void FUN_001421c8(void* self);             // 0x1421C8: not read yet
 void FUN_001486cc(u32 amount);             // 0x1486CC: adds to a global
 void FUN_00151b44(struct Unk5C718C* self); // 0x151B44: not read yet
 void FUN_00160b9c(struct Unk160B9C* self, struct Unk160B9CDst* dst); // 0x160B9C: allocates dst's buffer
-char* FUN_00199584(struct Unk199584* file);                // 0x199584: the data of the file, from the offset at +4
-void FUN_0016239c(struct Unk16239C* self);                 // 0x16239C: releases and clears the pointer at +0x18
-void FUN_00162ec0(struct Unk162EC0* self, s32 value);      // 0x162EC0: stores value, kept to 2 or 3
-void FUN_00162ee4(void* arg0, s32 value);                  // 0x162EE4: does not read arg0
-s32 FUN_0016a3f8(struct Unk198DE0* self);                  // 0x16A3F8: the word found for the key at +0x14, or -1
-void FUN_0017e218(struct Unk17E218* self);                 // 0x17E218: clears two bytes
-void FUN_00193e10(struct Unk63B378Base* self, void* arg1); // 0x193E10: clears unk_018; does not read arg1
-u32 FUN_001c6798(struct Unk1C6798* self);                  // 0x1C6798: the word found for the key at +0x4, or 0
-void FUN_001cb960(struct Unk19347C* self, s32 i);          // 0x1CB960: clears a pair of words
-void FUN_001081d4(void);                                   // 0x1081D4: probably libctru's __sync_init
-void FUN_00154fac(void** list, u8* link);                  // 0x154FAC: takes the link off the list
-struct Unk1D6F7C* FUN_001d6f7c(void);                      // 0x1D6F7C: D_006A3A48.unk_04
-s32 FUN_001d9984(struct Unk1D9984* self);                  // 0x1D9984: a halfword of the current slot, or -1
+char* FUN_00199584(struct Unk199584* file);            // 0x199584: the data of the file, from the offset at +4
+void FUN_0016239c(struct Unk16239C* self);             // 0x16239C: releases and clears the pointer at +0x18
+void FUN_00162ec0(struct Unk162EC0* self, s32 value);  // 0x162EC0: stores value, kept to 2 or 3
+void FUN_00162ee4(void* arg0, s32 value);              // 0x162EE4: does not read arg0
+s32 FUN_0016a3f8(struct Unk198DE0* self);              // 0x16A3F8: the word found for the key at +0x14, or -1
+void FUN_0017e218(struct Unk17E218* self);             // 0x17E218: clears two bytes
+void FUN_00193e10(struct Unk193F34* self, void* arg1); // 0x193E10: clears unk_18; does not read arg1
+u32 FUN_001c6798(struct Unk1C6798* self);              // 0x1C6798: the word found for the key at +0x4, or 0
+void FUN_001cb960(struct Unk19347C* self, s32 i);      // 0x1CB960: clears a pair of words
+void FUN_001081d4(void);                               // 0x1081D4: probably libctru's __sync_init
+void FUN_00154fac(void** list, u8* link);              // 0x154FAC: takes the link off the list
+struct Unk1D6F7C* FUN_001d6f7c(void);                  // 0x1D6F7C: D_006A3A48.unk_04
+s32 FUN_001d9984(struct Unk1D9984* self);              // 0x1D9984: a halfword of the current slot, or -1
 void FUN_00237624(struct PlayState* play, Vec3f* pos, u32 arg2); // 0x237624: not read yet
 void FUN_00237958(struct PlayState* play, Vec3f* pos, u32 arg2); // 0x237958: not read yet
 void FUN_00370a8c(SkelAnime* skelAnime, struct PlayState* play); // 0x370A8C: does not read play
@@ -1756,11 +1756,13 @@ void FUN_001b311c(void* self);                                                  
 void FUN_00309e28(void* self, struct PlayState* play, s32 a, s32 b);                               // 0x309E28
 void LightContext_RemoveLight(struct PlayState* play, LightContext* lightCtx, LightNode* light);
 void FUN_0059c0d4(struct Player* player, struct ModelMaterial* material, Vec3f* pos, f32 radius); // 0x59C0D4
-void FUN_005c7760(void* voice, s32 mode);                                                         // 0x5C7760
-s32 FUN_005bc0fc(void* self, void* window, s32* outColumn, s32* outRow);                          // 0x5BC0FC
-void FUN_001d9928(struct UnkVoices* voices, u8 id);                                               // 0x1D9928
-void FUN_001d9a30(struct UnkVoices* voices, u8 id);                                               // 0x1D9A30
-void FUN_00224794(Vec3f* pos, u32 sfxId, f32 arg2, f32 arg3);                                     // 0x224794
+// Decodes sampleCount samples of one frame. Read only as far as its arguments (308 bytes).
+void FUN_005c753c(const u8* frame, s16* out, s16* history, const s16* coefs, s32 sampleCount); // 0x5C753C
+void FUN_005c7760(void* voice, s32 mode);                                                      // 0x5C7760
+s32 FUN_005bc0fc(void* self, void* window, s32* outColumn, s32* outRow);                       // 0x5BC0FC
+void FUN_001d9928(struct UnkVoices* voices, u8 id);                                            // 0x1D9928
+void FUN_001d9a30(struct UnkVoices* voices, u8 id);                                            // 0x1D9A30
+void FUN_00224794(Vec3f* pos, u32 sfxId, f32 arg2, f32 arg3);                                  // 0x224794
 s32 Math3D_LineVsSph(Spheref* sphere, Linef* line);
 void* FUN_00198b5c(struct Unk198B5C* self);                                          // 0x198B5C
 char* FUN_0014867c(s32 area);                                                        // 0x14867C
@@ -1877,8 +1879,6 @@ void FUN_00464968(void* p, void* d);                                            
 void FUN_0032d658(void* p, void* d);                                              // 0x32D658
 void FUN_002246a0(struct Player* p, s32 id);                                      // 0x2246A0
 void FUN_00208db4(struct PlayState* play, struct Player* p, s32 anim, f32 speed); // 0x208DB4
-void FUN_005daa34(struct Unk5DAA34* self);                                        // 0x5DAA34
-void FUN_005da600(struct Unk5DA600* self, s32 amount);                            // 0x5DA600
 s32 FUN_006042b8(void* s, s32 i);                                                 // 0x6042B8
 s32 FUN_00607284(void* s, s32 a);                                                 // 0x607284
 s32 FUN_0060476c(void* s);                                                        // 0x60476C

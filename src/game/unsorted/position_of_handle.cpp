@@ -2,7 +2,7 @@
 /* FUN_001b38e8 (0x1B38E8): the position FUN_001c677c gives for one of the handles at +0x4CC, or 0. Written from
  * the game's code. */
 #include "global.h"
-#include "grezzo/class_0063b2ac.h"
+#include "sound/player.h"
 #include "unk_146004.h"
 
 typedef struct Unk1B38E8 {

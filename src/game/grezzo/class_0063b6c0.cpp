@@ -4,14 +4,14 @@
  * placeholder (docs/grezzo_classes.md). No zeldaret counterpart. */
 #include "grezzo/class_0063b6c0.h"
 
-Unk63B5E0* Unk63B6C0::Create(void* arg) {
+Unk63B5E0* Unk63B6C0::Create(Unk5D7AC8Listener* listener) {
     void* block = freeList.Pop();
 
     if (block != NULL) {
         Unk63B5E0* obj = FUN_005d8da4(block);
 
         if (obj != NULL) {
-            obj->unk_12C = arg;
+            obj->unk_12C = listener;
             obj->unk_134 = unk_04;
         }
         return obj;

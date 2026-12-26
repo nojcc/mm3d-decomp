@@ -71,6 +71,31 @@ built with 5.04, so those files stay in `src/game/`.
 different depths of inline functions, so it has two: `IsFailure()` for a request that returns its result, and
 `SdkResult_Failed()` for a caller that reports the failure (`lsrs r1, r0, #31`).
 
+### The sound library's setting
+
+The sound library's player and command code was built with RVCT 4.1 as well, but with the game's flags alone: hardware
+floats, no `--fpu=softvfp`. Of the first 79 of its functions written in C:
+
+| Matches with | Functions |
+|---|---|
+| all three settings | 40 |
+| 4.1 with hardware floats only | 26 |
+| 4.1, with or without `--fpu=softvfp` | 8 |
+| hardware floats, 4.1 or 5.04 | 5 |
+
+None matches with one of the other two settings and not with this one. The 26 include functions without any floating
+point use, such as `0x5D3DC0` and `0x166718`.
+
+- **What it covers:** the players (`0x193F34` and the classes derived from it), the command lists they fill for the
+  sound thread (`0x17D1BC`, `0x166600`), and the tracks, voices and stream loaders those commands drive. Most of it is
+  at `0x5D0F08`-`0x5DB1F8` and `0x60B680`-`0x60ED88`.
+- **What it does not cover:** the SDK, and the sound archive's reader. `0x60CDBC` matches with `--fpu=softvfp` only.
+- **Struct copies:** 4.1 with hardware floats copies a struct of four words or more with `vldmia`/`vstmia`, as
+  `0x60CCC8` does.
+
+`compile.py` builds the files in `src/sound/` this way. A function that matches with this setting is not the sound
+library's for that alone: it goes there when its callers, its data or its neighbours show what it is.
+
 ## How much of the image is SDK
 
 The SDK is linked in among the game's own objects, not as one block, and the image holds no
@@ -553,7 +578,7 @@ These only take a lock, so the call graph alone cannot tell them from the SDK's.
 | `0x192C18`, `0x60A020`, `0x60A15C`, `0x116DB8` | set a heap block's tag, find a block by its key and count a user, a block's size, the largest value over the blocks | the game's heap, whose blocks record the source line that asked for them (`fileUtility.cpp`, `fileEntity.cpp`) |
 | `0x1345CC`, `0x136240`, `0x146360`, `0x159408` | set or read the movie player's state (+8), read its word at +0x170 | `MoviePlayer.cpp`'s object |
 | `0x16B574`, `0x16B5AC` | the number of queued movie frames; drop the oldest | the movie player, or a video library under it |
-| `0x155C90`, `0x166718` | collect finished command lists of the sound thread; wait for one | probably the sound library over the driver, which plays the `.bcsar` archives |
+| `0x155C90`, `0x166718` | collect finished command lists of the sound thread; wait for one | the sound library over the driver, which plays the `.bcsar` archives (`src/sound/`) |
 | `0x155D84` | sets a buffer under a lock while the sound starts | the same |
 | `0x1D0D28`, `0x1D0F8C`, `0x1DE6E0` | stop, feed or set the priority of a sound's group of voices | the same |
 

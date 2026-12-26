@@ -1,7 +1,7 @@
 # `src/`: the decompiled C
 
 Every file here compiles with armcc 5.04 b82 (`docs/compiler.md`), or RVCT 4.1 b1049 for Nintendo's SDK in `sdk/`
-(`docs/sdk.md`), and every function
+and the sound library in `sound/` (`docs/sdk.md`), and every function
 in it compiles to exactly the bytes of the function it replaces in USA 1.1's
 `code.bin`. `compile.py` puts each one back at its address and checks the md5 of the
 result.
@@ -22,6 +22,9 @@ singleton, class or layout they all call (`sfx_mgr_wrappers.cpp`, `seq_player_mg
 `ui_common_layouts_users.cpp`). Its header comment gives that evidence. Either way, the name says
 nothing about the game's own source file: when a function's real file is ported, move the function
 into it.
+
+The sound library's player and command code goes in `src/sound/`, with its headers in `include/sound/`. A file goes there
+only when the function's callers, data or neighbours show that it is the library's.
 
 An actor's file and its own header go in `src/game/actors/<Name>/`, as OoT3D places them
 (`src/game/actors/En_Maruta/z_en_maruta.cpp` and `.h`). The header holds the actor's struct,

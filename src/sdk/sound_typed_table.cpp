@@ -45,7 +45,7 @@ Unk1D1DE4Ref FUN_001d1de4(Unk1D1DCC* self) {
     if (self->type != 0x4100) {
         ref.data = NULL;
     } else {
-        ref.data = (u8*)self + self->offset;
+        ref.data = (Unk1D1DE4Data*)((u8*)self + self->offset);
     }
     return ref;
 }

@@ -4,7 +4,7 @@
 Pipeline (USA 1.1, `us`):
 
     1. each src/**/*.c / *.cpp  -> armcc 5.04 b82 (under wibo)  -> build/us/obj/*.o
-       (src/sdk/ with RVCT 4.1 b1049; the SDK was built with 4.1: docs/sdk.md)
+       (src/sdk/ and src/sound/ with RVCT 4.1 b1049; the SDK and the sound library were built with 4.1: docs/sdk.md)
        with -DNON_MATCHING: C that does not match yet is compiled as context (docs/build_pipeline.md)
        and never placed; a file that has such C is also compiled without it, into build/us/obj_plain/
     2. every byte of orig/us/code.bin that no C function replaces
@@ -68,6 +68,9 @@ ARMCC = ROOT / "tools_cache" / "armcc" / "5.04" / "b82" / "bin" / "armcc.exe"
 # the same flags and SDK_CFLAGS.
 SDK_ARMCC = ROOT / "tools_cache" / "armcc" / "4.1" / "b1049" / "bin" / "armcc.exe"
 SDK_SRC = ROOT / "src" / "sdk"
+# The sound library's player and commands were built with 4.1 too, but with hardware floats, as the game's files are:
+# its files are in src/sound/ and use SDK_ARMCC without SDK_CFLAGS (docs/sdk.md, "The sound library's setting").
+SOUND_SRC = ROOT / "src" / "sound"
 # docs/compiler.md. --multibyte-chars --locale=japanese are left out: wibo cannot set
 # up the locale, and they only change how string literals are read.
 CFLAGS = (
@@ -227,8 +230,9 @@ def plain_path(src):
 
 
 def armcc_for(src):
-    """The compiler a source file is built with: RVCT 4.1 for the SDK's (src/sdk/), else 5.04 b82."""
-    return SDK_ARMCC if SDK_SRC in src.parents else ARMCC
+    """The compiler a source file is built with: RVCT 4.1 for the SDK's (src/sdk/) and the sound library's (src/sound/),
+    else 5.04 b82."""
+    return SDK_ARMCC if SDK_SRC in src.parents or SOUND_SRC in src.parents else ARMCC
 
 
 def cflags_for(src):
