@@ -328,8 +328,10 @@ s32 Actor_OfferOcarinaInteraction(struct Actor* actor, struct PlayState* play, f
 s32 Actor_OfferTalkExchange(struct Actor* actor, struct PlayState* play, f32 xzRange, f32 yRange,
                             s32 exchangeItemAction); // 0x50022C
 s32 Actor_OfferTalkExchangeEquiCylinder(struct Actor* actor, struct PlayState* play, f32 radius,
-                                        s32 exchangeItemAction);                                             // 0x4E0BBC
-u8 Message_GetState(struct MessageContext* msgCtx);                                                          // 0x1C4E10
+                                        s32 exchangeItemAction); // 0x4E0BBC
+u8 Message_GetState(struct MessageContext* msgCtx);              // 0x1C4E10
+s32 FUN_001ae168(
+    struct PlayState* play); // 0x1AE168: Message_ShouldAdvance's byte by the window's state, without a sound
 s32 Message_ShouldAdvance(struct PlayState* play);                                                           // 0x1AD990
 f32 Rand_ZeroFloat(f32 scale);                                                                               // 0x218418
 s32 Actor_OfferGetItemNearby(struct Actor* actor, struct PlayState* play, s32 getItemId);                    // 0x494F20
@@ -715,7 +717,8 @@ void* FUN_0018bd54(void); // 0x18BD54: the same for the object at 0x7275A8
 void* FUN_0011ece0(void); // 0x11ECE0: the same for the object at 0x72768C
 void* FUN_001882f8(void); // 0x1882F8: the same for the object at 0x727970
 void FUN_0020a8b8(void* mgr, void* model,
-                  s32 arg1); // 0x20A8B8: queues the model with that singleton, then Model_Update
+                  s32 arg1);               // 0x20A8B8: queues the model with that singleton, then Model_Update
+void Model_Update(struct Unk223EDC* self); // 0x223EDC
 void FUN_001b3094(void* mgr, void* model, s32 arg1);              // 0x1B3094
 void FUN_0061c1bc(Camera* camera, s32 set);                       // 0x61C1BC: sets or clears the camera's +0x144 bit 4
 void FUN_0049a2e8(struct PlayState* play, f32 scale, Vec3f* pos); // 0x49A2E8
@@ -1043,7 +1046,6 @@ void Sram_IncrementDay(void);                                                   
 /* Small functions in src/game/unsorted/ that another file there calls. */
 void FUN_00151f50(void* address, s32 value);          // 0x151F50: passes value to FUN_00162ec0
 void FUN_00156b1c(struct Unk156B1C* self);            // 0x156B1C: clears its five words
-void* FUN_001b8b28(void* p);                          // 0x1B8B28: clears three words, returns p
 struct Unk63BB04* FUN_001ccdb4(void);                 // 0x1CCDB4: returns the allocator at 0x6A3A48
 void FUN_00151ce4(struct Unk63AF88* heap, void* ptr); // 0x151CE4: frees ptr into the heap
 void FUN_005d4ad4(struct Unk6A40B0* self);            // 0x5D4AD4: clears its two words
@@ -1642,7 +1644,6 @@ void FUN_005d69cc(void* self);                                              // 0
 void FUN_005ffe98(struct Unk5FFE98* self, s32 arg);                         // 0x5FFE98
 void FUN_005ffea8(void* self, s32 arg);                                     // 0x5FFEA8
 void FUN_005ff830(struct Unk5FF8F0* self, u8 arg1, s32 sound);              // 0x5FF830
-void FUN_00607c18(void* self, s32 arg1);                                    // 0x607C18
 void FUN_0011aee8(s32 count, u32* names);                                   // 0x11AEE8
 void FUN_001455c8(void* self);                                              // 0x1455C8
 void FUN_00148ab0(GxCmdlist* list, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i, s32 j,

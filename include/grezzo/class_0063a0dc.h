@@ -58,7 +58,7 @@ void FUN_005a1910(Unk63A0DC* self, UiScreenContext* context, s8 column, s8 row, 
 // The Items and Masks screens (include/grezzo/class_0063a7fc.h) and their second base.
 struct ItemsScreen;
 struct MasksScreen;
-struct Unk63A7FCBase2;
+struct UiButtonListener;
 
 extern "C" {
 LayoutDrawManager* LayoutDrawManager_Get(void);                                              // 0x1696C8
@@ -100,7 +100,7 @@ void FUN_0059ff7c(ItemScreen* self, UiScreenContext* context); // 0x59FF7C: Mask
 void FUN_005c13cc(ItemScreen* self); // 0x5C13CC: the Items screens' base's slot 16, opening the title bar
 // The screens' builds: 0x5C0F74 sets the item buttons' column up in a page, with the screen's second base; 0x5C2674 is
 // the base's.
-void FUN_005c0f74(ItemScreen* self, UiLayout* page, Unk63A7FCBase2* listener);
+void FUN_005c0f74(ItemScreen* self, UiLayout* page, UiButtonListener* listener);
 void FUN_005c2674(ItemScreen* self, UiScreenContext* context);
 void FUN_005bfd68(ItemScreen* self, UiScreenContext* context, u8 state, s32 arg3); // 0x5BFD68: changes the state
 void FUN_0059e1dc(ItemScreen* self, UiScreenContext* context, const TouchInput* touch, f32 step); // 0x59E1DC: Items'

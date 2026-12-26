@@ -220,7 +220,7 @@ static inline UiLayout* GetLayout(UiWidget* widget) {
     return widget->layout;
 }
 
-static inline void SetListener(UiLayout* cell, Unk63A7FCBase2* listener) {
+static inline void SetListener(UiLayout* cell, UiButtonListener* listener) {
     ((ItemIconButton*)cell)->listener = listener;
 }
 

@@ -71,3 +71,25 @@ void Unk63A924::vfunc_30(UiScreenContext* context) {
     Unk63A8AC::vfunc_30(context);
 }
 #endif
+
+bool Unk63A924::OnButton(UiStateLayout* button, f32 x, f32 y, bool arg3, bool arg4, UiScreenContext* context) {
+    UiStateLayout* held = GetHeldButton();
+
+    if (held != button) {
+        return false;
+    }
+    if (!arg3) {
+        button->SetState(0);
+        D_00656010 = NULL;
+        if (!arg4) {
+            if (unk_34 == button) {
+                FUN_00609f28(&D_00729000, 2);
+            } else if (unk_38 == button) {
+                FUN_00609f28(&D_00729000, 1);
+            }
+        }
+    } else if (arg4) {
+        button->SetState(0);
+    }
+    return true;
+}

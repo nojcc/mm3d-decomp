@@ -246,7 +246,9 @@ the game. armcc emits the `BL`, so the object is one word off from the game at e
 `compile.py` emulates it, for one-instruction functions only (`linker_inline`):
 
 - **Which functions:** a C function whose compiled code is `bx lr` alone, or one unconditional
-  instruction that does not touch `pc`, `sp` or `lr` followed by `bx lr` (`leaf_instruction`);
+  instruction that does not touch `pc`, `sp` or `lr` followed by `bx lr` (`leaf_instruction`; an
+  `ldm` or `stm` only without writeback, as in `UnkEncodedString`'s three-word constructor, whose
+  `stm r0, {r1, r2, r3}` is in place of its calls, at 0x607BC0 for one);
   and a function of the original image named in `symbols/functions.csv` whose code is. A named
   function that is not a table entry is read from its address: `Collider_DestroyCylinder`
   (`mov r0, #1`, `bx lr`, at 0x2969E4) follows a function whose tail branch to it `--branchnop`

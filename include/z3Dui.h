@@ -134,6 +134,7 @@ typedef struct UiOwner {
     /* 0x000 */ char unk_000[0x16C];
     /* 0x16C */ struct PlayState* gameState; // the running game state: the play state when its unk_13D is 4
     /* 0x170 */ float step;                  // the screens pass it to UiLayout_Calc
+    /* 0x174 */ u8 unk_174;                  // MainScreen's buttons do nothing while it is set
 } UiOwner;
 
 typedef struct UiScreenContext {
@@ -176,7 +177,7 @@ typedef struct ItemScreen {
     /* 0x1B */ int8_t unk_1B;
     /* 0x1C */ uint8_t cursorsShown; // bit n draws cursors[n]
     /* 0x1D */ char unk_1D[0x3];
-    /* 0x20 */ void* unk_20;                    // the second base's vtable (Unk63A7FCBase2)
+    /* 0x20 */ void* unk_20;                    // the second base's vtable (UiButtonListener)
     /* 0x24 */ struct UiLayout* titleBar;       // the top screen's title and clock, queue 3
     /* 0x28 */ struct UiLayout* topDim;         // over play on the top screen, queue 0
     /* 0x2C */ struct UiLayout* buttonIcons[4]; // in the item buttons' column, queue 5

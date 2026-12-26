@@ -25,6 +25,11 @@ struct Unk63C814 : Unk63AB30 {
 // A layout of its kind that shows a state (a button up or pressed, a tab chosen). Which class it is isn't known.
 struct UiStateLayout : Unk63C814 {
     virtual void SetState(s32 state); // [10]
+
+    /* 0x170 */ char unk_170[0x14];
+    /* 0x184 */ struct UiButtonListener* listener; // the screen that has it
+    /* 0x188 */ char unk_188[0x4];
+    /* 0x18C */ u8 state; // a button's touch does nothing while it is 3
 };
 
 static inline f32 TouchInput_X(const TouchInput* touch) {

@@ -179,16 +179,34 @@ static inline GameState* GetGameState(UiScreenContext* context) {
     return &context->owner->gameState->state;
 }
 
-bool OptionsScreen::OnButton(UiStateLayout* button, s32 arg1, s32 arg2, UiScreenContext* context) {
+bool OptionsScreen::vfunc_04(UiStateLayout* button, f32 x, f32 y, bool arg3, UiScreenContext* context) {
+    GameState* gameState = GetGameState(context);
+
+    if (gameState->input[0].buttonsHeld == 0 && gameState->input[0].buttonsReleased == 0) {
+        repeatStep = 0;
+        repeatAxis = 0;
+        if (unk_09 == 0 && (unk_08 == 2 || unk_08 == 4)) {
+            void* pressed = D_00656010;
+
+            if (arg3 && pressed == button && gameState != NULL) {
+                button->SetState(2);
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
+bool OptionsScreen::OnButton(UiStateLayout* button, f32 x, f32 y, bool arg3, bool arg4, UiScreenContext* context) {
     GameState* gameState = GetGameState(context);
 
     if (gameState->input[0].buttonsHeld == 0 && gameState->input[0].buttonsReleased == 0) {
         repeatStep = 0;
         repeatAxis = 0;
         if (unk_09 == 0 && (unk_08 == 2 || unk_08 == 4) && D_00656010 == button) {
-            if (arg1 == 0) {
+            if (!arg3) {
                 D_00656010 = NULL;
-                if (arg2 == 0) {
+                if (!arg4) {
                     if (tabs[0] == button || tabs[1] == button || tabs[4] == button) {
                         FUN_005a3274(this);
                     } else if (tabs[3] == button) {

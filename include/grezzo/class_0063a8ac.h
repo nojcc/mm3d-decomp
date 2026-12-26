@@ -17,6 +17,8 @@ struct Unk63A8AC : Unk63A0DC {
     void vfunc_28(UiScreenContext* context); // [10] 0x5C2AE8
     int vfunc_2C(UiScreenContext* context);  // [11] 0x5A1BA8: the base's (a tail call armlink made a NOP)
     void vfunc_30(UiScreenContext* context); // [12] 0x5C2A4C
+
+    /* 0x20 */ char unk_20[0x4];
 };
 
 #endif

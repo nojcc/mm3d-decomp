@@ -36,6 +36,18 @@ def test_conditional_or_branch_or_pc_sp_lr_are_not_inlined():
     assert build.leaf_instruction(body(0xE1A0000E, BX_LR)) is None  # mov r0, lr
 
 
+def test_ldm_and_stm_without_writeback_are_inlined():
+    for word in (0xE880000E, 0xE8900006):  # stm r0, {r1, r2, r3}; ldm r0, {r1, r2}
+        assert build.leaf_instruction(body(word, BX_LR)) == word
+
+
+def test_ldm_and_stm_with_writeback_or_pc_sp_lr_are_not_inlined():
+    assert build.leaf_instruction(body(0xE8A0000E, BX_LR)) is None  # stm r0!, {r1, r2, r3}
+    assert build.leaf_instruction(body(0xE8BD0070, BX_LR)) is None  # pop {r4, r5, r6}
+    assert build.leaf_instruction(body(0xE88D0006, BX_LR)) is None  # stm sp, {r1, r2}
+    assert build.leaf_instruction(body(0xE8804002, BX_LR)) is None  # stm r0, {r1, lr}
+
+
 def test_not_a_return():
     assert build.leaf_instruction(body(0xE2800001, 0xE1A00000)) is None
 

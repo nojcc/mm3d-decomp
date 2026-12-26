@@ -4,6 +4,7 @@
 #include "grezzo/class_0063d0f4.h"
 #include "grezzo/layout_names.h"
 #include "z3Dmessage.h"
+#include "z3Dplay.h"
 #include <stdio.h>
 
 static inline UiLayout* FindLayout(void* layout, const char* name) {
@@ -62,4 +63,22 @@ void Unk63D0F4::vfunc_1C(void* arg) {
     UiAnimPlayer_SetAnim(players[5], UiLayout_FindAnim(this, "switch_plate_alpha"));
     UiAnimPlayer_SetFrame((UiAnimPlayer*)players[5], 1.0f);
     unk_43C = 0;
+}
+
+bool Unk63D0F4::vfunc_00() {
+    if (play->msgCtx.ocarinaMode == 0x27) {
+        if (!FUN_001ae168(play)) {
+            return false;
+        }
+        play->msgCtx.ocarinaMode = OCARINA_MODE_END;
+        FUN_001d8a2c(0);
+        return true;
+    } else if (state == 5 || state == 4) {
+        if (!FUN_001ae168(play)) {
+            return false;
+        }
+    } else if (!Message_ShouldAdvance(play)) {
+        return false;
+    }
+    return true;
 }

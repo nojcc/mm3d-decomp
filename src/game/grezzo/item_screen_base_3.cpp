@@ -11,11 +11,11 @@ static inline UiLayout* GetLayout(UiWidget* widget) {
     return widget->layout;
 }
 
-static inline void SetListener(UiLayout* cell, Unk63A7FCBase2* listener) {
+static inline void SetListener(UiLayout* cell, UiButtonListener* listener) {
     ((ItemIconButton*)cell)->listener = listener;
 }
 
-void FUN_005c0f74(ItemScreen* self, UiLayout* page, Unk63A7FCBase2* listener) {
+void FUN_005c0f74(ItemScreen* self, UiLayout* page, UiButtonListener* listener) {
     LayoutManager& layoutMgr = LayoutManager::Get();
     u16 id = layoutMgr.FindId("Joker.Main.Play.ItemIconButton");
 

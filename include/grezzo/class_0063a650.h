@@ -18,7 +18,7 @@ struct Unk63A650 : Unk63A8AC {
     void vfunc_38(UiScreenContext* context); // [14] 0x5BD288
     Vec3f* vfunc_4C(s32 column, s32 row);    // [19] 0x60A8E0
 
-    /* 0x20 */ char unk_20[0x8];
+    /* 0x24 */ char unk_24[0x4];
     /* 0x28 */ UiLayout* unk_28; // queue 5, order 1
     /* 0x2C */ char unk_2C[0x4];
     /* 0x30 */ UiAnimPlayer* unk_30;

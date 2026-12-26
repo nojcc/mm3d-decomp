@@ -30,7 +30,7 @@ void Unk63A478::Init(UiScreenContext* context) {
     FUN_005f3fb4(unk_10, time, gCommonData.save.isNight != 0);
     ((Unk63C2F0*)unk_10)->vfunc_28(0, 0x1BAF);
     ((Unk63C2F0*)unk_10)->vfunc_28(1, 0x1BB0);
-    FUN_005f4b30((UiTimeLayout*)unk_10, (u32)unk_04);
+    FUN_005f4b30((UiTimeLayout*)unk_10, this);
     FUN_00133adc(unk_0C);
     FUN_005f4370(unk_10);
     SetHud(play, 0, true);
@@ -66,4 +66,24 @@ void Unk63A478::vfunc_30(UiScreenContext* context) {
     if (unk_10 != NULL) {
         layoutMgr.Destroy(unk_10);
     }
+}
+
+static inline bool IsInPlay(UiScreenContext* context) {
+    PlayState* play = context->owner->gameState;
+
+    return play != NULL && play->unk_13D == 4;
+}
+
+bool Unk63A478::vfunc_00(UiStateLayout* button, f32 x, f32 y, UiScreenContext* context) {
+    if (!IsInPlay(context) || button->state == 3) {
+        return false;
+    }
+    if (((UiTimeLayout*)unk_10)->buttons[2] != button) {
+        button->SetState(2);
+    }
+    if (GetHeldButton() != NULL) {
+        GetHeldButton()->SetState(0);
+    }
+    D_00656010 = button;
+    return true;
 }

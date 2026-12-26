@@ -131,14 +131,6 @@ void FUN_00194fb4(uint32_t* dst, uint32_t* src) {
     dst[2] = src[2];
 }
 
-void* FUN_001b8b28(void* p) {
-    char* self = (char*)p;
-    *(uint32_t*)self = 0;
-    *(uint32_t*)(self + 4) = 0;
-    *(uint32_t*)(self + 8) = 0;
-    return p;
-}
-
 void FUN_001cc1e0(char* self) {
     *(uint32_t*)self = 0;
     *(uint32_t*)(self + 4) = 0;

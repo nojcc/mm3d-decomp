@@ -3,11 +3,10 @@
 #ifndef MM3D_CLASS_0063A478_H
 #define MM3D_CLASS_0063A478_H
 
-#include "global.h"
-#include "grezzo/class_0063a0dc.h"
+#include "grezzo/button_listener.h"
 #include "grezzo/ui_layouts.h"
 
-struct Unk63A478 {
+struct Unk63A478 : Unk63A054, UiButtonListener {
     virtual ~Unk63A478();                            // [0] 0x5B62B0; [1] (deleting) is 0
     virtual void vfunc_08();                         // [2] 0x5B59E8
     virtual void vfunc_0C();                         // [3] 0
@@ -20,10 +19,16 @@ struct Unk63A478 {
     virtual void vfunc_28(UiScreenContext* context); // [10] 0x5F43BC
     virtual int vfunc_2C(UiScreenContext* context);  // [11] 0x5B5ACC
     virtual void vfunc_30(UiScreenContext* context); // [12] 0x5B5A5C
+    // The second vtable (0x63A4C4).
+    virtual bool vfunc_00(UiStateLayout* button, f32 x, f32 y, UiScreenContext* context);            // [0] 0x616540
+    virtual bool vfunc_04(UiStateLayout* button, f32 x, f32 y, bool arg3, UiScreenContext* context); // [1] 0x6163EC
+    virtual bool OnButton(UiStateLayout* button, f32 x, f32 y, bool arg3, bool arg4,
+                          UiScreenContext* context); // [2] 0x616468
 
-    /* 0x04 */ char unk_04[0x8]; // Init gives its address to unk_10's three at +0x194
+    /* 0x08 */ char unk_08[0x4];
     /* 0x0C */ UiLayout* unk_0C; // queue 2
-    /* 0x10 */ UiLayout* unk_10; // queue 5; vfunc_30 destroys it
+    /* 0x10 */ UiLayout*
+        unk_10; // queue 5; vfunc_30 destroys it. Init gives this listener to its three buttons (+0x194)
     /* 0x14 */ UiLayout* unk_14; // queue 4
     /* 0x18 */ u8 unk_18;
 };

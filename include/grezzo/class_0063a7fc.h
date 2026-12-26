@@ -4,23 +4,20 @@
 #ifndef MM3D_CLASS_0063A7FC_H
 #define MM3D_CLASS_0063A7FC_H
 
+#include "grezzo/button_listener.h"
 #include "grezzo/class_0063a0dc.h"
-#include "grezzo/class_0063c814.h"
 
-// Its second base (vtable address point 0x63A898), at +0x20.
-struct Unk63A7FCBase2 {
-    virtual void vfunc_00(); // [0] 0x5C0388
-};
-
-struct Unk63A7FC : Unk63A0DC, Unk63A7FCBase2 {
+struct Unk63A7FC : Unk63A0DC, UiButtonListener {
     Unk63A7FC();                           // 0x5C2A00
     virtual ~Unk63A7FC();                  // [0] 0x5C2A40
     void Update(UiScreenContext* context); // [8] 0x5A1BC8: the base's (a tail call armlink made a NOP)
     // [22] to [36]: ItemScreenVtable's slots of the same numbers (include/z3Dui.h)
     virtual void vfunc_58();
-    virtual void vfunc_5C();
-    virtual void vfunc_60();
-    virtual void vfunc_64();
+    // [23] to [25] are 0: the second vtable (0x63A898, at +0x20) has them.
+    virtual bool vfunc_00(UiStateLayout* button, f32 x, f32 y, UiScreenContext* context);            // [0] 0x5C0388
+    virtual bool vfunc_04(UiStateLayout* button, f32 x, f32 y, bool arg3, UiScreenContext* context); // [1] 0x6146FC
+    virtual bool OnButton(UiStateLayout* button, f32 x, f32 y, bool arg3, bool arg4,
+                          UiScreenContext* context); // [2] 0x614724
     virtual void vfunc_68();
     virtual void vfunc_6C();
     virtual void vfunc_70();
@@ -84,5 +81,11 @@ struct MasksScreen : Unk63A7FC {
     /* 0x190 */ UiLayout* slots[24]; // what the spots hold in state 1
     /* 0x1F0 */ Vec3f cellPos[4][7];
 };
+
+extern "C" {
+bool FUN_005c1cc8(Unk63A7FC* self, s32 x, s32 y, UiScreenContext* context); // 0x5C1CC8
+bool FUN_005bfdd0(Unk63A7FC* self, UiStateLayout* button, f32 x, f32 y, bool arg3, bool arg4,
+                  UiScreenContext* context); // 0x5BFDD0
+}
 
 #endif

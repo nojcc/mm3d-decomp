@@ -283,7 +283,7 @@ void ItemScreen_CountColor(ItemIcon* self, u8 item);       // 0x5A1738
 typedef struct ItemIconButton {
     /* 0x000 */ UiLayout layout;
     /* 0x170 */ char unk_170[0x14];
-    /* 0x184 */ struct Unk63A7FCBase2* listener; // the screen's second base
+    /* 0x184 */ struct UiButtonListener* listener; // the screen's second base
     /* 0x188 */ char unk_188[0x38];
     /* 0x1C0 */ ItemIcon* icon; // ITEM_ICON_BUTTON_ICON
 } ItemIconButton;               // size = 0x1C4 (at least)

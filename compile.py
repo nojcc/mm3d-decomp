@@ -799,14 +799,17 @@ LIBRARY_LEAVES = {"__cxa_guard_release": NOP}
 def leaf_instruction(body):
     """The instruction armlink's --inline puts in place of a call to a function whose code is body, or None if it
     does not inline it. Only one-instruction functions: `bx lr` alone (the call becomes a NOP) or one unconditional
-    instruction that does not touch pc, sp or lr, then `bx lr` (the call becomes that instruction)."""
+    instruction that does not touch pc, sp or lr, then `bx lr` (the call becomes that instruction). An ldm or stm
+    counts when it does not write its base back: the message window's string constructor is one stm."""
     words = [struct.unpack_from("<I", body, k)[0] for k in range(0, len(body) - len(body) % 4, 4)]
     if words == [BX_LR]:
         return NOP
     if len(words) == 2 and words[1] == BX_LR:
         w = words[0]
-        if (w >> 28) != 0xE or (w & 0x0E000000) in (0x0A000000, 0x08000000):  # conditional, a branch, ldm/stm
+        if (w >> 28) != 0xE or (w & 0x0E000000) == 0x0A000000:  # conditional, or a branch
             return None
+        if (w & 0x0E000000) == 0x08000000:  # ldm/stm: bits 0-15 are the register list, bits 21 and 22 are W and S
+            return None if (w & 0x0060E000) or ((w >> 16) & 0xF) in (13, 14, 15) else w
         regs = {(w >> 16) & 0xF, (w >> 12) & 0xF}
         # The low four bits are a register unless they are part of an immediate: a word or byte transfer's offset
         # (bit 25 clear), a data processing immediate (bit 25 set), or a halfword or signed one's offset (bit 22).

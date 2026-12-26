@@ -4,9 +4,10 @@
 #ifndef MM3D_CLASS_0063A5D0_H
 #define MM3D_CLASS_0063A5D0_H
 
+#include "grezzo/button_listener.h"
 #include "grezzo/class_0063a8ac.h"
 
-struct Unk63A5D0 : Unk63A8AC {
+struct Unk63A5D0 : Unk63A8AC, UiButtonListener {
     virtual ~Unk63A5D0();                    // [0] 0x5C2B38
     void vfunc_08();                         // [2] 0x5C2A44: the base's (a tail call armlink made a NOP)
     void vfunc_10();                         // [4] 0x5C2AE0: the base's (a tail call armlink made a NOP)
@@ -17,8 +18,12 @@ struct Unk63A5D0 : Unk63A8AC {
     void vfunc_30(UiScreenContext* context); // [12] 0x5BC26C
     void vfunc_38(UiScreenContext* context); // [14] 0x5BBF54
     Vec3f* vfunc_4C(s32 column, s32 row);    // [19] 0x60A8C8
+    // The second vtable (0x63A63C).
+    virtual bool vfunc_00(UiStateLayout* button, f32 x, f32 y, UiScreenContext* context);            // [0] 0x61514C
+    virtual bool vfunc_04(UiStateLayout* button, f32 x, f32 y, bool arg3, UiScreenContext* context); // [1] 0x6150CC
+    virtual bool OnButton(UiStateLayout* button, f32 x, f32 y, bool arg3, bool arg4,
+                          UiScreenContext* context); // [2] 0x615134
 
-    /* 0x20 */ char unk_20[0x8];
     /* 0x28 */ UiLayout* unk_28; // queue 5, order 1
     /* 0x2C */ char unk_2C[0x4];
     /* 0x30 */ void* unk_30; // what vfunc_28 plays on unk_34

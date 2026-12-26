@@ -19,6 +19,10 @@ struct UnkEncoding {
 
 // Encoded text and its encoding.
 struct UnkEncodedString {
+    UnkEncodedString();                                                  // 0x1B8B28: clears its three words
+    UnkEncodedString(const u16* str);                                    // 0x17EED8: str in the encoding at 0x656738
+    UnkEncodedString(UnkEncoding* encoding, const void* data, u32 size); // no copy in the game (symbols/removed.csv)
+
     /* 0x0 */ UnkEncoding* encoding;
     /* 0x4 */ const void* data;
     /* 0x8 */ u32 size;

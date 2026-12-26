@@ -4,16 +4,8 @@
 #ifndef MM3D_CLASS_0063A13C_H
 #define MM3D_CLASS_0063A13C_H
 
-#include "grezzo/class_0063a054.h"
+#include "grezzo/button_listener.h"
 #include "grezzo/class_0063a708.h"
-#include "grezzo/class_0063c814.h"
-
-// What the Options screen's buttons call.
-struct OptionsButtonListener {
-    virtual bool vfunc_00(UiStateLayout* button, UiScreenContext* context);
-    virtual bool vfunc_04(UiStateLayout* button, s32 arg1, UiScreenContext* context);
-    virtual bool OnButton(UiStateLayout* button, s32 arg1, s32 arg2, UiScreenContext* context);
-};
 
 // One option's plate on the list.
 struct OptionsRow {
@@ -32,11 +24,12 @@ struct OptionsRow {
     /* 0x15 */ u8 unk_15;
 }; // size = 0x18
 
-struct OptionsScreen : Unk63A054, OptionsButtonListener {
+struct OptionsScreen : Unk63A054, UiButtonListener {
     // The second vtable (0x63A188).
-    virtual bool vfunc_00(UiStateLayout* button, UiScreenContext* context);                     // [0] 0x615BB8
-    virtual bool vfunc_04(UiStateLayout* button, s32 arg1, UiScreenContext* context);           // [1] 0x615940
-    virtual bool OnButton(UiStateLayout* button, s32 arg1, s32 arg2, UiScreenContext* context); // [2] 0x6159D8
+    virtual bool vfunc_00(UiStateLayout* button, f32 x, f32 y, UiScreenContext* context);            // [0] 0x615BB8
+    virtual bool vfunc_04(UiStateLayout* button, f32 x, f32 y, bool arg3, UiScreenContext* context); // [1] 0x615940
+    virtual bool OnButton(UiStateLayout* button, f32 x, f32 y, bool arg3, bool arg4,
+                          UiScreenContext* context); // [2] 0x6159D8
 
     UiStateLayout* Left(s32 i) {
         return rows[i].left;
