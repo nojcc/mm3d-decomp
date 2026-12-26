@@ -7,14 +7,14 @@
 
 extern "C" {
 
-s16* FUN_005d79f0(Unk63B520* self, s32 index) {
+volatile s16* FUN_005d79f0(Unk63B520* self, s32 index) {
     if (index < 16) {
         return &self->unk_10C[index];
     }
     return NULL;
 }
 
-s16* FUN_005d9de4(Unk1B5E04* self, s32 index) {
+volatile s16* FUN_005d9de4(Unk1B5E04* self, s32 index) {
     if (index < 16) {
         return &self->unk_D0[index];
     }

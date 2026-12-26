@@ -54,6 +54,31 @@ def test_jump_tables():
     assert cases == {0x100010, 0x100014}
 
 
+def test_an_entry_between_a_switch_and_its_last_case_is_merged(monkeypatch):
+    monkeypatch.setattr(g, "named_addresses", lambda: set())
+    code = image(
+        0x979FF100,  # 100000 ldrls pc, [pc, r0, lsl #2]
+        0xEA000005,  # 100004 b 100020 (default)
+        0x00100010,  # 100008 case 0
+        0x0010001C,  # 10000c case 1
+        0xEA000000,  # 100010 b 100018
+        0xE1A00000,  # 100014
+        0xE12FFF1E,  # 100018 a block both cases jump to
+        0xEAFFFFFD,  # 10001c b 100018
+        0xE12FFF1E,  # 100020
+    )
+    hi = BASE + len(code)
+    assert g.merge_switch_middles(code, BASE, hi, [0x100000, 0x100018, 0x100020], {}) == [0x100000, 0x100020]
+    # not when a BL calls it, nor when the jump is not in the piece before
+    called = {0x100018: True}
+    assert g.merge_switch_middles(code, BASE, hi, [0x100000, 0x100018], called) == [0x100000, 0x100018]
+    assert g.merge_switch_middles(code, BASE, hi, [0x100000, 0x100010, 0x100018], {0x100010: True}) == [
+        0x100000,
+        0x100010,
+        0x100018,
+    ]
+
+
 def test_code_size_leaves_out_an_integer_pool():
     code = image(
         0xE59F0000,  # ldr r0, [pc] -> 100008

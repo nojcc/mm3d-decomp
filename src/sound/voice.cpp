@@ -372,7 +372,7 @@ void Unk1B5E04::Range_vfunc_08(u32 lo, u32 hi) {
             Unk63B520* track = GetTrack(i);
 
             if (track != NULL) {
-                u32 data = track->state.reader.data;
+                u32 data = (u32)track->state.reader.data;
 
                 if (lo <= data && data <= hi) {
                     vfunc_0C();

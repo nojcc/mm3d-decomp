@@ -274,20 +274,26 @@ struct Unk193F34Owner {
         list2.PushBack(player);
     }
 
-    // Moves the player to its place by priority in the first list.
-    void Sort(Unk193F34* player) {
-        s32 priority = player->GetPriority();
+    // Puts the player in its place in the first list, which is kept by priority.
+    void Insert(Unk193F34* player, s32 priority) {
+        SoundList<Unk193F34, 0xF4>::Iterator it = list1.list.head.next;
 
-        list1.Remove(player);
-
-        SoundListIterator<Unk193F34, 0xF4> it = list1.list.head.next;
-
-        for (; it != SoundListIterator<Unk193F34, 0xF4>(&list1.list.head); it++) {
+        for (; it != SoundList<Unk193F34, 0xF4>::Iterator(&list1.list.head); it++) {
             if (it->GetPriority() > priority) {
                 break;
             }
         }
         list1.Insert(it, player);
+    }
+
+    // Moves it to its place there.
+    void Move(Unk193F34* player, s32 priority) {
+        list1.Erase(SoundList<Unk193F34, 0xF4>::Iterator(&player->link));
+        Insert(player, priority);
+    }
+    // The same, by the priority it has now.
+    void Sort(Unk193F34* player) {
+        Move(player, player->GetPriority());
     }
 
     /* 0x00 */ u8* memory;

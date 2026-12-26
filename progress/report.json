@@ -1,13 +1,13 @@
 {
   "measures": {
-    "fuzzy_match_percent": 13.223131,
+    "fuzzy_match_percent": 13.296023,
     "total_code": "5311934",
-    "matched_code": "702404",
-    "matched_code_percent": 13.223131,
+    "matched_code": "706276",
+    "matched_code_percent": 13.296023,
     "matched_data_percent": 100.0,
-    "total_functions": 17604,
-    "matched_functions": 7109,
-    "matched_functions_percent": 40.38287,
+    "total_functions": 17603,
+    "matched_functions": 7113,
+    "matched_functions_percent": 40.407883,
     "complete_data_percent": 100.0,
     "total_units": 3339
   },
@@ -186050,12 +186050,12 @@
       "name": "src/sound/unk_17c7ac",
       "measures": {
         "fuzzy_match_percent": 100.0,
-        "total_code": "756",
-        "matched_code": "756",
+        "total_code": "920",
+        "matched_code": "920",
         "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 9,
-        "matched_functions": 9,
+        "total_functions": 10,
+        "matched_functions": 10,
         "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
@@ -186075,7 +186075,7 @@
         },
         {
           "name": "i",
-          "size": "772",
+          "size": "940",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -186136,13 +186136,22 @@
           "address": "416"
         },
         {
+          "name": "_ZN9Unk17C7AC8vfunc_24Ev",
+          "size": "164",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {
+            "demangled_name": "Unk17C7AC::vfunc_24()"
+          },
+          "address": "432"
+        },
+        {
           "name": "_ZN9Unk17C7AC8vfunc_28Ev",
           "size": "180",
           "fuzzy_match_percent": 100.0,
           "metadata": {
             "demangled_name": "Unk17C7AC::vfunc_28()"
           },
-          "address": "432"
+          "address": "600"
         },
         {
           "name": "_ZN9Unk17C7ACC1EP14Unk193F34Owner",
@@ -186151,7 +186160,7 @@
           "metadata": {
             "demangled_name": "Unk17C7AC::Unk17C7AC(Unk193F34Owner*)"
           },
-          "address": "612"
+          "address": "780"
         },
         {
           "name": "_ZN9Unk19A150C1Ev",
@@ -186160,7 +186169,7 @@
           "metadata": {
             "demangled_name": "Unk19A150::Unk19A150()"
           },
-          "address": "740"
+          "address": "908"
         }
       ],
       "metadata": {
@@ -186378,12 +186387,12 @@
       "name": "src/sound/unk_19416c",
       "measures": {
         "fuzzy_match_percent": 100.0,
-        "total_code": "948",
-        "matched_code": "948",
+        "total_code": "1228",
+        "matched_code": "1228",
         "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 12,
-        "matched_functions": 12,
+        "total_functions": 14,
+        "matched_functions": 14,
         "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
@@ -186403,7 +186412,7 @@
         },
         {
           "name": "i",
-          "size": "956",
+          "size": "1236",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -186455,13 +186464,22 @@
           "address": "376"
         },
         {
+          "name": "_ZN9Unk19416C8vfunc_24Ev",
+          "size": "140",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {
+            "demangled_name": "Unk19416C::vfunc_24()"
+          },
+          "address": "428"
+        },
+        {
           "name": "_ZN9Unk19416CC1EP14Unk193F34Owner",
           "size": "52",
           "fuzzy_match_percent": 100.0,
           "metadata": {
             "demangled_name": "Unk19416C::Unk19416C(Unk193F34Owner*)"
           },
-          "address": "428"
+          "address": "568"
         },
         {
           "name": "_ZN9Unk194B1412FUN_005daefcEPK13Unk5DAEFCArgsPK9Unk5DB074",
@@ -186470,7 +186488,7 @@
           "metadata": {
             "demangled_name": "Unk194B14::FUN_005daefc(Unk5DAEFCArgs const*, Unk5DB074 const*)"
           },
-          "address": "484"
+          "address": "624"
         },
         {
           "name": "_ZN9Unk194B1412FUN_005db074EjjPK9Unk5DB074h",
@@ -186479,7 +186497,7 @@
           "metadata": {
             "demangled_name": "Unk194B14::FUN_005db074(unsigned int, unsigned int, Unk5DB074 const*, unsigned char)"
           },
-          "address": "612"
+          "address": "752"
         },
         {
           "name": "_ZN9Unk194B148vfunc_0CEv",
@@ -186488,7 +186506,7 @@
           "metadata": {
             "demangled_name": "Unk194B14::vfunc_0C()"
           },
-          "address": "716"
+          "address": "856"
         },
         {
           "name": "_ZN9Unk194B148vfunc_10Ev",
@@ -186497,7 +186515,7 @@
           "metadata": {
             "demangled_name": "Unk194B14::vfunc_10()"
           },
-          "address": "752"
+          "address": "892"
         },
         {
           "name": "_ZN9Unk194B148vfunc_14Ev",
@@ -186506,7 +186524,16 @@
           "metadata": {
             "demangled_name": "Unk194B14::vfunc_14()"
           },
-          "address": "848"
+          "address": "988"
+        },
+        {
+          "name": "_ZN9Unk194B148vfunc_24Ev",
+          "size": "140",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {
+            "demangled_name": "Unk194B14::vfunc_24()"
+          },
+          "address": "1040"
         },
         {
           "name": "_ZN9Unk194B14C1EP14Unk193F34Owner",
@@ -186515,7 +186542,7 @@
           "metadata": {
             "demangled_name": "Unk194B14::Unk194B14(Unk193F34Owner*)"
           },
-          "address": "900"
+          "address": "1180"
         }
       ],
       "metadata": {
@@ -190495,12 +190522,12 @@
       "name": "src/sound/unk_63b6f0",
       "measures": {
         "fuzzy_match_percent": 100.0,
-        "total_code": "40",
-        "matched_code": "40",
+        "total_code": "3468",
+        "matched_code": "3468",
         "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 1,
-        "matched_functions": 1,
+        "total_functions": 2,
+        "matched_functions": 2,
         "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
@@ -190519,13 +190546,22 @@
           "metadata": {}
         },
         {
-          "name": "i._ZN9Unk63B6F08vfunc_04EPviiii",
-          "size": "40",
+          "name": "i",
+          "size": "3468",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
+        {
+          "name": "_ZN9Unk63B6F08vfunc_00EP9Unk63B520jii",
+          "size": "3428",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {
+            "demangled_name": "Unk63B6F0::vfunc_00(Unk63B520*, unsigned int, int, int)"
+          },
+          "address": "0"
+        },
         {
           "name": "_ZN9Unk63B6F08vfunc_04EPviiii",
           "size": "40",
@@ -190533,7 +190569,7 @@
           "metadata": {
             "demangled_name": "Unk63B6F0::vfunc_04(void*, int, int, int, int)"
           },
-          "address": "0"
+          "address": "3428"
         }
       ],
       "metadata": {
@@ -249452,9 +249488,9 @@
     {
       "name": "asm/text_5d0000",
       "measures": {
-        "total_code": "48760",
+        "total_code": "48316",
         "matched_data_percent": 100.0,
-        "total_functions": 121,
+        "total_functions": 118,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -249473,7 +249509,7 @@
         },
         {
           "name": "i",
-          "size": "49032",
+          "size": "48584",
           "metadata": {}
         }
       ],
@@ -250035,20 +250071,12 @@
           "address": "35804"
         },
         {
-          "name": "_ZN9Unk17C7AC8vfunc_24Ev",
-          "size": "164",
-          "metadata": {
-            "demangled_name": "Unk17C7AC::vfunc_24()"
-          },
-          "address": "35924"
-        },
-        {
           "name": "_ZN9Unk17C7AC8vfunc_30Ev",
           "size": "196",
           "metadata": {
             "demangled_name": "Unk17C7AC::vfunc_30()"
           },
-          "address": "36092"
+          "address": "35924"
         },
         {
           "name": "_ZN9Unk193F348vfunc_30Ev",
@@ -250056,7 +250084,7 @@
           "metadata": {
             "demangled_name": "Unk193F34::vfunc_30()"
           },
-          "address": "36288"
+          "address": "36120"
         },
         {
           "name": "_ZN9Unk19416C12FUN_005d5214EjjjhaN14SoundCommand134PairE",
@@ -250064,15 +250092,7 @@
           "metadata": {
             "demangled_name": "Unk19416C::FUN_005d5214(unsigned int, unsigned int, unsigned int, unsigned char, signed char, SoundCommand13::Pair)"
           },
-          "address": "36716"
-        },
-        {
-          "name": "_ZN9Unk19416C8vfunc_24Ev",
-          "size": "140",
-          "metadata": {
-            "demangled_name": "Unk19416C::vfunc_24()"
-          },
-          "address": "36836"
+          "address": "36548"
         },
         {
           "name": "_ZN9Unk194B1412FUN_005daf7cEbb",
@@ -250080,15 +250100,7 @@
           "metadata": {
             "demangled_name": "Unk194B14::FUN_005daf7c(bool, bool)"
           },
-          "address": "36976"
-        },
-        {
-          "name": "_ZN9Unk194B148vfunc_24Ev",
-          "size": "140",
-          "metadata": {
-            "demangled_name": "Unk194B14::vfunc_24()"
-          },
-          "address": "37056"
+          "address": "36668"
         },
         {
           "name": "_ZN9Unk1B5CD812FUN_005d86ccEv",
@@ -250096,7 +250108,7 @@
           "metadata": {
             "demangled_name": "Unk1B5CD8::FUN_005d86cc()"
           },
-          "address": "37196"
+          "address": "36748"
         },
         {
           "name": "_ZN9Unk1B5CD88vfunc_08Ev",
@@ -250104,7 +250116,7 @@
           "metadata": {
             "demangled_name": "Unk1B5CD8::vfunc_08()"
           },
-          "address": "37748"
+          "address": "37300"
         },
         {
           "name": "_ZN9Unk1B5E0412FUN_005d9c0cEv",
@@ -250112,7 +250124,7 @@
           "metadata": {
             "demangled_name": "Unk1B5E04::FUN_005d9c0c()"
           },
-          "address": "37872"
+          "address": "37424"
         },
         {
           "name": "_ZN9Unk1B5E0412FUN_005da384Ev",
@@ -250120,7 +250132,7 @@
           "metadata": {
             "demangled_name": "Unk1B5E04::FUN_005da384()"
           },
-          "address": "38344"
+          "address": "37896"
         },
         {
           "name": "_ZN9Unk1B5E0414Entry_vfunc_08Ev",
@@ -250128,7 +250140,7 @@
           "metadata": {
             "demangled_name": "Unk1B5E04::Entry_vfunc_08()"
           },
-          "address": "38840"
+          "address": "38392"
         },
         {
           "name": "_ZN9Unk5D0E6412FUN_005d0e64Eii",
@@ -250136,7 +250148,7 @@
           "metadata": {
             "demangled_name": "Unk5D0E64::FUN_005d0e64(int, int)"
           },
-          "address": "39760"
+          "address": "39312"
         },
         {
           "name": "_ZN9Unk5D0E6412FUN_005d0ec4Ei",
@@ -250144,7 +250156,7 @@
           "metadata": {
             "demangled_name": "Unk5D0E64::FUN_005d0ec4(int)"
           },
-          "address": "39856"
+          "address": "39408"
         },
         {
           "name": "_ZN9Unk5D5440C1EPKva",
@@ -250152,7 +250164,7 @@
           "metadata": {
             "demangled_name": "Unk5D5440::Unk5D5440(void const*, signed char)"
           },
-          "address": "39924"
+          "address": "39476"
         },
         {
           "name": "_ZN9Unk5D635012FUN_005d674cEP14SoundCommand41",
@@ -250160,7 +250172,7 @@
           "metadata": {
             "demangled_name": "Unk5D6350::FUN_005d674c(SoundCommand41*)"
           },
-          "address": "40092"
+          "address": "39644"
         },
         {
           "name": "_ZN9Unk5D635012FUN_005d6bf8EP14SoundCommand42PPvjj",
@@ -250168,7 +250180,7 @@
           "metadata": {
             "demangled_name": "Unk5D6350::FUN_005d6bf8(SoundCommand42*, void**, unsigned int, unsigned int)"
           },
-          "address": "40732"
+          "address": "40284"
         },
         {
           "name": "_ZN9Unk5D635012FUN_005d7370EP14SoundCommand42PPvjj",
@@ -250176,7 +250188,7 @@
           "metadata": {
             "demangled_name": "Unk5D6350::FUN_005d7370(SoundCommand42*, void**, unsigned int, unsigned int)"
           },
-          "address": "42644"
+          "address": "42196"
         },
         {
           "name": "_ZN9Unk63B07C8vfunc_08EPvS0_hi",
@@ -250184,7 +250196,7 @@
           "metadata": {
             "demangled_name": "Unk63B07C::vfunc_08(void*, void*, unsigned char, int)"
           },
-          "address": "43772"
+          "address": "43324"
         },
         {
           "name": "_ZN9Unk63B0F4C1Ev",
@@ -250192,7 +250204,7 @@
           "metadata": {
             "demangled_name": "Unk63B0F4::Unk63B0F4()"
           },
-          "address": "43824"
+          "address": "43376"
         },
         {
           "name": "_ZN9Unk63B1188vfunc_00EPvS0_S0_",
@@ -250200,7 +250212,7 @@
           "metadata": {
             "demangled_name": "Unk63B118::vfunc_00(void*, void*, void*)"
           },
-          "address": "43880"
+          "address": "43432"
         },
         {
           "name": "_ZN9Unk63B1188vfunc_04EPvS0_",
@@ -250208,7 +250220,7 @@
           "metadata": {
             "demangled_name": "Unk63B118::vfunc_04(void*, void*)"
           },
-          "address": "43936"
+          "address": "43488"
         },
         {
           "name": "_ZN9Unk63B1C84ReadEPvj",
@@ -250216,7 +250228,7 @@
           "metadata": {
             "demangled_name": "Unk63B1C8::Read(void*, unsigned int)"
           },
-          "address": "43996"
+          "address": "43548"
         },
         {
           "name": "_ZN9Unk63B23812FUN_005d20ccEPvS0_S0_P9Unk63B07Cii",
@@ -250224,7 +250236,7 @@
           "metadata": {
             "demangled_name": "Unk63B238::FUN_005d20cc(void*, void*, void*, Unk63B07C*, int, int)"
           },
-          "address": "44052"
+          "address": "43604"
         },
         {
           "name": "_ZN9Unk63B4A812FUN_005d57b4EP9Unk63B0D4",
@@ -250232,7 +250244,7 @@
           "metadata": {
             "demangled_name": "Unk63B4A8::FUN_005d57b4(Unk63B0D4*)"
           },
-          "address": "48024"
+          "address": "47576"
         },
         {
           "name": "_ZN9Unk63B4A8D1Ev",
@@ -250240,7 +250252,7 @@
           "metadata": {
             "demangled_name": "Unk63B4A8::~Unk63B4A8()"
           },
-          "address": "48104"
+          "address": "47656"
         },
         {
           "name": "_ZN9Unk63B52012FUN_005d7f9cEv",
@@ -250248,7 +250260,7 @@
           "metadata": {
             "demangled_name": "Unk63B520::FUN_005d7f9c()"
           },
-          "address": "48188"
+          "address": "47740"
         },
         {
           "name": "_ZN9Unk63B890C1EPviiS0_i",
@@ -250256,7 +250268,7 @@
           "metadata": {
             "demangled_name": "Unk63B890::Unk63B890(void*, int, int, void*, int)"
           },
-          "address": "48564"
+          "address": "48116"
         },
         {
           "name": "_ZN9Unk7B2E70C1Ev",
@@ -250264,7 +250276,7 @@
           "metadata": {
             "demangled_name": "Unk7B2E70::Unk7B2E70()"
           },
-          "address": "48732"
+          "address": "48284"
         },
         {
           "name": "_ZThn80_N9Unk1B5E0414Entry_vfunc_08Ev",
@@ -250272,7 +250284,7 @@
           "metadata": {
             "demangled_name": "{virtual override thunk({offset(-80)}, Unk1B5E04::Entry_vfunc_08())}"
           },
-          "address": "49024"
+          "address": "48576"
         }
       ],
       "metadata": {
@@ -252613,9 +252625,9 @@
     {
       "name": "asm/text_600000",
       "measures": {
-        "total_code": "48984",
+        "total_code": "45556",
         "matched_data_percent": 100.0,
-        "total_functions": 212,
+        "total_functions": 210,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -252634,7 +252646,7 @@
         },
         {
           "name": "i",
-          "size": "49368",
+          "size": "45940",
           "metadata": {}
         }
       ],
@@ -253546,148 +253558,136 @@
           "address": "30076"
         },
         {
-          "name": "FUN_0060d484",
-          "size": "700",
-          "metadata": {},
-          "address": "30472"
-        },
-        {
-          "name": "FUN_0060d740",
-          "size": "2728",
-          "metadata": {},
-          "address": "31172"
-        },
-        {
           "name": "FUN_0060e224",
           "size": "1404",
           "metadata": {},
-          "address": "33900"
+          "address": "30472"
         },
         {
           "name": "FUN_0060e8f0",
           "size": "180",
           "metadata": {},
-          "address": "35304"
+          "address": "31876"
         },
         {
           "name": "FUN_0060e9a4",
           "size": "68",
           "metadata": {},
-          "address": "35484"
+          "address": "32056"
         },
         {
           "name": "FUN_0060eb1c",
           "size": "116",
           "metadata": {},
-          "address": "35552"
+          "address": "32124"
         },
         {
           "name": "FUN_0060ebb8",
           "size": "180",
           "metadata": {},
-          "address": "35668"
+          "address": "32240"
         },
         {
           "name": "FUN_0060ed04",
           "size": "108",
           "metadata": {},
-          "address": "35848"
+          "address": "32420"
         },
         {
           "name": "FUN_0060ee70",
           "size": "36",
           "metadata": {},
-          "address": "35956"
+          "address": "32528"
         },
         {
           "name": "FUN_0060ee94",
           "size": "44",
           "metadata": {},
-          "address": "35992"
+          "address": "32564"
         },
         {
           "name": "FUN_0060eed4",
           "size": "52",
           "metadata": {},
-          "address": "36036"
+          "address": "32608"
         },
         {
           "name": "FUN_0060ef08",
           "size": "256",
           "metadata": {},
-          "address": "36088"
+          "address": "32660"
         },
         {
           "name": "FUN_0060f04c",
           "size": "636",
           "metadata": {},
-          "address": "36344"
+          "address": "32916"
         },
         {
           "name": "FUN_0060f2c8",
           "size": "1380",
           "metadata": {},
-          "address": "36980"
+          "address": "33552"
         },
         {
           "name": "FUN_0060f910",
           "size": "320",
           "metadata": {},
-          "address": "38360"
+          "address": "34932"
         },
         {
           "name": "FUN_0060fa50",
           "size": "88",
           "metadata": {},
-          "address": "38680"
+          "address": "35252"
         },
         {
           "name": "FUN_0060faa8",
           "size": "100",
           "metadata": {},
-          "address": "38768"
+          "address": "35340"
         },
         {
           "name": "FUN_0060fb34",
           "size": "100",
           "metadata": {},
-          "address": "38868"
+          "address": "35440"
         },
         {
           "name": "FUN_0060fb98",
           "size": "240",
           "metadata": {},
-          "address": "38968"
+          "address": "35540"
         },
         {
           "name": "FUN_0060fc88",
           "size": "104",
           "metadata": {},
-          "address": "39208"
+          "address": "35780"
         },
         {
           "name": "FUN_0060fcf0",
           "size": "128",
           "metadata": {},
-          "address": "39312"
+          "address": "35884"
         },
         {
           "name": "FUN_0060fd70",
           "size": "708",
           "metadata": {},
-          "address": "39440"
+          "address": "36012"
         },
         {
           "name": "ItemIcon_SetCountColor",
           "size": "16",
           "metadata": {},
-          "address": "40148"
+          "address": "36720"
         },
         {
           "name": "SkelAnime_SetFaceAnimations",
           "size": "200",
           "metadata": {},
-          "address": "40164"
+          "address": "36736"
         },
         {
           "name": "_ZN9Unk63A19C8vfunc_24Ev",
@@ -253695,7 +253695,7 @@
           "metadata": {
             "demangled_name": "Unk63A19C::vfunc_24()"
           },
-          "address": "40364"
+          "address": "36936"
         },
         {
           "name": "_ZN9Unk63A19C8vfunc_28Ev",
@@ -253703,7 +253703,7 @@
           "metadata": {
             "demangled_name": "Unk63A19C::vfunc_28()"
           },
-          "address": "40380"
+          "address": "36952"
         },
         {
           "name": "_ZN9Unk63ABB012FUN_0060aebcEii",
@@ -253711,7 +253711,7 @@
           "metadata": {
             "demangled_name": "Unk63ABB0::FUN_0060aebc(int, int)"
           },
-          "address": "40396"
+          "address": "36968"
         },
         {
           "name": "_ZN9Unk63CAA08vfunc_08E5Vec3f",
@@ -253719,7 +253719,7 @@
           "metadata": {
             "demangled_name": "Unk63CAA0::vfunc_08(Vec3f)"
           },
-          "address": "40436"
+          "address": "37008"
         },
         {
           "name": "_ZN9Unk63CAA08vfunc_14EfffbbbP15UiScreenContextb",
@@ -253727,7 +253727,7 @@
           "metadata": {
             "demangled_name": "Unk63CAA0::vfunc_14(float, float, float, bool, bool, bool, UiScreenContext*, bool)"
           },
-          "address": "40576"
+          "address": "37148"
         },
         {
           "name": "_ZN9Unk63CAA08vfunc_1CEPv",
@@ -253735,7 +253735,7 @@
           "metadata": {
             "demangled_name": "Unk63CAA0::vfunc_1C(void*)"
           },
-          "address": "41464"
+          "address": "38036"
         },
         {
           "name": "_ZN9Unk63CAA0D1Ev",
@@ -253743,7 +253743,7 @@
           "metadata": {
             "demangled_name": "Unk63CAA0::~Unk63CAA0()"
           },
-          "address": "41680"
+          "address": "38252"
         },
         {
           "name": "_ZN9Unk63CB948vfunc_0CEi",
@@ -253751,7 +253751,7 @@
           "metadata": {
             "demangled_name": "Unk63CB94::vfunc_0C(int)"
           },
-          "address": "41684"
+          "address": "38256"
         },
         {
           "name": "_ZN9Unk63CC3012FUN_00601c70Ei",
@@ -253759,7 +253759,7 @@
           "metadata": {
             "demangled_name": "Unk63CC30::FUN_00601c70(int)"
           },
-          "address": "41720"
+          "address": "38292"
         },
         {
           "name": "_ZN9Unk63CC308vfunc_08E5Vec3f",
@@ -253767,7 +253767,7 @@
           "metadata": {
             "demangled_name": "Unk63CC30::vfunc_08(Vec3f)"
           },
-          "address": "41780"
+          "address": "38352"
         },
         {
           "name": "_ZN9Unk63CC308vfunc_1CEPv",
@@ -253775,7 +253775,7 @@
           "metadata": {
             "demangled_name": "Unk63CC30::vfunc_1C(void*)"
           },
-          "address": "41880"
+          "address": "38452"
         },
         {
           "name": "_ZN9Unk63CC7C8vfunc_10EPvS0_S0_fi",
@@ -253783,7 +253783,7 @@
           "metadata": {
             "demangled_name": "Unk63CC7C::vfunc_10(void*, void*, void*, float, int)"
           },
-          "address": "42328"
+          "address": "38900"
         },
         {
           "name": "_ZN9Unk63CCAC8vfunc_08E5Vec3f",
@@ -253791,7 +253791,7 @@
           "metadata": {
             "demangled_name": "Unk63CCAC::vfunc_08(Vec3f)"
           },
-          "address": "42920"
+          "address": "39492"
         },
         {
           "name": "_ZN9Unk63CCAC8vfunc_18Ev",
@@ -253799,7 +253799,7 @@
           "metadata": {
             "demangled_name": "Unk63CCAC::vfunc_18()"
           },
-          "address": "43016"
+          "address": "39588"
         },
         {
           "name": "_ZN9Unk63CD6812FUN_00602800Ev",
@@ -253807,7 +253807,7 @@
           "metadata": {
             "demangled_name": "Unk63CD68::FUN_00602800()"
           },
-          "address": "43192"
+          "address": "39764"
         },
         {
           "name": "_ZN9Unk63CD6812FUN_00602890EP9PlayState",
@@ -253815,7 +253815,7 @@
           "metadata": {
             "demangled_name": "Unk63CD68::FUN_00602890(PlayState*)"
           },
-          "address": "43336"
+          "address": "39908"
         },
         {
           "name": "_ZN9Unk63CD6812FUN_00602a80Ev",
@@ -253823,7 +253823,7 @@
           "metadata": {
             "demangled_name": "Unk63CD68::FUN_00602a80()"
           },
-          "address": "43760"
+          "address": "40332"
         },
         {
           "name": "_ZN9Unk63CD6812FUN_00602ac0Ef",
@@ -253831,7 +253831,7 @@
           "metadata": {
             "demangled_name": "Unk63CD68::FUN_00602ac0(float)"
           },
-          "address": "43824"
+          "address": "40396"
         },
         {
           "name": "_ZN9Unk63CD788vfunc_08E5Vec3f",
@@ -253839,7 +253839,7 @@
           "metadata": {
             "demangled_name": "Unk63CD78::vfunc_08(Vec3f)"
           },
-          "address": "44804"
+          "address": "41376"
         },
         {
           "name": "_ZN9Unk63CDBC8vfunc_08E5Vec3f",
@@ -253847,7 +253847,7 @@
           "metadata": {
             "demangled_name": "Unk63CDBC::vfunc_08(Vec3f)"
           },
-          "address": "44864"
+          "address": "41436"
         },
         {
           "name": "_ZN9Unk63CDBC8vfunc_28Ei",
@@ -253855,7 +253855,7 @@
           "metadata": {
             "demangled_name": "Unk63CDBC::vfunc_28(int)"
           },
-          "address": "44896"
+          "address": "41468"
         },
         {
           "name": "_ZN9Unk63CEDC8vfunc_08EPv",
@@ -253863,7 +253863,7 @@
           "metadata": {
             "demangled_name": "Unk63CEDC::vfunc_08(void*)"
           },
-          "address": "44928"
+          "address": "41500"
         },
         {
           "name": "_ZN9Unk63CEF88vfunc_1CEPv",
@@ -253871,7 +253871,7 @@
           "metadata": {
             "demangled_name": "Unk63CEF8::vfunc_1C(void*)"
           },
-          "address": "44988"
+          "address": "41560"
         },
         {
           "name": "_ZN9Unk63D22412FUN_00607c18Ei",
@@ -253879,7 +253879,7 @@
           "metadata": {
             "demangled_name": "Unk63D224::FUN_00607c18(int)"
           },
-          "address": "45324"
+          "address": "41896"
         },
         {
           "name": "_ZN9Unk63D22412FUN_00607f70Ei",
@@ -253887,7 +253887,7 @@
           "metadata": {
             "demangled_name": "Unk63D224::FUN_00607f70(int)"
           },
-          "address": "46140"
+          "address": "42712"
         },
         {
           "name": "_ZN9Unk63D22412FUN_00608268Ei",
@@ -253895,7 +253895,7 @@
           "metadata": {
             "demangled_name": "Unk63D224::FUN_00608268(int)"
           },
-          "address": "46860"
+          "address": "43432"
         },
         {
           "name": "_ZN9Unk63D2245AllocEj",
@@ -253903,7 +253903,7 @@
           "metadata": {
             "demangled_name": "Unk63D224::Alloc(unsigned int)"
           },
-          "address": "47864"
+          "address": "44436"
         },
         {
           "name": "_ZN9Unk63D2247AddTextEPK16UnkEncodedString",
@@ -253911,7 +253911,7 @@
           "metadata": {
             "demangled_name": "Unk63D224::AddText(UnkEncodedString const*)"
           },
-          "address": "47940"
+          "address": "44512"
         },
         {
           "name": "_ZN9Unk63D2248vfunc_5CEi",
@@ -253919,7 +253919,7 @@
           "metadata": {
             "demangled_name": "Unk63D224::vfunc_5C(int)"
           },
-          "address": "48112"
+          "address": "44684"
         },
         {
           "name": "_ZN9Unk63D2248vfunc_68Ev",
@@ -253927,7 +253927,7 @@
           "metadata": {
             "demangled_name": "Unk63D224::vfunc_68()"
           },
-          "address": "48344"
+          "address": "44916"
         },
         {
           "name": "_ZN9Unk63D2249vfunc_100Ei",
@@ -253935,7 +253935,7 @@
           "metadata": {
             "demangled_name": "Unk63D224::vfunc_100(int)"
           },
-          "address": "48576"
+          "address": "45148"
         },
         {
           "name": "_ZN9Unk63D2249vfunc_104EPK16UnkEncodedString",
@@ -253943,7 +253943,7 @@
           "metadata": {
             "demangled_name": "Unk63D224::vfunc_104(UnkEncodedString const*)"
           },
-          "address": "48708"
+          "address": "45280"
         },
         {
           "name": "_ZN9Unk63D2249vfunc_108Ev",
@@ -253951,7 +253951,7 @@
           "metadata": {
             "demangled_name": "Unk63D224::vfunc_108()"
           },
-          "address": "48948"
+          "address": "45520"
         },
         {
           "name": "_ZN9Unk63D8B05ParseEPKhj",
@@ -253959,7 +253959,7 @@
           "metadata": {
             "demangled_name": "Unk63D8B0::Parse(unsigned char const*, unsigned int)"
           },
-          "address": "49068"
+          "address": "45640"
         },
         {
           "name": "_ZN9Unk63D8D45ParseEPKhj",
@@ -253967,7 +253967,7 @@
           "metadata": {
             "demangled_name": "Unk63D8D4::Parse(unsigned char const*, unsigned int)"
           },
-          "address": "49180"
+          "address": "45752"
         },
         {
           "name": "_ZN9Unk63D8F85ParseEPKhj",
@@ -253975,7 +253975,7 @@
           "metadata": {
             "demangled_name": "Unk63D8F8::Parse(unsigned char const*, unsigned int)"
           },
-          "address": "49312"
+          "address": "45884"
         },
         {
           "name": "_ZThn4_N9Unk63D2249vfunc_104EPK16UnkEncodedString",
@@ -253983,7 +253983,7 @@
           "metadata": {
             "demangled_name": "{virtual override thunk({offset(-4)}, Unk63D224::vfunc_104(UnkEncodedString const*))}"
           },
-          "address": "49360"
+          "address": "45932"
         }
       ],
       "metadata": {
@@ -258805,14 +258805,14 @@
       "id": "game",
       "name": "Game",
       "measures": {
-        "fuzzy_match_percent": 13.299083,
+        "fuzzy_match_percent": 13.372488,
         "total_code": "5274800",
-        "matched_code": "701500",
-        "matched_code_percent": 13.299082,
+        "matched_code": "705372",
+        "matched_code_percent": 13.372488,
         "matched_data_percent": 100.0,
-        "total_functions": 17273,
-        "matched_functions": 7091,
-        "matched_functions_percent": 41.05251,
+        "total_functions": 17272,
+        "matched_functions": 7095,
+        "matched_functions_percent": 41.078045,
         "complete_data_percent": 100.0,
         "total_units": 3292
       }

@@ -1,5 +1,5 @@
 /* FUN_001c3d70 (0x1C3D70): pointer index of the 16 at +0x90 of an object whose class has no header, NULL past 15
- * (0x1B4F34 and 0x60D740 call it). Written from the game's code: no zeldaret counterpart. */
+ * (0x1B4F34 and 0x60D484 call it). Written from the game's code: no zeldaret counterpart. */
 #include "global.h"
 
 struct Unk1C3D70 {

@@ -22,6 +22,7 @@ places C by it, objdiff's targets are cut by it, and the progress denominator is
 | called NOPs | a NOP that is called starts the function after it, unless that function has a name: the NOP is then a function of its own, `b <the next function>` before armlink's `--branchnop` | 1 merged |
 | misread entries | a piece that starts on a conditional branch (flags are undefined on entry, AAPCS) is the middle of the function before; a Thumb `push` read as ARM | 8 merged, 1 marked Thumb |
 | jump tables | an entry inside a switch's table of case addresses (`ldr pc, [pc, rN, lsl #2]`), or on one of its cases, is the middle of the switch's function | 10 merged |
+| switches | an entry between a switch's jump and its last case, when the jump is in the piece before, is a block that the cases share, as 0x60D740 is in 0x60D484 | 7 merged |
 | fall-through pieces | a piece that runs into the next (no branch, return or other write of `pc` at its end) is part of it: Ghidra started the function at its `push` when armcc scheduled loads before it, or cut it at a 64 KB boundary | 623 merged |
 | functions after a return | an instruction after an unconditional return or branch that nothing reaches (no branch anywhere, no table, no load) starts a function Ghidra missed: one reached only through a pointer | 230 split off |
 | Thumb library | the Thumb runtime library ([`runtime_library.md`](./runtime_library.md)): an entry on each veneer's target (`add ip, pc, #n; bx ip`, and the long `ldr pc, [pc, #-4]` kind, each its own ARM piece), on each Thumb `BL`/`BLX`, ARM `BLX` or address-take (`adr`+1, `ldr`+`add rD, pc`) target and each `push {.., lr}` after a return that starts like a function, and on each pointer with the Thumb bit that follows a return or starts with a `push`; a Thumb entry nothing reaches, in the middle of a routine, merged back | 114 added, 4 merged |
@@ -59,7 +60,7 @@ of all 289 functions compiled so far: OoT3D's matched C, the N64 game's `z_lib.c
 
 ## Today
 
-17606 pieces: 17350 ARM and 254 Thumb functions (5,311,950 bytes of code), no padding pieces
+17605 pieces: 17349 ARM and 254 Thumb functions (5,311,950 bytes of code), no padding pieces
 and 2 data pieces (`0x10009C`, `0x5F87E0`).
 
 ## Rows and the report's function count
@@ -71,7 +72,7 @@ prints the sum:
 
 ```bash
 python3 tools/checks/text_coverage.py
-# text_coverage: 17606 rows in config/us/functions.csv = 17604 func (the report's 17604 functions) + 0 pad + 2 data
+# text_coverage: 17605 rows in config/us/functions.csv = 17603 func (the report's 17603 functions) + 0 pad + 2 data
 ```
 
 The file has one more line than it has rows: its header.

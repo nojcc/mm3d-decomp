@@ -37,7 +37,7 @@ Unk1B5CD8::Unk1B5CD8() : unk_A1(0), unk_A2(0), pool(NULL), task(NULL) {
 
 #ifdef NON_MATCHING
 // 4 words off: the game stores the second base's vtable before the third's, RVCT after it.
-Unk1B5E04::Unk1B5E04() : unk_78(127), unk_165(0), unk_166(0), pool(NULL), task(NULL) {
+Unk1B5E04::Unk1B5E04() : unk_165(0), unk_166(0), pool(NULL), task(NULL) {
     for (s32 i = 0; i < 16; i++) {
         tracks[i] = NULL;
     }

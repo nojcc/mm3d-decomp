@@ -340,6 +340,19 @@ def writes_pc(w):
     return (w & 0x0C000000) == 0 and ((w >> 12) & 0xF) == 15 and ((w >> 21) & 0xF) not in (8, 9, 10, 11)
 
 
+def jump_table_at(code, text_lo, text_hi, j):
+    """The case addresses in the table after the switch's jump at j."""
+    cases = []
+    t = j + 8
+    while t < text_hi:
+        v = arm_scan.word(code, text_lo, t)
+        if not (j < v < j + 0x10000 and v % 4 == 0):
+            break
+        cases.append(v)
+        t += 4
+    return cases
+
+
 def jump_tables(code, text_lo, text_hi):
     """armcc's switch: ldr pc, [pc, rN, lsl #2] (any condition), then a branch to the default
     case, then a table of case addresses. Returns (set of table word addresses, set of case
@@ -350,14 +363,9 @@ def jump_tables(code, text_lo, text_hi):
         w = arm_scan.word(code, text_lo, j)
         if (w & 0x0FFFFFF0) != 0x079FF100:  # ldr pc, [pc, rN, lsl #2]
             continue
-        t = j + 8
-        while t < text_hi:
-            v = arm_scan.word(code, text_lo, t)
-            if not (j < v < j + 0x10000 and v % 4 == 0):
-                break
-            words.add(t)
-            cases.add(v)
-            t += 4
+        table = jump_table_at(code, text_lo, text_hi, j)
+        words.update(j + 8 + 4 * k for k in range(len(table)))
+        cases.update(table)
     return words, cases
 
 
@@ -371,6 +379,27 @@ def merge_jump_tables(entries, table_words, cases, calls):
 
     out = [a for a in entries if keep(a) or (a not in table_words and a not in cases)]
     print("jump tables: %d entries inside a table or on a case merged" % (len(entries) - len(out)))
+    return out
+
+
+def merge_switch_middles(code, text_lo, text_hi, entries, calls):
+    """An entry after a switch's jump and before its last case, when the jump is in the piece just before, is the middle
+    of the switch's function: a block that its cases share. Merged, unless a BL calls it or it is named."""
+    named = named_addresses()
+    ends = []  # (the jump, its last case)
+    for off in range(0, text_hi - text_lo - 8, 4):
+        j = text_lo + off
+        if (arm_scan.word(code, text_lo, j) & 0x0FFFFFF0) != 0x079FF100:  # ldr pc, [pc, rN, lsl #2]
+            continue
+        cases = jump_table_at(code, text_lo, text_hi, j)
+        if cases:
+            ends.append((j, max(cases)))
+    out = []
+    for a in entries:
+        if out and a not in named and not calls.get(a) and any(out[-1] <= j < a <= m for j, m in ends):
+            continue
+        out.append(a)
+    print("switches: %d entries between a jump and its last case merged" % (len(entries) - len(out)))
     return out
 
 
@@ -773,6 +802,7 @@ def main():
     entries = fix_misread_entries(code, text_lo, entries, rows, calls, ptrs)
     table_words, cases = jump_tables(code, text_lo, text_hi)
     entries = merge_jump_tables(entries, table_words, cases, calls)
+    entries = merge_switch_middles(code, text_lo, text_hi, entries, calls)
     entries = merge_fallthrough(code, text_lo, entries, rows, calls)
     entries = split_after_return(code, text_lo, text_hi, entries, rows, cases, calls)
     entries, whole = split_after_pool(code, text_lo, text_hi, entries, rows, cases, calls, ptrs)

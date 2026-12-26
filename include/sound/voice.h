@@ -327,13 +327,24 @@ struct Unk1B5E04Start {
 
 // The variables that a sequence's callback can use: the voice's, those of all voices and the track's.
 struct Unk5D9E14Info {
-    /* 0x0 */ s16* voiceVariables;
-    /* 0x4 */ s16* globalVariables;
-    /* 0x8 */ s16* trackVariables;
+    /* 0x0 */ volatile s16* voiceVariables;
+    /* 0x4 */ volatile s16* globalVariables;
+    /* 0x8 */ volatile s16* trackVariables;
     /* 0xC */ bool flag; // the track's
 };
 
 typedef void (*Unk5D9E14Callback)(u16 arg0, Unk5D9E14Info* info, void* arg);
+
+// What its sequence's commands set for all of a voice's tracks.
+struct Unk1B5E04Levels {
+    Unk1B5E04Levels() : unk_4(127) {
+    }
+
+    /* 0x0 */ u8 unk_0;
+    /* 0x1 */ u8 unk_1;
+    /* 0x2 */ u16 unk_2;
+    /* 0x4 */ Unk5D788CFade unk_4;
+}; // size = 0xA
 
 // A voice that plays a sequence, on up to 16 tracks.
 struct Unk1B5E04 : Unk1B5D68, Unk63B58C, Unk1D0F1C {
@@ -370,7 +381,7 @@ struct Unk1B5E04 : Unk1B5D68, Unk63B58C, Unk1D0F1C {
                 break;
         }
     }
-    s16* GetVariable(Unk63B520* track, s32 index);
+    volatile s16* GetVariable(Unk63B520* track, s32 index);
     Unk63B520* GetTrack(s32 i) {
         if (i > 15) {
             return NULL;
@@ -384,13 +395,12 @@ struct Unk1B5E04 : Unk1B5D68, Unk63B58C, Unk1D0F1C {
     /* 0x05C */ char unk_5C[0x10];
     /* 0x06C */ u32 unk_6C; // how far it still has to go to where it starts, in ticks
     /* 0x070 */ f32 unk_70; // the same in milliseconds
-    /* 0x074 */ char unk_74[0x4];
-    /* 0x078 */ Unk5D788CFade unk_78;
+    /* 0x074 */ Unk1B5E04Levels unk_74;
     /* 0x07E */ char unk_7E[0xA];
     /* 0x088 */ Unk5D9E14Callback callback;
     /* 0x08C */ void* callbackArg;
     /* 0x090 */ Unk63B520* tracks[16];
-    /* 0x0D0 */ s16 unk_D0[16]; // its variables
+    /* 0x0D0 */ volatile s16 unk_D0[16]; // its variables
     /* 0x0F0 */ char unk_F0[0x4];
     /* 0x0F4 */ Unk5D5E84 unk_F4[4];
     /* 0x134 */ Unk5D5420 unk_134[4];
@@ -404,16 +414,22 @@ struct Unk1B5E04 : Unk1B5D68, Unk63B58C, Unk1D0F1C {
 }; // size = 0x1B0
 
 extern "C" {
-extern s16 D_007C4B24[16];               // the variables that all voices share
+extern volatile s16 D_007C4B24[16];      // the variables that all voices share
 void FUN_001c3e60(s32 index, s16 value); // 0x1C3E60: sets one of them
 
-s16* FUN_005d79f0(Unk63B520* self, s32 index); // 0x5D79F0: one of a track's 16 variables
-s16* FUN_005d9de4(Unk1B5E04* self, s32 index); // 0x5D9DE4: one of the voice's 16, then of those all voices share
+volatile s16* FUN_005d79f0(Unk63B520* self, s32 index); // 0x5D79F0: one of a track's 16 variables
+volatile s16* FUN_005d9de4(Unk1B5E04* self,
+                           s32 index);          // 0x5D9DE4: one of the voice's 16, then of those all voices share
+void FUN_005d7a74(Unk63B520* self, s32 frames); // 0x5D7A74: stops its voices
+void FUN_001d0f28(Unk63B520* self);             // 0x1D0F28: stops them and closes it
+void FUN_001cc680(Unk63B520* track, const u8* data, u32 offset); // 0x1CC680: where it reads from
+void FUN_001cc690(Unk63B520* track);                             // 0x1CC690: starts it
+Unk63B520* FUN_001c3d70(Unk1B5E04* self, s32 index);             // 0x1C3D70: one of its tracks, NULL past the end
 // 0x60E7A0: reads a command's argument, as its kind says.
 s32 FUN_0060e7a0(void* self, const u8** position, Unk1B5E04* voice, Unk63B520* track, s32 kind);
 }
 
-inline s16* Unk1B5E04::GetVariable(Unk63B520* track, s32 index) {
+inline volatile s16* Unk1B5E04::GetVariable(Unk63B520* track, s32 index) {
     if (index < 32) {
         return FUN_005d9de4(this, index);
     }

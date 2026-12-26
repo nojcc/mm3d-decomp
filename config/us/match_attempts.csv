@@ -13378,3 +13378,11 @@ run,address,name,outcome,words_off,reason
 47,005d5718,_ZN9Unk63B430D1Ev,match,0,"slot 0 of the vtable at 0x63B430, its empty destructor: the static initialiser at 0x61B1C8 registers it; now in src/game/grezzo/class_0063b3a8.cpp"
 47,005d59b4,_ZN9Unk63B480D1Ev,match,0,"slot 0 of the vtable at 0x63B480, its empty destructor: the static initialiser at 0x61B1C8 registers it; now in src/game/grezzo/class_0063b3a8.cpp"
 47,005d59b8,_ZN9Unk63B494D1Ev,match,0,"slot 0 of the vtable at 0x63B494, its empty destructor: the static initialiser at 0x61B1C8 registers it; now in src/game/grezzo/class_0063b3a8.cpp"
+48,0060d484,_ZN9Unk63B6F08vfunc_00EP9Unk63B520jii,match,0,"slot 0 of the vtable at 0x63B6F0: carries out one of a sequence's commands, a switch of 128 cases; the block at 0x60D740 is part of it"
+48,005d5170,_ZN9Unk19416C8vfunc_24Ev,match,0,retry (0x5D20CC has the same walk in place): moves the player to its place by priority
+48,005dafcc,_ZN9Unk194B148vfunc_24Ev,match,0,"retry (0x5D20CC has the same walk in place): moves the player to its place by priority, for the wave player"
+48,005d47d8,_ZN9Unk17C7AC8vfunc_24Ev,match,0,"retry (0x5D20CC has the same walk in place): moves the player to its place by priority, taking its node out of the list directly"
+48,005d20cc,FUN_005d20cc,near_miss,458,"starts a sound: looks up its file and its data, takes a player from one of three pools and starts it. Every block is accounted for (993 words in the game, 996 here), over 60 forms; the game keeps the constant 1 and -1 in registers and shares one block that switches the lookup off"
+48,005d59bc,FUN_005d59bc,near_miss,9,"retry (the search for the lowest priority is an inline walk): 30 more forms; the game reads the limit before it limits the player's priority, and its loop tests at the top"
+48,005d0fec,FUN_005d0fec,near_miss,16,"retry (the last store is a one-instruction setter): 28 more forms; the limit's read and the loop's test, as in 0x5D59BC"
+48,005d5ae0,FUN_005d5ae0,near_miss,5,"retry (the walk uses the list's iterator): 12 more forms; the game copies the list's address and keeps the answer in r0, RVCT the other way round"

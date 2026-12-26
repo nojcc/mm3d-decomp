@@ -51,8 +51,8 @@ void Unk63B520::FUN_005d79bc() {
 }
 
 void Unk63B520::FUN_005d7a60(u8 arg1, f32 arg2) {
-    unk_108 = arg2;
-    unk_0FE = arg1;
+    state.unk_EC = arg2;
+    state.unk_E2 = arg1;
 }
 
 extern "C" {

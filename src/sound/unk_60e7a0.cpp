@@ -45,7 +45,7 @@ s32 FUN_0060e7a0(void* self, const u8** position, Unk1B5E04* voice, Unk63B520* t
             break;
         case 5: {
             u8 index = ReadByte(position);
-            s16* variable = voice->GetVariable(track, index);
+            volatile s16* variable = voice->GetVariable(track, index);
 
             if (variable != NULL) {
                 value = *variable;

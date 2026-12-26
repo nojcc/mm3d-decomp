@@ -30,20 +30,32 @@ struct Unk5D77E0Fade {
     /* 0x4 */ u16 count;
 };
 
-// The same with signed counts, as a track keeps it.
-struct Unk5D788CFade {
-    Unk5D788CFade() : from(0), to(0), limit(0), count(0) {
+// The same with signed counts, as a track keeps it, for a value of either sign.
+template <class T> struct Unk5D788CFadeOf {
+    Unk5D788CFadeOf() : from(0), to(0), limit(0), count(0) {
     }
-    Unk5D788CFade(u8 value) {
+    Unk5D788CFadeOf(T value) {
         limit = 0;
         count = 0;
         from = value;
         to = value;
     }
-    void Set(u8 value) {
+    T Get() const {
+        if (count >= limit) {
+            return to;
+        }
+        return from + (to - from) * count / limit;
+    }
+    void Set(T value) {
         from = value;
         to = value;
         limit = 0;
+        count = 0;
+    }
+    void Start(T value, s16 steps) {
+        from = Get();
+        to = value;
+        limit = steps;
         count = 0;
     }
     void Step() {
@@ -52,11 +64,13 @@ struct Unk5D788CFade {
         }
     }
 
-    /* 0x0 */ u8 from;
-    /* 0x1 */ u8 to;
+    /* 0x0 */ T from;
+    /* 0x1 */ T to;
     /* 0x2 */ s16 limit;
     /* 0x4 */ s16 count;
 };
+typedef Unk5D788CFadeOf<u8> Unk5D788CFade;
+typedef Unk5D788CFadeOf<s8> Unk5D788CFadeS8;
 
 // The record FUN_001c2074 sets up.
 struct Unk1C2074 {
@@ -231,7 +245,7 @@ struct Unk1B5E04;
 
 // Where a track reads its commands.
 struct Unk63B520Reader {
-    /* 0x0 */ u32 data; // the sequence's
+    /* 0x0 */ const u8* data; // the sequence's
     /* 0x4 */ const u8* position;
     /* 0x8 */ bool flag; // what the commands that test something set
     /* 0x9 */ bool unk_9;
@@ -239,28 +253,86 @@ struct Unk63B520Reader {
     /* 0xB */ bool unk_B;
 }; // size = 0xC
 
+// Where a track goes back to: from a call, or to the start of a loop.
+struct Unk63B520Return {
+    void Set(const u8* position, s32 count, bool isLoop) {
+        this->position = position;
+        this->count = count;
+        this->isLoop = isLoop;
+    }
+
+    /* 0x0 */ u8 isLoop;
+    /* 0x1 */ u8 count; // of a loop's turns left, 0 for no end
+    /* 0x4 */ const u8* position;
+};
+
 // What a track is doing: where it reads, what it waits for, and its values that move by steps.
 struct Unk63B520State {
+    bool IsStackFull() const {
+        return depth >= 10;
+    }
+    void PushLoop(bool isLoop, s32 count) {
+        stack[depth].Set(reader.position, count, isLoop);
+        depth++;
+    }
+    // Goes back to the start of the innermost loop, unless this was its last turn.
+    void EndLoop() {
+        if (depth == 0) {
+            return;
+        }
+        Unk63B520Return* top = &stack[depth - 1];
+        if (!top->isLoop) {
+            return;
+        }
+        u8 count = top->count;
+        if (count != 0) {
+            count--;
+            if (count == 0) {
+                depth--;
+                return;
+            }
+        }
+        top->count = count;
+        reader.position = top->position;
+    }
+
     /* 0x00 */ Unk63B520Reader reader;
-    /* 0x0C */ char unk_0C[0x50];
-    /* 0x5C */ u8 unk_5C;
-    /* 0x5D */ char unk_5D[0x1];
+    /* 0x0C */ Unk63B520Return stack[10];
+    /* 0x5C */ u8 depth; // how much of the stack is in use
+    /* 0x5D */ bool unk_5D;
     /* 0x5E */ u8 unk_5E;
     /* 0x5F */ u8 unk_5F;
     /* 0x60 */ s32 wait;  // steps left before the next command
     /* 0x64 */ u8 unk_64; // set: it waits until its voices are gone
-    /* 0x65 */ u8 unk_65;
-    /* 0x66 */ u8 unk_66;
+    /* 0x65 */ bool unk_65;
+    /* 0x66 */ bool unk_66;
     /* 0x67 */ u8 unk_67;
     /* 0x68 */ u32 unk_68;
     /* 0x6C */ f32 unk_6C;
     /* 0x70 */ Unk5D788CFade unk_70;
     /* 0x76 */ Unk5D788CFade unk_76;
-    /* 0x7C */ Unk5D788CFade unk_7C;
-    /* 0x82 */ Unk5D788CFade unk_82;
-    /* 0x88 */ Unk5D788CFade unk_88;
+    /* 0x7C */ Unk5D788CFadeS8 unk_7C;
+    /* 0x82 */ Unk5D788CFadeS8 unk_82;
+    /* 0x88 */ Unk5D788CFadeS8 unk_88;
     /* 0x90 */ Unk1C2074 unk_90[4];
-}; // size = 0xD0
+    /* 0xD0 */ u8 unk_D0[4];
+    /* 0xD4 */ u8 unk_D4;
+    /* 0xD5 */ u8 unk_D5;
+    /* 0xD6 */ s8 unk_D6;
+    /* 0xD7 */ char unk_D7[0x1];
+    /* 0xD8 */ s8 unk_D8;
+    /* 0xD9 */ u8 unk_D9;
+    /* 0xDA */ u8 unk_DA;
+    /* 0xDB */ u8 unk_DB;
+    /* 0xDC */ u8 unk_DC[4];
+    /* 0xE0 */ u16 unk_E0;
+    /* 0xE2 */ s8 unk_E2;
+    /* 0xE3 */ u8 unk_E3;
+    /* 0xE4 */ u8 unk_E4;
+    /* 0xE5 */ u8 unk_E5;
+    /* 0xE8 */ f32 unk_E8;
+    /* 0xEC */ f32 unk_EC;
+}; // size = 0xF0
 
 struct Unk63B520 {
     Unk63B520(); // 0x5D811C
@@ -311,27 +383,7 @@ struct Unk63B520 {
     /* 0x014 */ f32 unk_014;
     /* 0x018 */ f32 unk_018;
     /* 0x01C */ Unk63B520State state;
-    /* 0x0EC */ u8 unk_0EC[4];
-    /* 0x0F0 */ u8 unk_0F0;
-    /* 0x0F1 */ u8 unk_0F1;
-    /* 0x0F2 */ u8 unk_0F2;
-    /* 0x0F3 */ char unk_0F3[0x1];
-    /* 0x0F4 */ u8 unk_0F4;
-    /* 0x0F5 */ u8 unk_0F5;
-    /* 0x0F6 */ u8 unk_0F6;
-    /* 0x0F7 */ u8 unk_0F7;
-    /* 0x0F8 */ u8 unk_0F8;
-    /* 0x0F9 */ u8 unk_0F9;
-    /* 0x0FA */ u8 unk_0FA;
-    /* 0x0FB */ u8 unk_0FB;
-    /* 0x0FC */ u16 unk_0FC;
-    /* 0x0FE */ u8 unk_0FE;
-    /* 0x0FF */ u8 unk_0FF;
-    /* 0x100 */ u8 unk_100;
-    /* 0x101 */ u8 unk_101;
-    /* 0x104 */ f32 unk_104;
-    /* 0x108 */ f32 unk_108;
-    /* 0x10C */ s16 unk_10C[16];
+    /* 0x10C */ volatile s16 unk_10C[16];
     /* 0x12C */ Unk1B5E04* voice; // Unk63B6C0::Create sets it for the derived Unk63B5E0
     /* 0x130 */ Unk63B520Node* nodes;
 };

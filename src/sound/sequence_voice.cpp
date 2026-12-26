@@ -7,10 +7,8 @@
 #include "sound/voice.h"
 
 extern "C" {
-void FUN_001cc680(Unk63B520* track, const char* data, u32 offset); // 0x1CC680: where it reads from
-void FUN_001cc690(Unk63B520* track);                               // 0x1CC690: starts it
-void FUN_001cbfa4(Unk5D5420* bank, const void* file);              // 0x1CBFA4
-void FUN_001cc048(Unk5D5E84* waves, const void* file, s8 on);      // 0x1CC048
+void FUN_001cbfa4(Unk5D5420* bank, const void* file);         // 0x1CBFA4
+void FUN_001cc048(Unk5D5E84* waves, const void* file, s8 on); // 0x1CC048
 }
 
 // What a sequence's voice starts with, once it is in memory.
@@ -86,7 +84,8 @@ inline void Unk1B5E04::SetFiles(const Unk5D9F08Loaded& loaded) {
     {
         Unk1CC0F0 reader;
 
-        FUN_001cc680(track, FUN_001cc0f0(&reader, (const Unk1CC0F0File*)loaded.sequence)->data, loaded.offset);
+        FUN_001cc680(track, (const u8*)FUN_001cc0f0(&reader, (const Unk1CC0F0File*)loaded.sequence)->data,
+                     loaded.offset);
     }
     FUN_001cc690(track);
     for (u32 i = 0; i < 4; i++) {
