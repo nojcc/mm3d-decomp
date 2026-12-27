@@ -1,0 +1,41 @@
+// Dampe. From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, src/overlays/actors/ovl_En_Tk/z_en_tk.h, as far as the
+// functions in this directory read it.
+#ifndef MM3D_Z_EN_TK_H
+#define MM3D_Z_EN_TK_H
+
+#include "global.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+#define NA_SE_EN_GOLON_WALK 0x1000520 // mm's 0x38B8 at the enemy bank's offset
+
+struct EnTk;
+
+typedef void (*EnTkActionFunc)(struct EnTk*, PlayState*);
+
+typedef struct EnTk {
+    /* 0x000 */ Actor actor;
+    /* 0x1F8 */ SkelAnime skelAnime;
+    /* 0x284 */ EnTkActionFunc actionFunc;
+    /* 0x288 */ ColliderCylinder collider;
+    /* 0x2E0 */ char unk_2E0[0x9A8];
+    /* 0xC88 */ Actor* unk_C88; // MM3D's own: the ACTOR_EN_BSB found in room 1
+    /* 0xC8C */ char unk_C8C[0x10];
+    /* 0xC9C */ s16 unk_2C0; // mm's names, after their offsets there
+    /* 0xC9E */ s16 unk_2C2;
+    /* 0xCA0 */ s16 unk_2C4;
+    /* 0xCA2 */ char unk_CA2[0xE];
+    /* 0xCB0 */ s32 animIndex;
+    /* 0xCB4 */ char unk_CB4[0x44];
+    /* 0xCF8 */ f32 animCurFrame;
+} EnTk;
+
+void func_80AEF2D8(Actor* thisx, PlayState* play); // 0x4634C0
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif

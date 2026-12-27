@@ -448,7 +448,8 @@ typedef struct AnimationSpeedInfo {
 #define ACTOR_FLAG_MINIMAP_ICON_ENABLED (1 << 31)
 // MM3D's actor ids, as far as the C compares them (func_800BC444); mm's names, MM3D's numbers (docs/actors.md, "Actor
 // numbers").
-#define ACTOR_EN_MARUTA 0x188 // mm's 0x1F8 (EnKendoJs_SpawnLog)
+#define ACTOR_EN_HAKUROCK 0x17A // mm's 0x1EA (EnHakurock_Stalactite_StuckInGround's test)
+#define ACTOR_EN_MARUTA 0x188   // mm's 0x1F8 (EnKendoJs_SpawnLog)
 #define ACTOR_EN_BOM 0x9
 #define ACTOR_EN_OKUTA 0x8
 #define ACTOR_EN_FISH 0x16       // its profile (0x682AA0)

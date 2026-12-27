@@ -83,6 +83,7 @@ void EnMaYto_ChangeAnim(EnMaYto* self, s32 animIndex);                // 0x32D60
 void EnMaYto_SetupDefaultWait(EnMaYto* self);                         // 0x4F5684
 void EnMaYto_BeginWarmFuzzyFeelingCs(EnMaYto* self, PlayState* play); // 0x42D170
 void EnMaYto_DefaultWait(EnMaYto* self, PlayState* play);             // 0x4B9620
+void FUN_0045b8f4(EnMaYto* self, PlayState* play);                    // 0x45B8F4
 
 extern u16 sEnMaYtoCueId; // 0x0067CF14, mm's sCueId
 

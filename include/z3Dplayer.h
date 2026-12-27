@@ -395,7 +395,9 @@ typedef struct Player {
     /* 0x11EE2 */ s16 unk_B76;
     /* 0x11EE4 */ f32 unk_B78;
     /* 0x11EE8 */ f32 unk_B7C;
-    /* 0x11EEC */ char unk_11EEC[0x1C];
+    /* 0x11EEC */ char unk_11EEC[0xC];
+    /* 0x11EF8 */ s16 unk_B8C; // mm's name (EnHakurock_Stalactite_StuckInGround sets 4)
+    /* 0x11EFA */ char unk_11EFA[0xE];
     /* 0x11F08 */ WeaponInfo meleeWeaponInfo[3];
     /* 0x11FA4 */ MtxF unk_11FA4;
     /* 0x11FD4 */ MtxF shieldMf;
