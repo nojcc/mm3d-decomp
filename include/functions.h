@@ -410,6 +410,12 @@ f32 FUN_0022dd30(SkelAnime* skelAnime, f32 frame); // 0x22DD30: the current fram
 static inline void SkelAnime_SetUnk89(SkelAnime* skelAnime, u8 value) {
     skelAnime->unk_89 = value;
 }
+// The body of Actor_ChangeAnimationByInfo (0x388C04), for functions that inline it, such as
+// FUN_002e7fa8 (0x2E8074) and func_8099571C (0x432014, 0x43205C, 0x432090).
+static inline void ChangeAnimationByInfoInline(SkelAnime* skelAnime, struct AnimationInfo* info, s32 index) {
+    Actor_ChangeAnimationByInfo2(skelAnime, info, index);
+    SkelAnime_SetUnk89(skelAnime, info[0].animation == NULL || info[0].animation == (struct AnimationHeader*)16);
+}
 #ifdef __cplusplus
 // mm's PlayerAnimation_Update (z_skelanime.c), which MM3D inlines: the update is a virtual function here.
 static inline s32 PlayerAnimation_Update(struct PlayState* play, SkelAnime* skelAnime) {

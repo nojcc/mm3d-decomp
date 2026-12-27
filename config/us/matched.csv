@@ -1513,6 +1513,7 @@ address,name,unit
 002231c0,FUN_002231c0,src/game/unsorted/joint_place_at_frame
 0022323c,FUN_0022323c,src/game/unsorted/player_getters
 002234c0,FUN_002234c0,src/game/unsorted/store_2c_and_hand_on
+00223588,FUN_00223588,src/game/unsorted/seq_player_mgr_mode
 00223d74,FUN_00223d74,src/game/unsorted/vtable_store_after_base
 00223edc,Model_Update,src/game/unsorted/model_update
 00223f8c,AnimPlayer_Update,src/game/anim_player
@@ -2068,6 +2069,8 @@ address,name,unit
 002b1f74,func_80A85E2C,src/game/actors/En_Tru/z_en_tru
 002b2d90,func_80BEE070,src/game/actors/En_Akindonuts/z_en_akindonuts
 002b3220,func_80BF17BC,src/game/actors/En_Ig/z_en_ig
+002b3774,EnAn_MsgEvent_AttendGoron,src/game/actors/En_An/z_en_an_6
+002b3c34,EnAn_MsgEvent_ReceiveLetterFromPostman,src/game/actors/En_An/z_en_an_6
 002b4078,EnGakufu_WaitForTimer,src/game/actors/En_Gakufu/z_en_gakufu
 002b40a4,OLib_Vec3fToVecGeo,src/game/z_olib
 002b40e4,Math_Vec3f_Scale,src/game/z_lib
@@ -3731,6 +3734,7 @@ address,name,unit
 00430c6c,func_80B7123C,src/game/actors/En_Rail_Skb/z_en_rail_skb
 00430d5c,func_80B710E4,src/game/actors/En_Rail_Skb/z_en_rail_skb
 00431b94,FUN_00431b94,src/game/unsorted/draw_model_matrix_copy
+00431fb4,func_8099571C,src/game/actors/En_Skb/z_en_skb_2
 0043212c,EnSth_UpdateOceansideSpiderHouseWaitForTokens,src/game/actors/En_Sth/z_en_sth
 00432170,FUN_00432170,src/game/unsorted/empty_and_const
 00432174,FUN_00432174,src/game/unsorted/empty_and_const
@@ -5567,6 +5571,7 @@ address,name,unit
 005a94fc,FUN_005a94fc,src/game/unsorted/empty_and_const
 005a95b0,FUN_005a95b0,src/game/unsorted/entry_30_at_4fc_set
 005a95c8,FUN_005a95c8,src/game/unsorted/seq_player_handle_stop
+005a9650,FUN_005a9650,src/game/unsorted/seq_player_mgr_obj_sound
 005a9b54,FUN_005a9b54,src/game/unsorted/seq_player_replace_sequence
 005aa018,ScheduleScreen_DrawTopA,src/game/unsorted/schedule_screen_draw_top
 005aa0a0,FUN_005aa0a0,src/game/unsorted/schedule_screen_find

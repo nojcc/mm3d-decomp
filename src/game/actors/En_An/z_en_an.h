@@ -33,7 +33,7 @@ typedef struct EnAn {
     /* 0xF7E */ char unk_F7E[0x6];
     /* 0xF84 */ f32 animPlaySpeed;
     /* 0xF88 */ char unk_F88[0x28];
-    /* 0xFB0 */ s16 unk_FB0; // the step of the animations FUN_00520a2c plays
+    /* 0xFB0 */ s16 unk_FB0; // mm's msgEventState; also the step of the animations FUN_00520a2c plays
     /* 0xFB2 */ s16 unk_FB2; // the step of the animations FUN_0029c824 plays
     /* 0xFB4 */ char unk_FB4[0x4];
     /* 0xFB8 */ s32 animIndex;
@@ -41,7 +41,9 @@ typedef struct EnAn {
 
 extern AnimationInfoS sEnAnAnimationInfo[]; // 0x0066FA84, mm's sAnimationInfo
 
-s32 EnAn_ChangeAnim(EnAn* self, PlayState* play, s32 animIndex); // 0x28FA18
+s32 EnAn_ChangeAnim(EnAn* self, PlayState* play, s32 animIndex);           // 0x28FA18
+s32 EnAn_MsgEvent_AttendGoron(Actor* thisx, PlayState* play);              // 0x2B3774
+s32 EnAn_MsgEvent_ReceiveLetterFromPostman(Actor* thisx, PlayState* play); // 0x2B3C34
 
 #ifdef __cplusplus
 }

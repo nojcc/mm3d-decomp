@@ -174,18 +174,37 @@ class SeqPlayerMgr {
     /* 0x4EC */ char unk_4EC[0x10];
     /* 0x4FC */ SeqPlayerState players[SEQ_PLAYER_COUNT];
     /* 0x5EC */ SeqPlayerFade fades[SEQ_PLAYER_COUNT][SEQ_PLAYER_COUNT][2]; // StopSequence starts the stopped player's
-    /* 0x844 */ char unk_844[0xA4];
+    /* 0x844 */ char unk_844[0x98];
+    /* 0x8DC */ u8 unk_8DC; // mm's sPrevSeqMode, for FUN_00223588
+    /* 0x8DD */ char unk_8DD[0x3];
+    /* 0x8E0 */ u32 unk_8E0; // mm's sNumFramesStill
+    /* 0x8E4 */ u32 unk_8E4; // mm's sNumFramesMoving
     /* 0x8E8 */ s32 unk_8E8; // whether FUN_001dbf14 has the volumes lowered
-    /* 0x8EC */ char unk_8EC[0x14];
+    /* 0x8EC */ char unk_8EC[0xC];
+    /* 0x8F8 */ s32 unk_8F8; // FUN_00223588 takes mode 3 while it is 1
+    /* 0x8FC */ char unk_8FC[0x4];
     /* 0x900 */ s32 unk_900; // FUN_001ea718 sets it to 1 before it calls FUN_001f581c
-    /* 0x904 */ char unk_904[0x1];
+    /* 0x904 */ u8 unk_904;  // FUN_00223588 takes mode 3 while it is set (0x2235A8)
     /* 0x905 */ bool unk_905;
-    /* 0x906 */ u8 unk_906; // 0 from the constructor
-    /* 0x907 */ u8 unk_907; // StopSequence leaves sequence 0x3A alone while it is set
-    /* 0x908 */ char unk_908[0x44];
+    /* 0x906 */ u8 unk_906;  // 0 from the constructor
+    /* 0x907 */ u8 unk_907;  // StopSequence leaves sequence 0x3A alone while it is set
+    /* 0x908 */ u32 unk_908; // mm's sObjSoundMainBgmSeqId, 0 for none (FUN_005a9650)
+    /* 0x90C */ u8 unk_90C;  // mm's sIsFinalHoursOrSoaring
+    /* 0x90D */ char unk_90D[0x3];
+    /* 0x910 */ s32 unk_910;   // the object sound's player
+    /* 0x914 */ Vec3f unk_914; // its position
+    /* 0x920 */ s16 unk_920;   // its flags
+    /* 0x922 */ char unk_922[0x2];
+    /* 0x924 */ f32 unk_924; // its least distance
+    /* 0x928 */ f32 unk_928; // its greatest distance
+    /* 0x92C */ f32 unk_92C; // its greatest volume
+    /* 0x930 */ f32 unk_930; // its least volume
+    /* 0x934 */ char unk_934[0x18];
     /* 0x94C */ s32 unk_94C; // FUN_001796a4 keeps its id here
     /* 0x950 */ s32 unk_950;
-    /* 0x954 */ char unk_954[0x14];
+    /* 0x954 */ char unk_954[0x4];
+    /* 0x958 */ f32 unk_958; // mm's sBgmEnemyVolume
+    /* 0x95C */ char unk_95C[0xC];
     /* 0x968 */ s32 unk_968; // -1 for none; FUN_00179578 sets it once
     /* 0x96C */ char unk_96C[0x4];
     /* 0x970 */ u8 unk_970;
