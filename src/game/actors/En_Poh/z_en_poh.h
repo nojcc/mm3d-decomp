@@ -31,34 +31,11 @@ typedef enum EnPohBodyPart {
     /* 10 */ POE_BODYPART_MAX
 } EnPohBodyPart;
 
-#ifdef __cplusplus
-// The lantern model's material animation at its +0x98, as EnPoh_Init drives it through its vtable (slots 4, 7
-// and 8); not read further.
-struct EnPohLanternAnim {
-    virtual void vfunc_00();
-    virtual void vfunc_04();
-    virtual void vfunc_08();
-    virtual void vfunc_0C();
-    virtual void vfunc_10(s32 arg0);
-    virtual void vfunc_14();
-    virtual void vfunc_18();
-    virtual void vfunc_1C(f32 arg0);
-    virtual void vfunc_20(s32 arg0);
-};
-
-struct EnPohLanternModel {
-    /* 0x00 */ char unk_00[0x98];
-    /* 0x98 */ EnPohLanternAnim* anim;
-};
-#else
-struct EnPohLanternModel;
-#endif
-
 typedef struct EnPoh {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x284 */ void* model;                       // MM3D's: FUN_001f4fec's
-    /* 0x288 */ struct EnPohLanternModel* lantern; // MM3D's: FUN_001f4fec's
+    /* 0x284 */ struct Model* model;   // MM3D's: FUN_001f4fec's
+    /* 0x288 */ struct Model* lantern; // MM3D's: FUN_001f4fec's
     /* 0x28C */ EnPohActionFunc actionFunc;
     /* 0x290 */ s8 unk_18C;  // mm's name, after its offset there
     /* 0x291 */ s8 unk_18D;  // mm's name, after its offset there; an s8 in MM3D (func_80B2C9B8 reads it with ldrsb)

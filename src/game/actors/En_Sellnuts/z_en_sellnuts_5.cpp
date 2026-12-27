@@ -5,8 +5,6 @@
  * `this` is `self`. The text closes with FUN_001d17fc(MessageMgr_Get()->window, 1). */
 #include "game/actors/En_Sellnuts/z_en_sellnuts.h"
 
-#define ENSELLNUTS_ANIM_0 0
-
 extern "C" {
 
 void func_80ADBFA0(EnSellnuts* self, PlayState* play) {

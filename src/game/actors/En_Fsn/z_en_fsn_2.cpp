@@ -16,8 +16,8 @@ void FUN_002ea084(EnFsn* self, PlayState* play) {
     FUN_001d17fc(MessageMgr_Get()->window, 1);
     Interface_SetHudVisibility(50);
     self->drawCursor = 0;
-    self->unk_B10 = 0;
-    self->unk_B48 = 0;
+    self->stickLeftPrompt.isEnabled = false;
+    self->stickRightPrompt.isEnabled = false;
     play->bButtonInterfaceDoActionActive = 0;
     play->bButtonInterfaceDoAction = 0;
     self->actor.textId = 0;
@@ -61,7 +61,7 @@ void FUN_00266210(EnFsn* self, PlayState* play) {
                     self->actionFunc = FUN_003200fc;
                 } else {
                     self->isSelling = false;
-                    self->actionFunc = FUN_002dd104;
+                    self->actionFunc = EnFsn_StartBuying;
                 }
             } else {
                 self->actionFunc = FUN_002661cc;

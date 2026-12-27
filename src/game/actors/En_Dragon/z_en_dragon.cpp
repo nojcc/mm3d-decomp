@@ -4,6 +4,7 @@
  * `this` is `self` in C++, as in zeldaret/oot3d.
  * EnDragon_Init: MM3D sets the skeleton up from the object's archive, has no lines for the elements' scale, radius and
  * centre, and stores scale before the mass, the action and the hint (0x3CD3BC), where mm stores it after them.
+ * Calls that take the whole actor take thisx, where mm passes &this->actor to Collider_InitAndSetJntSph (0x3CD390).
  * FUN_0030bc30, mm's EnDragon_SetupRetreatOrIdle, which EnDragon_Init inlines: the animation is 6 when the action is
  * idle and 2 when it isn't (0x30BC3C), where mm always plays the idle one; the timer is 45 (mm 30: 20 to 30 frames a
  * second); and unk_2CC isn't set.

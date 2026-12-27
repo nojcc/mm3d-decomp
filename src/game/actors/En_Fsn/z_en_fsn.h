@@ -33,8 +33,8 @@ typedef struct EnFsn {
     /* 0xA7A */ s16 csId;
     /* 0xA7C */ s16 lookToShopkeeperCsId;
     /* 0xA7E */ s16 lookToShelfCsId;
-    /* 0xA80 */ char unk_A80[0x2];
-    /* 0xA82 */ s16 unk_A82;
+    /* 0xA80 */ s16 lookToShopkeeperFromShelfCsId;
+    /* 0xA82 */ s16 lookToShopkeeperBuyingCsId;
     /* 0xA84 */ char unk_A84[0x4];
     /* 0xA88 */ u8 isSelling;
     /* 0xA89 */ u8 cursorIndex;
@@ -42,10 +42,9 @@ typedef struct EnFsn {
     /* 0xAA0 */ EnGirlA* items[3];
     /* 0xAAC */ char unk_AAC[0x2D];
     /* 0xAD9 */ u8 drawCursor;
-    /* 0xADA */ char unk_ADA[0x36];
-    /* 0xB10 */ s32 unk_B10;
-    /* 0xB14 */ char unk_B14[0x34];
-    /* 0xB48 */ s32 unk_B48;
+    /* 0xADA */ char unk_ADA[0x2];
+    /* 0xADC */ StickDirectionPrompt stickLeftPrompt;
+    /* 0xB14 */ StickDirectionPrompt stickRightPrompt;
     /* 0xB4C */ char unk_B4C[0x12];
     /* 0xB5E */ u16 flags;
 } EnFsn;
@@ -57,6 +56,9 @@ typedef struct EnFsn {
 void EnFsn_UpdateCursorPos(EnFsn* self, PlayState* play); // 0x3DA870
 void EnFsn_BrowseShelf(EnFsn* self, PlayState* play);     // 0x4256EC
 void EnFsn_LookToShelf(EnFsn* self, PlayState* play);     // 0x355D88
+void EnFsn_StartBuying(EnFsn* self, PlayState* play);     // 0x2DD104
+void FUN_002dcf8c(EnFsn* self, PlayState* play);          // 0x2DCF8C, where mm sets EnFsn_DeterminePrice
+void FUN_003ce5cc(EnFsn* self, PlayState* play);          // 0x3CE5CC, where mm sets EnFsn_SetupDeterminePrice
 
 #ifdef __cplusplus
 }

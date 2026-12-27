@@ -9,6 +9,33 @@
 extern "C" {
 #endif
 
+typedef enum EnSellnutsAnimation {
+    /*  0 */ ENSELLNUTS_ANIM_0,
+    /*  1 */ ENSELLNUTS_ANIM_1,
+    /*  2 */ ENSELLNUTS_ANIM_2,
+    /*  3 */ ENSELLNUTS_ANIM_3,
+    /*  4 */ ENSELLNUTS_ANIM_4,
+    /*  5 */ ENSELLNUTS_ANIM_5,
+    /*  6 */ ENSELLNUTS_ANIM_6,
+    /*  7 */ ENSELLNUTS_ANIM_7,
+    /*  8 */ ENSELLNUTS_ANIM_8,
+    /*  9 */ ENSELLNUTS_ANIM_9,
+    /* 10 */ ENSELLNUTS_ANIM_10,
+    /* 11 */ ENSELLNUTS_ANIM_11,
+    /* 12 */ ENSELLNUTS_ANIM_12,
+    /* 13 */ ENSELLNUTS_ANIM_13,
+    /* 14 */ ENSELLNUTS_ANIM_14,
+    /* 15 */ ENSELLNUTS_ANIM_15,
+    /* 16 */ ENSELLNUTS_ANIM_16,
+    /* 17 */ ENSELLNUTS_ANIM_17,
+    /* 18 */ ENSELLNUTS_ANIM_18,
+    /* 19 */ ENSELLNUTS_ANIM_19,
+    /* 20 */ ENSELLNUTS_ANIM_20,
+    /* 21 */ ENSELLNUTS_ANIM_21,
+    /* 22 */ ENSELLNUTS_ANIM_22,
+    /* 23 */ ENSELLNUTS_ANIM_MAX
+} EnSellnutsAnimation; // mm's
+
 struct EnSellnuts;
 
 typedef void (*EnSellnutsActionFunc)(struct EnSellnuts*, PlayState*);
@@ -32,7 +59,8 @@ typedef struct EnSellnuts {
     /* 0xDF4 */ s16 unk_344;
     /* 0xDF6 */ char unk_DF6[0x6];
     /* 0xDFC */ s16 animIndex;
-    /* 0xDFE */ char unk_DFE[0x16];
+    /* 0xDFE */ s16 unk_DFE; // mm's unk_34E: the wait before the next animation
+    /* 0xE00 */ char unk_E00[0x14];
     /* 0xE14 */ s16 unk_364;
     /* 0xE16 */ s16 unk_366;
     /* 0xE18 */ s16 unk_368;
@@ -41,6 +69,8 @@ typedef struct EnSellnuts {
 extern u16 sEnSellnutsTextIds[];         // 0x00682D4C, mm's D_80ADD910
 extern u16 sEnSellnutsExchangeTextIds[]; // 0x00682D64, mm's D_80ADD930
 
+void func_80ADB254(EnSellnuts* self, PlayState* play); // 0x2BAA30
+void FUN_002ec758(EnSellnuts* self, PlayState* play);  // 0x2EC758, where mm sets func_80ADB4F4
 void func_80ADC6D0(EnSellnuts* self, PlayState* play); // 0x3DD014
 void func_80ADB544(EnSellnuts* self, PlayState* play); // 0x3DD0C0
 void func_80ADC580(EnSellnuts* self, PlayState* play); // 0x32FC34

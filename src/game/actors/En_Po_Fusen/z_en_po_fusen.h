@@ -20,7 +20,17 @@ typedef struct EnPoFusen {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ char unk_1F8[0x90];
     /* 0x288 */ EnPoFusenActionFunc actionFunc;
-    /* 0x28C */ char unk_28C[0x424];
+    /* 0x28C */ char unk_28C[0x410];
+    /* 0x69C */ s16 randScaleChange;
+    /* 0x69E */ s16 randXZRotChange;
+    /* 0x6A0 */ s16 randYRotChange;
+    /* 0x6A2 */ s16 avgBaseRotation;
+    /* 0x6A4 */ s16 limbRotYRightUpperArm;
+    /* 0x6A6 */ s16 limb46Rot;
+    /* 0x6A8 */ s16 limb57Rot;
+    /* 0x6AA */ s16 limbRotLeftHand;
+    /* 0x6AC */ s16 limbRotChainAndLantern;
+    /* 0x6AE */ s16 randBaseRotChange;
     /* 0x6B0 */ s16 fuse;
 } EnPoFusen;
 

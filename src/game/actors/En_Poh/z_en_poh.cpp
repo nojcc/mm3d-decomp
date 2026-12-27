@@ -123,9 +123,20 @@ static Vec3f D_80B2F734[] = {
 };
 
 #ifdef NON_MATCHING
-// MM3D's Init: the skeleton (FUN_004e7848, animation 2), the lantern's model and its material animation (FUN_001f4fec,
-// FUN_001f269c and the model's virtual calls), the play speed set to 0 (FUN_00516e28) and skelAnime.unk_89 cleared; the
-// lantern sphere's radius is a float and its center copied through core registers. Not matched: the virtual calls.
+// About 38 words off. MM3D's Init: the skeleton (FUN_004e7848, animation 2); the lantern's model, whose material
+// animation is set from the archive FUN_001f4fec returns (0x3271CC to 0x327244); the lantern sphere's radius is a float
+// and its center copied through core registers. armcc loads the lantern's animation before the call to FUN_001f269c,
+// the game after it, and keeps play and 0 in each other's registers.
+// func_80B2D0E8 also sets the play speed and clears skelAnime.unk_89 in MM3D (0x327278, 0x32727C).
+static inline void func_80B2D0E8(EnPoh* self) {
+    self->unk_197 = 0;
+    self->actor.flags &= ~ACTOR_FLAG_ATTENTION_ENABLED;
+    FUN_00516e28(&self->skelAnime, (struct AnimationHeader*)1, 0.0f);
+    self->skelAnime.unk_3C.playSpeed = 1.0f;
+    self->skelAnime.unk_89 = 0;
+    self->actionFunc = func_80B2D140;
+}
+
 void EnPoh_Init(Actor* thisx, PlayState* play) {
     EnPoh* self = (EnPoh*)thisx;
 
@@ -145,17 +156,12 @@ void EnPoh_Init(Actor* thisx, PlayState* play) {
                  255, 0, 8);
     FUN_004e7848(&self->actor, play, &self->skelAnime, NULL, (struct AnimationHeader*)2, self->jointTable,
                  self->morphTable, POE_LIMB_MAX);
-    FUN_001f4fec(&self->actor, play, &self->model, 1, 0);
-    self->lantern->anim->vfunc_10((s32)FUN_001f269c((ZARInfo*)self->model, 1));
-    self->lantern->anim->vfunc_20(1);
-    self->lantern->anim->vfunc_1C(1.0f);
+    self->lantern->materialAnim->SetAnim(
+        FUN_001f269c(FUN_001f4fec(&self->actor, play, &self->model, 1, &self->lantern, 3, NULL), 1));
+    self->lantern->materialAnim->SetLoop(true);
+    self->lantern->materialAnim->SetSpeed(1.0f);
     self->actor.bgCheckFlags |= BGCHECKFLAG_PLAYER_400;
-    self->unk_197 = 0;
-    self->actor.flags &= ~ACTOR_FLAG_ATTENTION_ENABLED;
-    FUN_00516e28(&self->skelAnime, (struct AnimationHeader*)1, 0.0f);
-    self->skelAnime.unk_3C.playSpeed = 1.0f;
-    self->skelAnime.unk_89 = 0;
-    self->actionFunc = func_80B2D140;
+    func_80B2D0E8(self);
 }
 #endif
 

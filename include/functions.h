@@ -1424,7 +1424,6 @@ void FUN_002bc1b8(void* arg0, s32 limbIndex, MtxF* mtx, struct Actor* thisx);
 struct Unk146004;
 s32 FUN_00146004(struct Unk146004* self);
 void FUN_002661cc(struct EnFsn* self, struct PlayState* play);
-void FUN_002dd104(struct EnFsn* self, struct PlayState* play);
 void FUN_003200fc(struct EnFsn* self, struct PlayState* play);
 void FUN_00559838(struct EnKnight* self, struct PlayState* play);
 void FUN_00515fc4(struct Actor* thisx, struct PlayState* play);

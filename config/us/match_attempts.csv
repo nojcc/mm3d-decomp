@@ -13620,3 +13620,23 @@ run,address,name,outcome,words_off,reason
 51,0046d8a8,FUN_0046d8a8,near_miss,70,mm's BgHakaBombwall_PlayCutscene with func_80BD5E6C inlined; 4 forms. The game copies the actor's address into r5 and loads both gravity constants in every pass
 51,003416f4,FUN_003416f4,near_miss,93,"mm's BgKin2Bombwall_PlayCutscene with SpawnEffects inlined; 3 forms. The game's frame is 172 bytes, armcc's 148, with the matrix above the two offset vectors"
 51,004a9ad0,FUN_004a9ad0,near_miss,41,"mm's ObjOshihiki_Draw with MoveWithBlockUnder, GetBlockUnder and UpdateInitPos inlined; 4 forms. Float registers, and the offset's three values are worked out before any is stored (0x4A9CB4 to 0x4A9CE0)"
+51,002dd104,EnFsn_StartBuying,match,0,mm's EnFsn_StartBuying with EnFsn_HandleLookToShopkeeperBuyingCutscene inlined twice; after text 0x29CE MM3D changes the touch screen to UI_SCREEN_9 where mm opens text 0xFF (0x2DD2FC)
+51,0031f918,FUN_0031f918,near_miss,35,mm's EnFsn_AskCanBuyMore; 3 forms. The game keeps gUiScreens[UI_SCREEN_9] in a register as an s16 across the calls (0x31FAEC)
+51,003200fc,FUN_003200fc,near_miss,5,"mm's EnFsn_AskBuyOrSell; 3 forms. The game forms the controller's address before the branch (0x320118 to 0x320128). An Input local, which mm does not have here, was not scored: it is ruled steering"
+51,003b5e94,EnTrt_BrowseShelf,near_miss,38,"mm's EnTrt_BrowseShelf; 3 forms. The game keeps the controller's address in r8 (0x3B5EC8). An Input local, which mm does not have here, was not scored: it is ruled steering"
+51,002baa30,func_80ADB254,match,0,mm's func_80ADB254 (En_Sellnuts) with the game's own FUN_00315444 inlined at each animation change; the end of an animation is FUN_0022dc60's test
+51,002ecd50,FUN_002ecd50,near_miss,28,mm's func_80ADCC04; 4 forms. Registers; the game reads the animation's frame through the address it passes to the calls (0x2ECDA4)
+51,0045e568,FUN_0045e568,near_miss,54,"mm's EnScopenuts_Init; 3 forms. armcc keeps the constant 1 in r9 for several uses, and the game has a separate Actor_Kill tail call (0x45E79C)"
+51,0032bf18,EnZos_Init,match,0,"mm's EnZos_Init with the object's archive skeleton, face animations and a second model; unk_2BC starts at 0, mm's at -1 (0x32C144)"
+51,0032b3d8,FUN_0032b3d8,near_miss,15,"mm's EnZob_Init; 6 forms. Two registers are swapped (r5, r6) from 0x32B4CC to 0x32B61C"
+51,0032c848,FUN_0032c848,near_miss,5,"mm's EnZov_Init; 3 forms. The action function's address is in r1, armcc's in r0 (0x32CA04, 0x32CA3C)"
+51,002eba18,FUN_002eba18,near_miss,39,mm's EnRuppecrow_SpawnRupee; 5 forms. The game tests the parity with a shift (0x2EBA74) and joins the two red rupee branches
+51,0045e170,FUN_0045e170,near_miss,67,mm's EnScopecrow_Init; 3 forms. The game reads the path again before each use (0x45E26C to 0x45E290) and ends in a tail call (0x45E4F8)
+51,003d7430,FUN_003d7430,near_miss,47,"mm's EnTruMt_Init; 3 forms. The game keeps a second copy of play in r7 (0x3D7458); no field is read through play, so mm's play2 alias would do nothing here"
+51,002db73c,FUN_002db73c,near_miss,70,mm's EnDg_Init; 3 forms. The game keeps the constants 1 and 0 in r5 and r7 from 0x2DB810
+51,002ea35c,FUN_002ea35c,near_miss,26,"mm's func_80BB2E00 (En_Geg), not an En_Dg function; 3 forms. A Vec3f is copied with ldm and stm (0x2EA498), armcc's copy uses vldm and vstm"
+51,003cf2b0,FUN_003cf2b0,near_miss,36,"mm's EnHeishi_Init; 5 forms. The game keeps 0 in r7 (0x3CF45C) and makes copies of the actor's address (0x3CF39C, 0x3CF3E0)"
+51,003647c4,EnPoFusen_Idle,match,0,"retry (the two Math_SmoothStepToS calls and CLAMP_MAX as mm writes them do give the game's code): mm's EnPoFusen_Idle at 2/3 of its angle steps, with a background check at the end; the height is added in one step (0x364830)"
+51,00430280,FUN_00430280,near_miss,49,"mm's EnPoFusen_Init with CheckParent, InitFuse and InitNoFuse inlined; 4 forms. The home height compare keeps its operands in the other registers (0x4303FC to 0x430458), and two data addresses are stored as a pair"
+51,0032708c,EnPoh_Init,near_miss,38,"retry (the calls through a vtable are AnimPlayer's SetAnim, SetLoop and SetSpeed on the lantern model): 4 forms. armcc loads the lantern's animation before the call to FUN_001f269c, the game after it (0x3271F8 to 0x327204); play and 0 are in each other's registers"
+51,004a2db8,FUN_004a2db8,near_miss,16,"mm's EnPoComposer_Init; 3 forms. Registers of the light's flags and colors, and one move before LightContext_InsertLight; the skeleton and a second model come from the object's archive (0x4A2E14 to 0x4A2E94)"

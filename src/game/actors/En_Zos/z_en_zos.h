@@ -31,11 +31,19 @@ typedef enum EnZosAnimation {
     /* 13 */ EN_ZOS_ANIM_MAX
 } EnZosAnimation;
 
+#define EVAN_LIMB_MAX 17 // mm's
+#define ENZOS_GET_F(thisx) ((thisx)->params & 0xF)
+#define ENZOS_F_1 1
+#define ENZOS_F_2 2
+
 typedef struct EnZos {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x4];
+    /* 0x1F8 */ ZARInfo* zarInfo;
     /* 0x1FC */ SkelAnime skelAnime;
-    /* 0x288 */ char unk_288[0x8DC];
+    /* 0x288 */ SkelJoint jointTable[EVAN_LIMB_MAX];
+    /* 0x5FC */ SkelJoint morphTable[EVAN_LIMB_MAX];
+    /* 0x970 */ char faceAnims[0x1F0]; // SkelAnime_SetFaceAnimations
+    /* 0xB60 */ void* model;           // FUN_001fd6f4 makes it
     /* 0xB64 */ ColliderCylinder collider;
     /* 0xBBC */ s16 eyeIndex;
     /* 0xBBE */ s16 blinkTimer;
@@ -48,6 +56,10 @@ typedef struct EnZos {
     /* 0xBD0 */ EnZosActionFunc actionFunc;
 } EnZos;
 
+extern ColliderCylinderInit sEnZosCylinderInit; // 0x006879F8, mm's sCylinderInit
+
+void EnZos_Init(Actor* thisx, PlayState* play);   // 0x32BF18
+void FUN_0051986c(EnZos* self, PlayState* play);  // 0x51986C, where mm sets func_80BBC24C
 void func_80BBB8AC(EnZos* self, PlayState* play); // 0x282384
 void func_80BBB718(EnZos* self, PlayState* play); // 0x2AA984
 void func_80BBBDE0(EnZos* self, PlayState* play); // 0x519204
@@ -68,6 +80,7 @@ void func_80BBBB84(EnZos* self, PlayState* play); // 0x2CB2A0
 
 #define WEEKEVENTREG_RECEIVED_EVAN_HEART_PIECE PACK_WEEKEVENTREG_FLAG(39, 0x20)
 #define WEEKEVENTREG_41_10 PACK_WEEKEVENTREG_FLAG(41, 0x10)
+#define WEEKEVENTREG_78_01 PACK_WEEKEVENTREG_FLAG(78, 0x01)
 
 #ifdef __cplusplus
 }
