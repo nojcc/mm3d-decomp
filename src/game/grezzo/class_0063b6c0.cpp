@@ -19,7 +19,14 @@ Unk63B5E0* Unk63B6C0::Create(Unk1B5E04* voice) {
     return NULL;
 }
 
+#ifdef NON_MATCHING
+// 5 words off. It matches with the block given back in a method of the free list that nothing shows the game
+// has, which is steering (CONTRIBUTING section 6).
 void Unk63B6C0::Destroy(Unk63B5E0* obj) {
     obj->voice = NULL;
-    freeList.Free(obj);
+    if (obj != NULL) {
+        obj->~Unk63B5E0();
+        freeList.Push(obj);
+    }
 }
+#endif

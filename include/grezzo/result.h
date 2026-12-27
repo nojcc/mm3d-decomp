@@ -8,6 +8,9 @@ inline bool Result_IsFailure(s32 result) {
     return (result & 0x80000000) != 0;
 }
 
+// Always inlined, so the game has no copy of it. 19 placed functions need IsFailure
+// (FUN_00162294 and the others that end on a failure, 0x5C600C and 0x60AEF0): each is 1 or 2 words off with the bit
+// tested in place.
 class Result {
   public:
     Result(s32 value) : value(value) {

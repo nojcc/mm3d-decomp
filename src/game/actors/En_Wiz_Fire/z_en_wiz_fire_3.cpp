@@ -1,4 +1,4 @@
-/* armcc 5.04 b82 matched TU. */
+/* armcc 5.04 b82. EnWiz_MoveMagicProjectile is NON_MATCHING: see the comment on it. */
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0), commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69,
  * src/overlays/actors/ovl_En_Wiz_Fire/z_en_wiz_fire.c.
  * EnWiz_MoveMagicProjectile, in its own unit so the matched functions in the other units stay as they are. `this`
@@ -15,6 +15,9 @@
 
 extern "C" {
 
+#ifdef NON_MATCHING
+// 2 words off. It matches with the velocity turned by a method of the matrix that nothing shows the game has,
+// which is steering (CONTRIBUTING section 6).
 void EnWiz_MoveMagicProjectile(EnWizFire* self, PlayState* play) {
     Vec3fCtor velocity(0.0f, 0.0f, 0.0f);
 
@@ -59,7 +62,7 @@ void EnWiz_MoveMagicProjectile(EnWizFire* self, PlayState* play) {
             FUN_00226120(&mtx, MTXMODE_NEW,
                          BINANG_TO_RAD((s16)(TRUNCF_BINANG(Rand_CenteredFloat(0x100)) + self->actor.world.rot.y)));
             velocity.z = Rand_CenteredFloat(2.0f) + 8.0f;
-            mtx.MultVec3f(&velocity, &self->actor.velocity);
+            FUN_00224540(&self->actor.velocity, &mtx, &velocity);
 
             self->actor.velocity.y = 6.0f;
             self->actor.gravity = -0.7f;
@@ -143,4 +146,5 @@ void EnWiz_MoveMagicProjectile(EnWizFire* self, PlayState* play) {
         }
     }
 }
+#endif
 }

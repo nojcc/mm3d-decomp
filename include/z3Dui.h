@@ -437,8 +437,9 @@ class UiScreenMgr {
     UiScreenMgr() {
     }
     ~UiScreenMgr(); // 0x1DF7D8
-    // Whether two screens are the same one. A function, because the game has the first of the two in a register before
-    // the getter's static is checked, as an argument is.
+    // Whether two screens are the same one. Always inlined, so the game has no copy of it. It is a function because the
+    // game has the first of the two in a register before the getter's static is checked, as an argument is: 0x59ED58,
+    // 0x59EDD8, 0x59FF7C, 0x59FFFC and 0x5C2944 all need it.
     static bool IsSame(void* screen, void* other) {
         return screen == other;
     }

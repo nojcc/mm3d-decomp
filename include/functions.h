@@ -403,7 +403,9 @@ void SkelAnime_SetCurFrame(SkelAnime* skelAnime, f32 curFrame);
 f32 SkelAnime_GetStartFrame(SkelAnime* skelAnime);
 f32 SkelAnime_GetEndFrame(SkelAnime* skelAnime);
 f32 FUN_0022dd30(SkelAnime* skelAnime, f32 frame); // 0x22DD30: the current frame less another
-// Inlined where the game loads the value for the store alone (FUN_0037ca7c, FUN_002d376c). The name is ours.
+// Always inlined, so the game has no copy of it. 17 placed functions need it, among them FUN_0037ca7c and FUN_002d376c:
+// the game loads the value for the store alone, where a plain store shares a register with an equal constant. Of the 13
+// placed functions that store the byte directly, 10 match with this as well. The name is ours.
 static inline void SkelAnime_SetUnk89(SkelAnime* skelAnime, u8 value) {
     skelAnime->unk_89 = value;
 }

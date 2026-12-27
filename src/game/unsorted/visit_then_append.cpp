@@ -10,12 +10,6 @@ struct Unk592FBC {
     /* 0x8 */ Unk63C0C8* list;
 };
 
-static void Accept(Unk639DA0Obj* obj) {
-    Unk61FD2C visitor(FUN_001dd0c4());
-
-    obj->vfunc_08(&visitor);
-}
-
 struct Unk11F000 {
     /* 0x0 */ char unk_0[0x8];
     /* 0x8 */ Unk63C0C8* list;

@@ -264,7 +264,9 @@ A function can be named before anyone writes it in C, if the evidence holds:
      whether the form has a reason other than codegen; a Grezzo edit has one (the game does
      something different), a steer does not. A function that matches only by steering is
      committed under `#ifdef NON_MATCHING` with its clean form, or not at all. A getter or helper
-     added only to match is steering, unless the game or mm shows it exists.
+     that mm does not have stays only if the game shows it (a copy, or a call the linker
+     replaced), or if at least three placed functions need the same one, unchanged, to match.
+     Any other was added only to match, and is steering.
    - **The float-copy exception: `CopyF32`.** Where the game's bytes copy a float through a
      core register (`ldr`/`str`, the `core-copy` pattern of `tools/float_copies.py`), write that
      copy as `CopyF32(&dst, &src)` (`include/functions.h`); a Vec3f copied that way is three

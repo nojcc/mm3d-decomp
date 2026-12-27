@@ -125,22 +125,17 @@ void OcarinaScreen_Update(OcarinaScreen* self, UiScreenContext* context) {
     }
 }
 
-static inline UiWidget* GetRoot(UiLayout* layout) {
-    return &layout->root;
-}
-
-static inline void ShowNote(OcarinaScreen* self, s32 i, u8 note) {
-    FUN_0060276c(self->notes[i], note);
-}
-
 // Moves the song list's cursor to a song, and shows its message and its notes.
+#ifdef NON_MATCHING
+// 7 words off. It matches with the root taken through a getter and the notes shown through a helper that
+// nothing shows the game has, which is steering (CONTRIBUTING section 6).
 void FUN_005a80a0(OcarinaScreen* self, UiScreenContext* context, s32 song) {
     s32 i;
 
     if (self->songCursor == song) {
         return;
     }
-    UiWidgetPlace_SetTranslate(&GetRoot(self->cursor)->place, FUN_005f7dc8((Unk63C470*)self->listLayout, song));
+    UiWidgetPlace_SetTranslate(&self->cursor->root.place, FUN_005f7dc8((Unk63C470*)self->listLayout, song));
     if (FUN_005f7e84((Unk63C470*)self->listLayout, song)) {
         ((Unk63C470*)self->listLayout)->vfunc_28(D_00620D48[song]);
 
@@ -152,7 +147,7 @@ void FUN_005a80a0(OcarinaScreen* self, UiScreenContext* context, s32 song) {
         }
         for (i = 0; i < 8; i++) {
             if (i < gOcarinaSongButtons[index][0] && !(index == 22 && gCommonData.save.unk_12F1 == 0)) {
-                ShowNote(self, i, gOcarinaSongButtons[index][i + 1]);
+                FUN_0060276c(self->notes[i], gOcarinaSongButtons[index][i + 1]);
             } else {
                 FUN_001d74f4(self->notes[i]);
             }
@@ -168,3 +163,4 @@ void FUN_005a80a0(OcarinaScreen* self, UiScreenContext* context, s32 song) {
     }
     self->songCursor = song;
 }
+#endif

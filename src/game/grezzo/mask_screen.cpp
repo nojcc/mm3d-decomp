@@ -260,13 +260,21 @@ void MasksScreen::InitLayouts(UiScreenContext* context) {
     }
 }
 
+#ifdef NON_MATCHING
+// About 19 words off. It matches with the call in a helper that reads the touch position through two getters. Nothing
+// shows the game has them, so that is steering (CONTRIBUTING section 6).
 void FUN_0059f2dc(ItemScreen* self, UiScreenContext* context, const TouchInput* touch, f32 step) {
     if (self->page != NULL) {
-        UiLayout_StepTouch(self->page, context, touch, step);
+        ((Unk63C814*)self->page)
+            ->vfunc_14(step, touch->status.x, touch->status.y, TouchInput_GetPressed(touch) != 0,
+                       TouchInput_GetHeld(touch) != 0, true, context, true);
     }
     for (u32 i = 0; i < 24; i++) {
         if (self->cells[i] != NULL) {
-            UiLayout_StepTouch(self->cells[i], context, touch, step);
+            ((Unk63C814*)self->cells[i])
+                ->vfunc_14(step, touch->status.x, touch->status.y, TouchInput_GetPressed(touch) != 0,
+                           TouchInput_GetHeld(touch) != 0, true, context, true);
         }
     }
 }
+#endif

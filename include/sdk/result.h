@@ -5,6 +5,8 @@
 // (docs/sdk.md, "The compiler"):
 //   IsFailure()          and r1, r0, #0x80000000 / cmp r1, #0    a request that returns its result
 //   SdkResult_Failed()   lsrs r1, r0, #31                        a caller that reports the failure
+// Both are always inlined, so the game has no copies of them; 11 placed functions need each, among them 0x12DB88 and
+// 0x12DC04 (IsFailure), and 0x1D016C and 0x13F67C (SdkResult_Failed).
 // grezzo/result.h is the game's own, for armcc 5.04.
 #ifndef MM3D_SDK_RESULT_H
 #define MM3D_SDK_RESULT_H

@@ -100,7 +100,8 @@ struct Unk19A150 {
 
 struct Unk193F34;
 
-// v, kept from min to max.
+// v, kept from min to max. Always inlined, so the game has no copy of it. 0x5D5170, 0x5DAFCC and 0x60D484 need it:
+// each is 10 words off or more with CLAMP.
 template <class T> inline T SoundClamp(T v, T min, T max) {
     if (v > max) {
         return max;
@@ -192,11 +193,6 @@ struct Unk193F34 {
     virtual void vfunc_2C();           // [11] 0x5D4030
     virtual void vfunc_30();           // [12] 0x5D3E84: sends the volume, pitch and the rest to the sound thread
 
-    // unk_30.unk_20 plus unk_99, from 0 to 127: the lists are kept in this order.
-    s32 GetPriority() const {
-        return SoundClamp<s32>(unk_99 + unk_30.unk_20, 0, 127);
-    }
-
     void FUN_00130ee8();                      // 0x130EE8: the player's update
     void FUN_00193e1c(s32 steps);             // 0x193E1C: stops it, after a fade of that many steps
     void FUN_00193ee8(f32 volume, s32 steps); // 0x193EE8: fades it to that volume
@@ -274,12 +270,13 @@ struct Unk193F34Owner {
         list2.PushBack(player);
     }
 
-    // Puts the player in its place in the first list, which is kept by priority.
+    // Puts the player in its place in the first list, which is kept by priority: unk_30.unk_20 plus unk_99, from 0 to
+    // 127.
     void Insert(Unk193F34* player, s32 priority) {
         SoundList<Unk193F34, 0xF4>::Iterator it = list1.list.head.next;
 
         for (; it != SoundList<Unk193F34, 0xF4>::Iterator(&list1.list.head); it++) {
-            if (it->GetPriority() > priority) {
+            if (SoundClamp<s32>(it->unk_99 + it->unk_30.unk_20, 0, 127) > priority) {
                 break;
             }
         }
@@ -293,7 +290,7 @@ struct Unk193F34Owner {
     }
     // The same, by the priority it has now.
     void Sort(Unk193F34* player) {
-        Move(player, player->GetPriority());
+        Move(player, SoundClamp<s32>(player->unk_99 + player->unk_30.unk_20, 0, 127));
     }
 
     /* 0x00 */ u8* memory;

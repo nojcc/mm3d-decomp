@@ -13,17 +13,13 @@
  * frames (mm's 60), has no Rumble_Request, and computes the yaw as yawTowardsPlayer less the sum of the three turns;
  * FUN_002d4b90 is mm's Player_SetAutoLockOnActor. EnRd_SetupWalkToPlayer (inlined there) changes animation 15;
  * it is static here, so its out-of-line copy at 0x4A4550 (a near miss) is not built. MM3D clears skelAnime.unk_89
- * through the skeleton (EnRdSkeleton, whose byte 0x89 it is), with EnRdSkeleton_ClearUnk89. EnRd_Crouch's skeleton
+ * with SkelAnime_SetUnk89. EnRd_Crouch's skeleton
  * update is FUN_004cfab0. CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING
  * section 6).
  */
 #include "game/actors/En_Rd/z_en_rd.h"
 
 extern "C" {
-
-static void EnRdSkeleton_ClearUnk89(SkelAnime* skeleton) {
-    skeleton->unk_89 = 0;
-}
 
 void EnRd_SetupStunned(EnRd* self) {
     self->action = EN_RD_ACTION_STUNNED;
@@ -100,7 +96,7 @@ static void EnRd_SetupAttemptPlayerFreeze(EnRd* self) {
 static void EnRd_SetupWalkToPlayer(EnRd* self, PlayState* play) {
     f32 endFrame = FUN_00240c08(&self->skelAnime, (struct AnimationHeader*)EN_RD_ANIM_WALK);
 
-    EnRdSkeleton_ClearUnk89(&self->skelAnime);
+    SkelAnime_SetUnk89(&self->skelAnime, 0);
     FUN_0046bf8c(&self->skelAnime, (struct AnimationHeader*)EN_RD_ANIM_WALK, 1.0f, 4.0f, endFrame, ANIMMODE_LOOP_INTERP,
                  -4.0f);
     self->actor.speed = 0.4f;

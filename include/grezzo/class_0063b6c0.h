@@ -29,13 +29,6 @@ struct Unk63B6C0FreeList {
     void Push(void* block); // 0x1CCDA4: links the block in first
     s32 GetCount() const;   // 0x60EC74: how many blocks it has
 
-    void Free(Unk63B5E0* obj) {
-        if (obj != NULL) {
-            obj->~Unk63B5E0();
-            Push(obj);
-        }
-    }
-
     /* 0x00 */ void* head;
 };
 

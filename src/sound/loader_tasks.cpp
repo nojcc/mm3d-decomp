@@ -4,13 +4,9 @@
  * placeholders. Written from the game's code. */
 #include "sound/loader.h"
 
-static inline void Free(Unk63B6C0FreeList* freeList, Unk63B4F8* task) {
-    if (task != NULL) {
-        task->vfunc_00();
-        freeList->Push(task);
-    }
-}
-
+#ifdef NON_MATCHING
+// 19 words off. It matches with the block given back in a helper that nothing shows the game has, which is
+// steering (CONTRIBUTING section 6).
 void Unk5D6350::FUN_005d69cc() {
     typedef SoundList<Unk63B4F8, 0x48>::Iterator Iterator;
 
@@ -21,13 +17,17 @@ void Unk5D6350::FUN_005d69cc() {
 
         FUN_0017a82c(&task->event);
         tasks.Remove(task);
-        Free(&freeList, task);
+        if (task != NULL) {
+            task->vfunc_00();
+            freeList.Push(task);
+        }
     }
     if (file != NULL) {
         file->vfunc_38();
         file = NULL;
     }
 }
+#endif
 
 void Unk63B4F8::vfunc_08() {
     Unk5D6350* loader = this->loader;

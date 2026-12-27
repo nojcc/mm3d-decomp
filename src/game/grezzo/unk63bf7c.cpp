@@ -27,10 +27,13 @@ void Unk63BF7C::SetAnim(CsabResource* anim) {
 }
 #endif
 
+#ifdef NON_MATCHING
+// About 3 words off. It matches with the poses read through a getter that nothing shows the game has, which is
+// steering (CONTRIBUTING section 6).
 void Unk63BF7C::Update() {
     FUN_005edb7c(skeleton);
 
-    Unk63C018Pose* poses = skeleton->GetPoses();
+    Unk63C018Pose* poses = skeleton->poses;
 
     if (anim == NULL) {
         return;
@@ -50,3 +53,4 @@ void Unk63BF7C::Update() {
         FUN_0021aa24(skeleton, poses);
     }
 }
+#endif

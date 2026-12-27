@@ -10,10 +10,6 @@ typedef struct Unk61137CKind {
     /* 0x0 */ char unk_0[0x1];
     /* 0x1 */ u8 flags;
     /* 0x2 */ u8 kind;
-
-    u8 GetKind() {
-        return (flags & 1) ? flags : kind;
-    }
 } Unk61137CKind;
 
 typedef struct Unk61137CEntry {
@@ -37,10 +33,6 @@ typedef struct Unk6113D4Kind {
     /* 0x0 */ char unk_0[0x1];
     /* 0x1 */ u8 flags;
     /* 0x2 */ u8 kind;
-
-    u8 GetKind() {
-        return (flags & 1) ? flags : kind;
-    }
 } Unk6113D4Kind;
 
 typedef struct Unk6113D4Entry {
@@ -64,10 +56,6 @@ typedef struct Unk61142CKind {
     /* 0x0 */ char unk_0[0x1];
     /* 0x1 */ u8 flags;
     /* 0x2 */ u8 kind;
-
-    u8 GetKind() {
-        return (flags & 1) ? flags : kind;
-    }
 } Unk61142CKind;
 
 typedef struct Unk61142CEntry {
@@ -90,10 +78,6 @@ typedef struct Unk611484Kind {
     /* 0x0 */ char unk_0[0x1];
     /* 0x1 */ u8 flags;
     /* 0x2 */ u8 kind;
-
-    u8 GetKind() {
-        return (flags & 1) ? flags : kind;
-    }
 } Unk611484Kind;
 
 typedef struct Unk611484Entry {
@@ -115,7 +99,7 @@ typedef struct Unk611484 {
 extern "C" {
 
 void* FUN_0061137c(Unk61137C* self, Unk61137CEntry* entry, s32 kind) {
-    if (entry->kind->GetKind() == kind) {
+    if (((entry->kind->flags & 1) ? entry->kind->flags : entry->kind->kind) == kind) {
         if (entry->same != 0xFF) {
             return &self->cells[entry->same];
         }
@@ -126,7 +110,7 @@ void* FUN_0061137c(Unk61137C* self, Unk61137CEntry* entry, s32 kind) {
 }
 
 void* FUN_006113d4(Unk6113D4* self, Unk6113D4Entry* entry, s32 kind) {
-    if (entry->kind->GetKind() == kind) {
+    if (((entry->kind->flags & 1) ? entry->kind->flags : entry->kind->kind) == kind) {
         if (entry->same != 0xFF) {
             return &self->cells[entry->same];
         }
@@ -137,7 +121,7 @@ void* FUN_006113d4(Unk6113D4* self, Unk6113D4Entry* entry, s32 kind) {
 }
 
 void* FUN_0061142c(Unk61142C* self, Unk61142CEntry* entry, s32 kind) {
-    if (entry->kind->GetKind() == kind) {
+    if (((entry->kind->flags & 1) ? entry->kind->flags : entry->kind->kind) == kind) {
         if (entry->same != 0xFF) {
             return &self->cells[entry->same];
         }
@@ -148,7 +132,7 @@ void* FUN_0061142c(Unk61142C* self, Unk61142CEntry* entry, s32 kind) {
 }
 
 void* FUN_00611484(Unk611484* self, Unk611484Entry* entry, s32 kind) {
-    if (entry->kind->GetKind() == kind) {
+    if (((entry->kind->flags & 1) ? entry->kind->flags : entry->kind->kind) == kind) {
         if (entry->same != 0xFF) {
             return &self->cells[entry->same];
         }

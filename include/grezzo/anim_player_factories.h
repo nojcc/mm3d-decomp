@@ -31,11 +31,6 @@ struct Unk63C018 {
     virtual ~Unk63C018();             // [0] 0x5EE33C, [1] 0 (--vfe removed the deleting one)
     virtual void vfunc_08(MtxF* mtx); // [2] 0x5EDDAC: Model_Update passes the model's unk_48
 
-    // A function, because the game reads poses before Unk63BF7C's Update tests its animation.
-    Unk63C018Pose* GetPoses() {
-        return poses;
-    }
-
     /* 0x04 */ s32 unk_04; // the constructor sets 1
     /* 0x08 */ void* unk_08;
     /* 0x0C */ Unk63C018File* file;  // arg's +0x24

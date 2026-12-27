@@ -8,11 +8,6 @@
 Unk63CD78::~Unk63CD78() {
 }
 
-// A function, because the game takes the address again for each pane.
-static inline UiWidget* GetRoot(Unk63AB30* layout) {
-    return &layout->root;
-}
-
 // Plays anim index, or stops the player when it has none.
 void Unk63CD78::vfunc_28(s32 index) {
     if (enabled) {
@@ -26,13 +21,16 @@ void Unk63CD78::vfunc_28(s32 index) {
 }
 
 // The names are externs because the game keeps them in another order than the table (include/grezzo/layout_names.h).
+#ifdef NON_MATCHING
+// 13 words off. It matches with the root taken through a getter that nothing shows the game has, which is
+// steering (CONTRIBUTING section 6).
 void Unk63CD78::vfunc_1C(void* arg) {
     s32 i;
 
     Unk63CAA0::Unk63C814::vfunc_1C(arg);
     const char* names[] = { D_0063EFB0, D_0063EF9C, D_0063EFA4, D_0063EF90 };
     for (i = 0; i < 4; i++) {
-        panes[i] = GetRoot(this);
+        panes[i] = &root;
         anims[i] = UiLayout_FindAnim(this, names[i]);
     }
     player = UiLayout_FindPlayer(this, "main");
@@ -47,3 +45,4 @@ void Unk63CD78::vfunc_1C(void* arg) {
     }
     vfunc_28(current);
 }
+#endif

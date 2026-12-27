@@ -6,12 +6,8 @@
 
 extern "C" {
 
-static inline void SetUnk89(SkelAnime* skelAnime, u8 value) {
-    skelAnime->unk_89 = value;
-}
-
 void FUN_0045da5c(EnRd* self) {
-    SetUnk89(&self->skelAnime, 1);
+    SkelAnime_SetUnk89(&self->skelAnime, 1);
     FUN_0046bf8c(&self->skelAnime, (struct AnimationHeader*)16, 1.5f, 0.0f,
                  FUN_00240c08(&self->skelAnime, (struct AnimationHeader*)16), 0, -6.0f);
     self->action = 16;
@@ -21,7 +17,7 @@ void FUN_0045da5c(EnRd* self) {
 }
 
 void FUN_0045dc20(EnRd* self) {
-    SetUnk89(&self->skelAnime, 1);
+    SkelAnime_SetUnk89(&self->skelAnime, 1);
     FUN_0046bf8c(&self->skelAnime, (struct AnimationHeader*)17, 1.5f, 0.0f,
                  FUN_00240c08(&self->skelAnime, (struct AnimationHeader*)17), 0, -6.0f);
     self->action = 15;

@@ -58,31 +58,21 @@ void Unk63BBB4::vfunc_58() {
     }
 }
 
-// The model's matrix, and a copy of it for its resource and its skeleton.
-static inline const MtxF* GetWorldMtx(const Unk63BBB4* self) {
-    return &self->unk_14->mtx;
-}
-
-static inline void SetResourceMtx(const Unk63BBB4* self, MtxF* mtx) {
-    FUN_005e7d34(self->res, mtx);
-}
-
-static inline void SetSkeletonMtx(const Unk63BBB4* self, MtxF* mtx) {
-    FUN_005edc08(self->unk_08, mtx);
-}
-
+#ifdef NON_MATCHING
+// About 2 words off. It matches with the matrix read and set through three helpers that nothing shows the game has,
+// which is steering (CONTRIBUTING section 6).
 void Unk63BBB4::vfunc_50() {
     MtxF mtx;
     MtxF first;
 
     if (!unk_160) {
         FUN_005e44bc(this);
-        SetResourceMtx(this, FUN_00140960(&mtx, GetWorldMtx(this)));
+        FUN_005e7d34(res, FUN_00140960(&mtx, &unk_14->mtx));
         if (unk_1B) {
             FUN_005e3ab8(this);
         }
         FUN_005e4364(this);
-        SetSkeletonMtx(this, FUN_00140960(&mtx, GetWorldMtx(this)));
+        FUN_005edc08(unk_08, FUN_00140960(&mtx, &unk_14->mtx));
         if (res->unk_4F4) {
             Unk63BCE4Shapes* shapes = unk_04->shapes;
 
@@ -108,6 +98,7 @@ void Unk63BBB4::vfunc_50() {
         unk_160 = true;
     }
 }
+#endif
 
 void Unk63BBB4::vfunc_64(Unk63BBB4Shape* shape) {
     flags &= ~0xC;

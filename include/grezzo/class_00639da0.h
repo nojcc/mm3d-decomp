@@ -31,6 +31,14 @@ struct Unk639DA0Obj {
     virtual void vfunc_08(Unk61FD2C* visitor);
 };
 
+// Has an object take the visitor. Always inlined, so the game has no copy of it. The visitor's scope ends before what
+// follows, which the game's tail calls show: 0x593010, 0x592FBC and 0x11F000 all need it.
+static inline void Accept(Unk639DA0Obj* obj) {
+    Unk61FD2C visitor(FUN_001dd0c4());
+
+    obj->vfunc_08(&visitor);
+}
+
 struct Unk639DA0 {
     Unk639DA0();                      // 0x11F04C
     ~Unk639DA0();                     // 0x11F12C

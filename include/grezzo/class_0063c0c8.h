@@ -7,10 +7,6 @@
 #include "global.h"
 
 struct Unk63C0C8List {
-    void Add(void* item) {
-        items[count++] = item;
-    }
-
     /* 0x000 */ s32 count;
     /* 0x004 */ void* items[256];
 };

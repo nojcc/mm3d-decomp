@@ -14,7 +14,7 @@ extern "C" {
 
 void EnPametfrog_SetupLookAround(EnPametfrog* self) {
     FUN_00515538(&self->skelAnime, GEKKO_ANIM_LOOK_AROUND, -2.0f);
-    EnPametfrogSkeleton_SetUnk89(&self->skelAnime, 0);
+    SkelAnime_SetUnk89(&self->skelAnime, 0);
     self->collider.base.atFlags &= ~AT_ON;
     self->actor.world.rot.y = self->actor.shape.rot.y;
     self->actor.speed = 0.0f;

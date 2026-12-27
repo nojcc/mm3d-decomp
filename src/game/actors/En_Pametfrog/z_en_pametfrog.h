@@ -34,10 +34,6 @@ typedef enum GekkoBodyPart {
 
 typedef void (*EnPametfrogActionFunc)(struct EnPametfrog*, PlayState*);
 
-static inline void EnPametfrogSkeleton_SetUnk89(SkelAnime* skeleton, u8 value) {
-    skeleton->unk_89 = value;
-}
-
 typedef struct EnPametfrog {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;

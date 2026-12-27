@@ -15,13 +15,11 @@ void FUN_0059b4f8(MainScreen* self, UiScreenContext* context) {
     FUN_0010845c(&D_00729000, 0);
 }
 
-// The context's owner. A function, because the game reads it before the first layout is tested and drawn.
-static inline UiOwner* GetOwner(UiScreenContext* context) {
-    return context->owner;
-}
-
+#ifdef NON_MATCHING
+// 5 words off. It matches with the owner read through a getter that nothing shows the game has, which is
+// steering (CONTRIBUTING section 6).
 extern "C" void MainScreen_Draw(MainScreen* self, UiScreenContext* context) {
-    UiOwner* owner = GetOwner(context);
+    UiOwner* owner = context->owner;
 
     if (self->unk_3C != NULL) {
         LayoutDrawManager_Draw(LayoutDrawManager_Get(), self->unk_3C, 4, 0);
@@ -39,6 +37,7 @@ extern "C" void MainScreen_Draw(MainScreen* self, UiScreenContext* context) {
         LayoutDrawManager_Draw(LayoutDrawManager_Get(), self->unk_38, 5, 3);
     }
 }
+#endif
 
 // The running game state if it is the play state.
 static inline PlayState* PlayOf(UiScreenContext* context) {

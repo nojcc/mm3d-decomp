@@ -1,8 +1,8 @@
-/* armcc 5.04 b82 matched TU. */
+/* armcc 5.04 b82. FUN_005fc070 is NON_MATCHING: see the comment on it. */
 /* FUN_005fc070: the Bombers' Notebook schedule data's item for a {row, col, slot} key: the u8 group index in the 5x8
  * table at +0x178 (0xFF for none) picks one of the eight 0x24-byte groups at +0x1A0, whose slot byte at +0x1E picks
- * an 0x18-byte item at +0x2C0. Called from ScheduleScreen_FillTable (on ScheduleScreen +0x3D8) and 0x5B312C. The
- * group lookup is an inlined static getter. Written from the game's code; no assert string names the file. */
+ * an 0x18-byte item at +0x2C0. Called from ScheduleScreen_FillTable (on ScheduleScreen +0x3D8) and 0x5B312C.
+ * Written from the game's code; no assert string names the file. */
 #include "global.h"
 
 struct Unk5FC070Key {
@@ -28,15 +28,16 @@ struct Unk5FC070 {
     /* 0x2C0 */ Unk5FC070Item items[1];
 };
 
-static Unk5FC070Group* Unk5FC070_GetGroup(Unk5FC070* self, u8 row, u8 col) {
-    u8 index = self->groupIndex[row][col];
+#ifdef NON_MATCHING
+// About 14 words off. It matches with the group looked up in a helper that nothing shows the game has, which is
+// steering (CONTRIBUTING section 6).
+extern "C" Unk5FC070Item* FUN_005fc070(Unk5FC070* self, Unk5FC070Key* key) {
+    Unk5FC070Group* group = NULL;
+    u8 index = self->groupIndex[key->row][key->col];
 
     if (index != 0xFF) {
-        return &self->groups[index];
+        group = &self->groups[index];
     }
-    return NULL;
+    return &self->items[group->items[key->slot]];
 }
-
-extern "C" Unk5FC070Item* FUN_005fc070(Unk5FC070* self, Unk5FC070Key* key) {
-    return &self->items[Unk5FC070_GetGroup(self, key->row, key->col)->items[key->slot]];
-}
+#endif

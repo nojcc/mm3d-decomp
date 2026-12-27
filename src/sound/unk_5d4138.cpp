@@ -15,10 +15,6 @@ void Unk5D4138::FUN_00155050(Unk193F34* player) {
     FUN_00155078(player);
 }
 
-static inline s32 GetClampedPriority(const Unk193F34* player) {
-    return CLAMP(player->unk_99 + player->unk_30.unk_20, 0, 127);
-}
-
 bool Unk5D4138::FUN_005d10ac(s32 priority) {
     if (unk_30 == 0) {
         return false;
@@ -34,11 +30,11 @@ bool Unk5D4138::FUN_005d10ac(s32 priority) {
         return false;
     }
     if (unk_58) {
-        if (priority <= GetClampedPriority(player)) {
+        if (priority <= CLAMP(player->unk_99 + player->unk_30.unk_20, 0, 127)) {
             return false;
         }
     } else {
-        if (GetClampedPriority(player) > priority) {
+        if (CLAMP(player->unk_99 + player->unk_30.unk_20, 0, 127) > priority) {
             return false;
         }
     }

@@ -22,37 +22,45 @@ typedef struct Unk5F7EAC {
 
 extern "C" {
 
-static inline void PlayAnim(Unk5F5204Anims* self, s32 index) {
-    if (self->player->anim != self->anims[index]) {
-        UiAnimPlayer_Play(self->player, self->anims[index], 0, 0.0f);
+void FUN_005f5204(Unk5F5204* self) {
+    if (self->unk_198.player->anim != self->unk_198.anims[6]) {
+        UiAnimPlayer_Play(self->unk_198.player, self->unk_198.anims[6], 0, 0.0f);
     }
 }
 
-void FUN_005f5204(Unk5F5204* self) {
-    PlayAnim(&self->unk_198, 6);
-}
-
 void FUN_005f5290(Unk5F5204* self) {
-    PlayAnim(&self->unk_198, 7);
+    if (self->unk_198.player->anim != self->unk_198.anims[7]) {
+        UiAnimPlayer_Play(self->unk_198.player, self->unk_198.anims[7], 0, 0.0f);
+    }
 }
 
 void FUN_005f5620(Unk5F5204* self) {
-    PlayAnim(&self->unk_198, 8);
+    if (self->unk_198.player->anim != self->unk_198.anims[8]) {
+        UiAnimPlayer_Play(self->unk_198.player, self->unk_198.anims[8], 0, 0.0f);
+    }
 }
 
 void FUN_005f564c(Unk5F5204* self) {
-    PlayAnim(&self->unk_198, 9);
+    if (self->unk_198.player->anim != self->unk_198.anims[9]) {
+        UiAnimPlayer_Play(self->unk_198.player, self->unk_198.anims[9], 0, 0.0f);
+    }
 }
 
 void FUN_005f7eac(Unk5F7EAC* self) {
-    PlayAnim(&self->unk_224, 2);
+    if (self->unk_224.player->anim != self->unk_224.anims[2]) {
+        UiAnimPlayer_Play(self->unk_224.player, self->unk_224.anims[2], 0, 0.0f);
+    }
 }
 
 void FUN_005f7f38(Unk5F7EAC* self) {
-    PlayAnim(&self->unk_224, 3);
+    if (self->unk_224.player->anim != self->unk_224.anims[3]) {
+        UiAnimPlayer_Play(self->unk_224.player, self->unk_224.anims[3], 0, 0.0f);
+    }
 }
 
 void FUN_005f3288(Unk5F325C* self) {
-    PlayAnim(&self->unk_170, 1);
+    if (self->unk_170.player->anim != self->unk_170.anims[1]) {
+        UiAnimPlayer_Play(self->unk_170.player, self->unk_170.anims[1], 0, 0.0f);
+    }
 }
 }

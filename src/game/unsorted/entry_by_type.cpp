@@ -12,6 +12,8 @@ typedef struct Unk16A348Entry {
 } Unk16A348Entry; // size = 0xC
 
 template <s32 COUNT> struct Unk16A348 {
+    // Always inlined, so the game has no copy of it. All seven functions here need it: each is
+    // 9 words off or more with the loop written out in it.
     Unk16A348Entry* Find(u16 type) {
         for (s32 i = 0; i < COUNT; i++) {
             if (entries[i].type == type) {

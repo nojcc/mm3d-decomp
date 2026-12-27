@@ -6,13 +6,9 @@
 
 extern "C" {
 
-static inline void PlayAnim(Unk5F5204Anims* self, s32 index) {
-    if (self->player->anim != self->anims[index]) {
-        UiAnimPlayer_Play(self->player, self->anims[index], 0, 0.0f);
-    }
-}
-
 void FUN_005f325c(Unk5F325C* self) {
-    PlayAnim(&self->unk_170, 0);
+    if (self->unk_170.player->anim != self->unk_170.anims[0]) {
+        UiAnimPlayer_Play(self->unk_170.player, self->unk_170.anims[0], 0, 0.0f);
+    }
 }
 }

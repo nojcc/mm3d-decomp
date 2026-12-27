@@ -32,25 +32,6 @@ struct UiStateLayout : Unk63C814 {
     /* 0x18C */ u8 state; // a button's touch does nothing while it is 3
 };
 
-static inline f32 TouchInput_X(const TouchInput* touch) {
-    s32 x = touch->status.x;
-
-    return x;
-}
-
-static inline f32 TouchInput_Y(const TouchInput* touch) {
-    s32 y = touch->status.y;
-
-    return y;
-}
-
-// Steps a layout with the touch screen (slot 5).
-static inline void UiLayout_StepTouch(UiLayout* layout, UiScreenContext* context, const TouchInput* touch, f32 step) {
-    ((Unk63C814*)layout)
-        ->vfunc_14(step, TouchInput_X(touch), TouchInput_Y(touch), TouchInput_GetPressed(touch) != 0,
-                   TouchInput_GetHeld(touch) != 0, true, context, true);
-}
-
 extern "C" {
 void* UiLayout_FindWidget(void* layout, const char* name); // 0x13BE50
 void FUN_00191df4(UiWidgetPlace* place, f32 alpha);        // 0x191DF4: UiWidgetPlace_SetAlpha

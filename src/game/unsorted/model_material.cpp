@@ -18,11 +18,13 @@ void FUN_001e4d54(ModelMaterial* self, s32 index) {
     self->flags |= 1 << index;
 }
 
+#ifdef NON_MATCHING
+// 3 words off. It matches with the model in a local, whose only reason is the order of two loads, which is
+// steering (CONTRIBUTING section 6).
 void FUN_002c0dd8(SkelAnime* skelAnime, s8 materialIndex, s32 constantIndex, Color_RGBAf* color, s32 arg4) {
-    void* model = skelAnime->model;
-
-    FUN_001ff064(model, materialIndex, constantIndex, color, arg4);
+    FUN_001ff064(skelAnime->model, materialIndex, constantIndex, color, arg4);
 }
+#endif
 
 void FUN_002c0df0(void* model, s32 arg2, s32 arg3, f32 r, f32 g, f32 b, f32 a) {
     Color_RGBAf color;

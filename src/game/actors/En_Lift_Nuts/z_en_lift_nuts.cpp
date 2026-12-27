@@ -51,6 +51,9 @@ static void EnLiftNuts_SetupResumeConversation(EnLiftNuts* self) {
     self->actionFunc = EnLiftNuts_ResumeConversation;
 }
 
+#ifdef NON_MATCHING
+// 66 words off. It matches with day 1's calls passing getItemId and the calls of days 2 and 3 its value, 0xCF,
+// written out, which is steering (CONTRIBUTING section 6).
 void EnLiftNuts_GiveReward(EnLiftNuts* self, PlayState* play) {
     if (Actor_HasParent(&self->actor, play)) {
         s32 getItemId = 0xCF;
@@ -73,13 +76,12 @@ void EnLiftNuts_GiveReward(EnLiftNuts* self, PlayState* play) {
                     Message_BombersNotebookQueueEvent(play, 0x83, getItemId);
                     break;
                 case 2:
-                    // Days 2 and 3 pass 0xCF itself in the game, where day 1 passes getItemId's value.
-                    Message_BombersNotebookQueueEvent(play, 0x84, 0xCF);
-                    Message_BombersNotebookQueueEvent(play, 0x85, 0xCF);
+                    Message_BombersNotebookQueueEvent(play, 0x84, getItemId);
+                    Message_BombersNotebookQueueEvent(play, 0x85, getItemId);
                     break;
                 case 3:
-                    Message_BombersNotebookQueueEvent(play, 0x86, 0xCF);
-                    Message_BombersNotebookQueueEvent(play, 0x87, 0xCF);
+                    Message_BombersNotebookQueueEvent(play, 0x86, getItemId);
+                    Message_BombersNotebookQueueEvent(play, 0x87, getItemId);
                     break;
             }
         }
@@ -91,4 +93,5 @@ void EnLiftNuts_GiveReward(EnLiftNuts* self, PlayState* play) {
         Actor_OfferGetItem(&self->actor, play, GI_RUPEE_PURPLE, 500.0f, 100.0f);
     }
 }
+#endif
 }

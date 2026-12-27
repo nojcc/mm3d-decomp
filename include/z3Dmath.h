@@ -63,10 +63,6 @@ struct Mtx34 : public MtxF {
     Mtx34(const Mtx34& src) {
         FUN_001fe8a0(this, &src);
     }
-    // mm's Matrix_MultVec3f, on this matrix (EnWiz_MoveMagicProjectile).
-    void MultVec3f(Vec3f* src, Vec3f* dest) {
-        FUN_00224540(dest, this, src);
-    }
 
     Mtx34(f32 m00, f32 m01, f32 m02, f32 m03, f32 m10, f32 m11, f32 m12, f32 m13, f32 m20, f32 m21, f32 m22, f32 m23) {
         mf[0][0] = m00;
