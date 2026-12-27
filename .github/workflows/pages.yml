@@ -1,10 +1,9 @@
 name: Site
 
 # Builds the project site (tools/site/build.py) and publishes it on GitHub Pages:
-# the landing page, the function list, and badges/code.json and badges/functions.json, the
-# shields.io endpoints behind the README's two progress badges. All of it comes from the
-# committed progress/report.json, in one build, so the badges and the site always show the
-# same figures. The history
+# the landing page, the function list, and badges/code.svg and badges/functions.svg, the
+# README's two progress badges. All of it comes from the committed progress/report.json, in one
+# build, so the badges and the site always show the same figures. The history
 # chart reads that file at each commit that changed it, hence the full checkout.
 # The code views (views/, tools/site/views.py) also read the tables in config/us/ and symbols/, so
 # each push redraws them.
@@ -47,8 +46,9 @@ jobs:
       - name: Read the badges' text
         id: badge
         run: |
+          # a badge's title is "Code - 13.5%"
           for b in code functions; do
-            echo "$b=$(python3 -c 'import json, sys; print(json.load(open(sys.argv[1]))["message"])' "_site/badges/$b.json")" >> "$GITHUB_OUTPUT"
+            echo "$b=$(sed -n 's|.*<title[^>]*>[A-Za-z]* - \(.*\)</title>.*|\1|p' "_site/badges/$b.svg")" >> "$GITHUB_OUTPUT"
           done
 
       - name: Upload the site
@@ -68,46 +68,46 @@ jobs:
         uses: actions/deploy-pages@v4
 
   # GitHub shows README images through its proxy (camo), which can keep serving an expired
-  # copy of a badge long after shields.io has the new one. For each badge: once shields.io
-  # renders the text just published, purge camo's copy (GitHub's documented way: an HTTP PURGE
-  # of the camo URL) and check that camo now serves it. Purging earlier would let camo re-cache
-  # the old badge.
+  # copy of a badge long after the site has the new one. For each badge: purge camo's copy
+  # (GitHub's documented way: an HTTP PURGE of the camo URL) and check that camo now serves the
+  # text just published. The site is already published by then, so a slow cache only warns.
   refresh-badge:
     needs: [build, deploy]
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 20
     steps:
-      - name: Wait for shields.io, then purge GitHub's cached badges
+      - name: Purge GitHub's cached badges
         env:
           CODE: ${{ needs.build.outputs.code }}
           FUNCTIONS: ${{ needs.build.outputs.functions }}
-          SITE: https%3A%2F%2Fnojcc.github.io%2Fmm3d-decomp%2Fbadges%2F
+          SITE: https://nojcc.github.io/mm3d-decomp/badges/
           REPO_PAGE: https://github.com/${{ github.repository }}
         run: |
-          page=$(curl -fsS "$REPO_PAGE")
+          page=$(curl -fsS "$REPO_PAGE") || page=
           for pair in "code:$CODE" "functions:$FUNCTIONS"; do
             name=${pair%%:*}
             message=${pair#*:}
-            badge="https://img.shields.io/endpoint?url=${SITE}${name}.json"
+            badge="${SITE}${name}.svg"
             echo "$name badge: $message"
-            # shields.io caches a badge for its cacheSeconds (300, tools/site/build.py).
-            for _ in $(seq 1 60); do
+            # Purging before the site serves the new badge would let camo cache the old one again.
+            for _ in $(seq 1 12); do
               curl -fsS "$badge" | grep -qF "$message" && break
-              sleep 15
+              sleep 10
             done
-            curl -fsS "$badge" | grep -qF "$message" || { echo "shields.io still serves an older $name badge"; exit 1; }
             # A camo URL ends in its target URL in hex.
             hex=$(printf '%s' "$badge" | od -An -tx1 | tr -d ' \n')
             camo=$(printf '%s' "$page" | grep -o "https://camo.githubusercontent.com/[0-9a-f]*/$hex" | sort -u)
-            [ -n "$camo" ] || { echo "no camo URL for the $name badge on $REPO_PAGE"; exit 1; }
-            # camo caches for 300 s (its s-maxage) and a PURGE does not always take at once: retry for
-            # 6 minutes, past that lifetime, before calling it stale.
+            [ -n "$camo" ] || { echo "::warning::no camo URL for the $name badge on $REPO_PAGE"; continue; }
+            # A PURGE does not always take at once: retry for up to 6 minutes.
             ok=0
             for _ in $(seq 1 36); do
-              curl -fsS -X PURGE "$camo" >/dev/null
+              curl -fsS -X PURGE "$camo" >/dev/null || true
               if curl -fsS "$camo" | grep -qF "$message"; then ok=1; break; fi
               sleep 10
             done
-            [ "$ok" = 1 ] || { echo "camo still serves an older $name badge: $camo"; exit 1; }
-            echo "camo serves the new $name badge"
+            if [ "$ok" = 1 ]; then
+              echo "camo serves the new $name badge"
+            else
+              echo "::warning::camo still serves an older $name badge: $camo"
+            fi
           done

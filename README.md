@@ -1,7 +1,7 @@
 # mm3d-decomp
 
-[![Code](https://img.shields.io/endpoint?url=https%3A%2F%2Fnojcc.github.io%2Fmm3d-decomp%2Fbadges%2Fcode.json)](https://nojcc.github.io/mm3d-decomp/)
-[![Functions](https://img.shields.io/endpoint?url=https%3A%2F%2Fnojcc.github.io%2Fmm3d-decomp%2Fbadges%2Ffunctions.json)](https://nojcc.github.io/mm3d-decomp/functions.html)
+[![Code](https://nojcc.github.io/mm3d-decomp/badges/code.svg)](https://nojcc.github.io/mm3d-decomp/)
+[![Functions](https://nojcc.github.io/mm3d-decomp/badges/functions.svg)](https://nojcc.github.io/mm3d-decomp/functions.html)
 [![CI](https://github.com/nojcc/mm3d-decomp/actions/workflows/pr.yml/badge.svg)](https://github.com/nojcc/mm3d-decomp/actions/workflows/pr.yml)
 
 **Project site: https://nojcc.github.io/mm3d-decomp/**

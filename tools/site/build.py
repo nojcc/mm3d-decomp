@@ -18,9 +18,8 @@ Writes:
   data/functions.json  the rows functions.html searches
   data/treemap.json    the treemap's leaves (source files, and functions in none yet) and their groups
   data/progress.json   the headline and the history, for anyone who wants the numbers
-  badges/code.json     shields.io endpoint badges (https://shields.io/badges/endpoint-badge):
-  badges/functions.json  the code decompiled, and functions matched out of all of them
-  badges/code.svg, badges/functions.svg  the same two badges, drawn here
+  badges/code.svg      the README's progress badges: the code decompiled, and functions matched
+  badges/functions.svg   out of all of them
   style.css, site.js, functions.js
   views/               the code views: the call graph and the remaining work, drawn (tools/site/views.py)
 
@@ -308,21 +307,11 @@ def treemap_data(report, rows, names, mangled, root):
 
 
 def badges(h):
-    """The README's two shields.io endpoint badges, as God Hand shows its own: the share of code
-    decompiled, and functions matched out of all of them."""
-
-    def badge(label, message):
-        return {
-            "schemaVersion": 1,
-            "label": label,
-            "message": message,
-            "color": "blue",
-            "cacheSeconds": 300,  # shields.io's minimum: a badge follows a push within about 5 minutes
-        }
-
+    """The README's two progress badges: the share of code decompiled, and functions matched out of
+    all of them."""
     return {
-        "badges/code.json": badge("Code", pct(h["matched_code_percent"])),
-        "badges/functions.json": badge(
+        "badges/code.svg": badge_svg("Code", pct(h["matched_code_percent"])),
+        "badges/functions.svg": badge_svg(
             "Functions", "%s / %s" % (num(h["matched_functions"]), num(h["total_functions"]))
         ),
     }
@@ -737,9 +726,8 @@ def build(out, root=ROOT, repo=None):
     )
     write("data/treemap.json", json.dumps(tree, separators=(",", ":")))
     write("data/progress.json", json.dumps(dict(h, percent=pct(h["matched_code_percent"]), history=points), indent=1))
-    for name, b in badges(h).items():
-        write(name, json.dumps(b, indent=1))
-        write(name.replace(".json", ".svg"), badge_svg(b["label"], b["message"]))
+    for name, svg in badges(h).items():
+        write(name, svg)
     write(".nojekyll", "")
     views.write(out, root, committed, repo, head_commit(root))
     return h, funcs

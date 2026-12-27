@@ -352,6 +352,6 @@ committed one. [`CONTRIBUTING.md`](../CONTRIBUTING.md#checks) lists them.
   to `main` directly, after the pre-push hook; CI then runs on the push, and the README's CI badge
   shows its result.
 - On a push to `main`, `progress.yml` uploads the report for decomp.fun, and `pages.yml`
-  publishes the site and the badges from it. Its last job waits until shields.io renders the
-  badges' new text, then purges GitHub's proxied copies of the images, which can otherwise stay
-  stale for an hour or more after they expire.
+  publishes the site and the badges from it. Its last job purges GitHub's proxied
+  copies of the two badge images, which can otherwise stay stale for an hour or more after they
+  expire. A copy that is still old after that is a warning, not a failure.
