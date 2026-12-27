@@ -47,7 +47,7 @@ typedef struct EnHoll {
     /* 0x200 */ void* model;
 } EnHoll;
 
-extern EnHollActionFunc sEnHollActionFuncs[]; // 0x678FF4
+extern EnHollActionFunc sEnHollActionFuncs[]; // 0x678FF4, mm's sActionFuncs
 
 void EnHoll_RoomTransitionIdle(EnHoll* self, PlayState* play);  // 0x384EE8
 void EnHoll_VerticalBgCoverIdle(EnHoll* self, PlayState* play); // 0x415B0C

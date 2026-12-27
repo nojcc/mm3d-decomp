@@ -12,8 +12,6 @@
 
 extern "C" {
 
-extern u8 sWaitingCutsceneList[16];
-
 void CutsceneManager_StoreCamera(Camera* camera) {
     if (camera != NULL) {
         memcpy(&sCutsceneMgr.play->subCameras[2], camera, sizeof(Camera));

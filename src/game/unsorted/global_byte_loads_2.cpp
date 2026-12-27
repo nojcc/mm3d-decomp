@@ -6,8 +6,6 @@
 
 extern "C" {
 
-void FUN_005d5eac(char* self); // 0x5D5EAC
-
 void FUN_005d5ea8(char* self) {
     FUN_005d5eac(self);
 }

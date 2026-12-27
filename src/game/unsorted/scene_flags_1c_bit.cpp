@@ -5,8 +5,6 @@
 
 extern "C" {
 
-s16 Play_GetOriginalSceneId(s16 sceneId); // 0x1908F8
-
 bool FUN_004e478c(PlayState* play, s32 index) {
     return (gCommonData.save.permanentSceneFlags[Play_GetOriginalSceneId(play->sceneNum)].unk_1C &
             gBitFlags[4 - index]) != 0;

@@ -5,8 +5,6 @@
 
 extern "C" {
 
-void FUN_001736ac(PlayState* play); // 0x1736AC
-
 void FUN_004da8f4(void* self, PlayState* play) {
     if (play->unk_883E) {
         play->unk_883E = 0;

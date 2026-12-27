@@ -21,6 +21,7 @@ typedef struct EnMm2 {
 
 void EnMm2_WaitForRead(EnMm2* self, PlayState* play); // 0x588F40
 void FUN_00324e48(Actor* thisx, PlayState* play);     // 0x324E48, mm's EnMm2_Destroy
+void EnMm2_Reading(EnMm2* self, PlayState* play);     // 0x584CEC
 
 #ifdef __cplusplus
 }

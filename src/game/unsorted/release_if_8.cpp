@@ -7,8 +7,6 @@ typedef struct Unk1218F0 {
     /* 0x8 */ void* unk_8;
 } Unk1218F0;
 
-extern "C" void FUN_0013c774(void* self);
-
 extern "C" void FUN_001218f0(Unk1218F0* self) {
     if (self->unk_8 != NULL) {
         FUN_0013c774(self);

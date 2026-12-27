@@ -50,8 +50,6 @@ static void func_80A32CDC(EnPr* self) {
     self->actionFunc = func_80A32D28;
 }
 
-extern f32 D_80A338C0[]; // 0x681690
-
 void func_80A32B20(EnPr* self, PlayState* play) {
     Player* player = GET_PLAYER(play);
 

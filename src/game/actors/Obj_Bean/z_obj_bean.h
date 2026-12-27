@@ -74,6 +74,8 @@ void func_809388A8(ObjBean* self, PlayState* play); // 0x2AE1C0
 void func_80938A5C(ObjBean* self, PlayState* play); // 0x41855C
 void func_80938298(ObjBean* self, PlayState* play); // 0x418628
 void func_80938C1C(Actor* thisx, PlayState* play);  // 0x4BE074
+void func_80937C30(ObjBean* self);                  // 0x3465E4
+void func_809385A8(ObjBean* self, PlayState* play); // 0x314EE4
 
 #ifdef __cplusplus
 }

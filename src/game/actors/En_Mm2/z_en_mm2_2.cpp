@@ -6,8 +6,6 @@
 
 extern "C" {
 
-void EnMm2_Reading(EnMm2* self, PlayState* play); // 0x584CEC
-
 #ifdef NON_MATCHING
 // Same size, 2 off. The 60.0f compare stays in r2; the game uses r1.
 void EnMm2_WaitForRead(EnMm2* self, PlayState* play) {

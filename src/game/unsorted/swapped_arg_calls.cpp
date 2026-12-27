@@ -10,9 +10,6 @@ void FUN_00151f44(void* address, void* self);
 void FUN_00162100(void* address, void* self);
 void FUN_001d9860(void* address, void* self);
 
-extern char D_007B2E14;
-extern char D_007C2D58;
-
 void FUN_0013c774(void* self) {
     FUN_00162100(&D_007B2E14, self);
 }

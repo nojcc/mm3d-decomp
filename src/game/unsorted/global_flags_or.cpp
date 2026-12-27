@@ -6,8 +6,6 @@
 
 extern "C" {
 
-extern u32 D_006A0160;
-
 void FUN_001df7b4(void) {
     D_006A0158.unk_0 |= D_006A0160;
 }

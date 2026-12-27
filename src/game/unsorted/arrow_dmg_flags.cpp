@@ -4,8 +4,6 @@
 
 extern "C" {
 
-extern u32 sArrowDmgFlags[9]; // 0x006576E0
-
 u32 FUN_00472df8(u32 index) {
     if (index >= 9) {
         return 0;

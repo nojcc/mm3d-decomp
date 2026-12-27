@@ -11,10 +11,6 @@
 
 extern "C" {
 
-// Not in the header: z_en_hint_skb.cpp has static copies of these, which its functions inline.
-void func_80C1FE30(EnHintSkb* self); // 0x45A218
-void func_80C1FF30(EnHintSkb* self); // 0x49DD5C
-
 static void func_80C2003C(EnHintSkb* self) {
     FUN_0046bf8c(&self->skelAnime, STALCHILD_ANIM_ATTACK, -0.4f, self->skelAnime.unk_3C.curFrame - 1.0f, 0.0f,
                  ANIMMODE_ONCE_INTERP, 0.0f);

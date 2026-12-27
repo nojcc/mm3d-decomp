@@ -7,8 +7,6 @@
 
 extern "C" {
 
-void func_80BBB574(EnZos* self, PlayState* play); // 0x2AAC08
-
 void func_80BBBCBC(EnZos* self, PlayState* play) {
     if (Actor_TalkOfferAccepted(&self->actor, &play->state)) {
         self->actor.flags &= ~ACTOR_FLAG_TALK_OFFER_AUTO_ACCEPTED;

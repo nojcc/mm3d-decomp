@@ -12,10 +12,6 @@ extern "C" {
 #define DUST_DRAWFLAG_RAND_COLOR_OFFSET (1 << 2)
 #define DUST_UPDATE_NORMAL 0
 
-void EffectSsDust_Spawn(PlayState* play, u16 drawFlags, Vec3f* pos, Vec3f* velocity, Vec3f* accel,
-                        Color_RGBA8* primColor, Color_RGBA8* envColor, s16 scale, s16 scaleStep, s16 life,
-                        u8 updateMode);
-
 Color_RGBA8 sDustBrownPrim = { 170, 130, 90, 255 };
 Color_RGBA8 sDustBrownEnv = { 100, 60, 20, 255 };
 

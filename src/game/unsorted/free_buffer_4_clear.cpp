@@ -10,8 +10,6 @@ typedef struct Unk126CC0 {
 
 extern "C" {
 
-void FUN_001dace8(void* heap, void* ptr); // 0x1DACE8
-
 Unk126CC0* FUN_00126cc0(Unk126CC0* self) {
     if (self->unk_4 != NULL) {
         FUN_001dace8(DAT_0072f7f0, self->unk_4);

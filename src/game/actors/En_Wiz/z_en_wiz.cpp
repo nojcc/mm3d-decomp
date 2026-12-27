@@ -8,9 +8,6 @@
 
 extern "C" {
 
-// Not in the header: z_en_wiz_2.cpp has a static copy, which EnWiz_StartIntroCutscene inlines.
-void EnWiz_SetupAppear(EnWiz* self, PlayState* play); // 0x33E12C
-
 void EnWiz_Disappear(EnWiz* self, PlayState* play) {
     s32 i;
 

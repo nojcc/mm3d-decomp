@@ -32,7 +32,6 @@ void ObjDemo_Init(Actor* thisx, PlayState* play);          // 0x3B2A94
 void ObjDemo_Update(Actor* thisx, PlayState* play);        // 0x408CD0
 void func_80983678(struct ObjDemo* self, PlayState* play); // 0x56D024
 void func_80983704(struct ObjDemo* self, PlayState* play); // 0x3E6890
-s32 FUN_0018eab8(s32 seqPlayerIndex); // 0x18EAB8: mm's AudioSeq_GetActiveSeqId (unsorted/seq_player_mgr_wrappers.cpp)
 
 #ifdef __cplusplus
 }

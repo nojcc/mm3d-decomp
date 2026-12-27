@@ -8,21 +8,16 @@
 
 extern "C" {
 
-void FUN_001082e4(void); // 0x1082E4
-
 void FUN_0015208c(void) {
     FUN_001082e4();
     srvInit();
 }
 
 extern char D_007C9204;
-void FUN_0011bea4(void* self, u32 a, u32 b); // 0x11BEA4
 
 void FUN_001082bc(void) {
     FUN_0011bea4(&D_007C9204, 0xE000000, 0x2000000);
 }
-
-void FUN_0011bea4(void* self, u32 a, u32 b); // 0x11BEA4
 
 void FUN_001082d0(void) {
     FUN_0011bea4(&D_007C16E0, 0x10000000, 0x4000000);

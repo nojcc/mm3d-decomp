@@ -8,8 +8,6 @@
 
 extern "C" {
 
-void ObjHgdoor_StopCs(ObjHgdoor* self, PlayState* play);
-
 static s16 sOpenFlag = 0;
 
 static void ObjHgdoor_SetupStopCs(ObjHgdoor* self) {

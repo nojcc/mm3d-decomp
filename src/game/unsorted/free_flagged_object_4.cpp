@@ -10,8 +10,6 @@ typedef struct Unk155534 {
 
 extern "C" {
 
-void FUN_001515dc(void* obj); // 0x1515DC
-
 void FUN_00155534(Unk155534* self) {
     if (self->unk_4 & ~1) {
         if (self->unk_4 & 1) {

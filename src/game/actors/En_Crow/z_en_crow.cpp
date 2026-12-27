@@ -10,7 +10,7 @@
 
 extern "C" {
 
-static void EnCrow_SetupFlyIdle(EnCrow* self) {
+static void EnCrow_SetupFlyIdleInline(EnCrow* self) {
     self->timer = 150;
     FUN_004f7144(&self->skelAnime, 1.0f);
     self->collider.base.acFlags |= AC_ON;
@@ -35,7 +35,7 @@ void EnCrow_Respawn(EnCrow* self, PlayState* play) {
             self->actor.flags |= ACTOR_FLAG_ATTENTION_ENABLED;
             self->actor.flags &= ~ACTOR_FLAG_UPDATE_CULLING_DISABLED;
             self->actor.colChkInfo.health = 1;
-            EnCrow_SetupFlyIdle(self);
+            EnCrow_SetupFlyIdleInline(self);
         }
         CopyF32(&self->actor.scale.y, &self->actor.scale.x);
         CopyF32(&self->actor.scale.z, &self->actor.scale.x);

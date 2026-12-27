@@ -7,8 +7,6 @@
 
 extern "C" {
 
-void EnTest7_WarpCsWarp(EnTest7* self, PlayState* play); // 0x313DC0
-
 void FUN_00287594(EnTest7* self, PlayState* play) {
     if (self->timer >= 203) {
         self->actionFunc = EnTest7_WarpCsWarp;

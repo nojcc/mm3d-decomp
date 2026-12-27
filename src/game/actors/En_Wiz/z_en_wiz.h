@@ -93,6 +93,7 @@ void EnWiz_SelectPlatform(EnWiz* self, PlayState* play);                // 0x289
 void EnWiz_Dead(EnWiz* self, PlayState* play);                          // 0x54E614
 void EnWiz_Appear(EnWiz* self, PlayState* play);                        // 0x25326C
 void EnWiz_StartIntroCutscene(EnWiz* self, PlayState* play);            // 0x46D14C
+void EnWiz_SetupAppear(EnWiz* self, PlayState* play);                   // 0x33E12C
 
 #ifdef __cplusplus
 }

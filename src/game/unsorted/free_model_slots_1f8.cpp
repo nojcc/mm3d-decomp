@@ -4,8 +4,6 @@
 
 extern "C" {
 
-void FUN_004d196c(void* owner, ...); // 0x4D196C
-
 void FUN_0044e174(u8* self) {
     FUN_004d196c(self, self + 0x1F8, NULL);
     FUN_004d196c(self, self + 0x1FC, NULL);

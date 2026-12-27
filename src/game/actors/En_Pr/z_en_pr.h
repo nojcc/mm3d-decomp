@@ -52,6 +52,7 @@ void func_80A32740(EnPr* self, PlayState* play); // 0x5616F4
 void func_80A32F48(EnPr* self, PlayState* play); // 0x5510DC
 void func_80A32EA4(EnPr* self, PlayState* play); // 0x27A748
 void func_80A32D28(EnPr* self, PlayState* play); // 0x2FC008
+extern f32 D_80A338C0[];                         // 0x681690
 
 #define ENPR_ANIM_0 0
 #define ENPR_ANIM_3 3

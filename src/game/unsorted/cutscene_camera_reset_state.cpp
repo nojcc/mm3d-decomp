@@ -5,8 +5,6 @@
 
 extern "C" {
 
-extern CutsceneCamera* sCurCsCamera;
-
 void FUN_001ae1a0(void) {
     if (sCurCsCamera->state != 999 && sCurCsCamera->state != 3) {
         sCurCsCamera->state = 0;

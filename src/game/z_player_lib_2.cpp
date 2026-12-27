@@ -23,8 +23,6 @@ s32 Player_IsHoldingTwoHandedWeapon(Player* player) {
     return false;
 }
 
-extern PlayerModelIndices gPlayerModelTypes[];
-
 void Player_SetModelGroup(Player* player, s32 modelGroup) {
     player->modelGroup = modelGroup;
 

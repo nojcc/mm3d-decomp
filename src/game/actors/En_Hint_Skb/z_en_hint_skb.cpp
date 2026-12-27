@@ -31,13 +31,13 @@ static void func_80C1FE0C(EnHintSkb* self) {
     self->actionFunc = func_80C1FE20;
 }
 
-static void func_80C1FE30(EnHintSkb* self) {
+static void func_80C1FE30Inline(EnHintSkb* self) {
     Actor_ChangeAnimationByInfo(&self->skelAnime, sEnHintSkbAnimationInfo, STALCHILD_HINT_ANIM_WALK);
     self->actor.speed = 1.6f;
     self->actionFunc = func_80C1FE80;
 }
 
-static void func_80C1FF30(EnHintSkb* self) {
+static void func_80C1FF30Inline(EnHintSkb* self) {
     self->collider.base.atFlags &= ~AT_BOUNCED;
     self->actor.speed = 0.0f;
     if (self->actionFunc != FUN_0049ddd0) {
@@ -102,9 +102,9 @@ void func_80C2016C(EnHintSkb* self, PlayState* play) {
         } else if (self->skelAnime.unk_3C.animation == STALCHILD_ANIM_SIT_LAUGH) {
             func_80C1FE0C(self);
         } else if (func_80C21414(self)) {
-            func_80C1FF30(self);
+            func_80C1FF30Inline(self);
         } else {
-            func_80C1FE30(self);
+            func_80C1FE30Inline(self);
         }
     }
 }
@@ -156,7 +156,7 @@ void func_80C2077C(EnHintSkb* self, PlayState* play) {
         if (self->skelAnime.unk_3C.animation == STALCHILD_ANIM_SIT_LAUGH) {
             func_80C1FE0C(self);
         } else {
-            func_80C1FE30(self);
+            func_80C1FE30Inline(self);
         }
         return;
     }

@@ -61,6 +61,7 @@ void BgDblueElevator_Init(Actor* thisx, PlayState* play);                    // 
 void BgDblueElevator_WaitActivation(BgDblueElevator* self, PlayState* play); // 0x58DE90
 void BgDblueElevator_Move(BgDblueElevator* self, PlayState* play);           // 0x590204
 void BgDblueElevator_Pause(BgDblueElevator* self, PlayState* play);          // 0x583838
+void BgDblueElevator_SetupMove(BgDblueElevator* self);                       // 0x313DA4
 
 #ifdef __cplusplus
 }

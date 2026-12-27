@@ -67,7 +67,6 @@ typedef struct EnBigpo {
 void EnBigpo_RevealedFire(Actor* thisx, PlayState* play);         // 0x500F4C
 void EnBigpo_RevealedFireGrowing(EnBigpo* self, PlayState* play); // 0x4AEF04
 
-void EnBigpo_AdjustPoAlpha(EnBigpo* self, s32 alphaDiff);          // 0x2AF040
 void EnBigpo_SetupIdleFlying(EnBigpo* self);                       // 0x2C2EF8
 void EnBigpo_IdleFlying(EnBigpo* self, PlayState* play);           // 0x53B8C8
 void EnBigpo_SpinningUp(EnBigpo* self, PlayState* play);           // 0x3BAC3C

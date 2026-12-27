@@ -14,8 +14,6 @@ typedef struct Unk30C4C0 {
 
 extern "C" {
 
-void FUN_005726d8(void); // 0x5726D8, not read yet
-
 void FUN_0030c4c0(Unk30C4C0* self) {
     self->unk_230 = 0;
     self->unk_11A = 0x5A54;

@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
-"""duplicate_types.py: one definition per type, one type per global, and fields instead of byte offsets.
+"""duplicate_types.py: one definition per type, one declaration per function and global, and fields instead of byte offsets.
 
     python3 tools/checks/duplicate_types.py                  check src/ and include/ against the allowlist
     python3 tools/checks/duplicate_types.py --base origin/main   also: the allowlist did not grow since that commit
     python3 tools/checks/duplicate_types.py --write          drop from the allowlist what is fixed
     python3 tools/checks/duplicate_types.py --list           print every case with its file and line
 
-It reads the source as text and counts three things:
+It reads the source as text and counts four things:
 
   type     a struct, class, union or enum name with more than one definition (value: how many)
-  global   a global declared with more than one type (value: how many types)
+  global   a global declared in more than one file, or with more than one type (value: how many files or types)
+  function a function declared in more than one file; its definition does not count (value: how many files)
   offset   a fixed byte offset from a pointer, instead of a field: a cast through char* or u8* plus a
            constant, or a pointer plus a constant cast to another pointer type (key: the file, value: how many)
 
@@ -61,6 +62,9 @@ CAST_OFFSET = re.compile(
 )
 DEFINITION = re.compile(r"\b(?:struct|class|union|enum)\s+([A-Za-z_]\w*)\s*(?::(?!:)[^;{()]*)?\{")
 TYPEDEF = re.compile(r"\btypedef\s+(?:struct|union|enum)\s*([A-Za-z_]\w*)?\s*\{")
+# A prototype without its semicolon: what comes before the name, the name and the parameters.
+PROTOTYPE = re.compile(r"([^()=]*[\s*&])([A-Za-z_]\w*)\s*\((.*)\)\s*", re.S)
+NOT_A_TYPE = {"return", "typedef", "static", "using", "else", "goto", "delete", "new", "friend"}
 EXTERN = re.compile(r"\bextern\s+(?!\")([^;{}()=]*?[\s*&])([A-Za-z_]\w*)\s*((?:\[[^\]]*\]\s*)*);")
 
 
@@ -95,6 +99,42 @@ def definitions(text):
     return found
 
 
+def top_level(text):
+    """The text with preprocessor lines and what is in braces blanked, except the braces of extern "C"."""
+    text = re.sub(r"^[ \t]*#(?:[^\n]*\\\n)*[^\n]*", lambda m: re.sub(r"[^\n]", " ", m.group()), text, flags=re.M)
+    out = []
+    linkage = []
+    for part in re.split(r"([{}])", text):
+        inside = not all(linkage)
+        if part == "{":
+            linkage.append(not inside and bool(re.search(r"\bextern\s*$", out[-1])))
+        elif part == "}":
+            if linkage:
+                linkage.pop()
+        elif inside:
+            part = re.sub(r"[^\n]", " ", part)
+        out.append(part)
+    return "".join(out)
+
+
+def prototypes(text):
+    """(name, offset) of each function the text declares without defining it."""
+    found = []
+    end = 0
+    for part in re.split(r"([;{}])", top_level(text)):
+        start = end + len(part) - len(part.lstrip())
+        end += len(part)
+        proto = PROTOTYPE.fullmatch(part.strip())
+        if not proto or text[end : end + 1] != ";":
+            continue
+        words = re.findall(r"\w+", proto.group(1))
+        # void (*D_1[])(int); is a global that holds functions
+        if NOT_A_TYPE & set(words) or "::" in proto.group(1) or proto.group(3).startswith("*"):
+            continue
+        found.append((proto.group(2), start + proto.start(2)))
+    return found
+
+
 def type_of(words, dims):
     """A declared type in one spelling: no struct keyword, one name per fixed-width type, no first array size."""
     names = [SAME.get(w, w) for w in re.findall(r"\w+|[*&]", words) if w not in KEYWORDS and w != "const"]
@@ -111,8 +151,8 @@ def offsets(text):
 
 
 def scan(paths, root=ROOT):
-    """{kind: {name: [(path, line, detail)]}} for every definition, extern and offset in the files."""
-    out = {k: collections.defaultdict(list) for k in ("type", "global", "offset")}
+    """{kind: {name: [(path, line, detail)]}} for every definition, declaration and offset in the files."""
+    out = {k: collections.defaultdict(list) for k in ("type", "global", "function", "offset")}
     for path in sorted(paths):
         with open(os.path.join(root, path), errors="replace") as f:
             text = blank(f.read())
@@ -124,6 +164,8 @@ def scan(paths, root=ROOT):
             out["type"][name].append((path, line(i), ""))
         for m in EXTERN.finditer(text):
             out["global"][m.group(2)].append((path, line(m.start()), type_of(m.group(1), m.group(3))))
+        for name, i in prototypes(text):
+            out["function"][name].append((path, line(i), ""))
         for i in offsets(text):
             out["offset"][path].append((path, line(i), ""))
     return out
@@ -133,9 +175,13 @@ def cases(found):
     """{(kind, name): count}: what the allowlist has to cover."""
     counts = {("type", n): len(v) for n, v in found["type"].items() if len(v) > 1}
     for name, v in found["global"].items():
-        types = {t for _, _, t in v}
-        if len(types) > 1:
-            counts["global", name] = len(types)
+        n = max(len({p for p, _, _ in v}), len({t for _, _, t in v}))
+        if n > 1:
+            counts["global", name] = n
+    for name, v in found["function"].items():
+        files = {p for p, _, _ in v}
+        if len(files) > 1:
+            counts["function", name] = len(files)
     counts.update({("offset", n): len(v) for n, v in found["offset"].items()})
     return counts
 
@@ -146,7 +192,7 @@ def read(text):
 
 
 def write(path, allowed):
-    order = {"type": 0, "global": 1, "offset": 2}
+    order = {"type": 0, "global": 1, "function": 2, "offset": 3}
     with open(path, "w", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(FIELDS)
@@ -177,6 +223,8 @@ def describe(key, found):
         return "%s: fixed byte offsets at lines %s" % (name, ", ".join(str(ln) for _, ln, _ in where))
     if kind == "type":
         return "%s is defined %d times: %s" % (name, len(where), ", ".join("%s:%d" % w[:2] for w in where))
+    if kind == "function" or len({t for _, _, t in where}) == 1:
+        return "%s is declared in %d places: %s" % (name, len(where), ", ".join("%s:%d" % w[:2] for w in where))
     seen = {}
     for path, ln, t in where:
         seen.setdefault(t, "%s:%d" % (path, ln))
@@ -220,16 +268,18 @@ def main():
     if problems:
         print("\n".join(problems))
         print(
-            "Define a type once, in the header that owns it; declare a global once, with one type; name the field "
-            "instead of its offset (docs/STYLE.md)."
+            "Define a type once, in the header that owns it; declare a function or global once, in a header; name the "
+            "field instead of its offset (docs/STYLE.md)."
         )
         return 1
     kinds = collections.Counter(k for k, _ in allowed)
     print(
-        "duplicate_types: nothing new; the allowlist has %d type name(s), %d global(s) and %d byte offset(s) in %d file(s)"
+        "duplicate_types: nothing new; the allowlist has %d type name(s), %d global(s), %d function(s) and "
+        "%d byte offset(s) in %d file(s)"
         % (
             kinds["type"],
             kinds["global"],
+            kinds["function"],
             sum(n for (k, _), (n, _) in allowed.items() if k == "offset"),
             kinds["offset"],
         )

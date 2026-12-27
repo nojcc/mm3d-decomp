@@ -21,7 +21,7 @@
 
 extern "C" {
 
-static void func_80B5CE6C(EnOt* self, PlayState* play) {
+static void func_80B5CE6CInline(EnOt* self, PlayState* play) {
     self->unk_384 = 0;
     self->unk_32C |= 0x20;
     SubS_ChangeAnimationBySpeedInfo(&self->skelAnime, sEnOtAnimationSpeedInfo, SEAHORSE_ANIM_0, &self->animIndex);
@@ -33,7 +33,7 @@ void func_80B5CB0C(EnOt* self, PlayState* play) {
     Actor_SetScale(&self->actor, self->actor.scale.x);
     if (self->actor.scale.x == 1.3f * 0.01f) {
         self->unk_32C |= 0x800;
-        func_80B5CE6C(self, play);
+        func_80B5CE6CInline(self, play);
     }
 }
 

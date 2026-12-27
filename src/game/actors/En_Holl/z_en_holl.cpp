@@ -11,8 +11,6 @@ extern "C" {
 void Room_FinishRoomChange(PlayState* play, void* roomCtx);                // 0x227B54
 s32 Room_RequestNewRoom(PlayState* play, s8* roomNum, s32 room, s32 arg3); // 0x1F5120
 
-extern EnHollActionFunc sEnHollActionFuncs[]; // 0x00678FF4, mm's sActionFuncs
-
 static void EnHoll_SetupAction(EnHoll* self) {
     self->type = EN_HOLL_GET_TYPE(&self->actor);
     self->actionFunc = sEnHollActionFuncs[self->type];

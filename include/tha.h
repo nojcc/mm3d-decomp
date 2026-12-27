@@ -13,6 +13,7 @@ typedef struct TwoHeadArena {
 
 extern "C" {
 void THA_Init(TwoHeadArena* tha, void* start, size_t size); // 0x1393A4
+void* THA_AllocTailAlign16(TwoHeadArena* tha, size_t size); // 0x14C324
 void FUN_001393b8(TwoHeadArena* tha);                       // 0x1393B8: clears its four words
 }
 

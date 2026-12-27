@@ -17,8 +17,6 @@ typedef struct Unk1D9984 {
 
 extern "C" {
 
-s32 FUN_001c12b0(void); // 0x1C12B0
-
 s32 FUN_001d9984(Unk1D9984* self) {
     if (FUN_001c12b0() == 0) {
         return -1;

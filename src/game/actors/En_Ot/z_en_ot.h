@@ -108,6 +108,7 @@ void func_80B5D750(EnOt* self, PlayState* play);                                
 void EnOt_PostLimbDraw(PlayState* play, s32 limbIndex, MtxF* mtx, Actor* thisx); // 0x48C28C
 s32 EnOt_ActorPathing_Move(PlayState* play, ActorPathing* actorPath);            // 0x3C1AE0
 s32 EnOt_ActorPathing_UpdateActorInfo(PlayState* play, ActorPathing* actorPath); // 0x3ECF64
+void func_80B5CE6C(EnOt* self, PlayState* play);                                 // 0x4150A0
 
 #ifdef __cplusplus
 }

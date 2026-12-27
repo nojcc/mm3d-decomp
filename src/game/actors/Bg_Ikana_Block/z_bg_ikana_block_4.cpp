@@ -13,7 +13,6 @@ extern "C" {
 #ifdef NON_MATCHING
 // 30 words off, one short. The game copies this into r6 (mov r6, r4) and addresses the block through r6; armcc keeps
 // r4. The floor test also loads unk_220 and world.pos.y in the other order, as in func_80B7F290.
-u16 SurfaceType_GetSfxOffset(CollisionContext* colCtx, CollisionPoly* poly, s32 bgId); // 0x2095E8
 
 static s32 func_80B7EDC4(BgIkanaBlock* self, PlayState* play) {
     Vec3f pos;

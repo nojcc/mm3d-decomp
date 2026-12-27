@@ -24,6 +24,7 @@ typedef struct EnDnp {
 } EnDnp;
 
 void func_80B3D558(EnDnp* self, PlayState* play); // 0x52C2E0
+void func_80B3D2D4(EnDnp* self, PlayState* play); // 0x52C3AC
 
 #ifdef __cplusplus
 }

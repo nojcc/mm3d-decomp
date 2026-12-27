@@ -7,8 +7,6 @@
 
 extern "C" {
 
-void FUN_001dace8(void* heap, void* ptr);
-
 void GameAlloc_Cleanup(GameAlloc* self) {
     GameAllocEntry* next = self->base.next;
 

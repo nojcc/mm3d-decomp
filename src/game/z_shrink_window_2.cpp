@@ -6,8 +6,6 @@
 
 extern "C" {
 
-void FUN_0014efd0(void); // 0x14EFD0
-
 void FUN_0014efcc(struct GameState* thisx) {
     FUN_0014efd0();
 }

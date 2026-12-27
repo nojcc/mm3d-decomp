@@ -7,8 +7,6 @@
 
 extern "C" {
 
-void Actor_ContinueText(PlayState* play, Actor* actor, u16 textId); // 0x2A3204, defined in code_800E8EA0.cpp
-
 static void func_808F4108(EnIn* self, PlayState* play, u16 textId) {
     Actor_ChangeFocus(&self->actor, play, &self->unk4A4->actor);
     self->actor.textId = 0;

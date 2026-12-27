@@ -7,12 +7,9 @@
 __svc(0x19) s32 UnkY2rOpen_ClearEvent(u32 handle);
 
 extern "C" {
-extern char D_006A4080;         // the service's session
 extern const char D_0061FC8C[]; // "y2r:u"
 
 void y2rInit(u32* handle, const char* name);
-void FUN_001637f4(bool enable);
-void Y2RU_GetTransferEndEvent_ToEvent(u32* handle);
 
 void FUN_001512fc(void) {
     y2rInit((u32*)&D_006A4080, D_0061FC8C);

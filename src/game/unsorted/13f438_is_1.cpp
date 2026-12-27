@@ -4,8 +4,6 @@
 
 extern "C" {
 
-uint32_t FUN_0013f438(void); // 0x13F438
-
 bool FUN_0012f8f4(void) {
     return FUN_0013f438() == 1;
 }

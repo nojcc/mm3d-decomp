@@ -8,9 +8,6 @@
 
 extern "C" {
 
-void EnMinislime_AddIceShardEffect(EnMinislime* self);
-void EnMinislime_SetupGrowAndShrink(EnMinislime* self);
-
 void EnMinislime_BreakFromBigslime(EnMinislime* self, PlayState* play) {
     self->actor.shape.rot.x += self->actor.world.rot.x;
     if (self->actor.velocity.y < 0.0f) {

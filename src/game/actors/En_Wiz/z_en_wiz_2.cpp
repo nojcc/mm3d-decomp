@@ -53,7 +53,7 @@ void EnWiz_Attack(EnWiz* self, PlayState* play) {
 #ifdef NON_MATCHING
 // 5 words off: the game loads the player (through the 0x20DC literal) right after the flags store, before
 // EnWiz_SelectPlatform's arguments; armcc loads it with r2 earlier, next to the subCamId offset.
-static void EnWiz_SetupAppear(EnWiz* self, PlayState* play) {
+static void EnWiz_SetupAppearInline(EnWiz* self, PlayState* play) {
     Player* player = GET_PLAYER(play);
     s32 i;
     s16 angle;
@@ -92,7 +92,7 @@ void EnWiz_StartIntroCutscene(EnWiz* self, PlayState* play) {
         CutsceneManager_StartWithPlayerCsAndSetFlag(self->actor.csId, &self->actor);
         self->subCamId = CutsceneManager_GetCurrentSubCamId(self->actor.csId);
         self->actor.flags |= ACTOR_FLAG_FREEZE_EXCEPTION;
-        EnWiz_SetupAppear(self, play);
+        EnWiz_SetupAppearInline(self, play);
     } else {
         CutsceneManager_Queue(self->actor.csId, 1);
     }

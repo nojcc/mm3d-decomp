@@ -10,9 +10,6 @@ typedef struct Unk3C8480 {
 
 extern "C" {
 
-extern char D_0072F7F0[];
-void FUN_001dace8(void* heap, void* ptr);
-
 void FUN_003c8480(Unk3C8480* self) {
     if (self->unk_270 != NULL) {
         FUN_001b6574(FUN_001df8b8(), self->unk_270);

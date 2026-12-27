@@ -8,11 +8,7 @@ void FUN_00100394(void* data, void (*fn)(void), uint32_t count, uint32_t mode);
 void FUN_001007a8(void* data, void (*fn)(void), uint32_t count, uint32_t mode);
 
 void FUN_00593170(void);
-void FUN_005a08c8(void);
-void FUN_005eaec0(void);
 void FUN_00609628(void);
-void FUN_00609e2c(void);
-void FUN_00609e5c(void);
 
 extern char D_00774164;
 extern char D_0077500C;

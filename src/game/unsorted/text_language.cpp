@@ -5,8 +5,6 @@
 
 extern "C" {
 
-u8 CFGU_GetSystemLanguage(void);
-
 s32 FUN_001356bc(void) {
     s32 language = CFGU_GetSystemLanguage();
 

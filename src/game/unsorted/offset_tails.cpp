@@ -5,8 +5,6 @@
 
 extern "C" {
 
-void FUN_005a9430(char* arg);
-
 void FUN_00124dc0(Unk124DF0* self) {
     FUN_0017a900(&self->unk_0C);
 }

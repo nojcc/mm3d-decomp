@@ -12,11 +12,9 @@ typedef struct Unk609E30 {
 
 extern "C" {
 
-void FUN_005ed1a4(void* p, u32 value); // 0x5ED1A4
-
 void FUN_00609e30(Unk609E30* self) {
     if (!(self->unk_184 & 1)) {
-        FUN_005ed1a4(self->unk_164, 0x30000);
+        FUN_005ed1a4((struct Unk5ED1A4*)self->unk_164, 0x30000);
         self->unk_184 = 1;
     }
 }

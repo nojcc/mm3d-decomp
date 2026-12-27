@@ -10,7 +10,6 @@ typedef struct Unk284FB0 {
 
 extern "C" {
 
-s32 FUN_0036cb04(PlayState* play);                // 0x36CB04
 void FUN_004ab100(Actor* thisx, PlayState* play); // 0x4AB100
 
 void FUN_00284fb0(Unk284FB0* self, PlayState* play) {

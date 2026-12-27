@@ -7,8 +7,6 @@
 
 extern "C" {
 
-void func_80A3A484(EnElfgrp* self, PlayState* play); // 0x373B8C
-
 void func_80A3A4AC(EnElfgrp* self, PlayState* play) {
     if (Cutscene_IsCueInChannel(play, CS_CMD_ACTOR_CUE_100)) {
         s32 cueId = play->csCtx.actorCues[Cutscene_GetCueChannel(play, CS_CMD_ACTOR_CUE_100)]->id;

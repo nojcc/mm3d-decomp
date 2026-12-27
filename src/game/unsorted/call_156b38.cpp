@@ -6,8 +6,6 @@ typedef struct Unk156B38 Unk156B38;
 
 extern "C" {
 
-void FUN_00156b38(Unk156B38* self, u32 arg1, u32 arg2, u32 arg3, u32 arg4); // 0x156B38
-
 void FUN_001413e0(Unk156B38* self, u32 arg1, u32 arg2, u32 arg3, u32 arg4) {
     FUN_00156b38(self, arg1, arg2, arg3, arg4);
 }

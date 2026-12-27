@@ -11,8 +11,6 @@ typedef struct Unk191824 {
 
 extern "C" {
 
-void FUN_001dace8(void* heap, void* ptr); // 0x1DACE8
-
 void FUN_00191824(Unk191824* self) {
     FUN_001dace8(DAT_0072f7f0, self->unk_4);
     FUN_001dace8(DAT_0072f7f0, self->unk_8);

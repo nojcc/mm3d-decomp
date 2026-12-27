@@ -7,8 +7,6 @@
 
 extern "C" {
 
-void func_809385A8(ObjBean* self, PlayState* play); // 0x314EE4
-
 #ifdef NON_MATCHING
 // Same size, 12 off. this stays in r5 and the 0x200 base in r4; the game keeps this in r4.
 static void func_80938588(ObjBean* self) {

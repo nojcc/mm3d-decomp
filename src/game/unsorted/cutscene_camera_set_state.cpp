@@ -6,8 +6,6 @@
 
 extern "C" {
 
-extern CutsceneCamera* sCurCsCamera;
-
 void FUN_001ad9f4(s16 state) {
     if (sCurCsCamera->state == 0) {
         sCurCsCamera->state = state;

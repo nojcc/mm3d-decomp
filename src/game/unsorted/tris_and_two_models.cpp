@@ -12,8 +12,6 @@ typedef struct Unk3B2DF8 {
 
 extern "C" {
 
-s32 Collider_DestroyTris(PlayState* play, ColliderTris* tris); // 0x34EF28
-
 void FUN_003b2df8(Unk3B2DF8* self, PlayState* play) {
     Collider_DestroyTris(play, &self->collider);
     func_0048E654(&self->models[0]);

@@ -5,8 +5,6 @@
 
 extern "C" {
 
-extern u32 D_006A0DEC[];
-
 u32 FUN_0016155c(void* arg0, s32 index) {
     return D_006A0DEC[(u8)index];
 }

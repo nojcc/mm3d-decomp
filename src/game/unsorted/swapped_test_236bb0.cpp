@@ -5,8 +5,6 @@
 
 extern "C" {
 
-s32 FUN_00236bb0(void* a, void* b); // 0x236BB0
-
 s32 FUN_00224718(void* a, void* b) {
     return FUN_00236bb0(b, a) != 0;
 }

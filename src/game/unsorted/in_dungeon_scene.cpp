@@ -4,8 +4,6 @@
 
 extern "C" {
 
-s32 Map_GetDungeonSceneIndex(PlayState* play); // 0x18EFE8
-
 bool FUN_003e4fe0(PlayState* play) {
     if (Map_GetDungeonSceneIndex(play) == -1) {
         return false;

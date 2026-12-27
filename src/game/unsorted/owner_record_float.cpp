@@ -5,8 +5,6 @@
  * unplaced (2 words off: the game saves r0 before r1). */
 #include "global.h"
 
-extern "C" s32 FUN_001c12b0(void);
-
 struct Unk17AF24Record {
     /* 0x00 */ u32 flags;
     /* 0x04 */ f32 unk_04;

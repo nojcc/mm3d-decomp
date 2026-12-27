@@ -63,7 +63,7 @@ void func_80A4EE48(EnMkk* self, PlayState* play) {
     }
 }
 
-static void func_80A4E2B8(EnMkk* self) {
+static void func_80A4E2B8Inline(EnMkk* self) {
     self->unk_14E = 45;
     self->unk_150 = self->actor.shape.rot.y;
     self->unk_14B &= ~1;
@@ -73,7 +73,7 @@ static void func_80A4E2B8(EnMkk* self) {
 void func_80A4E1F0(EnMkk* self, PlayState* play) {
     self->unk_14E--;
     if (self->unk_14E == 0) {
-        func_80A4E2B8(self);
+        func_80A4E2B8Inline(self);
     }
 }
 

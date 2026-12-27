@@ -4,8 +4,6 @@
 #include "global.h"
 #include "sound/track.h"
 
-extern const f32 D_006394D8;
-
 void Unk63B520Node::FUN_005da98c(const Unk5D60F8Info* info, s32 delay, s32 arg2) {
     this->delay = delay;
     for (s32 i = 0; i < 4; i++) {

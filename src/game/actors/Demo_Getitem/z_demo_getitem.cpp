@@ -42,10 +42,8 @@ void DemoGetitem_Init(Actor* thisx, PlayState* play) {
 
 #ifdef NON_MATCHING
 // 7 words off, same length. `self` and `play` are saved in the other order, so the frame multiply's operands are
-// swapped. The frame multiplier and the yaw step are both 0x29B, mm's 1000. The position step is FUN_003f1b20.
-// mm's Cutscene_ActorTranslate.
-void FUN_003f1b20(Actor* actor, PlayState* play, s32 cueChannel);
-
+// swapped. The frame multiplier and the yaw step are both 0x29B, mm's 1000. The position step is FUN_003f1b20,
+// where mm calls Cutscene_ActorTranslate.
 void DemoGetitem_PerformCutsceneActions(DemoGetitem* self, PlayState* play) {
     s16 bobPhase = play->gameplayFrames * 0x29B;
 

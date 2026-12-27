@@ -3,9 +3,7 @@
  * so the names are placeholders. Written from the game's code. */
 #include "sound/player.h"
 
-extern "C" {
-void FUN_00193dec(LinkList* list, Unk193F34* player); // 0x193DEC: takes the player out of the list
-}
+extern "C" {}
 
 Unk193F34::Unk193F34() : unk_9B(0), unk_F0(NULL) {
     link.next = NULL;

@@ -8,8 +8,6 @@
 
 extern "C" {
 
-void func_808BE4D4(EnDekunuts* self, PlayState* play);
-
 void func_808BE358(EnDekunuts* self, PlayState* play) {
     Math_StepToF(&self->actor.speed, 0.0f, 1.0f);
     if (FUN_004cfab0(&self->skelAnime)) {

@@ -50,6 +50,7 @@ void ObjLightSwitch_SetupAsleep(ObjLightswitch* self);                 // 0x3BDD
 void ObjLightSwitch_SetupFade(ObjLightswitch* self);                   // 0x3EA5DC
 void ObjLightSwitch_Asleep(ObjLightswitch* self, PlayState* play);     // 0x2AA6D8
 void ObjLightSwitch_Fade(ObjLightswitch* self, PlayState* play);       // 0x2CC2B8
+void ObjLightswitch_Idle(ObjLightswitch* self, PlayState* play);       // 0x2AB6F4
 
 #ifdef __cplusplus
 }

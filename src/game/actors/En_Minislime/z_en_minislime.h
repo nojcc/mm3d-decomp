@@ -51,9 +51,13 @@ typedef struct EnMinislime {
     /* 0x214 */ ColliderCylinder collider;
 } EnMinislime;
 
-void EnMinislime_GekkoThrow(EnMinislime* self, PlayState* play);  // 0x274670
-void EnMinislime_MoveToGekko(EnMinislime* self, PlayState* play); // 0x3BB2F4
-void EnMinislime_SetupFall(EnMinislime* self, PlayState* play);   // 0x2FAE28
+void EnMinislime_GekkoThrow(EnMinislime* self, PlayState* play);        // 0x274670
+void EnMinislime_MoveToGekko(EnMinislime* self, PlayState* play);       // 0x3BB2F4
+void EnMinislime_SetupFall(EnMinislime* self, PlayState* play);         // 0x2FAE28
+void EnMinislime_GrowAndShrink(EnMinislime* self, PlayState* play);     // 0x55D094
+void EnMinislime_SetupGrowAndShrink(EnMinislime* self);                 // 0x300BDC
+void EnMinislime_AddIceShardEffect(EnMinislime* self);                  // 0x4C3EDC
+void EnMinislime_BreakFromBigslime(EnMinislime* self, PlayState* play); // 0x3067B4
 
 #ifdef __cplusplus
 }

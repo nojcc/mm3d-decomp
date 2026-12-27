@@ -4,8 +4,6 @@
 
 extern "C" {
 
-void FUN_004d196c(void* owner, ...); // 0x4D196C
-
 void FUN_0041ae70(u8* self, PlayState* play) {
     Magic_Reset(play);
     FUN_004d196c(self, self + 0x218, NULL);

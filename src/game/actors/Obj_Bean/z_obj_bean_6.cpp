@@ -8,8 +8,6 @@
 
 extern "C" {
 
-void func_80937C30(ObjBean* self);
-
 static void func_80937B54(ObjBean* self) {
     Math_StepToS(&self->unk_1EE, self->unk_1F0, self->unk_1F2);
     Math_StepToS(&self->unk_1F4, self->unk_1F6, self->unk_1F8);

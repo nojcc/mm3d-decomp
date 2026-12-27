@@ -6,8 +6,6 @@
 
 extern "C" {
 
-extern u32 D_006A3A88;
-
 void FUN_001486cc(u32 amount) {
     D_006A3A88 += amount;
 }

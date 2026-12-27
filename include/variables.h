@@ -437,10 +437,20 @@ extern void* D_006A3F08;                       // 0x006A3F08 (FUN_005c6e80)
 extern s8 D_006A4048;                          // 0x006A4048: set once FUN_0010827c has run
 extern struct Unk136624* D_006A44E4;           // 0x006A44E4 (FUN_00136624)
 extern struct Unk6A39EC {
-    /* 0x0 */ void* unk_0;           // FUN_00105e90 sets it
-    /* 0x4 */ s32 unk_4;             // the command list being filled (Graph_RunBoundCmdlist)
-} D_006A39EC;                        // 0x006A39EC
-extern OsCriticalSection D_007B377C; // 0x007B377C: a ring's lock (FUN_0016b5ac)
+    /* 0x0 */ void* unk_0;                     // FUN_00105e90 sets it
+    /* 0x4 */ s32 unk_4;                       // the command list being filled (Graph_RunBoundCmdlist)
+} D_006A39EC;                                  // 0x006A39EC
+extern OsCriticalSection D_007B377C;           // 0x007B377C: a ring's lock (FUN_0016b5ac)
+extern u32 D_006A0160;                         // 0x006A0160
+extern char D_006A4080;                        // 0x006A4080: the color conversion service's session
+extern char D_007B2D30;                        // 0x007B2D30
+extern char D_007B2E14;                        // 0x007B2E14
+extern char D_007C2D58;                        // 0x007C2D58
+extern s32 D_0068E024[][PLAYER_ANIMTYPE_MAX];  // 0x0068E024
+extern PlayerModelIndices gPlayerModelTypes[]; // 0x00691C29
+extern u32 sArrowDmgFlags[9];                  // 0x006576E0
+extern CutsceneCamera* sCurCsCamera;           // 0x00656B88
+extern u8 sWaitingCutsceneList[16];            // 0x0079BBA8
 
 #ifdef __cplusplus
 }

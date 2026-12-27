@@ -229,6 +229,7 @@ struct Unk63B520Node {
 // What tells the owner of a channel that it is over.
 
 extern "C" {
+extern const f32 D_006394D8; // 0x006394D8: where a channel's envelope starts
 Unk63B520Node* FUN_005da620(s32 count, s32 priority, Unk63B520NodeCallback callback, void* arg); // 0x5DA620: a channel
 Unk63B520Node* FUN_005d8238(void* pool);                                                         // 0x5D8238
 void FUN_005dabec(Unk63B520Node* self, Unk63B520NodeCallback callback, void* arg);               // 0x5DABEC

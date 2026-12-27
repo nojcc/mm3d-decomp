@@ -9,8 +9,6 @@
 
 extern "C" {
 
-void func_80A4E2B8(EnMkk* self);
-
 void func_80A4E60C(EnMkk* self, PlayState* play) {
     if (self->collider.base.atFlags & AT_HIT) {
         self->collider.base.atFlags &= ~(AT_ON | AT_HIT);

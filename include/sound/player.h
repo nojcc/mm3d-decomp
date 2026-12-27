@@ -414,9 +414,10 @@ struct Unk194B14 : Unk193F34 {
 };
 
 extern "C" {
-void FUN_005d630c(void* loader); // 0x5D630C
-void FUN_005d6be0(void* loader); // 0x5D6BE0: unregisters it from the static FUN_0019405c returns
-void FUN_001b4e50(void* link);   // 0x1B4E50: undoes a link to an Unk17C7AC from the follower's side
+void FUN_00193dec(LinkList* list, Unk193F34* player); // 0x193DEC: takes the player out of the list
+void FUN_005d630c(void* loader);                      // 0x5D630C
+void FUN_005d6be0(void* loader);                      // 0x5D6BE0: unregisters it from the static FUN_0019405c returns
+void FUN_001b4e50(void* link); // 0x1B4E50: undoes a link to an Unk17C7AC from the follower's side
 }
 
 #endif

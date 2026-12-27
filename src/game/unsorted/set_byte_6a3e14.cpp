@@ -7,8 +7,6 @@
 
 extern "C" {
 
-void FUN_0012fe90(void); // 0x12FE90
-
 void FUN_0013f39c(s32 value) {
     D_006A3E14.unk_00 = 1;
     if (value != 0) {

@@ -6,8 +6,6 @@
 
 extern "C" {
 
-extern u8 sWaitingCutsceneList[16];
-
 void FUN_0015e8c8(void) {
     s32 i;
 

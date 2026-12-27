@@ -13,8 +13,6 @@ typedef struct Unk5A0F08 {
 
 extern "C" {
 
-void FUN_001dace8(void* heap, void* ptr); // 0x1DACE8
-
 void FUN_005a0f08(Unk5A0F08* self) {
     if (self->unk_5) {
         FUN_001dace8(DAT_0072f7f0, self->unk_18);

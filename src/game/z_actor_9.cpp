@@ -7,8 +7,6 @@
 
 extern "C" {
 
-void FUN_001dace8(void* heap, void* ptr); // 0x1DACE8
-
 void* Actor_FreeSharedMemoryEntry(PlayState* play, s16 id) {
     ActorSharedMemoryEntry* entry = play->actorCtx.actorSharedMemory;
     s32 i;

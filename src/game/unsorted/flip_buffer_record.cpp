@@ -13,9 +13,6 @@ typedef struct Unk1419EC {
 
 extern "C" {
 
-void FUN_00156ab0(Unk156AB0* self);            // 0x156AB0
-u8* FUN_0015aa4c(Unk156AB0* self, s32 offset); // 0x15AA4C
-
 void FUN_001419ec(Unk1419EC* self, Unk156AB0* buf) {
     u8* p;
 

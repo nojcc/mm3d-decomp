@@ -6,9 +6,6 @@
 #include "global.h"
 #include "grezzo/unk_encoding.h"
 
-extern "C" u32 FUN_0010048a(const u16* str); // 0x10048A (Thumb): a u16 string's length
-extern "C" UnkEncoding D_00656738;
-
 UnkEncodedString::UnkEncodedString() {
     encoding = NULL;
     data = NULL;

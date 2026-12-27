@@ -5,8 +5,6 @@
 
 extern "C" {
 
-s32 FUN_001303c0(void); // 0x1303C0
-
 s32 FUN_00124dc8(Unk124DF0* self) {
     FUN_0016209c(&self->unk_0C);
     return FUN_001303c0() ? 2 : 1;

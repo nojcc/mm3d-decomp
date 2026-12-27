@@ -7,8 +7,6 @@
 
 extern "C" {
 
-void LightContext_RemoveLight(PlayState* play, LightContext* lightCtx, LightNode* light);
-
 void OceffSpot_Destroy(Actor* thisx, PlayState* play2) {
     PlayState* play = play2;
     OceffSpot* self = (OceffSpot*)thisx;

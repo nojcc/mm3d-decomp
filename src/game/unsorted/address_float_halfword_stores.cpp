@@ -1,6 +1,9 @@
 /* armcc 5.04 b82 matched TU. */
 /* Stores a function address, a float argument, or a halfword. No assert string names the file. */
 #include "global.h"
+#include "game/actors/Obj_Mure/z_obj_mure.h"
+#include "game/actors/Obj_Switch/z_obj_switch.h"
+#include "game/actors/En_Fu_Kago/z_en_fu_kago.h"
 
 extern "C" {
 
@@ -9,10 +12,6 @@ void FUN_0046e618(void);
 void FUN_0047f6b8(void);
 void FUN_00481db4(void);
 void FUN_00491c80(void);
-void ObjMure_CulledState(void);
-void ObjSwitch_EyeSwitchClosing(void);
-void ObjSwitch_LargeFloorSwitchRiseUp(void);
-void func_80ACF9A8(void);
 
 void FUN_002ae8a4(char* self) {
     *(void**)(self + 592) = (void*)FUN_00528848;

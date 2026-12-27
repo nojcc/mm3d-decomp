@@ -18,7 +18,6 @@
 
 extern "C" {
 
-extern s32 D_0068E024[][PLAYER_ANIMTYPE_MAX];
 s32 FUN_0022db94(Player* self);
 s32 FUN_0022b1f8(PlayState* play, Player* self, f32* outSpeedTarget, s16* outYawTarget, f32 speedMode);
 

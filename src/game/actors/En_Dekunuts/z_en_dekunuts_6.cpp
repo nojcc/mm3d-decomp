@@ -8,8 +8,6 @@
 
 extern "C" {
 
-void func_808BDF60(EnDekunuts* self); // 0x37CADC
-
 void func_808BE22C(EnDekunuts* self, PlayState* play) {
     FUN_004cfab0(&self->skelAnime);
     if (FUN_004cfac0(&self->skelAnime, 0.0f, 2.0f / 3)) {

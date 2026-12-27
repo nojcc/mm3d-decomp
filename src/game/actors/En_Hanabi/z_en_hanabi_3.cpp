@@ -6,8 +6,6 @@
 
 extern "C" {
 
-void func_80B238D4(EnHanabi* self, PlayState* play); // 0x288AA0
-
 void FUN_0058b9f0(EnHanabi* self, PlayState* play) {
     if (self->actor.home.rot.x != 0) {
         self->actionFunc = func_80B238D4;

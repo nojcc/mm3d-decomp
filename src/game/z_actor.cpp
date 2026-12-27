@@ -548,8 +548,6 @@ static s32 func_800BC1B4(Actor* actor, Actor* projectile, f32 distance, f32 spee
     return false;
 }
 
-extern u32 sArrowDmgFlags[9]; // 0x006576E0
-
 static u32 Actor_GetArrowDmgFlags(s32 params) {
     if ((params < 0) || (params >= ARRAY_COUNT(sArrowDmgFlags))) {
         return 0;

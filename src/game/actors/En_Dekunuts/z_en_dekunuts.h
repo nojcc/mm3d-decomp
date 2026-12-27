@@ -70,6 +70,7 @@ void func_808BD870(EnDekunuts* self);                  // 0x46C61C
 void func_808BD428(EnDekunuts* self);                  // 0x3BC5D0
 void func_808BD49C(EnDekunuts* self, PlayState* play); // 0x2A682C
 void func_808BE6C4(EnDekunuts* self, PlayState* play); // 0x56F3B8
+void func_808BDF60(EnDekunuts* self);                  // 0x37CADC
 
 #ifdef __cplusplus
 }

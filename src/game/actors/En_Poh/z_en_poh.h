@@ -116,9 +116,8 @@ void func_80B2E180(EnPoh* self, PlayState* play);  // 0x37FEBC
 void func_80B2D6EC(EnPoh* self, PlayState* play);  // 0x2A82A0
 void func_80B2CF28(EnPoh* self, PlayState* play);  // 0x27177C
 void func_80B2CAA4(EnPoh* self, PlayState* play);  // 0x56BAF8
-// func_80B2DDF8 and func_80B2E3F8: one function each, which the game shares with En_Bigpo (named for it there).
-void EnBigpo_AdjustPoAlpha(struct EnPoh* self, s32 alphaDiff); // 0x2AF040, mm's func_80B2DDF8
-void FUN_00380010(EnPoh* self, PlayState* play);               // 0x380010, mm's func_80B2E3F8
+// The game shares this one with En_Bigpo, and func_80B2DDF8 too (EnBigpo_AdjustPoAlpha in functions.h).
+void FUN_00380010(EnPoh* self, PlayState* play); // 0x380010, mm's func_80B2E3F8
 
 #ifdef __cplusplus
 }

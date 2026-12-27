@@ -13,7 +13,6 @@
 extern "C" {
 
 void FUN_001e4adc(void* model, Color_RGBAf* color, s32 arg2, s32 arg3); // 0x1E4ADC
-void* FUN_005ec1c4(void* model);                                        // 0x5EC1C4
 
 void FUN_001e4d54(ModelMaterial* self, s32 index) {
     self->flags |= 1 << index;

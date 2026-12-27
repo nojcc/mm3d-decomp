@@ -54,8 +54,8 @@ void* FUN_005d56c8(H20* self) {
     return self->obj->v14();
 }
 
-void* FUN_005ec1c4(H160* self) {
-    return self->obj->v3();
+void* FUN_005ec1c4(void* model) {
+    return ((H160*)model)->obj->v3();
 }
 
 void* FUN_0060776c(H8* self) {

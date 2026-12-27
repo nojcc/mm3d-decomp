@@ -7,8 +7,6 @@
 
 extern "C" {
 
-void EnNwc_ToggleState(EnNwc* self); // 0x3DE0E4
-
 void EnNwc_Turn(EnNwc* self, PlayState* play) {
     if (DECR(self->stateTimer) == 0) {
         EnNwc_ToggleState(self);

@@ -10,7 +10,6 @@ extern "C" {
 extern char D_0061FBEC;
 extern char D_0061FC0C;
 extern char D_0063DD2C;
-extern UnkEncoding D_00656738;
 extern char D_006B082C;
 extern char D_0072B000;
 extern UiOwner D_0072F444;
@@ -18,7 +17,6 @@ extern char D_0072F7E0;
 extern char D_0072F8C4;
 extern char D_00796234;
 extern char D_007963B8;
-extern char D_007B2D30;
 extern char D_007B2D38;
 extern char D_007B2D40;
 extern char D_007B2D48;

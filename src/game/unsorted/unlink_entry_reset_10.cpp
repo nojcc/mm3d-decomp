@@ -20,8 +20,6 @@ typedef struct Unk14D774 {
 
 extern "C" {
 
-void FUN_001dace8(void* heap, void* ptr); // 0x1DACE8
-
 void FUN_0014d774(Unk14D774* self, u8* data) {
     if (data != NULL) {
         Unk14D774Node* node = (Unk14D774Node*)(data - 0x10);

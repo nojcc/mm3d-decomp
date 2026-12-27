@@ -26,8 +26,6 @@ typedef struct EnFall2 {
 
 void EnFall2_HandleCutscene(EnFall2* self, PlayState* play); // 0x522C18
 void EnFall2_Draw(Actor* thisx, PlayState* play);            // 0x3F9528
-// MM3D's: a second form of Cutscene_ActorTranslateAndYaw (0x296A54), not byte-identical to it.
-void FUN_003f1b20(Actor* actor, PlayState* play, s32 cueChannel); // 0x3F1B20
 
 #ifdef __cplusplus
 }

@@ -20,8 +20,6 @@ void func_80965BBC(EnMm* self) {
     }
 }
 
-s32 FUN_0020f690(PlayState* play, Collider* col); // 0x20F690, mm's Collider_ResetCylinderAC
-
 void EnMm_Update(Actor* thisx, PlayState* play) {
     EnMm* self = (EnMm*)thisx;
 

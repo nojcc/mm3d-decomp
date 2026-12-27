@@ -13,8 +13,6 @@ struct Unk4A5810 {
     /* 0x2B8 */ Unk4A5810Func actionFunc;
 };
 
-extern "C" void FUN_0056eddc(Unk4A5810* self, PlayState* play);
-
 extern "C" bool FUN_004a5810(Unk4A5810* self) {
     if ((self != NULL) && (self->actionFunc == FUN_0056eddc)) {
         return true;

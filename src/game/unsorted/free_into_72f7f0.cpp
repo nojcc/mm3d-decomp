@@ -5,8 +5,6 @@
 
 extern "C" {
 
-void FUN_001dace8(void* heap, void* ptr); // 0x1DACE8
-
 void FUN_00158150(void** p) {
     if (*p != NULL) {
         FUN_001dace8(DAT_0072f7f0, *p);

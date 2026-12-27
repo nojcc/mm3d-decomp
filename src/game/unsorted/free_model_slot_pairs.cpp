@@ -6,19 +6,13 @@
 
 extern "C" {
 
-void FUN_004d196c(void* owner, ...); // 0x4D196C
-
 void FUN_004095ec(u8* self) {
     FUN_004d196c(self, self + 0x208, self + 0x20C, NULL);
 }
 
-void FUN_004d196c(void* owner, ...); // 0x4D196C
-
 void FUN_00409768(u8* self) {
     FUN_004d196c(self, self + 0x20C, self + 0x210, NULL);
 }
-
-void FUN_004d196c(void* owner, ...); // 0x4D196C
 
 void FUN_00451764(u8* self) {
     FUN_004d196c(self, self + 0x204, self + 0x200, NULL);

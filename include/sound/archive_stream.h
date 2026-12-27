@@ -8,11 +8,6 @@
 #include "grezzo/class_0063acdc.h"
 #include "sdk/error.h"
 
-extern "C" {
-// Calls slot 12 of obj's vtable when obj is not NULL.
-void FUN_001515dc(void* obj); // 0x1515DC
-}
-
 struct Unk63B3D0Base {
     Unk63B3D0Base() : unk_04(0), unk_0C(0), unk_10(0) {
     }

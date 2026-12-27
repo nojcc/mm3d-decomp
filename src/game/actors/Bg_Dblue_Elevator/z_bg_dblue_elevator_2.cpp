@@ -23,7 +23,7 @@ static void BgDblueElevator_SetupWaitActivation(BgDblueElevator* self) {
     self->actionFunc = BgDblueElevator_WaitActivation;
 }
 
-static void BgDblueElevator_SetupMove(BgDblueElevator* self) {
+static void BgDblueElevator_SetupMoveInline(BgDblueElevator* self) {
     self->actionFunc = BgDblueElevator_Move;
     self->posStep = 0.0f;
 }
@@ -52,7 +52,7 @@ void BgDblueElevator_Init(Actor* thisx, PlayState* play) {
         (waterFlow == BG_DBLUE_ELEVATOR_WATER_FLOW_BOTH_DIRECTIONS)) {
         BgDblueElevator_SetupWaitActivation(self);
     } else {
-        BgDblueElevator_SetupMove(self);
+        BgDblueElevator_SetupMoveInline(self);
     }
 }
 #endif

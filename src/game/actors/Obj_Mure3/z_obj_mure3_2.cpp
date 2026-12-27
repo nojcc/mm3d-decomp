@@ -8,11 +8,6 @@
 
 extern "C" {
 
-void func_8098F040(ObjMure3* self, PlayState* play);
-void func_8098F110(ObjMure3* self, PlayState* play);
-void func_8098F220(ObjMure3* self, PlayState* play);
-void func_8098F680(ObjMure3* self, PlayState* play);
-
 static void (*sSpawnFuncs[])(ObjMure3*, PlayState*) = { func_8098F040, func_8098F110, func_8098F220 };
 
 void func_8098F5E4(ObjMure3* self, PlayState* play) {

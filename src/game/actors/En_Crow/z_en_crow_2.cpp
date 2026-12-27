@@ -7,9 +7,6 @@
 
 extern "C" {
 
-// Out of line here. z_en_crow.cpp keeps a static copy, which EnCrow_Respawn inlines.
-void EnCrow_SetupFlyIdle(EnCrow* self); // 0x2C2EB4
-
 void EnCrow_TurnAway(EnCrow* self, PlayState* play) {
     SkelAnime_Update(&self->skelAnime);
 

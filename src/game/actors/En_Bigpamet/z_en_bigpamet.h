@@ -78,6 +78,7 @@ typedef enum EnPametfrogParam {
 } EnPametfrogParam;
 
 void FUN_00273440(EnBigpamet* self, PlayState* play); // 0x273440
+void func_80A284E4(EnBigpamet* self);                 // 0x3BC0EC
 
 #ifdef __cplusplus
 }

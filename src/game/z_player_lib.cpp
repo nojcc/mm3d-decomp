@@ -84,7 +84,6 @@ s32 Player_InCsMode(PlayState* play) {
 // 5 words off, only D_801F59E0: the game reaches it as its unit's data base + 0x78 (0x6919BC), which needs all of that
 // unit's data from C. MM3D's Player_SetModels; the shield helper and its two tests are inlined.
 extern s32 D_801F59E0;
-extern PlayerModelIndices gPlayerModelTypes[];
 extern void** sPlayerDListGroups[];
 
 static s32 Player_IsHoldingTwoHandedWeapon(Player* player) {

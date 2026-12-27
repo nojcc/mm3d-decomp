@@ -6463,7 +6463,7 @@ run,address,name,outcome,words_off,reason
 21,00231990,,skipped,,"a virtual call through the skeleton: structural"
 21,001f1990,,skipped,,"an svc wrapper with NOP padding; not C"
 21,002319fc,Player_GetMovementSpeedAndYaw,match,0,"mm's, with MM3D's FUN_0022b1f8 for the input-to-speed helper and the camera input yaw; adds ActorContext.reticleSpinCounter, Player.parallelYaw and PLAYER_STATE2_40"
-21,0022b62c,FUN_0022b62c,skipped,,"mm's Player_FriendlyLockOnOrParallel (0 off), but already placed by unsorted/near_00229000.cpp; the duplicate was removed"
+21,0022b62c,FUN_0022b62c,match,0,mm's Player_FriendlyLockOnOrParallel; in src/game/unsorted/near_00229000.cpp
 21,001b654c,FUN_001b654c,skipped,,"the same teq setter as 0x1B6518 (an s8 field at +0x4F6, flag bit at +0x4FA); that near miss shows C gives cmp; no new evidence"
 21,00211734,,skipped,,"a Player routine through unknown fields (+0x8E4, +0x920, +0x11DB0) with a call through a function pointer table; needs Player layout first"
 21,002229bc,,skipped,,"camera and audio calls with two NOPs where calls were removed (not the compare NOP); unknown callees"
@@ -7050,7 +7050,7 @@ run,address,name,outcome,words_off,reason
 22,005e8b60,FUN_005e8b60,skipped,,"a 4-byte mov r0,r0 left by armlink's --branchnop; the table called it a pad when it was opened, and now has it as a function"
 22,005e8754,FUN_005e8754,skipped,,"a 4-byte mov r0,r0 left by armlink's --branchnop; the table called it a pad when it was opened, and now has it as a function"
 22,00124de8,FUN_00124de8,match,0,"slot 4 of the class at vtable 0x63BC30: tail-calls FUN_00124df0 with this+0xD4 and returns its s32; added to src/game/grezzo/class_0063bc30.cpp (vfunc_10 now returns s32; field unk_D4)"
-22,00140df8,FUN_00140df8,match,0,"slot 2 of the class at vtable 0x63BC88: FUN_00140e10(FUN_00140640(), this+0xD0) (FUN_00140640 reads D_006A3A48.unk_08); new include/grezzo/class_0063bc88.h and src/game/grezzo/class_0063bc88.cpp"
+22,00140df8,FUN_00140df8,match,0,"slot 2 of the class at vtable 0x63BC88: FUN_00140e10(FUN_00140640(), this+0xD0) (FUN_00140640 reads D_006A3A48.unk_08); in src/game/grezzo/class_0063bc80.cpp"
 22,005df4a0,FUN_005df4a0,near_miss,10,"slot 2 of the factory at vtable 0x63B978: placement-new of a 12-byte object (vtable 0x63B8E4) whose two floats come from res+res->off(+8)+8 and res+res->off(+12)+8; armcc folds res+8 into one base and loads with [off, base] where the game adds res and loads [r,#8]; same with an offsets array, integer arithmetic or named fields (3 compiles)"
 22,005df4e0,FUN_005df4e0,near_miss,17,"slot 2 of the factory at vtable 0x63B98C: placement-new of a 28-byte object (vtable 0x63B910): zeros at +0x10/+0x14 and four floats from self-relative offsets at res+8..+0x14; the same res+8 folding as 0x5DF4A0 (1 compile)"
 22,005ec0f0,FUN_005ec0f0,skipped,,"a destructor (sets vtable 0x63BE8C, zeroes +0x398..+0x3A4) that then calls 0x5E8FA4 twice (bl, then a tail b): two destructors (a member's and the base's) folded by the linker to one address, which one symbols/functions.csv row can't name twice; needs the class chain 0x63BE8C, 0x63BC9C and 0x5EED1C's class, none laid out"
@@ -7090,7 +7090,7 @@ run,address,name,outcome,words_off,reason
 22,00612d54,FUN_00612d54,match,0,"slot 1 of the class at vtable 0x63D224: returns list[index], the list at +0x28; new include/grezzo/class_0063d224.h and src/game/grezzo/class_0063d224.cpp (slot 0 is not defined, so no vtable is emitted)"
 22,006089e8,FUN_006089e8,match,0,"slot 4 of the class at vtable 0x63D224: stores its argument at +0x30 and 11 at +0x40; added to src/game/grezzo/class_0063d224.cpp"
 22,006089c8,FUN_006089c8,match,0,"slot 5 of the class at vtable 0x63D224: sets the s8 at +0x44 to (it | arg) != 0 and clears +0x30; written (unk_44 | arg) != 0 because arg || unk_44 builds a branchy form (3 off), so this form was chosen because it matches; added to src/game/grezzo/class_0063d224.cpp (2 compiles)"
-22,0060bb68,FUN_0060bb68,match,0,"slot 7 of the stream window at vtable 0x63B314 (slot 21 counted from 0x63B2DC): returns stream.pos - start, the position within the window; added to src/game/grezzo/class_0063b314.cpp"
+22,0060bb68,FUN_0060bb68,match,0,"slot 7 of the stream window at vtable 0x63B314 (slot 21 counted from 0x63B2DC): returns stream.pos - start, the position within the window; in src/sound/archive_stream.cpp"
 22,005c6128,FUN_005c6128,match,0,"slot 9 of the range stream at vtable 0x63AD94: returns the owner's slot 17 with its argument (a tail call through the owner's vtable); Unk63AD94Owner now declares its 18 virtual slots in place of the void* vtable field (same layout); added to src/game/grezzo/class_0063ad94_2.cpp, whose Read still matches"
 22,005c6138,FUN_005c6138,skipped,,"slot 6 of the range stream at vtable 0x63AD94 (296 bytes): sets the priority, opening the band's file through the owner's slots 17 and 15 and the file's slots 6 and 12 when the band has none; it has two nop {0} where compares were removed (the structural skip)"
 22,005eaeb0,FUN_005eaeb0,skipped,,"slot 3 of the class at vtable 0x63C740: add r0,r0,#0x518, then a nop where armlink's --inline put the one instruction of an empty callee, then bx lr; which empty function the call named can't be read from the bytes, and compile.py's linker-inline table needs it; the class has no header"
@@ -7154,12 +7154,12 @@ run,address,name,outcome,words_off,reason
 22,0060aef0,FUN_0060aef0,near_miss,2,"Unk63ACDC's slot 9: the file's GetSize (0x126DD4) into a stack s64, the same fatal check as slot 3 (0x5C600C), returns the size; the same difference (lsrs r2,r0,#31 after mov r1,pc against tst before it); under NON_MATCHING in src/game/grezzo/class_0063acdc.cpp"
 22,00155158,FUN_00155158,skipped,,"slot 0 of the class at vtable 0x63B09C, its destructor: stores the vtable and a second one (vtable+0x24) at +0x58, calls 0x1652E0 and tail-calls 0x1651FC (base destructors); the key function, so defining it emits a vtable with a second base no header declares"
 22,005bbe00,FUN_005bbe00,skipped,,"slot 0 of the class at vtable 0x63A570, its destructor: stores two vtable pointers with strd (0x63A570 and +0x4C), resets the Unk63CD68 at +0x64 and calls its FUN_00602ea8; the key function, so defining it emits a vtable with a second base no header declares"
-22,005d4514,FUN_005d4514,match,0,"slot 2 of the class at vtable 0x63B28C: a bump allocator, NULL when cur+size passes end (+0x10), else cur advanced to the sum rounded up to 32 and the old cur returned; new unit src/game/grezzo/class_0063b28c.cpp"
+22,005d4514,FUN_005d4514,match,0,"slot 2 of the class at vtable 0x63B28C: a bump allocator, NULL when cur+size passes end (+0x10), else cur advanced to the sum rounded up to 32 and the old cur returned; in src/sound/unk_63b28c.cpp"
 22,005fbed0,FUN_005fbed0,skipped,,"slot 0 of the class at vtable 0x63C740, its destructor: stores the vtable, two member destructors at +0x518 that armlink made NOPs, then tail-calls Unk63C814's destructor (0x5FD894); the key function, so defining it emits the vtable, and the members at +0x518 have no class"
 22,0060b8a8,FUN_0060b8a8,match,0,"slot 4 of the class at vtable 0x63B168: the entry index of the count-prefixed table at +0x218, NULL without a table or when index >= count; new unit src/game/grezzo/class_0063b168.cpp"
-22,0060c2cc,FUN_0060c2cc,match,0,"slot 21 of the class at vtable 0x63B3D0: unk_24 while unk_18 and unk_1C are both set, otherwise the same slot of the object at +0x14 (a tail virtual call); new unit src/game/grezzo/class_0063b3d0.cpp"
+22,0060c2cc,FUN_0060c2cc,match,0,"slot 21 of the class at vtable 0x63B3D0: unk_24 while unk_18 and unk_1C are both set, otherwise the same slot of the object at +0x14 (a tail virtual call); in src/sound/unk_63b3d0.cpp"
 22,0017ed48,FUN_0017ed48,skipped,,"slot 0 of the class at vtable 0x63CFB4: stores the vtable and clears bytes +4..+8 and words +0xC..+0x14 (a constructor-like reset in the destructor slot); the key function, so defining it emits a vtable no header declares"
-22,005d1e38,FUN_005d1e38,match,0,"slot 2 of the class at vtable 0x63B238: passes this, its first two arguments, two zeros and its last two arguments on to FUN_005d20cc (3972 bytes) and returns the result as a u8 (and #0xFF; a bool return of a bool callee gave no mask, 1 off); new unit src/game/grezzo/class_0063b238.cpp"
+22,005d1e38,FUN_005d1e38,match,0,"slot 2 of the class at vtable 0x63B238: passes this, its first two arguments, two zeros and its last two arguments on to FUN_005d20cc (3972 bytes) and returns the result as a u8 (and #0xFF; a bool return of a bool callee gave no mask, 1 off); in src/sound/unk_63b238.cpp"
 22,005b4898,FUN_005b4898,skipped,,"slot 6 of the class at vtable 0x63A3DC: two calls armlink's --inline replaced with mov r0,#1 (each followed by cmp r0,#0 and a branch), between saves of its two arguments; C can't give the removed calls' leftovers (nop {0})"
 22,005d0f48,FUN_005d0f48,near_miss,4,"slot 2 of Unk63B07C (kept by 0x639DCC and 0x63B09C): calls slot 4 with its arguments and the address of its third as an s8 temporary, returning the u8; the game forms the address in r3 after the strb, armcc in ip before it; a const s8& parameter, a local s8 and a bool argument all the same; under NON_MATCHING in src/game/grezzo/class_0063b07c.cpp"
 22,005d5b2c,FUN_005d5b2c,near_miss,19,"slot 2 of the class at vtable 0x63B4A8: sets the nine pairs at +0x218 to -1 and 0; the game keeps a counted loop (subs from 9, stm of the pair), armcc unrolls it fully into 18 stores, also with a struct copy of a {-1, 0} local; not placed"
@@ -7205,7 +7205,7 @@ run,address,name,outcome,words_off,reason
 22,0060b4f8,FUN_0060b4f8,skipped,,"slot 1 of the class at vtable 0x63AF10: when the u16 at +8 plus 5 fits bufferSize, copies 5 bytes from this+5 through 0x1C6A7C (an unaligned word plus a byte: a __packed 5-byte struct copy), memcpys the u16 at +8 bytes from the pointer at +0xC after them, stores the total through size when not NULL; the 5 bytes at +5 overlap the u16 at +8, so the layout is a packed header no header in include/ describes, and 0x1C6A7C's type is unknown"
 22,005db180,FUN_005db180,near_miss,10,"slot 2 of the class at vtable 0x63B73C: enters the OsCriticalSection at +4 (0x192BE0), then in an inline helper enters it again and calls 0x5DAE64 (allocate from the heap at +0x10) with size, the callback 0x5DB13C and 0, and leaves both (0x192C40); with scoped-lock objects and the callback passed into the helper only the registers differ (the game's outer lock in r6 and inner in r5, size moved r1 to r5 to r7; armcc's outer in r5, inner in r6); explicit enter/leave and a result local were worse; four forms; not placed"
 22,005d156c,FUN_005d156c,skipped,,"slot 2 of the class at vtable 0x63B0F4: builds flags from bits 0-4 of the word at +0x18 of its second argument and the byte at +0x29 (0x20), then calls its own slot 4 (vtable +0x10) with r1-r3, the flags and a 4-byte by-value argument that arrives on the stack and is copied with vldr/vstr s0 (not a float argument: under hardfp a float would come in s0); compiler: struct-vfp"
-22,005d571c,FUN_005d571c,match,0,"slot 4 of the class at vtable 0x63B148: when the byte at +0x190 is set and size >= 0x54, placement-news an Unk63B148Child (constructor 0x5D4EF0) in mem with this+0x11C, the two arguments, the callback 0x5D5784 and this, and returns it when its byte at +0x50 is set, else NULL; new unit src/game/grezzo/class_0063b148.cpp; the child's argument types are guesses"
+22,005d571c,FUN_005d571c,match,0,"slot 4 of the class at vtable 0x63B148: when the byte at +0x190 is set and size >= 0x54, placement-news an Unk63B148Child (constructor 0x5D4EF0) in mem with this+0x11C, the two arguments, the callback 0x5D5784 and this, and returns it when its byte at +0x50 is set, else NULL; in src/sound/unk_63b148.cpp; the child's argument types are guesses"
 22,0060c7c0,FUN_0060c7c0,match,0,"slot 2 of the class at vtable 0x63B430: index = (s32)((2 - t) * t * 121), clamped to 0..121, copies the 10-byte entry D_006316FE[index] out; as 0x60C0E4 with an eased t; added to src/game/grezzo/class_0063b3a8.cpp, D_006316FE in symbols/data.csv"
 22,0060ca48,FUN_0060ca48,match,0,"slot 2 of the class at vtable 0x63B480: as 0x60C7C0 with 92 and the table D_00631BC2; added to src/game/grezzo/class_0063b3a8.cpp, D_00631BC2 in symbols/data.csv"
 22,0060b838,FUN_0060b838,match,0,"slot 5 of the class at vtable 0x63B168: the entry for index from the handler at +0x21C (its slot 2) when there is one and it gives one, else from the second base at +0xC (0x60CA2C), else from slot 4; added to src/game/grezzo/class_0063b168.cpp; the header now declares the class's two bases (the second, Unk63B168Lookup, at +0xC)"
@@ -7226,7 +7226,7 @@ run,address,name,outcome,words_off,reason
 22,0060409c,FUN_0060409c,skipped,,"slot of the class at vtable 0x63D0F4: takes a Vec3f by value on the stack (vldmia s16-s18 from sp+0x30), calls MessageMgr_Get, its own slot 3, then Unk63C814::vfunc_08 (0x5FD538) with r1-r3 and the Vec3f re-stored with vstmia, hides the widget at +0x44 (UiWidget_SetVisible 0) and tail-calls 0x1CAAEC; compiler: Vec3f return (a Vec3f passed by value)"
 22,005b4a78,FUN_005b4a78,skipped,,"slot 4 of ScheduleScreen (vtable 0x63A3DC): clears overlayTimer (+0x18), topOverlay2Hidden (+0x15) and view (+0xC), then unless 0x1BB178 holds for 0x1CFCAC's object sets view to 1 when 0x60A7F0 gives 1, else clears it, makes a call with (this, arg) that armlink's --inline turned into a NOP (at 0x5B4AD0: the callee was a one-instruction function, and nothing left in the image says which) and tail-calls 0x5AF710; the NOP needs a named empty callee and no unit holds ScheduleScreen's code yet"
 22,005fecec,FUN_005fecec,near_miss,6,"slot 28 of the text element class at vtable 0x63C864: as slot 29 (0x5FEC84) with the remaining width halved (centred): the same difference (the game loads the pair at +0x2D4 with add and ldm and keeps unk_1C - unk_11C in s2, armcc uses two ldr and s1); one form; not placed"
-22,005d81c0,FUN_005d81c0,match,0,"the destructor of the class at vtable 0x63B520 (slot 0; slot 1 is 0): calls 0x1D6AEC, then 0x1D6F38 on each node of the list at +0x130 (next at +0x1AC) whose byte at +0x135 is set, then 0x1D6F20 on each, and clears the list and the byte at +5; new unit src/game/grezzo/class_0063b520.cpp, which emits the vtable (_ZTV9Unk63B520 in symbols/data.csv, the deleting destructor in symbols/vtable_zeros.csv)"
+22,005d81c0,FUN_005d81c0,match,0,"the destructor of the class at vtable 0x63B520 (slot 0; slot 1 is 0): calls 0x1D6AEC, then 0x1D6F38 on each node of the list at +0x130 (next at +0x1AC) whose byte at +0x135 is set, then 0x1D6F20 on each, and clears the list and the byte at +5; in src/sound/unk_63b520.cpp, which emits the vtable (_ZTV9Unk63B520 in symbols/data.csv, the deleting destructor in symbols/vtable_zeros.csv)"
 22,005e2f40,FUN_005e2f40,near_miss,10,"slot 0 of the class at vtable 0x63BBA0 (slot 1 is 0): reads the two words at +8 and +0xC of the object at its +4; when that object's u16 at +0x10 is set, gets a value through 0x6106A0 (given a stack holder of the object), calls 0x5EB74C on the target with the two words and the value, and sets bit (4 * second + 3) of the u16 at the start of the first word's 0x180-byte row of the target's +4; the game loads the words with ldr r6,[r2,#8]! and ldr r5,[r2,#4] (first in r6), armcc with add and ldm (first in r5), and the registers follow; a reference to the pair was worse (13); two forms; not placed"
 22,0061306c,FUN_0061306c,match,0,"slot 13 of the message manager (vtable 0x63D48C): the s16 in D_00626DC0 for the item on the player's heldItemButton: Inventory_GetSlotItem(-button) when it is negative, else GET_CUR_FORM_BTN_ITEM(button); added to src/game/grezzo/class_0063d48c.cpp, D_00626DC0 in symbols/data.csv"
 22,00607a34,FUN_00607a34,near_miss,16,"slot of the class at vtable 0x63D224: builds a 12-byte stack packet with its out-of-line constructor 0x1B8B28, allocates a block for the given packet's size (0x6089F8 on this), and when it gets one memcpys the packet's data into it and passes a packet of {its first word, the block, the size} to 0x60874C; else calls 0x603C40 on the object at +0x30 and sets the byte at +0x44; the game keeps the 1 for +0x44 in r7 from before the test (five registers pushed, 12 bytes of stack), armcc materialises it in the else (four pushed, 16 of stack) and the registers of this and the block swap; one form; not placed"
@@ -8108,11 +8108,11 @@ run,address,name,outcome,words_off,reason
 24,0058b9f0,FUN_0058b9f0,match,0,"FUN_0058b9f0 (0x58B9F0), mm's func_80B23910. From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0), commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Hanabi/z_en_hanabi.c. As mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d; in src/game/actors/En_Hanabi/z_en_hanabi_3.cpp"
 24,005c66fc,FUN_005c66fc,match,0,"calls slot 4 (+0x10) of its object's vtable, or returns 0xE0E046BC when there is no object; in src/game/unsorted/vcall_or_error_code.cpp"
 24,005c671c,FUN_005c671c,match,0,"calls slot 6 (+0x18) of its object's vtable, or returns 0xE0E046BC when there is no object; in src/game/unsorted/vcall_or_error_code.cpp"
-24,005da600,FUN_005da600,match,0,"adds its argument to the word at +0x168, capped at the word at +0x16C; in src/game/unsorted/add_capped_168.cpp"
+24,005da600,FUN_005da600,match,0,"adds its argument to the word at +0x168, capped at the word at +0x16C; in src/sound/unk_5da600.cpp"
 24,0060a518,FUN_0060a518,match,0,whether the halfword at +0x12AEA is set (not -1) and differs from its second argument; in src/game/unsorted/halfword_12aea_differs.cpp
 24,0060cd9c,FUN_0060cd9c,near_miss,5,whether the word at +8 of the object at +0 is at most 0x2010000; matches only with the word copied to a local first
 24,0060cc98,FUN_0060cc98,match,0,whether the header its second argument points to starts with 'CSTM' and its word at +8 is from 0x2000000 to 0x2020000; in src/game/unsorted/cstm_header_check.cpp
-24,0060d2b8,FUN_0060d2b8,match,0,whether the object at +0 exists and its byte at +4 is zero; 0 when there is none; in src/game/unsorted/sub_byte_4_zero.cpp
+24,0060d2b8,FUN_0060d2b8,match,0,whether the object at +0 exists and its byte at +4 is zero; 0 when there is none; in src/sound/unk_60d2a4.cpp
 24,001314c0,FUN_001314c0,match,0,sets the byte at +8 once the word at +4 of the object at +4 is 3; in src/game/unsorted/byte_8_when_state_3.cpp
 24,00246b14,FUN_00246b14,match,0,"CANBUY_RESULT_NEED_RUPEES when the player has fewer rupees than the price, else CANBUY_RESULT_SUCCESS_1; in src/game/actors/En_GirlA/z_en_girla_7.cpp"
 24,003500d0,FUN_003500d0,match,0,"CANBUY_RESULT_NEED_RUPEES (4) when the player has fewer rupees than the price, else 0, as FUN_00246b14 does for EnGirlA; in src/game/unsorted/rupees_below_price.cpp"
@@ -8162,7 +8162,7 @@ run,address,name,outcome,words_off,reason
 24,0021b494,FUN_0021b494,match,0,the signed halfword at +0x170 masked with its second argument; in src/game/unsorted/mask_170.cpp
 24,004de2d8,FUN_004de2d8,match,0,the word at +0x15FC masked with its second argument; in src/game/unsorted/mask_15fc.cpp
 24,005f17ec,FUN_005f17ec,match,0,the address +0x3C into the object in slot N of the pointer array at +0x1AC; in src/game/unsorted/slot_object_3c.cpp
-24,005f7dc8,FUN_005f7dc8,match,0,the address +0x3C into the object in slot N of the pointer array at +0x1E8; in src/game/unsorted/slot_object_3c.cpp
+24,005f7dc8,FUN_005f7dc8,match,0,the address +0x3C into the object in slot N of the pointer array at +0x1E8; in src/game/grezzo/class_0063c470.cpp
 24,0060a640,FUN_0060a640,match,0,bit 1 of the byte at +0x1C; in src/game/unsorted/bits_of_1c.cpp
 24,0060a9a8,FUN_0060a9a8,match,0,bit 9 of the halfword at +0x1C; in src/game/unsorted/bits_of_1c.cpp
 24,0060a7d0,FUN_0060a7d0,match,0,the word at +4 of the 8-byte entry the signed halfword at +0x40 picks; in src/game/unsorted/entry_by_index_40.cpp
@@ -8248,7 +8248,7 @@ run,address,name,outcome,words_off,reason
 24,003b0c9c,FUN_003b0c9c,near_miss,5,removes the light at +0x270 and destroys the spheres collider at +0x1F8; register order: the game keeps play in r4 and self in r5
 24,0061a00c,FUN_0061a00c,near_miss,10,"sets the five bytes of D_006B0984 to 0x7F; the game holds 0x7F in r4 and saves it, armcc uses r1"
 24,0061adb4,FUN_0061adb4,near_miss,10,"sets the five bytes of D_006B0990 to 0x7F; the game holds 0x7F in r4 and saves it, armcc uses r1"
-24,001c3e60,FUN_001c3e60,match,0,stores its second argument in halfword N of D_007C4B24; in src/game/unsorted/global_7c4b24_store.cpp
+24,001c3e60,FUN_001c3e60,match,0,stores its second argument in halfword N of D_007C4B24; in src/sound/sequence_variables.cpp
 24,00231ac8,FUN_00231ac8,match,0,the first halfword of entry N (8 bytes each) of the table at 0x622E38; in src/game/unsorted/table_622e38_first.cpp
 24,00233274,FUN_00233274,match,0,"packs its three arguments into a halfword: the first from bit 9, the second from bit 4, the third below; in src/game/unsorted/pack_9_4_0.cpp"
 24,004c1028,FUN_004c1028,match,0,sets the bits of its second argument in the word at +0x15FC; in src/game/unsorted/bits_15fc.cpp
@@ -8279,12 +8279,12 @@ run,address,name,outcome,words_off,reason
 24,006150a8,FUN_006150a8,match,0,"bit 1 of the byte at +0x34 of the object at +0x2D4, or 1 when there is none; in src/game/unsorted/sub_2d4_bit_1.cpp"
 24,00132ba0,FUN_00132ba0,match,0,whether its argument is 0x2601; in src/game/unsorted/id_is_2601.cpp
 24,0054b890,FUN_0054b890,match,0,"whether week event flag 33, 0x80 or 21, 0x01 is set; in src/game/unsorted/week_event_33_80_or_21_1.cpp"
-24,005d61cc,FUN_005d61cc,match,0,"stores its second argument in the byte at +0x2C and sets bit 0x08 of the halfword at +0x20, when it changes; in src/game/unsorted/byte_set_and_flag_8.cpp"
-24,005d61ec,FUN_005d61ec,match,0,"stores its second argument in the byte at +0x2D and sets bit 0x08 of the halfword at +0x20, when it changes; in src/game/unsorted/byte_set_and_flag_8.cpp"
+24,005d61cc,FUN_005d61cc,match,0,"stores its second argument in the byte at +0x2C and sets bit 0x08 of the halfword at +0x20, when it changes; in src/sound/unk_5d60f8.cpp"
+24,005d61ec,FUN_005d61ec,match,0,"stores its second argument in the byte at +0x2D and sets bit 0x08 of the halfword at +0x20, when it changes; in src/sound/unk_5d60f8.cpp"
 24,0060ed88,FUN_0060ed88,match,0,"the address entry N of the table at +0x14 gives the offset of, from that table, or NULL past its count; in src/game/unsorted/offset_table_entry.cpp"
 24,0011b02c,FUN_0011b02c,match,0,"stores its two arguments in the arrays at +0x134 and +0x140 of D_007B2700, at the index in its word at +0x124; in src/game/unsorted/global_7b2700_index_stores.cpp"
 24,0020af18,FUN_0020af18,match,0,"stores its second argument in the halfword at +0x570, setting bit 0x04 of the byte at +0x4FA when it changes; in src/game/unsorted/halfword_570_changed.cpp"
-24,006182cc,FUN_006182cc,match,0,"sets the byte at +0x40 to whether it or its second argument is set, and clears the word at +0x2C; in src/game/unsorted/byte_40_or_and_clear_2c.cpp"
+24,006182cc,FUN_006182cc,match,0,"sets the byte at +0x40 to whether it or its second argument is set, and clears the word at +0x2C; in src/game/grezzo/class_0063d224.cpp"
 24,00136164,FUN_00136164,match,0,"the first word at +0x18, or when the byte at +0x14 is 1, the one of two the low bit of the byte at +0x15 does not pick; in src/game/unsorted/word_by_byte_14.cpp"
 24,001807e0,FUN_001807e0,match,0,"the first word at +0x1C, or when the byte at +0x18 is 1, the one of two the low bit of the byte at +0x19 does not pick; in src/game/unsorted/word_by_byte_14.cpp"
 24,0015b934,FUN_0015b934,match,0,clears the two words of D_006A40C4 and sets the word at +8 of D_007B377C to -1; in src/game/unsorted/global_6a40c4_reset.cpp
@@ -8309,7 +8309,7 @@ run,address,name,outcome,words_off,reason
 24,00474de0,FUN_00474de0,match,0,calls the function at +0x16F8 of its first argument with its two arguments; in src/game/unsorted/call_16f8.cpp
 24,001464bc,FUN_001464bc,match,0,"word N of the table at 0x6566F0, where N is the word at +0x28; in src/game/unsorted/table_6566f0_by_28.cpp"
 24,0016155c,FUN_0016155c,match,0,"word N of the table at 0x6A0DEC, where N is its second argument's low byte; in src/game/unsorted/table_6a0dec_by_byte.cpp"
-24,005d44e0,FUN_005d44e0,match,0,sets the word at +0x10 to word N of the table at 0x6395DC; in src/game/unsorted/table_6395dc_store.cpp
+24,005d44e0,FUN_005d44e0,match,0,sets the word at +0x10 to word N of the table at 0x6395DC; in src/sound/unk_5d43b4.cpp
 24,00612308,FUN_00612308,match,0,"byte N of the table at 0x6563CB, where N is the word at +0x174; in src/game/unsorted/table_6563cb_by_174.cpp"
 24,00618310,FUN_00618310,match,0,the first word of entry N (8 bytes each) at +4 of the object at +0x20; in src/game/unsorted/entry_8_at_4_of_20.cpp
 24,0014f3e4,FUN_0014f3e4,match,0,stores its first argument at +0x154 of its third and its second at +0x30 of the object at +0xCABC of its third; in src/game/unsorted/stores_through_cabc.cpp
@@ -8361,7 +8361,7 @@ run,address,name,outcome,words_off,reason
 24,002852d0,FUN_002852d0,match,0,"kills the actor when week event flag 55, 0x80 is set; in src/game/unsorted/kill_on_week_event.cpp"
 24,003e93e4,FUN_003e93e4,match,0,"kills the actor when week event flag 26, 0x08 is set; in src/game/unsorted/kill_on_week_event.cpp"
 24,002ed274,FUN_002ed274,match,0,clears the player's state flag 1 0x20 and kills the actor; in src/game/unsorted/clear_state1_20_and_kill.cpp
-24,005d88f4,FUN_005d88f4,match,0,"calls FUN_001d6f20 when its second argument is 2, then clears the word at +0x9C of its third; in src/game/unsorted/call_1d6f20_when_2.cpp"
+24,005d88f4,FUN_005d88f4,match,0,"calls FUN_001d6f20 when its second argument is 2, then clears the word at +0x9C of its third; in src/sound/unk_5d88f4.cpp"
 24,001159dc,FUN_001159dc,match,0,hands its argument to slot 2 of the object FUN_001d6f7c returns; in src/game/unsorted/slot_2_of_1d6f7c.cpp
 24,00140ba4,FUN_00140ba4,match,0,allocates its second argument's size from FUN_001ccdb4's allocator; in src/game/unsorted/alloc_from_1ccdb4.cpp
 24,004388dc,FUN_004388dc,near_miss,,"sets up arguments for an inlined call that returns a constant, as 0x42E95C does, which armcc folds away"
@@ -8389,14 +8389,14 @@ run,address,name,outcome,words_off,reason
 24,00367d50,FUN_00367d50,match,0,counts the halfword at +0xFC8 up and kills the actor once it was above 27; in src/game/unsorted/count_fc8_then_kill.cpp
 24,004a9968,FUN_004a9968,match,0,"frees the model slots at +0x258, +0x25C and +0x260; in src/game/unsorted/free_model_slots_258.cpp"
 24,004e0c0c,FUN_004e0c0c,match,0,"draws the model at +0x280 with the matrix at +0x14C, when there is one; in src/game/unsorted/draw_model_280.cpp"
-24,005f3ee4,FUN_005f3ee4,match,0,stores D_0063C2B8 in the first word of FUN_005fd870's object and 0xFF in its byte at +0x178; in src/game/unsorted/fd870_vtable_stores.cpp
-24,005f8acc,FUN_005f8acc,match,0,stores D_0063C598 in the first word of FUN_005fd870's object and clears its byte at +0x170; in src/game/unsorted/fd870_vtable_stores.cpp
-24,005f5030,FUN_005f5030,match,0,stores D_0063C2F0 in the first word of FUN_005fd870's object and clears its words at +0x170 and +0x174; in src/game/unsorted/fd870_vtable_stores.cpp
-24,005f9c90,FUN_005f9c90,match,0,"stores D_0063C644 in the first word of FUN_005fd870's object, clears its byte at +0x170 and its word at +0x174; in src/game/unsorted/fd870_vtable_stores.cpp"
-24,005f3dd0,FUN_005f3dd0,match,0,"stores D_0063C288 in the first word of FUN_005fd870's object, clears its byte at +0x170 and its words at +0x174 and +0x178; in src/game/unsorted/fd870_vtable_stores.cpp"
-24,005f5748,FUN_005f5748,match,0,"stores D_0063C35C in the first word of FUN_005fd870's object, clears its bytes at +0x170 and +0x171 and its words at +0x174 and +0x178; in src/game/unsorted/fd870_vtable_stores.cpp"
-24,005f5850,FUN_005f5850,match,0,stores D_0063C38C in the first word of FUN_005fd870's object and clears its words at +0x170 to +0x17C; in src/game/unsorted/fd870_vtable_stores.cpp
-24,005f88b8,FUN_005f88b8,match,0,stores D_0063C568 in the first word of FUN_005fd870's object and clears its words at +0x170 to +0x180; in src/game/unsorted/fd870_vtable_stores.cpp
+24,005f3ee4,FUN_005f3ee4,match,0,stores D_0063C2B8 in the first word of FUN_005fd870's object and 0xFF in its byte at +0x178; in src/game/grezzo/class_0063c2b8.cpp
+24,005f8acc,FUN_005f8acc,match,0,stores D_0063C598 in the first word of FUN_005fd870's object and clears its byte at +0x170; in src/game/grezzo/class_0063c598.cpp
+24,005f5030,FUN_005f5030,match,0,stores D_0063C2F0 in the first word of FUN_005fd870's object and clears its words at +0x170 and +0x174; in src/game/grezzo/class_0063c2f0.cpp
+24,005f9c90,FUN_005f9c90,match,0,"stores D_0063C644 in the first word of FUN_005fd870's object, clears its byte at +0x170 and its word at +0x174; in src/game/grezzo/class_0063c644.cpp"
+24,005f3dd0,FUN_005f3dd0,match,0,"stores D_0063C288 in the first word of FUN_005fd870's object, clears its byte at +0x170 and its words at +0x174 and +0x178; in src/game/grezzo/class_0063c288.cpp"
+24,005f5748,FUN_005f5748,match,0,"stores D_0063C35C in the first word of FUN_005fd870's object, clears its bytes at +0x170 and +0x171 and its words at +0x174 and +0x178; in src/game/grezzo/class_0063c35c.cpp"
+24,005f5850,FUN_005f5850,match,0,stores D_0063C38C in the first word of FUN_005fd870's object and clears its words at +0x170 to +0x17C; in src/game/grezzo/class_0063c38c.cpp
+24,005f88b8,FUN_005f88b8,match,0,stores D_0063C568 in the first word of FUN_005fd870's object and clears its words at +0x170 to +0x180; in src/game/grezzo/class_0063c568.cpp
 24,00149508,FUN_00149508,match,0,"calls FUN_0013c6ac on the critical section at +0x2C, then FUN_0014952c with +0x38, +0x6C and 32; in src/game/unsorted/lock_then_14952c.cpp"
 24,00193dec,FUN_00193dec,match,0,"calls FUN_001b4ddc with its first argument and +0x10C of its second, then FUN_00193e10 with its second and first; in src/game/unsorted/call_1b4ddc_then_193e10.cpp"
 24,0031193c,FUN_0031193c,match,0,"FUN_0031193c (0x31193C), mm's func_809A54B4. From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0), commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_Obj_Armos/z_obj_armos.c. As mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and unk_266, cleared with memset (armcc's __ARM_common_memclr4_8); in src/game/actors/Obj_Armos/z_obj_armos_2.cpp"
@@ -8483,11 +8483,11 @@ run,address,name,outcome,words_off,reason
 24,001c3f94,FUN_001c3f94,near_miss,1,"calls FUN_001ce5f0 with its two arguments and a 64-bit word of D_00632330, without a tail call; the game loads the table into r2, armcc into r3"
 24,00506804,FUN_00506804,near_miss,8,"kills the actor unless the play state's word at +0x10FC4 and the actor's parent are set, else updates the skeleton; the game reaches +0x10FC4 as +0x10000 then +0xFC4, armcc through the pool"
 24,0058a250,FUN_0058a250,match,0,plays sound 0x100037F when the byte at +0x268C of its second argument is set and its halfword at +0x148 is 25; in src/game/unsorted/sfx_when_268c_and_148.cpp
-24,005f8438,FUN_005f8438,match,0,stores D_0063C4A4 in the first word of FUN_005fd870's object and clears some of its fields; in src/game/unsorted/fd870_vtable_stores_2.cpp
-24,00602094,FUN_00602094,match,0,stores D_0063CC30 in the first word of FUN_005fd870's object and clears some of its fields; in src/game/unsorted/fd870_vtable_stores_2.cpp
-24,005f3478,FUN_005f3478,match,0,stores D_0063C228 in the first word of FUN_005fd870's object and clears some of its fields; in src/game/unsorted/fd870_vtable_stores_2.cpp
-24,005f6b98,FUN_005f6b98,match,0,stores D_0063C3BC in the first word of FUN_005fd870's object and clears some of its fields; in src/game/unsorted/fd870_vtable_stores_2.cpp
-24,005f2900,FUN_005f2900,match,0,stores D_0063C168 in the first word of FUN_005fd870's object and clears some of its fields; in src/game/unsorted/fd870_vtable_stores_2.cpp
+24,005f8438,FUN_005f8438,match,0,stores D_0063C4A4 in the first word of FUN_005fd870's object and clears some of its fields; in src/game/grezzo/class_0063c4a4.cpp
+24,00602094,FUN_00602094,match,0,stores D_0063CC30 in the first word of FUN_005fd870's object and clears some of its fields; in src/game/grezzo/class_0063cc30.cpp
+24,005f3478,FUN_005f3478,match,0,stores D_0063C228 in the first word of FUN_005fd870's object and clears some of its fields; in src/game/grezzo/class_0063c228.cpp
+24,005f6b98,FUN_005f6b98,match,0,stores D_0063C3BC in the first word of FUN_005fd870's object and clears some of its fields; in src/game/grezzo/class_0063c3bc.cpp
+24,005f2900,FUN_005f2900,match,0,stores D_0063C168 in the first word of FUN_005fd870's object and clears some of its fields; in src/game/grezzo/class_0063c168.cpp
 24,001d9984,FUN_001d9984,match,0,"-1 when FUN_001c12b0 gives 0, else the halfword at +2 of the object in slot N (of the array at +0x10A8), where N is the halfword at +0x131C; in src/game/unsorted/slot_halfword_by_131c.cpp"
 24,0024f5b8,FUN_0024f5b8,match,0,"when the timer at +0x220 is 0, sets it to 3 and counts the halfword at +0x224 up, killing the actor once it passes 5; in src/game/unsorted/timer_220_count_224_kill.cpp"
 24,003cd220,FUN_003cd220,match,0,"draws the model at +0xAA4 of its fourth argument with the matrix its third points to, for limb 8 when the word at +0xACC is 3; in src/game/unsorted/limb_draws_at_matrix.cpp"
@@ -8791,9 +8791,9 @@ run,address,name,outcome,words_off,reason
 24,0043e5f0,FUN_0043e5f0,match,0,updates the spheres of the collider at +0x424 with the actor's matrix for limb 0; in src/game/unsorted/limb_matrix_callbacks.cpp
 24,002f38a0,FUN_002f38a0,match,0,"for limb 3, sets the actor's focus to the limb's position and updates the spheres of the collider at +0x5C8; in src/game/unsorted/limb_matrix_callbacks.cpp"
 24,002bc46c,FUN_002bc46c,match,0,copies limb 9's matrix to +0x2E4 and sets the actor's focus to limb 10's position; in src/game/unsorted/limb_matrix_callbacks.cpp
-24,0060cc2c,FUN_0060cc2c,match,0,"returns 0 when the word at +4 is 0, and otherwise runs FUN_0060ccc8 on +4 with its argument and returns 1; in src/game/unsorted/word_4_guarded_calls.cpp"
-24,0060cc50,FUN_0060cc50,match,0,"returns 0 when the word at +4 is 0, and otherwise the word FUN_001d1dfc returns the address of for the word at +8; in src/game/unsorted/word_4_guarded_calls.cpp"
-24,0060cc74,FUN_0060cc74,match,0,"returns 0 when the word at +4 is 0, and otherwise runs FUN_0060cdbc on +4 with its arguments and returns 1; in src/game/unsorted/word_4_guarded_calls.cpp"
+24,0060cc2c,FUN_0060cc2c,match,0,"returns 0 when the word at +4 is 0, and otherwise runs FUN_0060ccc8 on +4 with its argument and returns 1; in src/sound/wave_reader.cpp"
+24,0060cc50,FUN_0060cc50,match,0,"returns 0 when the word at +4 is 0, and otherwise the word FUN_001d1dfc returns the address of for the word at +8; in src/sound/wave_reader.cpp"
+24,0060cc74,FUN_0060cc74,match,0,"returns 0 when the word at +4 is 0, and otherwise runs FUN_0060cdbc on +4 with its arguments and returns 1; in src/sound/wave_reader.cpp"
 24,00603c64,FUN_00603c64,match,0,"calls FUN_00603cb4 with its first argument, 0, its second and its third, or a buffer of its own when the third is NULL; in src/game/unsorted/call_603cb4_with_buffer.cpp"
 24,00603c8c,FUN_00603c8c,match,0,"calls FUN_00603cb4 with its first argument, 1, its second and its third, or a buffer of its own when the third is NULL; in src/game/unsorted/call_603cb4_with_buffer.cpp"
 24,001d0344,FUN_001d0344,match,0,calls FUN_001d649c on D_007C92B8 when the byte its argument points to is set; in src/game/unsorted/byte_ptr_call_1d649c.cpp
@@ -9021,8 +9021,8 @@ run,address,name,outcome,words_off,reason
 24,00175ae0,FUN_00175ae0,match,0,"returns whether FUN_001cf004 says so for the play state, or FUN_00183510 does for its halfword at +0x148; in src/game/unsorted/play_or_halfword_148_test.cpp"
 24,00233554,FUN_00233554,match,0,returns 0 unless the word at +0x11EDC of its second argument is 6; otherwise draws three random numbers and returns 1; in src/game/unsorted/random_three_when_6.cpp
 24,00493a88,FUN_00493a88,match,0,"calls FUN_0020af54 on the word at +0x18 of its second argument with 0, then frees the buffer at +0x1C from the heap at DAT_0072f7f0 and clears it; in src/game/unsorted/release_buffer_1c.cpp"
-24,005d1e08,FUN_005d1e08,match,0,"stores its first argument at +0x164 of its second, when there is one, inside its critical section at +0x168; in src/game/unsorted/locked_store_to_other.cpp"
-24,005d5784,FUN_005d5784,match,0,"stores its first argument at +0x180 of its second, when there is one, inside its critical section at +0x184; in src/game/unsorted/locked_store_to_other.cpp"
+24,005d1e08,FUN_005d1e08,match,0,"stores its first argument at +0x164 of its second, when there is one, inside its critical section at +0x168; in src/sound/locked_stores.cpp"
+24,005d5784,FUN_005d5784,match,0,"stores its first argument at +0x180 of its second, when there is one, inside its critical section at +0x184; in src/sound/locked_stores.cpp"
 24,00111af8,FUN_00111af8,match,0,"allocates and builds a 0x59C-byte object with FUN_001d7194, stores it at +0x13C and sets the byte at +0x159 to 2; in src/game/unsorted/build_object_59c.cpp"
 24,00126c04,FUN_00126c04,match,0,"rounds the used size at +8 up to its alignment, clears the bytes added in the buffer at +4, and stores the new size; in src/game/unsorted/align_used_size.cpp"
 24,00155534,FUN_00155534,match,0,"frees the object at +4 (its low bit a flag) with FUN_001515dc and clears it, calling FUN_001622ec first when the flag is set; in src/game/unsorted/free_flagged_object_4.cpp"
@@ -9323,7 +9323,7 @@ run,address,name,outcome,words_off,reason
 25,004d4b74,FUN_004d4b74,match,0,draws the model with a copy of the actor's matrix (Mtx34's inline copy constructor); mm's BgHakaCurtain_Draw; in src/game/actors/Bg_Haka_Curtain/z_bg_haka_curtain.cpp
 25,004d613c,FUN_004d613c,match,0,draws the model with a copy of the actor's matrix (Mtx34's inline copy constructor); mm's BgKeikokuSaku_Draw; in src/game/actors/Bg_Keikoku_Saku/z_bg_keikoku_saku.cpp
 25,004d6274,FUN_004d6274,match,0,draws the model with a copy of the actor's matrix (a plain call of FUN_001fe8a0); mm's BgOpenShutter_Draw; in src/game/actors/Bg_Open_Shutter/z_bg_open_shutter.cpp
-25,004e0f9c,FUN_004e0f9c,match,0,draws the model with a copy of the actor's matrix (Mtx34's inline copy constructor); mm's BgHakaBombwall_Draw; in src/game/actors/Bg_Haka_Bombwall/z_bg_haka_bombwall_2.cpp
+25,004e0f9c,FUN_004e0f9c,match,0,draws the model with a copy of the actor's matrix (Mtx34's inline copy constructor); mm's BgHakaBombwall_Draw; in src/game/actors/Bg_Haka_Bombwall/z_bg_haka_bombwall.cpp
 25,004e10e4,FUN_004e10e4,match,0,draws the model with a copy of the actor's matrix (Mtx34's inline copy constructor); mm's BgIkanaShutter_Draw; in src/game/actors/Bg_Ikana_Shutter/z_bg_ikana_shutter.cpp
 25,004e112c,FUN_004e112c,match,0,draws the model with a copy of the actor's matrix (Mtx34's inline copy constructor); in src/game/unsorted/draw_model_matrix_copy.cpp
 25,004e141c,FUN_004e141c,match,0,hands the actor's unk_17C to the model's material and draws the model with a copy of the actor's matrix (Mtx34's inline copy constructor); in src/game/unsorted/draw_model_matrix_copy.cpp
@@ -9513,7 +9513,7 @@ run,address,name,outcome,words_off,reason
 25,00164c48,FUN_00164c48,match,0,"copies two colors, keeping the byte at +3 as it is: the other three in the same order when it is asked to, else turned round; in src/game/unsorted/copy_two_colors.cpp"
 25,00171be0,FUN_00171be0,match,0,"runs the draw function of the scene's configuration for the current room and the one before, then draws the current room's models; in src/game/unsorted/room_config_draws.cpp"
 25,0017ace8,FUN_0017ace8,match,0,"takes an object out of the list, whose links are at the offset the list keeps; in src/game/unsorted/unlink_at_offset.cpp"
-25,0017b108,FUN_0017b108,match,0,stores the main halfword at +0x1A and marks it changed; returns whether the voices are up; in src/game/unsorted/voice_main_halfword.cpp
+25,0017b108,FUN_0017b108,match,0,stores the main halfword at +0x1A and marks it changed; returns whether the voices are up; in src/sdk/voice_main_halfword.cpp
 25,0018ba2c,FUN_0018ba2c,match,0,takes the functions of its kind from the table at 0x687CE8; in src/game/unsorted/take_functions_by_kind.cpp
 25,00199b0c,FUN_00199b0c,match,0,"reads the character at the cursor, storing the bytes it takes when asked to; 0 without a reader or a text; in src/game/unsorted/char_cursor_read.cpp"
 25,001cd324,FUN_001cd324,match,0,"reads the character at the cursor and moves the cursor past it, storing the bytes it took when asked to; 0 without a reader or a text; in src/game/unsorted/char_cursor_read.cpp"
@@ -9632,7 +9632,7 @@ run,address,name,outcome,words_off,reason
 25,004d63b4,FUN_004d63b4,match,0,"shows itself and its collision, or hides them, by its parameters and what FUN_004de2d8 returns; in src/game/unsorted/collision_by_params.cpp"
 25,004f7a14,FUN_004f7a14,match,0,"in a room of the type 5, unless its byte at +0x1FF is 4, sets the registers 0x22A to 0x22E and plays a sound; in src/game/unsorted/room_type_5_registers.cpp"
 25,00502bc8,FUN_00502bc8,match,0,"in the room 5 sets the bit 2 of D_006890F4's flags 5 while the player is at 80 or higher, and clears it below; in src/game/unsorted/flag_by_player_height.cpp"
-25,0051ba08,FUN_0051ba08,match,0,"while its bit 12 at +0xE14 is set, goes to func_80967148 and sets its byte at +0x1D7 to 3 when its actor at +0x570 is an actor 0x144 with the bit 0, or its byte at +0xBD is 2; in src/game/unsorted/weather_tag_state_3.cpp"
+25,0051ba08,FUN_0051ba08,match,0,"while its bit 12 at +0xE14 is set, goes to func_80967148 and sets its byte at +0x1D7 to 3 when its actor at +0x570 is an actor 0x144 with the bit 0, or its byte at +0xBD is 2; in src/game/actors/En_Go/z_en_go.cpp"
 25,005a1258,FUN_005a1258,match,0,calls its method at +0x50 with each of its two pairs of bytes; in src/game/unsorted/byte_pair_methods.cpp
 25,005a12b0,FUN_005a12b0,match,0,calls its method at +0x54 with each of its two pairs of bytes; in src/game/unsorted/byte_pair_methods.cpp
 25,005eb490,FUN_005eb490,match,0,"adds a vertex: its position, its pair of coordinates and its index; in src/game/unsorted/add_vertex_with_index.cpp"
@@ -9734,7 +9734,7 @@ run,address,name,outcome,words_off,reason
 26,0012e8dc,FUN_0012e8dc,match,0,"how far a value is through the range its type gives, from 0 to 1; in src/game/unsorted/share_of_range_by_type.cpp"
 26,00135790,FUN_00135790,match,0,"takes a layout project's message window and telop, letting go of the ones it had; in src/game/unsorted/message_window_layouts.cpp"
 26,001155e8,FUN_001155e8,match,0,"a constructor: no turn, no offset, a scale of 1, and its first settings; in src/game/grezzo/unk_1155e8.cpp"
-26,00193f34,FUN_00193f34,match,0,"a constructor: sets its vtable (0x63B250), its scales to 1 and the rest to 0; in src/game/grezzo/unk_193f34.cpp"
+26,00193f34,FUN_00193f34,match,0,"a constructor: sets its vtable (0x63B250), its scales to 1 and the rest to 0; in src/sound/unk_193f34.cpp"
 26,0027af84,FUN_0027af84,match,0,mm's func_80C0E480: moves the captain back over his start by what he had sunk; in src/game/actors/En_Bsb/z_en_bsb_5.cpp
 26,002693e4,FUN_002693e4,match,0,"mm's func_80B10924: gives the piece of heart, or a purple rupee once it has been given; in src/game/actors/En_Gb2/z_en_gb2_2.cpp"
 26,00109234,_ZN9Unk109234C1Ev,near_miss,29,writes through a moving pointer where the game keeps the object in r0
@@ -10026,8 +10026,8 @@ run,address,name,outcome,words_off,reason
 26,005b39b0,FUN_005b39b0,match,0,shows its contents unless they already show; in src/game/unsorted/open_and_contents_animations.cpp
 26,005c4da4,FUN_005c4da4,match,0,"sets a place block to its start: no offset, full scale, white; in src/game/unsorted/place_block_start.cpp"
 26,005c4e14,FUN_005c4e14,match,0,"the same start as FUN_005c4da4, handed back to the caller; in src/game/unsorted/place_block_start.cpp"
-26,005d43b4,FUN_005d43b4,match,0,sets the decay rate at +0xC from its number; in src/game/unsorted/decay_rate_from_number.cpp
-26,005d4468,FUN_005d4468,match,0,sets the decay rate at +8 from its number; in src/game/unsorted/decay_rate_from_number.cpp
+26,005d43b4,FUN_005d43b4,match,0,sets the decay rate at +0xC from its number; in src/sound/unk_5d43b4.cpp
+26,005d4468,FUN_005d4468,match,0,sets the decay rate at +8 from its number; in src/sound/unk_5d43b4.cpp
 26,005e94a8,FUN_005e94a8,match,0,the settings a material starts with; in src/game/unsorted/material_start_settings.cpp
 26,005ee038,FUN_005ee038,match,0,scales a matrix's three columns by a vector; in src/game/unsorted/scale_matrix_columns.cpp
 26,005f0a7c,FUN_005f0a7c,match,0,"moves to a new state, with its animation when the last one asked for it; in src/game/unsorted/change_state_with_animation.cpp"
@@ -10177,8 +10177,8 @@ run,address,name,outcome,words_off,reason
 26,005d411c,FUN_005d411c,match,0,"sets the float at +0xC4, not below 0; in src/game/unsorted/float_c4_not_negative.cpp"
 26,00192974,UiTitleBar_SetDay,match,0,sets the frame of the player at +0x174 to a day; in src/game/unsorted/title_bar_day.cpp
 26,005da6a8,FUN_005da6a8,match,0,"sets a float, a word and a byte and clears the word between them; in src/game/unsorted/float_164_and_words.cpp"
-26,005d442c,FUN_005d442c,match,0,clears the first byte and sets the float at +4 to ten times its argument; in src/game/unsorted/byte_zero_and_ten_times.cpp
-26,0019a150,FUN_0019a150,match,0,clears two floats and two words; in src/game/unsorted/four_zero_words_two_floats.cpp
+26,005d442c,FUN_005d442c,match,0,clears the first byte and sets the float at +4 to ten times its argument; in src/sound/unk_5d43b4.cpp
+26,0019a150,FUN_0019a150,match,0,clears two floats and two words; in src/sound/unk_17c7ac.cpp
 26,001c02e4,FUN_001c02e4,match,0,"sets the float at +0xD8 from 0 up, the one at +0xCC unless it is 1, and the byte at +0xE5; in src/game/unsorted/float_d8_cc_when_set.cpp"
 26,002183b8,FUN_002183b8,match,0,whether the C-Stick is near its center; in src/game/unsorted/stick_neutral.cpp
 26,00221870,FUN_00221870,match,0,whether the stick at +0x40 is near its center; in src/game/unsorted/stick_neutral.cpp
@@ -10190,13 +10190,13 @@ run,address,name,outcome,words_off,reason
 26,001952f4,FUN_001952f4,match,0,"sets the flag at +0x22C and, if asked, the float after it to 1 or 0; in src/game/unsorted/flag_22c_and_blend.cpp"
 26,005b3d84,FUN_005b3d84,match,0,plays the animation at +0x5D0 or +0x5C8 on the player at +0x5C4; in src/game/unsorted/play_anim_when_selected.cpp
 26,005d12d8,FUN_005d12d8,match,0,"clears the three words at +0x18, sets the float after them to 0.5f and the bytes to 1 and 0; in src/game/unsorted/fields_18_to_29_start.cpp"
-26,005f7e84,FUN_005f7e84,match,0,whether the float at +0x80 of one of the objects at +0x1B0 is over 0; in src/game/unsorted/node_float_positive.cpp
+26,005f7e84,FUN_005f7e84,match,0,whether the float at +0x80 of one of the objects at +0x1B0 is over 0; in src/game/grezzo/class_0063c470.cpp
 26,001dd060,FUN_001dd060,match,0,"gives the target at +0x2DC and its position, or false without one; in src/game/unsorted/target_and_pos_copy.cpp"
 26,005e6cc8,FUN_005e6cc8,match,0,copies a color to +0x1E0; in src/game/unsorted/four_color_setters.cpp
 26,005e6cd8,FUN_005e6cd8,match,0,copies a color to +0x1D0; in src/game/unsorted/four_color_setters.cpp
 26,005e6dc0,FUN_005e6dc0,match,0,copies a color to +0x1F0; in src/game/unsorted/four_color_setters.cpp
 26,005e6dd0,FUN_005e6dd0,match,0,copies a color to +0x200; in src/game/unsorted/four_color_setters.cpp
-26,005dadfc,FUN_005dadfc,match,0,"clears its fields from +0x10 on, but for 1.0f at +0x18; in src/game/unsorted/fields_10_to_1d_start.cpp"
+26,005dadfc,FUN_005dadfc,match,0,"clears its fields from +0x10 on, but for 1.0f at +0x18; in src/sound/unk_5dae28.cpp"
 26,004cfb98,FUN_004cfb98,match,0,sets the player's float at +0x11E70 to 1 and clears the halfword at +0x11E8C; in src/game/unsorted/player_b0c_one_b28_zero.cpp
 26,00610ab0,FUN_00610ab0,match,0,"returns the ratio of the floats at +0x40 and +0x38 while the byte at +0x85 is set, else 1; in src/game/unsorted/ratio_when_byte_85.cpp"
 26,00126314,FUN_00126314,match,0,sets the vector at +0xCB4 and marks it set; in src/game/unsorted/vec_cb4_and_dirty_byte.cpp
@@ -10280,7 +10280,7 @@ run,address,name,outcome,words_off,reason
 26,0046451c,FUN_0046451c,match,0,"runs the init chain at D_0068805C, sets up the shape and clears the byte at +0x28C; in src/game/unsorted/init_with_68805c.cpp"
 26,0046b7ec,FUN_0046b7ec,match,0,"starts a fade: from 0 to 1, or from 1 to 0; in src/game/unsorted/fade_start_by_byte_14.cpp"
 26,005f6b54,FUN_005f6b54,match,0,sets the frame of the player at +0x1C4 to one more than its argument; in src/game/unsorted/frame_index_plus_one.cpp
-26,001c2074,FUN_001c2074,match,0,"sets up its fields: 0, 6.25f, 0 and the bytes 1, 0 and 0; in src/game/unsorted/record_10_start.cpp"
+26,001c2074,FUN_001c2074,match,0,"sets up its fields: 0, 6.25f, 0 and the bytes 1, 0 and 0; in src/sound/unk_1c2074.cpp"
 26,0061232c,FUN_0061232c,match,0,whether the player at +0x1C0 exists and is past frame 0; in src/game/unsorted/player_1c0_frame.cpp
 26,006030a0,FUN_006030a0,match,0,"sets the frame of the player at +0x1C0, if it has one; in src/game/unsorted/player_1c0_frame.cpp"
 26,0026f724,FUN_0026f724,match,0,makes a bubble at the actor on the frames a mask picks; in src/game/unsorted/bubble_on_masked_frames.cpp
@@ -10302,7 +10302,7 @@ run,address,name,outcome,words_off,reason
 26,00503484,FUN_00503484,match,0,starts an animation at two thirds of its speed and clears the byte at +0x3BD; in src/game/unsorted/player_anim_two_thirds.cpp
 26,004ae908,FUN_004ae908,match,0,starts the animation 5 and sets the function at +0x5E24 to FUN_003e8a74; in src/game/unsorted/animation_5_then_3e8a74.cpp
 26,00610d20,FUN_00610d20,match,0,gives the pane's part at +0x28 a position; in src/game/unsorted/pane_part_position.cpp
-26,0021eff4,FUN_0021eff4,match,0,"resets a triangle's hit info and its distance, and returns true; in src/game/unsorted/tris_element_reset.cpp"
+26,0021eff4,FUN_0021eff4,match,0,"resets a triangle's hit info and its distance, and returns true; in src/game/z_collision_check.cpp"
 26,00611130,FUN_00611130,match,0,places a point from 0 to 1 in the rectangle of the pane at +0x258; in src/game/unsorted/point_in_pane_rect.cpp
 26,0011f758,FUN_0011f758,match,0,moves the state 1 on to 3; in src/game/unsorted/fade_state_1_to_3.cpp
 26,0023af14,FUN_0023af14,match,0,spawns the soft sprite EFFECT_SS_STICK at a position; in src/game/unsorted/soft_sprite_spawns.cpp
@@ -10346,7 +10346,7 @@ run,address,name,outcome,words_off,reason
 26,00289f98,FUN_00289f98,match,0,"sets a vector to three random numbers, each times a scale; in src/game/unsorted/random_vec_scaled.cpp"
 26,005f28c4,FUN_005f28c4,match,0,"shows a frame of the animation at +0x288, or none for a negative one; in src/game/unsorted/show_frame_or_none_2.cpp"
 26,005f0920,FUN_005f0920,match,0,"shows the frame after the given one of the animation at +0x2A4, or none for a negative one; in src/game/unsorted/show_frame_or_none_2.cpp"
-26,005dae28,FUN_005dae28,match,0,"sets a record up with FUN_001c2074, then the fields after it; in src/game/unsorted/record_then_fields_10_to_1d.cpp"
+26,005dae28,FUN_005dae28,match,0,"sets a record up with FUN_001c2074, then the fields after it; in src/sound/unk_5dae28.cpp"
 26,003b6a30,FUN_003b6a30,match,0,turns the limb 18 by the angle at +0x56BC; in src/game/unsorted/limb_18_by_56bc.cpp
 26,001dd020,FUN_001dd020,match,0,"shows a frame of the layout's animation ""number""; in src/game/unsorted/number_anim_frame.cpp"
 26,002bcf2c,FUN_002bcf2c,near_miss,3,"the C keeps the matrix in another register across the zero vector's stores, one instruction more than the game"
@@ -10796,7 +10796,7 @@ run,address,name,outcome,words_off,reason
 26,004a45c0,FUN_004a45c0,match,0,starts its squatting dance; in src/game/actors/En_Rd/z_en_rd_5.cpp
 26,004aa088,FUN_004aa088,match,0,"sets up its collision and model, and takes the next block number; in src/game/actors/Obj_Skateblock/z_obj_skateblock_2.cpp"
 26,004aec7c,FUN_004aec7c,match,0,"rolls until it hits something, then breaks; in src/game/actors/En_Hakurock/z_en_hakurock_3.cpp"
-26,004c8100,FUN_004c8100,match,0,"sets up its scale, collider, shadow and model; in src/game/actors/Item_B_Heart/z_item_b_heart_3.cpp"
+26,004c8100,FUN_004c8100,match,0,"sets up its scale, collider, shadow and model; in src/game/actors/Actor_249/z_actor_249.cpp"
 26,004e9868,EffKamejimaWave_Draw,match,0,EffKamejimaWave_Draw: draws its model wider and taller; in src/game/actors/Eff_Kamejima_Wave/z_eff_kamejima_wave_2.cpp
 26,0051986c,FUN_0051986c,match,0,"goes on to its next state after the event, else plays one of its two animations; in src/game/actors/En_Zos/z_en_zos_7.cpp"
 26,00520a2c,FUN_00520a2c,match,0,plays its animations 13 and 14 in turn and tells when each ends; in src/game/actors/En_An/z_en_an_5.cpp
@@ -11239,8 +11239,8 @@ run,address,name,outcome,words_off,reason
 26,003a863c,FUN_003a863c,match,0,"draws itself, with or without what it holds; in src/game/unsorted/draw_with_eyes_or_held_model.cpp"
 26,00487764,FUN_00487764,match,0,draws one of its three models; in src/game/unsorted/draw_one_of_three_models.cpp
 26,00521eb8,FUN_00521eb8,match,0,"waits, then sets its leaves back and starts to grow; in src/game/actors/En_Raf/z_en_raf_3.cpp"
-26,005d7a74,FUN_005d7a74,match,0,"stops the ones that are playing, over the time it is given if there is one; in src/game/unsorted/stop_playing_nodes.cpp"
-26,001d0f28,FUN_001d0f28,match,0,"stops the ones that are playing, and lets go of all of them; in src/game/unsorted/stop_playing_nodes.cpp"
+26,005d7a74,FUN_005d7a74,match,0,"stops the ones that are playing, over the time it is given if there is one; in src/sound/unk_5d7a74.cpp"
+26,001d0f28,FUN_001d0f28,match,0,"stops the ones that are playing, and lets go of all of them; in src/sound/unk_5d7a74.cpp"
 26,003bd64c,FUN_003bd64c,match,0,looks for the other fish; in src/game/actors/En_Fish2/z_en_fish2_5.cpp
 26,004c15c4,FUN_004c15c4,match,0,makes a model of the object it has; in src/game/unsorted/model_of_an_object.cpp
 26,0016083c,FUN_0016083c,match,0,"makes a model of an object, and counts it; in src/game/unsorted/model_of_an_object.cpp"
@@ -11707,7 +11707,7 @@ run,address,name,outcome,words_off,reason
 28,00151f6c,FUN_00151f6c,match,0,"starts the sound frames again and signals the event; in src/game/unsorted/sound_frame_state.cpp"
 28,00151fa8,FUN_00151fa8,match,0,"clears the event and stops the sound frames; in src/game/unsorted/sound_frame_state.cpp"
 28,001b4678,FUN_001b4678,match,0,"a thread that runs a callback and passes both channels' samples on each time it is woken; in src/game/unsorted/sound_frame_thread.cpp"
-28,001b5740,FUN_001b5740,match,0,"the constructor of the class with the vtable at 0x63B4E4; in src/game/unsorted/class_0063b4e4.cpp"
+28,001b5740,FUN_001b5740,match,0,the constructor of the class with the vtable at 0x63B4E4; in src/sound/unk_63b4e4.cpp
 28,001d04a8,FUN_001d04a8,match,0,"waits for the next sound frame, or for the event while the frames are stopped; in src/game/unsorted/sound_frame_state.cpp"
 28,00105730,FUN_00105730,near_miss,20,"7 forms; starts the file loader thread: the callbacks and stack arguments are stored in another order"
 28,00107580,FUN_00107580,near_miss,25,"7 forms; starts a queue's thread: the callbacks and stack arguments are stored in another order"
@@ -11739,11 +11739,11 @@ run,address,name,outcome,words_off,reason
 29,00179c74,Unk7CD980_Ctor,match,0,the constructor of the singleton at 0x7CD980: builds its members and clears its last three bytes; in src/game/unsorted/unk_7cd980_ctor.cpp
 29,0019989c,FUN_0019989c,match,0,copies up to the capacity from the object at +0x90; in src/game/unsorted/copy_up_to_capacity.cpp
 29,001b56ec,FUN_001b56ec,near_miss,8,the wait's stack layout; best on RVCT 4.1
-29,001cc504,FUN_001cc504,match,0,"passes a byte on to every voice, and keeps it; in src/game/unsorted/byte_to_every_voice.cpp"
+29,001cc504,FUN_001cc504,match,0,"passes a byte on to every voice, and keeps it; in src/sound/unk_5d60f8.cpp"
 29,001cfd04,FUN_001cfd04,match,0,"gets the event to send on, and keeps it in place of the handle there; in src/game/unsorted/infrared_events.cpp"
 29,001d55ac,FUN_001d55ac,match,0,"gets the event to receive on, and keeps it in place of the handle there; in src/game/unsorted/infrared_events.cpp"
 29,001d5d00,FUN_001d5d00,match,0,"gets the event for the connection's status, and keeps it in place of the handle there; in src/game/unsorted/infrared_events.cpp"
-29,001d6f38,FUN_001d6f38,match,0,"stops the player, and FUN_001da174's object with it unless its byte at +0x138 is set; in src/game/unsorted/stop_with_1da174.cpp"
+29,001d6f38,FUN_001d6f38,match,0,"stops the player, and FUN_001da174's object with it unless its byte at +0x138 is set; in src/sound/unk_1d6f38.cpp"
 29,001e1030,SeqPlayerMgr_Dtor,match,0,the sequence player manager's destructor: destroys its members; in src/game/unsorted/seq_player_mgr_dtor.cpp
 29,0031cff8,FUN_0031cff8,match,0,"frees the collision, the model at +0x410, the block at +0x420 and the skeleton; in src/game/unsorted/free_collision_model_410.cpp"
 29,0038db98,FUN_0038db98,match,0,"the grotto hole's destroy: frees the cylinder, the block at +0x258 and the model; in src/game/actors/Door_Ana/z_door_ana_2.cpp"
@@ -11804,7 +11804,7 @@ run,address,name,outcome,words_off,reason
 29,0060b364,FUN_0060b364,near_miss,9,the shape of the branches differs
 29,0060b690,FUN_0060b690,match,0,"asks the object at +8 first, while it is on, and then FUN_0060ce0c; in src/game/unsorted/ask_object_first.cpp"
 29,00614590,FUN_00614590,near_miss,2,two registers are swapped
-29,00618230,FUN_00618230,match,0,"passes on the value within a day that the object at +0x34 returns, as steps of 1440; in src/game/unsorted/value_within_a_day.cpp"
+29,00618230,FUN_00618230,match,0,"passes on the value within a day that the object at +0x34 returns, as steps of 1440; in src/game/grezzo/class_0063d224.cpp"
 29,00619158,__sti___18_entries_771de8_cpp_64e85da1,match,0,the static constructor of the 150 entries at 0x771DE8 and the three floats after them; in src/game/unsorted/entries_771de8.cpp
 29,001042c8,FUN_001042c8,near_miss,1,0x4000000 comes from the literal pool in the game; the C builds it with a mov
 29,001091ac,FUN_001091ac,match,0,a destructor: deletes its two textures; in src/game/unsorted/delete_two_textures.cpp
@@ -11817,7 +11817,7 @@ run,address,name,outcome,words_off,reason
 29,00164bf8,FUN_00164bf8,match,0,returns the block after what FUN_0017b7d8 makes; in src/game/unsorted/block_past_17b7d8.cpp
 29,0016b620,FUN_0016b620,near_miss,5,register choice and one instruction's place
 29,0017aae0,DSP_ReadPipeIfPossible_WithSession,match,0,"reads a pipe of the program's session, or fails without one; in src/game/unsorted/read_dsp_pipe.cpp"
-29,00194ac0,FUN_00194ac0,match,0,"the constructor of the class at vtable 0x63B5F4: its bases, words set to zero and eight parts; RVCT 4.1; in src/sdk/unk_63b5f4_ctor.cpp"
+29,00194ac0,FUN_00194ac0,match,0,"the constructor of the class at vtable 0x63B5F4: its bases, words set to zero and eight parts; RVCT 4.1; in src/sound/unk_63b5f4.cpp"
 29,001b41fc,FUN_001b41fc,near_miss,12,the order of the member set-up
 29,001cbaa0,FUN_001cbaa0,near_miss,42,"matches in a file of its own, but the state it uses is defined with FUN_001d04a8, which is then inlined into it"
 29,002268f0,FUN_002268f0,near_miss,2,changes the player's function and keeps the skeleton's byte at +0x5E: the game reaches it from a pointer to skelAnime + 0x3C
@@ -11864,7 +11864,7 @@ run,address,name,outcome,words_off,reason
 29,005b4bf8,FUN_005b4bf8,near_miss,9,the game keeps the member's address in a register for the inlined destructor
 29,005b517c,FUN_005b517c,match,0,destroys the frame's two parts; in src/game/unsorted/destroy_two_parts.cpp
 29,005d46d4,FUN_005d46d4,near_miss,7,the four values are stored with one stm in the game; best on RVCT 4.1
-29,005daa34,FUN_005daa34,match,0,pauses the player's voices once and sets its state to 4; in src/game/unsorted/pause_voices_state_4.cpp
+29,005daa34,FUN_005daa34,match,0,pauses the player's voices once and sets its state to 4; in src/sound/unk_5daa34.cpp
 29,005daf7c,FUN_005daf7c,near_miss,12,the arguments are kept in other registers
 29,005ed1a4,FUN_005ed1a4,match,0,sets the text's size to 0x20000 or 0x30000 and passes it to its two parts; in src/game/unsorted/text_size_for_two_parts.cpp
 29,005f3808,FUN_005f3808,match,0,"shows the entry's widgets, or hides both; in src/game/unsorted/show_or_hide_entry_widgets.cpp"
@@ -12010,7 +12010,7 @@ run,address,name,outcome,words_off,reason
 29,005a1cf0,FUN_005a1cf0,match,0,the constructor of the button's state; in src/game/unsorted/button_state_ctor.cpp
 29,005b4ff4,ScheduleData_SetAlarm,near_miss,3,the address of the static's guard is formed from the other end
 29,005d1bb8,FUN_005d1bb8,near_miss,10,the two stack arguments are loaded with one ldrd in the game
-29,005d6260,FUN_005d6260,match,0,sets the output mode of every voice in the list; in src/game/unsorted/set_voices_output_mode.cpp
+29,005d6260,FUN_005d6260,match,0,sets the output mode of every voice in the list; in src/sound/unk_5d60f8.cpp
 29,006150cc,FUN_006150cc,match,0,slot 0 of the button's handler: starts the window's sound when it is the current window; in src/game/unsorted/start_current_window_sound.cpp
 29,00619728,FUN_00619728,skipped,,the static constructor of an object other files use by name
 29,0061b00c,FUN_0061b00c,skipped,,the static constructor of an object other files use by name
@@ -12090,7 +12090,7 @@ run,address,name,outcome,words_off,reason
 29,0013ba44,FUN_0013ba44,match,0,loads the schedule's file and finds its three tables; in src/game/unsorted/load_schedule_tables.cpp
 29,0014ed64,FUN_0014ed64,match,0,makes the two loaders and gives them their files; in src/game/unsorted/make_two_loaders.cpp
 29,00177b0c,FUN_00177b0c,near_miss,2,the offset is added in two steps in the game
-29,0017c7ac,FUN_0017c7ac,match,0,the constructor of the sound player's voices; in src/sdk/unk_17c7ac_ctor.cpp
+29,0017c7ac,FUN_0017c7ac,match,0,the constructor of the sound player's voices; in src/sound/unk_17c7ac.cpp
 29,00182048,FUN_00182048,match,0,"the file's data, if it has been read; in src/game/unsorted/file_data_if_read.cpp"
 29,00194780,FUN_00194780,near_miss,14,the list's address is stepped through the object in the game
 29,0019944c,FUN_0019944c,near_miss,4,the format's number is compared in another register
@@ -12113,7 +12113,7 @@ run,address,name,outcome,words_off,reason
 29,005345f0,FUN_005345f0,near_miss,6,two saved registers are swapped
 29,0059c468,FUN_0059c468,near_miss,7,the game keeps the address of the material's block in a register
 29,0059de40,FUN_0059de40,match,0,the constructor of a map's entry; in src/game/unsorted/map_entry_ctor.cpp
-29,005da91c,FUN_005da91c,match,0,"stops the stream's sound, and tells who asked; in src/game/unsorted/stop_stream_sound.cpp"
+29,005da91c,FUN_005da91c,match,0,"stops the stream's sound, and tells who asked; in src/sound/unk_5da91c.cpp"
 29,005dae64,FUN_005dae64,near_miss,19,the size is rounded up in other registers
 29,005e6688,FUN_005e6688,near_miss,18,the game keeps an inlined call's arguments in registers of their own
 29,005ebe90,FUN_005ebe90,match,0,sets the stencil test and its three operations from this description; in src/game/unsorted/set_stencil_state.cpp
@@ -12212,7 +12212,7 @@ run,address,name,outcome,words_off,reason
 29,0059c8d8,FUN_0059c8d8,near_miss,7,the two branches share one call in the game
 29,0059ce44,FUN_0059ce44,near_miss,7,the two branches share one call in the game
 29,005a084c,FUN_005a084c,near_miss,17,the four numbers are converted in another order
-29,005d7b44,FUN_005d7b44,match,0,"counts every voice's delay down, and starts the ones that are due; in src/game/unsorted/count_voice_delays.cpp"
+29,005d7b44,FUN_005d7b44,match,0,"counts every voice's delay down, and starts the ones that are due; in src/sound/unk_5d7b44.cpp"
 29,005eca2c,FUN_005eca2c,near_miss,0,"table row: the code matches, but the row of 0x167464 also holds the function at +0x34, which it calls"
 29,00600704,FUN_00600704,near_miss,6,the flags are loaded into another register
 29,00612160,FUN_00612160,near_miss,11,the inlined string compare uses other registers
@@ -12446,7 +12446,7 @@ run,address,name,outcome,words_off,reason
 33,002240f8,FUN_002240f8,match,0,sets a model's scale; in src/game/unsorted/set_model_scale.cpp
 33,0017def4,FUN_0017def4,match,0,"sets the animation of the model's skeleton player, if it has one; in src/game/unsorted/set_model_skel_player_anim.cpp"
 33,00196a58,FUN_00196a58,match,0,"hands FUN_001b8b3c an area's size and those of two textures, in blocks of eight pixels; in src/game/unsorted/texture_block_counts.cpp"
-33,001d0f1c,FUN_001d0f1c,match,0,unlinks an entry from the list at +0x1DC; in src/game/unsorted/unlink_from_1dc.cpp
+33,001d0f1c,FUN_001d0f1c,match,0,unlinks an entry from the list at +0x1DC; in src/sound/unk_1b5c30.cpp
 33,005e1ae4,FUN_005e1ae4,match,0,"sets the first array of the object 0x5E17F8 fills, and the count of its entries; in src/game/unsorted/vertex_array_setters.cpp"
 33,005e17b8,FUN_005e17b8,match,0,"sets the indices of the object 0x5E17F8 fills, and their count; in src/game/unsorted/vertex_array_setters.cpp"
 33,0013ef10,FUN_0013ef10,match,0,"calls FUN_0013ef14, the function after it, so its tail branch is a NOP in the game; in src/game/unsorted/virtual_to_physical_2.cpp"
@@ -13009,7 +13009,7 @@ run,address,name,outcome,words_off,reason
 41,00608a44,FUN_00608a44,near_miss,33,"writes a number with the language's digits and its thousands separator, or only counts its size; the registers of the place count, the separator and the language differ, and the game sets the group size of 3 in every case; tried the declarations in many orders, the group size in and out of the branch and the end as one or two returns"
 41,0060946c,FUN_0060946c,match,0,"whether a number takes a plural in a language: never in 0, 10 and 11, from 2 or below -1 in two others, for all but 1 and -1 in the rest; in src/game/grezzo/message_language.cpp"
 41,00612b28,FUN_00612b28,match,0,"the value a message's code asks for, by a switch over the value source's slots; in src/game/grezzo/class_0063d224_2.cpp"
-41,006146f0,FUN_006146f0,match,0,passes its argument to slot 4 of the first vtable: slot 4 of the vtable at 0x63B4C8; in src/game/grezzo/class_0063b4a8.cpp
+41,006146f0,FUN_006146f0,match,0,passes its argument to slot 4 of the first vtable: slot 4 of the vtable at 0x63B4C8; in src/sound/unk_63b4a8.cpp
 41,006146fc,FUN_006146fc,match,0,a button held on the class at vtable 0x63A7FC: slot 1 of its listener; in src/game/grezzo/class_0063a7fc.cpp
 41,00614724,FUN_00614724,match,0,retry (the class is declared now): a button let go on the class at vtable 0x63A7FC: slot 2 of its listener; in src/game/grezzo/class_0063a7fc.cpp
 41,0061473c,FUN_0061473c,near_miss,10,"retry (the listener's parameters are known now): a button held on the layout whose listener table is at 0x63C45C: its slot 1; the game keeps this stepped back in r3, armcc in a saved register; tried the busy test in place and as members"
@@ -13351,7 +13351,7 @@ run,address,name,outcome,words_off,reason
 47,00130ee8,_ZN9Unk193F3412FUN_00130ee8Ev,match,0,"one step of a player: its fades, what they come to, and what that gives its voice; about 30 forms before the one that matches"
 47,00193e1c,_ZN9Unk193F3412FUN_00193e1cEi,match,0,"stops a player, after a fade when it has steps to take"
 47,00193ee8,_ZN9Unk193F3412FUN_00193ee8Efi,match,0,starts a fade of a player over a number of steps
-47,00155050,_ZN9Unk5D413812FUN_00155050EP9Unk193F34,match,0,gives a player's owner a new priority for it; in src/sound/unk_193f34.cpp
+47,00155050,_ZN9Unk5D413812FUN_00155050EP9Unk193F34,match,0,gives a player's owner a new priority for it; in src/sound/unk_5d4138.cpp
 47,005d4138,_ZN9Unk5D413812FUN_005d4138EP9Unk193F34,match,0,retry (the function it leads to has its own row): puts a player in its owner's list by priority
 47,005d69cc,_ZN9Unk5D635012FUN_005d69ccEv,match,0,retry (taking an entry out of a list goes through a position): waits for a stream's tasks and closes its file
 47,005d4178,_ZN9Unk193F3412FUN_005d4178Eh,match,0,a player's byte at +0x99; now a method in src/sound/unk_193f34.cpp

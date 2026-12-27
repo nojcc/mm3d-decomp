@@ -6,7 +6,6 @@
 
 extern "C" {
 
-void* FUN_001563c0(void); // 0x1563C0
 extern char D_0063BE00;
 
 void FUN_00141408(void) {

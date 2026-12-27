@@ -6,8 +6,6 @@ typedef struct Unk1B4654 Unk1B4654;
 
 extern "C" {
 
-void FUN_001b4654(Unk1B4654* self, s32 index, s32* a, s32* b); // 0x1B4654
-
 void FUN_0016296c(s32 index, s32* a, s32* b) {
     FUN_001b4654((Unk1B4654*)&D_007C1704, index, a, b);
 }

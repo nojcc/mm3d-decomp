@@ -10,8 +10,6 @@ extern "C" {
 
 #define NA_SE_EV_PLATE_LIFT_LEVEL 0x1000359 // SFX_FLAG folded in
 
-s32 FUN_00289f84(PlayState* play, ActorPathing* actorPath); // 0x289F84, where mm passes MoveWithoutGravityReverse
-
 s32 func_80AF6DE0(PlayState* self, ActorPathing* actorPathing) {
     Actor* actor = actorPathing->actor;
     s32 ret = false;

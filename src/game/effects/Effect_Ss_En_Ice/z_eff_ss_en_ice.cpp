@@ -33,7 +33,6 @@ typedef enum EffectSsEnIceType {
 #define PARAMS ((EffectSsEnIceInitParams*)initParamsx)
 
 void EffectSsEnIce_UpdateFlying(PlayState* play, u32 index, EffectSs* self); // 0x499D4C
-void EffectSsEnIce_Update(PlayState* play, u32 index, EffectSs* self);       // 0x4F3984
 void EffectSsEnIce_Draw(PlayState* play, u32 index, EffectSs* self);         // 0x499A84
 
 u32 EffectSsEnIce_Init(PlayState* play, u32 index, EffectSs* self, void* initParamsx) {

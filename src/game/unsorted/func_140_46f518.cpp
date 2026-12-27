@@ -11,8 +11,6 @@ typedef struct Unk261274 {
 
 extern "C" {
 
-void FUN_0046f518(void); // 0x46F518, not read yet
-
 void FUN_00261274(void* arg0, Unk261274* arg1) {
     arg1->unk_140 = FUN_0046f518;
     arg1->unk_144 = 0;

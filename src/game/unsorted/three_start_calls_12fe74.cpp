@@ -5,9 +5,7 @@
 
 extern "C" {
 
-void FUN_0012f878(u8 value);  // 0x12F878
 void FUN_0012fc2c(u32 value); // 0x12FC2C
-void FUN_0012fe90(void);      // 0x12FE90
 
 void FUN_0012fe74(void) {
     FUN_0012f878(0);

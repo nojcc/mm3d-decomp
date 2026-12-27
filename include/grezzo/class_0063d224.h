@@ -182,7 +182,6 @@ bool FUN_00196c24(s32 language);                                   // 0x196C24: 
 bool FUN_0060946c(s32 language, s32 number);                       // 0x60946C: true if it takes a plural
 bool Message_ParseText(UnkMessageParser* parser, const UnkEncodedString* text, Unk63D224Handler* handler); // 0x17EB24
 s32 FUN_0010030c(u16* out, u32 size, const u16* format, ...); // 0x10030C: swprintf
-u32 FUN_0010048a(const u16* str);                             // 0x10048A (Thumb): a u16 string's length
 u16 FUN_00608e78(u16 c);                                      // 0x608E78
 
 wchar_t* wcscpy(wchar_t* out, const wchar_t* str); // 0x100380

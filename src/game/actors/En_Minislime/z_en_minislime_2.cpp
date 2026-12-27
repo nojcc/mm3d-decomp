@@ -45,8 +45,6 @@ void EnMinislime_MoveToGekko(EnMinislime* self, PlayState* play) {
 
 #define NA_SE_EN_SLIME_JUMP2 0x1000542
 
-void EnMinislime_GrowAndShrink(EnMinislime* self, PlayState* play);
-
 void EnMinislime_SetupGrowAndShrink(EnMinislime* self) {
     self->collider.base.ocFlags1 |= OC1_ON;
     self->collider.base.acFlags |= AC_ON;

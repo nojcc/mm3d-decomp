@@ -52,6 +52,7 @@ void func_80A3A210(EnElfgrp* self, PlayState* play);                            
 s32 EnElfgrp_GetHeldFairiesCount(PlayState* play, s32 type);                                // 0x3762A8
 void EnElfgrp_SpawnStrayFairies(EnElfgrp* self, PlayState* play, s32 count, s32 fairyType); // 0x2A2FFC
 void func_80A3A4AC(EnElfgrp* self, PlayState* play);                                        // 0x33212C
+void func_80A3A484(EnElfgrp* self, PlayState* play);                                        // 0x373B8C
 
 #ifdef __cplusplus
 }

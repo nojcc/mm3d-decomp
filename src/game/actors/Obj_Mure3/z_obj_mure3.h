@@ -28,6 +28,10 @@ void func_8098F598(ObjMure3* self);
 void func_8098F5AC(ObjMure3* self, PlayState* play); // 0x2D2148
 void func_8098F5D0(ObjMure3* self);                  // 0x288FFC
 void func_8098F5E4(ObjMure3* self, PlayState* play); // 0x519C0C
+void func_8098F040(ObjMure3* self, PlayState* play); // 0x413160
+void func_8098F110(ObjMure3* self, PlayState* play); // 0x46C1F8
+void func_8098F220(ObjMure3* self, PlayState* play); // 0x3BA50C
+void func_8098F680(ObjMure3* self, PlayState* play); // 0x517FC8
 
 #ifdef __cplusplus
 }

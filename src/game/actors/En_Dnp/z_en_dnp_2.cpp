@@ -10,7 +10,6 @@
 extern "C" {
 
 extern MsgScript sDnpMsgScript[];
-void func_80B3D2D4(EnDnp* self, PlayState* play);
 
 void func_80B3D3F8(EnDnp* self, PlayState* play) {
     if (MsgEvent_RunScript(&self->actor, play, sDnpMsgScript, NULL, &self->msgScriptPos)) {

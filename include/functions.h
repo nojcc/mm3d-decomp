@@ -842,7 +842,6 @@ s32 BgCheck_CameraLineTest1(CollisionContext* colCtx, Vec3f* posA, Vec3f* posB, 
                             s32* bgId);                             // 0x1C003C
 Vec3f* OLib_Vec3fDistNormalize(Vec3f* dest, Vec3f* a, Vec3f* b);    // 0x3F04F4, as in zeldaret/oot
 void OLib_AddVecGeoToVec3f(Vec3f* dest, Vec3f* a, VecGeo* geo);     // 0x1B029C: mm's, the sum through dest
-UiScreenContext* UiScreenContext_Get(void);                         // 0x1B01B4
 s32 Camera_SetViewParam(Camera* camera, s32 viewFlag, void* param); // 0x21B4A4
 s32 Camera_ChangeStatus(Camera* camera, s16 status);                // 0x181E20
 void Camera_Init(Camera* camera, View* view, CollisionContext* colCtx, struct PlayState* play); // 0x16B388
@@ -1167,7 +1166,6 @@ s32 FUN_0016a300(struct Unk16A300* self, void* arg);
 struct Unk1807B8;
 s32 FUN_001807b8(struct Unk1807B8* self, void* arg);
 u32 FUN_004de2d8(CollisionContext* colCtx, u32 mask);
-void FUN_004d6380(struct Actor* thisx, struct PlayState* play);
 void* FUN_005fd870(void); // 0x5FD870: takes what its callers were given and returns the object
 s32 FUN_0060ca2c(void* self, void* arg);
 struct Unk199900;
@@ -1454,10 +1452,8 @@ void FUN_00587078(struct Unk57BBE8* self, struct PlayState* play);
 void FUN_003d49ac(struct EnRd* self, struct PlayState* play);
 struct Unk4C8100;
 void FUN_00528848(struct Unk4C8100* self, struct PlayState* play);
-void FUN_003306a0(struct EnZos* self, struct PlayState* play);
 void FUN_00556fb8(struct EnThiefbird* self, struct PlayState* play);
 void EnFirefly_DisturbDiveAttack(struct EnFirefly* self, struct PlayState* play);
-void EnKitan_WaitForPrizeTextboxClosed(struct EnKitan* self, struct PlayState* play);
 s32 PTMU_GetStepHistory();
 s32 Y2RU_SetRotation();
 s32 Y2RU_SetSendingU(u32 handle, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
@@ -1890,6 +1886,57 @@ const void* FUN_001d1f20(const void* f);                                        
 void svcSleepThread(s64 nanoseconds);                                             // 0x10FE28
 void FUN_0014e9d4(void);                                      // 0x14E9D4: what the game's loops do while they wait
 void FUN_00192c18(void* heap, void* block, const char* name); // 0x192C18: names a heap's block
+// EnPoh calls it too (mm's func_80B2DDF8).
+void EnBigpo_AdjustPoAlpha(void* self, s32 alphaDiff); // 0x2AF040
+// MM3D's: a second form of Cutscene_ActorTranslateAndYaw (0x296A54), not byte-identical to it. DemoGetitem calls it
+// where mm calls Cutscene_ActorTranslate.
+void FUN_003f1b20(struct Actor* actor, struct PlayState* play, s32 cueChannel); // 0x3F1B20
+u32 FUN_0010048a(const u16* str);            // 0x10048A (Thumb): a u16 string's length
+void FUN_001515dc(void* obj);                // 0x1515DC: calls slot 12 of obj's vtable when obj is not NULL
+s16 Play_GetOriginalSceneId(s16 sceneId);    // 0x1908F8
+void FUN_0011bea4(void* self, u32 a, u32 b); // 0x11BEA4
+void FUN_0012fe90(void);                     // 0x12FE90
+void FUN_0014efd0(void);                     // 0x14EFD0
+void Actor_ContinueText(struct PlayState* play, struct Actor* actor, u16 textId);      // 0x2A3204
+u8 CFGU_GetSystemLanguage(void);                                                       // 0x13C784
+void EffectSsEnIce_Update(struct PlayState* play, u32 index, struct EffectSs* self);   // 0x4F3984
+void FUN_001082bc(void);                                                               // 0x1082BC
+void FUN_001082d0(void);                                                               // 0x1082D0
+void FUN_001082e4(void);                                                               // 0x1082E4
+void FUN_0012f878(u8 value);                                                           // 0x12F878
+bool FUN_0012f8f4(void);                                                               // 0x12F8F4
+void FUN_0012f940(void* value);                                                        // 0x12F940
+s32 FUN_001303c0(void);                                                                // 0x1303C0
+void FUN_0013470c(struct Unk13470C* self, u32 a, u32 b, void* arg, u32 c);             // 0x13470C
+void FUN_0013653c(u32* out);                                                           // 0x13653C: stores 1
+void FUN_0013c774(void* self);                                                         // 0x13C774
+u32 FUN_0013f438(void);                                                                // 0x13F438
+void* FUN_001563c0(void);                                                              // 0x1563C0
+void FUN_00156b38(struct Unk156B38* self, u32 arg1, u32 arg2, u32 arg3, u32 arg4);     // 0x156B38
+void FUN_001637f4(bool enable);                                                        // 0x1637F4
+s32 FUN_00166c7c(struct Unk166C7C* self);                                              // 0x166C7C
+void FUN_0016ae80(void);                                                               // 0x16AE80
+u32 FUN_0017a7e8(void);                                                                // 0x17A7E8
+void FUN_001b4654(struct Unk1B4654* self, s32 index, s32* a, s32* b);                  // 0x1B4654
+s32 FUN_0036cb04(struct PlayState* play);                                              // 0x36CB04
+void FUN_0043f670(void* arg0, s32 limbIndex, MtxF* mtx, struct Actor* thisx);          // 0x43F670
+void FUN_0046f518(void);                                                               // 0x46F518
+void FUN_0056eddc(struct Unk4A5810* self, struct PlayState* play);                     // 0x56EDDC
+void FUN_005a08c8(void);                                                               // 0x5A08C8
+void* FUN_005a1bfc(void);                                                              // 0x5A1BFC
+void FUN_005a9430(char* arg);                                                          // 0x5A9430
+void FUN_005d5eac(char* self);                                                         // 0x5D5EAC
+void* FUN_005d811c(void* block);                                                       // 0x5D811C
+void FUN_005eaec0(void);                                                               // 0x5EAEC0
+void* FUN_005ec1c4(void* model);                                                       // 0x5EC1C4
+void FUN_005ed1a4(struct Unk5ED1A4* self, s32 size);                                   // 0x5ED1A4
+void* FUN_006011a0(void);                                                              // 0x6011A0
+void FUN_00609e2c(void);                                                               // 0x609E2C
+void FUN_00609e5c(void);                                                               // 0x609E5C
+s32 Map_GetDungeonSceneIndex(struct PlayState* play);                                  // 0x18EFE8
+void Y2RU_GetTransferEndEvent_ToEvent(u32* handle);                                    // 0x163798
+u16 SurfaceType_GetSfxOffset(CollisionContext* colCtx, CollisionPoly* poly, s32 bgId); // 0x2095E8
+s32 SurfaceType_GetWallFlags(CollisionContext* colCtx, CollisionPoly* poly, s32 bgId); // 0x209574
 #ifdef __cplusplus
 }
 

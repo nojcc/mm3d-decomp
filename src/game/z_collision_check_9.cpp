@@ -7,8 +7,6 @@
 
 extern "C" {
 
-s32 Math3D_LineVsSph(Spheref* sphere, Linef* line);
-
 s32 CollisionCheck_LineOC_JntSph(PlayState* play, CollisionCheckContext* colChkCtx, Collider* col, Vec3f* a, Vec3f* b) {
     ColliderJntSph* jntSph = (ColliderJntSph*)col;
     s32 i;

@@ -16,8 +16,6 @@ typedef struct Unk1B676C {
 
 extern "C" {
 
-void FUN_001b3074(void* model, s32 arg1); // 0x1B3074
-
 void FUN_001b676c(Unk1B676C* self) {
     Unk1B676CObj* obj = self->unk_0;
 
@@ -26,8 +24,6 @@ void FUN_001b676c(Unk1B676C* self) {
     }
 }
 
-void FUN_001b3074(void* model, s32 arg1); // 0x1B3074
-
 void FUN_005ef494(Unk1B676C* self) {
     Unk1B676CObj* obj = self->unk_0;
 
@@ -35,8 +31,6 @@ void FUN_005ef494(Unk1B676C* self) {
         FUN_001b3074(obj, 1);
     }
 }
-
-void FUN_001b3074(void* model, s32 arg1); // 0x1B3074
 
 void FUN_005ef920(Unk1B676C* self) {
     Unk1B676CObj* obj = self->unk_0;

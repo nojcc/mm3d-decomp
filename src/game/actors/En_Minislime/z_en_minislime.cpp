@@ -15,16 +15,13 @@
 extern "C" {
 
 void EnMinislime_Disappear(EnMinislime* self, PlayState* play);
-void EnMinislime_Fall(EnMinislime* self, PlayState* play);              // 0x556CE4
-void EnMinislime_SetupGrowAndShrink(EnMinislime* self);                 // 0x300BDC
-void EnMinislime_Bounce(EnMinislime* self, PlayState* play);            // 0x55AFF4
-void EnMinislime_Idle(EnMinislime* self, PlayState* play);              // 0x5610CC
-void EnMinislime_GrowAndShrink(EnMinislime* self, PlayState* play);     // 0x55D094
-void EnMinislime_BreakFromBigslime(EnMinislime* self, PlayState* play); // 0x3067B4
-void EnMinislime_Despawn(EnMinislime* self, PlayState* play);           // 0x27ADB4
-void EnMinislime_DefeatMelt(EnMinislime* self, PlayState* play);        // 0x550BE0
-void EnMinislime_IceArrowDamage(EnMinislime* self, PlayState* play);    // 0x53EF6C
-void EnMinislime_Knockback(EnMinislime* self, PlayState* play);         // 0x279E18
+void EnMinislime_Fall(EnMinislime* self, PlayState* play);           // 0x556CE4
+void EnMinislime_Bounce(EnMinislime* self, PlayState* play);         // 0x55AFF4
+void EnMinislime_Idle(EnMinislime* self, PlayState* play);           // 0x5610CC
+void EnMinislime_Despawn(EnMinislime* self, PlayState* play);        // 0x27ADB4
+void EnMinislime_DefeatMelt(EnMinislime* self, PlayState* play);     // 0x550BE0
+void EnMinislime_IceArrowDamage(EnMinislime* self, PlayState* play); // 0x53EF6C
+void EnMinislime_Knockback(EnMinislime* self, PlayState* play);      // 0x279E18
 
 #define NA_SE_EN_SLIME_JUMP1 0x1000541
 

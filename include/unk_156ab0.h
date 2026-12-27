@@ -13,4 +13,9 @@ typedef struct Unk156AB0 {
     /* 0x18 */ u8 unk_18;
 } Unk156AB0;
 
+extern "C" {
+void FUN_00156ab0(Unk156AB0* self);            // 0x156AB0
+u8* FUN_0015aa4c(Unk156AB0* self, s32 offset); // 0x15AA4C
+}
+
 #endif

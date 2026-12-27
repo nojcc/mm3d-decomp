@@ -146,7 +146,7 @@ static void func_808BDCF0(EnDekunuts* self) {
     self->actionFunc = func_808BDD54;
 }
 
-static void func_808BDF60(EnDekunuts* self) {
+static void func_808BDF60Inline(EnDekunuts* self) {
     FUN_00512ba4(&self->skelAnime, DEKU_SCRUB_ANIM_RUN);
     self->unk_190 = 3;
     self->unk_18C = 0;
@@ -185,7 +185,7 @@ void func_808BE3FC(EnDekunuts* self, PlayState* play) {
             func_808BE294(self, false);
         } else {
             self->actor.world.rot.y = self->actor.shape.rot.y;
-            func_808BDF60(self);
+            func_808BDF60Inline(self);
         }
     }
 }

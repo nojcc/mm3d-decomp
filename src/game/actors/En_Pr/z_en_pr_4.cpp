@@ -4,8 +4,6 @@
  * func_80A32D28, with func_80A32854 inlined. `this` is `self`. MM3D's playSpeed is 1.5f (mm's 1.0f). */
 #include "game/actors/En_Pr/z_en_pr.h"
 
-extern f32 D_80A338C0[]; // 0x681690
-
 extern "C" {
 
 #ifdef NON_MATCHING

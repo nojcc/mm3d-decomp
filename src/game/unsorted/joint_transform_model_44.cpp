@@ -10,8 +10,6 @@ typedef struct Unk4DFC30 {
 
 extern "C" {
 
-MtxF* FUN_00239320(Model* model, s32 jointIndex); // 0x239320
-
 void FUN_004dfc30(Unk4DFC30* self, s32 jointIndex, Vec3f* src, Vec3f* dest) {
     FUN_00224540(dest, FUN_00239320(self->model, jointIndex), src);
 }

@@ -6,7 +6,6 @@
 
 extern "C" {
 
-extern char D_006A4080;
 extern OsLightEvent D_006A4528;
 extern char D_007C8F24;
 

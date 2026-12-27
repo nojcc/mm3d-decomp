@@ -13,7 +13,6 @@
 extern "C" {
 
 extern u32 D_006395DC[];
-extern const f32 D_006394D8;
 
 static inline f32 DecayRate(s32 n) {
     if (n == 127) {

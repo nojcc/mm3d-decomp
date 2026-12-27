@@ -41,6 +41,7 @@ void func_80B236C8(EnHanabi* self, PlayState* play, s32 arg2); // 0x591AA4
 void func_80B23894(EnHanabi* self, PlayState* play);           // 0x540F8C
 // MM3D's takes the actor too.
 s32 func_80B22C80(Vec3f* arg0, EnHanabiStruct* arg1, f32 arg2, EnHanabi* self); // 0x3E2A24
+void func_80B238D4(EnHanabi* self, PlayState* play);                            // 0x288AA0
 
 #ifdef __cplusplus
 }

@@ -13,7 +13,6 @@ typedef struct Unk128564 {
 extern "C" {
 
 void FUN_00136624(u32* out); // 0x136624
-void FUN_0013653c(u32* out); // 0x13653C: stores 1
 void FUN_0012833c(u32* out); // 0x12833C: stores 0x42 first
 void FUN_00136548(u32* out); // 0x136548: stores a word of flags
 

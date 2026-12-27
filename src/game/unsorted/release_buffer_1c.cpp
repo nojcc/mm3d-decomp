@@ -17,8 +17,6 @@ typedef struct Unk493A88 {
 
 extern "C" {
 
-void FUN_001dace8(void* heap, void* ptr); // 0x1DACE8
-
 void FUN_00493a88(void* self, Unk493A88* p) {
     Unk493A88Sub* sub = &p->sub;
 

@@ -7,8 +7,6 @@
 
 extern "C" {
 
-s32 SurfaceType_GetWallFlags(CollisionContext* colCtx, CollisionPoly* poly, s32 bgId); // 0x209574
-
 s32 EnRat_IsOnCollisionPoly(PlayState* play, Vec3f* posA, Vec3f* posB, Vec3f* posResult, CollisionPoly** poly,
                             s32* bgId) {
     WaterBox* waterBox;

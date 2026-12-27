@@ -7,8 +7,6 @@
 
 extern "C" {
 
-void ObjLightswitch_Idle(ObjLightswitch* self, PlayState* play); // 0x2AB6F4
-
 void FUN_003bed80(ObjLightswitch* self) {
     self->faceState = LIGHTSWITCH_FACE_ASLEEP;
     self->colorR = 155 << 6;

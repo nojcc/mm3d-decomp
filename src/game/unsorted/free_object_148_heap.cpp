@@ -10,8 +10,7 @@ typedef struct Unk11EE20 {
 
 extern "C" {
 
-void FUN_001338a8(void* p);               // 0x1338A8
-void FUN_001dace8(void* heap, void* ptr); // 0x1DACE8
+void FUN_001338a8(void* p); // 0x1338A8
 
 void FUN_0011ee20(Unk11EE20* self) {
     FUN_001338a8(self->unk_148);

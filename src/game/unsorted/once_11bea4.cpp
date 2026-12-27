@@ -5,9 +5,6 @@
 
 extern "C" {
 
-extern char D_007B2E14;
-void FUN_0011bea4(void* self, u32 a, u32 b); // 0x11BEA4
-
 void FUN_0010827c(u32 a, u32 b) {
     if (D_006A4048 == 0) {
         D_006A4048 = 1;

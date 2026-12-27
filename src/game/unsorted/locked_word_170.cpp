@@ -2,6 +2,7 @@
 /* FUN_00136240 (0x136240): returns the word at +0x170, read inside the critical section at +0x17C. Written from the
  * game's code. */
 #include "global.h"
+#include "grezzo/os_scoped_lock.h"
 
 typedef struct Unk136240 {
     /* 0x000 */ char unk_000[0x170];
@@ -11,9 +12,6 @@ typedef struct Unk136240 {
 } Unk136240;
 
 extern "C" {
-
-void FUN_00192be0(OsCriticalSection* cs); // 0x192BE0
-void FUN_00192c40(OsCriticalSection* cs); // 0x192C40
 
 u32 FUN_00136240(Unk136240* self) {
     u32 value;

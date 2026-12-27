@@ -9,8 +9,6 @@
 
 extern "C" {
 
-s16 Play_GetOriginalSceneId(s16 sceneId);
-
 s32 Map_GetDungeonSceneIndex(PlayState* play) {
     static s32 sDungeonAndBossSceneIds[] = {
         SCENE_MITURIN,    // DUNGEON_SCENE_INDEX_WOODFALL_TEMPLE

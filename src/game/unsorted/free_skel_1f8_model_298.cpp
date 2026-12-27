@@ -11,8 +11,6 @@ typedef struct Unk2041BC {
 
 extern "C" {
 
-void FUN_002041d8(void* model); // 0x2041D8
-
 void FUN_002041bc(Unk2041BC* self) {
     FUN_001fd148(&self->skelAnime);
     FUN_002041d8(self->model);

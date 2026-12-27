@@ -4,11 +4,6 @@
 
 extern "C" {
 
-void* FUN_005a1bfc(void);
-void* FUN_005d811c(void* block);
-void* FUN_005fd870(void);
-void* FUN_006011a0(void);
-
 extern char D_0063A8AC;
 extern char D_0063B5E0;
 extern char D_0063C1C8;

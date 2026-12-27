@@ -74,6 +74,7 @@ void EnTest7_AddFeather(OwlWarpFeather* feather, Vec3f* pos, s32 isPosYRand);   
 void EnTest7_AddAndChooseFeather(PlayState* play, OwlWarpFeather* feathers, Vec3f* pos, s32 isPosYRand); // 0x3E1C48
 void EnTest7_WarpCsPart6(EnTest7* self, PlayState* play);                                                // 0x287498
 void EnTest7_ArriveCsPart2(EnTest7* self, PlayState* play);                                              // 0x34334C
+void EnTest7_WarpCsWarp(EnTest7* self, PlayState* play);                                                 // 0x313DC0
 
 #ifdef __cplusplus
 }

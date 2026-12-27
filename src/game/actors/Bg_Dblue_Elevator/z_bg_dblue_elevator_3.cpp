@@ -9,8 +9,6 @@
 
 extern "C" {
 
-void BgDblueElevator_SetupMove(BgDblueElevator* self); // 0x313DA4
-
 #ifdef NON_MATCHING
 // 4 off, same length. The water test, the timer and the tail to the move setup match. The wait
 // stores the action through r1 before the timer, where the game stores the timer first and reuses r0.

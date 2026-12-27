@@ -13,9 +13,7 @@ typedef struct Unk126100 {
 
 extern "C" {
 
-void FUN_0013470c(void* a, u32 b, u32 c, void* d, u32 e); // 0x13470C
-
 void FUN_00126100(Unk126100* self, u32 arg) {
-    FUN_0013470c(&self->unk_8, self->unk_1C, self->unk_20, self, arg);
+    FUN_0013470c((struct Unk13470C*)&self->unk_8, self->unk_1C, self->unk_20, self, arg);
 }
 }

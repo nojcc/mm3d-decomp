@@ -66,6 +66,8 @@ void func_80C2075C(EnHintSkb* self);                  // 0x4E2208
 void func_80C2077C(EnHintSkb* self, PlayState* play); // 0x47E9EC
 void func_80C208D0(EnHintSkb* self, PlayState* play); // 0x3FC070
 void func_80C21468(EnHintSkb* self, PlayState* play); // 0x4E9E94
+void func_80C1FE30(EnHintSkb* self);                  // 0x45A218
+void func_80C1FF30(EnHintSkb* self);                  // 0x49DD5C
 
 #ifdef __cplusplus
 }

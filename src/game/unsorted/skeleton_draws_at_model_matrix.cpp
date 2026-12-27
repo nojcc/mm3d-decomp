@@ -190,8 +190,6 @@ void FUN_00360ef0(Unk3D3CB4* self, PlayState* play) {
     SkelAnime_DrawOpa(&self->skelAnime, &self->actor.modelMtx, NULL, FUN_00247624, &self->actor, 0);
 }
 
-void FUN_0043f670(void* arg0, s32 limbIndex, MtxF* mtx, Actor* actor); // 0x43F670
-
 void FUN_00397298(Unk3D3CB4* self, PlayState* play) {
     SkelAnime_DrawOpa(&self->skelAnime, &self->actor.modelMtx, NULL, FUN_0043f670, &self->actor, 0);
 }

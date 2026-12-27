@@ -9,8 +9,6 @@
 
 extern "C" {
 
-void func_80A284E4(EnBigpamet* self);
-
 void func_80A28A98(EnBigpamet* self, PlayState* play) {
     f32 curFrame;
 

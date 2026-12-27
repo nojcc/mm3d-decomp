@@ -11,9 +11,6 @@
 
 extern "C" {
 
-s32 FUN_00289f84(PlayState* play, ActorPathing* actorPath); // 0x289F84, where mm passes MoveWithoutGravityReverse
-s32 func_80AF6DE0(PlayState* play, ActorPathing* actorPathing);
-
 static u16 func_80AF705C(BgDanpeiMovebg* self, u16 flags) {
     u16 newFlags = flags & ~(DANPEI_MOVEBG_FLAG_4 | DANPEI_MOVEBG_FLAG_8 | DANPEI_MOVEBG_FLAG_10);
 

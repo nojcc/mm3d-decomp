@@ -7,8 +7,6 @@
 
 extern "C" {
 
-void BgDblueElevator_SetupMove(BgDblueElevator* self); // 0x313DA4
-
 void BgDblueElevator_WaitActivation(BgDblueElevator* self, PlayState* play) {
     s32 index = BG_DBLUE_ELEVATOR_GET_INDEX(&self->dyna.actor);
     s32 waterFlow = sBgDblueElevatorData.entries[index].getWaterFlow(self, play);

@@ -44,6 +44,7 @@ void func_80A4F16C(Actor* thisx, PlayState* play); // 0x45BFF4
 void func_80A4E100(EnMkk* self, PlayState* play);  // 0x26FC90
 void EnMkk_Update(Actor* thisx, PlayState* play);  // 0x39F9DC
 void EnMkk_Draw(Actor* thisx, PlayState* play);    // 0x39F8B4
+void func_80A4E2B8(EnMkk* self);                   // 0x303B50
 
 #ifdef __cplusplus
 }

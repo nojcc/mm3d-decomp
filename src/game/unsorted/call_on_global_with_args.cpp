@@ -38,7 +38,6 @@ void FUN_001938f0(s32 i, SoundMixFunc func, void* arg) {
     FUN_0019347c(&D_007C1704, i, func, arg);
 }
 
-extern char D_007C2D58;
 void FUN_001d96d0(void* self, void* a, void* b, void* c); // 0x1D96D0
 
 void FUN_001d60d0(void* a, void* b, void* c) {
@@ -46,7 +45,6 @@ void FUN_001d60d0(void* a, void* b, void* c) {
 }
 
 extern Unk105AFCGlobal D_0062BCA4;
-extern char D_007B2D30;
 void FUN_00108328(void* self, const char* serviceName); // 0x108328: hands the name to srvGetServiceHandle
 
 void FUN_00105afc(void) {

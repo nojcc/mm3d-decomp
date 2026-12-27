@@ -7,8 +7,6 @@
 
 extern "C" {
 
-uint32_t FUN_0017a7e8(void); // 0x17A7E8
-
 s32 FUN_001ee25c(void) {
     switch (FUN_0017a7e8()) {
         case 0:

@@ -14,8 +14,6 @@ typedef struct Unk1350C8 {
 
 extern "C" {
 
-void FUN_001dace8(void* heap, void* ptr); // 0x1DACE8
-
 void FUN_001350c8(Unk1350C8* self) {
     if (self->unk_C != NULL) {
         FUN_001dace8(self->unk_14, self->unk_C);

@@ -109,9 +109,6 @@ void FUN_00326834(Unk326834* self) {
     FUN_001fd148(&self->skelAnime);
 }
 
-struct Unk1097F4* FUN_001f19e8(void);      // 0x1F19E8
-void FUN_001ee4b4(void* mgr, void* model); // 0x1EE4B4
-
 void FUN_0034c654(Unk34C654* self) {
     if (self->model != NULL) {
         FUN_001ee4b4(FUN_001f19e8(), self->model);

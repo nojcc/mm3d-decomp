@@ -10,8 +10,6 @@
 
 extern "C" {
 
-extern CutsceneCamera* sCurCsCamera;
-
 s32 CutsceneCamera_Init(Camera* camera, CutsceneCamera* csCamera) {
     csCamera->camera = camera;
 

@@ -10,7 +10,6 @@ typedef struct Unk123760Global {
 extern "C" {
 
 extern Unk123760Global D_006A450C;
-void FUN_0012f940(void* value); // 0x12F940
 
 void FUN_00123760(void) {
     FUN_0012f940(D_006A450C.unk_4);

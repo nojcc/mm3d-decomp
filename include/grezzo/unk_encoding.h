@@ -31,4 +31,6 @@ struct UnkEncodedString {
 // The code points in str, or 0 when it has no data or no encoding.
 u32 FUN_00613968(const UnkEncodedString* str); // 0x613968
 
+extern "C" UnkEncoding D_00656738; // 0x00656738
+
 #endif

@@ -13,9 +13,6 @@ typedef struct Unk403EE0 {
 
 extern "C" {
 
-struct Unk1097F4* FUN_001f19e8(void);      // 0x1F19E8
-void FUN_001ee4b4(void* mgr, void* model); // 0x1EE4B4
-
 void FUN_00403ee0(Unk403EE0* self) {
     FUN_001fd148(&self->skelAnime);
     FUN_001ee4b4(FUN_001f19e8(), self->model);

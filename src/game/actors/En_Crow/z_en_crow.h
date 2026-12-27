@@ -31,6 +31,7 @@ void EnCrow_Draw(Actor* thisx, PlayState* play);     // 0x3CC8CC
 void EnCrow_FlyIdle(EnCrow* self, PlayState* play);  // 0x53B530
 void EnCrow_Respawn(EnCrow* self, PlayState* play);  // 0x2C78A4
 void EnCrow_TurnAway(EnCrow* self, PlayState* play); // 0x27B46C
+void EnCrow_SetupFlyIdle(EnCrow* self);              // 0x2C2EB4
 
 #ifdef __cplusplus
 }

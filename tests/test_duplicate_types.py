@@ -1,5 +1,5 @@
-"""tools/checks/duplicate_types.py: what it counts as a duplicate type, a mixed global and a byte offset, and an
-allowlist that can only shrink."""
+"""tools/checks/duplicate_types.py: what it counts as a duplicate type, a repeated global or function and a byte
+offset, and an allowlist that can only shrink."""
 
 import duplicate_types as dt
 
@@ -23,8 +23,30 @@ def test_unnamed_typedefs_and_comments(tmp_path):
 
 def test_a_global_with_two_types_is_a_case(tmp_path):
     assert cases(tmp_path, a="extern char D_1;\n", b="extern u32 D_1;\n") == {("global", "D_1"): 2}
-    assert cases(tmp_path, a="extern struct Foo* D_1;\n", b="extern Foo* D_1; // 0x1\n") == {}
-    assert cases(tmp_path, a="extern uint8_t D_1[];\n", b="extern u8 D_1[4];\n") == {}
+    assert cases(tmp_path, a="extern struct Foo* D_1;\nextern Foo* D_1; // 0x1\n") == {}
+    assert cases(tmp_path, a="extern uint8_t D_1[];\nextern u8 D_1[4];\n") == {}
+
+
+def test_a_global_declared_in_two_files_is_a_case(tmp_path):
+    assert cases(tmp_path, a="extern u32 D_1;\n", b="extern u32 D_1;\n") == {("global", "D_1"): 2}
+    assert cases(tmp_path, a="extern u32 D_1;\n", b="u32 D_1 = 0;\n") == {}
+
+
+def test_a_function_declared_in_two_files_is_a_case(tmp_path):
+    a = 'extern "C" {\nvoid Foo(int x); // 0x1\nBar* Baz(void (*fn)(void),\n         int y);\n}\n'
+    assert cases(tmp_path, a=a, b="void Foo(int x);\n") == {("function", "Foo"): 2}
+    assert cases(tmp_path, a=a, b='extern "C" Bar* Baz(void (*fn)(void), int y);\n') == {("function", "Baz"): 2}
+    assert cases(tmp_path, a=a, b="void Foo(int x);\n", c="void Foo(int x);\n") == {("function", "Foo"): 3}
+
+
+def test_definitions_calls_and_members_are_not_declarations(tmp_path):
+    a = "void Foo(int x);\n"
+    assert cases(tmp_path, a=a, b="void Foo(int x) {\n    Foo(x);\n    int y(x);\n}\n") == {}
+    assert cases(tmp_path, a=a, b="struct Bar {\n    void Foo(int x);\n};\n// void Foo(int x);\n") == {}
+    assert (
+        cases(tmp_path, a=a, b="static void Foo(int x);\ntypedef void Foo(int x);\n#define A void Foo(int x);\n") == {}
+    )
+    assert cases(tmp_path, a="extern void (*D_1[])(int);\n", b="extern void (*D_2)(int);\n") == {}
 
 
 def test_fixed_byte_offsets_are_cases(tmp_path):

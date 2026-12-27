@@ -5,8 +5,6 @@
 
 extern "C" {
 
-void FUN_001e0064(MtxF* dest, MtxF* src); // 0x1E0064
-
 s32 FUN_001f5684(MtxF* src, MtxF* dest) {
     FUN_001e0064(dest, src);
     return 0;

@@ -1499,7 +1499,7 @@ void FUN_0056d108(void) {
 void FUN_0056d61c(void) {
 }
 
-void FUN_0056eddc(void) {
+void FUN_0056eddc(struct Unk4A5810* self, PlayState* play) {
 }
 
 void FUN_00570abc(void) {

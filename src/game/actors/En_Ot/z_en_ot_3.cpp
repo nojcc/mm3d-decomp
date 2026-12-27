@@ -10,8 +10,6 @@
 
 extern "C" {
 
-void func_80B5CE6C(EnOt* self, PlayState* play); // 0x4150A0 (z_en_ot_2.cpp)
-
 void func_80B5CD40(EnOt* self, PlayState* play) {
     Player* player = GET_PLAYER(play);
     s32 temp;

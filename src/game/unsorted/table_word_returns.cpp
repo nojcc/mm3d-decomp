@@ -6,7 +6,6 @@ extern "C" {
 
 extern uint32_t D_0061F8C4[];
 extern uint32_t D_006A4100[];
-extern uint32_t D_0061ED78[];
 uint32_t FUN_001952e4(uint32_t index) {
     return D_0061F8C4[index];
 }

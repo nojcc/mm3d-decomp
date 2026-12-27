@@ -6,8 +6,6 @@
 
 extern "C" {
 
-void FUN_00341f54(Unk30F384* self, PlayState* play); // 0x341F54, not read yet
-
 void FUN_0030f384(Unk30F384* self, PlayState* play) {
     if (self->actor.xzDistToPlayer < 120.0f) {
         self->actionFunc = FUN_00341f54;
