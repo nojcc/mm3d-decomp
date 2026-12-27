@@ -21,10 +21,8 @@ typedef struct BgAstrBombwall {
     /* 0x210 */ ColliderTris collider;
 } BgAstrBombwall;
 
-void FUN_00582154(BgAstrBombwall* self, PlayState* play);             // 0x582154, mm's BgAstrBombwall_Standing
-void FUN_005836d8(BgAstrBombwall* self, PlayState* play);             // 0x5836D8, the other copy of that shape
-void BgAstrBombwall_Exploding(BgAstrBombwall* self, PlayState* play); // 0x44334C
-void FUN_00443650(BgAstrBombwall* self, PlayState* play);             // 0x443650, the action FUN_005836d8 stores
+void FUN_005836d8(BgAstrBombwall* self, PlayState* play); // 0x5836D8, mm's BgAstrBombwall_Standing
+void FUN_00443650(BgAstrBombwall* self, PlayState* play); // 0x443650, mm's BgAstrBombwall_Exploding
 
 #ifdef __cplusplus
 }

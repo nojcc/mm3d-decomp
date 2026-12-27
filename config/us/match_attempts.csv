@@ -13558,3 +13558,24 @@ run,address,name,outcome,words_off,reason
 51,00271a18,EnCrow_DiveAttack,near_miss,23,"3 forms; one more register copy where the child's position is read (0x271A84), and r0 and r1 swapped when it bounces off"
 51,003ce0bc,EnEstone_Init,near_miss,77,"3 forms; registers, and the order the cylinder's sizes are converted in"
 51,004c0db8,FUN_004c0db8,near_miss,53,"mm's BgCheck_FindWaterBox; 3 forms. The branches agree, the registers don't"
+51,0040fa80,EnDinofos_Dodge,match,0,"mm's with three static helpers inlined; the yaw tests subtract the sum of the head and body yaw, and circlingRate is cleared before the sidestep timer, 15 (mm 10)"
+51,00582154,FUN_00582154,match,0,"mm's func_80C187F8; now in src/game/actors/Bg_Last_Bwall/z_bg_last_bwall.cpp, the actor whose init (0x473D24) sets it"
+51,003e7694,EnPametfrog_PlayCutscene,near_miss,3,"4 more forms, none closer; s0 and s1 are swapped where 45 is added to the camera point's height (0x3E7864)"
+51,00556d4c,EnPametfrog_FallOffSnapper,near_miss,35,"10 forms. It matches, and so does EnPametfrog_JumpToWall (0x380AE8), with the push-out circle's radius held in a const local and its unread height set to world.pos.y; that form was ruled steering (CONTRIBUTING section 6), and with the radius written out it is 7 off. The clean form is in the file under NON_MATCHING"
+51,002f910c,FUN_002f910c,near_miss,40,"mm's EnRaf_Explode; 6 forms. Floating-point registers, and the game stores each effect's velocity before its acceleration"
+51,0054f770,FUN_0054f770,near_miss,74,mm's EnDragon_Dead; 3 forms. The game keeps the jaw position's address in r5 from before EnDragon_SpawnBubbles to the item drop (0x54F79C)
+51,0055f850,FUN_0055f850,near_miss,80,"mm's EnDragon_Extend; 3 forms. The game keeps the jaw position's address in r6 (0x55F878), and its frame is 8 bytes larger"
+51,00340724,BgDkjailIvy_BeginCutscene,near_miss,65,"3 forms, with BgDkjailIvy_IvyCutEffects inlined; the game keeps a second copy of the actor's address in r6 (0x340730) and uses it in some calls only"
+51,0025b778,FUN_0025b778,near_miss,164,"mm's ObjTokeiStep_Open with ObjTokeiStep_OpenProcess inlined, not OpenProcess alone; 4 forms. armcc keeps one more constant in a register across the panel loop, which moves the rest"
+51,004aad9c,FUN_004aad9c,near_miss,44,"mm's ObjTokeiStep_Init; 4 forms. Only the stack layout: the game keeps the matrix clear of FUN_001f4fec's arguments (sp+56), armcc shares the space"
+51,004c7374,FUN_004c7374,near_miss,74,mm's BgCtowerGear_Update with BgCtowerGear_Splash inlined; 4 forms. Stack layout and floating-point registers
+51,0044334c,FUN_0044334c,near_miss,48,"mm's func_80C18884 (Bg_Last_Bwall) with func_80C188C4 and func_80C184EC inlined, not BgAstrBombwall_Exploding; 3 forms. The order of the vectors on the stack, and floating-point registers"
+51,003f8908,FUN_003f8908,near_miss,31,"mm's EnDinofos_Init; 9 forms. The game unrolls the loop that copies the spheres' radii through core registers, armcc keeps it a loop. Moving the store of the cutscene id up gives 15 off, but nothing shows that order"
+51,00368e44,FUN_00368e44,near_miss,33,"mm's EnTest_Init; 4 forms. The game copies the 24-byte index table with vldm and vstm (0x368F88), armcc with ldm and stm"
+51,003d5f44,FUN_003d5f44,near_miss,65,"mm's EnTest_Update; 3 forms. Registers in the particle loop (0x3D6070), and the actor held in r1 for Actor_Kill"
+51,003375b4,FUN_003375b4,near_miss,36,"mm's func_809CE4C8; 3 forms. The order the weapon tip's address is added up in (0x337610), and s0 and s1 swapped"
+51,003c444c,FUN_003c444c,near_miss,67,"mm's BgSpdweb_Init; 4 forms. The game passes play to some calls and a second copy of it to others (0x3C45A4, 0x3C45D4); mixing play and play2 to get that is steering"
+51,0030d7ec,FUN_0030d7ec,near_miss,33,"mm's func_809CEBC0; 3 forms. One more move of the first sine (0x30D980), and the vector loaded one float at a time (0x30D9C0)"
+51,0039ae44,FUN_0039ae44,near_miss,23,"mm's EnHgo_Update with EnHgo_HandleCutscene and EnHgo_UpdateModel inlined, not HandleCutscene (the profile at 0x678AF8 has it as update); 4 forms. The game reads the second end frame through the address of skelAnime's object (0x39AFBC); a reference used for both reads is 44 off"
+51,0058adb0,EnKitan_WaitForPlayer,near_miss,8,3 forms; only which of s16 to s18 holds each of three constants
+51,0031e8fc,FUN_0031e8fc,near_miss,59,mm's EnDnp_Init; 3 forms. The game copies play (0x31E924) and reads only sceneNum through the first; with mm's play2 alias armcc makes no copy

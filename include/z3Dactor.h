@@ -850,7 +850,8 @@ typedef struct PlayerImpact {
 
 typedef struct ActorContext {
     /* 0x000 */ uint8_t freezeFlashTimer; // mm's actorCtx.freezeFlashTimer (Enemy_StartFinishingBlow)
-    /* 0x001 */ char unk_001[0x2];
+    /* 0x001 */ char unk_001[0x1];
+    /* 0x002 */ uint8_t unk2;       // mm's actorCtx.unk2 (EnDinofos_Dodge)
     /* 0x003 */ uint8_t lensActive; // the Lens of Truth is on
     /* 0x004 */ s8 lensMaskSize;    // mm's actorCtx.lensMaskSize; LENS_MASK_ACTIVE_SIZE when the mask is drawn
     /* 0x005 */ uint8_t flags;      // ACTORCTX_FLAG_*

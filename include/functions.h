@@ -811,6 +811,7 @@ void FUN_0021e974(MtxF* mtx, s32 mode, f32 rad); // 0x21E974 (where mm's EnFu_Ov
 void EffectSsDeadDb_Spawn(struct PlayState* play, Vec3f* pos, Vec3f* velocity, Vec3f* accel, Color_RGBA8* prim,
                           Color_RGBA8* env, s16 scale, s16 scaleStep, s32 life);                      // 0x31B3A0
 struct Actor* func_800BC270(struct PlayState* play, struct Actor* actor, f32 distance, u32 dmgFlags); // 0x498CE0
+struct Actor* func_800BC444(struct PlayState* play, struct Actor* actor, f32 distance);               // 0x4E8E90
 void Inventory_DeleteItem(s16 item, s16 slot);                                                        // 0x1AFC8C
 s32 FUN_0046870c(struct PlayState* play, s32 arg1);                                                   // 0x46870C
 void Inventory_UnequipItem(s16 item);                                                                 // 0x41239C

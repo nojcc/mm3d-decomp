@@ -5259,7 +5259,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00442ea8,func_80B2D628,,,
 00443164,func_80AF6EA8,,,
 00443280,EnSnowman_SetupCombine,,,
-0044334c,BgAstrBombwall_Exploding,,,
+0044334c,FUN_0044334c,,func_80C18884,"FUN_00582154 stores it as the action; the profile that leads there (0x65DEB8) has object 0x234, OBJECT_LAST_OBJ, mm's Bg_Last_Bwall"
 00443890,EnBombers_SetupSitting,,,
 00443900,func_80A283A0,,,
 0044395c,EnNiw_LandBeforeIdle,,,
@@ -7379,7 +7379,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0058162c,func_809A3A74,,,
 00581964,func_80B04350,,,
 00581cb8,func_80B700C0,,,
-00582154,FUN_00582154,,BgAstrBombwall_Standing,"byte match with this counterpart; ambiguous: 2 zeldaret functions and 2 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
+00582154,FUN_00582154,,func_80C187F8,"byte match with this counterpart; the actor's init (0x473D24) sets it and its profile (0x65DEB8) has object 0x234, OBJECT_LAST_OBJ; no placed code names it"
 005821ac,func_80A1C838,,,
 00582650,func_80B39C9C,
 00582b2c,FUN_00582b2c,,func_80A1E9E0,"byte match with this counterpart; ambiguous: the game has a second copy for another actor; this one uses ObjSpinyroll's offsets (0x59A, 0x568)"
@@ -7389,7 +7389,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0058345c,FUN_0058345c,,func_80A3CEE0,"byte match with this counterpart; ambiguous: 2 zeldaret functions and 2 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 00583480,FUN_00583480,,,
 00583484,BgIkanaDharma_WaitForHit,,,
-005836d8,FUN_005836d8,,BgAstrBombwall_Standing,"byte match with this counterpart; ambiguous: 2 zeldaret functions and 2 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
+005836d8,FUN_005836d8,,BgAstrBombwall_Standing,"byte match with this counterpart; the actor's init (0x4C7018) sets it and its profile (0x65C410) has object 0x267, OBJECT_ASTR_OBJ; no placed code names it"
 00583730,FUN_00583730,,func_80BD6274,"the action BgHakaBombwall_Init sets; ambiguous: the game has 3 functions with its code shape, and no placed caller, table or literal pool names it"
 005837b4,BgKin2Bombwall_Wait,,,
 00583838,BgDblueElevator_Pause,,,

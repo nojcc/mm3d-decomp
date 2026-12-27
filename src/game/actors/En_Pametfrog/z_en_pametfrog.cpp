@@ -775,7 +775,7 @@ void EnPametfrog_SetupFallInAir(EnPametfrog* self, PlayState* play) {
 // EnPametfrog_PlayCutscene, with EnPametfrog_SetupFallOffSnapper and EnPametfrog_SetupCallSnapper inlined: near
 // miss, 3 off: the camera's point 45 above the Gekko is added with the 45 in s1 where the game loads it into s0
 // first. MM3D's: CutsceneManager_IsNext and CutsceneManager_Queue take a second argument (0 and 1), the fall's timer
-// is 45 (mm's 30), and the call morphs over 3 frames (FUN_00515538) where mm plays at once.
+// is 45 (mm's 30), and the animations are indices (FUN_0050f550, FUN_00515538).
 
 static void EnPametfrog_SetupFallOffSnapper(EnPametfrog* self, PlayState* play) {
     Vec3f subCamEye;
