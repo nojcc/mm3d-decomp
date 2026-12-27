@@ -460,18 +460,6 @@ void EnBigpo_WarpingOut(EnBigpo* self, PlayState* play) {
 #ifdef NON_MATCHING
 // 21 words off, one word long: the game copies each fire's position into modelMtx's translation through core
 // registers at their own offsets from `this`; CopyF32 makes a this+0x100 base for the three, which takes a register.
-static void Matrix_Scale(MtxF* mtx, f32 x, f32 y, f32 z) {
-    mtx->mf[0][0] *= x;
-    mtx->mf[1][0] *= x;
-    mtx->mf[2][0] *= x;
-    mtx->mf[0][1] *= y;
-    mtx->mf[1][1] *= y;
-    mtx->mf[2][1] *= y;
-    mtx->mf[0][2] *= z;
-    mtx->mf[1][2] *= z;
-    mtx->mf[2][2] *= z;
-}
-
 void EnBigpo_DrawCircleFlames(Actor* thisx, PlayState* play) {
     EnBigpo* self = (EnBigpo*)thisx;
     s16 fireRadius;
@@ -480,10 +468,10 @@ void EnBigpo_DrawCircleFlames(Actor* thisx, PlayState* play) {
     FUN_00226120(&thisx->modelMtx, MTXMODE_NEW,
                  BINANG_TO_RAD(BINANG_ROT180(Camera_GetCamDirYaw(GET_ACTIVE_CAM(play)))));
     if (self->actionFunc == EnBigpo_SpawnCutsceneStage6) {
-        Matrix_Scale(&thisx->modelMtx, 0.01f, 0.01f, 0.01f);
+        Mtx_Scale(&thisx->modelMtx, 0.01f, 0.01f, 0.01f);
         fireRadius = 500;
     } else {
-        Matrix_Scale(&thisx->modelMtx, thisx->scale.x, thisx->scale.y, thisx->scale.z);
+        Mtx_Scale(&thisx->modelMtx, thisx->scale.x, thisx->scale.y, thisx->scale.z);
         fireRadius = TRUNCF_BINANG(thisx->scale.x * 500.0f * 100.0f);
     }
 

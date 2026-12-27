@@ -12,12 +12,6 @@
 extern "C" {
 
 // mm's Matrix_MultVecZ, on a matrix of the caller's.
-static inline void Matrix_MultVecZ(MtxF* mtx, f32 z, Vec3f* dest) {
-    dest->x = mtx->mf[0][3] + mtx->mf[0][2] * z;
-    dest->y = mtx->mf[1][3] + mtx->mf[1][2] * z;
-    dest->z = mtx->mf[2][3] + mtx->mf[2][2] * z;
-}
-
 void Boss01_Run(Boss01* self, PlayState* play) {
     MtxF mtx;
     Vec3f targetPos;
@@ -34,7 +28,7 @@ void Boss01_Run(Boss01* self, PlayState* play) {
 
     self->runTargetPosRotY += self->runTargetPosAngularVelocityY * (2.0f / 3.0f);
     FUN_00226120(&mtx, MTXMODE_NEW, self->runTargetPosRotY);
-    Matrix_MultVecZ(&mtx, 450.0f, &targetPos);
+    Mtx_MultVecZ(&mtx, 450.0f, &targetPos);
     diffX = targetPos.x - self->actor.world.pos.x;
     diffZ = targetPos.z - self->actor.world.pos.z;
     Math_ApproachS(&self->actor.world.rot.y, Math_Atan2S_XY(diffZ, diffX), 0xA, 0x1000);

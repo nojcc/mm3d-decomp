@@ -30,22 +30,23 @@ void Unk63BCE4::vfunc_2C() {
     res->unk_6F = false;
 }
 
-#ifdef NON_MATCHING
-// About 4 words off. It matches with the matrix read through a getter that nothing shows the game has, which is
-// steering (CONTRIBUTING section 6).
+// The matrix of what the model is drawn through.
+static inline const MtxF* GetWorldMtx(const Unk63BCE4* self) {
+    return &self->unk_14->mtx;
+}
+
 void Unk63BCE4::vfunc_44() {
     MtxF mtx;
 
     if (!unk_164) {
-        FUN_005e8000(res, FUN_00140960(&mtx, &unk_14->mtx));
+        FUN_005e8000(res, FUN_00140960(&mtx, GetWorldMtx(this)));
         if (unk_1A) {
             FUN_005e95d4(this);
         }
-        FUN_005edc08(unk_08, FUN_00140960(&mtx, &unk_14->mtx));
+        FUN_005edc08(unk_08, FUN_00140960(&mtx, GetWorldMtx(this)));
         unk_164 = true;
     }
 }
-#endif
 
 void Unk63BCE4::vfunc_4C() {
     if (res->GetUnk05()) {

@@ -3,14 +3,10 @@
  * game's code. */
 #include "global.h"
 
-static inline u32 Bits(f32 v) {
-    return *(u32*)&v;
-}
-
 extern "C" {
 
 u32 FUN_001951b8(f32 value) {
-    u32 bits = Bits(value);
+    u32 bits = F32_Bits(value);
 
     if (value == 0.0f || (bits << 1 >> 24) == 255) {
         return 0;

@@ -8,12 +8,6 @@
 
 __svc(0x23) s32 Unk1CB5F4_CloseHandle(u32 handle);
 
-static inline void FatalIfFailed(Result result, u32 pc) {
-    if (result.IsFailure()) {
-        FUN_00192e1c(result.value, pc);
-    }
-}
-
 extern "C" {
 
 s32 FUN_001cb5f4(void) {

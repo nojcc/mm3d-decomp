@@ -10,15 +10,6 @@ typedef struct Unk496218 {
 
 extern "C" {
 
-static inline void Mtx_Translate(MtxF* mtx, f32 x, f32 y, f32 z) {
-    Vec3f v;
-
-    v.x = x;
-    v.y = y;
-    v.z = z;
-    FUN_0020bba4(mtx, mtx, &v);
-}
-
 void FUN_00496218(Unk496218* self, PlayState* play) {
     FUN_001fe898(self->model, &self->actor.modelMtx);
     FUN_0020a898(self->model, 0);

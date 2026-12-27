@@ -5,12 +5,6 @@
 #include "grezzo/result.h"
 #include "unk_6a3ea4.h"
 
-static inline void FatalIfFailed(Result result, u32 pc) {
-    if (result.IsFailure()) {
-        FUN_0013caf0(result.value, pc);
-    }
-}
-
 static inline s32 Load(const void* component, u32 size, u16 programMask, u16 dataMask) {
     if (D_006A3EA4.session != NULL && !D_006A3EA4.loaded) {
         return DSP_LoadComponent(D_006A3EA4.session, component, size, programMask, dataMask, &D_006A3EA4.loaded);
@@ -59,8 +53,9 @@ void FUN_0013c9bc(void) {
 void FUN_0013ca24(void) {
     D_006A3EA4.unk_00 = false;
     if (D_006A3EA4.asleep) {
-        FatalIfFailed(Load(D_006A3EA4.component, D_006A3EA4.componentSize, D_006A3EA4.programMask, D_006A3EA4.dataMask),
-                      __current_pc());
+        AppletFatalIfFailed(
+            Load(D_006A3EA4.component, D_006A3EA4.componentSize, D_006A3EA4.programMask, D_006A3EA4.dataMask),
+            __current_pc());
         CallAll(D_007B28E8);
         D_006A3EA4.asleep = false;
         ForceHeadphoneOut(D_006A3EA4.headphone);

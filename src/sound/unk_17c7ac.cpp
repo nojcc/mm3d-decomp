@@ -53,13 +53,9 @@ void Unk17C7AC::vfunc_10() {
 }
 #endif
 
-#ifdef NON_MATCHING
-// 2 words off. It matches with the priority read through a getter that nothing shows the game has, which is
-// steering (CONTRIBUTING section 6).
 void Unk17C7AC::vfunc_24() {
     owner->Sort(this);
 }
-#endif
 
 void Unk17C7AC::vfunc_28() {
     u32 mask;

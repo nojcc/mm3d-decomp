@@ -4,6 +4,9 @@
  * name is a placeholder (docs/grezzo_classes.md). No zeldaret counterpart. */
 #include "grezzo/class_0063a748.h"
 
+#ifdef NON_MATCHING
+// 9 words off. It matches with the icon read through a getter that nothing shows the game has, which is steering
+// (CONTRIBUTING section 6).
 void Unk63A748::Update(UiScreenContext* context) {
     if (!unk_10C) {
         if (!unk_116 && !unk_30->playing) {
@@ -18,7 +21,7 @@ void Unk63A748::Update(UiScreenContext* context) {
         if (--countTimer == 0) {
             countTimer = countPeriod;
             for (u32 i = 0; i < 20; i++) {
-                ItemIcon* icon = GetIcon(i);
+                ItemIcon* icon = buttons[i]->icon;
 
                 if (FUN_006122f8(icon)) {
                     s32 count = ItemIcon_GetCount(icon);
@@ -49,3 +52,4 @@ void Unk63A748::Update(UiScreenContext* context) {
     }
     FUN_005be7ec(context, 1.0f / 30.0f);
 }
+#endif

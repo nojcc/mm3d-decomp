@@ -2,14 +2,9 @@
 /* FUN_002a14f4 (0x2A14F4): sets the height of a position to the floor between the heights of three points of a path.
  * Written from the game's code. */
 #include "global.h"
+#include "copy_vec3f.h"
 
 extern "C" {
-
-static inline void Vec3f_CopyWords(Vec3f* dest, const Vec3f* src) {
-    CopyF32(&dest->x, &src->x);
-    CopyF32(&dest->y, &src->y);
-    CopyF32(&dest->z, &src->z);
-}
 
 void FUN_002a14f4(PlayState* play, Path* path, s32 waypoint, Vec3f* pos) {
     Vec3s* points = (Vec3s*)Lib_SegmentedToVirtual(path->points);
@@ -36,8 +31,8 @@ void FUN_002a14f4(PlayState* play, Path* path, s32 waypoint, Vec3f* pos) {
     }
     max += 30;
     min -= 30;
-    Vec3f_CopyWords(&posA, pos);
-    Vec3f_CopyWords(&posB, pos);
+    CopyVec3f(&posA, pos);
+    CopyVec3f(&posB, pos);
     posA.y = max;
     posB.y = min;
     if (BgCheck_EntityLineTest1(&play->colCtx, &posA, &posB, &posResult, &outPoly, 1, 1, 1, 1, &bgId)) {

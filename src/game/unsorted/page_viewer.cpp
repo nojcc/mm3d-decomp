@@ -9,7 +9,7 @@
 
 static inline void ClearTexture(Unk63CEB8* view) {
     if (view != NULL) {
-        view->SetTexture(NULL);
+        view->texture = NULL;
     }
 }
 
@@ -86,6 +86,9 @@ void FUN_00143ab8(Unk158448* self) {
     }
 }
 
+#ifdef NON_MATCHING
+// About 12 words off. It matches with the texture set through a setter that nothing shows the game has, which is
+// steering (CONTRIBUTING section 6).
 void FUN_00143d14(Unk158448* self) {
     if (self->request != NULL) {
         FUN_001de154(self->request);
@@ -108,6 +111,7 @@ void FUN_00143d14(Unk158448* self) {
     self->count = 0;
     self->index = 0;
 }
+#endif
 
 void FUN_00143df0(Unk158448* self) {
     if (self->request != NULL) {

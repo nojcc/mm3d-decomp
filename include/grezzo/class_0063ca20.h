@@ -15,10 +15,6 @@ struct UiDialogButtonHandler {
 
 // A button's layout, as far as slot 7 sets it up.
 struct UiDialogButton {
-    void SetHandler(UiDialogButtonHandler* h) {
-        handler = h;
-    }
-
     /* 0x000 */ char unk_000[0x184];
     /* 0x184 */ UiDialogButtonHandler* handler;
 };

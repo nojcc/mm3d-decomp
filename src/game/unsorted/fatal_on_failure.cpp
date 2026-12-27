@@ -20,45 +20,45 @@ void FUN_001635a0(void) {
     }
 }
 
-static inline s32 Call1635BC(u32 handle, s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    return Y2RU_SetSendingU(handle, arg0, arg1, arg2, arg3);
-}
-
+#ifdef NON_MATCHING
+// About 4 words off. It matches with the call in a helper that nothing shows the game has, which is steering
+// (CONTRIBUTING section 6).
 void FUN_001635bc(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    if (Result(Call1635BC(D_006306F0, arg0, arg1, arg2, arg3)).IsFailure()) {
+    if (Result(Y2RU_SetSendingU(D_006306F0, arg0, arg1, arg2, arg3)).IsFailure()) {
         FUN_001622ec();
     }
 }
+#endif
 
-static inline s32 Call1635F8(u32 handle, s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    return Y2RU_SetSendingV(handle, arg0, arg1, arg2, arg3);
-}
-
+#ifdef NON_MATCHING
+// About 4 words off. It matches with the call in a helper that nothing shows the game has, which is steering
+// (CONTRIBUTING section 6).
 void FUN_001635f8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    if (Result(Call1635F8(D_006306F0, arg0, arg1, arg2, arg3)).IsFailure()) {
+    if (Result(Y2RU_SetSendingV(D_006306F0, arg0, arg1, arg2, arg3)).IsFailure()) {
         FUN_001622ec();
     }
 }
+#endif
 
-static inline s32 Call163634(u32 handle, s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    return Y2RU_SetSendingY(handle, arg0, arg1, arg2, arg3);
-}
-
+#ifdef NON_MATCHING
+// About 4 words off. It matches with the call in a helper that nothing shows the game has, which is steering
+// (CONTRIBUTING section 6).
 void FUN_00163634(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    if (Result(Call163634(D_006306F0, arg0, arg1, arg2, arg3)).IsFailure()) {
+    if (Result(Y2RU_SetSendingY(D_006306F0, arg0, arg1, arg2, arg3)).IsFailure()) {
         FUN_001622ec();
     }
 }
+#endif
 
-static inline s32 Call163670(u32 handle, s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    return Y2RU_SetReceiving(handle, arg0, arg1, arg2, arg3);
-}
-
+#ifdef NON_MATCHING
+// About 4 words off. It matches with the call in a helper that nothing shows the game has, which is steering
+// (CONTRIBUTING section 6).
 void FUN_00163670(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    if (Result(Call163670(D_006306F0, arg0, arg1, arg2, arg3)).IsFailure()) {
+    if (Result(Y2RU_SetReceiving(D_006306F0, arg0, arg1, arg2, arg3)).IsFailure()) {
         FUN_001622ec();
     }
 }
+#endif
 
 void FUN_001636ac(void) {
     if (Result(Y2RU_SetInputLines()).IsFailure()) {

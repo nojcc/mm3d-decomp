@@ -24,10 +24,6 @@ struct Unk63A748 {
     // 0x5BE7EC: steps the layouts, and every 30 calls moves unk_4C to the next set bit of mask
     void FUN_005be7ec(UiScreenContext* context, f32 step);
 
-    ItemIcon* GetIcon(u32 index) {
-        return buttons[index]->icon;
-    }
-
     /* 0x004 */ UiLayout* touchBackground; // queue 4
     /* 0x008 */ UiLayout* unk_08;          // queue 5
     /* 0x00C */ UiWidget* widgets[8];      // vfunc_28 hides them all

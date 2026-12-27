@@ -2,6 +2,7 @@
 /* FUN_0038a66c (0x38A66C): counts its timers down, runs its action and slides by its push. Written from the game's
  * code. */
 #include "global.h"
+#include "copy_vec3f.h"
 
 struct Unk38A66C;
 
@@ -23,12 +24,6 @@ struct Unk38A66C {
     /* 0x5870 */ char unk_5870[0x2];
     /* 0x5872 */ s16 unk_5872;
 };
-
-static inline void CopyVec3f(Vec3f* dst, Vec3f* src) {
-    CopyF32(&dst->x, &src->x);
-    CopyF32(&dst->y, &src->y);
-    CopyF32(&dst->z, &src->z);
-}
 
 extern "C" {
 

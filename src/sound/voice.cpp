@@ -312,8 +312,11 @@ void Unk63B5F4::vfunc_18(bool flag) {
     UpdatePaused();
 }
 
+#ifdef NON_MATCHING
+// About 2 words off. It matches with the call in a helper that nothing shows the game has, which is steering
+// (CONTRIBUTING section 6).
 void Unk63B5F4::vfunc_14() {
-    Unk19405C::Unregister(unk_60);
+    Unk19405C::FUN_0019405c()->FUN_005d4a44(unk_60);
     for (u32 i = 0; i < channelCount; i++) {
         if (channels[i].output != NULL) {
             FUN_001d0d28(channels[i].output);
@@ -324,6 +327,7 @@ void Unk63B5F4::vfunc_14() {
         unk_0D = 0;
     }
 }
+#endif
 
 void Unk1B5E04::vfunc_0C() {
     unk_0F = 1;

@@ -1,7 +1,8 @@
-/* armcc 5.04 b82 matched TU. */
+/* armcc 5.04 b82. FUN_005eb50c is NON_MATCHING: see the comment on it. */
 /* FUN_005eb50c (0x5EB50C): adds a vertex: its position, its color and its index. CopyF32 copies a float where the game
  * copies it through a core register. Written from the game's code. */
 #include "global.h"
+#include "copy_vec3f.h"
 
 typedef struct Unk5EB50CColor {
     /* 0x0 */ f32 r;
@@ -23,23 +24,17 @@ typedef struct Unk5EB50C {
 
 extern "C" {
 
-static inline void Vec3f_CopyWords(Vec3f* dst, const Vec3f* src) {
-    CopyF32(&dst->x, &src->x);
-    CopyF32(&dst->y, &src->y);
-    CopyF32(&dst->z, &src->z);
-}
-
-static inline void Unk5EB50CColor_Copy(Unk5EB50CColor* dst, const Unk5EB50CColor* src) {
-    CopyF32(&dst->r, &src->r);
-    CopyF32(&dst->g, &src->g);
-    CopyF32(&dst->b, &src->b);
-    CopyF32(&dst->a, &src->a);
-}
-
+#ifdef NON_MATCHING
+// About 25 words off. It matches with the color copied in a helper that nothing shows the game has, which is steering
+// (CONTRIBUTING section 6).
 void FUN_005eb50c(Unk5EB50C* self, const Vec3f* pos, const Unk5EB50CColor* color) {
-    Vec3f_CopyWords(&self->positions[self->vertexCount], pos);
-    Unk5EB50CColor_Copy(&self->colors[self->vertexCount], color);
+    CopyVec3f(&self->positions[self->vertexCount], pos);
+    CopyF32(&self->colors[self->vertexCount].r, &color->r);
+    CopyF32(&self->colors[self->vertexCount].g, &color->g);
+    CopyF32(&self->colors[self->vertexCount].b, &color->b);
+    CopyF32(&self->colors[self->vertexCount].a, &color->a);
     self->indices[self->indexCount++] = self->vertexCount;
     self->vertexCount++;
 }
+#endif
 }

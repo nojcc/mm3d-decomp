@@ -2,6 +2,7 @@
 /* FUN_0044e360 (0x44E360): turns around and draws its skeleton, outside of some of the game's states. Written from the
  * game's code. */
 #include "global.h"
+#include "copy_vec3f.h"
 
 typedef struct Unk44E360 {
     /* 0x0000 */ Actor actor;
@@ -14,12 +15,6 @@ typedef struct Unk44E360 {
 } Unk44E360;
 
 extern "C" {
-
-static inline void CopyVec3f(Vec3f* dest, Vec3f* src) {
-    CopyF32(&dest->x, &src->x);
-    CopyF32(&dest->y, &src->y);
-    CopyF32(&dest->z, &src->z);
-}
 
 void FUN_0044e360(Actor* thisx, PlayState* play) {
     Unk44E360* self = (Unk44E360*)thisx;

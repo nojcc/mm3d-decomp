@@ -90,6 +90,15 @@ The second needs an inline copy: `Mtx34`'s copy constructor (`include/z3Dmath.h`
 `operator=` gives the same code, so the two cannot be told apart. An out-of-line copy constructor, reference parameters
 and an inline helper that takes the actor all give the first order. 47 draws of the second order match this way.
 
+## Inline helpers
+
+armlink drops an inline function that is called only inline, so the game has no copy of it to find. CONTRIBUTING section
+6 says when a one-line getter, setter or helper that mm does not have may stay.
+
+A helper with a branch or several statements cannot be proven either way: written out in the caller, it can give other
+code, and nothing in the game says which one Grezzo wrote. 115 such helpers in the placed code were left as they are, so
+there is no need to test them again.
+
 ## Pure float copies
 
 Where the game only copies a float (to another field, or into a stack `Vec3f` before a call), it moves it

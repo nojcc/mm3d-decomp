@@ -1,6 +1,7 @@
 /* armcc 5.04 b82 matched TU. */
 /* FUN_0026ed58 (0x26ED58): starts a ripple in the first free entry. Written from the game's code. */
 #include "global.h"
+#include "copy_vec3f.h"
 
 struct Unk26ED58Effect {
     Vec3f pos;
@@ -15,12 +16,6 @@ struct Unk26ED58Effect {
     f32 targetScale;
     char p2[8];
 };
-static inline void CopyVec3f(Vec3f* dst, const Vec3f* src) {
-    CopyF32(&dst->x, &src->x);
-    CopyF32(&dst->y, &src->y);
-    CopyF32(&dst->z, &src->z);
-}
-
 extern "C" {
 
 void FUN_0026ed58(Vec3f* projectedPos, Unk26ED58Effect* effect, Vec3f* pos, f32 scale) {

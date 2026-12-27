@@ -3,11 +3,6 @@
  * FUN_004ed5d4 (0x4ED5D4): has the player walk to a point 180 units ahead. Written from the game's code. */
 #include "global.h"
 
-static inline void Ahead(Vec3f* src, s16 yaw, f32 dist, Vec3f* dest) {
-    dest->x = src->x + dist * Math_SinS(yaw);
-    dest->z = src->z + dist * Math_CosS(yaw);
-}
-
 extern "C" {
 
 void FUN_004ac618(PlayState* play, Player* player) {
@@ -31,8 +26,13 @@ void FUN_004ac618(PlayState* play, Player* player) {
     }
 }
 
+#ifdef NON_MATCHING
+// 14 words off. It matches with the point worked out in a helper that nothing shows the game has, which is steering
+// (CONTRIBUTING section 6).
 void FUN_004ed5d4(PlayState* play, Player* player) {
     player->speedXZ = 2.5f;
-    Ahead(&player->actor.world.pos, player->actor.shape.rot.y, 180.0f, &player->unk_3A0);
+    player->unk_3A0.x = player->actor.world.pos.x + 180.0f * Math_SinS(player->actor.shape.rot.y);
+    player->unk_3A0.z = player->actor.world.pos.z + 180.0f * Math_CosS(player->actor.shape.rot.y);
 }
+#endif
 }

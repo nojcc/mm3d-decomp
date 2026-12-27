@@ -20,12 +20,6 @@ void Unk63A708::Init(UiScreenContext* context) {
 }
 
 // Asks for screen at the next screen step, as UiScreenMgr::ChangeScreen does, but of the context at hand.
-static inline void ChangeScreen(UiScreenContext* context, void* screen) {
-    if (context->unk_10 && context->unk_11) {
-        context->nextScreen = screen;
-    }
-}
-
 void Unk63A708::Update(UiScreenContext* context) {
     if (unk_04.unk_0C) {
         unk_04.FUN_00602ac0(1.0f / 30.0f);

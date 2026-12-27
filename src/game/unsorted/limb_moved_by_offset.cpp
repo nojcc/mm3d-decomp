@@ -26,15 +26,6 @@ typedef struct Unk327314 {
 
 extern "C" {
 
-static inline void Mtx_Translate(MtxF* mtx, f32 x, f32 y, f32 z) {
-    Vec3f v;
-
-    v.x = x;
-    v.y = y;
-    v.z = z;
-    FUN_0020bba4(mtx, mtx, &v);
-}
-
 s32 FUN_003b8a70(PlayState* play, s32 limbIndex, MtxF* mtx, Unk3B8A70* self) {
     if (limbIndex == 0) {
         Mtx_Translate(mtx, 0.0f, 0.0f, self->unk_28E);

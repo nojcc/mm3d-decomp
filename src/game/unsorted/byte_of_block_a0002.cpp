@@ -5,12 +5,6 @@
 #include "grezzo/result.h"
 #include "grezzo/class_0063acdc.h"
 
-static inline void FatalIfFailed(Result result, u32 pc) {
-    if (result.IsFailure()) {
-        FUN_00192e1c(result.value, pc);
-    }
-}
-
 extern "C" {
 
 u8 CFGU_GetSystemLanguage(void) {

@@ -15,10 +15,6 @@
 struct Unk19405C {
     static Unk19405C* FUN_0019405c(); // 0x19405C
     void FUN_005d4a44(void* obj);     // 0x5D4A44
-
-    static void Unregister(void* obj) {
-        FUN_0019405c()->FUN_005d4a44(obj);
-    }
 };
 
 struct SoundCommand41 : SoundCommand { // the stream's header was read

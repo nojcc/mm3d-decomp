@@ -1,4 +1,4 @@
-/* armcc 5.04 b82 matched TU. */
+/* armcc 5.04 b82. FUN_001dd060 is NON_MATCHING: see the comment on it. */
 /* FUN_001dd060 (0x1DD060): gives the target at +0x2DC and its position, or false without one. Written from the game's
  * code. */
 #include "global.h"
@@ -16,18 +16,18 @@ typedef struct Unk1DD060 {
 
 extern "C" {
 
-static inline void Target_Set(Unk1DD060Out* out, void* target, f32 x, f32 y, f32 z) {
-    out->target = target;
-    out->pos.x = x;
-    out->pos.y = y;
-    out->pos.z = z;
-}
-
+#ifdef NON_MATCHING
+// About 7 words off. It matches with the target and position set in a helper that nothing shows the game has, which is
+// steering (CONTRIBUTING section 6).
 s32 FUN_001dd060(Unk1DD060* self, Unk1DD060Out* out) {
     if (self->target == NULL) {
         return false;
     }
-    Target_Set(out, self->target, self->pos.x, self->pos.y, self->pos.z);
+    out->target = self->target;
+    out->pos.x = self->pos.x;
+    out->pos.y = self->pos.y;
+    out->pos.z = self->pos.z;
     return true;
 }
+#endif
 }

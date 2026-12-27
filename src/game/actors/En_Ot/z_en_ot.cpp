@@ -76,12 +76,6 @@ static void func_80B5C244(EnOt* self, PlayState* play) {
 }
 
 // mm's Matrix_MultVecZ, on a matrix of the caller's.
-static inline void Matrix_MultVecZ(MtxF* mtx, f32 z, Vec3f* dest) {
-    dest->x = mtx->mf[0][3] + mtx->mf[0][2] * z;
-    dest->y = mtx->mf[1][3] + mtx->mf[1][2] * z;
-    dest->z = mtx->mf[2][3] + mtx->mf[2][2] * z;
-}
-
 static void func_80B5C684(EnOt* self, PlayState* play) {
     self->actor.speed = 0.0f;
     SubS_ChangeAnimationBySpeedInfo(&self->skelAnime, sEnOtAnimationSpeedInfo, SEAHORSE_ANIM_0, &self->animIndex);
@@ -136,8 +130,8 @@ void func_80B5C3D8(EnOt* self, PlayState* play) {
 
     self->unk_3A0 += 0x1E5;
     FUN_00226120(&mtx, MTXMODE_NEW, BINANG_TO_RAD(self->unk_3A0));
-    Matrix_MultVecZ(&mtx, 26.259998f, &sp5C);
-    Matrix_MultVecZ(&mtx, -26.259998f, &sp50);
+    Mtx_MultVecZ(&mtx, 26.259998f, &sp5C);
+    Mtx_MultVecZ(&mtx, -26.259998f, &sp50);
     self->unk_348.x = self->unk_394.x + sp5C.x;
     self->unk_348.y = self->unk_394.y;
     self->unk_348.z = self->unk_394.z + sp5C.z;
@@ -197,7 +191,7 @@ void func_80B5BFB8(EnOt* self, PlayState* play) {
 
         self->unk_73C = 50;
         FUN_00226120(&mtx, MTXMODE_NEW, BINANG_TO_RAD(self->actor.world.rot.y));
-        Matrix_MultVecZ(&mtx, 52.519997f, &sp34);
+        Mtx_MultVecZ(&mtx, 52.519997f, &sp34);
         self->unk_360->actor.world.pos.x = self->actor.world.pos.x + sp34.x;
         self->unk_360->actor.world.pos.y = self->actor.world.pos.y + sp34.y;
         self->unk_360->actor.world.pos.z = self->actor.world.pos.z + sp34.z;
@@ -387,7 +381,7 @@ void func_80B5CEC8(EnOt* self, PlayState* play) {
             self->unk_360 = play->D_80B5E888;
             self->unk_360->unk_360 = self;
             FUN_00226120(&mtx, MTXMODE_NEW, BINANG_TO_RAD(self->actor.home.rot.y));
-            Matrix_MultVecZ(&mtx, 800.0f, &sp2C);
+            Mtx_MultVecZ(&mtx, 800.0f, &sp2C);
             FUN_001ee1dc(&self->actor.world.pos, &sp2C, &self->unk_360->actor.world.pos);
             Math_Vec3f_Copy(&self->unk_360->actor.prevPos, &self->unk_360->actor.world.pos);
             self->unk_32C &= ~0x800;

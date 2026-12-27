@@ -46,12 +46,6 @@ void FUN_005a7704(OcarinaScreen* self, UiScreenContext* context) {
 #endif
 
 // Asks for a change of screen while Game_Loop would make one.
-static inline void ChangeScreen(UiScreenContext* context, void* screen) {
-    if (context->unk_10 && context->unk_11) {
-        context->nextScreen = screen;
-    }
-}
-
 void OcarinaScreen_Update(OcarinaScreen* self, UiScreenContext* context) {
     PlayState* play = context->owner->gameState;
 

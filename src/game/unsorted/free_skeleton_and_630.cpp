@@ -21,6 +21,8 @@ typedef struct Unk32659C {
     /* 0x630 */ Unk326630 unk_630;
 } Unk32659C;
 
+// The game calls slot 6 through the object's vtable, so it reaches the object through a pointer: armcc calls a member's
+// function directly.
 static inline void Unk326630_Free(Unk326630* obj) {
     obj->vfunc_18();
 }

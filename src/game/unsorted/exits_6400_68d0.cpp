@@ -14,15 +14,6 @@ typedef struct Unk50392C {
     /* 0xEFC */ void* actionFunc;
 } Unk50392C;
 
-static inline void LeaveFor(PlayState* play, u16 entrance, u16 cutsceneIndex) {
-    play->nextEntrance = entrance;
-    gCommonData.nextCutsceneIndex = cutsceneIndex;
-    play->transitionTrigger = TRANS_TRIGGER_START;
-    play->transitionType = 72;
-    play->unk_C535 = 0;
-    gCommonData.nextTransitionType = 72;
-}
-
 extern "C" {
 
 void FUN_00362894(Actor* thisx, PlayState* play) {
@@ -51,9 +42,18 @@ void FUN_0039c884(Actor* thisx, PlayState* play) {
     gCommonData.nextTransitionType = 3;
 }
 
+#ifdef NON_MATCHING
+// 17 words off. It matches with the exit set in a helper that nothing shows the game has, which is steering
+// (CONTRIBUTING section 6).
 void FUN_0050392c(Unk50392C* self, PlayState* play) {
-    LeaveFor(play, 0x6400, 0xFFF3);
+    play->nextEntrance = 0x6400;
+    gCommonData.nextCutsceneIndex = 0xFFF3;
+    play->transitionTrigger = TRANS_TRIGGER_START;
+    play->transitionType = 72;
+    play->unk_C535 = 0;
+    gCommonData.nextTransitionType = 72;
     play->unk_10EF4 = 4;
     self->actionFunc = (void*)FUN_004c4840;
 }
+#endif
 }

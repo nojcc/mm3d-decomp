@@ -8,11 +8,8 @@ typedef struct Unk132D08 {
     /* 0xC */ u32 unk_C;
 } Unk132D08;
 
-static inline u32 Bits(f32 v) {
-    return *(u32*)&v;
-}
 static inline u32 ToFixed13(f32 value) {
-    u32 bits = Bits(value);
+    u32 bits = F32_Bits(value);
     u32 result = 0;
 
     if (value != 0.0f && (bits << 1 >> 24) != 255) {

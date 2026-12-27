@@ -19,16 +19,18 @@ void FUN_00515590(EnHorse* self) {
     }
 }
 
-static inline void Gallop(EnHorse* self) {
+// As mm's EnHorse_StartReversing, which mm's EnHorse_StartReversingInterruptable calls after clearing the same timers.
+static inline void EnHorse_StartReversing(EnHorse* self) {
     self->action = 15;
     self->animIndex = 4;
     self->unk_F64 = 0;
     FUN_0046bf8c(&self->skelAnime, sAnimationHeaders[self->type][self->animIndex], 1.5f, 0.0f,
                  FUN_00240c08(&self->skelAnime, sAnimationHeaders[self->type][self->animIndex]), 0, -3.0f);
 }
+
 void FUN_00515f40(EnHorse* self) {
     self->noInputTimer = 0;
     self->noInputTimerMax = 0;
-    Gallop(self);
+    EnHorse_StartReversing(self);
 }
 }

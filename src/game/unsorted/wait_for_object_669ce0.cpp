@@ -1,4 +1,4 @@
-/* armcc 5.04 b82 matched TU. */
+/* armcc 5.04 b82. FUN_003eaaec is NON_MATCHING: see the comment on it. */
 /* FUN_003eaaec (0x3EAAEC): waits for its object, then goes to FUN_00311bc8. Written from the game's code. */
 #include "global.h"
 
@@ -10,20 +10,20 @@ typedef struct Unk3EAAEC {
     /* 0x28F */ s8 objectSlot;
 } Unk3EAAEC;
 
-static inline s16 GetObjectId(s32 type) {
-    return D_00669CE0[type];
-}
-
 extern "C" {
 
+#ifdef NON_MATCHING
+// About 2 words off. It matches with the table read through a getter that nothing shows the game has, which is steering
+// (CONTRIBUTING section 6).
 void FUN_003eaaec(Actor* thisx, PlayState* play) {
     Unk3EAAEC* self = (Unk3EAAEC*)thisx;
 
-    s32 slot = Object_GetSlot(&play->objectCtx, GetObjectId(thisx->params - 5));
+    s32 slot = Object_GetSlot(&play->objectCtx, D_00669CE0[thisx->params - 5]);
 
     if (slot >= 0) {
         self->actionFunc = (void*)FUN_00311bc8;
         self->objectSlot = slot;
     }
 }
+#endif
 }

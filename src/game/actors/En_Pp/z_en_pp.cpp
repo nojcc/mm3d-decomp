@@ -233,12 +233,6 @@ void EnPp_Damaged(EnPp* self, PlayState* play) {
 }
 
 // mm's Matrix_MultVecZ, on a matrix of the caller's.
-static inline void Matrix_MultVecZ(MtxF* mtx, f32 z, Vec3f* dest) {
-    dest->x = mtx->mf[0][3] + mtx->mf[0][2] * z;
-    dest->y = mtx->mf[1][3] + mtx->mf[1][2] * z;
-    dest->z = mtx->mf[2][3] + mtx->mf[2][2] * z;
-}
-
 void EnPp_SetupDead(EnPp* self, PlayState* play) {
     MtxF mtx;
     Vec3f deadVelocity;
@@ -247,7 +241,7 @@ void EnPp_SetupDead(EnPp* self, PlayState* play) {
     self->secondaryTimer = self->timer = 0;
     if (!self->chargesInStraightLines) {
         FUN_00226120(&mtx, MTXMODE_NEW, BINANG_TO_RAD(self->actor.yawTowardsPlayer));
-        Matrix_MultVecZ(&mtx, -30.0f, &deadVelocity);
+        Mtx_MultVecZ(&mtx, -30.0f, &deadVelocity);
         Math_Vec3f_Copy(&self->damagedVelocity, &deadVelocity);
     } else {
         yawDiff = ABS_ALT(BINANG_SUB(self->actor.yawTowardsPlayer, self->actor.home.rot.y));
@@ -258,7 +252,7 @@ void EnPp_SetupDead(EnPp* self, PlayState* play) {
 
         Math_Vec3f_Copy(&self->targetPos, &self->actor.world.pos);
         FUN_00226120(&mtx, MTXMODE_NEW, BINANG_TO_RAD(self->targetRotY));
-        Matrix_MultVecZ(&mtx, -200.0f, &deadVelocity);
+        Mtx_MultVecZ(&mtx, -200.0f, &deadVelocity);
         self->targetPos.x += deadVelocity.x;
         self->targetPos.z += deadVelocity.z;
     }

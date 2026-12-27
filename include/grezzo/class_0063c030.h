@@ -62,6 +62,13 @@ void FUN_0021b640(MtxF* dest, const MtxF* mf, const MtxF* src);     // 0x21B640
 void FUN_001c7f54(MtxF* dest, const Vec3f* v, const MtxF* src);     // 0x1C7F54
 }
 
+// A matrix that is set to another one scaled, which buildScaled and vfunc_34 both do. The names are placeholders.
+struct Unk63C030Mtx : MtxF {
+    void SetScaled(const MtxF& mtx, const Vec3f& scale) {
+        FUN_001ee5ac(this, &mtx, &scale);
+    }
+};
+
 // Slots in order. The destructor (slot 0, 0x5EED1C) is the key function and is not defined in
 // this header's user yet, so the vtable is not emitted.
 struct Unk63C030 {
@@ -87,7 +94,7 @@ struct Unk63C030 {
     /* 0x04 */ char unk_04[0x8];
     /* 0x0C */ Vec3f unk_0C;
     /* 0x18 */ MtxF unk_18;
-    /* 0x48 */ MtxF unk_48;
+    /* 0x48 */ Unk63C030Mtx unk_48;
     /* 0x78 */ Vec3f unk_78;
     /* 0x84 */ Vec3f unk_84;
     /* 0x90 */ Unk63C030Model* unk_90;
@@ -95,7 +102,7 @@ struct Unk63C030 {
     /* 0x98 */ Vec3f unk_98; // three words copied through core registers
     /* 0xA4 */ MtxF unk_A4;
     /* 0xD4 */ MtxF unk_D4;
-    /* 0x104 */ MtxF unk_104;
+    /* 0x104 */ Unk63C030Mtx unk_104;
     /* 0x134 */ char unk_134[0x110];
     /* 0x244 */ s32 level; // Unk63BC9C::vfunc_30 runs this class's only while it is not 0; FUN_005ee604 sets it
     /* 0x248 */ u32 unk_248;

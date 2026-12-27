@@ -42,6 +42,9 @@ static inline Unk63CEB8* CreatePicture7(void* mem, const void* data, Unk6036B0So
     return picture;
 }
 
+#ifdef NON_MATCHING
+// 4 words off. It matches with the position set through a setter that nothing shows the game has, which is steering
+// (CONTRIBUTING section 6).
 void* Unk63CC14::vfunc_04(void* mem, u32 size, Unk6036B0Source* source, s32 type, const void* data, const void* arg6) {
     if (mem == NULL) {
         return NULL;
@@ -53,7 +56,7 @@ void* Unk63CC14::vfunc_04(void* mem, u32 size, Unk6036B0Source* source, s32 type
         case UI_ELEMENT_POINT: {
             Unk63CF78* point = new (mem) Unk63CF78;
 
-            point->Set((const Unk63CF78Data*)data);
+            point->pos = ((const Unk63CF78Data*)data)->pos;
             return point;
         }
 
@@ -93,6 +96,7 @@ void* Unk63CC14::vfunc_04(void* mem, u32 size, Unk6036B0Source* source, s32 type
     }
     return NULL;
 }
+#endif
 
 void Unk63CC14::vfunc_08(Unk63CC14Obj* obj) {
     if (obj != NULL) {

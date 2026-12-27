@@ -3,18 +3,13 @@
  * room's flags to respawn at, except in the scene 7. Play_SetRespawnData is inlined. CopyF32 copies a float where the
  * game copies it through a core register. Written from the game's code. */
 #include "global.h"
-
-static inline void Vec3f_CopyWords(Vec3f* dst, const Vec3f* src) {
-    CopyF32(&dst->x, &src->x);
-    CopyF32(&dst->y, &src->y);
-    CopyF32(&dst->z, &src->z);
-}
+#include "copy_vec3f.h"
 
 static inline void Play_SetRespawnDataInline(PlayState* play, s32 respawnMode, u16 entrance, s32 roomIndex,
                                              s32 playerParams, Vec3f* pos, s16 yaw) {
     gCommonData.respawn[respawnMode].entrance = FUN_00233274(entrance >> 9, 0, entrance & 0xF);
     gCommonData.respawn[respawnMode].room = roomIndex;
-    Vec3f_CopyWords((Vec3f*)gCommonData.respawn[respawnMode].pos, pos);
+    CopyVec3f((Vec3f*)gCommonData.respawn[respawnMode].pos, pos);
     gCommonData.respawn[respawnMode].yaw = yaw;
     gCommonData.respawn[respawnMode].playerParams = playerParams;
     gCommonData.respawn[respawnMode].tempSwitchFlags = play->actorCtx.sceneFlags.switches[2];

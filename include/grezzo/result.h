@@ -31,4 +31,17 @@ class Result {
     /* 0x0 */ s32 value;
 };
 
+// Reports a failure with the pc, as a fatal error or through the applet functions' report.
+static inline void FatalIfFailed(Result result, u32 pc) {
+    if (result.IsFailure()) {
+        FUN_00192e1c(result.value, pc);
+    }
+}
+
+static inline void AppletFatalIfFailed(Result result, u32 pc) {
+    if (result.IsFailure()) {
+        FUN_0013caf0(result.value, pc);
+    }
+}
+
 #endif

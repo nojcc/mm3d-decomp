@@ -200,14 +200,9 @@ void FUN_0059e3a4(ItemScreen* self) {
     }
 }
 
-static inline UiLayout* GetLayout(UiWidget* widget) {
-    return widget->layout;
-}
-
-static inline void SetListener(UiLayout* cell, UiButtonListener* listener) {
-    ((ItemIconButton*)cell)->listener = listener;
-}
-
+#ifdef NON_MATCHING
+// About 87 words off. It matches with the layouts, listeners and positions read and set through helpers that nothing
+// shows the game has, which is steering (CONTRIBUTING section 6).
 void ItemsScreen::InitLayouts(UiScreenContext* context) {
     LayoutManager& layoutMgr = LayoutManager::Get();
 
@@ -221,15 +216,15 @@ void ItemsScreen::InitLayouts(UiScreenContext* context) {
     }
     FUN_00159864(page, D_0065696C, (void**)spots, 20);
     for (s32 i = 0; i < 20; i++) {
-        slots[i] = GetLayout(spots[i]);
+        slots[i] = spots[i]->layout;
     }
 
     u16 id = layoutMgr.FindId("Joker.Main.Play.ItemIconButton");
 
     for (u32 i = 0; i < 20; i++) {
         cells[i] = layoutMgr.Create(id, LAYOUT_CREATE_FLAGS);
-        SetListener(cells[i], this);
-        SetCellPos((s32)i % 5, (s32)i / 5, spots[i]);
+        ((ItemIconButton*)cells[i])->listener = this;
+        cellPos[(s32)i / 5][(s32)i % 5] = ((PlaceElement*)spots[i]->element)->pos;
     }
     unk_BC = 0;
     ItemScreen_FillSlots((ItemScreen*)this);
@@ -243,6 +238,7 @@ void ItemsScreen::InitLayouts(UiScreenContext* context) {
         FUN_005bfd68((ItemScreen*)this, context, 2, 0);
     }
 }
+#endif
 
 #ifdef NON_MATCHING
 // About 19 words off. It matches with the call in a helper that reads the touch position through two getters. Nothing

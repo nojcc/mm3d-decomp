@@ -15,9 +15,6 @@ typedef struct Unk4D9E1C {
     /* 0x1F8 */ char unk_1F8[0xD3C];
     /* 0xF34 */ Unk4D9E1CHead head;
 } Unk4D9E1C;
-static inline void Matrix_RotateYS(MtxF* mtx, s16 angle, s32 mode) {
-    FUN_00226120(mtx, mode, angle * (3.14159265f / 32768.0f));
-}
 extern "C" {
 
 s32 FUN_004c328c(PlayState* play, s32 limbIndex, MtxF* mtx, Unk4D9E1C* self) {
@@ -26,7 +23,7 @@ s32 FUN_004c328c(PlayState* play, s32 limbIndex, MtxF* mtx, Unk4D9E1C* self) {
     switch (limbIndex) {
         case 12:
             FUN_0021e974(mtx, 1, head->rot.y * (3.14159265f / 32768.0f));
-            Matrix_RotateYS(mtx, head->rot.z, 1);
+            Mtx_RotateYS(mtx, head->rot.z, 1);
             FUN_0022ae28(mtx, 1, head->rot.x * (3.14159265f / 32768.0f));
             break;
         case 11:

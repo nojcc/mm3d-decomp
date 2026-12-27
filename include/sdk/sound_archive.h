@@ -161,10 +161,6 @@ struct Unk1BD62CTable {
 };
 
 struct Unk1BD78C {
-    Unk1BD62CTable* GetTable() {
-        return (Unk1BD62CTable*)((u8*)this + tableOffset);
-    }
-
     /* 0x0 */ u32 unk_0;
     /* 0x4 */ u32 tableOffset; // of up to four values
     /* 0x8 */ u32 unk_8;

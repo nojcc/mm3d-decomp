@@ -14,12 +14,6 @@ extern "C" {
 // The lunge is KREG(49) + 7 and only its x and z are kept.
 
 // mm's Matrix_MultVecZ, on a matrix of the caller's. Only x and z are used here.
-static inline void Matrix_MultVecZ(MtxF* mtx, f32 z, Vec3f* dest) {
-    dest->x = mtx->mf[0][3] + mtx->mf[0][2] * z;
-    dest->y = mtx->mf[1][3] + mtx->mf[1][2] * z;
-    dest->z = mtx->mf[2][3] + mtx->mf[2][2] * z;
-}
-
 void EnKnight_SetupJumpAttack(EnKnight* self, PlayState* play) {
     s32 i;
     Vec3f translation;
@@ -35,7 +29,7 @@ void EnKnight_SetupJumpAttack(EnKnight* self, PlayState* play) {
         self->animEndFrame = FUN_00240c08(&self->skelAnime, (struct AnimationHeader*)anim);
         self->actionFunc = EnKnight_JumpAttack;
         FUN_00226120(&mtx, MTXMODE_NEW, BINANG_TO_RAD(self->yawToPlayer));
-        Matrix_MultVecZ(&mtx, KREG(49) + 7.0f, &translation);
+        Mtx_MultVecZ(&mtx, KREG(49) + 7.0f, &translation);
         self->animMovementX = translation.x;
         self->animMovementZ = translation.z;
         self->actor.velocity.y = 10.0f;

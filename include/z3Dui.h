@@ -145,6 +145,12 @@ typedef struct UiScreenContext {
     /* 0x10 */ u8 unk_10;          // Game_Loop changes the screen only with both set (docs/ui.md)
     /* 0x11 */ u8 unk_11;
 } UiScreenContext; // size = 0x12 (at least)
+// Has Game_Loop change to another gUiScreens entry.
+static inline void ChangeScreen(UiScreenContext* context, void* screen) {
+    if (context->unk_10 && context->unk_11) {
+        context->nextScreen = screen;
+    }
+}
 // The owner's running game state: the play state in play, whose input the screens read.
 #define UI_OWNER_GAME_STATE 0x16C
 // Game_Loop's load of activeScreen before the screen's update (docs/ui.md "The screen step").

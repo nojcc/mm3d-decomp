@@ -409,6 +409,12 @@ f32 FUN_0022dd30(SkelAnime* skelAnime, f32 frame); // 0x22DD30: the current fram
 static inline void SkelAnime_SetUnk89(SkelAnime* skelAnime, u8 value) {
     skelAnime->unk_89 = value;
 }
+#ifdef __cplusplus
+// mm's PlayerAnimation_Update (z_skelanime.c), which MM3D inlines: the update is a virtual function here.
+static inline s32 PlayerAnimation_Update(struct PlayState* play, SkelAnime* skelAnime) {
+    return skelAnime->vfunc_20(play);
+}
+#endif
 // A second one-store playSpeed setter, which the game calls (EnRat_Revive).
 void FUN_00503620(SkelAnime* skelAnime, f32 playSpeed); // 0x503620
 u8 func_001F3D5C(u8 item);          // 0x1F3B4C: mm's INV_CONTENT(item), the item in item's inventory slot
@@ -632,8 +638,12 @@ f32 OLib_Vec3fDist(Vec3f* a, Vec3f* b);                       // 0x1BF4A8
 struct Vec3f* FUN_0022323c(struct Player* player, s32 index); // 0x22323C: &player->bodyPartsPos[index]
 void FUN_004c3660(void* blure);                               // 0x4C3660 (MM3D only: on a blure effect)
 void FUN_00226120(MtxF* mtx, s32 mode, f32 rad);              // 0x226120 (Matrix_RotateY on a matrix of the caller's)
-void FUN_0022ae28(MtxF* mtx, s32 mode, f32 rad);              // 0x22AE28 (Matrix_RotateZ on a matrix of the caller's)
-s32 FUN_001b2468(const char* name, struct PlayState* play);   // 0x1B2468 (MM3D only: a cutscene's id by its file name)
+// mm's Matrix_RotateYS on a matrix of the caller's.
+static inline void Mtx_RotateYS(MtxF* mtx, s16 angle, s32 mode) {
+    FUN_00226120(mtx, mode, BINANG_TO_RAD(angle));
+}
+void FUN_0022ae28(MtxF* mtx, s32 mode, f32 rad);            // 0x22AE28 (Matrix_RotateZ on a matrix of the caller's)
+s32 FUN_001b2468(const char* name, struct PlayState* play); // 0x1B2468 (MM3D only: a cutscene's id by its file name)
 void EffectSsIceBlock_Spawn(struct PlayState* play, Vec3f* pos, Vec3f* velocity, Vec3f* accel, s16 scale); // 0x508FF8
 void func_800B2B44(struct PlayState* play, struct Actor* actor, Vec3f* pos, f32 scale);                    // 0x34FD50
 struct Unk1097F4* FUN_001f19e8(void);                           // 0x1F19E8 (MM3D only: what makes the models)
@@ -875,6 +885,16 @@ void FUN_0023004c(void* blure, Vec3f* p1, Vec3f* p2); // 0x23004C (where mm call
 void FUN_0045189c(void* blure);                       // 0x45189C (where mm calls EffectBlure_AddSpace)
 // Where mm calls Matrix_Translate on the current matrix: dest = src translated by t (EnJso_PostLimbDraw).
 void FUN_0020bba4(MtxF* dest, MtxF* src, Vec3f* t); // 0x20BBA4
+// A matrix of the caller's moved by an offset. Always inlined, so the game has no copy of it; six placed functions need
+// it, among them FUN_00496218 and FUN_0026b70c. The name is ours.
+static inline void Mtx_Translate(MtxF* mtx, f32 x, f32 y, f32 z) {
+    Vec3f v;
+
+    v.x = x;
+    v.y = y;
+    v.z = z;
+    FUN_0020bba4(mtx, mtx, &v);
+}
 // Where mm calls Actor_SpawnBodyParts (EnJso_PostLimbDraw): the limb's matrix and MM3D's two more arguments.
 void FUN_004a27b4(struct Actor* actor, struct PlayState* play, s32 type, s32 limbIndex, MtxF* mtx, s32 arg5,
                   void* arg6); // 0x4A27B4

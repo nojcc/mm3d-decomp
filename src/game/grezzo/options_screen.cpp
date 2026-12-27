@@ -96,12 +96,6 @@ void FUN_005a3488(OptionsScreen* self) {
 }
 
 // Asks for a change of screen while Game_Loop would make one.
-static inline void ChangeScreen(UiScreenContext* context, void* screen) {
-    if (context->unk_10 && context->unk_11) {
-        context->nextScreen = screen;
-    }
-}
-
 // Writes the options back and leaves for the screen it was opened from.
 void OptionsScreen_Commit(OptionsScreen* self, UiScreenContext* context) {
     u8* values = self->values;
@@ -197,6 +191,9 @@ bool OptionsScreen::vfunc_04(UiStateLayout* button, f32 x, f32 y, bool arg3, UiS
     return false;
 }
 
+#ifdef NON_MATCHING
+// 2 words off. It matches with the arrows read through two getters that nothing shows the game has, which is steering
+// (CONTRIBUTING section 6).
 bool OptionsScreen::OnButton(UiStateLayout* button, f32 x, f32 y, bool arg3, bool arg4, UiScreenContext* context) {
     GameState* gameState = GetGameState(context);
 
@@ -223,11 +220,11 @@ bool OptionsScreen::OnButton(UiStateLayout* button, f32 x, f32 y, bool arg3, boo
                         }
                     } else {
                         for (s32 i = 0; i < OPTIONS_SCREEN_VALUE_COUNT; i++) {
-                            if (button == Left(i)) {
+                            if (button == rows[i].left) {
                                 FUN_005a22bc(this, context, i, -1);
                                 break;
                             }
-                            if (button == Right(i)) {
+                            if (button == rows[i].right) {
                                 FUN_005a22bc(this, context, i, 1);
                                 break;
                             }
@@ -241,3 +238,4 @@ bool OptionsScreen::OnButton(UiStateLayout* button, f32 x, f32 y, bool arg3, boo
     }
     return false;
 }
+#endif

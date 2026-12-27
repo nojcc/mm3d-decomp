@@ -5,10 +5,6 @@
 
 extern "C" {
 
-static inline s32 PlayerAnimation_Update(PlayState* play, SkelAnime* skelAnime) {
-    return skelAnime->vfunc_20(play);
-}
-
 void FUN_003e07f0(PlayState* play, Player* player) {
     PlayerAnimation_Update(play, &player->skelAnime);
     if (player->actor.id == 244 && FUN_004cfac0(&player->skelAnime, 20.0f, 2.0f / 3.0f)) {

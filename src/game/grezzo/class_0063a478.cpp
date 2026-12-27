@@ -5,11 +5,9 @@
 #include "grezzo/class_0063a478.h"
 #include "grezzo/class_0063c2f0.h"
 
-static inline void SetHud(PlayState* play, u16 unk_0AAC, u8 unk_CCAC) {
-    play->unk_0AAC = unk_0AAC;
-    play->unk_CCAC = unk_CCAC;
-}
-
+#ifdef NON_MATCHING
+// 3 words off. It matches with the play state's two fields set in a helper that nothing shows the game has, which is
+// steering (CONTRIBUTING section 6).
 void Unk63A478::Init(UiScreenContext* context) {
     PlayState* play = context->owner->gameState;
 
@@ -33,10 +31,12 @@ void Unk63A478::Init(UiScreenContext* context) {
     FUN_005f4b30((UiTimeLayout*)unk_10, this);
     FUN_00133adc(unk_0C);
     FUN_005f4370(unk_10);
-    SetHud(play, 0, true);
+    play->unk_0AAC = 0;
+    play->unk_CCAC = true;
     unk_18 = 0;
     Audio_PlaySfx(0x100076C);
 }
+#endif
 
 void Unk63A478::DrawCursor() {
     if (unk_14 != NULL) {

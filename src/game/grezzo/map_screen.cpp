@@ -23,18 +23,12 @@ void FUN_00599a54(MapScreen* self, UiScreenContext* context) {
     FUN_005a1c88(context->owner);
 }
 
-static inline void CalcLayout(UiLayout* layout) {
-    if (layout != NULL) {
-        UiLayout_Calc(layout, 1.0f / 30.0f);
-    }
-}
-
 // Slot 11: steps the layouts; done once the three layouts' players and the message window have stopped.
 bool FUN_005975cc(MapScreen* self, UiScreenContext* context) {
-    CalcLayout(self->unk_020);
-    CalcLayout(self->info);
-    CalcLayout(self->unk_014);
-    CalcLayout(self->page);
+    UiLayout_CalcIfAny(self->unk_020);
+    UiLayout_CalcIfAny(self->info);
+    UiLayout_CalcIfAny(self->unk_014);
+    UiLayout_CalcIfAny(self->page);
     if (context->owner != NULL) {
         PlayState* play = context->owner->gameState;
         if (play != NULL && play->unk_13D == 4) {

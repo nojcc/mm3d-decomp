@@ -54,10 +54,6 @@ struct Unk63A7FC : Unk63A0DC, UiButtonListener {
 struct ItemsScreen : Unk63A7FC {
     void InitLayouts(UiScreenContext* context); // [7] 0x59E734
 
-    void SetCellPos(s32 column, s32 row, UiWidget* spot) {
-        cellPos[row][column] = ((PlaceElement*)spot->element)->pos;
-    }
-
     /* 0x0D0 */ UiLayout* cells[20]; // ItemScreen's cells
     /* 0x120 */ UiWidget* spots[20]; // where each cell goes in the page
     /* 0x170 */ UiLayout* slots[20]; // what the spots hold in state 1
@@ -67,9 +63,6 @@ struct ItemsScreen : Unk63A7FC {
 struct MasksScreen : Unk63A7FC {
     void InitLayouts(UiScreenContext* context); // [7] 0x59F934
 
-    void SetCellPos(s32 column, s32 row, UiWidget* spot) {
-        cellPos[row][column] = ((PlaceElement*)spot->element)->pos;
-    }
     void FindSpots() {
         MaskSpotNames names = D_00620CE8;
 

@@ -1,4 +1,4 @@
-/* armcc 5.04 b82 matched TU. */
+/* armcc 5.04 b82. FUN_005ebe90 is NON_MATCHING: see the comment on it. */
 /* FUN_005ebe90 (0x5EBE90): sets the stencil test and its three operations from this description. Written from the
  * game's code. */
 #include "global.h"
@@ -30,22 +30,19 @@ typedef struct Unk5EBE90 {
 
 extern "C" {
 
-static inline void SetFunc(Unk5EBE90* s, u16 func, u8 ref, u8 mask) {
-    s->b = FUN_00195028(func);
-    s->c = ref;
-    s->d = mask;
-}
-static inline void SetOp(Unk5EBE90* s, u16 a, u16 b, u16 c) {
-    s->e = FUN_001950c8(a);
-    s->f = FUN_001950c8(b);
-    s->g = FUN_001950c8(c);
-}
-
+#ifdef NON_MATCHING
+// About 22 words off. It matches with the test and the operations set in two helpers that nothing shows the game has,
+// which is steering (CONTRIBUTING section 6).
 void FUN_005ebe90(Unk5EBE90* self, const Unk5EBE90I* in) {
     FUN_005ebf4c(self, (char*)in->tex);
     self->a = in->b;
-    SetFunc(self, in->e, in->c, in->d);
-    SetOp(self, in->f, in->g, in->h);
+    self->b = FUN_00195028(in->e);
+    self->c = in->c;
+    self->d = in->d;
+    self->e = FUN_001950c8(in->f);
+    self->f = FUN_001950c8(in->g);
+    self->g = FUN_001950c8(in->h);
     self->h = 255;
 }
+#endif
 }

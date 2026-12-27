@@ -2,10 +2,6 @@
 /* FUN_0023ffec (0x23FFEC): hides, unless the player is near. Written from the game's code. */
 #include "global.h"
 
-static inline s32 PlayerAnimation_Update(PlayState* play, SkelAnime* skelAnime) {
-    return skelAnime->vfunc_20(play);
-}
-
 extern "C" {
 
 void FUN_0023ffec(Player* self, PlayState* play) {

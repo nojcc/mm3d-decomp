@@ -14,18 +14,6 @@ extern "C" {
 #ifdef NON_MATCHING
 // 17 words off: the game loads the return value 1 into r7 before DynaPolyActor_Init and keeps it, and stores
 // floorPoly before unk_15C.
-static void Matrix_Scale(MtxF* mtx, f32 x, f32 y, f32 z) {
-    mtx->mf[0][0] *= x;
-    mtx->mf[1][0] *= x;
-    mtx->mf[2][0] *= x;
-    mtx->mf[0][1] *= y;
-    mtx->mf[1][1] *= y;
-    mtx->mf[2][1] *= y;
-    mtx->mf[0][2] *= z;
-    mtx->mf[1][2] *= z;
-    mtx->mf[2][2] *= z;
-}
-
 s32 func_808F96E4(EnHorseGameCheck* self, PlayState* play) {
     CollisionHeader* sp78 = NULL;
     MtxF sp38;
@@ -46,7 +34,7 @@ s32 func_808F96E4(EnHorseGameCheck* self, PlayState* play) {
                   self->dyna.actor.world.pos.z, &sp38);
 
     FUN_00226120(&sp38, MTXMODE_APPLY, BINANG_TO_RAD(self->dyna.actor.shape.rot.y));
-    Matrix_Scale(&sp38, self->dyna.actor.scale.x, self->dyna.actor.scale.y, self->dyna.actor.scale.y);
+    Mtx_Scale(&sp38, self->dyna.actor.scale.x, self->dyna.actor.scale.y, self->dyna.actor.scale.y);
 
     FUN_002272ec(&sp38, &self->dyna.actor.shape.rot, true);
     self->dyna.actor.world.rot = self->dyna.actor.shape.rot;

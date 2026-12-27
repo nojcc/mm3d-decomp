@@ -16,12 +16,6 @@ typedef struct Unk3F3708Init {
 
 extern "C" {
 
-static inline void Vec3f_Set(Vec3f* v, f32 x, f32 y, f32 z) {
-    v->x = x;
-    v->y = y;
-    v->z = z;
-}
-
 void FUN_0023af14(PlayState* play, Vec3f* pos, s16 arg2) {
     Unk23AF14Init init;
 

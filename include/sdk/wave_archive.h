@@ -12,10 +12,6 @@ struct Unk199148Entry {
 };
 
 struct Unk199148Table {
-    const Unk199148Entry& Get(u32 index) const {
-        return entries[index];
-    }
-
     /* 0x0 */ u32 count;
     /* 0x4 */ Unk199148Entry entries[1];
 };

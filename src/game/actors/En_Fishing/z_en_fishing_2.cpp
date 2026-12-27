@@ -2,6 +2,7 @@
 /* EnFishing_SpawnDustSplash (0x24A2B8): starts a splash of dust in the first free entry. Written from the game's code.
  */
 #include "global.h"
+#include "copy_vec3f.h"
 
 struct Unk24A2B8Effect {
     Vec3f pos;
@@ -16,12 +17,6 @@ struct Unk24A2B8Effect {
     f32 targetScale;
     char p2[8];
 };
-static inline void CopyVec3f(Vec3f* dst, const Vec3f* src) {
-    CopyF32(&dst->x, &src->x);
-    CopyF32(&dst->y, &src->y);
-    CopyF32(&dst->z, &src->z);
-}
-
 extern "C" {
 
 void EnFishing_SpawnDustSplash(Vec3f* projectedPos, void* effects, Vec3f* pos, Vec3f* velocity, f32 scale) {

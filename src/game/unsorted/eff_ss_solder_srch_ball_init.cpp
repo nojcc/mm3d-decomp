@@ -2,6 +2,7 @@
 /* FUN_004f947c (0x4F947C): mm's EffectSsSolderSrchBall_Init: sets the effect up from its parameters, for ten frames.
  * CopyF32 copies a float where the game copies it through a core register. Written from the game's code. */
 #include "global.h"
+#include "copy_vec3f.h"
 
 #define rFlags regs[0]
 #define rUnused regs[1]
@@ -17,18 +18,12 @@ typedef struct EffectSsSolderSrchBallInitParams {
 
 extern "C" {
 
-static inline void Vec3f_CopyWords(Vec3f* dst, const Vec3f* src) {
-    CopyF32(&dst->x, &src->x);
-    CopyF32(&dst->y, &src->y);
-    CopyF32(&dst->z, &src->z);
-}
-
 u32 FUN_004f947c(PlayState* play, u32 index, EffectSs* self, void* initParamsx) {
     EffectSsSolderSrchBallInitParams* initParams = (EffectSsSolderSrchBallInitParams*)initParamsx;
 
-    Vec3f_CopyWords(&self->pos, &initParams->pos);
-    Vec3f_CopyWords(&self->velocity, &initParams->velocity);
-    Vec3f_CopyWords(&self->accel, &initParams->accel);
+    CopyVec3f(&self->pos, &initParams->pos);
+    CopyVec3f(&self->velocity, &initParams->velocity);
+    CopyVec3f(&self->accel, &initParams->accel);
     self->update = EffectSsSolderSrchBall_Update;
     if (!(initParams->flags & 1)) {
         self->draw = (EffectSsDrawFunc)FUN_00500e44;

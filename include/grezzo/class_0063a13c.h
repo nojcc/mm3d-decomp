@@ -31,12 +31,6 @@ struct OptionsScreen : Unk63A054, UiButtonListener {
     virtual bool OnButton(UiStateLayout* button, f32 x, f32 y, bool arg3, bool arg4,
                           UiScreenContext* context); // [2] 0x6159D8
 
-    UiStateLayout* Left(s32 i) {
-        return rows[i].left;
-    }
-    UiStateLayout* Right(s32 i) {
-        return rows[i].right;
-    }
     // Whether the list shows its second page, or is on its way there.
     bool IsSecondPage() {
         switch (unk_08) {

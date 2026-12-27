@@ -15,10 +15,10 @@ void Unk5D4138::FUN_00155078(Unk193F34* player) {
         s32 priority = CLAMP(player->unk_99 + player->unk_30.unk_20, 0, 127);
 
         if (unk_58) {
-            if (priority <= SoundClamp<s32>(it->unk_99 + it->unk_30.unk_20, 0, 127)) {
+            if (priority <= it->GetPriority()) {
                 break;
             }
-        } else if (priority < SoundClamp<s32>(it->unk_99 + it->unk_30.unk_20, 0, 127)) {
+        } else if (priority < it->GetPriority()) {
             break;
         }
     }

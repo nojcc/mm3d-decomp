@@ -14,12 +14,6 @@ void FUN_005a538c(GearScreen* self) {
 }
 
 // Asks for a change of screen while Game_Loop would make one.
-static inline void ChangeScreen(UiScreenContext* context, void* screen) {
-    if (context->unk_10 && context->unk_11) {
-        context->nextScreen = screen;
-    }
-}
-
 static inline void PauseWindow(s32 arg) {
     FUN_00606b1c(MessageMgr_Get()->window, arg);
 }
@@ -105,19 +99,13 @@ void FUN_005a6f04(GearScreen* self, UiScreenContext* context) {
     FUN_001d17fc(MessageMgr_Get()->window, 0);
 }
 
-static inline void CalcLayout(UiLayout* layout) {
-    if (layout != NULL) {
-        UiLayout_Calc(layout, 1.0f / 30.0f);
-    }
-}
-
 // Slot 11: steps the layouts; done once the title bar, the pictograph and the player have stopped.
 bool FUN_005a61f4(GearScreen* self, UiScreenContext* context) {
-    CalcLayout(self->titleBar);
-    CalcLayout(self->picture);
-    CalcLayout(self->page);
-    CalcLayout(self->touchBackground);
-    CalcLayout(self->cursor);
+    UiLayout_CalcIfAny(self->titleBar);
+    UiLayout_CalcIfAny(self->picture);
+    UiLayout_CalcIfAny(self->page);
+    UiLayout_CalcIfAny(self->touchBackground);
+    UiLayout_CalcIfAny(self->cursor);
 
     PlayState* play = context->owner->gameState;
 

@@ -7,12 +7,6 @@
 #include "grezzo/result.h"
 
 __svc(0x23) s32 Unk1CFD04_CloseHandle(u32 handle);
-static inline void FatalIfFailed(Result result, u32 pc) {
-    if (result.IsFailure()) {
-        FUN_00192e1c(result.value, pc);
-    }
-}
-
 extern "C" {
 
 void FUN_001cfd04(u32* handle) {

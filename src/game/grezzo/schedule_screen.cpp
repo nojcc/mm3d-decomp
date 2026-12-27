@@ -30,11 +30,10 @@ extern "C" void ScheduleScreen_Draw(ScheduleScreen* self, UiScreenContext* conte
     }
 }
 
-static inline bool IsPlaying(PlayState* play) {
-    return play != NULL && play->unk_13D == 4;
-}
-
 // Slot 8. The title bar shows no day, and 6:00, while the clock is stopped.
+#ifdef NON_MATCHING
+// About 20 words off. It matches with the play state tested in a helper that nothing shows the game has, which is
+// steering (CONTRIBUTING section 6).
 void ScheduleScreen_Update(ScheduleScreen* self, UiScreenContext* context) {
     UiOwner* owner = context->owner;
     f32 step = owner->step;
@@ -62,7 +61,7 @@ void ScheduleScreen_Update(ScheduleScreen* self, UiScreenContext* context) {
 
         PlayState* play = owner->gameState;
 
-        if (IsPlaying(play)) {
+        if (play != NULL && play->unk_13D == 4) {
             if (self->titleBar != NULL) {
                 s32 day = gCommonData.save.day;
                 s32 time = gCommonData.save.time;
@@ -82,3 +81,4 @@ void ScheduleScreen_Update(ScheduleScreen* self, UiScreenContext* context) {
         self->overlayTimer -= step;
     }
 }
+#endif

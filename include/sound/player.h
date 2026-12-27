@@ -193,6 +193,11 @@ struct Unk193F34 {
     virtual void vfunc_2C();           // [11] 0x5D4030
     virtual void vfunc_30();           // [12] 0x5D3E84: sends the volume, pitch and the rest to the sound thread
 
+    // unk_30.unk_20 plus unk_99, from 0 to 127: the lists are kept in this order.
+    s32 GetPriority() const {
+        return SoundClamp<s32>(unk_99 + unk_30.unk_20, 0, 127);
+    }
+
     void FUN_00130ee8();                      // 0x130EE8: the player's update
     void FUN_00193e1c(s32 steps);             // 0x193E1C: stops it, after a fade of that many steps
     void FUN_00193ee8(f32 volume, s32 steps); // 0x193EE8: fades it to that volume
@@ -276,7 +281,7 @@ struct Unk193F34Owner {
         SoundList<Unk193F34, 0xF4>::Iterator it = list1.list.head.next;
 
         for (; it != SoundList<Unk193F34, 0xF4>::Iterator(&list1.list.head); it++) {
-            if (SoundClamp<s32>(it->unk_99 + it->unk_30.unk_20, 0, 127) > priority) {
+            if (it->GetPriority() > priority) {
                 break;
             }
         }
@@ -290,7 +295,7 @@ struct Unk193F34Owner {
     }
     // The same, by the priority it has now.
     void Sort(Unk193F34* player) {
-        Move(player, SoundClamp<s32>(player->unk_99 + player->unk_30.unk_20, 0, 127));
+        Move(player, player->GetPriority());
     }
 
     /* 0x00 */ u8* memory;

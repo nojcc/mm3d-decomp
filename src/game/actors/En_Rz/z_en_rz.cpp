@@ -102,10 +102,6 @@ s32 func_80BFBE70(EnRz* self, PlayState* play) {
     return false;
 }
 
-static s32 PlayerAnimation_Update(PlayState* play, SkelAnime* skelAnime) {
-    return skelAnime->vfunc_20(play);
-}
-
 static s32 EnRz_UpdateSkelAnime(EnRz* self, PlayState* play) {
     if (self->animIndex < EN_RZ_ANIM_LINK_NORMAL_WAIT_FREE) {
         return SkelAnime_Update(&self->skelAnime);

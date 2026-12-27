@@ -18,7 +18,8 @@ struct Unk2E7FA8 {
     /* 0xFDF */ u8 blinkTimer;
 };
 
-static inline void ChangeAnim(SkelAnime* skelAnime, struct AnimationInfo* info, s32 index) {
+// The game has a copy of this: Actor_ChangeAnimationByInfo (0x388C04).
+static inline void ChangeAnimationByInfoInline(SkelAnime* skelAnime, struct AnimationInfo* info, s32 index) {
     Actor_ChangeAnimationByInfo2(skelAnime, info, index);
     skelAnime->unk_89 = ((s32)info[0].animation == 0 || (s32)info[0].animation == 16);
 }
@@ -44,7 +45,7 @@ void FUN_002e7fa8(Unk2E7FA8* self, PlayState* play) {
             if (Message_ShouldAdvance(play)) {
                 Message_StartTextbox(play, 0x13F7, &self->actor);
                 if (self->state == 2) {
-                    ChangeAnim(&self->skelAnime, D_00683330, 11);
+                    ChangeAnimationByInfoInline(&self->skelAnime, D_00683330, 11);
                 }
             }
             break;

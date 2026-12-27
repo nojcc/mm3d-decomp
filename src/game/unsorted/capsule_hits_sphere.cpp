@@ -17,12 +17,6 @@ typedef struct Unk504A50 {
 
 extern "C" {
 
-static inline void Vec3f_Set(Vec3f* v, f32 x, f32 y, f32 z) {
-    v->x = x;
-    v->y = y;
-    v->z = z;
-}
-
 s32 FUN_00504a50(void* a, void* b, Unk504A50* self, Vec3f* from, Vec3f* to, f32 radius) {
     Unk504A50Line line;
 

@@ -90,12 +90,6 @@ void EnJso2_Stunned(EnJso2* self, PlayState* play) {
 }
 
 // mm's Matrix_MultVecZ, on a matrix of the caller's.
-static inline void Matrix_MultVecZ(MtxF* mtx, f32 z, Vec3f* dest) {
-    dest->x = mtx->mf[0][3] + mtx->mf[0][2] * z;
-    dest->y = mtx->mf[1][3] + mtx->mf[1][2] * z;
-    dest->z = mtx->mf[2][3] + mtx->mf[2][2] * z;
-}
-
 static void EnJso2_SetupWaitAfterSlash(EnJso2* self) {
     if (self->slashHitSomething) {
         EnJso2_ChangeAnim(self, EN_JSO2_ANIM_SLASH_LOOP);
@@ -132,7 +126,7 @@ void EnJso2_Slash(EnJso2* self, PlayState* play) {
         self->rightSwordCollider.base.atFlags &= ~(AT_HIT | AT_BOUNCED);
         self->leftSwordCollider.base.atFlags &= ~(AT_HIT | AT_BOUNCED);
         FUN_00226120(&mtx, MTXMODE_NEW, BINANG_TO_RAD(self->actor.yawTowardsPlayer));
-        Matrix_MultVecZ(&mtx, -10.0f, &knockbackVelocity);
+        Mtx_MultVecZ(&mtx, -10.0f, &knockbackVelocity);
         Math_Vec3f_Copy(&self->knockbackVelocity, &knockbackVelocity);
         self->disableBlure = true;
         EnJso2_SetupJumpBack(self);

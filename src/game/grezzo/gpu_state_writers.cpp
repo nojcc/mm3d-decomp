@@ -38,18 +38,18 @@ void FUN_005e6894(Unk140E10* self, const Unk5E6C30* material) {
     FUN_00167498(buf, cur);
 }
 
-static inline void WriteTable(Unk140E10* self, s32 kind, s32 index, const Unk109108* table) {
-    const Unk109108* state = table->GetState();
-
-    FUN_001572d4(self, FUN_00157ba8(kind) + index, state);
-}
-
+#ifdef NON_MATCHING
+// About 16 words off. It matches with the table written in a helper that nothing shows the game has, which is steering
+// (CONTRIBUTING section 6).
 void FUN_005e68ec(Unk140E10* self, s32 index, const Unk109108* table) {
     if (self->unk_DC[index] != table->id) {
-        WriteTable(self, 7, index, table);
+        const Unk109108* state = table->GetState();
+
+        FUN_001572d4(self, FUN_00157ba8(7) + index, state);
         self->unk_DC[index] = table->id;
     }
 }
+#endif
 
 void FUN_001572a0(Unk140E10* self, s32 kind, const Unk109108* table) {
     const Unk109108* state = table->GetState();

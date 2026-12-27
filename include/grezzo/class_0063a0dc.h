@@ -108,6 +108,13 @@ void FUN_0059f2dc(ItemScreen* self, UiScreenContext* context, const TouchInput* 
 void FUN_00133af4(ItemScreen* self); // 0x133AF4: the Items screens' base's slot 17, closing it
 }
 
+// A layout's step at 30 frames a second, if there is one.
+static inline void UiLayout_CalcIfAny(UiLayout* layout) {
+    if (layout != NULL) {
+        UiLayout_Calc(layout, 1.0f / 30.0f);
+    }
+}
+
 // The window that is current (Unk63A994's slot 0 compares one with it). Cleared by Unk63A0DC's slot 10 before it closes
 // the message window.
 extern void* D_00656010;

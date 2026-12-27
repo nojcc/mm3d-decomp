@@ -14,12 +14,9 @@ struct GaugeElement {
     /* 0x1C */ f32 height;
 };
 
-static inline void SetGauge(Unk63C4D8* self, f32 value, f32 max) {
-    self->unk_17C.y = value;
-    self->unk_17C.z = max;
-    FUN_005f84d4(self, value, max);
-}
-
+#ifdef NON_MATCHING
+// 7 words off. It matches with the gauge set in a helper that nothing shows the game has, which is steering
+// (CONTRIBUTING section 6).
 void Unk63C4D8::vfunc_1C(void* arg) {
     const char* playerName = "main";
     const char* animName = "bar_anim";
@@ -30,6 +27,9 @@ void Unk63C4D8::vfunc_1C(void* arg) {
     FUN_00161958(player);
     bar = (UiWidget*)UiLayout_FindWidget(this, "bar_g");
     CopyF32(&unk_17C.x, &((GaugeElement*)((UiWidget*)UiLayout_FindWidget(this, "gauge_size"))->element)->height);
-    SetGauge(this, 0.0f, 1.0f);
+    unk_17C.y = 0.0f;
+    unk_17C.z = 1.0f;
+    FUN_005f84d4(this, 0.0f, 1.0f);
     unk_170 = true;
 }
+#endif

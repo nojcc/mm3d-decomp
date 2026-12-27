@@ -18,10 +18,6 @@ struct Unk63CF78 : Unk63CC14Obj {
     }
     virtual ~Unk63CF78();
 
-    void Set(const Unk63CF78Data* data) {
-        pos = data->pos;
-    }
-
     /* 0x0C */ Vec3f pos;
 }; // size = 0x18
 

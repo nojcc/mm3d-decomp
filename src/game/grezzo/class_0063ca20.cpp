@@ -34,13 +34,16 @@ void UiDialogLayout::vfunc_20() {
     unk_217 = 0;
 }
 
+#ifdef NON_MATCHING
+// 13 words off. It matches with the handler set through a setter that nothing shows the game has, which is steering
+// (CONTRIBUTING section 6).
 void UiDialogLayout::vfunc_1C(void* arg) {
     s32 i;
 
     Unk63C814::vfunc_1C(arg);
     for (i = 0; i < 6; i++) {
         buttons[i] = (UiDialogButton*)((UiWidget*)UiLayout_FindWidget(this, D_006564D8[i]))->layout;
-        buttons[i]->SetHandler(this);
+        buttons[i]->handler = this;
     }
     for (i = 0; i < 3; i++) {
         players[i] = (UiAnimPlayer*)UiLayout_FindPlayer(this, D_006564F0[i]);
@@ -68,6 +71,7 @@ void UiDialogLayout::vfunc_1C(void* arg) {
     unk_217 = 0;
     unk_218 = 0;
 }
+#endif
 
 extern "C" void FUN_005ff5e4(UiDialogLayout* self, s32 toEnd) {
     UiAnimPlayer* player = self->players[1];

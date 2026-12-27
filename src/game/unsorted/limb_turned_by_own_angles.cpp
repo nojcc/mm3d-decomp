@@ -13,10 +13,6 @@ typedef struct Unk29D278 {
 
 extern "C" {
 
-static inline void Matrix_RotateYS(MtxF* mtx, s16 angle, s32 mode) {
-    FUN_00226120(mtx, mode, BINANG_TO_RAD(angle));
-}
-
 s32 FUN_0029d278(PlayState* play, s32 limbIndex, MtxF* mtx, Unk29D278* self) {
     if (self->unk_B9C == limbIndex) {
         if (limbIndex == 0 || limbIndex == 2 || limbIndex == 3 || limbIndex == 4 || limbIndex == 5 || limbIndex == 6 ||
@@ -24,7 +20,7 @@ s32 FUN_0029d278(PlayState* play, s32 limbIndex, MtxF* mtx, Unk29D278* self) {
             limbIndex == 14 || limbIndex == 15 || limbIndex == 16 || limbIndex == 17 || limbIndex == 18 ||
             limbIndex == 19) {
             FUN_0021e974(mtx, 1, BINANG_TO_RAD(self->unk_C08.x));
-            Matrix_RotateYS(mtx, self->unk_C08.y, 1);
+            Mtx_RotateYS(mtx, self->unk_C08.y, 1);
             FUN_0022ae28(mtx, 1, BINANG_TO_RAD(self->unk_C08.z));
         }
     }

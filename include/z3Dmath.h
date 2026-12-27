@@ -209,6 +209,37 @@ extern SinCosEntry D_0062F680[]; // 0x62F680: the sine and cosine table (Math_Si
     }                                                   \
     (void)0
 
+static inline void Vec3f_Set(Vec3f* v, f32 x, f32 y, f32 z) {
+    v->x = x;
+    v->y = y;
+    v->z = z;
+}
+
+// The four bytes of a float.
+static inline u32 F32_Bits(f32 v) {
+    return *(u32*)&v;
+}
+
+// Where mm calls Matrix_MultVecZ on the current matrix: (0, 0, z) through a matrix of the caller's.
+static inline void Mtx_MultVecZ(MtxF* mtx, f32 z, Vec3f* dest) {
+    dest->x = mtx->mf[0][3] + mtx->mf[0][2] * z;
+    dest->y = mtx->mf[1][3] + mtx->mf[1][2] * z;
+    dest->z = mtx->mf[2][3] + mtx->mf[2][2] * z;
+}
+
+// Where mm calls Matrix_Scale on the current matrix: a matrix of the caller's scaled in place.
+static inline void Mtx_Scale(MtxF* mtx, f32 x, f32 y, f32 z) {
+    mtx->mf[0][0] *= x;
+    mtx->mf[1][0] *= x;
+    mtx->mf[2][0] *= x;
+    mtx->mf[0][1] *= y;
+    mtx->mf[1][1] *= y;
+    mtx->mf[2][1] *= y;
+    mtx->mf[0][2] *= z;
+    mtx->mf[1][2] *= z;
+    mtx->mf[2][2] *= z;
+}
+
 // From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64math.h.
 #define F32_LERPIMP(v0, v1, t) ((f32)(v0) + (((f32)(v1) - (f32)(v0)) * (t)))
 
