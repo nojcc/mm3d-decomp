@@ -20,14 +20,18 @@ typedef struct EnBaba {
     /* 0x1FC */ EnBabaActionFunc actionFunc;
     /* 0x200 */ char unk_200[0x4];
     /* 0x204 */ SkelAnime skelAnime;
-    /* 0x290 */ char unk_290[0x60C];
+    /* 0x290 */ char unk_290[0x608];
+    /* 0x898 */ u16 textId;
+    /* 0x89A */ char unk_89A[0x2];
     /* 0x89C */ struct Path* path;
     /* 0x8A0 */ s16 waypoint;
     /* 0x8A2 */ char unk_8A2[0x138];
     /* 0x9DA */ u16 stateFlags;
 } EnBaba;
 
+#define BOMB_SHOP_LADY_STATE_END_CONVERSATION (1 << 0)
 #define BOMB_SHOP_LADY_STATE_AUTOTALK (1 << 3)
+#define BOMB_SHOP_LADY_STATE_GIVE_BLAST_MASK (1 << 5)
 #define BOMB_SHOP_LADY_STATE_GAVE_BLAST_MASK (1 << 6)
 
 // sEnBabaAnimationInfo's entries (mm's BombShopLadyAnimation).

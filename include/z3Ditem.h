@@ -58,6 +58,7 @@
 #define ITEM_SKULL_TOKEN 0x6E
 #define ITEM_MASK_COUPLE 0x3F
 #define ITEM_MASK_KAMARO 0x43
+#define ITEM_MASK_BLAST 0x47
 #define ITEM_NONE 0xFF
 #define SLOT_OCARINA 0 // SaveData.items
 #define SLOT_NONE 0xFF

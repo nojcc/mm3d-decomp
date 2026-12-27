@@ -2220,6 +2220,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00241ccc,FUN_00241ccc,,,
 00241d68,EnGirlA_CanBuyPotionBlue,,,
 00241fb8,EnGirlA_BuyBombchus,,,
+00241ffc,EnDragon_SpawnBubbles,_Z21EnDragon_SpawnBubblesP8EnDragonP9PlayState8Vec3fArg,,
 00242230,FUN_00242230,,EnGirlA_CanBuyNuts,"byte match with this counterpart; ambiguous: 2 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 002422e8,FUN_002422e8,,EnGirlA_BuyStick,"byte match with this counterpart; ambiguous: the one-item shop buys share its code shape, and the item immediate is what distinguishes the stick"
 00242314,EnDg_IdleBark,,,
@@ -4030,6 +4031,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0037cc34,func_80C0C238,,,
 0037cd40,EnBigpo_SpawnCutsceneStage2,,,
 0037cddc,EnEgol_SlamEnd,,,
+0037ce50,func_808D2764,,,
 0037d1b4,EnHakurock_Stalactite_Fall,,,
 0037d2b0,EnHakurock_Stalactite_StuckInGround,,,
 0037d658,EnKaizoku_SpinAttack,,,
@@ -4528,6 +4530,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 003cd1c0,FUN_003cd1c0,,,
 003cd220,FUN_003cd220,,,
 003cd258,FUN_003cd258,,,
+003cd2d4,EnDragon_Init,,,
 003cd448,FUN_003cd448,,,
 003cd47c,EnDs2n_Update,,,
 003cd554,EnElfbub_Init,,,

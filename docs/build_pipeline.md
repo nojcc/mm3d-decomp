@@ -168,6 +168,11 @@ sections with two or more objects found in `code.bin`, 85 lie in one block of th
    (`NOLOAD`), so the code's references resolve, and is checked for its place only (in `.bss`,
    overlapping nothing else placed). Its size cannot be checked against the game.
 
+An object can have two `.data` sections: armcc gives an array that only another static's initialiser
+points to, such as `sJntSphElementsInit`, one of its own. A linker script cannot tell two sections of
+one name apart, so `compile.py` links such an object from a copy in `build/us/link/` whose sections
+are named after their addresses. The compiled object itself does not change.
+
 `compile.py` prints the data it placed (`placed N C data sections (B bytes: I initialised, Z .bss)`).
 
 A file's static section holds only the statics its C uses: armcc drops a static nothing refers

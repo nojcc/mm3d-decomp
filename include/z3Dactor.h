@@ -523,6 +523,7 @@ typedef struct AnimationSpeedInfo {
 #define ACTOR_AUDIO_FLAG_SFX_ALL 0x1F
 #define ACTOR_FLAG_LOCK_ON_DISABLED (1 << 27) // cannot be locked onto
 
+#define TATL_HINT_ID_DEEP_PYTHON 0x0E
 #define TATL_HINT_ID_ARMOS 0x13
 #define TATL_HINT_ID_IGOS_DU_IKANA 0x16
 #define TATL_HINT_ID_LEEVER 0x47

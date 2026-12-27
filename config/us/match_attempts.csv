@@ -13535,3 +13535,26 @@ run,address,name,outcome,words_off,reason
 50,002e7fa8,FUN_002e7fa8,match,0,the animation is changed by an inline copy of the game's Actor_ChangeAnimationByInfo (0x388C04)
 50,0018ba88,FUN_0018ba88,match,0,"matches with the last two bytes set directly, without a helper"
 50,002bba18,FUN_002bba18,match,0,"matches with the three floats copied directly, without a helper"
+51,0029c8c0,EnBaba_HandleConversation,match,0,"the Bomb Shop Lady's conversation, with MM3D's notebook events"
+51,0049076c,func_809C4DA4,match,0,the Bombers' leader's talk cutscene; unk_2C0 is cleared after the yaw stores
+51,0037ce50,func_808D2764,match,0,a Floormaster growing back; the collider's size is cut to 16 bits before it's stored as a float
+51,003cd2d4,EnDragon_Init,match,0,"mm's with MM3D's skeleton setup; scale is stored before the mass, the action and the hint"
+51,00241ffc,EnDragon_SpawnBubbles,match,0,mm's body; the vectors are built at run time and basePos is passed as the address of a copy
+51,0030bc30,FUN_0030bc30,match,0,mm's EnDragon_SetupRetreatOrIdle; now in src/game/actors/En_Dragon/z_en_dragon.cpp
+51,0027b13c,FUN_0027b13c,near_miss,21,"mm's func_80993194, a Wolfos following an ice block; matched with mm's helper func_80990ED4 written out in both places, which nothing shows the game has; that form was ruled steering (CONTRIBUTING section 6), so the clean form is in the file under NON_MATCHING"
+51,003f924c,FUN_003f924c,near_miss,17,"mm's EnDragon_PostLimbDraw; 3 forms. Which registers hold the matrix, the limb and the actor; under NON_MATCHING in z_en_dragon.cpp"
+51,00545ce8,EnBaba_FinishInit,near_miss,18,3 forms; two registers are swapped from the store of the state flags at 0x545DA4 on
+51,003098d8,func_80B5C6DC,near_miss,31,3 forms; copying the floats through core registers keeps one more base address in a register
+51,00363b50,EnOt_Update,near_miss,105,3 forms; the game keeps a second copy of the actor's address in r8
+51,0042e980,func_80B5DB6C,near_miss,26,3 forms; the registers of the spawn call's arguments
+51,0027406c,func_808BDA4C,near_miss,21,3 forms; the floating-point registers in the sums for the nut's height
+51,0045bbf8,EnMinideath_Init,near_miss,26,"3 forms; the game unrolls the loop that copies the spheres' radii through core registers, armcc keeps it a loop. A plain float copy is unrolled, 11 off, but goes through floating-point registers"
+51,0027b74c,FUN_0027b74c,near_miss,6,mm's EnBigslime_JumpGekko; 3 forms. Registers at 0x27B93C and 0x27B9C0
+51,004edee8,func_80B81234,near_miss,7,"3 forms; the order of the constants, and s0 and s1 swapped"
+51,0030565c,EnJso2_Appear,near_miss,12,"3 forms; with the flame scales copied through core registers, as the game does. A plain copy is 3 off"
+51,002a7490,func_80A97F9C,near_miss,39,3 forms; the game loads the timer's whole address as a constant (0x2A765C)
+51,00352f0c,EnAz_Update,near_miss,64,3 forms; registers
+51,00272824,EnGrasshopper_Attack,near_miss,41,3 forms; the order the hit distance is worked out in
+51,00271a18,EnCrow_DiveAttack,near_miss,23,"3 forms; one more register copy where the child's position is read (0x271A84), and r0 and r1 swapped when it bounces off"
+51,003ce0bc,EnEstone_Init,near_miss,77,"3 forms; registers, and the order the cylinder's sizes are converted in"
+51,004c0db8,FUN_004c0db8,near_miss,53,"mm's BgCheck_FindWaterBox; 3 forms. The branches agree, the registers don't"

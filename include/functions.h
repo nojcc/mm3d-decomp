@@ -1652,7 +1652,6 @@ void FUN_00203500(void);                                                    // 0
 void FUN_0012a3b4(struct Model* model, s16 value);                          // 0x12A3B4
 s32 FUN_002bdf58(void* a, void* b, void* c);                                // 0x2BDF58
 void FUN_002f6dcc(void* self, s32 index);                                   // 0x2F6DCC
-void FUN_0056d4a4(struct Unk30BC30* self, struct PlayState* play);          // 0x56D4A4
 void FUN_0020b8b8(char* mgr, void* model);                                  // 0x20B8B8
 void FUN_005ef2bc(void* self);                                              // 0x5EF2BC
 uint32_t FUN_001df8b8(void);                                                // 0x1DF8B8

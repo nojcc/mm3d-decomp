@@ -38,6 +38,7 @@ mm3d-build Docker image (tools/docker-build.sh).
 """
 
 import argparse
+import collections
 import csv
 import hashlib
 import json
@@ -649,11 +650,52 @@ def c_functions(obj_paths, functions, names, unit_names=None, context=None, data
     return placed, data, (undefined - defined - removed) | zeroed, undefined & removed, ctx
 
 
+def rename_sections(data, new_names):
+    """The object with some sections renamed ({section index: name}). The section names' string table moves to the
+    end of the file with the new names after the old ones."""
+    e = Elf(data)
+    out = bytearray(data)
+    (shstrndx,) = struct.unpack_from("<H", data, 0x32)
+    names = bytearray(e.data(shstrndx))
+    for index, name in new_names.items():
+        struct.pack_into("<I", out, e.section_header(index), len(names))  # sh_name
+        names += name.encode("latin-1") + b"\0"
+    struct.pack_into("<II", out, e.section_header(shstrndx) + 16, len(out), len(names))  # sh_offset, sh_size
+    return bytes(out + names)
+
+
+def link_copies(data, unit_names):
+    """Objects with two or more data sections of one name, which armcc gives an array that only another static's
+    initialiser points to (sJntSphElementsInit). A linker script can't tell them apart: the first line that names the
+    object's .data would take them all. Each such object is linked from a copy in link/, where each of these sections
+    is named after its address. Returns {object: copy} and {(object, address): section name}."""
+    count = collections.Counter((obj, sec) for _addr, obj, sec, _size, _label in data)
+    copies, renamed = {}, {}
+    for obj in sorted({o for (o, sec), n in count.items() if n > 1 and sec in DATA_SECTIONS}):
+        e = Elf.load(obj)
+        syms = list(e.symbols())
+        new_names = {}
+        for s in e.sections:
+            if s["size"] and s["flags"] & 2 and count[(obj, s["name"])] > 1 and s["name"] in DATA_SECTIONS:
+                addr = data_section(obj, s, syms, unit_names)[0]
+                new_names[s["index"]] = renamed[(obj, addr)] = "%s_%08x" % (s["name"], addr)
+        copy = BUILD / "link" / obj.relative_to(BUILD / OBJ_DIRS["context"])
+        copy.parent.mkdir(parents=True, exist_ok=True)
+        copy.write_bytes(rename_sections(obj.read_bytes(), new_names))
+        copies[obj] = copy
+    return copies, renamed
+
+
 def write_base_and_script(
-    placed, data, undefined, functions, names, data_names, image_size, inlined_only=(), context=()
+    placed, data, undefined, functions, names, data_names, image_size, inlined_only=(), context=(), link_names=({}, {})
 ):
     """base.s covers every byte not replaced by C; code.ld pins every piece. C .bss goes past the image, where
-    objcopy writes nothing."""
+    objcopy writes nothing. link_names is link_copies' result."""
+    copies, renamed = link_names
+
+    def source(obj, sec, addr):
+        return "%s(%s)" % (os.path.relpath(copies.get(obj, obj), BUILD), renamed.get((obj, addr), sec))
+
     pieces = []  # (address, kind, payload)
     cur = BASE_ADDR
     for addr, obj, sec, size, _name in sorted(placed + [d for d in data if not is_bss(d[2])]):
@@ -681,13 +723,13 @@ def write_base_and_script(
             lines.append("  .b_%08x 0x%08x : { base.o(.b_%08x) }" % (addr, addr, addr))
         else:
             obj, sec = payload
-            lines.append("  .c_%08x 0x%08x : { %s(%s) }" % (addr, addr, os.path.relpath(obj, BUILD), sec))
+            lines.append("  .c_%08x 0x%08x : { %s }" % (addr, addr, source(obj, sec, addr)))
     for addr, obj, sec, _size, _name in data:
         if is_bss(sec):
-            lines.append("  .z_%08x 0x%08x (NOLOAD) : { %s(%s) }" % (addr, addr, os.path.relpath(obj, BUILD), sec))
+            lines.append("  .z_%08x 0x%08x (NOLOAD) : { %s }" % (addr, addr, source(obj, sec, addr)))
     for addr, obj, sec, _size, _name in context:
         # NON_MATCHING context: at its address for the references to it, but never written to the image
-        lines.append("  .x_%08x 0x%08x (NOLOAD) : { %s(%s) }" % (addr, addr, os.path.relpath(obj, BUILD), sec))
+        lines.append("  .x_%08x 0x%08x (NOLOAD) : { %s }" % (addr, addr, source(obj, sec, addr)))
     removed = "".join(" *(i.%s)" % n for n in sorted(REMOVED | VTABLE_ZEROS))
     lines.append("  /DISCARD/ : { *(.ARM.exidx*) *(.debug*) *(.comment) *(.arm_vfe_*)%s }" % removed)
     lines.append("}")
@@ -1074,7 +1116,8 @@ def main():
             "placed code refers to %s, which symbols/removed.csv says the linker removed"
             % ", ".join(sorted(removed_refs - set(leaves)))
         )
-    write_base_and_script(placed, data, undefined, functions, names, data_names, image_size, removed_refs, ctx)
+    copies = link_copies(data, unit_data_symbols())
+    write_base_and_script(placed, data, undefined, functions, names, data_names, image_size, removed_refs, ctx, copies)
     link()
     branch_nops(placed)
     inlined = linker_inline(placed, leaves)

@@ -18,20 +18,26 @@ typedef struct EnBomBowlMan {
     /* 0x1F8 */ SkelAnime skelAnime;
     /* 0x284 */ char unk_284[0x8D8];
     /* 0xB5C */ EnBomBowlManActionFunc actionFunc;
-    /* 0xB60 */ char unk_B60[0xC];
+    /* 0xB60 */ char unk_B60[0x8];
+    /* 0xB68 */ s16 unk_290; // mm's name, after its offset there
+    /* 0xB6A */ char unk_B6A[0x2];
     /* 0xB6C */ Path* path;
     /* 0xB70 */ s16 unk_298; // mm's name, after its offset there
     /* 0xB72 */ s16 pathIndex;
     /* 0xB74 */ s16 unk_29C; // likewise
     /* 0xB76 */ char unk_B76[0x2];
     /* 0xB78 */ Vec3f unk_2A0; // likewise
-    /* 0xB84 */ char unk_B84[0x14];
+    /* 0xB84 */ char unk_B84[0xC];
+    /* 0xB90 */ s16 unk_2B8; // likewise
+    /* 0xB92 */ char unk_B92[0x2];
+    /* 0xB94 */ s16 unk_2BC; // likewise
+    /* 0xB96 */ char unk_B96[0x2];
     /* 0xB98 */ s16 unk_2C0; // likewise
     /* 0xB9A */ s16 unk_2C2; // likewise
     /* 0xB9C */ f32 animEndFrame;
     /* 0xBA0 */ f32 unk_2C8; // likewise
     /* 0xBA4 */ s16 csIdList[4];
-    /* 0xBAC */ char unk_BAC[0x2];
+    /* 0xBAC */ s16 unk_2D4; // likewise
     /* 0xBAE */ s16 csId;
     /* 0xBB0 */ struct EnBomBowlMan* unk_2D8;    // likewise
     /* 0xBB4 */ struct EnBomBowlMan* unk_2DC[5]; // likewise
@@ -44,6 +50,7 @@ typedef struct EnBomBowlMan {
 #define ENBOMBOWLMAN_F0_0 0
 
 #define ENBOMBOWLMAN_ANIM_IDLE 0
+#define ENBOMBOWLMAN_ANIM_HANDS_ON_HIPS 1
 #define ENBOMBOWLMAN_ANIM_TALK_HANDS_ON_HIPS 3
 #define ENBOMBOWLMAN_ANIM_TURN_AROUND 11
 #define ENBOMBOWLMAN_ANIM_SHOW_NUMBER 12
@@ -74,9 +81,11 @@ void func_809C5738(EnBomBowlMan* self, PlayState* play);                        
 void func_809C4DA4(EnBomBowlMan* self, PlayState* play);                        // 0x49076C
 void func_809C5598(EnBomBowlMan* self, PlayState* play);                        // 0x380728
 void func_809C59F0(EnBomBowlMan* self, PlayState* play);                        // 0x2C456C
+void func_809C59A4(EnBomBowlMan* self, PlayState* play);                        // 0x3E86D8
 void func_809C5AA4(EnBomBowlMan* self, PlayState* play);                        // 0x443C58
 void func_809C5BF4(EnBomBowlMan* self, PlayState* play);                        // 0x4AED1C
 void func_809C5B1C(EnBomBowlMan* self, PlayState* play);                        // 0x4EEB68
+void FUN_004d2818(EnBomBowlMan* self, PlayState* play);                         // 0x4D2818, mm's func_809C51B4
 
 #ifdef __cplusplus
 }

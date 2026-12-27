@@ -19,13 +19,16 @@ typedef struct EnWf {
     /* 0x1F8 */ SkelAnime skelAnime;
     /* 0x284 */ char unk_284[0xA78];
     /* 0xCFC */ EnWfActionFunc actionFunc;
-    /* 0xD00 */ char unk_D00[0x6];
+    /* 0xD00 */ char unk_D00[0x1];
+    /* 0xD01 */ u8 unk_295; // mm's name, after its offset there
+    /* 0xD02 */ char unk_D02[0x4];
     /* 0xD06 */ s16 unk_29A; // mm's name, after its offset there
     /* 0xD08 */ char unk_D08[0x2];
     /* 0xD0A */ s16 unk_29E; // mm's name, after its offset there
     /* 0xD0C */ s16 unk_2A0; // mm's name, after its offset there
     /* 0xD0E */ u16 unk_2A2; // mm's name, after its offset there
-    /* 0xD10 */ char unk_D10[0x8C];
+    /* 0xD10 */ f32 unk_2A4; // mm's name, after its offset there
+    /* 0xD14 */ char unk_D14[0x88];
     /* 0xD9C */ ColliderJntSph collider1;
     /* 0xDBC */ char unk_DBC[0x140];
     /* 0xEFC */ ColliderCylinder collider2;
@@ -34,14 +37,20 @@ typedef struct EnWf {
 #define NA_SE_EN_WOLFOS_CRY 0x10004A6 // SFX_FLAG folded in
 #define NA_SE_EN_TEKU_JUMP 0x10004D4
 
-#define EN_WF_ANIM_RUN ((struct AnimationHeader*)1)      // mm's gWolfosRunAnim
-#define EN_WF_ANIM_SIDESTEP ((struct AnimationHeader*)2) // mm's gWolfosSidestepAnim
-#define EN_WF_ANIM_BACKFLIP ((struct AnimationHeader*)3) // mm's gWolfosBackflipAnim
-#define EN_WF_ANIM_BLOCK ((struct AnimationHeader*)4)    // mm's gWolfosBlockAnim
+#define NA_SE_EN_WOLFOS_WALK 0x10004C2
+#define EN_WF_ANIM_REAR_UP_FALL_OVER ((struct AnimationHeader*)6) // mm's gWolfosRearUpFallOverAnim
+#define EN_WF_ANIM_RUN ((struct AnimationHeader*)1)               // mm's gWolfosRunAnim
+#define EN_WF_ANIM_SIDESTEP ((struct AnimationHeader*)2)          // mm's gWolfosSidestepAnim
+#define EN_WF_ANIM_BACKFLIP ((struct AnimationHeader*)3)          // mm's gWolfosBackflipAnim
+#define EN_WF_ANIM_BLOCK ((struct AnimationHeader*)4)             // mm's gWolfosBlockAnim
 
 s32 func_8099408C(PlayState* play, EnWf* self);            // 0x52F9FC
 s32 func_80990948(PlayState* play, EnWf* self, s16 arg2);  // 0x519FDC
 void func_80990C6C(EnWf* self, PlayState* play, s32 arg2); // 0x2A249C
+void FUN_004440e0(EnWf* self);                             // 0x4440E0
+void FUN_0027b13c(EnWf* self, PlayState* play);            // 0x27B13C: mm's func_80993194
+void FUN_002fd3c8(EnWf* self, PlayState* play);            // 0x2FD3C8: mm's func_809933A0
+void FUN_002f9fd4(EnWf* self, PlayState* play);            // 0x2F9FD4
 void FUN_002f7d0c(EnWf* self, PlayState* play);            // 0x2F7D0C: mm's func_809922B4
 void FUN_002a4a60(EnWf* self, PlayState* play);            // 0x2A4A60: mm's func_809928CC
 void func_80991948(EnWf* self);                            // 0x3038A4

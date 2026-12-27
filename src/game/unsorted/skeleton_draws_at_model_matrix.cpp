@@ -27,6 +27,7 @@
  * (0x3CF0A4): draws the skeleton at +0x20C with the actor's matrix, with FUN_0024ae74 for each limb before. Written
  * from the game's code. */
 #include "global.h"
+#include "game/actors/En_Dragon/z_en_dragon.h"
 
 typedef struct Unk3D3484 {
     /* 0x000 */ Actor actor;
@@ -148,8 +149,7 @@ void FUN_004213e8(Unk3D3484* self, PlayState* play) {
     SkelAnime_DrawOpa(&self->skelAnime, &self->actor.modelMtx, (void*)FUN_003cb3b4, FUN_004215bc, &self->actor, 0);
 }
 
-void FUN_003f9064(void);                                               // 0x3F9064
-void FUN_003f924c(void* arg0, s32 limbIndex, MtxF* mtx, Actor* actor); // 0x3F924C
+void FUN_003f9064(void); // 0x3F9064
 
 void FUN_0042440c(Unk3D3CB4* self, PlayState* play) {
     SkelAnime_DrawOpa(&self->skelAnime, &self->actor.modelMtx, (void*)FUN_003f9064, FUN_003f924c, &self->actor, 0);

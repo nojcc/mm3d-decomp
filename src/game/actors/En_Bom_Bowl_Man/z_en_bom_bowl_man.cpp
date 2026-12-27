@@ -5,12 +5,12 @@
  * func_809C4B6C are static because MM3D inlines them. MM3D's CutsceneManager_Queue and CutsceneManager_IsNext take a
  * second argument (1 and 0), and func_809C5738 compares the squared distance to the next point with SQ(4.0f) where
  * mm compares its sqrtf with 4.0f.
- * func_809C5598, func_809C59F0 and func_809C5BF4 are mm's too; func_809C59A4 is static because MM3D inlines it.
- * func_809C5BF4 reads the current frame through FUN_004d19ec, compares unk_2F4 with D_809C6100 - 1 where mm
- * compares D_809C6100 with unk_2F4 + 1, and tests D_809C6100 >= 6 where mm tests > 5. mm's file-level
- * D_809C6100 and D_809C6104 are PlayState's. func_809C5B1C inlines func_809C5BA0.
- * func_809C5408 (NON_MATCHING) compares the squared distance with SQ(4.0f) where mm compares its sqrtf with 4.0f;
- * func_809C5524 is static (MM3D inlines it).
+ * func_809C5598, func_809C59F0 and func_809C5BF4 are mm's too; func_809C59A4Inline is z_en_bom_bowl_man_4.cpp's
+ * func_809C59A4, static because MM3D inlines it. func_809C5BF4 reads the current frame through FUN_004d19ec, compares
+ * unk_2F4 with D_809C6100 - 1 where mm compares D_809C6100 with unk_2F4 + 1, and tests D_809C6100 >= 6 where mm tests
+ * > 5. mm's file-level D_809C6100 and D_809C6104 are PlayState's. func_809C5B1C inlines func_809C5BA0. func_809C5408
+ * (NON_MATCHING) compares the squared distance with SQ(4.0f) where mm compares its sqrtf with 4.0f; func_809C5524 is
+ * static (MM3D inlines it).
  */
 #include "game/actors/En_Bom_Bowl_Man/z_en_bom_bowl_man.h"
 
@@ -129,7 +129,7 @@ void func_809C5738(EnBomBowlMan* self, PlayState* play) {
     }
 }
 
-static void func_809C59A4(EnBomBowlMan* self, PlayState* play) {
+static void func_809C59A4Inline(EnBomBowlMan* self, PlayState* play) {
     Actor_OfferGetItem(&self->actor, play, GI_BOMBERS_NOTEBOOK, 300.0f, 300.0f);
     self->unk_29C = 1;
     self->actionFunc = func_809C59F0;
@@ -151,7 +151,7 @@ void func_809C5598(EnBomBowlMan* self, PlayState* play) {
         } else if (self->actor.textId == 0x715) {
             Player_SetCsActionWithHaltedActors(play, &self->actor, PLAYER_CSACTION_END);
             EnBomBowlMan_ChangeAnim(self, ENBOMBOWLMAN_ANIM_SALUTE, 1.0f);
-            func_809C59A4(self, play);
+            func_809C59A4Inline(self, play);
             return;
         } else if (self->actor.textId == 0x716) {
             self->actor.textId = 0x735;

@@ -48,5 +48,10 @@ def test_kept_passes_and_names_come_from_the_table(tmp_path, monkeypatch):
     assert "002851cc,EnAni_HangInTree,src/game/actors/En_Ani/z_en_ani_3" in lst.read_text()
 
 
+def test_a_function_linked_from_a_copy_keeps_its_unit(tmp_path, monkeypatch):
+    _setup(tmp_path, monkeypatch, [], [PIECE_A.replace("{ obj/", "{ link/")])
+    assert matched_kept.placed() == {0x2851CC: ("EnAni_HangInTree", "src/game/actors/En_Ani/z_en_ani_3")}
+
+
 def test_committed_list_matches_report():
     assert matched_kept.count_only() == 0

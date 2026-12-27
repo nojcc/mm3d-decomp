@@ -34,7 +34,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 LIST = os.path.join(ROOT, "config", "us", "matched.csv")
 LD = os.path.join(ROOT, "build", "us", "code.ld")
-PIECE = re.compile(r"^\s*\.c_([0-9a-f]{8}) 0x[0-9a-f]{8} : \{ obj/(\S+)\.o\(i\.(\S+)\) \}$")
+PIECE = re.compile(r"^\s*\.c_([0-9a-f]{8}) 0x[0-9a-f]{8} : \{ (?:obj|link)/(\S+)\.o\(i\.(\S+)\) \}$")
 FIELDS = ["address", "name", "unit"]
 
 

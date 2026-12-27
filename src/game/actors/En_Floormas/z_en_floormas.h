@@ -28,6 +28,10 @@ typedef enum EnFloormasParam {
 #define FLOORMAS_ANIM_JUMP ((struct AnimationHeader*)2)
 // mm's gWallmasterHoverAnim, as an index.
 #define FLOORMAS_ANIM_HOVER ((struct AnimationHeader*)9)
+// mm's gFloormasterTapFingerAnim, as an index.
+#define FLOORMAS_ANIM_TAP_FINGER ((struct AnimationHeader*)6)
+// mm's gWallmasterIdleAnim, as an index.
+#define FLOORMAS_ANIM_IDLE ((struct AnimationHeader*)10)
 // mm's gWallmasterStandUpAnim, as an index.
 #define FLOORMAS_ANIM_STAND_UP ((struct AnimationHeader*)11)
 // mm's gWallmasterWalkAnim, as an index.
@@ -52,6 +56,9 @@ typedef struct EnFloormas {
     /* 0x8D4 */ ColliderCylinder collider;
 } EnFloormas;
 
+extern CollisionCheckInfoInit sEnFloormasColChkInfoInit; // 0x00675C90, mm's sColChkInfoInit
+extern ColliderCylinderInit sEnFloormasCylinderInit;     // 0x00675C98, mm's sCylinderInit
+
 void func_808D1740(EnFloormas* self);                  // 0x334C38
 void func_808D17EC(EnFloormas* self, PlayState* play); // 0x24BF5C
 void func_808D2AA8(EnFloormas* self, PlayState* play); // 0x2511D4
@@ -72,6 +79,7 @@ void FUN_00443f30(EnFloormas* self);                   // 0x443F30, mm's func_80
 void func_808D1C1C(EnFloormas* self, PlayState* play); // 0x27C0A4
 void func_808D1D6C(EnFloormas* self, PlayState* play); // 0x37A510
 void func_808D0B50(EnFloormas* self, PlayState* play); // 0x56F5FC
+void func_808D1F7C(EnFloormas* self, PlayState* play); // 0x555580
 
 #ifdef __cplusplus
 }

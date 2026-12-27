@@ -59,7 +59,7 @@ def load_build():
         if not m:
             continue
         addr, obj, sec = int(m.group(1), 16), m.group(2), m.group(3)
-        unit = re.sub(r"^obj/|\.o$", "", obj)
+        unit = re.sub(r"^(?:obj|link)/|\.o$", "", obj)
         if sec.startswith("i."):
             funcs[addr] = unit
         else:

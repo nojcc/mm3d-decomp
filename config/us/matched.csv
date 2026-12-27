@@ -1655,6 +1655,7 @@ address,name,unit
 00241ccc,FUN_00241ccc,src/game/unsorted/arrow_purchase_checks
 00241d68,EnGirlA_CanBuyPotionBlue,src/game/actors/En_GirlA/z_en_girla
 00241fb8,EnGirlA_BuyBombchus,src/game/actors/En_GirlA/z_en_girla_2
+00241ffc,EnDragon_SpawnBubbles,src/game/actors/En_Dragon/z_en_dragon
 00242230,FUN_00242230,src/game/actors/En_GirlA/z_en_girla_6
 002422e8,FUN_002422e8,src/game/actors/En_GirlA/z_en_girla
 00242314,EnDg_IdleBark,src/game/actors/En_Dg/z_en_dg_5
@@ -1974,6 +1975,7 @@ address,name,unit
 0029c190,EnTrt_CanBuy,src/game/actors/En_Trt/z_en_trt
 0029c378,EnTrt_Surprised,src/game/actors/En_Trt/z_en_trt
 0029c824,FUN_0029c824,src/game/actors/En_An/z_en_an_3
+0029c8c0,EnBaba_HandleConversation,src/game/actors/En_Baba/z_en_baba_2
 0029cc68,func_80A35510,src/game/actors/Obj_Bell/z_obj_bell
 0029d278,FUN_0029d278,src/game/unsorted/limb_turned_by_own_angles
 002a14f4,FUN_002a14f4,src/game/unsorted/height_between_path_points
@@ -2442,7 +2444,7 @@ address,name,unit
 0030b910,EnOkuta_SetupWaitToAppear,src/game/actors/En_Okuta/z_en_okuta_2
 0030b950,EnSlime_SetupIdle,src/game/actors/En_Slime/z_en_slime
 0030ba08,EnBbfall_SetupWaitForPlayer,src/game/actors/En_Bbfall/z_en_bbfall_3
-0030bc30,FUN_0030bc30,src/game/unsorted/start_action_0056d4a4
+0030bc30,FUN_0030bc30,src/game/actors/En_Dragon/z_en_dragon
 0030bc7c,EnWdhand_SetupIdle,src/game/actors/En_Wdhand/z_en_wdhand
 0030bdb8,FUN_0030bdb8,src/game/unsorted/state_with_56de74
 0030bdf8,func_80C01494,src/game/actors/En_Bomjimb/z_en_bomjimb_4
@@ -2896,6 +2898,7 @@ address,name,unit
 0037cadc,func_808BDF60,src/game/actors/En_Dekunuts/z_en_dekunuts_9
 0037cc34,func_80C0C238,src/game/actors/En_Bsb/z_en_bsb_3
 0037cd40,EnBigpo_SpawnCutsceneStage2,src/game/actors/En_Bigpo/z_en_bigpo
+0037ce50,func_808D2764,src/game/actors/En_Floormas/z_en_floormas_11
 0037d1b4,EnHakurock_Stalactite_Fall,src/game/actors/En_Hakurock/z_en_hakurock
 0037d9e4,EnKnight_BreathAttack,src/game/actors/En_Knight/z_en_knight
 0037df34,func_808BD7D4,src/game/actors/En_Dekunuts/z_en_dekunuts
@@ -3268,6 +3271,7 @@ address,name,unit
 003cd1c0,FUN_003cd1c0,src/game/unsorted/destroy_model_arrays
 003cd220,FUN_003cd220,src/game/unsorted/limb_draws_at_matrix
 003cd258,FUN_003cd258,src/game/unsorted/draw_while_object_slot
+003cd2d4,EnDragon_Init,src/game/actors/En_Dragon/z_en_dragon
 003cd448,FUN_003cd448,src/game/unsorted/skeleton_draws_at_model_matrix
 003cdb24,FUN_003cdb24,src/game/unsorted/empty_and_const
 003ce078,FUN_003ce078,src/game/unsorted/destroy_cylinder_skeleton_face
@@ -4175,6 +4179,7 @@ address,name,unit
 00490084,func_80B2A23C,src/game/actors/En_Fish2/z_en_fish2
 00490314,func_80B5CBEC,src/game/actors/En_Ot/z_en_ot
 00490720,func_80997FF0,src/game/actors/En_Gs/z_en_gs
+0049076c,func_809C4DA4,src/game/actors/En_Bom_Bowl_Man/z_en_bom_bowl_man_5
 00490f24,FUN_00490f24,src/game/unsorted/turn_then_animate
 004913c8,func_80966BF4,src/game/actors/En_Weather_Tag/z_en_weather_tag
 004914b0,EnSyatekiMan_Swamp_GiveReward,src/game/actors/En_Syateki_Man/z_en_syateki_man

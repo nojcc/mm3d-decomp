@@ -744,6 +744,14 @@ vaddr,name,unit
 00674330,sEnDnsCylinderInit,
 00674368,sEnDnsColChkInfoInit,
 00674374,sEnDnsAnimationInfo,
+00674b5c,_ZGVsBubbleAccel,src/game/actors/En_Dragon/z_en_dragon
+00674b60,_ZGVsBubbleVelocity,src/game/actors/En_Dragon/z_en_dragon
+00674b64,_ZGVplayerGrabOffsetFromJawPos,src/game/actors/En_Dragon/z_en_dragon
+00674b68,sDamageTable,src/game/actors/En_Dragon/z_en_dragon
+00674b88,sJntSphInit,src/game/actors/En_Dragon/z_en_dragon
+00674b98,sBubblePrimColors,src/game/actors/En_Dragon/z_en_dragon
+00674ba4,sBubbleEnvColors,src/game/actors/En_Dragon/z_en_dragon
+00674ca0,sJntSphElementsInit,src/game/actors/En_Dragon/z_en_dragon
 00674e40,sEnDrsCylinderInit,
 00674e78,sEnDrsColChkInfoInit,
 00674e84,sEnDrsAnimationInfo,
@@ -763,6 +771,8 @@ vaddr,name,unit
 00675744,sEnEncount1ActorParams,
 00675c18,sEnFish2AnimationModes,
 00675c58,sEnFish2Animations,
+00675c90,sEnFloormasColChkInfoInit,
+00675c98,sEnFloormasCylinderInit,
 00675cfc,D_808D3900,src/game/actors/En_Floormas/z_en_floormas
 00675d38,D_00675D38,
 00675f14,D_80964C24,src/game/actors/En_Fu/z_en_fu
@@ -1492,6 +1502,9 @@ vaddr,name,unit
 00799d88,D_80AC45A4,src/game/actors/En_Bigokuta/z_en_bigokuta
 00799d94,D_80A2977C,src/game/actors/En_Bigpamet/z_en_bigpamet
 00799ddc,sColliderBasePos,src/game/actors/En_Bjt/z_en_bjt
+0079a1d0,sBubbleVelocity,src/game/actors/En_Dragon/z_en_dragon
+0079a1dc,sBubbleAccel,src/game/actors/En_Dragon/z_en_dragon
+0079a1e8,playerGrabOffsetFromJawPos,src/game/actors/En_Dragon/z_en_dragon
 0079a1f4,sSparkleVelocity,src/game/actors/En_Elf/z_en_elf
 0079a200,sSparkleAccel,src/game/actors/En_Elf/z_en_elf
 0079a23c,debrisEffects,

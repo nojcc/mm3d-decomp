@@ -69,7 +69,6 @@ extern AnimationInfo sEnSuttariAnimationInfo[];   // 0x00683FD0, mm's sAnimation
 extern ScheduleScript sEnSuttariScheduleScript[]; // 0x0068412A, mm's D_80BAE820
 
 void func_80BADA9C(EnSuttari* self, PlayState* play); // 0x389094
-#define WEEKEVENTREG_SAKON_DEAD PACK_WEEKEVENTREG_FLAG(79, 0x40)
 #define ENSUTTARI_GET_PATH_INDEX(thisx) (((thisx)->params & 0x7E00) >> 9)
 #define ENSUTTARI_PATH_INDEX_NONE 0x3F
 
