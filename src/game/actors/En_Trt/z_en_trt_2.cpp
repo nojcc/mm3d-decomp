@@ -1,4 +1,4 @@
-/* armcc 5.04 b82 matched TU. */
+/* armcc 5.04 b82. EnTrt_FaceShopkeeper is NON_MATCHING: see it. */
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Trt/z_en_trt.c:
  * EnTrt_ContinueShopping, which MM3D has call EnTrt_SetupStartShopping out of line; z_en_trt.cpp, where MM3D inlines
@@ -9,10 +9,9 @@
  *   En_Ossan.
  * - EnTrt_ContinueShopping does not set the A button's action (mm's Interface_SetAButtonDoAction(play,
  *   DO_ACTION_DECIDE)) and reads the answer with Message_GetChoiceIndex() (mm's play->msgCtx.choiceIndex).
- * - EnTrt_FaceShopkeeper holds CONTROLLER1 in a local `input`, as En_Sob1 does, and neither it nor the inlined
- *   EnTrt_SetupTalkToShopkeeper sets the A button's action (mm's Interface_SetAButtonDoAction(play,
- *   DO_ACTION_DECIDE)); EnTrt_FacingShopkeeperDialogResult, EnTrt_SetupTalkToShopkeeper and
- *   EnTrt_SetCursorIndexFromNeutral are static (MM3D inlines them).
+ * - Neither EnTrt_FaceShopkeeper nor the inlined EnTrt_SetupTalkToShopkeeper sets the A button's action (mm's
+ *   Interface_SetAButtonDoAction(play, DO_ACTION_DECIDE)); EnTrt_FacingShopkeeperDialogResult,
+ *   EnTrt_SetupTalkToShopkeeper and EnTrt_SetCursorIndexFromNeutral are static (MM3D inlines them).
  */
 #include "game/actors/En_Trt/z_en_trt.h"
 
@@ -72,6 +71,7 @@ void EnTrt_ContinueShopping(EnTrt* self, PlayState* play) {
     }
 }
 
+#ifdef NON_MATCHING
 static void EnTrt_SetupTalkToShopkeeper(PlayState* play, EnTrt* self) {
     self->actionFunc = EnTrt_TalkToShopkeeper;
     Message_ContinueTextbox(play, self->talkOptionTextId);
@@ -103,9 +103,10 @@ static u8 EnTrt_SetCursorIndexFromNeutral(EnTrt* self, u8 shelfOffset) {
     return CURSOR_INVALID;
 }
 
+// About 6 words off, one word short: the game forms the address of the game state's input once at the start (0x2BB430),
+// armcc reads through play. A local for it matches, which mm's does not have.
 void EnTrt_FaceShopkeeper(EnTrt* self, PlayState* play) {
     u8 talkState = Message_GetState(&play->msgCtx);
-    Input* input = CONTROLLER1(&play->state);
     u8 cursorIndex;
 
     if (self->cutsceneState == ENTRT_CUTSCENESTATE_WAITING) {
@@ -124,7 +125,7 @@ void EnTrt_FaceShopkeeper(EnTrt* self, PlayState* play) {
         CutsceneManager_Queue(self->csId, 1);
         self->cutsceneState = ENTRT_CUTSCENESTATE_WAITING;
     } else if (talkState == TEXT_STATE_CHOICE) {
-        if (!EnTrt_TestEndInteraction(self, play, input)) {
+        if (!EnTrt_TestEndInteraction(self, play, CONTROLLER1(&play->state))) {
             if ((!Message_ShouldAdvance(play) || !EnTrt_FacingShopkeeperDialogResult(self, play)) &&
                 (self->stickAccumX > 0)) {
                 cursorIndex = EnTrt_SetCursorIndexFromNeutral(self, 2);
@@ -138,4 +139,5 @@ void EnTrt_FaceShopkeeper(EnTrt* self, PlayState* play) {
         }
     }
 }
+#endif
 }

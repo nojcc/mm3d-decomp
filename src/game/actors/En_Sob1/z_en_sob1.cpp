@@ -1,4 +1,4 @@
-/* armcc 5.04 b82 matched TU. */
+/* armcc 5.04 b82. EnSob1_BrowseShelf is NON_MATCHING: see it. */
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Sob1/z_en_sob1.c.
  * Function body as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and the player, which is read as
@@ -13,8 +13,8 @@
  * EnSob1_Idle (z_en_sob1_2.cpp). EnSob1_BrowseShelf: EnSob1_ReturnItemToShelf, EnSob1_TestEndInteraction,
  * EnSob1_TestItemSelected, EnSob1_HasPlayerSelectedItem, EnSob1_SetupLookToShopkeeperFromShelf and
  * EnSob1_CursorLeftRight are static: MM3D inlines them. MM3D's: BrowseShelf does not set the A button's action (mm's
- * Interface_SetAButtonDoAction(play, DO_ACTION_DECIDE)) and holds CONTROLLER1 in a local `input` where mm has `s32
- * pad`, as TestItemSelected does for its reads; TestItemSelected asks FUN_001c4e2c (Message_GetState's body) for
+ * Interface_SetAButtonDoAction(play, DO_ACTION_DECIDE));
+ * TestItemSelected asks FUN_001c4e2c (Message_GetState's body) for
  * TEXT_STATE_CHOICE where mm reads msgCtx->textboxEndType for a two- or three-choice box, and otherwise takes A or B
  * (mm: A, B or C-up), as PAD_A and PAD_B, tested with CHECK_BTN_ANY (mm: CHECK_BTN_ALL), as in En_Ossan;
  * CursorLeftRight moves the cursor only while unk_C08 is set.
@@ -280,6 +280,7 @@ u16 EnSob1_GetWelcome(EnSob1* self, PlayState* play) {
     return 0;
 }
 
+#ifdef NON_MATCHING
 static s32 EnSob1_ReturnItemToShelf(EnSob1* self) {
     Math_ApproachF(&self->shopItemSelectedTween, 0.0f, 1.0f, 0.15f);
     if (self->shopItemSelectedTween <= 0.15f) {
@@ -306,12 +307,12 @@ static s32 EnSob1_TestEndInteraction(EnSob1* self, PlayState* play, Input* input
 
 static bool EnSob1_TestItemSelected(PlayState* play) {
     MessageContext* msgCtx = &play->msgCtx;
-    Input* input = CONTROLLER1(&play->state);
 
     if (FUN_001c4e2c(MessageMgr_Get()->window, msgCtx) == TEXT_STATE_CHOICE) {
-        return CHECK_BTN_ANY(input->buttonsPressed, PAD_A);
+        return CHECK_BTN_ANY(CONTROLLER1(&play->state)->buttonsPressed, PAD_A);
     }
-    return CHECK_BTN_ANY(input->buttonsPressed, PAD_A) || CHECK_BTN_ANY(input->buttonsPressed, PAD_B);
+    return CHECK_BTN_ANY(CONTROLLER1(&play->state)->buttonsPressed, PAD_A) ||
+           CHECK_BTN_ANY(CONTROLLER1(&play->state)->buttonsPressed, PAD_B);
 }
 
 static s32 EnSob1_HasPlayerSelectedItem(PlayState* play, EnSob1* self, Input* input) {
@@ -367,9 +368,10 @@ static void EnSob1_CursorLeftRight(PlayState* play, EnSob1* self) {
     }
 }
 
+// About 17 words off, one word short: the game forms the address of the game state's input once at the start
+// (0x4681B0), armcc reads through play. A local for it matches, which mm's does not have.
 void EnSob1_BrowseShelf(EnSob1* self, PlayState* play) {
     u8 talkState = Message_GetState(&play->msgCtx);
-    Input* input = CONTROLLER1(&play->state);
     u8 prevCursorIndex = self->cursorIndex;
     u8 cursorIndex;
 
@@ -382,7 +384,7 @@ void EnSob1_BrowseShelf(EnSob1* self, PlayState* play) {
         self->stickLeftPrompt.isEnabled = true;
         EnSob1_UpdateCursorPos(play, self);
         if (talkState == TEXT_STATE_EVENT) {
-            if (!EnSob1_HasPlayerSelectedItem(play, self, input)) {
+            if (!EnSob1_HasPlayerSelectedItem(play, self, CONTROLLER1(&play->state))) {
                 EnSob1_CursorLeftRight(play, self);
                 cursorIndex = self->cursorIndex;
                 if (cursorIndex != prevCursorIndex) {
@@ -393,6 +395,7 @@ void EnSob1_BrowseShelf(EnSob1* self, PlayState* play) {
         }
     }
 }
+#endif
 
 void EnSob1_WaitForBlink(EnSob1* self) {
     s16 decr = self->blinkTimer - 1;
