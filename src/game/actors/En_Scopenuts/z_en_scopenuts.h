@@ -36,25 +36,27 @@ typedef struct EnScopenuts {
     /* 0xE00 */ f32 unk_350;
     /* 0xE04 */ char unk_E04[0x4];
     /* 0xE08 */ s16 unk_358;
-    /* 0xE0A */ char unk_E0A[0x12];
+    /* 0xE0A */ s16 unk_35A;
+    /* 0xE0C */ char unk_E0C[0x10];
     /* 0xE1C */ s16 unk_36C;
     /* 0xE1E */ s16 unk_36E;
     /* 0xE20 */ s16 unk_370;
     /* 0xE22 */ s16 unk_372;
 } EnScopenuts;
 
-void func_80BCBFFC(EnScopenuts* self, PlayState* play); // 0x32F6F8
-void func_80BCC288(EnScopenuts* self, PlayState* play); // 0x3705EC
-void func_80BCB1C8(EnScopenuts* self, PlayState* play); // 0x2EBC74
-void func_80BCBA00(EnScopenuts* self, PlayState* play); // 0x32F42C
-void func_80BCB90C(EnScopenuts* self, PlayState* play); // 0x3DCCDC
-void func_80BCB980(EnScopenuts* self, PlayState* play); // 0x40C9A8
-void func_80BCBD28(EnScopenuts* self, PlayState* play); // 0x2EBDFC
-void func_80BCB6D0(EnScopenuts* self, PlayState* play); // 0x3DCD60
-void func_80BCB078(EnScopenuts* self, PlayState* play); // 0x2BA520
-void EnScopenuts_Draw(Actor* thisx, PlayState* play);   // 0x4A4C64
-void func_80BCB52C(EnScopenuts* self, PlayState* play); // 0x40CA14
-void func_80BCB230(EnScopenuts* self, PlayState* play); // 0x2EC148
+void func_80BCBFFC(EnScopenuts* self, PlayState* play);                // 0x32F6F8
+void func_80BCC288(EnScopenuts* self, PlayState* play);                // 0x3705EC
+void func_80BCB1C8(EnScopenuts* self, PlayState* play);                // 0x2EBC74
+void func_80BCBA00(EnScopenuts* self, PlayState* play);                // 0x32F42C
+void func_80BCB90C(EnScopenuts* self, PlayState* play);                // 0x3DCCDC
+void func_80BCB980(EnScopenuts* self, PlayState* play);                // 0x40C9A8
+void func_80BCBD28(EnScopenuts* self, PlayState* play);                // 0x2EBDFC
+void func_80BCB6D0(EnScopenuts* self, PlayState* play);                // 0x3DCD60
+void func_80BCB078(EnScopenuts* self, PlayState* play);                // 0x2BA520
+void EnScopenuts_Draw(Actor* thisx, PlayState* play);                  // 0x4A4C64
+void FUN_004b0d3c(void* arg0, s32 limbIndex, MtxF* mtx, Actor* thisx); // 0x4B0D3C, EnScopenuts_Draw's limb callback
+void func_80BCB52C(EnScopenuts* self, PlayState* play);                // 0x40CA14
+void func_80BCB230(EnScopenuts* self, PlayState* play);                // 0x2EC148
 
 #ifdef __cplusplus
 }

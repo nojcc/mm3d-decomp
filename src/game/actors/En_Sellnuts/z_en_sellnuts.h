@@ -54,7 +54,7 @@ typedef struct EnSellnuts {
     /* 0xDEA */ s16 unk_33A; // mm's name
     /* 0xDEC */ s16 csId;
     /* 0xDEE */ char unk_DEE[0x2];
-    /* 0xDF0 */ s16 unk_340; // mm's name: the text id
+    /* 0xDF0 */ u16 unk_340; // mm's name: the text id
     /* 0xDF2 */ u16 unk_342;
     /* 0xDF4 */ s16 unk_344;
     /* 0xDF6 */ char unk_DF6[0x6];
@@ -71,6 +71,8 @@ extern u16 sEnSellnutsExchangeTextIds[]; // 0x00682D64, mm's D_80ADD930
 
 void func_80ADB254(EnSellnuts* self, PlayState* play); // 0x2BAA30
 void FUN_002ec758(EnSellnuts* self, PlayState* play);  // 0x2EC758, where mm sets func_80ADB4F4
+void FUN_003b53ec(EnSellnuts* self, PlayState* play);  // 0x3B53EC, where mm sets func_80ADBD64
+void FUN_0040cc58(EnSellnuts* self, PlayState* play);  // 0x40CC58, where mm sets func_80ADB924
 void func_80ADC6D0(EnSellnuts* self, PlayState* play); // 0x3DD014
 void func_80ADB544(EnSellnuts* self, PlayState* play); // 0x3DD0C0
 void func_80ADC580(EnSellnuts* self, PlayState* play); // 0x32FC34
