@@ -6,10 +6,9 @@
  * (FUN_00203a30, model 106) is kept at 0x4A0; the skeleton comes from the object's archive
  * (Actor_GetObjectZARInfo, ZARInfo_GetCMBByIndex(zarInfo, 1, 1) and FUN_0046bf14) where mm calls SkelAnime_Init,
  * and the animation's last frame and Animation_Change are FUN_00240c08 and FUN_0046bf8c by index, after it (mm
- * reads the last frame first); the two params reads and the four position stores go through the Actor parameter
- * (thisx). func_809A54B4 and func_809A57D8 are static (MM3D inlines them); func_809A54B4 clears unk_266 with one
- * memset (armcc's __ARM_common_memclr4_8) where mm zeroes [1], [2], [3] and [0] in turn.
- * func_809A57F4 is as mm's.
+ * reads the last frame first). func_809A54B4 and func_809A57D8 are static (MM3D inlines them); func_809A54B4 clears
+ * unk_266 with one memset (armcc's __ARM_common_memclr4_8) where mm zeroes [1], [2], [3] and [0] in turn. FUN_002849cc
+ * is as mm's func_809A57F4 (its candidate name).
  */
 #include "game/actors/Obj_Armos/z_obj_armos.h"
 
@@ -22,15 +21,17 @@ static void func_809A54B4(ObjArmos* self) {
 }
 
 static void func_809A57D8(ObjArmos* self) {
-    self->actionFunc = func_809A57F4;
+    self->actionFunc = FUN_002849cc;
     self->updBgCheckInfoFlags = UPDBGCHECKINFO_FLAG_4;
 }
 
+#ifdef NON_MATCHING
+// 34 words off. It matches with thisx and self mixed, which is steering (CONTRIBUTING section 6).
 void ObjArmos_Init(Actor* thisx, PlayState* play) {
     s32 pad;
     ObjArmos* self = (ObjArmos*)thisx;
-    s32 sp44 = OBJARMOS_GET_ROTZ_7(thisx);
-    s32 sp40 = OBJARMOS_GET_ROTX_F(thisx);
+    s32 sp44 = OBJARMOS_GET_ROTZ_7(&self->dyna.actor);
+    s32 sp40 = OBJARMOS_GET_ROTX_F(&self->dyna.actor);
     f32 endFrame;
     ZARInfo* zarInfo;
 
@@ -53,16 +54,16 @@ void ObjArmos_Init(Actor* thisx, PlayState* play) {
         func_809A57D8(self);
     } else if (Flags_GetSwitch(play, OBJARMOS_GET_SWITCH_FLAG(&self->dyna.actor))) {
         if (sp44 == OBJARMOS_ROT_7_0) {
-            thisx->world.pos.x = thisx->home.pos.x + (sp40 * 60);
+            self->dyna.actor.world.pos.x = self->dyna.actor.home.pos.x + (sp40 * 60);
             func_809A57D8(self);
         } else if (sp44 == OBJARMOS_ROT_7_1) {
-            thisx->world.pos.x = thisx->home.pos.x - (sp40 * 60);
+            self->dyna.actor.world.pos.x = self->dyna.actor.home.pos.x - (sp40 * 60);
             func_809A57D8(self);
         } else if (sp44 == OBJARMOS_ROT_7_2) {
-            thisx->world.pos.z = thisx->home.pos.z + (sp40 * 60);
+            self->dyna.actor.world.pos.z = self->dyna.actor.home.pos.z + (sp40 * 60);
             func_809A57D8(self);
         } else if (sp44 == OBJARMOS_ROT_7_3) {
-            thisx->world.pos.z = thisx->home.pos.z - (sp40 * 60);
+            self->dyna.actor.world.pos.z = self->dyna.actor.home.pos.z - (sp40 * 60);
             func_809A57D8(self);
         } else {
             func_809A54B4(self);
@@ -71,8 +72,9 @@ void ObjArmos_Init(Actor* thisx, PlayState* play) {
         func_809A54B4(self);
     }
 }
+#endif
 
-void func_809A57F4(ObjArmos* self, PlayState* play) {
+void FUN_002849cc(ObjArmos* self, PlayState* play) {
     if (fabsf(self->dyna.pushForce) > 0.1f) {
         GET_PLAYER(play)->stateFlags2 &= ~PLAYER_STATE2_10;
         self->dyna.pushForce = 0.0f;

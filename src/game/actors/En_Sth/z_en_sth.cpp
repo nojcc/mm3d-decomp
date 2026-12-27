@@ -5,7 +5,7 @@
  * FUN_004cfab0; EnSth_GetInitialPanicText is static because MM3D inlines it.
  * EnSth_Init has no mask of truth object slot (mm's Object_GetSlot(OBJECT_MASK_TRUTH)), sets the terminal velocity
  * and gravity before sthFlags and animIndex, gives the moon-looking man cullingVolumeDistance 1200 (mm's 800) and
- * a cullingVolumeScale of 60 and cullingVolumeDownward of 100 of its own, and reads two fields through `thisx`.
+ * a cullingVolumeScale of 60 and cullingVolumeDownward of 100 of its own.
  * MM3D's Oceanside checks both read WEEKEVENTREG_OCEANSIDE_SPIDER_HOUSE_COLLECTED_REWARD (13, 0x80), where mm's
  * first reads WEEKEVENTREG_OCEANSIDE_SPIDER_HOUSE_BUYER_MOVED_IN (13, 0x20).
  * The functions after EnSth_Init are mm's too (z_en_sth_2.cpp has the two that call EnSth_ChangeAnim out of
@@ -42,21 +42,23 @@ void EnSth_PanicIdle(EnSth* self, PlayState* play) {
     }
 }
 
+#ifdef NON_MATCHING
+// About 12 words off. It matches with thisx and self mixed, which is steering (CONTRIBUTING section 6).
 void EnSth_Init(Actor* thisx, PlayState* play) {
     s32 pad;
     EnSth* self = (EnSth*)thisx;
     s32 objectSlot;
 
     // this actor can draw two separate bodies that use different objects
-    if (STH_GET_SWAMP_BODY(&self->actor)) {
+    if (STH_GET_SWAMP_BODY(thisx)) {
         objectSlot = Object_GetSlot(&play->objectCtx, OBJECT_AHG);
     } else {
         objectSlot = Object_GetSlot(&play->objectCtx, OBJECT_STH);
     }
     self->mainObjectSlot = objectSlot;
 
-    Actor_SetScale(&self->actor, 0.01f);
-    Collider_InitAndSetCylinder(play, &self->collider, &self->actor, &sEnSthCylinderInit);
+    Actor_SetScale(thisx, 0.01f);
+    Collider_InitAndSetCylinder(play, &self->collider, thisx, &sEnSthCylinderInit);
     self->actor.colChkInfo.mass = MASS_IMMOVABLE;
     ActorShape_Init(&self->actor.shape, 0.0f, ActorShadow_DrawCircle, 36.0f);
 
@@ -65,13 +67,13 @@ void EnSth_Init(Actor* thisx, PlayState* play) {
     self->sthFlags = 0; // clear
     self->animIndex = STH_ANIM_MAX;
 
-    switch (STH_GET_TYPE(&self->actor)) {
+    switch (STH_GET_TYPE(thisx)) {
         case 1:
             if (play->actorCtx.flags & ACTORCTX_FLAG_TELESCOPE_ON) {
-                thisx->flags |= (ACTOR_FLAG_UPDATE_CULLING_DISABLED | ACTOR_FLAG_DRAW_CULLING_DISABLED);
+                self->actor.flags |= (ACTOR_FLAG_UPDATE_CULLING_DISABLED | ACTOR_FLAG_DRAW_CULLING_DISABLED);
                 self->actionFunc = EnSth_DefaultIdle;
             } else {
-                Actor_Kill(&self->actor);
+                Actor_Kill(thisx);
                 return;
             }
             break;
@@ -80,7 +82,7 @@ void EnSth_Init(Actor* thisx, PlayState* play) {
             if (Inventory_GetSkullTokenCount(play->sceneNum) >= SPIDER_HOUSE_TOKENS_REQUIRED) {
                 self->actionFunc = EnSth_SwampSpiderHouseIdle;
             } else {
-                Actor_Kill(&self->actor);
+                Actor_Kill(thisx);
             }
             self->actor.textId = 0;
             if (!CHECK_WEEKEVENTREG(WEEKEVENTREG_RECEIVED_MASK_OF_TRUTH) ||
@@ -91,7 +93,7 @@ void EnSth_Init(Actor* thisx, PlayState* play) {
 
         case 3: // South Clock Town
             if ((gCommonData.save.skullTokenCount & 0xFFFF) >= SPIDER_HOUSE_TOKENS_REQUIRED) {
-                Actor_Kill(&self->actor);
+                Actor_Kill(thisx);
                 return;
             }
 
@@ -100,12 +102,12 @@ void EnSth_Init(Actor* thisx, PlayState* play) {
             self->actor.cullingVolumeDistance = 1200.0f;
             self->actor.cullingVolumeScale = 60.0f;
             self->actor.cullingVolumeDownward = 100.0f;
-            thisx->attentionRangeType = ATTENTION_RANGE_3;
+            self->actor.attentionRangeType = ATTENTION_RANGE_3;
             break;
 
         case 4:
             if (CHECK_WEEKEVENTREG(WEEKEVENTREG_OCEANSIDE_SPIDER_HOUSE_COLLECTED_REWARD)) {
-                Actor_Kill(&self->actor);
+                Actor_Kill(thisx);
                 return;
             }
             self->actor.textId = 0;
@@ -118,7 +120,7 @@ void EnSth_Init(Actor* thisx, PlayState* play) {
         case 5:
             if (!CHECK_WEEKEVENTREG(WEEKEVENTREG_OCEANSIDE_SPIDER_HOUSE_COLLECTED_REWARD) ||
                 (Inventory_GetSkullTokenCount(play->sceneNum) < SPIDER_HOUSE_TOKENS_REQUIRED)) {
-                Actor_Kill(&self->actor);
+                Actor_Kill(thisx);
                 return;
             }
             self->actionFunc = EnSth_PanicIdle;
@@ -131,6 +133,7 @@ void EnSth_Init(Actor* thisx, PlayState* play) {
             break;
     }
 }
+#endif
 
 void EnSth_HandlePanicConversation(EnSth* self, PlayState* play) {
     FUN_004cfab0(&self->skelAnime);

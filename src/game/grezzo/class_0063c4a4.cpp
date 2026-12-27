@@ -5,21 +5,21 @@
 #include "grezzo/class_0063c4a4.h"
 #include "grezzo/layout_names.h"
 
+#ifdef NON_MATCHING
+// About 3 words off. It matches with c set in every branch in place of once at the top, which is steering
+// (CONTRIBUTING section 6).
 void Unk63C4A4::vfunc_28(s32 index, s32 arg) {
     s32 a = 0;
-    s32 c;
+    s32 c = 0;
 
     if (index == 3) {
         a = -1;
-        c = 0;
-    } else {
-        c = 0;
-        if (index == 5) {
-            c = 1;
-        }
+    } else if (index == 5) {
+        c = 1;
     }
     UiWidget_SetMessage(this, slots[index], arg, 9, a, 1, c);
 }
+#endif
 
 void Unk63C4A4::vfunc_20() {
 }

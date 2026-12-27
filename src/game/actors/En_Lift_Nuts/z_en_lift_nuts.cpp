@@ -73,6 +73,7 @@ void EnLiftNuts_GiveReward(EnLiftNuts* self, PlayState* play) {
                     Message_BombersNotebookQueueEvent(play, 0x83, getItemId);
                     break;
                 case 2:
+                    // Days 2 and 3 pass 0xCF itself in the game, where day 1 passes getItemId's value.
                     Message_BombersNotebookQueueEvent(play, 0x84, 0xCF);
                     Message_BombersNotebookQueueEvent(play, 0x85, 0xCF);
                     break;

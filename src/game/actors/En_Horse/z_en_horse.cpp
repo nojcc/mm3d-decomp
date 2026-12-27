@@ -15,11 +15,9 @@
  * both), from a playSpeed it sets before choosing how to change, and tests the trot, gallop or idle it wants against
  * the animation with one conditional expression (mm's temp_v0); MM3D's ENHORSE_ANIM_GALLOP is 7 (mm's 6).
  * sAnimationHeaders and sPlaybackSpeeds are the file's data (MM3D's sPlaybackSpeeds has 16 entries).
- * EnHorse_StartMovingAnimation keeps the shared 1.5f play speed in a local, which puts that constant in the
- * pool before sAnimationHeaders.
- * EnHorse_UpdateHbaAnim plays the run sound at the horse's world.pos (mm's projectedPos) and has no Rumble_Request.
- * EnHorse_StartMountedIdle also clears MM3D's unk_FB4 and unk_10FA, plays the sand-dust sound at world.pos (mm's
- * projectedPos), and reads the current frame through FUN_004d19ec.
+ * EnHorse_StartMovingAnimation is NON_MATCHING. EnHorse_UpdateHbaAnim plays the run sound at the horse's world.pos
+ * (mm's projectedPos) and has no Rumble_Request. EnHorse_StartMountedIdle also clears MM3D's unk_FB4 and unk_10FA,
+ * plays the sand-dust sound at world.pos (mm's projectedPos), and reads the current frame through FUN_004d19ec.
  * func_808843B4 plays the gallop sound every 11 frames as mm's does, through func_8087C1C0 (so at the horse's
  * world.pos).
  */
@@ -49,6 +47,8 @@ void EnHorse_RandomOffset(Vec3f* src, f32 dist, Vec3f* dst) {
 
 // MM3D's animIndex is a byte, it also moves on a ninth animation, and it plays these at 1.5 times mm's speed.
 // The shared 1.5f is a local so both branches use it; that puts 1.5f in the pool before sAnimationHeaders.
+#ifdef NON_MATCHING
+// 2 words off. It matches with the 1.5f held in a local, which is steering (CONTRIBUTING section 6).
 void EnHorse_StartMovingAnimation(EnHorse* self, u8 animIndex, f32 morphFrames, f32 startFrames) {
     self->action = ENHORSE_ACTION_FOLLOW_PLAYER;
     self->stateFlags &= ~ENHORSE_TURNING_TO_PLAYER;
@@ -58,19 +58,18 @@ void EnHorse_StartMovingAnimation(EnHorse* self, u8 animIndex, f32 morphFrames, 
         animIndex = ENHORSE_ANIM_WALK;
     }
 
-    f32 playSpeed = 1.5f;
-
     if (self->animIndex != animIndex) {
         self->animIndex = animIndex;
-        FUN_0046bf8c(&self->skelAnime, sAnimationHeaders[self->type][self->animIndex], playSpeed, startFrames,
+        FUN_0046bf8c(&self->skelAnime, sAnimationHeaders[self->type][self->animIndex], 1.5f, startFrames,
                      FUN_00240c08(&self->skelAnime, sAnimationHeaders[self->type][self->animIndex]), ANIMMODE_ONCE,
                      morphFrames);
     } else {
-        FUN_0046bf8c(&self->skelAnime, sAnimationHeaders[self->type][self->animIndex], playSpeed, startFrames,
+        FUN_0046bf8c(&self->skelAnime, sAnimationHeaders[self->type][self->animIndex], 1.5f, startFrames,
                      FUN_00240c08(&self->skelAnime, sAnimationHeaders[self->type][self->animIndex]), ANIMMODE_ONCE,
                      0.0f);
     }
 }
+#endif
 
 #ifdef NON_MATCHING
 // 19 words off.

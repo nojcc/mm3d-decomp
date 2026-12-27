@@ -20,6 +20,7 @@ struct Unk15A9BC {
 
 extern "C" s32 FUN_0015a9bc(Unk15A9BC* self) {
     Unk15A9BCFile* file = self->file;
+    // The file gives the section as an offset from its own start.
     Unk15A9BCSection* section = (Unk15A9BCSection*)((u8*)file + file->sectionOffset);
 
     return section->unk_8;

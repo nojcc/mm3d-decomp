@@ -126,6 +126,8 @@ void EnKarebaba_SetupIdle(EnKarebaba* self) {
     self->actionFunc = EnKarebaba_Idle;
 }
 
+#ifdef NON_MATCHING
+// About 12 words off. It matches with thisx and self mixed, which is steering (CONTRIBUTING section 6).
 void EnKarebaba_Init(Actor* thisx, PlayState* play) {
     EnKarebaba* self = (EnKarebaba*)thisx;
 
@@ -135,7 +137,7 @@ void EnKarebaba_Init(Actor* thisx, PlayState* play) {
                  &self->baseLeavesModel, 4, &self->stickDropModel, 5, NULL);
     FUN_004e7848(&self->actor, play, &self->skelAnime, gDekuBabaSkel, gDekuBabaFastChompAnim, self->jointTable,
                  self->morphTable, DEKUBABA_LIMB_MAX);
-    thisx->unk_020[0] |= 8;
+    self->actor.unk_020[0] |= 8;
 
     Collider_InitAndSetCylinder(play, &self->hurtCollider, &self->actor, &sHurtCylinderInit);
     Collider_UpdateCylinder(&self->actor, &self->hurtCollider);
@@ -144,18 +146,19 @@ void EnKarebaba_Init(Actor* thisx, PlayState* play) {
     CollisionCheck_SetInfo(&self->actor.colChkInfo, &sDamageTable, &sColChkInfoInit);
 
     self->boundFloor = NULL;
-    if (thisx->params == KAREBABA_MINI) {
-        thisx->hintId = TATL_HINT_ID_MINI_BABA;
+    if (self->actor.params == KAREBABA_MINI) {
+        self->actor.hintId = TATL_HINT_ID_MINI_BABA;
     } else {
-        thisx->hintId = TATL_HINT_ID_WILTED_DEKU_BABA;
+        self->actor.hintId = TATL_HINT_ID_WILTED_DEKU_BABA;
     }
 
-    if (thisx->params == ENKAREBABA_0) {
+    if (self->actor.params == ENKAREBABA_0) {
         EnKarebaba_SetupGrow(self);
     } else {
         EnKarebaba_SetupIdle(self);
     }
 }
+#endif
 
 void EnKarebaba_Destroy(Actor* thisx, PlayState* play) {
     EnKarebaba* self = (EnKarebaba*)thisx;

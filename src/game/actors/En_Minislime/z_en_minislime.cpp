@@ -1,7 +1,7 @@
 /* armcc 5.04 b82 matched TU. */
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0), commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69,
  * src/overlays/actors/ovl_En_Minislime/z_en_minislime.c. Function body as mm's but for `this`, which is `self` in C++
- * as in zeldaret/oot3d, and the id read through thisx where mm reads this->actor.params. EnMinislime_SetupDisappear is
+ * as in zeldaret/oot3d. EnMinislime_SetupDisappear is
  * static: MM3D inlines it. The file's data is placed at its addresses (symbols/data.csv).
  * EnMinislime_SetupBreakFromBigslime, EnMinislime_SetupDespawn, EnMinislime_SetupDefeatMelt and
  * EnMinislime_AddIceSmokeEffect are static: MM3D inlines them. MM3D's differences:
@@ -98,16 +98,19 @@ static void EnMinislime_SetupDisappear(EnMinislime* self) {
     self->actionFunc = EnMinislime_Disappear;
 }
 
+#ifdef NON_MATCHING
+// 3 words off. It matches with thisx and self mixed, which is steering (CONTRIBUTING section 6).
 void EnMinislime_Init(Actor* thisx, PlayState* play) {
     EnMinislime* self = (EnMinislime*)thisx;
 
     self->actor.flags &= ~ACTOR_FLAG_ATTENTION_ENABLED;
     Collider_InitAndSetCylinder(play, &self->collider, &self->actor, &sCylinderInit);
     CollisionCheck_SetInfo(&self->actor.colChkInfo, &sDamageTable, &sColChkInfoInit);
-    self->id = thisx->params;
+    self->id = self->actor.params;
     self->actor.shape.shadowAlpha = 255;
     EnMinislime_SetupDisappear(self);
 }
+#endif
 
 void EnMinislime_MoveToBigslime(EnMinislime* self, PlayState* play) {
     if (self->actor.params == MINISLIME_DISAPPEAR) {

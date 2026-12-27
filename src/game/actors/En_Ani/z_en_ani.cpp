@@ -9,14 +9,16 @@
  * EnAni_Init builds the skeleton from the object's archive (Actor_GetObjectZARInfo, ZARInfo_GetCMBByIndex and
  * FUN_004c3b88; the archive is kept at 0x2A8) where mm calls SkelAnime_InitFlex, plays the animation with
  * FUN_0050f550 (mm's Animation_PlayOnce), sets up the face animations at 0x950 and sets bit 3 of the actor's
- * unk_020[0]; it sets the culling flag, and standing its velocity.y, terminalVelocity and gravity, through its Actor
- * parameter (thisx; mm's this->actor), and standing falls at -16.666666f (mm's -25.0f, for 30 frames a second).
- * EnAni_DefaultBlink's new blink is FUN_001f7488, the frame-scaled Rand_S16Offset.
+ * unk_020[0]; it sets the culling flag, and standing its velocity.y, terminalVelocity and gravity, and standing falls
+ * at -16.666666f (mm's -25.0f, for 30 frames a second). EnAni_DefaultBlink's new blink is FUN_001f7488, the
+ * frame-scaled Rand_S16Offset.
  */
 #include "game/actors/En_Ani/z_en_ani.h"
 
 extern "C" {
 
+#ifdef NON_MATCHING
+// 10 words off. It matches with thisx and self mixed, which is steering (CONTRIBUTING section 6).
 void EnAni_Init(Actor* thisx, PlayState* play) {
     s32 pad;
     EnAni* self = (EnAni*)thisx;
@@ -28,7 +30,7 @@ void EnAni_Init(Actor* thisx, PlayState* play) {
                  ANI_ANIM_STANDING_NORMAL, self->jointTable, self->morphTable, ANI_LIMB_MAX);
     FUN_0050f550(&self->skelAnime, ANI_ANIM_STANDING_NORMAL);
     SkelAnime_SetFaceAnimations(self->faceAnims, &self->skelAnime, 0, -1, -1);
-    thisx->unk_020[0] |= 8;
+    self->actor.unk_020[0] |= 8;
     Collider_InitAndSetCylinder(play, &self->collider1, &self->actor, &sEnAniCylinderInit);
     Collider_InitAndSetCylinder(play, &self->collider2, &self->actor, &sEnAniCylinderInit);
     Collider_UpdateCylinder(&self->actor, &self->collider2);
@@ -45,7 +47,7 @@ void EnAni_Init(Actor* thisx, PlayState* play) {
         self->actor.velocity.y = 0.0f;
         self->actor.terminalVelocity = 0.0f;
         self->actor.gravity = 0.0f;
-        thisx->flags |= ACTOR_FLAG_UPDATE_CULLING_DISABLED;
+        self->actor.flags |= ACTOR_FLAG_UPDATE_CULLING_DISABLED;
         self->stateFlags |= ANI_STATE_CLIMBING;
         CLEAR_EVENTINF(EVENTINF_14);
     } else { // ANI_TYPE_STANDING
@@ -54,11 +56,12 @@ void EnAni_Init(Actor* thisx, PlayState* play) {
         // possibly he was meant to be a blocking npc like bomber
         self->collider2.dim.radius = 60;
         self->actionFunc = EnAni_IdleStanding;
-        thisx->velocity.y = -16.666666f;
-        thisx->terminalVelocity = -16.666666f;
-        thisx->gravity = -5.0f;
+        self->actor.velocity.y = -16.666666f;
+        self->actor.terminalVelocity = -16.666666f;
+        self->actor.gravity = -5.0f;
     }
 }
+#endif
 
 #ifdef NON_MATCHING
 // 4 words off: the flags are cleared through r1 rather than r0, and &skelAnime is formed after the action is set. MM3D

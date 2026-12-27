@@ -32,7 +32,7 @@ s32 Object_IsLoaded(ObjectContext* objectCtx, s32 slot) {
 }
 
 u16 Entrance_CreateFromSpawn(s32 spawn) {
-    s32 scene = (u32)gCommonData.entrance >> 9;
+    s32 scene = (u32)gCommonData.entrance >> 9; // the entrance without its spawn and layer
 
     return (scene << 9) | (spawn << 4);
 }

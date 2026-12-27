@@ -383,8 +383,8 @@ struct Unk63B520 {
     /* 0x014 */ f32 unk_014;
     /* 0x018 */ f32 unk_018;
     /* 0x01C */ Unk63B520State state;
-    /* 0x10C */ volatile s16 unk_10C[16];
-    /* 0x12C */ Unk1B5E04* voice; // Unk63B6C0::Create sets it for the derived Unk63B5E0
+    /* 0x10C */ volatile s16 unk_10C[16]; // its variables (volatile: see Unk5D9E14Info in sound/voice.h)
+    /* 0x12C */ Unk1B5E04* voice;         // Unk63B6C0::Create sets it for the derived Unk63B5E0
     /* 0x130 */ Unk63B520Node* nodes;
 };
 

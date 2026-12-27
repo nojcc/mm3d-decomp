@@ -47,7 +47,7 @@ typedef struct ObjArmos {
 extern InitChainEntry sObjArmosInitChain[]; // 0x00689E28, mm's sInitChain
 
 void func_809A54E0(ObjArmos* self, PlayState* play); // 0x580CC8
-void func_809A57F4(ObjArmos* self, PlayState* play); // 0x2849CC
+void FUN_002849cc(ObjArmos* self, PlayState* play);  // 0x2849CC
 
 #ifdef __cplusplus
 }

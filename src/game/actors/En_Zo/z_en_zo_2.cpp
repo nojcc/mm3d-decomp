@@ -5,7 +5,7 @@
  * object's archive (Actor_GetObjectZARInfo, ZARInfo_GetCMBByIndex and FUN_004c3b88, no animation) where mm calls
  * SkelAnime_InitFlex, and sets bit 3 of unk_020[0]; EnZo_ChangeAnim is static and inlined, its table holds animation
  * indices and Animation_GetLastFrame and Animation_Change are FUN_00240c08 and FUN_0046bf8c; it sets gravity before
- * actionFunc, and takes the path index from thisx where mm writes &this->actor (the same pointer). sAnimationInfo,
+ * actionFunc, and gives thisx to every call that takes the whole actor (mm: &this->actor). sAnimationInfo,
  * sCylinderInit, sColChkInfoInit and sDamageTable are not from C yet (externs). */
 #include "game/actors/En_Zo/z_en_zo.h"
 
@@ -33,18 +33,18 @@ void EnZo_Init(Actor* thisx, PlayState* play) {
     s32 pad;
 
     ActorShape_Init(&self->actor.shape, 0.0f, NULL, 0.0f);
-    self->zarInfo = Actor_GetObjectZARInfo(&self->actor, play);
+    self->zarInfo = Actor_GetObjectZARInfo(thisx, play);
     FUN_004c3b88(self->zarInfo, play, &self->skelAnime, ZARInfo_GetCMBByIndex(self->zarInfo, 0, 1), self->actor.unk_17C,
                  (struct AnimationHeader*)-1, self->jointTable, self->morphTable, ZORA_LIMB_MAX);
     self->actor.unk_020[0] |= 8;
     EnZo_ChangeAnim(&self->skelAnime, ENZO_ANIM_IDLE);
 
     Collider_InitCylinder(play, &self->collider);
-    Collider_SetCylinder(play, &self->collider, &self->actor, &sEnZoCylinderInit);
+    Collider_SetCylinder(play, &self->collider, thisx, &sEnZoCylinderInit);
     CollisionCheck_SetInfo2(&self->actor.colChkInfo, &sEnZoDamageTable, &sEnZoColChkInfoInit);
 
     self->path = FUN_00333eb4(play, ENZO_GET_PATH_INDEX(thisx), ENZO_PATH_INDEX_NONE);
-    Actor_SetScale(&self->actor, 0.01f);
+    Actor_SetScale(thisx, 0.01f);
     self->actor.gravity = -4.0f;
     self->actionFunc = EnZo_Walk;
 }

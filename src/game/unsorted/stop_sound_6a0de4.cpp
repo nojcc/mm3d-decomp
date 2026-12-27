@@ -4,7 +4,7 @@
 #include "global.h"
 
 extern "C" void FUN_0014db3c(SeqPlayerHandle* handle) {
-    if (handle->Id() == D_006A0DE4.id) {
+    if ((handle->sound.owner != NULL ? handle->sound.owner->id : -1) == D_006A0DE4.id) {
         handle->Stop(0);
         D_006A0DE4.stopped = true;
     }

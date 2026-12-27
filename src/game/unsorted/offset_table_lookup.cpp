@@ -24,7 +24,7 @@ bool FUN_0018048c(Unk18048C* self, Unk18048CResult* result, u32 index) {
             u8* data;
 
             result->id = entry->id;
-            dataOffset = entry->dataOffset;
+            dataOffset = entry->dataOffset; // -1 for an entry with no data
             data = self->data;
             result->data = dataOffset == -1 ? NULL : data + dataOffset;
             return true;

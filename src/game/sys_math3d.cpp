@@ -7,9 +7,7 @@
  * the three Math3D_TriChkLineSegPara*Intersect: mm passes detMax 300.0f to the Para*Impl check; MM3D passes 10.0f.
  * Math3D_TriChkLineSegParaXIntersect and Math3D_TriChkLineSegParaZIntersect keep their plane position on the stack,
  * not in mm's function static. Math3D_SurfaceNorm keeps its two differences on the stack too (mm: function statics),
- * with Math3D_Vec3f_Cross inlined.
- * Math3D_UDistPlaneToPos keeps the distance in a variable before fabsf (with the call as fabsf's argument the
- * result lands in s1, not s0).
+ * with Math3D_Vec3f_Cross inlined. Math3D_UDistPlaneToPos is NON_MATCHING.
  * Math3D_TriChkPointParaX, Math3D_TriChkPointParaY and Math3D_TriChkPointParaZ are static here: MM3D inlines them
  * into Math3D_TriLineIntersect; they pass detMax 10.0f to the Para*Impl check where mm passes 300.0f.
  * Math3D_TriLineIntersect copies linePointB to intersect one float at a time through core registers (mm: a struct
@@ -362,11 +360,13 @@ f32 Math3D_DistPlaneToPos(f32 nx, f32 ny, f32 nz, f32 originDist, Vec3f* p) {
     return Math3D_PlaneF(nx, ny, nz, originDist, p) / normMagnitude;
 }
 
+#ifdef NON_MATCHING
+// 4 words off. It matches with the distance held in a local that mm does not have, which is steering (CONTRIBUTING
+// section 6).
 f32 Math3D_UDistPlaneToPos(f32 nx, f32 ny, f32 nz, f32 originDist, Vec3f* p) {
-    f32 dist = Math3D_DistPlaneToPos(nx, ny, nz, originDist, p);
-
-    return fabsf(dist);
+    return fabsf(Math3D_DistPlaneToPos(nx, ny, nz, originDist, p));
 }
+#endif
 
 s32 Math3D_TriChkPointParaXIntersect(Vec3f* v0, Vec3f* v1, Vec3f* v2, f32 nx, f32 ny, f32 nz, f32 originDist, f32 y,
                                      f32 z, f32* xIntersect) {
@@ -696,7 +696,6 @@ static s32 Math3D_TriChkPointParaZ(Vec3f* v0, Vec3f* v1, Vec3f* v2, f32 nx, f32 
 
 s32 Math3D_TriLineIntersect(Vec3f* v0, Vec3f* v1, Vec3f* v2, f32 nx, f32 ny, f32 nz, f32 originDist, Vec3f* linePointA,
                             Vec3f* linePointB, Vec3f* intersect, s32 fromFront) {
-
     if (!Math3D_LineSegVsPlane(nx, ny, nz, originDist, linePointA, linePointB, intersect, fromFront)) {
         return false;
     }

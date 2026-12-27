@@ -9,8 +9,8 @@
  *   FUN_0022db94 holds, and keeps the wait row for model type 3 in any form.
  * - Player_GetMovementSpeedAndYaw: unchanged; FUN_0022b1f8 is mm's Player_CalcSpeedAndYawFromControlStick and
  *   FUN_0022b62c its Player_FriendlyLockOnOrParallel.
- * - Player_UpdateHostileLockOn: Grezzo adds a Giant's Mask test; the focus actor is read into a local first, as the
- *   game reads it before the mask test.
+ * - Player_UpdateHostileLockOn: Grezzo adds a Giant's Mask test; the game reads the focus
+ *   actor before that test.
  * - func_8083249C (with func_80832444 inlined): the cutscene id is unk_11DCE, tested `>= 0` for mm's `> CS_ID_NONE`.
  * - func_80833728: for the player category Grezzo also gives meleeWeaponQuads[index + 2] the damage flags and
  *   atElemFlags, and the three spheres of unk_CEC the atElemFlags, damage flags and damage, in a loop. */
@@ -75,11 +75,12 @@ s32 Player_GetMovementSpeedAndYaw(Player* self, f32* outSpeedTarget, s16* outYaw
     return true;
 }
 
+#ifdef NON_MATCHING
+// 12 words off. It matches with the focus actor held in a local that mm does not have, which is steering (CONTRIBUTING
+// section 6).
 s32 Player_UpdateHostileLockOn(Player* self) {
-    Actor* focusActor = self->focusActor;
-
-    if ((self->currentMask != PLAYER_MASK_GIANT) && (focusActor != NULL) &&
-        CHECK_FLAG_ALL(focusActor->flags, ACTOR_FLAG_ATTENTION_ENABLED | ACTOR_FLAG_HOSTILE)) {
+    if ((self->currentMask != PLAYER_MASK_GIANT) && (self->focusActor != NULL) &&
+        CHECK_FLAG_ALL(self->focusActor->flags, ACTOR_FLAG_ATTENTION_ENABLED | ACTOR_FLAG_HOSTILE)) {
         self->stateFlags3 |= PLAYER_STATE3_HOSTILE_LOCK_ON;
         return true;
     }
@@ -94,6 +95,7 @@ s32 Player_UpdateHostileLockOn(Player* self) {
 
     return false;
 }
+#endif
 
 static bool func_80832444(Player* self) {
     if (self->unk_11DCE >= 0) {

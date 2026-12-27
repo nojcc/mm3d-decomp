@@ -58,7 +58,7 @@ s32 PlayerSkelAnime::vfunc_20(PlayState* play) {
             vfunc_2C()[1].mtx[2][3] *= 1.0f / player->ageProperties->unk_08;
         }
 
-        u8 flags = unk_3C.unk_22;
+        u8 flags = unk_3C.unk_22; // read again, after the calls above
 
         if (!(flags & 4) || (flags & 2)) {
             vfunc_2C()[1].mtx[1][3] *= 1.0f / player->ageProperties->unk_08;

@@ -4,10 +4,8 @@
  * func_80AE9180 scales the shake by 2/3. ObjBigicicle_Init: MM3D's cylinder dims are f32 products cast back to s16
  * (`dim.x = (s16)(dim.x * sp30)` for mm's `dim.x *= sp30`); mm's Lib_SegmentedToVirtual block for D_80AE9878 and
  * D_80AE9890 is gone, and after actionFunc MM3D fills models[0..3] with func_003B9C2C(thisx, play, 1..4, 1) and sets
- * bit 3 of the actor's byte at +0x20 (as ObjSnowball2_Init does). The params write, the four func_003B9C2C calls
- * and the +0x20 flag go through the Actor parameter thisx where mm writes this->actor: the game keeps that argument
- * register for them (through self->actor armcc batches the six dim loads and keeps the masked params in a
- * register). sInitChain, sCylinderInit1 and sCylinderInit2 are placed at their addresses (symbols/data.csv). */
+ * bit 3 of the actor's byte at +0x20 (as ObjSnowball2_Init does). sInitChain, sCylinderInit1 and sCylinderInit2 are
+ * placed at their addresses (symbols/data.csv). */
 #include "game/actors/Obj_Bigicicle/z_obj_bigicicle.h"
 #include "game/actors/Obj_Ice_Poly/z_obj_ice_poly.h"
 
@@ -209,43 +207,45 @@ static InitChainEntry sInitChain[] = {
     ICHAIN_F32(cullingVolumeDistance, 5600, ICHAIN_STOP),
 };
 
+#ifdef NON_MATCHING
+// 2 words off. It matches with thisx and self mixed, which is steering (CONTRIBUTING section 6).
 void ObjBigicicle_Init(Actor* thisx, PlayState* play) {
     ObjBigicicle* self = (ObjBigicicle*)thisx;
     f32 sp30;
     s32 sp28;
 
-    Actor_ProcessInitChain(&self->actor, sInitChain);
+    Actor_ProcessInitChain(thisx, sInitChain);
 
-    sp28 = OBJBIGICLE_GET_FF00(&self->actor);
+    sp28 = OBJBIGICLE_GET_FF00(thisx);
     if ((sp28 == 0) || (sp28 == 0xFF)) {
         sp28 = 0x3C;
     }
-    Actor_SetScale(&self->actor, sp28 * 0.001f);
+    Actor_SetScale(thisx, sp28 * 0.001f);
 
-    thisx->params = OBJBIGICLE_GET_SWITCH_FLAG_MASK(thisx);
+    self->actor.params = OBJBIGICLE_GET_SWITCH_FLAG_MASK(thisx);
     self->actor.colChkInfo.mass = MASS_IMMOVABLE;
     sp30 = sp28 * (1.0f / 60.0f);
 
-    Collider_InitAndSetCylinder(play, &self->collider1, &self->actor, &sCylinderInit1);
+    Collider_InitAndSetCylinder(play, &self->collider1, thisx, &sCylinderInit1);
     self->collider1.dim.radius = (s16)(self->collider1.dim.radius * sp30);
     self->collider1.dim.height = (s16)(self->collider1.dim.height * sp30);
     self->collider1.dim.yShift = (s16)(self->collider1.dim.yShift * sp30);
 
-    Collider_InitAndSetCylinder(play, &self->collider2, &self->actor, &sCylinderInit2);
+    Collider_InitAndSetCylinder(play, &self->collider2, thisx, &sCylinderInit2);
     self->collider2.dim.radius = (s16)(self->collider2.dim.radius * sp30);
     self->collider2.dim.height = (s16)(self->collider2.dim.height * sp30);
     self->collider2.dim.yShift = (s16)(self->collider2.dim.yShift * sp30);
 
-    if (Flags_GetSwitch(play, OBJBIGICLE_GET_SWITCH_FLAG(&self->actor))) {
-        Actor_Kill(&self->actor);
+    if (Flags_GetSwitch(play, OBJBIGICLE_GET_SWITCH_FLAG(thisx))) {
+        Actor_Kill(thisx);
         return;
     }
 
     self->unk_148 = self->actor.shape.rot.x;
     self->actor.shape.rot.x = 0x4000;
 
-    Collider_UpdateCylinder(&self->actor, &self->collider1);
-    Collider_UpdateCylinder(&self->actor, &self->collider2);
+    Collider_UpdateCylinder(thisx, &self->collider1);
+    Collider_UpdateCylinder(thisx, &self->collider2);
 
     self->unk_149 = 0;
     self->actionFunc = func_80AE8FD4;
@@ -254,6 +254,7 @@ void ObjBigicicle_Init(Actor* thisx, PlayState* play) {
     self->models[1] = func_003B9C2C(thisx, play, 2, 1);
     self->models[2] = func_003B9C2C(thisx, play, 3, 1);
     self->models[3] = func_003B9C2C(thisx, play, 4, 1);
-    thisx->unk_020[0] |= 8;
+    self->actor.unk_020[0] |= 8;
 }
+#endif
 }

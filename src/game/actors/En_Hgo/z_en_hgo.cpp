@@ -5,10 +5,9 @@
  * static and inlined into EnHgo_Talk; EnHgo_SetupTalk and EnHgo_SetupDoNothing are static and inlined into
  * EnHgo_Init. MM3D's EnHgo_Init builds the skeleton from the object's archive (Actor_GetObjectZARInfo,
  * ZARInfo_GetCMBByIndex and FUN_004c3b88, animation 8) where mm calls SkelAnime_InitFlex, then calls FUN_0021aa14 on
- * the skeleton's model, sets up the face animations at 0xA34 and sets bit 3 of unk_020[0]; it writes the draw store
- * as `self->actor.draw` (mm: `thisx->draw`). EnHgo_SetupTalk calls Actor_ChangeAnimationByInfo2; sCylinderInit,
- * sColChkInfoInit and sAnimationInfo are not from C yet (sEnHgoCylinderInit, sEnHgoColChkInfoInit and
- * sEnHgoAnimationInfo, externs); mm's EnHgo_DoNothing is FUN_0026681c.
+ * the skeleton's model, sets up the face animations at 0xA34 and sets bit 3 of unk_020[0]. EnHgo_SetupTalk calls
+ * Actor_ChangeAnimationByInfo2; sCylinderInit, sColChkInfoInit and sAnimationInfo are not from C yet
+ * (sEnHgoCylinderInit, sEnHgoColChkInfoInit and sEnHgoAnimationInfo, externs); mm's EnHgo_DoNothing is FUN_0026681c.
  */
 #include "game/actors/En_Hgo/z_en_hgo.h"
 
@@ -24,22 +23,24 @@ static void EnHgo_SetupTalk(EnHgo* self) {
     self->actionFunc = EnHgo_Talk;
 }
 
+#ifdef NON_MATCHING
+// 2 words off. It matches with thisx and self mixed, which is steering (CONTRIBUTING section 6).
 void EnHgo_Init(Actor* thisx, PlayState* play) {
     s32 pad;
     EnHgo* self = (EnHgo*)thisx;
     ZARInfo* zarInfo;
 
-    ActorShape_Init(&thisx->shape, 0.0f, ActorShadow_DrawCircle, 36.0f);
-    zarInfo = Actor_GetObjectZARInfo(&self->actor, play);
+    ActorShape_Init(&self->actor.shape, 0.0f, ActorShadow_DrawCircle, 36.0f);
+    zarInfo = Actor_GetObjectZARInfo(thisx, play);
     FUN_004c3b88(zarInfo, play, &self->skelAnime, ZARInfo_GetCMBByIndex(zarInfo, 0, 1), self->actor.unk_17C,
                  HGO_SKELANIM_ARMS_FOLDED, self->jointTable, self->morphTable, PAMELAS_FATHER_HUMAN_LIMB_MAX);
     FUN_0021aa14(self->skelAnime.model, 2);
     SkelAnime_SetFaceAnimations(self->faceAnims, &self->skelAnime, 0, -1, -1);
-    thisx->unk_020[0] |= 8;
+    self->actor.unk_020[0] |= 8;
     Collider_InitCylinder(play, &self->collider);
-    Collider_SetCylinder(play, &self->collider, &self->actor, &sEnHgoCylinderInit);
-    CollisionCheck_SetInfo2(&thisx->colChkInfo, NULL, &sEnHgoColChkInfoInit);
-    thisx->attentionRangeType = ATTENTION_RANGE_6;
+    Collider_SetCylinder(play, &self->collider, thisx, &sEnHgoCylinderInit);
+    CollisionCheck_SetInfo2(&self->actor.colChkInfo, NULL, &sEnHgoColChkInfoInit);
+    self->actor.attentionRangeType = ATTENTION_RANGE_6;
 
     self->eyeIndex = 0;
     self->blinkTimer = 0;
@@ -54,6 +55,7 @@ void EnHgo_Init(Actor* thisx, PlayState* play) {
         EnHgo_SetupDoNothing(self);
     }
 }
+#endif
 
 static void EnHgo_SetupDialogueHandler(EnHgo* self) {
     self->actionFunc = EnHgo_DefaultDialogueHandler;

@@ -19,9 +19,9 @@ typedef struct Unk52D9BC {
 
 extern "C" {
 
+#ifdef NON_MATCHING
+// About 9 words off. It matches with the false it returns held in a local, which is steering (CONTRIBUTING section 6).
 s32 FUN_00520b48(Unk520B48* self, PlayState* play) {
-    s32 ret = false;
-
     if (self->unk_FB0 == 0) {
         Player_SetCsActionWithHaltedActors(play, &self->actor, 7);
         play->nextEntrance = 0xBC30;
@@ -32,8 +32,9 @@ s32 FUN_00520b48(Unk520B48* self, PlayState* play) {
         gCommonData.nextTransitionType = 6;
         self->unk_FB0++;
     }
-    return ret;
+    return false;
 }
+#endif
 
 void FUN_0052d9bc(Unk52D9BC* self, PlayState* play) {
     if (gCommonData.save.eventInf[5] & 1) {

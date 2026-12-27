@@ -326,6 +326,11 @@ struct Unk1B5E04Start {
 };
 
 // The variables that a sequence's callback can use: the voice's, those of all voices and the track's.
+// They are volatile because the game code reads a voice's while the sound code writes them. 0x60D484 (a sequence's
+// variable commands) writes them, reached from the loop at 0x17D2B8 that steps the voices; 0x60D2EC reads a voice's
+// with no lock, for the frog choir (0x383910, through 0x2B9AE4). 0x60D484 uses one pointer for all three sets, so all
+// three are volatile, but only the voice's are known to be read from outside the sound code. Where the thread that runs
+// 0x17D2B8 is started has not been found, so that the two are different threads is not shown.
 struct Unk5D9E14Info {
     /* 0x0 */ volatile s16* voiceVariables;
     /* 0x4 */ volatile s16* globalVariables;
@@ -400,7 +405,7 @@ struct Unk1B5E04 : Unk1B5D68, Unk63B58C, Unk1D0F1C {
     /* 0x088 */ Unk5D9E14Callback callback;
     /* 0x08C */ void* callbackArg;
     /* 0x090 */ Unk63B520* tracks[16];
-    /* 0x0D0 */ volatile s16 unk_D0[16]; // its variables
+    /* 0x0D0 */ volatile s16 unk_D0[16]; // its variables (volatile: see Unk5D9E14Info)
     /* 0x0F0 */ char unk_F0[0x4];
     /* 0x0F4 */ Unk5D5E84 unk_F4[4];
     /* 0x134 */ Unk5D5420 unk_134[4];
@@ -414,7 +419,7 @@ struct Unk1B5E04 : Unk1B5D68, Unk63B58C, Unk1D0F1C {
 }; // size = 0x1B0
 
 extern "C" {
-extern volatile s16 D_007C4B24[16];      // the variables that all voices share
+extern volatile s16 D_007C4B24[16];      // the variables that all voices share (volatile: see Unk5D9E14Info)
 void FUN_001c3e60(s32 index, s16 value); // 0x1C3E60: sets one of them
 
 volatile s16* FUN_005d79f0(Unk63B520* self, s32 index); // 0x5D79F0: one of a track's 16 variables

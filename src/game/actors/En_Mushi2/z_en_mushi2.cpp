@@ -3,7 +3,7 @@
  * src/overlays/actors/ovl_En_Mushi2/z_en_mushi2.c.
  * Function bodies as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's: func_80A6A508
  * tests unk_36A against 150 (mm's 100) and draws unk_368 from FUN_001f7488 (mm's Rand_S16Offset); it passes
- * &self->actor to the helpers (mm passes thisx: armcc then holds the pointer in a second register). func_80A69ADC
+ * &self->actor to the helpers (mm: thisx). func_80A69ADC
  * (inlined) divides sp40 by sp3C into a local, ratio, before its first Rand_ZeroOne call, where mm has `s32 pad2` and
  * the division inside that statement; func_80A69CE0 (inlined) picks unk_366 with a conditional expression, as
  * func_80A69ADC does, where mm has an if/else.

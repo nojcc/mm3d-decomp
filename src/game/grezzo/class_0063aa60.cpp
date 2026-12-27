@@ -36,13 +36,14 @@ void Unk63AA60::vfunc_1C(s32 index, void* data) {
     layout->unk_14C[index] = obj;
 }
 
+#ifdef NON_MATCHING
+// About 2 words off. It matches with the two tests in nested ifs, which is steering (CONTRIBUTING section 6).
 void Unk63AA60::vfunc_04(s32 arg) {
-    if (!stopped) {
-        if (!arg) {
-            FUN_005c46bc(2);
-        }
+    if (!stopped && !arg) {
+        FUN_005c46bc(2);
     }
 }
+#endif
 
 void Unk63AA60::FUN_0012c88c() {
     unk_04 = 0;

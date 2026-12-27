@@ -2,14 +2,13 @@
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_Obj_Comb/z_obj_comb.c.
  * Function bodies as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's edits:
- * ObjComb_Init makes the model with func_003B9C2C(actor, play, 1, 1) and sets bit 3 of the actor's unk_020[0]
- * before Collider_InitJntSph, and its flags write goes through the Actor parameter (thisx); func_8098CE40 reads
- * the treasure flag from bits 2-7 of the Skulltula's params (mm's mask is 0x3FC, MM3D's 0xFC); Actor_Spawn takes
- * MM3D's extra argument (1); ObjComb_Update calls FUN_00512adc(play, &collider.elements[0].base, 0) after clearing
- * AC_HIT and tests csId >= 0 where mm tests > CS_ID_NONE; func_8098DE58's timer is 150 (mm's 100, 30 frames a
- * second), so unk_1B4 is a s16; CutsceneManager_Queue and CutsceneManager_IsNext take MM3D's extra argument.
- * func_8098CE40, func_8098D870, func_8098D99C, func_8098DC44 and func_8098DE58 are static (MM3D inlines them);
- * func_8098D8C8 stays out of line.
+ * ObjComb_Init makes the model with func_003B9C2C(actor, play, 1, 1) and sets bit 3 of the actor's unk_020[0] before
+ * Collider_InitJntSph; func_8098CE40 reads the treasure flag from bits 2-7 of the Skulltula's params (mm's mask is
+ * 0x3FC, MM3D's 0xFC); Actor_Spawn takes MM3D's extra argument (1); ObjComb_Update calls FUN_00512adc(play,
+ * &collider.elements[0].base, 0) after clearing AC_HIT and tests csId >= 0 where mm tests > CS_ID_NONE; func_8098DE58's
+ * timer is 150 (mm's 100, 30 frames a second), so unk_1B4 is a s16; CutsceneManager_Queue and CutsceneManager_IsNext
+ * take MM3D's extra argument. func_8098CE40, func_8098D870, func_8098D99C, func_8098DC44 and func_8098DE58 are static
+ * (MM3D inlines them); func_8098D8C8 stays out of line.
  */
 #include "game/actors/Obj_Comb/z_obj_comb.h"
 
@@ -79,6 +78,8 @@ static void func_8098DC44(ObjComb* self) {
     self->actionFunc = func_8098DC60;
 }
 
+#ifdef NON_MATCHING
+// 4 words off. It matches with thisx and self mixed, which is steering (CONTRIBUTING section 6).
 void ObjComb_Init(Actor* thisx, PlayState* play) {
     s32 pad;
     ObjComb* self = (ObjComb*)thisx;
@@ -98,7 +99,7 @@ void ObjComb_Init(Actor* thisx, PlayState* play) {
 
     if ((sp2C == 0) && Item_CanDropBigFairy(play, OBJCOMB_GET_3F(&self->actor), OBJCOMB_GET_7F00(&self->actor))) {
         self->unk_1B7 = 1;
-        thisx->flags |= ACTOR_FLAG_UPDATE_CULLING_DISABLED;
+        self->actor.flags |= ACTOR_FLAG_UPDATE_CULLING_DISABLED;
     }
 
     if ((sp2C != 2) || !func_8098CE40(self, play)) {
@@ -106,6 +107,7 @@ void ObjComb_Init(Actor* thisx, PlayState* play) {
     }
     func_8098DC44(self);
 }
+#endif
 
 static void func_8098DE58(ObjComb* self) {
     self->actor.flags |= ACTOR_FLAG_UPDATE_CULLING_DISABLED;

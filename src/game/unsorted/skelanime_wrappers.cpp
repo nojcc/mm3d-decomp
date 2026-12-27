@@ -15,6 +15,7 @@ s32 FUN_004cfac0(SkelAnime* skelAnime, f32 frame, f32 arg2) {
 s32 FUN_00315444(SkelAnime* skelAnime, AnimationInfoS* animationInfo, s32 animIndex) {
     s32 ret = SubS_ChangeAnimationByInfoS(skelAnime, animationInfo, animIndex);
 
+    // The game has a store in each branch.
     if (animationInfo[animIndex].animation == (struct AnimationHeader*)14) {
         skelAnime->unk_89 = true;
     } else {

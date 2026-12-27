@@ -41,7 +41,7 @@ void Unk63D224::vfunc_10(UnkMessageParser* parser) {
 }
 
 void Unk63D224::vfunc_14(s32 arg) {
-    unk_44 = (unk_44 | arg) != 0;
+    unk_44 = unk_44 || arg;
     parser = NULL;
 }
 

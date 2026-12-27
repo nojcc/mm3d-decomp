@@ -16,7 +16,7 @@ f32 Math_CosU(u16 angle) {
 }
 
 f32 Math_SinU(u16 angle) {
-    f32 frac = (angle & 0xFF) / 256.0f;
+    f32 frac = (angle & 0xFF) / 256.0f; // how far the angle is past the table's entry
     SinCosEntry* entry = &D_0062F680[angle >> 8];
 
     return entry->sin + entry->sinStep * frac;

@@ -7,7 +7,7 @@
 extern const u16 D_0061FB28[0x5F]; // full-width forms of ' ' to '~'
 
 extern "C" u16 FUN_00608e78(u16 c) {
-    if ((u32)(c - ' ') < 0x5F) {
+    if ((u32)(c - ' ') < 0x5F) { // one test of the table's index, which has 0x5F entries
         return D_0061FB28[c - ' '];
     }
     return c;

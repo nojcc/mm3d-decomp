@@ -4,10 +4,9 @@
  * EnJg_GetStartingConversationTextId, static here. EnJg_GetNextTextId and EnJg_SetupGoronShrineCheer queue the
  * cutscene with MM3D's second argument, 1.
  * EnJg_Init builds the skeleton from the object's archive (Actor_GetObjectZARInfo, ZARInfo_GetCMBByIndex and
- * FUN_004c3b88) where mm calls SkelAnime_InitFlex, sets bit 3 of the actor's unk_020[0] through its Actor
- * parameter (thisx), gets the path with FUN_00333eb4 (mm's SubS_GetPathByIndex), freezes for 1500 frames (mm's
- * 1000), and in Mountain Village sets the action function before the text id and changes the animation last (mm:
- * text id, animation, action function).
+ * FUN_004c3b88) where mm calls SkelAnime_InitFlex, sets bit 3 of the actor's unk_020[0], gets the path with
+ * FUN_00333eb4 (mm's SubS_GetPathByIndex), freezes for 1500 frames (mm's 1000), and in Mountain Village sets the action
+ * function before the text id and changes the animation last (mm: text id, animation, action function).
  */
 #include "game/actors/En_Jg/z_en_jg.h"
 
@@ -231,7 +230,7 @@ void EnJg_Init(Actor* thisx, PlayState* play) {
     zarInfo = Actor_GetObjectZARInfo(&self->actor, play);
     FUN_004c3b88(zarInfo, play, &self->skelAnime, ZARInfo_GetCMBByIndex(zarInfo, 0, 1), self->actor.unk_17C,
                  GORON_ELDER_IDLE_ANIM, self->jointTable, self->morphTable, GORON_ELDER_LIMB_MAX);
-    thisx->unk_020[0] |= 8;
+    self->actor.unk_020[0] |= 8;
 
     Collider_InitCylinder(play, &self->collider);
     Collider_SetCylinder(play, &self->collider, &self->actor, &sEnJgCylinderInit);
@@ -239,7 +238,7 @@ void EnJg_Init(Actor* thisx, PlayState* play) {
 
     Actor_SetScale(&self->actor, 0.01f);
 
-    if (!EN_JG_IS_IN_GORON_SHRINE(thisx)) {
+    if (!EN_JG_IS_IN_GORON_SHRINE(&self->actor)) {
         if ((play->sceneNum == SCENE_SPOT00) && (gCommonData.sceneLayer == 7) && (play->csCtx.scriptIndex == 0)) {
             // This is the elder that appears in the cutscene for learning the full Goron Lullaby.
             self->animIndex = EN_JG_ANIM_IDLE;
@@ -248,7 +247,7 @@ void EnJg_Init(Actor* thisx, PlayState* play) {
             self->actionFunc = EnJg_LullabyIntroCutsceneAction;
         } else {
             // This is the elder that appears in Mountain Village or the Path to Goron Village in winter.
-            self->path = FUN_00333eb4(play, EN_JG_GET_PATH_INDEX(thisx), EN_JG_PATH_INDEX_NONE);
+            self->path = FUN_00333eb4(play, EN_JG_GET_PATH_INDEX(&self->actor), EN_JG_PATH_INDEX_NONE);
             self->animIndex = EN_JG_ANIM_SURPRISE_START;
             self->action = EN_JG_ACTION_SPAWNING;
             self->freezeTimer = 1500;

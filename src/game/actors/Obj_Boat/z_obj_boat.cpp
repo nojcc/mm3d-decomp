@@ -2,9 +2,8 @@
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_Obj_Boat/z_obj_boat.c.
  * Function bodies as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's: the steps of
- * ObjBoat_SetRotations (0x29B) and of the tumble (0x535, 0x29B and 0x14D) are mm's 0x3E8, 0x7D0, 0x3E8 and 0x1F4
- * scaled for 30 frames a second, and Actor_PlaySfx_Flagged is passed `thisx` (the game keeps the Actor* parameter
- * in a register of its own). ObjBoat_SetRotations is static: MM3D inlines it. */
+ * ObjBoat_SetRotations (0x29B) and of the tumble (0x535, 0x29B and 0x14D) are mm's 0x3E8, 0x7D0, 0x3E8 and 0x1F4 scaled
+ * for 30 frames a second. ObjBoat_SetRotations is static: MM3D inlines it. */
 #include "game/actors/Obj_Boat/z_obj_boat.h"
 
 extern "C" {
@@ -16,6 +15,8 @@ static void ObjBoat_SetRotations(ObjBoat* self) {
     self->dyna.actor.shape.rot.z = Math_SinS(self->angle * 2) * 50.0f;
 }
 
+#ifdef NON_MATCHING
+// 10 words off. It matches with thisx and self mixed, which is steering (CONTRIBUTING section 6).
 void ObjBoat_UpdateCutscene(Actor* thisx, PlayState* play2) {
     PlayState* play = play2;
     ObjBoat* self = (ObjBoat*)thisx;
@@ -57,7 +58,7 @@ void ObjBoat_UpdateCutscene(Actor* thisx, PlayState* play2) {
             if (cue->id != 3) {
                 ObjBoat_SetRotations(self);
                 if (cue->id == 2) {
-                    Actor_PlaySfx_Flagged(thisx, NA_SE_EV_PIRATE_SHIP);
+                    Actor_PlaySfx_Flagged(&self->dyna.actor, NA_SE_EV_PIRATE_SHIP);
                 }
             } else {
                 // Tumble in the air
@@ -68,4 +69,5 @@ void ObjBoat_UpdateCutscene(Actor* thisx, PlayState* play2) {
         }
     }
 }
+#endif
 }

@@ -10,8 +10,8 @@
  *   not-killed branch through FUN_004e7848, which also sets unk_020's bit 3 and skelAnime.unk_88; EnBigokuta_Destroy
  * frees it. MM3D's skeleton has 19 limbs in another order (sLimbToBodyParts).
  * - EnBigokuta_IdleAboveWater tests the line of sight from 40 units above the Big Octo to 40 above the player
- *   (BgCheck_EntityLineTest1) before the grab. That 40 is one local, used for both ends, so it is loaded before
- *   the copies. play->grabPlayer takes a third argument (0), and FUN_004d06c0 follows a
+ *   (BgCheck_EntityLineTest1) before the grab. The game loads that 40 before the
+ *   copies. play->grabPlayer takes a third argument (0), and FUN_004d06c0 follows a
  *   successful grab and each frame of EnBigokuta_SuckInPlayer; CutsceneManager_Queue and CutsceneManager_IsNext take
  *   MM3D's second argument.
  * - EnBigokuta_ShootPlayer sets the player's actionVar2 to 151 (mm's 100).
@@ -270,6 +270,8 @@ static void EnBigokuta_SetupSuckInPlayer(EnBigokuta* self, PlayState* play) {
     self->actionFunc = EnBigokuta_SuckInPlayer;
 }
 
+#ifdef NON_MATCHING
+// 4 words off. It matches with the 40.0f held in a local, which is steering (CONTRIBUTING section 6).
 void EnBigokuta_IdleAboveWater(EnBigokuta* self, PlayState* play) {
     FUN_004cfab0(&self->skelAnime);
     Math_StepToF(&self->actor.world.pos.y, self->actor.home.pos.y - 16.5f, 2.5f);
@@ -286,12 +288,11 @@ void EnBigokuta_IdleAboveWater(EnBigokuta* self, PlayState* play) {
         CollisionPoly* poly;
         s32 bgId;
         // The same 40 is added to both ends of the line test, so it is loaded before the copies.
-        f32 lift = 40.0f;
 
         Math_Vec3f_Copy(&posA, &self->actor.world.pos);
-        posA.y += lift;
+        posA.y += 40.0f;
         Math_Vec3f_Copy(&posB, &player->actor.world.pos);
-        posB.y += lift;
+        posB.y += 40.0f;
         if (!BgCheck_EntityLineTest1(&play->colCtx, &posA, &posB, &posResult, &poly, true, false, false, true, &bgId) &&
             play->grabPlayer(play, GET_PLAYER(play), 0)) {
             FUN_004d06c0(play);
@@ -299,6 +300,7 @@ void EnBigokuta_IdleAboveWater(EnBigokuta* self, PlayState* play) {
         }
     }
 }
+#endif
 
 void EnBigokuta_UpdateOrSetupCam(EnBigokuta* self, PlayState* play) {
     if (self->actor.csId != CS_ID_NONE) {

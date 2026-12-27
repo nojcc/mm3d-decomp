@@ -72,7 +72,7 @@ s32 FUN_0059e4d4(ItemScreen* self, s32 item, s32* column, s32* row) {
 
     for (r = 0; r < 4; r++) {
         for (c = 0; c < 5; c++) {
-            s32 slot = gCommonData.save.itemGrid[r][c];
+            s32 slot = gCommonData.save.itemGrid[r][c]; // the grid holds slots, not items
 
             if (self->vtable->getSlotItem(self, slot) == item) {
                 *column = c;

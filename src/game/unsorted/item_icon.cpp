@@ -6,7 +6,7 @@
 extern "C" {
 
 void ItemIcon_SetFrame(ItemIcon* self, s32 frame) {
-    UiWidgetPlace* place = &self->layout.root.place;
+    UiWidgetPlace* place = &self->layout.root.place; // what both branches show or hide
 
     if (frame != ITEM_ICON_NONE) {
         UiAnimPlayer_SetFrame(self->framePlayer, frame);

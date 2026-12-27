@@ -84,13 +84,16 @@ void FUN_00607910(MessagePrinter* printer, u32 arg) {
     printer->lines++;
 }
 
+#ifdef NON_MATCHING
+// About 17 words off. It matches with | in place of ||, which is steering (CONTRIBUTING section 6).
 void FUN_006076ec(MessagePrinter* printer, s8 arg) {
     printer->unk_54 = arg;
-    if ((printer->state == 7) | (printer->state == 8) | (printer->state == 9) | (printer->state == 10)) {
+    if ((printer->state == 7) || (printer->state == 8) || (printer->state == 9) || (printer->state == 10)) {
         printer->unk_48 = printer->state;
     } else {
         printer->state = MESSAGE_PRINTER_WAIT_KEY;
     }
 }
+#endif
 
 } // extern "C"

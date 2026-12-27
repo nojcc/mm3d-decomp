@@ -312,9 +312,6 @@ struct Unk194780 {
 
 // What an Unk17C7AC keeps at 0x2AF4: the link of whoever follows it, which has the player's address in turn.
 struct Unk17C7ACLinkHolder {
-    void* Get() {
-        return link;
-    }
     void Release(void* other) {
         if (link == other) {
             link = NULL;

@@ -244,7 +244,10 @@ typedef struct SkelAnimeUnk3C {
     /* 0x26 */ uint8_t mode;   // the ANIMMODE_* it was started with
     /* 0x27 */ uint8_t update; // which update slot 8 runs, where mm keeps a function pointer
 
-    // Inlined where the game reads the frame and the speed again for each test (EnKaizoku_Advance). The names are ours.
+    // The names are ours. The game has a function of its own for each field. The play speed's is one load, which the
+    // linker put in place of the call at 0x30AB4C (func_808D108C; symbols/removed.csv). The frame's are FUN_004d19ec
+    // (0x4D19EC) and FUN_004ab850 (0x4AB850), which also add animLength to a negative frame; one that only returns the
+    // frame, as this does, was not found.
     float GetCurFrame() const {
         return curFrame;
     }

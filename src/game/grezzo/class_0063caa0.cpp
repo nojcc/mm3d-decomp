@@ -24,7 +24,7 @@ void Unk63CAA0::vfunc_28(s32 index) {
 
     if (enabled) {
         for (i = 0; i < 4; i++) {
-            UiWidgetPlace* place = &panes[i]->place;
+            UiWidgetPlace* place = &panes[i]->place; // what both branches show or hide
 
             if (i == index) {
                 UiWidget_Show(place);

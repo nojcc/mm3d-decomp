@@ -19,7 +19,7 @@
  * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6).
  * EnPeehat_Init builds the skeleton with FUN_004e7848 (skeleton and animation indices 0) where mm calls
  * SkelAnime_Init, keeps MM3D's model from func_003B9C2C at 0x694, copies floorHeight through a core register
- * (CopyF32, 1 site), sets each hint id through its Actor parameter (thisx; mm's this->actor), sets the larva's
+ * (CopyF32, 1 site), sets each hint id, sets the larva's
  * scale.x and scale.z in two statements (mm chains them) and its velocity.y after its hint id (mm: after its
  * scale). func_80897A34 is static (MM3D inlines it) and its unk_2B0 is 45 (mm's 30).
  */
@@ -292,6 +292,8 @@ static void func_80897A34(EnPeehat* self) {
     self->actionFunc = func_80897A94;
 }
 
+#ifdef NON_MATCHING
+// 7 words off. It matches with thisx and self mixed, which is steering (CONTRIBUTING section 6).
 void EnPeehat_Init(Actor* thisx, PlayState* play) {
     EnPeehat* self = (EnPeehat*)thisx;
 
@@ -313,7 +315,7 @@ void EnPeehat_Init(Actor* thisx, PlayState* play) {
             self->actor.shape.yOffset = -1000.0f;
         }
         Actor_SetScale(&self->actor, 0.036f);
-        thisx->hintId = TATL_HINT_ID_PEAHAT;
+        self->actor.hintId = TATL_HINT_ID_PEAHAT;
         func_80897498(self);
     } else {
         CollisionCheck_SetInfo2(&self->actor.colChkInfo, &sDamageTable, &sColChkInfoInit2);
@@ -324,13 +326,14 @@ void EnPeehat_Init(Actor* thisx, PlayState* play) {
         self->colliderCylinder.dim.radius = 20;
         self->colliderCylinder.dim.height = 15;
         self->colliderCylinder.dim.yShift = -5;
-        thisx->hintId = TATL_HINT_ID_PEAHAT_LARVA;
+        self->actor.hintId = TATL_HINT_ID_PEAHAT_LARVA;
         self->actor.velocity.y = 6.0f;
         self->colliderCylinder.base.ocFlags1 &= ~OC1_ON;
 
         func_80897A34(self);
     }
 }
+#endif
 
 void func_80897D48(EnPeehat* self, PlayState* play) {
     Vec3f sp34;

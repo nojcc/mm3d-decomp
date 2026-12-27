@@ -20,7 +20,7 @@ struct Unk5F5370 {
 };
 
 extern "C" bool FUN_005f5370(Unk5F5370* self) {
-    Unk5F5370Entry* entry = self->unk_198;
+    Unk5F5370Entry* entry = self->unk_198; // all three tests are of this entry
 
     return ((entry->unk_0C == self->unk_1B8) || (entry->unk_0C == self->unk_1C0)) && entry->unk_08;
 }

@@ -62,14 +62,16 @@ static InitChainEntry sInitChain[] = {
     ICHAIN_F32(cullingVolumeDownward, 60, ICHAIN_STOP),
 };
 
+#ifdef NON_MATCHING
+// 7 words off. It matches with thisx and self mixed, which is steering (CONTRIBUTING section 6).
 void ObjKibako_Init(Actor* thisx, PlayState* play2) {
     PlayState* play = play2;
     ObjKibako* self = (ObjKibako*)thisx;
     s32 objectIndex;
 
     objectIndex = KIBAKO_BANK_INDEX(thisx);
-    Actor_ProcessInitChain(&self->actor, sInitChain);
-    Actor_SetScale(&self->actor, 0.15f);
+    Actor_ProcessInitChain(thisx, sInitChain);
+    Actor_SetScale(thisx, 0.15f);
     if (objectIndex == 0) {
         self->actor.cullingVolumeDistance = 4000.0f;
     } else {
@@ -78,19 +80,20 @@ void ObjKibako_Init(Actor* thisx, PlayState* play2) {
     self->model = NULL;
     self->play = play;
     Collider_InitCylinder(play, &self->collider);
-    Collider_SetCylinder(play, &self->collider, &self->actor, &sCylinderInit);
-    Collider_UpdateCylinder(&self->actor, &self->collider);
+    Collider_SetCylinder(play, &self->collider, thisx, &sCylinderInit);
+    Collider_UpdateCylinder(thisx, &self->collider);
     self->actor.colChkInfo.mass = MASS_IMMOVABLE;
     self->objectSlot = Object_GetSlot(&play->objectCtx, sObjectIds[objectIndex]);
     if ((self->objectSlot < 0) || (!(self->actor.csId & 1) && !CHECK_WEEKEVENTREG(WEEKEVENTREG_73_10) &&
                                    !CHECK_WEEKEVENTREG(WEEKEVENTREG_85_02))) {
-        Actor_Kill(&self->actor);
+        Actor_Kill(thisx);
         return;
     }
     self->unk199 = self->actor.room;
     self->actionFunc = func_80926B54;
-    thisx->unk_020[0] |= 8;
+    self->actor.unk_020[0] |= 8;
 }
+#endif
 
 #ifdef NON_MATCHING
 // 3 words off: the game inlines Collider_DestroyCylinder to its return value (mov r0, #1); here it is a call, and the
@@ -460,16 +463,19 @@ void ObjKibako_Thrown(ObjKibako* self, PlayState* play) {
 }
 #endif
 
+#ifdef NON_MATCHING
+// 2 words off. It matches with thisx and self mixed, which is steering (CONTRIBUTING section 6).
 void ObjKibako_Draw(Actor* thisx, PlayState* play) {
     ObjKibako* self = (ObjKibako*)thisx;
 
     if (self->model != NULL) {
         FUN_001fe898(self->model, &self->actor.modelMtx);
         FUN_0020a898(self->model, 0);
-    } else if (thisx->objectSlot == self->objectSlot) {
-        SkelAnime_DrawOpa(&self->skelAnime, &thisx->modelMtx, NULL, NULL, &self->actor, 0);
+    } else if (self->actor.objectSlot == self->objectSlot) {
+        SkelAnime_DrawOpa(&self->skelAnime, &self->actor.modelMtx, NULL, NULL, thisx, 0);
     }
 }
+#endif
 
 #ifdef NON_MATCHING
 // 2 words off: the game loads the 370.0f constant before projectedPos.z.

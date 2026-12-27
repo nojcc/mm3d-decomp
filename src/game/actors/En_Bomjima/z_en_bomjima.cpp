@@ -150,6 +150,8 @@ static void func_80BFFCFC(EnBomjima* self) {
     self->actionFunc = func_80BFFD48;
 }
 
+#ifdef NON_MATCHING
+// About 10 words off. It matches with thisx and self mixed, which is steering (CONTRIBUTING section 6).
 void EnBomjima_Init(Actor* thisx, PlayState* play) {
     EnBomjima* self = (EnBomjima*)thisx;
     s32 csId;
@@ -158,17 +160,17 @@ void EnBomjima_Init(Actor* thisx, PlayState* play) {
     self->actor.colChkInfo.mass = MASS_IMMOVABLE;
     ActorShape_Init(&self->actor.shape, 0.0f, ActorShadow_DrawCircle, 19.0f);
     self->actor.gravity = -3.0f;
-    self->zarInfo = Actor_GetObjectZARInfo(&self->actor, play);
+    self->zarInfo = Actor_GetObjectZARInfo(thisx, play);
     FUN_004c3b88(self->zarInfo, play, &self->skelAnime, ZARInfo_GetCMBByIndex(self->zarInfo, 0, 1), self->actor.unk_17C,
                  BOMBER_ANIM_IDLE, self->jointTable, self->morphTable, OBJECT_CS_LIMB_MAX);
-    thisx->unk_020[0] |= 8;
+    self->actor.unk_020[0] |= 8;
     SkelAnime_SetFaceAnimations(self->faceAnims, &self->skelAnime, 0, 1, -1);
-    Collider_InitAndSetCylinder(play, &self->collider, &self->actor, &sEnBomjimaCylinderInit);
+    Collider_InitAndSetCylinder(play, &self->collider, thisx, &sEnBomjimaCylinderInit);
     CLEAR_WEEKEVENTREG(WEEKEVENTREG_83_04);
-    self->unk_2E6 = ENBOMJIMA_GET_F0(&self->actor);
-    self->unk_2E4 = ENBOMJIMA_GET_F(&self->actor);
+    self->unk_2E6 = ENBOMJIMA_GET_F0(thisx);
+    self->unk_2E4 = ENBOMJIMA_GET_F(thisx);
     self->actor.attentionRangeType = ATTENTION_RANGE_0;
-    Actor_SetScale(&self->actor, 0.01f);
+    Actor_SetScale(thisx, 0.01f);
 
     if (self->unk_2E6 == 0) {
         csId = self->actor.csId;
@@ -188,11 +190,12 @@ void EnBomjima_Init(Actor* thisx, PlayState* play) {
 
     if (CHECK_WEEKEVENTREG(WEEKEVENTREG_75_40) || CHECK_WEEKEVENTREG(WEEKEVENTREG_73_10) ||
         CHECK_WEEKEVENTREG(WEEKEVENTREG_85_02)) {
-        Actor_Kill(&self->actor);
+        Actor_Kill(thisx);
         return;
     }
     self->unk_BD3 = false;
 }
+#endif
 
 void func_80BFF03C(EnBomjima* self, PlayState* play) {
     Player* player = GET_PLAYER(play);

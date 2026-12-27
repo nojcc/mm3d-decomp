@@ -30,7 +30,7 @@ extern "C" void FUN_00116db8(Unk116DB8* self) {
     while (head != node) {
         s32 v = node->unk_30;
 
-        node = node->next;
+        node = node->next; // the game steps to the next node before it tests this one's value
         if (v >= 0 && max < v) {
             max = v;
         }

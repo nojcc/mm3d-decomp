@@ -4,7 +4,7 @@
 #include "grezzo/class_0063a994.h"
 
 bool Unk63A994::FUN_006152b4(Unk63A994Window* window, s32 flag) {
-    void* current = D_00656010;
+    void* current = D_00656010; // the game reads it whether or not flag is set
 
     if (flag && current == window) {
         window->vfunc_28(2);

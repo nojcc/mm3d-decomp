@@ -1,13 +1,12 @@
 /* armcc 5.04 b82 matched TU. */
 /* A model's material flags (ModelMaterial, include/z3Dactor.h), and two wrappers that set a material's colour:
  * FUN_002c0dd8 passes a skeleton's model to FUN_001ff064 (the material constant colour, docs/player_draw.md), and
- * FUN_002c0df0 passes four floats to FUN_001e4adc as a Color_RGBAf. FUN_002c0dd8 reads the model into a local first:
- * the game loads it before the stack argument, which the call's argument alone does not give. FUN_0061867c, a slot
- * of the vtable whose slots run from 0x61FD58 (a class not laid out; it does not read its object), runs slot 3 of a
- * model's unk_A0 (FUN_005ec1c4) unless the model's resource (FUN_001f26c8) has unk_06 set. FUN_0020eac4 sets one
- * constant colour, given as four floats, in each of a model's materials; FUN_001ff064's material index is an s8 (the
- * game extends the loop's counter at the call). Written from the game's
- * code. No assert string names the file, so the name is a placeholder. */
+ * FUN_002c0df0 passes four floats to FUN_001e4adc as a Color_RGBAf. FUN_002c0dd8 names the model, which SkelAnime keeps
+ * as a void*. FUN_0061867c, a slot of the vtable whose slots run from 0x61FD58 (a class not laid out; it does not read
+ * its object), runs slot 3 of a model's unk_A0 (FUN_005ec1c4) unless the model's resource (FUN_001f26c8) has unk_06
+ * set. FUN_0020eac4 sets one constant colour, given as four floats, in each of a model's materials; FUN_001ff064's
+ * material index is an s8 (the game extends the loop's counter at the call). Written from the game's code. No assert
+ * string names the file, so the name is a placeholder. */
 #include "global.h"
 #include "grezzo/class_0063bce4.h"
 

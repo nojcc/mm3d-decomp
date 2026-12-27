@@ -306,27 +306,27 @@ void func_80ABC7FC(BgHakuginBombwall* self, PlayState* play) {
 void BgHakuginBombwall_Init(Actor* thisx, PlayState* play) {
     s32 pad;
     BgHakuginBombwall* self = (BgHakuginBombwall*)thisx;
-    BgHakuginBombwallStruct* ptr = &D_80ABCFC0[BGHAKUGIN_BOMBWALL_100(&self->dyna.actor)];
+    BgHakuginBombwallStruct* ptr = &D_80ABCFC0[BGHAKUGIN_BOMBWALL_100(thisx)];
 
-    Actor_ProcessInitChain(&self->dyna.actor, sInitChain);
+    Actor_ProcessInitChain(thisx, sInitChain);
     DynaPolyActor_Init(&self->dyna, 0);
     Collider_InitCylinder(play, &self->collider);
 
-    if (Flags_GetSwitch(play, BGHAKUGIN_BOMBWALL_SWITCH_FLAG(&self->dyna.actor))) {
-        Actor_Kill(&self->dyna.actor);
+    if (Flags_GetSwitch(play, BGHAKUGIN_BOMBWALL_SWITCH_FLAG(thisx))) {
+        Actor_Kill(thisx);
         return;
     }
 
-    DynaPolyActor_LoadMesh(play, &self->dyna, (CollisionHeader*)FUN_00334434(&self->dyna.actor, play, ptr->unk_00));
-    FUN_001f4fec(&self->dyna.actor, play, &self->model, ptr->unk_04, 0);
+    DynaPolyActor_LoadMesh(play, &self->dyna, (CollisionHeader*)FUN_00334434(thisx, play, ptr->unk_00));
+    FUN_001f4fec(thisx, play, &self->model, ptr->unk_04, 0);
 
-    Collider_SetCylinder(play, &self->collider, &self->dyna.actor, &sCylinderInit);
+    Collider_SetCylinder(play, &self->collider, thisx, &sCylinderInit);
     self->collider.dim.radius = ptr->unk_14;
     self->collider.dim.height = ptr->unk_16;
     self->collider.elem.acDmgInfo.dmgFlags = ptr->unk_18;
     Collider_UpdateCylinder(thisx, &self->collider);
 
-    Actor_SetFocus(&self->dyna.actor, ptr->unk_08);
+    Actor_SetFocus(thisx, ptr->unk_08);
     CopyF32(&self->dyna.actor.cullingVolumeScale, &ptr->unk_0C);
     CopyF32(&self->dyna.actor.cullingVolumeDownward, &ptr->unk_10);
     self->actionFunc = func_80ABCCE4;

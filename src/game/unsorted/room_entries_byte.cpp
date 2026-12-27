@@ -26,7 +26,7 @@ extern "C" void FUN_001f5998(void* roomCtx, u8 value) {
     s32 i;
 
     for (i = 0; i < self->count; i++) {
-        Unk1F5998Target* target = self->entries[i].target;
+        Unk1F5998Target* target = self->entries[i].target; // NULL for an entry with no object
 
         if (target != NULL) {
             target->unk_D0 = value;

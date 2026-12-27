@@ -6,7 +6,7 @@
  * PLAYER_ANIMTYPE_2` for mm's `< PLAYER_ANIMTYPE_3`, and calls FUN_0020a72c for Player_SetModels; gPlayerModelTypes
  * is at 0x691C29.
  * func_80123140 (0x1F0F18, OoT's Player_SetBootData): MM3D's boot table has 20 registers a row (REG(20) and REG(48)
- * added), so the Goron and Giant's boots REG(48) cases are gone; REG(27) is set with one conditional expression.
+ * added), so the Goron and Giant's boots REG(48) cases are gone.
  * Player_InBlockingCsMode (0x226940), out of line, with MM3D's PLAYER_STATE1_200 test; z_player_lib.cpp has a static
  * copy that Player_InCsMode inlines. */
 #include "global.h"
@@ -46,13 +46,18 @@ void Player_SetModelGroup(Player* player, s32 modelGroup) {
 
 extern s16 D_007AE9E8[][20];
 
+#ifdef NON_MATCHING
+// 55 words off. It matches with a ?: in place of mm's if and else, which is steering (CONTRIBUTING section 6).
 void func_80123140(PlayState* play, Player* player) {
     s16* bootRegs;
     s32 currentBoots;
     f32 scale;
 
-    REG(27) =
-        ((player->actor.id == ACTOR_PLAYER) && (player->transformation == PLAYER_FORM_FIERCE_DEITY)) ? 1200 : 2000;
+    if ((player->actor.id == ACTOR_PLAYER) && (player->transformation == PLAYER_FORM_FIERCE_DEITY)) {
+        REG(27) = 1200;
+    } else {
+        REG(27) = 2000;
+    }
 
     currentBoots = player->currentBoots;
     if (currentBoots >= PLAYER_BOOTS_ZORA_UNDERWATER) {
@@ -95,6 +100,7 @@ void func_80123140(PlayState* play, Player* player) {
 
     Actor_SetScale(&player->actor, scale);
 }
+#endif
 
 s32 Player_InBlockingCsMode(PlayState* play, Player* player) {
     return (player->stateFlags1 & (PLAYER_STATE1_DEAD | PLAYER_STATE1_200 | PLAYER_STATE1_20000000)) ||

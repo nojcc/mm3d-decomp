@@ -14,7 +14,6 @@ void FUN_0022ae28(MtxF* cmf, s32 mode, f32 x) {
     f32 cos;
     f32 tempX;
     f32 tempY;
-    f32 zero = 0.0;
 
     if (mode == MTXMODE_APPLY) {
         if (x != 0) {
@@ -41,22 +40,22 @@ void FUN_0022ae28(MtxF* cmf, s32 mode, f32 x) {
             sin = sinf(x);
             cos = cosf(x);
         } else {
-            sin = zero;
+            sin = 0.0f;
             cos = 1.0f;
         }
 
         cmf->mf[0][0] = cos;
         cmf->mf[0][1] = -sin;
-        cmf->mf[0][2] = zero;
-        cmf->mf[0][3] = zero;
+        cmf->mf[0][2] = 0.0f;
+        cmf->mf[0][3] = 0.0f;
         cmf->mf[1][0] = sin;
         cmf->mf[1][1] = cos;
-        cmf->mf[1][2] = zero;
-        cmf->mf[1][3] = zero;
-        cmf->mf[2][0] = zero;
-        cmf->mf[2][1] = zero;
+        cmf->mf[1][2] = 0.0f;
+        cmf->mf[1][3] = 0.0f;
+        cmf->mf[2][0] = 0.0f;
+        cmf->mf[2][1] = 0.0f;
         cmf->mf[2][2] = 1.0f;
-        cmf->mf[2][3] = zero;
+        cmf->mf[2][3] = 0.0f;
     }
 }
 }

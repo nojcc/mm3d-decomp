@@ -5,10 +5,6 @@
 #include "sdk/sound_archive.h"
 
 struct Unk60CD9CHeader {
-    u32 GetVersion() const {
-        return version;
-    }
-
     /* 0x0 */ char unk_0[0x8];
     /* 0x8 */ u32 version;
 };
@@ -27,9 +23,13 @@ s32 FUN_001cbff8(s32 encoding) {
     return 3;
 }
 
+#ifdef NON_MATCHING
+// 4 words off. It matches with the version read through a getter that nothing shows the game has, which is steering
+// (CONTRIBUTING section 6).
 bool FUN_0060cd9c(Unk1CDC1C* self) {
-    return ((Unk60CD9CHeader*)self->unk_0)->GetVersion() <= 0x2010000;
+    return ((Unk60CD9CHeader*)self->unk_0)->version <= 0x2010000;
 }
+#endif
 
 bool FUN_0060ea84(Unk60EA84* self) {
     u32 value;

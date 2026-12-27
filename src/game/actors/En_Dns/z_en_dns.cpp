@@ -10,8 +10,7 @@
  * EnDns_Init builds the skeleton from the object's archive (Actor_GetObjectZARInfo, ZARInfo_GetCMBByIndex and
  * FUN_0046bf14, with no animation) where mm calls SkelAnime_Init, then sets up the face animations at 0x6FC,
  * makes the object's model 2 at 0x8EC (FUN_001f4fec) and sets bit 3 of the actor's unk_020[0]; it sets
- * attentionRangeType and gravity through its Actor parameter (thisx; mm's this->actor). func_8092D068 is static:
- * MM3D inlines it.
+ * attentionRangeType and gravity. func_8092D068 is static: MM3D inlines it.
  */
 #include "game/actors/En_Dns/z_en_dns.h"
 
@@ -83,29 +82,31 @@ static s32 func_8092D068(EnDns* self) {
     return ret;
 }
 
+#ifdef NON_MATCHING
+// 17 words off. It matches with thisx and self mixed, which is steering (CONTRIBUTING section 6).
 void EnDns_Init(Actor* thisx, PlayState* play) {
     EnDns* self = (EnDns*)thisx;
     ZARInfo* zarInfo;
 
     if (!func_8092D068(self)) {
-        Actor_Kill(&self->actor);
+        Actor_Kill(thisx);
         return;
     }
 
     ActorShape_Init(&self->actor.shape, 0.0f, NULL, 18.0f);
-    zarInfo = Actor_GetObjectZARInfo(&self->actor, play);
+    zarInfo = Actor_GetObjectZARInfo(thisx, play);
     FUN_0046bf14(zarInfo, play, &self->skelAnime, ZARInfo_GetCMBByIndex(zarInfo, 0, 1), self->actor.unk_17C,
                  (struct AnimationHeader*)-1, self->jointTable, self->morphTable, KINGS_CHAMBER_DEKU_GUARD_LIMB_MAX);
     SkelAnime_SetFaceAnimations(self->faceAnims, &self->skelAnime, 0, -1, -1);
-    FUN_001f4fec(&self->actor, play, &self->model, 2, 0);
-    thisx->unk_020[0] |= 8;
+    FUN_001f4fec(thisx, play, &self->model, 2, 0);
+    self->actor.unk_020[0] |= 8;
     self->animIndex = EN_DNS_ANIM_NONE;
     EnDns_ChangeAnim(self, EN_DNS_ANIM_WALK);
-    Collider_InitAndSetCylinder(play, &self->collider, &self->actor, &sEnDnsCylinderInit);
+    Collider_InitAndSetCylinder(play, &self->collider, thisx, &sEnDnsCylinderInit);
     CollisionCheck_SetInfo2(&self->actor.colChkInfo, DamageTable_Get(0x16), &sEnDnsColChkInfoInit);
-    Actor_SetScale(&self->actor, 0.01f);
-    thisx->attentionRangeType = ATTENTION_RANGE_0;
-    thisx->gravity = -0.8f;
+    Actor_SetScale(thisx, 0.01f);
+    self->actor.attentionRangeType = ATTENTION_RANGE_0;
+    self->actor.gravity = -0.8f;
     self->unk_2D2 = 0;
     self->unk_2C6 = 0;
     SubS_SetOfferMode(&self->unk_2C6, SUBS_OFFER_MODE_ONSCREEN, SUBS_OFFER_MODE_MASK);
@@ -120,6 +121,7 @@ void EnDns_Init(Actor* thisx, PlayState* play) {
     CLEAR_EVENTINF(EVENTINF_15);
     CLEAR_EVENTINF(EVENTINF_16);
 }
+#endif
 
 void func_8092D1B8(EnDns* self, PlayState* play) {
     Player* player = GET_PLAYER(play);

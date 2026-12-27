@@ -19,10 +19,10 @@ void ItemBHeart_Init(Actor* thisx, PlayState* play) {
     ItemBHeart* self = (ItemBHeart*)thisx;
 
     if (Flags_GetCollectible(play, 0x1F)) {
-        Actor_Kill(&self->actor);
+        Actor_Kill(thisx);
         return;
     }
-    Actor_ProcessInitChain(&self->actor, sInitChain);
+    Actor_ProcessInitChain(thisx, sInitChain);
     ActorShape_Init(&self->actor.shape, 0.0f, NULL, 0.8f);
     if (self->actor.params == BHEART_PARAM_SMALL) {
         self->baseScale = BHEART_SCALE_SMALL;

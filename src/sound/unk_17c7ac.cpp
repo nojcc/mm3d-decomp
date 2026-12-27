@@ -33,11 +33,11 @@ bool Unk17C7AC::vfunc_14() {
 }
 
 void Unk17C7AC::vfunc_1C() {
-    FUN_001b4e50(linkHolder.Get());
+    FUN_001b4e50(linkHolder.link);
 }
 
 bool Unk17C7AC::vfunc_18() {
-    return linkHolder.Get() != NULL;
+    return linkHolder.link != NULL;
 }
 
 #ifdef NON_MATCHING

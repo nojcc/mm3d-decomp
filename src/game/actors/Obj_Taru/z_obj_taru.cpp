@@ -5,7 +5,7 @@
  * static (MM3D inlines it) and reads a 6-bit Gold Skulltula chest flag (mm's 8); ObjTaru_Init makes the model with
  * func_003B9C2C(actor, play, 0 or 2, 1), sets bit 3 of the actor's unk_020[0] for the breakable barricade, and takes
  * its meshes from FUN_00334434(actor, play, 1 or 0) where mm's loads object_taru_Colheader_001CB0 and _000FC8; unk_1AD
- * is a halfword. The big-fairy branch writes the flags through thisx, as mm's reads the params through it.
+ * is a halfword.
  * ObjTaru_Update's idle timer is 12 (mm 8, x3/2) and its random wait is FUN_001f7488(40, 40).
  */
 #include "game/actors/Obj_Taru/z_obj_taru.h"
@@ -23,36 +23,38 @@ static bool func_80B9B6E0(ObjTaru* self, PlayState* play) {
     return (chestFlag < 0) == true || !Flags_GetTreasure(play, chestFlag);
 }
 
+#ifdef NON_MATCHING
+// 4 words off. It matches with thisx and self mixed, which is steering (CONTRIBUTING section 6).
 void ObjTaru_Init(Actor* thisx, PlayState* play) {
     s32 pad;
     ObjTaru* self = (ObjTaru*)thisx;
     s32 params8000;
 
     DynaPolyActor_Init(&self->dyna, 0);
-    Actor_ProcessInitChain(&self->dyna.actor, sObjTaruInitChain);
+    Actor_ProcessInitChain(thisx, sObjTaruInitChain);
 
     if (OBJ_TARU_GET_80(thisx)) {
-        self->model = func_003B9C2C(&self->dyna.actor, play, 0, 1);
+        self->model = func_003B9C2C(thisx, play, 0, 1);
         self->dyna.actor.unk_020[0] |= 8;
         if (Flags_GetSwitch(play, OBJ_TARU_GET_SWITCH_FLAG(thisx))) {
-            Actor_Kill(&self->dyna.actor);
+            Actor_Kill(thisx);
         } else {
-            DynaPolyActor_LoadMesh(play, &self->dyna, (CollisionHeader*)FUN_00334434(&self->dyna.actor, play, 1));
+            DynaPolyActor_LoadMesh(play, &self->dyna, (CollisionHeader*)FUN_00334434(thisx, play, 1));
         }
-        if (OBJ_TARU_GET_100(&self->dyna.actor)) {
+        if (OBJ_TARU_GET_100(thisx)) {
             self->dyna.actor.scale.x = 0.2f;
         }
     } else {
         params8000 = OBJ_TARU_GET_8000(thisx);
-        self->model = func_003B9C2C(&self->dyna.actor, play, 2, 1);
-        DynaPolyActor_LoadMesh(play, &self->dyna, (CollisionHeader*)FUN_00334434(&self->dyna.actor, play, 0));
-        Collider_InitAndSetCylinder(play, &self->collider, &self->dyna.actor, &sObjTaruCylinderInit);
-        Collider_UpdateCylinder(&self->dyna.actor, &self->collider);
+        self->model = func_003B9C2C(thisx, play, 2, 1);
+        DynaPolyActor_LoadMesh(play, &self->dyna, (CollisionHeader*)FUN_00334434(thisx, play, 0));
+        Collider_InitAndSetCylinder(play, &self->collider, thisx, &sObjTaruCylinderInit);
+        Collider_UpdateCylinder(thisx, &self->collider);
 
         if (params8000 == 0) {
-            if (Item_CanDropBigFairy(play, OBJ_TARU_GET_3F(&self->dyna.actor), OBJ_TARU_GET_7F00(&self->dyna.actor))) {
+            if (Item_CanDropBigFairy(play, OBJ_TARU_GET_3F(thisx), OBJ_TARU_GET_7F00(thisx))) {
                 self->unk_1AC = 1;
-                thisx->flags |= ACTOR_FLAG_UPDATE_CULLING_DISABLED;
+                self->dyna.actor.flags |= ACTOR_FLAG_UPDATE_CULLING_DISABLED;
             }
         }
         if ((params8000 != 1) || (!func_80B9B6E0(self, play))) {
@@ -61,6 +63,7 @@ void ObjTaru_Init(Actor* thisx, PlayState* play) {
     }
     self->actionFunc = func_80B9C07C;
 }
+#endif
 
 #ifdef NON_MATCHING
 // 17 words off: the game keeps this in r0 through the sound call and holds unk_1AC in r1; armcc reloads this.

@@ -10,7 +10,8 @@
  * for EnDemoheishi_Talk, which has the same code) calls 0x309D74, mm's func_80B28B5C, so it is placed here; that
  * callee is not placed, so the name stays FUN_. func_80B28B5C clears unk_2B4 and unk_2B6, unk_2C4, unk_334,
  * unk_348 and unk_34C, sets unk_34A and then unk_2C8 (mm: unk_2B4, unk_348, unk_2C4, unk_2C8, unk_334, then the
- * copies), and its collider's radius is a float, set from mm's s16 value. */
+ * copies), and its collider's radius is a float, set from mm's s16 value (the game narrows it to 16 bits before it
+ * converts it). */
 #include "game/actors/En_Fish2/z_en_fish2.h"
 
 extern "C" {

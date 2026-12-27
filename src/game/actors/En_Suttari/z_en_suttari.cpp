@@ -4,7 +4,7 @@
  * closes the message window with FUN_001d17fc and sets unk3F6 to 30 (mm's 20). In func_80BADA9C and its inlined
  * func_80BAA9B4, mm's curFrame == endFrame tests are FUN_0022dc60(skel, endFrame, 2/3) with endFrame an s32 from
  * FUN_00240c08, and the animation changes call the second copy of Actor_ChangeAnimationByInfo. EnSuttari_Init clears
- * the attention flag through its Actor parameter (thisx->flags; mm's this->actor.flags) and sets gravity before
+ * the attention flag, gives thisx to every call that takes the whole actor (mm: &this->actor) and sets gravity before
  * actionFunc (mm sets actionFunc first); EnSuttari_GetPaths is static (MM3D inlines it), and the three statics are
  * placed at their addresses (symbols/data.csv), sColChkInfoInit2 before sDamageTable as in mm.
  * func_80BAD2B4 closes the message window with FUN_001d17fc where mm sets msgMode and stateTimer, and queues its
@@ -363,15 +363,15 @@ void EnSuttari_Init(Actor* thisx, PlayState* play) {
     s32 pad;
 
     if (CHECK_WEEKEVENTREG(WEEKEVENTREG_SAKON_DEAD)) {
-        Actor_Kill(&self->actor);
+        Actor_Kill(thisx);
         return;
     }
     Collider_InitCylinder(play, &self->collider);
-    Collider_InitAndSetCylinder(play, &self->collider, &self->actor, &sCylinderInit);
+    Collider_InitAndSetCylinder(play, &self->collider, thisx, &sCylinderInit);
     CollisionCheck_SetInfo2(&self->actor.colChkInfo, &sDamageTable, &sColChkInfoInit2);
-    thisx->flags &= ~ACTOR_FLAG_ATTENTION_ENABLED;
+    self->actor.flags &= ~ACTOR_FLAG_ATTENTION_ENABLED;
     EnSuttari_GetPaths(self, play);
-    Actor_SetScale(&self->actor, 0.01f);
+    Actor_SetScale(thisx, 0.01f);
     self->actor.gravity = -4.0f;
     self->actionFunc = func_80BAC6E8;
 }

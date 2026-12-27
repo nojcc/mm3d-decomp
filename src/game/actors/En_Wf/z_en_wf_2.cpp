@@ -1,6 +1,7 @@
 /* armcc 5.04 b82 matched TU. */
 /* FUN_002f9fd4 (0x2F9FD4): shrinks the wolfos and gathers speed for its timer, then hides it. FUN_0030b5d0
- * (0x30B5D0): has the wolfos stand for a random time. Written from the game's code. */
+ * (0x30B5D0): has the wolfos stand for a random time, narrowed to 16 bits before it is scaled, as the game does.
+ * Written from the game's code. */
 #include "z_en_wf.h"
 
 extern "C" {

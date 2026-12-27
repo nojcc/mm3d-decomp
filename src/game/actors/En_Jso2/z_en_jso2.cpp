@@ -10,12 +10,11 @@
  * and reads it with a static Matrix_MultVecZ of its own; it sets disableBlure before it clears speed.
  * EnJso2_SetupWaitAfterSlash's timers are 30 and 60 (mm's 20 and 40, scaled for 30 frames a second).
  * EnJso2_SetupJumpBack and EnJso2_SetupWaitAfterSlash are static: MM3D inlines them.
- * EnJso2_CirclePlayer copies world.pos.y to targetPos.y with CopyF32. The orbit radius is one local, used for x and z,
- * which loads 200.0f before circlingAngle is stepped.
- * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6).
- * EnJso2_CirclePlayer steps the skeleton at 30 frames a second through FUN_004cfab0 and FUN_004cfac0 and clears speed
- * before the spin setup; EnJso2_SetupSpinBeforeAttack sets speed and velocity.y right after the animation (mm sets them
- * after the action). EnJso2_Teleport turns shape.rot.y by mm's 0x1D4C times 2/3 as a float (5000.0f).
+ * EnJso2_CirclePlayer copies world.pos.y to targetPos.y with CopyF32. The game loads the orbit's radius before
+ * circlingAngle is stepped. CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING
+ * section 6). EnJso2_CirclePlayer steps the skeleton at 30 frames a second through FUN_004cfab0 and FUN_004cfac0 and
+ * clears speed before the spin setup; EnJso2_SetupSpinBeforeAttack sets speed and velocity.y right after the animation
+ * (mm sets them after the action). EnJso2_Teleport turns shape.rot.y by mm's 0x1D4C times 2/3 as a float (5000.0f).
  * EnJso2_SetupSpinAttack sets speed after disableBlure (mm sets it last) and attacks for 23 frames (mm's 15).
  * EnJso2_JumpBack tests the end frame with FUN_0022dc60(&skelAnime, animEndFrame, 2.0f / 3) where mm compares curFrame
  * with animEndFrame; its Rand_S16Offset is FUN_001f7488. EnJso2_SetupDeathCutscene's timer is 45 (mm's 30), and
@@ -157,6 +156,8 @@ static void EnJso2_SetupSpinBeforeAttack(EnJso2* self) {
     self->actionFunc = EnJso2_SpinBeforeAttack;
 }
 
+#ifdef NON_MATCHING
+// 6 words off. It matches with the 200.0f held in a local, which is steering (CONTRIBUTING section 6).
 void EnJso2_CirclePlayer(EnJso2* self, PlayState* play) {
     f32 curFrame = FUN_004ab850(&self->skelAnime);
     Player* player = GET_PLAYER(play);
@@ -194,14 +195,14 @@ void EnJso2_CirclePlayer(EnJso2* self, PlayState* play) {
     Math_SmoothStepToS(&self->actor.shape.rot.y, self->actor.yawTowardsPlayer, 0xA, 0xFA0, 0x14);
     Math_ApproachF(&self->actor.speed, 5.0f, 0.3f, 2.0f);
     // The same radius is used for x and z, so 200.0f is loaded before the angle add.
-    f32 radius = 200.0f;
 
     self->circlingAngle += self->circlingAngularVelocity;
-    targetPos.x = (Math_SinS(self->circlingAngle) * radius) + player->actor.world.pos.x;
+    targetPos.x = (Math_SinS(self->circlingAngle) * 200.0f) + player->actor.world.pos.x;
     CopyF32(&targetPos.y, &self->actor.world.pos.y);
-    targetPos.z = (Math_CosS(self->circlingAngle) * radius) + player->actor.world.pos.z;
+    targetPos.z = (Math_CosS(self->circlingAngle) * 200.0f) + player->actor.world.pos.z;
     Math_SmoothStepToS(&self->actor.world.rot.y, Math_Vec3f_Yaw(&self->actor.world.pos, &targetPos), 0xA, 0xFA0, 0x14);
 }
+#endif
 
 static void EnJso2_SetupFallFromTeleport(EnJso2* self, PlayState* play) {
     Player* player = GET_PLAYER(play);

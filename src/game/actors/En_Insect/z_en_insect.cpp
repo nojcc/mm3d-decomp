@@ -4,19 +4,18 @@
  * Function bodies as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's steps and timers
  * for 30 frames a second (timers 1.5 times mm's, steps 2/3 of mm's): EnInsect_Drown turns by 333 and 133 (mm's 500
  * and 200) and shrinks by 0.00005f * 2 / 3, computing the new scale first; EnInsect_Caught waits for 30 (mm's 20) and
- * grows by 0.001f * 2 / 3, also computing the new scale first; EnInsect_SetupCaught waits 300 (mm's 200) at play
- * speed 0.3f * 2 / 3; EnInsect_SetupDig waits 90 (mm's 60) at play speed 1.9f * 2 / 3; EnInsect_Dig shrinks by
- * 0.0002f * 2 / 3, sinks by 0.8f * 2 / 3 and kicks up dust while its timer is over 30 (mm's 20); EnInsect_SetupDrown
- * waits 150 (mm's 100); EnInsect_WalkOnWater speeds up while its timer is over 120 (mm's 80), rises by 2/3 of
- * depthInWater and draws its turns from FUN_00376320 (mm's Rand_S16Offset); EnInsect_Crawl and
- * EnInsect_RunFromPlayer turn home under 6 (mm's 4); every play speed is mm's times 2 / 3; EnInsect_UpdateCrawlSfx's
- * delay is at least 3 (mm's 2); up to 6 bugs (mm's 4) may be caught in a frame.
+ * grows by 0.001f * 2 / 3; EnInsect_SetupCaught waits 300 (mm's 200) at play speed 0.3f * 2 / 3; EnInsect_SetupDig
+ * waits 90 (mm's 60) at play speed 1.9f * 2 / 3; EnInsect_Dig shrinks by 0.0002f * 2 / 3, sinks by 0.8f * 2 / 3 and
+ * kicks up dust while its timer is over 30 (mm's 20); EnInsect_SetupDrown waits 150 (mm's 100); EnInsect_WalkOnWater
+ * speeds up while its timer is over 120 (mm's 80), rises by 2/3 of depthInWater and draws its turns from FUN_00376320
+ * (mm's Rand_S16Offset); EnInsect_Crawl and EnInsect_RunFromPlayer turn home under 6 (mm's 4); every play speed is mm's
+ * times 2 / 3; EnInsect_UpdateCrawlSfx's delay is at least 3 (mm's 2); up to 6 bugs (mm's 4) may be caught in a frame.
  * EnInsect_SetupSlowDown is static (MM3D inlines it) and draws its timer from FUN_001f7488, MM3D's frame-scaled
  * Rand_S16Offset; SkelAnime_Update is FUN_004cfab0. EnInsect_Crawl and EnInsect_SlowDown call MM3D's out-of-line
  * copies of the setups they do not inline (FUN_002ae828, FUN_002adce4 and EnInsect_SetupWalkOnWater,
  * z_en_insect_2.cpp). EnInsect_Init builds the skeleton with FUN_004e7848 (skeleton 50 and animation 15, indices)
  * where mm calls SkelAnime_Init, starts the animation with FUN_0046bf8c (mm's Animation_Change), sets bit 3 of the
- * actor's unk_020[0] and the culling flag through its Actor parameter (thisx; mm's this->actor), truncates the
+ * actor's unk_020[0] and the culling flag, truncates the
  * sphere's radius to s16 (MM3D's radius is a float), reads insectFlags once for both tests (mm reads it twice), and
  * its lifeTimer comes from FUN_001f7488 (mm's Rand_S16Offset). EnInsect_InitFlags, EnInsect_SetupCrawl and
  * EnInsect_SetupRunFromPlayer are static: MM3D inlines them. FUN_003a052c also frees the skeleton
@@ -152,6 +151,8 @@ static void EnInsect_SetupDrown(EnInsect* self) {
     self->insectFlags |= INSECT_FLAG_UNCATCHABLE;
 }
 
+#ifdef NON_MATCHING
+// 2 words off. It matches with thisx and self mixed, which is steering (CONTRIBUTING section 6).
 void EnInsect_Init(Actor* thisx, PlayState* play) {
     EnInsect* self = (EnInsect*)thisx;
     f32 rand;
@@ -167,7 +168,7 @@ void EnInsect_Init(Actor* thisx, PlayState* play) {
     FUN_004e7848(&self->actor, play, &self->skelAnime, GAMEPLAY_KEEP_SKEL_0527A0, GAMEPLAY_KEEP_ANIM_05140C,
                  self->jointTable, self->morphTable, BUG_LIMB_MAX);
     FUN_0046bf8c(&self->skelAnime, GAMEPLAY_KEEP_ANIM_05140C, 1.0f, 0.0f, 0.0f, ANIMMODE_LOOP_INTERP, 0.0f);
-    thisx->unk_020[0] |= 8;
+    self->actor.unk_020[0] |= 8;
     Collider_InitJntSph(play, &self->collider);
     Collider_SetJntSph(play, &self->collider, &self->actor, &sJntSphInit, self->colliderElements);
 
@@ -187,7 +188,7 @@ void EnInsect_Init(Actor* thisx, PlayState* play) {
 
     if (flags & INSECT_FLAG_IS_SHORT_LIVED) {
         self->lifeTimer = FUN_001f7488(200, 40);
-        thisx->flags |= ACTOR_FLAG_UPDATE_CULLING_DISABLED;
+        self->actor.flags |= ACTOR_FLAG_UPDATE_CULLING_DISABLED;
     }
 
     rand = Rand_ZeroOne();
@@ -199,6 +200,7 @@ void EnInsect_Init(Actor* thisx, PlayState* play) {
         EnInsect_SetupRunFromPlayer(self);
     }
 }
+#endif
 
 void FUN_003a052c(Actor* thisx, PlayState* play2) {
     PlayState* play = play2;
@@ -316,6 +318,9 @@ void EnInsect_RunFromPlayer(EnInsect* self, PlayState* play) {
 }
 #endif
 
+#ifdef NON_MATCHING
+// About 5 words off. It matches with the new scale held in a local that mm does not have, which is steering
+// (CONTRIBUTING section 6).
 void EnInsect_Caught(EnInsect* self, PlayState* play) {
     if ((self->actionTimer == 30) && !(self->insectFlags & INSECT_FLAG_IS_SHORT_LIVED)) {
         self->actor.draw = EnInsect_Draw;
@@ -328,12 +333,11 @@ void EnInsect_Caught(EnInsect* self, PlayState* play) {
         Actor_SetScale(&self->actor, 0.01f);
         EnInsect_SetupSlowDown(self);
     } else if (self->actionTimer < 30) {
-        f32 scale = self->actor.scale.x + 0.001f * (2.0f / 3);
-
-        Actor_SetScale(&self->actor, CLAMP_MAX(scale, 0.01f));
+        Actor_SetScale(&self->actor, CLAMP_MAX(self->actor.scale.x + 0.001f * (2.0f / 3), 0.01f));
         FUN_004cfab0(&self->skelAnime);
     }
 }
+#endif
 
 #ifdef NON_MATCHING
 // 9 words off: play and the yaw sit in r5 and r7 where the game has r7 and r6, and the game ends with a tail call of

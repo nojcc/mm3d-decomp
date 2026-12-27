@@ -26,8 +26,6 @@ static inline void LeaveFor(PlayState* play, u16 entrance, u16 cutsceneIndex) {
 extern "C" {
 
 void FUN_00362894(Actor* thisx, PlayState* play) {
-    Unk362894* self = (Unk362894*)thisx;
-
     play->nextEntrance = 0x6400;
     gCommonData.nextCutsceneIndex = 0xFFF5;
     play->transitionTrigger = TRANS_TRIGGER_START;
@@ -37,8 +35,6 @@ void FUN_00362894(Actor* thisx, PlayState* play) {
 }
 
 void FUN_0049fe9c(Actor* thisx, PlayState* play) {
-    Unk362894* self = (Unk362894*)thisx;
-
     play->nextEntrance = 0x6400;
     gCommonData.nextCutsceneIndex = 0xFFF0;
     play->transitionTrigger = TRANS_TRIGGER_START;
@@ -48,8 +44,6 @@ void FUN_0049fe9c(Actor* thisx, PlayState* play) {
 }
 
 void FUN_0039c884(Actor* thisx, PlayState* play) {
-    Unk362894* self = (Unk362894*)thisx;
-
     play->nextEntrance = 0x68D0;
     play->transitionTrigger = TRANS_TRIGGER_START;
     play->transitionType = 80;

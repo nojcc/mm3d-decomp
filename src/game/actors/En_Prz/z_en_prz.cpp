@@ -3,9 +3,9 @@
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Prz/z_en_prz.c.
  * Function body as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's: SkelAnime_Update is
  * FUN_004cfab0 and Rand_S16Offset FUN_001f7488, a hit also calls FUN_00512adc(play, &collider.elem, 0), sp38 is
- * declared in the block that uses it, and Collider_UpdateCylinder takes thisx. func_80A76A1C (static: MM3D inlines it)
- * sets a red opaque colour filter at 160 for 21 frames (mm's 255 for 30), unk_1EE to 75 (mm's 50), and changes
- * animation again to 2. */
+ * declared in the block that uses it, and every call that takes the whole actor gets thisx (mm: &this->actor).
+ * func_80A76A1C (static: MM3D inlines it) sets a red opaque colour filter at 160 for 21 frames (mm's 255 for 30),
+ * unk_1EE to 75 (mm's 50), and changes animation again to 2. */
 #include "game/actors/En_Prz/z_en_prz.h"
 
 extern "C" {
@@ -55,8 +55,8 @@ void EnPrz_Update(Actor* thisx, PlayState* play) {
         self->unk_1F2--;
     }
 
-    Actor_MoveWithGravity(&self->actor);
-    Actor_UpdateBgCheckInfo(play, &self->actor, 0.0f, 10.0f, 10.0f,
+    Actor_MoveWithGravity(thisx);
+    Actor_UpdateBgCheckInfo(play, thisx, 0.0f, 10.0f, 10.0f,
                             UPDBGCHECKINFO_FLAG_1 | UPDBGCHECKINFO_FLAG_4 | UPDBGCHECKINFO_FLAG_8 |
                                 UPDBGCHECKINFO_FLAG_10);
 
@@ -66,7 +66,7 @@ void EnPrz_Update(Actor* thisx, PlayState* play) {
 
     if (self->unk_1EA != 7) {
         if (self->collider.base.acFlags & AC_HIT) {
-            Actor_ApplyDamage(&self->actor);
+            Actor_ApplyDamage(thisx);
             FUN_00512adc(play, &self->collider.elem, 0);
             if (self->actor.colChkInfo.health <= 0) {
                 sp44 = true;

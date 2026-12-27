@@ -10,7 +10,7 @@ struct Unk17BFA4 {
 };
 
 extern "C" Unk17BFA4Entry* FUN_0017bfa4(Unk17BFA4* self, u32 handle) {
-    s32 index = handle & 0xFFFFFF;
+    s32 index = handle & 0xFFFFFF; // the rest of the handle is not the index
 
     return &self->entries[index];
 }
