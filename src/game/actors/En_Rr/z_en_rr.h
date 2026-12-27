@@ -74,6 +74,8 @@ typedef struct EnRr {
 void func_808FA4F4(EnRr* self, PlayState* play); // 0x32F0B8
 void func_808FAF94(EnRr* self, PlayState* play); // 0x547F58
 void func_808FB680(EnRr* self, PlayState* play); // 0x547ECC
+void FUN_0051df80(EnRr* self, PlayState* play);  // 0x51DF80, mm's func_808FB710
+void FUN_0052f4a8(EnRr* self, PlayState* play);  // 0x52F4A8, where mm sets func_808FB42C
 
 #ifdef __cplusplus
 }

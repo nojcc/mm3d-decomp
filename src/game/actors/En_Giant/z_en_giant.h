@@ -30,6 +30,19 @@ typedef enum {
     /* 15 */ GIANT_TYPE_OCEAN_CLOCK_TOWER_FAILURE
 } GiantType;
 
+// mm's animations, as far as EnGiant_PlaySound compares them
+#define GIANT_ANIM_FALLING_OVER 2
+#define GIANT_ANIM_WALKING_LOOP 8
+#define GIANT_ANIM_BIG_CALL_START 9
+#define GIANT_ANIM_BIG_CALL_LOOP 10
+#define GIANT_ANIM_SMALL_CALL_START 12
+#define GIANT_ANIM_SMALL_CALL_LOOP 13
+
+// MM3D's ids: the N64 game's + 0xFFDA56, as NA_SE_EV_KYOJIN_GROAN's
+#define NA_SE_EV_KYOJIN_WALK 0x10003A4
+#define NA_SE_EV_KYOJIN_VOICE_FAIL 0x10003A3
+#define NA_SE_EV_KYOJIN_SIGN 0x10003D6
+
 #define GIANT_CUEID_FALLING_OVER 6
 #define GIANT_CUEID_UNKNOWN_14 14
 
@@ -40,13 +53,12 @@ typedef void (*EnGiantActionFunc)(struct EnGiant*, PlayState*);
 typedef struct EnGiant {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x284 */ char unk_284[0x618]; // the rest of skelAnime, the joint tables and animIndex
-    /* 0x89C */ char unk_89C[0x2];
+    /* 0x284 */ char unk_284[0x618]; // the joint tables
+    /* 0x89C */ s16 animIndex;       // GIANT_ANIM_*, or one of MM3D's own
     /* 0x89E */ u16 cueType;
     /* 0x8A0 */ u16 cueId;
     /* 0x8A2 */ s16 alpha;
-    /* 0x8A4 */ u16 sfxId;
-    /* 0x8A6 */ char unk_8A6[0x2];
+    /* 0x8A4 */ u32 sfxId; // mm's is u16; -1 is none (0x26DC7C)
     /* 0x8A8 */ s16 faceIndex;
     /* 0x8AA */ s16 blinkTimer;
     /* 0x8AC */ EnGiantActionFunc actionFunc;

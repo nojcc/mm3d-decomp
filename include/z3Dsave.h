@@ -100,7 +100,10 @@ typedef struct SaveData {
     /* 0x1244 */ char unk_1244[0x4];
     /* 0x1248 */ uint8_t weekEventReg[100]; // flag n is byte n / 8, bit n % 8
     /* 0x12AC */ uint8_t unk_12AC;          // MM3D's flags; func_80BE8AAC (EnBaisen) tests 0x02 to change its dialogue
-    /* 0x12AD */ char unk_12AD[0x1E];
+    /* 0x12AD */ char unk_12AD[0x5];
+    /* 0x12B2 */ uint8_t unk_12B2; // MM3D's flags; EnSyatekiMan_Town_EndGame tests 0x10
+    /* 0x12B3 */ char unk_12B3[0x17];
+    /* 0x12CA */ uint8_t unk_12CA; // MM3D's flags; EnSyatekiMan_Town_EndGame tests 0x02
     /* 0x12CB */ uint8_t unk_12CB; // MM3D's flags; FUN_0046bedc sets 0x20
     /* 0x12CC */ char unk_12CC[0x1];
     /* 0x12CD */ uint8_t unk_12CD; // MM3D's flags; func_80B5CD40 (EnOt) sets 0x02 after the seahorse's first talk
@@ -339,6 +342,9 @@ typedef enum WeekEventRegHorseRaceState {
 #define HS_GET_BOAT_ARCHERY_HIGH_SCORE() ((HIGH_SCORE(HS_BOAT_ARCHERY) & 0xFFFF0000) >> 0x10)
 #define HS_GET_HORSE_BACK_BALLOON_TIME() ((s32)HIGH_SCORE(HS_HORSE_BACK_BALLOON))
 #define HS_GET_TOWN_SHOOTING_GALLERY_HIGH_SCORE() ((s32)(HIGH_SCORE(HS_SHOOTING_GALLERY) & 0xFFFF))
+// MM3D masks the score (0x413508) where mm casts it to u16
+#define HS_SET_TOWN_SHOOTING_GALLERY_HIGH_SCORE(score) \
+    (HIGH_SCORE(HS_SHOOTING_GALLERY) = (HIGH_SCORE(HS_SHOOTING_GALLERY) & 0xFFFF0000) | ((score) & 0xFFFF))
 #define HS_GET_SWAMP_SHOOTING_GALLERY_HIGH_SCORE() ((s32)((HIGH_SCORE(HS_SHOOTING_GALLERY) & 0xFFFF0000) >> 0x10))
 
 // SaveData.weekEventReg's flags, packed as (byte << 8) | mask, and the player's form; from zeldaret/mm (CC0-1.0),
@@ -349,6 +355,7 @@ typedef enum WeekEventRegHorseRaceState {
 #define CHECK_WEEKEVENTREG(flag) (WEEKEVENTREG((flag) >> 8) & ((flag) & 0xFF))
 #define SET_WEEKEVENTREG(flag) (WEEKEVENTREG((flag) >> 8) = GET_WEEKEVENTREG((flag) >> 8) | ((flag) & 0xFF))
 #define CLEAR_WEEKEVENTREG(flag) (WEEKEVENTREG((flag) >> 8) = GET_WEEKEVENTREG((flag) >> 8) & (u8) ~((flag) & 0xFF))
+#define WEEKEVENTREG_RECEIVED_TOWN_SHOOTING_GALLERY_QUIVER_UPGRADE PACK_WEEKEVENTREG_FLAG(59, 0x20)
 #define WEEKEVENTREG_38_40 PACK_WEEKEVENTREG_FLAG(38, 0x40)
 #define WEEKEVENTREG_37_08 PACK_WEEKEVENTREG_FLAG(37, 0x08)
 #define WEEKEVENTREG_37_10 PACK_WEEKEVENTREG_FLAG(37, 0x10)

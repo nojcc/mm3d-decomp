@@ -11,6 +11,8 @@ extern "C" {
 
 #define SG_GAME_STATE_NONE 0
 #define SG_GAME_STATE_RUNNING 1 // the shooting game is in progress
+#define SG_GAME_STATE_ONE_MORE_GAME 4
+#define SG_GAME_STATE_ENDED 6
 
 #define SG_PATH_TYPE_GUAY 0
 
@@ -30,7 +32,9 @@ typedef struct EnSyatekiMan {
         s16 guayAppearTimer;
         s16 octorokState;
     };
-    /* 0xAB6 */ char unk_AB6[0x6];
+    /* 0xAB6 */ char unk_AB6[0x2];
+    /* 0xAB8 */ s16 talkWaitTimer;
+    /* 0xABA */ char unk_ABA[0x2];
     /* 0xABC */ s16 guayFlags;
     /* 0xABE */ s16 wolfosFlags;
     /* 0xAC0 */ char unk_AC0[0x8];
@@ -50,6 +54,8 @@ void EnSyatekiMan_Swamp_Talk(struct EnSyatekiMan* self, struct PlayState* play);
 void EnSyatekiMan_SetupIdle(struct EnSyatekiMan* self, struct PlayState* play);        // 0x4448EC
 void EnSyatekiMan_Swamp_Idle(struct EnSyatekiMan* self, struct PlayState* play);       // 0x444C88
 void EnSyatekiMan_Town_Idle(struct EnSyatekiMan* self, struct PlayState* play);        // 0x44289C
+void EnSyatekiMan_Town_EndGame(struct EnSyatekiMan* self, struct PlayState* play);     // 0x413380
+void FUN_002f5b90(struct EnSyatekiMan* self, struct PlayState* play); // 0x2F5B90, where mm sets EnSyatekiMan_Town_Talk
 
 #ifdef __cplusplus
 }
