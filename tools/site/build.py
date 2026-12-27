@@ -20,6 +20,7 @@ Writes:
   data/progress.json   the headline and the history, for anyone who wants the numbers
   badges/code.json     shields.io endpoint badges (https://shields.io/badges/endpoint-badge):
   badges/functions.json  the code decompiled, and functions matched out of all of them
+  badges/code.svg, badges/functions.svg  the same two badges, drawn here
   style.css, site.js, functions.js
   views/               the code views: the call graph and the remaining work, drawn (tools/site/views.py)
 
@@ -325,6 +326,51 @@ def badges(h):
             "Functions", "%s / %s" % (num(h["matched_functions"]), num(h["total_functions"]))
         ),
     }
+
+
+# Advance widths of Verdana's characters, in thousandths of the font size: what the two badges' text needs.
+BADGE_WIDTHS = dict(
+    {c: 636 for c in "0123456789"},
+    **{",": 364, ".": 364, "%": 1076, "/": 454, " ": 352, "C": 698, "F": 575, "c": 521, "d": 623, "e": 596},
+    **{"i": 274, "n": 633, "o": 607, "s": 521, "t": 394, "u": 633},
+)
+BADGE_FONT = 11
+
+
+def badge_text_width(text):
+    return sum(BADGE_WIDTHS[c] for c in text) * BADGE_FONT / 1000
+
+
+def badge_svg(label, message):
+    """A badge in the size and look of GitHub's workflow badges: 20 high, 11 px text, a gradient on each half.
+    textLength keeps the text inside its half where the reader's font is wider or narrower than Verdana."""
+    lw, mw = badge_text_width(label), badge_text_width(message)
+    left, right = round(lw + 11), round(mw + 8)
+
+    def text(x, s, w):
+        at = 'x="%d" textLength="%.1f"' % (x, w)
+        s = html.escape(s)
+        return '    <text %s y="15" fill="#010101" fill-opacity=".3" aria-hidden="true">%s</text>\n' % (
+            at,
+            s,
+        ) + '    <text %s y="14" fill="#fff">%s</text>\n' % (at, s)
+
+    return (
+        '<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="20" role="img" aria-labelledby="title">\n'
+        % (left + right)
+        + '  <title id="title">%s - %s</title>\n' % (html.escape(label), html.escape(message))
+        + "  <defs>\n"
+        + '    <linearGradient id="label" x2="0" y2="1"><stop stop-color="#444d56"/><stop offset="1" stop-color="#24292e"/></linearGradient>\n'
+        + '    <linearGradient id="value" x2="0" y2="1"><stop stop-color="#2188ff"/><stop offset="1" stop-color="#0366d6"/></linearGradient>\n'
+        + "  </defs>\n"
+        + '  <path fill="url(#label)" d="M3 0h%dv20H3a3 3 0 0 1-3-3V3a3 3 0 0 1 3-3z"/>\n' % (left - 3)
+        + '  <path fill="url(#value)" d="M%d 0h%da3 3 0 0 1 3 3v14a3 3 0 0 1-3 3h-%dz"/>\n'
+        % (left, right - 3, right - 3)
+        + '  <g font-family="\'DejaVu Sans\',Verdana,Geneva,sans-serif" font-size="%d">\n' % BADGE_FONT
+        + text(6, label, lw)
+        + text(left + 4, message, mw)
+        + "  </g>\n</svg>\n"
+    )
 
 
 def page(title, body, repo, active, scripts=()):
@@ -693,6 +739,7 @@ def build(out, root=ROOT, repo=None):
     write("data/progress.json", json.dumps(dict(h, percent=pct(h["matched_code_percent"]), history=points), indent=1))
     for name, b in badges(h).items():
         write(name, json.dumps(b, indent=1))
+        write(name.replace(".json", ".svg"), badge_svg(b["label"], b["message"]))
     write(".nojekyll", "")
     views.write(out, root, committed, repo, head_commit(root))
     return h, funcs

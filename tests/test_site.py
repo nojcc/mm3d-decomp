@@ -4,6 +4,7 @@ import json
 import os
 import re
 import sys
+from xml.etree import ElementTree
 
 import pytest
 
@@ -77,6 +78,36 @@ def test_badge_and_page_agree_with_the_report(built):
     progress = json.loads(read(out, "data/progress.json"))
     assert progress["percent"] == percent
     assert progress["matched_code"] == int(m["matched_code"])
+
+
+def test_badge_images_show_the_report_and_load_nothing(built):
+    out, report = built
+    h = site.headline(report)
+    texts = {
+        "code": ("Code", site.pct(h["matched_code_percent"])),
+        "functions": ("Functions", "%s / %s" % (site.num(h["matched_functions"]), site.num(h["total_functions"]))),
+    }
+    for name, (label, message) in texts.items():
+        svg = read(out, "badges/%s.svg" % name)
+        root = ElementTree.fromstring(svg)
+        ns = "{http://www.w3.org/2000/svg}"
+        assert root.get("height") == "20"
+        assert root.find(ns + "title").text == "%s - %s" % (label, message)
+        assert {t.text for t in root.iter(ns + "text")} == {label, message}
+        # both texts end inside the badge
+        assert all(
+            float(t.get("x")) + float(t.get("textLength")) < float(root.get("width")) for t in root.iter(ns + "text")
+        )
+        # no outside font, image or style sheet
+        assert "href" not in svg and "@import" not in svg and "<image" not in svg
+        assert re.findall(r"https?://[^\"]+", svg) == ["http://www.w3.org/2000/svg"]
+        assert set(re.findall(r"url\(([^)]*)\)", svg)) == {"#label", "#value"}
+
+
+@pytest.mark.parametrize("percent", [0, 0.07, 9.9, 13.5, 100])
+def test_badge_draws_every_figure(percent):
+    site.badge_svg("Code", site.pct(percent))
+    site.badge_svg("Functions", "%s / %s" % (site.num(0), site.num(1234567890)))
 
 
 def test_function_list_matches_the_report(built):
