@@ -248,7 +248,7 @@ typedef struct MessageMgr {
     /* 0x000 */ char unk_000[0x28];
     /* 0x028 */ s32 language; // FUN_0017ea60 picks a message's entry by it
     /* 0x02C */ MessageWindow* window;
-    /* 0x030 */ struct UiLayout* layout; // Play_UiUpdated runs UiLayout_Calc on it
+    /* 0x030 */ struct UiLayout* layout; // "Joker.Main.Telop"; Play_UiUpdated runs UiLayout_Calc on it
     /* 0x034 */ char unk_034[0x84];
     /* 0x0B8 */ uint32_t unk_0B8[16];  // a ring, read by FUN_006130ec
     /* 0x0F8 */ char unk_0F8[4][0x40]; // a ring of buffers, handed out by FUN_00612f94

@@ -1609,6 +1609,7 @@ void FUN_005f35b0(void* self, s32 a);                // 0x5F35B0
 void FUN_005f84d4(void* self, f32 value, f32 max);   // 0x5F84D4: places a gauge's bar and sets its length
 bool FUN_001bd8d8(
     struct UiLayout* layout); // 0x1BD8D8: the gear screen's pictograph's state, which its slot 11 waits for
+bool FUN_001c4b6c(struct UiLayout* layout); // 0x1C4B6C: whether the Telop layout shows the time
 bool FUN_005f17fc(struct UiLayout* layout); // 0x5F17FC: the Map screen's page's, as FUN_005f8934 for a title bar
 bool FUN_005f3894(struct UiLayout* layout); // 0x5F3894: its info's
 void FUN_0016209c(OsLightEvent* event);     // 0x16209C: clears it

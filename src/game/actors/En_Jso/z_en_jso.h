@@ -121,7 +121,20 @@ typedef struct EnJso {
 #define EN_JSO_ANIM_DAMAGED 9
 #define EN_JSO_ANIM_JUMP_BACK 10
 #define EN_JSO_ANIM_FALL_DOWN 11
+#define EN_JSO_ANIM_12 12 // MM3D's 13th: EnJso_TellHint starts it when the fall ends
 #define EN_JSO_ANIM_MAX 13
+
+// hintType's values
+#define EN_JSO_HINT_FREEZE_OCTOROKS 0
+#define EN_JSO_HINT_FLATS_LOCATION 1
+#define EN_JSO_HINT_VARIABLE_1 2
+#define EN_JSO_HINT_VARIABLE_2 3
+#define EN_JSO_HINT_VARIABLE_3 4
+#define EN_JSO_HINT_VARIABLE_4 5
+#define EN_JSO_HINT_DANCING_REDEADS 6
+#define EN_JSO_HINT_DESTRUCTIBLE_CEILING_IN_CASTLE 7
+#define EN_JSO_HINT_SECOND_ENTRANCE_TO_CASTLE 8
+#define EN_JSO_HINT_KING_WEAK_TO_MIRROR_SHIELD 9
 
 // The object's animations by index (MM3D's sAnimations).
 #define OBJECT_JSO_ANIM_APPEAR ((struct AnimationHeader*)0x13)
@@ -175,6 +188,7 @@ void EnJso_SetupJumpBack(EnJso* self);                                          
 void EnJso_JumpBack(EnJso* self, PlayState* play);                                // 0x54C1F8
 void EnJso_FallDownAndTalk(EnJso* self, PlayState* play);                         // 0x30A5AC
 void EnJso_TellHint(EnJso* self, PlayState* play);                                // 0x49038C
+void EnJso_BurstIntoFlames(EnJso* self, PlayState* play);                         // 0x551264
 void EnJso_PostLimbDraw(PlayState* play, s32 limbIndex, MtxF* mtx, Actor* thisx); // 0x361C34
 
 #ifdef __cplusplus

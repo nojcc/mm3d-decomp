@@ -279,6 +279,7 @@ static void EnPametfrog_ShakeCamera(EnPametfrog* self, PlayState* play, f32 magS
 // frog spawned at the active camera's yaw with Actor_Spawn's extra argument, the room's flags set through
 // FUN_004efda4, and a splash (EffectSsGSplash_Spawn) and 15 bubbles (EffectSsDtBubble_SpawnCustomColor) in place of
 // mm's 25 fragments (EffectSsHahen_Spawn), so sAccel is built but not read.
+// 73 words off: the vectors are in another order on the stack. The game copies the two bubble colors after the splash.
 static void EnPametfrog_SetupSpawnFrog(EnPametfrog* self, PlayState* play) {
     static Vec3fCtor sAccel(0.0f, -0.5f, 0.0f);
     static Color_RGBA8 sPrimColor = { 250, 250, 250, 255 };
@@ -288,8 +289,6 @@ static void EnPametfrog_SetupSpawnFrog(EnPametfrog* self, PlayState* play) {
     Vec3f pos;
     Vec3f velocity;
     Vec3f accel;
-    Color_RGBA8 primColor = { 255, 255, 255, 255 };
-    Color_RGBA8 envColor = { 150, 150, 150, 0 };
     s32 i;
 
     Actor_Spawn(&play->actorCtx, play, ACTOR_EN_MINIFROG, self->actor.world.pos.x, self->actor.world.pos.y,
@@ -306,6 +305,9 @@ static void EnPametfrog_SetupSpawnFrog(EnPametfrog* self, PlayState* play) {
     CopyF32(&pos.y, &self->actor.world.pos.y);
     CopyF32(&pos.z, &self->actor.world.pos.z);
     EffectSsGSplash_Spawn(play, &pos, NULL, NULL, 1, 800);
+
+    Color_RGBA8 primColor = { 255, 255, 255, 255 };
+    Color_RGBA8 envColor = { 150, 150, 150, 0 };
     accel.x = 0.0f;
     accel.y = -0.8f;
     accel.z = 0.0f;

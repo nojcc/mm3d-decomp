@@ -34,6 +34,10 @@
  * msgLength test); it also talks within 120 units of height to a player not in the Fierce Deity form whose
  * actionVar1 is 1, uses one Player pointer (mm reads GET_PLAYER twice), clears ACTORCTX_FLAG_2, calls
  * FUN_00231fc8(player, 16) and FUN_0020b9ec(play->unk_CCC4, 0), and sets freezeTimer to 5 (mm's 3).
+ * EnJso_TellHint sets freezeTimer to 5 (0x4903A4; mm's 3) and starts the text again while the Telop layout shows
+ * the time (FUN_001c4b6c, 0x4903B0), where mm tests currentTextId for the day messages. It starts the 13th animation
+ * when the fall ends, and before that sets unk_B3F6 on the 8th frame (0x4903F4 to 0x490460). A second switch, on the
+ * text, sets one save flag for each hint but the Elegy's (0x4905B4 to 0x4906AC).
  */
 #include "game/actors/En_Jso/z_en_jso.h"
 #include "source_locations.h"
@@ -638,6 +642,148 @@ void EnJso_FallDownAndTalk(EnJso* self, PlayState* play) {
     }
 }
 
+void EnJso_TellHint(EnJso* self, PlayState* play) {
+    Player* player = GET_PLAYER(play);
+
+    player->actor.freezeTimer = 5;
+
+    if (FUN_001c4b6c(MessageMgr_Get()->layout)) {
+        self->actor.textId = sTextIds[self->textIndex];
+        Message_StartTextbox(play, self->actor.textId, &self->actor);
+        return;
+    }
+
+    if (self->skelAnime.unk_3C.animation == OBJECT_JSO_ANIM_FALL_DOWN) {
+        if (FUN_0022dc60(&self->skelAnime, self->animEndFrame, 2.0f / 3)) {
+            EnJso_ChangeAnim(self, EN_JSO_ANIM_12);
+        } else if (FUN_0022dc60(&self->skelAnime, 8.0f, 2.0f / 3)) {
+            self->unk_B3F6 = true;
+        }
+    }
+
+    if ((Message_GetState(&play->msgCtx) == TEXT_STATE_EVENT) && Message_ShouldAdvance(play)) {
+        Message_CloseTextbox(play);
+        if (self->textIndex == 2) {
+            u16 textId = 0x139C;
+
+            switch (self->hintType) {
+                case EN_JSO_HINT_FREEZE_OCTOROKS:
+                    textId = 0x139A;
+                    break;
+
+                case EN_JSO_HINT_FLATS_LOCATION:
+                    textId = 0x139B;
+                    break;
+
+                case EN_JSO_HINT_VARIABLE_1:
+                    textId = 0x139D;
+                    if (CHECK_WEEKEVENTREG(WEEKEVENTREG_IKANA_SPRING_RESTORED)) {
+                        textId = 0x13A1;
+                    }
+                    break;
+
+                case EN_JSO_HINT_VARIABLE_2:
+                    textId = 0x139E;
+                    if (CHECK_WEEKEVENTREG(WEEKEVENTREG_IKANA_SPRING_RESTORED)) {
+                        textId = 0x13A2;
+                    }
+                    break;
+
+                case EN_JSO_HINT_VARIABLE_3:
+                    textId = 0x139F;
+                    if (CHECK_WEEKEVENTREG(WEEKEVENTREG_IKANA_SPRING_RESTORED)) {
+                        textId = 0x13A3;
+                    }
+                    break;
+
+                case EN_JSO_HINT_VARIABLE_4:
+                    textId = 0x13A0;
+                    if (CHECK_WEEKEVENTREG(WEEKEVENTREG_IKANA_SPRING_RESTORED)) {
+                        textId = 0x13A4;
+                    }
+                    break;
+
+                case EN_JSO_HINT_DANCING_REDEADS:
+                    textId = 0x13A5;
+                    break;
+
+                case EN_JSO_HINT_DESTRUCTIBLE_CEILING_IN_CASTLE:
+                    textId = 0x13A6;
+                    break;
+
+                case EN_JSO_HINT_SECOND_ENTRANCE_TO_CASTLE:
+                    textId = 0x13A7;
+                    break;
+
+                case EN_JSO_HINT_KING_WEAK_TO_MIRROR_SHIELD:
+                    textId = 0x13A8;
+                    break;
+
+                default:
+                    break;
+            }
+
+            if (CHECK_QUEST_ITEM(QUEST_SONG_ELEGY)) {
+                textId = 0x139C;
+            }
+
+            switch (textId) {
+                case 0x139A:
+                    gCommonData.save.unk_12CF |= 0x08;
+                    break;
+
+                case 0x139B:
+                    gCommonData.save.unk_12CF |= 0x10;
+                    break;
+
+                case 0x139D:
+                case 0x13A1:
+                    gCommonData.save.unk_12CF |= 0x20;
+                    break;
+
+                case 0x139E:
+                case 0x13A2:
+                    gCommonData.save.unk_12CF |= 0x40;
+                    break;
+
+                case 0x139F:
+                case 0x13A3:
+                    gCommonData.save.unk_12CF |= 0x80;
+                    break;
+
+                case 0x13A0:
+                case 0x13A4:
+                    gCommonData.save.unk_12D0 |= 0x01;
+                    break;
+
+                case 0x13A5:
+                    gCommonData.save.unk_12D0 |= 0x20;
+                    break;
+
+                case 0x13A6:
+                    gCommonData.save.unk_12D0 |= 0x40;
+                    break;
+
+                case 0x13A7:
+                    gCommonData.save.unk_12D0 |= 0x80;
+                    break;
+
+                case 0x13A8:
+                    gCommonData.save.unk_12D1 |= 0x01;
+                    break;
+
+                default:
+                    break;
+            }
+
+            Message_ContinueTextbox(play, textId);
+            self->textIndex++;
+        } else if (self->textIndex == 3) {
+            Message_ContinueTextbox(play, sTextIds[self->textIndex]);
+            self->actionFunc = EnJso_BurstIntoFlames;
+        }
+    }
+}
 #ifdef NON_MATCHING
 // MM3D's: the sword quads and blure points come from a copy of the limb's matrix (FUN_001fe8a0, FUN_0020bba4 and
 // FUN_00224540) where mm uses the matrix stack, the body parts are the matrix's translation, and MM3D's limb indices

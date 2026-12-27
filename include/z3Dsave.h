@@ -107,7 +107,9 @@ typedef struct SaveData {
     /* 0x12CB */ uint8_t unk_12CB; // MM3D's flags; FUN_0046bedc sets 0x20
     /* 0x12CC */ char unk_12CC[0x1];
     /* 0x12CD */ uint8_t unk_12CD; // MM3D's flags; func_80B5CD40 (EnOt) sets 0x02 after the seahorse's first talk
-    /* 0x12CE */ char unk_12CE[0x3];
+    /* 0x12CE */ char unk_12CE[0x1];
+    /* 0x12CF */ u8 unk_12CF; // EnJso_TellHint sets a bit of this, unk_12D0 or unk_12D1 for each hint but the last
+    /* 0x12D0 */ u8 unk_12D0;
     /* 0x12D1 */ u8 unk_12D1; // bit 2: EnTrt_ShopkeeperGone's text id 0x84A, and EnTrt_Hello's text id 0x835
     /* 0x12D2 */ u8 unk_12D2; // bit 5: FUN_0052b980 has played its first cutscene
     /* 0x12D3 */ char unk_12D3[0x15];
@@ -153,6 +155,7 @@ typedef struct SaveData {
 #define QUEST_SONG_FIRST 6
 #define QUEST_SONG_COUNT 12
 #define QUEST_SONG_LULLABY 7
+#define QUEST_SONG_ELEGY 9
 #define QUEST_SONG_SOARING 15
 #define QUEST_SONG_LULLABY_INTRO 24
 #define QUEST_PICTOGRAPH 25
