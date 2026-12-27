@@ -837,6 +837,7 @@ s32 Player_UpdateOverrideInput(struct PlayState* play, struct PlayerOverrideInpu
                                f32 distXZRange); // 0x449F4C
 s32 Player_InitOverrideInput(struct PlayState* play, struct PlayerOverrideInputEntry* entry, u32 numPoints,
                              Vec3s* targetPosList);                            // 0x418B00
+s32 Camera_AddQuake(Camera* camera, s32 arg1, s32 y, s32 countdown);           // 0x61C164
 void Camera_SetTargetActor(Camera* camera, struct Actor* actor);               // 0x61BA68
 s16 Camera_GetInputDirYaw(Camera* camera);                                     // 0x233164
 void func_800E0348(Camera* camera);                                            // 0x1E4FDC

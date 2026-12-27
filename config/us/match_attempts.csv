@@ -13660,3 +13660,23 @@ run,address,name,outcome,words_off,reason
 51,00321d34,FUN_00321d34,near_miss,9,"mm's EnGg2_Init; 6 forms. The object slot and the stride are in other registers (0x321D84), and the stack arguments are built in another order (0x321DD4)"
 51,00326868,FUN_00326868,near_miss,60,"mm's EnOsn_Init with EnOsn_InitCutscene and EnOsn_ChooseAction inlined; 4 forms. The game makes a new zero for each store to unk_89 (0x326894, 0x3269BC, 0x326AD4), and armcc keeps one in r6"
 51,00324ae4,FUN_00324ae4,near_miss,46,mm's EnMkk_Init; 5 forms. The game keeps play in r5 and makes the zero there only after the skeleton's call (0x324CA4)
+51,003bc1ac,EnIk_VerticalAttack,match,0,mm's EnIk_VerticalAttack with EnIk_SetupTakeOutAxe inlined and MM3D's frames; no Rumble_Request. The file's header lists the rest
+51,00446c80,FUN_00446c80,near_miss,38,"mm's EnMnk_MonkeyTiedUp_Wait (En_Mnk), not an En_Rz function; 5 forms. The load order of 14.8 and curFrame (0x446CDC), and the Deku branch, which the game puts after the curSpawn block (0x446F44). A form with ABS_ALT is 33 off, but the game compares the yaw with both ends of the range (0x446E9C)"
+51,004a50d0,FUN_004a50d0,near_miss,53,"mm's EnStopheishi_Init; 4 forms. play and a zero are in each other's registers, and the setup's animation calls are laid out in another way, 6 words longer"
+51,00321478,FUN_00321478,near_miss,90,"mm's EnGe2_Init; 3 forms. The game keeps a second copy of the actor's address in r5 for the path's setup, and makes the zero for unk_89 again"
+51,003a8390,FUN_003a8390,near_miss,47,mm's EnSth_UpdateWaitForObject; 4 forms. The game tests three bits of week event byte 34 one after the other (0x3A8488) where armcc joins them into one test. A form that reads fields through both thisx and self is 29 off; mm does not mix them
+51,004e5b30,ObjKendoKanban_SetupTumble,near_miss,97,"mm's ObjKendoKanban_SetupTumble; 3 forms. The game copies velocity and sPointTL through VFP registers (0x4E5BD0, 0x4E5B74), armcc with ldm and stm"
+51,00487f90,ObjKendoKanban_Tumble,near_miss,93,"mm's ObjKendoKanban_Tumble with ObjKendoKanban_HandlePhysics inlined; 3 forms. The game keeps rootCornerPos's x and z in s17 and s18 (0x487FF0, 0x488038), armcc in r6 and r7"
+51,00467258,FUN_00467258,near_miss,35,"mm's ObjSnowball_Init; 3 forms. Registers, and the order of unk_020's load and unk_2D6's store (0x46731C to 0x467338)"
+51,00367e88,FUN_00367e88,near_miss,41,"mm's func_808A7478, En_St's draw; 4 forms. armcc joins the stores of the two points' x and y, and the game stores each one (0x3680D4 to 0x3680FC)"
+51,003685b0,FUN_003685b0,near_miss,59,"EnSw_Draw by the actor's profile (0x68424C), not func_808A7478; 5 forms. The actor and the loop's index are in each other's registers, and the rotation's rows are stored in another way (0x3685F8 to 0x368660)"
+51,003f9cb4,FUN_003f9cb4,near_miss,48,"mm's EnFirefly_Init; 3 forms. The game loads params as signed and keeps it for the mask, and keeps the address of self + 0x400 in r5 across the switch"
+51,00272010,EnFamos_Attack,near_miss,10,"mm's EnFamos_Attack; 4 forms. The game has play in r10 and the constant 30 in r11, armcc the other way round. Writing one product the other way round from mm is 9 off, with no other reason for it"
+51,00482fd8,FUN_00482fd8,near_miss,41,mm's EnTalkGibud_Init; 3 forms. One word short: the game makes the zero for unk_89 again after the loop (0x483190). play and the first zero are in each other's registers
+51,002e93ec,FUN_002e93ec,near_miss,61,"mm's EnYb_Init; 3 forms. The game keeps a second copy of the actor's address in r5 and the animation in r11, and its frame is 20 bytes where armcc's is 24"
+51,002e8cbc,FUN_002e8cbc,near_miss,10,"mm's EnVm_Init; 3 forms. 6 words of code and 4 data addresses that were not checked: the animation argument is set at another place (0x2E8D3C, 0x2E8E44)"
+51,005703dc,FUN_005703dc,near_miss,45,"mm's EnWizBrock_UpdateStatus; 3 forms. play is moved before the archive's lookup (0x570408), and two pairs of registers are swapped"
+51,003ab42c,FUN_003ab42c,near_miss,2,"mm's EnTsn_Update by the actor's profile (0x686B28), not EnZot_Update; 6 forms. Only the order in which the two arguments are saved differs (0x3AB430)"
+51,004a8618,FUN_004a8618,near_miss,44,mm's ObjFireshield_Init; 3 forms. The two flags of the inlined func_80A4CD34 are in each other's registers (0x4A8838 to 0x4A8894)
+51,003b0a88,FUN_003b0a88,near_miss,21,mm's MirRay2_Init; 5 forms. The game copies the actor's address again for the inlined func_80AF3FE0 (0x3B0B28)
+51,002ab090,FUN_002ab090,near_miss,144,"mm's EnMThunder_SwordBeam_Attack; 3 forms. Same length: the game loads -80.0 at the start (0x2AB0B0) and keeps play in r5, armcc in r6, which moves most lines"
