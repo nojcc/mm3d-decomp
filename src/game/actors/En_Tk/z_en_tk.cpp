@@ -5,7 +5,8 @@
  * it. MM3D's: when the room changes, room 1 looks for ACTOR_EN_BSB among the bosses, with the loop mm's
  * z_en_encount4.c uses for that (lines 70 to 79), and any other room forgets it (0x4634C8 to 0x46354C); while it is
  * there as a boss, Dampe can't be targeted, isn't drawn and does nothing (0x463524 to 0x463548, 0x4635B8). FUN_004ab850
- * reads the frame (0x463580) and FUN_001f7488 is a Rand_S16Offset at 3/2 (0x4636A4). */
+ * reads the frame (0x463580) and FUN_001f7488 is a Rand_S16Offset at 3/2 (0x4636A4). FUN_004cfab0, FUN_004cfac0 and
+ * FUN_002130a4 stand where mm has SkelAnime_Update, Animation_OnFrame and CollisionCheck_SetOC. */
 #include "game/actors/En_Tk/z_en_tk.h"
 
 extern "C" {

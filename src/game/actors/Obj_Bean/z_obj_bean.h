@@ -33,10 +33,11 @@ typedef struct ObjBean {
     /* 0x294 */ s16 unk_1D8;
     /* 0x296 */ s16 unk_1DA;
     /* 0x298 */ s16 unk_1DC;
-    /* 0x29A */ s16 unk_29A; // MM3D's (func_80938834 sets 30)
-    /* 0x29C */ char unk_29C[0x2];
-    /* 0x29E */ u8 unk_29E; // MM3D's (func_80938834 sets 1)
-    /* 0x29F */ char unk_29F[0x4];
+    /* 0x29A */ s16 unk_29A;  // MM3D's (func_80938834 sets 30)
+    /* 0x29C */ s16 unk_29C;  // MM3D's (func_809388A8 compares it with unk_1DC)
+    /* 0x29E */ bool unk_29E; // MM3D's: only ever set to 1 or 0 and tested (func_80938834, func_809388A8)
+    /* 0x29F */ char unk_29F[0x3];
+    /* 0x2A2 */ s8 unk_1DE;
     /* 0x2A3 */ s8 unk_1DF;
     /* 0x2A4 */ s8 unk_1E0;
     /* 0x2A5 */ char unk_2A5[0x1];

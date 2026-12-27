@@ -14,6 +14,10 @@
  * CopyF32.
  * func_80938834 inlines func_80938874 (static), which in MM3D also sets
  * unk_29A to 30 and unk_29E to 1.
+ * func_809388A8: func_809372D0 and func_8093892C are static: MM3D inlines them. In func_809372D0 MM3D sets unk_29E
+ * after the speed step (0x2AE25C), clears it at the waypoint unk_29C while unk_29A counts down (0x2AE2CC to 0x2AE2F8),
+ * and goes on to the next waypoint only while it is set (0x2AE2FC). The factors are 0.543f and 0.623f (mm's 0.4f and
+ * 0.5f; 0x2AE234, 0x2AE330). DynaPolyActor_IsPlayerOnTop is FUN_004ec7dc, and the sound also needs unk_29E (0x2AE3AC).
  */
 #include "game/actors/Obj_Bean/z_obj_bean.h"
 
@@ -185,12 +189,80 @@ static void func_80938874(ObjBean* self) {
     self->dyna.actor.flags |= ACTOR_FLAG_UPDATE_CULLING_DISABLED;
     self->dyna.actor.speed = 0.0f;
     self->unk_29A = 30;
-    self->unk_29E = 1;
+    self->unk_29E = true;
 }
 
 void func_80938834(ObjBean* self, PlayState* play) {
     if (FUN_004ec7dc(&self->dyna)) {
         func_80938874(self);
+    }
+    func_80936F24(self);
+}
+
+static Vec2f D_80938FF8[4] = {
+    { 3.0f, 0.3f },
+    { 10.0f, 0.5f },
+    { 30.0f, 0.5f },
+    { 3.0f, 0.3f },
+};
+
+static void func_809372D0(ObjBean* self) {
+    Actor* actor = &self->dyna.actor;
+    Vec3f sp38;
+    f32 sp34;
+    f32 temp_f2;
+    f32 temp_f12;
+
+    Math_Vec3s_ToVec3f(&sp38, &self->pathPoints[self->unk_1DC]);
+    Math_Vec3f_Diff(&sp38, &self->unk_1BC, &actor->velocity);
+
+    sp34 = Math3D_Vec3fMagnitude(&actor->velocity);
+    temp_f2 = D_80938FF8[self->unk_1DE].x;
+    temp_f12 = D_80938FF8[self->unk_1DE].z;
+    if (sp34 < (actor->speed * 8.0f)) {
+        temp_f2 = ((temp_f2 - 2.0f) * 0.1f) + 2.0f;
+        temp_f12 *= 0.543f;
+    }
+
+    Math_StepToF(&actor->speed, temp_f2, temp_f12);
+    self->unk_29E = true;
+
+    if ((actor->speed + 0.05f) < sp34) {
+        Math_Vec3f_Scale(&actor->velocity, actor->speed / sp34);
+        self->unk_1BC.x += actor->velocity.x;
+        self->unk_1BC.y += actor->velocity.y;
+        self->unk_1BC.z += actor->velocity.z;
+    } else {
+        Math_Vec3f_Copy(&self->unk_1BC, &sp38);
+        if ((self->unk_1DC == self->unk_29C) && (DECR(self->unk_29A) != 0)) {
+            self->unk_29E = false;
+        }
+        if (self->unk_29E) {
+            self->unk_1DA = self->unk_1DC;
+            if (self->unk_1DA >= self->unk_1D8) {
+                self->unk_1DC = 0;
+            } else {
+                self->unk_1DC++;
+            }
+        }
+        actor->speed *= 0.623f;
+    }
+}
+
+static void func_8093892C(ObjBean* self) {
+    self->dyna.actor.flags |= ACTOR_FLAG_UPDATE_CULLING_DISABLED;
+    self->dyna.actor.draw = func_80938E00;
+    self->actionFunc = func_80938958;
+}
+
+void func_809388A8(ObjBean* self, PlayState* play) {
+    func_809372D0(self);
+    if (self->unk_1DA == self->unk_1D8) {
+        func_80937268(self, play);
+        func_809372A8(self);
+        func_8093892C(self);
+    } else if (FUN_004ec7dc(&self->dyna) && self->unk_29E) {
+        Actor_PlaySfx_Flagged(&self->dyna.actor, NA_SE_PL_PLANT_MOVE);
     }
     func_80936F24(self);
 }

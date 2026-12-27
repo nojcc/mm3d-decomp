@@ -35,7 +35,7 @@
  * actionVar1 is 1, uses one Player pointer (mm reads GET_PLAYER twice), clears ACTORCTX_FLAG_2, calls
  * FUN_00231fc8(player, 16) and FUN_0020b9ec(play->unk_CCC4, 0), and sets freezeTimer to 5 (mm's 3).
  * EnJso_TellHint sets freezeTimer to 5 (0x4903A4; mm's 3) and starts the text again while the Telop layout shows
- * the time (FUN_001c4b6c, 0x4903B0), where mm tests currentTextId for the day messages. It starts the 13th animation
+ * the time (FUN_001c4b6c, 0x4903B8), where mm tests currentTextId for the day messages. It starts the 13th animation
  * when the fall ends, and before that sets unk_B3F6 on the 8th frame (0x4903F4 to 0x490460). A second switch, on the
  * text, sets one save flag for each hint but the Elegy's (0x4905B4 to 0x4906AC).
  */

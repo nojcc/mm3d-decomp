@@ -13,8 +13,8 @@
  *   symbols/removed.csv)
  * - when animation 10 reaches its end frame, animation 6 starts (0x53BB8C to 0x53BBD0)
  * - params is compared with 3, mm's 5 (0x53BBF8, 0x53BD60); the attack timer with 150, mm's 100 (0x53BCF0)
- * - each animation change also sets unk_89, and FUN_0046bf8c starts the spin at speed 1.5 where mm calls
- *   Animation_MorphToLoop (0x53BC94, 0x53BD18, 0x53BD74, 0x53BE88)
+ * - each animation change also sets unk_89 (0x53BBC4, 0x53BCB0, 0x53BD24, 0x53BD78, 0x53BE9C)
+ * - FUN_0046bf8c starts the spin at speed 1.5 where mm calls Animation_MorphToLoop (0x53BCB4, 0x53BEAC)
  * - blocking sets the timers to 46 and 45, mm's 31 and 30 (0x53BCB8); the spin straight out of it, to 15 and 14, mm's
  *   10 and 9 (0x53BECC)
  * - the swing stores the speed before the two timers, mm after them (0x53BD34 to 0x53BD40)
