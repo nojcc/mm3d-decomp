@@ -170,7 +170,8 @@ typedef struct Actor {
     /* 0x11C */ s16 freezeTimer;
     /* 0x11E */ uint16_t colorFilterTimer;  // the N64 game's +0x10E
     /* 0x120 */ uint32_t colorFilterParams; // the N64 game's +0x110 (u16); its 0xC000 is 0xC00000 here
-    /* 0x124 */ char unk_124[0x2];
+    /* 0x124 */ char unk_124[0x1];
+    /* 0x125 */ u8 isDrawn;           // mm's; func_800BA798 deletes the actor at once when it is 0
     /* 0x126 */ uint8_t dropFlag;     // DROPFLAG_*: what Item_DropCollectibleRandom drops; the N64 game's +0x11E
     /* 0x127 */ uint8_t hintId;       // TATL_HINT_ID_*; the N64 game's +0x11F
     /* 0x128 */ struct Actor* parent; // set if spawned as a child

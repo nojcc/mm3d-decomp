@@ -204,10 +204,12 @@ class OcarinaMgr {
     void FUN_005a0814(s32 arg0, s32 arg1);                       // 0x5A0814
 
     /* 0x00 */ OcarinaMgrUnk00 unk_00;
-    /* 0x04 */ char unk_04[0xC];
+    /* 0x04 */ char unk_04[0x8];
+    /* 0x0C */ u32 unk_0C; // SetInstrument clears it
     /* 0x10 */ u32 unk_10;
     /* 0x14 */ u32 unk_14;
-    /* 0x18 */ char unk_18[0x4];
+    /* 0x18 */ s8 unk_18; // mm's sOcarinaInstrumentId
+    /* 0x19 */ char unk_19[0x3];
     /* 0x1C */ u32 ocarinaFlags;
     /* 0x20 */ char unk_20[0x3];
     /* 0x23 */ u8 unk_23;

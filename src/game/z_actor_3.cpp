@@ -5,6 +5,9 @@
  * already matched there. Actor_OfferOcarinaInteraction is inlined, with the height range 20.0f.
  * Actor_OfferGetItem checks the explosive with < 0 (mm writes <= PLAYER_EXPLOSIVE_NONE), treats GI_RUPEE_PURPLE
  * like the other ids that skip the held-actor test, and passes 0 as CutsceneManager_Queue's second argument.
+ * FUN_00494dc4 has no N64 counterpart: it is Actor_OfferGetItem from a position the caller passes, so the distance, the
+ * height and the yaw are worked out from it (0x494DF4, 0x494E0C, 0x494E10), and GI_RUPEE_PURPLE is not among the ids
+ * (0x494E5C).
  * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6). */
 #include "global.h"
 
@@ -79,6 +82,43 @@ s32 Actor_OfferGetItem(Actor* actor, PlayState* play, s32 getItemId, f32 xzRange
                  ((getItemId > GI_NONE) && (getItemId < GI_MAX))) ||
                 !(player->stateFlags1 & (PLAYER_STATE1_CARRYING_ACTOR | PLAYER_STATE1_20000000))) {
                 s16 yawDiff = actor->yawTowardsPlayer - player->actor.shape.rot.y;
+                s32 absYawDiff = ABS_ALT(yawDiff);
+
+                if ((getItemId != GI_NONE) || (player->getItemDirection < absYawDiff)) {
+                    player->getItemId = getItemId;
+                    player->interactRangeActor = actor;
+                    player->getItemDirection = absYawDiff;
+
+                    if ((getItemId > GI_NONE) && (getItemId < GI_MAX)) {
+                        CutsceneManager_Queue(play->playerCsIds[PLAYER_CS_ID_ITEM_GET], 0);
+                    }
+
+                    return true;
+                }
+            }
+        }
+    }
+
+    return false;
+}
+
+s32 FUN_00494dc4(Actor* actor, PlayState* play, s32 getItemId, Vec3f* pos, f32 xzRange, f32 yRange) {
+    Player* player = GET_PLAYER(play);
+    f32 xzDist = Math_Vec3f_DistXZ(pos, &player->actor.world.pos);
+    f32 yDist = player->actor.world.pos.y - pos->y;
+    s16 yaw = Math_Vec3f_Yaw(pos, &player->actor.world.pos);
+
+    if (!(player->stateFlags1 &
+          (PLAYER_STATE1_DEAD | PLAYER_STATE1_CHARGING_SPIN_ATTACK | PLAYER_STATE1_2000 | PLAYER_STATE1_4000 |
+           PLAYER_STATE1_40000 | PLAYER_STATE1_80000 | PLAYER_STATE1_100000 | PLAYER_STATE1_200000)) &&
+        (Player_GetExplosiveHeld(player) < 0)) {
+        if ((xzDist <= xzRange) && (fabsf(yDist) <= fabsf(yRange))) {
+            if ((getItemId == GI_MASK_CIRCUS_LEADER) || (getItemId == GI_PENDANT_OF_MEMORIES) ||
+                (getItemId == GI_DEED_LAND) ||
+                (((player->heldActor != NULL) || (actor == player->talkActor)) &&
+                 ((getItemId > GI_NONE) && (getItemId < GI_MAX))) ||
+                !(player->stateFlags1 & (PLAYER_STATE1_CARRYING_ACTOR | PLAYER_STATE1_20000000))) {
+                s16 yawDiff = yaw - player->actor.shape.rot.y;
                 s32 absYawDiff = ABS_ALT(yawDiff);
 
                 if ((getItemId != GI_NONE) || (player->getItemDirection < absYawDiff)) {

@@ -2196,6 +2196,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0023db30,FUN_0023db30,,,
 0023e314,func_800B72F8,,,
 0023e748,func_800A640C,,,
+0023e924,func_800BA798,,,
 0023ea10,Math3D_GetSphVsTriIntersectPoint,,,
 0023efd8,FUN_0023efd8,,,
 0023fe44,FUN_0023fe44,,,
@@ -2396,6 +2397,8 @@ vaddr,name,mangled,candidate,candidate_evidence
 0025ff80,func_8091EFE8,,,
 002602c0,FUN_002602c0,,,
 002602c4,func_80BF1C44,,,
+002603e8,func_8094F7D0,,,
+00260510,func_80AF8ED4,,,
 00260638,func_80937CA0,,,
 00260a28,Math_Vec3s_Copy,,,
 00260a44,SubS_TimePathing_FillKnots,,,
@@ -4796,6 +4799,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 003f3338,FUN_003f3338,,,
 003f3708,FUN_003f3708,,EffectSsStone1_Spawn,"spawns EFFECT_SS_STONE1, as only EffectSsStone1_Spawn does in mm; MM3D's has one more argument"
 003f38d0,EffectSsEnIce_Init,,,
+003f3f30,ElfMsg4_Update,,,
 003f4064,ElfMsg5_Update,,,
 003f43dc,func_80BEEDC0,,,
 003f4428,func_80BEFAF0,
@@ -5813,6 +5817,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00494840,func_80A3C6CC,
 0049491c,func_80A3CB94,,,
 00494d2c,Flags_SetSwitch,,,
+00494dc4,FUN_00494dc4,,,
 00494f20,Actor_OfferGetItemNearby,,,
 00494f34,Actor_MoveWithoutGravity,,,
 00494fec,FUN_00494fec,,Actor_HeightDiff,"byte match with this counterpart; ambiguous: 2 zeldaret functions and 2 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
@@ -6842,6 +6847,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0051a74c,FUN_0051a74c,,DmAl_HandleCutscene,"the action the actor's init (0x2D9278, the init slot of its profile at 0x668CA4) sets; ambiguous: the game has 2 functions with its code shape, and no placed caller, table or literal pool names it"
 0051a874,FUN_0051a874,,,
 0051a878,DmAn_WaitForObject,,,
+0051accc,EnAn_Talk,,,
 0051af98,EnFz_Disappear,,,
 0051b00c,EnFz_Melt,,,
 0051b0b0,EnFz_Appear,,,

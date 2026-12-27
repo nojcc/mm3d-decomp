@@ -30,7 +30,9 @@
  * Actor_ChangeCategory, Actor_PlaySfx_FlaggedCentered2, Actor_PlaySfx_Flagged, Actor_PlaySeq_FlaggedKamaroDance,
  * FUN_004b1588 (mm's Actor_PlaySeq_FlaggedMusicBoxHouse), Actor_HasParent and Actor_HasNoParent; Actor_PlaySfx plays
  * the sound at the actor's world.pos, where mm uses its projectedPos. Enemy_StartFinishingBlow is unchanged, and so is
- * Actor_SetPlayerImpact (its type parameter is an s32, mm's PlayerImpactType). */
+ * Actor_SetPlayerImpact (its type parameter is an s32, mm's PlayerImpactType). func_800BA798 clears two of the save's
+ * bits at its end (0x23EA00), where mm clears msgCtx.unk_12030; Actor_Delete, Actor_Destroy and
+ * CollisionCheck_ClearContext are FUN_00172414, FUN_00191238 and FUN_001743cc, by their places in it. */
 #include "global.h"
 #include "game/actors/En_Box/z_en_box.h"
 
@@ -405,6 +407,35 @@ void Actor_KillAllWithMissingObject(PlayState* play, ActorContext* actorCtx) {
             actor = actor->next;
         }
     }
+}
+
+void func_800BA798(PlayState* play, ActorContext* actorCtx) {
+    Actor* actor;
+    s32 category;
+
+    for (category = 0; category < ACTORCAT_COUNT; category++) {
+        actor = actorCtx->actorLists[category].head;
+
+        while (actor != NULL) {
+            if ((actor->room >= 0) && (actor->room != play->roomNum) && (actor->room != play->prevRoomNum)) {
+                if (!actor->isDrawn) {
+                    actor = FUN_00172414(actorCtx, actor, play);
+                } else {
+                    Actor_Kill(actor);
+                    FUN_00191238(actor, play);
+                    actor = actor->next;
+                }
+            } else {
+                actor = actor->next;
+            }
+        }
+    }
+
+    FUN_001743cc(play, &play->colChkCtx);
+    actorCtx->sceneFlags.clearedRoomTemp = 0;
+    actorCtx->sceneFlags.switches[3] = 0;
+    actorCtx->sceneFlags.collectible[3] = 0;
+    gCommonData.save.unk_12D1 &= 0xCF;
 }
 
 s32 Actor_OtherIsTargeted(PlayState* play, Actor* actor) {
