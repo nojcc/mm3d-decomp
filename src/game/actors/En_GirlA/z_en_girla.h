@@ -69,6 +69,8 @@ struct EnGirlA;
 typedef void (*EnGirlARestockFunc)(PlayState*, struct EnGirlA*);
 typedef void (*EnGirlABoughtFunc)(PlayState*, struct EnGirlA*);
 typedef void (*EnGirlAActionFunc)(struct EnGirlA*, PlayState*);
+typedef s32 (*EnGirlACanBuyFunc)(PlayState*, struct EnGirlA*);
+typedef void (*EnGirlAShopActionFunc)(PlayState*, struct EnGirlA*);
 
 typedef struct EnGirlA {
     /* 0x000 */ Actor actor;
@@ -88,7 +90,11 @@ typedef struct EnGirlA {
     /* 0x25C */ s16 isSelected;
     /* 0x25E */ char unk_25E[0x2];
     /* 0x260 */ s16 rotY;
-    /* 0x262 */ char unk_262[0x10];
+    /* 0x262 */ char unk_262[0x2];
+    /* 0x264 */ EnGirlACanBuyFunc canBuyFunc;
+    /* 0x268 */ EnGirlAShopActionFunc buyFunc;
+    /* 0x26C */ EnGirlAShopActionFunc buyFanfareFunc;
+    /* 0x270 */ char unk_270[0x2];
     /* 0x272 */ s16 itemParams;
 } EnGirlA;
 

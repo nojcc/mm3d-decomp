@@ -10,6 +10,8 @@
 extern "C" {
 #endif
 
+#define NA_SE_EV_PIRATE_WALK 0x10003C7 // the N64 game's 0x2971 + 0xFFDA56, as NA_SE_EV_KYOJIN_GROAN's
+
 typedef struct EnSob1XZRange {
     /* 0x0 */ f32 xMin;
     /* 0x4 */ f32 xMax;
@@ -24,10 +26,12 @@ typedef void (*EnSob1BlinkFunc)(struct EnSob1*);
 
 typedef struct EnSob1 {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x8C];
+    /* 0x1F8 */ SkelAnime skelAnime;
     /* 0x284 */ EnSob1ActionFunc actionFunc;
     /* 0x288 */ EnSob1ActionFunc prevActionFunc; // the browsing function to go back to
-    /* 0x28C */ char unk_28C[0x64];
+    /* 0x28C */ char unk_28C[0x5C];
+    /* 0x2E8 */ Path* path;
+    /* 0x2EC */ s32 waypoint;
     /* 0x2F0 */ s16 delayTimer;
     /* 0x2F2 */ char unk_2F2[0x6];
     /* 0x2F8 */ s16 headRotTarget;
@@ -76,6 +80,7 @@ typedef enum EnSob1ShopType {
 } EnSob1ShopType;
 
 void EnSob1_Walk(EnSob1* self, PlayState* play);               // 0x2EAD1C
+void FUN_0036fc14(EnSob1* self, PlayState* play);              // 0x36FC14, where mm sets EnSob1_EndWalk
 void EnSob1_StartShopping(PlayState* play, EnSob1* self);      // 0x40E484
 void EnSob1_ContinueShopping(EnSob1* self, PlayState* play);   // 0x4AB6CC
 void EnSob1_BuyItemWithFanfare(EnSob1* self, PlayState* play); // 0x3B4D98

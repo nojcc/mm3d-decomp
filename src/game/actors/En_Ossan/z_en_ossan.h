@@ -60,16 +60,20 @@ typedef struct EnOssan {
     /* 0xD00 */ u16 flags;
 } EnOssan;
 
-void EnOssan_Blink(EnOssan* self);                             // 0x246A54
-void EnOssan_WaitForBlink(EnOssan* self);                      // 0x269B14
-void EnOssan_InitShop(EnOssan* self, PlayState* play);         // 0x246720
-void EnOssan_ContinueShopping(EnOssan* self, PlayState* play); // 0x468540
-void EnOssan_UpdateCursorPos(PlayState* play, EnOssan* self);  // 0x43A360
-void EnOssan_BrowseLeftShelf(EnOssan* self, PlayState* play);  // 0x3DC338
-void EnOssan_BrowseRightShelf(EnOssan* self, PlayState* play); // 0x40C20C
-void FUN_002eb468(EnOssan* self, PlayState* play);             // 0x2EB468
-void FUN_0032eb84(EnOssan* self, PlayState* play);             // 0x32EB84
-void EnOssan_StartShopping(PlayState* play, EnOssan* self);    // 0x3B6BA0
+void EnOssan_Blink(EnOssan* self);                               // 0x246A54
+void EnOssan_WaitForBlink(EnOssan* self);                        // 0x269B14
+void EnOssan_InitShop(EnOssan* self, PlayState* play);           // 0x246720
+void EnOssan_ContinueShopping(EnOssan* self, PlayState* play);   // 0x468540
+void EnOssan_UpdateCursorPos(PlayState* play, EnOssan* self);    // 0x43A360
+void EnOssan_BrowseLeftShelf(EnOssan* self, PlayState* play);    // 0x3DC338
+void EnOssan_BrowseRightShelf(EnOssan* self, PlayState* play);   // 0x40C20C
+void FUN_002eb468(EnOssan* self, PlayState* play);               // 0x2EB468
+void FUN_0032eb84(EnOssan* self, PlayState* play);               // 0x32EB84
+void EnOssan_StartShopping(PlayState* play, EnOssan* self);      // 0x3B6BA0
+void FUN_002eb0c4(EnOssan* self, PlayState* play);               // 0x2EB0C4, mm's EnOssan_SelectItem
+void EnOssan_BuyItemWithFanfare(EnOssan* self, PlayState* play); // 0x32EB28
+void FUN_002eb540(EnOssan* self, PlayState* play);               // 0x2EB540, where mm sets EnOssan_CanBuy
+void FUN_0036fed4(EnOssan* self, PlayState* play);               // 0x36FED4, where mm sets EnOssan_CannotBuy
 
 void EnOssan_EndInteraction(PlayState* play, EnOssan* self);                   // 0x36FFEC
 void EnOssan_BeginInteraction(EnOssan* self, PlayState* play);                 // 0x43A40C
