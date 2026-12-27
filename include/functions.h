@@ -97,7 +97,8 @@ s32 Math3D_TriChkPointParaYImpl(Vec3f* v0, Vec3f* v1, Vec3f* v2, f32 z, f32 x, f
 s32 Math3D_TriChkPointParaZImpl(Vec3f* v0, Vec3f* v1, Vec3f* v2, f32 x, f32 y, f32 detMax, f32 chkDist,
                                 f32 nz); // 0x21810C
 s32 Math3D_TriChkPointParaXImpl(Vec3f* v0, Vec3f* v1, Vec3f* v2, f32 y, f32 z, f32 detMax, f32 chkDist,
-                                f32 nx); // 0x217E80
+                                f32 nx);                                // 0x217E80
+s32 FUN_001c00c0(f32 z0, f32 x0, Vec3f* p1, Vec3f* p2, f32* lineLenSq); // 0x1C00C0
 s32 Math3D_TriLineIntersect(Vec3f* v0, Vec3f* v1, Vec3f* v2, f32 nx, f32 ny, f32 nz, f32 originDist, Vec3f* linePointA,
                             Vec3f* linePointB, Vec3f* intersect, s32 fromFront);
 s32 Math3D_LineSegVsPlane(f32 nx, f32 ny, f32 nz, f32 originDist, Vec3f* linePointA, Vec3f* linePointB,
@@ -1180,7 +1181,6 @@ void FUN_00486fdc(Vec3f* pos, s32 arg1);
 void FUN_00311bc8(void);
 void FUN_00540f5c(void);
 void FUN_004c4840(void);
-void FUN_003bd6c4(void);
 void FUN_001f17d0(struct Actor* thisx, struct PlayState* play);
 void FUN_004951a0(struct Actor* thisx, struct PlayState* play);
 void FUN_00502bc8(struct PlayState* play);

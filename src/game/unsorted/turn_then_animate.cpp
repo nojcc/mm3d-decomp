@@ -1,7 +1,7 @@
 /* armcc 5.04 b82 matched TU. */
-/* FUN_00490f24 (0x490F24): turns to its target angle, and once there starts its animation 3 and its action 0x3BD6C4.
- * Written from the game's code. */
-#include "global.h"
+/* FUN_00490f24 (0x490F24): turns to its target angle, and once there starts its animation 3 and its action
+ * func_80AEE4D0 (En_Tk). Written from the game's code. */
+#include "game/actors/En_Tk/z_en_tk.h"
 
 typedef struct Unk490F24 {
     /* 0x000 */ Actor actor;
@@ -23,7 +23,7 @@ void FUN_00490f24(Unk490F24* self) {
     if (self->actor.shape.rot.y == self->targetYaw) {
         self->unk_CE8 = 2;
         SubS_ChangeAnimationBySpeedInfo(&self->skelAnime, D_00686024, 3, &self->unk_CB0);
-        self->actionFunc = (void*)FUN_003bd6c4;
+        self->actionFunc = (void*)func_80AEE4D0;
     }
 }
 }

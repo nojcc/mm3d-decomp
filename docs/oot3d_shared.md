@@ -143,7 +143,8 @@ With MM3D's `IS_ZERO` threshold these also compile unchanged: `Math3D_Cos` (`0x2
 `Math3D_CosOut` (`0x26978C`), `Math3D_LineSegMakePerpLineSeg` (`0x23B670`), `Math3D_DistPlaneToPos`
 (`0x1ECC64`), `Math3D_PointDistSqToLine2DImpl` (`0x51689C`), `Math3D_PointDistSqToLine2D`
 (`0x5143D4`), `FUN_001d9028` (candidate `Math3D_PointDistSqToLineXY`) (`0x1D9028`), `FUN_001d90bc` (candidate `Math3D_PointDistSqToLineYZ`) (`0x1D90BC`)
-and `FUN_001c00c0` (candidate `Math3D_PointDistSqToLineZX`) (`0x1C00C0`).
+and `FUN_001c00c0` (candidate `Math3D_PointDistSqToLineZX`) (`0x1C00C0`). So does
+`Math3D_TriChkPointParaYNoRangeCheckIntersectInsideTri` (`0x1B2E54`), in its own file, `src/game/sys_math3d_2.cpp`.
 
 `Math3D_PointOnDirectedLine` and `Math3D_Plane` are `static` in the file: MM3D inlines them and
 has no copy of its own (`Math3D_PointOnDirectedLine`'s body is `FUN_0020cb54`, `0x20CB54`,

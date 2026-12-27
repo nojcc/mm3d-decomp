@@ -34,7 +34,6 @@ typedef struct EnBbfall {
 } EnBbfall;
 
 #define NA_SE_EN_BUBLEFALL_APPEAR 0x1000685
-#define NA_SE_EN_BUBLE_MOUTH 0x1000531    // SFX_FLAG folded in
 #define NA_SE_EN_BUBLEFALL_FIRE 0x1000537 // SFX_FLAG folded in, as mm's call subtracts it
 #define NA_SE_EN_BUBLE_DOWN 0x1000535
 

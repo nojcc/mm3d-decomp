@@ -10,6 +10,7 @@ extern "C" {
 #endif
 
 struct EnDeath;
+struct EnMinideath;
 
 typedef void (*EnDeathActionFunc)(struct EnDeath*, PlayState*);
 
@@ -20,7 +21,11 @@ typedef struct EnDeath {
     /* 0x0284 */ char unk_0284[0x8A28];
     /* 0x8CAC */ EnDeathActionFunc actionFunc;
     /* 0x8CB0 */ u8 unk_8CB0; // FUN_00271f84 clears it
-    /* 0x8CB1 */ char unk_8CB1[0x91F];
+    /* 0x8CB1 */ char unk_8CB1[0x3];
+    /* 0x8CB4 */ s8 numScytheAfterImages;
+    /* 0x8CB5 */ char unk_8CB5[0x917];
+    /* 0x95CC */ s16 floatTimer;
+    /* 0x95CE */ s16 weaponColliderLastUpdateTime;
     /* 0x95D0 */ s16 actionTimer;
     /* 0x95D2 */ char unk_95D2[0x6];
     /* 0x95D8 */ s16 coreRotation;
@@ -33,7 +38,9 @@ typedef struct EnDeath {
     /* 0x95F4 */ char unk_95F4[0x30];
     /* 0x9624 */ Vec3f camEyeTarget;
     /* 0x9630 */ Vec3f camAtTarget;
-    /* 0x963C */ char unk_963C[0x71C];
+    /* 0x963C */ char unk_963C[0x678];
+    /* 0x9CB4 */ struct EnMinideath* miniDeaths[15];
+    /* 0x9CF0 */ char unk_9CF0[0x68];
     /* 0x9D58 */ u8 unk_9D58; // FUN_00271f84 clears its bit 0
     /* 0x9D59 */ char unk_9D59[0xD7];
     /* 0x9E30 */ ColliderTris weaponSpinningCollider;
@@ -41,6 +48,11 @@ typedef struct EnDeath {
 
 void EnDeath_BatSwarm(EnDeath* self, PlayState* play);           // 0x54D030
 void EnDeath_Dead(EnDeath* self, PlayState* play);               // 0x5394D0
+void EnDeath_ApproachPlayer(EnDeath* self, PlayState* play);     // 0x53BB00
+void FUN_0025197c(EnDeath* self, PlayState* play);               // 0x25197C
+void FUN_00335904(EnDeath* self, PlayState* play);               // 0x335904
+void FUN_003bace0(EnDeath* self, PlayState* play);               // 0x3BACE0
+void FUN_003bc470(EnDeath* self, PlayState* play);               // 0x3BC470
 void EnDeath_SetupApproachPlayer(EnDeath* self);                 // 0x2C2F8C
 void EnDeath_IntroCutscenePart3(EnDeath* self, PlayState* play); // 0x2C7B10
 void EnDeath_UpdateCoreVelocityAndRotation(EnDeath* self);       // 0x4E6A7C
