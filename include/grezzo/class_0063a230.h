@@ -15,8 +15,20 @@ struct Unk63A230 {
     virtual void vfunc_18(); // [6] 0x60A68C
     virtual void vfunc_1C(); // [7] 0x592E0C
 
+    // The body of FUN_00191824, inline in FUN_00191858.
+    void FreeBuffers() {
+        FUN_001dace8(D_0072F7F0, unk_04);
+        FUN_001dace8(D_0072F7F0, unk_08);
+        unk_04 = NULL;
+        unk_08 = NULL;
+    }
+
     /* 0x04 */ void* unk_04;
     /* 0x08 */ void* unk_08;
-}; // size = 0xC (at least)
+    /* 0x0C */ char unk_0C[0x10];
+    /* 0x1C */ u8 unk_1C;
+    /* 0x1D */ u8 unk_1D;
+    /* 0x1E */ u8 unk_1E;
+}; // size = 0x20 (at least)
 
 #endif

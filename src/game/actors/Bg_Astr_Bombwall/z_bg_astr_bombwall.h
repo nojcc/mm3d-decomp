@@ -19,8 +19,11 @@ typedef struct BgAstrBombwall {
     /* 0x000 */ DynaPolyActor dyna;
     /* 0x20C */ BgAstrBombwallActionFunc actionFunc;
     /* 0x210 */ ColliderTris collider;
+    /* 0x230 */ char unk_230[0xBC];
+    /* 0x2EC */ void* model; // MM3D's
 } BgAstrBombwall;
 
+void FUN_004e0bc4(Actor* thisx, PlayState* play);         // 0x4E0BC4
 void FUN_005836d8(BgAstrBombwall* self, PlayState* play); // 0x5836D8, mm's BgAstrBombwall_Standing
 void FUN_00443650(BgAstrBombwall* self, PlayState* play); // 0x443650, mm's BgAstrBombwall_Exploding
 

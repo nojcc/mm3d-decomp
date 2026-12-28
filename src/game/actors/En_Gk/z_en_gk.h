@@ -15,16 +15,22 @@ typedef void (*EnGkActionFunc)(struct EnGk*, PlayState*);
 
 typedef struct EnGk {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x2DC];
+    /* 0x1F8 */ char unk_1F8[0x5C];
+    /* 0x254 */ SkelAnime skelAnime;
+    /* 0x2E0 */ char unk_2E0[0x1F4];
     /* 0x4D4 */ EnGkActionFunc actionFunc;
     /* 0x4D8 */ char unk_4D8[0xC];
     /* 0x4E4 */ u16 unk_4E4;
-    /* 0x4E6 */ char unk_4E6[0x7FE];
+    /* 0x4E6 */ char unk_4E6[0x7C6];
+    /* 0xCAC */ s16 animIndex;
+    /* 0xCAE */ char unk_CAE[0x36];
     /* 0xCE4 */ u16 unk_31C;
 } EnGk;
 
 void func_80B52430(EnGk* self, PlayState* play); // 0x3FAD2C
 void func_80B525E0(EnGk* self, PlayState* play); // 0x32226C
+void FUN_00243c5c(EnGk* self, PlayState* play);  // 0x243C5C, mm's func_80B5216C
+void FUN_005463b0(EnGk* self, PlayState* play);  // 0x5463B0, mm's func_80B5202C
 void FUN_002dec84(EnGk* self, PlayState* play);
 void FUN_00359648(EnGk* self, PlayState* play);
 void FUN_0039a838(EnGk* self, PlayState* play);

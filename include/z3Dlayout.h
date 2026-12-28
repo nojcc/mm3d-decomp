@@ -466,14 +466,48 @@ typedef struct {
 
 // A layout project's entry: one archive (Joker.Main.Startup.gar and the rest).
 typedef struct LayoutProjectEntry {
-    /* 0x00 */ char unk_00[0x10];
+    virtual void vfunc_00();
+    virtual void vfunc_04();
+    virtual void vfunc_08();
+    virtual void vfunc_0C();
+    virtual void vfunc_10(); // FUN_0012d118 calls it before it frees the entries
+
+    /* 0x04 */ char unk_04[0x4];
+    /* 0x08 */ s16 unk_08; // -1 with nothing loaded
+    /* 0x0C */ s32 unk_0C;
     /* 0x10 */ s32 state; // 2 once loaded, as FUN_001988e8 reads it
-    /* 0x14 */ char unk_14[0x68];
+    /* 0x14 */ s32 unk_14;
+    /* 0x18 */ s32 unk_18;
+    /* 0x1C */ s32 unk_1C;
+    /* 0x20 */ s32 unk_20;
+    /* 0x24 */ s32 unk_24;
+    /* 0x28 */ s32 unk_28;
+    /* 0x2C */ s32 unk_2C;
+    /* 0x30 */ s32 unk_30;
+    /* 0x34 */ s32 unk_34;
+    /* 0x38 */ s32 unk_38;
+    /* 0x3C */ s32 unk_3C;
+    /* 0x40 */ s32 unk_40;
+    /* 0x44 */ u8 unk_44;
+    /* 0x48 */ s32 unk_48;
+    /* 0x4C */ s32 unk_4C;
+    /* 0x50 */ s32 unk_50;
+    /* 0x54 */ s32 unk_54;
+    /* 0x58 */ s32 unk_58;
+    /* 0x5C */ s32 unk_5C;
+    /* 0x60 */ s32 unk_60;
+    /* 0x64 */ s32 unk_64;
+    /* 0x68 */ s32 unk_68;
+    /* 0x6C */ s32 unk_6C;
+    /* 0x70 */ s32 unk_70;
+    /* 0x74 */ s32 unk_74;
+    /* 0x78 */ s32 unk_78;
 } LayoutProjectEntry; // size = 0x7C
 
 extern "C" {
 int FUN_0012cebc(LayoutProjectEntry* entry, s32 arg); // 0x12CEBC: LayoutProject::FUN_001512d4's work
 s32 FUN_00161b7c(LayoutProjectEntry* entry);          // 0x161B7C: LayoutProject::FUN_00161b6c's work
+void FUN_0013bfd0(LayoutProjectEntry* entry);         // 0x13BFD0: empties it
 }
 
 // The layout project rom:/layout/Joker.mfpj (LayoutManager's +4), as far as the C uses it: an entry of 0x7C bytes
@@ -489,11 +523,16 @@ class LayoutProject {
     /* 0x00 */ char unk_00[0x10];
     /* 0x10 */ u16 numEntries;
     /* 0x12 */ u16 numNames;
-    /* 0x14 */ char unk_14[0x8];
+    /* 0x14 */ u16 unk_14;
+    /* 0x16 */ u16 unk_16;
+    /* 0x18 */ u8 unk_18;
     /* 0x1C */ LayoutProjectEntry* entries;
     /* 0x20 */ LayoutProjectName* names;
     /* 0x24 */ struct Unk63ABB0Group* groups; // its slot 1 reads them (include/grezzo/class_0063abb0.h)
-    /* 0x28 */ char unk_28[0x10];
+    /* 0x28 */ void* unk_28;
+    /* 0x2C */ void* heap; // what the four arrays come from
+    /* 0x30 */ void* unk_30;
+    /* 0x34 */ void* unk_34;
 }; // size = 0x38
 
 // A file of a layout archive, as LayoutManager's slot 1 gives it.
@@ -502,6 +541,9 @@ struct LayoutFile {
     /* 0x08 */ const char* name;
     /* 0x0C */ u8 data[4];
 };
+
+class LayoutManagerUnk3C;
+extern "C" UiLayout* FUN_0013bb0c(LayoutManagerUnk3C* self, u32 id, u32 flags, s32 arg3); // 0x13BB0C
 
 // LayoutManager's +0x3C, which makes its layouts and destroys them.
 class LayoutManagerUnk3C {

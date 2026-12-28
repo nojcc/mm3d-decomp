@@ -13,6 +13,8 @@ typedef struct BgFuMizu {
     /* 0x000 */ DynaPolyActor dyna;
     /* 0x20C */ char unk_20C[0x4];
     /* 0x210 */ s16 unk_160; // mm's name, after its offset there
+    /* 0x212 */ char unk_212[0x2];
+    /* 0x214 */ void* model; // MM3D's
 } BgFuMizu;
 
 // Reads the actor's own positions through thisx, its Actor parameter, where mm goes through this->dyna.actor: the

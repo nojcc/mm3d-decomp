@@ -5,7 +5,7 @@
 
 extern "C" {
 
-void* FUN_00389aac(PlayState* play, Vec3f* refPos, s32 arg2, s32 arg3, void* a, void* b, f32 arg6) {
+void* FUN_00389aac(PlayState* play, Vec3f* refPos, s32 arg2, s32 arg3, void* a, s32 b, f32 arg6) {
     void* lights = FUN_001efc7c(&play->lightCtx, play->unk_0100, arg2);
 
     FUN_001e7244(lights, play->lightCtx.listHead, refPos, play, arg3, arg6);

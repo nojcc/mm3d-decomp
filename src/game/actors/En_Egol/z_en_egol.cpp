@@ -17,7 +17,8 @@
  * EnEgol_SpawnEffect's debris timer is mm's 20 + Rand_ZeroFloat(10) frames * 1.5, and an impact effect keeps its rot.y
  * (mm zeroes it). EnEgol_SetupRetreat and EnEgol_SetupSlamWait are static (MM3D inlines them).
  * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6).
- */
+ * EnEgol_Destroy also frees the skeleton (0x35598C), four arrays of ten models (0x355990), the model at 0xB74
+ * (0x3559E0) and the one at 0xC18, which it clears (0x3559E4). */
 #include "game/actors/En_Egol/z_en_egol.h"
 
 extern "C" {
@@ -317,6 +318,24 @@ void EnEgol_SlamWait(EnEgol* self, PlayState* play) {
             self->eyeCollider.elements[0].base.elemMaterial = ELEM_MATERIAL_UNK2;
             EnEgol_SetupSlamEnd(self);
         }
+    }
+}
+
+void EnEgol_Destroy(Actor* thisx, PlayState* play) {
+    EnEgol* self = (EnEgol*)thisx;
+
+    Collider_DestroyJntSph(play, &self->bodyCollider);
+    Collider_DestroyJntSph(play, &self->eyeCollider);
+    Collider_DestroyQuad(play, &self->laserCollider);
+    FUN_001fd148(&self->skelAnime);
+    FUN_004ff040(self, 10, self->unk_B78);
+    FUN_004ff040(self, 10, self->unk_BA0);
+    FUN_004ff040(self, 10, self->unk_BC8);
+    FUN_004ff040(self, 10, self->unk_BF0);
+    func_0048E654(&self->unk_B74);
+    if (self->unk_C18 != NULL) {
+        FUN_0020b8b8(FUN_001f1398(), self->unk_C18);
+        self->unk_C18 = NULL;
     }
 }
 }

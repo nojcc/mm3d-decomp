@@ -4,7 +4,8 @@
  * line, where z_bgcheck.cpp, which inlines BgCheck_GetCollisionHeader into SurfaceType_GetData as MM3D does, would
  * also inline SurfaceType_GetData into them. Function bodies unchanged; SurfaceType_GetWallType and
  * SurfaceType_GetMaterial are static, as they were in z_bgcheck.cpp. SurfaceType_IsWallDamage returns the flag as
- * `>> 27 & 1` where mm tests `& 0x8000000` with a conditional. */
+ * `>> 27 & 1` where mm tests `& 0x8000000` with a conditional.
+ * FUN_0018fd94 is mm's SurfaceType_GetBgCamIndex; another function has the same code. */
 #include "global.h"
 
 extern "C" {
@@ -77,5 +78,9 @@ s32 FUN_001e0f6c(CollisionContext* colCtx, CollisionPoly* poly, s32 bgId) {
 
 s32 SurfaceType_IsWallDamage(CollisionContext* colCtx, CollisionPoly* poly, s32 bgId) {
     return SurfaceType_GetData(colCtx, poly, bgId, 1) >> 27 & 1;
+}
+
+u32 FUN_0018fd94(CollisionContext* colCtx, CollisionPoly* poly, s32 bgId) {
+    return SurfaceType_GetData(colCtx, poly, bgId, 0) & 0xFF;
 }
 }

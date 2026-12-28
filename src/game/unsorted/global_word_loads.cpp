@@ -88,7 +88,7 @@ uint32_t FUN_002371a4(void) {
 }
 
 uint32_t FUN_0048c858(void) {
-    return D_00687DDC.unk_4;
+    return (uint32_t)D_00687DDC.unk_4;
 }
 
 uint32_t FUN_004db804(void) {

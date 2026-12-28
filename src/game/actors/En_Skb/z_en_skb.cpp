@@ -6,7 +6,9 @@
  * and gravity is set before shape.rot.x (mm's sets shape.rot.x first). func_809960AC's speed step is
  * 0.05f * 2/3.
  * FUN_002b72f4 and FUN_003d52b4 are two byte-identical copies of mm's func_80995DC4: 0x2B6FF8 sets the first as
- * the action, MM3D's func_80994DA8 (0x2EEDC0) the second. */
+ * the action, MM3D's func_80994DA8 (0x2EEDC0) the second.
+ * func_80995244 does not change the actor's flags (mm clears two and sets two first), and its default case calls
+ * FUN_004a50b4, mm's func_8099504C, out of line (0x45E85C). */
 #include "game/actors/En_Skb/z_en_skb.h"
 
 extern "C" {
@@ -81,6 +83,28 @@ void func_809960AC(EnSkb* self, PlayState* play) {
         self->actor.shape.rot.x = 0;
         self->actor.world.rot = self->actor.shape.rot;
         func_80994DA8(self, play);
+    }
+}
+
+void func_80995244(EnSkb* self, PlayState* play) {
+    self->unk_FDA = 0;
+
+    switch (self->unk_FD6) {
+        case 9:
+            self->actionFunc = FUN_00268d9c;
+            break;
+
+        case 10:
+            self->actionFunc = FUN_00268ef8;
+            break;
+
+        case 11:
+            self->actionFunc = FUN_003a77f4;
+            break;
+
+        default:
+            FUN_004a50b4(self);
+            break;
     }
 }
 }

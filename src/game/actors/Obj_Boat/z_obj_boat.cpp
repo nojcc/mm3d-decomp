@@ -3,7 +3,8 @@
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_Obj_Boat/z_obj_boat.c.
  * Function bodies as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's: the steps of
  * ObjBoat_SetRotations (0x29B) and of the tumble (0x535, 0x29B and 0x14D) are mm's 0x3E8, 0x7D0, 0x3E8 and 0x1F4 scaled
- * for 30 frames a second. ObjBoat_SetRotations is static: MM3D inlines it. */
+ * for 30 frames a second. ObjBoat_SetRotations is static: MM3D inlines it.
+ * FUN_003b2178 (mm's ObjBoat_Destroy) also frees MM3D's model (0x3B2194). */
 #include "game/actors/Obj_Boat/z_obj_boat.h"
 
 extern "C" {
@@ -70,4 +71,11 @@ void ObjBoat_UpdateCutscene(Actor* thisx, PlayState* play2) {
     }
 }
 #endif
+
+void FUN_003b2178(Actor* thisx, PlayState* play) {
+    ObjBoat* self = (ObjBoat*)thisx;
+
+    DynaPoly_DeleteBgActor(play, &play->colCtx.dyna, self->dyna.bgId);
+    func_0048E654(&self->model);
+}
 }

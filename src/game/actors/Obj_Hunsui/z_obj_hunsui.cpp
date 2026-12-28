@@ -11,7 +11,8 @@
  * it after them. func_80B9D4D0 sets unk_174 before setting bit 0x10 of unk_172 (mm sets it after). mm's
  * D_80B9DED8 is PlayState's, and roomCtx.curRoom.num and roomCtx.prevRoom.num are PlayState's roomNum and
  * prevRoomNum. func_80B9D094 and func_80B9D4D0 are static because MM3D inlines them; func_80B9C450 is
- * FUN_004116ac. */
+ * FUN_004116ac.
+ * FUN_00409e04 (mm's ObjHunsui_Destroy) also frees MM3D's model (0x409E20). */
 #include "game/actors/Obj_Hunsui/z_obj_hunsui.h"
 
 extern "C" {
@@ -185,5 +186,12 @@ static void func_80B9D4D0(ObjHunsui* self, PlayState* play) {
     self->unk_174 = 240.0f;
     self->unk_172 |= 0x10;
     self->actionFunc = func_80B9D508;
+}
+
+void FUN_00409e04(Actor* thisx, PlayState* play) {
+    ObjHunsui* self = (ObjHunsui*)thisx;
+
+    DynaPoly_DeleteBgActor(play, &play->colCtx.dyna, self->dyna.bgId);
+    FUN_004d196c(self, &self->model, NULL);
 }
 }

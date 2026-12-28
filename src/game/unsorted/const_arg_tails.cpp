@@ -46,4 +46,8 @@ void FUN_005e5260(void* self) {
 void FUN_005eae08(void* self) {
     FUN_005eac24(self, 1);
 }
+
+void FUN_0012c6a0(void* self) {
+    FUN_0012c6a8(self, 6);
+}
 }

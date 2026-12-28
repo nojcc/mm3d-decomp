@@ -27,6 +27,7 @@ typedef struct BgIcicle {
     /* 0x211 */ u8 unk_161;
     /* 0x212 */ s16 shiverTimer;
     /* 0x214 */ ColliderCylinder collider;
+    /* 0x26C */ void* model; // MM3D's
 } BgIcicle;
 
 #define NA_SE_EV_ICE_SWING 0x100032A // MM3D's id; the name is mm's

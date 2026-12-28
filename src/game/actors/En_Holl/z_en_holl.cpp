@@ -49,7 +49,7 @@ void EnHoll_VerticalBgCoverIdle(EnHoll* self, PlayState* play) {
             s32 enHollId = EN_HOLL_GET_ID(&self->actor);
             s32 playerSide = (self->actor.playerHeightRel > 0.0f) ? EN_HOLL_ABOVE : EN_HOLL_BELOW;
 
-            self->actor.room = play->transitionActorList[enHollId].sides[playerSide].room;
+            self->actor.room = play->transitionActors.list[enHollId].sides[playerSide].room;
 
             if ((self->actor.room != play->roomNum) && Room_RequestNewRoom(play, &play->roomNum, self->actor.room, 1)) {
                 self->actionFunc = EnHoll_RoomTransitionIdle;

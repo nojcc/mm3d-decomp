@@ -21,7 +21,8 @@
  * Link's byte at +0x11DCF.
  * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6), and CopyVec3f
  * a whole vector.
- */
+ * EnTru_Destroy also frees three models at 0x157C (0x32AB44), of which it clears only the first, the skeleton
+ * (0x32ABA0) and the face animations (0x32ABB0). */
 #include "game/actors/En_Tru/z_en_tru.h"
 #include "copy_vec3f.h"
 
@@ -387,5 +388,23 @@ s32 FUN_0053617c(void) {
     static Vec3fCtor sPos(3000.0f, -800.0f, 0.0f);
 
     return 0;
+}
+
+void EnTru_Destroy(Actor* thisx, PlayState* play) {
+    EnTru* self = (EnTru*)thisx;
+
+    Collider_DestroySphere(play, &self->collider);
+    if (self->unk_157C != NULL) {
+        FUN_0020b8b8(FUN_001f1398(), self->unk_157C);
+        self->unk_157C = NULL;
+    }
+    if (self->unk_1580 != NULL) {
+        FUN_001ee4b4(FUN_001f19e8(), self->unk_1580);
+    }
+    if (self->unk_1584 != NULL) {
+        FUN_001ee4b4(FUN_001f19e8(), self->unk_1584);
+    }
+    FUN_001fd148(&self->skelAnime);
+    FUN_001fdb54(&self->faceAnims);
 }
 }

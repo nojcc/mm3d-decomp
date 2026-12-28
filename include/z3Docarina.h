@@ -192,6 +192,7 @@ class OcarinaMgr {
     OcarinaMgr();                                                // 0x1CA47C
     ~OcarinaMgr();                                               // 0x1CA5AC
     void FUN_0012be68(u32 ocarinaFlags);                         // 0x12BE68
+    void FUN_0012be74(u32 ocarinaFlags);                         // 0x12BE74
     void SetInstrument(u8 ocarinaInstrumentId);                  // 0x1CFB14
     void SetPlaybackSong(s8 songIndexPlusOne, s8 playbackState); // 0x1D42D4
     void FUN_005a030c(void);                                     // 0x5A030C
@@ -222,7 +223,9 @@ class OcarinaMgr {
     /* 0x3D */ char unk_3D[0xB];
     /* 0x48 */ u32 unk_48;
     /* 0x4C */ u32 unk_4C;
-    /* 0x50 */ char unk_50[0x37];
+    /* 0x50 */ char unk_50[0x18];
+    /* 0x68 */ u8 unk_68;
+    /* 0x69 */ char unk_69[0x1E];
     /* 0x87 */ u8 unk_87;
 };
 #endif

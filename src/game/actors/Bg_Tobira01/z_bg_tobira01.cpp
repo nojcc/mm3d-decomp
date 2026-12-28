@@ -4,7 +4,7 @@
  * Function body as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's: CutsceneManager_IsNext
  * and CutsceneManager_Queue take a second argument (0 and 1), posYTick runs to 90 (mm's 60) in steps of 10/9 (mm's
  * 5/3, the same height at 30 frames a second), and the timer is 270 (mm's 180).
- */
+ * FUN_0041b624 (mm's BgTobira01_Destroy) also frees MM3D's model (0x41B640). */
 #include "game/actors/Bg_Tobira01/z_bg_tobira01.h"
 
 extern "C" {
@@ -55,4 +55,11 @@ void BgTobira01_Action(BgTobira01* self, PlayState* play) {
     }
 }
 #endif
+
+void FUN_0041b624(Actor* thisx, PlayState* play) {
+    BgTobira01* self = (BgTobira01*)thisx;
+
+    DynaPoly_DeleteBgActor(play, &play->colCtx.dyna, self->dyna.bgId);
+    FUN_004d196c(self, &self->model, NULL);
+}
 }

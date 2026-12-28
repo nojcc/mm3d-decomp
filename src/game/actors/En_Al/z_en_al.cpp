@@ -3,7 +3,8 @@
  * src/overlays/actors/ovl_En_Al/z_en_al.c.
  * FUN_0028f8dc (0x28F8DC) is mm's EnAl_ChangeAnim, unchanged; its shape is shared, so the symbol is FUN_.
  * `this` is `self`. It copies skelAnime.unk_3C.playSpeed to animPlaySpeed with CopyF32.
- * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6). */
+ * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6).
+ * FUN_002d993c (mm's EnAl_Destroy) frees the skeleton after the collider (0x2D9960). */
 #include "game/actors/En_Al/z_en_al.h"
 
 extern "C" {
@@ -27,5 +28,12 @@ s32 FUN_0028f8dc(EnAl* self, s32 animIndex) {
     }
 
     return didAnimChange;
+}
+
+void FUN_002d993c(Actor* thisx, PlayState* play) {
+    EnAl* self = (EnAl*)thisx;
+
+    Collider_DestroyCylinder(play, &self->unk_310);
+    FUN_001fd148(&self->skelAnime);
 }
 }

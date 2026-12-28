@@ -22,6 +22,7 @@ typedef struct ObjBoat {
     /* 0x212 */ char unk_212[1];
     /* 0x213 */ u8 maxPointIndex;
     /* 0x214 */ Vec3s* pathPoints;
+    /* 0x218 */ void* model; // MM3D's
 } ObjBoat;
 
 #define OBJBOAT_GET_PATH_INDEX(thisx) (((thisx)->params >> 7) & 0x1F)

@@ -13802,3 +13802,264 @@ run,address,name,outcome,words_off,reason
 51,0038eb64,FUN_0038eb64,near_miss,22,"mm's ElfMsg4_Init with func_80AFD380 inlined, storing in the game's order (0x38EC94); 3 forms. Two words short: the registers of play, 0 and 0x7F, and one store made through a copy of self (0x38EC70, 0x38EC80)"
 51,0046817c,EnSob1_BrowseShelf,near_miss,17,"mm's with its helpers inlined and no locals added. One word short: the game forms the address of the game state's input once (0x4681B0). It matched only with an Input* local that mm's does not have, here and in EnSob1_TestItemSelected: ruled steering"
 51,002bb40c,EnTrt_FaceShopkeeper,near_miss,6,mm's with its helpers inlined and no locals added. One word short: the game forms the address of the game state's input once (0x2BB430). It matched only with an Input* local that mm's does not have: ruled steering
+52,0017c8f4,FUN_0017c8f4,blocked,0,"library code (SDK, sound library or C++ runtime) by its neighbours and callees, not the game's own; the C gives the same bytes"
+52,0026f764,FUN_0026f764,match,0,"animation 40 for gMajorasIncarnationFallOverLoopAnim, sound 0x1000A04, animation checked by FUN_0022dc60 at 2/3; FUN_003794b0 (mm's SetupTaunt) is also passed play (0x26f818); weak Boss01_Damaged is wrong"
+52,002798d8,EnBigslime_DamageGekko,match,0,mm's EnBigslime_DamageGekko (z_en_bigslime.c); the timer is capped at 15 (0x2798F8) where mm has 10
+52,0029a294,FUN_0029a294,match,0,mm's EnGirlA_BuyShieldMirror item 0x52 (0x29a29c); candidate list's EnGirlA_BuyBottle is wrong
+52,002a3148,FUN_002a3148,near_miss,21,"3 forms. same length (47 words); only registers differ: game puts the type constant in ip and the zero in r1 after the last pos load, armcc uses r4 and materializes zero early in ip, then copies velocity/accel through r1"
+52,002bb9ec,FUN_002bb9ec,match,0,mm's EnGirlA_BuyMaskAllNight item 0x38 (0x2bb9f4); candidate list's EnGirlA_BuyBottle is wrong
+52,002cf530,FUN_002cf530,match,0,written from its own code; no mm version
+52,002d993c,FUN_002d993c,match,0,calls FUN_001fd148 (frees skelAnime at 0x1F8) after the collider (0x2d9960)
+52,002dba04,FUN_002dba04,match,0,calls FUN_001fd148 (frees skelAnime at 0x200) after the collider (0x2dba28)
+52,002dd394,FUN_002dd394,near_miss,15,"3 forms. mm's EnFsn_ResumeInteraction. Same length, registers only: the game keeps self in r5 and self+0xA00 in r4, and forms the second before self+0x100 (0x2DD3D0). It matched only with the parameter under another type and a cast copy of it as self, which neither mm nor the file's other functions have"
+52,002e5074,FUN_002e5074,match,0,calls FUN_001fd148 (frees skelAnime at 0x1F8) after the collider (0x2e5098)
+52,002f7d0c,FUN_002f7d0c,match,0,mm's func_809922B4; the skeleton update is FUN_004cfab0 (MM3D's copy of SkelAnime_Update)
+52,0030c398,func_80BDB268,near_miss,2,"3 forms. mm sets shape.yOffset and unk_228 to the same constant: mm (z_en_hidden_nuts.c line 163) writes two assignments of the constant to such a pair; with them two words differ. It matched only with the two joined in one statement, or with yOffset read back from unk_228, and nothing but the match shows either"
+52,0031b44c,FUN_0031b44c,match,0,"none: mm's EnGirlA_BuyBottle (item 0x12, 0x31b454)"
+52,00322344,FUN_00322344,match,0,"MM3D-only action (no mm counterpart: weak func_80B3B5D4 is wrong); FUN_00240c08's result is unused, as in the game (0x322368)"
+52,0032ab24,EnTru_Destroy,match,0,"collider destroy is the one-instruction Collider_DestroyCylinder (0x32ab3c, mov r0,#1); frees models at 0x157C (FUN_0020b8b8, cleared; 0x32ab44), 0x1580 and 0x1584 (FUN_001ee4b4, not cleared; 0x32ab64-0x32ab98), the skeleton (0x32aba0) and the face animations at 0xD14 (0x32abb0)"
+52,0032e984,EnSob1_TalkingToShopkeeper,match,0,none in the body
+52,00333130,FUN_00333130,match,0,written from its own code; no mm version
+52,00334cc8,func_80BDB8F4,match,0,"frame test is FUN_0022dc60(&skelAnime, animEndFrame, 2/3) for curFrame >= animEndFrame (0x334ce0); func_80BDB930 inlined; stores unk_228 (500.0f, pool 0x334d1c) before unk_21A = 3 (0x334d04, 0x334d08)"
+52,00336a90,func_80BDB7E8,match,0,unk_228 = -1200.0f as mm; CutsceneManager_Queue/IsNext take MM3D's second argument; EffectSsHahen_SpawnBurst's last argument -1
+52,00337258,FUN_00337258,match,0,written from its own code; no mm version
+52,0035594c,EnEgol_Destroy,match,0,"quad collider destroy is the one-instruction Collider_DestroyCylinder (0x355984); then frees the skeleton (0x35598c), four arrays of 10 models at 0xB78/0xBA0/0xBC8/0xBF0 (FUN_004ff040, 0x355990-0x3559d4), the model at 0xB74 (func_0048E654, 0x3559e0) and the model at 0xC18 (FUN_0020b8b8, cleared, 0x3559e4-0x355a00)"
+52,0035c9cc,FUN_0035c9cc,match,0,calls FUN_001fd148 (frees skelAnime at 0x20C) after DynaPoly_DeleteBgActor (0x35c9f0)
+52,00363fc8,EnPart_Destroy,match,0,"mm's EnPart_Destroy is empty; MM3D frees skelAnime at 0x1FC (0x363fd8), sets *unk_28C = 0 when FUN_0023a764(actorCtx, parent, unk_290) is nonzero (0x363fdc-0x364000) and frees unk_1F8 from the heap D_0072F7F0 (0x364004-0x364010)"
+52,0036cbb4,func_80884194,match,0,"playSpeed 1.5 for 1.0 (0x36cc5c); func_8087C1C0 inlined, at world.pos (0x36cc2c)"
+52,004a781c,FUN_004a781c,match,0,ActorShape_Init only when actor+0x1D8 is 0 (0x4a782c); morph 0.0 where mm has -3.0 (0x4a788c); func_8087C1C0 inlined at world.pos
+52,0038240c,FUN_0038240c,match,0,written from its own code; no mm version
+52,00382698,FUN_00382698,match,0,tests objectSlot >= 0 instead of > OBJECT_SLOT_NONE (0x3826b4); action function is at 0x382754
+52,0039e1dc,EnLight_Destroy,near_miss,4,"3 forms. 4 words, 0x39e1f4-0x39e200: in the LightContext_RemoveLight call the game copies play into r0 first and then builds &play->lightCtx and loads lightNode; armcc builds r1 and r2 first. Only argument set-up order differs"
+52,003b2178,FUN_003b2178,match,0,frees the model at 0x218 with func_0048E654 after DynaPoly_DeleteBgActor (0x3b219c)
+52,003c3fac,FUN_003c3fac,match,0,"frees the model at 0x26C with FUN_004d196c(self, &model, NULL) (0x3c3fe4); Collider_DestroyCylinder is the linker inline mov r0,#1 (0x3c3fd0)"
+52,003c4424,FUN_003c4424,match,0,frees the model at 0x214 with func_0048E654 (0x3c4448)
+52,003cb8d8,EnBbfall_Destroy,match,0,"after the collider destroy frees the ModelPair at 0x7B4 (0x3cb904-0x3cb914), the model at 0x7B8 with FUN_0020b8b8 (0x3cb930), four models at 0x7BC with FUN_004ff040 (0x3cb948), then the skeleton (0x3cb954)"
+52,003cd420,FUN_003cd420,match,0,runs FUN_001fd148 on the skeleton at 0x1FC after the collider destroy (0x3cd444)
+52,003cd6b0,FUN_003cd6b0,match,0,frees the model at 0x264 with FUN_004d196c (0x3cd6d8); Collider_DestroyCylinder is the linker inline (0x3cd6c4)
+52,003d0a88,FUN_003d0a88,match,0,frees the model at 0x268 with FUN_004d196c (0x3d0ab0); Collider_DestroyCylinder is the linker inline (0x3d0a9c)
+52,003dbb24,FUN_003dbb24,match,0,frees the model at 0x21C with FUN_004d196c (0x3dbb50)
+52,003dc0a8,FUN_003dc0a8,match,0,frees the model at 0x260 with FUN_004d196c (0x3dc0d0); Collider_DestroyCylinder is the linker inline (0x3dc0bc); keeps mm's play = play2 alias
+52,003e0744,Player_CsAction_34,match,0,none in the logic; animation is the number 0xD9 through FUN_0022c284 (mm: Player_Anim_PlayOnce with gPlayerAnim_link_normal_back_downB); inlined static Player_DecelerateToZero kept
+52,003f0c20,FUN_003f0c20,match,0,frees the model at 0x214 with FUN_004d196c (0x3f0c4c)
+52,003fec94,FUN_003fec94,match,0,frees the model at 0x298 with FUN_004d196c (0x3fecbc); Collider_DestroyCylinder is the linker inline (0x3feca8)
+52,00409e04,FUN_00409e04,match,0,frees the model at 0x268 with FUN_004d196c (0x409e30)
+52,0041b624,FUN_0041b624,match,0,frees the model at 0x220 with FUN_004d196c (0x41b650)
+52,00427f3c,FUN_00427f3c,match,0,runs FUN_001fd148 on the skeleton at 0x2B8 after the collider destroy (0x427f5c)
+52,00430c48,FUN_00430c48,match,0,runs FUN_001fd148 on the skeleton at 0x2BC after the collider destroy (0x430c68)
+52,00432b94,EnTimeTag_Init,near_miss,8,"3 forms. 8 words, registers and load order only, same length. Soaring case (0x432c34-0x432c40): the game loads both literals (actionFunc into r3, 0xC02 into r1) before the first store; armcc loads 0xC02 after. Diary case (0x432c58-0x432c64): the game computes the flags and loads the action in ip, armcc in r3"
+52,0043872c,FUN_0043872c,match,0,frees the model at 0x210 with FUN_004d196c (0x438758)
+52,0045e824,func_80995244,match,0,"mm clears ATTENTION/FRIENDLY and sets ATTENTION/HOSTILE flags first; MM3D writes no flags (0x45e824-0x45e830); the default case calls FUN_004a50b4 (mm's func_8099504C, 0x45e85c)"
+52,00461c0c,EnTanron4_Update,near_miss,12,"3 forms. One word long. 0x461c10-0x461c30: the game saves play in r5, then self in r4 after the KREG(16) load, which goes to r1 so r0 still holds the actor for Actor_SetScale; armcc loads KREG(16) through r0 and needs mov r0, r4. 0x461c7c-0x461c80: the game decrements the timer in r3 itself; DECR gives subne r1, r3"
+52,0046e28c,FUN_0046e28c,match,0,"tests objectSlot >= 0 where mm tests > OBJECT_SLOT_NONE (cmp r0, #0; blt); action at 0x288, slot byte at 0x28F"
+52,0046e2c8,FUN_0046e2c8,match,0,"tests objectSlot >= 0 where mm tests > OBJECT_SLOT_NONE (cmp r0, #0; blt); action at 0x288, slot byte at 0x28F"
+52,00490254,EnDeath_SetupSpinAttack,near_miss,20,"3 forms. armcc keeps the constant 1 (unk_89) in a saved register across FUN_0046bf8c for unk_8CB0; the game loads it twice, so the C pushes r7,r8 and is one word short"
+52,00491a94,FUN_00491a94,match,0,"tests objectSlot >= 0 where mm tests > OBJECT_SLOT_NONE (cmp r0, #0; blt); action at 0x288, slot byte at 0x28F"
+52,004a379c,EnRailgibud_Draw,near_miss,3,3 forms. vmul operands swapped (game s1*s0) and the two argument movs in the prologue swapped; both source orders of the product give the same code
+52,004a8e90,ObjIcePoly_Draw,near_miss,1,"3 forms. One word: the operand order of a vmul (the game multiplies the fraction by the ratio), as in 0x4A379C. Only the order would justify a local for the ratio"
+52,004a95e4,FUN_004a95e4,match,0,frees the model at 0x20C with FUN_004d196c (0x4a961c); Collider_DestroyCylinder is the linker inline (0x4a9608)
+52,004ad7b0,FUN_004ad7b0,match,0,"Shape of mm's func_80AACA98 (also func_80AAC990/func_80AACD1C): object id 0x253 (mm's OBJECT_GI_SCHEDULE number; 0x4ad7e4) and the slot test is >= 0 (cmp #0; blt 0x4ad7d0); it stores FUN_004ad7ec, the cue 570 action MM3D added (0x4ad7e8)."
+52,004aebac,EnDragon_RetreatOnceTimerEnds,near_miss,24,"3 forms. One cause: the game makes the 0 twice (mov r0,#0 before the strb at 0x4aebe8 and again after bl FUN_002f6dcc at 0x4aec08); armcc keeps one 0 in a saved register (r6) across the call in all three forms, pushes r4-r8 and shifts the registers (34 words against 35). Known blocker: a zero re-materialised before each store."
+52,004d58e8,FUN_004d58e8,match,0,"After mm's DynaPoly_DeleteBgActor and Collider_DestroyCylinder (replaced by mov r0,#1 at 0x4d590c), MM3D frees the model slot at 0x284 with FUN_004d196c(thisx, &self->model, NULL) (0x4d5910-0x4d5920)."
+52,004e0bc4,FUN_004e0bc4,match,0,"MM3D draws its own model (0x2EC) with a copy of actor.modelMtx (FUN_001fe8a0 at 0x4e0bd8, FUN_001fe898, FUN_0020a898); mm's BgAstrBombwall_Draw draws display lists instead."
+52,004eebf4,FUN_004eebf4,match,0,written from its own code; no mm version
+52,0050d6a0,FUN_0050d6a0,match,0,"Shape of mm's CollisionCheck_LineOC_JntSph (placed at 0x504aa0) with a sixth f32 argument stored as the line's radius (vstr s16 at 0x50d700), testing with FUN_00507c94 instead of Math3D_LineVsSph"
+52,00519918,func_8091CFB4,skipped,,"the row holds two functions: func_8091CFB4 (0x519918-0x5199FB) and mm's func_8091D090 (0x5199FC-0x519A17), reached only through the pool word at 0x5199F4"
+52,005472c0,func_80B110F8,match,0,"mm func_80B110F8 with func_80B0F97C inlined; MM3D closes the message with FUN_001d17fc(MessageMgr_Get()->window, 1) where mm sets msgMode and stateTimer (0x547300-0x54730c)."
+52,00570d80,FUN_00570d80,match,0,written from its own code; no mm version
+52,005919c8,EnKusa_CutWaitRegrow,match,0,"mm's body unchanged: the limit stays 120 (cmp #0x78 at 0x5919d4); the inlined EnKusa_SetupRegrow is the file's MM3D version (isCut cleared after the rotation copy, 0x591a00-0x591a10)"
+52,00105498,FUN_00105498,near_miss,17,"3 forms. armcc turns the data clear loop into a tail call to __aeabi_memclr4 in all three forms; the game keeps the strh loop (0x1054c0-0x1054d0, add r3,r1,r0,lsl #1). Likely a different optimisation level for this file or something in the source that stops the idiom; not found"
+52,001058fc,FUN_001058fc,match,0,written from its own code; no mm version
+52,00105e18,FUN_00105e18,skipped,,"Not code: the 28 bytes are the tail of the string rom:/shaders/LineShader.shbin (the text 'eShader.shbin') followed by the constants 1.0f, 1/255 (0x3b808081) and 0.0f that FUN_00105b40 loads (0x105e28-0x105e30). The word 0x105e18 found at 0x6a5558 is inside packed data, not a function pointer. A table row that isn't a function"
+52,0010738c,FUN_0010738c,skipped,,"Not a whole function: push {r4-r7,lr}; sub sp,sp,#404 (0x10738c) is the prologue of the function that runs on through the rows 0x107394 (mov r4,r0; memclr4 of 0x1a4 bytes) and 0x1073a0; no return in this row"
+52,00179e38,FUN_00179e38,match,0,written from its own code; no mm version
+52,00107e78,FUN_00107e78,near_miss,2,"3 forms. The game loads the two words of unk_18 with two ldr, the high one first (0x107EB0), where armcc 5.04 uses add and ldm. The code beside it is RVCT 4.1's, so this may be too"
+52,0011d6d8,FUN_0011d6d8,blocked,0,"library code (SDK, sound library or C++ runtime) by its neighbours and callees, not the game's own; the C gives the same bytes"
+52,0014952c,FUN_0014952c,near_miss,38,"3 forms. Same 48 words, but registers and set-up order differ throughout: the game pushes r4-r6, keeps every strex status apart from the ldrex result and loads 0 and 0x7FFF before the semaphore's stores. Library code, likely RVCT 4.1's"
+52,00108210,FUN_00108210,near_miss,11,"3 forms. armcc 5.04 puts the constant 1 in lr (push {r4,lr} / pop, then b FUN_0017a9c8) and places the set-bit block after the tail; the game keeps the 1 in r3, has no push, and lays mvn r1,#-1 / b / set block / str straight (0x108244-0x108258). Allocation and block order look like another compiler version (RVCT 4.1, as other SDK code). Forms a (class methods, ~15) and c (search, then set, ~15) were worse"
+52,00109e80,FUN_00109e80,near_miss,4,"3 forms. The order of two address set-ups before the FUN_00137e98 call: the game sets the destination first (0x109EB0-0x109EC4), armcc the source. CopyF32 at 4 sites"
+52,00112e20,FUN_00112e20,skipped,,"Not a whole function: ldr r2,[pc] ; mov r1,#0 ; str r1,[r0,#4] falls into the row 0x112e2c, which stores r2 and r1 and returns, using the literals at 0x112e94 and 0x112e98. It is Unk63AA60's constructor split into two rows"
+52,001142c0,FUN_001142c0,blocked,0,"library code (SDK, sound library or C++ runtime) by its neighbours and callees, not the game's own; the C gives the same bytes"
+52,00115160,FUN_00115160,blocked,0,"library code (SDK, sound library or C++ runtime) by its neighbours and callees, not the game's own; the C gives the same bytes"
+52,00117074,FUN_00117074,match,0,written from its own code; no mm version
+52,00121a8c,FUN_00121a8c,near_miss,4,"3 forms. One word: 0x121AF8 is a NOP between lsrs r0, r0, #31 and blne FUN_001622ec, a call the linker removed inside the failure branch. Its callee and arguments can't be told"
+52,00121d18,FUN_00121d18,near_miss,6,"3 forms. 0x121d88-0x121d9c: the game branches (cmp r1,r5; bhi; ldr r1,[r4,#28]; cmp r5,r1; bcs) where 5.04 predicates (ldrls/cmpls), and mov r1,r5 / mov r0,r6 at the tail call are in the other order. find_containing_heap.cpp is 4.1 code, which gives branches there, so this file is likely 4.1 too. b writes the child fallback as if (child == NULL) child = entry; (moveq r0,r4 matches); a (?: as in the placed file) ~8, c (range test as a member) ~22"
+52,00126dbc,FUN_00126dbc,match,0,written from its own code; no mm version
+52,0013f394,FUN_0013f394,blocked,0,"library code (SDK, sound library or C++ runtime) by its neighbours and callees, not the game's own; the C gives the same bytes"
+52,00162090,FUN_00162090,match,0,written from its own code; no mm version
+52,00127338,FUN_00127338,match,0,written from its own code; no mm version
+52,0012833c,FUN_0012833c,match,0,written from its own code; no mm version
+52,0012a0e8,FUN_0012a0e8,blocked,0,"library code (SDK, sound library or C++ runtime) by its neighbours and callees, not the game's own; the C gives the same bytes"
+52,0012be68,FUN_0012be68,match,0,written from its own code; no mm version
+52,0012c6a0,FUN_0012c6a0,match,0,written from its own code; no mm version
+52,0012d118,FUN_0012d118,match,0,written from its own code; no mm version
+52,0012da54,FUN_0012da54,near_miss,4,"3 forms. Only the close: the game loads the handle with writeback (ldr r0, [r4, #20]!), uses that r0 for the svc and stores through r4; armcc reloads the handle before the svc and is one word longer, whether the close is written out or a helper"
+52,0012f564,FUN_0012f564,blocked,0,"library code (SDK, sound library or C++ runtime) by its neighbours and callees, not the game's own; the C gives the same bytes"
+52,0012dcd4,FUN_0012dcd4,blocked,0,"library code (SDK, sound library or C++ runtime) by its neighbours and callees, not the game's own; the C gives the same bytes"
+52,0012dd1c,FUN_0012dd1c,blocked,0,"library code (SDK, sound library or C++ runtime) by its neighbours and callees, not the game's own; the C gives the same bytes"
+52,0012f958,FUN_0012f958,blocked,0,"library code (SDK, sound library or C++ runtime) by its neighbours and callees, not the game's own; the C gives the same bytes"
+52,0012e8d4,FUN_0012e8d4,match,0,written from its own code; no mm version
+52,001313d0,FUN_001313d0,match,0,written from its own code; no mm version
+52,00131d00,FUN_00131d00,match,0,written from its own code; no mm version
+52,00135ee8,FUN_00135ee8,match,0,written from its own code; no mm version
+52,001361b4,FUN_001361b4,match,0,written from its own code; no mm version
+52,00141930,FUN_00141930,near_miss,27,3 forms. The game unrolls one pre-increment loop (0x14196C-0x1419C0) that has no separate last step; with a separate last block armcc splits off another iteration. A single loop over count entries is the likely source
+52,00146328,FUN_00146328,match,0,written from its own code; no mm version
+52,00136284,FUN_00136284,match,0,written from its own code; no mm version
+52,001362c4,FUN_001362c4,skipped,,"table row that isn't a whole function: it is only push {r0-r2,r4-fp,lr} and mov r9,r0; execution falls into 0x1362cc, which reads the pushed r2 at [sp,#8] and pops the frame (0x13644c). The two rows are one function"
+52,001367ac,FUN_001367ac,near_miss,5,"3 forms. r7 and r8 are swapped (0x1367B0, 0x1367BC), and the game stores a pair with stm (0x136804) where armcc 5.04 uses two str. Graphics driver code like 0x180AEC, which matches on RVCT 4.1"
+52,001368b4,FUN_001368b4,near_miss,18,"3 forms. The load and shift order of the stack arguments, and the game keeps the request pointer in r9 where armcc 5.04 post-increments it (0x1368F0-0x136904). Graphics driver code like 0x180AEC, which matches on RVCT 4.1"
+52,001378e8,FUN_001378e8,near_miss,30,"3 forms. Same length, registers: armcc 5.04 keeps the new done count in r6 and pushes r4-sl; the game keeps it in r0 and pushes r4-r8. Graphics driver code like 0x180AEC, which matches on RVCT 4.1"
+52,0013bb04,FUN_0013bb04,match,0,written from its own code; no mm version
+52,0013f7bc,FUN_0013f7bc,near_miss,15,"3 forms. same 40 words; only r6/r7 are swapped (game keeps the zero in r6 and the events array in r7) and the game schedules 'mov r6,#0' before the svc 0x24 (0x13f7c8, 0x13f7e8, 0x13f810-0x13f83c)"
+52,00140058,FUN_00140058,blocked,0,"calls 0x154EE4, which starts inside the table row 0x154ED4 (that row holds a second function), so the call has no named target and the report counts it as differing"
+52,00140bc4,FUN_00140bc4,match,0,written from its own code; no mm version
+52,00140e84,FUN_00140e84,match,0,written from its own code; no mm version
+52,0014169c,FUN_0014169c,match,0,written from its own code; no mm version
+52,001460c4,FUN_001460c4,match,0,written from its own code; no mm version
+52,00143764,FUN_00143764,match,0,written from its own code; no mm version
+52,001453fc,FUN_001453fc,match,0,written from its own code; no mm version
+52,00145d60,FUN_00145d60,near_miss,35,"3 forms. 68 words against 65. The game stores some value and header pairs with stm from a pointer formed ahead (0x145D98, 0x145DDC) and the last eight words with strd, stm and stmia; armcc schedules them differently. The writes may come from a macro"
+52,0014aeac,FUN_0014aeac,skipped,,"handwritten assembly: push {r0,r4-fp,lr} and pop {r0,...}; constants loaded with ldm from a table addressed by add r0,pc; the two loop counts are packed in r2 (mov #128; adds #0x40000000; bcc; lsrs #1; bne); SIMD smlad/uxtb16/pkhtb/qadd16/usat16. 0x14aeac-0x14af68, constants 0x14af6c-0x14af9c"
+52,0014b8d4,FUN_0014b8d4,skipped,,"handwritten assembly: push/pop {r0,...}, str r3,[sp] over the pushed r0, loop counts packed in r2 (mov #136; adds #0x20000000; bcc; lsrs; ldrcs; addcs r3,pc,#28; bne) and byte lookup through a table addressed from pc; SIMD smlatt/smlabb/smlad/pkhbt/qadd16/usat16"
+52,0014c29c,FUN_0014c29c,blocked,0,"library code (SDK, sound library or C++ runtime) by its neighbours and callees, not the game's own; the C gives the same bytes"
+52,0014c340,FUN_0014c340,match,0,"candidate name mm Scene_ResetTransitionActorList (src/code/z_scene.c): same body; signature (GameState*, TransitionActorList*) as mm"
+52,0014e314,FUN_0014e314,match,0,candidate name mm THA_GetRemaining (src/code/TwoHeadArena.c): same body; written with s32 because ptrdiff_t is not defined under tha.h
+52,0014e4ec,FUN_0014e4ec,match,0,candidate name mm CollisionCheck_DestroyContext: mm's is empty; MM3D stores 0 at colChkCtx+0x29C (0x14e4f0)
+52,0014f248,FUN_0014f248,match,0,written from its own code; no mm version
+52,00157d20,FUN_00157d20,match,0,written from its own code; no mm version
+52,00153eb8,FUN_00153eb8,near_miss,15,"3 forms. Same 24 words, registers only: the game has the zero in r1 (set after 0x153EC0) and the loaded word in r2, armcc the other way round"
+52,0015500c,FUN_0015500c,match,0,written from its own code; no mm version
+52,00155c90,FUN_00155c90,near_miss,5,"3 forms. The game walks to the list's tail with the node in r0 (ldr r1, [r0]; cmp; movne r0, r1; bne at 0x155CC8). A plain while keeps the node in r1 and reloads it; a walk by the next pointer branches. The walk may be a method of the node's class, which no header has"
+52,001560c8,FUN_001560c8,match,0,written from its own code; no mm version
+52,00156f98,FUN_00156f98,match,0,written from its own code; no mm version
+52,00157188,FUN_00157188,near_miss,19,"3 forms. The game's length with an indexed block for the first four words, but registers differ (arg5 in r4 and arg3 in r6 in the game) and 0x157248-0x15725C builds 0x40080 and 0x10080 in the other order"
+52,00157568,FUN_00157568,near_miss,2,"3 forms. Two words, the order of two stack stores (sp+8, sp+12). It matched only with the two register values as an array, which nothing in the game shows"
+52,00157cb0,FUN_00157cb0,match,0,written from its own code; no mm version
+52,001582d8,FUN_001582d8,match,0,written from its own code; no mm version
+52,0015aca0,FUN_0015aca0,match,0,written from its own code; no mm version
+52,0015b8f0,FUN_0015b8f0,match,0,written from its own code; no mm version
+52,0015ba74,FUN_0015ba74,match,0,written from its own code; no mm version
+52,001607cc,FUN_001607cc,match,0,written from its own code; no mm version
+52,00160dd4,FUN_00160dd4,near_miss,6,3 forms. only the order at 0x160de4-0x160df8: the game stores both zero counts before loading modelCount and sets i with its own mov; armcc loads modelCount first and copies the zero. All three forms give the same code
+52,0016ea50,FUN_0016ea50,match,0,written from its own code; no mm version
+52,0017de68,FUN_0017de68,skipped,,"the row holds two functions: 0x17DE68, whose tail call is a NOP, and the function at 0x17DE74. No branch or literal in the image reaches the second"
+52,001617e4,FUN_001617e4,match,0,written from its own code; no mm version
+52,001743c0,FUN_001743c0,match,0,candidate name mm CollisionCheck_InitContext (z_collision_check.c): same body
+52,0016241c,FUN_0016241c,near_miss,5,"3 forms. The row holds a NOP tail call and the function at 0x162420. That one differs in the range test at 0x162458: the game branches (bhi, ldr, cmp, bcs), armcc 5.04 predicates (ldrls, cmpls). FUN_001623c4 beside it has the game's form on RVCT 4.1. Library code"
+52,00164c90,FUN_00164c90,near_miss,18,"3 forms. The reads and conditional swaps are the game's, but armcc 5.04 merges the two flag branches for count and offset (0x164CD4, 0x164CF0) and turns the last bound checks into cmpls (0x164D5C). It may be RVCT 4.1 code"
+52,00164d90,FUN_00164d90,near_miss,28,"3 forms. 36 words against 37. The game keeps zero in r8 across the call, loads the three stack words first (0x164DD8) and builds the params address as base + (4 + index * 28)"
+52,0016529c,FUN_0016529c,near_miss,3,"3 forms. The row holds a NOP tail call and the function at 0x1652A0. That one has the game's order of stores; the saved registers of its two arguments are swapped (mov r5, r2; mov r6, r1 at 0x1652AC)"
+52,0016539c,FUN_0016539c,near_miss,28,"3 forms. The game keeps the buffer size 256 in r7, computes size - 1 before the loop (0x1653D8) and takes the minimum in r8 each pass; armcc folds 255. Likely a string class's copy that no header has"
+52,001667e4,FUN_001667e4,blocked,0,"library code (SDK, sound library or C++ runtime) by its neighbours and callees, not the game's own; the C gives the same bytes"
+52,001667f0,FUN_001667f0,blocked,0,"library code (SDK, sound library or C++ runtime) by its neighbours and callees, not the game's own; the C gives the same bytes"
+52,0016a3c0,FUN_0016a3c0,blocked,0,"library code (SDK, sound library or C++ runtime) by its neighbours and callees, not the game's own; the C gives the same bytes"
+52,00167880,FUN_00167880,match,0,written from its own code; no mm version
+52,00167998,FUN_00167998,near_miss,34,"3 forms. The game loads the header 0xF0101, builds 0xF0103 from it before the branch and reads the enable byte before the first store; armcc hoists neither constant"
+52,00167c8c,FUN_00167c8c,match,0,written from its own code; no mm version
+52,001681d0,FUN_001681d0,match,0,written from its own code; no mm version
+52,0016ad90,FUN_0016ad90,match,0,written from its own code; no mm version
+52,0016ae84,FUN_0016ae84,near_miss,15,"3 forms. 48 words against 47: r4 and r5 swapped between gNngxState and the list (0x16AE90-0x16AF30), an extra uxth before the output width's store (0x16AEBC) and one orr and strh in the other order. Graphics driver code, likely RVCT 4.1's"
+52,0016bc8c,FUN_0016bc8c,blocked,0,"library code (SDK, sound library or C++ runtime) by its neighbours and callees, not the game's own; the C gives the same bytes"
+52,0016beec,FUN_0016beec,skipped,,"handwritten assembly: no prologue, takes its state in r3-r7 and r9 (bit count, bit buffer, output pointer) that the caller keeps with ldm/stm r2, branches into the middle of another row (0x16be9c, 0x16bee4) and ends with ldmdb r2; bx lr. No C gives this calling convention"
+52,0016bf64,FUN_0016bf64,skipped,,"handwritten assembly: SIMD unpacking with pkhbt/pkhtb/uxtb16/strd/pld, stores sp of its own at [sp, #32] after push {r4-fp, ip, lr} and returns by pop {..., ip, pc}, add r0, r0, #0; no ARM C from armcc 5.04 has this register use"
+52,0016c230,FUN_0016c230,skipped,,"handwritten assembly: SIMD unpacking with pkhbt/pkhtb/uxtb16/strd/pld, push {r4-fp, ip, lr} with pop {..., ip, pc}, a loop over r1 - r0; a sibling of 0x16bf64 with a different stride"
+52,0016ff64,FUN_0016ff64,skipped,,"table row that is not a whole function: starts mid-computation (vmlagt on the flags set at 0x16ff58, the row before ends with vnmlsle at 0x16ff60), no prologue, reads r4, r6, s17, s18, branches to 0x17007c and 0x1702ec outside the row"
+52,00171b40,FUN_00171b40,near_miss,12,"3 forms. 36 words against 40: the game keeps the stores of the unscaled color (0x171B84-0x171B94) before the scaled ones, and armcc drops them. Some color class or helper whose stores stay; no header has it"
+52,00171ea8,TransitionFade_Draw,near_miss,25,"3 forms. The game stores the unscaled color (0x171EF4-0x171F10) and then the scaled one, with self in r5 and the color's pointer in r4; armcc drops the unscaled stores"
+52,00172bf4,FUN_00172bf4,near_miss,2,"3 forms. In the second loop the game has cmp r0, #0 and mov r1, r0 (0x172C8C, 0x172C98) where the first copy, and armcc for both, has movs r1, r0. The rooms are reached by a cast of &play->roomNum until PlayState has a room type"
+52,00173968,FUN_00173968,match,0,mm View_SetPerspective (src/code/z_view.c) also sets view->flags; MM3D does not (0x173968-0x173970)
+52,0017f7e4,FUN_0017f7e4,match,0,written from its own code; no mm version
+52,001eea9c,FUN_001eea9c,match,0,written from its own code; no mm version
+52,0017adcc,FUN_0017adcc,blocked,0,"library code (SDK, sound library or C++ runtime) by its neighbours and callees, not the game's own; the C gives the same bytes"
+52,0017bcfc,FUN_0017bcfc,near_miss,31,"3 forms. Registers: the game keeps self in r5 and tag in r4, armcc the other way round, which moves about 25 words. Frame heap code like FUN_0017bc34, which matches only on RVCT 4.1"
+52,0017c73c,FUN_0017c73c,near_miss,13,"3 forms. The game loads -1 twice, for the timeout's r2 and r3 and again for the store at +0x10; armcc keeps it in one register and reuses it"
+52,0017d6ac,FUN_0017d6ac,near_miss,2,"3 forms. two words swapped: the game has add r0, r0, #8 before mov r3, #0x138; the C the other way. SDK-like sound code (may need RVCT 4.1)"
+52,0017e448,FUN_0017e448,match,0,written from its own code; no mm version
+52,0017e958,FUN_0017e958,match,0,written from its own code; no mm version
+52,0017e974,FUN_0017e974,match,0,written from its own code; no mm version
+52,0017ff1c,FUN_0017ff1c,near_miss,2,"3 forms. the game keeps the zero in r2 (0x17ff1c), the C r1: something holds r1, which suggests a second argument the function does not use; no caller or vtable shows the signature, so none was added"
+52,00181f5c,FUN_00181f5c,match,0,written from its own code; no mm version
+52,0018218c,FUN_0018218c,match,0,written from its own code; no mm version
+52,0018a71c,FUN_0018a71c,match,0,none (mm src/code/z_view.c View_SetDistortionSpeed)
+52,0018efdc,FUN_0018efdc,match,0,none (mm src/code/z_play.c Play_GetActiveCamId)
+52,0018fd94,FUN_0018fd94,match,0,none (mm src/code/z_bgcheck.c)
+52,0048b90c,Camera_CalcDefaultYaw,near_miss,11,"3 forms. mm's Camera_CalcDefaultYaw. Registers and order in the two attenuation calls. It matched only with yawDiffToTarget computed once before the test where mm writes it in both branches, a reordering the game's code does not show"
+52,0059c340,FUN_0059c340,match,0,written from its own code; no mm version
+52,001913d0,FUN_001913d0,near_miss,2,"3 forms. The two argument moves at 0x1913DC and 0x1913E0 are swapped. It matched only through an inline helper used once, of which the game shows no copy"
+52,00191858,FUN_00191858,match,0,written from its own code; no mm version
+52,00193ce4,FUN_00193ce4,near_miss,14,"3 forms. 51 words against 54. The game sets r6 = 0 at 0x193cf8 and returns mov r0,r6; in the same-id branch it keeps a second copy of the settings test (0x193d18-0x193d4c) that shares the Stop call at 0x193d3c, with removed-call nops at 0x193d3c/0x193d44/0x193d48/0x193d90; self stays in ip. Likely an inlined Stop/apply method of a sound class whose shape (and compiler) is not known"
+52,00199350,FUN_00199350,near_miss,27,"3 forms. 69 words against 63: the game has mov r0, r0 at 0x199354 before its push, removed calls at 0x199390 and 0x199394, and a loop entered at its test (0x1993A8). Library code; the units in src/sdk match on RVCT 4.1"
+52,0019991c,FUN_0019991c,near_miss,6,"3 forms. The game loads the frame into s16 (vpush d8, vldr at 0x199938) before bl FUN_001c667c and compares after; 0x195cd4, 0x600514 and 0x6005c8 do the same. armcc calls first and loads after in all three forms. A local holding the frame would give it but exists only for the order; a UiAnimPlayer inline that the original had is the likely cause"
+52,0019bc8c,FUN_0019bc8c,skipped,,"not a whole function: it starts inside a loop (add fp,#16; subs ip,#16; bne 0x19bc70, and a bne to 0x19bc68 in the row above), then pop {ip}, ends pop {r4-ip,lr}; bx lr, and a data table follows from 0x19bcc4"
+52,0019c4b8,FUN_0019c4b8,skipped,,"handwritten assembly of the video decoder: a lone mov pc, lr (armcc returns with bx lr)"
+52,0019c8b8,FUN_0019c8b8,skipped,,"handwritten assembly of the video decoder: takes its pointer in fp with no prologue, reads 8 bytes of the row above (fp-0x400), stores them down 8 rows and returns with mov pc, lr"
+52,0019c904,FUN_0019c904,skipped,,"handwritten assembly of the video decoder: takes its pointer in fp; for 8 rows copies the byte at fp-1 into 8 bytes at stride 0x400, then sub fp,#0x2000; returns with mov pc, lr"
+52,0019ed70,FUN_0019ed70,skipped,,"handwritten assembly of the video decoder: takes a value in r4, not an argument register, clamps it to 12..52, stores it at r0+0x48, builds 16 words at r0+0x178 and 64 at r0+0x78 from pc-relative tables and writes 9 to r0+0x51..0x54, 0x58, 0x60, 0x68, 0x70; called from 0x19bae4"
+52,0019ee3c,FUN_0019ee3c,skipped,,"handwritten assembly of the video decoder: 16-wide vertical average of rows in a loop (r2 -= 2) after push {r5,r6}, using registers without saving them; returns with mov pc, lr"
+52,0019eecc,FUN_0019eecc,skipped,,"handwritten assembly of the video decoder: 16-wide horizontal half-pel average (ldm of 4 words and ldrb at +16), no prologue, mov pc, lr"
+52,0019f058,FUN_0019f058,skipped,,"handwritten assembly of the video decoder: 16-wide copy from a source 1 byte past alignment (sub r0,#1, then shifts by 8), no prologue, mov pc, lr"
+52,0019f198,FUN_0019f198,skipped,,"handwritten assembly of the video decoder: 16-wide half-pel average from a source unaligned by 1 (ldrh at +16, shifts by 8 and 16, sl as a scratch register unsaved)"
+52,0019f3ac,FUN_0019f3ac,skipped,,"handwritten assembly of the video decoder: 16-wide copy from a source 2 bytes past alignment (ldrh, ldm, ldrh), no prologue, mov pc, lr"
+52,0019f4ec,FUN_0019f4ec,skipped,,"handwritten assembly of the video decoder: 16-wide half-pel average from a source 2 bytes past alignment, ip and others used unsaved, mov pc, lr"
+52,0019f820,FUN_0019f820,skipped,,"handwritten assembly of the video decoder: 16-wide half-pel average from a source 3 bytes past alignment (add r0,#1, then ldrb [r0,#-1]), no prologue, mov pc, lr"
+52,0019f9d4,FUN_0019f9d4,skipped,,"handwritten assembly of the video decoder: 8-wide vertical average that returns with moveq pc, lr in the middle of its loop"
+52,0019fa7c,FUN_0019fa7c,skipped,,"handwritten assembly of the video decoder: 8-wide horizontal then vertical average, moveq pc, lr inside, looping back to 0x19fab0"
+52,0019fb78,FUN_0019fb78,skipped,,"handwritten assembly of the video decoder: 8-wide vertical average of a source unaligned by 1, returning with moveq pc, lr"
+52,0019fc20,FUN_0019fc20,skipped,,"handwritten assembly of the video decoder: 8-wide horizontal average of a source unaligned by 1 (ldrh at +8), no prologue, mov pc, lr"
+52,0019fc74,FUN_0019fc74,skipped,,"Handwritten assembly. Uses r4, r7, r8, r9 and sl with no push; returns with moveq pc, lr at 0x19fd10 and mov pc, lr at 0x19fd6c; reads another function's literal pool. Reads 10 bytes from r0-1 (ldm plus ldrh at +8), filters along the row twice, adds the next row and stores 8 bytes."
+52,0019fda0,FUN_0019fda0,skipped,,"Handwritten assembly. Uses r4, r7, r8 and r9 with no push; returns with moveq pc, lr at 0x19fe00 and mov pc, lr at 0x19fe40; reads another function's pool. Gathers 8 bytes as ldrh, ldr, ldrh (source two bytes past a word), halves them, adds the next row and stores 8 bytes."
+52,0019fe44,FUN_0019fe44,skipped,,"Handwritten assembly. Uses r4, r9 and sl with no push; returns with mov pc, lr at 0x19fe90; reads another function's pool. Averages each of 8 bytes with its right neighbour (ldrh at r0-2 and ldm of two words after add r0, #2) and stores 8 bytes per row."
+52,0019fe94,FUN_0019fe94,skipped,,"Handwritten assembly. Uses r4, r7, r8, r9 and sl with no push; returns with moveq pc, lr at 0x19ff28 and mov pc, lr at 0x19ff80; reads another function's pool. Same row average of a two-byte-offset source as 0x19fe44, then halves again, adds the next row and stores 8 bytes."
+52,0019ffb4,FUN_0019ffb4,skipped,,"Handwritten assembly. Uses r4, r7, r8 and r9 with no push; returns with moveq pc, lr at 0x1a0010 and mov pc, lr at 0x1a004c; reads another function's pool. Realigns 8 bytes from ldrb at r0-1 and two words (shifts 8 and 24), halves, adds the next row and stores 8 bytes."
+52,001a0050,FUN_001a0050,skipped,,"Handwritten assembly. Uses r4 and r9 with no push; returns with mov pc, lr at 0x1a0090; reads another function's pool. Halves ldrb at r0-1 and two words, adds the byte-shifted neighbours and stores 8 bytes per row."
+52,001a0094,FUN_001a0094,skipped,,"Handwritten assembly. Uses r4, r7, r8 and r9 with no push; returns with moveq pc, lr at 0x1a0110 and mov pc, lr at 0x1a015c; reads another function's pool. The row filter of 0x1a0050, halved again and added to the next row; 8 bytes stored."
+52,001a01e4,FUN_001a01e4,skipped,,"Handwritten assembly. Uses r7 and r9 with no push; returns with moveq pc, lr at 0x1a0234 and mov pc, lr at 0x1a0268; reads another function's pool. Reads ldr plus ldrb at +4, averages with the right neighbour, then with the next row."
+52,001a0294,FUN_001a0294,skipped,,"Handwritten assembly. Uses r7 and r9 with no push; returns with moveq pc, lr at 0x1a02d8 and mov pc, lr at 0x1a0304; reads another function's pool. Takes ldr at r0-1 and ldrb at +4, shifts out the first byte, halves and adds the next row."
+52,001a0344,FUN_001a0344,skipped,,"Handwritten assembly. Uses r7, r9 and sl with no push; returns with moveq pc, lr at 0x1a03a8 and mov pc, lr at 0x1a03e4; reads another function's pool. Reads ldr plus ldrh at +4 from r0-1, filters with 8 and 16 bit shifts, halves and adds the next row."
+52,001a0408,FUN_001a0408,skipped,,"Handwritten assembly. Uses r7 and r9 with no push; returns with moveq pc, lr at 0x1a0440 and mov pc, lr at 0x1a0468; reads another function's pool. Joins two ldrh (post-index +2 then -2), halves and adds the next row."
+52,001a04a0,FUN_001a04a0,skipped,,"Handwritten assembly. Uses r7, r9 and sl with no push; returns with moveq pc, lr at 0x1a04f4 and mov pc, lr at 0x1a0528; reads another function's pool. ldrh at r0-2 and a post-indexed ldr, averaged with the right neighbour, then with the next row."
+52,001a054c,FUN_001a054c,skipped,,"Handwritten assembly. Uses r7 and r9 with no push; returns with moveq pc, lr at 0x1a0580 and mov pc, lr at 0x1a05a4; reads another function's pool. Joins ldrb at r0-1 with a post-indexed ldr (shift 8), halves and adds the next row."
+52,001a05d8,FUN_001a05d8,skipped,,"Handwritten assembly. Uses r7 and r9 with no push; returns with moveq pc, lr at 0x1a0624 and mov pc, lr at 0x1a0654; reads another function's pool. ldrb at r0-1 and ldr, averaged with the right neighbour, then with the next row."
+52,001a0674,FUN_001a0674,skipped,,"Handwritten assembly. Uses r7 with no push; returns with moveq pc, lr at 0x1a06a0 and mov pc, lr at 0x1a06c4; reads another function's pool. ldrh per row, halved, added to the next row and stored with strh."
+52,001a06fc,FUN_001a06fc,skipped,,"Handwritten assembly. Uses r7 and r9 with no push; returns with moveq pc, lr at 0x1a0750 and mov pc, lr at 0x1a0788; reads another function's pool. ldrh plus ldrb at +2, averaged with the right neighbour, then with the next row; strh."
+52,001a07b0,FUN_001a07b0,skipped,,"Handwritten assembly. Uses r7 and r9 with no push; returns with moveq pc, lr at 0x1a07e8 and mov pc, lr at 0x1a0810; reads another function's pool. Joins two ldrb (the second post-indexed by 0x400), halves, adds the next row; strh."
+52,001a084c,FUN_001a084c,skipped,,"Handwritten assembly. Uses r7, r9 and sl with no push; returns with moveq pc, lr at 0x1a08a8 and mov pc, lr at 0x1a08e4; reads another function's pool. The table row also holds a second routine at 0x1a08e8-0x1a08f8 (an ldrb/strb column copy), so the row is two entry points."
+52,001a095c,FUN_001a095c,skipped,,"Handwritten assembly. Uses r7 and r9 with no push; returns with moveq pc, lr at 0x1a0990 and mov pc, lr at 0x1a09b8. Averages two neighbouring bytes and the next row. The table row also holds 17 data words after the last return (0x1a09bc-0x1a09fc: one word, then sixteen 0xffffffff)."
+52,001a228c,FUN_001a228c,skipped,,"Not a whole function, and handwritten: branches back to 0x1a2270 (bne at 0x1a2294) and 0x1a2268 (bne at 0x1a22ac), pops r4-r9, sl, fp, ip and lr pushed at 0x1a20e4, and returns at 0x1a22c0. Data follows from 0x1a22c4."
+52,001a2eb8,FUN_001a2eb8,skipped,,"Handwritten assembly. Takes its argument in fp, uses r4, r5 and r7 with no push and returns with mov pc, lr at 0x1a2f00. Loads the 8 bytes at fp-256 and stores them into 8 rows."
+52,001a2f04,FUN_001a2f04,skipped,,"Handwritten assembly. Takes its argument in fp, uses r6 and r7 with no push and returns with mov pc, lr at 0x1a2fc8. For each of 8 rows repeats the byte at fp-1 across 8 bytes, then puts fp back with sub fp, fp, #0x800."
+52,001a4150,FUN_001a4150,skipped,,"Handwritten assembly. Takes its argument in fp, uses r6 with no push and returns with mov pc, lr at 0x1a4194. For each of 4 rows repeats the byte at fp-1 across a word (str with post-index 0x100), then sub fp, fp, #0x400."
+52,001a543c,FUN_001a543c,skipped,,"Handwritten assembly. Pushes only r5 and r6 while using r4, r7, r8, r9 and sl; returns with mov pc, lr at 0x1a54c8; reads another function's pool. Averages each 16-byte row with the next, two rows per pass (subs r2, r2, #2)."
+52,001a54cc,FUN_001a54cc,skipped,,"Handwritten assembly. Uses r4, r7, r8 and r9 with no push; returns with mov pc, lr at 0x1a5520; reads another function's pool. Reads four words and ldrb at +16, averages each byte with its right neighbour and stores 16 bytes."
+52,001a5658,FUN_001a5658,skipped,,"Handwritten assembly. Uses r4, r7, r8 and r9 with no push and returns with mov pc, lr at 0x1a5698. ldm of four words at r0-1 plus ldrb at +16, shifted by 8 and 24, stored with stm."
+52,001a5798,FUN_001a5798,skipped,,"Handwritten assembly. Uses r4, r7, r8, r9 and sl with no push; returns with mov pc, lr at 0x1a5810; reads another function's pool. Reads four words and ldrh at +16 from r0-1, filters with 8 and 16 bit shifts and stores 16 bytes."
+52,001a59ac,FUN_001a59ac,skipped,,"Handwritten assembly. Uses r4, r7, r8 and r9 with no push and returns with mov pc, lr at 0x1a59ec. Joins ldrh at r0-2, three words and ldrh at +12 with 16-bit shifts and stores 16 bytes."
+52,001a5aec,FUN_001a5aec,skipped,,"handwritten assembly: writes r4, r7-r9 and sl with no push and returns with mov pc, lr (0x1a5b60). Averages each pixel with its right neighbour, 16 wide, source 2 mod 4 (add r0,#2; ldrh [r0,#-2]; ldm of four words)"
+52,001a5e20,FUN_001a5e20,skipped,,"handwritten assembly: writes r4 and r7-r9 with no push, returns with mov pc, lr (0x1a5e78). Horizontal neighbour average, 16 wide, source 3 mod 4 (ldrb [r0,#-1] then ldm of four words, joined with lsl #8 and lsr #24)"
+52,001a5fd4,FUN_001a5fd4,skipped,,"handwritten assembly: writes r4, r7, r8 with no push and leaves from the middle with moveq pc, lr (0x1a600c). Averages each row with the next, 8 wide, word-aligned source, the loop unrolled for two rows with the previous row held in registers"
+52,001a607c,FUN_001a607c,skipped,,"handwritten assembly: writes r4 and r7-r9 with no push, moveq pc, lr at 0x1a60f4. Averages right neighbours then adjacent rows, 8 wide, word-aligned source"
+52,001a6178,FUN_001a6178,skipped,,"handwritten assembly: writes r4 and r7-r9 with no push, moveq pc, lr at 0x1a61dc. Averages adjacent rows, 8 wide"
+52,001a6220,FUN_001a6220,skipped,,"handwritten assembly: writes r4, r9 and sl with no push, returns with mov pc, lr (0x1a6270). Horizontal neighbour average, 8 wide, one row read per row written"
+52,001a6274,FUN_001a6274,skipped,,"handwritten assembly: writes r4, r7-r9 and sl with no push, moveq pc, lr at 0x1a6310. Horizontal then vertical average, 8 wide, source 1 mod 4"
+52,001a63a0,FUN_001a63a0,skipped,,"handwritten assembly: writes r4 and r7-r9 with no push, moveq pc, lr at 0x1a6400. Averages adjacent rows, 8 wide; ldrh r9,[r0],#-6 rewinds the source pointer before adding 0x100"
+52,001a6444,FUN_001a6444,skipped,,"handwritten assembly: writes r4, r9 and sl with no push, returns with mov pc, lr (0x1a6490). Horizontal neighbour average, 8 wide"
+52,001a6494,FUN_001a6494,skipped,,"handwritten assembly: writes r4, r7-r9 and sl with no push, moveq pc, lr at 0x1a6528. Horizontal then vertical average, 8 wide, source 2 mod 4"
+52,001a65b4,FUN_001a65b4,skipped,,"handwritten assembly: writes r4 and r7-r9 with no push, moveq pc, lr at 0x1a6610. Averages adjacent rows, 8 wide"
+52,001a6650,FUN_001a6650,skipped,,"handwritten assembly: writes r4 and r9 with no push, returns with mov pc, lr (0x1a6690). Horizontal neighbour average, 8 wide"
+52,001a6694,FUN_001a6694,skipped,,"handwritten assembly: writes r4 and r7-r9 with no push, moveq pc, lr at 0x1a6710. Horizontal then vertical average, 8 wide, source 3 mod 4"
+52,001a67e4,FUN_001a67e4,skipped,,"handwritten assembly: writes r7 and r9 with no push, moveq pc, lr at 0x1a6834. Horizontal then vertical average, 4 wide, word-aligned source"
+52,001a6894,FUN_001a6894,skipped,,"handwritten assembly: writes r7 and r9 with no push, moveq pc, lr at 0x1a68d8. Averages adjacent rows, 4 wide"
+52,001a6944,FUN_001a6944,skipped,,"handwritten assembly: writes r7, r9 and sl with no push, moveq pc, lr at 0x1a69a8. Horizontal then vertical average, 4 wide"
+52,001a6a08,FUN_001a6a08,skipped,,"handwritten assembly: writes r7 and r9 with no push, moveq pc, lr at 0x1a6a40. Averages adjacent rows, 4 wide"
+52,001a6aa0,FUN_001a6aa0,skipped,,"handwritten assembly: writes r7, r9 and sl with no push, moveq pc, lr at 0x1a6af4. Horizontal then vertical average, 4 wide"
+52,001a6b4c,FUN_001a6b4c,skipped,,"handwritten assembly: writes r7 and r9 with no push, moveq pc, lr at 0x1a6b80. Averages adjacent rows, 4 wide"
+52,001a6bd8,FUN_001a6bd8,skipped,,"handwritten assembly: writes r7 and r9 with no push, moveq pc, lr at 0x1a6c24. Horizontal then vertical average, 4 wide"
+52,001a6c74,FUN_001a6c74,skipped,,"handwritten assembly: writes r7 with no push, leaves from the middle with moveq pc, lr (0x1a6ca0) and ends with mov pc, lr. Averages adjacent rows, 2 wide"
+52,001a6cfc,FUN_001a6cfc,skipped,,"handwritten assembly: writes r7 and r9 with no push, moveq pc, lr at 0x1a6d50. Horizontal then vertical average, 2 wide"
+52,001a6db0,FUN_001a6db0,skipped,,"handwritten assembly: writes r7 and r9 with no push, moveq pc, lr at 0x1a6de8. Averages adjacent rows, 2 wide"
+52,001a6e4c,FUN_001a6e4c,skipped,,"handwritten assembly: writes r7, r9 and sl with no push, moveq pc, lr at 0x1a6ea8. First routine averages horizontally then vertically, 2 wide, odd source (ldrh [r0,#1]); the second entry (ldrb/strb) has its own mov pc, lr, so the row is also not one function"
+52,001a6f5c,FUN_001a6f5c,skipped,,"handwritten assembly: writes r7 and r9 with no push, moveq pc, lr at 0x1a6f90. Averages two bytes per row then adjacent rows, 1 wide (lsr #1 steps)"
+52,001a888c,FUN_001a888c,skipped,,"not a whole function, and handwritten: the row starts with add fp,fp,#16 and branches back to 0x1a8870 in the preceding row, then pops the registers pushed at 0x1a86e4 and returns (0x1a88c0); a data table follows at 0x1a88c4"
+52,001a94b8,FUN_001a94b8,skipped,,"handwritten assembly: reads its pointer from fp, writes r4, r5 and r7 with no push and returns with mov pc, lr (0x1a9500). Copies the 8 bytes at fp-0x200 into the eight rows from fp"
+52,001a9504,FUN_001a9504,skipped,,"handwritten assembly: reads and advances fp, writes r6 and r7 with no push and returns with mov pc, lr (0x1a95c8). For each of 8 rows it repeats the byte at fp-1 across 8 bytes, then restores fp (sub fp,fp,#0x1000)"

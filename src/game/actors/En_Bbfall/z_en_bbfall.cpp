@@ -12,7 +12,9 @@
  * EnBbfall_Damage first updates the skeleton itself (MM3D's own: the damage animation, index 2, morphs back to flying
  * once it ends) and inlines EnBbfall_SetupDown (static here), which plays the flying animation by index, sets the
  * timer to 300 (mm's 200) and stores speed, timer, gravity and the flame's scale before the flame's opacity and acFlags
- * (mm: opacity and acFlags right after the timer). */
+ * (mm: opacity and acFlags right after the timer).
+ * EnBbfall_Destroy also frees MM3D's pair of models at 0x7B4 (0x3CB8F4), the model at 0x7B8 (0x3CB918), the four at
+ * 0x7BC (0x3CB938) and the skeleton (0x3CB954). */
 #include "game/actors/En_Bbfall/z_en_bbfall.h"
 
 extern "C" {
@@ -173,5 +175,22 @@ void EnBbfall_Damage(EnBbfall* self, PlayState* play) {
             EnBbfall_SetupDown(self);
         }
     }
+}
+
+void EnBbfall_Destroy(Actor* thisx, PlayState* play) {
+    EnBbfall* self = (EnBbfall*)thisx;
+
+    Collider_DestroyJntSph(play, &self->collider);
+    if (self->pair != NULL) {
+        FUN_005efcec(self->pair);
+        FUN_001dace8(D_0072F7F0, self->pair);
+        self->pair = NULL;
+    }
+    if (self->unk_7B8 != NULL) {
+        FUN_0020b8b8(FUN_001f1398(), self->unk_7B8);
+        self->unk_7B8 = NULL;
+    }
+    FUN_004ff040(thisx, ARRAY_COUNT(self->models), self->models);
+    FUN_001fd148(&self->skelAnime);
 }
 }

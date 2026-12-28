@@ -9,7 +9,7 @@
  * second argument (1 and 0). BgLadder_Draw is not ported.
  * BgLadder_Init takes play as play2, with mm's usual alias for it (mm's own has none): play2 goes to every call that
  * takes play whole. Size is an s32 because a C++ conversion to mm's BgLadderSize reads params as a byte.
- */
+ * FUN_003c4424 (mm's BgLadder_Destroy) also frees MM3D's model (0x3C4440). */
 #include "game/actors/Bg_Ladder/z_bg_ladder.h"
 
 extern "C" {
@@ -91,5 +91,12 @@ void BgLadder_FadeIn(BgLadder* self, PlayState* play) {
         self->dyna.actor.flags &= ~ACTOR_FLAG_UPDATE_CULLING_DISABLED; // always update = off
         self->action = BgLadder_DoNothing;
     }
+}
+
+void FUN_003c4424(Actor* thisx, PlayState* play) {
+    BgLadder* self = (BgLadder*)thisx;
+
+    DynaPoly_DeleteBgActor(play, &play->colCtx.dyna, self->dyna.bgId);
+    func_0048E654(&self->model);
 }
 }

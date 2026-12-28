@@ -29,6 +29,7 @@
 #define ITEM_PICTOGRAPH_BOX 0x0D
 #define ITEM_HOOKSHOT 0x0F
 #define ITEM_BOTTLE 0x12 // empty
+#define ITEM_SHIELD_MIRROR 0x52
 #define ITEM_POTION_RED 0x13
 #define ITEM_POTION_GREEN 0x14
 #define ITEM_POTION_BLUE 0x15
@@ -54,6 +55,7 @@
 #define ITEM_MASK_DEKU 0x32
 #define ITEM_MASK_FIERCE_DEITY 0x35
 #define ITEM_MASK_TRUTH 0x36
+#define ITEM_MASK_ALL_NIGHT 0x38
 #define ITEM_MASK_BUNNY 0x39
 #define ITEM_SKULL_TOKEN 0x6E
 #define ITEM_MASK_COUPLE 0x3F
@@ -165,7 +167,9 @@ typedef struct EnItem00 {
     /* 0x208 */ f32 unk154;
     /* 0x20C */ ColliderCylinder collider;
     /* 0x264 */ s8 unk1A4;
-} EnItem00; // size = 0x268 (at least)
+    /* 0x265 */ char unk_265[0x3];
+    /* 0x268 */ void* model; // MM3D's
+} EnItem00;                  // size = 0x26C
 
 // What an actor gives (Actor_OfferGetItem); from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64item.h, as far
 // as it is used.

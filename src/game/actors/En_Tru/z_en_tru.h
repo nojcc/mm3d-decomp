@@ -28,9 +28,11 @@ typedef struct EnTruUnkStruct {
 typedef struct EnTru {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x284 */ char unk_284[0xC80];
+    /* 0x284 */ char unk_284[0xA90];
+    /* 0xD14 */ FaceAnimations faceAnims;
     /* 0xF04 */ EnTruActionFunc actionFunc;
-    /* 0xF08 */ char unk_F08[0x6C];
+    /* 0xF08 */ ColliderSphere collider;
+    /* 0xF70 */ char unk_F70[0x4];
     /* 0xF74 */ s32 msgScriptPos;
     /* 0xF78 */ char unk_F78[0xC];
     /* 0xF84 */ Vec3f unk_1F8; // mm's offset
@@ -52,6 +54,9 @@ typedef struct EnTru {
     /* 0xFC8 */ char unk_FC8[0x10];
     /* 0xFD8 */ s32 unk_390;
     /* 0xFDC */ EnTruUnkStruct unk_394[30];
+    /* 0x157C */ void* unk_157C;
+    /* 0x1580 */ void* unk_1580;
+    /* 0x1584 */ void* unk_1584;
 } EnTru;
 
 typedef enum {

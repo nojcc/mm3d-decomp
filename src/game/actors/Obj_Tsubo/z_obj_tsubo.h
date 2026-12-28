@@ -23,8 +23,11 @@ typedef void (*ObjTsuboActionFunc)(struct ObjTsubo*, PlayState*);
 typedef struct ObjTsubo {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ ObjTsuboActionFunc actionFunc;
-    /* 0x1FC */ char unk_1FC[0x5C];
+    /* 0x1FC */ ColliderCylinder cylinderCollider;
+    /* 0x254 */ char unk_254[0x4];
     /* 0x258 */ s8 unk_258; // mm's unk_195
+    /* 0x259 */ char unk_259[0x7];
+    /* 0x260 */ void* model; // MM3D's
 } ObjTsubo;
 
 void ObjTsubo_Draw(Actor* thisx, PlayState* play);             // 0x4391FC

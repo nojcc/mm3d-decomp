@@ -4,15 +4,7 @@
  * (0x3ED6FC): plays one of the actor's 12 animations. FUN_003edca4 (0x3EDCA4): plays one of the actor's animations.
  * Written from the game's code. */
 #include "global.h"
-
-struct Unk2F71F4 {
-    /* 0x000 */ Actor actor;
-    /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x284 */ char unk_284[0x3C8];
-    /* 0x64C */ s32 animIndex;
-    /* 0x650 */ char unk_650[8];
-    /* 0x658 */ f32 animEndFrame;
-}; // size = 0x65C
+#include "game/actors/En_Hidden_Nuts/z_en_hidden_nuts.h"
 
 struct Unk2F7280 {
     /* 0x000 */ Actor actor;
@@ -42,7 +34,7 @@ struct Unk3EDCA4 {
 
 extern "C" {
 
-void FUN_002f71f4(Unk2F71F4* self, s32 animIndex) {
+void FUN_002f71f4(EnHiddenNuts* self, s32 animIndex) {
     f32 startFrame = 0.0f;
     f32 morphFrames = -4.0f;
     self->animIndex = animIndex;

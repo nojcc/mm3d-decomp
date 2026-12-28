@@ -229,7 +229,9 @@ typedef struct CollisionCheckContext {
     /* 0x1C4 */ Collider* colOC[50];
     /* 0x28C */ s32 colLineCount;
     /* 0x290 */ OcLine* colLine[3];
-} CollisionCheckContext; // size = 0x29C
+    /* 0x29C */ s32 unk_29C; // MM3D's from here on: FUN_001743cc clears it all
+    /* 0x2A0 */ s32 unk_2A0[32];
+} CollisionCheckContext; // size = 0x320
 
 typedef enum ColliderShape {
     /* 0 */ COLSHAPE_JNTSPH,

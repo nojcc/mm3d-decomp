@@ -7,7 +7,8 @@
  * EnDg_SetupTalk) tests index < ENDG_INDEX_RACETRACK_13 + 1 (mm: <= ENDG_INDEX_RACETRACK_13). EnDg_ApproachPlayer
  * sets only gravity (mm also zeroes velocity.y) and inlines EnDg_PlaySfxBark (static). EnDg_TryPickUp (NON_MATCHING)
  * reads mm's file statics sIsAnyDogHeld and sSelectedRacetrackDogInfo from PlayState, copies the dog's info one field
- * at a time (the game reloads index for each), and sets MM3D's unk_7E4 when the dog is picked up. */
+ * at a time (the game reloads index for each), and sets MM3D's unk_7E4 when the dog is picked up.
+ * FUN_002dba04 (mm's EnDg_Destroy) frees the skeleton after the collider (0x2DBA28). */
 #include "game/actors/En_Dg/z_en_dg.h"
 
 extern "C" {
@@ -238,5 +239,12 @@ void EnDg_SetupTalk(EnDg* self, PlayState* play) {
     } else {
         Actor_OfferTalk(&self->actor, play, 100.0f);
     }
+}
+
+void FUN_002dba04(Actor* thisx, PlayState* play) {
+    EnDg* self = (EnDg*)thisx;
+
+    Collider_DestroyCylinder(play, &self->collider);
+    FUN_001fd148(&self->skelAnime);
 }
 }

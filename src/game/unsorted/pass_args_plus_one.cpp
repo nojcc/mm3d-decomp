@@ -3,6 +3,7 @@
  * FUN_00156f98 with its five arguments. FUN_005d0b10 (0x5D0B10): calls FUN_005c700c with its four arguments and 3.
  * Written from the game's code. */
 #include "global.h"
+#include "grezzo/gpu_command_buffer.h"
 
 extern "C" {
 
@@ -12,10 +13,8 @@ s32 FUN_001376bc(void* a, void* b, void* c, void* d) {
     return GX_RequestDma(a, b, c, d, 1);
 }
 
-s32 FUN_00156f98(void* a, void* b, void* c, void* d, void* e); // 0x156F98
-
-s32 FUN_001565ac(void* a, void* b, void* c, void* d, void* e) {
-    return FUN_00156f98(a, b, c, d, e);
+void FUN_001565ac(Unk140E10* self, s32 mode, s32 count, s32 type, u32 offset) {
+    FUN_00156f98(self, mode, count, type, offset);
 }
 
 s32 FUN_005c700c(void* a, void* b, void* c, void* d, s32 e); // 0x5C700C

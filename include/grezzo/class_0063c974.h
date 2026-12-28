@@ -18,15 +18,16 @@ struct Unk63C974 : Unk63C814 {
     virtual void vfunc_10(void* a, void* b, void* c, f32 speed, s32 extra); // [4] 0x5FF070
     virtual void vfunc_1C(void* arg);                                       // [7] 0x5FEFE4
 
-    /* 0x170 */ void* player;
+    /* 0x170 */ UiAnimPlayer* player;
     /* 0x174 */ void* anims[4];
-    /* 0x184 */ void* texts[2];
+    /* 0x184 */ TextElement* texts[2];
     /* 0x18C */ u8 unk_18C;
-    /* 0x190 */ s32 unk_190;
-    /* 0x194 */ u8 unk_194;
+    /* 0x190 */ s32 timer; // 60 once a message is shown
+    /* 0x194 */ u8 index;  // which text shows it
 };
 
 extern "C" {
+void FUN_0017e974(Unk63C974* self, s32 textId); // 0x17E974: shows a message
 extern const char* D_00656480[]; // "mapTelop_display", "mapTelop_vanish", "timeTelop_display", "timeTelop_vanish"
 extern const char* D_00656490[]; // "e_map_telop_text", "e_time_telop_text"
 }

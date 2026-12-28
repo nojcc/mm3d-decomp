@@ -79,7 +79,9 @@ typedef struct EnHorse {
     /* 0x1106 */ char unk_1106[0x2];
     /* 0x1108 */ s32 inRace;
     /* 0x110C */ Actor* rider;
-    /* 0x1110 */ char unk_1110[0x68];
+    /* 0x1110 */ char unk_1110[0x50];
+    /* 0x1160 */ s32 cueId;
+    /* 0x1164 */ char unk_1164[0x14];
     /* 0x1178 */ s32 cueChannel;
     /* 0x117C */ char unk_117C[0x4];
     /* 0x1180 */ s32 unk_538; // OBJ_UM_ANIM_*: the animation Obj_Um's cart asks of the horse pulling it

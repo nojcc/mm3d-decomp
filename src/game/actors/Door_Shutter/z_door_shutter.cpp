@@ -44,7 +44,7 @@ void func_808A0F88(DoorShutter* self, PlayState* play) {
 
 static s32 func_808A0900(DoorShutter* self, PlayState* play) {
     TransitionActorEntry* transitionEntry =
-        &play->transitionActorList[DOOR_GET_TRANSITION_ID(&self->slidingDoor.dyna.actor)];
+        &play->transitionActors.list[DOOR_GET_TRANSITION_ID(&self->slidingDoor.dyna.actor)];
     s8 frontRoom = transitionEntry->sides[0].room;
 
     if (frontRoom == transitionEntry->sides[1].room) {

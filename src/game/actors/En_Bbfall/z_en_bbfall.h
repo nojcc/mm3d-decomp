@@ -31,6 +31,10 @@ typedef struct EnBbfall {
     /* 0x600 */ Vec3f bodyPartsVelocity[5];
     /* 0x63C */ char unk_63C[0x68];
     /* 0x6A4 */ ColliderJntSph collider;
+    /* 0x6C4 */ char unk_6C4[0xF0];
+    /* 0x7B4 */ struct ModelPair* pair; // MM3D's
+    /* 0x7B8 */ void* unk_7B8;          // MM3D's: a model of FUN_001f1398's manager
+    /* 0x7BC */ void* models[4];        // MM3D's
 } EnBbfall;
 
 #define NA_SE_EN_BUBLEFALL_APPEAR 0x1000685

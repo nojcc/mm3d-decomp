@@ -1,10 +1,13 @@
 /* armcc 5.04 b82 matched TU. */
 /* FUN_00167580 (0x167580), FUN_001677d4 (0x1677D4), FUN_00167a54 (0x167A54) and FUN_005ecb6c (0x5ECB6C): write PICA200
  * registers through the buffer in use (include/grezzo/gpu_command_buffer.h); gpu_state_writers_2.cpp calls them.
- * Written from the game's code: no zeldaret counterpart. */
+ * Written from the game's code: no zeldaret counterpart.
+ * FUN_00167880 (0x167880): writes a color to the register D_006A41FC has for its index. */
 #include "grezzo/gpu_command_buffer.h"
 
 extern "C" {
+
+extern const u32 D_006A41FC[6]; // 0x6A41FC
 
 void FUN_00167580(Unk140E10* self) {
     u32* cur = GpuCommandBuffer_GetCur(self->cur);
@@ -52,6 +55,16 @@ void FUN_005ecb6c(Unk140E10* self, s32 func) {
     *cur++ = 0x30107;
     *cur++ = op;
     *cur++ = 0x80126;
+    FUN_00167498(self->cur, cur);
+}
+
+void FUN_00167880(Unk140E10* self, s32 index, const Color_RGBAf* color) {
+    u32* cur = GpuCommandBuffer_GetCur(self->cur);
+    u32 value = (u32)(color->r * 255.0f) | (u32)(color->g * 255.0f) << 8 | (u32)(color->b * 255.0f) << 16 |
+                (u32)(color->a * 255.0f) << 24;
+
+    *cur++ = value;
+    *cur++ = D_006A41FC[index] | 0x800F0000;
     FUN_00167498(self->cur, cur);
 }
 }

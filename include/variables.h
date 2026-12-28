@@ -146,10 +146,13 @@ extern const u8 D_00625380[][4];
 extern Vec3f D_00788800;
 
 // The global object at 0x00687DDC, as far as matched code reads it.
+struct Unk1F202C;
+
 typedef struct UnkData_00687DDC {
     /* 0x0 */ void* unk_0; // FUN_001807d8 and FUN_00146190 take it
-    /* 0x4 */ u32 unk_4;
+    /* 0x4 */ void* unk_4; // given back with FUN_001b6574
     /* 0x8 */ f32 unk_8;
+    /* 0xC */ struct Unk1F202C* unk_C; // five of them
 } UnkData_00687DDC;
 
 extern UnkData_00687DDC D_00687DDC;

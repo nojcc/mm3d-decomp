@@ -9,7 +9,8 @@
  * func_80B70FF8 waits for unk_3F2 to pass 8 where mm waits for it to reach 6 (20 fps to 30 fps). func_80B716A8
  * (NON_MATCHING) begins with the half of mm's func_80B72880 that drops the skeleton's truce without the Captain's Hat
  * (calling FUN_0045d368, mm's func_80B70FA0), and inlines func_80B71D8C, func_80B7285C, func_80B72830 and
- * func_80B717C8 (static). */
+ * func_80B717C8 (static).
+ * FUN_00430c48 (mm's EnRailSkb_Destroy) also frees the skeleton (0x430C60). */
 #include "game/actors/En_Rail_Skb/z_en_rail_skb.h"
 
 extern "C" {
@@ -258,4 +259,11 @@ void func_80B716A8(EnRailSkb* self, PlayState* play) {
     Math_SmoothStepToS(&self->actor.shape.rot.y, self->actor.world.rot.y, 1, 0x71C, 0xB6);
 }
 #endif
+
+void FUN_00430c48(Actor* thisx, PlayState* play) {
+    EnRailSkb* self = (EnRailSkb*)thisx;
+
+    Collider_DestroyJntSph(play, &self->collider);
+    FUN_001fd148(&self->skelAnime);
+}
 }

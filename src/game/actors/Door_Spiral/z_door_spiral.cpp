@@ -65,7 +65,7 @@ void func_809A2FF8(DoorSpiral* self, PlayState* play) {
         player->doorDirection = self->direction;
         player->doorActor = &self->actor;
         transitionId = DOOR_GET_TRANSITION_ID(&self->actor);
-        player->doorNext = (play->transitionActorList[transitionId].params >> 0xA);
+        player->doorNext = (play->transitionActors.list[transitionId].params >> 0xA);
         func_80122F28(player);
     }
 }

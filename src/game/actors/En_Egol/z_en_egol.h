@@ -75,7 +75,13 @@ typedef enum EyegoreAnimation {
 typedef struct EnEgol {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x284 */ char unk_284[0x998];
+    /* 0x284 */ char unk_284[0x8F0];
+    /* 0xB74 */ void* unk_B74;
+    /* 0xB78 */ void* unk_B78[10];
+    /* 0xBA0 */ void* unk_BA0[10];
+    /* 0xBC8 */ void* unk_BC8[10];
+    /* 0xBF0 */ void* unk_BF0[10];
+    /* 0xC18 */ void* unk_C18;
     /* 0xC1C */ EnEgolActionFunc actionFunc;
     /* 0xC20 */ Path* path;
     /* 0xC24 */ s16 waypoint;
@@ -106,7 +112,9 @@ typedef struct EnEgol {
     /* 0x2518 */ ColliderJntSph bodyCollider;
     /* 0x2538 */ char unk_2538[0x1E0];
     /* 0x2718 */ ColliderJntSph eyeCollider;
-    /* 0x2738 */ char unk_2738[0xD4];
+    /* 0x2738 */ char unk_2738[0x50];
+    /* 0x2788 */ ColliderQuad laserCollider;
+    /* 0x2808 */ char unk_2808[0x4];
     /* 0x280C */ s16 subCamId;
     /* 0x280E */ char unk_280E[0x6];
     /* 0x2814 */ f32 subCamFovTarget;

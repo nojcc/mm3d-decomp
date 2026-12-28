@@ -3,7 +3,10 @@
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_Dm_Char05/z_dm_char05.c.
  * Function body unchanged but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's edits:
  * func_80AACAE4 gives the Couple's Mask only when the current entrance's scene (entrance >> 9) is not 14, and
- * compares the cue's startFrame with curFrame (mm's compares curFrame with startFrame). */
+ * compares the cue's startFrame with curFrame (mm's compares curFrame with startFrame).
+ * FUN_00382698 (mm's func_80AAC990), FUN_0046e2c8 (mm's func_80AACA98), FUN_00491a94 (mm's func_80AACD1C) and
+ * FUN_0046e28c (mm's func_80AACE10) test objectSlot >= 0 (0x3826B4, 0x46E2E4, 0x491AB0, 0x46E2A8), mm >
+ * OBJECT_SLOT_NONE. FUN_004ad7b0 is MM3D's: the same for OBJECT_GI_SCHEDULE and FUN_004ad7ec. */
 #include "game/actors/Dm_Char05/z_dm_char05.h"
 
 extern "C" {
@@ -24,6 +27,51 @@ void func_80AACAE4(DmChar05* self, PlayState* play) {
         } else {
             self->unk_18E = 0;
         }
+    }
+}
+
+void FUN_00382698(DmChar05* self, PlayState* play) {
+    s32 objectSlot = Object_GetSlot(&play->objectCtx, OBJECT_GI_GOLONMASK);
+
+    if (objectSlot >= 0) {
+        self->objectSlot = objectSlot;
+        self->actionFunc = FUN_00382754;
+    }
+}
+
+void FUN_0046e2c8(DmChar05* self, PlayState* play) {
+    s32 objectSlot = Object_GetSlot(&play->objectCtx, OBJECT_GI_MASK13);
+
+    if (objectSlot >= 0) {
+        self->objectSlot = objectSlot;
+        self->actionFunc = func_80AACAE4;
+    }
+}
+
+void FUN_00491a94(DmChar05* self, PlayState* play) {
+    s32 objectSlot = Object_GetSlot(&play->objectCtx, OBJECT_GI_ZORAMASK);
+
+    if (objectSlot >= 0) {
+        self->objectSlot = objectSlot;
+        self->actionFunc = FUN_004c4cec;
+    }
+}
+
+void FUN_0046e28c(DmChar05* self, PlayState* play) {
+    s32 objectSlot = Object_GetSlot(&play->objectCtx, OBJECT_GI_MASK15);
+
+    if (objectSlot >= 0) {
+        self->objectSlot = objectSlot;
+        self->actionFunc = FUN_00491a1c;
+    }
+}
+
+void FUN_004ad7b0(DmChar05* self, PlayState* play) {
+    s32 objectSlot = Object_GetSlot(&play->objectCtx, OBJECT_GI_SCHEDULE);
+
+    if (objectSlot >= 0) {
+        self->objectSlot = objectSlot;
+        self->actionFunc = FUN_004ad7ec;
     }
 }
 }

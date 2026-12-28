@@ -20,8 +20,8 @@ typedef struct GpuCommandBuffer {
 // matched code reads it.
 typedef struct Unk140E10 {
     /* 0x00 */ GpuCommandBuffer* cur; // the buffer in use: its own, or the one FUN_00141b24 was given
-    /* 0x04 */ char unk_04[0x4];
-    /* 0x08 */ GpuCommandBuffer buf; // its own
+    /* 0x04 */ u32 unk_04;            // FUN_00156f98 adds the indices' offset to it
+    /* 0x08 */ GpuCommandBuffer buf;  // its own
     /* 0x14 */ char unk_14[0x44];
     /* 0x58 */ MtxF mtx; // slots 17 of Unk63BCE4 and 20 of Unk63BBB4 hand copies of it on
     /* 0x88 */ char unk_88[0x4E];
@@ -68,6 +68,8 @@ s32 FUN_0016722c(s32 unit, u16 kind);                                 // 0x16722
 s32 FUN_00167a84(s32 type);                                           // 0x167A84
 void FUN_001675b0(Unk140E10* self, s32 unit, void* arg2);             // 0x1675B0: writes texture unit registers
 void FUN_001565dc(Unk140E10* self, s32 unit, struct Unk1565DC* arg2); // 0x1565DC: the same for what arg2 has at +8
+void FUN_001565ac(Unk140E10* self, s32 mode, s32 count, s32 type, u32 offset); // 0x1565AC: calls the next one
+void FUN_00156f98(Unk140E10* self, s32 mode, s32 count, s32 type, u32 offset); // 0x156F98: draws by indices
 
 #ifdef __cplusplus
 }

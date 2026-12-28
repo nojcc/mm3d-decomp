@@ -26,7 +26,9 @@ typedef enum EnAlAnimation {
 typedef struct EnAl {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x284 */ char unk_284[0xC98];
+    /* 0x284 */ char unk_284[0xC18];
+    /* 0xE9C */ ColliderCylinder unk_310;
+    /* 0xEF4 */ char unk_EF4[0x28];
     /* 0xF1C */ f32 animPlaySpeed;
     /* 0xF20 */ char unk_F20[0x18];
     /* 0xF38 */ s16 unk_4E4; // mm's unk_4E4

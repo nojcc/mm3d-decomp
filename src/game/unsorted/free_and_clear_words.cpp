@@ -3,6 +3,7 @@
  * three words and returns itself. FUN_00194e44 (0x194E44): frees its block at +4 through the allocator, clears its
  * two words and returns itself. Written from the game's code. */
 #include "global.h"
+#include "grezzo/class_0063ba7c.h"
 
 typedef struct Unk132B70 {
     /* 0x0 */ void* unk_0;
@@ -16,8 +17,6 @@ typedef struct Unk194E44 {
 } Unk194E44;
 
 extern "C" {
-
-void FUN_00140bc4(struct Unk1D6F7C* allocator, void* p); // 0x140BC4
 
 Unk132B70* FUN_00132b70(Unk132B70* self) {
     struct Unk1D6F7C* allocator = FUN_001d6f7c();

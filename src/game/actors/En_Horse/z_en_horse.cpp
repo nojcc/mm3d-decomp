@@ -20,7 +20,8 @@
  * plays the sand-dust sound at world.pos (mm's projectedPos), and reads the current frame through FUN_004d19ec.
  * func_808843B4 plays the gallop sound every 11 frames as mm's does, through func_8087C1C0 (so at the horse's
  * world.pos).
- */
+ * func_80884194 plays its animation at 1.5 (0x36CC5C), mm at 1.0. FUN_004a781c (mm's func_80884564) sets the shape
+ * up only while the actor's unk_1D8 is 0 (0x4A782C) and has no morph (0x4A788C), where mm's is -3.0. */
 #include "game/actors/En_Horse/z_en_horse.h"
 #include "game/actors/Obj_Um/z_obj_um.h"
 
@@ -287,5 +288,25 @@ void EnHorse_StartMountedIdle(EnHorse* self) {
     curFrame = FUN_004d19ec(&self->skelAnime);
     FUN_0046bf8c(&self->skelAnime, sAnimationHeaders[self->type][self->animIndex], 1.0f, curFrame,
                  FUN_00240c08(&self->skelAnime, sAnimationHeaders[self->type][self->animIndex]), ANIMMODE_ONCE, -3.0f);
+}
+
+void func_80884194(EnHorse* self, PlayState* play, CsCmdActorCue* cue) {
+    FUN_0032d0f0(self, cue);
+    self->cueId = 6;
+    self->animIndex = ENHORSE_ANIM_GALLOP;
+    FUN_0046bf8c(&self->skelAnime, sAnimationHeaders[self->type][self->animIndex], 1.5f, 0.0f,
+                 FUN_00240c08(&self->skelAnime, sAnimationHeaders[self->type][self->animIndex]), ANIMMODE_ONCE, -3.0f);
+    func_8087C1C0(self);
+}
+
+void FUN_004a781c(EnHorse* self, PlayState* play, CsCmdActorCue* cue) {
+    if (self->actor.unk_1D8 == 0) {
+        ActorShape_Init(&self->actor.shape, 0.0f, NULL, 20.0f);
+    }
+    FUN_0032d0f0(self, cue);
+    self->cutsceneAction = 8;
+    FUN_0046bf8c(&self->skelAnime, ENHORSE_ANIM_LINK_CHILD_00BDE0, 1.0f, 0.0f,
+                 FUN_00240c08(&self->skelAnime, ENHORSE_ANIM_LINK_CHILD_00BDE0), ANIMMODE_ONCE, 0.0f);
+    func_8087C1C0(self);
 }
 }

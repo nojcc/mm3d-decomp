@@ -8,8 +8,12 @@
  * Healing, calls the MM3D-only FUN_001d8a2c(0); func_80B10584 tests distance and offers talk at 700 (mm's 300), and
  * for text 0x14E0 or 0x14E1 adds the MM3D-only Message_BombersNotebookQueueEvent(play, 0x12E, textId) after it sets
  * actionFunc; func_80B109DC offers talk within 700 (mm's 300); func_80B11048 tests distance against 700 (mm's 300)
- * and still offers talk at 200. */
+ * and still offers talk at 200.
+ * func_80B110F8 closes the message with FUN_001d17fc where mm sets msgMode and stateTimer (0x547300); func_80B0F97C
+ * is static, as MM3D inlines it. */
 #include "game/actors/En_Gb2/z_en_gb2.h"
+#include "z3Dmessage.h"
+#include "z3Dsave.h"
 
 extern "C" {
 
@@ -170,6 +174,44 @@ void func_80B11048(EnGb2* self, PlayState* play) {
     } else if (self->actor.xzDistToPlayer < 700.0f) {
         self->actor.flags |= ACTOR_FLAG_TALK_OFFER_AUTO_ACCEPTED;
         Actor_OfferTalk(&self->actor, play, 200.0f);
+    }
+}
+
+static u16 func_80B0F97C(EnGb2* self) {
+    switch (self->textId) {
+        case 0x14F5:
+            return 0x14F6;
+
+        case 0x14F6:
+            return 0x14F7;
+
+        case 0x14F7:
+            SET_WEEKEVENTREG(WEEKEVENTREG_76_80);
+            self->unk_26C |= 2;
+            return 0x14F8;
+
+        case 0x14F9:
+            return 0x14FA;
+
+        case 0x14FA:
+            self->unk_26C |= 2;
+            return 0x14FB;
+
+        default:
+            return 0;
+    }
+}
+
+void func_80B110F8(EnGb2* self, PlayState* play) {
+    if ((Message_GetState(&play->msgCtx) == TEXT_STATE_EVENT) && Message_ShouldAdvance(play)) {
+        if (self->unk_26C & 2) {
+            FUN_001d17fc(MessageMgr_Get()->window, 1);
+            self->unk_26C &= ~2;
+            self->actionFunc = func_80B10A48;
+        } else {
+            self->textId = func_80B0F97C(self);
+            Message_StartTextbox(play, self->textId, &self->actor);
+        }
     }
 }
 }

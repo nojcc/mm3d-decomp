@@ -7,7 +7,7 @@
 
 extern "C" bool FUN_001c4b6c(UiLayout* layout) {
     Unk63C974* self = (Unk63C974*)layout;
-    UiAnimPlayer* player = (UiAnimPlayer*)self->player;
+    UiAnimPlayer* player = self->player;
 
     return (player->anim == self->anims[2]) || ((player->anim == self->anims[3]) && player->playing);
 }

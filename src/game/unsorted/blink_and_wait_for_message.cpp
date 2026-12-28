@@ -1,6 +1,7 @@
 /* armcc 5.04 b82 matched TU. */
 /* FUN_002e7fa8 (0x2E7FA8): blinks and waits for its message. Written from the game's code. */
 #include "global.h"
+#include "game/actors/En_Skb/z_en_skb.h"
 
 struct Unk2E7FA8;
 
@@ -45,7 +46,7 @@ void FUN_002e7fa8(Unk2E7FA8* self, PlayState* play) {
             break;
         case 6:
             if (Message_ShouldAdvance(play)) {
-                self->actionFunc = (Unk2E7FA8ActionFunc)FUN_0045e824;
+                self->actionFunc = (Unk2E7FA8ActionFunc)func_80995244;
             }
             break;
     }

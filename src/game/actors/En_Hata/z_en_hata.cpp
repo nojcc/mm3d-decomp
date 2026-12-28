@@ -4,7 +4,7 @@
  * Function body as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's: FUN_004cfab0 is
  * MM3D's copy of SkelAnime_Update.
  * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6).
- */
+ * FUN_0035c9cc (mm's EnHata_Destroy) frees the skeleton at the end (0x35C9F0). */
 #include "game/actors/En_Hata/z_en_hata.h"
 
 extern "C" {
@@ -43,4 +43,11 @@ void EnHata_Update(Actor* thisx, PlayState* play2) {
     FUN_004cfab0(&self->skelAnime);
 }
 #endif
+
+void FUN_0035c9cc(Actor* thisx, PlayState* play) {
+    EnHata* self = (EnHata*)thisx;
+
+    DynaPoly_DeleteBgActor(play, &play->colCtx.dyna, self->dyna.bgId);
+    FUN_001fd148(&self->skelAnime);
+}
 }

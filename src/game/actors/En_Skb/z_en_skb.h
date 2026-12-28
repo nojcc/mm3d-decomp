@@ -22,9 +22,16 @@ typedef struct EnSkb {
     /* 0x34C */ char unk_34C[0xC88];
     /* 0xFD4 */ s16 unk_FD4; // mm's unk_3DC
     /* 0xFD6 */ s16 unk_FD6; // mm's unk_3DE
+    /* 0xFD8 */ char unk_FD8[0x2];
+    /* 0xFDA */ s16 unk_FDA; // mm's unk_3E2
 } EnSkb;
 
 void func_80995A30(EnSkb* self);                                // 0x367E1C
+void FUN_004a50b4(EnSkb* self);                                 // 0x4A50B4, mm's func_8099504C
+void func_80995244(EnSkb* self, PlayState* play);               // 0x45E824
+void FUN_00268d9c(EnSkb* self, PlayState* play);                // 0x268D9C
+void FUN_00268ef8(EnSkb* self, PlayState* play);                // 0x268EF8
+void FUN_003a77f4(EnSkb* self, PlayState* play);                // 0x3A77F4
 void func_80995818(EnSkb* self, PlayState* play);               // 0x329990
 void func_8099571C(EnSkb* self);                                // 0x431FB4
 void func_809947B0(PlayState* play, EnSkb* self, Vec3f* inPos); // 0x374DF4

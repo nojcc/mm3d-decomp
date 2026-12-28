@@ -3,7 +3,8 @@
  * src/code/TwoHeadArena.c: THA_AllocTailAlign16 (0x14C324; BgCheck_Allocate calls it) and THA_Init (0x1393A4; the
  * game state's arena setup calls it after GameAlloc_Malloc, as mm's GameState_InitArena does), with TwoHeadArena from
  * include/tha.h and ALIGN_MASK written out. THA_Reset is inlined. MM3D's THA_Init has no bzero of the arena first;
- * the other bodies are unchanged. */
+ * the other bodies are unchanged.
+ * FUN_0014e314 has the body of mm's THA_GetRemaining, with s32 for its ptrdiff_t. */
 #include "tha.h"
 
 extern "C" {
@@ -24,5 +25,9 @@ void THA_Init(TwoHeadArena* tha, void* start, size_t size) {
     tha->start = start;
     tha->size = size;
     THA_Reset(tha);
+}
+
+s32 FUN_0014e314(TwoHeadArena* tha) {
+    return (uintptr_t)tha->tail - (uintptr_t)tha->head;
 }
 }

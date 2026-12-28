@@ -2,7 +2,8 @@
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_Obj_Lightblock/z_obj_lightblock.c.
  * ObjLightblock_Wait. `this` is `self`. A light arrow and the cutscene both take 12 hits, mm's 8, and
- * CutsceneManager_Queue's second argument is 1. The cutscene setup is the action store. */
+ * CutsceneManager_Queue's second argument is 1. The cutscene setup is the action store.
+ * FUN_004a95e4 (mm's ObjLightblock_Destroy) also frees MM3D's model (0x4A960C). */
 #include "game/actors/Obj_Lightblock/z_obj_lightblock.h"
 
 extern "C" {
@@ -34,4 +35,12 @@ void ObjLightblock_Wait(ObjLightblock* self, PlayState* play) {
     CollisionCheck_SetAC(play, &play->colChkCtx, &self->collider.base);
 }
 #endif
+
+void FUN_004a95e4(Actor* thisx, PlayState* play) {
+    ObjLightblock* self = (ObjLightblock*)thisx;
+
+    DynaPoly_DeleteBgActor(play, &play->colCtx.dyna, self->dyna.bgId);
+    Collider_DestroyCylinder(play, &self->collider);
+    FUN_004d196c(self, &self->model, NULL);
+}
 }

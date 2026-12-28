@@ -1,16 +1,6 @@
 /* armcc 5.04 b82 matched TU. */
 /* FUN_002c315c (0x2C315C): has the actor float where it is for a while. Written from the game's code. */
-#include "global.h"
-
-typedef void (*Unk2C315CFunc)(Unk2C315C* self, PlayState* play);
-struct Unk2C315C {
-    /* 0x000 */ Actor actor;
-    /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x284 */ Unk2C315CFunc actionFunc;
-    /* 0x288 */ char unk_288[5];
-    /* 0x28D */ u8 unk_28D;
-    /* 0x28E */ s16 unk_28E;
-}; // size = 0x290
+#include "unk_2c315c.h"
 
 extern "C" {
 

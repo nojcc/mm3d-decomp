@@ -1,7 +1,8 @@
 /* armcc 5.04 b82 matched TU. */
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0), commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69,
  * src/overlays/actors/ovl_Obj_Tsubo/z_obj_tsubo.c. Function bodies unchanged but for `this`, which is `self` in C++ as
- * in zeldaret/oot3d. */
+ * in zeldaret/oot3d.
+ * FUN_003dc0a8 (mm's ObjTsubo_Destroy) also frees MM3D's model (0x3DC0C0). */
 #include "game/actors/Obj_Tsubo/z_obj_tsubo.h"
 
 extern "C" {
@@ -57,4 +58,12 @@ void func_80927818(ObjTsubo* self, PlayState* play, s32 arg2) {
     }
 }
 #endif
+
+void FUN_003dc0a8(Actor* thisx, PlayState* play2) {
+    PlayState* play = play2;
+    ObjTsubo* self = (ObjTsubo*)thisx;
+
+    Collider_DestroyCylinder(play, &self->cylinderCollider);
+    FUN_004d196c(self, &self->model, NULL);
+}
 }

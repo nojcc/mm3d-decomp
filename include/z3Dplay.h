@@ -181,6 +181,12 @@ typedef struct TransitionActorEntry {
     /* 0x0E */ u16 params;
 } TransitionActorEntry; // size = 0x10
 
+// mm's too.
+typedef struct TransitionActorList {
+    /* 0x0 */ u8 count;
+    /* 0x4 */ TransitionActorEntry* list;
+} TransitionActorList; // size = 0x8
+
 // From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, src/overlays/actors/ovl_En_Invadepoh/z_en_invadepoh.c.
 // FUN_00501f54 runs PlayState's and FUN_00501df4 draws them.
 typedef struct EnInvadepohEffect {
@@ -361,8 +367,8 @@ typedef struct PlayState {
     /* 0xC2C4 */ int8_t prevRoomNum; // mm's roomCtx.prevRoom.num, the room left last
     /* 0xC2C5 */ char unk_C2C5[0x6B];
     /* 0xC330 */ s32 roomCtxStatus; // mm's roomCtx.status: 0 once a room change has finished
-    /* 0xC334 */ char unk_C334[0xF4];
-    /* 0xC428 */ struct TransitionActorEntry* transitionActorList; // mm's doorCtx.transitionActorList
+    /* 0xC334 */ char unk_C334[0xF0];
+    /* 0xC424 */ TransitionActorList transitionActors;
     /* 0xC42C */ char unk_C42C[0x10];
     /* 0xC43C */ s32 (*grabPlayer)(struct PlayState* play, struct Player* player, s32 arg2); // MM3D's third argument
     /* 0xC440 */ s32 (*tryPlayerCsAction)(struct PlayState* play, struct Player* player, s32 csAction); // Player's
@@ -402,7 +408,6 @@ typedef struct PlayState {
     /* 0xC535 */ u8 unk_C535;       // MM3D's: cleared with each transitionType DmTag sets; not in mm
     /* 0xC536 */ char unk_C536[0x2];
     /* 0xC538 */ CollisionCheckContext colChkCtx;
-    /* 0xC7D4 */ char unk_C7D4[0x84];
     /* 0xC858 */ u8 curSpawn;
     /* 0xC859 */ char unk_C859[0x1];
     /* 0xC85A */ uint8_t transitionMode; // Play_Draw draws transitionCtx in 3 and 0xB

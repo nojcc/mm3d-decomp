@@ -3,7 +3,8 @@
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_Bg_Fu_Mizu/z_bg_fu_mizu.c.
  * Function body as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and the actor's home.pos.y and
  * world.pos.y, which BgFuMizu_Update reads through its Actor parameter thisx (the game keeps that argument register
- * for them) where mm writes this->dyna.actor. func_80ADABA4 is static because MM3D inlines it. */
+ * for them) where mm writes this->dyna.actor. func_80ADABA4 is static because MM3D inlines it.
+ * FUN_003f0c20 (mm's BgFuMizu_Destroy) also frees MM3D's model (0x3F0C3C). */
 #include "game/actors/Bg_Fu_Mizu/z_bg_fu_mizu.h"
 
 extern "C" {
@@ -41,5 +42,12 @@ void BgFuMizu_Update(Actor* thisx, PlayState* play) {
             Actor_PlaySfx_Flagged(&self->dyna.actor, NA_SE_EV_WATER_LEVEL_DOWN_FIX);
         }
     }
+}
+
+void FUN_003f0c20(Actor* thisx, PlayState* play) {
+    BgFuMizu* self = (BgFuMizu*)thisx;
+
+    DynaPoly_DeleteBgActor(play, &play->colCtx.dyna, self->dyna.bgId);
+    FUN_004d196c(self, &self->model, NULL);
 }
 }

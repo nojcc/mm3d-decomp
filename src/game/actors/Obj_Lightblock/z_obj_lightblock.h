@@ -15,7 +15,8 @@ typedef void (*ObjLightblockActionFunc)(struct ObjLightblock*, PlayState*);
 
 typedef struct ObjLightblock {
     /* 0x000 */ DynaPolyActor dyna;
-    /* 0x20C */ char unk_20C[0xC];
+    /* 0x20C */ void* model; // MM3D's
+    /* 0x210 */ char unk_210[0x8];
     /* 0x218 */ ColliderCylinder collider;
     /* 0x270 */ ObjLightblockActionFunc actionFunc;
     /* 0x274 */ char unk_274[0x3];

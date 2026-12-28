@@ -15,7 +15,8 @@
  * FUN_0044692c is mm's func_80B163C4: the press sound, unk_1C0 cleared, then func_80B16400. The sound is
  * NA_SE_EV_STONE_SWITCH_ON.
  * func_80B15790, func_80B157C4, func_80B15F3C, func_80B16180 and func_80B16494 are static
- * here because MM3D inlines them. */
+ * here because MM3D inlines them.
+ * FUN_004d58e8 (mm's BgHakuginSwitch_Destroy) also frees MM3D's model (0x4D5910). */
 #include "game/actors/Bg_Hakugin_Switch/z_bg_hakugin_switch.h"
 
 extern "C" {
@@ -192,5 +193,13 @@ void FUN_0044692c(BgHakuginSwitch* self, PlayState* play) {
     func_80B15790(self, NA_SE_EV_STONE_SWITCH_ON);
     self->unk_1C0 = 0;
     self->actionFunc = func_80B16400;
+}
+
+void FUN_004d58e8(Actor* thisx, PlayState* play) {
+    BgHakuginSwitch* self = (BgHakuginSwitch*)thisx;
+
+    DynaPoly_DeleteBgActor(play, &play->colCtx.dyna, self->dyna.bgId);
+    Collider_DestroyCylinder(play, &self->collider);
+    FUN_004d196c(thisx, &self->model, NULL);
 }
 }

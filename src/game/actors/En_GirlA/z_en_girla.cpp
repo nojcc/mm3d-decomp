@@ -10,7 +10,8 @@
  * FUN_00548524 is mm's EnGirlA_BuySword; each has the same code shape as another game function. In both, mm's switch on
  * itemParams is an if/else chain of the same tests (the switch loads itemParams into r0, the game into r1).
  * EnGirlA_Update2: mm's EnGirlA_TrySetMaskItemDescription (returns false) is inlined to nothing.
- */
+ * FUN_0029a294 is mm's EnGirlA_BuyShieldMirror (item 0x52, 0x29A29C), FUN_002bb9ec its EnGirlA_BuyMaskAllNight
+ * (item 0x38, 0x2BB9F4) and FUN_0031b44c its EnGirlA_BuyBottle: the one-item buys share a shape. */
 #include "game/actors/En_GirlA/z_en_girla.h"
 
 #define ITEM_SHIELD_HERO 0x51
@@ -202,5 +203,20 @@ void EnGirlA_Update2(EnGirlA* self, PlayState* play) {
     } else {
         Math_SmoothStepToS(&self->rotY, 0, 0xA, 0x7D0, 0);
     }
+}
+
+void FUN_0029a294(PlayState* play, EnGirlA* self) {
+    Item_Give(play, ITEM_SHIELD_MIRROR);
+    Rupees_ChangeBy(-play->msgCtx.firstChoicePrice);
+}
+
+void FUN_002bb9ec(PlayState* play, EnGirlA* self) {
+    Item_Give(play, ITEM_MASK_ALL_NIGHT);
+    Rupees_ChangeBy(-play->msgCtx.firstChoicePrice);
+}
+
+void FUN_0031b44c(PlayState* play, EnGirlA* self) {
+    Item_Give(play, ITEM_BOTTLE);
+    Rupees_ChangeBy(-play->msgCtx.firstChoicePrice);
 }
 }

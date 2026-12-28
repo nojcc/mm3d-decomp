@@ -5,7 +5,8 @@
  * clears once the talk starts. EnMs_Wait reads the beans with Inventory_GetSlotItem(ITEM_MAGIC_BEANS) (the slot
  * index is the item id, 0x0A) and, once the talk is accepted, calls FUN_00169074 and FUN_00169118(base, 0, 4, 1)
  * before the action change. EnMs_Update sets the focus at 20, the lock-on arrow at 500 and the scale at
- * 0.015, and steps the skeleton with FUN_004cfab0. Its cylinder test is FUN_002130a4. */
+ * 0.015, and steps the skeleton with FUN_004cfab0. Its cylinder test is FUN_002130a4.
+ * FUN_002e5074 (mm's EnMs_Destroy) frees the skeleton after the collider (0x2E5098). */
 #include "game/actors/En_Ms/z_en_ms.h"
 
 extern "C" {
@@ -113,4 +114,11 @@ void EnMs_Update(Actor* thisx, PlayState* play) {
     FUN_002130a4(play, &play->colChkCtx, &self->collider.base);
 }
 #endif
+
+void FUN_002e5074(Actor* thisx, PlayState* play) {
+    EnMs* self = (EnMs*)thisx;
+
+    Collider_DestroyCylinder(play, &self->collider);
+    FUN_001fd148(&self->skelAnime);
+}
 }

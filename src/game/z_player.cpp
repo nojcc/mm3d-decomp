@@ -13,8 +13,10 @@
  *   actor before that test.
  * - func_8083249C (with func_80832444 inlined): the cutscene id is unk_11DCE, tested `>= 0` for mm's `> CS_ID_NONE`.
  * - func_80833728: for the player category Grezzo also gives meleeWeaponQuads[index + 2] the damage flags and
- *   atElemFlags, and the three spheres of unk_CEC the atElemFlags, damage flags and damage, in a loop. */
+ *   atElemFlags, and the three spheres of unk_CEC the atElemFlags, damage flags and damage, in a loop.
+ * - Player_CsAction_34: the animation is the index 0xD9, played by FUN_0022c284. */
 #include "global.h"
+#include "z3Dregs.h"
 
 extern "C" {
 
@@ -143,6 +145,21 @@ void func_80833728(Player* self, s32 index, u32 dmgFlags, s32 damage) {
             self->unk_CEC.elements[i].base.atDmgInfo.dmgFlags = dmgFlags;
             self->unk_CEC.elements[i].base.atDmgInfo.damage = damage;
         }
+    }
+}
+
+static s32 Player_DecelerateToZero(Player* self) {
+    return Math_StepToF(&self->speedXZ, 0.0f, R_DECELERATE_RATE / 100.0f);
+}
+
+void Player_CsAction_34(PlayState* play, Player* self, CsCmdActorCue* cue) {
+    if (PlayerAnimation_Update(play, &self->skelAnime) && (self->av2.actionVar2 == 0) &&
+        (self->actor.bgCheckFlags & BGCHECKFLAG_GROUND)) {
+        FUN_0022c284(play, self, 0xD9);
+        self->av2.actionVar2 = 1;
+    }
+    if (self->av2.actionVar2 != 0) {
+        Player_DecelerateToZero(self);
     }
 }
 }

@@ -6,7 +6,7 @@
  * constructor (a guarded function-local static) and spawns 5 pieces per row (mm 10).
  * BgIcicle_Shiver plays the swing every 6 frames (mm's 4, for 30 fps) and the sound is 0x100032A.
  * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6).
- */
+ * FUN_003c3fac (mm's BgIcicle_Destroy) also frees MM3D's model (0x3C3FD4). */
 #include "game/actors/Bg_Icicle/z_bg_icicle.h"
 
 extern "C" {
@@ -126,4 +126,11 @@ void BgIcicle_Shiver(BgIcicle* self, PlayState* play) {
 }
 #endif
 
+void FUN_003c3fac(Actor* thisx, PlayState* play) {
+    BgIcicle* self = (BgIcicle*)thisx;
+
+    DynaPoly_DeleteBgActor(play, &play->colCtx.dyna, self->dyna.bgId);
+    Collider_DestroyCylinder(play, &self->collider);
+    FUN_004d196c(self, &self->model, NULL);
+}
 } // extern "C"

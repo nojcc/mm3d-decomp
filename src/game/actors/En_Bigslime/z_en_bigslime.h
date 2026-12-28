@@ -26,12 +26,24 @@ typedef struct EnBigslimeIceShardEffect {
     /* 0x20 */ f32 scale;
 } EnBigslimeIceShardEffect; // size = 0x24
 
+struct EnBigslime;
+
+typedef void (*EnBigslimeActionFunc)(struct EnBigslime*, PlayState*);
+
 // MM3D keeps the vertices in the actor, as floats, where mm has file-level arrays of Vtx.
 typedef struct EnBigslime {
     /* 0x0000 */ Actor actor;
-    /* 0x01F8 */ char unk_01F8[0x91D];
+    /* 0x01F8 */ SkelAnime skelAnime;
+    /* 0x0284 */ EnBigslimeActionFunc actionFunc;
+    /* 0x0288 */ EnBigslimeActionFunc actionFuncStored;
+    /* 0x028C */ char unk_028C[0x889];
     /* 0x0B15 */ u8 dynamicVtxState; // Toggles between two states of dynamic Vtx
-    /* 0x0B16 */ char unk_0B16[0xE6];
+    /* 0x0B16 */ char unk_0B16[0x6];
+    /* 0x0B1C */ s16 csId;
+    /* 0x0B1E */ s16 damageSpinTimer; // mm's is in a union of timers
+    /* 0x0B20 */ char unk_0B20[0x12];
+    /* 0x0B32 */ Vec3s gekkoRot;
+    /* 0x0B38 */ char unk_0B38[0xC4];
     /* 0x0BFC */ f32 vtxSurfacePerturbation[BIGSLIME_NUM_VTX];
     /* 0x0E84 */ char unk_0E84[0x4C4];
     /* 0x1348 */ EnBigslimeIceShardEffect iceShardEffect[BIGSLIME_NUM_VTX + 150];
@@ -42,5 +54,9 @@ typedef struct EnBigslime {
     /* 0x4D98 */ Vec3f* dynamicVtx[2]; // by dynamicVtxState
     /* 0x4DA0 */ Vec3f* unk_4DA0[2];   // a second copy of each; every function that moves a vertex writes both
 } EnBigslime;
+
+extern "C" {
+void FUN_004ae710(EnBigslime* self); // 0x4AE710, mm's EnBigslime_SetupCutscene
+}
 
 #endif

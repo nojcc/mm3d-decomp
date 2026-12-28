@@ -23,12 +23,12 @@ typedef struct Unk182048 {
 
 extern "C" {
 
-s32 FUN_00182048(Unk182048* self, u32 unused, void** out) {
+s32 FUN_00182048(Unk182048* self, u32 index, void** out) {
     if (self == NULL) {
         *out = NULL;
         return 1;
     }
-    Unk182048D* d = (Unk182048D*)((Unk182048F*)FUN_00199ec8(self->unk_04))->unk_10;
+    Unk182048D* d = (Unk182048D*)((Unk182048F*)FUN_00199ec8(self->unk_04, index))->unk_10;
 
     if (d == NULL || d->data == NULL) {
         *out = NULL;

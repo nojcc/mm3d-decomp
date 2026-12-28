@@ -2,7 +2,9 @@
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Bigslime/z_en_bigslime.c.
  * EnBigslime_CheckVtxWallBoundaries. MM3D's differences: the vertices are floats in the actor, each has a second copy,
- * and the vertex pointers never move on, so every pass of the loop checks the first vertex (a bug of MM3D's). */
+ * and the vertex pointers never move on, so every pass of the loop checks the first vertex (a bug of MM3D's).
+ * EnBigslime_DamageGekko's timer is capped at 15 (0x2798F8), mm's 10 at 30 frames a second. FUN_004ae710 is mm's
+ * EnBigslime_SetupCutscene. */
 #include "game/actors/En_Bigslime/z_en_bigslime.h"
 
 extern "C" {
@@ -39,6 +41,18 @@ void EnBigslime_CheckVtxWallBoundaries(EnBigslime* self) {
             dynamicVtx->y += collisionCounter * 100.0f;
             dynamicVtxCopy->y = dynamicVtx->y;
         }
+    }
+}
+
+void EnBigslime_DamageGekko(EnBigslime* self, PlayState* play) {
+    s32 damageSpinTimer;
+
+    self->damageSpinTimer--;
+    damageSpinTimer = CLAMP_MAX(self->damageSpinTimer, 15);
+    self->gekkoRot.y += 0x300 * damageSpinTimer;
+    Math_StepToF(&self->actor.speed, 0.0f, 0.5f);
+    if (self->damageSpinTimer == 0) {
+        FUN_004ae710(self);
     }
 }
 }

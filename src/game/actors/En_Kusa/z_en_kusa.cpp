@@ -450,4 +450,11 @@ void EnKusa_Regrow(EnKusa* self, PlayState* play) {
         self->collider.base.ocFlags1 &= ~OC1_TYPE_PLAYER;
     }
 }
+
+void EnKusa_CutWaitRegrow(EnKusa* self, PlayState* play) {
+    self->timer++;
+    if (self->timer >= 120) {
+        EnKusa_SetupRegrow(self);
+    }
+}
 }

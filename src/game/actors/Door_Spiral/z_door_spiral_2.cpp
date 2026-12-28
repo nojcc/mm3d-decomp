@@ -4,7 +4,7 @@
  * DoorSpiral_Init. Its own file, so z_door_spiral.cpp's DoorSpiral_SetupAction stays inlined there. Its own
  * static copies of func_809A2BF8 and DoorSpiral_SetupAction, which MM3D inlines; this SetupAction does not
  * clear unk14A. Body as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d. The scene id is
- * play->sceneNum and the door list is play->transitionActorList. */
+ * play->sceneNum and the door list is play->transitionActors.list. */
 #include "game/actors/Door_Spiral/z_door_spiral.h"
 
 extern "C" {
@@ -54,7 +54,7 @@ void DoorSpiral_Init(Actor* thisx, PlayState* play) {
     s32 transitionId = DOOR_GET_TRANSITION_ID(thisx);
     s8 objectSlot;
 
-    if (self->actor.room != play->transitionActorList[transitionId].sides[0].room) {
+    if (self->actor.room != play->transitionActors.list[transitionId].sides[0].room) {
         Actor_Kill(&self->actor);
         return;
     }

@@ -5,12 +5,12 @@
 
 typedef struct Unk135F04 {
     /* 0x0 */ char unk_0[0x10];
-    /* 0x10 */ void* unk_10;
+    /* 0x10 */ struct Unk143764* unk_10;
 } Unk135F04;
 
 extern "C" {
 
-s32 FUN_00143764(void* p); // 0x143764
+s32 FUN_00143764(struct Unk143764* self); // 0x143764
 
 s32 FUN_00135f04(Unk135F04* self) {
     if (self->unk_10 == NULL) {

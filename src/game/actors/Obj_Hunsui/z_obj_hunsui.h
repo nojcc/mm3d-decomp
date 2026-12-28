@@ -43,6 +43,8 @@ typedef struct ObjHunsui {
     /* 0x240 */ f32 unk_190; // likewise
     /* 0x244 */ f32 unk_194; // likewise
     /* 0x248 */ f32 unk_198; // likewise
+    /* 0x24C */ char unk_24C[0x1C];
+    /* 0x268 */ void* model; // MM3D's
 } ObjHunsui;
 
 s32 FUN_004116ac(PlayState* play, s32 switchFlagBase, s32 arg2); // 0x4116AC, mm's func_80B9C450

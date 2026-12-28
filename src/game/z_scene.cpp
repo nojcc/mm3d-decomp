@@ -5,7 +5,8 @@
  * mm tests id > 0). Entrance_CreateFromSpawn keeps the entrance's scene and sets the spawn with layer 0, where mm
  * keeps the current layer, and MM3D's entrance is a word without mm's masks,
  * shifted as unsigned. Scene_SetExitFade sets the transition type only while PlayState.unk_CCAA is 0, and clears
- * unk_C535 with it (MM3D's); its Entrance_GetTransitionFlags is FUN_0018e58c. */
+ * unk_C535 with it (MM3D's); its Entrance_GetTransitionFlags is FUN_0018e58c.
+ * FUN_0014c340 has the body of mm's Scene_ResetTransitionActorList, and is called in its place (0x1382D4). */
 #include "global.h"
 #include "grezzo/class_00639d78.h"
 #include "sdk/result.h"
@@ -81,5 +82,9 @@ bool FUN_001758a4(ObjectContext* objectCtx) {
         entry++;
     }
     return done;
+}
+
+void FUN_0014c340(GameState* state, TransitionActorList* transitionActors) {
+    transitionActors->count = 0;
 }
 }

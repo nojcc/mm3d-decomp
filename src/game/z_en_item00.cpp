@@ -5,7 +5,7 @@
  * mm's values.
  * func_800A640C tests actor.params < ITEM00_RECOVERY_HEART where mm tests <= ITEM00_RUPEE_RED (the same values), and
  * turns shape.rot.y by 0x280 a frame, mm's 0x3C0 scaled for 30 frames a second.
- */
+ * FUN_003d0a88 (mm's EnItem00_Destroy) also frees MM3D's model (0x3D0AA0). */
 #include "global.h"
 
 extern "C" {
@@ -289,5 +289,12 @@ void func_800A640C(EnItem00* self, PlayState* play) {
     if ((self->actor.gravity != 0.0f) && !(self->actor.bgCheckFlags & BGCHECKFLAG_GROUND)) {
         self->actionFunc = func_800A6650;
     }
+}
+
+void FUN_003d0a88(Actor* thisx, PlayState* play) {
+    EnItem00* self = (EnItem00*)thisx;
+
+    Collider_DestroyCylinder(play, &self->collider);
+    FUN_004d196c(self, &self->model, NULL);
 }
 }

@@ -11,7 +11,7 @@
  * Play_EnableMotionBlur sets the alpha through it (inlined) where mm stores it directly; Play_DisableMotionBlur and
  * Play_GetActorCsCamSetting are unchanged. Play_SaveCycleSceneFlags is mm's, with Play_GetOriginalSceneId inlined
  * into it; gCommonData.cycleSceneFlags is at 0x13764 of CommonData (include/z3Dsave.h).
- */
+ * FUN_0018efdc has the body of mm's Play_GetActiveCamId. */
 #include "global.h"
 
 extern "C" {
@@ -342,5 +342,9 @@ u16 Play_GetActorCsCamSetting(PlayState* self, s32 csCamDataIndex) {
     ActorCsCamInfo* actorCsCamList = &self->actorCsCamList[csCamDataIndex];
 
     return actorCsCamList->setting;
+}
+
+s16 FUN_0018efdc(PlayState* play) {
+    return play->activeCamId;
 }
 }

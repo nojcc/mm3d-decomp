@@ -10,7 +10,8 @@
  * second); and unk_2CC isn't set.
  * EnDragon_SpawnBubbles: the two vectors are built at run time (0x242010 to 0x242080), and basePos is passed as the
  * address of a copy (0x24210C; the caller's copy is at 0x54F798).
- * The elements' limbs, centres, radii and scales in sJntSphElementsInit are MM3D's. */
+ * The elements' limbs, centres, radii and scales in sJntSphElementsInit are MM3D's.
+ * FUN_003cd420 (mm's EnDragon_Destroy) also frees the skeleton (0x3CD43C). */
 #include "game/actors/En_Dragon/z_en_dragon.h"
 
 extern "C" {
@@ -252,4 +253,11 @@ void FUN_003f924c(void* arg0, s32 limbIndex, MtxF* mtx, Actor* thisx) {
     Collider_UpdateSpheres(limbIndex, &self->collider, mtx);
 }
 #endif
+
+void FUN_003cd420(Actor* thisx, PlayState* play) {
+    EnDragon* self = (EnDragon*)thisx;
+
+    Collider_DestroyJntSph(play, &self->collider);
+    FUN_001fd148(&self->skelAnime);
+}
 }

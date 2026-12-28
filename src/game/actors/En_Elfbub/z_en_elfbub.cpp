@@ -4,7 +4,7 @@
  * makes the bubble's model with FUN_001f4fec(actor, play, &model, 0, NULL) after spawning the fairy; it is
  * NON_MATCHING. EnElfbub_Idle sets popTimer to 9 (mm's 6, one and a half times as long) and
  * calls FUN_002130a4 where mm calls CollisionCheck_SetOC.
- */
+ * FUN_003cd6b0 (mm's EnElfbub_Destroy) also frees MM3D's model (0x3CD6C8). */
 #include "game/actors/En_Elfbub/z_en_elfbub.h"
 
 extern "C" {
@@ -61,5 +61,12 @@ void EnElfbub_Idle(EnElfbub* self, PlayState* play) {
 
     CollisionCheck_SetAC(play, &play->colChkCtx, &self->collider.base);
     FUN_002130a4(play, &play->colChkCtx, &self->collider.base);
+}
+
+void FUN_003cd6b0(Actor* thisx, PlayState* play) {
+    EnElfbub* self = (EnElfbub*)thisx;
+
+    Collider_DestroyCylinder(play, &self->collider);
+    FUN_004d196c(self, &self->model, NULL);
 }
 }

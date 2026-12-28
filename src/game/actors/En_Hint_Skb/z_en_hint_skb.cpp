@@ -13,7 +13,7 @@
  * turns hostile again (flags, hintId TATL_HINT_ID_STALCHILD, textId 0) and sits or walks, and the function returns. It
  * pauses the message with FUN_00606b1c(MessageMgr_Get()->window, 1) (mm's msgMode = MSGMODE_PAUSED) and changes to
  * sAnimationInfo entry 17 where mm changes to STALCHILD_HINT_ANIM_STAND_UP_MORPH_8.
- */
+ * FUN_00427f3c (mm's EnHintSkb_Destroy) also frees the skeleton (0x427F54). */
 #include "game/actors/En_Hint_Skb/z_en_hint_skb.h"
 
 extern "C" {
@@ -183,5 +183,12 @@ void func_80C2077C(EnHintSkb* self, PlayState* play) {
     } else if ((self->actor.xzDistToPlayer < 100.0f) && !(self->collider.base.acFlags & AC_HIT)) {
         Actor_OfferTalk(&self->actor, play, 100.0f);
     }
+}
+
+void FUN_00427f3c(Actor* thisx, PlayState* play) {
+    EnHintSkb* self = (EnHintSkb*)thisx;
+
+    Collider_DestroyJntSph(play, &self->collider);
+    FUN_001fd148(&self->skelAnime);
 }
 }

@@ -37,7 +37,9 @@ struct Unk63A044 {
     ~Unk63A044(); // 0x11F7E4
 
     /* 0x000 */ void* vtable; // 0x63A044
-    /* 0x004 */ char unk_004[0x2E0];
+    /* 0x004 */ char unk_004[0x2DE];
+    /* 0x2E2 */ u8 unk_2E2; // FUN_00126dbc tests it
+    /* 0x2E3 */ char unk_2E3[0x1];
 }; // size = 0x2E4
 
 // The object at 0x727970.

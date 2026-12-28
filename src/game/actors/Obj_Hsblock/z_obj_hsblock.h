@@ -20,6 +20,7 @@ typedef void (*ObjHsblockActionFunc)(struct ObjHsblock*, PlayState*);
 typedef struct ObjHsblock {
     /* 0x000 */ DynaPolyActor dyna;
     /* 0x20C */ ObjHsblockActionFunc actionFunc;
+    /* 0x210 */ void* model; // MM3D's
 } ObjHsblock;
 
 void FUN_005292a0(ObjHsblock* self, PlayState* play);  // 0x5292A0 mm's func_8093E0A0

@@ -5,7 +5,8 @@
  * compares where MM3D has one unsigned one); func_80B3C39C inlines func_80B3C29C and func_80B3C2B0, static here.
  * func_80B3C4E0 closes the message window with FUN_001d17fc where mm sets msgMode to closing and stateTimer to 4.
  * func_80B3C624 (NON_MATCHING) keeps Math_StepToS's result in an s8 (mm's u8), calls func_80B3C260 out of line and
- * inlines func_80B3C2C4 (static), whose spawns pass MM3D's extra argument 1 and its id for Bg_Goron_Oyu (0x18E). */
+ * inlines func_80B3C2C4 (static), whose spawns pass MM3D's extra argument 1 and its id for Bg_Goron_Oyu (0x18E).
+ * FUN_003dbb24 (mm's ObjGhaka_Destroy) also frees MM3D's model (0x3DBB40). */
 #include "game/actors/Obj_Ghaka/z_obj_ghaka.h"
 
 extern "C" {
@@ -108,4 +109,11 @@ void func_80B3C624(ObjGhaka* self, PlayState* play) {
     }
 }
 #endif
+
+void FUN_003dbb24(Actor* thisx, PlayState* play) {
+    ObjGhaka* self = (ObjGhaka*)thisx;
+
+    DynaPoly_DeleteBgActor(play, &play->colCtx.dyna, self->dyna.bgId);
+    FUN_004d196c(self, &self->model, NULL);
+}
 }

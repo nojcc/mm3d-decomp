@@ -432,4 +432,10 @@ void FUN_003dc190(EnSob1* self, PlayState* play) {
         Message_ContinueTextbox(play, self->items[self->cursorIndex]->actor.textId);
     }
 }
+
+void EnSob1_TalkingToShopkeeper(EnSob1* self, PlayState* play) {
+    if ((Message_GetState(&play->msgCtx) == TEXT_STATE_EVENT) && Message_ShouldAdvance(play)) {
+        EnSob1_StartShopping(play, self);
+    }
+}
 }

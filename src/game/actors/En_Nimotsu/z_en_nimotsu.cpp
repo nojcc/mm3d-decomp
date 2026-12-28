@@ -5,7 +5,8 @@
  * UpdateCollision is static: MM3D inlines it, and its oc set is FUN_002130a4 (mm's CollisionCheck_SetOC).
  * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6).
  * EnNimotsu_Init. Gravity is stored before the timer, which starts at 15, mm's 10. It builds the model with
- * FUN_001f4fec and sets bit 3 of actor.unk_020. */
+ * FUN_001f4fec and sets bit 3 of actor.unk_020.
+ * FUN_003fec94 (mm's EnNimotsu_Destroy) also frees MM3D's model (0x3FECAC). */
 #include "game/actors/En_Nimotsu/z_en_nimotsu.h"
 
 extern "C" {
@@ -51,5 +52,12 @@ void EnNimotsu_Init(Actor* thisx, PlayState* play) {
     Actor_SetScale(&self->actor, 0.01f);
     FUN_001f4fec(&self->actor, play, &self->model, 1, NULL);
     self->actor.unk_020[0] |= 8;
+}
+
+void FUN_003fec94(Actor* thisx, PlayState* play) {
+    EnNimotsu* self = (EnNimotsu*)thisx;
+
+    Collider_DestroyCylinder(play, &self->collider);
+    FUN_004d196c(self, &self->model, NULL);
 }
 }

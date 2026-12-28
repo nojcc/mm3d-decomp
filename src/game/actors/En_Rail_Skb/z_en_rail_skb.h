@@ -22,8 +22,8 @@ typedef void (*EnRailSkbActionFunc)(struct EnRailSkb*, PlayState*);
 
 typedef struct EnRailSkb {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ ColliderCylinder collider;
-    /* 0x250 */ char unk_250[0x6C];
+    /* 0x1F8 */ ColliderJntSph collider;
+    /* 0x218 */ char unk_218[0xA4];
     /* 0x2BC */ SkelAnime skelAnime;
     /* 0x348 */ EnRailSkbActionFunc actionFunc;
     /* 0x34C */ DynaPolyActor* unk_22C; // mm's ObjHakaisi*

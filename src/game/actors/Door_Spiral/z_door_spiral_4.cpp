@@ -11,7 +11,7 @@ void FUN_0041f4f4(Actor* thisx, PlayState* play) {
     void* mgr;
     u32 i;
 
-    play->transitionActorList[index].id = -play->transitionActorList[index].id;
+    play->transitionActors.list[index].id = -play->transitionActors.list[index].id;
     mgr = FUN_001f19e8();
     for (i = 0; i < 2; i++) {
         if (self->models[i] != NULL) {

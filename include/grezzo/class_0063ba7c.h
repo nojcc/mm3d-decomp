@@ -39,7 +39,9 @@ struct Unk1D6F7C {
     /* 0x0E8 */ char unk_0E8[0x8];
     /* 0x0F0 */ Unk137CF8 list;    // FUN_00156568 pushes onto it
     /* 0x110 */ Unk137CF8 unk_110; // FUN_001251b0 pushes onto it
-    /* 0x130 */ char unk_130[0x60];
+    /* 0x130 */ Unk137CF8 unk_130; // FUN_00131d00 pushes onto it
+    /* 0x150 */ Unk137CF8 unk_150; // FUN_00140bc4 pushes onto it
+    /* 0x170 */ char unk_170[0x20];
     /* 0x190 */ u32 unk_190; // copied into each new Unk63BA7C's unk_30
 };
 
@@ -47,6 +49,8 @@ extern "C" {
 void FUN_00137cf8(Unk137CF8* list, Unk156568Node** node); // 0x137CF8: pushes *node
 void FUN_00156568(Unk1D6F7C* self, void* ptr);            // 0x156568
 void FUN_001251b0(Unk1D6F7C* self, void* ptr);            // 0x1251B0: the same for the list at +0x110
+void FUN_00131d00(Unk1D6F7C* self, void* ptr);            // 0x131D00: the same for the list at +0x130
+void FUN_00140bc4(Unk1D6F7C* self, void* ptr);            // 0x140BC4: the same for the list at +0x150
 void FUN_00131968(Unk1D6F7C* self);                       // 0x131968: ends the frame's command list
 void FUN_00131970(Unk131970* self);                       // 0x131970
 }

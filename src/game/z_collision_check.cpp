@@ -16,7 +16,9 @@
  * and index in the damage table branch, and sDamageMultipliers is placed at its address (symbols/data.csv).
  * Collider_SetQuadMidpoints (static, inlined into Collider_SetQuadVertices) adds each pair with the lower vertex first
  * (mm: quad[3] + quad[2], quad[1] + quad[0]).
- * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6). */
+ * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6).
+ * FUN_0014e4ec is called where mm calls the empty CollisionCheck_DestroyContext (0x14C870), and clears unk_29C.
+ * FUN_001743c0 has the body of mm's CollisionCheck_InitContext. */
 #include "global.h"
 
 extern "C" {
@@ -97,6 +99,24 @@ s32 Collider_DestroyCylinder(PlayState* play, ColliderCylinder* cyl) {
     Collider_DestroyBase(play, &cyl->base);
     Collider_DestroyElement(play, &cyl->elem);
     Collider_DestroyCylinderDim(play, &cyl->dim);
+    return 1;
+}
+
+static s32 Collider_DestroyQuadDim(PlayState* play, ColliderQuadDim* dim) {
+    return 1;
+}
+
+s32 Collider_DestroyQuad(PlayState* play, ColliderQuad* quad) {
+    Collider_DestroyBase(play, &quad->base);
+    Collider_DestroyElement(play, &quad->elem);
+    Collider_DestroyQuadDim(play, &quad->dim);
+    return 1;
+}
+
+s32 Collider_DestroySphere(PlayState* play, ColliderSphere* sph) {
+    Collider_DestroyBase(play, &sph->base);
+    Collider_DestroyElement(play, &sph->elem);
+    Collider_DestroyJntSphElementDim(play, &sph->dim);
     return 1;
 }
 
@@ -845,5 +865,14 @@ void Collider_SetQuadVertices(ColliderQuad* quad, Vec3f* a, Vec3f* b, Vec3f* c, 
     Math_Vec3f_Copy(&quad->dim.quad[0], a);
     Math_Vec3f_Copy(&quad->dim.quad[1], b);
     Collider_SetQuadMidpoints(&quad->dim);
+}
+
+void FUN_0014e4ec(PlayState* play, CollisionCheckContext* colChkCtx) {
+    colChkCtx->unk_29C = 0;
+}
+
+void FUN_001743c0(PlayState* play, CollisionCheckContext* colChkCtx) {
+    colChkCtx->sacFlags = 0;
+    FUN_001743cc(play, colChkCtx);
 }
 }

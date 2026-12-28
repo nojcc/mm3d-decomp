@@ -5,7 +5,9 @@
  * Boss07_Incarnation_SpawnDust sets accel.y before accel.x and accel.z (mm sets it after them), and its dust
  * colors are file-level statics (mm's are function-local); Boss07_Wrath_SetupIdle scales a given idle timer by 3/2
  * for 30 frames a second, rounded.
- */
+ * FUN_0026f764 is mm's Boss07_Incarnation_Stunned. Animation_OnFrame is FUN_0022dc60 (its third argument 2/3), the
+ * first sound is another id (0x26F7B0), and FUN_003794b0, mm's Boss07_Incarnation_SetupTaunt, also gets play
+ * (0x26F818). Boss07_SmoothStop is static: MM3D inlines it. */
 #include "game/actors/Boss_07/z_boss_07.h"
 
 extern "C" {
@@ -56,5 +58,38 @@ void Boss07_Wrath_SetupIdle(Boss07* self, PlayState* play, s16 idleTimer) {
     }
 
     self->actor.flags |= ACTOR_FLAG_ATTENTION_ENABLED;
+}
+
+static void Boss07_SmoothStop(Boss07* self, f32 maxStep) {
+    Math_ApproachZeroF(&self->actor.speed, 1.0f, maxStep);
+
+    if (self->actor.bgCheckFlags & (BGCHECKFLAG_WALL | BGCHECKFLAG_CEILING)) {
+        self->actor.speed = 0.0f;
+    }
+}
+
+void FUN_0026f764(Boss07* self, PlayState* play) {
+    self->actor.shape.shadowAlpha = 0;
+    FUN_004cfab0(&self->skelAnime);
+    Boss07_SmoothStop(self, 1.0f);
+
+    if (self->timers[1] == 1) {
+        Actor_PlaySfx(&self->actor, 0x10005A7);
+    }
+
+    if (FUN_0022dc60(&self->skelAnime, self->animEndFrame, 2.0f / 3.0f)) {
+        Animation_MorphToLoop(&self->skelAnime, gMajorasIncarnationFallOverLoopAnim, -5.0f);
+        self->animEndFrame = 1000.0f;
+    }
+
+    if (self->animEndFrame == 1000.0f) {
+        Actor_PlaySfx(&self->actor, 0x1000A04);
+    }
+
+    if (self->timers[0] == 0) {
+        FUN_003794b0(self, play);
+    }
+
+    Boss07_Incarnation_SpawnDust(self, play, 1, MAJORAS_INCARNATION_DUST_SPAWN_POS_FOCUS);
 }
 }

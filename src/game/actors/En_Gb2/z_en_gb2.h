@@ -5,6 +5,8 @@
 
 #include "global.h"
 
+#define WEEKEVENTREG_76_80 PACK_WEEKEVENTREG_FLAG(76, 0x80)
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -45,6 +47,7 @@ void func_80B111AC(EnGb2* self, PlayState* play); // 0x2B7DF0
 void func_80B10868(EnGb2* self, PlayState* play); // 0x5468C0
 void func_80B109DC(EnGb2* self, PlayState* play); // 0x29992C
 void func_80B10A48(EnGb2* self, PlayState* play); // 0x546960
+void func_80B110F8(EnGb2* self, PlayState* play); // 0x5472C0
 
 #ifdef __cplusplus
 }

@@ -51,6 +51,7 @@ void FUN_004440e0(EnWf* self);                             // 0x4440E0
 void FUN_0027b13c(EnWf* self, PlayState* play);            // 0x27B13C: mm's func_80993194
 void FUN_002fd3c8(EnWf* self, PlayState* play);            // 0x2FD3C8: mm's func_809933A0
 void FUN_002f9fd4(EnWf* self, PlayState* play);            // 0x2F9FD4
+void FUN_0030b5d0(EnWf* self);                             // 0x30B5D0, mm's func_80991200
 void FUN_002f7d0c(EnWf* self, PlayState* play);            // 0x2F7D0C: mm's func_809922B4
 void FUN_002a4a60(EnWf* self, PlayState* play);            // 0x2A4A60: mm's func_809928CC
 void func_80991948(EnWf* self);                            // 0x3038A4

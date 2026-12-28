@@ -1,17 +1,7 @@
 /* armcc 5.04 b82 matched TU. */
 /* FUN_0012e8dc (0x12E8DC): how far a value is through the range its type gives, from 0 to 1. Written from the game's
  * code. */
-#include "global.h"
-
-typedef struct Unk12E8DC {
-    /* 0x0 */ u16 unk_0;
-    /* 0x2 */ u16 unk_2;
-    /* 0x4 */ u16 unk_4;
-    /* 0x6 */ u16 unk_6;
-    /* 0x8 */ u16 unk_8;
-    /* 0xA */ u16 unk_A;
-    /* 0xC */ u8 type;
-} Unk12E8DC;
+#include "unk_12e8dc.h"
 
 extern "C" {
 

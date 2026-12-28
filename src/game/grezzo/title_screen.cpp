@@ -49,3 +49,9 @@ void FUN_005a8400(TitleScreen* self) {
     self->animPlayer = (UiAnimPlayer*)UiLayout_FindPlayer(self->pressStart, "main");
     FUN_00179e40(self->animPlayer);
 }
+
+extern "C" {
+void FUN_00179e38(TitleScreen* self) {
+    FUN_00179e40(self->animPlayer);
+}
+}
