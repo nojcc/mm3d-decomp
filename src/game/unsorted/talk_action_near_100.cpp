@@ -2,22 +2,17 @@
 /* FUN_00311c68 (0x311C68): once talked to, moves to FUN_0058635c; else offers to talk to a player within 100 who
  * faces it. Written from the game's code. */
 #include "global.h"
-
-typedef struct Unk311C68 {
-    /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x28];
-    /* 0x220 */ void (*actionFunc)(struct Unk311C68* self, PlayState* play);
-} Unk311C68;
+#include "game/actors/En_Sekihi/z_en_sekihi.h"
 
 extern "C" {
 
 void FUN_00311c68(Actor* thisx, PlayState* play) {
-    Unk311C68* self = (Unk311C68*)thisx;
+    EnSekihi* self = (EnSekihi*)thisx;
 
-    if (Actor_TalkOfferAccepted(&self->actor, &play->state)) {
+    if (Actor_TalkOfferAccepted(&self->dyna.actor, &play->state)) {
         self->actionFunc = FUN_0058635c;
-    } else if ((self->actor.xzDistToPlayer < 100.0f) && Player_IsFacingActor(&self->actor, 0x2600, play)) {
-        Actor_OfferTalk(&self->actor, play, 120.0f);
+    } else if ((self->dyna.actor.xzDistToPlayer < 100.0f) && Player_IsFacingActor(&self->dyna.actor, 0x2600, play)) {
+        Actor_OfferTalk(&self->dyna.actor, play, 120.0f);
     }
 }
 }

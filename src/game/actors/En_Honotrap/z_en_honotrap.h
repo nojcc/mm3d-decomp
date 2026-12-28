@@ -15,7 +15,9 @@ typedef void (*EnHonotrapActionFunc)(struct EnHonotrap*, PlayState*);
 
 #define HONOTRAP_EYE_OPEN 0
 #define HONOTRAP_EYE_SHUT 3
+#define HONOTRAP_TYPE_EYE 0
 #define HONOTRAP_TYPE_FLAME_MOVE 1
+#define HONOTRAP_TYPE_EYE_MUTI_FLAME 3
 #define HONOTRAP_TYPE_FLAME_GROUP 4
 
 #define HONOTRAP_AT_ACTIVE (1 << 0)
@@ -44,8 +46,10 @@ typedef struct EnHonotrap {
     /* 0x2DA */ char unk_2DA[0x2];
     /* 0x2DC */ Vec3f targetPos;
     /* 0x2E8 */ f32 speedMod;
-    /* 0x2EC */ char unk_2EC[0xA4];
-    /* 0x390 */ u8 colChkFlags; // HONOTRAP_*_ACTIVE
+    /* 0x2EC */ char unk_2EC[0x88];
+    /* 0x374 */ void* model;                // MM3D's
+    /* 0x378 */ struct ModelPair* pairs[6]; // MM3D's
+    /* 0x390 */ u8 colChkFlags;             // HONOTRAP_*_ACTIVE
 } EnHonotrap;
 
 void EnHonotrap_SetupEyeIdle2(EnHonotrap* self);               // 0x3ECCF4
@@ -63,6 +67,7 @@ void EnHonotrap_FlameDrop(EnHonotrap* self, PlayState* play);  // 0x2ADD70
 
 void EnHonotrap_FlameMove(EnHonotrap* self, PlayState* play);   // 0x2ADEE0
 void EnHonotrap_FlameVanish(EnHonotrap* self, PlayState* play); // 0x2D2330
+void EnHonotrap_Destroy(Actor* thisx, PlayState* play);         // 0x428794
 
 #ifdef __cplusplus
 }

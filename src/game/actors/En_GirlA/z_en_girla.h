@@ -118,6 +118,9 @@ typedef enum {
     /* 9 */ CANBUY_RESULT_HAVE_BETTER
 } EnGirlACanBuyResult;
 
+s32 FUN_002658f0(PlayState* play, EnGirlA* self); // 0x2658F0, mm's EnGirlA_CanBuyStick
+void FUN_003fad24(Actor* thisx, PlayState* play); // 0x3FAD24, mm's EnGirlA_Update
+
 #ifdef __cplusplus
 }
 #endif

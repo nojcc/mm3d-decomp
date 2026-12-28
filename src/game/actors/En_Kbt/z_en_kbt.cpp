@@ -3,7 +3,8 @@
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Kbt/z_en_kbt.c.
  * Function body as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's ENKBT_ANIM_13, which
  * func_80B3415C's cases 0, 6, 7, 8 and 9 leave playing as they leave ENKBT_ANIM_2.
- */
+ * FUN_0039d088 is mm's EnKbt_Update, in the update slot of the profile at 0x67BD64 (named FUN_: other functions
+ * share its code shape). */
 #include "game/actors/En_Kbt/z_en_kbt.h"
 
 extern "C" {
@@ -88,5 +89,11 @@ void func_80B3415C(EnKbt* self) {
         default:
             break;
     }
+}
+
+void FUN_0039d088(Actor* thisx, PlayState* play) {
+    EnKbt* self = (EnKbt*)thisx;
+
+    self->actionFunc(self, play);
 }
 }

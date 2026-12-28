@@ -68,6 +68,9 @@ void EnKakasi_Draw(Actor* thisx, PlayState* play);                     // 0x429C
 void FUN_003fd348(void* arg0, s32 limbIndex, MtxF* mtx, Actor* thisx); // 0x3FD348, EnKakasi_Draw's limb callback
 void EnKakasi_Update(Actor* thisx, PlayState* play);                   // 0x429CA0
 void EnKakasi_SetupIdleRisen(EnKakasi* self);                          // 0x443FA0
+void FUN_0037c16c(EnKakasi* self, PlayState* play);                    // 0x37C16C, mm's EnKakasi_IdleStanding
+void FUN_003d0d18(Actor* thisx, PlayState* play);                      // 0x3D0D18, mm's EnKakasi_Destroy
+void FUN_0046c9bc(EnKakasi* self);                                     // 0x46C9BC, mm's EnKakasi_SetupIdleStanding
 s32 FUN_00260e40(PlayState* play, Actor* thisx);                       // 0x260E40 mm's EnKakasi_ValidatePictograph
 void EnKakasi_IdleRisen(EnKakasi* self, PlayState* play);              // 0x33ADF4
 void EnKakasi_RisenDialogue(EnKakasi* self, PlayState* play);          // 0x46CDDC

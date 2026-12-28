@@ -2,18 +2,7 @@
 /* FUN_00139824 (0x139824): joins a free block with the block after it and the block before it when they touch, frees
  * the block that is joined, and returns the block that is left. Written from the game's code. */
 #include "global.h"
-
-typedef struct Unk139824Block {
-    /* 0x0 */ struct Unk139824Block* prev;
-    /* 0x4 */ struct Unk139824Block* next;
-    /* 0x8 */ s32 start;
-    /* 0xC */ s32 size;
-} Unk139824Block;
-
-typedef struct Unk139824 {
-    /* 0x0 */ char unk_0[0x1C];
-    /* 0x1C */ s32 count;
-} Unk139824;
+#include "unk_139824.h"
 
 static inline void Unk139824_Remove(Unk139824* self, Unk139824Block* block) {
     block->prev->next = block->next;

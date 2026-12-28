@@ -40,6 +40,29 @@ typedef struct EnInvadepohModelInfo {
     /* 0x48 */ s16 torsoRotMaxStep;
 } EnInvadepohModelInfo; // size = 0x4C
 
+// mm's EnInvadepoh as MM3D lays it out, as far as the Romani and Cremia functions and draws read it.
+typedef struct EnInvadepoh {
+    /* 0x000 */ Actor actor;
+    /* 0x1F8 */ char unk_1F8[0x4];
+    /* 0x1FC */ SkelAnime skelAnime;
+    /* 0x288 */ char unk_288[0xA28];
+    /* 0xCB0 */ FaceAnimations faceAnims; // MM3D's
+    /* 0xEA0 */ char unk_EA0[0x4];
+    /* 0xEA4 */ ColliderCylinder collider;
+    /* 0xEFC */ char unk_EFC[0x38];
+    /* 0xF34 */ EnInvadepohModelInfo modelInfo;
+} EnInvadepoh;
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+void FUN_0033440c(EnInvadepoh* self, PlayState* play); // 0x33440C, mm's EnInvadepoh_Romani_Destroy
+
+#ifdef __cplusplus
+}
+#endif
+
 typedef void (*EnInvadepohFaceAnimFunc)(EnInvadepohFaceAnimInfo*, EnInvadepohFaceAnimBase**);
 
 extern EnInvadepohFaceAnimFunc D_0067A0A0[]; // mm's sFaceAnimUpdateFuncs, by the animation's type

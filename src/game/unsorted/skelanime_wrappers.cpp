@@ -1,5 +1,6 @@
 /* armcc 5.04 b82 matched TU. */
-/* Calls of one slot of an actor's skeleton (SkelAnime, include/z3Dactor.h). No assert string names the file. */
+/* Calls of one slot of an actor's skeleton (SkelAnime, include/z3Dactor.h). FUN_00370a8c (0x370A8C) calls slot 5,
+ * which frees the skeleton. No assert string names the file. */
 #include "global.h"
 
 extern "C" {
@@ -53,4 +54,8 @@ void FUN_00219ac4(SkelAnime* skelAnime, PlayState* play, s32 animIndex, f32 play
     skelAnime->vfunc_1C(play, animation, ANIMMODE_LOOP, playSpeed, 0.0f, FUN_00224424(skelAnime, animation), 0.0f);
 }
 #endif
+
+void FUN_00370a8c(SkelAnime* self, PlayState* play) {
+    self->vfunc_14();
+}
 }

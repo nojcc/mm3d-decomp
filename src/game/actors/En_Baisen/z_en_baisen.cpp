@@ -3,7 +3,8 @@
  * Function bodies as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's edits:
  * func_80BE8AAC swaps whose turn it is to speak (odd textIdIndex for mm) when save flag unk_12AC & 0x02 is set, as
  * EnBaisen_IsOwnTurn (MM3D's, static: inlined), and then talks to text 11 (mm's 6); func_80BE8AAC is NON_MATCHING.
- */
+ * FUN_003cb38c is mm's EnBaisen_Destroy, by the destroy slot of the actor's profile at 0x670950 (named FUN_: other
+ * functions share its code shape). MM3D's also frees the skeleton (FUN_001fd148, 0x3CB3B0). */
 #include "game/actors/En_Baisen/z_en_baisen.h"
 
 extern "C" {
@@ -58,4 +59,11 @@ void func_80BE8AAC(EnBaisen* self, PlayState* play) {
     }
 }
 #endif
+
+void FUN_003cb38c(Actor* thisx, PlayState* play) {
+    EnBaisen* self = (EnBaisen*)thisx;
+
+    Collider_DestroyCylinder(play, &self->collider);
+    FUN_001fd148(&self->skelAnime);
+}
 }

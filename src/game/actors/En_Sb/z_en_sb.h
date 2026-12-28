@@ -20,7 +20,8 @@ typedef struct EnSb {
     /* 0x1FC */ SkelAnime skelAnime;
     /* 0x288 */ char unk_288[0x20C];
     /* 0x494 */ EnSbActionFunc actionFunc;
-    /* 0x498 */ char unk_498[0x5A];
+    /* 0x498 */ ColliderCylinder collider;
+    /* 0x4F0 */ char unk_4F0[0x2];
     /* 0x4F2 */ s16 state; // SHELLBLADE_*
     /* 0x4F4 */ char unk_4F4[0x2];
     /* 0x4F6 */ s16 attackTimer;
@@ -52,6 +53,7 @@ void EnSb_WaitOpen(EnSb* self, PlayState* play);     // 0x2BA04C
 void EnSb_TurnAround(EnSb* self, PlayState* play);   // 0x548244
 void EnSb_SetupWaitClosed(EnSb* self);               // 0x265848
 void EnSb_SetupLunge(EnSb* self);                    // 0x31A2F8
+void FUN_002e7d5c(Actor* thisx, PlayState* play);    // 0x2E7D5C, mm's EnSb_Destroy
 
 #ifdef __cplusplus
 }

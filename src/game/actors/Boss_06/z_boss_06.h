@@ -47,6 +47,7 @@ typedef struct Boss06 {
 #define BOSS06_DMGEFF_FIRE_ARROW 2
 
 void Boss06_CloseCurtain(Boss06* self, PlayState* play);           // 0x562CDC
+void FUN_0037b01c(Boss06* self, PlayState* play);                  // 0x37B01C
 void Boss06_CurtainClosed(Boss06* self, PlayState* play);          // 0x2768F0
 void Boss06_CurtainBurningCutscene(Boss06* self, PlayState* play); // 0x37A920
 

@@ -2,8 +2,9 @@
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Pp/z_en_pp.c.
  * Function body as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's frame count: the
- * ice holds its sound for 90 frames (mm's 60). EnPp_SetupIdle is static because MM3D inlines it.
- * EnPp_SetupCharge is not: MM3D inlines it too, but EnPp_Bounced (z_en_pp_2.cpp) calls its out-of-line copy.
+ * ice holds its sound for 90 frames (mm's 60). FUN_0043e610 is mm's EnPp_SetupIdle: MM3D inlines it in EnPp_Jump and
+ * keeps the out-of-line copy (0x43E610) for FUN_003c1ba8. EnPp_SetupCharge likewise: MM3D inlines it, but EnPp_Bounced
+ * (z_en_pp_2.cpp) calls its out-of-line copy.
  * EnPp_Jump: mm ends the jump when curFrame (read before SkelAnime_Update) reaches animEndFrame; MM3D asks
  * FUN_0022dc60 (Animation_OnFrame with its 2/3 step) whether animEndFrame is this frame, so curFrame is not read.
  * EnPp_Dead spawns its dust every 5 frames (mm's 3). EnPp_Fragment_Move: the body fragment's type is 13 (mm's 8;
@@ -35,7 +36,7 @@ void EnPp_SetupCharge(EnPp* self) {
     self->actionFunc = EnPp_Charge;
 }
 
-static void EnPp_SetupIdle(EnPp* self) {
+void FUN_0043e610(EnPp* self) {
     self->action = EN_PP_ACTION_IDLE;
     self->actionFunc = EnPp_Idle;
 }
@@ -64,7 +65,7 @@ void EnPp_Jump(EnPp* self, PlayState* play) {
             EnPp_ChangeAnim(self, EN_PP_ANIM_LAND);
         }
     } else if (FUN_0022dc60(&self->skelAnime, self->animEndFrame, 2.0f / 3)) {
-        EnPp_SetupIdle(self);
+        FUN_0043e610(self);
     }
 }
 

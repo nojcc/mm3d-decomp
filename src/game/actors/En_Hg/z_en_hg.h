@@ -15,7 +15,7 @@ typedef void (*EnHgActionFunc)(struct EnHg*, PlayState*);
 
 typedef struct EnHg {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x58]; // collider
+    /* 0x1F8 */ ColliderCylinder collider;
     /* 0x250 */ SkelAnime skelAnime;
     /* 0x2DC */ char unk_2DC[0x4];
     /* 0x2E0 */ EnHgActionFunc actionFunc;
@@ -62,6 +62,7 @@ void EnHg_PlayCutscene(EnHg* self, PlayState* play);    // 0x35CE68
 
 void EnHg_SetupChasePlayer(EnHg* self);             // 0x45A06C
 void EnHg_ChasePlayer(EnHg* self, PlayState* play); // 0x35CD58
+void FUN_002df7c0(Actor* thisx, PlayState* play);   // 0x2DF7C0, mm's EnHg_Destroy
 
 #ifdef __cplusplus
 }

@@ -1,13 +1,8 @@
 /* armcc 5.04 b82 matched TU. */
 /* FUN_00157cb8 (0x157CB8): runs its tasks until the last is done. Written from the game's code. */
 #include "global.h"
+#include "unk_1421c8.h"
 
-struct Unk1421C8 {
-    void* arg;
-    s32 count;
-    s32 (*tasks[20])(void*);
-    s32 index;
-};
 static inline void Step(Unk1421C8* self) {
     s32 result;
 

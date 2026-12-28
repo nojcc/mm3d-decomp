@@ -2,14 +2,15 @@
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_Boss_06/z_boss_06.c.
  * Function body as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's: sIgosInstance is
- * kept in PlayState, and Boss06_SetupCurtainClosed is static (MM3D inlines it). Boss06_CurtainClosed inlines
- * Boss06_UpdateDamage and Boss06_SetupCurtainBurningCutscene. A null sIgosInstance is treated as the main camera. */
+ * kept in PlayState, and Boss06_CloseCurtain inlines FUN_0037b01c (mm's Boss06_SetupCurtainClosed).
+ * Boss06_CurtainClosed inlines Boss06_UpdateDamage and Boss06_SetupCurtainBurningCutscene. A null
+ * sIgosInstance is treated as the main camera. */
 #include "game/actors/Boss_06/z_boss_06.h"
 #include "game/actors/En_Knight/z_en_knight.h"
 
 extern "C" {
 
-static void Boss06_SetupCurtainClosed(Boss06* self, PlayState* play) {
+void FUN_0037b01c(Boss06* self, PlayState* play) {
     self->actionFunc = Boss06_CurtainClosed;
     self->drawFlags = BOSS06_DRAWFLAG_CURTAIN;
 }
@@ -37,7 +38,7 @@ void Boss06_CloseCurtain(Boss06* self, PlayState* play) {
     if (play->sIgosInstance->closeCurtainAction == KNIGHT_CLOSE_CURTAIN_ACTION_2) {
         Actor_Kill(self->actor.child);
         self->actor.child = NULL;
-        Boss06_SetupCurtainClosed(self, play);
+        FUN_0037b01c(self, play);
     }
 }
 

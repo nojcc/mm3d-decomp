@@ -18,10 +18,12 @@ typedef struct EnGakufu {
     /* 0x1F8 */ s32 songIndex;
     /* 0x1FC */ u8 buttonIndex[8];
     /* 0x204 */ EnGakufuActionFunc actionFunc;
-} EnGakufu;
+    /* 0x208 */ void* models[8]; // freed by the destroy function
+} EnGakufu;                      // size = 0x228
 
 void EnGakufu_ProcessNotes(EnGakufu* self);                    // 0x2D3868
 void EnGakufu_DisplayOnTimer(EnGakufu* self, PlayState* play); // 0x2AC540
+void FUN_00426240(Actor* thisx, PlayState* play);              // 0x426240, mm's EnGakufu_Update
 
 #ifdef __cplusplus
 }

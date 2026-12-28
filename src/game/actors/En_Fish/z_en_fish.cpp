@@ -11,8 +11,10 @@
  * from unk_240 <= 90 (mm: 60) and inlines func_8091DA14 (with func_8091D944), func_8091EF30 and func_8091ECF4:
  * func_8091EF30 sets unk_240 23 and unk_279 15 (mm: 15, 10) and ORs the flags after the home position,
  * func_8091ECF4 sets unk_240 300 (mm: 200) and copies the home position after the yOffset store, and both clear
- * unk_24C straight after the animation change. EnFish_Draw is 0x431518, the draw function of the actor's profile
- * (0x682AA0, whose id 0x16 is ACTOR_EN_FISH).
+ * unk_24C straight after the animation change. FUN_00431518 is mm's EnFish_Draw by the draw slot of the actor's
+ * profile (0x682AA0, whose id 0x16 is ACTOR_EN_FISH). It has no Gfx_SetupDL25_Opa and sets no primitive colour (mm's
+ * D_8091FA94[unk_278]), and calls SkelAnime_DrawOpa with the actor's model matrix where mm calls
+ * SkelAnime_DrawFlexOpa.
  * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6).
  * Not ported: EnFish_Init, which builds the skeleton's model through its virtual calls, and with it sJntSphInit,
  * sJntSphElementsInit and sInitChain (0x682A6C, 0x682A30, 0x682A7C); D_8091FADC and D_8091FAE8 (0x682A88, 0x682A94),
@@ -240,7 +242,7 @@ void func_8091EAF0(Actor* thisx, PlayState* play) {
 
     if (self->unk_240 <= 90) {
         if (sp40 & 4) {
-            self->actor.draw = EnFish_Draw;
+            self->actor.draw = FUN_00431518;
         } else {
             self->actor.draw = NULL;
         }
@@ -255,4 +257,10 @@ void func_8091EAF0(Actor* thisx, PlayState* play) {
     }
 }
 #endif
+
+void FUN_00431518(Actor* thisx, PlayState* play) {
+    EnFish* self = (EnFish*)thisx;
+
+    SkelAnime_DrawOpa(&self->skelAnime, &self->actor.modelMtx, NULL, NULL, thisx, 0);
+}
 }

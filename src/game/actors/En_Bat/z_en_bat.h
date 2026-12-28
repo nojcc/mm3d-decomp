@@ -38,6 +38,7 @@ typedef struct EnBat {
 
 void EnBat_DiveAttack(EnBat* self, PlayState* play); // 0x270D78
 void EnBat_FlyIdle(EnBat* self, PlayState* play);    // 0x53B060
+void FUN_0031c1d0(Actor* thisx, PlayState* play);    // 0x31C1D0, mm's EnBat_Destroy
 
 #ifdef __cplusplus
 }

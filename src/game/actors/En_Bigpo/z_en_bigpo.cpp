@@ -26,6 +26,10 @@
  * 0.25f * 2 / 3 before angularVelocity by 0x55 (mm's 0x80, after), and draws with drawColor (0x880); stage 7's
  * idleTimer is 23 (mm's 15) and it starts the mini-boss music with FUN_0043f6b4, which takes play;
  * EnBigpo_WarpingOut slows the spin below 24 (mm's 16) and fades by 255 / 48 a frame (mm's 255 / 32).
+ * EnBigpo_ScoopSoulAppearing (0x37FF38) rises by 2.0f * 2.0f / 3.0f a frame (mm's 2) and fades in by STEP_30FPS(20)
+ * (mm's 20); its inlined EnBigpo_SetupScoopSoulIdle sets idleTimer 600 (mm's 400). EnBigpo_AdjustDrawAlpha is mm's
+ * EnBigpo_AdjustPoAlpha on MM3D's drawColor (0x880); it has another name here because EnBigpo_AdjustPoAlpha is at
+ * present the name of 0x2AF040, a function only the Poe (actor 0x183, En_Poh) reaches.
  * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6).
  */
 #include "game/actors/En_Bigpo/z_en_bigpo.h"
@@ -34,6 +38,47 @@ extern "C" {
 
 static void EnBigpo_SetupFireRevealed(EnBigpo* self);
 static void EnBigpo_SetupRevealedFireIdle(EnBigpo* self);
+static void EnBigpo_SetupScoopSoulIdle(EnBigpo* self);
+
+static void EnBigpo_AdjustDrawAlpha(EnBigpo* self, s32 alphaDiff) {
+    s32 newAlpha = self->drawColor.a + alphaDiff;
+    f32 lowerAlpha;
+    f32 newXYScale;
+
+    self->drawColor.a = (newAlpha < 0) ? 0 : ((newAlpha > 255) ? 255 : newAlpha);
+
+    lowerAlpha = self->drawColor.a * (1.0f / 255.0f);
+    if (alphaDiff < 0) {
+        newXYScale = (0.0056000003f * lowerAlpha) + 0.0014000001f;
+        self->actor.scale.x = newXYScale;
+        self->actor.scale.z = newXYScale;
+        self->actor.scale.y = (0.007f - (0.007f * lowerAlpha)) + 0.007f;
+    } else {
+        Actor_SetScale(&self->actor, lowerAlpha * 0.007f);
+        self->actor.world.pos.y = self->savedHeight + (lowerAlpha * 15.0f);
+        lowerAlpha = 1.0f;
+    }
+
+    self->drawColor.r = 255.0f * lowerAlpha;
+    self->drawColor.g = 200.0f * lowerAlpha;
+    self->drawColor.b = 0;
+}
+
+void EnBigpo_ScoopSoulAppearing(EnBigpo* self, PlayState* play) {
+    self->savedHeight += 2.0f * 2.0f / 3.0f;
+    EnBigpo_AdjustDrawAlpha(self, STEP_30FPS(20)); // increase visibility
+    if (self->drawColor.a == 255) {                // fully visible
+        EnBigpo_SetupScoopSoulIdle(self);
+    }
+}
+
+static void EnBigpo_SetupScoopSoulIdle(EnBigpo* self) {
+    self->savedHeight = self->actor.world.pos.y;
+    Actor_SetFocus(&self->actor, -10.0f);
+    self->idleTimer = 600;
+    self->actor.flags |= ACTOR_FLAG_ATTENTION_ENABLED;
+    self->actionFunc = EnBigpo_ScoopSoulIdle;
+}
 
 void FUN_00380010(EnBigpo* self, PlayState* play) {
     EnBigpo_AdjustPoAlpha(self, -13);

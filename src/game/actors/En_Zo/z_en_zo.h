@@ -62,8 +62,9 @@ extern ColliderCylinderInit sEnZoCylinderInit;              // 0x00687754
 extern CollisionCheckInfoInit2 sEnZoColChkInfoInit;         // 0x0068778C
 extern DamageTable sEnZoDamageTable;                        // 0x0079BAE0
 
-void EnZo_Init(Actor* thisx, PlayState* play); // 0x2E9670
-void EnZo_Walk(EnZo* self, PlayState* play);   // 0x52A880
+void EnZo_Init(Actor* thisx, PlayState* play);    // 0x2E9670
+void EnZo_Walk(EnZo* self, PlayState* play);      // 0x52A880
+void FUN_002e980c(Actor* thisx, PlayState* play); // 0x2E980C, mm's EnZo_Destroy
 
 #ifdef __cplusplus
 }

@@ -53,6 +53,9 @@ typedef struct Boss01 {
     /* 0x1C24 */ f32 bugDrawDmgEffAlpha;
 } Boss01;
 
+// From mm's z_boss_01.c.
+#define TIMER_AFTERIMAGE_DESPAWN 0
+
 #define ODOLWA_EFFECT_COUNT 100
 
 #define ODOLWA_EFFECT_NONE 0
@@ -90,6 +93,7 @@ void Boss01_Run(Boss01* self, PlayState* play);                                 
 void Boss01_Jump(Boss01* self, PlayState* play);                                       // 0x55B26C
 void Boss01_JumpLand(Boss01* self, PlayState* play);                                   // 0x2A6EAC
 void Boss01_Bug_Dead(Boss01* self, PlayState* play);                                   // 0x2C1DE8
+void FUN_00280148(Boss01* self, PlayState* play);                                      // 0x280148
 
 #ifdef __cplusplus
 }

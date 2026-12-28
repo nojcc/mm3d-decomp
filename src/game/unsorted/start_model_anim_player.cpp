@@ -2,14 +2,8 @@
 /* FUN_0017e3c4 (0x17E3C4): makes this model's animation player, and gives it the animation. Written from the
  * game's code. */
 #include "global.h"
-#include "grezzo/anim_player_factories.h"
+#include "unk_17e3c4.h"
 #include <new>
-
-struct Unk17E3C4 {
-    void* model;
-    Unk17DE10* target;
-    AnimPlayer* player;
-};
 
 extern "C" {
 

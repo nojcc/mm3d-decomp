@@ -18,9 +18,11 @@ typedef void (*EnPoFusenActionFunc)(struct EnPoFusen*, PlayState*);
 
 typedef struct EnPoFusen {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x90];
+    /* 0x1F8 */ char unk_1F8[0x4];
+    /* 0x1FC */ SkelAnime skelAnime;
     /* 0x288 */ EnPoFusenActionFunc actionFunc;
-    /* 0x28C */ char unk_28C[0x410];
+    /* 0x28C */ ColliderSphere collider;
+    /* 0x2F4 */ char unk_2F4[0x3A8];
     /* 0x69C */ s16 randScaleChange;
     /* 0x69E */ s16 randXZRotChange;
     /* 0x6A0 */ s16 randYRotChange;
@@ -37,6 +39,7 @@ typedef struct EnPoFusen {
 void EnPoFusen_Pop(EnPoFusen* self, PlayState* play);      // 0x36473C
 void EnPoFusen_Idle(EnPoFusen* self, PlayState* play);     // 0x3647C4
 void EnPoFusen_IdleFuse(EnPoFusen* self, PlayState* play); // 0x45CDC4
+void FUN_00430588(Actor* thisx, PlayState* play);          // 0x430588, mm's EnPoFusen_Destroy
 
 #ifdef __cplusplus
 }

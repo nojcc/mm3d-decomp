@@ -6,7 +6,9 @@
  * mm's pointers. func_809A3A48 clears unk_16E with one memset where mm zeroes [1], [2], [3] and [0] in turn.
  * ObjPzlblock_Update: MM3D also makes the block's model (func_003B9C2C, kept in self->model), takes the collision
  * header from the actor's object through FUN_00334434. It reaches the actor through thisx throughout, where mm writes
- * this->dyna.actor. */
+ * this->dyna.actor.
+ * FUN_00466ff0 is mm's ObjPzlblock_Destroy by the destroy slot of the actor's profile (0x68BB80); MM3D's also frees
+ * the model. */
 #include "game/actors/Obj_Pzlblock/z_obj_pzlblock.h"
 
 extern "C" {
@@ -50,5 +52,12 @@ void func_809A3F0C(Actor* thisx, PlayState* play) {
         FUN_001fe898(self->model, &mtx);
         FUN_0020a898(self->model, 0);
     }
+}
+
+void FUN_00466ff0(Actor* thisx, PlayState* play) {
+    ObjPzlblock* self = (ObjPzlblock*)thisx;
+
+    DynaPoly_DeleteBgActor(play, &play->colCtx.dyna, self->dyna.bgId);
+    func_0048E654(&self->model);
 }
 }

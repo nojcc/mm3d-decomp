@@ -54,6 +54,7 @@ void func_800B4AEC(struct PlayState* play, struct Actor* actor, f32 y); // 0x4B1
 void ActorShadow_DrawCircle(struct Actor* actor, struct Lights* lights, struct PlayState* play); // 0x203890
 void FUN_003f0940(struct Actor* actor, struct Lights* lights, struct PlayState* play);           // 0x3F0940
 void FUN_004c6fe4(struct Actor* actor, struct Lights* lights, struct PlayState* play);
+void FUN_004d4358(struct Actor* actor, struct Lights* lights, struct PlayState* play); // 0x4D4358
 void ActorShadow_DrawHorse(struct Actor* actor, struct Lights* lights, struct PlayState* play);
 void Actor_ProcessInitChain(struct Actor* actor, InitChainEntry* chain);
 
@@ -136,6 +137,7 @@ void* Lib_MemSet(void* buffer, s32 value, size_t size);
 
 // z_demo.cpp
 void Cutscene_StartManual(struct PlayState* play, struct CutsceneContext* csCtx);        // 0x31AA5C
+void FUN_0031aa18(struct PlayState* play, struct CutsceneContext* csCtx);                // 0x31AA18
 void CutsceneHandler_StartManual(struct PlayState* play, struct CutsceneContext* csCtx); // 0x41C274
 void CutsceneHandler_StartScript(struct PlayState* play, struct CutsceneContext* csCtx); // 0x4CFB08
 
@@ -190,6 +192,7 @@ void Cutscene_ActorTranslateAndYaw(struct Actor* actor, struct PlayState* play, 
 void Actor_PlaySfx(struct Actor* actor, u32 sfxId); // 0x226000: MM3D's sound ids are wider than the N64 game's u16
 void Actor_PlaySfx_FlaggedCentered2(struct Actor* actor, u32 sfxId);   // 0x472804
 void Audio_PlaySfx_AtPos(Vec3f* pos, u32 sfxId);                       // 0x226008
+void FUN_003db5c4(Vec3f* pos, u32 sfxId);                              // 0x3DB5C4: calls Audio_PlaySfx_AtPos
 void FUN_001e11e8(u32 sfxId);                                          // 0x1E11E8: mm's AudioSfx_StopById, ambiguous
 void AudioSfx_StopByPos(Vec3f* pos);                                   // 0x1F2C90
 void FUN_001e5c2c(s32 arg);                                            // 0x1E5C2C
@@ -434,6 +437,7 @@ void* FUN_00169074(void);                                   // 0x169074
 void FUN_00169118(void* base, s32 index, s32 bit, s32 set); // 0x169118
 s32 FUN_00611c50(void* base, s32 index, s32 bit);           // 0x611C50, the bit FUN_00169118 sets
 s32 Player_GetMask(struct PlayState* play);                 // 0x24B230
+u8 FUN_001f5494(s32 maskIdMinusOne);                        // 0x1F5494
 // mm's Player_SetAutoLockOnActor, where EnRd_AttemptPlayerFreeze calls it.
 void FUN_002d4b90(struct PlayState* play, struct Actor* actor);                            // 0x2D4B90
 u8 Inventory_DeleteEquipment(struct PlayState* play, s16 equipment);                       // 0x31A850
@@ -529,6 +533,7 @@ struct Actor* Actor_FindNearby(struct PlayState* play, struct Actor* inActor, s1
 // Show and hide one joint of a model (slots 5 and 6 of its unk_A0); EnHgo_Init hides joint 2 of skelAnime.model.
 void FUN_0021aa04(struct Model* model, s32 jointIndex); // 0x21AA04
 void FUN_0021aa14(struct Model* model, s32 jointIndex); // 0x21AA14
+s8 FUN_0020bb00(struct Model* model, s32 jointIndex);   // 0x20BB00: whether the model shows the joint (slot 7)
 void FUN_005ec12c(struct Model* model, u8 arg);         // 0x5EC12C: slot 16 of the model's unk_A0
 // mm's Npc_TrackPoint (EnMaYto_Update's call); not named yet.
 void FUN_0054abf8(struct Actor* actor, struct NpcInteractInfo* interactInfo, s16 presetIndex, s16 trackingMode);
@@ -563,6 +568,7 @@ void Player_PlaySfx(struct Player* player, u32 sfxId);               // 0x1D2144
 void FUN_001d8aec(Vec3f* pos, u32 sfxId);                            // 0x1D8AEC, mm's Audio_PlaySfx_GiantsMask
 void Play_EnableMotionBlur(u32 alpha);                               // 0x1AFA94
 void Play_DisableMotionBlur(void);                                   // 0x1BFE14
+void FUN_001ef428(void);                                             // 0x1EF428
 s32 Play_SetCameraRoll(struct PlayState* play, s16 camId, s16 roll); // 0x4A7668
 void Play_SetMotionBlurAlpha(u32 alpha);                             // 0x1B184C
 s32 Math_StepToS(s16* pValue, s16 target, s16 step);                 // 0x1FC440
@@ -811,6 +817,7 @@ s32 SubS_ActorPathing_Update(struct PlayState* play, struct ActorPathing* actorP
                              ActorPathingUpdateFunc moveFunc, ActorPathingUpdateFunc setNextPointFunc); // 0x2BF97C
 void SubS_ActorPathing_ComputePointInfo(struct PlayState* play, struct ActorPathing* actorPath);        // 0x2AF174
 s32 SubS_ActorPathing_SetNextPoint(struct PlayState* play, struct ActorPathing* actorPath);             // 0x4D3390
+s32 FUN_00289f84(struct PlayState* play, struct ActorPathing* actorPath);                               // 0x289F84
 void FUN_004b15ec(struct Actor* actor);      // 0x4B15EC: mm's Actor_MoveWithoutGravityReverse (EnOt's func_80B5BED4)
 void FUN_001d24e4(struct PlayState* play);   // 0x1D24E4: MM3D's, after the Bombers' Notebook events of a seahorse given
 s32 func_801242B4(struct Player* player);    // 0x21B87C
@@ -859,6 +866,9 @@ f32 BgCheck_EntityRaycastFloor5_2(struct PlayState* play, CollisionContext* colC
                                   struct Actor* actor, Vec3f* pos);                    // 0x22201C
 s32 SurfaceType_GetFloorType(CollisionContext* colCtx, CollisionPoly* poly, s32 bgId); // 0x22189C
 s32 FUN_00237588(CollisionContext* colCtx, CollisionPoly* poly, s32 bgId); // 0x237588 (mm's SurfaceType_GetMaterial)
+u32 FUN_001e7708(CollisionContext* colCtx, CollisionPoly* poly, s32 bgId); // 0x1E7708
+u32 FUN_001e86c0(CollisionContext* colCtx, CollisionPoly* poly, s32 bgId); // 0x1E86C0
+u32 FUN_002371b4(CollisionContext* colCtx, CollisionPoly* poly, s32 bgId); // 0x2371B4
 s32 BgCheck_EntityLineTest1(CollisionContext* colCtx, Vec3f* posA, Vec3f* posB, Vec3f* posResult,
                             CollisionPoly** outPoly, s32 checkWall, s32 checkFloor, s32 checkCeil, s32 checkOneFace,
                             s32* bgId); // 0x231C2C
@@ -1168,7 +1178,6 @@ s32 FUN_0011e700(void);
 void FUN_0011ed3c(void);
 void FUN_0011e720(void);
 void FUN_0011e88c(void);
-void FUN_002cb3e8(void);
 u16 FUN_00233274(s32 a, s32 b, s32 c); // 0x233274: packs three numbers of 7, 5 and 4 bits
 void FUN_0046bfb8(void);
 void FUN_002d296c(char* self);
@@ -1217,9 +1226,9 @@ struct Unk135790Mgr;
 struct Unk135790Layout;
 void FUN_001694d8(struct Unk135790Mgr* mgr, struct Unk135790Layout* layout);
 struct Unk135790Layout* FUN_001694d0(struct Unk135790Mgr* mgr, u16 id, u32 flags);
-struct Unk2C315C;
-void FUN_0024f320(struct Unk2C315C* self, struct PlayState* play);
-void FUN_0053c7f8(struct Unk2C315C* self, struct PlayState* play);
+struct EnPoSisters;
+void FUN_0024f320(struct EnPoSisters* self, struct PlayState* play); // 0x24F320: mm's EnPoSisters_Investigating
+void FUN_0053c7f8(struct EnPoSisters* self, struct PlayState* play); // 0x53C7F8: mm's EnPoSisters_AimlessIdleFlying
 void FUN_0021d250(MtxF* mtx, s32 mode, f32 x, f32 y, f32 z);
 struct Unk2F2380;
 void FUN_0054cd08(struct Unk2F2380* self, struct PlayState* play);
@@ -1237,8 +1246,8 @@ struct Boss07;
 void FUN_0026fa2c(struct Boss07* self, struct PlayState* play);
 struct Unk379A28;
 void FUN_00275684(struct Unk379A28* self, struct PlayState* play);
-struct Unk37CA7C;
-void FUN_0027b74c(struct Unk37CA7C* self, struct PlayState* play);
+struct EnBigslime;
+void FUN_0027b74c(struct EnBigslime* self, struct PlayState* play);
 void FUN_0032d9e8(s32 arg0);
 struct EnFsn;
 void FUN_002dd394(struct EnFsn* self, struct PlayState* play);
@@ -1250,8 +1259,7 @@ void FUN_002c5c54(struct Unk3E8714* self, struct PlayState* play);
 struct Unk345FEC;
 void FUN_00345f2c(struct Unk345FEC* self, struct PlayState* play);
 void FUN_00411fbc(struct Unk345FEC* self, struct PlayState* play);
-struct Unk4196CC;
-void FUN_0027a3c0(struct Unk4196CC* self, struct PlayState* play);
+void FUN_0027a3c0(struct EnPoSisters* self, struct PlayState* play); // 0x27A3C0: mm's EnPoSisters_DamageFlinch
 struct Unk443E5C;
 void FUN_003e8a74(struct Unk443E5C* self, struct PlayState* play);
 void FUN_0046cd90(struct Unk443E5C* self, struct PlayState* play);
@@ -1275,8 +1283,8 @@ void FUN_0056cba4(struct Unk30B8EC* self, struct PlayState* play);
 s32 FUN_004d1748(struct PlayState* play, s32 limbIndex, MtxF* mtx, struct Actor* thisx);
 struct Unk2F0150;
 s32 FUN_002f0150(struct PlayState* play, s32 limbIndex, MtxF* mtx, struct Unk2F0150* self);
-struct Unk30BDB8;
-void FUN_0056de74(struct Unk30BDB8* self, struct PlayState* play);
+struct EnBombers;
+void FUN_0056de74(struct EnBombers* self, struct PlayState* play); // 0x56DE74: mm's EnBombers_NpcBehavior
 void FUN_001c1184(struct Unk1C1184* self);
 struct Unk2FE044;
 void FUN_0055b558(struct Unk2FE044* self, struct PlayState* play);
@@ -1331,12 +1339,11 @@ s32 FUN_002f0bf4(struct PlayState* play, s32 limbIndex, MtxF* mtx, struct Unk4CD
 void FUN_002bd4d4(void* arg0, s32 limbIndex, MtxF* mtx, struct Actor* thisx);
 struct Unk4D1C10;
 void FUN_0043fc68(struct Unk4D1C10* self, struct PlayState* play);
-struct Unk4D9DAC;
-s32 FUN_004c31c4(struct PlayState* play, s32 limbIndex, MtxF* mtx, struct Unk4D9DAC* self);
+struct EnInvadepoh;
+s32 FUN_004c31c4(struct PlayState* play, s32 limbIndex, MtxF* mtx, struct EnInvadepoh* self);
 struct Unk2BC998;
 void FUN_004acd0c(void* arg0, s32 limbIndex, MtxF* mtx, struct Unk2BC998* self);
-struct Unk4D9E1C;
-s32 FUN_004c328c(struct PlayState* play, s32 limbIndex, MtxF* mtx, struct Unk4D9E1C* self);
+s32 FUN_004c328c(struct PlayState* play, s32 limbIndex, MtxF* mtx, struct EnInvadepoh* self);
 void FUN_004acd30(void* arg0, s32 limbIndex, MtxF* mtx, struct Actor* thisx);
 struct Unk503994;
 void FUN_004ffa2c(struct Unk503994* self, struct PlayState* play);
@@ -1419,6 +1426,7 @@ struct Unk5A1C1C;
 struct Unk610CC8;
 void FUN_001b6ba0(struct Unk1B6BA0* self, s32 arg1);
 void FUN_001b6be4(struct Unk1B6BA0* self, s32 arg1);
+void FUN_001b6c2c(struct Unk1B6BA0* self); // 0x1B6C2C: shows its second animation's last frame
 void FUN_005a1c1c(struct Unk5A1C1C* self, s32 index);
 bool FUN_00611208(struct Unk610CC8* self);
 f32 FUN_004fd7a0(void); // 0x4FD7A0: D_006890F4's two floats at +0x2C and +0x30
@@ -1456,8 +1464,6 @@ void FUN_0058abc8(void);
 struct Unk3C3D8C;
 void FUN_0058b768(struct Unk3C3D8C* self, struct PlayState* play);
 void FUN_0058c1a4(struct Unk3C3D8C* self, struct PlayState* play);
-struct Unk3F2CA0;
-void FUN_00518828(struct Unk3F2CA0* self, struct PlayState* play);
 void FUN_00451534(struct Actor* thisx, struct PlayState* play);
 struct Unk43FB78;
 void FUN_0043f834(struct Unk43FB78* self, struct PlayState* play);
@@ -1552,8 +1558,8 @@ struct ItemScreen;
 struct UiScreenContext;
 void FUN_005a1358(struct ItemScreen* self, struct UiScreenContext* context); // 0x5A1358
 s32 FUN_0018eab8(s32 seqPlayerIndex);                                        // 0x18EAB8: mm's AudioSeq_GetActiveSeqId
-void FUN_004196cc(struct Unk4196CC* self, struct PlayState* play);           // 0x4196CC
-void FUN_00270570(void);                                                     // 0x270570, not read yet
+void FUN_004196cc(struct EnPoSisters* self, struct PlayState* play);         // 0x4196CC
+void FUN_00270570(struct EnPoSisters* self, struct PlayState* play);         // 0x270570: mm's SpinBackToVisible
 void FUN_004ba8b8(struct Actor* thisx, struct PlayState* play);              // 0x4BA8B8, a draw function
 void FUN_005726d8(void);                                                     // 0x5726D8, not read yet
 
@@ -1592,7 +1598,6 @@ void FUN_004cde68(u16 arg0, u16 arg1);                             // 0x4CDE68: 
 void FUN_004dba48(uint8_t value);                                  // 0x4DBA48
 s32 Play_ClockStopped(struct PlayState* play);                     // 0x613E68: whether it is one of the moon's scenes
 f32 FUN_001c667c(struct UiAnimPlayer* player);                     // 0x1C667C: its animation's last frame, or 0
-void FUN_0058635c(struct Unk311C68* self, struct PlayState* play); // 0x58635C: FUN_00311c68's next action
 void FUN_003c1e7c(struct Unk3C1E7C* self, s32 index);              // 0x3C1E7C
 void FUN_00407310(s32 arg);                                        // 0x407310
 // The GPU's number for an OpenGL enum of the texture combiner (FUN_00141d58).
@@ -1712,6 +1717,7 @@ void FUN_004e9c44(void* self, void* a, void* b, void* c, void* d, u32 e, f32 x, 
 s32 FUN_00444b50(void* self, void* play, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f);                     // 0x444B50
 void FUN_0046d4f8(void);                                                                                // 0x46D4F8
 void FUN_0012b8c8(void* self, s32 a);                                                                   // 0x12B8C8
+void FUN_0012c6a8(struct LayoutDrawManager* self, u32 queue);                                           // 0x12C6A8
 void FUN_001ca37c(void* self);                                                                          // 0x1CA37C
 void FUN_001ca3e4(void* self);                                                                          // 0x1CA3E4
 void FUN_001ca0dc(void* self, u32 volume);                                                              // 0x1CA0DC
@@ -1737,24 +1743,28 @@ void FUN_001b8d7c(void);                                                        
 struct Unk1B8F74* FUN_001b8f74(struct Unk1B8F74Owner* self, u32 id);               // 0x1B8F74
 void FUN_00226e64(struct PlayState* play, struct Player* player, s32 anim, f32 a); // 0x226E64
 s32 Player_GetIdleAnim(struct Player* self);
-void FUN_0032d0f0(void* self, struct CsCmdActorCue* cue);                            // 0x32D0F0
-void FUN_0054f770(void);                                                             // 0x54F770
-s32 FUN_004e45b8(void* self, void* play, s32 worn, f32 dist);                        // 0x4E45B8
-void FUN_0012d64c(s32 a);                                                            // 0x12D64C
-void FUN_0012947c(s32 index);                                                        // 0x12947C
-void FUN_001299ec(u32 value);                                                        // 0x1299EC
-void* FUN_00198dac(void* self);                                                      // 0x198DAC
-struct Unk198DE0Ref FUN_00198de0(struct Unk1BD4CC* info, u32 id);                    // 0x198DE0
-void* FUN_005d5ae0(void* self);                                                      // 0x5D5AE0
-void FUN_0022b650(struct PlayState* play, Vec3f* pos, f32 scale);                    // 0x22B650
-void* FUN_001cca4c(void);                                                            // 0x1CCA4C
-void FUN_0014952c(void* a, void* b, s32 size);                                       // 0x14952C
-void FUN_0012f7d0(void);                                                             // 0x12F7D0
-void FUN_0012f7e0(void);                                                             // 0x12F7E0
-void FUN_00148fac(void);                                                             // 0x148FAC
-void FUN_001d688c(void* wave, s32 a);                                                // 0x1D688C
-void* FUN_00232168(void* list, void* b);                                             // 0x232168
-void FUN_00232144(void* r, u8 a, s32 b, s32 c);                                      // 0x232144
+void FUN_0032d0f0(void* self, struct CsCmdActorCue* cue);         // 0x32D0F0
+void FUN_0054f770(void);                                          // 0x54F770
+s32 FUN_004e45b8(void* self, void* play, s32 worn, f32 dist);     // 0x4E45B8
+void FUN_0012d64c(s32 a);                                         // 0x12D64C
+void FUN_0012947c(s32 index);                                     // 0x12947C
+void FUN_001299ec(u32 value);                                     // 0x1299EC
+void* FUN_00198dac(void* self);                                   // 0x198DAC
+struct Unk198DE0Ref FUN_00198de0(struct Unk1BD4CC* info, u32 id); // 0x198DE0
+void* FUN_005d5ae0(void* self);                                   // 0x5D5AE0
+void FUN_0022b650(struct PlayState* play, Vec3f* pos, f32 scale); // 0x22B650
+void* FUN_001cca4c(void);                                         // 0x1CCA4C
+void FUN_0014952c(void* a, void* b, s32 size);                    // 0x14952C
+void FUN_0012f7d0(void);                                          // 0x12F7D0
+void FUN_0012f7e0(void);                                          // 0x12F7E0
+void FUN_00148fac(void);                                          // 0x148FAC
+void FUN_001d688c(void* wave, s32 a);                             // 0x1D688C
+// The next animation task of the list (include/unk_229128.h), or NULL when it is full.
+struct AnimTask* FUN_00232168(void* list, void* owner);                                               // 0x232168
+void FUN_00232144(struct AnimTask* task, u8 vecCount, struct SkelJoint* dest, struct SkelJoint* src); // 0x232144
+// mm's AnimTaskQueue_AddInterp; MM3D passes the skeleton and reads its limbCount.
+void AnimTaskQueue_AddInterp(struct PlayState* play, struct SkelAnime* skelAnime, struct SkelJoint* base,
+                             struct SkelJoint* mod, f32 weight);                     // 0x2290E8
 void FUN_003b52f0(void);                                                             // 0x3B52F0
 void FUN_003dc818(void* self, struct PlayState* play);                               // 0x3DC818
 u32 FUN_001f8e18(struct Player* player);                                             // 0x1F8E18
@@ -1784,7 +1794,7 @@ void FUN_00198838(void* item, void* arg, f32 frame);                   // 0x1988
 void FUN_001fdb54(void* arg);                                          // 0x1FDB54
 void FUN_001e62f0(struct Actor* a, struct PlayState* play, f32 speed); // 0x1E62F0
 void FUN_001ef444(struct Actor* a, struct PlayState* play);            // 0x1EF444
-void FUN_0011f3a0(struct Unk7B1558Heap* heap, void* ptr);              // 0x11F3A0
+void FUN_0011f3a0(struct Unk139824* heap, void* ptr);                  // 0x11F3A0
 s32 FUN_00160a08(void* p, void* e, s32 id);                            // 0x160A08
 s32 FUN_0015d274(s16 csId);                                            // 0x15D274
 s32 FUN_001c677c(struct Unk180404* self, struct Unk1CDC6C* out);       // 0x1C677C
@@ -1823,16 +1833,17 @@ void FUN_0017d9c4(struct Unk79CEC0* s);                                         
 void FUN_002112a0(struct Player* p, struct PlayState* play);                         // 0x2112A0
 void FUN_0021f044(struct PlayState* play, struct Player* p);                         // 0x21F044
 void func_8084748C(struct Player* self, f32* speed, s16 yawTarget, f32 speedTarget); // 0x22A4E4
-void FUN_00229128(struct Unk229128* self, u8 arg1, s32 arg2, s32 arg3, f32 arg4);    // 0x229128
-void FUN_001736ac(struct PlayState* play);                                           // 0x1736AC
-s32 FUN_0036da10(struct PlayState* play);                                            // 0x36DA10
-void FUN_005efcec(struct ModelPair* pair);                                           // 0x5EFCEC
-s32 FUN_00236bb0(void* a, void* b);                                                  // 0x236BB0
-void FUN_001f15a0(struct PlayState* play, struct Player* player, void* action);      // 0x1F15A0
-s32 FUN_0022c024(struct Player* player, struct PlayState* play);                     // 0x22C024
-void FUN_0023121c(void);                                                             // 0x23121C
-void FUN_002bfa58(void* self, struct PlayState* play);                               // 0x2BFA58
-void FUN_003f3708(struct PlayState* play, Vec3f* pos, s32 arg2, s32 arg3);           // 0x3F3708
+void FUN_00229128(struct AnimTask* task, u8 vecCount, struct SkelJoint* base, struct SkelJoint* mod,
+                  f32 weight);                                                                           // 0x229128
+void FUN_001736ac(struct PlayState* play);                                                               // 0x1736AC
+s32 FUN_0036da10(struct PlayState* play);                                                                // 0x36DA10
+void FUN_005efcec(struct ModelPair* pair);                                                               // 0x5EFCEC
+s32 FUN_00236bb0(void* a, void* b);                                                                      // 0x236BB0
+void FUN_001f15a0(struct PlayState* play, struct Player* player, PlayerUpperActionFunc upperActionFunc); // 0x1F15A0
+s32 FUN_0022c024(struct Player* player, struct PlayState* play);                                         // 0x22C024
+s32 FUN_0023121c(struct Player* self, struct PlayState* play);                                           // 0x23121C
+void FUN_002bfa58(void* self, struct PlayState* play);                                                   // 0x2BFA58
+void FUN_003f3708(struct PlayState* play, Vec3f* pos, s32 arg2, s32 arg3);                               // 0x3F3708
 void EffectSsHitmark_SpawnFixedScale(struct PlayState* play, s32 type, Vec3f* pos);
 void FUN_004f9374(struct PlayState* play, s32 type, s32 kind, s32 scale, Vec3f* pos); // 0x4F9374
 void FUN_005e5354(void* s);                                                           // 0x5E5354
@@ -1840,7 +1851,7 @@ void FUN_005e5454(void* s);                                                     
 void FUN_005ec778(void* b, s32 a, u32 size, s32 c);                                   // 0x5EC778
 s32 FUN_006104a4(const char* a, const char* b);                                       // 0x6104A4
 s32 FUN_001299a4(s32 kind);                                                           // 0x1299A4
-void FUN_0011f35c(struct Unk7B1558Heap* r, char* p, s32 size);                        // 0x11F35C
+void FUN_0011f35c(struct Unk139824* r, char* p, s32 size);                            // 0x11F35C
 void ScheduleData_Link(struct ScheduleData* self);
 void ScheduleData_Load(struct ScheduleData* self, const char* path, s32 async); // 0x5B4E24
 void SaveFile_StartWrite(struct SaveWriter* writer);                            // 0x18D8F4
@@ -1849,7 +1860,6 @@ void FUN_0016af44(u32 t, u32 b);                                                
 void FUN_001bde88(u32 t, u32 off, s32 n, const void* d);                        // 0x1BDE88
 void FUN_003b8094(void* s, struct PlayState* play);                             // 0x3B8094
 void FUN_002fb054(void);                                                        // 0x2FB054
-void FUN_00385a30(struct Actor* thisx, struct PlayState* play);                 // 0x385A30
 void FUN_001e7244(void* lights, LightNode* listHead, Vec3f* refPos, struct PlayState* play, s32 arg4,
                   f32 arg5);                                                    // 0x1E7244
 void FUN_001e996c(void* lights, void* a, s32 b);                                // 0x1E996C
@@ -1878,9 +1888,10 @@ const char* FUN_001d1e4c(const void* f);                                        
 void* FUN_0021b430(void* self, s32 index);                                      // 0x21B430
 const void* FUN_001d1f8c(const void* file);                                     // 0x1D1F8C
 struct Unk17DE10* FUN_0017de10(struct Unk17DE10* self);                         // 0x17DE10: clears its two words
+struct Unk17DE10* FUN_00194e44(struct Unk17DE10* self);                         // 0x194E44
 void FUN_0021a278(struct Unk17DE10* self, void* model);                         // 0x21A278
 void FUN_00228f54(void* a, struct PlayState* p, s32 item);                      // 0x228F54
-void FUN_00240a58(void);                                                        // 0x240A58
+s32 FUN_00240a58(struct Player* self, struct PlayState* play);                  // 0x240A58
 bool func_80831010(struct Player* self, struct PlayState* play);                // 0x23BCA0
 s32 Player_TryActionInterrupt(struct PlayState* play, struct Player* self, SkelAnime* skelAnime,
                               f32 frameRange);                         // 0x227E24
@@ -1977,6 +1988,34 @@ u16 SurfaceType_GetSfxOffset(CollisionContext* colCtx, CollisionPoly* poly, s32 
 s32 SurfaceType_GetWallFlags(CollisionContext* colCtx, CollisionPoly* poly, s32 bgId); // 0x209574
 void FUN_0026f724(struct Actor* actor, struct PlayState* play, u32 mask, f32 arg3);    // 0x26F724: arg3 is not read
 s32 FUN_0023a764(struct ActorContext* actorCtx, struct Actor* actor, s32 category);    // 0x23A764
+// The player code (src/game/z_player.cpp and others).
+s32 Player_InflictDamage(struct PlayState* play, s32 damage);                       // 0x20F744
+s32 FUN_0021e314(struct PlayState* play, s16 healthChange);                         // 0x21E314: mm's Health_ChangeBy
+void Player_SetupTurnInPlace(struct PlayState* play, struct Player* self, s16 yaw); // 0x22A418
+void FUN_00228a98(struct Player* self, struct PlayState* play);                     // 0x228A98
+s32 Player_UpperAction_5(struct Player* self, struct PlayState* play);              // 0x22BD10
+s32 Player_UpperAction_16(struct Player* self, struct PlayState* play);             // 0x23DA58
+s32 FUN_00224718(struct Player* self, struct PlayState* play);                      // 0x224718
+void Player_Action_ExitGrotto(struct Player* self, struct PlayState* play);         // 0x3425F0
+void Player_StartMode_Telescope(struct PlayState* play, struct Player* self);       // 0x3EFED8
+void FUN_002218c8(struct Actor* thisx, struct PlayState* play);                     // 0x2218C8: the telescope's update
+void FUN_00234cd8(struct Player* self, struct PlayState* play);                     // 0x234CD8
+void FUN_0022f83c(struct Player* self, struct PlayState* play);                     // 0x22F83C
+
+void FUN_0020af60(struct Unk20AF60* self, s32 index, const Color_RGBAf* color); // 0x20AF60
+void FUN_0020af68(void* self, s32 index, const Color_RGBAf* color);             // 0x20AF68
+void FUN_002310a0(struct Unk2310A0* self);                                      // 0x2310A0
+void FUN_003c1da4(struct PlayState* play);                                      // 0x3C1DA4
+s32 FUN_00406420(void);                                                         // 0x406420
+s64 FUN_0043a8e4(struct Unk4688CC* self);                                       // 0x43A8E4
+void FUN_0044a32c(void* owner, struct Unk5EF134* self);                         // 0x44A32C
+void FUN_00493d24(struct PlayState* play);                                      // 0x493D24
+void FUN_00493d4c(void* owner, struct Unk5EF0FC* self);                         // 0x493D4C
+void FUN_00493e88(void* owner, struct Unk4192F4* obj);                          // 0x493E88
+void FUN_00493ee8(void* owner, struct Unk4192F4* obj);                          // 0x493EE8
+void FUN_005ef0f0(void* owner, struct Unk5EF0FC* self);                         // 0x5EF0F0
+void FUN_005ef0fc(struct Unk5EF0FC* self, s32 arg);                             // 0x5EF0FC
+void FUN_005ef134(struct Unk5EF134* self);                                      // 0x5EF134
 #ifdef __cplusplus
 }
 

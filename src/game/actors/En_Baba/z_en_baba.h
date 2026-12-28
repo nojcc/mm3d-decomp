@@ -20,7 +20,8 @@ typedef struct EnBaba {
     /* 0x1FC */ EnBabaActionFunc actionFunc;
     /* 0x200 */ char unk_200[0x4];
     /* 0x204 */ SkelAnime skelAnime;
-    /* 0x290 */ char unk_290[0x608];
+    /* 0x290 */ char unk_290[0x5B0];
+    /* 0x840 */ ColliderCylinder collider;
     /* 0x898 */ u16 textId;
     /* 0x89A */ char unk_89A[0x2];
     /* 0x89C */ struct Path* path;
@@ -41,6 +42,7 @@ typedef struct EnBaba {
 extern AnimationInfo sEnBabaAnimationInfo[]; // 0x00670788
 
 void EnBaba_HandleConversation(EnBaba* self, PlayState* play); // 0x29C8C0
+void FUN_0035320c(Actor* thisx, PlayState* play);              // 0x35320C, mm's EnBaba_Destroy
 void EnBaba_Talk(EnBaba* self, PlayState* play);               // 0x2B49C8
 void EnBaba_FollowSchedule(EnBaba* self, PlayState* play);     // 0x2B4444
 

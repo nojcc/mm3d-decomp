@@ -6,7 +6,8 @@
  * (mm 0x3000) and the player within 0x4000 of the fisherman's facing, and offers at 70.0f (mm 160.0f); its inlined
  * EnTsn_Fisherman_SetupTalk adds text 0x1075, once (WEEKEVENTREG_26_02), for a human with the hookshot in its slot
  * (Inventory_GetSlotItem); and EnTsn_GiveSeahorse queues Bombers' Notebook events 0xC6 and 0xC7 (with 0x95) once
- * the seahorse is taken. */
+ * the seahorse is taken.
+ * FUN_002ace88 is mm's EnTsn_Object_WaitForTextboxClose, mm's body: EnTsn_Object_Talk (0x2D14CC) stores it. */
 #include "game/actors/En_Tsn/z_en_tsn.h"
 
 extern "C" {
@@ -26,6 +27,12 @@ void EnTsn_GiveSeahorse(EnTsn* self, PlayState* play) {
         Message_BombersNotebookQueueEvent(play, 0xC7, 0x95);
     } else {
         Actor_OfferGetItem(&self->actor, play, 0x95, 2000.0f, 1000.0f);
+    }
+}
+
+void FUN_002ace88(EnTsn* self, PlayState* play) {
+    if (Actor_TextboxIsClosing(&self->actor, play)) {
+        self->actionFunc = EnTsn_Object_Idle;
     }
 }
 

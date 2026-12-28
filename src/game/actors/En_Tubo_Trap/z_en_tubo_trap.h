@@ -34,6 +34,7 @@ void EnTuboTrap_FlyAtPlayer(EnTuboTrap* self, PlayState* play);        // 0x2752
 void EnTuboTrap_Init(Actor* thisx, PlayState* play);                   // 0x4636F8
 void EnTuboTrap_Update(Actor* thisx, PlayState* play);                 // 0x4A6770
 void EnTuboTrap_SpawnEffectsOnLand(EnTuboTrap* self, PlayState* play); // 0x2BEF20
+void FUN_00463788(Actor* thisx, PlayState* play);                      // 0x463788, mm's EnTuboTrap_Destroy
 
 #ifdef __cplusplus
 }

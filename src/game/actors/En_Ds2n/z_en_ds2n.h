@@ -35,6 +35,7 @@ typedef enum EnDs2nAnimation {
 extern AnimationInfo sEnDs2nAnimationInfo[]; // 0x00674EB4, mm's sAnimationInfo
 
 void EnDs2n_Idle(EnDs2n* self, PlayState* play);   // 0x529D24
+void FUN_00370a84(Actor* thisx, PlayState* play);  // 0x370A84, mm's EnDs2n_Destroy
 void EnDs2n_Update(Actor* thisx, PlayState* play); // 0x3CD47C
 
 #ifdef __cplusplus

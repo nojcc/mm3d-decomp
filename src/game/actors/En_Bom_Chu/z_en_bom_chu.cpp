@@ -5,10 +5,17 @@
  * - EnBomChu_UpdateFloorPoly sets unk_2A4 when the floor's normal points down (y < 0) before the cross product, and
  *   builds the rotation in a matrix of its own: FUN_0022d578 for Matrix_RotateAxisF (no mode) and FUN_00224540 for
  *   Matrix_MultVec3f; FUN_0022de58 is mm's Math_FAcosF.
+ * FUN_002a57ac is mm's EnBomChu_WaitForDeath: EnBomChu_Explode stores it as actionFunc (0x3BC0B8) with timer 1.
  */
 #include "game/actors/En_Bom_Chu/z_en_bom_chu.h"
 
 extern "C" {
+
+void FUN_002a57ac(EnBomChu* self, PlayState* play) {
+    if (self->timer == 0) {
+        Actor_Kill(&self->actor);
+    }
+}
 
 #ifdef NON_MATCHING
 // 4 words off: the game sets up &mtx after &vec for FUN_0022d578, and &mtx then &vec then &axisLeft for FUN_00224540,

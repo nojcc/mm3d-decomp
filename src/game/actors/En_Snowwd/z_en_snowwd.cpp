@@ -7,6 +7,7 @@
  * (mm's always), sAccel and sVelocity are built on first use (Vec3fCtor; mm's are constant data), and FUN_002130a4 is
  * mm's CollisionCheck_SetOC. It takes play as play2, with mm's usual alias where mm's own has `s32 pad;`: play2 goes to
  * every call that takes play whole.
+ * FUN_00432124 is mm's EnSnowwd_Update by the update slot of the actor's profile.
  * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6). */
 #include "game/actors/En_Snowwd/z_en_snowwd.h"
 
@@ -69,5 +70,11 @@ void EnSnowwd_Idle(EnSnowwd* self, PlayState* play2) {
             func_800B0EB0(play2, &pos, &sVelocity, &sAccel, &sPrimColor, &sEnvColor, 200, 10, 20);
         }
     }
+}
+
+void FUN_00432124(Actor* thisx, PlayState* play) {
+    EnSnowwd* self = (EnSnowwd*)thisx;
+
+    self->actionFunc(self, play);
 }
 }

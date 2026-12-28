@@ -10,7 +10,9 @@
  * actionFunc; func_80B109DC offers talk within 700 (mm's 300); func_80B11048 tests distance against 700 (mm's 300)
  * and still offers talk at 200.
  * func_80B110F8 closes the message with FUN_001d17fc where mm sets msgMode and stateTimer (0x547300); func_80B0F97C
- * is static, as MM3D inlines it. */
+ * is static, as MM3D inlines it.
+ * FUN_003211d4 is mm's EnGb2_Destroy, by the destroy slot of the actor's profile (named FUN_: other functions share
+ * its code shape). MM3D's also frees the skeleton (FUN_001fd148, 0x3211F8). */
 #include "game/actors/En_Gb2/z_en_gb2.h"
 #include "z3Dmessage.h"
 #include "z3Dsave.h"
@@ -213,5 +215,12 @@ void func_80B110F8(EnGb2* self, PlayState* play) {
             Message_StartTextbox(play, self->textId, &self->actor);
         }
     }
+}
+
+void FUN_003211d4(Actor* thisx, PlayState* play) {
+    EnGb2* self = (EnGb2*)thisx;
+
+    Collider_DestroyCylinder(play, &self->collider);
+    FUN_001fd148(&self->skelAnime);
 }
 }

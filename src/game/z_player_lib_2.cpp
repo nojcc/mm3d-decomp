@@ -10,6 +10,7 @@
  * Player_InBlockingCsMode (0x226940), out of line, with MM3D's PLAYER_STATE1_200 test; z_player_lib.cpp has a static
  * copy that Player_InCsMode inlines. */
 #include "global.h"
+#include "z_player_lib.h"
 #include "z3Dregs.h"
 
 extern "C" {

@@ -506,6 +506,7 @@ vaddr,name,unit
 00656ba4,gZeroVec3s,
 00656baa,sATan2Tbl,
 006573fc,gWhiteColor,
+00657400,D_00657400,
 006574fc,gAttentionRanges,
 006576e0,sArrowDmgFlags,
 0065c1c8,D_0065C1C8,
@@ -954,8 +955,10 @@ vaddr,name,unit
 0067d5e0,sEnMm3ColChkInfoInit,
 0067d5ec,sEnMm3AnimationInfo,
 0067d6fc,D_0067D6FC,
-0067d748,sHangingAnimations,src/game/actors/En_Mnk/z_en_mnk_3
-0067d751,sHangingPropAnimations,src/game/actors/En_Mnk/z_en_mnk_3
+0067d702,sMonkeyHangingSplashPrimColor,src/game/actors/En_Mnk/z_en_mnk
+0067d706,sMonkeyHangingSplashEnvColor,src/game/actors/En_Mnk/z_en_mnk
+0067d748,sMonkeyTiedUpAnimations,src/game/actors/En_Mnk/z_en_mnk_3
+0067d751,sMonkeyTiedUpPoleAnimations,src/game/actors/En_Mnk/z_en_mnk_3
 0067d75a,sMonkeyAnimations,
 0067d7e8,sReactionTextIds,src/game/z_face_reaction
 0067eeb4,sJntSphElementsInit,src/game/actors/En_Insect/z_en_insect
@@ -1326,6 +1329,8 @@ vaddr,name,unit
 0068dffd,D_0068DFFD,
 0068e024,D_0068E024,
 0068ee68,D_0068EE68,
+0068f20c,D_0068F20C,
+0068f854,D_0068F854,
 0068fafc,sPlayerItemChangeInfo,
 006908d1,D_006908D1,
 0069159c,sPlayerDListGroups,
@@ -1333,6 +1338,7 @@ vaddr,name,unit
 006919c6,D_006919C6,
 00691a34,D_801F59E0,
 00691c29,gPlayerModelTypes,
+006921e0,sMaskItemIds,
 006926b0,sQuakeUnused,src/game/z_quake
 00692758,D_00692758,
 006927e4,D_006927E4,
@@ -1498,7 +1504,7 @@ vaddr,name,unit
 007881d8,D_007881D8,
 00788800,D_00788800,
 007891d8,D_007891D8,
-0078a8a4,D_0078A8A4,
+0078a8a4,sCutsceneCameraInfo,
 0078aa58,sCueTypeList,
 0078aab4,sVelocity,src/game/actors/Door_Warp1/z_door_warp1
 0078aac0,sAccel,src/game/actors/Door_Warp1/z_door_warp1

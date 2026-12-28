@@ -31,5 +31,7 @@ extern u32 D_00654554[]; // unk_12051 5
 extern u32 D_00655290[]; // PLAYER_MASK_GIANT
 
 extern "C" u32 FUN_0022dd70(PlayerSkelAnime* skelAnime, u32 animId); // 0x22DD70
+// FUN_0022dd70 of the skeleton's playing animation.
+extern "C" u32 FUN_0022dd68(PlayerSkelAnime* skelAnime); // 0x22DD68
 
 #endif

@@ -1,0 +1,57 @@
+// The Poe Sisters. From zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
+// src/overlays/actors/ovl_En_Po_Sisters/z_en_po_sisters.h, as far as the functions that include it read it.
+#ifndef MM3D_Z_EN_PO_SISTERS_H
+#define MM3D_Z_EN_PO_SISTERS_H
+
+#include "global.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+struct EnPoSisters;
+
+typedef void (*EnPoSistersActionFunc)(struct EnPoSisters*, PlayState*);
+
+typedef struct EnPoSisters {
+    /* 0x000 */ Actor actor;
+    /* 0x1F8 */ SkelAnime skelAnime;
+    /* 0x284 */ EnPoSistersActionFunc actionFunc;
+    /* 0x288 */ u8 unk_288; // FUN_00379554 tests it against 0, where mm tests type
+    /* 0x289 */ s8 megCloneId;
+    /* 0x28A */ char unk_28A[0x3];
+    /* 0x28D */ u8 poSisterFlags;
+    /* 0x28E */ union { // mm's union of the state timers
+        s16 idleFlyingAnimationCounter;
+        s16 spinInvisibleTimer;
+    };
+    /* 0x290 */ s16 invisibleTimer;
+    /* 0x292 */ char unk_292[0x752];
+    /* 0x9E4 */ Color_RGBA8 color;
+    /* 0x9E8 */ char unk_9E8[0xC0];
+    /* 0xAA8 */ f32 megDistToPlayer;
+    /* 0xAAC */ char unk_AAC[0x24];
+    /* 0xAD0 */ ColliderCylinder collider;
+    /* 0xB28 */ char unk_B28[0x58];
+} EnPoSisters; // size = 0xB80, the profile's
+
+// From mm's z_en_po_sisters.h.
+#define POE_SISTERS_MEG_REAL 0
+
+// From mm's z_en_po_sisters.c.
+#define POE_SISTERS_FLAG_CHECK_AC (1 << 0)
+#define POE_SISTERS_FLAG_UPDATE_SHAPE_ROT (1 << 1)
+#define POE_SISTERS_FLAG_CHECK_Z_TARGET (1 << 2)
+
+void FUN_002c315c(EnPoSisters* self);                                         // 0x2C315C: mm's SetupAimlessIdleFlying
+void FUN_00379554(EnPoSisters* self, PlayState* play);                        // 0x379554: mm's SetupSpinBackToVisible
+void FUN_00555bd4(EnPoSisters* self, PlayState* play);                        // 0x555BD4: mm's DeathStage1
+void EnPoSisters_SpinToInvis(EnPoSisters* self, PlayState* play);             // 0x2FA38C
+void EnPoSisters_MegCloneWaitForSpinBack(EnPoSisters* self, PlayState* play); // 0x3031E8
+void EnPoSisters_AimlessIdleFlying2(EnPoSisters* self, PlayState* play);      // 0x570D80
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif

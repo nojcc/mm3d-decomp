@@ -20,12 +20,15 @@ typedef void (*EnRuppecrowActionFunc)(struct EnRuppecrow*, PlayState*);
 
 typedef struct EnRuppecrow {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x41C];
+    /* 0x1F8 */ char unk_1F8[0x50];
+    /* 0x248 */ SkelAnime skelAnime;
+    /* 0x2D4 */ char unk_2D4[0x340];
     /* 0x614 */ EnRuppecrowActionFunc actionFunc;
     /* 0x618 */ char unk_618[0x4];
     /* 0x61C */ Path* path;
     /* 0x620 */ s32 currentPoint;
-    /* 0x624 */ char unk_624[0x70];
+    /* 0x624 */ ColliderJntSph collider;
+    /* 0x644 */ ColliderJntSphElement colliderElements[1];
     /* 0x694 */ u16 isGoingCounterClockwise;
     /* 0x696 */ char unk_696[0x2];
     /* 0x698 */ f32 speedModifier;
@@ -41,6 +44,8 @@ typedef struct EnRuppecrow {
 
 void EnRuppecrow_UpdatePosition(EnRuppecrow* self, PlayState* play);     // 0x52EC38
 void EnRuppecrow_HandleSongCutscene(EnRuppecrow* self, PlayState* play); // 0x32F27C
+void FUN_0045e008(Actor* thisx, PlayState* play);                        // 0x45E008, mm's EnRuppecrow_Destroy
+void FUN_004a48b4(Actor* thisx, PlayState* play);                        // 0x4A48B4, mm's EnRuppecrow_Draw
 
 #ifdef __cplusplus
 }

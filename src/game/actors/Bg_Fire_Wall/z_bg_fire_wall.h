@@ -31,6 +31,7 @@ void func_809AC638(BgFireWall* self, PlayState* play); // 0x56FF08
 void func_809AC6C0(BgFireWall* self, PlayState* play); // 0x5589F0
 void BgFireWall_Draw(Actor* thisx, PlayState* play);   // 0x4953F8
 void BgFireWall_Init(Actor* thisx, PlayState* play);   // 0x44D30C
+void FUN_0044d44c(Actor* thisx, PlayState* play);      // 0x44D44C, mm's BgFireWall_Destroy
 
 #ifdef __cplusplus
 }

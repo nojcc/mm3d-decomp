@@ -16,7 +16,8 @@ typedef void (*EnTanron2ActionFunc)(struct EnTanron2*, PlayState*);
 
 typedef struct EnTanron2 {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x290];
+    /* 0x1F8 */ Model* unk_1F8[82]; // MM3D's
+    /* 0x340 */ Model* unk_340[82]; // MM3D's
     /* 0x488 */ EnTanron2ActionFunc actionFunc;
     /* 0x48C */ s16 unk_148; // mm's names, after their offsets there
     /* 0x48E */ s16 unk_14A;
@@ -33,14 +34,15 @@ typedef struct EnTanron2 {
     /* 0x4A0 */ f32 unk_15C;
     /* 0x4A4 */ f32 unk_160;
     /* 0x4A8 */ struct Boss04* boss; // MM3D's: the Boss04 that mm's file static D_80BB8450 holds
-    /* 0x4AC */ char unk_4AC[0x4];
+    /* 0x4AC */ void* unk_4AC;       // MM3D's: a model
     /* 0x4B0 */ ColliderCylinder collider1;
 } EnTanron2;
 
-void func_80BB69FC(EnTanron2* self, PlayState* play); // 0x27D1FC
-void func_80BB6BD8(EnTanron2* self, PlayState* play); // 0x558D10
-void func_80BB71C8(EnTanron2* self, PlayState* play); // 0x24817C
-void func_80BB7408(EnTanron2* self, PlayState* play); // 0x279298
+void EnTanron2_Destroy(Actor* thisx, PlayState* play); // 0x4032C8
+void func_80BB69FC(EnTanron2* self, PlayState* play);  // 0x27D1FC
+void func_80BB6BD8(EnTanron2* self, PlayState* play);  // 0x558D10
+void func_80BB71C8(EnTanron2* self, PlayState* play);  // 0x24817C
+void func_80BB7408(EnTanron2* self, PlayState* play);  // 0x279298
 
 #ifdef __cplusplus
 }

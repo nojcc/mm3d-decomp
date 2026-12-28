@@ -7,6 +7,8 @@
  * FUN_004c3b88) where mm calls SkelAnime_InitFlex, sets bit 3 of the actor's unk_020[0], gets the path with
  * FUN_00333eb4 (mm's SubS_GetPathByIndex), freezes for 1500 frames (mm's 1000), and in Mountain Village sets the action
  * function before the text id and changes the animation last (mm: text id, animation, action function).
+ * FUN_002e0ad0 is mm's EnJg_Destroy, the destroy slot of the profile at 0x67AC10; MM3D also frees the skeleton
+ * (FUN_001fd148, 0x2E0AF0).
  */
 #include "game/actors/En_Jg/z_en_jg.h"
 
@@ -262,5 +264,12 @@ void EnJg_Init(Actor* thisx, PlayState* play) {
         SubS_ChangeAnimationByInfoS(&self->skelAnime, sEnJgAnimationInfo, self->animIndex);
         self->actionFunc = EnJg_GoronShrineIdle;
     }
+}
+
+void FUN_002e0ad0(Actor* thisx, PlayState* play) {
+    EnJg* self = (EnJg*)thisx;
+
+    Collider_DestroyCylinder(play, &self->collider);
+    FUN_001fd148(&self->skelAnime);
 }
 }

@@ -10,6 +10,8 @@
  * 40). EnHonotrap_FlameDrop adds 2/3 to velocity.y each frame (mm's 1.0f). EnHonotrap_FlameCollisionCheck holds
  * &collider.cyl in a local, collider, where mm has `s32 pad[3]` (the game keeps that address in one register for the
  * four calls); CollisionCheck_SetOC is FUN_002130a4.
+ * EnHonotrap_Destroy is named by the destroy slot of the actor's profile (0x679024). MM3D also frees the eye types'
+ * model (0x428800) and the flames' model pairs: six for a group (0x428804), one otherwise (0x4287CC).
  * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6).
  * EnHonotrap_FlameGrow's `scale.z = scale.y = scale.x` is two CopyF32 from scale.x.
  */
@@ -220,6 +222,34 @@ void EnHonotrap_EyeClose2(EnHonotrap* self, PlayState* play) {
     self->eyeState++;
     if (self->eyeState >= HONOTRAP_EYE_SHUT) {
         EnHonotrap_SetupEyeIdle2(self);
+    }
+}
+
+// mm's EnHonotrap_Destroy; MM3D also frees the eye's model and the flames' model pairs.
+void EnHonotrap_Destroy(Actor* thisx, PlayState* play) {
+    s16 params;
+    EnHonotrap* self = (EnHonotrap*)thisx;
+    s32 i;
+
+    params = self->actor.params;
+    if ((params == HONOTRAP_TYPE_EYE) || (params == HONOTRAP_TYPE_EYE_MUTI_FLAME)) {
+        Collider_DestroyTris(play, &self->collider.tris);
+        func_0048E654(&self->model);
+    } else {
+        Collider_DestroyCylinder(play, &self->collider.cyl);
+        if (params == HONOTRAP_TYPE_FLAME_GROUP) {
+            for (i = 0; i < 6; i++) {
+                if (self->pairs[i] != NULL) {
+                    FUN_005efcec(self->pairs[i]);
+                    FUN_001dace8(D_0072F7F0, self->pairs[i]);
+                    self->pairs[i] = NULL;
+                }
+            }
+        } else if (self->pairs[0] != NULL) {
+            FUN_005efcec(self->pairs[0]);
+            FUN_001dace8(D_0072F7F0, self->pairs[0]);
+            self->pairs[0] = NULL;
+        }
     }
 }
 }

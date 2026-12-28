@@ -13,6 +13,12 @@ struct EnMnk;
 
 typedef void (*EnMnkActionFunc)(struct EnMnk*, PlayState*);
 
+typedef enum {
+    /* 0 */ MONKEY_HANGING_ANIM_FREEZE,
+    /* 1 */ MONKEY_HANGING_ANIM_RISE,
+    /* 2 */ MONKEY_HANGING_ANIM_STRUGGLE
+} MonkeyHangingAnim;
+
 typedef struct EnMnk {
     /* 0x000 */ Actor actor; // mm's picto.actor
     /* 0x1F8 */ char unk_1F8[0x8];
@@ -21,9 +27,16 @@ typedef struct EnMnk {
     /* 0x974 */ SkelAnime propSkelAnime;
     /* 0xA00 */ char unk_A00[0x23A];
     /* 0xC3A */ s16 animIndex;
-    /* 0xC3C */ char unk_C3C[0x10];
-    /* 0xC4C */ s16 cueId; // mm's name
-    /* 0xC4E */ char unk_C4E[0xE];
+    /* 0xC3C */ char unk_C3C[0x8];
+    /* 0xC44 */ s32 unk_3C8; // mm's name
+    /* 0xC48 */ char unk_C48[0x4];
+    /* 0xC4C */ union {
+        s16 cueId;   // mm's name (tied monkey)
+        s16 unk_3D0; // mm's name (hanging monkey)
+    };
+    /* 0xC4E */ char unk_C4E[0x6];
+    /* 0xC54 */ f32 approachPlayerRadius; // mm's name
+    /* 0xC58 */ char unk_C58[0x4];
     /* 0xC5C */ s32 unk_3E0; // mm's name
     /* 0xC60 */ char unk_C60[0x4];
     /* 0xC64 */ EnMnkActionFunc actionFunc;
@@ -35,6 +48,14 @@ void EnMnk_Monkey_ChangeAnim(EnMnk* self, s32 animIndex, u8 animMode, f32 morphF
 void EnMnk_Monkey_TalkAfterSaved(EnMnk* self, PlayState* play);                         // 0x445A6C
 void func_80AB92CC(EnMnk* self, PlayState* play);                                       // 0x5767E4
 void FUN_003ebea0(EnMnk* self, PlayState* play);                                        // 0x3EBEA0
+void EnMnk_MonkeyHanging_Dunk2(EnMnk* self, PlayState* play);                           // 0x3E0DA0
+void EnMnk_MonkeyHanging_Dunk(EnMnk* self, PlayState* play);                            // 0x3EB8F8
+void EnMnk_MonkeyHanging_PauseDuringDunk2(EnMnk* self, PlayState* play);                // 0x43E2AC
+void EnMnk_MonkeyHanging_PauseDuringDunk(EnMnk* self, PlayState* play);                 // 0x446758
+void FUN_0037406c(EnMnk* self, PlayState* play); // 0x37406C, mm's EnMnk_MonkeyHanging_RaiseFromDunk2
+void FUN_00384f70(EnMnk* self, PlayState* play); // 0x384F70, mm's EnMnk_MonkeyHanging_RaiseFromDunk
+// mm's EnMnk_MonkeyHanging_ChangeAnim
+void FUN_004b0f90(EnMnk* self, s32 animIndex, u8 animMode, f32 morphFrames); // 0x4B0F90
 
 #ifdef __cplusplus
 }

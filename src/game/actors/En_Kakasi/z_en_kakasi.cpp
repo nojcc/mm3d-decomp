@@ -4,7 +4,10 @@
  * CutsceneManager_IsNext and CutsceneManager_Queue arguments in EnKakasi_SetupRiseOutOfGround.
  * EnKakasi_DancingRemark takes the same extra argument, and its night and day-3 paths inline the two setups.
  * EnKakasi_PostSongLearnTwirl tests the twirl's last frame with FUN_0022dc60 at 2/3 speed, sets the
- * twirl's play speed to 2, and inlines the dialogue setup, which calls FUN_001d8a2c(0). */
+ * twirl's play speed to 2, and inlines the dialogue setup, which calls FUN_001d8a2c(0).
+ * FUN_003d0d18 is mm's EnKakasi_Destroy, by the destroy slot of the actor's profile at 0x67B8E4; MM3D's also frees
+ * the skeleton (FUN_001fd148, 0x3D0D38). FUN_0046c9bc is mm's EnKakasi_SetupIdleStanding, which sets FUN_0037c16c
+ * (mm's EnKakasi_IdleStanding). Both are named FUN_: other functions share their code shapes. */
 #include "game/actors/En_Kakasi/z_en_kakasi.h"
 
 extern "C" {
@@ -237,5 +240,17 @@ void EnKakasi_Draw(Actor* thisx, PlayState* play) {
     Mtx34 mtx(self->actor.modelMtx);
 
     SkelAnime_DrawOpa(&self->skelAnime, &mtx, NULL, FUN_003fd348, &self->actor, 0);
+}
+
+void FUN_003d0d18(Actor* thisx, PlayState* play) {
+    EnKakasi* self = (EnKakasi*)thisx;
+
+    Collider_DestroyCylinder(play, &self->collider);
+    FUN_001fd148(&self->skelAnime);
+}
+
+void FUN_0046c9bc(EnKakasi* self) {
+    self->unkState196 = 0;
+    self->actionFunc = FUN_0037c16c; // mm's EnKakasi_IdleStanding
 }
 }

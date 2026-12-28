@@ -118,11 +118,11 @@ void EnInvadepohDemo_SelectCueAction(EnInvadepohDemo* self, PlayState* play);   
 void EnInvadepohDemo_Romani_WaitForObject(EnInvadepohDemo* self, PlayState* play);  // 0x332C7C
 void EnInvadepohDemo_Cow_WaitForObject(EnInvadepohDemo* self, PlayState* play);     // 0x2A1F08
 void EnInvadepohDemo_CowTail_WaitForObject(EnInvadepohDemo* self, PlayState* play); // 0x3B7B20
+void EnInvadepohDemo_CowTail_Draw(EnInvadepohDemo* self, PlayState* play);          // 0x2BE454
 void EnInvadepohDemo_Alien_PostLimbDraw(void* arg0, s32 limbIndex, MtxF* limbMtx);  // 0x4DF3CC
-// The unported functions of the per-type tables: an empty function (mm's EnInvadepohDemo_DoNothing), MM3D's
-// per-type destroys of the alien (0x530378), Romani (0x592378) and the UFO (0x538EA4), the UFO's MM3D-only cue 4
-// (0x5925EC, Actor_Kill), and the draws of the alien (0x247C94), Romani (0x529E2C), cow (0x531028), UFO (0x54591C)
-// and cow tail (0x2BE454).
+// The functions of the per-type tables that are named by address: an empty function (mm's EnInvadepohDemo_DoNothing),
+// MM3D's per-type destroys of the alien (0x530378), Romani (0x592378) and the UFO (0x538EA4), the UFO's MM3D-only cue 4
+// (0x5925EC, Actor_Kill), and the draws of the alien (0x247C94), Romani (0x529E2C), cow (0x531028) and UFO (0x54591C).
 void FUN_00249bb8(EnInvadepohDemo* self, PlayState* play); // 0x249BB8
 void FUN_00530378(EnInvadepohDemo* self, PlayState* play); // 0x530378
 void FUN_00592378(EnInvadepohDemo* self, PlayState* play); // 0x592378
@@ -133,7 +133,6 @@ void FUN_00247c94(EnInvadepohDemo* self, PlayState* play); // 0x247C94
 void FUN_00529e2c(EnInvadepohDemo* self, PlayState* play); // 0x529E2C
 void FUN_00531028(EnInvadepohDemo* self, PlayState* play); // 0x531028
 void FUN_0054591c(EnInvadepohDemo* self, PlayState* play); // 0x54591C
-void FUN_002be454(EnInvadepohDemo* self, PlayState* play); // 0x2BE454
 
 #ifdef __cplusplus
 }

@@ -111,6 +111,7 @@ void func_80895424(EnTite* self, PlayState* play); // 0x252998
 void func_80895D08(EnTite* self, PlayState* play); // 0x33C7E8
 #define NA_SE_EN_TEKU_DEAD 0x10004D6
 void EnTite_Init(Actor* thisx, PlayState* play);                                  // 0x36947C
+void FUN_00369758(Actor* thisx, PlayState* play);                                 // 0x369758, mm's EnTite_Destroy
 void func_80895A10(EnTite* self);                                                 // 0x444170
 void func_80895AC0(EnTite* self, PlayState* play);                                // 0x33C938
 void EnTite_PostLimbDraw(void* arg0, s32 limbIndex, MtxF* limbMtx, Actor* thisx); // 0x3751F8

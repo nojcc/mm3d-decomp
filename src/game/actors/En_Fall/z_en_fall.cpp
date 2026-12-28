@@ -10,7 +10,9 @@
  * 0x28 bytes (mm's 50 of 0x24). EnFall_StoppedClosedMouthMoon_PerformCutsceneActions (NON_MATCHING) also hides the
  * moon on cue 10, plays its three cutscene sounds with Audio_PlaySfx_2 (mm's Actor_PlaySfx) and scales its frames by
  * 3/2 (1590, 1633, 1954 and 1718; 841, 885, 1105 and 975).
- * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6). */
+ * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6).
+ * FUN_003ce5c4 is mm's EnFall_Update, in the update slot of the profile at 0x675944 (named FUN_: other functions
+ * share its code shape). */
 #include "game/actors/En_Fall/z_en_fall.h"
 
 extern "C" {
@@ -325,4 +327,10 @@ s32 EnFall_RisingDebris_InitializeEffect(EnFall* self) {
     return false;
 }
 #endif
+
+void FUN_003ce5c4(Actor* thisx, PlayState* play) {
+    EnFall* self = (EnFall*)thisx;
+
+    self->actionFunc(self, play);
+}
 }

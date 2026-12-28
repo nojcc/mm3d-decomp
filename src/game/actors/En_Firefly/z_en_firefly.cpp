@@ -14,6 +14,8 @@
  *   animation (-2 frames) before EnFirefly_SetupFlyIdle, which MM3D inlines there.
  * - EnFirefly_DisturbDiveAttack (NON_MATCHING): dives until the timer drops below 65 (mm's 40); the pitch from
  *   FUN_004e81bc; it inlines EnFirefly_SetupFlyIdle.
+ * - FUN_003f9f04, mm's EnFirefly_Destroy by the destroy slot of the actor's profile (0x675AB0): it also frees the
+ *   skeleton (FUN_001fd148, 0x3F9F28).
  * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6). */
 #include "game/actors/En_Firefly/z_en_firefly.h"
 
@@ -30,6 +32,13 @@ typedef enum {
     /* 1 */ KEESE_AURA_FIRE,
     /* 2 */ KEESE_AURA_ICE
 } KeeseAuraType;
+
+void FUN_003f9f04(Actor* thisx, PlayState* play) {
+    EnFirefly* self = (EnFirefly*)thisx;
+
+    Collider_DestroySphere(play, &self->collider);
+    FUN_001fd148(&self->skelAnime);
+}
 
 void EnFirefly_SetupFlyIdle(EnFirefly* self) {
     self->timer = FUN_001f7488(70, 100);

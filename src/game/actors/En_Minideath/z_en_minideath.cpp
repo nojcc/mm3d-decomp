@@ -6,7 +6,9 @@
  * and EnMinideath_SetupIntro3 are static: MM3D inlines them into EnMinideath_Intro2. EnMinideath_SwarmFollower splits
  * the bats at number 7 (mm 10) and counts the swarm's hits in PlayState's unk_CE34 (mm's file-level sNumSwarmHits).
  * EnMinideath_Intro1 places bats 5 and 10 (mm 6 and 12) and multiplies coreVelocity by the sine and cosine (mm the
- * other way round); EnMinideath_SetupIntro2 is static: MM3D inlines it. */
+ * other way round); EnMinideath_SetupIntro2 is static: MM3D inlines it.
+ * FUN_0045be88 is mm's EnMinideath_Destroy, by the destroy slot of the actor's profile (named FUN_: other functions
+ * share its code shape). */
 #include "game/actors/En_Minideath/z_en_minideath.h"
 #include "game/actors/En_Death/z_en_death.h"
 
@@ -259,4 +261,10 @@ void EnMinideath_SwarmLeader(EnMinideath* self, PlayState* play) {
     }
 }
 #endif
+
+void FUN_0045be88(Actor* thisx, PlayState* play) {
+    EnMinideath* self = (EnMinideath*)thisx;
+
+    Collider_DestroyJntSph(play, &self->collider);
+}
 }

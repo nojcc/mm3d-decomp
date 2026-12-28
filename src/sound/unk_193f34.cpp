@@ -54,8 +54,8 @@ void Unk193F34::vfunc_0C() {
     unk_D4 = 0.0f;
     unk_E4 = 0.0f;
     unk_D8 = 0.0f;
-    unk_DC = 0.0f;
-    unk_E0 = 0.0f;
+    unk_DC[0] = 0.0f;
+    unk_DC[1] = 0.0f;
     unk_30.a = 1.0f;
     unk_30.b = 1.0f;
     unk_30.c = 0.0f;
@@ -362,13 +362,13 @@ void Unk193F34::vfunc_30() {
 
     f32 value34 = 0.0f;
 
-    value34 += unk_DC;
+    value34 += unk_DC[0];
     value34 += unk_10->unk_50;
     value34 += unk_30.e;
 
     f32 value38 = 0.0f;
 
-    value38 += unk_E0;
+    value38 += unk_DC[1];
     value38 += unk_10->unk_54;
 
     SoundCommandList* list = FUN_001665a8();

@@ -29,6 +29,7 @@ typedef enum MadameAromaAnimation {
 extern AnimationInfoS sDmAlAnimationInfo[]; // 0x00668CC4, mm's sAnimationInfo; not from C yet
 
 void FUN_002d9370(Actor* thisx, PlayState* play); // 0x2D9370, mm's DmAl_Destroy
+void FUN_0034f2b8(Actor* thisx, PlayState* play); // 0x34F2B8, mm's DmAl_Draw
 void FUN_0051a74c(DmAl* self, PlayState* play);   // 0x51A74C, mm's DmAl_HandleCutscene
 
 #ifdef __cplusplus

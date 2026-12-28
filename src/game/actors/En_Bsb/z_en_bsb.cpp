@@ -5,7 +5,8 @@
  * which takes mm's -2.0f morph frames as an argument. func_80C0CB3C inlines func_80C0CCCC (static);
  * func_80C0E9CC compares the cue's id with cueId the other way round. func_80C0D27C thaws at 90 frames where mm
  * thaws at 60 (x3/2). func_80C0D384 tests the animation's end with FUN_0022dc60 where mm compares curFrame with
- * animEndFrame. */
+ * animEndFrame.
+ * func_80C0CFDC is mm's body; the function at 0x27154C stores it as actionFunc (0x2716C0). */
 #include "game/actors/En_Bsb/z_en_bsb.h"
 
 extern "C" {
@@ -97,6 +98,12 @@ s32 func_80C0E9CC(EnBsb* self, PlayState* play) {
     }
 
     return false;
+}
+
+void func_80C0CFDC(EnBsb* self, PlayState* play) {
+    if (self->unk_0294 == 0) {
+        func_80C0C86C(self);
+    }
 }
 
 void func_80C0D27C(EnBsb* self, PlayState* play) {

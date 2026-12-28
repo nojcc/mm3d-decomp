@@ -20,6 +20,7 @@ typedef struct EnScRuppe {
     /* 0x250 */ EnScRuppeActionFunc actionFunc;
     /* 0x254 */ s16 ruppeDisplayTime;
     /* 0x256 */ s16 ruppeIndex;
+    /* 0x258 */ void* model; // MM3D's
 } EnScRuppe;
 
 // mm's sRupeeInfo entries are a texture and an amount. MM3D's table is the amounts alone.
@@ -27,6 +28,7 @@ extern s16 sRupeeInfo[]; // 0x00682C9C
 
 void func_80BD6A8C(EnScRuppe* self, PlayState* play); // 0x40C5EC
 void func_80BD6B18(EnScRuppe* self, PlayState* play); // 0x3DC94C
+void FUN_00431b70(Actor* thisx, PlayState* play);     // 0x431B70, mm's EnScRuppe_Destroy
 
 #ifdef __cplusplus
 }

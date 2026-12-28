@@ -14,7 +14,9 @@
  * `animIndex > STH_ANIM_NONE` as mm does. FUN_00310554 is mm's EnSth_HandleMoonLookingConversation (it sets
  * EnSth_MoonLookingIdle; byte-identical to EnSth_HandlePanicConversation but for that literal, so the name waits
  * for evidence), without mm's `headRot.x = -0x1388` at its end.
- */
+ * FUN_0032a084 is mm's EnSth_Destroy, by the destroy slot of the actor's profile (named FUN_: other functions share
+ * its code shape). MM3D's also frees the skeleton (FUN_001fd148, 0x32A0A4). FUN_0058909c is mm's EnSth_DefaultIdle,
+ * the action EnSth_Init sets (named FUN_: other actions share its code shape); its SkelAnime_Update is FUN_004cfab0. */
 #include "game/actors/En_Sth/z_en_sth.h"
 
 extern "C" {
@@ -71,7 +73,7 @@ void EnSth_Init(Actor* thisx, PlayState* play) {
         case 1:
             if (play->actorCtx.flags & ACTORCTX_FLAG_TELESCOPE_ON) {
                 self->actor.flags |= (ACTOR_FLAG_UPDATE_CULLING_DISABLED | ACTOR_FLAG_DRAW_CULLING_DISABLED);
-                self->actionFunc = EnSth_DefaultIdle;
+                self->actionFunc = FUN_0058909c;
             } else {
                 Actor_Kill(thisx);
                 return;
@@ -129,7 +131,7 @@ void EnSth_Init(Actor* thisx, PlayState* play) {
             break;
 
         default:
-            self->actionFunc = EnSth_DefaultIdle;
+            self->actionFunc = FUN_0058909c;
             break;
     }
 }
@@ -182,5 +184,16 @@ void EnSth_UpdateOceansideSpiderHouseWaitForTokens(Actor* thisx, PlayState* play
         self->actor.draw = EnSth_Draw;
         self->actor.flags |= ACTOR_FLAG_ATTENTION_ENABLED;
     }
+}
+
+void FUN_0032a084(Actor* thisx, PlayState* play) {
+    EnSth* self = (EnSth*)thisx;
+
+    Collider_DestroyCylinder(play, &self->collider);
+    FUN_001fd148(&self->skelAnime);
+}
+
+void FUN_0058909c(EnSth* self, PlayState* play) {
+    FUN_004cfab0(&self->skelAnime);
 }
 }

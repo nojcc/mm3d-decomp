@@ -3,7 +3,8 @@
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_Obj_Jg_Gakki/z_obj_jg_gakki.c.
  * Function body as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's: the skeleton comes
  * from the object's archive (FUN_0046bf14), and the last frame is read from it after (FUN_00240c08).
- */
+ * FUN_004663f8 is mm's ObjJgGakki_Destroy by the destroy slot of the actor's profile (0x68B16C); MM3D's also frees
+ * the skeleton. */
 #include "game/actors/Obj_Jg_Gakki/z_obj_jg_gakki.h"
 
 extern "C" {
@@ -37,5 +38,12 @@ void FUN_004a9428(Actor* thisx, PlayState* play) {
     ObjJgGakki* self = (ObjJgGakki*)thisx;
 
     SkelAnime_Update(&self->skelAnime);
+}
+
+void FUN_004663f8(Actor* thisx, PlayState* play) {
+    ObjJgGakki* self = (ObjJgGakki*)thisx;
+
+    Collider_DestroyCylinder(play, &self->collider);
+    FUN_001fd148(&self->skelAnime);
 }
 }

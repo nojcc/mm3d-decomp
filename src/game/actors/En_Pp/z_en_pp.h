@@ -88,6 +88,7 @@ typedef struct EnPp {
 
 void EnPp_ChangeAnim(EnPp* self, s32 animIndex); // 0x2F746C
 void EnPp_Charge(EnPp* self, PlayState* play);   // 0x54095C
+void FUN_0043e610(EnPp* self);                   // 0x43E610, mm's EnPp_SetupIdle
 void EnPp_SetupCharge(EnPp* self);               // 0x2C7864: inlined in z_en_pp.cpp, called in z_en_pp_2.cpp
 void EnPp_Bounced(EnPp* self, PlayState* play);  // 0x3BD0E0
 void EnPp_Idle(EnPp* self, PlayState* play);     // 0x574330

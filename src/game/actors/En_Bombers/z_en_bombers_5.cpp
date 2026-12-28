@@ -1,17 +1,19 @@
 /* armcc 5.04 b82 matched TU. */
-/* FUN_004eebf4 (0x4EEBF4): offers to talk, and when the message is over clears two timers and goes on to
- * FUN_0030bdb8. Written from the game's code. */
-#include "unk_30bdb8.h"
+/* FUN_004eebf4 (0x4EEBF4), MM3D's action of the Bombers: offers to talk, and when the message is over clears the head
+ * targets and goes back to walking about (FUN_0030bdb8, mm's EnBombers_SetupNpcBehavior). Written from the game's
+ * code. */
+#include "game/actors/En_Bombers/z_en_bombers.h"
 #include "z3Dmessage.h"
 
 extern "C" {
-void FUN_004eebf4(Unk30BDB8* self, PlayState* play) {
+
+void FUN_004eebf4(EnBombers* self, PlayState* play) {
     switch (Message_GetState(&play->msgCtx)) {
         case TEXT_STATE_EVENT:
             if (Message_ShouldAdvance(play)) {
                 Message_CloseTextbox(play);
-                self->unk_B74 = 0;
-                self->unk_B72 = 0;
+                self->headRotTargetX = 0;
+                self->headRotTargetZ = 0;
                 FUN_0030bdb8(self);
             }
             break;

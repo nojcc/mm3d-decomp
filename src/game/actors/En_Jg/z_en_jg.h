@@ -86,6 +86,7 @@ void EnJg_SetupWalk(EnJg* self, PlayState* play);                  // 0x2E0AF4
 void EnJg_Idle(EnJg* self, PlayState* play);                       // 0x246178
 void EnJg_CheckIfTalkingToPlayerAndHandleFreezeTimer(EnJg* self, PlayState* play); // 0x24617C
 void FUN_00322a4c(EnJg* self, PlayState* play);                                    // 0x322A4C, mm's EnJg_SetupTalk
+void FUN_002e0ad0(Actor* thisx, PlayState* play);                                  // 0x2E0AD0, mm's EnJg_Destroy
 
 #ifdef __cplusplus
 }

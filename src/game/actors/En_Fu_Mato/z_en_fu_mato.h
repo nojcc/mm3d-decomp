@@ -25,6 +25,7 @@ typedef struct EnFuMato {
 } EnFuMato;
 
 void func_80ACE4B4(EnFuMato* self);                  // 0x425D74
+void func_80ACE4C8(EnFuMato* self, PlayState* play); // 0x320B38
 void func_80ACE51C(EnFuMato* self, PlayState* play); // 0x425C64
 void func_80ACE718(EnFuMato* self, PlayState* play); // 0x320A30
 

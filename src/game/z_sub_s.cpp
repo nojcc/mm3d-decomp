@@ -12,6 +12,8 @@
  * SubS_ComputeTrackPointRot (NON_MATCHING) does not scale the step by gFramerateDivisorHalf, and tests
  * `prevRotStep > -stepMin` (mm's `-stepMin < prevRotStep`). SubS_TrackPointStep (NON_MATCHING) tests
  * `(s16)ABS(yaw) <= BINANG_ADD(...)` (mm's `BINANG_ADD(...) >= (s16)ABS(yaw)`), and the same for the pitch.
+ * FUN_00289f84 is mm's SubS_ActorPathing_MoveWithoutGravityReverse; it calls FUN_004b15ec (mm's
+ * Actor_MoveWithoutGravityReverse).
  * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6).
  */
 #include "global.h"
@@ -682,6 +684,11 @@ s32 SubS_TrackPointStep(Vec3f* worldPos, Vec3f* focusPos, s16 shapeYRot, Vec3f* 
 
 void SubS_SetOfferMode(u16* flags, u16 offerMode, u16 mask) {
     *flags = (*flags & ~mask) | offerMode;
+}
+
+s32 FUN_00289f84(PlayState* play, ActorPathing* actorPath) {
+    FUN_004b15ec(actorPath->actor);
+    return false;
 }
 
 s32 FUN_005451d4(PlayState* play, ActorPathing* actorPath) {

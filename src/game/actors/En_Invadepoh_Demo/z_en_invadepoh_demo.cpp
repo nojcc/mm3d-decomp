@@ -8,7 +8,7 @@
  * The file's data is all here, at MM3D's values (the same as mm's): MM3D adds a static float before the tables
  * (sAlienEyeBeamOffsetX, -10.0f, which only EnInvadepohDemo_Alien_PostLimbDraw reads), a fifth UFO cue (4, which
  * kills the actor, 0x5925EC) and the cutscene file name sUfoCsName in .constdata; the eye beam matrices are 3x4.
- * The tables' functions that are not ported are named by address (z_en_invadepoh_demo.h); MM3D has a destroy per
+ * Several of the tables' functions are named by address (z_en_invadepoh_demo.h); MM3D has a destroy per
  * type (mm's EnInvadepohDemo_DoNothing for three of them) and draws through models.
  * EnInvadepohDemo_Cow_Destroy and EnInvadepohDemo_CowTail_Destroy also free the skeleton (FUN_001fd148);
  * EnInvadepohDemo_Alien_Idle and EnInvadepohDemo_Romani_Idle update it with FUN_004cfab0 (mm's SkelAnime_Update);
@@ -19,6 +19,9 @@
  * (FUN_001b2468) and at its frame 1377, plays sound 0x10007A0 and sets WEEKEVENTREG_89_10; the alien and cow cue
  * tests are cue->id >= FOLLOW_PATH_1 (mm's > IDLE); its UFO dash sound is 0x10003D2.
  * EnInvadepohDemo_Alien_PostLimbDraw is MM3D's: on limb 10 it builds both eye beam matrices from the limb's.
+ * EnInvadepohDemo_CowTail_Draw draws with SkelAnime_DrawOpa and the actor's model matrix (mm: Gfx_SetupDL37_Opa
+ * and SkelAnime_DrawFlexOpa). FUN_00538ea4, the destroy of the UFO in sDestroyFuncs (mm uses
+ * EnInvadepohDemo_DoNothing), frees the model at +0xECC.
  */
 #include "game/actors/En_Invadepoh_Demo/z_en_invadepoh_demo.h"
 
@@ -87,11 +90,11 @@ static EnInvadepohDemoFunc sUfoCueActionCsFuncs[EN_INVADEPOH_DEMO_UFO_CUEID_MAX]
 };
 
 static EnInvadepohDemoFunc sDrawFuncs[EN_INVADEPOH_DEMO_TYPE_MAX] = {
-    FUN_00247c94, // EN_INVADEPOH_DEMO_TYPE_ALIEN
-    FUN_00529e2c, // EN_INVADEPOH_DEMO_TYPE_ROMANI
-    FUN_00531028, // EN_INVADEPOH_DEMO_TYPE_COW
-    FUN_0054591c, // EN_INVADEPOH_DEMO_TYPE_UFO
-    FUN_002be454, // EN_INVADEPOH_DEMO_TYPE_COW_TAIL
+    FUN_00247c94,                 // EN_INVADEPOH_DEMO_TYPE_ALIEN
+    FUN_00529e2c,                 // EN_INVADEPOH_DEMO_TYPE_ROMANI
+    FUN_00531028,                 // EN_INVADEPOH_DEMO_TYPE_COW
+    FUN_0054591c,                 // EN_INVADEPOH_DEMO_TYPE_UFO
+    EnInvadepohDemo_CowTail_Draw, // EN_INVADEPOH_DEMO_TYPE_COW_TAIL
 };
 
 static InitChainEntry sAlienInitChain[] = {
@@ -443,6 +446,17 @@ void EnInvadepohDemo_Alien_PostLimbDraw(void* arg0, s32 limbIndex, MtxF* limbMtx
     }
 }
 #endif
+
+void EnInvadepohDemo_CowTail_Draw(EnInvadepohDemo* self, PlayState* play) {
+    SkelAnime_DrawOpa(&self->skelAnime, &self->actor.modelMtx, NULL, NULL, &self->actor, 0);
+}
+
+void FUN_00538ea4(EnInvadepohDemo* self, PlayState* play) {
+    if (self->model != NULL) {
+        FUN_001ee4b4(FUN_001f19e8(), self->model);
+        self->model = NULL;
+    }
+}
 
 #ifdef NON_MATCHING
 // The game keeps a pool base in r4 and stores pointIndex and objectSlot with one stm off a second base; armcc uses

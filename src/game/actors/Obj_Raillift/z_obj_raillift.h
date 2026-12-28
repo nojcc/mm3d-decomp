@@ -61,6 +61,7 @@ void ObjRaillift_Init(Actor* thisx, PlayState* play);      // 0x467018
 void ObjRaillift_Idle(ObjRaillift* self, PlayState* play); // 0x3448E0
 void ObjRaillift_StartCutscene(ObjRaillift* self, PlayState* play); // 0x447930
 void FUN_004a9ed0(Actor* thisx, PlayState* play);                   // 0x4A9ED0, mm's ObjRaillift_Update
+void FUN_00467230(Actor* thisx, PlayState* play);                   // 0x467230, mm's ObjRaillift_Destroy
 
 #ifdef __cplusplus
 }

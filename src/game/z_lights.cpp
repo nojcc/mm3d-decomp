@@ -5,7 +5,8 @@
  * LightContext_InsertLight) are inlined (static here); the point light's position is floats, and the point functions
  * take one more argument, stored at params.point.unk_10 last; the types are written as their values (0 and 2, mm's
  * LIGHT_POINT_NOGLOW and LIGHT_POINT_GLOW). sLightsBuffer is this file's .bss, placed at its address
- * (symbols/data.csv). */
+ * (symbols/data.csv). FUN_0032d5d0 (0x32D5D0) is a third point light setter, with 3 as the type, which mm does not
+ * have. FUN_00215f48 (mm's Lights_PointSetPosition) takes floats. */
 #include "global.h"
 
 extern "C" {
@@ -35,6 +36,16 @@ void Lights_PointNoGlowSetInfo(LightInfo* info, f32 x, f32 y, f32 z, u8 r, u8 g,
 
 void FUN_0032d59c(LightInfo* info, f32 x, f32 y, f32 z, u8 r, u8 g, u8 b, s16 radius, u8 unk_10) {
     Lights_PointSetInfo(info, x, y, z, r, g, b, radius, 2, unk_10);
+}
+
+void FUN_0032d5d0(LightInfo* info, f32 x, f32 y, f32 z, u8 r, u8 g, u8 b, s16 radius, u8 unk_10) {
+    Lights_PointSetInfo(info, x, y, z, r, g, b, radius, 3, unk_10);
+}
+
+void FUN_00215f48(LightInfo* info, f32 x, f32 y, f32 z) {
+    info->params.point.x = x;
+    info->params.point.y = y;
+    info->params.point.z = z;
 }
 
 void Lights_DirectionalSetInfo(LightInfo* info, s8 x, s8 y, s8 z, u8 r, u8 g, u8 b) {

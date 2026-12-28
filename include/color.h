@@ -18,4 +18,12 @@ typedef struct Color_RGBAf {
     f32 r, g, b, a;
 } Color_RGBAf; // size = 0x10
 
+// Stores the four channels of a colour.
+static inline void SetColor(Color_RGBAf* dest, f32 r, f32 g, f32 b, f32 a) {
+    dest->r = r;
+    dest->g = g;
+    dest->b = b;
+    dest->a = a;
+}
+
 #endif

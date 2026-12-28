@@ -4,17 +4,13 @@
  * two words and returns itself. Written from the game's code. */
 #include "global.h"
 #include "grezzo/class_0063ba7c.h"
+#include "grezzo/anim_player_factories.h"
 
 typedef struct Unk132B70 {
     /* 0x0 */ void* unk_0;
     /* 0x4 */ u32 unk_4;
     /* 0x8 */ u32 unk_8;
 } Unk132B70;
-
-typedef struct Unk194E44 {
-    /* 0x0 */ u32 unk_0;
-    /* 0x4 */ void* unk_4;
-} Unk194E44;
 
 extern "C" {
 
@@ -30,7 +26,7 @@ Unk132B70* FUN_00132b70(Unk132B70* self) {
     return self;
 }
 
-Unk194E44* FUN_00194e44(Unk194E44* self) {
+Unk17DE10* FUN_00194e44(Unk17DE10* self) {
     FUN_001ccdb4()->Free(self->unk_4);
     self->unk_4 = NULL;
     self->unk_0 = 0;

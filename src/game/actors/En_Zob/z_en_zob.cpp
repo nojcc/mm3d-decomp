@@ -7,7 +7,8 @@
  * FUN_00576a18 sets its action to that function when cue 515's id is 2.
  * FUN_002ee9ec, mm's func_80BA09E0 (named FUN_: the game has 64 NOPs like it), only calls func_80B9F86C
  * (z_en_zob_6.cpp), the function after it; armlink's --branchnop made that tail call a NOP.
- */
+ * FUN_0032b668 is mm's EnZob_Destroy, by the destroy slot of the actor's profile (named FUN_: other functions share
+ * its code shape). MM3D's also frees the skeleton (FUN_001fd148, 0x32B688). */
 #include "game/actors/En_Zob/z_en_zob.h"
 
 extern "C" {
@@ -120,5 +121,12 @@ void EnZob_Update(Actor* thisx, PlayState* play) {
 
 void FUN_002ee9ec(EnZob* self, PlayState* play) {
     func_80B9F86C(self);
+}
+
+void FUN_0032b668(Actor* thisx, PlayState* play) {
+    EnZob* self = (EnZob*)thisx;
+
+    Collider_DestroyCylinder(play, &self->collider);
+    FUN_001fd148(&self->skelAnime);
 }
 }

@@ -5,7 +5,7 @@
 
 extern "C" {
 
-s32 FUN_00224718(void* a, void* b) {
+s32 FUN_00224718(Player* a, PlayState* b) {
     return FUN_00236bb0(b, a) != 0;
 }
 }

@@ -21,7 +21,9 @@ typedef struct EnMa4 {
     /* 0x1FC */ SkelAnime skelAnime;
     /* 0x288 */ char unk_288[0x1F4];
     /* 0x47C */ EnMa4ActionFunc actionFunc;
-    /* 0x480 */ char unk_480[0xABA];
+    /* 0x480 */ char unk_480[0x58];
+    /* 0x4D8 */ NpcInteractInfo interactInfo;
+    /* 0x500 */ char unk_500[0xA3A];
     /* 0xF3A */ s16 type;
     /* 0xF3C */ char unk_F3C[0x4];
     /* 0xF40 */ s16 poppedBalloonCounter;
@@ -31,6 +33,10 @@ typedef struct EnMa4 {
 } EnMa4;
 
 #define MA4_TYPE_ALIENS_WON 2
+
+// MM3D's limb numbers.
+#define ROMANI_LIMB_TORSO 11
+#define ROMANI_LIMB_HEAD 12
 
 #define ENMA4_ANIM_1 1
 #define ENMA4_ANIM_4 4
@@ -47,11 +53,12 @@ typedef struct EnMa4AnimInfo {
 
 extern EnMa4AnimInfo D_0067C8DC[];
 
-void EnMa4_ChangeAnim(EnMa4* self, s32 animIndex);          // 0x2A2E50
-void EnMa4_DialogueHandler(EnMa4* self, PlayState* play);   // 0x2E32B8
-void EnMa4_EndEponasSongCs(EnMa4* self, PlayState* play);   // 0x4E3400
-void EnMa4_BeginEponasSongCs(EnMa4* self, PlayState* play); // 0x4F5614
-void EnMa4_EponasSongCs(EnMa4* self, PlayState* play);      // 0x49FEEC
+void EnMa4_ChangeAnim(EnMa4* self, s32 animIndex);                              // 0x2A2E50
+void EnMa4_DialogueHandler(EnMa4* self, PlayState* play);                       // 0x2E32B8
+void EnMa4_EndEponasSongCs(EnMa4* self, PlayState* play);                       // 0x4E3400
+void EnMa4_BeginEponasSongCs(EnMa4* self, PlayState* play);                     // 0x4F5614
+void EnMa4_EponasSongCs(EnMa4* self, PlayState* play);                          // 0x49FEEC
+s32 EnMa4_OverrideLimbDraw(void* arg0, s32 limbIndex, MtxF* mtx, Actor* thisx); // 0x2F0190
 
 #ifdef __cplusplus
 }

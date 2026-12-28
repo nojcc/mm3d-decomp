@@ -3,7 +3,8 @@
  * then, when a morph goes from an animation without FUN_0022dd70's top bit to one with it, scales the root's
  * translation in the morph's start pose by the age properties' unk_08 and copies it to the pose. The Giant's Mask
  * alone does this. PlayerSkelAnime::vfunc_20 (0x229154), slot 8, takes the scale off again once a morph from such an
- * animation is over. No assert string names the file, so the name is a placeholder. No zeldaret counterpart. */
+ * animation is over. FUN_0022dd68 (0x22DD68) gives FUN_0022dd70 of the skeleton's playing animation. No assert string
+ * names the file, so the name is a placeholder. No zeldaret counterpart. */
 #include "grezzo/player_skel_anime.h"
 
 #ifdef NON_MATCHING
@@ -66,4 +67,8 @@ s32 PlayerSkelAnime::vfunc_20(PlayState* play) {
     }
     unk_98 = false;
     return SkelAnime::vfunc_20(play);
+}
+
+extern "C" u32 FUN_0022dd68(PlayerSkelAnime* skelAnime) {
+    return FUN_0022dd70(skelAnime, (u32)skelAnime->unk_3C.animation);
 }

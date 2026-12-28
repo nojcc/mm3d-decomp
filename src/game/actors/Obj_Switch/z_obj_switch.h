@@ -38,7 +38,9 @@ typedef struct ObjSwitch {
     };
     /* 0x300 */ f32 floorSwitchUpScale;
     /* 0x304 */ f32 floorSwitchDownScale;
-    /* 0x308 */ char unk_308[0x1A];
+    /* 0x308 */ char unk_308[0x10];
+    /* 0x318 */ Model* unk_318; // MM3D's: the crystal switches' model
+    /* 0x31C */ char unk_31C[0x6];
     /* 0x322 */ u8 unk_322; // MM3D's: while set, ObjSwitch_FloorSwitchDown disables the switch's collision each frame
 } ObjSwitch;
 
@@ -91,6 +93,7 @@ void ObjSwitch_LargeFloorSwitchUpInit(ObjSwitch* self); // 0x4185FC
 void ObjSwitch_LargeFloorSwitchUp(ObjSwitch* self, PlayState* play);     // 0x314C24
 void ObjSwitch_LargeFloorSwitchDown(ObjSwitch* self, PlayState* play);   // 0x2D24D0
 void ObjSwitch_LargeFloorSwitchRiseUp(ObjSwitch* self, PlayState* play); // 0x314D10
+void ObjSwitch_DrawCrystalSwitch(ObjSwitch* self, PlayState* play);      // 0x333130
 
 #ifdef __cplusplus
 }

@@ -45,6 +45,7 @@ void func_809A3A74(ObjPzlblock* self, PlayState* play); // 0x58162C
 void func_809A3E58(Actor* thisx, PlayState* play);      // 0x4A9DFC
 void func_809A3F0C(Actor* thisx, PlayState* play);      // 0x4A9DBC
 void ObjPzlblock_Update(Actor* thisx, PlayState* play); // 0x502F40
+void FUN_00466ff0(Actor* thisx, PlayState* play);       // 0x466FF0, mm's ObjPzlblock_Destroy
 
 #ifdef __cplusplus
 }

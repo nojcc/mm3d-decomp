@@ -5,7 +5,9 @@
  * also inline SurfaceType_GetData into them. Function bodies unchanged; SurfaceType_GetWallType and
  * SurfaceType_GetMaterial are static, as they were in z_bgcheck.cpp. SurfaceType_IsWallDamage returns the flag as
  * `>> 27 & 1` where mm tests `& 0x8000000` with a conditional.
- * FUN_0018fd94 is mm's SurfaceType_GetBgCamIndex; another function has the same code. */
+ * FUN_0018fd94 is mm's SurfaceType_GetBgCamIndex; another function has the same code.
+ * FUN_001e7708 (0x1E7708) has the body of mm's SurfaceType_GetEcho. FUN_001e86c0 (0x1E86C0) and FUN_002371b4
+ * (0x2371B4) give bits 29 and 28 of the second data word; they are written from the game's code. */
 #include "global.h"
 
 extern "C" {
@@ -82,5 +84,17 @@ s32 SurfaceType_IsWallDamage(CollisionContext* colCtx, CollisionPoly* poly, s32 
 
 u32 FUN_0018fd94(CollisionContext* colCtx, CollisionPoly* poly, s32 bgId) {
     return SurfaceType_GetData(colCtx, poly, bgId, 0) & 0xFF;
+}
+
+u32 FUN_001e7708(CollisionContext* colCtx, CollisionPoly* poly, s32 bgId) {
+    return SurfaceType_GetData(colCtx, poly, bgId, 1) >> 11 & 0x3F;
+}
+
+u32 FUN_001e86c0(CollisionContext* colCtx, CollisionPoly* poly, s32 bgId) {
+    return SurfaceType_GetData(colCtx, poly, bgId, 1) >> 29 & 1;
+}
+
+u32 FUN_002371b4(CollisionContext* colCtx, CollisionPoly* poly, s32 bgId) {
+    return SurfaceType_GetData(colCtx, poly, bgId, 1) >> 28 & 1;
 }
 }

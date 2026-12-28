@@ -70,6 +70,7 @@ void FUN_001675b0(Unk140E10* self, s32 unit, void* arg2);             // 0x1675B
 void FUN_001565dc(Unk140E10* self, s32 unit, struct Unk1565DC* arg2); // 0x1565DC: the same for what arg2 has at +8
 void FUN_001565ac(Unk140E10* self, s32 mode, s32 count, s32 type, u32 offset); // 0x1565AC: calls the next one
 void FUN_00156f98(Unk140E10* self, s32 mode, s32 count, s32 type, u32 offset); // 0x156F98: draws by indices
+s32 FUN_00167aa4(s32 id);                                                      // 0x167AA4: the primitive a mode draws
 
 #ifdef __cplusplus
 }

@@ -3,6 +3,8 @@
  * src/overlays/actors/ovl_Bg_Fire_Wall/z_bg_fire_wall.c. Function bodies unchanged but for `this`, which is `self` in
  * C++ as in zeldaret/oot3d. func_809AC638 inlines func_809AC5C0 and sets the timer to 8 (mm's 5, one and a
  * half times as long, rounded). BgFireWall_Init (NON_MATCHING) makes MM3D's model.
+ * FUN_0044d44c is mm's BgFireWall_Destroy by the destroy slot of the actor's profile (0x65CDCC); MM3D's also calls
+ * FUN_004d196c on the model (0x44D474).
  * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6). */
 #include "game/actors/Bg_Fire_Wall/z_bg_fire_wall.h"
 
@@ -77,4 +79,11 @@ void func_809AC638(BgFireWall* self, PlayState* play) {
     }
 }
 #endif
+
+void FUN_0044d44c(Actor* thisx, PlayState* play) {
+    BgFireWall* self = (BgFireWall*)thisx;
+
+    Collider_DestroyCylinder(play, &self->collider);
+    FUN_004d196c(self, &self->model, NULL);
+}
 }

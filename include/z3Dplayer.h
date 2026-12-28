@@ -148,6 +148,7 @@ typedef struct PlayerOverrideInputEntry {
 #define PLAYER_STATE1_400000 (1 << 22)
 #define PLAYER_STATE1_800000 (1 << 23)
 #define PLAYER_STATE1_USING_ZORA_BOOMERANG (1 << 24)
+#define PLAYER_STATE1_ZORA_BOOMERANG_THROWN (1 << 25)
 #define PLAYER_STATE1_8000000 (1 << 27)
 #define PLAYER_STATE1_10000000 (1 << 28)
 #define PLAYER_STATE1_20000000 (1 << 29)
@@ -186,6 +187,15 @@ typedef struct PlayerOverrideInputEntry {
 #define PLAYER_ANIMTYPE_DEFAULT 0
 #define PLAYER_ANIMTYPE_2 2
 #define PLAYER_ANIMTYPE_MAX 6
+
+// From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64player.h: PlayerUpperActionFunc, and the values of
+// PlayerIdleType, PlayerAnimGroup and PLAYER_ANIM_NORMAL_SPEED read so far.
+typedef s32 (*PlayerUpperActionFunc)(struct Player* self, struct PlayState* play);
+#define PLAYER_IDLE_DEFAULT 0
+#define PLAYER_ANIMGROUP_wait 0
+#define PLAYER_ANIMGROUP_walk 1
+#define PLAYER_ANIMGROUP_45_turn 25
+#define PLAYER_ANIM_NORMAL_SPEED (3.0f / 3.0f)
 
 // From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64player.h: PlayerModelType, the ones read so far.
 #define PLAYER_MODELTYPE_RH_SHIELD 8
@@ -270,8 +280,13 @@ typedef struct BlureColors {
 
 // The player code's static variables, as far as the C reads them.
 typedef struct PlayerStatics {
-    /* 0x000 */ char unk_000[0x22C];
+    /* 0x000 */ char unk_000[0x54];
+    /* 0x054 */ f32 waterSpeedFactor; // mm's sWaterSpeedFactor
+    /* 0x058 */ char unk_058[0x1D4];
     /* 0x22C */ s32 upperBodyIsBusy; // mm's sUpperBodyIsBusy (Player_TryActionInterrupt)
+    /* 0x230 */ char unk_230[0x28];
+    /* 0x258 */ s32 useHeldItem;              // mm's sPlayerUseHeldItem (Player_UpperAction_5)
+    /* 0x25C */ s32 heldItemButtonIsHeldDown; // mm's sPlayerHeldItemButtonIsHeldDown
 } PlayerStatics;
 
 // The player actor, as far as it is known; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64player.h.
@@ -301,7 +316,9 @@ typedef struct Player {
     /* 0x21C */ void** waistDLists;
     /* 0x220 */ char unk_220[0x114];
     /* 0x334 */ SkelAnime skelAnime;
-    /* 0x3C0 */ char unk_3C0[0x524];
+    /* 0x3C0 */ char unk_3C0[0x14];
+    /* 0x3D4 */ SkelAnime skelAnimeUpper; // mm's
+    /* 0x460 */ char unk_460[0x484];
     /* 0x8E4 */ Actor* heldActor;
     /* 0x8E8 */ char unk_8E8[0x2C];
     /* 0x914 */ s8 doorType; // PLAYER_DOORTYPE_*
@@ -353,11 +370,15 @@ typedef struct Player {
     /* 0x11DDC */ f32 ocarinaInteractionDistance;
     /* 0x11DE0 */ char unk_11DE0[0xC];
     /* 0x11DEC */ f32 closestSecretDistSq;
-    /* 0x11DF0 */ char unk_11DF0[0x1];
+    /* 0x11DF0 */ s8 idleType; // mm's (PLAYER_IDLE_*)
     /* 0x11DF1 */ u8 viewMode; // PLAYER_VIEW_* (PLAYER_VIEW_MODE); mm's unk_AA5
-    /* 0x11DF2 */ char unk_11DF2[0x2A];
-    /* 0x11E1C */ f32 unk_AC0; // mm's name (ObjKendoKanban_Settled sets it)
-    /* 0x11E20 */ char unk_11E20[0xC];
+    /* 0x11DF2 */ char unk_11DF2[0xE];
+    /* 0x11E00 */ s16 unk_11E00; // Player_StartMode_Telescope clears it
+    /* 0x11E02 */ char unk_11E02[0x1A];
+    /* 0x11E1C */ f32 unk_AC0;                           // mm's name (ObjKendoKanban_Settled sets it)
+    /* 0x11E20 */ PlayerUpperActionFunc upperActionFunc; // mm's
+    /* 0x11E24 */ f32 skelAnimeUpperBlendWeight;         // mm's
+    /* 0x11E28 */ char unk_11E28[0x4];
     /* 0x11E2C */ u16 unk_ACC; // mm's unk_ACC (func_800B7128 reads a halfword)
     /* 0x11E2E */ char unk_11E2E[0x2];
     /* 0x11E30 */ f32 speedXZ;
@@ -386,7 +407,9 @@ typedef struct Player {
     /* 0x11E8E */ char unk_11E8E[0x3];
     /* 0x11E91 */ u8 unk_B2B;    // mm's: EnOt's func_80B5CEC8 sets 29 near the seahorse
     /* 0x11E92 */ s16 unk_11E92; // FUN_003e07f0 sets it to 58
-    /* 0x11E94 */ char unk_11E94[0x32];
+    /* 0x11E94 */ char unk_11E94[0x22];
+    /* 0x11EB6 */ s16 turnRate; // mm's
+    /* 0x11EB8 */ char unk_11EB8[0xE];
     /* 0x11EC6 */ u8 textboxBtnCooldownTimer; // mm's is an s8
     /* 0x11EC7 */ char unk_11EC7[0x15];
     /* 0x11EDC */ s32 unk_11EDC; // the floor's kind: FUN_00220374 picks its dust by it

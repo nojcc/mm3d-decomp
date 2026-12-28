@@ -80,6 +80,7 @@ void func_808D1C1C(EnFloormas* self, PlayState* play); // 0x27C0A4
 void func_808D1D6C(EnFloormas* self, PlayState* play); // 0x37A510
 void func_808D0B50(EnFloormas* self, PlayState* play); // 0x56F5FC
 void func_808D1F7C(EnFloormas* self, PlayState* play); // 0x555580
+void FUN_004256c4(Actor* thisx, PlayState* play);      // 0x4256C4, mm's EnFloormas_Destroy
 
 #ifdef __cplusplus
 }

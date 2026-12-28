@@ -30,7 +30,7 @@ void Unk63C258::vfunc_1C(void* arg) {
     }
     warpSelect = UiLayout_FindWidget(this, "disp_warp_select");
     blackboard = UiLayout_FindWidget(this, "blackboard_g");
-    player = UiLayout_FindPlayer(this, "main");
+    player = (UiAnimPlayer*)UiLayout_FindPlayer(this, "main");
     detailMaskAnim = UiLayout_FindAnim(this, "map_detail_mask_anim");
     wholeMaskAnim = UiLayout_FindAnim(this, "map_whole_mask_anim");
     UiAnimPlayer_SetAnim(player, detailMaskAnim);
@@ -43,4 +43,15 @@ void Unk63C258::vfunc_1C(void* arg) {
     UiAnimPlayer_Play(blackPlayer, outBlackboardAnim, 0, ((UiAnim*)outBlackboardAnim)->frameCount);
     FUN_005f350c(this, 0, 0);
     unk_171 = true;
+}
+
+extern "C" {
+
+f32 FUN_001c6674(Unk63C258* self) {
+    return FUN_001c667c(self->player);
+}
+
+f32 FUN_005f3bdc(Unk63C258* self) {
+    return self->player->frame;
+}
 }

@@ -241,11 +241,14 @@ class SfxPlayMgr {
         static SfxPlayMgr sInstance;
         return sInstance;
     }
-    SfxPlayMgr();            // 0x17F6D0
-    ~SfxPlayMgr();           // 0x17F748
-    void PlaySfx(u32 sfxId); // 0x197E68
+    SfxPlayMgr();                  // 0x17F6D0
+    ~SfxPlayMgr();                 // 0x17F748
+    void PlaySfx(u32 sfxId);       // 0x197E68
+    void FUN_001bafb8(s32 frames); // 0x1BAFB8: stops the sound at +0x648
 
-    /* 0x000 */ char unk_000[0x6D8];
+    /* 0x000 */ char unk_000[0x648];
+    /* 0x648 */ SeqPlayerHandle unk_648;
+    /* 0x64C */ char unk_64C[0x8C];
     /* 0x6D8 */ f32 volume; // the Adjust Volume option's scale, set by Audio_SetVolumeSetting
 };
 #endif

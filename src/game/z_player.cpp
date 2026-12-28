@@ -14,14 +14,34 @@
  * - func_8083249C (with func_80832444 inlined): the cutscene id is unk_11DCE, tested `>= 0` for mm's `> CS_ID_NONE`.
  * - func_80833728: for the player category Grezzo also gives meleeWeaponQuads[index + 2] the damage flags and
  *   atElemFlags, and the three spheres of unk_CEC the atElemFlags, damage flags and damage, in a loop.
- * - Player_CsAction_34: the animation is the index 0xD9, played by FUN_0022c284. */
+ * - Player_CsAction_34: the animation is the index 0xD9, played by FUN_0022c284.
+ * - Player_InflictDamage (with func_808339D4 inlined): the Giant's Mask halves the damage (0x20F7CC), where mm quarters
+ *   it; FUN_0021e314 is mm's Health_ChangeBy.
+ * - Player_SetupTurnInPlace: in the Giant's Mask the walk group's animation plays (0x22A47C), where mm plays the
+ *   45_turn group's for every mask, and skelAnime.unk_89 is cleared after the change (0x22A4A0). FUN_00228a98 is where
+ *   mm has Player_Action_TurnInPlace. PlayerAnimation_Change is the skeleton's virtual change.
+ * - Player_UpperAction_5: animations are indices; FUN_001f15a0 is mm's Player_SetUpperAction, FUN_00228f54 stands for
+ *   PlayerAnimation_PlayLoop, and D_0068F854 is mm's sItemActionUpdateFuncs.
+ * - Player_Action_ExitGrotto: unchanged; FUN_001ef444 is where mm has func_80833AA0.
+ * - Player_StartMode_Telescope: the frame counts are 30, 3 and 30 (mm's 20, 2 and 20; 20 fps to 30 fps), scene 0x73
+ *   shares the first branch (0x3EFF08), and it also calls FUN_001e4388 and FUN_001e4518 with (0, 0.0f) and clears
+ *   unk_11E00 (0x3EFF58-0x3EFF6C). FUN_002218c8 is the telescope's update.
+ * FUN_00234cd8 (0x234CD8) is the action FUN_0022f83c sets: when the animation ends, it goes back to FUN_0022f83c or on
+ * to FUN_001fc924, with the form's animation from D_0068F20C. It is written from the game's code. */
 #include "global.h"
+#include "z_player_lib.h"
 #include "z3Dregs.h"
 
 extern "C" {
 
 s32 FUN_0022db94(Player* self);
 s32 FUN_0022b1f8(PlayState* play, Player* self, f32* outSpeedTarget, s16* outYawTarget, f32 speedMode);
+
+// mm's PlayerAnimation_Change: here the skeleton's virtual change.
+static inline void PlayerAnimation_Change(PlayState* play, SkelAnime* skelAnime, s32 animIndex, f32 playSpeed,
+                                          f32 startFrame, f32 endFrame, u8 mode, f32 morphFrames) {
+    skelAnime->vfunc_1C(play, (struct AnimationHeader*)animIndex, mode, playSpeed, startFrame, endFrame, morphFrames);
+}
 
 void Player_AnimSfx_PlayVoice(Player* self, u32 sfxId) {
     s32 sfxOffset;
@@ -148,6 +168,24 @@ void func_80833728(Player* self, s32 index, u32 dmgFlags, s32 damage) {
     }
 }
 
+static s32 func_808339D4(PlayState* play, Player* self, s32 damage) {
+    if ((self->invincibilityTimer != 0) || (self->stateFlags3 & PLAYER_STATE3_400000) ||
+        (self->actor.id != ACTOR_PLAYER)) {
+        return 1;
+    }
+
+    if (self->actor.category != ACTORCAT_PLAYER) {
+        self->actor.colChkInfo.damage = -damage;
+        return Actor_ApplyDamage(&self->actor);
+    }
+
+    if (self->currentMask == PLAYER_MASK_GIANT) {
+        damage >>= 1;
+    }
+
+    return FUN_0021e314(play, damage);
+}
+
 static s32 Player_DecelerateToZero(Player* self) {
     return Math_StepToF(&self->speedXZ, 0.0f, R_DECELERATE_RATE / 100.0f);
 }
@@ -161,5 +199,97 @@ void Player_CsAction_34(PlayState* play, Player* self, CsCmdActorCue* cue) {
     if (self->av2.actionVar2 != 0) {
         Player_DecelerateToZero(self);
     }
+}
+
+void Player_StartMode_Telescope(PlayState* play, Player* self) {
+    self->actor.update = FUN_002218c8;
+    self->actor.draw = NULL;
+    if ((play->sceneNum == SCENE_00KEIKOKU) || (play->sceneNum == 0x73)) {
+        self->actor.focus.rot.x = 0xBD8;
+        self->actor.focus.rot.y = -0x4D74;
+        self->av2.actionVar2 = 30;
+    } else if (play->sceneNum == SCENE_AYASHIISHOP) {
+        self->actor.focus.rot.x = 0x9A6;
+        self->actor.focus.rot.y = 0x2102;
+        self->av2.actionVar2 = 3;
+    } else {
+        self->actor.focus.rot.x = 0x9A6;
+        self->actor.focus.rot.y = 0x2102;
+        self->av2.actionVar2 = 30;
+    }
+    play->actorCtx.flags |= ACTORCTX_FLAG_TELESCOPE_ON;
+    FUN_001e4388(0, 0.0f);
+    FUN_001e4518(0, 0.0f);
+    self->unk_11E00 = 0;
+}
+
+void Player_SetupTurnInPlace(PlayState* play, Player* self, s16 yaw) {
+    s32 anim;
+
+    self->yaw = yaw;
+
+    FUN_001d2ec8(play, self, (void*)FUN_00228a98, 1);
+
+    self->turnRate = 0x4B0;
+    self->turnRate *= D_0068D59C.waterSpeedFactor;
+
+    anim = D_0068E024[PLAYER_ANIMGROUP_45_turn][self->modelAnimType];
+    if (self->currentMask == PLAYER_MASK_GIANT) {
+        anim = D_0068E024[PLAYER_ANIMGROUP_walk][self->modelAnimType];
+    }
+    PlayerAnimation_Change(play, &self->skelAnime, anim, PLAYER_ANIM_NORMAL_SPEED, 0.0f, 0.0f, ANIMMODE_LOOP, -6.0f);
+    self->skelAnime.unk_89 = 0;
+}
+
+s32 Player_UpperAction_5(Player* self, PlayState* play) {
+    D_0068D59C.useHeldItem = D_0068D59C.heldItemButtonIsHeldDown;
+    if (D_0068D59C.useHeldItem || PlayerAnimation_Update(play, &self->skelAnimeUpper)) {
+        FUN_001f15a0(play, self, D_0068F854[self->heldItemAction]);
+        FUN_00228f54(&self->skelAnimeUpper, play, D_0068E024[PLAYER_ANIMGROUP_wait][self->modelAnimType]);
+        self->idleType = PLAYER_IDLE_DEFAULT;
+        self->upperActionFunc(self, play);
+        return false;
+    }
+    return true;
+}
+
+void FUN_00234cd8(Player* self, PlayState* play) {
+    if (PlayerAnimation_Update(play, &self->skelAnime)) {
+        if ((self->unk_B28 == 6) || (self->unk_B28 == 2)) {
+            FUN_001d2ec8(play, self, (void*)FUN_0022f83c, 0);
+            self->unk_B28 = 2;
+            FUN_00226e64(play, self, D_0068F20C[self->transformation], 0.0f);
+        } else {
+            FUN_001d2ec8(play, self, (void*)FUN_001fc924, 1);
+            FUN_00226e64(play, self, D_0068F20C[self->transformation], 0.0f);
+            self->yaw = self->actor.shape.rot.y;
+        }
+    }
+}
+
+void Player_Action_ExitGrotto(Player* self, PlayState* play) {
+    self->actor.gravity = -1.0f;
+
+    PlayerAnimation_Update(play, &self->skelAnime);
+
+    if (self->actor.velocity.y < 0.0f) {
+        FUN_001ef444(&self->actor, play);
+    } else if (self->actor.velocity.y < 6.0f) {
+        Math_StepToF(&self->speedXZ, 3.0f, 0.5f);
+    }
+}
+
+// Returns true if Player's health reaches zero.
+s32 Player_InflictDamage(PlayState* play, s32 damage) {
+    Player* player = GET_PLAYER(play);
+
+    if ((player->stateFlags2 & PLAYER_STATE2_80) || !Player_InBlockingCsMode(play, player)) {
+        if (func_808339D4(play, player, damage) == 0) {
+            player->stateFlags2 &= ~PLAYER_STATE2_80;
+            return true;
+        }
+    }
+
+    return false;
 }
 }

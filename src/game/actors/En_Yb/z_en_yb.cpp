@@ -9,10 +9,19 @@
  * EnYb_Update (NON_MATCHING) adds MM3D's Tatl line: when unk_A50 is set, the ocarina has ended and no cutscene runs,
  * it sets Player's tatlTextId (0xE44F) and its cutscene byte (CS_ID_GLOBAL_TALK if unset), then clears unk_A50; MM3D's
  * CutsceneManager_IsNext and CutsceneManager_Queue take a second argument (0 and 1).
+ * FUN_002e9648 is mm's EnYb_Destroy, the destroy slot of the profile at 0x6876B8; MM3D also frees the skeleton
+ * (FUN_001fd148, 0x2E966C).
  */
 #include "game/actors/En_Yb/z_en_yb.h"
 
 extern "C" {
+
+void FUN_002e9648(Actor* thisx, PlayState* play) {
+    EnYb* self = (EnYb*)thisx;
+
+    Collider_DestroyCylinder(play, &self->collider);
+    FUN_001fd148(&self->skelAnime);
+}
 
 #ifdef NON_MATCHING
 // 2 words off: this + 0x800 for shadowPos.y is formed in r1 where the game keeps this + 0xA00 in r0. MM3D compares

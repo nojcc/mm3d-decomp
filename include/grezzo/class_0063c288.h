@@ -17,4 +17,9 @@ struct Unk63C288 : Unk63C814 {
     /* 0x17C */ void* unk_17C[3]; // set by vfunc_1C
 };
 
+extern "C" {
+void FUN_001582d8(Unk63C288* digit, u8 color); // 0x1582D8: a digit's color, ITEM_ICON_COUNT_*
+void FUN_001b6b2c(Unk63C288* self, s32 frame); // 0x1B6B2C: a digit's value
+}
+
 #endif

@@ -8,7 +8,10 @@
  * MM3D inlines func_80A4E190 into func_80A4E100 and also has it out of line (func_80A4E2E8 calls it).
  * func_80A4E0CC is static (inlined in func_80A4EE48, which is otherwise mm's), as is func_80A4E2B8 (inlined in
  * func_80A4E1F0; MM3D's out-of-line copy at 0x303B50, which z_en_mkk_2.cpp's func_80A4E60C calls, is not a
- * function entry of config/us/functions.csv). */
+ * function entry of config/us/functions.csv).
+ * FUN_00324dc4 is mm's EnMkk_Destroy, by the destroy slot of the actor's profile (named FUN_: other functions share
+ * its code shape). MM3D's also frees the skeleton (FUN_001fd148, 0x324DE8). func_80A4F16C, the update func_80A4EDF0
+ * sets, is mm's. */
 #include "game/actors/En_Mkk/z_en_mkk.h"
 
 extern "C" {
@@ -86,5 +89,18 @@ void func_80A4EDF0(EnMkk* self) {
     self->actor.update = func_80A4F16C;
     self->unk_14E = self->unk_152;
     self->actionFunc = func_80A4EE48;
+}
+
+void FUN_00324dc4(Actor* thisx, PlayState* play) {
+    EnMkk* self = (EnMkk*)thisx;
+
+    Collider_DestroySphere(play, &self->collider);
+    FUN_001fd148(&self->skelAnime);
+}
+
+void func_80A4F16C(Actor* thisx, PlayState* play) {
+    EnMkk* self = (EnMkk*)thisx;
+
+    self->actionFunc(self, play);
 }
 }

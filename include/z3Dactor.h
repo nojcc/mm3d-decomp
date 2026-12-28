@@ -188,7 +188,7 @@ typedef struct Actor {
     /* 0x180 */ char unk_180[0x56];
     /* 0x1D6 */ u8 unk_1D6; // MM3D's: FUN_001f4fec sets it when it makes the actor's models
     /* 0x1D7 */ u8 unk_1D7; // MM3D's: EnBigokuta_Update sets 2 each frame and 1 on an arrow hit
-    /* 0x1D8 */ u8 unk_1D8; // MM3D's: func_80884564 sets the shape up only while it is 0
+    /* 0x1D8 */ u8 unk_1D8; // MM3D's: FUN_004a781c sets the shape up only while it is 0
     /* 0x1D9 */ char unk_1D9[0x15];
     /* 0x1EE */ u8 unk_1EE; // MM3D's: FUN_003e2dc8 returns it over unk_1EF
     /* 0x1EF */ u8 unk_1EF; // MM3D's: 0 counts as 10 (FUN_003e2dc8)
@@ -753,6 +753,12 @@ typedef struct ModelMaterial {
     /* 0x500 */ char unk_500[0x40];
     /* 0x540 */ MtxF unk_540;
 } ModelMaterial;
+
+// Keeps unk_4F2 in unk_4F3 and sets it.
+static inline void ModelMaterial_SetUnk4F2(ModelMaterial* material, bool value) {
+    material->unk_4F3 = material->unk_4F2;
+    material->unk_4F2 = value;
+}
 
 // A model's material animations, updated together by AnimPlayerList_Update.
 struct AnimPlayerList {

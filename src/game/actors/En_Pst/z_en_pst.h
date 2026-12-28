@@ -15,9 +15,10 @@ typedef void (*EnPstActionFunc)(struct EnPst*, PlayState*);
 
 typedef struct EnPst {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x15C];
+    /* 0x1F8 */ SkelAnime skelAnime;
+    /* 0x284 */ char unk_284[0xD0];
     /* 0x354 */ EnPstActionFunc actionFunc;
-    /* 0x358 */ char unk_358[0x58];
+    /* 0x358 */ ColliderCylinder collider;
     /* 0x3B0 */ u8 scheduleResult;
     /* 0x3B1 */ char unk_3B1[0x3];
     /* 0x3B4 */ MsgScript* msgScript;
@@ -67,6 +68,7 @@ extern ScheduleScript* sEnPstScheduleScripts[]; // 0x00681BE4, mm's sScheduleScr
 extern MsgScript D_00681AA4[];                  // 0x00681AA4: one of mm's msg scripts (which one is not known)
 
 s32 EnPst_ChooseBehaviour(Actor* thisx, PlayState* play); // 0x2968D8
+void FUN_003280e8(Actor* thisx, PlayState* play);         // 0x3280E8, mm's EnPst_Destroy
 void EnPst_FollowSchedule(EnPst* self, PlayState* play);  // 0x3B5240
 void EnPst_Talk(EnPst* self, PlayState* play);            // 0x52F0A0
 

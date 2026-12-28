@@ -9,7 +9,9 @@
  * 30 frames a second), and CutsceneManager_Queue and CutsceneManager_IsNext take MM3D's extra argument. FUN_004ec7dc
  * and FUN_004e9810 are mm's DynaPolyActor_IsPlayerOnTop and DynaPoly_EnableCollision; ObjRaillift_UpdatePosition is
  * static: MM3D inlines it. ObjRaillift_Init takes play as play2, with mm's usual alias where mm's own has `s32 pad;`:
- * play2 goes to every call that takes play whole. */
+ * play2 goes to every call that takes play whole.
+ * FUN_00467230 is mm's ObjRaillift_Destroy by the destroy slot of the actor's profile (0x68BBD8); MM3D's also frees
+ * the model. */
 #include "game/actors/Obj_Raillift/z_obj_raillift.h"
 
 extern "C" {
@@ -129,5 +131,12 @@ void FUN_004bf1ec(Actor* thisx, PlayState* play) {
         FUN_001fe898(self->model, &mtx);
         FUN_0020a898(self->model, 0);
     }
+}
+
+void FUN_00467230(Actor* thisx, PlayState* play) {
+    ObjRaillift* self = (ObjRaillift*)thisx;
+
+    DynaPoly_DeleteBgActor(play, &play->colCtx.dyna, self->dyna.bgId);
+    func_0048E654(&self->model);
 }
 }

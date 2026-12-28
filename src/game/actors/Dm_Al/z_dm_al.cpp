@@ -3,7 +3,9 @@
  * src/overlays/actors/ovl_Dm_Al/z_dm_al.c: FUN_0051a74c, mm's DmAl_HandleCutscene, the action the
  * actor's init (0x2D9278, by its profile at 0x668CA4) sets, and FUN_002d9370, mm's DmAl_Destroy by the destroy slot of
  * the profile. `this` is `self`. mm's destroy is empty; MM3D's frees the skeleton. DmAl_ChangeAnim is static because
- * MM3D inlines it. The cue command is 0x232. */
+ * MM3D inlines it. The cue command is 0x232.
+ * FUN_0034f2b8 is mm's DmAl_Draw, by the draw slot of the same profile. MM3D's only draws the skeleton with the
+ * actor's model matrix (SkelAnime_DrawOpa, 0x34F2B8 to 0x34F2D8): no limb callbacks and no shawl. */
 #include "game/actors/Dm_Al/z_dm_al.h"
 
 extern "C" {
@@ -53,5 +55,11 @@ void FUN_002d9370(Actor* thisx, PlayState* play) {
     DmAl* self = (DmAl*)thisx;
 
     FUN_001fd148(&self->skelAnime);
+}
+
+void FUN_0034f2b8(Actor* thisx, PlayState* play) {
+    DmAl* self = (DmAl*)thisx;
+
+    SkelAnime_DrawOpa(&self->skelAnime, &self->actor.modelMtx, NULL, NULL, &self->actor, 0);
 }
 }

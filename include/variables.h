@@ -13,9 +13,10 @@ extern u32 D_006B09B0;           // 0x6B09B0: a service handle, closed by FUN_00
 extern char D_007C9088;          // 0x7C9088: a shared memory block, released by FUN_001cb5f4
 extern const char* D_006A09A4[]; // 0x6A09A4: the save files' paths, save0.bin to save2.bin
 extern Color_RGBA8 gWhiteColor;
-extern Vec3f gZeroVec3f; // 0x0076F51C
-extern Vec3s gZeroVec3s; // 0x00656BA4
-extern u16 sATan2Tbl[];  // sys_math_atan.c's arctangent table
+extern Color_RGBA8 D_00657400; // 0x657400: { 255, 255, 200, 255 }
+extern Vec3f gZeroVec3f;       // 0x0076F51C
+extern Vec3s gZeroVec3s;       // 0x00656BA4
+extern u16 sATan2Tbl[];        // sys_math_atan.c's arctangent table
 // mm's sAnimationInfo of z_en_akindonuts.c; the Akindonuts, Sellnuts and Scopenuts code all read this one
 // table.
 extern AnimationInfoS sEnAkindonutsAnimationInfo[]; // 0x00682DB0
@@ -185,19 +186,13 @@ typedef struct Unk68A768 {
 } Unk68A768; // size = 0xC
 extern Unk68A768 D_0068A768[];
 
-// Two objects FUN_00138954 clears a field of.
+// An object FUN_00138954 clears a field of.
 typedef struct Unk6688A0 {
     /* 0x00 */ char unk_00[0x2];
     /* 0x02 */ u8 unk_02;
 } Unk6688A0;
 
-typedef struct Unk78A8A4 {
-    /* 0x000 */ char unk_000[0x1AC];
-    /* 0x1AC */ s32 unk_1AC;
-} Unk78A8A4;
-
 extern Unk6688A0 D_006688A0;
-extern Unk78A8A4 D_0078A8A4;
 
 // The global object at 0x007881D8, as far as matched code reads it.
 typedef struct UnkData_007881D8 {
@@ -451,9 +446,13 @@ extern char D_007B2E14;                        // 0x007B2E14
 extern char D_007C2D58;                        // 0x007C2D58
 extern s32 D_0068E024[][PLAYER_ANIMTYPE_MAX];  // 0x0068E024
 extern PlayerModelIndices gPlayerModelTypes[]; // 0x00691C29
-extern u32 sArrowDmgFlags[9];                  // 0x006576E0
-extern CutsceneCamera* sCurCsCamera;           // 0x00656B88
-extern u8 sWaitingCutsceneList[16];            // 0x0079BBA8
+extern u8 sMaskItemIds[PLAYER_MASK_MAX - 1];   // 0x006921E0: mm's, the item of each mask
+// mm's sItemActionUpdateFuncs, by Player.heldItemAction.
+extern PlayerUpperActionFunc D_0068F854[]; // 0x0068F854
+extern s32 D_0068F20C[];                   // 0x0068F20C: an animation index for each player form
+extern u32 sArrowDmgFlags[9];              // 0x006576E0
+extern CutsceneCamera* sCurCsCamera;       // 0x00656B88
+extern u8 sWaitingCutsceneList[16];        // 0x0079BBA8
 
 #ifdef __cplusplus
 }

@@ -11,6 +11,25 @@ extern "C" {
 
 struct EnGk;
 
+// From mm's z_en_gk.c.
+typedef enum {
+    /*  -1 */ ENGK_ANIM_NONE = -1,
+    /* 0x0 */ ENGK_ANIM_0,
+    /* 0x1 */ ENGK_ANIM_1,
+    /* 0x2 */ ENGK_ANIM_2,
+    /* 0x3 */ ENGK_ANIM_3,
+    /* 0x4 */ ENGK_ANIM_4,
+    /* 0x5 */ ENGK_ANIM_5,
+    /* 0x6 */ ENGK_ANIM_6,
+    /* 0x7 */ ENGK_ANIM_7,
+    /* 0x8 */ ENGK_ANIM_8,
+    /* 0x9 */ ENGK_ANIM_9,
+    /* 0xA */ ENGK_ANIM_10,
+    /* 0xB */ ENGK_ANIM_11,
+    /* 0xC */ ENGK_ANIM_12,
+    /* 0xD */ ENGK_ANIM_MAX
+} EnGkAnimation;
+
 typedef void (*EnGkActionFunc)(struct EnGk*, PlayState*);
 
 typedef struct EnGk {

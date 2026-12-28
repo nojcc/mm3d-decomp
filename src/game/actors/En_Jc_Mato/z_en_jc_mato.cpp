@@ -5,7 +5,8 @@
  * the actor model func_003B9C2C makes (model, at +0x274) and sets bit 3 of the actor's byte at +0x20, and
  * despawnTimer is 38 (mm's 25 times 1.5, rounded: 20 to 30 frames a second). EnJcMato_SetupIdle is static: MM3D
  * inlines it. sSphereInit and sDamageTable are this file's data, placed at their addresses (symbols/data.csv);
- * MM3D's sphere scale is 125 (mm 100). */
+ * MM3D's sphere scale is 125 (mm 100). FUN_003fc8c0 is mm's EnJcMato_Destroy by the destroy slot of the actor's
+ * profile (0x67AB94): it also frees the model (0x3FC8E0). */
 #include "game/actors/En_Jc_Mato/z_en_jc_mato.h"
 
 extern "C" {
@@ -83,5 +84,12 @@ void EnJcMato_Init(Actor* thisx, PlayState* play) {
     self->hitFlag = false;
     self->despawnTimer = 38;
     EnJcMato_SetupIdle(self);
+}
+
+void FUN_003fc8c0(Actor* thisx, PlayState* play) {
+    EnJcMato* self = (EnJcMato*)thisx;
+
+    Collider_DestroySphere(play, &self->collider);
+    func_0048E654(&self->model);
 }
 }

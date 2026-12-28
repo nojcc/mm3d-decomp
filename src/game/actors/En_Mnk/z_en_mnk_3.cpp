@@ -1,12 +1,12 @@
 /* armcc 5.04 b82 matched TU. */
-/* FUN_004920ac (0x4920AC): updates the monkey's and its rope's animations and offers to talk. FUN_004b0f90
- * (0x4B0F90): plays one of the monkey's three tied animations, on the monkey and on its rope. FUN_004b103c
- * (0x4B103C): plays one of the monkey's nine hanging animations, on the monkey and on its rope. Written from the
- * game's code. */
+/* FUN_004920ac (0x4920AC): updates the monkey's and its prop's animations and offers to talk. FUN_004b0f90
+ * (0x4B0F90), mm's EnMnk_MonkeyHanging_ChangeAnim: plays one of the hanging monkey's three animations, on the
+ * monkey and on its rope. FUN_004b103c (0x4B103C), mm's EnMnk_MonkeyTiedUp_ChangeAnim: plays one of the tied
+ * monkey's nine animations, on the monkey and on its pole. Written from the game's code. */
 #include "game/actors/En_Mnk/z_en_mnk.h"
 
-static u8 sHangingAnimations[] = { 2, 1, 3, 5, 6, 7, 4, 8, 0 };
-static u8 sHangingPropAnimations[] = { 24, 35, 27, 26, 28, 29, 25, 30, 34 };
+static u8 sMonkeyTiedUpAnimations[] = { 2, 1, 3, 5, 6, 7, 4, 8, 0 };
+static u8 sMonkeyTiedUpPoleAnimations[] = { 24, 35, 27, 26, 28, 29, 25, 30, 34 };
 
 extern "C" {
 
@@ -32,12 +32,12 @@ void FUN_004b0f90(EnMnk* self, s32 animIndex, u8 animMode, f32 morphFrames) {
 }
 
 void FUN_004b103c(EnMnk* self, s32 animIndex, u8 animMode, f32 morphFrames) {
-    FUN_0046bf8c(&self->skelAnime, (struct AnimationHeader*)sHangingAnimations[animIndex], 1.0f, 0.0f,
-                 FUN_00240c08(&self->skelAnime, (struct AnimationHeader*)sHangingAnimations[animIndex]), animMode,
+    FUN_0046bf8c(&self->skelAnime, (struct AnimationHeader*)sMonkeyTiedUpAnimations[animIndex], 1.0f, 0.0f,
+                 FUN_00240c08(&self->skelAnime, (struct AnimationHeader*)sMonkeyTiedUpAnimations[animIndex]), animMode,
                  morphFrames);
-    FUN_0046bf8c(&self->propSkelAnime, (struct AnimationHeader*)sHangingPropAnimations[animIndex], 1.0f, 0.0f,
-                 FUN_00240c08(&self->skelAnime, (struct AnimationHeader*)sHangingPropAnimations[animIndex]), animMode,
-                 morphFrames);
+    FUN_0046bf8c(&self->propSkelAnime, (struct AnimationHeader*)sMonkeyTiedUpPoleAnimations[animIndex], 1.0f, 0.0f,
+                 FUN_00240c08(&self->skelAnime, (struct AnimationHeader*)sMonkeyTiedUpPoleAnimations[animIndex]),
+                 animMode, morphFrames);
     switch (animIndex) {
         case 0:
             self->unk_3E0 = 5;

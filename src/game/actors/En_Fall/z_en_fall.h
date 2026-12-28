@@ -58,6 +58,7 @@ void EnFall_MoonsTear_Draw(Actor* thisx, PlayState* play);                      
 void FUN_00416d08(struct EnFall* self, PlayState* play);          // mm's EnFall_MoonsTear_DoNothing; a bare bx lr
 void EnFall_MoonsTear_Fall(struct EnFall* self, PlayState* play); // 0x416D0C
 void EnFall_Moon_Draw(Actor* thisx, PlayState* play);             // 0x3CE4AC
+void FUN_003ce5c4(Actor* thisx, PlayState* play);                 // 0x3CE5C4, mm's EnFall_Update
 void EnFall_Moon_AdjustScaleAndPosition(struct EnFall* self, PlayState* play); // 0x316DDC
 void EnFall_Moon_PerformDefaultActions(struct EnFall* self, PlayState* play);  // 0x57A148
 void EnFall_Fireball_Draw(Actor* thisx, PlayState* play);                      // 0x4248FC

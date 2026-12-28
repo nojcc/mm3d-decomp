@@ -4,6 +4,7 @@
  * Function bodies as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d.
  * Boss01_SpawnEffectFallingBlock (NON_MATCHING) gives a fragment the base scale 8.0f * 0.001f (mm: 3.2f * 0.001f),
  * the whole block's; MM3D's OdolwaEffect has its fields from timer on 2 bytes later.
+ * FUN_00280148 is mm's Boss01_Afterimage_WaitToDespawn, as mm's but for `this`.
  * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6).
  */
 #include "game/actors/Boss_01/z_boss_01.h"
@@ -77,4 +78,10 @@ void Boss01_SpawnEffectFallingBlock(OdolwaEffect* effect, Vec3f* pos, s16 isFrag
     }
 }
 #endif
+
+void FUN_00280148(Boss01* self, PlayState* play) {
+    if (self->timers[TIMER_AFTERIMAGE_DESPAWN] == 0) {
+        Actor_Kill(&self->actor);
+    }
+}
 }

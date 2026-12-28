@@ -9,6 +9,10 @@
 extern "C" {
 #endif
 
+struct EnKbt;
+
+typedef void (*EnKbtActionFunc)(struct EnKbt*, PlayState*);
+
 // MM3D's offsets.
 typedef struct EnKbt {
     /* 0x000 */ Actor actor;
@@ -20,6 +24,8 @@ typedef struct EnKbt {
     /* 0xA94 */ s16 animIndex;
     /* 0xA96 */ s16 unk_282;
     /* 0xA98 */ s16 unk_284;
+    /* 0xA9A */ char unk_A9A[0x2];
+    /* 0xA9C */ EnKbtActionFunc actionFunc;
 } EnKbt;
 
 #define ENKBT_ANIM_0 0
@@ -37,6 +43,7 @@ typedef struct EnKbt {
 #define ENKBT_ANIM_12 12
 #define ENKBT_ANIM_13 13 // MM3D's
 
+void FUN_0039d088(Actor* thisx, PlayState* play);  // 0x39D088, mm's EnKbt_Update
 void func_80B3415C(EnKbt* self);                   // 0x3ED784
 void EnKbt_ChangeAnim(EnKbt* self, s32 animIndex); // 0x3ED910
 

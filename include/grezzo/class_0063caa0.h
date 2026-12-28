@@ -22,13 +22,14 @@ struct Unk63CAA0 : Unk63C814 {
 
     bool FUN_00600c78(u8 index, const char* name); // 0x600C78
     bool FUN_0060101c(u8 index, const char* name); // 0x60101C
+    UiWidget* FUN_00601010(u8 index);              // 0x601010: what FUN_0060101c found
 
     /* 0x170 */ f32 unk_170;
     /* 0x174 */ f32 unk_174;
     /* 0x178 */ u8 unk_178[4];
     /* 0x17C */ f32 unk_17C;
     /* 0x180 */ f32 unk_180;
-    /* 0x184 */ s32 unk_184;
+    /* 0x184 */ struct UiButtonListener* unk_184; // the screen's listener, or 0; 0x600C98 calls it
     /* 0x188 */ u8 unk_188;
     /* 0x189 */ char unk_189[0x3];
     /* 0x18C */ u8 current; // vfunc_28's index

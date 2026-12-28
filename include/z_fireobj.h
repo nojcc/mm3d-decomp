@@ -1,0 +1,52 @@
+// mm's FireObj, a flame with its collider and light. From zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
+// include/z_fireobj.h. MM3D adds the flame's model at +0x2C, so the collider and the light are later than mm's.
+#ifndef MM3D_Z_FIREOBJ_H
+#define MM3D_Z_FIREOBJ_H
+
+#include "global.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+struct ModelPair;
+
+typedef struct FireObjLight {
+    /* 0x00 */ LightNode* light;
+    /* 0x04 */ LightInfo lightInfo;
+    /* 0x1C */ u8 lightParamsIndex;
+} FireObjLight; // size = 0x20
+
+typedef struct FireObj {
+    /* 0x00 */ Vec3f position;
+    /* 0x0C */ f32 size;
+    /* 0x10 */ f32 sizeInv;
+    /* 0x14 */ f32 xScale;
+    /* 0x18 */ f32 yScale;
+    /* 0x1C */ f32 dynamicSize;
+    /* 0x20 */ f32 dynamicSizeStep;
+    /* 0x24 */ u8 state; // FIRE_STATE_*
+    /* 0x25 */ u8 sizeGrowsCos2;
+    /* 0x26 */ u8 timer;
+    /* 0x27 */ u8 colorsIndex;
+    /* 0x28 */ u8 flags;
+    /* 0x2A */ s16 ignitionDelay;
+    /* 0x2C */ struct ModelPair* unk_2C; // MM3D's: the flame's model and its CMB manager
+    /* 0x30 */ ColliderCylinder collision;
+    /* 0x88 */ FireObjLight light;
+} FireObj;
+
+typedef enum FireState {
+    /* 0 */ FIRE_STATE_GROWING,
+    /* 1 */ FIRE_STATE_SHRINKING,
+    /* 2 */ FIRE_STATE_FULLY_LIT,
+    /* 3 */ FIRE_STATE_NOT_LIT
+} FireState;
+
+void FireObj_Destroy(PlayState* play, FireObj* fire); // 0x2EA030
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif

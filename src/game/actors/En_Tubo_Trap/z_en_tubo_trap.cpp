@@ -4,7 +4,8 @@
  * Function body as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's EffectSsKakera_Spawn,
  * which takes display list 13 of gameplay_dangeon_keep by index where mm passes gameplay_dangeon_keep_DL_018090.
  * EnTuboTrap_Init then makes its model with FUN_001f4fec, index 14.
- */
+ * FUN_00463788 is mm's EnTuboTrap_Destroy by the destroy slot of the actor's profile (0x686BD0); MM3D's also calls
+ * FUN_004d196c on the model (0x4637B0). */
 #include "game/actors/En_Tubo_Trap/z_en_tubo_trap.h"
 
 extern "C" {
@@ -110,5 +111,12 @@ void FUN_004a6730(Actor* thisx, PlayState* play) {
         FUN_001fe898(self->model, &mtx);
         FUN_0020a898(self->model, 0);
     }
+}
+
+void FUN_00463788(Actor* thisx, PlayState* play) {
+    EnTuboTrap* self = (EnTuboTrap*)thisx;
+
+    Collider_DestroyCylinder(play, &self->collider);
+    FUN_004d196c(self, &self->model, NULL);
 }
 }

@@ -224,7 +224,7 @@ class OcarinaMgr {
     /* 0x48 */ u32 unk_48;
     /* 0x4C */ u32 unk_4C;
     /* 0x50 */ char unk_50[0x18];
-    /* 0x68 */ u8 unk_68;
+    /* 0x68 */ u8 unk_68; // mm's D_801D8530
     /* 0x69 */ char unk_69[0x1E];
     /* 0x87 */ u8 unk_87;
 };

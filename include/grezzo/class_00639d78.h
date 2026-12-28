@@ -84,6 +84,8 @@ struct Unk6F8180 {
     /* 0x00 */ void* heap; // the data comes from it
     /* 0x04 */ char unk_04[0x4];
     /* 0x08 */ Unk15CC28 queue;
+    /* 0x3C */ char unk_3C[0x2204C];
+    /* 0x22088 */ OsLightEvent unk_22088; // FUN_00162090 clears it
 };
 
 extern "C" {

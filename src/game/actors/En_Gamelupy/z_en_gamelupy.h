@@ -28,8 +28,9 @@ typedef struct EnGamelupy {
     /* 0x25C */ s16 collectedTimer;
     /* 0x25E */ s16 sparklesAngle;
     /* 0x260 */ s16 sparklesAngleStep;
-    /* 0x262 */ char unk_262[0x6];
-} EnGamelupy; // size = 0x268
+    /* 0x262 */ char unk_262[0x2];
+    /* 0x264 */ void* model; // MM3D's
+} EnGamelupy;                // size = 0x268
 
 extern Color_RGBA8 sEnGamelupyPrimColor; // 0x006763B8, mm's sPrimColor
 extern Color_RGBA8 sEnGamelupyEnvColor;  // 0x006763BC, mm's sEnvColor
@@ -37,6 +38,7 @@ extern Color_RGBA8 sEnGamelupyEnvColor;  // 0x006763BC, mm's sEnvColor
 void EnGamelupy_Idle(EnGamelupy* self, PlayState* play);      // 0x357F10
 void EnGamelupy_Collected(EnGamelupy* self, PlayState* play); // 0x320BA8
 void EnGamelupy_Update(Actor* thisx, PlayState* play2);       // 0x47D7A0
+void FUN_00426384(Actor* thisx, PlayState* play);             // 0x426384, mm's EnGamelupy_Destroy
 
 #ifdef __cplusplus
 }

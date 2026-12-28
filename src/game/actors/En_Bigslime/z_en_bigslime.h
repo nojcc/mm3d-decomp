@@ -27,6 +27,7 @@ typedef struct EnBigslimeIceShardEffect {
 } EnBigslimeIceShardEffect; // size = 0x24
 
 struct EnBigslime;
+struct EnMinislime;
 
 typedef void (*EnBigslimeActionFunc)(struct EnBigslime*, PlayState*);
 
@@ -38,14 +39,22 @@ typedef struct EnBigslime {
     /* 0x0288 */ EnBigslimeActionFunc actionFuncStored;
     /* 0x028C */ char unk_028C[0x889];
     /* 0x0B15 */ u8 dynamicVtxState; // Toggles between two states of dynamic Vtx
-    /* 0x0B16 */ char unk_0B16[0x6];
+    /* 0x0B16 */ u8 isAnimFinished;
+    /* 0x0B17 */ char unk_0B17[0x3];
+    /* 0x0B1A */ s16 gekkoYaw;
     /* 0x0B1C */ s16 csId;
-    /* 0x0B1E */ s16 damageSpinTimer; // mm's is in a union of timers
+    union { // mm's union of timers
+        /* 0x0B1E */ s16 damageSpinTimer;
+        /* 0x0B1E */ s16 jumpTimer;
+    };
     /* 0x0B20 */ char unk_0B20[0x12];
     /* 0x0B32 */ Vec3s gekkoRot;
-    /* 0x0B38 */ char unk_0B38[0xC4];
+    /* 0x0B38 */ char unk_0B38[0xC];
+    /* 0x0B44 */ Vec3f gekkoProjectedPos;
+    /* 0x0B50 */ char unk_0B50[0xAC];
     /* 0x0BFC */ f32 vtxSurfacePerturbation[BIGSLIME_NUM_VTX];
-    /* 0x0E84 */ char unk_0E84[0x4C4];
+    /* 0x0E84 */ char unk_0E84[0x4C0];
+    /* 0x1344 */ struct EnMinislime* minislimeToThrow;
     /* 0x1348 */ EnBigslimeIceShardEffect iceShardEffect[BIGSLIME_NUM_VTX + 150];
     /* 0x3F28 */ char unk_3F28[0x634];
     /* 0x455C */ u8 vtxIndex[BIGSLIME_NUM_VTX]; // MM3D's: which model vertex each of mm's vertices is
@@ -56,7 +65,9 @@ typedef struct EnBigslime {
 } EnBigslime;
 
 extern "C" {
-void FUN_004ae710(EnBigslime* self); // 0x4AE710, mm's EnBigslime_SetupCutscene
+void FUN_0037ca7c(EnBigslime* self);                               // 0x37CA7C, mm's EnBigslime_SetupJumpGekko
+void EnBigslime_ThrowMinislime(EnBigslime* self, PlayState* play); // 0x3BCA4C
+void FUN_004ae710(EnBigslime* self);                               // 0x4AE710, mm's EnBigslime_SetupCutscene
 }
 
 #endif

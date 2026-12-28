@@ -8,7 +8,8 @@
  * EnBaba_FollowSchedule_Talk changes the animation back to BOMB_SHOP_LADY_ANIM_WALKING_HOLDING_BAG
  * (Actor_ChangeAnimationByInfo2) before it closes the message window, which MM3D does with
  * FUN_001d17fc(MessageMgr_Get()->window, 1) where mm sets msgMode to MSGMODE_TEXT_CLOSING and stateTimer to 4.
- */
+ * FUN_0035320c is mm's EnBaba_Destroy, by the destroy slot of the actor's profile (named FUN_: other functions share
+ * its code shape). MM3D's also frees the skeleton (FUN_001fd148, 0x35322C). */
 #include "game/actors/En_Baba/z_en_baba.h"
 
 extern "C" {
@@ -90,5 +91,12 @@ void EnBaba_FollowSchedule_Talk(EnBaba* self, PlayState* play) {
         self->actionFunc = EnBaba_FollowSchedule;
     }
     Math_SmoothStepToS(&self->actor.shape.rot.y, self->actor.yawTowardsPlayer, 5, 0x1000, 0x100);
+}
+
+void FUN_0035320c(Actor* thisx, PlayState* play) {
+    EnBaba* self = (EnBaba*)thisx;
+
+    Collider_DestroyCylinder(play, &self->collider);
+    FUN_001fd148(&self->skelAnime);
 }
 }

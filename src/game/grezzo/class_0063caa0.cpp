@@ -11,6 +11,10 @@ bool Unk63CAA0::FUN_00600c78(u8 index, const char* name) {
     return widget != NULL;
 }
 
+UiWidget* Unk63CAA0::FUN_00601010(u8 index) {
+    return unk_1B0[index];
+}
+
 bool Unk63CAA0::FUN_0060101c(u8 index, const char* name) {
     UiWidget* widget = FUN_006121e8(this, panes[index], name);
 

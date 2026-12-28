@@ -27,6 +27,9 @@
  * ObjSwitch_CrystalSwitchOff and ObjSwitch_CrystalSwitchOn fade the color's red byte by 16 a frame (up to 255 or
  * down to 0) and set it to its end value wherever they start a turn; their disable timer is 15. They do not match yet
  * (NON_MATCHING).
+ * ObjSwitch_DrawCrystalSwitch: MM3D draws the model at 0x318 with a copy of actor.modelMtx (0x333148), after
+ * FUN_0059c0d4 on the actor's material (0x333168, where mm calls func_800B8118); color.r / 255.0f is the alpha of the
+ * model's constant color 4 (0x333198, where mm sets the primitive color), and there is no AnimatedMat call.
  * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6).
  */
 #include "game/actors/Obj_Switch/z_obj_switch.h"
@@ -397,6 +400,17 @@ void ObjSwitch_LargeFloorSwitchPushDown(ObjSwitch* self, PlayState* play) {
         ObjSwitch_PlayFootSwitchSfx(self);
         ObjSwitch_StopCutscene(&self->dyna.actor);
         ObjSwitch_LargeFloorSwitchDownInit(self);
+    }
+}
+
+void ObjSwitch_DrawCrystalSwitch(ObjSwitch* self, PlayState* play) {
+    Mtx34 mtx(self->dyna.actor.modelMtx);
+
+    FUN_0059c0d4(GET_PLAYER(play), (ModelMaterial*)self->dyna.actor.unk_17C, &self->dyna.actor.world.pos, 0.0f);
+    FUN_0020eac4(self->unk_318, 4, 2, 0.0f, 0.0f, 0.0f, self->color.r / 255.0f);
+    if (self->unk_318 != NULL) {
+        FUN_001fe898(self->unk_318, &mtx);
+        FUN_0020a898(self->unk_318, 0);
     }
 }
 }

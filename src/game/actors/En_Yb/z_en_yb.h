@@ -44,6 +44,7 @@ void EnYb_WaitForMidnight(EnYb* self, PlayState* play); // 0x284E0C
 void EnYb_Update(EnYb* self, PlayState* play);              // 0x36B1E4
 void EnYb_TeachingDance(EnYb* self, PlayState* play);       // 0x33FE90
 void EnYb_TeachingDanceFinish(EnYb* self, PlayState* play); // 0x2852EC
+void FUN_002e9648(Actor* thisx, PlayState* play);           // 0x2E9648, mm's EnYb_Destroy
 
 #ifdef __cplusplus
 }

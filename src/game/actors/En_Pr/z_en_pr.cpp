@@ -2,10 +2,19 @@
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Pr/z_en_pr.c.
  * Function body as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and func_80A324E0's floor test,
- * which MM3D writes floorHeight + 20.0f > world.pos.y. */
+ * which MM3D writes floorHeight + 20.0f > world.pos.y.
+ * FUN_002e66ec is mm's EnPr_Destroy, the destroy slot of the profile at 0x681730; MM3D also frees the skeleton
+ * (FUN_001fd148, 0x2E6710). */
 #include "game/actors/En_Pr/z_en_pr.h"
 
 extern "C" {
+
+void FUN_002e66ec(Actor* thisx, PlayState* play) {
+    EnPr* self = (EnPr*)thisx;
+
+    Collider_DestroyCylinder(play, &self->collider);
+    FUN_001fd148(&self->skelAnime);
+}
 
 s32 func_80A324E0(EnPr* self, PlayState* play) {
     CollisionPoly* sp54;

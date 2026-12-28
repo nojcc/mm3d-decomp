@@ -20,7 +20,7 @@ extern "C" {
 
 bool FUN_0023db30(Unk23DB30* self, PlayState* play) {
     if (self->anim->fn(&self->anim, play)) {
-        FUN_001f15a0(play, (Player*)self, (void*)FUN_00240a58);
+        FUN_001f15a0(play, (Player*)self, FUN_00240a58);
         FUN_00228f54(&self->anim, play, 0x2BA);
         self->unk_11DF2 = 0;
     }

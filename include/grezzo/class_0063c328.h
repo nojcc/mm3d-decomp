@@ -33,6 +33,7 @@ struct Unk63C328 : Unk63C814 {
 };
 
 extern "C" {
+s32 FUN_00143764(Unk63C328* self); // 0x143764: whether its player is playing inAnim
 bool FUN_005f52bc(Unk63C328* self);
 void FUN_005f532c(Unk63C328* self, bool visible);
 void FUN_005f55dc(Unk63C328* self, bool visible);

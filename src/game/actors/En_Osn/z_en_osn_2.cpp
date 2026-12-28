@@ -21,12 +21,6 @@ extern "C" {
 
 #ifdef NON_MATCHING
 
-// Keeps unk_4F2 in unk_4F3 and sets it.
-static inline void ModelMaterial_SetUnk4F2(ModelMaterial* material, bool value) {
-    material->unk_4F3 = material->unk_4F2;
-    material->unk_4F2 = value;
-}
-
 // 8 words off. The game stores the 0 it already holds for the draw's last argument (0x3A20A0); armcc sets it again.
 void EnOsn_Draw(Actor* thisx, PlayState* play) {
     EnOsn* self = (EnOsn*)thisx;

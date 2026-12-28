@@ -3,7 +3,9 @@
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_Eff_Dust/z_eff_dust.c.
  * Function bodies as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's
  * 30 fps: each frame func_80918D64 adds 0.05f * 2 / 3 to a particle's distanceTraveled (mm's 0.05f) and
- * func_80918FE4 adds 0.03f * 2 / 3 (mm's 0.03f), and both then clamp it to 1.0f, which mm does not. */
+ * func_80918FE4 adds 0.03f * 2 / 3 (mm's 0.03f), and both then clamp it to 1.0f, which mm does not.
+ * FUN_003f2d90 and FUN_003f2d88 are mm's EffDust_Update and EffDust_Draw by the update and draw slots of the actor's
+ * profile (0x66BBFC). */
 #include "game/actors/Eff_Dust/z_eff_dust.h"
 
 extern "C" {
@@ -72,5 +74,17 @@ void func_80918FE4(EffDust* self, PlayState* play) {
             self->index++;
         }
     }
+}
+
+void FUN_003f2d90(Actor* thisx, PlayState* play) {
+    EffDust* self = (EffDust*)thisx;
+
+    self->actionFunc(self, play);
+}
+
+void FUN_003f2d88(Actor* thisx, PlayState* play) {
+    EffDust* self = (EffDust*)thisx;
+
+    self->drawFunc(thisx, play);
 }
 }

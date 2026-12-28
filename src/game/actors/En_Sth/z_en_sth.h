@@ -48,8 +48,9 @@ extern u16 sSthFirstOceansideSpiderHouseGreet2TextIds[]; // 0x00683CCA
 extern u16 sSthFirstOceansideSpiderHouseGreet1TextIds[]; // 0x00683CD0
 extern u8 sEnSthAnimations[];                            // 0x00625178, mm's sAnimations: animation indices
 
+void FUN_0032a084(Actor* thisx, PlayState* play);                                  // 0x32A084, mm's EnSth_Destroy
 void EnSth_HandlePanicConversation(EnSth* self, PlayState* play);                  // 0x3BEE88
-void EnSth_DefaultIdle(EnSth* self, PlayState* play);                              // 0x58909C
+void FUN_0058909c(EnSth* self, PlayState* play);                                   // 0x58909C, mm's EnSth_DefaultIdle
 void EnSth_SwampSpiderHouseIdle(EnSth* self, PlayState* play);                     // 0x30F744
 void EnSth_MoonLookingIdle(EnSth* self, PlayState* play);                          // 0x57C4F8
 void EnSth_OceansideSpiderHouseIdle(EnSth* self, PlayState* play);                 // 0x2ABF18

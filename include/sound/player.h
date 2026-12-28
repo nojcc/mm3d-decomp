@@ -247,8 +247,7 @@ struct Unk193F34 {
     /* 0x0D0 */ f32 unk_D0;
     /* 0x0D4 */ f32 unk_D4;
     /* 0x0D8 */ f32 unk_D8;
-    /* 0x0DC */ f32 unk_DC;
-    /* 0x0E0 */ f32 unk_E0;
+    /* 0x0DC */ f32 unk_DC[2]; // FUN_001313d0 sets one by its index
     /* 0x0E4 */ f32 unk_E4;
     /* 0x0E8 */ Unk193F34Block block; // cleared when the player is set up
     /* 0x0F0 */ void (*unk_F0)(void); // called once when it stops

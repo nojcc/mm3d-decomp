@@ -1,7 +1,9 @@
 /* armcc 5.04 b82. NON_MATCHING: see the function. */
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Sth2/z_en_sth2.c.
- * EnSth2_Init. `this` is `self`. */
+ * EnSth2_Init. `this` is `self`.
+ * FUN_003d5704 is mm's EnSth2_UpdateActionFunc: the profile's update (0x3D570C) stores it to actor.update
+ * (0x3D58AC), as mm's EnSth2_Update does (named FUN_: other functions share its code shape). */
 #include "game/actors/En_Sth2/z_en_sth2.h"
 
 extern "C" {
@@ -25,4 +27,10 @@ void EnSth2_Init(Actor* thisx, PlayState* play) {
     }
 }
 #endif
+
+void FUN_003d5704(Actor* thisx, PlayState* play) {
+    EnSth2* self = (EnSth2*)thisx;
+
+    self->actionFunc(self, play);
+}
 }

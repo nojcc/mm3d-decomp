@@ -6,10 +6,19 @@
  * calls (FUN_0046bf8c) in EnSb_SetupOpen and EnSb_SetupBounce pass morphFrames -0.0f (mm's 0.0f). EnSb_SetupOpen and
  * EnSb_SetupBounce are static (MM3D inlines them). EnSb_SetupWaitClosed and EnSb_SetupLunge pass morphFrames -0.0f too
  * (mm's 0.0f and 0), and EnSb_SetupLunge is out of line but inlined in EnSb_TurnAround, as here; EnSb_SpawnBubbles is
- * static (MM3D inlines it). EnSb_Open, EnSb_WaitOpen and EnSb_Bounce are in z_en_sb_2.cpp. */
+ * static (MM3D inlines it). EnSb_Open, EnSb_WaitOpen and EnSb_Bounce are in z_en_sb_2.cpp.
+ * FUN_002e7d5c is mm's EnSb_Destroy, the destroy slot of the profile at 0x682AC0; MM3D also frees the skeleton
+ * (FUN_001fd148, 0x2E7D78). */
 #include "game/actors/En_Sb/z_en_sb.h"
 
 extern "C" {
+
+void FUN_002e7d5c(Actor* thisx, PlayState* play) {
+    EnSb* self = (EnSb*)thisx;
+
+    Collider_DestroyCylinder(play, &self->collider);
+    FUN_001fd148(&self->skelAnime);
+}
 
 static void EnSb_SetupOpen(EnSb* self) {
     FUN_0046bf8c(&self->skelAnime, SB_ANIM_OPEN, 1.0f, 0, FUN_00240c08(&self->skelAnime, SB_ANIM_OPEN), ANIMMODE_ONCE,

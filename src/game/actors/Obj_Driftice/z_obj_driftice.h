@@ -20,15 +20,18 @@ typedef struct ObjDriftice {
     /* 0x220 */ char unk_220[0xD4]; // mm's unk_170; func_80A66E30's first argument
     /* 0x2F4 */ s16 unk_244;        // mm's name
     /* 0x2F6 */ char unk_2F6[0x2];
-    /* 0x2F8 */ s32 unk_248; // mm's name
-    /* 0x2FC */ s32 unk_2FC; // mm's unk_24C
+    /* 0x2F8 */ s32 unk_248;   // mm's name
+    /* 0x2FC */ s32 unk_2FC;   // mm's unk_24C
+    /* 0x300 */ void* unk_300; // MM3D's: a model slot
 } ObjDriftice;
 
 #define OBJDRIFTICE_GET_ROT(thisx) ((thisx)->home.rot.x & 3)
 
 void func_80A671CC(ObjDriftice* self);                  // 0x313D94
+void func_80A671E0(ObjDriftice* self, PlayState* play); // 0x58F158
 void func_80A66E30(char* arg0, ObjDriftice* self);      // 0x3E0FA0
 void ObjDriftice_Update(Actor* thisx, PlayState* play); // 0x4A8510
+void FUN_00464e40(Actor* thisx, PlayState* play);       // 0x464E40, mm's ObjDriftice_Destroy
 
 #ifdef __cplusplus
 }

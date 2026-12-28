@@ -38,6 +38,7 @@ typedef struct EnGb2 {
     /* 0x718 */ s16 csIdIndex;
 } EnGb2;
 
+void FUN_003211d4(Actor* thisx, PlayState* play); // 0x3211D4, mm's EnGb2_Destroy
 void EnGb2_Draw(Actor* thisx, PlayState* play);   // 0x39922C
 void func_80B0FFA8(EnGb2* self, PlayState* play); // 0x546B18
 void func_80B10DAC(EnGb2* self, PlayState* play); // 0x546A4C

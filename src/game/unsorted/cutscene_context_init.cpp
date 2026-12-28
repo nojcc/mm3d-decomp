@@ -14,6 +14,6 @@ void FUN_00138954(PlayState* play, CutsceneContext* csCtx) {
     memset(sCueTypeList, 0, sizeof(sCueTypeList));
     D_006688A0.unk_02 = 0;
     csCtx->unk_265[0] = 0;
-    D_0078A8A4.unk_1AC = 0;
+    sCutsceneCameraInfo.camera = NULL;
 }
 }

@@ -26,6 +26,7 @@ typedef enum EnOwlMessageChoice {
 
 void func_8095AE00(EnOwl* self, PlayState* play); // 0x289178
 void func_8095ABF0(EnOwl* self, PlayState* play); // 0x54509C
+void func_8095B1E4(EnOwl* self, PlayState* play); // 0x2D32C0
 
 #ifdef __cplusplus
 }

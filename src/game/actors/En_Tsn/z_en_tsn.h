@@ -32,6 +32,8 @@ void EnTsn_Seahorse_Idle(EnTsn* self, PlayState* play);  // 0x5843EC
 void EnTsn_Seahorse_Talk(EnTsn* self, PlayState* play);  // 0x311BCC
 void EnTsn_Fisherman_Talk(EnTsn* self, PlayState* play); // 0x584D40
 void EnTsn_Fisherman_Idle(EnTsn* self, PlayState* play); // 0x5890A4
+void FUN_002ace88(EnTsn* self, PlayState* play);         // 0x2ACE88, mm's EnTsn_Object_WaitForTextboxClose
+void EnTsn_Object_Idle(EnTsn* self, PlayState* play);    // 0x543908
 
 #ifdef __cplusplus
 }

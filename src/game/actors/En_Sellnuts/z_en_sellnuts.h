@@ -79,6 +79,7 @@ void func_80ADC580(EnSellnuts* self, PlayState* play); // 0x32FC34
 void func_80ADB0D8(EnSellnuts* self, PlayState* play); // 0x4692A4
 void func_80ADBFA0(EnSellnuts* self, PlayState* play); // 0x32FBCC
 void func_80ADBCE4(EnSellnuts* self, PlayState* play); // 0x40CBE8
+void FUN_00431f90(Actor* thisx, PlayState* play);      // 0x431F90, mm's EnSellnuts_Destroy
 
 #ifdef __cplusplus
 }

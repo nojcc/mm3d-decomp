@@ -8,7 +8,10 @@
  * - EnRuppecrow_HandleSong: yOffset steps by 0xAAB (mm's 0x1000) and the cry plays every 65 frames (mm's 43).
  * - EnRuppecrow_FlyToDespawn: yOffset steps by 0x555 (mm's 0x800) and the cry plays every 65 frames (mm's 43).
  * - EnRuppecrow_FallToDespawn: colorFilterTimer is set to 60 (mm's 40) and shape.rot.z steps by 0xFAB (mm's
- *   0x1780). */
+ *   0x1780).
+ * FUN_0045e008 and FUN_004a48b4 are mm's EnRuppecrow_Destroy and EnRuppecrow_Draw by the destroy and draw slots of
+ * the actor's profile (0x6828F4). The destroy also frees the skeleton (FUN_001fd148). The draw has no
+ * Gfx_SetupDL25_Opa and calls SkelAnime_DrawOpa where mm calls SkelAnime_DrawFlexOpa. */
 #include "game/actors/En_Ruppecrow/z_en_ruppecrow.h"
 
 extern "C" {
@@ -149,5 +152,18 @@ void EnRuppecrow_FallToDespawn(EnRuppecrow* self, PlayState* play) {
     }
 
     Actor_MoveWithGravity(&self->actor);
+}
+
+void FUN_0045e008(Actor* thisx, PlayState* play) {
+    EnRuppecrow* self = (EnRuppecrow*)thisx;
+
+    Collider_DestroyJntSph(play, &self->collider);
+    FUN_001fd148(&self->skelAnime);
+}
+
+void FUN_004a48b4(Actor* thisx, PlayState* play) {
+    EnRuppecrow* self = (EnRuppecrow*)thisx;
+
+    SkelAnime_DrawOpa(&self->skelAnime, &self->actor.modelMtx, NULL, NULL, &self->actor, 0);
 }
 }

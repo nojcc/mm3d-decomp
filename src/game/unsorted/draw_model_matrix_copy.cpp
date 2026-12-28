@@ -1,7 +1,10 @@
 /* armcc 5.04 b82 matched TU. */
-/* Draws of actors with no file here yet: each draws its model with a copy of the actor's matrix. "Actor N's" is the
- * draw slot of the profile with that id. Written from the game's code. */
+/* Draws of several actors: each draws its model with a copy of the actor's matrix. "Actor N's" is the draw slot of the
+ * profile with that id. Written from the game's code. */
 #include "global.h"
+#include "game/actors/Bg_Lbfshot/z_bg_lbfshot.h"
+#include "game/actors/En_Sekihi/z_en_sekihi.h"
+#include "game/actors/En_Warp_Uzu/z_en_warp_uzu.h"
 
 extern "C" {
 
@@ -88,33 +91,21 @@ void FUN_0040b79c(Actor* thisx, PlayState* play) {
     }
 }
 
-// 0x431B94: set by 0x25F048.
-struct Unk431B94 {
-    /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x1C];
-    /* 0x214 */ void* model;
-};
-
+// 0x431B94: En_Sekihi's, set by 0x25F048.
 void FUN_00431b94(Actor* thisx, PlayState* play) {
-    Unk431B94* self = (Unk431B94*)thisx;
-    Mtx34 mtx(self->actor.modelMtx);
+    EnSekihi* self = (EnSekihi*)thisx;
+    Mtx34 mtx(self->dyna.actor.modelMtx);
 
-    if (self->model != NULL) {
-        FUN_001fe898(self->model, &mtx);
-        FUN_0020a898(self->model, 0);
+    if (self->models[0] != NULL) {
+        FUN_001fe898(self->models[0], &mtx);
+        FUN_0020a898(self->models[0], 0);
     }
 }
 
 // 0x44DD2C: actor 0x226's.
-struct Unk44DD2C {
-    /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x18];
-    /* 0x210 */ void* model;
-};
-
 void FUN_0044dd2c(Actor* thisx, PlayState* play) {
-    Unk44DD2C* self = (Unk44DD2C*)thisx;
-    Mtx34 mtx(self->actor.modelMtx);
+    BgLbfshot* self = (BgLbfshot*)thisx;
+    Mtx34 mtx(self->dyna.actor.modelMtx);
 
     if (self->model != NULL) {
         FUN_001fe898(self->model, &mtx);
@@ -123,14 +114,8 @@ void FUN_0044dd2c(Actor* thisx, PlayState* play) {
 }
 
 // 0x483494: actor 0x110's.
-struct Unk483494 {
-    /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x5C];
-    /* 0x254 */ void* model;
-};
-
 void FUN_00483494(Actor* thisx, PlayState* play) {
-    Unk483494* self = (Unk483494*)thisx;
+    EnWarpUzu* self = (EnWarpUzu*)thisx;
     Mtx34 mtx(self->actor.modelMtx);
 
     if (self->model != NULL) {

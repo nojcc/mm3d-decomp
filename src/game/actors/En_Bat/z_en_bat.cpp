@@ -9,10 +9,18 @@
  * frames (mm's 40) and drawDmgEffAlpha 3.0f (mm's 2.0f). EnBat_StepAnimation, EnBat_SetupDiveAttack and
  * EnBat_SetupFlyIdle are static (MM3D inlines them). EnBat_Die counts the timer down and updates the skeleton where
  * mm sets colorFilterTimer to 40 and spins the bat while it falls (unless frozen), and passes func_800B3030 MM3D's
- * last argument 11. */
+ * last argument 11. FUN_0031c1d0 is mm's EnBat_Destroy, the destroy slot of the profile at 0x670C68; MM3D also frees
+ * the skeleton (FUN_001fd148, 0x31C1F0). */
 #include "game/actors/En_Bat/z_en_bat.h"
 
 extern "C" {
+
+void FUN_0031c1d0(Actor* thisx, PlayState* play) {
+    EnBat* self = (EnBat*)thisx;
+
+    Collider_DestroySphere(play, &self->collider);
+    FUN_001fd148(&self->skelAnime);
+}
 
 static void EnBat_StepAnimation(EnBat* self) {
     self->skelAnime.unk_3C.playSpeed = 1.0f;

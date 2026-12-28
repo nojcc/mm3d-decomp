@@ -41,7 +41,6 @@ void func_80AF71FC(BgDanpeiMovebg* self, PlayState* play);      // 0x338B84
 void func_80AF72F8(BgDanpeiMovebg* self, PlayState* play);      // 0x338DD8
 void func_80AF7354(BgDanpeiMovebg* self, PlayState* play);      // 0x338CA8
 void func_80AF746C(BgDanpeiMovebg* self, PlayState* play);      // 0x338E60
-s32 FUN_00289f84(PlayState* play, ActorPathing* actorPath);     // 0x289F84, where mm passes MoveWithoutGravityReverse
 s32 func_80AF6DE0(PlayState* play, ActorPathing* actorPathing); // 0x4C60D4
 
 #ifdef __cplusplus

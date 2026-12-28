@@ -15,7 +15,8 @@ typedef void (*EnMutoActionFunc)(struct EnMuto*, PlayState*);
 
 typedef struct EnMuto {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x914];
+    /* 0x1F8 */ SkelAnime skelAnime;
+    /* 0x284 */ char unk_284[0x888];
     /* 0xB0C */ EnMutoActionFunc actionFunc;
     /* 0xB10 */ char unk_B10[0x20];
     /* 0xB30 */ s16 isInDialogue;
@@ -25,10 +26,13 @@ typedef struct EnMuto {
     /* 0xB3C */ s32 shouldSetHeadRotation;
     /* 0xB40 */ Actor* targetActor; // mm's 0x288; EnDt_FinishMeetingCutscene sets it
     /* 0xB44 */ s32 cutsceneState;
+    /* 0xB48 */ s32 animIndex;
+    /* 0xB4C */ ColliderCylinder collider;
 } EnMuto;
 
 extern u16 sTextIds[]; // 0x0067EFD0
 
+void FUN_00363098(Actor* thisx, PlayState* play);      // 0x363098, mm's EnMuto_Destroy
 void EnMuto_ChangeAnim(EnMuto* self, s32 animIndex);   // 0x2F64E8
 void FUN_0030b724(EnMuto* self);                       // 0x30B724, mm's EnMuto_SetupIdle
 void EnMuto_InDialogue(EnMuto* self, PlayState* play); // 0x567E54

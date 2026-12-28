@@ -61,7 +61,7 @@ void BgNumaHana_RaiseFlower(BgNumaHana* self, PlayState* play) {
 #endif
 
 void BgNumaHana_ClosedIdle(BgNumaHana* self, PlayState* play) {
-    if (self->fireState != FIRE_STATE_NOT_LIT) {
+    if (self->fire.state != FIRE_STATE_NOT_LIT) {
         Actor_PlaySfx(&self->dyna.actor, NA_SE_EV_FLAME_IGNITION);
         if (CutsceneManager_IsNext(self->dyna.actor.csId, 0)) {
             CutsceneManager_StartWithPlayerCs(self->dyna.actor.csId, &self->dyna.actor);

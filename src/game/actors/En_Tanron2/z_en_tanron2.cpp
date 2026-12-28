@@ -3,7 +3,9 @@
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Tanron2/z_en_tanron2.c.
  * Function bodies as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's: mm's
  * file static D_80BB8450 (the parent Boss04) is the field boss; func_80BB6B80 is static (MM3D inlines it into
- * func_80BB7408) and zeroes speed and velocity in one chained assignment (mm's four statements). */
+ * func_80BB7408) and zeroes speed and velocity in one chained assignment (mm's four statements).
+ * EnTanron2_Destroy (0x4032C8, the destroy slot of the actor's profile) is empty in mm; MM3D's frees the 82 pairs of
+ * models at +0x340 and +0x1F8 and the one at +0x4AC. */
 #include "game/actors/En_Tanron2/z_en_tanron2.h"
 
 extern "C" {
@@ -17,6 +19,26 @@ static void func_80BB6B80(EnTanron2* self) {
     self->collider1.dim.radius = 30;
     self->collider1.dim.height = 50;
     self->collider1.dim.yShift = -25;
+}
+
+void EnTanron2_Destroy(Actor* thisx, PlayState* play) {
+    EnTanron2* self = (EnTanron2*)thisx;
+    s32 i;
+
+    for (i = 0; i < 82; i++) {
+        if (self->unk_340[i] != NULL) {
+            FUN_001ee4b4(FUN_001f19e8(), self->unk_340[i]);
+            self->unk_340[i] = NULL;
+        }
+        if (self->unk_1F8[i] != NULL) {
+            FUN_001ee4b4(FUN_001f19e8(), self->unk_1F8[i]);
+            self->unk_1F8[i] = NULL;
+        }
+    }
+    if (self->unk_4AC != NULL) {
+        FUN_0020b8b8(FUN_001f1398(), self->unk_4AC);
+        self->unk_4AC = NULL;
+    }
 }
 
 void func_80BB69FC(EnTanron2* self, PlayState* play) {

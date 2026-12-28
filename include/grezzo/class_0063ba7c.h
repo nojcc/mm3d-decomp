@@ -59,7 +59,7 @@ struct Unk63BA7C {
     Unk63BA7C();                      // 0x140650
     virtual void vfunc_00(void* cmb); // [0] 0x5E1B04
 
-    /* 0x04 */ u32 unk_04;
+    /* 0x04 */ void* unk_04; // the CMB file slot 0 (0x5E1B04) is given
     /* 0x08 */ u32 unk_08;
     /* 0x0C */ u32 unk_0C;
     /* 0x10 */ u32 unk_10;

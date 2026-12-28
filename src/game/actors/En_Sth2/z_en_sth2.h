@@ -23,6 +23,7 @@ typedef struct EnSth2 {
 } EnSth2;
 
 void EnSth2_Init(Actor* thisx, PlayState* play);            // 0x3684F4
+void FUN_003d5704(Actor* thisx, PlayState* play);           // 0x3D5704, mm's EnSth2_UpdateActionFunc
 void EnSth2_UpdateSkelAnime(EnSth2* self, PlayState* play); // 0x58A640
 
 #ifdef __cplusplus

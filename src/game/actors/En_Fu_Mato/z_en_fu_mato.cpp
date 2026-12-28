@@ -17,4 +17,8 @@ void func_80ACE4C8(EnFuMato* self, PlayState* play) {
         func_80ACE508(self);
     }
 }
+
+void func_80ACE4B4(EnFuMato* self) {
+    self->actionFunc = func_80ACE4C8;
+}
 }

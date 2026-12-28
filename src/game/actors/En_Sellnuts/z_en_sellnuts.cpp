@@ -6,7 +6,9 @@
  * and rounded for 30 frames a second, waits for unk_368 to reach 28 (mm's 20), checks the path point with
  * FUN_00388524 (mm's EnSellnuts_HasReachedPoint), and passes CutsceneManager_IsNext and CutsceneManager_Queue a
  * second argument (0 and 1). func_80ADCFE8 is static because MM3D inlines it. func_80ADC6D0 closes the
- * window with FUN_001d17fc(MessageMgr_Get()->window, 1) where mm sets msgMode to closing and stateTimer to 4. */
+ * window with FUN_001d17fc(MessageMgr_Get()->window, 1) where mm sets msgMode to closing and stateTimer to 4.
+ * FUN_00431f90 is mm's EnSellnuts_Destroy by the destroy slot of the actor's profile (0x682F20); MM3D's also frees
+ * the skeleton. */
 #include "game/actors/En_Sellnuts/z_en_sellnuts.h"
 
 extern "C" {
@@ -104,4 +106,11 @@ void func_80ADC6D0(EnSellnuts* self, PlayState* play) {
     }
 }
 #endif
+
+void FUN_00431f90(Actor* thisx, PlayState* play) {
+    EnSellnuts* self = (EnSellnuts*)thisx;
+
+    Collider_DestroyCylinder(play, &self->collider);
+    FUN_001fd148(&self->skelAnime);
+}
 }

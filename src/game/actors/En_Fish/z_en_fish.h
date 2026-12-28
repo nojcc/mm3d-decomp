@@ -59,7 +59,7 @@ void func_8091E9A4(EnFish* self);                  // 0x386A6C
 void func_8091EAF0(Actor* thisx, PlayState* play); // 0x3866F8
 void func_8091ED70(Actor* thisx, PlayState* play); // 0x5917D4
 void func_8091EFE8(Actor* thisx, PlayState* play); // 0x25FF80
-void EnFish_Draw(Actor* thisx, PlayState* play);   // 0x431518
+void FUN_00431518(Actor* thisx, PlayState* play);  // 0x431518, mm's EnFish_Draw
 void func_8091E070(EnFish* self);                  // 0x543B08
 void func_8091E5EC(EnFish* self);                  // 0x590E44
 void func_8091DD48(EnFish* self);                  // 0x2D81AC

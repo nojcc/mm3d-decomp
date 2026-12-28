@@ -7,6 +7,10 @@ void Audio_PlaySfx(u32 sfxId) {
     SfxPlayMgr::Get().PlaySfx(sfxId);
 }
 
+void SfxPlayMgr::FUN_001bafb8(s32 frames) {
+    unk_648.Stop(frames);
+}
+
 void FUN_001e11e8(u32 sfxId) {
     SfxStopMgr::Get().StopById(sfxId);
 }

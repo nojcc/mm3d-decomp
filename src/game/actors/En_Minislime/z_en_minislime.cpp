@@ -9,7 +9,9 @@
  *   and clears BGCHECKFLAG_GROUND after setting velocity.y, where mm clears it before;
  * - EnMinislime_SetupDefeatMelt's meltTimer is Rand_ZeroFloat(38.0f), where mm has 25.0f;
  * - EnMinislime_DefeatIdle's angle steps by pi / 15 (mm's pi / 10) and its timer restarts at 30 (mm's 20).
- * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6). */
+ * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6).
+ * FUN_0045bf04 is mm's EnMinislime_Destroy, by the destroy slot of the actor's profile (named FUN_: other functions
+ * share its code shape). */
 #include "game/actors/En_Minislime/z_en_minislime.h"
 
 extern "C" {
@@ -423,4 +425,10 @@ void EnMinislime_Knockback(EnMinislime* self, PlayState* play) {
     }
 }
 #endif
+
+void FUN_0045bf04(Actor* thisx, PlayState* play) {
+    EnMinislime* self = (EnMinislime*)thisx;
+
+    Collider_DestroyCylinder(play, &self->collider);
+}
 }

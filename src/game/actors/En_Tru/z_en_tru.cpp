@@ -405,6 +405,6 @@ void EnTru_Destroy(Actor* thisx, PlayState* play) {
         FUN_001ee4b4(FUN_001f19e8(), self->unk_1584);
     }
     FUN_001fd148(&self->skelAnime);
-    FUN_001fdb54(&self->faceAnims);
+    self->faceAnims.Destroy();
 }
 }

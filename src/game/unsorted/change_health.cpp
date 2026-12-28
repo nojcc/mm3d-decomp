@@ -5,7 +5,7 @@
 
 extern "C" {
 
-s32 FUN_0021e314(PlayState* play, s32 healthChange) {
+s32 FUN_0021e314(PlayState* play, s16 healthChange) {
     if (healthChange > 0) {
         Audio_PlaySfx(0x1000777);
     } else if (gCommonData.save.doubleDefense != 0 && healthChange < 0) {

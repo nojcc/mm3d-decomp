@@ -252,10 +252,10 @@ typedef struct MessageMgr {
     /* 0x034 */ char unk_034[0x84];
     /* 0x0B8 */ uint32_t unk_0B8[16];  // a ring, read by FUN_006130ec
     /* 0x0F8 */ char unk_0F8[4][0x40]; // a ring of buffers, handed out by FUN_00612f94
-    /* 0x1F8 */ char unk_1F8[0x4];
-    /* 0x1FC */ int32_t unk_1FC; // unk_0B8's next
-    /* 0x200 */ char unk_200[0x4];
-    /* 0x204 */ int32_t unk_204; // unk_0F8's next
+    /* 0x1F8 */ int32_t unk_1F8;       // FUN_001d86a4 sets it and unk_1FC
+    /* 0x1FC */ int32_t unk_1FC;       // unk_0B8's next
+    /* 0x200 */ int32_t unk_200;       // FUN_001d8698 sets it and unk_204
+    /* 0x204 */ int32_t unk_204;       // unk_0F8's next
     /* 0x208 */ uint32_t unk_208;
 } MessageMgr;
 
@@ -265,6 +265,8 @@ extern "C" {
 
 MessageMgr* MessageMgr_Get(void);    // 0x1C4FC8
 void FUN_00116528(MessageMgr* self); // 0x116528: not read yet; FUN_00116258 calls it when a game state ends
+void FUN_001d8698(MessageMgr* self, int32_t value); // 0x1D8698: sets unk_200 and unk_204
+void FUN_001d86a4(MessageMgr* self, int32_t value); // 0x1D86A4: sets unk_1F8 and unk_1FC
 // Sets the window's mode (mm's msgCtx.msgMode); MSGMODE_TEXT_CLOSING (0x43) closes it instead. 5 callers.
 void FUN_001ccdc4(MessageWindow* window, struct MessageContext* msgCtx, s32 msgMode); // 0x1CCDC4
 #define MSGMODE_TEXT_CLOSING 0x43

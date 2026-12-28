@@ -2,7 +2,8 @@
 /* FUN_004688cc (0x4688CC): stores the address of the next entry, the word at +0 plus the word at +8, through its
  * second argument and returns 1, or returns 0 when the words at +4 and +8 are equal. FUN_004e6584 (0x4E6584): adds
  * its argument to the word at +8 and returns 1 when the words at +4 and +8 leave room for it, else returns 0.
- * Written from the game's code. */
+ * FUN_0043a8e4 (0x43A8E4): returns the word at +8, the position in the block, as a signed 64-bit value; it is slot 5
+ * of the function table at 0x61FC0C. Written from the game's code. */
 #include "global.h"
 
 typedef struct Unk4688CC {
@@ -33,5 +34,9 @@ bool FUN_004e6584(Unk4E6584* self, u32 size) {
     }
     self->unk_8 += size;
     return true;
+}
+
+s64 FUN_0043a8e4(Unk4688CC* self) {
+    return self->unk_8;
 }
 }

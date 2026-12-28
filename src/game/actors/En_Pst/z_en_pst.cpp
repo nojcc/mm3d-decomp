@@ -7,7 +7,9 @@
  * EnPst_Talk inlines EnPst_HandleLetterDay1 and EnPst_HandleLetterDay2 (static). MM3D's there: when the script run
  * is D_00681AA4 it calls FUN_0059c4f0 with the player and the actor's id, and it clears bit 0x40 of stateFlags after
  * setting actionFunc. EnPst_ChooseBehaviour reads the item with FUN_0046870c(play, 0) and no message-state
- * switch (mm tests TEXT_STATE_CHOICE, TEXT_STATE_EVENT and TEXT_STATE_PAUSE_MENU). */
+ * switch (mm tests TEXT_STATE_CHOICE, TEXT_STATE_EVENT and TEXT_STATE_PAUSE_MENU).
+ * FUN_003280e8 is mm's EnPst_Destroy, by the destroy slot of the actor's profile (named FUN_: other functions share
+ * its code shape). MM3D's also frees the skeleton (FUN_001fd148, 0x328108). */
 #include "game/actors/En_Pst/z_en_pst.h"
 
 extern "C" {
@@ -164,5 +166,12 @@ s32 EnPst_ChooseBehaviour(Actor* thisx, PlayState* play) {
             break;
     }
     return scriptBranch;
+}
+
+void FUN_003280e8(Actor* thisx, PlayState* play) {
+    EnPst* self = (EnPst*)thisx;
+
+    Collider_DestroyCylinder(play, &self->collider);
+    FUN_001fd148(&self->skelAnime);
 }
 }

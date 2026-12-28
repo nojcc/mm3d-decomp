@@ -75,6 +75,7 @@ void EnBigpo_SpinningDown(EnBigpo* self, PlayState* play);         // 0x334D88
 void EnBigpo_WarpingOut(EnBigpo* self, PlayState* play);           // 0x2FA160
 void EnBigpo_BurnAwayDeath(EnBigpo* self, PlayState* play);        // 0x54ECA0
 void EnBigpo_ScoopSoulIdle(EnBigpo* self, PlayState* play);        // 0x56442C
+void EnBigpo_ScoopSoulAppearing(EnBigpo* self, PlayState* play);   // 0x37FF38
 void EnBigpo_ScoopSoulFadingAway(EnBigpo* self, PlayState* play);  // 0x38003C
 void EnBigpo_CheckHealth(EnBigpo* self, PlayState* play);          // 0x2786B8
 void EnBigpo_RevealedFireIdle(EnBigpo* self, PlayState* play);     // 0x4EEC94

@@ -2,7 +2,9 @@
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Invadepoh/z_en_invadepoh.c.
  * EnInvadepoh_ModelInfo_Update, with EnInvadepoh_ModelInfo_UpdateFaceAnim inlined. FUN_00388814 is mm's
- * Math_Vec3f_ToVec3s here. */
+ * Math_Vec3f_ToVec3s here.
+ * FUN_0033440c is mm's EnInvadepoh_Romani_Destroy: entries 4, 5, 7, 8 and 9 of the destroy table at 0x67A170 (called
+ * by 0x45A318), its places in mm's sDestroyFuncs. MM3D also destroys the FaceAnimations at +0xCB0 (FUN_001fdb54). */
 #include "game/actors/En_Invadepoh/z_en_invadepoh.h"
 
 extern "C" {
@@ -49,5 +51,10 @@ void EnInvadepoh_ModelInfo_Update(EnInvadepohModelInfo* modelInfo) {
 
     EnInvadepoh_ModelInfo_UpdateFaceAnim(&modelInfo->eyeAnim);
     EnInvadepoh_ModelInfo_UpdateFaceAnim(&modelInfo->mouthAnim);
+}
+
+void FUN_0033440c(EnInvadepoh* self, PlayState* play) {
+    Collider_DestroyCylinder(play, &self->collider);
+    FUN_001fdb54(&self->faceAnims);
 }
 }

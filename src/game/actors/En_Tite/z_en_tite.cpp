@@ -8,7 +8,9 @@
  * BGCHECKFLAG_GROUND, where mm clears it first. func_80894910 declares sp34 in the block that uses it.
  * func_80894414, func_8089452C and func_80894B2C are static: MM3D inlines them into func_808942B4. func_80894B2C
  * plays animation 3 (ENTITE_ANIM_3) with FUN_00515538 and a 4-frame morph where mm loops object_tite_Anim_0012E4
- * (func_80894BC8, z_en_tite_4.cpp, loops it once that ends), and calls FUN_0048aee8, mm's func_800BE568. */
+ * (func_80894BC8, z_en_tite_4.cpp, loops it once that ends), and calls FUN_0048aee8, mm's func_800BE568.
+ * FUN_00369758 is mm's EnTite_Destroy, by the destroy slot of the actor's profile at 0x685F20 (named FUN_: other
+ * functions share its code shape). MM3D's also frees the skeleton (FUN_001fd148, 0x36977C). */
 #include "game/actors/En_Tite/z_en_tite.h"
 
 extern "C" {
@@ -241,5 +243,12 @@ void func_808942B4(EnTite* self, PlayState* play) {
         self->collider.base.atFlags &= ~AT_HIT;
         func_80894B2C(self);
     }
+}
+
+void FUN_00369758(Actor* thisx, PlayState* play) {
+    EnTite* self = (EnTite*)thisx;
+
+    Collider_DestroySphere(play, &self->collider);
+    FUN_001fd148(&self->skelAnime);
 }
 }

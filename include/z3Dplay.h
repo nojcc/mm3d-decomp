@@ -206,9 +206,17 @@ typedef struct SoundSource {
 
 #define SOUND_SOURCE_COUNT 16
 
+// What PlayUnk100's unk_180 points at, as far as FUN_0017f7f0 and FUN_0017f7e4 write it.
+typedef struct Unk17F7F0Node {
+    /* 0x00 */ char unk_00[0x80];
+    /* 0x80 */ Vec3f unk_80;
+    /* 0x8C */ f32 unk_8C;
+} Unk17F7F0Node;
+
 // What PlayState.unk_0100 points at, as far as the C reads it.
 typedef struct PlayUnk100 {
-    /* 0x000 */ char unk_000[0x184];
+    /* 0x000 */ char unk_000[0x180];
+    /* 0x180 */ Unk17F7F0Node* unk_180;
     /* 0x184 */ uint8_t unk_184; // bit 1: FUN_001bafcc sets or clears it (Cutscene_ProcessCommands)
     /* 0x185 */ char unk_185[0x1];
     /* 0x186 */ uint8_t unk_186;
@@ -293,7 +301,9 @@ typedef struct PlayState {
     /* 0x86C6 */ u8 skyboxDisabled; // mm's envCtx.skyboxDisabled
     /* 0x86C7 */ u8 sunDisabled;    // mm's envCtx.sunDisabled
     /* 0x86C8 */ u8 unk_86C8;       // MM3D's: set with the two before it and unk_8916 by a scene command
-    /* 0x86C9 */ char unk_86C9[0x3B];
+    /* 0x86C9 */ char unk_86C9[0xE];
+    /* 0x86D7 */ u8 unk_86D7[3]; // FUN_003c1da4's colour, 0 to 255
+    /* 0x86DA */ char unk_86DA[0x2A];
     /* 0x8704 */ uint8_t lightMode;             // mm's envCtx.lightMode (Environment_ChangeLightSetting)
     /* 0x8705 */ uint8_t lightConfig;           // mm's envCtx.lightConfig
     /* 0x8706 */ uint8_t changeLightNextConfig; // mm's envCtx.changeLightNextConfig (func_80966BF4)
@@ -346,8 +356,9 @@ typedef struct PlayState {
     /* 0x8916 */ u8 unk_8916; // MM3D's: a byte of the skybox command (FUN_004e65a8)
     /* 0x8917 */ char unk_8917[0x22];
     /* 0x8939 */ u8 unk_8939; // MM3D's: EnTest7_WarpCsPart5 clears it after Play_DisableMotionBlur
-    /* 0x893A */ char unk_893A[0xAFE];
-    /* 0x9438 */ ObjectContext objectCtx; // SubS_GetObjectSlot passes it to Object_GetSlot
+    /* 0x893A */ char unk_893A[0x3EE];
+    /* 0x8D28 */ char animTaskQueue[0x710]; // mm's animTaskQueue: a word, a count and 50 AnimTasks (FUN_00232168)
+    /* 0x9438 */ ObjectContext objectCtx;   // SubS_GetObjectSlot passes it to Object_GetSlot
     /* 0x94E8 */ char unk_94E8[0x2D78];
     /* 0xC260 */ int8_t roomNum; // the room in play
     /* 0xC261 */ char unk_C261[0x1];
@@ -511,7 +522,9 @@ typedef struct PlayState {
     /* 0xCEC4 */ char unk_CEC4[0x17C];
     /* 0xD040 */ struct Actor*
         sFirstHitBgIkanaDharma; // where MM3D keeps BgIkanaDharma's file-level static of that name
-    /* 0xD044 */ char unk_D044[0x3B0];
+    /* 0xD044 */ char unk_D044[0x190];
+    /* 0xD1D4 */ struct Boss03* sGyorg; // where MM3D keeps En_Tanron3's file-level sGyorg
+    /* 0xD1D8 */ char unk_D1D8[0x21C];
     /* 0xD3F4 */ Vec3f unk_D3F4[11][8]; // sound positions, which FUN_004dd4bc stops
     /* 0xD814 */ char unk_D814[0x58];
     /* 0xD86C */ s32 unk_D86C;                         // a count FUN_00403c48 lowers when its actor goes

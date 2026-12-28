@@ -4,8 +4,12 @@
  * EnBigslime_CheckVtxWallBoundaries. MM3D's differences: the vertices are floats in the actor, each has a second copy,
  * and the vertex pointers never move on, so every pass of the loop checks the first vertex (a bug of MM3D's).
  * EnBigslime_DamageGekko's timer is capped at 15 (0x2798F8), mm's 10 at 30 frames a second. FUN_004ae710 is mm's
- * EnBigslime_SetupCutscene. */
+ * EnBigslime_SetupCutscene.
+ * EnBigslime_ThrowMinislime, with EnBigslime_GekkoSfxOutsideBigslime (static: MM3D inlines it): Animation_OnFrame at
+ * frame 27 is FUN_004cfac0 at 40.5 and 2/3 speed (0x3BCA68), and EnBigslime_SetupJumpGekko is FUN_0037ca7c
+ * (0x3BCAC8), whose jump timer is 150 (mm's 100). */
 #include "game/actors/En_Bigslime/z_en_bigslime.h"
+#include "game/actors/En_Minislime/z_en_minislime.h"
 
 extern "C" {
 
@@ -53,6 +57,26 @@ void EnBigslime_DamageGekko(EnBigslime* self, PlayState* play) {
     Math_StepToF(&self->actor.speed, 0.0f, 0.5f);
     if (self->damageSpinTimer == 0) {
         FUN_004ae710(self);
+    }
+}
+
+static void EnBigslime_GekkoSfxOutsideBigslime(EnBigslime* self, u32 sfxId) {
+    Audio_PlaySfx_AtPos(&self->gekkoProjectedPos, sfxId);
+}
+
+void EnBigslime_ThrowMinislime(EnBigslime* self, PlayState* play) {
+    s16 jumpTimerStored;
+
+    Math_ScaledStepToS(&self->gekkoRot.y, self->actor.yawTowardsPlayer, 0x300);
+    if (FUN_004cfac0(&self->skelAnime, 40.5f, 2.0f / 3.0f) &&
+        (self->minislimeToThrow->actor.params == MINISLIME_SETUP_GEKKO_THROW)) {
+        EnBigslime_GekkoSfxOutsideBigslime(self, NA_SE_EN_FROG_THROW_SLIME);
+        self->minislimeToThrow->actor.params = MINISLIME_GEKKO_THROW;
+    }
+    if (self->isAnimFinished) {
+        jumpTimerStored = self->jumpTimer; // Stores jumpTimer so it doesn't get overwritten back to 150
+        FUN_0037ca7c(self);
+        self->jumpTimer = jumpTimerStored;
     }
 }
 }

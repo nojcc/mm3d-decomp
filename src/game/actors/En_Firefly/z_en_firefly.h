@@ -25,10 +25,12 @@ typedef struct EnFirefly {
     /* 0x76E */ s16 pitchTarget;
     /* 0x770 */ f32 maxAltitude;
     /* 0x774 */ f32 drawDmgEffAlpha;
-    /* 0x778 */ char unk_778[0x98];
+    /* 0x778 */ char unk_778[0x30];
+    /* 0x7A8 */ ColliderSphere collider;
     /* 0x810 */ s16 unk_810; // the yaw it hangs at (FUN_0056ec70)
 } EnFirefly;
 
+void FUN_003f9f04(Actor* thisx, PlayState* play);         // 0x3F9F04, mm's EnFirefly_Destroy
 void EnFirefly_SetupFlyIdle(EnFirefly* self);             // 0x2C307C
 void EnFirefly_FlyAway(EnFirefly* self, PlayState* play); // 0x27B500
 void EnFirefly_FlyIdle(EnFirefly* self, PlayState* play); // 0x53C030

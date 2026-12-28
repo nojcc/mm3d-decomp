@@ -6,7 +6,8 @@
  * and also tests PLAYER_STATE1_200. FUN_0020a72c (NON_MATCHING) is MM3D's Player_SetModels, with
  * Player_SetModelsForHoldingShield, Player_IsHoldingTwoHandedWeapon and Player_IsGoronOrDeku inlined; its shield test
  * reads `itemAction < PLAYER_IA_NONE` for mm's `<= PLAYER_IA_MINUS1`, and the player's display list groups are
- * pointers (sPlayerDListGroups[type] + D_801F59E0). */
+ * pointers (sPlayerDListGroups[type] + D_801F59E0). FUN_001f5494 is mm's Player_MaskIdToItemId, unchanged; its table
+ * sMaskItemIds is at 0x6921E0. */
 #include "global.h"
 
 extern "C" {
@@ -15,6 +16,10 @@ s32 Player_GetMask(PlayState* play) {
     Player* player = GET_PLAYER(play);
 
     return player->currentMask;
+}
+
+u8 FUN_001f5494(s32 maskIdMinusOne) {
+    return sMaskItemIds[maskIdMinusOne];
 }
 
 bool func_80123590(PlayState* play, Actor* actor) {

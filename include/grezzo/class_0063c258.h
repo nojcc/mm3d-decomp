@@ -22,7 +22,7 @@ struct Unk63C258 : Unk63C814 {
     /* 0x18C */ void* warpSelect;
     /* 0x190 */ void* blackboard;
     /* 0x194 */ void* placeNameData; // the layout "place_name_data_pane" stands for
-    /* 0x198 */ void* player;
+    /* 0x198 */ UiAnimPlayer* player;
     /* 0x19C */ void* inOutPlayer;
     /* 0x1A0 */ void* blackPlayer;
     /* 0x1A4 */ void* inAnim;
@@ -32,5 +32,10 @@ struct Unk63C258 : Unk63C814 {
     /* 0x1B4 */ void* inBlackboardAnim;
     /* 0x1B8 */ void* outBlackboardAnim;
 };
+
+extern "C" {
+f32 FUN_001c6674(Unk63C258* self); // 0x1C6674: its player's animation's last frame, or 0
+f32 FUN_005f3bdc(Unk63C258* self); // 0x5F3BDC: its player's frame
+}
 
 #endif

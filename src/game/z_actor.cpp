@@ -32,7 +32,10 @@
  * the sound at the actor's world.pos, where mm uses its projectedPos. Enemy_StartFinishingBlow is unchanged, and so is
  * Actor_SetPlayerImpact (its type parameter is an s32, mm's PlayerImpactType). func_800BA798 clears two of the save's
  * bits at its end (0x23EA00), where mm clears msgCtx.unk_12030; Actor_Delete, Actor_Destroy and
- * CollisionCheck_ClearContext are FUN_00172414, FUN_00191238 and FUN_001743cc, by their places in it. */
+ * CollisionCheck_ClearContext are FUN_00172414, FUN_00191238 and FUN_001743cc, by their places in it.
+ * FUN_004d4358, a shadow MirRay2_Init (0x3B0A88) passes to ActorShape_Init, has the shape of mm's
+ * ActorShadow_DrawWhiteCircle: the shadow type is 0 and the colour, at 0x657400, is { 255, 255, 200, 255 }. Init
+ * passes it only when params & 0xF isn't 1 and params & 0xF0 isn't 0 (0x3B0AD4 to 0x3B0B20). */
 #include "global.h"
 #include "game/actors/En_Box/z_en_box.h"
 
@@ -828,5 +831,9 @@ s32 Actor_SetPlayerImpact(PlayState* play, s32 type, s32 timer, f32 dist, Vec3f*
     Math_Vec3f_Copy(&play->actorCtx.playerImpact.pos, pos);
 
     return true;
+}
+
+void FUN_004d4358(Actor* actor, Lights* lights, PlayState* play) {
+    ActorShadow_Draw(actor, lights, play, 0, &D_00657400);
 }
 }

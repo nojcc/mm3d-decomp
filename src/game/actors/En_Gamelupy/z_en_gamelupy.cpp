@@ -1,7 +1,9 @@
 /* armcc 5.04 b82 matched TU. */
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0), commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69,
  * src/overlays/actors/ovl_En_Gamelupy/z_en_gamelupy.c. Function bodies unchanged but for `this`, which is `self` in C++
- * as in zeldaret/oot3d; EnGamelupy_SetupIdle is static here because MM3D inlines it. */
+ * as in zeldaret/oot3d; EnGamelupy_SetupIdle is static here because MM3D inlines it.
+ * FUN_00426384 is mm's EnGamelupy_Destroy by the destroy slot of the actor's profile (0x676398); MM3D's also frees
+ * the model (0x4263A4). */
 #include "game/actors/En_Gamelupy/z_en_gamelupy.h"
 
 extern "C" {
@@ -62,4 +64,11 @@ void EnGamelupy_Collected(EnGamelupy* self, PlayState* play) {
     self->actor.shape.rot.y += 0x29B;
 }
 #endif
+
+void FUN_00426384(Actor* thisx, PlayState* play) {
+    EnGamelupy* self = (EnGamelupy*)thisx;
+
+    Collider_DestroyCylinder(play, &self->collider);
+    func_0048E654(&self->model);
+}
 }

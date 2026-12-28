@@ -5,14 +5,7 @@
  * pointer and returns whether the ring exists. The game reads the head and count again after each store. */
 #include "global.h"
 #include "grezzo/os_scoped_lock.h"
-
-struct Unk16B5AC {
-    /* 0x00 */ char unk_00[0x8];
-    /* 0x08 */ s32 capacity;
-    /* 0x0C */ char unk_0C[0x28];
-    /* 0x34 */ s32 head;
-    /* 0x38 */ s32 count;
-};
+#include "unk_16b5ac.h"
 
 extern "C" {
 

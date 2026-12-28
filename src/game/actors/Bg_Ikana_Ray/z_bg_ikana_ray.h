@@ -23,6 +23,7 @@ typedef struct BgIkanaRay {
 void FUN_002201d0(BgIkanaRay* self, PlayState* play);                        // 0x2201D0
 void BgIkanaRay_Draw(Actor* thisx, PlayState* play);                         // 0x495DE8
 void BgIkanaRay_UpdateCheckForActivation(BgIkanaRay* self, PlayState* play); // 0x5417E0
+void FUN_0044dbbc(Actor* thisx, PlayState* play);                            // 0x44DBBC, mm's BgIkanaRay_Destroy
 
 #ifdef __cplusplus
 }

@@ -6,6 +6,9 @@
  * where mm passes 32, and the cutscene-flag call is FUN_001b2574 (unnamed, called
  * where mm calls Audio_SetCutsceneFlag). CutsceneHandler_RunScript calls Cutscene_ProcessCommands where mm calls
  * Cutscene_ProcessScript.
+ * FUN_0031aa18 (0x31AA18): mm's Cutscene_StopManual is a candidate. As there, the state is set to stop unless the
+ * cutscene is unstoppable, but MM3D then clears csCtx->unk_265, calls FUN_001c10f0 on the cutscene camera when there is
+ * one and FUN_001b2574(false), and sets the state to idle, whatever it was (0x31AA38-0x31AA50).
  */
 #include "global.h"
 
@@ -91,6 +94,21 @@ void CutsceneHandler_StartScript(PlayState* play, CutsceneContext* csCtx) {
         FUN_001b2574(true);
         csCtx->state++; // CS_STATE_RUN
     }
+}
+
+void FUN_0031aa18(PlayState* play, CutsceneContext* csCtx) {
+    if (csCtx->state != CS_STATE_RUN_UNSTOPPABLE) {
+        csCtx->state = CS_STATE_STOP;
+    }
+
+    csCtx->unk_265[0] = 0;
+
+    if (sCutsceneCameraInfo.camera != NULL) {
+        FUN_001c10f0(sCutsceneCameraInfo.camera);
+    }
+
+    FUN_001b2574(false);
+    csCtx->state = CS_STATE_IDLE;
 }
 
 void Cutscene_StartManual(PlayState* play, CutsceneContext* csCtx) {

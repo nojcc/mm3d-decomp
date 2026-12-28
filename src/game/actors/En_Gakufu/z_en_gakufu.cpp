@@ -2,7 +2,8 @@
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Gakufu/z_en_gakufu.c.
  * Function bodies unchanged but for `this`, which is `self` in C++ as in zeldaret/oot3d.
- * EnGakufu_DisplayOnTimer stores FUN_004260b4, mm's EnGakufu_Draw. */
+ * EnGakufu_DisplayOnTimer stores FUN_004260b4, mm's EnGakufu_Draw.
+ * FUN_00426240 is mm's EnGakufu_Update by the update slot of the actor's profile (0x676338). */
 #include "game/actors/En_Gakufu/z_en_gakufu.h"
 
 extern "C" {
@@ -61,4 +62,10 @@ void EnGakufu_ProcessNotes(EnGakufu* self) {
     }
 }
 #endif
+
+void FUN_00426240(Actor* thisx, PlayState* play) {
+    EnGakufu* self = (EnGakufu*)thisx;
+
+    self->actionFunc(self, play);
+}
 }

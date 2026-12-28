@@ -11,7 +11,11 @@
  * itemParams is an if/else chain of the same tests (the switch loads itemParams into r0, the game into r1).
  * EnGirlA_Update2: mm's EnGirlA_TrySetMaskItemDescription (returns false) is inlined to nothing.
  * FUN_0029a294 is mm's EnGirlA_BuyShieldMirror (item 0x52, 0x29A29C), FUN_002bb9ec its EnGirlA_BuyMaskAllNight
- * (item 0x38, 0x2BB9F4) and FUN_0031b44c its EnGirlA_BuyBottle: the one-item buys share a shape. */
+ * (item 0x38, 0x2BB9F4) and FUN_0031b44c its EnGirlA_BuyBottle: the one-item buys share a shape.
+ * FUN_002658f0 is mm's EnGirlA_CanBuyStick, the canBuy of sShopItemEntries entries 7 and 16 (0x676FC8, 0x6770C4),
+ * whose buy is FUN_002422e8; the canBuy of entry 9, FUN_00242230 (mm's EnGirlA_CanBuyNuts), has its code shape. mm's
+ * AMMO is Inventory_GetAmmo and UPG_DEKU_STICKS is UPGRADE_STICKS. FUN_003fad24 is mm's EnGirlA_Update, the update slot
+ * of the profile at 0x676ED4. */
 #include "game/actors/En_GirlA/z_en_girla.h"
 
 #define ITEM_SHIELD_HERO 0x51
@@ -40,6 +44,19 @@ s32 FUN_002457c4(PlayState* play, EnGirlA* self) {
     }
     if (gCommonData.save.rupees < play->msgCtx.firstChoicePrice) {
         return CANBUY_RESULT_NEED_RUPEES;
+    }
+    return CANBUY_RESULT_SUCCESS_2;
+}
+
+s32 FUN_002658f0(PlayState* play, EnGirlA* self) {
+    if ((CUR_CAPACITY(UPGRADE_STICKS) != 0) && (Inventory_GetAmmo(ITEM_DEKU_STICK) >= CUR_CAPACITY(UPGRADE_STICKS))) {
+        return CANBUY_RESULT_NO_ROOM;
+    }
+    if (gCommonData.save.rupees < play->msgCtx.firstChoicePrice) {
+        return CANBUY_RESULT_NEED_RUPEES;
+    }
+    if (Item_CheckObtainability(ITEM_DEKU_STICK) == ITEM_NONE) {
+        return CANBUY_RESULT_SUCCESS_1;
     }
     return CANBUY_RESULT_SUCCESS_2;
 }
@@ -218,5 +235,11 @@ void FUN_002bb9ec(PlayState* play, EnGirlA* self) {
 void FUN_0031b44c(PlayState* play, EnGirlA* self) {
     Item_Give(play, ITEM_BOTTLE);
     Rupees_ChangeBy(-play->msgCtx.firstChoicePrice);
+}
+
+void FUN_003fad24(Actor* thisx, PlayState* play) {
+    EnGirlA* self = (EnGirlA*)thisx;
+
+    self->mainActionFunc(self, play);
 }
 }

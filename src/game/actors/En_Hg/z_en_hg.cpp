@@ -4,10 +4,19 @@
  * Function body as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and the player, which is read as
  * the Actor it is rather than through GET_PLAYER's cast to Player. EnHg_HandleCutscene changes animation through MM3D's
  * Actor_ChangeAnimationByInfo with the actor first (FUN_0043f6ec), checks the end frame with FUN_0022dc60(skel,
- * endFrame, 2/3), and compares the cue id the other way round; EnHg_SetupWait is static (MM3D inlines it). */
+ * endFrame, 2/3), and compares the cue id the other way round; EnHg_SetupWait is static (MM3D inlines it).
+ * FUN_002df7c0 is mm's EnHg_Destroy, the destroy slot of the profile at 0x6789B0; MM3D also frees the skeleton
+ * (FUN_001fd148, 0x2DF7D8). */
 #include "game/actors/En_Hg/z_en_hg.h"
 
 extern "C" {
+
+void FUN_002df7c0(Actor* thisx, PlayState* play) {
+    EnHg* self = (EnHg*)thisx;
+
+    Collider_DestroyCylinder(play, &self->collider);
+    FUN_001fd148(&self->skelAnime);
+}
 
 void EnHg_ChasePlayerWait(EnHg* self, PlayState* play) {
     Actor* player = play->actorCtx.actorLists[ACTORCAT_PLAYER].head;

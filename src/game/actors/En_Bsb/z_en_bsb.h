@@ -79,9 +79,10 @@ void func_80C0D384(EnBsb* self, PlayState* play);                   // 0x252068
 s32 func_80C0E9CC(EnBsb* self, PlayState* play);                    // 0x2CCE2C
 void func_80C0D9B4(EnBsb* self, PlayState* play);                   // 0x250E38
 
-#define NA_SE_EN_KITA_BREAK 0x1000712            // SFX_FLAG folded in
-#define NA_SE_SY_PIECE_OF_HEART 0x1000773        // MM3D's id
-void FUN_0027aff4(EnBsb* self, PlayState* play); // 0x27AFF4
+#define NA_SE_EN_KITA_BREAK 0x1000712             // SFX_FLAG folded in
+#define NA_SE_SY_PIECE_OF_HEART 0x1000773         // MM3D's id
+void FUN_0027aff4(EnBsb* self, PlayState* play);  // 0x27AFF4
+void func_80C0CFDC(EnBsb* self, PlayState* play); // 0x27CFF8
 
 #ifdef __cplusplus
 }

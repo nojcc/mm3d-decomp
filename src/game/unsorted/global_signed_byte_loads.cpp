@@ -1,5 +1,6 @@
 /* armcc 5.04 b82 matched TU. */
-/* Returns a signed byte from a global. No assert string names the file. */
+/* Returns a signed byte from a global. FUN_00406420 (0x406420) returns whether the byte FUN_004645f8 returns is
+ * other than -1. No assert string names the file. */
 #include "global.h"
 #include "sdk/applet.h"
 #include "unk_6a3e14.h"
@@ -89,6 +90,10 @@ s32 FUN_001ceff4(void) {
 
 s32 FUN_004645f8(void) {
     return gCommonData.save.unk_14E0;
+}
+
+s32 FUN_00406420(void) {
+    return gCommonData.save.unk_14E0 != -1;
 }
 
 s32 FUN_004bd588(void) {

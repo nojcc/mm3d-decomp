@@ -9,9 +9,16 @@
 extern "C" {
 #endif
 
+struct EnBomChu;
+
+typedef void (*EnBomChuActionFunc)(struct EnBomChu*, PlayState*);
+
 typedef struct EnBomChu {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x8];
+    /* 0x1F8 */ EnBomChuActionFunc actionFunc;
+    /* 0x1FC */ u8 shouldTimerCountDown;
+    /* 0x1FD */ u8 isMoving;
+    /* 0x1FE */ s16 timer;
     /* 0x200 */ Vec3f axisForwards;
     /* 0x20C */ Vec3f axisUp;
     /* 0x218 */ Vec3f axisLeft;
@@ -27,6 +34,7 @@ typedef struct EnBomChu {
 void EnBomChu_Destroy(Actor* thisx, PlayState* play);                                           // 0x3F6C18
 void EnBomChu_Explode(EnBomChu* self, PlayState* play);                                         // 0x3BBFE8
 s32 EnBomChu_UpdateFloorPoly(EnBomChu* self, struct CollisionPoly* floorPoly, PlayState* play); // 0x46F874
+void FUN_002a57ac(EnBomChu* self, PlayState* play); // 0x2A57AC, mm's EnBomChu_WaitForDeath
 
 #ifdef __cplusplus
 }

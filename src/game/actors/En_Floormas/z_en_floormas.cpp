@@ -16,10 +16,19 @@
  * by 10 * 2 / 3 a frame (mm 10); animations are indices: func_808D0C14's through FUN_00515538
  * (Animation_MorphToPlayOnce), func_808D1380's, func_808D1FD4's and func_808D2484's through FUN_0046bf8c
  * (Animation_Change), with FUN_00240c0c for Animation_GetLastFrame. CopyF32 copies a float where the game's bytes copy
- * it through a core register (CONTRIBUTING section 6). */
+ * it through a core register (CONTRIBUTING section 6).
+ * func_808D2AF4 is mm's body. FUN_004256c4 is mm's EnFloormas_Destroy, the destroy slot of the profile at 0x675C70
+ * (number 0x3B); MM3D also frees the skeleton (FUN_001fd148, 0x4256E8). */
 #include "game/actors/En_Floormas/z_en_floormas.h"
 
 extern "C" {
+
+void FUN_004256c4(Actor* thisx, PlayState* play) {
+    EnFloormas* self = (EnFloormas*)thisx;
+
+    Collider_DestroyCylinder(play, &self->collider);
+    FUN_001fd148(&self->skelAnime);
+}
 
 static void func_808D2AB8(EnFloormas* self) {
     self->collider.base.atFlags &= ~(AT_HIT | AT_ON);
@@ -43,6 +52,10 @@ static void func_808D2A20(EnFloormas* self) {
         self->actor.flags &= ~(ACTOR_FLAG_ATTENTION_ENABLED | ACTOR_FLAG_UPDATE_CULLING_DISABLED);
         self->actionFunc = func_808D2AA8;
     }
+}
+
+void func_808D2AF4(EnFloormas* self, PlayState* play) {
+    Actor_Kill(&self->actor);
 }
 
 void func_808D24F0(EnFloormas* self, PlayState* play) {

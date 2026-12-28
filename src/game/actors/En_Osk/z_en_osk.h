@@ -9,9 +9,17 @@
 extern "C" {
 #endif
 
+struct EnOsk;
+
+typedef void (*EnOskActionFunc)(struct EnOsk*, PlayState*);
+
 typedef struct EnOsk {
     /* 0x000 */ Actor actor;
-} EnOsk; // size = 0x1F8 (at least)
+    /* 0x1F8 */ char unk_1F8[0x71C];
+    /* 0x914 */ EnOskActionFunc actionFunc;
+} EnOsk; // size = 0x918
+
+void FUN_003a1f40(Actor* thisx, PlayState* play); // 0x3A1F40, mm's EnOsk_Update
 
 #ifdef __cplusplus
 }
