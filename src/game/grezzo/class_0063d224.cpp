@@ -2,7 +2,8 @@
 /* The class at vtable 0x63D224 (include/grezzo/class_0063d224.h): slots 0 and 1, how many elements its list has and one
  * of them, and most of the methods the text parser calls, each with a copy for the second base. The destructor is not
  * defined here, so this file does not emit the vtable. No assert string names the file, so the name is a placeholder
- * (docs/grezzo_classes.md). No zeldaret counterpart. */
+ * (docs/grezzo_classes.md). No zeldaret counterpart.
+ * The constructor (0x135374) empties the element pool and has FUN_001454b8 clear the rest. */
 #include "global.h"
 
 // The header's Make uses it, so it comes first.
@@ -11,6 +12,15 @@ inline void* operator new(size_t, void* memory) throw() {
 }
 
 #include "grezzo/class_0063d224.h"
+
+Unk63D224::Unk63D224() {
+    pool.buffer = NULL;
+    pool.size = 0;
+    pool.used = 0;
+    pool.list = NULL;
+    pool.count = 0;
+    FUN_001454b8(this);
+}
 
 s32 Unk63D224::vfunc_00() {
     return pool.count;

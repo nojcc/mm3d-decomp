@@ -33,16 +33,16 @@ void FUN_00132cb0(char* self) {
     *(uint32_t*)(self + 0) = 0;
 }
 
-void FUN_001332b4(char* self) {
-    *(uint32_t*)(self + 4) = 0;
+void FUN_001332b4(Unk63C0C8* self) {
+    self->list.count = 0;
 }
 
 void FUN_001332c0(Unk63C0C8* self) {
     self->list.count = 0;
 }
 
-void FUN_00135368(char* self) {
-    *(uint32_t*)(self + 4) = 0;
+void FUN_00135368(Unk1453FC* self) {
+    self->heap = NULL;
 }
 
 void FUN_0013653c(u32* out) {

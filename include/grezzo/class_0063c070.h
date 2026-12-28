@@ -7,8 +7,15 @@
 
 #include "global.h"
 
+struct Unk5E2FB8;
+
 struct Unk63C070 {
-    virtual ~Unk63C070();
+    virtual ~Unk63C070();          // [0] 0x157CAC, [1] 0
+    virtual void vfunc_08();       // [2] 0x5EED38
+    virtual void vfunc_0C();       // [3] 0
+    virtual void vfunc_10();       // [4] 0
+    virtual void vfunc_14();       // [5] 0
+    virtual Unk5E2FB8* vfunc_18(); // [6] 0x610AD4: the shared zero position
 
     Unk63C070();
 

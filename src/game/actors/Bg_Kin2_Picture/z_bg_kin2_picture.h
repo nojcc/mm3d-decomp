@@ -39,6 +39,7 @@ extern InitChainEntry sBgKin2PictureInitChain[]; // 0x0065DE24, mm's sInitChain
 
 void BgKin2Picture_Init(Actor* thisx, PlayState* play);        // 0x4B47B8
 void BgKin2Picture_Wait(BgKin2Picture* self, PlayState* play); // 0x381B94
+void FUN_004d626c(Actor* thisx, PlayState* play);              // 0x4D626C, mm's BgKin2Picture_Update
 
 #ifdef __cplusplus
 }

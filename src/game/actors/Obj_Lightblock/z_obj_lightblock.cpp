@@ -43,4 +43,11 @@ void FUN_004a95e4(Actor* thisx, PlayState* play) {
     Collider_DestroyCylinder(play, &self->collider);
     FUN_004d196c(self, &self->model, NULL);
 }
+
+// 0x4CEB78, mm's ObjLightblock_Update by the update slot of the actor's profile (0x68B4D0).
+void FUN_004ceb78(Actor* thisx, PlayState* play) {
+    ObjLightblock* self = (ObjLightblock*)thisx;
+
+    self->actionFunc(self, play);
+}
 }

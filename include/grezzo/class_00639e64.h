@@ -23,8 +23,17 @@ struct Unk639E64 : Unk63A054, UiButtonListener {
     /* 0x48 */ UiStateLayout* unk_48;
     /* 0x4C */ UiStateLayout* unk_4C;
     /* 0x50 */ UiStateLayout* unk_50;
-    /* 0x54 */ char unk_54[0x14];
+    /* 0x54 */ char unk_54[0xC];
+    /* 0x60 */ UiStateLayout* unk_60;
+    /* 0x64 */ char unk_64[0x4];
     /* 0x68 */ UiStateLayout* unk_68;
+    /* 0x6C */ ItemIcon* unk_6C;
+    /* 0x70 */ ItemIcon* unk_70;
+    /* 0x74 */ ItemIcon* unk_74;
+    /* 0x78 */ ItemIcon* unk_78;
+    /* 0x7C */ ItemIcon* unk_7C;
+    /* 0x80 */ char unk_80[0x38];
+    /* 0xB8 */ UiAnimPlayer* unk_B8;
 };
 
 extern "C" {

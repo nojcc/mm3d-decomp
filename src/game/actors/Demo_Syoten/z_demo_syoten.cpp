@@ -4,7 +4,7 @@
  * Function body as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's: func_80C17008 starts
  * unk_3E6 at -14 (mm: -10) and counts it up while below 23 (mm: 15), func_80C16DD4 at -8 (mm: -6) while below 60
  * (mm: 40).
- */
+ * FUN_00474ee0 is mm's DemoSyoten_Update, unchanged. */
 #include "game/actors/Demo_Syoten/z_demo_syoten.h"
 
 extern "C" {
@@ -67,6 +67,12 @@ void func_80C17008(DemoSyoten* self, PlayState* play) {
     } else {
         self->actor.draw = NULL;
     }
+}
+
+void FUN_00474ee0(Actor* thisx, PlayState* play) {
+    DemoSyoten* self = (DemoSyoten*)thisx;
+
+    self->actionFunc(self, play);
 }
 
 } // extern "C"

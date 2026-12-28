@@ -15,10 +15,14 @@ typedef struct AppletState {
     /* 0x3 */ u8 unk_3; // FUN_0012f5f8 has been called
     /* 0x4 */ u8 unk_4;
     /* 0x5 */ char unk_5[0x3];
-    /* 0x8 */ u32 unk_8;
-} AppletState; // size 0xC
+} AppletState; // size 0x8
 
 extern AppletState D_006A3DD8;
+
+// A handle the game's callers pass on to the applet calls. The pool words at 0x104220, 0x11E6FC, 0x124684 and others
+// hold 0x6A3DE0 itself, and the static initialiser 0x6191FC clears it by its own address (0x619228-0x619230), while
+// 0x13F4FC and 0x154C30 read it at +8 from D_006A3DD8.
+extern u32 D_006A3DE0;
 
 // The rest of the applet library's state, after AppletState and its lock.
 typedef struct Unk6A3DF8 {
@@ -78,6 +82,8 @@ void FUN_0013f39c(s32 value);                   // 0x13F39C
 void FUN_0013f3c4(s32 value);                   // 0x13F3C4
 void FUN_0013f448(u8 value);                    // 0x13F448: sets the byte at 0x6A3E03
 void FUN_0012f814(s32 reply);                   // 0x12F814: answers a sleep query
+// Shuts the application down.
+SdkResult FUN_00124488(const void* param, u32 paramSize, u32 handle); // 0x124488
 void APT_ReplySleepQuery_Locked(s32 reply);
 bool FUN_0013f3fc(void);           // 0x13F3FC
 s32 FUN_0013f418(void);            // 0x13F418

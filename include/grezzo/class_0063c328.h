@@ -37,6 +37,7 @@ s32 FUN_00143764(Unk63C328* self); // 0x143764: whether its player is playing in
 bool FUN_005f52bc(Unk63C328* self);
 void FUN_005f532c(Unk63C328* self, bool visible);
 void FUN_005f55dc(Unk63C328* self, bool visible);
+void FUN_005f5230(Unk63C328* self, s32 form); // 0x5F5230: instrumentPlayer's frame for a PLAYER_FORM_*
 }
 
 #endif

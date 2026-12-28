@@ -45,7 +45,6 @@ void FUN_001570a4(void* model, s32 arg1, f32 arg2, u16 arg3);    // 0x1570A4
 void FUN_005ecd3c(void* model, s32 arg1);                        // 0x5ECD3C
 void FUN_005ecda4(void* model, f32 arg1);                        // 0x5ECDA4
 void FUN_005e6818(struct Unk5E6818* model);                      // 0x5E6818
-void FUN_005e63a4(void* model, f32 arg1, s8 arg2);               // 0x5E63A4
 }
 
 #endif

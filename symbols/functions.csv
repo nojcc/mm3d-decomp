@@ -16,13 +16,16 @@ vaddr,name,mangled,candidate,candidate_evidence
 00105e34,FUN_00105e34,,,
 00105e44,FUN_00105e44,,,
 00105e90,FUN_00105e90,,,
+00105f08,FUN_00105f08,,,
 001066c0,svcControlMemory,,,
 001066e4,svcGetResourceLimit,,,
 001066fc,FUN_001066fc,,,
 00106740,FUN_00106740,,,
 00106750,Graph_DrawFrame,,,
+0010716c,FUN_0010716c,,,
 00107228,FUN_00107228,,,
 00107250,FUN_00107250,,,
+00107654,FUN_00107654,,,
 00107e38,FUN_00107e38,,,
 00107e50,FUN_00107e50,,,
 00107ecc,FUN_00107ecc,,,
@@ -70,6 +73,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00110270,FUN_00110270,,,
 00110280,FUN_00110280,,,
 00110384,FUN_00110384,,,
+001107f8,FUN_001107f8,,,
 001109f8,Graph_DrawTopScreen,,,
 00110e70,GameAlloc_Cleanup,,,
 00110eb4,FUN_00110eb4,,,
@@ -79,11 +83,14 @@ vaddr,name,mangled,candidate,candidate_evidence
 0011108c,FUN_0011108c,,,
 001110f4,FUN_001110f4,,,
 00111104,FUN_00111104,,,
+0011118c,FUN_0011118c,_ZN9Unk639DA012FUN_0011118cEv,,
 0011125c,FUN_0011125c,,,
 001112bc,FUN_001112bc,,,
+001114e0,FUN_001114e0,,,
 001115b0,FUN_001115b0,,,
 00111af8,FUN_00111af8,,,
 001122f0,FUN_001122f0,,,
+0011232c,FUN_0011232c,,,
 00112400,FUN_00112400,,,
 00112434,FUN_00112434,,,
 00112998,FUN_00112998,,,
@@ -91,6 +98,8 @@ vaddr,name,mangled,candidate,candidate_evidence
 00112cfc,Unk63A44C_Ctor,_ZN9Unk63A44CC1Ev,,
 00112d20,Unk63A44C_Dtor,_ZN9Unk63A44CD1Ev,,
 00112d44,FUN_00112d44,,,
+00112d54,FUN_00112d54,_ZN9Unk7CDB3012FUN_00112d54EP9PlayState,,
+00112e9c,FUN_00112e9c,,,
 00112f58,FUN_00112f58,,,
 00112f94,FUN_00112f94,_ZN9Unk112F94C1Ev,,
 00113174,FSUSER_InitializeWithSdkVersion_WithSession,,,
@@ -130,7 +139,11 @@ vaddr,name,mangled,candidate,candidate_evidence
 00115770,FUN_00115770,,,
 001159dc,FUN_001159dc,,,
 001159fc,FUN_001159fc,,,
+00115a30,FUN_00115a30,,,
+00115af8,FUN_00115af8,,,
+00115d58,FUN_00115d58,,,
 00115dfc,FUN_00115dfc,,,
+00115e1c,FUN_00115e1c,,,
 00116050,FUN_00116050,,,
 0011618c,Input_ReadTouch,,,
 00116258,FUN_00116258,,GameState_Destroy,"runs the state's destroy and frees its arena and allocations as mm's does, but around them does what mm's does not"
@@ -138,6 +151,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 001162b4,FUN_001162b4,,,
 0011642c,FUN_0011642c,,,
 0011643c,FUN_0011643c,,,
+0011644c,FUN_0011644c,,,
 001164e0,FUN_001164e0,,,
 00116db8,FUN_00116db8,,,
 00117074,FUN_00117074,,,
@@ -155,13 +169,17 @@ vaddr,name,mangled,candidate,candidate_evidence
 0011d880,svcCreateThread,,,
 0011d8a4,svcDuplicateHandle,,,
 0011e304,FUN_0011e304,,,
+0011e6b4,FUN_0011e6b4,,,
 0011e700,FUN_0011e700,,,
+0011ea34,FUN_0011ea34,,,
 0011ece0,FUN_0011ece0,,,
 0011ee20,FUN_0011ee20,,,
+0011ee4c,FUN_0011ee4c,,,
 0011f000,FUN_0011f000,,,
 0011f04c,Unk639DA0_Ctor,_ZN9Unk639DA0C1Ev,,
 0011f12c,Unk639DA0_Dtor,_ZN9Unk639DA0D1Ev,,
 0011f3a0,FUN_0011f3a0,,,
+0011f3ec,FUN_0011f3ec,,,
 0011f4d4,FUN_0011f4d4,,,
 0011f4e4,HomeSign_MakeQuad,,,
 0011f758,FUN_0011f758,,,
@@ -179,6 +197,8 @@ vaddr,name,mangled,candidate,candidate_evidence
 00120c00,FUN_00120c00,,,
 00120c08,FUN_00120c08,,,
 00120c10,FUN_00120c10,,,
+00120c18,FUN_00120c18,_ZN10SfxStopMgr12FUN_00120c18EP9PlayState,,
+00120cb8,FUN_00120cb8,_ZN10SfxStopMgr12FUN_00120cb8Ev,,
 00120e14,FUN_00120e14,,,
 001211f0,FSUSER_FormatSaveData,,,
 00121248,FSUSER_InitializeWithSdkVersion,,,
@@ -224,6 +244,9 @@ vaddr,name,mangled,candidate,candidate_evidence
 00124e60,FUN_00124e60,_ZN9Unk124E60C1Ev,,
 00124ec0,Graph_FrameEnd,,,
 001251b0,FUN_001251b0,,,
+0012522c,FUN_0012522c,,,
+0012531c,FUN_0012531c,,,
+00125404,FUN_00125404,,,
 0012593c,FUN_0012593c,_ZN9Unk12593CC1Ev,,
 001259b4,FUN_001259b4,,,
 001259b8,FUN_001259b8,,,
@@ -231,9 +254,11 @@ vaddr,name,mangled,candidate,candidate_evidence
 00125a28,FUN_00125a28,,,
 00125d3c,FUN_00125d3c,,,
 00125d54,UiTitleBar_SetTime,,,
+0012601c,Unk158448_Ctor,_ZN9Unk158448C1Ev,,
 00126100,FUN_00126100,,,
 001262e0,FUN_001262e0,,,
 00126314,FUN_00126314,,,
+001264c4,FUN_001264c4,_ZN13LayoutManager12FUN_001264c4Ev,,
 00126558,FUN_00126558,,,
 00126568,FUN_00126568,,,
 001267e8,LayoutDrawManager_DrawQueue,,,
@@ -272,14 +297,16 @@ vaddr,name,mangled,candidate,candidate_evidence
 0012a724,FUN_0012a724,,,
 0012b214,FUN_0012b214,,,
 0012b24c,FUN_0012b24c,,,
+0012b4f0,FUN_0012b4f0,,,
 0012be68,FUN_0012be68,_ZN10OcarinaMgr12FUN_0012be68Ej,AudioOcarina_StartDefault,"clears the byte that FUN_0012be74 (the next function) tests, as mm's clears the D_801D8530 that AudioOcarina_Start tests, and goes on into it with the flags, as mm's calls that function"
 0012be74,FUN_0012be74,_ZN10OcarinaMgr12FUN_0012be74Ej,,
 0012c024,FUN_0012c024,_ZN9Unk63A094C1Ev,Unk63A094_Ctor,"Unk63A094's constructor (C1); ambiguous: the game has 14 functions with its code shape, and no caller with a name of its own, table or literal pool names it"
 0012c03c,FUN_0012c03c,,,
+0012c60c,FUN_0012c60c,,,
 0012c6a0,FUN_0012c6a0,,,
 0012c6a8,FUN_0012c6a8,,,
 0012c744,FUN_0012c744,,,
-0012c7dc,FUN_0012c7dc,,,
+0012c7dc,FUN_0012c7dc,_ZN15UiCommonLayouts12FUN_0012c7dcEv,,
 0012c88c,FUN_0012c88c,_ZN9Unk63AA6012FUN_0012c88cEv,,
 0012cebc,FUN_0012cebc,,,
 0012d0b8,FUN_0012d0b8,,,
@@ -308,6 +335,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0012ec88,Y2RU_DriverFinalize,,,
 0012ecb8,Y2RU_DriverInitialize,,,
 0012eff0,FUN_0012eff0,,,
+0012f3a0,FUN_0012f3a0,,,
 0012f430,FUN_0012f430,,gspInit,"libctru: opens gsp::Gpu, takes the GPU right and sets up the interrupt queue"
 0012f538,GSPGPU_WriteHWRegs_WithSession,,,
 0012f5c8,GSPGPU_FlushDataCache_WithSession,,,
@@ -368,9 +396,11 @@ vaddr,name,mangled,candidate,candidate_evidence
 001313d0,FUN_001313d0,,,
 001314c0,FUN_001314c0,,,
 00131728,Unk63BAAC_Ctor,_ZN9Unk63BAACC1Ev,,
+00131770,FUN_00131770,,,
 00131968,FUN_00131968,,,
 00131970,FUN_00131970,,,
 00131d00,FUN_00131d00,,,
+00132814,FUN_00132814,,,
 001328cc,FUN_001328cc,,,
 001329a8,FUN_001329a8,_ZN9Unk1329A8C1Ev,,
 00132afc,FUN_00132afc,,,
@@ -387,23 +417,31 @@ vaddr,name,mangled,candidate,candidate_evidence
 001331f8,FUN_001331f8,,,
 001332b4,FUN_001332b4,,,
 001332c0,FUN_001332c0,,,
+001332cc,FUN_001332cc,_ZN9Unk63C0C8C1Ev,,
 001332f8,FUN_001332f8,,,
 00133908,GzfFont_Init,,,
+00133a34,FUN_00133a34,,,
 00133acc,FUN_00133acc,,,
 00133adc,FUN_00133adc,,,
 00133af4,FUN_00133af4,,,"slot 17 of the Items and Masks screens' vtables: clears the cursors and plays the title bar's out animation"
 00133b0c,FUN_00133b0c,,,
 00133c68,FUN_00133c68,,,
+00134144,Unk158448Page_Ctor,_ZN13Unk158448PageC1Ev,,
+0013440c,FUN_0013440c,,,
 0013470c,FUN_0013470c,,,
 00134d74,FUN_00134d74,,,
 00134fe0,FUN_00134fe0,,,
 001350c8,FUN_001350c8,,,
+001350fc,FUN_001350fc,_ZN13LayoutManager12FUN_001350fcEPvjS0_,,
 00135368,FUN_00135368,,,
+00135374,FUN_00135374,_ZN9Unk63D224C1Ev,,
 001353b8,FUN_001353b8,_ZN9Unk1353B8D1Ev,,
+001353e8,FUN_001353e8,_ZN9Unk63D460C1Ev,,
 00135690,FUN_00135690,,,
 001356bc,FUN_001356bc,,,
 00135790,FUN_00135790,,,
 001359b4,FUN_001359b4,,,
+00135a6c,FUN_00135a6c,_ZN10SfxPlayMgr12FUN_00135a6cEPv,,
 00135ee8,FUN_00135ee8,_ZN9Unk7CE45812FUN_00135ee8Ei,,
 00135ef4,FUN_00135ef4,,,
 00135f04,FUN_00135f04,,,
@@ -454,8 +492,12 @@ vaddr,name,mangled,candidate,candidate_evidence
 001393b8,FUN_001393b8,,,
 001393d0,FUN_001393d0,,,
 00139824,FUN_00139824,,,
+00139c80,FUN_00139c80,,,
+0013a16c,FUN_0013a16c,,,
+0013a940,FUN_0013a940,,,
+0013ae34,FUN_0013ae34,,,
 0013ba44,FUN_0013ba44,,,
-0013bb04,FUN_0013bb04,_ZN18LayoutManagerUnk3C12FUN_0013bb04Ejj,,
+0013bb04,FUN_0013bb04,_ZN9Unk63AA6012FUN_0013bb04Ejj,,
 0013be50,UiLayout_FindWidget,,,
 0013be58,FUN_0013be58,,,
 0013bfd0,FUN_0013bfd0,,,
@@ -570,11 +612,14 @@ vaddr,name,mangled,candidate,candidate_evidence
 00142060,Unk63C070_Ctor,_ZN9Unk63C070C1Ev,,
 00143760,FUN_00143760,_ZN9Unk63C114D1Ev,Unk63C114_Dtor,"Unk63C114's destructor (D1), slot 0 of the vtable at 0x63C114; ambiguous: an empty function is shared, and the vtable holds no other named function"
 00143764,FUN_00143764,,,
+00143790,FUN_00143790,,,
 00143ab8,FUN_00143ab8,,,
 00143d14,FUN_00143d14,,,
 00143df0,FUN_00143df0,,,
+00143ef4,FUN_00143ef4,,,
 00144970,FUN_00144970,,,
 001449a8,FUN_001449a8,,,
+001449c0,FUN_001449c0,,,
 00144b40,FUN_00144b40,,,
 00145200,LayoutFactory_Init,,,
 001453fc,FUN_001453fc,,,
@@ -603,6 +648,8 @@ vaddr,name,mangled,candidate,candidate_evidence
 00146484,FUN_00146484,,,
 001464bc,FUN_001464bc,,,
 00146f04,FUN_00146f04,,,
+00147750,FUN_00147750,,,
+00147fc8,FUN_00147fc8,,,
 00148234,FUN_00148234,,,
 00148678,FUN_00148678,,,
 001486cc,FUN_001486cc,,,
@@ -651,7 +698,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00150294,FUN_00150294,_ZN15UiCommonLayoutsD1Ev,,
 0015039c,Unk63AA3C_Ctor,_ZN9Unk63AA3CC1Ev,,
 00150d60,Unk63AA4C_Ctor,_ZN9Unk63AA4CC1Ev,,
-00150e5c,FUN_00150e5c,_ZN18LayoutManagerUnk3C12FUN_00150e5cEP8UiWidget,,
+00150e5c,FUN_00150e5c,_ZN9Unk63AA6012FUN_00150e5cEP8UiWidget,,
 0015112c,FUN_0015112c,_ZN9Unk15112CC1Ev,,
 001511c4,FUN_001511c4,,,"ambiguous: 2 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 0015120c,UiWidget_SetLayout,,,
@@ -765,6 +812,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00158a6c,FUN_00158a6c,,,
 00158ae0,FUN_00158ae0,,,
 00158b28,FUN_00158b28,,,
+00159310,FUN_00159310,,,
 0015942c,FUN_0015942c,,,
 0015965c,FUN_0015965c,,,
 00159808,FUN_00159808,,,
@@ -1727,7 +1775,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 001d9fd0,FUN_001d9fd0,,ndspiReadChnState,"libctru: one channel's pass of its loop: tests the sync count, swaps the halves of the sample position, then moves finished buffers to done"
 001da138,FUN_001da138,,,
 001da234,FUN_001da234,,,
-001daaf8,FUN_001daaf8,_ZN18LayoutManagerUnk3C12FUN_001daaf8EP8UiLayout,,
+001daaf8,FUN_001daaf8,_ZN9Unk63AA6012FUN_001daaf8EP8UiLayout,,
 001dace8,FUN_001dace8,,,
 001dae18,FUN_001dae18,,Inventory_SlotAmmoIndex,"byte match with this counterpart; ambiguous: 0 zeldaret functions and 3 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 001dba18,Camera_ChangeSettingFlags,,,
@@ -4381,6 +4429,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0039dc80,FUN_0039dc80,,,
 0039dcc8,EnLiftNuts_RunGame,,,
 0039dec0,EnLiftNuts_Move,,,
+0039e484,EnMa4_HorsebackGameWait,,,
 0039ee1c,EnMaYts_DialogueHandler,,,
 0039f8b4,EnMkk_Draw,,,
 0039f9dc,EnMkk_Update,,,
@@ -5628,6 +5677,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0045be88,FUN_0045be88,,EnMinideath_Destroy,"destroy slot of the actor's profile at 0x67D204, number 0x37 (docs/actors.md); ambiguous: the game has 5 functions with its code shape"
 0045be98,EnMinislime_Init,,,
 0045bf04,FUN_0045bf04,,EnMinislime_Destroy,"destroy slot of the actor's profile at 0x67D380, number 0x94 (docs/actors.md); ambiguous: the game has 5 functions with its code shape"
+0045bf14,func_80A4F4C8,,,
 0045bff4,func_80A4F16C,,,
 0045bffc,EnNeoReeba_Init,,,
 0045c230,FUN_0045c230,,EnNeoReeba_Destroy,"byte match with this counterpart; ambiguous: 0 zeldaret functions and 19 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
@@ -5711,6 +5761,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00467018,ObjRaillift_Init,,,
 00467230,FUN_00467230,,ObjRaillift_Destroy,"destroy slot of the actor's profile at 0x68BBD8, number 0xD8 (docs/actors.md)"
 00467548,FUN_00467548,,,
+0046758c,FUN_0046758c,,ObjSwitch_Draw,"byte match with this counterpart; draw slot of the actor's profile at 0x68C538, number 0x68 (docs/actors.md); ambiguous: the game has 2 functions with its code shape"
 00467ce4,FUN_00467ce4,,,
 00467d14,FUN_00467d14,,,
 00467d18,FUN_00467d18,,,
@@ -5835,6 +5886,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0047298c,EnYb_ActorShadowFunc,
 00472df8,FUN_00472df8,,,
 00472f0c,BgCtowerRot_Init,,,
+004730a4,FUN_004730a4,,BgCtowerRot_Destroy,"byte match with this counterpart; destroy slot of the actor's profile at 0x65C770, number 0x48 (docs/actors.md); ambiguous: the game has 19 functions with its code shape"
 004730d4,BgDkjailIvy_Init,,,
 004733e4,FUN_004733e4,,,
 00473530,FUN_00473530,,BgF40Switch_Init,"Init slot of the actor's profile at 0x65CD7C, whose action function FUN_0058da2c is mm's BgF40Switch_IdleUnpressed"
@@ -5842,13 +5894,17 @@ vaddr,name,mangled,candidate,candidate_evidence
 0047363c,FUN_0047363c,,,
 00473640,FUN_00473640,,,
 00473644,FUN_00473644,,BgIknvObj_Draw,"draw slot of the actor's profile at 0x65D9CC; ambiguous: the game has 46 functions with its code shape, and no placed caller, table or literal pool names it"
+00473684,FUN_00473684,,BgIknvObj_Update,"byte match with this counterpart; update slot of the actor's profile at 0x65D9CC, number 0x1EB (docs/actors.md); ambiguous: the game has 89 functions with its code shape"
+00473f88,FUN_00473f88,,BgLastBwall_Destroy,"byte match with this counterpart; destroy slot of the actor's profile at 0x65DEB8, number 0x227 (docs/actors.md); ambiguous: the game has 21 functions with its code shape"
 00473fb0,FUN_00473fb0,,,
 00473fb4,FUN_00473fb4,,,
 00473fb8,BgSpoutFire_Init,,,
+004745c4,CollisionCheck_RedBloodUnused,,,"sixth entry (0x668734) of the table of six functions at 0x668720, mm's sBloodFuncs, before sHitInfo"
 0047471c,FUN_0047471c,,DemoEffect_Update,"update slot of the actor's profile at 0x6688E4, number 0x39 (docs/actors.md)"
 00474724,FUN_00474724,,,
 00474de0,FUN_00474de0,,,
 00474df0,DemoSyoten_Draw,,,
+00474ee0,FUN_00474ee0,,DemoSyoten_Update,"byte match with this counterpart; update slot of the actor's profile at 0x668BDC, number 0x224 (docs/actors.md); ambiguous: the game has 89 functions with its code shape"
 00474ee8,FUN_00474ee8,,,
 00474f38,DoorSpiral_Update,,,
 00474f74,FUN_00474f74,,,
@@ -5862,6 +5918,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 004768e4,FUN_004768e4,,,
 00477094,FUN_00477094,,,
 0047709c,FUN_0047709c,,,
+004776b8,FUN_004776b8,,EnAkindonuts_Destroy,"byte match with this counterpart; destroy slot of the actor's profile at 0x66E9F8, number 0x203 (docs/actors.md); ambiguous: the game has 19 functions with its code shape"
 004776e0,func_80BEF360,,,
 004778d0,func_80BEF18C,,,
 00477930,func_80BEEFA8,,,
@@ -5898,6 +5955,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 004804a4,EnNnh_SetupWaitForDialogue,,,
 00480b88,func_80BDA2E0,,,
 00480be4,FUN_00480be4,,,
+004811ec,EnPoSisters_Destroy,,,"destroy slot of the actor's profile at 0x6814E4, number 0x178 (docs/actors.md)"
 0048126c,EnRailSkb_Draw,,,
 00481db4,FUN_00481db4,,,
 00481f74,func_80B71BB8,,,
@@ -5927,6 +5985,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00487348,ObjBigicicle_Destroy,,,
 00487390,ObjBlockstop_Init,,,
 004873c4,func_8093A418,,,
+00487518,FUN_00487518,,ObjBombiwa_Update,"byte match with this counterpart; update slot of the actor's profile at 0x68A0B4, number 0x67 (docs/actors.md); ambiguous: the game has 89 functions with its code shape"
 00487520,FUN_00487520,,,
 00487524,FUN_00487524,,,
 00487528,FUN_00487528,,,
@@ -5935,6 +5994,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00487764,FUN_00487764,,,
 00487e64,ObjHsStump_Draw,,,
 00487ea4,FUN_00487ea4,,ObjHsStump_Update,"byte match with this counterpart; ambiguous: 95 zeldaret functions and 89 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
+00487eac,ObjHsblock_Draw,,,"draw slot of the actor's profile at 0x68AD30, number 0x6A (docs/actors.md); its color table at 0x68AD84 holds mm's sEnvColors"
 00487f58,ObjHsblock_Update,,,
 00487f90,ObjKendoKanban_Tumble,
 00488348,ObjKendoKanban_Settled,
@@ -5955,6 +6015,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00488b14,ObjSnowball2_Init,
 00488bf0,FUN_00488bf0,,ObjSnowball2_Destroy,"byte match with this counterpart; ambiguous: 0 zeldaret functions and 7 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 00489734,ObjY2shutter_Init,,,
+00489acc,ObjectKankyo_Destroy,,,"destroy slot of the actor's profile at 0x689C3C, number 0x41 (docs/actors.md)"
 00489b5c,FUN_00489b5c,,,
 00489d3c,FUN_00489d3c,,OceffWipe2_Update,"update slot of the actor's profile at 0x68D22C; ambiguous: the game has 7 functions with its code shape, and no placed caller, table or literal pool names it"
 00489d88,FUN_00489d88,,,
@@ -6011,6 +6072,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00490f24,FUN_00490f24,,,
 004913c8,func_80966BF4,,,
 004914b0,EnSyatekiMan_Swamp_GiveReward,,,
+0049199c,Player_Action_StartWarpSongArrive,,,"the action FUN_004c6c64 sets, which hides the player and sets stateFlags1 0x20000000 as mm's Player_StartMode_WarpSong does; it spawns Demo_Kankyo with params 0x10. FUN_004c6c64 is entry 5 of the player's start mode table at 0x6909B8"
 00491a1c,FUN_00491a1c,,func_80AACE5C,"byte match with this counterpart; ambiguous: 2 zeldaret functions and 2 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 00491a94,FUN_00491a94,,func_80AACD1C,"byte match with this counterpart, whose object id it tests for; ambiguous: the game has 6 functions with its code shape, and no placed caller, table or literal pool names it"
 00491ad0,EnMinifrog_BeginChoirCutscene,,,
@@ -6079,10 +6141,12 @@ vaddr,name,mangled,candidate,candidate_evidence
 00498ea0,FUN_00498ea0,,,
 00498f9c,FUN_00498f9c,,,
 00498ff8,func_80C17690,,,
+004990f4,FUN_004990f4,,DemoTreLgt_Update,"byte match with this counterpart; update slot of the actor's profile at 0x668C2C, number 0x45 (docs/actors.md); ambiguous: the game has 2 functions with its code shape"
 00499540,FUN_00499540,,,
 0049957c,DynaPoly_DeleteBgActor,,,
 004995f0,CollisionHeader_GetVirtual,,,
 0049965c,EffZoraband_Draw,
+004999d0,EffectShieldParticle_Destroy,,,"destroy entry (0x66AB0C) of sEffectInfoTable for the effect of size 0x1DC, EffectShieldParticle"
 00499a84,EffectSsEnIce_Draw,,,
 00499d4c,EffectSsEnIce_UpdateFlying,,,
 00499ec4,FUN_00499ec4,,,
@@ -6116,6 +6180,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0049cbb0,func_80962D60,,,
 0049d264,FUN_0049d264,,,
 0049d98c,FUN_0049d98c,,,
+0049db5c,FUN_0049db5c,,EnHiddenNuts_Destroy,"byte match with this counterpart; destroy slot of the actor's profile at 0x678C14, number 0x1EE (docs/actors.md); ambiguous: the game has 27 functions with its code shape"
 0049dd5c,func_80C1FF30,,,
 0049ddd0,FUN_0049ddd0,,func_80C200B8,"byte match with this counterpart; ambiguous: 0 zeldaret functions and 2 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 0049e040,func_80C2590C,,,
@@ -6149,6 +6214,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 004a4bc8,EnScopecrow_Draw,,,
 004a4c64,EnScopenuts_Draw,,,
 004a50b4,FUN_004a50b4,,,
+004a5320,FUN_004a5320,,EnStopheishi_Destroy,"byte match with this counterpart; destroy slot of the actor's profile at 0x683DEC, number 0x159 (docs/actors.md); ambiguous: the game has 27 functions with its code shape"
 004a57a8,FUN_004a57a8,,,
 004a5810,FUN_004a5810,,,
 004a5838,EnTest2_Update,,,
@@ -6170,6 +6236,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 004a8380,ObjDanpeilift_Init,,,
 004a8510,ObjDriftice_Update,,,
 004a8598,FUN_004a8598,,,
+004a88c4,FUN_004a88c4,,ObjFireshield_Destroy,"byte match with this counterpart; destroy slot of the actor's profile at 0x68A848, number 0xFD (docs/actors.md); ambiguous: the game has 27 functions with its code shape"
 004a88e8,ObjGrassUnit_Init,,,
 004a8ca0,func_80B1456C,,,
 004a8f58,ObjIceblock_Draw,,,
@@ -6281,7 +6348,9 @@ vaddr,name,mangled,candidate,candidate_evidence
 004b3308,BgIkanaDharma_Destroy,,,
 004b364c,FUN_004b364c,,,
 004b3b88,FUN_004b3b88,,,
+004b3d18,FUN_004b3d18,,BgInibsMovebg_Destroy,"byte match with this counterpart; destroy slot of the actor's profile at 0x65DA44, number 0x1B6 (docs/actors.md); ambiguous: the game has 21 functions with its code shape"
 004b46b4,BgKeikokuSaku_Init,,,
+004b47b0,FUN_004b47b0,,BgKin2Fence_Update,"byte match with this counterpart; update slot of the actor's profile at 0x65DC10, number 0x19E (docs/actors.md); ambiguous: the game has 89 functions with its code shape"
 004b47b8,BgKin2Picture_Init,,,
 004b49d4,FUN_004b49d4,,,
 004b49d8,FUN_004b49d8,,,
@@ -6319,10 +6388,14 @@ vaddr,name,mangled,candidate,candidate_evidence
 004b9d20,FUN_004b9d20,,,
 004b9d88,func_80BD8DB0,,,
 004b9f5c,EnPametfrog_ApplyDamageEffect,,,
+004bb81c,FUN_004bb81c,,func_80B717C8,"byte match with this counterpart: it stores func_80B717E0 (0x400AE8) in EnRailSkb's actionFunc; ambiguous: the game has 4 functions with its code shape, and no placed caller, table or literal pool names it"
 004bb83c,FUN_004bb83c,,EnRd_SetupClappingDance,"sets EN_RD_ACTION_CLAPPING_DANCE and FUN_003656d0, as FUN_00482660 does with another animation"
 004bb8d8,EnRd_SetupStunned,
+004bbbb4,FUN_004bbbb4,,EnStoneheishi_Destroy,"destroy slot of the actor's profile at 0x683D34, number 0x1D9 (docs/actors.md)"
 004bbe48,EnSyatekiCrow_Init,,,
+004bc000,FUN_004bc000,,EnSyatekiCrow_Destroy,"destroy slot of the actor's profile at 0x684344, number 0xC4 (docs/actors.md)"
 004bc028,EnSyatekiWf_Draw,,,
+004bd41c,FUN_004bd41c,,EnWaterEffect_Destroy,"destroy slot of the actor's profile at 0x686EBC, number 0x109 (docs/actors.md)"
 004bd4c8,Play_SetCameraAtEye,,,
 004bd588,FUN_004bd588,,,
 004bd598,FUN_004bd598,,,
@@ -6330,6 +6403,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 004bda94,FUN_004bda94,,,
 004bdaf8,FUN_004bdaf8,,,
 004be074,func_80938C1C,,,
+004be0d0,FUN_004be0d0,,ObjBigicicle_Draw,"draw slot of the actor's profile at 0x689FC4, number 0x15A (docs/actors.md)"
 004be168,ObjBigicicle_Update,,,
 004be2ec,ObjBoat_UpdateCutscene,,,
 004be518,ObjFlowerpot_Draw,,,
@@ -6337,6 +6411,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 004be750,ObjGrassCarry_Init,,,
 004be7bc,ObjGrassCarry_Destroy,,,
 004be9a0,FUN_004be9a0,,,
+004becec,ObjJgameLight_Destroy,,,
 004bed5c,FUN_004bed5c,,,
 004bed9c,FUN_004bed9c,,,
 004beda0,FUN_004beda0,,,
@@ -6351,6 +6426,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 004bf234,FUN_004bf234,,ObjSnowball2_Draw,"draw slot of the actor's profile at 0x68BEB8; ambiguous: the game has 46 functions with its code shape, and no placed caller, table or literal pool names it"
 004bf274,ObjSnowball2_Update,,,
 004bf8c0,FUN_004bf8c0,,,
+004c0a84,FUN_004c0a84,,ObjectKankyo_Update,"byte match with this counterpart; update slot of the actor's profile at 0x689C3C, number 0x41 (docs/actors.md); ambiguous: the game has 89 functions with its code shape"
 004c0b7c,Schedule_Nop,,,
 004c0b84,Schedule_CheckTimeRangeL,,,
 004c0c4c,Schedule_CheckTimeRangeS,,,
@@ -6374,11 +6450,13 @@ vaddr,name,mangled,candidate,candidate_evidence
 004c3180,FUN_004c3180,,,
 004c31c4,FUN_004c31c4,,,
 004c328c,FUN_004c328c,,,
+004c3370,FUN_004c3370,,ItemEtcetera_Update,"update slot of the actor's profile at 0x6885B4, number 0x5A (docs/actors.md)"
 004c3660,FUN_004c3660,,,
 004c3b88,FUN_004c3b88,,,
 004c3d18,FUN_004c3d18,,,
 004c3edc,EnMinislime_AddIceShardEffect,,,
 004c41e4,FUN_004c41e4,,func_80B9D4D0,"Obj_Hunsui: sets the action function func_80B9D508, as only func_80B9D4D0 does in mm"
+004c4214,func_80B9D0FC,,,
 004c44ac,EnJso_Cower,,,
 004c44c8,func_80A72438,,,
 004c451c,func_80A71C3C,,,
@@ -6408,6 +6486,8 @@ vaddr,name,mangled,candidate,candidate_evidence
 004c6f38,Actor_PlaySeq_FlaggedKamaroDance,,,
 004c6f48,Actor_OfferOcarinaInteraction,,,
 004c6fe4,FUN_004c6fe4,,ActorShadow_DrawWhiteCircle,"byte match with this counterpart; ambiguous: 1 zeldaret functions and 2 game functions share its code shape, and its only evidence was a call to ActorShadow_Draw, named but not placed, so not itself a checked claim"
+004c7000,FUN_004c7000,,Actor_PlaySfx_FlaggedCentered1,"byte match with this counterpart: it sets ACTOR_AUDIO_FLAG_SFX_CENTERED_1 (0x4C700C); ambiguous: the game has 4 functions with its code shape, and no placed caller, table or literal pool names it"
+004c7304,FUN_004c7304,,BgAstrBombwall_Destroy,"destroy slot of the actor's profile at 0x65C410, number 0x21C (docs/actors.md)"
 004c7334,FUN_004c7334,,BgCtowerGear_Draw,"draw slot of the profile at 0x65C6D8, the only actor beside BgCtowerRot that uses its object, and a prop as mm's; ambiguous: the game has 3 functions with its code shape, and no placed caller, table or literal pool names it"
 004c76fc,BgDanpeiMovebg_Init,,,
 004c7bdc,BgDblueBalance_Destroy,,,
@@ -6426,6 +6506,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 004c8300,FUN_004c8300,,,
 004c8470,BgUmajump_Update,,,
 004c8694,CollisionCheck_HitEffects,,,
+004c8d28,FUN_004c8d28,,,
 004c99cc,FUN_004c99cc,,,
 004c9b2c,FUN_004c9b2c,,,
 004c9ef0,EffectSsDFire_Update,,,
@@ -6466,12 +6547,16 @@ vaddr,name,mangled,candidate,candidate_evidence
 004cde7c,Math3D_SphVsCylOverlapCenterDist,,,
 004ce014,FUN_004ce014,,ObjDanpeilift_Draw,"draw slot of the actor's profile at 0x68A2C8; ambiguous: the game has 46 functions with its code shape, and no placed caller, table or literal pool names it"
 004ce20c,FUN_004ce20c,,,
+004ceb78,FUN_004ceb78,,ObjLightblock_Update,"update slot of the actor's profile at 0x68B4D0, number 0x160 (docs/actors.md)"
 004ceb80,ObjLupygamelift_Init,,,
+004ced6c,FUN_004ced6c,,ObjLupygamelift_Destroy,"destroy slot of the actor's profile at 0x68B634, number 0x15E (docs/actors.md)"
 004ced94,ObjMakeoshihiki_Init,,,
 004cef9c,ObjMoonStone_Draw,,,
 004cf02c,ObjMoonStone_Update,,,
+004cf05c,func_80C06640,,,
 004cf2d0,FUN_004cf2d0,,,
 004cf3b4,ObjSkateblock_Update,,,
+004cf3f0,FUN_004cf3f0,,ObjSpidertent_Draw,"draw slot of the actor's profile at 0x68BF70, number 0x184 (docs/actors.md)"
 004cf49c,FUN_004cf49c,,,
 004cfa34,FUN_004cfa34,,,
 004cfa54,FUN_004cfa54,,,
@@ -6529,9 +6614,11 @@ vaddr,name,mangled,candidate,candidate_evidence
 004d5a18,BgIkanaBombwall_Init,,,
 004d5b68,FUN_004d5b68,,,
 004d5bcc,BgIkanaDharma_Update,,,
+004d5fd8,FUN_004d5fd8,,BgIkanaMirror_Update,"update slot of the actor's profile at 0x65D3DC, number 0x1A8 (docs/actors.md)"
 004d5fe0,FUN_004d5fe0,,,
 004d613c,FUN_004d613c,,BgKeikokuSaku_Draw,"draw slot of the actor's profile at 0x65DB48; ambiguous: the game has 46 functions with its code shape, and no placed caller, table or literal pool names it"
 004d617c,BgKeikokuSaku_Update,
+004d626c,FUN_004d626c,,BgKin2Picture_Update,"update slot of the actor's profile at 0x65DD78, number 0x19F (docs/actors.md)"
 004d6274,FUN_004d6274,,BgOpenShutter_Draw,"draw slot of the actor's profile at 0x65E0E8; ambiguous: the game has 3 functions with its code shape, and no placed caller, table or literal pool names it"
 004d62b4,BgOpenShutter_Update,
 004d63b4,FUN_004d63b4,,,
@@ -6565,6 +6652,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 004d9dac,FUN_004d9dac,,,
 004d9e1c,FUN_004d9e1c,,,
 004da5e4,EnMFire1_Update,,,
+004da640,FUN_004da640,,EnMa4_HorsebackGameTalking,stored by 0x39E484 at 0x39E4D8-0x39E4DC in En_Ma4; no placed caller
 004da660,EnMaYto_DinnerWait,,,
 004da88c,EnNeoReeba_SetupWaitUnderground,,,
 004da8cc,FUN_004da8cc,,,
@@ -6574,9 +6662,11 @@ vaddr,name,mangled,candidate,candidate_evidence
 004dab48,EnSnowman_DrawSnowPile,,,
 004dab74,FUN_004dab74,,,
 004dadd0,EnSyatekiCrow_Draw,,,
+004db03c,FUN_004db03c,,FireObj_SetPosition,"called by 0x49614C (Bg_Numa_Hana) with self+0x20C and a local Vec3f, as mm's; that caller is not placed"
 004db804,FUN_004db804,,,
 004db948,EnMaYto_InitFaceExpression,,,
 004dba18,FUN_004dba18,,,
+004dba28,FUN_004dba28,,,
 004dba38,FUN_004dba38,,,
 004dba48,FUN_004dba48,,,
 004dba58,FUN_004dba58,,,
@@ -6584,6 +6674,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 004dbe40,ObjGrassCarry_Draw,,,
 004dbe68,ObjGrassCarry_Update,,,
 004dbea4,FUN_004dbea4,,,
+004dc0b8,FUN_004dc0b8,,ObjHugebombiwa_Update,"update slot of the actor's profile at 0x68ADB8, number 0x106 (docs/actors.md)"
 004dca40,ObjLupygamelift_Move,,,
 004dcf34,FUN_004dcf34,,,
 004dcf38,FUN_004dcf38,,,
@@ -6601,6 +6692,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 004de998,FUN_004de998,,,
 004dea20,FUN_004dea20,,,
 004dea30,FUN_004dea30,,,
+004deab4,FUN_004deab4,,,
 004deb44,func_80A1C0FC,,,
 004ded60,BgCraceMovebg_ClosingDoor_CheckIfPlayerIsBeyondDoor,,,
 004def48,ObjMure2_GetBushCircleSpawnPos,,,
@@ -6664,6 +6756,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 004e4590,EnTorch2_UpdateIdle,,,
 004e46c8,func_80169AFC,,,
 004e478c,FUN_004e478c,,,
+004e47cc,FUN_004e47cc,,,
 004e47dc,FUN_004e47dc,,,
 004e4e3c,Math3D_LineClosestToPoint,,,
 004e5274,Math3D_SphVsSphOverlap,,,
@@ -6760,6 +6853,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 004ec8a4,ObjMakekinsuta_Update,,,
 004ec940,func_8099FD7C,,,
 004ecb44,ObjTakarayaWall_Update,,,
+004eccb8,Scene_CommandSkyboxSettings,,,
 004ecd68,Schedule_CheckMiscS,,,
 004ecdec,Schedule_CheckNotInSceneL,,,
 004ece24,Schedule_CheckNotInSceneS,,,
@@ -6777,6 +6871,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 004edbfc,ObjMure2_GetBushScatteredPos,,,
 004edcb0,BgNumaHana_UpdatePetalPosRots,,,
 004ee1f4,FUN_004ee1f4,,,
+004ee3e4,FUN_004ee3e4,,,
 004ee478,FUN_004ee478,,,
 004ee530,FUN_004ee530,,,
 004ee8f8,FUN_004ee8f8,,,
@@ -6795,6 +6890,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 004ef85c,EnSyatekiDekunuts_BonusLookAround,,,
 004efda4,FUN_004efda4,,Flags_SetClearTemp,"byte match with this counterpart; ambiguous: 4 zeldaret functions and 3 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 004efdbc,func_800B8D98,,,
+004eff6c,FUN_004eff6c,,BgDblueWaterfall_Update,"update slot of the actor's profile at 0x65CA74, number 0x1AB (docs/actors.md)"
 004eff74,FUN_004eff74,,BgHakuginElvpole_Draw,"draw slot of the actor's profile at 0x65D034; ambiguous: the game has 46 functions with its code shape, and no placed caller, table or literal pool names it"
 004f01b0,FUN_004f01b0,,,
 004f01fc,CollisionCheck_OC_CylVsSphere,,,
@@ -6910,8 +7006,10 @@ vaddr,name,mangled,candidate,candidate_evidence
 00500f4c,EnBigpo_RevealedFire,,,
 00500fd4,EnBigpo_UpdateFire,,,
 005018ac,FUN_005018ac,,,
+005018c8,FUN_005018c8,,,
 00501f54,FUN_00501f54,,,
 00502588,EnMaYto_SetupDinnerWait,,,
+00502948,FUN_00502948,,,
 00502a3c,FUN_00502a3c,,,
 00502bc8,FUN_00502bc8,,,
 00502cb8,Math3D_TriVsTriIntersect,,,
@@ -6961,11 +7059,13 @@ vaddr,name,mangled,candidate,candidate_evidence
 005084e4,EnTest3_ProcessSchedule_BellRung,,,
 00508544,EnTest3_SetupTalk_CutsceneCheck,,,
 005085d4,Player_IsFacingActor,,,
+00508608,FUN_00508608,,func_800B8DD4,"called by 0x40B2B4 (Obj_Toge update), which is not placed"
 00508644,func_80B8330C,,,
 00508664,FUN_00508664,,,
 005089d8,FUN_005089d8,,CollisionCheck_SetCylHitFX,"byte match with this counterpart; ambiguous: 3 zeldaret functions and 3 game functions share its code shape, and its only evidence was a call to CollisionCheck_HitEffects, named but not placed, so not itself a checked claim"
 00508a4c,FUN_00508a4c,,CollisionCheck_SetQuadHitFX,"byte match with this counterpart; ambiguous: 3 zeldaret functions and 3 game functions share its code shape, and its only evidence was a call to CollisionCheck_HitEffects, named but not placed, so not itself a checked claim"
 00508ac0,CollisionCheck_SetTrisHitFX,,,
+00508e10,CollisionCheck_ApplyDamageSphere,,,slot 4 (COLSHAPE_SPHERE) of sApplyDamageFuncs (0x668830)
 00508fa8,FUN_00508fa8,,,
 00508fe0,FUN_00508fe0,,,
 00508ff8,EffectSsIceBlock_Spawn,,,
@@ -7001,6 +7101,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0050c894,FUN_0050c894,,,
 0050c8ec,FUN_0050c8ec,,,
 0050d024,FUN_0050d024,,,
+0050d058,EnBaguo_PostLimbDraw,,,"EnBaguo_DrawBody passes it to SkelAnime_DrawOpa as the post limb callback (0x3F5758)"
 0050d064,Collider_UpdateSpheres,,,
 0050d344,EnTest3_HandleSchedule_BellRung,,,
 0050d4b4,FUN_0050d4b4,,,
@@ -7021,10 +7122,12 @@ vaddr,name,mangled,candidate,candidate_evidence
 00510cc4,FUN_00510cc4,,,
 0051101c,FUN_0051101c,,,
 00511034,FUN_00511034,,,
+0051104c,FUN_0051104c,,,
 005115e4,FUN_005115e4,,,
 005116b0,Actor_IsFacingAndNearPlayer,,,
 00511728,FUN_00511728,,,
 00511dec,func_80977F28,,,
+00511e4c,FUN_00511e4c,,,
 00512808,Math3D_PointRelativeToCubeFaces,,,
 00512ba4,FUN_00512ba4,,,
 00512bf8,EnTest3_ProcessSchedule_RunToTownCs,,,
@@ -7432,6 +7535,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0055d094,EnMinislime_GrowAndShrink,,,
 0055d250,EnPametfrog_FallOnGround,,,
 0055d3c4,func_80B5D750,,,
+0055d4f8,FUN_0055d4f8,,,
 0055d560,FUN_0055d560,,,
 0055d78c,EnSlime_IceBlockThaw,,,
 0055d858,func_80AC4D2C,,,
@@ -7488,11 +7592,13 @@ vaddr,name,mangled,candidate,candidate_evidence
 00566718,EnJso2_Stunned,
 005667f4,FUN_005667f4,,,
 00566c9c,func_80B28C14,,,
+005676b0,FUN_005676b0,,,
 005676d0,func_80A97C4C,,,
 005677d0,EnDt_UpdateMeetingCutscene,,,
 00567e54,EnMuto_InDialogue,,,
 0056810c,func_80943BDC,
 005681b4,FUN_005681b4,,func_80B2913C,"byte match with this counterpart; ambiguous: 2 zeldaret functions and 1 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
+005681fc,FUN_005681fc,,EnAObj_Talk,"mm's body, going back to FUN_0056d150 (candidate EnAObj_Idle)"
 00568360,func_80BE6BC0,,,
 00568880,func_80C00284,,,
 00568cfc,func_80C02A14,
@@ -7613,7 +7719,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0057bd68,EnCow_GiveMilkWait,,,
 0057bdbc,FUN_0057bdbc,,,
 0057be80,func_80918D64,,,
-0057c1b0,EnAni_IdleStanding,,,
+0057c1b0,FUN_0057c1b0,,EnAni_IdleStanding,"byte match with this counterpart, and EnAni_Init stores its address (0x31B7F8); ambiguous: the game has 49 functions with its code shape, and no placed caller, table or literal pool names it"
 0057c3c0,func_8096EF98,,,
 0057c440,FUN_0057c440,,,
 0057c4f8,EnSth_MoonLookingIdle,,,
@@ -7778,6 +7884,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00593174,FUN_00593174,,,
 00593178,FUN_00593178,,,
 00593e4c,FUN_00593e4c,,,
+00595e70,FUN_00595e70,,,
 00595f38,FUN_00595f38,,,
 00596d90,MapScreen_Draw,,,
 005975cc,FUN_005975cc,,,"slot 11 of the vtable at 0x639E04"
@@ -7785,6 +7892,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00599a50,FUN_00599a50,,,
 00599a54,FUN_00599a54,,,"the Map screen's slot 10"
 0059a9e4,MainScreen_UpdateButtons,,,
+0059b2ec,FUN_0059b2ec,,,
 0059b390,FUN_0059b390,,,
 0059b3ec,MainScreen_Draw,,,
 0059b4f8,FUN_0059b4f8,,,"the main screen's slot 12"
@@ -7806,6 +7914,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0059c4f0,FUN_0059c4f0,,,
 0059dc18,FUN_0059dc18,,,
 0059dc2c,FUN_0059dc2c,,,
+0059dc40,FUN_0059dc40,,,
 0059dc4c,FUN_0059dc4c,,,
 0059dc78,FUN_0059dc78,,,
 0059dc8c,FUN_0059dc8c,,,
@@ -7955,6 +8064,8 @@ vaddr,name,mangled,candidate,candidate_evidence
 005a80a0,FUN_005a80a0,,,
 005a8274,FUN_005a8274,,,
 005a8278,FUN_005a8278,,,
+005a82fc,FUN_005a82fc,,,
+005a8314,FUN_005a8314,,,
 005a832c,FUN_005a832c,,,
 005a835c,FUN_005a835c,,TitleScreen_Draw,"byte match with this name; ambiguous: 2 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it (docs/ui.md calls it TitleScreen_Draw)"
 005a8390,FUN_005a8390,,,
@@ -7964,6 +8075,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 005a85a8,FUN_005a85a8,,,"TitleScreen vtable 0x63A350 slot; plays loopAnim once introAnim stops, then steps both layouts"
 005a8610,FUN_005a8610,,,
 005a8698,FUN_005a8698,,,
+005a869c,FUN_005a869c,_ZN7UiOwnerC1Ev,,
 005a86c0,FUN_005a86c0,,,
 005a916c,FUN_005a916c,
 005a9368,FUN_005a9368,,,
@@ -8005,11 +8117,13 @@ vaddr,name,mangled,candidate,candidate_evidence
 005b09bc,FUN_005b09bc,,,
 005b0a18,FUN_005b0a18,,,
 005b120c,ScheduleScreen_ListMove,,,
+005b2d64,FUN_005b2d64,,,
 005b2e9c,ScheduleScreen_BuildList,,,
 005b35e0,ScheduleScreen_CompleteEvent,,,
 005b3860,ScheduleScreen_ListShow,,,
 005b39b0,FUN_005b39b0,,,
 005b3a04,ScheduleScreen_ListJump,,,
+005b3c90,FUN_005b3c90,,,
 005b3d84,FUN_005b3d84,,,
 005b40dc,FUN_005b40dc,,,
 005b4168,ScheduleScreen_Draw,,,
@@ -8017,6 +8131,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 005b4aec,FUN_005b4aec,_ZN9Unk5B4AECC1Ev,,
 005b4b44,FUN_005b4b44,,,
 005b4b48,FUN_005b4b48,,,
+005b4b4c,FUN_005b4b4c,,,
 005b4b80,FUN_005b4b80,,,
 005b4d10,SfxStopMgr_StopByPosAndId,_ZN10SfxStopMgr14StopByPosAndIdEjP5Vec3f,,
 005b4e24,ScheduleData_Load,,,
@@ -8461,6 +8576,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 005db214,FUN_005db214,,,
 005db6dc,FUN_005db6dc,,,
 005dc810,FUN_005dc810,_ZN13Unk63B768Base12FUN_005dc810Ev,,"slot 8 of the vtables at 0x63B768 and 0x63B9FC"
+005dc82c,FUN_005dc82c,,,
 005dc838,FUN_005dc838,,,
 005dc83c,FUN_005dc83c,,,
 005dc840,FUN_005dc840,,,
@@ -8550,6 +8666,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 005e5b08,FUN_005e5b08,,,
 005e5c64,FUN_005e5c64,,,
 005e6140,FUN_005e6140,_ZN9Unk63BC4C8vfunc_10Ev,,"slot 4 of the vtable at 0x63BC4C"
+005e63a4,FUN_005e63a4,,,
 005e6600,FUN_005e6600,,,
 005e6638,FUN_005e6638,,,
 005e6704,FUN_005e6704,_ZN9Unk63BCE48vfunc_48EP14Unk63BBB4Shapei,,"slot 18 of the vtable at 0x63BCE4"
@@ -8560,6 +8677,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 005e6c20,FUN_005e6c20,,,
 005e6cc8,FUN_005e6cc8,,,
 005e6cd8,FUN_005e6cd8,,,
+005e6ce8,FUN_005e6ce8,,,
 005e6dc0,FUN_005e6dc0,,,
 005e6dd0,FUN_005e6dd0,,,
 005e6ec0,FUN_005e6ec0,,,
@@ -8607,6 +8725,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 005ebe74,FUN_005ebe74,_ZN9Unk63BE008vfunc_50Ev,,"slot 20 of the vtable at 0x63BE00"
 005ebe90,FUN_005ebe90,,,
 005ebf00,FUN_005ebf00,,,
+005ec030,FUN_005ec030,,,
 005ec03c,FUN_005ec03c,,,
 005ec048,FUN_005ec048,_ZN9Unk63BE8C8vfunc_34Ev,Unk63BE8C_vfunc_34,"slot 13 of the vtable at 0x63BE8C; ambiguous: a lone branch, the shape of 89 game functions, and no placed caller, table or literal pool, specific callee or location string names it"
 005ec04c,FUN_005ec04c,_ZN9Unk63BE8C8vfunc_3CEPvS0_i,,"slot 15 of the vtable at 0x63BE8C"
@@ -8641,6 +8760,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 005eca2c,FUN_005eca2c,,,
 005ecb30,FUN_005ecb30,,,
 005ecb6c,FUN_005ecb6c,,,
+005ece98,FUN_005ece98,,,
 005ecf30,FUN_005ecf30,,,
 005ed1a4,FUN_005ed1a4,,,
 005ed96c,FUN_005ed96c,_ZN9Unk63BFF012FUN_005ed96cEP4MtxF,,"slot 4 of the vtable at 0x63BFF0"
@@ -8652,6 +8772,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 005ee568,FUN_005ee568,_ZN9Unk63BD588vfunc_3CEPvS0_i,,"slot 15 of the vtable at 0x63BD58"
 005ee604,FUN_005ee604,_ZN9Unk63C03012FUN_005ee604Ei,,"called by slot 15 of the vtable at 0x63BD58 with this"
 005ee720,Unk63C030_vfunc_34,_ZN9Unk63C0308vfunc_34Ev,,
+005ee844,FUN_005ee844,_ZN9Unk63C03012FUN_005ee844Ev,,
 005eea08,FUN_005eea08,_ZN9Unk63C03012FUN_005eea08EP16Unk63C030Visitor,Unk63C030_vfunc_08,"byte match with this counterpart; ambiguous: 0 zeldaret functions and 5 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 005eea20,Unk63C030_vfunc_30,_ZN9Unk63C0308vfunc_30Ev,,
 005eed38,FUN_005eed38,,,
@@ -8689,12 +8810,15 @@ vaddr,name,mangled,candidate,candidate_evidence
 005f1410,FUN_005f1410,,,
 005f1648,FUN_005f1648,,,
 005f16f4,FUN_005f16f4,,,
+005f1748,FUN_005f1748,,,
 005f1754,FUN_005f1754,,,
 005f1790,FUN_005f1790,,,
 005f17ec,FUN_005f17ec,,,
+005f1830,FUN_005f1830,,,
 005f1848,FUN_005f1848,,,
 005f1864,Unk63C168_vfunc_1C,_ZN9Unk63C1688vfunc_1CEPv,,
 005f21b4,FUN_005f21b4,,,
+005f226c,FUN_005f226c,,,
 005f2284,FUN_005f2284,,,
 005f22bc,FUN_005f22bc,,,
 005f230c,FUN_005f230c,,,
@@ -8732,16 +8856,22 @@ vaddr,name,mangled,candidate,candidate_evidence
 005f3328,Unk63C1F8_Dtor,_ZN9Unk63C1F8D1Ev,,
 005f3350,FUN_005f3350,_ZN9Unk63C2288vfunc_20Ev,,
 005f3374,Unk63C228_vfunc_1C,_ZN9Unk63C2288vfunc_1CEPv,,
+005f3428,FUN_005f3428,,,
 005f3478,FUN_005f3478,_ZN9Unk63C228C1Ev,,
 005f34b0,Unk63C228_Dtor,_ZN9Unk63C228D1Ev,,
 005f34b4,Unk63C258_vfunc_08,_ZN9Unk63C2588vfunc_08E5Vec3f,,
 005f37d4,FUN_005f37d4,_ZN9Unk63C2588vfunc_20Ev,,
+005f37d8,FUN_005f37d8,,,
+005f37f0,FUN_005f37f0,,,
 005f3808,FUN_005f3808,,,
 005f386c,FUN_005f386c,,,
 005f38c0,Unk63C258_vfunc_1C,_ZN9Unk63C2588vfunc_1CEPv,,
 005f3b8c,FUN_005f3b8c,,,
 005f3bdc,FUN_005f3bdc,,,
+005f3be8,FUN_005f3be8,,,
 005f3c00,FUN_005f3c00,,,
+005f3c1c,FUN_005f3c1c,,,
+005f3c34,FUN_005f3c34,,,
 005f3c60,FUN_005f3c60,,,
 005f3c8c,FUN_005f3c8c,_ZN9Unk63C2588vfunc_0CEv,,
 005f3c90,FUN_005f3c90,,,
@@ -8784,6 +8914,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 005f51e4,FUN_005f51e4,_ZN9Unk63C3288vfunc_20Ev,,
 005f51e8,FUN_005f51e8,,,
 005f5204,FUN_005f5204,,,
+005f5230,FUN_005f5230,,,
 005f5290,FUN_005f5290,,,
 005f52bc,FUN_005f52bc,,,
 005f52f0,FUN_005f52f0,,,
@@ -8814,12 +8945,14 @@ vaddr,name,mangled,candidate,candidate_evidence
 005f5a84,FUN_005f5a84,,,
 005f5ae8,Unk63C3BC_vfunc_20,_ZN9Unk63C3BC8vfunc_20Ev,,
 005f5b14,FUN_005f5b14,,,
+005f5b78,FUN_005f5b78,,,
 005f5b88,FUN_005f5b88,,,
 005f5bf0,FUN_005f5bf0,,,
 005f5c04,FUN_005f5c04,,,
 005f5cac,FUN_005f5cac,,,
 005f6180,FUN_005f6180,,,
 005f61e8,FUN_005f61e8,,,
+005f622c,FUN_005f622c,,,
 005f6238,FUN_005f6238,,,
 005f6460,Unk63C3BC_vfunc_1C,_ZN9Unk63C3BC8vfunc_1CEPv,,
 005f6b48,FUN_005f6b48,,,
@@ -8841,6 +8974,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 005f7e80,FUN_005f7e80,_ZN9Unk63C4708vfunc_20Ev,,
 005f7e84,FUN_005f7e84,,,
 005f7eac,FUN_005f7eac,,,
+005f7ed8,FUN_005f7ed8,,,
 005f7f38,FUN_005f7f38,,,
 005f7f64,FUN_005f7f64,,,
 005f7fc0,FUN_005f7fc0,,,
@@ -8859,8 +8993,10 @@ vaddr,name,mangled,candidate,candidate_evidence
 005f8438,FUN_005f8438,_ZN9Unk63C4A4C1Ev,,
 005f846c,Unk63C4A4_Dtor,_ZN9Unk63C4A4D1Ev,,
 005f8494,Unk63C4D8_vfunc_08,_ZN9Unk63C4D88vfunc_08E5Vec3f,,
+005f84b4,FUN_005f84b4,,,
 005f84d4,FUN_005f84d4,,,
 005f8588,Unk63C4D8_vfunc_1C,_ZN9Unk63C4D88vfunc_1CEPv,,
+005f8660,FUN_005f8660,,,
 005f868c,FUN_005f868c,_ZN9Unk63C4D8C1Ev,,
 005f86c8,Unk63C4D8_Dtor,_ZN9Unk63C4D8D1Ev,,
 005f86cc,Unk63C508_vfunc_08,_ZN9Unk63C5088vfunc_08E5Vec3f,,
@@ -8869,6 +9005,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 005f8764,Unk63C508_Dtor,_ZN9Unk63C508D1Ev,,
 005f8768,Unk63C538_vfunc_08,_ZN9Unk63C5388vfunc_08E5Vec3f,,
 005f8788,Unk63C538_vfunc_1C,_ZN9Unk63C5388vfunc_1CEPv,,
+005f87f0,FUN_005f87f0,_ZN9Unk63C538C1Ev,,
 005f8810,Unk63C538_Dtor,_ZN9Unk63C538D1Ev,,
 005f8814,Unk63C568_vfunc_08,_ZN9Unk63C5688vfunc_08E5Vec3f,,
 005f8834,Unk63C568_vfunc_1C,_ZN9Unk63C5688vfunc_1CEPv,,
@@ -8912,6 +9049,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 005fb2f8,Unk63C70C_Dtor,_ZN9Unk63C70CD1Ev,,
 005fb378,FUN_005fb378,,,
 005fb550,FUN_005fb550,,,
+005fb564,FUN_005fb564,,,
 005fb598,FUN_005fb598,_ZN9Unk5FB598C1Ev,,
 005fb5ac,FUN_005fb5ac,,,
 005fbe68,FUN_005fbe68,,,
@@ -9004,10 +9142,13 @@ vaddr,name,mangled,candidate,candidate_evidence
 006024d8,FUN_006024d8,,,
 0060252c,Unk63CCAC_Dtor,_ZN9Unk63CCACD1Ev,,
 006025a4,FUN_006025a4,_ZN9Unk63CCDC8vfunc_08EP12Unk63CCDCObj,,
+006025bc,FUN_006025bc,,,
 006025d4,FUN_006025d4,,,
 00602604,FUN_00602604,,,
 00602634,FUN_00602634,,,
+0060264c,FUN_0060264c,,,
 00602674,Unk63CD18_vfunc_1C,_ZN9Unk63CD188vfunc_1CEPv,,
+0060276c,FUN_0060276c,,,
 00602794,FUN_00602794,,,
 006027f8,Unk63CD18_Dtor,_ZN9Unk63CD18D1Ev,,
 006027fc,FUN_006027fc,,,
@@ -9023,6 +9164,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 006030a0,FUN_006030a0,,,
 006030bc,Unk63CD78_vfunc_1C,_ZN9Unk63CD788vfunc_1CEPv,,
 006031b0,Unk63CD78_vfunc_28,_ZN9Unk63CD788vfunc_28Ei,,
+00603200,FUN_00603200,_ZN9Unk63CD78C1Ev,,
 00603220,Unk63CD78_Dtor,_ZN9Unk63CD78D1Ev,,
 00603224,Unk63CDBC_vfunc_08,_ZN9Unk63CDBC8vfunc_08E5Vec3f,,
 00603244,Unk63CDBC_vfunc_1C,_ZN9Unk63CDBC8vfunc_1CEPv,,
@@ -9221,6 +9363,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0060a7a4,FUN_0060a7a4,,,
 0060a7d0,FUN_0060a7d0,,,
 0060a7e0,FUN_0060a7e0,,,
+0060a7f0,FUN_0060a7f0,,,
 0060a7fc,FUN_0060a7fc,,,
 0060a8c8,FUN_0060a8c8,_ZN9Unk63A5D08vfunc_4CEii,,"slot 19 of the vtable at 0x63A5D0: a cell's position"
 0060a8e0,FUN_0060a8e0,_ZN9Unk63A6508vfunc_4CEii,,"slot 19 of the vtable at 0x63A650: a cell's position"
@@ -9228,6 +9371,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0060ad1c,FUN_0060ad1c,,,
 0060ad28,FUN_0060ad28,_ZN9Unk63AAE812FUN_0060ad28Ev,,"slot 0 of the vtable at 0x63AAE8: returns 0x13C, the size of a UiWidget; a mov-and-return many functions share"
 0060ad30,FUN_0060ad30,_ZN9Unk63AAFC12FUN_0060ad30EPv,Unk63AAFC_GetSize,"slot 0 of the vtable at 0x63AAFC: returns 364, the size of a Unk63AB30; a mov-and-return many functions share"
+0060ad38,FUN_0060ad38,,,
 0060ad44,FUN_0060ad44,,,
 0060ade8,FUN_0060ade8,,,
 0060adf0,FUN_0060adf0,,,
@@ -9293,6 +9437,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0060c6f0,FUN_0060c6f0,,,
 0060c718,FUN_0060c718,,,
 0060c724,FUN_0060c724,,,
+0060c730,FUN_0060c730,,,
 0060c738,FUN_0060c738,,,"""a function of its own: 0x60C730 ends in a tail call to it, which --branchnop made a NOP"""
 0060c7c0,FUN_0060c7c0,_ZN9Unk63B4308vfunc_08EiP14Unk63B3A8Entryf,,
 0060c824,FUN_0060c824,_ZN9Unk63B4448vfunc_14EPvjPKciii,,
@@ -9345,6 +9490,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0060fb1c,FUN_0060fb1c,,,
 0060fb24,FUN_0060fb24,,,
 0060fb2c,FUN_0060fb2c,,,
+00610034,FUN_00610034,,,
 00610040,FUN_00610040,,,
 006106e4,FUN_006106e4,_ZN9Unk63BADC8vfunc_08Ev,,
 006106f4,FUN_006106f4,_ZN9Unk63BBB48vfunc_20Ev,,slot 8 of the vtables at 0x63BBB4 and 0x63BE00
@@ -9352,6 +9498,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 006107ac,FUN_006107ac,_ZN9Unk63BE0C12FUN_006107acEv,,
 00610800,FUN_00610800,_ZN9Unk63BBB48vfunc_24Ev,,"slot 9 of the vtables at 0x63BBB4, 0x63BCE4 and 0x63BE00"
 00610808,FUN_00610808,_ZN9Unk63BBB48vfunc_30Ev,,"slot 12 of the vtables at 0x63BBB4, 0x63BCE4 and 0x63BE00"
+00610810,FUN_00610810,,,
 0061081c,FUN_0061081c,,,
 00610830,FUN_00610830,,,
 00610858,FUN_00610858,_ZN9Unk63BCE412FUN_00610858Ev,,"slot 8 of the vtable at 0x63BCE4"
@@ -9376,14 +9523,17 @@ vaddr,name,mangled,candidate,candidate_evidence
 00610a80,FUN_00610a80,,,
 00610a88,FUN_00610a88,,,
 00610ab0,FUN_00610ab0,,,
+00610ad4,FUN_00610ad4,_ZN9Unk63C0708vfunc_18Ev,,
 00610ad8,FUN_00610ad8,,,
 00610ae0,FUN_00610ae0,,,
 00610ae8,FUN_00610ae8,,,
 00610b80,FUN_00610b80,,,
+00610c9c,FUN_00610c9c,,,
 00610cc8,FUN_00610cc8,,,
 00610cf8,FUN_00610cf8,,,
 00610d20,FUN_00610d20,,,
 00611130,FUN_00611130,,,
+006111bc,FUN_006111bc,,,
 006111c8,FUN_006111c8,,,
 00611208,FUN_00611208,,,
 00611230,FUN_00611230,,,
@@ -9393,8 +9543,12 @@ vaddr,name,mangled,candidate,candidate_evidence
 0061142c,FUN_0061142c,,,
 00611484,FUN_00611484,,,
 00611c50,FUN_00611c50,,,
+00611c6c,FUN_00611c6c,,,
+00611c78,FUN_00611c78,,,
+00611c84,FUN_00611c84,,,
 00611e78,FUN_00611e78,_ZN9Unk63C8448vfunc_10EffPK15Unk63C844Circleb,,
 00612004,FUN_00612004,_ZN9Unk63C8648vfunc_10EffPK13Unk63CF28Rectj,,
+006121dc,FUN_006121dc,_ZN9Unk63CAA012FUN_006121dcEhPKc,,
 006121e8,FUN_006121e8,,,
 006122e0,FUN_006122e0,,,
 006122f8,FUN_006122f8,,,
@@ -9518,6 +9672,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00614088,FUN_00614088,,,
 006140a4,FUN_006140a4,,,
 006140a8,FUN_006140a8,,,
+006141d0,FUN_006141d0,_ZThn12_N9Unk63C86416Visitor_vfunc_08Ev,,slot 2 of the vtable at 0x63C8F8
 006141dc,FUN_006141dc,,,
 006141e0,FUN_006141e0,,,
 00614220,FUN_00614220,,,
@@ -9684,6 +9839,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0061ba68,Camera_SetTargetActor,,,
 0061bb2c,FUN_0061bb2c,,Camera_GetQuakeOffset,mm's body on the camera's quake offset
 0061bb48,FUN_0061bb48,,,
+0061bb7c,FUN_0061bb7c,,Camera_GetCamDirPitch,"byte match with this counterpart: it returns camDir.x (0x61BB7C); ambiguous: two of mm's functions have its code shape, and no placed caller, table or literal pool names it"
 0061bb88,FUN_0061bb88,,,
 0061bd64,FUN_0061bd64,,,
 0061c08c,FUN_0061c08c,,,

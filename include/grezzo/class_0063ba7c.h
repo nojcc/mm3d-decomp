@@ -25,15 +25,34 @@ struct Unk131970 {
     /* 0x14 */ u32 longest;
 }; // size = 0x18
 
+// Two display buffers of one format, size and place, which of them is current, and the buffer a screen capture copies
+// from. Unk1D6F7C has three, at +0x24, +0x50 and +0x7C.
+struct Unk1254B0 {
+    /* 0x00 */ u8 initialized;
+    /* 0x01 */ s8 index;
+    /* 0x04 */ u32 names[2];
+    /* 0x0C */ u32 addresses[2];
+    /* 0x14 */ u32 format;
+    /* 0x18 */ s32 width;
+    /* 0x1C */ s32 height;
+    /* 0x20 */ u32 location;
+    /* 0x24 */ char unk_24[0x4];
+    /* 0x28 */ struct Unk1361BC* source; // the buffer whose attachments are copied
+}; // size = 0x2C
+
 // What D_006A3A48.unk_04 points to (FUN_001d6f7c returns it), as far as matched code reads it.
 struct Unk1D6F7C {
     virtual void vfunc_00();
     virtual void vfunc_04();
     virtual void vfunc_08(void* p); // FUN_001159dc calls it
 
-    /* 0x004 */ char unk_004[0xA8];
+    /* 0x004 */ char unk_004[0x20];
+    /* 0x024 */ Unk1254B0 targets[3];     // FUN_00115a30 copies unk_A8 to them
+    /* 0x0A8 */ struct Unk1361BC* unk_A8; // whose color attachment the screen captures copy
     /* 0x0AC */ Unk131970 unk_AC;
-    /* 0x0C4 */ char unk_0C4[0x10];
+    /* 0x0C4 */ char unk_0C4[0x1];
+    /* 0x0C5 */ u8 unk_C5; // the captures halve the size and skip 0x1E00 when set
+    /* 0x0C6 */ char unk_0C6[0xE];
     /* 0x0D4 */ OsCriticalSection unk_D4;
     /* 0x0E0 */ OsLightEvent unk_E0;
     /* 0x0E8 */ char unk_0E8[0x8];
@@ -46,13 +65,16 @@ struct Unk1D6F7C {
 };
 
 extern "C" {
-void FUN_00137cf8(Unk137CF8* list, Unk156568Node** node); // 0x137CF8: pushes *node
-void FUN_00156568(Unk1D6F7C* self, void* ptr);            // 0x156568
-void FUN_001251b0(Unk1D6F7C* self, void* ptr);            // 0x1251B0: the same for the list at +0x110
-void FUN_00131d00(Unk1D6F7C* self, void* ptr);            // 0x131D00: the same for the list at +0x130
-void FUN_00140bc4(Unk1D6F7C* self, void* ptr);            // 0x140BC4: the same for the list at +0x150
-void FUN_00131968(Unk1D6F7C* self);                       // 0x131968: ends the frame's command list
-void FUN_00131970(Unk131970* self);                       // 0x131970
+void FUN_00137cf8(Unk137CF8* list, Unk156568Node** node);           // 0x137CF8: pushes *node
+void FUN_00156568(Unk1D6F7C* self, void* ptr);                      // 0x156568
+void FUN_001251b0(Unk1D6F7C* self, void* ptr);                      // 0x1251B0: the same for the list at +0x110
+void FUN_00131d00(Unk1D6F7C* self, void* ptr);                      // 0x131D00: the same for the list at +0x130
+void FUN_00140bc4(Unk1D6F7C* self, void* ptr);                      // 0x140BC4: the same for the list at +0x150
+void FUN_00131968(Unk1D6F7C* self);                                 // 0x131968: ends the frame's command list
+void FUN_00131970(Unk131970* self);                                 // 0x131970
+void FUN_001254b0(Unk1254B0* self, u32 flags, s32 a, s32 b, s32 c); // 0x1254B0
+void FUN_00115a30(Unk1D6F7C* self, u32 mask);                       // 0x115A30
+void FUN_00115d58(Unk1254B0* self, u32 format, s32 width, s32 height, u32 location); // 0x115D58
 }
 
 struct Unk63BA7C {

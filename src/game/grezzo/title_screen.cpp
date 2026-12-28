@@ -1,6 +1,8 @@
 /* armcc 5.04 b82 matched TU. */
 /* The title's screen (TitleScreen, include/z3Dui.h; vtable 0x63A350). No assert string names the file, so the name
- * is a placeholder (docs/grezzo_classes.md). No zeldaret counterpart. */
+ * is a placeholder (docs/grezzo_classes.md). No zeldaret counterpart.
+ * FUN_005a82fc (0x5A82FC) and FUN_005a8314 (0x5A8314), which En_Mag's update calls (0x39F634, 0x39F3B8), play the
+ * select and the in animation once. */
 #include "global.h"
 #include "grezzo/class_0063a0dc.h"
 
@@ -48,6 +50,14 @@ void FUN_005a8400(TitleScreen* self) {
     }
     self->animPlayer = (UiAnimPlayer*)UiLayout_FindPlayer(self->pressStart, "main");
     FUN_00179e40(self->animPlayer);
+}
+
+void FUN_005a82fc(TitleScreen* self) {
+    UiAnimPlayer_Play(self->animPlayer, self->anims[TITLE_ANIM_SELECT], 0, 0.0f);
+}
+
+void FUN_005a8314(TitleScreen* self) {
+    UiAnimPlayer_Play(self->animPlayer, self->anims[TITLE_ANIM_IN], 0, 0.0f);
 }
 
 extern "C" {

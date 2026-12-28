@@ -2,13 +2,7 @@
 /* FUN_005f5a84 (0x5F5A84): plays an animation, from its start or its end, unless it is playing. FUN_005f5b14
  * (0x5F5B14): plays an animation, from its start or its end, unless it is playing. Written from the game's code. */
 #include "global.h"
-
-typedef struct Unk5F5A84 {
-    /* 0x000 */ char unk_000[0x1CC];
-    /* 0x1CC */ UiAnimPlayer* player;
-    /* 0x1D0 */ char unk_1D0[0x58];
-    /* 0x228 */ UiAnim* anim;
-} Unk5F5A84;
+#include "unk_5f5a84.h"
 
 typedef struct Unk5F5B14 {
     /* 0x000 */ char unk_000[0x1CC];

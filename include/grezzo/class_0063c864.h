@@ -7,7 +7,15 @@
 #include "global.h"
 #include "grezzo/class_0063cf28.h"
 
-struct Unk63C864 : Unk63CC14Obj {
+// The base at +0xC, a visitor of a message's elements (docs/message.md): its vtable for this class is at 0x63C8F8, 29
+// slots. Slot 0 is this class's vfunc_18 (0x5FE4AC, a thunk). Only the first three slots are declared.
+struct Unk63C8F8Visitor {
+    virtual void vfunc_18();         // [0]
+    virtual void Visitor_vfunc_04(); // [1]
+    virtual void Visitor_vfunc_08(); // [2]
+};
+
+struct Unk63C864 : Unk63CC14Obj, Unk63C8F8Visitor {
     virtual ~Unk63C864();    // [0] 0x5FEEE0, [1] 0
     virtual void vfunc_08(); // [2] 0
     virtual void vfunc_0C(); // [3] 0x61206C
@@ -38,8 +46,11 @@ struct Unk63C864 : Unk63CC14Obj {
     virtual void vfunc_6C(); // [27] 0x5FE8B8
     virtual void vfunc_70(); // [28] 0x5FECEC
     virtual void vfunc_74(); // [29] 0x5FEC84
+    // The visitor's slot 2, 0x6141D0: calls vfunc_1C. Which of this vtable's slots it fills is not known (--vfe left
+    // them 0).
+    virtual void Visitor_vfunc_08();
 
-    /* 0x00C */ char unk_00C[0x18];
+    /* 0x010 */ char unk_010[0x14];
     /* 0x024 */ void* unk_024;
 };
 

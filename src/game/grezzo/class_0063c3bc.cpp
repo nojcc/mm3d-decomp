@@ -62,9 +62,24 @@ void FUN_005f58e0(Unk63C3BC* self, bool visible) {
     UiWidgetPlace_SetVisible(&self->unk_248->place, visible);
 }
 
+// 0x5F5B78: sets the frame of the item set's player.
+void FUN_005f5b78(Unk63C3BC* self, s32 frame) {
+    UiAnimPlayer_SetFrame(self->unk_19C, frame);
+}
+
 // 0x5F61E8
 void FUN_005f61e8(Unk63C3BC* self, bool visible) {
     UiWidgetPlace_SetVisible(&self->unk_230->place, visible);
+}
+
+// 0x5F622C
+UiLayout* FUN_005f622c(Unk63C3BC* self) {
+    return self->widget->layout;
+}
+
+// 0x6111BC
+f32 FUN_006111bc(Unk63C3BC* self) {
+    return self->unk_240->unk_08C.translate.x;
 }
 
 // 0x5F6B48

@@ -2,11 +2,8 @@
 /* FUN_001996cc (0x1996CC): copies the values into the buffer's part, and waits. Written from the game's code. */
 #include "global.h"
 #include "sdk/time.h"
+#include "unk_1996cc.h"
 
-struct Unk1996CCBuffer {
-    u32 ids[6];
-    u8 twice, which;
-};
 struct Unk1996CCInfo {
     char x[44];
     u32 size, offset;

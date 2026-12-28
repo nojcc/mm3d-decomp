@@ -16,8 +16,9 @@ struct Unk63C228 : Unk63C814 {
 };
 
 extern "C" {
-extern const char* D_00656564[]; // "main", "blink", "shape"
-extern const char* D_00656570[]; // "blink_ani", "fall_ani00", "rise_ani00", "deform_ani00"
+extern const char* D_00656564[];              // "main", "blink", "shape"
+extern const char* D_00656570[];              // "blink_ani", "fall_ani00", "rise_ani00", "deform_ani00"
+void FUN_005f3428(Unk63C228* self, u8 state); // 0x5F3428: players[2] and anims[3]
 }
 
 #endif

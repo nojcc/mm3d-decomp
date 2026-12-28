@@ -1,19 +1,7 @@
 /* armcc 5.04 b82 matched TU. */
 /* FUN_005a1cf0 (0x5A1CF0): the constructor of the button's state. Written from the game's code. */
 #include "global.h"
-
-struct Unk179888 {
-    Unk179888();
-    char x[156];
-};
-struct Unk5A1CF0 {
-    Unk5A1CF0();
-    u32 a;
-    Unk179888 parts[2];
-    u32 unk_13C, unk_140, unk_144, unk_148, unk_14C, unk_150;
-    u8 unk_154, unk_155, unk_156, unk_157, unk_158, unk_159;
-    u16 unk_15A;
-};
+#include "unk_5a1cf0.h"
 
 extern "C" {
 

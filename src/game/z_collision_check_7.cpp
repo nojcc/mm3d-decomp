@@ -3,7 +3,8 @@
  * src/code/z_collision_check.c. CollisionCheck_ApplyDamageJntSph. The element stride is 0x50, ColliderJntSphElement,
  * which is what distinguishes it from ApplyDamageTris. The per-element call is 0x508E18.
  * The collider passed on is the argument `col`: `&jntSph->base` is that same pointer, and armcc then
- * keeps only one copy of it. */
+ * keeps only one copy of it.
+ * CollisionCheck_ApplyDamageSphere (0x508E10) is slot 4 of sApplyDamageFuncs (0x668830). */
 #include "global.h"
 
 extern "C" {
@@ -19,5 +20,11 @@ void CollisionCheck_ApplyDamageJntSph(PlayState* play, CollisionCheckContext* co
             FUN_00508e18(play, colChkCtx, col, &jntSph->elements[i].base);
         }
     }
+}
+
+void CollisionCheck_ApplyDamageSphere(PlayState* play, CollisionCheckContext* colChkCtx, Collider* col) {
+    ColliderSphere* sph = (ColliderSphere*)col;
+
+    FUN_00508e18(play, colChkCtx, &sph->base, &sph->elem);
 }
 }

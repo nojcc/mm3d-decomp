@@ -3,7 +3,9 @@
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_Demo_Tre_Lgt/z_demo_tre_lgt.c.
  * DemoTreLgt_Animate. `this` is `self`. The flash plays at world.pos, and the skeleton update is
  * FUN_005a916c, which takes the play state. DemoTreLgt_Wait is NON_MATCHING: its Animation_OnFrame is FUN_004cfac0
- * with 2/3, the chest's frame comes from FUN_004ab850, and SkelCurve_SetAnim is FUN_005a901c with no morph. */
+ * with 2/3, the chest's frame comes from FUN_004ab850, and SkelCurve_SetAnim is FUN_005a901c with no morph.
+ * FUN_004990f4 is mm's DemoTreLgt_Update; mm's sActionFuncs is read from the game's data at 0x668C04
+ * (sDemoTreLgtActionFuncs). */
 #include "game/actors/Demo_Tre_Lgt/z_demo_tre_lgt.h"
 
 #include "game/actors/En_Box/z_en_box.h"
@@ -64,4 +66,10 @@ void DemoTreLgt_Wait(DemoTreLgt* self, PlayState* play) {
     }
 }
 #endif
+
+void FUN_004990f4(Actor* thisx, PlayState* play) {
+    DemoTreLgt* self = (DemoTreLgt*)thisx;
+
+    sDemoTreLgtActionFuncs[self->action](self, play);
+}
 }

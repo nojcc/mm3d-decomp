@@ -26,6 +26,9 @@
  * - Player_StartMode_Telescope: the frame counts are 30, 3 and 30 (mm's 20, 2 and 20; 20 fps to 30 fps), scene 0x73
  *   shares the first branch (0x3EFF08), and it also calls FUN_001e4388 and FUN_001e4518 with (0, 0.0f) and clears
  *   unk_11E00 (0x3EFF58-0x3EFF6C). FUN_002218c8 is the telescope's update.
+ * - Player_Action_StartWarpSongArrive: the delay is 60 frames (mm's 40, scaled for 30 fps, 0x4919C4) and
+ *   Actor_Spawn takes MM3D's extra argument, 1. FUN_00417334 is mm's Player_Action_WaitForCutscene and
+ *   FUN_001d2ec8 its Player_SetAction. Demo_Kankyo is actor 0x3A in MM3D.
  * FUN_00234cd8 (0x234CD8) is the action FUN_0022f83c sets: when the animation ends, it goes back to FUN_0022f83c or on
  * to FUN_001fc924, with the form's animation from D_0068F20C. It is written from the game's code. */
 #include "global.h"
@@ -291,5 +294,12 @@ s32 Player_InflictDamage(PlayState* play, s32 damage) {
     }
 
     return false;
+}
+
+void Player_Action_StartWarpSongArrive(Player* self, PlayState* play) {
+    FUN_001d2ec8(play, self, (void*)FUN_00417334, 0);
+    self->av2.csDelayTimer = 60;
+
+    Actor_Spawn(&play->actorCtx, play, ACTOR_DEMO_KANKYO, 0.0f, 0.0f, 0.0f, 0, 0, 0, 0x10, 1);
 }
 }

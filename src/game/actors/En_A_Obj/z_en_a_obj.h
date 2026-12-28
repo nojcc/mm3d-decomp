@@ -21,6 +21,8 @@ typedef struct EnAObj {
 } EnAObj;                    // size = 0x258
 
 void FUN_003c9a6c(Actor* thisx, PlayState* play); // 0x3C9A6C, mm's EnAObj_Destroy
+void FUN_0056d150(EnAObj* self, PlayState* play); // 0x56D150, as mm's EnAObj_Idle
+void FUN_005681fc(EnAObj* self, PlayState* play); // 0x5681FC: FUN_0056d150's next action
 
 #ifdef __cplusplus
 }

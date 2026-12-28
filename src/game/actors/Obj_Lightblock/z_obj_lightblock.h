@@ -25,6 +25,7 @@ typedef struct ObjLightblock {
 
 void ObjLightblock_Wait(ObjLightblock* self, PlayState* play);         // 0x582D48
 void ObjLightblock_PlayCutscene(ObjLightblock* self, PlayState* play); // 0x340B3C
+void FUN_004ceb78(Actor* thisx, PlayState* play);                      // 0x4CEB78, mm's ObjLightblock_Update
 
 #ifdef __cplusplus
 }

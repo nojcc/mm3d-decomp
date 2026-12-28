@@ -101,6 +101,17 @@ typedef struct SCmdLightSettingList {
     /* 0x4 */ u32 offset;
 } SCmdLightSettingList; // size = 0x8
 
+typedef struct SCmdSkyboxSettings {
+    /* 0x0 */ u8 code;
+    /* 0x1 */ u8 data1;
+    /* 0x2 */ u8 unk_2; // MM3D's
+    /* 0x3 */ u8 unk_3; // MM3D's
+    /* 0x4 */ u8 skyboxId;
+    /* 0x5 */ u8 skyboxConfig;
+    /* 0x6 */ u8 envLightMode;
+    /* 0x7 */ char unk_7[0x1];
+} SCmdSkyboxSettings; // size = 0x8
+
 typedef struct SCmdSkyboxDisables {
     /* 0x0 */ u8 code;
     /* 0x1 */ u8 data1;
@@ -156,6 +167,7 @@ typedef union SceneCmd {
     /* 0x05 */ SCmdWindSettings windSettings;
     /* 0x08 */ SCmdRoomBehavior roomBehavior;
     /* 0x0F */ SCmdLightSettingList lightSettingList;
+    /* 0x11 */ SCmdSkyboxSettings skyboxSettings;
     /* 0x12 */ SCmdSkyboxDisables skyboxDisables;
     /* 0x15 */ SCmdSoundSettings soundSettings;
     /* 0x16 */ SCmdEchoSettings echoSettings;
@@ -163,6 +175,14 @@ typedef union SceneCmd {
     /* 0x19 */ SCmdRegionVisited regionVisited;
     /* 0x1C */ SCmdMapData mapData;
 } SceneCmd; // size = 0x8
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+s32 Scene_CommandSkyboxSettings(char* scene, struct PlayState* play, SceneCmd* cmd); // 0x4ECCB8
+#ifdef __cplusplus
+}
+#endif
 
 // SaveData.dungeonKeys' index, and the scenes of each dungeon (PlayState.sceneNum).
 #define DUNGEON_INDEX_WOODFALL_TEMPLE 0

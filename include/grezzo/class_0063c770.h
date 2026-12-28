@@ -13,7 +13,9 @@ struct Unk63C770 : Unk63C814 {
     virtual void vfunc_1C(void* arg);                                       // [7] 0x5FC0B4
     virtual void vfunc_20();                                                // [8] 0x5FBF78
 
-    /* 0x170 */ char unk_170[0x390];
+    /* 0x170 */ char unk_170[0x6];
+    /* 0x176 */ u8 unk_176; // the frame FUN_005fbfcc gives the seal's icon
+    /* 0x177 */ char unk_177[0x389];
     /* 0x500 */ void* unk_500;
     /* 0x504 */ void* widget;
     /* 0x508 */ void* layout;

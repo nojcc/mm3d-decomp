@@ -12,6 +12,7 @@ struct Unk63C104 {
 };
 
 extern "C" {
+extern Unk63C104 D_0072F7E0;                                    // 0x72F7E0: the one object
 void FUN_001162b4(Unk63C104* self);                             // 0x1162B4: frees the requests that are done
 bool FUN_00240de0(Unk63C104* self, const char* path, u32 arg2); // 0x240DE0: starts loading a file
 }

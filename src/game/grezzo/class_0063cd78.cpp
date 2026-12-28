@@ -5,6 +5,10 @@
 #include "grezzo/class_0063cd78.h"
 #include "grezzo/layout_names.h"
 
+Unk63CD78::Unk63CD78() {
+    player = NULL;
+}
+
 Unk63CD78::~Unk63CD78() {
 }
 

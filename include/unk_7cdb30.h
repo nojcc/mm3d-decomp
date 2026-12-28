@@ -7,6 +7,8 @@
 #include "types.h"
 #include "z3Daudio.h"
 
+struct PlayState;
+
 class Unk7CDB30 {
   public:
     static Unk7CDB30& Get() {
@@ -17,7 +19,10 @@ class Unk7CDB30 {
     ~Unk7CDB30();                              // 0x1D5348
     void FUN_00179cbc(s32 arg);                // 0x179CBC
     void FUN_00191db8(s32 frames);             // 0x191DB8
+    void FUN_00112d54(PlayState* play);        // 0x112D54
     void FUN_001b4170(u8 range, s32 a, s32 b); // 0x1B4170: tells each player from range's high four bits to its low
+    // Passes two values to FUN_0017d170 for player i.
+    void TellPlayer(s32 i, s32 a, s32 b);
 
   private:
     /* 0x00 */ SeqPlayerHandle unk_00[16];

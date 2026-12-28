@@ -6,6 +6,7 @@
  * larger: the sizes are the game's sEffectInfoTable's. sEffectContext is this file's .bss, placed at its address;
  * sEffectInfoTable is game data (symbols/data.csv). */
 #include "global.h"
+#include "z_eff_shield_particle.h"
 
 extern "C" {
 
@@ -20,10 +21,6 @@ extern "C" {
 typedef struct EffectSpark {
     /* 0x000 */ u32 unk_000[0x54C / 4];
 } EffectSpark; // size = 0x54C
-
-typedef struct EffectShieldParticle {
-    /* 0x000 */ u32 unk_000[0x1DC / 4];
-} EffectShieldParticle; // size = 0x1DC
 
 typedef struct EffectStatus {
     /* 0x0 */ u8 active;

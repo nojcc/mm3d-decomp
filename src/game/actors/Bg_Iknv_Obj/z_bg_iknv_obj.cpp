@@ -12,7 +12,7 @@
  * func_80BD7E0C is static because MM3D inlines it.
  * BgIknvObj_Init reaches the actor through thisx throughout, and takes play as play2, with mm's usual alias where mm's
  * own has `s32 pad;`: play2 goes to every call that takes play whole.
- */
+ * FUN_00473684 is mm's BgIknvObj_Update, unchanged. */
 #include "game/actors/Bg_Iknv_Obj/z_bg_iknv_obj.h"
 
 extern "C" {
@@ -163,5 +163,11 @@ void FUN_00473644(Actor* thisx, PlayState* play) {
         FUN_001fe898(self->model, &mtx);
         FUN_0020a898(self->model, 0);
     }
+}
+
+void FUN_00473684(Actor* thisx, PlayState* play) {
+    BgIknvObj* self = (BgIknvObj*)thisx;
+
+    self->actionFunc(self, play);
 }
 }

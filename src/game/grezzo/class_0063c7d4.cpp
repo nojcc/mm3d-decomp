@@ -5,7 +5,7 @@
 #include "grezzo/class_0063c7d4.h"
 
 Unk63C7D4::Unk63C7D4() {
-    unk_04 = 0;
+    state = 0;
     unk_08 = -1;
     unk_0C = -1;
     unk_10 = 0;

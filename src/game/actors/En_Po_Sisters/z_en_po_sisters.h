@@ -30,9 +30,14 @@ typedef struct EnPoSisters {
     /* 0x9E4 */ Color_RGBA8 color;
     /* 0x9E8 */ char unk_9E8[0xC0];
     /* 0xAA8 */ f32 megDistToPlayer;
-    /* 0xAAC */ char unk_AAC[0x24];
+    /* 0xAAC */ char unk_AAC[0x8];
+    /* 0xAB4 */ LightNode* lightNode;
+    /* 0xAB8 */ LightInfo lightInfo;
     /* 0xAD0 */ ColliderCylinder collider;
-    /* 0xB28 */ char unk_B28[0x58];
+    /* 0xB28 */ char unk_B28[0x30];
+    /* 0xB58 */ void* model;                  // MM3D's
+    /* 0xB5C */ struct ModelPair* unk_B5C[8]; // MM3D's
+    /* 0xB7C */ char unk_B7C[0x4];
 } EnPoSisters; // size = 0xB80, the profile's
 
 // From mm's z_en_po_sisters.h.
@@ -49,6 +54,7 @@ void FUN_00555bd4(EnPoSisters* self, PlayState* play);                        //
 void EnPoSisters_SpinToInvis(EnPoSisters* self, PlayState* play);             // 0x2FA38C
 void EnPoSisters_MegCloneWaitForSpinBack(EnPoSisters* self, PlayState* play); // 0x3031E8
 void EnPoSisters_AimlessIdleFlying2(EnPoSisters* self, PlayState* play);      // 0x570D80
+void EnPoSisters_Destroy(Actor* thisx, PlayState* play);                      // 0x4811EC
 
 #ifdef __cplusplus
 }

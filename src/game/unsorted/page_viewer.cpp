@@ -1,8 +1,8 @@
 /* armcc 5.04 b82 matched TU. */
-/* A book's pages on the screens (include/unk_158448.h): its draw (0x133C68), the buttons while a page is up (0x143AB8),
- * freeing the book (0x143D14) and taking its pages from the file (0x143DF0). show_two_by_index.cpp has two more, apart
- * because armcc would inline them here. No assert string names the file, so the name is a placeholder. Written from the
- * game's code: no zeldaret counterpart. */
+/* A book's pages on the screens (include/unk_158448.h): its constructor (0x12601C), its draw (0x133C68), the buttons
+ * while a page is up (0x143AB8), freeing the book (0x143D14) and taking its pages from the file (0x143DF0).
+ * show_two_by_index.cpp has two more, apart because armcc would inline them here. No assert string names the file, so
+ * the name is a placeholder. Written from the game's code: no zeldaret counterpart. */
 #include "unk_158448.h"
 #include "grezzo/class_0063a0dc.h"
 #include "grezzo/class_0063cedc.h"
@@ -30,6 +30,34 @@ static inline s32 ReadPages(Unk158448Page* pages, Unk158448Book* book) {
         cur = (u32*)((u8*)cur + size);
     }
     return count;
+}
+
+Unk158448::Unk158448()
+    : state(0), input(NULL), id(0), page(NULL), controls(NULL), previous(NULL), next(NULL), request(NULL), book(NULL),
+      bookSize(0) {
+    s32 i;
+
+    count = 0;
+    index = 0;
+    timer = 0;
+    pagePlayer = NULL;
+    arrowPlayer = NULL;
+    inAnim = NULL;
+    outAnim = NULL;
+    nextAnim = NULL;
+    previousAnim = NULL;
+    arrowInAnim = NULL;
+    arrowOutAnim = NULL;
+    for (i = 0; i < 2; i++) {
+        buttons[i] = NULL;
+    }
+    for (i = 0; i < 6; i++) {
+        views[i] = NULL;
+    }
+    for (i = 0; i < 8; i++) {
+        pages[i].data = NULL;
+        pages[i].size = 0;
+    }
 }
 
 extern "C" {

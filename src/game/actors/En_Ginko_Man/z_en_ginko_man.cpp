@@ -6,8 +6,7 @@
  * FUN_0022dc60 and FUN_004cfac0 with a step of 2.0f / 3 (the frame, 10.0f, is not scaled), and
  * Actor_ChangeAnimationByInfo is MM3D's second copy, Actor_ChangeAnimationByInfo2.
  * EnGinkoMan_SetupIdle is in z_en_ginko_man_2.cpp. Defined in this file, armcc inlines it into EnGinkoMan_BankAward2.
- * EnGinkoMan_SetupDialogue is out of line in EnGinkoMan_Stamp (0x4CAD20) and is not defined here: the function table
- * has no entry of its own for it (config/us/functions.csv counts it in the piece at 0x4CAC04).
+ * EnGinkoMan_SetupDialogue (0x4CAD20) is in z_en_ginko_man_2.cpp: EnGinkoMan_Stamp calls it.
  * EnGinkoMan_BankAward2 is mm's. */
 #include "game/actors/En_Ginko_Man/z_en_ginko_man.h"
 

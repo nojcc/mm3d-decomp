@@ -8,8 +8,8 @@
  * is FUN_004a3690 (an action function mm does not have) and to ENRAILSKB_ANIM_2 otherwise, and clears unk_1000.
  * func_80B70FF8 waits for unk_3F2 to pass 8 where mm waits for it to reach 6 (20 fps to 30 fps). func_80B716A8
  * (NON_MATCHING) begins with the half of mm's func_80B72880 that drops the skeleton's truce without the Captain's Hat
- * (calling FUN_0045d368, mm's func_80B70FA0), and inlines func_80B71D8C, func_80B7285C, func_80B72830 and
- * func_80B717C8 (static).
+ * (calling FUN_0045d368, mm's func_80B70FA0), and inlines the static func_80B71D8C, func_80B7285C and
+ * func_80B72830, and FUN_004bb81c (mm's func_80B717C8).
  * FUN_00430c48 (mm's EnRailSkb_Destroy) also frees the skeleton (0x430C60). */
 #include "game/actors/En_Rail_Skb/z_en_rail_skb.h"
 
@@ -195,14 +195,14 @@ void func_80B70FF8(EnRailSkb* self, PlayState* play) {
     Math_SmoothStepToS(&self->actor.shape.rot.y, self->actor.world.rot.y, 1, 0x71C, 0xB6);
 }
 
-#ifdef NON_MATCHING
-// 35 words off, registers only: armcc keeps 1 in a register for unk_3FE and func_80B72830's store (and builds
-// ACTOR_EN_RAIL_SKB from it, 1 + 0x1A0); the game materialises 1 at each and loads 0x1A1 from the pool.
-static void func_80B717C8(EnRailSkb* self) {
+void FUN_004bb81c(EnRailSkb* self) {
     self->unk_3F2 = 0;
     self->actionFunc = func_80B717E0;
 }
 
+#ifdef NON_MATCHING
+// 35 words off, registers only: armcc keeps 1 in a register for unk_3FE and func_80B72830's store (and builds
+// ACTOR_EN_RAIL_SKB from it, 1 + 0x1A0); the game materialises 1 at each and loads 0x1A1 from the pool.
 static void func_80B71D8C(EnRailSkb* self, PlayState* play, EnRailSkbUnkFunc unkFunc) {
     Actor* actor = play->actorCtx.actorLists[ACTORCAT_ENEMY].head;
 
@@ -252,7 +252,7 @@ void func_80B716A8(EnRailSkb* self, PlayState* play) {
             self->unk_400 = 0x13F5;
         }
         Actor_ChangeAnimationByInfo(&self->skelAnime, &sEnRailSkbAnimationInfo, ENRAILSKB_ANIM_12);
-        func_80B717C8(self);
+        FUN_004bb81c(self);
     } else if ((self->actor.xzDistToPlayer < 100.0f) && !(self->collider.base.acFlags & AC_HIT)) {
         Actor_OfferTalk(&self->actor, play, 100.0f);
     }

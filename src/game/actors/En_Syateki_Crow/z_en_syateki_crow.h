@@ -49,6 +49,7 @@ void EnSyatekiCrow_Fly(EnSyatekiCrow* self, PlayState* play);                  /
 void EnSyatekiCrow_Draw(Actor* thisx, PlayState* play);                        // 0x4DADD0
 void EnSyatekiCrow_WaitToMove(struct EnSyatekiCrow* self, PlayState* play);    // 0x4D40F4
 void EnSyatekiCrow_WaitForSignal(struct EnSyatekiCrow* self, PlayState* play); // 0x3C2BF0
+void FUN_004bc000(Actor* thisx, PlayState* play);                              // 0x4BC000, mm's EnSyatekiCrow_Destroy
 
 #ifdef __cplusplus
 }

@@ -3,7 +3,8 @@
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_Bg_Dblue_Waterfall/z_bg_dblue_waterfall.c.
  * Function body as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's frame counts and
  * steps (past 86 and under 75 frames for mm's 58 and 50; alpha steps of 3 for mm's 5), with a fountain sound MM3D plays
- * once the water is more than half visible. */
+ * once the water is more than half visible.
+ * FUN_004eff6c (0x4EFF6C) is mm's BgDblueWaterfall_Update. */
 #include "game/actors/Bg_Dblue_Waterfall/z_bg_dblue_waterfall.h"
 
 extern "C" {
@@ -85,5 +86,11 @@ void func_80B84F20(BgDblueWaterfall* self, PlayState* play) {
     if (self->unk_19E > 128) {
         Actor_PlaySfx(&self->actor, NA_SE_EV_FOUNTAIN);
     }
+}
+
+void FUN_004eff6c(Actor* thisx, PlayState* play) {
+    BgDblueWaterfall* self = (BgDblueWaterfall*)thisx;
+
+    self->actionFunc(self, play);
 }
 }

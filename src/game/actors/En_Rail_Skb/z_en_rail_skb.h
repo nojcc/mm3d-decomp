@@ -66,6 +66,7 @@ void func_80B71EA8(EnRailSkb* self, PlayState* play);           // 0x3D4444
 void EnRailSkb_Draw(Actor* thisx, PlayState* play);             // 0x48126C
 void func_80B713A4(EnRailSkb* self, PlayState* play);           // 0x3D41D4
 void func_80B717E0(EnRailSkb* self, PlayState* play);           // 0x400AE8
+void FUN_004bb81c(EnRailSkb* self);                             // 0x4BB81C
 
 typedef void (*EnRailSkbUnkFunc)(EnRailSkb*);
 void FUN_004a3690(EnRailSkb* self, PlayState* play); // 0x4A3690, the on-frame half of mm's func_80B713A4

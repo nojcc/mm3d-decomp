@@ -1,6 +1,5 @@
 // Treasure-chest light. From zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
-// src/overlays/actors/ovl_Demo_Tre_Lgt/z_demo_tre_lgt.h, as far as DemoTreLgt_Wait and
-// DemoTreLgt_Animate read it.
+// src/overlays/actors/ovl_Demo_Tre_Lgt/z_demo_tre_lgt.h, as far as the functions in this directory read it.
 #ifndef MM3D_Z_DEMO_TRE_LGT_H
 #define MM3D_Z_DEMO_TRE_LGT_H
 
@@ -18,6 +17,10 @@ typedef struct {
     /* 0xC */ f32 unkC;
 } DemoTreLgtInfo; // size = 0x10
 
+struct DemoTreLgt;
+
+typedef void (*DemoTreLgtActionFunc)(struct DemoTreLgt*, PlayState*);
+
 typedef struct DemoTreLgt {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ Unk63A3B8 skelAnime;
@@ -34,9 +37,12 @@ typedef struct DemoTreLgt {
 extern DemoTreLgtInfo D_808E1490[];
 // mm's sAnimations: MM3D's are animation indices, {4, 3}.
 extern s32 D_00668BFC[];
+// mm's sActionFuncs, at 0x668C04.
+extern DemoTreLgtActionFunc sDemoTreLgtActionFuncs[];
 
 void DemoTreLgt_Wait(DemoTreLgt* self, PlayState* play);    // 0x38C6E8
 void DemoTreLgt_Animate(DemoTreLgt* self, PlayState* play); // 0x38C5BC
+void FUN_004990f4(Actor* thisx, PlayState* play);           // 0x4990F4, mm's DemoTreLgt_Update
 
 #ifdef __cplusplus
 }

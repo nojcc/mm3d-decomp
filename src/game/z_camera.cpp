@@ -7,9 +7,9 @@
  * are static: MM3D inlines them and has no copy of its own. Camera_CalcAtForScreen keeps &camera->at in a local `at`,
  * as mm's other Camera_CalcAt functions do, and clamps atTarget.y with the comparison reversed (Grezzo's: greater
  * than the floor height plus 10, keep it). Camera_ChangeSettingFlags (NON_MATCHING) rejects settings >= 99, MM3D's
- * CAM_SET_MAX; func_800DF498 and Camera_UnsetStateFlag are static (MM3D inlines them). Camera_GetInputDirYaw and
- * Camera_GetCamDirYaw inline Camera_GetInputDir and Camera_GetCamDir, which are static here; Camera_SetTargetActor is
- * unchanged. */
+ * CAM_SET_MAX; func_800DF498 and Camera_UnsetStateFlag are static (MM3D inlines them). Camera_GetInputDirYaw,
+ * FUN_0061bb7c (mm's Camera_GetCamDirPitch) and Camera_GetCamDirYaw inline Camera_GetInputDir and Camera_GetCamDir,
+ * which are static here; Camera_SetTargetActor is unchanged. */
 #include "global.h"
 
 extern "C" {
@@ -362,6 +362,12 @@ s16 Camera_GetInputDirYaw(Camera* camera) {
 
 static Vec3s Camera_GetCamDir(Camera* camera) {
     return camera->camDir;
+}
+
+s16 FUN_0061bb7c(Camera* camera) {
+    Vec3s camDir = Camera_GetCamDir(camera);
+
+    return camDir.x;
 }
 
 s16 Camera_GetCamDirYaw(Camera* camera) {

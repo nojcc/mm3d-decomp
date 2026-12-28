@@ -10,6 +10,7 @@
  * ObjLupygamelift_SetupWait and ObjLupygamelift_SetupMove are static because MM3D inlines them.
  * ObjLupygamelift_Init takes play as play2, with mm's usual alias where mm's own has `s32 pad;`: play2 goes to every
  * call that takes play whole.
+ * FUN_004ced6c (mm's ObjLupygamelift_Destroy) also frees MM3D's model (0x4CED90).
  * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6).
  */
 #include "game/actors/Obj_Lupygamelift/z_obj_lupygamelift.h"
@@ -98,5 +99,13 @@ void FUN_004e5dc4(Actor* thisx, PlayState* play) {
         FUN_001fe898(self->model, &mtx);
         FUN_0020a898(self->model, 0);
     }
+}
+
+// 0x4CED6C, mm's ObjLupygamelift_Destroy by the destroy slot of the actor's profile (0x68B634).
+void FUN_004ced6c(Actor* thisx, PlayState* play) {
+    ObjLupygamelift* self = (ObjLupygamelift*)thisx;
+
+    DynaPoly_DeleteBgActor(play, &play->colCtx.dyna, self->dyna.bgId);
+    func_0048E654(&self->model);
 }
 }

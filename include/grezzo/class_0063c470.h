@@ -33,6 +33,7 @@ struct Unk63C470 : Unk63C814 {
 extern "C" {
 Vec3f* FUN_005f7dc8(Unk63C470* self, u8 song); // 0x5F7DC8: where the cursor goes for a song
 bool FUN_005f7e84(Unk63C470* self, u8 song);   // 0x5F7E84: whether a song's widget is not clear
+void FUN_005f7ed8(Unk63C470* self, s32 form);  // 0x5F7ED8: imagePlayer's frame for a PLAYER_FORM_*
 }
 
 #endif

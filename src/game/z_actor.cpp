@@ -10,8 +10,8 @@
  * Actor_ActorAIsFacingActorB, Actor_ActorAIsFacingAndNearActorB and Actor_TestFloorInDirection, unchanged
  * (Actor_WorldYawTowardActor too: MM3D inlines it into these and keeps a copy for actors); Player_IsFacingActor reads
  * the player as the head of the player category's list, where the N64 game's GET_PLAYER casts it to Player*.
- * func_800B8D50 and func_800B8D98 are mm's, with func_800B8D10 static (inlined into both; func_800B8D98 inlines
- * func_800B8D50 as well).
+ * func_800B8D50, func_800B8D98 and FUN_00508608 (0x508608, mm's func_800B8DD4) are mm's, with func_800B8D10 static
+ * (inlined into all three; func_800B8D98 inlines func_800B8D50 as well).
  * Actor_FindSharedMemoryEntry, Player_SetCsAction, Player_SetCsActionWithHaltedActors, Actor_TextboxIsClosing,
  * func_800B8C20, Actor_KillAllWithMissingObject and Actor_OtherIsTargeted are unchanged; ActorListEntry's first is head
  * here. Also from mm's z_actor.c, unchanged: Actor_IsTargeted, Actor_SetClosestSecretDistance,
@@ -27,15 +27,15 @@
  * Also from mm's z_actor.c, unchanged: Actor_WorldDistXZToActor, FUN_00494fec (mm's Actor_HeightDiff),
  * Actor_OfferTalkExchangeEquiCylinder, Actor_OfferTalk (which inlines it), Actor_OfferTalkNearColChkInfoCylinder,
  * Actor_TalkOfferAccepted, Actor_OcarinaInteractionAccepted, Actor_OfferGetItemNearby, Actor_OfferCarry,
- * Actor_ChangeCategory, Actor_PlaySfx_FlaggedCentered2, Actor_PlaySfx_Flagged, Actor_PlaySeq_FlaggedKamaroDance,
- * FUN_004b1588 (mm's Actor_PlaySeq_FlaggedMusicBoxHouse), Actor_HasParent and Actor_HasNoParent; Actor_PlaySfx plays
- * the sound at the actor's world.pos, where mm uses its projectedPos. Enemy_StartFinishingBlow is unchanged, and so is
- * Actor_SetPlayerImpact (its type parameter is an s32, mm's PlayerImpactType). func_800BA798 clears two of the save's
- * bits at its end (0x23EA00), where mm clears msgCtx.unk_12030; Actor_Delete, Actor_Destroy and
- * CollisionCheck_ClearContext are FUN_00172414, FUN_00191238 and FUN_001743cc, by their places in it.
- * FUN_004d4358, a shadow MirRay2_Init (0x3B0A88) passes to ActorShape_Init, has the shape of mm's
- * ActorShadow_DrawWhiteCircle: the shadow type is 0 and the colour, at 0x657400, is { 255, 255, 200, 255 }. Init
- * passes it only when params & 0xF isn't 1 and params & 0xF0 isn't 0 (0x3B0AD4 to 0x3B0B20). */
+ * Actor_ChangeCategory, Actor_PlaySfx_FlaggedCentered2, FUN_004c7000 (mm's Actor_PlaySfx_FlaggedCentered1),
+ * Actor_PlaySfx_Flagged, Actor_PlaySeq_FlaggedKamaroDance, FUN_004b1588 (mm's Actor_PlaySeq_FlaggedMusicBoxHouse),
+ * Actor_HasParent and Actor_HasNoParent; Actor_PlaySfx plays the sound at the actor's world.pos, where mm uses its
+ * projectedPos. Enemy_StartFinishingBlow is unchanged, and so is Actor_SetPlayerImpact (its type parameter is an s32,
+ * mm's PlayerImpactType). func_800BA798 clears two of the save's bits at its end (0x23EA00), where mm clears
+ * msgCtx.unk_12030; Actor_Delete, Actor_Destroy and CollisionCheck_ClearContext are FUN_00172414, FUN_00191238 and
+ * FUN_001743cc, by their places in it. FUN_004d4358, a shadow MirRay2_Init (0x3B0A88) passes to ActorShape_Init, has
+ * the shape of mm's ActorShadow_DrawWhiteCircle: the shadow type is 0 and the colour, at 0x657400, is { 255, 255, 200,
+ * 255 }. Init passes it only when params & 0xF isn't 1 and params & 0xF0 isn't 0 (0x3B0AD4 to 0x3B0B20). */
 #include "global.h"
 #include "game/actors/En_Box/z_en_box.h"
 
@@ -732,6 +732,12 @@ void Actor_ChangeCategory(PlayState* play, ActorContext* actorCtx, Actor* actor,
     actor->category = actorCategory;
 }
 
+void FUN_004c7000(Actor* actor, u32 sfxId) {
+    actor->sfxId = sfxId;
+    actor->audioFlags &= ~ACTOR_AUDIO_FLAG_SFX_ALL;
+    actor->audioFlags |= ACTOR_AUDIO_FLAG_SFX_CENTERED_1;
+}
+
 void Actor_PlaySfx_FlaggedCentered2(Actor* actor, u32 sfxId) {
     actor->sfxId = sfxId;
     actor->audioFlags &= ~ACTOR_AUDIO_FLAG_SFX_ALL;
@@ -805,6 +811,10 @@ void func_800B8D50(PlayState* play, Actor* actor, f32 arg2, s16 yaw, f32 arg4, u
 
 void func_800B8D98(PlayState* play, Actor* actor, f32 arg2, s16 arg3, f32 arg4) {
     func_800B8D50(play, actor, arg2, arg3, arg4, 0);
+}
+
+void FUN_00508608(PlayState* play, Actor* actor, f32 arg2, s16 arg3, f32 arg4, u32 arg5) {
+    func_800B8D10(play, actor, arg2, arg3, arg4, 2, arg5);
 }
 
 f32 Actor_GetPlayerImpact(PlayState* play, f32 range, Vec3f* pos, s32* type) {

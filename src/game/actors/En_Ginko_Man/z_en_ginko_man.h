@@ -48,6 +48,7 @@ extern AnimationInfo sEnGinkoManAnimationInfo[]; // 0x00676E5C
 void EnGinkoMan_SetupDialogue(EnGinkoMan* self);               // 0x4CAD20
 void EnGinkoMan_SetupIdle(EnGinkoMan* self);                   // 0x4E9E5C
 void FUN_0049d314(EnGinkoMan* self, PlayState* play);          // 0x49D314, mm's EnGinkoMan_Idle
+void FUN_004263a8(EnGinkoMan* self, PlayState* play);          // 0x4263A8, mm's EnGinkoMan_Dialogue
 void EnGinkoMan_BankAward2(EnGinkoMan* self, PlayState* play); // 0x4CAC04
 void EnGinkoMan_Stamp(EnGinkoMan* self, PlayState* play);      // 0x3CEAA0
 void FUN_00458f9c(Actor* thisx, PlayState* play);              // 0x458F9C, mm's EnGinkoMan_Destroy

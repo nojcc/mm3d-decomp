@@ -10,11 +10,6 @@
 #include "global.h"
 #include "unk_491bf8.h"
 
-typedef struct Unk1C0390 {
-    /* 0x0 */ char unk_0[0xC4];
-    /* 0xC4 */ void* unk_C4;
-} Unk1C0390;
-
 typedef struct Unk1DA138 {
     /* 0x0 */ char unk_0[0xD];
     /* 0xD */ u8 unk_D;
@@ -53,10 +48,10 @@ void FUN_004c3660(void* p) {
     }
 }
 
-void FUN_00130c2c(Unk1C0390* self, void* p); // 0x130C2C
+void FUN_00130c2c(Unk1C0280* self, Vec3f* p); // 0x130C2C
 
-void FUN_001c0390(Unk1C0390* self, void* p) {
-    self->unk_C4 = p;
+void FUN_001c0390(Unk1C0280* self, Vec3f* p) {
+    self->pos = p;
     if (p != NULL) {
         FUN_00130c2c(self, p);
     }

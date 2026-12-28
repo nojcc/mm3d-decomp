@@ -6,7 +6,8 @@
  * BgCtowerRot_DoorIdle passes 1 as CutsceneManager_Queue's second argument.
  * BgCtowerRot_Init (NON_MATCHING) makes the model with FUN_001f4fec from a local table of model indices (mm's sDLists),
  * declared after DynaPolyActor_Init where the game builds it, and loads the meshes with FUN_00334434 (indices 0, 2
- * and 3) where mm passes the collision headers. */
+ * and 3) where mm passes the collision headers.
+ * FUN_004730a4 is mm's BgCtowerRot_Destroy; MM3D also frees the model at +0x218 (FUN_004d196c, 0x4730D0). */
 #include "game/actors/Bg_Ctower_Rot/z_bg_ctower_rot.h"
 
 extern "C" {
@@ -81,4 +82,11 @@ void BgCtowerRot_Init(Actor* thisx, PlayState* play) {
     }
 }
 #endif
+
+void FUN_004730a4(Actor* thisx, PlayState* play) {
+    BgCtowerRot* self = (BgCtowerRot*)thisx;
+
+    DynaPoly_DeleteBgActor(play, &play->colCtx.dyna, self->dyna.bgId);
+    FUN_004d196c(self, &self->model, NULL);
+}
 }

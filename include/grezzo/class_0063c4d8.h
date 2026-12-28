@@ -19,4 +19,10 @@ struct Unk63C4D8 : Unk63C814 {
     /* 0x17C */ Vec3f unk_17C; // the gauge's height, the value it shows and its most
 };
 
+extern "C" {
+// Show a new value (and most), if it differs.
+void FUN_005f84b4(Unk63C4D8* self, f32 value);          // 0x5F84B4
+void FUN_005f8660(Unk63C4D8* self, f32 value, f32 max); // 0x5F8660
+}
+
 #endif

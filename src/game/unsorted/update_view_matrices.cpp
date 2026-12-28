@@ -1,5 +1,6 @@
 /* armcc 5.04 b82 matched TU. */
-/* FUN_0016fb84 (0x16FB84): updates the view's two matrices. Written from the game's code. */
+/* FUN_0016fb84 (0x16FB84): updates the view's two matrices. FUN_005b4b4c (0x5B4B4C): sets
+ * the matrix at +0x1DC from a view matrix, as FUN_0016fb84 does with its own. Written from the game's code. */
 #include "global.h"
 
 typedef struct Unk16FB84 {
@@ -29,5 +30,13 @@ s32 FUN_0016fb84(Unk16FB84* self) {
     FUN_001e0064(&self->rot, &self->rot);
     FUN_00170514(self);
     return 1;
+}
+
+void FUN_005b4b4c(Unk16FB84* self, const MtxF* view) {
+    FUN_001fe8a0(&self->rot, view);
+    self->rot.mf[2][3] = 0.0f;
+    self->rot.mf[1][3] = 0.0f;
+    self->rot.mf[0][3] = 0.0f;
+    FUN_001e0064(&self->rot, &self->rot);
 }
 }

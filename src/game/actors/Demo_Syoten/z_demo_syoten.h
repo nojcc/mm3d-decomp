@@ -9,6 +9,10 @@
 extern "C" {
 #endif
 
+struct DemoSyoten;
+
+typedef void (*DemoSyotenActionFunc)(struct DemoSyoten*, PlayState*);
+
 // MM3D's offsets.
 typedef struct DemoSyoten {
     /* 0x000 */ Actor actor;
@@ -18,6 +22,7 @@ typedef struct DemoSyoten {
     /* 0x208 */ char unk_208[0x8];
     /* 0x210 */ u16 cueType;
     /* 0x212 */ u16 cueId;
+    /* 0x214 */ DemoSyotenActionFunc actionFunc;
 } DemoSyoten;
 
 #define NA_SE_IT_DM_FLYING_GOD_DASH 0x1000228 // MM3D's id
@@ -26,6 +31,7 @@ void DemoSyoten_Draw(Actor* thisx, PlayState* play);   // 0x474DF0
 void func_80C16DD4(DemoSyoten* self, PlayState* play); // 0x518E14
 void func_80C17690(Actor* thisx, PlayState* play);     // 0x498FF8
 void func_80C17008(DemoSyoten* self, PlayState* play); // 0x519164
+void FUN_00474ee0(Actor* thisx, PlayState* play);      // 0x474EE0, mm's DemoSyoten_Update
 
 #ifdef __cplusplus
 }

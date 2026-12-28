@@ -50,6 +50,7 @@ typedef struct ObjHunsui {
 s32 FUN_004116ac(PlayState* play, s32 switchFlagBase, s32 arg2); // 0x4116AC, mm's func_80B9C450
 void func_80B9C5E8(ObjHunsui* self, PlayState* play);            // 0x3B8CB8
 void func_80B9CE64(ObjHunsui* self, PlayState* play);            // 0x2FDAE4
+void func_80B9D0FC(ObjHunsui* self, PlayState* play);            // 0x4C4214
 void func_80B9D120(ObjHunsui* self, PlayState* play);            // 0x41418C
 void func_80B9D508(ObjHunsui* self, PlayState* play);            // 0x413E20
 

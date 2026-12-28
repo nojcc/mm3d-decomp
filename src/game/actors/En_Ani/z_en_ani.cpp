@@ -12,6 +12,8 @@
  * unk_020[0]; it sets the culling flag, and standing its velocity.y, terminalVelocity and gravity, and standing falls
  * at -16.666666f (mm's -25.0f, for 30 frames a second). EnAni_DefaultBlink's new blink is FUN_001f7488, the
  * frame-scaled Rand_S16Offset.
+ * FUN_0057c1b0 (0x57C1B0, mm's EnAni_IdleStanding) updates the skeleton with FUN_004cfab0, MM3D's SkelAnime_Update
+ * copy.
  */
 #include "game/actors/En_Ani/z_en_ani.h"
 
@@ -55,7 +57,7 @@ void EnAni_Init(Actor* thisx, PlayState* play) {
         // for some reason standing he has a large collider
         // possibly he was meant to be a blocking npc like bomber
         self->collider2.dim.radius = 60;
-        self->actionFunc = EnAni_IdleStanding;
+        self->actionFunc = FUN_0057c1b0;
         self->actor.velocity.y = -16.666666f;
         self->actor.terminalVelocity = -16.666666f;
         self->actor.gravity = -5.0f;
@@ -91,6 +93,10 @@ void EnAni_FallToGround(EnAni* self, PlayState* play) {
     self->actor.world.rot.y = self->actor.shape.rot.y;
 }
 #endif
+
+void FUN_0057c1b0(EnAni* self, PlayState* play) {
+    FUN_004cfab0(&self->skelAnime);
+}
 
 void EnAni_FallOverInPain(EnAni* self, PlayState* play) {
     if (FUN_004cfab0(&self->skelAnime)) {

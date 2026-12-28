@@ -20,9 +20,10 @@ struct Unk63CAA0 : Unk63C814 {
     virtual void vfunc_1C(void* arg); // [7] 0x60103C
     virtual void vfunc_28(s32 index); // [10] 0x601114
 
-    bool FUN_00600c78(u8 index, const char* name); // 0x600C78
-    bool FUN_0060101c(u8 index, const char* name); // 0x60101C
-    UiWidget* FUN_00601010(u8 index);              // 0x601010: what FUN_0060101c found
+    bool FUN_00600c78(u8 index, const char* name);      // 0x600C78
+    UiWidget* FUN_006121dc(u8 index, const char* name); // 0x6121DC: searches pane index for name
+    bool FUN_0060101c(u8 index, const char* name);      // 0x60101C
+    UiWidget* FUN_00601010(u8 index);                   // 0x601010: what FUN_0060101c found
 
     /* 0x170 */ f32 unk_170;
     /* 0x174 */ f32 unk_174;

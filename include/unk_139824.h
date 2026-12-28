@@ -27,6 +27,9 @@ extern "C" {
 // Joins a free block with its free neighbours and returns the block that is left.
 Unk139824Block* FUN_00139824(Unk139824* self, Unk139824Block* block); // 0x139824
 
+// Takes a block of size bytes, aligned, from the heap.
+void* FUN_0012b2c0(Unk139824* self, s32 size, s32 align, s32 fromFront); // 0x12B2C0
+
 #ifdef __cplusplus
 }
 #endif

@@ -4,7 +4,8 @@
  * `this` is `self`. func_80BDB7E8: CutsceneManager_Queue and CutsceneManager_IsNext take MM3D's second argument (1
  * and 0), and EffectSsHahen_SpawnBurst's last one is -1 (0x336AF0). func_80BDB8F4: the frame test is FUN_0022dc60
  * (its third argument 2/3), and func_80BDB930, static because MM3D inlines it, stores unk_228 before unk_21A
- * (0x334D04, 0x334D08), mm the other way round. */
+ * (0x334D04, 0x334D08), mm the other way round.
+ * FUN_0049db5c is mm's EnHiddenNuts_Destroy; MM3D also frees the skeleton (FUN_001fd148, 0x49DB7C). */
 #include "game/actors/En_Hidden_Nuts/z_en_hidden_nuts.h"
 
 extern "C" {
@@ -46,5 +47,12 @@ void func_80BDB8F4(EnHiddenNuts* self, PlayState* play) {
     if (FUN_0022dc60(&self->skelAnime, self->animEndFrame, 2.0f / 3.0f)) {
         func_80BDB930(self);
     }
+}
+
+void FUN_0049db5c(Actor* thisx, PlayState* play) {
+    EnHiddenNuts* self = (EnHiddenNuts*)thisx;
+
+    Collider_DestroyCylinder(play, &self->collider);
+    FUN_001fd148(&self->skelAnime);
 }
 }

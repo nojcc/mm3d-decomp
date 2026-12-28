@@ -75,7 +75,7 @@ void EnAni_WaitForEyeClose(EnAni* self);               // 0x410238
 void EnAni_DefaultBlink(EnAni* self);                  // 0x3335A0
 void EnAni_HangInTree(EnAni* self, PlayState* play);   // 0x2851CC
 void EnAni_LoseBalance(EnAni* self, PlayState* play);  // 0x46E3F8
-void EnAni_IdleStanding(EnAni* self, PlayState* play); // 0x57C1B0
+void FUN_0057c1b0(EnAni* self, PlayState* play);       // 0x57C1B0
 void EnAni_Update(Actor* thisx, PlayState* play);      // 0x38F394
 
 #ifdef __cplusplus

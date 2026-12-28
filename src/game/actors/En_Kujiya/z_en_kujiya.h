@@ -9,13 +9,18 @@
 extern "C" {
 #endif
 
+struct EnKujiya;
+
+typedef void (*EnKujiyaActionFunc)(struct EnKujiya*, PlayState*);
+
 typedef struct EnKujiya {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x4];
+    /* 0x1F8 */ EnKujiyaActionFunc actionFunc;
     /* 0x1FC */ s16 timer;
 } EnKujiya;
 
-void EnKujiya_SetupWait(EnKujiya* self); // 0x4CB20C
+void EnKujiya_SetupWait(EnKujiya* self);            // 0x4CB20C
+void FUN_0042c36c(EnKujiya* self, PlayState* play); // 0x42C36C, mm's EnKujiya_Wait
 
 #ifdef __cplusplus
 }

@@ -1,22 +1,12 @@
 /* armcc 5.04 b82 matched TU. */
 /* FUN_00159808 (0x159808): closes the file unless its state is already final. Written from the game's code. */
 #include "global.h"
-
-struct Unk159808V {
-    virtual void v0();
-    virtual void v1();
-};
-typedef struct Unk159808 {
-    /* 0x00 */ char unk_00[0x4];
-    /* 0x04 */ u8 state;
-    /* 0x08 */ s32 unk_08;
-    /* 0x0C */ char unk_0C[0x4];
-    /* 0x10 */ Unk159808V* unk_10;
-} Unk159808;
+#include "grezzo/class_0063c7d4.h"
+#include "grezzo/movie_player.h"
 
 extern "C" {
 
-void FUN_00159808(Unk159808* self) {
+void FUN_00159808(Unk63C7D4* self) {
     void* p = FUN_00158ae0();
 
     if (self->state == 2 || self->state == 3) {

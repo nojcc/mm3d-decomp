@@ -6,6 +6,7 @@
 #include "global.h"
 
 struct Unk63D460 {
+    Unk63D460();          // 0x1353E8
     virtual ~Unk63D460(); // [0] 0x145564: clears the four words, as FUN_0014554c does; [1] 0
 
     /* 0x04 */ u32 unk_04;

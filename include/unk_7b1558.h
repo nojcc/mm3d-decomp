@@ -18,6 +18,9 @@ extern "C" {
 
 extern Unk7B1558 D_007B1558;
 
+// Takes size bytes from the heap location names (0x10000, 0x20000 or 0x30000), aligned for kind.
+void* FUN_0011f3ec(Unk7B1558* self, u32 location, u32 kind, s32 size); // 0x11F3EC
+
 #ifdef __cplusplus
 }
 #endif

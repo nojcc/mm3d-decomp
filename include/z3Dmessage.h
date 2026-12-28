@@ -243,13 +243,25 @@ typedef struct MessageWindow {
     /* 0x444 */ struct PlayState* play; // read by the manager's message variables (class_0063d48c.cpp)
 } MessageWindow;
 
+// A file FUN_001457ac loads: the request while it is loading, then what it read.
+struct Unk1457AC {
+    /* 0x0 */ struct Unk63A094* request;
+    /* 0x4 */ void* data;
+    /* 0x8 */ u32 size;
+}; // size = 0xC
+
 // Its vtable (0x63D48C) gives the values of the messages' variables (src/game/grezzo/class_0063d48c.cpp).
 typedef struct MessageMgr {
-    /* 0x000 */ char unk_000[0x28];
+    /* 0x000 */ char unk_000[0x4];
+    /* 0x004 */ struct Unk1457AC unk_04; // the message file
+    /* 0x010 */ struct Unk1457AC unk_10; // two more files, loaded the same way
+    /* 0x01C */ struct Unk1457AC unk_1C;
     /* 0x028 */ s32 language; // FUN_0017ea60 picks a message's entry by it
     /* 0x02C */ MessageWindow* window;
     /* 0x030 */ struct UiLayout* layout; // "Joker.Main.Telop"; Play_UiUpdated runs UiLayout_Calc on it
-    /* 0x034 */ char unk_034[0x84];
+    /* 0x034 */ char unk_034[0x7C];
+    /* 0x0B0 */ void* heap; // the files' buffers come from it
+    /* 0x0B4 */ char unk_0B4[0x4];
     /* 0x0B8 */ uint32_t unk_0B8[16];  // a ring, read by FUN_006130ec
     /* 0x0F8 */ char unk_0F8[4][0x40]; // a ring of buffers, handed out by FUN_00612f94
     /* 0x1F8 */ int32_t unk_1F8;       // FUN_001d86a4 sets it and unk_1FC
@@ -272,9 +284,12 @@ void FUN_001ccdc4(MessageWindow* window, struct MessageContext* msgCtx, s32 msgM
 #define MSGMODE_TEXT_CLOSING 0x43
 // Closes the window; where mm sets msgCtx.msgMode to MSGMODE_TEXT_CLOSING and msgCtx.stateTimer to 4. 110 callers.
 void FUN_001d17fc(MessageWindow* window, s32 arg1); // 0x1D17FC
-bool FUN_00606a58(MessageWindow* window);           // 0x606A58: bytes of D_0061F8D4's entry for its mode
-bool FUN_00606a7c(MessageWindow* window);           // 0x606A7C
-s32 FUN_006065d8(MessageWindow* window);            // 0x6065D8
+// 0x1457AC: reads the file at path into a buffer of its own; at once unless async.
+void FUN_001457ac(MessageMgr* self, struct Unk1457AC* file, const wchar_t* path, bool useAllocator, bool flag,
+                  bool async);
+bool FUN_00606a58(MessageWindow* window); // 0x606A58: bytes of D_0061F8D4's entry for its mode
+bool FUN_00606a7c(MessageWindow* window); // 0x606A7C
+s32 FUN_006065d8(MessageWindow* window);  // 0x6065D8
 // Message_GetState's body, which Message_GetState calls with MessageMgr_Get()->window: a TEXT_STATE_*.
 u8 FUN_001c4e2c(MessageWindow* window, struct MessageContext* msgCtx); // 0x1C4E2C
 

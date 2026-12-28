@@ -50,6 +50,7 @@ void func_80939EF4(ObjBombiwa* self, PlayState* play); // 0x58100C
 void func_8093A1F0(ObjBombiwa* self, PlayState* play); // 0x256E58
 void func_8093A418(Actor* thisx, PlayState* play);     // 0x4873C4, the small boulder's draw
 void func_8093A608(Actor* thisx, PlayState* play);     // 0x4A812C, the large boulder's draw
+void FUN_00487518(Actor* thisx, PlayState* play);      // 0x487518, mm's ObjBombiwa_Update
 
 #ifdef __cplusplus
 }

@@ -22,7 +22,9 @@ typedef struct EnHiddenNuts {
     /* 0x652 */ s16 csId;
     /* 0x654 */ f32 unk_228;
     /* 0x658 */ f32 animEndFrame;
-} EnHiddenNuts; // size = 0x65C (at least)
+    /* 0x65C */ char unk_65C[0x4];
+    /* 0x660 */ ColliderCylinder collider;
+} EnHiddenNuts; // size = 0x6B8, the profile's
 
 #define ENHIDDENNUTS_ANIM_3 3
 #define ENHIDDENNUTS_ANIM_7 7
@@ -32,6 +34,7 @@ void FUN_002f71f4(EnHiddenNuts* self, s32 animIndex);    // 0x2F71F4, mm's EnHid
 void func_80BDB7E8(EnHiddenNuts* self, PlayState* play); // 0x336A90
 void func_80BDB8F4(EnHiddenNuts* self, PlayState* play); // 0x334CC8
 void FUN_0037dd78(EnHiddenNuts* self, PlayState* play);  // 0x37DD78, mm's func_80BDB978
+void FUN_0049db5c(Actor* thisx, PlayState* play);        // 0x49DB5C, mm's EnHiddenNuts_Destroy
 }
 
 #endif

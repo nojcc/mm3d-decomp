@@ -33,6 +33,7 @@ typedef struct ObjLupygamelift {
 extern InitChainEntry sObjLupygameliftInitChain[]; // 0x0068B66C, mm's sInitChain
 
 void ObjLupygamelift_Init(Actor* thisx, PlayState* play);          // 0x4CEB80
+void FUN_004ced6c(Actor* thisx, PlayState* play);                  // 0x4CED6C, mm's ObjLupygamelift_Destroy
 void ObjLupygamelift_Wait(ObjLupygamelift* self, PlayState* play); // 0x4F6EC0
 void ObjLupygamelift_Move(ObjLupygamelift* self, PlayState* play); // 0x4DCA40
 

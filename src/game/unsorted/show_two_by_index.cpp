@@ -19,7 +19,7 @@ void FUN_001584f8(Unk158448* self) {
 
     if (closed) {
         if (FUN_0015ac18((char*)books)) {
-            FUN_00144b40((Unk144B40*)books);
+            FUN_00144b40((Unk63C7E4*)books);
         }
         self->state = 0;
         return;

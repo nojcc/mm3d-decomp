@@ -43,6 +43,7 @@ struct Unk639DA0 {
     Unk639DA0();                      // 0x11F04C
     ~Unk639DA0();                     // 0x11F12C
     void vfunc_00(Unk639DA0Obj* obj); // [0] 0x593010
+    void FUN_0011118c();              // 0x11118C
 
     /* 0x00 */ void* vtable;
     /* 0x04 */ Unk63C0C8* lists;  // three

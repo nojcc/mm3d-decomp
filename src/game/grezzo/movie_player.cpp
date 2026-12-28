@@ -3,13 +3,8 @@
  * (0x158AE0) returns the player. The location string of its allocation names MoviePlayer.cpp. Written from the game's
  * code. No zeldaret counterpart. */
 #include "grezzo/locked_heap.h"
+#include "grezzo/movie_player.h"
 #include "source_locations.h"
-
-struct MoviePlayer {
-    /* 0x000 */ char unk_000[0x18C];
-    /* 0x18C */ LockedHeap heap;
-    /* 0x1F0 */ char unk_1F0[0xA98];
-}; // size = 0xC88
 
 extern "C" {
 extern MoviePlayer* D_00656768;

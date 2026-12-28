@@ -65,4 +65,11 @@ void BgKin2Picture_Init(Actor* thisx, PlayState* play) {
     self->model = func_003B9C2C(thisx, play, 2, 1);
 }
 #endif
+
+// 0x4D626C, mm's BgKin2Picture_Update by the update slot of the actor's profile (0x65DD78).
+void FUN_004d626c(Actor* thisx, PlayState* play) {
+    BgKin2Picture* self = (BgKin2Picture*)thisx;
+
+    self->actionFunc(self, play);
+}
 }

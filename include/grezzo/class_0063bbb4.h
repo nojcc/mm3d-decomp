@@ -18,6 +18,17 @@ struct Unk610AB0 {
     /* 0x85 */ s8 unk_85;
 };
 
+struct Unk610810 {
+    virtual void vfunc_00();
+    virtual void vfunc_04();
+    virtual void* vfunc_08();
+
+    s8 GetUnk04() const;
+
+    /* 0x4 */ s8 unk_4;
+    /* 0x5 */ char unk_5[0x7];
+}; // size = 0xC
+
 // What a model's +0x10 points to: something its models share, with a count of them.
 struct Unk63BBB4Resource {
     /* 0x000 */ char unk_000[0x5];
@@ -40,6 +51,8 @@ struct Unk63BBB4Resource {
     /* 0x500 */ char unk_500[0x40];
     /* 0x540 */ MtxF unk_540;
     /* 0x570 */ u16 unk_570; // for D_006A3A1E while a shape is drawn, unless 0
+    /* 0x572 */ char unk_572[0x2];
+    /* 0x574 */ Unk610810 unk_574; // FUN_00610810 returns its address
 
     // One instruction each, so armlink's --inline put the instruction at every call and --remove dropped them.
     s8 GetUnk05(); // vfunc_58's test
@@ -79,19 +92,11 @@ struct Unk5E373CState {
 
     /* 0x0 */ s32 unk_0;
     /* 0x4 */ s8 unk_4;
-    /* 0x5 */ char unk_5[0xB];
+    /* 0x5 */ char unk_5[0x1];
+    /* 0x6 */ u8 unk_6; // FUN_005ec030 sets it and the next
+    /* 0x7 */ u8 unk_7;
+    /* 0x8 */ char unk_8[0x8];
 }; // size = 0x10
-
-struct Unk610810 {
-    virtual void vfunc_00();
-    virtual void vfunc_04();
-    virtual void* vfunc_08();
-
-    s8 GetUnk04() const;
-
-    /* 0x4 */ s8 unk_4;
-    /* 0x5 */ char unk_5[0x7];
-}; // size = 0xC
 
 struct Unk5E373CEntry {
     Unk5E373CState* GetState();
@@ -219,18 +224,19 @@ struct Unk63BBB4 {
 extern "C" {
 MtxF* FUN_00140960(MtxF* dest, const MtxF* src); // 0x140960: *dest = *src, returns dest
 s32 FUN_0015a9bc(void* obj); // 0x15A9BC: a count read from its header (through obj + 4 and the offset at +0x2C)
-void FUN_005e3ab8(struct Unk63BBB4* self);            // 0x5E3AB8
-void FUN_005e4364(struct Unk63BBB4* self);            // 0x5E4364
-void FUN_005e44bc(struct Unk63BBB4* self);            // 0x5E44BC
-void FUN_005e7d34(Unk63BBB4Resource* res, MtxF* mtx); // 0x5E7D34
-void FUN_005edc08(Unk5EDC08* self, const MtxF* mtx);  // 0x5EDC08
-void FUN_005e6948(void* model, void* arg);            // 0x5E6948
-void FUN_005e6600(void* model);                       // 0x5E6600
-void FUN_00157328(void* model, u32 flags);            // 0x157328
-f32 FUN_00610ab0(Unk610AB0* self);                    // 0x610AB0
-void FUN_005e6638(void* model, u16 value);            // 0x5E6638: sets D_006A3A1E
-Unk610810* FUN_00610810(Unk63BBB4Resource* res);      // 0x610810
-void FUN_005ec9ec(void* model, Unk610810* arg1);      // 0x5EC9EC
+void FUN_005e3ab8(struct Unk63BBB4* self);                 // 0x5E3AB8
+void FUN_005e4364(struct Unk63BBB4* self);                 // 0x5E4364
+void FUN_005e44bc(struct Unk63BBB4* self);                 // 0x5E44BC
+void FUN_005e7d34(Unk63BBB4Resource* res, MtxF* mtx);      // 0x5E7D34
+void FUN_005edc08(Unk5EDC08* self, const MtxF* mtx);       // 0x5EDC08
+void FUN_005e6948(void* model, void* arg);                 // 0x5E6948
+void FUN_005e6600(void* model);                            // 0x5E6600
+void FUN_00157328(void* model, u32 flags);                 // 0x157328
+f32 FUN_00610ab0(Unk610AB0* self);                         // 0x610AB0
+void FUN_005e6638(void* model, u16 value);                 // 0x5E6638: sets D_006A3A1E
+Unk610810* FUN_00610810(Unk63BBB4Resource* res);           // 0x610810
+void FUN_005ec9ec(void* model, Unk610810* arg1);           // 0x5EC9EC
+void FUN_005ec030(Unk5E373CState* self, u8 arg1, u8 arg2); // 0x5EC030
 }
 
 #endif

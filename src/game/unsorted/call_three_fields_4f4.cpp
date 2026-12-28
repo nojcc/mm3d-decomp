@@ -5,9 +5,9 @@
 
 typedef struct Unk5018AC {
     /* 0x000 */ char unk_000[0x4F4];
-    /* 0x4F4 */ char unk_4F4[0x8];
-    /* 0x4FC */ char unk_4FC[0x8];
-    /* 0x504 */ char unk_504[0x8];
+    /* 0x4F4 */ void* unk_4F4[2];
+    /* 0x4FC */ void* unk_4FC[2];
+    /* 0x504 */ void* unk_504[2];
 } Unk5018AC;
 
 extern "C" {

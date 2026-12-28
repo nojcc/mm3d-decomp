@@ -190,6 +190,7 @@ struct Actor* Item_DropCollectible2(struct PlayState* play, Vec3f* spawnPos, u32
 s32 Cutscene_GetCueChannel(struct PlayState* play, u16 cueType);                                 // 0x2B4EA8
 void Cutscene_ActorTranslateAndYaw(struct Actor* actor, struct PlayState* play, s32 cueChannel); // 0x296A54
 void Actor_PlaySfx(struct Actor* actor, u32 sfxId); // 0x226000: MM3D's sound ids are wider than the N64 game's u16
+void FUN_004c7000(struct Actor* actor, u32 sfxId);  // 0x4C7000
 void Actor_PlaySfx_FlaggedCentered2(struct Actor* actor, u32 sfxId);   // 0x472804
 void Audio_PlaySfx_AtPos(Vec3f* pos, u32 sfxId);                       // 0x226008
 void FUN_003db5c4(Vec3f* pos, u32 sfxId);                              // 0x3DB5C4: calls Audio_PlaySfx_AtPos
@@ -219,6 +220,7 @@ void FUN_004f2f14(struct PlayState* play, Vec3f* pos, Vec3f* velocity, Vec3f* ac
                   Color_RGBA8* envColor, s16 scale, s16 scaleStep, s16 life);                            // 0x4F2F14
 void Actor_PlaySfx_Flagged(struct Actor* actor, u32 sfxId);                                              // 0x3C3268
 void func_800B8D50(struct PlayState* play, struct Actor* actor, f32 arg2, s16 arg3, f32 arg4, u32 arg5); // 0x503AC8
+void FUN_00508608(struct PlayState* play, struct Actor* actor, f32 arg2, s16 arg3, f32 arg4, u32 arg5);  // 0x508608
 void func_800B8D98(struct PlayState* play, struct Actor* actor, f32 arg2, s16 arg3, f32 arg4);           // 0x4EFDBC
 void func_80169FDC(struct PlayState* play); // 0x227CB4, the void-out respawn
 // Where mm calls Animation_Change with an animation that MM3D holds by handle: it reads the animation through the
@@ -453,9 +455,10 @@ void FUN_002105d4(s16 slot, u8 item);      // 0x2105D4: MM3D's; stores an invent
 void Player_SetEquipmentData(struct PlayState* play, struct Player* player);         // 0x22677C
 void Message_BombersNotebookQueueEvent(struct PlayState* play, u16 event, s16 arg2); // 0x2202DC
 void CollisionCheck_HitEffects(struct PlayState* play, Collider* at, ColliderElement* atElem, Collider* ac,
-                               ColliderElement* acElem, Vec3f* hitPos);                                // 0x4C8694
-s32 Math3D_CylVsCylOverlap(Cylinderf* ca, Cylinderf* cb, f32* overlapSize);                            // 0x436330
-s32 Math3D_SphVsCylOverlap(Spheref* sph, Cylinderf* cyl, f32* overlapSize);                            // 0x486E40
+                               ColliderElement* acElem, Vec3f* hitPos);     // 0x4C8694
+u8 FUN_004c8d28(s32 index);                                                 // 0x4C8D28: entry index of D_006232A8
+s32 Math3D_CylVsCylOverlap(Cylinderf* ca, Cylinderf* cb, f32* overlapSize); // 0x436330
+s32 Math3D_SphVsCylOverlap(Spheref* sph, Cylinderf* cyl, f32* overlapSize); // 0x486E40
 s32 Math3D_SphVsCylOverlapCenterDist(Spheref* sph, Cylinderf* cyl, f32* overlapSize, f32* centerDist); // 0x4CDE7C
 s32 Math3D_SphVsSphOverlap(Spheref* sphereA, Spheref* sphereB, f32* overlapSize);                      // 0x4E5274
 void Math3D_DefPlane(Vec3f* va, Vec3f* vb, Vec3f* vc, f32* nx, f32* ny, f32* nz, f32* originDist);     // 0x269810
@@ -465,6 +468,8 @@ s32 Collider_QuadSetNearestAC(struct PlayState* play, struct ColliderQuad* quad,
 void FUN_003dae00(TriNorm* tri, Vec3f* va, Vec3f* vb, Vec3f* vc);       // 0x3DAE00
 s32 FUN_0023c818(Spheref* sphere, TriNorm* tri, Vec3f* intersectPoint); // 0x23C818
 void FUN_004f040c(struct ColliderQuad* quad, Vec3f* avgPoint);          // 0x4F040C
+void FUN_004745cc(struct PlayState* play, Vec3f* v);                    // 0x4745CC, mm's CollisionCheck_SpawnRedBlood
+void CollisionCheck_RedBloodUnused(struct PlayState* play, struct Collider* col, Vec3f* v); // 0x4745C4
 s32 CollisionCheck_SetATvsAC(struct PlayState* play, Collider* atCol, ColliderElement* atElem, Vec3f* atPos,
                              Collider* acCol, ColliderElement* acElem, Vec3f* acPos, Vec3f* hitPos); // 0x4F8BD8
 s32 Collider_InitCylinder(struct PlayState* play, ColliderCylinder* cyl);                            // 0x296978
@@ -745,9 +750,9 @@ void FUN_0020af54(struct Model* model, struct Unk63BDE4* callback); // 0x20AF54:
 void FUN_0020a898(void* model, s32 arg1);                           // 0x20A898: draws a model (FUN_004f85b4)
 // 0x1EEA40: returns the singleton at 0x727598, built on first use by 0x11F04C (which passes SceneGraph.cpp's location).
 void* FUN_001eea40(void);
-void* FUN_0018bd54(void); // 0x18BD54: the same for the object at 0x7275A8
-void* FUN_0011ece0(void); // 0x11ECE0: the same for the object at 0x72768C
-void* FUN_001882f8(void); // 0x1882F8: the same for the object at 0x727970
+void* FUN_0018bd54(void);             // 0x18BD54: the same for the object at 0x7275A8
+struct Unk63A044* FUN_0011ece0(void); // 0x11ECE0: the same for the object at 0x72768C
+struct Unk727970* FUN_001882f8(void); // 0x1882F8: the same for the object at 0x727970
 void FUN_0020a8b8(void* mgr, void* model,
                   s32 arg1);               // 0x20A8B8: queues the model with that singleton, then Model_Update
 void Model_Update(struct Unk223EDC* self); // 0x223EDC
@@ -860,6 +865,7 @@ void Camera_SetTargetActor(Camera* camera, struct Actor* actor);               /
 s16 Camera_GetInputDirYaw(Camera* camera);                                     // 0x233164
 void func_800E0348(Camera* camera);                                            // 0x1E4FDC
 s16 Camera_GetCamDirYaw(Camera* camera);                                       // 0x22DF84
+s16 FUN_0061bb7c(Camera* camera);                                              // 0x61BB7C
 f32 Camera_QuadraticAttenuation(f32 xRange, f32 x);                            // 0x531154
 s16 Camera_ScaledStepToCeilS(s16 target, s16 cur, f32 stepScale, s16 minDiff); // 0x19103C
 f32 BgCheck_EntityRaycastFloor5_2(struct PlayState* play, CollisionContext* colCtx, CollisionPoly** outPoly, s32* bgId,
@@ -1095,6 +1101,9 @@ void FUN_00151f50(void* address, s32 value);          // 0x151F50: passes value 
 void FUN_00156b1c(struct Unk156B1C* self);            // 0x156B1C: clears its five words
 struct Unk63BB04* FUN_001ccdb4(void);                 // 0x1CCDB4: returns the allocator at 0x6A3A48
 void FUN_00151ce4(struct Unk63AF88* heap, void* ptr); // 0x151CE4: frees ptr into the heap
+struct Unk63AF88* FUN_0014f0a8(void);                 // 0x14F0A8: the heap at 0x72F8C4
+void FUN_00143790(struct Unk133A34* self, u8 index);  // 0x143790
+void FUN_00143ef4(struct Unk13440C* self);            // 0x143EF4
 void FUN_005d4ad4(struct Unk6A40B0* self);            // 0x5D4AD4: clears its two words
 /* Functions in src/game/unsorted/, or not read yet, that Grezzo's classes and other files call. */
 void FUN_00125d3c(struct Unk63C128* self);                         // 0x125D3C: clears its four words
@@ -1118,7 +1127,7 @@ void FUN_005e84e0(void* self, void* arg1, void* arg2, s32 level);  // 0x5E84E0
 void FUN_005eac24(void* self, u32 mode);                           // 0x5EAC24
 void FUN_0059c0c0(struct Player* player, s32 flags);               // 0x59C0C0
 void FUN_0041245c(struct PlayState* play, void* model, MtxF* mtx); // 0x41245C: draws the model with the matrix
-void FUN_005018c8(void* arg0, void* arg1, void* arg2);             // 0x5018C8: not read yet
+void FUN_005018c8(void** arg0, void** arg1, void** arg2);          // 0x5018C8: frees the two of each
 void FUN_00182468(void* arg0, s32 arg1);                           // 0x182468: not read yet
 void FUN_0013c6ac(OsCriticalSection* cs);                          // 0x13C6AC: initialises the critical section
 void Audio_SetVolumeSetting(s32 volume);                           // 0x14EB84
@@ -1152,9 +1161,11 @@ void FUN_00507abc(void);                                // 0x507ABC
 void FUN_00507af4(void);                                // 0x507AF4
 void FUN_0050c85c(void);                                // 0x50C85C
 void FUN_00511728(void** model);                        // 0x511728: frees the model and clears the pointer
+f32 FUN_00511e4c(f32 v0, f32 v1, f32 t);                // 0x511E4C: from v0 towards v1 by t
 struct Unk5C713C* FUN_005c713c(struct Unk5C713C* self); // 0x5C713C: closes the handle at +0
-/* Limb callbacks that do nothing: four override callbacks and a SkelAnimePostLimbDrawMtx. */
+/* Limb callbacks that do nothing: five override callbacks and a SkelAnimePostLimbDrawMtx. */
 uint32_t FUN_0026b50c(void);                                                  // 0x26B50C
+uint32_t FUN_002f0560(void);                                                  // 0x2F0560
 uint32_t FUN_002f0b68(void);                                                  // 0x2F0B68
 uint32_t FUN_002f0bec(void);                                                  // 0x2F0BEC
 uint32_t FUN_003cf534(void);                                                  // 0x3CF534
@@ -1172,12 +1183,12 @@ void UiWidget_SetMessage(void* self, void* widget, s32 arg, s32 id, s32 a, s32 b
 struct Player* FUN_002f3c4c(struct PlayState* play); // 0x2F3C4C
 s32 FUN_001c12b0(void);
 void FUN_0026991c(void* value);
-void FUN_0011ea34(void);
-void FUN_0011ee4c(void);
+s32 FUN_0011ea34(void);
+s32 FUN_0011ee4c(void);
 s32 FUN_0011e700(void);
-void FUN_0011ed3c(void);
-void FUN_0011e720(void);
-void FUN_0011e88c(void);
+s32 FUN_0011ed3c(void);
+s32 FUN_0011e720(void);
+s32 FUN_0011e88c(void);
 u16 FUN_00233274(s32 a, s32 b, s32 c); // 0x233274: packs three numbers of 7, 5 and 4 bits
 void FUN_0046bfb8(void);
 void FUN_002d296c(char* self);
@@ -1278,8 +1289,6 @@ struct Unk2FDAC8;
 void FUN_0055a12c(struct Unk2FDAC8* self, struct PlayState* play);
 struct Unk17BFA4Entry* FUN_0017bfa4(struct Unk17BFA4* self, u32 handle);
 void FUN_00130c10(struct Unk17BFA4Entry* self, f32 value);
-struct Unk30B8EC;
-void FUN_0056cba4(struct Unk30B8EC* self, struct PlayState* play);
 s32 FUN_004d1748(struct PlayState* play, s32 limbIndex, MtxF* mtx, struct Actor* thisx);
 struct Unk2F0150;
 s32 FUN_002f0150(struct PlayState* play, s32 limbIndex, MtxF* mtx, struct Unk2F0150* self);
@@ -1546,6 +1555,7 @@ struct Unk4E1938;
 void FUN_004e1938(struct Unk4E1938* self); // 0x4E1938
 struct Unk5DFDDC;
 s32 FUN_005dfddc(struct Unk5DFDDC* self, s32 arg); // 0x5DFDDC
+u32 FUN_005dc82c(u32 size, u32 count);             // 0x5DC82C: (size + 1) * count
 #ifdef __cplusplus
 class Unk5DC840;
 void FUN_005dc840(Unk5DC840* self); // 0x5DC840
@@ -1595,6 +1605,9 @@ void FUN_001dace8(void* heap, void* ptr);                          // 0x1DACE8
 s32 FUN_0014fb38(s32 count, s32 max);                              // 0x14FB38: ITEM_ICON_COUNT_* for a count
 void FUN_00188354(struct PlayState* play);                         // 0x188354
 void FUN_004cde68(u16 arg0, u16 arg1);                             // 0x4CDE68: D_006890F4's unk_4C and unk_4E
+void FUN_004deab4(u16 value);                                      // 0x4DEAB4
+u16 FUN_004dba28(void);                                            // 0x4DBA28: D_006890F4's unk_4C
+u16 FUN_004e47cc(void);                                            // 0x4E47CC: D_006890F4's unk_4E
 void FUN_004dba48(uint8_t value);                                  // 0x4DBA48
 s32 Play_ClockStopped(struct PlayState* play);                     // 0x613E68: whether it is one of the moon's scenes
 f32 FUN_001c667c(struct UiAnimPlayer* player);                     // 0x1C667C: its animation's last frame, or 0
@@ -1610,13 +1623,13 @@ s32 FUN_00157b08(s32 value);                                       // 0x157B08: 
 s32 FUN_00157b18(u32 value);                                       // 0x157B18: an alpha operand
 void FUN_00415f8c(struct Unk4C4D64* self, struct PlayState* play); // 0x415F8C: the action FUN_004c4d64 sets
 void FUN_0024c368(struct Unk4DA8CC* self, struct PlayState* play); // 0x24C368: the action FUN_004da8cc sets
-void FUN_005681fc(struct Unk56D150* self, struct PlayState* play); // 0x5681FC: FUN_0056d150's next action
 s32 FUN_0060d2ec(struct Unk1B5E04* self, s32 index);               // 0x60D2EC: one of a voice's variables
 struct UiAnimPlayer;
 void FUN_00179e40(struct UiAnimPlayer* player); // 0x179E40: sets it up, with no animation, at frame 0 and speed 1
 s32 FUN_001ee25c(void);                         // 0x1EE25C: the class of FUN_0017a7e8's byte, 0 to 2
 struct Unk610CC8;
 bool FUN_00610cc8(struct Unk610CC8* self);           // 0x610CC8
+bool FUN_00610c9c(struct Unk610CC8* self);           // 0x610C9C
 void MainScreen_DrawMinimap(struct PlayState* play); // 0x2A3120
 void FUN_00183634(struct PlayState* play);           // 0x183634
 void FUN_005f35b0(void* self, s32 a);                // 0x5F35B0
@@ -1640,6 +1653,11 @@ void FUN_001c12c0(s32* year, s32* month, s32* day, s32 days); // 0x1C12C0
 u32 FUN_00136240(struct Unk136240* self);                     // 0x136240
 void nngxBindCmdlist(u32 list);                               // 0x1369F4
 void nngxRunCmdlist(void);
+void FUN_0010f0c8(u32 name);  // 0x10F0C8
+void FUN_001175e8(u32 cap);   // 0x1175E8: given GL_DEPTH_TEST and GL_CULL_FACE
+void FUN_0010eea0(u32 func);  // 0x10EEA0: given GL_LESS
+void FUN_0010f000(u32 mode);  // 0x10F000: given GL_CCW
+void FUN_0010edd8(u32 mode);  // 0x10EDD8: given GL_BACK
 void FUN_00132b1c(u32 value); // 0x132B1C
 struct Unk12593C;
 void FUN_00156acc(struct Unk12593C* self);                       // 0x156ACC
@@ -1674,14 +1692,45 @@ uint32_t FUN_001df8b8(void);                                                // 0
 void FUN_001b6574(s32 arg0, void* arg1);                                    // 0x1B6574
 void FUN_0040e820(struct PlayState* play, struct Player* player, s32 arg2); // 0x40E820
 s32 FUN_00448140(void* self);                                               // 0x448140
-s32 FUN_00595e70(struct PlayState* play, s32 scene);                        // 0x595E70
+u8 FUN_00595e70(struct PlayState* play, s32 scene);                         // 0x595E70
 void FUN_00502948(void);                                                    // 0x502948
+void FUN_0051104c(f32 x, f32 y);                                            // 0x51104C
 void FUN_005d69cc(void* self);                                              // 0x5D69CC
 void FUN_005ffe98(struct Unk5FFE98* self, s32 arg);                         // 0x5FFE98
 void FUN_005ffea8(void* self, s32 arg);                                     // 0x5FFEA8
 void FUN_005ff830(struct Unk5FF8F0* self, u8 arg1, s32 sound);              // 0x5FF830
 void FUN_0011aee8(s32 count, u32* names);                                   // 0x11AEE8
 void FUN_001455c8(void* self);                                              // 0x1455C8
+void FUN_001294b8(void);                                                    // 0x1294B8
+void FUN_00137634(u32 screen);                 // 0x137634: waits for a frame (0x400, 0x401, 0x402)
+void FUN_0011ae00(s32 size, s32 requestCount); // 0x11AE00: storage for the bound command list
+void FUN_0011b050(s32 count, u32* lists);      // 0x11B050: makes count command lists
+// nngx's display buffers and command lists (FUN_00129390 is in nngx_state.cpp).
+void FUN_001297d8(s32 n, u32* names);                                    // 0x1297D8: makes n buffer names
+void FUN_00129288(u32 name);                                             // 0x129288: binds the buffer of that name
+void FUN_00129390(u32 format, s32 width, s32 height, u32 location);      // 0x129390
+void FUN_00129910(u32 pname, u32* out);                                  // 0x129910: reads the bound buffer
+void FUN_001285a4(u32 program, u32 index, const char* name);             // 0x1285A4: names a vertex attribute
+s32 FUN_00132afc(void);                                                  // 0x132AFC
+u32 FUN_00132b0c(void);                                                  // 0x132B0C
+void FUN_0012961c(void);                                                 // 0x12961C: splits the bound command list
+void FUN_00129a44(void);                                                 // 0x129A44
+void FUN_00129ad0(u32* a, s32* used, u32* b, u32* c);                    // 0x129AD0
+void FUN_00136e00(u32 flags);                                            // 0x136E00
+void FUN_001366cc(const u32* data, s32 size, u8 copy);                   // 0x1366CC
+void FUN_001367ac(const u32* data, s32 size);                            // 0x1367AC
+void FUN_00136e30(u32 list, u32 a, s32 used, u32 b, u32 c, u32 d, u8 e); // 0x136E30
+void FUN_0013735c(u32 list, u32 a, s32 used, u32 b, u32 c, u32 d);       // 0x13735C
+// Queues a GPU copy of a texture.
+void FUN_001368b4(const void* input, s32 inWidth, s32 inGap, void* output, s32 outWidth, s32 outGap,
+                  s32 size); // 0x1368B4
+struct Unk1361BC;
+void* FUN_0013618c(struct Unk1361BC* self, u32 attachment); // 0x13618C
+void FUN_00124914(void* listener, const void* mtx);         // 0x124914: moves the listener to the matrix
+struct PlayState;
+s32 FUN_0011e5a0(struct PlayState* play); // 0x11E5A0
+void FUN_0013921c(void);                  // 0x13921C
+s32 FUN_001356bc(void);                   // 0x1356BC: the number of the text language
 void FUN_00148ab0(GxCmdlist* list, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i, s32 j,
                   s32 k);                                                                   // 0x148AB0
 void FUN_00148d58(GxCmdlist* list, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h); // 0x148D58
@@ -1698,7 +1747,6 @@ s32 FUN_0043b0a4(void* self);                                                   
 void FUN_0013e958(s32 arg0);                                                                            // 0x13E958
 s32 FUN_00435cac(void* tri, Vec3f* a, Vec3f* b, Vec3f* out1, Vec3f* out2);                              // 0x435CAC
 s32 FUN_00507c94(void* sphere, void* line);                                                             // 0x507C94
-void FUN_005ece98(void* self, void* a, s32 b);                                                          // 0x5ECE98
 void FUN_005ecf30(struct Unk5ECF30* self, const void* data);                                            // 0x5ECF30
 void FUN_001d6ef4(void* mgr, void* voice);                                                              // 0x1D6EF4
 void FUN_00239c2c(struct Player* player, struct PlayState* play);                                       // 0x239C2C
@@ -1826,6 +1874,7 @@ struct Unk182288Entry* FUN_00199ec8(void* self, u32 index);                     
 void* FUN_00199ea8(void* self);                                                      // 0x199EA8
 void FUN_001b62a4(MtxF* m, Vec3f* a, Vec3f* b, Vec3f* c);                            // 0x1B62A4
 void FUN_001e0064(MtxF* dest, MtxF* src);                                            // 0x1E0064
+void FUN_005b4b4c(struct Unk16FB84* self, const MtxF* view);                         // 0x5B4B4C
 void FUN_00123414(MtxF* viewMtx, Vec3f* position, Vec3f* axes);                      // 0x123414: a view matrix's camera
 void FUN_00170514(void* value);                                                      // 0x170514
 void FUN_001f1a94(struct Unk79CEC0* s);                                              // 0x1F1A94
@@ -1848,6 +1897,7 @@ void EffectSsHitmark_SpawnFixedScale(struct PlayState* play, s32 type, Vec3f* po
 void FUN_004f9374(struct PlayState* play, s32 type, s32 kind, s32 scale, Vec3f* pos); // 0x4F9374
 void FUN_005e5354(void* s);                                                           // 0x5E5354
 void FUN_005e5454(void* s);                                                           // 0x5E5454
+struct Unk5E2FB8* FUN_005e2fb8(void);                                                 // 0x5E2FB8
 void FUN_005ec778(void* b, s32 a, u32 size, s32 c);                                   // 0x5EC778
 s32 FUN_006104a4(const char* a, const char* b);                                       // 0x6104A4
 s32 FUN_001299a4(s32 kind);                                                           // 0x1299A4
@@ -1857,6 +1907,9 @@ void ScheduleData_Load(struct ScheduleData* self, const char* path, s32 async); 
 void SaveFile_StartWrite(struct SaveWriter* writer);                            // 0x18D8F4
 void SaveFile_StartWriteSlot(struct SaveWriter* writer, s32 slot);              // 0x43E970
 void FUN_0016af44(u32 t, u32 b);                                                // 0x16AF44
+void FUN_00147fc8(s32 count, u32* ids);                                         // 0x147FC8
+void FUN_00147750(u32 target, u32 size, const void* data, u32 usage);           // 0x147750
+void FUN_00148234(s32 target, s32 name, s32* out);                              // 0x148234
 void FUN_001bde88(u32 t, u32 off, s32 n, const void* d);                        // 0x1BDE88
 void FUN_003b8094(void* s, struct PlayState* play);                             // 0x3B8094
 void FUN_002fb054(void);                                                        // 0x2FB054
@@ -1905,8 +1958,10 @@ s32 FUN_001dde28(struct PlayState* play, struct Player* self, s8* actionHandlerL
                  s32 updateUpperBody);                          // 0x1DDE28: mm's Player_TryActionHandlerList
 s32 FUN_0023a4a8(struct Player* self, s32 arg1);                // 0x23A4A8: mm's func_8083C62C
 void FUN_0020d75c(struct Player* self, struct PlayState* play); // 0x20D75C: mm's Player_Action_CsAction
-void FUN_0023fe44(struct Player* self, struct PlayState* play); // 0x23FE44
-void FUN_002229bc(struct PlayState* play, s32 arg1);            // 0x2229BC
+void FUN_00417334(struct Player* self, struct PlayState* play); // 0x417334: mm's Player_Action_WaitForCutscene
+void Player_Action_StartWarpSongArrive(struct Player* self, struct PlayState* play); // 0x49199C
+void FUN_0023fe44(struct Player* self, struct PlayState* play);                      // 0x23FE44
+void FUN_002229bc(struct PlayState* play, s32 arg1);                                 // 0x2229BC
 struct WeaponInfo;
 s32 func_80126440(struct PlayState* play, ColliderQuad* collider, struct WeaponInfo* weaponInfo, Vec3f* newTip,
                   Vec3f* newBase);                                                // 0x216328

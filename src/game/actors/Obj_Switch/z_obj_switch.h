@@ -13,6 +13,7 @@ struct ObjSwitch;
 
 typedef void (*ObjSwitchActionFunc)(struct ObjSwitch*, PlayState*);
 typedef void (*ObjSwitchSetupActionFunc)(struct ObjSwitch*);
+typedef void (*ObjSwitchDrawFunc)(struct ObjSwitch*, PlayState*);
 
 typedef struct ObjSwitch {
     /* 0x000 */ DynaPolyActor dyna;
@@ -94,6 +95,9 @@ void ObjSwitch_LargeFloorSwitchUp(ObjSwitch* self, PlayState* play);     // 0x31
 void ObjSwitch_LargeFloorSwitchDown(ObjSwitch* self, PlayState* play);   // 0x2D24D0
 void ObjSwitch_LargeFloorSwitchRiseUp(ObjSwitch* self, PlayState* play); // 0x314D10
 void ObjSwitch_DrawCrystalSwitch(ObjSwitch* self, PlayState* play);      // 0x333130
+void FUN_0046758c(Actor* thisx, PlayState* play);                        // 0x46758C, mm's ObjSwitch_Draw
+
+extern ObjSwitchDrawFunc sObjSwitchDrawFuncs[]; // 0x0068C5C8, mm's drawFunc, by the switch's type
 
 #ifdef __cplusplus
 }

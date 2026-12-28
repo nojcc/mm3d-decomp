@@ -5,7 +5,8 @@
  * static: MM3D inlines it.
  * EnMa4_OverrideLimbDraw: MM3D's callback takes the limb's matrix in place of mm's rot, and where mm adds to rot->x
  * and rot->z it calls FUN_0021e974 and FUN_0022ae28 on the matrix (0x2F01C4-0x2F01F8, 0x2F0218-0x2F0254). The head is
- * limb 12 and the torso limb 11 (0x2F0194, 0x2F01AC). */
+ * limb 12 and the torso limb 11 (0x2F0194, 0x2F01AC).
+ * FUN_004da640 (0x4DA640) is mm's EnMa4_HorsebackGameTalking. */
 #include "game/actors/En_Ma4/z_en_ma4.h"
 
 extern "C" {
@@ -17,6 +18,12 @@ static void EnMa4_SetupDialogueHandler(EnMa4* self) {
         EnMa4_ChangeAnim(self, ENMA4_ANIM_15);
     }
     self->actionFunc = EnMa4_DialogueHandler;
+}
+
+void FUN_004da640(EnMa4* self, PlayState* play) {
+    if (Actor_TextboxIsClosing(&self->actor, play)) {
+        self->actionFunc = EnMa4_HorsebackGameWait;
+    }
 }
 
 void EnMa4_EndEponasSongCs(EnMa4* self, PlayState* play) {

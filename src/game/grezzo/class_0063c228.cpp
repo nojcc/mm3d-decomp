@@ -42,3 +42,17 @@ void Unk63C228::vfunc_20() {
     anims[2] = NULL;
     anims[3] = NULL;
 }
+
+extern "C" {
+
+// 0x5F3428: stops players[2] on the state's frame of anims[3]; state 5 resets it instead.
+void FUN_005f3428(Unk63C228* self, u8 state) {
+    if (state != 5) {
+        UiAnimPlayer_Play(self->players[2], self->anims[3], 0, 0.0f);
+        UiAnimPlayer_SetFrame(self->players[2], state);
+        FUN_00161958(self->players[2]);
+    } else {
+        FUN_00179e40(self->players[2]);
+    }
+}
+}

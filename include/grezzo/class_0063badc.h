@@ -16,9 +16,11 @@ struct Unk63BADC {
     virtual bool vfunc_08();                      // [2] 0x6106E4: whether unk_4C is set
 
     /* 0x04 */ u32 header[0x12]; // the ctxb file's header
-    /* 0x4C */ u32 unk_4C;
-    /* 0x50 */ u32 unk_50; // Unk1D6F7C.unk_190, from the constructor
+    /* 0x4C */ void* unk_4C;     // a block FUN_00166cc4 releases
+    /* 0x50 */ u32 unk_50;       // Unk1D6F7C.unk_190, from the constructor
     /* 0x54 */ u8 unk_54;
 }; // size = 0x58
+
+extern "C" void FUN_00166cc4(Unk63BADC* self); // 0x166CC4: releases unk_4C
 
 #endif

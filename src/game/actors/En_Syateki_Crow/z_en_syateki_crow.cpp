@@ -7,6 +7,7 @@
  * - EnSyatekiCrow_Init makes the skeleton with FUN_00222064, kills a Guay whose index is `> 0x7F` (mm's `>= 0x80`)
  *   and sets deathTimer to 30 (mm's 20).
  * - EnSyatekiCrow_SetupWaitToMove is static: MM3D inlines it into EnSyatekiCrow_WaitForSignal.
+ * - FUN_004bc000 (mm's EnSyatekiCrow_Destroy) also frees the skeleton (0x4BC024).
  * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6).
  */
 #include "game/actors/En_Syateki_Crow/z_en_syateki_crow.h"
@@ -125,5 +126,13 @@ void EnSyatekiCrow_WaitForSignal(EnSyatekiCrow* self, PlayState* play) {
     if ((syatekiMan->guayFlags == 0) && (syatekiMan->guayFlags == 0)) {
         self->isActive = true;
     }
+}
+
+// 0x4BC000, mm's EnSyatekiCrow_Destroy by the destroy slot of the actor's profile (0x684344).
+void FUN_004bc000(Actor* thisx, PlayState* play) {
+    EnSyatekiCrow* self = (EnSyatekiCrow*)thisx;
+
+    Collider_DestroyJntSph(play, &self->collider);
+    FUN_001fd148(&self->skelAnime);
 }
 }

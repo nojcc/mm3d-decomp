@@ -34,8 +34,13 @@ struct Unk63C258 : Unk63C814 {
 };
 
 extern "C" {
-f32 FUN_001c6674(Unk63C258* self); // 0x1C6674: its player's animation's last frame, or 0
-f32 FUN_005f3bdc(Unk63C258* self); // 0x5F3BDC: its player's frame
+f32 FUN_001c6674(Unk63C258* self);  // 0x1C6674: its player's animation's last frame, or 0
+f32 FUN_005f3bdc(Unk63C258* self);  // 0x5F3BDC: its player's frame
+void FUN_005f37d8(Unk63C258* self); // 0x5F37D8: plays inAnim on inOutPlayer
+void FUN_005f37f0(Unk63C258* self); // 0x5F37F0: plays outAnim on inOutPlayer
+void FUN_005f3be8(Unk63C258* self); // 0x5F3BE8: plays inBlackboardAnim on blackPlayer
+void FUN_005f3c1c(Unk63C258* self); // 0x5F3C1C: plays outBlackboardAnim on blackPlayer
+bool FUN_005f3c34(Unk63C258* self); // 0x5F3C34: whether blackPlayer is playing inBlackboardAnim
 }
 
 #endif

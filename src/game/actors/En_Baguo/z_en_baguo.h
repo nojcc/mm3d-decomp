@@ -43,11 +43,12 @@ typedef struct EnBaguo {
     /* 0x358 */ ColliderJntSph collider;
 } EnBaguo;
 
-void EnBaguo_EmergeFromUnderground(EnBaguo* self, PlayState* play); // 0x56C7B0
-void EnBaguo_Idle(EnBaguo* self, PlayState* play);                  // 0x305F44
-void EnBaguo_DrawBody(Actor* thisx, PlayState* play);               // 0x3F5698
-void EnBaguo_Roll(EnBaguo* self, PlayState* play);                  // 0x3060EC
-void EnBaguo_RetreatUnderground(EnBaguo* self, PlayState* play);    // 0x554928
+void EnBaguo_EmergeFromUnderground(EnBaguo* self, PlayState* play);            // 0x56C7B0
+void EnBaguo_Idle(EnBaguo* self, PlayState* play);                             // 0x305F44
+void EnBaguo_DrawBody(Actor* thisx, PlayState* play);                          // 0x3F5698
+void EnBaguo_Roll(EnBaguo* self, PlayState* play);                             // 0x3060EC
+void EnBaguo_RetreatUnderground(EnBaguo* self, PlayState* play);               // 0x554928
+void EnBaguo_PostLimbDraw(void* arg0, s32 limbIndex, MtxF* mtx, Actor* thisx); // 0x50D058
 
 #ifdef __cplusplus
 }

@@ -167,6 +167,17 @@ typedef struct EffectBlure {
     /* 0x262 */ char unk_262[0x26];
 } EffectBlure; // size = 0x288
 
+struct Unk1F202C;
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+extern struct Unk1F202C* D_007987D8[26]; // 0x007987D8: FUN_004ee3e4 frees them
+void FUN_004ee3e4(void);                 // 0x4EE3E4: the trails' EffectInfo.unk_18; frees D_007987D8
+#ifdef __cplusplus
+}
+#endif
+
 typedef struct {
     /* 0x00 */ Vec3f pos;
     /* 0x0C */ f32 yPosOffset;

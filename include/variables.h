@@ -96,7 +96,9 @@ typedef struct UnkData_006890F4 {
     /* 0x28 */ char unk_28[0x4];
     /* 0x2C */ f32 unk_2C;
     /* 0x30 */ f32 unk_30;
-    /* 0x34 */ char unk_34[0x10];
+    /* 0x34 */ f32 unk_34; // FUN_0051104c keeps the clamped position in it and unk_38
+    /* 0x38 */ f32 unk_38;
+    /* 0x3C */ char unk_3C[0x8];
     /* 0x44 */ f32 unk_44; // FUN_001e4388 sets it with unk_48 when asked
     /* 0x48 */ f32 unk_48;
     /* 0x4C */ u16 unk_4C; // FUN_004cde68 sets it with unk_4E
@@ -340,6 +342,7 @@ extern uint32_t D_0061ED78[];
 extern struct InitChainEntry D_0065DFFC[];
 extern f32 D_006890CC;
 extern s32 D_00622B08[];
+extern const u8 D_006232A8[]; // 0x006232A8: the table FUN_004c8d28 reads
 extern u8 D_00623FC4[];
 extern s32 D_00624048[];
 extern s32 D_00624068[];
@@ -417,14 +420,23 @@ extern s32 D_00625254[];            // 0x00625254: eye frames (FUN_00482e58)
 extern s32 D_00625264[];            // 0x00625264: eye frames for the Deku and human forms (FUN_00482e58)
 extern const char D_00641830[];     // 0x00641830: a location string (FUN_001359b4)
 extern char D_0072F7F0[];           // 0x0072F7F0: a heap (FUN_001359b4)
-extern Color_RGBA8 D_0068D5FC;      // 0x0068D5FC: the dust's color (FUN_00220374)
-extern Vec3f D_007AE790;            // 0x007AE790: the dust's acceleration (FUN_00220374)
-extern const char D_005B0638[];     // 0x005B0638: "out_btn_map_anim", in FUN_005b05f4's literals (FUN_005acd34)
-extern struct AnimationInfo D_00683330[];      // 0x00683330 (FUN_002e7fa8)
-extern u16 D_006A3A1E;                         // 0x006A3A1E (FUN_005e6638 sets it)
-extern u32 D_006A3A88;                         // 0x006A3A88 (FUN_001262e0)
-extern void* D_006A3A84;                       // 0x006A3A84 (FUN_005e29d8)
-extern u8 D_006A0140;                          // 0x006A0140: a letterbox size (FUN_00619704)
+extern struct Unk63AF88 D_0072F8C4; // 0x0072F8C4: the sound system's heap
+// The object at 0x656B64: FUN_0014E9D4 tests its first byte, and FUN_00103ED4 stores at +8 the request that reads
+// rom:/layout/Joker.mfpj.
+typedef struct Unk656B64 {
+    /* 0x0 */ u8 unk_0;
+    /* 0x4 */ struct Unk63BB04* unk_4;
+    /* 0x8 */ struct Unk63A094* layoutRequest;
+} Unk656B64;
+extern Unk656B64 D_00656B64;              // 0x00656B64
+extern Color_RGBA8 D_0068D5FC;            // 0x0068D5FC: the dust's color (FUN_00220374)
+extern Vec3f D_007AE790;                  // 0x007AE790: the dust's acceleration (FUN_00220374)
+extern const char D_005B0638[];           // 0x005B0638: "out_btn_map_anim", in FUN_005b05f4's literals (FUN_005acd34)
+extern struct AnimationInfo D_00683330[]; // 0x00683330 (FUN_002e7fa8)
+extern u16 D_006A3A1E;                    // 0x006A3A1E (FUN_005e6638 sets it)
+extern u32 D_006A3A88;                    // 0x006A3A88 (FUN_001262e0)
+extern void* D_006A3A84;                  // 0x006A3A84 (FUN_005e29d8)
+extern u8 D_006A0140;                     // 0x006A0140: a letterbox size (FUN_00619704)
 extern SceneCutsceneInfo sSceneCutsceneInfo;   // 0x00687B8C
 extern CutsceneManager sCutsceneMgr;           // 0x00687C14
 extern CutsceneEntry sGlobalCutsceneEntries[]; // 0x00687B94: the entries of ids 120 and up
@@ -453,6 +465,8 @@ extern s32 D_0068F20C[];                   // 0x0068F20C: an animation index for
 extern u32 sArrowDmgFlags[9];              // 0x006576E0
 extern CutsceneCamera* sCurCsCamera;       // 0x00656B88
 extern u8 sWaitingCutsceneList[16];        // 0x0079BBA8
+extern const u8 DAT_00620760[];            // 0x00620760: each entrance scene's region (FUN_00595e70)
+extern const s32 DAT_00620c38[];           // 0x00620C38: the regions of the fairy fountain's spawns, by curSpawn % 5
 
 #ifdef __cplusplus
 }

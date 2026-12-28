@@ -33,6 +33,7 @@ extern ColliderCylinderInit sBgIknvObjCylinderInit; // 0x0065D9EC, mm's sCylinde
 
 void BgIknvObj_Init(Actor* thisx, PlayState* play);    // 0x41B024
 void BgIknvObj_Destroy(Actor* thisx, PlayState* play); // 0x41B1FC
+void FUN_00473684(Actor* thisx, PlayState* play);      // 0x473684, mm's BgIknvObj_Update
 // mm's BgIknvObj_DoNothing and BgIknvObj_UpdateRaisedDoor: each is a bare `bx lr` in MM3D, of which the game has many.
 void FUN_0058c25c(struct BgIknvObj* self, PlayState* play);               // 0x58C25C
 void FUN_00288524(struct BgIknvObj* self, PlayState* play);               // 0x288524

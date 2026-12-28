@@ -56,6 +56,8 @@ extern EnMa4AnimInfo D_0067C8DC[];
 void EnMa4_ChangeAnim(EnMa4* self, s32 animIndex);                              // 0x2A2E50
 void EnMa4_DialogueHandler(EnMa4* self, PlayState* play);                       // 0x2E32B8
 void EnMa4_EndEponasSongCs(EnMa4* self, PlayState* play);                       // 0x4E3400
+void EnMa4_HorsebackGameWait(EnMa4* self, PlayState* play);                     // 0x39E484
+void FUN_004da640(EnMa4* self, PlayState* play);                                // 0x4DA640
 void EnMa4_BeginEponasSongCs(EnMa4* self, PlayState* play);                     // 0x4F5614
 void EnMa4_EponasSongCs(EnMa4* self, PlayState* play);                          // 0x49FEEC
 s32 EnMa4_OverrideLimbDraw(void* arg0, s32 limbIndex, MtxF* mtx, Actor* thisx); // 0x2F0190

@@ -3,7 +3,9 @@
  * src/overlays/actors/ovl_En_Famos/z_en_famos.c. Function bodies unchanged but for `this`, which is `self` in C++ as in
  * zeldaret/oot3d. EnFamos_DeathSlam is NON_MATCHING: it inlines the death explosion setup (timer 25, mm's 17;
  * color filter 160 for 6 frames, mm's 255 for 4), and armcc saves this in r4 at entry where the game
- * keeps it in r0 until the color-filter call. */
+ * keeps it in r0 until the color-filter call.
+ * FUN_0055d4f8 (0x55D4F8), written from the game's code: turns to the yaw at unk_500, speeds up while not flipped and
+ * calls FUN_0030b8ec once down at its base height. */
 #include "game/actors/En_Famos/z_en_famos.h"
 
 extern "C" {
@@ -54,6 +56,16 @@ void EnFamos_FinishAttack(EnFamos* self, PlayState* play) {
     self->stateTimer--;
     if (FUN_004cfab0(&self->skelAnime)) {
         EnFamos_SetupAttackRebound(self);
+    }
+}
+
+void FUN_0055d4f8(EnFamos* self, PlayState* play) {
+    Math_ScaledStepToS(&self->actor.shape.rot.y, self->unk_500, 0x200);
+    if (self->animatedMaterialIndex == FAMOS_ANIMATED_MAT_NORMAL) {
+        Math_StepToF(&self->actor.speed, 10.0f, 0.3f);
+    }
+    if (self->actor.world.pos.y <= self->baseHeight) {
+        FUN_0030b8ec(&self->actor);
     }
 }
 }

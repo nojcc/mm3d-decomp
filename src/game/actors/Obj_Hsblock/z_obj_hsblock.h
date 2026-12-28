@@ -15,16 +15,18 @@ struct ObjHsblock;
 typedef void (*ObjHsblockActionFunc)(struct ObjHsblock*, PlayState*);
 
 #define OBJHSBLOCK_GET_3(thisx) ((thisx)->params & 3)
+#define OBJHSBLOCK_GET_6(thisx) (((thisx)->params >> 6) & 3)
 #define OBJHSBLOCK_GET_SWITCH_FLAG(thisx) (((thisx)->params >> 8) & 0x7F)
 
 typedef struct ObjHsblock {
     /* 0x000 */ DynaPolyActor dyna;
     /* 0x20C */ ObjHsblockActionFunc actionFunc;
-    /* 0x210 */ void* model; // MM3D's
+    /* 0x210 */ struct Model* model; // MM3D's
 } ObjHsblock;
 
 void FUN_005292a0(ObjHsblock* self, PlayState* play);  // 0x5292A0 mm's func_8093E0A0
 void func_8093E10C(ObjHsblock* self, PlayState* play); // 0x590EDC
+void ObjHsblock_Draw(Actor* thisx, PlayState* play);   // 0x487EAC
 
 #ifdef __cplusplus
 }

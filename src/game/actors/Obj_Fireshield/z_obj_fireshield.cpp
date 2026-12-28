@@ -3,7 +3,8 @@
  * src/overlays/actors/ovl_Obj_Fireshield/z_obj_fireshield.c.
  * func_80A4CC54, and func_80A4CCBC (NON_MATCHING; it takes play, as the action function it is), whose next action
  * is FUN_0046b834 (mm's func_80A4CD28, an empty function the game shares). `this` is `self`. The two flag words are the
- * adjacent tables at 0x7AB9D8. */
+ * adjacent tables at 0x7AB9D8.
+ * FUN_004a88c4 is mm's ObjFireshield_Destroy; MM3D also frees the model at +0x26C (func_0048E654, 0x4A88E4). */
 #include "game/actors/Obj_Fireshield/z_obj_fireshield.h"
 
 extern "C" {
@@ -33,5 +34,12 @@ void func_80A4CCBC(ObjFireshield* self, PlayState* play) {
 #endif
 
 void FUN_0046b834(ObjFireshield* self, PlayState* play) {
+}
+
+void FUN_004a88c4(Actor* thisx, PlayState* play) {
+    ObjFireshield* self = (ObjFireshield*)thisx;
+
+    Collider_DestroyCylinder(play, &self->collider);
+    func_0048E654(&self->model);
 }
 }

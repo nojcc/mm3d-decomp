@@ -6,7 +6,9 @@
  * Animation_OnFrame is FUN_004cfac0 with a step of 2.0f / 3.0f; SkelAnime_GetEndFrame and FUN_004ab850 give the end and
  * the current frame (0x2FA3CC, 0x2FA3D8); EnPoSisters_SetupAimlessIdleFlying is FUN_002c315c (z_en_po_sisters_2.cpp),
  * which the game calls out of line, EnPoSisters_SetupSpinBackToVisible is FUN_00379554, EnPoSisters_SpinBackToVisible
- * FUN_00270570 and EnPoSisters_DeathStage1 FUN_00555bd4. */
+ * FUN_00270570 and EnPoSisters_DeathStage1 FUN_00555bd4.
+ * In EnPoSisters_Destroy MM3D also frees the skeleton (FUN_001fd148, 0x48121C), the model at +0xB58
+ * (0x481228) and the eight model pairs at +0xB5C (0x48122C-0x481260). */
 #include "game/actors/En_Po_Sisters/z_en_po_sisters.h"
 
 extern "C" {
@@ -54,6 +56,24 @@ void EnPoSisters_MegCloneWaitForSpinBack(EnPoSisters* self, PlayState* play) {
         FUN_00379554(self, play);
     } else if (parent->actionFunc == FUN_00555bd4) {
         Actor_Kill(&self->actor);
+    }
+}
+
+void EnPoSisters_Destroy(Actor* thisx, PlayState* play) {
+    EnPoSisters* self = (EnPoSisters*)thisx;
+    s32 i;
+
+    LightContext_RemoveLight(play, &play->lightCtx, self->lightNode);
+    Collider_DestroyCylinder(play, &self->collider);
+    FUN_001fd148(&self->skelAnime);
+    func_0048E654(&self->model);
+
+    for (i = 0; i < ARRAY_COUNT(self->unk_B5C); i++) {
+        if (self->unk_B5C[i] != NULL) {
+            FUN_005efcec(self->unk_B5C[i]);
+            FUN_001dace8(D_0072F7F0, self->unk_B5C[i]);
+            self->unk_B5C[i] = NULL;
+        }
     }
 }
 }

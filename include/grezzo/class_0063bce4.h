@@ -16,7 +16,9 @@ struct Unk5E6C30 {
     /* 0x000 */ u8 r;
     /* 0x001 */ u8 g;
     /* 0x002 */ u8 b;
-    /* 0x003 */ char unk_003[0x221];
+    /* 0x003 */ char unk_003[0x161];
+    /* 0x164 */ u8 unk_164[4]; // FUN_005e6ce8 sets one by its index
+    /* 0x168 */ char unk_168[0xBC];
 }; // size = 0x224
 
 // A material of a model's file, as FUN_005e6ee4 is handed it.
@@ -98,6 +100,7 @@ extern "C" {
 u32* FUN_001565e4(Unk1565E4* self, u32* cur);                                // 0x1565E4: returns the new cur
 void FUN_005e9c7c(struct Unk63BCE4* self, Unk63BBB4Shape* shape, s32 index); // 0x5E9C7C
 void FUN_005e6c30(Unk5E6C30* self, Unk63BBB4Resource* res);                  // 0x5E6C30
+void FUN_005e6ce8(Unk5E6C30* self, s32 index, u8 value);                     // 0x5E6CE8
 void FUN_005e6ee4(Unk5E6C30* self, Unk63BBB4Resource* res, void* arg2);      // 0x5E6EE4
 void FUN_005e8000(Unk63BBB4Resource* res, MtxF* mtx);                        // 0x5E8000
 void FUN_005e95d4(struct Unk63BCE4* self);                                   // 0x5E95D4

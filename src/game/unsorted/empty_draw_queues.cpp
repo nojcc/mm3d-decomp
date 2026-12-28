@@ -1,0 +1,28 @@
+/* armcc 5.04 b82 matched TU. */
+/* FUN_0011644c (0x11644C): once the draw manager's queues exist, empties them, moves on to its other command list and
+ * starts it over, leaving the list that was bound bound. Written from the game's code. */
+#include "global.h"
+
+extern "C" {
+
+void FUN_0011644c(Unk6B35B0* self) {
+    s32 i;
+    u32 bound;
+
+    if (self->heap) {
+        for (i = 0; i < 6; i++) {
+            FUN_00126b3c(self->queues[i]);
+            self->unk_0D0[i][0] = 0;
+            self->unk_0D0[i][1] = 0;
+            self->unk_0D0[i][2] = 0;
+            self->unk_0D0[i][3] = 0;
+        }
+        self->numQueued = 0;
+        self->cmdlistIndex = 1 - self->cmdlistIndex;
+        FUN_00136c28(0x207, &bound);
+        nngxBindCmdlist(self->cmdlists[self->cmdlistIndex]);
+        FUN_00136b5c();
+        nngxBindCmdlist(bound);
+    }
+}
+}

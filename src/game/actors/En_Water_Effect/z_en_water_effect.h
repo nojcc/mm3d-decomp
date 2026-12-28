@@ -37,12 +37,20 @@ typedef struct EnWaterEffect {
     /* 0x8A4 */ f32 unk_E30;
     /* 0x8A8 */ f32 unk_E34;
     /* 0x8AC */ f32 unk_E38;
-} EnWaterEffect;
+    /* 0x8B0 */ void* unk_8B0; // MM3D's, as the rest: unk_8B0, unk_8B4 and unk_8B8 are models FUN_0020b8b8 releases
+    /* 0x8B4 */ void* unk_8B4;
+    /* 0x8B8 */ void* unk_8B8;
+    /* 0x8BC */ void* unk_8BC[25]; // unk_8BC on are models func_0048E654 frees
+    /* 0x920 */ void* unk_920;
+    /* 0x924 */ void* unk_924;
+    /* 0x928 */ void* unk_928;
+} EnWaterEffect; // size = 0x92C
 
 extern Vec3f sEnWaterEffectZeroVec; // 0x0079BA98, mm's sZeroVec
 
 void func_80A599E8(EnWaterEffect* self, Vec3f* arg1, u8 arg2); // 0x2B4104
 void func_80A5A534(Actor* thisx, PlayState* play);             // 0x434730
+void FUN_004bd41c(Actor* thisx, PlayState* play);              // 0x4BD41C, mm's EnWaterEffect_Destroy
 
 #ifdef __cplusplus
 }

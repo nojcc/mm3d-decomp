@@ -90,6 +90,7 @@ struct Unk63C030 {
     void FUN_005eed7c(Unk63C030Visitor* visitor); // 0x5EED7C
     void buildScaled();                           // 0x5EED3C
     void FUN_005ee604(s32 level);                 // 0x5EE604: sets level if the model allows it
+    u32 FUN_005ee844();                           // 0x5EE844: FUN_001807d8 of unk_90
 
     /* 0x04 */ char unk_04[0x8];
     /* 0x0C */ Vec3f unk_0C;

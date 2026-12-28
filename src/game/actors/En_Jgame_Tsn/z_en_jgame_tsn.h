@@ -25,6 +25,7 @@ void EnJgameTsn_GiveReward(EnJgameTsn* self, PlayState* play);   // 0x45A714
 void EnJgameTsn_ExplainRules(EnJgameTsn* self, PlayState* play); // 0x4CB134
 void EnJgameTsn_SetupTalk(EnJgameTsn* self);                     // 0x4CB1A0
 void EnJgameTsn_AfterReward(EnJgameTsn* self, PlayState* play);  // 0x4CB0C4
+void FUN_00429130(EnJgameTsn* self, PlayState* play);            // 0x429130, mm's EnJgameTsn_Talk
 
 #ifdef __cplusplus
 }

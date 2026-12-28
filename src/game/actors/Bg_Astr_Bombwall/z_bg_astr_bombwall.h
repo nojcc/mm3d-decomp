@@ -26,6 +26,7 @@ typedef struct BgAstrBombwall {
 void FUN_004e0bc4(Actor* thisx, PlayState* play);         // 0x4E0BC4
 void FUN_005836d8(BgAstrBombwall* self, PlayState* play); // 0x5836D8, mm's BgAstrBombwall_Standing
 void FUN_00443650(BgAstrBombwall* self, PlayState* play); // 0x443650, mm's BgAstrBombwall_Exploding
+void FUN_004c7304(Actor* thisx, PlayState* play);         // 0x4C7304, mm's BgAstrBombwall_Destroy
 
 #ifdef __cplusplus
 }

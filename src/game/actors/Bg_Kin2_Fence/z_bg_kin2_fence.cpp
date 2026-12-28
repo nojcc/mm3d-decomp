@@ -1,7 +1,8 @@
 /* armcc 5.04 b82 matched TU. */
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0), commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69,
  * src/overlays/actors/ovl_Bg_Kin2_Fence/z_bg_kin2_fence.c. Function bodies unchanged but for `this`, which is `self` in
- * C++ as in zeldaret/oot3d. */
+ * C++ as in zeldaret/oot3d.
+ * FUN_004b47b0 is mm's BgKin2Fence_Update, unchanged. */
 #include "game/actors/Bg_Kin2_Fence/z_bg_kin2_fence.h"
 
 extern "C" {
@@ -113,4 +114,10 @@ void BgKin2Fence_HandleMaskCode(BgKin2Fence* self, PlayState* play) {
     }
 }
 #endif
+
+void FUN_004b47b0(Actor* thisx, PlayState* play) {
+    BgKin2Fence* self = (BgKin2Fence*)thisx;
+
+    self->actionFunc(self, play);
+}
 }

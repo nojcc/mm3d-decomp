@@ -12,7 +12,8 @@
  * D_80B9DED8 is PlayState's, and roomCtx.curRoom.num and roomCtx.prevRoom.num are PlayState's roomNum and
  * prevRoomNum. func_80B9D094 and func_80B9D4D0 are static because MM3D inlines them; func_80B9C450 is
  * FUN_004116ac.
- * FUN_00409e04 (mm's ObjHunsui_Destroy) also frees MM3D's model (0x409E20). */
+ * FUN_00409e04 (mm's ObjHunsui_Destroy) also frees MM3D's model (0x409E20).
+ * func_80B9D0FC is mm's but for `this`. */
 #include "game/actors/Obj_Hunsui/z_obj_hunsui.h"
 
 extern "C" {
@@ -142,6 +143,11 @@ static void func_80B9D094(ObjHunsui* self, PlayState* play) {
     self->unk_18A += 0x4BD;
     Math_SmoothStepToF(&self->unk_190, self->unk_194, 1.0f, 0.2f, 0.01f);
     self->unk_198 = Math_SinS(self->unk_18A) * self->unk_190;
+}
+
+void func_80B9D0FC(ObjHunsui* self, PlayState* play) {
+    self->unk_174 = -30.0f;
+    self->actionFunc = func_80B9D120;
 }
 
 static void func_80B9D4D0(ObjHunsui* self, PlayState* play);

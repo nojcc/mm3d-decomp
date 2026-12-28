@@ -6,7 +6,9 @@
  * 150 frames (mm 100), sets the speed before the action function there and in EnBaguo_SetupRetreatUnderground (mm:
  * after), and on a bounce flips its roll every time, at -7 then -4 scaled by 2/3 (mm: once, at -7).
  * EnBaguo_RetreatUnderground turns by 3600 a frame (mm 0x1518, scaled by 2/3). EnBaguo_SetupRetreatUnderground is
- * static: MM3D inlines it. */
+ * static: MM3D inlines it.
+ * EnBaguo_PostLimbDraw (0x50D058), which EnBaguo_DrawBody passes to SkelAnime_DrawOpa (0x3F5758), takes MM3D's limb
+ * matrix and passes it to Collider_UpdateSpheres. */
 #include "game/actors/En_Baguo/z_en_baguo.h"
 
 extern "C" {
@@ -166,5 +168,11 @@ void EnBaguo_PostDetonation(EnBaguo* self, PlayState* play) {
     if (self->timer > 38) {
         CollisionCheck_SetAT(play, &play->colChkCtx, &self->collider.base);
     }
+}
+
+void EnBaguo_PostLimbDraw(void* arg0, s32 limbIndex, MtxF* mtx, Actor* thisx) {
+    EnBaguo* self = (EnBaguo*)thisx;
+
+    Collider_UpdateSpheres(limbIndex, &self->collider, mtx);
 }
 }

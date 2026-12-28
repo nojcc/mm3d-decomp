@@ -5,6 +5,10 @@
 
 extern "C" {
 
+void ItemIcon_SetCountColor(ItemIcon* self, u8 color) {
+    UiAnimPlayer_SetFrame(self->colorPlayer, color);
+}
+
 void ItemIcon_SetFrame(ItemIcon* self, s32 frame) {
     UiWidgetPlace* place = &self->layout.root.place; // what both branches show or hide
 

@@ -34,11 +34,11 @@ void FUN_0012c744(void) {
         gUiCommonLayouts[i] = layoutMgr.CreateByName(D_006567F0[i]);
     }
 }
+}
 
-void FUN_0012c7dc(void) {
+void UiCommonLayouts::FUN_0012c7dc() {
     LayoutManager& layoutMgr = LayoutManager::Get();
 
     gUiCommonLayouts[48] = layoutMgr.Create(layoutMgr.project.FindId(D_006567F0[48]), LAYOUT_CREATE_FLAGS);
     UiWidget_Hide(&gUiCommonLayouts[48]->root.place);
-}
 }

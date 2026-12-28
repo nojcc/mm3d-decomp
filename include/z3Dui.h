@@ -3,6 +3,7 @@
 #define MM3D_Z3DUI_H
 
 #include "types.h"
+#include "unk_5a1cf0.h"
 #include "z3Dlayout.h"
 #include "z3Dmath.h"
 #include "z3Dschedule.h"
@@ -131,7 +132,14 @@ typedef struct OptionsScreen OptionsScreen; // include/grezzo/class_0063a13c.h
 
 // The screens' owner, the game's system, as far as the screens read it.
 typedef struct UiOwner {
+#ifdef __cplusplus
+    UiOwner(); // 0x5A869C
+
+    /* 0x000 */ Unk5A1CF0 unk_000;
+    /* 0x15C */ char unk_15C[0x10];
+#else
     /* 0x000 */ char unk_000[0x16C];
+#endif
     /* 0x16C */ struct PlayState* gameState; // the running game state: the play state when its unk_13D is 4
     /* 0x170 */ float step;                  // the screens pass it to UiLayout_Calc
     /* 0x174 */ u8 unk_174;                  // MainScreen's buttons do nothing while it is set
@@ -402,6 +410,8 @@ void FUN_005a7704(OcarinaScreen* self, UiScreenContext* context);           // 0
 s32 FUN_005a8540(TitleScreen* self, UiScreenContext* context);              // 0x5A8540
 void FUN_005a8390(TitleScreen* self, UiScreenContext* context);             // 0x5A8390
 void FUN_005a85a8(TitleScreen* self);                                       // 0x5A85A8
+void FUN_005a82fc(TitleScreen* self);                                       // 0x5A82FC: plays the select animation
+void FUN_005a8314(TitleScreen* self);                                       // 0x5A8314: plays the in animation
 // Slot 9, the draw: the touch background on queue 4, PRESS START on queue 5.
 void FUN_005a835c(TitleScreen* self); // 0x5A835C
 // Slot 10 of the Map, Options and Gear screens: each clears D_00656010; Map's and Gear's then step the owner (Gear's

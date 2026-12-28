@@ -9,6 +9,7 @@
  * func_809695FC (static: MM3D inlines it) also sets play->unk_C85B, plays ENJS_SFX_ENTER_DUNGEON and fades to
  * white (transitionType 3, unk_C535 0), and pauses the message with FUN_00606b1c(MessageMgr_Get()->window, 1)
  * where mm sets msgLength 0 and respawnFlag -2. func_8096933C and func_80969494 are static: MM3D inlines them.
+ * func_8096971C (0x5872B8) updates the skeleton with FUN_004cfab0, MM3D's SkelAnime_Update copy.
  */
 #include "game/actors/En_Js/z_en_js.h"
 #include "grezzo/class_0063a0dc.h"
@@ -67,6 +68,10 @@ static void func_80969688(EnJs* self) {
 static void func_809696EC(EnJs* self, s16 csIdIndex) {
     func_80969688(self);
     self->csIdIndex = csIdIndex;
+}
+
+void func_8096971C(EnJs* self, PlayState* play) {
+    FUN_004cfab0(&self->skelAnime);
 }
 
 void func_8096A1E8(EnJs* self, PlayState* play) {

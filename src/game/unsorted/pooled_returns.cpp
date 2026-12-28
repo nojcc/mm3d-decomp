@@ -1,6 +1,7 @@
 /* armcc 5.04 b82 matched TU. */
 /* Returns a pooled constant or an address. No assert string names the file. */
 #include "global.h"
+#include "grezzo/class_0063c104.h"
 #include "grezzo/unk_encoding.h"
 #include "sdk/sound.h"
 #include "unk_pointer_holders.h"
@@ -13,8 +14,6 @@ extern char D_0063DD2C;
 extern char D_006B082C;
 extern char D_0072B000;
 extern UiOwner D_0072F444;
-extern char D_0072F7E0;
-extern char D_0072F8C4;
 extern char D_00796234;
 extern char D_007963B8;
 extern char D_007B2D38;
@@ -50,7 +49,7 @@ UiOwner* FUN_0013908c(void) {
     return &D_0072F444;
 }
 
-char* FUN_0014f0a8(void) {
+Unk63AF88* FUN_0014f0a8(void) {
     return &D_0072F8C4;
 }
 
@@ -98,7 +97,7 @@ char* FUN_0022b644(void) {
     return &D_00796234;
 }
 
-char* FUN_00240a4c(void) {
+Unk63C104* FUN_00240a4c(void) {
     return &D_0072F7E0;
 }
 

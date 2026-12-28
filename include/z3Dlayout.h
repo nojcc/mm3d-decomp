@@ -272,7 +272,7 @@ void ItemIcon_SetCount(ItemIcon* self, s32 count);         // 0x601FF4
 s32 ItemIcon_GetCount(ItemIcon* self);                     // no copy in the game (symbols/removed.csv)
 u32 FUN_006122f8(ItemIcon* self);                          // 0x6122F8: whether its count shows
 u8 FUN_006122e0(ItemIcon* self);                           // 0x6122E0: its count's color, ITEM_ICON_COUNT_*
-void ItemIcon_SetCountColor(ItemIcon* self, s32 color);    // 0x601B54: ITEM_ICON_COUNT_*
+void ItemIcon_SetCountColor(ItemIcon* self, u8 color);     // 0x601B54: ITEM_ICON_COUNT_*
 void ItemScreen_CountColor(ItemIcon* self, u8 item);       // 0x5A1738
 #define ITEM_ICON_COUNT_NORMAL 0
 #define ITEM_ICON_COUNT_FULL 1
@@ -432,6 +432,18 @@ typedef struct LayoutDrawList {
     /* 0x844 */ uint32_t total;
 } LayoutDrawList;
 
+// The object LayoutDrawManager_Get returns (0x6B35B0, vtable 0x63CD08), as FUN_0011644c reads it.
+typedef struct Unk6B35B0 {
+    /* 0x000 */ void* vtable;
+    /* 0x004 */ void* heap; // the queues come from it; set once they exist
+    /* 0x008 */ LayoutDrawList* queues[6];
+    /* 0x020 */ u32 numQueued;
+    /* 0x024 */ char unk_024[0xAC];
+    /* 0x0D0 */ u32 unk_0D0[6][4];
+    /* 0x130 */ u32 cmdlists[2];
+    /* 0x138 */ s32 cmdlistIndex;
+} Unk6B35B0;
+
 extern UiLayout* gUiCommonLayouts[UI_LAYOUT_COUNT]; // 0x006B7B94
 extern const char* D_006567F0[UI_LAYOUT_COUNT];     // the names gUiCommonLayouts are made from
 extern LayoutDrawManager gLayoutDrawManager;        // 0x0071B000
@@ -439,6 +451,8 @@ extern LayoutDrawManager gLayoutDrawManager;        // 0x0071B000
 extern "C" {
 s8 FUN_005f8934(UiLayout* layout); // its word at +0x198's byte at +8 (UiAnimPlayer's playing, if that is what it is)
 int FUN_005f445c(UiLayout* layout);
+void FUN_00126b3c(LayoutDrawList* list); // 0x126B3C: empties the list
+void FUN_0011644c(Unk6B35B0* self);      // 0x11644C
 }
 
 // The holder of gUiCommonLayouts: an empty class reached through an inline getter. Its static is the game's COMDAT
@@ -456,6 +470,7 @@ class UiCommonLayouts {
     UiLayout* GetLayout(s32 index) {
         return gUiCommonLayouts[index];
     }
+    void FUN_0012c7dc(); // 0x12C7DC: makes the last layout (48) and hides it
 };
 
 // LayoutProject's table of layout names (+0x20), which FindId searches.
@@ -542,16 +557,82 @@ struct LayoutFile {
     /* 0x0C */ u8 data[4];
 };
 
-class LayoutManagerUnk3C;
-extern "C" UiLayout* FUN_0013bb0c(LayoutManagerUnk3C* self, u32 id, u32 flags, s32 arg3); // 0x13BB0C
-
-// LayoutManager's +0x3C, which makes its layouts and destroys them.
-class LayoutManagerUnk3C {
-  public:
+// LayoutManager's +0x3C, which makes its layouts and destroys them: the layout builder whose vtable address point is
+// 0x63AA60 (include/grezzo/class_0063aa60.h has what it builds).
+struct Unk63AA60 {
+    void vfunc_04(s32 arg);               // [1] 0x5C4978: stops the build with 2 unless stopped or arg is set
+    void vfunc_08(s32 index, void* data); // [2] 0x5C4740: a Unk63AC50
+    void vfunc_1C(s32 index, void* data); // [7] 0x5C48F0: a Unk63AAC8, or stops the build with 1
+    void FUN_005c46bc(s32 reason);        // 0x5C46BC: stops the build
+    void FUN_0012c88c();                  // 0x12C88C: clears every field but unk_1C and the arena's vtable
     UiLayout* FUN_0013bb04(u32 id, u32 flags);
     void FUN_001daaf8(UiLayout* layout);
     void FUN_00150e5c(UiWidget* widget); // 0x150E5C: destroys the layouts a widget and those below it stand for
+
+    void* Alloc(u32 size) {
+        void* mem = NULL;
+
+        if (capacity - used >= size) {
+            u32 offset = used;
+            used = offset + size;
+            mem = base + offset;
+        }
+        return mem;
+    }
+
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ s32 unk_04;
+    /* 0x08 */ s32 unk_08;
+    /* 0x0C */ s32 unk_0C;
+    /* 0x10 */ s32 unk_10;
+    /* 0x14 */ s32 unk_14;
+    /* 0x18 */ s32 unk_18;
+    /* 0x1C */ char unk_1C[0x4];
+    /* 0x20 */ s32 unk_20;
+    /* 0x24 */ struct Unk63AA60Layout* layout;
+    /* 0x28 */ s32 unk_28;
+    /* 0x2C */ char unk_2C[0x4]; // an arena's vtable (0x63AA2C); base, capacity and used are its fields
+    /* 0x30 */ u8* base;
+    /* 0x34 */ u32 capacity;
+    /* 0x38 */ u32 used;
+    /* 0x3C */ s32 unk_3C;
+    /* 0x40 */ u32 totalSize;
+    /* 0x44 */ s16 unk_44;
+    /* 0x46 */ s16 unk_46;
+    /* 0x48 */ s16 unk_48;
+    /* 0x4A */ u8 counting;
+    /* 0x4B */ u8 stopped;
+    /* 0x4C */ s32 unk_4C;
+    /* 0x50 */ s32 unk_50;
+    /* 0x54 */ s32 unk_54;
+    /* 0x58 */ s32 unk_58;
 };
+
+// The factory at LayoutManager's +0xAC, which LayoutFactory_Init sets up (LayoutFactory.cpp).
+typedef struct LayoutFactory {
+    /* 0x00 */ char unk_0[0x4];
+    /* 0x04 */ u32 unk_4;
+    /* 0x08 */ u32 unk_8;
+    /* 0x0C */ void* unk_C; // a buffer of unk_14, a heap
+    /* 0x10 */ u32 unk_10;
+    /* 0x14 */ void* unk_14;
+} LayoutFactory;
+
+// LayoutManager's +0xA4: FUN_001453FC keeps the heap at +4.
+struct Unk1453FC {
+    /* 0x0 */ char unk_0[0x4];
+    /* 0x4 */ void* heap;
+};
+
+extern "C" {
+// 0x12D0B8: frees the entries in use, and says whether all of them went
+s32 FUN_0012d0b8(LayoutProject* project);
+void FUN_0012d118(LayoutProject* project); // 0x12D118: frees the arrays
+void FUN_001350c8(LayoutFactory* self);    // 0x1350C8: frees what it holds
+void FUN_00135368(Unk1453FC* self);        // 0x135368: clears the heap
+}
+
+extern "C" UiLayout* FUN_0013bb0c(Unk63AA60* self, u32 id, u32 flags, s32 arg3); // 0x13BB0C
 
 // LayoutManager.cpp's: the layout project and the layouts made from it. Its static is the game's COMDAT static at
 // 0x7CDC9C (guard 0x6B0B00, 77 sites), built by 0x1694E0 and registered for destruction (0x169534) through
@@ -563,12 +644,14 @@ class LayoutManager {
         static LayoutManager sInstance;
         return sInstance;
     }
-    LayoutManager();                        // 0x1694E0
-    virtual void vfunc_00();                // [0] 0: --vfe removed it
-    virtual LayoutFile* GetFile(s32 index); // [1] 0x60AEAC: group 0's index-th file
-    virtual ~LayoutManager();               // [2] 0x169534
-    UiLayout* Create(u32 id, u32 flags);    // 0x1694D0 (LayoutManager_Create)
-    void Destroy(UiLayout* layout);         // 0x1694D8
+    LayoutManager();                                     // 0x1694E0
+    virtual void vfunc_00();                             // [0] 0: --vfe removed it
+    virtual LayoutFile* GetFile(s32 index);              // [1] 0x60AEAC: group 0's index-th file
+    virtual ~LayoutManager();                            // [2] 0x169534
+    UiLayout* Create(u32 id, u32 flags);                 // 0x1694D0 (LayoutManager_Create)
+    void Destroy(UiLayout* layout);                      // 0x1694D8
+    void FUN_001264c4();                                 // 0x1264C4: frees the project and everything made from it
+    bool FUN_001350fc(void* data, u32 size, void* heap); // 0x1350FC: loads the layout project from data
 
     // What the screens inline: an archive by its name, a layout's id by its name, and the archive's loading. Each keeps
     // the manager in a register of its own at the call.
@@ -592,7 +675,14 @@ class LayoutManager {
     }
 
     /* 0x04 */ LayoutProject project;
-    /* 0x3C */ LayoutManagerUnk3C unk_3C;
+    /* 0x3C */ Unk63AA60 unk_3C;
+    /* 0x98 */ void* heap;
+    /* 0x9C */ char unk_9C[0x4];
+    /* 0xA0 */ char unk_A0[0x4];
+    /* 0xA4 */ Unk1453FC unk_A4;
+    /* 0xAC */ LayoutFactory factory;
+    /* 0xC4 */ struct Unk63D224* text; // the messages' pool
+    /* 0xC8 */ void* unk_C8;
 };
 #endif
 // The touch screen's map in play: the room's two layers, and its markers (the player's arrow).

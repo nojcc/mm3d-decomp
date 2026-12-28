@@ -39,3 +39,7 @@ void Unk63CAA0::vfunc_28(s32 index) {
         current = index;
     }
 }
+
+UiWidget* Unk63CAA0::FUN_006121dc(u8 index, const char* name) {
+    return FUN_006121e8(this, panes[index], name);
+}

@@ -3,7 +3,8 @@
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Water_Effect/z_en_water_effect.c.
  * Function body as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's: func_80A5A534 tests
  * unk_DC4 > 23 where mm's tests unk_DC4 >= 24. MM3D has 25 effects (mm's 50); func_80A599E8 gives the third type's
- * unk_2C.y 0.003f (mm's 0.0018f).
+ * unk_2C.y 0.003f (mm's 0.0018f). FUN_004bd41c (mm's EnWaterEffect_Destroy, which is empty) releases and frees
+ * MM3D's models.
  * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6).
  */
 #include "game/actors/En_Water_Effect/z_en_water_effect.h"
@@ -94,5 +95,30 @@ void func_80A5A534(Actor* thisx, PlayState* play) {
             }
         }
     }
+}
+
+// 0x4BD41C, mm's EnWaterEffect_Destroy by the destroy slot of the actor's profile (0x686EBC).
+void FUN_004bd41c(Actor* thisx, PlayState* play) {
+    EnWaterEffect* self = (EnWaterEffect*)thisx;
+    s32 i;
+
+    if (self->unk_8B0 != NULL) {
+        FUN_0020b8b8(FUN_001f1398(), self->unk_8B0);
+        self->unk_8B0 = NULL;
+    }
+    if (self->unk_8B4 != NULL) {
+        FUN_0020b8b8(FUN_001f1398(), self->unk_8B4);
+        self->unk_8B4 = NULL;
+    }
+    for (i = 0; i < ARRAY_COUNT(self->unk_8BC); i++) {
+        func_0048E654(&self->unk_8BC[i]);
+    }
+    if (self->unk_8B8 != NULL) {
+        FUN_0020b8b8(FUN_001f1398(), self->unk_8B8);
+        self->unk_8B8 = NULL;
+    }
+    func_0048E654(&self->unk_920);
+    func_0048E654(&self->unk_924);
+    func_0048E654(&self->unk_928);
 }
 }

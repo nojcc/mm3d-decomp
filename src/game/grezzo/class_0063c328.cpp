@@ -64,4 +64,23 @@ void FUN_005f532c(Unk63C328* self, bool visible) {
 void FUN_005f55dc(Unk63C328* self, bool visible) {
     UiWidgetPlace_SetVisible(&self->musicWidget->place, visible);
 }
+
+// 0x5F5230: shows the player's form's frame.
+void FUN_005f5230(Unk63C328* self, s32 form) {
+    switch (form) {
+        case PLAYER_FORM_GORON:
+            UiAnimPlayer_SetFrame(self->instrumentPlayer, 2.0f);
+            break;
+        case PLAYER_FORM_ZORA:
+            UiAnimPlayer_SetFrame(self->instrumentPlayer, 3.0f);
+            break;
+        case PLAYER_FORM_DEKU:
+            UiAnimPlayer_SetFrame(self->instrumentPlayer, 1.0f);
+            break;
+        case PLAYER_FORM_FIERCE_DEITY:
+        case PLAYER_FORM_HUMAN:
+            UiAnimPlayer_SetFrame(self->instrumentPlayer, 0.0f);
+            break;
+    }
+}
 }

@@ -7,7 +7,8 @@
  * for 120 frames, mm's 80. sColChkInfoInit is declared before D_8093A998 (the game's data has it first); the file's
  * statics are placed at their addresses (symbols/data.csv). func_80939EF4 is context: it keeps D_8093A9D0 in the
  * file's data.
- * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6). */
+ * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6).
+ * FUN_00487518 is mm's ObjBombiwa_Update, unchanged. */
 #include "game/actors/Obj_Bombiwa/z_obj_bombiwa.h"
 
 extern "C" {
@@ -428,4 +429,10 @@ void func_80939EF4(ObjBombiwa* self, PlayState* play) {
     }
 }
 #endif
+
+void FUN_00487518(Actor* thisx, PlayState* play) {
+    ObjBombiwa* self = (ObjBombiwa*)thisx;
+
+    self->actionFunc(self, play);
+}
 }

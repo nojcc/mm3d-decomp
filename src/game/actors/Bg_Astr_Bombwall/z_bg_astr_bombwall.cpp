@@ -6,7 +6,8 @@
  * mm's BgAstrBombwall_Exploding. The actor's init, 0x4C7018, sets FUN_005836d8 (0x4C7300); its profile (0x65C410) has
  * object 0x267, OBJECT_ASTR_OBJ.
  * FUN_004e0bc4, where mm has BgAstrBombwall_Draw, is MM3D's own: it draws the actor's model with a copy of its
- * matrix (0x4E0BC4), where mm draws display lists. */
+ * matrix (0x4E0BC4), where mm draws display lists.
+ * FUN_004c7304 (mm's BgAstrBombwall_Destroy) also frees MM3D's model (0x4C7330). */
 #include "game/actors/Bg_Astr_Bombwall/z_bg_astr_bombwall.h"
 
 extern "C" {
@@ -30,5 +31,13 @@ void FUN_004e0bc4(Actor* thisx, PlayState* play) {
         FUN_001fe898(self->model, &mtx);
         FUN_0020a898(self->model, 0);
     }
+}
+
+// 0x4C7304, mm's BgAstrBombwall_Destroy by the destroy slot of the actor's profile (0x65C410).
+void FUN_004c7304(Actor* thisx, PlayState* play) {
+    BgAstrBombwall* self = (BgAstrBombwall*)thisx;
+
+    DynaPoly_DeleteBgActor(play, &play->colCtx.dyna, self->dyna.bgId);
+    FUN_004d196c(self, &self->model, NULL);
 }
 }

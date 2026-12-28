@@ -17,7 +17,7 @@
  * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6).
  * func_80BEE274 opens no message for text 0xFF: it changes the touch screen to gUiScreens[UI_SCREEN_9] through
  * UiScreenMgr::Get().ChangeScreen() (include/z3Dui.h); its inlined func_80BED35C is mm's.
- */
+ * FUN_004776b8 is mm's EnAkindonuts_Destroy; MM3D also frees the skeleton (FUN_001fd148, 0x4776DC). */
 #include "game/actors/En_Akindonuts/z_en_akindonuts.h"
 
 extern "C" {
@@ -553,5 +553,12 @@ void func_80BEE274(EnAkindonuts* self, PlayState* play) {
     } else {
         Message_StartTextbox(play, self->unk_33C, &self->actor);
     }
+}
+
+void FUN_004776b8(Actor* thisx, PlayState* play) {
+    EnAkindonuts* self = (EnAkindonuts*)thisx;
+
+    Collider_DestroyCylinder(play, &self->collider);
+    FUN_001fd148(&self->skelAnime);
 }
 }

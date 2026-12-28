@@ -52,4 +52,8 @@ struct Unk63C740 : Unk63C814 {
     /* 0x518 */ Unk1F202C unk_518;
 };
 
+extern "C" {
+Unk1F202C* FUN_005fb564(Unk63C740* self); // 0x5FB564: unk_518
+}
+
 #endif

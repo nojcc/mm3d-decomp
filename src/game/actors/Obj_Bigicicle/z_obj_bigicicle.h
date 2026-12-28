@@ -34,6 +34,7 @@ void func_80AE9180(ObjBigicicle* self, PlayState* play); // 0x27E0AC
 void func_80AE8FD4(ObjBigicicle* self, PlayState* play); // 0x570DF8
 void func_80AE9090(ObjBigicicle* self, PlayState* play); // 0x3E7BCC
 void func_80AE8DE4(ObjBigicicle* self, PlayState* play); // 0x4DE52C
+void FUN_004be0d0(Actor* thisx, PlayState* play);        // 0x4BE0D0, mm's ObjBigicicle_Draw
 
 #ifdef __cplusplus
 }

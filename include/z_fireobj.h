@@ -44,6 +44,7 @@ typedef enum FireState {
 } FireState;
 
 void FireObj_Destroy(PlayState* play, FireObj* fire); // 0x2EA030
+void FUN_004db03c(FireObj* fire, Vec3f* pos);         // 0x4DB03C
 
 #ifdef __cplusplus
 }

@@ -91,14 +91,16 @@ struct Unk6F8180 {
 extern "C" {
 extern Unk6F8180 D_006F8180;
 
-void FUN_00178690(Unk639D78* self, void* data, u32 size);        // 0x178690: sets where the data goes, or comes from
-void FUN_003028f8(Unk639D78* self, const char* path);            // 0x3028F8: sets the path
-void FUN_0010052c(Unk639D78* self, const wchar_t* path);         // 0x10052C: the same
-void FUN_0024115c(Unk639D78* self, s32 on);                      // 0x24115C: sets or clears flag 0x2
-void FUN_001f1990(Unk6F8180* self, Unk639D78* request);          // 0x1F1990: queues a request
-void FUN_001de154(Unk639D78* self);                              // 0x1DE154: destroys and frees it
-Unk63A094* FUN_0020a9dc(const char* path);                       // 0x20A9DC: a request to read the file at path
-Unk63A094* FUN_0012b24c(const char* path, void* data, u32 size); // 0x12B24C: the same, into the caller's buffer
+void FUN_00178690(Unk639D78* self, void* data, u32 size);           // 0x178690: sets where the data goes, or comes from
+void FUN_003028f8(Unk639D78* self, const char* path);               // 0x3028F8: sets the path
+void FUN_0010052c(Unk639D78* self, const wchar_t* path);            // 0x10052C: the same
+void FUN_0024115c(Unk639D78* self, s32 on);                         // 0x24115C: sets or clears flag 0x2
+void FUN_001f1990(Unk6F8180* self, Unk639D78* request);             // 0x1F1990: queues a request
+void FUN_001de154(Unk639D78* self);                                 // 0x1DE154: destroys and frees it
+u32 FUN_0014f91c(const wchar_t* path);                              // 0x14F91C: the file's size
+Unk63A094* FUN_0014fa88(const wchar_t* path, void* data, u32 size); // 0x14FA88: FUN_0012b24c with a wide path
+Unk63A094* FUN_0020a9dc(const char* path);                          // 0x20A9DC: a request to read the file at path
+Unk63A094* FUN_0012b24c(const char* path, void* data, u32 size);    // 0x12B24C: the same, into the caller's buffer
 }
 
 #endif

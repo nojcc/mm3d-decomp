@@ -18,7 +18,9 @@
  * (mm: quad[3] + quad[2], quad[1] + quad[0]).
  * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6).
  * FUN_0014e4ec is called where mm calls the empty CollisionCheck_DestroyContext (0x14C870), and clears unk_29C.
- * FUN_001743c0 has the body of mm's CollisionCheck_InitContext. */
+ * FUN_001743c0 has the body of mm's CollisionCheck_InitContext.
+ * CollisionCheck_RedBloodUnused's call of CollisionCheck_SpawnRedBlood (FUN_004745cc, the next
+ * function) is the nop the linker leaves for a branch to the next function (0x4745C8). */
 #include "global.h"
 
 extern "C" {
@@ -874,5 +876,9 @@ void FUN_0014e4ec(PlayState* play, CollisionCheckContext* colChkCtx) {
 void FUN_001743c0(PlayState* play, CollisionCheckContext* colChkCtx) {
     colChkCtx->sacFlags = 0;
     FUN_001743cc(play, colChkCtx);
+}
+
+void CollisionCheck_RedBloodUnused(PlayState* play, Collider* col, Vec3f* v) {
+    FUN_004745cc(play, v);
 }
 }

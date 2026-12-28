@@ -1,7 +1,8 @@
 /* armcc 5.04 b82 matched TU. */
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Stop_heishi/z_en_stop_heishi.c.
- * EnStopheishi_UpdateHeadNormal. Deku and human are forms 3 and 4. `this` is `self`. */
+ * EnStopheishi_UpdateHeadNormal. Deku and human are forms 3 and 4. `this` is `self`.
+ * FUN_004a5320 is mm's EnStopheishi_Destroy; MM3D also frees the skeleton (FUN_001fd148, 0x4A5340). */
 #include "game/actors/En_Stop_Heishi/z_en_stop_heishi.h"
 
 extern "C" {
@@ -41,4 +42,11 @@ void EnStopheishi_UpdateHeadNormal(EnStopheishi* self, PlayState* play) {
     }
 }
 #endif
+
+void FUN_004a5320(Actor* thisx, PlayState* play) {
+    EnStopheishi* self = (EnStopheishi*)thisx;
+
+    Collider_DestroyCylinder(play, &self->collider);
+    FUN_001fd148(&self->skelAnime);
+}
 }

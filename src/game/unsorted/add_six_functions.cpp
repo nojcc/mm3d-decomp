@@ -3,7 +3,7 @@
  * code. */
 #include "global.h"
 
-typedef void (*Unk110EB4Func)(void);
+typedef s32 (*Unk110EB4Func)(void);
 
 typedef struct Unk110EB4 {
     /* 0x0 */ char unk_0[0x4];
@@ -23,7 +23,7 @@ extern "C" {
 void FUN_00110eb4(Unk110EB4* self) {
     Unk110EB4_Add(self, FUN_0011ea34);
     Unk110EB4_Add(self, FUN_0011ee4c);
-    Unk110EB4_Add(self, (Unk110EB4Func)FUN_0011e700);
+    Unk110EB4_Add(self, FUN_0011e700);
     Unk110EB4_Add(self, FUN_0011ed3c);
     Unk110EB4_Add(self, FUN_0011e720);
     Unk110EB4_Add(self, FUN_0011e88c);

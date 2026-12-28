@@ -22,3 +22,17 @@ void Unk63CD18::vfunc_1C(void* arg) {
     Unk63C814::vfunc_1C(arg);
     unk_194 = 0;
 }
+
+void FUN_006025bc(Unk63CD18* self) {
+    UiAnimPlayer_Play(self->players[2], self->anims[1], 0, 0.0f);
+}
+
+void FUN_0060264c(Unk63CD18* self, u8 note) {
+    FUN_00191e88(self->players[1], self->anims[3], note);
+    self->unk_194 = note;
+}
+
+void FUN_0060276c(Unk63CD18* self, u8 note) {
+    FUN_00191e88(self->players[1], self->anims[4], note);
+    self->unk_194 = note;
+}

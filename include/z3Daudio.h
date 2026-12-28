@@ -13,7 +13,8 @@
 #ifdef __cplusplus
 #define SEQ_PLAYER_COUNT 5
 
-extern "C" void FUN_00193e1c(void* sound, s32 frames); // 0x193E1C
+extern "C" void FUN_00193e1c(void* sound, s32 frames);             // 0x193E1C
+extern "C" void FUN_00193ee8(void* sound, f32 volume, s32 frames); // 0x193EE8
 
 // A sound handle: 0x193E1C stops what it holds, 0x193EE8 fades it.
 // SeqPlayerMgr's constructor builds each with 0x130A20 (sound = NULL) through __aeabi_vec_ctor_nocookie_nodtor.
@@ -23,6 +24,11 @@ struct SeqPlayerHandle {
     void Stop(s32 frames) {
         if (sound.owner != NULL) {
             FUN_00193e1c(sound.owner, frames);
+        }
+    }
+    void Fade(f32 volume, s32 frames) {
+        if (sound.owner != NULL) {
+            FUN_00193ee8(sound.owner, volume, frames);
         }
     }
 
@@ -213,6 +219,25 @@ class SeqPlayerMgr {
     /* 0x978 */ s8 unk_978; // FUN_001dbf14's argument; no fade starts while it is 1
 };
 
+struct PlayState;
+
+// One of SfxStopMgr's 24 sounds (FUN_001c0280 restarts one, FUN_001c0390 gives it a position).
+typedef struct Unk1C0280 {
+    /* 0x00 */ char unk_00[0xC0];
+    /* 0xC0 */ void* sound;
+    /* 0xC4 */ Vec3f* pos; // SfxStopMgr::StopByPos looks for it
+    /* 0xC8 */ char unk_C8[0x14];
+    /* 0xDC */ s32 unk_DC;
+    /* 0xE0 */ char unk_E0[0x4];
+    /* 0xE4 */ u8 unk_E4;
+    /* 0xE5 */ char unk_E5[0x7];
+    /* 0xEC */ struct PlayState* unk_EC;
+    /* 0xF0 */ char unk_F0[0x8];
+    /* 0xF8 */ u32 unk_F8;
+} Unk1C0280; // size = 0xFC
+
+extern "C" void FUN_001c0390(Unk1C0280* self, Vec3f* pos); // 0x1C0390: keeps pos and applies it
+
 // The singleton behind mm's AudioSfx_StopById, AudioSfx_StopByPos and AudioSfx_StopByPosAndId: the game's COMDAT
 // static at 0x7CBE1C (guard 0x6B0A40). Its name is not known.
 class SfxStopMgr {
@@ -227,8 +252,15 @@ class SfxStopMgr {
     void StopByPos(Vec3f* pos);                 // 0x1B3EE4
     void StopByPosAndId(u32 sfxId, Vec3f* pos); // 0x5B4D10
     void FUN_001c1e8c(s32 frames);              // 0x1C1E8C
+    void FUN_00120c18(struct PlayState* play);  // 0x120C18: updates the listener and the sounds with a position
+    void FUN_00120cb8();                        // 0x120CB8
 
-    char unk_00[0x1B24];
+    /* 0x0000 */ char unk_00[0x3C];
+    /* 0x003C */ char unk_3C[0x2B0]; // the listener, which FUN_00124914 moves
+    /* 0x02EC */ Unk1C0280 entries[24];
+    /* 0x1A8C */ char unk_1A8C[0x30]; // the listener's matrix
+    /* 0x1ABC */ u32 activeEntries;
+    /* 0x1AC0 */ char unk_1AC0[0x64];
     s32 unk_1B24;
     s32 unk_1B28;
 };
@@ -245,6 +277,7 @@ class SfxPlayMgr {
     ~SfxPlayMgr();                 // 0x17F748
     void PlaySfx(u32 sfxId);       // 0x197E68
     void FUN_001bafb8(s32 frames); // 0x1BAFB8: stops the sound at +0x648
+    void FUN_00135a6c(void* heap); // 0x135A6C
 
     /* 0x000 */ char unk_000[0x648];
     /* 0x648 */ SeqPlayerHandle unk_648;

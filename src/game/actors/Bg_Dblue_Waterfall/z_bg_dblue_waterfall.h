@@ -9,9 +9,15 @@
 extern "C" {
 #endif
 
+struct BgDblueWaterfall;
+
+typedef void (*BgDblueWaterfallActionFunc)(struct BgDblueWaterfall*, PlayState*);
+
 typedef struct BgDblueWaterfall {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x6C];
+    /* 0x1F8 */ char unk_1F8[0x64];
+    /* 0x25C */ BgDblueWaterfallActionFunc actionFunc;
+    /* 0x260 */ char unk_260[0x4];
     /* 0x264 */ s16 unk_19C; // mm's name, after its offset there
     /* 0x266 */ u8 unk_19E;  // likewise
     /* 0x267 */ u8 unk_19F;  // likewise
@@ -27,6 +33,7 @@ typedef struct BgDblueWaterfall {
 void func_80B84348(BgDblueWaterfall* self, PlayState* play, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7,
                    s32 arg8);                                // 0x4ED360
 void func_80B8484C(BgDblueWaterfall* self, PlayState* play); // 0x311A1C
+void FUN_004eff6c(Actor* thisx, PlayState* play);            // 0x4EFF6C
 
 #ifdef __cplusplus
 }

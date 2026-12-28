@@ -30,7 +30,9 @@ vaddr,name,unit
 0061fda8,_ZTV9Unk61FDB0,
 0061fdd4,_ZTV9Unk61FDDC,
 00620440,.constdata,src/game/grezzo/item_screen_base_3
+00620760,DAT_00620760,
 00620808,D_00620808,
+00620c38,DAT_00620c38,
 00620ce8,D_00620CE8,
 00620d48,D_00620D48,
 00620d64,gOcarinaListSongs,
@@ -43,6 +45,7 @@ vaddr,name,unit
 0062205c,D_0062205C,
 00622b08,D_00622B08,
 00622e38,D_00622E38,
+006232a8,D_006232A8,
 00623fc4,D_00623FC4,
 00624048,D_00624048,
 00624068,D_00624068,
@@ -59,6 +62,7 @@ vaddr,name,unit
 00624800,sEnFuKagoModelIndices,
 00624ad4,.constdata,src/game/actors/En_Horse/z_en_horse
 00624b60,sUfoCsName,src/game/actors/En_Invadepoh_Demo/z_en_invadepoh_demo
+00624de8,D_00624DE8,
 00624dfe,sNeedEmptyBottleTextIds,src/game/actors/En_Ossan/z_en_ossan_4
 00624e02,sNeedRupeesTextIds,src/game/actors/En_Ossan/z_en_ossan_4
 00624e06,sNoRoomTextIds,src/game/actors/En_Ossan/z_en_ossan_4
@@ -243,6 +247,7 @@ vaddr,name,unit
 0063c530,_ZTV9Unk63C538,
 0063c560,_ZTV9Unk63C568,
 0063c590,_ZTV9Unk63C598,
+0063c5c0,_ZTV9Unk158448,
 0063c63c,_ZTV9Unk63C644,
 0063c66c,_ZTV9Unk63C674,
 0063c69c,_ZTV9Unk63C6A4,
@@ -284,6 +289,7 @@ vaddr,name,unit
 0063d0b8,_ZTV9Unk63D0C0,
 0063d0d0,_ZTV9Unk63D0D8,
 0063d17c,_ZTV9Unk63D184,
+0063d21c,_ZTV9Unk63D224,
 0063d43c,_ZTV9Unk63D444,
 0063d468,_ZTV9Unk63D470,
 0063d48c,D_0063D48C,
@@ -597,6 +603,7 @@ vaddr,name,unit
 0066893c,sDemoGetitemDrawIds,
 00668940,sDemoGetitemCueTypes,
 00668bfc,D_00668BFC,
+00668c04,sDemoTreLgtActionFuncs,
 00668c0c,D_808E1490,
 00668c70,sDmAhAnimationInfo,
 00668c90,D_00668C90,
@@ -1263,6 +1270,7 @@ vaddr,name,unit
 0068abd4,sGrassPatterns,src/game/actors/Obj_Grass_Unit/z_obj_grass_unit
 0068ad2c,sOpenFlag,src/game/actors/Obj_Hgdoor/z_obj_hgdoor
 0068ad50,sFocusHeights,src/game/actors/Obj_Hsblock/z_obj_hsblock
+0068ad84,sEnvColors,src/game/actors/Obj_Hsblock/z_obj_hsblock_4
 0068adb0,sInitChain,src/game/actors/Obj_HsStump/z_obj_hsstump
 0068adb4,_ZGVsIceSmokeAccel,src/game/actors/Obj_HsStump/z_obj_hsstump
 0068ae60,D_80B9DC70,src/game/actors/Obj_Hunsui/z_obj_hunsui
@@ -1308,6 +1316,7 @@ vaddr,name,unit
 0068bf28,D_80B3A91C,src/game/actors/Obj_Snowball2/z_obj_snowball2
 0068bf38,sInitChain,src/game/actors/Obj_Snowball2/z_obj_snowball2
 0068c4d0,D_80A1F20C,
+0068c5c8,sObjSwitchDrawFuncs,
 0068c858,sObjTaruCylinderInit,
 0068c890,sObjTaruInitChain,
 0068c8c0,D_809A4D0C,
@@ -1372,6 +1381,7 @@ vaddr,name,unit
 006a3dc8,D_006A3DC8,
 006a3dd0,D_006A3DD0,
 006a3dd8,D_006A3DD8,
+006a3de0,D_006A3DE0,
 006a3df8,D_006A3DF8,
 006a3e14,D_006A3E14,
 006a3ea4,D_006A3EA4,
@@ -1459,6 +1469,7 @@ vaddr,name,unit
 006b0a50,_ZZN15UiCommonLayouts3GetEvE9sInstance,
 006b0ab4,_ZGVZN9Matrix2x38IdentityEvE9sIdentity,
 006b0abc,_ZGVZN5Mtx348IdentityEvE9sIdentity,
+006b0ac0,_ZGVZN5Mtx448IdentityEvE9sIdentity,
 006b0ac4,_ZGVZ20UiLayout_IdentityMtxvE9sIdentity,
 006b0aec,_ZGVZN9Unk63C1143GetEvE9sInstance,
 006b0af0,D_006B0AF0,
@@ -1511,6 +1522,7 @@ vaddr,name,unit
 0078aacc,sEffectContext,src/game/z_effect
 00796234,D_00796234,
 007963b8,D_007963B8,
+007987d8,D_007987D8,
 007988d0,sLists,src/game/unsorted/free_lists_and_models_4b503c
 007988e0,sModels,src/game/unsorted/free_lists_and_models_4b503c
 007988f0,sLists,src/game/unsorted/free_lists_and_models_4d719c
@@ -1656,6 +1668,7 @@ vaddr,name,unit
 007cdb30,_ZZN9Unk7CDB303GetEvE9sInstance,
 007cdb98,_ZZN9Matrix2x38IdentityEvE9sIdentity,
 007cdbd4,_ZZN5Mtx348IdentityEvE9sIdentity,
+007cdc04,_ZZN5Mtx448IdentityEvE9sIdentity,
 007cdc44,_ZZ20UiLayout_IdentityMtxvE9sIdentity,
 007cdc74,_ZZN9Unk63C1143GetEvE9sInstance,
 007cdc9c,_ZZN13LayoutManager3GetEvE9sInstance,

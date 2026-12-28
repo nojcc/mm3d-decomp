@@ -1,7 +1,8 @@
 /* armcc 5.04 b82 matched TU. */
 /* FUN_0060a7d0 (0x60A7D0): the word at +4 of the 8-byte entry the signed halfword at +0x40 picks. FUN_0060a7e0
  * (0x60A7E0): the halfword at +2 of the 8-byte entry the signed halfword at +0x40 picks. FUN_0060a7fc (0x60A7FC):
- * the byte at +1 of the 8-byte entry the signed halfword at +0x40 picks. Written from the game's code. */
+ * the byte at +1 of the 8-byte entry the signed halfword at +0x40 picks. FUN_0060a7f0 (0x60A7F0): the byte at +0 of
+ * that entry. Written from the game's code. */
 #include "global.h"
 
 typedef struct Unk60A7D0Entry {
@@ -17,6 +18,10 @@ typedef struct Unk60A7D0 {
 } Unk60A7D0;
 
 extern "C" {
+
+u8 FUN_0060a7f0(Unk60A7D0* self) {
+    return self->entries[self->index].unk_0;
+}
 
 u32 FUN_0060a7d0(Unk60A7D0* self) {
     return self->entries[self->index].unk_4;

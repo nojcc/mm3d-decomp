@@ -49,6 +49,10 @@
 #define ENTR_SCENE_STONE_TOWER 0x55
 #define ENTR_SCENE_STONE_TOWER_INVERTED 0x56
 #define ENTR_SCENE_TOURIST_INFORMATION 0x54
+#define ENTR_SCENE_GROTTOS 0x0A
+#define ENTR_SCENE_FAIRY_FOUNTAIN 0x23
+#define ENTR_SCENE_DEKU_PALACE 0x28
+#define ENTR_SCENE_GORON_VILLAGE_WINTER 0x4A
 #define ENTRANCE(scene, spawn) ((((ENTR_SCENE_##scene) & 0x7F) << 9) | (((spawn) & 0x1F) << 4))
 
 // A screen fill faded in or out (docs/frame.md "Fades"), OoT3D's layout.
@@ -213,14 +217,35 @@ typedef struct Unk17F7F0Node {
     /* 0x8C */ f32 unk_8C;
 } Unk17F7F0Node;
 
+// Three floats that FUN_001bafe4 and FUN_001baffc set.
+typedef struct PlayUnk100Value {
+    /* 0x0 */ float unk_0;
+    /* 0x4 */ float unk_4;
+    /* 0x8 */ float unk_8;
+} PlayUnk100Value; // size = 0xC
+
 // What PlayState.unk_0100 points at, as far as the C reads it.
 typedef struct PlayUnk100 {
-    /* 0x000 */ char unk_000[0x180];
+    /* 0x000 */ char unk_000[0x164];
+    /* 0x164 */ void* unk_164;
+    /* 0x168 */ PlayUnk100Value unk_168;
+    /* 0x174 */ PlayUnk100Value unk_174;
     /* 0x180 */ Unk17F7F0Node* unk_180;
     /* 0x184 */ uint8_t unk_184; // bit 1: FUN_001bafcc sets or clears it (Cutscene_ProcessCommands)
     /* 0x185 */ char unk_185[0x1];
     /* 0x186 */ uint8_t unk_186;
 } PlayUnk100;
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+void FUN_001bafcc(PlayUnk100* self, int32_t set);      // 0x1BAFCC
+void FUN_001bafe4(PlayUnk100* self, float a, float b); // 0x1BAFE4
+void FUN_001baffc(PlayUnk100* self, float a, float b); // 0x1BAFFC
+void FUN_00609e30(PlayUnk100* self);                   // 0x609E30
+#ifdef __cplusplus
+}
+#endif
 
 // A scene's actor cutscene camera entry; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64scene.h.
 typedef struct ActorCsCamInfo {
@@ -301,7 +326,10 @@ typedef struct PlayState {
     /* 0x86C6 */ u8 skyboxDisabled; // mm's envCtx.skyboxDisabled
     /* 0x86C7 */ u8 sunDisabled;    // mm's envCtx.sunDisabled
     /* 0x86C8 */ u8 unk_86C8;       // MM3D's: set with the two before it and unk_8916 by a scene command
-    /* 0x86C9 */ char unk_86C9[0xE];
+    /* 0x86C9 */ char unk_86C9[0x1];
+    /* 0x86CA */ u8 skyboxConfig;           // mm's envCtx.skyboxConfig
+    /* 0x86CB */ u8 changeSkyboxNextConfig; // mm's envCtx.changeSkyboxNextConfig
+    /* 0x86CC */ char unk_86CC[0xB];
     /* 0x86D7 */ u8 unk_86D7[3]; // FUN_003c1da4's colour, 0 to 255
     /* 0x86DA */ char unk_86DA[0x2A];
     /* 0x8704 */ uint8_t lightMode;             // mm's envCtx.lightMode (Environment_ChangeLightSetting)
@@ -404,9 +432,9 @@ typedef struct PlayState {
     /* 0xC4F0 */ char unk_C4F0[0x4];
     /* 0xC4F4 */ s32 unk_C4F4; // FUN_0022fbbc sets 0x26B
     /* 0xC4F8 */ char unk_C4F8[0x4];
-    /* 0xC4FC */ void* specialEffects;  // mm's play->specialEffects
-    /* 0xC500 */ s32 cutsceneFlags[10]; // words in MM3D (CutsceneFlags_UnsetAll stores words); mm's are u16[20]
-    /* 0xC528 */ char unk_C528[0x1];
+    /* 0xC4FC */ void* specialEffects;     // mm's play->specialEffects
+    /* 0xC500 */ s32 cutsceneFlags[10];    // words in MM3D (CutsceneFlags_UnsetAll stores words); mm's are u16[20]
+    /* 0xC528 */ u8 skyboxId;              // mm's skyboxId
     /* 0xC529 */ int8_t transitionTrigger; // TRANS_TRIGGER_START (20) requests a scene transition
     /* 0xC52A */ char unk_C52A[0x2];
     /* 0xC52C */ s16 bgCoverAlpha; // mm's bgCoverAlpha

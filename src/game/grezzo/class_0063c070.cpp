@@ -8,3 +8,7 @@ Unk63C070::Unk63C070() {
     unk_04 = NULL;
     unk_08 = NULL;
 }
+
+Unk5E2FB8* Unk63C070::vfunc_18() {
+    return FUN_005e2fb8();
+}

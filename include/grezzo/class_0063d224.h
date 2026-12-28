@@ -192,6 +192,7 @@ extern const s32 D_0061FAA8[]; // 0x0061FAA8: vfunc_6C's colours
 }
 
 struct Unk63D224 : Unk63D224List, Unk63D224Handler {
+    Unk63D224();                                         // 0x135374
     virtual ~Unk63D224();                                // [2] 0x1353B8, [3] 0
     virtual s32 vfunc_00();                              // [0] 0x612D4C: count
     virtual void* vfunc_04(s32 index);                   // [1] 0x612D54: list[index]
@@ -315,6 +316,11 @@ struct Unk63D224 : Unk63D224List, Unk63D224Handler {
     /* 0x3C */ s32 language;
     /* 0x40 */ s32 unk_40;
     /* 0x44 */ s8 unk_44; // set when something did not fit
+    /* 0x45 */ u8 unk_45;
 };
+
+extern "C" void FUN_001454b8(Unk63D224* self); // 0x1454B8: destroys the elements and clears it
+
+extern "C" void FUN_001454b8(Unk63D224* self); // 0x1454B8: destroys the elements and forgets them all
 
 #endif

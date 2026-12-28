@@ -26,6 +26,7 @@ typedef struct BgKin2Fence {
 void BgKin2Fence_DoNothing(BgKin2Fence* self, PlayState* play);        // 0x541010
 void BgKin2Fence_HandleMaskCode(BgKin2Fence* self, PlayState* play);   // 0x3819FC
 void BgKin2Fence_PlayOpenCutscene(BgKin2Fence* self, PlayState* play); // 0x340ADC
+void FUN_004b47b0(Actor* thisx, PlayState* play);                      // 0x4B47B0, mm's BgKin2Fence_Update
 
 extern Color_RGBA8 D_80B6E870;               // 0x0065DCF0: BgKin2Fence_SpawnEyeSparkles's sPrimColor
 extern Color_RGBA8 D_80B6E874;               // 0x0065DCF4: BgKin2Fence_SpawnEyeSparkles's sEnvColor

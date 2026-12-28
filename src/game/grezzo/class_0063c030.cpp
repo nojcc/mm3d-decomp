@@ -72,3 +72,7 @@ void Unk63C030::FUN_005ee604(s32 level) {
         FUN_005e5c64(unk_94);
     }
 }
+
+u32 Unk63C030::FUN_005ee844() {
+    return FUN_001807d8(unk_90);
+}

@@ -28,4 +28,23 @@ Vec3f* FUN_005f7dc8(Unk63C470* self, u8 song) {
 bool FUN_005f7e84(Unk63C470* self, u8 song) {
     return self->songWidgets[song]->place.alpha > 0.0f;
 }
+
+// 0x5F7ED8: shows the player's form's frame.
+void FUN_005f7ed8(Unk63C470* self, s32 form) {
+    switch (form) {
+        case PLAYER_FORM_GORON:
+            UiAnimPlayer_SetFrame(self->imagePlayer, 2.0f);
+            break;
+        case PLAYER_FORM_ZORA:
+            UiAnimPlayer_SetFrame(self->imagePlayer, 3.0f);
+            break;
+        case PLAYER_FORM_DEKU:
+            UiAnimPlayer_SetFrame(self->imagePlayer, 1.0f);
+            break;
+        case PLAYER_FORM_FIERCE_DEITY:
+        case PLAYER_FORM_HUMAN:
+            UiAnimPlayer_SetFrame(self->imagePlayer, 0.0f);
+            break;
+    }
+}
 }

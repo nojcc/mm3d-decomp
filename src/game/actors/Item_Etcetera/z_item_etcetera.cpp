@@ -29,4 +29,11 @@ void FUN_0048e6d0(Actor* thisx, PlayState* play) {
 
     FUN_00511728(&self->model);
 }
+
+// 0x4C3370, mm's ItemEtcetera_Update by the update slot of the actor's profile (0x6885B4).
+void FUN_004c3370(Actor* thisx, PlayState* play) {
+    ItemEtcetera* self = (ItemEtcetera*)thisx;
+
+    self->actionFunc(self, play);
+}
 }

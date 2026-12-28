@@ -31,7 +31,8 @@
  * FUN_0059c0d4 on the actor's material (0x333168, where mm calls func_800B8118); color.r / 255.0f is the alpha of the
  * model's constant color 4 (0x333198, where mm sets the primitive color), and there is no AnimatedMat call.
  * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6).
- */
+ * FUN_0046758c is mm's ObjSwitch_Draw. mm's drawFunc table is read from the game's data at 0x68C5C8
+ * (sObjSwitchDrawFuncs, 0x467598). */
 #include "game/actors/Obj_Switch/z_obj_switch.h"
 
 extern "C" {
@@ -412,5 +413,11 @@ void ObjSwitch_DrawCrystalSwitch(ObjSwitch* self, PlayState* play) {
         FUN_001fe898(self->unk_318, &mtx);
         FUN_0020a898(self->unk_318, 0);
     }
+}
+
+void FUN_0046758c(Actor* thisx, PlayState* play) {
+    ObjSwitch* self = (ObjSwitch*)thisx;
+
+    sObjSwitchDrawFuncs[OBJ_SWITCH_GET_TYPE(&self->dyna.actor)](self, play);
 }
 }

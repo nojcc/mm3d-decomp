@@ -44,10 +44,14 @@ void func_80A4EDF0(EnMkk* self);                   // 0x46C4B0
 void func_80A4EE48(EnMkk* self, PlayState* play);  // 0x379764
 void func_80A4EF74(EnMkk* self, PlayState* play);  // 0x53934C
 void func_80A4F16C(Actor* thisx, PlayState* play); // 0x45BFF4
+void func_80A4F4C8(Actor* thisx, PlayState* play); // 0x45BF14
 void func_80A4E100(EnMkk* self, PlayState* play);  // 0x26FC90
 void EnMkk_Update(Actor* thisx, PlayState* play);  // 0x39F9DC
 void EnMkk_Draw(Actor* thisx, PlayState* play);    // 0x39F8B4
 void func_80A4E2B8(EnMkk* self);                   // 0x303B50
+
+void FUN_002bcd28(void* arg0, s32 limbIndex, MtxF* mtx, Actor* thisx); // 0x2BCD28, the limb callback after
+extern const u8 D_00624DE8[]; // 0x00624DE8: material colour 0's alpha by primColorSelect
 
 #ifdef __cplusplus
 }

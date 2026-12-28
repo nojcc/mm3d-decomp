@@ -84,7 +84,8 @@ struct Mtx34 : public MtxF {
     }
 };
 
-// A 4x4 float matrix, whose copy constructor is inline too. The name is a placeholder.
+// A 4x4 float matrix, whose copy constructor is inline too. The name is a placeholder. Its Identity() builds its
+// matrix on first use at 0x7CDC04 (guard 0x6B0AC0).
 struct Mtx44;
 extern "C" void FUN_00137e98(Mtx44* dest, const Mtx44* src); // 0x137E98: copies src to dest unless they are the same
 struct Mtx44 {
@@ -92,6 +93,30 @@ struct Mtx44 {
 
     Mtx44(const Mtx44& src) {
         FUN_00137e98(this, &src);
+    }
+    Mtx44(f32 m00, f32 m01, f32 m02, f32 m03, f32 m10, f32 m11, f32 m12, f32 m13, f32 m20, f32 m21, f32 m22, f32 m23,
+          f32 m30, f32 m31, f32 m32, f32 m33) {
+        m[0][0] = m00;
+        m[0][1] = m01;
+        m[0][2] = m02;
+        m[0][3] = m03;
+        m[1][0] = m10;
+        m[1][1] = m11;
+        m[1][2] = m12;
+        m[1][3] = m13;
+        m[2][0] = m20;
+        m[2][1] = m21;
+        m[2][2] = m22;
+        m[2][3] = m23;
+        m[3][0] = m30;
+        m[3][1] = m31;
+        m[3][2] = m32;
+        m[3][3] = m33;
+    }
+    static const Mtx44& Identity() {
+        static const Mtx44 sIdentity(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f,
+                                     0.0f, 1.0f);
+        return sIdentity;
     }
 }; // size = 0x40
 #endif

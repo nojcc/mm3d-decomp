@@ -1,5 +1,5 @@
 /* armcc 5.04 b82 matched TU. */
-/* LayoutManagerUnk3C::FUN_00150e5c (0x150E5C): destroys the layouts that the widgets below this one stand for, then its
+/* Unk63AA60::FUN_00150e5c (0x150E5C): destroys the layouts that the widgets below this one stand for, then its
  * own, and passes the widget to slot 2 of the object at +0x10. FUN_001daaf8 calls it. Written from the game's code. */
 #include "global.h"
 
@@ -14,7 +14,7 @@ struct Unk150E5C {
     /* 0x10 */ Unk150E5CVisitor* unk_10;
 };
 
-void LayoutManagerUnk3C::FUN_00150e5c(UiWidget* widget) {
+void Unk63AA60::FUN_00150e5c(UiWidget* widget) {
     for (s32 i = 0; i < (s32)widget->childCount; i++) {
         if (widget->children[i] != NULL) {
             FUN_00150e5c(widget->children[i]);

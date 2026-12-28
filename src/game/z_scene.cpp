@@ -6,8 +6,12 @@
  * keeps the current layer, and MM3D's entrance is a word without mm's masks,
  * shifted as unsigned. Scene_SetExitFade sets the transition type only while PlayState.unk_CCAA is 0, and clears
  * unk_C535 with it (MM3D's); its Entrance_GetTransitionFlags is FUN_0018e58c.
- * FUN_0014c340 has the body of mm's Scene_ResetTransitionActorList, and is called in its place (0x1382D4). */
+ * FUN_0014c340 has the body of mm's Scene_ResetTransitionActorList, and is called in its place (0x1382D4).
+ * Scene_CommandSkyboxSettings (0x4ECCB8, entry 0x11 of D_00692758) takes the scene file first and returns s32, as
+ * D_00692758's entries do (mm's takes play and cmd and returns void), and drops mm's Scene_LoadAreaTextures; MM3D's
+ * bytes 2 and 3 are set, over 255, on PlayState.unk_0100 when byte 3 is not 0 (0x4ECCF0 to 0x4ECD4C). */
 #include "global.h"
+#include "z3Dscene.h"
 #include "grezzo/class_00639d78.h"
 #include "sdk/result.h"
 
@@ -86,5 +90,19 @@ bool FUN_001758a4(ObjectContext* objectCtx) {
 
 void FUN_0014c340(GameState* state, TransitionActorList* transitionActors) {
     transitionActors->count = 0;
+}
+
+s32 Scene_CommandSkyboxSettings(char* scene, PlayState* play, SceneCmd* cmd) {
+    play->skyboxId = cmd->skyboxSettings.skyboxId & 3;
+    play->skyboxConfig = play->changeSkyboxNextConfig = cmd->skyboxSettings.skyboxConfig;
+    play->lightMode = cmd->skyboxSettings.envLightMode;
+
+    if (cmd->skyboxSettings.unk_3 != 0) {
+        FUN_00609e30(play->unk_0100);
+        FUN_001baffc(play->unk_0100, cmd->skyboxSettings.unk_2 / 255.0f, 1.0f);
+        FUN_001bafe4(play->unk_0100, cmd->skyboxSettings.unk_3 / 255.0f, 1.0f);
+        FUN_001bafcc(play->unk_0100, 1);
+    }
+    return true;
 }
 }

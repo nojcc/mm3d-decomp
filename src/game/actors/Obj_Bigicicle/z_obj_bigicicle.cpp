@@ -5,7 +5,9 @@
  * (`dim.x = (s16)(dim.x * sp30)` for mm's `dim.x *= sp30`); mm's Lib_SegmentedToVirtual block for D_80AE9878 and
  * D_80AE9890 is gone, and after actionFunc MM3D fills models[0..3] with func_003B9C2C(thisx, play, 1..4, 1) and sets
  * bit 3 of the actor's byte at +0x20 (as ObjSnowball2_Init does). sInitChain, sCylinderInit1 and sCylinderInit2 are
- * placed at their addresses (symbols/data.csv). */
+ * placed at their addresses (symbols/data.csv). FUN_004be0d0 (mm's ObjBigicicle_Draw) draws MM3D's models where mm
+ * draws display lists: it sets up the material at +0x17C (0x4BE0E8) and draws models[unk_149] (0x4BE110) and
+ * models[3] (0x4BE140); mm's AnimatedMat_Draw(play, D_80AE9878) has no call here. */
 #include "game/actors/Obj_Bigicicle/z_obj_bigicicle.h"
 #include "game/actors/Obj_Ice_Poly/z_obj_ice_poly.h"
 
@@ -257,4 +259,22 @@ void ObjBigicicle_Init(Actor* thisx, PlayState* play) {
     self->actor.unk_020[0] |= 8;
 }
 #endif
+
+// 0x4BE0D0, mm's ObjBigicicle_Draw by the draw slot of the actor's profile (0x689FC4).
+void FUN_004be0d0(Actor* thisx, PlayState* play) {
+    ObjBigicicle* self = (ObjBigicicle*)thisx;
+    Mtx34 mtx(self->actor.modelMtx);
+
+    ModelMaterial_SetUnk4F2((ModelMaterial*)self->actor.unk_17C, false);
+    FUN_001b6518((ModelMaterial*)self->actor.unk_17C, 0);
+    FUN_001b654c((ModelMaterial*)self->actor.unk_17C, 0);
+    if (self->models[self->unk_149] != NULL) {
+        FUN_001fe898(self->models[self->unk_149], &mtx);
+        FUN_0020a898(self->models[self->unk_149], 0);
+    }
+    if (self->models[3] != NULL) {
+        FUN_001fe898(self->models[3], &mtx);
+        FUN_0020a898(self->models[3], 0);
+    }
+}
 }

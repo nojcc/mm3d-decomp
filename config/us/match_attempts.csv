@@ -14353,3 +14353,272 @@ run,address,name,outcome,words_off,reason
 52,00333130,ObjSwitch_DrawCrystalSwitch,match,0,"named now: mm's ObjSwitch_DrawCrystalSwitch (Obj_Switch): draws the model with a copy of the actor's matrix, and color.r / 255.0f is the alpha of the model's constant color 4; the C's statements are the same"
 52,0012be68,FUN_0012be68,match,0,has the body of mm's AudioOcarina_StartDefault: clears the byte that is mm's D_801D8530 and passes the flags on to FUN_0012be74
 52,004eebf4,FUN_004eebf4,match,0,"MM3D's action of the Bombers (En_Bombers), typed EnBombers; no mm version; the C's statements are the same"
+52,0046758c,FUN_0046758c,match,0,"mm: ObjSwitch_Draw (ovl_Obj_Switch/z_obj_switch.c). mm's function-local drawFunc table is the extern sObjSwitchDrawFuncs at 0x68C5C8 (literal at 0x4675A0); its six words are 0x2F31CC, FUN_002bedc8, 0x2F32E8, DrawCrystalSwitch twice, 0x2F31CC, in mm's order."
+52,004730a4,FUN_004730a4,match,0,"mm: BgCtowerRot_Destroy (ovl_Bg_Ctower_Rot). MM3D also frees the model at +0x218 with FUN_004d196c(self, &self->model, NULL) (0x4730D0)."
+52,00473684,FUN_00473684,match,0,mm: BgIknvObj_Update (ovl_Bg_Iknv_Obj). No difference; actionFunc at +0x268.
+52,00473f88,FUN_00473f88,match,0,mm: BgLastBwall_Destroy (ovl_Bg_Last_Bwall). MM3D also frees the model at +0x2EC with func_0048E654 (0x473FAC).
+52,004b49a4,FUN_004b49a4,near_miss,3,"3 forms. Game: ldr r2 (model) before mov r4, then add r1, r0, #0x14C and mov r0, r2; all three forms give mov r4, r0; ldr r0 (model); add r1, r4, #0x14C, one word short. Placed copies of this shape (FUN_004c7d90, FUN_004f85b4) get the game's code from &thisx->modelMtx beside self->model, which mixes the two names and was not used."
+52,004740a4,FUN_004740a4,near_miss,3,"3 forms. Game: ldr r2 (model) before mov r4, then add r1, r0, #0x14C and mov r0, r2; all three forms give mov r4, r0; ldr r0 (model); add r1, r4, #0x14C, one word short. Placed copies of this shape (FUN_004c7d90, FUN_004f85b4) get the game's code from &thisx->modelMtx beside self->model, which mixes the two names and was not used."
+52,004745c4,CollisionCheck_RedBloodUnused,match,0,"mm: CollisionCheck_RedBloodUnused (code/z_collision_check.c). No difference: the tail call to CollisionCheck_SpawnRedBlood (FUN_004745cc, the next function) is the nop the linker leaves (0x4745C8)."
+52,00474ee0,FUN_00474ee0,match,0,"mm: DemoSyoten_Update (ovl_Demo_Syoten). No difference; actionFunc at +0x214 (mm 0x3F4, after cueId as here)."
+52,004776b8,FUN_004776b8,match,0,"mm: EnAkindonuts_Destroy (ovl_En_Akindonuts). MM3D also frees the skeleton with FUN_001fd148 (0x4776DC). Collider_DestroyCylinder is the mov r0, #1 at 0x4776D0."
+52,00480024,EnMnk_MonkeyHanging_Draw,near_miss,9,"3 forms. Same length and structure; armcc puts play in r6 and the zero in r5 (game: play r5, zero r6, so stm sp, {r4, r6} where the C has strd r4) and takes r3 for self+0xC00 where the game takes r1."
+52,004811ec,EnPoSisters_Destroy,match,0,"mm: EnPoSisters_Destroy (ovl_En_Po_Sisters). MM3D also frees the skeleton with FUN_001fd148 (0x48121C), the model at +0xB58 with func_0048E654 (0x481228) and eight ModelPairs at +0xB5C with FUN_005efcec and FUN_001dace8(D_0072F7F0, ...) (0x48122C-0x481260). Collider_DestroyCylinder is the mov r0, #1 at 0x481214."
+52,00487518,FUN_00487518,match,0,mm: ObjBombiwa_Update (ovl_Obj_Bombiwa). No difference.
+52,00487eac,ObjHsblock_Draw,match,0,"mm: ObjHsblock_Draw (ovl_Obj_Hsblock). MM3D copies modelMtx to a local Mtx34 (0x487EC0), gives the model colour constant 4 (FUN_0020eac4(model, 4, 1, r/255, g/255, b/255, 1.0f), 0x487F20) from sEnvColors[OBJHSBLOCK_GET_6], and draws the model at the matrix if it has one (0x487F28-0x487F40), where mm builds display lists."
+52,00489acc,ObjectKankyo_Destroy,match,0,"mm: ObjectKankyo_Destroy (ovl_Object_Kankyo), which only kills the actor. MM3D first frees by params: 0 frees 30 models at +0xA10 (func_0048E654, 0x489B0C) and +0xA0C (FUN_0020b8b8, 0x489B28); 1 to 4 free +0xA08 (0x489B48). Actor_Kill takes thisx (mov r7 at 0x489AD4, mov r0, r7 at 0x489B50)."
+52,004c0a84,FUN_004c0a84,match,0,mm: ObjectKankyo_Update (ovl_Object_Kankyo). No difference; actionFunc at +0xA04.
+52,0049199c,Player_Action_StartWarpSongArrive,match,0,"mm: Player_Action_StartWarpSongArrive (ovl_player_actor/z_player.c). MM3D waits 60 frames (mm 40) and Actor_Spawn takes one more argument (1). Player_SetAction is FUN_001d2ec8, Player_Action_WaitForCutscene is FUN_00417334."
+52,004953f8,FUN_004953f8,near_miss,3,"3 forms. Game: ldr r2 (model) before mov r4, then add r1, r0, #0x14C and mov r0, r2; all three forms give mov r4, r0; ldr r0 (model); add r1, r4, #0x14C, one word short. Placed copies of this shape (FUN_004c7d90, FUN_004f85b4) get the game's code from &thisx->modelMtx beside self->model, which mixes the two names and was not used."
+52,00498e70,FUN_00498e70,near_miss,3,"3 forms. Game: ldr r2 (model) before mov r4, then add r1, r0, #0x14C and mov r0, r2; all three forms give mov r4, r0; ldr r0 (model); add r1, r4, #0x14C, one word short. Placed copies of this shape (FUN_004c7d90, FUN_004f85b4) get the game's code from &thisx->modelMtx beside self->model, which mixes the two names and was not used."
+52,004990f4,FUN_004990f4,match,0,"mm: DemoTreLgt_Update (ovl_Demo_Tre_Lgt). No difference; mm's sActionFuncs is the extern sDemoTreLgtActionFuncs at 0x668C04 (literal at 0x499104), holding DemoTreLgt_Wait and DemoTreLgt_Animate."
+52,004999d0,EffectShieldParticle_Destroy,match,0,"mm: EffectShieldParticle_Destroy (code/z_eff_shield_particle.c). MM3D's Effect_GetPlayState is FUN_004518d4; after the light (only when self isn't NULL), MM3D also gives back +0x1D8 with FUN_001b6574 (0x499A2C-0x499A4C) and frees the draw list at +0x1D4 with FUN_001c449c, FUN_001c4514 and FUN_001dace8 (0x499A50-0x499A78)."
+52,0049db5c,FUN_0049db5c,match,0,"mm: EnHiddenNuts_Destroy (ovl_En_Hidden_Nuts). MM3D also frees the skeleton with FUN_001fd148 (0x49DB7C). Collider_DestroyCylinder is the mov r0, #1 at 0x49DB70."
+52,004a5320,FUN_004a5320,match,0,"mm: EnStopheishi_Destroy (ovl_En_Stop_heishi). MM3D also frees the skeleton with FUN_001fd148 (0x4A5340). Collider_DestroyCylinder is the mov r0, #1 at 0x4A5334."
+52,004a88c4,FUN_004a88c4,match,0,"mm: ObjFireshield_Destroy (ovl_Obj_Fireshield). MM3D also frees the model at +0x26C with func_0048E654 (0x4A88E4). Collider_DestroyCylinder is the mov r0, #1 at 0x4A88D8."
+52,004b2324,BgDkjailIvy_Draw,near_miss,5,"3 forms. The game loads the material (actor+0x17C) once in each arm (0x4B2368, 0x4B2380); armcc loads it once after the cmp, before the branch, so the C is one word shorter. Everything else is the same."
+52,004b3d18,FUN_004b3d18,match,0,mm: BgInibsMovebg_Destroy (ovl_Bg_Inibs_Movebg). MM3D also frees the model at +0x20C with func_0048E654 (0x4B3D3C).
+52,004b4788,FUN_004b4788,near_miss,3,"3 forms. Game: ldr r2 (model) before mov r4, then add r1, r0, #0x14C and mov r0, r2; all three forms give mov r4, r0; ldr r0 (model); add r1, r4, #0x14C, one word short. Placed copies of this shape (FUN_004c7d90, FUN_004f85b4) get the game's code from &thisx->modelMtx beside self->model, which mixes the two names and was not used."
+52,004b47b0,FUN_004b47b0,match,0,mm: BgKin2Fence_Update (ovl_Bg_Kin2_Fence). No difference; actionFunc at +0x36C.
+52,004b4974,FUN_004b4974,near_miss,3,"3 forms. Game: ldr r2 (model) before mov r4, then add r1, r0, #0x14C and mov r0, r2; all three forms give mov r4, r0; ldr r0 (model); add r1, r4, #0x14C, one word short. Placed copies of this shape (FUN_004c7d90, FUN_004f85b4) get the game's code from &thisx->modelMtx beside self->model, which mixes the two names and was not used."
+52,004bb81c,FUN_004bb81c,match,0,mm func_80B717C8 (ovl_En_Rail_Skb/z_en_rail_skb.c): none (stores unk_3F2 = 0 at 0x4bb824 and func_80B717E0 at 0x4bb82c)
+52,004bbbb4,FUN_004bbbb4,match,0,"mm EnStoneheishi_Destroy (ovl_En_Stone_heishi/z_en_stone_heishi.c): also frees the skeleton, FUN_001fd148(&self->skelAnime) (0x4bbbd8); the Collider_DestroyCylinder call is the mov r0, #1 at 0x4bbbcc"
+52,004bc000,FUN_004bc000,match,0,"mm EnSyatekiCrow_Destroy (ovl_En_Syateki_Crow/z_en_syateki_crow.c): also frees the skeleton, FUN_001fd148(&self->skelAnime) (0x4bc024)"
+52,004bd41c,FUN_004bd41c,match,0,"mm EnWaterEffect_Destroy (ovl_En_Water_Effect/z_en_water_effect.c) is empty: MM3D's releases the models at 0x8B0 (0x4bd424), 0x8B4 (0x4bd444), the 25 at 0x8BC (0x4bd468), 0x8B8 (0x4bd484), 0x920, 0x924 and 0x928 (0x4bd4a4)"
+52,004be0d0,FUN_004be0d0,match,0,mm ObjBigicicle_Draw (ovl_Obj_Bigicicle/z_obj_bigicicle.c): mm draws display lists; MM3D sets up the material at actor+0x17C (0x4be0e8) and draws models[unk_149] (0x4be110) and models[3] (0x4be140)
+52,004becec,ObjJgameLight_Destroy,match,0,"mm ObjJgameLight_Destroy (ovl_Obj_Jgame_Light/z_obj_jgame_light.c): also frees two models with FUN_00208e4c (0x4bed18), one with func_0048E654 (0x4bed28) and deletes a ModelPair (0x4bed30)"
+52,004bff54,FUN_004bff54,skipped,,"not a whole function: the beq at 0x4bfffc goes to 0x4c0044, past the row's end at 0x4c0000, and the code from 0x4c0000 (the next row, 788 bytes) uses r4, r8 and r9 set here (0x4bff58-0x4bff60) with no prologue of its own; the pool it loads (0x4c0294) is past the row too"
+52,004c3370,FUN_004c3370,match,0,mm ItemEtcetera_Update (ovl_Item_Etcetera/z_item_etcetera.c): none
+52,004c4214,func_80B9D0FC,match,0,mm func_80B9D0FC (ovl_Obj_Hunsui/z_obj_hunsui.c): none
+52,004c7000,FUN_004c7000,match,0,"mm Actor_PlaySfx_FlaggedCentered1 (code/z_actor.c): sfxId is u32, as Actor.sfxId and the placed Flagged and FlaggedCentered2 (0x4c7004 stores a word)"
+52,004c7304,FUN_004c7304,match,0,"mm BgAstrBombwall_Destroy (ovl_Bg_Astr_Bombwall/z_bg_astr_bombwall.c): also frees MM3D's model with FUN_004d196c(self, &self->model, NULL) (0x4c7330)"
+52,004c8d28,FUN_004c8d28,match,0,written from its own code; no mm version
+52,004cad20,EnGinkoMan_SetupDialogue,match,0,mm EnGinkoMan_SetupDialogue (ovl_En_Ginko_Man/z_en_ginko_man.c): none
+52,004cb1a0,EnJgameTsn_SetupTalk,match,0,mm EnJgameTsn_SetupTalk (ovl_En_Jgame_Tsn/z_en_jgame_tsn.c): none
+52,004cb20c,EnKujiya_SetupWait,match,0,mm EnKujiya_SetupWait (ovl_En_Kujiya/z_en_kujiya.c): none
+52,004cc950,FUN_004cc950,near_miss,19,"3 forms. registers only (0x4cc96c to 0x4cc9d0): the game holds params in r0 and the constant 8 in r1, armcc the other way round, which renumbers the float registers of the three conversions and multiplies; the instructions are otherwise the same, 52 words"
+52,004cd9d8,FUN_004cd9d8,near_miss,27,"3 forms. registers only: the game keeps play in r6 and the owner in r5, with r4 = owner + 0x400; armcc takes r5, r4 and r6, and loads 21 and 0x50F2 in the other order"
+52,004cdf24,FUN_004cdf24,near_miss,51,"3 forms. the game keeps 0x20000 and 0x30000 in r6 and r7 from before the second switch (0x4cdf78) and returns through one site for each, pushing r4-r8; every natural form loads them at each return and pushes r4-r6"
+52,004ceac8,FUN_004ceac8,near_miss,4,3 forms. 4 words: in the fade the game loads alpha into r0 and sets r1 = 4 before the conversion; armcc loads it into r1 and moves r5 to r0 first
+52,004ceb78,FUN_004ceb78,match,0,mm ObjLightblock_Update (z_obj_lightblock.c): none
+52,004ced6c,FUN_004ced6c,match,0,mm ObjLupygamelift_Destroy (z_obj_lupygamelift.c): also frees MM3D's model with func_0048E654 (0x4ced90)
+52,004cf3f0,FUN_004cf3f0,match,0,"mm ObjSpidertent_Draw (z_obj_spidertent.c) sets a display list's prim colour from unk_3C2..unk_3C5; MM3D sets the model's constant 4 to white with unk_475 / 255 as alpha (0x4cf42c) and constant 5 to unk_472..unk_474 (0x4cf470), then draws the model (0x4cf47c)"
+52,004d26e0,FUN_004d26e0,near_miss,4,"3 forms. 4 words: the store of actor.flags comes before the two address adds in the game, after them in the C"
+52,004d2758,FUN_004d2758,near_miss,7,3 forms. 7 words: the float registers of the 1.0 and 15.0 constants and the order of their loads against the address adds
+52,004d5fd8,FUN_004d5fd8,match,0,mm BgIkanaMirror_Update (z_bg_ikana_mirror.c): none
+52,004d6244,FUN_004d6244,near_miss,3,"3 forms. one word: the game loads self->model into r2 before copying r0, and takes &modelMtx from r0; reading the matrix through thisx would do it (as FUN_004c7d90 does), which mixes thisx and self"
+52,004d626c,FUN_004d626c,match,0,mm BgKin2Picture_Update (z_bg_kin2_picture.c): none
+52,004d87e0,FUN_004d87e0,near_miss,3,"3 forms. one word, as 0x4d6244: the game loads self->model into r2 before copying r0; reading the matrix through thisx would do it, which mixes thisx and self"
+52,004da640,FUN_004da640,match,0,mm EnMa4_HorsebackGameTalking (z_en_ma4.c): none
+52,004db03c,FUN_004db03c,match,0,mm FireObj_SetPosition (src/code/z_fireobj.c): none
+52,004dba28,FUN_004dba28,match,0,written from its own code; no mm version
+52,004e47cc,FUN_004e47cc,match,0,written from its own code; no mm version
+52,005b4b4c,FUN_005b4b4c,match,0,written from its own code; no mm version
+52,005f1288,FUN_005f1288,near_miss,3,3 forms. scheduling only: at 0x5F12A8 to 0x5F12B0 the game adds into r0 and loads the animation before the player; armcc adds into r1 and loads the player first
+52,005f37d8,FUN_005f37d8,match,0,written from its own code; no mm version
+52,005fb564,FUN_005fb564,match,0,written from its own code; no mm version
+52,004dc0b8,FUN_004dc0b8,match,0,"mm ObjHugebombiwa_Update (z_obj_hugebombiwa.c): actionFunc at +0x3E0 (0x4DC0B8), mm's +0x4B4"
+52,004deab4,FUN_004deab4,match,0,"no mm function: the sum SQ((f32)value) * 0.0036f + 0.5f is mm's fish weight (z_message_staff.c, z_en_fishing.c); here by text language, then added to MessageMgr's values"
+52,004eccb8,Scene_CommandSkyboxSettings,match,0,"mm Scene_CommandSkyboxSettings (z_scene.c): no Scene_LoadAreaTextures; MM3D's bytes 2 and 3, over 255, are set on PlayState.unk_0100 when byte 3 is not 0 (0x4ECCF0 to 0x4ECD4C); returns true, with the scene's file as first argument"
+52,004ee3e4,FUN_004ee3e4,match,0,written from its own code; no mm version
+52,004eff6c,FUN_004eff6c,match,0,mm BgDblueWaterfall_Update (z_bg_dblue_waterfall.c): actionFunc at +0x25C (0x4EFF6C)
+52,004f6a98,FUN_004f6a98,near_miss,5,3 forms. registers only: the game keeps play in r5 and the shared zero in r6 (0x4F6A9C to 0x4F6AD0); armcc swaps them
+52,004f7144,FUN_004f7144,match,0,written from its own code; no mm version
+52,004fd7c0,FUN_004fd7c0,skipped,,"not a whole function: the row holds a function that ends with bx lr at 0x4FD80C (literals 0x4FD810), a lone NOP at 0x4FD818 (referenced by the word at 0x69B248) and another function at 0x4FD81C; config/us/functions.csv needs the row split"
+52,0051104c,FUN_0051104c,match,0,written from its own code; no mm version
+52,005f100c,FUN_005f100c,near_miss,20,"3 forms. 58 words to 59: the game keeps the count in r5 (so it pushes before the count<2 test) and reads unk_2DD through self+0x200 in r6 (0x5F1080); armcc keeps the count in r3 and reads unk_2DD from self. The first-widget index is the same code the game has at 0x5F0454, 0x5F0C9C and 0x5F0D1C (none placed)"
+52,005f1748,FUN_005f1748,match,0,written from its own code; no mm version
+52,005f1830,FUN_005f1830,match,0,written from its own code; no mm version
+52,005f226c,FUN_005f226c,match,0,written from its own code; no mm version
+52,005f3be8,FUN_005f3be8,match,0,written from its own code; no mm version
+52,005f3c1c,FUN_005f3c1c,match,0,written from its own code; no mm version
+52,005f3c34,FUN_005f3c34,match,0,written from its own code; no mm version
+52,0060ad38,FUN_0060ad38,match,0,written from its own code; no mm version
+52,004fe3f0,func_80C0662C,match,0,mm func_80C0662C (z_obj_moon_stone.c): none
+52,005018c8,FUN_005018c8,match,0,written from its own code; no mm version
+52,00508608,FUN_00508608,match,0,"mm func_800B8DD4 (src/code/z_actor.c): none (func_800B8D10 inlined, as z_actor.cpp already has it)"
+52,005088e4,FUN_005088e4,near_miss,11,"3 forms. game tests with ands/andsne and returns that zero through r0 to one shared exit; this has tst and a separate mov r0, #0. At 0x508970 the game finishes z (vsub with pos.z) before storing y = 0, which this form has the other way round"
+52,00508e10,CollisionCheck_ApplyDamageSphere,match,0,"mm's body, unchanged (the per-element call is FUN_00508e18, mm's CollisionCheck_ApplyDamage)"
+52,00509864,FUN_00509864,skipped,,"not a function: its code is vpop {d8}; pop {r4, r5, pc}, the end of the function at 0x50963C (which saves r4, r5, lr and d8 and stops at its add sp, #0x34), followed by that function's literal pool"
+52,0050d058,EnBaguo_PostLimbDraw,match,0,"mm's EnBaguo_PostLimbDraw (z_en_baguo.c, passed to SkelAnime_DrawOpa by EnBaguo_DrawBody), with MM3D's limb callback type and its matrix passed on to Collider_UpdateSpheres"
+52,00511e4c,FUN_00511e4c,match,0,written from its own code; no mm version
+52,0054586c,FUN_0054586c,near_miss,16,"3 forms. armcc multiplies unk_28 by the scale before the 0.5 (game: vmul by 0.5 at 0x5458CC, then by the scale at 0x5458D8) and loads otherTwinmold after unk_28; the rest is register numbers. An inline range test keeps the two multiplies apart at 0x592D48 and may do so here"
+52,00592d48,FUN_00592d48,near_miss,15,"3 forms. the order of the two multiplies (unk_28 by 0.5 at 0x592DA8, then by the scale at 0x592DB4) and the load of otherTwinmold before unk_28 (0x592DA0); the inline-test form keeps the multiplies apart but loads the scale after computing the half step"
+52,0055d4f8,FUN_0055d4f8,match,0,written from its own code; no mm version
+52,005676b0,FUN_005676b0,match,0,"mm's func_80BDE058 (z_en_talk.c), unchanged"
+52,005681fc,FUN_005681fc,match,0,"mm EnAObj_Talk, z_en_a_keep.c: unchanged; returns to FUN_0056d150 (0x568218)"
+52,0057c1b0,FUN_0057c1b0,match,0,"mm EnAni_IdleStanding, z_en_ani.c: SkelAnime_Update is MM3D's copy FUN_004cfab0 (0x57C1B4)"
+52,005872b8,func_8096971C,match,0,"mm func_8096971C, z_en_js.c: SkelAnime_Update is MM3D's copy FUN_004cfab0 (0x5872BC)"
+52,00595e70,FUN_00595e70,match,0,"table lookup where mm's Scene_CommandSetRegionVisited searches gSceneIdsPerRegion; the grotto and fairy fountain cases are handled much as in mm's KaleidoScope_DrawWorldMap (Deku Palace, Goron Village, sGreatFairySpawnRegions by curSpawn), here by entrance scene"
+52,0059b2ec,FUN_0059b2ec,match,0,written from its own code; no mm version
+52,0059dc40,FUN_0059dc40,match,0,written from its own code; no mm version
+52,005a580c,FUN_005a580c,near_miss,12,"3 forms. the game tests next < 0 per branch with its own pop (0x5A5848, 0x5A586C, 0x5A5890) and loads the sound id only at the shared tail (0x5A58C4); the form with a shared inline move hoists the id 0x1000775 into r4, the others branch to one shared test instead of popping in each branch"
+52,005a5b4c,FUN_005a5b4c,skipped,,"the this-adjusting thunk (sub r0, r0, #4, falling into 0x5A5B54) that armcc writes itself from Unk63A290::vfunc_00's definition; it has no C of its own and is placed once vfunc_00 (0x5A5B54, 360 bytes) is matched in src/game/grezzo/class_0063a290.cpp"
+52,005a82fc,FUN_005a82fc,match,0,written from its own code; no mm version
+52,005a8314,FUN_005a8314,match,0,written from its own code; no mm version
+52,005a869c,_ZN7UiOwnerC1Ev,match,0,written from its own code; no mm version
+52,005a9c80,FUN_005a9c80,match,0,written from its own code; no mm version
+52,005b0cf8,FUN_005b0cf8,near_miss,11,3 forms. registers only in the six-row compare: the game loads rows 1-5 into r1 (0x5B0D40-0x5B0D6C) and passes r4 to FUN_0061232c; armcc keeps them in r0 and passes the incoming r1
+52,005b0ecc,FUN_005b0ecc,near_miss,13,"3 forms. only the string: armlink merged ""in_update_anim"" with FUN_005b08f4's copy (0x5B0934), so the game loads it with ldr from a 1-word pool entry and C emits its own copy (same case as Unk63CC7C_vfunc_1C's log row); all other instructions match"
+52,005b2d64,FUN_005b2d64,match,0,written from its own code; no mm version
+52,005b3a04,ScheduleScreen_ListJump,near_miss,3,"3 forms. registers only: the game holds listCount + offset in r7 and listTop + 6 in ip (0x5B3A54, 0x5B3A68); armcc the other way round"
+52,005b3c90,FUN_005b3c90,match,0,written from its own code; no mm version
+52,005f84b4,FUN_005f84b4,match,0,written from its own code; no mm version
+52,005f8660,FUN_005f8660,match,0,written from its own code; no mm version
+52,005fbfcc,FUN_005fbfcc,blocked,0,"the C gives the game's bytes, but its tail call goes to 0x5F9BD4, a one-instruction function inside the row of 0x5F9BB4 in config/us/functions.csv, so the report can't count it; the row needs a split at 0x5F9BD4"
+52,0060a7f0,FUN_0060a7f0,match,0,written from its own code; no mm version
+52,005b4ce4,FUN_005b4ce4,near_miss,7,"3 forms. The game keeps the element's address in r0, sets r1 = 0 right after it and loads the player after the store; the C keeps it in r1 and loads the player before the store. The element is the layout of the local struct Unk1C0280 (restart_sound_c0.cpp)."
+52,005bd14c,FUN_005bd14c,skipped,,"Compiler-made this-adjusting thunk: sub r0, r0, #36, then the nop of a removed branch into 0x5bd154 (308 bytes, no C yet). armcc emits it only with the target method's own definition, so it can't be written on its own; it places when 0x5bd154's class and method are written and match."
+52,005c0388,_ZThn32_N9Unk63A7FC8vfunc_00E,skipped,,"Compiler-made this-adjusting thunk: sub r0, r0, #32, then the nop of a removed branch into Unk63A7FC::vfunc_00 (0x5c0390). armcc emits it only with that method's definition, and the function table splits that method into two rows (0x5c0390 and 0x5c05a0), so it can't be placed now."
+52,005c05a0,FUN_005c05a0,skipped,,"Not a whole function: it is the end of the function at 0x5c0390 (Unk63A7FC slot 0). It has no prologue; its epilogue (add sp, #32; vpop {d8}; pop {r4-r9, sl, pc}) is the one for 0x5c0390's push {r4-r9, sl, lr}, vpush {d8}, sub sp, #32. 0x5c0390 ends with ldr r0, [sp, #12] and this row starts with strb r0, [r4, #165]; 0x5c0390 also branches into it (0x5c05b8, 0x5c05fc) and the two share the literal pool. The table cuts the function after its Audio_PlaySfx call."
+52,005c5770,_ZN8UiWidgetC1Ev,near_miss,4,"3 forms. Only the vtable pointer's register: the game loads it into r3, the C into r2 (4 words); every other instruction matches."
+52,005c5d94,FUN_005c5d94,skipped,,"Compiler-made this-adjusting thunk: sub r0, r0, #8, then the nop of a removed branch into 0x5c5d9c. armcc emits it only with that method's definition; 0x5c5d9c is NON_MATCHING, and a thunk of an unplaced method is never placed."
+52,005c700c,FUN_005c700c,blocked,35,"SDK code. Maps a shared memory block: returns an error unless the size (third argument) is a multiple of 0x1000 and the word at +0x8 is 0; keeps the handle at +0x14; gets an address for the size from 0x5C71B8; sets the byte at +0x10 to whether bit 1 of the fifth argument is clear; calls svc 0x1F. On success it sets the byte at +0x18, on failure it calls 0x162268. Returns the result."
+52,005d8e7c,_ZThn68_N9Unk63B5F416Entry_vfunc_0CEv,skipped,,"Compiler-made this-adjusting thunk: sub r0, r0, #68, then the nop of a removed branch into Unk63B5F4::Entry_vfunc_0C (0x5d8e84). armcc emits it only with that method's definition; 0x5d8e84 is NON_MATCHING, and a thunk of an unplaced method is never placed."
+52,005dc82c,FUN_005dc82c,match,0,written from its own code; no mm version
+52,005e63a4,FUN_005e63a4,match,0,written from its own code; no mm version
+52,005e6ce8,FUN_005e6ce8,match,0,written from its own code; no mm version
+52,00610810,FUN_00610810,match,0,written from its own code; no mm version
+52,005ec030,FUN_005ec030,match,0,written from its own code; no mm version
+52,005ecc3c,FUN_005ecc3c,near_miss,41,"3 forms. Four words shorter: the game keeps the constants (0 for the sixth word, 15, 2) in registers, copies the zero from value to value and sets the 0x6051 depth-read bits in two steps (moveq r5, #2 then the shared orr r5, #1); the C folds them."
+52,005ece98,FUN_005ece98,match,0,written from its own code; no mm version
+52,005ee784,FUN_005ee784,near_miss,13,"3 forms. Same length; the game loads unk_90 for the bit 0x80 test only after adding the normals' size (ldr r0, [r5, #144] after add r2), the C hoists that load into r3 before the count and shifts register numbers."
+52,005ee844,FUN_005ee844,match,0,written from its own code; no mm version
+52,005ee84c,FUN_005ee84c,near_miss,16,3 forms. Same as 0x5ee784: the flag's unk_90 load is hoisted before the normals' size is added.
+52,005ee914,FUN_005ee914,near_miss,17,3 forms. Same as 0x5ee784: the flag's unk_90 load is hoisted before the normals' size is added.
+52,005f17fc,FUN_005f17fc,blocked,0,MapScreen's page and info are UiLayout* in placed code and it isn't shown how UiLayout and the class at 0x63AB30 relate.
+52,005f3894,FUN_005f3894,blocked,0,MapScreen's page and info are UiLayout* in placed code and it isn't shown how UiLayout and the class at 0x63AB30 relate.
+52,005f3428,FUN_005f3428,match,0,written from its own code; no mm version
+52,005f37f0,FUN_005f37f0,match,0,written from its own code; no mm version
+52,005f5230,FUN_005f5230,match,0,written from its own code; no mm version
+52,005f7ed8,FUN_005f7ed8,match,0,written from its own code; no mm version
+52,005f5b78,FUN_005f5b78,match,0,written from its own code; no mm version
+52,005f622c,FUN_005f622c,match,0,written from its own code; no mm version
+52,006111bc,FUN_006111bc,match,0,written from its own code; no mm version
+52,005f87f0,_ZN9Unk63C538C1Ev,match,0,written from its own code; no mm version
+52,005fe4ac,_ZThn12_N9Unk63C86418vfunc_18Ev,skipped,,"not a whole function: 'sub r0, r0, #12' with no return, falling into TextElement_Print (0x5FE4B4, 452 bytes, primary slot 6). armcc emits this thunk only together with that function's definition, which has no C, so no form of the thunk can be placed"
+52,006141d0,_ZThn12_N9Unk63C86416Visitor_vfunc_08Ev,match,0,written from its own code; no mm version
+52,00601b54,ItemIcon_SetCountColor,match,0,written from its own code; no mm version
+52,00601e94,FUN_00601e94,near_miss,23,"3 forms. all of it but the register choice: the game loads the three constants (1, 1/1024, 1/512) before the first read, so the values land in s0 and s2 and stay separate vldr/vstr; armcc loads each constant when used and merges pairs into vldmia/vstmia"
+52,006025bc,FUN_006025bc,match,0,written from its own code; no mm version
+52,0060264c,FUN_0060264c,match,0,written from its own code; no mm version
+52,0060276c,FUN_0060276c,match,0,written from its own code; no mm version
+52,00603200,_ZN9Unk63CD78C1Ev,match,0,written from its own code; no mm version
+52,00609cc4,FUN_00609cc4,near_miss,8,"3 forms. register choice in the unrolled loop: the game keeps the offset constant 4 in r3 and uses r2 for the reloads, armcc the other way round"
+52,0060c730,FUN_0060c730,match,0,written from its own code; no mm version
+52,00610034,FUN_00610034,match,0,written from its own code; no mm version
+52,00610ad4,_ZN9Unk63C0708vfunc_18Ev,match,0,written from its own code; no mm version
+52,00610c9c,FUN_00610c9c,match,0,written from its own code; no mm version
+52,00611c6c,FUN_00611c6c,match,0,written from its own code; no mm version
+52,00611c78,FUN_00611c78,match,0,written from its own code; no mm version
+52,00611c84,FUN_00611c84,match,0,written from its own code; no mm version
+52,006121dc,FUN_006121dc,match,0,written from its own code; no mm version
+52,00618888,FUN_00618888,skipped,,"not a whole function: the first 12 bytes are a leaf that loads a double (2^-767) and squares it (vldr d0; vmul.f64 d0, d0, d0; bx lr), which 0x61B7C8 calls, and after its literal at 0x618898 comes a static initialiser at 0x6188A0 that builds several objects and tail calls __aeabi_atexit. Neither part can be placed as this row"
+52,00618f40,FUN_00618f40,skipped,,"compiler-made static initialiser (__sti___) of En_Mkk's file: armcc emits it from a file static built at start-up (here mm's D_80A4F788), whose user func_80A4E2E8 has no C in the tree"
+52,0061bb7c,FUN_0061bb7c,match,0,"mm's body, unchanged: mm src/code/z_camera.c Camera_GetCamDirPitch with Camera_GetCamDir static and inlined, as src/game/z_camera.cpp has for Camera_GetCamDirYaw"
+52,0010013c,FUN_0010013c,skipped,,"8-byte ARM-to-Thumb veneer the linker makes (add ip, pc, #1; bx ip) for the Thumb code at 0x100144, reached from 0x103e08's n conversion; not C"
+52,001001a0,FUN_001001a0,skipped,,"8-byte ARM-to-Thumb veneer the linker makes (add ip, pc, #0x7f; bx ip) for the Thumb code at 0x100226, reached from 0x103e08's p conversion; not C"
+52,001003c0,FUN_001003c0,skipped,,"8-byte ARM-to-Thumb veneer the linker makes (add ip, pc, #0x17; bx ip) for the Thumb code at 0x1003de, reached from 0x103e08's c conversion; not C"
+52,00100b40,FUN_00100b40,skipped,,"8-byte ARM-to-Thumb veneer the linker makes (add ip, pc, #0x45; bx ip) for the Thumb code at 0x100b8c, reached from 0x103e08's o conversion; not C"
+52,00103e08,FUN_00103e08,skipped,,"handwritten library assembly: a cmp/beq chain on the conversion character in r1 (n p f e g a i d u o x, 0xe9 0xe4 0xf5 0xef 0xf8, c s, 0xe3 0xf3) that reads the flags word at [r0] with lsrs #8 and ors #0x80 or #7 into r1 on carry, branches to the veneers at 0x10013c..0x100b40 and 0x38e950..0x38e970, and ends movs r0, #0; bx lr"
+52,0010064c,FUN_0010064c,skipped,,"8-byte ARM-to-Thumb veneer the linker makes (add ip, pc, #0xb; bx ip) for the Thumb __set_errno at 0x10065e; not C"
+52,0010238c,FUN_0010238c,skipped,,"one branch (b 0x10205c) to the veneer at 0x10205c, which enters the Thumb function at 0x102064: a linker stub, not a function C can write"
+52,00102390,FUN_00102390,skipped,,"nop; add ip, pc, #1; bx ip: the linker's ARM-to-Thumb veneer (with its alignment nop) for the Thumb code at 0x10239c; not C"
+52,00301eec,FUN_00301eec,skipped,,"linker long-branch veneer: one b 0x61b7c8, which the Thumb BL in 0x102064 cannot reach directly (0x519764 away, past 4 MB); not C"
+52,003022f0,FUN_003022f0,skipped,,"call target cannot be shown: at 0x302340-0x302350 two calls were replaced by the linker with mov r0, #0 (arguments 0x808, 0 and then 0x808, result tested with 0x808); no address or name for the removed function is in symbols/removed.csv, symbols/functions.csv or docs/runtime_library.md. The rest narrows the double at r1 to the float at r0 and calls __set_errno through 0x10064c"
+52,0061b7c8,FUN_0061b7c8,blocked,28,"SDK code: C library scaling of a double by a power of two with range errors, for scanf's number conversions (docs/runtime_library.md names 0x61B7C8 there, not yet confirmed). Calls 0x61cf04, __set_errno and 0x618888; reached only from the Thumb code at 0x102064 through the veneer at 0x301eec. Best form: armcc 5.04 with the game's flags folds 0x1p769 * 0x1p769 to infinity where the game loads 0x1p769 and multiplies at run time (0x61b82c-0x61b838); the game also saves d8-d10 (the C d8-d9) and puts the value whose words are read at [sp+8], the C at [sp]"
+52,00105870,FUN_00105870,blocked,26,"SDK code: start-up of the SDK's thread list and main thread entry. Called by 0x10433c, which also calls the SDK's memory and linear heap setup (0x10590C, 0x105960 in docs/sdk.md); calls 0x108210 (a thread-local slot), FUN_0013c6ac and 0x1080dc (svcQueryMemory, svcGetThreadId). Best form: the game stores through r0 and then makes a second pointer (add r5, r0, #0 at 0x1058c0) for the calls, so the clearing and the calls use different pointers; armcc 5.04 keeps one in r4 from the start and orders the stores differently (33 or 34 words to 35)"
+52,00105f08,FUN_00105f08,match,0,written from its own code; no mm version
+52,00106488,FUN_00106488,near_miss,6,"3 forms. after 0x1064dc the game stores 0.0f at +0x10E8 before mov r0, #0 and reloads s0 for 0.98598; the C loads r0 first and uses s1 (0x1064e0, 0x1064e4, 0x1064ec, 0x1064f8). Besides that, the constructor call (no symbol row yet) and the call the linker removed (0x1064d4)"
+52,0011e6b4,FUN_0011e6b4,match,0,written from its own code; no mm version
+52,001245e8,FUN_001245e8,blocked,0,"SDK code: applet library HOME Menu handling, between 0x124488 (close application) and the applet getters. When a flag at D_006A3DF8+0xC or +0xD is set, clears +0xD, calls FUN_001300d8 and callback 11 of D_006A3E14 when FUN_0012f7f0 gives 0 or 2, then FUN_0012fefc and FUN_0012f9a8 (jump to the HOME Menu), and returns 1"
+52,00137634,FUN_00137634,blocked,19,"SDK code: graphics library vertical blank wait (docs/sdk.md, waits until a frame counter changes). Reads gNngxState.unk_154 and unk_158 and waits through 0x123650; called by 0x103ed4, 0x11e6b4 and Graph_FrameEnd. Best form: armcc 5.04 folds the first case's wait into the switch and predicates the both-screens test (ldrne/cmpne), giving 36 words to the game's 34; the game branches from each case to one shared wait at 0x1376a0 and keeps the screen in r7"
+52,005d0004,FUN_005d0004,blocked,3,"SDK code: resets the parameter block of library applet 0x401 (libctru's software keyboard); 0x5b9014 passes the same block to 0x5d017c, which prepares, starts and waits for that applet through the applet library. Calls __aeabi_memclr and __aeabi_memclr4. Best form: the last memclr4's size: the game loads 0x204 from the literal pool (0x5d00d0, pool word at 0x5d00dc) where armcc 5.04 gives mov r1, #516; no C reason for a literal load of an encodable constant is known"
+52,005d0d68,FUN_005d0d68,blocked,6,"SDK code: starts library applet 0x408 (libctru's extrapad) and waits for its reply, between the applet library's functions at 0x5d0b24-0x5d0cfc. Calls FUN_005d0b24, FUN_005d0698 and FUN_00124090; called by OptionsScreen_Update. Best form: register swap only: the game keeps 0x408 in r7 and the parameter pointer in r6, the C the other way round (0x5d0d74, 0x5d0d7c, 0x5d0d80, 0x5d0da8, 0x5d0db0, 0x5d0dd0)"
+52,0010716c,FUN_0010716c,match,0,written from its own code; no mm version
+52,001072c4,FUN_001072c4,near_miss,7,"3 forms. The game computes &self->alloc into r1 before the +0x110 store and moves it to r0 for FUN_00110270; the C stores first and adds into r0, one word less."
+52,0011118c,FUN_0011118c,match,0,written from its own code; no mm version
+52,001114e0,FUN_001114e0,match,0,written from its own code; no mm version
+52,00115af8,FUN_00115af8,match,0,written from its own code; no mm version
+52,00115fd0,_ZN9Unk115FD0C1Ev,near_miss,5,"3 forms. Only the constant pool: the game has 0.75, 1.05, 1.0 and loads 0.75 into s0, armcc puts 1.05 first and loads 0.75 into s1."
+52,0011605c,_ZN9Unk11605CC1Ev,near_miss,6,"3 forms. Register names only: the game has -1 in r2, the float pair's address in r2 and 4 in ip; armcc uses ip, r5 and r2."
+52,00116528,FUN_00116528,near_miss,22,"3 forms. The construction matches; the calls differ: the game loads window into r5 and layout into r4 (not ldrd), and moves this through r1 before each virtual call (mov r1, r5; mov r0, r1)."
+52,0011ae00,FUN_0011ae00,blocked,11,"SDK code: nngx's command list storage. It stands among the nngx functions from 0x11ADD0 to 0x11B050, which work on nngx's state at 0x7B2700, beside the one that frees command lists (0x11AEE8); its callers (0x106128, 0x115820, 0x115AF8) set command lists up, as an application calls a library. It is closer with RVCT 4.1 than with 5.04 (11 words off against 18): only the store order at +0x4/+0x8 differs there."
+52,0011ed3c,FUN_0011ed3c,near_miss,8,"3 forms. Register allocation only: the game keeps the LayoutManager in r4, i in r5 and the id in r6; armcc keeps the manager in r6 and the id in r4."
+52,00120504,FUN_00120504,near_miss,4,3 forms. The countdown's branches: the game leaves on negative (blt) and continues on positive (bgt); armcc tests bgt then bne. The other word pair is register naming in the index multiply.
+52,001250c4,FUN_001250c4,near_miss,4,"3 forms. The game calls the fifth FUN_00137b48 with bl and returns (an unrolled loop's shape); armcc keeps a tail call. The other word is the linker's mov r0,#1 (ReturnsTrue)."
+52,00126cf0,FUN_00126cf0,near_miss,6,3 forms. Register names only: the game has the mask in r1 and unk_60 in r2; armcc swaps them.
+52,0012b4f0,FUN_0012b4f0,match,0,written from its own code; no mm version
+52,001351d8,FUN_001351d8,skipped,,Stopped by the function table: the row 0x1351D8 (232 bytes) is not a whole function and overlaps the row 0x1352C0. The code runs on past 0x1352C0 to 0x1352E0 (the blne at 0x13524C and the branches to 0x1352C4 and 0x1352DC cross the boundary) and its two constants end at 0x1352E8.
+52,00135374,_ZN9Unk63D224C1Ev,match,0,written from its own code; no mm version
+52,00137fe4,FUN_00137fe4,near_miss,8,"3 forms. The game adds the +0x23E.. stores through r6 with textId as [r1,r6]; the C takes a play+0x8220 base for textId, one more word."
+52,00139940,FUN_00139940,near_miss,6,3 forms. Order of two argument moves only: the game sets r2 (&unk_670) before loading s1 (400.0f); the C loads s1 first.
+52,00145408,FUN_00145408,near_miss,12,"3 forms. Register allocation only (game 44 words, the C 45): the game keeps the buffer in r6, its size in r7 and the data and later zero in r8, so one stm writes buffer, size and used 0; armcc keeps data in r6, the buffer in r7 and the size in r8, stores used 0 alone and stm's {buffer, size}."
+52,001457ac,FUN_001457ac,blocked,0,"the C gives the game's bytes, but the build doesn't: at 0x145824 the linker put a conditional store in place of a conditional call to a one-instruction function (SetUnk1B), and compile.py's linker inlining handles only unconditional calls"
+52,00156990,FUN_00156990,near_miss,16,"3 forms. The game keeps self in r3 across the call to FUN_0017df10, which armcc does only when it has compiled that callee in the same unit (0x17DF10, the matrix inverse, not written here); the C uses r4/r5."
+52,00316f4c,Play_SaveAtStatue,near_miss,28,"3 forms. Register use: the game keeps &gCommonData in r5 and computes the writer (play+0x3BEC) after reading sceneNum; the C computes the writer first and recomputes &gCommonData, one word less."
+52,00107394,FUN_00107394,skipped,,"Not a whole function: 0x10738c (push {r4-r7, lr}; sub sp, sp, #404) is its prologue, this row (mov r4, r0; mov r1, #420; bl __aeabi_memclr4) has no prologue or return and falls into 0x1073a0, which uses r4 and ends with add sp, sp, #404 and pop {r4-r7, pc}."
+52,00107654,FUN_00107654,match,0,written from its own code; no mm version
+52,00108ff4,_ZN9Unk63BC30C1Ev,near_miss,19,"3 forms. Register names only: the game keeps 0 in r6, 2 in r5 and this in r4; armcc uses r4, r6 and r5."
+52,001092fc,FUN_001092fc,near_miss,12,3 forms. armcc shrink-wraps (bxeq lr before the push); the game pushes first and keeps the loop registers' set-up conditional.
+52,001102c0,FUN_001102c0,near_miss,14,3 forms. Scheduling: the game keeps self in r0 for the two pointer stores and loads them into r1; armcc stores through r4 and uses r0 for the pointer.
+52,00125c6c,_ZN9Unk125C6CC1Ev,near_miss,10,3 forms. Scheduling: the game sets the pointer to +0x2030 earlier and puts 1 in r2 where armcc uses r1; same length (52 words).
+52,001107f8,FUN_001107f8,match,0,written from its own code; no mm version
+52,0011232c,FUN_0011232c,match,0,written from its own code; no mm version
+52,00115a30,FUN_00115a30,match,0,written from its own code; no mm version
+52,0011644c,FUN_0011644c,match,0,written from its own code; no mm version
+52,00124fec,FUN_00124fec,near_miss,20,"3 forms. the store order: the game stores the positions and sizes as pairs with stm in one order, armcc stores them singly or with strd"
+52,001254b0,FUN_001254b0,near_miss,30,"3 forms. field load order and registers (the game loads height, format, width into r5, r6, r9), the compare chain of the bytes-per-pixel test, and mul/add where armcc emits mla"
+52,00112d54,FUN_00112d54,match,0,written from its own code; no mm version
+52,00120c18,FUN_00120c18,match,0,written from its own code; no mm version
+52,00112e9c,FUN_00112e9c,match,0,written from its own code; no mm version
+52,001131e0,FUN_001131e0,blocked,5,"SDK code: mounts the ROM under a name; it tests results as docs/sdk.md's mark of RVCT 4.1 code does (0x11321C, 0x11324C), and so does its callee 0x120FD0"
+52,00114458,FUN_00114458,near_miss,23,"3 forms. prologue order (the game copies the flag to ip before the push), and the block and list initialisation's loads and stores. Looks like the SDK's heap code (EXPH; its callee 0x121D18 calls 0x1623C4, which is in src/sdk), but docs/sdk.md does not name it and it has none of its marks, so it stays a near miss"
+52,00115d58,FUN_00115d58,match,0,written from its own code; no mm version
+52,00115e1c,FUN_00115e1c,match,0,written from its own code; no mm version
+52,00116c18,FUN_00116c18,near_miss,27,"3 forms. the game keeps the next block in r0 and again in r6, addresses the freed block from its data pointer (node+0x40) with writeback, and holds self in r5; the C addresses it from the block"
+52,00116e08,FUN_00116e08,near_miss,10,3 forms. the game loads the first word before the branch and writes the full chunk's first two words with one stm; the C post-increments the source pointer on that load and writes them one at a time
+52,0011e50c,FUN_0011e50c,near_miss,7,"3 forms. register choice: the game keeps self in r7 and reuses it for the output, and keeps the source in r6; armcc takes r4 for self and r7 for the source"
+52,0012522c,FUN_0012522c,match,0,written from its own code; no mm version
+52,0012531c,FUN_0012531c,match,0,written from its own code; no mm version
+52,00125404,FUN_00125404,match,0,written from its own code; no mm version
+52,001366cc,FUN_001366cc,blocked,1,"SDK code: nngx's function that adds commands to the bound command list or queues them; it works on gNngxState, as src/sdk/add_dma_request.cpp does"
+52,0011ea34,FUN_0011ea34,match,0,written from its own code; no mm version
+52,001264c4,FUN_001264c4,match,0,written from its own code; no mm version
+52,001350fc,FUN_001350fc,blocked,2,"two calls at 0x135120 and 0x135130 were replaced by mov r0, #1 and their targets can't be told; RemovedCall stands only for a call that became a NOP"
+52,0013c05c,FUN_0013c05c,near_miss,15,"3 forms. compiler: struct-vfp. The game loads the two stack words with vldmia into s16-s17 (vpush {d8}), keeps them across the calls and stores them with vstmia at project+0x30; armcc 5.04 b82 moves them through core registers"
+52,0011ee4c,FUN_0011ee4c,match,0,written from its own code; no mm version
+52,0011f04c,_ZN9Unk639DA0C1Ev,near_miss,9,"3 forms. register choice only: in the two list loops the game adds base and index in the other registers (ldr r0/add r3 in the first, ldr r1/add r0 in the second)"
+52,0011f3ec,FUN_0011f3ec,match,0,written from its own code; no mm version
+52,00121950,FUN_00121950,blocked,,SDK code: docs/sdk.md names 0x121950 (fills a new thread's C++ exception globals); it reads the thread's storage with mrc p15
+52,001227b4,FUN_001227b4,near_miss,16,"3 forms. Looks like SDK code built with another compiler: the game reads the guard with a word ldr (0x1227C0, ldr r0,[r0]) where armcc 5.04 b82 always uses ldrb, and the 48-byte copy splits as 32+12+4 (0x122824-0x122844) where 5.04 does 32+16. All three C forms give the same 5.04 code (two words shorter)."
+52,00123664,FUN_00123664,blocked,12,"SDK code: the gsp shutdown that undoes gspInit; it calls 0x12F7A8, which docs/sdk.md names GSPGPU_UnregisterInterruptRelayQueue (0x123664 itself is not named there). The game keeps the addresses of the two handles in r6 for the clearing store and loads -1 again for the last store; here one -1 register lives through the function."
+52,0012601c,_ZN9Unk158448C1Ev,match,0,written from its own code; no mm version
+52,0012639c,FUN_0012639c,near_miss,46,"3 forms. compiler: struct-vfp. The 4-word constant is copied with vldmia/vstmia {s0-s3} (0x1263D4, 0x1263E4); 5.04 copies it with ldm/stm through r3, r9, sl, ip, which changes the saved registers and every register after."
+52,00135000,FUN_00135000,near_miss,12,"3 forms. The if-chain form is 50 words like the game and differs only in that the game holds the 0 for +0xD49 in r7 from before the first call (mov r7, #0 at 0x13502C, push of r7/r8); 5.04 rematerialises it at the end, which shifts every later word."
+52,001273f0,FUN_001273f0,near_miss,7,"3 forms. SDK (nngx) code. The game keeps 0 in r1, moves it to r3 (0x12741C) before the two strd, and returns through r3 (mvneq r3 at 0x127404); 5.04 returns straight through r0."
+52,0012f430,FUN_0012f430,blocked,32,"SDK code: gspInit (docs/sdk.md names 0x12F430 as its candidate). The game starts with a NOP, loads the addresses of the handle and session from their own literals while reading through the struct's base, and clears the queue field by field from r0."
+52,001286f0,FUN_001286f0,near_miss,11,"3 forms. SDK code. The game walks with a compare-and-break (0x128724-0x12874C, ldr/cmp r4,r1/bls); 5.04 turns the loop condition into ldrcc/bcc and the first load of the head into ldrne. armcc itself emits the nop before the allocation call (0x128750), so no removed call is needed there."
+52,00129154,FUN_00129154,near_miss,27,3 forms. SDK (nngx) code. The game loads the alloc and free pointers from their own literals (0x6A3DB0 and 0x6A3DB4) and allocates r7-r9/fp/sl differently; 5.04 addresses both through one base (three words shorter).
+52,00129fc8,FUN_00129fc8,skipped,,"The 12-byte row is not one function: it is three one-instruction functions, each a tail call to 0x1378E8 with its own address taken. The table should cut it into three rows of 4 bytes."
+52,0012c60c,FUN_0012c60c,match,0,written from its own code; no mm version
+52,0012d64c,FUN_0012d64c,near_miss,1,"3 forms. SDK code. One word: the game loads +0x18 with ldr, 5.04 narrows it to ldrh because only the low half is used."
+52,0012e958,FUN_0012e958,blocked,11,SDK code: the gyroscope reader (docs/sdk.md lists 0x12E958 as SDK). Only the order of the stores of -1 and of the two stack addresses differs (0x12E970-0x12E998).
+52,0012f3a0,FUN_0012f3a0,match,0,written from its own code; no mm version
+52,00131770,FUN_00131770,match,0,written from its own code; no mm version
+52,00132380,FUN_00132380,near_miss,18,"3 forms. compiler: struct-vfp. The 32 bytes of constant data at 0x630788 (two float vectors 1,1,1,1 and 1,1,1,0) are copied with vldmia/vstmia {s0-s7} (0x132398-0x1323A0); 5.04 copies the local with ldm/stm through r0-r7, which adds saved registers and changes the frame, and then merges the loads of +0x584/+0x588."
+52,00132a68,FUN_00132a68,near_miss,6,"3 forms. With the bool flag only the two first stores differ (0x132AA4-0x132AC0): the game stores alloc, then computes the aligned address in r0 (so it is memcpy's first argument) and stores it; 5.04 computes it in r3, writes both with one stm and moves r3 to r0 before memcpy."
+52,00132814,FUN_00132814,match,0,written from its own code; no mm version
+52,00132900,_ZN9Unk132900C1Ev,near_miss,13,"3 forms. With the inline the stores match in order; the constants get s0/s1/s2 and the literal pool in another order (game: 1.0, 0.0, 0.2 with s2 = 0.2)."
+52,0013c36c,_ZN9Unk13C36CC1Ev,near_miss,35,"3 forms. 5.04 writes the three head bytes with a post-increment into the array base and pushes {r4, lr}; the game keeps this in r0 (add r0,#4 / sub r0,#4) and pushes {r4, r5, r6, lr}."
+52,005e791c,FUN_005e791c,near_miss,2,"3 forms. Only the two movs before the loop are in the other order (0x12796C: game mov r7,#292 then mov r5,#0)."
+52,00133a34,FUN_00133a34,match,0,written from its own code; no mm version
+52,00133cdc,FUN_00133cdc,near_miss,9,"3 forms. The game tests the book with teq r0, #1 (0x133D48) where 5.04 writes cmp r0, #0; with the test first 5.04 also adds a NOP before the shared store."
+52,0013440c,FUN_0013440c,match,0,written from its own code; no mm version
+52,00144a9c,FUN_00144a9c,near_miss,25,"3 forms. The game keeps a 0 in r8 from before the file test and stores {index, 0} with stm at +0x2480; it also materialises (flags & 5) != 0 before the || (ands/movne/orrs) where 5.04 folds it into and/orrs."
+52,001348cc,FUN_001348cc,blocked,0,"the C gives the game's bytes in the image, but it inlines FUN_001596f8 and reads its string from that function's pool, so it waits for FUN_001596f8"
+52,001349c0,FUN_001349c0,near_miss,21,"3 forms. Same stack-argument difference as Unk63BB04::Alloc (0x5E2C1C, a logged near miss): the game builds the two stack zeros in two registers (r0, ip) and stores them with one stm; FUN_0013cb60's real argument types are not known. That also adds r7 and 4 bytes of stack."
+52,001449c0,FUN_001449c0,match,0,written from its own code; no mm version
+52,0045bf14,func_80A4F4C8,match,0,"mm's func_80A4F4C8 draws display lists; MM3D's sets two material colours (0x45BF78, 0x45BFAC) and draws the skeleton (0x45BFD0)"
+52,001596f8,FUN_001596f8,blocked,0,"the C gives the game's bytes, but the report can't count it: its pool holds a wide string (0x1597C8), and compile.py's target object marks only the string's first word as data"
+52,00502948,FUN_00502948,near_miss,14,"retry (FUN_0051104c is placed and inlines it; its types are now known): as before, NON_MATCHING context, closer than the 19 words of the last row"

@@ -23,8 +23,9 @@ typedef void (ScheduleScreen::*ScheduleScreenDrawFunc)(UiScreenContext* context)
 
 typedef struct ScheduleScreen {
     /* 0x000 */ void* vtable;
-    /* 0x004 */ char unk_004[0x8];
-    /* 0x00C */ uint8_t view; // SCHEDULE_VIEW_*
+    /* 0x004 */ char unk_004[0x4];
+    /* 0x008 */ uint32_t unk_008; // FUN_00135f20 tests it
+    /* 0x00C */ uint8_t view;     // SCHEDULE_VIEW_*
     /* 0x00D */ char unk_00D[0x2];
     /* 0x00F */ uint8_t topOverlayShown;   // _DrawTopA and _DrawTopB queue topOverlay
     /* 0x010 */ uint8_t touchOverlayShown; // with topOverlayShown and unk_59C, _DrawTouchA queues touchOverlay
@@ -46,7 +47,7 @@ typedef struct ScheduleScreen {
     /* 0x044 */ struct UiLayout* touchA;    // _DrawTouchA, queue 5
     /* 0x048 */ struct UiLayout* touchB;    // _DrawTouchB, queue 5
     /* 0x04C */ int32_t prompt;             // 0xFF without one
-    /* 0x050 */ char unk_050[0x4];
+    /* 0x050 */ struct Unk63BADC* unk_050;  // the texture of the prompt's map (FUN_005af5cc makes it)
     /* 0x054 */ struct UiLayout* promptLayout;
     /* 0x058 */ struct UiAnimPlayer* promptState; // promptLayout stays queued while it plays
     /* 0x05C */ char unk_05C[0xC];
@@ -80,9 +81,14 @@ typedef struct ScheduleScreen {
     /* 0x620 */ struct UiWidget* unk_620[3]; // FUN_005ae8e0 shows one
     /* 0x62C */ char unk_62C[0xC];
     /* 0x638 */ struct UiWidget* dim; // its unk_08C.alpha is _DrawTopA's and _DrawTopB's black's alpha
-    /* 0x63C */ char unk_63C[0x74];
+    /* 0x63C */ char unk_63C[0x70];
+    /* 0x6AC */ struct Unk5F5A84* unk_6AC;     // FUN_005b3c90 stops its animation while topOverlayShown, else plays it
     /* 0x6B0 */ struct UiLayout* touchOverlay; // queue 5
-    /* 0x6B4 */ char unk_6B4[0xDC];
+    /* 0x6B4 */ char unk_6B4[0xC8];
+    /* 0x77C */ struct UiAnimPlayer* unk_77C; // FUN_005b3c90 plays unk_788 on it while topOverlayShown
+    /* 0x780 */ char unk_780[0x8];
+    /* 0x788 */ void* unk_788;
+    /* 0x78C */ char unk_78C[0x4];
     /* 0x790 */ ScheduleScreenDrawFunc updateTop; // the update runs them
     /* 0x798 */ ScheduleScreenDrawFunc updateTouch;
     /* 0x7A0 */ ScheduleScreenDrawFunc drawTop;
@@ -415,9 +421,17 @@ extern "C" {
 
 s32 Schedule_RunScript(struct PlayState* play, ScheduleScript* script, ScheduleOutput* output); // 0x3DCB88
 ScheduleData* FUN_0018efd0(void);                                                               // 0x18EFD0
+void FUN_0013ba44(ScheduleData* self);                                                          // 0x13BA44
 ScheduleStepLinks* FUN_001c6260(ScheduleData* self, s32 step);                                  // 0x1C6260
 s32 FUN_001bb184(ScheduleData* self, u16 id); // 0x1BB184: the index of the person with an id, 0xFF without one
 void FUN_005ae8e0(ScheduleScreen* self);      // 0x5AE8E0
+void FUN_00139c80(ScheduleScreen* self);      // 0x139C80
+void FUN_0013ae34(ScheduleScreen* self);      // 0x13AE34
+void FUN_0013a940(ScheduleScreen* self);      // 0x13A940
+void FUN_0013a16c(ScheduleScreen* self);      // 0x13A16C
+void FUN_005b2d64(ScheduleScreen* self);      // 0x5B2D64: lets go of the prompt's map
+// 0x5B3C90: restarts unk_77C's animation and stops unk_6AC's while topOverlayShown, else plays unk_6AC's
+void FUN_005b3c90(ScheduleScreen* self, struct UiScreenContext* context, s32 arg2);
 ScheduleEventQueue* FUN_001cfcac(void);       // 0x1CFCAC: returns the queue at 0x6B7C58, built on first use
 s32 FUN_001bb178(ScheduleEventQueue* queue);  // 0x1BB178: whether it is empty
 void FUN_00112998(ScheduleEventQueue* queue); // 0x112998: empties it

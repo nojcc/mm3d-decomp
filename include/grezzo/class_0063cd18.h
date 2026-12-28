@@ -15,6 +15,8 @@ struct Unk63CD18 : Unk63C814 {
 };
 
 extern "C" {
+void FUN_006025bc(Unk63CD18* self);          // 0x6025BC: plays "example"
+void FUN_0060264c(Unk63CD18* self, u8 note); // 0x60264C: shows a note's "button_icon"
 void FUN_0060276c(Unk63CD18* self, u8 note); // 0x60276C: shows a note
 void FUN_001d74f4(Unk63CD18* self);          // 0x1D74F4: shows none
 }
