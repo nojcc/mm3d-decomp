@@ -745,6 +745,7 @@ vaddr,name,unit
 00671528,sColChkInfoInit,src/game/actors/En_Bjt/z_en_bjt
 00671534,sAnimationInfo,src/game/actors/En_Bjt/z_en_bjt
 006717b4,sEnBombalCylinderInit,
+0067180c,D_0067180C,
 00671864,sEnBombers2AnimModes,
 0067186c,sEnBombers2TextIds,
 0067187c,sEnBombers2CylinderInit,
@@ -812,6 +813,8 @@ vaddr,name,unit
 0067579c,sJntSphInit,src/game/actors/En_Encount2/z_en_encount2_3
 006757ac,sDamageTable,src/game/actors/En_Encount2/z_en_encount2_3
 00675c18,sEnFish2AnimationModes,
+00675c20,D_00675C20,
+00675c30,D_00675C30,
 00675c58,sEnFish2Animations,
 00675c90,sEnFloormasColChkInfoInit,
 00675c98,sEnFloormasCylinderInit,
@@ -825,10 +828,16 @@ vaddr,name,unit
 00676034,sCylinderInit,src/game/actors/En_Fu/z_en_fu
 00676090,sEnFuKagoSphereInit,
 006761c0,sEnFuMatoSphereInit,
+00676358,_ZGVsRewardDropsSpawnTerminaFieldPos,src/game/actors/En_Gakufu/z_en_gakufu_2
+00676370,sRewardDropsIndex,
+00676388,sRewardDrops,
 006763b8,sEnGamelupyPrimColor,
 006763bc,sEnGamelupyEnvColor,
 006766d8,sEnGegAnimationInfo,
 00676808,D_80BB4044,
+00676840,D_00676840,
+00676878,D_00676878,
+00676884,D_00676884,
 00676b20,sEnGg2AnimationInfo,
 00676e5c,sEnGinkoManAnimationInfo,
 00676ef4,D_00676EF4,
@@ -839,6 +848,8 @@ vaddr,name,unit
 00677b5c,sColChkInfoInit,src/game/actors/En_Gm/z_en_gm_5
 00677b68,sEnGmAnimationInfo,
 0067839c,D_80942DFC,
+0067841c,D_0067841C,
+0067843c,D_0067843C,
 0067844c,sEnGrasshopperAnimations,
 00678470,sEnGrasshopperAnimationModes,
 006785b0,D_8099A408,src/game/actors/En_Gs/z_en_gs
@@ -955,6 +966,7 @@ vaddr,name,unit
 0067b2b0,sKaizokuDustPrimColor,src/game/actors/En_Kaizoku/z_en_kaizoku_12
 0067b2b4,sKaizokuDustEnvColor,src/game/actors/En_Kaizoku/z_en_kaizoku_12
 0067b2d4,sKaizokuTextIds,
+0067b528,D_0067B528,
 0067b924,_ZGVsVelocity,src/game/actors/En_Kame/z_en_kame
 0067b928,sSnowPrimColor,src/game/actors/En_Kame/z_en_kame
 0067b92c,sSnowEnvColor,src/game/actors/En_Kame/z_en_kame
@@ -994,6 +1006,7 @@ vaddr,name,unit
 0067c420,D_80A5EB04,src/game/actors/En_Kusa2/z_en_kusa2
 0067c428,sEnKusa2CylinderInit,
 0067c484,sEnKusa2InitChain,
+0067c4c0,sAnimationInfo,src/game/actors/En_Lift_Nuts/z_en_lift_nuts_5
 0067c80c,gDekuPalaceGuardSkel,src/game/actors/En_Look_Nuts/z_en_look_nuts
 0067c810,gDekuPalaceGuardDigAnim,src/game/actors/En_Look_Nuts/z_en_look_nuts
 0067c814,gDekuPalaceGuardWalkAnim,src/game/actors/En_Look_Nuts/z_en_look_nuts
@@ -1139,7 +1152,10 @@ vaddr,name,unit
 00682964,sDamageTable,src/game/actors/En_Ruppecrow/z_en_ruppecrow_2
 00682a60,D_8091FACC,src/game/actors/En_Fish/z_en_fish
 00682a66,D_8091FAD4,src/game/actors/En_Fish/z_en_fish
+00682ae0,D_00682AE0,
+00682b18,D_00682B18,
 00682b38,D_00682B38,
+00682b68,D_00682B68,
 00682c9c,sRupeeInfo,
 00682d4c,sEnSellnutsTextIds,
 00682d58,D_00682D58,
@@ -1655,6 +1671,8 @@ vaddr,name,unit
 0079a23c,debrisEffects,
 0079a63c,D_80964C28,src/game/actors/En_Fu/z_en_fu
 0079a648,D_80964C34,src/game/actors/En_Fu/z_en_fu
+0079a684,sRewardDropsSpawnTerminaFieldPos,src/game/actors/En_Gakufu/z_en_gakufu_2
+0079a6d8,D_0079A6D8,
 0079a7e4,D_0079A7E4,
 0079a870,D_8095393C,src/game/unsorted/focus_at_limb_10
 0079a974,sInvadepohDemoAlienLeftEyeBeamMtxF,src/game/actors/En_Invadepoh_Demo/z_en_invadepoh_demo

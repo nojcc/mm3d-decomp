@@ -13,13 +13,21 @@ struct EnGrasshopper;
 
 // MM3D's dragonfly has 8 body parts where mm's has 12.
 #define DRAGONFLY_BODYPART_MAX 8
+#define DRAGONFLY_LIMB_MAX 23
+#define DRAGONFLY_GET_TYPE(thisx) ((thisx)->params)
+#define DRAGONFLY_TYPE_UNUSED_NORMAL (-1)
+#define DRAGONFLY_TYPE_NORMAL 0
+#define DRAGONFLY_TYPE_GROWS_WHEN_SPAWNED 1
+extern s32 D_0079A7E4[5];             // mm's sOccupiedIndices
+#define ENGRASSHOPPER_SKEL_ANIM_FLY 3 // gDragonflyFlyAnim's index in the object
 
 typedef void (*EnGrasshopperActionFunc)(struct EnGrasshopper*, PlayState*);
 
 typedef struct EnGrasshopper {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x284 */ char unk_284[0x958];
+    /* 0x284 */ SkelJoint jointTable[DRAGONFLY_LIMB_MAX];
+    /* 0x730 */ SkelJoint morphTable[DRAGONFLY_LIMB_MAX];
     /* 0xBDC */ EnGrasshopperActionFunc actionFunc;
     /* 0xBE0 */ u8 decision;
     /* 0xBE1 */ char unk_BE1[0x3];
@@ -35,7 +43,8 @@ typedef struct EnGrasshopper {
     /* 0xC5C */ s16 action;
     /* 0xC5E */ s16 index;
     /* 0xC60 */ s16 bankState;
-    /* 0xC62 */ char unk_C62[0x6];
+    /* 0xC62 */ s16 type;
+    /* 0xC64 */ f32 dragonflyScale;
     /* 0xC68 */ f32 angularVelocity;
     /* 0xC6C */ f32 animEndFrame;
     /* 0xC70 */ f32 approachSpeed;
@@ -53,7 +62,11 @@ typedef struct EnGrasshopper {
     /* 0xDF4 */ char unk_DF4[0xC];
     /* 0xE00 */ Vec3s targetBankRot;
     /* 0xE08 */ ColliderJntSph collider;
-} EnGrasshopper;
+    /* 0xE28 */ ColliderJntSphElement colliderElements[2];
+    /* 0xEC8 */ char unk_EC8[0x600];
+    /* 0x14C8 */ void* unk_14C8;
+    /* 0x14CC */ char unk_14CC[0x4];
+} EnGrasshopper; // size = 0x14D0, the profile's
 
 typedef enum EnGrasshopperAction {
     /* 0 */ DRAGONFLY_ACTION_FLY,

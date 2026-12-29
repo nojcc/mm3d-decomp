@@ -2,8 +2,9 @@
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Raf/z_en_raf.c.
  * EnRaf_Chew (FUN_0055e05c), with EnRaf_SetupThrow inlined. `this` is `self`; EnRaf_Explode is FUN_002f910c and
- * EnRaf_Throw FUN_00559398. MM3D's: FUN_004d06c0 is called first, the end of the animation is found by FUN_005a9368
- * (mm compares the frame), the counts of chews are at 30 frames a second, and so is
+ * EnRaf_Throw FUN_00559398. MM3D's: FUN_004d06c0 is called first (0x55E078), the end of the animation is found by
+ * FUN_005a9368 at 2/3 speed (0x55E124, 0x55E12C; mm compares the frame), FUN_004e9058 is called where mm calls
+ * CollisionCheck_GreenBlood, the counts of chews are at 30 frames a second (0x55E1A0, 0x55E22C, 0x55E2B8), and so is
  * freezeTimer, 15 for mm's 10 (0x55E264, 0x55E284). The Goron's actionVar2 is 151 (0x55E1D0; mm's 1000). */
 #include "game/actors/En_Raf/z_en_raf.h"
 

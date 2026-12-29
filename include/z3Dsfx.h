@@ -9,8 +9,6 @@
 #define NA_SE_EN_LAST_DAMAGE 0x10004F3
 // func_80A32EA4's death cry; the N64 game's NA_SE_EN_BUBLEWALK_DEAD is 0x3978.
 #define NA_SE_EN_BUBLEWALK_DEAD 0x10005E0
-// Boss01_Run's footfall. The N64 id is 0x380C; the usual +0xFFCC68 would be 0x1000474, and the call passes this.
-#define NA_SE_EN_MIBOSS_GND1_OLD 0x1000999
 // EnKujiya_TurnToOpen's windmill sound; the N64 game's passes NA_SE_EV_WINDMILL_LEVEL - SFX_FLAG.
 #define NA_SE_EV_WINDMILL_LEVEL 0x10002DB
 // func_80BD5910's shutter, every frame until it arrives; the N64 game is silent there.
@@ -259,15 +257,19 @@
 #define NA_SE_VO_LI_DAMAGE_S 0x10007FE
 #define NA_SE_EN_AMOS_WAVE 0x10004AD
 #define NA_SE_EN_EYEGOLE_DEAD 0x10004AE
+#define NA_SE_EV_AUTO_DOOR_CLOSE 0x10002CE // SFX_FLAG folded in
+#define NA_SE_EV_CROWD 0x10002B3           // SFX_FLAG folded in
+#define NA_SE_EV_ZORA_KIDS_SWIM_0 0x1000405
 #define NA_SE_EN_NPC_APPEAR 0x10006EF
 
 // The sequence an object's sound plays in (Audio_PlayObjSoundBgm); from zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
 // include/tables/sequence_table.h.
 #define NA_BGM_GENERAL_SFX 0
-#define NA_BGM_SARIAS_SONG 0x100003E // the N64 game's NA_BGM_SARIAS_SONG
-#define NA_BGM_MINI_BOSS 0x1000038   // the N64 game's 0x38
-#define NA_BGM_HORSE_GOAL 0x1000041  // the N64 game's 0x41
-#define NA_BGM_ENEMY 0x100001A       // the N64 game's 0x1A
+#define NA_BGM_SARIAS_SONG 0x100003E   // the N64 game's NA_BGM_SARIAS_SONG
+#define NA_BGM_MINI_BOSS 0x1000038     // the N64 game's 0x38
+#define NA_BGM_HORSE_GOAL 0x1000041    // the N64 game's 0x41
+#define NA_BGM_MAYORS_OFFICE 0x1000031 // the N64 game's 0x31
+#define NA_BGM_ENEMY 0x100001A         // the N64 game's 0x1A
 #define NA_BGM_DISABLED 0xFFFF
 
 #endif

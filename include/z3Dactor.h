@@ -478,22 +478,25 @@ typedef struct AnimationSpeedInfo {
 #define ACTOR_EN_HGO 0x1E0      // mm's 0x251 (func_80C06D90's search)
 #define ACTOR_EN_ELF 0x10
 #define ACTOR_EN_ARROW 0xF
-#define ACTOR_EN_BOOM 0x1E       // mm's 0x20 (func_800BC270)
-#define ACTOR_ARMS_HOOK 0x32     // mm's 0x3D (func_800BC270)
-#define ACTOR_ITEM_ETCETERA 0x5A // mm's 0x80
-#define ACTOR_EN_SW 0x40         // mm's 0x50
-#define ACTOR_EN_MKK 0xFF        // mm's 0x164
-#define ACTOR_EN_BAT 0xF6        // mm's 0x15B
-#define ACTOR_EN_FU 0x80         // mm's 0x0B5
-#define ACTOR_EN_GM 0x74         // mm's 0xA4
-#define ACTOR_OBJ_ETCETERA 0x11B // mm's 0x183
-#define ACTOR_EN_CLEAR_TAG 0x73  // mm's 0xA2
-#define ACTOR_BG_GORON_OYU 0x18E // MM3D's id (ObjGhaka_Init)
-#define ACTOR_BG_INGATE 0x77     // mm's 0xA7 (EnBigokuta_IsNearSwampBoat)
-#define ACTOR_EN_TEST3 0xF4      // mm's 0x1A1
-#define ACTOR_EN_TEST 0x01       // mm's 0x01 (EnFall_MoonsTear_Fall's spawn)
-#define ACTOR_OBJ_OSHIHIKI 0x54  // mm's 0x7A
-#define ACTOR_EN_ELFORG 0x145    // mm's 0x1B0
+#define ACTOR_EN_BOOM 0x1E          // mm's 0x20 (func_800BC270)
+#define ACTOR_ARMS_HOOK 0x32        // mm's 0x3D (func_800BC270)
+#define ACTOR_EN_BOM_BOWL_MAN 0xC1  // EnBombers_Init's spawn
+#define ACTOR_EN_WATER_EFFECT 0x109 // FUN_0054d2dc's spawn (Boss_03)
+#define ACTOR_EN_GRASSHOPPER 0xB1   // EnGrasshopper_Init
+#define ACTOR_ITEM_ETCETERA 0x5A    // mm's 0x80
+#define ACTOR_EN_SW 0x40            // mm's 0x50
+#define ACTOR_EN_MKK 0xFF           // mm's 0x164
+#define ACTOR_EN_BAT 0xF6           // mm's 0x15B
+#define ACTOR_EN_FU 0x80            // mm's 0x0B5
+#define ACTOR_EN_GM 0x74            // mm's 0xA4
+#define ACTOR_OBJ_ETCETERA 0x11B    // mm's 0x183
+#define ACTOR_EN_CLEAR_TAG 0x73     // mm's 0xA2
+#define ACTOR_BG_GORON_OYU 0x18E    // MM3D's id (ObjGhaka_Init)
+#define ACTOR_BG_INGATE 0x77        // mm's 0xA7 (EnBigokuta_IsNearSwampBoat)
+#define ACTOR_EN_TEST3 0xF4         // mm's 0x1A1
+#define ACTOR_EN_TEST 0x01          // mm's 0x01 (EnFall_MoonsTear_Fall's spawn)
+#define ACTOR_OBJ_OSHIHIKI 0x54     // mm's 0x7A
+#define ACTOR_EN_ELFORG 0x145       // mm's 0x1B0
 #define ACTOR_EN_RAIL_SKB 0x1A1
 #define ACTOR_BG_IKANA_DHARMA 0x202
 #define ACTOR_OBJ_KINOKO 0x1CA    // mm's 0x23B

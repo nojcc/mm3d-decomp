@@ -23,6 +23,23 @@ typedef void (*EnDtActionFunc)(struct EnDt*, PlayState*);
 #define BOMBERS_NOTEBOOK_PERSON_MAYOR_DOTOUR 7
 #define GI_HEART_PIECE 0x0C
 
+typedef enum {
+    /* 0 */ EN_DT_NPC_STATE_DEFAULT,
+    /* 1 */ EN_DT_NPC_STATE_IDLE,
+    /* 2 */ EN_DT_NPC_STATE_VIEWING_MEETING,
+    /* 3 */ EN_DT_NPC_STATE_OFFERED_MEETING_REWARD,
+    /* 4 */ EN_DT_NPC_STATE_WAIT_FINAL_NIGHT_TALK,
+    /* 5 */ EN_DT_NPC_STATE_DONE_FINAL_NIGHT_TALK
+} EnDtNpcState;
+
+typedef enum {
+    /* 0 */ EN_DT_EYE_TEXTURE_SHOCK,
+    /* 1 */ EN_DT_EYE_TEXTURE_OPEN,
+    /* 2 */ EN_DT_EYE_TEXTURE_CLOSED,
+    /* 3 */ EN_DT_EYE_TEXTURE_LOOK_DOWN,
+    /* 4 */ EN_DT_EYE_TEXTURE_SQUINT
+} EnDtEyeTexture;
+
 typedef struct EnDt {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
@@ -46,7 +63,9 @@ typedef struct EnDt {
     /* 0xA68 */ s32 appearancePhase;
     /* 0xA6C */ Vec3s headRotValue;
     /* 0xA72 */ Vec3s headRotTarget;
-} EnDt;
+    /* 0xA78 */ s32 meetingFinished;
+    /* 0xA7C */ ColliderCylinder collider;
+} EnDt; // size = 0xAD4
 
 void EnDt_UpdateMeetingCutscene(EnDt* self, PlayState* play);       // 0x5677D0
 void EnDt_SetupCutsceneNpcs(EnDt* self, PlayState* play);           // 0x37B104
@@ -56,6 +75,7 @@ void EnDt_FinishMeetingCutscene(EnDt* self, PlayState* play);       // 0x2C6368
 void EnDt_TriggerMeetingRewardEvent(EnDt* self, PlayState* play);   // 0x2C4310
 void EnDt_TriggerMeetingNotebookEvent(EnDt* self, PlayState* play); // 0x443B7C
 void FUN_00442cb0(EnDt* self, PlayState* play);                     // 0x442CB0
+void FUN_004d1c88(EnDt* self, PlayState* play);                     // 0x4D1C88
 
 #ifdef __cplusplus
 }

@@ -12,6 +12,10 @@ extern "C" {
 
 #define ENDOOR_TYPE_SCHEDULE 5 // EnDoorType: a door that schedule actors open
 
+struct EnDoor;
+
+typedef void (*EnDoorActionFunc)(struct EnDoor*, PlayState*);
+
 typedef struct EnDoor {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ char unk_1F8[0x4];
@@ -25,7 +29,13 @@ typedef struct EnDoor {
     } typeVar;
     /* 0x1FE */ char unk_1FE[0x1];
     /* 0x1FF */ s8 openTimer; // where EnPamera's func_80BD9338 sets it
+    /* 0x200 */ char unk_200[0xC];
+    /* 0x20C */ EnDoorActionFunc actionFunc;
 } EnDoor;
+
+s32 FUN_00228510(s8* pValue, s8 target, s8 step);             // 0x228510: mm's Math_StepToC
+void FUN_00589d30(EnDoor* self, PlayState* play);             // 0x589D30, mm's EnDoor_Idle
+void EnDoor_OpenScheduleActor(EnDoor* self, PlayState* play); // 0x3EB3FC
 
 #ifdef __cplusplus
 }

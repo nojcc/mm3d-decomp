@@ -11,13 +11,16 @@ extern "C" {
 
 struct EnFish2;
 
+#define OBJECT_FB_LIMB_MAX 23
+#define FISH2_SKEL_ANIM_0013AC 4 // object_fb_Anim_0013AC's index in the object
 typedef void (*EnFish2ActionFunc)(struct EnFish2*, PlayState*);
 
 typedef struct EnFish2 {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x284 */ char unk_284[0x958]; // jointTable, morphTable
-    /* 0xBDC */ PlayState* play;     // MM3D only: func_80B28478 reads mm's file statics through it
+    /* 0x284 */ SkelJoint jointTable[OBJECT_FB_LIMB_MAX];
+    /* 0x730 */ SkelJoint morphTable[OBJECT_FB_LIMB_MAX];
+    /* 0xBDC */ PlayState* play; // MM3D only: func_80B28478 reads mm's file statics through it
     /* 0xBE0 */ EnFish2ActionFunc actionFunc;
     /* 0xBE4 */ s32 animIndex;
     /* 0xBE8 */ s32 unk_2B0; // mm's names, after their offsets there
@@ -52,7 +55,10 @@ typedef struct EnFish2 {
     /* 0xC88 */ Actor* unk_350;
     /* 0xC8C */ struct EnFish2* unk_354;
     /* 0xC90 */ ColliderJntSph collider;
-} EnFish2;
+    /* 0xCB0 */ ColliderJntSphElement colliderElements[2];
+    /* 0xD50 */ char unk_D50[0x280];
+    /* 0xFD0 */ void* unk_FD0;
+} EnFish2; // size = 0xFD4, the profile's
 
 #define FISH2_ANIM_0 0 // mm's EnFish2Animation
 #define FISH2_ANIM_2 2

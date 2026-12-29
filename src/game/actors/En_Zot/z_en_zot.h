@@ -32,7 +32,7 @@ typedef struct EnZot {
     /* 0xD80 */ s16 unk_D80;       // mm's unk_2D4, an s32 there
     /* 0xD82 */ s16 animIndex;
     /* 0xD84 */ u16 unk_D84; // mm's unk_2F2
-    /* 0xD86 */ char unk_D86[0x2];
+    /* 0xD86 */ s16 unk_D86; // counts up in func_80B980FC
     /* 0xD88 */ EnZotActionFunc actionFunc;
 } EnZot;
 
@@ -61,6 +61,8 @@ void func_80B990A4(EnZot* self, PlayState* play);               // 0x288064
 void func_80B979DC(EnZot* self, PlayState* play);               // 0x30F154
 void func_80B97A44(EnZot* self, PlayState* play);               // 0x38253C
 void func_80B97B5C(EnZot* self, PlayState* play);               // 0x284A5C
+void func_80B980FC(EnZot* self, PlayState* play);               // 0x542818
+void FUN_005897ec(EnZot* self, PlayState* play);                // 0x5897EC, where mm sets func_80B97100
 s32 func_80B96E5C(EnZot* self);                                 // 0x2A2714
 void EnZot_ChangeAnim(EnZot* self, s16 animIndex, u8 animMode); // 0x3EDDEC
 void EnZot_Update(Actor* thisx, PlayState* play);               // 0x3AD8CC
@@ -73,7 +75,8 @@ typedef enum EnZotAnimation {
     /* 3 */ ENZOT_ANIM_3,
     /* 4 */ ENZOT_ANIM_4,
     /* 5 */ ENZOT_ANIM_5,
-    /* 6 */ ENZOT_ANIM_6
+    /* 6 */ ENZOT_ANIM_6,
+    /* 9 */ ENZOT_ANIM_9 = 9 // mm's ENZOT_ANIM_9
 } EnZotAnimation;
 
 #ifdef __cplusplus

@@ -3,7 +3,8 @@
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_Boss_01/z_boss_01.c.
  * Boss01_Run. `this` is `self`. The skeleton update is FUN_004cfab0 and the on-frame tests are FUN_004cfac0;
  * the yaw step and those tests share the 2/3 scale. MM3D drops the velocity.y = 10 store and the
- * swordAndShieldCollisionEnabled store. The target step is FUN_00226120 plus an inlined Matrix_MultVecZ. */
+ * swordAndShieldCollisionEnabled store. The target step is FUN_00226120 plus an inlined Matrix_MultVecZ.
+ * 0x1000999 is played where mm has NA_SE_EN_MIBOSS_GND1_OLD; the ids do not correspond, so it keeps its number. */
 #include "game/actors/Boss_01/z_boss_01.h"
 
 #define ODOLWA_WAIT_RANDOM 100
@@ -22,7 +23,7 @@ void Boss01_Run(Boss01* self, PlayState* play) {
 
     if ((self->actor.bgCheckFlags & BGCHECKFLAG_GROUND) &&
         (FUN_004cfac0(&self->skelAnime, 6.0f, 2.0f / 3) || FUN_004cfac0(&self->skelAnime, 16.0f, 2.0f / 3))) {
-        Actor_PlaySfx(&self->actor, NA_SE_EN_MIBOSS_GND1_OLD);
+        Actor_PlaySfx(&self->actor, 0x1000999);
     }
 
     self->runTargetPosRotY += self->runTargetPosAngularVelocityY * (2.0f / 3.0f);

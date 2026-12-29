@@ -5,7 +5,9 @@
  * (0x317DE4, 0x317EE0), where mm has <= and > CS_ID_NONE. MM3D's: mm's sCsIdList and sCurCsId are in the play state,
  * the time is also kept in unk_036A2, Environment_NewDay is called only if D_00685A50 is set (0x317E6C), unk_208 is
  * cleared with the cutscene timer (0x317F1C), the text ids are unsigned (0x317DD0), and the morning's sound is another
- * one than mm's NA_SE_EV_CHICKEN_CRY_M (0x317F38). */
+ * one than mm's NA_SE_EV_CHICKEN_CRY_M (0x317F38).
+ * Both sounds are played by Audio_PlaySfx_AtPos with no position (0x317F04, 0x317F3C), where mm calls Audio_PlaySfx
+ * and Audio_PlaySfx_2. */
 #include "game/actors/En_Test4/z_en_test4.h"
 
 extern "C" {

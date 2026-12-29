@@ -29,6 +29,7 @@ typedef struct EnLiftNuts {
 #define WEEKEVENTREG_WON_DEKU_PLAYGROUND_DAY_2 PACK_WEEKEVENTREG_FLAG(14, 0x20)
 #define WEEKEVENTREG_RECEIVED_DEKU_PLAYGROUND_HEART_PIECE PACK_WEEKEVENTREG_FLAG(14, 0x80)
 
+void FUN_004cb670(EnLiftNuts* self, PlayState* play);                  // 0x4CB670
 void EnLiftNuts_Hide(EnLiftNuts* self, PlayState* play);               // 0x45AFA0
 void EnLiftNuts_SpawnDust(EnLiftNuts* self, PlayState* play);          // 0x47F898
 void EnLiftNuts_SetupIdle(EnLiftNuts* self, PlayState* play);          // 0x4EA6E0

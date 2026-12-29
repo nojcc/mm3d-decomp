@@ -25,7 +25,9 @@ typedef struct EnIn {
     /* 0x28C */ char unk_28C[0x2CC];
     /* 0x558 */ Path* path;
     /* 0x55C */ s16 unk244; // mm's name, after its offset there
-    /* 0x55E */ char unk_55E[0x9F6];
+    /* 0x55E */ char unk_55E[0x9F2];
+    /* 0xF50 */ s16 unk_F50;
+    /* 0xF52 */ char unk_F52[0x2];
     /* 0xF54 */ s32 unkF54; // mm's unk48C
     /* 0xF58 */ char unk_F58[0x14];
     /* 0xF6C */ struct EnIn* unk4A4; // mm's unk4A4

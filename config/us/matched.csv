@@ -2703,7 +2703,7 @@ address,name,unit
 0030ba08,EnBbfall_SetupWaitForPlayer,src/game/actors/En_Bbfall/z_en_bbfall_3
 0030bc30,FUN_0030bc30,src/game/actors/En_Dragon/z_en_dragon
 0030bc7c,EnWdhand_SetupIdle,src/game/actors/En_Wdhand/z_en_wdhand
-0030bdb8,FUN_0030bdb8,src/game/actors/En_Bombers/z_en_bombers_4
+0030bdb8,FUN_0030bdb8,src/game/actors/En_Bombers/z_en_bombers_2
 0030bdf8,func_80C01494,src/game/actors/En_Bomjimb/z_en_bomjimb_4
 0030be44,func_808773C4,src/game/actors/En_Dodongo/z_en_dodongo_4
 0030bef8,EnBigokuta_SetupIdle,src/game/actors/En_Bigokuta/z_en_bigokuta
@@ -3051,6 +3051,7 @@ address,name,unit
 00348c10,FUN_00348c10,src/game/actors/En_An/z_en_an_8
 0034c654,FUN_0034c654,src/game/unsorted/free_parts_and_skeleton
 0034cdc0,FUN_0034cdc0,src/game/unsorted/destroy_collision_skeleton
+0034ee7c,FUN_0034ee7c,src/game/z_collision_check_8
 0034eebc,FUN_0034eebc,src/game/z_collision_check
 0034eef0,FUN_0034eef0,src/game/z_collision_check
 0034ef28,Collider_DestroyTris,src/game/z_collision_check
@@ -3276,6 +3277,7 @@ address,name,unit
 00388800,SubS_SetOfferMode,src/game/z_sub_s
 00388814,FUN_00388814,src/game/z_bgcheck
 00388a3c,FUN_00388a3c,src/game/unsorted/call_if_third_arg
+00388f24,func_80AF8478,src/game/actors/En_Pm/z_en_pm_2
 00388fcc,func_80BAD130,src/game/actors/En_Suttari/z_en_suttari
 00389094,func_80BADA9C,src/game/actors/En_Suttari/z_en_suttari
 00389378,func_80BC08E0,src/game/actors/En_Nb/z_en_nb
@@ -3462,6 +3464,7 @@ address,name,unit
 003b9c3c,func_800CB950,src/game/z_camera
 003b9d84,func_003B9C2C,src/game/unsorted/model_slots
 003b9e44,FUN_003b9e44,src/game/unsorted/skeleton_with_eye_frames
+003ba35c,FUN_003ba35c,src/game/actors/En_Pm/z_en_pm_2
 003ba50c,func_8098F220,src/game/actors/Obj_Mure3/z_obj_mure3
 003ba5fc,FUN_003ba5fc,src/game/unsorted/empty_and_const
 003ba604,FUN_003ba604,src/game/unsorted/post_limb_draw_translation
@@ -3709,6 +3712,7 @@ address,name,unit
 003e2cbc,FUN_003e2cbc,src/game/unsorted/free_collider_parts_model
 003e2d88,FUN_003e2d88,src/game/unsorted/model_free_counted
 003e2dc8,FUN_003e2dc8,src/game/unsorted/actor_byte_ratio
+003e3148,FUN_003e3148,src/game/actors/En_Pm/z_en_pm_2
 003e3648,FUN_003e3648,src/game/actors/Bg_Dy_Yoseizo/z_bg_dy_yoseizo_4
 003e36f4,FUN_003e36f4,src/game/unsorted/empty_and_const
 003e36fc,FUN_003e36fc,src/game/unsorted/empty_and_const
@@ -3740,6 +3744,7 @@ address,name,unit
 003ea574,ObjTokeidai_TowerClock_OpenedIdle,src/game/actors/Obj_Tokeidai/z_obj_tokeidai
 003ea5dc,ObjLightSwitch_SetupFade,src/game/actors/Obj_Lightswitch/z_obj_lightswitch
 003eab38,FUN_003eab38,src/game/actors/Bg_Numa_Hana/z_bg_numa_hana_3
+003eb3fc,EnDoor_OpenScheduleActor,src/game/actors/En_Door/z_en_door
 003eb540,FUN_003eb540,src/game/unsorted/cutscene_then_delete_collision
 003eb5ec,FUN_003eb5ec,src/game/unsorted/draw_unless_switch_215
 003eb880,FUN_003eb880,src/game/actors/Obj_Spinyroll/z_obj_spinyroll
@@ -4309,6 +4314,7 @@ address,name,unit
 0045a714,EnJgameTsn_GiveReward,src/game/actors/En_Jgame_Tsn/z_en_jgame_tsn
 0045afa0,EnLiftNuts_Hide,src/game/actors/En_Lift_Nuts/z_en_lift_nuts_4
 0045b1f0,FUN_0045b1f0,src/game/unsorted/destroy_cylinder_skeleton_face
+0045b7e0,EnMa4_HorsebackGameEnd,src/game/actors/En_Ma4/z_en_ma4_5
 0045bb78,EnMaYto_PostMilkRunGiveReward,src/game/actors/En_Ma_Yto/z_en_ma_yto
 0045be88,FUN_0045be88,src/game/actors/En_Minideath/z_en_minideath
 0045bf04,FUN_0045bf04,src/game/actors/En_Minislime/z_en_minislime
@@ -4701,7 +4707,7 @@ address,name,unit
 0049cba8,FUN_0049cba8,src/game/unsorted/empty_and_const
 0049cbac,FUN_0049cbac,src/game/unsorted/empty_and_const
 0049cbb0,func_80962D60,src/game/actors/En_Fu/z_en_fu
-0049d98c,FUN_0049d98c,src/game/unsorted/free_spheres_model_skeleton
+0049d98c,EnGrasshopper_Destroy,src/game/actors/En_Grasshopper/z_en_grasshopper_5
 0049db5c,FUN_0049db5c,src/game/actors/En_Hidden_Nuts/z_en_hidden_nuts
 0049ddd0,FUN_0049ddd0,src/game/actors/En_Hint_Skb/z_en_hint_skb_3
 0049e040,func_80C2590C,src/game/actors/En_Invisible_Ruppe/z_en_invisible_ruppe
@@ -5737,6 +5743,7 @@ address,name,unit
 0056810c,func_80943BDC,src/game/actors/En_Daiku/z_en_daiku_2
 005681b4,FUN_005681b4,src/game/actors/En_Fish2/z_en_fish2
 005681fc,FUN_005681fc,src/game/actors/En_A_Obj/z_en_a_obj
+0056821c,func_80BE89D8,src/game/actors/En_Baisen/z_en_baisen_3
 00568360,func_80BE6BC0,src/game/actors/En_Daiku2/z_en_daiku2
 00568cfc,func_80C02A14,src/game/actors/En_Bomjimb/z_en_bomjimb
 00569734,EnRecepgirl_Talk,src/game/actors/En_Recepgirl/z_en_recepgirl_2

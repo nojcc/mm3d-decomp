@@ -14906,3 +14906,30 @@ run,address,name,outcome,words_off,reason
 64,0027ce34,func_80992068,near_miss,49,mm's func_80992068 at 30 frames a second; 3 forms. The game saves one more float register (0x27CE44)
 64,00565c5c,EnBigslime_StunGekko,near_miss,10,mm's EnBigslime_StunGekko with two functions inlined; 3 forms. The game loads the 0 for unk_89 again (0x565D1C)
 64,0024ef58,EnFamos_Chase,near_miss,15,"mm's EnFamos_Chase with EnFamos_UpdateBobbingHeight inlined; 4 forms. The game keeps the actor +0x400 in a register (0x24EF5C). 4 off with mm's vector over the player, which MM3D has no use for, so it is ruled out"
+65,0034ee7c,FUN_0034ee7c,match,0,mm's Collider_ResetSphereAC by its slot in the AC reset table (0x668708); the cylinder's and the quad's compile to the same code
+65,003eb3fc,EnDoor_OpenScheduleActor,match,0,mm's EnDoor_OpenScheduleActor
+65,00388f24,func_80AF8478,match,0,mm's func_80AF8478; the end of the animation is tested by FUN_0022dc60
+65,003ba35c,FUN_003ba35c,match,0,plays animation 18 and leaves FUN_003e3148 as the callback; mm has no version
+65,003e3148,FUN_003e3148,match,0,"plays animation 19, moving the actor with it, then animation 0; mm has no version"
+65,0056821c,func_80BE89D8,match,0,mm's func_80BE89D8; three texts play animations 3 and 4
+65,0045b7e0,EnMa4_HorsebackGameEnd,match,0,mm's EnMa4_HorsebackGameEnd; the counter is in PlayState and counts to 38 and 75
+65,0030bdb8,FUN_0030bdb8,match,0,sets the timers and floats of a state and the function at +0xB68; in src/game/actors/En_Bombers/z_en_bombers_2.cpp
+65,0049d98c,EnGrasshopper_Destroy,match,0,"mm's EnGrasshopper_Destroy, by its slot in the profile (0x678490); in src/game/actors/En_Grasshopper/z_en_grasshopper_5.cpp"
+65,0044fc5c,Collider_QuadSetNearestAC,match,0,"mm's; the AC reset helpers clear the flags, then the pointers, then hitPos, as in FUN_0020f690"
+65,002fe2c8,func_80992784,near_miss,11,mm's func_80992784; 4 forms. The game stores the speeds and the height before shape.rot.x (0x2FE328)
+65,00547588,func_80BB27D4,near_miss,9,mm's func_80BB27D4; 3 forms. The registers of the text id and of the value it is compared with differ (0x5475D8)
+65,00542818,func_80B980FC,near_miss,4,mm's func_80B980FC; 3 forms. The speed is stored after r0 is set (0x542850)
+65,00355074,EnDt_Update,near_miss,7,"mm's EnDt_Update; 3 forms. The game passes the other copy of the actor in two calls (0x355098, 0x355130)"
+65,0054d2dc,FUN_0054d2dc,near_miss,8,an action of Boss03 with no mm version; 3 forms. The float registers of the three differences differ (0x54D308)
+65,00259e18,EnGakufu_PlayRewardCutscene,near_miss,84,"mm's EnGakufu_PlayRewardCutscene with EnGakufu_GiveReward inlined; 3 forms. The game reaches the two tables from the position's guard (0x259E34); about 25 off with them defined in the file"
+65,004cb408,EnLiftNuts_ResumeConversation,near_miss,32,"mm's EnLiftNuts_ResumeConversation; 5 forms. The registers of the actor, the skeleton and the table differ (0x4CB408)"
+65,003ea9dc,func_80B32820,near_miss,19,mm's func_80B32820; 3 forms. The game loads 0 in each branch (0x3EA9DC)
+65,004c103c,func_80B78A54,near_miss,14,"mm's func_80B78A54; 3 forms. 0 off only with if and else in place of mm's ?:, whose only reason is the generated code, so that form is ruled out"
+65,00323064,EnKaizoku_Draw,near_miss,16,mm's EnKaizoku_Draw; 3 forms. The float registers of the four colors differ (0x3230AC)
+65,003984f8,EnFish2_Init,near_miss,38,mm's EnFish2_Init; 3 forms. The game loads the 1 for unk_89 again (0x398644)
+65,003221f0,func_80B35250,near_miss,19,mm's func_80B35250; 3 forms. The game loads the 0 for unk_89 again after each call (0x322234)
+65,0047d7d8,func_80B35B44,near_miss,42,mm's func_80B35B44 with func_80B364D4 inlined; 3 forms. Two registers are the other way round and the blocks are in another order (0x47D7D8)
+65,002de6bc,EnGg_Init,near_miss,72,mm's EnGg_Init; 4 forms. The game keeps the skeleton's address in r5 (0x2DE6BC). Another form is 42 off
+65,002e7ba0,EnSb_Init,near_miss,24,mm's EnSb_Init; 3 forms. The registers of the first stores differ (0x2E7BBC)
+65,0049d614,EnGrasshopper_Init,near_miss,77,mm's EnGrasshopper_Init; 3 forms. The game keeps the blocks of the unrolled loop out of line (0x49D614)
+65,003f6c5c,EnBombers_Init,near_miss,48,mm's EnBombers_Init; 4 forms. The registers of the actor and of the archive's data differ (0x3F6D44)

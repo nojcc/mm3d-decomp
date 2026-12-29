@@ -35,6 +35,7 @@
 #define TRANS_TYPE_86 86
 #define TRANS_TYPE_64 64
 #define TRANS_TYPE_70 70
+#define TRANS_TYPE_80 80
 
 // An entrance: the scene's entrance group and the spawn in it; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
 // include/z64scene.h, with the scenes MM3D's C names.
@@ -552,11 +553,11 @@ typedef struct PlayState {
     /* 0xCE30 */ char unk_CE30[0x4];
     /* 0xCE34 */ s32 unk_CE34; // where MM3D keeps EnMinideath's file-level sNumSwarmHits
     /* 0xCE38 */ char unk_CE38[0xC];
-    /* 0xCE44 */ s32 unk_CE44; // where MM3D keeps EnFish2's file-level D_80B2B2E0
-    /* 0xCE48 */ s32 unk_CE48; // where MM3D keeps EnFish2's file-level D_80B2B2E4
-    /* 0xCE4C */ s32 unk_CE4C; // set once EnFish2 has found the other fish (FUN_003bd64c)
-    /* 0xCE50 */ s32 unk_CE50; // where MM3D keeps EnFish2's file-level D_80B2B2EC
-    /* 0xCE54 */ char unk_CE54[0x4];
+    /* 0xCE44 */ s32 unk_CE44;           // where MM3D keeps EnFish2's file-level D_80B2B2E0
+    /* 0xCE48 */ s32 unk_CE48;           // where MM3D keeps EnFish2's file-level D_80B2B2E4
+    /* 0xCE4C */ s32 unk_CE4C;           // set once EnFish2 has found the other fish (FUN_003bd64c)
+    /* 0xCE50 */ s32 unk_CE50;           // where MM3D keeps EnFish2's file-level D_80B2B2EC
+    /* 0xCE54 */ s32 unk_CE54;           // where MM3D keeps EnFish2's file-level D_80B2B2F0
     /* 0xCE58 */ struct Actor* unk_CE58; // where MM3D keeps EnFish2's file-level D_80B2B2F4
     /* 0xCE5C */ char unk_CE5C[0x5C];
     /* 0xCEB8 */ u32 unk_CEB8; // the gameplayFrames when FUN_00473530 first set up its actor
@@ -623,10 +624,14 @@ typedef struct PlayState {
     /* 0x10FD3 */ char unk_10FD3[0x1];
     /* 0x10FD4 */ s16 unk_10FD4; // a cutscene id (FUN_004ff9ac)
     /* 0x10FD6 */ s16 unk_10FD6; // a cutscene id (FUN_00503994)
-    /* 0x10FD8 */ char unk_10FD8[0x12];
+    /* 0x10FD8 */ char unk_10FD8[0x4];
+    /* 0x10FDC */ s32 sMa4FrameCounter; // where MM3D keeps EnMa4_HorsebackGameEnd's static sFrameCounter
+    /* 0x10FE0 */ char unk_10FE0[0xA];
     /* 0x10FEA */ s16 sMa4PoppedBalloonCounter; // where MM3D keeps EnMa4's file-level D_80AC0258
     /* 0x10FEC */ u16 sMa4CueId;                // where MM3D keeps EnMa4's file-level sCueId
-    /* 0x10FEE */ char unk_10FEE[0x6];
+    /* 0x10FEE */ char unk_10FEE[0x1];
+    /* 0x10FEF */ u8 unk_10FEF[4]; // 0xFF is a free entry (EnBombers_Init)
+    /* 0x10FF3 */ char unk_10FF3[0x1];
     /* 0x10FF4 */ u8 unk_10FF4; // whether FUN_004a6c20 turns its actor's collision off
     /* 0x10FF5 */ char unk_10FF5[0x13];
     /* 0x11008 */ struct Unk60A214* unk_11008; // entries of 0x2594 bytes, FUN_0060a214 indexes it

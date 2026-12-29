@@ -31,7 +31,8 @@ typedef struct ObjUm {
     /* 0xE74 */ Vec3f unk_308; // mm's name, after its offset there; likewise below
     /* 0xE80 */ char unk_E80[0x10C];
     /* 0xF8C */ s32 unk_420;
-    /* 0xF90 */ char unk_F90[0xBC];
+    /* 0xF90 */ ColliderCylinder banditsCollisions[2];
+    /* 0x1040 */ char unk_1040[0xC];
     /* 0x104C */ u16 lastTime;
     /* 0x1050 */ s32 unk_4CC;
     /* 0x1054 */ s32 eyeTexIndex;
@@ -90,7 +91,8 @@ typedef struct ObjUmBanditData {
 
 extern ObjUmBanditData D_0068CC64[12];
 
-s32 FUN_00469694(ObjUm* self, struct EnHorse* bandit1, struct EnHorse* bandit2, PlayState* play); // 0x469694
+s32 func_80B78A54(ObjUm* self, PlayState* play, s32 arg2, struct EnHorse* arg3, struct EnHorse* arg4); // 0x4C103C
+s32 FUN_00469694(ObjUm* self, struct EnHorse* bandit1, struct EnHorse* bandit2, PlayState* play);      // 0x469694
 
 #ifdef __cplusplus
 }

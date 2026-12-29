@@ -2564,6 +2564,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00259a08,func_80B9FE5C,,,
 00259c64,EnCha_Ring,,,
 00259d40,func_80BA1F80,
+00259e18,EnGakufu_PlayRewardCutscene,,,
 00259fb8,EnTimeTag_RooftopOath_Cutscene,,,
 0025a058,func_80C07230,,,
 0025a0c4,EnFall_StoppedOpenMouthMoon_PerformCutsceneActions,,,
@@ -3399,6 +3400,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 002dda8c,EnFu_OverrideLimbDraw,,,
 002ddbf8,EnFu_PostLimbDraw,,,
 002ddce0,func_80963350,
+002de6bc,EnGg_Init,,,
 002de910,FUN_002de910,,,
 002dec40,FUN_002dec40,,,
 002deff4,EnGm_Init,,,
@@ -3434,6 +3436,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 002e6f40,FUN_002e6f40,,EnRd_Crouch,"byte match with this counterpart; ambiguous: 2 zeldaret functions and 2 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 002e7230,FUN_002e7230,,,
 002e7688,FUN_002e7688,,,
+002e7ba0,EnSb_Init,,,
 002e7d5c,FUN_002e7d5c,,EnSb_Destroy,"destroy slot of the actor's profile at 0x682AC0, number 0x4A (docs/actors.md); ambiguous: the game has 19 functions with its code shape, and no placed caller, table or literal pool names it"
 002e7f14,EnSi_Init,,,
 002e7fa8,FUN_002e7fa8,,,
@@ -3619,6 +3622,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 002fdfbc,Boss01_SetupJump,,,
 002fe044,FUN_002fe044,,,
 002fe07c,EnKaizoku_Jump,,,
+002fe2c8,func_80992784,,,
 002fe358,EnKnight_JumpAttack,,,
 002ff570,FUN_002ff570,,,
 002ff57c,abort,,,
@@ -3884,6 +3888,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00322a4c,EnJg_SetupTalk,,,
 00322ba8,EnJso_Init,,,
 00322f8c,EnJso_Destroy,,,
+00323064,EnKaizoku_Draw,,,
 00323794,FUN_00323794,,,
 00323c54,FUN_00323c54,,,
 00324230,FUN_00324230,,,
@@ -4181,6 +4186,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00348c10,FUN_00348c10,,,
 0034c654,FUN_0034c654,,,
 0034cdc0,FUN_0034cdc0,,,
+0034ee7c,FUN_0034ee7c,,Collider_ResetSphereAC,"byte match, and by its slot in the AC reset table (0x668708); the cylinder's and the quad's compile to the same code"
 0034eebc,FUN_0034eebc,,Collider_ResetCylinderAT,"byte match with this counterpart; ambiguous: a cylinder's and a sphere's AT resets compile to the same code, and 2 game functions have it; no placed caller, table or literal pool names it"
 0034eef0,FUN_0034eef0,,Collider_ResetCylinderOC,"byte match with this counterpart; ambiguous: a cylinder's and a sphere's OC resets compile to the same code, and 3 game functions have it; no placed caller, table or literal pool names it"
 0034ef28,Collider_DestroyTris,,,
@@ -4209,6 +4215,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00353f44,FUN_00353f44,,,
 00354f60,EnDs2n_Init,,,
 00354ff0,FUN_00354ff0,,,
+00355074,EnDt_Update,,,
 0035594c,EnEgol_Destroy,,,
 00355ba4,FUN_00355ba4,,,
 00355ba8,FUN_00355ba8,,,
@@ -4497,6 +4504,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00388a3c,FUN_00388a3c,,,
 00388c04,Actor_ChangeAnimationByInfo,,,
 00388cd4,EnSnowman_PostLimbDraw,,,
+00388f24,func_80AF8478,,,
 00388fcc,func_80BAD130,,,
 00389094,func_80BADA9C,,,
 00389378,func_80BC08E0,,,
@@ -4563,6 +4571,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0039814c,FUN_0039814c,,,
 0039822c,FUN_0039822c,,,
 00398494,FUN_00398494,,,
+003984f8,EnFish2_Init,,,
 003987e4,FUN_003987e4,,,
 00398828,FUN_00398828,,EnFsn_PlayerCannotBuy,"byte match with this counterpart; ambiguous: 2 zeldaret functions and 3 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 0039907c,func_80AD0288,,,
@@ -4746,6 +4755,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 003b9c3c,func_800CB950,,,
 003b9d84,func_003B9C2C,,,
 003b9e44,FUN_003b9e44,,,
+003ba35c,FUN_003ba35c,,,
 003ba50c,func_8098F220,,,
 003ba5fc,FUN_003ba5fc,,,
 003ba604,FUN_003ba604,,,
@@ -5064,6 +5074,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 003e2cbc,FUN_003e2cbc,,,
 003e2d88,FUN_003e2d88,,,
 003e2dc8,FUN_003e2dc8,,,
+003e3148,FUN_003e3148,,,
 003e3648,FUN_003e3648,,,
 003e36f4,FUN_003e36f4,,,
 003e36fc,FUN_003e36fc,,,
@@ -5112,6 +5123,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 003ea538,ObjTokeidai_Counterweight_Collapse,,,
 003ea574,ObjTokeidai_TowerClock_OpenedIdle,,,
 003ea5dc,ObjLightSwitch_SetupFade,,,
+003ea9dc,func_80B32820,,,
 003eaaec,FUN_003eaaec,,,
 003eab38,FUN_003eab38,,,
 003eac10,func_80B9854C,,,
@@ -5121,6 +5133,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 003eb2e0,EnTimeTag_Diary_TeachEvanSongSnippets,,,
 003eb340,EnMnk_Monkey_WaitToFollowPath,,,
 003eb3e4,func_80BD5828,,,
+003eb3fc,EnDoor_OpenScheduleActor,,,
 003eb494,func_80B943C0,,,
 003eb540,FUN_003eb540,,,
 003eb5ec,FUN_003eb5ec,,,
@@ -5213,6 +5226,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 003f5fe0,EnBal_ThankYou,,,
 003f62ac,EnBigpo_DrawMainBigpo,,,
 003f6c18,EnBomChu_Destroy,,,
+003f6c5c,EnBombers_Init,,,
 003f71d4,EnBomjima_Init,,,
 003f7cc0,FUN_003f7cc0,,,
 003f9010,EnDodongo_Destroy,,,
@@ -6144,6 +6158,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0047ce68,FUN_0047ce68,,,
 0047ce6c,FUN_0047ce6c,,,
 0047d7a0,EnGamelupy_Update,,,
+0047d7d8,func_80B35B44,,,
 0047db1c,FUN_0047db1c,,,
 0047db60,FUN_0047db60,,,
 0047e9ec,func_80C2077C,,,
@@ -6391,7 +6406,8 @@ vaddr,name,mangled,candidate,candidate_evidence
 0049cbac,FUN_0049cbac,,,
 0049cbb0,func_80962D60,,,
 0049d264,FUN_0049d264,,,
-0049d98c,FUN_0049d98c,,,
+0049d614,EnGrasshopper_Init,,,
+0049d98c,EnGrasshopper_Destroy,,,
 0049db5c,FUN_0049db5c,,EnHiddenNuts_Destroy,"byte match with this counterpart; destroy slot of the actor's profile at 0x678C14, number 0x1EE (docs/actors.md); ambiguous: the game has 27 functions with its code shape"
 0049dd5c,func_80C1FF30,,,
 0049ddd0,FUN_0049ddd0,,func_80C200B8,"byte match with this counterpart; ambiguous: 0 zeldaret functions and 2 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
@@ -6650,6 +6666,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 004c0c4c,Schedule_CheckTimeRangeS,,,
 004c0d6c,FUN_004c0d6c,,BgCheck_EntityRaycastFloor1,"byte match with this counterpart; ambiguous: 2 zeldaret functions and 1 game functions share its code shape, and its only evidence was a call to BgCheck_RaycastFloorImpl, named but not placed, so not itself a checked claim"
 004c1028,FUN_004c1028,,,
+004c103c,func_80B78A54,,,
 004c1364,FUN_004c1364,,,
 004c1428,EnToto_HandleTalk_SoundCheck_WaitAdvanceText,,,
 004c14b4,EnBigpamet_OverrideLimbDraw1,,,
@@ -7622,6 +7639,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00541ea4,func_80B81BA0,,,
 00542350,func_80A325E4,,,
 00542414,EnPr2_HandleYaw,
+00542818,func_80B980FC,,,
 00543394,func_80A2CF7C,,,
 00543908,EnTsn_Object_Idle,,,
 00543b08,func_8091E070,
@@ -7693,6 +7711,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0054cd04,FUN_0054cd04,,,
 0054d030,EnDeath_BatSwarm,,,
 0054d08c,EnPametfrog_CallSnapper,,,
+0054d2dc,FUN_0054d2dc,,Boss03_Charge,"mm's C with MM3D's differences, and the action the charge's setup stores (0x338158)"
 0054d764,EnKaizoku_DefeatKnockdown,,,
 0054da5c,func_808B0894,,,
 0054dc40,func_808CCCF0,,,
@@ -7845,6 +7864,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0056810c,func_80943BDC,
 005681b4,FUN_005681b4,,func_80B2913C,"byte match with this counterpart; ambiguous: 2 zeldaret functions and 1 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 005681fc,FUN_005681fc,,EnAObj_Talk,"mm's body, going back to FUN_0056d150 (candidate EnAObj_Idle)"
+0056821c,func_80BE89D8,,,
 00568360,func_80BE6BC0,,,
 00568880,func_80C00284,,,
 00568cfc,func_80C02A14,

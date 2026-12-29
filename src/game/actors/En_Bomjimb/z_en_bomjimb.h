@@ -20,8 +20,6 @@ typedef void (*EnBomjimbActionFunc)(struct EnBomjimb*, PlayState*);
 
 #define NA_SE_EV_HUMAN_BOUND 0x10002EC // MM3D's id
 
-#define WEEKEVENTREG_75_40 PACK_WEEKEVENTREG_FLAG(75, 0x40)
-
 typedef struct EnBomjimb {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;

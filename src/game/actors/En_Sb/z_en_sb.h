@@ -11,24 +11,29 @@ extern "C" {
 
 struct EnSb;
 
+#define OBJECT_SB_LIMB_MAX 5
+
 typedef void (*EnSbActionFunc)(struct EnSb*, PlayState*);
 
 // MM3D's offsets.
 typedef struct EnSb {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x4];
+    /* 0x1F8 */ struct ZARInfo* zarInfo;
     /* 0x1FC */ SkelAnime skelAnime;
-    /* 0x288 */ char unk_288[0x20C];
+    /* 0x288 */ SkelJoint jointTable[OBJECT_SB_LIMB_MAX];
+    /* 0x38C */ SkelJoint morphTable[OBJECT_SB_LIMB_MAX];
+    /* 0x490 */ char unk_490[0x4];
     /* 0x494 */ EnSbActionFunc actionFunc;
     /* 0x498 */ ColliderCylinder collider;
     /* 0x4F0 */ s16 fireCount; // mm's
     /* 0x4F2 */ s16 state;     // SHELLBLADE_*
-    /* 0x4F4 */ char unk_4F4[0x2];
+    /* 0x4F4 */ s16 isDead;    // mm's
     /* 0x4F6 */ s16 attackTimer;
     /* 0x4F8 */ s16 vulnerableTimer;
     /* 0x4FA */ s16 yawAngle;
     /* 0x4FC */ s16 bounceCounter;
-    /* 0x4FE */ char unk_4FE[0x6];
+    /* 0x4FE */ u8 unk_4FE; // mm's unk_252
+    /* 0x4FF */ char unk_4FF[0x5];
     /* 0x504 */ s16 unk_504;
 } EnSb;
 

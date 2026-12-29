@@ -15,7 +15,9 @@ typedef void (*EnZoraeggActionFunc)(struct EnZoraegg*, PlayState*);
 
 typedef struct EnZoraegg {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x504];
+    /* 0x1F8 */ char unk_1F8[0x4];
+    /* 0x1FC */ SkelAnime skelAnime;
+    /* 0x288 */ char unk_288[0x474];
     /* 0x6FC */ s16 unk_6FC; // mm's unk_1E8
     /* 0x6FE */ char unk_6FE[0x6];
     /* 0x704 */ u16 cueType;
@@ -32,6 +34,8 @@ void func_80B32BB8(EnZoraegg* self, PlayState* play); // 0x38240C
 void FUN_0057ac2c(EnZoraegg* self, PlayState* play);  // 0x57AC2C: mm's func_80B32928, not written yet
 void FUN_002cf5b0(EnZoraegg* self, PlayState* play);  // 0x2CF5B0: mm's func_80B32B10
 void FUN_0038250c(EnZoraegg* self, PlayState* play);  // 0x38250C: mm's func_80B32B3C
+void FUN_00341d24(EnZoraegg* self, PlayState* play);  // 0x341D24: mm's func_80B326F4
+void func_80B32820(EnZoraegg* self, PlayState* play); // 0x3EA9DC
 void FUN_00464170(Actor* thisx, PlayState* play);     // 0x464170: mm's EnZoraegg_Draw, not written yet
 
 #ifdef __cplusplus

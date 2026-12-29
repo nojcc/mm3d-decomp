@@ -8,9 +8,9 @@
  * The reset functions are named by the collider they walk: a JntSph element is 0x50 bytes, a Tris element 0x5C.
  * A cylinder's and a sphere's resets compile to the same code (both a base and one element at +0x18), so those
  * copies are FUN_<address>, with mm's Collider_ResetCylinderAT and Collider_ResetCylinderOC as candidates.
- * The reset helpers' statements follow the game's stores, which armcc keeps in source order: MM3D's AT and OC
+ * The reset helpers' statements follow the stores of the game's own AC resets (0x20F690): MM3D's
  * helpers clear the flags before the pointers, where mm clears the pointers first, and Collider_ResetACElement
- * clears its pointers before hitPos and the flags, where mm clears them last. CollisionCheck_SetATvsAC sets the
+ * clears hitPos last (0x20F6BC), where mm clears it first. CollisionCheck_SetATvsAC sets the
  * AT element's flag, atHitElem and atHit in that order (mm's: atHit, the flag, atHitElem) and the AC element's
  * flag before acHit and acHitElem (mm's: last); CollisionCheck_GetDamageAndEffectOnElementAC declares its flags
  * and index in the damage table branch, and sDamageMultipliers is placed at its address (symbols/data.csv).
@@ -548,8 +548,8 @@ static void Collider_ResetATBase(PlayState* play, Collider* col) {
 }
 
 static void Collider_ResetACBase(PlayState* play, Collider* col) {
-    col->ac = NULL;
     col->acFlags &= ~(AC_HIT | AC_BOUNCED);
+    col->ac = NULL;
 }
 
 static void Collider_ResetOCBase(PlayState* play, Collider* col) {
@@ -570,11 +570,11 @@ static void Collider_ResetATElement(PlayState* play, ColliderElement* elem) {
 }
 
 static void Collider_ResetACElement(PlayState* play, ColliderElement* elem) {
+    elem->acElemFlags &= ~ACELEM_HIT;
+    elem->acElemFlags &= ~ACELEM_DRAW_HITMARK;
     elem->acHit = NULL;
     elem->acHitElem = NULL;
     elem->acDmgInfo.hitPos.x = elem->acDmgInfo.hitPos.y = elem->acDmgInfo.hitPos.z = 0;
-    elem->acElemFlags &= ~ACELEM_HIT;
-    elem->acElemFlags &= ~ACELEM_DRAW_HITMARK;
 }
 
 static void Collider_ResetOCElement(PlayState* play, ColliderElement* elem) {

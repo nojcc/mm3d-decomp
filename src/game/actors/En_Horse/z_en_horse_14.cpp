@@ -5,12 +5,13 @@
  * EnHorse_StartMountedIdleResetAnim and EnHorse_StartGalloping inlined. `this` is `self`. MM3D's: params 11 first waits
  * while the first byte of sEnHorseCsParams counts down (0x4F4B30 to 0x4F4B4C), the cutscene's state comes from
  * FUN_0023d63c (0x4F4B5C), params is cleared unless it is 11 (0x4F4B1C), the gallop after a trot is animation 8 with no
- * morph (0x4F4B90 to 0x4F4BB8) and plays at 1.5 (0x4F4BEC), and the mounted idle also clears curFrame, through
- * SkelAnime_SetCurFrame (0x4F4AF4), and a bit of unk_1EC.
+ * morph (0x4F4B90 to 0x4F4BB8) and plays at 1.5 (0x4F4BEC), and the mounted idle also clears the actor's
+ * curFrame (0x4F4AF8) and a bit of unk_1EC.
  * EnHorse_MountedIdleWhinnying (entry 8 of the action table, 0x67938C), with EnHorse_StartWalkingFromIdle inlined: the
  * stick is read by FUN_003ede98, and FUN_00515f40 and FUN_00515590 are called to reverse and to turn (0x50C4B4,
  * 0x50C4E4). MM3D's EnHorse_StartWalkingFromIdle starts the walk's animation only if one of the two flags is set
- * (0x50C508), and otherwise sets the timers and the action alone (0x50C51C to 0x50C53C). EnHorse_MountedRearing is
+ * (0x50C508), and otherwise sets the timers and the action alone (0x50C51C to 0x50C53C); its wait
+ * timer is 12 (0x50C520; mm's 8). The end of the animation clears curFrame too (0x50C564). EnHorse_MountedRearing is
  * NON_MATCHING: see the comment on it. */
 #include "game/actors/En_Horse/z_en_horse.h"
 

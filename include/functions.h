@@ -484,7 +484,9 @@ s32 Collider_DestroyQuad(struct PlayState* play, ColliderQuad* quad); // inlined
 s32 Collider_DestroySphere(struct PlayState* play, ColliderSphere* sphere); // likewise
 s32 Collider_DestroyTris(struct PlayState* play, ColliderTris* tris);       // 0x34EF28
 s32 Collider_SetCylinder(struct PlayState* play, ColliderCylinder* cyl, struct Actor* actor,
-                         ColliderCylinderInit* src);                              // 0x2D8FF4
+                         ColliderCylinderInit* src); // 0x2D8FF4
+s32 Collider_SetCylinderType1(struct PlayState* play, ColliderCylinder* cyl, struct Actor* actor,
+                              ColliderCylinderInitType1* init);
 void Collider_UpdateCylinder(struct Actor* actor, ColliderCylinder* cyl);         // 0x2183FC
 void Collider_SetCylinderPosition(ColliderCylinder* cyl, Vec3s* pos);             // 0x4F033C
 s32 CutsceneFlags_Get(struct PlayState* play, s16 flag);                          // 0x2F374C

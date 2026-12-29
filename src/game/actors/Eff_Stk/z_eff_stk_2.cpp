@@ -1,8 +1,8 @@
 /* armcc 5.04 b82 matched TU. */
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_Eff_Stk/z_eff_stk.c.
- * func_80BF0DE0. `this` is `self`. MM3D's: the actor is also hidden while the cue's channel is off (0x589C44), and
- * unk146 stops at 0x4000. */
+ * func_80BF0DE0. `this` is `self`. MM3D's: the actor is also hidden while the cue's channel is off (0x589C44), with
+ * unk146 and unk148 cleared (0x589C80 to 0x589C88), and unk146 stops at 0x4000 (0x589CAC to 0x589CB4). */
 #include "game/actors/Eff_Stk/z_eff_stk.h"
 
 extern "C" {

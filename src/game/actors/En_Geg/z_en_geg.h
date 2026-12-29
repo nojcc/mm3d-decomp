@@ -55,6 +55,7 @@ void FUN_00269540(EnGeg* self, PlayState* play);     // 0x269540, mm's func_80BB
 void FUN_002695e4(EnGeg* self, PlayState* play);     // 0x2695E4, mm's func_80BB2944
 void FUN_005473d8(EnGeg* self, PlayState* play);     // 0x5473D8, mm's func_80BB2520
 void FUN_005476dc(EnGeg* self, PlayState* play);     // 0x5476DC, where mm sets func_80BB347C
+void FUN_00299a50(EnGeg* self, PlayState* play);     // 0x299A50, where mm sets func_80BB31B8
 u16 FUN_003da920(EnGeg* self);                       // 0x3DA920, where mm calls func_80BB16D0
 
 #ifdef __cplusplus

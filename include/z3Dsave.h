@@ -122,8 +122,8 @@ typedef struct SaveData {
     /* 0x1378 */ int8_t lotteryCodes[3][3];       // mm's saveInfo.lotteryCodes
     /* 0x1381 */ uint8_t spiderHouseMaskOrder[6]; // mm's saveInfo.spiderHouseMaskOrder: the fence's mask code
     /* 0x1387 */ int8_t bomberCode[5];            // mm's saveInfo.bomberCode
-    /* 0x138C */ char unk_138C[0x4];
-    /* 0x1390 */ int16_t horseSceneId; // mm's saveInfo.horseData.sceneId
+    /* 0x138C */ u8 unk_138C[0x4];                // bits for the Bombers (EnBombers_Init)
+    /* 0x1390 */ int16_t horseSceneId;            // mm's saveInfo.horseData.sceneId
     /* 0x1392 */ char unk_1392[0x14E];
     /* 0x14E0 */ int8_t unk_14E0; // FUN_00370af0 takes from it, to no less than 0
     /* 0x14E1 */ char unk_14E1[0x2];
@@ -466,6 +466,23 @@ typedef enum WeekEventRegHorseRaceState {
 #define WEEKEVENTREG_40_02 PACK_WEEKEVENTREG_FLAG(40, 0x02)
 #define WEEKEVENTREG_40_04 PACK_WEEKEVENTREG_FLAG(40, 0x04)
 #define WEEKEVENTREG_62_02 PACK_WEEKEVENTREG_FLAG(62, 0x02)
+#define WEEKEVENTREG_75_40 PACK_WEEKEVENTREG_FLAG(75, 0x40)
+#define WEEKEVENTREG_76_01 PACK_WEEKEVENTREG_FLAG(76, 0x01)
+#define WEEKEVENTREG_76_02 PACK_WEEKEVENTREG_FLAG(76, 0x02)
+#define WEEKEVENTREG_76_04 PACK_WEEKEVENTREG_FLAG(76, 0x04)
+#define WEEKEVENTREG_76_08 PACK_WEEKEVENTREG_FLAG(76, 0x08)
+#define WEEKEVENTREG_76_10 PACK_WEEKEVENTREG_FLAG(76, 0x10)
+#define WEEKEVENTREG_20_04 PACK_WEEKEVENTREG_FLAG(20, 0x04)
+#define WEEKEVENTREG_20_08 PACK_WEEKEVENTREG_FLAG(20, 0x08)
+#define WEEKEVENTREG_20_10 PACK_WEEKEVENTREG_FLAG(20, 0x10)
+#define WEEKEVENTREG_91_10 PACK_WEEKEVENTREG_FLAG(91, 0x10)
+#define WEEKEVENTREG_WON_DEKU_PLAYGROUND_DAY_3 PACK_WEEKEVENTREG_FLAG(14, 0x40)
+#define WEEKEVENTREG_81_10 PACK_WEEKEVENTREG_FLAG(81, 0x10)
+#define WEEKEVENTREG_81_20 PACK_WEEKEVENTREG_FLAG(81, 0x20)
+#define WEEKEVENTREG_81_40 PACK_WEEKEVENTREG_FLAG(81, 0x40)
+#define WEEKEVENTREG_81_80 PACK_WEEKEVENTREG_FLAG(81, 0x80)
+#define WEEKEVENTREG_82_01 PACK_WEEKEVENTREG_FLAG(82, 0x01)
+#define WEEKEVENTREG_82_02 PACK_WEEKEVENTREG_FLAG(82, 0x02)
 #define WEEKEVENTREG_62_10 PACK_WEEKEVENTREG_FLAG(62, 0x10)
 #define WEEKEVENTREG_KICKOUT_WAIT PACK_WEEKEVENTREG_FLAG(63, 0x01)
 #define WEEKEVENTREG_86_01 PACK_WEEKEVENTREG_FLAG(86, 0x01)

@@ -3,7 +3,8 @@
  * src/code/z_collision_check.c.
  * FUN_0020f690, mm's Collider_ResetCylinderAC, and FUN_0020f704, its Collider_ResetQuadAC by its slot in the AC reset
  * table (0x668704): these and a sphere's AC reset compile to the same code. The helpers clear the flags before the
- * pointers, which is this function's store order. */
+ * pointers (0x20F69C, 0x20F6A4; 0x20F6B0, 0x20F6B4) and hitPos last (0x20F6BC), as in z_collision_check.cpp.
+ * FUN_0034ee7c is its Collider_ResetSphereAC by its slot in the same table (0x668708). */
 #include "global.h"
 
 extern "C" {
@@ -34,6 +35,14 @@ s32 FUN_0020f704(PlayState* play, Collider* col) {
 
     Collider_ResetACBase(play, &quad->base);
     Collider_ResetACElement(play, &quad->elem);
+    return 1;
+}
+
+s32 FUN_0034ee7c(PlayState* play, Collider* col) {
+    ColliderSphere* sph = (ColliderSphere*)col;
+
+    Collider_ResetACBase(play, &sph->base);
+    Collider_ResetACElement(play, &sph->elem);
     return 1;
 }
 }

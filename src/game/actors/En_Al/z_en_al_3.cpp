@@ -1,7 +1,8 @@
 /* armcc 5.04 b82 matched TU. */
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Al/z_en_al.c.
- * func_80BDE7FC, with func_80BDE408 and func_80BDE484 inlined. `this` is `self`. */
+ * func_80BDE7FC, with func_80BDE408 and func_80BDE484 inlined. `this` is `self`. MM3D's: CutsceneManager_IsNext takes 0
+ * (0x2B3B7C) and CutsceneManager_Queue takes 1 (0x2B3BEC). */
 #include "game/actors/En_Al/z_en_al.h"
 
 extern "C" {
