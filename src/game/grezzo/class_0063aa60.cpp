@@ -46,19 +46,19 @@ void Unk63AA60::vfunc_04(s32 arg) {
 #endif
 
 void Unk63AA60::FUN_0012c88c() {
-    unk_04 = 0;
-    unk_08 = 0;
+    heap = NULL;
+    unk_08 = NULL;
     unk_0C = 0;
     unk_10 = 0;
     unk_14 = 0;
-    unk_18 = 0;
-    unk_20 = 0;
+    unk_18 = NULL;
+    unk_20 = NULL;
     layout = NULL;
     unk_28 = 0;
     base = NULL;
     capacity = 0;
     used = 0;
-    unk_3C = 0;
+    buf = NULL;
     totalSize = 0;
     unk_44 = 0;
     unk_46 = 0;

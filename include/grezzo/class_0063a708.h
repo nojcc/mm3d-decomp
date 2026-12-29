@@ -23,8 +23,8 @@ struct Unk63CD68 {
     void FUN_00602ac0(f32 step); // Unk63A708 calls it when it updates
     void FUN_00602ea8();         // Unk63A708 calls it when it closes, and its destructor does too
 
-    /* 0x04 */ s32 unk_04;
-    /* 0x08 */ UiLayout* unk_08; // FUN_00602ea8 gives it back to the layout manager
+    /* 0x04 */ PlayState* play;
+    /* 0x08 */ struct UiDialogLayout* unk_08; // FUN_00602ea8 gives it back to the layout manager
     /* 0x0C */ u8 unk_0C;
     /* 0x0D */ char unk_0D[0x3];
     /* 0x10 */ f32 unk_10;

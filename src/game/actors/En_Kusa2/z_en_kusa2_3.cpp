@@ -3,7 +3,8 @@
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Kusa2/z_en_kusa2.c.
  * func_80A5EA48, with func_80A5E80C inlined. `this` is `self`. MM3D's: the model at the actor's modelMtx is drawn, if
  * there is one, where mm draws display lists,
- * and the fading one's alpha is set in constant colour 4 of the actor's ModelMaterial (unk_17C). */
+ * and the fading one's alpha is set in constant colour 4 of the actor's ModelMaterial (unk_17C). At 0xFF, FUN_001b6538
+ * and FUN_001b6518 set the material up before the draw (0x4F55DC, 0x4F55E8). */
 #include "game/actors/En_Kusa2/z_en_kusa2.h"
 
 extern "C" {

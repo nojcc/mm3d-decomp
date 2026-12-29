@@ -75,7 +75,6 @@ typedef struct EnRd {
 #define EN_RD_DMGEFF_ZORA_MAGIC 12
 
 #define NA_SE_EN_LIGHT_ARROW_HIT 0x100049E
-#define NA_SE_EN_REDEAD_AIM 0x100054D
 
 void FUN_002e6f40(EnRd* self, PlayState* play);                                      // 0x2E6F40, mm's EnRd_Crouch
 void EnRd_AttemptPlayerFreeze(EnRd* self, PlayState* play);                          // 0x328AC4

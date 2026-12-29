@@ -1,7 +1,8 @@
 /* armcc 5.04 b82 matched TU. */
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_Bg_Dblue_Waterfall/z_bg_dblue_waterfall.c.
- * func_80B8484C, with func_80B83D04 and func_80B83D58 inlined. mm's `this` is `self`; the unused `pad` is mm's. MM3D's:
+ * func_80B8484C, with func_80B83D04 and func_80B83D58 inlined. mm's `this` is `self`; the unused `pad` is mm's
+ * (line 356). MM3D's:
  * sp1C is multiplied by 3 / 2 and rounded, for 30 frames a second (0x311A70 to 0x311A7C). */
 #include "game/actors/Bg_Dblue_Waterfall/z_bg_dblue_waterfall.h"
 

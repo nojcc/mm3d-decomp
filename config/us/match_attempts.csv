@@ -15109,7 +15109,7 @@ run,address,name,outcome,words_off,reason
 73,002983e8,EnJg_Freeze,match,0,mm's EnJg_Freeze with a longer freeze and the frame tested at a rate of 2/3; curFrame stored before freezeTimer where he spawns (0x2984D4)
 73,0046aa58,EnJs_GetRemainingMasks,match,0,mm's EnJs_GetRemainingMasks through func_001F3D5C
 73,001b89d4,MessageSet_Parse,match,0,"empties the message set in place, finds the message with an id and parses its text"
-73,0032d7dc,FUN_0032d7dc,match,0,stops the main and the sub music and plays the sound 0x1000A47 into a handle
+73,0032d7dc,FUN_0032d7dc,match,0,fades out the main and the sub music and plays the sound 0x1000A47 into a handle
 73,0039dcc8,EnLiftNuts_RunGame,near_miss,47,mm's EnLiftNuts_RunGame with EnLiftNuts_SetupEndGame inlined; registers; 1 distinct form
 73,003818ac,DmStk_ClockTower_IdleWithOcarina,near_miss,19,mm's DmStk_ClockTower_IdleWithOcarina with its helper inlined; registers; 1 distinct form
 73,00332c7c,EnInvadepohDemo_Romani_WaitForObject,near_miss,11,mm's EnInvadepohDemo_Romani_WaitForObject with her face animations; registers; 1 distinct form
@@ -15157,3 +15157,28 @@ run,address,name,outcome,words_off,reason
 74,00502a3c,FUN_00502a3c,near_miss,85,sets bits of the flags by a switch and the count of unopened chests; the game does not load the flags again after each store
 74,0061bd64,FUN_0061bd64,near_miss,86,"the graphics library's texture delete; registers, and the order of the search; 2 distinct forms"
 74,00375060,FUN_00375060,match,0,"mm's EnCrow_OverrideLimbDraw with the turn applied to the limb's matrix by Mtx_RotateYS, with no local for the angle"
+75,002acf2c,func_80B948A8,match,0,"mm's func_80B948A8; a healing song played in a form other than Link's sets unk_CE8, and the four animation states are stored as two chained assignments (0x2AD014)"
+75,00602890,FUN_00602890,match,0,"opens the popup window's object: makes its layout and its listed object, whose address is stored before its constructor runs (0x602920)"
+75,00305cb4,func_80992B8C,near_miss,41,mm's func_80992B8C with func_80990E4C inlined; the game is one word shorter at the wall's angle (0x305D08); registers
+75,00387248,EnCow_UpdateAnimation,near_miss,9,mm's EnCow_UpdateAnimation with the waits scaled for 30 frames a second; registers; 2 distinct forms
+75,0048126c,EnRailSkb_Draw,near_miss,23,mm's EnRailSkb_Draw with three meshes shown or hidden and the material's colour set; the order of the colour's arithmetic; 1 distinct form
+75,00481db4,FUN_00481db4,near_miss,51,mm's func_80B718C4 with the search for the gravestone and the path inlined; registers and the order of the path's loads
+75,003d5b2c,EnTalkGibud_AttemptPlayerFreeze,near_miss,25,mm's EnTalkGibud_AttemptPlayerFreeze without the rumble; the game loads a 0 for unk_89 alone and adds two of the angles first (0x3D5BE8)
+75,002d44d0,EnRz_CanTalk,near_miss,45,"mm's EnRz_CanTalk with a test of where she faces for the Circus Leader's Mask; registers, and the order of two loads"
+75,003467c4,func_80BDCDA8,near_miss,47,mm's func_80BDCDA8 with the constant vector made at the first use; float registers and the order of the constants
+75,0015c95c,CommonData_Init,near_miss,41,mm's SaveContext_Init with MM3D's new fields; registers
+75,001c0cc8,ScheduleData_StepFailed,near_miss,75,"marks a step of the notebook's schedule failed, with its events and people; the game unrolls the loop over the events"
+75,0017f85c,FUN_0017f85c,near_miss,25,"frees the models, draw lists and samplers of the sky's two groups; registers, and the two calls that are NOPs in the game"
+75,005fdab8,FUN_005fdab8,near_miss,41,"makes a text element from a description; the game copies the element's address to a second register twice (0x5FDAE4, 0x5FDB10)"
+75,0014df18,func_0014E060,near_miss,39,"fills in the effects' index strips and texture coordinates; the order of the index arithmetic, and registers"
+75,00161b7c,FUN_00161b7c,near_miss,10,"frees a loaded layout project's parts; the game loads the listener after six stores (0x161CF4), and the C before them; 1 distinct form"
+75,0013bb0c,FUN_0013bb0c,near_miss,52,"walks a layout's data twice to count and to build; every code word matches with a setter that is called once, which was added only to match and is not in the C; 1 distinct form without it"
+75,0012cb44,FUN_0012cb44,near_miss,70,makes an object for each of a package's mfl files; registers
+75,00160c1c,FUN_00160c1c,near_miss,21,makes 80 models and 64 draw lists; the order of the stores and of the arrays' addresses
+75,0014f0b4,FUN_0014f0b4,near_miss,30,"makes a draw list, its model and five texture samplers; the game copies the sampler's description through float registers; 1 distinct form"
+75,0015a3f0,FUN_0015a3f0,near_miss,23,"makes the draw lists, samplers and models of the sky's eight glows; the game's frame is 32 bytes larger (0x15A3F8)"
+75,0011f1b8,FUN_0011f1b8,near_miss,41,"decodes a picture; the game stores the rounded sizes directly, and the C through their addresses"
+75,001112f8,FUN_001112f8,near_miss,50,"serves a queue of pictures; registers, and the layout of the encoder's object is not settled; 2 distinct forms"
+75,0014fcd4,ScheduleData_Link,skipped,,table row: 0x14FCD4 holds three functions (0x14FE28 and 0x14FE2C are the others); the best form was 77 off
+75,001073a0,FUN_001073a0,skipped,,table row: not a function of its own but the end of 0x10738C
+75,001272a8,FUN_001272a8,match,0,"the encoder object's last error, or -1; now a method of Unk122C00"

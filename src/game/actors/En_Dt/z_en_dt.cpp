@@ -8,7 +8,8 @@
  * MessageMgr_Get, and CutsceneManager_Queue takes MM3D's extra argument.
  * FUN_00442cb0 is mm's EnDt_TriggerFinalNightTalkEvent, which FUN_00442db4 sets as mm does; it queues the mayor's
  * notebook entry before FUN_004d1c88, mm's EnDt_SetupFinalNightState (0x442D60 to 0x442D7C).
- * EnDt_SetupRegularState does not queue mm's notebook event for the mayor (0x30B424 to 0x30B438). */
+ * EnDt_SetupRegularState does not queue mm's notebook event for the mayor (0x30B424 to 0x30B438); FUN_0056b25c there is
+ * mm's EnDt_OfferRegularTalk. EnDt_UpdateCutsceneFocusTarget is static (mm's is not); MM3D inlines it. */
 #include "game/actors/En_Dt/z_en_dt.h"
 #include "game/actors/En_Muto/z_en_muto.h"
 #include "game/actors/En_Baisen/z_en_baisen.h"

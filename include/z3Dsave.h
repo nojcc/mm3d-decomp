@@ -279,7 +279,7 @@ typedef struct CommonData {
     /* 0x03698 */ uint16_t minigameScore;  // mm's gSaveContext.minigameScore
     /* 0x0369A */ char unk_0369A[0x4];
     /* 0x0369E */ uint16_t nextCutsceneIndex; // the N64 game's gSaveContext.nextCutsceneIndex (DmTag)
-    /* 0x036A0 */ char unk_036A0[0x2];
+    /* 0x036A0 */ uint16_t unk_036A0;
     /* 0x036A2 */ uint16_t unk_036A2;           // EnTest4 writes it with save.time
     /* 0x036A4 */ uint8_t masksGivenOnMoon[27]; // mm's gSaveContext.masksGivenOnMoon, 3 bytes a child
     /* 0x036BF */ char unk_036BF[0x1];
@@ -301,15 +301,25 @@ typedef struct CommonData {
     /* 0x1374A */ uint16_t nextHudVisibility;                     // set for a frame when the HUD is asked to change
     /* 0x1374C */ uint16_t hudVisibility;                         // HUD_VISIBILITY_*
     /* 0x1374E */ uint16_t hudVisibilityTimer;
-    /* 0x13750 */ char unk_13750[0x2];
+    /* 0x13750 */ uint16_t unk_13750;
     /* 0x13752 */ uint16_t mapIndex;                // mm's gSaveContext.mapIndex
     /* 0x13754 */ uint16_t dungeonSceneSharedIndex; // mm's gSaveContext.dungeonSceneSharedIndex: strayFairies' index
-    /* 0x13756 */ char unk_13756[0x7];
+    /* 0x13756 */ char unk_13756[0x2];
+    /* 0x13758 */ uint32_t unk_13758;
+    /* 0x1375C */ char unk_1375C[0x1];
     /* 0x1375D */ uint8_t cutsceneTrigger; // the N64 game's gSaveContext.cutsceneTrigger (Cutscene_IsPlaying)
-    /* 0x1375E */ char unk_1375E[0x5];
+    /* 0x1375E */ char unk_1375E[0x2];
+    /* 0x13760 */ uint16_t unk_13760;
+    /* 0x13762 */ uint8_t unk_13762;
     /* 0x13763 */ uint8_t nextTransitionType;           // the N64 game's gSaveContext.nextTransitionType (DmTag)
     /* 0x13764 */ CycleSceneFlags cycleSceneFlags[120]; // by scene; mm's gSaveContext.cycleSceneFlags
-} CommonData;
+    /* 0x140C4 */ char unk_140C4[0x8];
+    /* 0x140CC */ int32_t unk_140CC;
+    /* 0x140D0 */ int32_t unk_140D0;
+    /* 0x140D4 */ int16_t unk_140D4;
+    /* 0x140D6 */ uint8_t unk_140D6;
+    /* 0x140D7 */ char unk_140D7[0x21];
+} CommonData; // size = 0x140F8
 
 // Writes a built file to save<n>.bin as a job; SaveFile_UpdateWrite frees the job once done.
 typedef struct SaveWriter {

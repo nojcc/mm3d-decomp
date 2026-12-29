@@ -21,7 +21,9 @@ struct Unk63AAD8 {
 struct Unk63AA4C {
     Unk63AA4C();             // 0x150D60
     virtual void vfunc_00(); // [0] 0x5C3E14
-    virtual void vfunc_04(); // [1] 0x150DEC
+    virtual ~Unk63AA4C();    // [1] 0x150DEC; [2] (deleting) is 0
+    // 0x150AC0: walks the data, handing what it finds to the listener; false when it could not
+    s32 FUN_00150ac0(const void* data, u32 size, void* listener);
 
     /* 0x04 */ u32 unk_04;
     /* 0x08 */ u32 unk_08;

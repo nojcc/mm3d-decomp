@@ -25,7 +25,7 @@ void UiDialogLayout::vfunc_20() {
     unk_174 = 0;
     unk_175 = 0;
     unk_176 = 0;
-    unk_200 = 0;
+    unk_200 = NULL;
     unk_204 = 0;
     unk_208 = 0;
     unk_20C = 0;
@@ -62,7 +62,7 @@ void UiDialogLayout::vfunc_1C(void* arg) {
     unk_174 = 0;
     unk_175 = 0;
     unk_176 = 0;
-    unk_200 = 0;
+    unk_200 = NULL;
     unk_204 = D_0061EEC8;
     unk_208 = 0;
     unk_20C = 0;

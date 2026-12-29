@@ -28,12 +28,13 @@ struct Unk63AC40 {
 };
 
 struct Unk63AB8CEntry {
+    virtual ~Unk63AB8CEntry();
+
     void FUN_00150298();                                 // 0x150298: frees what it holds and clears it
     void FUN_005c3950(u16 count, Unk63AB8CBlock* block); // 0x5C3950
     __softfp void FUN_005c3890(u16 arg1, u16 arg2, void* arg3, f32 arg4, u16 arg5, s32 count, f32 arg7, void* heap,
                                f32 arg9); // 0x5C3890
 
-    /* 0x00 */ void* vtable;
     /* 0x04 */ u16 unk_04;
     /* 0x06 */ u16 unk_06;
     /* 0x08 */ void* unk_08;

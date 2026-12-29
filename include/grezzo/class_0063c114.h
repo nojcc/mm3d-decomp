@@ -10,9 +10,8 @@ struct Unk63C114;
 
 // The objects in the array at +0x04. 0x5EFBC0 calls the virtual at +0x08.
 struct Unk63C114Item {
-    virtual void vfunc_00();
-    virtual void vfunc_04();
-    virtual void vfunc_08();
+    virtual ~Unk63C114Item(); // [0], [1]
+    virtual void vfunc_08();  // [2]
 };
 
 struct Unk63C114 {
@@ -30,6 +29,16 @@ struct Unk63C114 {
 
     Unk63C114Item*& At(s32 i) {
         return items[i];
+    }
+    // OptionsScreen_Init has the same loop inline (0x5A3DF4 to 0x5A3E44).
+    void Add(Unk63C114Item* item) {
+        for (s32 i = 0; i < 8; ++i) {
+            if (At(i) == NULL) {
+                At(i) = item;
+                ++count;
+                return;
+            }
+        }
     }
     void Remove(Unk63C114Item* item) {
         if (item == NULL) {

@@ -77,10 +77,11 @@ struct TextStyle {
     /* 0x18 */ s32 vertical;
     /* 0x1C */ s32 color; // the colour code it starts with
     /* 0x20 */ s32 spacing;
-    /* 0x24 */ char unk_24[0x4];
+    /* 0x24 */ s32 unk_24;
     /* 0x28 */ s32 unk_28;
     /* 0x2C */ s32 unk_2C;
-    /* 0x30 */ char unk_30[0x20];
+    /* 0x30 */ Color_RGBAf unk_30;
+    /* 0x40 */ Color_RGBAf unk_40;
     /* 0x50 */ Color_RGBAf colors[10]; // by colour code
     /* 0xF0 */ char unk_F0[0x3];
     /* 0xF3 */ u8 unk_F3; // FUN_001c4b40 and FUN_001d7440 set it and the two floats
@@ -503,6 +504,24 @@ typedef struct {
     /* 0x4 */ const char* name;
 } LayoutProjectName; // size = 0x8
 
+struct LayoutProjectEntry;
+
+// What LayoutProjectEntry.unk_74 points at: told before and after a loaded entry is freed.
+struct LayoutEntryListener {
+    virtual void vfunc_00();
+    virtual void vfunc_04();
+    virtual void vfunc_08();
+    virtual void vfunc_0C(struct LayoutProjectEntry* entry);
+    virtual void vfunc_10(struct LayoutProjectEntry* entry);
+};
+
+// What LayoutProjectEntry.unk_6C points at: slot 2 takes back each of unk_5C.
+struct LayoutEntryOwner {
+    virtual void vfunc_00();
+    virtual void vfunc_04();
+    virtual void vfunc_08(void* item);
+};
+
 // A layout project's entry: one archive (Joker.Main.Startup.gar and the rest).
 typedef struct LayoutProjectEntry {
     virtual void vfunc_00();
@@ -515,14 +534,14 @@ typedef struct LayoutProjectEntry {
     /* 0x08 */ s16 unk_08; // -1 with nothing loaded
     /* 0x0C */ s32 unk_0C;
     /* 0x10 */ s32 state; // 2 once loaded, as FUN_001988e8 reads it
-    /* 0x14 */ s32 unk_14;
-    /* 0x18 */ s32 unk_18;
-    /* 0x1C */ s32 unk_1C;
+    /* 0x14 */ struct Unk639D78* unk_14;
+    /* 0x18 */ struct Unk639D78* unk_18;
+    /* 0x1C */ void* unk_1C;
     /* 0x20 */ s32 unk_20;
     /* 0x24 */ s32 unk_24;
     /* 0x28 */ s32 unk_28;
     /* 0x2C */ s32 unk_2C;
-    /* 0x30 */ s32 unk_30;
+    /* 0x30 */ void* unk_30;
     /* 0x34 */ s32 unk_34;
     /* 0x38 */ s32 unk_38;
     /* 0x3C */ s32 unk_3C;
@@ -531,15 +550,15 @@ typedef struct LayoutProjectEntry {
     /* 0x48 */ s32 unk_48;
     /* 0x4C */ s32 unk_4C;
     /* 0x50 */ s32 unk_50;
-    /* 0x54 */ s32 unk_54;
+    /* 0x54 */ struct Unk63AB8CEntry* unk_54;
     /* 0x58 */ s32 unk_58;
-    /* 0x5C */ s32 unk_5C;
-    /* 0x60 */ s32 unk_60;
+    /* 0x5C */ void** unk_5C;
+    /* 0x60 */ void* heap;
     /* 0x64 */ s32 unk_64;
     /* 0x68 */ s32 unk_68;
-    /* 0x6C */ s32 unk_6C;
+    /* 0x6C */ LayoutEntryOwner* unk_6C;
     /* 0x70 */ s32 unk_70;
-    /* 0x74 */ s32 unk_74;
+    /* 0x74 */ LayoutEntryListener* unk_74;
     /* 0x78 */ s32 unk_78;
 } LayoutProjectEntry; // size = 0x7C
 
@@ -581,6 +600,24 @@ struct LayoutFile {
     /* 0x0C */ u8 data[4];
 };
 
+// The builder's +0x18, told before and after a build.
+struct Unk63AA60Hook {
+    virtual void vfunc_00(struct Unk63AA60* builder, u32 id, u32 flags, s32 arg3);
+    virtual void vfunc_04(struct Unk63AA60* builder, u32 id, u32 flags, s32 arg3, struct Unk63AA60Layout* layout);
+};
+
+// A layout's data as the builder's +0x8 hands it out.
+struct Unk63AA60Data {
+    /* 0x0 */ char unk_0[0x8];
+    /* 0x8 */ const void* data;
+    /* 0xC */ u32 size;
+};
+
+// The builder's +0x8, which finds a layout's data.
+struct Unk63AA60Source {
+    virtual struct Unk63AA60Data* vfunc_00(u32 id);
+};
+
 // LayoutManager's +0x3C, which makes its layouts and destroys them: the layout builder whose vtable address point is
 // 0x63AA60 (include/grezzo/class_0063aa60.h has what it builds).
 struct Unk63AA60 {
@@ -605,21 +642,21 @@ struct Unk63AA60 {
     }
 
     /* 0x00 */ void* vtable;
-    /* 0x04 */ s32 unk_04;
-    /* 0x08 */ s32 unk_08;
+    /* 0x04 */ void* heap;
+    /* 0x08 */ Unk63AA60Source* unk_08;
     /* 0x0C */ s32 unk_0C;
     /* 0x10 */ s32 unk_10;
     /* 0x14 */ s32 unk_14;
-    /* 0x18 */ s32 unk_18;
-    /* 0x1C */ char unk_1C[0x4];
-    /* 0x20 */ s32 unk_20;
+    /* 0x18 */ Unk63AA60Hook* unk_18;
+    /* 0x1C */ struct Unk63AA4C* unk_1C; // the loader, while a build runs
+    /* 0x20 */ Unk63AA60Data* unk_20;
     /* 0x24 */ struct Unk63AA60Layout* layout;
     /* 0x28 */ s32 unk_28;
     /* 0x2C */ char unk_2C[0x4]; // an arena's vtable (0x63AA2C); base, capacity and used are its fields
     /* 0x30 */ u8* base;
     /* 0x34 */ u32 capacity;
     /* 0x38 */ u32 used;
-    /* 0x3C */ s32 unk_3C;
+    /* 0x3C */ void* buf; // the arena's memory
     /* 0x40 */ u32 totalSize;
     /* 0x44 */ s16 unk_44;
     /* 0x46 */ s16 unk_46;

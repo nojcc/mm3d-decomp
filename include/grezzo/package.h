@@ -5,7 +5,10 @@
 #define MM3D_PACKAGE_H
 
 #include "global.h"
+#include "grezzo/class_0063aa3c.h"
 #include "zar_info.h"
+
+extern "C" int strcmp(const char* a, const char* b);
 
 // The header of a package's archive.
 struct Unk63AB4CArchiveHeader {
@@ -21,6 +24,19 @@ struct Unk63AB4CFileInfo {
 
 // An open archive, laid out as ZARInfo from its +0x4.
 struct Unk63AB4CSub {
+    // The index of the file type with this name, or -1.
+    s32 FindType(const char* name) {
+        s32 typeIndex = -1;
+
+        for (u32 i = 0; i < header->typeCount; i++) {
+            if (strcmp(name, (const char*)buf + fileTypes[i].typeNameOffset) == 0) {
+                typeIndex = i;
+                break;
+            }
+        }
+        return typeIndex;
+    }
+
     /* 0x00 */ u8* buf; // the archive; the offsets count from here
     /* 0x04 */ Unk63AB4CArchiveHeader* header;
     /* 0x08 */ ZARFileTypeEntry* fileTypes;
@@ -55,25 +71,33 @@ struct Unk63AB4CHeader {
     /* 0x08 */ u16 count;
 };
 
+// "mfl", in the literal pool of 0x13BEC4, which 0x12CB44 loads the address of.
+extern "C" const char D_0013bfcc[];
+
 struct Unk63AB4C {
     void FUN_005c5bcc(s32 a1, Unk63AB4CHeader* header, u16 id); // [0] 0x5C5BCC: allocates count entries, cleared
     // 0x5C5A30: the entry id, made from file index of a type
     void FUN_005c5a30(Unk63AB4CSub* sub, s32 id, s32 type, s32 index, s32 arg5);
     void FUN_005c5b88(s32 id, s32 type, s32 index, s32 alt, s32 arg5); // [2] 0x5C5B88
+    void FUN_0012cb44();                                               // 0x12CB44: makes unk_54 from the "mfl" files
 
     /* 0x00 */ void* vtable;
-    /* 0x04 */ char unk_04[0x6];
+    /* 0x04 */ char unk_04[0x6]; // the loader's listener starts here
     /* 0x0A */ u16 id;
     /* 0x0C */ char unk_0C[0x10];
     /* 0x1C */ Unk63AB4CSub unk_1C;
     /* 0x30 */ Unk63AB4CSub unk_30;
-    /* 0x44 */ char unk_44[0x14];
+    /* 0x44 */ char unk_44[0xC];
+    /* 0x50 */ s32 unk_50; // how many of unk_54
+    /* 0x54 */ Unk63AA3C* unk_54;
     /* 0x58 */ s32 count;
     /* 0x5C */ Unk63AB4CResource** entries; // slot 0 allocates count of them from heap, recording Package.cpp:558
     /* 0x60 */ void* heap;
     /* 0x64 */ char unk_64[0x8];
     /* 0x6C */ Unk63AB4CFactory* factory;
     /* 0x70 */ Unk63AB4CTypeNames* typeNames;
+    /* 0x74 */ char unk_74[0x4];
+    /* 0x78 */ s32 unk_78; // the unk_54 being read
 };
 
 #endif

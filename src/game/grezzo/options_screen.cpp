@@ -75,7 +75,7 @@ void FUN_005a3488(OptionsScreen* self) {
     D_00656010 = NULL;
     if (self->unk_1B8 != NULL) {
         Unk63C114::Get().Remove(self->unk_1B8);
-        self->unk_1B8->vfunc_00();
+        self->unk_1B8->~Unk63C114Item();
         FUN_001dace8(D_0072F7F0, self->unk_1B8);
         self->unk_1B8 = NULL;
     }

@@ -34,7 +34,7 @@ struct UiDialogLayout : Unk63C814, UiDialogButtonHandler {
     /* 0x1A0 */ void* anims[22];            // D_006564FC's
     /* 0x1F8 */ UiWidget* touchRect;        // window_touch_rect_n
     /* 0x1FC */ UiWidget* cursor;           // cursor_g, shown while there are two or more buttons (FUN_005ff5e4)
-    /* 0x200 */ int32_t unk_200;
+    /* 0x200 */ struct PlayState* unk_200;
     /* 0x204 */ int32_t unk_204; // how many buttons it shows, for the cursor
     /* 0x208 */ int32_t unk_208; // 1: the cursor plays anims[6], else anims[7]
     /* 0x20C */ int32_t unk_20C;

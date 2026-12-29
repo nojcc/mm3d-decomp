@@ -4,13 +4,13 @@
 #include "game/actors/Obj_Mure/z_obj_mure.h"
 #include "game/actors/Obj_Switch/z_obj_switch.h"
 #include "game/actors/En_Fu_Kago/z_en_fu_kago.h"
+#include "game/actors/En_Rail_Skb/z_en_rail_skb.h"
 
 extern "C" {
 
 void FUN_003106b0(void);
 void FUN_0046e618(void);
 void FUN_0047f6b8(void);
-void FUN_00481db4(void);
 void FUN_00491c80(void);
 
 void FUN_002ae8a4(char* self) {
@@ -49,8 +49,8 @@ void FUN_004e3204(char* self) {
     *(void**)(self + 732) = (void*)FUN_0047f6b8;
 }
 
-void FUN_004e3a30(char* self) {
-    *(void**)(self + 840) = (void*)FUN_00481db4;
+void FUN_004e3a30(EnRailSkb* self) {
+    self->actionFunc = FUN_00481db4;
 }
 
 void FUN_004e7ca4(char* self) {

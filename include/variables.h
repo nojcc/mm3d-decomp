@@ -148,16 +148,25 @@ extern s8 D_00686E10[];
 extern struct InitChainEntry D_006855B4[];
 extern s8 D_00675D38[];
 extern const u8 D_00625380[][4];
+extern const s32 D_00622960[4][5]; // the item grid of a new game
+// The index strips and texture coordinates func_0014E060 fills in for the effects.
+extern u16 D_0066AC9C[120 * 6];
+extern u16 D_0066B23C[30 * 6];
+extern f32 D_00797B24[60 * 2 * 2];
+extern f32 D_00797EE4[106 * 2 * 2];
+extern u16 D_00798584[];
 extern Vec3f D_00788800;
 
 // The global object at 0x00687DDC, as far as matched code reads it.
 struct Unk1F202C;
 
 typedef struct UnkData_00687DDC {
-    /* 0x0 */ void* unk_0; // FUN_001807d8 and FUN_00146190 take it
-    /* 0x4 */ void* unk_4; // given back with FUN_001b6574
-    /* 0x8 */ f32 unk_8;
-    /* 0xC */ struct Unk1F202C* unk_C; // five of them
+    /* 0x00 */ class Unk79CEC0* unk_0;  // FUN_001807d8 and FUN_00146190 take it
+    /* 0x04 */ struct Unk63C030* unk_4; // given back with FUN_001b6574
+    /* 0x08 */ f32 unk_8;
+    /* 0x0C */ struct Unk1F202C* unk_C; // five of them
+    /* 0x10 */ char unk_10[0x48];
+    /* 0x58 */ char desc[0x1CC]; // the draw list's description (Unk79CEC0Desc)
 } UnkData_00687DDC;
 
 extern UnkData_00687DDC D_00687DDC;

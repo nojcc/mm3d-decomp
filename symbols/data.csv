@@ -1,8 +1,11 @@
 vaddr,name,unit
 00100000,__dso_handle,
 0011dbec,D_0011DBEC,
+0013bfcc,D_0013bfcc,
 0017ea50,D_0017EA50,
 005b0638,D_005B0638,
+0061d1f0,.constdata,src/game/unsorted/model_and_list_pool
+0061d200,D_0061D200,
 0061d32c,D_0061D32C,
 0061d34c,D_0061D34C,
 0061d374,D_0061D374,
@@ -18,6 +21,8 @@ vaddr,name,unit
 0061ed78,D_0061ED78,
 0061ee54,.constdata,src/game/grezzo/class_0063cd18
 0061eec8,D_0061EEC8,
+0061efe8,D_0061EFE8,
+0061eff8,D_0061EFF8,
 0061f5dc,.constdata,src/game/grezzo/class_0063c258
 0061f61c,.constdata,src/game/grezzo/class_0063c328
 0061f658,.constdata,src/game/grezzo/class_0063c4a4
@@ -51,11 +56,14 @@ vaddr,name,unit
 00620fc0,D_00620FC0,
 00621314,D_00621314,
 00621646,D_00621646,
+0062164c,D_0062164C,
+00621c44,D_00621C44,
 00621f34,.constdata,src/game/unsorted/three_kinds_of_models
 00621f70,.constdata,src/game/actors/Bg_Ctower_Rot/z_bg_ctower_rot
 00621fc4,D_00621FC4,
 0062205c,D_0062205C,
 00622084,D_00622084,
+00622960,D_00622960,
 00622b08,D_00622B08,
 00622e38,D_00622E38,
 006232a8,D_006232A8,
@@ -138,6 +146,7 @@ vaddr,name,unit
 00625264,D_00625264,
 00625298,sEnTest2ModelIndices,
 00625380,D_00625380,
+0062546c,D_0062546C,
 0062549c,D_0062549C,
 00626150,D_00626150,
 00626190,D_00626190,
@@ -332,6 +341,7 @@ vaddr,name,unit
 0063cd70,_ZTV9Unk63CD78,
 0063cdb4,_ZTV9Unk63CDBC,
 0063cdbc,D_0063CDBC,
+0063ce88,_ZTV9Unk63CE90,
 0063ceb0,_ZTV9Unk63CEB8,
 0063cef0,_ZTV9Unk63CEF8,
 0063cf20,_ZTV9Unk63CF28,
@@ -717,6 +727,8 @@ vaddr,name,unit
 0066abfc,sPrimColor,src/game/z_effect_soft_sprite_old_init
 0066ac00,sEnvColor,src/game/z_effect_soft_sprite_old_init
 0066ac08,sEnIceFlyingColors,
+0066ac9c,D_0066AC9C,
+0066b23c,D_0066B23C,
 0066bb4c,D_0066BB4C,
 0066bbdc,D_0066BBDC,
 0066bd5c,D_0066BD5C,
@@ -1420,6 +1432,7 @@ vaddr,name,unit
 00687798,sEnZoAnimationInfo,
 006878bc,sEnZodAnimations,src/game/actors/En_Zod/z_en_zod_4
 006879f8,sEnZosCylinderInit,
+00687b4c,_ZGVD_80BDDD28,src/game/actors/En_Zow/z_en_zow_3
 00687b8c,sSceneCutsceneInfo,
 00687b94,sGlobalCutsceneEntries,
 00687c14,sCutsceneMgr,
@@ -1787,6 +1800,9 @@ vaddr,name,unit
 0078aacc,sEffectContext,src/game/z_effect
 00796234,D_00796234,
 007963b8,D_007963B8,
+00797b24,D_00797B24,
+00797ee4,D_00797EE4,
+00798584,D_00798584,
 007987d8,D_007987D8,
 007988d0,sLists,src/game/unsorted/free_lists_and_models_4b503c
 007988e0,sSamplers,src/game/unsorted/free_lists_and_models_4b503c
@@ -1871,6 +1887,7 @@ vaddr,name,unit
 0079babc,sAccel,src/game/actors/En_Wf/z_en_wf_5
 0079bac8,D_809942F0,src/game/actors/En_Wf/z_en_wf_5
 0079bae0,sEnZoDamageTable,
+0079bb90,D_80BDDD28,src/game/actors/En_Zow/z_en_zow_3
 0079bba8,sWaitingCutsceneList,
 0079bbb9,D_0079BBB9,
 0079bbcc,D_0079BBCC,

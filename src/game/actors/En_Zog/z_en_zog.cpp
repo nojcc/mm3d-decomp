@@ -19,7 +19,10 @@
  * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6).
  * func_80B93310, func_80B94D0C and func_80B94A00 do not match yet (NON_MATCHING).
  * func_80B946FC reads the choice and the text id through their getters, and where mm clears msgLength it calls
- *   FUN_00606b1c (0x25E7E0 onwards); the next action is FUN_00382330. */
+ *   FUN_00606b1c (0x25E7E0 onwards); the next action is FUN_00382330.
+ * func_80B948A8 sets unk_CE8 as func_80B9451C does (0x2ACF9C), and stores its four animation states in the order
+ *   unk_300, unk_302, unk_2FE, unk_2FC (0x2AD014 to 0x2AD024), as two chained assignments; mm sets unk_300 and unk_2FE
+ *   first and copies them. */
 #include "game/actors/En_Zog/z_en_zog.h"
 
 extern "C" {
@@ -358,5 +361,35 @@ void func_80B946FC(EnZog* self, PlayState* play) {
     }
 
     func_80B93A48(self, play);
+}
+
+void func_80B948A8(EnZog* self, PlayState* play) {
+    if (Actor_TalkOfferAccepted(&self->actor, &play->state)) {
+        self->unk_300 = 2;
+        self->actionFunc = func_80B946FC;
+    } else if ((play->msgCtx.ocarinaMode == OCARINA_MODE_EVENT) && (self->actor.xzDistToPlayer < 120.0f)) {
+        if (play->msgCtx.lastPlayedSong == OCARINA_SONG_HEALING) {
+            if (GET_PLAYER_FORM == PLAYER_FORM_HUMAN) {
+                func_80B93BA8(self, 2);
+                self->actionFunc = func_80B943C0;
+                self->actor.shape.shadowDraw = NULL;
+            } else {
+                self->unk_CE8 = true;
+            }
+        }
+        return;
+    } else {
+        if ((self->unk_302 == 2) && (self->unk_2FC == 2)) {
+            self->unk_302 = self->unk_300 = 0;
+            self->unk_2FC = self->unk_2FE = 3;
+            func_80B93B44(self);
+        }
+
+        if ((self->unk_302 == 0) && (self->actor.xzDistToPlayer < 120.0f)) {
+            Actor_OfferTalk(&self->actor, play, 150.0f);
+        }
+    }
+    func_80B93A48(self, play);
+    func_80B943EC(self, play);
 }
 }

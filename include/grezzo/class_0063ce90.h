@@ -5,19 +5,16 @@
 #define MM3D_CLASS_0063CE90_H
 
 #include "global.h"
+#include "grezzo/class_0063a708.h"
 
-// The object at Unk63CE90's +4, as far as its slots read it.
-struct Unk63CE90Target {
-    /* 0x00 */ char unk_00[0x14];
-    /* 0x14 */ u8 unk_14;
-};
-
-struct Unk63CE90 {
+struct Unk63CE90 : Unk63C114Item {
+    Unk63CE90(Unk63CD68* target) : target(target) {
+    }
     virtual ~Unk63CE90();    // [0] 0x603434 (empty), [1] 0
     virtual void vfunc_08(); // [2] 0x60340C: sets target->unk_14
     virtual void vfunc_0C(); // [3] 0x603420: the same
 
-    /* 0x04 */ Unk63CE90Target* target;
+    /* 0x04 */ Unk63CD68* target; // its unk_14 is what slots 2 and 3 set
 };
 
 #endif

@@ -10,5 +10,5 @@ Unk169AEC::Unk169AEC() {
     unk_1E8 = 0.0f;
     unk_1EC = 0;
     unk_1EE = 0;
-    memset(unk_008, 0, sizeof(unk_008));
+    memset(groups, 0, sizeof(groups));
 }

@@ -10,6 +10,7 @@ extern "C" {
 #endif
 
 #define COW_LIMB_HEAD 1 // MM3D's number
+#define EN_COW_FLAG_PLAYER_HAS_APPROACHED (1 << 1)
 
 struct EnCow;
 
@@ -17,7 +18,12 @@ typedef void (*EnCowActionFunc)(struct EnCow*, PlayState*);
 
 typedef struct EnCow {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x55C];
+    /* 0x1F8 */ char unk_1F8[0xB4];
+    /* 0x2AC */ SkelAnime skelAnime;
+    /* 0x338 */ char unk_338[0x74E - 0x2AC - sizeof(SkelAnime)];
+    /* 0x74E */ u16 flags;
+    /* 0x750 */ u16 animTimer;
+    /* 0x752 */ u16 animCycle;
     /* 0x754 */ EnCowActionFunc actionFunc;
 } EnCow;
 

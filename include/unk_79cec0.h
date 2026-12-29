@@ -80,6 +80,7 @@ typedef struct Unk1F1EBCDesc {
 } Unk1F1EBCDesc;              // size = 0x28
 
 extern "C" {
+extern const Unk1F1EBCDesc D_0062546C; // FUN_0014f0b4's texture samplers (z_fbdemo_wipe3.cpp)
 extern const Unk79CEC0Desc D_0066E664; // z_eff_tire_mark.cpp's draw list
 extern struct Unk1F202C* D_0066E36C;   // its texture sampler, which FUN_004feea8 makes
 extern u16 D_0066E370[63 * 6];         // its indices: two triangles between neighbouring elements

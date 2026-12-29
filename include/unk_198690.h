@@ -8,6 +8,33 @@
 #include "unk_5a1cf0.h"
 #include "zar_info.h"
 
+class Unk79CEC0;
+struct Unk1F202C;
+struct Unk63C030;
+
+// What Unk169AEC's groups are made of: models, draw lists (Unk79CEC0), their texture samplers (Unk1F202C) and drawers
+// (Unk63C030). FUN_0015a3f0 (Luminary.cpp) makes the glows and FUN_0017f85c frees everything.
+struct Unk169AECGlow {
+    /* 0x00 */ Unk79CEC0* lists[2];
+    /* 0x08 */ Unk1F202C* samplers[2];
+    /* 0x10 */ Unk63C030* unk_10; // FUN_001fd604's, of the first list
+    /* 0x14 */ Unk63C030* unk_14; // FUN_00167120's, of the second
+}; // size = 0x18
+
+struct Unk169AECPart {
+    /* 0x00 */ void* unk_00; // FUN_001d7400 is its destructor
+    /* 0x04 */ s32 unk_04;
+    /* 0x08 */ void* model; // FUN_001ee4b4 deletes it
+    /* 0x0C */ Unk79CEC0* lists[3];
+    /* 0x18 */ Unk63C030* unk_18[3]; // given back with FUN_001b6574
+    /* 0x24 */ Unk1F202C* samplers[3];
+}; // size = 0x30
+
+struct Unk169AECGroup {
+    /* 0x00 */ Unk169AECPart parts[3];
+    /* 0x90 */ Unk169AECGlow glows[4];
+}; // size = 0xF0
+
 // The part its constructor (0x169AEC) clears.
 struct Unk169AEC {
     Unk169AEC(); // 0x169AEC
@@ -15,10 +42,10 @@ struct Unk169AEC {
     /* 0x000 */ s16 unk_000;
     /* 0x002 */ s16 unk_002;
     /* 0x004 */ f32 unk_004;
-    /* 0x008 */ u32 unk_008[0x78];
+    /* 0x008 */ Unk169AECGroup groups[2];
     /* 0x1E8 */ f32 unk_1E8;
     /* 0x1EC */ s16 unk_1EC;
-    /* 0x1EE */ u8 unk_1EE; // FUN_001b2cf8 tests it
+    /* 0x1EE */ u8 unk_1EE; // set once the glows are made; FUN_001b2cf8 tests it
 }; // size = 0x1F0
 
 // FUN_001971d8's part. It remembers its last weight at +0x4170 and its last two numbers at +0x4174 and +0x4176.
@@ -62,7 +89,8 @@ void FUN_001cd3d4(Unk198690* self, s32 arg1, Vec3f* arg2, s32 arg3, f32 arg4, f3
 void FUN_00160afc(void* data, u32 size, void* arg);                                // 0x160AFC
 void FUN_001d4614(ZARInfo* zarInfo, s32 objectId, void* data, u32 size, s32 arg4); // 0x1D4614
 void FUN_0017ef04(Unk1971D8* self, ZARInfo* zarInfo);                              // 0x17EF04
-void FUN_0017f804(Unk198690* self, ZARInfo* zarInfo);                              // 0x17F804
+void FUN_001d7400(void* self);                        // 0x1D7400: the destructor of the class FUN_001d7194 constructs
+void FUN_0017f804(Unk198690* self, ZARInfo* zarInfo); // 0x17F804
 
 #ifdef __cplusplus
 }

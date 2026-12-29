@@ -28,7 +28,7 @@ void FUN_0013bfd0(LayoutProjectEntry* self) {
     self->unk_54 = 0;
     self->unk_58 = 0;
     self->unk_5C = 0;
-    self->unk_60 = 0;
+    self->heap = NULL;
     self->unk_64 = 0;
     self->unk_68 = 0;
     self->unk_6C = 0;

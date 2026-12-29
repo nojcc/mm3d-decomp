@@ -604,6 +604,7 @@ void FUN_0043f6ec(struct Actor* actor, SkelAnime* skelAnime, AnimationInfo* anim
 void Audio_PlaySfx_2(u32 sfxId);                 // 0x1E997C
 void* FUN_005e80a4(void* dest, void* src);       // 0x5E80A4: FUN_005e7dcc unless they are the same; returns dest
 struct ModelMaterial* FUN_001f26c8(void* model); // 0x1F26C8: a model's material (its +0xA0 object's vtable +0x24)
+void FUN_001e884c(struct ModelMaterial* self, s32 bit); // 0x1E884C: sets one of the material's four flags
 struct ModelMaterial;
 void FUN_001e4d54(struct ModelMaterial* material, s32 index); // 0x1E4D54: sets bit index of the material's flags
 void FUN_00610830(struct ModelMaterial* material, s32 index, Color_RGBAf* out);   // 0x610830: its constant colour index
@@ -916,6 +917,8 @@ s32 Camera_SetViewParam(Camera* camera, s32 viewFlag, void* param); // 0x21B4A4
 s32 Camera_ChangeStatus(Camera* camera, s16 status);                // 0x181E20
 void Camera_Init(Camera* camera, View* view, CollisionContext* colCtx, struct PlayState* play); // 0x16B388
 void func_0014E060(struct PlayState* play);                                                     // 0x14DF18
+void FUN_0015e8e8(void);                                                                        // 0x15E8E8
+void CommonData_Init(void);                                                                     // 0x15C95C
 void* Effect_GetByIndex(s32 index);                                                             // 0x2174D4
 typedef enum EffectType {
     /* 0 */ EFFECT_SPARK,
@@ -1081,7 +1084,7 @@ void* memset(void* s, int c, size_t n);
 float sinf(float x); // 0x22A19C, which armcc links as __hardfp_sinf
 float cosf(float x); // 0x22A024, which armcc links as __hardfp_cosf
 
-// mm's Matrix_RotateYS inline, as FUN_00226120 is not called at 0x499018. Only MTXMODE_APPLY is seen in the game.
+// mm's Matrix_RotateYS inline, as FUN_00226120 is not called at 0x499018. Placed code only shows MTXMODE_APPLY.
 static inline void Mtx_RotateYSInline(MtxF* cmf, s16 y, s32 mode) {
     f32 sin;
     f32 cos;

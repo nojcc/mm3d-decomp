@@ -534,6 +534,7 @@ typedef struct AnimationSpeedInfo {
 #define ACTOR_EN_DOOR 0x5         // SubS_FindScheduleDoor's search
 #define ACTOR_BG_IKNV_OBJ 0x1EB   // mm's 0x25C (EnTest3_SetupTalk_CutsceneCheck)
 #define ACTOR_EN_COL_MAN 0x16A    // mm's 0x1D9 (EnJso2_BlowUp's bomb)
+#define ACTOR_OBJ_HAKAISI 0x174   // func_80B70D24 (EnRailSkb) searches for it
 #define ACTOR_EN_FISH2 0x181      // mm's 0x1F1 (FUN_003bd64c's search)
 #define ACTOR_EN_BEE 0x193        // mm's 0x204 (func_8098D8C8's spawns)
 #define ACTOR_EN_AL 0x1F1         // mm's 0x262 (func_80950DB8's search)

@@ -2,9 +2,10 @@
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Jg/z_en_jg.c.
  * EnJg_Freeze. mm's `this` is `self`. MM3D's: he freezes for 1500 frames (mm's 1000), the frame is tested by
- * FUN_0022dc60 at a rate of 2/3 (0x298460; mm: curFrame == endFrame), and Actor_Spawn takes one more argument, 1. Where
- * he spawns, curFrame is stored before freezeTimer (0x2984D4, 0x2984D8), the other way round from mm. 0xFF50 is mm's
- * OBJICEPOLY_PARAMS(80, OBJICEPOLY_SWITCH_FLAG_NONE). */
+ * FUN_0022dc60 at a rate of 2/3 (0x298460; mm: curFrame == endFrame), Actor_Spawn takes one more argument, 1, and its
+ * rotZ is 1 where mm passes world.rot.z (0x29847C, 0x2984E0). Where he spawns, curFrame is stored before freezeTimer
+ * (0x2984D4, 0x2984D8), the other way round from mm. 0xFF50 is mm's OBJICEPOLY_PARAMS(80, OBJICEPOLY_SWITCH_FLAG_NONE).
+ */
 #include "game/actors/En_Jg/z_en_jg.h"
 
 extern "C" {
