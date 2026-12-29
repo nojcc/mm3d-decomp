@@ -30,6 +30,7 @@ typedef void (*Boss07ActionFunc)(struct Boss07*, PlayState*);
 
 #define gMajorasWrathIdleAnim ((struct AnimationHeader*)23)
 #define gMajorasIncarnationFallOverLoopAnim ((struct AnimationHeader*)40)
+#define gMajorasMaskFloatingAnim ((struct AnimationHeader*)48)
 // mm's animations of Boss07_Wrath_SetupAttack, by index.
 #define gMajorasWrathKickAnim ((struct AnimationHeader*)10)
 #define gMajorasWrathShortSingleWhipAttackAnim ((struct AnimationHeader*)15)
@@ -78,7 +79,11 @@ typedef struct Boss07 {
     /* 0x3DF8 */ MajoraWhip leftWhip;
     /* 0x3E10 */ char unk_3E10[0x185C];
     /* 0x566C */ Vec3f incarnationFeetPos[MAJORAS_INCARNATION_FOOT_MAX];
-    /* 0x5684 */ char unk_5684[0x4440];
+    /* 0x5684 */ char unk_5684[0x188];
+    /* 0x580C */ f32 tentacleLengthScale;
+    /* 0x5810 */ char unk_5810[0x60];
+    /* 0x5870 */ s16 angularVelocity;
+    /* 0x5872 */ char unk_5872[0x4252];
     /* 0x9AC4 */ u32 cutsceneTimer; // mm's: also counts animation loops
 } Boss07;                           // size = 0x9AC8 (at least)
 
@@ -94,6 +99,10 @@ void FUN_00251d2c(Boss07* self, PlayState* play); // 0x251D2C, the action mm's B
 void FUN_00562158(Boss07* self, PlayState* play); // 0x562158, where mm sets Boss07_Wrath_Attack
 void FUN_0055d5d8(Boss07* self, PlayState* play); // 0x55D5D8, the action mm's Boss07_Wrath_SetupTryGrab sets
 void Boss07_Wrath_SetupAttack(Boss07* self, PlayState* play, s32 arg2); // 0x3046E8
+void Boss07_Mask_SetupIdle(Boss07* self, PlayState* play);              // 0x3E8714
+void FUN_002c5c54(Boss07* self, PlayState* play);                       // 0x2C5C54, mm's Boss07_Mask_Idle
+void FUN_0037e0f8(Boss07* self, PlayState* play);                       // 0x37E0F8, mm's Boss07_Mask_Damaged
+void Boss07_Mask_SetupDamaged(Boss07* self, PlayState* play, u8 damage, Actor* hitActor); // 0x46CBCC
 
 static inline void Boss07_SmoothStop(Boss07* self, f32 maxStep) {
     Math_ApproachZeroF(&self->actor.speed, 1.0f, maxStep);

@@ -359,6 +359,8 @@ s32 Actor_OfferTalkExchange(struct Actor* actor, struct PlayState* play, f32 xzR
 s32 Actor_OfferTalkExchangeEquiCylinder(struct Actor* actor, struct PlayState* play, f32 radius,
                                         s32 exchangeItemAction); // 0x4E0BBC
 u8 Message_GetState(struct MessageContext* msgCtx);              // 0x1C4E10
+void FUN_001ae0d8(u32 flag);               // 0x1AE0D8: mm's Environment_SetLetterToKafeiScheduledIf
+void FUN_001836dc(struct PlayState* play); // 0x1836DC: mm's Environment_UpdatePostmanEvents
 s32 FUN_001ae168(
     struct PlayState* play); // 0x1AE168: Message_ShouldAdvance's byte by the window's state, without a sound
 s32 Message_ShouldAdvance(struct PlayState* play);                                                           // 0x1AD990
@@ -1546,8 +1548,6 @@ s32 FUN_004c0db8(PlayState* play, CollisionContext* colCtx, Vec3f* pos, f32 surf
                  s32* outBgId);
 struct Unk3E8170;
 void FUN_002fca7c(struct Unk3E8170* self, struct PlayState* play);
-struct Unk3E8714;
-void FUN_002c5c54(struct Unk3E8714* self, struct PlayState* play);
 struct Unk345FEC;
 void FUN_00345f2c(struct Unk345FEC* self, struct PlayState* play);
 void FUN_00411fbc(struct Unk345FEC* self, struct PlayState* play);

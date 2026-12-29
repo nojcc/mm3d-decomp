@@ -14,6 +14,7 @@
     (dest) = (temp) * (0x10000 / 60 / 24.0f);      \
     (dest) = SCRIPT_CONVERT_TIME(dest)
 
+#define SCRIPT_TIME(hour, minute) SCRIPT_CONVERT_TIME((((hour) * 60.0f) + (minute)) * (0x10000 / 60 / 24.0f))
 #define SCRIPT_TIME_NOW SCRIPT_CONVERT_TIME(CURRENT_TIME)
 
 #define SCRIPT_PACK_16(h, l) (((h) << 8) | (l))

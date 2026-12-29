@@ -31,11 +31,11 @@ typedef struct ZARInfo {
     /* 0x70 */ struct CmabResource** cmabs;  // material animations (FUN_001f269c); filetypeMap[6]
     /* 0x74 */ CollisionHeader** colHeaders; // what FUN_0060a6f8 returns, indexed; oot3d's unk_5C at MM3D's offset
     /* 0x78 */ char unk_78[0x8];
-    /* 0x80 */ void** unk_80; // what FUN_0019880c returns, indexed; filetypeMap[9]
-    /* 0x84 */ void** unk_84; // what FUN_0060a74c returns, indexed; filetypeMap[10]
-    /* 0x88 */ char unk_88[0x4];
-    /* 0x8C */ void** qdbPtrs; // oot3d's qdbPtrs, at MM3D's offset
-    /* 0x90 */ void** unk_90;  // what FUN_0060a778 returns, indexed; filetypeMap[13]
+    /* 0x80 */ void** unk_80;             // what FUN_0019880c returns, indexed; filetypeMap[9]
+    /* 0x84 */ void** unk_84;             // what FUN_0060a74c returns, indexed; filetypeMap[10]
+    /* 0x88 */ struct Unk21B2B0** unk_88; // what FUN_0021b404 returns, indexed; filetypeMap[11]
+    /* 0x8C */ void** qdbPtrs;            // oot3d's qdbPtrs, at MM3D's offset
+    /* 0x90 */ void** unk_90;             // what FUN_0060a778 returns, indexed; filetypeMap[13]
     /* 0x94 */ char unk_94[0x8];
 } ZARInfo; // size = 0x9C
 
