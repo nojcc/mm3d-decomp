@@ -46,7 +46,6 @@ void EnWallmas_Die(EnWallmas* self, PlayState* play) {
 
 #define NA_SE_EN_FALL_AIM 0x10004F8
 #define NA_SE_EN_FALL_UP 0x10004F9
-#define NA_SE_EN_FALL_LAND 0x10004FB
 
 static void EnWallmas_SetupWalk(EnWallmas* self) {
     FUN_00516e28(&self->skelAnime, WALLMASTER_ANIM_WALK, 3.0f);

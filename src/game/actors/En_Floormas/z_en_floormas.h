@@ -87,6 +87,22 @@ static inline void func_808D0C14(EnFloormas* self) {
     self->actionFunc = func_808D0C58;
 }
 
+void func_808D2764(EnFloormas* self, PlayState* play); // 0x37CE50
+
+static inline void func_808D08D0(EnFloormas* self) {
+    self->collider.base.colMaterial = COL_MATERIAL_HARD;
+    self->collider.base.acFlags |= AC_HARD;
+    self->collider.elem.acDmgInfo.dmgFlags &= ~0x8000;
+    self->unk_190 = 60;
+}
+
+static inline void func_808D0908(EnFloormas* self) {
+    self->collider.base.colMaterial = COL_MATERIAL_HIT0;
+    self->collider.base.acFlags &= ~AC_HARD;
+    self->collider.elem.acDmgInfo.dmgFlags |= 0x8000;
+    self->unk_190 = 0;
+}
+
 #ifdef __cplusplus
 }
 #endif

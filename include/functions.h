@@ -431,6 +431,7 @@ f32 SkelAnime_GetPlaySpeed(SkelAnime* skelAnime);
 void SkelAnime_SetCurFrame(SkelAnime* skelAnime, f32 curFrame);
 f32 SkelAnime_GetStartFrame(SkelAnime* skelAnime);
 f32 SkelAnime_GetEndFrame(SkelAnime* skelAnime);
+void SkelAnime_SetEndFrame(SkelAnime* skelAnime, f32 endFrame);
 f32 FUN_0022dd30(SkelAnime* skelAnime, f32 frame); // 0x22DD30: the current frame less another
 // Always inlined, so the game has no copy of it. 17 placed functions need it, among them FUN_0037ca7c and FUN_002d376c:
 // the game loads the value for the store alone, where a plain store shares a register with an equal constant. Of the 13

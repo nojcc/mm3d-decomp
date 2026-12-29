@@ -20,4 +20,8 @@ f32 SkelAnime_GetStartFrame(SkelAnime* skelAnime) {
 f32 SkelAnime_GetEndFrame(SkelAnime* skelAnime) {
     return skelAnime->unk_3C.endFrame;
 }
+
+void SkelAnime_SetEndFrame(SkelAnime* skelAnime, f32 endFrame) {
+    skelAnime->unk_3C.endFrame = endFrame;
+}
 }

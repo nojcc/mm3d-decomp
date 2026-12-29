@@ -11,13 +11,6 @@
 
 extern "C" {
 
-static void func_808D0908(EnFloormas* self) {
-    self->collider.base.colMaterial = COL_MATERIAL_HIT0;
-    self->collider.base.acFlags &= ~AC_HARD;
-    self->collider.elem.acDmgInfo.dmgFlags |= 0x8000;
-    self->unk_190 = 0;
-}
-
 static void func_808D1ED4(EnFloormas* self, PlayState* play) {
     Vec3f sp34;
 

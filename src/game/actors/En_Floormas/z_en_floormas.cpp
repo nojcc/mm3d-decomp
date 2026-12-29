@@ -104,13 +104,6 @@ static Vec3f D_808D3900[] = {
     { 15.0f, 25.0f, -2.0f },  // PLAYER_FORM_HUMAN
 };
 
-static void func_808D08D0(EnFloormas* self) {
-    self->collider.base.colMaterial = COL_MATERIAL_HARD;
-    self->collider.base.acFlags |= AC_HARD;
-    self->collider.elem.acDmgInfo.dmgFlags &= ~0x8000;
-    self->unk_190 = 60;
-}
-
 static void func_808D217C(EnFloormas* self, Player* player) {
     Vec3f* ptr;
 
