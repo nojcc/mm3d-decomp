@@ -15,7 +15,8 @@
  * - Dunk plays no sound while the cutscene is 16 (0x3EB95C).
  * MM3D's wait in EnMnk_MonkeyHanging_PauseDuringDunk2 and PauseDuringDunk, which Dunk2 and Dunk set, is 90, mm's
  * 60 (0x43E2E0, 0x44678C). Their next actions, FUN_0037406c and FUN_00384f70, are mm's RaiseFromDunk2 and
- * RaiseFromDunk, and FUN_004b0f90 is EnMnk_MonkeyHanging_ChangeAnim. */
+ * RaiseFromDunk, and FUN_004b0f90 is EnMnk_MonkeyHanging_ChangeAnim.
+ * EnMnk_Monkey_TalkAfterSaved is mm's; it reads the text id through Message_GetCurrentTextId. */
 #include "game/actors/En_Mnk/z_en_mnk.h"
 
 extern "C" {
@@ -111,6 +112,33 @@ void EnMnk_MonkeyHanging_PauseDuringDunk(EnMnk* self, PlayState* play) {
         self->actionFunc = FUN_00384f70;
         FUN_004b0f90(self, MONKEY_HANGING_ANIM_RISE, ANIMMODE_ONCE, -5.0f);
         self->unk_3E0 = 3;
+    }
+}
+
+void EnMnk_Monkey_TalkAfterSaved(EnMnk* self, PlayState* play) {
+    SkelAnime_Update(&self->skelAnime);
+
+    if ((Message_GetState(&play->msgCtx) == TEXT_STATE_EVENT) && Message_ShouldAdvance(play)) {
+        switch (Message_GetCurrentTextId()) {
+            case 0x8E5:
+                Message_ContinueTextbox(play, 0x8E6);
+                EnMnk_Monkey_SetAnim(self, 3);
+                break;
+
+            case 0x8E6:
+                Message_ContinueTextbox(play, 0x8E7);
+                EnMnk_Monkey_SetAnim(self, 5);
+                break;
+
+            case 0x8E7:
+                Message_CloseTextbox(play);
+                self->actionFunc = EnMnk_Monkey_WaitToTalkAfterSaved;
+                EnMnk_Monkey_SetAnim(self, 0);
+                break;
+
+            default:
+                break;
+        }
     }
 }
 }

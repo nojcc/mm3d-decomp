@@ -27,6 +27,16 @@ typedef enum {
 #define MONKEY_FLAGS_1 (1 << 0)
 #define MONKEY_FLAGS_4 (1 << 2)
 #define MONKEY_FLAGS_8 (1 << 3)
+#define MONKEY_FLAGS_2 (1 << 1)
+#define MONKEY_FLAGS_20 (1 << 5)
+#define MONKEY_FLAGS_40 (1 << 6)
+#define MONKEY_FLAGS_80 (1 << 7)
+#define MONKEY_FLAGS_200 (1 << 9)
+#define MONKEY_FLAGS_10 (1 << 4)
+
+#define MONKEY_GET_TYPE(thisx) (((thisx)->params & 0x780) >> 7)
+#define MONKEY_OUTSIDEWOODS 1 // mm's MonkeyType values
+#define MONKEY_OUTSIDECHAMBER 3
 
 typedef struct EnMnk {
     /* 0x000 */ Actor actor; // mm's picto.actor
@@ -34,7 +44,9 @@ typedef struct EnMnk {
     /* 0x200 */ SkelAnime skelAnime;
     /* 0x28C */ char unk_28C[0x6E8];
     /* 0x974 */ SkelAnime propSkelAnime;
-    /* 0xA00 */ char unk_A00[0x228];
+    /* 0xA00 */ char unk_A00[0x1A0];
+    /* 0xBA0 */ ColliderCylinder collider; // mm's name
+    /* 0xBF8 */ char unk_BF8[0x30];
     /* 0xC28 */ Path* path;      // mm's name
     /* 0xC2C */ s16 csIdList[6]; // mm's name
     /* 0xC38 */ s16 csId;        // mm's name
@@ -50,9 +62,10 @@ typedef struct EnMnk {
     };
     /* 0xC4E */ char unk_C4E[0x6];
     /* 0xC54 */ f32 approachPlayerRadius; // mm's name
-    /* 0xC58 */ char unk_C58[0x4];
-    /* 0xC5C */ s32 unk_3E0; // mm's name
-    /* 0xC60 */ u16 flags;   // mm's name
+    /* 0xC58 */ s16 blinkFrame;           // mm's name
+    /* 0xC5A */ s16 blinkTimer;           // mm's name
+    /* 0xC5C */ s32 unk_3E0;              // mm's name
+    /* 0xC60 */ u16 flags;                // mm's name
     /* 0xC62 */ char unk_C62[0x2];
     /* 0xC64 */ EnMnkActionFunc actionFunc;
 } EnMnk;
@@ -65,6 +78,12 @@ void EnMnk_Monkey_FollowPathAndWait(EnMnk* self, PlayState* play); // 0x4462BC
 
 extern u8 sMonkeyAnimations[]; // 0x67D75A: the animations by index, an index each
 
+void FUN_00388b80(EnMnk* self, PlayState* play);                  // 0x388B80, mm's EnMnk_Monkey_MoveRelativeToPlayer
+void FUN_0046e92c(EnMnk* self, PlayState* play);                  // 0x46E92C, mm's EnMnk_Monkey_WaitToRun
+void FUN_00417f5c(EnMnk* self, PlayState* play);                  // 0x417F5C, mm's EnMnk_Monkey_WaitForPlayerApproach
+void FUN_003ec1b8(EnMnk* self, PlayState* play);                  // 0x3EC1B8, mm's EnMnk_Monkey_WaitToTalkAfterApproach
+void EnMnk_Monkey_ApproachPlayer(EnMnk* self, PlayState* play);   // 0x385A74
+void EnMnk_Monkey_UnapproachPlayer(EnMnk* self, PlayState* play); // 0x3C121C
 void EnMnk_Monkey_ChangeAnim(EnMnk* self, s32 animIndex, u8 animMode, f32 morphFrames); // 0x3EDA48
 void func_80AB63CC(EnMnk* self, PlayState* play);                                       // 0x4469CC
 void func_80AB64B8(EnMnk* self, PlayState* play);                                       // 0x3EBC28

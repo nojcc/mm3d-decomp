@@ -31,13 +31,20 @@ typedef struct Boss07 {
     /* 0x0202 */ u8 animIndex; // MM3D's: FUN_003794b0 draws it at random
     /* 0x0203 */ char unk_0203[0x1];
     /* 0x0204 */ s16 timers[3];
-    /* 0x020A */ char unk_020A[0x3E];
+    /* 0x020A */ char unk_020A[0x2A];
+    /* 0x0234 */ s16 topPrecessionVelocity; // mm's: also Incarnation's target rotation while it dances
+    /* 0x0236 */ char unk_0236[0x12];
     /* 0x0248 */ SkelAnime skelAnime;
     /* 0x02D4 */ f32 animEndFrame; // where FUN_00300dac ends the animation
     /* 0x02D8 */ char unk_02D8[0x5394];
     /* 0x566C */ Vec3f incarnationFeetPos[MAJORAS_INCARNATION_FOOT_MAX];
-} Boss07; // size = 0x5684 (at least)
+    /* 0x5684 */ char unk_5684[0x4440];
+    /* 0x9AC4 */ u32 cutsceneTimer; // mm's: also counts animation loops
+} Boss07;                           // size = 0x9AC8 (at least)
 
+extern Vec3f D_00774F0C;                               // mm's sMajoraSfxPos, by the call that takes it (0x54BB50)
+void FUN_00334b18(Boss07* self, PlayState* play);      // 0x334B18, mm's Boss07_Incarnation_SetupRun
+void FUN_0054bae0(Boss07* self, PlayState* play);      // 0x54BAE0, mm's Boss07_Incarnation_SquattingDance
 void FUN_003794b0(Boss07* self, PlayState* play);      // 0x3794B0, mm's Boss07_Incarnation_SetupTaunt
 void Boss07_Wrath_Idle(Boss07* self, PlayState* play); // 0x5733B4
 void Boss07_Wrath_SetupIdle(Boss07* self, PlayState* play, s16 idleTimer);                            // 0x30C654

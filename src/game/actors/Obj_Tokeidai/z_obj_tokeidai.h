@@ -31,7 +31,8 @@ typedef void (*ObjTokeidaiActionFunc)(struct ObjTokeidai*, PlayState*);
 
 typedef struct ObjTokeidai {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ u8 unk_1F8[0x20]; // MM3D's; mm's opaDList and xluDList are here
+    /* 0x1F8 */ s32 modelIndices[4]; // MM3D's, -1 for none; mm's opaDList and xluDList are here
+    /* 0x208 */ void* models[4];     // MM3D's: made from modelIndices by the Init
     /* 0x218 */ s16 minuteRingOrExteriorGearRotation;
     /* 0x21A */ s16 minuteRingOrExteriorGearAngularVelocity;
     /* 0x21C */ s16 minuteRingOrExteriorGearRotationTimer;
@@ -80,6 +81,12 @@ void ObjTokeidai_TerminaFieldWalls_Collapse(ObjTokeidai* self, PlayState* play);
 void ObjTokeidai_TerminaFieldWalls_Idle(ObjTokeidai* self, PlayState* play);         // 0x33EFFC
 void ObjTokeidai_TowerClock_OpenedIdle(ObjTokeidai* self, PlayState* play);          // 0x3EA574
 void ObjTokeidai_TowerClock_SlideOff(ObjTokeidai* self, PlayState* play);            // 0x4154FC
+
+void ObjTokeidai_TowerClock_Init(ObjTokeidai* self, PlayState* play); // 0x347B54
+void ObjTokeidai_ExteriorGear_Draw(Actor* thisx, PlayState* play);    // 0x4ECB84
+void FUN_00318230(ObjTokeidai* self);                                 // 0x318230, mm's Clock_Init
+void FUN_002865f0(ObjTokeidai* self, PlayState* play);                // 0x2865F0, mm's TowerClock_Idle
+void FUN_004fe400(Actor* thisx, PlayState* play);                     // 0x4FE400, mm's Clock_Draw
 
 #ifdef __cplusplus
 }

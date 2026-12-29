@@ -19,13 +19,19 @@ typedef struct EnPoSisters {
     /* 0x284 */ EnPoSistersActionFunc actionFunc;
     /* 0x288 */ u8 unk_288; // FUN_00379554 tests it against 0, where mm tests type
     /* 0x289 */ s8 megCloneId;
-    /* 0x28A */ char unk_28A[0x3];
+    /* 0x28A */ char unk_28A[0x1];
+    /* 0x28B */ u8 zTargetTimer;
+    /* 0x28C */ char unk_28C[0x1];
     /* 0x28D */ u8 poSisterFlags;
     /* 0x28E */ union { // mm's union of the state timers
         s16 idleFlyingAnimationCounter;
         s16 spinInvisibleTimer;
+        s16 megSurroundTimer;
     };
-    /* 0x290 */ s16 invisibleTimer;
+    /* 0x290 */ union {
+        s16 invisibleTimer;
+        s16 megClonesRemaining;
+    };
     /* 0x292 */ char unk_292[0x752];
     /* 0x9E4 */ Color_RGBA8 color;
     /* 0x9E8 */ char unk_9E8[0xC0];
@@ -50,6 +56,7 @@ typedef struct EnPoSisters {
 #define POE_SISTERS_FLAG_UPDATE_BGCHECK_INFO (1 << 4)
 #define POE_SISTERS_FLAG_MATCH_PLAYER_HEIGHT (1 << 3)
 
+void FUN_0033a124(EnPoSisters* self, PlayState* play);                        // 0x33A124: mm's MegSurroundPlayer
 void FUN_002c315c(EnPoSisters* self);                                         // 0x2C315C: mm's SetupAimlessIdleFlying
 void FUN_00379554(EnPoSisters* self, PlayState* play);                        // 0x379554: mm's SetupSpinBackToVisible
 void EnPoSisters_PoeSpawn(EnPoSisters* self, PlayState* play);                // 0x2540A4

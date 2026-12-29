@@ -48,7 +48,10 @@
  * FUN_00234cd8 (0x234CD8) is the action FUN_0022f83c sets: when the animation ends, it goes back to FUN_0022f83c or on
  * to FUN_001fc924, with the form's animation from D_0068F20C. It is written from the game's code.
  * Player_StartMode_D (entry 13 of the start modes' table at 0x6909B8): unchanged; FUN_00494680 is where mm calls
- *   func_8083A878. */
+ *   func_8083A878.
+ * FUN_004ac530 (mm's Player_CsAction_40, entry 102 of D_0068FE10, at 0x690140): it does not clear
+ * PLAYER_STATE2_1000000, and it clears unk_89 (0x4AC5A0). The object is 0x215, where mm passes OBJECT_GI_RESERVE_C_01.
+ */
 #include "global.h"
 #include "z_player_lib.h"
 #include "z3Dregs.h"
@@ -454,5 +457,20 @@ void Player_StartMode_D(PlayState* play, Player* self) {
     if (FUN_00494680(play, self, 180.0f)) {
         self->av2.actionVar2 = -20;
     }
+}
+
+// mm's Player_CsAnimHelper_PlayOnceSlowMorphAdjustedReset.
+static inline void Player_CsAnimHelper_PlayOnceSlowMorphAdjustedReset(PlayState* play, Player* self, s32 animIndex) {
+    FUN_00371f38(self);
+    PlayerAnimation_Change(play, &self->skelAnime, animIndex, PLAYER_ANIM_ADJUSTED_SPEED, 0.0f,
+                           FUN_00224424(&self->skelAnime, (struct AnimationHeader*)animIndex), ANIMMODE_ONCE, -8.0f);
+    SkelAnime_SetUnk89(&self->skelAnime, 0);
+    self->speedXZ = 0.0f;
+    self->actor.speed = 0.0f;
+}
+
+void FUN_004ac530(PlayState* play, Player* self, CsCmdActorCue* cue) {
+    FUN_002246a0(self, 0x215);
+    Player_CsAnimHelper_PlayOnceSlowMorphAdjustedReset(play, self, 0x10E);
 }
 }

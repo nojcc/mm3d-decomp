@@ -505,6 +505,7 @@ extern s8 D_0068DFFD[];                  // mm's sActionHandlerListIdle
 extern BlureColors D_006908D1[];         // mm's D_8085CF88
 extern PlayerCsActionEntry D_0068FE10[]; // mm's sPlayerCsActionInitFuncs
 extern PlayerCsActionEntry D_00690330[]; // mm's sPlayerCsActionUpdateFuncs
+extern s8 D_0068DFF3[];                  // mm's sActionHandlerList5
 extern AnimSfxEntry D_0068FD80[];        // MM3D's, for FUN_00507e14's animation 408
 extern AnimSfxEntry D_00690B5C[];        // mm's D_8085D604
 extern AnimSfxEntry D_00690B6C[];        // MM3D's, for FUN_002302b4's other animation

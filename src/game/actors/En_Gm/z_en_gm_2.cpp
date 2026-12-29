@@ -22,7 +22,7 @@ s32 FUN_00412ae4(EnGm* self, PlayState* play) {
                 EnGm_ChangeAnim(self, play, 18);
                 self->unk_3E0 = 0;
                 done = true;
-                self->msgScriptCallback = (EnGmMsgScriptCallback)FUN_0046bfb8;
+                self->msgScriptCallback = (MsgScriptCallback)FUN_0046bfb8;
             }
             break;
     }

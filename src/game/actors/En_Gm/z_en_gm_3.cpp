@@ -23,7 +23,7 @@ s32 FUN_0048ea2c(EnGm* self, PlayState* play) {
             if (FUN_004cfac0(&self->skelAnime, 29.7f, 1.0f / 1.5f)) {
                 EnGm_ChangeAnim(self, play, 15);
                 self->unk_3E0 = 0;
-                self->msgScriptCallback = FUN_0041294c;
+                self->msgScriptCallback = (MsgScriptCallback)FUN_0041294c;
                 self->unk_3A4 = (self->unk_3A4 & ~0x200) | 0x40A0;
                 ret = true;
             }
@@ -49,7 +49,7 @@ s32 FUN_004ad1cc(Actor* thisx, PlayState* play) {
             if (FUN_004cfac0(&self->skelAnime, 25.7f, 1.0f / 1.5f)) {
                 EnGm_ChangeAnim(self, play, 21);
                 self->unk_3E0 = 0;
-                self->msgScriptCallback = FUN_004ad154;
+                self->msgScriptCallback = (MsgScriptCallback)FUN_004ad154;
                 ret = true;
             }
             break;

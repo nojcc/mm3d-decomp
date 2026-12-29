@@ -16,10 +16,14 @@ typedef void (*EnAndActionFunc)(struct EnAnd*, PlayState*);
 typedef struct EnAnd {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x284 */ char unk_284[0xA10];
+    /* 0x284 */ SkelJoint jointTable[20]; // mm's name
+    /* 0x694 */ SkelJoint morphTable[20]; // mm's name
+    /* 0xAA4 */ FaceAnimations faceAnims; // MM3D's: set up by SkelAnime_SetFaceAnimations
     /* 0xC94 */ EnAndActionFunc actionFunc;
     /* 0xC98 */ u8 cueId;
-    /* 0xC99 */ char unk_C99[0x3B];
+    /* 0xC99 */ char unk_C99[0x2B];
+    /* 0xCC4 */ u16 flags; // mm's name
+    /* 0xCC6 */ char unk_CC6[0xE];
     /* 0xCD4 */ s16 blinkTimer;
     /* 0xCD6 */ s16 eyeTexIndex;
     /* 0xCD8 */ s32 animIndex;
@@ -45,6 +49,7 @@ typedef enum {
 
 extern AnimationInfoS sEnAndAnimationInfo[]; // 0x0066FD64, mm's sAnimationInfo
 
+void EnAnd_Init(Actor* thisx, PlayState* play);          // 0x31B478
 void EnAnd_Update(Actor* thisx, PlayState* play);        // 0x38F2D0
 void EnAnd_HandleCutscene(EnAnd* self, PlayState* play); // 0x52A9B0
 

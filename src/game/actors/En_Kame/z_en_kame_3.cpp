@@ -8,8 +8,6 @@
 extern "C" {
 
 // mm's SoundSource_PlaySfxEachFrameAtFixedWorldPos.
-void FUN_004b4e44(PlayState* play, Vec3f* pos, s32 duration, u32 sfxId); // 0x4B4E44
-
 void EnKame_BurstIntoFlames(EnKame* self, PlayState* play) {
     Vec3f flamePos;
 

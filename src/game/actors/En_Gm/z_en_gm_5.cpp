@@ -10,7 +10,6 @@ extern "C" {
 // MM3D's: the skeleton comes from the object's archive, the face animations are set up, a flag is set in unk_020
 // (0x2DF108), the Vec3f at 0xF10 is cleared (0x2DF1A8), and the sphere's radius is 38, mm's 20. 6 words off: the order
 // of the arguments at 0x2DF120.
-void FUN_0036c608(EnGm* self, PlayState* play); // 0x36C608
 
 static ColliderCylinderInit sCylinderInit = {
     {

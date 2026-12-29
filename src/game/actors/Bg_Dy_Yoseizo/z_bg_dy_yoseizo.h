@@ -47,6 +47,8 @@ void func_80A0B500(BgDyYoseizo* self, PlayState* play);           // 0x332688
 void func_80A0AE1C(BgDyYoseizo* self, PlayState* play);           // 0x26DED8
 void func_80A0B078(BgDyYoseizo* self, PlayState* play);           // 0x2BE480
 void func_80A0B184(BgDyYoseizo* self, PlayState* play);           // 0x3327B8
+void func_80A0B290(BgDyYoseizo* self, PlayState* play);           // 0x33252C
+extern const char D_00621FC4[];                                   // the name of the cutscene that func_80A0B290 tests
 void BgDyYoseizo_TrainPlayer(BgDyYoseizo* self, PlayState* play); // 0x259640
 
 #ifdef __cplusplus

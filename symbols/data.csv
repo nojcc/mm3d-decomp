@@ -42,6 +42,7 @@ vaddr,name,unit
 00621646,D_00621646,
 00621f34,.constdata,src/game/unsorted/three_kinds_of_models
 00621f70,.constdata,src/game/actors/Bg_Ctower_Rot/z_bg_ctower_rot
+00621fc4,D_00621FC4,
 0062205c,D_0062205C,
 00622b08,D_00622B08,
 00622e38,D_00622E38,
@@ -845,6 +846,7 @@ vaddr,name,unit
 00676ef4,D_00676EF4,
 0067746c,D_0067746C,
 006777e8,D_006777E8,
+006779e4,D_006779E4,
 00677aec,sCylinderInit,src/game/actors/En_Gm/z_en_gm_5
 00677b24,sSphereInit,src/game/actors/En_Gm/z_en_gm_5
 00677b5c,sColChkInfoInit,src/game/actors/En_Gm/z_en_gm_5
@@ -902,6 +904,7 @@ vaddr,name,unit
 006798c8,sEnIgCylinderInit,
 00679900,sEnIgSphereInit,
 00679938,sEnIgColChkInfoInit,
+00679a24,_ZGVsEffectVelAndAccel,src/game/actors/En_Ik/z_en_ik_8
 00679f64,D_00679F64,
 00679f78,D_00679F78,
 00679fc4,D_00679FC4,
@@ -947,6 +950,12 @@ vaddr,name,unit
 0067a6b0,sEffectEnvColor,
 0067a930,D_801AE194,src/game/z_en_item00
 0067a9b0,D_801AE214,src/game/z_en_item00
+0067aa07,D_0067AA07,
+0067aa26,D_0067AA26,
+0067aa45,D_0067AA45,
+0067aa64,D_0067AA64,
+0067aa83,D_0067AA83,
+0067aa99,D_0067AA99,
 0067abb8,sSphereInit,src/game/actors/En_Jc_Mato/z_en_jc_mato
 0067abf0,sDamageTable,src/game/actors/En_Jc_Mato/z_en_jc_mato
 0067ac40,sEnJgCylinderInit,
@@ -1460,6 +1469,7 @@ vaddr,name,unit
 0068d820,D_0068D820,
 0068d828,D_0068D828,
 0068dfea,D_0068DFEA,
+0068dff3,D_0068DFF3,
 0068dffd,D_0068DFFD,
 0068e024,D_0068E024,
 0068ee68,D_0068EE68,
@@ -1640,6 +1650,7 @@ vaddr,name,unit
 00771de8,D_00771DE8,src/game/unsorted/entries_771de8
 00774110,D_00774110,src/game/unsorted/entries_771de8
 00774164,D_00774164,
+00774f0c,D_00774F0C,
 0077500c,D_0077500C,
 007751d8,gCommonData,
 00775354,D_00775354,
@@ -1682,6 +1693,7 @@ vaddr,name,unit
 0079a6d8,D_0079A6D8,
 0079a7e4,D_0079A7E4,
 0079a870,D_8095393C,src/game/unsorted/focus_at_limb_10
+0079a894,sEffectVelAndAccel,src/game/actors/En_Ik/z_en_ik_8
 0079a974,sInvadepohDemoAlienLeftEyeBeamMtxF,src/game/actors/En_Invadepoh_Demo/z_en_invadepoh_demo
 0079a9a4,sInvadepohDemoAlienRightEyeBeamMtxF,src/game/actors/En_Invadepoh_Demo/z_en_invadepoh_demo
 0079a9d4,sUnitVecY,src/game/actors/En_Ishi/z_en_ishi

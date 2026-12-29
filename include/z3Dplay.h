@@ -199,7 +199,10 @@ typedef struct PlayUnk100Value {
 
 // What PlayState.unk_0100 points at, as far as the C reads it.
 typedef struct PlayUnk100 {
-    /* 0x000 */ char unk_000[0x164];
+    /* 0x000 */ char unk_000[0x15C];
+    /* 0x15C */ s16 unk_15C;
+    /* 0x15E */ s16 unk_15E;
+    /* 0x160 */ char unk_160[0x4];
     /* 0x164 */ void* unk_164;
     /* 0x168 */ PlayUnk100Value unk_168;
     /* 0x174 */ PlayUnk100Value unk_174;
@@ -294,7 +297,9 @@ typedef struct PlayState {
     /* 0x05A0 */ Camera subCameras[CAMERA_COUNT - 1];
     /* 0x0A68 */ Camera* cameraPtrs[CAMERA_COUNT]; // the main camera first
     /* 0x0A78 */ int16_t activeCamId;              // the index of the camera the view follows
-    /* 0x0A7A */ char unk_0A7A[0x6];
+    /* 0x0A7A */ char unk_0A7A[0x2];
+    /* 0x0A7C */ u8 unk_0A7C; // Play_Main sets it once the objects are loaded
+    /* 0x0A7D */ char unk_0A7D[0x3];
     /* 0x0A80 */ u32 unk_0A80; // FUN_0048ae98 sets it and unk_0A84 from a scene command
     /* 0x0A84 */ u8 unk_0A84;
     /* 0x0A85 */ char unk_0A85[0x3];

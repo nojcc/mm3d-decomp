@@ -688,8 +688,13 @@ f32 FUN_0022d688(f32 idx);                            // 0x22D688
 f32 FUN_001ee2a0(f32 idx);                            // 0x1EE2A0
 f32 FUN_0022de58(f32 x);                              // 0x22DE58 (mm's Math_FAcosF where EnBomChu calls it)
 void FUN_0043f6b4(struct PlayState* play, u32 seqId); // 0x43F6B4
-void FUN_0015d050(u32 seqId);                         // 0x15D050
-void FUN_0020e884(s32 arg);                           // 0x20E884
+void FUN_004b4e44(struct PlayState* play, Vec3f* pos, s32 duration, u32 sfxId); // 0x4B4E44
+void FUN_00516e78(struct PlayState* play, Vec3f* v, Vec3f* pos);                // 0x516E78
+s32 FUN_0051445c(CollisionContext* colCtx, Vec3f* posA, Vec3f* posB, Vec3f* posResult, Vec3f* arg4,
+                 struct CollisionPoly** outPoly, s32 checkWall, s32 checkFloor, s32 checkCeil, s32 checkOneFace,
+                 s32* bgId, f32 radius); // 0x51445C: BgCheck_CameraLineTest1 with a radius and one more result
+void FUN_0015d050(u32 seqId);            // 0x15D050
+void FUN_0020e884(s32 arg);              // 0x20E884
 // Where EnRz plays NA_BGM_ROSA_SISTERS from its position within maxDist (mm's sequence call at a position).
 void FUN_0018d7e8(s32 seqPlayerIndex, Vec3f* pos, s32 seqId, f32 maxDist); // 0x18D7E8
 void Actor_RequestQuakeAndRumble(struct Actor* actor, struct PlayState* play, s16 quakeY,
@@ -1222,32 +1227,37 @@ void FUN_00143790(struct Unk133A34* self, u8 index);  // 0x143790
 void FUN_00143ef4(struct Unk13440C* self);            // 0x143EF4
 void FUN_005d4ad4(struct Unk6A40B0* self);            // 0x5D4AD4: clears its two words
 /* Functions in src/game/unsorted/, or not read yet, that Grezzo's classes and other files call. */
-void FUN_00125d3c(struct Unk63C128* self);                         // 0x125D3C: clears its four words
-void FUN_001108c4(s32 arg0);                                       // 0x1108C4: not read yet
-void FUN_001162b0(void* gameState);                                // 0x1162B0: empty
-struct UiOwner* FUN_0013908c(void);                                // 0x13908C: the game's system
-s32 FUN_001517c0(void* obj);                                       // 0x1517C0: nonzero while obj is busy
-struct Unk63A44C* FUN_00175a88(void);                              // 0x175A88
-void FUN_001c2074(void* obj);                                      // 0x1C2074: initialises a 0x10-byte record
-void FUN_001cc85c(void* self);                                     // 0x1CC85C
-s32 FUN_0022b62c(struct Player* self);                             // 0x22B62C: mm's Player_FriendlyLockOnOrParallel
-void FUN_001de070(struct Player* self, struct PlayState* play);    // 0x1DE070: mm's func_80836A5C
-void FUN_005a1410(struct ItemScreen* self);                        // 0x5A1410: empty
-void FUN_005a15a8(struct ItemScreen* self);                        // 0x5A15A8: clears cursorsShown
-struct Unk63B5E0* FUN_005d8da4(void* block);                       // 0x5D8DA4: builds one in block
-void FUN_005e4f24(void* self, u32 mode);                           // 0x5E4F24
-void FUN_005e5c64(struct Unk63C030Child* self);                    // 0x5E5C64: sets unk_007
-void FUN_005e8324(void* self, void* part, void* arg2, s32 level);  // 0x5E8324
-void FUN_005e840c(void* self, void* arg1, void* arg2, s32 level);  // 0x5E840C
-void FUN_005e84e0(void* self, void* arg1, void* arg2, s32 level);  // 0x5E84E0
-void FUN_005eac24(void* self, u32 mode);                           // 0x5EAC24
-void FUN_0059c0c0(struct Player* player, s32 flags);               // 0x59C0C0
-void FUN_0041245c(struct PlayState* play, void* model, MtxF* mtx); // 0x41245C: draws the model with the matrix
-void FUN_005018c8(void** arg0, void** arg1, void** arg2);          // 0x5018C8: frees the two of each
-void FUN_00182468(void* arg0, s32 arg1);                           // 0x182468: not read yet
-void FUN_0013c6ac(OsCriticalSection* cs);                          // 0x13C6AC: initialises the critical section
-void Audio_SetVolumeSetting(s32 volume);                           // 0x14EB84
-void FUN_005d0df8(void);                                           // 0x5D0DF8
+void FUN_00125d3c(struct Unk63C128* self);                      // 0x125D3C: clears its four words
+void FUN_001108c4(s32 arg0);                                    // 0x1108C4: not read yet
+void FUN_001162b0(void* gameState);                             // 0x1162B0: empty
+struct UiOwner* FUN_0013908c(void);                             // 0x13908C: the game's system
+s32 FUN_001517c0(void* obj);                                    // 0x1517C0: nonzero while obj is busy
+struct Unk63A44C* FUN_00175a88(void);                           // 0x175A88
+void FUN_001c2074(void* obj);                                   // 0x1C2074: initialises a 0x10-byte record
+void FUN_001cc85c(void* self);                                  // 0x1CC85C
+s32 FUN_0022b62c(struct Player* self);                          // 0x22B62C: mm's Player_FriendlyLockOnOrParallel
+s32 Player_UpdateHostileLockOn(struct Player* self);            // 0x22BFA4
+void FUN_0022df90(struct Player* self, struct PlayState* play); // 0x22DF90, where mm calls func_8083A794
+void FUN_00235048(struct Player* self, struct PlayState* play, f32 speed); // 0x235048
+void FUN_00235c3c(struct Player* self, struct PlayState* play);            // 0x235C3C, where mm sets Player_Action_16
+void FUN_00236874(struct Player* self, s16 yaw, struct PlayState* play);   // 0x236874: mm's func_8083AF8C
+void FUN_001de070(struct Player* self, struct PlayState* play);            // 0x1DE070: mm's func_80836A5C
+void FUN_005a1410(struct ItemScreen* self);                                // 0x5A1410: empty
+void FUN_005a15a8(struct ItemScreen* self);                                // 0x5A15A8: clears cursorsShown
+struct Unk63B5E0* FUN_005d8da4(void* block);                               // 0x5D8DA4: builds one in block
+void FUN_005e4f24(void* self, u32 mode);                                   // 0x5E4F24
+void FUN_005e5c64(struct Unk63C030Child* self);                            // 0x5E5C64: sets unk_007
+void FUN_005e8324(void* self, void* part, void* arg2, s32 level);          // 0x5E8324
+void FUN_005e840c(void* self, void* arg1, void* arg2, s32 level);          // 0x5E840C
+void FUN_005e84e0(void* self, void* arg1, void* arg2, s32 level);          // 0x5E84E0
+void FUN_005eac24(void* self, u32 mode);                                   // 0x5EAC24
+void FUN_0059c0c0(struct Player* player, s32 flags);                       // 0x59C0C0
+void FUN_0041245c(struct PlayState* play, void* model, MtxF* mtx);         // 0x41245C: draws the model with the matrix
+void FUN_005018c8(void** arg0, void** arg1, void** arg2);                  // 0x5018C8: frees the two of each
+void FUN_00182468(void* arg0, s32 arg1);                                   // 0x182468: not read yet
+void FUN_0013c6ac(OsCriticalSection* cs);                                  // 0x13C6AC: initialises the critical section
+void Audio_SetVolumeSetting(s32 volume);                                   // 0x14EB84
+void FUN_005d0df8(void);                                                   // 0x5D0DF8
 s32 FUN_0013d300(void);                    // 0x13D300: runs FUN_00161fa4 under a lock; 0 or an error code
 void FUN_001421c8(void* self);             // 0x1421C8: not read yet
 void FUN_001486cc(u32 amount);             // 0x1486CC: adds to a global
@@ -1376,6 +1386,8 @@ void FUN_0032d9e8(s32 arg0);
 struct EnFsn;
 void FUN_002dd394(struct EnFsn* self, struct PlayState* play);
 void FUN_0017e63c(uint8_t value);
+s32 FUN_0015e674(struct PlayState* play);                          // 0x15E674
+void FUN_004a5900(struct PlayState* play);                         // 0x4A5900
 void FUN_00177bb4(s32* value, s32 target, s32 scale, s32 maxStep); // 0x177BB4
 uint32_t FUN_0015a3dc(class SfxPlayMgr* self);                     // 0x15A3DC
 void FUN_00174264(void);                                           // 0x174264
@@ -1664,6 +1676,7 @@ struct Unk2A89D8;
 void FUN_002a89d8(struct Unk2A89D8* self, struct PlayState* play);
 struct Unk57BBE8;
 void FUN_00587078(struct Unk57BBE8* self, struct PlayState* play);
+void FUN_002cfbf8(struct Unk57BBE8* self, struct PlayState* play); // 0x2CFBF8
 void FUN_003d49ac(struct EnRd* self, struct PlayState* play);
 struct Unk4C8100;
 void FUN_00528848(struct Unk4C8100* self, struct PlayState* play);
@@ -2127,6 +2140,10 @@ s32 FUN_0023a4a8(struct Player* self, s32 arg1);                // 0x23A4A8: mm'
 void FUN_0020d75c(struct Player* self, struct PlayState* play); // 0x20D75C: mm's Player_Action_CsAction
 void Player_CsAction_End(struct PlayState* play, struct Player* self, struct CsCmdActorCue* cue); // 0x20CBEC
 void Player_CsAction_9(struct PlayState* play, struct Player* self, struct CsCmdActorCue* cue);   // 0x4E6F5C
+void FUN_004ac530(struct PlayState* play, struct Player* self,
+                  struct CsCmdActorCue* cue); // 0x4AC530: mm's Player_CsAction_40
+void FUN_00371f38(struct Player* self);       // 0x371F38: called where mm calls Player_Anim_ZeroModelYaw
+void FUN_0023d798(struct Player* self, struct PlayState* play); // 0x23D798: mm's Player_Action_39
 void FUN_001dec28(struct PlayState* play, struct Player* self, struct CsCmdActorCue* cue,
                   struct PlayerCsActionEntry* entry);                            // 0x1DEC28: mm's func_8085AC9C
 void FUN_00231adc(struct Player* self, struct PlayState* play, f32 morphFrames); // 0x231ADC: mm's func_8083B23C
@@ -2210,6 +2227,16 @@ s32 FUN_0060410c(void* s);                                                      
 const void* FUN_001d1f20(const void* f);                                          // 0x1D1F20
 void svcSleepThread(s64 nanoseconds);                                             // 0x10FE28
 void FUN_0014e9d4(void);                                      // 0x14E9D4: what the game's loops do while they wait
+void FUN_0015e914(void);                                      // 0x15E914
+void FUN_0015dbd4(struct PlayState* play);                    // 0x15DBD4
+void FUN_0015e8c8(void);                                      // 0x15E8C8
+u16 FUN_00176460(struct PlayState* play);                     // 0x176460
+s32 FUN_00177a40(ObjectContext* objectCtx);                   // 0x177A40
+s32 FUN_0016092c(struct PlayState* play);                     // 0x16092C
+s32 FUN_00160ab4(ObjectContext* objectCtx);                   // 0x160AB4
+void FUN_00169bcc(void* roomCtx, ObjectContext* objectCtx);   // 0x169BCC
+void Play_Update(struct PlayState* play);                     // 0x15F4FC
+void Play_Draw(struct PlayState* play);                       // 0x15E9EC
 void FUN_00192c18(void* heap, void* block, const char* name); // 0x192C18: names a heap's block
 // EnPoh calls it too (mm's func_80B2DDF8).
 void EnBigpo_AdjustPoAlpha(void* self, s32 alphaDiff); // 0x2AF040

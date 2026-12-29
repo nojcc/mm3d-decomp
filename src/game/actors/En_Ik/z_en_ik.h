@@ -25,7 +25,10 @@ typedef struct EnIk {
     /* 0x0E7E */ s16 timer;
     /* 0x0E80 */ char unk_E80[0x4];
     /* 0x0E84 */ u8 unk_E84; // MM3D's; EnIk_SetupWalk and EnIk_CheckActions clear it
-    /* 0x0E85 */ char unk_E85[0xB];
+    /* 0x0E85 */ char unk_E85[0x3];
+    /* 0x0E88 */ s16 subCamId;
+    /* 0x0E8A */ s16 invincibilityFrames;
+    /* 0x0E8C */ char unk_E8C[0x4];
     /* 0x0E90 */ f32 drawDmgEffAlpha;
     /* 0x0E94 */ char unk_E94[0x8];
     /* 0x0E9C */ Vec3f bodyPartsPos[IRON_KNUCKLE_BODYPART_MAX];
@@ -41,6 +44,9 @@ typedef struct EnIk {
 #define NA_SE_EN_TWINROBA_SHOOT_VOICE 0x1000747 // MM3D's id, with the flag folded in
 
 void FUN_003e6080(EnIk* self, PlayState* play);         // 0x3E6080: mm's EnIk_PlayCutscene
+void FUN_00277988(EnIk* self, PlayState* play);         // 0x277988: mm's EnIk_ReactToAttack
+void FUN_00553be0(EnIk* self, PlayState* play);         // 0x553BE0: mm's EnIk_Die
+void FUN_0056b5e0(EnIk* self, PlayState* play);         // 0x56B5E0: mm's EnIk_Idle
 void EnIk_Block(EnIk* self, PlayState* play);           // 0x2A4598
 s32 EnIk_IsChangingAction(EnIk* self, PlayState* play); // 0x376D88
 void EnIk_CheckActions(EnIk* self, PlayState* play);    // 0x376E60

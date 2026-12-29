@@ -2022,6 +2022,7 @@ address,name,unit
 002700d0,BgLadder_FadeIn,src/game/actors/Bg_Ladder/z_bg_ladder
 00270208,BgIcefloe_Grow,src/game/actors/Bg_Icefloe/z_bg_icefloe
 002703a4,EnSnowman_Emerge,src/game/actors/En_Snowman/z_en_snowman
+00270570,FUN_00270570,src/game/actors/En_Po_Sisters/z_en_po_sisters_3
 002706a0,func_8096B174,src/game/actors/En_Okarina_Effect/z_en_okarina_effect
 0027070c,func_8096B1FC,src/game/unsorted/fade_storm_out
 0027077c,EnDinofos_Slash,src/game/actors/En_Dinofos/z_en_dinofos
@@ -2043,6 +2044,7 @@ address,name,unit
 002774c4,EnDinofos_Damaged,src/game/actors/En_Dinofos/z_en_dinofos_2
 00277794,func_808B07A8,src/game/actors/En_Am/z_en_am_2
 00277870,EnBb_Damage,src/game/actors/En_Bb/z_en_bb_3
+00277d34,func_80C0D10C,src/game/actors/En_Bsb/z_en_bsb_7
 00278458,EnKame_Damaged,src/game/actors/En_Kame/z_en_kame_7
 002784b8,func_80894BC8,src/game/actors/En_Tite/z_en_tite_4
 002786b8,EnBigpo_CheckHealth,src/game/actors/En_Bigpo/z_en_bigpo
@@ -3363,6 +3365,7 @@ address,name,unit
 0039ff0c,FUN_0039ff0c,src/game/actors/En_Mm2/z_en_mm2
 0039ff14,FUN_0039ff14,src/game/unsorted/draw_with_face_frame_from_table
 003a0010,func_80A6F2C8,src/game/actors/En_Mm3/z_en_mm3
+003a01a8,EnMnk_Update,src/game/actors/En_Mnk/z_en_mnk_10
 003a052c,FUN_003a052c,src/game/actors/En_Insect/z_en_insect
 003a0550,EnNeoReeba_PlayDeathEffects,src/game/actors/En_Neo_Reeba/z_en_neo_reeba
 003a15d8,FUN_003a15d8,src/game/actors/En_Nnh/z_en_nnh
@@ -3526,6 +3529,7 @@ address,name,unit
 003c0bb4,func_80BD5B60,src/game/actors/Bg_Ikana_Shutter/z_bg_ikana_shutter
 003c0ce0,EnTimeTag_SoaringEngraving_StartCutscene,src/game/actors/En_Time_Tag/z_en_time_tag
 003c0e44,func_80B16520,src/game/actors/Bg_Hakugin_Switch/z_bg_hakugin_switch
+003c121c,EnMnk_Monkey_UnapproachPlayer,src/game/actors/En_Mnk/z_en_mnk_11
 003c15d4,MsgEvent_SetEventInf,src/game/z_msgevent
 003c1624,ObjSwitch_CrystalSwitchOffInit,src/game/actors/Obj_Switch/z_obj_switch
 003c1634,FUN_003c1634,src/game/actors/Obj_Switch/z_obj_switch
@@ -3725,6 +3729,7 @@ address,name,unit
 003e4fe0,FUN_003e4fe0,src/game/unsorted/in_dungeon_scene
 003e52d4,EnGrasshopper_ApproachPlayer,src/game/actors/En_Grasshopper/z_en_grasshopper
 003e5590,func_80BFF03C,src/game/actors/En_Bomjima/z_en_bomjima
+003e6080,FUN_003e6080,src/game/actors/En_Ik/z_en_ik_7
 003e6890,func_80983704,src/game/actors/Obj_Demo/z_obj_demo
 003e6a08,BgLadder_StartCutscene,src/game/actors/Bg_Ladder/z_bg_ladder
 003e6a68,func_809CEEAC,src/game/actors/Bg_Spdweb/z_bg_spdweb
@@ -4226,6 +4231,7 @@ address,name,unit
 004448ec,EnSyatekiMan_SetupIdle,src/game/actors/En_Syateki_Man/z_en_syateki_man_2
 004457f8,DmStk_ClockTower_StartDropOcarinaCutscene,src/game/actors/Dm_Stk/z_dm_stk
 004459fc,EnAni_FallOverInPain,src/game/actors/En_Ani/z_en_ani
+00445a6c,EnMnk_Monkey_TalkAfterSaved,src/game/actors/En_Mnk/z_en_mnk
 004462b8,FUN_004462b8,src/game/unsorted/empty_and_const
 00446394,func_80BC44F4,src/game/actors/Bg_F40_Block/z_bg_f40_block
 004463e0,FUN_004463e0,src/game/unsorted/scale_by_switch
@@ -4737,6 +4743,7 @@ address,name,unit
 004a57a8,FUN_004a57a8,src/game/unsorted/clear_bit_then_skeleton
 004a5810,FUN_004a5810,src/game/unsorted/actor_action_56eddc
 004a5838,EnTest2_Update,src/game/actors/En_Test2/z_en_test2
+004a5900,FUN_004a5900,src/game/actors/En_Test4/z_en_test4_3
 004a6730,FUN_004a6730,src/game/actors/En_Tubo_Trap/z_en_tubo_trap
 004a6a30,FUN_004a6a30,src/game/unsorted/empty_and_const
 004a7014,FUN_004a7014,src/game/unsorted/conditional_tail_calls
@@ -4776,6 +4783,7 @@ address,name,unit
 004ac024,func_808B9B30,src/game/actors/Door_Warp1/z_door_warp1
 004ac1d4,FUN_004ac1d4,src/game/unsorted/take_item_out
 004ac250,FUN_004ac250,src/game/unsorted/player_animation_updates
+004ac530,FUN_004ac530,src/game/z_player
 004ac5c8,FUN_004ac5c8,src/game/unsorted/update_until_form_changes
 004ac618,FUN_004ac618,src/game/unsorted/player_walks_to_point
 004ac7e0,FUN_004ac7e0,src/game/unsorted/empty_and_const
@@ -5503,9 +5511,11 @@ address,name,unit
 0051b00c,EnFz_Melt,src/game/actors/En_Fz/z_en_fz_2
 0051b0b0,EnFz_Appear,src/game/actors/En_Fz/z_en_fz
 0051b174,EnFz_Wait,src/game/actors/En_Fz/z_en_fz
+0051b44c,func_80950DB8,src/game/actors/En_Gm/z_en_gm_6
 0051ba08,EnGo_Frozen,src/game/actors/En_Go/z_en_go
 0051c2d4,EnGo_Thaw,src/game/actors/En_Go/z_en_go
 0051cff0,func_80BF2BD4,src/game/actors/En_Ig/z_en_ig
+0051d0d4,func_80BC22F4,src/game/actors/En_Ja/z_en_ja
 0051dc20,FUN_0051dc20,src/game/actors/Dm_Nb/z_dm_nb
 0051e1d8,EnSb_Open,src/game/actors/En_Sb/z_en_sb_2
 0051e2b4,EnSb_Idle,src/game/actors/En_Sb/z_en_sb
@@ -5651,6 +5661,7 @@ address,name,unit
 0054b890,FUN_0054b890,src/game/unsorted/week_event_33_80_or_21_1
 0054b8b0,FUN_0054b8b0,src/game/unsorted/week_event_55_80_clear
 0054b8cc,func_80BF5EBC,src/game/actors/En_Osk/z_en_osk
+0054bae0,FUN_0054bae0,src/game/actors/Boss_07/z_boss_07_3
 0054c1f8,EnJso_JumpBack,src/game/actors/En_Jso/z_en_jso
 0054c304,EnJso2_JumpBack,src/game/actors/En_Jso2/z_en_jso2
 0054cae8,func_80AFE25C,src/game/actors/En_Col_Man/z_en_col_man
@@ -5758,6 +5769,7 @@ address,name,unit
 0056af2c,EnDinofos_Idle,src/game/actors/En_Dinofos/z_en_dinofos
 0056b1c4,EnAm_RemoveEnemyTexture,src/game/actors/En_Am/z_en_am
 0056b53c,func_80997D38,src/game/actors/En_Gs/z_en_gs
+0056b5e0,FUN_0056b5e0,src/game/actors/En_Ik/z_en_ik_3
 0056b72c,func_80B5C9C0,src/game/actors/En_Ot/z_en_ot
 0056b730,func_808CC490,src/game/actors/En_Vm/z_en_vm
 0056ba00,EnWarpTag_Unused809C09A0,src/game/actors/En_Warp_Tag/z_en_warp_tag

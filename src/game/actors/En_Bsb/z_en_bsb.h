@@ -52,7 +52,10 @@ typedef struct EnBsb {
     /* 0xBBA */ char unk_BBA[0xA];
     /* 0xBC4 */ s32 animIndex;
     /* 0xBC8 */ s32 unk_02DC; // mm's name; stored as a word
-    /* 0xBCC */ char unk_BCC[0x42];
+    /* 0xBCC */ char unk_BCC[0x18];
+    /* 0xBE4 */ Vec3f unk_02F8; // mm's name
+    /* 0xBF0 */ Vec3f unk_0304; // mm's name
+    /* 0xBFC */ char unk_BFC[0x12];
     /* 0xC0E */ s16 drawDmgEffTimer;
     /* 0xC10 */ s16 drawDmgEffType;
     /* 0xC12 */ char unk_C12[0x2];
@@ -74,6 +77,7 @@ void func_80C0E178(EnBsb* self);                                    // 0x37C824
 void func_80C0E1C0(EnBsb* self, PlayState* play);                   // 0x27ADB8
 void func_80C0C86C(EnBsb* self);                                    // 0x46C5A0
 void func_80C0C8EC(EnBsb* self, PlayState* play);                   // 0x379C44
+void func_80C0D10C(EnBsb* self, PlayState* play);                   // 0x277D34
 void func_80C0D27C(EnBsb* self, PlayState* play);                   // 0x2C6F5C
 void func_80C0D384(EnBsb* self, PlayState* play);                   // 0x252068
 s32 func_80C0E9CC(EnBsb* self, PlayState* play);                    // 0x2CCE2C

@@ -14957,3 +14957,28 @@ run,address,name,outcome,words_off,reason
 66,0056f784,func_80BC6F14,near_miss,2,mm's func_80BC6F14; 7 forms. The first two loads of the angles are in the other order (0x56F8CC)
 66,00257fc0,func_8088A594,near_miss,13,"mm's func_8088A594; 6 forms. The order of the constants 14.0f and 15.0f (0x257FD0) and of three loads (0x258000), and a comparison the other way round (0x258240)"
 66,00507e14,FUN_00507e14,near_miss,2,mm's Player_CsAnim_PlayLoopNormalAdjustedOnceFinished; 4 forms. The zero for unk_89 is in the other register (0x507E60)
+67,00445a6c,EnMnk_Monkey_TalkAfterSaved,match,0,mm's EnMnk_Monkey_TalkAfterSaved
+67,003a01a8,EnMnk_Update,match,0,mm's EnMnk_Update
+67,003c121c,EnMnk_Monkey_UnapproachPlayer,match,0,mm's EnMnk_Monkey_UnapproachPlayer; the radius is cleared before the flag (0x3C1288)
+67,003e6080,FUN_003e6080,match,0,mm's EnIk_PlayCutscene; the die timer is 36
+67,004a5900,FUN_004a5900,match,0,"mm's EnTest4_UpdateWeatherClear; the storm needs FUN_0015e674, and day 3 has a branch of its own"
+67,00277d34,func_80C0D10C,match,0,mm's func_80C0D10C; the end of the animation is tested by FUN_0022dc60
+67,0051b44c,func_80950DB8,match,0,mm's func_80950DB8; one script sets unk_C4F4 of the play state the first time
+67,0051d0d4,func_80BC22F4,match,0,"mm's func_80BC22F4; other scripts with the troupe leader's mask, and both jugglers change their animations"
+67,0056b5e0,FUN_0056b5e0,match,0,mm's EnIk_Idle; unk_E84 is stored before the action (0x56B700)
+67,0030cbf8,EnIk_SetupWalk,match,0,"still matches with unk_E84 stored before the action, the order that FUN_0056b5e0 shows"
+67,0054bae0,FUN_0054bae0,match,0,mm's Boss07_Incarnation_SquattingDance; the voice changes every third time
+67,00270570,FUN_00270570,match,0,mm's EnPoSisters_SpinBackToVisible; unk_288 is tested against 0
+67,004ac530,FUN_004ac530,match,0,mm's Player_CsAction_40; it clears unk_89
+67,00226ed0,FUN_00226ed0,near_miss,12,"mm's Player_Action_15; 5 forms. The game leaves the stack for its call of FUN_0022df90 (0x226F9C). It matches with mm's early return turned into an else, whose only reason is the generated code, so that form is ruled out"
+67,0014f550,Play_Main,near_miss,3,"mm's Play_Main; 4 forms. The game sets 0 before 0x4000 (0x14F6A0). 1 off with the test negated, whose only reason is the generated code, so that form is ruled out"
+67,0033252c,func_80A0B290,near_miss,4,mm's func_80A0B290; 6 forms. The game compares the cutscene's frame another way (0x332630)
+67,005846a4,FUN_005846a4,near_miss,8,"mm's func_80953180 (EnHs); 6 forms. Two registers and two stores are the other way round (0x5846E0, 0x584774)"
+67,00385a74,EnMnk_Monkey_ApproachPlayer,near_miss,21,mm's EnMnk_Monkey_ApproachPlayer; 3 forms. The game shifts the type before it compares it (0x385AC0)
+67,0031b478,EnAnd_Init,near_miss,6,mm's EnAnd_Init; 4 forms. The game moves the actor before the play state (0x31B47C)
+67,004ecb84,ObjTokeidai_ExteriorGear_Draw,near_miss,4,mm's ObjTokeidai_ExteriorGear_Draw; 4 forms. The order of two arguments in two calls of FUN_0021f63c (0x4ECBD0)
+67,00347b54,ObjTokeidai_TowerClock_Init,near_miss,14,mm's ObjTokeidai_TowerClock_Init; 5 forms. The order of the first two stores and of the loads before home.pos (0x347B5C)
+67,0053c7f8,FUN_0053c7f8,near_miss,1,"mm's EnPoSisters_AimlessIdleFlying; 3 forms. The game has the word 0xFFFFFFFF after the last constant (0x53C954), which nothing in it loads; every other word is the same"
+67,00553be0,FUN_00553be0,near_miss,42,"mm's EnIk_Die; 4 forms. The registers of play and of the constants, and the arguments on the stack (0x553D18)"
+67,0023acdc,FUN_0023acdc,near_miss,4,"mm's Player_Action_38; 10 forms, which give two results, 4 and 19. The registers of the pad and of the button mask are the other way round (0x23AD6C)"
+67,004fd1e0,FUN_004fd1e0,near_miss,41,"like mm's func_800CBC84, with a radius; 7 forms. The size of the stack frame (0x4FD1F4). 39 off with the vector copied one component at a time"
