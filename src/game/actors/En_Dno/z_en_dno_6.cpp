@@ -4,7 +4,7 @@
  * of the profile at 0x673E10, and EnDno_OverrideLimbDraw, which it passes on (0x39695C). `this` is `self`. MM3D's:
  * - EnDno_Draw shows six meshes (0x39682C to 0x396870) and hides those that unk_452 leaves out (0x396874 to 0x396928),
  *   where mm's EnDno_PostLimbDraw leaves out the candle's and the parasol's limbs. Case 1 hides four, and mm
- *   leaves out five;
+ *   leaves out five. FUN_003e26bc is passed where mm passes EnDno_PostLimbDraw;
  * - with any other value than 0 to 4 all six stay shown (0x396884), where mm draws no limb;
  * - the skeleton's model is loaded once, for all of these (0x396824);
  * - it draws with SkelAnime_DrawOpa on the actor's modelMtx (0x396948);

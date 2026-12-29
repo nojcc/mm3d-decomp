@@ -6,8 +6,8 @@
  * EnSellnuts_OverrideLimbDraw does in mm, on the same conditions in the same order:
  * - it shows the meshes of the bags, the hat, the scalp and the hair (0x48279C to 0x4827E4) and hides those whose
  * display lists mm clears (0x482938 to 0x482A54);
- * - it shows mesh 7 for the wide eyes and mesh 6 for the others, and hides mesh 8 (0x4828EC to 0x48290C, 0x482A58 to
- *   0x482A8C), where mm picks one of two display lists;
+ * - it shows mesh 7 for the wide eyes and mesh 6 for the others, and hides the other of the two and mesh 8 (0x4828EC to
+ *   0x48290C, 0x482A58 to 0x482A8C), where mm picks one of two display lists;
  * - the skeleton's model is loaded once, for all of these (0x48278C);
  * - it draws with SkelAnime_DrawOpa on the actor's modelMtx (0x48292C), with FUN_00493f90 for the limbs (0x48291C),
  * which scales them and turns one by unk_344 (0x4940D8) as mm's EnSellnuts_TransformLimbDraw does. */

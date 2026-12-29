@@ -5,7 +5,7 @@
  * 5 (mm's 0x1E, 0x49C940), and playSpeed is 1.5 and 3 (mm's 1 and 2). The stores are in the game's order: unk_24A,
  * unk_24C, unk_250, unk_254, unk_26C, playSpeed and unk_25C (0x49C83C to 0x49C868); case 5 stores unk_24A after
  * playSpeed (0x49C948), case 3 stores unk_254 before unk_250, as mm does (0x49CA04), and cases 8 and 9 the other way
- * round (0x49C8D4, 0x49CA6C), where mm has unk_254 first. */
+ * round (it loads their constants in that order, 0x49C8C4, 0x49CA5C), where mm has unk_254 first. */
 #include "game/actors/En_Elf/z_en_elf.h"
 
 extern "C" {

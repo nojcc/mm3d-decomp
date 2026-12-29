@@ -5,8 +5,8 @@
  * EnBom_Init, MM3D's:
  * - it clears unk_A54, unk_A50 and unk_A4C and keeps the room's number (0x31C4A4 to 0x31C4BC);
  * - params 2 and 3 become 0, with unk_A50 1 and 2 (0x31C4C0 to 0x31C4DC);
- * - a negative powderKegTimer sets unk_A56 and is made positive (0x31C544 to 0x31C55C), and the keg then gets the saved
- *   rotation back unless unk_140F0 is set (0x31C560 to 0x31C588);
+ * - a negative powderKegTimer sets unk_A56, and the keg's own timer is made positive (0x31C544 to 0x31C55C); the keg
+ *   then gets the saved rotation back unless unk_140F0 is set (0x31C560 to 0x31C588);
  * - it makes the models, and a keg's skeleton (0x31C5A0, 0x31C5D4, 0x31C600);
  * - a bomb's timer is 105, mm's 70 (0x31C5E4);
  * - func_80872648 also sets unk_18 to 1 (0x31C690), and rotX to 0, mm's 0x4000 (0x31C69C).

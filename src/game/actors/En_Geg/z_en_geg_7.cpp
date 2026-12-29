@@ -1,8 +1,8 @@
 /* armcc 5.04 b82 matched TU. */
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Geg/z_en_geg.c. func_80BB16D0, with
- * `this` renamed `self`, is unchanged: every text id and its next one are mm's, and func_80BB26EC and func_80BB27D4
- * call it where mm's do. */
+ * `this` renamed `self`, is unchanged: every text id and its next one are mm's, and func_80BB26EC, func_80BB27D4,
+ * FUN_002695e4 and FUN_00269540 call it where mm's do. */
 #include "game/actors/En_Geg/z_en_geg.h"
 
 extern "C" {

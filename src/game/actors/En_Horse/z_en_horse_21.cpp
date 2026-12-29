@@ -4,7 +4,7 @@
  * 8 of the table at 0x679338, as in mm's D_8088911C. `this` is `self`; func_8087C1C0 is inlined. MM3D's:
  * - Animation_Change is FUN_0046bf8c and Animation_GetLastFrame FUN_00240c08, with animation 20 where mm has
  *   object_horse_link_child_Anim_00D4E8 (0x3DAC08, 0x3DAC20);
- * - while the animation plays, the step sound also plays on frames 10 and 20 (0x3DAC48 to 0x3DAC80);
+ * - while the animation plays, func_8087C1C0's running sound also plays on frames 10 and 20 (0x3DAC48 to 0x3DAC80);
  * - func_8087C1C0 plays its sounds at world.pos (0x3DAC98, 0x3DACAC), mm's at projectedPos. */
 #include "game/actors/En_Horse/z_en_horse.h"
 

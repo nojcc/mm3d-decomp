@@ -29,7 +29,7 @@ typedef struct EnElfbub {
     /* 0x258 */ f32 xScale;
     /* 0x25C */ f32 xyScale;
     /* 0x260 */ EnElfbubActionFunc actionFunc;
-    /* 0x264 */ void* model; // MM3D's
+    /* 0x264 */ struct Model* model; // MM3D's
 } EnElfbub;
 
 extern ColliderCylinderInit sEnElfbubCylinderInit; // 0x00675638, mm's sCylinderInit

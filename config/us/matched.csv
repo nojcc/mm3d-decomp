@@ -819,6 +819,7 @@ address,name,unit
 00173d20,SoundSource_UpdateAll,src/game/z_sound_source
 00174264,FUN_00174264,src/game/unsorted/black_screens_until_sfx_load_ends
 001743c0,FUN_001743c0,src/game/z_collision_check
+001743cc,CollisionCheck_ClearContext,src/game/z_collision_check
 00175828,Play_CreateSubCamera,src/game/z_play
 001758a4,FUN_001758a4,src/game/z_scene
 00175a50,Play_ClearCamera,src/game/z_play
@@ -1098,6 +1099,7 @@ address,name,unit
 001ae234,FUN_001ae234,src/game/unsorted/seq_player_mgr_wrappers
 001ae298,Audio_PlaySfx_MessageCancel,src/game/unsorted/sfx_mgr_wrappers
 001ae364,Interface_UpdateButtonAlphas,src/game/z_parameter
+001ae450,Interface_UpdateButtonAlphasByStatus,src/game/z_parameter
 001aedc0,FUN_001aedc0,src/game/unsorted/seq_player_mgr_wrappers
 001aee34,Audio_PlaySfx_MessageDecide,src/game/unsorted/sfx_mgr_wrappers
 001aef00,FUN_001aef00,src/game/unsorted/set_all_material_colors
@@ -1655,6 +1657,7 @@ address,name,unit
 0021eff4,Collider_ResetQuadAT,src/game/z_collision_check
 0021f030,FrameAdvance_IsEnabled,src/game/z_play
 0021f548,Interface_SetTatlCall,src/game/z_parameter
+0021fbd8,func_8083FCF0,src/game/z_player_15
 0021fd54,EffectSsBubble_Spawn,src/game/z_effect_soft_sprite_old_init
 0021fda4,FUN_0021fda4,src/game/unsorted/action_word_change
 0021fddc,FUN_0021fddc,src/game/unsorted/global_word_loads
@@ -2978,6 +2981,7 @@ address,name,unit
 0033101c,func_808AEF68,src/game/actors/En_Bombf/z_en_bombf
 0033106c,FUN_0033106c,src/game/unsorted/limb_22_angles_36c
 00331468,FUN_00331468,src/game/unsorted/limb_111_three_angles
+00331d10,func_8088D7F8,src/game/actors/En_Elf/z_en_elf_4
 00331ddc,func_80B93BE0,src/game/actors/En_Zog/z_en_zog
 00332028,FUN_00332028,src/game/actors/Obj_Um/z_obj_um_2
 00332084,ObjUm_StartCs,src/game/actors/Obj_Um/z_obj_um
@@ -2990,6 +2994,7 @@ address,name,unit
 003335f0,FUN_003335f0,src/game/actors/En_Tab/z_en_tab
 003335f4,Inventory_HasEmptyBottle,src/game/z_parameter
 00333954,Camera_GetFloorYLayer,src/game/z_camera
+00333a50,EnFsn_HandleConversationBackroom,src/game/actors/En_Fsn/z_en_fsn_8
 00333bdc,SubS_FillCutscenesList,src/game/z_sub_s
 00333c4c,FUN_00333c4c,src/game/unsorted/twinmold_floor
 00333d10,FUN_00333d10,src/game/unsorted/table_word_returns
@@ -4518,6 +4523,7 @@ address,name,unit
 0046b8f4,FUN_0046b8f4,src/game/unsorted/limb_matrix_callbacks
 0046bb44,FUN_0046bb44,src/game/unsorted/clear_word_12c_of_sub_128
 0046bb58,FUN_0046bb58,src/game/unsorted/cutscene_state_3_clear
+0046bcc8,FUN_0046bcc8,src/game/unsorted/mtx_translate_rotate_zyx
 0046bedc,FUN_0046bedc,src/game/unsorted/save_flag_12cb_and_kill
 0046bf8c,FUN_0046bf8c,src/game/z_skelanime
 0046bf94,FUN_0046bf94,src/game/unsorted/player_look_flags

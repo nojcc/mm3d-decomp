@@ -2,8 +2,8 @@
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/code/z_player_lib.c. Function bodies unchanged but for
  * MM3D's in func_80122F28: `doorType < PLAYER_DOORTYPE_NONE` for mm's `<= PLAYER_DOORTYPE_TALKING`, and the second
- * argument to CutsceneManager_Queue (0). Player_InBlockingCsMode is static here (MM3D inlines it into Player_InCsMode)
- * and also tests PLAYER_STATE1_200. FUN_0020a72c (NON_MATCHING) is MM3D's Player_SetModels, with
+ * argument to CutsceneManager_Queue (0). Player_InBlockingCsMode is static here (MM3D inlines it into
+ * Player_InCsMode). FUN_0020a72c (NON_MATCHING) is MM3D's Player_SetModels, with
  * Player_SetModelsForHoldingShield, Player_IsHoldingTwoHandedWeapon and Player_IsGoronOrDeku inlined; its shield test
  * reads `itemAction < PLAYER_IA_NONE` for mm's `<= PLAYER_IA_MINUS1`, and the player's display list groups are
  * pointers (sPlayerDListGroups[type] + D_801F59E0). FUN_001f5494 is mm's Player_MaskIdToItemId, unchanged; its table
