@@ -98,7 +98,8 @@ typedef struct UnkData_006890F4 {
     /* 0x30 */ f32 unk_30;
     /* 0x34 */ f32 unk_34; // FUN_0051104c keeps the clamped position in it and unk_38
     /* 0x38 */ f32 unk_38;
-    /* 0x3C */ char unk_3C[0x8];
+    /* 0x3C */ f32 unk_3C; // FUN_0018e9f0 stores a thirtieth of the way from unk_2C to unk_34 in it and unk_40
+    /* 0x40 */ f32 unk_40;
     /* 0x44 */ f32 unk_44; // FUN_001e4388 sets it with unk_48 when asked
     /* 0x48 */ f32 unk_48;
     /* 0x4C */ u16 unk_4C; // FUN_004cde68 sets it with unk_4E

@@ -98,4 +98,28 @@ void EnBigslime_FrozenFall(EnBigslime* self, PlayState* play) {
         FUN_0040d554(self, play);
     }
 }
+
+#ifdef NON_MATCHING
+// The intro's jump: MM3D also waits for the camera's step 14 (0x2806B8). 7 words off: the game sets the 0 of
+// skelAnime.unk_89 again in each branch (0x2806A0, 0x280704).
+static void EnBigslime_SetupCutsceneNoticePlayer(EnBigslime* self) {
+    FUN_00512ba4(&self->skelAnime, 24);
+    self->skelAnime.unk_89 = 0;
+    self->noticeTimer = 38;
+    self->actionFunc = FUN_00280734;
+}
+
+void EnBigslime_CutsceneStartBattle(EnBigslime* self, PlayState* play) {
+    FUN_0033bdf8(self, play);
+    if (self->isAnimFinished) {
+        EnBigslime_SetupCutsceneNoticePlayer(self);
+    } else if (!self->isInitJump && Math_ScaledStepToS(&self->gekkoRot.y, self->actor.yawTowardsPlayer, 0x200) &&
+               (self->unk_3F28 == 14)) {
+        FUN_0050f550(&self->skelAnime, (AnimationHeader*)4);
+        self->skelAnime.unk_89 = 0;
+        EnBigslime_GekkoSfxOutsideBigslime(self, NA_SE_EN_FROG_JUMP);
+        self->isInitJump = true;
+    }
+}
+#endif
 }

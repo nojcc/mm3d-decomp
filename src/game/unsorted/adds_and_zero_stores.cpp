@@ -15,6 +15,10 @@ struct Unk6A40B0 {
 Unk1F202C::Unk1F202C() : unk_0(0), unk_4(0) {
 }
 
+// Not in the game: the linker put NOPs in place of its calls.
+Unk1F202C::~Unk1F202C() {
+}
+
 extern "C" {
 
 void FUN_00109554(char* self) {

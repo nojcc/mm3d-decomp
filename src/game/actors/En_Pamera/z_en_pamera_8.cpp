@@ -13,4 +13,17 @@ void func_80BD8CCC(EnPamera* self) {
     Actor_ChangeAnimationByInfo2(&self->skelAnime, sEnPameraAnimationInfo, self->animIndex);
     self->actionFunc = func_80BD8D1C;
 }
+
+#ifdef NON_MATCHING
+// The PostLimbDraw: keeps the head's place in the focus. 7 words off: the registers
+// that keep the arguments, and the static's addresses, which only the build knows.
+void FUN_002bcff4(void* arg0, s32 limbIndex, MtxF* mtx, Actor* thisx) {
+    static Vec3fCtor D_80BDA5F0(1000.0f, 0.0f, 0.0f);
+    EnPamera* self = (EnPamera*)thisx;
+
+    if (limbIndex == PAMELA_LIMB_HEAD) {
+        FUN_00224540(&self->actor.focus.pos, mtx, &D_80BDA5F0);
+    }
+}
+#endif
 }

@@ -134,6 +134,7 @@ typedef struct PlayerOverrideInputEntry {
 #define PLAYER_STATE1_2 (1 << 1)
 #define PLAYER_STATE1_20 (1 << 5)
 #define PLAYER_STATE1_TALKING (1 << 6)
+#define PLAYER_STATE1_100 (1 << 8)
 #define PLAYER_STATE1_DEAD (1 << 7)
 #define PLAYER_STATE1_CARRYING_ACTOR (1 << 11)
 #define PLAYER_STATE1_CHARGING_SPIN_ATTACK (1 << 12)
@@ -202,6 +203,7 @@ typedef s32 (*PlayerUpperActionFunc)(struct Player* self, struct PlayState* play
 #define PLAYER_ANIMGROUP_walk 1
 #define PLAYER_ANIMGROUP_wait2waitR 6
 #define PLAYER_ANIMGROUP_45_turn 25
+#define PLAYER_ANIM_ADJUSTED_SPEED (2.0f / 3.0f) // mm's
 #define PLAYER_ANIM_NORMAL_SPEED (3.0f / 3.0f)
 
 // From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64player.h: PlayerModelType, the ones read so far.
@@ -322,9 +324,9 @@ typedef struct Player {
     /* 0x1F8 */ u8 currentShield; // PLAYER_SHIELD_*
     /* 0x1F9 */ s8 currentBoots;  // PLAYER_BOOTS_* (func_801242B4)
     /* 0x1FA */ s8 heldItemButton;
-    /* 0x1FB */ s8 heldItemAction; // PLAYER_IA_*
-    /* 0x1FC */ u8 heldItemId;     // ITEM_*
-    /* 0x1FD */ char unk_1FD[0x1];
+    /* 0x1FB */ s8 heldItemAction;      // PLAYER_IA_*
+    /* 0x1FC */ u8 heldItemId;          // ITEM_*
+    /* 0x1FD */ s8 prevBoots;           // mm's
     /* 0x1FE */ s8 itemAction;          // PLAYER_IA_*
     /* 0x1FF */ uint8_t transformation; // PLAYER_FORM_*
     /* 0x200 */ char unk_200[0x4];
@@ -335,7 +337,9 @@ typedef struct Player {
     /* 0x209 */ u8 rightHandType; // PLAYER_MODELTYPE_*
     /* 0x20A */ u8 sheathType;    // PLAYER_MODELTYPE_*
     /* 0x20B */ u8 currentMask;   // PLAYER_MASK_*
-    /* 0x20C */ char unk_20C[0x4];
+    /* 0x20C */ char unk_20C[0x1];
+    /* 0x20D */ u8 prevMask; // mm's
+    /* 0x20E */ char unk_20E[0x2];
     /* 0x210 */ void** rightHandDLists;
     /* 0x214 */ void** leftHandDLists;
     /* 0x218 */ void** sheathDLists;
@@ -443,7 +447,9 @@ typedef struct Player {
     /* 0x11EB6 */ s16 turnRate; // mm's
     /* 0x11EB8 */ char unk_11EB8[0xE];
     /* 0x11EC6 */ u8 textboxBtnCooldownTimer; // mm's is an s8
-    /* 0x11EC7 */ char unk_11EC7[0xB];
+    /* 0x11EC7 */ char unk_11EC7[0x6];
+    /* 0x11ECD */ u8 unk_11ECD; // FUN_00227a68 sets it to 60, or 10
+    /* 0x11ECE */ char unk_11ECE[0x4];
     /* 0x11ED2 */ s16 fallDistance; // mm's, at mm's offset plus 0x11368 like turnRate
     /* 0x11ED4 */ char unk_11ED4[0x8];
     /* 0x11EDC */ s32 unk_11EDC; // the floor's kind: FUN_00220374 picks its dust by it
@@ -476,7 +482,11 @@ typedef struct Player {
     /* 0x12A3C */ MtxF* unk_12A3C; // FUN_0059c1e0 lights materials through it
     /* 0x12A40 */ char unk_12A40[0x54];
     /* 0x12A94 */ f32 unk_12A94; // how far that reaches
-    /* 0x12A98 */ char unk_12A98[0x52];
+    /* 0x12A98 */ char unk_12A98[0x9];
+    /* 0x12AA1 */ u8 unk_12AA1; // FUN_001ddfb0 sets it to 29
+    /* 0x12AA2 */ char unk_12AA2[0x42];
+    /* 0x12AE4 */ f32 unk_12AE4; // FUN_001ddfb0: 1 - curFrame / endFrame
+    /* 0x12AE8 */ char unk_12AE8[0x2];
     /* 0x12AEA */ s16 unk_12AEA; // an actor id; FUN_0059c4f0 resets it to -1 when it matches
     /* 0x12AEC */ char unk_12AEC[0x1];
     /* 0x12AED */ u8 unk_12AED; // flags FUN_00231fc8 ORs in (8 from the cutscene manager)

@@ -26,18 +26,29 @@ typedef void (*EnGoActionFunc)(struct EnGo*, PlayState*);
 
 typedef struct EnGo {
     /* 0x0000 */ Actor actor;
-    /* 0x01F8 */ char unk_1F8[0x30C];
+    /* 0x01F8 */ char unk_1F8[0x280];
+    /* 0x0478 */ void* unk_478;
+    /* 0x047C */ void* unk_47C[0x20];
+    /* 0x04FC */ void* unk_4FC;
+    /* 0x0500 */ void* unk_500;
     /* 0x0504 */ EnGoActionFunc actionFunc;
     /* 0x0508 */ char unk_508[0x60];
     /* 0x0568 */ ColliderCylinder colliderCylinder;
-    /* 0x05C0 */ char unk_5C0[0x854];
+    /* 0x05C0 */ char unk_5C0[0x6C];
+    /* 0x062C */ s8 taisouObjectSlot;
+    /* 0x062D */ s8 hakuginDemoObjectSlot;
+    /* 0x062E */ char unk_62E[0x7E6];
     /* 0x0E14 */ u16 actionFlags;
     /* 0x0E16 */ char unk_E16[0xA];
     /* 0x0E20 */ f32 iceBlockScale;
     /* 0x0E24 */ f32 iceBlockAlpha;
-    /* 0x0E28 */ char unk_E28[0x7D8];
+    /* 0x0E28 */ char unk_E28[0x7D0];
+    /* 0x15F8 */ void* unk_15F8;
+    /* 0x15FC */ char unk_15FC[0x4];
 } EnGo; // size = 0x1600
 
+void EnGo_Init(Actor* thisx, PlayState* play);    // 0x2DF1FC
+void FUN_0051ba64(EnGo* self, PlayState* play);   // 0x51BA64
 void EnGo_Frozen(EnGo* self, PlayState* play);    // 0x51BA08
 void EnGo_AwaitThaw(EnGo* self, PlayState* play); // 0x36C7C0
 void EnGo_Thaw(EnGo* self, PlayState* play);      // 0x51C2D4

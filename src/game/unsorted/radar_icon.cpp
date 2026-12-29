@@ -1,10 +1,30 @@
 /* armcc 5.04 b82 matched TU. */
 /* The object at 0x727970. FUN_001114e0 (0x1114E0) steps it: it takes the texture that has loaded, moves unk_82C a
  * fifth of the way to unk_830 and counts unk_834 to 60. FUN_0012b4f0 (0x12B4F0) frees what it holds and loads
- * rom:/menu/map/radar_icon.ctxb. Written from the game's code. */
+ * rom:/menu/map/radar_icon.ctxb. Written from the game's code.
+ * The destructor (0x161094) frees the same things as FUN_0012b4f0; the calls on unk_05C are NOPs in the game
+ * (0x161100, 0x161130). */
 #include "global.h"
 #include "unk_singletons_656b44.h"
 #include "sdk/error.h"
+
+Unk727970::~Unk727970() {
+    if (unk_828 != NULL) {
+        FUN_001b6574(FUN_001df8b8(), unk_828);
+        unk_828 = NULL;
+    }
+    if (request != NULL) {
+        FUN_0012b214(request);
+        FUN_001de154(request);
+        request = NULL;
+    }
+    if (unk_836) {
+        list.FUN_001c449c();
+        RemovedCall(&unk_05C);
+        FUN_00166cc4(&texture);
+        unk_836 = 0;
+    }
+}
 
 extern "C" {
 

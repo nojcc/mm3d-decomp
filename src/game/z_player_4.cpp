@@ -228,4 +228,75 @@ void FUN_0023d798(Player* self, PlayState* play) {
         Player_AnimSfx_PlayVoice(self, 0x10007F9);
     }
 }
+
+#ifdef NON_MATCHING
+// mm's Player_Action_90. 6 words off: the registers of the mask's 0 and the boots' 1.
+void FUN_001ddfb0(Player* self, PlayState* play) {
+    self->stateFlags2 |= PLAYER_STATE2_40;
+
+    PlayerAnimation_Update(play, &self->skelAnime);
+    self->unk_12AE4 = 1.0f - (self->skelAnime.unk_3C.curFrame / self->skelAnime.unk_3C.endFrame);
+
+    if (!(self->stateFlags1 & PLAYER_STATE1_100)) {
+        self->prevMask = self->currentMask;
+
+        gCommonData.save.unk_0000 = self->currentMask = PLAYER_MASK_NONE;
+
+        self->currentBoots = 1;
+        self->prevBoots = 1;
+        func_80123140(play, self);
+        FUN_001e62f0(&self->actor, play, -6.0f);
+        self->unk_12AE4 = 0.0f;
+        self->unk_12AA1 = 29;
+    }
+}
+#endif
+
+#ifdef NON_MATCHING
+// mm's func_808411D4. 8 words off: the registers of the two differences (0x1EAB60).
+s32 FUN_001eab48(PlayState* play, Player* self, f32* arg2, s32 arg3) {
+    s32 sp2C = sqrtf(SQ(self->unk_3A0.x - self->actor.world.pos.x) + SQ(self->unk_3A0.z - self->actor.world.pos.z));
+    s16 var_v1 = Math_Vec3f_Yaw(&self->actor.world.pos, &self->unk_3A0);
+    if (sp2C < arg3) {
+        *arg2 = 0.0f;
+        var_v1 = self->actor.shape.rot.y;
+    }
+    if (FUN_001efa70(play, self, NULL, *arg2, var_v1, 2)) {
+        return 0;
+    }
+    return sp2C;
+}
+#endif
+
+#ifdef NON_MATCHING
+// mm's PlayerAnimation_Change: here the skeleton's virtual change.
+static inline void PlayerAnimation_Change(PlayState* play, SkelAnime* skelAnime, s32 animIndex, f32 playSpeed,
+                                          f32 startFrame, f32 endFrame, u8 mode, f32 morphFrames) {
+    skelAnime->vfunc_1C(play, (struct AnimationHeader*)animIndex, mode, playSpeed, startFrame, endFrame, morphFrames);
+}
+
+// 5 words off: the order of the animation's arguments (0x227AD0) and the register of the 0 in
+// unk_89 (0x227AF4).
+void FUN_00227a68(Player* self, PlayState* play) {
+    self->stateFlags2 |= (PLAYER_STATE2_20 | PLAYER_STATE2_40);
+
+    if (self->skelAnime.unk_3C.animation != (struct AnimationHeader*)218) {
+        self->unk_11ECD = 60;
+    }
+
+    if (PlayerAnimation_Update(play, &self->skelAnime)) {
+        if (self->skelAnime.unk_3C.animation == (struct AnimationHeader*)218) {
+            FUN_002265d0(self, play);
+        } else {
+            PlayerAnimation_Change(play, &self->skelAnime, 218, PLAYER_ANIM_ADJUSTED_SPEED, 0.0f,
+                                   FUN_00224424(&self->skelAnime, (struct AnimationHeader*)218), ANIMMODE_ONCE, -3.0f);
+            SkelAnime_SetUnk89(&self->skelAnime, 0);
+            self->yaw = self->actor.shape.rot.y;
+            self->unk_11ECD = 10;
+        }
+    }
+
+    func_808345A8(self);
+}
+#endif
 }

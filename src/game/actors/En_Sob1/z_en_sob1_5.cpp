@@ -96,4 +96,22 @@ void EnSob1_Walk(EnSob1* self, PlayState* play) {
     Actor_MoveWithGravity(&self->actor);
     EnSob1_Walking(self, play);
 }
+
+#ifdef NON_MATCHING
+// It keeps the three items at a scale of 0.2f and draws the cursor's models. 6 words off: the registers of the first
+// call's 0 (0x24756C).
+void EnSob1_ZoraShopkeeper_Draw(Actor* thisx, PlayState* play) {
+    EnSob1* self = (EnSob1*)thisx;
+    s32 i;
+
+    SkelAnime_DrawOpa(&self->skelAnime, &self->actor.modelMtx, (void*)FUN_00318768, NULL, &self->actor, 0);
+    for (i = 0; i < ARRAY_COUNT(self->items); i++) {
+        self->items[i]->actor.scale.x = 0.2f;
+        self->items[i]->actor.scale.y = 0.2f;
+        self->items[i]->actor.scale.z = 0.2f;
+    }
+    FUN_003b75b8(play, self->unk_CDC, &self->cursorPos, self->drawCursor, self->unk_C14);
+    FUN_004b9bdc(play, self);
+}
+#endif
 }

@@ -21,8 +21,8 @@ void FUN_002d296c(char* self) {
     *(void**)(self + 504) = (void*)ObjMure_CulledState;
 }
 
-void FUN_003ec8fc(char* self) {
-    *(void**)(self + 524) = (void*)ObjSwitch_EyeSwitchClosing;
+void FUN_003ec8fc(ObjSwitch* self) {
+    self->actionFunc = ObjSwitch_EyeSwitchClosing;
 }
 
 void FUN_00416f38(char* self) {

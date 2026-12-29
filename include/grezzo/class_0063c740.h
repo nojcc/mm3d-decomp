@@ -28,7 +28,8 @@ struct Unk5FB598 {
 };
 
 struct Unk1F202C {
-    Unk1F202C(); // 0x1F202C
+    Unk1F202C();  // 0x1F202C
+    ~Unk1F202C(); // one instruction: the linker removed every call
 
     /* 0x0 */ s32 unk_0;
     /* 0x4 */ s32 unk_4;

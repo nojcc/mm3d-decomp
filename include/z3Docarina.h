@@ -216,7 +216,8 @@ class OcarinaMgr {
     /* 0x23 */ u8 unk_23;
     /* 0x24 */ char unk_24[0x8];
     /* 0x2C */ u16 unk_2C;
-    /* 0x2E */ char unk_2E[0x6];
+    /* 0x2E */ char unk_2E[0x2];
+    /* 0x30 */ u32 unk_30;
     /* 0x34 */ OcarinaStaff playingStaff;
     /* 0x37 */ OcarinaStaff playbackStaff;
     /* 0x3A */ OcarinaStaff recordingStaff;
@@ -225,8 +226,13 @@ class OcarinaMgr {
     /* 0x4C */ u32 unk_4C;
     /* 0x50 */ char unk_50[0x18];
     /* 0x68 */ u8 unk_68; // mm's D_801D8530
-    /* 0x69 */ char unk_69[0x1E];
+    /* 0x69 */ u8 unk_69;
+    /* 0x6A */ char unk_6A[0x1D];
     /* 0x87 */ u8 unk_87;
+    /* 0x88 */ char unk_88[0xC8];
+    /* 0x150 */ u32 unk_150[OCARINA_SONG_MAX]; // cleared by 0x1CA3E4 and the constructor
+    /* 0x1B0 */ char unk_1B0[0x10];
+    /* 0x1C0 */ u8 unk_1C0;
 };
 #endif
 

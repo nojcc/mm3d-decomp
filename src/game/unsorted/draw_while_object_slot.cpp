@@ -25,4 +25,15 @@ void FUN_003cd258(Unk3CD258* self, PlayState* play) {
         }
     }
 }
+
+#ifdef NON_MATCHING
+// Turns limb 1 by the actor's yaw, as mm's EnDoor_OverrideLimbDraw does. 7 words off: the second
+// row's loads (0x26B7B0).
+s32 FUN_0026b748(PlayState* play, s32 limbIndex, MtxF* mtx, Actor* thisx) {
+    if (limbIndex == 1) {
+        Mtx_RotateZS(mtx, thisx->world.rot.y, MTXMODE_APPLY);
+    }
+    return false;
+}
+#endif
 }

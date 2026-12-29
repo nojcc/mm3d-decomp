@@ -65,8 +65,12 @@ typedef enum ObjSwitchSubType {
 #define OBJ_SWITCH_GET_TYPE(thisx) ((thisx)->params & 7)
 #define OBJ_SWITCH_GET_SUBTYPE(thisx) ((thisx)->params >> 4 & 7)
 #define OBJ_SWITCH_GET_SWITCH_FLAG(thisx) ((thisx)->params >> 8 & 0x7F)
+#define OBJ_SWITCH_IS_FROZEN(thisx) ((thisx)->params >> 7 & 1)
+#define OBJ_SWITCH_UNSET_FROZEN(thisx) ((thisx)->params &= ~(1 << 7))
 
 void ObjSwitch_SetSwitchFlagState(ObjSwitch* self, PlayState* play, s32 setFlag); // 0x3477E4
+s32 FUN_002f1afc(ObjSwitch* self);                                                // 0x2F1AFC: mm's IsEyeSwitchHit
+void FUN_003ec8fc(ObjSwitch* self);                                               // 0x3EC8FC
 void ObjSwitch_TryPlayCutscene(ObjSwitch* self, PlayState* play);                 // 0x2D22A4
 void ObjSwitch_LargeFloorSwitchPushDown(ObjSwitch* self, PlayState* play);        // 0x345BC4
 void ObjSwitch_FloorSwitchUp(ObjSwitch* self, PlayState* play);                   // 0x288C40

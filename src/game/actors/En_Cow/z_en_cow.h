@@ -9,6 +9,8 @@
 extern "C" {
 #endif
 
+#define COW_LIMB_HEAD 1 // MM3D's number
+
 struct EnCow;
 
 typedef void (*EnCowActionFunc)(struct EnCow*, PlayState*);

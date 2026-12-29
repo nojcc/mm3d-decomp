@@ -10,6 +10,8 @@
 #define OBJECT_OKUTA 0x5 // MM3D's (En_Okuta's profile and EffectSsHahen_SpawnBurst)
 #define OBJECT_MSMO 0x16 // the Moon's Mask
 #define OBJECT_GI_HEARTS 0x96
+#define OBJECT_TAISOU 0x1D8
+#define OBJECT_HAKUGIN_DEMO 0x1F7
 #define OBJECT_GI_GOLONMASK 0x119
 #define OBJECT_GI_ZORAMASK 0x11A
 #define OBJECT_GI_MASK15 0x20B

@@ -20,4 +20,17 @@ void EnCow_TalkEnd(EnCow* self, PlayState* play) {
         }
     }
 }
+
+#ifdef NON_MATCHING
+// The PostLimbDraw: keeps the head's place in the focus. 8 words off: the registers
+// that keep the arguments, and the static's addresses, which only the build knows.
+void FUN_002bba80(void* arg0, s32 limbIndex, MtxF* mtx, Actor* thisx) {
+    static Vec3fCtor D_8099D63C(0.0f, -1300.0f, 1100.0f);
+    EnCow* self = (EnCow*)thisx;
+
+    if (limbIndex == COW_LIMB_HEAD) {
+        FUN_00224540(&self->actor.focus.pos, mtx, &D_8099D63C);
+    }
+}
+#endif
 }

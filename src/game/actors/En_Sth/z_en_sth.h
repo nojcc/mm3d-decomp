@@ -40,6 +40,9 @@ typedef struct EnSth {
 #define STH_ANIM_LOOK_AROUND 5
 #define STH_ANIM_MAX 8
 
+#define STH_LIMB_HEAD 9 // MM3D's numbers
+#define AHG_LIMB_HEAD 14
+
 #define SPIDER_HOUSE_TOKENS_REQUIRED 30
 
 extern u16 sSthOceanspiderhousePanicText[];              // 0x00683CC4

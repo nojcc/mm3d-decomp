@@ -14763,3 +14763,26 @@ run,address,name,outcome,words_off,reason
 58,0027629c,func_80AECA90,near_miss,4,"mm's func_80AECA90, which also closes the message window; 5 forms, one with the close as an inline helper. The registers of 0 and msgMode's address differ (0x2762B4)"
 58,003a80c8,EnSth_Draw,near_miss,5,"mm's EnSth_Draw with material colours for segments; 4 forms. The registers of params and the stacked 0 differ (0x3A8128, 0x3A8158)"
 58,001561f0,FUN_001561f0,near_miss,2,"makes a frame heap in a buffer and adds its first frame, freeing an old one as 0x14056C does; on 4.1, with the freeing written out, as a destructor and as that call"
+59,0014d638,FUN_0014d638,match,0,"the end of mm's Room_SetupFirstRoom, a function of its own here; the room is asked for with a fourth argument, again and again until it is taken (0x14D6B8 to 0x14D6F0)"
+59,001ca3e4,FUN_001ca3e4,match,0,mm's AudioOcarina_ResetAndMute and AudioOcarina_ResetStaffs; the banks are muted with no test of the audio spec (0x1CA41C) and the volumes aren't restored
+59,00161094,Unk727970_Dtor,match,0,"frees what FUN_0012b4f0 frees, then destroys the members; the calls on unk_05C are NOPs (0x161100, 0x161130)"
+59,0020aad4,FUN_0020aad4,near_miss,6,"one part table for each transformation; 5 forms, one with a single table indexed by case. The constants are reached from 0x626438, 0x14 bytes before them, as in FUN_0020aa38"
+59,0014de64,FUN_0014de64,near_miss,4,"builds the sky's three parts in place and asks for its file; 4 forms, the archive as bytes and as a member. The order of the first moves differs (0x14DE68)"
+59,0017db80,FUN_0017db80,near_miss,8,"sets a texture's state from its description; 4 forms. The order of the arguments' loads differs (0x17DBC8, 0x17DBDC)"
+59,0018e9f0,FUN_0018e9f0,near_miss,4,sets the map's room and how far its position moves each frame; the position as two floats and as a pair
+59,001ddfb0,FUN_001ddfb0,near_miss,6,mm's Player_Action_90; the registers of the mask's 0 and the boots' 1 differ (0x1DE008)
+59,001eab48,FUN_001eab48,near_miss,8,"mm's func_808411D4, with mm's xDiff and yDiff and without; the registers of the two differences differ (0x1EAB60)"
+59,00227a68,FUN_00227a68,near_miss,5,mm's action with the animation 218 and times for 30 frames a second; 4 forms. The order of the animation's arguments differs (0x227AD0)
+59,0026b748,FUN_0026b748,near_miss,7,mm's EnDoor_OverrideLimbDraw's body with Mtx_RotateZS; the loads of the matrix's second row differ (0x26B7B0)
+59,002e6714,FUN_002e6714,near_miss,43,"mm's EnPr_OverrideLimbDraw with Mtx_RotateYS, a call where the game has the rotation inlined; 4 forms. Written out inline it is 6 off"
+59,002f0688,FUN_002f0688,near_miss,7,mm's EnOsn_OverrideLimbDraw with Mtx_RotateXS; the game reaches both fields from 0x400 into the actor (0x2F0694)
+59,002bba80,FUN_002bba80,near_miss,8,mm's EnCow_PostLimbDraw with a static built on first use; the registers that keep the arguments differ (0x2BBA88)
+59,002bcca8,FUN_002bcca8,near_miss,8,mm's EnMk_PostLimbDraw with a static built on first use; the registers that keep the arguments differ (0x2BCCB0)
+59,002bcff4,FUN_002bcff4,near_miss,7,mm's EnPamera_PostLimbDraw with a static built on first use; the registers that keep the arguments differ (0x2BCFFC)
+59,002bc70c,FUN_002bc70c,near_miss,8,mm's EnHs_PostLimbDraw with a static built on first use; the registers that keep the arguments differ (0x2BC714)
+59,002bd3c0,FUN_002bd3c0,near_miss,8,mm's EnSth_PostLimbDraw with a static built on first use; the registers that keep the arguments differ (0x2BD3C8)
+59,00247564,EnSob1_ZoraShopkeeper_Draw,near_miss,6,mm's EnSob1_ZoraShopkeeper_Draw with MM3D's cursor calls; the registers of the first call's 0 differ (0x24756C)
+59,00280678,EnBigslime_CutsceneStartBattle,near_miss,7,"mm's EnBigslime_CutsceneStartBattle, which also waits for the camera's step 14 (0x2806B8); the game sets the 0 of unk_89 in each branch (0x2806A0)"
+59,002df1fc,EnGo_Init,near_miss,8,"mm's EnGo_Init, which also clears the models; the registers of play and 0 differ (0x2DF204)"
+59,0025fdd0,ObjSwitch_EyeSwitchClosed,near_miss,7,"mm's ObjSwitch_EyeSwitchClosed, which also reports the hit; the order in which params and the action are stored differs (0x25FE18)"
+59,00288e50,ObjSwitch_EyeSwitchOpen,near_miss,8,"mm's ObjSwitch_EyeSwitchOpen, which also reports the hit; 3 forms. The register of the actor differs (0x288E5C)"

@@ -33,7 +33,8 @@ typedef struct EnSob1 {
     /* 0x2E8 */ Path* path;
     /* 0x2EC */ s32 waypoint;
     /* 0x2F0 */ s16 delayTimer;
-    /* 0x2F2 */ char unk_2F2[0x6];
+    /* 0x2F2 */ char unk_2F2[0x4];
+    /* 0x2F6 */ s16 unk_2F6; // the angle FUN_00318768 turns limb 9 by
     /* 0x2F8 */ s16 headRotTarget;
     /* 0x2FA */ char unk_2FA[0x8F2];
     /* 0xBEC */ s16 eyeTexIndex;
@@ -43,7 +44,9 @@ typedef struct EnSob1 {
     /* 0xC00 */ s32 stickAccumX;
     /* 0xC04 */ char unk_C04[0x4];
     /* 0xC08 */ u8 unk_C08; // MM3D's: the cursor moves left or right only while it is set
-    /* 0xC09 */ char unk_C09[0x24];
+    /* 0xC09 */ char unk_C09[0xB];
+    /* 0xC14 */ f32 unk_C14; // FUN_003b75b8's scale
+    /* 0xC18 */ char unk_C18[0x15];
     /* 0xC2D */ u8 drawCursor;
     /* 0xC2E */ u8 cursorIndex;
     /* 0xC2F */ char unk_C2F[0x1];
@@ -64,6 +67,10 @@ typedef struct EnSob1 {
     /* 0xCC7 */ char unk_CC7[0x1];
     /* 0xCC8 */ EnSob1XZRange posXZRange;
     /* 0xCD8 */ s16 shopType;
+    /* 0xCDA */ char unk_CDA[0x2];
+    /* 0xCDC */ Model* unk_CDC[4]; // the cursor's models (FUN_003b75b8)
+    /* 0xCEC */ char unk_CEC[0x8];
+    /* 0xCF4 */ Vec3f cursorPos;
 } EnSob1;
 
 typedef enum EnSob1CutsceneState {
@@ -78,6 +85,10 @@ typedef enum EnSob1ShopType {
     /* 2 */ BOMB_SHOP,
     /* 3 */ GORON_SHOP_SPRING
 } EnSob1ShopType;
+s32 FUN_00318768(PlayState* play, s32 limbIndex, MtxF* mtx, Actor* thisx);          // 0x318768
+void FUN_003b75b8(PlayState* play, Model** models, Vec3f* pos, u8 draw, f32 scale); // 0x3B75B8
+void FUN_004b9bdc(PlayState* play, EnSob1* self);                                   // 0x4B9BDC
+void EnSob1_ZoraShopkeeper_Draw(Actor* thisx, PlayState* play);                     // 0x247564
 
 void EnSob1_Walk(EnSob1* self, PlayState* play);               // 0x2EAD1C
 void FUN_0036fc14(EnSob1* self, PlayState* play);              // 0x36FC14, where mm sets EnSob1_EndWalk

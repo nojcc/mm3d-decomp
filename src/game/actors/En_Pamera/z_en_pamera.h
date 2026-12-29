@@ -9,6 +9,8 @@
 extern "C" {
 #endif
 
+#define PAMELA_LIMB_HEAD 8 // MM3D's number
+
 struct EnPamera;
 
 typedef void (*EnPameraActionFunc)(struct EnPamera*, PlayState*);

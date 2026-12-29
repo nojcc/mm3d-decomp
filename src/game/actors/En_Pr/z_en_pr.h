@@ -24,7 +24,8 @@ typedef struct EnPr {
     /* 0x636 */ s16 unk_20A;
     /* 0x638 */ char unk_638[0x2];
     /* 0x63A */ s16 unk_20E;
-    /* 0x63C */ char unk_63C[0x6];
+    /* 0x63C */ char unk_63C[0x4];
+    /* 0x640 */ s16 unk_214; // mm's name, after its offset there
     /* 0x642 */ s16 unk_216;
     /* 0x644 */ char unk_644[0x4];
     /* 0x648 */ s32 animIndex;

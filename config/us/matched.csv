@@ -425,7 +425,7 @@ address,name,unit
 00140600,FUN_00140600,src/sdk/first_of_queue
 00140640,FUN_00140640,src/game/unsorted/global_word_loads
 00140650,Unk63BA7C_Ctor,src/game/grezzo/class_0063ba7c
-001407c0,FUN_001407c0,src/game/unsorted/clear_returns_self
+001407c0,Unk79CEC0_Ctor,src/game/unsorted/unk_79cec0
 00140804,FUN_00140804,src/game/unsorted/leave_critical_section
 00140960,FUN_00140960,src/game/grezzo/class_0063bce4_3
 00140b10,Graph_RunBoundCmdlist,src/game/unsorted/swap_command_lists
@@ -498,6 +498,7 @@ address,name,unit
 0014960c,FUN_0014960c,src/game/unsorted/pointer_inits
 0014c324,THA_AllocTailAlign16,src/game/TwoHeadArena
 0014c340,FUN_0014c340,src/game/z_scene
+0014d638,FUN_0014d638,src/game/z_room
 0014d700,FUN_0014d700,src/game/unsorted/command_list
 0014d774,FUN_0014d774,src/game/unsorted/unlink_entry_reset_10
 0014db3c,FUN_0014db3c,src/game/unsorted/stop_sound_6a0de4
@@ -673,6 +674,7 @@ address,name,unit
 00160b9c,FUN_00160b9c,src/game/unsorted/arena_tail_alloc_13618
 00160bc4,FUN_00160bc4,src/game/unsorted/command_list
 00160e94,FUN_00160e94,src/game/grezzo/file_request
+00161094,Unk727970_Dtor,src/game/unsorted/radar_icon
 00161148,FUN_00161148,src/game/unsorted/play_11008_release_blocks
 00161234,FUN_00161234,src/game/unsorted/unk_63a230_instance
 0016155c,FUN_0016155c,src/game/unsorted/table_6a0dec_by_byte
@@ -1250,7 +1252,7 @@ address,name,unit
 001c3d70,FUN_001c3d70,src/game/unsorted/slot_90_get
 001c3e60,FUN_001c3e60,src/sound/sequence_variables
 001c40cc,FUN_001c40cc,src/game/unsorted/add_to_one_of_two
-001c4514,Unk79CEC0_Ctor,src/game/unsorted/unk_79cec0
+001c4514,Unk79CEC0_Dtor,src/game/unsorted/unk_79cec0
 001c4b40,FUN_001c4b40,src/game/unsorted/frame_from_switch
 001c4b6c,FUN_001c4b6c,src/game/unsorted/entry_matches_17c
 001c4e10,Message_GetState,src/game/z_message
@@ -1274,6 +1276,7 @@ address,name,unit
 001c902c,FUN_001c902c,src/game/unsorted/seq_player_mgr_wrappers
 001c9cbc,FUN_001c9cbc,src/game/unsorted/ocarina_mgr_wrappers
 001ca030,CutsceneCamera_Interp_None,src/game/cutscene_camera
+001ca3e4,FUN_001ca3e4,src/game/grezzo/ocarina_mgr_5
 001ca5ac,FUN_001ca5ac,src/game/grezzo/ocarina_mgr
 001cb5f4,FUN_001cb5f4,src/game/unsorted/finalize_infrared
 001cb8ec,FUN_001cb8ec,src/sdk/voice_queue_buffer

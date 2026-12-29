@@ -6,8 +6,9 @@
 #include "global.h"
 
 #define BIGSLIME_NUM_RING_FACES 12
-#define BIGSLIME_NUM_VTX 162      // Number of vertices
-#define BIGSLIME_RADIUS_F 1000.0f // Radius of reference sphere float
+#define NA_SE_EN_FROG_JUMP 0x10005C3 // the N64 game's 0x395B + 0xFFCC68
+#define BIGSLIME_NUM_VTX 162         // Number of vertices
+#define BIGSLIME_RADIUS_F 1000.0f    // Radius of reference sphere float
 
 #define GBT_ROOM_5_CENTER_X 1338.0f
 #define GBT_ROOM_5_CENTER_Y -390.0f
@@ -47,6 +48,8 @@ typedef struct EnBigslime {
     union { // mm's union of timers
         /* 0x0B1E */ s16 damageSpinTimer;
         /* 0x0B1E */ s16 jumpTimer;
+        /* 0x0B1E */ s16 noticeTimer;
+        /* 0x0B1E */ s16 isInitJump;
     };
     /* 0x0B20 */ char unk_0B20[0x12];
     /* 0x0B32 */ Vec3s gekkoRot;
@@ -59,7 +62,8 @@ typedef struct EnBigslime {
     /* 0x1308 */ char unk_1308[0x3C];
     /* 0x1344 */ struct EnMinislime* minislimeToThrow;
     /* 0x1348 */ EnBigslimeIceShardEffect iceShardEffect[BIGSLIME_NUM_VTX + 150];
-    /* 0x3F28 */ char unk_3F28[0x634];
+    /* 0x3F28 */ u8 unk_3F28; // the step of FUN_0033bdf8's camera, up to 14
+    /* 0x3F29 */ char unk_3F29[0x633];
     /* 0x455C */ u8 vtxIndex[BIGSLIME_NUM_VTX]; // MM3D's: which model vertex each of mm's vertices is
     /* 0x45FE */ char unk_45FE[0x2];
     /* 0x4600 */ Vec3f staticVtx[BIGSLIME_NUM_VTX];
@@ -68,11 +72,14 @@ typedef struct EnBigslime {
 } EnBigslime;
 
 extern "C" {
-void FUN_0040d554(EnBigslime* self, PlayState* play);              // 0x40D554, mm's EnBigslime_BreakIntoMinislime
-void EnBigslime_FrozenFall(EnBigslime* self, PlayState* play);     // 0x2C38D0
-void FUN_0037ca7c(EnBigslime* self);                               // 0x37CA7C, mm's EnBigslime_SetupJumpGekko
-void EnBigslime_ThrowMinislime(EnBigslime* self, PlayState* play); // 0x3BCA4C
-void FUN_004ae710(EnBigslime* self);                               // 0x4AE710, mm's EnBigslime_SetupCutscene
+void FUN_0040d554(EnBigslime* self, PlayState* play);                   // 0x40D554, mm's EnBigslime_BreakIntoMinislime
+void EnBigslime_FrozenFall(EnBigslime* self, PlayState* play);          // 0x2C38D0
+void FUN_0037ca7c(EnBigslime* self);                                    // 0x37CA7C, mm's EnBigslime_SetupJumpGekko
+void EnBigslime_ThrowMinislime(EnBigslime* self, PlayState* play);      // 0x3BCA4C
+void EnBigslime_CutsceneStartBattle(EnBigslime* self, PlayState* play); // 0x280678
+void FUN_00280734(EnBigslime* self, PlayState* play); // 0x280734, mm's EnBigslime_CutsceneNoticePlayer
+void FUN_0033bdf8(EnBigslime* self, PlayState* play); // 0x33BDF8: the intro cutscene's camera
+void FUN_004ae710(EnBigslime* self);                  // 0x4AE710, mm's EnBigslime_SetupCutscene
 }
 
 #endif

@@ -7,11 +7,11 @@
 extern "C" {
 
 void FUN_001c5ae8(Unk198690* self, s32 arg1, Vec3f* arg2, s32 arg3, f32 arg4, f32 arg5) {
-    if (self->unk_0000 == self->unk_0002) {
-        FUN_001cd3d4(self, arg1, arg2, self->unk_0000, arg4, arg5, 0, arg3);
+    if (self->unk_0000.unk_000 == self->unk_0000.unk_002) {
+        FUN_001cd3d4(self, arg1, arg2, self->unk_0000.unk_000, arg4, arg5, 0, arg3);
     } else {
-        FUN_001cd3d4(self, arg1, arg2, self->unk_0000, arg4, (1.0f - self->unk_0004) * arg5, 0, arg3);
-        FUN_001cd3d4(self, arg1, arg2, self->unk_0002, arg4, self->unk_0004 * arg5, 1, arg3);
+        FUN_001cd3d4(self, arg1, arg2, self->unk_0000.unk_000, arg4, (1.0f - self->unk_0000.unk_004) * arg5, 0, arg3);
+        FUN_001cd3d4(self, arg1, arg2, self->unk_0000.unk_002, arg4, self->unk_0000.unk_004 * arg5, 1, arg3);
     }
 }
 }

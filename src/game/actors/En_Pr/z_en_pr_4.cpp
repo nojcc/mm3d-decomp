@@ -38,4 +38,17 @@ void func_80A32D28(EnPr* self, PlayState* play) {
     }
 }
 #endif
+
+#ifdef NON_MATCHING
+// mm's EnPr_OverrideLimbDraw. 43 words off: the game has the rotation inlined, where
+// Mtx_RotateYS calls FUN_00226120. Written out inline it is 6 off.
+s32 FUN_002e6714(void* arg0, s32 limbIndex, MtxF* mtx, Actor* thisx) {
+    EnPr* self = (EnPr*)thisx;
+
+    if (limbIndex == 1) {
+        Mtx_RotateYS(mtx, self->unk_214, MTXMODE_APPLY);
+    }
+    return false;
+}
+#endif
 }

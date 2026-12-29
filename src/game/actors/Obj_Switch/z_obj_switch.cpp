@@ -420,4 +420,52 @@ void FUN_0046758c(Actor* thisx, PlayState* play) {
 
     sObjSwitchDrawFuncs[OBJ_SWITCH_GET_TYPE(&self->dyna.actor)](self, play);
 }
+
+#ifdef NON_MATCHING
+// MM3D's: tells FUN_00512adc which of the eye's two triangles was hit.
+static void ObjSwitch_TakeEyeHit(ObjSwitch* self, PlayState* play, s32 arg2) {
+    s32 i;
+
+    if (self->colliderTris.base.acFlags & AC_HIT) {
+        for (i = 0; i < 2; i++) {
+            if (self->colliderTris.elements[i].base.acElemFlags & ACELEM_HIT) {
+                break;
+            }
+        }
+        if (i < 2) {
+            self->colliderTris.base.acFlags &= ~AC_HIT;
+            FUN_00512adc(play, &self->colliderTris.elements[i].base, arg2);
+        }
+    }
+}
+
+// 8 words off: the game keeps the actor in r5 (0x288E5C).
+void ObjSwitch_EyeSwitchOpen(ObjSwitch* self, PlayState* play) {
+    if (FUN_002f1afc(self) || OBJ_SWITCH_IS_FROZEN(&self->dyna.actor)) {
+        ObjSwitch_TakeEyeHit(self, play, 0);
+        OBJ_SWITCH_UNSET_FROZEN(&self->dyna.actor);
+        ObjSwitch_TryPlayCutsceneInit(self, play, FUN_003ec8fc, true);
+    }
+}
+
+// 7 words off: the order in which params and the next action are stored (0x25FE18, 0x25FE4C).
+void ObjSwitch_EyeSwitchClosed(ObjSwitch* self, PlayState* play) {
+    switch (OBJ_SWITCH_GET_SUBTYPE(&self->dyna.actor)) {
+        case OBJSWITCH_SUBTYPE_ONCE:
+            if (!Flags_GetSwitch(play, OBJ_SWITCH_GET_SWITCH_FLAG(&self->dyna.actor))) {
+                OBJ_SWITCH_UNSET_FROZEN(&self->dyna.actor);
+                FUN_003c1634(self);
+            }
+            break;
+
+        case OBJSWITCH_SUBTYPE_TOGGLE:
+            if (FUN_002f1afc(self) || OBJ_SWITCH_IS_FROZEN(&self->dyna.actor)) {
+                OBJ_SWITCH_UNSET_FROZEN(&self->dyna.actor);
+                ObjSwitch_TryPlayCutsceneInit(self, play, FUN_003c1634, false);
+            }
+            break;
+    }
+    ObjSwitch_TakeEyeHit(self, play, 2);
+}
+#endif
 }

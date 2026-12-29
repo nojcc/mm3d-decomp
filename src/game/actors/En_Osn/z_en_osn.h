@@ -41,7 +41,9 @@ typedef struct EnOsn {
     /* 0x4D6 */ Vec3s torsoRot;
     /* 0x4DC */ char unk_4DC[0x8];
     /* 0x4E4 */ u8 animIndex;
-    /* 0x4E5 */ char unk_4E5[0xF];
+    /* 0x4E5 */ char unk_4E5[0x3];
+    /* 0x4E8 */ u8 shouldRotateHead;
+    /* 0x4E9 */ char unk_4E9[0xB];
     /* 0x4F4 */ u8 alpha;
 } EnOsn;
 

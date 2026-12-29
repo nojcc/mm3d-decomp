@@ -1,5 +1,5 @@
-// The element class of the array at 0x79CEC0 (0x204 bytes each, built by FUN_00241c94 through FUN_00100394): a list of
-// draw commands and the description it is made from. No assert string names the file and no zeldaret counterpart, so
+// The element class of the array at 0x79CEC0 (0x204 bytes each, destroyed by FUN_00241c94 through FUN_00100394): a list
+// of draw commands and the description it is made from. No assert string names the file and no zeldaret counterpart, so
 // the names are placeholders.
 #ifndef MM3D_UNK_79CEC0_H
 #define MM3D_UNK_79CEC0_H
@@ -53,7 +53,8 @@ typedef struct Unk79CEC0Desc {
 
 class Unk79CEC0 {
   public:
-    Unk79CEC0();
+    Unk79CEC0();  // 0x1407C0
+    ~Unk79CEC0(); // 0x1C4514
     void FUN_001c449c();
 
     /* 0x000 */ Unk79CEC0Desc* unk_000; // the description in use: its own copy

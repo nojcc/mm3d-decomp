@@ -25,4 +25,17 @@ void EnSth_MoonLookingIdle(EnSth* self, PlayState* play) {
         }
     }
 }
+
+#ifdef NON_MATCHING
+// The PostLimbDraw: keeps the head's place in the focus. 8 words off: the registers
+// that keep the arguments, and the static's addresses, which only the build knows.
+void FUN_002bd3c0(void* arg0, s32 limbIndex, MtxF* mtx, Actor* thisx) {
+    static Vec3fCtor sFocusOffset(700.0f, 400.0f, 0.0f);
+    EnSth* self = (EnSth*)thisx;
+
+    if (STH_GET_SWAMP_BODY(&self->actor) ? (limbIndex == AHG_LIMB_HEAD) : (limbIndex == STH_LIMB_HEAD)) {
+        FUN_00224540(&self->actor.focus.pos, mtx, &sFocusOffset);
+    }
+}
+#endif
 }

@@ -5,8 +5,8 @@
 extern "C" {
 
 void FUN_00198690(Unk198690* self, u16 a, u16 b, f32 value) {
-    self->unk_0000 = a;
-    self->unk_0004 = value;
-    self->unk_0002 = b;
+    self->unk_0000.unk_000 = a;
+    self->unk_0000.unk_004 = value;
+    self->unk_0000.unk_002 = b;
 }
 }

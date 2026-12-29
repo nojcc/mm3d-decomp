@@ -78,4 +78,17 @@ void EnOsn_Draw(Actor* thisx, PlayState* play) {
 }
 
 #endif
+
+#ifdef NON_MATCHING
+// mm's EnOsn_OverrideLimbDraw. 7 words off: the game reaches both fields from one address, 0x400
+// into the actor (0x2F0694).
+s32 FUN_002f0688(void* arg0, s32 limbIndex, MtxF* mtx, Actor* thisx) {
+    EnOsn* self = (EnOsn*)thisx;
+
+    if (self->shouldRotateHead && (limbIndex == 11)) {
+        Mtx_RotateXS(mtx, self->headRot.y, MTXMODE_APPLY);
+    }
+    return false;
+}
+#endif
 }

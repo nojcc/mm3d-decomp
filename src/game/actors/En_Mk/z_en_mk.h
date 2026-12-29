@@ -9,6 +9,8 @@
 extern "C" {
 #endif
 
+#define MARINE_RESEARCHER_LIMB_HEAD 4 // MM3D's number
+
 struct EnMk;
 
 typedef void (*EnMkActionFunc)(struct EnMk*, PlayState*);

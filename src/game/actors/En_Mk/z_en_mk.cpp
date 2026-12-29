@@ -231,4 +231,17 @@ void EnMk_Update(Actor* thisx, PlayState* play) {
     }
 }
 #endif
+
+#ifdef NON_MATCHING
+// The PostLimbDraw: keeps the head's place in the focus. 8 words off: the registers
+// that keep the arguments, and the static's addresses, which only the build knows.
+void FUN_002bcca8(void* arg0, s32 limbIndex, MtxF* mtx, Actor* thisx) {
+    static Vec3fCtor D_8095A2A0(1000.0f, -100.0f, 0.0f);
+    EnMk* self = (EnMk*)thisx;
+
+    if (limbIndex == MARINE_RESEARCHER_LIMB_HEAD) {
+        FUN_00224540(&self->actor.focus.pos, mtx, &D_8095A2A0);
+    }
+}
+#endif
 }

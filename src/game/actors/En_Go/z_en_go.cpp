@@ -7,6 +7,7 @@
  * CutsceneManager_IsNext and CutsceneManager_Queue take (include/functions.h). The actor is 0xD5, mm's ACTOR_EN_GO: its
  * profile's functions are the only ones that lead here. */
 #include "game/actors/En_Go/z_en_go.h"
+#include "z3Dobject.h"
 
 extern "C" {
 
@@ -59,4 +60,24 @@ void EnGo_Thaw(EnGo* self, PlayState* play) {
         self->actionFunc = FUN_0051c3c0;
     }
 }
+
+#ifdef NON_MATCHING
+// It clears the models too, and in the shrine the actor is drawn from further away. 8 words off: the registers of
+// play and 0 (0x2DF204, 0x2DF228).
+void EnGo_Init(Actor* thisx, PlayState* play) {
+    EnGo* self = (EnGo*)thisx;
+
+    self->taisouObjectSlot = SubS_GetObjectSlot(OBJECT_TAISOU, play);
+    self->hakuginDemoObjectSlot = SubS_GetObjectSlot(OBJECT_HAKUGIN_DEMO, play);
+    self->unk_4FC = NULL;
+    self->unk_478 = NULL;
+    self->unk_15F8 = NULL;
+    memset(self->unk_47C, 0, sizeof(self->unk_47C));
+    self->unk_500 = NULL;
+    if (play->sceneNum == SCENE_11GORONNOSATO2) {
+        self->actor.cullingVolumeDistance = 1300.0f;
+    }
+    self->actionFunc = FUN_0051ba64;
+}
+#endif
 }

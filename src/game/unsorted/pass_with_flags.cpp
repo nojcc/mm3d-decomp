@@ -12,7 +12,7 @@ void FUN_001b2cf8(Unk198690* self, s32 arg1, Vec3f* arg2, s32 arg3, f32 arg4, f3
         } else {
             FUN_001c5ae8(self, arg1, arg2, arg3, arg4, arg5);
         }
-    } else if (self->unk_01EE != 0 && arg6 != 0) {
+    } else if (self->unk_0000.unk_1EE != 0 && arg6 != 0) {
         FUN_001c5ba0(self, arg1, arg2, arg3, arg4, arg5);
     }
 }
