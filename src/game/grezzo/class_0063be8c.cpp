@@ -5,8 +5,8 @@
  * emit the vtable. */
 #include "grezzo/class_0063be8c.h"
 
-void Unk63BE8C::vfunc_2C() {
-    Unk63BC9C::vfunc_2C();
+void Unk63BE8C::vfunc_2C(MtxF* arg1, MtxF* arg2, Vec3f* arg3) {
+    Unk63BC9C::vfunc_2C(arg1, arg2, arg3);
 }
 
 void Unk63BE8C::vfunc_30() {

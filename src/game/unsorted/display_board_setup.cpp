@@ -5,21 +5,21 @@
 #include <new>
 #include <string.h>
 #include "global.h"
-#include "unk_1078ac.h"
+#include "grezzo/class_0063a44c.h"
 #include "grezzo/class_0063c030.h"
 #include "grezzo/class_0063c740.h"
 #include "source_locations.h"
 
 extern "C" {
 
-void FUN_001078ac(Unk1078AC* self) {
+void FUN_001078ac(Unk63A44C* self) {
     u32 i;
 
     if (self->initialized) {
         return;
     }
 
-    memset(self->unk_0014, 0, sizeof(self->unk_0014));
+    memset(self->queueCounts, 0, sizeof(self->queueCounts));
     memset(self->lists, 0, sizeof(self->lists));
     memset(self->lists2, 0, sizeof(self->lists2));
     memset(self->samplers, 0, sizeof(self->samplers));
@@ -27,8 +27,8 @@ void FUN_001078ac(Unk1078AC* self) {
     memset(self->drawers, 0, sizeof(self->drawers));
     memset(self->drawers2, 0, sizeof(self->drawers2));
     memset(self->drawers3, 0, sizeof(self->drawers3));
-    memset(self->unk_0578, 0, sizeof(self->unk_0578));
-    memset(self->unk_3578, 0, sizeof(self->unk_3578));
+    memset(self->queues, 0, sizeof(self->queues));
+    memset(self->priorities, 0, sizeof(self->priorities));
     memset(self->unk_6578, 0, sizeof(self->unk_6578));
     memset(self->unk_6598, 0, sizeof(self->unk_6598));
     memset(self->unk_9598, 0, sizeof(self->unk_9598));

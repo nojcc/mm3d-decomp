@@ -100,6 +100,8 @@ vaddr,name,mangled,candidate,candidate_evidence
 00112434,FUN_00112434,,,
 00112998,FUN_00112998,,,
 001129a4,FUN_001129a4,,,
+001129ac,FUN_001129ac,,,
+00112af4,FUN_00112af4,,,
 00112cfc,Unk63A44C_Ctor,_ZN9Unk63A44CC1Ev,,
 00112d20,Unk63A44C_Dtor,_ZN9Unk63A44CD1Ev,,
 00112d44,FUN_00112d44,,,
@@ -322,6 +324,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0012b214,FUN_0012b214,,,
 0012b24c,FUN_0012b24c,,,
 0012b4f0,FUN_0012b4f0,,,
+0012bd54,FUN_0012bd54,_ZN10OcarinaMgr12FUN_0012bd54Ev,AudioOcarina_MemoryGameNextNote,"mm's body, with mm's song table (0x6A1886), whose memory game song it adds a random note to"
 0012be68,FUN_0012be68,_ZN10OcarinaMgr12FUN_0012be68Ej,AudioOcarina_StartDefault,"clears the byte that FUN_0012be74 (the next function) tests, as mm's clears the D_801D8530 that AudioOcarina_Start tests, and goes on into it with the flags, as mm's calls that function"
 0012be74,FUN_0012be74,_ZN10OcarinaMgr12FUN_0012be74Ej,,
 0012c024,FUN_0012c024,_ZN9Unk63A094C1Ev,Unk63A094_Ctor,"Unk63A094's constructor (C1); ambiguous: the game has 14 functions with its code shape, and no caller with a name of its own, table or literal pool names it"
@@ -2375,6 +2378,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0022d578,FUN_0022d578,,,
 0022d688,FUN_0022d688,,,
 0022d6e4,FUN_0022d6e4,,,
+0022d700,FUN_0022d700,,,
 0022db94,FUN_0022db94,,,
 0022dc60,FUN_0022dc60,,,
 0022dd30,FUN_0022dd30,,,
@@ -9230,8 +9234,8 @@ vaddr,name,mangled,candidate,candidate_evidence
 005e8758,Unk63BC9C_vfunc_34,_ZN9Unk63BC9C8vfunc_34Ev,,
 005e8b60,FUN_005e8b60,_ZN9Unk63BD588vfunc_30Ev,,
 005e8b64,FUN_005e8b64,_ZN9Unk63BC9C8vfunc_30Ev,Unk63BC9C_vfunc_30,"slot 12 of the vtable at 0x63BC9C; ambiguous: 2 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
-005e8b78,FUN_005e8b78,_ZN9Unk63BD588vfunc_2CEv,,
-005e8b7c,Unk63BC9C_vfunc_2C,_ZN9Unk63BC9C8vfunc_2CEv,,
+005e8b78,FUN_005e8b78,_ZN9Unk63BD588vfunc_2CEP4MtxFS1_P5Vec3f,,
+005e8b7c,Unk63BC9C_vfunc_2C,_ZN9Unk63BC9C8vfunc_2CEP4MtxFS1_P5Vec3f,,
 005e94a8,FUN_005e94a8,,,
 005e94fc,FUN_005e94fc,_ZN9Unk63BCE48vfunc_40Eh,,
 005e95a4,FUN_005e95a4,_ZN9Unk63BCE48vfunc_2CEv,,"slot 11 of the vtable at 0x63BCE4"
@@ -9268,7 +9272,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 005ec048,FUN_005ec048,_ZN9Unk63BE8C8vfunc_34Ev,Unk63BE8C_vfunc_34,"slot 13 of the vtable at 0x63BE8C; ambiguous: a lone branch, the shape of 89 game functions, and no placed caller, table or literal pool, specific callee or location string names it"
 005ec04c,FUN_005ec04c,_ZN9Unk63BE8C8vfunc_3CEPvS0_i,,"slot 15 of the vtable at 0x63BE8C"
 005ec0e8,FUN_005ec0e8,_ZN9Unk63BE8C8vfunc_30Ev,Unk63BE8C_vfunc_30,"slot 12 of the vtable at 0x63BE8C; ambiguous: a lone branch, the shape of 89 game functions, and no placed caller, table or literal pool, specific callee or location string names it"
-005ec0ec,FUN_005ec0ec,_ZN9Unk63BE8C8vfunc_2CEv,Unk63BE8C_vfunc_2C,"slot 11 of the vtable at 0x63BE8C; ambiguous: a lone branch, the shape of 89 game functions, and no placed caller, table or literal pool, specific callee or location string names it"
+005ec0ec,FUN_005ec0ec,_ZN9Unk63BE8C8vfunc_2CEP4MtxFS1_P5Vec3f,Unk63BE8C_vfunc_2C,"slot 11 of the vtable at 0x63BE8C; ambiguous: a lone branch, the shape of 89 game functions, and no placed caller, table or literal pool, specific callee or location string names it"
 005ec12c,FUN_005ec12c,,,
 005ec1ac,FUN_005ec1ac,_ZN5Model8vfunc_08EP16Unk63C030Visitor,Model_vfunc_08,"byte match with this counterpart; ambiguous: 0 zeldaret functions and 5 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 005ec1c4,FUN_005ec1c4,,,

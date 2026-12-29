@@ -7,11 +7,11 @@
 #include "grezzo/class_0063bc9c.h"
 
 struct Unk63BE8C : Unk63BC9C {
-    virtual ~Unk63BE8C();                                     // [0] 0x5EC0F0, [1] 0 (--vfe removed the deleting one)
-    virtual void vfunc_2C();                                  // [11] 0x5EC0EC
-    virtual void vfunc_30();                                  // [12] 0x5EC0E8
-    virtual void vfunc_34();                                  // [13] 0x5EC048
-    virtual void vfunc_3C(void* arg1, void* arg2, s32 level); // [15] 0x5EC04C: updates the parts, then level * 6
+    virtual ~Unk63BE8C();                                       // [0] 0x5EC0F0, [1] 0 (--vfe removed the deleting one)
+    virtual void vfunc_2C(MtxF* arg1, MtxF* arg2, Vec3f* arg3); // [11] 0x5EC0EC
+    virtual void vfunc_30();                                    // [12] 0x5EC0E8
+    virtual void vfunc_34();                                    // [13] 0x5EC048
+    virtual void vfunc_3C(void* arg1, void* arg2, s32 level);   // [15] 0x5EC04C: updates the parts, then level * 6
 
     /* 0x24C */ char unk_24C[0x14C];
     /* 0x398 */ void* unk_398;

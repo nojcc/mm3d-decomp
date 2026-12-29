@@ -13,8 +13,8 @@ void Unk63BD58::vfunc_30() {
     Unk63BC9C::vfunc_30();
 }
 
-void Unk63BD58::vfunc_2C() {
-    Unk63BC9C::vfunc_2C();
+void Unk63BD58::vfunc_2C(MtxF* arg1, MtxF* arg2, Vec3f* arg3) {
+    Unk63BC9C::vfunc_2C(arg1, arg2, arg3);
 }
 
 void Unk63BD58::vfunc_3C(void* arg1, void* arg2, s32 level) {

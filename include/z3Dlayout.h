@@ -428,12 +428,13 @@ typedef struct MainScreen {
 #define TEXT_ALIGN_LEFT 1
 #define TEXT_ALIGN_RIGHT 2
 
-// The frame's 2D draw queues (docs/hud.md "Minimap"): a drawable and its priority per entry, the
-// queue drawn in ascending priority.
+// The frame's 2D draw queues (docs/hud.md "Minimap"), which the object at 0x71B000 holds
+// (include/grezzo/class_0063a44c.h): a drawable and its priority per entry, the queue drawn in ascending priority.
 #define LAYOUT_DRAW_QUEUE_COUNT 8
 #define LAYOUT_DRAW_QUEUE_CAPACITY 0x180
 #define LAYOUT_DRAW_QUEUE_TOP 4   // the top screen's 2D, over the 3D
 #define LAYOUT_DRAW_QUEUE_TOUCH 6 // the touch screen's map
+// The queues of what LayoutDrawManager_Get returns, another object:
 // Graph_DrawTopScreen draws queues 0 to 3 on the top screen, 0 under the 3D and 1 to 3 over it;
 // Graph_DrawFrame draws 4 and 5, where the title's, file select's and MainScreen's layouts land on
 // the touch screen (docs/ui.md "Title and file select").
@@ -445,14 +446,6 @@ typedef struct MainScreen {
 #define LAYOUT_DRAW_QUEUE_TOUCH_5 5
 // Graph_DrawTopScreen's draw of queue 1, from its start.
 #define GRAPH_DRAW_TOP_QUEUE_1_CALL 0x2CC
-
-typedef struct LayoutDrawManager {
-    /* 0x0000 */ char unk_0000[0x14];
-    /* 0x0014 */ uint32_t queueCounts[LAYOUT_DRAW_QUEUE_COUNT];
-    /* 0x0034 */ char unk_0034[0x544];
-    /* 0x0578 */ void* queues[LAYOUT_DRAW_QUEUE_COUNT][LAYOUT_DRAW_QUEUE_CAPACITY];
-    /* 0x3578 */ uint32_t priorities[LAYOUT_DRAW_QUEUE_COUNT][LAYOUT_DRAW_QUEUE_CAPACITY];
-} LayoutDrawManager; // size = 0x6578 (at least)
 
 // Screen-space quads made each frame: quad i is the corners scaled by sizes[i], turned by
 // rotations[i] and moved to positions[i], in its screen's pixels from the top left.
@@ -484,7 +477,6 @@ typedef struct LayoutDrawList {
 
 extern UiLayout* gUiCommonLayouts[UI_LAYOUT_COUNT]; // 0x006B7B94
 extern const char* D_006567F0[UI_LAYOUT_COUNT];     // the names gUiCommonLayouts are made from
-extern LayoutDrawManager gLayoutDrawManager;        // 0x0071B000
 #ifdef __cplusplus
 extern "C" {
 s8 FUN_005f8934(UiLayout* layout); // its word at +0x198's byte at +8 (UiAnimPlayer's playing, if that is what it is)

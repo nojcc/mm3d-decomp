@@ -82,9 +82,11 @@ struct Unk63C030 {
     virtual void vfunc_20();                              // [8] 0: --vfe removed it
     virtual void FUN_005ee47c(Vec3f* v);                  // [9] 0x5EE47C
     virtual void vfunc_28();                              // [10] 0x5EED94
-    virtual void vfunc_2C();                              // [11] 0x5EEA5C
-    virtual void vfunc_30();                              // [12] 0x5EEA20
-    virtual void vfunc_34();                              // [13] 0x5EE720
+    // [11] 0x5EEA5C: takes unk_84 through the first matrix (FUN_00224540), may copy the second to unk_D4 or
+    // build unk_D4 to face the point
+    virtual void vfunc_2C(MtxF* arg1, MtxF* arg2, Vec3f* arg3);
+    virtual void vfunc_30(); // [12] 0x5EEA20
+    virtual void vfunc_34(); // [13] 0x5EE720
 
     // Not slots of this vtable. 0x5EED7C and 0x5EED3C sit in the base vtable at 0x63C094.
     void FUN_005eed7c(Unk63C030Visitor* visitor); // 0x5EED7C

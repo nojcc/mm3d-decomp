@@ -2078,7 +2078,7 @@ struct EnWeatherTag;
 s32 FUN_00444b50(struct EnWeatherTag* self, struct PlayState* play, s32 a, s32 b, u8 lightConfig,
                  u8 changeLightNextConfig, u16 changeDuration, u8 weatherMode);                         // 0x444B50
 void FUN_0012b8c8(void* self, s32 a);                                                                   // 0x12B8C8
-void FUN_0012c6a8(struct LayoutDrawManager* self, u32 queue);                                           // 0x12C6A8
+void FUN_0012c6a8(struct Unk63A44C* self, u32 queue);                                                   // 0x12C6A8
 void FUN_001ca37c(void* self);                                                                          // 0x1CA37C
 void FUN_001ca3e4(class OcarinaMgr* self);                                                              // 0x1CA3E4
 void FUN_001ca0dc(void* self, u32 volume);                                                              // 0x1CA0DC

@@ -124,7 +124,7 @@ above); red for 2 is the remaining cell and was not run. Henriko's pack replaces
 `MainScreen_Draw` calls `MainScreen_DrawMinimap` (0x2A3120, from 0x59B4B8) while the play
 state's +0x13D is 4, and it calls `Minimap_Draw` (0x36DE84). That fills the quad batches
 `gMinimapQuads[0]`, `[1]` (the room's layers) and `gMinimapMarkerQuads` (the player's arrow and
-the markers) with screen-space quads and queues them on `gLayoutDrawManager`'s
+the markers) with screen-space quads and queues them on the 0x71B000 object's
 `LAYOUT_DRAW_QUEUE_TOUCH`; the frame draws each queue in ascending priority (which queue draws on
 which screen: docs/ui.md "Title and file select", where layouts in queue 4 draw on the touch screen). A batch moved to
 `LAYOUT_DRAW_QUEUE_TOP` after the call, its positions and sizes rescaled, draws on the top screen

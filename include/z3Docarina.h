@@ -163,7 +163,25 @@ typedef struct OcarinaNote {
     /* 0x7 */ u8 bFlat4Flag;
 } OcarinaNote; // size = 0x8
 
-#define OCARINA_PITCH_NONE 0xFF
+typedef enum OcarinaPitch {
+    /* 0x0 */ OCARINA_PITCH_C4,
+    /* 0x1 */ OCARINA_PITCH_DFLAT4,
+    /* 0x2 */ OCARINA_PITCH_D4,
+    /* 0x3 */ OCARINA_PITCH_EFLAT4,
+    /* 0x4 */ OCARINA_PITCH_E4,
+    /* 0x5 */ OCARINA_PITCH_F4,
+    /* 0x6 */ OCARINA_PITCH_GFLAT4,
+    /* 0x7 */ OCARINA_PITCH_G4,
+    /* 0x8 */ OCARINA_PITCH_AFLAT4,
+    /* 0x9 */ OCARINA_PITCH_A4,
+    /* 0xA */ OCARINA_PITCH_BFLAT4,
+    /* 0xB */ OCARINA_PITCH_B4,
+    /* 0xC */ OCARINA_PITCH_C5,
+    /* 0xD */ OCARINA_PITCH_DFLAT5,
+    /* 0xE */ OCARINA_PITCH_D5,
+    /* 0xF */ OCARINA_PITCH_EFLAT5,
+    /*  -1 */ OCARINA_PITCH_NONE = 0xFF
+} OcarinaPitch;
 
 typedef enum OcarinaRecordingState {
     /*  0 */ OCARINA_RECORD_OFF,
@@ -220,6 +238,7 @@ class OcarinaMgr {
     }
     OcarinaMgr();                                                // 0x1CA47C
     ~OcarinaMgr();                                               // 0x1CA5AC
+    s32 FUN_0012bd54(void);                                      // 0x12BD54
     void FUN_0012be68(u32 ocarinaFlags);                         // 0x12BE68
     void FUN_0012be74(u32 ocarinaFlags);                         // 0x12BE74
     void SetInstrument(u8 ocarinaInstrumentId);                  // 0x1CFB14
@@ -284,6 +303,8 @@ class OcarinaMgr {
     /* 0x1C0 */ u8 unk_1C0;
     /* 0x1C1 */ char unk_1C1[0x3];
     /* 0x1C4 */ u32 unk_1C4; // mm's sOcarinaWallCounter
+    /* 0x1C8 */ u8 unk_1C8;  // mm's sOcarinaMemoryGameAppendPos
+    /* 0x1C9 */ u8 unk_1C9;  // mm's sOcarinaMemoryGameEndPos
 };
 #endif
 
