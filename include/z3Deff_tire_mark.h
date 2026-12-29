@@ -26,8 +26,16 @@ typedef struct EffectTireMark {
     /* 0x602 */ s16 numElements;
     /* 0x604 */ s16 elemDuration;
     /* 0x606 */ Color_RGBA8 color;
-    /* 0x60A */ char unk_60A[0xA];
+    /* 0x60A */ char unk_60A[0x2];
+    /* 0x60C */ class Unk79CEC0* unk_60C;
+    /* 0x610 */ struct Unk63C030* unk_610;
 } EffectTireMark; // size = 0x614, from the game's sEffectInfoTable
+
+typedef struct EffectTireMarkInit {
+    /* 0x00 */ u16 unk0;
+    /* 0x02 */ s16 elemDuration;
+    /* 0x04 */ Color_RGBA8 color;
+} EffectTireMarkInit; // size = 0x8
 
 #ifdef __cplusplus
 extern "C" {

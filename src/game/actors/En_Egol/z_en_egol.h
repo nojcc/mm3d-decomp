@@ -95,7 +95,8 @@ typedef struct EnEgol {
     /* 0xCCC */ u8 isRetreating;
     /* 0xCCD */ char unk_CCD[0x3];
     /* 0xCD0 */ f32 animEndFrame;
-    /* 0xCD4 */ char unk_CD4[0x18];
+    /* 0xCD4 */ f32 wakeupRange;
+    /* 0xCD8 */ char unk_CD8[0x14];
     /* 0xCEC */ s16 actionTimer;
     /* 0xCEE */ char unk_CEE[0x2];
     /* 0xCF0 */ s32 laserCount;
@@ -127,6 +128,7 @@ void EnEgol_Retreat(EnEgol* self, PlayState* play);                             
 void EnEgol_SetupStop(EnEgol* self);                                                               // 0x30AC58
 void EnEgol_Stop(EnEgol* self, PlayState* play);                                                   // 0x56AB64
 void EnEgol_Wait(EnEgol* self, PlayState* play);                                                   // 0x337A00
+void EnEgol_Stand(EnEgol* self, PlayState* play);                                                  // 0x255C4C
 void EnEgol_SetupWalk(EnEgol* self);                                                               // 0x30CD64
 void EnEgol_Walk(EnEgol* self, PlayState* play);                                                   // 0x574938
 void EnEgol_SlamWait(EnEgol* self, PlayState* play);                                               // 0x37A2BC

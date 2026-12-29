@@ -56,7 +56,11 @@ typedef struct ObjBean {
     /* 0x2BE */ u8 unk_1FE;
     /* 0x2BF */ char unk_2BF[0x1];
     /* 0x2C0 */ u8 unk_200; // mm's unk_200
-} ObjBean;                  // size = 0x2C1 (at least)
+    /* 0x2C1 */ char unk_2C1[0x3];
+    /* 0x2C4 */ Model* unk_2C4; // MM3D's: the models func_80938E00 draws (mm's three display lists)
+    /* 0x2C8 */ Model* unk_2C8;
+    /* 0x2CC */ Model* unk_2CC;
+} ObjBean; // size = 0x2D0 (at least)
 
 #define OBJBEAN_GET_PATH_INDEX(thisx) (((thisx)->params >> 8) & 0x3F)
 

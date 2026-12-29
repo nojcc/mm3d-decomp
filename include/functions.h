@@ -38,10 +38,19 @@ void Flags_SetCollectible(struct PlayState* play, s32 flag);
 // MM3D's: an actor's model from its object, (actor, play, 0 or 1, 1); Init stores what it returns. Mm has no
 // counterpart.
 void* func_003B9C2C(struct Actor* actor, struct PlayState* play, s32 arg2, s32 arg3); // 0x3B9D84
+bool FUN_00515af4(struct PlayState* play);                                            // 0x515AF4
+void FUN_001b6538(struct ModelMaterial* material, s32 index);                         // 0x1B6538
+void Target_Draw(void* attention, struct PlayState* play);                            // 0x18F32C: mm's Attention_Draw
+void BgCheck_Allocate(CollisionContext* colCtx, struct PlayState* play, CollisionHeader* colHeader); // 0x29B5D4
+CollisionHeader* BgCheck_GetCollisionHeader(CollisionContext* colCtx, s32 bgId);                     // 0x4AB8B0
+f32 FUN_0048af28(CollisionContext* colCtx, s32 waterBoxNum, s32 bgId); // 0x48AF28: a water box's surface
+void* FUN_0060a020(void* heap, u32 key);                               // 0x60A020
+void* FUN_0060a0a8(void* heap, u32 key, u32 size);                     // 0x60A0A8
+void FUN_0051693c(SkelAnime* skelAnime, struct AnimationHeader** animation, f32 playSpeed); // 0x51693C
 // MM3D's: an actor's skeleton (mm's SkelAnime_InitFlex); EnDs2n_Init passes zeros for the rest. Byte-identical to
 // FUN_004e7848 (the skeleton index, then the animation, joint table, morph table and limb count).
-void FUN_00222064(struct Actor* actor, struct PlayState* play, SkelAnime* skelAnime, s32 arg3, s32 arg4,
-                  SkelJoint* jointTable, SkelJoint* morphTable, s32 limbCount); // 0x222064
+s32 FUN_00222064(struct Actor* actor, struct PlayState* play, SkelAnime* skelAnime, s32 arg3, s32 arg4,
+                 SkelJoint* jointTable, SkelJoint* morphTable, s32 limbCount); // 0x222064
 // MM3D's: frees the model func_003B9C2C made and clears the pointer; Destroy calls it. Mm has no counterpart.
 void func_0048E654(void** model);                     // 0x48E7AC
 void FUN_004b1588(struct Actor* actor);               // 0x4B1588
@@ -1068,6 +1077,58 @@ s32 DynaPolyActor_IsHeavySwitchPressed(struct DynaPolyActor* dynaActor); // 0x4A
 void* memset(void* s, int c, size_t n);
 float sinf(float x); // 0x22A19C, which armcc links as __hardfp_sinf
 float cosf(float x); // 0x22A024, which armcc links as __hardfp_cosf
+
+// mm's Matrix_RotateYS inline, as FUN_00226120 is not called at 0x499018. Only MTXMODE_APPLY is seen in the game.
+static inline void Mtx_RotateYSInline(MtxF* cmf, s16 y, s32 mode) {
+    f32 sin;
+    f32 cos;
+    f32 tempX;
+    f32 tempZ;
+    f32 rad = BINANG_TO_RAD(y);
+
+    if (mode == MTXMODE_APPLY) {
+        if (rad != 0) {
+            sin = sinf(rad);
+            cos = cosf(rad);
+
+            tempX = cmf->mf[0][0];
+            tempZ = cmf->mf[0][2];
+            cmf->mf[0][0] = tempX * cos - tempZ * sin;
+            cmf->mf[0][2] = tempX * sin + tempZ * cos;
+
+            tempX = cmf->mf[1][0];
+            tempZ = cmf->mf[1][2];
+            cmf->mf[1][0] = tempX * cos - tempZ * sin;
+            cmf->mf[1][2] = tempX * sin + tempZ * cos;
+
+            tempX = cmf->mf[2][0];
+            tempZ = cmf->mf[2][2];
+            cmf->mf[2][0] = tempX * cos - tempZ * sin;
+            cmf->mf[2][2] = tempX * sin + tempZ * cos;
+        }
+    } else {
+        if (rad != 0) {
+            sin = sinf(rad);
+            cos = cosf(rad);
+        } else {
+            sin = 0.0f;
+            cos = 1.0f;
+        }
+
+        cmf->mf[0][0] = cos;
+        cmf->mf[0][1] = 0.0f;
+        cmf->mf[0][2] = sin;
+        cmf->mf[0][3] = 0.0f;
+        cmf->mf[1][0] = 0.0f;
+        cmf->mf[1][1] = 1.0f;
+        cmf->mf[1][2] = 0.0f;
+        cmf->mf[1][3] = 0.0f;
+        cmf->mf[2][0] = -sin;
+        cmf->mf[2][1] = 0.0f;
+        cmf->mf[2][2] = cos;
+        cmf->mf[2][3] = 0.0f;
+    }
+}
 
 // mm's Matrix_RotateXS on a matrix of the caller's, inline; MM3D's takes the sine and cosine of the angle in radians.
 static inline void Mtx_RotateXS(MtxF* cmf, s16 x, s32 mode) {

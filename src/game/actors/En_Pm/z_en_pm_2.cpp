@@ -5,7 +5,8 @@
  * end is tested by FUN_0022dc60 at 2/3 speed (0x388F84).
  * FUN_003ba35c and FUN_003e3148 are MM3D's, with no mm version, written from the game's code: the first waits a call,
  * plays animation 18 and leaves the second as the callback (0x3BA408); the second plays animation 19, moving the actor
- * with it (0x3E31FC), then animation 0. */
+ * with it (0x3E31FC), then animation 0.
+ * FUN_003ba35c plays animation 13 at the end (0x3BA3DC). */
 #include "game/actors/En_Pm/z_en_pm.h"
 
 extern "C" {

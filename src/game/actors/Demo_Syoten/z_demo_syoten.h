@@ -16,7 +16,9 @@ typedef void (*DemoSyotenActionFunc)(struct DemoSyoten*, PlayState*);
 // MM3D's offsets.
 typedef struct DemoSyoten {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0xC];
+    /* 0x1F8 */ char unk_1F8[0x4];
+    /* 0x1FC */ void* unk_1FC; // a model (FUN_001fe898, FUN_0020a898)
+    /* 0x200 */ char unk_200[0x4];
     /* 0x204 */ u16 unk_3E4; // mm's names, after their offsets there
     /* 0x206 */ s16 unk_3E6;
     /* 0x208 */ char unk_208[0x8];

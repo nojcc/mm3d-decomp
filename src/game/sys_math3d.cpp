@@ -23,7 +23,8 @@
  * Math3D_PointInSquare2D writes its two lower-bound tests the other way round (`upperLeftX <= x`; MM3D's).
  * Math3D_SphVsSphOverlapCenterDist is static (MM3D inlines it into Math3D_SphVsSphOverlap); its overlap threshold is
  * 0.0001f (mm's 0.008f).
- * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6). */
+ * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6).
+ * Math3D_DefPlane is NON_MATCHING: its normal is a local, as the game stores none (mm's is a function static). */
 #include "global.h"
 
 extern "C" {
@@ -820,4 +821,28 @@ s32 Math3D_PointRelativeToCubeEdges(Vec3f* point, Vec3f* min, Vec3f* max) {
     }
     return ret;
 }
+
+#ifdef NON_MATCHING
+// About 25 words off: the registers of the normal and the order of its products.
+void Math3D_DefPlane(Vec3f* va, Vec3f* vb, Vec3f* vc, f32* nx, f32* ny, f32* nz, f32* originDist) {
+    Vec3f normal;
+    f32 normMagnitude;
+    f32 normMagInv;
+
+    Math3D_SurfaceNorm(va, vb, vc, &normal);
+    normMagnitude = sqrtf(SQ(normal.x) + SQ(normal.y) + SQ(normal.z));
+    if (!IS_ZERO(normMagnitude)) {
+        normMagInv = 1.0f / normMagnitude;
+        *nx = normal.x * normMagInv;
+        *ny = normal.y * normMagInv;
+        *nz = normal.z * normMagInv;
+        *originDist = -((*nx * va->x) + (*ny * va->y) + (*nz * va->z));
+    } else {
+        *originDist = 0.0f;
+        *nz = 0.0f;
+        *ny = 0.0f;
+        *nx = 0.0f;
+    }
+}
+#endif
 }

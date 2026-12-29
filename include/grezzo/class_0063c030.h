@@ -104,7 +104,8 @@ struct Unk63C030 {
     /* 0xA4 */ MtxF unk_A4;
     /* 0xD4 */ MtxF unk_D4;
     /* 0x104 */ Unk63C030Mtx unk_104;
-    /* 0x134 */ char unk_134[0x110];
+    /* 0x134 */ char unk_134[0x10C];
+    /* 0x240 */ u32 unk_240;
     /* 0x244 */ s32 level; // Unk63BC9C::vfunc_30 runs this class's only while it is not 0; FUN_005ee604 sets it
     /* 0x248 */ u32 unk_248;
 };
@@ -113,5 +114,7 @@ extern "C" {
 void FUN_005e5b08(Unk63C030Child* self); // 0x5E5B08
 bool FUN_00610a88(Unk63C030* self);      // 0x610A88
 }
+
+extern "C" Unk63C030* FUN_00167120(u32 arg0, class Unk79CEC0* list, s32 arg2, s32 arg3); // 0x167120
 
 #endif

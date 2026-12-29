@@ -349,6 +349,7 @@ address,name,unit
 00136274,FUN_00136274,src/game/unsorted/byte_c_nonzero
 00136284,FUN_00136284,src/game/unsorted/halfword_1830
 00136290,FUN_00136290,src/game/unsorted/any_of_three_words
+001362b0,__ARM_common_memcpy4_8,src/game/grezzo/ocarina_mgr_7
 0013653c,FUN_0013653c,src/game/unsorted/field_stores
 00136624,FUN_00136624,src/game/unsorted/set_word_770_bits
 001366b4,FUN_001366b4,src/game/unsorted/global_take_word
@@ -802,6 +803,7 @@ address,name,unit
 0016fb84,FUN_0016fb84,src/game/unsorted/update_view_matrices
 00170450,FUN_00170450,src/game/unsorted/room_materials_c4b4
 00170514,FUN_00170514,src/game/unsorted/global_byte_loads
+00170670,func_001707CC,src/game/z_parameter
 00171be0,FUN_00171be0,src/game/unsorted/room_config_draws
 00171c44,Scene_UpdateRoomAnims,src/game/unsorted/scene_update_room_anims
 001720e8,FUN_001720e8,src/game/unsorted/empty_and_const
@@ -3528,6 +3530,7 @@ address,name,unit
 003bdd38,ObjLightSwitch_SetupAsleep,src/game/actors/Obj_Lightswitch/z_obj_lightswitch
 003bdd54,ObjLightSwitch_SetupDisabled,src/game/actors/Obj_Lightswitch/z_obj_lightswitch
 003bdffc,func_80B41ACC,src/game/actors/En_Kgy/z_en_kgy
+003be310,DmStk_ClockTower_Idle,src/game/actors/Dm_Stk/z_dm_stk_8
 003bed64,FUN_003bed64,src/game/actors/Bg_Iknin_Susceil/z_bg_iknin_susceil_3
 003bed80,FUN_003bed80,src/game/actors/Obj_Lightswitch/z_obj_lightswitch_2
 003bedb4,func_80A3A398,src/game/actors/En_Elfgrp/z_en_elfgrp
@@ -4611,6 +4614,7 @@ address,name,unit
 0048a63c,FUN_0048a63c,src/game/actors/Oceff_Wipe7/z_oceff_wipe7
 0048a734,FUN_0048a734,src/game/unsorted/empty_and_const
 0048a73c,FUN_0048a73c,src/game/unsorted/word_c_if_room
+0048ad28,Scene_CommandCollisionHeader,src/game/z_scene
 0048ae18,FUN_0048ae18,src/game/unsorted/start_cutscene_data
 0048ae98,FUN_0048ae98,src/game/unsorted/scene_command_a80
 0048aee8,FUN_0048aee8,src/game/z_actor_15
@@ -4703,6 +4707,7 @@ address,name,unit
 0049660c,FUN_0049660c,src/game/unsorted/delete_bg_actor_1f8
 00498ea0,FUN_00498ea0,src/game/unsorted/seven_models_one_raised
 00498f9c,FUN_00498f9c,src/game/unsorted/draw_copied_matrix_with_alpha
+00498ff8,func_80C17690,src/game/actors/Demo_Syoten/z_demo_syoten_2
 004990f4,FUN_004990f4,src/game/actors/Demo_Tre_Lgt/z_demo_tre_lgt
 00499540,FUN_00499540,src/game/unsorted/free_468_and_collision
 0049957c,DynaPoly_DeleteBgActor,src/game/z_bgcheck
@@ -5312,6 +5317,7 @@ address,name,unit
 004f4838,EnHorse_Idle,src/game/actors/En_Horse/z_en_horse_2
 004f4a44,EnHorse_Frozen,src/game/actors/En_Horse/z_en_horse_14
 004f5510,EnItem00_WaitForHeartObject,src/game/z_en_item00
+004f555c,func_80A5EA48,src/game/actors/En_Kusa2/z_en_kusa2_3
 004f5614,EnMa4_BeginEponasSongCs,src/game/actors/En_Ma4/z_en_ma4_2
 004f5684,EnMaYto_SetupDefaultWait,src/game/actors/En_Ma_Yto/z_en_ma_yto
 004f56ec,EnNeoReeba_SpawnIce,src/game/actors/En_Neo_Reeba/z_en_neo_reeba
@@ -5647,6 +5653,7 @@ address,name,unit
 00544df8,func_80B9C1A0,src/game/actors/Obj_Taru/z_obj_taru_2
 00544e4c,EnKusa_UprootedWaitRegrow,src/game/actors/En_Kusa/z_en_kusa
 00544ed8,ObjMure_ActiveState,src/game/actors/Obj_Mure/z_obj_mure
+0054509c,func_8095ABF0,src/game/actors/En_Owl/z_en_owl_2
 005451d4,FUN_005451d4,src/game/z_sub_s
 00545864,FUN_00545864,src/game/unsorted/empty_and_const
 00545bec,EnGirlA_BuyArrows,src/game/actors/En_GirlA/z_en_girla
@@ -6014,6 +6021,7 @@ address,name,unit
 0059fffc,FUN_0059fffc,src/game/grezzo/mask_screen
 005a0308,FUN_005a0308,src/game/unsorted/empty_and_const
 005a030c,FUN_005a030c,src/game/grezzo/ocarina_mgr_3
+005a064c,FUN_005a064c,src/game/grezzo/ocarina_mgr_7
 005a0820,FUN_005a0820,src/game/unsorted/empty_and_const
 005a0824,FUN_005a0824,src/game/unsorted/empty_and_const
 005a0828,FUN_005a0828,src/game/unsorted/empty_and_const

@@ -3,7 +3,8 @@
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Po_Sisters/z_en_po_sisters.c.
  * FUN_00270570 is mm's EnPoSisters_SpinBackToVisible, with EnPoSisters_SetupMegSurroundPlayer inlined. `this` is
  * `self`. MM3D's: unk_288 is tested against 0 where mm tests type (0x27059C), zTargetTimer is 30 (0x2705DC; mm's 20),
- * megSurroundTimer is 450 (0x270604; mm's 300), and the frames come from FUN_004ab850 and SkelAnime_GetEndFrame. */
+ * megSurroundTimer is 450 (0x270604; mm's 300), and the frames come from FUN_004ab850 and SkelAnime_GetEndFrame.
+ * FUN_004cfab0 updates the skeleton where mm calls SkelAnime_Update. */
 #include "game/actors/En_Po_Sisters/z_en_po_sisters.h"
 
 extern "C" {

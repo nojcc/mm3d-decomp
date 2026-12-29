@@ -47,6 +47,10 @@ vaddr,name,unit
 00622b08,D_00622B08,
 00622e38,D_00622E38,
 006232a8,D_006232A8,
+006233a0,D_006233A0,
+00623598,D_00623598,
+006235c0,D_006235C0,
+00623608,D_00623608,
 00623c2c,D_00623C2C,
 00623fc4,D_00623FC4,
 00624048,D_00624048,
@@ -657,6 +661,7 @@ vaddr,name,unit
 0066abfc,sPrimColor,src/game/z_effect_soft_sprite_old_init
 0066ac00,sEnvColor,src/game/z_effect_soft_sprite_old_init
 0066ac08,sEnIceFlyingColors,
+0066bb4c,D_0066BB4C,
 0066bbdc,D_0066BBDC,
 0066bd5c,D_0066BD5C,
 0066bd60,D_0066BD60,
@@ -667,6 +672,7 @@ vaddr,name,unit
 0066c26c,D_8097EAE4,src/game/effects/Effect_Ss_Kakera/z_eff_ss_kakera
 0066c34c,D_0066C34C,
 0066c350,D_0066C350,
+0066c468,D_0066C468,
 0066c584,D_0066C584,
 0066c6bc,D_0066C6BC,
 0066c808,sLists,src/game/unsorted/free_lists_and_models_49a188
@@ -693,6 +699,8 @@ vaddr,name,unit
 0066e0c0,D_0066E0C0,
 0066e218,D_0066E218,
 0066e21c,D_0066E21C,
+0066e36c,D_0066E36C,
+0066e664,D_0066E664,
 0066e7e4,sInitChain,src/game/actors/Elf_Msg2/z_elf_msg2
 0066e80c,sInitChain,src/game/actors/Elf_Msg3/z_elf_msg3
 0066e8d0,D_80BD3DE8,
@@ -1226,6 +1234,7 @@ vaddr,name,unit
 00684270,D_808A6E60,
 006843a0,sEnSyatekiCrowJntSphInit,
 006843b0,sEnSyatekiCrowInitChain,
+006843f8,D_006843F8,
 00684460,sEnSyatekiDekunutsAnimationInfo,
 0068486c,sSmokePrimColor,src/game/actors/En_Syateki_Okuta/z_en_syateki_okuta
 00684870,sSmokeEnvColor,src/game/actors/En_Syateki_Okuta/z_en_syateki_okuta
@@ -1286,7 +1295,9 @@ vaddr,name,unit
 00686490,sTalkStateHandlerFuncs,
 006864d4,sActionSetupFuncs,
 006864e0,sTalkSittingAnimations,
+00686500,_ZGVsSelectedItemPosition,src/game/actors/En_Trt/z_en_trt_15
 00686508,sEnTrtAnimationInfo,
+006865a8,D_006865A8,
 006865ec,sEnTrt2AnimationInfo,
 006866f0,sEnTrt2Actions,
 00686764,_ZGVD_80A8B250,src/game/actors/En_Tru/z_en_tru
@@ -1522,6 +1533,7 @@ vaddr,name,unit
 006a0de4,D_006A0DE4,
 006a0dec,D_006A0DEC,
 006a1886,D_006A1886,
+006a2786,D_006A2786,
 006a2af6,gOcarinaSongButtons,
 006a39ec,D_006A39EC,
 006a39f8,D_006A39F8,
@@ -1750,6 +1762,7 @@ vaddr,name,unit
 0079b9cc,D_80C13920,
 0079b9d8,sAccel,src/game/actors/En_Tite/z_en_tite_4
 0079b9e4,D_80896B44,src/game/actors/En_Tite/z_en_tite_4
+0079b9fc,sSelectedItemPosition,src/game/actors/En_Trt/z_en_trt_15
 0079ba14,D_80A8B250,src/game/actors/En_Tru/z_en_tru
 0079ba20,D_80A8B3D8,src/game/actors/En_Tru/z_en_tru
 0079ba2c,D_80A8B3E4,src/game/actors/En_Tru/z_en_tru

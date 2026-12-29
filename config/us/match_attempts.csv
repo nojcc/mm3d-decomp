@@ -15032,3 +15032,29 @@ run,address,name,outcome,words_off,reason
 69,005de96c,FUN_005de96c,near_miss,22,Unk63B890's constructor reads its settings from the blocks of its data; 3 forms. The game keeps the last argument in r0 (0x5DE978)
 69,00166da0,FUN_00166da0,near_miss,37,records two lists of commands once and patches a value in the second; 4 forms. The game keeps the buffer's address in a register (0x166DC8) and has the patch after the second list (0x166F50)
 69,004dd538,FUN_004dd538,near_miss,22,"makes a model from a CMB, puts it at a position and adds it to the play state's list; 5 forms. The registers of the play state, the CMB and the node differ (0x4DD53C)"
+70,00170670,func_001707CC,match,0,"where mm has Interface_Draw, whose player it keeps (mm z_parameter.c:6353, 0x170688) though the code that used it is gone: PlayHud draws the display (0x17068C), then the target's arrow and the pictograph's block"
+70,00498ff8,func_80C17690,match,0,"mm's func_80C17690: the actor's modelMtx is turned to the camera, and the model is drawn if there is one (0x4990BC)"
+70,0054509c,func_8095ABF0,match,0,mm's func_8095ABF0 with func_8095AAD0 and func_8095AA70 inlined; the fanfare is stopped over 20 frames (0x5450F8)
+70,0048ad28,Scene_CommandCollisionHeader,match,0,"mm's Scene_CommandCollisionHeader for offsets in the scene file, relocated once: a flag in the command (0x48AD30) and one in the header (0x48AD48) record it"
+70,004f555c,func_80A5EA48,match,0,mm's func_80A5EA48 with func_80A5E80C inlined; the actor's model is drawn if there is one
+70,005a064c,FUN_005a064c,match,0,mm's AudioOcarina_SetRecordingState with its variables in the manager
+70,003be310,DmStk_ClockTower_Idle,match,0,"mm's DmStk_ClockTower_Idle with DmStk_ClockTower_AdjustHeightAndRotation inlined; nothing is done while FUN_00515af4 is true (0x3BE32C), and a sound is played (0x3BE3E4)"
+70,001362b0,__ARM_common_memcpy4_8,match,0,"armcc's own copy of an 8-byte struct, which comes with the two OcarinaNote assignments of FUN_005a064c (0x5A06A8, 0x5A06E8)"
+70,00342858,EnMnk_Monkey_WaitToTalkAfterSaved,match,0,"EnMnk_Monkey_SetAnim is defined before its callers, as mm has it"
+70,0038de0c,EffectTireMark_Init,near_miss,38,mm's EffectTireMark_Init with a draw list and a model for the marks; the loop that clears the elements differs
+70,004f24b8,EffectEnIceBlock_Update,near_miss,20,mm's EffectEnIceBlock_Update with the turn stepped at 2/3 and the water box of a moving collision; the registers of the two conversions of the step differ
+70,00592e14,FUN_00592e14,near_miss,16,allocates the data of a file request that owns it; the game shares the branch that stops on a failed allocation
+70,003b563c,EnTrt_PositionSelectedItem,near_miss,28,mm's EnTrt_PositionSelectedItem; the order in which the two positions are loaded differs (0x3B56A4)
+70,004b118c,EnSyatekiDekunuts_SetupWaitForSignal,near_miss,15,"mm's EnSyatekiDekunuts_SetupWaitForSignal with CopyVec3f for prevPos (0x4B11E4); the registers of the copies of home and world differ. About 10 off with mm's copy of world split in two, whose only reason is the generated code"
+70,00222064,FUN_00222064,near_miss,45,makes an actor's skeleton from its object's archive and starts its first animation; the arguments are kept in other registers
+70,004e7848,FUN_004e7848,near_miss,45,"the same bytes as FUN_00222064, with the skeleton and the animation by handle; the arguments are kept in other registers"
+70,004e7654,FUN_004e7654,near_miss,17,makes z_eff_spark.cpp's texture sampler at its first use; the game copies its description through float registers
+70,00511504,FUN_00511504,near_miss,17,makes z_eff_shield_particle.cpp's texture sampler at its first use; the game copies its description through float registers
+70,0050d164,FUN_0050d164,near_miss,27,makes the texture sampler of a kind of trail at its first use; the game copies its description through float registers
+70,004248fc,EnFall_Fireball_Draw,near_miss,2,mm's EnFall_Fireball_Draw with a model made at the first draw; two registers differ
+70,002a1f08,EnInvadepohDemo_Cow_WaitForObject,near_miss,4,mm's EnInvadepohDemo_Cow_WaitForObject with FUN_004c3b88 for the skeleton; two registers differ
+70,00475800,FUN_00475800,near_miss,15,makes z_eff_ss_blast.cpp's draw list and texture sampler at the first use; the game copies the sampler's description through float registers
+70,005ab0fc,ScheduleScreen_UpdateCommon,near_miss,20,"shows the schedule prompt's map once its file is read; the registers of the screen and its layout differ. About 14 off with the file's data held in a local first, whose only reason is the generated code"
+70,00337a00,EnEgol_Wait,near_miss,16,mm's EnEgol_Wait with the step's sound and a test of the player's height; the order of the tests' loads differs
+70,00407d00,func_80938E00,near_miss,29,mm's func_80938E00 with three models; the game keeps the address of the matrix in another register
+70,00269810,Math3D_DefPlane,near_miss,25,mm's Math3D_DefPlane with Math3D_SurfaceNorm inlined; the registers of the normal and the order of its products differ

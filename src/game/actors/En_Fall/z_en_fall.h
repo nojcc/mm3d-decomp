@@ -41,6 +41,7 @@ typedef struct EnFall {
     /* 0x20C */ s16 fireWallYScale;
     /* 0x20E */ char unk_20E[0x2];
     /* 0x210 */ void (*actionFunc)(struct EnFall*, PlayState*);
+    /* 0x214 */ struct Model* unk_214; // MM3D's: the fireball's model, made at its first draw
 } EnFall;
 
 #define FLAG_FIRE_BALL_INTENSIFIES (1 << 0)

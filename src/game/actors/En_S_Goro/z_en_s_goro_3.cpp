@@ -3,11 +3,11 @@
  * src/overlays/actors/ovl_En_S_Goro/z_en_s_goro.c.
  * EnSGoro_WinterShrineGoron_Idle, with EnSGoro_FindGoronChild, EnSGoro_CheckLullaby and EnSGoro_CheckGKBehavior
  * static: MM3D inlines them. `this` is `self`.
- * MM3D's: EnSGoro_ChangeAnim (the name is ours) also sets the skeleton's byte at +0x89, to whether the animation is
- * 9 or 5; EnSGoro_CheckGKBehavior sets snorePhase to 60 first; and the Goron's type is read from params again for
- * each use.
- * FUN_0029abbc is mm's EnSGoro_ShopGoron_FinishUnroll. MM3D's: it plays 0x10000E8 at frame 26 (0x29ABFC to 0x29AC18),
- * and the end of the animation is tested by FUN_0022dc60 at 2/3 speed (0x29AC2C). */
+ * MM3D's: EnSGoro_ChangeAnim (the name is ours) also sets the skeleton's byte at +0x89, to whether the
+ * table's first animation is 9 or 5 (0x29AC58); EnSGoro_CheckGKBehavior sets snorePhase to 60 first; and the Goron's
+ * type is read from params again for each use. FUN_0029abbc is mm's EnSGoro_ShopGoron_FinishUnroll. MM3D's: it plays
+ * 0x10000E8 at frame 26 (0x29ABFC to 0x29AC18), and the end of the animation is tested by FUN_0022dc60 at 2/3 speed
+ * (0x29AC2C). */
 #include "game/actors/En_S_Goro/z_en_s_goro.h"
 #include "game/actors/En_Gk/z_en_gk.h"
 

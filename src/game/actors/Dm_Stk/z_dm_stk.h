@@ -28,6 +28,8 @@ typedef struct DmStk {
     /* 0xCF2 */ s16 unk_CF2; // the angle it bobs by (FUN_00341e58)
     /* 0xCF4 */ char unk_CF4[0x1];
     /* 0xCF5 */ u8 handType;
+    /* 0xCF6 */ char unk_CF6[0x7];
+    /* 0xCFD */ u8 hasBeenHit;
 } DmStk;
 
 extern AnimationInfo sDmStkAnimationInfo[]; // 0x00669FE4, mm's sAnimationInfo

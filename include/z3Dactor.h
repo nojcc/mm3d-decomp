@@ -262,6 +262,7 @@ typedef struct SkelAnimeUnk3C {
 // +0x00; its vtable's address point is 0x63A1D8 and its constructor is 0x22904C. Its size is the step between
 // the ten skeletons EnWiz_ChangeAnim (0x2F6428) walks.
 typedef struct SkelAnime {
+    SkelAnime();             // 0x22904C
     virtual void vfunc_00(); // [0] 0x5A476C: puts every field back to what the constructor sets
     virtual void vfunc_04(); // [1] 0 in the vtable: --vfe removed it
     // [2] to [4] make the model and, where a table is NULL, the joint tables: [2] 0x228C84 starts an animation through
@@ -270,7 +271,8 @@ typedef struct SkelAnime {
                           struct AnimationHeader* animation, uint8_t arg5, SkelJoint* jointTable,
                           SkelJoint* morphTable);
     virtual void vfunc_0C(struct ZARInfo* zarInfo, struct PlayState* play, void* cmb, void* arg3,
-                          struct AnimationHeader* animation, SkelJoint* jointTable, SkelJoint* morphTable);
+                          struct AnimationHeader* animation, SkelJoint* jointTable, SkelJoint* morphTable,
+                          int32_t limbCount);
     virtual void vfunc_10(struct ZARInfo* zarInfo, struct PlayState* play, void* cmb, struct AnimationHeader* animation,
                           uint8_t arg4, SkelJoint* jointTable, SkelJoint* morphTable);
     virtual void vfunc_14();                                                  // [5] 0x1FD148 (FUN_001fd148): frees it
@@ -886,7 +888,8 @@ typedef struct ActorContext {
     /* 0x005 */ uint8_t flags;      // ACTORCTX_FLAG_*
     /* 0x006 */ char unk_006[0xA];
     /* 0x010 */ ActorListEntry actorLists[ACTORCAT_COUNT];
-    /* 0x0A0 */ char unk_0A0[0xB8];
+    /* 0x0A0 */ char unk_0A0[0x80];
+    /* 0x120 */ char attention[0x38];  // mm's actorCtx.attention (Target_Draw)
     /* 0x158 */ Actor* tatlHoverActor; // mm's actorCtx.attention.tatlHoverActor
     /* 0x15C */ Actor* reticleActor;   // mm's actorCtx.attention.reticleActor
     /* 0x160 */ char unk_160[0xB];

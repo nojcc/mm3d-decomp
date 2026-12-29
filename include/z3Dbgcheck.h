@@ -100,14 +100,25 @@ typedef struct SurfaceType {
     /* 0x0 */ u32 data[2];
 } SurfaceType; // size = 0x8
 
+typedef struct BgCamInfo {
+    /* 0x0 */ u16 setting;
+    /* 0x2 */ s16 count;
+    /* 0x4 */ Vec3s* bgCamFuncData;
+} BgCamInfo; // size = 0x8
+
+#define COLHEADER_FLAG_RELOCATED (1 << 0) // the header's file offsets are addresses by now
+
 // A mesh's collision. MM3D's layout differs from the N64 game's; only the fields its matched functions read.
 // vtxList and polyList are 8 bytes later than the N64 header (CollisionHeader_GetVirtual).
 typedef struct CollisionHeader {
-    /* 0x00 */ char unk_00[0x18];
+    /* 0x00 */ u16 flags; // COLHEADER_FLAG_*
+    /* 0x02 */ char unk_02[0x12];
+    /* 0x14 */ u16 numBgCams;
+    /* 0x16 */ u16 numWaterBoxes;
     /* 0x18 */ Vec3s* vtxList;
     /* 0x1C */ CollisionPoly* polyList;
     /* 0x20 */ SurfaceType* surfaceTypeList; // the N64 game's is at 0x1C (SurfaceType_GetData)
-    /* 0x24 */ void* bgCamList;              // mm's BgCamInfo*
+    /* 0x24 */ BgCamInfo* bgCamList;
     /* 0x28 */ WaterBox* waterBoxes;
 } CollisionHeader;
 

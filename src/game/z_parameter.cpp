@@ -17,12 +17,24 @@
  * - Interface_UpdateButtonAlphas stores each alpha back whether or not it is dimmed (0x1AE394 to 0x1AE39C), and has
  *   three more alphas (0x1AE400 to 0x1AE444);
  * - Interface_SetTatlCall also takes state 0x34, with a sound of its own (0x21F5C4) and a byte of Unk7CE458
- *   (0x21F618); 0x2A plays nothing, the state itself is kept, and mm's sCUpInvisible and sCUpTimer are not here. */
+ *   (0x21F618); 0x2A plays nothing, the state itself is kept, and mm's sCUpInvisible and sCUpTimer are not here.
+ * func_001707CC (0x170670) stands where mm has Interface_Draw. It keeps mm's `player` (mm z_parameter.c:6353,
+ * 0x170688), which nothing here uses: the code that did (mm 6594, 6715) is gone. MM3D's: PlayHud draws the display, if
+ * there is one (0x17068C); of the rest only the target's arrow (0x1706A4) and the pictograph's block are left; the
+ * photo is not compressed there and sPictoState is not cleared (0x1706F4 to 0x170718); and where mm shows the text and
+ * the photo, layout 9 is drawn (0x170750 to 0x17076C). */
 #include "global.h"
+#include "z3Dlayout.h"
+#include "grezzo/class_0063a0dc.h"
 #include "unk_68d300.h"
 #include "unk_7ce458.h"
 
 #define PICTO_BOX_STATE_OFF 0
+#define PICTO_BOX_STATE_SETUP_PHOTO 2
+// mm's (include/regs.h, include/z64pause_menu.h)
+#define R_PAUSE_BG_PRERENDER_STATE SREG(94)
+#define PAUSE_BG_PRERENDER_PROCESS 2
+#define PAUSE_BG_PRERENDER_READY 3
 
 extern "C" {
 
@@ -180,6 +192,30 @@ void Interface_SetHudVisibility(u16 hudVisibility) {
         gCommonData.hudVisibility = hudVisibility;
         gCommonData.nextHudVisibility = hudVisibility;
         gCommonData.hudVisibilityTimer = 1;
+    }
+}
+
+void func_001707CC(PlayState* play) {
+    InterfaceContext* interfaceCtx = &play->interfaceCtx;
+    Player* player = GET_PLAYER(play);
+
+    if (play->unk_CCC4 != NULL) {
+        PlayHud_Draw(play->unk_CCC4, play);
+    }
+
+    if ((R_PAUSE_BG_PRERENDER_STATE != PAUSE_BG_PRERENDER_PROCESS) &&
+        (R_PAUSE_BG_PRERENDER_STATE != PAUSE_BG_PRERENDER_READY)) {
+        Target_Draw(&play->actorCtx.attention, play);
+    }
+
+    if (D_0068D300.pictoState >= PICTO_BOX_STATE_SETUP_PHOTO) {
+        if (!(play->actorCtx.flags & ACTORCTX_FLAG_2)) {
+            interfaceCtx->bButtonInterfaceDoActionActive = interfaceCtx->bButtonInterfaceDoAction = 0;
+            gCommonData.hudVisibility = HUD_VISIBILITY_IDLE;
+            Interface_SetHudVisibility(HUD_VISIBILITY_ALL);
+        } else {
+            LayoutDrawManager_Draw(LayoutDrawManager_Get(), UiCommonLayouts::Get().GetLayout(9), 2, 0);
+        }
     }
 }
 

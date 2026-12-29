@@ -164,8 +164,16 @@ typedef struct SCmdMapData {
     /* 0x4 */ MapDataScene* data; // an offset until the command is relocated
 } SCmdMapData;                    // size = 0x8
 
+typedef struct SCmdColHeader {
+    /* 0x0 */ u8 code;
+    /* 0x1 */ u8 data1;
+    /* 0x2 */ u16 flags;                    // SCENE_CMD_FLAG_*
+    /* 0x4 */ struct CollisionHeader* data; // an offset until the command is relocated
+} SCmdColHeader;                            // size = 0x8
+
 typedef union SceneCmd {
     /* any  */ SCmdBase base;
+    /* 0x03 */ SCmdColHeader colHeader;
     /* 0x04 */ SCmdRoomList roomList;
     /* 0x05 */ SCmdWindSettings windSettings;
     /* 0x08 */ SCmdRoomBehavior roomBehavior;

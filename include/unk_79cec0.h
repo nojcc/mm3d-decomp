@@ -80,6 +80,12 @@ typedef struct Unk1F1EBCDesc {
 } Unk1F1EBCDesc;              // size = 0x28
 
 extern "C" {
+extern const Unk79CEC0Desc D_0066E664; // z_eff_tire_mark.cpp's draw list
+extern const u32 D_0066E36C;           // z_eff_tire_mark.cpp's, handed to FUN_001f1e90
+extern const Unk1F1EBCDesc D_006233A0; // z_eff_blure.cpp's
+extern const Unk1F1EBCDesc D_00623598; // z_eff_shield_particle.cpp's
+extern const Unk1F1EBCDesc D_006235C0; // z_eff_spark.cpp's
+extern const Unk1F1EBCDesc D_00623608; // z_eff_ss_blast.cpp's
 extern const Unk1F1EBCDesc D_00626190;
 extern const f32 D_00626150[];
 void FUN_001f1ebc(struct Unk1F202C* self, void* texture, Unk1F1EBCDesc* desc); // 0x1F1EBC

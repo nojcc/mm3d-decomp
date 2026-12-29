@@ -9,7 +9,11 @@
  * FUN_0014c340 has the body of mm's Scene_ResetTransitionActorList, and is called in its place (0x1382D4).
  * Scene_CommandSkyboxSettings (0x4ECCB8, entry 0x11 of D_00692758) takes the scene file first and returns s32, as
  * D_00692758's entries do (mm's takes play and cmd and returns void), and drops mm's Scene_LoadAreaTextures; MM3D's
- * bytes 2 and 3 are set, over 255, on PlayState.unk_0100 when byte 3 is not 0 (0x4ECCF0 to 0x4ECD4C). */
+ * bytes 2 and 3 are set, over 255, on PlayState.unk_0100 when byte 3 is not 0 (0x4ECCF0 to 0x4ECD4C).
+ * Scene_CommandCollisionHeader (0x48AD28) takes the scene file first too. MM3D's: the file's offsets become addresses
+ * once, which a flag in the command (0x48AD30) and one in the header (0x48AD48) record, where mm maps segments each
+ * time; and the cameras' data is relocated here.
+ * Its lists are relocated without mm's NULL tests (0x48AD6C to 0x48AD98). */
 #include "global.h"
 #include "z3Dscene.h"
 #include "grezzo/class_00639d78.h"
@@ -102,6 +106,37 @@ s32 Scene_CommandSkyboxSettings(char* scene, PlayState* play, SceneCmd* cmd) {
         FUN_001bafe4(play->unk_0100, cmd->skyboxSettings.unk_3 / 255.0f, 1.0f);
         FUN_001bafcc(play->unk_0100, 1);
     }
+    return true;
+}
+
+s32 Scene_CommandCollisionHeader(char* scene, PlayState* play, SceneCmd* cmd) {
+    if (!(cmd->colHeader.flags & SCENE_CMD_FLAG_RELOCATED)) {
+        cmd->colHeader.data = (CollisionHeader*)(scene + (u32)cmd->colHeader.data);
+
+        if (!(cmd->colHeader.data->flags & COLHEADER_FLAG_RELOCATED)) {
+            s32 i;
+
+            cmd->colHeader.data->vtxList = (Vec3s*)(scene + (u32)cmd->colHeader.data->vtxList);
+            cmd->colHeader.data->polyList = (CollisionPoly*)(scene + (u32)cmd->colHeader.data->polyList);
+            cmd->colHeader.data->surfaceTypeList = (SurfaceType*)(scene + (u32)cmd->colHeader.data->surfaceTypeList);
+            cmd->colHeader.data->bgCamList = (BgCamInfo*)(scene + (u32)cmd->colHeader.data->bgCamList);
+            cmd->colHeader.data->waterBoxes = (WaterBox*)(scene + (u32)cmd->colHeader.data->waterBoxes);
+
+            for (i = 0; i < cmd->colHeader.data->numBgCams; i++) {
+                BgCamInfo* bgCam = &cmd->colHeader.data->bgCamList[i];
+
+                if (bgCam->count != 0 && bgCam->bgCamFuncData != NULL) {
+                    bgCam->bgCamFuncData = (Vec3s*)(scene + (u32)bgCam->bgCamFuncData);
+                }
+            }
+
+            cmd->colHeader.data->flags |= COLHEADER_FLAG_RELOCATED;
+        }
+
+        cmd->colHeader.flags |= SCENE_CMD_FLAG_RELOCATED;
+    }
+
+    BgCheck_Allocate(&play->colCtx, play, cmd->colHeader.data);
     return true;
 }
 }

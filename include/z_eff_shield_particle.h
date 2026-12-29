@@ -65,7 +65,7 @@ void EffectShieldParticle_Init(void* thisx, void* initParamsx); // 0x4997C4
 s32 EffectShieldParticle_Update(void* thisx);                   // 0x4C9744
 void EffectShieldParticle_Destroy(void* thisx);                 // 0x4999D0
 
-extern const u32 D_0066C34C;           // handed to FUN_001f1e90
+extern struct Unk1F202C* D_0066C34C;   // the texture sampler, handed to FUN_001f1e90
 extern const Unk79CEC0Desc D_0066C350; // the draw list's description
 
 void* FUN_001fd604(u32 arg0, Unk79CEC0* list, s32 arg2, s32 arg3); // 0x1FD604

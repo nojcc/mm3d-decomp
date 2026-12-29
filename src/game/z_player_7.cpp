@@ -7,7 +7,8 @@
  * PLAYER_STATE3_40 when the camera can't aim, except in view mode 3 (0x2D4DC8 to 0x2D4E04); with the pictograph box
  * the view mode is 2, by a second copy of func_80831814 (0x2D4E0C, 0x2D4EBC), which also calls FUN_001f59d0 and
  * FUN_002229bc (0x2D4EA0).
- * FUN_001e5c90's animations are numbers (0x1E5CA8), as are its groups 31 to 33 (0x1E5CC0, 0x1E5D54, 0x1E5D78). */
+ * FUN_001e5c90's animations are numbers (0x1E5CA8), as are its groups 31 to 33 (0x1E5CC0, 0x1E5D54, 0x1E5D78).
+ * mm's tests of tatlTextId and of Player_CheckHostileLockOn are not in FUN_002d4d3c. */
 #include "z3Dplayer.h"
 #include "global.h"
 #include "grezzo/unk_00729000.h"

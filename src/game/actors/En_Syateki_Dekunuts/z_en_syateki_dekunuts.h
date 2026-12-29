@@ -59,11 +59,13 @@ typedef struct EnSyatekiDekunuts {
 
 extern AnimationInfo sEnSyatekiDekunutsAnimationInfo[]; // 0x00684460, mm's sAnimationInfo
 
-void EnSyatekiDekunuts_SetupWaitForSignal(EnSyatekiDekunuts* self);               // 0x4B118C
-void EnSyatekiDekunuts_SetupWaitToEmerge(EnSyatekiDekunuts* self);                // 0x4E0818
-void EnSyatekiDekunuts_WaitToEmerge(EnSyatekiDekunuts* self, PlayState* play);    // 0x472410
-void EnSyatekiDekunuts_Emerge(EnSyatekiDekunuts* self, PlayState* play);          // 0x472378
-void EnSyatekiDekunuts_LookAround(EnSyatekiDekunuts* self, PlayState* play);      // 0x4D4180
+void EnSyatekiDekunuts_SetupWaitForSignal(EnSyatekiDekunuts* self);             // 0x4B118C
+void EnSyatekiDekunuts_WaitForSignal(EnSyatekiDekunuts* self, PlayState* play); // 0x3EE838
+extern struct AnimationHeader* D_006843F8;                                      // mm's gDekuScrubUpAnim, held by handle
+void EnSyatekiDekunuts_SetupWaitToEmerge(EnSyatekiDekunuts* self);              // 0x4E0818
+void EnSyatekiDekunuts_WaitToEmerge(EnSyatekiDekunuts* self, PlayState* play);  // 0x472410
+void EnSyatekiDekunuts_Emerge(EnSyatekiDekunuts* self, PlayState* play);        // 0x472378
+void EnSyatekiDekunuts_LookAround(EnSyatekiDekunuts* self, PlayState* play);    // 0x4D4180
 void EnSyatekiDekunuts_BonusLookAround(EnSyatekiDekunuts* self, PlayState* play); // 0x4EF85C
 void EnSyatekiDekunuts_Burrow(EnSyatekiDekunuts* self, PlayState* play);          // 0x472300
 void EnSyatekiDekunuts_GameEnd(EnSyatekiDekunuts* self, PlayState* play);         // 0x3C2D28

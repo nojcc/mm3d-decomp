@@ -14,7 +14,7 @@ static void CollisionHeader_SegmentedToVirtual(CollisionHeader* colHeader) {
         colHeader->surfaceTypeList = (SurfaceType*)Lib_SegmentedToVirtual(colHeader->surfaceTypeList);
     }
     if (colHeader->bgCamList != NULL) {
-        colHeader->bgCamList = Lib_SegmentedToVirtual(colHeader->bgCamList);
+        colHeader->bgCamList = (BgCamInfo*)Lib_SegmentedToVirtual(colHeader->bgCamList);
     }
     if (colHeader->waterBoxes != NULL) {
         colHeader->waterBoxes = (WaterBox*)Lib_SegmentedToVirtual(colHeader->waterBoxes);

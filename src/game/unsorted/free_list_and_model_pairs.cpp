@@ -1,17 +1,17 @@
 /* armcc 5.04 b82 matched TU. */
-/* FUN_00475924 (0x475924): frees the model and the draw list at D_0066C584. FUN_00475c24 (0x475C24): frees the
- * model and the draw list at D_0066C6BC. FUN_00476740 (0x476740): frees the model and the draw list at D_0066D440.
+/* FUN_00475924 (0x475924): frees the texture sampler and the draw list at D_0066C584. FUN_00475c24 (0x475C24): frees
+ * the model and the draw list at D_0066C6BC. FUN_00476740 (0x476740): frees the model and the draw list at D_0066D440.
  * Written from the game's code. */
 #include "global.h"
 
 extern "C" {
 
 void FUN_00475924(void) {
-    if (D_0066C584.model != NULL) {
-        RemovedCall(D_0066C584.model);
-        RemovedCall(D_0066C584.model);
-        FUN_001dace8(D_0072F7F0, D_0066C584.model);
-        D_0066C584.model = NULL;
+    if (D_0066C584.sampler != NULL) {
+        RemovedCall(D_0066C584.sampler);
+        RemovedCall(D_0066C584.sampler);
+        FUN_001dace8(D_0072F7F0, D_0066C584.sampler);
+        D_0066C584.sampler = NULL;
     }
     if (D_0066C584.list != NULL) {
         FUN_001c449c(D_0066C584.list);

@@ -3,8 +3,7 @@
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Mnk/z_en_mnk.c.
  * Function bodies as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's:
  * - mm's PictoActor is the actor (self->actor for mm's this->picto.actor);
- * - EnMnk_Monkey_SetAnim is static, as the game inlines it, and defined after its caller: defined before it,
- *   armcc sets up EnMnk_Monkey_ChangeAnim's arguments in another order.
+ * - EnMnk_Monkey_SetAnim is static, as the game inlines it.
  * EnMnk_MonkeyHanging_Dunk2 and EnMnk_MonkeyHanging_Dunk, with EnMnk_MonkeyHanging_MakeSplash (static: MM3D inlines
  * it) and mm's two splash colours, the file's data.
  * In Dunk2 and Dunk (0x3E0DA0, 0x3EB8F8), MM3D's differences:
@@ -21,10 +20,12 @@
 
 extern "C" {
 
-static void EnMnk_Monkey_SetAnim(EnMnk* self, s32 animIndex);
-
 Color_RGBA8 sMonkeyHangingSplashPrimColor = { 255, 255, 155, 255 };
 Color_RGBA8 sMonkeyHangingSplashEnvColor = { 255, 100, 0, 255 };
+
+static void EnMnk_Monkey_SetAnim(EnMnk* self, s32 animIndex) {
+    EnMnk_Monkey_ChangeAnim(self, animIndex, ANIMMODE_LOOP, -5.0f);
+}
 
 void EnMnk_Monkey_WaitToTalkAfterSaved(EnMnk* self, PlayState* play) {
     self->actor.shape.rot.y = self->actor.yawTowardsPlayer;
@@ -37,10 +38,6 @@ void EnMnk_Monkey_WaitToTalkAfterSaved(EnMnk* self, PlayState* play) {
     } else if ((self->actor.xzDistToPlayer < 100.0f) && Player_IsFacingActor(&self->actor, 0x3000, play)) {
         Actor_OfferTalk(&self->actor, play, 110.0f);
     }
-}
-
-static void EnMnk_Monkey_SetAnim(EnMnk* self, s32 animIndex) {
-    EnMnk_Monkey_ChangeAnim(self, animIndex, ANIMMODE_LOOP, -5.0f);
 }
 
 static void EnMnk_MonkeyHanging_MakeSplash(EnMnk* self, PlayState* play) {

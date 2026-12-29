@@ -5,7 +5,7 @@
  * `this` is `self`. MM3D's: the animations' ends are tested by FUN_0022dc60 at 2/3 speed (0x35957C, 0x3596A8).
  * FUN_003593ec clears flag 2 for animation 9 too (0x359460), CutsceneManager_Queue takes 1 (0x359498), and the cry is
  * 0x1000552 at the actor's position (0x3594FC). FUN_00359648 also goes from animation 9 to 11 (0x359728 to 0x359768).
- */
+ * The footsteps' frames are tested at 2/3 speed too (0x3595E0, 0x3595FC). */
 #include "game/actors/En_Gk/z_en_gk.h"
 
 extern "C" {

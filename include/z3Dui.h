@@ -9,6 +9,7 @@
 #include "z3Dschedule.h"
 
 // CommonData.hudVisibility (docs/ui.md); the names are the N64 game's.
+#define HUD_VISIBILITY_IDLE 0
 #define HUD_VISIBILITY_NONE 1
 #define HUD_VISIBILITY_NONE_ALT 2
 #define HUD_VISIBILITY_ALL 50

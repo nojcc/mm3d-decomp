@@ -24,8 +24,8 @@ typedef void (ScheduleScreen::*ScheduleScreenDrawFunc)(UiScreenContext* context)
 typedef struct ScheduleScreen {
     /* 0x000 */ void* vtable;
     /* 0x004 */ char unk_004[0x4];
-    /* 0x008 */ uint32_t unk_008; // FUN_00135f20 tests it
-    /* 0x00C */ uint8_t view;     // SCHEDULE_VIEW_*
+    /* 0x008 */ struct Unk639D78* unk_008; // a file request; FUN_00135f20 tests it
+    /* 0x00C */ uint8_t view;              // SCHEDULE_VIEW_*
     /* 0x00D */ char unk_00D[0x2];
     /* 0x00F */ uint8_t topOverlayShown;   // _DrawTopA and _DrawTopB queue topOverlay
     /* 0x010 */ uint8_t touchOverlayShown; // with topOverlayShown and unk_59C, _DrawTouchA queues touchOverlay
@@ -50,8 +50,8 @@ typedef struct ScheduleScreen {
     /* 0x050 */ struct Unk63BADC* unk_050;  // the texture of the prompt's map (FUN_005af5cc makes it)
     /* 0x054 */ struct UiLayout* promptLayout;
     /* 0x058 */ struct UiAnimPlayer* promptState; // promptLayout stays queued while it plays
-    /* 0x05C */ char unk_05C[0xC];
-    /* 0x068 */ uint16_t* listItems; // the list's items, headings included: SCHEDULE_ITEM_*
+    /* 0x05C */ void* unk_05C[3];                 // promptLayout's animations (FUN_005af5cc)
+    /* 0x068 */ uint16_t* listItems;              // the list's items, headings included: SCHEDULE_ITEM_*
     /* 0x06C */ char unk_06C[0x7];
     /* 0x073 */ uint8_t listCount; // listItems' count; none hides the list's cursor
     /* 0x074 */ char unk_074[0x8];

@@ -119,6 +119,12 @@ void EnTrt_IdleSleeping(EnTrt* self, PlayState* play);              // 0x2ED5CC
 void EnTrt_IdleAwake(EnTrt* self, PlayState* play);                 // 0x2BB7A0
 void EnTrt_PayForMushroom(EnTrt* self, PlayState* play);            // 0x5489F4
 
+typedef struct EnTrtShopItem {
+    /* 0x00 */ s16 shopItemId;
+    /* 0x02 */ Vec3s spawnPos;
+} EnTrtShopItem;                   // size = 0x8
+extern EnTrtShopItem D_006865A8[]; // mm's sShop
+
 #ifdef __cplusplus
 }
 #endif

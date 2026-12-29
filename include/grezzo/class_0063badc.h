@@ -11,9 +11,11 @@ struct Unk63BADC {
     Unk63BADC();                                  // 0x166CF0
     Unk63BADC(void* data, u32 unk50, bool unk54); // Texture_InitFromCtxb, 0x124D6C
     ~Unk63BADC();                                 // 0x166D30
-    virtual void vfunc_00();                      // [0] 0x1406CC
+    virtual void vfunc_00(void* data);            // [0] 0x1406CC, Texture_Load
     virtual void vfunc_04();                      // [1] 0x1562F0
     virtual bool vfunc_08();                      // [2] 0x6106E4: whether unk_4C is set
+
+    void* GetUnk4C(); // one instruction: the linker put the load in place of the call (FUN_00475800, FUN_004e7654)
 
     /* 0x04 */ u32 header[0x12]; // the ctxb file's header
     /* 0x4C */ void* unk_4C;     // a block FUN_00166cc4 releases

@@ -3,7 +3,8 @@
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_Boss_07/z_boss_07.c.
  * FUN_0054bae0 is mm's Boss07_Incarnation_SquattingDance. `this` is `self`. MM3D's: the voice changes every third time
  * (0x54BB10 to 0x54BB28; mm's second), the frame is tested by FUN_0022dc60 at 2/3 speed (0x54BB00), timers[1] is 30
- * (0x54BBF4; mm's 20), and the sounds are its own numbers. */
+ * (0x54BBF4; mm's 20), and the sounds are its own numbers.
+ * FUN_004cfab0 updates the skeleton where mm calls SkelAnime_Update. */
 #include "game/actors/Boss_07/z_boss_07.h"
 
 extern "C" {

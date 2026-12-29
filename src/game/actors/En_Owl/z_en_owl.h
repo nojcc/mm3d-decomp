@@ -20,7 +20,10 @@ typedef struct EnOwl {
     /* 0x0250 */ SkelAnime skelAnimeFlying;
     /* 0x02DC */ char unk_2DC[0x1104];
     /* 0x13E0 */ SkelAnime* curSkelAnime; // the active one
-    /* 0x13E4 */ char unk_13E4[0x14];
+    /* 0x13E4 */ char unk_13E4[0xC];
+    /* 0x13F0 */ s16 eyeTexIndex;
+    /* 0x13F2 */ s16 blinkTimer;
+    /* 0x13F4 */ char unk_13F4[0x4];
     /* 0x13F8 */ u16 actionFlags;
     /* 0x13FA */ s16 unk_3EA; // mm's name, after its offset there
     /* 0x13FC */ char unk_13FC[0x24];
@@ -28,11 +31,17 @@ typedef struct EnOwl {
     /* 0x1424 */ EnOwlFunc unk_414; // mm's name, after its offset there
 } EnOwl;                            // size = 0x1428
 
+// mm's
+#define ENOWL_GET_SWITCH_FLAG(thisx) ((thisx)->params & 0x7F)
+#define ENOWL_SWITCH_FLAG_NONE 0x7F
+
 typedef enum EnOwlMessageChoice {
     /* 0 */ OWL_REPEAT,
     /* 1 */ OWL_OK
 } EnOwlMessageChoice;
 
+void FUN_002d0b9c(EnOwl* self, PlayState* play);  // 0x2D0B9C: mm's func_8095C1C8
+void FUN_003c1a0c(EnOwl* self);                   // 0x3C1A0C: mm's func_8095C484
 void func_8095AE00(EnOwl* self, PlayState* play); // 0x289178
 void func_8095ABF0(EnOwl* self, PlayState* play); // 0x54509C
 void func_8095B1E4(EnOwl* self, PlayState* play); // 0x2D32C0

@@ -75,7 +75,7 @@ void EffectShieldParticle_Init(void* thisx, void* initParamsx) {
         self->unk_1D4 =
             new (FUN_001df978(D_0072F7F0, sizeof(Unk79CEC0), LOC_z_eff_shield_particle_cpp_144)) Unk79CEC0(&D_0066C350);
         FUN_001f1a94(self->unk_1D4);
-        FUN_001f1e90(self->unk_1D4, 0, D_0066C34C);
+        FUN_001f1e90(self->unk_1D4, 0, (u32)D_0066C34C);
         self->unk_1D8 = FUN_001fd604(FUN_001df8b8(), self->unk_1D4, 0, 1);
 
         self->lightDecay = initParams->lightDecay;

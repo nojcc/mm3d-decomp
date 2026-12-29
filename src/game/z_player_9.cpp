@@ -3,15 +3,15 @@
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_player_actor/z_player.c.
  * FUN_001ef0a0 is mm's Player_Action_33, with func_8082DC64, func_8083B32C, func_80839E74 and the floor sounds inlined,
  * and FUN_00230e44 its func_808482E0. `this` is `self`. MM3D's, in FUN_001ef0a0: the animations are numbers (0x1EF0E0,
- * 0x1EF20C); the ledge's limit is compared the other way round (0x1EF15C), and so is the interrupt (0x1EF1B4), whose
- * frames are 3 (0x1EF0F8; mm's 4); unk_ABC is cleared before the flags (0x1EF1F8); func_8083B32C is called when
- * animation 30's last frame isn't 0 (0x1EF298; mm tests for frame 30); FUN_0021fad8 stands for
- * Player_AnimSfx_PlayFloorLand (0x1EF248); animation 352 lands at frame 52, or 63 without the voice (0x1EF324 to
- * 0x1EF338); the frame past 5 is tested by FUN_0022dd30 (0x1EF278); and the jump off the floor tests the boots and has
- * a second sound (0x1EF340 to 0x1EF390). In FUN_00230e44: texts 0x1C and 0x1D queue events for the notebook first
- * (0x230EA4 to 0x230EFC), Audio_PlayFanfare takes 1 (0x230F9C), unk_C535 is cleared, and nextCutsceneIndex is set after
- * the transition (0x230FCC to 0x230FEC). The small fanfare's range starts at item 5 (0x230F58), as mm's does with
- * GI_RUPEE_PURPLE, whose id here is 0xBA. */
+ * 0x1EF20C); the ledge's limit is compared the other way round (0x1EF15C); the second test
+ * of the interrupt is > PLAYER_INTERRUPT_NEW_ACTION (0x1EF1B0; mm's >= PLAYER_INTERRUPT_MOVE), whose frames are 3
+ * (0x1EF0F8; mm's 4); unk_ABC is cleared before the flags (0x1EF1F8); func_8083B32C is called when animation 30's last
+ * frame isn't 0 (0x1EF298; mm tests for frame 30); FUN_0021fad8 stands for Player_AnimSfx_PlayFloorLand (0x1EF248);
+ * animation 352 lands at frame 52, or 63 without the voice (0x1EF324 to 0x1EF338); the frame past 5 is tested by
+ * FUN_0022dd30 (0x1EF278); and the jump off the floor tests the boots and has a second sound (0x1EF340 to 0x1EF390). In
+ * FUN_00230e44: texts 0x1C and 0x1D queue events for the notebook first (0x230EA4 to 0x230EFC), Audio_PlayFanfare takes
+ * 1 (0x230F9C), unk_C535 is cleared, and nextCutsceneIndex is set after the transition (0x230FCC to 0x230FEC). The
+ * small fanfare's range starts at item 5 (0x230F58), as mm's does with GI_RUPEE_PURPLE, whose id here is 0xBA. */
 #include "z3Dplayer.h"
 #include "global.h"
 

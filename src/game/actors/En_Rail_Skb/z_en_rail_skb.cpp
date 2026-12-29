@@ -1,19 +1,19 @@
 /* armcc 5.04 b82 matched TU. */
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0), commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69,
- * src/overlays/actors/ovl_En_Rail_Skb/z_en_rail_skb.c. Function bodies unchanged but for `this`, which is `self` in C++
- * as in zeldaret/oot3d. func_80B712FC and func_80B71488 are static: MM3D inlines them into func_80B7123C, whose color
- * filter is MM3D's own (intensity 160 for 21 frames, where mm has 255 for 8). The shadow fades in by 13 a frame up to
- * 242, mm's 20 up to 235. func_80B71A08 is static: MM3D inlines it. func_80B71354 is static: MM3D inlines it into
- * func_80B70FF8, and it is MM3D's own: it plays no NA_SE_EN_STALKID_ATTACK, changes to animation 15 when actionFunc
- * is FUN_004a3690 (an action function mm does not have) and to ENRAILSKB_ANIM_2 otherwise, and clears unk_1000.
- * func_80B70FF8 waits for unk_3F2 to pass 8 where mm waits for it to reach 6 (20 fps to 30 fps). func_80B716A8
- * (NON_MATCHING) begins with the half of mm's func_80B72880 that drops the skeleton's truce without the Captain's Hat
- * (calling FUN_0045d368, mm's func_80B70FA0), and inlines the static func_80B71D8C, func_80B7285C and
- * func_80B72830, and FUN_004bb81c (mm's func_80B717C8).
- * FUN_00430c48 (mm's EnRailSkb_Destroy) also frees the skeleton (0x430C60).
- * func_80B717E0 inlines func_80B71F3C, func_80B72100 and FUN_004e3b8c (mm's func_80B71650). MM3D's: unk_3FA counts down
- * (0x400AF8; mm clears it), and is set to 2 every third frame (0x400B3C to 0x400B5C; mm's 1 every second frame); an
- * event is queued for the notebook before both textboxes close (0x400D44, 0x400DD4). */
+ * src/overlays/actors/ovl_En_Rail_Skb/z_en_rail_skb.c. `this` is `self` in C++ as in zeldaret/oot3d.
+ * func_80B72100 reads the choice with Message_GetChoiceIndex (0x400B78). func_80B712FC and func_80B71488 are static:
+ * MM3D inlines them into func_80B7123C, whose color filter is MM3D's own (intensity 160 for 21 frames, where mm has 255
+ * for 8). The shadow fades in by 13 a frame up to 242, mm's 20 up to 235. func_80B71A08 is static: MM3D inlines it.
+ * func_80B71354 is static: MM3D inlines it into func_80B70FF8, and it is MM3D's own: it plays no
+ * NA_SE_EN_STALKID_ATTACK, changes to animation 15 when actionFunc is FUN_004a3690 (an action function mm does not
+ * have) and to ENRAILSKB_ANIM_2 otherwise, and clears unk_1000. func_80B70FF8 waits for unk_3F2 to pass 8 where mm
+ * waits for it to reach 6 (20 fps to 30 fps). func_80B716A8 (NON_MATCHING) begins with the half of mm's func_80B72880
+ * that drops the skeleton's truce without the Captain's Hat (calling FUN_0045d368, mm's func_80B70FA0), and inlines the
+ * static func_80B71D8C, func_80B7285C and func_80B72830, and FUN_004bb81c (mm's func_80B717C8). FUN_00430c48 (mm's
+ * EnRailSkb_Destroy) also frees the skeleton (0x430C60). func_80B717E0 inlines func_80B71F3C, func_80B72100 and
+ * FUN_004e3b8c (mm's func_80B71650). MM3D's: unk_3FA counts down (0x400AF8; mm clears it), and is set to 2 every third
+ * frame (0x400B3C to 0x400B5C; mm's 1 every second frame); an event is queued for the notebook before both textboxes
+ * close (0x400D44, 0x400DD4). */
 #include "game/actors/En_Rail_Skb/z_en_rail_skb.h"
 
 extern "C" {

@@ -165,8 +165,17 @@ typedef struct OcarinaNote {
 
 #define OCARINA_PITCH_NONE 0xFF
 
+typedef enum OcarinaRecordingState {
+    /*  0 */ OCARINA_RECORD_OFF,
+    /*  1 */ OCARINA_RECORD_SCARECROW_LONG,
+    /*  2 */ OCARINA_RECORD_SCARECROW_SPAWN,
+    /* -1 */ OCARINA_RECORD_REJECTED = 0xFF
+} OcarinaRecordingState;
+
 #ifdef __cplusplus
 extern "C" OcarinaNote D_006A1886[OCARINA_SONG_MAX][20]; // mm's sOcarinaSongNotes
+extern "C" OcarinaNote D_006A2786[];                     // mm's sScarecrowsLongSongNotes
+extern "C" void FUN_0011fe20(void* self, s32 arg);       // 0x11FE20
 #endif
 
 #ifdef __cplusplus
@@ -237,22 +246,37 @@ class OcarinaMgr {
     /* 0x34 */ OcarinaStaff playingStaff;
     /* 0x37 */ OcarinaStaff playbackStaff;
     /* 0x3A */ OcarinaStaff recordingStaff;
-    /* 0x3D */ char unk_3D[0xB];
+    /* 0x3D */ char unk_3D[0x1];
+    /* 0x3E */ OcarinaNote unk_3E; // mm's sScarecrowsLongSongSecondNote
+    /* 0x46 */ char unk_46[0x2];
     /* 0x48 */ u32 unk_48;
     /* 0x4C */ u32 unk_4C;
     /* 0x50 */ char unk_50[0x18];
     /* 0x68 */ u8 unk_68; // mm's D_801D8530
     /* 0x69 */ u8 unk_69;
-    /* 0x6A */ char unk_6A[0x1D];
-    /* 0x87 */ u8 unk_87;
-    /* 0x88 */ char unk_88[0x8];
+    /* 0x6A */ char unk_6A[0xE];
+    /* 0x78 */ u8 unk_78; // mm's sRecordSongPos
+    /* 0x79 */ char unk_79[0x3];
+    /* 0x7C */ f32 unk_7C; // mm's sOcarinaRecordTaskStart
+    /* 0x80 */ u8 unk_80;  // mm's sRecordOcarinaPitch
+    /* 0x81 */ u8 unk_81;  // mm's sRecordOcarinaVolume
+    /* 0x82 */ u8 unk_82;  // mm's sRecordOcarinaVibrato
+    /* 0x83 */ s8 unk_83;  // mm's sRecordOcarinaBendIndex
+    /* 0x84 */ char unk_84[0x1];
+    /* 0x85 */ u8 unk_85; // mm's sRecordOcarinaButtonIndex
+    /* 0x86 */ char unk_86[0x1];
+    /* 0x87 */ u8 unk_87; // mm's sIsOcarinaInputEnabled
+    /* 0x88 */ char unk_88[0x5];
+    /* 0x8D */ u8 unk_8D; // mm's sRecordingState
+    /* 0x8E */ char unk_8E[0x2];
     /* 0x90 */ u8 unk_90; // mm's sMusicStaffNumNotesPerTest
     /* 0x91 */ u8 unk_91; // mm's sOcarinaStaffPlayingPos
     /* 0x92 */ char unk_92[0x16];
     /* 0xA8 */ u16 unk_A8[OCARINA_SONG_MAX]; // mm's sMusicStaffPos
     /* 0xD8 */ char unk_D8[0x78];
     /* 0x150 */ u32 unk_150[OCARINA_SONG_MAX]; // cleared by 0x1CA3E4 and the constructor
-    /* 0x1B0 */ char unk_1B0[0x10];
+    /* 0x1B0 */ char unk_1B0[0xC];
+    /* 0x1BC */ f32 unk_1BC; // mm's sOcarinaUpdateTaskStart
     /* 0x1C0 */ u8 unk_1C0;
 };
 #endif

@@ -3,7 +3,8 @@
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Mnk/z_en_mnk.c.
  * EnMnk_Monkey_UnapproachPlayer, which 0x3EC1B8 sets where mm's EnMnk_Monkey_WaitToTalkAfterApproach does. `this` is
  * `self`. MM3D's: the step is 2/3 of mm's (0x3C1248), the skeleton is updated by FUN_004cfab0 (0x3C1230), and the
- * radius is cleared before the flag (0x3C1288). */
+ * radius is cleared before the flag (0x3C1288).
+ * EnMnk_PlayWalkSfx tests the frame with FUN_0022dc60 at 2/3 speed (0x3C12A4), where mm calls Animation_OnFrame. */
 #include "game/actors/En_Mnk/z_en_mnk.h"
 
 extern "C" {

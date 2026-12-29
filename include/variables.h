@@ -293,7 +293,17 @@ struct UnkListAndModel {
     /* 0x0 */ void* list;
     /* 0x4 */ void* model;
 };
-extern struct UnkListAndModel D_0066C584;
+// The draw list and texture sampler of z_eff_ss_blast.cpp, then that file's other statics.
+struct UnkListAndSampler {
+    /* 0x0 */ class Unk79CEC0* list;
+    /* 0x4 */ struct Unk1F202C* sampler;
+    /* 0x8 */ float unk_8;      // -2000.0f in the game's image
+    /* 0xC */ char desc[0x118]; // the list's Unk79CEC0Desc, as far as Unk79CEC0_Ctor2 copies it
+};
+extern struct UnkListAndSampler D_0066C584;
+// What the makers of the effects' texture samplers use.
+extern struct Unk1F202C* D_0066C468; // z_eff_spark.cpp's
+extern const s32 D_0066BB4C[];       // the texture of each kind of trail (FUN_0050d164)
 extern struct UnkListAndModel D_0066C6BC;
 extern struct UnkListAndModel D_0066D440;
 // Draw lists, each followed by the model it draws, kept as globals of their own.
