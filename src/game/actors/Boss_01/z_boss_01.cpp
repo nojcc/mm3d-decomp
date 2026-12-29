@@ -8,6 +8,7 @@
  * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6).
  */
 #include "game/actors/Boss_01/z_boss_01.h"
+#include "copy_vec3f.h"
 
 extern "C" {
 
@@ -40,17 +41,15 @@ void Boss01_SpawnDustAtFeet(Boss01* self, PlayState* play, u8 dustSpawnFrameMask
 #endif
 
 #ifdef NON_MATCHING
-// 32 words off, registers only: the game copies pos through r0 where armcc uses r2 and r1, and holds 0x10000 in s16
-// and the scale's 8.0f * 0.001f in s17 where armcc swaps them.
+// 14 words off, registers only: the type is tested in r2 where armcc uses r3, and the game holds 0x10000 in s16 and the
+// scale's 8.0f * 0.001f in s17 where armcc swaps them.
 void Boss01_SpawnEffectFallingBlock(OdolwaEffect* effect, Vec3f* pos, s16 isFragment) {
     s16 i;
 
     for (i = 1; i < ODOLWA_EFFECT_COUNT; i++, effect++) {
         if (effect->type == ODOLWA_EFFECT_NONE) {
             effect->type = ODOLWA_EFFECT_FALLING_BLOCK;
-            CopyF32(&effect->pos.x, &pos->x);
-            CopyF32(&effect->pos.y, &pos->y);
-            CopyF32(&effect->pos.z, &pos->z);
+            CopyVec3f(&effect->pos, pos);
             effect->timer = 0;
             effect->rotX = Rand_ZeroFloat(0x10000);
             effect->rotY = Rand_ZeroFloat(0x10000);
@@ -61,9 +60,7 @@ void Boss01_SpawnEffectFallingBlock(OdolwaEffect* effect, Vec3f* pos, s16 isFrag
                 effect->angularVelocityY = Rand_CenteredFloat(0x320);
                 effect->angularVelocityX = Rand_CenteredFloat(0x320);
                 effect->scale = 8.0f * 0.001f;
-                CopyF32(&effect->velocity.x, &gZeroVec3f.x);
-                CopyF32(&effect->velocity.y, &gZeroVec3f.y);
-                CopyF32(&effect->velocity.z, &gZeroVec3f.z);
+                CopyVec3f(&effect->velocity, &gZeroVec3f);
             } else {
                 effect->angularVelocityY = Rand_CenteredFloat(0x1F40);
                 effect->angularVelocityX = Rand_CenteredFloat(0x1F40);

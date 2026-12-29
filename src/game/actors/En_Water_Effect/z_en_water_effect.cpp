@@ -8,12 +8,12 @@
  * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6).
  */
 #include "game/actors/En_Water_Effect/z_en_water_effect.h"
+#include "copy_vec3f.h"
 
 extern "C" {
 
 #ifdef NON_MATCHING
-// 22 words off: the game reloads sEnWaterEffectZeroVec for each of the two copies, where armcc loads it once and stores
-// the second copy with stm (mm's struct assignments: 26 off, with vldm/ldm).
+// 2 words off: the type is tested in r3 where armcc uses r2 (0x2B4118).
 void func_80A599E8(EnWaterEffect* self, Vec3f* arg1, u8 arg2) {
     s16 i;
     EnWaterEffectStruct* ptr = &self->unk_144[0];
@@ -21,16 +21,10 @@ void func_80A599E8(EnWaterEffect* self, Vec3f* arg1, u8 arg2) {
     for (i = 0; i < ARRAY_COUNT(self->unk_144); i++, ptr++) {
         if (ptr->unk_00 == 0) {
             ptr->unk_00 = 4;
-            CopyF32(&ptr->unk_04.x, &arg1->x);
-            CopyF32(&ptr->unk_04.y, &arg1->y);
-            CopyF32(&ptr->unk_04.z, &arg1->z);
+            CopyVec3f(&ptr->unk_04, arg1);
 
-            CopyF32(&ptr->unk_1C.x, &sEnWaterEffectZeroVec.x);
-            CopyF32(&ptr->unk_1C.y, &sEnWaterEffectZeroVec.y);
-            CopyF32(&ptr->unk_1C.z, &sEnWaterEffectZeroVec.z);
-            CopyF32(&ptr->unk_10.x, &sEnWaterEffectZeroVec.x);
-            CopyF32(&ptr->unk_10.y, &sEnWaterEffectZeroVec.y);
-            CopyF32(&ptr->unk_10.z, &sEnWaterEffectZeroVec.z);
+            CopyVec3f(&ptr->unk_1C, &sEnWaterEffectZeroVec);
+            CopyVec3f(&ptr->unk_10, &sEnWaterEffectZeroVec);
 
             if ((arg2 == 0) || (arg2 == 2)) {
                 ptr->unk_1C.y = -1.0f;

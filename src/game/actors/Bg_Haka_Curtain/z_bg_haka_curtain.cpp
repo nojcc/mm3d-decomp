@@ -5,8 +5,8 @@
  * BgHakaCurtain_Init makes its model with func_003B9C2C and its collision with FUN_00334434 index 2.
  * When the room is clear it sets the action to FUN_00583480 and world.pos.y to home.pos.y + 150
  * (mm: func_80B6DE80, and no y change); otherwise the action is func_80B6DCAC.
- * BgHakaCurtain_Update is NON_MATCHING: it inlines func_80B6DD80, and the game stores velocity.y
- * before the action while armcc stores the action first either way. */
+ * func_80B6DD80 is static: MM3D inlines it into BgHakaCurtain_Update, which compares curFrame with the cue's
+ * startFrame in that order (0x4D4BFC; mm: the other way round). */
 #include "game/actors/Bg_Haka_Curtain/z_bg_haka_curtain.h"
 
 extern "C" {
@@ -38,8 +38,11 @@ void func_80B6DCAC(BgHakaCurtain* self, PlayState* play) {
     }
 }
 
-#ifdef NON_MATCHING
-// The game stores velocity.y and then the action. armcc stores the action first, in either source order.
+static void func_80B6DD80(BgHakaCurtain* self) {
+    self->actionFunc = func_80B6DD9C;
+    self->dyna.actor.velocity.y = 0.0f;
+}
+
 void BgHakaCurtain_Update(Actor* thisx, PlayState* play) {
     BgHakaCurtain* self = (BgHakaCurtain*)thisx;
     CsCmdActorCue* cue;
@@ -47,13 +50,11 @@ void BgHakaCurtain_Update(Actor* thisx, PlayState* play) {
     if (Cutscene_IsCueInChannel(play, CS_CMD_ACTOR_CUE_469)) {
         cue = play->csCtx.actorCues[Cutscene_GetCueChannel(play, CS_CMD_ACTOR_CUE_469)];
         if ((play->csCtx.curFrame == cue->startFrame) && (cue->id == 2)) {
-            self->actionFunc = func_80B6DD9C;
-            self->dyna.actor.velocity.y = 0.0f;
+            func_80B6DD80(self);
         }
     }
     self->actionFunc(self, play);
 }
-#endif
 
 // 0x4D4B74, mm's BgHakaCurtain_Draw by the draw slot of the actor's profile (0x65CEFC): draws the model with a
 // copy of the actor's matrix.

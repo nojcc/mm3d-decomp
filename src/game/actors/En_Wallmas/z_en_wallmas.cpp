@@ -22,6 +22,7 @@
  * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6). */
 #include "game/actors/En_Encount1/z_en_encount1.h"
 #include "game/actors/En_Wallmas/z_en_wallmas.h"
+#include "copy_vec3f.h"
 
 extern "C" {
 
@@ -238,9 +239,7 @@ static void EnWallmas_SetupDrop(EnWallmas* self, PlayState* play) {
 void EnWallmas_WaitToDrop(EnWallmas* self, PlayState* play) {
     Player* player = GET_PLAYER(play);
 
-    CopyF32(&self->actor.world.pos.x, &player->actor.world.pos.x);
-    CopyF32(&self->actor.world.pos.y, &player->actor.world.pos.y);
-    CopyF32(&self->actor.world.pos.z, &player->actor.world.pos.z);
+    CopyVec3f(&self->actor.world.pos, &player->actor.world.pos);
     CopyF32(&self->actor.floorHeight, &player->actor.floorHeight);
     self->actor.floorPoly = player->actor.floorPoly;
 

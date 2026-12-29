@@ -5,7 +5,6 @@ macro,OCTOROK_LIMB_MAX,2,En_Okuta's skeleton and En_Syateki_Okuta's have differe
 macro,PARAMS,4,mm's: each effect's own parameter type
 helper,Animation_Change,2,"inlined in both files; one defines it after its caller, one before"
 helper,EnKame_SetupWalk,2,inlined copies of the function in z_en_kame.cpp
-helper,EnPamera_ChangeAnim,2,inlined copies of 0x3D3B50
 helper,new,2,"placement new with the null test (sound/placement_new.h) and without (placement_new.h), as the game has it"
 offset,src/game/anim_player_4.cpp,1,a word of the animation file's block
 offset,src/game/anim_player_5.cpp,2,words of the animation file's block

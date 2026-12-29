@@ -19,6 +19,7 @@
  */
 #include "game/actors/En_Horse_Link_Child/z_en_horse_link_child.h"
 #include "game/actors/En_Horse/z_en_horse.h"
+#include "copy_vec3f.h"
 
 extern "C" {
 
@@ -47,9 +48,7 @@ void EnHorseLinkChild_Init(Actor* thisx, PlayState* play) {
 
     self->action = OOT_CHILD_EPONA_ACTION_GREET_PLAYER;
     self->actor.speed = 0.0f;
-    CopyF32(&self->actor.focus.pos.x, &self->actor.world.pos.x);
-    CopyF32(&self->actor.focus.pos.y, &self->actor.world.pos.y);
-    CopyF32(&self->actor.focus.pos.z, &self->actor.world.pos.z);
+    CopyVec3f(&self->actor.focus.pos, &self->actor.world.pos);
     self->actor.focus.pos.y += 70.0f;
 
     FUN_004e7848(&self->actor, play, &self->skelAnime, NULL, OOT_CHILD_EPONA_SKELANIM_GALLOP, self->jointTable,

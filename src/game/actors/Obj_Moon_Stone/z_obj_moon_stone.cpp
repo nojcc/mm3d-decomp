@@ -2,15 +2,16 @@
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_Obj_Moon_Stone/z_obj_moon_stone.c.
  * Function bodies unchanged but for `this`, which is `self` in C++ as in zeldaret/oot3d.
- * func_80C06768 spawns actor 1 with MM3D's extra argument 1, offers item 0x96, and on pickup queues
- * notebook events 0x58 and 0x59 instead of calling func_80C0685C. */
+ * func_80C06768 spawns actor 1 with MM3D's extra argument 1 (0x4A99C8), and on pickup also queues notebook events
+ * 0x58 and 0x59 (0x4A9A28 to 0x4A9A50). func_80C0685C is static: MM3D inlines it. */
 #include "game/actors/Obj_Moon_Stone/z_obj_moon_stone.h"
 
 extern "C" {
 
-#ifdef NON_MATCHING
-// 8 off. The parent, draw and action stores are scheduled around the notebook call's argument setup;
-// the game finishes the three stores first.
+static void func_80C0685C(ObjMoonStone* self) {
+    self->actionFunc = func_80C06870;
+}
+
 void func_80C06768(ObjMoonStone* self, PlayState* play) {
     if (CHECK_WEEKEVENTREG(WEEKEVENTREG_74_80)) {
         if (self->actor.draw == NULL) {
@@ -23,15 +24,14 @@ void func_80C06768(ObjMoonStone* self, PlayState* play) {
         if (Actor_HasParent(&self->actor, play)) {
             self->actor.parent = NULL;
             self->actor.draw = NULL;
-            self->actionFunc = func_80C06870;
+            func_80C0685C(self);
             Message_BombersNotebookQueueEvent(play, 0x58, -1);
             Message_BombersNotebookQueueEvent(play, 0x59, 0x96);
         } else if (self->actor.xzDistToPlayer < 25.0f) {
-            Actor_OfferGetItem(&self->actor, play, 0x96, 100.0f, 30.0f);
+            Actor_OfferGetItem(&self->actor, play, GI_MOONS_TEAR, 100.0f, 30.0f);
         }
     }
 }
-#endif
 
 void func_80C0670C(ObjMoonStone* self, PlayState* play) {
     if (Actor_TextboxIsClosing(&self->actor, play)) {

@@ -18,6 +18,7 @@
  * section 6).
  */
 #include "game/actors/En_Rd/z_en_rd.h"
+#include "copy_vec3f.h"
 
 extern "C" {
 
@@ -303,9 +304,7 @@ void EnRd_WalkToParent(EnRd* self, PlayState* play) {
     Vec3f parentPos;
 
     if (self->actor.parent != NULL) {
-        CopyF32(&parentPos.x, &self->actor.parent->world.pos.x);
-        CopyF32(&parentPos.y, &self->actor.parent->world.pos.y);
-        CopyF32(&parentPos.z, &self->actor.parent->world.pos.z);
+        CopyVec3f(&parentPos, &self->actor.parent->world.pos);
         yaw = FUN_004e81c4(&self->actor, &parentPos);
 
         Math_SmoothStepToS(&self->actor.shape.rot.y, yaw, 1, 0xFA, 0);

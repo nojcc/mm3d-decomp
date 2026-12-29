@@ -10,6 +10,7 @@
  * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6). */
 #include "game/actors/Arrow_Fire/z_arrow_fire.h"
 #include "game/actors/En_Arrow/z_en_arrow.h"
+#include "copy_vec3f.h"
 
 extern "C" {
 
@@ -83,7 +84,7 @@ void FireArrow_Hit(ArrowFire* self, PlayState* play) {
     }
 }
 
-// 10 words off: the three CopyF32 of world.pos and the word of shape.rot go through r0 where the game uses r1.
+// 4 words off: the word of shape.rot goes through r0 where the game uses r1 (0x25DBF0).
 void FireArrow_Fly(ArrowFire* self, PlayState* play) {
     EnArrow* arrow = (EnArrow*)self->actor.parent;
     s32 pad;
@@ -95,9 +96,7 @@ void FireArrow_Fly(ArrowFire* self, PlayState* play) {
         return;
     }
 
-    CopyF32(&self->actor.world.pos.x, &arrow->actor.world.pos.x);
-    CopyF32(&self->actor.world.pos.y, &arrow->actor.world.pos.y);
-    CopyF32(&self->actor.world.pos.z, &arrow->actor.world.pos.z);
+    CopyVec3f(&self->actor.world.pos, &arrow->actor.world.pos);
     self->actor.shape.rot = arrow->actor.shape.rot;
 
     self->height = Math_Vec3f_DistXYZ(&self->firedPos, &self->actor.world.pos) * (1.0f / 24.0f);

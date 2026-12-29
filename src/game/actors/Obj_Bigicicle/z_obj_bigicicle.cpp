@@ -7,7 +7,9 @@
  * bit 3 of the actor's byte at +0x20 (as ObjSnowball2_Init does). sInitChain, sCylinderInit1 and sCylinderInit2 are
  * placed at their addresses (symbols/data.csv). FUN_004be0d0 (mm's ObjBigicicle_Draw) draws MM3D's models where mm
  * draws display lists: it sets up the material at +0x17C (0x4BE0E8) and draws models[unk_149] (0x4BE110) and
- * models[3] (0x4BE140); mm's AnimatedMat_Draw(play, D_80AE9878) has no call here. */
+ * models[3] (0x4BE140); mm's AnimatedMat_Draw(play, D_80AE9878) has no call here. func_80AE8DE4's
+ * chunks carry no display list (0 for mm's object_bigicicle_DL_0009B0, 0x4DE5F8), and the x and z of the sound's
+ * position are copied through core registers (0x4DE638, 0x4DE65C): CopyF32 (CONTRIBUTING section 6). */
 #include "game/actors/Obj_Bigicicle/z_obj_bigicicle.h"
 #include "game/actors/Obj_Ice_Poly/z_obj_ice_poly.h"
 
@@ -50,10 +52,6 @@ void func_80AE9258(ObjBigicicle* self, PlayState* play) {
     }
 }
 
-#ifdef NON_MATCHING
-// 9 words off: MM3D copies world.pos.x and .z for the sound's position through core registers (ldr/str), where this
-// goes through s0 (vldr/vstr); a struct copy is 32 off. MM3D's chunks carry no display list (0 for mm's
-// object_bigicicle_DL_0009B0) and its sound is NA_SE_EV_ICE_PIECE.
 void func_80AE8DE4(ObjBigicicle* self, PlayState* play) {
     s32 i;
     Vec3f sp98;
@@ -73,13 +71,12 @@ void func_80AE8DE4(ObjBigicicle* self, PlayState* play) {
                             OBJECT_BIGICICLE, 40, 0);
     }
 
-    sp98.x = self->actor.world.pos.x;
+    CopyF32(&sp98.x, &self->actor.world.pos.x);
     sp98.y = self->actor.world.pos.y - (25.0f * temp_f20);
-    sp98.z = self->actor.world.pos.z;
+    CopyF32(&sp98.z, &self->actor.world.pos.z);
 
     SoundSource_PlaySfxAtFixedWorldPos(play, &sp98, 40, NA_SE_EV_ICE_PIECE);
 }
-#endif
 
 void func_80AE8FD4(ObjBigicicle* self, PlayState* play) {
     if ((self->collider1.base.acFlags & AC_HIT) ||

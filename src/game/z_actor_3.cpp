@@ -49,25 +49,6 @@ s32 Actor_OfferOcarinaInteraction(Actor* actor, PlayState* play, f32 xzRange, f3
 }
 #endif
 
-#ifdef NON_MATCHING
-// 8 words off, same size. The prologue saves play before lights, and the raycast takes play from that copy; the game
-// saves lights first and takes play from the argument register.
-void ActorShadow_DrawCircle(Actor* actor, Lights* lights, PlayState* play) {
-    if (actor->bgCheckFlags & BGCHECKFLAG_PLAYER_400) {
-        s32 floorBgId;
-        f32 yPos = actor->world.pos.y;
-
-        actor->world.pos.y += 50.0f;
-        actor->floorHeight =
-            BgCheck_EntityRaycastFloor5_2(play, &play->colCtx, &actor->floorPoly, &floorBgId, actor, &actor->world.pos);
-        actor->floorBgId = floorBgId;
-        actor->world.pos.y = yPos;
-    }
-
-    ActorShadow_Draw(actor, lights, play, 0, NULL);
-}
-#endif
-
 s32 Actor_OfferGetItem(Actor* actor, PlayState* play, s32 getItemId, f32 xzRange, f32 yRange) {
     Player* player = GET_PLAYER(play);
 

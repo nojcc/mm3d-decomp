@@ -17,16 +17,15 @@ typedef struct Unk1DD060 {
 extern "C" {
 
 #ifdef NON_MATCHING
-// About 7 words off. It matches with the target and position set in a helper that nothing shows the game has, which is
+// 4 words off: the game copies the position with vldmia and vstmia, armcc with ldm and stm (0x1DD074). It matches
+// with the target and position set in a helper that nothing shows the game has, which is
 // steering (CONTRIBUTING section 6).
 s32 FUN_001dd060(Unk1DD060* self, Unk1DD060Out* out) {
     if (self->target == NULL) {
         return false;
     }
     out->target = self->target;
-    out->pos.x = self->pos.x;
-    out->pos.y = self->pos.y;
-    out->pos.z = self->pos.z;
+    out->pos = self->pos;
     return true;
 }
 #endif

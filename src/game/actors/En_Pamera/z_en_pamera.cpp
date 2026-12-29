@@ -10,8 +10,11 @@
  * by two thirds of its gravity a frame, and sets the door's openTimer to -74 (mm -50); func_80BD84F0, func_80BD8A38
  * and func_80BD9338 are static: MM3D inlines them into it. EnPamera_HandleDialogue is in z_en_pamera_2.cpp: it calls
  * func_80BD9938 out of line. func_80BD93CC and func_80BD9A9C are static: MM3D inlines them into func_80BD994C.
- * func_80BD8F60 asks FUN_0022dc60 about endFrame at two thirds, and inlines func_80BD8D80 with the gravity
- * stored after the action (mm: before). */
+ * func_80BD8700 and func_80BD92D0 are static: MM3D inlines them into func_80BD8A7C, and tests the path index against 0
+ * (0x3A3024; mm: PATH_INDEX_NONE).
+ * func_80BD8D80 is static: MM3D inlines it into func_80BD8D1C, which waits 300 frames (0x4A23D0; mm: 200). The
+ * functions that wait for the last frame ask FUN_0022dc60 about endFrame at two thirds. func_80BDA1C8 steps at frames
+ * 0, 4, 8, 12 and 16, asked of FUN_004cfac0 at two thirds (0x4A22C4 on; mm: 2, 6, 10 and 14). */
 #include "game/actors/En_Pamera/z_en_pamera.h"
 #include "game/actors/En_Door/z_en_door.h"
 
@@ -25,6 +28,60 @@ static void func_80BD8B50(EnPamera* self) {
 void EnPamera_ChangeAnim(EnPamera* self, s32 animIndex) {
     self->animIndex = animIndex;
     Actor_ChangeAnimationByInfo2(&self->skelAnime, sEnPameraAnimationInfo, animIndex);
+}
+
+#ifdef NON_MATCHING
+// func_80BD8A7C, with func_80BD8700 and func_80BD92D0 inlined: 3 words off. The game loads setupPathList before the
+// index (0x3A301C), armcc after it.
+static void func_80BD8700(EnPamera* self) {
+    self->hideInisdeTimer = 0;
+    self->actor.flags &= ~ACTOR_FLAG_ATTENTION_ENABLED;
+    EnPamera_ChangeAnim(self, PAMELA_ANIM_0);
+    self->actionFunc = func_80BD8758;
+}
+
+static void func_80BD92D0(EnPamera* self, PlayState* play) {
+    Path* path;
+    s32 pathIndex = self->additionalPathIndex;
+
+    path = &play->setupPathList[pathIndex];
+    if (pathIndex >= 0) {
+        self->pathPoints = (Vec3s*)Lib_SegmentedToVirtual(path->points);
+        self->waypointIndex = 0;
+        self->pathCount = path->count;
+        self->additionalPathIndex = path->additionalPathIndex;
+    }
+}
+
+void func_80BD8A7C(EnPamera* self, PlayState* play) {
+    Math_SmoothStepToS(&self->actor.shape.rot.y, Math_Vec3f_Yaw(&self->actor.world.pos, &self->actor.home.pos), 0xA,
+                       0x3000, 0x100);
+    self->actor.world.rot.y = self->actor.shape.rot.y;
+    if (Math_Vec3f_StepTo(&self->actor.world.pos, &self->actor.home.pos, 1.5f) < 10.0f) {
+        CLEAR_WEEKEVENTREG(WEEKEVENTREG_59_01);
+        if (!CHECK_WEEKEVENTREG(WEEKEVENTREG_61_04)) {
+            func_80BD92D0(self, play);
+            SET_WEEKEVENTREG(WEEKEVENTREG_61_04);
+        }
+        func_80BD8700(self);
+    }
+}
+#endif
+
+static void func_80BD8D80(EnPamera* self) {
+    if (self->waypointIndex > 0) {
+        self->waypointIndex--;
+    }
+    self->actor.gravity = -2.0f;
+    self->actionFunc = func_80BD8DB0;
+}
+
+void func_80BD8D1C(EnPamera* self, PlayState* play) {
+    if (self->hideInisdeTimer++ > 300) {
+        self->actor.speed = 1.5f;
+        EnPamera_ChangeAnim(self, PAMELA_ANIM_1);
+        func_80BD8D80(self);
+    }
 }
 
 void func_80BD8964(EnPamera* self, PlayState* play) {
@@ -160,14 +217,6 @@ void func_80BD8B70(EnPamera* self, PlayState* play) {
 #ifdef NON_MATCHING
 // 4 words off, same size: the base for the two halfword stores stays in r2 where the game keeps it in r1,
 // and the zero stays in r1 where the game uses r0.
-static void func_80BD8D80(EnPamera* self) {
-    if (self->waypointIndex > 0) {
-        self->waypointIndex--;
-    }
-    self->actionFunc = func_80BD8DB0;
-    self->actor.gravity = -2.0f;
-}
-
 void func_80BD8F60(EnPamera* self, PlayState* play) {
     Math_SmoothStepToS(&self->actor.shape.rot.y, self->actor.yawTowardsPlayer, 0xA, 0x3000, 0x1000);
     if (FUN_0022dc60(&self->skelAnime, self->skelAnime.unk_3C.endFrame, 2.0f / 3.0f)) {
@@ -178,4 +227,60 @@ void func_80BD8F60(EnPamera* self, PlayState* play) {
     }
 }
 #endif
+
+#ifdef NON_MATCHING
+// 12 words off: the game forms the address of skelAnime.unk_3C after the first call (0x42F010), armcc before it. The
+// frames are tested at 2/3 speed, the last one as the animation's end (0x42F094; mm: 25).
+void func_80BD9F3C(EnPamera* self, PlayState* play) {
+    if (self->unk_31E == 1) {
+        SkelAnimeUnk3C& anim = self->skelAnime.unk_3C;
+
+        if (FUN_004cfac0(&self->skelAnime, 2.0f, 2.0f / 3) || FUN_004cfac0(&self->skelAnime, 6.0f, 2.0f / 3) ||
+            FUN_004cfac0(&self->skelAnime, 10.0f, 2.0f / 3) || FUN_004cfac0(&self->skelAnime, 14.0f, 2.0f / 3) ||
+            FUN_004cfac0(&self->skelAnime, 18.0f, 2.0f / 3) || FUN_004cfac0(&self->skelAnime, 22.0f, 2.0f / 3) ||
+            FUN_004cfac0(&self->skelAnime, anim.endFrame, 2.0f / 3)) {
+            Actor_PlaySfx(&self->actor, NA_SE_EV_PAMERA_WALK);
+        }
+        if (FUN_0022dc60(&self->skelAnime, anim.endFrame, 2.0f / 3)) {
+            self->unk_31E = 0;
+            func_80BD93CC(self, 0, 0);
+            EnPamera_ChangeAnim(self, PAMELA_ANIM_6);
+        }
+    }
+}
+#endif
+
+void func_80BDA0FC(EnPamera* self, PlayState* play) {
+    if (self->unk_31E == 1) {
+        if (FUN_0022dc60(&self->skelAnime, self->skelAnime.unk_3C.endFrame, 2.0f / 3)) {
+            self->unk_31E = 0;
+            func_80BD93CC(self, 0, 0);
+            EnPamera_ChangeAnim(self, PAMELA_ANIM_6);
+        }
+    }
+}
+
+void func_80BDA1C8(EnPamera* self, PlayState* play) {
+    if (self->unk_31E == 1) {
+        if (FUN_004cfac0(&self->skelAnime, 0.0f, 2.0f / 3) || FUN_004cfac0(&self->skelAnime, 4.0f, 2.0f / 3) ||
+            FUN_004cfac0(&self->skelAnime, 8.0f, 2.0f / 3) || FUN_004cfac0(&self->skelAnime, 12.0f, 2.0f / 3) ||
+            FUN_004cfac0(&self->skelAnime, 16.0f, 2.0f / 3)) {
+            Actor_PlaySfx(&self->actor, NA_SE_EV_PAMERA_WALK);
+        }
+        if (FUN_0022dc60(&self->skelAnime, self->skelAnime.unk_3C.endFrame, 2.0f / 3)) {
+            self->unk_31E = 0;
+            func_80BD93CC(self, 0, 0);
+            EnPamera_ChangeAnim(self, PAMELA_ANIM_10);
+        }
+    }
+}
+
+void func_80BDA2E0(EnPamera* self, PlayState* play) {
+    if (self->unk_31E == 1) {
+        if (FUN_0022dc60(&self->skelAnime, self->skelAnime.unk_3C.endFrame, 2.0f / 3)) {
+            self->unk_31E = 0;
+            EnPamera_ChangeAnim(self, PAMELA_ANIM_12);
+        }
+    }
+}
 }

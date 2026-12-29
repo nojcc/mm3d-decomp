@@ -31,6 +31,7 @@
  * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6).
  */
 #include "game/actors/En_Neo_Reeba/z_en_neo_reeba.h"
+#include "copy_vec3f.h"
 
 extern "C" {
 
@@ -193,9 +194,7 @@ void EnNeoReeba_WaitUnderground(EnNeoReeba* self, PlayState* play) {
     }
 
     if (self->actionTimer == 0) {
-        CopyF32(&self->actor.world.pos.x, &self->actor.home.pos.x);
-        CopyF32(&self->actor.world.pos.y, &self->actor.home.pos.y);
-        CopyF32(&self->actor.world.pos.z, &self->actor.home.pos.z);
+        CopyVec3f(&self->actor.world.pos, &self->actor.home.pos);
         self->actionTimer = -1;
     } else {
         self->actionTimer--;

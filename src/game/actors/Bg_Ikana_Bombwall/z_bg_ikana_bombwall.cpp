@@ -46,23 +46,6 @@ void BgIkanaBombwall_Init(Actor* thisx, PlayState* play) {
 #endif
 
 #ifdef NON_MATCHING
-// 9 off, one short. The null check is predicated, and the distance compare has its operands swapped.
-// The cutscene setup matches: Queue's second argument is 1, and the distance is 75 squared.
-void func_80BD4F2C(BgIkanaBombwall* self, PlayState* play) {
-    if (self->collider.base.acFlags & AC_HIT) {
-        if ((self->collider.base.ac != NULL) &&
-            (Math3D_Vec3fDistSq(&self->dyna.actor.world.pos, &self->collider.base.ac->world.pos) < SQ(75.0f))) {
-            self->dyna.actor.flags |= ACTOR_FLAG_UPDATE_CULLING_DISABLED;
-            CutsceneManager_Queue(self->dyna.actor.csId, 1);
-            self->actionFunc = FUN_0046dbd4;
-            return;
-        }
-    }
-    CollisionCheck_SetAC(play, &play->colChkCtx, &self->collider.base);
-}
-#endif
-
-#ifdef NON_MATCHING
 // 8 off, same length. The csId test is >= 0, which is the game's cmp #0. The miss is the prologue:
 // the game loads params before moving this to r4, so the tile bit and the timer stay in r1.
 void func_80BD5134(BgIkanaBombwall* self, PlayState* play) {

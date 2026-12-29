@@ -204,6 +204,7 @@ typedef struct EnItem00 {
 #define GI_MASK_CIRCUS_LEADER 0x83
 #define GI_PENDANT_OF_MEMORIES 0xAB
 #define GI_HEART_CONTAINER 0x0D
+#define GI_MOONS_TEAR 0x96
 #define GI_DEED_LAND 0x97
 #define GI_DEKU_STICKS_1 0x19
 #define GI_MAGIC_BEANS 0x35

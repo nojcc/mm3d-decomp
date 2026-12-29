@@ -1,36 +1,30 @@
 /* armcc 5.04 b82 matched TU. */
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/code/z_camera.c.
- * Camera_SetViewParam in its own unit: defining it in z_camera.cpp reschedules the functions already matched
- * there. A Vec3f assigned from param is three word copies; the eye's z is the one of those six that the game
- * copies through a core register on the way into eyeNext, and eye is then copied from eyeNext the same way.
+ * Camera_SetViewParam and Camera_CalcAtForNormal1 in their own unit: defining them in z_camera.cpp reschedules the
+ * functions already matched there. Camera_SetViewParam's Vec3f copies go through core registers, and eye is copied from
+ * eyeNext after it (0x21B580). Camera_CalcAtForNormal1 keeps &camera->at in a local `at` (formed at 0x2F1824, used at
+ * 0x2F1928), as mm's Camera_CalcAtDefault does; the x and z of the position the collision test starts from are copied
+ * through core registers (0x2F18C4, 0x2F18D0).
  * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6). */
 #include "global.h"
+#include "copy_vec3f.h"
 
 extern "C" {
 
 #ifdef NON_MATCHING
-// 13 words off, three short. The switch, the flag clears and the pool match. Copying eye from eyeNext forwards
-// the y still in s0 and the z still in r2; the game reloads all three from eyeNext through core registers.
+// 11 words off: the game forms &camera->eye before it writes eyeNext (0x21B568), and the copies use other registers.
 s32 Camera_SetViewParam(Camera* camera, s32 viewFlag, void* param) {
-    Vec3f* vec;
-
     if (param != NULL) {
         switch (viewFlag) {
             case CAM_VIEW_AT:
                 camera->viewFlags &= ~(CAM_VIEW_TARGET_POS | CAM_VIEW_TARGET | CAM_VIEW_AT);
-                vec = (Vec3f*)param;
-                CopyF32(&camera->at.x, &vec->x);
-                CopyF32(&camera->at.y, &vec->y);
-                CopyF32(&camera->at.z, &vec->z);
+                CopyVec3f(&camera->at, (Vec3f*)param);
                 break;
 
             case CAM_VIEW_TARGET_POS:
                 camera->viewFlags &= ~(CAM_VIEW_TARGET_POS | CAM_VIEW_TARGET | CAM_VIEW_AT);
-                vec = (Vec3f*)param;
-                CopyF32(&camera->targetPosRot.pos.x, &vec->x);
-                CopyF32(&camera->targetPosRot.pos.y, &vec->y);
-                CopyF32(&camera->targetPosRot.pos.z, &vec->z);
+                CopyVec3f(&camera->targetPosRot.pos, (Vec3f*)param);
                 break;
 
             case CAM_VIEW_TARGET:
@@ -39,20 +33,14 @@ s32 Camera_SetViewParam(Camera* camera, s32 viewFlag, void* param) {
                 break;
 
             case CAM_VIEW_EYE:
-                vec = (Vec3f*)param;
-                camera->eyeNext.x = vec->x;
-                camera->eyeNext.y = vec->y;
-                CopyF32(&camera->eyeNext.z, &vec->z);
-                CopyF32(&camera->eye.x, &camera->eyeNext.x);
-                CopyF32(&camera->eye.y, &camera->eyeNext.y);
-                CopyF32(&camera->eye.z, &camera->eyeNext.z);
+                camera->eyeNext.x = ((Vec3f*)param)->x;
+                camera->eyeNext.y = ((Vec3f*)param)->y;
+                CopyF32(&camera->eyeNext.z, &((Vec3f*)param)->z);
+                CopyVec3f(&camera->eye, &camera->eyeNext);
                 break;
 
             case CAM_VIEW_UP:
-                vec = (Vec3f*)param;
-                CopyF32(&camera->up.x, &vec->x);
-                CopyF32(&camera->up.y, &vec->y);
-                CopyF32(&camera->up.z, &vec->z);
+                CopyVec3f(&camera->up, (Vec3f*)param);
                 break;
 
             case CAM_VIEW_ROLL:
@@ -74,10 +62,8 @@ s32 Camera_SetViewParam(Camera* camera, s32 viewFlag, void* param) {
 }
 #endif
 
-#ifdef NON_MATCHING
-// 12 words off, one short. &camera->at is recomputed at the second step; the game keeps it in r6 from the prologue,
-// and the frame is 36 bytes where the game's is 40.
 s32 Camera_CalcAtForNormal1(Camera* camera, VecGeo* arg1, f32 yOffset, f32 forwardDist) {
+    Vec3f* at = &camera->at;
     PosRot* focalActorPosRot = &camera->focalActorPosRot;
     Vec3f focalActorAtOffsetTarget;
     Vec3f atTarget;
@@ -105,9 +91,8 @@ s32 Camera_CalcAtForNormal1(Camera* camera, VecGeo* arg1, f32 yOffset, f32 forwa
         atTarget.z -= camera->focalActorAtOffset.z - (atTarget.z - collisionFromPos.z);
     }
 
-    Camera_ScaledStepToCeilVec3f(&atTarget, &camera->at, camera->atLerpStepScale, camera->atLerpStepScale, 0.2f);
+    Camera_ScaledStepToCeilVec3f(&atTarget, at, camera->atLerpStepScale, camera->atLerpStepScale, 0.2f);
 
     return 1;
 }
-#endif
 }

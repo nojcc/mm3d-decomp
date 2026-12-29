@@ -145,8 +145,8 @@ void func_80BCBFFC(EnScopenuts* self, PlayState* play) {
 #endif
 
 #ifdef NON_MATCHING
-// func_80BCB078 with func_80BCC448, which it inlines: 3 words off, the last compare taking its operands the other way
-// round (cmp r0, r1). MM3D's unk_340 step is 0x12F6, 2/3 of mm's 0x1C71.
+// func_80BCB078 with func_80BCC448, which it inlines: 6 words off, two ldr where the game has one ldm for the path and
+// unk_334 (0x2BA66C to 0x2BA684). MM3D's unk_340 step is 0x12F6, 2/3 of mm's 0x1C71.
 void func_80BCB078(EnScopenuts* self, PlayState* play) {
     Vec3s sp30;
 
@@ -171,7 +171,7 @@ void func_80BCB078(EnScopenuts* self, PlayState* play) {
         }
     }
 
-    if ((self->path->count - 2) <= self->unk_334) {
+    if (self->unk_334 >= (self->path->count - 2)) {
         Math_ApproachF(&self->actor.speed, 1.5f, 0.2f, 1.0f);
     } else {
         Math_ApproachF(&self->actor.speed, 5.0f, 0.2f, 1.0f);

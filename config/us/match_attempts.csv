@@ -15349,3 +15349,48 @@ run,address,name,outcome,words_off,reason
 82,0030dbf4,EnBombers2_Walking,near_miss,2,"retry (the actor's header has its fields now): mm's EnBombers2_Walking; two words of the prologue are in the other order (0x30DBFC, 0x30DC04)"
 82,0049e778,EnKendoJs_ExpertCourse,near_miss,4,retry (meleeWeaponAnimation is an s8 now): mm's EnKendoJs_ExpertCourse: the first Rand_Next() % 3 has its value and quotient in each other's registers (0x49E7C4)
 82,00514bd0,FUN_00514bd0,near_miss,2,"retry (FUN_004f9374's parameters are typed now): the 0 is set before the stack store and 300 after it (0x514BD4, 0x514BDC); armcc has them the other way round"
+83,00581598,func_80BD66AC,match,0,"retry (mm's helper was written out by hand): mm's func_80BD66AC with func_80BD6638 and func_80BD6754 static; the game tests the cutscene id once, against 0"
+83,00324e50,func_80A6FE30,match,0,retry (mm's helper was written out by hand): mm's func_80A6FE30 with func_80A6FED8 static
+83,00583838,BgDblueElevator_Pause,match,0,"retry (mm's helper was written out by hand): mm's BgDblueElevator_Pause calling BgDblueElevator_SetupWaitActivation, in the unit that has it; the wait is 90"
+83,00203890,ActorShadow_DrawCircle,match,0,"retry (mm's helper was written out by hand): mm's ActorShadow_DrawCircle calling func_800B4AEC, in z_actor.cpp; it passes 0 for the display list"
+83,00379630,EnBb_WaitForRevive,match,0,retry (mm's helper was written out by hand): mm's EnBb_WaitForRevive with EnBb_SetupRevive static; the animation is index 1 and flameScaleX is 0.8
+83,004a9988,func_80C06768,match,0,retry (mm's helper was written out by hand): mm's func_80C06768 with func_80C0685C static; MM3D also queues notebook events 0x58 and 0x59
+83,0028822c,func_80B9FF20,match,0,retry (mm's helper was written out by hand): mm's func_80B9FF20 with func_80B9FC70 and func_80B9FC0C static
+83,0025e9ac,func_80BA005C,match,0,retry (mm's helper was written out by hand): mm's func_80BA005C with func_80B9FC70 and func_80B9FC0C static
+83,0057a01c,func_80B9FF80,match,0,retry (mm's helper was written out by hand): mm's func_80B9FF80 with func_80B9FC70 and func_80B9FC0C static; FUN_00606b1c on the message window where mm clears msgLength
+83,0030f0cc,func_80BA0318,match,0,retry (mm's helper was written out by hand): mm's func_80BA0318 with func_80B9FC70 and func_80B9FC0C static
+83,004a23bc,func_80BD8D1C,match,0,retry (mm's helper was written out by hand): mm's func_80BD8D1C with func_80BD8D80 static and the animation through EnPamera_ChangeAnim; the timer is 300
+83,0045c9d4,func_80BDA0FC,match,0,"retry (mm's helper was written out by hand): mm's func_80BDA0FC calling func_80BD93CC, with the animation through EnPamera_ChangeAnim, in the unit that has both"
+83,004a22a8,func_80BDA1C8,match,0,"retry (mm's helper was written out by hand): mm's func_80BDA1C8 calling func_80BD93CC, with the animation through EnPamera_ChangeAnim; MM3D's step frames"
+83,00480b88,func_80BDA2E0,match,0,"retry (mm's helper was written out by hand): mm's func_80BDA2E0 with the animation through EnPamera_ChangeAnim, in the unit that has it"
+83,004d4bb4,BgHakaCurtain_Update,match,0,retry (mm's helper was written out by hand): mm's BgHakaCurtain_Update with func_80B6DD80 static; curFrame is compared first
+83,00503b0c,BgDblueBalance_Update,match,0,retry (mm's helper was written out by hand): mm's BgDblueBalance_Update with func_80B828E4 static; MM3D's alpha steps
+83,0033fe90,EnYb_TeachingDance,match,0,retry (mm's helper was written out by hand): mm's EnYb_TeachingDance with EnYb_FinishTeachingCutscene static
+83,0027ef2c,ObjWturn_InversionCs,match,0,retry (mm's helper was written out by hand): mm's ObjWturn_InversionCs with ObjWturn_SetupFallingCs static; no Player_PlaySfx
+83,00590edc,func_8093E10C,near_miss,4,"retry (mm's helper was written out by hand): func_8093E03C and ObjHsblock_SetupAction static; the game loads the home y before it clears the action. Plain assignment of the y is 3 off but copies it through a float register, which the game does not"
+83,0047f5f4,EnKendoJs_Update,near_miss,8,"retry (mm's helper was written out by hand): EnKendoJs_UpdateCollider and EnKendoJs_KeepPlayerInTrainingArea static; left are the prologue's moves, two registers and the order of two constants"
+83,00583484,BgIkanaDharma_WaitForHit,near_miss,6,"retry (mm's helper was written out by hand): BgIkanaDharma_SetupStartCutscene static, with mm's this2; left are the cylinder call's argument order, how the angle is halved and one move"
+83,00582d48,ObjLightblock_Wait,near_miss,7,retry (mm's helper was written out by hand): mm's body with ObjLightblock_SetupPlayCutscene static; armcc merges the two counter stores
+83,00288ad4,func_80BD4F2C,near_miss,8,retry (mm's helper was written out by hand): func_80BD4E44 and func_80BD4FF8 static; the null check is predicated and the distance compare swapped
+83,0042efdc,func_80BD9F3C,near_miss,12,retry (mm's helper was written out by hand): in the unit with func_80BD93CC and EnPamera_ChangeAnim; the game forms the address of skelAnime.unk_3C one call later
+83,003a2f9c,func_80BD8A7C,near_miss,3,"retry (mm's helper was written out by hand): mm's func_80BD8A7C with func_80BD92D0 and func_80BD8700 static; the game loads setupPathList before the path index (0x3A301C). It is 0 off without mm's local copy of the index, which only the load order speaks for, so that form is not used"
+83,002ba520,func_80BCB078,near_miss,6,"retry (mm's helper was written out by hand): the last compare in mm's order, as the game has it (0x2BA684); two ldr where the game has one ldm"
+83,003d3c14,func_80BD8F60,near_miss,4,"mm's order, the gravity before the action function; the halfword base stays in r2 where the game keeps it in r1, and the zero in r1 where the game uses r0"
+84,002f181c,Camera_CalcAtForNormal1,match,0,"retry (&camera->at is formed once, at 0x2F1824): the address kept in a local, as mm's Camera_CalcAtDefault does"
+84,004de52c,func_80AE8DE4,match,0,"retry (float copies through core registers): mm's func_80AE8DE4 with CopyF32 for the x and z of the sound's position (0x4DE638, 0x4DE65C)"
+84,002b4104,func_80A599E8,near_miss,2,"retry (CopyVec3f copies a whole vector through core registers): the type is tested in r3 where armcc uses r2 (0x2B4118)"
+84,003223d4,EnHorseLinkChild_Init,near_miss,24,"retry (CopyVec3f copies a whole vector through core registers): left: the game reaches sJntSphInit and sColChkInfoInit from the sAnimations literal, armcc loads a literal for each"
+84,0056ede0,EnWallmas_WaitToDrop,near_miss,6,"retry (CopyVec3f copies a whole vector through core registers): r7 and r8 swapped (0x56EDF4, 0x56EE70)"
+84,005702dc,EnTuboTrap_Idle,near_miss,9,"retry (CopyVec3f copies a whole vector through core registers): the actor's y and the player's y are in swapped float registers in both compares"
+84,0045c258,EnNeoReeba_WaitUnderground,near_miss,7,"retry (CopyVec3f copies a whole vector through core registers): left: the game loads the inlined EnNeoReeba_SetupRise's float constants one after the other in s0 (0x45C2C8)"
+84,0026e0ec,func_8092CCEC,near_miss,6,"retry (CopyVec3f copies a whole vector through core registers): left: the player is read through the pool literal 0x20DC"
+84,002bd970,Boss01_SpawnEffectFallingBlock,near_miss,14,"retry (CopyVec3f copies a whole vector through core registers): left: r2 for r3 at the type test, and s16 and s17 swapped"
+84,004013c4,EnRd_WalkToParent,near_miss,40,"retry (CopyVec3f copies a whole vector through core registers): the parent's copy fits (0x4013E4 to 0x4013FC). Scored in its own file: armcc also inlines the walk setup that the game calls (0x4014F0), and unk_89 is cleared before the frame count is asked for instead of after it"
+84,001dd060,FUN_001dd060,near_miss,4,"retry (the game moves the position whole): assigned as a struct; the game copies it with vldmia and vstmia, armcc with ldm and stm"
+84,0016fbf0,Environment_DrawSunLensFlare,near_miss,19,"retry (CopyVec3f copies a whole vector through core registers): left: the order in which the arguments are stored (0x16FC6C)"
+84,0025dbb4,FireArrow_Fly,near_miss,4,"retry (CopyVec3f copies a whole vector through core registers): left: the word of shape.rot goes through r0 where the game uses r1 (0x25DBF0)"
+84,004db814,EnHorse_CsWarpRearingInit,near_miss,12,"retry (CopyVec3f copies a whole vector through core registers): the sounds are mm's if and else; left: prevPos.x is copied from a float register (0x4DB848)"
+84,002cc118,func_80B425A0,near_miss,16,"retry (CopyVec3f copies a whole vector through core registers): left: the third float goes through r0 (0x2CC13C) and play is in r6"
+84,0021b4a4,Camera_SetViewParam,near_miss,11,"retry (CopyVec3f copies a whole vector through core registers): left: the game forms &camera->eye before it writes eyeNext (0x21B568)"
+84,003ecda4,EnPametfrog_PostLimbDraw,near_miss,13,"scored again; the center's y and z are stored with one vstmia where the game keeps the three sums in s2, s1 and s3"
+84,00235a0c,func_8083E404,near_miss,11,"scored again; the game takes 1.0f - temp_fv1 before the first test"

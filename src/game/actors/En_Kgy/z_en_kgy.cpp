@@ -15,6 +15,7 @@
  * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6).
  */
 #include "game/actors/En_Kgy/z_en_kgy.h"
+#include "copy_vec3f.h"
 
 extern "C" {
 
@@ -164,13 +165,11 @@ void func_80B42508(EnKgy* self, PlayState* play) {
     }
 }
 
-// 21 words off: the game reads animIndex and textId at pool offsets (0xAE2, 0x11A from self), armcc through a
-// hoisted self + 0xA00, which moves the focus copies' registers.
+// 16 words off, registers only: the game loads the third float of the focus copy into r0 (0x2CC13C) and keeps play in
+// r6, armcc r1 and r5.
 void func_80B425A0(EnKgy* self, PlayState* play) {
     SkelAnime_Update(&self->skelAnime);
-    CopyF32(&self->actor.focus.pos.x, &self->unk_2A8.x);
-    CopyF32(&self->actor.focus.pos.y, &self->unk_2A8.y);
-    CopyF32(&self->actor.focus.pos.z, &self->unk_2A8.z);
+    CopyVec3f(&self->actor.focus.pos, &self->unk_2A8);
     if (Actor_TalkOfferAccepted(&self->actor, &play->state)) {
         self->actionFunc = func_80B41E18;
         EnKgy_ChangeAnimLoopMorph(self, ENKGY_ANIM_1);

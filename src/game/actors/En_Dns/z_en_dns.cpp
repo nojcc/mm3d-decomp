@@ -13,6 +13,7 @@
  * attentionRangeType and gravity. func_8092D068 is static: MM3D inlines it.
  */
 #include "game/actors/En_Dns/z_en_dns.h"
+#include "copy_vec3f.h"
 
 extern "C" {
 
@@ -34,7 +35,7 @@ static s32 func_8092CC68(PlayState* play) {
 }
 
 #ifdef NON_MATCHING
-// func_8092CCEC, out of line: 12 words off. MM3D reads the player through the pool literal 0x20DC where this adds
+// func_8092CCEC, out of line: 6 words off. MM3D reads the player through the pool literal 0x20DC where this adds
 // 0x2000 to play and loads from 0xDC. func_8092D1B8 inlines it, and matches only with it in context.
 s32 func_8092CCEC(Actor* thisx, PlayState* play) {
     Player* player = GET_PLAYER(play);
@@ -43,12 +44,9 @@ s32 func_8092CCEC(Actor* thisx, PlayState* play) {
     Vec3f sp30;
     s16 sp2E;
 
-    CopyF32(&sp3C.x, &player->actor.world.pos.x);
-    CopyF32(&sp3C.y, &player->actor.world.pos.y);
-    CopyF32(&sp3C.z, &player->actor.world.pos.z);
-    CopyF32(&sp30.x, &self->actor.world.pos.x);
-    CopyF32(&sp30.y, &self->actor.world.pos.y);
-    CopyF32(&sp30.z, &self->actor.world.pos.z);
+    CopyVec3f(&sp3C, &player->actor.world.pos);
+    CopyVec3f(&sp30, &self->actor.world.pos);
+
     Math_Vec3f_Copy(&sp30, &self->actor.world.pos);
     Math_Vec3f_Copy(&sp3C, &player->actor.world.pos);
     self->unk_2D6 = Math_Vec3f_Yaw(&gZeroVec3f, &sp3C);

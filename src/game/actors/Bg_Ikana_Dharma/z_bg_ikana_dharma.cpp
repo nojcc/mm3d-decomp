@@ -117,32 +117,39 @@ void BgIkanaDharma_Update(Actor* thisx, PlayState* play) {
 #endif
 
 #ifdef NON_MATCHING
-// 8 off. The hit flag is cleared through r1 where the game uses r2, the cylinder call sets its pointer before the
-// actor, and the pushed-away yaw's half-difference is one shift. s16 angles were 18 off.
+// 6 words off: the order of the cylinder call's arguments (0x583508), how the angle difference is halved (0x583558),
+// and the move before the speed store (0x58356C).
+static void BgIkanaDharma_SetupStartCutscene(BgIkanaDharma* self) {
+    CutsceneManager_Queue(self->dyna.actor.csId, 1);
+    self->actionFunc = BgIkanaDharma_StartCutscene;
+}
+
 void BgIkanaDharma_WaitForHit(BgIkanaDharma* self, PlayState* play) {
     s32 wasHit = (self->collider.base.acFlags & AC_HIT) != 0;
     Player* player = GET_PLAYER(play);
-    s32 angle1;
-    s32 angle2;
+    BgIkanaDharma* self2 = self;
+    s32 tempAngle1;
+    s32 tempAngle2;
 
     if (wasHit) {
         self->collider.base.acFlags &= ~AC_HIT;
     }
 
     if (wasHit && (play->sFirstHitBgIkanaDharma == NULL)) {
-        play->sFirstHitBgIkanaDharma = &self->dyna.actor;
+        play->sFirstHitBgIkanaDharma = &self2->dyna.actor;
         Flags_SetSwitch(play, BGIKANADHARMA_GET_SWITCH_FLAG(&self->dyna.actor));
-        angle1 = BINANG_ADD(self->dyna.actor.yawTowardsPlayer, 0x8000);
-        angle2 = BINANG_SUB(player->actor.shape.rot.y, angle1) >> 1;
-        self->dyna.actor.world.rot.y = angle1 + angle2 + 0xF000;
+        tempAngle1 = BINANG_ADD(self->dyna.actor.yawTowardsPlayer, 0x8000);
+        tempAngle2 = (BINANG_SUB(player->actor.shape.rot.y, tempAngle1) >> 1);
+        self->dyna.actor.world.rot.y = tempAngle1 + tempAngle2 + 0xF000;
         self->dyna.actor.speed = 20.0f;
         Actor_PlaySfx(&self->dyna.actor, NA_SE_EV_DARUMA_VANISH);
-        CutsceneManager_Queue(self->dyna.actor.csId, 1);
-        self->actionFunc = BgIkanaDharma_StartCutscene;
+        BgIkanaDharma_SetupStartCutscene(self);
     } else if (CHECK_FLAG_ALL(self->dyna.actor.flags, ACTOR_FLAG_INSIDE_CULLING_VOLUME) &&
                (play->sFirstHitBgIkanaDharma == NULL) && (self->dyna.actor.xzDistToPlayer < 420.0f)) {
-        angle1 = ABS_ALT(BINANG_SUB(self->dyna.actor.yawTowardsPlayer, player->actor.shape.rot.y));
-        if (angle1 > 0x4000) {
+        tempAngle1 = BINANG_SUB(self->dyna.actor.yawTowardsPlayer, player->actor.shape.rot.y);
+        tempAngle1 = ABS_ALT(tempAngle1);
+
+        if (tempAngle1 > 0x4000) {
             Collider_UpdateCylinder(&self->dyna.actor, &self->collider);
             CollisionCheck_SetAC(play, &play->colChkCtx, &self->collider.base);
         }

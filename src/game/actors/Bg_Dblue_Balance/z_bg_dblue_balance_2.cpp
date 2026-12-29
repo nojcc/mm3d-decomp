@@ -2,19 +2,14 @@
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69,
  * src/overlays/actors/ovl_Bg_Dblue_Balance/z_bg_dblue_balance.c. BgDblueBalance_Update.
- * `this` is `self`. func_80B828E4 is inlined.
- * MM3D's: the rise is 2 toward 253, and the fall is 4 toward 4. */
+ * `this` is `self`. func_80B828E4 is static: MM3D inlines it.
+ * MM3D's: the alpha rises by 2 below 253 (0x503B58; mm: by 3 below 252) and falls by 4 above 4 (0x503B70; mm: by 6
+ * from 7). */
 #include "game/actors/Bg_Dblue_Balance/z_bg_dblue_balance.h"
 
 extern "C" {
 
-#ifdef NON_MATCHING
-// play is moved into r0 after the switch mask, where the game moves it first
-void BgDblueBalance_Update(Actor* thisx, PlayState* play) {
-    BgDblueBalance* self = (BgDblueBalance*)thisx;
-
-    self->unk_17A = self->unk_228;
-    self->actionFunc(self, play);
+static void func_80B828E4(BgDblueBalance* self, PlayState* play) {
     if (Flags_GetSwitch(play, BGDBLUEBALANCE_GET_SWITCH_FLAG(&self->dyna.actor)) && (self->unk_17D <= 0)) {
         if (self->unk_183 >= 253) {
             self->unk_183 = 255;
@@ -27,5 +22,14 @@ void BgDblueBalance_Update(Actor* thisx, PlayState* play) {
         self->unk_183 -= 4;
     }
 }
-#endif
+
+void BgDblueBalance_Update(Actor* thisx, PlayState* play) {
+    BgDblueBalance* self = (BgDblueBalance*)thisx;
+
+    self->unk_17A = self->unk_228;
+
+    self->actionFunc(self, play);
+
+    func_80B828E4(self, play);
+}
 }

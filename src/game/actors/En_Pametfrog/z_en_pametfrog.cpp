@@ -999,7 +999,7 @@ void EnPametfrog_WallPause(EnPametfrog* self, PlayState* play) {
 #endif
 
 #ifdef NON_MATCHING
-// EnPametfrog_PostLimbDraw: near miss, 15 off: MM3D's takes the limb's matrix, whose translation is the focus
+// EnPametfrog_PostLimbDraw: near miss, 13 off: MM3D's takes the limb's matrix, whose translation is the focus
 // (copied through core registers) and whose Y axis times 2500 the first sphere's center (mm's Matrix_MultZero and
 // Matrix_MultVecY); it has no body parts. armcc stores the center's y and z with one vstmia where the game keeps
 // the three sums in s2, s1 and s3.

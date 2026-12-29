@@ -3,7 +3,9 @@
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Kendo_Js/z_en_kendo_js.c.
  * Function body unchanged but for `this`, which is `self` in C++ as in zeldaret/oot3d, and the play state MM3D's
  * EnKendoJs_SetupMessageStateHandler takes (mm's takes the actor alone). EnKendoJs_Update's skeleton update is
- * FUN_004cfab0, and its training-area clamp pushes the player to actor.z + 80 when the param byte is not 1. */
+ * FUN_004cfab0, and its
+ * training-area clamp keeps the player at actor.z + 80 (0x47F6B0; mm: 70) and always stores z (0x47F690 to 0x47F6A4).
+ * EnKendoJs_UpdateCollider and EnKendoJs_KeepPlayerInTrainingArea are static: MM3D inlines them. */
 #include "game/actors/En_Kendo_Js/z_en_kendo_js.h"
 
 extern "C" {
@@ -30,24 +32,29 @@ void EnKendoJs_AwaitFinalMessage(EnKendoJs* self, PlayState* play) {
 }
 
 #ifdef NON_MATCHING
-// 10 words off, one short. The prologue saves play before this, the param test is a cmp of the loaded byte
-// with no and #255, the boundary add loads actor.z into s0, and GET_PLAYER stays inside the branch.
-void EnKendoJs_Update(EnKendoJs* self, PlayState* play) {
-    self->actionFunc(self, play);
-    FUN_004cfab0(&self->skelAnime);
-    Actor_TrackPlayer(play, &self->actor, &self->headRot, &self->torsoRot, self->actor.focus.pos);
+// 8 words off: the prologue's two moves (0x47F600), which registers hold the z and the 80 (0x47F670 to 0x47F680), and
+// the order of two constants.
+static void EnKendoJs_UpdateCollider(EnKendoJs* self, PlayState* play) {
     Collider_UpdateCylinder(&self->actor, &self->collider);
     FUN_002130a4(play, &play->colChkCtx, &self->collider.base);
+}
 
-    f32 boundary = self->actor.world.pos.z + 80.0f;
+static void EnKendoJs_KeepPlayerInTrainingArea(EnKendoJs* self, PlayState* play) {
+    Player* player = GET_PLAYER(play);
+    f32 zClamp = self->actor.world.pos.z + 80.0f;
 
-    if ((self->actor.params & 0xFF) != 1) {
-        Player* player = GET_PLAYER(play);
-
-        if (player->actor.world.pos.z <= boundary) {
-            player->actor.world.pos.z = boundary;
-        }
+    if (ENKENDOJS_GET_LOCATION(&self->actor) != ENKENDOJS_IN_BACK_ROOM) {
+        player->actor.world.pos.z = (player->actor.world.pos.z > zClamp) ? player->actor.world.pos.z : zClamp;
     }
+}
+
+void EnKendoJs_Update(EnKendoJs* self, PlayState* play) {
+    self->actionFunc(self, play);
+
+    FUN_004cfab0(&self->skelAnime);
+    Actor_TrackPlayer(play, &self->actor, &self->headRot, &self->torsoRot, self->actor.focus.pos);
+    EnKendoJs_UpdateCollider(self, play);
+    EnKendoJs_KeepPlayerInTrainingArea(self, play);
 }
 #endif
 
