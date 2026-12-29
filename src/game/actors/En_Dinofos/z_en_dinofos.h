@@ -75,7 +75,6 @@ typedef struct EnDinofos {
     /* 0xE74 */ ColliderQuad knifeCollider;
 } EnDinofos;
 
-#define DINOFOS_COLLIDER_FIRE_START_INDEX 6
 #define NA_SE_EN_RIZA_CRY 0x1000491
 #define NA_SE_EN_RIZA_WARAU 0x1000494 // MM3D's id
 #define NA_SE_EN_RIZA_DEAD 0x1000495  // MM3D's id
@@ -97,6 +96,7 @@ typedef struct EnDinofos {
 #define EN_DINOFOS_ANIM_IDLE ((struct AnimationHeader*)7)       // mm's gDinolfosIdleAnim
 #define EN_DINOFOS_ANIM_CRY ((struct AnimationHeader*)8)        // mm's gDinolfosCryAnim
 #define EN_DINOFOS_ANIM_DIE ((struct AnimationHeader*)9)        // mm's gDinolfosDieAnim
+#define EN_DINOFOS_ANIM_INTRO ((struct AnimationHeader*)10)     // mm's gDinolfosIntroAnim
 #define EN_DINOFOS_ANIM_FIRE_START ((struct AnimationHeader*)2) // mm's gDinolfosFireStartAnim
 #define EN_DINOFOS_ANIM_SIDESTEP ((struct AnimationHeader*)12)  // mm's gDinolfosSidestepAnim
 

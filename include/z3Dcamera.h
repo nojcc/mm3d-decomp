@@ -174,11 +174,7 @@ typedef struct View {
 #define CAM_SET_DUNGEON0 0x11
 #define CAM_SET_BOAT_CRUISE 0x2F // Koume's boat cruise
 
-// Camera_SetViewParam's flags and Camera_ChangeStatus's statuses, the N64 game's names.
-#define CAM_VIEW_AT (1 << 0)
-#define CAM_VIEW_EYE (1 << 1)
-#define CAM_VIEW_UP (1 << 2)
-#define CAM_VIEW_FOV (1 << 5)
+// Camera_ChangeStatus's statuses, the N64 game's names.
 #define CAM_STATUS_WAIT 1
 #define CAM_STATUS_ACTIVE 7
 #define CAM_STATUS_INACTIVE 0x100

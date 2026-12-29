@@ -4,7 +4,8 @@
  * FUN_00268d9c (0x268D9C) and FUN_00268ef8 (0x268EF8) are mm's func_8099533C and func_8099544C, two functions with the
  * same body there too, with func_80994F7C inlined. func_80995244 sets the first for state 9 and the second for state
  * 10, as mm's does. `this` is `self`. MM3D's: Tatl's hint and the text id are cleared first (0x268DFC to 0x268E0C), and
- * func_80994F7C tests the mask again (0x268E24). */
+ * func_80994F7C tests the mask again (0x268E24). FUN_00367d50 is mm's func_809964A0, and waits 28 frames where mm waits
+ * 19 (0x367D5C). func_80996474 is static: MM3D inlines it. */
 #include "game/actors/En_Skb/z_en_skb.h"
 
 extern "C" {
@@ -52,6 +53,27 @@ void FUN_00268ef8(EnSkb* self, PlayState* play) {
         self->actor.hintId = TATL_HINT_ID_STALCHILD;
         self->actor.colChkInfo.mass = MASS_HEAVY;
         func_8099571C(self);
+    }
+}
+
+static void func_80996474(EnSkb* self) {
+    self->unk_FC8 = 0;
+    self->actor.draw = NULL;
+    self->actor.flags &= ~ACTOR_FLAG_ATTENTION_ENABLED;
+    self->actionFunc = FUN_00367d50;
+}
+
+void func_80996284(EnSkb* self, PlayState* play) {
+    if (!(self->unk_FD0 & 0x80)) {
+        return;
+    }
+    Item_DropCollectibleRandom(play, &self->actor, &self->actor.world.pos, 0x10);
+    func_80996474(self);
+}
+
+void FUN_00367d50(EnSkb* self, PlayState* play) {
+    if (self->unk_FC8++ > 27) {
+        Actor_Kill(&self->actor);
     }
 }
 }

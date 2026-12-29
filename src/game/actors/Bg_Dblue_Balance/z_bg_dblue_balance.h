@@ -17,8 +17,6 @@ typedef void (*BgDblueBalanceActionFunc)(struct BgDblueBalance*, PlayState*);
 
 #define BGDBLUEBALANCE_GET_SWITCH_FLAG(thisx) ((thisx)->params & 0x7F)
 
-#define BGDBLUEBALANCE_GET_SWITCH_FLAG(thisx) ((thisx)->params & 0x7F)
-
 typedef struct BgDblueBalance {
     /* 0x000 */ DynaPolyActor dyna;
     /* 0x20C */ struct BgDblueBalance* unk_15C; // mm's names, after their offsets there

@@ -12,8 +12,8 @@ It reads the source as text and counts six things:
   type     a struct, class, union or enum name with more than one definition (value: how many)
   global   a global declared in more than one file, or with more than one type (value: how many files or types)
   function a function declared in more than one file; its definition does not count (value: how many files)
-  macro    a macro with a value defined in more than one file (value: how many files). An effect's names for its
-           registers (#define rScale regs[1]) do not count: they belong to their file, as in mm
+  macro    a macro with a value and more than one definition, in one file or several (value: how many). An effect's
+           names for its registers (#define rScale regs[1]) do not count: they belong to their file, as in mm
   helper   a static or inline function with a body in more than one file (value: how many files)
   offset   a fixed byte offset from a pointer, instead of a field: a cast through char* or u8* plus a
            constant, or a pointer plus a constant cast to another pointer type (key: the file, value: how many)
@@ -192,12 +192,12 @@ def scan(paths, root=ROOT):
 
 def cases(found):
     """{(kind, name): count}: what the allowlist has to cover."""
-    counts = {("type", n): len(v) for n, v in found["type"].items() if len(v) > 1}
+    counts = {(kind, n): len(v) for kind in ("type", "macro") for n, v in found[kind].items() if len(v) > 1}
     for name, v in found["global"].items():
         n = max(len({p for p, _, _ in v}), len({t for _, _, t in v}))
         if n > 1:
             counts["global", name] = n
-    for kind in ("function", "macro", "helper"):
+    for kind in ("function", "helper"):
         for name, v in found[kind].items():
             files = {p for p, _, _ in v}
             if len(files) > 1:

@@ -536,7 +536,6 @@ typedef struct AnimationSpeedInfo {
 #define ACTOR_BG_INGATE 0x77        // mm's 0xA7 (EnBigokuta_IsNearSwampBoat)
 #define ACTOR_EN_TEST3 0xF4         // mm's 0x1A1
 #define ACTOR_EN_TEST 0x01          // mm's 0x01 (EnFall_MoonsTear_Fall's spawn)
-#define ACTOR_OBJ_OSHIHIKI 0x54     // mm's 0x7A
 #define ACTOR_EN_ELFORG 0x145       // mm's 0x1B0
 #define ACTOR_EN_RAIL_SKB 0x1A1
 #define ACTOR_BG_IKANA_DHARMA 0x202

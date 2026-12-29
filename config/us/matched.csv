@@ -1687,6 +1687,7 @@ address,name,unit
 00224604,Player_Action_20,src/game/z_player
 00224718,FUN_00224718,src/game/unsorted/swapped_test_236bb0
 00224738,FUN_00224738,src/game/unsorted/unk_7ce458_wrappers
+00224794,FUN_00224794,src/game/unsorted/unk_7ce458_wrappers
 002248b8,Map_InitRoomData,src/game/z_map_exp
 00224ce8,Inventory_GetAmmo,src/game/z_inventory
 00224d78,Math3D_Vec3fMagnitude,src/game/sys_math3d
@@ -1991,6 +1992,7 @@ address,name,unit
 002669ec,EnJg_GoronShrineIdle,src/game/actors/En_Jg/z_en_jg
 00268a70,EnPrz_Update,src/game/actors/En_Prz/z_en_prz
 00268d40,FUN_00268d40,src/game/unsorted/empty_and_const
+00268d44,func_80996284,src/game/actors/En_Skb/z_en_skb_3
 00268d9c,FUN_00268d9c,src/game/actors/En_Skb/z_en_skb_3
 00268ef8,FUN_00268ef8,src/game/actors/En_Skb/z_en_skb_3
 002693e4,FUN_002693e4,src/game/actors/En_Gb2/z_en_gb2_2
@@ -3099,6 +3101,7 @@ address,name,unit
 00347190,func_80BAD004,src/game/actors/En_Suttari/z_en_suttari_2
 00347870,EnSyatekiWf_Dead,src/game/actors/En_Syateki_Wf/z_en_syateki_wf_4
 00347998,EnSyatekiWf_Howl,src/game/actors/En_Syateki_Wf/z_en_syateki_wf_2
+003479e8,EnSyatekiWf_Jump,src/game/actors/En_Syateki_Wf/z_en_syateki_wf_2
 00347a2c,EnSyatekiWf_WaitForSignal,src/game/actors/En_Syateki_Wf/z_en_syateki_wf
 00347b40,Player_SetBButtonAmmo,src/game/z_player_lib_3
 003481b0,FUN_003481b0,src/game/actors/En_Ah/z_en_ah_2
@@ -3176,7 +3179,7 @@ address,name,unit
 00367638,EnRz_Update,src/game/actors/En_Rz/z_en_rz
 00367bdc,FUN_00367bdc,src/game/unsorted/draw_models_if_present
 00367c24,FUN_00367c24,src/game/unsorted/focus_and_sphere_after_action
-00367d50,FUN_00367d50,src/game/unsorted/count_fc8_then_kill
+00367d50,FUN_00367d50,src/game/actors/En_Skb/z_en_skb_3
 00367d70,func_8099599C,src/game/actors/En_Skb/z_en_skb
 00368590,FUN_00368590,src/game/unsorted/free_skel_for_draw_3d56d0
 00368e40,FUN_00368e40,src/game/unsorted/empty_and_const
@@ -3571,6 +3574,7 @@ address,name,unit
 003bd6c4,func_80AEE4D0,src/game/actors/En_Tk/z_en_tk_2
 003bd8f4,EnBigokuta_SetupIdleAboveWater,src/game/actors/En_Bigokuta/z_en_bigokuta
 003bd924,EnKarebaba_SetupUpright,src/game/actors/En_Karebaba/z_en_karebaba
+003bd9b4,FUN_003bd9b4,src/game/actors/En_Weather_Tag/z_en_weather_tag_3
 003bda1c,func_80966E0C,src/game/actors/En_Weather_Tag/z_en_weather_tag_3
 003bdd38,ObjLightSwitch_SetupAsleep,src/game/actors/Obj_Lightswitch/z_obj_lightswitch
 003bdd54,ObjLightSwitch_SetupDisabled,src/game/actors/Obj_Lightswitch/z_obj_lightswitch
@@ -4292,6 +4296,7 @@ address,name,unit
 004440e0,FUN_004440e0,src/game/actors/En_Wf/z_en_wf_4
 0044410c,func_808945EC,src/game/actors/En_Tite/z_en_tite_4
 00444140,FUN_00444140,src/game/actors/En_Ik/z_en_ik_3
+004441f8,EnDinofos_IntroCutsceneFall,src/game/actors/En_Dinofos/z_en_dinofos
 0044437c,EnDinofos_IntroCutsceneLandAndBreatheFire,src/game/actors/En_Dinofos/z_en_dinofos
 00444564,EnDinofos_IntroCutsceneBeforeFall,src/game/actors/En_Dinofos/z_en_dinofos_3
 004448ec,EnSyatekiMan_SetupIdle,src/game/actors/En_Syateki_Man/z_en_syateki_man_2
@@ -5542,6 +5547,7 @@ address,name,unit
 0050dc9c,func_808848C8,src/game/actors/En_Horse/z_en_horse_10
 0050ded0,FUN_0050ded0,src/game/unsorted/part_place_from_two_pairs
 0050df60,FUN_0050df60,src/game/unsorted/limb_angles_by_group
+0050e8a8,Animation_PlayLoop,src/game/z_skelanime_4
 0050f550,FUN_0050f550,src/game/z_skelanime_4
 0050f680,func_80A1E394,src/game/actors/Obj_Spinyroll/z_obj_spinyroll
 0050f6b0,Actor_ActorAIsFacingAndNearActorB,src/game/z_actor
@@ -5572,6 +5578,7 @@ address,name,unit
 00515f40,FUN_00515f40,src/game/actors/En_Horse/z_en_horse_7
 0051689c,Math3D_PointDistSqToLine2DImpl,src/game/sys_math3d
 00516a0c,Animation_MorphToLoop,src/game/z_skelanime
+00516dd4,Animation_PlayLoopSetSpeed,src/game/z_skelanime_4
 00516e78,FUN_00516e78,src/game/unsorted/collision_call_sfx_at_pos
 00516e9c,FUN_00516e9c,src/game/unsorted/collision_call_sfx_at_pos
 005171ec,FUN_005171ec,src/game/unsorted/collision_call_sfx_at_pos

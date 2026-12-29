@@ -31,6 +31,24 @@ void FUN_001fbe14(u8 arg0, u8 arg1) {
 }
 #endif
 
+// mm's Audio_PlaySfx_AtPosWithFreqAndVolume. MM3D keeps one setting, so there is no search for it (0x2247EC), and
+// passes the volume and the frequency by value (0x224870, 0x224878).
+void FUN_00224794(Vec3f* pos, u32 sfxId, f32 freqScale, f32 volume) {
+    Unk7CE458Unk04* sfxSettings = Unk7CE458::Get().unk_04;
+
+    if (sfxSettings != NULL) {
+        if (freqScale < 0.75f) {
+            sfxSettings->unk_10 = ((freqScale / 0.75f) * 0.25f) + 0.5f;
+        } else {
+            sfxSettings->unk_10 = freqScale;
+        }
+
+        if (sfxSettings->unk_10 > 0.5f) {
+            Unk7CE458::Get().PlaySfx(sfxId, pos, 4, sfxSettings->unk_10, volume, 0, -1);
+        }
+    }
+}
+
 f32 FUN_00224738(void) {
     return Unk7CE458::Get().unk_04[0].unk_10;
 }

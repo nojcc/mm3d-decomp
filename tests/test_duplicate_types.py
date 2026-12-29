@@ -57,6 +57,10 @@ def test_a_macro_defined_in_two_files_is_a_case(tmp_path):
     assert cases(tmp_path, a="#define rScale regs[1]\n", b="#define rScale regs[2]\n") == {}
 
 
+def test_a_macro_defined_twice_in_one_file_is_a_case(tmp_path):
+    assert cases(tmp_path, a="#define LIMB_MAX 14\n#define TWO 2\n#define LIMB_MAX 14\n") == {("macro", "LIMB_MAX"): 2}
+
+
 def test_a_helper_defined_in_two_files_is_a_case(tmp_path):
     a = 'extern "C" {\nstatic inline void Set(Foo* self,\n                       int x) {\n    self->x = x;\n}\n}\n'
     assert cases(tmp_path, a=a, b="static void Set(Foo* self) {\n}\n") == {("helper", "Set"): 2}

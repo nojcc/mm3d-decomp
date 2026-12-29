@@ -9,6 +9,11 @@
 extern "C" {
 #endif
 
+// mm's WeatherMode, as far as it is used.
+#define WEATHER_MODE_2 2
+#define WEATHER_MODE_SNOW 3
+#define WEATHER_MODE_4 4
+
 struct EnWeatherTag;
 
 typedef void (*EnWeatherTagActionFunc)(struct EnWeatherTag*, PlayState*);

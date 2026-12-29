@@ -29,6 +29,11 @@
  * Dinolfos breathing fire in PlayState.unk_CDEC, as EnDinofos_SetupEndBreatheFire does; its
  * EnDinofos_SetupIntroCutsceneYell is static (MM3D inlines it).
  * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6).
+ * EnDinofos_IntroCutsceneFall waits 15 frames (mm's 10; 0x444244, 0x4442C8) and starts the music with FUN_0043f6b4. Its
+ * subCamAt starts at subCam->at and steps 20.0f toward world.pos (0x44425C to 0x444280), where mm takes world.pos's x
+ * and z. The game keeps at.y in s16 over that call and stores it in subCamAt.y again (0x444284) before the test that
+ * sets it: atY and the second store are the game's. EnDinofos_SetupIntroCutsceneLandAndBreatheFire is static (MM3D
+ * inlines it) and takes the play state for FUN_0043f6b4 (0x4442D0); its Animation_PlayOnce is FUN_0050f550 (0x4442DC).
  */
 #include "game/actors/En_Dinofos/z_en_dinofos.h"
 
@@ -548,6 +553,50 @@ void EnDinofos_ChooseJump(EnDinofos* self, PlayState* play) {
         } else {
             EnDinofos_SetupJump(self);
         }
+    }
+}
+
+static void EnDinofos_SetupIntroCutsceneLandAndBreatheFire(EnDinofos* self, PlayState* play) {
+    if (self->cutsceneTimer < 15) {
+        FUN_0043f6b4(play, NA_BGM_MINI_BOSS);
+    }
+    FUN_0050f550(&self->skelAnime, EN_DINOFOS_ANIM_INTRO);
+    self->subCamEye.x = (Math_SinS(self->actor.shape.rot.y + 0x200) * 123.0f) + self->actor.world.pos.x;
+    self->subCamEye.y = self->actor.floorHeight + 11.0f;
+    self->subCamEye.z = (Math_CosS(self->actor.shape.rot.y + 0x200) * 123.0f) + self->actor.world.pos.z;
+    Actor_PlaySfx(&self->actor, NA_SE_EN_BOMCHU_WALK);
+    self->cutsceneTimer = 0;
+    self->timer2 = -1;
+    self->actionFunc = EnDinofos_IntroCutsceneLandAndBreatheFire;
+}
+
+void EnDinofos_IntroCutsceneFall(EnDinofos* self, PlayState* play) {
+    Camera* subCam = Play_GetCamera(play, self->subCamId);
+    Vec3f subCamAt;
+    f32 atY;
+
+    Math_Vec3f_StepTo(&subCam->eye, &self->subCamEye, 10.0f);
+    self->cutsceneTimer++;
+
+    if (self->cutsceneTimer == 15) {
+        FUN_0043f6b4(play, NA_BGM_MINI_BOSS);
+    }
+
+    CopyF32(&subCamAt.x, &subCam->at.x);
+    atY = subCam->at.y;
+    subCamAt.y = atY;
+    CopyF32(&subCamAt.z, &subCam->at.z);
+    Math_Vec3f_StepTo(&subCamAt, &self->actor.world.pos, 20.0f);
+    subCamAt.y = atY;
+    if (self->actor.focus.pos.y <= subCam->at.y) {
+        subCamAt.y = self->actor.focus.pos.y;
+    } else {
+        subCamAt.y = subCam->at.y;
+    }
+
+    Play_SetCameraAtEye(play, self->subCamId, &subCamAt, &subCam->eye);
+    if (self->actor.bgCheckFlags & BGCHECKFLAG_GROUND) {
+        EnDinofos_SetupIntroCutsceneLandAndBreatheFire(self, play);
     }
 }
 }

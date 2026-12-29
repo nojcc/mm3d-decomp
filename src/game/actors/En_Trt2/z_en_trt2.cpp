@@ -15,7 +15,8 @@
  * SkelAnime_Update and skips the ground check in SCENE_20SICHITAI, as mm does.
  * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6).
  * func_80AD3A24 waits for the end of the animation (FUN_0022dc60 with a step of 2/3, 0x246E74, and
- * SkelAnime_GetEndFrame, whose load armlink puts in place of the call, 0x246E68) where mm counts unk_3AE down. */
+ * SkelAnime_GetEndFrame, whose load armlink puts in place of the call, 0x246E68) where mm counts unk_3AE down, and
+ * takes its next delay from FUN_001f7488 (0x246E8C). */
 #include "game/actors/En_Trt2/z_en_trt2.h"
 
 extern "C" {

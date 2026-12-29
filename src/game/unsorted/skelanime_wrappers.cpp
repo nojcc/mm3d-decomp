@@ -41,7 +41,8 @@ s16 FUN_00240c0c(SkelAnime* skelAnime, struct AnimationHeader* animation) {
 #ifdef NON_MATCHING
 // FUN_00228fcc and FUN_00219ac4 (mm's PlayerAnimation_PlayOnceSetSpeed and PlayLoopSetSpeed, the skeleton first):
 // in the inlined FUN_00224424 the game holds the file in r3 and adds the offset to it (ldr r3, [r0, #4];
-// ldr r0, [r3, #0x20]; add r0, r0, r3), where armcc reuses r0 and r1, and it saves d8 after moving the animation.
+// ldr r0, [r3, #0x20]; add r0, r0, r3), where armcc reuses r0 and r1. That is all of
+// FUN_00219ac4's 3 words; FUN_00228fcc also saves d8 in another place.
 void FUN_00228fcc(SkelAnime* skelAnime, PlayState* play, s32 animIndex, f32 playSpeed) {
     struct AnimationHeader* animation = (struct AnimationHeader*)animIndex;
 
@@ -49,9 +50,8 @@ void FUN_00228fcc(SkelAnime* skelAnime, PlayState* play, s32 animIndex, f32 play
 }
 
 void FUN_00219ac4(SkelAnime* skelAnime, PlayState* play, s32 animIndex, f32 playSpeed) {
-    struct AnimationHeader* animation = (struct AnimationHeader*)animIndex;
-
-    skelAnime->vfunc_1C(play, animation, ANIMMODE_LOOP, playSpeed, 0.0f, FUN_00224424(skelAnime, animation), 0.0f);
+    PlayerAnimation_Change(play, skelAnime, animIndex, playSpeed, 0.0f,
+                           FUN_00224424(skelAnime, (struct AnimationHeader*)animIndex), ANIMMODE_LOOP, 0.0f);
 }
 #endif
 

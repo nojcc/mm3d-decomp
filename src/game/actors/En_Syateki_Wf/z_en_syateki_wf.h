@@ -32,10 +32,12 @@ typedef struct EnSyatekiWf {
 } EnSyatekiWf;
 
 #define SG_WOLFOS_ANIM_RUN 1
+#define SG_WOLFOS_ANIM_LAND 3
 
 extern AnimationInfo D_00684A0C[]; // mm's sAnimationInfo
 
 void EnSyatekiWf_WaitForSignal(EnSyatekiWf* self, PlayState* play); // 0x347A2C
+void EnSyatekiWf_Jump(EnSyatekiWf* self, PlayState* play);          // 0x3479E8
 void EnSyatekiWf_Howl(EnSyatekiWf* self, PlayState* play);          // 0x347998
 void EnSyatekiWf_Land(EnSyatekiWf* self, PlayState* play);          // 0x3EEDB4
 void EnSyatekiWf_SetupRun(EnSyatekiWf* self);                       // 0x4B1248: inlined in z_en_syateki_wf.cpp

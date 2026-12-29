@@ -20,7 +20,11 @@ typedef struct EnSkb {
     /* 0x288 */ ColliderJntSph collider;
     /* 0x2A8 */ char unk_2A8[0xA0];
     /* 0x348 */ EnSkbActionFunc actionFunc;
-    /* 0x34C */ char unk_34C[0xC88];
+    /* 0x34C */ char unk_34C[0xC7C];
+    /* 0xFC8 */ s16 unk_FC8; // mm's unk_3D0
+    /* 0xFCA */ char unk_FCA[0x6];
+    /* 0xFD0 */ s16 unk_FD0; // mm's unk_3D8
+    /* 0xFD2 */ char unk_FD2[0x2];
     /* 0xFD4 */ s16 unk_FD4; // mm's unk_3DC
     /* 0xFD6 */ s16 unk_FD6; // mm's unk_3DE
     /* 0xFD8 */ s16 unk_FD8; // mm's unk_3E0
@@ -41,6 +45,8 @@ void func_8099571C(EnSkb* self);                                // 0x431FB4
 void func_809947B0(PlayState* play, EnSkb* self, Vec3f* inPos); // 0x374DF4
 void func_80994DA8(EnSkb* self, PlayState* play);               // 0x2EEDC0
 void func_809960AC(EnSkb* self, PlayState* play);               // 0x2B7124
+void func_80996284(EnSkb* self, PlayState* play);               // 0x268D44
+void FUN_00367d50(EnSkb* self, PlayState* play);                // 0x367D50, mm's func_809964A0
 
 #ifdef __cplusplus
 }
