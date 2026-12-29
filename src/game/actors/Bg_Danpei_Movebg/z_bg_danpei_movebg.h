@@ -19,6 +19,7 @@ typedef void (*BgDanpeiMovebgActionFunc)(struct BgDanpeiMovebg*, PlayState*);
 #define DANPEI_MOVEBG_FLAG_8 (1 << 3)
 #define DANPEI_MOVEBG_FLAG_10 (1 << 4)
 
+#define BGDANPEIMOVEBG_GET_PATH_INDEX(thisx) ((thisx)->params & 0x7F)
 #define BGDANPEIMOVEBG_GET_TYPE(thisx) (((thisx)->params >> 0xE) & 3)
 
 typedef struct BgDanpeiMovebg {
@@ -27,11 +28,16 @@ typedef struct BgDanpeiMovebg {
     /* 0x210 */ ActorPathing actorPath;
     /* 0x27C */ u16 flags;
     /* 0x27E */ u16 prevFlags;
-    /* 0x280 */ char unk_280[0x4];
+    /* 0x280 */ void* model; // MM3D's: FUN_001f4fec's
     /* 0x284 */ s8 objectSlot;
 } BgDanpeiMovebg;
 
-extern u16 D_80AF7530[]; // 0x0065C7B4
+extern u16 D_80AF7530[];            // 0x0065C7B4
+extern s32 D_0065C7B8[];            // mm's D_80AF7534, by model index
+extern s32 D_0065C7BC[];            // mm's D_80AF7538, by collision index
+extern InitChainEntry D_0065C7C0[]; // mm's sInitChain
+
+void FUN_004e0c0c(Actor* thisx, PlayState* play); // 0x4E0C0C: draws the model
 
 void BgDanpeiMovebg_Init(Actor* thisx, PlayState* play);   // 0x4C76FC
 void func_80AF6EA8(BgDanpeiMovebg* self, PlayState* play); // 0x443164

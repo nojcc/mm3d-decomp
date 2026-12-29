@@ -24,7 +24,8 @@
  * Math3D_SphVsSphOverlapCenterDist is static (MM3D inlines it into Math3D_SphVsSphOverlap); its overlap threshold is
  * 0.0001f (mm's 0.008f).
  * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6).
- * Math3D_DefPlane is NON_MATCHING: its normal is a local, as the game stores none (mm's is a function static). */
+ * Math3D_DefPlane is NON_MATCHING: its normal is a local, as the game stores none (mm's is a function static).
+ * Math3D_LineVsSph is NON_MATCHING: MM3D's sphere is made of floats, and the point nearest its centre is a local. */
 #include "global.h"
 
 extern "C" {
@@ -843,6 +844,52 @@ void Math3D_DefPlane(Vec3f* va, Vec3f* vb, Vec3f* vc, f32* nx, f32* ny, f32* nz,
         *ny = 0.0f;
         *nx = 0.0f;
     }
+}
+#endif
+
+#ifdef NON_MATCHING
+// 41 words off: the registers, and the products are taken in another order.
+static s32 Math3D_PointInSph(Spheref* sphere, Vec3f* point) {
+    if (Math_Vec3f_DistXYZ(&sphere->center, point) < sphere->radius) {
+        return true;
+    }
+
+    return false;
+}
+
+s32 Math3D_LineVsSph(Spheref* sphere, Linef* line) {
+    Vec3f sSphLinePerpendicularPoint;
+    Vec3f lineDiff;
+    f32 temp_f0_2;
+    f32 lineLenSq;
+
+    if ((Math3D_PointInSph(sphere, &line->a)) || (Math3D_PointInSph(sphere, &line->b))) {
+        return true;
+    }
+    lineDiff.x = line->b.x - line->a.x;
+    lineDiff.y = line->b.y - line->a.y;
+    lineDiff.z = line->b.z - line->a.z;
+
+    lineLenSq = SQ(lineDiff.x) + SQ(lineDiff.y) + SQ(lineDiff.z);
+    if (IS_ZERO(lineLenSq)) {
+        return false;
+    }
+    temp_f0_2 = ((((sphere->center.x - line->a.x) * lineDiff.x) + ((sphere->center.y - line->a.y) * lineDiff.y)) +
+                 ((sphere->center.z - line->a.z) * lineDiff.z)) /
+                lineLenSq;
+    if ((temp_f0_2 < 0.0f) || (temp_f0_2 > 1.0f)) {
+        return false;
+    }
+
+    sSphLinePerpendicularPoint.x = (lineDiff.x * temp_f0_2) + line->a.x;
+    sSphLinePerpendicularPoint.y = (lineDiff.y * temp_f0_2) + line->a.y;
+    sSphLinePerpendicularPoint.z = (lineDiff.z * temp_f0_2) + line->a.z;
+
+    if ((SQ(sSphLinePerpendicularPoint.x - sphere->center.x) + SQ(sSphLinePerpendicularPoint.y - sphere->center.y) +
+         SQ(sSphLinePerpendicularPoint.z - sphere->center.z)) <= SQ(sphere->radius)) {
+        return true;
+    }
+    return false;
 }
 #endif
 }

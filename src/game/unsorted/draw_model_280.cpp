@@ -12,7 +12,9 @@ typedef struct Unk4E0C0C {
 
 extern "C" {
 
-void FUN_004e0c0c(Unk4E0C0C* self, PlayState* play) {
+void FUN_004e0c0c(Actor* thisx, PlayState* play) {
+    Unk4E0C0C* self = (Unk4E0C0C*)thisx;
+
     if (self->model != NULL) {
         FUN_0041245c(play, self->model, &self->mtx);
     }

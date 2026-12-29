@@ -17,7 +17,9 @@
  * context (NON_MATCHING); ObjUm_ChangeAnim is 6 words off: the game reaches sUmAnims[3 - animIndex] in the look-back
  * branch from a second literal, &sUmAnims[3], where armcc folds it into sUmAnims (its two play-speed stores are
  * FUN_004f7144, which the linker inlines).
- */
+ * ObjUm_PostMilkRunWaitPathFinished adds 667 to wheelRot (mm's 1000), calls FUN_001b2574(false), sets play->unk_C535 to
+ * 0, uses TRANS_TYPE_64 for both transitions (mm's second is TRANS_TYPE_FADE_WHITE), and copies the new time to
+ * unk_036A2. */
 #include "game/actors/Obj_Um/z_obj_um.h"
 #include "game/actors/En_Horse/z_en_horse.h"
 
@@ -349,4 +351,30 @@ void ObjUm_ChangeAnim(ObjUm* self, PlayState* play, s32 animIndex) {
     }
 }
 #endif
+
+void ObjUm_PostMilkRunWaitPathFinished(ObjUm* self, PlayState* play) {
+    Player* player = GET_PLAYER(play);
+
+    player->stateFlags1 |= PLAYER_STATE1_20;
+    ObjUm_SetPlayerPosition(self, play);
+    ObjUm_RotatePlayer(self, play, 0);
+    self->flags |= OBJ_UM_FLAG_0004;
+    self->wheelRot += 667;
+    ObjUm_ChangeAnim(self, play, OBJ_UM_ANIM_TROT);
+
+    if ((ObjUm_UpdatePath(self, play) == OBJUM_PATH_STATE_4) && !CHECK_WEEKEVENTREG(WEEKEVENTREG_59_02)) {
+        CutsceneManager_Stop(self->dyna.actor.csId);
+        FUN_001b2574(false);
+        SET_WEEKEVENTREG(WEEKEVENTREG_59_02);
+        gCommonData.nextCutsceneIndex = 0xFFF3;
+        play->nextEntrance = ENTRANCE(TERMINA_FIELD, 0);
+        play->transitionType = TRANS_TYPE_64;
+        play->unk_C535 = 0;
+        gCommonData.nextTransitionType = TRANS_TYPE_64;
+        play->transitionTrigger = TRANS_TRIGGER_START;
+        gCommonData.save.time += CLOCK_TIME(1, 0) + 2;
+        gCommonData.unk_036A2 = gCommonData.save.time;
+    }
+    Actor_MoveWithGravity(&self->dyna.actor);
+}
 }

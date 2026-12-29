@@ -52,7 +52,10 @@ void EnKusa_WaitForInteract(EnKusa* self, PlayState* play);    // 0x527458
 void EnKusa_LiftedUp(EnKusa* self, PlayState* play);           // 0x544668
 void EnKusa_Fall(EnKusa* self, PlayState* play);               // 0x524768
 void EnKusa_UprootedWaitRegrow(EnKusa* self, PlayState* play); // 0x544E4C
-void EnKusa_Regrow(EnKusa* self, PlayState* play);             // 0x5265F0
+void EnKusa_CutWaitRegrow(EnKusa* self, PlayState* play);
+void FUN_002602c0(EnKusa* self, PlayState* play);  // 0x2602C0, mm's EnKusa_DoNothing
+void FUN_004e3214(Actor* thisx, PlayState* play);  // 0x4E3214, a draw
+void EnKusa_Regrow(EnKusa* self, PlayState* play); // 0x5265F0
 
 #ifdef __cplusplus
 }

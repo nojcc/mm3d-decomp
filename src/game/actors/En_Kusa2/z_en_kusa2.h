@@ -49,6 +49,7 @@ typedef struct EnKusa2 {
 
 extern InitChainEntry sEnKusa2InitChain[];        // 0x0067C484, mm's sInitChain
 extern ColliderCylinderInit sEnKusa2CylinderInit; // 0x0067C428, mm's sCylinderInit
+extern Vec3s D_80A5EAFC;                          // 0x0067C41A
 extern u32 D_80A5F1C0[0x660 / 4];                 // 0x0079AE14
 
 void EnKusa2_Init(Actor* thisx, PlayState* play);   // 0x39DA08

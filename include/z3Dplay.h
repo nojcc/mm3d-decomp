@@ -44,6 +44,7 @@
 #define ENTR_SCENE_STOCK_POT_INN 0x5E
 #define ENTR_SCENE_GORON_RACETRACK 0x68
 #define ENTR_SCENE_IKANA_CANYON 0x10
+#define ENTR_SCENE_TERMINA_FIELD 0x2A
 #define ENTR_SCENE_GREAT_BAY_COAST 0x34
 #define ENTR_SCENE_ZORA_CAPE 0x35
 #define ENTR_SCENE_SNOWHEAD 0x59
@@ -599,9 +600,10 @@ typedef struct PlayState {
     /* 0xF016 */ u16 unk_F016; // whether the shared memory entry 0x163 has been freed (FUN_0045ab58)
     /* 0xF018 */ char unk_F018[0x8];
     /* 0xF020 */ s32 sEnLiftNutsMinigameState; // EnLiftNuts's file-level sMinigameState
-    /* 0xF024 */ s32 D_80C009F0; // where MM3D keeps EnBomjima's file-level D_80C009F0, the Bombers who have lined up
-    /* 0xF028 */ s32 D_80C009F4; // where MM3D keeps EnBomjima's file-level D_80C009F4, the dazed Bomber's stage
-    /* 0xF02C */ char unk_F02C[0x2C];
+    /* 0xF024 */ s32 D_80C009F0;    // where MM3D keeps EnBomjima's file-level D_80C009F0, the Bombers who have lined up
+    /* 0xF028 */ s32 D_80C009F4;    // where MM3D keeps EnBomjima's file-level D_80C009F4, the dazed Bomber's stage
+    /* 0xF02C */ Actor* D_80C03170; // where MM3D keeps EnBomjimb's file-level D_80C03170, the crate a Bomber took
+    /* 0xF030 */ char unk_F030[0x28];
     /* 0xF058 */ s32 unk_F058; // where MM3D keeps ObjSkateblock's file-level D_80A22A10, the blocks the player is on
     /* 0xF05C */ s32 unk_F05C; // the next block's number in unk_F058, 0 to 31 (FUN_004aa088)
     /* 0xF060 */ char unk_F060[0x4];

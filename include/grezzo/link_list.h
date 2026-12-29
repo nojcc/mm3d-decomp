@@ -3,7 +3,7 @@
 #ifndef MM3D_LINK_LIST_H
 #define MM3D_LINK_LIST_H
 
-#include "global.h"
+#include "types.h"
 
 struct LinkNode {
     /* 0x00 */ LinkNode* next;

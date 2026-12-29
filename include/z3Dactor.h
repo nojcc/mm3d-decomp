@@ -502,6 +502,7 @@ typedef struct AnimationSpeedInfo {
 #define ACTOR_EN_RAIL_SKB 0x1A1
 #define ACTOR_BG_IKANA_DHARMA 0x202
 #define ACTOR_OBJ_KINOKO 0x1CA    // mm's 0x23B
+#define ACTOR_OBJ_KIBAKO 0x5B     // mm's 0x81
 #define ACTOR_OBJ_ICE_POLY 0x63   // mm's 0x8E
 #define ACTOR_OBJ_ICEBLOCK 0xDF   // mm's 0x143
 #define ACTOR_EN_RACEDOG 0x17E    // mm's 0x1EE

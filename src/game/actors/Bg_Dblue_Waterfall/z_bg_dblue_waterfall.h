@@ -47,6 +47,7 @@ void BgDblueWaterfall_Init(Actor* thisx, PlayState* play); // 0x4E0DCC
 extern ColliderCylinderInit D_0065CAA0;                    // mm's sCylinderInit
 extern InitChainEntry D_0065CAD8[];                        // mm's sInitChain
 void func_80B84F20(BgDblueWaterfall* self, PlayState* play);
+void FUN_005838b0(BgDblueWaterfall* self, PlayState* play); // 0x5838B0, mm's func_80B84928
 void FUN_002882ac(BgDblueWaterfall* self, PlayState* play); // 0x2882AC
 
 #ifdef __cplusplus

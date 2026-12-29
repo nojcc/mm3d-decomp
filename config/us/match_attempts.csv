@@ -15058,3 +15058,27 @@ run,address,name,outcome,words_off,reason
 70,00337a00,EnEgol_Wait,near_miss,16,mm's EnEgol_Wait with the step's sound and a test of the player's height; the order of the tests' loads differs
 70,00407d00,func_80938E00,near_miss,29,mm's func_80938E00 with three models; the game keeps the address of the matrix in another register
 70,00269810,Math3D_DefPlane,near_miss,25,mm's Math3D_DefPlane with Math3D_SurfaceNorm inlined; the registers of the normal and the order of its products differ
+71,004f9de4,func_80A5E9B4,match,0,mm's func_80A5E9B4 on a copy of the actor's matrix; the actor's model is drawn if there is one
+71,00248944,ObjUm_PostMilkRunWaitPathFinished,match,0,"mm's ObjUm_PostMilkRunWaitPathFinished with ObjUm_RotatePlayer inlined; 667 for the wheels, and the new time is copied to unk_036A2"
+71,00311a1c,func_80B8484C,match,0,mm's func_80B8484C with func_80B83D04 and func_80B83D58 inlined; the time is multiplied by 3 / 2 and rounded (0x311A70)
+71,0039f8b4,EnMkk_Draw,match,0,"mm's EnMkk_Draw with a skeleton drawn once for its display lists, both alphas scaled by FUN_003e2dc8; returns when the actor's is 0 or less (0x39F934)"
+71,003ce4ac,EnFall_Moon_Draw,match,0,"mm's EnFall_Moon_Draw with a model made at the first draw, drawn while unk_20E is set (0x3CE528)"
+71,003f05f8,func_80C013F0,near_miss,6,mm's func_80C013F0 with func_80C01C18 inlined; the registers of the rotation's copy and of two of the position's stores differ (0x3F0690)
+71,0025f954,EnKusa_WaitObject,near_miss,26,mm's EnKusa_WaitObject with a model for each kind; the registers of the inlined setups differ
+71,00443164,func_80AF6EA8,near_miss,15,"mm's func_80AF6EA8 with the mesh and the model by index; the path's list and index are stored in another order (0x443240); 2 distinct forms, as the others compile to the same code"
+71,00475b00,FUN_00475b00,near_miss,15,makes z_eff_ss_bomb2.cpp's draw list and texture sampler at the first use; the game copies the sampler's description through float registers
+71,0047661c,FUN_0047661c,near_miss,15,makes z_eff_ss_g_spk.cpp's draw list and texture sampler at the first use; the game copies the sampler's description through float registers
+71,00476468,FUN_00476468,near_miss,36,makes z_eff_ss_extra.cpp's draw list and texture sampler at the first use; the game copies the sampler's description through float registers
+71,004767ac,FUN_004767ac,near_miss,43,makes z_eff_hahen.cpp's draw list and texture sampler at the first use; the game copies the sampler's description through float registers
+71,0049a050,FUN_0049a050,near_miss,45,"makes z_eff_ss_bubble.cpp's draw list and texture sampler at the first use, by type; the game copies the sampler's description through float registers"
+71,0049a408,FUN_0049a408,near_miss,44,makes z_eff_ss_g_fire.cpp's draw list and texture sampler at the first use; the game copies the sampler's description through float registers
+71,0049a82c,FUN_0049a82c,near_miss,44,makes z_eff_ss_sibuki.cpp's draw list and texture sampler at the first use; the game copies the sampler's description through float registers
+71,0049acb4,FUN_0049acb4,near_miss,44,makes z_eff_ss_stone1.cpp's draw list and texture sampler at the first use; the game copies the sampler's description through float registers
+71,004b4f00,FUN_004b4f00,near_miss,30,"makes z_eff_ss_dead_db.cpp's draw list and texture sampler at the first use, by type; the game copies the sampler's description through float registers"
+71,004b50c0,FUN_004b50c0,near_miss,44,makes z_eff_ss_dead_dd.cpp's draw list and texture sampler at the first use; the game copies the sampler's description through float registers
+71,004b526c,FUN_004b526c,near_miss,44,makes z_eff_ss_dead_ds.cpp's draw list and texture sampler at the first use; the game copies the sampler's description through float registers
+71,004ca174,FUN_004ca174,near_miss,45,"makes z_eff_ss_g_ripple.cpp's draw list and texture sampler at the first use, by type; the game copies the sampler's description through float registers"
+71,005b4d10,SfxStopMgr_StopByPosAndId,near_miss,34,"stops the sounds of one id at one position, through a handle to each; the game keeps the entry's address on the stack (0x5B4D44)"
+71,00237478,Math3D_LineVsSph,near_miss,41,mm's Math3D_LineVsSph with a sphere of floats; the registers and the order of the products differ
+71,00145200,LayoutFactory_Init,near_miss,60,"keeps the class of each layout, found by the whole of its name or a part; the registers of the loops differ"
+71,00124ec0,Graph_FrameEnd,near_miss,5,"ends the frame's command lists, waits for a frame and lights the screens; the registers of the count differ"

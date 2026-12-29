@@ -46,6 +46,7 @@ CollisionHeader* BgCheck_GetCollisionHeader(CollisionContext* colCtx, s32 bgId);
 f32 FUN_0048af28(CollisionContext* colCtx, s32 waterBoxNum, s32 bgId); // 0x48AF28: a water box's surface
 void* FUN_0060a020(void* heap, u32 key);                               // 0x60A020
 void* FUN_0060a0a8(void* heap, u32 key, u32 size);                     // 0x60A0A8
+f32 FUN_003e2dc8(struct Actor* actor); // 0x3E2DC8: Actor.unk_1EE over unk_1EF, or over 10 when that is 0
 void FUN_0051693c(SkelAnime* skelAnime, struct AnimationHeader** animation, f32 playSpeed); // 0x51693C
 // MM3D's: an actor's skeleton (mm's SkelAnime_InitFlex); EnDs2n_Init passes zeros for the rest. Byte-identical to
 // FUN_004e7848 (the skeleton index, then the animation, joint table, morph table and limb count).
@@ -1964,6 +1965,8 @@ void FUN_005ff830(struct Unk5FF8F0* self, u8 arg1, s32 sound);                  
 void FUN_0011aee8(s32 count, u32* names);                                       // 0x11AEE8
 void FUN_001455c8(void* self);                                                  // 0x1455C8
 void FUN_001294b8(void);                                                        // 0x1294B8
+void FUN_0014887c(u32 screens);                                                 // 0x14887C
+void GSPGPU_SetLcdForceBlack_WithSession(void);                                 // 0x154020
 void FUN_00137634(u32 screen);                 // 0x137634: waits for a frame (0x400, 0x401, 0x402)
 void FUN_0011ae00(s32 size, s32 requestCount); // 0x11AE00: storage for the bound command list
 void FUN_0011b050(s32 count, u32* lists);      // 0x11B050: makes count command lists

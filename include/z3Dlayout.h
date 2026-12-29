@@ -622,12 +622,20 @@ struct Unk63AA60 {
 };
 
 // The factory at LayoutManager's +0xAC, which LayoutFactory_Init sets up (LayoutFactory.cpp).
+// One of the factory's classes: the layouts it makes, by name.
+typedef struct LayoutClass {
+    /* 0x00 */ char name[0x4C];
+    /* 0x4C */ u32 flags; // bit 0: name is a part of the layout's name, not all of it
+} LayoutClass;            // size = 0x50
+
+#define LAYOUT_CLASS_COUNT 51
+
 typedef struct LayoutFactory {
     /* 0x00 */ char unk_0[0x4];
-    /* 0x04 */ u32 unk_4;
+    /* 0x04 */ const LayoutClass* unk_4;
     /* 0x08 */ u32 unk_8;
-    /* 0x0C */ void* unk_C; // a buffer of unk_14, a heap
-    /* 0x10 */ u32 unk_10;
+    /* 0x0C */ s32* unk_C; // each layout's class, a buffer of unk_14, a heap
+    /* 0x10 */ s32 unk_10;
     /* 0x14 */ void* unk_14;
 } LayoutFactory;
 
@@ -640,9 +648,11 @@ struct Unk1453FC {
 extern "C" {
 // 0x12D0B8: frees the entries in use, and says whether all of them went
 s32 FUN_0012d0b8(LayoutProject* project);
-void FUN_0012d118(LayoutProject* project); // 0x12D118: frees the arrays
-void FUN_001350c8(LayoutFactory* self);    // 0x1350C8: frees what it holds
-void FUN_00135368(Unk1453FC* self);        // 0x135368: clears the heap
+void FUN_0012d118(LayoutProject* project);                                       // 0x12D118: frees the arrays
+void FUN_001350c8(LayoutFactory* self);                                          // 0x1350C8: frees what it holds
+s32 LayoutFactory_Init(LayoutFactory* self, LayoutProject* project, void* heap); // 0x145200
+extern const LayoutClass D_0061DD40[LAYOUT_CLASS_COUNT];
+void FUN_00135368(Unk1453FC* self); // 0x135368: clears the heap
 }
 
 extern "C" UiLayout* FUN_0013bb0c(Unk63AA60* self, u32 id, u32 flags, s32 arg3); // 0x13BB0C

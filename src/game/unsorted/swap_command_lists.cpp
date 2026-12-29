@@ -2,20 +2,16 @@
 /* Graph_RunBoundCmdlist (0x140B10): runs the bound command list and binds the other one. Written from the game's code.
  */
 #include "global.h"
-
-typedef struct Unk140B10 {
-    /* 0x00 */ s32 index;
-    /* 0x04 */ u32 lists[2];
-} Unk140B10;
+#include "grezzo/class_0063ba7c.h"
 
 extern "C" {
 
-void Graph_RunBoundCmdlist(Unk140B10* self) {
-    nngxBindCmdlist(self->lists[self->index]);
+void Graph_RunBoundCmdlist(Unk131970* self) {
+    nngxBindCmdlist(self->lists[self->current]);
     nngxRunCmdlist();
-    D_006A39EC.unk_4 = self->index;
-    self->index = 1 - self->index;
-    nngxBindCmdlist(self->lists[self->index]);
+    D_006A39EC.unk_4 = self->current;
+    self->current = 1 - self->current;
+    nngxBindCmdlist(self->lists[self->current]);
     FUN_00132b1c(0x7FFFFFFF);
 }
 }

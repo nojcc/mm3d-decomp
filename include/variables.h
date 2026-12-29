@@ -288,11 +288,6 @@ typedef struct UnkData_00667848 {
 
 extern UnkData_00667848 D_00667848;
 
-// A draw list and the model it draws, which the actors of one object share.
-struct UnkListAndModel {
-    /* 0x0 */ void* list;
-    /* 0x4 */ void* model;
-};
 // The draw list and texture sampler of z_eff_ss_blast.cpp, then that file's other statics.
 struct UnkListAndSampler {
     /* 0x0 */ class Unk79CEC0* list;
@@ -304,29 +299,6 @@ extern struct UnkListAndSampler D_0066C584;
 // What the makers of the effects' texture samplers use.
 extern struct Unk1F202C* D_0066C468; // z_eff_spark.cpp's
 extern const s32 D_0066BB4C[];       // the texture of each kind of trail (FUN_0050d164)
-extern struct UnkListAndModel D_0066C6BC;
-extern struct UnkListAndModel D_0066D440;
-// Draw lists, each followed by the model it draws, kept as globals of their own.
-extern void* D_0066BD5C;
-extern void* D_0066BD60;
-extern void* D_0066C0FC;
-extern void* D_0066C100;
-extern void* D_0066CA7C;
-extern void* D_0066CA80;
-extern void* D_0066CBB0;
-extern void* D_0066CBB4;
-extern void* D_0066D094;
-extern void* D_0066D098;
-extern void* D_0066D1D0;
-extern void* D_0066D1D4;
-extern void* D_0066DAE4;
-extern void* D_0066DAE8;
-extern void* D_0066DF74;
-extern void* D_0066DF78;
-extern void* D_0066E0BC;
-extern void* D_0066E0C0;
-extern void* D_0066E218;
-extern void* D_0066E21C;
 // Three loaders; FUN_0014ed64 makes the second and the third.
 struct Unk66AB3C {
     /* 0x0 */ void* unk_0;
@@ -459,9 +431,17 @@ extern void* D_006A3F08;                       // 0x006A3F08 (FUN_005c6e80)
 extern s8 D_006A4048;                          // 0x006A4048: set once FUN_0010827c has run
 extern struct Unk136624* D_006A44E4;           // 0x006A44E4 (FUN_00136624)
 extern struct Unk6A39EC {
-    /* 0x0 */ void* unk_0;                     // FUN_00105e90 sets it
-    /* 0x4 */ s32 unk_4;                       // the command list being filled (Graph_RunBoundCmdlist)
-} D_006A39EC;                                  // 0x006A39EC
+    /* 0x0 */ void* unk_0; // FUN_00105e90 sets it
+    /* 0x4 */ s32 unk_4;   // the command list being filled (Graph_RunBoundCmdlist)
+} D_006A39EC;              // 0x006A39EC
+extern struct Unk6A39F8 {
+    /* 0x00 */ char unk_00[0x8];
+    /* 0x08 */ void (*unk_08)(s32, void*); // FUN_001159fc calls it with unk_0C
+    /* 0x0C */ void* unk_0C;
+    /* 0x10 */ s32 unk_10; // counts the calls with 0x400
+    /* 0x14 */ char unk_14[0x8];
+    /* 0x1C */ s32 unk_1C;
+} D_006A39F8;                                  // 0x006A39F8
 extern OsCriticalSection D_007B377C;           // 0x007B377C: a ring's lock (FUN_0016b5ac)
 extern u32 D_006A0160;                         // 0x006A0160
 extern char D_006A4080;                        // 0x006A4080: the color conversion service's session

@@ -82,6 +82,65 @@ typedef struct Unk1F1EBCDesc {
 extern "C" {
 extern const Unk79CEC0Desc D_0066E664; // z_eff_tire_mark.cpp's draw list
 extern const u32 D_0066E36C;           // z_eff_tire_mark.cpp's, handed to FUN_001f1e90
+// The draw lists and texture samplers of effects, by a type that is always 0, then the lists' descriptions.
+extern class Unk79CEC0* D_0066BD5C[1]; // z_eff_en_ice_block.cpp's
+extern struct Unk1F202C* D_0066BD60[1];
+extern class Unk79CEC0* D_0066C0FC[1]; // z_eff_hahen.cpp's
+extern struct Unk1F202C* D_0066C100[1];
+extern class Unk79CEC0* D_0066CA7C[1]; // z_eff_ss_dead_dd.cpp's
+extern struct Unk1F202C* D_0066CA80[1];
+extern class Unk79CEC0* D_0066CBB0[1]; // z_eff_ss_dead_ds.cpp's
+extern struct Unk1F202C* D_0066CBB4[1];
+extern class Unk79CEC0* D_0066D094[1]; // z_eff_ss_extra.cpp's
+extern struct Unk1F202C* D_0066D098[1];
+extern class Unk79CEC0* D_0066D1D0[1]; // z_eff_ss_g_fire.cpp's
+extern struct Unk1F202C* D_0066D1D4[1];
+extern class Unk79CEC0* D_0066DAE4[1]; // z_eff_ss_ice_smoke.cpp's
+extern struct Unk1F202C* D_0066DAE8[1];
+extern class Unk79CEC0* D_0066DF74[1]; // z_eff_ss_lightning.cpp's
+extern struct Unk1F202C* D_0066DF78[1];
+extern class Unk79CEC0* D_0066E0BC[1]; // z_eff_ss_sibuki.cpp's
+extern struct Unk1F202C* D_0066E0C0[1];
+extern class Unk79CEC0* D_0066E218[1]; // z_eff_ss_stone1.cpp's
+extern struct Unk1F202C* D_0066E21C[1];
+extern const Unk79CEC0Desc D_0066C104;
+extern const Unk79CEC0Desc D_0066C818;
+extern const Unk79CEC0Desc D_0066C950;
+extern const Unk79CEC0Desc D_0066CA84;
+extern const Unk79CEC0Desc D_0066CBB8;
+extern const Unk79CEC0Desc D_0066D0A4;
+extern const Unk79CEC0Desc D_0066D1D8;
+extern const Unk79CEC0Desc D_0066D314;
+extern const Unk79CEC0Desc D_0066E0C4;
+extern const Unk79CEC0Desc D_0066E220;
+// z_eff_ss_bomb2.cpp's draw list and texture sampler, then the list's description.
+struct Unk66C6BCStatics {
+    /* 0x00 */ class Unk79CEC0* list;
+    /* 0x04 */ struct Unk1F202C* sampler;
+    /* 0x08 */ char unk_08[0xC];
+    /* 0x14 */ Unk79CEC0Desc desc;
+};
+extern struct Unk66C6BCStatics D_0066C6BC;
+// The same of z_eff_ss_g_spk.cpp.
+struct Unk66D440Statics {
+    /* 0x00 */ class Unk79CEC0* list;
+    /* 0x04 */ struct Unk1F202C* sampler;
+    /* 0x08 */ Unk79CEC0Desc desc;
+};
+extern struct Unk66D440Statics D_0066D440;
+// Texture samplers' descriptions, one for each effect.
+extern const Unk1F1EBCDesc D_00623508;
+extern const Unk1F1EBCDesc D_006236A8;
+extern const Unk1F1EBCDesc D_006236F0;
+extern const Unk1F1EBCDesc D_00623760;
+extern const Unk1F1EBCDesc D_00623788;
+extern const Unk1F1EBCDesc D_006237B0;
+extern const Unk1F1EBCDesc D_00623958;
+extern const Unk1F1EBCDesc D_006239A0;
+extern const Unk1F1EBCDesc D_00623A08;
+extern const Unk1F1EBCDesc D_00623A78;
+extern const Unk1F1EBCDesc D_00623EDC;
+extern const Unk1F1EBCDesc D_00623F24;
 extern const Unk1F1EBCDesc D_006233A0; // z_eff_blure.cpp's
 extern const Unk1F1EBCDesc D_00623598; // z_eff_shield_particle.cpp's
 extern const Unk1F1EBCDesc D_006235C0; // z_eff_spark.cpp's
@@ -93,6 +152,7 @@ void FUN_001f20c4(Unk79CEC0Desc* self, s32 arg1);                              /
 void FUN_001f2264(Unk79CEC0Desc* self, s32 on);                                // 0x1F2264: clears flags bit 3 when on
 void FUN_001f227c(Unk79CEC0Desc* self, s32 on);                                // 0x1F227C: clears flags bit 4 when on
 void FUN_001f19f8(Unk79CEC0Desc* self, s32 arg1);                              // 0x1F19F8
+Unk79CEC0* FUN_00194bd4(Unk79CEC0* self, const Unk79CEC0Desc* desc);           // 0x194BD4: readies an empty list
 Unk79CEC0* FUN_001f592c(Unk79CEC0* self, const Unk79CEC0Desc* desc);           // 0x1F592C
 void FUN_001f1e90(Unk79CEC0* self, s32 index, u32 value);                      // 0x1F1E90
 void FUN_003002fc(Unk79CEC0Desc* self);                                        // 0x3002FC: clears it

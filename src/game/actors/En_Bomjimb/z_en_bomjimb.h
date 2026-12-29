@@ -27,7 +27,8 @@ typedef struct EnBomjimb {
     /* 0xB60 */ EnBomjimbActionFunc actionFunc;
     /* 0xB64 */ char unk_B64[0x8];
     /* 0xB6C */ s16 unk_290; // mm's name, after its offset there
-    /* 0xB6E */ char unk_B6E[0xE];
+    /* 0xB6E */ char unk_B6E[0x2];
+    /* 0xB70 */ Vec3f unk_294; // likewise
     /* 0xB7C */ Vec3f unk_2A0; // mm's name
     /* 0xB88 */ char unk_B88[0x2];
     /* 0xB8A */ s16 unk_2AE; // likewise
@@ -49,7 +50,8 @@ typedef struct EnBomjimb {
     /* 0xBB4 */ char unk_BB4[0x4];
     /* 0xBB8 */ s32 animIndex; // ENBOMJIMB_ANIM_*
     /* 0xBBC */ u8 unk_2E0;    // likewise
-    /* 0xBBD */ char unk_BBD[0x7];
+    /* 0xBBD */ char unk_BBD[0x3];
+    /* 0xBC0 */ Actor* unk_2E4; // likewise
     /* 0xBC4 */ ColliderCylinder collider;
 } EnBomjimb;
 
@@ -70,6 +72,7 @@ void func_80C0217C(EnBomjimb* self, PlayState* play);                     // 0x5
 void func_80C02570(EnBomjimb* self, PlayState* play);                     // 0x2FAF50
 void func_80C0250C(EnBomjimb* self);                                      // 0x41372C
 void EnBomjimb_ChangeAnim(EnBomjimb* self, s32 animIndex, f32 playSpeed); // 0x2F7078
+void FUN_00490b3c(EnBomjimb* self, PlayState* play);                      // 0x490B3C
 void func_80C02704(EnBomjimb* self, PlayState* play);                     // 0x278F40
 
 #ifdef __cplusplus

@@ -98,7 +98,7 @@ void FUN_002523c4(void) {
 void FUN_00256910(void) {
 }
 
-void FUN_002602c0(void) {
+void FUN_002602c0(struct EnKusa* self, struct PlayState* play) {
 }
 
 void FUN_002631e4(void) {

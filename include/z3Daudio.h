@@ -9,15 +9,19 @@
 #include "z3Dmath.h"
 #include "z3Dgfx.h"
 #include "z3Docarina.h"
+#include "grezzo/link_list.h"
 
 #ifdef __cplusplus
 #define SEQ_PLAYER_COUNT 5
 
-extern "C" void FUN_00193e1c(void* sound, s32 frames);             // 0x193E1C
-extern "C" void FUN_00193ee8(void* sound, f32 volume, s32 frames); // 0x193EE8
-extern "C" bool FUN_00135ff8(void* sound);                         // 0x135FF8: whether its state (+0x9D) is 1 or 2
-extern "C" void FUN_00165628(void* sound, bool flag, s32 frames);  // 0x165628: enters or leaves state 1
-extern "C" void FUN_001c902c(u32 seqId);                           // 0x1C902C: plays seqId on the fanfare player
+struct SeqPlayerHandle;
+extern "C" void FUN_0014db3c(struct SeqPlayerHandle* handle);                     // 0x14DB3C: stops D_006A0DE4's sound
+extern "C" void FUN_0017bf24(OcarinaMgrUnk00* self, OcarinaMgrUnk00Owner* owner); // 0x17BF24
+extern "C" void FUN_00193e1c(void* sound, s32 frames);                            // 0x193E1C
+extern "C" void FUN_00193ee8(void* sound, f32 volume, s32 frames);                // 0x193EE8
+extern "C" bool FUN_00135ff8(void* sound);                        // 0x135FF8: whether its state (+0x9D) is 1 or 2
+extern "C" void FUN_00165628(void* sound, bool flag, s32 frames); // 0x165628: enters or leaves state 1
+extern "C" void FUN_001c902c(u32 seqId);                          // 0x1C902C: plays seqId on the fanfare player
 
 // mm's sequence players (include/sequence.h) and sequence flags (src/audio/code_8019AF00.c).
 typedef enum SequencePlayerId {
@@ -259,9 +263,17 @@ class SeqPlayerMgr {
 
 struct PlayState;
 
+// A list of the players (include/sound/player.h) of an entry's sounds, linked through their node at +0x10C.
+typedef struct Unk1C0280Sounds {
+    /* 0x0 */ LinkList list;
+    /* 0xC */ char unk_C[0x4];
+} Unk1C0280Sounds; // size = 0x10
+
 // One of SfxStopMgr's 24 sounds (FUN_001c0280 restarts one, FUN_001c0390 gives it a position).
 typedef struct Unk1C0280 {
-    /* 0x00 */ char unk_00[0xC0];
+    /* 0x00 */ char unk_00[0x8];
+    /* 0x08 */ Unk1C0280Sounds sounds[4];
+    /* 0x48 */ char unk_48[0x78];
     /* 0xC0 */ void* sound;
     /* 0xC4 */ Vec3f* pos; // SfxStopMgr::StopByPos looks for it
     /* 0xC8 */ char unk_C8[0x14];

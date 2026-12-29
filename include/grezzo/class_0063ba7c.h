@@ -45,14 +45,23 @@ struct Unk1D6F7C {
     virtual void vfunc_00();
     virtual void vfunc_04();
     virtual void vfunc_08(void* p); // FUN_001159dc calls it
+    virtual void vfunc_0C();        // Graph_FrameEnd calls the four
+    virtual void vfunc_10();
+    virtual void vfunc_14();
+    virtual void vfunc_18();
 
-    /* 0x004 */ char unk_004[0x20];
+    /* 0x004 */ u8 unk_004; // Graph_FrameEnd does nothing while it is 0
+    /* 0x005 */ u8 unk_005; // the frames until the screens are lit
+    /* 0x006 */ char unk_006[0x1E];
     /* 0x024 */ Unk1254B0 targets[3];     // FUN_00115a30 copies unk_A8 to them
     /* 0x0A8 */ struct Unk1361BC* unk_A8; // whose color attachment the screen captures copy
     /* 0x0AC */ Unk131970 unk_AC;
     /* 0x0C4 */ char unk_0C4[0x1];
     /* 0x0C5 */ u8 unk_C5; // the captures halve the size and skip 0x1E00 when set
-    /* 0x0C6 */ char unk_0C6[0xE];
+    /* 0x0C6 */ char unk_0C6[0x2];
+    /* 0x0C8 */ s32 unk_0C8; // unk_0CC's limit
+    /* 0x0CC */ s32 unk_0CC;
+    /* 0x0D0 */ s32 unk_0D0; // the count Graph_FrameEnd waits for
     /* 0x0D4 */ OsCriticalSection unk_D4;
     /* 0x0E0 */ OsLightEvent unk_E0;
     /* 0x0E8 */ char unk_0E8[0x8];
@@ -71,6 +80,9 @@ void FUN_001251b0(Unk1D6F7C* self, void* ptr);                      // 0x1251B0:
 void FUN_00131d00(Unk1D6F7C* self, void* ptr);                      // 0x131D00: the same for the list at +0x130
 void FUN_00140bc4(Unk1D6F7C* self, void* ptr);                      // 0x140BC4: the same for the list at +0x150
 void FUN_00131968(Unk1D6F7C* self);                                 // 0x131968: ends the frame's command list
+void FUN_00131d44(Unk1D6F7C* self);                                 // 0x131D44
+void Graph_RunBoundCmdlist(Unk131970* self);                        // 0x140B10
+void Graph_FrameEnd(Unk1D6F7C* self, u32 screens, s32 wait);        // 0x124EC0
 void FUN_00131970(Unk131970* self);                                 // 0x131970
 void FUN_001254b0(Unk1254B0* self, u32 flags, s32 a, s32 b, s32 c); // 0x1254B0
 void FUN_00115a30(Unk1D6F7C* self, u32 mask);                       // 0x115A30

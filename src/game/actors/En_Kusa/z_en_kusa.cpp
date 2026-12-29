@@ -10,9 +10,11 @@
  * - EnKusa_Init (not matched) zeroes MM3D's unk_25C and unk_260 before the collider, kills the actor for an
  *   objectSlot below 0 (mm: at most OBJECT_SLOT_NONE) and ends with FUN_001b654c(actor.unk_17C, 0).
  * - EnKusa_SpawnFragments (context only) spawns FUN_00406344(play) fragments of each kind with MM3D's two spawners.
+ * - EnKusa_WaitObject (not matched) makes the models of the bush or the grass (0x25FA14, 0x25FA54) and sets bit 3 of
+ *   actor.unk_020[0] It
+ *   sets objectSlot before the draw function (0x25F9E4; mm: after).
  * The helpers MM3D inlines are static; EnKusa_SpawnFragments, which it calls, is not.
- * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6).
- */
+ * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6). */
 #include "game/actors/En_Kusa/z_en_kusa.h"
 
 extern "C" {
@@ -457,4 +459,49 @@ void EnKusa_CutWaitRegrow(EnKusa* self, PlayState* play) {
         EnKusa_SetupRegrow(self);
     }
 }
+
+#ifdef NON_MATCHING
+static void EnKusa_SetupCut(EnKusa* self) {
+    switch (KUSA_GET_TYPE(&self->actor)) {
+        case ENKUSA_TYPE_GRASS:
+        case ENKUSA_TYPE_GRASS_2:
+            self->actionFunc = FUN_002602c0;
+            break;
+
+        case ENKUSA_TYPE_REGROWING_GRASS:
+            self->actionFunc = EnKusa_CutWaitRegrow;
+            break;
+
+        default:
+            break;
+    }
+    self->timer = 0;
+}
+
+// About 26 words off: the registers of the inlined setups and of the model calls' arguments.
+void EnKusa_WaitObject(EnKusa* self, PlayState* play) {
+    s32 pad;
+
+    if (Object_IsLoaded(&play->objectCtx, self->objectSlot)) {
+        s32 kusaType = KUSA_GET_TYPE(&self->actor);
+
+        if (self->isCut) {
+            EnKusa_SetupCut(self);
+        } else {
+            EnKusa_SetupInteract(self);
+        }
+        self->actor.objectSlot = self->objectSlot;
+        if (kusaType == ENKUSA_TYPE_BUSH) {
+            self->actor.draw = FUN_004cb21c;
+            FUN_001f4fec(&self->actor, play, &self->unk_25C, 10, 0);
+            self->actor.unk_020[0] |= 8;
+        } else {
+            self->actor.draw = FUN_004e3214;
+            FUN_001f4fec(&self->actor, play, &self->unk_25C, 0, &self->unk_260, 1, 0);
+            self->actor.unk_020[0] |= 8;
+        }
+        self->actor.flags &= ~ACTOR_FLAG_UPDATE_CULLING_DISABLED;
+    }
+}
+#endif
 }
