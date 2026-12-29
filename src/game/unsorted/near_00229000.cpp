@@ -35,8 +35,8 @@ void FUN_0022af3c(uint32_t index) {
 
 void FUN_0022ed3c(void);
 
-void FUN_0022a96c(void* a, void* b) {
-    FUN_001d2ec8(a, b, (void*)FUN_0022ed3c, 0);
+void FUN_0022a96c(PlayState* play, Player* self) {
+    FUN_001d2ec8(play, self, (void*)FUN_0022ed3c, 0);
 }
 
 f32 FUN_0022dd30(SkelAnime* skelAnime, f32 frame) {

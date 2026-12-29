@@ -280,7 +280,9 @@ class SfxStopMgr {
     void FUN_00120cb8();                        // 0x120CB8
 
     /* 0x0000 */ char unk_00[0x3C];
-    /* 0x003C */ char unk_3C[0x2B0]; // the listener, which FUN_00124914 moves
+    /* 0x003C */ char unk_3C[0x6C];        // the listener's start; FUN_00124914 moves it. It is 0x2B0 bytes
+    /* 0x00A8 */ struct Unk17BFA4* unk_A8; // in the listener
+    /* 0x00AC */ char unk_AC[0x240];
     /* 0x02EC */ Unk1C0280 entries[24];
     /* 0x1A8C */ char unk_1A8C[0x30]; // the listener's matrix
     /* 0x1ABC */ u32 activeEntries;

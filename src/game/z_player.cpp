@@ -29,6 +29,18 @@
  * - Player_Action_StartWarpSongArrive: the delay is 60 frames (mm's 40, scaled for 30 fps, 0x4919C4) and
  *   Actor_Spawn takes MM3D's extra argument, 1. FUN_00417334 is mm's Player_Action_WaitForCutscene and
  *   FUN_001d2ec8 its Player_SetAction. Demo_Kankyo is actor 0x3A in MM3D.
+ * - FUN_0020d7fc (mm's Player_Action_55): unchanged.
+ * - Player_UpperAction_4 (with func_80830A58 inlined): the last frame comes from FUN_00224424 with the skeleton
+ *   (0x2204D0), mm's Animation_GetLastFrame; FUN_00200c00 is mm's Player_UpperAction_3.
+ * - FUN_00220710 (like mm's EffectSsFireTail_SpawnFlameOnPlayer): one more argument, unused, and the body part comes
+ *   from FUN_0022323c.
+ * - Player_Action_20: the interrupt's result is compared with 0 (0x224674), where mm tests
+ *   PLAYER_INTERRUPT_MOVE.
+ * - FUN_00226238 (mm's Player_Action_61): the speed step is 1.6f (mm's 0.4f), and the play speed is set to 1.0f
+ *   (0x226264).
+ * - Player_Action_27: the invincibility time is 30 (mm's 20, 0x22FFF0), and FUN_002395a0 and FUN_00220014 take one more
+ *   argument (0x22FFF4, 0x23002C).
+ * - Player_CsAction_9: it passes the morph frames, -6.0f.
  * FUN_00234cd8 (0x234CD8) is the action FUN_0022f83c sets: when the animation ends, it goes back to FUN_0022f83c or on
  * to FUN_001fc924, with the form's animation from D_0068F20C. It is written from the game's code. */
 #include "global.h"
@@ -37,7 +49,6 @@
 
 extern "C" {
 
-s32 FUN_0022db94(Player* self);
 s32 FUN_0022b1f8(PlayState* play, Player* self, f32* outSpeedTarget, s16* outYawTarget, f32 speedMode);
 
 // mm's PlayerAnimation_Change: here the skeleton's virtual change.
@@ -301,5 +312,107 @@ void Player_Action_StartWarpSongArrive(Player* self, PlayState* play) {
     self->av2.csDelayTimer = 60;
 
     Actor_Spawn(&play->actorCtx, play, ACTOR_DEMO_KANKYO, 0.0f, 0.0f, 0.0f, 0, 0, 0, 0x10, 1);
+}
+
+void FUN_0020d7fc(Player* self, PlayState* play) {
+    if (!FUN_001e2e88(self, play)) {
+        self->stateFlags2 |= PLAYER_STATE2_20;
+        FUN_0022ac64(play, self, NULL, self->speedXZ);
+        FUN_002112a0(self);
+
+        if (DECR(self->av2.actionVar2) == 0) {
+            FUN_00200ab4(play, self);
+        }
+    }
+}
+
+// mm's func_80830A58.
+static s32 func_80830A58(PlayState* play, Player* self) {
+    FUN_001f15a0(play, self, FUN_00200c00);
+    FUN_00211734(play, self);
+
+    if (self->unk_B40 < 0.5f) {
+        return D_0068D820[Player_IsHoldingTwoHandedWeapon(self)];
+    } else {
+        return D_0068D828[Player_IsHoldingTwoHandedWeapon(self)];
+    }
+}
+
+s32 Player_UpperAction_4(Player* self, PlayState* play) {
+    if (PlayerAnimation_Update(play, &self->skelAnimeUpper)) {
+        s32 anim;
+        f32 endFrame;
+
+        anim = func_80830A58(play, self);
+        endFrame = FUN_00224424(&self->skelAnime, (struct AnimationHeader*)anim);
+        PlayerAnimation_Change(play, &self->skelAnimeUpper, anim, PLAYER_ANIM_NORMAL_SPEED, endFrame, endFrame,
+                               ANIMMODE_ONCE, 0.0f);
+    }
+
+    self->stateFlags1 |= PLAYER_STATE1_400000;
+    FUN_00230d7c(self);
+    return true;
+}
+
+#ifdef NON_MATCHING
+// 13 words off: the game loads 1.0f and multiplies colorIntensity by 255 before FUN_001fc258 is called.
+// mm's EffectSsFireTail_SpawnFlame: MM3D's effect goes to a manager's list.
+static inline void EffectSsFireTail_SpawnFlame(PlayState* play, Actor* actor, Vec3f* pos, f32 arg3, s16 bodyPart,
+                                               f32 colorIntensity) {
+    FUN_00229e0c(FUN_001fc258(), play, actor, &actor->modelMtx, pos, 1, 9, bodyPart, arg3, 1.0f,
+                 255.0f * colorIntensity);
+}
+
+void FUN_00220710(PlayState* play, f32 scale, s16 bodyPart, f32 colorIntensity, s32 arg4) {
+    Player* player = GET_PLAYER(play);
+
+    EffectSsFireTail_SpawnFlame(play, &player->actor, FUN_0022323c(player, bodyPart), scale, bodyPart, colorIntensity);
+}
+#endif
+
+void Player_Action_20(Player* self, PlayState* play) {
+    s32 interruptResult;
+
+    Player_DecelerateToZero(self);
+
+    interruptResult = Player_TryActionInterrupt(play, self, &self->skelAnime, 16.0f);
+
+    if (interruptResult != PLAYER_INTERRUPT_NEW_ACTION) {
+        if (PlayerAnimation_Update(play, &self->skelAnime) || (interruptResult > PLAYER_INTERRUPT_NEW_ACTION)) {
+            FUN_002265d0(self, play);
+        }
+    }
+}
+
+void FUN_00226238(Player* self, PlayState* play) {
+    FUN_002112a0(self);
+    Math_StepToF(&self->speedXZ, 0.0f, 1.6f);
+    self->skelAnime.unk_3C.playSpeed = 1.0f;
+
+    if (PlayerAnimation_Update(play, &self->skelAnime) && (self->speedXZ < 10.0f)) {
+        FUN_00200ab4(play, self);
+    }
+}
+
+void Player_Action_27(Player* self, PlayState* play) {
+    self->stateFlags2 |= PLAYER_STATE2_20;
+
+    if (PlayerAnimation_Update(play, &self->skelAnime)) {
+        FUN_00231990(play, self, 0x139);
+    }
+
+    Math_StepToF(&self->speedXZ, 0.0f, 0.05f);
+    if (self->actor.bgCheckFlags & BGCHECKFLAG_GROUND) {
+        if (self->fallDistance >= 400) {
+            self->actor.colChkInfo.damage = 0x10;
+            FUN_002395a0(play, self, 1, 4.0f, 5.0f, self->actor.shape.rot.y, 30, 0);
+        } else {
+            FUN_00220014(play, self, 4.0f, 1);
+        }
+    }
+}
+
+void Player_CsAction_9(PlayState* play, Player* self, CsCmdActorCue* cue) {
+    FUN_00231adc(self, play, -6.0f);
 }
 }

@@ -41,7 +41,8 @@
 #define PLAYER_LOOK_GYRO 0x1         // the gyroscope sets focus.rot; stays set after the look ends
 #define PLAYER_LOOK_FIRST_PERSON 0x2 // the player's draw sets it each frame the view is first person
 #define PLAYER_LOOK_200 0x200        // FUN_0046bf94 sets it
-#define PLAYER_PAD 0x129CC           // pointer to the pad state the player reads
+#define PLAYER_LOOK_1000 0x1000      // FUN_0023121c sets these two
+#define PLAYER_LOOK_20000000 0x20000000
 
 // The mask the player wears (Player_GetMask); from zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
 // include/z64player.h, where each is GET_MASK_FROM_IA of its item action. func_80894454 compares with
@@ -113,6 +114,7 @@ typedef struct PlayerOverrideInputEntry {
 #define PLAYER_CSACTION_END 6
 #define PLAYER_CSACTION_18 18
 #define PLAYER_CSACTION_19 19
+#define PLAYER_CSACTION_20 20
 #define PLAYER_CSACTION_21 21
 #define PLAYER_CSACTION_WAIT 7
 #define PLAYER_CSACTION_15 15
@@ -159,8 +161,11 @@ typedef struct PlayerOverrideInputEntry {
 #define PLAYER_STATE2_1 (1 << 0)
 #define PLAYER_STATE2_8 (1 << 3)
 #define PLAYER_STATE2_10 (1 << 4)
+#define PLAYER_STATE2_20 (1 << 5)
 #define PLAYER_STATE2_40 (1 << 6)
 #define PLAYER_STATE2_80 (1 << 7)
+#define PLAYER_STATE2_400 (1 << 10)
+#define PLAYER_STATE2_800 (1 << 11)
 #define PLAYER_STATE2_LOCK_ON_WITH_SWITCH (1 << 13)
 #define PLAYER_STATE2_20000 (1 << 17)
 #define PLAYER_STATE2_40000 (1 << 18)
@@ -173,6 +178,7 @@ typedef struct PlayerOverrideInputEntry {
 #define PLAYER_STATE3_1000 (1 << 12)
 #define PLAYER_STATE3_80000 (1 << 19)
 #define PLAYER_STATE3_400000 (1 << 22)
+#define PLAYER_STATE3_ZORA_BOOMERANG_CAUGHT (1 << 23)
 #define PLAYER_STATE3_1000000 (1 << 24)
 #define PLAYER_STATE3_20000000 (1 << 29)
 #define PLAYER_STATE3_HOSTILE_LOCK_ON (1 << 31)
@@ -194,6 +200,7 @@ typedef s32 (*PlayerUpperActionFunc)(struct Player* self, struct PlayState* play
 #define PLAYER_IDLE_DEFAULT 0
 #define PLAYER_ANIMGROUP_wait 0
 #define PLAYER_ANIMGROUP_walk 1
+#define PLAYER_ANIMGROUP_wait2waitR 6
 #define PLAYER_ANIMGROUP_45_turn 25
 #define PLAYER_ANIM_NORMAL_SPEED (3.0f / 3.0f)
 
@@ -287,7 +294,26 @@ typedef struct PlayerStatics {
     /* 0x230 */ char unk_230[0x28];
     /* 0x258 */ s32 useHeldItem;              // mm's sPlayerUseHeldItem (Player_UpperAction_5)
     /* 0x25C */ s32 heldItemButtonIsHeldDown; // mm's sPlayerHeldItemButtonIsHeldDown
+    /* 0x260 */ s32 unk_260;                  // mm's D_80862B6C: the skeleton's movement flags
 } PlayerStatics;
+
+struct Player;
+struct Input;
+
+typedef void (*AfterPutAwayFunc)(struct PlayState* play, struct Player* self); // mm's
+
+// From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64player.h: AnimSfxEntry. MM3D's sound id is a word.
+typedef struct AnimSfxEntry {
+    /* 0x0 */ u32 sfxId;
+    /* 0x4 */ s16 flags;
+} AnimSfxEntry; // size = 0x8
+
+// What the player does for a cutscene action; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
+// src/overlays/actors/ovl_player_actor/z_player.c. MM3D's type is a word (FUN_001dec28 reads it with LDR).
+typedef struct PlayerCsActionEntry {
+    /* 0x0 */ s32 type;  // mm's PLAYER_CSTYPE_*
+    /* 0x4 */ void* ptr; // mm's: the animation argument or the function
+} PlayerCsActionEntry;   // size = 0x8
 
 // The player actor, as far as it is known; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64player.h.
 // The offsets are MM3D's, from the functions that read each field.
@@ -331,8 +357,9 @@ typedef struct Player {
     /* 0x920 */ Actor* interactRangeActor;
     /* 0x924 */ char unk_924[0x4];
     /* 0x928 */ Actor* rideActor;
-    /* 0x92C */ u8 csAction; // PLAYER_CSACTION_*
-    /* 0x92D */ char unk_92D[0x3];
+    /* 0x92C */ u8 csAction;     // PLAYER_CSACTION_*
+    /* 0x92D */ u8 prevCsAction; // PLAYER_CSACTION_*
+    /* 0x92E */ char unk_92E[0x2];
     /* 0x930 */ Actor* csActor;
     /* 0x934 */ char unk_934[0x4];
     /* 0x938 */ Vec3f unk_3A0; // mm's unk_3A0 (DoorWarp1 sets x and z)
@@ -340,7 +367,8 @@ typedef struct Player {
     /* 0x952 */ union {
         s16 haltActorsDuringCsAction; // Player_SetCsActionWithHaltedActors
     } cv;
-    /* 0x954 */ char unk_954[0x68];
+    /* 0x954 */ s16 subCamId; // mm's
+    /* 0x956 */ char unk_956[0x66];
     /* 0x9BC */ ColliderCylinder cylinder;        // EnWallmas_Drop reads dim.height
     /* 0xA14 */ ColliderQuad meleeWeaponQuads[4]; // MM3D's 2 and 3 copy 0 and 1 for the player alone
     /* 0xC14 */ char unk_C14[0x14];
@@ -404,22 +432,29 @@ typedef struct Player {
     /* 0x11E6C */ f32 unk_B08; // mm's name; the great fairy's training compares it with 0.85f
     /* 0x11E70 */ f32 unk_B0C; // mm's name, at mm's offset plus 0x11364 like unk_B08
     /* 0x11E74 */ char unk_11E74[0x18];
-    /* 0x11E8C */ s16 unk_B28; // mm's name, at mm's offset plus 0x11364 like unk_B08 (FUN_0023bd34 tests it for 0)
-    /* 0x11E8E */ char unk_11E8E[0x3];
+    /* 0x11E8C */ s16 unk_B28;   // mm's name, at mm's offset plus 0x11364 like unk_B08 (FUN_0023bd34 tests it for 0)
+    /* 0x11E8E */ s16 unk_11E8E; // FUN_0020ec38 sets it; FUN_001fad04 counts it down
+    /* 0x11E90 */ char unk_11E90[0x1];
     /* 0x11E91 */ u8 unk_B2B;    // mm's: EnOt's func_80B5CEC8 sets 29 near the seahorse
     /* 0x11E92 */ s16 unk_11E92; // FUN_003e07f0 sets it to 58
-    /* 0x11E94 */ char unk_11E94[0x22];
+    /* 0x11E94 */ char unk_11E94[0x14];
+    /* 0x11EA8 */ f32 unk_B40; // mm's name, at mm's offset plus 0x11368 like turnRate (Player_UpperAction_4)
+    /* 0x11EAC */ char unk_11EAC[0xA];
     /* 0x11EB6 */ s16 turnRate; // mm's
     /* 0x11EB8 */ char unk_11EB8[0xE];
     /* 0x11EC6 */ u8 textboxBtnCooldownTimer; // mm's is an s8
-    /* 0x11EC7 */ char unk_11EC7[0x15];
+    /* 0x11EC7 */ char unk_11EC7[0xB];
+    /* 0x11ED2 */ s16 fallDistance; // mm's, at mm's offset plus 0x11368 like turnRate
+    /* 0x11ED4 */ char unk_11ED4[0x8];
     /* 0x11EDC */ s32 unk_11EDC; // the floor's kind: FUN_00220374 picks its dust by it
     /* 0x11EE0 */ u8 unk_B74;    // mm's names, after their offsets there (func_800B8D50)
     /* 0x11EE1 */ u8 unk_B75;
     /* 0x11EE2 */ s16 unk_B76;
     /* 0x11EE4 */ f32 unk_B78;
     /* 0x11EE8 */ f32 unk_B7C;
-    /* 0x11EEC */ char unk_11EEC[0xC];
+    /* 0x11EEC */ char unk_11EEC[0x6];
+    /* 0x11EF2 */ s16 unk_11EF2; // FUN_002082ec and FUN_00200ab4 clear it
+    /* 0x11EF4 */ char unk_11EF4[0x4];
     /* 0x11EF8 */ s16 unk_B8C; // mm's name (EnHakurock_Stalactite_StuckInGround sets 4)
     /* 0x11EFA */ char unk_11EFA[0xE];
     /* 0x11F08 */ WeaponInfo meleeWeaponInfo[3];
@@ -428,13 +463,15 @@ typedef struct Player {
     /* 0x12004 */ char unk_12004[0x4C];
     /* 0x12050 */ u8 unk_D57;   // mm's (func_800BC270)
     /* 0x12051 */ u8 unk_12051; // 4 with a sword on B lets FUN_0020ba34 hold
-    /* 0x12052 */ char unk_12052[0xA];
+    /* 0x12052 */ char unk_12052[0x6];
+    /* 0x12058 */ AfterPutAwayFunc afterPutAwayFunc; // mm's
     /* 0x1205C */ s8 invincibilityTimer;
     /* 0x1205D */ char unk_1205D[0x3];
     /* 0x12060 */ char unk_12060[0x95C];
     /* 0x129BC */ u32 lookFlags; // PLAYER_LOOK_* (PLAYER_LOOK_FLAGS)
-    /* 0x129C0 */ char unk_129C0[0x10];
-    /* 0x129D0 */ u8* unk_129D0; // FUN_001e0eb0 tests its first byte's bit 3
+    /* 0x129C0 */ char unk_129C0[0xC];
+    /* 0x129CC */ struct Input* pad; // the pad state the player reads
+    /* 0x129D0 */ u8* unk_129D0;     // FUN_001e0eb0 tests its first byte's bit 3
     /* 0x129D4 */ char unk_129D4[0x68];
     /* 0x12A3C */ MtxF* unk_12A3C; // FUN_0059c1e0 lights materials through it
     /* 0x12A40 */ char unk_12A40[0x54];
@@ -450,8 +487,14 @@ typedef struct Player {
 } Player; // size = 0x12CB8
 
 extern PlayerStatics D_0068D59C;
-extern s8 D_0068DFEA[];          // mm's sActionHandlerList4
-extern s8 D_0068DFFD[];          // mm's sActionHandlerListIdle
-extern BlureColors D_006908D1[]; // mm's D_8085CF88
+extern s8 D_0068DFEA[];                  // mm's sActionHandlerList4
+extern s8 D_0068DFFD[];                  // mm's sActionHandlerListIdle
+extern BlureColors D_006908D1[];         // mm's D_8085CF88
+extern PlayerCsActionEntry D_0068FE10[]; // mm's sPlayerCsActionInitFuncs
+extern PlayerCsActionEntry D_00690330[]; // mm's sPlayerCsActionUpdateFuncs
+extern AnimSfxEntry D_00690B5C[];        // mm's D_8085D604
+extern AnimSfxEntry D_00690B6C[];        // MM3D's, for FUN_002302b4's other animation
+extern s32 D_0068D820[];                 // mm's D_8085CFBC, as animation indices
+extern s32 D_0068D828[];                 // mm's D_8085CFC4
 
 #endif

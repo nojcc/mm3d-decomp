@@ -1226,6 +1226,7 @@ address,name,unit
 001c164c,FUN_001c164c,src/game/unsorted/call_1934a4_then_1c1664
 001c17e8,FUN_001c17e8,src/game/unsorted/swapped_arg_calls
 001c18fc,FUN_001c18fc,src/sdk/sound
+001c1e8c,FUN_001c1e8c,src/game/unsorted/sfx_stop_mgr_fade
 001c2074,FUN_001c2074,src/sound/unk_1c2074
 001c20a4,FUN_001c20a4,src/sound/unk_5d5420
 001c20b8,FUN_001c20b8,src/sound/unk_5d5420
@@ -1248,8 +1249,10 @@ address,name,unit
 001c4e10,Message_GetState,src/game/z_message
 001c4e2c,FUN_001c4e2c,src/game/unsorted/message_window_state
 001c5a00,FUN_001c5a00,src/game/unsorted/seven_bit_number
+001c5ae8,FUN_001c5ae8,src/game/unsorted/blend_1c5ae8
 001c5ba0,FUN_001c5ba0,src/game/unsorted/cd704_with_zeros
 001c5fa8,FUN_001c5fa8,src/game/unsorted/buffer_grow
+001c608c,FUN_001c608c,src/game/unsorted/aa_tree_delete_rebalance
 001c6228,FUN_001c6228,src/game/unsorted/word_pair_10f4
 001c6238,FUN_001c6238,src/game/unsorted/clear_10f4_pair
 001c6260,FUN_001c6260,src/game/unsorted/schedule_step_links
@@ -1421,6 +1424,7 @@ address,name,unit
 001e9978,FUN_001e9978,src/game/unsorted/unk_7ce458_wrappers_2
 001e997c,Audio_PlaySfx_2,src/game/unsorted/unk_7ce458_wrappers
 001e9a04,Lights_PointNoGlowSetInfo,src/game/z_lights
+001e9da8,FUN_001e9da8,src/game/z_player_4
 001ea718,FUN_001ea718,src/game/unsorted/fade_all_sequences
 001eaa88,OceffSpot_Destroy,src/game/actors/Oceff_Spot/z_oceff_spot_2
 001eaac8,Magic_Reset,src/game/z_parameter
@@ -1520,9 +1524,11 @@ address,name,unit
 00203404,Collider_DestroyJntSph,src/game/z_collision_check
 0020343c,FUN_0020343c,src/game/unsorted/three_calls_with_20dc
 0020347c,FUN_0020347c,src/game/unsorted/unk_7ce458_wrappers
+00203880,FUN_00203880,src/game/z_player_4
 002041bc,FUN_002041bc,src/game/unsorted/free_skel_1f8_model_298
 002041d8,FUN_002041d8,src/game/actor_util
 0020420c,Player_SetCsActionWithHaltedActors,src/game/z_actor
+002082ec,FUN_002082ec,src/game/z_player_4
 00208e20,FUN_00208e20,src/game/unsorted/free_parts_and_skeleton
 00208e4c,FUN_00208e4c,src/game/actor_util
 00209434,EffectSsDust_Spawn,src/game/z_effect_soft_sprite_old_init
@@ -1544,10 +1550,13 @@ address,name,unit
 0020be80,Math_Vec3f_ScaleAndStore,src/game/z_lib
 0020cb54,FUN_0020cb54,src/game/z_lib
 0020cb88,FUN_0020cb88,src/game/unsorted/seq_player_mgr_wrappers
+0020cbec,Player_CsAction_End,src/game/z_player_4
 0020ccac,Quake_SetPerturbations,src/game/z_quake
 0020cd0c,Quake_SetSpeed,src/game/z_quake
 0020cd4c,Quake_SetDuration,src/game/z_quake
 0020d574,Math_Vec3f_AddRand,src/game/z_lib
+0020d75c,FUN_0020d75c,src/game/z_player_4
+0020d7fc,FUN_0020d7fc,src/game/z_player
 0020d880,FUN_0020d880,src/game/unsorted/player_anim_while_target
 0020e684,Inventory_ChangeAmmo,src/game/z_parameter
 0020e884,FUN_0020e884,src/game/unsorted/seq_player_mgr_wrappers
@@ -1555,6 +1564,7 @@ address,name,unit
 0020e988,Actor_ProcessInitChain,src/game/z_actor
 0020eac4,FUN_0020eac4,src/game/unsorted/model_material
 0020eb34,EnTrt_LookToShopkeeperFromShelf,src/game/actors/En_Trt/z_en_trt
+0020ec38,FUN_0020ec38,src/game/z_player_2
 0020f690,FUN_0020f690,src/game/z_collision_check_8
 0020f6d0,FUN_0020f6d0,src/game/z_collision_check
 0020f744,Player_InflictDamage,src/game/z_player
@@ -1609,6 +1619,7 @@ address,name,unit
 0021b9e8,FUN_0021b9e8,src/game/unsorted/melee_weapon_from_action
 0021c2c0,Environment_ChangeLightSetting,src/game/z_kankyo_3
 0021d250,FUN_0021d250,src/game/unsorted/mtxf_scale
+0021d300,Player_Action_WaitForPutAway,src/game/z_player_2
 0021dd24,Actor_SetPlayerImpact,src/game/z_actor
 0021e0fc,Actor_SetScale,src/game/z_actor
 0021e10c,Audio_PlayFanfare,src/game/unsorted/seq_player_mgr_wrappers
@@ -1624,6 +1635,7 @@ address,name,unit
 002201e8,CollisionCheck_SetAT,src/game/z_collision_check_3
 00220270,FUN_00220270,src/game/unsorted/global_byte_as_float
 00220374,FUN_00220374,src/game/unsorted/dust_at_both_feet
+00220458,Player_UpperAction_4,src/game/z_player
 00220574,SurfaceType_GetData,src/game/z_bgcheck
 00220b3c,FUN_00220b3c,src/game/z_bgcheck_2
 00221870,FUN_00221870,src/game/unsorted/stick_neutral
@@ -1647,6 +1659,7 @@ address,name,unit
 00224404,FUN_00224404,src/game/unsorted/unk_729000
 00224424,FUN_00224424,src/game/unsorted/skelanime_wrappers
 0022452c,FUN_0022452c,src/game/unsorted/mtx_mult_vec3f_mtx_first
+00224604,Player_Action_20,src/game/z_player
 00224718,FUN_00224718,src/game/unsorted/swapped_test_236bb0
 00224738,FUN_00224738,src/game/unsorted/unk_7ce458_wrappers
 002248b8,Map_InitRoomData,src/game/z_map_exp
@@ -1656,6 +1669,7 @@ address,name,unit
 00226000,Actor_PlaySfx,src/game/z_actor
 00226008,Audio_PlaySfx_AtPos,src/game/unsorted/unk_7ce458_wrappers
 00226094,FUN_00226094,src/game/unsorted/unk_7ce458_wrappers
+00226238,FUN_00226238,src/game/z_player
 002268c0,EffectSsGFire_Spawn,src/game/z_effect_soft_sprite_old_init
 00226940,Player_InBlockingCsMode,src/game/z_player_lib_2
 002269ac,Player_AnimSfx_PlayVoice,src/game/z_player
@@ -1712,6 +1726,8 @@ address,name,unit
 0022f6b8,Player_IsHoldingTwoHandedWeapon,src/game/z_player_lib_2
 0022f754,func_80833728,src/game/z_player
 0022fbbc,FUN_0022fbbc,src/game/z_parameter_2
+0022ff68,Player_Action_27,src/game/z_player
+002302b4,FUN_002302b4,src/game/z_player_4
 00230394,BgCheck_SphVsFirstPoly,src/game/z_bgcheck
 002303c0,Math_SmoothStepToS,src/game/z_lib
 00231044,FUN_00231044,src/game/unsorted/player_health_or_dead
@@ -1719,8 +1735,10 @@ address,name,unit
 00231084,Math_Vec3f_Yaw,src/game/z_lib
 002310a0,FUN_002310a0,src/game/unsorted/free_models_and_request
 00231204,FUN_00231204,src/game/z_player_lib_3
+0023121c,FUN_0023121c,src/game/z_player_4
 002319fc,Player_GetMovementSpeedAndYaw,src/game/z_player
 00231ac8,FUN_00231ac8,src/game/unsorted/table_622e38_first
+00231adc,FUN_00231adc,src/game/z_player_4
 00231cb0,FUN_00231cb0,src/game/unsorted/object_model
 00231d74,Math_AsymStepToF,src/game/z_lib_8
 00231fb8,FUN_00231fb8,src/game/unsorted/player_call_4_231fb8
@@ -1729,8 +1747,10 @@ address,name,unit
 00232048,FUN_00232048,src/game/unsorted/record_type_5_4
 002320e0,FUN_002320e0,src/game/unsorted/record_type_5_4
 00232144,FUN_00232144,src/game/unsorted/record_fill_229128
+002327e4,FUN_002327e4,src/game/unsorted/damage_effect_draw_2327e4
 00233164,Camera_GetInputDirYaw,src/game/z_camera
 00233274,FUN_00233274,src/game/unsorted/pack_9_4_0
+00233288,Inventory_UpdateBottleItem,src/game/z_inventory_2
 00233554,FUN_00233554,src/game/unsorted/random_three_when_6
 00234cd8,FUN_00234cd8,src/game/z_player
 00235af8,func_800B90AC,src/game/z_actor
@@ -1748,6 +1768,7 @@ address,name,unit
 00237f44,Effect_Add,src/game/z_effect
 00238ff8,FUN_00238ff8,src/game/unsorted/request_kind_3
 00239320,FUN_00239320,src/game/unsorted/model_joints
+0023a368,FUN_0023a368,src/game/z_player_4
 0023a404,FUN_0023a404,src/game/unsorted/plane_height_at
 0023a450,FUN_0023a450,src/game/unsorted/start_player_239c2c
 0023a764,FUN_0023a764,src/game/unsorted/actor_list_count
@@ -5072,6 +5093,7 @@ address,name,unit
 004e6584,FUN_004e6584,src/game/unsorted/buffer_cursor
 004e65a8,FUN_004e65a8,src/game/unsorted/four_bytes_86c6
 004e6a7c,EnDeath_UpdateCoreVelocityAndRotation,src/game/actors/En_Death/z_en_death_2
+004e6f5c,Player_CsAction_9,src/game/z_player
 004e6f74,EnDinofos_EnableBumperCollision,src/game/actors/En_Dinofos/z_en_dinofos
 004e739c,func_80A24954,src/game/actors/Obj_Iceblock/z_obj_iceblock_2
 004e7650,FUN_004e7650,src/game/unsorted/empty_and_const
@@ -5102,6 +5124,7 @@ address,name,unit
 004e8320,FUN_004e8320,src/game/actors/Bg_Hakugin_Bombwall/z_bg_hakugin_bombwall
 004e835c,FUN_004e835c,src/game/actors/Bg_Hakugin_Switch/z_bg_hakugin_switch_2
 004e8554,FUN_004e8554,src/game/unsorted/draw_model_at_14c
+004e8c7c,BossHakugin_DrawCrushingRocks,src/game/actors/Boss_Hakugin/z_boss_hakugin
 004e8f4c,FUN_004e8f4c,src/game/unsorted/show_hit_effect
 004e8fb8,CollisionCheck_OC_SphereVsSphere,src/game/z_collision_check
 004e9810,FUN_004e9810,src/game/z_bgcheck

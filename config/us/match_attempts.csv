@@ -14689,3 +14689,27 @@ run,address,name,outcome,words_off,reason
 55,001c030c,FUN_001c030c,match,0,starts a sound into the handle at +0xC0 and keeps its id and frame
 55,001c0438,FUN_001c0438,match,0,"mm's Audio_PlaySequenceInCutscene on the manager's methods, without the SEQ_FLAG_NO_AMBIENCE case (0x1C0480)"
 55,00194598,FUN_00194598,near_miss,6,"takes the sound commands sent off and puts them in the finished queue; 3 forms. The loop is the other way round (0x1945A4 to 0x1945DC). It matched only with the data memory barrier in an inline helper called once, which nothing shows the library has: ruled steering"
+56,001c1e8c,FUN_001c1e8c,match,0,"passes its argument to FUN_001c1f28 for the first seven entries, one call after the other as the game has them (0x1C1E98 to 0x1C1F20)"
+56,001c5ae8,FUN_001c5ae8,match,0,"one call when the two numbers are the same, or two with the weight divided between them; the last argument is a number FUN_001cd3d4 compares with 12, not a pointer"
+56,001c608c,FUN_001c608c,match,0,"an AA tree's level drop, skews and splits after a deletion"
+56,001e9da8,FUN_001e9da8,match,0,"mm's Player_Action_88 with the pad stored first, times of 15 and 135, and any of A, B, X and Y ending it early (0x1E9DDC)"
+56,00203880,FUN_00203880,match,0,calls FUN_00209614 with its arguments and returns false
+56,002082ec,FUN_002082ec,match,0,"mm's func_8085B170, which also clears unk_11EF2 and calls FUN_00224404 and FUN_002229bc"
+56,0020cbec,Player_CsAction_End,match,0,mm's Player_CsAction_End with the flag test written out (0x20CC00)
+56,0020d75c,FUN_0020d75c,match,0,"mm's Player_Action_CsAction, unchanged"
+56,0020d7fc,FUN_0020d7fc,match,0,"mm's Player_Action_55, unchanged"
+56,0020ec38,FUN_0020ec38,match,0,"mm's func_80835324 with a fifth argument stored in unk_11E8E and the distance first in the two products (0x20ECA0, 0x20ECB4)"
+56,0021d300,Player_Action_WaitForPutAway,match,0,"mm's Player_Action_WaitForPutAway, unchanged"
+56,00220458,Player_UpperAction_4,match,0,"mm's Player_UpperAction_4 with func_80830A58 inlined; the last frame comes from FUN_00224424 with the skeleton (0x2204D0)"
+56,00220710,FUN_00220710,near_miss,13,"spawns an effect at a body part, like mm's EffectSsFireTail_SpawnFlameOnPlayer. The game loads 1.0f and multiplies colorIntensity by 255 before it calls FUN_001fc258; the plain call does both after it. A form with the alpha computed in a helper called once matched, but nothing shows that helper exists"
+56,00224604,Player_Action_20,match,0,mm's Player_Action_20 with the interrupt's result compared with 0
+56,00226238,FUN_00226238,match,0,mm's Player_Action_61 with a speed step of 1.6f and the play speed set to 1.0f (0x226264)
+56,0022ff68,Player_Action_27,match,0,mm's Player_Action_27 with a time of 30 and one more argument in both landings
+56,002302b4,FUN_002302b4,match,0,mm's Player_Action_23 with a time of 30 and a sound list chosen by the animation (0x23035C)
+56,0023121c,FUN_0023121c,match,0,"mm's Player_UpperAction_15, which also catches when no boomerang is thrown and sets two look flags while the item is held (0x231250, 0x23125C)"
+56,00231adc,FUN_00231adc,match,0,mm's func_8083B23C with the morph frames as a parameter and the animation chosen by mask and FUN_0022db94 (0x231B08 to 0x231B70)
+56,002327e4,FUN_002327e4,match,0,draws an effect's model turned to the camera; its animation stops while the game is paused or the actors are halted
+56,00233288,Inventory_UpdateBottleItem,match,0,"mm's Inventory_UpdateBottleItem, where a negative button is a slot and item 0x26 starts a timer too (0x23329C, 0x2332FC)"
+56,0023a368,FUN_0023a368,match,0,mm's Player_Action_40 with both animations -1 and a count of 23
+56,004e6f5c,Player_CsAction_9,match,0,"mm's Player_CsAction_9, which passes the morph frames, -6.0f"
+56,004e8c7c,BossHakugin_DrawCrushingRocks,match,0,"mm's BossHakugin_DrawCrushingRocks on the first 36 rock effects, each with its own model and scale (0x4E8C98, 0x4E8CBC)"

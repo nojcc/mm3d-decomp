@@ -11,7 +11,9 @@
  * (mm's 150 times 1.5).
  * BossHakugin_SpawnSteam: the melting steam's speed is (timer - 45) / 105 (mm's (timer - 30) / 70, both times 1.5).
  * BossHakugin_UpdateSubCam: BossHakugin_StepVector takes MM3D's fourth argument (1.0f), and the camera looks at
- * 50 * 2 / 3 units along its direction (mm's 50). BossHakugin_Vec3fNormalize is static: MM3D inlines it here. */
+ * 50 * 2 / 3 units along its direction (mm's 50). BossHakugin_Vec3fNormalize is static: MM3D inlines it here.
+ * BossHakugin_DrawCrushingRocks: the rocks are the first 36 of rockEffects, each with its own model; the scale is also
+ * multiplied by unk_28 and 6 (0x4E8CBC), and FUN_002c0f84 is called at the end. */
 #include "game/actors/Boss_Hakugin/z_boss_hakugin.h"
 
 extern "C" {
@@ -158,5 +160,26 @@ void BossHakugin_UpdateSubCam(BossHakugin* self, PlayState* play, f32 posStep, s
     subCam->at.y = subCam->eye.y + ((50.0f * diff.y) * 2.0f / 3.0f);
     subCam->at.z = subCam->eye.z + ((50.0f * diff.z) * 2.0f / 3.0f);
     Play_SetCameraAtEye(play, self->subCamId, &subCam->at, &subCam->eye);
+}
+
+void BossHakugin_DrawCrushingRocks(Actor* thisx, PlayState* play) {
+    BossHakugin* self = (BossHakugin*)thisx;
+    s32 i;
+    GohtRockEffect* crushingRock;
+
+    for (i = 0; i < GOHT_CRUSHING_ROCK_COUNT; i++) {
+        MtxF mtx;
+
+        crushingRock = &self->rockEffects[i];
+
+        FUN_001f0738(&mtx, crushingRock->pos, &crushingRock->rot);
+        Mtx_Scale(&mtx, crushingRock->scale * crushingRock->unk_28 * 6.0f,
+                  crushingRock->scale * crushingRock->unk_28 * 6.0f, crushingRock->scale * crushingRock->unk_28 * 6.0f);
+
+        FUN_001fe898(crushingRock->unk_2C, &mtx);
+        FUN_0020a898(crushingRock->unk_2C, 0);
+    }
+
+    FUN_002c0f84(self, play);
 }
 }

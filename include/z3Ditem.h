@@ -35,7 +35,9 @@
 #define ITEM_POTION_BLUE 0x15
 #define ITEM_REMAINS_ODOLWA 0x5D
 #define ITEM_FAIRY 0x16
-#define ITEM_OBABA_DRINK 0x27 // Madame Aroma's drink, in a bottle
+#define ITEM_HOT_SPRING_WATER 0x20
+#define ITEM_HYLIAN_LOACH 0x26 // mm's; Inventory_UpdateBottleItem starts its timer
+#define ITEM_OBABA_DRINK 0x27  // Madame Aroma's drink, in a bottle
 #define ITEM_SWORD_KOKIRI 0x4D
 #define ITEM_SWORD_RAZOR 0x4E
 #define ITEM_SWORD_GILDED 0x4F

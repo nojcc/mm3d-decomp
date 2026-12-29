@@ -9,7 +9,10 @@
  * - Player_StartCsAction: the cutscene id is unk_11DCE, tested `>= 0` for mm's `> CS_ID_NONE`. FUN_0020d75c is mm's
  *   Player_Action_CsAction. Player_StopCutscene and func_8082DC38 are inlined.
  * - func_8084748C: the frame comes from FUN_0022dd30, the yaw is the third parameter, and the speed is limited with
- *   CLAMP_MAX. */
+ *   CLAMP_MAX.
+ * - FUN_0020ec38 (mm's func_80835324): the distance comes first in the two products (0x20ECA0, 0x20ECB4), and a fifth
+ *   argument goes to unk_11E8E after the animation starts (0x20ECD0).
+ * - Player_Action_WaitForPutAway: unchanged; FUN_0022a96c is mm's func_80837BF8. */
 #include "global.h"
 #include "z3Dregs.h"
 #include "grezzo/unk_00729000.h"
@@ -140,5 +143,40 @@ void func_8084748C(Player* self, f32* speed, s16 yawTarget, f32 speedTarget) {
 
     Math_AsymStepToF(speed, speedTarget * 0.8f, incrStep, (fabsf(*speed) * 0.02f) + 0.05f);
     Math_ScaledStepToS(&self->yaw, yawTarget, 0x640);
+}
+
+void FUN_0020ec38(PlayState* play, Player* self, f32 arg2, s16 arg3, s32 arg4) {
+    FUN_001d2ec8(play, self, (void*)FUN_001fad04, 0);
+    FUN_0020bea8(play, self);
+
+    self->unk_11DCE = CS_ID_NONE;
+    self->av1.actionVar1 = 1;
+    self->av2.actionVar2 = 1;
+
+    self->unk_3A0.x = self->actor.world.pos.x + arg2 * Math_SinS(arg3);
+    self->unk_3A0.z = self->actor.world.pos.z + arg2 * Math_CosS(arg3);
+
+    FUN_0022c284(play, self, Player_GetIdleAnim(self));
+    self->unk_11E8E = arg4;
+}
+
+void Player_Action_WaitForPutAway(Player* self, PlayState* play) {
+    s32 upperBodyIsBusy;
+
+    self->stateFlags2 |= (PLAYER_STATE2_20 | PLAYER_STATE2_40);
+    if (self->afterPutAwayFunc == FUN_0022a96c) {
+        self->stateFlags2 |= PLAYER_STATE2_1;
+    }
+
+    PlayerAnimation_Update(play, &self->skelAnime);
+    func_8083249C(self);
+
+    upperBodyIsBusy = FUN_001df294(self, play);
+
+    if (((self->stateFlags1 & PLAYER_STATE1_CARRYING_ACTOR) && (self->heldActor != NULL) &&
+         (self->getItemId == GI_NONE)) ||
+        !upperBodyIsBusy) {
+        self->afterPutAwayFunc(play, self);
+    }
 }
 }

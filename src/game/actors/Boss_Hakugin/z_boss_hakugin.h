@@ -21,11 +21,12 @@ typedef struct GohtRockEffect {
     /* 0x1A */ s16 type; // See GohtRockEffectType
     /* 0x1C */ Vec3s rot;
     /* 0x24 */ f32 scale;
-    /* 0x28 */ f32 unk_28; // MM3D's own: EnHakurock_AddRockEffect sets it from its arg4
-    /* 0x2C */ s32 unk_2C; // MM3D's own: FUN_00513d28 starts something for the effect only while it is 0
-} GohtRockEffect;          // size = 0x30 (mm's 0x28)
+    /* 0x28 */ f32 unk_28;    // MM3D's own: EnHakurock_AddRockEffect sets it from its arg4
+    /* 0x2C */ Model* unk_2C; // MM3D's own: FUN_00513d28 starts something for the effect only while it is NULL
+} GohtRockEffect;             // size = 0x30 (mm's 0x28)
 
-#define GOHT_ROCK_EFFECT_COUNT 90 // mm's 180
+#define GOHT_ROCK_EFFECT_COUNT 90   // mm's 180
+#define GOHT_CRUSHING_ROCK_COUNT 36 // mm's; MM3D draws them from rockEffects
 
 typedef struct GohtMalfunctionEffect {
     /* 0x00 */ Vec3f pos;
@@ -104,6 +105,7 @@ typedef struct BossHakugin {
 
 #define GOHT_ANIM_STATIONARY ((struct AnimationHeader*)4) // mm's gGohtStationaryAnim, an index
 
+void FUN_002c0f84(BossHakugin* self, PlayState* play);                                         // 0x2C0F84
 void BossHakugin_FrozenBeforeFight(BossHakugin* self, PlayState* play);                        // 0x2C420C
 void BossHakugin_CutsceneStart(BossHakugin* self, PlayState* play);                            // 0x3E71FC
 void BossHakugin_SetupCutsceneStart(BossHakugin* self);                                        // 0x4AE76C

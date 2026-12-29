@@ -75,8 +75,8 @@ Unk1097F4* FUN_001f19e8(void) {
     return D_006A3A48.unk_20;
 }
 
-uint32_t FUN_001fc258(void) {
-    return (uint32_t)D_0066AB3C.unk_0;
+void* FUN_001fc258(void) {
+    return D_0066AB3C.unk_0;
 }
 
 s32 FUN_0021fddc(void) {

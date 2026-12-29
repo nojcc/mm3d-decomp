@@ -5,9 +5,6 @@
 
 extern "C" {
 
-void FUN_0020bea8(PlayState* play, Player* player); // 0x20BEA8
-void FUN_00211734(PlayState* play, Player* player); // 0x211734
-
 s32 FUN_0020343c(PlayState* play) {
     Player* player = GET_PLAYER(play);
 

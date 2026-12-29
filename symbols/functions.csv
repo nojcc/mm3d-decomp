@@ -1614,8 +1614,10 @@ vaddr,name,mangled,candidate,candidate_evidence
 001c4e2c,FUN_001c4e2c,,,
 001c4fc8,MessageMgr_Get,,,
 001c5a00,FUN_001c5a00,,,
+001c5ae8,FUN_001c5ae8,,,
 001c5ba0,FUN_001c5ba0,,,
 001c5fa8,FUN_001c5fa8,,,
+001c608c,FUN_001c608c,,,
 001c6228,FUN_001c6228,,,
 001c6238,FUN_001c6238,,,
 001c6260,FUN_001c6260,,,
@@ -1856,6 +1858,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 001e9978,FUN_001e9978,,,
 001e997c,Audio_PlaySfx_2,,,
 001e9a04,Lights_PointNoGlowSetInfo,,,
+001e9da8,FUN_001e9da8,,Player_Action_88,mm's Player_Action_88 with the times for 30 fps and a button test
 001ea718,FUN_001ea718,,,
 001eaa88,OceffSpot_Destroy,,,
 001eaac8,Magic_Reset,,,
@@ -1987,11 +1990,13 @@ vaddr,name,mangled,candidate,candidate_evidence
 0020343c,FUN_0020343c,,,
 0020347c,FUN_0020347c,,,
 00203500,FUN_00203500,,,
+00203880,FUN_00203880,,,
 00203890,ActorShadow_DrawCircle,,,
 00203a30,FUN_00203a30,,,
 002041bc,FUN_002041bc,,,
 002041d8,FUN_002041d8,,,
 0020420c,Player_SetCsActionWithHaltedActors,,,
+002082ec,FUN_002082ec,,func_8085B170,the body of mm's func_8085B170 with three more statements
 00208e20,FUN_00208e20,,,
 00209434,EffectSsDust_Spawn,,,
 002094b4,CollisionPoly_GetVertices,,,
@@ -2017,6 +2022,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0020be80,Math_Vec3f_ScaleAndStore,,,
 0020cb54,FUN_0020cb54,,Math_Vec3f_SumScaled,"byte match with this counterpart; ambiguous: 2 zeldaret functions and 1 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 0020cb88,FUN_0020cb88,,,
+0020cbec,Player_CsAction_End,,,
 0020ccac,Quake_SetPerturbations,,,
 0020cd0c,Quake_SetSpeed,,,
 0020cd4c,Quake_SetDuration,,,
@@ -2025,6 +2031,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0020d5ec,Collider_InitAndSetCylinder,,,
 0020d6c4,Collider_InitAndSetQuad,,,
 0020d75c,FUN_0020d75c,,Player_Action_CsAction,mm's Player_StartCsAction sets it
+0020d7fc,FUN_0020d7fc,,Player_Action_55,the body of mm's Player_Action_55
 0020d880,FUN_0020d880,,,
 0020e684,Inventory_ChangeAmmo,,,
 0020e804,CutsceneManager_Stop,,,
@@ -2034,6 +2041,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0020eac4,FUN_0020eac4,,,
 0020eb34,EnTrt_LookToShopkeeperFromShelf,,,
 0020ebe8,CutsceneManager_Queue,,,
+0020ec38,FUN_0020ec38,,func_80835324,the body of mm's func_80835324 with one more argument
 0020f690,FUN_0020f690,,Collider_ResetCylinderAC,"byte match with this counterpart; ambiguous: a cylinder's and a sphere's AC resets compile to the same code"
 0020f6d0,FUN_0020f6d0,,Collider_ResetCylinderAT,"byte match with this counterpart; ambiguous: a cylinder's and a sphere's AT resets compile to the same code, and 2 game functions have it; no placed caller, table or literal pool names it"
 0020f744,Player_InflictDamage,,,
@@ -2101,6 +2109,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0021c39c,Player_UpdateLook,,,
 0021d230,Inventory_SetAmmo,,,
 0021d250,FUN_0021d250,,Matrix_Scale,"mm's Matrix_Scale on a matrix of the caller's"
+0021d300,Player_Action_WaitForPutAway,,,
 0021dd24,Actor_SetPlayerImpact,,,
 0021e0fc,Actor_SetScale,,,
 0021e10c,Audio_PlayFanfare,,,
@@ -2119,8 +2128,10 @@ vaddr,name,mangled,candidate,candidate_evidence
 00220270,FUN_00220270,,,
 002202dc,Message_BombersNotebookQueueEvent,,,
 00220374,FUN_00220374,,,
+00220458,Player_UpperAction_4,,,
 0022053c,Actor_Spawn,,,
 00220574,SurfaceType_GetData,,,
+00220710,FUN_00220710,,EffectSsFireTail_SpawnFlameOnPlayer,"mm's function's arguments, passed to FUN_00229e0c"
 00220b3c,FUN_00220b3c,,SurfaceType_GetLightSettingIndex,"byte match with this counterpart; ambiguous: 0 zeldaret functions and 12 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 00220f20,func_800AE930,,,
 0022166c,EffectSs_Spawn,,,
@@ -2154,6 +2165,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00224424,FUN_00224424,,Animation_GetLastFrame,"called where mm's EnMinifrog_SetJumpState calls Animation_GetLastFrame; FUN_00240c0c's body without its sxth, not itself a checked claim"
 0022452c,FUN_0022452c,,,
 00224540,FUN_00224540,,,
+00224604,Player_Action_20,,,
 00224718,FUN_00224718,,,
 00224738,FUN_00224738,,,
 002248b8,Map_InitRoomData,,,
@@ -2164,6 +2176,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00226008,Audio_PlaySfx_AtPos,
 00226094,FUN_00226094,,,
 00226120,FUN_00226120,,,
+00226238,FUN_00226238,,Player_Action_61,mm's Player_Action_61 with another speed step and a play speed store
 0022677c,Player_SetEquipmentData,,,
 002268c0,EffectSsGFire_Spawn,,,
 00226940,Player_InBlockingCsMode,,,
@@ -2245,6 +2258,8 @@ vaddr,name,mangled,candidate,candidate_evidence
 0022f6b8,Player_IsHoldingTwoHandedWeapon,,,
 0022f754,func_80833728,,,
 0022fbbc,FUN_0022fbbc,,,
+0022ff68,Player_Action_27,,,
+002302b4,FUN_002302b4,,Player_Action_23,"mm's only action with this stateFlags1 0x20000000 branch, landing interrupt and sound list"
 00230394,BgCheck_SphVsFirstPoly,,,
 002303c0,Math_SmoothStepToS,,,
 00230cd4,func_80169EFC,,,
@@ -2253,8 +2268,10 @@ vaddr,name,mangled,candidate,candidate_evidence
 00231084,Math_Vec3f_Yaw,,,
 002310a0,FUN_002310a0,,,
 00231204,FUN_00231204,,Player_IsGoronOrDeku,"byte match with this counterpart; ambiguous: 3 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
+0023121c,FUN_0023121c,,Player_UpperAction_15,Player_UpperAction_16 gives it to FUN_001f15a0 where mm gives Player_UpperAction_15
 002319fc,Player_GetMovementSpeedAndYaw,,,
 00231ac8,FUN_00231ac8,,,
+00231adc,FUN_00231adc,,func_8083B23C,Player_CsAction_9 calls it
 00231c2c,BgCheck_EntityLineTest1,,,
 00231cb0,FUN_00231cb0,,,
 00231d74,Math_AsymStepToF,,,
@@ -2264,6 +2281,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00232048,FUN_00232048,,,
 002320e0,FUN_002320e0,,,
 00232144,FUN_00232144,,,
+002327e4,FUN_002327e4,,,
 00233164,Camera_GetInputDirYaw,,,
 00233274,FUN_00233274,,,
 00233288,Inventory_UpdateBottleItem,,,
@@ -2293,6 +2311,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00238ff8,FUN_00238ff8,,,
 00239034,FUN_00239034,_ZN12SeqPlayerMgr12FUN_00239034Ejii,,
 00239320,FUN_00239320,,,
+0023a368,FUN_0023a368,,Player_Action_40,the body of mm's Player_Action_40
 0023a404,FUN_0023a404,,,
 0023a450,FUN_0023a450,,,
 0023a4a8,FUN_0023a4a8,,func_8083C62C,mm's func_8083E404 calls it there
@@ -6797,6 +6816,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 004e65d4,func_80ABCC00,,,
 004e6684,func_80ABBFC0,,,
 004e6a7c,EnDeath_UpdateCoreVelocityAndRotation,,,
+004e6f5c,Player_CsAction_9,,,
 004e6f74,EnDinofos_EnableBumperCollision,,,
 004e70bc,func_80A4CCBC,,,
 004e7110,func_80A1BA44,,,
@@ -6830,6 +6850,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 004e8320,FUN_004e8320,,BgHakuginBombwall_Destroy,"byte match with this counterpart; ambiguous: 0 zeldaret functions and 6 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 004e835c,FUN_004e835c,,,
 004e8554,FUN_004e8554,,,
+004e8c7c,BossHakugin_DrawCrushingRocks,,,
 004e8e90,func_800BC444,,,
 004e8f4c,FUN_004e8f4c,,,
 004e8fb8,CollisionCheck_OC_SphereVsSphere,,,
