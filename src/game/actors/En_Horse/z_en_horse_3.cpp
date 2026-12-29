@@ -7,6 +7,7 @@
  * EnHorse_CsMoveToPoint scales the speed by 0.45 (mm's 0.3) and turns by 0x215 (mm's 0x320). It has no rumble.
  * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6). */
 #include "game/actors/En_Horse/z_en_horse.h"
+#include "copy_vec3f.h"
 
 extern "C" {
 
@@ -60,9 +61,8 @@ void FUN_00464668(EnHorse* self, PlayState* play, CsCmdActorCue* cue) {
 }
 
 #ifdef NON_MATCHING
-// 17 words off, same size. The turn rate is loaded through r0 where the game uses r2, the stopped horse's
-// position copies use r0 where the game uses r1, and the animation table is in r2 where the game keeps it in r1.
-// The playSpeed store is a call to FUN_004f7144, which the link replaces with the game's vstr.
+// 4 words off, registers only: the animation table is in r1 where armcc uses r2 (0x435B1C). The playSpeed store is a
+// call to FUN_004f7144, which the link replaces with the game's vstr.
 void EnHorse_CsMoveToPoint(EnHorse* self, PlayState* play, CsCmdActorCue* cue) {
     Vec3f endPos;
 
@@ -71,23 +71,16 @@ void EnHorse_CsMoveToPoint(EnHorse* self, PlayState* play, CsCmdActorCue* cue) {
     endPos.z = cue->endPos.z;
 
     if (Math3D_Vec3f_DistXYZ(&endPos, &self->actor.world.pos) > 8.0f) {
-        u16 turnYaw = sEnHorseCsParams.turnYaw;
-        Horse_RotateToPoint(&self->actor, &endPos, turnYaw);
+        EnHorse_RotateToPoint(self, play, &endPos, sEnHorseCsParams.turnYaw);
         self->actor.speed = 8.0f;
         FUN_004f7144(&self->skelAnime, self->actor.speed * 0.45000002f);
     } else {
-        CopyF32(&self->actor.world.pos.x, &endPos.x);
-        CopyF32(&self->actor.world.pos.y, &endPos.y);
-        CopyF32(&self->actor.world.pos.z, &endPos.z);
+        CopyVec3f(&self->actor.world.pos, &endPos);
         self->actor.speed = 0.0f;
     }
 
     if (SkelAnime_Update(&self->skelAnime)) {
-        if (self->type == HORSE_TYPE_2) {
-            Audio_PlaySfx_AtPos(&self->actor.world.pos, NA_SE_EV_KID_HORSE_RUN);
-        } else {
-            Audio_PlaySfx_AtPos(&self->actor.world.pos, NA_SE_EV_HORSE_RUN);
-        }
+        func_8087C1C0(self);
         FUN_00516e28(&self->skelAnime, sAnimationHeaders[self->type][self->animIndex], self->actor.speed * 0.45000002f);
     }
 }

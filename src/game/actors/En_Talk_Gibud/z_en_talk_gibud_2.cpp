@@ -8,13 +8,17 @@
 extern "C" {
 
 #ifdef NON_MATCHING
-// One short, 14 off. The zero is hoisted to the entry and reused for skelAnime.unk_89; the game materialises it inside
-// the if and again for the two turns.
+// About 7 words off, one short: the zero for the two turns is set up before the test, where the game sets it up at each
+// use (0x3D5E20, 0x3D5E30).
+static void EnTalkGibud_SetupAttemptPlayerFreeze(EnTalkGibud* self) {
+    SkelAnime_SetUnk89(&self->skelAnime, 0);
+    Actor_ChangeAnimationByInfo2(&self->skelAnime, sEnTalkGibudAnimationInfo, EN_TALK_GIBUD_ANIM_IDLE);
+    self->actionFunc = EnTalkGibud_AttemptPlayerFreeze;
+}
+
 void EnTalkGibud_Idle(EnTalkGibud* self, PlayState* play) {
     if ((self->actor.xzDistToPlayer <= 150.0f) && FUN_004e04f4(play)) {
-        self->skelAnime.unk_89 = 0;
-        Actor_ChangeAnimationByInfo2(&self->skelAnime, sEnTalkGibudAnimationInfo, EN_TALK_GIBUD_ANIM_IDLE);
-        self->actionFunc = EnTalkGibud_AttemptPlayerFreeze;
+        EnTalkGibud_SetupAttemptPlayerFreeze(self);
     }
 
     Math_SmoothStepToS(&self->headRot.y, 0, 1, 0x64, 0);

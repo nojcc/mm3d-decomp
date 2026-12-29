@@ -3,11 +3,11 @@
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_Door_Spiral/z_door_spiral.c.
  * Function bodies as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d. func_809A2FF8 inlines
  * DoorSpiral_SetupAction, func_809A2EA0 and func_809A2E08 (static); MM3D's DoorSpiral_SetupAction does not clear
- * unk14A, and func_809A2E08 copies the player's position unchanged: mm adds arg2 to y, which its one caller passes
- * as 0.0f, and the game copies y through a core register like x and z.
- * func_809A2DB0: after mm's two statements MM3D replaces the door's two models with the ones sSpiralInfoTable names
- * (0x2CE45C to 0x2CE4D0); FUN_00318318 is mm's func_809A2B70.
- * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6). */
+ * unk14A (0x57D224 to 0x57D230), and func_809A2E08 copies the player's position unchanged: mm adds arg2 to y, which its
+ * one caller passes as 0.0f, and the game copies y through a core register like x and z. func_809A2DB0: after mm's two
+ * statements MM3D replaces the door's two models with the ones sSpiralInfoTable names (0x2CE45C to 0x2CE4D0);
+ * FUN_00318318 is mm's func_809A2B70. CopyF32 copies a float where the game's bytes copy it through a core register
+ * (CONTRIBUTING section 6). */
 #include "game/actors/Door_Spiral/z_door_spiral.h"
 
 extern "C" {
@@ -94,6 +94,15 @@ void func_809A2DB0(DoorSpiral* self, PlayState* play) {
                 }
             }
         }
+    }
+}
+
+void func_809A3098(DoorSpiral* self, PlayState* play) {
+    Player* player = GET_PLAYER(play);
+
+    if (!(player->stateFlags1 & PLAYER_STATE1_20000000)) {
+        DoorSpiral_SetupAction(self, func_809A2DB0);
+        self->shouldClimb = false;
     }
 }
 }

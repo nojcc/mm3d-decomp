@@ -8,12 +8,6 @@ extern "C" {
 
 #ifdef NON_MATCHING
 // 26 words off: float registers.
-static inline void Mtx_MultVecY(MtxF* mtx, f32 y, Vec3f* dest) {
-    dest->x = mtx->mf[0][3] + mtx->mf[0][1] * y;
-    dest->y = mtx->mf[1][3] + mtx->mf[1][1] * y;
-    dest->z = mtx->mf[2][3] + mtx->mf[2][1] * y;
-}
-
 void func_80B7ED54(BgIkanaBlock* self) {
     MtxF mtx;
     Vec3f sp18;

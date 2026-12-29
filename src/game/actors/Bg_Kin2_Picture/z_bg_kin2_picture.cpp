@@ -6,7 +6,9 @@
  * object's collision header 1 (FUN_0060a6f8 on FUN_0048e800); DynaPoly_DisableCollision is FUN_004d66a0; the
  * vertices go through a matrix of the function's own (FUN_001f0738 and FUN_00224540, mm's
  * Matrix_SetTranslateRotateYXZ and Matrix_MultVec3f); the flag is bits 2 to 7 of the parameters
- * (BG_KIN2_PICTURE_GET_3FC); and BgKin2Picture_Init makes MM3D's model (func_003B9C2C, model 2) at the end. */
+ * (BG_KIN2_PICTURE_GET_3FC); and BgKin2Picture_Init makes MM3D's model (func_003B9C2C, model 2) at the end.
+ * BgKin2Picture_PlayCutscene, with BgKin2Picture_SetupShiver static (MM3D inlines it): the painting timer is 20 (mm's
+ * 13, 0x340CCC), and CutsceneManager_IsNext takes 0 (0x340CA8) and CutsceneManager_Queue 1 (0x340CF4). */
 #include "game/actors/Bg_Kin2_Picture/z_bg_kin2_picture.h"
 
 extern "C" {
@@ -71,5 +73,22 @@ void FUN_004d626c(Actor* thisx, PlayState* play) {
     BgKin2Picture* self = (BgKin2Picture*)thisx;
 
     self->actionFunc(self, play);
+}
+
+static void BgKin2Picture_SetupShiver(BgKin2Picture* self) {
+    self->paintingTimer = 20;
+    self->xOffsetAngle = 0;
+    self->yOffsetAngle = 0;
+    self->actionFunc = FUN_0025b5d0;
+}
+
+void BgKin2Picture_PlayCutscene(BgKin2Picture* self, PlayState* play) {
+    if (CutsceneManager_IsNext(self->dyna.actor.csId, 0)) {
+        CutsceneManager_StartWithPlayerCs(self->dyna.actor.csId, &self->dyna.actor);
+        self->cutsceneStarted = true;
+        BgKin2Picture_SetupShiver(self);
+    } else {
+        CutsceneManager_Queue(self->dyna.actor.csId, 1);
+    }
 }
 }

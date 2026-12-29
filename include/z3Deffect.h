@@ -137,6 +137,11 @@ typedef struct {
     /* 0x2C */ u8 type;
 } EffectSsFhgFlashInitParams; // size = 0x30
 
+typedef enum EffectSsEnIceType {
+    /* 0 */ ENICE_TYPE_FLYING,
+    /* 1 */ ENICE_TYPE_NORMAL
+} EffectSsEnIceType;
+
 typedef struct EffectSsEnIceInitParams {
     /* 0x00 */ struct Actor* actor;
     /* 0x04 */ Vec3f pos;

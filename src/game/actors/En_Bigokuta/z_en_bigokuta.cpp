@@ -18,8 +18,8 @@
  * - EnBigokuta_PlayDeathCutscene no longer sets colorFilterTimer; EnBigokuta_CheckOneHitKill's color filter is 160
  *   for 21 frames (mm's 255 for the death animation's length), and after an arrow hit it calls FUN_00512adc and sets
  *   the actor's unk_1D7 to 1; EnBigokuta_Update sets unk_1D7 to 2 each frame. Actor_Spawn takes MM3D's extra argument.
- * - EnBigokuta_PostLimbDraw takes MM3D's matrix (MtxF, 3x4) and reads it directly (mm's Matrix_MultVecX and
- *   Matrix_MultZero), with FUN_00224540 for mm's Matrix_MultVec3f.
+ * - EnBigokuta_PostLimbDraw takes MM3D's matrix (MtxF, 3x4), so Mtx_MultVecX, Matrix_MultZero and Mtx_MultVec3f work
+ *   on it.
  * - EnBigokuta_ValidatePictograph is FUN_00260c28 (its code shape is shared, so it keeps its address name).
  * EnBigokuta_OverrideLimbDraw (0x3B6230) and EnBigokuta_Draw (0x4780DC) are not here: MM3D draws through material
  * calls not yet named (0x2C0DD8, 0x1B6538, 0x1E4A8C, 0x43F288). The profile (0x670FD0) is not ported, as no unit
@@ -596,8 +596,13 @@ static Vec3f D_80AC45D0[] = {
 };
 
 #ifdef NON_MATCHING
-// 24 words off: the game forms &bodyPartsPos[bodyPartIndex] once for the 800.0f offset and the copy and keeps the
-// address in r0 for the copy; here it is folded into each store's offset.
+// 9 words off, all in the loop's set-up of Mtx_MultVec3f's arguments.
+
+// MM3D's Matrix_MultVec3f with the matrix first; the game has it at 0x22452C (FUN_0022452c).
+static inline void Mtx_MultVec3f(MtxF* mtx, Vec3f* src, Vec3f* dest) {
+    FUN_00224540(dest, mtx, src);
+}
+
 void EnBigokuta_PostLimbDraw(void* arg0, s32 limbIndex, MtxF* mtx, Actor* thisx) {
     EnBigokuta* self = (EnBigokuta*)thisx;
     s32 i;
@@ -605,16 +610,12 @@ void EnBigokuta_PostLimbDraw(void* arg0, s32 limbIndex, MtxF* mtx, Actor* thisx)
 
     if (bodyPartIndex != BODYPART_NONE) {
         if (bodyPartIndex < BIGOKUTA_BODYPART_6) {
-            self->bodyPartsPos[bodyPartIndex].x = mtx->mf[0][3] + mtx->mf[0][0] * 800.0f;
-            self->bodyPartsPos[bodyPartIndex].y = mtx->mf[1][3] + mtx->mf[1][0] * 800.0f;
-            self->bodyPartsPos[bodyPartIndex].z = mtx->mf[2][3] + mtx->mf[2][0] * 800.0f;
+            Mtx_MultVecX(mtx, 800.0f, &self->bodyPartsPos[bodyPartIndex]);
         } else if (bodyPartIndex < BIGOKUTA_BODYPART_8) {
-            CopyF32(&self->bodyPartsPos[bodyPartIndex].x, &mtx->mf[0][3]);
-            CopyF32(&self->bodyPartsPos[bodyPartIndex].y, &mtx->mf[1][3]);
-            CopyF32(&self->bodyPartsPos[bodyPartIndex].z, &mtx->mf[2][3]);
+            Matrix_MultZero(mtx, &self->bodyPartsPos[bodyPartIndex]);
         } else {
             for (i = 0; i < ARRAY_COUNT(D_80AC45D0); i++) {
-                FUN_00224540(&self->bodyPartsPos[bodyPartIndex + i], mtx, &D_80AC45D0[i]);
+                Mtx_MultVec3f(mtx, &D_80AC45D0[i], &self->bodyPartsPos[bodyPartIndex + i]);
             }
         }
     }

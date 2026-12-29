@@ -38,10 +38,8 @@ typedef struct EnFamos {
     /* 0x504 */ f32 baseHeight;
     /* 0x508 */ f32 aggroDistance;
     /* 0x50C */ Vec3f targetDest;
-    /* 0x518 */ char unk_518[0x10];
-    /* 0x528 */ u8 collider1AtFlags; // mm's collider1.base.atFlags
-    /* 0x529 */ char unk_529[0x57];
-    /* 0x580 */ u8 collider2AtFlags; // mm's collider2.base.atFlags
+    /* 0x518 */ ColliderCylinder collider1;
+    /* 0x570 */ ColliderCylinder collider2;
 } EnFamos;
 
 void FUN_0048ff38(EnFamos* self);                                          // 0x48FF38: mm's EnFamos_SetupAttackAim

@@ -892,7 +892,7 @@ static Vec3f sEffectsBodyPartOffsets[3] = {
 };
 
 #ifdef NON_MATCHING
-// 11 words off: the game sets up FUN_00224540's dest and mtx arguments before src, armcc src first (as EnJso).
+// 5 words off: the game sets up FUN_00224540's dest and mtx arguments before src, armcc src first (as EnJso).
 void EnOkuta_PostLimbDraw(void* arg0, s32 limbIndex, MtxF* mtx, Actor* thisx) {
     EnOkuta* self = (EnOkuta*)thisx;
     s32 bodyPartIndex = sLimbToBodyParts[limbIndex];
@@ -900,22 +900,16 @@ void EnOkuta_PostLimbDraw(void* arg0, s32 limbIndex, MtxF* mtx, Actor* thisx) {
 
     if (bodyPartIndex != BODYPART_NONE) {
         if (bodyPartIndex == EN_OKUTA_BODYPART_SNOUT) {
-            self->bodyPartsPos[bodyPartIndex].x = mtx->mf[0][3] + mtx->mf[0][0] * 1500.0f;
-            self->bodyPartsPos[bodyPartIndex].y = mtx->mf[1][3] + mtx->mf[1][0] * 1500.0f;
-            self->bodyPartsPos[bodyPartIndex].z = mtx->mf[2][3] + mtx->mf[2][0] * 1500.0f;
+            Mtx_MultVecX(mtx, 1500.0f, &self->bodyPartsPos[bodyPartIndex]);
         } else if (bodyPartIndex == EN_OKUTA_BODYPART_HEAD) {
-            self->bodyPartsPos[bodyPartIndex].x = mtx->mf[0][3] + mtx->mf[0][1] * 2800.0f;
-            self->bodyPartsPos[bodyPartIndex].y = mtx->mf[1][3] + mtx->mf[1][1] * 2800.0f;
-            self->bodyPartsPos[bodyPartIndex].z = mtx->mf[2][3] + mtx->mf[2][1] * 2800.0f;
+            Mtx_MultVecY(mtx, 2800.0f, &self->bodyPartsPos[bodyPartIndex]);
             bodyPartIndex++;
 
             for (i = 0; i < ARRAY_COUNT(sEffectsBodyPartOffsets); i++) {
                 FUN_00224540(&self->bodyPartsPos[bodyPartIndex + i], mtx, &sEffectsBodyPartOffsets[i]);
             }
         } else {
-            CopyF32(&self->bodyPartsPos[bodyPartIndex].x, &mtx->mf[0][3]);
-            CopyF32(&self->bodyPartsPos[bodyPartIndex].y, &mtx->mf[1][3]);
-            CopyF32(&self->bodyPartsPos[bodyPartIndex].z, &mtx->mf[2][3]);
+            Matrix_MultZero(mtx, &self->bodyPartsPos[bodyPartIndex]);
         }
     }
 }

@@ -180,6 +180,10 @@ static inline void func_8087C1C0(EnHorse* self) {
     }
 }
 
+static inline void EnHorse_RotateToPoint(EnHorse* self, PlayState* play, Vec3f* pos, s16 turnYaw) {
+    Horse_RotateToPoint(&self->actor, pos, turnYaw);
+}
+
 static inline void EnHorse_StartMountedIdleResetAnim(EnHorse* self) {
     SkelAnime_SetCurFrame(&self->skelAnime, 0.0f);
     self->curFrame = 0.0f;

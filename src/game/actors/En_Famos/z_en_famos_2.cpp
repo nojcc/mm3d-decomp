@@ -12,7 +12,7 @@ extern "C" {
 
 static void EnFamos_SetupAttack(EnFamos* self) {
     self->actor.world.rot.x = -0x4000;
-    self->collider1AtFlags |= AT_ON;
+    self->collider1.base.atFlags |= AT_ON;
     self->stateTimer = 6;
     self->actionFunc = EnFamos_Attack;
 }

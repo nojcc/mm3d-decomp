@@ -45,8 +45,7 @@ void func_809A2DB0(DoorSpiral* self, PlayState* play); // 0x2CE3D8
 void func_809A2FF8(DoorSpiral* self, PlayState* play); // 0x58C2FC
 void func_809A3098(DoorSpiral* self, PlayState* play); // 0x57D20C
 
-// The room test falls through into the body and branches to Actor_Kill at the end. The game branches over a
-// tail call to Actor_Kill. Reversing the comparison does not change that.
+// mm's, without its clear of unk14A.
 static inline void DoorSpiral_SetupAction(DoorSpiral* self, DoorSpiralActionFunc actionFunc) {
     self->actionFunc = actionFunc;
 }

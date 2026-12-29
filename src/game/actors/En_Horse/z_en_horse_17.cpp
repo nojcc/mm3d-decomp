@@ -7,10 +7,6 @@
 extern "C" {
 
 #ifdef NON_MATCHING
-static void EnHorse_RotateToPoint(EnHorse* self, PlayState* play, Vec3f* pos, s16 turnYaw) {
-    Horse_RotateToPoint(&self->actor, pos, turnYaw);
-}
-
 static void EnHorse_CsMoveToPoint_Inline(EnHorse* self, PlayState* play, CsCmdActorCue* cue) {
     Vec3f endPos;
 

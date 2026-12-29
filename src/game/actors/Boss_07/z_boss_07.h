@@ -48,12 +48,12 @@ typedef struct Boss07 {
     /* 0x02D4 */ f32 animEndFrame; // where FUN_00300dac ends the animation
     /* 0x02D8 */ char unk_02D8[0x3314];
     /* 0x35EC */ MajoraWhip rightWhip; // which is which is by mm's order
-    /* 0x3604 */ char unk_3604[0x5F4];
-    /* 0x3BF8 */ MajoraWhip leftWhip;
-    /* 0x3C10 */ char unk_3C10[0x1D0];
-    /* 0x3DE0 */ s16 unk_3DE0;
-    /* 0x3DE2 */ s16 unk_3DE2;
-    /* 0x3DE4 */ char unk_3DE4[0x1888];
+    /* 0x3604 */ char unk_3604[0x7DC];
+    /* 0x3DE0 */ s16 whipWrapStartIndex; // these two by their place: 0x18 before leftWhip, as in mm
+    /* 0x3DE2 */ s16 whipWrapEndOffset;
+    /* 0x3DE4 */ char unk_3DE4[0x14];
+    /* 0x3DF8 */ MajoraWhip leftWhip;
+    /* 0x3E10 */ char unk_3E10[0x185C];
     /* 0x566C */ Vec3f incarnationFeetPos[MAJORAS_INCARNATION_FOOT_MAX];
     /* 0x5684 */ char unk_5684[0x4440];
     /* 0x9AC4 */ u32 cutsceneTimer; // mm's: also counts animation loops

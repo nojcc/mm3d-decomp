@@ -29,6 +29,9 @@
  * (mm: sign * (...)); its EnSlime_SetupWaitForRevive (static: MM3D inlines it) passes MM3D's unk_2D4 to FUN_005dfd80
  * when it is set. EnSlime_WaitForRevive inlines EnSlime_SetupRevive and, when unk_2D4 is set, passes it to
  * FUN_005dfc9c. sColChkInfoInit is { 1, 22, 35, 60 }, placed after the bubble colours.
+ * EnSlime_SpawnIceBlock's color filter is 15 frames (mm's 10, 0x2FDD10), and a failed spawn stores the gravity before
+ * the attention flag (0x2FDDA0, 0x2FDDA4); EnSlime_SetupIceBlock is static (MM3D inlines it). wobbleRot is mm's
+ * iceBlockSnapPos too: the two share one Vec3f.
  * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6).
  */
 #include "game/actors/En_Slime/z_en_slime.h"
@@ -417,6 +420,36 @@ void EnSlime_WaitForRevive(EnSlime* self, PlayState* play) {
         EnSlime_SetupRevive(self);
     } else {
         self->timer--;
+    }
+}
+
+static void EnSlime_SetupIceBlock(EnSlime* self) {
+    self->actor.flags |= ACTOR_FLAG_UPDATE_CULLING_DISABLED;
+    self->actionFunc = EnSlime_IceBlock;
+}
+
+void EnSlime_SpawnIceBlock(EnSlime* self, PlayState* play) {
+    s32 stepCheck;
+
+    stepCheck = Math_StepToF(&self->actor.world.pos.x, self->wobbleRot.x, 10.0f);
+    stepCheck &= Math_StepToF(&self->actor.world.pos.z, self->wobbleRot.z, 10.0f);
+
+    self->actor.colorFilterTimer = 15;
+    if (stepCheck) {
+        self->actor.child =
+            Actor_SpawnAsChild(&play->actorCtx, &self->actor, play, ACTOR_OBJ_ICEBLOCK, self->actor.world.pos.x,
+                               self->actor.world.pos.y + 30.0f, self->actor.world.pos.z, 0, 0, 0, 0);
+        if (self->actor.child != NULL) {
+            self->actor.child->csId = self->actor.csId;
+            EnSlime_SetupIceBlock(self);
+        } else {
+            self->actor.colorFilterTimer = 0;
+            self->collider.base.acFlags |= AC_ON;
+            self->iceBlockTimer = ICE_BLOCK_UNUSED;
+            self->actor.gravity = -2.0f;
+            self->actor.flags |= ACTOR_FLAG_ATTENTION_ENABLED;
+            EnSlime_SetupIdle(self);
+        }
     }
 }
 }

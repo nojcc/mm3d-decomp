@@ -1893,12 +1893,14 @@ address,name,unit
 0024c920,FUN_0024c920,src/game/unsorted/shrink_spark
 0024cb28,func_808D1B44,src/game/actors/En_Floormas/z_en_floormas
 0024d0e8,func_80AE939C,src/game/actors/Obj_Bigicicle/z_obj_bigicicle
+0024d6bc,func_809989F4,src/game/actors/En_Gs/z_en_gs
 0024de40,EnBigokuta_SuckInPlayer,src/game/actors/En_Bigokuta/z_en_bigokuta
 0024e448,BossHakugin_Throw,src/game/actors/Boss_Hakugin/z_boss_hakugin
 0024e620,EnLookNuts_RunToPlayer,src/game/actors/En_Look_Nuts/z_en_look_nuts
 0024f134,func_808D0F80,src/game/actors/En_Floormas/z_en_floormas
 0024f5b8,FUN_0024f5b8,src/game/unsorted/timer_220_count_224_kill
 0024f5f0,EnWdhand_FailedToGrabPlayer,src/game/actors/En_Wdhand/z_en_wdhand_2
+0024f66c,EnFamos_DeathSlam,src/game/actors/En_Famos/z_en_famos
 002509c8,EnKnight_Dead,src/game/actors/En_Knight/z_en_knight_6
 00250a08,EnKame_BurstIntoFlames,src/game/actors/En_Kame/z_en_kame_3
 00250cec,EnPametfrog_SpawnFrog,src/game/actors/En_Pametfrog/z_en_pametfrog
@@ -2680,6 +2682,7 @@ address,name,unit
 002fd350,EnSnowman_SetupSubmerge,src/game/actors/En_Snowman/z_en_snowman
 002fdac8,FUN_002fdac8,src/game/unsorted/speed_then_55a12c
 002fdae4,func_80B9CE64,src/game/actors/Obj_Hunsui/z_obj_hunsui
+002fdcd0,EnSlime_SpawnIceBlock,src/game/actors/En_Slime/z_en_slime
 002fddf0,func_8089408C,src/game/actors/En_Tite/z_en_tite_4
 002fe044,FUN_002fe044,src/game/unsorted/animation_9_then_55b558
 002fe07c,EnKaizoku_Jump,src/game/actors/En_Kaizoku/z_en_kaizoku_12
@@ -3054,6 +3057,7 @@ address,name,unit
 003404d8,func_80C256AC,src/game/actors/Obj_Swprize/z_obj_swprize_2
 00340adc,BgKin2Fence_PlayOpenCutscene,src/game/actors/Bg_Kin2_Fence/z_bg_kin2_fence
 00340c0c,FUN_00340c0c,src/game/actors/Bg_Haka_Curtain/z_bg_haka_curtain_2
+00340c9c,BgKin2Picture_PlayCutscene,src/game/actors/Bg_Kin2_Picture/z_bg_kin2_picture
 00341628,ObjLightswitch_PlayCinema,src/game/actors/Obj_Lightswitch/z_obj_lightswitch
 003416a4,func_80C0ACE8,src/game/actors/Bg_Iknin_Susceil/z_bg_iknin_susceil_2
 00341bc0,func_80B819F0,src/game/actors/Bg_Ikana_Rotaryroom/z_bg_ikana_rotaryroom
@@ -3117,6 +3121,7 @@ address,name,unit
 0034f8cc,FUN_0034f8cc,src/game/unsorted/empty_and_const
 0034fc68,FUN_0034fc68,src/game/unsorted/make_model_and_animate
 0034fd44,FUN_0034fd44,src/game/unsorted/model_slot_frees
+0034fd50,func_800B2B44,src/game/z_effect_soft_sprite_old_init_5
 0034ff1c,EffectSsKFire_Spawn,src/game/z_effect_soft_sprite_old_init
 003500cc,FUN_003500cc,src/game/unsorted/empty_and_const
 003500d0,FUN_003500d0,src/game/unsorted/rupees_below_price
@@ -3792,6 +3797,7 @@ address,name,unit
 003e6a08,BgLadder_StartCutscene,src/game/actors/Bg_Ladder/z_bg_ladder
 003e6a68,func_809CEEAC,src/game/actors/Bg_Spdweb/z_bg_spdweb
 003e6adc,FUN_003e6adc,src/game/unsorted/cutscene_then_week_event
+003e6b38,ObjWturn_AwaitInversion,src/game/actors/Obj_Wturn/z_obj_wturn_4
 003e7b78,BgCtowerRot_SetupDoorClose,src/game/actors/Bg_Ctower_Rot/z_bg_ctower_rot_2
 003e7cbc,ObjBlockstop_TryPlayCutscene,src/game/actors/Obj_Blockstop/z_obj_blockstop
 003e7d20,func_80973DE0,src/game/actors/Obj_Roomtimer/z_obj_roomtimer_2
@@ -5930,6 +5936,7 @@ address,name,unit
 0057c440,FUN_0057c440,src/game/unsorted/offset_tails
 0057c4f8,EnSth_MoonLookingIdle,src/game/actors/En_Sth/z_en_sth_5
 0057cfc4,EnGe2_TurnToPlayerFast,src/game/actors/En_Ge2/z_en_ge2
+0057d20c,func_809A3098,src/game/actors/Door_Spiral/z_door_spiral
 0057d884,EnElforg_HiddenByCollider,src/game/actors/En_Elforg/z_en_elforg
 0057d91c,func_80A1F470,src/game/actors/Dm_Hina/z_dm_hina
 0057eb78,BgNumaHana_UnfoldInnerPetals,src/game/actors/Bg_Numa_Hana/z_bg_numa_hana_2

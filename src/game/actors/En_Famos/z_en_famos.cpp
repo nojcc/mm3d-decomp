@@ -1,9 +1,8 @@
 /* armcc 5.04 b82 matched TU. */
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0), commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69,
  * src/overlays/actors/ovl_En_Famos/z_en_famos.c. Function bodies unchanged but for `this`, which is `self` in C++ as in
- * zeldaret/oot3d. EnFamos_DeathSlam is NON_MATCHING: it inlines the death explosion setup (timer 25, mm's 17;
- * color filter 160 for 6 frames, mm's 255 for 4), and armcc saves this in r4 at entry where the game
- * keeps it in r0 until the color-filter call.
+ * zeldaret/oot3d. EnFamos_DeathSlam inlines EnFamos_SetupDeathExplosion (static): the timer is 25 (mm's 17,
+ * 0x24F6C8), also in DeathSlam's own test (0x24F678), and the color filter 160 for 6 frames (mm's 255 for 4, 0x24F6AC).
  * FUN_0055d4f8 (0x55D4F8), written from the game's code: turns to the yaw at unk_500, speeds up while not flipped and
  * calls FUN_0030b8ec once down at its base height. */
 #include "game/actors/En_Famos/z_en_famos.h"
@@ -22,25 +21,26 @@ void EnFamos_DeathFade(EnFamos* self, PlayState* play) {
     }
 }
 
-#ifdef NON_MATCHING
-// armcc copies this into r4 at entry. The game keeps it in r0 until Actor_SetColorFilter.
+static void EnFamos_SetupDeathExplosion(EnFamos* self) {
+    self->actor.world.rot.x = 0x4000;
+    Actor_SetColorFilter(&self->actor, COLORFILTER_COLORFLAG_RED, 160, COLORFILTER_BUFFLAG_OPA, 6);
+    self->stateTimer = 25;
+    Math_Vec3f_Copy(&self->targetDest, &self->actor.world.pos);
+    self->actor.flags |= ACTOR_FLAG_UPDATE_CULLING_DISABLED;
+    self->actionFunc = EnFamos_DeathExplosion;
+}
+
 void EnFamos_DeathSlam(EnFamos* self, PlayState* play) {
     if (self->stateTimer == 25) {
-        self->collider2AtFlags &= ~AT_ON;
+        self->collider2.base.atFlags &= ~AT_ON;
     }
 
     if (self->stateTimer == 0) {
-        self->actor.world.rot.x = 0x4000;
-        Actor_SetColorFilter(&self->actor, COLORFILTER_COLORFLAG_RED, 160, COLORFILTER_BUFFLAG_OPA, 6);
-        self->stateTimer = 25;
-        Math_Vec3f_Copy(&self->targetDest, &self->actor.world.pos);
-        self->actor.flags |= ACTOR_FLAG_UPDATE_CULLING_DISABLED;
-        self->actionFunc = EnFamos_DeathExplosion;
+        EnFamos_SetupDeathExplosion(self);
     } else {
         self->stateTimer--;
     }
 }
-#endif
 
 static void EnFamos_SetupAttackRebound(EnFamos* self) {
     self->actor.world.rot.x = 0x4000;
@@ -50,7 +50,7 @@ static void EnFamos_SetupAttackRebound(EnFamos* self) {
 
 void EnFamos_FinishAttack(EnFamos* self, PlayState* play) {
     if (self->stateTimer == 0) {
-        self->collider2AtFlags &= ~AT_ON;
+        self->collider2.base.atFlags &= ~AT_ON;
     }
 
     self->stateTimer--;

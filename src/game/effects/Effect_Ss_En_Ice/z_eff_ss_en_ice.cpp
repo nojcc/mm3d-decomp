@@ -11,11 +11,6 @@
 
 extern "C" {
 
-typedef enum EffectSsEnIceType {
-    /* 0 */ ENICE_TYPE_FLYING,
-    /* 1 */ ENICE_TYPE_NORMAL
-} EffectSsEnIceType;
-
 #define rLifespan regs[0]
 #define rYaw regs[1]
 #define rPitch regs[2]

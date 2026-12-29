@@ -253,6 +253,20 @@ static inline u32 F32_Bits(f32 v) {
     return *(u32*)&v;
 }
 
+// Where mm calls Matrix_MultVecX on the current matrix: (x, 0, 0) through a matrix of the caller's.
+static inline void Mtx_MultVecX(MtxF* mtx, f32 x, Vec3f* dest) {
+    dest->x = mtx->mf[0][3] + mtx->mf[0][0] * x;
+    dest->y = mtx->mf[1][3] + mtx->mf[1][0] * x;
+    dest->z = mtx->mf[2][3] + mtx->mf[2][0] * x;
+}
+
+// Where mm calls Matrix_MultVecY on the current matrix: (0, y, 0) through a matrix of the caller's.
+static inline void Mtx_MultVecY(MtxF* mtx, f32 y, Vec3f* dest) {
+    dest->x = mtx->mf[0][3] + mtx->mf[0][1] * y;
+    dest->y = mtx->mf[1][3] + mtx->mf[1][1] * y;
+    dest->z = mtx->mf[2][3] + mtx->mf[2][1] * y;
+}
+
 // Where mm calls Matrix_MultVecZ on the current matrix: (0, 0, z) through a matrix of the caller's.
 static inline void Mtx_MultVecZ(MtxF* mtx, f32 z, Vec3f* dest) {
     dest->x = mtx->mf[0][3] + mtx->mf[0][2] * z;
