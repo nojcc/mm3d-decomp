@@ -285,6 +285,23 @@ typedef struct Unk4DD538Entry {
     /* 0x0C */ char unk_0C[0x38];
 } Unk4DD538Entry; // size = 0x44
 
+// mm's EffFootmark; MM3D's matrix is an MtxF of 0x30 bytes, so the fields after it are 0x10 lower.
+typedef struct EffFootmark {
+    /* 0x00 */ MtxF mf;
+    /* 0x30 */ struct Actor* actor;
+    /* 0x34 */ Vec3f pos;
+    /* 0x40 */ u8 flags; // FOOTMARK_FLAG_*
+    /* 0x41 */ u8 id;
+    /* 0x42 */ u8 red;
+    /* 0x43 */ u8 blue;
+    /* 0x44 */ u8 green;
+    /* 0x46 */ u16 alpha;
+    /* 0x48 */ u16 alphaChange;
+    /* 0x4A */ u16 size;
+    /* 0x4C */ u16 fadeOutDelay;
+    /* 0x4E */ u16 age;
+} EffFootmark; // size = 0x50
+
 typedef struct PlayState {
     /* 0x0000 */ GameState state;
     /* 0x0094 */ char unk_0094[0x6C];
@@ -327,8 +344,11 @@ typedef struct PlayState {
     /* 0x2428 */ CutsceneContext csCtx;
     /* 0x269C */ char unk_269C[0x4];
     /* 0x26A0 */ SoundSource soundSources[SOUND_SOURCE_COUNT];
-    /* 0x27E0 */ char unk_27E0[0x140C];
-    /* 0x3BEC */ SaveWriter saveWriter; // a statue's save (docs/save.md)
+    /* 0x27E0 */ EffFootmark footprintInfo[64];          // mm's
+    /* 0x3BE0 */ struct UnkFootmarkModel* footmarkModel; // MM3D's: FUN_001fd604's drawer
+    /* 0x3BE4 */ class Unk79CEC0* footmarkList;          // MM3D's
+    /* 0x3BE8 */ struct Unk1F202C* footmarkSampler;      // MM3D's
+    /* 0x3BEC */ SaveWriter saveWriter;                  // a statue's save (docs/save.md)
     /* 0x3C00 */ char unk_3C00[0x10];
     /* 0x3C10 */ Unk198690 skyboxCtx; // mm's skyboxCtx: FUN_0014de64 (0x14DE64) loads rom:/kankyo/sky.gar.lzs into it
     /* 0x8020 */ MessageContext msgCtx;
@@ -431,10 +451,11 @@ typedef struct PlayState {
     /* 0xC330 */ s32 roomCtxStatus; // mm's roomCtx.status: 0 once a room change has finished
     /* 0xC334 */ char unk_C334[0xF0];
     /* 0xC424 */ TransitionActorList transitionActors;
-    /* 0xC42C */ char unk_C42C[0x10];
+    /* 0xC42C */ void (*playerInit)(struct Player* player, struct PlayState* play, void* skeleton); // mm's
+    /* 0xC430 */ char unk_C430[0xC];
     /* 0xC43C */ s32 (*grabPlayer)(struct PlayState* play, struct Player* player, s32 arg2); // MM3D's third argument
     /* 0xC440 */ s32 (*tryPlayerCsAction)(struct PlayState* play, struct Player* player, s32 csAction); // Player's
-    /* 0xC444 */ char unk_C444[0x4];
+    /* 0xC444 */ void (*func_18780)(struct Player* player, struct PlayState* play, f32 arg2); // MM3D's third argument
     /* 0xC448 */ s32 (*damagePlayer)(struct PlayState* play, s32 damage);
     /* 0xC44C */ char unk_C44C[0x10];
     /* 0xC45C */ void (*setPlayerTalkAnim)(struct PlayState* play, s32 anim, s32 mode); // anim: an index
@@ -501,7 +522,8 @@ typedef struct PlayState {
     /* 0xCCC8 */ char unk_CCC8[0x80];
     /* 0xCD48 */ f32 kafeiControlStickMagnitude; // where MM3D keeps EnTest3's file-level sKafeiControlStickMagnitude
     /* 0xCD4C */ s16 kafeiControlStickAngle;     // where MM3D keeps EnTest3's file-level sKafeiControlStickAngle
-    /* 0xCD4E */ char unk_CD4E[0x4];
+    /* 0xCD4E */ u8 kafeiExists;                 // where MM3D keeps EnTest3's file-level sExists
+    /* 0xCD4F */ char unk_CD4F[0x3];
     /* 0xCD52 */ s8 sakonHideoutPhase; // where MM3D keeps EnTest3's file-level sSakonHideoutPhase
     /* 0xCD53 */ char unk_CD53[0x3];
     /* 0xCD56 */ u8 D_8089F3E0; // where MM3D keeps EnViewer's file-level D_8089F3E0, how many viewers have spawned

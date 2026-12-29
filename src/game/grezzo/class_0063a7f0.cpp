@@ -5,9 +5,9 @@
 
 void Unk63A7F0::vfunc_00(s32 event) {
     if (event == 1) {
-        Unk63A9ECOwner* owner = this->owner;
-        void* anim = UiLayout_FindAnim(owner->layout, "close");
+        Unk10FE30* owner = this->owner;
+        void* anim = UiLayout_FindAnim(owner->message, "close");
 
-        UiAnimPlayer_Play(UiLayout_FindPlayer(owner->layout, D_0011DBEC), anim, 0, 0.0f);
+        UiAnimPlayer_Play(UiLayout_FindPlayer(owner->message, D_0011DBEC), anim, 0, 0.0f);
     }
 }

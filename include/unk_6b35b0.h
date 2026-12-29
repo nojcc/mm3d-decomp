@@ -61,12 +61,24 @@ struct LayoutDrawIterator {
 
 // What FUN_0011630c returns, as far as the C reads it.
 struct Unk11630C {
-    /* 0x000 */ char unk_000[0xC84];
+    /* 0x000 */ char unk_000[0x20];
+    /* 0x020 */ u32 unk_20; // the size of the block at +0x1C, which FUN_001099d8 copies
+    /* 0x024 */ char unk_024[0xC];
+    /* 0x030 */ void* unk_30;
+    /* 0x034 */ u32 unk_34; // the size of unk_30's block
+    /* 0x038 */ char unk_038[0xC4C];
     /* 0xC84 */ MtxF viewMtx;
 };
 
 extern "C" {
 Unk11630C* FUN_0011630c(void);
+u8* FUN_001099d8(Unk11630C* self, u8* dest);          // 0x1099D8: copies the block at +0x1C
+u8* FUN_001099ac(Unk11630C* self, u8* dest);          // 0x1099AC: copies the block at +0x30
+u32 FUN_00116ea8(struct Unk114280* self, void* data); // 0x116EA8
+void FUN_00107f08(struct Unk114280* self, void* data, u32 arg2, s32 arg3, void* buf); // 0x107F08
+u8* FUN_0010a244(struct Unk114280* self, u8* dest);                                   // 0x10A244
+u8* FUN_00109a40(u8* dest, s32 size);                                                 // 0x109A40
+void FUN_00114e44(Unk12308C* camera);                                                 // 0x114E44
 void FUN_0012639c(Unk11630C* self, s32 screen, bool arg2);
 void FUN_00126294(Unk11630C* self, void* layout);
 void FUN_001262e0(Unk11630C* self);

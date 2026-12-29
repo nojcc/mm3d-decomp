@@ -24,11 +24,14 @@ typedef void (*EnBbActionFunc)(struct EnBb*, PlayState*);
 #define BUBBLE_ANIM_FLYING ((struct AnimationHeader*)0) // mm's gBubbleFlyingAnim, an index
 #define BUBBLE_ANIM_DAMAGE ((struct AnimationHeader*)2) // an index
 
+#define EN_BB_ATTACK_RANGE(thisx) (((thisx)->params >> 8) & 0xFF)
+
 // MM3D's offsets.
 typedef struct EnBb {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x284 */ char unk_284[0x2D8];
+    /* 0x284 */ SkelJoint jointTable[7];
+    /* 0x3F0 */ SkelJoint morphTable[7];
     /* 0x55C */ EnBbActionFunc actionFunc;
     /* 0x560 */ s8 bodyPartDrawStatus;
     /* 0x561 */ char unk_561[0x3];
@@ -46,6 +49,8 @@ typedef struct EnBb {
     /* 0x58C */ Vec3f bodyPartsPos[5];
     /* 0x5C8 */ Vec3f bodyPartsVelocity[5];
     /* 0x604 */ ColliderSphere collider;
+    /* 0x66C */ struct ModelPair* pair; // MM3D's
+    /* 0x670 */ void* models[4];        // MM3D's
 } EnBb;
 
 void EnBb_SetupFlyIdle(EnBb* self);                   // 0x30349C

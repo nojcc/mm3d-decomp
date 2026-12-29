@@ -330,4 +330,11 @@ u16 Text_GetFaceReaction(struct PlayState* play, FaceReactionSet reactionSet); /
 }
 #endif
 
+#ifdef __cplusplus
+extern "C" {
+extern const char* D_006566F0[];                     // 0x006566F0: the languages' folder names
+const char* FUN_001464bc(struct MessageMgr* msgMgr); // 0x1464BC
+}
+#endif
+
 #endif

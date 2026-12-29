@@ -16,7 +16,8 @@ typedef void (*EnBbfallActionFunc)(struct EnBbfall*, PlayState*);
 typedef struct EnBbfall {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x284 */ char unk_284[0x2D8];
+    /* 0x284 */ SkelJoint jointTable[7];
+    /* 0x3F0 */ SkelJoint morphTable[7];
     /* 0x55C */ EnBbfallActionFunc actionFunc;
     /* 0x560 */ u8 flameOpacity;
     /* 0x561 */ u8 isBgCheckCollisionEnabled;
@@ -31,7 +32,7 @@ typedef struct EnBbfall {
     /* 0x600 */ Vec3f bodyPartsVelocity[5];
     /* 0x63C */ char unk_63C[0x68];
     /* 0x6A4 */ ColliderJntSph collider;
-    /* 0x6C4 */ char unk_6C4[0xF0];
+    /* 0x6C4 */ ColliderJntSphElement colliderElements[3];
     /* 0x7B4 */ struct ModelPair* pair; // MM3D's
     /* 0x7B8 */ void* unk_7B8;          // MM3D's: a model of FUN_001f1398's manager
     /* 0x7BC */ void* models[4];        // MM3D's

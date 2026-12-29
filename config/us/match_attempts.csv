@@ -15209,3 +15209,34 @@ run,address,name,outcome,words_off,reason
 76,001ca7bc,ScheduleData_StepDone,near_miss,156,"marks a step of the notebook's schedule done, with its events and people; the game does not unroll the loop over the events, and the compiler does here"
 76,00346a78,SaveFile_Load,near_miss,170,"mm's Sram_OpenSave from MM3D's file request; the game indexes the scene flags and the timers, and the compiler walks pointers here; 2 distinct forms"
 76,003f628c,FUN_003f628c,match,0,"reads as mm's EnBal_SetupTalk; it was in EnBal_ThankYou's table row, which ended 32 bytes too late"
+77,0010fe30,FUN_0010fe30,match,0,"sets up the hint movie screen: its main and destroy, its layouts, the text and the movie player, from the game's code"
+77,001078ac,FUN_001078ac,match,0,"sets up the display boards: their draw lists, drawers and textures for each board (DisplayBoardManager.cpp(165) to (192)), from the game's code"
+77,005c3840,FUN_005c3840,match,0,slot 1 of the class at vtable 0x63A9F4 (header at 0x63A9EC); the class and its slots are renamed from the address the constructor stores
+77,005c379c,FUN_005c379c,near_miss,10,"slot 0 of the class at vtable 0x63A9F4 (header at 0x63A9EC), renamed from the address the constructor stores; registers: the game keeps the message table in r6 and the first value in r8, the same difference as before the rename; no new distinct form"
+77,0015d6e4,FUN_0015d6e4,near_miss,16,"the Dawn of the day screen's setup, as mm's DayTelop_Init; registers, and the main function's address is loaded into r2 before self + 0x300 is computed (0x15D718); 2 distinct forms"
+77,00106128,FUN_00106128,near_miss,44,"makes the layouts' six draw lists and two command lists; registers, and the game keeps the zero in one register for all the clears"
+77,00144454,FUN_00144454,near_miss,91,"sets up the movie player: textures, samplers, heap, locks and thread; registers and the size of the stack frame"
+77,001bd918,FUN_001bd918,near_miss,61,"whether a hint's condition holds; registers, and the bottle loop: the game counts from 0 and adds 0x30 (0x1BD9B4), and the compiler counts from 0x30 here"
+77,0012a1e0,FUN_0012a1e0,near_miss,5,shows a message on the hint movie screen's window; the game loads the message's three stack arguments' values before the text widget; 1 distinct form
+77,001438f0,FUN_001438f0,near_miss,37,"loads a hint's slides, at once or by a request; the game keeps the path's address in r6 (0x14396C), and the compiler takes it from sp each time here"
+77,001983f8,FUN_001983f8,near_miss,36,makes up to three glow models with three draw lists each; registers and the size of the stack frame
+77,001d7194,FUN_001d7194,near_miss,57,the constructor of the 0x59C-byte model; the game uses fewer float registers for the constants; 2 distinct forms
+77,0022ed3c,FUN_0022ed3c,near_miss,1,mm's Player_Action_45; one branch goes to a second copy of the function's end (0x22EF2C to 0x22EF64)
+77,001ff064,FUN_001ff064,near_miss,16,"changes a model's constant colour by a mode; registers, and the last update of the flags is addressed another way"
+77,001dbf14,FUN_001dbf14,near_miss,34,"lowers the volumes of the sequence players; the register of the zero, one load through a core register and the order of the blocks"
+77,00239034,FUN_00239034,near_miss,35,starts a fanfare and mutes the players' channels; registers and the shape of the bit count
+77,002db3a0,EnBb_Init,near_miss,33,mm's EnBb_Init with MM3D's models; how the actor's params are cut and the order of FUN_004e7848's arguments
+77,003cb5a4,EnBbfall_Init,near_miss,59,"mm's EnBbfall_Init with MM3D's models; registers. The three radii are copied in mm's loop; written out one after another they came to 44, but nothing shows the game wrote them so"
+77,0034ce04,Boss06_Init,near_miss,66,mm's Boss06_Init with MM3D's models; the game stores the action function in each branch (0x34CE50) and keeps one register fewer
+77,003a8a3c,EnTest3_Init,near_miss,114,"mm's EnTest3_Init with MM3D's fields; r4 and r5 are swapped, which moves most words"
+77,00208e94,EffFootmark_Add,near_miss,52,"mm's EffFootmark_Add with MM3D's model made at its first use; registers, the order of the stack arguments and how the four corners are computed"
+77,0043f288,FUN_0043f288,near_miss,63,"mm's Actor_DrawDamageEffects with MM3D's effect manager; registers, and the game picks the matrix's address before the copy with a conditional add (0x43F2E0)"
+77,004f8e8c,FUN_004f8e8c,near_miss,71,"makes the weather particles' draw lists; registers, the float constants' order and the choice of the second set's description (0x4F8F90)"
+77,004f9120,FUN_004f9120,near_miss,33,"makes a trail's draw list; the game loads a new 0 for the last store (0x4F927C), and the compiler keeps it in a register here"
+77,0058f5f0,FUN_0058f5f0,near_miss,13,"mm's func_80A1EB54 with its helpers inlined; three registers hold other constants (0x58F6BC)"
+77,005960ac,FUN_005960ac,near_miss,63,"makes a textured quad; the game keeps the parameters in registers; a form with the texture's header read as an array came to about 57, but the game passes a 0 there (0x596114), which only a call leaves"
+77,005a0364,FUN_005a0364,near_miss,99,mm's AudioOcarina_TerminaWallGenerateNotes with its two helpers inlined; registers and the order of the notes' stores in the unrolled loop; 2 distinct forms
+77,005b8814,FUN_005b8814,near_miss,2,the steps of erasing a file; the destructor's address goes through r2 in the game and r1 here (0x5B8A0C); 1 distinct form
+77,005b9014,FUN_005b9014,near_miss,2,the entry of a new file's name; two instructions are in the other order (0x5B9098)
+77,005ee0cc,Unk63C018_Ctor,near_miss,73,"the skeleton's constructor; registers and the stack frame, 0x50 bytes in the game. With the joint reference returned by a helper it came to 62, but nothing shows the game has that helper"
+77,0061bb88,FUN_0061bb88,near_miss,47,"deletes framebuffers by name, on RVCT 4.1; registers and the layout of the sorted insert (0x61BC84)"

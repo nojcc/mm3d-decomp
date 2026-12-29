@@ -444,6 +444,7 @@ typedef struct AnimationSpeedInfo {
 #define ACTOR_DRAW_DMGEFF_FROZEN_SFX 11
 #define ACTOR_DRAW_DMGEFF_LIGHT_ORBS 20
 #define ACTOR_DRAW_DMGEFF_BLUE_LIGHT_ORBS 21
+#define ACTOR_DRAW_DMGEFF_ELECTRIC_SPARKS_SMALL 30
 #define ACTOR_DRAW_DMGEFF_ELECTRIC_SPARKS_MEDIUM 31
 #define ACTOR_DRAW_DMGEFF_ELECTRIC_SPARKS_LARGE 32
 
@@ -817,7 +818,7 @@ typedef struct ModelMaterial {
     /* 0x4FC */ u32 unk_4FC; // FUN_005e7d24 sets it, and unk_540
     /* 0x500 */ char unk_500[0x40];
     /* 0x540 */ MtxF unk_540;
-} ModelMaterial;
+} ModelMaterial; // the start of the 0x59C-byte object Unk1D7194 (include/unk_17f1f4.h)
 
 // Keeps unk_4F2 in unk_4F3 and sets it.
 static inline void ModelMaterial_SetUnk4F2(ModelMaterial* material, bool value) {

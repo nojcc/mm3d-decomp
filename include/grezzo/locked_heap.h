@@ -28,7 +28,8 @@ struct LockedHeap : Unk63AF88 {
 extern "C" {
 extern LockedHeap* D_006A3F20;
 
-void* FUN_002ff594(u32 size); // 0x2FF594: allocates a block aligned to 4
+void FUN_0013cb38(struct Unk63AF88* heap, void* start, u32 size, u32 arg3); // 0x13CB38: makes the heap
+void* FUN_002ff594(u32 size);                                               // 0x2FF594: allocates a block aligned to 4
 void FUN_00300238(void* ptr); // 0x300238: frees a block, or nothing for NULL
 }
 

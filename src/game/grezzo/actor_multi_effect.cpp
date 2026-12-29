@@ -15,7 +15,7 @@ extern "C" {
 #ifdef NON_MATCHING
 // About 47 words off: the game keeps the constructor's 0 and 1 in other registers.
 Unk21ACB4* FUN_005efd54(Unk5EFD54* self, PlayState* play, s32 arg2, s32 objectId, s32 textureIndex,
-                        const Unk79CEC0Desc* desc, Unk1F1EBCDesc* samplerDesc, s32 arg7) {
+                        const Unk79CEC0Desc* desc, Unk1F1EBCDesc* samplerDesc, void* arg7) {
     Unk5EFD54Node* node = self->PopFree();
 
     if (node == NULL) {
@@ -34,7 +34,7 @@ Unk21ACB4* FUN_005efd54(Unk5EFD54* self, PlayState* play, s32 arg2, s32 objectId
 #ifdef NON_MATCHING
 // About 47 words off: as FUN_005efd54.
 Unk21ACB4* FUN_005efe88(Unk5EFD54* self, PlayState* play, s32 arg2, s32 objectId, s32 textureIndex,
-                        const Unk79CEC0Desc* desc, Unk1F1EBCDesc* samplerDesc, s32 arg7) {
+                        const Unk79CEC0Desc* desc, Unk1F1EBCDesc* samplerDesc, void* arg7) {
     Unk5EFD54Node* node = self->PopFree();
 
     if (node == NULL) {
@@ -53,7 +53,7 @@ Unk21ACB4* FUN_005efe88(Unk5EFD54* self, PlayState* play, s32 arg2, s32 objectId
 #ifdef NON_MATCHING
 // 14 words off: registers.
 bool FUN_0021acb4(Unk21ACB4* self, PlayState* play, s32 arg2, s16 objectId, s32 textureIndex, const Unk79CEC0Desc* desc,
-                  Unk1F1EBCDesc* samplerDesc, s32 arg7) {
+                  Unk1F1EBCDesc* samplerDesc, void* arg7) {
     if (self->unk_27) {
         return false;
     }

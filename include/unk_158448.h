@@ -44,6 +44,7 @@ void FUN_00158448(Unk158448* self); // 0x158448: shows the arrows for the pages 
 void FUN_0015839c(Unk158448* self); // 0x15839C: gives the three views their pages' textures
 void FUN_001584f8(Unk158448* self); // 0x1584F8: starts to close
 void FUN_00133c68(Unk158448* self); // 0x133C68: draws it
+void FUN_00125db4(Unk158448* self); // 0x125DB4: FUN_0010fe30 calls it on a new one
 
 // FUN_00169074's object, by book.
 bool FUN_0014649c(void* books, s32 id); // 0x14649C: whether a book's halfword at +0x32 is 1 or 2

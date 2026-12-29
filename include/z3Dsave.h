@@ -256,7 +256,12 @@ typedef struct CommonData {
     /* 0x03522 */ uint8_t unk_03522;         // FUN_001b2a54 sets it with unk_03523 unless the value is 3
     /* 0x03523 */ uint8_t unk_03523;         // an option byte: FUN_001b2558 tests it for 3
     /* 0x03524 */ uint8_t firstPersonInvert; // the First-Person Camera option: CAMERA_INVERT_*
-    /* 0x03525 */ char unk_03525[0x7];
+    /* 0x03525 */ char unk_03525[0x1];
+    /* 0x03526 */ uint16_t unk_03526; // FUN_005b9014 fills these five from the time it is (0x5B92CC to 0x5B9350)
+    /* 0x03528 */ uint8_t unk_03528;
+    /* 0x03529 */ uint8_t unk_03529;
+    /* 0x0352A */ uint8_t unk_0352A;
+    /* 0x0352B */ uint8_t unk_0352B;
     /* 0x0352C */ uint8_t swimInvert;       // the Swimming Controls option: 1 inverts up and down
     /* 0x0352D */ uint8_t freeCameraInvert; // the Free Camera option: CAMERA_INVERT_*
     /* 0x0352E */ uint8_t volume;           // the Adjust Volume option: VOLUME_*, applied by Audio_SetVolumeSetting

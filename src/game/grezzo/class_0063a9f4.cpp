@@ -1,13 +1,13 @@
 /* armcc 5.04 b82 matched TU. */
-/* The class at vtable 0x63A9EC (include/grezzo/class_0063a9ec.h). No assert string names the file, so the name is a
+/* The class at vtable 0x63A9F4 (include/grezzo/class_0063a9f4.h). No assert string names the file, so the name is a
  * placeholder (docs/grezzo_classes.md). No zeldaret counterpart. */
-#include "grezzo/class_0063a9ec.h"
+#include "grezzo/class_0063a9f4.h"
 
 #ifdef NON_MATCHING
 // Registers only: the game keeps the table in r6 for the first two calls and the first value in r8; armcc moves the
 // table to r8 and keeps the first value in r6.
-void Unk63A9EC::vfunc_04(s32 index, s32 show) {
-    Unk63A9ECOwner* owner = this->owner;
+void Unk63A9F4::vfunc_00(s32 index, s32 show) {
+    Unk10FE30* owner = this->owner;
     MessageMgr* msgMgr = MessageMgr_Get();
     void* table = FUN_00169074();
 
@@ -26,11 +26,11 @@ void Unk63A9EC::vfunc_04(s32 index, s32 show) {
 }
 #endif
 
-void Unk63A9EC::vfunc_08(s32 event) {
+void Unk63A9F4::vfunc_04(s32 event) {
     if (event == 13) {
-        Unk63A9ECOwner* owner = this->owner;
-        void* anim = UiLayout_FindAnim(owner->layout, "close");
+        Unk10FE30* owner = this->owner;
+        void* anim = UiLayout_FindAnim(owner->message, "close");
 
-        UiAnimPlayer_Play(UiLayout_FindPlayer(owner->layout, D_0011DBEC), anim, 0, 0.0f);
+        UiAnimPlayer_Play(UiLayout_FindPlayer(owner->message, D_0011DBEC), anim, 0, 0.0f);
     }
 }

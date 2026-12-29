@@ -37,7 +37,15 @@ typedef struct Boss06 {
     /* 0x29C */ f32 lightOrbScale;
     /* 0x2A0 */ f32 lightOrbAlphaFactor;
     /* 0x2A4 */ f32 lensFlareScale;
-    /* 0x2A8 */ char unk_2A8[0x114];
+    /* 0x2A8 */ char unk_2A8[0xC];
+    /* 0x2B4 */ Model* models[16];              // MM3D's
+    /* 0x2F4 */ void* unk_2F4;                  // MM3D's: a model of FUN_001f1398's manager
+    /* 0x2F8 */ Model* unk_2F8;                 // MM3D's
+    /* 0x2FC */ Model* unk_2FC;                 // MM3D's
+    /* 0x300 */ Model* unk_300;                 // MM3D's
+    /* 0x304 */ struct Unk63A554* limbCallback; // MM3D's
+    /* 0x308 */ Vec3f unk_308;                  // MM3D's
+    /* 0x314 */ char unk_314[0xA8];
     /* 0x3BC */ f32 maxStepScale;
 } Boss06;
 
@@ -46,7 +54,15 @@ typedef struct Boss06 {
 #define BOSS06_CS_STATE_BEGIN 0
 #define BOSS06_DMGEFF_FIRE_ARROW 2
 
+extern DamageTable D_0065FFF4;          // mm's sDamageTable
+extern ColliderCylinderInit D_00660014; // mm's sCylinderInit
+extern Vec3f D_0066004C[];              // mm's sCurtainLocations
+extern Vec3f D_00660064[];
+extern f32 D_006886B8;
+extern f32 D_006886BC;
+
 void Boss06_CloseCurtain(Boss06* self, PlayState* play);           // 0x562CDC
+void FUN_0030499c(Boss06* self, PlayState* play);                  // 0x30499C
 void FUN_0037b01c(Boss06* self, PlayState* play);                  // 0x37B01C
 void Boss06_CurtainClosed(Boss06* self, PlayState* play);          // 0x2768F0
 void Boss06_CurtainBurningCutscene(Boss06* self, PlayState* play); // 0x37A920

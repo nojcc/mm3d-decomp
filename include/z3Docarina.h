@@ -174,8 +174,20 @@ typedef enum OcarinaRecordingState {
 
 #ifdef __cplusplus
 extern "C" OcarinaNote D_006A1886[OCARINA_SONG_MAX][20]; // mm's sOcarinaSongNotes
-extern "C" OcarinaNote D_006A2786[];                     // mm's sScarecrowsLongSongNotes
-extern "C" void FUN_0011fe20(void* self, s32 arg);       // 0x11FE20
+// mm's OcarinaSongButtons.
+typedef struct OcarinaSongButtons {
+    /* 0x0 */ u8 numButtons;
+    /* 0x1 */ u8 buttonIndex[8];
+} OcarinaSongButtons; // size = 0x9
+
+extern "C" u8 D_006A1880[5];                       // mm's sButtonToPitchMap
+extern "C" u8 D_006A2AE6[];                        // mm's sPitchToButtonMap
+extern "C" OcarinaSongButtons D_006A2AF6[];        // mm's gOcarinaSongButtons
+extern "C" OcarinaNote D_006A2BCE[9][20];          // mm's sOoTOcarinaSongNotes
+extern "C" u8 D_006A3570[];                        // mm's sOoTOcarinaSongsNumNotes
+extern "C" const u8 D_0062791C[];                  // mm's sIsOcarinaSongReserved
+extern "C" OcarinaNote D_006A2786[];               // mm's sScarecrowsLongSongNotes
+extern "C" void FUN_0011fe20(void* self, s32 arg); // 0x11FE20
 #endif
 
 #ifdef __cplusplus
@@ -278,6 +290,8 @@ class OcarinaMgr {
     /* 0x1B0 */ char unk_1B0[0xC];
     /* 0x1BC */ f32 unk_1BC; // mm's sOcarinaUpdateTaskStart
     /* 0x1C0 */ u8 unk_1C0;
+    /* 0x1C1 */ char unk_1C1[0x3];
+    /* 0x1C4 */ u32 unk_1C4; // mm's sOcarinaWallCounter
 };
 #endif
 

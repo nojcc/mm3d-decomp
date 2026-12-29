@@ -4,7 +4,7 @@
  * does not emit the vtable. No assert string names the file, so the name is a placeholder (docs/grezzo_classes.md). No
  * zeldaret counterpart. */
 #include "grezzo/class_0063c420.h"
-#include "grezzo/class_0063a9ec.h"
+#include "grezzo/class_0063a9f4.h"
 
 void Unk63C420::vfunc_20() {
     s32 i;

@@ -66,6 +66,8 @@ extern "C" {
 Unk79CEC0* FUN_001f1a30(Unk79CEC0* self, const Unk1F1A30Desc* desc); // 0x1F1A30
 extern const Unk1F1A30Desc D_00627480;
 extern const Unk1F1A30Desc D_00627598;
+extern const f32 D_006282A8[];
+extern const u16 D_00627CA8[];
 }
 
 #endif

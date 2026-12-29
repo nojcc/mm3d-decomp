@@ -1,15 +1,11 @@
 /* armcc 5.04 b82 matched TU. */
-/* FUN_00136274 (0x136274): whether the byte at +0xC is nonzero. Written from the game's code. */
-#include "global.h"
-
-typedef struct Unk136274 {
-    /* 0x0 */ char unk_0[0xC];
-    /* 0xC */ u8 unk_C;
-} Unk136274;
+/* FUN_00136274 (0x136274): whether the hint movie has a state, the byte at +0xC of FUN_00169074's object. Written from
+ * the game's code. */
+#include "grezzo/class_0063c7e4.h"
 
 extern "C" {
 
-bool FUN_00136274(Unk136274* self) {
-    return self->unk_C != 0;
+bool FUN_00136274(Unk63C7E4* self) {
+    return self->movie.state != 0;
 }
 }

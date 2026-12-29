@@ -268,7 +268,9 @@ typedef struct PlayerAgeProperties {
     /* 0x0C */ f32 unk_0C; // mm's name
     /* 0x10 */ char unk_10[0x1C];
     /* 0x2C */ f32 unk_2C; // mm's name: the depth FUN_002d4d3c still allows first person in
-    /* 0x30 */ char unk_30[0xC8];
+    /* 0x30 */ char unk_30[0x8];
+    /* 0x38 */ f32 wallCheckRadius; // mm's
+    /* 0x3C */ char unk_3C[0xBC];
     /* 0xF8 */ s32 voiceSfxIdOffset;
     /* 0xFC */ s32 surfaceSfxIdOffset; // mm's name
 } PlayerAgeProperties;
@@ -363,7 +365,9 @@ typedef struct Player {
     /* 0x3D4 */ SkelAnime skelAnimeUpper; // mm's
     /* 0x460 */ char unk_460[0x484];
     /* 0x8E4 */ Actor* heldActor;
-    /* 0x8E8 */ char unk_8E8[0x2C];
+    /* 0x8E8 */ char unk_8E8[0x14];
+    /* 0x8FC */ Actor* rightHandActor; // mm's
+    /* 0x900 */ char unk_900[0x14];
     /* 0x914 */ s8 doorType; // PLAYER_DOORTYPE_*
     /* 0x915 */ s8 doorDirection;
     /* 0x916 */ char unk_916[0x1];
@@ -493,12 +497,23 @@ typedef struct Player {
     /* 0x12058 */ AfterPutAwayFunc afterPutAwayFunc; // mm's
     /* 0x1205C */ s8 invincibilityTimer;
     /* 0x1205D */ char unk_1205D[0x3];
-    /* 0x12060 */ char unk_12060[0x95C];
+    /* 0x12060 */ char unk_12060[0x4C];
+    /* 0x120AC */ void* unk_120AC;           // MM3D's: the skeleton playerInit is given
+    /* 0x120B0 */ struct ZARInfo* unk_120B0; // MM3D's: the object's archive
+    /* 0x120B4 */ struct ZARInfo* unk_120B4; // MM3D's: the archive of object 0x285
+    /* 0x120B8 */ char unk_120B8[0x4];
+    /* 0x120BC */ Vec3f unk_120BC;
+    /* 0x120C8 */ char unk_120C8[0x20]; // MM3D's: a Unk63A7B8
+    /* 0x120E8 */ char unk_120E8[0x46C];
+    /* 0x12554 */ void* unk_12554; // MM3D's: a model of FUN_00203a30
+    /* 0x12558 */ char unk_12558[0x464];
     /* 0x129BC */ u32 lookFlags; // PLAYER_LOOK_* (PLAYER_LOOK_FLAGS)
     /* 0x129C0 */ char unk_129C0[0xC];
     /* 0x129CC */ struct Input* pad; // the pad state the player reads
     /* 0x129D0 */ u8* unk_129D0;     // FUN_001e0eb0 tests its first byte's bit 3
-    /* 0x129D4 */ char unk_129D4[0x68];
+    /* 0x129D4 */ char unk_129D4[0x8];
+    /* 0x129DC */ struct Unk1D7194* unk_129DC; // MM3D's
+    /* 0x129E0 */ char unk_129E0[0x5C];
     /* 0x12A3C */ MtxF* unk_12A3C; // FUN_0059c1e0 lights materials through it
     /* 0x12A40 */ char unk_12A40[0x54];
     /* 0x12A94 */ f32 unk_12A94; // how far that reaches

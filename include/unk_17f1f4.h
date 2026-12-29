@@ -3,12 +3,81 @@
 #define MM3D_UNK_17F1F4_H
 
 #include "global.h"
+#include "z3Dmath.h"
 
+// The four elements of a model: constructor 0x1330E4.
+struct Unk1330E4 {
+    Unk1330E4();
+    ~Unk1330E4();
+
+    /* 0x000 */ char unk_000[0x118];
+}; // size = 0x118
+
+// Constructor 0x132A2C (vtable 0x63BE78).
+struct Unk132A2C {
+    Unk132A2C();
+
+    /* 0x0 */ void* vtable;
+    /* 0x4 */ u8 unk_4[0x8];
+}; // size = 0xC
+
+// Constructor 0x125C30.
+struct Unk125C30 {
+    Unk125C30();
+
+    /* 0x00 */ char unk_00[0x1C];
+}; // size = 0x1C
+
+// A colour of four bytes that starts clear.
+struct Unk1D7194Color {
+    Unk1D7194Color() {
+        r = g = b = a = 0;
+    }
+
+    u8 r, g, b, a;
+};
+
+extern "C" const Color_RGBAf D_00627A2C;
+
+// The object ModelMaterial (include/z3Dactor.h) shows the first 0x570 bytes of.
 struct Unk1D7194 {
     Unk1D7194();  // 0x1D7194
     ~Unk1D7194(); // 0x1D7400
 
-    /* 0x000 */ char unk_000[0x59C];
+    /* 0x000 */ void* unk_000;
+    /* 0x004 */ u8 unk_004;
+    /* 0x005 */ u8 unk_005;
+    /* 0x006 */ u8 unk_006;
+    /* 0x007 */ u8 unk_007;
+    /* 0x008 */ Color_RGBAf unk_008[6];
+    /* 0x068 */ u32 unk_068;
+    /* 0x06C */ u8 unk_06C;
+    /* 0x06D */ u8 unk_06D;
+    /* 0x06E */ u8 unk_06E;
+    /* 0x06F */ u8 unk_06F;
+    /* 0x070 */ Unk1330E4 unk_070[4];
+    /* 0x4D0 */ Color_RGBAf unk_4D0;
+    /* 0x4E0 */ Unk1D7194Color unk_4E0;
+    /* 0x4E4 */ u32 unk_4E4;
+    /* 0x4E8 */ f32 unk_4E8;
+    /* 0x4EC */ f32 unk_4EC;
+    /* 0x4F0 */ u8 unk_4F0;
+    /* 0x4F1 */ u8 unk_4F1;
+    /* 0x4F2 */ u8 unk_4F2;
+    /* 0x4F3 */ u8 unk_4F3;
+    /* 0x4F4 */ u8 unk_4F4;
+    /* 0x4F5 */ u8 unk_4F5;
+    /* 0x4F6 */ u8 unk_4F6;
+    /* 0x4F7 */ u8 unk_4F7;
+    /* 0x4F8 */ u8 unk_4F8;
+    /* 0x4F9 */ u8 unk_4F9;
+    /* 0x4FA */ u8 unk_4FA;
+    /* 0x4FC */ u32 unk_4FC;
+    /* 0x500 */ Mtx44 unk_500;
+    /* 0x540 */ MtxF unk_540;
+    /* 0x570 */ u16 unk_570;
+    /* 0x574 */ Unk132A2C unk_574;
+    /* 0x580 */ Unk125C30 unk_580;
 }; // size = 0x59C
 
 struct Unk196C44 {

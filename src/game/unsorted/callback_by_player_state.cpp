@@ -5,7 +5,7 @@
 
 extern "C" {
 
-void FUN_0023d728(Player* player, void* arg1) {
+void FUN_0023d728(Player* player, PlayState* play) {
     void* func;
 
     if (FUN_0022af58(player) != 0) {
@@ -15,6 +15,6 @@ void FUN_0023d728(Player* player, void* arg1) {
     } else {
         func = (void*)FUN_001fc924;
     }
-    FUN_001d2ec8(arg1, player, func, 1);
+    FUN_001d2ec8(play, player, func, 1);
 }
 }

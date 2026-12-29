@@ -24,7 +24,7 @@ typedef struct {
 // A framebuffer object, as far as this function reads it.
 typedef struct Unk61BD64Framebuffer {
     /* 0x00 */ Unk61BD64Attachment attachments[2];
-    /* 0x20 */ u32 unk_20;
+    /* 0x20 */ u32 name; // the list is sorted by it (0x1286F0)
     /* 0x24 */ struct Unk61BD64Framebuffer* next;
 } Unk61BD64Framebuffer;
 
@@ -36,7 +36,8 @@ typedef struct {
 } Unk6A3A94;
 
 extern "C" {
-extern Unk6A3A94* D_006A3A94; // 0x006A3A94
+extern Unk6A3A94* D_006A3A94;             // 0x006A3A94
+Unk61BD64Framebuffer* FUN_0013664c(void); // 0x13664C: makes one
 }
 
 #endif

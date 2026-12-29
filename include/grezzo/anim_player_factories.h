@@ -6,6 +6,7 @@
 #define MM3D_ANIM_PLAYER_FACTORIES_H
 
 #include "global.h"
+#include "grezzo/class_0063a7d4.h"
 
 struct Unk63BDE4; // a limb callback object, include/grezzo/class_0063a7d4.h
 
@@ -17,12 +18,57 @@ struct Unk63C018Header {
 
 struct Unk63C018File {
     /* 0x0 */ Unk63C018Header* header;
+    /* 0x4 */ struct Unk63C018Joint* joints;
+    /* 0x8 */ void* unk_8;
+};
+
+// One joint of the file.
+struct Unk63C018Joint {
+    /* 0x00 */ char unk_00[0x2C];
+}; // size = 0x2C
+
+// What FUN_00610174 and FUN_00229fdc read a joint through.
+struct Unk63C018JointRef {
+    Unk63C018JointRef() {
+    }
+    Unk63C018JointRef(Unk63C018File* file, s32 i) : joint(&file->joints[i]), unk_4(file->unk_8) {
+    }
+
+    /* 0x0 */ Unk63C018Joint* joint;
+    /* 0x4 */ void* unk_4;
 };
 
 // One joint's pose.
 struct Unk63C018Pose {
-    /* 0x00 */ char unk_00[0x24];
+    /* 0x00 */ Vec3f unk_00;
+    /* 0x0C */ Vec3f unk_0C;
+    /* 0x18 */ Vec3f unk_18;
 }; // size = 0x24
+
+// The one block the skeleton's tables are cut from, front to back.
+struct Unk63C018Arena {
+    Unk63C018Arena() : size(0), start(NULL), cursor(NULL) {
+    }
+
+    void Init(void* mem, s32 memSize) {
+        block = mem;
+        size = memSize;
+        start = (u8*)mem;
+        cursor = (u8*)mem;
+    }
+
+    template <typename T> T* Alloc(s32 count) {
+        T* result = (T*)cursor;
+
+        cursor += count * sizeof(T);
+        return result;
+    }
+
+    /* 0x0 */ void* block;
+    /* 0x4 */ s32 size;
+    /* 0x8 */ u8* start;
+    /* 0xC */ u8* cursor;
+}; // size = 0x10
 
 // The class whose vtable address point is 0x63C018: a model's skeleton (Model's +0x90). Its constructor takes the
 // joints from arg's +0x24 and makes the tables below, 0xF0 bytes a joint, in one block from the allocator.
@@ -34,19 +80,16 @@ struct Unk63C018 {
     /* 0x04 */ s32 unk_04; // the constructor sets 1
     /* 0x08 */ void* unk_08;
     /* 0x0C */ Unk63C018File* file;  // arg's +0x24
-    /* 0x10 */ void* unk_10;         // 0x30 bytes a joint
+    /* 0x10 */ MtxF* unk_10;         // one per joint
     /* 0x14 */ Unk63C018Pose* poses; // one per joint
     /* 0x18 */ MtxF* unk_18;         // one per joint
     /* 0x1C */ MtxF* jointMtxs;      // one per joint (FUN_00239320)
     /* 0x20 */ Vec3f* unk_20;        // one per joint, set to 1, 1, 1: scales
-    /* 0x24 */ void* unk_24;
+    /* 0x24 */ MtxF* unk_24;
     /* 0x28 */ char unk_28[0x8];
-    /* 0x30 */ void* block; // what the tables are in
-    /* 0x34 */ s32 blockSize;
-    /* 0x38 */ void* unk_38; // block again
-    /* 0x3C */ void* blockEnd;
+    /* 0x30 */ Unk63C018Arena arena;    // what the tables are in
     /* 0x40 */ Unk63BDE4* limbCallback; // FUN_0020af54 sets it
-    /* 0x44 */ s32 unk_44;
+    /* 0x44 */ Unk63BDE4 unk_44;
 }; // size = 0x48
 
 // The class whose vtable address point is 0x63BF7C: a 28-byte animation player with AnimPlayer's first fields (its
@@ -130,8 +173,10 @@ struct Unk1097F4 {
 }; // size = 0x54
 
 extern "C" {
-void FUN_005edb7c(Unk63C018* skeleton);                                 // 0x5EDB7C
-void FUN_0021aa24(Unk63C018* skeleton, Unk63C018Pose* poses);           // 0x21AA24
+void FUN_00610174(const Unk63C018JointRef& ref, MtxF* mtx);                             // 0x610174
+void FUN_00229fdc(const Unk63C018JointRef& ref, Vec3f* arg1, Vec3f* arg2, Vec3f* arg3); // 0x229FDC
+void FUN_005edb7c(Unk63C018* skeleton);                                                 // 0x5EDB7C
+void FUN_0021aa24(Unk63C018* skeleton, Unk63C018Pose* poses);                           // 0x21AA24
 void FUN_005e2734(CsabResource* anim, Unk63C018Pose* poses, f32 frame); // 0x5E2734: every joint's pose at the frame
 // 0x22956C: one joint's pose and matrix at the frame; Update passes 7 for the last.
 void FUN_0022956c(CsabResource* anim, s32 joint, Unk63C018Pose* pose, MtxF* mtx, f32 frame, s32 arg5);

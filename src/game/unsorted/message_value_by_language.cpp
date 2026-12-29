@@ -3,7 +3,7 @@
  * (MessageMgr's language) it first changes it by the sum mm uses to turn a fish's length into its weight
  * (z_message_staff.c). The switch names the other languages too: the game jumps through a table over 0 to 12
  * (0x4DEAC4 to 0x4DEB00). Written from the game's code. */
-#include "grezzo/class_0063a9ec.h"
+#include "grezzo/class_0063a9f4.h"
 
 extern "C" {
 

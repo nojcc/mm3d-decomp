@@ -58,7 +58,6 @@ void func_80A5D7C4(EnKusa2* self, PlayState* play); // 0x312E90
 void FUN_004da130(Actor* thisx, PlayState* play);   // 0x4DA130, mm's func_80A5E604
 void FUN_0050963c(Actor* thisx, PlayState* play);   // 0x50963C, mm's EnKusa2_Draw
 void FUN_00334790(void);                            // 0x334790, mm's func_80A5B508
-void FUN_0050d254(Actor* actor, PlayState* play, s32 count, void** models, s32 cmbIndex, s32 arg5); // 0x50D254
 
 void func_80A5DC98(EnKusa2* self, PlayState* play); // 0x312BC8
 void func_80A5EA48(Actor* thisx, PlayState* play);  // 0x4F555C

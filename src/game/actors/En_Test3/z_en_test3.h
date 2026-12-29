@@ -37,7 +37,7 @@ typedef struct EnTest3 {
     /* 0x12CCA */ s16 bellTimer;
     /* 0x12CCC */ u8 talkTimer; // mm's talkTimer (EnTest3_HandleTalk_Wait)
     /* 0x12CCD */ s8 csId;      // mm's s16
-    /* 0x12CCE */ char unk_12CCE[0x2];
+    /* 0x12CCE */ s16 subCamId; // mm's
     /* 0x12CD0 */ Player* link; // mm's link: FUN_002f3c4c returns it for Kafei
     /* 0x12CD4 */ EnTest3ActionFunc mainActionFunc;
     /* 0x12CD8 */ char unk_12CD8[0x10];
@@ -94,8 +94,22 @@ extern EnTest3SpeakData sEnTest3SpeakData[];    // 0x006855CC, mm's sSpeakData
 extern EnTest3SpeakData* sNpcSpeakData[];       // 0x00685830, EnTest3_ProcessSchedule_CanTalk's
 extern ScheduleScript sEnTest3ScheduleScript[]; // 0x0068560C, mm's sScheduleScript
 
-void EnTest3_Action_HandleTalk(EnTest3* self, PlayState* play);  // 0x586228
-void EnTest3_Action_GivePendant(EnTest3* self, PlayState* play); // 0x46E854
+// The sword trails' initial values, as far as they are read: the game stores the PlayState in them.
+typedef struct Unk00685994 {
+    /* 0x00 */ char unk_00[0x24];
+    /* 0x24 */ PlayState* play;
+} Unk00685994;
+
+extern Unk00685994 D_00685994;         // mm's sBlureInit
+extern PlayerAgeProperties D_00685854; // mm's sAgeProperties
+extern char D_00685604[];              // mm's sTireMarkInit
+
+void EnTest3_Action_FollowSchedule(EnTest3* self, PlayState* play); // 0x2D1148
+void EnTest3_Action_Unused(EnTest3* self, PlayState* play);         // 0x58AFE0
+s16 Camera_SetStateFlag(Camera* camera, s16 flags);                 // 0x182410
+void FUN_0015b6d0(Camera* camera, Actor* actor);                    // 0x15B6D0
+void EnTest3_Action_HandleTalk(EnTest3* self, PlayState* play);     // 0x586228
+void EnTest3_Action_GivePendant(EnTest3* self, PlayState* play);    // 0x46E854
 // MM3D's takes the schedule's output, or NULL.
 s32 EnTest3_MoveTowardNextPoint(EnTest3* self, PlayState* play, EnTest3ScheduleResultData* schResultData,
                                 ScheduleOutput* scheduleOutput); // 0x3B9094

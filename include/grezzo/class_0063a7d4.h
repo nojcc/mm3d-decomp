@@ -47,6 +47,7 @@ struct Unk63A7B8 : Unk63BDE4 {
     /* 0x10 */ SkelLimbCallback unk_10;
     /* 0x14 */ char unk_14[0x4];
     /* 0x18 */ SkelAnimePostLimbDrawMtx unk_18;
+    /* 0x1C */ s32 unk_1C; // EnTest3_Init's value-initialization zeroes it with the rest
 };
 
 // The player's limb to body part table, one row per Player::unk_12051 (-1: none); 0x5BFAC0 reads it.

@@ -4,6 +4,7 @@
 #define MM3D_Z_EFF_SHIELD_PARTICLE_H
 
 #include "global.h"
+#include "grezzo/class_0063c030.h"
 #include "unk_79cec0.h"
 
 #ifdef __cplusplus
@@ -67,8 +68,6 @@ void EffectShieldParticle_Destroy(void* thisx);                 // 0x4999D0
 
 extern struct Unk1F202C* D_0066C34C;   // the texture sampler, handed to FUN_001f1e90
 extern const Unk79CEC0Desc D_0066C350; // the draw list's description
-
-void* FUN_001fd604(u32 arg0, Unk79CEC0* list, s32 arg2, s32 arg3); // 0x1FD604
 
 #ifdef __cplusplus
 }

@@ -37,7 +37,7 @@ void FUN_0015a3f0(Unk169AEC* self, PlayState* play) {
                 FUN_00194bb4(glow->lists[k], 0, texture);
                 FUN_001f1e90(glow->lists[k], 0, (u32)glow->samplers[k]);
             }
-            Unk63C030* drawer = (Unk63C030*)FUN_001fd604(handle, glow->lists[0], (s32)entry->parts[0].unk_00, 1);
+            Unk63C030* drawer = FUN_001fd604(handle, glow->lists[0], entry->parts[0].unk_00, 1);
 
             drawer->unk_248 |= 0x80000;
             glow->unk_10 = drawer;

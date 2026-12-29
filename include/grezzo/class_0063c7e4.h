@@ -24,6 +24,18 @@ struct Unk63C7E4Entry {
 struct Unk639D78;
 
 struct Unk63C7E4 {
+    // Inlined where FUN_00169074 makes it.
+    Unk63C7E4() {
+        unk_001C = NULL;
+        unk_0020 = 0;
+        unk_0024 = NULL;
+        unk_0028 = 0;
+        unk_004 = 0;
+        for (s32 i = 0; i < 8; i++) {
+            flags[i] = 0;
+        }
+        unk_2465 = 0;
+    }
     virtual void vfunc_00(); // [0] 0x5FCF80: Audio_PlaySfx(0x10007F5)
     virtual void vfunc_04(); // [1] 0x5FCF8C: stops 0x10007F5 and 0x10007F6
 
@@ -39,6 +51,7 @@ struct Unk63C7E4 {
     /* 0x1830 */ u16 unk_1830;
     /* 0x1834 */ u32 unk_1834[0x30C];
     /* 0x2464 */ u8 unk_2464;
+    /* 0x2465 */ u8 unk_2465;
     /* 0x2468 */ u32 unk_2468;
     /* 0x246C */ s32 unk_246C;
     /* 0x2470 */ u32 unk_2470;
@@ -52,7 +65,12 @@ struct Unk63C7E4 {
 }; // size = 0x24AC
 
 extern "C" {
-void FUN_00144b40(Unk63C7E4* self); // 0x144B40
+extern Unk63C7E4* D_00656764;                 // 0x00656764: FUN_00169074's
+void FUN_00144b40(Unk63C7E4* self);           // 0x144B40
+bool FUN_00136274(Unk63C7E4* self);           // 0x136274: whether the movie has a state
+void FUN_00126100(Unk63C7E4* self, u32 arg1); // 0x126100
+u32 FUN_0015ac08(Unk63C7E4* self, s32 index); // 0x15AC08: an entry's unk_04
+u16 FUN_0015ac90(Unk63C7E4* self, s32 index); // 0x15AC90: an entry's unk_02
 // Each returns one of the words above; 0x45A098 tests them for 0.
 s32 FUN_00611c6c(Unk63C7E4* self); // 0x611C6C
 s32 FUN_00611c78(Unk63C7E4* self); // 0x611C78

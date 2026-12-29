@@ -91,6 +91,8 @@ extern "C" void FUN_00137e98(Mtx44* dest, const Mtx44* src); // 0x137E98: copies
 struct Mtx44 {
     /* 0x00 */ f32 m[4][4];
 
+    Mtx44() {
+    }
     Mtx44(const Mtx44& src) {
         FUN_00137e98(this, &src);
     }

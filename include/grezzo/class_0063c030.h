@@ -117,6 +117,7 @@ void FUN_005e5b08(Unk63C030Child* self); // 0x5E5B08
 bool FUN_00610a88(Unk63C030* self);      // 0x610A88
 }
 
-extern "C" Unk63C030* FUN_00167120(u32 arg0, class Unk79CEC0* list, void* arg2, s32 arg3); // 0x167120
+extern "C" Unk63C030* FUN_001fd604(u32 arg0, class Unk79CEC0* list, void* model, s32 arg3); // 0x1FD604
+extern "C" Unk63C030* FUN_00167120(u32 arg0, class Unk79CEC0* list, void* arg2, s32 arg3);  // 0x167120
 
 #endif

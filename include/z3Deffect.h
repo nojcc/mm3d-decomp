@@ -158,14 +158,23 @@ typedef struct EffectBlureElement {
 
 typedef struct EffectBlure {
     /* 0x000 */ EffectBlureElement elements[16];
-    /* 0x240 */ char unk_240[0x10];
+    /* 0x240 */ char unk_240[0x8];
+    /* 0x248 */ u16 flags; // mm's, from EffectBlureInit2.flags
+    /* 0x24A */ char unk_24A[0x6];
     /* 0x250 */ u8 p1StartColor[4];
     /* 0x254 */ u8 p2StartColor[4];
     /* 0x258 */ u8 p1EndColor[4];
     /* 0x25C */ u8 p2EndColor[4];
     /* 0x260 */ u8 numElements;
     /* 0x261 */ u8 elemDuration;
-    /* 0x262 */ char unk_262[0x26];
+    /* 0x262 */ char unk_262[0x1];
+    /* 0x263 */ u8 drawMode; // mm's, from EffectBlureInit2.drawMode
+    /* 0x264 */ char unk_264[0x8];
+    /* 0x26C */ class Unk79CEC0* unk_26C;
+    /* 0x270 */ struct Unk63C030* unk_270;
+    /* 0x274 */ char unk_274[0x12];
+    /* 0x286 */ u8 unk_286; // MM3D's: the texture of D_007987D8, counted from 1
+    /* 0x287 */ char unk_287[0x1];
 } EffectBlure; // size = 0x288
 
 struct Unk1F202C;
@@ -173,8 +182,17 @@ struct Unk1F202C;
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern struct Unk1F202C* D_007987D8[26]; // 0x007987D8: FUN_004ee3e4 frees them
-void FUN_004ee3e4(void);                 // 0x4EE3E4: the trails' EffectInfo.unk_18; frees D_007987D8
+// The trails' draw lists' descriptions.
+extern const struct Unk79CEC0Desc D_0066B3A4;
+extern const struct Unk79CEC0Desc D_0066B4BC;
+extern const struct Unk79CEC0Desc D_0066B5D4;
+extern const struct Unk79CEC0Desc D_0066B6EC;
+extern const struct Unk79CEC0Desc D_0066B804;
+extern const struct Unk79CEC0Desc D_0066B91C;
+extern const struct Unk79CEC0Desc D_0066BA34;
+void FUN_0050d164(struct PlayState* play, s32 type); // 0x50D164: makes D_007987D8[type - 1] at its first use
+extern struct Unk1F202C* D_007987D8[26];             // 0x007987D8: FUN_004ee3e4 frees them
+void FUN_004ee3e4(void);                             // 0x4EE3E4: the trails' EffectInfo.unk_18; frees D_007987D8
 #ifdef __cplusplus
 }
 #endif

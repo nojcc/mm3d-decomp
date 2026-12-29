@@ -457,7 +457,9 @@ typedef struct QuadBatch {
 #define LAYOUT_DRAW_ORDERS 16
 #define LAYOUT_DRAW_ORDER_CAPACITY 32
 typedef struct LayoutDrawList {
-    /* 0x000 */ char unk_000[4];
+    LayoutDrawList();          // 0x109DD8
+    virtual ~LayoutDrawList(); // [0] FUN_00106128 calls it through the vtable (0x63CD48)
+
     /* 0x004 */ void* layouts[LAYOUT_DRAW_ORDERS][LAYOUT_DRAW_ORDER_CAPACITY];
     /* 0x804 */ uint32_t counts[LAYOUT_DRAW_ORDERS];
     /* 0x844 */ uint32_t total;

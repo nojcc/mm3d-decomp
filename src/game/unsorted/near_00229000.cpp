@@ -33,8 +33,6 @@ void FUN_0022af3c(uint32_t index) {
     D_00775354[gItemSlots[index]] = index;
 }
 
-void FUN_0022ed3c(void);
-
 void FUN_0022a96c(PlayState* play, Player* self) {
     FUN_001d2ec8(play, self, (void*)FUN_0022ed3c, 0);
 }

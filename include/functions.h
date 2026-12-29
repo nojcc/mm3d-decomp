@@ -270,6 +270,13 @@ void Actor_WorldToActorCoords(struct Actor* actor, Vec3f* offset, Vec3f* point);
 void Actor_UpdateBgCheckInfo(struct PlayState* play, struct Actor* actor, f32 wallCheckHeight, f32 wallCheckRadius,
                              f32 ceilingCheckHeight, u32 updBgCheckInfoFlags); // 0x1E5DB4
 void Audio_PlayObjSoundBgm(Vec3f* pos, u32 seqId);                             // 0x3B0F84
+void FUN_0050d254(struct Actor* actor, struct PlayState* play, s32 count, void** models, s32 cmbIndex,
+                  s32 arg5);                                      // 0x50D254: makes the actor's models
+void FUN_0022ed3c(struct Player* self, struct PlayState* play);   // 0x22ED3C: mm's Player_Action_45
+void FUN_0023d728(struct Player* player, struct PlayState* play); // 0x23D728
+void FUN_0023a088(struct Player* self, struct PlayState* play);   // 0x23A088: the action for pushing
+void FUN_00234da8(struct PlayState* play, struct Player* self, f32 arg2, f32 arg3, f32 arg4, f32 arg5); // 0x234DA8
+void Player_SetModelGroup(struct Player* player, s32 modelGroup);                                       // 0x1F2AE0
 struct Actor* SubS_FindNearestActor(struct Actor* actor, struct PlayState* play, u8 actorCategory,
                                     s16 actorId);            // 0x3C1968
 void SubS_SetOfferMode(u16* flags, u16 offerMode, u16 mask); // 0x388800
@@ -447,11 +454,26 @@ u8 func_001F3D5C(u8 item);          // 0x1F3B4C: mm's INV_CONTENT(item), the ite
 u8 Inventory_GetSlotItem(s32 slot); // 0x200E50: SaveData.items[slot]
 u8 FUN_0023d784(s32 slot);          // 0x23D784: SaveData.masks[slot]
 // Loads a cached object (0x656764) and sets one of its flags. EnMs_Wait calls both when the talk is accepted.
-void* FUN_00169074(void);                                   // 0x169074
-void FUN_00169118(void* base, s32 index, s32 bit, s32 set); // 0x169118
-s32 FUN_00611c50(void* base, s32 index, s32 bit);           // 0x611C50, the bit FUN_00169118 sets
-s32 Player_GetMask(struct PlayState* play);                 // 0x24B230
-u8 FUN_001f5494(s32 maskIdMinusOne);                        // 0x1F5494
+void FUN_0011d8bc(void);                                               // 0x11D8BC: the hint movie screen's main
+void FUN_0011e364(void);                                               // 0x11E364: the hint movie screen's destroy
+void FUN_0011e6b4(void);                                               // 0x11E6B4
+void FUN_0012a724(void);                                               // 0x12A724
+void FUN_00145a84(void* heap);                                         // 0x145A84
+void FUN_00139098(void);                                               // 0x139098: clears five week event flags
+void FUN_00139208(void);                                               // 0x139208
+void FUN_001512fc(void);                                               // 0x1512FC: opens the color converter
+void FUN_00129b78(u32 mask);                                           // 0x129B78
+void FUN_00129cc8(u32 mask, s32 arg1);                                 // 0x129CC8
+const char* FUN_00333d10(u32 index);                                   // 0x333D10: the path of a save file
+s32 FUN_0014f7c0(const char* path);                                    // 0x14F7C0: whether the file is there
+u32 FUN_00139694(const char* path);                                    // 0x139694: its size
+void FUN_001331f8(u8* dest, const f32* color);                         // 0x1331F8: a colour as four bytes
+void CommonData_Copy(struct CommonData* dest, struct CommonData* src); // 0x5A49E4
+void* FUN_00169074(void);                                              // 0x169074
+void FUN_00169118(void* base, s32 index, s32 bit, s32 set);            // 0x169118
+s32 FUN_00611c50(void* base, s32 index, s32 bit);                      // 0x611C50, the bit FUN_00169118 sets
+s32 Player_GetMask(struct PlayState* play);                            // 0x24B230
+u8 FUN_001f5494(s32 maskIdMinusOne);                                   // 0x1F5494
 // mm's Player_SetAutoLockOnActor, where EnRd_AttemptPlayerFreeze calls it.
 void FUN_002d4b90(struct PlayState* play, struct Actor* actor);                            // 0x2D4B90
 u8 Inventory_DeleteEquipment(struct PlayState* play, s16 equipment);                       // 0x31A850
@@ -1973,6 +1995,8 @@ void FUN_0051104c(f32 x, f32 y);                                                
 void FUN_005d69cc(void* self);                                                  // 0x5D69CC
 void FUN_005ffe98(struct Unk5FFE98* self, s32 arg);                             // 0x5FFE98
 void FUN_005ffea8(void* self, s32 arg);                                         // 0x5FFEA8
+void FUN_005ff8f0(struct Unk5FF8F0* self);                                      // 0x5FF8F0
+void FUN_005ff9b0(struct Unk5FF8F0* self);                                      // 0x5FF9B0
 void FUN_005ff830(struct Unk5FF8F0* self, u8 arg1, s32 sound);                  // 0x5FF830
 void FUN_0011aee8(s32 count, u32* names);                                       // 0x11AEE8
 void FUN_001455c8(void* self);                                                  // 0x1455C8

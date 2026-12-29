@@ -27,6 +27,9 @@ typedef struct DemoKankyo {
     /* 0x1710 */ void* unk_1710[2]; // given back with FUN_001b6574
 } DemoKankyo;                       // size = 0x1718
 
+extern Unk79CEC0Desc D_0066894C; // the draw lists' descriptions
+extern Unk79CEC0Desc D_00668A64;
+
 void DemoKakyo_GiantObjectCheck(DemoKankyo* self, PlayState* play); // 0x58C2A0
 void FUN_004f8e8c(DemoKankyo* self, PlayState* play);               // 0x4F8E8C
 void FUN_00530784(DemoKankyo* self, PlayState* play);               // 0x530784

@@ -131,3 +131,4 @@ Collider_DestroySphere,"one instruction (mov r0, #1; bx lr): armlink's --inline 
 _ZN9Unk63C86416Visitor_vfunc_08Ev,"unused: the vtable at 0x63C864 does not have it; the game only has the copy for the second base (0x6141D0, slot 2 of the vtable at 0x63C8F8)"
 _ZN9Unk1F202CD1Ev,"one instruction (bx lr; the names are ours): armlink's --inline puts a NOP in place of the call in Unk727970's destructor (0x161130), between the calls on the members before and after it"
 _ZN9Unk63BADC8GetUnk4CEv,"one instruction (ldr r0, [r0, #0x4C]; the name is ours) and a return: armlink's --inline puts the load in place of the call in FUN_00475800 (0x4758D8), FUN_004e7654, FUN_00511504 and FUN_0050d164, which keep the call's mov r1, r0 after it"
+_ZN9Unk63BADC8GetUnk28Ei,"one instruction (add r0, r0, #0x28; the name is ours) and a return: armlink's --inline puts it in place of the call in FUN_005960ac, which keeps the call's mov r1, #0 before it (0x596114)"
