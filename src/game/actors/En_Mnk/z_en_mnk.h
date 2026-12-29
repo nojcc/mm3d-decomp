@@ -29,7 +29,8 @@ typedef struct EnMnk {
     /* 0xC3A */ s16 animIndex;
     /* 0xC3C */ char unk_C3C[0x8];
     /* 0xC44 */ s32 unk_3C8; // mm's name
-    /* 0xC48 */ char unk_C48[0x4];
+    /* 0xC48 */ s16 unk_3CC; // mm's name
+    /* 0xC4A */ s16 unk_3CE; // mm's name
     /* 0xC4C */ union {
         s16 cueId;   // mm's name (tied monkey)
         s16 unk_3D0; // mm's name (hanging monkey)

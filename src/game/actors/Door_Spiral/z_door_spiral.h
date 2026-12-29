@@ -32,13 +32,15 @@ typedef struct DoorSpiral {
 
 // mm's SpiralInfo; MM3D's entry is 6 bytes, with unk_0B and unk_0C at 0x4 and 0x5.
 typedef struct SpiralInfo {
-    /* 0x0 */ char unk_00[0x4];
+    /* 0x0 */ s8 cmbIndex[2]; // MM3D's: the object's two CMBs (mm's dLists)
+    /* 0x2 */ char unk_02[0x2];
     /* 0x4 */ u8 unk_0B;
     /* 0x5 */ u8 unk_0C;
 } SpiralInfo; // size = 0x6
 
 extern SpiralInfo sSpiralInfoTable[]; // 0x0066A9F8
 
+s32 FUN_00318318(DoorSpiral* self, PlayState* play);   // 0x318318: where mm calls func_809A2B70
 void DoorSpiral_Init(Actor* thisx, PlayState* play);   // 0x41F3A4
 void func_809A2DB0(DoorSpiral* self, PlayState* play); // 0x2CE3D8
 void func_809A2FF8(DoorSpiral* self, PlayState* play); // 0x58C2FC

@@ -510,6 +510,7 @@ void Rupees_ChangeBy(s16 rupeeChange);                                          
 void AudioSfx_StopByPosAndId(Vec3f* pos, u32 sfxId);                                                // 0x3B11A0
 s32 Inventory_HasEmptyBottle(void);                                                                 // 0x3335F4
 s32 Math_ScaledStepToS(s16* pValue, s16 target, s16 step);                                          // 0x22E13C
+s32 FUN_0023d64c(s16* pValue, s16 target, s16 step, s32 divisor);                                   // 0x23D64C
 s32 Player_IsFacingActor(struct Actor* actor, s16 maxAngleDiff, struct PlayState* play);            // 0x5085D4
 void Play_SetupRespawnPoint(struct PlayState* play, s32 respawnMode, s32 playerParams);             // 0x226C98
 bool Play_InCsMode(struct PlayState* play);                                                         // 0x1E0EF8
@@ -1051,6 +1052,112 @@ s32 DynaPolyActor_IsHeavySwitchPressed(struct DynaPolyActor* dynaActor); // 0x4A
 void* memset(void* s, int c, size_t n);
 float sinf(float x); // 0x22A19C, which armcc links as __hardfp_sinf
 float cosf(float x); // 0x22A024, which armcc links as __hardfp_cosf
+
+// mm's Matrix_RotateXS on a matrix of the caller's, inline; MM3D's takes the sine and cosine of the angle in radians.
+static inline void Mtx_RotateXS(MtxF* cmf, s16 x, s32 mode) {
+    f32 sin;
+    f32 cos;
+    f32 tempY;
+    f32 tempZ;
+    f32 rad = BINANG_TO_RAD(x);
+
+    if (mode == MTXMODE_APPLY) {
+        if (rad != 0) {
+            sin = sinf(rad);
+            cos = cosf(rad);
+
+            tempY = cmf->mf[0][1];
+            tempZ = cmf->mf[0][2];
+            cmf->mf[0][1] = tempY * cos + tempZ * sin;
+            cmf->mf[0][2] = tempZ * cos - tempY * sin;
+
+            tempY = cmf->mf[1][1];
+            tempZ = cmf->mf[1][2];
+            cmf->mf[1][1] = tempY * cos + tempZ * sin;
+            cmf->mf[1][2] = tempZ * cos - tempY * sin;
+
+            tempY = cmf->mf[2][1];
+            tempZ = cmf->mf[2][2];
+            cmf->mf[2][1] = tempY * cos + tempZ * sin;
+            cmf->mf[2][2] = tempZ * cos - tempY * sin;
+        }
+    } else {
+        if (rad != 0) {
+            sin = sinf(rad);
+            cos = cosf(rad);
+        } else {
+            sin = 0.0f;
+            cos = 1.0f;
+        }
+
+        cmf->mf[0][0] = 1.0f;
+        cmf->mf[0][1] = 0.0f;
+        cmf->mf[0][2] = 0.0f;
+        cmf->mf[0][3] = 0.0f;
+        cmf->mf[1][0] = 0.0f;
+        cmf->mf[1][1] = cos;
+        cmf->mf[1][2] = -sin;
+        cmf->mf[1][3] = 0.0f;
+        cmf->mf[2][0] = 0.0f;
+        cmf->mf[2][1] = sin;
+        cmf->mf[2][2] = cos;
+        cmf->mf[2][3] = 0.0f;
+    }
+}
+
+// mm's Matrix_RotateZS on a matrix of the caller's, inline; MM3D's takes the sine and cosine of the angle in radians.
+static inline void Mtx_RotateZS(MtxF* cmf, s16 z, s32 mode) {
+    f32 sin;
+    f32 cos;
+    f32 tempX;
+    f32 tempY;
+    f32 zero = 0.0;
+    f32 one = 1.0;
+    f32 rad = BINANG_TO_RAD(z);
+
+    if (mode == MTXMODE_APPLY) {
+        if (rad != 0) {
+            sin = sinf(rad);
+            cos = cosf(rad);
+
+            tempX = cmf->mf[0][0];
+            tempY = cmf->mf[0][1];
+            cmf->mf[0][0] = tempX * cos + tempY * sin;
+            cmf->mf[0][1] = tempY * cos - tempX * sin;
+
+            tempX = cmf->mf[1][0];
+            tempY = cmf->mf[1][1];
+            cmf->mf[1][0] = tempX * cos + tempY * sin;
+            cmf->mf[1][1] = tempY * cos - tempX * sin;
+
+            tempX = cmf->mf[2][0];
+            tempY = cmf->mf[2][1];
+            cmf->mf[2][0] = tempX * cos + tempY * sin;
+            cmf->mf[2][1] = tempY * cos - tempX * sin;
+        }
+    } else {
+        if (rad != 0) {
+            sin = sinf(rad);
+            cos = cosf(rad);
+        } else {
+            sin = zero;
+            cos = one;
+        }
+
+        cmf->mf[0][0] = cos;
+        cmf->mf[0][1] = -sin;
+        cmf->mf[0][2] = zero;
+        cmf->mf[0][3] = zero;
+        cmf->mf[1][0] = sin;
+        cmf->mf[1][1] = cos;
+        cmf->mf[1][2] = zero;
+        cmf->mf[1][3] = zero;
+        cmf->mf[2][0] = zero;
+        cmf->mf[2][1] = zero;
+        cmf->mf[2][2] = one;
+        cmf->mf[2][3] = zero;
+    }
+}
 #define sqrtf __sqrtf
 #define fabsf __fabsf
 static inline void bzero(void* s, size_t n) {
@@ -1250,9 +1357,6 @@ struct Unk4D28F0;
 void FUN_004d28f0(struct Unk4D28F0* self, struct PlayState* play); // 0x4D28F0
 struct EnKnight;
 void FUN_002f77e4(struct EnKnight* self, struct PlayState* play);
-struct Unk37837C;
-void FUN_0037837c(struct Unk37837C* self, struct PlayState* play);
-void FUN_00411e94(struct Unk37837C* self, struct PlayState* play);
 struct Boss07;
 void FUN_0026fa2c(struct Boss07* self, struct PlayState* play);
 struct Unk379A28;
@@ -1423,8 +1527,9 @@ void FUN_00536b68(void* arg0, s32 limbIndex, MtxF* mtx, struct Actor* thisx);
 struct Unk38FE54;
 s32 FUN_00452490(struct PlayState* play, s32 limbIndex, MtxF* mtx, struct Unk38FE54* self);
 void FUN_00452720(void* arg0, s32 limbIndex, MtxF* mtx, struct Actor* thisx);
-struct Unk3996F8;
-s32 FUN_002ef854(struct PlayState* play, s32 limbIndex, MtxF* mtx, struct Unk3996F8* self);
+s32 FUN_002ef854(void* arg0, s32 limbIndex, MtxF* mtx, struct Actor* thisx); // 0x2EF854
+s32 FUN_002ef3e8(void* arg0, s32 limbIndex, MtxF* mtx, struct Actor* thisx); // 0x2EF3E8
+s32 FUN_002f0084(void* arg0, s32 limbIndex, MtxF* mtx, struct Actor* thisx); // 0x2F0084
 void FUN_002bbf18(void* arg0, s32 limbIndex, MtxF* mtx, struct Actor* thisx);
 struct Unk42EB84;
 s32 FUN_002f08a4(struct PlayState* play, s32 limbIndex, MtxF* mtx, struct Unk42EB84* self);
@@ -1997,6 +2102,9 @@ void Player_AnimSfx_PlayVoice(struct Player* self, u32 sfxId);                  
 void FUN_002316ec(struct Player* self, struct AnimSfxEntry* entry);              // 0x2316EC: mm's Player_PlayAnimSfx
 void FUN_001f44a4(struct Player* self, struct PlayState* play);                  // 0x1F44A4: mm's Player_Action_72
 void FUN_001f0548(struct PlayState* play, struct Player* player);                // 0x1F0548: mm's func_80848640
+void FUN_001f1664(struct PlayState* play, struct Player* player);                // 0x1F1664: mm's func_808309CC
+s32 FUN_001f01f4(struct PlayState* play, struct Player* self); // 0x1F01F4: called where mm calls func_80847880
+void Audio_RestorePrevBgm(struct PlayState* play);             // 0x412618
 s32 FUN_00209614(struct PlayState* play, s32 limbIndex, MtxF* mtx, struct Actor* actor); // 0x209614
 void FUN_0020bea8(struct PlayState* play, struct Player* player);                        // 0x20BEA8: mm's func_8082DD2C
 void FUN_00211734(struct PlayState* play, struct Player* player); // 0x211734: mm's Player_DetachHeldActor
@@ -2037,7 +2145,7 @@ s32 func_80126440(struct PlayState* play, ColliderQuad* collider, struct WeaponI
 void FUN_00503698(SkelAnime* s, void* t, s32 i);                                  // 0x503698
 void FUN_0035930c(struct Unk35930C* self, struct PlayState* play);                // 0x35930C
 void FUN_002c0df0(void* model, s32 arg2, s32 arg3, f32 r, f32 g, f32 b, f32 a);   // 0x2C0DF0
-void FUN_002ef588(void);                                                          // 0x2EF588
+s32 FUN_002ef588(void* arg0, s32 limbIndex, MtxF* mtx, struct Actor* thisx);      // 0x2EF588
 void FUN_002bbd5c(void);                                                          // 0x2BBD5C
 void FUN_00333a50(struct EnFsn* self, struct PlayState* play);                    // 0x333A50
 void FUN_003208fc(struct EnFsn* self, struct PlayState* play);                    // 0x3208FC, not read yet

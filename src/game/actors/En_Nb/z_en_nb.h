@@ -31,7 +31,8 @@ typedef struct EnNb {
     /* 0x1F8 */ char unk_1F8[4];
     /* 0x1FC */ SkelAnime skelAnime;
     /* 0x288 */ EnNbActionFunc actionFunc;
-    /* 0x28C */ char unk_28C[0x5C];
+    /* 0x28C */ char unk_28C[0x4];
+    /* 0x290 */ ColliderCylinder collider;
     /* 0x2E8 */ u8 scheduleResult;
     /* 0x2E9 */ char unk_2E9[0x3];
     /* 0x2EC */ MsgScript* msgScript;
@@ -46,7 +47,11 @@ typedef struct EnNb {
     /* 0x672 */ s16 behaviour; // mm's behaviour
     /* 0x674 */ MsgScriptCallback msgScriptCallback;
     /* 0x678 */ s32 animIndex;
-    /* 0x67C */ char unk_67C[0x514];
+    /* 0x67C */ char unk_67C[0x8];
+    /* 0x684 */ u16 unk_684[2]; // layout archives, freed by Destroy
+    /* 0x688 */ char unk_688[0x4];
+    /* 0x68C */ struct UiLayout* unk_68C;
+    /* 0x690 */ char unk_690[0x500];
     /* 0xB90 */ Actor* unk_1E8;
     /* 0xB94 */ char unk_B94[0x2C];
     /* 0xBC0 */ u16 stateFlags;
@@ -59,6 +64,7 @@ typedef struct EnNb {
 
 extern AnimationInfoS sEnNbAnimationInfo[]; // 0x0067F348, mm's sAnimationInfo
 
+void EnNb_Destroy(Actor* thisx, PlayState* play);      // 0x2E52CC
 void func_80BC0800(EnNb* self);                        // 0x2D3324
 void func_80BC0EAC(EnNb* self, PlayState* play);       // 0x51DB80
 void EnNb_FollowSchedule(EnNb* self, PlayState* play); // 0x36F238

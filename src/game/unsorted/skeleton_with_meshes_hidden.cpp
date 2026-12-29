@@ -5,6 +5,7 @@
  * skeleton. FUN_004dab74 (0x4DAB74): shows the part of the model for its state, with its color, and draws the
  * skeleton. Written from the game's code. */
 #include "global.h"
+#include "game/actors/En_Ge3/z_en_ge3.h"
 
 typedef struct Unk38FE54 {
     /* 0x000 */ Actor actor;
@@ -17,15 +18,6 @@ typedef struct Unk38FE54 {
     /* 0xDF0 */ char unk_DF0[0x18];
     /* 0xE08 */ s16 unk_E08;
 } Unk38FE54;
-
-typedef struct Unk3996F8 {
-    /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x60];
-    /* 0x258 */ SkelAnime skelAnime;
-    /* 0x2E4 */ char unk_2E4[0x820];
-    /* 0xB04 */ FaceAnimations faceAnims;
-    /* 0xCF4 */ s16 eyeIndex;
-} Unk3996F8;
 
 typedef struct Unk432EAC {
     /* 0x000 */ Actor actor;
@@ -60,7 +52,7 @@ void FUN_0038fe54(Actor* thisx, PlayState* play) {
     SkelAnime_DrawOpa(&self->skelAnime, &thisx->modelMtx, (void*)FUN_00452490, FUN_00452720, thisx, 0);
 }
 
-void FUN_003996f8(Unk3996F8* self, PlayState* play) {
+void FUN_003996f8(EnGe3* self, PlayState* play) {
     Model* model;
 
     self->faceAnims.FUN_0021b124(0, self->eyeIndex);

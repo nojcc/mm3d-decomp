@@ -3,7 +3,8 @@
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Wiz/z_en_wiz.c.
  * Function bodies unchanged but for `this`, which is `self` in C++ as in zeldaret/oot3d, and in EnWiz_Dance MM3D's: the
  * end-of-animation check is FUN_0022dc60(skel, animEndFrame, 2/3), and mm's two `>= 3` tests are written `> 2`.
- * EnWiz_SetupWindUp is static (MM3D inlines it). */
+ * EnWiz_SetupWindUp is static (MM3D inlines it). EnWiz_Destroy: MM3D also frees its skeleton, the ten ghosts' skeletons
+ * and models (0x32B358 to 0x32B38C) and two more models. */
 #include "game/actors/En_Wiz/z_en_wiz.h"
 
 extern "C" {
@@ -140,4 +141,24 @@ void EnWiz_MoveGhosts(EnWiz* self) {
     }
 }
 #endif
+
+void EnWiz_Destroy(Actor* thisx, PlayState* play) {
+    EnWiz* self = (EnWiz*)thisx;
+
+    Collider_DestroyCylinder(play, &self->collider);
+    Collider_DestroyJntSph(play, &self->ghostColliders);
+    if (self->type != EN_WIZ_TYPE_FIRE_NO_BGM) {
+        Audio_RestorePrevBgm(play);
+    }
+
+    FUN_001fd148(&self->skelAnime);
+    for (s32 i = 0; i < ARRAY_COUNT(self->ghostModels); i++) {
+        FUN_001fd148(&self->ghostSkelAnime[i]);
+        self->ghostModels[i]->~Unk1D7194();
+        FUN_001dace8(D_0072F7F0, self->ghostModels[i]);
+    }
+
+    FUN_004d196c(thisx, &self->unk_1B28, NULL);
+    FUN_004d196c(thisx, &self->unk_1B24, NULL);
+}
 }

@@ -4,6 +4,7 @@
 #define MM3D_Z_EN_WIZ_H
 
 #include "global.h"
+#include "unk_17f1f4.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -16,7 +17,13 @@ typedef void (*EnWizActionFunc)(struct EnWiz*, PlayState*);
 typedef struct EnWiz {
     /* 0x0000 */ Actor actor;
     /* 0x01F8 */ SkelAnime skelAnime;
-    /* 0x0284 */ char unk_284[0x18AC];
+    /* 0x0284 */ char unk_284[0x7B8];
+    /* 0x0A3C */ SkelAnime ghostSkelAnime[10]; // MM3D's
+    /* 0x0FB4 */ char unk_FB4[0xB48];
+    /* 0x1AFC */ Unk1D7194* ghostModels[10]; // MM3D's
+    /* 0x1B24 */ void* unk_1B24;             // MM3D's: a model FUN_004d196c frees
+    /* 0x1B28 */ void* unk_1B28;             // likewise
+    /* 0x1B2C */ char unk_1B2C[0x4];
     /* 0x1B30 */ EnWizActionFunc actionFunc;
     /* 0x1B34 */ s16 action;
     /* 0x1B36 */ s16 timer;
@@ -44,7 +51,8 @@ typedef struct EnWiz {
     /* 0x1BD0 */ s16 animLoopCounter;
     /* 0x1BD2 */ char unk_1BD2[0x6];
     /* 0x1BD8 */ ColliderJntSph ghostColliders;
-    /* 0x1BF8 */ char unk_1BF8[0x1F70 - 0x1BF8];
+    /* 0x1BF8 */ char unk_1BF8[0x320];
+    /* 0x1F18 */ ColliderCylinder collider;
     /* 0x1F70 */ s32 platformCount;
     /* 0x1F74 */ char unk_1F74[0x6];
     /* 0x1F7A */ s16 type;
@@ -82,6 +90,7 @@ typedef struct EnWiz {
 #define EN_WIZ_TYPE_FIRE_NO_BGM 2
 #define ACTOR_EN_WIZ_FIRE 0xFA // mm's 0x15F
 
+void EnWiz_Destroy(Actor* thisx, PlayState* play);                      // 0x32B308
 void EnWiz_Disappear(EnWiz* self, PlayState* play);                     // 0x554448
 void EnWiz_Dance(EnWiz* self, PlayState* play);                         // 0x56BE54
 void EnWiz_ChangeAnim(EnWiz* self, s32 animIndex, s32 updateGhostAnim); // 0x2F6428

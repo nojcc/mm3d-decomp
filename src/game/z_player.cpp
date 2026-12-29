@@ -41,6 +41,10 @@
  * - Player_Action_27: the invincibility time is 30 (mm's 20, 0x22FFF0), and FUN_002395a0 and FUN_00220014 take one more
  *   argument (0x22FFF4, 0x23002C).
  * - Player_CsAction_9: it passes the morph frames, -6.0f.
+ * - FUN_0023ac3c (mm's Player_Action_85): it also ends when the animation finishes (0x23ACA8); the frame comes from
+ *   FUN_0022dd30 (0x23AC98).
+ * - Player_CsAction_2 (called through the cutscene tables, 0x69036C and 0x6903D4): unchanged; FUN_001f01f4
+ *   is called where mm calls func_80847880, and FUN_0040e820 where it calls func_80859300.
  * FUN_00234cd8 (0x234CD8) is the action FUN_0022f83c sets: when the animation ends, it goes back to FUN_0022f83c or on
  * to FUN_001fc924, with the form's animation from D_0068F20C. It is written from the game's code. */
 #include "global.h"
@@ -414,5 +418,33 @@ void Player_Action_27(Player* self, PlayState* play) {
 
 void Player_CsAction_9(PlayState* play, Player* self, CsCmdActorCue* cue) {
     FUN_00231adc(self, play, -6.0f);
+}
+
+void FUN_0023ac3c(Player* self, PlayState* play) {
+    s32 animFinished = PlayerAnimation_Update(play, &self->skelAnime);
+
+    Player_DecelerateToZero(self);
+
+    if ((FUN_0022dd30(&self->skelAnime, 6.0f) >= 0.0f) || animFinished) {
+        FUN_002265d0(self, play);
+    }
+}
+
+void Player_CsAction_2(PlayState* play, Player* self, CsCmdActorCue* cue) {
+    if (FUN_001f01f4(play, self)) {
+        return;
+    }
+
+    if ((self->csAction == PLAYER_CSACTION_20) && (play->csCtx.state == CS_STATE_IDLE)) {
+        Player_SetCsActionWithHaltedActors(play, NULL, PLAYER_CSACTION_END);
+    } else if (self->stateFlags1 & PLAYER_STATE1_8000000) {
+        FUN_0040e820(play, self, 0);
+        self->actor.velocity.y = 0.0f;
+    } else {
+        PlayerAnimation_Update(play, &self->skelAnime);
+        if (func_801240DC(self) || (self->stateFlags1 & PLAYER_STATE1_CARRYING_ACTOR)) {
+            FUN_001df294(self, play);
+        }
+    }
 }
 }

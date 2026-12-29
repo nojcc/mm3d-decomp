@@ -30,7 +30,8 @@ typedef struct EnGb2 {
     /* 0x6F0 */ Actor* unk_268;
     /* 0x6F4 */ u16 unk_26C;
     /* 0x6F6 */ u16 textId;
-    /* 0x6F8 */ char unk_6F8[0x12];
+    /* 0x6F8 */ Vec3s headRot;
+    /* 0x6FE */ char unk_6FE[0xC];
     /* 0x70A */ s16 csIdList[3];
     /* 0x710 */ s16 unk_288;
     /* 0x712 */ u8 unk_28A; // the alpha EnGb2_Draw draws at

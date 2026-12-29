@@ -7,5 +7,6 @@
 // static copy that its Player_InCsMode inlines.
 extern "C" s32 Player_InBlockingCsMode(PlayState* play, Player* player); // 0x226940
 extern "C" s32 Player_IsHoldingTwoHandedWeapon(Player* player);          // 0x22F6B8, also static in z_player_lib.cpp
+extern "C" bool func_801240DC(Player* player);                           // 0x1E2E6C, z_player_lib_3.cpp
 
 #endif

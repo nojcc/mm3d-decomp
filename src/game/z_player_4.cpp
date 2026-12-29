@@ -18,7 +18,8 @@
  *   the Giant's Mask's 0x26 or row 49's, and three animations go straight to actionVar2 = 2 (0x231B20-0x231B60); -1
  *   plays nothing (0x231B70).
  * - FUN_0023a368 (mm's Player_Action_40): both animations are -1 (0x23A394, 0x23A3D0), and the count is 23 (mm's 15).
- */
+ * - FUN_0023d798 (mm's Player_Action_39): the frame test is FUN_0022dc64 (0x23D7D8); FUN_001f1664 is mm's
+ *   func_808309CC. */
 #include "global.h"
 #include "grezzo/unk_00729000.h"
 
@@ -210,6 +211,21 @@ void FUN_0023a368(Player* self, PlayState* play) {
             self->stateFlags1 &= ~PLAYER_STATE1_CARRYING_ACTOR;
             Player_AnimSfx_PlayVoice(self, 0x10007FE);
         }
+    }
+}
+
+void FUN_0023d798(Player* self, PlayState* play) {
+    if (PlayerAnimation_Update(play, &self->skelAnime)) {
+        FUN_002265d0(self, play);
+    } else if (FUN_0022dc64(&self->skelAnime, 6.0f, 1.0f)) {
+        Actor* heldActor = self->heldActor;
+
+        heldActor->world.rot.y = self->actor.shape.rot.y;
+        heldActor->speed = 10.0f;
+        heldActor->velocity.y = 20.0f;
+        FUN_001f1664(play, self);
+        Player_PlaySfx(self, NA_SE_PL_THROW);
+        Player_AnimSfx_PlayVoice(self, 0x10007F9);
     }
 }
 }

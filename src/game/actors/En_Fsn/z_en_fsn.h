@@ -26,7 +26,9 @@ typedef struct EnFsn {
     /* 0x1F8 */ char unk_1F8[0xE4];
     /* 0x2DC */ EnFsnActionFunc actionFunc;
     /* 0x2E0 */ EnFsnActionFunc prevActionFunc; // Used to return to correct browsing function
-    /* 0x2E4 */ char unk_2E4[0x588];
+    /* 0x2E4 */ char unk_2E4[0x9C];
+    /* 0x380 */ Vec3s headRot;
+    /* 0x386 */ char unk_386[0x4E6];
     /* 0x86C */ s32 unk_86C;
     /* 0x870 */ char unk_870[0x208];
     /* 0xA78 */ s16 cutsceneState;

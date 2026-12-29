@@ -1890,6 +1890,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 001ef690,FUN_001ef690,,,
 001ef6ec,Effect_Destroy,,,
 001efa00,FUN_001efa00,,,
+001efc54,FUN_001efc54,,,
 001f0320,Audio_IsSequencePlaying,,,
 001f066c,DynaPolyActor_SetActorOnTop,,,
 001f067c,DynaPolyActor_SetSwitchPressed,,,
@@ -2316,6 +2317,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0023a450,FUN_0023a450,,,
 0023a4a8,FUN_0023a4a8,,func_8083C62C,mm's func_8083E404 calls it there
 0023a764,FUN_0023a764,,,
+0023ac3c,FUN_0023ac3c,,Player_Action_85,0x235484 sets it where mm's func_808400CC sets Player_Action_85
 0023ae54,SoundSource_PlaySfxAtFixedWorldPos,,,
 0023af14,FUN_0023af14,,EffectSsStick_Spawn,"spawns EFFECT_SS_STICK with a position and a halfword, as only EffectSsStick_Spawn does in mm"
 0023b2cc,Player_GetStrength,,,
@@ -2337,9 +2339,11 @@ vaddr,name,mangled,candidate,candidate_evidence
 0023d5d4,FUN_0023d5d4,_ZN9Unk23D59012FUN_0023d5d4EiiPf,,
 0023d5f8,FUN_0023d5f8,_ZN9Unk23D59012FUN_0023d5f8EiiPf,,
 0023d63c,FUN_0023d63c,,,
+0023d64c,FUN_0023d64c,,,
 0023d728,FUN_0023d728,,,
 0023d77c,FUN_0023d77c,,,"slot 32 of the Masks screen's vtable (0x639F94): FUN_0023d784 (a tail call armlink's --branchnop made a NOP)"
 0023d784,FUN_0023d784,,,"SaveData.masks[slot]"
+0023d798,FUN_0023d798,,Player_Action_39,the body of mm's Player_Action_39
 0023d848,Player_CanSpinAttack,,,
 0023da58,Player_UpperAction_16,,,
 0023db30,FUN_0023db30,,,
@@ -2510,6 +2514,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00259fb8,EnTimeTag_RooftopOath_Cutscene,,,
 0025a058,func_80C07230,,,
 0025a0c4,EnFall_StoppedOpenMouthMoon_PerformCutsceneActions,,,
+0025a198,FUN_0025a198,,func_8088B6B0,0x318680 compares the action with it where mm does
 0025a25c,func_80BDD6BC,,,
 0025a378,EnElforg_FreeFloating,,,
 0025a670,func_80BA311C,,,
@@ -2588,6 +2593,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 002693e4,FUN_002693e4,,,
 00269464,func_80B11268,,,
 00269540,FUN_00269540,,func_80BB2A54,"the body is mm's; it sets the state 0x5476DC where mm sets func_80BB347C"
+002695e4,FUN_002695e4,,func_80BB2944,the body of mm's func_80BB2944
 002696d4,func_8088424C,,,
 0026978c,Math3D_CosOut,,,
 00269810,Math3D_DefPlane,,,
@@ -2702,6 +2708,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0027a590,EnPp_Damaged,,,
 0027a748,func_80A32EA4,,,
 0027a810,EnJso_Damaged,,,
+0027a8c8,FUN_0027a8c8,,,
 0027ad18,EnJso2_Damaged,,,
 0027adb0,func_808D2AF4,,,
 0027adb4,EnMinislime_Despawn,,,
@@ -3000,6 +3007,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 002ae8a4,FUN_002ae8a4,,,
 002ae8b4,EnInsect_SetupWalkOnWater,,,
 002ae8fc,func_809419D0,,,
+002aea10,func_8095B254,,,
 002aec04,func_80937D54,,,
 002aed04,FUN_002aed04,,,
 002aed0c,EnPoh_PostLimbDraw,,,
@@ -3010,6 +3018,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 002af724,func_8093FC00,,,
 002af84c,FUN_002af84c,,,
 002b1564,EnInvadepohDemo_Ufo_FollowPath,,,
+002b15f8,EnSsh_Land,,,
 002b16b8,func_80BACE4C,,,
 002b1718,func_80BACA14,,,
 002b18c4,func_80BAC6E8,,,
@@ -3141,6 +3150,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 002c3264,func_80A28A98,,,
 002c3364,func_80C127F4,,,
 002c36c0,func_80A3289C,,,
+002c38d0,EnBigslime_FrozenFall,,,
 002c420c,BossHakugin_FrozenBeforeFight,,,
 002c4310,EnDt_TriggerMeetingRewardEvent,,,
 002c43b4,EnColMan_SetHeartPieceCollectedAndKill,,,
@@ -3253,6 +3263,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 002d370c,Quake_CallbackType1,,,
 002d376c,FUN_002d376c,,,
 002d3868,EnGakufu_ProcessNotes,,,
+002d3c94,EnSsh_Wait,,,
 002d3d2c,func_80BADE14,,,
 002d3d98,func_80BAD380,,,
 002d4340,SubS_Offer,,,
@@ -3337,6 +3348,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 002e4434,func_80A6F9DC,,,
 002e4e3c,EnMm_Init,,,
 002e5074,FUN_002e5074,,EnMs_Destroy,"destroy slot of the actor's profile at 0x67D788; ambiguous: the game has 19 functions with its code shape, and no placed caller, table or literal pool names it"
+002e52cc,EnNb_Destroy,,,
 002e66ec,FUN_002e66ec,,EnPr_Destroy,"destroy slot of the actor's profile at 0x681730, number 0xE7 (docs/actors.md); ambiguous: the game has 19 functions with its code shape, and no placed caller, table or literal pool names it"
 002e6f40,FUN_002e6f40,,EnRd_Crouch,"byte match with this counterpart; ambiguous: 2 zeldaret functions and 2 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 002e7230,FUN_002e7230,,,
@@ -3397,14 +3409,21 @@ vaddr,name,mangled,candidate,candidate_evidence
 002eebdc,func_80B93A48,,,
 002eed4c,FUN_002eed4c,,func_80BF1A60,"byte match with this counterpart; ambiguous: 0 zeldaret functions and 2 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 002eedc0,func_80994DA8,,,
+002ef3e8,FUN_002ef3e8,,EnDs2n_OverrideLimbDraw,the draw in the actor's profile passes it (0x3CD448)
 002ef4b4,FUN_002ef4b4,,,
+002ef4bc,FUN_002ef4bc,,EnFsn_OverrideLimbDraw,the draw in the actor's profile passes it (0x39894C)
+002ef588,FUN_002ef588,,EnGb2_OverrideLimbDraw,the draw in the actor's profile passes it (0x39922C)
+002ef854,FUN_002ef854,,EnGe3_OverrideLimbDraw,the draw in the actor's profile passes it (0x3996F8)
+002ef920,EnGg_OverrideLimbDraw,,,
 002efb60,FUN_002efb60,,,
 002effd0,FUN_002effd0,,,
+002f0084,FUN_002f0084,,EnKendoJs_OverrideLimbDraw,the draw in the actor's profile passes it (0x47F5C0)
 002f0150,FUN_002f0150,,,
 002f0190,EnMa4_OverrideLimbDraw,,,
 002f026c,FUN_002f026c,,,
 002f033c,FUN_002f033c,,,
 002f0560,FUN_002f0560,,,
+002f0568,EnMnk_Monkey_OverrideLimbDraw,,,
 002f064c,FUN_002f064c,,,
 002f0a00,FUN_002f0a00,,,
 002f0b68,FUN_002f0b68,,,
@@ -3417,6 +3436,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 002f20c4,func_80968E38,,,
 002f2198,EnTest4_GetBellTimeAndShrinkScreenBeforeDay3,,,
 002f2380,FUN_002f2380,,,
+002f29f0,Player_CsAction_2,,,
 002f2aa8,EnInvadepohDemo_Alien_WaitForObject,,,
 002f2ca4,func_8092CE38,,,
 002f2ed0,EnDg_TryPickUp,,,
@@ -3776,6 +3796,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00323794,FUN_00323794,,,
 00323c54,FUN_00323c54,,,
 00324230,FUN_00324230,,,
+00324650,EnMag_Destroy,,,
 00324ac4,EnMaruta_WaitToFlatten,,,
 00324dc4,FUN_00324dc4,,EnMkk_Destroy,"destroy slot of the actor's profile at 0x67D45C, number 0xFF (docs/actors.md); ambiguous: the game has 19 functions with its code shape"
 00324dec,FUN_00324dec,,,
@@ -3799,6 +3820,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00327314,FUN_00327314,,,
 00327c30,EnPr2_Destroy,,,
 00327e7c,FUN_00327e7c,,EnPrz_Destroy,"destroy slot of the actor's profile at 0x6818AC; ambiguous: the game has 49 functions with its code shape, and no placed caller, table or literal pool names it"
+00327e84,EnPrz_OverrideLimbDraw,,,
 003280e8,FUN_003280e8,,EnPst_Destroy,"destroy slot of the actor's profile at 0x681BF8, number 0x182 (docs/actors.md); ambiguous: the game has 27 functions with its code shape"
 00328508,FUN_00328508,,,
 00328940,EnRd_Dead,,,
@@ -3815,6 +3837,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0032a084,FUN_0032a084,,EnSth_Destroy,"destroy slot of the actor's profile at 0x683CA0, number 0x19A (docs/actors.md); ambiguous: the game has 27 functions with its code shape"
 0032a700,FUN_0032a700,,,
 0032ab24,EnTru_Destroy,,,
+0032b308,EnWiz_Destroy,,,
 0032b3c8,FUN_0032b3c8,,,
 0032b3cc,FUN_0032b3cc,,,
 0032b3d0,FUN_0032b3d0,,,
@@ -4216,7 +4239,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00377f9c,FUN_00377f9c,,,
 00378004,FUN_00378004,,,
 00378078,SkelAnime_DrawOpaEx,,,
-0037837c,FUN_0037837c,,,
+0037837c,FUN_0037837c,,func_8095C258,the other function mm's func_8095C328 sets
 00378ee0,func_8099FB64,,,
 003791e4,FUN_003791e4,,,
 003791fc,ObjMine_GetUnitVec3f,,,
@@ -5234,7 +5257,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00411b50,FUN_00411b50,,,
 00411c14,CutsceneManager_GetLength,,,
 00411c50,SubS_CopyPointFromPath,,,
-00411e94,FUN_00411e94,,,
+00411e94,FUN_00411e94,,func_8095C328,func_8095B254 passes it where mm passes func_8095C328
 00411f6c,Horse_RotateToPoint,,,
 00411fbc,FUN_00411fbc,,,
 00412024,func_808F395C,,,
@@ -6423,7 +6446,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 004b9620,EnMaYto_DefaultWait,,,
 004b9958,EnMaYto_PostMilkRunExplainReward,,,
 004b9a78,EnOkuta_Projectile_Update,,,
-004b9d20,FUN_004b9d20,,,
+004b9d20,FUN_004b9d20,,EnOwl_ChangeMode,func_8095B254 calls it where mm calls EnOwl_ChangeMode
 004b9d88,func_80BD8DB0,,,
 004b9f5c,EnPametfrog_ApplyDamageEffect,,,
 004bb81c,FUN_004bb81c,,func_80B717C8,"byte match with this counterpart: it stores func_80B717E0 (0x400AE8) in EnRailSkb's actionFunc; ambiguous: the game has 4 functions with its code shape, and no placed caller, table or literal pool names it"

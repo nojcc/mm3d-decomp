@@ -121,7 +121,6 @@ void FUN_003a69bc(Unk362A54* self, PlayState* play) {
     SkelAnime_DrawOpa(&self->skelAnime, &self->actor.modelMtx, (void*)FUN_002f0b68, FUN_002bd384, &self->actor, 0);
 }
 
-void FUN_002ef3e8(void);                                               // 0x2EF3E8
 void FUN_002bbb00(void* arg0, s32 limbIndex, MtxF* mtx, Actor* actor); // 0x2BBB00
 
 void FUN_003cd448(Unk362A54* self, PlayState* play) {
@@ -160,8 +159,6 @@ void FUN_003fbff4(void* arg0, s32 limbIndex, MtxF* mtx, Actor* actor); // 0x3FBF
 void FUN_00427c54(Unk3D3484* self, PlayState* play) {
     SkelAnime_DrawOpa(&self->skelAnime, &self->actor.modelMtx, (void*)FUN_003cf534, FUN_003fbff4, &self->actor, 0);
 }
-
-void FUN_002f0084(void); // 0x2F0084
 
 void FUN_0047f5c0(Unk362A54* self, PlayState* play) {
     SkelAnime_DrawOpa(&self->skelAnime, &self->actor.modelMtx, (void*)FUN_002f0084, FUN_002bca38, &self->actor, 0);

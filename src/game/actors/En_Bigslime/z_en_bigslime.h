@@ -5,6 +5,7 @@
 
 #include "global.h"
 
+#define BIGSLIME_NUM_RING_FACES 12
 #define BIGSLIME_NUM_VTX 162      // Number of vertices
 #define BIGSLIME_RADIUS_F 1000.0f // Radius of reference sphere float
 
@@ -53,7 +54,9 @@ typedef struct EnBigslime {
     /* 0x0B44 */ Vec3f gekkoProjectedPos;
     /* 0x0B50 */ char unk_0B50[0xAC];
     /* 0x0BFC */ f32 vtxSurfacePerturbation[BIGSLIME_NUM_VTX];
-    /* 0x0E84 */ char unk_0E84[0x4C0];
+    /* 0x0E84 */ char unk_0E84[0x64];
+    /* 0x0EE8 */ ColliderCylinder bigslimeCollider[BIGSLIME_NUM_RING_FACES];
+    /* 0x1308 */ char unk_1308[0x3C];
     /* 0x1344 */ struct EnMinislime* minislimeToThrow;
     /* 0x1348 */ EnBigslimeIceShardEffect iceShardEffect[BIGSLIME_NUM_VTX + 150];
     /* 0x3F28 */ char unk_3F28[0x634];
@@ -65,6 +68,8 @@ typedef struct EnBigslime {
 } EnBigslime;
 
 extern "C" {
+void FUN_0040d554(EnBigslime* self, PlayState* play);              // 0x40D554, mm's EnBigslime_BreakIntoMinislime
+void EnBigslime_FrozenFall(EnBigslime* self, PlayState* play);     // 0x2C38D0
 void FUN_0037ca7c(EnBigslime* self);                               // 0x37CA7C, mm's EnBigslime_SetupJumpGekko
 void EnBigslime_ThrowMinislime(EnBigslime* self, PlayState* play); // 0x3BCA4C
 void FUN_004ae710(EnBigslime* self);                               // 0x4AE710, mm's EnBigslime_SetupCutscene

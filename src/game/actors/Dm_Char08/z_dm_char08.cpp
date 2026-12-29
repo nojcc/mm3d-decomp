@@ -9,63 +9,11 @@
 extern "C" {
 
 #ifdef NON_MATCHING
-// mm's Matrix_RotateZF on a matrix of the caller's, as FUN_0022ae28 (0x22AE28), inlined.
-static inline void Mtx_RotateZF(MtxF* cmf, s32 mode, f32 x) {
-    f32 sin;
-    f32 cos;
-    f32 tempX;
-    f32 tempY;
-
-    if (mode == MTXMODE_APPLY) {
-        if (x != 0) {
-            sin = sinf(x);
-            cos = cosf(x);
-
-            tempX = cmf->mf[0][0];
-            tempY = cmf->mf[0][1];
-            cmf->mf[0][0] = tempX * cos + tempY * sin;
-            cmf->mf[0][1] = tempY * cos - tempX * sin;
-
-            tempX = cmf->mf[1][0];
-            tempY = cmf->mf[1][1];
-            cmf->mf[1][0] = tempX * cos + tempY * sin;
-            cmf->mf[1][1] = tempY * cos - tempX * sin;
-
-            tempX = cmf->mf[2][0];
-            tempY = cmf->mf[2][1];
-            cmf->mf[2][0] = tempX * cos + tempY * sin;
-            cmf->mf[2][1] = tempY * cos - tempX * sin;
-        }
-    } else {
-        if (x != 0) {
-            sin = sinf(x);
-            cos = cosf(x);
-        } else {
-            sin = 0.0f;
-            cos = 1.0f;
-        }
-
-        cmf->mf[0][0] = cos;
-        cmf->mf[0][1] = -sin;
-        cmf->mf[0][2] = 0.0f;
-        cmf->mf[0][3] = 0.0f;
-        cmf->mf[1][0] = sin;
-        cmf->mf[1][1] = cos;
-        cmf->mf[1][2] = 0.0f;
-        cmf->mf[1][3] = 0.0f;
-        cmf->mf[2][0] = 0.0f;
-        cmf->mf[2][1] = 0.0f;
-        cmf->mf[2][2] = 1.0f;
-        cmf->mf[2][3] = 0.0f;
-    }
-}
-
-// 10 words off, same length: the game loads 1.0f before the call of sinf (0x31A4E0), armcc after it. It matches with
-// the sine and the cosine set to 0 and 1 first, which neither mm nor FUN_0022ae28 does: that is steering (CONTRIBUTING
-// section 6).
+// 6 words off, all loads of the three constants: the angle comes first in the game's literal pool (0x31A540), and last
+// in armcc's. It matches with mm's Matrix_RotateZF and two locals for 0 and 1, which neither mm's nor FUN_0022ae28 has.
 s32 DmChar08_OverrideLimbDraw(PlayState* play, s32 limbIndex, MtxF* mtx, Actor* thisx) {
     if ((play->csCtx.state == CS_STATE_IDLE) && (play->sceneNum == SCENE_31MISAKI) && (limbIndex == 15)) {
-        Mtx_RotateZF(mtx, MTXMODE_NEW, BINANG_TO_RAD(-0x4E20));
+        Mtx_RotateZS(mtx, -0x4E20, MTXMODE_NEW);
     }
     return false;
 }

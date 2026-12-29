@@ -5,6 +5,8 @@
  * DoorSpiral_SetupAction, func_809A2EA0 and func_809A2E08 (static); MM3D's DoorSpiral_SetupAction does not clear
  * unk14A, and func_809A2E08 copies the player's position unchanged: mm adds arg2 to y, which its one caller passes
  * as 0.0f, and the game copies y through a core register like x and z.
+ * func_809A2DB0: after mm's two statements MM3D replaces the door's two models with the ones sSpiralInfoTable names
+ * (0x2CE45C to 0x2CE4D0); FUN_00318318 is mm's func_809A2B70.
  * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6). */
 #include "game/actors/Door_Spiral/z_door_spiral.h"
 
@@ -67,6 +69,35 @@ void func_809A2FF8(DoorSpiral* self, PlayState* play) {
         transitionId = DOOR_GET_TRANSITION_ID(&self->actor);
         player->doorNext = (play->transitionActors.list[transitionId].params >> 0xA);
         func_80122F28(player);
+    }
+}
+
+void func_809A2DB0(DoorSpiral* self, PlayState* play) {
+    if (Object_IsLoaded(&play->objectCtx, self->objectSlot)) {
+        SpiralInfo* spiralInfo;
+        void* mgr;
+        ZARInfo* zarInfo;
+        u32 i;
+
+        self->actor.objectSlot = self->objectSlot;
+        FUN_00318318(self, play);
+
+        spiralInfo = &sSpiralInfoTable[self->unk148];
+        mgr = FUN_001f19e8();
+        zarInfo = &Object_GetLoadedEntry(play, self->objectSlot)->zarInfo;
+        for (i = 0; i < 2; i++) {
+            if (self->models[i] != NULL) {
+                FUN_001ee4b4(mgr, self->models[i]);
+                self->models[i] = NULL;
+            }
+            if (spiralInfo->cmbIndex[i] >= 0) {
+                void* cmb = ZARInfo_GetCMBByIndex(zarInfo, spiralInfo->cmbIndex[i], 1);
+
+                if (cmb != NULL) {
+                    self->models[i] = FUN_001fd6f4(mgr, cmb, self->actor.unk_17C);
+                }
+            }
+        }
     }
 }
 }

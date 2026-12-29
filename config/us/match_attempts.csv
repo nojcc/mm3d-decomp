@@ -14713,3 +14713,28 @@ run,address,name,outcome,words_off,reason
 56,0023a368,FUN_0023a368,match,0,mm's Player_Action_40 with both animations -1 and a count of 23
 56,004e6f5c,Player_CsAction_9,match,0,"mm's Player_CsAction_9, which passes the morph frames, -6.0f"
 56,004e8c7c,BossHakugin_DrawCrushingRocks,match,0,"mm's BossHakugin_DrawCrushingRocks on the first 36 rock effects, each with its own model and scale (0x4E8C98, 0x4E8CBC)"
+57,0023ac3c,FUN_0023ac3c,match,0,"mm's Player_Action_85, which also ends when the animation finishes (0x23ACA8)"
+57,0023d64c,FUN_0023d64c,match,0,mm's Math_ScaledStepToS with the step a share of the difference; the frame rate factor is 1.0f and the game multiplies by it (0x23D6D8)
+57,0023d798,FUN_0023d798,match,0,mm's Player_Action_39 with MM3D's frame test (0x23D7D8)
+57,001efc54,FUN_001efc54,match,0,kills the arrow unless the player's stateFlags1 has one of six flags (0x1EFC68)
+57,0025a198,FUN_0025a198,match,0,"mm's func_8088B6B0 with a water test and an action that kills in place of Actor_Kill (0x25A1C0, 0x25A1E4, 0x25A22C)"
+57,002695e4,FUN_002695e4,match,0,"mm's func_80BB2944 with animation 17, FUN_0022dc60's end test and FUN_001d17fc closing the message (0x269618, 0x2696A0, 0x269678)"
+57,0027a8c8,FUN_0027a8c8,match,0,"at the animation's end it starts FUN_002fad48's action again, or jumps once unk_01FA is 5; no mm version"
+57,002aea10,func_8095B254,match,0,"mm's func_8095B254 with a speed limit of 4.0f, a step of 2/3 and unk_3EA 9 (0x2AEA1C, 0x2AEA2C, 0x2AEA68)"
+57,002b15f8,EnSsh_Land,match,0,"mm's EnSsh_Land, unchanged"
+57,002d3c94,EnSsh_Wait,match,0,"mm's EnSsh_Wait with its two helpers inlined, unchanged"
+57,002c38d0,EnBigslime_FrozenFall,match,0,"mm's EnBigslime_FrozenFall, unchanged"
+57,002ce3d8,func_809A2DB0,match,0,"mm's func_809A2DB0, which then replaces the door's two models from sSpiralInfoTable (0x2CE45C to 0x2CE4D0)"
+57,002e52cc,EnNb_Destroy,match,0,"mm's EnNb_Destroy, which frees a skeleton, a layout and two archives where mm sets storyState"
+57,00324650,EnMag_Destroy,match,0,"frees the logo's two animation players, model, texture and request; mm's is empty"
+57,0032b308,EnWiz_Destroy,match,0,"mm's EnWiz_Destroy, which also frees the skeletons, the ten ghosts' models and two more models"
+57,002f29f0,Player_CsAction_2,match,0,"mm's Player_CsAction_2, unchanged"
+57,002ef3e8,FUN_002ef3e8,match,0,"mm's EnDs2n_OverrideLimbDraw: the turn about x by headRot.y, on the limb's matrix. Limb 16"
+57,002ef4bc,FUN_002ef4bc,match,0,"mm's EnFsn_OverrideLimbDraw without the fidget: the turn about x by headRot.y, on the limb's matrix. Limb 8"
+57,002ef588,FUN_002ef588,match,0,"mm's EnGb2_OverrideLimbDraw, on the limb's matrix and about x where mm turns about y. Limb 6"
+57,002ef854,FUN_002ef854,match,0,mm's callback changes rot; MM3D's gets the limb's matrix and turns it. Limb 9 about x by headRot.y
+57,002ef920,EnGg_OverrideLimbDraw,match,0,"mm's callback: the turn about z by unk_2E8, on the limb's matrix. Limb 7"
+57,002f0084,FUN_002f0084,match,0,"mm's EnKendoJs_OverrideLimbDraw, on the limb's matrix and about x where mm subtracts headRot.y from rot->y. Limb 8"
+57,002f0568,EnMnk_Monkey_OverrideLimbDraw,near_miss,6,"mm's callback changes rot; MM3D's gets the limb's matrix and turns it: limb 3 about x by unk_3CC, then about z by unk_3CE; 4 forms. Same length: the registers of the turn about x's first row (0x2F05BC to 0x2F05D4). It matches with 0 and 1 in two locals of the inlined Mtx_RotateXS, which mm's Matrix_RotateXS does not have: ruled steering"
+57,00327e84,EnPrz_OverrideLimbDraw,near_miss,47,"mm's callback changes rot; MM3D's gets the limb's matrix and turns it. Limb 1 about y by unk_218; 4 forms. The game has the rotation inlined, and the shared Mtx_RotateYS calls it. It matches with an inline copy of mm's Matrix_RotateYS that loads 0.0f first, which mm's does not do and no other function here needs: ruled steering"
+57,0031a4a8,DmChar08_OverrideLimbDraw,near_miss,6,"retry (0x2EF920 matches with Mtx_RotateZS, mm's Matrix_RotateZS inline): with that helper only the place of the angle in the literal pool differs (0x31A540). mm's Matrix_RotateZF matches with two locals for 0 and 1, which neither mm's nor FUN_0022ae28 has: ruled steering"

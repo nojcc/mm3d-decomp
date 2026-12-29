@@ -10,12 +10,25 @@
 extern "C" {
 #endif
 
+struct EnArrow;
+
+typedef void (*EnArrowActionFunc)(struct EnArrow*, PlayState*);
+
 typedef struct EnArrow {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x318];
+    /* 0x1F8 */ SkelAnime skelAnime;
+    /* 0x284 */ char unk_284[0x28C];
     /* 0x510 */ u8 unk_260; // timer in OoT
     /* 0x511 */ u8 unk_261; // hitFlags in OoT
+    /* 0x512 */ u8 unk_262; // mm's name, after its offset there
+    /* 0x513 */ char unk_513[0x11];
+    /* 0x524 */ EnArrowActionFunc actionFunc;
 } EnArrow;
+
+void FUN_001efc54(EnArrow* self, PlayState* play); // 0x1EFC54
+void FUN_0025a198(EnArrow* self, PlayState* play); // 0x25A198, mm's func_8088B6B0
+void FUN_002b42b4(EnArrow* self, PlayState* play); // 0x2B42B4
+void FUN_003184f4(EnArrow* self, PlayState* play); // 0x3184F4, mm's func_8088AA98
 
 #ifdef __cplusplus
 }

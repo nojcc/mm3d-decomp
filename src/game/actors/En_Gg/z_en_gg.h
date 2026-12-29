@@ -19,7 +19,8 @@ typedef struct EnGg {
     /* 0xC88 */ EnGgActionFunc actionFunc;
     /* 0xC8C */ char unk_C8C[0x1E];
     /* 0xCAA */ s16 animIndex;
-    /* 0xCAC */ char unk_CAC[0x20];
+    /* 0xCAC */ s16 unk_2E8; // mm's name, after its offset there
+    /* 0xCAE */ char unk_CAE[0x1E];
     /* 0xCCC */ u8 unk_308; // mm's name, after its offset there
 } EnGg;
 

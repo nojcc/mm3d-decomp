@@ -7,8 +7,10 @@
  * func_80BC06C4 is static: MM3D inlines it. func_80BC0EAC sets its timer to 30 (mm's 20) and stores the
  * action before clearing the script position; its flags are the halfword at 0x650 (bits 0x20 and 0x400), not
  * stateFlags at 0xBC0. func_80BC0978 uses those same flags, and its end-frame test is FUN_0022dc60.
- */
+ * EnNb_Destroy: MM3D frees a skeleton, a layout and two layout archives (0x2E52E8, 0x2E5330 to 0x2E5358) where mm sets
+ * storyState. */
 #include "game/actors/En_Nb/z_en_nb.h"
+#include "z3Dlayout.h"
 
 extern "C" {
 
@@ -120,6 +122,23 @@ void func_80BC08E0(EnNb* self, PlayState* play) {
         EnNb_ChangeAnim(self, EN_NB_ANIM_1);
         self->talkFlags &= ~0x400;
         self->unk_284++;
+    }
+}
+
+void EnNb_Destroy(Actor* thisx, PlayState* play) {
+    EnNb* self = (EnNb*)thisx;
+    u32 i;
+
+    Collider_DestroyCylinder(play, &self->collider);
+    FUN_001fd148(&self->skelAnime);
+
+    LayoutManager& layoutMgr = LayoutManager::Get();
+
+    if (self->unk_68C != NULL) {
+        layoutMgr.Destroy(self->unk_68C);
+    }
+    for (i = 0; i < ARRAY_COUNT(self->unk_684); i++) {
+        layoutMgr.Free(self->unk_684[i]);
     }
 }
 }

@@ -16,7 +16,8 @@ typedef void (*Boss01ActionFunc)(struct Boss01*, PlayState*);
 typedef struct Boss01 {
     /* 0x0000 */ Actor actor;
     /* 0x01F8 */ s16 frameCounter;
-    /* 0x01FA */ char unk_01FA[0x6];
+    /* 0x01FA */ u8 unk_01FA; // FUN_002fad48 clears it
+    /* 0x01FB */ char unk_01FB[0x5];
     /* 0x0200 */ u8 shouldPerformFallingSlash; // mm's union; the falling slash is state 4
     /* 0x0201 */ char unk_0201[0x1];
     /* 0x0202 */ s16 timers[3];
@@ -51,6 +52,10 @@ typedef struct Boss01 {
     /* 0x13DC */ char unk_13DC[0x844];
     /* 0x1C20 */ f32 bugDrawDmgEffScale;
     /* 0x1C24 */ f32 bugDrawDmgEffAlpha;
+    /* 0x1C28 */ char unk_1C28[0x6E5];
+    /* 0x230D */ u8 unk_230D;
+    /* 0x230E */ char unk_230E[0x6];
+    /* 0x2314 */ f32 unk_2314;
 } Boss01;
 
 // From mm's z_boss_01.c.
@@ -93,6 +98,8 @@ void Boss01_Run(Boss01* self, PlayState* play);                                 
 void Boss01_Jump(Boss01* self, PlayState* play);                                       // 0x55B26C
 void Boss01_JumpLand(Boss01* self, PlayState* play);                                   // 0x2A6EAC
 void Boss01_Bug_Dead(Boss01* self, PlayState* play);                                   // 0x2C1DE8
+void FUN_0027a8c8(Boss01* self, PlayState* play);                                      // 0x27A8C8
+void FUN_002fad48(Boss01* self, PlayState* play, s32 arg2);                            // 0x2FAD48
 void FUN_00280148(Boss01* self, PlayState* play);                                      // 0x280148
 
 #ifdef __cplusplus

@@ -54,6 +54,7 @@
 // func_80938444's growing sound (ObjBean); the N64 game's passes NA_SE_PL_PLANT_GROW_UP - SFX_FLAG.
 #define NA_SE_PL_PLANT_GROW_UP 0x10000C7
 #define NA_SE_PL_CATCH_BOOMERANG 0x1000037 // mm's 0x836, as FUN_0023121c plays it
+#define NA_SE_PL_THROW 0x100003B           // mm's 0x83A, as FUN_0023d798 plays it
 // EffectSsEnFire_SpawnVec3f's ignition sound; the N64 game's 0x2822.
 #define NA_SE_EV_FLAME_IGNITION 0x1000278
 #define NA_SE_EV_BOMBERS_WALK 0x1000382

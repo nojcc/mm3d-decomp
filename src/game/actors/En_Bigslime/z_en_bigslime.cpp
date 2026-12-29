@@ -7,7 +7,8 @@
  * EnBigslime_SetupCutscene.
  * EnBigslime_ThrowMinislime, with EnBigslime_GekkoSfxOutsideBigslime (static: MM3D inlines it): Animation_OnFrame at
  * frame 27 is FUN_004cfac0 at 40.5 and 2/3 speed (0x3BCA68), and EnBigslime_SetupJumpGekko is FUN_0037ca7c
- * (0x3BCAC8), whose jump timer is 150 (mm's 100). */
+ * (0x3BCAC8), whose jump timer is 150 (mm's 100).
+ * EnBigslime_FrozenFall: unchanged; FUN_0040d554 is mm's EnBigslime_BreakIntoMinislime. */
 #include "game/actors/En_Bigslime/z_en_bigslime.h"
 #include "game/actors/En_Minislime/z_en_minislime.h"
 
@@ -77,6 +78,24 @@ void EnBigslime_ThrowMinislime(EnBigslime* self, PlayState* play) {
         jumpTimerStored = self->jumpTimer; // Stores jumpTimer so it doesn't get overwritten back to 150
         FUN_0037ca7c(self);
         self->jumpTimer = jumpTimerStored;
+    }
+}
+
+void EnBigslime_FrozenFall(EnBigslime* self, PlayState* play) {
+    s32 i;
+
+    for (i = 0; i < BIGSLIME_NUM_RING_FACES; i++) {
+        if (self->bigslimeCollider[i].base.atFlags & AT_HIT) {
+            break;
+        }
+    }
+
+    if (i != BIGSLIME_NUM_RING_FACES) {
+        func_800B8D50(play, &self->actor, 7.0f, self->actor.yawTowardsPlayer, 5.0f, 0x10);
+    }
+
+    if (self->actor.bgCheckFlags & BGCHECKFLAG_GROUND) {
+        FUN_0040d554(self, play);
     }
 }
 }
