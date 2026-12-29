@@ -14,6 +14,7 @@ struct EnDekunuts;
 #define ENDEKUNUTS_BODYPART_MAX 8
 #define ENDEKUNUTS_GET_FF00_0 0
 #define ENDEKUNUTS_GET_FF00_1 1
+#define ENDEKUNUTS_GET_FF00_2 2
 
 typedef void (*EnDekunutsActionFunc)(struct EnDekunuts*, PlayState*);
 
@@ -44,6 +45,7 @@ typedef struct EnDekunuts {
 #define DEKU_SCRUB_ANIM_DIE ((struct AnimationHeader*)3)    // mm's gDekuScrubDieAnim, an index
 #define DEKU_SCRUB_ANIM_DAMAGE_LAST_FRAME 21                // mm's Animation_GetLastFrame(&gDekuScrubDamageAnim)
 #define DEKU_SCRUB_ANIM_RUN 9                               // mm's gDekuScrubRunAnim, an index
+#define DEKU_SCRUB_ANIM_LOOK_AROUND 5                       // mm's gDekuScrubLookAroundAnim, an index
 #define DEKU_SCRUB_ANIM_UP ((struct AnimationHeader*)6)     // mm's gDekuScrubUpAnim, an index
 #define DEKU_SCRUB_ANIM_PANTING 7                           // mm's gDekuScrubPantingAnim, an index
 #define DEKU_SCRUB_ANIM_IDLE ((struct AnimationHeader*)8)   // mm's gDekuScrubIdleAnim, an index
@@ -64,6 +66,7 @@ void func_808BE358(EnDekunuts* self, PlayState* play); // 0x279BF0
 void func_808BE3FC(EnDekunuts* self, PlayState* play); // 0x565F4C
 void func_808BDA4C(EnDekunuts* self, PlayState* play); // 0x27406C
 void func_808BD8D8(EnDekunuts* self, PlayState* play); // 0x37A170
+void func_808BD7D4(EnDekunuts* self, PlayState* play); // 0x37DF34
 void func_808BD870(EnDekunuts* self);                  // 0x46C61C
 void func_808BD428(EnDekunuts* self);                  // 0x3BC5D0
 void func_808BD49C(EnDekunuts* self, PlayState* play); // 0x2A682C

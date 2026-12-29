@@ -14,7 +14,8 @@
  * func_80AD3C94 inlines func_80AD4A78 (static). func_80AD4298 is at 0x371470. func_80AD4FE4 calls
  * SkelAnime_Update and skips the ground check in SCENE_20SICHITAI, as mm does.
  * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6).
- */
+ * func_80AD3A24 waits for the end of the animation (FUN_0022dc60 with a step of 2/3, 0x246E74, and
+ * SkelAnime_GetEndFrame, whose load armlink puts in place of the call, 0x246E68) where mm counts unk_3AE down. */
 #include "game/actors/En_Trt2/z_en_trt2.h"
 
 extern "C" {
@@ -66,21 +67,17 @@ static void func_80AD46F8(EnTrt2* self) {
     }
 }
 
-#ifdef NON_MATCHING
-// 18 words off, 1 word short: the game reads skelAnime.unk_3C.endFrame through &skelAnime (add, vldr) and forms
-// &skelAnime again for the call, as EnPoh and EnDekubaba read their play speed; an inline getter does not reproduce it.
 void func_80AD3A24(EnTrt2* self, PlayState* play) {
     func_80AD46F8(self);
     if (self->actor.speed > 0.05f) {
         Math_ApproachF(&self->actor.speed, 0.0f, 0.2f, 1.0f);
-    } else if (FUN_0022dc60(&self->skelAnime, self->skelAnime.unk_3C.endFrame, 2.0f / 3)) {
+    } else if (FUN_0022dc60(&self->skelAnime, SkelAnime_GetEndFrame(&self->skelAnime), 2.0f / 3)) {
         self->unk_FEE = FUN_001f7488(100, 50);
         EnTrt2_ChangeAnim(&self->skelAnime, sEnTrt2AnimationInfo, TRT2_ANIM_HOVER);
         self->unk_FF2 = 4;
     }
     Actor_MoveWithGravity(&self->actor);
 }
-#endif
 
 void func_80AD3CEC(EnTrt2* self, PlayState* play) {
     u8 talkState = Message_GetState(&play->msgCtx);

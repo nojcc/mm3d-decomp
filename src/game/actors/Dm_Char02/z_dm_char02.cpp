@@ -37,8 +37,8 @@ void DmChar02_HandleCutscene(DmChar02* self, PlayState* play) {
     u8 changeAnim = true;
     s32 cueChannel;
 
-    if (Cutscene_IsCueInChannel(play, 131)) {
-        cueChannel = Cutscene_GetCueChannel(play, 131);
+    if (Cutscene_IsCueInChannel(play, CS_CMD_ACTOR_CUE_131)) {
+        cueChannel = Cutscene_GetCueChannel(play, CS_CMD_ACTOR_CUE_131);
         if (play->csCtx.curFrame == play->csCtx.actorCues[cueChannel]->startFrame) {
             switch (play->csCtx.actorCues[cueChannel]->id) {
                 default:

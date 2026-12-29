@@ -2337,6 +2337,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0022a628,FUN_0022a628,,,
 0022a690,FUN_0022a690,,,
 0022a96c,FUN_0022a96c,,,
+0022ac64,FUN_0022ac64,,func_808477D0,"mm's body with MM3D's flag"
 0022ae28,FUN_0022ae28,,Matrix_RotateZF,"mm's Matrix_RotateZF on a matrix of the caller's"
 0022af3c,FUN_0022af3c,,,
 0022af58,FUN_0022af58,,,
@@ -2349,6 +2350,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0022bd10,Player_UpperAction_5,,,
 0022bfa4,Player_UpdateHostileLockOn,,,
 0022c228,func_800B1210,,,
+0022c284,FUN_0022c284,,Player_Anim_PlayOnce,"mm's body"
 0022c2f0,Math3D_Vec3f_DistXYZ,,,
 0022c2f4,Math_Vec3f_DistXYZ,,,
 0022c328,Math_Vec3f_DistXYZAndStoreDiff,,,
@@ -4631,6 +4633,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00389404,func_80BC0978,,,
 00389494,EnTest3_HandleTalk_Wait,,,
 003895ec,ObjUm_UpdatePath,
+003898b0,FUN_003898b0,,EnWallmas_OverrideLimbDraw,"mm's body, and EnWallmas_Draw passes it to SkelAnime_DrawOpa where mm passes EnWallmas_OverrideLimbDraw"
 00389958,FUN_00389958,,,
 00389a14,Actor_GetPlayerImpact,,,
 00389a78,Actor_HasParent,,,
@@ -7311,6 +7314,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 004eeb68,func_809C5B1C,,,
 004eebf4,FUN_004eebf4,,,
 004eec94,EnBigpo_RevealedFireIdle,,,
+004eed10,FUN_004eed10,,func_80AED898,"mm's body"
 004eeda8,MsgEvent_CheckQuestItem,,,
 004eedf4,FUN_004eedf4,,MsgEvent_CheckHuman,"byte match with this counterpart; ambiguous: 4 zeldaret functions and 4 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 004eee24,FUN_004eee24,,MsgEvent_CheckGoron,"byte match with this counterpart; ambiguous: 4 zeldaret functions and 4 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"

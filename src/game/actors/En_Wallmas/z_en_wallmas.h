@@ -58,11 +58,15 @@ typedef struct EnWallmas {
     /* 0x8DC */ ColliderCylinder collider;
 } EnWallmas;
 
-void EnWallmas_Init(Actor* thisx, PlayState* play);                 // 0x405818
-void EnWallmas_Destroy(Actor* thisx, PlayState* play);              // 0x405B04
-void EnWallmas_Draw(Actor* thisx, PlayState* play);                 // 0x4637B4
-void EnWallmas_TimerInit(EnWallmas* self, PlayState* play);         // 0x30BE94
-void EnWallmas_TakePlayer(EnWallmas* self, PlayState* play);        // 0x24DC60
+void EnWallmas_Init(Actor* thisx, PlayState* play);                        // 0x405818
+void EnWallmas_Destroy(Actor* thisx, PlayState* play);                     // 0x405B04
+void EnWallmas_Draw(Actor* thisx, PlayState* play);                        // 0x4637B4
+s32 FUN_003898b0(PlayState* play, s32 limbIndex, MtxF* mtx, Actor* thisx); // 0x3898B0, mm's EnWallmas_OverrideLimbDraw
+void EnWallmas_TimerInit(EnWallmas* self, PlayState* play);                // 0x30BE94
+void EnWallmas_TakePlayer(EnWallmas* self, PlayState* play);               // 0x24DC60
+
+extern f32 D_00686DFC[]; // mm's sYOffsetPerForm
+
 void EnWallmas_WaitForProximity(EnWallmas* self, PlayState* play);  // 0x251188
 void EnWallmas_Damage(EnWallmas* self, PlayState* play);            // 0x279724
 void EnWallmas_Walk(EnWallmas* self, PlayState* play);              // 0x27B644

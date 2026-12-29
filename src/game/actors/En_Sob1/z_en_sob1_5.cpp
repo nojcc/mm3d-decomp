@@ -8,7 +8,9 @@
  * FUN_0036fc14 is mm's EnSob1_EndWalk, with EnSob1_GetDistSqAndOrient and EnSob1_ChangeAnim inlined (static here).
  * MM3D's: the last frame is FUN_00240c08 of the walk by its index, 3 (0x36FC48); it is divided by the play speed as a
  * float, where mm cuts the speed to an s16 (0x36FC5C); the same footsteps as in EnSob1_Walk (0x36FD14 to 0x36FD58); the
- * animation change is FUN_0046bf8c and clears unk_89 (0x36FDD8); and the next action is FUN_0026992c (0x36FDDC). */
+ * animation change is FUN_0046bf8c and clears unk_89 (0x36FDD8); and the next action is FUN_0026992c (0x36FDDC).
+ * FUN_0036fc14 also reads the skeleton's object at +0x3C through one reference: the game forms its address at the top
+ * (0x36FC30). */
 #include "game/actors/En_Sob1/z_en_sob1.h"
 
 extern "C" {

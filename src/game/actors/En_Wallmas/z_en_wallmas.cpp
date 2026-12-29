@@ -46,6 +46,8 @@ void EnWallmas_Die(EnWallmas* self, PlayState* play) {
 
 #define NA_SE_EN_FALL_AIM 0x10004F8
 #define NA_SE_EN_FALL_UP 0x10004F9
+#define NA_SE_EN_FALL_CATCH 0x10004FA
+#define NA_SE_VO_LI_TAKEN_AWAY 0x1000805
 
 static void EnWallmas_SetupWalk(EnWallmas* self) {
     FUN_00516e28(&self->skelAnime, WALLMASTER_ANIM_WALK, 3.0f);
@@ -316,4 +318,56 @@ void EnWallmas_Destroy(Actor* thisx, PlayState* play) {
     FUN_001fd148(&self->skelAnime);
     func_0048E654(&self->model);
 }
+
+#ifdef NON_MATCHING
+// 3 words off, one of them the load armlink puts in place of SkelAnime_GetEndFrame (0x24DD98): the two loads of the
+// player's height and the offset are in each other's registers (0x24DD74, 0x24DD7C). With the sum the other way round
+// it matches, but nothing shows that. MM3D's: unk_28D, set at the end of the animation, picks the branch (0x24DC80,
+// 0x24DDB0).
+void EnWallmas_TakePlayer(EnWallmas* self, PlayState* play) {
+    Player* player = GET_PLAYER(play);
+
+    FUN_004cfab0(&self->skelAnime);
+    if (self->unk_28D) {
+        CopyF32(&player->actor.world.pos.x, &self->actor.world.pos.x);
+        CopyF32(&player->actor.world.pos.z, &self->actor.world.pos.z);
+
+        if (self->timer < 0) {
+            self->actor.world.pos.y += 2.0f * 2 / 3;
+        } else {
+            self->actor.world.pos.y += 10.0f * 2 / 3;
+        }
+
+        player->actor.world.pos.y = self->actor.world.pos.y - D_00686DFC[GET_PLAYER_FORM];
+        if (self->timer == -12) {
+            Player_PlaySfx(player, player->ageProperties->voiceSfxIdOffset + NA_SE_VO_LI_TAKEN_AWAY);
+        }
+
+        if (self->timer == 0) {
+            Actor_PlaySfx(&self->actor, NA_SE_EN_FALL_UP);
+        }
+
+        self->timer += 2;
+    } else {
+        if (FUN_004cfac0(&self->skelAnime, 1.0f, 2.0f / 3)) {
+            Player_PlaySfx(player, player->ageProperties->voiceSfxIdOffset + NA_SE_VO_LI_DAMAGE_S);
+            Actor_PlaySfx(&self->actor, NA_SE_EN_FALL_CATCH);
+        }
+
+        Math_StepToF(&self->actor.world.pos.y, D_00686DFC[GET_PLAYER_FORM] + player->actor.world.pos.y, 5.0f);
+
+        if (FUN_004cfac0(&self->skelAnime, SkelAnime_GetEndFrame(&self->skelAnime), 2.0f / 3)) {
+            self->unk_28D = 1;
+        }
+    }
+
+    Math_StepToF(&self->actor.world.pos.x, player->actor.world.pos.x, 3.0f);
+    Math_StepToF(&self->actor.world.pos.z, player->actor.world.pos.z, 3.0f);
+
+    if (self->timer == 2) {
+        Audio_PlaySfx(NA_SE_OC_ABYSS);
+        func_80169FDC(play);
+    }
+}
+#endif
 }

@@ -91,6 +91,7 @@ typedef struct EnDinofos {
 
 // mm's gDinolfosJumpAnim and gDinolfosAttackAnim, indices
 #define EN_DINOFOS_ANIM_WALK ((struct AnimationHeader*)0) // mm's gDinolfosWalkAnim
+#define EN_DINOFOS_ANIM_LAND ((struct AnimationHeader*)1) // mm's gDinolfosLandAnim
 #define EN_DINOFOS_ANIM_JUMP ((struct AnimationHeader*)5)
 #define EN_DINOFOS_ANIM_ATTACK ((struct AnimationHeader*)6)
 #define EN_DINOFOS_ANIM_IDLE ((struct AnimationHeader*)7)       // mm's gDinolfosIdleAnim

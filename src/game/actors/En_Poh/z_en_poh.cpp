@@ -7,7 +7,9 @@
  * (FUN_004f7144) where mm's sets 2. func_80B2C9B8 bobs at 2/3 of mm's angle step per frame (unk_18D * 2.0f / 3.0f
  * * 0x800 where mm's has unk_18D * 0x800) and restarts unk_18D at 48 where mm's restarts it at 32.
  * func_80B2F37C (NON_MATCHING) draws MM3D's models: the lantern's light glow then model at modelMtx, or the soul
- * model at a copy of modelMtx turned to face the camera (an inlined three-row Y rotation, as EnPametfrog_Draw's). */
+ * model at a copy of modelMtx turned to face the camera (an inlined three-row Y rotation, as EnPametfrog_Draw's).
+ * func_80B2D140 reads the play speed with SkelAnime_GetPlaySpeed, whose load armlink puts in place of the call
+ * (0x253210). */
 #include "game/actors/En_Poh/z_en_poh.h"
 
 extern "C" {
@@ -455,9 +457,6 @@ void func_80B2CBBC(EnPoh* self, PlayState* play) {
 }
 #endif
 
-#ifdef NON_MATCHING
-// 2 words short: the game reads the play speed as a float through &skelAnime (add, vldr, vmov) where this loads its
-// bits with one ldr.
 void func_80B2D140(EnPoh* self, PlayState* play) {
     if (FUN_004cfab0(&self->skelAnime)) {
         self->unk_197 = 255;
@@ -468,12 +467,11 @@ void func_80B2D140(EnPoh* self, PlayState* play) {
         self->unk_197 = (FUN_004ab850(&self->skelAnime) - 10.0f) * 0.05f * 255.0f;
     }
 
-    if ((self->skelAnime.unk_3C.playSpeed < 0.5f) && (self->actor.xzDistToPlayer < 280.0f)) {
+    if ((SkelAnime_GetPlaySpeed(&self->skelAnime) < 0.5f) && (self->actor.xzDistToPlayer < 280.0f)) {
         Actor_PlaySfx(&self->actor, NA_SE_EN_STALKIDS_APPEAR);
         FUN_004f7144(&self->skelAnime, 1.5f);
     }
 }
-#endif
 
 #ifdef NON_MATCHING
 // 17 words off: the 0 that clears skelAnime.unk_89 and unk_18E is kept in r6 across both branches where the game sets

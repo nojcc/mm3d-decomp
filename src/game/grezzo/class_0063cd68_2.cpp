@@ -1,7 +1,8 @@
 /* armcc 5.04 b82 matched TU. */
 /* Unk63CD68::FUN_00602ea8 (0x602EA8): closes the object at vtable 0x63CD68: gives its layout back, takes its listed
- * object off the list and frees it, and clears the fields its constructor clears. No assert string names the file, so
- * the name is a placeholder. No zeldaret counterpart.
+ * object off the list and frees it, and clears the fields its constructor clears. FUN_00602890's allocation names
+ * the source file, ExtraPadCheckDialog.cpp (line 127, 0x60290C); nothing names the class, so its name is a placeholder.
+ * No zeldaret counterpart.
  * FUN_00602890 (0x602890) opens it: makes the popup window's layout and the object it lists. The game stores that
  * object's address before constructing it (0x602920), and OptionsScreen_Init does the same (0x5A3D7C). */
 #include "grezzo/class_0063a708.h"

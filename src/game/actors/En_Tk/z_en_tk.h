@@ -12,6 +12,19 @@ extern "C" {
 #define NA_SE_EV_DIG_UP 0x100031E     // mm's 0x28C8 at the environment bank's offset
 #define NA_SE_EN_GOLON_WALK 0x1000520 // mm's 0x38B8 at the enemy bank's offset
 
+// mm's enum, of D_00686024 (mm's sAnimationSpeedInfo), which has a ninth entry in MM3D
+typedef enum EnTkAnimation {
+    /* -1 */ ENTK_ANIM_NONE = -1,
+    /*  0 */ ENTK_ANIM_0,
+    /*  1 */ ENTK_ANIM_1,
+    /*  2 */ ENTK_ANIM_2,
+    /*  3 */ ENTK_ANIM_3,
+    /*  4 */ ENTK_ANIM_4,
+    /*  5 */ ENTK_ANIM_5,
+    /*  6 */ ENTK_ANIM_6,
+    /*  7 */ ENTK_ANIM_7
+} EnTkAnimation;
+
 struct EnTk;
 
 typedef void (*EnTkActionFunc)(struct EnTk*, PlayState*);
@@ -34,13 +47,17 @@ typedef struct EnTk {
     /* 0xCB0 */ s32 animIndex;
     /* 0xCB4 */ char unk_CB4[0x8];
     /* 0xCBC */ s16 unk_2E4;
-    /* 0xCBE */ char unk_CBE[0x3A];
+    /* 0xCBE */ char unk_CBE[0x30];
+    /* 0xCEE */ s16 unk_316;
+    /* 0xCF0 */ char unk_CF0[0x8];
     /* 0xCF8 */ f32 animCurFrame;
     /* 0xCFC */ Vec3f unk_324[6];
     /* 0xD44 */ s32 unk_36C;
 } EnTk;
 
 void func_80AECA90(EnTk* self, PlayState* play);   // 0x27629C
+void FUN_004eed10(EnTk* self, PlayState* play);    // 0x4EED10, mm's func_80AED898
+void FUN_004af728(EnTk* self, PlayState* play);    // 0x4AF728, mm's func_80AED940
 void FUN_004e7b60(EnTk* self, PlayState* play);    // 0x4E7B60, mm's func_80AEDE10
 void func_80AEE4D0(EnTk* self, PlayState* play);   // 0x3BD6C4
 void FUN_003bbc10(EnTk* self, PlayState* play);    // 0x3BBC10, mm's func_80AEE6B8

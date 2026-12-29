@@ -6,7 +6,8 @@
  * position a member at a time with CopyF32, x, z, then y (0x24C04C to 0x24C060); func_808D0C14 is FUN_00443f30
  * (0x24C19C); the timers are 75 and 2250 (mm 50 and 1500), 20 to 30 frames a second (0x24C1A0, 0x24C1E4); the
  * animations are indices, 2 for gWallmasterJumpAnim, whose last frame is FUN_00240c0c (0x24C164), and 10 for
- * gWallmasterIdleAnim, through FUN_0050f550 (0x24C1D8); and the skeleton update is FUN_004cfab0. */
+ * gWallmasterIdleAnim, through FUN_0050f550 (0x24C1D8); and the skeleton update is FUN_004cfab0.
+ * func_808D08D0 sets unk_190 to 60 (mm 40; 0x24C208). */
 #include "game/actors/En_Floormas/z_en_floormas.h"
 
 extern "C" {

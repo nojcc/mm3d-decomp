@@ -25,7 +25,7 @@ static void DmChar04_ChangeAnim(SkelAnime* skelAnime, AnimationInfo* animInfo, u
 }
 
 void FUN_002cd9ec(DmChar04* self, PlayState* play) {
-    u16 cueType = 113 + self->actor.params;
+    u16 cueType = CS_CMD_ACTOR_CUE_113 + self->actor.params;
 
     if (Cutscene_IsCueInChannel(play, cueType)) {
         s32 cueChannel = Cutscene_GetCueChannel(play, cueType);

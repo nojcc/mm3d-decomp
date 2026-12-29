@@ -41,6 +41,7 @@
 #define PLAYER_LOOK_GYRO 0x1         // the gyroscope sets focus.rot; stays set after the look ends
 #define PLAYER_LOOK_FIRST_PERSON 0x2 // the player's draw sets it each frame the view is first person
 #define PLAYER_LOOK_200 0x200        // FUN_0046bf94 sets it
+#define PLAYER_LOOK_200000 0x200000  // FUN_0022ac64 sets it as A or B is pressed and clears it at the next call
 #define PLAYER_LOOK_1000 0x1000      // FUN_0023121c sets these two
 #define PLAYER_LOOK_20000000 0x20000000
 
@@ -305,7 +306,9 @@ typedef struct BlureColors {
 typedef struct PlayerStatics {
     /* 0x000 */ char unk_000[0x54];
     /* 0x054 */ f32 waterSpeedFactor; // mm's sWaterSpeedFactor
-    /* 0x058 */ char unk_058[0x1D4];
+    /* 0x058 */ char unk_058[0xF0];
+    /* 0x148 */ f32 unk_148; // FUN_0022ac64's top speed for the animation
+    /* 0x14C */ char unk_14C[0xE0];
     /* 0x22C */ s32 upperBodyIsBusy; // mm's sUpperBodyIsBusy (Player_TryActionInterrupt)
     /* 0x230 */ s32 floorType;       // mm's sPlayerFloorType
     /* 0x234 */ char unk_234[0x24];
