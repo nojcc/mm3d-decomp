@@ -153,6 +153,22 @@ typedef struct OcarinaStaff {
     /* 0x2 */ u8 pos;   // original name: "locate"
 } OcarinaStaff;         // size = 0x3
 
+// From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64ocarina.h.
+typedef struct OcarinaNote {
+    /* 0x0 */ u8 pitch;
+    /* 0x2 */ u16 length;
+    /* 0x4 */ u8 volume;
+    /* 0x5 */ u8 vibrato;
+    /* 0x6 */ s8 bend;
+    /* 0x7 */ u8 bFlat4Flag;
+} OcarinaNote; // size = 0x8
+
+#define OCARINA_PITCH_NONE 0xFF
+
+#ifdef __cplusplus
+extern "C" OcarinaNote D_006A1886[OCARINA_SONG_MAX][20]; // mm's sOcarinaSongNotes
+#endif
+
 #ifdef __cplusplus
 struct OcarinaMgrUnk00Owner;
 
@@ -200,7 +216,7 @@ class OcarinaMgr {
     void FUN_005a064c(s32 arg);                                  // 0x5A064C
     void FUN_005a0700(void);                                     // 0x5A0700
     void FUN_005a070c(s32 arg);                                  // 0x5A070C
-    void FUN_005a0754(s32 arg0, s32 arg1);                       // 0x5A0754
+    void FUN_005a0754(u32 ocarinaFlags, u8 start);               // 0x5A0754
     void FUN_005a07ec(s32 arg);                                  // 0x5A07EC
     void FUN_005a0814(s32 arg0, s32 arg1);                       // 0x5A0814
 
@@ -229,7 +245,12 @@ class OcarinaMgr {
     /* 0x69 */ u8 unk_69;
     /* 0x6A */ char unk_6A[0x1D];
     /* 0x87 */ u8 unk_87;
-    /* 0x88 */ char unk_88[0xC8];
+    /* 0x88 */ char unk_88[0x8];
+    /* 0x90 */ u8 unk_90; // mm's sMusicStaffNumNotesPerTest
+    /* 0x91 */ u8 unk_91; // mm's sOcarinaStaffPlayingPos
+    /* 0x92 */ char unk_92[0x16];
+    /* 0xA8 */ u16 unk_A8[OCARINA_SONG_MAX]; // mm's sMusicStaffPos
+    /* 0xD8 */ char unk_D8[0x78];
     /* 0x150 */ u32 unk_150[OCARINA_SONG_MAX]; // cleared by 0x1CA3E4 and the constructor
     /* 0x1B0 */ char unk_1B0[0x10];
     /* 0x1C0 */ u8 unk_1C0;

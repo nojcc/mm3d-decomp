@@ -15005,3 +15005,30 @@ run,address,name,outcome,words_off,reason
 68,00160480,FUN_00160480,near_miss,70,makes the light context's draw list and sampler; no counterpart in mm; 3 forms. The game copies the sampler's description through float registers first (0x160564)
 68,00219148,FUN_00219148,near_miss,17,"mm's Player_Action_24; 4 forms. The game tests the floor type's two limits one after the other (0x219198). It matches with mm's test split into two ifs, whose only reason is the generated code, so that form is ruled out"
 68,001fb9f8,FUN_001fb9f8,near_miss,16,mm's Player_Action_60; 8 forms. The game tests the held buttons with BICS (0x1FBA34)
+69,001ef0a0,FUN_001ef0a0,match,0,"mm's Player_Action_33 with func_8082DC64, func_8083B32C and func_80839E74 inlined; the animations are numbers (0x1EF0E0) and the interrupt's frames are 3 (0x1EF0F8)"
+69,00230e44,FUN_00230e44,match,0,"mm's func_808482E0; texts 0x1C and 0x1D queue events for the notebook first (0x230EA4), and nextCutsceneIndex is set after the transition (0x230FE8)"
+69,002a731c,FUN_002a731c,match,0,"plays two animations to their ends, then spawns actor 0x1CE in pairs until its timer ends or unk_EB5 is set; no counterpart in mm was found"
+69,002d58ac,func_80A875AC,match,0,"mm's func_80A875AC; the animation's end is tested at 2/3 speed (0x2D59E0), and unk_34E is left alone at the end (0x2D59B4)"
+69,004a4bc8,EnScopecrow_Draw,match,0,mm's EnScopecrow_Draw; SkelAnime_DrawOpa draws the skeleton at the actor's modelMtx (0x4A4BE8)
+69,005a9954,FUN_005a9954,match,0,"the position FUN_00180404 gives for the sound of a handle, or -1 when it has none"
+69,004e7804,FUN_004e7804,match,0,"the action func_80C06870 sets: waits for its cutscene, starts it and goes on to FUN_0046bedc"
+69,0039a838,FUN_0039a838,match,0,"mm's func_80B51B40 with func_80B50710 and func_80B51398 inlined; no magic is added (0x39A8F0), and flag 2 is cleared for animation 9 too (0x39A898)"
+69,00553df0,FUN_00553df0,match,0,"mm's func_80992E0C; unk_1004 counts down once the animation has ended, before the drop (0x553E98), and the timer is 38 (0x553FAC)"
+69,0055b904,FUN_0055b904,near_miss,45,mm's func_80991C80 for 30 frames a second; 3 forms. The game extends the turn's value twice (0x55BAF0) and has other float registers (0x55BA8C)
+69,00511e58,EnHorse_Reverse,near_miss,61,mm's EnHorse_Reverse with sEnHorseCsParams.turnYaw as the limit of the turn; 4 forms. The game has the code after the tests before them (0x511F34) and multiplies the turn by a loaded 1.0 (0x511F48)
+69,00245d48,EnHorse_CsJump,near_miss,191,"mm's EnHorse_CsJump with EnHorse_CsMoveToPoint and EnHorse_RotateToPoint inlined, and turnYaw as an s32, which EnHorse_Reverse loads as a word (0x511F4C). The game reads the turn's rate without its sign (0x245DBC), which moves the words after it"
+69,00235484,FUN_00235484,near_miss,28,mm's func_808400CC with func_80840094 inlined; 5 forms. How skelAnime.unk_3C.unk_22 is saved and put back differs (0x2354BC)
+69,00219ba0,FUN_00219ba0,near_miss,12,"like mm's Player_PlayAnimSfx, over four entries that are cleared once played; 3 forms. Two registers (0x219BA4) and those of type 2's sum (0x219CA8) differ"
+69,004bfbfc,FUN_004bfbfc,near_miss,28,"mm's ObjWarpstone_Update with the save's states in unk_267; 6 forms. Two registers differ, and the order in which the entrances are copied and indexed (0x4BFD3C)"
+69,003b8094,FUN_003b8094,near_miss,13,"takes the hit on its cylinder, starts the next action and works out its push; 4 forms. The game shares one call of Actor_PlaySfx (0x3B81B8) and stores 23 after a load (0x3B80C4)"
+69,004dbe40,ObjGrassCarry_Draw,near_miss,3,"mm's ObjGrassCarry_Draw with the actor's model; 2 distinct forms. The game loads the model through a second register (0x4DBE44). It matches with thisx and self mixed, whose only reason is the generated code"
+69,00483438,EnWarpTag_Draw,near_miss,3,"mm's EnWarpTag_Draw with the actor's model; 1 distinct form, as the others compile to the same code. The game loads the model through a second register (0x48343C)"
+69,004e5ef4,func_80C06870,near_miss,11,"mm's func_80C06870, which queues its cutscene and calls FUN_004e7804 at once (0x4E5F6C); 7 forms. The registers of the actor and of the save data are the other way round"
+69,00363f2c,EnPart_Init,near_miss,16,EnPart_Init sets up the skeleton of the model that params chooses and a piece for each bone; 3 forms. The order of FUN_0046bf14's arguments differs (0x363F50)
+69,005a9c9c,FUN_005a9c9c,near_miss,6,whether the fanfare's position is 0 or in one of four windows; 7 forms. The game loads the ends of the first three windows into r0 (0x5A9CD8)
+69,005a98b0,FUN_005a98b0,near_miss,14,starts a sound into unk_4E0's handle and passes 7 and a value to it; 4 forms. The game loads SfxStopMgr's unk_A8 before the arguments (0x5A9900) and doesn't branch round the call (0x5A9928)
+69,005a0754,FUN_005a0754,near_miss,2,mm's AudioOcarina_StartForSongCheck with its state in the manager; 7 forms. The game saves one register fewer (0x5A0754)
+69,005c3890,FUN_005c3890,near_miss,7,fills an entry and makes its array of Unk63AC40; 3 forms. The order of a store and of the size's multiplication differs (0x5C38D8)
+69,005de96c,FUN_005de96c,near_miss,22,Unk63B890's constructor reads its settings from the blocks of its data; 3 forms. The game keeps the last argument in r0 (0x5DE978)
+69,00166da0,FUN_00166da0,near_miss,37,records two lists of commands once and patches a value in the second; 4 forms. The game keeps the buffer's address in a register (0x166DC8) and has the patch after the second list (0x166F50)
+69,004dd538,FUN_004dd538,near_miss,22,"makes a model from a CMB, puts it at a position and adds it to the play state's list; 5 forms. The registers of the play state, the CMB and the node differ (0x4DD53C)"

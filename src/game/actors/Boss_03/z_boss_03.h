@@ -21,7 +21,9 @@ typedef struct Boss03 {
     /* 0x1F8 */ Boss03ActionFunc actionFunc;
     /* 0x1FC */ char unk_1FC[0x4];
     /* 0x200 */ SkelAnime skelAnime; // mm's name
-    /* 0x28C */ char unk_28C[0x78C];
+    /* 0x28C */ char unk_28C[0x784];
+    /* 0xA10 */ s16 unk_A10; // MM3D's: a timer
+    /* 0xA12 */ char unk_A12[0x6];
     /* 0xA18 */ u8 unk_A18;
     /* 0xA19 */ u8 unk_A19;
     /* 0xA1A */ char unk_A1A[0x1];
@@ -32,10 +34,15 @@ typedef struct Boss03 {
     /* 0xA20 */ f32 waterHeight;
     /* 0xA24 */ char unk_A24[0x8];
     /* 0xA2C */ Vec3f unk_A2C; // mm's unk_268
-    /* 0xA38 */ char unk_A38[0x4D4];
+    /* 0xA38 */ char unk_A38[0x40];
+    /* 0xA78 */ Vec3f unk_A78; // MM3D's: where the small fish are spawned
+    /* 0xA84 */ char unk_A84[0x431];
+    /* 0xEB5 */ u8 unk_EB5;
+    /* 0xEB6 */ char unk_EB6[0x56];
     /* 0xF0C */ DynaPolyActor* unk_F0C; // its bgId is compared with the player's floorBgId
 } Boss03;
 
+void FUN_002a731c(Boss03* self, PlayState* play);                                   // 0x2A731C
 void FUN_002a8bc4(Boss03* self, PlayState* play);                                   // 0x2A8BC4
 void FUN_00276bfc(Boss03* self, PlayState* play);                                   // 0x276BFC: a cutscene of MM3D's
 bool FUN_0031a1d8(Boss03* self);                                                    // 0x31A1D8

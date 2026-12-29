@@ -60,7 +60,7 @@ typedef struct SaveData {
     /* 0x0136 */ uint8_t magicLevel; // mm's playerData.magicLevel (Item_DropCollectible)
     /* 0x0137 */ int8_t magic;       // 0x30 fills the single meter (s8 as in mm: Magic_Add loads it signed)
     /* 0x0138 */ int16_t rupees;
-    /* 0x013A */ char unk_013A[0x2];
+    /* 0x013A */ uint16_t swordHealth;        // mm's saveInfo.playerData.swordHealth
     /* 0x013C */ uint16_t tatlTimer;          // mm's saveInfo.playerData.tatlTimer (EnElf_Init)
     /* 0x013E */ uint8_t magicAcquired;       // the meter is drawn
     /* 0x013F */ uint8_t doubleMagicAcquired; // the meter is twice as long
@@ -467,6 +467,7 @@ typedef enum WeekEventRegHorseRaceState {
 #define WEEKEVENTREG_40_02 PACK_WEEKEVENTREG_FLAG(40, 0x02)
 #define WEEKEVENTREG_40_04 PACK_WEEKEVENTREG_FLAG(40, 0x04)
 #define WEEKEVENTREG_40_40 PACK_WEEKEVENTREG_FLAG(40, 0x40)
+#define WEEKEVENTREG_41_04 PACK_WEEKEVENTREG_FLAG(41, 0x04)
 #define WEEKEVENTREG_62_02 PACK_WEEKEVENTREG_FLAG(62, 0x02)
 #define WEEKEVENTREG_75_40 PACK_WEEKEVENTREG_FLAG(75, 0x40)
 #define WEEKEVENTREG_TALKED_MAYOR_NIGHT_3 PACK_WEEKEVENTREG_FLAG(60, 0x40)
@@ -500,6 +501,7 @@ typedef enum WeekEventRegHorseRaceState {
 #define WEEKEVENTREG_64_40 PACK_WEEKEVENTREG_FLAG(64, 0x40)
 #define WEEKEVENTREG_84_10 PACK_WEEKEVENTREG_FLAG(84, 0x10)
 #define WEEKEVENTREG_74_20 PACK_WEEKEVENTREG_FLAG(74, 0x20)
+#define WEEKEVENTREG_74_40 PACK_WEEKEVENTREG_FLAG(74, 0x40)
 #define WEEKEVENTREG_74_80 PACK_WEEKEVENTREG_FLAG(74, 0x80)
 #define WEEKEVENTREG_77_80 PACK_WEEKEVENTREG_FLAG(77, 0x80)
 #define WEEKEVENTREG_RECEIVED_POSTMAN_COUNTING_GAME_HEART_PIECE PACK_WEEKEVENTREG_FLAG(77, 0x01)
@@ -569,6 +571,8 @@ typedef enum WeekEventRegHorseRaceState {
     (void)0
 // From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64save.h.
 #define CHECK_QUEST_ITEM(item) (gCommonData.save.questItems & gBitFlags[item])
+#define QUEST_HEART_PIECE_COUNT 0x1C
+#define EQ_MAX_QUEST_HEART_PIECE_COUNT ((gCommonData.save.questItems & 0xF0000000) == (4 << QUEST_HEART_PIECE_COUNT))
 #define INV_CONTENT(item) (gCommonData.save.items[gItemSlots[item]]) // mm's; MM3D calls func_001F3D5C
 
 extern CommonData gCommonData; // 0x007751D8

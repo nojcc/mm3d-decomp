@@ -15,7 +15,8 @@ typedef void (*EnScopecrowActionFunc)(struct EnScopecrow*, PlayState*);
 
 typedef struct EnScopecrow {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x3D0];
+    /* 0x1F8 */ SkelAnime skelAnime;
+    /* 0x284 */ char unk_284[0x344];
     /* 0x5C8 */ EnScopecrowActionFunc actionFunc;
 } EnScopecrow;
 

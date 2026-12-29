@@ -1458,6 +1458,7 @@ address,name,unit
 001ee5e0,Color_RGB8_Lerp,src/game/z_lib
 001eea40,FUN_001eea40,src/game/unsorted/singletons_656b44
 001eea9c,FUN_001eea9c,src/game/unsorted/bind_two_lights
+001ef0a0,FUN_001ef0a0,src/game/z_player_9
 001ef428,FUN_001ef428,src/game/z_play
 001ef690,FUN_001ef690,src/game/unsorted/destroy_cylinder_skeleton_face
 001ef6ec,Effect_Destroy,src/game/z_effect
@@ -1746,6 +1747,7 @@ address,name,unit
 002302b4,FUN_002302b4,src/game/z_player_4
 00230394,BgCheck_SphVsFirstPoly,src/game/z_bgcheck
 002303c0,Math_SmoothStepToS,src/game/z_lib
+00230e44,FUN_00230e44,src/game/z_player_9
 00231044,FUN_00231044,src/game/unsorted/player_health_or_dead
 00231078,Actor_WorldYawTowardActor,src/game/z_actor
 00231084,Math_Vec3f_Yaw,src/game/z_lib
@@ -2217,6 +2219,7 @@ address,name,unit
 002a671c,EnDekubaba_StunnedVertical,src/game/actors/En_Dekubaba/z_en_dekubaba
 002a6b8c,EnDinofos_JumpSlash,src/game/actors/En_Dinofos/z_en_dinofos
 002a6c50,func_80895738,src/game/actors/En_Tite/z_en_tite
+002a731c,FUN_002a731c,src/game/actors/Boss_03/z_boss_03_4
 002a7e28,EnRat_Bounced,src/game/actors/En_Rat/z_en_rat_4
 002a7e98,EnSlime_ReactToBluntHit,src/game/actors/En_Slime/z_en_slime
 002a80b4,func_80B5CA30,src/game/actors/En_Ot/z_en_ot
@@ -2462,6 +2465,7 @@ address,name,unit
 002d4d04,func_80965BBC,src/game/actors/En_Mm/z_en_mm
 002d4d3c,FUN_002d4d3c,src/game/z_player_7
 002d583c,FUN_002d583c,src/game/actors/En_Tru/z_en_tru_2
+002d58ac,func_80A875AC,src/game/actors/En_Tru/z_en_tru_3
 002d6c64,FUN_002d6c64,src/game/unsorted/exit_a810_after_message
 002d7e5c,func_80BEDB88,src/game/actors/En_Akindonuts/z_en_akindonuts
 002d8070,EnNiw_UpdateRunning,src/game/actors/En_Niw/z_en_niw
@@ -3359,6 +3363,7 @@ address,name,unit
 0039a7a0,FUN_0039a7a0,src/game/actors/En_Giant/z_en_giant
 0039a7a8,FUN_0039a7a8,src/game/actors/En_GirlA/z_en_girla_8
 0039a808,FUN_0039a808,src/game/unsorted/free_model_arrays
+0039a838,FUN_0039a838,src/game/actors/En_Gk/z_en_gk_4
 0039add0,FUN_0039add0,src/game/unsorted/draw_with_face_frame_from_table
 0039b22c,EnHgo_Talk,src/game/actors/En_Hgo/z_en_hgo
 0039c234,FUN_0039c234,src/game/actors/En_Horse/z_en_horse_11
@@ -4748,6 +4753,7 @@ address,name,unit
 004a4860,FUN_004a4860,src/game/unsorted/path_by_params_high_byte
 004a48b4,FUN_004a48b4,src/game/actors/En_Ruppecrow/z_en_ruppecrow
 004a4b80,FUN_004a4b80,src/game/unsorted/draw_model_matrix_copy
+004a4bc8,EnScopecrow_Draw,src/game/actors/En_Scopecrow/z_en_scopecrow
 004a4c64,EnScopenuts_Draw,src/game/actors/En_Scopenuts/z_en_scopenuts_7
 004a50b4,FUN_004a50b4,src/game/unsorted/speed_zero_then_3d5438
 004a5320,FUN_004a5320,src/game/actors/En_Stop_Heishi/z_en_stop_heishi
@@ -5202,6 +5208,7 @@ address,name,unit
 004e7650,FUN_004e7650,src/game/unsorted/empty_and_const
 004e7734,FUN_004e7734,src/game/unsorted/draw_with_eye_frame
 004e7794,FUN_004e7794,src/game/unsorted/skeleton_and_collider_update
+004e7804,FUN_004e7804,src/game/actors/Obj_Moon_Stone/z_obj_moon_stone_4
 004e7910,FUN_004e7910,src/game/actors/En_Horse/z_en_horse_13
 004e7918,SkelAnime_Update,src/game/z_skelanime
 004e7928,FUN_004e7928,src/game/actors/En_In/z_en_in_7
@@ -5693,6 +5700,7 @@ address,name,unit
 00551a80,func_809ED2A0,src/game/actors/Boss_04/z_boss_04
 005538d8,EnDinofos_Die,src/game/actors/En_Dinofos/z_en_dinofos
 00553a6c,EnBb_Dead,src/game/actors/En_Bb/z_en_bb
+00553df0,FUN_00553df0,src/game/actors/En_Wf/z_en_wf_5
 00554448,EnWiz_Disappear,src/game/actors/En_Wiz/z_en_wiz
 00554928,EnBaguo_RetreatUnderground,src/game/actors/En_Baguo/z_en_baguo
 00554d30,EnBbfall_Dead,src/game/actors/En_Bbfall/z_en_bbfall_2
@@ -6115,6 +6123,7 @@ address,name,unit
 005a95b0,FUN_005a95b0,src/game/unsorted/entry_30_at_4fc_set
 005a95c8,FUN_005a95c8,src/game/unsorted/seq_player_handle_stop
 005a9650,FUN_005a9650,src/game/unsorted/seq_player_mgr_obj_sound
+005a9954,FUN_005a9954,src/game/unsorted/seq_player_mgr_position
 005a9b54,FUN_005a9b54,src/game/unsorted/seq_player_replace_sequence
 005a9c80,FUN_005a9c80,src/game/unsorted/table_entry_set
 005aa018,ScheduleScreen_DrawTopA,src/game/unsorted/schedule_screen_draw_top

@@ -84,6 +84,8 @@ void func_80A881E0(EnTru* self, PlayState* play); // 0x52FFAC
 void func_80A87FD0(EnTru* self, PlayState* play); // 0x5300F0
 void func_80A85E2C(EnTruUnkStruct* arg0, Vec3f* arg1, Vec3f* arg2, Vec3f* arg3, f32 arg4, f32 arg5, f32 arg6,
                    s32 arg7);                     // 0x2B1F74
+s32 FUN_002d583c(Actor* thisx, PlayState* play);  // 0x2D583C
+s32 func_80A875AC(Actor* thisx, PlayState* play); // 0x2D58AC
 s32 func_80A87880(Actor* thisx, PlayState* play); // 0x2D635C
 s32 func_80A87B48(Actor* thisx, PlayState* play); // 0x2D5EE0
 s32 func_80A87DC0(Actor* thisx, PlayState* play); // 0x2D5A10

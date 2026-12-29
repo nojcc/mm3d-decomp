@@ -102,6 +102,7 @@ vaddr,name,unit
 00626150,D_00626150,
 00626190,D_00626190,
 00626260,D_00626260,
+00626310,.constdata,src/game/actors/Obj_Warpstone/z_obj_warpstone
 0062644c,.constdata,src/game/unsorted/player_part_for_form
 00626c54,gUpgradeShifts,
 00626c5c,gBitFlags,
@@ -206,6 +207,7 @@ vaddr,name,unit
 0063b828,_ZTV9Unk63B830,
 0063b860,D_0063B860,
 0063b878,D_0063B878,
+0063b888,_ZTV9Unk63B890,
 0063b9a0,D_0063B9A0,
 0063b9b8,D_0063B9B8,
 0063b9e0,_ZTV9Unk115704,
@@ -1313,6 +1315,9 @@ vaddr,name,unit
 0068718c,_ZGVsAccel,src/game/actors/En_Wf/z_en_wf_5
 00687190,D_809942E8,src/game/actors/En_Wf/z_en_wf_5
 00687194,D_809942EC,src/game/actors/En_Wf/z_en_wf_5
+00687198,DAT_00687198,src/game/actors/En_Wf/z_en_wf_5
+0068719c,DAT_0068719c,src/game/actors/En_Wf/z_en_wf_5
+006871a0,_ZGVD_809942F0,src/game/actors/En_Wf/z_en_wf_5
 00687578,sPlatformIndex,src/game/actors/En_Wiz_Brock/z_en_wiz_brock
 00687754,sEnZoCylinderInit,
 0068778c,sEnZoColChkInfoInit,
@@ -1478,6 +1483,7 @@ vaddr,name,unit
 0068dff3,D_0068DFF3,
 0068dffd,D_0068DFFD,
 0068e024,D_0068E024,
+0068e9a0,D_0068E9A0,src/game/z_player_10
 0068ee68,D_0068EE68,
 0068f20c,D_0068F20C,
 0068f220,D_0068F220,
@@ -1515,6 +1521,7 @@ vaddr,name,unit
 006a0dd8,D_006A0DD8,
 006a0de4,D_006A0DE4,
 006a0dec,D_006A0DEC,
+006a1886,D_006A1886,
 006a2af6,gOcarinaSongButtons,
 006a39ec,D_006A39EC,
 006a39f8,D_006A39F8,
@@ -1753,6 +1760,7 @@ vaddr,name,unit
 0079ba80,sKiraAccel,src/game/actors/En_Twig/z_en_twig
 0079ba98,sEnWaterEffectZeroVec,
 0079babc,sAccel,src/game/actors/En_Wf/z_en_wf_5
+0079bac8,D_809942F0,src/game/actors/En_Wf/z_en_wf_5
 0079bae0,sEnZoDamageTable,
 0079bba8,sWaitingCutsceneList,
 0079bbb9,D_0079BBB9,
@@ -1798,6 +1806,7 @@ vaddr,name,unit
 007b377c,D_007B377C,
 007bbf08,D_007BBF08,
 007bbf18,D_007BBF18,
+007bbf44,DAT_007bbf44,src/game/grezzo/class_0063bc4c_2
 007bff44,D_007BFF44,
 007bff50,D_007BFF50,
 007c0f78,D_007C0F78,

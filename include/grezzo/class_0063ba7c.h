@@ -77,6 +77,21 @@ void FUN_00115a30(Unk1D6F7C* self, u32 mask);                       // 0x115A30
 void FUN_00115d58(Unk1254B0* self, u32 format, s32 width, s32 height, u32 location); // 0x115D58
 }
 
+struct Unk63BA7C;
+
+// The head of a CMB's skeleton chunk, as far as 0x5E22FC and EnPart_Init read it.
+struct Unk5E22FCChunk {
+    /* 0x00 */ char unk_00[0x8];
+    /* 0x08 */ s32 boneCount;
+};
+
+// What slot 0 makes for a skeleton: the chunk, its bones and the node.
+struct Unk63BA7CSkeleton {
+    /* 0x00 */ Unk5E22FCChunk* chunk;
+    /* 0x04 */ void* bones;
+    /* 0x08 */ Unk63BA7C* node;
+}; // size = 0xC
+
 struct Unk63BA7C {
     Unk63BA7C();                      // 0x140650
     virtual void vfunc_00(void* cmb); // [0] 0x5E1B04
@@ -89,7 +104,7 @@ struct Unk63BA7C {
     /* 0x18 */ u32 unk_18;
     /* 0x1C */ u32 unk_1C;
     /* 0x20 */ u32 unk_20;
-    /* 0x24 */ u32 unk_24;
+    /* 0x24 */ Unk63BA7CSkeleton* unk_24; // slot 0 builds it when the CMB has a skeleton (0x5E2330)
     /* 0x28 */ u32 unk_28;
     /* 0x2C */ u8 unk_2C;
     /* 0x2D */ u8 unk_2D; // 1 from the constructor

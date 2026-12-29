@@ -202,6 +202,7 @@ class SeqPlayerMgr {
     void FUN_005a9b54(s32 arg);                                          // 0x5A9B54
     void FUN_005a9bc4(Vec3f* pos, s32 arg1);                             // 0x5A9BC4
     void FUN_005a9c80(s32 stopped, s32 started); // 0x5A9C80: turns on fades [stopped][started][1]
+    s32 FUN_005a9954(s32 index);                 // 0x5A9954: the position of a handle's sound, or -1
     s32 FUN_005a9c9c(void);                      // 0x5A9C9C
     void FUN_005a9d4c(s32 arg0, f32 arg1);       // 0x5A9D4C
 

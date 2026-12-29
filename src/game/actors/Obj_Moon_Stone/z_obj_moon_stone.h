@@ -28,6 +28,8 @@ void func_80C06640(ObjMoonStone* self, PlayState* play); // 0x4CF05C
 void ObjMoonStone_Draw(Actor* thisx, PlayState* play);   // 0x4CEF9C
 void func_80C06870(ObjMoonStone* self, PlayState* play); // 0x4E5EF4
 void func_80C06768(ObjMoonStone* self, PlayState* play); // 0x4A9988
+void FUN_004e7804(ObjMoonStone* self, PlayState* play);  // 0x4E7804, the action after func_80C06870's
+void FUN_0046bedc(ObjMoonStone* self, PlayState* play);  // 0x46BEDC
 
 #ifdef __cplusplus
 }

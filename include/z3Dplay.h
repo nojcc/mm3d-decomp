@@ -39,6 +39,7 @@
 
 // An entrance: the scene's entrance group and the spawn in it; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
 // include/z64scene.h, with the scenes MM3D's C names.
+#define ENTR_SCENE_CUTSCENE 0x0E
 #define ENTR_SCENE_CURIOSITY_SHOP 0x07
 #define ENTR_SCENE_STOCK_POT_INN 0x5E
 #define ENTR_SCENE_GORON_RACETRACK 0x68
@@ -274,6 +275,14 @@ typedef struct InterfaceContext {
     /* 0x26E */ u16 perfectLettersOn; // mm's interfaceCtx.perfectLettersOn
 } InterfaceContext;                   // size = 0x270 (at least)
 
+// One of the room's models, as FUN_004dd538 adds it.
+typedef struct Unk4DD538Entry {
+    /* 0x00 */ struct Unk63BA7C* node;
+    /* 0x04 */ void* model;
+    /* 0x08 */ s32 unk_08;
+    /* 0x0C */ char unk_0C[0x38];
+} Unk4DD538Entry; // size = 0x44
+
 typedef struct PlayState {
     /* 0x0000 */ GameState state;
     /* 0x0094 */ char unk_0094[0x6C];
@@ -405,11 +414,13 @@ typedef struct PlayState {
     /* 0xC264 */ s8 echo;                // mm's roomCtx.curRoom.echo
     /* 0xC265 */ u8 lensMode;            // mm's roomCtx.curRoom.lensMode: LENS_MODE_*
     /* 0xC266 */ u8 unk_C266;            // the room behavior command's top byte (FUN_0043aa2c)
-    /* 0xC267 */ char unk_C267[0x1];
+    /* 0xC267 */ u8 unk_C267;            // how many of unk_C274 are filled (FUN_004dd538)
     /* 0xC268 */ u16 unk_C268;
     /* 0xC26A */ char unk_C26A[0x2];
     /* 0xC26C */ u8* unk_C26C; // its first byte: FUN_001b2c0c tests it against 1 (mm's ROOM_SHAPE_TYPE_IMAGE?)
-    /* 0xC270 */ char unk_C270[0x4C];
+    /* 0xC270 */ char unk_C270[0x4];
+    /* 0xC274 */ Unk4DD538Entry unk_C274[1]; // the room's models; how many there are is not known
+    /* 0xC2B8 */ char unk_C2B8[0x4];
     /* 0xC2BC */ u16 unk_C2BC; // MM3D's: with unk_C2BE, the halfwords of the echo command (FUN_0046921c)
     /* 0xC2BE */ u16 unk_C2BE;
     /* 0xC2C0 */ char unk_C2C0[0x4];

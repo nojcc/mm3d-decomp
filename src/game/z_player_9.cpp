@@ -1,0 +1,206 @@
+/* armcc 5.04 b82 matched TU. */
+/* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
+ * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_player_actor/z_player.c.
+ * FUN_001ef0a0 is mm's Player_Action_33, with func_8082DC64, func_8083B32C, func_80839E74 and the floor sounds inlined,
+ * and FUN_00230e44 its func_808482E0. `this` is `self`. MM3D's, in FUN_001ef0a0: the animations are numbers (0x1EF0E0,
+ * 0x1EF20C); the ledge's limit is compared the other way round (0x1EF15C), and so is the interrupt (0x1EF1B4), whose
+ * frames are 3 (0x1EF0F8; mm's 4); unk_ABC is cleared before the flags (0x1EF1F8); func_8083B32C is called when
+ * animation 30's last frame isn't 0 (0x1EF298; mm tests for frame 30); FUN_0021fad8 stands for
+ * Player_AnimSfx_PlayFloorLand (0x1EF248); animation 352 lands at frame 52, or 63 without the voice (0x1EF324 to
+ * 0x1EF338); the frame past 5 is tested by FUN_0022dd30 (0x1EF278); and the jump off the floor tests the boots and has
+ * a second sound (0x1EF340 to 0x1EF390). In FUN_00230e44: texts 0x1C and 0x1D queue events for the notebook first
+ * (0x230EA4 to 0x230EFC), Audio_PlayFanfare takes 1 (0x230F9C), unk_C535 is cleared, and nextCutsceneIndex is set after
+ * the transition (0x230FCC to 0x230FEC). The small fanfare's range starts at item 5 (0x230F58), as mm's does with
+ * GI_RUPEE_PURPLE, whose id here is 0xBA. */
+#include "z3Dplayer.h"
+#include "global.h"
+
+extern "C" {
+
+// mm's func_8082DC64.
+static inline void func_8082DC64(PlayState* play, Player* self) {
+    if ((self->subCamId != CAM_ID_NONE) && (play->cameraPtrs[self->subCamId] != NULL)) {
+        self->subCamId = CAM_ID_NONE;
+    }
+
+    self->stateFlags2 &= ~(PLAYER_STATE2_400 | PLAYER_STATE2_800);
+}
+
+// mm's func_8083B32C.
+static inline void func_8083B32C(PlayState* play, Player* self, f32 arg2) {
+    self->stateFlags1 |= PLAYER_STATE1_40000;
+    self->stateFlags1 &= ~PLAYER_STATE1_8000000;
+    func_8082DC64(play, self);
+
+    if (FUN_001ea950(play, self, arg2, 500)) {
+        Player_PlaySfx(self, 0x1000039);
+    }
+    func_80123140(play, self);
+}
+
+// mm's func_80839E74 with the morph as a parameter: 0x1E938C to 0x1E93A0 picks one of two before the same calls.
+static inline void func_80839E74(Player* self, PlayState* play, f32 morphFrames) {
+    FUN_001d2ec8(play, self, (void*)FUN_001fc924, 1);
+    FUN_00226e64(play, self, Player_GetIdleAnim(self), morphFrames);
+    self->yaw = self->actor.shape.rot.y;
+}
+
+// mm's Player_GetFloorSfxByAge; MM3D's sound ids are words.
+static inline u32 Player_GetFloorSfxByAge(Player* self, u32 sfxId) {
+    return sfxId + self->unk_11EDC + self->ageProperties->surfaceSfxIdOffset;
+}
+
+// mm's Player_AnimSfx_PlayFloorJump.
+static inline void Player_AnimSfx_PlayFloorJump(Player* self) {
+    u32 sfxId = 0x100001E;
+
+    if (self->currentBoots != PLAYER_BOOTS_ZORA_UNDERWATER) {
+        sfxId = Player_GetFloorSfxByAge(self, 0x1000011);
+        if ((self->currentMask != PLAYER_MASK_GIANT) && FUN_0020ba34(self)) {
+            Player_PlaySfx(self, 0x10001CC);
+        }
+    }
+    Player_PlaySfx(self, sfxId);
+}
+
+void FUN_001ef0a0(Player* self, PlayState* play) {
+    s32 animFinished;
+    f32 frame;
+    s32 interruptResult;
+
+    self->stateFlags2 |= PLAYER_STATE2_20;
+    animFinished = PlayerAnimation_Update(play, &self->skelAnime);
+
+    if (self->skelAnime.unk_3C.animation == (struct AnimationHeader*)210) {
+        self->speedXZ = 1.0f;
+        if (FUN_0022dc64(&self->skelAnime, 8.0f, 1.0f)) {
+            f32 speed = self->yDistToLedge;
+
+            speed = (self->ageProperties->unk_0C < speed) ? self->ageProperties->unk_0C : speed;
+            if (self->stateFlags1 & PLAYER_STATE1_8000000) {
+                speed *= 0.085f;
+            } else {
+                speed *= 0.072f;
+            }
+
+            if (self->transformation == PLAYER_FORM_HUMAN) {
+                speed += 1.0f;
+            }
+
+            FUN_001ee910(play, self, -1, speed, 0x100080D);
+            self->av2.actionVar2 = -1;
+        }
+    } else {
+        interruptResult = Player_TryActionInterrupt(play, self, &self->skelAnime, 3.0f);
+
+        if (interruptResult == PLAYER_INTERRUPT_NEW_ACTION) {
+            self->stateFlags1 &= ~(PLAYER_STATE1_4 | PLAYER_STATE1_4000 | PLAYER_STATE1_40000);
+            return;
+        }
+
+        if (animFinished || (interruptResult > PLAYER_INTERRUPT_NEW_ACTION)) {
+            func_80839E74(self, play, -2.0f);
+            self->unk_ABC = 0.0f;
+            self->stateFlags1 &= ~(PLAYER_STATE1_4 | PLAYER_STATE1_4000 | PLAYER_STATE1_40000);
+            return;
+        }
+
+        frame = 0.0f;
+        s32 playVoice = true;
+
+        if (self->skelAnime.unk_3C.animation == (struct AnimationHeader*)352) {
+            if (FUN_00224424(&self->skelAnime, (struct AnimationHeader*)30)) {
+                func_8083B32C(play, self, 10.0f);
+            }
+            if (self->skelAnime.unk_3C.curFrame < 60.0f) {
+                frame = 52.0f;
+            } else {
+                frame = 63.0f;
+                playVoice = false;
+            }
+        } else if (self->skelAnime.unk_3C.animation == (struct AnimationHeader*)209) {
+            frame = 30.0f;
+        } else if (self->skelAnime.unk_3C.animation == (struct AnimationHeader*)208) {
+            frame = 16.0f;
+        }
+
+        if (FUN_0022dc64(&self->skelAnime, frame, 1.0f)) {
+            FUN_0021fad8(self, play);
+            if (playVoice) {
+                Player_AnimSfx_PlayVoice(self, 0x10007FD);
+            }
+        }
+
+        if ((self->skelAnime.unk_3C.animation == (struct AnimationHeader*)208) ||
+            (FUN_0022dd30(&self->skelAnime, 5.0f) > 0.0f)) {
+            if (self->av2.actionVar2 == 0) {
+                Player_AnimSfx_PlayFloorJump(self);
+                self->av2.actionVar2 = 1;
+            }
+            Math_SmoothStepToF(&self->unk_ABC, 0.0f, 0.1f, 400.0f, 150.0f);
+        }
+    }
+}
+
+s32 FUN_00230e44(PlayState* play, Player* self) {
+    if (self->getItemId == GI_NONE) {
+        return true;
+    }
+
+    if (self->av1.actionVar1 == 0) {
+        GetItemEntry* giEntry = &D_0068F220[self->getItemId - 1];
+
+        self->av1.actionVar1 = 1;
+
+        switch (giEntry->textId) {
+            case 0x1C:
+                Message_BombersNotebookQueueEvent(play, 0xFD, giEntry->textId);
+                Message_BombersNotebookQueueEvent(play, 0xFE, giEntry->textId);
+                break;
+
+            case 0x1D:
+                Message_BombersNotebookQueueEvent(play, 0x103, giEntry->textId);
+                Message_BombersNotebookQueueEvent(play, 0x104, giEntry->textId);
+                break;
+        }
+
+        Message_StartTextbox(play, giEntry->textId, &self->actor);
+        Item_Give(play, giEntry->itemId);
+
+        if ((self->getItemId >= GI_MASK_DEKU) && (self->getItemId <= GI_MASK_KAFEIS_MASK)) {
+            Audio_PlayFanfare(0x1000037, 1);
+        } else if (((self->getItemId >= GI_RUPEE_GREEN) && (self->getItemId <= GI_RUPEE_10)) ||
+                   (self->getItemId == GI_RECOVERY_HEART)) {
+            Audio_PlaySfx(0x100079D);
+        } else {
+            s32 seqId;
+
+            if ((self->getItemId == GI_HEART_CONTAINER) ||
+                ((self->getItemId == GI_HEART_PIECE) && EQ_MAX_QUEST_HEART_PIECE_COUNT)) {
+                seqId = 0x1000024;
+            } else if ((self->getItemId == GI_HEART_PIECE) ||
+                       ((self->getItemId >= 5) && (self->getItemId <= GI_RUPEE_HUGE))) {
+                seqId = 0x1000039;
+            } else {
+                seqId = 0x1000022;
+            }
+
+            Audio_PlayFanfare(seqId, 1);
+        }
+    } else if (Message_GetState(&play->msgCtx) == TEXT_STATE_CLOSING) {
+        if (self->getItemId == GI_OCARINA_OF_TIME) {
+            play->nextEntrance = ENTRANCE(CUTSCENE, 0);
+            play->transitionTrigger = TRANS_TRIGGER_START;
+            play->transitionType = TRANS_TYPE_FADE_WHITE;
+            play->unk_C535 = 0;
+            gCommonData.nextCutsceneIndex = 0xFFF2;
+            gCommonData.nextTransitionType = TRANS_TYPE_FADE_WHITE;
+            self->stateFlags1 &= ~PLAYER_STATE1_20000000;
+            FUN_0022b518(play, NULL, PLAYER_CSACTION_WAIT);
+        }
+        self->getItemId = GI_NONE;
+    }
+
+    return false;
+}
+}

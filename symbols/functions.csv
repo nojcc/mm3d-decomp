@@ -699,6 +699,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0014fcc0,FUN_0014fcc0,,,
 0014fcd4,ScheduleData_Link,,,
 00150294,FUN_00150294,_ZN15UiCommonLayoutsD1Ev,,
+00150298,FUN_00150298,_ZN14Unk63AB8CEntry12FUN_00150298Ev,,
 0015039c,Unk63AA3C_Ctor,_ZN9Unk63AA3CC1Ev,,
 00150d60,Unk63AA4C_Ctor,_ZN9Unk63AA4CC1Ev,,
 00150e5c,FUN_00150e5c,_ZN9Unk63AA6012FUN_00150e5cEP8UiWidget,,
@@ -973,6 +974,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00166cf0,Unk63BADC_Ctor,_ZN9Unk63BADCC1Ev,,
 00166d30,FUN_00166d30,_ZN9Unk63BADCD1Ev,,
 00166d6c,FUN_00166d6c,,,
+00166da0,FUN_00166da0,,,
 00167498,FUN_00167498,,,
 001674a0,FUN_001674a0,,,
 0016756c,FUN_0016756c,,,
@@ -1926,6 +1928,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 001eea40,FUN_001eea40,,,
 001eea9c,FUN_001eea9c,,,
 001ef018,Message_CloseTextbox,,,
+001ef0a0,FUN_001ef0a0,,Player_Action_33,"the body of mm's with MM3D's differences"
 001ef428,FUN_001ef428,,Play_DisableMotionBlurPriority,"byte match with this counterpart, with the register that 0x1EF074 sets; ambiguous: the game has 2 functions with its code shape, and no placed caller, table or literal pool names it"
 001ef690,FUN_001ef690,,,
 001ef6ec,Effect_Destroy,,,
@@ -2137,6 +2140,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00219a10,FUN_00219a10,,,
 00219a34,FUN_00219a34,,,
 00219a90,FUN_00219a90,,,
+00219ba0,FUN_00219ba0,,,
 0021a1bc,FUN_0021a1bc,,,
 0021a1c8,FUN_0021a1c8,,,
 0021aa04,FUN_0021aa04,,,
@@ -2317,6 +2321,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00230394,BgCheck_SphVsFirstPoly,,,
 002303c0,Math_SmoothStepToS,,,
 00230cd4,func_80169EFC,,,
+00230e44,FUN_00230e44,,func_808482E0,"the body of mm's with MM3D's differences"
 00231044,FUN_00231044,,,
 00231078,Actor_WorldYawTowardActor,,,
 00231084,Math_Vec3f_Yaw,,,
@@ -2342,6 +2347,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00233554,FUN_00233554,,,
 002339f8,Item_Give,,,
 00234cd8,FUN_00234cd8,,,
+00235484,FUN_00235484,,func_808400CC,"the body of mm's with MM3D's differences"
 0023569c,Item_CheckObtainability,,,
 00235a0c,func_8083E404,,,
 00235af8,func_800B90AC,,,
@@ -3010,6 +3016,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 002a6eac,Boss01_JumpLand,,,
 002a6f88,EnJso_SpinBeforeAttack,
 002a7064,EnJso2_SpinBeforeAttack,
+002a731c,FUN_002a731c,,,
 002a786c,func_8099807C,,,
 002a7cec,EnKaizoku_RollForward,,,
 002a7e28,EnRat_Bounced,,,
@@ -3368,6 +3375,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 002d4d3c,FUN_002d4d3c,,Player_ActionHandler_0,"the body of mm's with MM3D's differences"
 002d5770,func_80968A5C,,,
 002d583c,FUN_002d583c,,func_80A871E0,"same logic as this counterpart; not confirmed by a caller, table or string"
+002d58ac,func_80A875AC,,,
 002d5a10,func_80A87DC0,,,
 002d5ee0,func_80A87B48,,,
 002d635c,func_80A87880,,,
@@ -4285,6 +4293,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00363098,FUN_00363098,,EnMuto_Destroy,"destroy slot of the actor's profile at 0x67EFAC, number 0x1FA (docs/actors.md); ambiguous: the game has 19 functions with its code shape"
 003631d4,FUN_003631d4,,,
 00363724,EnNeoReeba_Sink,,,
+00363f2c,EnPart_Init,,,
 00363fc8,EnPart_Destroy,,,
 0036473c,EnPoFusen_Pop,,,
 003647c4,EnPoFusen_Idle,,,
@@ -4612,6 +4621,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0039a7a0,FUN_0039a7a0,,EnGiant_Destroy,"destroy slot of the actor's profile at 0x676D90; ambiguous: the game has 49 functions with its code shape, and no placed caller, table or literal pool names it"
 0039a7a8,FUN_0039a7a8,,,
 0039a808,FUN_0039a808,,,
+0039a838,FUN_0039a838,,func_80B51B40,"the body of mm's with MM3D's differences, and it sets FUN_00359648 where mm sets func_80B51760"
 0039ab04,func_808F987C,,,
 0039add0,FUN_0039add0,,,
 0039b22c,EnHgo_Talk,,,
@@ -4759,6 +4769,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 003b7cdc,FUN_003b7cdc,,,
 003b7dc4,FUN_003b7dc4,,,
 003b8008,Interface_StartTimer,,,
+003b8094,FUN_003b8094,,,
 003b8420,FUN_003b8420,,,
 003b8738,FUN_003b8738,,,
 003b882c,FUN_003b882c,,,
@@ -6708,6 +6719,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 004bf234,FUN_004bf234,,ObjSnowball2_Draw,"draw slot of the actor's profile at 0x68BEB8; ambiguous: the game has 46 functions with its code shape, and no placed caller, table or literal pool names it"
 004bf274,ObjSnowball2_Update,,,
 004bf8c0,FUN_004bf8c0,,,
+004bfbfc,FUN_004bfbfc,,ObjWarpstone_Update,"the body of mm's with MM3D's differences"
 004c0a84,FUN_004c0a84,,ObjectKankyo_Update,"byte match with this counterpart; update slot of the actor's profile at 0x689C3C, number 0x41 (docs/actors.md); ambiguous: the game has 89 functions with its code shape"
 004c0b7c,Schedule_Nop,,,
 004c0b84,Schedule_CheckTimeRangeL,,,
@@ -6968,6 +6980,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 004dcf34,FUN_004dcf34,,,
 004dcf38,FUN_004dcf38,,,
 004dd4bc,FUN_004dd4bc,,,
+004dd538,FUN_004dd538,,,
 004dd700,FUN_004dd700,,,
 004dd77c,Actor_GetClosestPosOnPath,
 004de290,BgCheck_SphVsFirstWall,,,
@@ -7078,6 +7091,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 004e7650,FUN_004e7650,,,
 004e7734,FUN_004e7734,,,
 004e7794,FUN_004e7794,,,
+004e7804,FUN_004e7804,,,
 004e7848,FUN_004e7848,,,
 004e7910,FUN_004e7910,,func_80883DE0,"entry at 0x679340 of the horse's cue table, after func_80883CB0, as in mm's D_808890F0; ambiguous: the game has 17 functions with its code shape, and no placed caller, table or literal pool names it"
 004e7918,SkelAnime_Update,,,
@@ -7436,6 +7450,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00511728,FUN_00511728,,,
 00511dec,func_80977F28,,,
 00511e4c,FUN_00511e4c,,,
+00511e58,EnHorse_Reverse,,,
 00512808,Math3D_PointRelativeToCubeFaces,,,
 00512ba4,FUN_00512ba4,,,
 00512bf8,EnTest3_ProcessSchedule_RunToTownCs,,,
@@ -7804,6 +7819,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 005538d8,EnDinofos_Die,,,
 00553a6c,EnBb_Dead,,,
 00553be0,FUN_00553be0,,,
+00553df0,FUN_00553df0,,func_80992E0C,"the body of mm's with MM3D's differences"
 0055409c,func_80B2D300,,,
 00554448,EnWiz_Disappear,
 00554928,EnBaguo_RetreatUnderground,,,
@@ -7850,6 +7866,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0055b26c,Boss01_Jump,,,
 0055b618,FUN_0055b618,,,
 0055b6d4,EnKaizoku_Slash,,,
+0055b904,FUN_0055b904,,func_80991C80,"the body of mm's with MM3D's differences"
 0055bd00,func_80B5C25C,,,
 0055c1e4,EnDinofos_Land,,,
 0055c2bc,func_80894454,,,
@@ -8296,7 +8313,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 005a064c,FUN_005a064c,_ZN10OcarinaMgr12FUN_005a064cEi,,
 005a0700,FUN_005a0700,_ZN10OcarinaMgr12FUN_005a0700Ev,,
 005a070c,FUN_005a070c,_ZN10OcarinaMgr12FUN_005a070cEi,,
-005a0754,FUN_005a0754,_ZN10OcarinaMgr12FUN_005a0754Eii,,
+005a0754,FUN_005a0754,_ZN10OcarinaMgr12FUN_005a0754Ejh,,
 005a07ec,FUN_005a07ec,_ZN10OcarinaMgr12FUN_005a07ecEi,,
 005a0814,FUN_005a0814,_ZN10OcarinaMgr12FUN_005a0814Eii,,
 005a0820,FUN_005a0820,,,
@@ -8427,6 +8444,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 005a95c8,FUN_005a95c8,_ZN12SeqPlayerMgr12FUN_005a95c8Eii,,
 005a9650,FUN_005a9650,_ZN12SeqPlayerMgr12FUN_005a9650EijP5Vec3f,,
 005a98b0,FUN_005a98b0,_ZN12SeqPlayerMgr12FUN_005a98b0Eii,,
+005a9954,FUN_005a9954,_ZN12SeqPlayerMgr12FUN_005a9954Ei,,
 005a9990,FUN_005a9990,_ZN12SeqPlayerMgr12FUN_005a9990Ev,,
 005a9b18,FUN_005a9b18,_ZN12SeqPlayerMgr12FUN_005a9b18EP5Vec3fif,,
 005a9b54,FUN_005a9b54,_ZN12SeqPlayerMgr12FUN_005a9b54Ei,,
@@ -8607,6 +8625,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 005c3538,FUN_005c3538,_ZN9Unk63A9D08vfunc_08EiP4MtxF,,"slot 2 of the vtable at 0x63A9D0: empty"
 005c379c,FUN_005c379c,_ZN9Unk63A9EC8vfunc_04Eii,,"slot 1 of vtable 0x63A9EC"
 005c3840,FUN_005c3840,_ZN9Unk63A9EC8vfunc_08Ei,,"slot 2 of vtable 0x63A9EC; plays close on the owner layout main player on event 13"
+005c3890,FUN_005c3890,_ZN14Unk63AB8CEntry12FUN_005c3890EttPvftifS0_f,,
 005c3934,FUN_005c3934,_ZN9Unk63AB8C12FUN_005c3934EP14Unk63AB8CBlock,,"slot 5 of the vtable at 0x63AB8C: the current entry's 0x5C3950 with the block's count"
 005c3950,FUN_005c3950,_ZN14Unk63AB8CEntry12FUN_005c3950EtP14Unk63AB8CBlock,,
 005c3dfc,FUN_005c3dfc,,,

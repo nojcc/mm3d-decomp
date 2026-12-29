@@ -36,7 +36,7 @@ void FUN_00226ed0(Player* self, PlayState* play) {
 
     if ((self->skelAnime.unk_3C.morphWeight == 0.0f) && (FUN_0022dd30(&self->skelAnime, 5.0f) > 0.0f)) {
         if (FUN_0022dc64(&self->skelAnime, 6.0f, 1.0f) || FUN_0022dc64(&self->skelAnime, 13.0f, 1.0f)) {
-            FUN_00235048(self, play, self->speedXZ);
+            FUN_00235048(self, self->speedXZ, play);
         }
 
         if (animFinished) {

@@ -48,6 +48,8 @@ typedef struct EnWf {
 #define NA_SE_EN_TEKU_JUMP 0x10004D4
 
 #define NA_SE_EN_WOLFOS_WALK 0x10004C2
+#define NA_SE_EN_WOLFOS_ATTACK 0x10004A7
+#define EN_WF_ANIM_SLASH ((struct AnimationHeader*)7)             // mm's gWolfosSlashAnim
 #define EN_WF_ANIM_REAR_UP_FALL_OVER ((struct AnimationHeader*)6) // mm's gWolfosRearUpFallOverAnim
 #define EN_WF_ANIM_RUN ((struct AnimationHeader*)1)               // mm's gWolfosRunAnim
 #define EN_WF_ANIM_SIDESTEP ((struct AnimationHeader*)2)          // mm's gWolfosSidestepAnim
@@ -75,6 +77,7 @@ void FUN_00553df0(EnWf* self, PlayState* play);            // 0x553DF0: mm's fun
 void FUN_0056b854(EnWf* self, PlayState* play);            // 0x56B854
 void func_80992784(EnWf* self, PlayState* play);           // 0x2FE2C8
 void FUN_002ff744(EnWf* self);                             // 0x2FF744, mm's func_80991C04
+void FUN_0055b904(EnWf* self, PlayState* play);            // 0x55B904: mm's func_80991C80
 
 #ifdef __cplusplus
 }

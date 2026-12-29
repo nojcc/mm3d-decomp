@@ -8,8 +8,8 @@ extern "C" {
 
 #ifdef NON_MATCHING
 // EnHorse_CsMoveToPoint and EnHorse_RotateToPoint are inlined. MM3D's: unk_10F5, unk_10F6 and unk_F28 mark the jump.
-// 148 words off, most of them only moved: the game addresses the turn's rate from sAnimationHeaders (0x245DB4) and
-// reads it without its sign (0x245DBC).
+// About 191 words off, most of them only moved: the game addresses the turn's rate from sAnimationHeaders (0x245DB4)
+// and reads it without its sign (0x245DBC).
 static void func_8087C1C0(EnHorse* self) {
     if (self->type == HORSE_TYPE_2) {
         Audio_PlaySfx_AtPos(&self->actor.world.pos, NA_SE_EV_KID_HORSE_RUN);

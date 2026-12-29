@@ -180,10 +180,12 @@ typedef struct EnItem00 {
 #define GI_RUPEE_GREEN 0x01
 #define GI_RUPEE_BLUE 0x02
 #define GI_RUPEE_RED 0x04 // EnTrt_PayForMushroom's offer
+#define GI_RUPEE_10 0x03
 #define GI_RUPEE_HUGE 0x07
 #define GI_RECOVERY_HEART 0x0A
 #define GI_HEART_PIECE 0x0C
 #define GI_REMAINS_ODOLWA 0x55
+#define GI_MASK_DEKU 0x78
 #define GI_MASK_FIERCE_DEITY 0x7B
 #define GI_MASK_GARO 0x81
 #define GI_MASK_ROMANI 0x82
@@ -193,12 +195,14 @@ typedef struct EnItem00 {
 #define GI_DEED_LAND 0x97
 #define GI_DEKU_STICKS_1 0x19
 #define GI_MAGIC_BEANS 0x35
+#define GI_OCARINA_OF_TIME 0x4C
 #define GI_BOMBERS_NOTEBOOK 0x50
 #define GI_POTION_RED_BOTTLE 0x59
 #define GI_POTION_RED 0x5B
 #define GI_MASK_KAMARO 0x89
 #define GI_MASK_BREMEN 0x8C
 #define GI_MASK_BLAST 0x8D
+#define GI_MASK_KAFEIS_MASK 0x8F
 #define GI_MILK 0x92
 #define GI_TINGLE_MAP_CLOCK_TOWN 0xB4
 #define GI_TINGLE_MAP_WOODFALL 0xB5

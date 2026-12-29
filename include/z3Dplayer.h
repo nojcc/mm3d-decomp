@@ -80,6 +80,7 @@ typedef enum PlayerMask {
 // commit c632c7afa7c1, include/z64player.h, as far as it is used.
 #define PLAYER_IA_MINUS1 -1
 #define PLAYER_IA_NONE 0
+#define PLAYER_IA_SWORD_RAZOR 4 // mm's; its sword wears (0x2355EC)
 #define PLAYER_IA_SWORD_TWO_HANDED 6
 #define PLAYER_IA_DEKU_STICK 7
 #define PLAYER_IA_HOOKSHOT 13
@@ -261,10 +262,12 @@ typedef struct PlayerModelIndices {
 typedef struct PlayerAgeProperties {
     /* 0x00 */ char unk_00[0x8];
     /* 0x08 */ f32 unk_08; // mm's name: what the root's translation is scaled by
-    /* 0x0C */ char unk_0C[0x20];
+    /* 0x0C */ f32 unk_0C; // mm's name
+    /* 0x10 */ char unk_10[0x1C];
     /* 0x2C */ f32 unk_2C; // mm's name: the depth FUN_002d4d3c still allows first person in
     /* 0x30 */ char unk_30[0xC8];
     /* 0xF8 */ s32 voiceSfxIdOffset;
+    /* 0xFC */ s32 surfaceSfxIdOffset; // mm's name
 } PlayerAgeProperties;
 
 // From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64player.h: WeaponInfo. MM3D also keeps the tip and the
@@ -413,7 +416,8 @@ typedef struct Player {
     /* 0x11DF1 */ u8 viewMode; // PLAYER_VIEW_* (PLAYER_VIEW_MODE); mm's unk_AA5
     /* 0x11DF2 */ char unk_11DF2[0xE];
     /* 0x11E00 */ s16 unk_11E00; // Player_StartMode_Telescope clears it
-    /* 0x11E02 */ char unk_11E02[0x1A];
+    /* 0x11E02 */ char unk_11E02[0x16];
+    /* 0x11E18 */ f32 unk_ABC;                           // mm's name
     /* 0x11E1C */ f32 unk_AC0;                           // mm's name (ObjKendoKanban_Settled sets it)
     /* 0x11E20 */ PlayerUpperActionFunc upperActionFunc; // mm's
     /* 0x11E24 */ f32 skelAnimeUpperBlendWeight;         // mm's
@@ -452,7 +456,9 @@ typedef struct Player {
     /* 0x11EA8 */ f32 unk_B40; // mm's name, at mm's offset plus 0x11368 like turnRate (Player_UpperAction_4)
     /* 0x11EAC */ char unk_11EAC[0xA];
     /* 0x11EB6 */ s16 turnRate; // mm's
-    /* 0x11EB8 */ char unk_11EB8[0xE];
+    /* 0x11EB8 */ char unk_11EB8[0x4];
+    /* 0x11EBC */ f32 yDistToLedge; // mm's name
+    /* 0x11EC0 */ char unk_11EC0[0x6];
     /* 0x11EC6 */ u8 textboxBtnCooldownTimer; // mm's is an s8
     /* 0x11EC7 */ char unk_11EC7[0x3];
     /* 0x11ECA */ s16 unk_B62; // mm's name, at mm's offset plus 0x11368 like turnRate
@@ -513,11 +519,13 @@ extern s8 D_0068DFFD[];                  // mm's sActionHandlerListIdle
 extern BlureColors D_006908D1[];         // mm's D_8085CF88
 extern PlayerCsActionEntry D_0068FE10[]; // mm's sPlayerCsActionInitFuncs
 extern PlayerCsActionEntry D_00690330[]; // mm's sPlayerCsActionUpdateFuncs
-// mm's GetItemEntry, as far as FUN_001fb9f8 reads it (0x1FBAE4).
+// mm's GetItemEntry, as far as FUN_00230e44 (0x230EA4, 0x230F10) and FUN_001fb9f8 (0x1FBAE4) read it.
 typedef struct GetItemEntry {
-    /* 0x0 */ char unk_0[0x2];
-    /* 0x2 */ s16 gid; // mm's name
-    /* 0x4 */ char unk_4[0x4];
+    /* 0x0 */ u8 itemId; // mm's name
+    /* 0x1 */ char unk_1[0x1];
+    /* 0x2 */ s16 gid;   // mm's name
+    /* 0x4 */ u8 textId; // mm's name
+    /* 0x5 */ char unk_5[0x3];
 } GetItemEntry; // size = 0x8
 
 extern GetItemEntry D_0068F220[]; // mm's sGetItemTable

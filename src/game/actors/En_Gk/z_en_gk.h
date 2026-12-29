@@ -59,7 +59,7 @@ void FUN_003593ec(EnGk* self, PlayState* play); // 0x3593EC, mm's func_80B51970
 void FUN_00359648(EnGk* self, PlayState* play); // 0x359648, mm's func_80B51760
 void FUN_00266610(EnGk* self, PlayState* play); // 0x266610, mm's func_80B51D9C
 u16 FUN_003b93f4(EnGk* self, PlayState* play);  // 0x3B93F4, mm's func_80B50410
-void FUN_0039a838(EnGk* self, PlayState* play);
+void FUN_0039a838(EnGk* self, PlayState* play); // 0x39A838, mm's func_80B51B40
 
 #ifdef __cplusplus
 }

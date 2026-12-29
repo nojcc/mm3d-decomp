@@ -52,7 +52,7 @@ void FUN_004e5348(s32 arg) {
     OcarinaMgr::Get().FUN_005a070c(arg);
 }
 
-void FUN_004e53ac(s32 arg0, s32 arg1) {
+void FUN_004e53ac(u32 arg0, u8 arg1) {
     OcarinaMgr::Get().FUN_005a0754(arg0, arg1);
 }
 

@@ -6,8 +6,6 @@
 
 extern "C" {
 
-void FUN_0021ba40(Player* self, PlayState* play); // 0x21BA40, not read yet
-
 bool FUN_0059c06c(Player* player) {
     if (player->actionFunc == FUN_0021ba40 && player->meleeWeaponState == 1) {
         return true;

@@ -45,7 +45,7 @@
 typedef struct EnHorseCsParams {
     /* 0x00 */ s8 unk_00;
     /* 0x01 */ char unk_01[0x7];
-    /* 0x08 */ u16 turnYaw;
+    /* 0x08 */ s32 turnYaw; // EnHorse_Reverse converts the word from s32 (0x511f58)
 } EnHorseCsParams;
 
 typedef struct EnHorse {
@@ -68,7 +68,9 @@ typedef struct EnHorse {
     /* 0xF34 */ char unk_F34[0x4];
     /* 0xF38 */ u32 stateFlags; // ENHORSE_*
     /* 0xF3C */ u32 unk_1EC;    // mm's name; bit 0x10 keeps the horse camera off
-    /* 0xF40 */ char unk_F40[0x18];
+    /* 0xF40 */ char unk_F40[0xC];
+    /* 0xF4C */ s16 unk_F4C; // MM3D's; EnHorse_Reverse's yaw when FUN_00474248 gives 1 or 2
+    /* 0xF4E */ char unk_F4E[0xA];
     /* 0xF58 */ s32 playerControlled;
     /* 0xF5C */ u8 animIndex; // ENHORSE_ANIM_*
     /* 0xF5D */ char unk_F5D[0x3];
@@ -162,6 +164,8 @@ void EnHorse_PlayWalkingSound(EnHorse* self);                          // 0x45A2
 void EnHorse_UpdateIngoHorseAnim(EnHorse* self);                       // 0x5091AC
 void func_80884A40(EnHorse* self, PlayState* play);                    // 0x4B8630
 void EnHorse_Idle(EnHorse* self, PlayState* play);                     // 0x4F4838
+void EnHorse_Reverse(EnHorse* self, PlayState* play);                  // 0x511E58
+s32 FUN_00474248(EnHorse* self, PlayState* play);                      // 0x474248
 void EnHorse_UpdateHbaAnim(EnHorse* self);                             // 0x514E50
 s32 EnHorse_Spawn(EnHorse* self, PlayState* play);                     // 0x4EA2C0
 void EnHorse_SetFollowAnimation(EnHorse* self, PlayState* play);       // 0x50C348
