@@ -445,18 +445,19 @@ extern struct Unk6A39F8 {
     /* 0x10 */ s32 unk_10; // counts the calls with 0x400
     /* 0x14 */ char unk_14[0x8];
     /* 0x1C */ s32 unk_1C;
-} D_006A39F8;                                  // 0x006A39F8
-extern OsCriticalSection D_007B377C;           // 0x007B377C: a ring's lock (FUN_0016b5ac)
-extern u32 D_006A0160;                         // 0x006A0160
-extern char D_006A4080;                        // 0x006A4080: the color conversion service's session
-extern char D_007B2D30;                        // 0x007B2D30
-extern char D_007B2E14;                        // 0x007B2E14
-extern char D_007C2D58;                        // 0x007C2D58
-extern s32 D_0068E024[][PLAYER_ANIMTYPE_MAX];  // 0x0068E024
-extern u8 D_00691A44[];                        // mm's D_801BFF90: the boots of each form
-extern u8 D_00691BD4[];                        // where mm has sActionModelGroups
-extern PlayerModelIndices gPlayerModelTypes[]; // 0x00691C29
-extern u8 sMaskItemIds[PLAYER_MASK_MAX - 1];   // 0x006921E0: mm's, the item of each mask
+} D_006A39F8;                                              // 0x006A39F8
+extern OsCriticalSection D_007B377C;                       // 0x007B377C: a ring's lock (FUN_0016b5ac)
+extern u32 D_006A0160;                                     // 0x006A0160
+extern char D_006A4080;                                    // 0x006A4080: the color conversion service's session
+extern char D_007B2D30;                                    // 0x007B2D30
+extern char D_007B2E14;                                    // 0x007B2E14
+extern char D_007C2D58;                                    // 0x007C2D58
+extern s32 D_0068E024[][PLAYER_ANIMTYPE_MAX];              // 0x0068E024
+extern u8 D_00691A44[];                                    // mm's D_801BFF90: the boots of each form
+extern u8 D_00691BD4[];                                    // where mm has sActionModelGroups
+extern PlayerModelIndices gPlayerModelTypes[];             // 0x00691C29
+extern u8 sMaskItemIds[PLAYER_MASK_MAX - 1];               // 0x006921E0: mm's, the item of each mask
+extern EnvHazardTextTriggerEntry sEnvHazardTextTriggers[]; // 0x006921F8: mm's, by PLAYER_ENV_HAZARD_* - 1
 // mm's sItemActionUpdateFuncs, by Player.heldItemAction.
 extern PlayerUpperActionFunc D_0068F854[]; // 0x0068F854
 extern s32 D_0068F20C[];                   // 0x0068F20C: an animation index for each player form

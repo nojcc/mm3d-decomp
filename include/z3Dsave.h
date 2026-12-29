@@ -305,7 +305,9 @@ typedef struct CommonData {
     /* 0x13620 */ int32_t sceneLayer;  // the N64 game's gSaveContext.sceneLayer
     /* 0x13624 */ int32_t respawnFlag; // n > 0: the next scene load starts from respawn[n - 1], then it is 0
     /* 0x13628 */ RespawnData respawn[RESPAWN_COUNT];
-    /* 0x13728 */ char unk_13728[0x10];
+    /* 0x13728 */ char unk_13728[0xC];
+    /* 0x13734 */ uint8_t envHazardTextTriggerFlags; // mm's gSaveContext field of this name
+    /* 0x13735 */ char unk_13735[0x3];
     /* 0x13738 */ uint32_t seqId;          // the N64 game's gSaveContext.seqId (a u8)
     /* 0x1373C */ uint32_t ambienceId;     // the N64 game's gSaveContext.ambienceId (a u8)
     /* 0x13740 */ uint8_t buttonStatus[9]; // by EQUIP_BUTTON_*: BUTTON_ENABLED or BUTTON_DISABLED, set every frame

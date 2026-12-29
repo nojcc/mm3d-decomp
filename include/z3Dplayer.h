@@ -249,6 +249,21 @@ typedef struct ItemChangeInfo {
     /* 0x4 */ u8 changeFrame;
 } ItemChangeInfo; // size = 0x8
 
+// From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64player.h: what Player_GetEnvironmentalHazard returns.
+typedef enum PlayerEnvHazard {
+    /* 0 */ PLAYER_ENV_HAZARD_NONE,
+    /* 1 */ PLAYER_ENV_HAZARD_HOTROOM,
+    /* 2 */ PLAYER_ENV_HAZARD_UNDERWATER_FLOOR,
+    /* 3 */ PLAYER_ENV_HAZARD_SWIMMING,
+    /* 4 */ PLAYER_ENV_HAZARD_UNDERWATER_FREE
+} PlayerEnvHazard;
+
+// From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, src/code/z_player_lib.c.
+typedef struct EnvHazardTextTriggerEntry {
+    /* 0x0 */ u8 flag;
+    /* 0x2 */ u16 textId;
+} EnvHazardTextTriggerEntry; // size = 0x4
+
 typedef struct PlayerModelIndices {
     /* 0x0 */ u8 modelAnimType; // PLAYER_ANIMTYPE_*
     /* 0x1 */ u8 leftHandType;  // PLAYER_MODELTYPE_*
@@ -441,7 +456,7 @@ typedef struct Player {
     /* 0x11E30 */ f32 speedXZ;
     /* 0x11E34 */ s16 yaw; // what DynaPolyActor_TransformCarriedActor turns with a rotating platform
     /* 0x11E36 */ s16 parallelYaw;
-    /* 0x11E38 */ char unk_11E38[0x2];
+    /* 0x11E38 */ u16 underwaterTimer;     // mm's name
     /* 0x11E3A */ s8 meleeWeaponAnimation; // PLAYER_MWA_*; the game reads it signed (LDRSB), as mm declares it
     /* 0x11E3B */ s8 meleeWeaponState;
     /* 0x11E3C */ s8 unk_ADC; // mm's name, at mm's offset plus 0x11360

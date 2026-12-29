@@ -37,7 +37,7 @@ static s32 func_808344C0(PlayState* play, Player* self) {
 
 void FUN_00219148(Player* self, PlayState* play) {
     if ((self->transformation != PLAYER_FORM_GORON) && (self->actor.depthInWater <= 0.0f)) {
-        if ((play->roomEnvironmentType == 3) || (D_0068D59C.floorType == FLOOR_TYPE_9) ||
+        if ((play->roomEnvironmentType == ROOM_ENV_HOT) || (D_0068D59C.floorType == FLOOR_TYPE_9) ||
             ((func_808340AC(D_0068D59C.floorType) >= 0) &&
              !SurfaceType_IsWallDamage(&play->colCtx, self->actor.floorPoly, self->actor.floorBgId))) {
             func_808344C0(play, self);

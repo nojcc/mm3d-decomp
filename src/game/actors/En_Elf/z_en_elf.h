@@ -68,7 +68,8 @@ typedef struct EnElf {
     /* 0x5DA */ char unk_5DA[0x2];
     /* 0x5DC */ f32 unk_250;
     /* 0x5E0 */ f32 unk_254;
-    /* 0x5E4 */ char unk_5E4[0x6];
+    /* 0x5E4 */ char unk_5E4[0x4];
+    /* 0x5E8 */ s16 unk_25C;
     /* 0x5EA */ s16 disappearTimer;
     /* 0x5EC */ s16 collectibleFlag;
     /* 0x5EE */ u16 fairyFlags;
@@ -94,6 +95,9 @@ void FUN_002ac780(EnElf* self, PlayState* play);                   // 0x2AC780: 
 void FUN_003337f8(EnElf* self, PlayState* play);                   // 0x3337F8: mm's func_8088CC48 at EnElf_Init's calls
 u16 FUN_00333d20(PlayState* play);                                 // 0x333D20: a text id
 void FUN_00343714(EnElf* self, PlayState* play);                   // 0x343714: an action, type 5's
+void FUN_003de148(EnElf* self, PlayState* play);                   // 0x3DE148: mm's func_8088D504
+void FUN_0040e4cc(EnElf* self, PlayState* play);                   // 0x40E4CC: mm's func_8088D3EC
+void FUN_0043d6e4(EnElf* self, PlayState* play);                   // 0x43D6E4: mm's func_8088D470
 void FUN_0047b16c(Actor* thisx, PlayState* play);                  // 0x47B16C: type 0's update
 void FUN_0049c7ec(EnElf* self, s32 arg1);                          // 0x49C7EC: mm's func_8088C51C at EnElf_Init's calls
 void FUN_00580ac4(EnElf* self, PlayState* play);                   // 0x580AC4: an action, type 4's

@@ -583,7 +583,8 @@ s8 FUN_0020bb00(struct Model* model, s32 jointIndex);   // 0x20BB00: whether the
 void FUN_005ec12c(struct Model* model, u8 arg);         // 0x5EC12C: slot 16 of the model's unk_A0
 // mm's Npc_TrackPoint (EnMaYto_Update's call); not named yet.
 void FUN_0054abf8(struct Actor* actor, struct NpcInteractInfo* interactInfo, s16 presetIndex, s16 trackingMode);
-s32 Player_InCsMode(struct PlayState* play); // 0x1E71C0
+s32 Player_InCsMode(struct PlayState* play);               // 0x1E71C0
+s32 Player_GetEnvironmentalHazard(struct PlayState* play); // 0x1E806C
 // MM3D only: resets the actor id at Player+0x12AEA to -1 when it is actorId
 // (src/game/unsorted/player_talk_actor_id.cpp).
 void FUN_0059c4f0(struct Player* player, s16 actorId);                                               // 0x59C4F0

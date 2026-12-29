@@ -7,7 +7,9 @@
  * Player_SetModelsForHoldingShield, Player_IsHoldingTwoHandedWeapon and Player_IsGoronOrDeku inlined; its shield test
  * reads `itemAction < PLAYER_IA_NONE` for mm's `<= PLAYER_IA_MINUS1`, and the player's display list groups are
  * pointers (sPlayerDListGroups[type] + D_801F59E0). FUN_001f5494 is mm's Player_MaskIdToItemId, unchanged; its table
- * sMaskItemIds is at 0x6921E0. */
+ * sMaskItemIds is at 0x6921E0. Player_GetEnvironmentalHazard (0x1E806C) reads play->roomEnvironmentType (0x1E8078)
+ * and shows no text when play->unk_0AAC's bit 0 is set, which it reads only if play isn't NULL (0x1E80F0 to 0x1E8104);
+ * its table sEnvHazardTextTriggers, at 0x6921F8, holds mm's values. */
 #include "global.h"
 
 extern "C" {
@@ -83,6 +85,38 @@ s32 Player_InCsMode(PlayState* play) {
     Player* player = GET_PLAYER(play);
 
     return Player_InBlockingCsMode(play, player) || (player->viewMode == PLAYER_VIEW_5);
+}
+
+s32 Player_GetEnvironmentalHazard(PlayState* play) {
+    Player* player = GET_PLAYER(play);
+    EnvHazardTextTriggerEntry* triggerEntry;
+    s32 envHazard;
+
+    if (play->roomEnvironmentType == ROOM_ENV_HOT) {
+        envHazard = PLAYER_ENV_HAZARD_HOTROOM - 1;
+    } else if ((player->transformation != PLAYER_FORM_ZORA) && (player->underwaterTimer > 80)) {
+        envHazard = PLAYER_ENV_HAZARD_UNDERWATER_FREE - 1;
+    } else if (player->stateFlags1 & PLAYER_STATE1_8000000) {
+        if ((player->transformation == PLAYER_FORM_ZORA) && (player->currentBoots >= PLAYER_BOOTS_ZORA_UNDERWATER) &&
+            (player->actor.bgCheckFlags & BGCHECKFLAG_GROUND)) {
+            envHazard = PLAYER_ENV_HAZARD_UNDERWATER_FLOOR - 1;
+        } else {
+            envHazard = PLAYER_ENV_HAZARD_SWIMMING - 1;
+        }
+    } else {
+        return PLAYER_ENV_HAZARD_NONE;
+    }
+
+    triggerEntry = &sEnvHazardTextTriggers[envHazard];
+    if ((play == NULL || !(play->unk_0AAC & 1)) && !Player_InCsMode(play)) {
+        if ((triggerEntry->flag) && !(gCommonData.envHazardTextTriggerFlags & triggerEntry->flag) &&
+            (envHazard == (PLAYER_ENV_HAZARD_HOTROOM - 1))) {
+            Message_StartTextbox(play, triggerEntry->textId, NULL);
+            gCommonData.envHazardTextTriggerFlags |= triggerEntry->flag;
+        }
+    }
+
+    return envHazard + 1;
 }
 
 #ifdef NON_MATCHING

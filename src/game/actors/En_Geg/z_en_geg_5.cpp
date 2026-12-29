@@ -26,7 +26,7 @@ void func_80BB26EC(EnGeg* self, PlayState* play) {
                 break;
         }
 
-        self->unk_496 = FUN_003da920(self);
+        self->unk_496 = func_80BB16D0(self);
         Message_StartTextbox(play, self->unk_496, &self->actor);
     }
 }

@@ -23,7 +23,7 @@ void FUN_002695e4(EnGeg* self, PlayState* play) {
             self->nextCsId = self->csIdList[4];
             self->actionFunc = FUN_005473d8;
         } else {
-            self->unk_496 = FUN_003da920(self);
+            self->unk_496 = func_80BB16D0(self);
             Message_ContinueTextbox(play, self->unk_496);
         }
     }
