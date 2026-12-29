@@ -448,7 +448,9 @@ typedef struct Player {
     /* 0x11EB6 */ s16 turnRate; // mm's
     /* 0x11EB8 */ char unk_11EB8[0xE];
     /* 0x11EC6 */ u8 textboxBtnCooldownTimer; // mm's is an s8
-    /* 0x11EC7 */ char unk_11EC7[0x6];
+    /* 0x11EC7 */ char unk_11EC7[0x3];
+    /* 0x11ECA */ s16 unk_B62; // mm's name, at mm's offset plus 0x11368 like turnRate
+    /* 0x11ECC */ char unk_11ECC[0x1];
     /* 0x11ECD */ u8 unk_11ECD; // FUN_00227a68 sets it to 60, or 10
     /* 0x11ECE */ char unk_11ECE[0x4];
     /* 0x11ED2 */ s16 fallDistance; // mm's, at mm's offset plus 0x11368 like turnRate
@@ -503,6 +505,7 @@ extern s8 D_0068DFFD[];                  // mm's sActionHandlerListIdle
 extern BlureColors D_006908D1[];         // mm's D_8085CF88
 extern PlayerCsActionEntry D_0068FE10[]; // mm's sPlayerCsActionInitFuncs
 extern PlayerCsActionEntry D_00690330[]; // mm's sPlayerCsActionUpdateFuncs
+extern AnimSfxEntry D_0068FD80[];        // MM3D's, for FUN_00507e14's animation 408
 extern AnimSfxEntry D_00690B5C[];        // mm's D_8085D604
 extern AnimSfxEntry D_00690B6C[];        // MM3D's, for FUN_002302b4's other animation
 extern s32 D_0068D820[];                 // mm's D_8085CFBC, as animation indices

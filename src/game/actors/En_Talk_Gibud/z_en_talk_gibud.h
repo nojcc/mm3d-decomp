@@ -27,9 +27,14 @@ typedef struct EnTalkGibud {
     /* 0xAA6 */ union {
         s16 headShakeTimer;     // mm's name
         s16 disappearanceTimer; // mm's name
+        s16 stunTimer;          // mm's name
+        s16 deathTimer;         // mm's name
     };
+    /* 0xAA8 */ char unk_AA8[0xB];
+    /* 0xAB3 */ s8 unk_3F7; // mm's
 } EnTalkGibud;
 
+#define EN_TALK_GIBUD_ANIM_DEATH 6
 #define EN_TALK_GIBUD_ANIM_IDLE 9
 #define EN_TALK_GIBUD_ANIM_WALK 10
 
@@ -38,6 +43,10 @@ extern AnimationInfo sEnTalkGibudAnimationInfo[]; // 0x00684F90, mm's sAnimation
 void EnTalkGibud_TurnAwayAndShakeHead(EnTalkGibud* self, PlayState* play); // 0x3D5CF8
 void EnTalkGibud_AttemptPlayerFreeze(EnTalkGibud* self, PlayState* play);  // 0x3D5B2C
 void EnTalkGibud_Disappear(EnTalkGibud* self, PlayState* play);            // 0x4329F4
+void EnTalkGibud_WalkToPlayer(EnTalkGibud* self, PlayState* play);         // 0x4BCAD4
+void EnTalkGibud_WalkToHome(EnTalkGibud* self, PlayState* play);           // 0x45F6D0
+void EnTalkGibud_Dead(EnTalkGibud* self, PlayState* play);                 // 0x3D5904
+void EnTalkGibud_Stunned(EnTalkGibud* self, PlayState* play);              // 0x483210
 // mm's EnTalkGibud_GrabFail; the game has two copies of its code (FUN_0045d990, EnRailgibud's).
 void FUN_00483338(EnTalkGibud* self, PlayState* play); // 0x483338
 

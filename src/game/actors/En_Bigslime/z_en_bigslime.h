@@ -43,7 +43,8 @@ typedef struct EnBigslime {
     /* 0x028C */ char unk_028C[0x889];
     /* 0x0B15 */ u8 dynamicVtxState; // Toggles between two states of dynamic Vtx
     /* 0x0B16 */ u8 isAnimFinished;
-    /* 0x0B17 */ char unk_0B17[0x2];
+    /* 0x0B17 */ char unk_0B17[0x1];
+    /* 0x0B18 */ u8 shockwaveAlpha;
     /* 0x0B19 */ u8 gekkoDrawDmgEffType;
     /* 0x0B1A */ s16 gekkoYaw;
     /* 0x0B1C */ s16 csId;
@@ -52,19 +53,22 @@ typedef struct EnBigslime {
         /* 0x0B1E */ s16 jumpTimer;
         /* 0x0B1E */ s16 noticeTimer;
         /* 0x0B1E */ s16 isInitJump;
+        /* 0x0B1E */ s16 riseCounter;
     };
     /* 0x0B20 */ char unk_0B20[0x2];
     /* 0x0B22 */ s16 stunTimer;
-    /* 0x0B24 */ char unk_0B24[0xE];
+    /* 0x0B24 */ s16 freezeTimer;
+    /* 0x0B26 */ char unk_0B26[0xC];
     /* 0x0B32 */ Vec3s gekkoRot;
     /* 0x0B38 */ char unk_0B38[0xC];
     /* 0x0B44 */ Vec3f gekkoProjectedPos;
-    /* 0x0B50 */ char unk_0B50[0xC];
+    /* 0x0B50 */ Vec3f frozenPos;
     /* 0x0B5C */ Vec3f gekkoBodyPartsPos[GEKKO_BODYPART_MAX];
     /* 0x0BEC */ f32 gekkoDrawDmgEffAlpha;
     /* 0x0BF0 */ char unk_0BF0[0xC];
     /* 0x0BFC */ f32 vtxSurfacePerturbation[BIGSLIME_NUM_VTX];
-    /* 0x0E84 */ char unk_0E84[0xC];
+    /* 0x0E84 */ char unk_0E84[0x8];
+    /* 0x0E8C */ f32 shockwaveScale;
     /* 0x0E90 */ ColliderCylinder gekkoCollider;
     /* 0x0EE8 */ ColliderCylinder bigslimeCollider[BIGSLIME_NUM_RING_FACES];
     /* 0x1308 */ char unk_1308[0x3C];
@@ -77,9 +81,17 @@ typedef struct EnBigslime {
     /* 0x4600 */ Vec3f staticVtx[BIGSLIME_NUM_VTX];
     /* 0x4D98 */ Vec3f* dynamicVtx[2]; // by dynamicVtxState
     /* 0x4DA0 */ Vec3f* unk_4DA0[2];   // a second copy of each; every function that moves a vertex writes both
+    /* 0x4DA8 */ Vec3f* targetVtx[2];  // mm's sBigslimeTargetVtx, by dynamicVtxState
+    /* 0x4DB0 */ Vec3f* unk_4DB0[2];
 } EnBigslime;
 
 extern "C" {
+void FUN_00469940(EnBigslime* self);                  // 0x469940: where mm calls EnBigslime_SetTargetVtxToWideCone
+void FUN_0043cee0(EnBigslime* self);                  // 0x43CEE0: where mm calls EnBigslime_SetTargetVtxToThinCone
+void FUN_0043d1d8(EnBigslime* self);                  // 0x43D1D8: where mm calls EnBigslime_SetTargetVtxToInverseCone
+void FUN_0055c84c(EnBigslime* self, PlayState* play); // 0x55C84C: mm's EnBigslime_SquishFlat
+void FUN_00522288(EnBigslime* self, PlayState* play); // 0x522288: mm's EnBigslime_Rise
+void EnBigslime_FrozenGround(EnBigslime* self, PlayState* play);        // 0x2C3FDC
 void FUN_0040d554(EnBigslime* self, PlayState* play);                   // 0x40D554, mm's EnBigslime_BreakIntoMinislime
 void EnBigslime_FrozenFall(EnBigslime* self, PlayState* play);          // 0x2C38D0
 void FUN_0037ca7c(EnBigslime* self);                                    // 0x37CA7C, mm's EnBigslime_SetupJumpGekko

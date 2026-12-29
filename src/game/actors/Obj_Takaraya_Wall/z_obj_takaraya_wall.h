@@ -13,6 +13,13 @@ struct ObjTakarayaWall;
 
 typedef void (*ObjTakarayaWallActionFunc)(struct ObjTakarayaWall*, PlayState*);
 
+typedef enum TakarayaWallDirection {
+    /* 0 */ TAKARAYA_WALL_DIRECTION_BACK,
+    /* 1 */ TAKARAYA_WALL_DIRECTION_RIGHT,
+    /* 2 */ TAKARAYA_WALL_DIRECTION_FRONT,
+    /* 3 */ TAKARAYA_WALL_DIRECTION_LEFT
+} TakarayaWallDirection;
+
 typedef struct ObjTakarayaWall {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ ObjTakarayaWallActionFunc actionFunc;
@@ -21,7 +28,8 @@ typedef struct ObjTakarayaWall {
     /* 0x3B4 */ ColliderCylinder rowCollider;
 } ObjTakarayaWall;
 
-void ObjTakarayaWall_Update(Actor* thisx, PlayState* play); // 0x4ECB44
+s32 ObjTakarayaWall_CanCarvePath(PlayState* play, s32 row, s32 column, TakarayaWallDirection direction); // 0x4F8320
+void ObjTakarayaWall_Update(Actor* thisx, PlayState* play);                                              // 0x4ECB44
 
 #ifdef __cplusplus
 }

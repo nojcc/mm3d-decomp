@@ -6,6 +6,11 @@
 #include "global.h"
 
 #ifdef __cplusplus
+typedef enum {
+    /* 7 */ MONKEY_TIEDUP_ANIM_WAIT = 7, // mm's names
+    /* 8 */ MONKEY_TIEDUP_ANIM_CONFUSED
+} MonkeyTiedUpAnim;
+
 extern "C" {
 #endif
 
@@ -30,8 +35,9 @@ typedef struct EnMnk {
     /* 0x28C */ char unk_28C[0x6E8];
     /* 0x974 */ SkelAnime propSkelAnime;
     /* 0xA00 */ char unk_A00[0x228];
-    /* 0xC28 */ Path* path; // mm's name
-    /* 0xC2C */ char unk_C2C[0xE];
+    /* 0xC28 */ Path* path;      // mm's name
+    /* 0xC2C */ s16 csIdList[6]; // mm's name
+    /* 0xC38 */ s16 csId;        // mm's name
     /* 0xC3A */ s16 animIndex;
     /* 0xC3C */ char unk_C3C[0x4];
     /* 0xC40 */ s32 pathIndex; // mm's name
@@ -62,13 +68,16 @@ extern u8 sMonkeyAnimations[]; // 0x67D75A: the animations by index, an index ea
 void EnMnk_Monkey_ChangeAnim(EnMnk* self, s32 animIndex, u8 animMode, f32 morphFrames); // 0x3EDA48
 void func_80AB63CC(EnMnk* self, PlayState* play);                                       // 0x4469CC
 void func_80AB64B8(EnMnk* self, PlayState* play);                                       // 0x3EBC28
-void EnMnk_Monkey_TalkAfterSaved(EnMnk* self, PlayState* play);                         // 0x445A6C
-void func_80AB92CC(EnMnk* self, PlayState* play);                                       // 0x5767E4
-void FUN_003ebea0(EnMnk* self, PlayState* play);                                        // 0x3EBEA0
-void EnMnk_MonkeyHanging_Dunk2(EnMnk* self, PlayState* play);                           // 0x3E0DA0
-void EnMnk_MonkeyHanging_Dunk(EnMnk* self, PlayState* play);                            // 0x3EB8F8
-void EnMnk_MonkeyHanging_PauseDuringDunk2(EnMnk* self, PlayState* play);                // 0x43E2AC
-void EnMnk_MonkeyHanging_PauseDuringDunk(EnMnk* self, PlayState* play);                 // 0x446758
+void EnMnk_MonkeyTiedUp_ReactToWrongInstrument(EnMnk* self, PlayState* play);           // 0x447348
+void FUN_00447108(EnMnk* self, PlayState* play); // 0x447108: mm's EnMnk_MonkeyTiedUp_WaitForInstrument
+void FUN_004b103c(EnMnk* self, s32 animIndex, u8 animMode, f32 morphFrames); // mm's EnMnk_MonkeyTiedUp_ChangeAnim
+void EnMnk_Monkey_TalkAfterSaved(EnMnk* self, PlayState* play);              // 0x445A6C
+void func_80AB92CC(EnMnk* self, PlayState* play);                            // 0x5767E4
+void FUN_003ebea0(EnMnk* self, PlayState* play);                             // 0x3EBEA0
+void EnMnk_MonkeyHanging_Dunk2(EnMnk* self, PlayState* play);                // 0x3E0DA0
+void EnMnk_MonkeyHanging_Dunk(EnMnk* self, PlayState* play);                 // 0x3EB8F8
+void EnMnk_MonkeyHanging_PauseDuringDunk2(EnMnk* self, PlayState* play);     // 0x43E2AC
+void EnMnk_MonkeyHanging_PauseDuringDunk(EnMnk* self, PlayState* play);      // 0x446758
 void FUN_0037406c(EnMnk* self, PlayState* play); // 0x37406C, mm's EnMnk_MonkeyHanging_RaiseFromDunk2
 void FUN_00384f70(EnMnk* self, PlayState* play); // 0x384F70, mm's EnMnk_MonkeyHanging_RaiseFromDunk
 // mm's EnMnk_MonkeyHanging_ChangeAnim

@@ -36,4 +36,11 @@ struct Unk491BF8 {
     /* 0xF80 */ s16 unk_F80;
 }; // size = 0xF84
 
+extern "C" {
+void FUN_004915bc(Unk491BF8* self);                  // 0x4915BC: animation 3, then the action 0x3BEB18
+void FUN_004af9b8(Unk491BF8* self, PlayState* play); // 0x4AF9B8
+}
+
+extern Actor* D_00679F78; // the actor FUN_004e2d64 stores each frame (0x4E2DA8)
+
 #endif

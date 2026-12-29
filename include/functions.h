@@ -606,6 +606,8 @@ void FUN_0059c1e0(struct Player* player, struct ModelMaterial* material, f32 dis
 void FUN_005e7cdc(struct ModelMaterial* self, s32 index, f32 r, f32 g, f32 b, f32 a);
 void FUN_005e7c70(struct ModelMaterial* self, s32 index, f32 a); // 0x5E7C70: sets its alpha, from 0 to 1
 void FUN_001b6518(struct ModelMaterial* self, s8 value);         // 0x1B6518
+void FUN_0021a1d4(void* self, const f32* coords);                // 0x21A1D4: takes four pairs of floats
+f32 FUN_00333c4c(struct PlayState* play, Vec3f* pos);            // 0x333C4C
 void EffectSsIceSmoke_Spawn(struct PlayState* play, Vec3f* pos, Vec3f* velocity, Vec3f* accel, s16 scale); // 0x4B5EA4
 void Audio_MuteSeqPlayerBgmSub(s8 isMuted);                                                                // 0x487048
 // A copy of FUN_004ab850: the skeleton's current frame, wrapped forward by 0x58 when negative (MM3D only).
@@ -630,6 +632,7 @@ s32 SurfaceType_IsWallDamage(CollisionContext* colCtx, CollisionPoly* poly, s32 
 s32 SubS_ArePlayerAndActorFacing(struct PlayState* play, struct Actor* actor, void* data); // 0x46B838
 s16 Inventory_GetSkullTokenCount(s16 sceneId);                                             // 0x1DBEF8
 s32 FUN_001cf004(struct PlayState* play);                                                  // 0x1CF004
+s32 Inventory_IsMapVisible(s16 sceneId);                                                   // 0x547718
 void Audio_PlayFanfare(u32 seqId, s32 arg1);                                               // 0x21E10C
 void Audio_PlaySubBgm(u32 seqId);                                                          // 0x4073D8
 // mm's Audio_IsSequencePlaying takes a u8 sequence id. This call passes the full word.
@@ -654,6 +657,9 @@ void FUN_001ea718(u16 duration); // 0x1EA718
 // MM3D's PlayerAnimation_PlayOnceSetSpeed: the player's skeleton first, then play and an animation index.
 void FUN_00228fcc(SkelAnime* skelAnime, struct PlayState* play, s32 animIndex, f32 playSpeed); // 0x228FCC
 void FUN_00219ac4(SkelAnime* skelAnime, struct PlayState* play, s32 animIndex, f32 playSpeed); // 0x219AC4
+void FUN_0021e194(struct PlayState* play, struct Player* self,
+                  s32 movementFlags); // 0x21E194: mm's Player_AnimReplace_Setup
+void FUN_00507e14(struct PlayState* play, struct Player* self, s32 animIndex); // 0x507E14
 // Where mm sets msgCtx.msgMode to MSGMODE_PAUSED (EnTest3_HandleTalk_LookAtPeephole).
 void FUN_00606b1c(struct MessageWindow* window, s32 arg1); // 0x606B1C
 void SubS_ChangeAnimationBySpeedInfo(SkelAnime* skelAnime, AnimationSpeedInfo* animationInfo, s32 nextAnimIndex,

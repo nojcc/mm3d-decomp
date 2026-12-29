@@ -13,13 +13,28 @@ struct EnJgameTsn;
 
 typedef void (*EnJgameTsnActionFunc)(struct EnJgameTsn*, PlayState*);
 
+typedef struct EnJgameTsnIslandBounds {
+    /* 0x0 */ Vec3s* points;
+    /* 0x4 */ s32 count;
+} EnJgameTsnIslandBounds;
+
 typedef struct EnJgameTsn {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0xE4];
+    /* 0x1F8 */ ColliderCylinder collider;
+    /* 0x250 */ SkelAnime skelAnime;
     /* 0x2DC */ EnJgameTsnActionFunc actionFunc;
-    /* 0x2E0 */ char unk_2E0[0x8D0];
+    /* 0x2E0 */ char unk_2E0[0x44];
+    /* 0x324 */ s32 eyeIndex;
+    /* 0x328 */ char unk_328[0x870];
+    /* 0xB98 */ Vec3s headRot;
+    /* 0xB9E */ Vec3s torsoRot;
+    /* 0xBA4 */ char unk_BA4[0x2];
+    /* 0xBA6 */ s16 blinkTimer;
+    /* 0xBA8 */ char unk_BA8[0x8];
     /* 0xBB0 */ s16 textId;
 } EnJgameTsn;
+
+extern AnimationInfo sEnJgameTsnAnimationInfo[]; // 0x67ADD4
 
 void EnJgameTsn_GiveReward(EnJgameTsn* self, PlayState* play);   // 0x45A714
 void EnJgameTsn_ExplainRules(EnJgameTsn* self, PlayState* play); // 0x4CB134

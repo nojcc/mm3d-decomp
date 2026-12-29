@@ -46,6 +46,7 @@ vaddr,name,unit
 00622b08,D_00622B08,
 00622e38,D_00622E38,
 006232a8,D_006232A8,
+00623c2c,D_00623C2C,
 00623fc4,D_00623FC4,
 00624048,D_00624048,
 00624050,.constdata,src/game/actors/En_And/z_en_and_2
@@ -714,6 +715,7 @@ vaddr,name,unit
 0066fd64,sEnAndAnimationInfo,
 0066fe04,sEnAniInitChain,
 0066fe0c,sEnAniCylinderInit,
+00670030,D_00670030,
 00670300,sEnAttackNiwInitChain,
 0067031c,D_0067031C,
 00670788,sEnBabaAnimationInfo,
@@ -901,6 +903,7 @@ vaddr,name,unit
 00679900,sEnIgSphereInit,
 00679938,sEnIgColChkInfoInit,
 00679f64,D_00679F64,
+00679f78,D_00679F78,
 00679fc4,D_00679FC4,
 00679ffc,D_00679FFC,
 0067a0a0,D_0067A0A0,
@@ -949,6 +952,7 @@ vaddr,name,unit
 0067ac40,sEnJgCylinderInit,
 0067ac78,sEnJgColChkInfoInit,
 0067ac84,sEnJgAnimationInfo,
+0067add4,sEnJgameTsnAnimationInfo,
 0067aef8,sIsAttacking,src/game/actors/En_Jso/z_en_jso
 0067aefc,sIsPlayerLockedOn,src/game/actors/En_Jso/z_en_jso
 0067af00,_ZGVsSwordBaseQuadOffset,src/game/actors/En_Jso/z_en_jso
@@ -1384,6 +1388,8 @@ vaddr,name,unit
 0068adb0,sInitChain,src/game/actors/Obj_HsStump/z_obj_hsstump
 0068adb4,_ZGVsIceSmokeAccel,src/game/actors/Obj_HsStump/z_obj_hsstump
 0068ae60,D_80B9DC70,src/game/actors/Obj_Hunsui/z_obj_hunsui
+0068aed8,D_80A26E80,src/game/actors/Obj_Iceblock/z_obj_iceblock_6
+0068aee0,D_80A26E88,src/game/actors/Obj_Iceblock/z_obj_iceblock_6
 0068b084,sCylinderInit1,src/game/actors/Obj_Ice_Poly/z_obj_ice_poly
 0068b0bc,sCylinderInit2,src/game/actors/Obj_Ice_Poly/z_obj_ice_poly
 0068b3ac,sObjectIds,src/game/actors/Obj_Kibako/z_obj_kibako
@@ -1460,6 +1466,7 @@ vaddr,name,unit
 0068f20c,D_0068F20C,
 0068f854,D_0068F854,
 0068fafc,sPlayerItemChangeInfo,
+0068fd80,D_0068FD80,
 0068fe10,D_0068FE10,
 00690330,D_00690330,
 006908d1,D_006908D1,

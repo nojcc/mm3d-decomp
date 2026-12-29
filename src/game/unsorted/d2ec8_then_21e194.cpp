@@ -5,11 +5,10 @@
 
 extern "C" {
 
-void FUN_003ef3a8(void);                    // 0x3EF3A8
-void FUN_0021e194(void* a, void* b, s32 c); // 0x21E194
+void FUN_003ef3a8(void); // 0x3EF3A8
 
-void FUN_003c2f8c(void* a, void* b) {
-    FUN_001d2ec8(a, b, (void*)FUN_003ef3a8, 0);
-    FUN_0021e194(a, b, 155);
+void FUN_003c2f8c(PlayState* play, Player* self) {
+    FUN_001d2ec8(play, self, (void*)FUN_003ef3a8, 0);
+    FUN_0021e194(play, self, 155);
 }
 }

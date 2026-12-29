@@ -5,7 +5,9 @@
  * EnDt_TriggerMeetingNotebookEvent queues one more event (BOMBERS_NOTEBOOK_EVENT_42) between mm's two;
  * EnDt_TriggerMeetingRewardEvent clears the parent before it sets textIdIndex (mm sets textIdIndex first);
  * EnDt_FinishMeetingCutscene reads the current frame through FUN_004d19ec and the current message id through
- * MessageMgr_Get, and CutsceneManager_Queue takes MM3D's extra argument. */
+ * MessageMgr_Get, and CutsceneManager_Queue takes MM3D's extra argument.
+ * FUN_00442cb0 is mm's EnDt_TriggerFinalNightTalkEvent, which FUN_00442db4 sets as mm does; it queues the mayor's
+ * notebook entry before FUN_004d1c88, mm's EnDt_SetupFinalNightState (0x442D60 to 0x442D7C). */
 #include "game/actors/En_Dt/z_en_dt.h"
 #include "game/actors/En_Muto/z_en_muto.h"
 #include "game/actors/En_Baisen/z_en_baisen.h"
@@ -167,6 +169,37 @@ void EnDt_TriggerMeetingNotebookEvent(EnDt* self, PlayState* play) {
         self->actionFunc = EnDt_UpdateMeetingCutscene;
     } else {
         Actor_OfferTalkExchange(&self->actor, play, 400.0f, 400.0f, PLAYER_IA_MINUS1);
+    }
+}
+
+static void EnDt_UpdateHeadRotate(EnDt* self) {
+    s32 yaw = ABS_ALT(BINANG_SUB(self->actor.yawTowardsPlayer, self->actor.world.rot.y));
+
+    self->headRotTarget.y = 0;
+    if (yaw < 0x4E20) {
+        self->headRotTarget.y = BINANG_SUB(self->actor.yawTowardsPlayer, self->actor.world.rot.y);
+
+        if (self->headRotTarget.y > 0x2710) {
+            self->headRotTarget.y = 0x2710;
+        } else if (self->headRotTarget.y < -0x2710) {
+            self->headRotTarget.y = -0x2710;
+        }
+    }
+}
+
+void FUN_00442cb0(EnDt* self, PlayState* play) {
+    EnDt_UpdateHeadRotate(self);
+
+    if ((Message_GetState(&play->msgCtx) == TEXT_STATE_EVENT) && Message_ShouldAdvance(play)) {
+        Message_CloseTextbox(play);
+        if (!CHECK_WEEKEVENTREG(WEEKEVENTREG_TALKED_MAYOR_NIGHT_3)) {
+            self->textIdIndex = 25;
+            Message_ContinueTextbox(play, sTextIds[self->textIdIndex]);
+            SET_WEEKEVENTREG(WEEKEVENTREG_TALKED_MAYOR_NIGHT_3);
+        } else {
+            Message_BombersNotebookQueueEvent(play, BOMBERS_NOTEBOOK_PERSON_MAYOR_DOTOUR, -1);
+            FUN_004d1c88(self, play);
+        }
     }
 }
 }

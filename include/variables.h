@@ -68,7 +68,8 @@ typedef struct UnkData_006890F4Flags {
 // What D_006890F4 points to at +0: the table of entries.
 typedef struct UnkData_006890F4Table {
     /* 0x00 */ UnkData_006890F4Entry* entries;
-    /* 0x04 */ char unk_04[0xC];
+    /* 0x04 */ u8 unk_04; // FUN_004fd700 tests it
+    /* 0x05 */ char unk_05[0xB];
     /* 0x10 */ f32 unk_10;
     /* 0x14 */ f32 unk_14;
     /* 0x18 */ f32 unk_18;

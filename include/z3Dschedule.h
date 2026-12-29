@@ -182,8 +182,8 @@ typedef struct ScheduleQueuedEvent {
     /* 0x0 */ uint8_t kind; // to unk_4: ScheduleData_Event's arguments after the queue
     /* 0x1 */ uint8_t operation;
     /* 0x2 */ uint16_t step;
-    /* 0x4 */ float unk_4;
-} ScheduleQueuedEvent; // size = 0x8
+    /* 0x4 */ int unk_4; // 0x1D26DC loads a halfword for it
+} ScheduleQueuedEvent;   // size = 0x8
 typedef struct ScheduleEventQueue {
     /* 0x00 */ ScheduleQueuedEvent events[8];
     /* 0x40 */ int16_t last; // events' last one in use; -1 while empty
@@ -432,6 +432,13 @@ void FUN_0013a16c(ScheduleScreen* self);      // 0x13A16C
 void FUN_005b2d64(ScheduleScreen* self);      // 0x5B2D64: lets go of the prompt's map
 // 0x5B3C90: restarts unk_77C's animation and stops unk_6AC's while topOverlayShown, else plays unk_6AC's
 void FUN_005b3c90(ScheduleScreen* self, struct UiScreenContext* context, s32 arg2);
+void ScheduleData_StepKnown(ScheduleData* self, s32 step);                                       // 0x1CA5C0
+void ScheduleData_StepHeard(ScheduleData* self, s32 step);                                       // 0x1C0EA0
+void ScheduleData_StepDone(ScheduleData* self, s32 step);                                        // 0x1CA7BC
+bool FUN_001c0f50(void* schedule, s32 step);                                                     // 0x1C0F50
+bool FUN_001c0f80(void* schedule, s32 step);                                                     // 0x1C0F80
+bool FUN_001c1090(void* schedule, s32 event);                                                    // 0x1C1090
+void ScheduleData_Event(ScheduleEventQueue* queue, s32 kind, s32 operation, s32 step, s32 arg4); // 0x1C0FB0
 ScheduleEventQueue* FUN_001cfcac(void);       // 0x1CFCAC: returns the queue at 0x6B7C58, built on first use
 s32 FUN_001bb178(ScheduleEventQueue* queue);  // 0x1BB178: whether it is empty
 void FUN_00112998(ScheduleEventQueue* queue); // 0x112998: empties it

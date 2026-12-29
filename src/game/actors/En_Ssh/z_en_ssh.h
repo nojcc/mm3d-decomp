@@ -13,6 +13,7 @@ struct EnSsh;
 
 typedef void (*EnSshActionFunc)(struct EnSsh*, PlayState*);
 
+#define SSH_ANIM_UP 1
 #define SSH_ANIM_WAIT 2
 #define SSH_ANIM_DROP 4
 
@@ -23,7 +24,9 @@ typedef struct EnSsh {
     /* 0x834 */ EnSshActionFunc actionFunc;
     /* 0x838 */ char unk_838[0x284];
     /* 0xABC */ s16 unkTimer;
-    /* 0xABE */ char unk_ABE[0xA];
+    /* 0xABE */ char unk_ABE[0x6];
+    /* 0xAC4 */ s16 sfxTimer; // mm's name
+    /* 0xAC6 */ char unk_AC6[0x2];
     /* 0xAC8 */ s16 animTimer;
     /* 0xACA */ char unk_ACA[0xA];
     /* 0xAD4 */ f32 floorHeightOffset;
@@ -35,6 +38,8 @@ void FUN_00260fb8(EnSsh* self, PlayState* play); // 0x260FB8: the action set whe
 void FUN_00346dd4(EnSsh* self, PlayState* play); // 0x346DD4: the action set where mm sets EnSsh_Idle
 void EnSsh_Land(EnSsh* self, PlayState* play);   // 0x2B15F8
 void EnSsh_Wait(EnSsh* self, PlayState* play);   // 0x2D3C94
+void FUN_00346ce4(EnSsh* self, PlayState* play); // 0x346CE4: the action set where mm sets EnSsh_Talk
+void FUN_005925f0(EnSsh* self, PlayState* play); // 0x5925F0: the action set where mm sets EnSsh_Return
 
 #ifdef __cplusplus
 }

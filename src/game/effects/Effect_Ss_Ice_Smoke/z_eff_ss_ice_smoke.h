@@ -9,6 +9,10 @@
 extern "C" {
 #endif
 
+extern f32 D_00623C2C[8]; // four pairs of texture coordinates
+
+u32 EffectSsIceSmoke_Init(PlayState* play, u32 index, EffectSs* self, void* initParamsx); // 0x476E6C
+void FUN_004b5c40(PlayState* play, u32 index, EffectSs* effectSs);            // where mm has EffectSsIceSmoke_Draw
 void EffectSsIceSmoke_Update(PlayState* play, u32 index, EffectSs* effectSs); // 0x4B5F00
 
 #ifdef __cplusplus

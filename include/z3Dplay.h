@@ -567,8 +567,9 @@ typedef struct PlayState {
     /* 0xD040 */ struct Actor*
         sFirstHitBgIkanaDharma; // where MM3D keeps BgIkanaDharma's file-level static of that name
     /* 0xD044 */ char unk_D044[0x190];
-    /* 0xD1D4 */ struct Boss03* sGyorg; // where MM3D keeps En_Tanron3's file-level sGyorg
-    /* 0xD1D8 */ char unk_D1D8[0x21C];
+    /* 0xD1D4 */ struct Boss03* sGyorg;           // where MM3D keeps En_Tanron3's file-level sGyorg
+    /* 0xD1D8 */ f32 sTakarayaWallHeights[11][8]; // where MM3D keeps this one of Obj_Takaraya_Wall's file variables
+    /* 0xD338 */ char unk_D338[0xBC];
     /* 0xD3F4 */ Vec3f unk_D3F4[11][8]; // sound positions, which FUN_004dd4bc stops
     /* 0xD814 */ char unk_D814[0x58];
     /* 0xD86C */ s32 unk_D86C;                         // a count FUN_00403c48 lowers when its actor goes

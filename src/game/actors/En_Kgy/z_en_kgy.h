@@ -52,10 +52,14 @@ typedef struct EnKgy {
     /* 0xAF2 */ char unk_AF2[0x2];
     /* 0xAF4 */ s16 unk_2E4; // the N64 game's name, after its offset there
     /* 0xAF6 */ s16 unk_2E6;
-    /* 0xAF8 */ char unk_AF8[0x24];
+    /* 0xAF8 */ char unk_AF8[0x2];
+    /* 0xAFA */ s16 getItemId; // mm's name
+    /* 0xAFC */ char unk_AFC[0x20];
     /* 0xB1C */ EnKgyActionFunc actionFunc;
 } EnKgy;
 
+void func_80B41D64(EnKgy* self, PlayState* play);                                // 0x2CB434
+void func_80B41CBC(EnKgy* self, PlayState* play);                                // 0x381524
 void func_80B411DC(EnKgy* self, PlayState* play, s32 arg2);                      // 0x4AD87C
 void func_80B41E18(EnKgy* self, PlayState* play);                                // 0x2CB58C
 void func_80B41C30(EnKgy* self, PlayState* play);                                // 0x2CB410

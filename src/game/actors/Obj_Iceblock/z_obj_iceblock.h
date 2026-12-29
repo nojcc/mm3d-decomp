@@ -32,14 +32,17 @@ typedef void (*ObjIceblockExtendedDrawFunc)(struct ObjIceblock*, PlayState*);
 // Its fields are mm's, 0xBC bytes later.
 typedef struct ObjIceblock {
     /* 0x000 */ DynaPolyActor dyna;
-    /* 0x20C */ char unk_20C[0x58];
+    /* 0x20C */ ColliderCylinder collider; // mm's name
     /* 0x264 */ ObjIceblockActionFunc actionFunc;
     /* 0x268 */ ObjIceblockExtendedDrawFunc extendedDrawFunc;
     /* 0x26C */ s32 unk_1B0;
     /* 0x270 */ ObjIceBlockUnkStruct unk_1B4[4];
     /* 0x2B0 */ ObjIceBlockUnkStruct2 unk_1F4[5];
     /* 0x300 */ f32 unk_244; // the water surface's height
-    /* 0x304 */ char unk_304[0x26];
+    /* 0x304 */ char unk_304[0x1C];
+    /* 0x320 */ f32* unk_264;
+    /* 0x324 */ f32 unk_268;
+    /* 0x328 */ s16 unk_26C;
     /* 0x32A */ s16 unk_26E[4];
     /* 0x332 */ s16 unk_276;
     /* 0x334 */ s16 unk_278;
@@ -72,6 +75,8 @@ s32 func_80A24954(ObjIceblock* self, PlayState* play);                          
 void func_80A25BBC(ObjIceblock* self, PlayState* play);                         // 0x5789C4
 void func_80A25C70(ObjIceblock* self, PlayState* play);                         // 0x523278
 void func_80A25D28(ObjIceblock* self, PlayState* play);                         // 0x313064
+s32 FUN_004c2e20(ObjIceblock* self, PlayState* play, f32 arg2, Vec3f* arg3);    // 0x4C2E20: mm's func_80A24118
+void FUN_003139c8(ObjIceblock* self, PlayState* play);                          // 0x3139C8: where mm sets func_80A25E50
 void func_80A25FD4(ObjIceblock* self, PlayState* play);                         // 0x343E0C
 void func_80A262EC(ObjIceblock* self, PlayState* play);                         // 0x46E9E4
 

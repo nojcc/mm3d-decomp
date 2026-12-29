@@ -2550,6 +2550,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00257bc8,func_80B39FA8,,,
 00257d34,ObjGrassCarry_LiftedUp,,,
 00257f1c,FUN_00257f1c,,,
+00257fc0,func_8088A594,,,
 0025839c,FUN_0025839c,,,
 002587a4,func_80BA2AB4,,,
 00258d00,func_80ACAEF0,
@@ -3228,6 +3229,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 002c3364,func_80C127F4,,,
 002c36c0,func_80A3289C,,,
 002c38d0,EnBigslime_FrozenFall,,,
+002c3fdc,EnBigslime_FrozenGround,,,
 002c420c,BossHakugin_FrozenBeforeFight,,,
 002c4310,EnDt_TriggerMeetingRewardEvent,,,
 002c43b4,EnColMan_SetHeartPieceCollectedAndKill,,,
@@ -3263,6 +3265,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 002cb2a0,func_80BBBB84,,,
 002cb3e8,func_80AA90AC,,,
 002cb410,func_80B41C30,,,
+002cb434,func_80B41D64,,,
 002cb58c,func_80B41E18,,,
 002cc118,func_80B425A0,,,
 002cc1ec,DoorAna_WaitClosed,,,
@@ -4126,6 +4129,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 003416a4,func_80C0ACE8,,,
 00341a54,func_80B84AEC,,,
 00341bc0,func_80B819F0,,,
+00341d24,FUN_00341d24,,func_80B326F4,"the body of mm's with MM3D's differences, and the action func_80B32820 sets where mm does"
 00341e58,FUN_00341e58,,,
 0034226c,FUN_0034226c,,func_80C07230,"same logic as this counterpart; not confirmed by a caller, table or string"
 003423e0,FUN_003423e0,,,
@@ -4169,6 +4173,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 003467c4,func_80BDCDA8,,,
 00346960,func_8093F34C,,,
 00346a78,SaveFile_Load,,,
+00346dd4,FUN_00346dd4,,EnSsh_Idle,"the body of mm's with MM3D's differences, and the action EnSsh_Land and FUN_00260fb8 set where mm does"
 00347070,func_80B7A0E0,,,
 0034712c,ObjUm_RanchStartCs,,,
 00347190,func_80BAD004,,,
@@ -4938,6 +4943,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 003ce468,FUN_003ce468,,,
 003ce4ac,EnFall_Moon_Draw,,,
 003ce5c4,FUN_003ce5c4,,EnFall_Update,"update slot of the actor's profile at 0x675944, number 0x114 (docs/actors.md); ambiguous: the game has 89 functions with its code shape"
+003ce5cc,FUN_003ce5cc,,EnFsn_SetupDeterminePrice,"the action EnFsn_StartBuying and FUN_00298160 set where mm does"
 003ce664,func_80963630,,,
 003ce860,FUN_003ce860,,,
 003ce864,func_809628BC,,,
@@ -4986,6 +4992,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 003d5704,FUN_003d5704,,EnSth2_UpdateActionFunc,"0x3D570C, the update of the actor's profile at 0x683D10, number 0x208 (docs/actors.md), stores it to actor.update; ambiguous: the game has 89 functions with its code shape"
 003d58f4,FUN_003d58f4,,,
 003d58f8,FUN_003d58f8,,,
+003d5904,EnTalkGibud_Dead,,
 003d5b2c,EnTalkGibud_AttemptPlayerFreeze,,,
 003d5cf8,EnTalkGibud_TurnAwayAndShakeHead,,,
 003d5dd8,EnTalkGibud_Idle,,,
@@ -5285,6 +5292,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00400604,EnPoComposer_IdleStill,,,
 00400a60,func_80B715AC,,,
 00400ae8,func_80B717E0,,,
+00400ecc,EnRailgibud_Grab,,,
 00401258,EnRailgibud_Damage,,,
 004013c4,EnRd_WalkToParent,,,
 004015b4,EnRd_Stunned,
@@ -5737,6 +5745,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00440ed8,FUN_00440ed8,,,
 0044261c,FUN_0044261c,,,
 0044289c,EnSyatekiMan_Town_Idle,,,
+00442cb0,FUN_00442cb0,,EnDt_TriggerFinalNightTalkEvent,"the body of mm's with the notebook event queued before the last call, and the action FUN_00442db4 sets where mm does"
 00442db4,FUN_00442db4,,,
 00442ea8,func_80B2D628,,,
 00443164,func_80AF6EA8,,,
@@ -5789,6 +5798,8 @@ vaddr,name,mangled,candidate,candidate_evidence
 0044692c,FUN_0044692c,,func_80B163C4,"byte match with this counterpart; ambiguous: 2 counterparts and 1 game copy share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 00446968,func_809A4744,,,
 004469cc,func_80AB63CC,,,
+00446abc,func_80AB60FC,,,
+00447348,EnMnk_MonkeyTiedUp_ReactToWrongInstrument,,,
 004474f8,func_80B973BC,,,
 00447930,ObjRaillift_StartCutscene,,,
 00447980,func_80B8335C,,,
@@ -5926,6 +5937,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0045e824,func_80995244,,,
 0045e874,EnSnowman_Draw,,,
 0045f6cc,FUN_0045f6cc,,,
+0045f6d0,EnTalkGibud_WalkToHome,,
 004626d0,FUN_004626d0,,,
 004626d4,EnTanron6_Update,,,
 00463468,FUN_00463468,,,
@@ -6139,6 +6151,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 004765a8,FUN_004765a8,,,
 00476740,FUN_00476740,,,
 004768e4,FUN_004768e4,,,
+00476e6c,EffectSsIceSmoke_Init,,,
 00477094,FUN_00477094,,,
 0047709c,FUN_0047709c,,,
 004776b8,FUN_004776b8,,EnAkindonuts_Destroy,"byte match with this counterpart; destroy slot of the actor's profile at 0x66E9F8, number 0x203 (docs/actors.md); ambiguous: the game has 19 functions with its code shape"
@@ -6190,6 +6203,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00482724,FUN_00482724,,EnInvisibleRuppe_Update,"mm's body, without a placed table"
 00482aa0,EnSellnuts_Update,,,
 00482e58,FUN_00482e58,,,
+00483210,EnTalkGibud_Stunned,,,
 00483338,FUN_00483338,,EnTalkGibud_GrabFail,"byte match with this counterpart; ambiguous: mm's EnRailgibud_GrabFail and EnTalkGibud_GrabFail are the same code and the game has two copies (0x45D990, 0x483338); this one is EnTalkGibud's by its layout (headRot 0xC before the timer, as in mm) and the profile before its animation table (0x684F74, id 0x16B, mm's 0x1DA), but no placed caller, table or literal pool names it"
 00483410,FUN_00483410,,EnZl4_Update,"byte match with this counterpart; ambiguous: 2 zeldaret functions and 1 game function share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 00483438,EnWarpTag_Draw,,,
@@ -6412,7 +6426,9 @@ vaddr,name,mangled,candidate,candidate_evidence
 0049dd5c,func_80C1FF30,,,
 0049ddd0,FUN_0049ddd0,,func_80C200B8,"byte match with this counterpart; ambiguous: 0 zeldaret functions and 2 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 0049e040,func_80C2590C,,,
+0049e10c,EnJgameTsn_PlayerOnIsland,,,
 0049e240,FUN_0049e240,,,
+0049e2a4,EnJgameTsn_Update,,,
 0049e778,EnKendoJs_ExpertCourse,,,
 0049e9a8,EnKendoJs_SpawnLog,,,
 0049f960,FUN_0049f960,,,
@@ -6542,6 +6558,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 004aef90,FUN_004aef90,,,
 004af59c,BossHakugin_SetupWait,,,
 004af9b4,FUN_004af9b4,,,
+004af9b8,FUN_004af9b8,,,
 004afcdc,FUN_004afcdc,,,
 004affb4,MsgEvent_AwaitTextJump,,,
 004b001c,MsgEvent_CheckOnDay,,,
@@ -6629,6 +6646,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 004bbe48,EnSyatekiCrow_Init,,,
 004bc000,FUN_004bc000,,EnSyatekiCrow_Destroy,"destroy slot of the actor's profile at 0x684344, number 0xC4 (docs/actors.md)"
 004bc028,EnSyatekiWf_Draw,,,
+004bcad4,EnTalkGibud_WalkToPlayer,,
 004bd41c,FUN_004bd41c,,EnWaterEffect_Destroy,"destroy slot of the actor's profile at 0x686EBC, number 0x109 (docs/actors.md)"
 004bd4c8,Play_SetCameraAtEye,,,
 004bd588,FUN_004bd588,,,
@@ -6755,6 +6773,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 004ca99c,FUN_004ca99c,,,
 004ca9a0,FUN_004ca9a0,,,
 004ca9a4,FUN_004ca9a4,,,
+004caaec,func_80963F44,,,
 004cac04,EnGinkoMan_BankAward2,,,
 004cad20,EnGinkoMan_SetupDialogue,,,
 004cb0c4,EnJgameTsn_AfterReward,,,
@@ -6903,6 +6922,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 004dadd0,EnSyatekiCrow_Draw,,,
 004db03c,FUN_004db03c,,FireObj_SetPosition,"called by 0x49614C (Bg_Numa_Hana) with self+0x20C and a local Vec3f, as mm's; that caller is not placed"
 004db804,FUN_004db804,,,
+004db814,EnHorse_CsWarpRearingInit,,,
 004db948,EnMaYto_InitFaceExpression,,,
 004dba18,FUN_004dba18,,,
 004dba28,FUN_004dba28,,,
@@ -7076,6 +7096,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 004ea754,EnMaYto_AfterMilkRunInit,,,
 004eaa5c,func_80BD8CCC,,,
 004eaaa8,func_80B726B4,,,
+004eabec,EnRailgibud_SetupWalkToPlayer,,
 004eaf34,FUN_004eaf34,,,
 004eaf94,FUN_004eaf94,,,
 004eafac,func_808AEAE0,,,
@@ -7186,6 +7207,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 004f8260,MsgEvent_CheckCallbackContinue,,,
 004f82a0,MsgEvent_CheckHasSong,,,
 004f82f0,EnTest3_HandleSchedule_TurnToMailCarrier,,,
+004f8320,ObjTakarayaWall_CanCarvePath,,,
 004f847c,EnTest3_HandleTalk_LookAtPeephole,,,
 004f8534,FUN_004f8534,,Actor_WorldDistXYZToPoint,"Math_Vec3f_DistXYZ on the actor's world.pos and the point (add r0, r0, #0x24; b Math_Vec3f_DistXYZ), as mm's; ambiguous: Actor_WorldDistXYZToActor has the same shape on another field"
 004f853c,Actor_SetSpeeds,,,
@@ -7204,6 +7226,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 004f9f88,EnMaYto_DinnerStartDialogue,,,
 004fd130,FUN_004fd130,,,
 004fd134,FUN_004fd134,,,
+004fd700,FUN_004fd700,,,
 004fd7a0,FUN_004fd7a0,,,
 004fd7b0,FUN_004fd7b0,,,
 004fd8a4,FUN_004fd8a4,,,
@@ -7301,6 +7324,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00507bbc,FUN_00507bbc,,,
 00507c54,FUN_00507c54,,,
 00507dd4,FUN_00507dd4,,,
+00507e14,FUN_00507e14,,Player_CsAnim_PlayLoopNormalAdjustedOnceFinished,"the body of mm's with four sounds more, called where mm's Player_CsAction_19 calls it"
 00508328,func_005081C8,,,
 00508428,FUN_00508428,,,
 00508484,FUN_00508484,,,
@@ -7646,6 +7670,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 005443d8,EnIshi_HeldByPlayer,,,
 00544668,EnKusa_LiftedUp,,,
 005449b8,ObjKibako_Held,,,
+00544ba8,FUN_00544ba8,,,
 00544d28,EnInsect_Caught,,,
 00544df8,func_80B9C1A0,,,
 00544e4c,EnKusa_UprootedWaitRegrow,,,
@@ -7923,6 +7948,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0056f4cc,EnEncount2_Idle,,,
 0056f578,func_809C4598,,,
 0056f5fc,func_808D0B50,,,
+0056f784,func_80BC6F14,,,
 0056f93c,EnHakurock_WaitForSignal,,,
 0056fd28,EnKarebaba_Idle,,,
 0056fdc4,EnTakaraya_Wait,,,

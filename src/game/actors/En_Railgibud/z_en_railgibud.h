@@ -33,16 +33,28 @@ typedef struct EnRailgibud {
     /* 0xA98 */ Vec3s headRot;
     /* 0xA9E */ Vec3s torsoRot;
     /* 0xAA4 */ s16 shouldWalkForward; // only used by the "main" Gibdo
-    /* 0xAA6 */ char unk_AA6[0x4];
-    /* 0xAAA */ s16 headShakeTimer; // mm's is in a union of timers
-    /* 0xAAC */ char unk_AAC[0x2];
+    /* 0xAA6 */ char unk_AA6[0x2];
+    /* 0xAA8 */ s16 grabState; // mm's name
+    /* 0xAAA */ union {
+        s16 headShakeTimer;  // mm's name
+        s16 grabDamageTimer; // mm's name
+    };
+    /* 0xAAC */ s16 grabWaitTimer; // mm's name
     /* 0xAAE */ s16 drawDmgEffTimer;
     /* 0xAB0 */ s16 type;
-    /* 0xAB2 */ char unk_AB2[0x16];
+    /* 0xAB2 */ char unk_AB2[0x2];
+    /* 0xAB4 */ s32 unk_AB4; // MM3D's: whether it is in position to attack
+    /* 0xAB8 */ f32 unk_AB8; // MM3D's: its distance behind the player while grabbing
+    /* 0xABC */ char unk_ABC[0xC];
     /* 0xAC8 */ u8 drawDmgEffType;
     /* 0xAC9 */ s8 unk_405; // mm's name, after its offset there
 } EnRailgibud;
 
+#define EN_RAILGIBUD_GRAB_START 0
+#define EN_RAILGIBUD_GRAB_ATTACK 1
+#define EN_RAILGIBUD_GRAB_RELEASE 2
+#define EN_RAILGIBUD_ANIM_GRAB_ATTACK 0
+#define EN_RAILGIBUD_ANIM_GRAB_END 1
 #define EN_RAILGIBUD_ANIM_IDLE 9
 #define EN_RAILGIBUD_ANIM_WALK 10
 
@@ -53,6 +65,8 @@ void EnRailgibud_Damage(EnRailgibud* self, PlayState* play);               // 0x
 void EnRailgibud_WalkToHome(EnRailgibud* self, PlayState* play);           // 0x430DC0
 void EnRailgibud_AttemptPlayerFreeze(EnRailgibud* self, PlayState* play);  // 0x3A4F68
 void EnRailgibud_WalkInCircles(EnRailgibud* self, PlayState* play);        // 0x482474
+void EnRailgibud_Grab(EnRailgibud* self, PlayState* play);                 // 0x400ECC
+void EnRailgibud_SetupWalkToPlayer(EnRailgibud* self);                     // 0x4EABEC
 // mm's EnRailgibud_GrabFail; the game has two copies of its code (FUN_00483338, EnTalkGibud's).
 void FUN_0045d990(EnRailgibud* self, PlayState* play); // 0x45D990
 

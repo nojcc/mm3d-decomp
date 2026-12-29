@@ -14933,3 +14933,27 @@ run,address,name,outcome,words_off,reason
 65,002e7ba0,EnSb_Init,near_miss,24,mm's EnSb_Init; 3 forms. The registers of the first stores differ (0x2E7BBC)
 65,0049d614,EnGrasshopper_Init,near_miss,77,mm's EnGrasshopper_Init; 3 forms. The game keeps the blocks of the unrolled loop out of line (0x49D614)
 65,003f6c5c,EnBombers_Init,near_miss,48,mm's EnBombers_Init; 4 forms. The registers of the actor and of the archive's data differ (0x3F6D44)
+66,004caaec,func_80963F44,match,0,mm's func_80963F44; the texts then queue the notebook's events
+66,00346dd4,FUN_00346dd4,match,0,mm's EnSsh_Idle; the sound comes every 96 frames
+66,00313064,func_80A25D28,match,0,mm's func_80A25D28; unk_26E is tested with > 10
+66,00476e6c,EffectSsIceSmoke_Init,match,0,mm's EffectSsIceSmoke_Init; the smoke of a negative scale has its own animated model
+66,00341d24,FUN_00341d24,match,0,mm's func_80B326F4
+66,00442cb0,FUN_00442cb0,match,0,mm's EnDt_TriggerFinalNightTalkEvent; it queues the mayor's notebook entry itself
+66,00447348,EnMnk_MonkeyTiedUp_ReactToWrongInstrument,near_miss,46,"mm's EnMnk_MonkeyTiedUp_ReactToWrongInstrument; 4 forms. 0 off only with if and else in place of mm's ?:, whose only reason is the generated code, so that form is ruled out"
+66,00446abc,func_80AB60FC,near_miss,22,"mm's func_80AB60FC; 7 forms. The game keeps the skeleton's address for the frame test (0x446B24). 7 off with a helper for the test, which nothing shows, so that form is ruled out"
+66,004db814,EnHorse_CsWarpRearingInit,near_miss,36,mm's EnHorse_CsWarpRearingInit; 5 forms. The game copies prevPos.x from a float register and y and z through core registers (0x4DB848)
+66,002c3fdc,EnBigslime_FrozenGround,near_miss,48,mm's EnBigslime_FrozenGround; 4 forms. The game walks the vertices with post-indexed loads (0x2C4164)
+66,004af9b8,FUN_004af9b8,near_miss,2,turns to the actor D_00679F78 and barks; 3 forms. The game reaches D_00679F78 from 0x679F58 (0x4AF9E4)
+66,0049e10c,EnJgameTsn_PlayerOnIsland,near_miss,45,mm's EnJgameTsn_PlayerOnIsland; 6 forms. The registers and the order of the first loads differ (0x49E10C)
+66,0049e2a4,EnJgameTsn_Update,near_miss,67,mm's EnJgameTsn_Update; 5 forms. The game loads the constants 0 and 1 again (0x49E2F0)
+66,00483210,EnTalkGibud_Stunned,near_miss,18,mm's EnTalkGibud_Stunned; 4 forms. The game stores unk_89 in each branch (0x483234)
+66,002cb434,func_80B41D64,near_miss,15,mm's func_80B41D64; 3 forms. The registers of the actor and of the actor plus 0xA00 are the other way round (0x2CB43C)
+66,00544ba8,FUN_00544ba8,near_miss,14,the held state of actor 0x249; 3 forms. The registers of two stores and the order of the drag's x and z differ (0x544C9C)
+66,00400ecc,EnRailgibud_Grab,near_miss,47,mm's EnRailgibud_Grab; 4 forms. The game keeps the address of the skeleton's frame data (0x400F08)
+66,004fd700,FUN_004fd700,near_miss,2,"whether the map can be shown; 10 forms. 0 off only with the entry set by one ?: expression, whose only reason is the generated code, or with a helper that nothing shows, so both are ruled out"
+66,003ce5cc,FUN_003ce5cc,near_miss,15,mm's EnFsn_SetupDeterminePrice; 3 forms. The game keeps the screen in s16 across a call (0x3CE620)
+66,001c0fb0,ScheduleData_Event,near_miss,15,"applies an event to the schedule or queues it; 4 forms. The game keeps the last argument in s16 (0x1C0FC8). 2 off with a float argument, but its callers pass integers (0x1D26DC)"
+66,004f8320,ObjTakarayaWall_CanCarvePath,near_miss,64,mm's ObjTakarayaWall_CanCarvePath; 5 forms. The game changes the row and the column in place (0x4F8328). Written that way it is 33 off
+66,0056f784,func_80BC6F14,near_miss,2,mm's func_80BC6F14; 7 forms. The first two loads of the angles are in the other order (0x56F8CC)
+66,00257fc0,func_8088A594,near_miss,13,"mm's func_8088A594; 6 forms. The order of the constants 14.0f and 15.0f (0x257FD0) and of three loads (0x258000), and a comparison the other way round (0x258240)"
+66,00507e14,FUN_00507e14,near_miss,2,mm's Player_CsAnim_PlayLoopNormalAdjustedOnceFinished; 4 forms. The zero for unk_89 is in the other register (0x507E60)
