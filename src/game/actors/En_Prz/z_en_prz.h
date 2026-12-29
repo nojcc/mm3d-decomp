@@ -16,7 +16,8 @@ typedef void (*EnPrzActionFunc)(struct EnPrz*, PlayState*);
 typedef struct EnPrz {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x284 */ char unk_284[0x1A0];
+    /* 0x284 */ SkelJoint jointTable[4];
+    /* 0x354 */ SkelJoint morphTable[4];
     /* 0x424 */ EnPrzActionFunc actionFunc;
     /* 0x428 */ u8 unk_1C8;
     /* 0x42C */ Vec3f unk_1CC;
@@ -46,6 +47,8 @@ typedef struct EnPrz {
 } EnPrz;
 
 #define NA_SE_EN_BUBLEWALK_DEAD 0x10005E0 // MM3D's id
+
+#define ENPRZ_GET(thisx) ((thisx)->params & 0xFF)
 
 #define ENPRZ_ANIM_0 0
 #define ENPRZ_ANIM_2 2

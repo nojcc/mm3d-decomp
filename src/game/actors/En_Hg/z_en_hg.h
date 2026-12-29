@@ -13,6 +13,8 @@ struct EnHg;
 
 typedef void (*EnHgActionFunc)(struct EnHg*, PlayState*);
 
+#define PAMELAS_FATHER_GIBDO_LIMB_MAX 18
+
 typedef struct EnHg {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ ColliderCylinder collider;
@@ -22,7 +24,9 @@ typedef struct EnHg {
     /* 0x2E4 */ char unk_2E4[0x30];
     /* 0x314 */ s32 csIdIndex;
     /* 0x318 */ s32 animIndex;
-    /* 0x31C */ char unk_31C[0x75C];
+    /* 0x31C */ SkelJoint jointTable[18];
+    /* 0x6C4 */ SkelJoint morphTable[18];
+    /* 0xA6C */ char unk_A6C[0xC];
     /* 0xA78 */ u16 csIdList[4];
 } EnHg;
 

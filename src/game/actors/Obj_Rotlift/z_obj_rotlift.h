@@ -22,6 +22,16 @@ typedef struct ObjRotlift {
     /* 0x214 */ void* model;                   // MM3D's
 } ObjRotlift;
 
+#define OBJROTLIFT_FIRST_DEKU_FLOWER_IS_GOLD(thisx) ((thisx)->params & 0x4000)
+#define DEKU_FLOWER_PARAMS(type) (((type) << 7) & 0xFF80)
+#define DEKU_FLOWER_TYPE_PINK 0
+#define DEKU_FLOWER_TYPE_GOLD 2
+
+typedef struct ObjRotliftModelInfo {
+    /* 0x0 */ s32 modelIndex;
+    /* 0x4 */ s32 colHeaderIndex;
+} ObjRotliftModelInfo;
+
 #ifdef __cplusplus
 }
 #endif

@@ -404,6 +404,7 @@ typedef struct AnimationSpeedInfo {
 #define ACTOR_DRAW_DMGEFF_FROZEN_NO_SFX 10
 #define ACTOR_DRAW_DMGEFF_FROZEN_SFX 11
 #define ACTOR_DRAW_DMGEFF_LIGHT_ORBS 20
+#define ACTOR_DRAW_DMGEFF_BLUE_LIGHT_ORBS 21
 #define ACTOR_DRAW_DMGEFF_ELECTRIC_SPARKS_MEDIUM 31
 #define ACTOR_DRAW_DMGEFF_ELECTRIC_SPARKS_LARGE 32
 
@@ -484,6 +485,8 @@ typedef struct AnimationSpeedInfo {
 #define ACTOR_EN_MKK 0xFF        // mm's 0x164
 #define ACTOR_EN_BAT 0xF6        // mm's 0x15B
 #define ACTOR_EN_FU 0x80         // mm's 0x0B5
+#define ACTOR_EN_GM 0x74         // mm's 0xA4
+#define ACTOR_OBJ_ETCETERA 0x11B // mm's 0x183
 #define ACTOR_EN_CLEAR_TAG 0x73  // mm's 0xA2
 #define ACTOR_BG_GORON_OYU 0x18E // MM3D's id (ObjGhaka_Init)
 #define ACTOR_BG_INGATE 0x77     // mm's 0xA7 (EnBigokuta_IsNearSwampBoat)
@@ -535,6 +538,7 @@ typedef struct AnimationSpeedInfo {
 #define TATL_HINT_ID_REDEAD 0x2A
 #define TATL_HINT_ID_GIBDO 0x2D
 #define TATL_HINT_ID_WALLMASTER 0x30
+#define TATL_HINT_ID_SKULLFISH 0x5B
 #define TATL_HINT_ID_NONE 0xFF
 
 // An actor with dynamic collision (a platform, a block); the N64 game's DynaPolyActor, laid out as

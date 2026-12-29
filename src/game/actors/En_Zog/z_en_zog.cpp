@@ -17,7 +17,9 @@
  *   inlined func_80B943EC plays NA_SE_SY_TRE_BOX_APPEAR with Audio_PlaySfx where mm calls Actor_PlaySfx;
  *   func_80B93BA8 and func_80B943EC are static (MM3D inlines them).
  * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6).
- * func_80B93310, func_80B94D0C and func_80B94A00 do not match yet (NON_MATCHING). */
+ * func_80B93310, func_80B94D0C and func_80B94A00 do not match yet (NON_MATCHING).
+ * func_80B946FC reads the choice and the text id through their getters, and where mm clears msgLength it calls
+ *   FUN_00606b1c (0x25E7E0 onwards); the next action is FUN_00382330. */
 #include "game/actors/En_Zog/z_en_zog.h"
 
 extern "C" {
@@ -306,4 +308,55 @@ void func_80B94A00(EnZog* self, PlayState* play) {
     }
 }
 #endif
+
+void func_80B946FC(EnZog* self, PlayState* play) {
+    switch (Message_GetState(&play->msgCtx)) {
+        case TEXT_STATE_CHOICE:
+            if (Message_ShouldAdvance(play)) {
+                switch (Message_GetChoiceIndex()) {
+                    case 0:
+                        Audio_PlaySfx_MessageDecide();
+                        FUN_00606b1c(MessageMgr_Get()->window, 1);
+                        self->actionFunc = FUN_00382330;
+                        func_80B93BA8(self, 1);
+                        break;
+
+                    case 1:
+                        Audio_PlaySfx_MessageCancel();
+                        Message_ContinueTextbox(play, 0x1014);
+                        break;
+                }
+            }
+            break;
+
+        case TEXT_STATE_EVENT:
+            if (Message_ShouldAdvance(play)) {
+                switch (Message_GetCurrentTextId()) {
+                    case 0x1008:
+                        Message_ContinueTextbox(play, Message_GetCurrentTextId() + 1);
+                        break;
+
+                    case 0x1009:
+                        self->unk_300 = 4;
+                        Message_ContinueTextbox(play, Message_GetCurrentTextId() + 1);
+                        break;
+
+                    case 0x1014:
+                        Message_ContinueTextbox(play, Message_GetCurrentTextId() + 1);
+                        break;
+
+                    case 0x1015:
+                        Message_CloseTextbox(play);
+                        self->actionFunc = func_80B948A8;
+                        self->unk_300 = self->unk_302 = 0;
+                        self->unk_31C = 2;
+                        self->unk_31E = 0;
+                        return;
+                }
+            }
+            break;
+    }
+
+    func_80B93A48(self, play);
+}
 }

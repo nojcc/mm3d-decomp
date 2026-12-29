@@ -18,11 +18,16 @@ typedef void (*EnRuppecrowActionFunc)(struct EnRuppecrow*, PlayState*);
 
 #define ENRUPPECROW_BODYPART_MAX 4
 
+#define ENRUPPECROW_GET_PATH_INDEX(thisx) (((thisx)->params & 0xFC00) >> 0xA)
+#define ENRUPPECROW_PATH_INDEX_NONE 0x3F
+#define OBJECT_CROW_LIMB_MAX 8
+
 typedef struct EnRuppecrow {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ char unk_1F8[0x50];
     /* 0x248 */ SkelAnime skelAnime;
-    /* 0x2D4 */ char unk_2D4[0x340];
+    /* 0x2D4 */ SkelJoint jointTable[8];
+    /* 0x474 */ SkelJoint morphTable[8];
     /* 0x614 */ EnRuppecrowActionFunc actionFunc;
     /* 0x618 */ char unk_618[0x4];
     /* 0x61C */ Path* path;

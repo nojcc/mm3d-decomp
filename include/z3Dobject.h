@@ -7,8 +7,9 @@
 #define GAMEPLAY_KEEP 0x1
 #define GAMEPLAY_FIELD_KEEP 0x2
 #define GAMEPLAY_DANGEON_KEEP 0x3
-#define OBJECT_OKUTA 0x5 // MM3D's (En_Okuta's profile and EffectSsHahen_SpawnBurst)
-#define OBJECT_MSMO 0x16 // the Moon's Mask
+#define OBJECT_ID_MAX 0x2A1 // the end of the object table (EnSob1_Init, 0x3FFCA8)
+#define OBJECT_OKUTA 0x5    // MM3D's (En_Okuta's profile and EffectSsHahen_SpawnBurst)
+#define OBJECT_MSMO 0x16    // the Moon's Mask
 #define OBJECT_GI_HEARTS 0x96
 #define OBJECT_TAISOU 0x1D8
 #define OBJECT_HAKUGIN_DEMO 0x1F7

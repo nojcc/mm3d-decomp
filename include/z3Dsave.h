@@ -187,6 +187,7 @@ typedef struct RespawnData {
 
 #define RESPAWN_COUNT 8
 #define RESPAWN_MODE_DOWN 0
+#define RESPAWN_MODE_RETURN 1
 #define RESPAWN_MODE_TOP 2
 #define RESPAWN_MODE_UNK_3 3
 #define AMBIENCE_ID_DISABLED 0xFF

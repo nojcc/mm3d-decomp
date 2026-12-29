@@ -87,7 +87,8 @@ typedef struct EnBomjima {
     /* 0xBBE */ s16 unk_2E2; // frames to the next blink
     /* 0xBC0 */ s16 unk_2E4;
     /* 0xBC2 */ s16 unk_2E6;
-    /* 0xBC4 */ char unk_BC4[0x4];
+    /* 0xBC4 */ s16 unk_2E8; // mm's names, after their offsets there
+    /* 0xBC6 */ s16 unk_2EA;
     /* 0xBC8 */ s32 animIndex; // ENBOMJIMA_ANIM_*
     /* 0xBCC */ char unk_BCC[0x4];
     /* 0xBD0 */ s16 unk_BD0;
@@ -114,6 +115,8 @@ void EnBomjima_Update(Actor* thisx, PlayState* play);                     // 0x4
 void func_80BFEB1C(EnBomjima* self);                                      // 0x4ADCF0
 void func_80BFEB64(EnBomjima* self, PlayState* play);                     // 0x3E5698
 void func_80C00234(EnBomjima* self);                                      // 0x30A17C
+void func_80BFF52C(EnBomjima* self, PlayState* play);                     // 0x4C4084
+void func_80BFF6CC(EnBomjima* self, PlayState* play);                     // 0x4ADC74
 void func_80C00284(EnBomjima* self, PlayState* play);                     // 0x568880
 
 #ifdef __cplusplus

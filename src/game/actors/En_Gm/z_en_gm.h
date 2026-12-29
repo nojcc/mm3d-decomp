@@ -11,6 +11,10 @@ extern "C" {
 
 struct EnGm;
 
+#define OBJECT_IN2_LIMB_MAX 22
+
+typedef void (*EnGmActionFunc)(struct EnGm*, PlayState*);
+
 typedef s32 (*EnGmMsgScriptCallback)(struct EnGm*, PlayState*); // mm's MsgScriptCallback
 
 // Its unk_ names are mm's, after their offsets there, 0xB0C bytes earlier.
@@ -18,13 +22,21 @@ typedef struct EnGm {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ char unk_1F8[0x4];
     /* 0x1FC */ SkelAnime skelAnime;
-    /* 0x288 */ char unk_288[0x29C];
-    /* 0x524 */ f32 unk_524;
-    /* 0x528 */ char unk_528[0x18];
+    /* 0x288 */ char faceAnims[0x1F0];
+    /* 0x478 */ EnGmActionFunc actionFunc;
+    /* 0x47C */ char unk_47C[0x4];
+    /* 0x480 */ ColliderCylinder colliderCylinder;
+    /* 0x4D8 */ ColliderSphere colliderSphere;
     /* 0x540 */ Path* timePath;
-    /* 0x544 */ char unk_544[0x2A];
+    /* 0x544 */ char unk_544[0x20];
+    /* 0x564 */ u8 scheduleResult;
+    /* 0x565 */ char unk_565[0x7];
+    /* 0x56C */ s8 unk_260;
+    /* 0x56D */ char unk_56D[0x1];
     /* 0x56E */ s8 objectSlot;
-    /* 0x56F */ char unk_56F[0x941];
+    /* 0x56F */ char unk_56F[0x51];
+    /* 0x5C0 */ SkelJoint jointTable[22];
+    /* 0xA38 */ SkelJoint morphTable[22];
     /* 0xEB0 */ u16 unk_3A4;
     /* 0xEB2 */ char unk_EB2[0x2];
     /* 0xEB4 */ f32 animPlaySpeed;
@@ -38,7 +50,11 @@ typedef struct EnGm {
     /* 0xEEE */ char unk_EEE[0x2];
     /* 0xEF0 */ EnGmMsgScriptCallback msgScriptCallback;
     /* 0xEF4 */ s32 animIndex;
-    /* 0xEF8 */ char unk_EF8[0x30];
+    /* 0xEF8 */ char unk_EF8[0x10];
+    /* 0xF08 */ s32 unk_3FC;
+    /* 0xF0C */ char unk_F0C[0x4];
+    /* 0xF10 */ Vec3f unk_F10;
+    /* 0xF1C */ char unk_F1C[0xC];
     /* 0xF28 */ void* unk_F28;
     /* 0xF2C */ char unk_F2C[0x2];
     /* 0xF2E */ u8 unk_F2E;

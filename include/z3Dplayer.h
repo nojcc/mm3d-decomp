@@ -187,6 +187,7 @@ typedef struct PlayerOverrideInputEntry {
 // From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64player.h: RespawnData.playerParams.
 #define PLAYER_START_MODE_GROTTO 4
 #define PLAYER_START_MODE_OWL 6
+#define PLAYER_START_MODE_TELESCOPE 0xC
 #define PLAYER_START_MODE_F 15
 #define PLAYER_PARAMS(startBgCamIndex, initMode) ((startBgCamIndex & 0xFF) | ((initMode & 0xF) << 8))
 

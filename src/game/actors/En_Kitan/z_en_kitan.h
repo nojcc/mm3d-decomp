@@ -23,6 +23,8 @@ typedef struct EnKitan {
     /* 0xB04 */ EnKitanActionFunc actionFunc;
 } EnKitan;
 
+void EnKitan_WaitToAppear(EnKitan* self, PlayState* play);              // 0x284E7C
+void FUN_003fdf34(Actor* thisx, PlayState* play);                       // 0x3FDF34, set as the draw function
 void EnKitan_Appear(EnKitan* self, PlayState* play);                    // 0x2D12F0
 void EnKitan_WaitForPlayer(EnKitan* self, PlayState* play);             // 0x58ADB0
 void EnKitan_Update(EnKitan* self, PlayState* play);                    // 0x3FDF68

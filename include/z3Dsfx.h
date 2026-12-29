@@ -252,12 +252,14 @@
 #define NA_SE_EN_AMOS_WALK 0x10004AC
 #define NA_SE_EN_AMOS_WAVE 0x10004AD
 #define NA_SE_EN_EYEGOLE_DEAD 0x10004AE
+#define NA_SE_EN_NPC_APPEAR 0x10006EF
 
 // The sequence an object's sound plays in (Audio_PlayObjSoundBgm); from zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
 // include/tables/sequence_table.h.
 #define NA_BGM_GENERAL_SFX 0
 #define NA_BGM_SARIAS_SONG 0x100003E // the N64 game's NA_BGM_SARIAS_SONG
 #define NA_BGM_MINI_BOSS 0x1000038   // the N64 game's 0x38
+#define NA_BGM_HORSE_GOAL 0x1000041  // the N64 game's 0x41
 #define NA_BGM_ENEMY 0x100001A       // the N64 game's 0x1A
 #define NA_BGM_DISABLED 0xFFFF
 

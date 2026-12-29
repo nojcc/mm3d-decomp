@@ -11,6 +11,10 @@ extern "C" {
 
 struct EnRailgibud;
 
+#define GIBDO_LIMB_MAX 17
+#define EN_RAILGIBUD_TYPE_GIBDO 0
+#define EN_RAILGIBUD_TYPE_REDEAD 1
+
 typedef void (*EnRailgibudActionFunc)(struct EnRailgibud*, PlayState*);
 
 // MM3D's offsets.
@@ -23,12 +27,20 @@ typedef struct EnRailgibud {
     /* 0x39C */ Vec3s* pathPoints;
     /* 0x3A0 */ s32 currentPoint;
     /* 0x3A4 */ s32 pathCount;
-    /* 0x3A8 */ char unk_3A8[0x6F0];
+    /* 0x3A8 */ char unk_3A8[0x8];
+    /* 0x3B0 */ SkelJoint jointTable[GIBDO_LIMB_MAX];
+    /* 0x724 */ SkelJoint morphTable[GIBDO_LIMB_MAX];
     /* 0xA98 */ Vec3s headRot;
     /* 0xA9E */ Vec3s torsoRot;
     /* 0xAA4 */ s16 shouldWalkForward; // only used by the "main" Gibdo
     /* 0xAA6 */ char unk_AA6[0x4];
     /* 0xAAA */ s16 headShakeTimer; // mm's is in a union of timers
+    /* 0xAAC */ char unk_AAC[0x2];
+    /* 0xAAE */ s16 drawDmgEffTimer;
+    /* 0xAB0 */ s16 type;
+    /* 0xAB2 */ char unk_AB2[0x16];
+    /* 0xAC8 */ u8 drawDmgEffType;
+    /* 0xAC9 */ s8 unk_405; // mm's name, after its offset there
 } EnRailgibud;
 
 #define EN_RAILGIBUD_ANIM_IDLE 9
@@ -37,6 +49,7 @@ typedef struct EnRailgibud {
 extern AnimationInfo sEnRailgibudAnimationInfo[]; // 0x00681F94, mm's sAnimationInfo
 
 void EnRailgibud_TurnAwayAndShakeHead(EnRailgibud* self, PlayState* play); // 0x3A5148
+void EnRailgibud_Damage(EnRailgibud* self, PlayState* play);               // 0x401258
 void EnRailgibud_WalkToHome(EnRailgibud* self, PlayState* play);           // 0x430DC0
 void EnRailgibud_AttemptPlayerFreeze(EnRailgibud* self, PlayState* play);  // 0x3A4F68
 void EnRailgibud_WalkInCircles(EnRailgibud* self, PlayState* play);        // 0x482474

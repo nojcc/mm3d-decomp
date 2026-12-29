@@ -13,18 +13,26 @@ struct EnSGoro;
 
 typedef void (*EnSGoroActionFunc)(struct EnSGoro*, PlayState*);
 
+#define GORON_LIMB_MAX 19 // MM3D's
+
 typedef struct EnSGoro {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ Actor* otherGoron;
-    /* 0x1FC */ char unk_1FC[0x4];
+    /* 0x1FC */ struct Model* model; // func_003B9C2C
     /* 0x200 */ SkelAnime skelAnime;
-    /* 0x28C */ char unk_28C[0x1F0];
+    /* 0x28C */ char faceAnims[0x1F0];
     /* 0x47C */ EnSGoroActionFunc actionFunc;
-    /* 0x480 */ char unk_480[0x58];
+    /* 0x480 */ ColliderCylinder collider;
     /* 0x4D8 */ u16 actionFlags;
     /* 0x4DA */ char unk_4DA[0xE];
     /* 0x4E8 */ s16 eyeTexIndex;
-    /* 0x4EA */ char unk_4EA[0x7EE];
+    /* 0x4EA */ char unk_4EA[0x6];
+    /* 0x4F0 */ s32 objectSlot;
+    /* 0x4F4 */ SkelJoint jointTable[19];
+    /* 0x8D0 */ SkelJoint morphTable[19];
+    /* 0xCAC */ char unk_CAC[0x4];
+    /* 0xCB0 */ s16 unk_CB0;
+    /* 0xCB2 */ char unk_CB2[0x26];
     /* 0xCD8 */ u16 textId;
     /* 0xCDA */ s16 snorePhase;
     /* 0xCDC */ s32 animIndex;

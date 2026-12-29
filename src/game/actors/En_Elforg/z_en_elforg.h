@@ -28,7 +28,8 @@ typedef struct EnElforg {
     /* 0x672 */ char unk_672[0x6];
     /* 0x678 */ s32 timer;
     /* 0x67C */ s32 secondaryTimer;
-    /* 0x680 */ char unk_680[0x8];
+    /* 0x680 */ f32 targetSpeedXZ;
+    /* 0x684 */ f32 targetDistanceFromHome;
     /* 0x688 */ EnElforgActionFunc actionFunc;
 } EnElforg; // size = 0x68C
 

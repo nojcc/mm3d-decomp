@@ -29,6 +29,7 @@
 #define TRANS_TYPE_FADE_WHITE 3
 #define TRANS_TYPE_FADE_WHITE_FAST 5
 #define TRANS_TYPE_FADE_BLACK_SLOW 6
+#define TRANS_TYPE_CIRCLE 21
 #define TRANS_TYPE_38 38
 #define LENS_MODE_SHOW_ACTORS 0 // PlayState.lensMode: the room's lens-hidden actors show without the Lens
 #define TRANS_TYPE_86 86
@@ -612,8 +613,9 @@ typedef struct PlayState {
     /* 0x10FD3 */ char unk_10FD3[0x1];
     /* 0x10FD4 */ s16 unk_10FD4; // a cutscene id (FUN_004ff9ac)
     /* 0x10FD6 */ s16 unk_10FD6; // a cutscene id (FUN_00503994)
-    /* 0x10FD8 */ char unk_10FD8[0x14];
-    /* 0x10FEC */ u16 sMa4CueId; // where MM3D keeps EnMa4's file-level sCueId
+    /* 0x10FD8 */ char unk_10FD8[0x12];
+    /* 0x10FEA */ s16 sMa4PoppedBalloonCounter; // where MM3D keeps EnMa4's file-level D_80AC0258
+    /* 0x10FEC */ u16 sMa4CueId;                // where MM3D keeps EnMa4's file-level sCueId
     /* 0x10FEE */ char unk_10FEE[0x6];
     /* 0x10FF4 */ u8 unk_10FF4; // whether FUN_004a6c20 turns its actor's collision off
     /* 0x10FF5 */ char unk_10FF5[0x13];

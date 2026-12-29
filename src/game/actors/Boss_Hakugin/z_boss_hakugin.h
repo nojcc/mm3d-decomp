@@ -65,7 +65,9 @@ typedef struct BossHakugin {
     /* 0x28E */ u8 preventStalactiteSpawnCount;
     /* 0x28F */ char unk_28F[0x2];
     /* 0x291 */ u8 malfunctionEffectIndex;
-    /* 0x292 */ char unk_292[0xA];
+    /* 0x292 */ char unk_292[0x4];
+    /* 0x296 */ u8 drawDmgEffType;
+    /* 0x297 */ char unk_297[0x5];
     /* 0x29C */ s16 timer; // mm's union of nextCutsceneType and timer
     /* 0x29E */ s16 targetRotY;
     /* 0x2A0 */ s16 baseRotY;
@@ -82,7 +84,11 @@ typedef struct BossHakugin {
     /* 0x2C4 */ char unk_2C4[0x4];
     /* 0x2C8 */ f32 chargingLightOrbScale;
     /* 0x2CC */ f32 chargingLightningTranslateZ;
-    /* 0x2D0 */ char unk_2D0[0xBE0];
+    /* 0x2D0 */ char unk_2D0[0xC];
+    /* 0x2DC */ f32 drawDmgEffScale;
+    /* 0x2E0 */ f32 drawDmgEffFrozenSteamScale;
+    /* 0x2E4 */ f32 drawDmgEffAlpha;
+    /* 0x2E8 */ char unk_2E8[0xBC8];
     /* 0xEB0 */ Vec3s headRot; // mm's at 0x374
     /* 0xEB6 */ Vec3s subCamRot;
     /* 0xEBC */ char unk_EBC[0xC];
@@ -104,6 +110,15 @@ typedef struct BossHakugin {
 } BossHakugin;                // size = 0x3994 (at least)
 
 #define GOHT_ANIM_STATIONARY ((struct AnimationHeader*)4) // mm's gGohtStationaryAnim, an index
+
+#define CLEAR_TAG_PARAMS(type) (type)
+#define CLEAR_TAG_LARGE_LIGHT_RAYS 4
+
+// mm's GOHT_DMGEFF_*
+#define GOHT_DMGEFF_FIRE 2
+#define GOHT_DMGEFF_FREEZE 3
+#define GOHT_DMGEFF_LIGHT_ORB 4
+#define GOHT_DMGEFF_BLUE_LIGHT_ORB 13
 
 void FUN_002c0f84(BossHakugin* self, PlayState* play);                                         // 0x2C0F84
 void BossHakugin_FrozenBeforeFight(BossHakugin* self, PlayState* play);                        // 0x2C420C

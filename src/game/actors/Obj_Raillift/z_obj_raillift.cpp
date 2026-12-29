@@ -49,9 +49,9 @@ void ObjRaillift_Init(Actor* thisx, PlayState* play2) {
         isColorful = true;
     }
     if (type == DEKU_FLOWER_PLATFORM) {
-        Actor_SpawnAsChild(&play->actorCtx, thisx, play2, ACTOR_OBJ_ETCETERA_MM3D, thisx->world.pos.x,
-                           thisx->world.pos.y, thisx->world.pos.z, thisx->shape.rot.x, thisx->shape.rot.y,
-                           thisx->shape.rot.z, DEKU_FLOWER_PARAMS(DEKU_FLOWER_TYPE_PINK));
+        Actor_SpawnAsChild(&play->actorCtx, thisx, play2, ACTOR_OBJ_ETCETERA, thisx->world.pos.x, thisx->world.pos.y,
+                           thisx->world.pos.z, thisx->shape.rot.x, thisx->shape.rot.y, thisx->shape.rot.z,
+                           DEKU_FLOWER_PARAMS(DEKU_FLOWER_TYPE_PINK));
         if (isColorful) {
             thisx->draw = FUN_004bf1ec;
             self->model = func_003B9C2C(thisx, play2, 4, 1);

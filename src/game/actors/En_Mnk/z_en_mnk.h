@@ -19,6 +19,10 @@ typedef enum {
     /* 2 */ MONKEY_HANGING_ANIM_STRUGGLE
 } MonkeyHangingAnim;
 
+#define MONKEY_FLAGS_1 (1 << 0)
+#define MONKEY_FLAGS_4 (1 << 2)
+#define MONKEY_FLAGS_8 (1 << 3)
+
 typedef struct EnMnk {
     /* 0x000 */ Actor actor; // mm's picto.actor
     /* 0x1F8 */ char unk_1F8[0x8];
@@ -39,13 +43,16 @@ typedef struct EnMnk {
     /* 0xC54 */ f32 approachPlayerRadius; // mm's name
     /* 0xC58 */ char unk_C58[0x4];
     /* 0xC5C */ s32 unk_3E0; // mm's name
-    /* 0xC60 */ char unk_C60[0x4];
+    /* 0xC60 */ u16 flags;   // mm's name
+    /* 0xC62 */ char unk_C62[0x2];
     /* 0xC64 */ EnMnkActionFunc actionFunc;
 } EnMnk;
 
 extern u8 sMonkeyAnimations[]; // 0x67D75A: the animations by index, an index each
 
 void EnMnk_Monkey_ChangeAnim(EnMnk* self, s32 animIndex, u8 animMode, f32 morphFrames); // 0x3EDA48
+void func_80AB63CC(EnMnk* self, PlayState* play);                                       // 0x4469CC
+void func_80AB64B8(EnMnk* self, PlayState* play);                                       // 0x3EBC28
 void EnMnk_Monkey_TalkAfterSaved(EnMnk* self, PlayState* play);                         // 0x445A6C
 void func_80AB92CC(EnMnk* self, PlayState* play);                                       // 0x5767E4
 void FUN_003ebea0(EnMnk* self, PlayState* play);                                        // 0x3EBEA0

@@ -23,6 +23,7 @@ typedef struct EnSekihi {
 } EnSekihi; // size = 0x224
 
 void FUN_00431bd4(Actor* thisx, PlayState* play);   // 0x431BD4, mm's EnSekihi_Update
+void FUN_00311c68(Actor* thisx, PlayState* play);   // 0x311C68
 void FUN_0058635c(EnSekihi* self, PlayState* play); // 0x58635C: FUN_00311c68's next action
 
 #ifdef __cplusplus

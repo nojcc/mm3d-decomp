@@ -17,7 +17,7 @@ s32 FUN_0048ea2c(EnGm* self, PlayState* play) {
             self->unk_3CE = 0;
             self->unk_3E0++;
             self->actor.shape.shadowDraw = NULL;
-            self->unk_524 = 20.0f;
+            self->colliderSphere.dim.modelSphere.radius = 20.0f;
             break;
         case 1:
             if (FUN_004cfac0(&self->skelAnime, 29.7f, 1.0f / 1.5f)) {

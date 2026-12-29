@@ -207,7 +207,7 @@ void func_808BE4D4(EnDekunuts* self, PlayState* play) {
         sp40.y = self->actor.world.pos.y + 10.0f;
         EffectSsHahen_SpawnBurst(play, &sp40, 3.0f, 0, 12, 3, 15, HAHEN_OBJECT_DEFAULT, 10, -1);
         Item_DropCollectibleRandom(play, &self->actor, &self->actor.world.pos, 0xE0);
-        Actor_Spawn(&play->actorCtx, play, ACTOR_OBJ_ETCETERA_MM3D, self->actor.home.pos.x, self->actor.home.pos.y,
+        Actor_Spawn(&play->actorCtx, play, ACTOR_OBJ_ETCETERA, self->actor.home.pos.x, self->actor.home.pos.y,
                     self->actor.home.pos.z, 0, self->actor.home.rot.y, 0,
                     DEKU_FLOWER_PARAMS(DEKU_FLOWER_TYPE_PINK_WITH_INITIAL_BOUNCE), 1);
         EffectSsHahen_SpawnBurst(play, &self->actor.home.pos, 6.0f, 0, 6, 2, 15, OBJECT_DEKUNUTS_MM3D, 10,

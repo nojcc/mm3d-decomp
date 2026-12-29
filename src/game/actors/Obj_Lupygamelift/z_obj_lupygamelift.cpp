@@ -58,7 +58,7 @@ void ObjLupygamelift_Init(Actor* thisx, PlayState* play2) {
         self->pointIndex = 0;
     }
     self->pathPoints = (Vec3s*)Lib_SegmentedToVirtual(path->points);
-    Actor_SpawnAsChild(&play->actorCtx, &self->dyna.actor, play2, ACTOR_OBJ_ETCETERA_MM3D, self->dyna.actor.world.pos.x,
+    Actor_SpawnAsChild(&play->actorCtx, &self->dyna.actor, play2, ACTOR_OBJ_ETCETERA, self->dyna.actor.world.pos.x,
                        self->dyna.actor.world.pos.y, self->dyna.actor.world.pos.z, self->dyna.actor.shape.rot.x,
                        self->dyna.actor.shape.rot.y, self->dyna.actor.shape.rot.z, 0);
     if (OBJLUPYGAMELIFT_GET_RUPEE_COLOR(thisx) != ENGAMELUPY_TYPE_GREEN) {

@@ -14809,3 +14809,27 @@ run,address,name,outcome,words_off,reason
 60,0051044c,EnHorse_MountedRearing,near_miss,24,mm's EnHorse_MountedRearing; 4 forms. The registers of the flags' tests differ (0x5104E0)
 60,00346960,func_8093F34C,near_miss,37,mm's func_8093F34C; 3 forms. The order of the float loads differs
 60,0040cc58,FUN_0040cc58,near_miss,25,"mm's func_80ADB924 with a notebook event; 3 forms, 4 instructions short. The game keeps a float of the screen's in s16 (0x40CC68)"
+61,0025e770,func_80B946FC,match,0,mm's func_80B946FC with func_80B93BA8 inlined; the choice and the text id come through their getters
+61,004329f4,EnTalkGibud_Disappear,match,0,"mm's EnTalkGibud_Disappear; the vectors are set from constants, the position is copied through core registers, and func_800B3030 takes 11 as well"
+61,0033d370,EnDeath_IntroCutscenePart4,match,0,mm's EnDeath_IntroCutscenePart4 with SetupPart5 inlined; no wait for an action timer
+61,00284e7c,EnKitan_WaitToAppear,match,0,"mm's EnKitan_WaitToAppear with EnKitan_SpawnEffects inlined; the timer is 30, and the position is copied through core registers"
+61,004fe7d0,BossHakugin_UpdateDrawDmgEffect,match,0,"mm's BossHakugin_UpdateDrawDmgEffect; fire and light orbs store the alpha, the scale and then the type (0x4FE7E8, 0x4FE8A4). The table had it as two rows, 0x4FE7D0 and 0x4FE7F8"
+61,0058635c,FUN_0058635c,near_miss,2,"mm's func_80A44F40 (En_Sekihi); 3 forms. How 0x1019 is compared differs (0x5863E8). A switch of one case matches, but its only reason is the generated code, so it is ruled out"
+61,003ffb90,EnSob1_Init,near_miss,1,mm's EnSob1_Init with GetObjectIndices inlined; 3 forms. The init chain gets the other copy of the actor (0x3FFC80); it would take thisx and self mixed
+61,002deff4,EnGm_Init,near_miss,6,mm's EnGm_Init with MM3D's skeleton and face animations; 5 forms. The order of the arguments differs at 0x2DF120
+61,003d4b58,EnSGoro_Init,near_miss,7,mm's EnSGoro_Init with a second model; 3 forms. The order of the model's store and the flag's differs (0x3D4BE4)
+61,002df610,EnHg_Init,near_miss,10,"mm's EnHg_Init with MM3D's skeleton; 4 forms. The registers of the flag and of the constants differ (0x2DF6D0, 0x2DF724)"
+61,0045de58,EnRuppecrow_Init,near_miss,19,mm's EnRuppecrow_Init with an early test and MM3D's skeleton; 4 forms. The game saves one register fewer (0x45DE58)
+61,00327d10,EnPrz_Init,near_miss,20,"mm's EnPrz_Init with FUN_00304698 inlined; 4 forms, 2 instructions short. The order in which the skeleton's arguments are stored differs (from 0x327D48)"
+61,003b2048,ObjBoat_Init,near_miss,34,"mm's ObjBoat_Init with a model; 3 forms, 8 instructions long. The registers saved differ (0x3B2048), and the game finds the path's point once (0x3B210C)"
+61,00438afc,ObjRotlift_Init,near_miss,49,"mm's ObjRotlift_Init with a model; 3 forms, 1 instruction short. The registers of play and of the model's data differ (0x438B04)"
+61,004c4084,func_80BFF52C,near_miss,12,mm's func_80BFF52C; 3 forms. The game reaches the second table of text ids from the first (0x4C40D4)
+61,0039e484,EnMa4_HorsebackGameWait,near_miss,46,"mm's EnMa4_HorsebackGameWait with the last count in the play state; 3 forms, 4 instructions long. The game holds the count's address (0x39E4A0)"
+61,003ebc28,func_80AB64B8,near_miss,9,mm's func_80AB64B8; 3 forms. The registers of the turn's step (0x3EBC50) and of the flags (0x3EBC90) differ
+61,0053603c,EnPst_OverrideLimbDraw,near_miss,15,"moves the mail slot's flap while the postbox talks, as mm's func_80BE0A98 moves a mouth; 4 forms, 1 instruction long. The registers differ (from 0x53604C). It is 7 off with the player read before the limb is tested, which the game does not do (0x536058)"
+61,00283e70,ObjTokeidai_TowerOpening_FinishOpening,near_miss,37,"mm's ObjTokeidai_TowerOpening_FinishOpening, 7 a frame down to -320; 4 forms. The registers of the actor and of the entrance differ (0x283E74, 0x283F18), and two branches (0x283F60, 0x283FB8)"
+61,0032fabc,func_80BCBF0C,near_miss,11,mm's func_80BCBF0C with the steps scaled by 2/3; 4 forms. The registers of the rounded step differ (0x32FACC)
+61,00401258,EnRailgibud_Damage,near_miss,12,"mm's EnRailgibud_Damage with MM3D's skeleton; 4 forms. Two registers are the other way round (0x401260, 0x4012B0), and the byte at 0x2D9 is stored later (0x401380)"
+61,00386bf8,EnElforg_MoveToTarget,near_miss,41,"mm's EnElforg_MoveToTarget at 30 frames a second, with another turn rate when the target is near (0x386CC4); 3 forms, 5 instructions short. The game saves two registers more (0x386BF8)"
+61,00427b30,EnHanabi_Update,near_miss,32,"mm's EnHanabi_Update at 30 frames a second; 3 forms, 2 instructions short. The order of the particle's float loads differs (0x427B90)"
+61,00503ce0,CollisionCheck_AC_CylVsCyl,near_miss,47,mm's CollisionCheck_AC_CylVsCyl; 3 forms. The game tests the sizes before it saves registers (0x503CE0)

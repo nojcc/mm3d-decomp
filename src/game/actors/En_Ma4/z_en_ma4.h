@@ -60,6 +60,7 @@ void EnMa4_HorsebackGameWait(EnMa4* self, PlayState* play);                     
 void FUN_004da640(EnMa4* self, PlayState* play);                                // 0x4DA640
 void EnMa4_BeginEponasSongCs(EnMa4* self, PlayState* play);                     // 0x4F5614
 void EnMa4_EponasSongCs(EnMa4* self, PlayState* play);                          // 0x49FEEC
+void EnMa4_HorsebackGameEnd(EnMa4* self, PlayState* play);                      // 0x45B7E0
 s32 EnMa4_OverrideLimbDraw(void* arg0, s32 limbIndex, MtxF* mtx, Actor* thisx); // 0x2F0190
 
 #ifdef __cplusplus

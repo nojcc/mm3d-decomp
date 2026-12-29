@@ -10,6 +10,8 @@
 extern "C" {
 #endif
 
+#define ENSOB1_GET_SHOPTYPE(thisx) ((thisx)->params & 0x1F)
+
 #define NA_SE_EV_PIRATE_WALK 0x10003C7 // the N64 game's 0x2971 + 0xFFDA56, as NA_SE_EV_KYOJIN_GROAN's
 
 typedef struct EnSob1XZRange {
@@ -33,7 +35,10 @@ typedef struct EnSob1 {
     /* 0x2E8 */ Path* path;
     /* 0x2EC */ s32 waypoint;
     /* 0x2F0 */ s16 delayTimer;
-    /* 0x2F2 */ char unk_2F2[0x4];
+    /* 0x2F2 */ s8 mainObjectSlot;
+    /* 0x2F3 */ s8 unusedObjectSlot;
+    /* 0x2F4 */ s8 shopkeeperAnimObjectSlot;
+    /* 0x2F5 */ char unk_2F5[0x1];
     /* 0x2F6 */ s16 unk_2F6; // the angle FUN_00318768 turns limb 9 by
     /* 0x2F8 */ s16 headRotTarget;
     /* 0x2FA */ char unk_2FA[0x8F2];

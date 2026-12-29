@@ -30,6 +30,11 @@ typedef struct EnPst {
     /* 0x3C8 */ char unk_3C8[0x4];
     /* 0x3CC */ s32 exchangeItemAction;
     /* 0x3D0 */ s32 isLetterToKafeiDeposited;
+    /* 0x3D4 */ char unk_3D4[0x69C];
+    /* 0xA70 */ f32 unk_A70; // EnPst_OverrideLimbDraw: toggles between 0 and 1 while the postbox talks
+    /* 0xA74 */ f32 unk_A74; // moves by unk_A70's sign, held in [0, 80]
+    /* 0xA78 */ char unk_A78[0x28];
+    /* 0xAA0 */ s32 unk_AA0; // the last frame's Message_GetState
 } EnPst;
 
 typedef enum {
@@ -67,10 +72,11 @@ typedef enum {
 extern ScheduleScript* sEnPstScheduleScripts[]; // 0x00681BE4, mm's sScheduleScripts
 extern MsgScript D_00681AA4[];                  // 0x00681AA4: one of mm's msg scripts (which one is not known)
 
-s32 EnPst_ChooseBehaviour(Actor* thisx, PlayState* play); // 0x2968D8
-void FUN_003280e8(Actor* thisx, PlayState* play);         // 0x3280E8, mm's EnPst_Destroy
-void EnPst_FollowSchedule(EnPst* self, PlayState* play);  // 0x3B5240
-void EnPst_Talk(EnPst* self, PlayState* play);            // 0x52F0A0
+s32 EnPst_ChooseBehaviour(Actor* thisx, PlayState* play);                            // 0x2968D8
+void FUN_003280e8(Actor* thisx, PlayState* play);                                    // 0x3280E8, mm's EnPst_Destroy
+void EnPst_FollowSchedule(EnPst* self, PlayState* play);                             // 0x3B5240
+void EnPst_Talk(EnPst* self, PlayState* play);                                       // 0x52F0A0
+s32 EnPst_OverrideLimbDraw(PlayState* play, s32 limbIndex, MtxF* mtx, Actor* thisx); // 0x53603C
 
 #ifdef __cplusplus
 }

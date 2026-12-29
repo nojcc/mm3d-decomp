@@ -23,7 +23,8 @@ typedef struct EnDeath {
     /* 0x8CB0 */ u8 unk_8CB0; // FUN_00271f84 clears it
     /* 0x8CB1 */ char unk_8CB1[0x3];
     /* 0x8CB4 */ s8 numScytheAfterImages;
-    /* 0x8CB5 */ char unk_8CB5[0x917];
+    /* 0x8CB5 */ u8 matAnimStep;
+    /* 0x8CB6 */ char unk_8CB6[0x916];
     /* 0x95CC */ s16 floatTimer;
     /* 0x95CE */ s16 weaponColliderLastUpdateTime;
     /* 0x95D0 */ s16 actionTimer;
@@ -35,7 +36,9 @@ typedef struct EnDeath {
     /* 0x95E8 */ f32 coreVelocity;
     /* 0x95EC */ f32 camEyeSpeed;
     /* 0x95F0 */ f32 camAtSpeed;
-    /* 0x95F4 */ char unk_95F4[0x30];
+    /* 0x95F4 */ char unk_95F4[0x18];
+    /* 0x960C */ Vec3f scytheWorldPos;
+    /* 0x9618 */ char unk_9618[0xC];
     /* 0x9624 */ Vec3f camEyeTarget;
     /* 0x9630 */ Vec3f camAtTarget;
     /* 0x963C */ char unk_963C[0x678];
@@ -54,12 +57,15 @@ void FUN_00335904(EnDeath* self, PlayState* play);               // 0x335904
 void FUN_003bace0(EnDeath* self, PlayState* play);               // 0x3BACE0
 void FUN_003bc470(EnDeath* self, PlayState* play);               // 0x3BC470
 void EnDeath_SetupApproachPlayer(EnDeath* self);                 // 0x2C2F8C
+void EnDeath_IntroCutscenePart4(EnDeath* self, PlayState* play); // 0x33D370
+void FUN_003800e0(EnDeath* self, PlayState* play);               // 0x3800E0, mm's EnDeath_IntroCutscenePart5
 void EnDeath_IntroCutscenePart3(EnDeath* self, PlayState* play); // 0x2C7B10
 void EnDeath_UpdateCoreVelocityAndRotation(EnDeath* self);       // 0x4E6A7C
 void EnDeath_UpdateSpinAttackTris(EnDeath* self);                // 0x40E5A4
 
 #define EVENTINF_INTRO_CS_WATCHED_GOMESS 0x63
 #define NA_SE_EN_DEATH_APPEAR 0x100071D // MM3D's id, with the flag folded in
+#define NA_SE_EN_DEATH_VOICE 0x1000719
 
 #ifdef __cplusplus
 }

@@ -48,7 +48,6 @@ typedef struct EnDekunuts {
 #define DEKU_SCRUB_ANIM_PANTING 7                           // mm's gDekuScrubPantingAnim, an index
 #define DEKU_SCRUB_ANIM_IDLE ((struct AnimationHeader*)8)   // mm's gDekuScrubIdleAnim, an index
 
-#define ACTOR_OBJ_ETCETERA_MM3D 0x11B // MM3D's id of the Deku Flower
 #define DEKU_FLOWER_TYPE_PINK_WITH_INITIAL_BOUNCE 1
 #define DEKU_FLOWER_PARAMS(type) (((type) << 7) & 0xFF80)
 #define OBJECT_DEKUNUTS_MM3D 0x40       // MM3D's id

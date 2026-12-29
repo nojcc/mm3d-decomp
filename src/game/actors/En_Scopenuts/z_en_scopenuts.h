@@ -37,7 +37,8 @@ typedef struct EnScopenuts {
     /* 0xE04 */ char unk_E04[0x4];
     /* 0xE08 */ s16 unk_358;
     /* 0xE0A */ s16 unk_35A;
-    /* 0xE0C */ char unk_E0C[0x10];
+    /* 0xE0C */ char unk_E0C[0xC];
+    /* 0xE18 */ f32 unk_368;
     /* 0xE1C */ s16 unk_36C;
     /* 0xE1E */ s16 unk_36E;
     /* 0xE20 */ s16 unk_370;

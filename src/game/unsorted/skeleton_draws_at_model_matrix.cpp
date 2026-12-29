@@ -137,7 +137,9 @@ void FUN_003d56d0(Actor* thisx, PlayState* play) {
 
 void FUN_002bcb28(void* arg0, s32 limbIndex, MtxF* mtx, Actor* actor); // 0x2BCB28
 
-void FUN_003fdf34(Unk3D3484* self, PlayState* play) {
+void FUN_003fdf34(Actor* thisx, PlayState* play) {
+    Unk3D3484* self = (Unk3D3484*)thisx;
+
     SkelAnime_DrawOpa(&self->skelAnime, &self->actor.modelMtx, (void*)FUN_0026b50c, FUN_002bcb28, &self->actor, 0);
 }
 

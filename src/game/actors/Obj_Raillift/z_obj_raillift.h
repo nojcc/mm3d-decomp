@@ -26,7 +26,6 @@ typedef enum {
     /* 1 */ DEKU_FLOWER_PLATFORM
 } OBJRAILLIFT_TYPE;
 
-#define ACTOR_OBJ_ETCETERA_MM3D 0x11B // MM3D's id of the Deku Flower that ObjRaillift_Init spawns
 #define DEKU_FLOWER_PARAMS(type) (((type) << 7) & 0xFF80)
 #define DEKU_FLOWER_TYPE_PINK 0
 
