@@ -42,16 +42,23 @@ typedef struct EnGk {
     /* 0x4E4 */ u16 unk_4E4;
     /* 0x4E6 */ char unk_4E6[0x7C6];
     /* 0xCAC */ s16 animIndex;
-    /* 0xCAE */ char unk_CAE[0x36];
+    /* 0xCAE */ char unk_CAE[0x32];
+    /* 0xCE0 */ s16 csId;
+    /* 0xCE2 */ char unk_CE2[0x2];
     /* 0xCE4 */ u16 unk_31C;
 } EnGk;
+
+#define ENGK_GET_SWITCH_FLAG(thisx) (((thisx)->params & 0x3F00) >> 8)
 
 void func_80B52430(EnGk* self, PlayState* play); // 0x3FAD2C
 void func_80B525E0(EnGk* self, PlayState* play); // 0x32226C
 void FUN_00243c5c(EnGk* self, PlayState* play);  // 0x243C5C, mm's func_80B5216C
 void FUN_005463b0(EnGk* self, PlayState* play);  // 0x5463B0, mm's func_80B5202C
 void FUN_002dec84(EnGk* self, PlayState* play);
-void FUN_00359648(EnGk* self, PlayState* play);
+void FUN_003593ec(EnGk* self, PlayState* play); // 0x3593EC, mm's func_80B51970
+void FUN_00359648(EnGk* self, PlayState* play); // 0x359648, mm's func_80B51760
+void FUN_00266610(EnGk* self, PlayState* play); // 0x266610, mm's func_80B51D9C
+u16 FUN_003b93f4(EnGk* self, PlayState* play);  // 0x3B93F4, mm's func_80B50410
 void FUN_0039a838(EnGk* self, PlayState* play);
 
 #ifdef __cplusplus

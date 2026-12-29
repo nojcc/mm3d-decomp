@@ -76,6 +76,9 @@ typedef struct LightContext {
     /* 0x14 */ u8 zFar; // a byte in MM3D (LightContext_SetFog stores one); mm's is an s16 after fogNear
     /* 0x15 */ char unk_15[0x1];
     /* 0x16 */ s16 fogNear;
-} LightContext;
+    /* 0x18 */ struct Unk79CEC0* unk_18; // FUN_00160480 makes the three
+    /* 0x1C */ struct Unk1F202C* unk_1C;
+    /* 0x20 */ void* unk_20;
+} LightContext; // size = 0x24
 
 #endif

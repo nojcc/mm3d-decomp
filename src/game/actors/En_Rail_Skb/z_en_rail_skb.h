@@ -38,7 +38,8 @@ typedef struct EnRailSkb {
     /* 0xFEA */ s16 unk_3F2;
     /* 0xFEC */ char unk_FEC[0x4];
     /* 0xFF0 */ s16 unk_3F8;
-    /* 0xFF2 */ char unk_FF2[0x4];
+    /* 0xFF2 */ s16 unk_3FA;
+    /* 0xFF4 */ s16 unk_3FC;
     /* 0xFF6 */ s16 unk_3FE;
     /* 0xFF8 */ u16 unk_400;
     /* 0xFFA */ u8 unk_402;
@@ -67,6 +68,8 @@ void EnRailSkb_Draw(Actor* thisx, PlayState* play);             // 0x48126C
 void func_80B713A4(EnRailSkb* self, PlayState* play);           // 0x3D41D4
 void func_80B717E0(EnRailSkb* self, PlayState* play);           // 0x400AE8
 void FUN_004bb81c(EnRailSkb* self);                             // 0x4BB81C
+void func_80B71DF0(EnRailSkb* self);                            // 0x4A36F8
+void FUN_004e3a30(EnRailSkb* self);                             // 0x4E3A30, mm's func_80B718B0
 
 typedef void (*EnRailSkbUnkFunc)(EnRailSkb*);
 void FUN_004a3690(EnRailSkb* self, PlayState* play); // 0x4A3690, the on-frame half of mm's func_80B713A4

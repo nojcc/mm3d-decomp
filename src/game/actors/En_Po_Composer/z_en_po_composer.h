@@ -29,7 +29,10 @@ typedef struct EnPoComposer {
     /* 0xA90 */ s16 csIds[SHARP_CS_MAX];
     /* 0xA98 */ s16 actionTimer;
     /* 0xA9A */ u16 unk_A9A;
-    /* 0xA9C */ s16 inCutscene; // mm's inCutscene, at this offset
+    /* 0xA9C */ s16 inCutscene;        // mm's inCutscene, at this offset
+    /* 0xA9E */ s16 visible;           // mm's name
+    /* 0xAA0 */ u16 cueId;             // mm's name
+    /* 0xAA2 */ Color_RGBA8 mainAlpha; // mm's name; eyeColor, its union in mm, is at 0xAA6 here
 } EnPoComposer;
 
 extern AnimationInfo sEnPoComposerAnimationInfo[]; // 0x0068124C, mm's sAnimationInfo

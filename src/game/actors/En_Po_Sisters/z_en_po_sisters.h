@@ -27,6 +27,7 @@ typedef struct EnPoSisters {
         s16 idleFlyingAnimationCounter;
         s16 spinInvisibleTimer;
         s16 megSurroundTimer;
+        s16 fleeTimer;
     };
     /* 0x290 */ union {
         s16 invisibleTimer;

@@ -24,7 +24,8 @@ typedef struct EnSGoro {
     /* 0x47C */ EnSGoroActionFunc actionFunc;
     /* 0x480 */ ColliderCylinder collider;
     /* 0x4D8 */ u16 actionFlags;
-    /* 0x4DA */ char unk_4DA[0xE];
+    /* 0x4DA */ u16 bombbuyFlags;
+    /* 0x4DC */ char unk_4DC[0xC];
     /* 0x4E8 */ s16 eyeTexIndex;
     /* 0x4EA */ char unk_4EA[0x6];
     /* 0x4F0 */ s32 objectSlot;
@@ -47,9 +48,18 @@ typedef struct EnSGoro {
 #define EN_S_GORO_ACTIONFLAG_LASTMESSAGE (1 << 5)
 #define EN_S_GORO_ACTIONFLAG_GKQUIET_ACKNOWLEDGED (1 << 6)
 #define EN_S_GORO_ACTIONFLAG_SNOREPHASE (1 << 7)
+#define EN_S_GORO_ACTIONFLAG_HANDTAP (1 << 9)
+#define EN_S_GORO_ACTIONFLAG_TIRED (1 << 10)
 #define EN_S_GORO_ACTIONFLAG_SUPPRESS_SNORE (1 << 11)
 
+#define EN_S_GORO_BOMBBUYFLAG_YESBUY (1 << 10)
+
+#define EN_S_GORO_ANIM_UNROLL_A 2
 #define EN_S_GORO_ANIM_ROLLUP 4
+#define EN_S_GORO_ANIM_TAISOU_CHEER 12
+#define EN_S_GORO_ANIM_STAND_HANDTAP 13
+#define EN_S_GORO_ANIM_SLEEPY 14
+#define EN_S_GORO_ANIM_IDLE_STAND 15
 #define EN_S_GORO_EYETEX_OPEN 0
 
 void EnSGoro_ShopGoron_Talk(EnSGoro* self, PlayState* play);         // 0x29ADF0
@@ -59,6 +69,10 @@ void EnSGoro_WinterShrineGoron_Idle(EnSGoro* self, PlayState* play); // 0x26A0A0
 void EnSGoro_WinterShrineGoron_Talk(EnSGoro* self, PlayState* play); // 0x269FF8
 void EnSGoro_Sleep(EnSGoro* self, PlayState* play);                  // 0x29ACD4
 void EnSGoro_ShopGoron_FinishTransaction(EnSGoro* self, PlayState* play);
+void EnSGoro_SpringShrineGoron_Talk(EnSGoro* self, PlayState* play); // 0x29AD38
+void FUN_0029b31c(EnSGoro* self, PlayState* play);                   // 0x29B31C, mm's EnSGoro_ShopGoron_Idle
+u16 FUN_0048a758(EnSGoro* self, PlayState* play);                    // 0x48A758, mm's EnSGoro_BombshopGoron_NextTextId
+void FUN_0032f3c8(EnSGoro* self, PlayState* play);                   // 0x32F3C8
 
 #ifdef __cplusplus
 }

@@ -14982,3 +14982,26 @@ run,address,name,outcome,words_off,reason
 67,00553be0,FUN_00553be0,near_miss,42,"mm's EnIk_Die; 4 forms. The registers of play and of the constants, and the arguments on the stack (0x553D18)"
 67,0023acdc,FUN_0023acdc,near_miss,4,"mm's Player_Action_38; 10 forms, which give two results, 4 and 19. The registers of the pad and of the button mask are the other way round (0x23AD6C)"
 67,004fd1e0,FUN_004fd1e0,near_miss,41,"like mm's func_800CBC84, with a radius; 7 forms. The size of the stack frame (0x4FD1F4). 39 off with the vector copied one component at a time"
+68,002a6310,func_8099149C,match,0,mm's func_8099149C
+68,0055e6f0,FUN_0055e6f0,match,0,"mm's func_809919F4; unk_29A is added to the yaw before the subtraction (0x55E788), and the timer is 3/2 of mm's"
+68,002a4a60,FUN_002a4a60,match,0,mm's func_809928CC; the timer is 15
+68,0029abbc,FUN_0029abbc,match,0,mm's EnSGoro_ShopGoron_FinishUnroll; it plays a sound at frame 26
+68,003593ec,FUN_003593ec,match,0,mm's func_80B51970; flag 2 is cleared for animation 9 too
+68,00359648,FUN_00359648,match,0,mm's func_80B51760; it also goes from animation 9 to 11
+68,00400ae8,func_80B717E0,match,0,"mm's func_80B717E0; unk_3FA counts down, and an event is queued for the notebook"
+68,002d4d3c,FUN_002d4d3c,match,0,mm's Player_ActionHandler_0; the view mode is 1 or 2 by the pictograph box
+68,001e5c90,FUN_001e5c90,match,0,mm's Player_Action_PlantMagicBean
+68,0027c49c,FUN_0027c49c,match,0,mm's EnPoSisters_Flee; the speed is cleared before invisibleTimer is set (0x27C548)
+68,004a30d4,FUN_004a30d4,match,0,mm's EnPoComposer_Roll; it also plays a sound whose value falls towards frame 650 of the cutscene
+68,002a8bc4,FUN_002a8bc4,match,0,no counterpart in mm was found; Boss_03's by the fields and by FUN_00548bec and FUN_00309e28
+68,004e0dcc,BgDblueWaterfall_Init,match,0,"mm's BgDblueWaterfall_Init; it compares the floor with the water (0x4E0F28), and makes two models"
+68,003ec1b8,FUN_003ec1b8,near_miss,28,mm's EnMnk_Monkey_WaitToTalkAfterApproach; 4 forms. The game shifts the type before it compares it (0x3EC250)
+68,003ebd28,func_80AB61E8,near_miss,31,"mm's func_80AB61E8; 6 forms. The game keeps the actor in two registers (0x3EBD3C). About 25 off without mm's pathIndex local, which nothing in the game shows to be gone"
+68,0017850c,FUN_0017850c,near_miss,10,mm's Environment_DrawRain; 5 forms. The game tests the storm before the scene (0x1785E4)
+68,003c3e8c,FUN_003c3e8c,near_miss,21,"mm's BgIcicle_Init; 4 forms. The game stores unk_160 with two conditional stores (0x3C3F84), and has other registers (0x3C3E90). 13 off with mm's ?: written as if and else, whose only reason is the generated code, so that form is ruled out"
+68,0029adf0,EnSGoro_ShopGoron_Talk,near_miss,56,"mm's EnSGoro_ShopGoron_Talk; 3 forms. Registers, and the order of the blocks that set unk_89 (0x29AE90)"
+68,0029b14c,EnSGoro_SpringShrineGoron_Idle,near_miss,2,"mm's EnSGoro_SpringShrineGoron_Idle; 3 forms. The last frame is copied through r1, not r0 (0x29B25C)"
+68,00236de8,Actor_SpawnTransitionActors,near_miss,70,mm's Actor_SpawnTransitionActors; 3 forms. The game keeps the play state on the stack
+68,00160480,FUN_00160480,near_miss,70,makes the light context's draw list and sampler; no counterpart in mm; 3 forms. The game copies the sampler's description through float registers first (0x160564)
+68,00219148,FUN_00219148,near_miss,17,"mm's Player_Action_24; 4 forms. The game tests the floor type's two limits one after the other (0x219198). It matches with mm's test split into two ifs, whose only reason is the generated code, so that form is ruled out"
+68,001fb9f8,FUN_001fb9f8,near_miss,16,mm's Player_Action_60; 8 forms. The game tests the held buttons with BICS (0x1FBA34)

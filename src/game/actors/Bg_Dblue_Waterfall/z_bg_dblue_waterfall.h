@@ -15,9 +15,12 @@ typedef void (*BgDblueWaterfallActionFunc)(struct BgDblueWaterfall*, PlayState*)
 
 typedef struct BgDblueWaterfall {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x64];
+    /* 0x1F8 */ struct Model* unk_1F8;
+    /* 0x1FC */ struct Model* unk_1FC;
+    /* 0x200 */ ColliderCylinder collider; // mm's name
+    /* 0x258 */ char unk_258[0x4];
     /* 0x25C */ BgDblueWaterfallActionFunc actionFunc;
-    /* 0x260 */ char unk_260[0x4];
+    /* 0x260 */ f32 unk_260;
     /* 0x264 */ s16 unk_19C; // mm's name, after its offset there
     /* 0x266 */ u8 unk_19E;  // likewise
     /* 0x267 */ u8 unk_19F;  // likewise
@@ -25,6 +28,8 @@ typedef struct BgDblueWaterfall {
     /* 0x269 */ char unk_269[0x2];
     /* 0x26B */ s8 unk_1A3; // mm's name, after its offset there
     /* 0x26C */ s16 csId;
+    /* 0x26E */ char unk_26E[0x6];
+    /* 0x274 */ f32 unk_274;
 } BgDblueWaterfall;
 
 #define NA_SE_EV_ICE_MELT_LEVEL 0x100039A // SFX_FLAG folded in
@@ -38,6 +43,9 @@ void FUN_004eff6c(Actor* thisx, PlayState* play);            // 0x4EFF6C
 #define BGDBLUEWATERFALL_GET_SWITCH_FLAG(thisx) ((thisx)->params & 0x7F)
 #define BGDBLUEWATERFALL_GET_100(thisx) (((thisx)->params >> 8) & 1)
 
+void BgDblueWaterfall_Init(Actor* thisx, PlayState* play); // 0x4E0DCC
+extern ColliderCylinderInit D_0065CAA0;                    // mm's sCylinderInit
+extern InitChainEntry D_0065CAD8[];                        // mm's sInitChain
 void func_80B84F20(BgDblueWaterfall* self, PlayState* play);
 void FUN_002882ac(BgDblueWaterfall* self, PlayState* play); // 0x2882AC
 

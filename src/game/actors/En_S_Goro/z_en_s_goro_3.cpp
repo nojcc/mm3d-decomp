@@ -5,7 +5,9 @@
  * static: MM3D inlines them. `this` is `self`.
  * MM3D's: EnSGoro_ChangeAnim (the name is ours) also sets the skeleton's byte at +0x89, to whether the animation is
  * 9 or 5; EnSGoro_CheckGKBehavior sets snorePhase to 60 first; and the Goron's type is read from params again for
- * each use. */
+ * each use.
+ * FUN_0029abbc is mm's EnSGoro_ShopGoron_FinishUnroll. MM3D's: it plays 0x10000E8 at frame 26 (0x29ABFC to 0x29AC18),
+ * and the end of the animation is tested by FUN_0022dc60 at 2/3 speed (0x29AC2C). */
 #include "game/actors/En_S_Goro/z_en_s_goro.h"
 #include "game/actors/En_Gk/z_en_gk.h"
 
@@ -81,5 +83,24 @@ void EnSGoro_WinterShrineGoron_Idle(EnSGoro* self, PlayState* play) {
         Math_SmoothStepToS(&self->actor.shape.rot.y, self->actor.home.rot.y, 5, 0x1000, 0x100);
         self->actor.world.rot.y = self->actor.shape.rot.y;
     }
+}
+
+void FUN_0029abbc(EnSGoro* self, PlayState* play) {
+    s16 endFrame = FUN_00240c0c(&self->skelAnime, sEnSGoroAnimationInfo[self->animIndex].animation);
+
+    if (self->animIndex == EN_S_GORO_ANIM_UNROLL_A) {
+        if (FUN_0022dc60(&self->skelAnime, 26.0f, 2.0f / 3)) {
+            Player_PlaySfx((Player*)&self->actor, 0x10000E8);
+        }
+        if (FUN_0022dc60(&self->skelAnime, endFrame, 2.0f / 3)) {
+            self->animIndex = EN_S_GORO_ANIM_IDLE_STAND;
+            EnSGoro_ChangeAnim(sEnSGoroAnimationInfo, &self->skelAnime, self->animIndex);
+            Message_StartTextbox(play, self->textId, &self->actor);
+            self->actionFunc = EnSGoro_ShopGoron_Talk;
+        }
+    }
+
+    Math_SmoothStepToS(&self->actor.shape.rot.y, self->actor.yawTowardsPlayer, 5, 0x1000, 0x100);
+    self->actor.world.rot.y = self->actor.shape.rot.y;
 }
 }

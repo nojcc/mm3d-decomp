@@ -132,6 +132,7 @@ typedef struct PlayerOverrideInputEntry {
 // From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64player.h.
 #define PLAYER_STATE1_1 (1 << 0)
 #define PLAYER_STATE1_2 (1 << 1)
+#define PLAYER_STATE1_4 (1 << 2)
 #define PLAYER_STATE1_20 (1 << 5)
 #define PLAYER_STATE1_TALKING (1 << 6)
 #define PLAYER_STATE1_100 (1 << 8)
@@ -171,7 +172,9 @@ typedef struct PlayerOverrideInputEntry {
 #define PLAYER_STATE2_20000 (1 << 17)
 #define PLAYER_STATE2_40000 (1 << 18)
 #define PLAYER_STATE2_USING_OCARINA (1 << 27)
+#define PLAYER_STATE2_200000 (1 << 21)
 #define PLAYER_STATE2_20000000 (1 << 29)
+#define PLAYER_STATE3_40 (1 << 6)
 #define PLAYER_STATE3_80 (1 << 7)
 #define PLAYER_STATE3_100 (1 << 8)
 #define PLAYER_STATE3_200 (1 << 9)
@@ -258,7 +261,9 @@ typedef struct PlayerModelIndices {
 typedef struct PlayerAgeProperties {
     /* 0x00 */ char unk_00[0x8];
     /* 0x08 */ f32 unk_08; // mm's name: what the root's translation is scaled by
-    /* 0x0C */ char unk_0C[0xEC];
+    /* 0x0C */ char unk_0C[0x20];
+    /* 0x2C */ f32 unk_2C; // mm's name: the depth FUN_002d4d3c still allows first person in
+    /* 0x30 */ char unk_30[0xC8];
     /* 0xF8 */ s32 voiceSfxIdOffset;
 } PlayerAgeProperties;
 
@@ -294,7 +299,8 @@ typedef struct PlayerStatics {
     /* 0x054 */ f32 waterSpeedFactor; // mm's sWaterSpeedFactor
     /* 0x058 */ char unk_058[0x1D4];
     /* 0x22C */ s32 upperBodyIsBusy; // mm's sUpperBodyIsBusy (Player_TryActionInterrupt)
-    /* 0x230 */ char unk_230[0x28];
+    /* 0x230 */ s32 floorType;       // mm's sPlayerFloorType
+    /* 0x234 */ char unk_234[0x24];
     /* 0x258 */ s32 useHeldItem;              // mm's sPlayerUseHeldItem (Player_UpperAction_5)
     /* 0x25C */ s32 heldItemButtonIsHeldDown; // mm's sPlayerHeldItemButtonIsHeldDown
     /* 0x260 */ s32 unk_260;                  // mm's D_80862B6C: the skeleton's movement flags
@@ -469,9 +475,11 @@ typedef struct Player {
     /* 0x11F08 */ WeaponInfo meleeWeaponInfo[3];
     /* 0x11FA4 */ MtxF unk_11FA4;
     /* 0x11FD4 */ MtxF shieldMf;
-    /* 0x12004 */ char unk_12004[0x4C];
-    /* 0x12050 */ u8 unk_D57;   // mm's (func_800BC270)
-    /* 0x12051 */ u8 unk_12051; // 4 with a sword on B lets FUN_0020ba34 hold
+    /* 0x12004 */ char unk_12004[0x3A];
+    /* 0x1203E */ u8 bodyIsBurning;       // mm's name
+    /* 0x1203F */ u8 bodyFlameTimers[17]; // mm's name; one fewer than mm's
+    /* 0x12050 */ u8 unk_D57;             // mm's (func_800BC270)
+    /* 0x12051 */ u8 unk_12051;           // 4 with a sword on B lets FUN_0020ba34 hold
     /* 0x12052 */ char unk_12052[0x6];
     /* 0x12058 */ AfterPutAwayFunc afterPutAwayFunc; // mm's
     /* 0x1205C */ s8 invincibilityTimer;
@@ -505,11 +513,21 @@ extern s8 D_0068DFFD[];                  // mm's sActionHandlerListIdle
 extern BlureColors D_006908D1[];         // mm's D_8085CF88
 extern PlayerCsActionEntry D_0068FE10[]; // mm's sPlayerCsActionInitFuncs
 extern PlayerCsActionEntry D_00690330[]; // mm's sPlayerCsActionUpdateFuncs
-extern s8 D_0068DFF3[];                  // mm's sActionHandlerList5
-extern AnimSfxEntry D_0068FD80[];        // MM3D's, for FUN_00507e14's animation 408
-extern AnimSfxEntry D_00690B5C[];        // mm's D_8085D604
-extern AnimSfxEntry D_00690B6C[];        // MM3D's, for FUN_002302b4's other animation
-extern s32 D_0068D820[];                 // mm's D_8085CFBC, as animation indices
-extern s32 D_0068D828[];                 // mm's D_8085CFC4
+// mm's GetItemEntry, as far as FUN_001fb9f8 reads it (0x1FBAE4).
+typedef struct GetItemEntry {
+    /* 0x0 */ char unk_0[0x2];
+    /* 0x2 */ s16 gid; // mm's name
+    /* 0x4 */ char unk_4[0x4];
+} GetItemEntry; // size = 0x8
+
+extern GetItemEntry D_0068F220[]; // mm's sGetItemTable
+extern s8 D_0068DFF3[];           // mm's sActionHandlerList5
+extern AnimSfxEntry D_0068FD80[]; // MM3D's, for FUN_00507e14's animation 408
+extern AnimSfxEntry D_00690B5C[]; // mm's D_8085D604
+extern AnimSfxEntry D_00690B7C[]; // mm's D_8085D60C
+extern AnimSfxEntry D_00690B9C[]; // MM3D's, for the giant's mask
+extern AnimSfxEntry D_00690B6C[]; // MM3D's, for FUN_002302b4's other animation
+extern s32 D_0068D820[];          // mm's D_8085CFBC, as animation indices
+extern s32 D_0068D828[];          // mm's D_8085CFC4
 
 #endif

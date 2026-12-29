@@ -154,7 +154,7 @@ typedef struct TransitionActorEntry {
     } sides[2]; // 0 = front, 1 = back
     /* 0x04 */ s16 id;
     /* 0x06 */ Vec3s pos;
-    /* 0x0C */ s16 rotY;
+    /* 0x0C */ u16 rotY; // unsigned: Actor_SpawnTransitionActors loads it so (0x236E74)
     /* 0x0E */ u16 params;
 } TransitionActorEntry; // size = 0x10
 
@@ -304,8 +304,7 @@ typedef struct PlayState {
     /* 0x0A84 */ u8 unk_0A84;
     /* 0x0A85 */ char unk_0A85[0x3];
     /* 0x0A88 */ LightContext lightCtx; // FUN_001e77c4's second argument
-    /* 0x0AA0 */ char unk_0AA0[0xC];
-    /* 0x0AAC */ uint16_t unk_0AAC; // the screen at 0x63A8AC sets it to 1 in its build
+    /* 0x0AAC */ uint16_t unk_0AAC;     // the screen at 0x63A8AC sets it to 1 in its build
     /* 0x0AAE */ char unk_0AAE[0x2];
     /* 0x0AB0 */ CollisionContext colCtx; // Camera_GetFloorYLayer
     /* 0x20B0 */ ActorContext actorCtx;
@@ -380,7 +379,7 @@ typedef struct PlayState {
     /* 0x8824 */ f32 lightBlend;             // mm's envCtx.lightBlend
     /* 0x8828 */ uint8_t lightBlendOverride; // mm's envCtx.lightBlendOverride
     /* 0x8829 */ char unk_8829[0x1];
-    /* 0x882A */ u8 unk_882A;       // a bit of the room behavior command (FUN_0043aa2c)
+    /* 0x882A */ s8 unk_882A;       // mm's envCtx.stormState: a bit of the room behavior command (FUN_0043aa2c)
     /* 0x882B */ u8 lightningState; // mm's envCtx.lightningState
     /* 0x882C */ u8 timeSeqState;   // mm's envCtx.timeSeqState: TIMESEQ_*
     /* 0x882D */ char unk_882D[0x5];

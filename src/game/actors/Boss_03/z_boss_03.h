@@ -19,7 +19,9 @@ typedef void (*Boss03ActionFunc)(struct Boss03*, PlayState*);
 typedef struct Boss03 {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ Boss03ActionFunc actionFunc;
-    /* 0x1FC */ char unk_1FC[0x81C];
+    /* 0x1FC */ char unk_1FC[0x4];
+    /* 0x200 */ SkelAnime skelAnime; // mm's name
+    /* 0x28C */ char unk_28C[0x78C];
     /* 0xA18 */ u8 unk_A18;
     /* 0xA19 */ u8 unk_A19;
     /* 0xA1A */ char unk_A1A[0x1];
@@ -34,6 +36,7 @@ typedef struct Boss03 {
     /* 0xF0C */ DynaPolyActor* unk_F0C; // its bgId is compared with the player's floorBgId
 } Boss03;
 
+void FUN_002a8bc4(Boss03* self, PlayState* play);                                   // 0x2A8BC4
 void FUN_00276bfc(Boss03* self, PlayState* play);                                   // 0x276BFC: a cutscene of MM3D's
 bool FUN_0031a1d8(Boss03* self);                                                    // 0x31A1D8
 bool FUN_0031a1f4(Boss03* self);                                                    // 0x31A1F4

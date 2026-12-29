@@ -12,8 +12,6 @@ typedef struct Unk29835C {
 
 extern "C" {
 
-void FUN_00486f04(Vec3f* pos, u32 sfxId); // 0x486F04
-
 void FUN_0029835c(Unk29835C* self) {
     if (!CHECK_WEEKEVENTREG(PACK_WEEKEVENTREG_FLAG(22, 0x04))) {
         if (!(self->flags & 2)) {

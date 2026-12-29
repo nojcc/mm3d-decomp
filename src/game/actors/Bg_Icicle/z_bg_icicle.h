@@ -32,7 +32,8 @@ typedef struct BgIcicle {
 
 #define NA_SE_EV_ICE_SWING 0x100032A // MM3D's id; the name is mm's
 
-void BgIcicle_Fall(BgIcicle* self, PlayState* play);            // 0x5566C0
+void FUN_0056d108(BgIcicle* self, PlayState* play);  // 0x56D108 mm's BgIcicle_DoNothing, by its place in FUN_003c3e8c
+void BgIcicle_Fall(BgIcicle* self, PlayState* play); // 0x5566C0
 void BgIcicle_Break(BgIcicle* self, PlayState* play, f32 arg2); // 0x43EF24
 void FUN_002faf1c(BgIcicle* self, PlayState* play);             // 0x2FAF1C mm's BgIcicle_Wait
 void BgIcicle_Shiver(BgIcicle* self, PlayState* play);          // 0x5755A0

@@ -51,11 +51,11 @@ typedef struct EnMnk {
     /* 0xC2C */ s16 csIdList[6]; // mm's name
     /* 0xC38 */ s16 csId;        // mm's name
     /* 0xC3A */ s16 animIndex;
-    /* 0xC3C */ char unk_C3C[0x4];
-    /* 0xC40 */ s32 pathIndex; // mm's name
-    /* 0xC44 */ s32 unk_3C8;   // mm's name
-    /* 0xC48 */ s16 unk_3CC;   // mm's name
-    /* 0xC4A */ s16 unk_3CE;   // mm's name
+    /* 0xC3C */ s32 destPointIndex; // mm's name
+    /* 0xC40 */ s32 pathIndex;      // mm's name
+    /* 0xC44 */ s32 unk_3C8;        // mm's name
+    /* 0xC48 */ s16 unk_3CC;        // mm's name
+    /* 0xC4A */ s16 unk_3CE;        // mm's name
     /* 0xC4C */ union {
         s16 cueId;   // mm's name (tied monkey)
         s16 unk_3D0; // mm's name (hanging monkey)
@@ -85,9 +85,12 @@ void FUN_003ec1b8(EnMnk* self, PlayState* play);                  // 0x3EC1B8, m
 void EnMnk_Monkey_ApproachPlayer(EnMnk* self, PlayState* play);   // 0x385A74
 void EnMnk_Monkey_UnapproachPlayer(EnMnk* self, PlayState* play); // 0x3C121C
 void EnMnk_Monkey_ChangeAnim(EnMnk* self, s32 animIndex, u8 animMode, f32 morphFrames); // 0x3EDA48
-void func_80AB63CC(EnMnk* self, PlayState* play);                                       // 0x4469CC
-void func_80AB64B8(EnMnk* self, PlayState* play);                                       // 0x3EBC28
-void EnMnk_MonkeyTiedUp_ReactToWrongInstrument(EnMnk* self, PlayState* play);           // 0x447348
+void func_80AB61E8(EnMnk* self, PlayState* play);                                       // 0x3EBD28
+void func_80AB60FC(EnMnk* self, PlayState* play);                                       // 0x446ABC
+void FUN_00417b9c(EnMnk* self, PlayState* play);  // 0x417B9C, mm's EnMnk_Monkey_TalkAfterApproach
+void func_80AB63CC(EnMnk* self, PlayState* play); // 0x4469CC
+void func_80AB64B8(EnMnk* self, PlayState* play); // 0x3EBC28
+void EnMnk_MonkeyTiedUp_ReactToWrongInstrument(EnMnk* self, PlayState* play); // 0x447348
 void FUN_00447108(EnMnk* self, PlayState* play); // 0x447108: mm's EnMnk_MonkeyTiedUp_WaitForInstrument
 void FUN_004b103c(EnMnk* self, s32 animIndex, u8 animMode, f32 morphFrames); // mm's EnMnk_MonkeyTiedUp_ChangeAnim
 void EnMnk_Monkey_TalkAfterSaved(EnMnk* self, PlayState* play);              // 0x445A6C

@@ -874,6 +874,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0015e9b0,CutsceneManager_GetCutsceneScriptIndex,,,
 0015e9ec,Play_Draw,,,
 0015f4fc,Play_Update,,,
+00160480,FUN_00160480,,,
 001607cc,FUN_001607cc,,,
 001607e0,CutsceneManager_StoreCamera,,,
 0016083c,FUN_0016083c,,,
@@ -1087,6 +1088,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00177aec,FUN_00177aec,,,
 00177c74,FUN_00177c74,,,
 00177c88,FUN_00177c88,,,
+0017850c,FUN_0017850c,,Environment_DrawRain,"the body of mm's with MM3D's differences"
 0017862c,Quake_RemoveRequest,,,
 00178690,FUN_00178690,,,
 001786b4,Unk639D78_Ctor,_ZN9Unk639D78C2Ev,,
@@ -1872,6 +1874,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 001e4adc,FUN_001e4adc,,,
 001e4fdc,func_800E0348,,,
 001e5c2c,FUN_001e5c2c,,,
+001e5c90,FUN_001e5c90,,Player_Action_PlantMagicBean,"the body of mm's with MM3D's differences, and the action FUN_001e2e88 sets"
 001e5db4,Actor_UpdateBgCheckInfo,,,
 001e63d0,EffectSsHahen_Spawn,,,
 001e6b44,FUN_001e6b44,,,
@@ -1993,6 +1996,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 001f7488,FUN_001f7488,,,
 001f8e18,FUN_001f8e18,,,
 001fb9bc,Player_UpdateBottleHeld,,,
+001fb9f8,FUN_001fb9f8,,Player_Action_60,"the body of mm's with MM3D's differences"
 001fbcc8,Actor_UpdatePos,,,
 001fbd20,Actor_GetSlopeDirection,,,
 001fbe14,FUN_001fbe14,,,
@@ -2126,6 +2130,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 002183e4,FUN_002183e4,,,
 002183fc,Collider_UpdateCylinder,,,
 00218418,Rand_ZeroFloat,,,
+00219148,FUN_00219148,,Player_Action_24,"the body of mm's with MM3D's differences"
 00219358,Math_Vec3f_Diff,,,
 0021938c,Math_Vec3f_DistXYZAndStoreNormDiff,,,
 00219400,Motion_Update,,,
@@ -2201,6 +2206,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 002234c0,FUN_002234c0,,,
 00223588,FUN_00223588,_ZN12SeqPlayerMgr12FUN_00223588Ei,,
 00223790,FUN_00223790,_ZN12SeqPlayerMgr12FUN_00223790Ef,,
+0022398c,FUN_0022398c,_ZN10SfxStopMgr12FUN_0022398cEjf,,
 00223d74,FUN_00223d74,,,
 00223edc,Model_Update,,,
 00223f8c,AnimPlayer_Update,_ZN10AnimPlayer6UpdateEv,,
@@ -2345,6 +2351,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00236814,FUN_00236814,,,
 0023690c,FUN_0023690c,,,
 00236b5c,Player_SetCameraHorseSetting,,,
+00236de8,Actor_SpawnTransitionActors,,,
 00236f4c,Actor_WorldDistXZToActor,,,
 00236f58,Math_Vec3f_DistXZ,,,
 002371a4,FUN_002371a4,,,
@@ -2788,6 +2795,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0027c0a4,func_808D1C1C,,,
 0027c1cc,EnMinideath_Scatter,,,
 0027c2c0,func_80C124B0,,,
+0027c49c,FUN_0027c49c,,EnPoSisters_Flee,"the body of mm's with MM3D's differences, and it sets EnPoSisters_SpinToInvis"
 0027c5e4,EnAttackNiw_FlyAway,,,
 0027c6f0,EnNiw_Held,,,
 0027cc30,EnKnight_IgosReactToCurtains,,,
@@ -2942,6 +2950,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0029a8c0,EnSob1_Blink,,,
 0029aa10,FUN_0029aa10,,,
 0029aabc,EnRuppecrow_FlyToDespawn,,,
+0029abbc,FUN_0029abbc,,EnSGoro_ShopGoron_FinishUnroll,"the body of mm's with MM3D's differences, and it sets EnSGoro_ShopGoron_Talk"
 0029acd4,EnSGoro_Sleep,,,
 0029ad38,EnSGoro_SpringShrineGoron_Talk,,,
 0029adf0,EnSGoro_ShopGoron_Talk,,,
@@ -3017,6 +3026,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 002a89d8,FUN_002a89d8,,,
 002a8a20,EnNiw_RunAway,,,
 002a8b58,func_80A2A688,,,
+002a8bc4,FUN_002a8bc4,,,
 002a8cd8,EnWallmas_WaitForSwitchFlag,,,
 002a8d14,FUN_002a8d14,,,
 002a93d0,BossHakugin_ShootLightning,,,
@@ -3355,6 +3365,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 002d4678,FUN_002d4678,,,
 002d4680,func_80BEE274,,,
 002d4d04,func_80965BBC,,,
+002d4d3c,FUN_002d4d3c,,Player_ActionHandler_0,"the body of mm's with MM3D's differences"
 002d5770,func_80968A5C,,,
 002d583c,FUN_002d583c,,func_80A871E0,"same logic as this counterpart; not confirmed by a caller, table or string"
 002d5a10,func_80A87DC0,,,
@@ -4237,6 +4248,8 @@ vaddr,name,mangled,candidate,candidate_evidence
 00357f90,FUN_00357f90,,,
 00357fe8,func_80B3AE60,,,
 0035930c,FUN_0035930c,,,
+003593ec,FUN_003593ec,,func_80B51970,"the body of mm's with MM3D's differences, and the action FUN_00359648 sets where mm does"
+00359648,FUN_00359648,,func_80B51760,"the body of mm's with MM3D's differences, and the action FUN_003593ec sets where mm does"
 0035c85c,FUN_0035c85c,,,
 0035c864,FUN_0035c864,,,
 0035c9cc,FUN_0035c9cc,,EnHata_Destroy,"destroy slot of the actor's profile at 0x678934; ambiguous: the game has 21 functions with its code shape, and no placed caller, table or literal pool names it"
@@ -4889,6 +4902,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 003c3c8c,Actor_IsTargeted,,,
 003c3d48,FUN_003c3d48,,,
 003c3d8c,FUN_003c3d8c,,,
+003c3e8c,FUN_003c3e8c,,BgIcicle_Init,"the body of mm's with MM3D's differences, and it sets FUN_002faf1c"
 003c3fac,FUN_003c3fac,,BgIcicle_Destroy,"destroy slot of the actor's profile at 0x65D27C; ambiguous: the game has 6 functions with its code shape, and no placed caller, table or literal pool names it"
 003c3fe8,BgIngate_Init,,,
 003c4248,BgLadder_Init,,,
@@ -5161,6 +5175,8 @@ vaddr,name,mangled,candidate,candidate_evidence
 003eb9e4,EnToto_SetupSoundCheck,,,
 003eba60,func_80B161A0,,,
 003ebc28,func_80AB64B8,,,
+003ebd28,func_80AB61E8,,,
+003ec1b8,FUN_003ec1b8,,EnMnk_Monkey_WaitToTalkAfterApproach,"the body of mm's with MM3D's differences, and it sets EnMnk_Monkey_UnapproachPlayer"
 003ec800,MsgEvent_SetWeekEventReg,,,
 003ec8ac,MsgEvent_BeginText,,,
 003ec8d0,MsgEvent_UnsetEventInf,,,
@@ -6454,6 +6470,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 004a242c,EnPametfrog_Draw,,,
 004a2560,EnPametfrog_Update,,,
 004a28b0,func_80865390,,,
+004a30d4,FUN_004a30d4,,EnPoComposer_Roll,"the body of mm's with MM3D's differences"
 004a3294,func_80B2F37C,,,
 004a347c,func_80B2F328,,,
 004a3630,func_80B71354,,,
@@ -6990,6 +7007,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 004e0bc4,FUN_004e0bc4,,BgAstrBombwall_Draw,"draw slot of the actor's profile at 0x65C410; ambiguous: the game has 3 functions with its code shape, and no placed caller, table or literal pool names it"
 004e0c0c,FUN_004e0c0c,,,
 004e0c2c,BgDanpeiMovebg_Update,,,
+004e0dcc,BgDblueWaterfall_Init,,,
 004e0f9c,FUN_004e0f9c,,BgHakaBombwall_Draw,"draw slot of the actor's profile at 0x65CE8C; ambiguous: the game has 46 functions with its code shape, and no placed caller, table or literal pool names it"
 004e0fe4,BgHakuginElvpole_Init,
 004e10e4,FUN_004e10e4,,BgIkanaShutter_Draw,"draw slot of the actor's profile at 0x65D8AC; ambiguous: the game has 46 functions with its code shape, and no placed caller, table or literal pool names it"
@@ -7850,6 +7868,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0055e05c,FUN_0055e05c,,,
 0055e32c,EnDinofos_Walk,,,
 0055e470,EnBb_FlyIdle,,,
+0055e6f0,FUN_0055e6f0,,func_809919F4,"the body of mm's with MM3D's differences, and it calls FUN_002ff744 and FUN_0030b5d0 where mm calls func_80991C04 and func_80991200"
 0055e978,EnBee_FlyIdle,,,
 0055ed84,func_80A4E2E8,,,
 0055f098,EnRat_Idle,,,

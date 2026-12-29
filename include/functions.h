@@ -681,6 +681,8 @@ void func_800B2B44(struct PlayState* play, struct Actor* actor, Vec3f* pos, f32 
 struct Unk1097F4* FUN_001f19e8(void);                           // 0x1F19E8 (MM3D only: what makes the models)
 void* FUN_001fd6f4(void* arg0, void* cmb, void* arg2);          // 0x1FD6F4 (MM3D only: makes a model of a CMB manager)
 struct CmabResource* FUN_001f269c(ZARInfo* zarInfo, s32 index); // 0x1F269C: an archive's material animation by index
+ZARInfo* FUN_00222240(s32 slot, struct PlayState* play);        // 0x222240: the archive of the object in a slot
+struct Unk63BADC* FUN_001fe7d8(ZARInfo* zarInfo, s32 index);    // 0x1FE7D8
 void FUN_0022d578(MtxF* mtx, Vec3f* axis, f32 angle); // 0x22D578 (Matrix_RotateAxisF into a matrix of the caller's)
 // The SDK's table-based arctangent of y / x, cosine and sine, with angles in 128ths of pi (En_Pametfrog).
 f32 FUN_001ee31c(f32 y, f32 x);                       // 0x1EE31C
@@ -1237,7 +1239,14 @@ void FUN_001c2074(void* obj);                                   // 0x1C2074: ini
 void FUN_001cc85c(void* self);                                  // 0x1CC85C
 s32 FUN_0022b62c(struct Player* self);                          // 0x22B62C: mm's Player_FriendlyLockOnOrParallel
 s32 Player_UpdateHostileLockOn(struct Player* self);            // 0x22BFA4
-void FUN_0022df90(struct Player* self, struct PlayState* play); // 0x22DF90, where mm calls func_8083A794
+void FUN_001e74a0(struct Player* self, struct PlayState* play); // 0x1E74A0
+s32 FUN_0020ba34(struct Player* player);                        // 0x20BA34
+s32 FUN_0020dc5c(struct PlayState* play, struct Player* self);  // 0x20DC5C: mm's Player_UpdateBodyBurn
+s32 FUN_00220c90(struct PlayState* play, struct Player* self, s32 arg2);   // 0x220C90: mm's func_80850734
+s32 FUN_00230e44(struct PlayState* play, struct Player* self);             // 0x230E44: mm's func_808482E0
+void FUN_0022f6d4(struct PlayState* play, struct Player* self);            // 0x22F6D4: mm's func_80848250
+s32 FUN_0022bdb8(struct PlayState* play, struct Player* self, s32 arg2);   // 0x22BDB8
+void FUN_0022df90(struct Player* self, struct PlayState* play);            // 0x22DF90, where mm calls func_8083A794
 void FUN_00235048(struct Player* self, struct PlayState* play, f32 speed); // 0x235048
 void FUN_00235c3c(struct Player* self, struct PlayState* play);            // 0x235C3C, where mm sets Player_Action_16
 void FUN_00236874(struct Player* self, s16 yaw, struct PlayState* play);   // 0x236874: mm's func_8083AF8C
@@ -2226,7 +2235,11 @@ s32 FUN_0060476c(void* s);                                                      
 s32 FUN_0060410c(void* s);                                                        // 0x60410C
 const void* FUN_001d1f20(const void* f);                                          // 0x1D1F20
 void svcSleepThread(s64 nanoseconds);                                             // 0x10FE28
-void FUN_0014e9d4(void);                                      // 0x14E9D4: what the game's loops do while they wait
+void FUN_0014e9d4(void);                           // 0x14E9D4: what the game's loops do while they wait
+s16 Camera_SetFinishedFlag(struct Camera* camera); // 0x22A3AC
+void FUN_00486f04(Vec3f* pos, u32 sfxId);          // 0x486F04
+void FUN_00183de0(struct PlayState* play, struct View* view,
+                  struct PlayUnk100* gfxCtx);                 // 0x183DE0: mm's Environment_DrawRainImpl
 void FUN_0015e914(void);                                      // 0x15E914
 void FUN_0015dbd4(struct PlayState* play);                    // 0x15DBD4
 void FUN_0015e8c8(void);                                      // 0x15E8C8

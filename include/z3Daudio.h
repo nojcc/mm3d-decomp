@@ -289,6 +289,7 @@ class SfxStopMgr {
     void StopByPos(Vec3f* pos);                 // 0x1B3EE4
     void StopByPosAndId(u32 sfxId, Vec3f* pos); // 0x5B4D10
     void FUN_001c1e8c(s32 frames);              // 0x1C1E8C
+    void FUN_0022398c(u32 sfxId, f32 arg);      // 0x22398C: stores arg in each entry with sfxId
     void FUN_00120c18(struct PlayState* play);  // 0x120C18: updates the listener and the sounds with a position
     void FUN_00120cb8();                        // 0x120CB8
     // Whether an entry holds sfxId and SfxPlayMgr answers for it (FUN_001cd3c0, FUN_001cd398, FUN_001cd3ac).

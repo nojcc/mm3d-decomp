@@ -28,9 +28,11 @@ typedef struct Unk79CEC0Desc {
     /* 0x00C */ s32 entryCount;
     /* 0x010 */ const u16* indices;
     /* 0x014 */ s32 indexCount;
-    /* 0x018 */ char unk_018[0x4];
+    /* 0x018 */ s32 unk_018;
     /* 0x01C */ u32 flags;
-    /* 0x020 */ char unk_020[0xFC];
+    /* 0x020 */ s16 unk_020;
+    /* 0x022 */ s16 unk_022;
+    /* 0x024 */ char unk_024[0xF8];
     /* 0x11C */ s32 unk_11C;
     /* 0x120 */ char unk_120[0x14];
     /* 0x134 */ s16 unk_134;
@@ -69,11 +71,27 @@ class Unk79CEC0 {
     /* 0x200 */ char unk_200[0x4];
 }; // size = 0x204
 
+// The texture sampler's description, as FUN_001f1ebc reads it.
+typedef struct Unk1F1EBCDesc {
+    /* 0x00 */ u32 unk_00[4]; // filters and wraps
+    /* 0x10 */ s32 unk_10;
+    /* 0x14 */ f32 unk_14;
+    /* 0x18 */ f32 unk_18[4]; // the border color
+} Unk1F1EBCDesc;              // size = 0x28
+
 extern "C" {
-void FUN_001f1e90(Unk79CEC0* self, s32 index, u32 value);       // 0x1F1E90
-void FUN_003002fc(Unk79CEC0Desc* self);                         // 0x3002FC: clears it
-void FUN_005e1a14(Unk79CEC0Desc* self, s32 index, void* value); // 0x5E1A14
-void FUN_005e1ad8(Unk79CEC0Desc* self, u16 value);              // 0x5E1AD8
+extern const Unk1F1EBCDesc D_00626190;
+extern const f32 D_00626150[];
+void FUN_001f1ebc(struct Unk1F202C* self, void* texture, Unk1F1EBCDesc* desc); // 0x1F1EBC
+void FUN_001f20c4(Unk79CEC0Desc* self, s32 arg1);                              // 0x1F20C4: fills it
+void FUN_001f2264(Unk79CEC0Desc* self, s32 on);                                // 0x1F2264: clears flags bit 3 when on
+void FUN_001f227c(Unk79CEC0Desc* self, s32 on);                                // 0x1F227C: clears flags bit 4 when on
+void FUN_001f19f8(Unk79CEC0Desc* self, s32 arg1);                              // 0x1F19F8
+Unk79CEC0* FUN_001f592c(Unk79CEC0* self, const Unk79CEC0Desc* desc);           // 0x1F592C
+void FUN_001f1e90(Unk79CEC0* self, s32 index, u32 value);                      // 0x1F1E90
+void FUN_003002fc(Unk79CEC0Desc* self);                                        // 0x3002FC: clears it
+void FUN_005e1a14(Unk79CEC0Desc* self, s32 index, void* value);                // 0x5E1A14
+void FUN_005e1ad8(Unk79CEC0Desc* self, u16 value);                             // 0x5E1AD8
 }
 
 #endif

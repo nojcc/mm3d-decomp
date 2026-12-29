@@ -10,7 +10,10 @@
  * (NON_MATCHING) begins with the half of mm's func_80B72880 that drops the skeleton's truce without the Captain's Hat
  * (calling FUN_0045d368, mm's func_80B70FA0), and inlines the static func_80B71D8C, func_80B7285C and
  * func_80B72830, and FUN_004bb81c (mm's func_80B717C8).
- * FUN_00430c48 (mm's EnRailSkb_Destroy) also frees the skeleton (0x430C60). */
+ * FUN_00430c48 (mm's EnRailSkb_Destroy) also frees the skeleton (0x430C60).
+ * func_80B717E0 inlines func_80B71F3C, func_80B72100 and FUN_004e3b8c (mm's func_80B71650). MM3D's: unk_3FA counts down
+ * (0x400AF8; mm clears it), and is set to 2 every third frame (0x400B3C to 0x400B5C; mm's 1 every second frame); an
+ * event is queued for the notebook before both textboxes close (0x400D44, 0x400DD4). */
 #include "game/actors/En_Rail_Skb/z_en_rail_skb.h"
 
 extern "C" {
@@ -200,9 +203,6 @@ void FUN_004bb81c(EnRailSkb* self) {
     self->actionFunc = func_80B717E0;
 }
 
-#ifdef NON_MATCHING
-// 35 words off, registers only: armcc keeps 1 in a register for unk_3FE and func_80B72830's store (and builds
-// ACTOR_EN_RAIL_SKB from it, 1 + 0x1A0); the game materialises 1 at each and loads 0x1A1 from the pool.
 static void func_80B71D8C(EnRailSkb* self, PlayState* play, EnRailSkbUnkFunc unkFunc) {
     Actor* actor = play->actorCtx.actorLists[ACTORCAT_ENEMY].head;
 
@@ -214,6 +214,124 @@ static void func_80B71D8C(EnRailSkb* self, PlayState* play, EnRailSkbUnkFunc unk
     }
 }
 
+static void func_80B71F3C(EnRailSkb* self, PlayState* play) {
+    if (((self->unk_400 == 0x13ED) || (self->unk_400 == 0x13F5)) && (self->unk_3F2 != 1)) {
+        func_80B71D8C(self, play, func_80B71DF0);
+        FUN_004bb81c(self);
+        self->unk_3F2 = 1;
+    }
+
+    if (Message_ShouldAdvance(play)) {
+        switch (self->unk_400) {
+            case 0x13EC:
+                Message_StartTextbox(play, 0x13ED, &self->actor);
+                self->unk_400 = 0x13ED;
+                break;
+
+            case 0x13ED:
+                Message_StartTextbox(play, 0x13EE, &self->actor);
+                self->unk_400 = 0x13EE;
+                break;
+
+            case 0x13EE:
+                Message_StartTextbox(play, 0x13EF, &self->actor);
+                self->unk_400 = 0x13EF;
+                break;
+
+            case 0x13EF:
+            case 0x13F5:
+                Message_StartTextbox(play, 0x13F0, &self->actor);
+                self->unk_400 = 0x13F0;
+                break;
+
+            case 0x13F1:
+                Message_StartTextbox(play, 0x13F2, &self->actor);
+                self->unk_400 = 0x13F2;
+                break;
+
+            case 0x13F2:
+                if (self->unk_3FC == 1) {
+                    Message_StartTextbox(play, 0x13F4, &self->actor);
+                    self->unk_400 = 0x13F4;
+                } else {
+                    Message_BombersNotebookQueueEvent(play, 28, -1);
+                    Message_CloseTextbox(play);
+                    func_80B71D8C(self, play, FUN_004e3b8c);
+                }
+                break;
+
+            case 0x13F3:
+                Message_StartTextbox(play, 0x13F2, &self->actor);
+                self->unk_400 = 0x13F2;
+                self->unk_3FC = 1;
+                break;
+
+            case 0x13F4:
+                Message_BombersNotebookQueueEvent(play, 28, -1);
+                Message_CloseTextbox(play);
+                func_80B71D8C(self, play, FUN_004e3a30);
+                break;
+
+            default:
+                break;
+        }
+    }
+}
+
+static void func_80B72100(EnRailSkb* self, PlayState* play) {
+    if (Message_ShouldAdvance(play)) {
+        if (Message_GetChoiceIndex() == 0) {
+            Audio_PlaySfx_MessageDecide();
+            Message_StartTextbox(play, 0x13F1, &self->actor);
+            self->unk_400 = 0x13F1;
+        } else {
+            Audio_PlaySfx_MessageDecide();
+            Message_StartTextbox(play, 0x13F3, &self->actor);
+            self->unk_400 = 0x13F3;
+        }
+    }
+}
+
+void func_80B717E0(EnRailSkb* self, PlayState* play) {
+    if (self->unk_3FA != 0) {
+        self->unk_3FA--;
+    }
+
+    switch (Message_GetState(&play->msgCtx)) {
+        case TEXT_STATE_NONE:
+        case TEXT_STATE_NEXT:
+        case TEXT_STATE_CLOSING:
+            break;
+
+        case TEXT_STATE_FADING:
+            if ((play->gameplayFrames % 3) == 0) {
+                self->unk_3FA = 2;
+            }
+            break;
+
+        case TEXT_STATE_CHOICE:
+            func_80B72100(self, play);
+            break;
+
+        case TEXT_STATE_EVENT:
+            func_80B71F3C(self, play);
+            break;
+
+        case TEXT_STATE_DONE:
+            if (Message_ShouldAdvance(play)) {
+                FUN_004e3b8c(self);
+            }
+            break;
+
+        default:
+            break;
+    }
+    Math_SmoothStepToS(&self->actor.shape.rot.y, self->actor.yawTowardsPlayer, 1, 0x71C, 0xB6);
+}
+
+#ifdef NON_MATCHING
+// 35 words off, registers only: armcc keeps 1 in a register for unk_3FE and func_80B72830's store (and builds
+// ACTOR_EN_RAIL_SKB from it, 1 + 0x1A0); the game materialises 1 at each and loads 0x1A1 from the pool.
 static void func_80B72830(EnRailSkb* self, s16 arg1) {
     if (self->actor.parent == NULL) {
         self->unk_3F8 = arg1;
