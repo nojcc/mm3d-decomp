@@ -994,6 +994,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 001637d8,FUN_001637d8,,Y2RU_SetStandardCoefficient_CheckResult,"libctru's name for y2r:u 0x00200040, reached through 0x17B688, then tests the result; its code shape is ambiguous and no named placed function calls it"
 001637f4,FUN_001637f4,,Y2RU_SetTransferEndInterrupt_CheckResult,"libctru's name for y2r:u 0x000d0040, reached through 0x17B6C4, then tests the result; its code shape is ambiguous and no named placed function calls it"
 00163810,FUN_00163810,,Y2RU_SetAlpha_CheckResult,"libctru's name for y2r:u 0x00220040, reached through 0x17B700, then tests the result; its code shape is ambiguous and no named placed function calls it"
+001641a8,FUN_001641a8,,,
 00164bf8,FUN_00164bf8,,,
 00164c48,FUN_00164c48,,,
 00164e24,FUN_00164e24,,,
@@ -5260,6 +5261,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 003e4d94,func_80BDD490,,,
 003e4f94,Map_IsInBossScene,,,
 003e4fe0,FUN_003e4fe0,,,
+003e4ff8,EnSyatekiMan_Town_SetupGiveReward,,,
 003e52d4,EnGrasshopper_ApproachPlayer,,,
 003e5590,func_80BFF03C,,,
 003e5698,func_80BFEB64,,,
@@ -5573,6 +5575,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00410288,FUN_00410288,,,
 004102d4,FUN_004102d4,,,
 00410ffc,FUN_00410ffc,,,
+00411328,func_8088C9CC,,,
 00411518,func_80A94A90,,,
 00411550,FUN_00411550,,func_80A29A80,"byte match with this counterpart; ambiguous: 1 zeldaret functions and 2 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 004116ac,FUN_004116ac,,func_80B9C450,"byte match with this counterpart; ambiguous: 1 zeldaret functions and 2 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
@@ -6071,6 +6074,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00458f9c,FUN_00458f9c,,EnGinkoMan_Destroy,"destroy slot of the actor's profile at 0x676E3C; ambiguous: the game has 49 functions with its code shape, and no placed caller, table or literal pool names it"
 00458fa4,FUN_00458fa4,,,
 00459058,FUN_00459058,,,
+0045905c,EnGinkoMan_BankAward,,,
 0045a06c,EnHg_SetupChasePlayer,,,
 0045a218,func_80C1FE30,,,
 0045a250,FUN_0045a250,,EnHitTag_Update,"byte match with this counterpart; ambiguous: 95 zeldaret functions and 89 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
@@ -7126,6 +7130,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 004d9d98,FUN_004d9d98,,EnInvadepohDemo_Destroy,"byte match with this counterpart; ambiguous: 2 zeldaret functions and 2 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 004d9dac,FUN_004d9dac,,,
 004d9e1c,FUN_004d9e1c,,,
+004d9e8c,func_800A6A40,,,
 004da5e4,EnMFire1_Update,,,
 004da640,FUN_004da640,,EnMa4_HorsebackGameTalking,stored by 0x39E484 at 0x39E4D8-0x39E4DC in En_Ma4; no placed caller
 004da660,EnMaYto_DinnerWait,,,

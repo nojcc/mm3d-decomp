@@ -8,8 +8,13 @@
  * EnItem00_Draw draws one model for every item (0x428B70, 0x428B7C) on a copy of the actor's modelMtx, larger and
  * higher for a Goron, a Zora and the Fierce Deity (0x428A44 to 0x428B64), where mm draws each kind its own way. With
  * the player's PLAYER_STATE1_400 set it draws only the heart piece and container, small key, shield, map and compass
- * (0x4289EC to 0x428A1C). FUN_003d0a88 (mm's EnItem00_Destroy) also frees MM3D's model (0x3D0AA0). */
+ * (0x4289EC to 0x428A1C). FUN_003d0a88 (mm's EnItem00_Destroy) also frees MM3D's model (0x3D0AA0).
+ * func_800A6A40 (0x4D9E8C) tests actor.params < ITEM00_RECOVERY_HEART where mm tests <= ITEM00_RUPEE_RED (0x4D9EF8),
+ * copies the player's position through core registers (0x4D9EDC to 0x4D9EF0), which only CopyVec3f gives, and raises
+ * the item by the player's form, a Goron's by PLAYER_STATE3_1000 and PLAYER_STATE3_80000 (0x4D9F54 to 0x4DA000), where
+ * mm adds 20 for an adult. */
 #include "global.h"
+#include "copy_vec3f.h"
 
 extern "C" {
 
@@ -285,6 +290,57 @@ void func_800A640C(EnItem00* self, PlayState* play) {
 
     if ((self->actor.gravity != 0.0f) && !(self->actor.bgCheckFlags & BGCHECKFLAG_GROUND)) {
         self->actionFunc = func_800A6650;
+    }
+}
+
+void func_800A6A40(EnItem00* self, PlayState* play) {
+    Player* player = GET_PLAYER(play);
+
+    if (self->getItemId != GI_NONE) {
+        if (!Actor_HasParent(&self->actor, play)) {
+            Actor_OfferGetItem(&self->actor, play, self->getItemId, 50.0f, 80.0f);
+            self->unk152++;
+        } else {
+            self->getItemId = GI_NONE;
+        }
+    }
+
+    if (self->unk152 == 0) {
+        Actor_Kill(&self->actor);
+        return;
+    }
+
+    CopyVec3f(&self->actor.world.pos, &player->actor.world.pos);
+
+    if (self->actor.params < ITEM00_RECOVERY_HEART) {
+        self->actor.shape.rot.y += 0x3C0;
+    } else if (self->actor.params == ITEM00_RECOVERY_HEART) {
+        self->actor.shape.rot.y = 0;
+    }
+
+    self->actor.world.pos.y += (40.0f + (Math_SinS(self->unk152 * 15000) * (self->unk152 * 0.3f)));
+
+    switch (GET_PLAYER_FORM) {
+        case PLAYER_FORM_HUMAN:
+            self->actor.world.pos.y += 10.0f;
+            break;
+
+        case PLAYER_FORM_DEKU:
+            self->actor.world.pos.y += 5.0f;
+            break;
+
+        case PLAYER_FORM_GORON:
+            self->actor.world.pos.y +=
+                (player->stateFlags3 & (PLAYER_STATE3_1000 | PLAYER_STATE3_80000)) ? 15.0f : 40.0f;
+            break;
+
+        case PLAYER_FORM_ZORA:
+            self->actor.world.pos.y += 30.0f;
+            break;
+
+        case PLAYER_FORM_FIERCE_DEITY:
+            self->actor.world.pos.y += 60.0f;
+            break;
     }
 }
 

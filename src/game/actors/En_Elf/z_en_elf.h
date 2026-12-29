@@ -95,11 +95,14 @@ void FUN_002ac780(EnElf* self, PlayState* play);                   // 0x2AC780: 
 void FUN_003337f8(EnElf* self, PlayState* play);                   // 0x3337F8: mm's func_8088CC48 at EnElf_Init's calls
 void FUN_00343714(EnElf* self, PlayState* play);                   // 0x343714: an action, type 5's
 void FUN_003de148(EnElf* self, PlayState* play);                   // 0x3DE148: mm's func_8088D504
+void FUN_003ed39c(EnElf* self, PlayState* play);                   // 0x3ED39C: mm's func_8088C920
 void FUN_0040e4cc(EnElf* self, PlayState* play);                   // 0x40E4CC: mm's func_8088D3EC
+void FUN_00412090(EnElf* self, PlayState* play);                   // 0x412090: mm's func_8088C858
 void FUN_0043d6e4(EnElf* self, PlayState* play);                   // 0x43D6E4: mm's func_8088D470
 void FUN_0047b16c(Actor* thisx, PlayState* play);                  // 0x47B16C: type 0's update
 void FUN_0049c7ec(EnElf* self, s32 arg1);                          // 0x49C7EC: mm's func_8088C51C at EnElf_Init's calls
 void FUN_00580ac4(EnElf* self, PlayState* play);                   // 0x580AC4: an action, type 4's
+void func_8088C9CC(EnElf* self, PlayState* play);                  // 0x411328
 void func_8088D7F8(EnElf* self, Vec3f* targetPos);                 // 0x331D10
 void func_8088F5F4(EnElf* self, PlayState* play, s32 sparkleLife); // 0x3F9320
 

@@ -198,6 +198,7 @@ typedef struct EnItem00 {
 #define GI_RUPEE_RED 0x04 // EnTrt_PayForMushroom's offer
 #define GI_RUPEE_10 0x03
 #define GI_RUPEE_HUGE 0x07
+#define GI_WALLET_ADULT 0x08
 #define GI_RECOVERY_HEART 0x0A
 #define GI_HEART_PIECE 0x0C
 #define GI_QUIVER_30 0x22

@@ -20,6 +20,7 @@ extern "C" {
 #define SG_SWAMP_HEART_PIECE_SCORE (SG_SWAMP_PERFECT_SCORE_WITHOUT_BONUS + (6 * SG_BONUS_POINTS_PER_SECOND))
 
 #define WEEKEVENTREG_RECEIVED_SWAMP_SHOOTING_GALLERY_HEART_PIECE PACK_WEEKEVENTREG_FLAG(32, 0x02)
+#define WEEKEVENTREG_RECEIVED_TOWN_SHOOTING_GALLERY_HEART_PIECE PACK_WEEKEVENTREG_FLAG(32, 0x04)
 #define WEEKEVENTREG_RECEIVED_SWAMP_SHOOTING_GALLERY_QUIVER_UPGRADE PACK_WEEKEVENTREG_FLAG(59, 0x10)
 
 #define SG_PATH_TYPE_GUAY 0
@@ -50,6 +51,8 @@ typedef struct EnSyatekiMan {
     /* 0xAC8 */ s16 score;
     /* 0xACA */ char unk_ACA[0x2];
     /* 0xACC */ s16 prevTextId;
+    /* 0xACE */ u8 unk_ACE; // MM3D's: set with the town's heart piece except on day 3 (0x3E51BC); 0x48FBFC then keeps
+                            // the kickout flags (0x48FC80), and EnSyatekiMan_Town_Idle clears them (0x4428C8)
 } EnSyatekiMan;
 
 // The Octoroks' state in the Town Shooting Gallery. MM3D's SG_OCTO_STATE_INITIAL is mm's 70 times 1.5 (20 to 30
@@ -63,9 +66,11 @@ void EnSyatekiMan_Swamp_SetupGiveReward(struct EnSyatekiMan* self, struct PlaySt
 void EnSyatekiMan_Swamp_Talk(struct EnSyatekiMan* self, struct PlayState* play);            // 0x30DDF4
 void EnSyatekiMan_SetupIdle(struct EnSyatekiMan* self, struct PlayState* play);             // 0x4448EC
 void EnSyatekiMan_Swamp_Idle(struct EnSyatekiMan* self, struct PlayState* play);            // 0x444C88
+void EnSyatekiMan_Town_SetupGiveReward(struct EnSyatekiMan* self, struct PlayState* play);  // 0x3E4FF8
 void EnSyatekiMan_Town_Idle(struct EnSyatekiMan* self, struct PlayState* play);             // 0x44289C
 void EnSyatekiMan_Town_EndGame(struct EnSyatekiMan* self, struct PlayState* play);          // 0x413380
 void FUN_004cd03c(Actor* thisx, PlayState* play);                     // 0x4CD03C, where mm sets EnSyatekiMan_Draw
+void FUN_0048fbfc(struct EnSyatekiMan* self, struct PlayState* play); // 0x48FBFC, mm's EnSyatekiMan_Town_GiveReward
 void FUN_002f5b90(struct EnSyatekiMan* self, struct PlayState* play); // 0x2F5B90, where mm sets EnSyatekiMan_Town_Talk
 
 #ifdef __cplusplus
