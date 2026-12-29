@@ -24,7 +24,8 @@ typedef struct EnDeath {
     /* 0x8CB1 */ char unk_8CB1[0x3];
     /* 0x8CB4 */ s8 numScytheAfterImages;
     /* 0x8CB5 */ u8 matAnimStep;
-    /* 0x8CB6 */ char unk_8CB6[0x916];
+    /* 0x8CB6 */ u8 inEarlyIntro;
+    /* 0x8CB7 */ char unk_8CB7[0x915];
     /* 0x95CC */ s16 floatTimer;
     /* 0x95CE */ s16 weaponColliderLastUpdateTime;
     /* 0x95D0 */ s16 actionTimer;

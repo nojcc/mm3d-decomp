@@ -523,6 +523,7 @@ typedef struct AnimationSpeedInfo {
 #define ACTOR_EN_ZOV 0x1E1        // mm's 0x252
 #define ACTOR_EN_BAL 0x10E        // mm's 0x176
 #define ACTOR_EN_DNQ 0x104        // mm's 0x16A
+#define ACTOR_EN_DG 0x98          // EnDg_CheckForBremenMaskMarch's search
 #define ACTOR_EN_GE1 0x70         // mm's 0x9F
 #define ACTOR_EN_GE3 0xA8         // mm's 0xFA
 #define ACTOR_EN_KAIZOKU 0x1AC    // mm's 0x21D

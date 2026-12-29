@@ -118,6 +118,8 @@ extern const Unk79CEC0Desc D_0066BD64;
 extern const Unk79CEC0Desc D_0066DAEC;
 extern const Unk79CEC0Desc D_0066DF7C;
 extern const Unk79CEC0Desc D_006501A0; // MultiTorchModelContainer.cpp's
+extern Unk79CEC0Desc D_00675348;       // FUN_004f9854's two
+extern Unk79CEC0Desc D_00675460;
 // The descriptions of the draw lists that are static in src/game/unsorted/free_lists_and_models_*.cpp, by several
 // types.
 extern const Unk79CEC0Desc D_0066BEA0;

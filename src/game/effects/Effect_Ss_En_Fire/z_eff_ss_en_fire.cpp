@@ -2,8 +2,10 @@
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0), commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69,
  * src/overlays/effects/ovl_Effect_Ss_En_Fire/z_eff_ss_en_fire.c and its header.
  * EffectSsEnFire_Init. `this` is `self`. The fire lives 30 frames, mm's 20 times 1.5. The body-part
- * test compares against 0; mm writes `<= BODYPART_NONE`. */
+ * test compares against 0; mm writes `<= BODYPART_NONE`.
+ * EffectSsEnFire_Draw (NON_MATCHING) draws a model through FUN_00239334, where mm draws display lists. */
 #include "global.h"
+#include "unk_168600.h"
 
 extern "C" {
 
@@ -60,4 +62,17 @@ u32 EffectSsEnFire_Init(PlayState* play, u32 index, EffectSs* self, void* initPa
 
     return 1;
 }
+
+#ifdef NON_MATCHING
+// About 30 words off: the order the matrix is filled in.
+void EffectSsEnFire_Draw(PlayState* play, u32 index, EffectSs* self) {
+    f32 scale = Math_SinS(self->life * 0x333) * (self->rScale * 0.00005f);
+    Mtx34 mtx(1.0f, 0.0f, 0.0f, self->pos.x, 0.0f, 1.0f, 0.0f, self->pos.y, 0.0f, 0.0f, 1.0f, self->pos.z);
+    s16 camYaw = Camera_GetCamDirYaw(GET_ACTIVE_CAM(play)) + 0x8000;
+
+    Mtx_RotateYS(&mtx, camYaw, MTXMODE_APPLY);
+    Mtx_Scale(&mtx, scale, scale, scale);
+    FUN_00239334(FUN_002371a4(), &mtx, 37, 1.0f, 30 - self->life);
+}
+#endif
 }

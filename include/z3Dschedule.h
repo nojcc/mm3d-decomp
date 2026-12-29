@@ -68,7 +68,8 @@ typedef struct ScheduleScreen {
     /* 0x255 */ int8_t listIndex; // the item under the cursor, from 1
     /* 0x256 */ char unk_256[0x1];
     /* 0x257 */ uint8_t listMove; // the pad's move this frame: 1 up, 2 down, 3 a page up, 4 a page down
-    /* 0x258 */ char unk_258[0x3];
+    /* 0x258 */ uint8_t unk_258;  // ScheduleScreen_ListMove: 1 when the move scrolls the list, 2 when it does not
+    /* 0x259 */ char unk_259[0x2];
     /* 0x25B */ uint8_t cursorsActive; // 1 while the list's and the entry's cursors show
     /* 0x25C */ char unk_25C[0x1C];
     /* 0x278 */ struct UiLayout* entryRows[6]; // _DrawEntry, queue 5 order 1
@@ -439,6 +440,7 @@ s32 FUN_005aa0a0(ScheduleScreen* self, u8 id);                                  
 bool ScheduleScreen_CompleteEvent(ScheduleScreen* self, u8 event);                              // 0x5B35E0
 void ScheduleScreen_ListShow(ScheduleScreen* self, struct UiScreenContext* context, s32 parts,
                              const char* animName);                                                       // 0x5B3860
+bool ScheduleScreen_ListJump(ScheduleScreen* self, s32 index);                                            // 0x5B3A04
 void FUN_005b2330(ScheduleScreen* self);                                                                  // 0x5B2330
 void FUN_005b3724(ScheduleScreen* self);                                                                  // 0x5B3724
 void FUN_005aeddc(ScheduleScreen* self);                                                                  // 0x5AEDDC

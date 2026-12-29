@@ -9,6 +9,8 @@ vaddr,name,unit
 0061d39c,D_0061D39C,
 0061d3bc,D_0061D3BC,
 0061d3e4,D_0061D3E4,
+0061d6a4,D_0061D6A4,
+0061d6f4,D_0061D6F4,
 0061d76c,D_0061D76C,
 0061d7e4,D_0061D7E4,
 0061d874,.constdata,src/game/grezzo/class_0063cd78
@@ -98,6 +100,7 @@ vaddr,name,unit
 00624480,D_00624480,
 006244b0,D_006244B0,
 006244c4,D_006244C4,
+006245c0,.constdata,src/game/actors/En_Elf/z_en_elf_2
 006245f0,.constdata,src/game/actors/En_Elf/z_en_elf
 006246ec,D_006246EC,
 00624800,sEnFuKagoModelIndices,
@@ -152,6 +155,12 @@ vaddr,name,unit
 00626dc0,D_00626DC0,
 0062737c,D_0062737C,
 006273ac,D_006273AC,
+006273e8,sIndices,src/game/unsorted/vis_fbuf_quads
+006273f0,sPositions,src/game/unsorted/vis_fbuf_quads
+00627420,sColors,src/game/unsorted/vis_fbuf_quads
+00627460,sTexCoords,src/game/unsorted/vis_fbuf_quads
+00627480,D_00627480,
+00627598,D_00627598,
 00627954,.constdata,src/game/unsorted/audio_volume
 0062bca4,D_0062BCA4,
 0062f680,D_0062F680,
@@ -515,6 +524,11 @@ vaddr,name,unit
 0064fbcc,D_0064FBCC,
 0064fce4,D_0064FCE4,
 0064fdfc,D_0064FDFC,
+0064ff14,D_0064FF14,
+0064ff1c,D_0064FF1C,
+00650040,D_00650040,
+00650164,D_00650164,
+00650194,D_00650194,
 006501a0,D_006501A0,
 006502c4,D_006502C4,
 006502f4,D_006502F4,
@@ -886,6 +900,8 @@ vaddr,name,unit
 00674f2c,sCutsceneFocusTargetTable,src/game/actors/En_Dt/z_en_dt
 00674f8c,sStringIdCsIndexTable,src/game/actors/En_Dt/z_en_dt
 006752b0,sEnEgolAnims,
+00675348,D_00675348,
+00675460,D_00675460,
 00675578,sInitChain,src/game/actors/En_Elf/z_en_elf
 0067557c,_ZGVsSparkleAccel,src/game/actors/En_Elf/z_en_elf
 00675580,_ZGVsSparkleVelocity,src/game/actors/En_Elf/z_en_elf
@@ -1599,10 +1615,16 @@ vaddr,name,unit
 006a0160,D_006A0160,
 006a09a4,D_006A09A4,
 006a0c1c,sPathDayFlags,src/game/z_sub_s_3
+006a0c4c,sIndices2,src/game/unsorted/vis_fbuf_quads
+006a0c54,sSamplerDesc,src/game/unsorted/vis_fbuf_quads
+006a0c7c,sPositions2,src/game/unsorted/vis_fbuf_quads
+006a0cac,sColors2,src/game/unsorted/vis_fbuf_quads
+006a0cec,sTexCoords2,src/game/unsorted/vis_fbuf_quads
 006a0dcc,D_006A0DCC,
 006a0dd8,D_006A0DD8,
 006a0de4,D_006A0DE4,
 006a0dec,D_006A0DEC,
+006a1050,D_006A1050,
 006a1886,D_006A1886,
 006a2786,D_006A2786,
 006a2af6,gOcarinaSongButtons,
@@ -1616,6 +1638,7 @@ vaddr,name,unit
 006a3a84,D_006A3A84,
 006a3a88,D_006A3A88,
 006a3a90,D_006A3A90,
+006a3a94,D_006A3A94,
 006a3dac,D_006A3DAC,
 006a3db0,D_006A3DB0,
 006a3dc8,D_006A3DC8,
@@ -1719,6 +1742,7 @@ vaddr,name,unit
 006b0b3e,D_006B0B3E,
 006b0b48,_ZGVZN10SfxPlayMgr3GetEvE9sInstance,
 006b0b4c,_ZGVZN9Unk7CE4583GetEvE9sInstance,
+006b1dc8,D_006B1DC8,
 006b1df8,gMotionState,src/game/unsorted/motion_get
 006b7b74,sInstance,src/game/unsorted/unk_63a230_instance
 006b7b94,gUiCommonLayouts,

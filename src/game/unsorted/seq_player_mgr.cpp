@@ -1,9 +1,7 @@
 /* armcc 5.04 b82 matched TU. */
 /* Methods of the sequence player manager (include/z3Daudio.h). No assert string names the file, so the name is a
  * placeholder. No zeldaret counterpart. They are apart from unsorted/seq_player_mgr_wrappers.cpp, whose wrappers call
- * them out of line. The constructor (0x1E0FE8) differs only in the register of a zero (r2 in the game), with
- * SeqPlayerHandle given an inline constructor; that constructor is FUN_00130a20 in unsorted/field_stores.cpp, so it
- * is not written here. */
+ * them out of line. The constructor (0x1E0FE8) is in unsorted/seq_player_mgr_restore_bgm.cpp. */
 #include "global.h"
 
 #ifdef NON_MATCHING

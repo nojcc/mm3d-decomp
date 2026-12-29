@@ -70,6 +70,7 @@ typedef struct EnDt {
 void EnDt_UpdateMeetingCutscene(EnDt* self, PlayState* play);       // 0x5677D0
 void EnDt_SetupCutsceneNpcs(EnDt* self, PlayState* play);           // 0x37B104
 void EnDt_SetupRegularState(EnDt* self, PlayState* play);           // 0x30B3DC
+void FUN_0056b25c(EnDt* self, PlayState* play);                     // 0x56B25C: where mm has EnDt_OfferRegularTalk
 void EnDt_UpdateAppearance(EnDt* self);                             // 0x46C3F8
 void EnDt_FinishMeetingCutscene(EnDt* self, PlayState* play);       // 0x2C6368
 void EnDt_TriggerMeetingRewardEvent(EnDt* self, PlayState* play);   // 0x2C4310

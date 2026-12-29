@@ -56,6 +56,7 @@ void EnFamos_DeathSlam(EnFamos* self, PlayState* play);                    // 0x
 void FUN_0030b8ec(Actor* thisx);                                           // 0x30B8EC: stops it at its base height
 void FUN_0055d4f8(EnFamos* self, PlayState* play);                         // 0x55D4F8
 void FUN_0056cba4(EnFamos* self, PlayState* play);                         // 0x56CBA4
+void FUN_003798e8(EnFamos* self);                                          // 0x3798E8: where mm has EnFamos_SetupAttack
 
 #ifdef __cplusplus
 }

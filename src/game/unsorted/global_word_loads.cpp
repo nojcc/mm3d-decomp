@@ -83,8 +83,8 @@ s32 FUN_0021fddc(void) {
     return sPlayerItemChangeInfo[PLAYER_ITEM_CHG_13].anim;
 }
 
-uint32_t FUN_002371a4(void) {
-    return (uint32_t)D_0066AB3C.unk_4;
+struct Unk168600* FUN_002371a4(void) {
+    return D_0066AB3C.unk_4;
 }
 
 uint32_t FUN_0048c858(void) {

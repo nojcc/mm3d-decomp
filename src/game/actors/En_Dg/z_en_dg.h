@@ -30,7 +30,8 @@ typedef struct EnDg {
     /* 0x7D8 */ char unk_7D8[0x2];
     /* 0x7DA */ s16 attackTimer;
     /* 0x7DC */ s16 grabState;
-    /* 0x7DE */ char unk_7DE[0x6];
+    /* 0x7DE */ s16 bremenBarkTimer;
+    /* 0x7E0 */ char unk_7E0[0x4];
     /* 0x7E4 */ u8 unk_7E4; // MM3D's: set to 1 when the dog is picked up
 } EnDg;
 
@@ -82,6 +83,7 @@ void EnDg_CheckForBremenMaskMarch(EnDg* self, PlayState* play);                 
 void EnDg_Held(EnDg* self, PlayState* play);                                                     // 0x296E94
 void EnDg_TryPickUp(EnDg* self, PlayState* play);                                                // 0x2F2ED0
 void EnDg_Thrown(EnDg* self, PlayState* play);                                                   // 0x2660B0
+void FUN_003f88d0(EnDg* self, PlayState* play); // 0x3F88D0: where mm has EnDg_SetupBremenMaskApproachPlayer
 
 #ifdef __cplusplus
 }

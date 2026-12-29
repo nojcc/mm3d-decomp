@@ -102,7 +102,9 @@ typedef struct SaveData {
     /* 0x12AC */ uint8_t unk_12AC;          // MM3D's flags; func_80BE8AAC (EnBaisen) tests 0x02 to change its dialogue
     /* 0x12AD */ char unk_12AD[0x5];
     /* 0x12B2 */ uint8_t unk_12B2; // MM3D's flags; EnSyatekiMan_Town_EndGame tests 0x10
-    /* 0x12B3 */ char unk_12B3[0x17];
+    /* 0x12B3 */ char unk_12B3[0x15];
+    /* 0x12C8 */ uint8_t unk_12C8; // func_80A724B8 (EnDno) tests 0x20
+    /* 0x12C9 */ char unk_12C9[0x1];
     /* 0x12CA */ uint8_t unk_12CA; // MM3D's flags; EnSyatekiMan_Town_EndGame tests 0x02
     /* 0x12CB */ uint8_t unk_12CB; // MM3D's flags; FUN_0046bedc sets 0x20
     /* 0x12CC */ uint8_t unk_12CC; // MM3D's flags; func_80BC6F14 (EnGuruguru) tests 0x20
@@ -531,6 +533,8 @@ typedef enum WeekEventRegHorseRaceState {
 #define WEEKEVENTREG_59_02 PACK_WEEKEVENTREG_FLAG(59, 0x02)
 #define WEEKEVENTREG_CLOCK_TOWER_OPENED PACK_WEEKEVENTREG_FLAG(8, 0x40)
 #define WEEKEVENTREG_82_04 PACK_WEEKEVENTREG_FLAG(82, 0x04)
+#define WEEKEVENTREG_81_02 PACK_WEEKEVENTREG_FLAG(81, 0x02)
+#define WEEKEVENTREG_93_02 PACK_WEEKEVENTREG_FLAG(93, 0x02)
 // EnJgameTsn_GiveReward sets this once the jumping game's heart piece has been given.
 #define WEEKEVENTREG_RECEIVED_FISHERMANS_JUMPING_GAME_HEART_PIECE PACK_WEEKEVENTREG_FLAG(82, 0x10)
 #define WEEKEVENTREG_OCEANSIDE_SPIDER_HOUSE_COLLECTED_REWARD PACK_WEEKEVENTREG_FLAG(13, 0x80)

@@ -373,12 +373,6 @@ typedef struct Unk79C518 {
     /* 0x01 */ char unk_01[0x1F];
 } Unk79C518;                     // size = 0x20
 extern Unk79C518 D_0079C518[12]; // 0x0079C518
-typedef struct Unk61D3E4 {
-    /* 0x000 */ char unk_000[0x14];
-    /* 0x014 */ s32 unk_014; // FUN_001b6714 passes it to FUN_001b3074
-    /* 0x018 */ char unk_018[0x148];
-} Unk61D3E4;                    // size = 0x160
-extern Unk61D3E4 D_0061D3E4[2]; // 0x0061D3E4
 union SceneCmd;
 extern s32 (*D_00692758[32])(char* scene, struct PlayState* play, union SceneCmd* cmd); // 0x00692758: by its code
 struct EnInvadepohEffect;

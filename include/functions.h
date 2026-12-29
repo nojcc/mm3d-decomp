@@ -2400,20 +2400,25 @@ void FUN_002218c8(struct Actor* thisx, struct PlayState* play);                 
 void FUN_00234cd8(struct Player* self, struct PlayState* play);                     // 0x234CD8
 void FUN_0022f83c(struct Player* self, struct PlayState* play);                     // 0x22F83C
 
-void FUN_0020af60(struct Unk20AF60* self, s32 index, const Color_RGBAf* color); // 0x20AF60
-void FUN_0020af68(void* self, s32 index, const Color_RGBAf* color);             // 0x20AF68
-void FUN_002310a0(struct Unk2310A0* self);                                      // 0x2310A0
-void FUN_003c1da4(struct PlayState* play);                                      // 0x3C1DA4
-s32 FUN_00406420(void);                                                         // 0x406420
-s64 FUN_0043a8e4(struct Unk4688CC* self);                                       // 0x43A8E4
-void FUN_0044a32c(void* owner, struct Unk5EF134* self);                         // 0x44A32C
-void FUN_00493d24(struct PlayState* play);                                      // 0x493D24
-void FUN_00493d4c(void* owner, struct Unk5EF0FC* self);                         // 0x493D4C
-void FUN_00493e88(void* owner, struct Unk4192F4* obj);                          // 0x493E88
-void FUN_00493ee8(void* owner, struct Unk4192F4* obj);                          // 0x493EE8
-void FUN_005ef0f0(void* owner, struct Unk5EF0FC* self);                         // 0x5EF0F0
-void FUN_005ef0fc(struct Unk5EF0FC* self, s32 arg);                             // 0x5EF0FC
-void FUN_005ef134(struct Unk5EF134* self);                                      // 0x5EF134
+void FUN_0020af60(struct Unk20AF60* self, s32 index, const Color_RGBAf* color);     // 0x20AF60
+void FUN_0020af68(void* self, s32 index, const Color_RGBAf* color);                 // 0x20AF68
+void FUN_002310a0(struct Unk2310A0* self);                                          // 0x2310A0
+void FUN_003c1da4(struct PlayState* play);                                          // 0x3C1DA4
+s32 FUN_00406420(void);                                                             // 0x406420
+s64 FUN_0043a8e4(struct Unk4688CC* self);                                           // 0x43A8E4
+void FUN_0044a32c(void* owner, struct Unk5EF134* self);                             // 0x44A32C
+void FUN_00493d24(struct PlayState* play);                                          // 0x493D24
+void FUN_00493d4c(void* owner, struct Unk5EF0FC* self);                             // 0x493D4C
+void FUN_00493e88(void* owner, struct Unk4192F4* obj);                              // 0x493E88
+void FUN_00493ee8(void* owner, struct Unk4192F4* obj);                              // 0x493EE8
+void FUN_005ef0f0(void* owner, struct Unk5EF0FC* self);                             // 0x5EF0F0
+void FUN_005ef0fc(struct Unk5EF0FC* self, s32 arg);                                 // 0x5EF0FC
+void FUN_005ef134(struct Unk5EF134* self);                                          // 0x5EF134
+s32 FUN_0048b9d8(PlayState* play, u16 event);                                       // 0x48B9D8
+struct Unk168600* FUN_002371a4(void);                                               // 0x2371A4
+void FUN_00239334(struct Unk168600* self, MtxF* mtx, s32 id, f32 scale, f32 frame); // 0x239334
+s32 FUN_005bfb38(PlayState* play); // 0x5BFB38: the map's chests whose switch is not set
+
 #ifdef __cplusplus
 }
 

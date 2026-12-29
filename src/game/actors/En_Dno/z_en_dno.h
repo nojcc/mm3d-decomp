@@ -31,7 +31,8 @@ typedef struct EnDno {
     /* 0xE40 */ s32 getItemId;
     /* 0xE44 */ char unk_E44[0x4];
     /* 0xE48 */ Actor* unk_460; // mm's name, after its offset there
-    /* 0xE4C */ char unk_E4C[0x4];
+    /* 0xE4C */ char unk_E4C[0x2];
+    /* 0xE4E */ s16 unk_466; // mm's name, after its offset there
     /* 0xE50 */ u8 cueId;
 } EnDno;
 

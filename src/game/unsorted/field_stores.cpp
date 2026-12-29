@@ -26,10 +26,6 @@ void FUN_00116050(char* self) {
     *(uint32_t*)(self + 0) = 0;
 }
 
-void FUN_00130a20(char* self) {
-    *(uint32_t*)(self + 0) = 0;
-}
-
 void FUN_00132cb0(char* self) {
     *(uint32_t*)(self + 0) = 0;
 }

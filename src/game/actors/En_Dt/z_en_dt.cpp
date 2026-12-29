@@ -7,7 +7,8 @@
  * EnDt_FinishMeetingCutscene reads the current frame through FUN_004d19ec and the current message id through
  * MessageMgr_Get, and CutsceneManager_Queue takes MM3D's extra argument.
  * FUN_00442cb0 is mm's EnDt_TriggerFinalNightTalkEvent, which FUN_00442db4 sets as mm does; it queues the mayor's
- * notebook entry before FUN_004d1c88, mm's EnDt_SetupFinalNightState (0x442D60 to 0x442D7C). */
+ * notebook entry before FUN_004d1c88, mm's EnDt_SetupFinalNightState (0x442D60 to 0x442D7C).
+ * EnDt_SetupRegularState does not queue mm's notebook event for the mayor (0x30B424 to 0x30B438). */
 #include "game/actors/En_Dt/z_en_dt.h"
 #include "game/actors/En_Muto/z_en_muto.h"
 #include "game/actors/En_Baisen/z_en_baisen.h"
@@ -57,7 +58,6 @@ static s16 sStringIdCsIndexTable[] = {
     0x2AC7, 5, 0x2AC8, 6, 0x2AC9, 7, 0x2ACC, 8, 0x2ACF, 9, 0x2AD0, 10,
 };
 
-#ifdef NON_MATCHING
 static void EnDt_UpdateCutsceneFocusTarget(EnDt* self) {
     if ((self->npcEnMuto != NULL) && (self->npcEnBaisen != NULL)) {
         EnMuto* npcEnMuto = (EnMuto*)self->npcEnMuto;
@@ -88,6 +88,52 @@ static void EnDt_UpdateCutsceneFocusTarget(EnDt* self) {
     }
 }
 
+void EnDt_SetupRegularState(EnDt* self, PlayState* play) {
+    self->textIdIndex = 0;
+
+    if (!CHECK_WEEKEVENTREG(WEEKEVENTREG_RECEIVED_MAYOR_HEART_PIECE)) {
+        if (CHECK_WEEKEVENTREG(WEEKEVENTREG_RESOLVED_MAYOR_MEETING)) {
+            self->textIdIndex = 21;
+            self->appearancePhase = EN_DT_APPEARANCE_RESOLVED_MEETING;
+            EnDt_UpdateAppearance(self);
+
+            self->actor.textId = sTextIds[self->textIdIndex];
+            Message_StartTextbox(play, self->actor.textId, &self->actor);
+            Player_SetCsActionWithHaltedActors(play, &self->actor, PLAYER_CSACTION_WAIT);
+
+            self->state = EN_DT_NPC_STATE_IDLE;
+            self->actionFunc = EnDt_UpdateMeetingCutscene;
+            return;
+        }
+    } else if (CHECK_WEEKEVENTREG(WEEKEVENTREG_RESOLVED_MAYOR_MEETING)) {
+        self->textIdIndex = 23;
+        self->appearancePhase = EN_DT_APPEARANCE_RESOLVED_MEETING;
+        self->meetingFinished = true;
+        EnDt_UpdateAppearance(self);
+    }
+
+    if (self->appearancePhase == EN_DT_APPEARANCE_DEFAULT) {
+        if (CHECK_WEEKEVENTREG(WEEKEVENTREG_ATTENDED_MAYOR_MEETING)) {
+            self->textIdIndex = 9;
+            self->appearancePhase = EN_DT_APPEARANCE_POST_MEETING;
+        }
+
+        EnDt_UpdateAppearance(self);
+        if (!CHECK_WEEKEVENTREG(WEEKEVENTREG_ATTENDED_MAYOR_MEETING)) {
+            self->appearancePhase = EN_DT_APPEARANCE_PRE_MEETING;
+        }
+    }
+
+    self->actor.textId = sTextIds[self->textIdIndex];
+    if (!CHECK_WEEKEVENTREG(WEEKEVENTREG_RESOLVED_MAYOR_MEETING)) {
+        EnDt_UpdateCutsceneFocusTarget(self);
+    }
+
+    self->state = EN_DT_NPC_STATE_IDLE;
+    self->actionFunc = FUN_0056b25c;
+}
+
+#ifdef NON_MATCHING
 // 6 words off: in the loop over sStringIdCsIndexTable the game loads the table's entry into r1 before the message
 // id into r0, where this loads the id into r1 after the entry into r0; the same compare either way.
 void EnDt_FinishMeetingCutscene(EnDt* self, PlayState* play) {

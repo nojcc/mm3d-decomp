@@ -33,10 +33,13 @@ typedef enum SequencePlayerId {
 } SequencePlayerId;
 #define SEQ_FLAG_FANFARE (1 << 1)
 #define SEQ_FLAG_FANFARE_KAMARO (1 << 2)
+#define SEQ_FLAG_RESTORE (1 << 3)
+#define SEQ_FLAG_NO_AMBIENCE (1 << 7)
 
 // A sound handle: 0x193E1C stops what it holds, 0x193EE8 fades it.
 // SeqPlayerMgr's constructor builds each with 0x130A20 (sound = NULL) through __aeabi_vec_ctor_nocookie_nodtor.
 struct SeqPlayerHandle {
+    SeqPlayerHandle();  // 0x130A20
     ~SeqPlayerHandle(); // 0x130A2C
 
     void Stop(s32 frames) {
@@ -152,6 +155,9 @@ struct SeqPlayerFade {
 
 // Lets go of its sound when the manager is destroyed.
 struct SeqPlayerMgrUnk4E0 {
+    SeqPlayerMgrUnk4E0() {
+        sound.owner = NULL;
+    }
     ~SeqPlayerMgrUnk4E0() {
         sound.FUN_00155014();
     }

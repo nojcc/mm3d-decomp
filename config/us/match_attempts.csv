@@ -15131,3 +15131,29 @@ run,address,name,outcome,words_off,reason
 73,005efe88,FUN_005efe88,near_miss,47,the same as FUN_005efd54 with FUN_0021ae2c; 2 distinct forms
 73,0049965c,EffZoraband_Draw,near_miss,4,mm's EffZoraband_Draw with two models; two registers differ; 2 distinct forms
 73,00169170,UiWidget_SetMessage,near_miss,53,sets a text widget's message and style; the game keeps two of the style's words in float registers
+74,0052cb54,func_8092D330,match,0,mm's func_8092D330 with the zero vector copied through core registers; MM3D's entrance and the unk_C535 clear
+74,005b120c,ScheduleScreen_ListMove,match,0,moves the notebook list's cursor by one item or four and scrolls the list
+74,0030b3dc,EnDt_SetupRegularState,match,0,mm's EnDt_SetupRegularState without the mayor's notebook event
+74,005a9990,FUN_005a9990,match,0,"mm's Audio_RestorePrevBgm on the sequence player manager, whose constructor the getter inlines"
+74,001e0fe8,SeqPlayerMgr_Ctor,match,0,retry (type declared: SeqPlayerHandle's constructor): the constructor sets unk_906 and its member at +0x4E0 clears its own sound
+74,00130a20,FUN_00130a20,match,0,"SeqPlayerHandle's constructor, as a constructor; it was a plain store before"
+74,005ef31c,FUN_005ef31c,match,0,"makes a Majora effect's draw list, three texture samplers, model and animated model"
+74,002b49c8,EnBaba_Talk,near_miss,11,mm's EnBaba_Talk with one transition after the notebook's two tests (0x2B4AAC); registers
+74,003cc8cc,EnCrow_Draw,near_miss,11,mm's EnCrow_Draw with the model faded through its material; registers
+74,00522094,EnFamos_AttackRebound,near_miss,13,"mm's EnFamos_AttackRebound with a second attack; the sides of two compares and the order of two stores differ (0x522128, 0x5221AC, 0x5221C4); 2 distinct forms"
+74,0037490c,EnDg_CheckForBremenMaskMarch,near_miss,12,mm's EnDg_CheckForBremenMaskMarch with the follower's index in the play state; registers; 1 distinct form
+74,00414840,func_80A724B8,near_miss,36,"mm's func_80A724B8 with Tatl's message and a notebook event; registers, and the test of the turn; 2 distinct forms"
+74,0033704c,EnDinofos_StartBreatheFire,near_miss,43,"mm's EnDinofos_StartBreatheFire with a light setting for each scene; registers, and the copies of the spheres' centres"
+74,002c7b10,EnDeath_IntroCutscenePart3,near_miss,26,mm's EnDeath_IntroCutscenePart3 with part 4's setup inlined; the game loads a 1 for unk_89 alone (0x2C7B80); 2 distinct forms
+74,004c2ff8,func_80B7ED54,near_miss,26,mm's func_80B7ED54 on a matrix of its own; float registers; 2 distinct forms
+74,004e1a58,EffectSsEnFire_Draw,near_miss,30,mm's EffectSsEnFire_Draw with a model; the order the matrix is filled in differs
+74,00179cbc,FUN_00179cbc,near_miss,26,mm's Audio_PlayAmbience with the players told through weak references; registers; 2 distinct forms
+74,00168050,FUN_00168050,near_miss,23,"makes the draw list, texture sampler and model of each of two loaded objects; registers"
+74,001e43a0,FUN_001e43a0,near_miss,55,mm's SkinMatrix_SetScaleRotateYRPTranslate on three-row matrices; the game stores the first matrix's zeros from a core register
+74,0021acb4,FUN_0021acb4,near_miss,14,"makes an effect's draw list, texture sampler and model; registers"
+74,005ef79c,FUN_005ef79c,near_miss,15,the same as FUN_005ef31c for two samplers; when the texture's data is read differs; 2 distinct forms
+74,0014d7a4,FUN_0014d7a4,near_miss,10,"makes two textured quads the size of the screen; the game adds to the block's address in place (0x14D7F0), and moving the pointer in a statement of its own has no other reason; 2 distinct forms"
+74,004f9854,FUN_004f9854,near_miss,50,"makes the fairy's glow's two draw lists, texture samplers and models; the game copies the sampler's description through float registers"
+74,00502a3c,FUN_00502a3c,near_miss,85,sets bits of the flags by a switch and the count of unopened chests; the game does not load the flags again after each store
+74,0061bd64,FUN_0061bd64,near_miss,86,"the graphics library's texture delete; registers, and the order of the search; 2 distinct forms"
+74,00375060,FUN_00375060,match,0,"mm's EnCrow_OverrideLimbDraw with the turn applied to the limb's matrix by Mtx_RotateYS, with no local for the angle"

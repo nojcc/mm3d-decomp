@@ -67,7 +67,7 @@ typedef struct Unk5EFD54 {
 } Unk5EFD54; // size = 0x2C (at least)
 
 extern "C" {
-bool FUN_0021acb4(Unk21ACB4* self, struct PlayState* play, s32 arg2, s32 objectId, s32 textureIndex,
+bool FUN_0021acb4(Unk21ACB4* self, struct PlayState* play, s32 arg2, s16 objectId, s32 textureIndex,
                   const Unk79CEC0Desc* desc, Unk1F1EBCDesc* samplerDesc, s32 arg7); // 0x21ACB4
 bool FUN_0021ae2c(Unk21ACB4* self, struct PlayState* play, s32 arg2, s32 objectId, s32 textureIndex,
                   const Unk79CEC0Desc* desc, Unk1F1EBCDesc* samplerDesc, s32 arg7); // 0x21AE2C

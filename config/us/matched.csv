@@ -284,7 +284,7 @@ address,name,unit
 001300c4,FUN_001300c4,src/game/unsorted/global_byte_loads
 0013024c,APT_ReplySleepNotificationComplete_Locked,src/game/unsorted/report_failure_with_pc
 001303c0,FUN_001303c0,src/game/unsorted/global_signed_byte_loads
-00130a20,FUN_00130a20,src/game/unsorted/field_stores
+00130a20,FUN_00130a20,src/game/unsorted/seq_player_handle_ctor
 00130a2c,FUN_00130a2c,src/game/unsorted/call_return_self
 00130bec,FUN_00130bec,src/game/unsorted/entry_5c_float_by_handle
 00130c10,FUN_00130c10,src/game/unsorted/entry_5c_float
@@ -1413,6 +1413,7 @@ address,name,unit
 001e0ef8,Play_InCsMode,src/game/z_play
 001e0f24,FUN_001e0f24,src/game/z_bgcheck
 001e0f6c,FUN_001e0f6c,src/game/z_bgcheck_2
+001e0fe8,SeqPlayerMgr_Ctor,src/game/unsorted/seq_player_mgr_restore_bgm
 001e1030,SeqPlayerMgr_Dtor,src/game/unsorted/seq_player_mgr_dtor
 001e11ac,UiWidget_SetVisible,src/game/unsorted/widget_set_visible
 001e11e8,FUN_001e11e8,src/game/unsorted/sfx_mgr_wrappers
@@ -2708,6 +2709,7 @@ address,name,unit
 0030aefc,EnKaizoku_Circle,src/game/actors/En_Kaizoku/z_en_kaizoku_10
 0030b2dc,EnKaizoku_SetupReady,src/game/actors/En_Kaizoku/z_en_kaizoku_8
 0030b324,func_808AFF9C,src/game/actors/En_Am/z_en_am_2
+0030b3dc,EnDt_SetupRegularState,src/game/actors/En_Dt/z_en_dt
 0030b580,func_808CC420,src/game/actors/En_Vm/z_en_vm_2
 0030b5d0,FUN_0030b5d0,src/game/actors/En_Wf/z_en_wf_2
 0030b670,func_80A4E190,src/game/actors/En_Mkk/z_en_mkk
@@ -5594,6 +5596,7 @@ address,name,unit
 0052c32c,func_80B3D3F8,src/game/actors/En_Dnp/z_en_dnp_2
 0052c3ac,func_80B3D2D4,src/game/actors/En_Dnp/z_en_dnp
 0052c444,func_80A52FB8,src/game/actors/En_Dnq/z_en_dnq
+0052cb54,func_8092D330,src/game/actors/En_Dns/z_en_dns_3
 0052cdfc,func_8092D1B8,src/game/actors/En_Dns/z_en_dns
 0052d218,FUN_0052d218,src/game/actors/En_Fr/z_en_fr
 0052d2ac,EnFz_Die,src/game/actors/En_Fz/z_en_fz
@@ -6144,6 +6147,7 @@ address,name,unit
 005a95c8,FUN_005a95c8,src/game/unsorted/seq_player_handle_stop
 005a9650,FUN_005a9650,src/game/unsorted/seq_player_mgr_obj_sound
 005a9954,FUN_005a9954,src/game/unsorted/seq_player_mgr_position
+005a9990,FUN_005a9990,src/game/unsorted/seq_player_mgr_restore_bgm
 005a9b54,FUN_005a9b54,src/game/unsorted/seq_player_replace_sequence
 005a9c80,FUN_005a9c80,src/game/unsorted/table_entry_set
 005aa018,ScheduleScreen_DrawTopA,src/game/unsorted/schedule_screen_draw_top
@@ -6164,6 +6168,7 @@ address,name,unit
 005b08f4,FUN_005b08f4,src/game/unsorted/play_page_open_anim
 005b09bc,FUN_005b09bc,src/game/unsorted/open_and_contents_animations
 005b0a18,FUN_005b0a18,src/game/unsorted/map_button_animations
+005b120c,ScheduleScreen_ListMove,src/game/unsorted/schedule_screen_list_move
 005b2d64,FUN_005b2d64,src/game/unsorted/schedule_prompt_release
 005b39b0,FUN_005b39b0,src/game/unsorted/open_and_contents_animations
 005b3c90,FUN_005b3c90,src/game/unsorted/schedule_overlay_restart
@@ -6734,6 +6739,7 @@ address,name,unit
 005ef198,Unk63C0E0_vfunc_10,src/game/grezzo/class_0063c0e0
 005ef2a4,FUN_005ef2a4,src/game/unsorted/conditional_tail_calls
 005ef304,FUN_005ef304,src/game/unsorted/conditional_tail_calls
+005ef31c,FUN_005ef31c,src/game/grezzo/majora_effect
 005ef494,FUN_005ef494,src/game/unsorted/call_1b3074_when_2c8
 005ef754,Unk63C104_Dtor,src/game/grezzo/class_0063c104
 005ef920,FUN_005ef920,src/game/unsorted/call_1b3074_when_2c8

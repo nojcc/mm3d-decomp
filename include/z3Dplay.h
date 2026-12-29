@@ -42,6 +42,7 @@
 #define ENTR_SCENE_CUTSCENE 0x0E
 #define ENTR_SCENE_CURIOSITY_SHOP 0x07
 #define ENTR_SCENE_STOCK_POT_INN 0x5E
+#define ENTR_SCENE_NORTH_CLOCK_TOWN 0x6B
 #define ENTR_SCENE_GORON_RACETRACK 0x68
 #define ENTR_SCENE_IKANA_CANYON 0x10
 #define ENTR_SCENE_TERMINA_FIELD 0x2A
@@ -518,8 +519,9 @@ typedef struct PlayState {
     /* 0xCD7C */ s32 D_809C6100; // where MM3D keeps EnBomBowlMan's file-level D_809C6100
     /* 0xCD80 */ s32 D_809C6104; // where MM3D keeps EnBomBowlMan's file-level D_809C6104
     /* 0xCD84 */ char unk_CD84[0x1];
-    /* 0xCD85 */ u8 sIsAnyDogHeld; // where MM3D keeps EnDg's file-level sIsAnyDogHeld
-    /* 0xCD86 */ char unk_CD86[0x6];
+    /* 0xCD85 */ u8 sIsAnyDogHeld;             // where MM3D keeps EnDg's file-level sIsAnyDogHeld
+    /* 0xCD86 */ s16 sBremenMaskFollowerIndex; // mm's file-level variable of EnDg
+    /* 0xCD88 */ char unk_CD88[0x4];
     /* 0xCD8C */ s16 rotSpeedXtarget; // where MM3D keeps EnKusa's file-level rotSpeedXtarget
     /* 0xCD8E */ s16 rotSpeedX;       // where MM3D keeps EnKusa's file-level rotSpeedX
     /* 0xCD90 */ s16 rotSpeedYtarget; // where MM3D keeps EnKusa's file-level rotSpeedYtarget

@@ -45,6 +45,8 @@ void EnBaba_HandleConversation(EnBaba* self, PlayState* play); // 0x29C8C0
 void FUN_0035320c(Actor* thisx, PlayState* play);              // 0x35320C, mm's EnBaba_Destroy
 void EnBaba_Talk(EnBaba* self, PlayState* play);               // 0x2B49C8
 void EnBaba_FollowSchedule(EnBaba* self, PlayState* play);     // 0x2B4444
+void EnBaba_Idle(EnBaba* self, PlayState* play);               // 0x2D8340
+void EnBaba_GiveBlastMask(EnBaba* self, PlayState* play);      // 0x2B43E4
 
 #ifdef __cplusplus
 }
