@@ -147,11 +147,11 @@ void EnMttag_RaceStart(EnMttag* self, PlayState* play) {
             SET_EVENTINF(EVENTINF_13);
         } else if (DECR(self->timer) == 90) {
             Interface_StartTimer(TIMER_ID_MINIGAME_2, 0);
-            play->minigameState = MINIGAME_STATE_COUNTDOWN_SETUP_3;
+            play->interfaceCtx.minigameState = MINIGAME_STATE_COUNTDOWN_SETUP_3;
             FUN_0015d050(NA_BGM_GORON_RACE_ASYNC);
             play->timeSeqState = TIMESEQ_REQUEST;
             player->stateFlags1 &= ~PLAYER_STATE1_20;
-        } else if ((self->timer < 90) && (play->minigameState == MINIGAME_STATE_COUNTDOWN_GO)) {
+        } else if ((self->timer < 90) && (play->interfaceCtx.minigameState == MINIGAME_STATE_COUNTDOWN_GO)) {
             self->timer = 0;
             SET_EVENTINF(EVENTINF_10);
             self->actionFunc = EnMttag_Race;

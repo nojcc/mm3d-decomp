@@ -91,8 +91,8 @@ void FUN_00156b1c(Unk156B1C* self) {
     self->unk_08 = 0;
 }
 
-uint32_t FUN_0015a3dc(char* self) {
-    return *(uint8_t*)(self + 1748) == 0;
+uint32_t FUN_0015a3dc(SfxPlayMgr* self) {
+    return self->unk_6D4 == 0;
 }
 
 uint32_t FUN_0015ac18(char* self) {

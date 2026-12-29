@@ -22,8 +22,8 @@ void EnTrt_EndInteraction(PlayState* play, EnTrt* self) {
     self->stickLeftPrompt.isEnabled = false;
     self->stickRightPrompt.isEnabled = false;
     player->stateFlags2 &= ~PLAYER_STATE2_20000000;
-    play->bButtonInterfaceDoActionActive = false;
-    play->bButtonInterfaceDoAction = 0;
+    play->interfaceCtx.bButtonInterfaceDoActionActive = false;
+    play->interfaceCtx.bButtonInterfaceDoAction = 0;
     self->textId = 0x834;
     self->timer = 120;
     self->flags |= ENTRT_FULLY_AWAKE;

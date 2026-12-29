@@ -1,6 +1,8 @@
 /* armcc 5.04 b82 matched TU. */
 /* FUN_00157d20 (0x157D20): waits for every file request in the list, hands its data to its callback and frees it.
  * FUN_00167c8c (0x167C8C): does so for the requests that are done. Written from the game's code. */
+#include "global.h"
+#include "grezzo/class_00639d78.h"
 #include "unk_157d20.h"
 
 extern "C" {

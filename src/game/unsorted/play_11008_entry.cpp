@@ -10,7 +10,7 @@ extern "C" Unk60A214* FUN_0060a214(PlayState* play, s16 index) {
 }
 
 extern "C" u32 FUN_0017ff28(Unk60A214* entry) {
-    return entry->unk_2593_2;
+    return (entry->unk_2593 >> 2) & 1;
 }
 
 extern "C" void FUN_00493d24(PlayState* play) {

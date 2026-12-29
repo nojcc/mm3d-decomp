@@ -358,7 +358,7 @@ void func_80963350(EnFu* self, PlayState* play) {
         D_80964C24 = 1;
     }
 
-    if ((self->unk_54A == 3) && !play->perfectLettersOn) {
+    if ((self->unk_54A == 3) && !play->interfaceCtx.perfectLettersOn) {
         self->unk_54A = 2;
         D_80964C24 = 1;
     }

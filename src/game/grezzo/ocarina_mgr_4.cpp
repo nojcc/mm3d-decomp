@@ -1,10 +1,11 @@
 /* armcc 5.04 b82 matched TU. */
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0), commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69,
  * src/audio/code_8019AF00.c: OcarinaMgr::SetInstrument (0x1CFB14, include/z3Docarina.h) is AudioOcarina_SetInstrument.
- * MM3D's: an unchanged id always returns, where mm goes on for OCARINA_INSTRUMENT_DEFAULT (0x1CFB24); no channel is
+ * MM3D's: an unchanged id returns, where mm goes on for OCARINA_INSTRUMENT_DEFAULT (0x1CFB24), but 0xF0 never
+ * counts as unchanged, as the kept id is read signed (0x1CFB1C); no channel is
  * told the id; turned off, it also calls FUN_001ca0dc with 127 (0x1CFB80); the id 0xF0, whose meaning is not known,
  * only resets (0x1CFB34, 0x1CFB90); otherwise three more members are cleared (0x1CFB44 to 0x1CFB4C) and FUN_001ca0dc
- * with 20 stands for mm's two calls that lower the volume (0x1CFB6C). */
+ * is called with 20 where mm has two calls that lower the volume (0x1CFB6C). */
 #include "global.h"
 
 void OcarinaMgr::SetInstrument(u8 ocarinaInstrumentId) {

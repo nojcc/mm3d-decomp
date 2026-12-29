@@ -2,8 +2,9 @@
 #ifndef MM3D_UNK_157D20_H
 #define MM3D_UNK_157D20_H
 
-#include "global.h"
-#include "grezzo/class_00639d78.h"
+#include "types.h"
+
+struct Unk639D78;
 
 typedef struct Unk157D20Entry {
     /* 0x0 */ Unk639D78* request;
@@ -20,6 +21,9 @@ typedef struct Unk157D20 {
 extern "C" {
 void FUN_00157d20(Unk157D20* self); // 0x157D20: waits for them all
 void FUN_00167c8c(Unk157D20* self); // 0x167C8C: takes those that are done
+// 0x167BF0: requests the file at path and keeps what to call once it is read
+void FUN_00167bf0(Unk157D20* self, const char* path, u32 id, void (*callback)(void* data, u32 size, void* arg),
+                  void* arg);
 }
 
 #endif

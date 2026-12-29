@@ -823,11 +823,11 @@ s32 SubS_ActorPathing_Update(struct PlayState* play, struct ActorPathing* actorP
 void SubS_ActorPathing_ComputePointInfo(struct PlayState* play, struct ActorPathing* actorPath);        // 0x2AF174
 s32 SubS_ActorPathing_SetNextPoint(struct PlayState* play, struct ActorPathing* actorPath);             // 0x4D3390
 s32 FUN_00289f84(struct PlayState* play, struct ActorPathing* actorPath);                               // 0x289F84
-void FUN_004b15ec(struct Actor* actor);      // 0x4B15EC: mm's Actor_MoveWithoutGravityReverse (EnOt's func_80B5BED4)
-void FUN_001d24e4(struct PlayState* play);   // 0x1D24E4: MM3D's, after the Bombers' Notebook events of a seahorse given
-s32 func_801242B4(struct Player* player);    // 0x21B87C
-void FUN_005f2988(struct UnkPlayCCC4* self); // 0x5F2988: MM3D's; EnFu_Init passes it PlayState.unk_CCC4
-void FUN_003db6a8(void);                     // 0x3DB6A8: where mm's func_80962F4C calls Audio_StopSubBgm
+void FUN_004b15ec(struct Actor* actor);    // 0x4B15EC: mm's Actor_MoveWithoutGravityReverse (EnOt's func_80B5BED4)
+void FUN_001d24e4(struct PlayState* play); // 0x1D24E4: MM3D's, after the Bombers' Notebook events of a seahorse given
+s32 func_801242B4(struct Player* player);  // 0x21B87C
+void FUN_005f2988(struct PlayHud* self);   // 0x5F2988: MM3D's; EnFu_Init passes it PlayState.unk_CCC4
+void FUN_003db6a8(void);                   // 0x3DB6A8: where mm's func_80962F4C calls Audio_StopSubBgm
 void FUN_002d3304(struct PlayState* play, s32 type); // 0x2D3304: mm's Interface_SetPerfectLetters (func_80962F4C)
 void FUN_00208e4c(void** model);                     // 0x208E4C: frees the model at *model (EnFu_Destroy's ten)
 void FUN_0021e974(MtxF* mtx, s32 mode, f32 rad); // 0x21E974 (where mm's EnFu_OverrideLimbDraw calls Matrix_RotateXS)
@@ -1111,7 +1111,7 @@ void FUN_001108c4(s32 arg0);                                       // 0x1108C4: 
 void FUN_001162b0(void* gameState);                                // 0x1162B0: empty
 struct UiOwner* FUN_0013908c(void);                                // 0x13908C: the game's system
 s32 FUN_001517c0(void* obj);                                       // 0x1517C0: nonzero while obj is busy
-void* FUN_00175a88(void);                                          // 0x175A88
+struct Unk63A44C* FUN_00175a88(void);                              // 0x175A88
 void FUN_001c2074(void* obj);                                      // 0x1C2074: initialises a 0x10-byte record
 void FUN_001cc85c(void* self);                                     // 0x1CC85C
 s32 FUN_0022b62c(struct Player* self);                             // 0x22B62C: mm's Player_FriendlyLockOnOrParallel
@@ -1263,7 +1263,31 @@ void FUN_0032d9e8(s32 arg0);
 struct EnFsn;
 void FUN_002dd394(struct EnFsn* self, struct PlayState* play);
 void FUN_0017e63c(uint8_t value);
-uint32_t FUN_001b8398(void); // 0x1B8398: what FUN_0017e63c set
+void FUN_00177bb4(s32* value, s32 target, s32 scale, s32 maxStep); // 0x177BB4
+uint32_t FUN_0015a3dc(class SfxPlayMgr* self);                     // 0x15A3DC
+void FUN_00174264(void);                                           // 0x174264
+void FUN_0018e9f0(struct PlayState* play, s32 room, s32 arg2);     // 0x18E9F0, where mm calls MapDisp_SwapRooms
+void FUN_001ae848(struct PlayState* play);                         // 0x1AE848, where mm calls MapDisp_Update
+s32 FUN_001b2548(void);                                            // 0x1B2548, where mm calls MapDisp_GetPlayerStorey
+void Map_InitRoomData(struct PlayState* play, s16 room, s32 arg2); // 0x2248B8
+void Map_Update(struct PlayState* play);                           // 0x183634
+void FUN_0014f3e4(void* data, u32 size, void* arg);                // 0x14F3E4: stores the scene info file and its size
+void FUN_0014f3fc(void* data, u32 size, void* arg);                // 0x14F3FC: stores the scene archive and its size
+void FUN_0014f0b4(struct PlayState* play);                         // 0x14F0B4
+void FUN_0014efe4(struct Unk157D20* loader, struct PlayState* play, void* envCtx,
+                  s32 arg3); // 0x14EFE4: requests rom:/kankyo/common.gar.lzs
+void FUN_0014de64(struct Unk157D20* loader, struct Unk198690* skyboxCtx,
+                  bool upsideDown);                           // 0x14DE64: requests rom:/kankyo/sky.gar.lzs
+s32 Environment_IsSceneUpsideDown(struct PlayState* play);    // 0x18DA5C
+void FUN_00160a90(void* data, u32 size, void* arg);           // 0x160A90
+void FUN_0021a184(void* obj, struct ModelMaterial* material); // 0x21A184: the material keeps obj
+f32 FUN_0016689c(f32 turns);                                  // 0x16689C
+f32 FUN_00166838(f32 value);                                  // 0x166838
+f32 FUN_00166898(f32 value);                                  // 0x166898
+f32 FUN_0016681c(f32 value);                                  // 0x16681C
+f32 FUN_001667fc(f32 value);                                  // 0x1667FC: a random number, not from value
+void FUN_00156100(void);                                      // 0x156100
+uint32_t FUN_001b8398(void);                                  // 0x1B8398: what FUN_0017e63c set
 
 // 0x4C0DB8, where mm calls BgCheck_FindWaterBox
 s32 FUN_004c0db8(PlayState* play, CollisionContext* colCtx, Vec3f* pos, f32 surfaceCheckDist, WaterBox** outWaterBox,
@@ -1665,19 +1689,21 @@ void FUN_0010f000(u32 mode);  // 0x10F000: given GL_CCW
 void FUN_0010edd8(u32 mode);  // 0x10EDD8: given GL_BACK
 void FUN_00132b1c(u32 value); // 0x132B1C
 struct Unk12593C;
-void FUN_00156acc(struct Unk12593C* self);                       // 0x156ACC
-void FUN_00136c28(u32 id, u32* out);                             // 0x136C28
-s32 FUN_0017bf64(void* self, void** handle, s32 arg2, s32 arg3); // 0x17BF64: starts a sound into the handle
-s32 FUN_0016a2b0(void* arg, struct Unk15A91CInfo* out);          // 0x16A2B0
-s32 FUN_0017bda0(void* arg0, s32 arg1);                          // 0x17BDA0
-s32 FUN_00166a14(struct Unk1669F0* self);                        // 0x166A14
-void FUN_0017bcfc(void* arg0, s32 arg1);                         // 0x17BCFC
-s32 FUN_0017f3b0(void* self, s32 arg1, s32 arg2, s32 arg3);      // 0x17F3B0
-s32 FUN_0017f264(void* self);                                    // 0x17F264
-s32 FUN_001c5ba0(void* a, void* b, void* c, void* d);            // 0x1C5BA0
-s32 FUN_001c5ae8(void* a, void* b, void* c, void* d);            // 0x1C5AE8
-void FUN_001b4e08(void* mgr, void* arg1);                        // 0x1B4E08
-void FUN_001d6854(void* self, s8 value);                         // 0x1D6854
+void FUN_00156acc(struct Unk12593C* self);                              // 0x156ACC
+void FUN_00136c28(u32 id, u32* out);                                    // 0x136C28
+s32 FUN_00193ce4(void* self, void** handle, s32 arg2, void* arg3);      // 0x193CE4: starts a sound into the handle
+u8 FUN_001c030c(struct Unk1C0280* self, s32 id, u32 flags, void* arg3); // 0x1C030C
+s32 FUN_0017bf64(void* self, void** handle, s32 arg2, s32 arg3);        // 0x17BF64: starts a sound into the handle
+s32 FUN_0016a2b0(void* arg, struct Unk15A91CInfo* out);                 // 0x16A2B0
+s32 FUN_0017bda0(void* arg0, s32 arg1);                                 // 0x17BDA0
+s32 FUN_00166a14(struct Unk1669F0* self);                               // 0x166A14
+void FUN_0017bcfc(void* arg0, s32 arg1);                                // 0x17BCFC
+s32 FUN_0017f3b0(void* self, s32 arg1, s32 arg2, s32 arg3);             // 0x17F3B0
+s32 FUN_0017f264(void* self);                                           // 0x17F264
+s32 FUN_001c5ba0(void* a, void* b, void* c, void* d);                   // 0x1C5BA0
+s32 FUN_001c5ae8(void* a, void* b, void* c, void* d);                   // 0x1C5AE8
+void FUN_001b4e08(void* mgr, void* arg1);                               // 0x1B4E08
+void FUN_001d6854(void* self, s8 value);                                // 0x1D6854
 s32 IRUSER_GetSendEvent(u32* event);
 s32 IRUSER_GetReceiveEvent(u32* event);
 s32 IRUSER_GetConnectionStatusEvent(u32* event);
@@ -1784,8 +1810,9 @@ s32 GSPGPU_FlushDataCache_WithSession(void* p, u32 size); // 0x12F5C8: returns t
 u32 FUN_0013ef14(u32 addr);                               // 0x13EF14: a virtual address's physical one
 uint32_t FUN_001bd8b8(char* self);                        // 0x1BD8B8: a texture's height
 uint32_t FUN_001bd8c8(char* self);                        // 0x1BD8C8: a texture's width
-void FUN_001b8b3c(void* out, s32 width, s32 height, u32 down1, u32 across1, u32 down2, u32 across2); // 0x1B8B3C
-s64 FUN_00180158(const s64* n, s64 magic, s32 shift);                                                // 0x180158
+void FUN_001b8b3c(struct Unk1B8B3C* out, s32 width, s32 height, s32 down1, s32 across1, s32 down2,
+                  s32 across2);                                                    // 0x1B8B3C
+s64 FUN_00180158(const s64* n, s64 magic, s32 shift);                              // 0x180158
 u32 FUN_0013ef10(u32 addr);                                                        // 0x13EF10: calls it
 u32 FUN_00148678(u32 addr);                                                        // 0x148678: calls it
 void FUN_001b8e1c(void* self, s32 id, s32 a, void* fn);                            // 0x1B8E1C
@@ -1921,8 +1948,8 @@ void FUN_001e7244(void* lights, LightNode* listHead, Vec3f* refPos, struct PlayS
                   f32 arg5);                                                    // 0x1E7244
 void FUN_001e996c(void* lights, void* a, s32 b);                                // 0x1E996C
 void FUN_001eeaa8(void* lights, void* a, s32 arg2, s32 arg3);                   // 0x1EEAA8
-void FUN_001b171c(f32 r, f32 g, f32 b, f32 a);                                  // 0x1B171C
-void FUN_00190d2c(f32 r, f32 g, f32 b, f32 a);                                  // 0x190D2C
+void FUN_001b171c(s32 arg0, s32 arg1, f32 r, f32 g, f32 b, f32 a);              // 0x1B171C
+void FUN_00190d2c(s32 arg0, s32 arg1, f32 r, f32 g, f32 b, f32 a);              // 0x190D2C
 void FUN_005fd7c0(void* layout, const char** names, void** players, s32 count); // 0x5FD7C0
 void FUN_002240f8(struct Model* self, f32 x, f32 y, f32 z);                     // 0x2240F8
 void FUN_0017def4(struct Model* self, struct CsabResource* anim);               // 0x17DEF4

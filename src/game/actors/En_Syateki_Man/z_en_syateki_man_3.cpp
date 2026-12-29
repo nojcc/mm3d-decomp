@@ -26,7 +26,7 @@ void EnSyatekiMan_Town_EndGame(EnSyatekiMan* self, PlayState* play) {
             self->talkWaitTimer = -1;
         }
 
-        if ((self->talkWaitTimer <= -1) && !play->perfectLettersOn) {
+        if ((self->talkWaitTimer <= -1) && !play->interfaceCtx.perfectLettersOn) {
             FUN_005001fc(play, self->score);
             self->talkWaitTimer = 23;
             if ((self->score > HS_GET_TOWN_SHOOTING_GALLERY_HIGH_SCORE()) || (self->score == 50)) {

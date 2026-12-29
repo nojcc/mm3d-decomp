@@ -15,6 +15,20 @@
 
 extern "C" void FUN_00193e1c(void* sound, s32 frames);             // 0x193E1C
 extern "C" void FUN_00193ee8(void* sound, f32 volume, s32 frames); // 0x193EE8
+extern "C" bool FUN_00135ff8(void* sound);                         // 0x135FF8: whether its state (+0x9D) is 1 or 2
+extern "C" void FUN_00165628(void* sound, bool flag, s32 frames);  // 0x165628: enters or leaves state 1
+extern "C" void FUN_001c902c(u32 seqId);                           // 0x1C902C: plays seqId on the fanfare player
+
+// mm's sequence players (include/sequence.h) and sequence flags (src/audio/code_8019AF00.c).
+typedef enum SequencePlayerId {
+    /* 0 */ SEQ_PLAYER_BGM_MAIN,
+    /* 1 */ SEQ_PLAYER_FANFARE,
+    /* 2 */ SEQ_PLAYER_SFX,
+    /* 3 */ SEQ_PLAYER_BGM_SUB,
+    /* 4 */ SEQ_PLAYER_AMBIENCE
+} SequencePlayerId;
+#define SEQ_FLAG_FANFARE (1 << 1)
+#define SEQ_FLAG_FANFARE_KAMARO (1 << 2)
 
 // A sound handle: 0x193E1C stops what it holds, 0x193EE8 fades it.
 // SeqPlayerMgr's constructor builds each with 0x130A20 (sound = NULL) through __aeabi_vec_ctor_nocookie_nodtor.
@@ -29,6 +43,15 @@ struct SeqPlayerHandle {
     void Fade(f32 volume, s32 frames) {
         if (sound.owner != NULL) {
             FUN_00193ee8(sound.owner, volume, frames);
+        }
+    }
+    // The functions of the same names, when it holds a sound.
+    bool FUN_00135ff8() {
+        return sound.owner != NULL && ::FUN_00135ff8(sound.owner);
+    }
+    void FUN_00165628(bool flag, s32 frames) {
+        if (sound.owner != NULL) {
+            ::FUN_00165628(sound.owner, flag, frames);
         }
     }
 
@@ -144,7 +167,8 @@ class SeqPlayerMgr {
     // Sets the fade [stopped][started][0] of fades.
     void FUN_001b3ba4(s32 stopped, s32 started, s32 frames, f32 volume); // 0x1B3BA4
     void FUN_001c03a4(s32 arg);                                          // 0x1C03A4
-    void FUN_001c0438(s32 arg);                                          // 0x1C0438
+    void FUN_00191a18(s32 index, f32 volume);                            // 0x191A18
+    void FUN_001c0438(s32 seqId);                                        // 0x1C0438
     void FUN_001c04bc(s32 arg0, s32 arg1, s32 arg2);                     // 0x1C04BC
     void FUN_001dbf14(s32 arg0, s32 arg1);                               // 0x1DBF14
     void FUN_001dc1c0(s32 arg0, u32 arg1, s32 arg2, s32 arg3);           // 0x1DC1C0
@@ -281,7 +305,9 @@ class SfxPlayMgr {
 
     /* 0x000 */ char unk_000[0x648];
     /* 0x648 */ SeqPlayerHandle unk_648;
-    /* 0x64C */ char unk_64C[0x8C];
+    /* 0x64C */ char unk_64C[0x88];
+    /* 0x6D4 */ u8 unk_6D4; // set until FUN_0015a330 has run (0x15A3CC); FUN_0015a3dc tests it
+    /* 0x6D5 */ char unk_6D5[0x3];
     /* 0x6D8 */ f32 volume; // the Adjust Volume option's scale, set by Audio_SetVolumeSetting
 };
 #endif

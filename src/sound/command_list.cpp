@@ -1,4 +1,4 @@
-/* RVCT 4.1 b1049 matched TU. */
+/* RVCT 4.1 b1049. FUN_00194598 is NON_MATCHING: see the comment on it. */
 /* The sound library's command lists (include/sound/command.h): taking words from the ring, adding a command to the
  * batch and waiting for one. The names are placeholders. Written from the game's code. */
 #include "sound/command.h"
@@ -44,7 +44,7 @@ void FUN_00166718(SoundCommandList* self, s32 batch) {
     SoundCommand* first;
 
     do {
-        first = FUN_0015ccb4(self->unk_0B4);
+        first = FUN_0015ccb4(&self->unk_0B4);
 
         SoundCommand* command = first;
 
@@ -64,4 +64,21 @@ void FUN_00166718(SoundCommandList* self, s32 batch) {
         }
     } while (first->batch != batch);
 }
+
+#ifdef NON_MATCHING
+// The loop is the other way round. It matches with the barrier in an inline helper of its own, called once, which
+// nothing shows the sound library has: that is steering (CONTRIBUTING section 6).
+void FUN_00194598(SoundCommandList* self) {
+    s32 command;
+
+    while (FUN_0015cc28(&self->unk_000, &command)) {
+        FUN_001b4f34((SoundCommand*)command);
+        // A data memory barrier.
+        __asm {
+            MCR p15, 0, 0, c7, c10, 5
+        }
+        FUN_00182468(&self->unk_0B4, command);
+    }
+}
+#endif
 }

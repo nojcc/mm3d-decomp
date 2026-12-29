@@ -297,15 +297,26 @@ typedef struct PlayHud {
     /* 0x17C */ UiWidget* shootingFrame;
     /* 0x180 */ UiWidget* aActionButton;
     /* 0x184 */ UiWidget* bActionButton;
-    /* 0x188 */ char unk_188[0x20];
+    /* 0x188 */ char unk_188[0x1C];
+    /* 0x1A4 */ UiLayout* eventTimerLayout;
     /* 0x1A8 */ PlayActionIcon* aActionIcon;
     /* 0x1AC */ PlayActionIcon* bActionIcon;
-    /* 0x1B0 */ char unk_1B0[0x58];
+    /* 0x1B0 */ UiLayout* countdownLayout; // Joker.Main.Play.Countdown.countdown
+    /* 0x1B4 */ u16 countdownArchiveId;    // 0xFFFF when not loaded
+    /* 0x1B6 */ char unk_1B6[0x2];
+    /* 0x1B8 */ UiLayout* perfectLayout; // Joker.Main.Play.Perfect.Perfect
+    /* 0x1BC */ u16 perfectArchiveId;    // likewise
+    /* 0x1BE */ char unk_1BE[0x4A];
     /* 0x208 */ UiWidget* lastTimerGroup; // last_timer_g: the final hours' countdown
     /* 0x20C */ UiWidget* gameTimerGroup; // game_timer_g: the clock, its day bar and frame
     /* 0x210 */ char unk_210[0x20];
     /* 0x230 */ float opacity; // set every frame; PlayHud_Draw draws nothing at 0
 } PlayHud;                     // size = 0x234 (at least)
+
+extern "C" {
+void PlayHud_Draw(PlayHud* self, struct PlayState* play);    // 0x19531C
+void FUN_001b6c40(UiLayout* layout, struct PlayState* play); // 0x1B6C40
+}
 
 // The main touch screen (gUiScreens[UI_SCREEN_MAIN], docs/hud.md "The view icon").
 typedef struct MainScreen {

@@ -3,8 +3,8 @@
  * src/overlays/actors/ovl_En_An/z_en_an.c.
  * EnAn_MsgEvent_AttendGoron and EnAn_MsgEvent_ReceiveLetterFromPostman, with EnAn_ChangeCutscene and EnAn_GetCsId,
  * which the game inlines. `this` is `self`; unk_FB0 is mm's msgEventState. MM3D's: CutsceneManager_IsNext also takes 0
- * (0x2B37C8, 0x2B3C90) and CutsceneManager_Queue 1 (0x2B3814, 0x2B3CDC). Camera_SetTargetActor, the one call that takes
- * the whole actor, takes thisx where mm passes &this->actor (0x2B3800, 0x2B3CC8). */
+ * (0x2B37C8, 0x2B3C90) and CutsceneManager_Queue 1 (0x2B3814, 0x2B3CDC). Camera_SetTargetActor takes thisx
+ * where mm passes &this->actor (0x2B3800, 0x2B3CC8). */
 #include "game/actors/En_An/z_en_an.h"
 
 extern "C" {

@@ -12,7 +12,7 @@
 
 extern "C" {
 
-void* FUN_00175a88(void) {
+Unk63A44C* FUN_00175a88(void) {
     static Unk63A44C sUnk63A44C;
 
     return &sUnk63A44C;

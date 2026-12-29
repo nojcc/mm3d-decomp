@@ -18,7 +18,6 @@ typedef void (*ObjDemoActionFunc)(struct ObjDemo*, PlayState*);
 
 // MM3D's NA_BGM_IKANA_CASTLE with SEQ_FLAG_ASYNC, as the game plays it and checks for it.
 #define NA_BGM_IKANA_CASTLE 0x100006F
-#define SEQ_PLAYER_BGM_MAIN 0
 
 typedef struct ObjDemo {
     /* 0x000 */ Actor actor;

@@ -10,6 +10,7 @@
  * ShrinkWindow_Letterbox_GetSizeTarget, named FUN_ for their look-alikes.
  * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6). */
 #include "global.h"
+#include "unk_1799e4.h"
 
 extern "C" {
 
@@ -62,15 +63,6 @@ void ShrinkWindow_Update(s32 framerateDivisor) {
     FUN_0019138c(&nextSize, sShrinkWindowPtr->pillarboxTarget, step);
     sShrinkWindowPtr->pillarboxSize = nextSize;
 }
-
-typedef struct {
-    /* 0x0 */ f32 top;
-    /* 0x4 */ f32 bottom;
-    /* 0x8 */ f32 left;
-    /* 0xC */ f32 right;
-} ShrinkWindowRect; // size = 0x10
-
-void FUN_001798f4(void* obj, s32 lane, const Color_RGBAf* color, const ShrinkWindowRect* rect, s32 order); // 0x1798F4
 
 // The game stores the colour twice, first as (1, 0, 1, 0) and then its red, blue and alpha; armcc drops the first
 // stores, so the stack and the registers differ throughout.

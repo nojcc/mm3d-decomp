@@ -6,8 +6,9 @@
  * draws, on the same tests of animIndex and unk_35A: seven joints are shown first (0x4A4C74 to 0x4A4CC4), then each
  * case hides its own (0x4A4D50, 0x4A4DA4, 0x4A4DE0, 0x4A4E04). The eyes are joints 6 to 8, of which one or the other is
  * shown, where mm picks one of two display lists (0x4A4E1C to 0x4A4E58, 0x4A4E84). The game loads the model once and
- * keeps it (0x4A4C6C). There is no callback before a limb, and FUN_004b0d3c is the one after it (0x4A4E5C to 0x4A4E78);
- * it also does the scaling and the hair's rotation of mm's EnScopenuts_TransformLimbDraw (0x4B0D4C to 0x4B0F10).
+ * keeps it (0x4A4C6C). There is no Gfx_SetupDL25_Opa and no callback before a limb, and FUN_004b0d3c is the one after
+ * it (0x4A4E5C to 0x4A4E78); it also does the scaling and the hair's rotation of mm's EnScopenuts_TransformLimbDraw
+ * (0x4B0D4C to 0x4B0F10).
  */
 #include "game/actors/En_Scopenuts/z_en_scopenuts.h"
 

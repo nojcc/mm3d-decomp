@@ -89,7 +89,7 @@ void func_80AC0D2C(EnTwig* self, PlayState* play) {
                                             (s32)(Rand_ZeroOne() * 10.0f) + 20);
         }
         Audio_PlaySfx(NA_SE_SY_GET_ITEM);
-        play->minigamePoints--;
+        play->interfaceCtx.minigamePoints--;
         play->sRingNotCollected[RACERING_GET_PARAM_FE0(&self->dyna.actor)] = true;
         if (play->sCurrentRing == RACERING_GET_PARAM_FE0(&self->dyna.actor)) {
             s32 i;

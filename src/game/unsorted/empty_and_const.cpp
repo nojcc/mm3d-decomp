@@ -47,7 +47,8 @@ void FUN_0015cc20(void) {
 void FUN_0015cc24(void) {
 }
 
-void FUN_00166898(void) {
+f32 FUN_00166898(f32 value) {
+    return value;
 }
 
 void FUN_001669a8(void) {

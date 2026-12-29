@@ -71,6 +71,7 @@ void FUN_001caaf4(void* sub);                                                  /
 void FUN_00179e7c(Unk63AB30Part* part, f32 speed);                             // 0x179E7C
 void FUN_0017ffd4(Unk63AB30Part* part, Unk63AB30* self);                       // 0x17FFD4
 void FUN_00179f00(void* sub, void* a, void* b, void* c, f32 speed, s32 extra); // 0x179F00
+void* FUN_001b41e4(Unk63AB30* layout, s32 index);                              // 0x1B41E4: one of entries, or NULL
 void* FUN_0013be58(UiWidget* root, const char* name);                          // 0x13BE58: a widget by name
 void* FUN_0060ade8(Unk63AB30* layout, const char* name);                       // 0x60ADE8: the same from a layout
 void* FUN_0060adf0(UiWidget* widget, const char* name);                        // 0x60ADF0: the search it goes on into

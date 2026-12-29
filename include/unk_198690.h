@@ -3,7 +3,8 @@
 #ifndef MM3D_UNK_198690_H
 #define MM3D_UNK_198690_H
 
-#include "global.h"
+#include "types.h"
+#include "z3Dmath.h"
 
 // FUN_001971d8's part. It remembers its last weight at +0x4170 and its last two numbers at +0x4174 and +0x4176.
 typedef struct Unk1971D8 {
@@ -14,8 +15,8 @@ typedef struct Unk1971D8 {
 } Unk1971D8; // size = 0x4178 (at least)
 
 typedef struct Unk198690 {
-    /* 0x0000 */ u16 unk_0000;
-    /* 0x0002 */ u16 unk_0002;
+    /* 0x0000 */ s16 unk_0000;
+    /* 0x0002 */ s16 unk_0002;
     /* 0x0004 */ f32 unk_0004;
     /* 0x0008 */ char unk_0008[0x288];
     /* 0x0290 */ Unk1971D8 unk_0290;
@@ -28,9 +29,12 @@ typedef struct Unk198690 {
 extern "C" {
 #endif
 
-void FUN_001971d8(Unk1971D8* self, u32 arg1, u32 a, u32 b, f32 weight); // 0x1971D8
-void FUN_00183490(Unk198690* self, u32 arg1, u32 a, u32 b, f32 weight); // 0x183490
-void FUN_00198690(Unk198690* self, u16 a, u16 b, f32 value);            // 0x198690
+void FUN_001971d8(Unk1971D8* self, u32 arg1, u32 a, u32 b, f32 weight);                     // 0x1971D8
+void FUN_00183490(Unk198690* self, u32 arg1, u32 a, u32 b, f32 weight);                     // 0x183490
+void FUN_00198690(Unk198690* self, u16 a, u16 b, f32 value);                                // 0x198690
+void FUN_001bb014(Unk198690* self, s32 arg1, Vec3f* arg2, Vec3f* arg3, f32 arg4, f32 arg5); // 0x1BB014
+void FUN_001c5bc4(Unk198690* self, s32 arg1, Vec3f* arg2, Vec3f* arg3, f32 arg4, f32 arg5, s32 arg6,
+                  s32 arg7); // 0x1C5BC4
 
 #ifdef __cplusplus
 }

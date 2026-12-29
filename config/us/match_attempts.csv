@@ -14666,3 +14666,26 @@ run,address,name,outcome,words_off,reason
 54,0032f27c,EnRuppecrow_HandleSongCutscene,near_miss,43,"mm's EnRuppecrow_HandleSongCutscene with EnRuppecrow_UpdateSpeed inlined; 3 forms. Three words short: the game stores speedModifier and reads it again (0x32F304, 0x32F308), armcc keeps the value"
 54,002af040,EnBigpo_AdjustPoAlpha,near_miss,34,"mm's func_80B2DDF8 (En_Poh): it sets the light at +0x79C with En_Poh's colour (0x2AF128 to 0x2AF140); 3 forms. Three words long: armcc masks unk_197 again after the float stores, the game keeps the clamped value"
 54,0028fab8,FUN_0028fab8,near_miss,28,mm's EnAob01_SpawnDogs with EnAob01_InitializeDogPaths inlined; 5 forms. Same length: the game computes i << 5 and loads the spawn's arguments before it follows the path's pointer (0x28FB2C to 0x28FB58)
+55,001380f4,FUN_001380f4,match,0,asks for the scene's info file and its archive once the sound manager is done
+55,00138420,FUN_00138420,match,0,sets the environment up once the scene's files are read; mm's Play_InitEnvironment inlined (0x138450)
+55,0014efe4,FUN_0014efe4,match,0,"asks for the environment's file, with the play state for the callback"
+55,00140c08,FUN_00140c08,match,0,"makes an index buffer object's one or two GL buffers, as FUN_00132814 does a vertex buffer's"
+55,00170450,FUN_00170450,match,0,"gives the object at +0xC4B4 to the materials of both rooms' models; one loop inlined twice (0x170464, 0x1704BC)"
+55,001798f4,FUN_001798f4,match,0,a rectangle on a lane at a depth of 0
+55,00191a18,FUN_00191a18,match,0,fades a sequence player's sound to a volume and keeps the volume
+55,00156100,FUN_00156100,match,0,clears the table of curve functions and sets its first five
+55,0015a044,FUN_0015a044,match,0,takes the first free one of the 24 item icon layouts; the index is narrowed to a byte (0x15A068)
+55,00161148,FUN_00161148,match,0,frees the blocks of an entry of the array at +0x11008 of the play state
+55,002248b8,Map_InitRoomData,match,0,"mm's Map_InitRoomData without the dungeon test, with a third argument (0x2248D0) and a call in the two Stone Tower Temple scenes (0x22491C to 0x224960)"
+55,0016a218,FUN_0016a218,match,0,"copies five blocks of command words, two of them by flags"
+55,00174264,FUN_00174264,match,0,fills both screens black and waits for the sound manager
+55,00177bb4,FUN_00177bb4,match,0,"steps an s32 toward a target by a part of the difference, scaled for 30 frames a second"
+55,00183634,Map_Update,match,0,"mm's Map_Update without the L button toggle and the scene tests (0x183644, 0x18366C)"
+55,00593360,FUN_00593360,match,0,closes the map screen and asks for the main one
+55,0019531c,PlayHud_Draw,match,0,draws the HUD's layout and the countdown's and Perfect's at its opacity
+55,00198838,FUN_00198838,match,0,applies one animated property to its widget through one of four appliers
+55,001b8b3c,FUN_001b8b3c,match,0,"keeps an area's size, two block sizes, the larger of each and the counts"
+55,001bb014,FUN_001bb014,match,0,"calls FUN_001c5bc4 once, or twice with the last argument divided by the object's ratio"
+55,001c030c,FUN_001c030c,match,0,starts a sound into the handle at +0xC0 and keeps its id and frame
+55,001c0438,FUN_001c0438,match,0,"mm's Audio_PlaySequenceInCutscene on the manager's methods, without the SEQ_FLAG_NO_AMBIENCE case (0x1C0480)"
+55,00194598,FUN_00194598,near_miss,6,"takes the sound commands sent off and puts them in the finished queue; 3 forms. The loop is the other way round (0x1945A4 to 0x1945DC). It matched only with the data memory barrier in an inline helper called once, which nothing shows the library has: ruled steering"

@@ -1,17 +1,15 @@
 /* armcc 5.04 b82 matched TU. */
-/* FUN_00135ff8 (0x135FF8): whether the byte at +0x9D of its object is 1 or 2. Called twice from 0x191A18. Written
- * from the game's code: no zeldaret counterpart. No assert string names the file, so the name is a placeholder. */
+/* FUN_00135ff8 (0x135FF8): whether the byte at +0x9D of a sound player is 1 or 2. SeqPlayerMgr::FUN_00191a18 calls it
+ * twice, and takes the player as void* (include/z3Daudio.h). Written from the game's code: no zeldaret counterpart. No
+ * assert string names the file, so the name is a placeholder. */
 #include "global.h"
-
-// The object FUN_00135ff8 reads. Its class is not known; the field is the one it reads.
-struct Unk135FF8 {
-    /* 0x00 */ char unk_00[0x9D];
-    /* 0x9D */ u8 unk_9D;
-};
+#include "sound/player.h"
 
 extern "C" {
 
-bool FUN_00135ff8(Unk135FF8* self) {
+bool FUN_00135ff8(void* sound) {
+    Unk193F34* self = (Unk193F34*)sound;
+
     return self->unk_9D == 1 || self->unk_9D == 2;
 }
 }

@@ -4,8 +4,16 @@
  * Map_GetDungeonSceneIndex and Map_IsInBossScene. The scene is play->sceneNum. Map_GetDungeonSceneIndex calls
  * Play_GetOriginalSceneId once, before its loop (mm calls it in the loop); armcc unrolls the loop. Map_IsInBossScene's
  * dungeon test is inlined. Map_GetDungeonSceneIndexForDungeon is mm's as it is; the game has no copy (no code loads its
- * table's address, symbols/removed.csv), but its table sits between the other two in the unit's .data. */
+ * table's address, symbols/removed.csv), but its table sits between the other two in the unit's .data.
+ * Map_InitRoomData takes a third argument, passed with play to FUN_0018e9f0, where mm calls MapDisp_SwapRooms
+ * (0x2248D0); it has no dungeon test (0x2248DC to 0x224910), and in the two Stone Tower Temple scenes it also calls
+ * FUN_00169118 (0x22491C to 0x224960). Map_Update has no L button toggle (0x183644), dungeon test (0x183660) or boss
+ * scene branch (0x18366C). FUN_001ae848 and FUN_001b2548 stand where mm calls MapDisp_Update and
+ * MapDisp_GetPlayerStorey (0x183644, 0x183660), and the second takes no height. The pause test is on play and a flag
+ * (0x183648 to 0x183658), floor is an s32 (0x183668), and the floors are in unk_1C (0x183698), unk_14 in mm. */
 #include "global.h"
+#include "unk_6891ec.h"
+#include "z3Dregs.h"
 
 extern "C" {
 
@@ -78,5 +86,52 @@ s32 Map_IsInBossScene(PlayState* play) {
     }
 
     return true;
+}
+
+void Map_InitRoomData(PlayState* play, s16 room, s32 arg2) {
+    s32 mapIndex = gCommonData.mapIndex;
+    InterfaceContext* interfaceCtx = &play->interfaceCtx;
+
+    FUN_0018e9f0(play, room, arg2);
+
+    if (room >= 0) {
+        gCommonData.save.permanentSceneFlags[Play_GetOriginalSceneId(play->sceneNum)].rooms |= gBitFlags[room];
+        interfaceCtx->mapRoomNum = room;
+        interfaceCtx->dungeonSceneIndex = mapIndex;
+
+        switch (play->sceneNum) {
+            case SCENE_INISIE_N:
+                FUN_00169118(FUN_00169074(), 1, room, 1);
+                break;
+            case SCENE_INISIE_R:
+                FUN_00169118(FUN_00169074(), 2, room, 1);
+                break;
+        }
+    } else {
+        interfaceCtx->mapRoomNum = 0;
+    }
+
+    if (gCommonData.sunsSongState != SUNSSONG_SPEED_TIME) {
+        gCommonData.sunsSongState = SUNSSONG_INACTIVE;
+    }
+}
+
+void Map_Update(PlayState* play) {
+    InterfaceContext* interfaceCtx = &play->interfaceCtx;
+    s32 floor;
+
+    FUN_001ae848(play);
+
+    if (play == NULL || !(play->unk_0AAC & 1)) {
+        floor = FUN_001b2548();
+        if (floor != -1) {
+            gCommonData.save.permanentSceneFlags[Play_GetOriginalSceneId(play->sceneNum)].unk_1C |=
+                gBitFlags[FLOOR_INDEX_MAX - floor];
+            R_PLAYER_FLOOR_REVERSE_INDEX = FLOOR_INDEX_MAX - floor;
+            if (interfaceCtx->mapRoomNum != D_006891EC.lastRoomNum) {
+                D_006891EC.lastRoomNum = interfaceCtx->mapRoomNum;
+            }
+        }
+    }
 }
 }

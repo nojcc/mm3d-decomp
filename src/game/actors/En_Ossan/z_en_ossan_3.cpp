@@ -17,8 +17,8 @@ void EnOssan_EndInteraction(PlayState* play2, EnOssan* self) {
     self->stickLeftPrompt.isEnabled = false;
     self->stickRightPrompt.isEnabled = false;
     player->stateFlags2 &= ~PLAYER_STATE2_20000000;
-    play->bButtonInterfaceDoActionActive = false;
-    play->bButtonInterfaceDoAction = 0;
+    play->interfaceCtx.bButtonInterfaceDoActionActive = false;
+    play->interfaceCtx.bButtonInterfaceDoAction = 0;
     if (self->cutsceneState == ENOSSAN_CUTSCENESTATE_PLAYING) {
         CutsceneManager_Stop(self->csId);
         self->cutsceneState = ENOSSAN_CUTSCENESTATE_STOPPED;

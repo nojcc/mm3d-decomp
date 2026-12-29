@@ -4,6 +4,8 @@
  * zeldaret counterpart. */
 #include "global.h"
 #include "grezzo/class_0063a0dc.h"
+#include "grezzo/class_0063c258.h"
+#include "grezzo/ui_layouts.h"
 #include "source_locations.h"
 #include "unk_17f1f4.h"
 #include "z3Dmessage.h"
@@ -66,4 +68,23 @@ void FUN_00595f38(MapScreen* self) {
     UiWidgetPlace_SetVisible(&self->unk_038->place, FUN_0050acb8() > y);
     UiWidgetPlace_SetVisible(&self->unk_03C->place, FUN_0050ac74() > x);
     UiWidgetPlace_SetVisible(&self->unk_040->place, FUN_0050acfc() < x);
+}
+
+// Closes what the screen shows and asks for the main screen.
+extern "C" void FUN_00593360(MapScreen* self, UiScreenContext* context) {
+    self->unk_791 = 1;
+    FUN_001e4388(0, 0.0f);
+    FUN_001e4518(0, 0.0f);
+    FUN_00133b0c(self->unk_020);
+    FUN_005f37f0((Unk63C258*)self->info);
+    if (self->page != NULL) {
+        FUN_005f1378((Unk5F1378*)self->page);
+    }
+
+    MessageWindow* window = MessageMgr_Get()->window;
+
+    if (FUN_001df924(window) == 0) {
+        FUN_00606b1c(window, 0);
+    }
+    ChangeScreen(context, UiScreenMgr::Get().GetScreen(UI_SCREEN_MAIN));
 }

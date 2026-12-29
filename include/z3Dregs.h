@@ -32,6 +32,8 @@ extern RegEditor* gRegEditor; // 0x0066889C
 #define sREG(r) BASE_REG(16, r)
 #define BREG(r) BASE_REG(25, r)
 
+#define XREG(r) BASE_REG(14, r)
+#define R_PLAYER_FLOOR_REVERSE_INDEX XREG(94) // mm's
 #define R_TIME_SPEED REG(15)
 #define R_DECELERATE_RATE REG(43)
 #define R_RUN_SPEED_LIMIT REG(45)

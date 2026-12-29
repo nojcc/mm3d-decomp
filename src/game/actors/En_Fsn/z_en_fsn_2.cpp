@@ -18,8 +18,8 @@ void FUN_002ea084(EnFsn* self, PlayState* play) {
     self->drawCursor = 0;
     self->stickLeftPrompt.isEnabled = false;
     self->stickRightPrompt.isEnabled = false;
-    play->bButtonInterfaceDoActionActive = 0;
-    play->bButtonInterfaceDoAction = 0;
+    play->interfaceCtx.bButtonInterfaceDoActionActive = 0;
+    play->interfaceCtx.bButtonInterfaceDoAction = 0;
     self->actor.textId = 0;
     self->actionFunc = FUN_00425a58;
 }

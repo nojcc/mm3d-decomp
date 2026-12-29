@@ -26,7 +26,7 @@ void EffectSsExtra_Update(PlayState* play, u32 index, EffectSs* self) {
     }
 
     if (self->rTimer == 1) {
-        play->minigamePoints = sScores[self->rScoreIndex];
+        play->interfaceCtx.minigamePoints = sScores[self->rScoreIndex];
     }
 }
 }

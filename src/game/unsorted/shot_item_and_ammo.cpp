@@ -25,7 +25,7 @@ s32 FUN_0022f5bc(PlayState* play, Player* player, s32* itemId, s32* typeParam) {
         return 1;
     }
     if (gCommonData.minigameStatus == 1) {
-        return play->minigameAmmo;
+        return play->interfaceCtx.minigameAmmo;
     }
     if (play->bButtonAmmoPlusOne != 0) {
         return play->bButtonAmmoPlusOne;

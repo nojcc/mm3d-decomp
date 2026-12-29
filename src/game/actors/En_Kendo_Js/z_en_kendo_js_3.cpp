@@ -65,14 +65,14 @@ void EnKendoJs_ExpertCourse(EnKendoJs* self, PlayState* play) {
     if (self->isSlashingLog == true) {
         if ((player->meleeWeaponAnimation == PLAYER_MWA_JUMPSLASH_START) ||
             (player->meleeWeaponAnimation == PLAYER_MWA_JUMPSLASH_FINISH)) {
-            play->minigamePoints = 3;
+            play->interfaceCtx.minigamePoints = 3;
             if (gCommonData.minigameScore >= 27) {
                 player->stateFlags1 |= PLAYER_STATE1_20;
             }
         } else if (player->meleeWeaponAnimation == PLAYER_MWA_STAB_1H) {
-            play->minigamePoints = 2;
+            play->interfaceCtx.minigamePoints = 2;
         } else {
-            play->minigamePoints = 1;
+            play->interfaceCtx.minigamePoints = 1;
         }
         Actor_PlaySfx(&self->actor, NA_SE_SY_TRE_BOX_APPEAR);
         self->isSlashingLog = false;

@@ -49,7 +49,6 @@ typedef struct EnRz {
 #define BOMBERS_NOTEBOOK_EVENT_4F 0x4F                     // MM3D's only, queued when the heart piece was had
 #define WEEKEVENTREG_77_04 PACK_WEEKEVENTREG_FLAG(77, 0x04)
 #define WEEKEVENTREG_RECEIVED_ROSA_SISTERS_HEART_PIECE PACK_WEEKEVENTREG_FLAG(75, 0x80)
-#define SEQ_PLAYER_BGM_SUB 3
 #define NA_BGM_ROSA_SISTERS 0x100002A // MM3D's id, with the flag folded in
 
 #define NA_SE_EV_CLAPPING_2P 0x10003EE // SFX_FLAG folded in

@@ -291,7 +291,9 @@ typedef struct MapScreen {
     /* 0x760 */ float loupeY;
     /* 0x764 */ char unk_764[0x2A];
     /* 0x78E */ uint8_t unk_78E;
-} MapScreen; // size = 0x78F (at least)
+    /* 0x78F */ char unk_78F[0x2];
+    /* 0x791 */ uint8_t unk_791; // FUN_00593360 sets it
+} MapScreen;                     // size = 0x792 (at least)
 // MapScreen_Draw's calls of LayoutDrawManager_Draw for page and info, from its start.
 #define MAP_SCREEN_DRAW_PAGE_CALL 0x74
 #define MAP_SCREEN_DRAW_INFO_CALL 0xE8
@@ -413,7 +415,10 @@ void FUN_005a85a8(TitleScreen* self);                                       // 0
 void FUN_005a82fc(TitleScreen* self);                                       // 0x5A82FC: plays the select animation
 void FUN_005a8314(TitleScreen* self);                                       // 0x5A8314: plays the in animation
 // Slot 9, the draw: the touch background on queue 4, PRESS START on queue 5.
-void FUN_005a835c(TitleScreen* self); // 0x5A835C
+void FUN_005a835c(TitleScreen* self);                         // 0x5A835C
+void FUN_00593360(MapScreen* self, UiScreenContext* context); // 0x593360: closes what it shows, to the main screen
+struct Unk5F1378;
+s32 FUN_005f1378(struct Unk5F1378* self); // 0x5F1378: page's opening animation
 // Slot 10 of the Map, Options and Gear screens: each clears D_00656010; Map's and Gear's then step the owner (Gear's
 // also closes the message window, as Unk63A0DC's slot 10).
 void FUN_00599a54(MapScreen* self, UiScreenContext* context);     // 0x599A54

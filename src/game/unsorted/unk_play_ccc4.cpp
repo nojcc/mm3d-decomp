@@ -8,7 +8,7 @@ extern "C" {
 
 #ifdef NON_MATCHING
 // Both: 8 words off. The game keeps the guard's address in r6 and 0xFFFF in r5, armcc the other way round.
-void FUN_001687b4(UnkPlayCCC4* self) {
+void FUN_001687b4(PlayHud* self) {
     if (self->perfectLayout != NULL) {
         LayoutManager::Get().Destroy(self->perfectLayout);
         self->perfectLayout = NULL;
@@ -19,7 +19,7 @@ void FUN_001687b4(UnkPlayCCC4* self) {
     }
 }
 
-void FUN_00168898(UnkPlayCCC4* self) {
+void FUN_00168898(PlayHud* self) {
     if (self->countdownLayout != NULL) {
         LayoutManager::Get().Destroy(self->countdownLayout);
         self->countdownLayout = NULL;
@@ -31,7 +31,7 @@ void FUN_00168898(UnkPlayCCC4* self) {
 }
 #endif
 
-void FUN_005f2988(UnkPlayCCC4* self) {
+void FUN_005f2988(PlayHud* self) {
     if (self->perfectLayout == NULL && self->perfectArchiveId == 0xFFFF) {
         LayoutManager& layoutMgr = LayoutManager::Get();
 
@@ -45,7 +45,7 @@ void FUN_005f2988(UnkPlayCCC4* self) {
     }
 }
 
-void FUN_005f2a68(UnkPlayCCC4* self) {
+void FUN_005f2a68(PlayHud* self) {
     if (self->countdownLayout == NULL && self->countdownArchiveId == 0xFFFF) {
         LayoutManager& layoutMgr = LayoutManager::Get();
 

@@ -12,6 +12,9 @@
 #include "z3Dbgcheck.h"
 #include "z3Dcollision.h"
 #include "z3Dlight.h"
+#include "z3Dscene.h"
+#include "unk_157d20.h"
+#include "unk_198690.h"
 
 // An entrance is scene << 9 | spawn << 4 | layer; a statue's entrance has layer 0.
 #define ENTRANCE_LAYER_MASK 0xF
@@ -254,6 +257,38 @@ typedef struct ActorCsCamInfo {
     /* 0x4 */ Vec3s* actorCsCamFuncData; // s16 data grouped in threes
 } ActorCsCamInfo;                        // size = 0x8
 
+#define FLOOR_INDEX_MAX 4 // mm's (include/z64map.h)
+
+// The HUD (mm's InterfaceContext), at PlayState+0x8428: the fields the C reads.
+typedef struct InterfaceContext {
+    /* 0x000 */ char unk_000[0x220];
+    /* 0x220 */ u16 unk_220;              // FUN_0021fda4 sets it to 1 with the word at +0x224
+    /* 0x222 */ uint16_t aButtonDoAction; // DO_ACTION_*: the A button's word (docs/hud.md)
+    /* 0x224 */ u16 unk_224;              // FUN_0021fda4 sets it
+    /* 0x226 */ char unk_226[0x2];
+    /* 0x228 */ f32 unk_228;                          // FUN_0021fda4 clears it
+    /* 0x22C */ uint16_t bButtonPlayerDoActionActive; // mm's interfaceCtx field (Inventory_GetBtnBItem)
+    /* 0x22E */ s16 bButtonPlayerDoAction;            // mm's interfaceCtx field: B's word while it is active
+    /* 0x230 */ char unk_230[0x2];
+    /* 0x232 */ s16 bButtonInterfaceDoActionActive; // mm's interfaceCtx field (EnTrt_EndInteraction)
+    /* 0x234 */ s16 bButtonInterfaceDoAction;       // mm's interfaceCtx field
+    /* 0x236 */ char unk_236[0xA];
+    /* 0x240 */ int16_t minigamePoints; // mm's interfaceCtx.minigamePoints (EffectSsExtra_Update)
+    /* 0x242 */ char unk_242[0x2];
+    /* 0x244 */ uint16_t minigameAmmo; // mm's interfaceCtx.minigameAmmo (func_808305BC)
+    /* 0x246 */ char unk_246[0x4];
+    /* 0x24A */ int16_t aButtonAlpha; // PlayActionIcon_Update fades the A button toward it; not run
+    /* 0x24C */ char unk_24C[0x14];
+    /* 0x260 */ s16 dungeonSceneIndex; // mm's interfaceCtx.dungeonSceneIndex (Map_InitRoomData)
+    /* 0x262 */ s16 mapRoomNum;        // mm's interfaceCtx.mapRoomNum
+    /* 0x264 */ char unk_264[0x2];
+    /* 0x266 */ u8 minigameState; // mm's interfaceCtx.minigameState: MINIGAME_STATE_*
+    /* 0x267 */ char unk_267[0x5];
+    /* 0x26C */ u8 unk_26C; // EnMttag's Init sets it
+    /* 0x26D */ char unk_26D[0x1];
+    /* 0x26E */ u16 perfectLettersOn; // mm's interfaceCtx.perfectLettersOn
+} InterfaceContext;                   // size = 0x270 (at least)
+
 typedef struct PlayState {
     /* 0x0000 */ GameState state;
     /* 0x0094 */ char unk_0094[0x6C];
@@ -265,7 +300,10 @@ typedef struct PlayState {
     /* 0x013E */ char unk_013E[0xA];
     /* 0x0148 */ int16_t sceneNum;
     /* 0x014A */ u8 sceneConfig; // mm's play->sceneConfig (Scene_UpdateRoomAnims)
-    /* 0x014B */ char unk_014B[0xAD];
+    /* 0x014B */ char unk_014B[0x9];
+    /* 0x0154 */ void* sceneSegment; // mm's sceneSegment: the scene info file (FUN_0014f3e4)
+    /* 0x0158 */ void* unk_0158;     // the scene archive (FUN_0014f3fc)
+    /* 0x015C */ char unk_015C[0x9C];
     /* 0x01F8 */ View view; // the eye is where the frame is drawn from (docs/actors.md)
     /* 0x02A0 */ char unk_02A0[0x134];
     /* 0x03D4 */ MtxF billboardMtxF;
@@ -294,34 +332,17 @@ typedef struct PlayState {
     /* 0x26A0 */ SoundSource soundSources[SOUND_SOURCE_COUNT];
     /* 0x27E0 */ char unk_27E0[0x140C];
     /* 0x3BEC */ SaveWriter saveWriter; // a statue's save (docs/save.md)
-    /* 0x3C00 */ char unk_3C00[0x4420];
+    /* 0x3C00 */ char unk_3C00[0x10];
+    /* 0x3C10 */ Unk198690 skyboxCtx; // mm's skyboxCtx: FUN_0014de64 (0x14DE64) loads rom:/kankyo/sky.gar.lzs into it
     /* 0x8020 */ MessageContext msgCtx;
-    /* 0x8648 */ char unk_8648[0x2];       // unverified: may be the end of msgCtx (z3Dmessage.h)
-    /* 0x864A */ uint16_t aButtonDoAction; // DO_ACTION_*: the A button's word (docs/hud.md)
-    /* 0x864C */ char unk_864C[0x8];
-    /* 0x8654 */ uint16_t bButtonPlayerDoActionActive; // mm's interfaceCtx field (Inventory_GetBtnBItem)
-    /* 0x8656 */ s16 bButtonPlayerDoAction;            // mm's interfaceCtx field: B's word while it is active
-    /* 0x8658 */ char unk_8658[0x2];
-    /* 0x865A */ s16 bButtonInterfaceDoActionActive; // mm's interfaceCtx field (EnTrt_EndInteraction)
-    /* 0x865C */ s16 bButtonInterfaceDoAction;       // mm's interfaceCtx field
-    /* 0x865E */ char unk_865E[0xA];
-    /* 0x8668 */ int16_t minigamePoints; // mm's interfaceCtx.minigamePoints (EffectSsExtra_Update)
-    /* 0x866A */ char unk_866A[0x2];
-    /* 0x866C */ uint16_t minigameAmmo; // mm's interfaceCtx.minigameAmmo (func_808305BC)
-    /* 0x866E */ char unk_866E[0x4];
-    /* 0x8672 */ int16_t aButtonAlpha; // PlayActionIcon_Update fades the A button toward it; not run
-    /* 0x8674 */ char unk_8674[0x1A];
-    /* 0x868E */ u8 minigameState; // mm's interfaceCtx.minigameState: MINIGAME_STATE_*
-    /* 0x868F */ char unk_868F[0x5];
-    /* 0x8694 */ u8 unk_8694; // EnMttag's Init sets it
-    /* 0x8695 */ char unk_8695[0x1];
-    /* 0x8696 */ u16 perfectLettersOn; // mm's interfaceCtx.perfectLettersOn
+    /* 0x8428 */ InterfaceContext interfaceCtx;
     /* 0x8698 */ char unk_8698[0x10];
     /* 0x86A8 */ u8 unk_86A8; // a message variable's value (FUN_0061312c)
     /* 0x86A9 */ char unk_86A9[0x3];
     /* 0x86AC */ u16 gameOverState; // mm's gameOverCtx.state, where EnItem00_Update reads it (read, not run)
-    /* 0x86AE */ char unk_86AE[0x6];
-    /* 0x86B4 */ Vec3f sunPos; // mm's envCtx.sunPos (ShotSun_UpdateHyliaSun)
+    /* 0x86AE */ char unk_86AE[0x2];
+    /* 0x86B0 */ char unk_86B0[0x4]; // where mm's envCtx starts (FUN_00138420 passes it on)
+    /* 0x86B4 */ Vec3f sunPos;       // mm's envCtx.sunPos (ShotSun_UpdateHyliaSun)
     /* 0x86C0 */ char unk_86C0[0x6];
     /* 0x86C6 */ u8 skyboxDisabled; // mm's envCtx.skyboxDisabled
     /* 0x86C7 */ u8 sunDisabled;    // mm's envCtx.sunDisabled
@@ -416,12 +437,14 @@ typedef struct PlayState {
     /* 0xC45C */ void (*setPlayerTalkAnim)(struct PlayState* play, s32 anim, s32 mode); // anim: an index
     /* 0xC460 */ int16_t playerCsIds[PLAYER_CS_ID_MAX]; // CutsceneEntry indices, by PlayerCsId
     /* 0xC474 */ f32 viewProjectionMtxF[4][4]; // mm's viewProjectionMtxF, 4x4 here (FUN_0019048c reads all of it)
-    /* 0xC4B4 */ char unk_C4B4[0x8];
+    /* 0xC4B4 */ void* unk_C4B4;               // FUN_0021a184 gives it to the rooms' materials
+    /* 0xC4B8 */ char unk_C4B8[0x4];
     /* 0xC4BC */ u32 gameplayFrames; // EnBaguo_EmergeFromUnderground's % 8
     /* 0xC4C0 */ char unk_C4C0[0x8];
     /* 0xC4C8 */ u8 soaringCsOrSoTCsPlaying; // mm's: the Song of Soaring or Song of Time cutscene is playing
     /* 0xC4C9 */ u8 haltAllActors;
-    /* 0xC4CA */ char unk_C4CA[0x6];
+    /* 0xC4CA */ u8 unk_C4CA; // FUN_001c030c gives half of it to 0x193DD4
+    /* 0xC4CB */ char unk_C4CB[0x5];
     /* 0xC4D0 */ u8 roomListCount; // mm's roomList.count
     /* 0xC4D4 */ void* roomList;   // mm's roomList.romFiles
     /* 0xC4D8 */ struct ActorEntry* linkActorEntry;
@@ -456,8 +479,11 @@ typedef struct PlayState {
     /* 0xC860 */ TransitionContext transitionCtx;
     /* 0xCA98 */ char unk_CA98[0x14];
     /* 0xCAAC */ TransitionFade transitionFadeFlash; // drawn by TransitionFade_Draw after the transition
-    /* 0xCAB8 */ char unk_CAB8[0x1EC];
-    /* 0xCCA4 */ s32 unk_CCA4; // MM3D's: how many command lists are being run (FUN_0014d700)
+    /* 0xCAB8 */ char unk_CAB8[0x4];
+    /* 0xCABC */ SceneTableEntry* loadedScene; // mm's loadedScene (0x14D5D4 reads its titleTextId)
+    /* 0xCAC0 */ char unk_CAC0[0x5C];
+    /* 0xCB1C */ Unk157D20 unk_CB1C; // the files the scene waits for
+    /* 0xCCA4 */ s32 unk_CCA4;       // MM3D's: how many command lists are being run (FUN_0014d700)
     /* 0xCCA8 */ char unk_CCA8[0x2];
     /* 0xCCAA */ u16 unk_CCAA;     // MM3D's: Scene_SetExitFade leaves the transition type alone while it is set
     /* 0xCCAC */ uint8_t unk_CCAC; // the screen at 0x63A8AC clears it in its build
@@ -468,8 +494,7 @@ typedef struct PlayState {
     /* 0xCCC0 */ uint8_t unk_CCC0; // the object at 0x63A90C sets it and clears unk_CCC1 in its slots 2 and 3
     /* 0xCCC1 */ uint8_t unk_CCC1;
     /* 0xCCC2 */ char unk_CCC2[0x2];
-    /* 0xCCC4 */ struct UnkPlayCCC4*
-        unk_CCC4; // MM3D's (include/unk_play_ccc4.h): EnJso_FallDownAndTalk hands it to FUN_0020b9ec
+    /* 0xCCC4 */ struct PlayHud* unk_CCC4; // MM3D's (z3Dlayout.h): EnJso_FallDownAndTalk hands it to FUN_0020b9ec
     /* 0xCCC8 */ char unk_CCC8[0x80];
     /* 0xCD48 */ f32 kafeiControlStickMagnitude; // where MM3D keeps EnTest3's file-level sKafeiControlStickMagnitude
     /* 0xCD4C */ s16 kafeiControlStickAngle;     // where MM3D keeps EnTest3's file-level sKafeiControlStickAngle

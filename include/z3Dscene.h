@@ -53,12 +53,15 @@ extern BgCheckSceneSubdiv sBgCheckSceneSubdiv[BGCHECK_SCENE_SUBDIV_COUNT]; // 0x
 #define SCENE_TABLE_COUNT 117
 
 typedef struct SceneTableEntry {
-    /* 0x00 */ char unk_00[0x8];
-    /* 0x08 */ char infoPath[0x34];
-    /* 0x3C */ char archivePath[0x34];
+    /* 0x00 */ char infoPath[0x30];
+    /* 0x30 */ u32 infoSize;
+    /* 0x34 */ char archivePath[0x30];
+    /* 0x64 */ u32 archiveSize;
+    /* 0x68 */ u16 titleTextId; // mm's
+    /* 0x6A */ char unk_6A[0x6];
 } SceneTableEntry; // size = 0x70
 
-extern SceneTableEntry gSceneTable[SCENE_TABLE_COUNT]; // 0x0069B340
+extern SceneTableEntry gSceneTable[SCENE_TABLE_COUNT]; // 0x0069B348
 
 // A scene or room file's commands: a list that FUN_00160bc4 runs up to code 0x14, each through its handler in
 // D_00692758. From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64scene.h, as far as the matched handlers read

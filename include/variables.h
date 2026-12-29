@@ -468,6 +468,8 @@ extern u8 sWaitingCutsceneList[16];        // 0x0079BBA8
 extern const u8 DAT_00620760[];            // 0x00620760: each entrance scene's region (FUN_00595e70)
 extern const s32 DAT_00620c38[];           // 0x00620C38: the regions of the fairy fountain's spawns, by curSpawn % 5
 
+typedef f32 (*Unk7C45E0Func)(f32);
+extern Unk7C45E0Func D_007C45E0[128]; // 0x7C45E0: the curve functions, by number (FUN_001c6830)
 #ifdef __cplusplus
 }
 #endif

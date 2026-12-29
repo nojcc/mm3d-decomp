@@ -2,6 +2,7 @@
 /* FUN_00196a58 (0x196A58): hands FUN_001b8b3c an area's size and those of two textures, in blocks of eight pixels; the
  * second texture may be missing. Written from the game's code; no assert string names the file. */
 #include "global.h"
+#include "unk_1b8b3c.h"
 
 typedef struct Unk196A58 {
     /* 0x00 */ char unk_00[0x8];
@@ -12,7 +13,7 @@ typedef struct Unk196A58 {
     /* 0x4C */ char* texture2; // may be NULL
     /* 0x50 */ char unk_50[0x8];
     /* 0x58 */ u32 unk_58;
-    /* 0x5C */ u32 unk_5C; // what FUN_001b8b3c fills in from here on
+    /* 0x5C */ Unk1B8B3C unk_5C; // what FUN_001b8b3c fills in
 } Unk196A58;
 
 extern "C" {

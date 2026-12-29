@@ -64,8 +64,8 @@ Scene command 0x03 (`Scene_CommandCollisionHeader`, 0x48AD28) calls it; the name
   with the usual grid. `BgCheck_InitializeStaticLookup` (0x2B8BAC) fills it as OoT3D's does
   (cells at least 150 long, grown by 50), and `StaticLookup_AddPolyToSSList` (0x43AAA8) takes
   a node without looking at the length, so a scene that needs more writes past its list.
-- The scene table `gSceneTable` (0x69B340) has 117 entries of 0x70 bytes, the scene file's
-  path at +0x08 and its archive's at +0x3C; the index is the scene id (45 `z2_00keikoku`,
+- The scene table `gSceneTable` (0x69B348) has 117 entries of 0x70 bytes, the scene file's
+  path at +0x00 and its archive's at +0x34; the index is the scene id (45 `z2_00keikoku`,
   111 `z2_clocktower`).
 - These addresses are USA 1.1's. In the 1.0 layout the routine is at 0x29B738 and the
   command at 0x48ABD0; the tables are at the same addresses.

@@ -17,7 +17,7 @@ typedef struct EquipmentData {
 typedef struct PermanentSceneFlags {
     /* 0x00 */ char unk_00[0x14];
     /* 0x14 */ uint32_t unk_14; // varies by scene (mm: for dungeons, the floors visited)
-    /* 0x18 */ char unk_18[0x4];
+    /* 0x18 */ uint32_t rooms;  // mm's rooms: a bit by room visited
     /* 0x1C */ uint32_t unk_1C; // bits tested by FUN_004e478c
 } PermanentSceneFlags;          // size = 0x20
 
@@ -217,6 +217,7 @@ typedef struct RespawnData {
 
 // CommonData.sunsSongState; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64save.h.
 #define SUNSSONG_INACTIVE 0
+#define SUNSSONG_SPEED_TIME 2
 
 // mm's MagicState (gCommonData.magicState).
 #define MAGIC_STATE_IDLE 0
@@ -295,7 +296,8 @@ typedef struct CommonData {
     /* 0x1374A */ uint16_t nextHudVisibility; // set for a frame when the HUD is asked to change
     /* 0x1374C */ uint16_t hudVisibility;     // HUD_VISIBILITY_*
     /* 0x1374E */ uint16_t hudVisibilityTimer;
-    /* 0x13750 */ char unk_13750[0x4];
+    /* 0x13750 */ char unk_13750[0x2];
+    /* 0x13752 */ uint16_t mapIndex;                // mm's gSaveContext.mapIndex
     /* 0x13754 */ uint16_t dungeonSceneSharedIndex; // mm's gSaveContext.dungeonSceneSharedIndex: strayFairies' index
     /* 0x13756 */ char unk_13756[0x7];
     /* 0x1375D */ uint8_t cutsceneTrigger; // the N64 game's gSaveContext.cutsceneTrigger (Cutscene_IsPlaying)

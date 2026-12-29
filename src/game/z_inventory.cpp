@@ -86,11 +86,11 @@ s32 Inventory_GetBtnBItem(PlayState* play) {
     } else if (gCommonData.save.bButtonStatus == BUTTON_DISABLED) {
         return ITEM_NONE;
     } else if (BUTTON_ITEM_EQUIP(CUR_FORM, EQUIP_BUTTON_B) == ITEM_NONE) {
-        if (play->bButtonPlayerDoActionActive && (play->bButtonPlayerDoAction != 0)) {
+        if (play->interfaceCtx.bButtonPlayerDoActionActive && (play->interfaceCtx.bButtonPlayerDoAction != 0)) {
             if (gCommonData.save.unk_0000 != 20) {
-                return play->bButtonPlayerDoAction;
+                return play->interfaceCtx.bButtonPlayerDoAction;
             }
-            if (play->bButtonPlayerDoAction == 38) {
+            if (play->interfaceCtx.bButtonPlayerDoAction == 38) {
                 return 77;
             }
         }

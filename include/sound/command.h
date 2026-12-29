@@ -5,6 +5,7 @@
 #define MM3D_SOUND_COMMAND_H
 
 #include "global.h"
+#include "unk_15cc28.h"
 
 struct SoundCommand {
     /* 0x00 */ SoundCommand* next;
@@ -19,8 +20,10 @@ struct SoundCommandList {
     SoundCommandList();  // 0x155CFC
     ~SoundCommandList(); // 0x16BC98
 
-    /* 0x000 */ char unk_000[0xB4];
-    /* 0x0B4 */ char unk_0B4[0xB8]; // the queue of finished batches
+    /* 0x000 */ Unk15CC28 unk_000; // the queue of batches sent off
+    /* 0x034 */ char unk_034[0x80];
+    /* 0x0B4 */ Unk15CC28 unk_0B4; // the queue of finished batches
+    /* 0x0E8 */ char unk_0E8[0x84];
     /* 0x16C */ SoundCommand* first;
     /* 0x170 */ SoundCommand* last;
     /* 0x174 */ s32 batch;     // the number the next batch gets
@@ -41,6 +44,8 @@ s32 FUN_0017d1bc(SoundCommandList* self, SoundCommand* command); // 0x17D1BC: ad
 u32* FUN_00155bf8(SoundCommandList* self, u32 wordCount);        // 0x155BF8: words from the ring, NULL if too few
 s32 FUN_00166600(SoundCommandList* self, s32 wait);              // 0x166600: sends the batch off; its number
 void FUN_00166718(SoundCommandList* self, s32 batch);            // 0x166718: waits until the batch is finished
+void FUN_00194598(SoundCommandList* self);                       // 0x194598: runs the batches sent off
+void FUN_001b4f34(SoundCommand* command);                        // 0x1B4F34
 SoundCommand* FUN_0015ccb4(void* queue); // 0x15CCB4: takes the oldest batch from the queue, waiting for one
 void FUN_00155c90(void* self);           // 0x155C90: collects the finished command lists
 }

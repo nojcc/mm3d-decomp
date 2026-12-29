@@ -20,8 +20,8 @@ static inline void EndInteraction(EnSob1* self, PlayState* play) {
     self->stickLeftPrompt.isEnabled = false;
     self->stickRightPrompt.isEnabled = false;
     player->stateFlags2 &= ~0x20000000;
-    play->bButtonInterfaceDoActionActive = 0;
-    play->bButtonInterfaceDoAction = 0;
+    play->interfaceCtx.bButtonInterfaceDoActionActive = 0;
+    play->interfaceCtx.bButtonInterfaceDoAction = 0;
     self->actionFunc = EnSob1_Idle;
 }
 

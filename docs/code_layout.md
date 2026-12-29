@@ -9,7 +9,7 @@
 | | |
 |---|---|
 | `.text` | `0x00100000`-`0x0061d000` (5361664 bytes) |
-| Functions | 17615 (17349 ARM, 266 Thumb), 5361644 bytes |
+| Functions | 17618 (17352 ARM, 266 Thumb), 5361644 bytes |
 | Source files named by location strings | 106 |
 | Files with an anchored function | 106 |
 
@@ -30,7 +30,7 @@ end buckets addresses only to help plan where to look.
 |---|---|---|---|---|
 | anchored | loads a location string naming the file | 155 | 0.88% | 108652 |
 | helper | called by anchored functions of exactly one file (ARM calls only) | 437 | 2.48% | 86952 |
-| unknown | no evidence | 17023 | 96.64% | 5166040 |
+| unknown | no evidence | 17026 | 96.64% | 5166040 |
 
 Callers of anchored functions are not counted: shared code such as the archive reader is
 called from everywhere, and would be credited to whichever file happened to call it.
@@ -77,7 +77,7 @@ called from everywhere, and would be credited to whichever file happened to call
 | `0x00180000`-`0x00190000` | 146 | 2 | `z_kankyo.cpp` (1), `z_sram.cpp` (1) |
 | `0x00190000`-`0x001a0000` | 312 | 2 | `Luminary.cpp` (1), `VRBox.cpp` (1) |
 | `0x001a0000`-`0x001b0000` | 299 | 0 | none |
-| `0x001b0000`-`0x001c0000` | 218 | 1 | `HintMovieManager.cpp` (1) |
+| `0x001b0000`-`0x001c0000` | 221 | 1 | `HintMovieManager.cpp` (1) |
 | `0x001c0000`-`0x001d0000` | 301 | 0 | none |
 | `0x001d0000`-`0x001e0000` | 244 | 1 | `ObjectBankArchive.cpp` (1) |
 | `0x001e0000`-`0x001f0000` | 151 | 0 | none |

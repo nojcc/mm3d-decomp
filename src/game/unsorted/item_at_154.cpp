@@ -4,16 +4,11 @@
  * opposite test orders the two conditional instructions the other way. Written from the game's code: no zeldaret
  * counterpart. No assert string names the file, so the name is a placeholder. */
 #include "global.h"
+#include "grezzo/class_0063ab30.h"
 
-typedef struct Unk1B41E4 {
-    /* 0x000 */ char unk_000[0x154];
-    /* 0x154 */ void** items;
-    /* 0x158 */ s32 count;
-} Unk1B41E4;
-
-extern "C" void* FUN_001b41e4(Unk1B41E4* self, s32 index) {
-    if (self->count <= index) {
+extern "C" void* FUN_001b41e4(Unk63AB30* self, s32 index) {
+    if (self->entryCount <= index) {
         return NULL;
     }
-    return self->items[index];
+    return self->entries[index];
 }

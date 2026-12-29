@@ -67,10 +67,8 @@ typedef struct MessageContext {
     /* 0x3E2 */ s16 unk_3E2; // MM3D's: Message_BombersNotebookQueueEvent's third argument, unless -1
     /* 0x3E4 */ char unk_3E4[0x1E];
     /* 0x402 */ u8 unk_402; // OcarinaScreen_Update plays its closing sound while it is set
-    /* 0x403 */ char unk_403[0x225];
-} MessageContext; // size = 0x628: unverified. Matched code checks only firstChoicePrice's word at 0x388 and
-                  // PlayState's aButtonDoAction at 0x864A; whether the two bytes at PlayState 0x8648 end this
-                  // struct or start PlayState's next field is not known.
+    /* 0x403 */ char unk_403[0x5];
+} MessageContext; // size = 0x408: PlayState's interfaceCtx starts right after it
 
 #define MSGMODE_NONE 0              // MessageContext.msgMode: no message
 #define MSGMODE_TEXT_START 1        // mm's: a message is starting (Message_StartTextbox)

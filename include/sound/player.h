@@ -147,6 +147,8 @@ struct Unk5D4138 {
     /* 0x58 */ s8 unk_58; // set: a new player needs more than the lowest priority, not as much
 };
 
+extern "C" void FUN_00193dd4(Unk193F34* player,
+                             s32 value); // 0x193DD4: sets unk_A0, and unk_96 to whether it is positive
 extern "C" void FUN_005d416c(Unk193F34* player, Unk5D4138* settings); // 0x5D416C: the player has no settings any more
 
 // Memory a player keeps for its caller.
