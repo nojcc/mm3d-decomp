@@ -1,6 +1,7 @@
 /* armcc 5.04 b82 matched TU. */
 /* The class at vtable 0x63A5D0 (include/grezzo/class_0063a5d0.h), a screen. No assert string names the file, so the
- * name is a placeholder (docs/grezzo_classes.md). No zeldaret counterpart. */
+ * name is a placeholder (docs/grezzo_classes.md). No zeldaret counterpart. FUN_005bc0fc (0x5BC0FC) finds a layout
+ * among its cells; the slots of its second vtable call it, the third through 0x5BBE34 (0x5BBE5C). */
 #include "grezzo/class_0063a5d0.h"
 
 void Unk63A5D0::vfunc_08() {
@@ -67,4 +68,50 @@ void Unk63A5D0::vfunc_28(UiScreenContext* context) {
 
 Vec3f* Unk63A5D0::vfunc_4C(s32 column, s32 row) {
     return &cellPositions[row][column];
+}
+
+#ifdef NON_MATCHING
+// 4 words off: the held button and arg3 have each other's register (0x6150D8, 0x6150E4). It matches with the tests in
+// an inline function that nothing shows the game has, which is steering (CONTRIBUTING section 6).
+bool Unk63A5D0::vfunc_04(UiStateLayout* button, f32 x, f32 y, bool arg3, UiScreenContext* context) {
+    // Read before the cells are searched (0x6150E4).
+    UiStateLayout* held = GetHeldButton();
+
+    if (!FUN_005bc0fc(this, button, NULL, NULL) && arg3 && held == button) {
+        button->SetState(2);
+        return true;
+    }
+    return false;
+}
+#endif
+
+extern "C" {
+
+s32 FUN_005bc0fc(Unk63A5D0* self, UiLayout* layout, s32* column, s32* row) {
+    s32 i;
+
+    for (i = 0; i < 20; i++) {
+        if (self->unk_5C[i] == layout) {
+            if (column != NULL) {
+                *column = i % 5;
+            }
+            if (row != NULL) {
+                *row = i / 5;
+            }
+            return true;
+        }
+    }
+    for (i = 0; i < 4; i++) {
+        if (self->unk_4C[i] == layout) {
+            if (column != NULL) {
+                *column = 5;
+            }
+            if (row != NULL) {
+                *row = i;
+            }
+            return true;
+        }
+    }
+    return false;
+}
 }

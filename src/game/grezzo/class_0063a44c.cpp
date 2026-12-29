@@ -2,10 +2,11 @@
 /* Unk63A44C's constructor (include/grezzo/class_0063a44c.h). No assert string names the file, so the name is a
  * placeholder (docs/grezzo_classes.md). No zeldaret counterpart. The destructor is not defined here, so this file
  * does not emit the vtable.
- * FUN_001129ac (0x1129AC) updates the models of the eight queues, and their drawers, the first six with one set of
- * matrices and the last two with the other; Graph_DrawFrame calls it (0x106C04). FUN_00112af4 (0x112AF4) frees what
- * FUN_001078ac makes; the destructor calls it. ~Unk1F202C does nothing, and armlink made its two calls NOPs (0x112C44,
- * 0x112C78). Both are written from the game's code. */
+ * FUN_001129ac (0x1129AC) updates the drawers and models of the eight queues: the drawers of the first six with one set
+ * of two matrices and a vector, those of the last two with the other; Graph_DrawFrame calls it (0x106C04). FUN_00112af4
+ * (0x112AF4) frees what FUN_001078ac makes; the destructor calls it. The call on each sampler is a NOP in the game
+ * (0x112C44, 0x112C78), and what it called cannot be told: RemovedCall (symbols/removed.csv). Both are written from the
+ * game's code. */
 #include "grezzo/class_0063a44c.h"
 
 Unk63A44C::Unk63A44C() {
@@ -85,14 +86,14 @@ void FUN_00112af4(Unk63A44C* self) {
     }
     for (i = 0; i < BOARD_COUNT; i++) {
         if (self->samplers[i] != NULL) {
-            self->samplers[i]->~Unk1F202C();
+            RemovedCall(self->samplers[i]);
             FUN_001dace8(D_0072F7F0, self->samplers[i]);
             self->samplers[i] = NULL;
         }
     }
     for (i = 0; i < BOARD_COUNT; i++) {
         if (self->samplers2[i] != NULL) {
-            self->samplers2[i]->~Unk1F202C();
+            RemovedCall(self->samplers2[i]);
             FUN_001dace8(D_0072F7F0, self->samplers2[i]);
             self->samplers2[i] = NULL;
         }

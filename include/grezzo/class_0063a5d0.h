@@ -1,5 +1,5 @@
 // The class whose vtable address point is 0x63A5D0 (header at 0x63A5C8). No assert string names it. A screen deriving
-// from Unk63A8AC, with a layout at +0x28, two layout animation players and up to 20 more layouts. The screen at
+// from Unk63A8AC, with a layout at +0x28, two layout animation players and the layouts of its cells. The screen at
 // 0x63A650 has the same shape.
 #ifndef MM3D_CLASS_0063A5D0_H
 #define MM3D_CLASS_0063A5D0_H
@@ -31,10 +31,16 @@ struct Unk63A5D0 : Unk63A8AC, UiButtonListener {
     /* 0x38 */ char unk_38[0x4];
     /* 0x3C */ UiAnim* unk_3C; // what vfunc_28 plays on unk_40, unless it is playing it already
     /* 0x40 */ UiAnimPlayer* unk_40;
-    /* 0x44 */ char unk_44[0x18];
-    /* 0x5C */ UiLayout* unk_5C[20]; // queue 5, order 2
+    /* 0x44 */ char unk_44[0x8];
+    /* 0x4C */ UiStateLayout* unk_4C[4]; // the cells of column 5, by row (0x5BC16C to 0x5BC1E0)
+    /* 0x5C */ UiLayout* unk_5C[20];     // queue 5, order 2: the cells of columns 0 to 4
     /* 0xAC */ char unk_AC[0x50];
     /* 0xFC */ Vec3f cellPositions[4][6]; // by row and column; slot 19 gives one
 };
+
+extern "C" {
+// 0x5BC0FC: whether layout is one of the screen's cells, and which
+s32 FUN_005bc0fc(Unk63A5D0* self, UiLayout* layout, s32* column, s32* row);
+}
 
 #endif

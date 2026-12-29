@@ -2,6 +2,7 @@
 /* The sound driver's setters on its records (include/unk_voices.h), each of which marks what it changed:
  *   0x17AEE0, 0x17AF24, 0x17B150   a halfword of the main record; the second is at most 0x8000, the third 0 or 1
  *   0x1B4840                       the fields its flags name, in one of the main record's two parts
+ *   0x1B4994                       the same, in one of its two longer parts
  *   0x1DE1BC                       only the mark 0x10 of a voice's data
  * They do nothing when FUN_001c12b0 returns 0. FUN_001d615c (0x1D615C) and FUN_001d6308 (0x1D6308) update every
  * voice. Written from the game's code. */
@@ -70,6 +71,47 @@ bool FUN_001b4840(UnkVoices* self, s32 index, UnkVoiceMainPart* part) {
         record->flags |= 0x400;
     } else if (index == 1) {
         record->flags |= 0x800;
+    }
+    return true;
+}
+
+bool FUN_001b4994(UnkVoices* self, s32 index, UnkVoiceMainLongPart* part) {
+    if (!FUN_001c12b0()) {
+        return false;
+    }
+    UnkVoiceMain* record = self->main[self->mainIndex];
+    UnkVoiceMainData* data = &record->data;
+
+    if (part->flags & 1) {
+        data->longParts[index].unk_02 = part->unk_02;
+    }
+    if (part->flags & 4) {
+        data->longParts[index].unk_06 = part->unk_06;
+        data->longParts[index].unk_1C = part->unk_1C;
+        data->longParts[index].unk_1E = part->unk_1E;
+        data->longParts[index].unk_20 = part->unk_20;
+        data->longParts[index].unk_22 = part->unk_22;
+        data->longParts[index].unk_24 = part->unk_24;
+        data->longParts[index].unk_26 = part->unk_26;
+        data->longParts[index].unk_28 = part->unk_28;
+        data->longParts[index].unk_2A = part->unk_2A;
+        data->longParts[index].unk_2C = part->unk_2C;
+        data->longParts[index].unk_2E = part->unk_2E;
+        data->longParts[index].unk_30 = part->unk_30;
+        data->longParts[index].unk_32 = part->unk_32;
+    }
+    if (part->flags & 2) {
+        data->longParts[index].unk_08 = part->unk_08;
+        data->longParts[index].unk_0C = part->unk_0C;
+        data->longParts[index].unk_10 = part->unk_10;
+        data->longParts[index].unk_14 = part->unk_14;
+        data->longParts[index].unk_18 = part->unk_18;
+    }
+    data->longParts[index].flags |= part->flags;
+    if (index == 0) {
+        record->flags |= 0x1000;
+    } else if (index == 1) {
+        record->flags |= 0x2000;
     }
     return true;
 }

@@ -3,7 +3,8 @@
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Fsn/z_en_fsn.c.
  * EnFsn_HandleConversationBackroom. `this` is `self`. FUN_002dd394, FUN_003208fc and FUN_00355fc0 call it where mm's
  * three callers do. MM3D's: it also queues the notebook event 72, which isn't identified (0x333B7C to 0x333B88), each
- * notebook call has a third argument, -1, and func_001F3D5C gives what mm reads with INV_CONTENT (0x333AE8). */
+ * notebook call has a third argument, -1 (0x333B6C, 0x333B7C, 0x333BA0, 0x333BB8), and func_001F3D5C gives what mm
+ * reads with INV_CONTENT (0x333AE8). */
 #include "game/actors/En_Fsn/z_en_fsn.h"
 
 extern "C" {

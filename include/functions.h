@@ -1951,6 +1951,7 @@ s32 FUN_0012384c(void);                                       // 0x12384C
 void FUN_00124784(void* arg);                                 // 0x124784
 void FUN_00192bdc(void* arg);                                 // 0x192BDC
 void FUN_001c12c0(s32* year, s32* month, s32* day, s32 days); // 0x1C12C0
+s32 FUN_00141818(s32 size, u32 type);                         // 0x141818
 u32 FUN_00136240(struct Unk136240* self);                     // 0x136240
 void nngxBindCmdlist(u32 list);                               // 0x1369F4
 void nngxRunCmdlist(void);
@@ -2168,7 +2169,6 @@ void FUN_0059c0d4(struct Player* player, struct ModelMaterial* material, Vec3f* 
 // Decodes sampleCount samples of one frame. Read only as far as its arguments (308 bytes).
 void FUN_005c753c(const u8* frame, s16* out, s16* history, const s16* coefs, s32 sampleCount); // 0x5C753C
 void FUN_005c7760(void* voice, s32 mode);                                                      // 0x5C7760
-s32 FUN_005bc0fc(void* self, void* window, s32* outColumn, s32* outRow);                       // 0x5BC0FC
 void FUN_001d9928(struct UnkVoices* voices, u8 id);                                            // 0x1D9928
 void FUN_001d9a30(struct UnkVoices* voices, u8 id);                                            // 0x1D9A30
 void FUN_00224794(Vec3f* pos, u32 sfxId, f32 arg2, f32 arg3);                                  // 0x224794

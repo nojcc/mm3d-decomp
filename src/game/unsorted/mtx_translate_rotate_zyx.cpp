@@ -1,8 +1,9 @@
 /* armcc 5.04 b82 matched TU. */
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/code/sys_matrix.c.
- * FUN_0046bcc8 is mm's Matrix_TranslateRotateZYX on a matrix of the caller's, which has three rows: the lines for mm's
- * fourth are gone. */
+ * FUN_0046bcc8 is mm's Matrix_TranslateRotateZYX on a matrix of the caller's (in r0, 0x46BCCC), which has three rows:
+ * the lines for mm's fourth are gone (the third row's last store, 0x46BDC0, is followed by the rot->y test, 0x46BDC4).
+ */
 #include "global.h"
 
 extern "C" {
