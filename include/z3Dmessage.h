@@ -2,6 +2,7 @@
 #ifndef MM3D_Z3DMESSAGE_H
 #define MM3D_Z3DMESSAGE_H
 
+#include "grezzo/class_0063c128.h"
 #include "types.h"
 
 // The play state's message context (PlayState +0x8020); the N64 game's MessageContext, as far as
@@ -256,19 +257,21 @@ typedef struct MessageMgr {
     /* 0x01C */ struct Unk1457AC unk_1C;
     /* 0x028 */ s32 language; // FUN_0017ea60 picks a message's entry by it
     /* 0x02C */ MessageWindow* window;
-    /* 0x030 */ struct UiLayout* layout; // "Joker.Main.Telop"; Play_UiUpdated runs UiLayout_Calc on it
-    /* 0x034 */ char unk_034[0x4];
+    /* 0x030 */ struct UiLayout* layout;            // "Joker.Main.Telop"; Play_UiUpdated runs UiLayout_Calc on it
+    /* 0x034 */ class LayoutManager* layoutManager; // window and layout are made from it (FUN_00135790)
     /* 0x038 */ char
-        messageSet[0x4C]; // an Unk63D224 (include/grezzo/class_0063d224.h), which UiWidget_SetMessage fills
-    /* 0x084 */ char unk_084[0x2C];
-    /* 0x0B0 */ void* heap; // the files' buffers come from it
-    /* 0x0B4 */ char unk_0B4[0x4];
-    /* 0x0B8 */ uint32_t unk_0B8[16];  // a ring, read by FUN_006130ec
-    /* 0x0F8 */ char unk_0F8[4][0x40]; // a ring of buffers, handed out by FUN_00612f94
-    /* 0x1F8 */ int32_t unk_1F8;       // FUN_001d86a4 sets it and unk_1FC
-    /* 0x1FC */ int32_t unk_1FC;       // unk_0B8's next
-    /* 0x200 */ int32_t unk_200;       // FUN_001d8698 sets it and unk_204
-    /* 0x204 */ int32_t unk_204;       // unk_0F8's next
+        messageSet[0x4C];          // an Unk63D224 (include/grezzo/class_0063d224.h), which UiWidget_SetMessage fills
+    /* 0x084 */ Unk63C128 unk_084; // unk_10's
+    /* 0x098 */ Unk63C128 unk_098; // unk_1C's
+    /* 0x0AC */ void* unk_0AC;     // from heap too
+    /* 0x0B0 */ void* heap;        // the files' buffers come from it
+    /* 0x0B4 */ u8 unk_0B4;
+    /* 0x0B8 */ uint32_t unk_0B8[16];   // a ring, read by FUN_006130ec
+    /* 0x0F8 */ wchar_t unk_0F8[4][32]; // a ring of buffers, handed out by FUN_00612f94
+    /* 0x1F8 */ int32_t unk_1F8;        // FUN_001d86a4 sets it and unk_1FC
+    /* 0x1FC */ int32_t unk_1FC;        // unk_0B8's next
+    /* 0x200 */ int32_t unk_200;        // FUN_001d8698 sets it and unk_204
+    /* 0x204 */ int32_t unk_204;        // unk_0F8's next
     /* 0x208 */ uint32_t unk_208;
 } MessageMgr;
 
@@ -278,6 +281,10 @@ extern "C" {
 
 MessageMgr* MessageMgr_Get(void);    // 0x1C4FC8
 void FUN_00116528(MessageMgr* self); // 0x116528: not read yet; FUN_00116258 calls it when a game state ends
+void FUN_001455c8(MessageMgr* self); // 0x1455C8: lets go of its layouts, files and buffers, and clears its rings
+void FUN_00145588(MessageMgr* self); // 0x145588: empties unk_0F8's current buffer and clears unk_200 and unk_204
+void FUN_00608be0(MessageMgr* self); // 0x608BE0: fills unk_0B8 with 0x7FFFFFFF and clears unk_1F8 and unk_1FC
+void FUN_00135690(MessageMgr* self, s32 value);     // 0x135690: puts a value in unk_0B8
 void FUN_001d8698(MessageMgr* self, int32_t value); // 0x1D8698: sets unk_200 and unk_204
 void FUN_001d86a4(MessageMgr* self, int32_t value); // 0x1D86A4: sets unk_1F8 and unk_1FC
 // Sets the window's mode (mm's msgCtx.msgMode); MSGMODE_TEXT_CLOSING (0x43) closes it instead. 5 callers.

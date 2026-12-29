@@ -5,7 +5,7 @@
 
 extern "C" {
 
-void FUN_00412c0c(PlayState* play, u16 textId) {
+void FUN_00412c0c(PlayState* play, u16 textId, u8 textBoxPos) {
     Player* player = GET_PLAYER(play);
     MessageContext* msgCtx = &play->msgCtx;
 

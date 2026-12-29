@@ -147,6 +147,8 @@ extern u8 D_006600A2[];
 extern s8 D_00686E10[];
 extern struct InitChainEntry D_006855B4[];
 extern s8 D_00675D38[];
+extern const u8 D_006205FE[];  // what the map screen asks for (FUN_005a1c1c), by index
+extern const u16 D_006207FA[]; // the map screen's messages, by index
 extern const u8 D_00625380[][4];
 extern const s32 D_00622960[4][5]; // the item grid of a new game
 // The index strips and texture coordinates func_0014E060 fills in for the effects.

@@ -13,10 +13,9 @@ extern const char D_0011DBEC[];
 extern const s32 D_00626260[];
 
 extern "C" {
-s32 FUN_00146398(void* table, s32 index);         // 0x146398
-s32 FUN_001463ac(void* table, s32 index);         // 0x1463AC
-s32 FUN_0014640c(void* table, s32 index);         // 0x14640C
-void FUN_00135690(MessageMgr* msgMgr, s32 value); // 0x135690
+s32 FUN_00146398(void* table, s32 index); // 0x146398
+s32 FUN_001463ac(void* table, s32 index); // 0x1463AC
+s32 FUN_0014640c(void* table, s32 index); // 0x14640C
 }
 
 struct Unk63A9F4 {

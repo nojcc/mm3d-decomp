@@ -2,18 +2,11 @@
 /* FUN_00334154 (0x334154): sets up its collider and its object, and is removed before a week event. FUN_00377170
  * (0x377170): sets up its collider and its object, and is removed without the object. Written from the game's code. */
 #include "global.h"
-
-typedef struct Unk334154 {
-    /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0xCAC];
-    /* 0xEA4 */ ColliderCylinder collider;
-    /* 0xEFC */ char unk_EFC[0x8];
-    /* 0xF04 */ s8 objectSlot;
-} Unk334154;
+#include "game/actors/En_Invadepoh/z_en_invadepoh.h"
 
 extern "C" {
 
-void FUN_00334154(Unk334154* self, PlayState* play) {
+void FUN_00334154(EnInvadepoh* self, PlayState* play) {
     Actor_ProcessInitChain(&self->actor, D_0067A120);
     self->actor.update = FUN_00515fc4;
     Actor_ChangeCategory(play, &play->actorCtx, &self->actor, 4);
@@ -31,7 +24,7 @@ void FUN_00334154(Unk334154* self, PlayState* play) {
     play->unk_10FCC = &self->actor;
 }
 
-void FUN_00377170(Unk334154* self, PlayState* play) {
+void FUN_00377170(EnInvadepoh* self, PlayState* play) {
     Actor_ProcessInitChain(&self->actor, D_0067A108);
     self->actor.update = FUN_00510dc4;
     Collider_InitCylinder(play, &self->collider);

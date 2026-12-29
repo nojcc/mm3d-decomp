@@ -4,7 +4,9 @@
  * EnInvadepoh_ModelInfo_Update, with EnInvadepoh_ModelInfo_UpdateFaceAnim inlined. FUN_00388814 is mm's
  * Math_Vec3f_ToVec3s here.
  * FUN_0033440c is mm's EnInvadepoh_Romani_Destroy: entries 4, 5, 7, 8 and 9 of the destroy table at 0x67A170 (called
- * by 0x45A318), its places in mm's sDestroyFuncs. MM3D also destroys the FaceAnimations at +0xCB0 (FUN_001fdb54). */
+ * by 0x45A318), its places in mm's sDestroyFuncs. MM3D also destroys the FaceAnimations at +0xCB0 (FUN_001fdb54).
+ * FUN_004d2f84 is mm's EnInvadepoh_SilentRomani_SetupIdle, with FUN_001f7488 for Rand_S16Offset and the animation
+ * given by index (0x4D3084). */
 #include "game/actors/En_Invadepoh/z_en_invadepoh.h"
 
 extern "C" {
@@ -56,5 +58,43 @@ void EnInvadepoh_ModelInfo_Update(EnInvadepohModelInfo* modelInfo) {
 void FUN_0033440c(EnInvadepoh* self, PlayState* play) {
     Collider_DestroyCylinder(play, &self->collider);
     FUN_001fdb54(&self->faceAnims);
+}
+
+void FUN_004d2f84(EnInvadepoh* self) {
+    EnInvadepohModelInfo* modelInfo = &self->modelInfo;
+    f32 rand = Rand_ZeroOne();
+
+    self->timer = FUN_001f7488(150, 150);
+
+    if (rand < 0.5f) {
+        self->silentRomaniStareState = SILENT_ROMANI_STARE_STATE_STARE_AT_NEARBY_PLAYER;
+        Math_Vec3s_Copy(&modelInfo->headRotTarget, &gZeroVec3s);
+        modelInfo->headRotStepScale = 0.1f;
+        modelInfo->headRotMaxStep = 0x3E8;
+    } else if (rand < 0.75f) {
+        self->silentRomaniStareState = SILENT_ROMANI_STARE_STATE_STARE_RANDOM_FAST;
+        modelInfo->headRotTarget.x = FUN_001f7488(0, 0x7D0);
+        modelInfo->headRotTarget.y = 0;
+        modelInfo->headRotTarget.z = 0;
+        modelInfo->headRotStepScale = 0.06f;
+        modelInfo->headRotMaxStep = 0x3E8;
+    } else if (rand < 0.8f) {
+        self->silentRomaniStareState = SILENT_ROMANI_STARE_STATE_STARE_RANDOM_MEDIUM;
+        modelInfo->headRotTarget.x = FUN_001f7488(-0x7D0, 0x7D0);
+        modelInfo->headRotTarget.y = 0;
+        modelInfo->headRotTarget.z = 0;
+        modelInfo->headRotStepScale = 0.05f;
+        modelInfo->headRotMaxStep = 0x3E8;
+    } else {
+        self->silentRomaniStareState = SILENT_ROMANI_STARE_STATE_STARE_RANDOM_SLOW;
+        modelInfo->headRotTarget.x = 0;
+        modelInfo->headRotTarget.y = 0;
+        modelInfo->headRotTarget.z = FUN_001f7488(-0x9C4, 0x1388);
+        modelInfo->headRotStepScale = 0.04f;
+        modelInfo->headRotMaxStep = 0x3E8;
+    }
+
+    Animation_MorphToLoop(&self->skelAnime, (struct AnimationHeader*)5, -10.0f);
+    self->actionFunc = FUN_00445cb8;
 }
 }

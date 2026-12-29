@@ -703,6 +703,8 @@ void FUN_00219ac4(SkelAnime* skelAnime, struct PlayState* play, s32 animIndex, f
 void FUN_0021e194(struct PlayState* play, struct Player* self,
                   s32 movementFlags); // 0x21E194: mm's Player_AnimReplace_Setup
 void FUN_00507e14(struct PlayState* play, struct Player* self, s32 animIndex); // 0x507E14
+// 0x412C0C; the third argument, which it does not read, is where mm has textBoxPos
+void FUN_00412c0c(struct PlayState* play, u16 textId, u8 textBoxPos);
 // Where mm sets msgCtx.msgMode to MSGMODE_PAUSED (EnTest3_HandleTalk_LookAtPeephole).
 void FUN_00606b1c(struct MessageWindow* window, s32 arg1); // 0x606B1C
 void SubS_ChangeAnimationBySpeedInfo(SkelAnime* skelAnime, AnimationSpeedInfo* animationInfo, s32 nextAnimIndex,
@@ -1484,10 +1486,6 @@ struct Unk25839C;
 void FUN_0057fc40(struct Unk25839C* self, struct PlayState* play); // 0x57FC40
 struct Unk281C84;
 void FUN_00281d48(struct Unk281C84* self, struct PlayState* play); // 0x281D48
-struct Unk135790Mgr;
-struct Unk135790Layout;
-void FUN_001694d8(struct Unk135790Mgr* mgr, struct Unk135790Layout* layout);
-struct Unk135790Layout* FUN_001694d0(struct Unk135790Mgr* mgr, u16 id, u32 flags);
 struct EnPoSisters;
 void FUN_0024f320(struct EnPoSisters* self, struct PlayState* play); // 0x24F320: mm's EnPoSisters_Investigating
 void FUN_0053c7f8(struct EnPoSisters* self, struct PlayState* play); // 0x53C7F8: mm's EnPoSisters_AimlessIdleFlying
@@ -1557,14 +1555,14 @@ void FUN_0027a3c0(struct EnPoSisters* self, struct PlayState* play); // 0x27A3C0
 struct Unk443E5C;
 void FUN_003e8a74(struct Unk443E5C* self, struct PlayState* play);
 void FUN_0046cd90(struct Unk443E5C* self, struct PlayState* play);
-struct Unk491BF8;
-void FUN_00491bf8(struct Unk491BF8* self);
-void FUN_003bf7ac(struct Unk491BF8* self, struct PlayState* play);
-void FUN_004166a0(struct Unk491BF8* self, struct PlayState* play);
+struct EnInvadepoh;
+void FUN_00491bf8(struct EnInvadepoh* self);
+void FUN_003bf7ac(struct EnInvadepoh* self, struct PlayState* play);
+void FUN_004166a0(struct EnInvadepoh* self, struct PlayState* play);
 void FUN_004c3180(void* arg0, s32 limbIndex, MtxF* mtx, Actor* self);
 void FUN_004e2d64(struct Actor* thisx, struct PlayState* play);
 void FUN_004e29b0(struct Unk3D3CB4* self, struct PlayState* play);
-void FUN_003ea8b0(struct Unk491BF8* self, struct PlayState* play);
+void FUN_003ea8b0(struct EnInvadepoh* self, struct PlayState* play);
 void FUN_00191e88(struct UiAnimPlayer* player, struct UiAnim* anim, f32 frame);
 struct EnSkb;
 void FUN_003d5438(struct EnSkb* self, struct PlayState* play);
@@ -1653,7 +1651,6 @@ s32 FUN_002f0bf4(struct PlayState* play, s32 limbIndex, MtxF* mtx, struct Unk4CD
 void FUN_002bd4d4(void* arg0, s32 limbIndex, MtxF* mtx, struct Actor* thisx);
 struct Unk4D1C10;
 void FUN_0043fc68(struct Unk4D1C10* self, struct PlayState* play);
-struct EnInvadepoh;
 s32 FUN_004c31c4(struct PlayState* play, s32 limbIndex, MtxF* mtx, struct EnInvadepoh* self);
 struct Unk2BC998;
 void FUN_004acd0c(void* arg0, s32 limbIndex, MtxF* mtx, struct Unk2BC998* self);
@@ -2013,7 +2010,6 @@ void FUN_005ff8f0(struct Unk5FF8F0* self);                                      
 void FUN_005ff9b0(struct Unk5FF8F0* self);                                        // 0x5FF9B0
 void FUN_005ff830(struct Unk5FF8F0* self, u8 arg1, s32 sound);                    // 0x5FF830
 void FUN_0011aee8(s32 count, u32* names);                                         // 0x11AEE8
-void FUN_001455c8(void* self);                                                    // 0x1455C8
 void FUN_001294b8(void);                                                          // 0x1294B8
 void FUN_0014887c(u32 screens);                                                   // 0x14887C
 void GSPGPU_SetLcdForceBlack_WithSession(void);                                   // 0x154020

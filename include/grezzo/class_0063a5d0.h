@@ -28,10 +28,10 @@ struct Unk63A5D0 : Unk63A8AC, UiButtonListener {
     /* 0x2C */ char unk_2C[0x4];
     /* 0x30 */ UiAnim* unk_30; // what vfunc_28 plays on unk_34
     /* 0x34 */ UiAnimPlayer* unk_34;
-    /* 0x38 */ char unk_38[0x4];
+    /* 0x38 */ UiAnim* unk_38; // the animation "in_btn_decide_anim"
     /* 0x3C */ UiAnim* unk_3C; // what vfunc_28 plays on unk_40, unless it is playing it already
     /* 0x40 */ UiAnimPlayer* unk_40;
-    /* 0x44 */ char unk_44[0x8];
+    /* 0x44 */ UiStateLayout* unk_44[2]; // "btn_return" and "btn_decide_l"
     /* 0x4C */ UiStateLayout* unk_4C[4]; // the cells of column 5, by row (0x5BC16C to 0x5BC1E0)
     /* 0x5C */ UiLayout* unk_5C[20];     // queue 5, order 2: the cells of columns 0 to 4
     /* 0xAC */ char unk_AC[0x50];
@@ -39,6 +39,8 @@ struct Unk63A5D0 : Unk63A8AC, UiButtonListener {
 };
 
 extern "C" {
+// 0x5BBF80: shows the description of the item under the cursor
+void FUN_005bbf80(Unk63A5D0* self, UiScreenContext* context);
 // 0x5BC0FC: whether layout is one of the screen's cells, and which
 s32 FUN_005bc0fc(Unk63A5D0* self, UiLayout* layout, s32* column, s32* row);
 }

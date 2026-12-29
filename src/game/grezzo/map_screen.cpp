@@ -89,3 +89,48 @@ extern "C" void FUN_00593360(MapScreen* self, UiScreenContext* context) {
     }
     ChangeScreen(context, UiScreenMgr::Get().GetScreen(UI_SCREEN_MAIN));
 }
+
+extern "C" {
+
+// Starts the message with this index and asks for its request, or for -1 goes back to the place name.
+void FUN_00593450(MapScreen* self, UiScreenContext* context, s32 index) {
+    MessageWindow* window = MessageMgr_Get()->window;
+
+    if (index >= 0) {
+        FUN_001ccddc(window, D_006207FA[index], FUN_001df924(window));
+
+        s32 request = D_006205FE[index];
+
+        switch (request) {
+            case 0:
+                break;
+            case 0x85:
+                switch (self->unk_74E) {
+                    case 0:
+                        break;
+                    case 1:
+                        request = 0x86;
+                        break;
+                    case 2:
+                        request = 0x87;
+                        break;
+                    case 3:
+                        request = 0x88;
+                        break;
+                }
+                break;
+        }
+        FUN_005a1c1c((struct Unk5A1C1C*)context->owner, request);
+        FUN_005f35b0(self->info, 0x1A);
+        FUN_005f3808((Unk63C258*)self->info, false);
+        FUN_005f3b8c((Unk63C258*)self->info, false);
+    } else {
+        FUN_005a1c1c((struct Unk5A1C1C*)context->owner, 0x76);
+        FUN_00606b1c(window, 0);
+        self->unk_774 = self->unk_774 > 0 ? self->unk_774 : 0;
+        FUN_005f35b0(self->info, (u8)self->unk_774);
+        FUN_005f3808((Unk63C258*)self->info, self->unk_78C);
+        FUN_005f3b8c((Unk63C258*)self->info, true);
+    }
+}
+}

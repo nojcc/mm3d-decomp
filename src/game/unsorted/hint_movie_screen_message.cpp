@@ -15,17 +15,6 @@ typedef struct HintMovieText {
     /* 0x18 */ UiWidget** widgets;
 } HintMovieText;
 
-static inline void UiWidget_SetTranslateY(UiWidgetPlace* place, f32 y) {
-    if (place->translate.y != y) {
-        place->translate.y = y;
-        place->flags |= UI_WIDGET_TRANSLATE_Y;
-        place->activeFlags &= ~UI_WIDGET_TRANSLATE_Y;
-        if (y == 0.0f) {
-            place->activeFlags |= UI_WIDGET_TRANSLATE_Y;
-        }
-    }
-}
-
 void FUN_0012a1e0(Unk10FE30* self, s32 messageId) {
     UiWidgetPlace* place = &self->message->root.place;
 

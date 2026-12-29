@@ -33,7 +33,7 @@ extern const char D_0063C128[];
 
 Unk126C74::~Unk126C74() {
     vtable = D_0063D48C;
-    FUN_001455c8(this);
+    FUN_001455c8((MessageMgr*)this);
     unk_98.vtable = D_0063C128;
     FUN_00125d3c((Unk63C128*)&unk_98);
     unk_84.vtable = D_0063C128;

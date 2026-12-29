@@ -3,6 +3,7 @@
  * (docs/grezzo_classes.md). No zeldaret counterpart. The destructor is defined here, so this file emits the
  * vtable; --vfe removed the deleting destructor (symbols/vtable_zeros.csv). */
 #include "grezzo/class_0063c3bc.h"
+#include "z3Dui.h"
 
 #ifdef NON_MATCHING
 // 17 words off. The game tests index 3, then 1, then 2, and stores the three stack words
@@ -85,5 +86,31 @@ f32 FUN_006111bc(Unk63C3BC* self) {
 // 0x5F6B48
 s32 FUN_005f6b48(Unk63C3BC* self) {
     return self->unk_1CC->unk_8;
+}
+}
+
+extern "C" {
+
+// Shows a layout and an icon, and plays the day's animation from num, or the last frame of another for num 0 or less.
+void FUN_005f6264(Unk63C3BC* self, UiLayout* layout, s32 num, s32 iconFrame) {
+    s32 index = num - 1;
+
+    UiWidget_SetLayout(self->widget, layout);
+    UiWidget_SetTranslateX(&self->unk_240->place, 0.0f);
+    UiWidget_SetTranslateY(&self->unk_240->place, 0.0f);
+    UiWidget_SetTranslateX(&self->unk_244->place, 0.0f);
+    UiWidget_SetTranslateY(&self->unk_244->place, 0.0f);
+    UiWidget_SetTranslateX(&self->unk_248->place, 0.0f);
+    UiWidget_SetTranslateY(&self->unk_248->place, 0.0f);
+    ItemIcon_SetFrame(self->unk_190, iconFrame);
+    if (index >= 0) {
+        UiAnimPlayer_Play(self->unk_198, self->unk_1D4, 0, index);
+        FUN_00161958(self->unk_198);
+    } else {
+        UiAnimPlayer_Play(self->unk_198, self->unk_1E4, 0, self->unk_1E4->frameCount);
+        FUN_00161958(self->unk_198);
+        index = 0;
+    }
+    self->unk_260 = index;
 }
 }

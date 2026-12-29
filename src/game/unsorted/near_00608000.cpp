@@ -4,25 +4,7 @@
  * names it. The game has a jump table in FUN_00608c54. */
 #include "global.h"
 
-struct Unk608BE0 {
-    /* 0x000 */ char unk_000[0xB8];
-    /* 0x0B8 */ s32 unk_0B8[16];
-    /* 0x0F8 */ char unk_0F8[0x100];
-    /* 0x1F8 */ u32 unk_1F8;
-    /* 0x1FC */ u32 unk_1FC;
-};
-
 extern "C" {
-
-void FUN_00608be0(Unk608BE0* self) {
-    s32 i;
-
-    for (i = 0; i < 16; i++) {
-        self->unk_0B8[i] = 0x7FFFFFFF;
-    }
-    self->unk_1F8 = 0;
-    self->unk_1FC = 0;
-}
 
 #ifdef NON_MATCHING
 // About 15 words off. It matches with a case written out for each value below 8 that gives the default, which is

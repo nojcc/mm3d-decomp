@@ -1,10 +1,15 @@
 /* armcc 5.04 b82 matched TU. */
 /* The message manager's message variables (MessageMgr, vtable 0x63D48C; include/z3Dmessage.h, docs/message.md):
- * each slot gives the value of one of the messages' variables. The manager is declared as a C struct, so its methods
- * are plain functions. The values are the ones zeldaret/mm (CC0-1.0), commit c632c7afa7c1, src/code/z_message.c's
- * Message_Decode prints, read through mm's macros from include/z64save.h. No assert string names the file, so the
- * name is a placeholder (docs/grezzo_classes.md). */
+ * each slot gives the value of one of the messages' variables. FUN_001455c8 lets go of what the manager holds. The
+ * manager is declared as a C struct, so its methods are plain functions. The values are the ones zeldaret/mm (CC0-1.0),
+ * commit c632c7afa7c1, src/code/z_message.c's Message_Decode prints, read through mm's macros from include/z64save.h.
+ * No assert string names the file, so the name is a placeholder (docs/grezzo_classes.md). */
 #include "global.h"
+#include "grezzo/class_00639d78.h"
+#include "grezzo/class_0063d224.h"
+#include "z3Dlayout.h"
+#include "z3Dmessage.h"
+#include <wchar.h>
 
 extern "C" {
 
@@ -141,11 +146,89 @@ u32 FUN_006130ec(MessageMgr* mgr) {
     return value;
 }
 
-char* FUN_00612f94(MessageMgr* mgr) {
-    char* buf = mgr->unk_0F8[mgr->unk_204];
+wchar_t* FUN_00612f94(MessageMgr* mgr) {
+    wchar_t* buf = mgr->unk_0F8[mgr->unk_204];
 
     mgr->unk_204 = (mgr->unk_204 + 1) % 4;
     return buf;
+}
+
+void FUN_00145588(MessageMgr* self) {
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        wcscpy(self->unk_0F8[self->unk_200], L"");
+    }
+    self->unk_200 = 0;
+    self->unk_204 = 0;
+}
+
+void FUN_00608be0(MessageMgr* self) {
+    s32 i;
+
+    for (i = 0; i < 16; i++) {
+        self->unk_0B8[i] = 0x7FFFFFFF;
+    }
+    self->unk_1F8 = 0;
+    self->unk_1FC = 0;
+}
+
+// FUN_00608be0 and FUN_00145588 are inlined here (0x145728 and 0x145778); the game keeps a copy of each.
+void FUN_001455c8(MessageMgr* self) {
+    if (self->layoutManager != NULL) {
+        if (self->window != NULL) {
+            self->window->vfunc_0C();
+            self->layoutManager->Destroy(self->window);
+        }
+        if (self->layout != NULL) {
+            self->layout->vfunc_0C();
+            self->layoutManager->Destroy(self->layout);
+        }
+    }
+
+    FUN_001454b8((Unk63D224*)self->messageSet);
+    if (self->unk_0AC != NULL) {
+        FUN_001dace8(self->heap, self->unk_0AC);
+        self->unk_0AC = NULL;
+    }
+    if (self->unk_04.data != NULL) {
+        FUN_001dace8(self->heap, self->unk_04.data);
+        self->unk_04.data = NULL;
+        self->unk_04.size = 0;
+        if (self->unk_04.request != NULL) {
+            FUN_001de154(self->unk_04.request);
+            self->unk_04.request = NULL;
+        }
+    }
+    if (self->unk_10.data != NULL) {
+        FUN_00125d3c(&self->unk_084);
+        FUN_001ccdb4()->Free(self->unk_10.data);
+        self->unk_10.data = NULL;
+        self->unk_10.size = 0;
+        if (self->unk_10.request != NULL) {
+            FUN_001de154(self->unk_10.request);
+            self->unk_10.request = NULL;
+        }
+    }
+    if (self->unk_1C.data != NULL) {
+        FUN_00125d3c(&self->unk_098);
+        FUN_001ccdb4()->Free(self->unk_1C.data);
+        self->unk_1C.data = NULL;
+        self->unk_1C.size = 0;
+        if (self->unk_1C.request != NULL) {
+            FUN_001de154(self->unk_1C.request);
+            self->unk_1C.request = NULL;
+        }
+    }
+
+    self->language = -1;
+    self->heap = NULL;
+    self->window = NULL;
+    self->layoutManager = NULL;
+    self->unk_208 = 0;
+    FUN_00608be0(self);
+    FUN_00145588(self);
+    self->unk_0B4 = 0;
 }
 
 } // extern "C"

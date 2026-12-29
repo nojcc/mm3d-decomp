@@ -12,8 +12,8 @@ struct Unk63C258 : Unk63C814 {
     virtual void vfunc_1C(void* arg); // [7] 0x5F38C0
     virtual void vfunc_20();          // [8] 0x5F37D4
 
-    /* 0x170 */ char unk_170[0x1];
-    /* 0x171 */ u8 unk_171; // set by vfunc_1C
+    /* 0x170 */ s8 unk_170;
+    /* 0x171 */ u8 unk_171; // set by vfunc_1C; FUN_005f3808 stores what it is given
     /* 0x174 */ UiWidget* texts[2];
     /* 0x17C */ UiWidget* placeNamePane;
     /* 0x180 */ UiWidget* mulPlaceNamePane;
@@ -34,13 +34,15 @@ struct Unk63C258 : Unk63C814 {
 };
 
 extern "C" {
-f32 FUN_001c6674(Unk63C258* self);  // 0x1C6674: its player's animation's last frame, or 0
-f32 FUN_005f3bdc(Unk63C258* self);  // 0x5F3BDC: its player's frame
-void FUN_005f37d8(Unk63C258* self); // 0x5F37D8: plays inAnim on inOutPlayer
-void FUN_005f37f0(Unk63C258* self); // 0x5F37F0: plays outAnim on inOutPlayer
-void FUN_005f3be8(Unk63C258* self); // 0x5F3BE8: plays inBlackboardAnim on blackPlayer
-void FUN_005f3c1c(Unk63C258* self); // 0x5F3C1C: plays outBlackboardAnim on blackPlayer
-bool FUN_005f3c34(Unk63C258* self); // 0x5F3C34: whether blackPlayer is playing inBlackboardAnim
+f32 FUN_001c6674(Unk63C258* self);               // 0x1C6674: its player's animation's last frame, or 0
+f32 FUN_005f3bdc(Unk63C258* self);               // 0x5F3BDC: its player's frame
+void FUN_005f37d8(Unk63C258* self);              // 0x5F37D8: plays inAnim on inOutPlayer
+void FUN_005f37f0(Unk63C258* self);              // 0x5F37F0: plays outAnim on inOutPlayer
+void FUN_005f3808(Unk63C258* self, s32 visible); // 0x5F3808: shows texts, or hides both
+s32 FUN_005f3b8c(Unk63C258* self, s32 visible);  // 0x5F3B8C: shows or hides placeNameG and placeNameBase
+void FUN_005f3be8(Unk63C258* self);              // 0x5F3BE8: plays inBlackboardAnim on blackPlayer
+void FUN_005f3c1c(Unk63C258* self);              // 0x5F3C1C: plays outBlackboardAnim on blackPlayer
+bool FUN_005f3c34(Unk63C258* self);              // 0x5F3C34: whether blackPlayer is playing inBlackboardAnim
 }
 
 #endif

@@ -1,7 +1,10 @@
 /* armcc 5.04 b82 matched TU. */
 /* The class at vtable 0x63A5D0 (include/grezzo/class_0063a5d0.h), a screen. No assert string names the file, so the
  * name is a placeholder (docs/grezzo_classes.md). No zeldaret counterpart. FUN_005bc0fc (0x5BC0FC) finds a layout
- * among its cells; the slots of its second vtable call it, the third through 0x5BBE34 (0x5BBE5C). */
+ * among its cells; the slots of its second vtable call it, the third through 0x5BBE34 (0x5BBE5C).
+ * FUN_005bbf80 (0x5BBF80) shows the description of the item under the cursor
+ * and sets the state of the decide button. It calls FUN_00412c0c where mm's KaleidoScope_UpdateItemCursor calls
+ * Message_PauseMenu_ShowDescription(play, 0x1700 + item, textBoxPos), with 0 for the last (0x5BBFEC). */
 #include "grezzo/class_0063a5d0.h"
 
 void Unk63A5D0::vfunc_08() {
@@ -113,5 +116,37 @@ s32 FUN_005bc0fc(Unk63A5D0* self, UiLayout* layout, s32* column, s32* row) {
         }
     }
     return false;
+}
+
+void FUN_005bbf80(Unk63A5D0* self, UiScreenContext* context) {
+    if (context->owner == NULL || context->owner->gameState == NULL || context->owner->gameState->unk_13D != 4) {
+        return;
+    }
+
+    PlayState* play = context->owner->gameState;
+    s32 column = self->cell[0];
+    u8 slot = (column == 5) ? D_0065694C[self->cell[1]].slot : gCommonData.save.itemGrid[self->cell[1]][column];
+    u8 item = Inventory_GetSlotItem(slot);
+
+    if (item != 0xFF) {
+        FUN_00412c0c(play, 0x1700 + item, 0);
+        if (FUN_001dae18(slot) != 0xFF && Inventory_GetAmmo(item) == 0) {
+            if (self->unk_40->anim != self->unk_3C) {
+                UiAnimPlayer_Play(self->unk_40, self->unk_3C, 0, 0.0f);
+            }
+            self->unk_44[1]->SetState(2);
+        } else {
+            if (self->unk_40->anim != self->unk_38) {
+                UiAnimPlayer_Play(self->unk_40, self->unk_38, 0, 0.0f);
+            }
+            self->unk_44[1]->SetState(0);
+        }
+    } else {
+        FUN_00606b1c(MessageMgr_Get()->window, 0);
+        if (self->unk_40->anim != self->unk_3C) {
+            UiAnimPlayer_Play(self->unk_40, self->unk_3C, 0, 0.0f);
+        }
+        self->unk_44[1]->SetState(2);
+    }
 }
 }

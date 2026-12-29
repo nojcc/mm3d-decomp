@@ -8,7 +8,7 @@
  * set. FUN_005ef304 (0x5EF304): calls FUN_005dfddc with its first word and its argument when the byte at +4 is set.
  * Written from the game's code. */
 #include "global.h"
-#include "unk_491bf8.h"
+#include "game/actors/En_Invadepoh/z_en_invadepoh.h"
 
 typedef struct Unk1DA138 {
     /* 0x0 */ char unk_0[0xD];
@@ -65,7 +65,7 @@ void FUN_001da138(Unk1DA138* self) {
     }
 }
 
-void FUN_00491be4(Unk491BF8* self) {
+void FUN_00491be4(EnInvadepoh* self) {
     if (self->unk_EA0) {
         FUN_00491bf8(self);
     }

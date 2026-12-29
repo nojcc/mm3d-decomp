@@ -415,4 +415,15 @@ static inline void UiWidget_SetTranslateX(UiWidgetPlace* place, f32 x) {
     }
 }
 
+static inline void UiWidget_SetTranslateY(UiWidgetPlace* place, f32 y) {
+    if (place->translate.y != y) {
+        place->translate.y = y;
+        place->flags |= UI_WIDGET_TRANSLATE_Y;
+        place->activeFlags &= ~UI_WIDGET_TRANSLATE_Y;
+        if (y == 0.0f) {
+            place->activeFlags |= UI_WIDGET_TRANSLATE_Y;
+        }
+    }
+}
+
 #endif
