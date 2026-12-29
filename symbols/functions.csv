@@ -4701,6 +4701,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0039646c,FUN_0039646c,,,
 00396470,FUN_00396470,,,
 003964d8,EnDnh_Update,,,
+0039681c,EnDno_Draw,,,
 00396960,EnDno_Update,,,
 00396ae0,FUN_00396ae0,,,
 00397298,FUN_00397298,,,
@@ -5553,7 +5554,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00411860,SubS_TrackPointStep,,,
 00411a48,FUN_00411a48,,,
 00411ae4,FUN_00411ae4,,,
-00411b50,FUN_00411b50,,,
+00411b50,EnDno_OverrideLimbDraw,,,
 00411c14,CutsceneManager_GetLength,,,
 00411c50,SubS_CopyPointFromPath,,,
 00411e94,FUN_00411e94,,func_8095C328,func_8095B254 passes it where mm passes func_8095C328
@@ -5718,6 +5719,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 004248f4,FUN_004248f4,,EnDyExtra_Destroy,"destroy slot of the actor's profile at 0x675074; ambiguous: the game has 49 functions with its code shape, and no placed caller, table or literal pool names it"
 004248fc,EnFall_Fireball_Draw,,,
 00424a00,EnFall_Fireball_Update,,,
+00424b68,EnElfbub_Draw,,,
 00424ca0,EnElfbub_Update,,,
 00424cd4,EnElfgrp_Update,,,
 00424d18,EnElforg_Draw,,,
@@ -5737,6 +5739,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00425d74,func_80ACE4B4,,,
 00425d84,func_80962BCC,,,
 00426240,FUN_00426240,,EnGakufu_Update,"update slot of the actor's profile at 0x676338, number 0x167 (docs/actors.md)"
+00426248,EnGamelupy_Init,,,
 00426384,FUN_00426384,,EnGamelupy_Destroy,"destroy slot of the actor's profile at 0x676398, number 0x163 (docs/actors.md)"
 004272c8,EnGuruguru_Init,,,
 00427624,FUN_00427624,,,
@@ -5750,6 +5753,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00427f60,func_80C2069C,,,
 004280c0,func_80C2016C,,,
 00428794,EnHonotrap_Destroy,,,
+004289c0,EnItem00_Draw,,,
 00429c5c,EnKakasi_Draw,,,
 00429ca0,EnKakasi_Update,,,
 0042bd68,EnKarebaba_Init,,,

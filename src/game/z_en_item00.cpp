@@ -5,7 +5,10 @@
  * mm's values.
  * func_800A640C tests actor.params < ITEM00_RECOVERY_HEART where mm tests <= ITEM00_RUPEE_RED (the same values), and
  * turns shape.rot.y by 0x280 a frame, mm's 0x3C0 scaled for 30 frames a second.
- * FUN_003d0a88 (mm's EnItem00_Destroy) also frees MM3D's model (0x3D0AA0). */
+ * EnItem00_Draw draws one model for every item (0x428B70, 0x428B7C) on a copy of the actor's modelMtx, larger and
+ * higher for a Goron, a Zora and the Fierce Deity (0x428A44 to 0x428B64), where mm draws each kind its own way. With
+ * the player's PLAYER_STATE1_400 set it draws only the heart piece and container, small key, shield, map and compass
+ * (0x4289EC to 0x428A1C). FUN_003d0a88 (mm's EnItem00_Destroy) also frees MM3D's model (0x3D0AA0). */
 #include "global.h"
 
 extern "C" {
@@ -284,6 +287,47 @@ void func_800A640C(EnItem00* self, PlayState* play) {
         self->actionFunc = func_800A6650;
     }
 }
+
+#ifdef NON_MATCHING
+// 36 words off: the game loads 1.5 and 2.0, the Fierce Deity's and the Zora's, before it tests the player's form
+// (0x428A44); armcc loads them in their own case. The game's order comes out only with the two held in variables.
+void EnItem00_Draw(Actor* thisx, PlayState* play) {
+    EnItem00* self = (EnItem00*)thisx;
+    Mtx34 mtx(self->actor.modelMtx);
+
+    if (GET_PLAYER(play)->stateFlags1 & PLAYER_STATE1_400) {
+        switch (self->actor.params) {
+            case ITEM00_HEART_PIECE:
+            case ITEM00_HEART_CONTAINER:
+            case ITEM00_SMALL_KEY:
+            case ITEM00_SHIELD_HERO:
+            case ITEM00_MAP:
+            case ITEM00_COMPASS:
+                break;
+
+            default:
+                return;
+        }
+    }
+
+    if (!(self->unk14E & self->unk150) && (self->model != NULL)) {
+        switch (GET_PLAYER_FORM) {
+            case PLAYER_FORM_GORON:
+                Mtx_Scale(&mtx, 1.8f, 1.8f, 1.8f);
+                mtx.mf[1][3] += 5.0f;
+                break;
+
+            case PLAYER_FORM_FIERCE_DEITY:
+            case PLAYER_FORM_ZORA:
+                Mtx_Scale(&mtx, 1.5f, 1.5f, 1.5f);
+                mtx.mf[1][3] += 2.0f;
+                break;
+        }
+        FUN_001fe898(self->model, &mtx);
+        FUN_0020a898(self->model, 1);
+    }
+}
+#endif
 
 void FUN_003d0a88(Actor* thisx, PlayState* play) {
     EnItem00* self = (EnItem00*)thisx;

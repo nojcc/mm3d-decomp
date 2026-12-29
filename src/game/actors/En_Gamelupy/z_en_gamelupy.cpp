@@ -3,7 +3,11 @@
  * src/overlays/actors/ovl_En_Gamelupy/z_en_gamelupy.c. Function bodies unchanged but for `this`, which is `self` in C++
  * as in zeldaret/oot3d; EnGamelupy_SetupIdle is static here because MM3D inlines it.
  * FUN_00426384 is mm's EnGamelupy_Destroy by the destroy slot of the actor's profile (0x676398); MM3D's also frees
- * the model (0x4263A4). */
+ * the model (0x4263A4).
+ * EnGamelupy_Init is the init slot of the same profile. MM3D's makes the rupee's model (0x4262F0), sets bit 3 of the
+ * byte at actor+0x20 (0x4262FC) and shows one of the model's parts by type (0x426308 to 0x426330), where mm's Draw
+ * picks a texture.
+ */
 #include "game/actors/En_Gamelupy/z_en_gamelupy.h"
 
 extern "C" {
@@ -71,4 +75,56 @@ void FUN_00426384(Actor* thisx, PlayState* play) {
     Collider_DestroyCylinder(play, &self->collider);
     func_0048E654(&self->model);
 }
+
+#ifdef NON_MATCHING
+// 6 words off: the game stores the model before it sets the bit at actor+0x20 and loads the type after it (0x4262F4 to
+// 0x426308); armcc mixes the three. It matches only with the actor's own fields written through thisx, where mm has
+// this->actor.
+static void EnGamelupy_SetupFindSharedMemory(EnGamelupy* self) {
+    self->actionFunc = EnGamelupy_FindSharedMemory;
+}
+
+void EnGamelupy_Init(Actor* thisx, PlayState* play) {
+    EnGamelupy* self = (EnGamelupy*)thisx;
+    Model* model;
+
+    Actor_SetScale(thisx, 0.03f);
+    ActorShape_Init(&self->actor.shape, 0.0f, ActorShadow_DrawCircle, 10.0f);
+    self->actor.shape.yOffset = 700.0f;
+    Collider_InitCylinder(play, &self->collider);
+    Collider_SetCylinder(play, &self->collider, thisx, &sEnGamelupyCylinderInit);
+    self->actor.gravity = -0.5f;
+    self->actor.shape.rot.y = Rand_Next();
+    self->collectedTimer = 0;
+    self->sparklesAngle = 0;
+    self->sparklesAngleStep = 0x7D0;
+    if (EN_GAMELUPY_GET_TYPE(thisx) == ENGAMELUPY_TYPE_BLUE) {
+        self->type = ENGAMELUPY_TYPE_BLUE;
+    } else {
+        self->type = ENGAMELUPY_TYPE_GREEN;
+    }
+    EnGamelupy_SetupFindSharedMemory(self);
+    model = (Model*)func_003B9C2C(thisx, play, 0x8F, 1);
+    self->model = model;
+    self->actor.unk_020[0] |= 8;
+
+    switch (self->type) {
+        case ENGAMELUPY_TYPE_GREEN:
+            FUN_0012a3b4(model, 79);
+            break;
+        case ENGAMELUPY_TYPE_BLUE:
+            FUN_0012a3b4(model, 80);
+            break;
+        case 2:
+            FUN_0012a3b4(model, 81);
+            break;
+        case 3:
+            FUN_0012a3b4(model, 66);
+            break;
+        case 4:
+            FUN_0012a3b4(model, 83);
+            break;
+    }
+}
+#endif
 }

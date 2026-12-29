@@ -177,7 +177,7 @@ typedef struct EnItem00 {
     /* 0x1FE */ s16 getItemId;
     /* 0x200 */ s16 unk14C;
     /* 0x202 */ s16 unk14E;
-    /* 0x204 */ char unk_204[0x2];
+    /* 0x204 */ s16 unk150;
     /* 0x206 */ s16 unk152; // the N64 game's names, after their offsets there
     /* 0x208 */ f32 unk154;
     /* 0x20C */ ColliderCylinder collider;

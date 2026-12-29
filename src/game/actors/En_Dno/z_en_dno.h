@@ -54,18 +54,21 @@ typedef struct EnDno {
 
 extern AnimationSpeedInfo sEnDnoAnimationSpeedInfo[]; // 0x00673C98, mm's sAnimationSpeedInfo
 
-void func_80A71B04(EnDno* self, PlayState* play);                                 // 0x309884
-void EnDno_DoNothing(EnDno* self, PlayState* play);                               // 0x56470C
-void func_80A71B68(EnDno* self, PlayState* play);                                 // 0x4F7FB0
-void func_80A71C3C(EnDno* self, PlayState* play);                                 // 0x4C451C
-void func_80A72438(EnDno* self, PlayState* play);                                 // 0x4C44C8
-void func_80A724B8(EnDno* self, PlayState* play);                                 // 0x414840
-void func_80A72598(EnDno* self, PlayState* play);                                 // 0x4AEC38
-void func_80A725E0(EnDno* self, PlayState* play);                                 // 0x3E9DF4
-void FUN_002c9418(EnDno* self, PlayState* play);                                  // 0x2C9418, mm's func_80A725F8
-void func_80A732C8(EnDno* self, PlayState* play);                                 // 0x559204
-s32 EnDno_ActorPathing_UpdateActorInfo(PlayState* play, ActorPathing* actorPath); // 0x418B18
-void EnDno_Update(Actor* thisx, PlayState* play);                                 // 0x396960
+void func_80A71B04(EnDno* self, PlayState* play);                                    // 0x309884
+void EnDno_DoNothing(EnDno* self, PlayState* play);                                  // 0x56470C
+void func_80A71B68(EnDno* self, PlayState* play);                                    // 0x4F7FB0
+void func_80A71C3C(EnDno* self, PlayState* play);                                    // 0x4C451C
+void func_80A72438(EnDno* self, PlayState* play);                                    // 0x4C44C8
+void func_80A724B8(EnDno* self, PlayState* play);                                    // 0x414840
+void func_80A72598(EnDno* self, PlayState* play);                                    // 0x4AEC38
+void func_80A725E0(EnDno* self, PlayState* play);                                    // 0x3E9DF4
+void FUN_002c9418(EnDno* self, PlayState* play);                                     // 0x2C9418, mm's func_80A725F8
+void func_80A732C8(EnDno* self, PlayState* play);                                    // 0x559204
+s32 EnDno_ActorPathing_UpdateActorInfo(PlayState* play, ActorPathing* actorPath);    // 0x418B18
+void EnDno_Update(Actor* thisx, PlayState* play);                                    // 0x396960
+void EnDno_Draw(Actor* thisx, PlayState* play);                                      // 0x39681C
+s32 EnDno_OverrideLimbDraw(PlayState* play, s32 limbIndex, MtxF* mtx, Actor* thisx); // 0x411B50
+void FUN_003e26bc(void* arg0, s32 limbIndex, MtxF* mtx, Actor* thisx); // 0x3E26BC: EnDno_Draw's post limb draw
 
 #ifdef __cplusplus
 }
