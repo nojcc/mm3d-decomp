@@ -1040,31 +1040,14 @@ void EnPametfrog_PostLimbDraw(void* arg0, s32 limbIndex, MtxF* mtx, Actor* thisx
     }
 }
 
-// EnPametfrog_Draw: near miss, 14 off: armcc forms &actor.modelMtx from r0 before the copy where the game uses r4,
-// swaps s2/s3 in the last row of the rotation, and makes the zero arguments in r0 (game r1). MM3D's: the spin is a
-// rotation about Y of a copy of the actor's matrix (FUN_001fe8a0, sinf/cosf) that is not used further, the
-// skeleton is drawn from the actor's matrix (SkelAnime_DrawOpa) and FUN_0043f288 is mm's Actor_DrawDamageEffects
-// with the matrix as third argument.
+// EnPametfrog_Draw. 3 words off: the register of the zero arguments (0x4A24EC). MM3D's: the spin turns a copy of the
+// actor's matrix that is not used further (0x4A2448), the skeleton is drawn from the actor's matrix, and FUN_0043f288
+// is mm's Actor_DrawDamageEffects with the matrix as its third argument.
 void EnPametfrog_Draw(Actor* thisx, PlayState* play) {
     EnPametfrog* self = (EnPametfrog*)thisx;
-    MtxF mtx;
-    f32 angle;
-    f32 sin;
-    f32 cos;
-    f32 temp;
-    s32 i;
+    Mtx34 mtx(self->actor.modelMtx);
 
-    FUN_001fe8a0(&mtx, &self->actor.modelMtx);
-    angle = BINANG_TO_RAD(self->spinYaw);
-    if (angle != 0.0f) {
-        sin = sinf(angle);
-        cos = cosf(angle);
-        for (i = 0; i < 3; i++) {
-            temp = mtx.mf[i][0];
-            mtx.mf[i][0] = (temp * cos) - (mtx.mf[i][2] * sin);
-            mtx.mf[i][2] = (temp * sin) + (mtx.mf[i][2] * cos);
-        }
-    }
+    Mtx_RotateYSInline(&mtx, self->spinYaw, MTXMODE_APPLY);
     SkelAnime_DrawOpa(&self->skelAnime, &self->actor.modelMtx, NULL, EnPametfrog_PostLimbDraw, &self->actor, 0);
     FUN_0043f288(play, &self->actor, &self->actor.modelMtx, self->bodyPartsPos, GEKKO_BODYPART_MAX,
                  self->drawDmgEffScale, self->drawDmgEffFrozenSteamScale, self->drawDmgEffAlpha, self->drawDmgEffType);

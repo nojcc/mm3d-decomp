@@ -1,5 +1,6 @@
 /* armcc 5.04 b82 matched TU. */
-/* Zeroing stores and byte equality tests. No assert string names the file. */
+/* Zeroing stores and byte equality tests. No assert string names the file.
+ * Unk17E3C4's constructor is 0x17E4A4, which FUN_00168400 calls on a new one (0x1684A8). */
 #include "global.h"
 #include "grezzo/class_0063c128.h"
 #include "grezzo/class_0063d460.h"
@@ -104,10 +105,10 @@ Unk168600* FUN_00168600(Unk168600* self) {
     return self;
 }
 
-void FUN_0017e4a4(char* self) {
-    *(uint32_t*)self = 0;
-    *(uint32_t*)(self + 4) = 0;
-    *(uint32_t*)(self + 8) = 0;
+Unk17E3C4::Unk17E3C4() {
+    model = NULL;
+    target = NULL;
+    player = NULL;
 }
 
 void FUN_00194fb4(uint32_t* dst, uint32_t* src) {

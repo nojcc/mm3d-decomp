@@ -81,7 +81,8 @@ typedef struct Unk1F1EBCDesc {
 
 extern "C" {
 extern const Unk79CEC0Desc D_0066E664; // z_eff_tire_mark.cpp's draw list
-extern const u32 D_0066E36C;           // z_eff_tire_mark.cpp's, handed to FUN_001f1e90
+extern struct Unk1F202C* D_0066E36C;   // its texture sampler, which FUN_004feea8 makes
+extern u16 D_0066E370[63 * 6];         // its indices: two triangles between neighbouring elements
 // The draw lists and texture samplers of effects, by a type that is always 0, then the lists' descriptions.
 extern class Unk79CEC0* D_0066BD5C[1]; // z_eff_en_ice_block.cpp's
 extern struct Unk1F202C* D_0066BD60[1];
@@ -113,6 +114,17 @@ extern const Unk79CEC0Desc D_0066D1D8;
 extern const Unk79CEC0Desc D_0066D314;
 extern const Unk79CEC0Desc D_0066E0C4;
 extern const Unk79CEC0Desc D_0066E220;
+extern const Unk79CEC0Desc D_0066BD64;
+extern const Unk79CEC0Desc D_0066DAEC;
+extern const Unk79CEC0Desc D_0066DF7C;
+// The descriptions of the draw lists that are static in src/game/unsorted/free_lists_and_models_*.cpp, by several
+// types.
+extern const Unk79CEC0Desc D_0066BEA0;
+extern const Unk79CEC0Desc D_0066CD04;
+extern const Unk79CEC0Desc D_0066CE3C;
+extern const Unk79CEC0Desc D_0066CF54;
+extern const Unk79CEC0Desc D_0066D584;
+extern const Unk79CEC0Desc D_0066D69C;
 // z_eff_ss_bomb2.cpp's draw list and texture sampler, then the list's description.
 struct Unk66C6BCStatics {
     /* 0x00 */ class Unk79CEC0* list;
@@ -141,6 +153,14 @@ extern const Unk1F1EBCDesc D_00623A08;
 extern const Unk1F1EBCDesc D_00623A78;
 extern const Unk1F1EBCDesc D_00623EDC;
 extern const Unk1F1EBCDesc D_00623F24;
+extern const Unk1F1EBCDesc D_00623420;
+extern const Unk1F1EBCDesc D_00623468;
+extern const Unk1F1EBCDesc D_006237F8;
+extern const Unk1F1EBCDesc D_00623840;
+extern const Unk1F1EBCDesc D_00623B18;
+extern const Unk1F1EBCDesc D_00623C4C;
+extern const Unk1F1EBCDesc D_00623E6C;
+extern const Unk1F1EBCDesc D_00623F4C;
 extern const Unk1F1EBCDesc D_006233A0; // z_eff_blure.cpp's
 extern const Unk1F1EBCDesc D_00623598; // z_eff_shield_particle.cpp's
 extern const Unk1F1EBCDesc D_006235C0; // z_eff_spark.cpp's

@@ -100,4 +100,35 @@ void ObjTsubo_Init(Actor* thisx, PlayState* play) {
     func_80928914(self);
 }
 #endif
+
+#ifdef NON_MATCHING
+// ObjTsubo_Draw. MM3D's: the pot is a model, drawn at a copy of the actor's matrix; its material is lit (0x439244) and
+// fades by FUN_003e2dc8's alpha when the pot's model is 14 (0x439268). About 8 words off: the register the alpha is
+// compared in (0x439258).
+void ObjTsubo_Draw(Actor* thisx, PlayState* play) {
+    ObjTsubo* self = (ObjTsubo*)thisx;
+    Mtx34 mtx(self->actor.modelMtx);
+    ObjTsuboData* data = &sPotTypeData[OBJ_TSUBO_GET_TYPE(&self->actor)];
+    f32 alpha;
+
+    FUN_0059c0d4(GET_PLAYER(play), (ModelMaterial*)self->actor.unk_17C, &self->actor.world.pos, 0.0f);
+    alpha = FUN_003e2dc8(thisx);
+
+    if ((alpha >= 1.0f) || (data->modelIndex != 14)) {
+        FUN_001e4d54((ModelMaterial*)self->actor.unk_17C, 4);
+        FUN_005e7cdc((ModelMaterial*)self->actor.unk_17C, 4, 1.0f, 1.0f, 1.0f, 1.0f);
+        FUN_001b6518((ModelMaterial*)self->actor.unk_17C, 0);
+    } else {
+        FUN_001e4d54((ModelMaterial*)self->actor.unk_17C, 4);
+        FUN_005e7cdc((ModelMaterial*)self->actor.unk_17C, 4, 1.0f, 1.0f, 1.0f, alpha);
+        FUN_001b6518((ModelMaterial*)self->actor.unk_17C, 1);
+        ModelMaterial_SetUnk4F2((ModelMaterial*)self->actor.unk_17C, false);
+    }
+
+    if (self->model != NULL) {
+        FUN_001fe898(self->model, &mtx);
+        FUN_0020a898(self->model, 0);
+    }
+}
+#endif
 }

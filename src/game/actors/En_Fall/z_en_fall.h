@@ -42,7 +42,7 @@ typedef struct EnFall {
     /* 0x20E */ u8 unk_20E; // MM3D's: the moon is drawn only while it is set
     /* 0x20F */ char unk_20F[0x1];
     /* 0x210 */ void (*actionFunc)(struct EnFall*, PlayState*);
-    /* 0x214 */ struct Model* unk_214; // MM3D's: the fireball's model, made at its first draw
+    /* 0x214 */ struct Model* unk_214; // MM3D's: the model of the fireball or the Moon's Tear, made at its first draw
 } EnFall;
 
 #define FLAG_FIRE_BALL_INTENSIFIES (1 << 0)

@@ -45,6 +45,13 @@ struct Unk68D568 {
     /* 0x15 */ u8 unk_15;
 };
 
+// A pixel of the screen's frame.
+struct ScreenPixel {
+    u8 b;
+    u8 g;
+    u8 r;
+};
+
 extern "C" {
 
 void FUN_001107f8(Unk68D568* self) {
@@ -97,4 +104,40 @@ void FUN_0011232c(ScreenCapture* self, s32 index) {
         }
     }
 }
+
+#ifdef NON_MATCHING
+// FUN_001205e0 (0x1205E0): copies one eye's screen, 400 columns of 240 pixels, into its image: 512 pixels a row,
+// dimmed, in 16 bits when small, else 400 a row. About 34 words off: armcc exchanges the loops of the small image.
+void FUN_001205e0(ScreenCapture* self, s32 index, s32 eye, s32 small) {
+    if (self->images[eye] == NULL) {
+        u32 size = small ? 0x40000 : 0x46500;
+
+        self->images[eye] = (u8*)FUN_001df978(D_0072F7F0, size, LOC_ScreenCapture_cpp_216);
+    }
+
+    u8* source = eye == 0 ? self->unk_0C[index] : self->unk_14[index];
+
+    if (small) {
+        u16* row = (u16*)self->images[eye];
+        const ScreenPixel(*columns)[240] = (const ScreenPixel(*)[240])source;
+
+        for (u32 y = 0; y < 240; y++) {
+            for (u32 x = 0; x < 400; x++) {
+                row[x] = ((columns[x][y].r >> 5) << 11) | ((columns[x][y].g >> 4) << 5) | (columns[x][y].b >> 5);
+            }
+            row += 512;
+        }
+    } else {
+        ScreenPixel* row = (ScreenPixel*)self->images[eye];
+        const ScreenPixel(*columns)[240] = (const ScreenPixel(*)[240])source;
+
+        for (u32 y = 0; y < 240; y++) {
+            for (u32 x = 0; x < 400; x++) {
+                row[x] = columns[x][239 - y];
+            }
+            row += 400;
+        }
+    }
+}
+#endif
 }

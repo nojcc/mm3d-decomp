@@ -616,8 +616,10 @@ void FUN_0059c1e0(struct Player* player, struct ModelMaterial* material, f32 dis
 void FUN_005e7cdc(struct ModelMaterial* self, s32 index, f32 r, f32 g, f32 b, f32 a);
 void FUN_005e7c70(struct ModelMaterial* self, s32 index, f32 a); // 0x5E7C70: sets its alpha, from 0 to 1
 void FUN_001b6518(struct ModelMaterial* self, s8 value);         // 0x1B6518
-void FUN_0021a1d4(void* self, const f32* coords);                // 0x21A1D4: takes four pairs of floats
-f32 FUN_00333c4c(struct PlayState* play, Vec3f* pos);            // 0x333C4C
+void FUN_0021a1e4(void* self, Vec3f* pos, MtxF* mtx, Vec3f* scale, struct Color_RGBAf* color, void* arg5, void* arg6,
+                  void* arg7);                        // 0x21A1E4
+void FUN_0021a1d4(void* self, const f32* coords);     // 0x21A1D4: takes four pairs of floats
+f32 FUN_00333c4c(struct PlayState* play, Vec3f* pos); // 0x333C4C
 void EffectSsIceSmoke_Spawn(struct PlayState* play, Vec3f* pos, Vec3f* velocity, Vec3f* accel, s16 scale); // 0x4B5EA4
 void Audio_MuteSeqPlayerBgmSub(s8 isMuted);                                                                // 0x487048
 // A copy of FUN_004ab850: the skeleton's current frame, wrapped forward by 0x58 when negative (MM3D only).

@@ -7,6 +7,7 @@
 
 #ifdef __cplusplus
 extern "C" {
+u32 FUN_004b6d24(void); // 0x4B6D24: returns 0, as the draw's limb callback
 #endif
 
 struct EnBomBowlMan;
@@ -16,7 +17,8 @@ typedef void (*EnBomBowlManActionFunc)(struct EnBomBowlMan*, PlayState*);
 typedef struct EnBomBowlMan {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x284 */ char unk_284[0x8D8];
+    /* 0x284 */ char unk_284[0x6E8];
+    /* 0x96C */ FaceAnimations faceAnims; // where mm has the texture segments of the eyes, the number and the bandana
     /* 0xB5C */ EnBomBowlManActionFunc actionFunc;
     /* 0xB60 */ char unk_B60[0x8];
     /* 0xB68 */ s16 unk_290; // mm's name, after its offset there
@@ -41,7 +43,8 @@ typedef struct EnBomBowlMan {
     /* 0xBAE */ s16 csId;
     /* 0xBB0 */ struct EnBomBowlMan* unk_2D8;    // likewise
     /* 0xBB4 */ struct EnBomBowlMan* unk_2DC[5]; // likewise
-    /* 0xBC8 */ char unk_BC8[0x4];
+    /* 0xBC8 */ s16 unk_2F0;                     // mm's name, after its offset there
+    /* 0xBCA */ char unk_BCA[0x2];
     /* 0xBCC */ s16 unk_2F4; // likewise
     /* 0xBCE */ s16 unk_2F6; // likewise
     /* 0xBD0 */ s32 animIndex;

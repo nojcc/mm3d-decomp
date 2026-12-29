@@ -12,6 +12,7 @@
 #include "global.h"
 #include "z_player_lib.h"
 #include "z3Dregs.h"
+#include "z3Ditem.h"
 
 extern "C" {
 
@@ -107,4 +108,41 @@ s32 Player_InBlockingCsMode(PlayState* play, Player* player) {
            (play->transitionMode != TRANS_MODE_OFF) || (player->stateFlags1 & PLAYER_STATE1_1) ||
            (player->stateFlags3 & PLAYER_STATE3_80) || play->isOverrideInputOn;
 }
+
+#ifdef NON_MATCHING
+static bool Player_IsGoronOrDeku(Player* player) {
+    return (player->transformation == PLAYER_FORM_GORON) || (player->transformation == PLAYER_FORM_DEKU);
+}
+
+static s32 Player_ActionToModelGroup(Player* player, s32 itemAction) {
+    s32 modelGroup = D_00691BD4[itemAction];
+
+    if (modelGroup == PLAYER_MODELGROUP_ONE_HAND_SWORD) {
+        if (player->currentMask == PLAYER_MASK_GIANT) {
+            return PLAYER_MODELGROUP_DEFAULT;
+        }
+        if (Player_IsGoronOrDeku(player)) {
+            return PLAYER_MODELGROUP_1;
+        }
+    }
+    return modelGroup;
+}
+
+// Player_SetEquipmentData (0x22677C). MM3D's: Player_ActionToModelGroup returns the default group for the Giant's Mask
+// (0x226848). 23 words off, registers only.
+void Player_SetEquipmentData(PlayState* play, Player* player) {
+    if (player->csAction != PLAYER_CSACTION_134) {
+        player->currentShield = GET_CUR_EQUIP_VALUE(EQUIP_TYPE_SHIELD);
+        if ((player->transformation != PLAYER_FORM_ZORA) || ((player->currentBoots != PLAYER_BOOTS_ZORA_LAND) &&
+                                                             (player->currentBoots != PLAYER_BOOTS_ZORA_UNDERWATER))) {
+            player->currentBoots = D_00691A44[player->transformation];
+        }
+        Player_SetModelGroup(player, Player_ActionToModelGroup(player, player->heldItemAction));
+        func_80123140(play, player);
+        if (player->unk_B62 != 0) {
+            player->unk_B62 = 1;
+        }
+    }
+}
+#endif
 }

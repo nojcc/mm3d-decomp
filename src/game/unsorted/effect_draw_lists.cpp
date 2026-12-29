@@ -1,5 +1,5 @@
 /* armcc 5.04 b82 NON_MATCHING. */
-/* The makers of nine effects' draw lists, each made with its texture sampler at the first use; the locations give the
+/* The makers of twelve effects' draw lists, each made with its texture sampler at the first use; the locations give the
  * effects' files. Their free functions are in free_list_and_model_globals.cpp and free_list_and_model_pairs.cpp.
  * Written from the game's code: no zeldaret counterpart. */
 #include "global.h"
@@ -231,6 +231,84 @@ Unk79CEC0* FUN_004b526c(PlayState* play, s32 arg1, s32 arg2, s32 index) {
     }
     FUN_001f1e90(D_0066CBB0[index], 0, (u32)D_0066CBB4[index]);
     return D_0066CBB0[index];
+}
+#endif
+
+#ifdef NON_MATCHING
+// About 35 words off: the game copies the sampler's description through float registers. The texture is not
+// set when index is not 0, as in the game (0x4D78D8 skips to 0x4D790C).
+Unk79CEC0* FUN_004d781c(PlayState* play, s32 arg1, s32 arg2, s32 index) {
+    if (D_0066DAE4[index] == NULL) {
+        D_0066DAE4[index] =
+            new (FUN_001df978(D_0072F7F0, sizeof(Unk79CEC0), LOC_z_eff_ss_ice_smoke_cpp_173)) Unk79CEC0(&D_0066DAEC);
+        FUN_001f1a94(D_0066DAE4[index]);
+
+        if (D_0066DAE8[index] == NULL) {
+            ZARInfo* zarInfo = &Object_GetLoadedEntry(play, Object_GetSlot(&play->objectCtx, GAMEPLAY_KEEP))->zarInfo;
+
+            D_0066DAE8[index] =
+                new (FUN_001df978(D_0072F7F0, sizeof(Unk1F202C), LOC_z_eff_ss_ice_smoke_cpp_184)) Unk1F202C();
+
+            Unk1F1EBCDesc samplerDesc = D_00623C4C;
+            Unk63BADC* texture;
+
+            if (index == 0) {
+                texture = FUN_001fe7d8(zarInfo, 69);
+            }
+
+            FUN_001f1ebc(D_0066DAE8[index], texture->GetUnk4C(), &samplerDesc);
+        }
+        FUN_001f1e90(D_0066DAE4[index], 0, (u32)D_0066DAE8[index]);
+    }
+    return D_0066DAE4[index];
+}
+#endif
+
+#ifdef NON_MATCHING
+// 44 words off: the game copies the sampler's description through float registers.
+Unk79CEC0* FUN_004d79d4(PlayState* play, s32 arg1, s32 arg2, s32 index) {
+    if (D_0066DF74[index] == NULL) {
+        D_0066DF74[index] =
+            new (FUN_001df978(D_0072F7F0, sizeof(Unk79CEC0), LOC_z_eff_ss_lightning_cpp_252)) Unk79CEC0(&D_0066DF7C);
+        FUN_001f1a94(D_0066DF74[index]);
+
+        if (D_0066DF78[index] == NULL) {
+            ZARInfo* zarInfo = &Object_GetLoadedEntry(play, Object_GetSlot(&play->objectCtx, GAMEPLAY_KEEP))->zarInfo;
+
+            D_0066DF78[index] =
+                new (FUN_001df978(D_0072F7F0, sizeof(Unk1F202C), LOC_z_eff_ss_lightning_cpp_263)) Unk1F202C();
+
+            Unk1F1EBCDesc samplerDesc = D_00623E6C;
+
+            FUN_001f1ebc(D_0066DF78[index], FUN_001fe7d8(zarInfo, 64)->GetUnk4C(), &samplerDesc);
+        }
+        FUN_001f1e90(D_0066DF74[index], 0, (u32)D_0066DF78[index]);
+    }
+    return D_0066DF74[index];
+}
+#endif
+
+#ifdef NON_MATCHING
+// 44 words off: the game copies the sampler's description through float registers.
+Unk79CEC0* FUN_004f2f98(PlayState* play, s32 arg1, s32 arg2, s32 index) {
+    if (D_0066BD5C[index] == NULL) {
+        D_0066BD5C[index] =
+            new (FUN_001df978(D_0072F7F0, sizeof(Unk79CEC0), LOC_z_eff_en_ice_block_cpp_117)) Unk79CEC0(&D_0066BD64);
+        FUN_001f1a94(D_0066BD5C[index]);
+
+        if (D_0066BD60[index] == NULL) {
+            ZARInfo* zarInfo = &Object_GetLoadedEntry(play, Object_GetSlot(&play->objectCtx, GAMEPLAY_KEEP))->zarInfo;
+
+            D_0066BD60[index] =
+                new (FUN_001df978(D_0072F7F0, sizeof(Unk1F202C), LOC_z_eff_en_ice_block_cpp_130)) Unk1F202C();
+
+            Unk1F1EBCDesc samplerDesc = D_00623420;
+
+            FUN_001f1ebc(D_0066BD60[index], FUN_001fe7d8(zarInfo, 70)->GetUnk4C(), &samplerDesc);
+        }
+        FUN_001f1e90(D_0066BD5C[index], 0, (u32)D_0066BD60[index]);
+    }
+    return D_0066BD5C[index];
 }
 #endif
 }

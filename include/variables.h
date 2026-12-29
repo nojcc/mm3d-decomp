@@ -449,6 +449,8 @@ extern char D_007B2D30;                        // 0x007B2D30
 extern char D_007B2E14;                        // 0x007B2E14
 extern char D_007C2D58;                        // 0x007C2D58
 extern s32 D_0068E024[][PLAYER_ANIMTYPE_MAX];  // 0x0068E024
+extern u8 D_00691A44[];                        // mm's D_801BFF90: the boots of each form
+extern u8 D_00691BD4[];                        // where mm has sActionModelGroups
 extern PlayerModelIndices gPlayerModelTypes[]; // 0x00691C29
 extern u8 sMaskItemIds[PLAYER_MASK_MAX - 1];   // 0x006921E0: mm's, the item of each mask
 // mm's sItemActionUpdateFuncs, by Player.heldItemAction.

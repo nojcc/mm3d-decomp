@@ -2,11 +2,11 @@
 /* FUN_002327e4 (0x2327E4): draws an effect's model at a position, turned to the camera. FUN_0022d998 stores it in the
  * effect. Its animation stops while the game is paused or the actors are halted. The game copies the matrix it is
  * given (0x232808), then replaces it with the translation (0x232818). Written from the game's code. */
-#include "unk_22d998.h"
+#include "unk_15817c.h"
 
 extern "C" {
 
-void FUN_002327e4(Unk22D998* self, PlayState* play, Actor* actor, MtxF* mtx, f32 effectScale, f32 frozenSteamScale,
+void FUN_002327e4(Unk15817CNode* self, PlayState* play, Actor* actor, MtxF* mtx, f32 effectScale, f32 frozenSteamScale,
                   f32 effectAlpha, Vec3f* pos) {
     Mtx34 modelMtx(*mtx);
 

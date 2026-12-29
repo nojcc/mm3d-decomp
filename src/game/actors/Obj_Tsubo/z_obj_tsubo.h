@@ -36,6 +36,8 @@ typedef struct ObjTsubo {
     /* 0x264 */ PlayState* unk_264; // MM3D's
 } ObjTsubo;
 
+#define OBJ_TSUBO_GET_TYPE(thisx) (((thisx)->params >> 7) & 3)
+
 typedef struct ObjTsuboData {
     /* 0x00 */ s16 objectId;
     /* 0x04 */ f32 scale;

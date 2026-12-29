@@ -38,8 +38,9 @@ typedef struct ObjIceblock {
     /* 0x26C */ s32 unk_1B0;
     /* 0x270 */ ObjIceBlockUnkStruct unk_1B4[4];
     /* 0x2B0 */ ObjIceBlockUnkStruct2 unk_1F4[5];
-    /* 0x300 */ f32 unk_244; // the water surface's height
-    /* 0x304 */ char unk_304[0x1C];
+    /* 0x300 */ f32 unk_244;   // the water surface's height
+    /* 0x304 */ Vec3f unk_248; // mm's name, after its offset there
+    /* 0x310 */ char unk_310[0x10];
     /* 0x320 */ f32* unk_264;
     /* 0x324 */ f32 unk_268;
     /* 0x328 */ s16 unk_26C;

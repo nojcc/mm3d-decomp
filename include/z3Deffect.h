@@ -32,7 +32,7 @@ typedef struct EffectSs {
     /* 0x5E */ u8 priority;
     /* 0x5F */ u8 type;
     // MM3D's: EffectSsEnIce_Init stores FUN_00231cb0's result in unk_68 and 1 in unk_6C.
-    /* 0x60 */ char unk_60[0x4];
+    /* 0x60 */ void* unk_60; // EffectEnIceBlock_Draw hands it to FUN_0021a1e4
     /* 0x64 */ void** unk_64;
     /* 0x68 */ struct Model* unk_68;
     /* 0x6C */ s32 unk_6C;

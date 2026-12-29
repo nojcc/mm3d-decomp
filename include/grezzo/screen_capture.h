@@ -7,8 +7,9 @@
 struct ScreenCapture {
     /* 0x00 */ char unk_00[0x4];
     /* 0x04 */ u8* images[2]; // one for each eye
-    /* 0x0C */ char unk_0C[0x10];
-    /* 0x1C */ u8 request; // 2 picks the smaller images
+    /* 0x0C */ u8* unk_0C[2]; // the first eye's sources
+    /* 0x14 */ u8* unk_14[2]; // the second's
+    /* 0x1C */ u8 request;    // 2 picks the smaller images
     /* 0x1D */ u8 step;
     /* 0x1E */ u8 done;
 };

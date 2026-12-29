@@ -263,4 +263,48 @@ void ObjIceblock_Draw(Actor* thisx, PlayState* play) {
     func_80A24AA8(self, play);
 }
 #endif
+
+#ifdef NON_MATCHING
+static void func_80A25BA0(ObjIceblock* self) {
+    self->actionFunc = func_80A25BBC;
+    self->dyna.actor.velocity.y = 0.0f;
+}
+
+static void func_80A25C5C(ObjIceblock* self) {
+    self->actionFunc = func_80A25C70;
+}
+
+// 13 words off: the registers of func_80A23D08's arguments, and the game stores the position, yOffset and unk_248 in
+// mm's order (0x2CF4DC), which armcc changes here.
+void func_80A25AA8(ObjIceblock* self, PlayState* play) {
+    f32 sp24;
+    s32 temp = func_80A236D4(self, &self->dyna.actor.home.pos);
+
+    if (self->stateTimer > 0) {
+        self->stateTimer--;
+        return;
+    }
+
+    if (temp) {
+        sp24 = self->dyna.actor.scale.y * 300.0f;
+        func_80A23D08(self, play);
+        if (sp24 < (self->dyna.actor.world.pos.y - self->dyna.actor.floorHeight)) {
+            func_80A25BA0(self);
+        } else {
+            func_80A25C5C(self);
+        }
+
+        self->dyna.actor.world.pos.y -= sp24;
+        self->dyna.actor.shape.yOffset = 300.0f;
+        self->unk_248.y += sp24;
+
+        if (ICEBLOCK_GET_ICEBERG(&self->dyna.actor)) {
+            self->collider.dim.yShift = -69;
+        } else {
+            self->collider.dim.yShift = 0;
+        }
+        self->unk_1B0 |= 0x100;
+    }
+}
+#endif
 }

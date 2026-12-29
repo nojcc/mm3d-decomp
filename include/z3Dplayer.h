@@ -97,6 +97,7 @@ typedef enum PlayerMask {
 #define PLAYER_IA_BOTTLE_GOLD_DUST 0x1B
 
 #define PLAYER_MODELGROUP_1 1
+#define PLAYER_MODELGROUP_ONE_HAND_SWORD 2
 #define PLAYER_MODELGROUP_DEFAULT 3 // FUN_0020a72c's model group, as mm's func_80A87880 passes it
 
 // A path Player_UpdateOverrideInput walks the player along.
@@ -129,6 +130,7 @@ typedef struct PlayerOverrideInputEntry {
 #define PLAYER_CSACTION_96 96
 #define PLAYER_CSACTION_97 97
 #define PLAYER_CSACTION_123 123
+#define PLAYER_CSACTION_134 134
 
 // From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64player.h.
 #define PLAYER_STATE1_1 (1 << 0)
@@ -160,6 +162,7 @@ typedef struct PlayerOverrideInputEntry {
 #define PLAYER_STATE1_LOCK_ON_FORCED_TO_RELEASE (1 << 30)
 #define PLAYER_STATE1_80000000 (1 << 31)
 
+#define PLAYER_BOOTS_ZORA_LAND 4
 #define PLAYER_BOOTS_ZORA_UNDERWATER 5 // Player.currentBoots; from zeldaret/mm's PlayerBoots
 #define PLAYER_STATE2_1 (1 << 0)
 #define PLAYER_STATE2_8 (1 << 3)

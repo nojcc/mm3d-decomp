@@ -15082,3 +15082,27 @@ run,address,name,outcome,words_off,reason
 71,00237478,Math3D_LineVsSph,near_miss,41,mm's Math3D_LineVsSph with a sphere of floats; the registers and the order of the products differ
 71,00145200,LayoutFactory_Init,near_miss,60,"keeps the class of each layout, found by the whole of its name or a part; the registers of the loops differ"
 71,00124ec0,Graph_FrameEnd,near_miss,5,"ends the frame's command lists, waits for a frame and lights the screens; the registers of the count differ"
+72,00168400,FUN_00168400,match,0,"adds an entry for a material animation's id, up to four; the search compares the id of entries[count] on every turn (0x16843C)"
+72,004800e8,EnFall_MoonsTear_Draw,match,0,"mm's EnFall_MoonsTear_Draw with a model made at the first draw, drawn once at the scale mm gives its second list (0x480170)"
+72,004d82e0,EnBomBowlMan_Draw,match,0,mm's EnBomBowlMan_Draw with face animations for its textures; the material's colour and three parts follow unk_2F4 (0x4D8348)
+72,0017e4a4,FUN_0017e4a4,match,0,"Unk17E3C4's constructor, which FUN_00168400 calls on a new one (0x1684A8)"
+72,004d781c,FUN_004d781c,near_miss,35,makes z_eff_ss_ice_smoke.cpp's draw list and texture sampler at the first use; the game copies the sampler's description through float registers
+72,004d79d4,FUN_004d79d4,near_miss,44,makes z_eff_ss_lightning.cpp's draw list and texture sampler at the first use; the game copies the sampler's description through float registers
+72,004f2f98,FUN_004f2f98,near_miss,44,makes z_eff_en_ice_block.cpp's draw list and texture sampler at the first use; the game copies the sampler's description through float registers
+72,004d7060,FUN_004d7060,near_miss,30,"makes z_eff_ss_dt_bubble.cpp's draw list and texture sampler at the first use, by type; the game copies the sampler's description through float registers"
+72,004d7404,FUN_004d7404,near_miss,31,"makes z_eff_fhg_flash.cpp's draw list and texture sampler at the first use, by type; the game copies the sampler's description through float registers"
+72,00451ba8,FUN_00451ba8,near_miss,34,"makes z_eff_ss_dust.cpp's draw list and texture sampler at the first use, by type; the game copies the sampler's description through float registers"
+72,004ca330,FUN_004ca330,near_miss,46,"makes z_eff_ss_g_splash.cpp's draw list and texture sampler at the first use, by type; the game copies the sampler's description through float registers"
+72,004feea8,FUN_004feea8,near_miss,16,"makes z_eff_tire_mark.cpp's texture sampler and its indices, once; the game copies the sampler's description through float registers"
+72,00232d94,FUN_00232d94,near_miss,13,makes the enemies' effect pool's draw resource 1 or 2 at the first use; the game copies the sampler's description through float registers
+72,00232ed4,FUN_00232ed4,near_miss,15,makes the enemies' effect pool's last draw resource at the first use; the game copies the sampler's description through float registers
+72,0023301c,FUN_0023301c,near_miss,15,makes the enemies' effect pool's first draw resource at the first use; the game copies the sampler's description through float registers
+72,0015817c,FUN_0015817c,near_miss,37,"sets up the pool of enemies' effects, its three lists and its draw resources; armcc takes the free list's address before the loop, the game in it (0x158248)"
+72,002aa854,ObjLightSwitch_Disabled,near_miss,2,"mm's ObjLightSwitch_Disabled at 30 frames a second, green stored twice (0x2AA92C); the register of the face's 1 differs; 2 distinct forms, as the others compile to the same code"
+72,002cf3f8,func_80A25AA8,near_miss,13,"mm's func_80A25AA8 with three helpers inlined; the registers of func_80A23D08's arguments and the order of the position's, yOffset's and unk_248's stores differs (0x2CF4DC)"
+72,004391fc,ObjTsubo_Draw,near_miss,8,mm's ObjTsubo_Draw with a model whose material is lit and fades; the register the alpha is compared in differs (0x439258)
+72,004f237c,EffectEnIceBlock_Draw,near_miss,15,"mm's EffectEnIceBlock_Draw through FUN_0021a1e4, the scale multiplied by 400; the game copies the position before it stores the scale"
+72,002a567c,EnRat_PostDetonation,near_miss,45,mm's EnRat_PostDetonation with EnRat_SetupRevive inlined; the registers and the size of the stack frame differ
+72,004a242c,EnPametfrog_Draw,near_miss,3,mm's EnPametfrog_Draw with the spin on a copy of the matrix that is not used; the register of the zero arguments differs (0x4A24EC)
+72,0022677c,Player_SetEquipmentData,near_miss,23,"mm's Player_SetEquipmentData, with a test for the Giant's Mask (0x22684C); registers only"
+72,001205e0,FUN_001205e0,near_miss,34,"copies one eye's screen into its image, dimmed in 16 bits when small; armcc exchanges the loops of the small image"

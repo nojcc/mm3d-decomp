@@ -27,9 +27,11 @@ typedef struct EnRat {
     /* 0x635 */ u8 shouldRotateOntoSurfaces;
     /* 0x636 */ s16 animLoopCounter;
     /* 0x638 */ s16 timer;
-    /* 0x63A */ char unk_63A[0xE];
+    /* 0x63A */ s16 stunTimer; // of mm's damageReaction union
+    /* 0x63C */ Vec3f axisForwards;
     /* 0x648 */ Vec3f axisUp;
-    /* 0x654 */ char unk_654[0x18];
+    /* 0x654 */ Vec3f axisLeft;
+    /* 0x660 */ char unk_660[0xC];
     /* 0x66C */ Vec3f sparkOffsets[2];
     /* 0x684 */ char unk_684[0x4];
     /* 0x688 */ f32 attackRange;
@@ -46,6 +48,7 @@ void EnRat_Revive(EnRat* self, PlayState* play);         // 0x26FE54
 void EnRat_PostDetonation(EnRat* self, PlayState* play); // 0x2A567C
 void EnRat_Bounced(EnRat* self, PlayState* play);        // 0x2A7E28
 void EnRat_Explode(EnRat* self, PlayState* play);        // 0x3BBF58
+void FUN_004b07e8(EnRat* self);                          // 0x4B07E8, where mm has EnRat_InitializeAxes
 
 #ifdef __cplusplus
 }
