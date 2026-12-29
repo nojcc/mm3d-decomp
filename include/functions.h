@@ -495,7 +495,8 @@ void CollisionCheck_HitEffects(struct PlayState* play, Collider* at, ColliderEle
                                ColliderElement* acElem, Vec3f* hitPos);     // 0x4C8694
 u8 FUN_004c8d28(s32 index);                                                 // 0x4C8D28: entry index of D_006232A8
 s32 Math3D_CylVsCylOverlap(Cylinderf* ca, Cylinderf* cb, f32* overlapSize); // 0x436330
-s32 Math3D_SphVsCylOverlap(Spheref* sph, Cylinderf* cyl, f32* overlapSize); // 0x486E40
+s32 Math3D_CylVsCylOverlapCenterDist(Cylinderf* ca, Cylinderf* cb, f32* overlapSize, f32* centerDist); // 0x4A7EFC
+s32 Math3D_SphVsCylOverlap(Spheref* sph, Cylinderf* cyl, f32* overlapSize);                            // 0x486E40
 s32 Math3D_SphVsCylOverlapCenterDist(Spheref* sph, Cylinderf* cyl, f32* overlapSize, f32* centerDist); // 0x4CDE7C
 s32 Math3D_SphVsSphOverlap(Spheref* sphereA, Spheref* sphereB, f32* overlapSize);                      // 0x4E5274
 void Math3D_DefPlane(Vec3f* va, Vec3f* vb, Vec3f* vc, f32* nx, f32* ny, f32* nz, f32* originDist);     // 0x269810

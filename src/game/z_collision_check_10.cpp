@@ -7,10 +7,7 @@
 extern "C" {
 
 #ifdef NON_MATCHING
-// As mm's, but for FUN_004a7efc, where mm calls Math3D_CylVsCylOverlapCenterDist. 47 words off: the game tests the
-// sizes before it saves registers (0x503CE0).
-s32 FUN_004a7efc(Cylinderf* ca, Cylinderf* cb, f32* overlapSize, f32* centerDist); // 0x4A7EFC
-
+// As mm's. 47 words off: the game tests the sizes before it saves registers (0x503CE0).
 void CollisionCheck_AC_CylVsCyl(PlayState* play, CollisionCheckContext* colChkCtx, Collider* atCol, Collider* acCol) {
     ColliderCylinder* atCyl = (ColliderCylinder*)atCol;
     ColliderCylinder* acCyl = (ColliderCylinder*)acCol;
@@ -28,7 +25,7 @@ void CollisionCheck_AC_CylVsCyl(PlayState* play, CollisionCheckContext* colChkCt
             return;
         }
 
-        if (FUN_004a7efc(&atCyl->dim, &acCyl->dim, &overlapSize, &centerDist)) {
+        if (Math3D_CylVsCylOverlapCenterDist(&atCyl->dim, &acCyl->dim, &overlapSize, &centerDist)) {
             Vec3f hitPos;
             Vec3f atPos;
             Vec3f acPos;

@@ -196,6 +196,7 @@ typedef struct EnItem00 {
 #define GI_RUPEE_HUGE 0x07
 #define GI_RECOVERY_HEART 0x0A
 #define GI_HEART_PIECE 0x0C
+#define GI_QUIVER_30 0x22
 #define GI_REMAINS_ODOLWA 0x55
 #define GI_MASK_DEKU 0x78
 #define GI_MASK_FIERCE_DEITY 0x7B

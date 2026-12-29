@@ -32,15 +32,25 @@ typedef struct EnIn {
     /* 0xF58 */ char unk_F58[0x14];
     /* 0xF6C */ struct EnIn* unk4A4; // mm's unk4A4
     /* 0xF70 */ s32 unkF70;          // mm's unk4A8
-    /* 0xF74 */ char unk_F74[0x4];
-    /* 0xF78 */ s32 unkF78; // mm's unk4B0
+    /* 0xF74 */ s32 unkF74;          // mm's unk4AC
+    /* 0xF78 */ s32 unkF78;          // mm's unk4B0
 } EnIn;
 
+#define WEEKEVENTREG_15_08 PACK_WEEKEVENTREG_FLAG(15, 0x08)
+#define WEEKEVENTREG_15_10 PACK_WEEKEVENTREG_FLAG(15, 0x10)
+#define WEEKEVENTREG_16_01 PACK_WEEKEVENTREG_FLAG(16, 0x01)
+#define WEEKEVENTREG_16_02 PACK_WEEKEVENTREG_FLAG(16, 0x02)
+#define WEEKEVENTREG_16_04 PACK_WEEKEVENTREG_FLAG(16, 0x04)
+#define WEEKEVENTREG_56_04 PACK_WEEKEVENTREG_FLAG(56, 0x04)
 #define WEEKEVENTREG_56_08 PACK_WEEKEVENTREG_FLAG(56, 0x08)
 #define WEEKEVENTREG_57_01 PACK_WEEKEVENTREG_FLAG(57, 0x01)
 #define WEEKEVENTREG_63_40 PACK_WEEKEVENTREG_FLAG(63, 0x40)
 #define WEEKEVENTREG_132_02 PACK_WEEKEVENTREG_FLAG(132, 0x02) // MM3D's: the circus-leader mask also checks this
+#define WEEKEVENTREG_132_08 PACK_WEEKEVENTREG_FLAG(132, 0x08) // MM3D's: the circus-leader mask's lines on day 2
+#define WEEKEVENTREG_132_80 PACK_WEEKEVENTREG_FLAG(132, 0x80) // MM3D's
+#define WEEKEVENTREG_133_01 PACK_WEEKEVENTREG_FLAG(133, 0x01) // MM3D's
 
+u16 func_808F3DD4(PlayState* play, EnIn* self, u32 arg2);                         // 0x24A7CC
 void EnIn_ChangeAnim(SkelAnime* skelAnime, s32 animIndex);                        // 0x53067C
 void EnIn_DoNothing(EnIn* self, PlayState* play);                                 // 0x5219E0
 void func_808F3690(EnIn* self, PlayState* play);                                  // 0x5219E4

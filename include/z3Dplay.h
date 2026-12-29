@@ -345,8 +345,9 @@ typedef struct PlayState {
     /* 0x0AAE */ char unk_0AAE[0x2];
     /* 0x0AB0 */ CollisionContext colCtx; // Camera_GetFloorYLayer
     /* 0x20B0 */ ActorContext actorCtx;
-    /* 0x238C */ char unk_238C[0x1C];
-    /* 0x23A8 */ u8 isOverrideInputOn; // mm's actorCtx.isOverrideInputOn
+    /* 0x238C */ char unk_238C[0x8];
+    /* 0x2394 */ struct EnTorch2* elegyShells[5]; // mm's actorCtx.elegyShells, one for each PLAYER_FORM_*
+    /* 0x23A8 */ u8 isOverrideInputOn;            // mm's actorCtx.isOverrideInputOn
     /* 0x23A9 */ char unk_23A9[0x3];
     /* 0x23AC */ Input overrideInput; // mm's actorCtx.overrideInput
     /* 0x2418 */ char unk_2418[0x10];

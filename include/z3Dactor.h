@@ -527,6 +527,8 @@ typedef struct AnimationSpeedInfo {
 #define ACTOR_ITEM_ETCETERA 0x5A    // mm's 0x80
 #define ACTOR_EN_SW 0x40            // mm's 0x50
 #define ACTOR_EN_MKK 0xFF           // mm's 0x164
+#define ACTOR_EFF_CHANGE 0xFB       // mm's 0x160
+#define ACTOR_EN_TORCH2 0x1F        // mm's 0x21
 #define ACTOR_EN_BAT 0xF6           // mm's 0x15B
 #define ACTOR_EN_FU 0x80            // mm's 0x0B5
 #define ACTOR_EN_GM 0x74            // mm's 0xA4

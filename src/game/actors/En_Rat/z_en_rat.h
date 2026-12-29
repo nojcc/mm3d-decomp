@@ -54,7 +54,7 @@ void EnRat_Revive(EnRat* self, PlayState* play);                                
 void EnRat_PostDetonation(EnRat* self, PlayState* play);                          // 0x2A567C
 void EnRat_Bounced(EnRat* self, PlayState* play);                                 // 0x2A7E28
 void EnRat_Explode(EnRat* self, PlayState* play);                                 // 0x3BBF58
-void FUN_004b07e8(EnRat* self); // 0x4B07E8, where mm has EnRat_InitializeAxes
+void EnRat_InitializeAxes(EnRat* self);                                           // 0x4B07E8
 
 #ifdef __cplusplus
 }

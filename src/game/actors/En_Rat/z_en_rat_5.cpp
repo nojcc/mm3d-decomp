@@ -38,7 +38,7 @@ static void EnRat_SetupRevive(EnRat* self) {
     self->actor.shape.rot.x = self->actor.home.rot.x;
     self->actor.shape.rot.y = self->actor.home.rot.y;
     self->actor.shape.rot.z = self->actor.home.rot.z;
-    FUN_004b07e8(self);
+    EnRat_InitializeAxes(self);
     EnRat_UpdateRotation(self);
     self->actor.speed = 0.0f;
     self->actor.flags &= ~ACTOR_FLAG_ATTENTION_ENABLED;

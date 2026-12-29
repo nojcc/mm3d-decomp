@@ -1475,6 +1475,7 @@ address,name,unit
 001efc54,FUN_001efc54,src/game/actors/En_Arrow/z_en_arrow
 001f0034,func_80839A84,src/game/z_player_14
 001f0320,Audio_IsSequencePlaying,src/game/unsorted/seq_player_mgr_wrappers
+001f0548,FUN_001f0548,src/game/z_player_16
 001f066c,DynaPolyActor_SetActorOnTop,src/game/z_bg_item
 001f067c,DynaPolyActor_SetSwitchPressed,src/game/z_bg_item
 001f068c,Inventory_GetBtnBItem,src/game/z_inventory
@@ -1892,6 +1893,7 @@ address,name,unit
 00248b3c,EnEgol_FootstepEffects,src/game/actors/En_Egol/z_en_egol
 002499d8,FUN_002499d8,src/game/unsorted/draw_under_lens_mask
 0024a2b8,EnFishing_SpawnDustSplash,src/game/actors/En_Fishing/z_en_fishing_2
+0024a7cc,func_808F3DD4,src/game/actors/En_In/z_en_in_8
 0024aaa0,FUN_0024aaa0,src/game/actors/En_GirlA/z_en_girla
 0024b230,Player_GetMask,src/game/z_player_lib
 0024bf5c,func_808D17EC,src/game/actors/En_Floormas/z_en_floormas_12
@@ -3836,6 +3838,7 @@ address,name,unit
 003e967c,EnPametfrog_Damage,src/game/actors/En_Pametfrog/z_en_pametfrog
 003e9dc4,FUN_003e9dc4,src/game/actors/En_Ot/z_en_ot
 003e9df4,func_80A725E0,src/game/actors/En_Dno/z_en_dno_5
+003ea26c,EnSyatekiMan_Swamp_SetupGiveReward,src/game/actors/En_Syateki_Man/z_en_syateki_man_6
 003ea538,ObjTokeidai_Counterweight_Collapse,src/game/actors/Obj_Tokeidai/z_obj_tokeidai_5
 003ea574,ObjTokeidai_TowerClock_OpenedIdle,src/game/actors/Obj_Tokeidai/z_obj_tokeidai
 003ea5dc,ObjLightSwitch_SetupFade,src/game/actors/Obj_Lightswitch/z_obj_lightswitch
@@ -4858,6 +4861,7 @@ address,name,unit
 004a79cc,FUN_004a79cc,src/game/unsorted/global_6890f4_bits
 004a7ab8,Math3D_Dist1DSq,src/game/sys_math3d
 004a7ac4,Math3D_Vec3f_Cross,src/game/sys_math3d
+004a7efc,Math3D_CylVsCylOverlapCenterDist,src/game/sys_math3d_3
 004a7ffc,DynaPolyActor_IsHeavySwitchPressed,src/game/z_bg_item
 004a8380,ObjDanpeilift_Init,src/game/actors/Obj_Danpeilift/z_obj_danpeilift
 004a88c4,FUN_004a88c4,src/game/actors/Obj_Fireshield/z_obj_fireshield
@@ -4928,6 +4932,7 @@ address,name,unit
 004b0100,FUN_004b0100,src/game/actors/Obj_Switch/z_obj_switch
 004b0110,func_80937FB0,src/game/actors/Obj_Bean/z_obj_bean_10
 004b0128,Pictograph_IsOn,src/game/z_parameter
+004b07e8,EnRat_InitializeAxes,src/game/actors/En_Rat/z_en_rat_7
 004b0f90,FUN_004b0f90,src/game/actors/En_Mnk/z_en_mnk_3
 004b103c,FUN_004b103c,src/game/actors/En_Mnk/z_en_mnk_3
 004b1248,EnSyatekiWf_SetupRun,src/game/actors/En_Syateki_Wf/z_en_syateki_wf
