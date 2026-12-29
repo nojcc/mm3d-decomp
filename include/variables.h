@@ -457,6 +457,9 @@ extern u8 D_00691A44[];                                    // mm's D_801BFF90: t
 extern u8 D_00691BD4[];                                    // where mm has sActionModelGroups
 extern PlayerModelIndices gPlayerModelTypes[];             // 0x00691C29
 extern u8 sMaskItemIds[PLAYER_MASK_MAX - 1];               // 0x006921E0: mm's, the item of each mask
+extern Vec3f D_00691FA4[3];                                // 0x00691FA4: the melee weapon's points; mm's D_801C0994
+extern Vec3f D_00691FC8[3];                                // 0x00691FC8: a Goron's and Kafei's; mm's D_801C09B8
+extern Vec3f D_00691FEC[3];                                // 0x00691FEC: MM3D's, with the Giant's Mask
 extern EnvHazardTextTriggerEntry sEnvHazardTextTriggers[]; // 0x006921F8: mm's, by PLAYER_ENV_HAZARD_* - 1
 // mm's sItemActionUpdateFuncs, by Player.heldItemAction.
 extern PlayerUpperActionFunc D_0068F854[]; // 0x0068F854

@@ -2,9 +2,10 @@
 /* Grezzo's class at vtable 0x63C168. No assert string names the file, so the name is a placeholder
  * (docs/grezzo_classes.md). No zeldaret counterpart. The destructor is defined here, so this file emits the
  * vtable; --vfe removed the deleting destructor (symbols/vtable_zeros.csv).
- * FUN_005f1748, FUN_005f1830, FUN_005f226c and FUN_0060ad38 are written from the game's code. At 0x60AD38 the tail
- * branch to FUN_0060ad44, the next function, is a NOP. */
+ * FUN_005f03c4, FUN_005f0b38, FUN_005f1748, FUN_005f1830, FUN_005f226c and FUN_0060ad38 are written from the game's
+ * code. At 0x60AD38 the tail branch to FUN_0060ad44, the next function, is a NOP. */
 #include "grezzo/class_0063c168.h"
+#include "grezzo/ui_layouts.h"
 
 Unk63C168::Unk63C168() {
     for (s32 i = 0; i < 5; i++) {
@@ -31,6 +32,43 @@ void Unk63C168::vfunc_20() {
 }
 
 extern "C" {
+
+void FUN_005f03c4(Unk63C168* self, s32 index) {
+    self->unk_2CC = index;
+
+    if (index < 0 || index >= 5 || self->unk_2DE == 0) {
+        UiWidget_SetVisible(&FUN_0013be58(self->unk_188, "icon_boss")->place, false);
+        UiAnimPlayer_SetAnim(self->setBossIconPlayer, NULL);
+    } else if (self->unk_2C4 == index) {
+        UiWidget_SetVisible(&FUN_0013be58(self->unk_188, "icon_boss")->place, true);
+        UiAnimPlayer_SetAnim(self->setBossIconPlayer, NULL);
+    } else {
+        UiWidget_SetVisible(&FUN_0013be58(self->unk_188, "icon_boss")->place, false);
+
+        // The frame is the number of the floor's "slider_snap%02d_n": widgets[i] is number 4 - i.
+        s32 frame = 5 - index - Unk63C168_GetFirstSlot(self) - 1;
+
+        UiAnimPlayer_SetAnim(self->setBossIconPlayer, UiLayout_FindAnim(self, "switch_icon_boss_anim"));
+        UiAnimPlayer_SetFrame(self->setBossIconPlayer, frame);
+    }
+}
+
+void FUN_005f0b38(Unk63C168* self, s32 index) {
+    if ((u32)index < 5) {
+        self->unk_2C8 = index;
+        if (self->unk_2C4 == index) {
+            UiWidget_SetVisible(&FUN_0013be58(self->unk_188, "icon_link")->place, true);
+            UiAnimPlayer_SetAnim(self->setLinkIconPlayer, NULL);
+        } else {
+            UiWidget_SetVisible(&FUN_0013be58(self->unk_188, "icon_link")->place, false);
+
+            s32 frame = 5 - index - Unk63C168_GetFirstSlot(self) - 1;
+
+            UiAnimPlayer_SetAnim(self->setLinkIconPlayer, UiLayout_FindAnim(self, "switch_icon_link_anim"));
+            UiAnimPlayer_SetFrame(self->setLinkIconPlayer, frame);
+        }
+    }
+}
 
 void FUN_005f1748(Unk63C168* self, u16 value) {
     self->unk_2C2 = value;

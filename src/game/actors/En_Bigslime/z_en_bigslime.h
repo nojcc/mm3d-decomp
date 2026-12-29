@@ -57,7 +57,10 @@ typedef struct EnBigslime {
     /* 0x0B20 */ char unk_0B20[0x2];
     /* 0x0B22 */ s16 stunTimer;
     /* 0x0B24 */ s16 freezeTimer;
-    /* 0x0B26 */ char unk_0B26[0xC];
+    /* 0x0B26 */ char unk_0B26[0x4];
+    /* 0x0B2A */ s16 subCamId;
+    /* 0x0B2C */ s16 subCamYawGrabPlayer;
+    /* 0x0B2E */ char unk_0B2E[0x4];
     /* 0x0B32 */ Vec3s gekkoRot;
     /* 0x0B38 */ char unk_0B38[0xC];
     /* 0x0B44 */ Vec3f gekkoProjectedPos;
@@ -100,6 +103,7 @@ void FUN_00280734(EnBigslime* self, PlayState* play);           // 0x280734, mm'
 void FUN_0033bdf8(EnBigslime* self, PlayState* play);           // 0x33BDF8: the intro cutscene's camera
 void FUN_004ae710(EnBigslime* self);                            // 0x4AE710, mm's EnBigslime_SetupCutscene
 void EnBigslime_DamageGekko(EnBigslime* self, PlayState* play); // 0x2798D8
+void EnBigslime_UpdateCameraGrabPlayer(EnBigslime* self, PlayState* play); // 0x4CFBF4
 }
 
 static inline void EnBigslime_GekkoSfxOutsideBigslime(EnBigslime* self, u32 sfxId) {

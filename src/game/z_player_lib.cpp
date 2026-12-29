@@ -1,15 +1,18 @@
 /* armcc 5.04 b82 matched TU. */
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/code/z_player_lib.c. Function bodies unchanged but for
- * MM3D's in func_80122F28: `doorType < PLAYER_DOORTYPE_NONE` for mm's `<= PLAYER_DOORTYPE_TALKING`, and the second
- * argument to CutsceneManager_Queue (0). Player_InBlockingCsMode is static here (MM3D inlines it into
+ * what follows. func_80122F28 has `doorType < PLAYER_DOORTYPE_NONE` for mm's `<= PLAYER_DOORTYPE_TALKING`, and the
+ * second argument to CutsceneManager_Queue (0). Player_InBlockingCsMode is static here (MM3D inlines it into
  * Player_InCsMode). FUN_0020a72c (NON_MATCHING) is MM3D's Player_SetModels, with
  * Player_SetModelsForHoldingShield, Player_IsHoldingTwoHandedWeapon and Player_IsGoronOrDeku inlined; its shield test
  * reads `itemAction < PLAYER_IA_NONE` for mm's `<= PLAYER_IA_MINUS1`, and the player's display list groups are
  * pointers (sPlayerDListGroups[type] + D_801F59E0). FUN_001f5494 is mm's Player_MaskIdToItemId, unchanged; its table
  * sMaskItemIds is at 0x6921E0. Player_GetEnvironmentalHazard (0x1E806C) reads play->roomEnvironmentType (0x1E8078)
  * and shows no text when play->unk_0AAC's bit 0 is set, which it reads only if play isn't NULL (0x1E80F0 to 0x1E8104);
- * its table sEnvHazardTextTriggers, at 0x6921F8, holds mm's values. */
+ * its table sEnvHazardTextTriggers, at 0x6921F8, holds mm's values. FUN_0020d8ec (0x20D8EC) is mm's func_80126AB4: it
+ * puts the melee weapon's three points through mtx into dest (0x20D990, 0x20D9CC), where mm returns the points, and has
+ * points of its own for the Giant's Mask (0x20D91C, 0x20D9F8). D_00691FA4 and D_00691FC8 hold the values of mm's
+ * D_801C0994 and D_801C09B8. */
 #include "global.h"
 
 extern "C" {
@@ -117,6 +120,37 @@ s32 Player_GetEnvironmentalHazard(PlayState* play) {
     }
 
     return envHazard + 1;
+}
+
+void FUN_0020d8ec(Player* player, MtxF* mtx, Vec3f* dest) {
+    if ((player->transformation == PLAYER_FORM_GORON) || (player->actor.id == ACTOR_EN_TEST3)) {
+        Math_Vec3f_Copy(&player->unk_AF0[1], &player->meleeWeaponInfo[0].base);
+        FUN_00224540(&dest[0], mtx, &D_00691FC8[0]);
+        FUN_00224540(&dest[1], mtx, &D_00691FC8[1]);
+        FUN_00224540(&dest[2], mtx, &D_00691FC8[2]);
+        return;
+    }
+
+    if (player->currentMask == PLAYER_MASK_GIANT) {
+        Math_Vec3f_Copy(&player->unk_AF0[1], &player->meleeWeaponInfo[0].base);
+        FUN_00224540(&dest[0], mtx, &D_00691FEC[0]);
+        FUN_00224540(&dest[1], mtx, &D_00691FEC[1]);
+        FUN_00224540(&dest[2], mtx, &D_00691FEC[2]);
+        return;
+    }
+
+    D_00691FA4[1].x = D_00691FA4[0].x;
+
+    if (player->unk_ADD >= 3) {
+        player->unk_ADD++;
+        D_00691FA4[1].x *= 1.0f + ((9 - player->unk_ADD) * 0.1f);
+    }
+
+    D_00691FA4[1].x += 1200.0f;
+    D_00691FA4[2].x = D_00691FA4[1].x;
+    FUN_00224540(&dest[0], mtx, &D_00691FA4[0]);
+    FUN_00224540(&dest[1], mtx, &D_00691FA4[1]);
+    FUN_00224540(&dest[2], mtx, &D_00691FA4[2]);
 }
 
 #ifdef NON_MATCHING

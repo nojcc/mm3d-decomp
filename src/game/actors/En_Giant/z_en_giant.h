@@ -92,7 +92,7 @@ typedef struct EnGiant {
 } EnGiant;
 
 void EnGiant_PerformCutsceneActions(EnGiant* self, PlayState* play); // 0x58ABCC
-void FUN_004c633c(EnGiant* self, s16 animIndex);                     // 0x4C633C, mm's EnGiant_ChangeAnim
+void EnGiant_ChangeAnim(EnGiant* self, s16 animIndex);               // 0x4C633C
 void EnGiant_ChangeAnimBasedOnCueId(EnGiant* self);                  // 0x4C6118
 void EnGiant_PlaySound(EnGiant* self);                               // 0x26DB00
 void EnGiant_PlayAndUpdateAnimation(EnGiant* self);                  // 0x33218C

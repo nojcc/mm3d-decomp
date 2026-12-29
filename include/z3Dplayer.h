@@ -480,12 +480,13 @@ typedef struct Player {
         s16 actionVar2;
         s16 csDelayTimer; // mm's (Player_Action_StartWarpSongArrive)
     } av2;                // mm's av2 (BossHakugin_Throw)
-    /* 0x11E50 */ char unk_11E50[0x1C];
-    /* 0x11E6C */ f32 unk_B08;    // mm's name; the great fairy's training compares it with 0.85f
-    /* 0x11E70 */ f32 unk_B0C;    // mm's name, at mm's offset plus 0x11364 like unk_B08
-    /* 0x11E74 */ f32 unk_B10[6]; // mm's name, at mm's offset plus 0x11364
-    /* 0x11E8C */ s16 unk_B28;    // mm's name, at mm's offset plus 0x11364 like unk_B08 (FUN_0023bd34 tests it for 0)
-    /* 0x11E8E */ s16 unk_11E8E;  // FUN_0020ec38 sets it; FUN_001fad04 counts it down
+    /* 0x11E50 */ char unk_11E50[0x4];
+    /* 0x11E54 */ Vec3f unk_AF0[2]; // mm's name, at mm's offset plus 0x11364 like unk_B08
+    /* 0x11E6C */ f32 unk_B08;      // mm's name; the great fairy's training compares it with 0.85f
+    /* 0x11E70 */ f32 unk_B0C;      // mm's name, at mm's offset plus 0x11364 like unk_B08
+    /* 0x11E74 */ f32 unk_B10[6];   // mm's name, at mm's offset plus 0x11364
+    /* 0x11E8C */ s16 unk_B28;      // mm's name, at mm's offset plus 0x11364 like unk_B08 (FUN_0023bd34 tests it for 0)
+    /* 0x11E8E */ s16 unk_11E8E;    // FUN_0020ec38 sets it; FUN_001fad04 counts it down
     /* 0x11E90 */ char unk_11E90[0x1];
     /* 0x11E91 */ u8 unk_B2B;    // mm's: EnOt's func_80B5CEC8 sets 29 near the seahorse
     /* 0x11E92 */ s16 unk_11E92; // FUN_003e07f0 sets it to 58

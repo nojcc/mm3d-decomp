@@ -2147,6 +2147,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0020d75c,FUN_0020d75c,,Player_Action_CsAction,mm's Player_StartCsAction sets it
 0020d7fc,FUN_0020d7fc,,Player_Action_55,the body of mm's Player_Action_55
 0020d880,FUN_0020d880,,,
+0020d8ec,FUN_0020d8ec,,func_80126AB4,"the body and two tables of points are mm's; it also puts the points through a matrix"
 0020e684,Inventory_ChangeAmmo,,,
 0020e804,CutsceneManager_Stop,,,
 0020e884,FUN_0020e884,,,
@@ -6917,7 +6918,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 004c5288,EnSob1_GetWelcome,,,
 004c60d4,func_80AF6DE0,,,
 004c6118,EnGiant_ChangeAnimBasedOnCueId,,,
-004c633c,FUN_004c633c,,,
+004c633c,EnGiant_ChangeAnim,,,
 004c6c64,FUN_004c6c64,,,
 004c6ea0,FUN_004c6ea0,,Flags_SetTreasure,"byte match with this counterpart; ambiguous: 4 zeldaret functions and 3 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 004c6eb8,Flags_SetCollectible,,,
@@ -7012,6 +7013,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 004cfb08,CutsceneHandler_StartScript,,,
 004cfb98,FUN_004cfb98,,,
 004cfbbc,EnToto_HandleTalk_Event,,,
+004cfbf4,EnBigslime_UpdateCameraGrabPlayer,,,
 004d06c0,FUN_004d06c0,,,
 004d09c4,FUN_004d09c4,,,
 004d09cc,func_80A1C328,,,
@@ -9334,6 +9336,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 005f0028,FUN_005f0028,_ZN9Unk63C128D1Ev,Unk63C128_Dtor,"ambiguous: 5 game functions share its code shape, and its vtable holds no other function"
 005f004c,FUN_005f004c,_ZN9Unk63C1388vfunc_1CEPv,Unk63C138_vfunc_1C,"byte match with this counterpart; ambiguous: 0 zeldaret functions and 2 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 005f0098,Unk63C168_vfunc_08,_ZN9Unk63C1688vfunc_08E5Vec3f,,
+005f03c4,FUN_005f03c4,,,
 005f04f0,FUN_005f04f0,,,
 005f0920,FUN_005f0920,,,
 005f0960,FUN_005f0960,,,

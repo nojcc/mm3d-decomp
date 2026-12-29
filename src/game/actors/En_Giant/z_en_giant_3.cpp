@@ -18,9 +18,9 @@ static void EnGiant_ChangeToStartOrLoopAnimation(EnGiant* self, s16 requestedAni
 
     if (self->animIndex != nextAnimIndex) {
         if (self->animIndex != requestedAnimIndex) {
-            FUN_004c633c(self, requestedAnimIndex);
+            EnGiant_ChangeAnim(self, requestedAnimIndex);
         } else {
-            FUN_004c633c(self, nextAnimIndex);
+            EnGiant_ChangeAnim(self, nextAnimIndex);
         }
     }
 }
@@ -28,73 +28,73 @@ static void EnGiant_ChangeToStartOrLoopAnimation(EnGiant* self, s16 requestedAni
 void EnGiant_ChangeAnimBasedOnCueId(EnGiant* self) {
     switch (self->cueId) {
         case GIANT_CUEID_IDLE:
-            FUN_004c633c(self, GIANT_ANIM_IDLE_LOOP);
+            EnGiant_ChangeAnim(self, GIANT_ANIM_IDLE_LOOP);
             break;
 
         case GIANT_CUEID_WALKING:
-            FUN_004c633c(self, 30);
+            EnGiant_ChangeAnim(self, 30);
             break;
 
         case GIANT_CUEID_STRUGGLING:
-            FUN_004c633c(self, GIANT_ANIM_STRUGGLE_START);
+            EnGiant_ChangeAnim(self, GIANT_ANIM_STRUGGLE_START);
             self->alpha = 255;
             break;
 
         case GIANT_CUEID_FALLING_OVER:
-            FUN_004c633c(self, GIANT_ANIM_FALLING_OVER);
+            EnGiant_ChangeAnim(self, GIANT_ANIM_FALLING_OVER);
             break;
 
         case GIANT_CUEID_IDLE_FADE_IN:
-            FUN_004c633c(self, GIANT_ANIM_IDLE_LOOP);
+            EnGiant_ChangeAnim(self, GIANT_ANIM_IDLE_LOOP);
             self->alpha = 0;
             break;
 
         case GIANT_CUEID_TALKING:
-            FUN_004c633c(self, GIANT_ANIM_BIG_CALL_START);
+            EnGiant_ChangeAnim(self, GIANT_ANIM_BIG_CALL_START);
             break;
 
         case GIANT_CUEID_DONE_TALKING:
-            FUN_004c633c(self, GIANT_ANIM_BIG_CALL_END);
+            EnGiant_ChangeAnim(self, GIANT_ANIM_BIG_CALL_END);
             break;
 
         case GIANT_CUEID_TEACHING_OATH_TO_ORDER:
-            FUN_004c633c(self, GIANT_ANIM_SMALL_CALL_START);
+            EnGiant_ChangeAnim(self, GIANT_ANIM_SMALL_CALL_START);
             break;
 
         case GIANT_CUEID_PLAYER_LEARNED_OATH_TO_ORDER:
-            FUN_004c633c(self, GIANT_ANIM_SMALL_CALL_END);
+            EnGiant_ChangeAnim(self, GIANT_ANIM_SMALL_CALL_END);
             break;
 
         case GIANT_CUEID_UNKNOWN_12:
-            FUN_004c633c(self, GIANT_ANIM_IDLE_LOOP);
+            EnGiant_ChangeAnim(self, GIANT_ANIM_IDLE_LOOP);
             break;
 
         case GIANT_CUEID_UNKNOWN_13:
-            FUN_004c633c(self, 26);
+            EnGiant_ChangeAnim(self, 26);
             break;
 
         case GIANT_CUEID_UNKNOWN_14:
             if (self->animIndex != GIANT_ANIM_WALKING_LOOP) {
-                FUN_004c633c(self, GIANT_ANIM_WALKING_LOOP);
+                EnGiant_ChangeAnim(self, GIANT_ANIM_WALKING_LOOP);
             }
             break;
 
         case GIANT_CUEID_HOLDING_UP_MOON_IN_CLOCK_TOWER:
             switch (self->cueType) {
                 case CS_CMD_ACTOR_CUE_453:
-                    FUN_004c633c(self, 17);
+                    EnGiant_ChangeAnim(self, 17);
                     break;
 
                 case CS_CMD_ACTOR_CUE_454:
-                    FUN_004c633c(self, 18);
+                    EnGiant_ChangeAnim(self, 18);
                     break;
 
                 case CS_CMD_ACTOR_CUE_455:
-                    FUN_004c633c(self, 19);
+                    EnGiant_ChangeAnim(self, 19);
                     break;
 
                 case CS_CMD_ACTOR_CUE_456:
-                    FUN_004c633c(self, 20);
+                    EnGiant_ChangeAnim(self, 20);
                     break;
 
                 default:
@@ -103,28 +103,28 @@ void EnGiant_ChangeAnimBasedOnCueId(EnGiant* self) {
             break;
 
         case 30:
-            FUN_004c633c(self, 15);
+            EnGiant_ChangeAnim(self, 15);
             break;
 
         case 31:
-            FUN_004c633c(self, 21);
+            EnGiant_ChangeAnim(self, 21);
             break;
 
         case 32:
-            FUN_004c633c(self, GIANT_ANIM_STRUGGLE_START);
+            EnGiant_ChangeAnim(self, GIANT_ANIM_STRUGGLE_START);
             break;
 
         case 33:
-            FUN_004c633c(self, 27);
+            EnGiant_ChangeAnim(self, 27);
             break;
 
         case 34:
-            FUN_004c633c(self, 28);
+            EnGiant_ChangeAnim(self, 28);
             break;
 
         case 36:
             if ((self->animIndex != 26) && (self->animIndex != GIANT_ANIM_WALKING_LOOP)) {
-                FUN_004c633c(self, 26);
+                EnGiant_ChangeAnim(self, 26);
             }
             break;
 
@@ -141,17 +141,17 @@ void EnGiant_PlayAndUpdateAnimation(EnGiant* self) {
     if (FUN_004cfab0(&self->skelAnime) &&
         ((self->animIndex != GIANT_ANIM_FALLING_OVER) || (self->cueId != GIANT_CUEID_FALLING_OVER))) {
         if ((self->animIndex != GIANT_ANIM_STRUGGLE_START) || (self->cueId != 32)) {
-            FUN_004c633c(self, self->animIndex);
+            EnGiant_ChangeAnim(self, self->animIndex);
         }
 
         switch (self->cueId) {
             case GIANT_CUEID_WALKING:
-                FUN_004c633c(self, 29);
+                EnGiant_ChangeAnim(self, 29);
                 break;
 
             case GIANT_CUEID_UNKNOWN_13:
             case 36:
-                FUN_004c633c(self, GIANT_ANIM_WALKING_LOOP);
+                EnGiant_ChangeAnim(self, GIANT_ANIM_WALKING_LOOP);
                 break;
 
             case GIANT_CUEID_LOOKING_UP:
@@ -172,34 +172,34 @@ void EnGiant_PlayAndUpdateAnimation(EnGiant* self) {
                 break;
 
             case GIANT_CUEID_TALKING:
-                FUN_004c633c(self, GIANT_ANIM_BIG_CALL_LOOP);
+                EnGiant_ChangeAnim(self, GIANT_ANIM_BIG_CALL_LOOP);
                 break;
 
             case GIANT_CUEID_DONE_TALKING:
             case GIANT_CUEID_PLAYER_LEARNED_OATH_TO_ORDER:
-                FUN_004c633c(self, GIANT_ANIM_IDLE_LOOP);
+                EnGiant_ChangeAnim(self, GIANT_ANIM_IDLE_LOOP);
                 break;
 
             case GIANT_CUEID_TEACHING_OATH_TO_ORDER:
-                FUN_004c633c(self, GIANT_ANIM_SMALL_CALL_LOOP);
+                EnGiant_ChangeAnim(self, GIANT_ANIM_SMALL_CALL_LOOP);
                 break;
 
             case GIANT_CUEID_HOLDING_UP_MOON_IN_CLOCK_TOWER:
                 switch (self->cueType) {
                     case CS_CMD_ACTOR_CUE_453:
-                        FUN_004c633c(self, 17);
+                        EnGiant_ChangeAnim(self, 17);
                         break;
 
                     case CS_CMD_ACTOR_CUE_454:
-                        FUN_004c633c(self, 18);
+                        EnGiant_ChangeAnim(self, 18);
                         break;
 
                     case CS_CMD_ACTOR_CUE_455:
-                        FUN_004c633c(self, 19);
+                        EnGiant_ChangeAnim(self, 19);
                         break;
 
                     case CS_CMD_ACTOR_CUE_456:
-                        FUN_004c633c(self, 20);
+                        EnGiant_ChangeAnim(self, 20);
                         break;
 
                     default:
@@ -208,26 +208,26 @@ void EnGiant_PlayAndUpdateAnimation(EnGiant* self) {
                 break;
 
             case 30:
-                FUN_004c633c(self, 16);
+                EnGiant_ChangeAnim(self, 16);
                 break;
 
             case 31:
             case 32:
                 switch (self->cueType) {
                     case CS_CMD_ACTOR_CUE_453:
-                        FUN_004c633c(self, 22);
+                        EnGiant_ChangeAnim(self, 22);
                         break;
 
                     case CS_CMD_ACTOR_CUE_454:
-                        FUN_004c633c(self, 23);
+                        EnGiant_ChangeAnim(self, 23);
                         break;
 
                     case CS_CMD_ACTOR_CUE_455:
-                        FUN_004c633c(self, 24);
+                        EnGiant_ChangeAnim(self, 24);
                         break;
 
                     case CS_CMD_ACTOR_CUE_456:
-                        FUN_004c633c(self, 25);
+                        EnGiant_ChangeAnim(self, 25);
                         break;
 
                     default:
@@ -236,11 +236,11 @@ void EnGiant_PlayAndUpdateAnimation(EnGiant* self) {
                 break;
 
             case 33:
-                FUN_004c633c(self, 27);
+                EnGiant_ChangeAnim(self, 27);
                 break;
 
             case 34:
-                FUN_004c633c(self, 28);
+                EnGiant_ChangeAnim(self, 28);
                 break;
 
             default:

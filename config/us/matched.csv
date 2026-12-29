@@ -1585,6 +1585,7 @@ address,name,unit
 0020d75c,FUN_0020d75c,src/game/z_player_4
 0020d7fc,FUN_0020d7fc,src/game/z_player
 0020d880,FUN_0020d880,src/game/unsorted/player_anim_while_target
+0020d8ec,FUN_0020d8ec,src/game/z_player_lib
 0020e684,Inventory_ChangeAmmo,src/game/z_parameter
 0020e884,FUN_0020e884,src/game/unsorted/seq_player_mgr_wrappers
 0020e940,CollisionPoly_GetNormalF,src/game/z_bgcheck
@@ -5058,6 +5059,7 @@ address,name,unit
 004c5288,EnSob1_GetWelcome,src/game/actors/En_Sob1/z_en_sob1
 004c60d4,func_80AF6DE0,src/game/actors/Bg_Danpei_Movebg/z_bg_danpei_movebg
 004c6118,EnGiant_ChangeAnimBasedOnCueId,src/game/actors/En_Giant/z_en_giant_3
+004c633c,EnGiant_ChangeAnim,src/game/actors/En_Giant/z_en_giant_4
 004c6c64,FUN_004c6c64,src/game/unsorted/spawn_then_flags_11db0
 004c6ea0,FUN_004c6ea0,src/game/z_actor
 004c6eb8,Flags_SetCollectible,src/game/z_actor
@@ -5132,6 +5134,7 @@ address,name,unit
 004cfb08,CutsceneHandler_StartScript,src/game/z_demo
 004cfb98,FUN_004cfb98,src/game/unsorted/player_b0c_one_b28_zero
 004cfbbc,EnToto_HandleTalk_Event,src/game/actors/En_Toto/z_en_toto
+004cfbf4,EnBigslime_UpdateCameraGrabPlayer,src/game/actors/En_Bigslime/z_en_bigslime_4
 004d09c4,FUN_004d09c4,src/game/unsorted/empty_and_const
 004d1748,FUN_004d1748,src/game/unsorted/limb_3_by_shape
 004d1784,FUN_004d1784,src/game/unsorted/head_limbs_7_8_and_9
@@ -6082,7 +6085,7 @@ address,name,unit
 0059c1e0,FUN_0059c1e0,src/game/unsorted/material_alpha_by_distance
 0059c32c,FUN_0059c32c,src/game/unsorted/player_matrix_copies
 0059c340,FUN_0059c340,src/game/unsorted/player_action_21ba40_swing
-0059c3f0,FUN_0059c3f0,src/game/unsorted/position_of_hand
+0059c3f0,FUN_0059c3f0,src/game/unsorted/melee_weapon_tip
 0059c4d8,FUN_0059c4d8,src/game/unsorted/player_talk_actor_id
 0059c4f0,FUN_0059c4f0,src/game/unsorted/player_talk_actor_id
 0059dc18,FUN_0059dc18,src/game/unsorted/cs_color_target
@@ -6834,12 +6837,13 @@ address,name,unit
 005efcec,FUN_005efcec,src/game/unsorted/model_pair
 005f0028,FUN_005f0028,src/game/grezzo/class_0063c128
 005f004c,FUN_005f004c,src/game/grezzo/class_0063c138
+005f03c4,FUN_005f03c4,src/game/grezzo/class_0063c168
 005f04f0,FUN_005f04f0,src/game/unsorted/show_entries_for_count
 005f0920,FUN_005f0920,src/game/unsorted/show_frame_or_none_2
 005f0960,FUN_005f0960,src/game/unsorted/byte_2d8_index_below_5
 005f0a78,FUN_005f0a78,src/game/grezzo/class_0063c168
 005f0a7c,FUN_005f0a7c,src/game/unsorted/change_state_with_animation
-005f0b38,FUN_005f0b38,src/game/unsorted/icon_link_cursor
+005f0b38,FUN_005f0b38,src/game/grezzo/class_0063c168
 005f10f8,FUN_005f10f8,src/game/unsorted/outlined_text_1e4
 005f1378,FUN_005f1378,src/game/unsorted/item_page_pictures
 005f1410,FUN_005f1410,src/game/unsorted/call_v28_of_four

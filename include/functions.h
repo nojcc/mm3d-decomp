@@ -2349,21 +2349,21 @@ void FUN_002bbd5c(void);                                                        
 void EnFsn_HandleConversationBackroom(struct EnFsn* self, struct PlayState* play); // 0x333A50
 void FUN_003208fc(struct EnFsn* self, struct PlayState* play);                     // 0x3208FC, not read yet
 void FUN_00299b94(void* s, struct PlayState* play, s32 a);                         // 0x299B94
-void FUN_0020d8ec(void* a, void* b, void* out);                                    // 0x20D8EC
-void FUN_001594a4(void* m);                                                        // 0x1594A4
-s32 FUN_00144454(struct MoviePlayer* m, u32 a, u32 b, u32 c);                      // 0x144454
-void FUN_002292e4(void* j, s32 a, void* out, s32 b, f32 f);                        // 0x2292E4
-void FUN_002ea760(void* p);                                                        // 0x2EA760
-void FUN_00464968(void* p, void* d);                                               // 0x464968
-void FUN_0032d658(void* p, void* d);                                               // 0x32D658
-void FUN_002246a0(struct Player* p, s32 id);                                       // 0x2246A0
-void FUN_00208db4(struct PlayState* play, struct Player* p, s32 anim, f32 speed);  // 0x208DB4
-s32 FUN_006042b8(void* s, s32 i);                                                  // 0x6042B8
-s32 FUN_00607284(void* s, s32 a);                                                  // 0x607284
-s32 FUN_0060476c(void* s);                                                         // 0x60476C
-s32 FUN_0060410c(void* s);                                                         // 0x60410C
-const void* FUN_001d1f20(const void* f);                                           // 0x1D1F20
-void svcSleepThread(s64 nanoseconds);                                              // 0x10FE28
+void FUN_0020d8ec(struct Player* player, MtxF* mtx, Vec3f* dest); // 0x20D8EC: mm's func_80126AB4; dest is three points
+void FUN_001594a4(void* m);                                       // 0x1594A4
+s32 FUN_00144454(struct MoviePlayer* m, u32 a, u32 b, u32 c);     // 0x144454
+void FUN_002292e4(void* j, s32 a, void* out, s32 b, f32 f);       // 0x2292E4
+void FUN_002ea760(void* p);                                       // 0x2EA760
+void FUN_00464968(void* p, void* d);                              // 0x464968
+void FUN_0032d658(void* p, void* d);                              // 0x32D658
+void FUN_002246a0(struct Player* p, s32 id);                      // 0x2246A0
+void FUN_00208db4(struct PlayState* play, struct Player* p, s32 anim, f32 speed); // 0x208DB4
+s32 FUN_006042b8(void* s, s32 i);                                                 // 0x6042B8
+s32 FUN_00607284(void* s, s32 a);                                                 // 0x607284
+s32 FUN_0060476c(void* s);                                                        // 0x60476C
+s32 FUN_0060410c(void* s);                                                        // 0x60410C
+const void* FUN_001d1f20(const void* f);                                          // 0x1D1F20
+void svcSleepThread(s64 nanoseconds);                                             // 0x10FE28
 void FUN_0014e9d4(void);                           // 0x14E9D4: what the game's loops do while they wait
 s16 Camera_SetFinishedFlag(struct Camera* camera); // 0x22A3AC
 void FUN_00486f04(Vec3f* pos, u32 sfxId);          // 0x486F04
