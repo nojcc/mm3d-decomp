@@ -5,6 +5,7 @@
 
 #include "global.h"
 #include "game/actors/En_Fsn/z_en_fsn.h"
+#include "game/actors/En_Door/z_en_door.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -67,6 +68,7 @@ typedef struct EnSuttari {
 
 extern AnimationInfo sEnSuttariAnimationInfo[];   // 0x00683FD0, mm's sAnimationInfo
 extern ScheduleScript sEnSuttariScheduleScript[]; // 0x0068412A, mm's D_80BAE820
+extern s32 D_00684208[]; // 0x00684208, mm's D_80BAE8F8: additional path limit by schedule result
 
 void func_80BADA9C(EnSuttari* self, PlayState* play); // 0x389094
 #define ENSUTTARI_GET_PATH_INDEX(thisx) (((thisx)->params & 0x7E00) >> 9)

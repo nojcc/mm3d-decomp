@@ -176,13 +176,13 @@ typedef struct Actor {
     /* 0x127 */ uint8_t hintId;       // TATL_HINT_ID_*; the N64 game's +0x11F
     /* 0x128 */ struct Actor* parent; // set if spawned as a child
     /* 0x12C */ struct Actor* child;  // the actor it spawned or holds (MsgEvent_FocusToChild)
-    /* 0x130 */ char unk_130[0x4];
-    /* 0x134 */ struct Actor* next; // in its category's list
-    /* 0x138 */ ActorFunc init;     // cleared once it has run (Horse_IsActive)
-    /* 0x13C */ char unk_13C[0x4];
+    /* 0x130 */ struct Actor* prev;   // in its category's list
+    /* 0x134 */ struct Actor* next;   // in its category's list
+    /* 0x138 */ ActorFunc init;       // cleared once it has run (Horse_IsActive)
+    /* 0x13C */ ActorFunc destroy;
     /* 0x140 */ ActorFunc update; // Actor_Kill clears update and draw
     /* 0x144 */ ActorFunc draw;
-    /* 0x148 */ char unk_148[0x4];
+    /* 0x148 */ struct ActorOverlay* overlayEntry;
     /* 0x14C */ MtxF modelMtx; // MM3D's: the actor's model matrix (ObjFlowerpot_Init, EnIshi's draws)
     /* 0x17C */ void* unk_17C; // MM3D's; EnKusa_Init passes it to FUN_001b654c, a ModelMaterial
     /* 0x180 */ char unk_180[0x56];
@@ -192,8 +192,45 @@ typedef struct Actor {
     /* 0x1D9 */ char unk_1D9[0x15];
     /* 0x1EE */ u8 unk_1EE; // MM3D's: FUN_003e2dc8 returns it over unk_1EF
     /* 0x1EF */ u8 unk_1EF; // MM3D's: 0 counts as 10 (FUN_003e2dc8)
-    /* 0x1F0 */ char unk_1F0[0x8];
-} Actor; // size = 0x1F8
+    /* 0x1F0 */ char unk_1F0[0x4];
+    /* 0x1F4 */ f32 unk_1F4; // MM3D's: Actor_SpawnAsChildAndCutscene sets 1
+} Actor;                     // size = 0x1F8
+
+// mm's ActorProfile (include/z64actor.h).
+typedef struct ActorProfile {
+    /* 0x00 */ s16 id;
+    /* 0x02 */ u8 type; // ACTORCAT_*
+    /* 0x04 */ u32 flags;
+    /* 0x08 */ s16 objectId;
+    /* 0x0C */ u32 instanceSize;
+    /* 0x10 */ ActorFunc init;
+    /* 0x14 */ ActorFunc destroy;
+    /* 0x18 */ ActorFunc update;
+    /* 0x1C */ ActorFunc draw;
+} ActorProfile; // size = 0x20
+
+#define ALLOCTYPE_ABSOLUTE (1 << 0) // mm's
+#define ALLOCTYPE_PERMANENT (1 << 1)
+
+// mm's ActorOverlay (include/z64actor.h).
+typedef struct ActorOverlay {
+    /* 0x00 */ char file[0x8];
+    /* 0x08 */ void* vramStart;
+    /* 0x0C */ void* vramEnd;
+    /* 0x10 */ void* loadedRamAddr;
+    /* 0x14 */ ActorProfile* profile;
+    /* 0x18 */ char* name;
+    /* 0x1C */ u16 allocType; // ALLOCTYPE_*
+    /* 0x1E */ s8 numLoaded;
+} ActorOverlay; // size = 0x20
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+extern ActorOverlay D_00657768[]; // mm's gActorOverlayTable
+#ifdef __cplusplus
+}
+#endif
 
 // One actor category's list (docs/actors.md).
 typedef struct ActorListEntry {
@@ -531,13 +568,16 @@ typedef struct AnimationSpeedInfo {
 #define ACTOR_EN_PM 0x166         // mm's 0x1D5
 #define ACTOR_EN_NB 0x1D2         // mm's 0x243
 #define ACTOR_EN_IG 0x205         // mm's 0x276
-#define ACTOR_EN_DOOR 0x5         // SubS_FindScheduleDoor's search
-#define ACTOR_BG_IKNV_OBJ 0x1EB   // mm's 0x25C (EnTest3_SetupTalk_CutsceneCheck)
-#define ACTOR_EN_COL_MAN 0x16A    // mm's 0x1D9 (EnJso2_BlowUp's bomb)
-#define ACTOR_OBJ_HAKAISI 0x174   // func_80B70D24 (EnRailSkb) searches for it
-#define ACTOR_EN_FISH2 0x181      // mm's 0x1F1 (FUN_003bd64c's search)
-#define ACTOR_EN_BEE 0x193        // mm's 0x204 (func_8098D8C8's spawns)
-#define ACTOR_EN_AL 0x1F1         // mm's 0x262 (func_80950DB8's search)
+#define ACTOR_EN_GIRLA 0x2        // EnOssan_InitShop spawns it
+#define ACTOR_EN_PART 0x3
+#define ACTOR_BOSS_05 0xCF
+#define ACTOR_EN_DOOR 0x5       // SubS_FindScheduleDoor's search
+#define ACTOR_BG_IKNV_OBJ 0x1EB // mm's 0x25C (EnTest3_SetupTalk_CutsceneCheck)
+#define ACTOR_EN_COL_MAN 0x16A  // mm's 0x1D9 (EnJso2_BlowUp's bomb)
+#define ACTOR_OBJ_HAKAISI 0x174 // func_80B70D24 (EnRailSkb) searches for it
+#define ACTOR_EN_FISH2 0x181    // mm's 0x1F1 (FUN_003bd64c's search)
+#define ACTOR_EN_BEE 0x193      // mm's 0x204 (func_8098D8C8's spawns)
+#define ACTOR_EN_AL 0x1F1       // mm's 0x262 (func_80950DB8's search)
 
 // Actor.audioFlags; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64actor.h.
 #define ACTOR_AUDIO_FLAG_SFX_ACTOR_POS_1 (1 << 0)
@@ -758,7 +798,7 @@ class FaceAnimations {
 // What FUN_001f26c8 returns for a model, and what an actor keeps at +0x17C, as far as the functions on it read it
 // (EnSnowman_Melt fades a skeleton's model through it).
 typedef struct ModelMaterial {
-    /* 0x000 */ char unk_000[0x4];
+    /* 0x000 */ void* unk_000; // Actor_SpawnAsChildAndCutscene sets it from FUN_001da234
     /* 0x004 */ uint8_t flags; // FUN_001e4d54 sets bit index
     /* 0x005 */ char unk_005[0x1];
     /* 0x006 */ s8 unk_006; // FUN_001b6518 sets it
@@ -889,7 +929,9 @@ typedef struct ActorContext {
     /* 0x003 */ uint8_t lensActive; // the Lens of Truth is on
     /* 0x004 */ s8 lensMaskSize;    // mm's actorCtx.lensMaskSize; LENS_MASK_ACTIVE_SIZE when the mask is drawn
     /* 0x005 */ uint8_t flags;      // ACTORCTX_FLAG_*
-    /* 0x006 */ char unk_006[0xA];
+    /* 0x006 */ char unk_006[0x8];
+    /* 0x00E */ u8 totalLoadedActors; // mm's actorCtx.totalLoadedActors
+    /* 0x00F */ char unk_00F[0x1];
     /* 0x010 */ ActorListEntry actorLists[ACTORCAT_COUNT];
     /* 0x0A0 */ char unk_0A0[0x80];
     /* 0x120 */ char attention[0x38];  // mm's actorCtx.attention (Target_Draw)

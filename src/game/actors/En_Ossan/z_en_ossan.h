@@ -35,13 +35,21 @@ typedef struct EnOssan {
     /* 0x500 */ s32 stickAccumX;
     /* 0x504 */ s32 stickAccumY;
     /* 0x508 */ u8 moveHorizontal;
-    /* 0x509 */ char unk_509[0x24];
+    /* 0x509 */ char unk_509[0x3];
+    /* 0x50C */ Vec3f cursorPos;
+    /* 0x518 */ StickPromptColor cursorColor;
+    /* 0x528 */ f32 cursorAnimTween;
+    /* 0x52C */ u8 cursorAnimState;
     /* 0x52D */ u8 drawCursor;
     /* 0x52E */ u8 cursorIndex;
     /* 0x52F */ char unk_52F[0x1];
     /* 0x530 */ StickDirectionPrompt stickLeftPrompt;
     /* 0x568 */ StickDirectionPrompt stickRightPrompt;
-    /* 0x5A0 */ char unk_5A0[0xC];
+    /* 0x5A0 */ f32 arrowAnimTween;
+    /* 0x5A4 */ f32 stickAnimTween;
+    /* 0x5A8 */ u8 arrowAnimState;
+    /* 0x5A9 */ u8 stickAnimState;
+    /* 0x5AA */ char unk_5AA[0x2];
     /* 0x5AC */ f32 shopItemSelectedTween;
     /* 0x5B0 */ s16 lookToShopkeeperCsId;
     /* 0x5B2 */ s16 lookToLeftShelfCsId;
@@ -58,6 +66,10 @@ typedef struct EnOssan {
     /* 0xCF8 */ s16 animIndex;
     /* 0xCFA */ Vec3s partTimerHeadRot;
     /* 0xD00 */ u16 flags;
+    /* 0xD02 */ char unk_D02[0x2];
+    /* 0xD04 */ char unk_D04[0x10];
+    /* 0xD14 */ char unk_D14[0x4];
+    /* 0xD18 */ char unk_D18[0x4];
 } EnOssan;
 
 void EnOssan_Blink(EnOssan* self);                               // 0x246A54
@@ -98,6 +110,18 @@ void EnOssan_CursorUpDown(EnOssan* self);                                      /
 #define FSN_ANIM_SLAM_COUNTER_LOOP 11
 
 void EnOssan_Idle(EnOssan* self, PlayState* play); // 0x40C4C0
+
+// mm's ShopItem (z_en_ossan.h); the name is taken by z_en_girla.h's item ids.
+typedef struct EnOssanShopItem {
+    /* 0x0 */ s16 shopItemId;
+    /* 0x2 */ Vec3s spawnPos;
+} EnOssanShopItem; // size = 0x8
+
+extern EnOssanShopItem D_0067F868[][8]; // 0x0067F868, mm's sShops
+extern f32 D_0067F858[];                // 0x0067F858, mm's sActorScales
+extern u16 D_00624DF6[];                // 0x00624DF6, mm's sWelcomeHumanTextIds
+extern EnOssanActionFunc D_0067F860[];  // 0x0067F860, mm's sInitFuncs
+void FUN_004de8b4(Actor* actor, PlayState* play, void* arg2, void* arg3, void* arg4); // 0x4DE8B4, MM3D's
 
 extern s16 sEnOssanObjectIds[];                     // 0x0067F844, mm's sObjectIds
 extern InitChainEntry sEnOssanInitChain[];          // 0x0067F848, mm's sInitChain

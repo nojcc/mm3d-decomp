@@ -27,9 +27,21 @@ typedef enum {
 
 #define NA_SE_EN_BAKUO_VOICE 0x1000563
 
+typedef struct NejironEffect {
+    /* 0x00 */ u8 isEnabled;
+    /* 0x04 */ Vec3f pos;
+    /* 0x10 */ Vec3f velocity;
+    /* 0x1C */ Vec3f accel;
+    /* 0x28 */ Vec3s rot;
+    /* 0x30 */ f32 scale;
+    /* 0x34 */ s16 timer;
+} NejironEffect; // size = 0x38
+
 typedef struct EnBaguo {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x130];
+    /* 0x1F8 */ SkelAnime skelAnime;
+    /* 0x284 */ char unk_284[0x68];
+    /* 0x2EC */ Model* effectModels[15]; // MM3D's, one for each effect
     /* 0x328 */ EnBaguoActionFunc actionFunc;
     /* 0x32C */ char unk_32C[0x4];
     /* 0x330 */ s16 timer;
@@ -41,6 +53,8 @@ typedef struct EnBaguo {
     /* 0x340 */ Vec3f currentRotation;
     /* 0x34C */ Vec3f targetRotation;
     /* 0x358 */ ColliderJntSph collider;
+    /* 0x378 */ char unk_378[0x50];
+    /* 0x3C8 */ NejironEffect effects[15]; // mm has 30
 } EnBaguo;
 
 void EnBaguo_EmergeFromUnderground(EnBaguo* self, PlayState* play);            // 0x56C7B0

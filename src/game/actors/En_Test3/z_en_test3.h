@@ -29,20 +29,24 @@ typedef struct {
 typedef struct EnTest3 {
     /* 0x00000 */ Player player;
     /* 0x12CB8 */ EnTest3SpeakData* speakData;
-    /* 0x12CBC */ char unk_12CBC[0x4];
+    /* 0x12CBC */ Path* currentPath;
     /* 0x12CC0 */ s32 timeSpeed;
-    /* 0x12CC4 */ char unk_12CC4[0x4];
+    /* 0x12CC4 */ f32 waypointProgress;
     /* 0x12CC8 */ s8 scheduleResult; // KAFEI_SCH_*
-    /* 0x12CC9 */ char unk_12CC9[0x1];
+    /* 0x12CC9 */ u8 isTimePathStarted;
     /* 0x12CCA */ s16 bellTimer;
     /* 0x12CCC */ u8 talkTimer; // mm's talkTimer (EnTest3_HandleTalk_Wait)
     /* 0x12CCD */ s8 csId;      // mm's s16
     /* 0x12CCE */ char unk_12CCE[0x2];
     /* 0x12CD0 */ Player* link; // mm's link: FUN_002f3c4c returns it for Kafei
     /* 0x12CD4 */ EnTest3ActionFunc mainActionFunc;
-    /* 0x12CD8 */ char unk_12CD8[0x20];
-    /* 0x12CF8 */ u8 unk_12CF8; // MM3D's: set where mm jumps the time past Sakon's hideout
-    /* 0x12CF9 */ u8 unk_12CF9; // MM3D's: cleared whenever Kafei's schedule result changes
+    /* 0x12CD8 */ char unk_12CD8[0x10];
+    /* 0x12CE8 */ s32 schPathRemainingTime;
+    /* 0x12CEC */ s32 waypointRemainingTime;
+    /* 0x12CF0 */ s32 waypointIndex;
+    /* 0x12CF4 */ f32 schPathElapsedTime; // MM3D's is a float (mm's s32)
+    /* 0x12CF8 */ u8 unk_12CF8;           // MM3D's: set where mm jumps the time past Sakon's hideout
+    /* 0x12CF9 */ u8 unk_12CF9;           // MM3D's: cleared whenever Kafei's schedule result changes
 } EnTest3;
 
 #define KAFEI_GET_PATH_INDEX(thisx) ((thisx)->params & 0x1F)

@@ -36,6 +36,8 @@ vaddr,name,unit
 0061f8d4,D_0061F8D4,
 0061f9e8,.constdata,src/game/grezzo/class_0063d0f4
 0061fa00,D_0061FA00,
+0061fa38,D_0061FA38,
+0061fa8c,D_0061FA8C,
 0061faa8,D_0061FAA8,
 0061fb28,D_0061FB28,
 0061fbec,D_0061FBEC,
@@ -99,6 +101,7 @@ vaddr,name,unit
 00624048,D_00624048,
 00624050,.constdata,src/game/actors/En_And/z_en_and_2
 00624068,D_00624068,
+006240c4,.constdata,src/game/actors/En_Bigpo/z_en_bigpo_5
 0062413c,sEnBombersAnimations,src/game/actors/En_Bombers/z_en_bombers_3
 0062414e,sEnBombersAnimationModes,src/game/actors/En_Bombers/z_en_bombers_3
 006241a4,sEnBombers2Anims,
@@ -116,6 +119,7 @@ vaddr,name,unit
 00624ad4,.constdata,src/game/actors/En_Horse/z_en_horse
 00624b60,sUfoCsName,src/game/actors/En_Invadepoh_Demo/z_en_invadepoh_demo
 00624de8,D_00624DE8,
+00624df6,D_00624DF6,
 00624dfe,sNeedEmptyBottleTextIds,src/game/actors/En_Ossan/z_en_ossan_4
 00624e02,sNeedRupeesTextIds,src/game/actors/En_Ossan/z_en_ossan_4
 00624e06,sNoRoomTextIds,src/game/actors/En_Ossan/z_en_ossan_4
@@ -170,6 +174,7 @@ vaddr,name,unit
 00627460,sTexCoords,src/game/unsorted/vis_fbuf_quads
 00627480,D_00627480,
 00627598,D_00627598,
+00627850,.constdata,src/game/unsorted/sign_quad
 00627954,.constdata,src/game/unsorted/audio_volume
 0062bca4,D_0062BCA4,
 0062f680,D_0062F680,
@@ -351,6 +356,7 @@ vaddr,name,unit
 0063cfac,_ZTV16UnkMessageParser,
 0063cfbc,_ZTV9Unk63CFC4,
 0063cfd0,_ZTV9Unk63CFD8,
+0063cfe8,_ZTV9Unk63CFF0,
 0063d064,_ZTV9Unk63D06C,
 0063d080,_ZTV9Unk63D088,
 0063d09c,_ZTV9Unk63D0A4,
@@ -390,6 +396,7 @@ vaddr,name,unit
 0063d8e4,_ZTV9Unk1B8F74,
 0063d8f0,_ZTV9Unk63D8F8,
 0063d938,_ZTV9Unk63D940,
+0063dca8,D_0063DCA8,
 0063dcbc,D_0063DCBC,
 0063dd2c,D_0063DD2C,
 0063e238,D_0063E238,
@@ -595,6 +602,7 @@ vaddr,name,unit
 00657400,D_00657400,
 006574fc,gAttentionRanges,
 006576e0,sArrowDmgFlags,
+00657768,D_00657768,
 0065c1c8,D_0065C1C8,
 0065c308,D_0065C308,
 0065c32c,D_0065C32C,
@@ -830,6 +838,7 @@ vaddr,name,unit
 0067031c,D_0067031C,
 00670788,sEnBabaAnimationInfo,
 006709b0,sEnBaisenTextIds,
+00670a74,D_00670A74,
 00670cb4,sEnBbColChkInfoInit,
 00670df8,sEnBbfallColChkInfoInit,
 00670ed4,gBigOctoSkel,src/game/actors/En_Bigokuta/z_en_bigokuta
@@ -1188,6 +1197,9 @@ vaddr,name,unit
 0067f844,sEnOssanObjectIds,
 0067f848,sEnOssanInitChain,
 0067f850,sEnOssanAnimationInfoList,
+0067f858,D_0067F858,
+0067f860,D_0067F860,
+0067f868,D_0067F868,
 0067f940,gOctorokSkel,src/game/actors/En_Okuta/z_en_okuta
 0067f944,gOctorokShootAnim,src/game/actors/En_Okuta/z_en_okuta
 0067f948,gOctorokDieAnim,src/game/actors/En_Okuta/z_en_okuta
@@ -1327,6 +1339,7 @@ vaddr,name,unit
 006840e0,sColChkInfoInit2,src/game/actors/En_Suttari/z_en_suttari
 006840ea,sDamageTable,src/game/actors/En_Suttari/z_en_suttari
 0068412a,sEnSuttariScheduleScript,
+00684208,D_00684208,
 0068426c,D_808A6E5C,
 00684270,D_808A6E60,
 006843a0,sEnSyatekiCrowJntSphInit,
@@ -1554,6 +1567,8 @@ vaddr,name,unit
 0068bc48,sModelInfo,src/game/actors/Obj_Rotlift/z_obj_rotlift_2
 0068bc58,sInitChain,src/game/actors/Obj_Rotlift/z_obj_rotlift_2
 0068bdc0,D_0068BDC0,
+0068be58,D_0068BE58,
+0068be5c,D_0068BE5C,
 0068be7c,D_0068BE7C,
 0068bed8,sJntSphElementsInit,src/game/actors/Obj_Snowball2/z_obj_snowball2
 0068bf08,D_80B3A938,src/game/actors/Obj_Snowball2/z_obj_snowball2

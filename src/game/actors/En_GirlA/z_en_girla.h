@@ -58,8 +58,21 @@ typedef enum ShopItem {
 } ShopItem;
 
 // MM3D reads only isEnabled, at mm's offset.
+typedef struct StickPromptColor {
+    /* 0x0 */ s32 r;
+    /* 0x4 */ s32 g;
+    /* 0x8 */ s32 b;
+    /* 0xC */ s32 a;
+} StickPromptColor; // mm's Color_RGBAu32
+
 typedef struct StickDirectionPrompt {
-    /* 0x00 */ char unk_00[0x34];
+    /* 0x00 */ StickPromptColor stickColor;
+    /* 0x10 */ f32 stickTexX;
+    /* 0x14 */ f32 stickTexY;
+    /* 0x18 */ StickPromptColor arrowColor;
+    /* 0x28 */ f32 arrowTexX;
+    /* 0x2C */ f32 arrowTexY;
+    /* 0x30 */ f32 texZ;
     /* 0x34 */ s32 isEnabled;
 } StickDirectionPrompt; // size = 0x38
 

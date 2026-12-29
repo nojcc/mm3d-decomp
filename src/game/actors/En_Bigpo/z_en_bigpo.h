@@ -55,11 +55,14 @@ typedef struct EnBigpo {
     /* 0x7DE */ s16 hoverHeightCycleTimer;
     /* 0x7E0 */ f32 fireRadius; // distance from center during conjunction cutscene
     /* 0x7E4 */ f32 savedHeight;
-    /* 0x7E8 */ char unk_7E8[0x98];
-    /* 0x880 */ Color_RGBA8 drawColor; // mm's mainColor, as DrawMainBigpo draws it (AdjustPoAlpha's is at 0x298)
+    /* 0x7E8 */ f32 drawDmgEffAlpha;
+    /* 0x7EC */ f32 drawDmgEffScale;
+    /* 0x7F0 */ Vec3f bodyPartsPos[12]; // mm has 9
+    /* 0x880 */ Color_RGBA8 drawColor;  // mm's mainColor, as DrawMainBigpo draws it (AdjustPoAlpha's is at 0x298)
     /* 0x884 */ char unk_884[0x20];
     /* 0x8A4 */ ColliderCylinder collider;
-    /* 0x8FC */ char unk_8FC[0x38];
+    /* 0x8FC */ MtxF drawMtxF;
+    /* 0x92C */ char unk_92C[0x8];
     /* 0x934 */ void** fireModels[3]; // MM3D's: each points at a fire's model
     /* 0x940 */ EnBigpoFireEffect fires[3];
 } EnBigpo;
@@ -91,6 +94,10 @@ void EnBigpo_SpawnCutsceneStage4(EnBigpo* self, PlayState* play);  // 0x2FBC6C
 void EnBigpo_SpawnCutsceneStage6(EnBigpo* self, PlayState* play);  // 0x3BD1F8
 void EnBigpo_SpawnCutsceneStage8(EnBigpo* self, PlayState* play);  // 0x490DFC
 void EnBigpo_DrawCircleFlames(Actor* thisx, PlayState* play);      // 0x4B669C
+
+void FUN_004e1ed0(Actor* thisx, PlayState* play); // 0x4E1ED0
+void FUN_003b7dcc(void* arg0, s32 limbIndex, MtxF* mtx, Actor* thisx);
+u32 FUN_003b7dc4(void);
 
 #ifdef __cplusplus
 }

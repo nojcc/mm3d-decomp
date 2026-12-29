@@ -46,6 +46,8 @@ typedef struct EnHorseCsParams {
     /* 0x00 */ s8 unk_00;
     /* 0x01 */ char unk_01[0x7];
     /* 0x08 */ s32 turnYaw; // EnHorse_Reverse converts the word from s32 (0x511f58)
+    /* 0x0C */ char unk_0C[0x8];
+    /* 0x14 */ f32 unk_14; // EnHorse_Spawn looks for the floor from this far above the spot
 } EnHorseCsParams;
 
 typedef struct EnHorse {

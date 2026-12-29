@@ -18,6 +18,14 @@ typedef enum MajorasIncarnationDustSpawnPos {
 
 struct Boss07;
 
+typedef struct MajoraWhip {
+    /* 0x00 */ char unk_00[0x8];
+    /* 0x08 */ f32 gravity;
+    /* 0x0C */ f32 mobility;
+    /* 0x10 */ f32 deceleration;
+    /* 0x14 */ f32 tension;
+} MajoraWhip; // as far as the C reads it
+
 typedef void (*Boss07ActionFunc)(struct Boss07*, PlayState*);
 
 #define gMajorasWrathIdleAnim ((struct AnimationHeader*)23)
@@ -31,12 +39,21 @@ typedef struct Boss07 {
     /* 0x0202 */ u8 animIndex; // MM3D's: FUN_003794b0 draws it at random
     /* 0x0203 */ char unk_0203[0x1];
     /* 0x0204 */ s16 timers[3];
-    /* 0x020A */ char unk_020A[0x2A];
+    /* 0x020A */ char unk_020A[0x1E];
+    /* 0x0228 */ u8 canEvade;
+    /* 0x0229 */ char unk_0229[0xB];
     /* 0x0234 */ s16 topPrecessionVelocity; // mm's: also Incarnation's target rotation while it dances
     /* 0x0236 */ char unk_0236[0x12];
     /* 0x0248 */ SkelAnime skelAnime;
     /* 0x02D4 */ f32 animEndFrame; // where FUN_00300dac ends the animation
-    /* 0x02D8 */ char unk_02D8[0x5394];
+    /* 0x02D8 */ char unk_02D8[0x3314];
+    /* 0x35EC */ MajoraWhip rightWhip; // which is which is by mm's order
+    /* 0x3604 */ char unk_3604[0x5F4];
+    /* 0x3BF8 */ MajoraWhip leftWhip;
+    /* 0x3C10 */ char unk_3C10[0x1D0];
+    /* 0x3DE0 */ s16 unk_3DE0;
+    /* 0x3DE2 */ s16 unk_3DE2;
+    /* 0x3DE4 */ char unk_3DE4[0x1888];
     /* 0x566C */ Vec3f incarnationFeetPos[MAJORAS_INCARNATION_FOOT_MAX];
     /* 0x5684 */ char unk_5684[0x4440];
     /* 0x9AC4 */ u32 cutsceneTimer; // mm's: also counts animation loops
@@ -49,6 +66,10 @@ void FUN_003794b0(Boss07* self, PlayState* play);      // 0x3794B0, mm's Boss07_
 void Boss07_Wrath_Idle(Boss07* self, PlayState* play); // 0x5733B4
 void Boss07_Wrath_SetupIdle(Boss07* self, PlayState* play, s16 idleTimer);                            // 0x30C654
 void Boss07_Incarnation_SpawnDust(Boss07* self, PlayState* play, u8 dustSpawnFrameMask, u8 spawnPos); // 0x2BF7B4
+
+void FUN_00251d2c(Boss07* self, PlayState* play);           // 0x251D2C, the action mm's Boss07_Wrath_SetupThrowTop sets
+void FUN_0055d5d8(Boss07* self, PlayState* play);           // 0x55D5D8, the action mm's Boss07_Wrath_SetupTryGrab sets
+void FUN_003046e8(Boss07* self, PlayState* play, s32 arg2); // 0x3046E8, where mm calls Boss07_Wrath_SetupAttack
 
 #ifdef __cplusplus
 }

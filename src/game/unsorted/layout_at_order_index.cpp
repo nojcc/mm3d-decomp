@@ -3,20 +3,15 @@
  * (LayoutDrawManager_DrawQueue calls it). Written from the game's code.
  * FUN_00127338 (0x127338): starts one on a draw list, with 255 for both bytes. */
 #include "global.h"
-
-typedef struct Unk127394 {
-    /* 0x0 */ LayoutDrawList* list;
-    /* 0x4 */ u8 order;
-    /* 0x5 */ u8 index;
-} Unk127394;
+#include "unk_6b35b0.h"
 
 extern "C" {
 
-void* FUN_00127394(Unk127394* self) {
+void* FUN_00127394(LayoutDrawIterator* self) {
     return self->list->layouts[self->order][self->index];
 }
 
-void FUN_00127338(Unk127394* self, LayoutDrawList* list) {
+void FUN_00127338(LayoutDrawIterator* self, LayoutDrawList* list) {
     self->list = list;
     self->order = 255;
     self->index = 255;

@@ -147,7 +147,8 @@ typedef struct ScheduleStep {
     /* 0x22 */ uint16_t end[3];
     /* 0x28 */ uint32_t description;
     /* 0x2C */ uint8_t flags; // SCHEDULE_STEP_DATA_*
-    /* 0x2D */ char unk_2D[0x5];
+    /* 0x2D */ char unk_2D[0x3];
+    /* 0x30 */ uint8_t unk_30[2];  // steps heard of once this one is done; 0xFF for none
     /* 0x32 */ uint8_t rewards[2]; // items; 0xFF none
     /* 0x34 */ char unk_34[0x10];
     /* 0x44 */ uint32_t heardDescription; // shown while only heard of

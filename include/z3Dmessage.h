@@ -203,6 +203,18 @@ typedef struct MessagePrinter {
 // is the box's middle (200, 195 in play), on queue 3.
 #define MESSAGE_MGR_DRAW_WINDOW_CALL 0x60
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+extern float D_0061FA8C[];                                                 // how fast the printer goes, by speedIndex
+void MessagePrinter_Start(struct MessagePrinter* printer);                 // 0x1D862C
+void MessagePrinter_Update(struct MessagePrinter* printer, float seconds); // 0x1D8388
+void FUN_001d81f8(struct MessagePrinter* printer, int32_t count);          // 0x1D81F8: shows more characters
+void FUN_001d81b0(struct MessagePrinter* printer, void* input, void* listener, void* elements, bool flag); // 0x1D81B0
+#ifdef __cplusplus
+}
+#endif
+
 extern void* gMessageObject; // 0x006B372C
 
 // The face reaction tables Text_GetFaceReaction reads; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1,

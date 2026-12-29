@@ -47,6 +47,7 @@ extern InitChainEntry sObjCombInitChain[];           // 0x0068A2B8, mm's sInitCh
 extern struct ColliderJntSphInit sObjCombJntSphInit; // 0x0068A2A8, mm's sJntSphInit
 
 void func_8098D8C8(ObjComb* self, PlayState* play); // 0x3B6F10
+void func_8098DA74(ObjComb* self, PlayState* play); // 0x2BE308
 void func_8098DC60(ObjComb* self, PlayState* play); // 0x5278B8
 void func_8098DEA0(ObjComb* self, PlayState* play); // 0x524BFC
 

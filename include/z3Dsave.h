@@ -15,7 +15,11 @@ typedef struct EquipmentData {
 // mm's PermanentSceneFlags (include/z64save.h), as far as the C reads it; MM3D's entries are 0x20 bytes (mm's
 // 0x1C), indexed by play->sceneNum (EnKgy's func_80B40D00).
 typedef struct PermanentSceneFlags {
-    /* 0x00 */ char unk_00[0x14];
+    /* 0x00 */ uint32_t chest;
+    /* 0x04 */ uint32_t switch0;
+    /* 0x08 */ uint32_t switch1;
+    /* 0x0C */ uint32_t clearedRoom;
+    /* 0x10 */ uint32_t collectible;
     /* 0x14 */ uint32_t unk_14; // varies by scene (mm: for dungeons, the floors visited)
     /* 0x18 */ uint32_t rooms;  // mm's rooms: a bit by room visited
     /* 0x1C */ uint32_t unk_1C; // bits tested by FUN_004e478c
@@ -25,9 +29,9 @@ typedef struct PermanentSceneFlags {
 typedef struct ScheduleEventState {
     /* 0x00 */ uint8_t unk_00; // cleared by the cycle's reset
     /* 0x01 */ char unk_01[0x1];
-    /* 0x02 */ uint16_t flags; // SCHEDULE_EVENT_*
-    /* 0x04 */ char unk_04[0x8];
-} ScheduleEventState; // size = 0xC
+    /* 0x02 */ uint16_t flags;      // SCHEDULE_EVENT_*
+    /* 0x04 */ uint8_t unk_04[0x8]; // the numbers of its steps done, in the order they were
+} ScheduleEventState;               // size = 0xC
 
 // The notebook's alarm: play rings it on its day once the clock reaches its time.
 typedef struct ScheduleAlarm {
@@ -37,8 +41,9 @@ typedef struct ScheduleAlarm {
 } ScheduleAlarm;              // size = 0x4
 
 typedef struct SaveData {
-    /* 0x0000 */ uint8_t unk_0000; // Inventory_GetBtnBItem tests it for 20
-    /* 0x0001 */ char unk_0001[0x3];
+    /* 0x0000 */ uint8_t unk_0000;     // Inventory_GetBtnBItem tests it for 20
+    /* 0x0001 */ uint8_t isFirstCycle; // mm's save.isFirstCycle
+    /* 0x0002 */ char unk_0002[0x2];
     /* 0x0004 */ int32_t isNight;         // a word: MsgEvent_CheckDay loads it whole
     /* 0x0008 */ int32_t timeSpeedOffset; // added to R_TIME_SPEED (Environment_GetTimeSpeed)
     /* 0x000C */ int32_t day;
@@ -261,7 +266,7 @@ typedef struct CommonData {
     /* 0x0354E */ char unk_0354E[0x2];
     /* 0x03550 */ int64_t timerCurTimes[TIMER_ID_MAX]; // by TIMER_ID_*
     /* 0x03588 */ int64_t timerTimeLimits[TIMER_ID_MAX];
-    /* 0x035C0 */ char unk_035C0[0x38];
+    /* 0x035C0 */ int64_t timerStartOsTimes[TIMER_ID_MAX]; // mm's
     /* 0x035F8 */ int64_t timerStopTimes[TIMER_ID_MAX];
     /* 0x03630 */ int64_t timerPausedOsTimes[TIMER_ID_MAX]; // mm's, as is timerStopTimes
     /* 0x03668 */ int16_t timerX[TIMER_ID_MAX];
@@ -325,7 +330,7 @@ typedef struct CommonData {
 typedef struct SaveWriter {
     /* 0x00 */ struct Unk639D78* job;
     /* 0x04 */ char unk_04[0x4];
-    /* 0x08 */ void* buffer; // the file's 0x13618 bytes
+    /* 0x08 */ CommonData* buffer; // the file's 0x13618 bytes
     /* 0x0C */ char unk_0C[0x4];
     /* 0x10 */ int16_t state; // SAVE_WRITER_*
     /* 0x12 */ char unk_12[0x2];

@@ -2802,6 +2802,7 @@ address,name,unit
 00316bc8,FUN_00316bc8,src/game/unsorted/empty_and_const
 00316bcc,FUN_00316bcc,src/game/unsorted/empty_and_const
 00316d7c,func_808B066C,src/game/actors/En_Am/z_en_am
+00317214,func_80BADF3C,src/game/actors/En_Suttari/z_en_suttari_9
 00317c14,SubS_InCsMode,src/game/z_sub_s_2
 00317d7c,EnTest4_HandleDayNightSwap,src/game/actors/En_Test4/z_en_test4_2
 00317f6c,func_80C081C8,src/game/actors/Obj_Usiyane/z_obj_usiyane
@@ -2944,6 +2945,7 @@ address,name,unit
 00332028,FUN_00332028,src/game/actors/Obj_Um/z_obj_um_2
 00332084,ObjUm_StartCs,src/game/actors/Obj_Um/z_obj_um
 0033212c,func_80A3A4AC,src/game/actors/En_Elfgrp/z_en_elfgrp_4
+0033218c,EnGiant_PlayAndUpdateAnimation,src/game/actors/En_Giant/z_en_giant_3
 003327b8,func_80A0B184,src/game/actors/Bg_Dy_Yoseizo/z_bg_dy_yoseizo
 00333130,ObjSwitch_DrawCrystalSwitch,src/game/actors/Obj_Switch/z_obj_switch
 003334a0,FUN_003334a0,src/game/unsorted/limb_update_spheres_a48
@@ -3845,6 +3847,7 @@ address,name,unit
 003f4064,ElfMsg5_Update,src/game/actors/Elf_Msg5/z_elf_msg5
 003f43dc,func_80BEEDC0,src/game/actors/En_Akindonuts/z_en_akindonuts_5
 003f4880,func_80BEF9F0,src/game/actors/En_Akindonuts/z_en_akindonuts
+003f628c,FUN_003f628c,src/game/actors/En_Bal/z_en_bal_3
 003f6c18,EnBomChu_Destroy,src/game/actors/En_Bom_Chu/z_en_bom_chu_2
 003f7cc0,FUN_003f7cc0,src/game/unsorted/draw_with_table_color
 003f9010,EnDodongo_Destroy,src/game/actors/En_Dodongo/z_en_dodongo_3
@@ -4987,6 +4990,7 @@ address,name,unit
 004c5258,func_80938728,src/game/actors/Obj_Bean/z_obj_bean
 004c5288,EnSob1_GetWelcome,src/game/actors/En_Sob1/z_en_sob1
 004c60d4,func_80AF6DE0,src/game/actors/Bg_Danpei_Movebg/z_bg_danpei_movebg
+004c6118,EnGiant_ChangeAnimBasedOnCueId,src/game/actors/En_Giant/z_en_giant_3
 004c6c64,FUN_004c6c64,src/game/unsorted/spawn_then_flags_11db0
 004c6ea0,FUN_004c6ea0,src/game/z_actor
 004c6eb8,Flags_SetCollectible,src/game/z_actor
@@ -5681,6 +5685,7 @@ address,name,unit
 005468c0,func_80B10868,src/game/actors/En_Gb2/z_en_gb2
 005472c0,func_80B110F8,src/game/actors/En_Gb2/z_en_gb2
 00547b50,DynaPolyActor_Init,src/game/z_bg_item
+00547b78,func_80BABA90,src/game/actors/En_Suttari/z_en_suttari_8
 00547ecc,func_808FB680,src/game/actors/En_Rr/z_en_rr
 00548128,func_808FB088,src/game/actors/En_Rr/z_en_rr_3
 00548244,EnSb_TurnAround,src/game/actors/En_Sb/z_en_sb

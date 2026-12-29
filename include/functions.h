@@ -270,7 +270,9 @@ void Actor_WorldToActorCoords(struct Actor* actor, Vec3f* offset, Vec3f* point);
 void Actor_UpdateBgCheckInfo(struct PlayState* play, struct Actor* actor, f32 wallCheckHeight, f32 wallCheckRadius,
                              f32 ceilingCheckHeight, u32 updBgCheckInfoFlags); // 0x1E5DB4
 void Audio_PlayObjSoundBgm(Vec3f* pos, u32 seqId);                             // 0x3B0F84
-void SubS_SetOfferMode(u16* flags, u16 offerMode, u16 mask);                   // 0x388800
+struct Actor* SubS_FindNearestActor(struct Actor* actor, struct PlayState* play, u8 actorCategory,
+                                    s16 actorId);            // 0x3C1968
+void SubS_SetOfferMode(u16* flags, u16 offerMode, u16 mask); // 0x388800
 #define HAHEN_OBJECT_DEFAULT -1
 #define HAHEN_XLU (1 << 1)
 // MM3D's last argument is -1 where mm passes a NULL display list.
@@ -773,9 +775,13 @@ void FUN_004d196c(void* owner, ...); // 0x4D196C: frees each model slot (void**)
 void FUN_001ee4b4(void* mgr, void* model); // 0x1EE4B4
 // MM3D's: called with the actor's object slot before func_003B9C2C makes its model.
 void FUN_001f13a4(struct ObjectContext* objectCtx, s32 objectSlot); // 0x1F13A4
-void FUN_0013c524(OsCriticalSection* cs);  // 0x13C524: signals one of the critical section's waiters
-void FUN_001218d8(s32* event);             // 0x1218D8: stores 1 with ldrex/strex
-void FUN_001fe898(void* model, MtxF* mtx); // 0x1FE898: sets a model's matrix (FUN_004f85b4)
+void FUN_0013c524(OsCriticalSection* cs); // 0x13C524: signals one of the critical section's waiters
+void FUN_001218d8(s32* event);            // 0x1218D8: stores 1 with ldrex/strex
+void FUN_001e4adc(void* model, Color_RGBAf* color, s32 arg2, s32 arg3); // 0x1E4ADC
+void FUN_0022a690(struct Model* model, s32 materialIndex, s32 constantIndex, s32 arg3, f32 r, f32 g, f32 b,
+                  f32 a); // 0x22A690: a constant colour of one of the model's materials
+u32 SurfaceType_IsHorseBlocked(struct CollisionContext* colCtx, struct CollisionPoly* poly, s32 bgId); // 0x5032A0
+void FUN_001fe898(void* model, MtxF* mtx);                          // 0x1FE898: sets a model's matrix (FUN_004f85b4)
 void FUN_0020af54(struct Model* model, struct Unk63BDE4* callback); // 0x20AF54: sets its skeleton's limb callback
 void FUN_0020a898(void* model, s32 arg1);                           // 0x20A898: draws a model (FUN_004f85b4)
 // 0x1EEA40: returns the singleton at 0x727598, built on first use by 0x11F04C (which passes SceneGraph.cpp's location).
@@ -2175,6 +2181,11 @@ s32 FUN_001299a4(s32 kind);                                                     
 void FUN_0011f35c(struct Unk139824* r, char* p, s32 size);                            // 0x11F35C
 void ScheduleData_Link(struct ScheduleData* self);
 void ScheduleData_Load(struct ScheduleData* self, const char* path, s32 async); // 0x5B4E24
+void SaveFile_Load(struct SaveWriter* writer);                                  // 0x346A78
+s32 FUN_00221fe0(u16 entrance);                                                 // 0x221FE0
+s32 FUN_00231ba0(u16 entrance);                                                 // 0x231BA0
+void* FUN_00177c74(void* dst, const void* src, size_t n);                       // 0x177C74: memcpy
+void FUN_001910b8(struct Actor* actor, struct PlayState* play, s32 arg2);       // 0x1910B8, where mm calls Actor_Init
 void SaveFile_StartWrite(struct SaveWriter* writer);                            // 0x18D8F4
 void SaveFile_StartWriteSlot(struct SaveWriter* writer, s32 slot);              // 0x43E970
 void FUN_0016af44(u32 t, u32 b);                                                // 0x16AF44

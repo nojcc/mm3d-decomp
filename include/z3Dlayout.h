@@ -21,7 +21,11 @@
 #define UI_WIDGET_TRANSLATE_Z 0x400
 #define UI_WIDGET_SCALE_X 0x800 // flags: scale.x was set; activeFlags: it is the default, 1
 #define UI_WIDGET_SCALE_Y 0x1000
+#define UI_WIDGET_RED_CHANGED 0x800000
+#define UI_WIDGET_GREEN_CHANGED 0x1000000
+#define UI_WIDGET_BLUE_CHANGED 0x2000000
 #define UI_WIDGET_ALPHA_CHANGED 0x4000000
+#define UI_WIDGET_COLOR_CHANGED 0x7800000 // the four of them
 #define UI_WIDGET_FLAGS_HIDDEN 0x0FFFFF0E
 #define UI_WIDGET_ACTIVE_FLAGS_HIDDEN 0x0FFDFF00
 
@@ -29,7 +33,8 @@
 typedef struct UiWidgetPlace {
     /* 0x00 */ Vec3f translate; // from the parent's origin, y down; a root's from the screen's top left
     /* 0x0C */ Vec3f scale;
-    /* 0x18 */ char unk_18[0x2C];
+    /* 0x18 */ char unk_18[0x20];
+    /* 0x38 */ Vec3f color; // red, green and blue
     /* 0x44 */ float alpha;
     /* 0x48 */ uint32_t flags; // UI_WIDGET_*
     /* 0x4C */ uint32_t activeFlags;
@@ -118,6 +123,7 @@ void FUN_0016929c(TextElement* self, const TextElement* other);  // 0x16929C: co
 void FUN_00195e78(TextElement* self, struct Unk63D224* message); // 0x195E78: lays a message out
 void FUN_001c4b40(TextElement* self, s8 on);                     // 0x1C4B40
 void FUN_001d7440(TextElement* self, bool on);                   // 0x1D7440
+bool FUN_001d8730(TextElement* self);                            // 0x1D8730
 }
 #endif
 
@@ -457,18 +463,6 @@ typedef struct LayoutDrawList {
     /* 0x844 */ uint32_t total;
 } LayoutDrawList;
 
-// The object LayoutDrawManager_Get returns (0x6B35B0, vtable 0x63CD08), as FUN_0011644c reads it.
-typedef struct Unk6B35B0 {
-    /* 0x000 */ void* vtable;
-    /* 0x004 */ void* heap; // the queues come from it; set once they exist
-    /* 0x008 */ LayoutDrawList* queues[6];
-    /* 0x020 */ u32 numQueued;
-    /* 0x024 */ char unk_024[0xAC];
-    /* 0x0D0 */ u32 unk_0D0[6][4];
-    /* 0x130 */ u32 cmdlists[2];
-    /* 0x138 */ s32 cmdlistIndex;
-} Unk6B35B0;
-
 extern UiLayout* gUiCommonLayouts[UI_LAYOUT_COUNT]; // 0x006B7B94
 extern const char* D_006567F0[UI_LAYOUT_COUNT];     // the names gUiCommonLayouts are made from
 extern LayoutDrawManager gLayoutDrawManager;        // 0x0071B000
@@ -476,8 +470,8 @@ extern LayoutDrawManager gLayoutDrawManager;        // 0x0071B000
 extern "C" {
 s8 FUN_005f8934(UiLayout* layout); // its word at +0x198's byte at +8 (UiAnimPlayer's playing, if that is what it is)
 int FUN_005f445c(UiLayout* layout);
-void FUN_00126b3c(LayoutDrawList* list); // 0x126B3C: empties the list
-void FUN_0011644c(Unk6B35B0* self);      // 0x11644C
+void FUN_00126b3c(LayoutDrawList* list);   // 0x126B3C: empties the list
+void FUN_0011644c(struct Unk6B35B0* self); // 0x11644C
 }
 
 // The holder of gUiCommonLayouts: an empty class reached through an inline getter. Its static is the game's COMDAT

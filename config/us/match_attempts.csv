@@ -15182,3 +15182,30 @@ run,address,name,outcome,words_off,reason
 75,0014fcd4,ScheduleData_Link,skipped,,table row: 0x14FCD4 holds three functions (0x14FE28 and 0x14FE2C are the others); the best form was 77 off
 75,001073a0,FUN_001073a0,skipped,,table row: not a function of its own but the end of 0x10738C
 75,001272a8,FUN_001272a8,match,0,"the encoder object's last error, or -1; now a method of Unk122C00"
+76,004c6118,EnGiant_ChangeAnimBasedOnCueId,match,0,mm's EnGiant_ChangeAnimBasedOnCueId with MM3D's animation numbers and its change-to-start-or-loop helper inlined
+76,0033218c,EnGiant_PlayAndUpdateAnimation,match,0,mm's EnGiant_PlayAndUpdateAnimation with MM3D's animation numbers
+76,00547b78,func_80BABA90,match,0,mm's func_80BABA90 with MM3D's animation calls
+76,00317214,func_80BADF3C,match,0,"mm's func_80BADF3C, moving along a path"
+76,00419ce4,func_80BABF64,near_miss,43,"mm's func_80BABF64; registers, and the layout of the two switches"
+76,00581964,func_80B04350,near_miss,197,"mm's func_80B04350; the game reads home.rot.y twice and keeps other values in registers, which moves most words; the two are the same length"
+76,004b0afc,EnTest3_ProcessSchedule_ComputeWaypoint,near_miss,10,"mm's EnTest3_ProcessSchedule_ComputeWaypoint with MM3D's two fixed paths; the game steps the path's pointer before the first conversion (0x4B0BB4), and two registers are swapped"
+76,003a525c,EnRat_Draw,near_miss,17,"mm's EnRat_Draw; a form with a reference to the model came to 7 but had no reason but the code, so it is not used"
+76,00246720,EnOssan_InitShop,near_miss,7,mm's EnOssan_InitShop with MM3D's places and colours; the game loads lookToShopkeeperCsId before the constants 0 and 255
+76,00242b6c,EnDg_IdleMove,near_miss,25,mm's EnDg_IdleMove with MM3D's wait before falling; the game stores the path's next point once and loads its own address from a literal; 2 distinct forms
+76,003f62ac,EnBigpo_DrawMainBigpo,near_miss,21,"mm's EnBigpo_DrawMainBigpo with MM3D's parts and material colours; the model is loaded after the test of the alpha, and the order of the scale's product; 2 distinct forms"
+76,002ba168,func_80BCD640,near_miss,28,"mm's func_80BCD640 with its four helpers inlined; two registers are swapped, and the order in which the spawn's arguments are loaded; 2 distinct forms"
+76,003f5fe0,EnBal_ThankYou,near_miss,46,"mm's EnBal_ThankYou, which also gives the map here; the map's switches, and registers; 2 distinct forms"
+76,004ea2c0,EnHorse_Spawn,near_miss,80,puts the horse on the first free spot of rings around the player; registers and the order of the stores
+76,003f5698,EnBaguo_DrawBody,near_miss,111,mm's EnBaguo_DrawBody with a model for each effect; the game builds the matrix constants from core registers
+76,005278b8,func_8098DC60,near_miss,113,"mm's func_8098DC60; registers, and the order of the random calls' results"
+76,00499a84,EffectSsEnIce_Draw,near_miss,56,mm's EffectSsEnIce_Draw with MM3D's matrices and model; the game builds the matrix constants from core registers
+76,005733b4,Boss07_Wrath_Idle,near_miss,13,mm's Boss07_Wrath_Idle; the base registers and the order of the two whips' eight stores (0x5733F0)
+76,001d8388,MessagePrinter_Update,near_miss,23,"prints a message's due characters or waits; the game compares the delay in two places, once for each value of unk_56 (0x1D850C, 0x1D8524); a form that writes the compare twice came to 6 but had no reason but the code"
+76,001d1b6c,MessageWindow_StartPrinter,near_miss,116,"starts the message window's printer and its item's icon; the game keeps the address of the root's place in a register, which moves most words; the two are the same length"
+76,0011f4e4,HomeSign_MakeQuad,near_miss,78,makes the Home menu sign's quad; the game copies the constant arrays through float registers
+76,001f49b8,Actor_SpawnAsChildAndCutscene,near_miss,47,mm's Actor_SpawnAsChildAndCutscene without the overlays' loading; registers: the game keeps play on the stack
+76,001267e8,LayoutDrawManager_DrawQueue,near_miss,98,draws a queue's layouts on a screen; the game has calls that are NOPs here and builds the iterators in place
+76,001d0fc4,MessageWindow_SetText,near_miss,141,"lays out one box of a message; the game does not unroll the loop over the five digits, and the compiler does here"
+76,001ca7bc,ScheduleData_StepDone,near_miss,156,"marks a step of the notebook's schedule done, with its events and people; the game does not unroll the loop over the events, and the compiler does here"
+76,00346a78,SaveFile_Load,near_miss,170,"mm's Sram_OpenSave from MM3D's file request; the game indexes the scene flags and the timers, and the compiler walks pointers here; 2 distinct forms"
+76,003f628c,FUN_003f628c,match,0,"reads as mm's EnBal_SetupTalk; it was in EnBal_ThankYou's table row, which ended 32 bytes too late"

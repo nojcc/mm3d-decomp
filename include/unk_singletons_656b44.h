@@ -76,7 +76,7 @@ struct Unk727970 {
 
 extern "C" {
 bool FUN_00107654(Unk63A044* self, Unk6F8180* queue, bool async); // 0x107654: loads the sign's file
-void HomeSign_MakeQuad(Unk63A044* self);                          // 0x11F4E4
+bool HomeSign_MakeQuad(Unk63A044* self);                          // 0x11F4E4
 void FUN_001114e0(Unk727970* self);                               // 0x1114E0
 void FUN_001115f8(Unk63A044* self);                               // 0x1115F8
 void FUN_0012b4f0(Unk727970* self, bool async);                   // 0x12B4F0

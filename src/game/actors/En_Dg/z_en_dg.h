@@ -4,6 +4,7 @@
 #define MM3D_Z_EN_DG_H
 
 #include "global.h"
+#include "z3Dsubs.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -20,7 +21,8 @@ typedef struct EnDg {
     /* 0x200 */ SkelAnime skelAnime;
     /* 0x28C */ char unk_28C[0x4E0];
     /* 0x76C */ ColliderCylinder collider;
-    /* 0x7C4 */ char unk_7C4[0x8];
+    /* 0x7C4 */ Path* path;
+    /* 0x7C8 */ s32 currentPoint;
     /* 0x7CC */ u16 dogFlags;
     /* 0x7CE */ s16 timer;
     /* 0x7D0 */ char unk_7D0[0x2];
@@ -31,7 +33,8 @@ typedef struct EnDg {
     /* 0x7DA */ s16 attackTimer;
     /* 0x7DC */ s16 grabState;
     /* 0x7DE */ s16 bremenBarkTimer;
-    /* 0x7E0 */ char unk_7E0[0x4];
+    /* 0x7E0 */ s16 unk_7E0; // MM3D's: counts down before the dog can start falling
+    /* 0x7E2 */ char unk_7E2[0x2];
     /* 0x7E4 */ u8 unk_7E4; // MM3D's: set to 1 when the dog is picked up
 } EnDg;
 
