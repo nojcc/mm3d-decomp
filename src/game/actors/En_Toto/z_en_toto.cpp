@@ -18,7 +18,9 @@
  * notebook events take a third argument (-1). EnToto_SetupTalk_InitWindFishPlayback (NON_MATCHING) also sets MM3D's
  * unk_BD8, a second mask of the forms played (zora 1, human 2, goron 4, deku 8), tests
  * windFishFormsPlayed & sSpotlightIndexToForm[i] (mm: the other way round), inlines
- * EnToto_SetupTalk_StartAdditionalCutscene, and passes Actor_Spawn MM3D's last argument (1). */
+ * EnToto_SetupTalk_StartAdditionalCutscene, and passes Actor_Spawn MM3D's last argument (1).
+ * EnToto_Idle picks its text from six addresses of its own (0x58A968 to 0x58A994) where mm indexes sDialogSpeakData;
+ * they hold the entries mm picks. */
 #include "game/actors/En_Toto/z_en_toto.h"
 
 extern "C" {
@@ -361,5 +363,65 @@ void EnToto_SoundCheck(EnToto* self, PlayState* play) {
     EnToto_SetMainAction(self, play, 0);
     CutsceneManager_Stop(self->csId);
     play->actorCtx.flags &= ~ACTORCTX_FLAG_5;
+}
+
+static s32 EnToto_IsFacingPlayer(EnToto* self, s16 angle) {
+    s16 diff;
+
+    diff = self->actor.yawTowardsPlayer - self->actor.home.rot.y;
+    if (ABS_ALT(diff) < angle) {
+        return true;
+    }
+    return false;
+}
+
+void EnToto_Idle(EnToto* self, PlayState* play) {
+    Player* player = GET_PLAYER(play);
+
+    EnToto_UpdateAnimation(self, play);
+    if (Actor_TalkOfferAccepted(&self->actor, &play->state)) {
+        EnToto_SetMainAction(self, play, 1);
+
+        if (play->sceneNum != SCENE_SONCHONOIE) {
+            Flags_SetSwitch(play, ENTOTO_GET_ZORA_SPOKEN_FLAG(&self->actor));
+        } else if (player->transformation == PLAYER_FORM_DEKU) {
+            Flags_SetSwitch(play, ENTOTO_GET_DEKU_SPOKEN_FLAG(&self->actor));
+        }
+        self->shouldCancelSoundCheck = false;
+        return;
+    }
+
+    if (((play->sceneNum == SCENE_MILK_BAR) &&
+         !((CURRENT_TIME >= CLOCK_TIME(6, 0)) && (CURRENT_TIME <= (CLOCK_TIME(22, 13) + 7)))) ||
+        ((play->sceneNum != SCENE_MILK_BAR) && EnToto_IsFacingPlayer(self, 0x2000))) {
+
+        if (self->shouldCancelSoundCheck) {
+            self->speakData = D_0068631C;
+            self->actor.flags |= ACTOR_FLAG_TALK_OFFER_AUTO_ACCEPTED;
+            Actor_OfferTalkExchange(&self->actor, play, 9999.9f, 9999.9f, PLAYER_IA_NONE);
+        } else {
+            self->actor.flags &= ~ACTOR_FLAG_TALK_OFFER_AUTO_ACCEPTED;
+            Actor_OfferTalk(&self->actor, play, 50.0f);
+            if (play->sceneNum == SCENE_SONCHONOIE) {
+                if (player->transformation == PLAYER_FORM_DEKU) {
+                    if (!Flags_GetSwitch(play, ENTOTO_GET_DEKU_SPOKEN_FLAG(&self->actor))) {
+                        self->speakData = D_006863A4;
+                    } else {
+                        self->speakData = D_00686320;
+                    }
+                } else {
+                    self->speakData = D_00686384;
+                }
+            } else if (ENTOTO_HELPED_GORMAN) {
+                self->speakData = D_0068632C;
+            } else if (!Flags_GetSwitch(play, ENTOTO_GET_ZORA_SPOKEN_FLAG(&self->actor))) {
+                self->speakData = &D_00686374[0];
+            } else {
+                self->speakData = &D_00686374[1];
+            }
+        }
+
+        self->actor.textId = self->speakData->textId;
+    }
 }
 }

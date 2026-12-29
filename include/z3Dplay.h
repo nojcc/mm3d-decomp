@@ -110,9 +110,15 @@ typedef struct UnkPlayF0E4 {
 } UnkPlayF0E4;
 
 typedef struct GameState {
-    /* 0x00 */ char unk_00[0x28];
-    /* 0x28 */ Input input[1]; // the pad's; mm has four
-} GameState;                   // size = 0x94 (at least)
+    /* 0x00 */ TouchInput touch; // FUN_00143ab8 reads what is held and let go (0x143AD4, 0x143AE4)
+    /* 0x28 */ Input input[1];   // the pad's; mm has four
+} GameState;                     // size = 0x94 (at least)
+
+// Whether nothing is held on the pad or was just let go. The game keeps no copy; the touch listeners at 0x614C70,
+// 0x5F8AF0 and 0x61473C each match only with it.
+static inline bool IsPadIdle(GameState* gameState) {
+    return gameState->input[0].buttonsHeld == 0 && gameState->input[0].buttonsReleased == 0;
+}
 
 // A loaded object; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64object.h, MM3D's size.
 typedef struct ObjectEntry {

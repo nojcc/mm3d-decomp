@@ -15260,3 +15260,33 @@ run,address,name,outcome,words_off,reason
 77,00223d74,FUN_00223d74,match,0,PlayerSkelAnime's constructor; in src/game/grezzo/player_skel_anime_ctor.cpp
 77,00614c70,FUN_00614c70,match,0,a button held on UiDialogLayout: slot 1 of its listener (the vtable at 0x63CA5C); in src/game/grezzo/class_0063ca20.cpp
 77,00615728,FUN_00615728,match,0,"a button pressed on the map screen, handed on to an inline member as 0x6158AC's is: slot 0 of its listener; in src/game/grezzo/class_00639e04.cpp"
+78,0036fc14,FUN_0036fc14,match,0,retry (SkelAnime's object at +0x3C is a member): mm's EnSob1_EndWalk with its two helpers inlined; every curFrame and playSpeed goes through one reference to the object (0x36FC30)
+78,00347870,EnSyatekiWf_Dead,match,0,retry (SkelAnime's object at +0x3C is a member): mm's EnSyatekiWf_Dead; both reads of the object go through one reference (0x347878)
+78,0058a6c0,EnToto_Idle,match,0,"retry (the current animation's getter FUN_00610858 is known): mm's EnToto_Idle, with the getter in place of the field and six text entries at their own addresses"
+78,0056fdc4,EnTakaraya_Wait,match,0,retry (the current animation's getter FUN_00610858 is known): mm's EnTakaraya_Wait with the getter in place of the field
+78,003bce00,func_80ADF7CC,match,0,"retry (the current animation's getter FUN_00610858 is known): mm's func_80ADF7CC with the getter in place of the field, and mm's two setups inlined"
+78,002cd81c,DmChar02_HandleCutscene,match,0,retry (AnimationInfo's mode is 32 bits): mm's DmChar02_HandleCutscene; animation 72 plays 1.5 times as fast and sets unk_89
+78,002cd9ec,FUN_002cd9ec,match,0,retry (AnimationInfo's mode is 32 bits): the body of mm's DmChar04_HandleCutscene
+78,002f4a40,Actor_ChangeAnimationByInfo2,match,0,retry (AnimationInfo's mode is 32 bits): mm's Actor_ChangeAnimationByInfo
+78,0061473c,FUN_0061473c,match,0,"retry (the class behind the listener is known): slot 1 of Unk63C420's listener, with FUN_00611230 in its file; IsPadIdle is the helper 0x614C70 and 0x5F8AF0 need too"
+78,005f8af0,FUN_005f8af0,match,0,"retry (the class behind the listener is known): slot 1 of Unk158448, the book viewer; it matches with IsPadIdle and not with the two tests written out"
+78,005f8cdc,FUN_005f8cdc,match,0,"retry (the class behind the listener is known): slot 0 of Unk158448, the book viewer"
+78,002268f0,FUN_002268f0,near_miss,7,"retry (SkelAnime's object at +0x3C is a member): probably mm's Player_SetupTalk; the 0 and the saved flags have r6 and r7 the other way round. A u8 local for the flags, where mm has an s32, gives the game's code and has no other reason, so it is ruled out"
+78,00246bb8,FUN_00246bb8,near_miss,5,retry (SkelAnime's object at +0x3C is a member): mm's func_80AD434C with the reference; the order of the stores into the vector on the stack
+78,00306498,FUN_00306498,near_miss,26,retry (SkelAnime's object at +0x3C is a member): mm's func_80A767A8 with the reference; registers
+78,0045b8f4,FUN_0045b8f4,near_miss,52,"retry (SkelAnime's object at +0x3C is a member): mm's EnMaYto_DefaultDialogueHandler; a form that comes to 8 splits mm's && in two only for the code, so it is ruled out"
+78,00517b8c,func_8091E128,near_miss,40,"retry (SkelAnime's object at +0x3C is a member): the C in the tree is unchanged: a reference is needed after the code before it, and one declared there came to 33; the game keeps actor.child over the unk_270 store"
+78,002f2ca4,func_8092CE38,near_miss,29,retry (SkelAnime's object at +0x3C is a member): mm's func_8092CE38 with the reference; registers
+78,00492830,func_80938AD8,near_miss,28,retry (SkelAnime's object at +0x3C is a member): mm's func_80938AD8 with the reference; the game keeps the actor in a second register for the inlined helpers
+78,00577cf8,func_80BDD350,near_miss,9,"retry (SkelAnime's object at +0x3C is a member): mm's func_80BDD350 with the reference and velocity.y stored first (0x577D48); three registers go round: the object, self + 0xD00 and self + 0x1000"
+78,003a0804,EnNeoReeba_ChooseAction,near_miss,4,"retry (SkelAnime's object at +0x3C is a member): the C in the tree is unchanged: the reference comes to 17, as armcc forms it earlier than the game does"
+78,002d94c0,DmZl_Init,near_miss,10,"retry (AnimationInfo's mode is 32 bits): the mode's mask is there now; the order of FUN_00222064's arguments, and the table's address before the skeleton's"
+78,006149a8,FUN_006149a8,near_miss,13,"retry (the class behind the listener is known): slot 1 of the layout at 0x63C5F4. It comes to 0 only beside the layout's slots 0 and 2, which keep FUN_00611308 out of line and don't match; without them armcc inlines it"
+78,00614b7c,FUN_00614b7c,near_miss,6,"retry (the class behind the listener is known): with the class's members the three forms tried come to 50, further than before: the game branches between the slot's tests and the pad's (0x614BA4)"
+78,00614a20,FUN_00614a20,near_miss,30,"retry (the class behind the listener is known): with the class's members, one condition, early returns or a switch: the zero is loaded before the pad's test, and the calls for 12 and 13 are laid out differently"
+78,006148e4,FUN_006148e4,near_miss,5,retry (the class behind the listener is known): with the class's members the best of four forms is the same: the game branches between the slot's tests and the pad's (0x61490C)
+78,006147b4,FUN_006147b4,near_miss,11,"retry (the class behind the listener is known): with the class's members the three forms tried come to 19 to 32, further than before: the zero is loaded before the pad's test"
+78,00614e68,FUN_00614e68,near_miss,21,retry (the class behind the listener is known): with the class's members the four forms tried come to about 25 or more: the game keeps whether the cursor moved and tests it twice (0x614F28 to 0x614F58)
+78,00614d00,FUN_00614d00,near_miss,14,retry (the class behind the listener is known): with the class's members the three forms tried come to about 18: the order of the table's index (0x614D88 to 0x614DA8)
+78,005f8b84,FUN_005f8b84,near_miss,11,retry (the class behind the listener is known): with the class's members the three forms tried come to about 15: the zero is loaded before the pad's test
+78,00611230,FUN_00611230,match,0,"which entry of Unk63C420 holds a button; now with its class, in src/game/grezzo/class_0063c420.cpp"

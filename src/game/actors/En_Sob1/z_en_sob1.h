@@ -7,6 +7,14 @@
 #include "game/actors/En_GirlA/z_en_girla.h"
 
 #ifdef __cplusplus
+// The entries of D_00683870; mm's names. FUN_0036fc14 loads entry 1 (0x36FD78).
+typedef enum BombShopkeeperAnimation {
+    /* 0 */ BOMB_SHOPKEEPER_ANIM_WALK,
+    /* 1 */ BOMB_SHOPKEEPER_ANIM_SIT_AT_COUNTER_START,
+    /* 2 */ BOMB_SHOPKEEPER_ANIM_SIT_AT_COUNTER_LOOP
+} BombShopkeeperAnimation;
+
+extern AnimationInfoS D_00683870[]; // 0x00683870: mm's sAnimationInfo (animations 3, 1 and 2)
 extern "C" {
 #endif
 
@@ -96,7 +104,8 @@ void FUN_004b9bdc(PlayState* play, EnSob1* self);                               
 void EnSob1_ZoraShopkeeper_Draw(Actor* thisx, PlayState* play);                     // 0x247564
 
 void EnSob1_Walk(EnSob1* self, PlayState* play);               // 0x2EAD1C
-void FUN_0036fc14(EnSob1* self, PlayState* play);              // 0x36FC14, where mm sets EnSob1_EndWalk
+void FUN_0036fc14(EnSob1* self, PlayState* play);              // 0x36FC14, mm's EnSob1_EndWalk
+void FUN_0026992c(EnSob1* self, PlayState* play);              // 0x26992C, where mm sets EnSob1_SetupIdle
 void EnSob1_StartShopping(PlayState* play, EnSob1* self);      // 0x40E484
 void EnSob1_ContinueShopping(EnSob1* self, PlayState* play);   // 0x4AB6CC
 void EnSob1_BuyItemWithFanfare(EnSob1* self, PlayState* play); // 0x3B4D98

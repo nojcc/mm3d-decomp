@@ -1322,7 +1322,7 @@ void FUN_00156b1c(struct Unk156B1C* self);            // 0x156B1C: clears its fi
 struct Unk63BB04* FUN_001ccdb4(void);                 // 0x1CCDB4: returns the allocator at 0x6A3A48
 void FUN_00151ce4(struct Unk63AF88* heap, void* ptr); // 0x151CE4: frees ptr into the heap
 struct Unk63AF88* FUN_0014f0a8(void);                 // 0x14F0A8: the heap at 0x72F8C4
-void FUN_00143790(struct Unk133A34* self, u8 index);  // 0x143790
+void FUN_00143790(struct Unk63C420* self, u8 index);  // 0x143790
 void FUN_00143ef4(struct Unk13440C* self);            // 0x143EF4
 void FUN_005d4ad4(struct Unk6A40B0* self);            // 0x5D4AD4: clears its two words
 /* Functions in src/game/unsorted/, or not read yet, that Grezzo's classes and other files call. */
@@ -1976,13 +1976,14 @@ void FUN_001da174(void* self, s32 arg1);             // 0x1DA174
 uint32_t FUN_0022af58(struct Player* self);          // 0x22AF58
 void FUN_001d2ec8(void* a, void* b, void* c, int d); // 0x1D2EC8
 // Callbacks passed to FUN_001d2ec8.
-void FUN_001dd828(void);                                                        // 0x1DD828
-void FUN_001fc924(void);                                                        // 0x1FC924
-void FUN_00203500(void);                                                        // 0x203500
-void FUN_0012a3b4(struct Model* model, s16 value);                              // 0x12A3B4
-s32 FUN_002bdf58(void* a, void* b, void* c);                                    // 0x2BDF58
-void FUN_002f6dcc(void* self, s32 index);                                       // 0x2F6DCC
-void FUN_0020b8b8(char* mgr, void* model);                                      // 0x20B8B8
+void FUN_0022a97c(void);                           // 0x22A97C, where mm sets Player_Action_Talk
+void FUN_001dd828(void);                           // 0x1DD828
+void FUN_001fc924(void);                           // 0x1FC924
+void FUN_00203500(void);                           // 0x203500
+void FUN_0012a3b4(struct Model* model, s16 value); // 0x12A3B4
+s32 FUN_002bdf58(void* a, void* b, void* c);       // 0x2BDF58
+void FUN_002f6dcc(void* self, s32 index);          // 0x2F6DCC
+void FUN_0020b8b8(char* mgr, void* model);         // 0x20B8B8
 void FUN_005ef200(void* self, s32 objectId, s32 index, struct PlayState* play); // 0x5EF200
 void FUN_005ef2bc(void* self);                                                  // 0x5EF2BC
 uint32_t FUN_001df8b8(void);                                                    // 0x1DF8B8

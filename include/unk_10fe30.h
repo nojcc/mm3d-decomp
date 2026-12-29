@@ -10,7 +10,8 @@ struct Unk63A7F0;
 struct Unk63A9F4;
 
 struct Unk10FE30 {
-    /* 0x000 */ char unk_000[0x104];
+    /* 0x000 */ GameState state; // the listener of its layout tests the pad through it (0x614744)
+    /* 0x094 */ char unk_094[0x70];
     /* 0x104 */ void (*main)(void);
     /* 0x108 */ void (*destroy)(void);
     /* 0x10C */ char unk_10C[0x30];
@@ -31,12 +32,8 @@ struct Unk10FE30 {
     /* 0x178 */ UiWidget* text; // of the message
 };
 
-// The layouts Joker.Main.Play.HintMovie.MenuHintMovie and ...MenuHintMovieHint, as far as the setup writes them.
-struct UiHintMovieLayout {
-    /* 0x000 */ char unk_000[0x434];
-    /* 0x434 */ Unk10FE30* owner;
-};
-
+// The layout Joker.Main.Play.HintMovie.MenuHintMovieHint, as far as the setup writes it. MenuHintMovie is Unk63C420
+// (include/grezzo/class_0063c420.h).
 struct UiHintMovieHintLayout {
     /* 0x000 */ char unk_000[0x4D8];
     /* 0x4D8 */ Unk10FE30* owner;

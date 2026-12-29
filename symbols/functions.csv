@@ -2297,6 +2297,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00226238,FUN_00226238,,Player_Action_61,mm's Player_Action_61 with another speed step and a play speed store
 0022677c,Player_SetEquipmentData,,,
 002268c0,EffectSsGFire_Spawn,,,
+002268f0,FUN_002268f0,,Player_SetupTalk,"mm's body without the text box; the action it sets isn't matched"
 00226940,Player_InBlockingCsMode,,,
 002269ac,Player_AnimSfx_PlayVoice,,,
 00226c98,Play_SetupRespawnPoint,,,
@@ -3370,6 +3371,8 @@ vaddr,name,mangled,candidate,candidate_evidence
 002cc53c,FUN_002cc53c,,,
 002cce2c,func_80C0E9CC,,,
 002cd774,FUN_002cd774,,,
+002cd81c,DmChar02_HandleCutscene,,,
+002cd9ec,FUN_002cd9ec,,DmChar04_HandleCutscene,"mm's body with cue 113 + params, set as the update by the init at 0x3C6C58; the profile isn't tied to mm's actor table"
 002cdae8,DmChar09_HandleCutscene,
 002cdd5c,EnWarpTag_CheckDungeonKeepObject,,,
 002cdf1c,func_80BA2514,,,
@@ -4281,6 +4284,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0034712c,ObjUm_RanchStartCs,,,
 00347190,func_80BAD004,,,
 003477e4,ObjSwitch_SetSwitchFlagState,
+00347870,EnSyatekiWf_Dead,,,
 00347998,EnSyatekiWf_Howl,,,
 00347a2c,EnSyatekiWf_WaitForSignal,,,
 00347b40,Player_SetBButtonAmmo,,,
@@ -4415,6 +4419,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0036f610,EnSob1_SelectItem,,,
 0036fab0,FUN_0036fab0,,EnSob1_CanBuy,"byte match with this counterpart; ambiguous: 0 zeldaret functions and 2 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 0036fb3c,EnSob1_Hello,,,
+0036fc14,FUN_0036fc14,,EnSob1_EndWalk,"mm's body, and EnSob1_Walk sets it where mm sets EnSob1_EndWalk"
 0036fe28,EnOssan_SetupItemPurchased,,,
 0036fed4,FUN_0036fed4,,EnOssan_CannotBuy,"byte match with this counterpart; ambiguous: 2 zeldaret functions and 3 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 0036ff30,EnOssan_LookToShopkeeperFromShelf,,,
@@ -8276,6 +8281,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0058a250,FUN_0058a250,,,
 0058a640,EnSth2_UpdateSkelAnime,,,
 0058a648,func_80BDE090,,,
+0058a6c0,EnToto_Idle,,,
 0058a998,DoorAna_WaitOpen,,,
 0058ab5c,func_8096EFD0,,,
 0058abc0,FUN_0058abc0,,,
@@ -9511,6 +9517,8 @@ vaddr,name,mangled,candidate,candidate_evidence
 005f899c,Unk63C598_vfunc_1C,_ZN9Unk63C5988vfunc_1CEPv,,
 005f8acc,FUN_005f8acc,_ZN9Unk63C598C1Ev,,
 005f8aec,Unk63C598_Dtor,_ZN9Unk63C598D1Ev,,
+005f8af0,FUN_005f8af0,_ZN9Unk1584488vfunc_04EP13UiStateLayoutffbP15UiScreenContext,,slot 1 of the vtable at 0x63C5C8
+005f8cdc,FUN_005f8cdc,_ZN9Unk1584488vfunc_00EP13UiStateLayoutffP15UiScreenContext,,slot 0 of the vtable at 0x63C5C8
 005f8d7c,FUN_005f8d7c,,,
 005f8f44,FUN_005f8f44,,,
 005f94ac,FUN_005f94ac,,,
@@ -10183,6 +10191,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 006146f0,FUN_006146f0,_ZThn12_N9Unk63B4A815Lookup_vfunc_10Ej,,slot 4 of the vtable at 0x63B4C8
 006146fc,FUN_006146fc,_ZThn32_N10ItemScreen8vfunc_04EP13UiStateLayoutffbP15UiScreenContext,,slot 1 of the vtable at 0x63A898
 00614724,FUN_00614724,_ZThn32_N10ItemScreen8OnButtonEP13UiStateLayoutffbbP15UiScreenContext,,slot 2 of the vtable at 0x63A898
+0061473c,FUN_0061473c,_ZThn368_N9Unk63C4208vfunc_04EP13UiStateLayoutffbP15UiScreenContext,,slot 1 of the vtable at 0x63C45C
 00614c70,FUN_00614c70,_ZThn368_N14UiDialogLayout8vfunc_04EP13UiStateLayoutffbP15UiScreenContext,,slot 1 of the vtable at 0x63CA5C
 00614f9c,FUN_00614f9c,,,
 00615018,FUN_00615018,_ZThn368_N13MessageWindow8vfunc_00Ev,,slot 0 of the vtable at 0x63D14C

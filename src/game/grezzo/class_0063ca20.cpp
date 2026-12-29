@@ -90,13 +90,8 @@ extern "C" void FUN_005ff5e4(UiDialogLayout* self, s32 toEnd) {
     }
 }
 
-// Whether nothing is held on the pad or was just let go.
-static inline bool IsPadIdle(PlayState* play) {
-    return play->state.input[0].buttonsHeld == 0 && play->state.input[0].buttonsReleased == 0;
-}
-
 bool UiDialogLayout::vfunc_04(UiStateLayout* button, f32 x, f32 y, bool arg3, UiScreenContext* context) {
-    if (unk_210 > 0.0f || !IsPadIdle(unk_200) || unk_176) {
+    if (unk_210 > 0.0f || !IsPadIdle(&unk_200->state) || unk_176) {
         return false;
     }
     // Read before arg3 is tested (0x614CB4).

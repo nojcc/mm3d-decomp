@@ -4,7 +4,11 @@
  * EnSob1_Walk. `this` is `self`. EnSob1_Walking and EnSob1_GetDistSqAndOrient are static: MM3D inlines them. MM3D's:
  * CutsceneManager_IsNext and CutsceneManager_Queue take a second argument (0x2EAD48, 0x2EAD6C); a footstep plays on
  * frames 15 and 36 of the walk (0x2EAE04 to 0x2EAE48); and the action after the last waypoint is FUN_0036fc14, where mm
- * sets EnSob1_EndWalk (0x2EAE7C). */
+ * sets EnSob1_EndWalk (0x2EAE7C).
+ * FUN_0036fc14 is mm's EnSob1_EndWalk, with EnSob1_GetDistSqAndOrient and EnSob1_ChangeAnim inlined (static here).
+ * MM3D's: the last frame is FUN_00240c08 of the walk by its index, 3 (0x36FC48); it is divided by the play speed as a
+ * float, where mm cuts the speed to an s16 (0x36FC5C); the same footsteps as in EnSob1_Walk (0x36FD14 to 0x36FD58); the
+ * animation change is FUN_0046bf8c and clears unk_89 (0x36FDD8); and the next action is FUN_0026992c (0x36FDDC). */
 #include "game/actors/En_Sob1/z_en_sob1.h"
 
 extern "C" {
@@ -91,6 +95,44 @@ void EnSob1_Walk(EnSob1* self, PlayState* play) {
     }
     Actor_MoveWithGravity(&self->actor);
     EnSob1_Walking(self, play);
+}
+
+static void EnSob1_ChangeAnim(SkelAnime* skelAnime, AnimationInfoS* animations, s32 idx) {
+    f32 frameCount;
+
+    animations += idx;
+    if (animations->endFrame < 0) {
+        frameCount = FUN_00240c08(skelAnime, animations->animation);
+    } else {
+        frameCount = animations->endFrame;
+    }
+    FUN_0046bf8c(skelAnime, animations->animation, animations->playSpeed, animations->startFrame, frameCount,
+                 animations->mode, animations->morphFrames);
+    SkelAnime_SetUnk89(skelAnime, 0);
+}
+
+void FUN_0036fc14(EnSob1* self, PlayState* play) {
+    SkelAnimeUnk3C& anim = self->skelAnime.unk_3C;
+    f32 distSq;
+    s16 curFrame = anim.curFrame / anim.playSpeed;
+    s16 endFrame = FUN_00240c08(&self->skelAnime, (struct AnimationHeader*)3) / anim.playSpeed;
+
+    Math_SmoothStepToS(&self->actor.world.rot.y,
+                       EnSob1_GetDistSqAndOrient(self->path, self->waypoint - 1, &self->actor.world.pos, &distSq), 4,
+                       0x3E8, 1);
+    self->actor.shape.rot.y = self->actor.world.rot.y;
+    Math_ApproachF(&self->actor.speed, 0.5f, 0.2f, 1.0f);
+    if (FUN_0022dc60(&self->skelAnime, 15.0f, 2.0f / 3) || FUN_0022dc60(&self->skelAnime, 36.0f, 2.0f / 3)) {
+        Player_PlaySfx((Player*)&self->actor, NA_SE_EV_PIRATE_WALK);
+    }
+    if (distSq < 12.0f) {
+        self->actor.speed = 0.0f;
+        if (endFrame == curFrame) {
+            EnSob1_ChangeAnim(&self->skelAnime, D_00683870, BOMB_SHOPKEEPER_ANIM_SIT_AT_COUNTER_START);
+            EnSob1_SetupAction(self, FUN_0026992c);
+        }
+    }
+    Actor_MoveWithGravity(&self->actor);
 }
 
 #ifdef NON_MATCHING

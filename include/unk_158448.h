@@ -5,18 +5,11 @@
 #define MM3D_UNK_158448_H
 
 #include "global.h"
+#include "grezzo/button_listener.h"
 #include "grezzo/class_00639d78.h"
 #include "grezzo/class_0063c814.h"
 #include "grezzo/class_0063ceb8.h"
 #include "grezzo/class_0063c7e4.h"
-
-// What it reads: the touch screen, then the pad's buttons.
-struct Unk158448Input {
-    /* 0x00 */ TouchInput touch;
-    /* 0x28 */ char unk_28[0x8];
-    /* 0x30 */ u32 buttonsHeld;
-    /* 0x34 */ u32 buttonsPressed;
-}; // size = 0x38 (at least)
 
 // The file: each page's size, then its picture.
 struct Unk158448Book {
@@ -47,11 +40,12 @@ void FUN_00133c68(Unk158448* self); // 0x133C68: draws it
 void FUN_00125db4(Unk158448* self); // 0x125DB4: FUN_0010fe30 calls it on a new one
 
 // FUN_00169074's object, by book.
-bool FUN_0014649c(void* books, s32 id);   // 0x14649C: whether a book's halfword at +0x32 is 1 or 2
-u32 FUN_0015ac18(struct Unk63C7E4* self); // 0x15AC18: whether the movie's state is 4
+bool FUN_0014649c(void* books, s32 id);    // 0x14649C: whether a book's halfword at +0x32 is 1 or 2
+u32 FUN_0015ac18(struct Unk63C7E4* self);  // 0x15AC18: whether the movie's state is 4
+bool FUN_0015aa60(struct Unk63C7E4* self); // 0x15AA60: whether the movie's state is 2, 3, 6 or 7
 }
 
-struct Unk158448 {
+struct Unk158448 : UiButtonListener {
     void Next() {
         index++;
         UiAnimPlayer_Play(pagePlayer, nextAnim, 0, 0.0f);
@@ -76,15 +70,16 @@ struct Unk158448 {
         state = 6;
     }
 
-    Unk158448();             // 0x12601C
-    virtual void vfunc_00(); // [0] 0x5F8CDC
-    virtual void vfunc_04(); // [1] 0x5F8AF0
-    virtual void vfunc_08(); // [2] 0x5F8B84
-    virtual ~Unk158448();    // [3] 0x5F8D90; [4] is 0 (--vfe removed the deleting destructor)
+    Unk158448();          // 0x12601C
+    virtual ~Unk158448(); // [3] 0x5F8D90; [4] is 0 (--vfe removed the deleting destructor)
+    virtual bool vfunc_00(UiStateLayout* button, f32 x, f32 y, UiScreenContext* context);            // [0] 0x5F8CDC
+    virtual bool vfunc_04(UiStateLayout* button, f32 x, f32 y, bool arg3, UiScreenContext* context); // [1] 0x5F8AF0
+    virtual bool OnButton(UiStateLayout* button, f32 x, f32 y, bool arg3, bool arg4,
+                          UiScreenContext* context); // [2] 0x5F8B84
 
     /* 0x004 */ u8 state; // 2 while the file loads, 3 opening, 5 and 6 turning a page, 7 closing, 8 decided
     /* 0x005 */ char unk_005[0x3];
-    /* 0x008 */ Unk158448Input* input;
+    /* 0x008 */ GameState* gameState;
     /* 0x00C */ s32 id;             // the book's
     /* 0x010 */ UiLayout* page;     // queue 2, except in state 2
     /* 0x014 */ UiLayout* controls; // queue 5

@@ -11,15 +11,17 @@
 extern "C" {
 
 #ifdef NON_MATCHING
-// 18 off, one short. The game hoists a base at skelAnime+0x3C and reaches playSpeed from it; this uses
-// playSpeed's offset from the actor.
+// 9 off, the same length: the game has the address of skelAnime's object at +0x3C in r5, self + 0xD00 in r6 and
+// self + 0x1000 in r7, and the compiler has them in r7, r5 and r6. velocity.y is stored before playSpeed (0x577D48).
 void func_80BDD350(EnZow* self, PlayState* play) {
+    SkelAnimeUnk3C& anim = self->skelAnime.unk_3C;
+
     if (self->unk_2CA & 2) {
         Actor_PlaySfx(&self->actor, NA_SE_EV_DIVE_WATER);
         func_80BDCDA8(self, self->unk_2D0);
         self->actor.flags &= ~ACTOR_FLAG_ATTENTION_ENABLED;
-        self->skelAnime.unk_3C.playSpeed = 0.0f;
         self->actor.velocity.y = -4.0f;
+        anim.playSpeed = 0.0f;
     }
 
     if (self->actor.depthInWater > 120.0f) {
@@ -35,7 +37,7 @@ void func_80BDD350(EnZow* self, PlayState* play) {
         self->actionFunc = func_80BDD79C;
     }
 
-    if (self->skelAnime.unk_3C.playSpeed <= 0.0f) {
+    if (anim.playSpeed <= 0.0f) {
         if (self->unk_2CE > 5) {
             self->unk_2CE -= 5;
             return;

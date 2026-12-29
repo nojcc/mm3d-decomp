@@ -393,13 +393,14 @@ typedef enum AnimationTaper {
 struct AnimationHeader;
 
 // One entry of an actor's animation table for Actor_ChangeAnimationByInfo; from zeldaret/mm (CC0-1.0), commit
-// c632c7afa7c1, include/z64animation.h.
+// c632c7afa7c1, include/z64animation.h. mm's mode is a u8. MM3D's is wider: the game cuts it to a byte when it passes
+// it (0x2CD900 and 0x2CD90C, 0x2F4A78 and 0x2F4A84). An s32 gives that code; an enum of the same size isn't ruled out.
 typedef struct AnimationInfo {
     /* 0x00 */ struct AnimationHeader* animation;
     /* 0x04 */ f32 playSpeed;
     /* 0x08 */ f32 startFrame;
     /* 0x0C */ f32 frameCount;
-    /* 0x10 */ u8 mode;
+    /* 0x10 */ s32 mode;
     /* 0x14 */ f32 morphFrames;
 } AnimationInfo; // size = 0x18
 

@@ -42,6 +42,8 @@ void EnSyatekiWf_SetupRun(EnSyatekiWf* self);                       // 0x4B1248:
 void EnSyatekiWf_WaitToMove(EnSyatekiWf* self, PlayState* play);    // 0x4B1294
 void EnSyatekiWf_Run(EnSyatekiWf* self, PlayState* play);           // 0x3EEDE8
 void EnSyatekiWf_Draw(Actor* thisx, PlayState* play);               // 0x4BC028
+void EnSyatekiWf_Dead(EnSyatekiWf* self, PlayState* play);          // 0x347870
+void FUN_0044ad30(EnSyatekiWf* self); // 0x44AD30, where mm calls EnSyatekiWf_SetupWaitForSignal
 
 #ifdef __cplusplus
 }

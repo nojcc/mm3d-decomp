@@ -1,10 +1,13 @@
 /* armcc 5.04 b82 matched TU. */
 /* The class at vtable 0x63C420 (include/grezzo/class_0063c420.h): slot 8, and FUN_005f78b4
- * (0x5F78B4), which its slot 4 calls. Slot 0 is not defined here, so this file
- * does not emit the vtable. No assert string names the file, so the name is a placeholder (docs/grezzo_classes.md). No
- * zeldaret counterpart. */
+ * (0x5F78B4), which its slot 4 calls; slot 1 of its listener (0x61473C); and
+ * FUN_00611230 (0x611230). The last two are in one file: slot 1 keeps the object in r3 over the call (0x614788 to
+ * 0x614798), which the compiler does only for a function it has compiled in the same file. Slot 1 reads the held button
+ * before it tests arg3 (0x614770). Slot 0 is not defined here, so this file does not emit the vtable. No assert string
+ * names the file, so the name is a placeholder (docs/grezzo_classes.md). No zeldaret counterpart. */
 #include "grezzo/class_0063c420.h"
 #include "grezzo/class_0063a9f4.h"
+#include "unk_10fe30.h"
 
 void Unk63C420::vfunc_20() {
     s32 i;
@@ -30,7 +33,7 @@ void Unk63C420::vfunc_20() {
     unk_430 = 0;
     unk_178 = 0;
     unk_179 = 0;
-    unk_434 = 0;
+    owner = NULL;
     unk_438 = 0;
     unk_43C = 0;
 }
@@ -81,4 +84,28 @@ bool FUN_005f78b4(Unk63C420* self, bool pressed, bool held, bool arg3, f32 step,
         }
     }
     return result;
+}
+
+extern "C" s32 FUN_00611230(Unk63C420* self, UiStateLayout* button) {
+    s32 i;
+
+    for (i = 0; i < 14; i++) {
+        if (self->entries[i].layout == button) {
+            return i;
+        }
+    }
+    return 13;
+}
+
+bool Unk63C420::vfunc_04(UiStateLayout* button, f32 x, f32 y, bool arg3, UiScreenContext* context) {
+    if (!IsPadIdle(&owner->state) || unk_179) {
+        return false;
+    }
+    // Read before arg3 is tested (0x614770).
+    UiStateLayout* held = GetHeldButton();
+    if (arg3 && held == button && owner != NULL) {
+        FUN_005f7478(this, FUN_00611230(this, button), true);
+        return true;
+    }
+    return false;
 }

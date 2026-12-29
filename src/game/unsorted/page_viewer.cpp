@@ -1,6 +1,7 @@
 /* armcc 5.04 b82 matched TU. */
 /* A book's pages on the screens (include/unk_158448.h): its constructor (0x12601C), its draw (0x133C68), the buttons
  * while a page is up (0x143AB8), freeing the book (0x143D14) and taking its pages from the file (0x143DF0).
+ * Slots 0 and 1 (0x5F8CDC, 0x5F8AF0) take the touches; slot 1 reads the held button before it tests arg3 (0x5F8B44).
  * show_two_by_index.cpp has two more, apart because armcc would inline them here. No assert string names the file, so
  * the name is a placeholder. Written from the game's code: no zeldaret counterpart. */
 #include "unk_158448.h"
@@ -33,8 +34,8 @@ static inline s32 ReadPages(Unk158448Page* pages, Unk158448Book* book) {
 }
 
 Unk158448::Unk158448()
-    : state(0), input(NULL), id(0), page(NULL), controls(NULL), previous(NULL), next(NULL), request(NULL), book(NULL),
-      bookSize(0) {
+    : state(0), gameState(NULL), id(0), page(NULL), controls(NULL), previous(NULL), next(NULL), request(NULL),
+      book(NULL), bookSize(0) {
     s32 i;
 
     count = 0;
@@ -65,7 +66,7 @@ extern "C" {
 void FUN_00133c68(Unk158448* self) {
     LayoutDrawManager* mgr = LayoutDrawManager_Get();
 
-    if (self->page == NULL || self->input == NULL) {
+    if (self->page == NULL || self->gameState == NULL) {
         return;
     }
 
@@ -78,11 +79,11 @@ void FUN_00133c68(Unk158448* self) {
 }
 
 void FUN_00143ab8(Unk158448* self) {
-    Unk158448Input* input = self->input;
-    u32 pressed = input->buttonsPressed;
-    u32 held = input->buttonsHeld;
+    GameState* gameState = self->gameState;
+    u32 pressed = gameState->input[0].buttonsPressed;
+    u32 held = gameState->input[0].buttonsHeld;
 
-    if (TouchInput_GetHeld(&input->touch) != 0 || TouchInput_GetReleased(&input->touch) != 0) {
+    if (TouchInput_GetHeld(&gameState->touch) != 0 || TouchInput_GetReleased(&gameState->touch) != 0) {
         return;
     }
     for (s32 i = 0; i < 2; i++) {
@@ -162,4 +163,30 @@ void FUN_00143df0(Unk158448* self) {
     }
     self->state = 3;
 }
+}
+
+bool Unk158448::vfunc_00(UiStateLayout* button, f32 x, f32 y, UiScreenContext* context) {
+    if (FUN_0015aa60(FUN_00169074()) || gameState == NULL || button->state == 1 || (state != 1 && state != 4) ||
+        !IsPadIdle(gameState)) {
+        return false;
+    }
+    if (GetHeldButton() != NULL) {
+        GetHeldButton()->SetState(0);
+    }
+    D_00656010 = button;
+    button->SetState(2);
+    return true;
+}
+
+bool Unk158448::vfunc_04(UiStateLayout* button, f32 x, f32 y, bool arg3, UiScreenContext* context) {
+    if (FUN_0015aa60(FUN_00169074()) || !IsPadIdle(gameState) || (state != 1 && state != 4)) {
+        return false;
+    }
+    // Read before arg3 is tested (0x5F8B44).
+    UiStateLayout* held = GetHeldButton();
+    if (arg3 && held == button && gameState != NULL) {
+        button->SetState(2);
+        return true;
+    }
+    return false;
 }

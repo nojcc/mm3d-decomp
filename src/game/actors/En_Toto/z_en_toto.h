@@ -38,6 +38,7 @@ typedef void (*EnTotoActionFunc)(struct EnToto*, PlayState*);
     (CHECK_WEEKEVENTREG(WEEKEVENTREG_HELPED_GORMAN_DAY_1) || CHECK_WEEKEVENTREG(WEEKEVENTREG_HELPED_GORMAN_DAY_2))
 
 #define ENTOTO_GET_ZORA_SPOKEN_FLAG(thisx) ((thisx)->params & 0x7F)
+#define ENTOTO_GET_DEKU_SPOKEN_FLAG(thisx) ((thisx)->home.rot.x)
 #define ENTOTO_GET_OTHER_SPOKEN_FLAG(thisx) (((thisx)->params >> 7) & 0x7F)
 #define ENTOTO_ANIM_TALK_SITTING ((struct AnimationHeader*)5)   // mm's gTotoTalkSittingAnim, by index
 #define ENTOTO_ANIM_WAVE_HELLO ((struct AnimationHeader*)0)     // mm's gTotoWaveHelloAnim, by index
@@ -78,6 +79,13 @@ typedef struct EnToto {
 
 extern Vec3s sPlayerOverrideInputPosList[3]; // 0x00686434
 extern EnTotoSpeakData sSoundCheckSpeakData[];
+// The entries of mm's sDialogSpeakData that EnToto_Idle picks from, at the addresses it loads.
+extern EnTotoSpeakData D_0068631C[]; // sound check cancel
+extern EnTotoSpeakData D_00686320[]; // the Mayor's Residence, repeated, as Deku
+extern EnTotoSpeakData D_0068632C[]; // sound check replay
+extern EnTotoSpeakData D_00686374[]; // sound check intro, then asking for help
+extern EnTotoSpeakData D_00686384[]; // the Mayor's Residence greeting, not as Deku
+extern EnTotoSpeakData D_006863A4[]; // the Mayor's Residence greeting, as Deku
 extern EnTotoSpotlight sSpotlightList[4];
 extern u8 sSpotlightIndexToForm[4];
 extern u16 sOcarinaActionWindFishPrompts[];
