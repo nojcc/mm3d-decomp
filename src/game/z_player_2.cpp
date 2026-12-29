@@ -19,14 +19,6 @@
 
 extern "C" {
 
-static void func_8082DC38(Player* self) {
-    self->stateFlags2 &= ~PLAYER_STATE2_20000;
-    self->meleeWeaponState = 0;
-    self->meleeWeaponInfo[2].active = false;
-    self->meleeWeaponInfo[1].active = false;
-    self->meleeWeaponInfo[0].active = false;
-}
-
 void Player_OverrideBlureColors(PlayState* play, Player* self, s32 colorType, s32 elemDuration) {
     EffectBlure* blure0 = (EffectBlure*)Effect_GetByIndex(self->meleeWeaponEffectIndex[0]);
     EffectBlure* blure1 = (EffectBlure*)Effect_GetByIndex(self->meleeWeaponEffectIndex[1]);

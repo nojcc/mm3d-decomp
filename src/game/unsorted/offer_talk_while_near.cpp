@@ -6,8 +6,8 @@ extern "C" {
 
 void FUN_00355fc0(EnFsn* self, PlayState* play) {
     if (Actor_TalkOfferAccepted(&self->actor, (GameState*)play)) {
-        self->unk_A86 = 0;
-        FUN_00333a50(self, play);
+        self->textId = 0;
+        EnFsn_HandleConversationBackroom(self, play);
         self->actionFunc = FUN_003208fc;
     } else if (self->actor.xzDistToPlayer < 100.0f || self->actor.isLockedOn) {
         Actor_OfferTalk(&self->actor, play, 100.0f);

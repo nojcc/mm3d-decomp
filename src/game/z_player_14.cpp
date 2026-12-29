@@ -1,10 +1,9 @@
 /* armcc 5.04 b82 matched TU. */
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_player_actor/z_player.c.
- * func_80839A84. func_8082E1F0, func_80836D8C, func_80836DC0 and func_808373A4 are static: MM3D inlines them. `this` is
+ * func_80839A84. func_80836D8C, func_80836DC0 and func_808373A4 are static: MM3D inlines them. `this` is
  * `self`.
  * MM3D's:
- * - func_8082E1F0 takes a u32, as MM3D's sound ids don't fit mm's u16 (0x10000E3 at 0x1F019C);
  * - func_80836DC0 also needs bit 0 of unk_12AED clear (0x1F009C to 0x1F00A8), and stores unk_B48 before shadowDraw
  *   (0x1F0194, 0x1F0198);
  * - func_80836D8C starts by giving the focus the shape's yaw (0x1F0158, 0x1F0164), where mm ends by giving the shape
@@ -14,11 +13,6 @@
  * - FUN_001d2ec8, FUN_001e9e2c and FUN_001f54f0 are where mm has Player_SetAction, Player_Action_93 and
  *   SurfaceType_IsFloorDekuFlower. */
 #include "global.h"
-
-static void func_8082E1F0(Player* self, u32 sfxId) {
-    Player_PlaySfx(self, sfxId);
-    self->stateFlags2 |= PLAYER_STATE2_8;
-}
 
 static void func_80836D8C(Player* self) {
     self->actor.focus.rot.y = self->actor.shape.rot.y;

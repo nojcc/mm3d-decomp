@@ -62,10 +62,6 @@ typedef struct EnBomBowlMan {
 #define ENBOMBOWLMAN_ANIM_SALUTE 17
 #define ENBOMBOWLMAN_ANIM_RUN 18
 
-#define BOMBERS_NOTEBOOK_EVENT_MET_BOMBERS 0
-#define BOMBERS_NOTEBOOK_EVENT_LEARNED_SECRET_CODE 46       // MM3D's number
-#define BOMBERS_NOTEBOOK_EVENT_RECEIVED_BOMBERS_NOTEBOOK 47 // MM3D's number
-
 // 21 entries: MM3D's table has one more animation than mm's 20, so the modes sit at +0x54.
 typedef struct EnBomBowlManAnimTable {
     /* 0x00 */ struct AnimationHeader* anims[21];

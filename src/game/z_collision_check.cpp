@@ -18,7 +18,8 @@
  * (mm: quad[3] + quad[2], quad[1] + quad[0]).
  * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6).
  * FUN_0014e4ec is called where mm calls the empty CollisionCheck_DestroyContext (0x14C870), and clears unk_29C.
- * FUN_001743c0 has the body of mm's CollisionCheck_InitContext.
+ * FUN_001743c0 has the body of mm's CollisionCheck_InitContext. CollisionCheck_ClearContext also clears MM3D's 16 pairs
+ * of actors (0x174460 to 0x1744DC) and their count (0x1743F8).
  * CollisionCheck_RedBloodUnused's call of CollisionCheck_SpawnRedBlood (FUN_004745cc, the next
  * function) is the nop the linker leaves for a branch to the next function (0x4745C8). */
 #include "global.h"
@@ -862,7 +863,44 @@ void FUN_0014e4ec(PlayState* play, CollisionCheckContext* colChkCtx) {
 
 void FUN_001743c0(PlayState* play, CollisionCheckContext* colChkCtx) {
     colChkCtx->sacFlags = 0;
-    FUN_001743cc(play, colChkCtx);
+    CollisionCheck_ClearContext(play, colChkCtx);
+}
+
+void CollisionCheck_ClearContext(PlayState* play, CollisionCheckContext* colChkCtx) {
+    Collider** colP;
+    OcLine** lineP;
+    s32 i;
+
+    if (colChkCtx->sacFlags & SAC_ON) {
+        return;
+    }
+
+    colChkCtx->colATCount = 0;
+    colChkCtx->colACCount = 0;
+    colChkCtx->colOCCount = 0;
+    colChkCtx->colLineCount = 0;
+    colChkCtx->unk_29C = 0;
+
+    for (colP = &colChkCtx->colAT[0]; colP < &colChkCtx->colAT[ARRAY_COUNT(colChkCtx->colAT)]; colP++) {
+        *colP = NULL;
+    }
+
+    for (colP = &colChkCtx->colAC[0]; colP < &colChkCtx->colAC[ARRAY_COUNT(colChkCtx->colAC)]; colP++) {
+        *colP = NULL;
+    }
+
+    for (colP = &colChkCtx->colOC[0]; colP < &colChkCtx->colOC[ARRAY_COUNT(colChkCtx->colOC)]; colP++) {
+        *colP = NULL;
+    }
+
+    for (lineP = &colChkCtx->colLine[0]; lineP < &colChkCtx->colLine[ARRAY_COUNT(colChkCtx->colLine)]; lineP++) {
+        *lineP = NULL;
+    }
+
+    for (i = 0; i < ARRAY_COUNT(colChkCtx->unk_2A0); i++) {
+        colChkCtx->unk_2A0[i].at = NULL;
+        colChkCtx->unk_2A0[i].ac = NULL;
+    }
 }
 
 void CollisionCheck_RedBloodUnused(PlayState* play, Collider* col, Vec3f* v) {

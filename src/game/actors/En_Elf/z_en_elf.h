@@ -101,6 +101,7 @@ void FUN_0043d6e4(EnElf* self, PlayState* play);                   // 0x43D6E4: 
 void FUN_0047b16c(Actor* thisx, PlayState* play);                  // 0x47B16C: type 0's update
 void FUN_0049c7ec(EnElf* self, s32 arg1);                          // 0x49C7EC: mm's func_8088C51C at EnElf_Init's calls
 void FUN_00580ac4(EnElf* self, PlayState* play);                   // 0x580AC4: an action, type 4's
+void func_8088D7F8(EnElf* self, Vec3f* targetPos);                 // 0x331D10
 void func_8088F5F4(EnElf* self, PlayState* play, s32 sparkleLife); // 0x3F9320
 
 #ifdef __cplusplus

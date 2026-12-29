@@ -219,6 +219,13 @@ typedef struct OcLine {
     /* 0x18 */ u16 ocFlags;
 } OcLine; // size = 0x1C
 
+// MM3D's: a collider's at and ac, which CollisionCheck_HitEffects keeps (0x4C877C to 0x4C8794) to skip a pair it has
+// had (0x4C8710, 0x4C8748).
+typedef struct Unk4C8694 {
+    /* 0x0 */ struct Actor* at;
+    /* 0x4 */ struct Actor* ac;
+} Unk4C8694; // size = 0x8
+
 typedef struct CollisionCheckContext {
     /* 0x000 */ s16 colATCount;
     /* 0x002 */ u16 sacFlags;
@@ -229,8 +236,8 @@ typedef struct CollisionCheckContext {
     /* 0x1C4 */ Collider* colOC[50];
     /* 0x28C */ s32 colLineCount;
     /* 0x290 */ OcLine* colLine[3];
-    /* 0x29C */ s32 unk_29C; // MM3D's from here on: FUN_001743cc clears it all
-    /* 0x2A0 */ s32 unk_2A0[32];
+    /* 0x29C */ u32 unk_29C; // MM3D's from here on: how many of the pairs are set (0x4C8798)
+    /* 0x2A0 */ Unk4C8694 unk_2A0[16];
 } CollisionCheckContext; // size = 0x320
 
 typedef enum ColliderShape {

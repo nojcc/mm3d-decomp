@@ -24,10 +24,17 @@
 #define PLAYER_MWA_RIGHT_SLASH_1H 4
 #define PLAYER_MWA_RIGHT_COMBO_1H 6
 #define PLAYER_MWA_STAB_1H 12
+#define PLAYER_MWA_FLIPSLASH_START 16
 #define PLAYER_MWA_JUMPSLASH_START 17
 #define PLAYER_MWA_JUMPSLASH_FINISH 20
+#define PLAYER_MWA_ZORA_JUMPKICK_FINISH 21
+#define PLAYER_MWA_ZORA_PUNCH_KICK 29
 #define PLAYER_MWA_SPIN_ATTACK_1H 33 // MM3D's index; mm's is 30
 #define PLAYER_MWA_BIG_SPIN_1H 35
+// Player.meleeWeaponState, mm's.
+#define PLAYER_MELEE_WEAPON_STATE_MINUS_1 -1
+#define PLAYER_MELEE_WEAPON_STATE_0 0
+#define PLAYER_MELEE_WEAPON_STATE_1 1
 #define PLAYER_STATE1_FIRST_PERSON 0x100000
 #define PLAYER_STATE1_ITEM_AIMED 0x8 // an item is aimed (the bow); clear in the plain look
 #define PLAYER_VIEW_MODE 0x11DF1     // u8, PLAYER_VIEW_* (docs/hud.md "The view icon")
@@ -459,8 +466,8 @@ typedef struct Player {
     /* 0x11E38 */ u16 underwaterTimer;     // mm's name
     /* 0x11E3A */ s8 meleeWeaponAnimation; // PLAYER_MWA_*; the game reads it signed (LDRSB), as mm declares it
     /* 0x11E3B */ s8 meleeWeaponState;
-    /* 0x11E3C */ s8 unk_ADC; // mm's name, at mm's offset plus 0x11360
-    /* 0x11E3D */ char unk_11E3D[0x1];
+    /* 0x11E3C */ s8 unk_ADC;               // mm's name, at mm's offset plus 0x11360
+    /* 0x11E3D */ s8 unk_ADD;               // mm's name; func_8083FCF0 reads it signed (0x21FC94)
     /* 0x11E3E */ u8 controlStickDataIndex; // where controlStickSpinAngles was written last
     /* 0x11E3F */ char unk_11E3F[0x1];
     /* 0x11E40 */ s8 controlStickSpinAngles[6]; // mm keeps 4; its frames are shorter

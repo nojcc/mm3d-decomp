@@ -70,6 +70,14 @@ typedef struct MessageContext {
     /* 0x403 */ char unk_403[0x5];
 } MessageContext; // size = 0x408: PlayState's interfaceCtx starts right after it
 
+// Message_BombersNotebookQueueEvent's events, under mm's names. 43 to 47 are MM3D's numbers, mm's + 10.
+#define BOMBERS_NOTEBOOK_EVENT_MET_BOMBERS 0
+#define BOMBERS_NOTEBOOK_EVENT_MET_CURIOSITY_SHOP_MAN 3
+#define BOMBERS_NOTEBOOK_EVENT_RECEIVED_KEATON_MASK 43
+#define BOMBERS_NOTEBOOK_EVENT_RECEIVED_PRIORITY_MAIL 44
+#define BOMBERS_NOTEBOOK_EVENT_LEARNED_SECRET_CODE 46
+#define BOMBERS_NOTEBOOK_EVENT_RECEIVED_BOMBERS_NOTEBOOK 47
+
 #define MSGMODE_NONE 0              // MessageContext.msgMode: no message
 #define MSGMODE_TEXT_START 1        // mm's: a message is starting (Message_StartTextbox)
 #define MSGMODE_TEXT_CONTINUING 5   // mm's: the next message in the same box (Message_ContinueTextbox)

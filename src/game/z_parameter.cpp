@@ -16,6 +16,10 @@
  * - func_001F3D5C is mm's INV_CONTENT macro as a function of its own;
  * - Interface_UpdateButtonAlphas stores each alpha back whether or not it is dimmed (0x1AE394 to 0x1AE39C), and has
  *   three more alphas (0x1AE400 to 0x1AE444);
+ * - Interface_UpdateButtonAlphasByStatus dims to 128 (mm's 70), does A first (0x1AE460), tests B's status the other
+ *   way round (its disabled arm is last, at 0x1AE4F8), counts B's alpha from unk_140F4 while unk_140F6 is set (0x1AE4A4
+ *   to 0x1AE4E4) with the lines of mm's Interface_Update for HUD_VISIBILITY_ALL, and has the same three more alphas
+ *   (0x1AE54C on);
  * - Interface_SetTatlCall also takes state 0x34, with a sound of its own (0x21F5C4) and a byte of Unk7CE458
  *   (0x21F618); 0x2A plays nothing, the state itself is kept, and mm's sCUpInvisible and sCUpTimer are not here.
  * func_001707CC (0x170670) stands where mm has Interface_Draw. It keeps mm's `player` (mm z_parameter.c:6353,
@@ -212,6 +216,107 @@ void func_001707CC(PlayState* play) {
             Interface_SetHudVisibility(HUD_VISIBILITY_ALL);
         } else {
             LayoutDrawManager_Draw(LayoutDrawManager_Get(), UiCommonLayouts::Get().GetLayout(9), 2, 0);
+        }
+    }
+}
+
+void Interface_UpdateButtonAlphasByStatus(PlayState* play, s16 risingAlpha) {
+    InterfaceContext* interfaceCtx = &play->interfaceCtx;
+
+    if (gCommonData.buttonStatus[5] == BUTTON_DISABLED) {
+        if (interfaceCtx->aButtonAlpha != 128) {
+            interfaceCtx->aButtonAlpha = 128;
+        }
+    } else {
+        if (interfaceCtx->aButtonAlpha != 255) {
+            interfaceCtx->aButtonAlpha = risingAlpha;
+        }
+    }
+
+    if ((gCommonData.buttonStatus[EQUIP_BUTTON_B] != BUTTON_DISABLED) &&
+        (gCommonData.save.bButtonStatus != BUTTON_DISABLED)) {
+        if (interfaceCtx->bAlpha != 255) {
+            if (!gCommonData.unk_140F6) {
+                interfaceCtx->bAlpha = risingAlpha;
+            } else {
+                s16 dimmingAlpha = 255 - (gCommonData.unk_140F4 * 32);
+                s16 bRisingAlpha;
+
+                if (dimmingAlpha < 0) {
+                    dimmingAlpha = 0;
+                }
+
+                bRisingAlpha = 255 - dimmingAlpha;
+                if (bRisingAlpha >= 255) {
+                    bRisingAlpha = 255;
+                }
+
+                interfaceCtx->bAlpha = bRisingAlpha;
+            }
+        }
+    } else {
+        if (interfaceCtx->bAlpha != 128) {
+            interfaceCtx->bAlpha = 128;
+        }
+    }
+
+    if (gCommonData.buttonStatus[EQUIP_BUTTON_Y] == BUTTON_DISABLED) {
+        if (interfaceCtx->cLeftAlpha != 128) {
+            interfaceCtx->cLeftAlpha = 128;
+        }
+    } else {
+        if (interfaceCtx->cLeftAlpha != 255) {
+            interfaceCtx->cLeftAlpha = risingAlpha;
+        }
+    }
+
+    if (gCommonData.buttonStatus[EQUIP_BUTTON_X] == BUTTON_DISABLED) {
+        if (interfaceCtx->cDownAlpha != 128) {
+            interfaceCtx->cDownAlpha = 128;
+        }
+    } else {
+        if (interfaceCtx->cDownAlpha != 255) {
+            interfaceCtx->cDownAlpha = risingAlpha;
+        }
+    }
+
+    if (gCommonData.buttonStatus[EQUIP_BUTTON_I] == BUTTON_DISABLED) {
+        if (interfaceCtx->cRightAlpha != 128) {
+            interfaceCtx->cRightAlpha = 128;
+        }
+    } else {
+        if (interfaceCtx->cRightAlpha != 255) {
+            interfaceCtx->cRightAlpha = risingAlpha;
+        }
+    }
+
+    if (gCommonData.buttonStatus[EQUIP_BUTTON_II] == BUTTON_DISABLED) {
+        if (interfaceCtx->unk_254 != 128) {
+            interfaceCtx->unk_254 = 128;
+        }
+    } else {
+        if (interfaceCtx->unk_254 != 255) {
+            interfaceCtx->unk_254 = risingAlpha;
+        }
+    }
+
+    if (gCommonData.buttonStatus[6] == BUTTON_DISABLED) {
+        if (interfaceCtx->unk_256 != 128) {
+            interfaceCtx->unk_256 = 128;
+        }
+    } else {
+        if (interfaceCtx->unk_256 != 255) {
+            interfaceCtx->unk_256 = risingAlpha;
+        }
+    }
+
+    if (gCommonData.buttonStatus[7] == BUTTON_DISABLED) {
+        if (interfaceCtx->unk_258 != 128) {
+            interfaceCtx->unk_258 = 128;
+        }
+    } else {
+        if (interfaceCtx->unk_258 != 255) {
+            interfaceCtx->unk_258 = risingAlpha;
         }
     }
 }

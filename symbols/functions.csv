@@ -1117,6 +1117,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00173d20,SoundSource_UpdateAll,,,
 00174040,Cutscene_BeginScript,,,
 001743c0,FUN_001743c0,,CollisionCheck_InitContext,body and call order in Play_Init match; the body is too short to prove the name
+001743cc,CollisionCheck_ClearContext,,,
 001744e4,Actor_UpdateAll,,,
 00175828,Play_CreateSubCamera,,,
 001758a4,FUN_001758a4,,,
@@ -2239,6 +2240,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0021eff4,Collider_ResetQuadAT,,,
 0021f030,FrameAdvance_IsEnabled,,,
 0021f548,Interface_SetTatlCall,,,
+0021fbd8,func_8083FCF0,,,
 0021fd54,EffectSsBubble_Spawn,,,
 0021fda4,FUN_0021fda4,,,
 0021fddc,FUN_0021fddc,,,
@@ -4125,6 +4127,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00331468,FUN_00331468,,,
 00331a5c,Actor_TrackPoint,,,
 00331b80,EnTrt_StartShopping,,,
+00331d10,func_8088D7F8,,,
 00331ddc,func_80B93BE0,,,
 00332028,FUN_00332028,,func_80B7A0E0,"same logic as this counterpart; not confirmed by a caller, table or string"
 00332084,ObjUm_StartCs,,,
@@ -4143,6 +4146,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 003335f4,Inventory_HasEmptyBottle,,,
 003337f8,FUN_003337f8,,func_8088CC48,"called by EnElf_Init (0x31F130) for the types that call it in mm"
 00333954,Camera_GetFloorYLayer,,,
+00333a50,EnFsn_HandleConversationBackroom,,,
 00333bdc,SubS_FillCutscenesList,,,
 00333c4c,FUN_00333c4c,,,
 00333d10,FUN_00333d10,,,
@@ -6194,6 +6198,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0046b910,func_80A23D08,,,
 0046bb44,FUN_0046bb44,,,
 0046bb58,FUN_0046bb58,,,
+0046bcc8,FUN_0046bcc8,,Matrix_TranslateRotateZYX,the body is mm's without the fourth row; the matrix is an argument
 0046bedc,FUN_0046bedc,,,
 0046bf14,FUN_0046bf14,,,
 0046bf8c,FUN_0046bf8c,,Animation_Change,"byte match with this counterpart; ambiguous: 4 zeldaret functions and 1 game functions share its code shape, and its only evidence was a call to Animation_ChangeImpl, named but not placed, so not itself a checked claim"

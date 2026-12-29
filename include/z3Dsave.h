@@ -337,7 +337,10 @@ typedef struct CommonData {
     /* 0x140E4 */ Vec3s unk_140E4; // its shape.rot (EnBom_Init reads it back)
     /* 0x140EA */ char unk_140EA[0x6];
     /* 0x140F0 */ uint8_t unk_140F0; // set by EnBom_Destroy, tested by EnBom_Init
-    /* 0x140F1 */ char unk_140F1[0x7];
+    /* 0x140F1 */ char unk_140F1[0x3];
+    /* 0x140F4 */ uint16_t unk_140F4; // Interface_UpdateButtonAlphasByStatus: B's alpha is 32 times this, up to 255,
+    /* 0x140F6 */ uint8_t unk_140F6;  // while this isn't 0
+    /* 0x140F7 */ char unk_140F7[0x1];
 } CommonData; // size = 0x140F8
 
 // Writes a built file to save<n>.bin as a job; SaveFile_UpdateWrite frees the job once done.
@@ -624,6 +627,7 @@ extern CommonData gCommonData; // 0x007751D8
 
 #define WEEKEVENTREG_GATEKEEPER_OPENED_GORON_SHRINE PACK_WEEKEVENTREG_FLAG(88, 0x40)
 #define WEEKEVENTREG_ATTENDED_MAYOR_MEETING PACK_WEEKEVENTREG_FLAG(60, 0x08)
+#define WEEKEVENTREG_RECEIVED_PRIORITY_MAIL PACK_WEEKEVENTREG_FLAG(80, 0x10)
 #define WEEKEVENTREG_88_08 PACK_WEEKEVENTREG_FLAG(88, 0x08)
 #define WEEKEVENTREG_LISTENED_ANJU_POSTMAN_CONVERSATION PACK_WEEKEVENTREG_FLAG(86, 0x08)
 

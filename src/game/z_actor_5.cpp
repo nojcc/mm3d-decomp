@@ -1,11 +1,8 @@
 /* armcc 5.04 b82. NON_MATCHING: see the function. */
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/code/z_actor.c.
- * func_800BE184, in its own unit so the one-caller statics in z_actor.cpp stay inlined.
- * PLAYER_MELEE_WEAPON_STATE_0 is 0. */
+ * func_800BE184, in its own unit so the one-caller statics in z_actor.cpp stay inlined. */
 #include "global.h"
-
-#define PLAYER_MELEE_WEAPON_STATE_0 0
 
 extern "C" {
 

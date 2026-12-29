@@ -38,7 +38,7 @@ typedef struct EnFsn {
     /* 0xA80 */ s16 lookToShopkeeperFromShelfCsId;
     /* 0xA82 */ s16 lookToShopkeeperBuyingCsId;
     /* 0xA84 */ s16 price;
-    /* 0xA86 */ u16 unk_A86; // FUN_00355fc0 clears it once the talk is accepted
+    /* 0xA86 */ u16 textId; // mm's name; FUN_00355fc0 clears it once the talk is accepted
     /* 0xA88 */ u8 isSelling;
     /* 0xA89 */ u8 cursorIndex;
     /* 0xA8A */ char unk_A8A[0x2];
@@ -56,6 +56,10 @@ typedef struct EnFsn {
     /* 0xB5E */ u16 flags;
 } EnFsn;
 
+#define ENFSN_END_CONVERSATION (1 << 0)
+#define ENFSN_GIVE_ITEM (1 << 1)
+#define ENFSN_GAVE_KEATONS_MASK (1 << 2)
+#define ENFSN_GAVE_LETTER_TO_MAMA (1 << 3)
 #define ENFSN_OFFER_FINAL_PRICE (1 << 6)
 #define ENFSN_ANGRY (1 << 8)
 #define ENFSN_CALM_DOWN (1 << 9)
