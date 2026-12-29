@@ -14833,3 +14833,27 @@ run,address,name,outcome,words_off,reason
 61,00386bf8,EnElforg_MoveToTarget,near_miss,41,"mm's EnElforg_MoveToTarget at 30 frames a second, with another turn rate when the target is near (0x386CC4); 3 forms, 5 instructions short. The game saves two registers more (0x386BF8)"
 61,00427b30,EnHanabi_Update,near_miss,32,"mm's EnHanabi_Update at 30 frames a second; 3 forms, 2 instructions short. The order of the particle's float loads differs (0x427B90)"
 61,00503ce0,CollisionCheck_AC_CylVsCyl,near_miss,47,mm's CollisionCheck_AC_CylVsCyl; 3 forms. The game tests the sizes before it saves registers (0x503CE0)
+62,0044dfe8,BgNumaHana_Destroy,match,0,mm's BgNumaHana_Destroy; the models are freed as well (0x44E028)
+62,0041cfc8,DmChar03_Draw,match,0,mm's DmChar03_Draw; the skeleton is drawn by SkelAnime_DrawOpa without limb callbacks (0x41D034)
+62,00427e34,EnHintSkb_Init,match,0,"mm's EnHintSkb_Init with func_80C1FE0C inlined; MM3D's skeleton starts at a random frame (0x427E94), and bit 3 of the actor's unk_020 is set (0x427E8C)"
+62,00317d7c,EnTest4_HandleDayNightSwap,match,0,"mm's EnTest4_HandleDayNightSwap; the cutscene ids are tested with < 0 and >= 0 (0x317DE4, 0x317EE0), and the time is also kept in unk_036A2; the morning's sound is another one (0x317F38)"
+62,00298160,FUN_00298160,match,0,mm's EnFsn_MakeOffer; any other price becomes 5 (0x298254)
+62,00535ca0,FUN_00535ca0,near_miss,24,"mm's EnShn_OverrideLimbDraw with func_80AE6488 inlined; 3 forms. The game picks unk_2D0's value and stores it once (0x535DAC). It matches with ?: in place of mm's if and else, whose only reason is the generated code, so it is ruled out"
+62,004276ec,EnHakurock_Init,near_miss,19,"mm's EnHakurock_Init with a damage table and two models; 6 forms. The game reads the fields through the other copy of the actor (0x427728). With every field through thisx it is 2 off, which mm does not do, so it is ruled out"
+62,00541144,EnElforg_FairyCollected,near_miss,8,"mm's EnElforg_FairyCollected; 3 forms. Two registers are the other way round (0x541150). It matches with the ocarina's mode in a local, whose only reason is the generated code, so it is ruled out"
+62,004acf7c,Matrix_MtxFToZYXRot,near_miss,7,mm's Matrix_MtxFToZYXRot; 4 forms. The game takes the square root before it reads the last element (0x4ACFA0)
+62,0042efdc,func_80BD9F3C,near_miss,60,mm's func_80BD9F3C at 2/3 speed; 3 forms. The game keeps the animation's address in a register (0x42F010)
+62,0054603c,FUN_0054603c,near_miss,6,mm's EnSob1_GoronShopkeeper_Draw; 3 forms. The order of the first call's zeroes differs (0x546040)
+62,003fbde4,func_808F8CCC,near_miss,43,mm's func_808F8CCC with FUN_005f2a68 called on unk_CCC4; 4 forms. The registers of the actor and of play differ (0x3FBDE8)
+62,0042d298,EnMaYts_Update,near_miss,15,"mm's EnMaYts_Update at 30 frames a second; 4 forms. The registers of the actor and of the eye's index differ (0x42D29C, 0x42D318)"
+62,00341a54,func_80B84AEC,near_miss,9,mm's func_80B84AEC with a timer of 90; 3 forms. The game keeps the actor in one more register (0x341A64)
+62,00467d28,OceffSpot_Update,near_miss,26,mm's OceffSpot_Update; 6 forms. The game reads the player after unk16C (0x467D44)
+62,00340674,func_80B0457C,near_miss,11,mm's func_80B0457C; 3 forms. The table's function is called without a branch (0x3406AC)
+62,00327890,EnPr2_Init,near_miss,83,"mm's EnPr2_Init with MM3D's skeleton; 5 forms. About 58 off with EnPr2_ChangeAnim not static, which has no copy in the game. The game keeps the address of the fields from +0x400 earlier (0x3278A0)"
+62,004e54bc,FUN_004e54bc,near_miss,10,mm's func_80B14B6C with two sounds; 4 forms. Where the two vectors are on the stack differs (0x4E5524)
+62,0043816c,FUN_0043816c,near_miss,30,mm's func_80B14CF8 with the position by address; 3 forms. Where the vectors are on the stack differs (0x438188)
+62,00469694,FUN_00469694,near_miss,34,"mm's func_80B781DC; 6 forms. The game keeps the 0 it returns on the stack (0x4696C8), and the registers of the loop differ"
+62,00508e18,FUN_00508e18,near_miss,43,mm's CollisionCheck_ApplyDamage; 4 forms. The registers of the collider's actor and of the attacker differ (0x508E1C)
+62,00402fd4,EnTanron2_Init,near_miss,29,mm's EnTanron2_Init with MM3D's models; 5 forms. The registers of the object's archive differ (0x40301C)
+62,0042504c,EnEncount2_Init,near_miss,18,mm's EnEncount2_Init with 22 models; 5 forms. The first model is stored from the register it is returned in (0x425078)
+62,003dbef8,ObjTsubo_Init,near_miss,33,mm's ObjTsubo_Init with two entrances' larger pots; 5 forms. The game reads the type's table entry earlier (0x3DBF08)

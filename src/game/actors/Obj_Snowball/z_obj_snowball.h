@@ -20,7 +20,10 @@ typedef struct ObjSnowball {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ char unk_1F8[0x70];
     /* 0x268 */ ObjSnowballActionFunc actionFunc; // mm's 0x1A4
-    /* 0x26C */ char unk_26C[0x69];
+    /* 0x26C */ char unk_26C[0x62];
+    /* 0x2CE */ s8 unk_20A; // mm's names, after their offsets there
+    /* 0x2CF */ s8 unk_20B;
+    /* 0x2D0 */ char unk_2D0[0x5];
     /* 0x2D5 */ s8 unk_211;  // mm's names, after their offsets there
     /* 0x2D6 */ s8 unk_2D6;  // MM3D's; ObjSnowball_Update draws no shadow while it is set
     /* 0x2D8 */ void* model; // MM3D's
@@ -28,6 +31,18 @@ typedef struct ObjSnowball {
 
 void func_80B04350(ObjSnowball* self, PlayState* play); // 0x581964
 void ObjSnowball_Update(Actor* thisx, PlayState* play); // 0x4AA1A0
+
+// mm's ObjSnowballStruct2
+typedef struct ObjSnowballStruct2 {
+    /* 0x0 */ s16 actorId;
+    /* 0x2 */ s16 unk_02;
+    /* 0x4 */ void (*unk_04)(ObjSnowball*, PlayState*);
+} ObjSnowballStruct2; // size = 0x8
+
+extern ObjSnowballStruct2 D_0068BE7C[];
+
+void FUN_00445010(ObjSnowball* self, PlayState* play); // 0x445010
+void FUN_004454e4(ObjSnowball* self, PlayState* play); // 0x4454E4
 
 #ifdef __cplusplus
 }

@@ -36,9 +36,10 @@ typedef struct EnHakurock {
     /* 0x1F8 */ EnHakurockActionFunc actionFunc;
     /* 0x1FC */ s32 timer;
     /* 0x200 */ ColliderCylinder collider;
-    /* 0x258 */ s16 unk_258; // MM3D's: a hit takes 1, and at 0 the stalactite breaks
-    /* 0x25A */ s16 unk_25A; // MM3D's: frames before it can be hit again; whether it is signed isn't shown
-    /* 0x25C */ void* model; // MM3D's
+    /* 0x258 */ s16 unk_258;  // MM3D's: a hit takes 1, and at 0 the stalactite breaks
+    /* 0x25A */ s16 unk_25A;  // MM3D's: frames before it can be hit again; whether it is signed isn't shown
+    /* 0x25C */ void* model;  // MM3D's
+    /* 0x260 */ void* model2; // MM3D's: a second one, of model index 1
 } EnHakurock;
 
 // mm's EnHakurock_SpawnEffect takes (this, type); MM3D's also takes play.

@@ -36,13 +36,19 @@ typedef struct EnTanron2 {
     /* 0x4A8 */ struct Boss04* boss; // MM3D's: the Boss04 that mm's file static D_80BB8450 holds
     /* 0x4AC */ void* unk_4AC;       // MM3D's: a model
     /* 0x4B0 */ ColliderCylinder collider1;
+    /* 0x508 */ ColliderCylinder collider2;
 } EnTanron2;
 
+void EnTanron2_Init(Actor* thisx, PlayState* play);    // 0x402FD4
+void FUN_00253c8c(EnTanron2* self, PlayState* play);   // 0x253C8C
+void FUN_004eaf94(Actor* thisx, PlayState* play);      // 0x4EAF94
 void EnTanron2_Destroy(Actor* thisx, PlayState* play); // 0x4032C8
 void func_80BB69FC(EnTanron2* self, PlayState* play);  // 0x27D1FC
 void func_80BB6BD8(EnTanron2* self, PlayState* play);  // 0x558D10
 void func_80BB71C8(EnTanron2* self, PlayState* play);  // 0x24817C
 void func_80BB7408(EnTanron2* self, PlayState* play);  // 0x279298
+
+#define EVENTINF_INTRO_CS_WATCHED_WART 0x60
 
 #ifdef __cplusplus
 }

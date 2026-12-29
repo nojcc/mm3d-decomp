@@ -118,6 +118,9 @@ u16 EnSob1_GetWelcome(EnSob1* self, PlayState* play);                        // 
 void EnSob1_SelectItem(EnSob1* self, PlayState* play);                       // 0x36F610
 void EnSob1_BombShopkeeper_EndInteraction(EnSob1* self, PlayState* play);    // 0x46A8A0
 
+struct Unk2B5014;
+s32 FUN_002b5014(PlayState* play, s32 limbIndex, MtxF* mtx, struct Unk2B5014* self); // 0x2B5014
+
 #ifdef __cplusplus
 }
 #endif

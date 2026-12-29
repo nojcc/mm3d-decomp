@@ -12,14 +12,20 @@ extern "C" {
 
 struct BgNumaHana;
 
+typedef enum {
+    /* 0 */ BG_NUMA_HANA_TYPE_NORMAL,
+    /* 1 */ BG_NUMA_HANA_TYPE_OPEN_FLOWER_COLLISION
+} BgNumaHanaType;
+
 typedef void (*BgNumaHanaActionFunc)(struct BgNumaHana*, PlayState*);
 
+#define BG_NUMA_HANA_GET_TYPE(thisx) ((thisx)->params & 1)
 #define BG_NUMA_HANA_SWITCH_FLAG(thisx) (((thisx)->params >> 8) & 0x7F)
 
 typedef struct BgNumaHana {
     /* 0x000 */ DynaPolyActor dyna;
     /* 0x20C */ FireObj fire;
-    /* 0x2B4 */ char unk_2B4[0x58];
+    /* 0x2B4 */ ColliderCylinder torchCollider;
     /* 0x30C */ BgNumaHanaActionFunc actionFunc;
     /* 0x310 */ char unk_310[0xF0];
     /* 0x400 */ s16 petalRotZ;

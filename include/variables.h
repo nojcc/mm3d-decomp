@@ -471,6 +471,8 @@ extern const s32 DAT_00620c38[];           // 0x00620C38: the regions of the fai
 
 typedef f32 (*Unk7C45E0Func)(f32);
 extern Unk7C45E0Func D_007C45E0[128]; // 0x7C45E0: the curve functions, by number (FUN_001c6830)
+extern u8 D_00685A50;
+
 #ifdef __cplusplus
 }
 #endif

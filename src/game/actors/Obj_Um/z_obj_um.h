@@ -79,6 +79,19 @@ void func_80B7AB78(ObjUm* self, PlayState* play);                     // 0x373B3
 void func_80B7ABE4(ObjUm* self, PlayState* play);                     // 0x24889C
 void ObjUm_PostMilkRunStartCs(ObjUm* self, PlayState* play);          // 0x248A68
 
+// mm's struct, with bytes for the first three
+typedef struct ObjUmBanditData {
+    /* 0x0 */ u8 unk_00;
+    /* 0x1 */ u8 unk_04; // mm's names, after their offsets there
+    /* 0x2 */ u8 unk_08;
+    /* 0x4 */ f32 unk_0C;
+    /* 0x8 */ s32 unk_10;
+} ObjUmBanditData; // size = 0xC
+
+extern ObjUmBanditData D_0068CC64[12];
+
+s32 FUN_00469694(ObjUm* self, struct EnHorse* bandit1, struct EnHorse* bandit2, PlayState* play); // 0x469694
+
 #ifdef __cplusplus
 }
 #endif

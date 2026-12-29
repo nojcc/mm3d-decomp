@@ -42,8 +42,11 @@ typedef struct EnPamera {
 #define PAMELA_ANIM_0 0
 #define PAMELA_ANIM_1 1
 #define PAMELA_ANIM_2 2
+#define PAMELA_ANIM_6 6
 #define PAMELA_ANIM_10 10
 #define PAMELA_ANIM_12 12
+
+#define NA_SE_EV_PAMERA_WALK 0x10003E1
 
 extern AnimationInfo sEnPameraAnimationInfo[]; // 0x0067FF84, mm's sAnimationInfo
 

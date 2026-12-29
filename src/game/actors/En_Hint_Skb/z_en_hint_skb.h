@@ -31,21 +31,25 @@ typedef void (*EnHintSkbActionFunc)(struct EnHintSkb*, PlayState*);
 typedef struct EnHintSkb {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ ColliderJntSph collider;
-    /* 0x218 */ char unk_218[0xA0];
+    /* 0x218 */ ColliderJntSphElement colliderElement[2];
     /* 0x2B8 */ SkelAnime skelAnime;
     /* 0x344 */ EnHintSkbActionFunc actionFunc;
     /* 0x348 */ char unk_348[0xA8];
     /* 0x3F0 */ f32 drawDmgEffAlpha;
     /* 0x3F4 */ f32 drawDmgEffScale;
-    /* 0x3F8 */ char unk_3F8[0xBD8];
+    /* 0x3F8 */ char unk_3F8[0x4];
+    /* 0x3FC */ SkelJoint jointTable[29];
+    /* 0x9E0 */ SkelJoint morphTable[29];
+    /* 0xFC4 */ char unk_FC4[0xC];
     /* 0xFD0 */ s16 unk_3DC; // mm's names, after their offsets there
-    /* 0xFD2 */ char unk_FD2[0x2];
+    /* 0xFD2 */ s16 unk_3DE;
     /* 0xFD4 */ s16 unk_3E0;
     /* 0xFD6 */ s16 drawDmgEffTimer;
-    /* 0xFD8 */ char unk_FD8[0x2];
+    /* 0xFD8 */ s16 unk_3E4;
     /* 0xFDA */ u16 unk_3E6;
     /* 0xFDC */ u8 unk_FDC; // mm's unk_3E8
-    /* 0xFDD */ char unk_FDD[0x7];
+    /* 0xFDD */ u8 drawDmgEffType;
+    /* 0xFDE */ char unk_FDE[0x6];
     /* 0xFE4 */ s32 unk_FE4; // MM3D's own: func_80C2016C clears it as it starts the attack
 } EnHintSkb;
 

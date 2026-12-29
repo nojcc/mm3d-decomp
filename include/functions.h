@@ -1453,6 +1453,9 @@ struct Unk39938C;
 s32 FUN_002ef654(struct PlayState* play, s32 limbIndex, MtxF* mtx, struct Unk39938C* self);
 void FUN_002bbda0(void* arg0, s32 limbIndex, MtxF* mtx, struct Actor* thisx);
 void FUN_002bbe94(void* arg0, s32 limbIndex, MtxF* mtx, struct Actor* thisx);
+f32 FUN_001e4d68(f32 y, f32 x);                // 0x1E4D68, atan2f's arguments
+void FUN_001835f8(const char* file, s32 line); // 0x1835F8, an assert's
+void* FUN_0020b054(void* mgr, struct PlayState* play, s32 arg2, s32 arg3, s32 actorId, s32 arg5); // 0x20B054
 struct Unk3A6A1C;
 s32 FUN_00535ca0(struct PlayState* play, s32 limbIndex, MtxF* mtx, struct Unk3A6A1C* self);
 void FUN_005345f0(void* arg0, s32 limbIndex, MtxF* mtx, struct Actor* thisx);
@@ -1515,8 +1518,7 @@ struct Unk396470;
 s32 FUN_005354f4(struct PlayState* play, s32 limbIndex, MtxF* mtx, struct Unk396470* self);
 struct Unk47DB60;
 s32 FUN_004274a4(struct PlayState* play, s32 limbIndex, MtxF* mtx, struct Unk47DB60* self);
-struct Unk389DE0;
-void FUN_0054603c(struct Unk389DE0* self, struct PlayState* play);
+void FUN_0054603c(struct Actor* thisx, struct PlayState* play);
 struct Unk3BEEDC;
 void FUN_002ab834(struct Unk3BEEDC* self, struct PlayState* play);
 struct EnBigslime;

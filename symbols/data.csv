@@ -73,6 +73,7 @@ vaddr,name,unit
 00624e58,sEnOtAnimationSpeedInfo,
 00624ed8,.constdata,src/game/actors/En_Pametfrog/z_en_pametfrog
 00624f90,.constdata,src/game/actors/En_Pp/z_en_pp
+00624ffc,.constdata,src/game/actors/En_Pr2/z_en_pr2_3
 0062501c,D_0062501C,
 00625050,D_00625050,
 006250e4,gEenoEmergeAnim,
@@ -462,6 +463,7 @@ vaddr,name,unit
 006420c4,D_006420C4,
 006442ec,D_006442EC,
 00644348,D_00644348,
+00645f78,D_00645F78,
 00649a94,D_00649A94,
 0064fb70,D_0064FB70,
 00650324,_ZGVgMotionState,src/game/unsorted/motion_get
@@ -790,6 +792,9 @@ vaddr,name,unit
 00675638,sEnElfbubCylinderInit,
 0067573c,sEnEncount1ActorIds,
 00675744,sEnEncount1ActorParams,
+0067576c,sJntSphElementsInit,src/game/actors/En_Encount2/z_en_encount2_3
+0067579c,sJntSphInit,src/game/actors/En_Encount2/z_en_encount2_3
+006757ac,sDamageTable,src/game/actors/En_Encount2/z_en_encount2_3
 00675c18,sEnFish2AnimationModes,
 00675c58,sEnFish2Animations,
 00675c90,sEnFloormasColChkInfoInit,
@@ -823,6 +828,9 @@ vaddr,name,unit
 00678628,sEnGuardNutsTextIds,src/game/actors/En_Guard_Nuts/z_en_guard_nuts
 0067863c,D_80ABBE38,src/game/actors/En_Guard_Nuts/z_en_guard_nuts
 00678684,textIDs,src/game/actors/En_Guruguru/z_en_guruguru
+00678704,sColChkInfoInit,src/game/actors/En_Hakurock/z_en_hakurock_2
+0067870c,sCylinderInit,src/game/actors/En_Hakurock/z_en_hakurock_2
+00678744,sDamageTable,src/game/actors/En_Hakurock/z_en_hakurock_2
 00678784,D_80B23AA0,
 006789d4,sCylinderInit,src/game/actors/En_Hg/z_en_hg_6
 00678a0c,sDamageTable,src/game/actors/En_Hg/z_en_hg_6
@@ -834,6 +842,11 @@ vaddr,name,unit
 00678c04,D_00678C04,
 00678c74,D_00678C74,
 00678c98,D_00678C98,
+00678d00,sJntSphElementsInit,src/game/actors/En_Hint_Skb/z_en_hint_skb_6
+00678d70,sInitChain,src/game/actors/En_Hint_Skb/z_en_hint_skb_6
+00678d78,sJntSphInit,src/game/actors/En_Hint_Skb/z_en_hint_skb_6
+00678d88,sColChkInfoInit,src/game/actors/En_Hint_Skb/z_en_hint_skb_6
+00678d92,sDamageTable,src/game/actors/En_Hint_Skb/z_en_hint_skb_6
 00678db4,sEnHintSkbAnimationInfo,
 00678f9c,sCylinderInit,src/game/actors/En_Hit_Tag/z_en_hit_tag
 00678ff4,sEnHollActionFuncs,
@@ -1073,6 +1086,13 @@ vaddr,name,unit
 006815ac,sEnPpAnimations,
 006815d4,sEnPpAnimationModes,
 00681690,D_80A338C0,
+00681750,sAnimationModes,src/game/actors/En_Pr2/z_en_pr2_3
+00681753,D_00681753,src/game/actors/En_Pr2/z_en_pr2_3
+00681756,sDamageTable,src/game/actors/En_Pr2/z_en_pr2_3
+00681778,sCylinderInit,src/game/actors/En_Pr2/z_en_pr2_3
+006817d0,D_006817D0,
+006817dc,D_006817DC,
+006817e8,D_006817E8,
 00681aa4,D_00681AA4,
 00681be4,sEnPstScheduleScripts,
 00681d54,sSelectedDogInfo,
@@ -1156,6 +1176,9 @@ vaddr,name,unit
 00684f28,D_80ADFB2C,
 00684f46,D_80ADFB50,
 00684f90,sEnTalkGibudAnimationInfo,
+00685250,sDamageTable,src/game/actors/En_Tanron2/z_en_tanron2_2
+00685270,sCylinderInit1,src/game/actors/En_Tanron2/z_en_tanron2_2
+006852a8,sCylinderInit2,src/game/actors/En_Tanron2/z_en_tanron2_2
 006854b8,sDamageTable,src/game/actors/En_Tanron6/z_en_tanron6
 006855b4,D_006855B4,
 006855c4,sEnTest2ObjectIds,
@@ -1165,6 +1188,8 @@ vaddr,name,unit
 006857cc,sKafeiScheduledResultData,src/game/actors/En_Test3/z_en_test3
 00685830,sNpcSpeakData,
 00685a50,D_00685A50,
+00685a62,sNightOfTextIds,src/game/actors/En_Test4/z_en_test4_2
+00685a68,sDawnOfTextIds,src/game/actors/En_Test4/z_en_test4_2
 00685cf4,sOwlWarpEntrances,src/game/actors/En_Test7/z_en_test7
 00685e94,D_80C13664,src/game/actors/En_Thiefbird/z_en_thiefbird
 00685f40,D_80896B3C,src/game/actors/En_Tite/z_en_tite_4
@@ -1299,6 +1324,8 @@ vaddr,name,unit
 0068ab2c,sGrassPatternCircle,src/game/actors/Obj_Grass_Unit/z_obj_grass_unit
 0068ab74,sGrassPatternMixed,src/game/actors/Obj_Grass_Unit/z_obj_grass_unit
 0068abd4,sGrassPatterns,src/game/actors/Obj_Grass_Unit/z_obj_grass_unit
+0068ac08,sPrimColor,src/game/actors/Obj_Hakaisi/z_obj_hakaisi_3
+0068ac0c,sEnvColor,src/game/actors/Obj_Hakaisi/z_obj_hakaisi_3
 0068ad2c,sOpenFlag,src/game/actors/Obj_Hgdoor/z_obj_hgdoor
 0068ad50,sFocusHeights,src/game/actors/Obj_Hsblock/z_obj_hsblock
 0068ad84,sEnvColors,src/game/actors/Obj_Hsblock/z_obj_hsblock_4
@@ -1340,6 +1367,7 @@ vaddr,name,unit
 0068bc48,sModelInfo,src/game/actors/Obj_Rotlift/z_obj_rotlift_2
 0068bc58,sInitChain,src/game/actors/Obj_Rotlift/z_obj_rotlift_2
 0068bdc0,D_0068BDC0,
+0068be7c,D_0068BE7C,
 0068bed8,sJntSphElementsInit,src/game/actors/Obj_Snowball2/z_obj_snowball2
 0068bf08,D_80B3A938,src/game/actors/Obj_Snowball2/z_obj_snowball2
 0068bf0a,D_80B3A914,src/game/actors/Obj_Snowball2/z_obj_snowball2
@@ -1354,6 +1382,10 @@ vaddr,name,unit
 0068c890,sObjTaruInitChain,
 0068c8c0,D_809A4D0C,
 0068c900,D_809A4CDC,
+0068cb24,sPotTypeData,src/game/actors/Obj_Tsubo/z_obj_tsubo_2
+0068cba4,sCylinderInit,src/game/actors/Obj_Tsubo/z_obj_tsubo_2
+0068cbdc,sInitChain,src/game/actors/Obj_Tsubo/z_obj_tsubo_2
+0068cc64,D_0068CC64,
 0068ccf4,sUmAnims,src/game/actors/Obj_Um/z_obj_um
 0068ce18,D_80A3D4DC,
 0068ce4c,D_80A3D478,

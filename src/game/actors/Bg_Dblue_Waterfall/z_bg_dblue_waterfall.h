@@ -35,6 +35,12 @@ void func_80B84348(BgDblueWaterfall* self, PlayState* play, f32 arg2, f32 arg3, 
 void func_80B8484C(BgDblueWaterfall* self, PlayState* play); // 0x311A1C
 void FUN_004eff6c(Actor* thisx, PlayState* play);            // 0x4EFF6C
 
+#define BGDBLUEWATERFALL_GET_SWITCH_FLAG(thisx) ((thisx)->params & 0x7F)
+#define BGDBLUEWATERFALL_GET_100(thisx) (((thisx)->params >> 8) & 1)
+
+void func_80B84F20(BgDblueWaterfall* self, PlayState* play);
+void FUN_002882ac(BgDblueWaterfall* self, PlayState* play); // 0x2882AC
+
 #ifdef __cplusplus
 }
 #endif

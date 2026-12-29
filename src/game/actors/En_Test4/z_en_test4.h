@@ -9,11 +9,32 @@
 extern "C" {
 #endif
 
+#define THREEDAY_DAYTIME_NIGHT 0
+#define THREEDAY_DAYTIME_DAY 1
+#define SCENESEQ_MORNING 0xFE
+#define EVENTINF_17 0x17
+#define CLOCK_TIME_MINUTE (CLOCK_TIME(0, 1))
+#define SET_EVENTINF(flag) (gCommonData.save.eventInf[(flag) >> 4] |= (1 << ((flag) & 0xF)))
+
+extern u8 DAT_00688650; // 0x00688650, mm's gSceneSeqState
+
+void FUN_0017e958(PlayState* play, s32 textId);           // 0x17E958
+void FUN_00545b98(PlayState* play, s32 day);              // 0x545B98
+void FUN_0014db80(PlayState* play);                       // 0x14DB80
+void FUN_0058aff8(struct EnTest4* self, PlayState* play); // 0x58AFF8
+void FUN_00385898(struct EnTest4* self, PlayState* play); // 0x385898
+
 typedef struct EnTest4 {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ s8 daytimeIndex; // See `ThreeDayDaytime`
-    /* 0x1F9 */ char unk_1F9[0x3];
+    /* 0x1F9 */ u8 transitionCsTimer;
+    /* 0x1FA */ u16 prevTime;
     /* 0x1FC */ u16 nextBellTime; // Next time the bell will sound
+    /* 0x1FE */ u16 prevBellTime;
+    /* 0x200 */ u8 weather;
+    /* 0x201 */ char unk_201[0x3];
+    /* 0x204 */ void (*actionFunc)(struct EnTest4* self, PlayState* play);
+    /* 0x208 */ s32 unk_208;
 } EnTest4;
 
 #ifdef __cplusplus

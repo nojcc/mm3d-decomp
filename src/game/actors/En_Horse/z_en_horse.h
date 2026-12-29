@@ -98,6 +98,16 @@ typedef struct EnHorse {
     /* 0x1178 */ s32 cueChannel;
     /* 0x117C */ char unk_117C[0x4];
     /* 0x1180 */ s32 unk_538; // OBJ_UM_ANIM_*: the animation Obj_Um's cart asks of the horse pulling it
+    /* 0x1184 */ char unk_1184[0x4];
+    /* 0x1188 */ Vec3f unk_540; // mm's names, after their offsets there
+    /* 0x1194 */ s32 unk_54C;
+    /* 0x1198 */ s32 unk_550;
+    /* 0x119C */ char unk_119C[0x4];
+    /* 0x11A0 */ s32 unk_558;
+    /* 0x11A4 */ s32 unk_55C;
+    /* 0x11A8 */ s32 unk_560;
+    /* 0x11AC */ s32 unk_564;
+    /* 0x11B0 */ f32 unk_568;
 } EnHorse;
 
 #ifdef __cplusplus

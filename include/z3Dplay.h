@@ -485,7 +485,8 @@ typedef struct PlayState {
     /* 0xCD56 */ u8 D_8089F3E0; // where MM3D keeps EnViewer's file-level D_8089F3E0, how many viewers have spawned
     /* 0xCD57 */ u8 D_8089F3E4; // where MM3D keeps EnViewer's file-level D_8089F3E4, viewers updated this frame
     /* 0xCD58 */ s16 enTest4CsIdList[2]; // where MM3D keeps EnTest4's file-level sCsIdList
-    /* 0xCD5C */ char unk_CD5C[0x3];
+    /* 0xCD5C */ s16 sCurCsId;           // where MM3D keeps EnTest4's file-level sCurCsId
+    /* 0xCD5E */ char unk_CD5E[0x1];
     /* 0xCD5F */ u8 grassUnitInitialized;           // where MM3D keeps ObjGrassUnit's file-level sInitialized
     /* 0xCD60 */ struct ObjGrass* grassManager;     // where MM3D keeps ObjGrassUnit's file-level sGrassManager
     /* 0xCD64 */ struct ObjGrassCarry* grassCarry0; // where MM3D keeps ObjGrassUnit's file-level sGrassCarry0

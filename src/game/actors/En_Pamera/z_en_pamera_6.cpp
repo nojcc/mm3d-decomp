@@ -8,8 +8,6 @@
 
 extern "C" {
 
-#define PAMELA_ANIM_6 6
-
 #ifdef NON_MATCHING
 // 9 off, one long. The index 6 is materialised in r1 and copied to r2 for the tail call. The game
 // materialises it in r2, which is the argument, and stores animIndex from there.

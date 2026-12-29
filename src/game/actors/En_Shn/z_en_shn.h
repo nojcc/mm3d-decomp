@@ -26,9 +26,12 @@ typedef struct EnShn {
     /* 0xB0E */ s16 unk_2BE;
     /* 0xB10 */ char unk_B10[0x8];
     /* 0xB18 */ s16 unk_2C8;
-    /* 0xB1A */ char unk_B1A[0xE];
+    /* 0xB1A */ char unk_B1A[0x6];
+    /* 0xB20 */ f32 unk_2D0;
+    /* 0xB24 */ f32 unk_2D4;
     /* 0xB28 */ MsgScriptCallback msgScriptCallback;
-    /* 0xB2C */ char unk_B2C[0x10];
+    /* 0xB2C */ s32 prevTalkState;
+    /* 0xB30 */ char unk_B30[0xC];
     /* 0xB3C */ s32 unk_2EC;
 } EnShn;
 

@@ -28,7 +28,10 @@ typedef struct EnMaYts {
     /* 0x1FC */ SkelAnime skelAnime;
     /* 0x288 */ char unk_288[0x1F4];
     /* 0x47C */ EnMaYtsActionFunc actionFunc;
-    /* 0x480 */ char unk_480[0xAAA];
+    /* 0x480 */ ColliderCylinder collider;
+    /* 0x4D8 */ NpcInteractInfo interactInfo;
+    /* 0x500 */ char unk_500[0xA28];
+    /* 0xF28 */ s16 blinkTimer;
     /* 0xF2A */ s16 overrideEyeTexIndex; // If non-zero, then this index will be used instead of eyeTexIndex
     /* 0xF2C */ s16 eyeTexIndex;
     /* 0xF2E */ s16 unk_F2E; // mm's unk_32C

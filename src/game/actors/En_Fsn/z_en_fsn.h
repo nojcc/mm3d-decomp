@@ -37,11 +37,13 @@ typedef struct EnFsn {
     /* 0xA7E */ s16 lookToShelfCsId;
     /* 0xA80 */ s16 lookToShopkeeperFromShelfCsId;
     /* 0xA82 */ s16 lookToShopkeeperBuyingCsId;
-    /* 0xA84 */ char unk_A84[0x2];
+    /* 0xA84 */ s16 price;
     /* 0xA86 */ u16 unk_A86; // FUN_00355fc0 clears it once the talk is accepted
     /* 0xA88 */ u8 isSelling;
     /* 0xA89 */ u8 cursorIndex;
-    /* 0xA8A */ char unk_A8A[0x12];
+    /* 0xA8A */ char unk_A8A[0x2];
+    /* 0xA8C */ s32 getItemId;
+    /* 0xA90 */ char unk_A90[0xC];
     /* 0xA9C */ s16 numSellingItems;
     /* 0xA9E */ char unk_A9E[0x2];
     /* 0xAA0 */ EnGirlA* items[3];
@@ -64,6 +66,8 @@ void EnFsn_LookToShelf(EnFsn* self, PlayState* play);     // 0x355D88
 void EnFsn_StartBuying(EnFsn* self, PlayState* play);     // 0x2DD104
 void FUN_002dcf8c(EnFsn* self, PlayState* play);          // 0x2DCF8C, where mm sets EnFsn_DeterminePrice
 void FUN_003ce5cc(EnFsn* self, PlayState* play);          // 0x3CE5CC, where mm sets EnFsn_SetupDeterminePrice
+
+void FUN_002dd480(EnFsn* self, PlayState* play); // 0x2DD480
 
 #ifdef __cplusplus
 }

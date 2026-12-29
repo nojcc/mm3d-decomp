@@ -90,7 +90,6 @@ typedef struct EnSnowman {
 #define NA_SE_EN_YMAJIN_THROW 0x10006B9          // MM3D's id
 #define NA_SE_EN_YMAJIN_DEAD_BREAK 0x10005D7     // MM3D's id
 #define NA_SE_EN_YMAJIN_UNITE 0x10005D6          // MM3D's id
-#define NA_SE_EV_SNOWBALL_BROKEN 0x100034B       // MM3D's id
 #define NA_SE_EV_SMALL_SNOWBALL_BROKEN 0x1000353 // MM3D's id
 
 #define OBJECT_SNOWMAN 0x1C4   // MM3D's id

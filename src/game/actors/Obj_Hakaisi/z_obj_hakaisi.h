@@ -27,6 +27,9 @@ void func_80B14524(ObjHakaisi* self, PlayState* play); // 0x465734
 void func_80B1456C(ObjHakaisi* self, PlayState* play); // 0x4A8CA0
 void func_80B149C0(ObjHakaisi* self, PlayState* play); // 0x3B3178
 
+void FUN_004e54bc(ObjHakaisi* self, PlayState* play, Vec3f* vec, s16 arg3);   // 0x4E54BC
+void FUN_0043816c(PlayState* play, Vec3f* vec, s16 arg2, s16 arg3, s32 arg4); // 0x43816C
+
 #ifdef __cplusplus
 }
 #endif

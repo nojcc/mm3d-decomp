@@ -276,7 +276,8 @@ typedef struct CommonData {
     /* 0x03698 */ uint16_t minigameScore;  // mm's gSaveContext.minigameScore
     /* 0x0369A */ char unk_0369A[0x4];
     /* 0x0369E */ uint16_t nextCutsceneIndex; // the N64 game's gSaveContext.nextCutsceneIndex (DmTag)
-    /* 0x036A0 */ char unk_036A0[0x4];
+    /* 0x036A0 */ char unk_036A0[0x2];
+    /* 0x036A2 */ uint16_t unk_036A2;           // EnTest4 writes it with save.time
     /* 0x036A4 */ uint8_t masksGivenOnMoon[27]; // mm's gSaveContext.masksGivenOnMoon, 3 bytes a child
     /* 0x036BF */ char unk_036BF[0x1];
     /* 0x036C0 */ uint8_t screenScaleFlag; // mm's gSaveContext.screenScaleFlag

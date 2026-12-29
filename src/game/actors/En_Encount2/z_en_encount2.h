@@ -40,8 +40,13 @@ typedef struct EnEncount2 {
     /* 0x220 */ ColliderJntSph collider;
     /* 0x240 */ ColliderJntSphElement colElement;
     /* 0x290 */ EnEncount2Effect effects[EN_ENCOUNT2_EFFECT_COUNT];
+    /* 0x6A0 */ Model* unk_6A0;     // MM3D's: a model
+    /* 0x6A4 */ Model* unk_6A4;     // MM3D's: a model
+    /* 0x6A8 */ Model* unk_6A8[20]; // MM3D's: models
 } EnEncount2;
 
+void EnEncount2_Init(Actor* thisx, PlayState* play);       // 0x42504C
+void EnEncount2_Idle(EnEncount2* self, PlayState* play);   // 0x56F4CC
 void EnEncount2_Popped(EnEncount2* self, PlayState* play); // 0x24C974
 void EnEncount2_Die(EnEncount2* self, PlayState* play);    // 0x2F9A78
 

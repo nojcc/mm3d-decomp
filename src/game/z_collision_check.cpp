@@ -881,4 +881,51 @@ void FUN_001743c0(PlayState* play, CollisionCheckContext* colChkCtx) {
 void CollisionCheck_RedBloodUnused(PlayState* play, Collider* col, Vec3f* v) {
     FUN_004745cc(play, v);
 }
+
+#ifdef NON_MATCHING
+// mm's CollisionCheck_ApplyDamage. 43 words off: the registers of the collider's actor and of the attacker (0x508E1C).
+void FUN_00508e18(PlayState* play, CollisionCheckContext* colChkCtx, Collider* col, ColliderElement* elem) {
+    f32 damage;
+    f32 finalDamage = 0.0f;
+    Collider* atCol;
+    ColliderElement* atElem;
+    u32 effect;
+
+    if ((col->actor == NULL) || !(col->acFlags & AC_HIT)) {
+        return;
+    }
+    if (!(elem->acElemFlags & ACELEM_HIT) || (elem->acElemFlags & ACELEM_NO_DAMAGE)) {
+        return;
+    }
+
+    atCol = elem->acHit;
+    atElem = elem->acHitElem;
+
+    if ((atCol != NULL) && (atElem != NULL) && (col != NULL) && (elem != NULL)) {
+        damage = CollisionCheck_GetDamageAndEffectOnElementAC(atCol, atElem, col, elem, &effect);
+
+        if (CollisionCheck_GetElementATDamage(atCol, atElem, col, elem) != 0) {
+            if (damage < 1.0f) {
+                finalDamage = 0.0f;
+                if (effect == 0) {
+                    return;
+                }
+            } else {
+                finalDamage = CollisionCheck_ApplyElementATDefense(damage, elem);
+                if ((finalDamage < 1.0f) && (effect == 0)) {
+                    return;
+                }
+            }
+        }
+        if (col->actor->colChkInfo.damageTable != NULL) {
+            col->actor->colChkInfo.damageEffect = effect;
+        }
+        if (!(col->acFlags & AC_HARD) || ((col->acFlags & AC_HARD) && (atElem->atDmgInfo.dmgFlags == 0x20000000))) {
+            if (col->actor->colChkInfo.damage < finalDamage) {
+                col->actor->colChkInfo.damage = finalDamage;
+            }
+        }
+    }
+}
+#endif
 }

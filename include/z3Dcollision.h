@@ -294,6 +294,7 @@ typedef enum ColliderShape {
 #define ELEM_MATERIAL_UNK0 0
 #define ELEM_MATERIAL_UNK1 1
 #define ELEM_MATERIAL_UNK2 2
+#define ELEM_MATERIAL_UNK3 3
 #define ELEM_MATERIAL_UNK4 4
 #define ELEM_MATERIAL_UNK5 5
 
@@ -307,9 +308,10 @@ typedef enum ColliderShape {
 #define ATELEM_SFX_NONE (3 << 3) // no hit sound
 #define ATELEM_UNK7 (1 << 7)
 #define ACELEM_NONE 0
-#define ACELEM_ON (1 << 0)       // can have AC collisions
-#define ACELEM_HIT (1 << 1)      // had an AC collision
-#define ACELEM_HOOKABLE (1 << 2) // can be hooked
+#define ACELEM_ON (1 << 0)        // can have AC collisions
+#define ACELEM_HIT (1 << 1)       // had an AC collision
+#define ACELEM_HOOKABLE (1 << 2)  // can be hooked
+#define ACELEM_NO_DAMAGE (1 << 4) // takes no damage
 #define OCELEM_NONE 0
 
 #define OCELEM_ON (1 << 0)  // can have OC collisions

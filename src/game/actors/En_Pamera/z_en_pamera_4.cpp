@@ -9,8 +9,6 @@
 
 extern "C" {
 
-#define NA_SE_EV_PAMERA_WALK 0x10003E1
-
 #ifdef NON_MATCHING
 // 15 off, one long. The index 10 is materialised in r1 and copied to r2 for the tail call. The game materialises
 // it in r2, which is the argument, and stores animIndex from there.
