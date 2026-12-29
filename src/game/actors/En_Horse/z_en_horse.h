@@ -155,6 +155,7 @@ void func_80883CB0(EnHorse* self, PlayState* play, CsCmdActorCue* cue);         
 void func_80883F98(EnHorse* self, PlayState* play, CsCmdActorCue* cue);                           // 0x36CC68
 void func_8088424C(EnHorse* self, PlayState* play, CsCmdActorCue* cue);                           // 0x2696D4
 void func_808843B4(EnHorse* self, PlayState* play, CsCmdActorCue* cue);                           // 0x3DAB20
+void func_808844E0(EnHorse* self, PlayState* play, CsCmdActorCue* cue);                           // 0x3DABD4
 void func_80884010(EnHorse* self, PlayState* play, CsCmdActorCue* cue);                           // 0x3B0698
 void FUN_004e7910(EnHorse* self, PlayState* play, CsCmdActorCue* cue);                            // 0x4E7910
 void FUN_0040636c(EnHorse* self, PlayState* play, CsCmdActorCue* cue);                            // 0x40636C: cue 12

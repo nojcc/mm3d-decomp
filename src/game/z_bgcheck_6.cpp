@@ -6,7 +6,8 @@
  * - its normal is three floats at 0x14, where mm converts the polygon's s16 one (0x2373FC to 0x237410);
  * - the plane distance is a float, mm's an s16 (0x237414);
  * - the sphere and the triangle are on the stack, mm's are static (0x237424 to 0x237434);
- * - the sphere's centre is copied whole, where mm converts each part to an s16 (0x23741C, 0x237420).
+ * - the sphere's centre is copied whole, where mm converts each part to an s16 (0x23741C, 0x237420);
+ * - its radius is a float, mm's an s16 (0x237428), and FUN_0023c818 is where mm calls Math3D_TriVsSphIntersect.
  * CopyF32 and CopyVec3f copy floats where the game's bytes copy them through a core register (CONTRIBUTING section 6);
  * three CopyF32 for each vertex do not match. */
 #include "copy_vec3f.h"

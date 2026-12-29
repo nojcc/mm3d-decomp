@@ -6,10 +6,10 @@
 extern "C" {
 
 #ifdef NON_MATCHING
-// MM3D's: FUN_001b171c when the screen is filled (0x1B1598 to 0x1B15BC); types 3 and 4 do the same as the default
-// (0x1B15EC to 0x1B15F4); the index is compared with 1 (0x1B1690); unk_C535 is cleared (0x1B16A0); and FUN_001c10f0 on
-// the cutscene's camera (0x1B166C to 0x1B167C). 17 words off, all registers: cmd and the 4 are in r6 and r7, here in r5
-// and r6.
+// MM3D's: FUN_001b171c when the fill color's alpha is 255 (0x1B1598 to 0x1B15BC); types 3 and 4 do the same as the
+// default (0x1B15EC to 0x1B15F4); the index is compared with 1 (0x1B1690); unk_C535 is cleared (0x1B16A0); and
+// FUN_001c10f0 on the cutscene's camera (0x1B166C to 0x1B167C). 17 words off, all registers: cmd and the 4 are in r6
+// and r7, here in r5 and r6, and gCommonData is in r5, here in r7 (0x1B1588).
 void CutsceneCmd_DestinationDefault(PlayState* play, CutsceneContext* csCtx, CsCmdDestination* cmd) {
     csCtx->state = CS_STATE_RUN_UNSTOPPABLE;
     Play_DisableMotionBlur();

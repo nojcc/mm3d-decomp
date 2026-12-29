@@ -10,7 +10,9 @@
  * - func_80836D8C starts by giving the focus the shape's yaw (0x1F0158, 0x1F0164), where mm ends by giving the shape
  *   the focus's, and it leaves yaw alone;
  * - func_808373A4 also clears unk_B10[2] (0x1F00EC);
- * - unk_ADC is 6, mm's 4 (0x1F00C4), and both animations are 0x267 through FUN_00226e64 (0x1F00E8, 0x1F014C). */
+ * - unk_ADC is 6, mm's 4 (0x1F00C4), and both animations are 0x267 through FUN_00226e64 (0x1F00E8, 0x1F014C);
+ * - FUN_001d2ec8, FUN_001e9e2c and FUN_001f54f0 are where mm has Player_SetAction, Player_Action_93 and
+ *   SurfaceType_IsFloorDekuFlower. */
 #include "global.h"
 
 static void func_8082E1F0(Player* self, u32 sfxId) {

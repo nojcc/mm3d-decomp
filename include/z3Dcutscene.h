@@ -78,6 +78,7 @@ typedef enum {
     /* 2 */ CS_DESTINATION_BOSS_WARP
 } CsDestinationType;
 
+// mm's is 8 bytes: it has an unused endFrame at 0x4.
 typedef struct CsCmdDestination {
     /* 0x0 */ u16 type; // CsDestinationType; MM3D also takes 3 and 4 as the default does
     /* 0x2 */ u16 startFrame;

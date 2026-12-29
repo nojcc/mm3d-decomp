@@ -55,6 +55,7 @@ void EnBb_Revive(EnBb* self, PlayState* play);        // 0x26FB50
 void EnBb_WaitForRevive(EnBb* self, PlayState* play); // 0x379630
 void EnBb_Dead(EnBb* self, PlayState* play);          // 0x553A6C
 void EnBb_SetupDead(EnBb* self, PlayState* play);     // 0x2FAA74
+void FUN_003bb468(EnBb* self, PlayState* play);       // 0x3BB468 (MM3D only; EnBb_FlyIdle goes to it)
 void EnBb_Draw(Actor* thisx, PlayState* play);        // 0x353290
 
 extern CollisionCheckInfoInit sEnBbColChkInfoInit; // 0x00670CB4

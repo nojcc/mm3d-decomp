@@ -3,6 +3,7 @@
 #define MM3D_Z3DSAVE_H
 
 #include "types.h"
+#include "z3Dmath.h"
 
 #define SCENES_VISIBLE_WORDS 7
 
@@ -287,7 +288,8 @@ typedef struct CommonData {
     /* 0x03694 */ uint16_t sunsSongState;  // SUNSSONG_*: the N64 game's gSaveContext.sunsSongState
     /* 0x03696 */ uint16_t minigameStatus; // mm's gSaveContext.minigameStatus: 1 is active (func_808305BC)
     /* 0x03698 */ uint16_t minigameScore;  // mm's gSaveContext.minigameScore
-    /* 0x0369A */ char unk_0369A[0x4];
+    /* 0x0369A */ char unk_0369A[0x2];
+    /* 0x0369C */ int16_t powderKegTimer;     // mm's gSaveContext.powderKegTimer (EnBom_Init, EnBom_Destroy)
     /* 0x0369E */ uint16_t nextCutsceneIndex; // the N64 game's gSaveContext.nextCutsceneIndex (DmTag)
     /* 0x036A0 */ uint16_t unk_036A0;
     /* 0x036A2 */ uint16_t unk_036A2;           // EnTest4 writes it with save.time
@@ -328,7 +330,12 @@ typedef struct CommonData {
     /* 0x140D0 */ int32_t unk_140D0;
     /* 0x140D4 */ int16_t unk_140D4;
     /* 0x140D6 */ uint8_t unk_140D6;
-    /* 0x140D7 */ char unk_140D7[0x21];
+    /* 0x140D7 */ char unk_140D7[0x1];
+    /* 0x140D8 */ Vec3f unk_140D8; // a powder keg's position (EnBom_Destroy)
+    /* 0x140E4 */ Vec3s unk_140E4; // its shape.rot (EnBom_Init reads it back)
+    /* 0x140EA */ char unk_140EA[0x6];
+    /* 0x140F0 */ uint8_t unk_140F0; // set by EnBom_Destroy, tested by EnBom_Init
+    /* 0x140F1 */ char unk_140F1[0x7];
 } CommonData; // size = 0x140F8
 
 // Writes a built file to save<n>.bin as a job; SaveFile_UpdateWrite frees the job once done.

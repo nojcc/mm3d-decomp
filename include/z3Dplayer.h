@@ -189,6 +189,7 @@ typedef struct PlayerOverrideInputEntry {
 #define PLAYER_STATE3_400000 (1 << 22)
 #define PLAYER_STATE3_ZORA_BOOMERANG_CAUGHT (1 << 23)
 #define PLAYER_STATE3_1000000 (1 << 24)
+#define PLAYER_STATE3_10000000 (1 << 28)
 #define PLAYER_STATE3_20000000 (1 << 29)
 #define PLAYER_STATE3_HOSTILE_LOCK_ON (1 << 31)
 
